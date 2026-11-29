@@ -1,0 +1,52 @@
+{
+  "run": "78809888-c147-4651-abe7-d5c105e02099",
+  "attempt": "df776d99-e32d-4c64-9619-f30ce3234ee1",
+  "postgres_version_num": 160016,
+  "interrupted_before_commit": {
+    "process": 8376,
+    "backend": 7216,
+    "status": "closed",
+    "result_cleared": true,
+    "envelope_cleared": true
+  },
+  "crash_exit_code": 71,
+  "after_crash": {
+    "status": "reported",
+    "raw_present": true,
+    "ledger_events": [
+      "hold"
+    ]
+  },
+  "resumed_before_commit": {
+    "process": 27244,
+    "backend": 20808,
+    "status": "closed",
+    "result_cleared": true,
+    "envelope_cleared": true
+  },
+  "resumed_exit_code": 0,
+  "after_restart": {
+    "status": "closed",
+    "result": null,
+    "body": {},
+    "outcome": "guide_authority_changed",
+    "input_tokens": 110,
+    "output_tokens": 12,
+    "lease": null,
+    "content_checkpoints": 0,
+    "guides": 0,
+    "ledger": [
+      [
+        "hold",
+        0,
+        0
+      ],
+      [
+        "usage",
+        0,
+        0
+      ]
+    ],
+    "repeat_consume": false
+  }
+}

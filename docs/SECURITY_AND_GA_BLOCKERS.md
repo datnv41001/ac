@@ -1,10 +1,16 @@
 # Security, Reliability and General Availability (GA) Blockers
 
-**AMC-R70-02 · xác nhận trên #70; bản sửa chờ Independent Review.** Reviewer từng có thể ký checklist trong khi Work Order yêu cầu đánh số hai bước phụ thuộc. Bản sửa trình các nghĩa vụ từ phiếu đã được phép chuyển cho reviewer, yêu cầu kết luận từng mục và phân loại trình tự trên đúng revision. Reviewer vẫn chịu trách nhiệm nếu phân loại sai một quy trình thành các bước độc lập. Trước khi cho phép ghi quyết định mới, cần rút writer #70 khỏi đường ghi. [Hồ sơ qualification](evaluation/guide-qualification/README.md)
+**AMC-R64-02 · OPEN.** Fixture Windows cũ giữ bằng chứng HTTP 409 khi chuyển tư vấn inquiry thứ hai. Hai ca có kiểm soát tách được lỗi trạng thái và lỗi thứ tự thời gian. JUnit lịch sử thiếu dữ kiện để quy nguyên nhân. Dùng quyền hiện có để đối chiếu payload, revision và thời gian sự kiện cuối trước khi xử lý. [Biên nhận và giới hạn chẩn đoán](evaluation/sales-reliability/diagnostic/)
+
+**AMC-R71-01 · P2 · OPEN.** Đo thời hạn lưu raw/envelope khi dispatcher dừng, lock kéo dài hoặc quá tải; đánh giá cả backup/WAL.
+
+**AMC-R71-02 · P3 · OPEN.** Đo công sức đối chiếu từng nghĩa vụ và trải nghiệm reviewer VI/EN.
+
+**AMC-R70-02 · CLOSED trong phạm vi Content QA nội bộ.** Ca VI yêu cầu đánh số đã trả lại rồi duyệt revision 3; checklist EN độc lập được duyệt. Việc hiểu nghĩa vụ tự do thuộc reviewer. [RED/GREEN](evaluation/guide-qualification/studio/README.md)
 
 **AMC-R70-01 · OPEN, giá trị model chưa đo.** Sáu bản guide được tạo bằng cùng composer, với đầu vào được ấn định cho ba nhánh đối chứng. Có thể đạt đúng nguồn và bố cục với phương án mặc định trên hai ca đã thử. Chưa đủ bằng chứng để đổi release hoặc so sánh chi phí, độ trễ và chất lượng của inference thật. [Đối chứng và phạm vi bằng chứng](evaluation/guide-qualification/quality/COMPARISON.md)
 
-**AMC-R70-03 · Đã kiểm chứng trên sáu lịch giao dịch của #70.** Khi report đã thấy quyền hợp lệ, mailbox có thể giữ hai lựa chọn trình bày cho đến lượt dispatcher xử lý, kể cả khi giao dịch thu hồi commit trước. Sau khi thu hồi có hiệu lực, cả sáu ca đều kết thúc với 0 checkpoint Content, 0 guide, lease đóng và usage giữ nguyên. Runtime và worker được giao việc không có quyền SELECT kết quả thô. Thời gian lưu tối đa lúc dispatcher ngừng hoạt động vẫn chưa xác lập. [Hai thứ tự commit, quyền đọc và đối soát](evaluation/guide-qualification/postgresql/README.md)
+**AMC-R70-03 · CLOSED phần checkpoint acceptance trong sáu lịch giao dịch đã kiểm.** Khi report đã thấy quyền hợp lệ, mailbox có thể giữ hai lựa chọn trình bày cho đến lượt dispatcher xử lý, kể cả khi giao dịch thu hồi commit trước. Sau khi thu hồi có hiệu lực, cả sáu ca đều kết thúc với 0 checkpoint Content, 0 guide, lease đóng và usage giữ nguyên. Runtime và worker được giao việc không có quyền SELECT kết quả thô. Thời gian lưu tối đa lúc dispatcher ngừng hoạt động vẫn chưa xác lập. [Hai thứ tự commit, quyền đọc và đối soát](evaluation/guide-qualification/postgresql/README.md)
 
 **AMC-R68-01 · P3 · OPEN (static).** Sau khi phân loại câu thủ tục, trường diagnostic cũ có thể còn trên span. Marketing Studio có thể hiển thị diagnostic trước outcome. Cần phân biệt signoff lịch sử với eligibility QA hiện tại khi mandate bị thu hồi. Chưa tái hiện bằng browser. Trong lần chỉnh presentation có liên quan, viết RED browser/API rồi sửa hiển thị nếu xác nhận; giữ nguyên canonical report và historical receipt digest. [Vị trí cần kiểm](../app/static/marketing-studio.js#L124) · [Nguồn trạng thái](../app/c3_evidence_review.py#L135)
 

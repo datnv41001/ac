@@ -1,0 +1,1269 @@
+{
+  "scope": {
+    "tenant_id": "e0555335-c7eb-48e2-8eaa-db29ae7a0952",
+    "client_id": "8ca8f7be-41fb-45b6-afa7-ef15d1f0e5f7",
+    "brand_id": "ce92d2ee-3905-4273-a4e9-12c6c432fb89",
+    "campaign_id": "f7198e0e-bdb7-412c-b0a1-439f24af26d6"
+  },
+  "inquiry": "cc040f0f227f166ff5cb55d31b883c663e1bc84f3d5f2b9a0aea6feaffcdbfb1",
+  "visit": {
+    "id": "a1141934-7e01-45bf-a36b-e111f1447cdb",
+    "campaign_id": "f7198e0e-bdb7-412c-b0a1-439f24af26d6",
+    "plan_id": "16de8258-5774-42c0-b763-0d3b0e771c1e",
+    "sequence": 11,
+    "kind": "session",
+    "entity": "sessions",
+    "entity_id": "4dbe7d6a950f5e433186176bfcf57d31f7e5e4d08b3e3cc456cf978d22958623",
+    "value": {
+      "id": "4dbe7d6a950f5e433186176bfcf57d31f7e5e4d08b3e3cc456cf978d22958623",
+      "visitor": "256ad07c39250671dacbb8a727816bf61761e05e74f5291a40971c10d8c00f96",
+      "action_id": null,
+      "occurred_at": "2026-11-29T12:23:50.930785+00:00",
+      "plan_id": "16de8258-5774-42c0-b763-0d3b0e771c1e",
+      "landing_package": "58f43925-4f57-461c-baef-43f355f32ced",
+      "landing_digest": "82c04e47f314148f226f9837445775d5e90dddd4615b616a1d1ac4abbadbd5b6",
+      "landing_source": {
+        "tenant_id": "e0555335-c7eb-48e2-8eaa-db29ae7a0952",
+        "client_id": "8ca8f7be-41fb-45b6-afa7-ef15d1f0e5f7",
+        "brand_id": "ce92d2ee-3905-4273-a4e9-12c6c432fb89",
+        "campaign_id": "f7198e0e-bdb7-412c-b0a1-439f24af26d6",
+        "plan_id": "16de8258-5774-42c0-b763-0d3b0e771c1e",
+        "plan_digest": "8b4b7cba555f2363e119e40f3f8348404aa6733bbc2e2c18d97f2978a2565636",
+        "document_id": "74561072-4b99-4ce4-8c49-3e6a79e9be0c",
+        "studio_revision": 2,
+        "package_id": "58f43925-4f57-461c-baef-43f355f32ced",
+        "package_version": 1,
+        "package_digest": "82c04e47f314148f226f9837445775d5e90dddd4615b616a1d1ac4abbadbd5b6",
+        "file_digest": "d09e9901b2f33a76a327de829ccf9630ba556bec60d2a41231a89e006f3bb26e",
+        "intake_contract_digest": "c2a11204cc85f3566f0900e8acc867678f3f23ffa1e3e4e17df288dd2061a0fd",
+        "storyboard_distribution": {
+          "id": "56aa5198-0240-46a6-b362-b57e3ac7397a",
+          "digest": "e65dbfbdc7be24d94f589bddc5cb8ba72caf85d144a6fc8c316c91eb67e2300e",
+          "run_id": "8767ea3b-6b3d-43af-933b-c4da27c8de5e",
+          "revision": 2,
+          "preview_sha256": "079b7170b196636406e9b803fe78f4511dbc6e78623c1cefdb0248829c149937",
+          "preview_qa": "af04f32d-8a3e-40ba-b752-5d4f80b7913b"
+        }
+      }
+    },
+    "actor": "72534a7e-d24f-4a81-a729-d4affa399129",
+    "recorded_at": "2026-11-29T12:23:50.931468+00:00",
+    "intake_writer": "business-intake/1",
+    "origin": "landing"
+  },
+  "events": [
+    {
+      "id": "4e845605-cae4-4ebf-8d19-599a0a7e4f86",
+      "campaign_id": "f7198e0e-bdb7-412c-b0a1-439f24af26d6",
+      "plan_id": "16de8258-5774-42c0-b763-0d3b0e771c1e",
+      "sequence": 12,
+      "kind": "rfq",
+      "entity": "leads",
+      "entity_id": "cc040f0f227f166ff5cb55d31b883c663e1bc84f3d5f2b9a0aea6feaffcdbfb1",
+      "value": {
+        "id": "cc040f0f227f166ff5cb55d31b883c663e1bc84f3d5f2b9a0aea6feaffcdbfb1",
+        "revision": 1,
+        "plan_id": "16de8258-5774-42c0-b763-0d3b0e771c1e",
+        "session_id": "4dbe7d6a950f5e433186176bfcf57d31f7e5e4d08b3e3cc456cf978d22958623",
+        "product_id": "a0219ec2-7f76-4eb6-a727-2b385e92a290",
+        "unit": "box",
+        "occurred_at": "2026-11-29T12:23:51.991161+00:00",
+        "last_event_at": "2026-11-29T12:23:51.991161+00:00",
+        "quantity": "1",
+        "location": "Synthetic site A",
+        "required_date": "2026-12-01",
+        "contact_purpose": "quote_request",
+        "assignee_id": null,
+        "gross_vnd": 0,
+        "refunded_vnd": 0,
+        "sales_accepted": false,
+        "quoted": false,
+        "ordered": false,
+        "confirmed": false,
+        "feedback": [],
+        "minimum_order_quantities": [
+          "5"
+        ],
+        "missing": [
+          "commercial_moq"
+        ],
+        "state": "received",
+        "intake": {
+          "contract_digest": "c2a11204cc85f3566f0900e8acc867678f3f23ffa1e3e4e17df288dd2061a0fd",
+          "revision": 1,
+          "answers": {
+            "box_count": 1,
+            "destination": "north",
+            "need_date": "2"
+          },
+          "fields": [
+            {
+              "id": "box_count",
+              "type": "integer",
+              "unit": "box",
+              "label": "số hộp",
+              "maps_to": "quantity",
+              "maximum": 100,
+              "minimum": 1,
+              "required": true,
+              "unit_label": "hộp"
+            },
+            {
+              "id": "destination",
+              "type": "enum",
+              "label": "địa bàn",
+              "maps_to": "location",
+              "options": [
+                {
+                  "label": "Cơ sở thử A",
+                  "value": "north"
+                },
+                {
+                  "label": "Cơ sở thử B",
+                  "value": "south"
+                }
+              ],
+              "required": true
+            },
+            {
+              "id": "need_date",
+              "type": "enum",
+              "label": "thời điểm cần hàng",
+              "maps_to": "required_date",
+              "options": [
+                {
+                  "label": "Sau hai ngày",
+                  "value": "2"
+                },
+                {
+                  "label": "Sau một tuần",
+                  "value": "7"
+                }
+              ],
+              "required": true
+            }
+          ],
+          "mapped": {
+            "quantity": 1,
+            "location": "north",
+            "required_date": "2"
+          },
+          "consent": {
+            "purpose": "quote_request",
+            "granted": true
+          }
+        },
+        "landing_package": "58f43925-4f57-461c-baef-43f355f32ced",
+        "landing_digest": "82c04e47f314148f226f9837445775d5e90dddd4615b616a1d1ac4abbadbd5b6",
+        "landing_source": {
+          "tenant_id": "e0555335-c7eb-48e2-8eaa-db29ae7a0952",
+          "client_id": "8ca8f7be-41fb-45b6-afa7-ef15d1f0e5f7",
+          "brand_id": "ce92d2ee-3905-4273-a4e9-12c6c432fb89",
+          "campaign_id": "f7198e0e-bdb7-412c-b0a1-439f24af26d6",
+          "plan_id": "16de8258-5774-42c0-b763-0d3b0e771c1e",
+          "plan_digest": "8b4b7cba555f2363e119e40f3f8348404aa6733bbc2e2c18d97f2978a2565636",
+          "document_id": "74561072-4b99-4ce4-8c49-3e6a79e9be0c",
+          "studio_revision": 2,
+          "package_id": "58f43925-4f57-461c-baef-43f355f32ced",
+          "package_version": 1,
+          "package_digest": "82c04e47f314148f226f9837445775d5e90dddd4615b616a1d1ac4abbadbd5b6",
+          "file_digest": "d09e9901b2f33a76a327de829ccf9630ba556bec60d2a41231a89e006f3bb26e",
+          "intake_contract_digest": "c2a11204cc85f3566f0900e8acc867678f3f23ffa1e3e4e17df288dd2061a0fd",
+          "storyboard_distribution": {
+            "id": "56aa5198-0240-46a6-b362-b57e3ac7397a",
+            "digest": "e65dbfbdc7be24d94f589bddc5cb8ba72caf85d144a6fc8c316c91eb67e2300e",
+            "run_id": "8767ea3b-6b3d-43af-933b-c4da27c8de5e",
+            "revision": 2,
+            "preview_sha256": "079b7170b196636406e9b803fe78f4511dbc6e78623c1cefdb0248829c149937",
+            "preview_qa": "af04f32d-8a3e-40ba-b752-5d4f80b7913b"
+          }
+        }
+      },
+      "actor": "72534a7e-d24f-4a81-a729-d4affa399129",
+      "recorded_at": "2026-11-29T12:23:51.991826+00:00",
+      "intake_writer": "business-intake/1",
+      "origin": "landing"
+    },
+    {
+      "id": "3d0922e0-7ff0-437c-a123-e76a59b04b00",
+      "actor": "e9006369-92de-4068-9ddf-7daf8f17e541",
+      "campaign_id": "f7198e0e-bdb7-412c-b0a1-439f24af26d6",
+      "plan_id": "16de8258-5774-42c0-b763-0d3b0e771c1e",
+      "entity": "leads",
+      "entity_id": "cc040f0f227f166ff5cb55d31b883c663e1bc84f3d5f2b9a0aea6feaffcdbfb1",
+      "recorded_at": "2026-11-29T12:23:57.150700+00:00",
+      "kind": "sales",
+      "desk_role": "marketing_operator",
+      "sequence": 13,
+      "step": "refer",
+      "value": {
+        "id": "cc040f0f227f166ff5cb55d31b883c663e1bc84f3d5f2b9a0aea6feaffcdbfb1",
+        "unit": "box",
+        "state": "consulting",
+        "intake": {
+          "fields": [
+            {
+              "id": "box_count",
+              "type": "integer",
+              "unit": "box",
+              "label": "số hộp",
+              "maps_to": "quantity",
+              "maximum": 100,
+              "minimum": 1,
+              "required": true,
+              "unit_label": "hộp"
+            },
+            {
+              "id": "destination",
+              "type": "enum",
+              "label": "địa bàn",
+              "maps_to": "location",
+              "options": [
+                {
+                  "label": "Cơ sở thử A",
+                  "value": "north"
+                },
+                {
+                  "label": "Cơ sở thử B",
+                  "value": "south"
+                }
+              ],
+              "required": true
+            },
+            {
+              "id": "need_date",
+              "type": "enum",
+              "label": "thời điểm cần hàng",
+              "maps_to": "required_date",
+              "options": [
+                {
+                  "label": "Sau hai ngày",
+                  "value": "2"
+                },
+                {
+                  "label": "Sau một tuần",
+                  "value": "7"
+                }
+              ],
+              "required": true
+            }
+          ],
+          "mapped": {
+            "location": "north",
+            "quantity": 1,
+            "required_date": "2"
+          },
+          "answers": {
+            "box_count": 1,
+            "need_date": "2",
+            "destination": "north"
+          },
+          "consent": {
+            "granted": true,
+            "purpose": "quote_request"
+          },
+          "revision": 1,
+          "contract_digest": "c2a11204cc85f3566f0900e8acc867678f3f23ffa1e3e4e17df288dd2061a0fd"
+        },
+        "quoted": false,
+        "missing": [
+          "commercial_moq"
+        ],
+        "ordered": false,
+        "plan_id": "16de8258-5774-42c0-b763-0d3b0e771c1e",
+        "feedback": [],
+        "location": "Synthetic site A",
+        "quantity": "1",
+        "revision": 2,
+        "confirmed": false,
+        "gross_vnd": 0,
+        "product_id": "a0219ec2-7f76-4eb6-a727-2b385e92a290",
+        "session_id": "4dbe7d6a950f5e433186176bfcf57d31f7e5e4d08b3e3cc456cf978d22958623",
+        "assignee_id": "f2e2dd09-7b17-40a7-92d0-48ac31ee5170",
+        "occurred_at": "2026-11-29T12:23:51.991161+00:00",
+        "refunded_vnd": 0,
+        "last_event_at": "2026-11-29T12:23:57.136860+00:00",
+        "required_date": "2026-12-01",
+        "landing_digest": "82c04e47f314148f226f9837445775d5e90dddd4615b616a1d1ac4abbadbd5b6",
+        "landing_source": {
+          "plan_id": "16de8258-5774-42c0-b763-0d3b0e771c1e",
+          "brand_id": "ce92d2ee-3905-4273-a4e9-12c6c432fb89",
+          "client_id": "8ca8f7be-41fb-45b6-afa7-ef15d1f0e5f7",
+          "tenant_id": "e0555335-c7eb-48e2-8eaa-db29ae7a0952",
+          "package_id": "58f43925-4f57-461c-baef-43f355f32ced",
+          "campaign_id": "f7198e0e-bdb7-412c-b0a1-439f24af26d6",
+          "document_id": "74561072-4b99-4ce4-8c49-3e6a79e9be0c",
+          "file_digest": "d09e9901b2f33a76a327de829ccf9630ba556bec60d2a41231a89e006f3bb26e",
+          "plan_digest": "8b4b7cba555f2363e119e40f3f8348404aa6733bbc2e2c18d97f2978a2565636",
+          "package_digest": "82c04e47f314148f226f9837445775d5e90dddd4615b616a1d1ac4abbadbd5b6",
+          "package_version": 1,
+          "studio_revision": 2,
+          "intake_contract_digest": "c2a11204cc85f3566f0900e8acc867678f3f23ffa1e3e4e17df288dd2061a0fd",
+          "storyboard_distribution": {
+            "id": "56aa5198-0240-46a6-b362-b57e3ac7397a",
+            "digest": "e65dbfbdc7be24d94f589bddc5cb8ba72caf85d144a6fc8c316c91eb67e2300e",
+            "run_id": "8767ea3b-6b3d-43af-933b-c4da27c8de5e",
+            "revision": 2,
+            "preview_qa": "af04f32d-8a3e-40ba-b752-5d4f80b7913b",
+            "preview_sha256": "079b7170b196636406e9b803fe78f4511dbc6e78623c1cefdb0248829c149937"
+          }
+        },
+        "sales_accepted": false,
+        "contact_purpose": "quote_request",
+        "landing_package": "58f43925-4f57-461c-baef-43f355f32ced",
+        "minimum_order_quantities": [
+          "5"
+        ]
+      },
+      "intake_writer": "business-intake/1",
+      "origin": "landing"
+    },
+    {
+      "id": "0df3d9bd-2c19-49f6-bdee-03fe0964483f",
+      "kind": "consultation",
+      "step": "consultation",
+      "actor": "f2e2dd09-7b17-40a7-92d0-48ac31ee5170",
+      "value": {
+        "id": "cc040f0f227f166ff5cb55d31b883c663e1bc84f3d5f2b9a0aea6feaffcdbfb1",
+        "unit": "box",
+        "state": "consulting",
+        "intake": {
+          "fields": [
+            {
+              "id": "box_count",
+              "type": "integer",
+              "unit": "box",
+              "label": "số hộp",
+              "maps_to": "quantity",
+              "maximum": 100,
+              "minimum": 1,
+              "required": true,
+              "unit_label": "hộp"
+            },
+            {
+              "id": "destination",
+              "type": "enum",
+              "label": "địa bàn",
+              "maps_to": "location",
+              "options": [
+                {
+                  "label": "Cơ sở thử A",
+                  "value": "north"
+                },
+                {
+                  "label": "Cơ sở thử B",
+                  "value": "south"
+                }
+              ],
+              "required": true
+            },
+            {
+              "id": "need_date",
+              "type": "enum",
+              "label": "thời điểm cần hàng",
+              "maps_to": "required_date",
+              "options": [
+                {
+                  "label": "Sau hai ngày",
+                  "value": "2"
+                },
+                {
+                  "label": "Sau một tuần",
+                  "value": "7"
+                }
+              ],
+              "required": true
+            }
+          ],
+          "mapped": {
+            "location": "north",
+            "quantity": 1,
+            "required_date": "2"
+          },
+          "answers": {
+            "box_count": 1,
+            "need_date": "2",
+            "destination": "north"
+          },
+          "consent": {
+            "granted": true,
+            "purpose": "quote_request"
+          },
+          "revision": 1,
+          "contract_digest": "c2a11204cc85f3566f0900e8acc867678f3f23ffa1e3e4e17df288dd2061a0fd"
+        },
+        "quoted": false,
+        "missing": [
+          "commercial_moq"
+        ],
+        "ordered": false,
+        "plan_id": "16de8258-5774-42c0-b763-0d3b0e771c1e",
+        "feedback": [
+          {
+            "at": "2026-11-29T12:23:57.253210+00:00",
+            "step": "consultation",
+            "text": "Two boxes requested. No exception has been approved.",
+            "actor": "f2e2dd09-7b17-40a7-92d0-48ac31ee5170",
+            "updated": {
+              "quantity": "2"
+            }
+          }
+        ],
+        "location": "Synthetic site A",
+        "quantity": "2",
+        "revision": 3,
+        "confirmed": false,
+        "gross_vnd": 0,
+        "product_id": "a0219ec2-7f76-4eb6-a727-2b385e92a290",
+        "session_id": "4dbe7d6a950f5e433186176bfcf57d31f7e5e4d08b3e3cc456cf978d22958623",
+        "assignee_id": "f2e2dd09-7b17-40a7-92d0-48ac31ee5170",
+        "occurred_at": "2026-11-29T12:23:51.991161+00:00",
+        "refunded_vnd": 0,
+        "last_event_at": "2026-11-29T12:23:57.253210+00:00",
+        "required_date": "2026-12-01",
+        "landing_digest": "82c04e47f314148f226f9837445775d5e90dddd4615b616a1d1ac4abbadbd5b6",
+        "landing_source": {
+          "plan_id": "16de8258-5774-42c0-b763-0d3b0e771c1e",
+          "brand_id": "ce92d2ee-3905-4273-a4e9-12c6c432fb89",
+          "client_id": "8ca8f7be-41fb-45b6-afa7-ef15d1f0e5f7",
+          "tenant_id": "e0555335-c7eb-48e2-8eaa-db29ae7a0952",
+          "package_id": "58f43925-4f57-461c-baef-43f355f32ced",
+          "campaign_id": "f7198e0e-bdb7-412c-b0a1-439f24af26d6",
+          "document_id": "74561072-4b99-4ce4-8c49-3e6a79e9be0c",
+          "file_digest": "d09e9901b2f33a76a327de829ccf9630ba556bec60d2a41231a89e006f3bb26e",
+          "plan_digest": "8b4b7cba555f2363e119e40f3f8348404aa6733bbc2e2c18d97f2978a2565636",
+          "package_digest": "82c04e47f314148f226f9837445775d5e90dddd4615b616a1d1ac4abbadbd5b6",
+          "package_version": 1,
+          "studio_revision": 2,
+          "intake_contract_digest": "c2a11204cc85f3566f0900e8acc867678f3f23ffa1e3e4e17df288dd2061a0fd",
+          "storyboard_distribution": {
+            "id": "56aa5198-0240-46a6-b362-b57e3ac7397a",
+            "digest": "e65dbfbdc7be24d94f589bddc5cb8ba72caf85d144a6fc8c316c91eb67e2300e",
+            "run_id": "8767ea3b-6b3d-43af-933b-c4da27c8de5e",
+            "revision": 2,
+            "preview_qa": "af04f32d-8a3e-40ba-b752-5d4f80b7913b",
+            "preview_sha256": "079b7170b196636406e9b803fe78f4511dbc6e78623c1cefdb0248829c149937"
+          }
+        },
+        "sales_accepted": false,
+        "contact_purpose": "quote_request",
+        "landing_package": "58f43925-4f57-461c-baef-43f355f32ced",
+        "minimum_order_quantities": [
+          "5"
+        ]
+      },
+      "entity": "leads",
+      "origin": "landing",
+      "plan_id": "16de8258-5774-42c0-b763-0d3b0e771c1e",
+      "sequence": 14,
+      "desk_role": "sales_recipient",
+      "entity_id": "cc040f0f227f166ff5cb55d31b883c663e1bc84f3d5f2b9a0aea6feaffcdbfb1",
+      "campaign_id": "f7198e0e-bdb7-412c-b0a1-439f24af26d6",
+      "recorded_at": "2026-11-29T12:23:57.483405+00:00",
+      "intake_writer": "business-intake/1"
+    },
+    {
+      "id": "d4bb405f-a504-486b-852d-48ea66e116f3",
+      "actor": "e9006369-92de-4068-9ddf-7daf8f17e541",
+      "campaign_id": "f7198e0e-bdb7-412c-b0a1-439f24af26d6",
+      "plan_id": "16de8258-5774-42c0-b763-0d3b0e771c1e",
+      "entity": "leads",
+      "entity_id": "cc040f0f227f166ff5cb55d31b883c663e1bc84f3d5f2b9a0aea6feaffcdbfb1",
+      "recorded_at": "2026-11-29T12:23:57.803204+00:00",
+      "kind": "sales",
+      "desk_role": "marketing_operator",
+      "sequence": 15,
+      "step": "reassign",
+      "value": {
+        "id": "cc040f0f227f166ff5cb55d31b883c663e1bc84f3d5f2b9a0aea6feaffcdbfb1",
+        "unit": "box",
+        "state": "consulting",
+        "intake": {
+          "fields": [
+            {
+              "id": "box_count",
+              "type": "integer",
+              "unit": "box",
+              "label": "số hộp",
+              "maps_to": "quantity",
+              "maximum": 100,
+              "minimum": 1,
+              "required": true,
+              "unit_label": "hộp"
+            },
+            {
+              "id": "destination",
+              "type": "enum",
+              "label": "địa bàn",
+              "maps_to": "location",
+              "options": [
+                {
+                  "label": "Cơ sở thử A",
+                  "value": "north"
+                },
+                {
+                  "label": "Cơ sở thử B",
+                  "value": "south"
+                }
+              ],
+              "required": true
+            },
+            {
+              "id": "need_date",
+              "type": "enum",
+              "label": "thời điểm cần hàng",
+              "maps_to": "required_date",
+              "options": [
+                {
+                  "label": "Sau hai ngày",
+                  "value": "2"
+                },
+                {
+                  "label": "Sau một tuần",
+                  "value": "7"
+                }
+              ],
+              "required": true
+            }
+          ],
+          "mapped": {
+            "location": "north",
+            "quantity": 1,
+            "required_date": "2"
+          },
+          "answers": {
+            "box_count": 1,
+            "need_date": "2",
+            "destination": "north"
+          },
+          "consent": {
+            "granted": true,
+            "purpose": "quote_request"
+          },
+          "revision": 1,
+          "contract_digest": "c2a11204cc85f3566f0900e8acc867678f3f23ffa1e3e4e17df288dd2061a0fd"
+        },
+        "quoted": false,
+        "missing": [
+          "commercial_moq"
+        ],
+        "ordered": false,
+        "plan_id": "16de8258-5774-42c0-b763-0d3b0e771c1e",
+        "feedback": [
+          {
+            "at": "2026-11-29T12:23:57.253210+00:00",
+            "step": "consultation",
+            "text": "Two boxes requested. No exception has been approved.",
+            "actor": "f2e2dd09-7b17-40a7-92d0-48ac31ee5170",
+            "updated": {
+              "quantity": "2"
+            }
+          },
+          {
+            "step": "reassign",
+            "text": "Transfer this consultation to the second assigned staff member.",
+            "actor": "e9006369-92de-4068-9ddf-7daf8f17e541"
+          }
+        ],
+        "location": "Synthetic site A",
+        "quantity": "2",
+        "revision": 4,
+        "confirmed": false,
+        "gross_vnd": 0,
+        "product_id": "a0219ec2-7f76-4eb6-a727-2b385e92a290",
+        "session_id": "4dbe7d6a950f5e433186176bfcf57d31f7e5e4d08b3e3cc456cf978d22958623",
+        "assignee_id": "9cb0c85a-7947-450b-b0c6-90670e812227",
+        "occurred_at": "2026-11-29T12:23:51.991161+00:00",
+        "refunded_vnd": 0,
+        "last_event_at": "2026-11-29T12:23:57.767480+00:00",
+        "required_date": "2026-12-01",
+        "landing_digest": "82c04e47f314148f226f9837445775d5e90dddd4615b616a1d1ac4abbadbd5b6",
+        "landing_source": {
+          "plan_id": "16de8258-5774-42c0-b763-0d3b0e771c1e",
+          "brand_id": "ce92d2ee-3905-4273-a4e9-12c6c432fb89",
+          "client_id": "8ca8f7be-41fb-45b6-afa7-ef15d1f0e5f7",
+          "tenant_id": "e0555335-c7eb-48e2-8eaa-db29ae7a0952",
+          "package_id": "58f43925-4f57-461c-baef-43f355f32ced",
+          "campaign_id": "f7198e0e-bdb7-412c-b0a1-439f24af26d6",
+          "document_id": "74561072-4b99-4ce4-8c49-3e6a79e9be0c",
+          "file_digest": "d09e9901b2f33a76a327de829ccf9630ba556bec60d2a41231a89e006f3bb26e",
+          "plan_digest": "8b4b7cba555f2363e119e40f3f8348404aa6733bbc2e2c18d97f2978a2565636",
+          "package_digest": "82c04e47f314148f226f9837445775d5e90dddd4615b616a1d1ac4abbadbd5b6",
+          "package_version": 1,
+          "studio_revision": 2,
+          "intake_contract_digest": "c2a11204cc85f3566f0900e8acc867678f3f23ffa1e3e4e17df288dd2061a0fd",
+          "storyboard_distribution": {
+            "id": "56aa5198-0240-46a6-b362-b57e3ac7397a",
+            "digest": "e65dbfbdc7be24d94f589bddc5cb8ba72caf85d144a6fc8c316c91eb67e2300e",
+            "run_id": "8767ea3b-6b3d-43af-933b-c4da27c8de5e",
+            "revision": 2,
+            "preview_qa": "af04f32d-8a3e-40ba-b752-5d4f80b7913b",
+            "preview_sha256": "079b7170b196636406e9b803fe78f4511dbc6e78623c1cefdb0248829c149937"
+          }
+        },
+        "sales_accepted": false,
+        "contact_purpose": "quote_request",
+        "landing_package": "58f43925-4f57-461c-baef-43f355f32ced",
+        "minimum_order_quantities": [
+          "5"
+        ]
+      },
+      "intake_writer": "business-intake/1",
+      "origin": "landing"
+    },
+    {
+      "id": "b81143d1-6413-40fd-a24d-7557fcb3a5de",
+      "actor": "9cb0c85a-7947-450b-b0c6-90670e812227",
+      "campaign_id": "f7198e0e-bdb7-412c-b0a1-439f24af26d6",
+      "plan_id": "16de8258-5774-42c0-b763-0d3b0e771c1e",
+      "entity": "leads",
+      "entity_id": "cc040f0f227f166ff5cb55d31b883c663e1bc84f3d5f2b9a0aea6feaffcdbfb1",
+      "recorded_at": "2026-11-29T12:23:57.956260+00:00",
+      "kind": "consultation",
+      "desk_role": "sales_recipient",
+      "sequence": 16,
+      "step": "consultation",
+      "value": {
+        "id": "cc040f0f227f166ff5cb55d31b883c663e1bc84f3d5f2b9a0aea6feaffcdbfb1",
+        "unit": "box",
+        "state": "awaiting_assignment",
+        "intake": {
+          "fields": [
+            {
+              "id": "box_count",
+              "type": "integer",
+              "unit": "box",
+              "label": "số hộp",
+              "maps_to": "quantity",
+              "maximum": 100,
+              "minimum": 1,
+              "required": true,
+              "unit_label": "hộp"
+            },
+            {
+              "id": "destination",
+              "type": "enum",
+              "label": "địa bàn",
+              "maps_to": "location",
+              "options": [
+                {
+                  "label": "Cơ sở thử A",
+                  "value": "north"
+                },
+                {
+                  "label": "Cơ sở thử B",
+                  "value": "south"
+                }
+              ],
+              "required": true
+            },
+            {
+              "id": "need_date",
+              "type": "enum",
+              "label": "thời điểm cần hàng",
+              "maps_to": "required_date",
+              "options": [
+                {
+                  "label": "Sau hai ngày",
+                  "value": "2"
+                },
+                {
+                  "label": "Sau một tuần",
+                  "value": "7"
+                }
+              ],
+              "required": true
+            }
+          ],
+          "mapped": {
+            "location": "north",
+            "quantity": 1,
+            "required_date": "2"
+          },
+          "answers": {
+            "box_count": 1,
+            "need_date": "2",
+            "destination": "north"
+          },
+          "consent": {
+            "granted": true,
+            "purpose": "quote_request"
+          },
+          "revision": 1,
+          "contract_digest": "c2a11204cc85f3566f0900e8acc867678f3f23ffa1e3e4e17df288dd2061a0fd"
+        },
+        "quoted": false,
+        "missing": [],
+        "ordered": false,
+        "plan_id": "16de8258-5774-42c0-b763-0d3b0e771c1e",
+        "feedback": [
+          {
+            "at": "2026-11-29T12:23:57.253210+00:00",
+            "step": "consultation",
+            "text": "Two boxes requested. No exception has been approved.",
+            "actor": "f2e2dd09-7b17-40a7-92d0-48ac31ee5170",
+            "updated": {
+              "quantity": "2"
+            }
+          },
+          {
+            "step": "reassign",
+            "text": "Transfer this consultation to the second assigned staff member.",
+            "actor": "e9006369-92de-4068-9ddf-7daf8f17e541"
+          },
+          {
+            "step": "consultation",
+            "actor": "9cb0c85a-7947-450b-b0c6-90670e812227",
+            "text": "Buyer now requests five boxes at receiving bay B.",
+            "at": "2026-11-29T12:23:57.920957+00:00",
+            "updated": {
+              "quantity": "5",
+              "location": "Synthetic receiving bay B"
+            }
+          }
+        ],
+        "location": "Synthetic receiving bay B",
+        "quantity": "5",
+        "revision": 5,
+        "confirmed": false,
+        "gross_vnd": 0,
+        "product_id": "a0219ec2-7f76-4eb6-a727-2b385e92a290",
+        "session_id": "4dbe7d6a950f5e433186176bfcf57d31f7e5e4d08b3e3cc456cf978d22958623",
+        "assignee_id": "9cb0c85a-7947-450b-b0c6-90670e812227",
+        "occurred_at": "2026-11-29T12:23:51.991161+00:00",
+        "refunded_vnd": 0,
+        "last_event_at": "2026-11-29T12:23:57.920957+00:00",
+        "required_date": "2026-12-01",
+        "landing_digest": "82c04e47f314148f226f9837445775d5e90dddd4615b616a1d1ac4abbadbd5b6",
+        "landing_source": {
+          "plan_id": "16de8258-5774-42c0-b763-0d3b0e771c1e",
+          "brand_id": "ce92d2ee-3905-4273-a4e9-12c6c432fb89",
+          "client_id": "8ca8f7be-41fb-45b6-afa7-ef15d1f0e5f7",
+          "tenant_id": "e0555335-c7eb-48e2-8eaa-db29ae7a0952",
+          "package_id": "58f43925-4f57-461c-baef-43f355f32ced",
+          "campaign_id": "f7198e0e-bdb7-412c-b0a1-439f24af26d6",
+          "document_id": "74561072-4b99-4ce4-8c49-3e6a79e9be0c",
+          "file_digest": "d09e9901b2f33a76a327de829ccf9630ba556bec60d2a41231a89e006f3bb26e",
+          "plan_digest": "8b4b7cba555f2363e119e40f3f8348404aa6733bbc2e2c18d97f2978a2565636",
+          "package_digest": "82c04e47f314148f226f9837445775d5e90dddd4615b616a1d1ac4abbadbd5b6",
+          "package_version": 1,
+          "studio_revision": 2,
+          "intake_contract_digest": "c2a11204cc85f3566f0900e8acc867678f3f23ffa1e3e4e17df288dd2061a0fd",
+          "storyboard_distribution": {
+            "id": "56aa5198-0240-46a6-b362-b57e3ac7397a",
+            "digest": "e65dbfbdc7be24d94f589bddc5cb8ba72caf85d144a6fc8c316c91eb67e2300e",
+            "run_id": "8767ea3b-6b3d-43af-933b-c4da27c8de5e",
+            "revision": 2,
+            "preview_qa": "af04f32d-8a3e-40ba-b752-5d4f80b7913b",
+            "preview_sha256": "079b7170b196636406e9b803fe78f4511dbc6e78623c1cefdb0248829c149937"
+          }
+        },
+        "sales_accepted": false,
+        "contact_purpose": "quote_request",
+        "landing_package": "58f43925-4f57-461c-baef-43f355f32ced",
+        "minimum_order_quantities": [
+          "5"
+        ]
+      },
+      "intake_writer": "business-intake/1",
+      "origin": "landing"
+    },
+    {
+      "id": "7e6f9ca7-0c52-461f-acf3-8706a17080f8",
+      "actor": "e9006369-92de-4068-9ddf-7daf8f17e541",
+      "campaign_id": "f7198e0e-bdb7-412c-b0a1-439f24af26d6",
+      "plan_id": "16de8258-5774-42c0-b763-0d3b0e771c1e",
+      "entity": "leads",
+      "entity_id": "cc040f0f227f166ff5cb55d31b883c663e1bc84f3d5f2b9a0aea6feaffcdbfb1",
+      "recorded_at": "2026-11-29T12:23:58.151901+00:00",
+      "kind": "sales",
+      "desk_role": "marketing_operator",
+      "sequence": 17,
+      "step": "assign",
+      "value": {
+        "id": "cc040f0f227f166ff5cb55d31b883c663e1bc84f3d5f2b9a0aea6feaffcdbfb1",
+        "unit": "box",
+        "state": "assigned",
+        "intake": {
+          "fields": [
+            {
+              "id": "box_count",
+              "type": "integer",
+              "unit": "box",
+              "label": "số hộp",
+              "maps_to": "quantity",
+              "maximum": 100,
+              "minimum": 1,
+              "required": true,
+              "unit_label": "hộp"
+            },
+            {
+              "id": "destination",
+              "type": "enum",
+              "label": "địa bàn",
+              "maps_to": "location",
+              "options": [
+                {
+                  "label": "Cơ sở thử A",
+                  "value": "north"
+                },
+                {
+                  "label": "Cơ sở thử B",
+                  "value": "south"
+                }
+              ],
+              "required": true
+            },
+            {
+              "id": "need_date",
+              "type": "enum",
+              "label": "thời điểm cần hàng",
+              "maps_to": "required_date",
+              "options": [
+                {
+                  "label": "Sau hai ngày",
+                  "value": "2"
+                },
+                {
+                  "label": "Sau một tuần",
+                  "value": "7"
+                }
+              ],
+              "required": true
+            }
+          ],
+          "mapped": {
+            "location": "north",
+            "quantity": 1,
+            "required_date": "2"
+          },
+          "answers": {
+            "box_count": 1,
+            "need_date": "2",
+            "destination": "north"
+          },
+          "consent": {
+            "granted": true,
+            "purpose": "quote_request"
+          },
+          "revision": 1,
+          "contract_digest": "c2a11204cc85f3566f0900e8acc867678f3f23ffa1e3e4e17df288dd2061a0fd"
+        },
+        "quoted": false,
+        "missing": [],
+        "ordered": false,
+        "plan_id": "16de8258-5774-42c0-b763-0d3b0e771c1e",
+        "feedback": [
+          {
+            "at": "2026-11-29T12:23:57.253210+00:00",
+            "step": "consultation",
+            "text": "Two boxes requested. No exception has been approved.",
+            "actor": "f2e2dd09-7b17-40a7-92d0-48ac31ee5170",
+            "updated": {
+              "quantity": "2"
+            }
+          },
+          {
+            "step": "reassign",
+            "text": "Transfer this consultation to the second assigned staff member.",
+            "actor": "e9006369-92de-4068-9ddf-7daf8f17e541"
+          },
+          {
+            "at": "2026-11-29T12:23:57.920957+00:00",
+            "step": "consultation",
+            "text": "Buyer now requests five boxes at receiving bay B.",
+            "actor": "9cb0c85a-7947-450b-b0c6-90670e812227",
+            "updated": {
+              "location": "Synthetic receiving bay B",
+              "quantity": "5"
+            }
+          }
+        ],
+        "location": "Synthetic receiving bay B",
+        "quantity": "5",
+        "revision": 6,
+        "confirmed": false,
+        "gross_vnd": 0,
+        "product_id": "a0219ec2-7f76-4eb6-a727-2b385e92a290",
+        "session_id": "4dbe7d6a950f5e433186176bfcf57d31f7e5e4d08b3e3cc456cf978d22958623",
+        "assignee_id": "9cb0c85a-7947-450b-b0c6-90670e812227",
+        "occurred_at": "2026-11-29T12:23:51.991161+00:00",
+        "refunded_vnd": 0,
+        "last_event_at": "2026-11-29T12:23:58.061527+00:00",
+        "required_date": "2026-12-01",
+        "landing_digest": "82c04e47f314148f226f9837445775d5e90dddd4615b616a1d1ac4abbadbd5b6",
+        "landing_source": {
+          "plan_id": "16de8258-5774-42c0-b763-0d3b0e771c1e",
+          "brand_id": "ce92d2ee-3905-4273-a4e9-12c6c432fb89",
+          "client_id": "8ca8f7be-41fb-45b6-afa7-ef15d1f0e5f7",
+          "tenant_id": "e0555335-c7eb-48e2-8eaa-db29ae7a0952",
+          "package_id": "58f43925-4f57-461c-baef-43f355f32ced",
+          "campaign_id": "f7198e0e-bdb7-412c-b0a1-439f24af26d6",
+          "document_id": "74561072-4b99-4ce4-8c49-3e6a79e9be0c",
+          "file_digest": "d09e9901b2f33a76a327de829ccf9630ba556bec60d2a41231a89e006f3bb26e",
+          "plan_digest": "8b4b7cba555f2363e119e40f3f8348404aa6733bbc2e2c18d97f2978a2565636",
+          "package_digest": "82c04e47f314148f226f9837445775d5e90dddd4615b616a1d1ac4abbadbd5b6",
+          "package_version": 1,
+          "studio_revision": 2,
+          "intake_contract_digest": "c2a11204cc85f3566f0900e8acc867678f3f23ffa1e3e4e17df288dd2061a0fd",
+          "storyboard_distribution": {
+            "id": "56aa5198-0240-46a6-b362-b57e3ac7397a",
+            "digest": "e65dbfbdc7be24d94f589bddc5cb8ba72caf85d144a6fc8c316c91eb67e2300e",
+            "run_id": "8767ea3b-6b3d-43af-933b-c4da27c8de5e",
+            "revision": 2,
+            "preview_qa": "af04f32d-8a3e-40ba-b752-5d4f80b7913b",
+            "preview_sha256": "079b7170b196636406e9b803fe78f4511dbc6e78623c1cefdb0248829c149937"
+          }
+        },
+        "sales_accepted": false,
+        "contact_purpose": "quote_request",
+        "landing_package": "58f43925-4f57-461c-baef-43f355f32ced",
+        "minimum_order_quantities": [
+          "5"
+        ]
+      },
+      "intake_writer": "business-intake/1",
+      "origin": "landing"
+    },
+    {
+      "id": "0ab77de4-9679-4f0b-bd8c-6a4d40051663",
+      "actor": "9cb0c85a-7947-450b-b0c6-90670e812227",
+      "campaign_id": "f7198e0e-bdb7-412c-b0a1-439f24af26d6",
+      "plan_id": "16de8258-5774-42c0-b763-0d3b0e771c1e",
+      "entity": "leads",
+      "entity_id": "cc040f0f227f166ff5cb55d31b883c663e1bc84f3d5f2b9a0aea6feaffcdbfb1",
+      "recorded_at": "2026-11-29T12:23:58.210918+00:00",
+      "kind": "sales",
+      "desk_role": "sales_recipient",
+      "sequence": 18,
+      "step": "accept",
+      "value": {
+        "id": "cc040f0f227f166ff5cb55d31b883c663e1bc84f3d5f2b9a0aea6feaffcdbfb1",
+        "unit": "box",
+        "state": "accepted",
+        "intake": {
+          "fields": [
+            {
+              "id": "box_count",
+              "type": "integer",
+              "unit": "box",
+              "label": "số hộp",
+              "maps_to": "quantity",
+              "maximum": 100,
+              "minimum": 1,
+              "required": true,
+              "unit_label": "hộp"
+            },
+            {
+              "id": "destination",
+              "type": "enum",
+              "label": "địa bàn",
+              "maps_to": "location",
+              "options": [
+                {
+                  "label": "Cơ sở thử A",
+                  "value": "north"
+                },
+                {
+                  "label": "Cơ sở thử B",
+                  "value": "south"
+                }
+              ],
+              "required": true
+            },
+            {
+              "id": "need_date",
+              "type": "enum",
+              "label": "thời điểm cần hàng",
+              "maps_to": "required_date",
+              "options": [
+                {
+                  "label": "Sau hai ngày",
+                  "value": "2"
+                },
+                {
+                  "label": "Sau một tuần",
+                  "value": "7"
+                }
+              ],
+              "required": true
+            }
+          ],
+          "mapped": {
+            "location": "north",
+            "quantity": 1,
+            "required_date": "2"
+          },
+          "answers": {
+            "box_count": 1,
+            "need_date": "2",
+            "destination": "north"
+          },
+          "consent": {
+            "granted": true,
+            "purpose": "quote_request"
+          },
+          "revision": 1,
+          "contract_digest": "c2a11204cc85f3566f0900e8acc867678f3f23ffa1e3e4e17df288dd2061a0fd"
+        },
+        "quoted": false,
+        "missing": [],
+        "ordered": false,
+        "plan_id": "16de8258-5774-42c0-b763-0d3b0e771c1e",
+        "feedback": [
+          {
+            "at": "2026-11-29T12:23:57.253210+00:00",
+            "step": "consultation",
+            "text": "Two boxes requested. No exception has been approved.",
+            "actor": "f2e2dd09-7b17-40a7-92d0-48ac31ee5170",
+            "updated": {
+              "quantity": "2"
+            }
+          },
+          {
+            "step": "reassign",
+            "text": "Transfer this consultation to the second assigned staff member.",
+            "actor": "e9006369-92de-4068-9ddf-7daf8f17e541"
+          },
+          {
+            "at": "2026-11-29T12:23:57.920957+00:00",
+            "step": "consultation",
+            "text": "Buyer now requests five boxes at receiving bay B.",
+            "actor": "9cb0c85a-7947-450b-b0c6-90670e812227",
+            "updated": {
+              "location": "Synthetic receiving bay B",
+              "quantity": "5"
+            }
+          },
+          {
+            "step": "accept",
+            "text": "Reviewed corrected quantity, site and request.",
+            "actor": "9cb0c85a-7947-450b-b0c6-90670e812227"
+          }
+        ],
+        "location": "Synthetic receiving bay B",
+        "quantity": "5",
+        "revision": 7,
+        "confirmed": false,
+        "gross_vnd": 0,
+        "product_id": "a0219ec2-7f76-4eb6-a727-2b385e92a290",
+        "session_id": "4dbe7d6a950f5e433186176bfcf57d31f7e5e4d08b3e3cc456cf978d22958623",
+        "assignee_id": "9cb0c85a-7947-450b-b0c6-90670e812227",
+        "occurred_at": "2026-11-29T12:23:51.991161+00:00",
+        "refunded_vnd": 0,
+        "last_event_at": "2026-11-29T12:23:58.182885+00:00",
+        "required_date": "2026-12-01",
+        "landing_digest": "82c04e47f314148f226f9837445775d5e90dddd4615b616a1d1ac4abbadbd5b6",
+        "landing_source": {
+          "plan_id": "16de8258-5774-42c0-b763-0d3b0e771c1e",
+          "brand_id": "ce92d2ee-3905-4273-a4e9-12c6c432fb89",
+          "client_id": "8ca8f7be-41fb-45b6-afa7-ef15d1f0e5f7",
+          "tenant_id": "e0555335-c7eb-48e2-8eaa-db29ae7a0952",
+          "package_id": "58f43925-4f57-461c-baef-43f355f32ced",
+          "campaign_id": "f7198e0e-bdb7-412c-b0a1-439f24af26d6",
+          "document_id": "74561072-4b99-4ce4-8c49-3e6a79e9be0c",
+          "file_digest": "d09e9901b2f33a76a327de829ccf9630ba556bec60d2a41231a89e006f3bb26e",
+          "plan_digest": "8b4b7cba555f2363e119e40f3f8348404aa6733bbc2e2c18d97f2978a2565636",
+          "package_digest": "82c04e47f314148f226f9837445775d5e90dddd4615b616a1d1ac4abbadbd5b6",
+          "package_version": 1,
+          "studio_revision": 2,
+          "intake_contract_digest": "c2a11204cc85f3566f0900e8acc867678f3f23ffa1e3e4e17df288dd2061a0fd",
+          "storyboard_distribution": {
+            "id": "56aa5198-0240-46a6-b362-b57e3ac7397a",
+            "digest": "e65dbfbdc7be24d94f589bddc5cb8ba72caf85d144a6fc8c316c91eb67e2300e",
+            "run_id": "8767ea3b-6b3d-43af-933b-c4da27c8de5e",
+            "revision": 2,
+            "preview_qa": "af04f32d-8a3e-40ba-b752-5d4f80b7913b",
+            "preview_sha256": "079b7170b196636406e9b803fe78f4511dbc6e78623c1cefdb0248829c149937"
+          }
+        },
+        "sales_accepted": true,
+        "contact_purpose": "quote_request",
+        "landing_package": "58f43925-4f57-461c-baef-43f355f32ced",
+        "minimum_order_quantities": [
+          "5"
+        ]
+      },
+      "intake_writer": "business-intake/1",
+      "origin": "landing"
+    }
+  ],
+  "grants": [
+    {
+      "id": "dd04e571-d418-4648-a628-0e9a9c04bac0",
+      "campaign_id": "f7198e0e-bdb7-412c-b0a1-439f24af26d6",
+      "subject": "f2e2dd09-7b17-40a7-92d0-48ac31ee5170",
+      "role": "sales_recipient",
+      "enabled": true,
+      "membership_epoch": 0,
+      "revision": 1,
+      "actor": "72534a7e-d24f-4a81-a729-d4affa399129",
+      "at": "2026-11-29T12:23:54.119877+00:00"
+    },
+    {
+      "id": "d5820545-25a4-4862-9956-63fd7c83b2c3",
+      "campaign_id": "f7198e0e-bdb7-412c-b0a1-439f24af26d6",
+      "subject": "9cb0c85a-7947-450b-b0c6-90670e812227",
+      "role": "sales_recipient",
+      "enabled": true,
+      "membership_epoch": 0,
+      "revision": 1,
+      "actor": "72534a7e-d24f-4a81-a729-d4affa399129",
+      "at": "2026-11-29T12:23:54.181886+00:00"
+    }
+  ],
+  "plan": {
+    "id": "16de8258-5774-42c0-b763-0d3b0e771c1e",
+    "revision": 1,
+    "digest": "8b4b7cba555f2363e119e40f3f8348404aa6733bbc2e2c18d97f2978a2565636",
+    "approval": {
+      "actor": "72534a7e-d24f-4a81-a729-d4affa399129",
+      "receipt": "dcdd8082-fae2-4db3-86e1-48884c4eec94",
+      "at": "2026-11-29T19:23:39.009562+07:00"
+    },
+    "product_id": "a0219ec2-7f76-4eb6-a727-2b385e92a290",
+    "selling_unit": "box",
+    "landing_manifest": {
+      "id": "2135f60f-7496-4295-be08-9dfac2656e84",
+      "digest": "3972811c3fe5048edbf33be723ccf64f7d839fba23c81a6b5854fbde3b745992",
+      "brief_id": "16693626-ff96-46aa-a860-157c0036b269",
+      "workflow": "WF-13/landing-seo-draft@6"
+    }
+  },
+  "intake_contract": {
+    "unit": "box",
+    "action": "rfq",
+    "digest": "c2a11204cc85f3566f0900e8acc867678f3f23ffa1e3e4e17df288dd2061a0fd",
+    "fields": [
+      {
+        "id": "box_count",
+        "type": "integer",
+        "unit": "box",
+        "label": "số hộp",
+        "maps_to": "quantity",
+        "maximum": 100,
+        "minimum": 1,
+        "required": true,
+        "unit_label": "hộp"
+      },
+      {
+        "id": "destination",
+        "type": "enum",
+        "label": "địa bàn",
+        "maps_to": "location",
+        "options": [
+          {
+            "label": "Cơ sở thử A",
+            "value": "north"
+          },
+          {
+            "label": "Cơ sở thử B",
+            "value": "south"
+          }
+        ],
+        "required": true
+      },
+      {
+        "id": "need_date",
+        "type": "enum",
+        "label": "thời điểm cần hàng",
+        "maps_to": "required_date",
+        "options": [
+          {
+            "label": "Sau hai ngày",
+            "value": "2"
+          },
+          {
+            "label": "Sau một tuần",
+            "value": "7"
+          }
+        ],
+        "required": true
+      }
+    ],
+    "locale": "vi-VN",
+    "source": {
+      "id": "2135f60f-7496-4295-be08-9dfac2656e84",
+      "digest": "3972811c3fe5048edbf33be723ccf64f7d839fba23c81a6b5854fbde3b745992",
+      "brief_id": "16693626-ff96-46aa-a860-157c0036b269",
+      "workflow": "WF-13/landing-seo-draft@6"
+    },
+    "consent": {
+      "label": "Tôi đồng ý gửi yêu cầu thử cho bộ phận phụ trách.",
+      "purpose": "quote_request",
+      "required": true
+    },
+    "plan_id": "16de8258-5774-42c0-b763-0d3b0e771c1e",
+    "subject": "a0219ec2-7f76-4eb6-a727-2b385e92a290",
+    "version": "business-intake/1",
+    "revision": 1,
+    "selection": "journey_defaults",
+    "qualification": {
+      "accept_inquiries": true,
+      "minimum_order_quantities": [
+        "5"
+      ]
+    },
+    "measurement_digest": null
+  },
+  "measurement": {
+    "received": {
+      "version": "intake-funnel/2",
+      "contract_digest": "c2a11204cc85f3566f0900e8acc867678f3f23ffa1e3e4e17df288dd2061a0fd",
+      "window": "approved_plan_lifetime",
+      "action": "rfq",
+      "landing_visits": 1,
+      "valid_submissions": 1,
+      "manual_requests": 0,
+      "inquiries": 1,
+      "qualified_rfqs": 0,
+      "sales_accepted": 0,
+      "quotes_issued": 0,
+      "orders": 0,
+      "confirmed_revenue_vnd": 0,
+      "current_states": {
+        "received": 1
+      },
+      "qualified_quotes": 0
+    },
+    "ready": {
+      "version": "intake-funnel/2",
+      "contract_digest": "c2a11204cc85f3566f0900e8acc867678f3f23ffa1e3e4e17df288dd2061a0fd",
+      "window": "approved_plan_lifetime",
+      "action": "rfq",
+      "landing_visits": 1,
+      "valid_submissions": 1,
+      "manual_requests": 0,
+      "inquiries": 1,
+      "qualified_rfqs": 1,
+      "sales_accepted": 0,
+      "quotes_issued": 0,
+      "orders": 0,
+      "confirmed_revenue_vnd": 0,
+      "current_states": {
+        "awaiting_assignment": 1
+      },
+      "qualified_quotes": 1
+    },
+    "accepted": {
+      "version": "intake-funnel/2",
+      "contract_digest": "c2a11204cc85f3566f0900e8acc867678f3f23ffa1e3e4e17df288dd2061a0fd",
+      "window": "approved_plan_lifetime",
+      "action": "rfq",
+      "landing_visits": 1,
+      "valid_submissions": 1,
+      "manual_requests": 0,
+      "inquiries": 1,
+      "qualified_rfqs": 1,
+      "sales_accepted": 1,
+      "quotes_issued": 0,
+      "orders": 0,
+      "confirmed_revenue_vnd": 0,
+      "current_states": {
+        "accepted": 1
+      },
+      "qualified_quotes": 1
+    },
+    "primary": null
+  }
+}

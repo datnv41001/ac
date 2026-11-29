@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf8'?>
+<testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="27.939" timestamp="2026-11-29T19:23:31.450264+07:00"><testcase classname="tests.test_sales_journey_reliability" name="test_scoped_rfq_from_marketing_to_sales_acceptance" time="27.722" /></testsuite></testsuites>

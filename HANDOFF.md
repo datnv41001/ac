@@ -1,5 +1,9 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**AMC-SALES-RELIABILITY-01 · bàn giao từ main sau #71.** Merge `88af810a71363b3a1e06e1ded04dfbc3598c2da7` có đúng hai parent và tree `1f785a489e3f5e9327a915cb9ccb6505e61a9db5`. Người tiếp quản bắt đầu từ [hành trình Inquiry → Sales và chẩn đoán R64-02](docs/evaluation/sales-reliability/README.md). [Chứng nhận main #71](docs/evaluation/sales-reliability/MAIN-71.md) · [Runbook cutover Guide](https://github.com/datnv41001/ai-company/pull/71)
+
+**Điểm dừng của vòng Sales.** Giao [journal và đối chứng](docs/evaluation/sales-reliability/README.md) cho Independent Reviewer. Giữ R64-02 mở. Vòng sau cần quyết định giới hạn tài nguyên trước khi đo tải renderer; vòng practitioner cần người có thẩm quyền duyệt consent, giờ công và chi phí. [Kế hoạch vận hành](docs/evaluation/sales-reliability/OPERATIONS.md) · [AI, tri thức và pilot](docs/evaluation/sales-reliability/READINESS.md)
+
 **WF-06/1 · đã merge nội bộ tại `3d56073f`.** Người tiếp quản vòng qualification bắt đầu tại [hồ sơ AMC-GUIDE-QUAL-01](docs/evaluation/guide-qualification/README.md) và [chứng nhận main #70](docs/evaluation/guide-qualification/MAIN-70.md).
 
 **Lịch sử triển khai #70.** Main sau #69 là `1ae4dc24dcae20c13d64f6dfaf887a03af48e6e3`. Release mới dùng Strategy receipt để tạo guide trên trang sản phẩm cho đúng người nhận in-house. Đọc hướng dẫn cấu hình, nguồn đủ điều kiện, bằng chứng hai brief và cách rollback trước khi tiếp quản. [Hồ sơ Product Guide](docs/evaluation/product-guide/README.md) · [Chứng nhận merge #69](docs/evaluation/product-guide/MAIN-69.md)
