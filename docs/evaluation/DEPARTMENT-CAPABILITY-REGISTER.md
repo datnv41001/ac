@@ -1,6 +1,8 @@
 # Sổ năng lực phòng Marketing
 
-**WF-06/1 · qualification nghiệp vụ còn mở.** Hai fixture VI/EN tách lựa chọn tiêu đề/bố cục khỏi các bước, qualifier và CTA được ghép từ nguồn. Một checklist hợp lệ theo schema vẫn không đáp ứng yêu cầu đánh số của brief VI. Giá trị tăng thêm của model, số phút editor tiết kiệm và khả năng làm đúng của người đọc chưa được đo. Chưa ghi guide vào North Star. [Đối chứng ba phương án](guide-qualification/quality/COMPARISON.md) · [Rubric cho editor và người đọc](guide-qualification/quality/RUBRIC.md)
+**Marketing → Sales Operations · kiểm định nội bộ trên PostgreSQL.** Nhân viên điều phối nhận inquiry có nguồn và consent, chuyển ca dưới MOQ để tư vấn, rồi phân công khi người phụ trách đã bổ sung đủ dữ kiện. Nhân viên Sales tiếp nhận qua Desk theo quyền hiện tại. Bằng chứng kết thúc tại receipt tiếp nhận tổng hợp. Tỷ lệ chuyển đổi thực, thời gian tiết kiệm, báo giá, đơn hàng và doanh thu thực vẫn cần kiểm định nghiệp vụ. [Hành trình và đối chứng](sales-reliability/README.md)
+
+**WF-06/1 · Content QA đạt nội bộ; qualification nghiệp vụ còn mở.** Giá trị AI chưa đo, pilot dùng composer và bản nháp hỗ trợ ở mức PROPOSED. Giữ các giới hạn ngôn ngữ, thứ tự và cỡ mẫu. [Bằng chứng và gate](https://github.com/datnv41001/ai-company/pull/71)
 
 **Content · guide nội bộ trên trang sản phẩm, đã merge #70.** WF-06/1 tạo một bản hướng dẫn từ những bước đã được nguồn có thẩm quyền khai báo. Worker Content chọn cách trình bày. Editor biên tập và reviewer đối chiếu bản hiện tại. Thiếu quy trình dùng sản phẩm thì dừng trước queue. Phạm vi là fixture nội bộ và phản hồi worker được kiểm soát. [Contract và bằng chứng](product-guide/README.md)
 

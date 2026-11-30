@@ -1,0 +1,141 @@
+{
+  "baseline": "88af810a71363b3a1e06e1ded04dfbc3598c2da7",
+  "scope": "All changed Git blobs except this manifest",
+  "files": [
+    {
+      "path": "HANDOFF.md",
+      "bytes": 144970,
+      "sha256": "cd6be8adeca741b66a27658c1fc45e8f33781cd0a616ace9fe47a77caa35fcd9"
+    },
+    {
+      "path": "docs/IMPLEMENTATION_STATUS.md",
+      "bytes": 30210,
+      "sha256": "5ba597310d24d73d070c4970716e2d7942dd041e6f51a79d3ac788670132a052"
+    },
+    {
+      "path": "docs/SECURITY_AND_GA_BLOCKERS.md",
+      "bytes": 13885,
+      "sha256": "7238d565085b69a85774c984f87bc550c034585ddc4669b5b9bf3d2cf59d65bd"
+    },
+    {
+      "path": "docs/evaluation/DEPARTMENT-CAPABILITY-REGISTER.md",
+      "bytes": 17176,
+      "sha256": "1f3cbaaf30598c0b239a90205752486d5b9ea0bcf241b8618d9c6e66caf3aba0"
+    },
+    {
+      "path": "docs/evaluation/sales-reliability/MAIN-71.md",
+      "bytes": 2669,
+      "sha256": "a2ecac84f3bc768f0618f39437302d130d0ed0151518fad175e9cdfecb719451"
+    },
+    {
+      "path": "docs/evaluation/sales-reliability/OPERATIONS.md",
+      "bytes": 15401,
+      "sha256": "371a4fbce23b0c4bef6e6660ba2276d55aecf7e361201e44d1fcc040d336dd49"
+    },
+    {
+      "path": "docs/evaluation/sales-reliability/READINESS.md",
+      "bytes": 5561,
+      "sha256": "31b8b95122d5ce88312c85d2193ee603c9d9f4c0e7dc91cf9a2635331c3ecfae"
+    },
+    {
+      "path": "docs/evaluation/sales-reliability/README.md",
+      "bytes": 7677,
+      "sha256": "ebd5e2603667cc52f4c5da7040ddf3657e50f274cfc1514786b1c87e28e9dddf"
+    },
+    {
+      "path": "docs/evaluation/sales-reliability/REGRESSION.md",
+      "bytes": 1514,
+      "sha256": "0c1cec5d768e46beb256f8dcbd2f7a5ddb95c9f3387b28820ab7e4b36e3d0aa2"
+    },
+    {
+      "path": "docs/evaluation/sales-reliability/diagnostic/README.md",
+      "bytes": 8281,
+      "sha256": "afeb62a933bfd1456dfd0489d2dea11e75ff8c0b94735e8de34987f1c2580540"
+    },
+    {
+      "path": "docs/evaluation/sales-reliability/diagnostic/windows-natural-01.xml",
+      "bytes": 334,
+      "sha256": "0076cf87a4cda6908143e5560db92bf1d20ffacd2bb507b8ea2b9c8995b68ea8"
+    },
+    {
+      "path": "docs/evaluation/sales-reliability/diagnostic/windows-natural-02.json",
+      "bytes": 7689,
+      "sha256": "2f6f07e1e8249214df1362bc219dd381ee8f168aca8b4e7917b3ebd836a33ca2"
+    },
+    {
+      "path": "docs/evaluation/sales-reliability/diagnostic/windows-natural-03.json",
+      "bytes": 9087,
+      "sha256": "e92482f31e1a9411def26620a036fc06af021bb694f29459508df3792ae2999d"
+    },
+    {
+      "path": "docs/evaluation/sales-reliability/diagnostic/windows-natural-04.json",
+      "bytes": 3950,
+      "sha256": "3e95fd5594bbf47101be4b69b00c5167d9a2fa589de749c5e1f7f78642f221e8"
+    },
+    {
+      "path": "docs/evaluation/sales-reliability/full-regression.xml",
+      "bytes": 115966,
+      "sha256": "b82dbc8fd89b0dff58307044ce208d6afecc3f84b46c75de95f1927de5a5dd19"
+    },
+    {
+      "path": "docs/evaluation/sales-reliability/journey/README.md",
+      "bytes": 8478,
+      "sha256": "12b1a8de19e65e758e2d16db914ffdfb11821781e5533479718c0202d03c51af"
+    },
+    {
+      "path": "docs/evaluation/sales-reliability/journey/disconnect-pass.xml",
+      "bytes": 358,
+      "sha256": "33e87b3b3d49f4a32f332bae9ed6771a43b634a9987a94baea59879f5fc283a7"
+    },
+    {
+      "path": "docs/evaluation/sales-reliability/journey/first-pass.xml",
+      "bytes": 358,
+      "sha256": "0dc2cf7e1c257f49cead6fb5e54d5cb1b36cdefc970ba48d0f57267e67a8779c"
+    },
+    {
+      "path": "docs/evaluation/sales-reliability/journey/journey.json",
+      "bytes": 46515,
+      "sha256": "d01d15601f962851039c0e4f2b23226420605e2abe714338e8adc193b9afeec9"
+    },
+    {
+      "path": "docs/evaluation/sales-reliability/journey/junit.xml",
+      "bytes": 358,
+      "sha256": "7963453ab4482ed2ec895deb8e47a87a15e7c5fd7798b1450c3492635df59e41"
+    },
+    {
+      "path": "docs/evaluation/sales-reliability/journey/negative-matrix.json",
+      "bytes": 7413,
+      "sha256": "1554b3bef224797f9398e057ae4dd43e42c460ac611d0248b8fe0f0eb3320652"
+    },
+    {
+      "path": "docs/evaluation/sales-reliability/journey/setup-failed.xml",
+      "bytes": 654,
+      "sha256": "4974568e858afbb054a7c213fe146d2804aaf7695f88d570bf54d4eaf795fc1f"
+    },
+    {
+      "path": "docs/evaluation/sales-reliability/mailbox-restart.json",
+      "bytes": 1030,
+      "sha256": "c3fe41aafe3a631bfcd9c82245cb631526e5ec04b36fcd5f65b0d32c555ab0e7"
+    },
+    {
+      "path": "docs/evaluation/sales-reliability/main-ci.json",
+      "bytes": 6859,
+      "sha256": "5d602cf20331b54469f2ce7eb4f98cea472ba61648d78cc3da091d1a3f837a5a"
+    },
+    {
+      "path": "tests/check_sales_diagnostic.py",
+      "bytes": 9468,
+      "sha256": "02949c15c16843d09919d6bb62db48b62757f5173df2dc25261389dd823691a9"
+    },
+    {
+      "path": "tests/test_guide_dispatcher_restart.py",
+      "bytes": 5066,
+      "sha256": "8d2fdcb59906dad827b45f4ce48e8c8f7761fea3f68f167028e8fd945dc4d956"
+    },
+    {
+      "path": "tests/test_sales_journey_reliability.py",
+      "bytes": 22317,
+      "sha256": "e548a38c86c8cb811de58c19b6a09420bd9909020ac19b4a58cf3980524a532e"
+    }
+  ]
+}

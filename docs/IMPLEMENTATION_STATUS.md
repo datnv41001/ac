@@ -1,6 +1,8 @@
 # Trạng thái hiện thực và nghiệm thu V1
 
-**AMC-GUIDE-QUAL-01 · đang bàn giao cho Independent Review.** Hai fixture đủ nguồn cho thấy tác động riêng của tiêu đề và bố cục. PostgreSQL đã được kiểm với hai thứ tự commit khi worker báo kết quả và chủ nguồn thu hồi quyền. Sự chấp nhận của người thực hành, thời gian tiết kiệm và hiệu quả Marketing còn chờ pilot được phê duyệt. [Từng finding, trạng thái và đường tái lập](evaluation/guide-qualification/README.md)
+**AMC-SALES-RELIABILITY-01 · chờ Independent Review.** Trên dữ liệu tổng hợp, inquiry một hộp được chuyển tư vấn. Cập nhật lên hai hộp vẫn thiếu MOQ. Sau khi bổ sung đủ năm hộp trên cùng inquiry, Marketing phân công và đúng người nhận Sales mới có thể tiếp nhận. Journal ghi riêng từng quyết định. Chưa đo kết quả của Sales thực tế. [Bản giao và cách kiểm lại](evaluation/sales-reliability/README.md)
+
+**AMC-GUIDE-QUAL-01 · PASS kỹ thuật nội bộ, đã merge #71.** Push head, PR head và trial đều đạt 836, skip 2, gồm đủ 12 ca qualification mới. Pilot nghiệp vụ vẫn PROPOSED. [CI và phạm vi trên main sau merge](evaluation/sales-reliability/MAIN-71.md)
 
 **AMC-CONTENT-GUIDE-01 · đã merge nội bộ tại #70.** Trong fixture được kiểm, Content lead nhận đúng work order, chạy worker nội bộ, biên tập bản hướng dẫn và chuyển cho QA độc lập. Guide chưa đạt nghiệm thu người dùng thực hoặc kết quả kinh doanh. [Phạm vi và nguồn chứng minh](evaluation/product-guide/README.md)
 

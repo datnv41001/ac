@@ -1,0 +1,277 @@
+{
+  "scope": {
+    "tenant_id": "e0555335-c7eb-48e2-8eaa-db29ae7a0952",
+    "client_id": "8ca8f7be-41fb-45b6-afa7-ef15d1f0e5f7",
+    "brand_id": "ce92d2ee-3905-4273-a4e9-12c6c432fb89",
+    "campaign_id": "f7198e0e-bdb7-412c-b0a1-439f24af26d6"
+  },
+  "inquiry": "cc040f0f227f166ff5cb55d31b883c663e1bc84f3d5f2b9a0aea6feaffcdbfb1",
+  "checks": [
+    {
+      "case": "wrong_client",
+      "http": 404,
+      "detail": "Knowledge resource not found",
+      "journal_delta": 0
+    },
+    {
+      "case": "wrong_brand",
+      "http": 404,
+      "detail": "Knowledge resource not found",
+      "journal_delta": 0
+    },
+    {
+      "case": "wrong_campaign",
+      "http": 404,
+      "detail": "Knowledge resource not found",
+      "journal_delta": 0
+    },
+    {
+      "case": "foreign_tenant_session",
+      "http": 404,
+      "detail": "Resource not found",
+      "journal_delta": 0
+    },
+    {
+      "case": "unsigned_commercial_plan",
+      "http": 409,
+      "detail": "Campaign has no approved plan",
+      "journal_delta": 0
+    },
+    {
+      "case": "wrong_selling_unit",
+      "http": 409,
+      "detail": "Product and selling unit must match the approved plan",
+      "journal_delta": 0
+    },
+    {
+      "case": "fractional_box",
+      "http": 409,
+      "detail": "This approved selling unit requires a whole quantity",
+      "journal_delta": 0
+    },
+    {
+      "case": "negative_quantity",
+      "http": 422,
+      "detail": [
+        {
+          "field": [
+            "body",
+            "rfq",
+            "quantity"
+          ],
+          "rule": "greater_than"
+        }
+      ],
+      "journal_delta": 0
+    },
+    {
+      "case": "zero_quantity",
+      "http": 422,
+      "detail": [
+        {
+          "field": [
+            "body",
+            "rfq",
+            "quantity"
+          ],
+          "rule": "greater_than"
+        }
+      ],
+      "journal_delta": 0
+    },
+    {
+      "case": "duplicate_inquiry_new_key",
+      "http": 409,
+      "detail": "RFQ identifier already exists; use the original request or correct the existing lead",
+      "journal_delta": 0
+    },
+    {
+      "case": "assign_below_moq",
+      "http": 409,
+      "detail": "Invalid or out-of-order Sales transition",
+      "journal_delta": 0
+    },
+    {
+      "case": "identical_duplicate",
+      "request_id": "00377e19622e4fc39cb219405b657cdf",
+      "receipt": "3d0922e0-7ff0-437c-a123-e76a59b04b00",
+      "additional_rows": 0
+    },
+    {
+      "case": "duplicate_changed_payload",
+      "http": 409,
+      "detail": "Request already used for another business decision",
+      "journal_delta": 0
+    },
+    {
+      "case": "wrong_state_consulting_accept",
+      "http": 409,
+      "detail": "Invalid or out-of-order Sales transition",
+      "journal_delta": 0
+    },
+    {
+      "case": "wrong_state_consulting_quote",
+      "http": 409,
+      "detail": "Invalid or out-of-order Sales transition",
+      "journal_delta": 0
+    },
+    {
+      "case": "wrong_state_consulting_order",
+      "http": 409,
+      "detail": "Invalid or out-of-order Sales transition",
+      "journal_delta": 0
+    },
+    {
+      "case": "wrong_assignee",
+      "http": 404,
+      "detail": "Knowledge resource not found",
+      "journal_delta": 0
+    },
+    {
+      "case": "unapproved_moq_exception",
+      "http": 422,
+      "detail": [
+        {
+          "field": [
+            "body",
+            "consultation",
+            "override_moq"
+          ],
+          "rule": "extra_forbidden"
+        }
+      ],
+      "journal_delta": 0
+    },
+    {
+      "case": "lost_response_tcp_replay",
+      "request_id": "67b84e89582f44ed926619e66212a11c",
+      "receipt": "0df3d9bd-2c19-49f6-bdee-03fe0964483f",
+      "response_bytes_read_before_close": 0,
+      "observed_revision_before_replay": 3,
+      "additional_rows": 0
+    },
+    {
+      "case": "former_assignee_replay",
+      "http": 404,
+      "detail": "Knowledge resource not found",
+      "journal_delta": 0
+    },
+    {
+      "case": "stale_route_revision",
+      "http": 409,
+      "detail": "The business case revision changed; reload the inbox",
+      "journal_delta": 0
+    },
+    {
+      "case": "earlier_valid_state",
+      "http": 409,
+      "detail": "Invalid or out-of-order Sales transition",
+      "journal_delta": 0
+    },
+    {
+      "case": "future_event",
+      "http": 409,
+      "detail": "A received event cannot occur in the future",
+      "journal_delta": 0
+    },
+    {
+      "case": "concurrent_accepts",
+      "staged_waiters": [
+        {
+          "pid": 26780,
+          "virtual_transaction": "6/101211"
+        },
+        {
+          "pid": 27492,
+          "virtual_transaction": "11/73965"
+        }
+      ],
+      "requests": [
+        {
+          "request_id": "53d570940fe540c39863c2b41bb6621a",
+          "expected_revision": 6,
+          "http": 200,
+          "receipt_or_denial": "0ab77de4-9679-4f0b-bd8c-6a4d40051663"
+        },
+        {
+          "request_id": "efd366526d6e49d9849f859f99a1116e",
+          "expected_revision": 6,
+          "http": 409,
+          "receipt_or_denial": "The business case revision changed; reload the inbox"
+        }
+      ],
+      "journal_delta": 1
+    },
+    {
+      "case": "winning_accept_replay",
+      "request_id": "53d570940fe540c39863c2b41bb6621a",
+      "receipt": "0ab77de4-9679-4f0b-bd8c-6a4d40051663",
+      "same_response": true,
+      "additional_rows": 0
+    },
+    {
+      "case": "non_coordinator_withdrawal",
+      "http": 404,
+      "detail": "Knowledge resource not found",
+      "journal_delta": 0
+    },
+    {
+      "case": "assign_after_consent_withdrawn",
+      "http": 409,
+      "detail": "Invalid or out-of-order Sales transition",
+      "journal_delta": 0
+    },
+    {
+      "case": "consult_after_consent_withdrawn",
+      "http": 409,
+      "detail": "Consultation requires the current assigned and consented inquiry",
+      "journal_delta": 0
+    },
+    {
+      "case": "withdrawal_receipts",
+      "separate_inquiry": "withdrawal-00786e9683be4de1ac31360094334ae9",
+      "receipt_ids": [
+        "a9cc3a94-85a0-45e8-bc10-60ff648a3896",
+        "f991624f-b22a-43b3-8bb0-cb84a788c186",
+        "a94f0b1b-0f3e-46a0-bf65-a749aba03123",
+        "f298a87d-2dbe-44b9-87c3-d6316d2eb9ad"
+      ],
+      "terminal_state": "cancelled",
+      "original_consent_purpose": "quote_request",
+      "withdrawal_feedback": {
+        "step": "cancel",
+        "text": "Buyer withdrew the inquiry and consent to follow up.",
+        "actor": "e9006369-92de-4068-9ddf-7daf8f17e541"
+      },
+      "sales_accepted": false
+    }
+  ],
+  "controls": {
+    "separate_scopes": [
+      {
+        "case": "wrong_client",
+        "campaign_id": "1cee7160-6450-4e15-be87-01f51c1fbc6c",
+        "client_id": "bbb3a817-e1f7-4a23-8c5a-74594295c345"
+      },
+      {
+        "case": "wrong_brand",
+        "campaign_id": "a764af68-95a3-4d3e-8c7c-fc4c6dc5f167",
+        "client_id": "8ca8f7be-41fb-45b6-afa7-ef15d1f0e5f7"
+      },
+      {
+        "case": "wrong_campaign",
+        "campaign_id": "d73af837-e3ca-4129-8565-1cb2df0a8936",
+        "client_id": "8ca8f7be-41fb-45b6-afa7-ef15d1f0e5f7"
+      }
+    ],
+    "unsigned_terms": {
+      "plan": "c46e3396-743d-4844-ac74-d8692fbfeb1a",
+      "digest": "d92013f37095377cb56ec85c4930daad21cde9c86772adb62cf1a148aeb4e6fe",
+      "approved": false,
+      "moq": [
+        "7"
+      ],
+      "campaign": "1cee7160-6450-4e15-be87-01f51c1fbc6c"
+    }
+  }
+}
