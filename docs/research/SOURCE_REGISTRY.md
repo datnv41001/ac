@@ -1,5 +1,7 @@
 # Sổ nguồn nghiên cứu AMC
 
+**30/11/2026 · PostgreSQL Global Development Group, manual 16.** Đã đọc §25.1.2 về vòng đời phiên bản row và §26.3 về base backup, chuỗi WAL và recovery point. Tài liệu chính thức công khai, độ tin cậy cao đối với cơ chế engine. Cấu hình backup, thời hạn lưu và quyền sau phục hồi của AMC cần bằng chứng riêng. [Vacuum và MVCC](https://www.postgresql.org/docs/16/routine-vacuuming.html) · [WAL và PITR](https://www.postgresql.org/docs/16/continuous-archiving.html) · [Áp dụng cho WF-06](../evaluation/bounded-operations/RESTORE.md)
+
 **28/11/2026 · quy trình sử dụng.** Đã đọc mục Procedures, One action per step, Context và Summary trên Google developer documentation style guide (cập nhật 27/10/2026, văn bản CC BY 4.0). Đây là hướng dẫn biên tập chính thức, có giá trị cho bố cục nhưng chưa đo được hiệu quả của guide trên người mua. AMC diễn giải nguyên tắc theo nhu cầu của editor, dùng nội dung tự viết trong fixture. [Nguồn](https://developers.google.com/style/procedures)
 
 **27/11/2026 · WF-03.** Đã đọc ba trang hướng dẫn của cộng đồng User Research GOV.UK về lập kế hoạch, ghi chép và phân tích, cùng mẫu lập thông điệp của GitLab Product Marketing. Đã đọc lại [SBA](#src-sba) và đoạn transcript [Startup School](#src-yc) đã đăng ký. Phạm vi đọc, thời điểm cập nhật, mức tin cậy và phép kiểm áp dụng cho từng nguồn có trong [hồ sơ Research → Strategy](../evaluation/round63/METHODS.md#sources).

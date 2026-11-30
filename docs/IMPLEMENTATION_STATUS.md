@@ -1,6 +1,8 @@
 # Trạng thái hiện thực và nghiệm thu V1
 
-**AMC-SALES-RELIABILITY-01 · chờ Independent Review.** Trên dữ liệu tổng hợp, inquiry một hộp được chuyển tư vấn. Cập nhật lên hai hộp vẫn thiếu MOQ. Sau khi bổ sung đủ năm hộp trên cùng inquiry, Marketing phân công và đúng người nhận Sales mới có thể tiếp nhận. Journal ghi riêng từng quyết định. Chưa đo kết quả của Sales thực tế. [Bản giao và cách kiểm lại](evaluation/sales-reliability/README.md)
+**#72 đã merge nội bộ; vòng vận hành dừng trước khi cấp request.** Sales acceptance chỉ đạt trên sandbox. 838 đạt, 2 skip là kết quả candidate Windows. Merge không chạy hosted CI. Lượt vận hành 01A có telemetry Windows và gap report; sáu ca mailbox, restore và renderer chưa chạy. [Hồ sơ nghiệm thu](evaluation/bounded-operations/README.md)
+
+**AMC-SALES-RELIABILITY-01 · đã nghiệm thu diagnostic nội bộ tại #72.** Trên dữ liệu tổng hợp, inquiry một hộp được chuyển tư vấn. Cập nhật lên hai hộp vẫn thiếu MOQ. Sau khi bổ sung đủ năm hộp trên cùng inquiry, Marketing phân công và đúng người nhận Sales mới có thể tiếp nhận. Journal ghi riêng từng quyết định. Chưa đo kết quả của Sales thực tế. [Bản giao và cách kiểm lại](evaluation/sales-reliability/README.md)
 
 **AMC-GUIDE-QUAL-01 · PASS kỹ thuật nội bộ, đã merge #71.** Push head, PR head và trial đều đạt 836, skip 2, gồm đủ 12 ca qualification mới. Pilot nghiệp vụ vẫn PROPOSED. [CI và phạm vi trên main sau merge](evaluation/sales-reliability/MAIN-71.md)
 

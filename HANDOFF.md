@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**AMC-OPS-QUAL-01A · dừng tại preflight.** Main sau #72 là `cf14269b3867739edf10c86515b26ea26e2e3a14`, tree `73e26dab732b2460f2fdd94f76a8984193f9b968`. Máy lab còn 705 MiB RAM, dưới ngưỡng dừng chung. Không có ca mailbox, restore hay render nào được cấp. Independent Reviewer bắt đầu từ [chứng nhận merge, mẫu RAM và ma trận còn chờ](docs/evaluation/bounded-operations/README.md). Mục Sales phía dưới là bàn giao đã merge.
+
 **AMC-SALES-RELIABILITY-01 · bàn giao từ main sau #71.** Merge `88af810a71363b3a1e06e1ded04dfbc3598c2da7` có đúng hai parent và tree `1f785a489e3f5e9327a915cb9ccb6505e61a9db5`. Người tiếp quản bắt đầu từ [hành trình Inquiry → Sales và chẩn đoán R64-02](docs/evaluation/sales-reliability/README.md). [Chứng nhận main #71](docs/evaluation/sales-reliability/MAIN-71.md) · [Runbook cutover Guide](https://github.com/datnv41001/ai-company/pull/71)
 
 **Điểm dừng của vòng Sales.** Giao [journal và đối chứng](docs/evaluation/sales-reliability/README.md) cho Independent Reviewer. Giữ R64-02 mở. Vòng sau cần quyết định giới hạn tài nguyên trước khi đo tải renderer; vòng practitioner cần người có thẩm quyền duyệt consent, giờ công và chi phí. [Kế hoạch vận hành](docs/evaluation/sales-reliability/OPERATIONS.md) · [AI, tri thức và pilot](docs/evaluation/sales-reliability/READINESS.md)

@@ -1,0 +1,21 @@
+# Quyền sau phục hồi và dữ liệu còn tồn tại
+
+**Disposition ngày 30/11/2026 · BLOCKED ở preflight.** Chưa tạo archive, database phục hồi, reader, writer hay dispatcher. R71-01 OPEN. Điểm cần chứng minh là một source hoặc mandate bị thu hồi **sau** recovery point vẫn chặn thực thi **trước** khi môi trường phục hồi được nối trở lại. [Preflight](preflight.json)
+
+| Lớp dữ liệu | Điều có thể xác minh và người chịu trách nhiệm |
+|---|---|
+| Logical visibility | Observer mở transaction mới sau commit, kiểm trạng thái cùng attempt, result NULL, envelope rỗng, quyền SELECT của runtime và worker. Transaction với snapshot cũ có thể có góc nhìn trước đó. Workforce chịu trách nhiệm phép đo. |
+| Dead tuple | UPDATE/DELETE để lại phiên bản row cũ do MVCC. Vacuum chuẩn cho phép dùng lại dung lượng. NULL trên API và vacuum đều chưa chứng minh byte bị xóa an toàn trên mọi thiết bị. DBA chịu trách nhiệm chính sách lưu vật lý. [PostgreSQL 16 §25.1.2](https://www.postgresql.org/docs/16/routine-vacuuming.html#VACUUM-FOR-SPACE-RECOVERY) |
+| WAL/PITR và base backup | Phục hồi vật lý kết hợp base backup với chuỗi WAL liên tục đến một thời điểm xác định. Recovery point trước thu hồi có thể tái tạo quyền cũ. Logical dump chứa dữ liệu tại snapshot của nó; dump không phải base backup để replay WAL. DBA quản lý quyền đọc archive, retention và bằng chứng chọn recovery point. [PostgreSQL 16 §26.3](https://www.postgresql.org/docs/16/continuous-archiving.html) |
+| Snapshot và replica | Snapshot có mốc và vòng đời lưu riêng; replica có vị trí replay riêng. Xác minh mốc, độ trễ và quyền đọc từng bản sao theo cơ chế hạ tầng thực tế. Chưa kiểm cấu hình hay chính sách lưu các bản này. |
+| Worker memory | Dữ liệu job đã giao có thể còn trong bộ nhớ tiến trình worker. Readback ở DB không đo được vòng đời bản sao trong worker, OS hay crash dump. Tránh ghi raw/envelope vào log hoặc telemetry. |
+| Audit, receipt, ledger | Bảo toàn khóa attempt, receipt và các khoản hold/usage/reconciliation phục vụ truy vết. Một hold chưa đối soát tiếp tục theo contract hiện hữu. Ledger cho biết chi phí và quyết định đã ghi; quyền source/mandate hiện tại phải do writer Knowledge xác lập. |
+
+## Điều kiện đóng mở môi trường restore
+
+1. Khi lab đủ tài nguyên, lấy logical dump của database tổng hợp sau report, trước thu hồi. Ghi run/attempt, phạm vi, revision nguồn/mandate, mốc snapshot, SHA-256 archive và parent checkout. Tạo thu hồi bằng writer có thẩm quyền ở nguồn đang hoạt động, bảo toàn receipt và revision của quyết định đó.
+2. Chỉ restore vào database cách ly trong lab riêng, chỉ người vận hành recovery có quyền kiểm tra. Chặn kết nối ứng dụng, runtime, worker, scheduler, dispatcher và người dùng từ trước restore; giữ nguyên ACL/RLS sản phẩm. Không đưa DSN cho dịch vụ. Chỉ đọc projection tối thiểu từ kết nối quản trị lab sau phục hồi.
+3. Đối chiếu nguồn Knowledge còn được tin cậy với trạng thái phục hồi, qua **đúng tenant/brand/campaign, nguồn, mandate, revision và receipt**, gồm các quyết định sau snapshot. Kiểm đầy đủ thứ tự/độ bao phủ đến mốc cutover. Đóng băng phát việc trong khi so khớp. Đối chiếu hold và usage độc lập. Kiểm tra gate Guide trên dữ liệu đã đối soát và yêu cầu người có thẩm quyền xác nhận trước khi cấp quyền thực thi.
+4. **Gap.** Hệ thống có writer Knowledge, journal và fence dựa vào dữ liệu hiện tại của database. Test restore hiện hữu so dữ liệu, fence và các guide theo snapshot. Không tìm thấy contract tự lấy mọi thu hồi Knowledge sau recovery point từ một nguồn độc lập có thẩm quyền rồi chứng minh lịch sử đầy đủ. Nếu chỉ còn archive cũ, không có nguồn đủ mới hoặc không chứng minh được đầy đủ, **giữ cách ly, cấm thực thi**. Không mở lại quyền, tự phát lệnh thu hồi hoặc sửa journal để làm đẹp kết quả. [Kiểm restore hiện hữu](../../../tests/check_postgres_upgrade.py) · [Fence tại thời điểm consume](../../../migrations/product_guide.sql)
+
+Bằng chứng lịch sử #71 khôi phục được 34 bảng, 8 guide và authority fence của snapshot. Năng lực đối soát thu hồi WF-06 phát sinh sau snapshot vẫn phải kiểm riêng. Nhóm DBA và chủ Knowledge cần phê duyệt thời hạn lưu active/backup/WAL và cách chứng minh freshness trước khi cân nhắc đóng R71-01. [Chứng nhận lịch sử](../sales-reliability/MAIN-71.md)
