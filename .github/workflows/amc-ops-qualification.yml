@@ -1,0 +1,68 @@
+name: Bounded synthetic renderer qualification
+on:
+  workflow_dispatch:
+    inputs:
+      reviewed_sha:
+        description: Reviewed main commit containing this qualification package
+        type: string
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: amc-renderer-qualification
+  cancel-in-progress: false
+jobs:
+  renderer:
+    if: >-
+      github.event_name == 'workflow_dispatch' && github.repository_id == '1468316820' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/main' && inputs.reviewed_sha == github.sha && github.run_attempt == '1'
+    environment: renderer-qualification
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      LAB_HARNESS_TREE: b16d203213bb588ad7fe8c957a06a6f71f8deeb4
+    steps:
+      - name: Verify authorization for this revision
+        env:
+          APPROVED: ${{ vars.AMC_RENDERER_APPROVED_SHA }}
+          APPROVED_RUN: ${{ vars.AMC_RENDERER_APPROVED_RUN_ID }}
+          HOST_CLASS: ${{ runner.environment }}
+        run: |
+          set -eu
+          test "$HOST_CLASS/$RUNNER_OS/$RUNNER_ARCH" = 'github-hosted/Linux/X64'
+          test "$APPROVED" = "$GITHUB_SHA"
+          test "$APPROVED_RUN" = "$GITHUB_RUN_ID"
+          test "$GITHUB_WORKFLOW_SHA" = "$GITHUB_SHA"
+          echo "LAB_MONO=$(python3 -c 'import time; print(time.monotonic())')" >> "$GITHUB_ENV"
+          install -d -m 700 "$RUNNER_TEMP/lab-private"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: reviewed
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 7695565d16591dd367d392e8fa1c34655aaefcd7
+          path: runtime
+          persist-credentials: false
+      - name: Run one isolated lab under the supervisor
+        id: lab
+        run: |
+          set -eu
+          test "$(git -C reviewed rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C reviewed rev-parse HEAD:engineering/ops-cloud)" = "$LAB_HARNESS_TREE"
+          python3 -B reviewed/engineering/ops-cloud/launch.py "$GITHUB_WORKSPACE/runtime" "$RUNNER_TEMP/lab-private"
+      - name: Validate and seal public receipts
+        id: seal
+        if: ${{ always() && !cancelled() && steps.lab.outcome != 'skipped' }}
+        run: python3 -B reviewed/engineering/ops-cloud/seal.py "$RUNNER_TEMP/lab-private" "$RUNNER_TEMP/lab-reviewed"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ always() && !cancelled() && steps.seal.outcome == 'success' }}
+        with:
+          name: renderer-${{ github.sha }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/lab-reviewed/
+          retention-days: 1
+          if-no-files-found: error
+      - name: Enforce the sealed verdict
+        if: ${{ always() && !cancelled() && steps.seal.outcome == 'success' }}
+        run: python3 -c 'import json,os,pathlib,sys; sys.exit(json.loads((pathlib.Path(os.environ["RUNNER_TEMP"])/"lab-reviewed/summary.json").read_bytes())["status"]!="PASS")'

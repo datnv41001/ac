@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**Cloud Lab · draft cho Independent Review.** Hồ sơ [công bố Renderer trên GitHub Actions](docs/evaluation/bounded-operations/cloud-lab/REVIEW.md) ghim riêng workflow, harness và runtime. Renderer NOT RUN (0/36), Restore BLOCKED, R60-03 và R71-01 OPEN.
+
 **Bàn giao Mailbox B · 30/11/2026.** Tại main `7695565d`, lượt tổng hợp 20261130T113745Z đạt 6/6 mục tiêu và 4/4 đối chứng. Reviewer sơ bộ PASS_WITH_CONDITIONS; quyền SELECT raw của runtime thiếu readback trực tiếp, XID consume chưa ghi. R71-01 OPEN. Xem [hồ sơ, task Renderer và contract Restore](docs/evaluation/bounded-operations/mailbox-b/REVIEW.md). Các mục theo sau lưu quyết định lịch sử.
 
 ## Tiếp quản sau merge #73 · 30/11/2026
