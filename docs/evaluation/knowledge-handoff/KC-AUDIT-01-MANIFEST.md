@@ -1,5 +1,15 @@
 # Manifest công bố · AMC-KC-AUDIT-01-CLOSURE
 
+## Gói tích hợp sau #73
+
+Base main `85d1826b0a7ae27b2c50b0c2a548255dc40cbf8c`, tree `485472730e4fcd83f26e46b8444902b7f6610037`. Parent audit trước đồng bộ là `3a9d8908fed6bb062cc364f43d79889647075f0d`. Phiên bản chính xác của candidate, trial, tree và SHA-256 manifest nằm trong [mô tả PR #65](https://github.com/datnv41001/ai-company/pull/65). Manifest JSON băm từng blob trong diff với main, trừ chính manifest. [Manifest hiện hành](KC-AUDIT-01-INTEGRATION-MANIFEST.json)
+
+- [Chứng nhận #73 và phần công khai từ receipt lab-recovery](KC-AUDIT-01-LAB-GATE.json) chỉ chứa mốc, ngưỡng và số tổng hợp. Git tree và receipt raw của nhánh local được bảo toàn riêng. Không mở lại preflight trong lượt này.
+- [Bảng bảy finding và giải quyết xung đột](KC-AUDIT-01.md) · [Phạm vi transcript](KC-AUDIT-01-DRILL.md) · [Kết quả kiểm tài liệu](KC-AUDIT-01-INTEGRATION-CHECKS.json).
+- Smoke và qualification runtime NOT RUN. Người điều phối lấy duy nhất permalink phiếu tại head cuối từ PR #65 cho phiên mới. Production và Commercial GA NO-GO.
+
+### Hồ sơ công bố lịch sử
+
 **Sau merge #64.** Base hiện tại của audit là `a6fa1976f9a5d4557a4e3b64ac28dec2eb0fc0a4`. Reviewer đã đóng KC-01–07 trong phạm vi tài liệu. Cold Handoff còn NOT_VERIFIABLE (0 phiên độc lập). [Chứng nhận main](../round64/MAIN-64.json) · [Bàn giao hiện hành](../../../HANDOFF.md). Phần sau giữ nguyên số liệu và SHA của vòng công bố đầu tiên.
 
 Mở danh sách file tại SHA của PR. Người phản biện có thể tải từng blob từ GitHub và so với Git trên máy của mình. Hai commit audit local được giữ nguyên trong lịch sử nhánh. Base là `053410d161b15285a1ef264f853d4920a3d559e1`. Audit gốc là `90737b30c1895a0ddfbec9ba1ccdf333b4905b12`, tree `8d5ec4f6e20451a0cec1d78c6f4f3707ed7bc8bc`, cha `fe61923e7f53a28e215a191491e53f80cbfef000`. SHA và tree bàn giao cuối cùng nằm trong mô tả draft PR để tránh tự tham chiếu.

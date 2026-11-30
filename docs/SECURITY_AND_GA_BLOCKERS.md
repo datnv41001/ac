@@ -1,5 +1,25 @@
 # Security, Reliability and General Availability (GA) Blockers
 
+**Trạng thái trên main sau #73.** R71-01 và R60-03 OPEN; ca qualification và restore chưa chạy. Giữ restored environment cách ly nếu thiếu bằng chứng đầy đủ của source/mandate sau recovery point. R64-02 OPEN, chưa xác định nguyên nhân lịch sử. R70-01 OPEN về giá trị tăng thêm của model, R71-02 OPEN về công sức reviewer, R68-01 OPEN ở mức phân tích tĩnh. R70-02 chỉ đóng cho Content QA đã kiểm; R70-03 chỉ đóng phần checkpoint của sáu lịch giao dịch. [Điều kiện khởi động lại và bằng chứng đã lược dữ liệu máy](evaluation/knowledge-handoff/KC-AUDIT-01-LAB-GATE.json) · [Kiến thức về restore](evaluation/bounded-operations/RESTORE.md)
+
+**AMC-OPS-QUAL-01A · 30/11/2026.** R71-01 và R60-03 OPEN. Mức RAM 705 MiB đã kích hoạt ngưỡng dừng chung trước request đầu tiên. Restore trước thu hồi cần đối soát source/mandate với lịch sử có thẩm quyền sau recovery point trước khi mở thực thi. R64-02 giữ OPEN và dừng rerun chuyên biệt. R70-01 và R71-02 vẫn OPEN. [Mẫu đo](evaluation/bounded-operations/preflight.json) · [Gap khi restore](evaluation/bounded-operations/RESTORE.md)
+
+**AMC-R64-02 · OPEN.** Fixture Windows cũ giữ bằng chứng HTTP 409 khi chuyển tư vấn inquiry thứ hai. Hai ca có kiểm soát tách được lỗi trạng thái và lỗi thứ tự thời gian. JUnit lịch sử thiếu dữ kiện để quy nguyên nhân. Dùng quyền hiện có để đối chiếu payload, revision và thời gian sự kiện cuối trước khi xử lý. [Biên nhận và giới hạn chẩn đoán](evaluation/sales-reliability/diagnostic/)
+
+**AMC-R71-01 · P2 · OPEN.** Đo thời hạn lưu raw/envelope khi dispatcher dừng, lock kéo dài hoặc quá tải; đánh giá cả backup/WAL.
+
+**AMC-R71-02 · P3 · OPEN.** Đo công sức đối chiếu từng nghĩa vụ và trải nghiệm reviewer VI/EN.
+
+**AMC-R70-02 · CLOSED trong phạm vi Content QA nội bộ.** Ca VI yêu cầu đánh số đã trả lại rồi duyệt revision 3; checklist EN độc lập được duyệt. Việc hiểu nghĩa vụ tự do thuộc reviewer. [RED/GREEN](evaluation/guide-qualification/studio/README.md)
+
+**AMC-R70-01 · OPEN, giá trị model chưa đo.** Sáu bản guide được tạo bằng cùng composer, với đầu vào được ấn định cho ba nhánh đối chứng. Có thể đạt đúng nguồn và bố cục với phương án mặc định trên hai ca đã thử. Chưa đủ bằng chứng để đổi release hoặc so sánh chi phí, độ trễ và chất lượng của inference thật. [Đối chứng và phạm vi bằng chứng](evaluation/guide-qualification/quality/COMPARISON.md)
+
+**AMC-R70-03 · CLOSED phần checkpoint acceptance trong sáu lịch giao dịch đã kiểm.** Khi report đã thấy quyền hợp lệ, mailbox có thể giữ hai lựa chọn trình bày cho đến lượt dispatcher xử lý, kể cả khi giao dịch thu hồi commit trước. Sau khi thu hồi có hiệu lực, cả sáu ca đều kết thúc với 0 checkpoint Content, 0 guide, lease đóng và usage giữ nguyên. Runtime và worker được giao việc không có quyền SELECT kết quả thô. Thời gian lưu tối đa lúc dispatcher ngừng hoạt động vẫn chưa xác lập. [Hai thứ tự commit, quyền đọc và đối soát](evaluation/guide-qualification/postgresql/README.md)
+
+**AMC-R68-01 · P3 · OPEN (static).** Sau khi phân loại câu thủ tục, trường diagnostic cũ có thể còn trên span. Marketing Studio có thể hiển thị diagnostic trước outcome. Cần phân biệt signoff lịch sử với eligibility QA hiện tại khi mandate bị thu hồi. Chưa tái hiện bằng browser. Trong lần chỉnh presentation có liên quan, viết RED browser/API rồi sửa hiển thị nếu xác nhận; giữ nguyên canonical report và historical receipt digest. [Vị trí cần kiểm](../app/static/marketing-studio.js#L124) · [Nguồn trạng thái](../app/c3_evidence_review.py#L135)
+
+**AMC-R67-01 · CLOSED ở #68** cho contract /1 và bảy câu thủ tục đã kiểm theo từng lần lưu. **AMC-R67-02 · CLOSED ở #68 cho hai ca Delivery**; reviewer đã tái hiện lời hứa giao nhanh trong Strategy; hai biến thể đều bị từ chối ký và không tạo lệnh bàn giao. Giới hạn phát hiện của structural QA vẫn còn. [Tái hiện, denial và bằng chứng quyết định](evaluation/research-instruction/README.md)
+
 **WF-08, AMC-R60-03 — production qualification open.** Preview rendering currently holds database locks while it consumes CPU and writes media. Infrastructure and the Workforce owner must measure lock duration, concurrent work across tenants, request latency, CPU, peak memory, storage and rollback/recovery on synthetic data before production approval. [Test design and decision criteria](evaluation/connected-workforce/SEMANTIC-REVIEW.md#render)
 
 PR #59 merged for internal development at `4140563a89539acd19f1a7d5a16662c8dec5f6af`. Production and Commercial GA remain **NO-GO**. Connected synthetic events establish traceability only. Practitioner acceptance, customer rights, media authority, measured outcomes and full costs are open. [Scope and technical receipts](evaluation/connected-workforce/README.md)

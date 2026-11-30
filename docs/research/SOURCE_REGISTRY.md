@@ -1,5 +1,9 @@
 # Sổ nguồn nghiên cứu AMC
 
+**30/11/2026 · PostgreSQL Global Development Group, manual 16.** Đã đọc §25.1.2 về vòng đời phiên bản row và §26.3 về base backup, chuỗi WAL và recovery point. Tài liệu chính thức công khai, độ tin cậy cao đối với cơ chế engine. Cấu hình backup, thời hạn lưu và quyền sau phục hồi của AMC cần bằng chứng riêng. [Vacuum và MVCC](https://www.postgresql.org/docs/16/routine-vacuuming.html) · [WAL và PITR](https://www.postgresql.org/docs/16/continuous-archiving.html) · [Áp dụng cho WF-06](../evaluation/bounded-operations/RESTORE.md)
+
+**28/11/2026 · quy trình sử dụng.** Đã đọc mục Procedures, One action per step, Context và Summary trên Google developer documentation style guide (cập nhật 27/10/2026, văn bản CC BY 4.0). Đây là hướng dẫn biên tập chính thức, có giá trị cho bố cục nhưng chưa đo được hiệu quả của guide trên người mua. AMC diễn giải nguyên tắc theo nhu cầu của editor, dùng nội dung tự viết trong fixture. [Nguồn](https://developers.google.com/style/procedures)
+
 **27/11/2026 · WF-03.** Đã đọc ba trang hướng dẫn của cộng đồng User Research GOV.UK về lập kế hoạch, ghi chép và phân tích, cùng mẫu lập thông điệp của GitLab Product Marketing. Đã đọc lại [SBA](#src-sba) và đoạn transcript [Startup School](#src-yc) đã đăng ký. Phạm vi đọc, thời điểm cập nhật, mức tin cậy và phép kiểm áp dụng cho từng nguồn có trong [hồ sơ Research → Strategy](../evaluation/round63/METHODS.md#sources).
 
 **27/11/2026 · vòng #62.** Đã đọc cách Fowler phân biệt thời gian hiệu lực/ghi nhận, định nghĩa lifecycle của HubSpot, hai chứng từ ERPNext và nghiên cứu FEVER về chấm kết luận có căn cứ. Ghi riêng phạm vi đọc, loại nguồn, độ tin cậy và giới hạn chuyển giao, kèm nguồn công khai cho các nhóm Marketing. [Hồ sơ nguồn và ứng dụng](../evaluation/round62/MARKET.md)
@@ -115,3 +119,7 @@ Chỉ diễn giải và dẫn liên kết đến nguyên bản. Phạm vi sử d
 ## Vòng #64 · Kiểm nhận định và quyền sửa bản giao
 
 Gao và cộng sự, EMNLP 2023, đóng góp hai câu hỏi cho QA: câu có được các đoạn dẫn hỗ trợ đầy đủ và từng trích dẫn có liên quan không. Microsoft Learn hướng dẫn người dùng thấy, sửa và kiểm lại đầu ra của agent. Mẫu Message House của GitLab đã đăng ký ở #63 được dùng lại cho phân khúc và proof point. [Nguồn gốc, phạm vi đọc và cách áp dụng](../evaluation/round64/METHODS.md)
+
+## AMC-AI-RS-01 · Chấm bản nháp theo cặp
+
+Phương pháp chấm Research/Strategy ở vòng tiếp theo dùng câu hỏi cụ thể theo field, chấm mù theo cặp và tách đánh giá AI khỏi nghiệm thu practitioner. Ba nguồn là abstract công khai của các bài ACL Anthology, đọc ngày 27/11/2026. [Thiết kế đã khóa, nguồn và giới hạn AMC-AI-RS-01](../evaluation/rs01/PROTOCOL.md)

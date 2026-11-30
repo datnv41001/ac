@@ -1,0 +1,273 @@
+{
+  "platform": "Windows",
+  "case": "tests/test_production_studios.py::test_restricted_production[False]",
+  "base": "88af810a71363b3a1e06e1ded04dfbc3598c2da7",
+  "tree": "1f785a489e3f5e9327a915cb9ccb6505e61a9db5",
+  "postgres_version_num": 160016,
+  "before_intake": {
+    "process_before": "2026-11-29T12:22:06.548775+00:00",
+    "postgres": "2026-11-29T19:22:06.556664+07:00",
+    "process_after": "2026-11-29T12:22:06.548775+00:00",
+    "postgres_minus_process_ms_interval": [
+      7.889,
+      7.889
+    ]
+  },
+  "natural": {
+    "command": {
+      "request_id": "2c39f85ca15746bbb63200938b76e44d",
+      "plan_id": "1fd33bc8-5d49-4fb4-878c-34434e04331f",
+      "rfq_id": "39d18bf59a56248089118965181c082fa429ef0fa277c502b43509eb0c721d39",
+      "expected_revision": 1,
+      "occurred_at": "2026-11-29T12:22:06.967472+00:00",
+      "assignee_id": "f0488f68-f385-4e7e-9f67-999806b5c76d",
+      "kind": "sales",
+      "step": "refer"
+    },
+    "role": "marketing_operator",
+    "actor": "653c41d5-7efd-4f05-b4f0-748ccb1b4b88",
+    "response_http": 200,
+    "process_sent": "2026-11-29T12:22:06.967472+00:00",
+    "process_received": "2026-11-29T12:22:06.991720+00:00",
+    "after_response": {
+      "process_before": "2026-11-29T12:22:06.993283+00:00",
+      "postgres": "2026-11-29T19:22:06.993640+07:00",
+      "process_after": "2026-11-29T12:22:06.993613+00:00",
+      "postgres_minus_process_ms_interval": [
+        0.027,
+        0.357
+      ]
+    },
+    "scope_and_intake": {
+      "id": "85924dfe-7baf-4718-8f57-0f3452458df7",
+      "recorded_at": "2026-11-29T12:22:06.960323+00:00",
+      "sequence": 31,
+      "entity_id": "39d18bf59a56248089118965181c082fa429ef0fa277c502b43509eb0c721d39",
+      "plan_id": "1fd33bc8-5d49-4fb4-878c-34434e04331f",
+      "campaign_id": "df657195-d916-47ff-8d2b-cf104aaa98e0",
+      "actor": "c5c092f7-9f40-491a-84ad-1b5f333616c7",
+      "tenant_id": "a7ab17ea-d2d4-4b86-a7d7-a437a83ccab9",
+      "client_id": "53d62c2d-ae8b-4ba5-9d99-c2533f1c48c1",
+      "brand_id": "d94f522d-8229-4d0e-8aa6-95d1c69c1b07",
+      "inserting_postgres_xid": "903889",
+      "effective_at": "2026-11-29T19:22:06.960323+07:00"
+    },
+    "intake_state": {
+      "state": "received",
+      "revision": 1,
+      "last_event_at": "2026-11-29T12:22:06.958244+00:00",
+      "missing": [
+        "commercial_moq"
+      ],
+      "contact_purpose": "quote_request",
+      "unit": "box",
+      "minimum_order_quantities": [
+        "5"
+      ],
+      "quantity": "3"
+    },
+    "consent": {
+      "purpose": "quote_request",
+      "granted": true
+    },
+    "predicates": {
+      "current_state": "received",
+      "expected_states": [
+        "received"
+      ],
+      "state_invalid": false,
+      "current_revision": 1,
+      "expected_revision": 1,
+      "backdated": false,
+      "occurred_minus_last_ms": 9.228
+    },
+    "receipt": {
+      "id": "9fd39eab-a471-490c-9992-48dbb6a4a282",
+      "recorded_at": "2026-11-29T12:22:06.981054+00:00",
+      "sequence": 32,
+      "entity_id": "39d18bf59a56248089118965181c082fa429ef0fa277c502b43509eb0c721d39",
+      "plan_id": "1fd33bc8-5d49-4fb4-878c-34434e04331f",
+      "campaign_id": "df657195-d916-47ff-8d2b-cf104aaa98e0",
+      "actor": "653c41d5-7efd-4f05-b4f0-748ccb1b4b88",
+      "tenant_id": "a7ab17ea-d2d4-4b86-a7d7-a437a83ccab9",
+      "client_id": "53d62c2d-ae8b-4ba5-9d99-c2533f1c48c1",
+      "brand_id": "d94f522d-8229-4d0e-8aa6-95d1c69c1b07",
+      "inserting_postgres_xid": "903890",
+      "effective_at": "2026-11-29T19:22:06.982468+07:00"
+    },
+    "accepted_state": {
+      "state": "consulting",
+      "revision": 2,
+      "last_event_at": "2026-11-29T12:22:06.967472+00:00",
+      "missing": [
+        "commercial_moq"
+      ],
+      "contact_purpose": "quote_request",
+      "unit": "box",
+      "minimum_order_quantities": [
+        "5"
+      ],
+      "quantity": "3"
+    },
+    "denial": null
+  },
+  "controlled": {
+    "intake": {
+      "id": "1dd54f29-ba91-48d1-811d-1fc890a010fe",
+      "recorded_at": "2026-11-29T12:22:09.181233+00:00",
+      "sequence": 42,
+      "entity_id": "8c0c3ae639c4f94aa1b8122cf5035f526b1465246e6f366549f90d52ee912f1a",
+      "plan_id": "1fd33bc8-5d49-4fb4-878c-34434e04331f",
+      "campaign_id": "df657195-d916-47ff-8d2b-cf104aaa98e0",
+      "actor": "c5c092f7-9f40-491a-84ad-1b5f333616c7",
+      "tenant_id": "a7ab17ea-d2d4-4b86-a7d7-a437a83ccab9",
+      "client_id": "53d62c2d-ae8b-4ba5-9d99-c2533f1c48c1",
+      "brand_id": "d94f522d-8229-4d0e-8aa6-95d1c69c1b07",
+      "inserting_postgres_xid": "903917",
+      "effective_at": "2026-11-29T19:22:09.181233+07:00"
+    },
+    "consent": {
+      "purpose": "quote_request",
+      "granted": true
+    },
+    "operator_campaign_roles": [
+      "marketing_operator"
+    ],
+    "scoped_inbox_http": 200,
+    "other_client_inbox_http": 404,
+    "other_client_inbox_response": {
+      "detail": "Knowledge resource not found"
+    },
+    "cases": [
+      {
+        "sent": {
+          "request_id": "821fa324b5774d85b158c0db5a9047a9",
+          "plan_id": "1fd33bc8-5d49-4fb4-878c-34434e04331f",
+          "rfq_id": "8c0c3ae639c4f94aa1b8122cf5035f526b1465246e6f366549f90d52ee912f1a",
+          "expected_revision": 1,
+          "occurred_at": "2026-11-29T12:22:09.180044+00:00",
+          "assignee_id": "f0488f68-f385-4e7e-9f67-999806b5c76d",
+          "kind": "sales",
+          "step": "refer"
+        },
+        "operator_inbox_after": {
+          "state": "received",
+          "revision": 1,
+          "last_event_at": "2026-11-29T12:22:09.180045+00:00",
+          "missing": [
+            "commercial_moq"
+          ],
+          "contact_purpose": "quote_request",
+          "unit": "box",
+          "minimum_order_quantities": [
+            "5"
+          ],
+          "quantity": "3"
+        },
+        "observed_checks": {
+          "current_state": "received",
+          "expected_states": [
+            "received"
+          ],
+          "state_invalid": false,
+          "current_revision": 1,
+          "expected_revision": 1,
+          "backdated": true,
+          "occurred_minus_last_ms": -0.001
+        },
+        "http": 409,
+        "denial": {
+          "detail": "Invalid or out-of-order Sales transition"
+        },
+        "clocks_before_call": {
+          "process_before": "2026-11-29T12:22:09.262491+00:00",
+          "postgres": "2026-11-29T19:22:09.263444+07:00",
+          "process_after": "2026-11-29T12:22:09.263490+00:00",
+          "postgres_minus_process_ms_interval": [
+            -0.046,
+            0.953
+          ]
+        },
+        "clocks_after_call": {
+          "process_before": "2026-11-29T12:22:09.297073+00:00",
+          "postgres": "2026-11-29T19:22:09.297533+07:00",
+          "process_after": "2026-11-29T12:22:09.297073+00:00",
+          "postgres_minus_process_ms_interval": [
+            0.46,
+            0.46
+          ]
+        },
+        "journal_count_before_after": [
+          1,
+          1
+        ]
+      },
+      {
+        "sent": {
+          "request_id": "b7c95d9007c34698aece48dd9a71d676",
+          "plan_id": "1fd33bc8-5d49-4fb4-878c-34434e04331f",
+          "rfq_id": "8c0c3ae639c4f94aa1b8122cf5035f526b1465246e6f366549f90d52ee912f1a",
+          "expected_revision": 1,
+          "occurred_at": "2026-11-29T12:22:09.180045+00:00",
+          "assignee_id": "f0488f68-f385-4e7e-9f67-999806b5c76d",
+          "kind": "sales",
+          "step": "assign"
+        },
+        "operator_inbox_after": {
+          "state": "received",
+          "revision": 1,
+          "last_event_at": "2026-11-29T12:22:09.180045+00:00",
+          "missing": [
+            "commercial_moq"
+          ],
+          "contact_purpose": "quote_request",
+          "unit": "box",
+          "minimum_order_quantities": [
+            "5"
+          ],
+          "quantity": "3"
+        },
+        "observed_checks": {
+          "current_state": "received",
+          "expected_states": [
+            "awaiting_assignment",
+            "qualified"
+          ],
+          "state_invalid": true,
+          "current_revision": 1,
+          "expected_revision": 1,
+          "backdated": false,
+          "occurred_minus_last_ms": 0.0
+        },
+        "http": 409,
+        "denial": {
+          "detail": "Invalid or out-of-order Sales transition"
+        },
+        "clocks_before_call": {
+          "process_before": "2026-11-29T12:22:09.343917+00:00",
+          "postgres": "2026-11-29T19:22:09.344780+07:00",
+          "process_after": "2026-11-29T12:22:09.343917+00:00",
+          "postgres_minus_process_ms_interval": [
+            0.8630000000000001,
+            0.8630000000000001
+          ]
+        },
+        "clocks_after_call": {
+          "process_before": "2026-11-29T12:22:09.376093+00:00",
+          "postgres": "2026-11-29T19:22:09.376821+07:00",
+          "process_after": "2026-11-29T12:22:09.376607+00:00",
+          "postgres_minus_process_ms_interval": [
+            0.214,
+            0.728
+          ]
+        },
+        "journal_count_before_after": [
+          1,
+          1
+        ]
+      }
+    ],
+    "same_error_body": true
+  },
+  "pytest_exit": 0
+}

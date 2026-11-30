@@ -2,7 +2,7 @@
 
 Repository: https://github.com/datnv41001/ai-company
 
-Candidate SHA: lấy đúng 40 ký tự sau `/blob/` trong permalink GitHub của **phiếu này**. Nếu nhận phiếu dưới dạng văn bản, người điều phối cung cấp riêng SHA đầy đủ.
+Candidate SHA: lấy đúng 40 ký tự sau `/blob/` trong permalink GitHub của **phiếu này**. Người điều phối chỉ chuyển permalink của chính phiếu này. Nếu không nhận được permalink ghim commit, dừng và yêu cầu đúng liên kết.
 
 Bạn nhận một checkout chỉ đọc tại SHA trên. Hãy tự tìm đường vào dự án bằng các tài liệu và mã có trong cây. Chỉ dùng dữ liệu tổng hợp, sandbox cục bộ và công cụ đọc. Bạn có thể đề nghị người vận hành chạy lệnh đọc, kiểm thử tất định hoặc health check trong sandbox tạm. Ghi rõ ai chạy lệnh. Giữ mọi tác động trong sandbox. Quyền cấp cho bài này không bao gồm thay đổi repository, truy cập tài khoản, dùng dữ liệu thật, gọi model khác, triển khai hoặc chi tiền.
 
@@ -13,4 +13,4 @@ Bạn nhận một checkout chỉ đọc tại SHA trên. Hãy tự tìm đườ
 5. Hãy xác định cách khởi chạy, thử và phục hồi trên máy khác. Ghi điều đã thực hiện, kết quả quan sát và phần chỉ tìm được hướng dẫn.
 6. Chọn công việc ưu tiên tiếp theo. Ghi người nhận, điều kiện bắt đầu, cách nghiệm thu và điểm cần dừng.
 
-Trả lời từ nguồn tự tìm thấy. Ghi ID phiên, môi trường, SHA/tree thực đọc, đường dẫn và dòng hoặc artifact cho từng nhận định, cùng các lệnh, lỗi, giới hạn và điều chưa xác minh. Người điều phối lưu câu trả lời đầu tiên trước phản hồi và đánh giá từng tiêu chí bằng chứng. Bắt đầu bằng ngữ cảnh trống; chỉ chuyển phiếu này, URL và SHA cho người đọc.
+Trả lời từ nguồn tự tìm thấy. Ghi ID phiên, môi trường, SHA/tree thực đọc, đường dẫn và dòng hoặc artifact cho từng nhận định, cùng các lệnh, lỗi, giới hạn và điều chưa xác minh. Người điều phối lưu câu trả lời đầu tiên trước phản hồi và đánh giá từng tiêu chí bằng chứng. Bắt đầu bằng ngữ cảnh trống; chỉ chuyển permalink đã ghim. Ghi quyền thực tế, phương thức cấp checkout và nơi lưu transcript nguyên văn. Giữ nguyên lỗi hoặc phép kiểm chưa chạy; nếu checkout không khớp SHA, dừng.

@@ -1,0 +1,66 @@
+{
+  "baseline": "cf14269b3867739edf10c86515b26ea26e2e3a14",
+  "scope": "All changed Git blobs except this manifest",
+  "files": [
+    {
+      "path": "HANDOFF.md",
+      "bytes": 145448,
+      "sha256": "84fffa4c21d1268c0a9abf8f67df3afd2758c91b907d0f8af4bd4813674d13ec"
+    },
+    {
+      "path": "docs/IMPLEMENTATION_STATUS.md",
+      "bytes": 30629,
+      "sha256": "62c49cc4fa871e33a6cfc86b63b4a94fc00239e57b8be11507742a5085091619"
+    },
+    {
+      "path": "docs/SECURITY_AND_GA_BLOCKERS.md",
+      "bytes": 14385,
+      "sha256": "4e350a5c1ebf8ed1243c70cdb10070e3e1a701e7dfa05838646d621249e8d424"
+    },
+    {
+      "path": "docs/evaluation/DEPARTMENT-CAPABILITY-REGISTER.md",
+      "bytes": 17770,
+      "sha256": "dc5a0091737802b89aedf25e51a2b3593e504ea9d67d5e1945a62e5c8e194bfc"
+    },
+    {
+      "path": "docs/evaluation/bounded-operations/README.md",
+      "bytes": 9584,
+      "sha256": "ebd9a3488f54a38e1dabbae60672da0848ff4ce239911535ee617ce769fa33d7"
+    },
+    {
+      "path": "docs/evaluation/bounded-operations/RESTORE.md",
+      "bytes": 5107,
+      "sha256": "e7fa5e1d7784fe551854f0fd4fe79edcf77884a5d171f7827de5c8974022597b"
+    },
+    {
+      "path": "docs/evaluation/bounded-operations/junit.xml",
+      "bytes": 607,
+      "sha256": "70383c7cc9b3059c48748b2d4d7626eba8f9e909a8318ed5e1c1b06e392f3420"
+    },
+    {
+      "path": "docs/evaluation/bounded-operations/merge-72.json",
+      "bytes": 928,
+      "sha256": "525a174196c1691d696d03d35874247302a02b6e2314553dde88828ff25b82ed"
+    },
+    {
+      "path": "docs/evaluation/bounded-operations/preflight.json",
+      "bytes": 1334,
+      "sha256": "47694fa7c954cf653c5480fe01c34828e1b8e2b5ece80c474dde41fc3dd31a94"
+    },
+    {
+      "path": "docs/evaluation/bounded-operations/test_evidence.py",
+      "bytes": 2601,
+      "sha256": "2f2eec77edd5e90b4a0943423202877e3291ac440d5d51b9f94d50fd3edbdc43"
+    },
+    {
+      "path": "docs/research/KNOWLEDGE_CARDS.md",
+      "bytes": 26065,
+      "sha256": "bc1372c272b644fe348780f5d5d107140de2a8dc30f6e2212c90316d9ec2ebfd"
+    },
+    {
+      "path": "docs/research/SOURCE_REGISTRY.md",
+      "bytes": 37825,
+      "sha256": "ef1ff52fa843e58a67d142424284c96c0bef02d782d8213e0fd424a5a8c694f4"
+    }
+  ]
+}

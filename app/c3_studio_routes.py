@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 
 from . import c3_assets, c3_boundaries, c3_customer_assets, c3_evidence_review, c3_order_units, c3_studio
 from . import campaign_channels, c3_strategy_handoff
+from .product_guide_admission import start_guide
 from .database import get_db
 from .delivery import save_working_revision, working_copy
 from .knowledge_contracts import Input
@@ -22,6 +23,7 @@ from .workforce_models import WorkforceBrief
 
 router = APIRouter(prefix="/api/tenants/{tenant_id}/deliverables/{did}/studio", tags=["Marketing Studio"])
 router.include_router(c3_strategy_handoff.router)
+router.add_api_route("/content-handoff/product-guide", start_guide, methods=["POST"])
 Text = Annotated[str, Field(max_length=30000)]
 
 
@@ -169,7 +171,8 @@ def view(tenant_id: str, did: str, user: User = Depends(current_user), db: Sessi
     if store.approver and result["mode"] == "saved":
         snapshot_id = run.knowledge["c3_manifest"]["id"]
         resolved = store.query(KnowledgeCommand).filter_by(operation="c3_resolve", snapshot_id=snapshot_id)
-        if db.scalar(resolved.where(KnowledgeCommand.key.startswith(f"claim:{doc.qa_revision}:")).limit(1)):
+        current_key = KnowledgeCommand.key.startswith(f"claim:{doc.qa_revision}:") | KnowledgeCommand.key.startswith(f"instruction-v1:{doc.qa_revision}:")
+        if db.scalar(resolved.where(current_key).limit(1)):
             from .c3_projection import unpack
 
             snap, _ = unpack(store, snapshot_id)

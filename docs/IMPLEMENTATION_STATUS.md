@@ -1,6 +1,20 @@
 # Trạng thái hiện thực và nghiệm thu V1
 
-**Mốc tích hợp nội bộ:** main `a6fa1976f9a5d4557a4e3b64ac28dec2eb0fc0a4`. WF-03 đã có handoff /2 trên dữ liệu tổng hợp. R64-02 còn mở. Bằng chứng về phiếu Content giới hạn ở việc giao lập nháp. Nghiệm thu của practitioner, quyền thực thi bên ngoài và hiệu quả Marketing vẫn cần kiểm riêng. Các mốc dưới đây giữ phạm vi và thời điểm ban đầu. [Chứng nhận #64](evaluation/round64/MAIN-64.json) · [Việc tiếp theo](../HANDOFF.md)
+**Sau #73 · ACCEPTED cho hồ sơ preflight, AMC-OPS-QUAL-01A BLOCKED.** Tổng hợp Sales sandbox của #72 kết thúc tại receipt tiếp nhận, 0 báo giá, đơn hàng và doanh thu. Sổ nghiệp vụ vẫn ghi 0 Business-accepted Marketing Work Units. R64-02, R68-01, R70-01, R71-01/02 và R60-03 mở. Kết quả âm RS-01 và giới hạn nghiên cứu RS-02 tiếp tục áp dụng cho WF-03; baseline Content là WF-06/1. D/A/C tối đa 72 lượt PROPOSED; O-09 chưa niêm phong, chưa chạy; hai phương án practitioner chưa được duyệt. [Hồ sơ AI và practitioner](evaluation/sales-reliability/READINESS.md) · [RS-02](evaluation/rs02/README.md) · [Handoff](../HANDOFF.md)
+
+**#72 đã merge nội bộ; vòng vận hành dừng trước khi cấp request.** Sales acceptance chỉ đạt trên sandbox. 838 đạt, 2 skip là kết quả candidate Windows. Merge không chạy hosted CI. Lượt vận hành 01A có telemetry Windows và gap report; sáu ca mailbox, restore và renderer chưa chạy. [Hồ sơ nghiệm thu](evaluation/bounded-operations/README.md)
+
+**AMC-SALES-RELIABILITY-01 · đã nghiệm thu diagnostic nội bộ tại #72.** Trên dữ liệu tổng hợp, inquiry một hộp được chuyển tư vấn. Cập nhật lên hai hộp vẫn thiếu MOQ. Sau khi bổ sung đủ năm hộp trên cùng inquiry, Marketing phân công và đúng người nhận Sales mới có thể tiếp nhận. Journal ghi riêng từng quyết định. Chưa đo kết quả của Sales thực tế. [Bản giao và cách kiểm lại](evaluation/sales-reliability/README.md)
+
+**AMC-GUIDE-QUAL-01 · PASS kỹ thuật nội bộ, đã merge #71.** Push head, PR head và trial đều đạt 836, skip 2, gồm đủ 12 ca qualification mới. Pilot nghiệp vụ vẫn PROPOSED. [CI và phạm vi trên main sau merge](evaluation/sales-reliability/MAIN-71.md)
+
+**AMC-CONTENT-GUIDE-01 · đã merge nội bộ tại #70.** Trong fixture được kiểm, Content lead nhận đúng work order, chạy worker nội bộ, biên tập bản hướng dẫn và chuyển cho QA độc lập. Guide chưa đạt nghiệm thu người dùng thực hoặc kết quả kinh doanh. [Phạm vi và nguồn chứng minh](evaluation/product-guide/README.md)
+
+**Strategy → Content · kết quả lịch sử tại #69.** Vòng AMC-CONTENT-HANDOFF-01 tái hiện được work order nội bộ đã ký. API từ chối nhận bốn loại guide/panel/card vào Workforce. Trạng thái hiện tại dừng ở work order; chưa có Content execution, Content QA, practitioner acceptance, publication hay business outcome cho đường này. [Bằng chứng và điều kiện để tiếp tục](evaluation/content-handoff/README.md)
+
+**AMC-RES-QA-01 · đã merge #68.** Runtime có quyết định phân loại thủ tục trên đúng span, reviewer, mandate và revision của Research Studio. Mỗi lần đọc để quyết định tiếp đều đối chiếu quyền và nguồn hiện tại. Đánh giá một kế hoạch, ghi nhận đã nghiên cứu, kiểm chứng dữ kiện, phê duyệt Strategy và giao Content là năm quyết định riêng. [Kiểm thử và giới hạn](evaluation/research-instruction/README.md)
+
+**Mốc lịch sử #64:** main `a6fa1976f9a5d4557a4e3b64ac28dec2eb0fc0a4`. WF-03 đã có handoff /2 trên dữ liệu tổng hợp. R64-02 còn mở. Bằng chứng về phiếu Content giới hạn ở việc giao lập nháp. Nghiệm thu của practitioner, quyền thực thi bên ngoài và hiệu quả Marketing vẫn cần kiểm riêng. Các mốc dưới đây giữ phạm vi và thời điểm ban đầu. [Chứng nhận #64](evaluation/round64/MAIN-64.json) · [Việc tiếp theo](../HANDOFF.md)
 
 **Vòng #64.** Studio chuẩn bị lệnh soạn Content nội bộ từ quyết định Strategy có biên nhận. Phạm vi hiện tại là commission in-house, với nguồn và người nhận đủ quyền trên cùng manifest. Bản thực thi, nghiệp vụ thương mại và kết quả thị trường vẫn chờ các cổng riêng. [Luồng, giới hạn và bằng chứng](evaluation/round64/README.md)
 

@@ -1,5 +1,23 @@
 # AMC-KC-AUDIT-01 · Kiểm toán tri thức và bàn giao dự án
 
+## Tích hợp #65 trên main sau #73 · 30/11/2026
+
+**ACCEPTED trong phạm vi tài liệu đã review.** Đối chiếu dưới đây do Codex thực hiện sau khi ghép hai lịch sử. Phán quyết về lần Cold Handoff mới thuộc Independent Reviewer. Core v26; charter vẫn 49 module, 37 vai trò logic và 24 workflow cha.
+
+| Finding | Kiểm lại trên cây tích hợp | Nguồn canonical |
+|---|---|---|
+| KC-01 · điểm vào | Mục đầu HANDOFF ghi main sau #73, gate đang chặn, người điều phối và thứ tự tiếp nhận. Knowledge Map điều hướng về cùng điểm vào. | [HANDOFF](../../../HANDOFF.md) · [Knowledge Map](../../KNOWLEDGE_MAP.md) |
+| KC-02 · kiến trúc và roadmap | Đối chiếu bảy hàng từ SaaS Core đến Continuous Learning, entry point của từng lớp, giới hạn của mapping lịch sử và 13 pha P00–P12. | [Spec, mục 10 và 14](../../PRODUCT_SPEC_V1.md) |
+| KC-03 · mức năng lực | Đọc mapping L0–L6 cùng các điều kiện chuyển mức. Sales tiếp nhận trên fixture vẫn có 0 Business-accepted Marketing Work Units đã chứng minh. | [Từ điển và trạng thái hiện hành](../../IMPLEMENTATION_STATUS.md) · [North Star](../../PRODUCT_MISSION.md) |
+| KC-04 · phạm vi control | Tách STOP preflight, các ca chưa chạy, restore authority gap và chính sách production. Các finding đã đóng giữ đúng phạm vi. | [Finding register](../../SECURITY_AND_GA_BLOCKERS.md) · [Điều kiện restore](../bounded-operations/RESTORE.md) |
+| KC-05 · thẩm quyền | Đối chiếu ma trận phân vai, nguồn quyết định, 15 trường giao việc và năm verdict. Quyết định của Product Owner, quyền merge và quyền giải ngân có chủ riêng. | [AGENTS](../../../AGENTS.md) · [PR template](../../../.github/pull_request_template.md) |
+| KC-06 · lịch sử tích hợp | GitHub vẫn trả OPEN cho #50, #51, #52, #54, #55. Cả năm head trong bảng ancestry bên dưới đều là ancestor của main #73. Chỉ đối chiếu trạng thái hành chính. | [Bảng SHA lịch sử](#ancestry-và-trạng-thái-hành-chính) |
+| KC-07 · ngân sách AI | Quyền chạy gắn PR/event, fixture, model, token, thời gian, phí và retry. Kết quả âm RS-01 (1/4 so với ngưỡng 3/4), RS-02 design/replay và baseline WF-03/WF-06/1 được giữ. D/A/C tối đa 72 lượt là đề xuất; O-09 chờ custodian/vault. | [RS-02](../rs02/README.md) · [AI và Practitioner](../sales-reliability/READINESS.md) |
+
+**Giải quyết xung đột.** HANDOFF giữ mốc #73 ở đầu, kết quả Sales/Guide theo thứ tự và nội dung sau #64 dưới nhãn lịch sử. IMPLEMENTATION_STATUS giữ mapping L0–L6 của audit cùng kết quả mới và phạm vi nghiệm thu. Ở SECURITY_AND_GA_BLOCKERS, đối chiếu từng finding sau khi Git tự ghép. Spec giữ bảy lớp và roadmap; Knowledge Map dẫn vào HANDOFF; AGENTS và template cùng quy định vai trò, brief và verdict. Phần audit bổ sung vào main chỉ gồm tài liệu, template và biên nhận. [Manifest và kết quả kiểm](KC-AUDIT-01-MANIFEST.md)
+
+**Rollback.** Dừng ở draft nếu baseline, quyền hoặc phạm vi đổi. Khi cần hoàn nguyên đồng bộ, tạo commit điều chỉnh qua review với cả hai lịch sử còn nguyên. Giữ các proof cũ ở SHA gốc. Smoke, browser, PostgreSQL, full regression và inference đều NOT RUN trong lượt tài liệu này. Lab chờ thay đổi tài nguyên được Product Owner xác nhận.
+
 **Quyết định sau review.** Independent Reviewer kết luận PASS_WITH_CONDITIONS cho audit tài liệu và xác nhận KC-01–07, gồm hai sửa đổi KC-04/05. Bảng dưới ghi trạng thái quan sát trước merge #64. [Chứng nhận main sau merge](../round64/MAIN-64.json) · [Điều kiện Cold Handoff còn mở](KC-AUDIT-01-MANIFEST.md).
 
 **27/11/2026 · Trình Independent Review.** Người kiểm là Codex trong worktree tài liệu tách từ main #63, dùng PowerShell, Git, GitHub CLI và Python trên Windows. Kết quả kỹ thuật áp dụng cho đúng cây. Phép tiếp quản bởi AI mới cần receipt riêng. Production **NO-GO**, Commercial GA **NO-GO**.

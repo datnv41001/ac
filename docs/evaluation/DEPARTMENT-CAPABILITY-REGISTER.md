@@ -1,5 +1,19 @@
 # Sổ năng lực phòng Marketing
 
+**Marketing Operations sau #72.** Nhân viên tư vấn có thể bổ sung số lượng theo đơn vị mua trên inquiry cùng scope. Rev 5 đủ dữ kiện, rev 6 phân công, rev 7 Sales nhận; quote/order/revenue bằng 0 trong fixture. Kiểm lại điều kiện mua là quyết định nghiệp vụ có thể thực hiện ngay theo quyền. Nghiên cứu, thay creative, đề xuất và duyệt tối ưu có đầu vào và người chịu trách nhiệm riêng. Kết quả vận hành mới dừng ở preflight. [Nguồn và việc tiếp theo](bounded-operations/README.md)
+
+**Marketing → Sales Operations · kiểm định nội bộ trên PostgreSQL.** Nhân viên điều phối nhận inquiry có nguồn và consent, chuyển ca dưới MOQ để tư vấn, rồi phân công khi người phụ trách đã bổ sung đủ dữ kiện. Nhân viên Sales tiếp nhận qua Desk theo quyền hiện tại. Bằng chứng kết thúc tại receipt tiếp nhận tổng hợp. Tỷ lệ chuyển đổi thực, thời gian tiết kiệm, báo giá, đơn hàng và doanh thu thực vẫn cần kiểm định nghiệp vụ. [Hành trình và đối chứng](sales-reliability/README.md)
+
+**WF-06/1 · Content QA đạt nội bộ; qualification nghiệp vụ còn mở.** Giá trị AI chưa đo, pilot dùng composer và bản nháp hỗ trợ ở mức PROPOSED. Giữ các giới hạn ngôn ngữ, thứ tự và cỡ mẫu. [Bằng chứng và gate](https://github.com/datnv41001/ai-company/pull/71)
+
+**Content · guide nội bộ trên trang sản phẩm, đã merge #70.** WF-06/1 tạo một bản hướng dẫn từ những bước đã được nguồn có thẩm quyền khai báo. Worker Content chọn cách trình bày. Editor biên tập và reviewer đối chiếu bản hiện tại. Thiếu quy trình dùng sản phẩm thì dừng trước queue. Phạm vi là fixture nội bộ và phản hồi worker được kiểm soát. [Contract và bằng chứng](product-guide/README.md)
+
+**Content Production từ Strategy Work Order · phép thử trước #70.** Content lead đọc được nhiệm vụ có CTA, placement và giới hạn claim. WF-13 tạo copy/SEO cho landing page. Ca thử trên trang sản phẩm chưa có task contract để worker thực hiện đúng guide; đường qua agency cũng có ranh giới riêng. Researcher có thể đối chiếu bản Studio đã sửa và notes gốc từ cùng run trong gói phát triển tổng hợp. [Ma trận và phép thử](content-handoff/README.md)
+
+**AMC-R67-01 / R67-02 · CLOSED trong phạm vi #68.** Marketing Researcher có thể trình reviewer phân loại một câu hướng dẫn trung lập trong danh mục VI/EN. Hai lời hứa giao nhanh trong ca RFQ đều bị chặn trước khi ký. Khả năng thu thập nghiên cứu, hiệu quả mô hình và thời gian tiết kiệm chưa được đo. [Finding, bằng chứng và giới hạn nghiệp vụ](research-instruction/README.md)
+
+**RS-02 · Research và Strategy.** Runtime hiện hữu ghép dữ kiện và điều kiện đã duyệt, ghim KPI appointment và giới hạn handoff theo người nhận. Replay cho thấy một lời hứa giao nhanh vẫn nằm ở phần định vị của bản Studio ngoại tuyến. Câu hỏi giúp editor chọn giữa hai phương án hiện mới được minh họa bằng fixture kiểm soát; chưa đo cải thiện năng lực model hoặc thời gian biên tập. [Bảng theo brief và giới hạn QA](rs02/README.md)
+
 **Vòng #64 · Research, Strategy và Content.** Người duyệt có thể đối chiếu nguồn, chọn hướng thông điệp và giao đúng loại bản nháp theo placement cho người nhận nội bộ; khi thiếu căn cứ, Studio giữ việc và chỉ rõ ai cần xử lý. Phần mềm kiểm scope, revision và điều kiện phát hành. Việc xác nhận ý nghĩa của quan sát vẫn thuộc người được ủy quyền. [Phạm vi và cách tái hiện](round64/README.md)
 
 **Vòng #63 · Market Research → Strategy → Content.** Trên hai brief tổng hợp, công cụ ngoại tuyến thử truy từ một hướng thông điệp về quan sát, tình huống mua, quyền dùng nguồn và dữ kiện sản phẩm. Người giao brief vẫn phải đề xuất phương án, mã hóa quan sát, rà soát câu chữ và duyệt. Chưa đo công tiết kiệm hoặc kết quả thị trường. [Ca đối chứng](round63/README.md) · [Tiêu chí người nhận](round63/METHODS.md)
