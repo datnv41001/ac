@@ -1,5 +1,7 @@
 # Security, Reliability and General Availability (GA) Blockers
 
+**AMC-OPS-QUAL-01A · 30/11/2026.** R71-01 và R60-03 OPEN. Mức RAM 705 MiB đã kích hoạt ngưỡng dừng chung trước request đầu tiên. Restore trước thu hồi cần đối soát source/mandate với lịch sử có thẩm quyền sau recovery point trước khi mở thực thi. R64-02 giữ OPEN và dừng rerun chuyên biệt. R70-01 và R71-02 vẫn OPEN. [Mẫu đo](evaluation/bounded-operations/preflight.json) · [Gap khi restore](evaluation/bounded-operations/RESTORE.md)
+
 **AMC-R64-02 · OPEN.** Fixture Windows cũ giữ bằng chứng HTTP 409 khi chuyển tư vấn inquiry thứ hai. Hai ca có kiểm soát tách được lỗi trạng thái và lỗi thứ tự thời gian. JUnit lịch sử thiếu dữ kiện để quy nguyên nhân. Dùng quyền hiện có để đối chiếu payload, revision và thời gian sự kiện cuối trước khi xử lý. [Biên nhận và giới hạn chẩn đoán](evaluation/sales-reliability/diagnostic/)
 
 **AMC-R71-01 · P2 · OPEN.** Đo thời hạn lưu raw/envelope khi dispatcher dừng, lock kéo dài hoặc quá tải; đánh giá cả backup/WAL.

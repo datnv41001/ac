@@ -1,5 +1,7 @@
 # Sổ năng lực phòng Marketing
 
+**Marketing Operations sau #72.** Nhân viên tư vấn có thể bổ sung số lượng theo đơn vị mua trên inquiry cùng scope. Rev 5 đủ dữ kiện, rev 6 phân công, rev 7 Sales nhận; quote/order/revenue bằng 0 trong fixture. Kiểm lại điều kiện mua là quyết định nghiệp vụ có thể thực hiện ngay theo quyền. Nghiên cứu, thay creative, đề xuất và duyệt tối ưu có đầu vào và người chịu trách nhiệm riêng. Kết quả vận hành mới dừng ở preflight. [Nguồn và việc tiếp theo](bounded-operations/README.md)
+
 **Marketing → Sales Operations · kiểm định nội bộ trên PostgreSQL.** Nhân viên điều phối nhận inquiry có nguồn và consent, chuyển ca dưới MOQ để tư vấn, rồi phân công khi người phụ trách đã bổ sung đủ dữ kiện. Nhân viên Sales tiếp nhận qua Desk theo quyền hiện tại. Bằng chứng kết thúc tại receipt tiếp nhận tổng hợp. Tỷ lệ chuyển đổi thực, thời gian tiết kiệm, báo giá, đơn hàng và doanh thu thực vẫn cần kiểm định nghiệp vụ. [Hành trình và đối chứng](sales-reliability/README.md)
 
 **WF-06/1 · Content QA đạt nội bộ; qualification nghiệp vụ còn mở.** Giá trị AI chưa đo, pilot dùng composer và bản nháp hỗ trợ ở mức PROPOSED. Giữ các giới hạn ngôn ngữ, thứ tự và cỡ mẫu. [Bằng chứng và gate](https://github.com/datnv41001/ai-company/pull/71)

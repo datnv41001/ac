@@ -1,0 +1,23 @@
+{
+  "pr": "https://github.com/datnv41001/ai-company/pull/72",
+  "merged_utc": "2026-11-30T01:04:12.0000000Z",
+  "merge": "cf14269b3867739edf10c86515b26ea26e2e3a14",
+  "merge_tree": "73e26dab732b2460f2fdd94f76a8984193f9b968",
+  "parents": [
+    "88af810a71363b3a1e06e1ded04dfbc3598c2da7",
+    "0347399f4f9369f92536dba90efa265d23fb3d29"
+  ],
+  "review_head": "0347399f4f9369f92536dba90efa265d23fb3d29",
+  "review_trial": "ba0ba93f5b1c5a6e2950a5963eecfaa5f292dbee",
+  "trial_parents": [
+    "88af810a71363b3a1e06e1ded04dfbc3598c2da7",
+    "0347399f4f9369f92536dba90efa265d23fb3d29"
+  ],
+  "trial_tree": "73e26dab732b2460f2fdd94f76a8984193f9b968",
+  "main_protected": false,
+  "head_tree": "73e26dab732b2460f2fdd94f76a8984193f9b968",
+  "manifest_sha256": "30c362a96a6b441a5f41bd6ed7255a5d8a66d7c58a96276ee8ec13cc27dac57d",
+  "blobs_read_back": 27,
+  "merge_workflow_runs": 0,
+  "observed_utc": "2026-11-30T01:06:50.6690087+00:00"
+}
