@@ -1,5 +1,13 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+## Tiếp quản sau merge #73 · 30/11/2026
+
+**Main đã chứng nhận** tại `85d1826b0a7ae27b2c50b0c2a548255dc40cbf8c`, tree `485472730e4fcd83f26e46b8444902b7f6610037`. #73 được chấp thuận cho hồ sơ preflight nội bộ. Vòng mailbox, renderer và restore vẫn **BLOCKED**. Nhánh audit đã tích hợp main vào lịch sử #65. Independent Technical Reviewer đã chấm tiếp quản tri thức từ xa **PASS_WITH_CONDITIONS** trên `8cf72349`. Nhóm 1–4 và 6 PASS; nhóm 5 có điều kiện. Bản bổ sung tài liệu sau phiên chờ đối chiếu diff và quyết định riêng trên [draft PR #65](https://github.com/datnv41001/ai-company/pull/65). [Phiếu chấm và giới hạn xác minh](docs/evaluation/knowledge-handoff/KC-AUDIT-01-DRILL.md) [Chứng nhận, nguồn transcript và giới hạn quyền](docs/evaluation/knowledge-handoff/KC-AUDIT-01-MANIFEST.md)
+
+Chỉ mở lại preflight khi Product Owner xác nhận đã giải phóng tài nguyên hoặc chỉ định lab cục bộ khác. Quan sát mới ≥20 giây; ngưỡng chung 2 GiB, renderer 4 GiB, disk ≥20 GiB, giới hạn CPU và các điều kiện dừng đã duyệt. [Task brief AMC-OPS-QUAL-01A](docs/evaluation/bounded-operations/AMC-OPS-QUAL-01A-TASK.md) ghi phạm vi và điểm dừng để DBA, Workforce và chủ Knowledge dùng sau khi có quyền chạy. Lượt này chỉ tích hợp tài liệu. Business-accepted Marketing Work Units đã xác minh: **0**. Production và Commercial GA **NO-GO**.
+
+### Lịch sử bàn giao trước #73
+
 **AMC-OPS-QUAL-01A · dừng tại preflight.** Main sau #72 là `cf14269b3867739edf10c86515b26ea26e2e3a14`, tree `73e26dab732b2460f2fdd94f76a8984193f9b968`. Máy lab còn 705 MiB RAM, dưới ngưỡng dừng chung. Không có ca mailbox, restore hay render nào được cấp. Independent Reviewer bắt đầu từ [chứng nhận merge, mẫu RAM và ma trận còn chờ](docs/evaluation/bounded-operations/README.md). Mục Sales phía dưới là bàn giao đã merge.
 
 **AMC-SALES-RELIABILITY-01 · bàn giao từ main sau #71.** Merge `88af810a71363b3a1e06e1ded04dfbc3598c2da7` có đúng hai parent và tree `1f785a489e3f5e9327a915cb9ccb6505e61a9db5`. Người tiếp quản bắt đầu từ [hành trình Inquiry → Sales và chẩn đoán R64-02](docs/evaluation/sales-reliability/README.md). [Chứng nhận main #71](docs/evaluation/sales-reliability/MAIN-71.md) · [Runbook cutover Guide](https://github.com/datnv41001/ai-company/pull/71)
@@ -15,6 +23,12 @@
 **AMC-RES-QA-01 · lịch sử #68, đã nghiệm thu nội bộ.** Main sau merge #67 là `fe0110bd`. Reviewer có thể phân loại riêng từng hướng dẫn nghiên cứu nội bộ đủ điều kiện ngay trong mục đối chiếu bằng chứng. [Chứng nhận merge, ca RED/GREEN, receipt, ảnh và cách tái hiện](docs/evaluation/research-instruction/README.md). Người tiếp quản cần kiểm cả thu hồi sau khi ký và câu có claim đứng cạnh câu trung lập.
 
 **Nghiên cứu RS-02 · hồ sơ lịch sử đã merge ở #67.** PR #66 đã merge tại `9cf13803`, giữ kết quả âm của RS-01 và baseline WF-03. [Bàn giao nghiên cứu, phép tái hiện và điều kiện dừng](docs/evaluation/rs02/README.md). Đợt này chỉ dùng replay và fixture tổng hợp.
+
+### Mốc lịch sử sau merge #64 · 27/11/2026
+
+**Main ở `a6fa1976f9a5d4557a4e3b64ac28dec2eb0fc0a4`.** Independent Reviewer duyệt nội bộ có điều kiện trên head `a0c43a15dbcec783a859c4c525fec2671206483c`. Tree main, head và trial đều là `1c6779ae574d0cd2efd5c8f8798162a7438a0b52`. CI push trên main có 3 job bắt buộc đạt, 767 test đạt, 2 skip, 22 đường nâng core v26 và khôi phục khớp 34 bảng. [Chứng nhận main và usage](docs/evaluation/round64/MAIN-64.json) · [CI main](https://github.com/datnv41001/ai-company/actions/runs/45976629774)
+
+Bàn giao Research → Strategy → Content /2 được nghiệm thu cho lập nháp nội bộ bằng dữ liệu tổng hợp. Phiếu giao Content chưa chứng minh Content worker đã chạy. AMC-R63-01/02 và AMC-R64-01 đã đóng trong phạm vi kiểm. AMC-R64-02 còn mở, lỗi timeout Storyboard lần đầu chưa xác định nguyên nhân; giữ cả lần thất bại và rerun trên cùng tree. [Bằng chứng theo commit](https://github.com/datnv41001/ai-company/blob/f4f0d990e7841e52173b1f733f2f6649db6ad1c5/docs/evaluation/round64-closure-proof/START-HERE.md)
 
 ## Vòng #64 · Bàn giao Strategy cho Content trong Studio
 

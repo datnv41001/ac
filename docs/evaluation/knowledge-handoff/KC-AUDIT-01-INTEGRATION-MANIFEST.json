@@ -1,0 +1,101 @@
+{
+  "baseline": "85d1826b0a7ae27b2c50b0c2a548255dc40cbf8c",
+  "scope": "All changed Git blobs except this manifest",
+  "files": [
+    {
+      "path": ".github/pull_request_template.md",
+      "bytes": 3370,
+      "sha256": "53cc76dbd5a1dc52786b05363004b62d5e701d2a85f11c10635984a8da3d3c81"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 10224,
+      "sha256": "b91a8c6e73006ee113017f5bc67f278e436ce44d232f68f9f1119cbfee55bcff"
+    },
+    {
+      "path": "HANDOFF.md",
+      "bytes": 148194,
+      "sha256": "ed35ffa7d62c3f1ee57bf57ab83b0d5c1ed8abce930f6334dcfab3e515a06383"
+    },
+    {
+      "path": "docs/IMPLEMENTATION_STATUS.md",
+      "bytes": 32402,
+      "sha256": "51366e488d21cb4fed30ccc1e310dc0c800ab2e41d80c3a29a6b3d5de517fc2b"
+    },
+    {
+      "path": "docs/KNOWLEDGE_MAP.md",
+      "bytes": 8830,
+      "sha256": "95dfd6997d9758604f6521b64a341e4662152cc01a0e8f59f7b19fab0ce3e3b3"
+    },
+    {
+      "path": "docs/PRODUCT_SPEC_V1.md",
+      "bytes": 50362,
+      "sha256": "17b18b3a2da39202db7e66088bd8d9270d103b9373f7a1c68d216f351698b3c5"
+    },
+    {
+      "path": "docs/SECURITY_AND_GA_BLOCKERS.md",
+      "bytes": 17003,
+      "sha256": "50682bb7e10c4aecd9d31900285e64de94a7ff659e6ede74ae9926201d7924e7"
+    },
+    {
+      "path": "docs/evaluation/bounded-operations/AMC-OPS-QUAL-01A-TASK.md",
+      "bytes": 5914,
+      "sha256": "ef90a1d3938aed480b749353fcd925bcf73c389f01ecd40be7ac174c55f01d80"
+    },
+    {
+      "path": "docs/evaluation/knowledge-handoff/KC-AUDIT-01-COLD-PROMPT.md",
+      "bytes": 2566,
+      "sha256": "b32b7c10d89065e5290bea03b2bbb06762a58f01e22396a063a5b8ac873a6816"
+    },
+    {
+      "path": "docs/evaluation/knowledge-handoff/KC-AUDIT-01-DRILL.md",
+      "bytes": 10010,
+      "sha256": "fa802eebc7244d3d228c998c8f0250dd7a481f4c53b4926e27aeab4d0d2da33f"
+    },
+    {
+      "path": "docs/evaluation/knowledge-handoff/KC-AUDIT-01-INTEGRATION-CHECKS.json",
+      "bytes": 2207,
+      "sha256": "f84030690d90a8430f62732bad13afe54c0b67c95238fe90d6e25905563ec8bf"
+    },
+    {
+      "path": "docs/evaluation/knowledge-handoff/KC-AUDIT-01-JUNIT.xml",
+      "bytes": 333,
+      "sha256": "5eab1afc36f19c69b151e22b4c1af32e65e16acc9e34dd20372d285e1b68bfb7"
+    },
+    {
+      "path": "docs/evaluation/knowledge-handoff/KC-AUDIT-01-LAB-GATE.json",
+      "bytes": 1501,
+      "sha256": "15e79e13d7a17129c331cc18ec15a81f47a0bb717e60271a2cb9f1f300e7f94b"
+    },
+    {
+      "path": "docs/evaluation/knowledge-handoff/KC-AUDIT-01-LINKS.json",
+      "bytes": 905,
+      "sha256": "fb4b07d920c4754a05c47b27d1a087657ce86a3362051358c64db9b4cd17773f"
+    },
+    {
+      "path": "docs/evaluation/knowledge-handoff/KC-AUDIT-01-MANIFEST.md",
+      "bytes": 7391,
+      "sha256": "d8963860809eb80a9a9e501c4eafcf13ede4bef02c8c581c0978637401b74d34"
+    },
+    {
+      "path": "docs/evaluation/knowledge-handoff/KC-AUDIT-01-REFS.json",
+      "bytes": 5632,
+      "sha256": "9c2b3b031b9a347813690f916d17e3e8a278571d58f6b8d881ed390722dbb23c"
+    },
+    {
+      "path": "docs/evaluation/knowledge-handoff/KC-AUDIT-01.md",
+      "bytes": 15488,
+      "sha256": "a4e2ea75b36ceaeb05e606877dccb0eac89c5d0c94a6e661e20bdf73e2f0de76"
+    },
+    {
+      "path": "docs/evaluation/round64/MAIN-64.json",
+      "bytes": 2907,
+      "sha256": "a41626b4ff3f56f5d8be16dccc8ff214ad227134e78411068bc0953b24d99bbf"
+    },
+    {
+      "path": "docs/evaluation/round64/closure/NEXT-65.md",
+      "bytes": 4974,
+      "sha256": "884bf8f9c88f9aa69005e862007d620bf9982e21c771085cbe250c5f3364a4e2"
+    }
+  ]
+}

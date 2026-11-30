@@ -1,0 +1,84 @@
+{
+  "baseline": "85d1826b0a7ae27b2c50b0c2a548255dc40cbf8c",
+  "assessed_commit": "8cf72349a98ff50e410def20c34e8718f9e5dce7",
+  "assessed_tree": "d5439533e7940624f74774894661509120aa8cb4",
+  "session": "KC-AUDIT-01-20261130-0923-CHATGPT",
+  "assessed_groups": [
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS_WITH_CONDITIONS",
+    "PASS"
+  ],
+  "remote_knowledge_retrieval": "PASS_WITH_CONDITIONS",
+  "full_blindness": "NOT_VERIFIABLE",
+  "runtime_verification": "NOT RUN",
+  "full_operational_handoff": "NOT_VERIFIABLE",
+  "lab": "BLOCKED",
+  "kc01_to_07": "ACCEPTED (documentation)",
+  "production": "NO-GO",
+  "commercial_ga": "NO-GO",
+  "charter": [
+    49,
+    37,
+    24
+  ],
+  "layers": [
+    "SaaS Core",
+    "Business Knowledge",
+    "AI Workforce",
+    "Marketing Operations",
+    "Execution Gateway",
+    "Business Outcomes",
+    "Continuous Learning"
+  ],
+  "roadmap": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+  ],
+  "task_fields": [
+    "Task ID",
+    "Background",
+    "Business objective",
+    "Canonical references",
+    "Current baseline commit",
+    "Scope",
+    "Non-scope",
+    "Functional requirements",
+    "Technical constraints",
+    "Acceptance criteria",
+    "Test requirements",
+    "Security requirements",
+    "Documentation requirements",
+    "Required evidence",
+    "Stop conditions, rollback requirements and expected handoff"
+  ],
+  "component_pr_heads_ancestors_of_main": {
+    "50": "104af78ba2475973404c1043706042595b3b97bf",
+    "51": "a5909321ed012c6ea99fcc0fdfadceb3c334c3ca",
+    "52": "95aed621381c782114b18521d2b2d58eb17a7828",
+    "54": "eff86cda2f99dd10244dc8127451e941bb546a3c",
+    "55": "1202b4321ecd452d3b4bb2373a65b780c63e24f9"
+  },
+  "link_scope": "All tracked Markdown files. Relative inline/reference targets, HTML href/src, repository blob/tree paths and target fragments. Third-party pages, GitHub PR/jobs and application routes are outside the Git tree.",
+  "links": {
+    "markdown_files": 286,
+    "relative_references": 2208,
+    "fragments": 215,
+    "repository_url_references": 68
+  },
+  "issues": [],
+  "unavailable_targets": []
+}
