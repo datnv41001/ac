@@ -1,5 +1,7 @@
 # Quyền sau phục hồi và dữ liệu còn tồn tại
 
+**Sau Mailbox B · vẫn BLOCKED.** Chưa xác minh nguồn authority độc lập với snapshot và đủ lịch sử đến cutover. [Contract đề xuất, kiểm thử fail-closed và phân quyền quyết định](mailbox-b/RESTORE-AUTHORITY.md).
+
 **Disposition ngày 30/11/2026 · BLOCKED ở preflight.** Chưa tạo archive, database phục hồi, reader, writer hay dispatcher. R71-01 OPEN. Điểm cần chứng minh là một source hoặc mandate bị thu hồi **sau** recovery point vẫn chặn thực thi **trước** khi môi trường phục hồi được nối trở lại. [Preflight](preflight.json)
 
 | Lớp dữ liệu | Điều có thể xác minh và người chịu trách nhiệm |

@@ -1,0 +1,33 @@
+{
+  "run_id": "20261130T113745Z",
+  "tested_commit": "7695565d16591dd367d392e8fa1c34655aaefcd7",
+  "tested_tree": "96857a2e908bf8daaaf1db6f12b04edaf551c25a",
+  "scope": "Redacted evidence, review and proposed handoff. Original manifest preserved independently.",
+  "source_manifest_sha256": "1906953f02a65bcab2ddc4b7b00bee16c9b3712e7a743201dfcb58e10d2577e9",
+  "files": {
+    "receipts.json": {
+      "bytes": 26732,
+      "sha256": "eb9bbe441b45caeac7672b1d2e4c1f219043431dfd22b2e8461646b93b9ce497"
+    },
+    "RENDERER-TASK.md": {
+      "bytes": 6131,
+      "sha256": "f32d2231505a8437c04c090c6580243b057cd0f0679c66b6407749b8523e1671"
+    },
+    "resource-series.json": {
+      "bytes": 70663,
+      "sha256": "ddd0dfd12d82924a50be9e6236ede2e21ffb982914d9b899956cea1f2e0b171f"
+    },
+    "resources.json": {
+      "bytes": 998,
+      "sha256": "88d8720adc5f66efc2207293a589461804dad74ae3858e01c55b9bd0385f0a23"
+    },
+    "RESTORE-AUTHORITY.md": {
+      "bytes": 4293,
+      "sha256": "e6d48b2d32f0c5d2932a0342c4584faf3cdb1d080f419e1b54e3872fb3aaedbc"
+    },
+    "REVIEW.md": {
+      "bytes": 10562,
+      "sha256": "727b3ac4b1f8638b2d887892f857f82c5dfdadc4825150522332e00f7bf918f8"
+    }
+  }
+}

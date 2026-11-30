@@ -1,5 +1,7 @@
 # Qualification vận hành giới hạn · AMC-OPS-QUAL-01A
 
+**Lượt B · 20261130T113745Z.** Cluster disposable tại tested main `7695565d` đã chạy 6/6 mục tiêu và 4/4 đối chứng. PASS_WITH_CONDITIONS trong lab. Preflight lịch sử bên dưới và lượt A dừng ở SID vẫn giữ kết quả BLOCKED. [Ma trận](mailbox-b/REVIEW.md) · [Manifest lượt B](mailbox-b/MANIFEST.json) · [Renderer](mailbox-b/RENDERER-TASK.md) · [Restore Authority](mailbox-b/RESTORE-AUTHORITY.md)
+
 **STOP trước request đầu tiên.** Trên máy Windows ngày 30/11/2026, bộ đếm bộ nhớ khả dụng trả 705 MiB. Ngưỡng dừng chung là dưới 2.048 MiB. Renderer còn yêu cầu tối thiểu 4.096 MiB để bắt đầu. Ổ đĩa có 64.055.812.096 byte trống (59,66 GiB), đạt yêu cầu 20 GiB. Ba mẫu chỉ đọc sau quyết định lần lượt ghi 807, 779 và 718 MiB; CPU 12,54–38,61% trong khoảng quan sát này. Ba mẫu không đủ để kết luận về CPU trong 15 giây. Quyết định dừng đã có hiệu lực từ mẫu đầu. [Telemetry Windows, thời gian UTC và độ chính xác](preflight.json)
 
 ## Chứng nhận PR #72

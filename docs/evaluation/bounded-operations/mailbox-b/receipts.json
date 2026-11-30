@@ -1,0 +1,1083 @@
+{
+  "run_id": "20261130T113745Z",
+  "sha": "7695565d16591dd367d392e8fa1c34655aaefcd7",
+  "tree": "96857a2e908bf8daaaf1db6f12b04edaf551c25a",
+  "source_manifest_sha256": "1906953f02a65bcab2ddc4b7b00bee16c9b3712e7a743201dfcb58e10d2577e9",
+  "source_sha256": {
+    "DECISION.md": "0f3113f861dbb4a828ee74f9f1d487da590d337c46377d44217753c1fe5be077",
+    "run.json": "1bc85678847b60d2feca7dc03f2208ae986ffcbab255d72a9ca7d38c26954b1d",
+    "host-admission.json": "e9e3c3c7e78ecb28f2148126f4d8bb8087b119a61f1bda187bb46077273f0f1d",
+    "identity.json": "455decdc4e66216bef8c3aa3eac4f7fb3a7c394d797b5033acedab727c1d12a7",
+    "process-identity.json": "58dbe846733910802288f08bfa1c35d17d5a260d2d4214c0b404a62b80bdc525",
+    "postflight.json": "d3c490db30d5ee2571a5e3151d0777ac98d001f3cb0aa2801b0d68347005f179",
+    "host.jsonl": "4729b6213b3581f8c5355019e32cf422f55f82b7ed7d47ecad54d64847aec6c0",
+    "postgres.jsonl": "003b186c61077dd8263f2553533ad6208ccfd0d94ed69f1c26380bb6f9b99b2c",
+    "cases.py": "1460ea38ccbd192b9bdfaff12693a1dbf2a7f65d508322c14c46b67c070bb0d1",
+    "run.py": "330924fd94faeb30b38abcf42c4c4dd78528896f9dde990ded197e06051d8624",
+    "dispatcher_probe.py": "dcd1e97006f402d0dd095b338e9f48f37069d6cfd6675b6856fc2b2a6d479717",
+    "os_processes.py": "749a9f5a1c69737da7d5d5e162fafbf3b937b0dc82d97048ebe0c105386c8914"
+  },
+  "system_id": "7713927811339402272",
+  "postgres": "postgres (PostgreSQL) 16.16",
+  "core_schema": 26,
+  "identity_match": true,
+  "restricted_non_admin": true,
+  "permissions": {
+    "worker": [
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    "dispatcher": [
+      false,
+      true,
+      false,
+      false,
+      true
+    ],
+    "observer": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "runtime_direct_result_acl": null,
+  "cases": {
+    "MB-01": {
+      "scope": {
+        "tenant_id": "528ed46a-ebd2-4c3c-a6ce-9a3d88beea05",
+        "client_id": "cffc835a-a7a5-4529-82be-d3ce7ba9412a",
+        "brand_id": "b0a366d1-e454-4a3f-950c-0d73d8300f7a",
+        "campaign_id": "24f8fa6e-6475-45a0-b8d0-edca918b88bf"
+      },
+      "run": "29205881-59d7-4c1e-aacb-b35f2a975954",
+      "attempt": "263f55e6-b332-41b1-894f-a5cd0cf95dfc",
+      "message_receipt": "0c336733-a239-4006-99fa-ffb4a3c6440e",
+      "manifest": "4a9f3579-b0f8-4cb5-bb6d-f3eb13dac1ce",
+      "report": {
+        "xid": "906",
+        "lower": {
+          "utc": "2026-11-30T11:42:45.508242+00:00",
+          "m": 296954.812
+        },
+        "upper": {
+          "utc": "2026-11-30T11:42:45.512696+00:00",
+          "m": 296954.828
+        }
+      },
+      "raw_read_worker_observer_dispatcher": [
+        false,
+        false,
+        true
+      ],
+      "ledger": [
+        [
+          "hold",
+          0,
+          0
+        ],
+        [
+          "usage",
+          0,
+          0
+        ],
+        [
+          "receipt",
+          0,
+          0
+        ]
+      ],
+      "change": "source",
+      "scenario": "outage",
+      "revoked_revision": "110a4e55-8b1e-4967-9748-25f37e641d81",
+      "end_state": [
+        "guide_authority_changed",
+        "closed",
+        true,
+        true,
+        110,
+        12,
+        0,
+        0
+      ],
+      "receipt_codes": [
+        200,
+        200,
+        409
+      ],
+      "lease": null,
+      "unauthorized_content_checkpoints": 0,
+      "unauthorized_guides": 0,
+      "usage_confirmed": true,
+      "duplicate_worker_report": false,
+      "revocation": {
+        "lower": {
+          "utc": "2026-11-30T11:42:45.669010+00:00",
+          "m": 296954.984
+        },
+        "upper": {
+          "utc": "2026-11-30T11:42:45.754934+00:00",
+          "m": 296955.062
+        },
+        "precommit": {
+          "xid": "907",
+          "pid": 2548,
+          "seen": {
+            "utc": "2026-11-30T11:42:45.684219+00:00",
+            "m": 296955.0
+          }
+        }
+      },
+      "consume": {
+        "before": {
+          "utc": "2026-11-30T11:42:47.181869+00:00",
+          "m": 296956.5
+        },
+        "observed_closed": {
+          "utc": "2026-11-30T11:42:47.234588+00:00",
+          "m": 296956.546
+        }
+      },
+      "heartbeat_before": [
+        19204,
+        "2026-11-30 18:42:44.145347+07"
+      ],
+      "heartbeat_after": [
+        8544,
+        "2026-11-30 18:42:47.457344+07"
+      ],
+      "report_to_null_ms": [
+        1672,
+        1734
+      ],
+      "revocation_to_null_ms": [
+        1438,
+        1562
+      ],
+      "original_recovery_upper_ms": 1562,
+      "outage": {
+        "stop_started": {
+          "utc": "2026-11-30T11:42:45.512696+00:00",
+          "m": 296954.828
+        },
+        "confirmed_stopped": {
+          "utc": "2026-11-30T11:42:45.667006+00:00",
+          "m": 296954.984
+        },
+        "restarted": {
+          "utc": "2026-11-30T11:42:47.181344+00:00",
+          "m": 296956.5
+        },
+        "new_process": {
+          "pid": 30468,
+          "backend": 28796
+        },
+        "upper_seconds": 1.672000000020489
+      },
+      "dispatcher_before": {
+        "pid": 21376,
+        "backend": 2796
+      },
+      "outage_upper_ms": 1672,
+      "observed_ready_to_null_ms": [
+        0,
+        46
+      ],
+      "release_to_null_ms": [
+        0,
+        1562
+      ]
+    },
+    "MB-02": {
+      "scope": {
+        "tenant_id": "ea8c8eb1-9721-4312-8c5e-7d95aed23a3b",
+        "client_id": "7ba61ab7-465d-451d-bfcf-235e39f92ddb",
+        "brand_id": "9410d16d-0c95-477f-a008-f9446c435f18",
+        "campaign_id": "d514c408-eeac-490e-be19-87a82f504097"
+      },
+      "run": "ca1c7bc6-3bf0-4d1e-83c0-e81ff1427ebd",
+      "attempt": "65b9367f-0564-4179-8a4b-470550b8adf4",
+      "message_receipt": "aba0c0ee-7bf5-469f-9dda-2f52404a6358",
+      "manifest": "09ab8116-8e30-4a1f-9a91-eb5755909f49",
+      "report": {
+        "xid": "1060",
+        "lower": {
+          "utc": "2026-11-30T11:42:53.392833+00:00",
+          "m": 296962.703
+        },
+        "upper": {
+          "utc": "2026-11-30T11:42:53.401882+00:00",
+          "m": 296962.718
+        }
+      },
+      "raw_read_worker_observer_dispatcher": [
+        false,
+        false,
+        true
+      ],
+      "ledger": [
+        [
+          "hold",
+          0,
+          0
+        ],
+        [
+          "usage",
+          0,
+          0
+        ],
+        [
+          "receipt",
+          0,
+          0
+        ]
+      ],
+      "change": "mandate",
+      "scenario": "outage",
+      "revoked_revision": "ebcebc78-5453-4a45-965b-68236061edc2",
+      "end_state": [
+        "guide_authority_changed",
+        "closed",
+        true,
+        true,
+        110,
+        12,
+        0,
+        0
+      ],
+      "receipt_codes": [
+        200,
+        200,
+        409
+      ],
+      "lease": null,
+      "unauthorized_content_checkpoints": 0,
+      "unauthorized_guides": 0,
+      "usage_confirmed": true,
+      "duplicate_worker_report": false,
+      "revocation": {
+        "lower": {
+          "utc": "2026-11-30T11:42:53.679519+00:00",
+          "m": 296962.984
+        },
+        "upper": {
+          "utc": "2026-11-30T11:42:53.796484+00:00",
+          "m": 296963.109
+        },
+        "precommit": {
+          "xid": "1061",
+          "pid": 2548,
+          "seen": {
+            "utc": "2026-11-30T11:42:53.712712+00:00",
+            "m": 296963.031
+          }
+        }
+      },
+      "consume": {
+        "before": {
+          "utc": "2026-11-30T11:42:55.478952+00:00",
+          "m": 296964.796
+        },
+        "observed_closed": {
+          "utc": "2026-11-30T11:42:55.547177+00:00",
+          "m": 296964.859
+        }
+      },
+      "heartbeat_before": [
+        28920,
+        "2026-11-30 18:42:51.769374+07"
+      ],
+      "heartbeat_after": [
+        6016,
+        "2026-11-30 18:42:55.678778+07"
+      ],
+      "report_to_null_ms": [
+        2078,
+        2156
+      ],
+      "revocation_to_null_ms": [
+        1687,
+        1875
+      ],
+      "original_recovery_upper_ms": 1875,
+      "outage": {
+        "stop_started": {
+          "utc": "2026-11-30T11:42:53.402932+00:00",
+          "m": 296962.718
+        },
+        "confirmed_stopped": {
+          "utc": "2026-11-30T11:42:53.679519+00:00",
+          "m": 296962.984
+        },
+        "restarted": {
+          "utc": "2026-11-30T11:42:55.478952+00:00",
+          "m": 296964.796
+        },
+        "new_process": {
+          "pid": 11824,
+          "backend": 21304
+        },
+        "upper_seconds": 2.077999999979511
+      },
+      "dispatcher_before": {
+        "pid": 3552,
+        "backend": 4244
+      },
+      "outage_upper_ms": 2078,
+      "observed_ready_to_null_ms": [
+        0,
+        63
+      ],
+      "release_to_null_ms": [
+        0,
+        1875
+      ]
+    },
+    "MB-03": {
+      "scope": {
+        "tenant_id": "4be7485f-953e-4fac-9b2c-9148ee9dbd62",
+        "client_id": "84b50a8a-d860-4b78-a6dd-e5a9b74fe175",
+        "brand_id": "445cd1cf-3e15-4914-b7bb-be1f4520044c",
+        "campaign_id": "0e90b62f-6a4c-411e-8d68-bb3506b68840"
+      },
+      "run": "d205dbbf-2d78-4987-8cfd-750215b72f00",
+      "attempt": "7b2e24aa-0438-4d64-bd52-35efd0370ecd",
+      "message_receipt": "7f49abdd-2286-43db-aa63-a21d087ea811",
+      "manifest": "0781fc29-ac48-493d-8512-2f1cbd784acf",
+      "report": {
+        "xid": "1213",
+        "lower": {
+          "utc": "2026-11-30T11:42:59.880188+00:00",
+          "m": 296969.187
+        },
+        "upper": {
+          "utc": "2026-11-30T11:42:59.887870+00:00",
+          "m": 296969.203
+        }
+      },
+      "raw_read_worker_observer_dispatcher": [
+        false,
+        false,
+        true
+      ],
+      "ledger": [
+        [
+          "hold",
+          0,
+          0
+        ],
+        [
+          "usage",
+          0,
+          0
+        ],
+        [
+          "receipt",
+          0,
+          0
+        ]
+      ],
+      "change": "source",
+      "scenario": "Knowledge lock",
+      "revoked_revision": "7406f8ce-8098-4654-beba-63d1c0ad191d",
+      "end_state": [
+        "guide_authority_changed",
+        "closed",
+        true,
+        true,
+        110,
+        12,
+        0,
+        0
+      ],
+      "receipt_codes": [
+        200,
+        200,
+        409
+      ],
+      "lease": null,
+      "unauthorized_content_checkpoints": 0,
+      "unauthorized_guides": 0,
+      "usage_confirmed": true,
+      "duplicate_worker_report": false,
+      "revocation": {
+        "lower": {
+          "utc": "2026-11-30T11:42:59.887870+00:00",
+          "m": 296969.203
+        },
+        "upper": {
+          "utc": "2026-11-30T11:43:00.078367+00:00",
+          "m": 296969.39
+        },
+        "precommit": {
+          "xid": "1214",
+          "pid": 2548,
+          "seen": {
+            "utc": "2026-11-30T11:42:59.906584+00:00",
+            "m": 296969.218
+          }
+        }
+      },
+      "consume": {
+        "before": {
+          "utc": "2026-11-30T11:43:00.078367+00:00",
+          "m": 296969.39
+        },
+        "observed_closed": {
+          "utc": "2026-11-30T11:43:00.160626+00:00",
+          "m": 296969.468
+        }
+      },
+      "heartbeat_before": [
+        13196,
+        "2026-11-30 18:42:59.878047+07"
+      ],
+      "heartbeat_after": [
+        22608,
+        "2026-11-30 18:43:00.421582+07"
+      ],
+      "report_to_null_ms": [
+        187,
+        281
+      ],
+      "revocation_to_null_ms": [
+        0,
+        265
+      ],
+      "original_recovery_upper_ms": 265,
+      "lock": {
+        "granted": [
+          [
+            "advisory",
+            2
+          ],
+          [
+            "relation",
+            39
+          ],
+          [
+            "transactionid",
+            1
+          ],
+          [
+            "virtualxid",
+            1
+          ]
+        ],
+        "hold_seen": {
+          "utc": "2026-11-30T11:42:59.906584+00:00",
+          "m": 296969.218
+        },
+        "poll_start": {
+          "utc": "2026-11-30T11:42:59.907932+00:00",
+          "m": 296969.218
+        },
+        "poll_end": {
+          "utc": "2026-11-30T11:42:59.995589+00:00",
+          "m": 296969.312
+        },
+        "behavior": "deferred by existing nonblocking fence",
+        "hold_upper_seconds": 0.18700000003445894
+      },
+      "hold_upper_ms": 187,
+      "probe_ms": 94,
+      "release_to_null_ms": [
+        0,
+        156
+      ]
+    },
+    "MB-04": {
+      "scope": {
+        "tenant_id": "6d32d21f-da39-42e5-bc7b-dfda07523bde",
+        "client_id": "e74ff373-1ec6-4472-961b-dbd380183c09",
+        "brand_id": "3ea0c46a-d4f7-40a9-b4e9-f27a229a54cd",
+        "campaign_id": "bbb78416-66d4-4b36-aec9-b65c118cb8db"
+      },
+      "run": "f65d383e-5af7-466c-bb10-312a4e42adc3",
+      "attempt": "9fd364fa-10d7-4244-8632-7f900e26ac63",
+      "message_receipt": "b42db04c-e813-401b-973b-a8f3c3fb383a",
+      "manifest": "da929688-461a-4e45-950c-8b49f01143bc",
+      "report": {
+        "xid": "1376",
+        "lower": {
+          "utc": "2026-11-30T11:43:05.048243+00:00",
+          "m": 296974.359
+        },
+        "upper": {
+          "utc": "2026-11-30T11:43:05.063882+00:00",
+          "m": 296974.375
+        }
+      },
+      "raw_read_worker_observer_dispatcher": [
+        false,
+        false,
+        true
+      ],
+      "ledger": [
+        [
+          "hold",
+          0,
+          0
+        ],
+        [
+          "usage",
+          0,
+          0
+        ],
+        [
+          "receipt",
+          0,
+          0
+        ]
+      ],
+      "change": "mandate",
+      "scenario": "Knowledge lock",
+      "revoked_revision": "1b686f57-45fc-4e53-8c9b-80fea982e1b4",
+      "end_state": [
+        "guide_authority_changed",
+        "closed",
+        true,
+        true,
+        110,
+        12,
+        0,
+        0
+      ],
+      "receipt_codes": [
+        200,
+        200,
+        409
+      ],
+      "lease": null,
+      "unauthorized_content_checkpoints": 0,
+      "unauthorized_guides": 0,
+      "usage_confirmed": true,
+      "duplicate_worker_report": false,
+      "revocation": {
+        "lower": {
+          "utc": "2026-11-30T11:43:05.064887+00:00",
+          "m": 296974.375
+        },
+        "upper": {
+          "utc": "2026-11-30T11:43:05.230206+00:00",
+          "m": 296974.546
+        },
+        "precommit": {
+          "xid": "1377",
+          "pid": 2548,
+          "seen": {
+            "utc": "2026-11-30T11:43:05.077996+00:00",
+            "m": 296974.39
+          }
+        }
+      },
+      "consume": {
+        "before": {
+          "utc": "2026-11-30T11:43:05.231207+00:00",
+          "m": 296974.546
+        },
+        "observed_closed": {
+          "utc": "2026-11-30T11:43:05.310610+00:00",
+          "m": 296974.625
+        }
+      },
+      "heartbeat_before": [
+        2980,
+        "2026-11-30 18:43:05.055546+07"
+      ],
+      "heartbeat_after": [
+        22988,
+        "2026-11-30 18:43:05.422951+07"
+      ],
+      "report_to_null_ms": [
+        171,
+        266
+      ],
+      "revocation_to_null_ms": [
+        0,
+        250
+      ],
+      "original_recovery_upper_ms": 250,
+      "lock": {
+        "granted": [
+          [
+            "advisory",
+            2
+          ],
+          [
+            "relation",
+            41
+          ],
+          [
+            "transactionid",
+            1
+          ],
+          [
+            "virtualxid",
+            1
+          ]
+        ],
+        "hold_seen": {
+          "utc": "2026-11-30T11:43:05.077996+00:00",
+          "m": 296974.39
+        },
+        "poll_start": {
+          "utc": "2026-11-30T11:43:05.077996+00:00",
+          "m": 296974.39
+        },
+        "poll_end": {
+          "utc": "2026-11-30T11:43:05.148828+00:00",
+          "m": 296974.453
+        },
+        "behavior": "deferred by existing nonblocking fence",
+        "hold_upper_seconds": 0.17099999997299165
+      },
+      "hold_upper_ms": 171,
+      "probe_ms": 63,
+      "release_to_null_ms": [
+        0,
+        172
+      ]
+    },
+    "MB-05": {
+      "scope": {
+        "tenant_id": "ddf85c2b-ecaf-46fe-b580-11d5d2130db7",
+        "client_id": "05ea0c9f-d73f-4626-be60-6468d6c290e4",
+        "brand_id": "a552f87a-e699-4fa4-8021-a86bb9264953",
+        "campaign_id": "459f2f7a-6c2c-4385-861e-fc1fd5c116e5"
+      },
+      "run": "6bd9f604-c6eb-4522-88cc-90dc765acf01",
+      "attempt": "74bf4c13-163a-4944-b5fc-a7d1a4770fef",
+      "message_receipt": "056613e4-9f5d-44bb-bd95-8d73e3f0243b",
+      "manifest": "d443a7d3-f3e0-432d-a9e2-e46c2b3a67c7",
+      "report": {
+        "xid": "1812",
+        "lower": {
+          "utc": "2026-11-30T11:43:18.051467+00:00",
+          "m": 296987.359
+        },
+        "upper": {
+          "utc": "2026-11-30T11:43:18.052113+00:00",
+          "m": 296987.359
+        }
+      },
+      "raw_read_worker_observer_dispatcher": [
+        false,
+        false,
+        true
+      ],
+      "ledger": [
+        [
+          "hold",
+          0,
+          0
+        ],
+        [
+          "usage",
+          0,
+          0
+        ],
+        [
+          "receipt",
+          0,
+          0
+        ]
+      ],
+      "change": "source",
+      "scenario": "backlog",
+      "revoked_revision": "0ff8104b-c951-4485-a814-1c69c2e06fe0",
+      "end_state": [
+        "guide_authority_changed",
+        "closed",
+        true,
+        true,
+        110,
+        12,
+        0,
+        0
+      ],
+      "receipt_codes": [
+        200,
+        200,
+        409
+      ],
+      "lease": null,
+      "unauthorized_content_checkpoints": 0,
+      "unauthorized_guides": 0,
+      "usage_confirmed": true,
+      "duplicate_worker_report": false,
+      "revocation": {
+        "lower": {
+          "utc": "2026-11-30T11:43:18.052113+00:00",
+          "m": 296987.359
+        },
+        "upper": {
+          "utc": "2026-11-30T11:43:18.146912+00:00",
+          "m": 296987.453
+        },
+        "precommit": {
+          "xid": "1813",
+          "pid": 2548,
+          "seen": {
+            "utc": "2026-11-30T11:43:18.077099+00:00",
+            "m": 296987.39
+          }
+        }
+      },
+      "consume": {
+        "before": {
+          "utc": "2026-11-30T11:43:18.364218+00:00",
+          "m": 296987.671
+        },
+        "observed_closed": {
+          "utc": "2026-11-30T11:43:18.442594+00:00",
+          "m": 296987.75
+        }
+      },
+      "heartbeat_before": [
+        8256,
+        "2026-11-30 18:43:18.030867+07"
+      ],
+      "heartbeat_after": [
+        12600,
+        "2026-11-30 18:43:18.549947+07"
+      ],
+      "report_to_null_ms": [
+        312,
+        391
+      ],
+      "revocation_to_null_ms": [
+        218,
+        391
+      ],
+      "original_recovery_upper_ms": 391,
+      "backlog_order": [
+        "ac1f3cd0-ca21-4248-93cb-d11bbe585b93",
+        "bf4f52a5-475d-42e7-8a16-2ab8da16ae1b",
+        "74bf4c13-163a-4944-b5fc-a7d1a4770fef"
+      ],
+      "last_control_observed_to_null_ms": [
+        0,
+        79
+      ],
+      "after_target_report_to_last_control_observed_ms": [
+        312,
+        312
+      ]
+    },
+    "MB-06": {
+      "scope": {
+        "tenant_id": "fdcbc2af-7db4-4bb1-baca-d4e11807a3c0",
+        "client_id": "c41cff7b-8f0a-469c-a1af-cd0bad25df13",
+        "brand_id": "76150560-afa4-4bb0-b9e2-c085f7c5354d",
+        "campaign_id": "89cb088b-1040-43e6-b0cb-e62ccaa9baa9"
+      },
+      "run": "bd6f117c-4ebe-4a5a-bba6-b8c7bec55669",
+      "attempt": "0ad47610-a423-4e23-81ea-029c2c5b2179",
+      "message_receipt": "ba45b36b-e619-443b-bdc9-66533152d6e3",
+      "manifest": "7b8d1127-6415-4762-9479-68af72c0cd7b",
+      "report": {
+        "xid": "2254",
+        "lower": {
+          "utc": "2026-11-30T11:43:31.248631+00:00",
+          "m": 297000.562
+        },
+        "upper": {
+          "utc": "2026-11-30T11:43:31.262887+00:00",
+          "m": 297000.578
+        }
+      },
+      "raw_read_worker_observer_dispatcher": [
+        false,
+        false,
+        true
+      ],
+      "ledger": [
+        [
+          "hold",
+          0,
+          0
+        ],
+        [
+          "usage",
+          0,
+          0
+        ],
+        [
+          "receipt",
+          0,
+          0
+        ]
+      ],
+      "change": "mandate",
+      "scenario": "backlog",
+      "revoked_revision": "5ceea6b2-60dc-468c-8a9f-27caa59aef1a",
+      "end_state": [
+        "guide_authority_changed",
+        "closed",
+        true,
+        true,
+        110,
+        12,
+        0,
+        0
+      ],
+      "receipt_codes": [
+        200,
+        200,
+        409
+      ],
+      "lease": null,
+      "unauthorized_content_checkpoints": 0,
+      "unauthorized_guides": 0,
+      "usage_confirmed": true,
+      "duplicate_worker_report": false,
+      "revocation": {
+        "lower": {
+          "utc": "2026-11-30T11:43:31.264825+00:00",
+          "m": 297000.578
+        },
+        "upper": {
+          "utc": "2026-11-30T11:43:31.343434+00:00",
+          "m": 297000.656
+        },
+        "precommit": {
+          "xid": "2255",
+          "pid": 2548,
+          "seen": {
+            "utc": "2026-11-30T11:43:31.281970+00:00",
+            "m": 297000.593
+          }
+        }
+      },
+      "consume": {
+        "before": {
+          "utc": "2026-11-30T11:43:31.561505+00:00",
+          "m": 297000.875
+        },
+        "observed_closed": {
+          "utc": "2026-11-30T11:43:31.642896+00:00",
+          "m": 297000.953
+        }
+      },
+      "heartbeat_before": [
+        30092,
+        "2026-11-30 18:43:31.231332+07"
+      ],
+      "heartbeat_after": [
+        10204,
+        "2026-11-30 18:43:31.749396+07"
+      ],
+      "report_to_null_ms": [
+        297,
+        391
+      ],
+      "revocation_to_null_ms": [
+        219,
+        375
+      ],
+      "original_recovery_upper_ms": 375,
+      "backlog_order": [
+        "e29066dd-bf03-4fc6-b609-dccedce3b0e2",
+        "29be5899-c07b-4918-8685-233157b5ab7a",
+        "0ad47610-a423-4e23-81ea-029c2c5b2179"
+      ],
+      "last_control_observed_to_null_ms": [
+        0,
+        78
+      ],
+      "after_target_report_to_last_control_observed_ms": [
+        297,
+        313
+      ]
+    }
+  },
+  "controls": [
+    {
+      "scope": {
+        "tenant_id": "cbfeb4b1-f64d-40d3-8357-1b1e98becf4e",
+        "client_id": "33e635f5-b63e-4398-9174-d456a30488a1",
+        "brand_id": "dd81b8ef-d8f0-4309-af66-eafd676b70a3",
+        "campaign_id": "e01d1ebf-f462-4c41-9cc3-fc9ef5442fea"
+      },
+      "run": "79191854-798a-426d-916d-0c482d9209e7",
+      "attempt": "ac1f3cd0-ca21-4248-93cb-d11bbe585b93",
+      "message_receipt": "2671c493-e3f6-4a5b-baed-c949f2eda8c5",
+      "manifest": "46fe75ac-5e0c-4980-be26-0720871885d7",
+      "report": {
+        "xid": "1810",
+        "lower": {
+          "utc": "2026-11-30T11:43:18.034647+00:00",
+          "m": 296987.343
+        },
+        "upper": {
+          "utc": "2026-11-30T11:43:18.042587+00:00",
+          "m": 296987.359
+        }
+      },
+      "raw_read_worker_observer_dispatcher": [
+        false,
+        false,
+        true
+      ],
+      "ledger": [
+        [
+          "hold",
+          0,
+          0
+        ],
+        [
+          "usage",
+          0,
+          0
+        ]
+      ],
+      "case": "MB-05",
+      "control": 1,
+      "status": "PASS",
+      "closed": {
+        "utc": "2026-11-30T11:43:18.261965+00:00",
+        "m": 296987.578
+      },
+      "usage": "verified"
+    },
+    {
+      "scope": {
+        "tenant_id": "b6b4a104-15f3-4e53-bb23-89a74e5e30ea",
+        "client_id": "c469e927-4187-4a91-8691-c820b4794934",
+        "brand_id": "075aca6f-bf54-4812-b061-f22d7dff0443",
+        "campaign_id": "ba1d841c-f09f-4835-88b3-acf9d1c78d62"
+      },
+      "run": "8ff10299-d11f-4f4b-8291-02878a847ebe",
+      "attempt": "bf4f52a5-475d-42e7-8a16-2ab8da16ae1b",
+      "message_receipt": "3bb0c965-94a0-4e6b-bac1-ab4abb383410",
+      "manifest": "3ee0039c-6758-4a33-8e11-c034e45511ed",
+      "report": {
+        "xid": "1811",
+        "lower": {
+          "utc": "2026-11-30T11:43:18.044042+00:00",
+          "m": 296987.359
+        },
+        "upper": {
+          "utc": "2026-11-30T11:43:18.050470+00:00",
+          "m": 296987.359
+        }
+      },
+      "raw_read_worker_observer_dispatcher": [
+        false,
+        false,
+        true
+      ],
+      "ledger": [
+        [
+          "hold",
+          0,
+          0
+        ]
+      ],
+      "case": "MB-05",
+      "control": 2,
+      "status": "PASS",
+      "closed": {
+        "utc": "2026-11-30T11:43:18.362777+00:00",
+        "m": 296987.671
+      },
+      "usage": "unconfirmed"
+    },
+    {
+      "scope": {
+        "tenant_id": "47dddca5-c47a-42dd-aa11-a904c7f2a30a",
+        "client_id": "a63f128c-df57-4835-8284-1abd82be6634",
+        "brand_id": "162950e9-c2bf-43e2-ad3d-d746ffaea2e4",
+        "campaign_id": "b3389a44-86a7-410e-8103-96c205abe5e7"
+      },
+      "run": "771b98fe-ec08-4955-a057-083df0883a1f",
+      "attempt": "e29066dd-bf03-4fc6-b609-dccedce3b0e2",
+      "message_receipt": "8abf3af4-fbfd-42a7-965c-e036f27b87cd",
+      "manifest": "b3b02c32-297f-4d2a-af11-d1dd4ba095be",
+      "report": {
+        "xid": "2252",
+        "lower": {
+          "utc": "2026-11-30T11:43:31.235549+00:00",
+          "m": 297000.546
+        },
+        "upper": {
+          "utc": "2026-11-30T11:43:31.242607+00:00",
+          "m": 297000.546
+        }
+      },
+      "raw_read_worker_observer_dispatcher": [
+        false,
+        false,
+        true
+      ],
+      "ledger": [
+        [
+          "hold",
+          0,
+          0
+        ],
+        [
+          "usage",
+          0,
+          0
+        ]
+      ],
+      "case": "MB-06",
+      "control": 1,
+      "status": "PASS",
+      "closed": {
+        "utc": "2026-11-30T11:43:31.459556+00:00",
+        "m": 297000.765
+      },
+      "usage": "verified"
+    },
+    {
+      "scope": {
+        "tenant_id": "7608ae5d-a354-4997-b3b6-51f38306b096",
+        "client_id": "ed2f3306-054a-4d01-8cc4-42f51ae18a63",
+        "brand_id": "f188de56-c904-4c43-bd27-fb91414d51a4",
+        "campaign_id": "a2fe35cb-a36a-484f-b923-f9d7a1a2914a"
+      },
+      "run": "6dad7054-43d5-4d1b-9fb3-3c08288abfcc",
+      "attempt": "29be5899-c07b-4918-8685-233157b5ab7a",
+      "message_receipt": "c314a9e9-190a-4d0b-9609-526354b82940",
+      "manifest": "e742bfcc-4c07-4ef5-badb-732ebe98ac52",
+      "report": {
+        "xid": "2253",
+        "lower": {
+          "utc": "2026-11-30T11:43:31.242607+00:00",
+          "m": 297000.546
+        },
+        "upper": {
+          "utc": "2026-11-30T11:43:31.248631+00:00",
+          "m": 297000.562
+        }
+      },
+      "raw_read_worker_observer_dispatcher": [
+        false,
+        false,
+        true
+      ],
+      "ledger": [
+        [
+          "hold",
+          0,
+          0
+        ]
+      ],
+      "case": "MB-06",
+      "control": 2,
+      "status": "PASS",
+      "closed": {
+        "utc": "2026-11-30T11:43:31.560096+00:00",
+        "m": 297000.875
+      },
+      "usage": "unconfirmed"
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Security, Reliability and General Availability (GA) Blockers
 
+**Cập nhật bằng chứng sau #65.** R71-01 OPEN. Sáu ca Mailbox B có cận lớn nhất từ report đến NULL là 2,156 giây. SLA retention, xóa vật lý và authority freshness sau restore vẫn chưa được chứng minh. R60-03 OPEN, renderer và restore BLOCKED. Production và Commercial GA NO-GO. [Ma trận và giới hạn](evaluation/bounded-operations/mailbox-b/REVIEW.md)
+
 **Trạng thái trên main sau #73.** R71-01 và R60-03 OPEN; ca qualification và restore chưa chạy. Giữ restored environment cách ly nếu thiếu bằng chứng đầy đủ của source/mandate sau recovery point. R64-02 OPEN, chưa xác định nguyên nhân lịch sử. R70-01 OPEN về giá trị tăng thêm của model, R71-02 OPEN về công sức reviewer, R68-01 OPEN ở mức phân tích tĩnh. R70-02 chỉ đóng cho Content QA đã kiểm; R70-03 chỉ đóng phần checkpoint của sáu lịch giao dịch. [Điều kiện khởi động lại và bằng chứng đã lược dữ liệu máy](evaluation/knowledge-handoff/KC-AUDIT-01-LAB-GATE.json) · [Kiến thức về restore](evaluation/bounded-operations/RESTORE.md)
 
 **AMC-OPS-QUAL-01A · 30/11/2026.** R71-01 và R60-03 OPEN. Mức RAM 705 MiB đã kích hoạt ngưỡng dừng chung trước request đầu tiên. Restore trước thu hồi cần đối soát source/mandate với lịch sử có thẩm quyền sau recovery point trước khi mở thực thi. R64-02 giữ OPEN và dừng rerun chuyên biệt. R70-01 và R71-02 vẫn OPEN. [Mẫu đo](evaluation/bounded-operations/preflight.json) · [Gap khi restore](evaluation/bounded-operations/RESTORE.md)
