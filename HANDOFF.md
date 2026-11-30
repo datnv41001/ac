@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**Bàn giao Mailbox B · 30/11/2026.** Tại main `7695565d`, lượt tổng hợp 20261130T113745Z đạt 6/6 mục tiêu và 4/4 đối chứng. Reviewer sơ bộ PASS_WITH_CONDITIONS; quyền SELECT raw của runtime thiếu readback trực tiếp, XID consume chưa ghi. R71-01 OPEN. Xem [hồ sơ, task Renderer và contract Restore](docs/evaluation/bounded-operations/mailbox-b/REVIEW.md). Các mục theo sau lưu quyết định lịch sử.
+
 ## Tiếp quản sau merge #73 · 30/11/2026
 
 **Main đã chứng nhận** tại `85d1826b0a7ae27b2c50b0c2a548255dc40cbf8c`, tree `485472730e4fcd83f26e46b8444902b7f6610037`. #73 được chấp thuận cho hồ sơ preflight nội bộ. Vòng mailbox, renderer và restore vẫn **BLOCKED**. Nhánh audit đã tích hợp main vào lịch sử #65. Independent Technical Reviewer đã chấm tiếp quản tri thức từ xa **PASS_WITH_CONDITIONS** trên `8cf72349`. Nhóm 1–4 và 6 PASS; nhóm 5 có điều kiện. Bản bổ sung tài liệu sau phiên chờ đối chiếu diff và quyết định riêng trên [draft PR #65](https://github.com/datnv41001/ai-company/pull/65). [Phiếu chấm và giới hạn xác minh](docs/evaluation/knowledge-handoff/KC-AUDIT-01-DRILL.md) [Chứng nhận, nguồn transcript và giới hạn quyền](docs/evaluation/knowledge-handoff/KC-AUDIT-01-MANIFEST.md)

@@ -1,0 +1,40 @@
+{
+  "pre_admission": {
+    "utc": "2026-11-30T11:37:45.720399+00:00",
+    "ram": 4224200704,
+    "disk": 56248258560
+  },
+  "pre_init": {
+    "utc": "2026-11-30T11:39:37.092687+00:00",
+    "ram": 4031094784,
+    "disk": 56245579776
+  },
+  "post_start": {
+    "sample_count": 23,
+    "span_s": 22.125,
+    "min_ram": 3970207744,
+    "max_ram": 4112076800,
+    "cpu_max": 42.15591915303176,
+    "disk_min": 56189054976
+  },
+  "host_samples": 234,
+  "pg_samples": 195,
+  "ram_min": 3934928896,
+  "disk_min": 56161751040,
+  "cpu_max": 60.546875,
+  "max_host_gap_s": 1.0310000000172295,
+  "max_postgres_gap_s": 1.458733,
+  "pgdata_peak_sample": 74627950,
+  "pgdata_after_cleanup": 74769310,
+  "db_bytes_first_peak": [
+    11516951,
+    16071703
+  ],
+  "wal_bytes_delta": 4225680,
+  "temp_counter_peak": 0,
+  "wall_seconds": 348.083368062973,
+  "mailbox_seconds": 229.733164,
+  "source_stopped": true,
+  "postflight_sha": "7695565d16591dd367d392e8fa1c34655aaefcd7",
+  "listeners_as_at_admission": true
+}
