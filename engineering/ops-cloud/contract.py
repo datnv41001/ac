@@ -39,13 +39,27 @@ def number(x):
     require(type(x) in (int,float) and math.isfinite(x),'metric')
     return x
 def times(obj):
-    return {k:number(obj[k]) for k in ('start','end','ms')}
+    return {k:number(obj[k]) for k in ('start','end','ms')} | {'op':obj['op'],'tenant':obj['tenant']}
 def digest(x):
     require(isinstance(x,str) and re.fullmatch('[a-fA-F0-9]{64}',x),'digest')
     return x
 def alias(x):
     import hashlib
     return hashlib.sha256(str(x).encode()).hexdigest()
+
+def fixture_digest(scope,board_id,run,revision,pin,landing):
+    import hashlib
+    fields=[scope,board_id,run,revision,pin,landing]
+    return hashlib.sha256(json.dumps(fields,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+
+def fixture_catalog(fixtures):
+    catalog={}
+    for clip,(primary,other) in fixtures.items():
+        slots=[(primary,primary['boards'][0]),(primary,primary['boards'][1]),(other,other['boards'][0])]
+        catalog[str(clip)]=[fixture_digest({k:alias(v) for k,v in actor['scope'].items()},
+                            alias(board['storyboard_document_id']),alias(board['expected_run_id']),
+                            board['expected_revision'],board['expected_content_digest'],board['expected_landing_digest']) for actor,board in slots]
+    return catalog
 
 def probe_overlap(rows, scopes, probes):
     for tenant,pair in zip(scopes,probes,strict=True):
@@ -63,6 +77,7 @@ def project(raw,pairs,clip):
         require(0<item['latency_ms']<=30000,'latency')
         row={k:number(item[k]) for k in ('start','end','utc_start','utc_end','backend','http','latency_ms','commit_ms','render_ms','render_start','render_end','foreign_read_http')}
         require(row['foreign_read_http'] in (403,404),'scope_or_pin')
+        require(all(isinstance(item[k],str) and item[k] for k in ('id','receipt','board_id','qa_receipt')) and board['expected_run_id'],'scope_or_pin')
         row.update({k:alias(item[k]) for k in ('id','receipt','board_id')})
         row.update(scope={k:alias(actor['scope'][k]) for k in ('tenant_id','client_id','brand_id','campaign_id')},
                    run=alias(board['expected_run_id']),revision=number(item['revision']),pin=digest(item['pin']),

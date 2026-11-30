@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
-      LAB_HARNESS_TREE: b16d203213bb588ad7fe8c957a06a6f71f8deeb4
+      LAB_HARNESS_TREE: 787178f8b0760ea0d5687e4c7c67d069409da1ee
     steps:
       - name: Verify authorization for this revision
         env:
@@ -53,16 +53,57 @@ jobs:
           test "$(git -C reviewed rev-parse HEAD:engineering/ops-cloud)" = "$LAB_HARNESS_TREE"
           python3 -B reviewed/engineering/ops-cloud/launch.py "$GITHUB_WORKSPACE/runtime" "$RUNNER_TEMP/lab-private"
       - name: Validate and seal public receipts
+        timeout-minutes: 2
         id: seal
         if: ${{ always() && !cancelled() && steps.lab.outcome != 'skipped' }}
         run: python3 -B reviewed/engineering/ops-cloud/seal.py "$RUNNER_TEMP/lab-private" "$RUNNER_TEMP/lab-reviewed"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - name: Check remaining delivery budget
+        id: delivery
         if: ${{ always() && !cancelled() && steps.seal.outcome == 'success' }}
+        run: |
+          python3 - <<'PY'
+          import os,time
+          t=time.monotonic()
+          if t-float(os.environ['LAB_MONO']) >= 3420:
+              raise SystemExit(1)
+          with open(os.environ['GITHUB_ENV'],'a') as f:
+              print(f'LAB_UPLOAD_START={t}',file=f)
+          PY
+      - name: Publish sealed evidence
+        id: upload
+        timeout-minutes: 2
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ always() && !cancelled() && steps.delivery.outcome == 'success' }}
         with:
           name: renderer-${{ github.sha }}-${{ github.run_id }}
           path: ${{ runner.temp }}/lab-reviewed/
           retention-days: 1
           if-no-files-found: error
+      - name: Record evidence delivery
+        if: ${{ always() && !cancelled() && steps.lab.outcome != 'skipped' }}
+        env:
+          SEAL: ${{ steps.seal.outcome }}
+          UPLOAD: ${{ steps.upload.outcome }}
+        run: |
+          python3 - <<'PY'
+          import json, os, time
+          from pathlib import Path
+          root = Path(os.environ['RUNNER_TEMP']) / 'lab-private'
+          host = json.loads((root/'host.json').read_bytes()) if (root/'host.json').exists() else {}
+          matrix = json.loads((root/'matrix.json').read_bytes()) if (root/'matrix.json').exists() else {}
+          def count(value,maximum):
+              return value if type(value) is int and 0 <= value <= maximum else None
+          issued=[count(b.get('issued'),2) for b in matrix.get('batches',[])]
+          for stage, result in [('evidence_seal', os.environ['SEAL']), ('artifact_upload', os.environ['UPLOAD'])]:
+              receipt = dict(stage=stage, utc=time.time(), mono=time.monotonic(), outcome=result,
+                             exit_code=None, timeout=None, exception=None, file=None, line=None,
+                             code='step_'+result, cleanup=host.get('cleanup') is True,
+                             issued=sum(issued) if len(issued)==24 and None not in issued else None,
+                             observed={k:count(host.get('counts',{}).get(k),36) for k in ('started','committed')})
+              if stage=='artifact_upload' and os.environ.get('LAB_UPLOAD_START'):
+                  receipt['elapsed_upper_bound_seconds']=time.monotonic()-float(os.environ['LAB_UPLOAD_START'])
+              print(json.dumps(receipt))
+          PY
       - name: Enforce the sealed verdict
         if: ${{ always() && !cancelled() && steps.seal.outcome == 'success' }}
         run: python3 -c 'import json,os,pathlib,sys; sys.exit(json.loads((pathlib.Path(os.environ["RUNNER_TEMP"])/"lab-reviewed/summary.json").read_bytes())["status"]!="PASS")'

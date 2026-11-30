@@ -11,6 +11,8 @@ from app import storyboard_distribution as dist
 from pool_lab import lab_client
 from sqlalchemy import event
 from starlette.requests import Request
+from contract import Stop,alias
+from diagnostics import StageStop,failure,progress
 from isolation import deny_model
 deny_model()
 clock=time.perf_counter
@@ -39,10 +41,10 @@ for op in ('do_commit','do_rollback'):
     def wrap(original,kind):
         def measured(connection):
             start=clock()
-            try:return original(connection)
-            finally:
-                t=trace()
-                if t is not None:t[kind].append([start,clock()])
+            result=original(connection)
+            t=trace()
+            if t is not None:t[kind].append([start,clock()])
+            return result
         return measured
     setattr(engine.dialect,op,wrap(getattr(engine.dialect,op),op))
 renderer=dist.render_bytes
@@ -53,7 +55,7 @@ def timed_render(*args,**kw):
     finally:t['render_end']=clock()
 dist.render_bytes=timed_render
 def receive(res):
-    if res.status_code//100!=2:raise RuntimeError('Synthetic HTTP '+str(res.status_code)+' '+res.request.url.path.split('/')[-1])
+    if res.status_code//100!=2:raise Stop('http_status')
     return res.json()
 def prep_probe(api,actor):
     base=actor['base']+'/deliverables'
@@ -64,24 +66,33 @@ def prep_probe(api,actor):
     evidence=pending['qa_evidence']
     return [(api.patch,base+'/'+edit['id']+'/draft',actor['headers'],{'title':'Qualification probe edit','client_preview':'Revised synthetic editorial copy.'}),
             (api.post,base+'/'+qa['id']+'/review',actor['qa'],{'decision':'approved','expected_qa_revision':evidence['qa_revision'],'expected_content_digest':evidence['content_digest'],'note':'Synthetic editorial QA'})]
-def probe(q):
+def probe(q,actor,op):
     fn,url,h,body=q
     begin=clock();resp=fn(url,headers=h,json=body);end=clock()
     receive(resp)
-    return {'start':begin,'end':end,'ms':(end-begin)*1000}
+    return {'start':begin,'end':end,'ms':(end-begin)*1000,'op':op,'tenant':alias(actor['tenant'])}
 def tell(v):
     print(json.dumps(v,separators=(',',':')),flush=True)
 def target(api,actor,body,clip,barrier,other):
     rid=uuid4().hex;body=body|{'request_id':rid}
     t=traces[rid]={'locks':[],'do_commit':[],'do_rollback':[],'id':rid}
     barrier.wait(timeout=5);t['utc_start']=time.time();start=t['start']=clock()
+    progress(Path('/out'),'started',rid)
     response=api.post(actor['url'],headers=actor['headers']|{'x-lab-request':rid},json=body)
     end=t['end']=clock();t['utc_end']=time.time();t['latency_ms']=(end-start)*1000;t['http']=response.status_code
-    if end-start>30:raise RuntimeError('render exceeded 30 seconds')
+    progress(Path('/out'),'returned',rid)
+    if t['do_commit'] and response.is_success:progress(Path('/out'),'committed',rid)
+    if end-start>30:raise Stop('request_timeout')
     b=receive(response)
     assert all(b['scope'][k]==v for k,v in actor['scope'].items()),'scope'
     s=b['storyboard'];assert (s['run_id'],s['document_id'],s['revision'],s['content_digest'])==(body['expected_run_id'],body['storyboard_document_id'],body['expected_revision'],body['expected_content_digest']),'revision'
     assert b['landing']['package_digest']==body['expected_landing_digest'],'landing digest'
+    try:
+        return media_receipt(api,actor,other,clip,b,s,t)
+    except Exception as exc:
+        raise StageStop(failure('media_verification',exc)) from None
+
+def media_receipt(api,actor,other,clip,b,s,t):
     media=b['preview']['renderer'];assert media['duration_seconds']==clip and set(media['files'])=={'preview.webm','captions.vtt','poster.png'}
     sizes={}
     for name,digest in media['files'].items():
@@ -105,14 +116,14 @@ def target(api,actor,body,clip,barrier,other):
     return t
 def serve():
     with lab_client(app) as api:
-        tell({'ready':receive(api.get('/api/health')).get('status'),'pid':os.getpid()})
+        tell({'ready':receive(api.get('/api/health')).get('status'),'pid':os.getpid(),'generation':uuid4().hex})
         for line in sys.stdin:
             cmd=json.loads(line)
             if cmd=='finish':break
             try:
                 if cmd['op']=='baseline':
                     assets=cmd['assets'];clip=cmd['clip'];probers=cmd['probers']
-                    baseline=[[probe(q) for q in prep_probe(api,a)] for a in probers]
+                    baseline=[[probe(q,a,op) for q,op in zip(prep_probe(api,a),('edit','qa'),strict=True)] for a in probers]
                     qs=[prep_probe(api,a) for a in probers]
                     tell({'baseline':baseline})
                 else:
@@ -123,14 +134,13 @@ def serve():
                         if not render_started.wait(10):
                             if any(f.done() for f in targets):next(f for f in targets if f.done()).result()
                             raise RuntimeError('No render start telemetry')
-                        probes=[[pool.submit(probe,q) for q in pair] for pair in qs]
+                        probes=[[pool.submit(probe,q,a,op) for q,op in zip(pair,('edit','qa'),strict=True)] for pair,a in zip(qs,probers,strict=True)]
                         observed=[[f.result() for f in pair] for pair in probes]
                         delta=[[v['ms']-base['ms'] for v,base in zip(pair,bs)] for pair,bs in zip(observed,baseline)]
                         rows=[f.result() for f in targets]
                     tell({'requests':rows,'probes':observed,'delta_ms':delta,'throughput':len(rows)/(max(t['end'] for t in rows)-min(t['start'] for t in rows))})
             except BaseException as ex:
-                import traceback
-                tell({'stop':type(ex).__name__,'site':[(Path(v.filename).name,v.lineno) for v in traceback.extract_tb(ex.__traceback__)[-5:]],'reason':str(ex)[:120] if isinstance(ex,(RuntimeError,AssertionError)) else None,'partial':list(traces.values())})
+                tell({'stop':failure('renderer_request' if cmd['op']=='execute' else 'fixture',ex),'partial':list(traces.values())})
                 break
 
 if __name__=='__main__':

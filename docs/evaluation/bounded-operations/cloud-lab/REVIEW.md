@@ -1,6 +1,6 @@
 # Cloud Lab · Hồ sơ công bố để Independent Technical Reviewer đánh giá
 
-**Quyết định hiện tại chỉ cho phép công bố draft PR.** Renderer NOT RUN (0/24 batch, 0/36 request). Restore BLOCKED. R60-03 và R71-01 OPEN. Mailbox B PASS_WITH_CONDITIONS. Production và Commercial GA NO-GO.
+**Lịch sử LAB-02 tại `94a96b90`.** [Hồ sơ hiện hành LAB-03](REMEDIATION.md) ghi điều kiện trước lần push kế tiếp. Quyết định LAB-02 chỉ cho phép công bố draft PR. Renderer NOT RUN (0/24 batch, 0/36 request). Restore BLOCKED. R60-03 và R71-01 OPEN. Mailbox B PASS_WITH_CONDITIONS. Production và Commercial GA NO-GO.
 
 Repo công khai **datnv41001/ac**, ID **1468316820**. Tên trước là datnv41001/ai-company. Base công bố là `813b59fee57484e4929c1873e2675d9feb1cf752`. Runtime test tương lai là `7695565d16591dd367d392e8fa1c34655aaefcd7`, tree `96857a2e908bf8daaaf1db6f12b04edaf551c25a`. Guard dùng repo ID. Bảy workflow hiện hữu giữ nguyên, kể cả điều kiện model dùng tên repo lịch sử. [Workflow mới](../../../../.github/workflows/amc-ops-qualification.yml) · [Runbook và 15 trường](../../../../engineering/ops-cloud/README.md)
 

@@ -76,19 +76,30 @@ class Measurements(unittest.TestCase):
 
 class Disclosure(unittest.TestCase):
     def completed_fixture(self):
+        from contract import alias,fixture_catalog
         batches=matrix()
         a,z=actor('A'),actor('B')
-        for index,b in enumerate(batches):
+        z['scope'].update(client_id='cz',brand_id='bz',campaign_id='pz')
+        for i,b in enumerate(batches):
             pairs=choose(a,z,b)
+            start=125+i*4
             items=[]
             for j,(account,board) in enumerate(pairs):
                 row=raw(account,board)
-                row.update(id=f'{index}-{j}',receipt=f'rc-{index}-{j}')
+                row.update(id=f'{i}-{j}',receipt=f'rc-{i}-{j}',start=start,end=start+1,
+                           utc_start=start+1000,utc_end=start+1001,render_start=start+.1,render_end=start+.9,
+                           locks=[[start,start+.1]],do_commit=[[start+.9,start+1]],commit_ms=100)
                 items.append(row)
-            probes=[[{'start':1,'end':2,'ms':1}]*2 for _ in range(2 if b['topology']=='two-tenants' else 1)]
-            b.update(issued=b['n'],status='PASS',pid=100+index//2,requests=project({'requests':items},pairs,b['clip']),
-                     baseline=probes,probes=probes,delta_ms=[[0,0] for _ in probes],probe_scopes=['e'*64 for _ in probes])
-        return dict(batches=batches,sha=SHA,tree=TREE,admitted=True,schema=26,status='PASS')
+            peers=[alias('B'),alias('A')] if b['topology']=='two-tenants' else [alias('B')]
+            def probes(t):
+                return [[dict(start=t,end=t+.1,ms=100,tenant=scope,op=op) for op in ('edit','qa')] for scope in peers]
+            b.update(issued=b['n'],status='PASS',pid=100+i//2,generation=f'{i//2:032x}',requests=project({'requests':items},pairs,b['clip']),
+                     began=start,utc=start+1000,throughput=b['n'],baseline=probes(start-1),probes=probes(start+.3),
+                     delta_ms=[[0,0] for _ in peers],probe_scopes=peers)
+        return dict(fixture_catalog=fixture_catalog({d:(a,z) for d in (18,32)}),batches=batches,sha=SHA,tree=TREE,admitted=True,schema=26,status='PASS',system_id='77123',pg_version_num=160016,
+                    environment=dict(python='3.12',pillow='12.0',webp='1.4',affinity=[0],cpu_max='max 100000',memory_max='max',loopback_only=True),
+                    roles={r:[False,False,r=='amc_dispatch'] for r in ('amc_runtime','amc_dispatch','amc_pool_worker','lab_observer')},
+                    preflight=[100,121],preflight_span=21)
     def test_mock_complete_matrix(self):
         self.assertEqual(validate_matrix(self.completed_fixture())['status'],'PASS')
     def test_changed_warm_process(self):
@@ -96,7 +107,7 @@ class Disclosure(unittest.TestCase):
         with self.assertRaisesRegex(Stop,'cold_warm'):validate_matrix(v)
     def test_probe_after_render_is_not_contention(self):
         v=self.completed_fixture()
-        v['batches'][0]['probes'][0][0]['start']=2.1
+        v['batches'][0]['probes'][0][0]['start']=127
         with self.assertRaisesRegex(Stop,'probe_overlap'):validate_matrix(v)
     def test_edit_qa_501ms(self):
         v=self.completed_fixture();v['batches'][0]['delta_ms'][0][1]=501
@@ -104,7 +115,7 @@ class Disclosure(unittest.TestCase):
     def test_provider_fence(self):
         from isolation import deny_model
         worker=SimpleNamespace(bounded_call=lambda:1)
-        with patch.dict(sys.modules,{'app':SimpleNamespace(pool_worker=worker)}),patch('isolation.Path.iterdir',return_value=[Path('lo')]),patch('sys.addaudithook') as hook:
+        with patch.dict(sys.modules,{'app':SimpleNamespace(pool_worker=worker)}),patch('isolation.Path.iterdir',return_value=[Path('lo')]),patch('isolation.Path.read_text',return_value='Iface Destination'),patch('sys.addaudithook') as hook:
             deny_model()
             with self.assertRaisesRegex(RuntimeError,'provider_disabled'):worker.bounded_call()
             guard=hook.call_args.args[0]
@@ -136,5 +147,133 @@ class Disclosure(unittest.TestCase):
     def test_nonfinite(self):
         m=matrix();m[0]['utc']=float('nan')
         with self.assertRaises(Stop):validate_matrix(dict(batches=m,sha=SHA,tree=TREE,status='BLOCKED'))
+
+class SealEvidence(unittest.TestCase):
+    """Each mutation is applied to a full, sealable synthetic execution."""
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root=Path(self.tmp.name)
+        self.doc=Disclosure().completed_fixture()
+        self.identity=dict(workflow_sha='a'*40,harness_tree='b'*40,run_id='987')
+        self.host=dict(status='PASS',runtime=SHA,tree=TREE,phase='complete',cleanup=True,system_id='77123',
+                       postcheck=dict.fromkeys('api postgres volume image containers volumes images child private'.split(),True),
+                       isolation=dict.fromkeys('namespace private_ports nonroot readonly capabilities privileges mounts environment'.split(),True),
+                       started=95,finished=222,wall_seconds=127,recovery_seconds=2,affinity=[0],cgroup='/',quota='max 100000',
+                       memory_max='max',image_version='20261130',runner_image='ubuntu24',cpu='synthetic',post_dependency_ram=6*GIB,
+                       post_dependency_disk=25*GIB,volume_kib=25*1024**2,counts={'started':36,'committed':36},**self.identity)
+        ids=sorted(r['id'] for b in self.doc['batches'] for r in b['requests'])
+        self.host['observed_ids']=dict(started=ids,committed=ids)
+        self.series={}
+        for name in ('host','postgres'):
+            self.series[name]=[dict(t=i,utc=i+1000,**(dict(ram=6*GIB,free=[25*GIB],cpu=20,pgdata=1024) if name=='host' else
+                dict(wal=8,db=1024,temp=0,processes=[[1,10,12,1]],sessions=[[1,None,'active',[],1,0]]))) for i in range(99,221)]
+    def check(self):
+        for n,data in [('matrix',self.doc),('host',self.host)]:
+            (self.root/(n+'.json')).write_text(json.dumps(data))
+        for n,rows in self.series.items():
+            (self.root/(n+'.jsonl')).write_text(''.join(json.dumps(r)+'\n' for r in rows))
+        seal(self.root,self.root/'public',self.identity)
+        return json.loads((self.root/'public/summary.json').read_text())['status']
+    def rejects(self):
+        with self.assertRaises((Stop,KeyError,ValueError)):self.check()
+        self.assertFalse((self.root/'public').exists())
+    def test_complete_synthetic_seal(self):self.assertEqual(self.check(),'PASS')
+    def test_missing_system_id(self):del self.host['system_id'];self.rejects()
+    def test_different_system_ids(self):self.doc['system_id']='321';self.rejects()
+    def test_missing_preflight(self):del self.doc['preflight'];self.rejects()
+    def test_short_preflight(self):self.doc.update(preflight=[102,121],preflight_span=19);self.rejects()
+    def test_duplicate_sample(self):self.series['postgres'][3]=self.series['postgres'][2];self.rejects()
+    def test_reverse_sample(self):self.series['host'][3],self.series['host'][4]=self.series['host'][4],self.series['host'][3];self.rejects()
+    def test_missing_sample(self):del self.series['postgres'][3];self.rejects()
+    def test_wrong_workflow(self):self.identity['workflow_sha']='c'*40;self.rejects()
+    def test_wrong_harness(self):self.identity['harness_tree']='c'*40;self.rejects()
+    def test_wrong_run(self):self.identity['run_id']='111';self.rejects()
+    def test_wrong_topology(self):self.doc['batches'][12]['requests'][1]['board_id']='0'*64;self.rejects()
+    def test_duplicate_probe(self):self.doc['batches'][4]['probe_scopes'][1]=self.doc['batches'][4]['probe_scopes'][0];self.rejects()
+    def test_wrong_probe_tenant(self):self.doc['batches'][0]['baseline'][0][1]['tenant']='0'*64;self.rejects()
+    def test_swapped_board_pin(self):self.doc['fixture_catalog']['18'].reverse();self.rejects()
+    def test_missing_role(self):del self.doc['roles']['amc_dispatch'];self.rejects()
+    def test_duration_units(self):self.doc['batches'][0]['requests'][0]['latency_ms']=1;self.rejects()
+    def test_cleanup_unverified(self):self.host['postcheck']['containers']=False;self.rejects()
+    def test_budget_exceeded(self):self.host.update(finished=3400,wall_seconds=3305);self.rejects()
+    def test_every_mandatory_host_field(self):
+        self.check()
+        import shutil
+        for key in list(self.host):
+            with self.subTest(key=key):
+                shutil.rmtree(self.root/'public',ignore_errors=True)
+                shutil.rmtree(self.root/'public.pending',ignore_errors=True)
+                value=self.host.pop(key)
+                self.rejects()
+                self.host[key]=value
+    def test_missing_environment(self):del self.doc['environment'];self.rejects()
+    def test_empty_scope(self):self.doc['batches'][0]['requests'][0]['scope']={};self.rejects()
+    def test_empty_media(self):self.doc['batches'][0]['requests'][0]['files']['poster.png']['size']=0;self.rejects()
+    def test_generation_reused(self):
+        for b in self.doc['batches'][2:4]:b['generation']=self.doc['batches'][0]['generation']
+        self.rejects()
+    def test_unverified_commit_count(self):self.host['counts']['committed']=35;self.rejects()
+    def test_wrong_postgres(self):self.doc['pg_version_num']=160015;self.rejects()
+    def test_wrong_schema(self):self.doc['schema']=25;self.rejects()
+
+class RecoveryTests(unittest.TestCase):
+    def test_child_failure_still_collects_labelled_resources(self):
+        import subprocess
+        from launch import recover
+        from unittest.mock import Mock
+        child=Mock()
+        child.poll.return_value=None
+        child.terminate.side_effect=OSError()
+        calls=[]
+        remaining={'volume1'}
+        def query(*args,**kw):
+            calls.append(args)
+            if args[1:3]==('volume','ls'):return ' '.join(remaining)
+            if args[1:3]==('volume','inspect'):return json.dumps([dict(Name='volume1',Labels={'amc.lab':'mine'})])
+            if args[1:3]==('volume','rm'):remaining.remove(args[3])
+            return ''
+        with tempfile.TemporaryDirectory() as d:
+            private=Path(d)/'private';private.mkdir()
+            checks=recover(child,'mine',[('volume','volume','volume1')],private,query)
+            self.assertFalse(checks['child'])
+            self.assertTrue(checks['volume'] and checks['volumes'] and checks['private'])
+            self.assertFalse(remaining)
+    def test_cleanup_refuses_foreign_identity(self):
+        from launch import recover
+        def query(*args,**kw):
+            if args[1:3]==('volume','ls'):return 'volume1'
+            if args[1:3]==('volume','inspect'):return json.dumps([dict(Name='volume1',Labels={'amc.lab':'another'})])
+            self.assertNotIn('rm',args)
+            return ''
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/'private';p.mkdir()
+            checks=recover(None,'mine',[('volume','volume','volume1')],p,query)
+            self.assertFalse(checks['volume'] or checks['volumes'])
+    def test_rpc_and_request_timeouts_distinct(self):
+        from diagnostics import failure,StageStop
+        for code in ('rpc_timeout','request_timeout'):
+            d=failure('renderer_request',Stop(code))
+            self.assertTrue(d['timeout'])
+            self.assertEqual(failure('docker',StageStop(d)),d)
+            self.assertEqual(d['code'],code)
+    def test_container_readback_rejects_privileged_socket_and_extra_env(self):
+        from launch import isolation_checks
+        cfg=dict(HostConfig=dict(NetworkMode='container:pg',PidMode='container:pg',PortBindings={},PublishAllPorts=False,ReadonlyRootfs=True,CapDrop=['ALL'],CapAdd=[],Privileged=False,SecurityOpt=['no-new-privileges']),Config=dict(User='1000:1000',Env=['PATH=/bin']),Mounts=[])
+        self.assertTrue(all(isolation_checks(cfg,'123','pg',1000,{}).values()))
+        cfg['HostConfig']['Privileged']=True
+        cfg['Config']['Env'].append('EXTRA=synth')
+        cfg['Mounts'].append(dict(Source='/var/run/docker.sock',Destination='/socket',RW=True))
+        checks=isolation_checks(cfg,'123','pg',1000,{})
+        self.assertFalse(checks['capabilities'] or checks['mounts'] or checks['environment'])
+    def test_exception_never_serializes_private_message(self):
+        from diagnostics import failure
+        d=failure('authentication',RuntimeError('SYNTHETIC-SENTINEL'))
+        self.assertNotIn('SYNTHETIC-SENTINEL',json.dumps(d))
+        self.assertEqual(d['stage'],'authentication')
+    def test_media_reason_survives_both_boundaries(self):
+        from diagnostics import failure,StageStop
+        d=failure('media_verification',Stop('media'))
+        self.assertEqual(failure('docker',StageStop(failure('renderer_request',StageStop(d)))),d)
 
 if __name__=='__main__':unittest.main(verbosity=2)

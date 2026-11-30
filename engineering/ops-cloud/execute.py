@@ -3,7 +3,8 @@ import json, os, queue, secrets, subprocess, sys, threading, time
 from pathlib import Path
 import psycopg
 from psycopg import sql
-from contract import SHA,TREE,Stop,admission,alias,atomic,choose,host,matrix,number,probe_overlap,project,require,times
+from contract import SHA,TREE,Stop,admission,alias,atomic,choose,fixture_catalog,host,matrix,number,probe_overlap,project,require,times
+from diagnostics import StageStop, failure
 from isolation import deny_model
 
 ROOT=Path('/out')
@@ -27,10 +28,23 @@ class API:
         if cmd is not None:
             self.p.stdin.write(json.dumps(cmd)+'\n')
             self.p.stdin.flush()
-        try:line=self.q.get(timeout=timeout)
-        except queue.Empty:raise Stop('request_timeout') from None
+        deadline=now()+timeout
+        while True:
+            remain=deadline-now()
+            require(remain>0,'rpc_timeout')
+            try:
+                line=self.q.get(timeout=min(.2,remain))
+                break
+            except queue.Empty:
+                if cmd and cmd.get('op')=='execute':
+                    for marker in ROOT.glob('started-*'):
+                        if not marker.with_name(marker.name.replace('started-','returned-',1)).exists():
+                            stamp=marker.read_text('ascii')
+                            if stamp:require(now()-float(stamp)<=30,'request_timeout')
         require(line is not None,'api_exit')
-        return json.loads(line)
+        reply=json.loads(line)
+        if isinstance(reply.get('stop'),dict):raise StageStop(reply['stop'])
+        return reply
     def close(self):
         if self.p.poll() is None:
             self.p.terminate()
@@ -62,7 +76,7 @@ def run():
     save=lambda:atomic(ROOT/'matrix.json',result)
     import platform
     from PIL import features, __version__ as pillow_version
-    result['environment']=dict(python=platform.python_version(),pillow=pillow_version,webp=features.version('webp'),
+    result['environment']=dict(loopback_only=True,python=platform.python_version(),pillow=pillow_version,webp=features.version('webp'),
                                affinity=sorted(os.sched_getaffinity(0)),cpu_max=Path('/sys/fs/cgroup/cpu.max').read_text().strip(),
                                memory_max=Path('/sys/fs/cgroup/memory.max').read_text().strip())
     save()
@@ -70,6 +84,7 @@ def run():
     stop=threading.Event()
     error=[]
     samples=[]
+    stage='authentication'
     try:
         with psycopg.connect(dsn,autocommit=True,connect_timeout=3) as admin:
             values=admin.execute("select current_user,current_database(),inet_server_addr()::text,inet_server_port(),current_setting('server_version_num'),(select system_identifier::text from pg_control_system()),current_setting('listen_addresses')").fetchone()
@@ -78,12 +93,14 @@ def run():
             require(admin.execute("select current_setting('data_directory'),current_setting('temp_tablespaces'),current_setting('default_tablespace')").fetchone()==('/var/lib/postgresql/data','',''),'cluster_identity')
             rules=admin.execute("select auth_method,error from pg_hba_file_rules where type like 'host%'").fetchall()
             require(rules and all(m=='scram-sha-256' and e is None for m,e in rules),'scram')
-            result['system_id']=sid
+            result['system_id']=str(values[5])
             result['pg_version_num']=int(values[4])
             lsn=admin.execute('select pg_current_wal_lsn()::text').fetchone()[0]
+            stage='migration'
             migrate=subprocess.run([sys.executable,'-B','migrations/apply.py'],env=os.environ|{'AMC_MIGRATION_DSN':dsn,'AMC_RUNTIME_PASSWORD':runtime},
                                    stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=90)
-            require(migrate.returncode==0 and admin.execute('select max(version) from amc_schema_versions').fetchone()==(26,),'migration')
+            migrate.check_returncode()
+            require(admin.execute('select max(version) from amc_schema_versions').fetchone()==(26,),'migration')
             admin.execute(sql.SQL('create role lab_observer login nosuperuser nobypassrls password {}').format(sql.Literal(observer)))
             admin.execute('create schema observer')
             admin.execute("""create function observer.sessions() returns table(pid int,wait text,state text,blocks int[],granted bigint,waiting bigint)
@@ -113,51 +130,58 @@ def run():
                                  processes=[v for pid in {1,os.getpid(),*(s[0] for s in sess),*([child.p.pid] if child else [])}
                                             if (v:=proc_metrics(pid)) is not None])
                         f.write(json.dumps(row)+'\n');f.flush()
+                        require(not samples or 0<t-samples[-1]<2,'postgres_telemetry')
                         samples.append(t)
                         stop.wait(max(0,1-(now()-t)))
             except Exception:error.append('postgres_telemetry')
         thread=threading.Thread(target=observe,daemon=True);thread.start()
         def gate(render=False):
-            require(not error and samples and now()-samples[-1]<3,'telemetry')
+            require(not error and samples and now()-samples[-1]<2,'telemetry')
             state=snapshot();admission(state['ram'],min(state['free'].values()),0,0,render)
         def spawn():
             api=API()
             try:
                 ready=api.rpc(None,12)
                 require(ready.get('ready') and ready['pid']==api.p.pid,'api_health')
+                api.generation=ready['generation']
                 return api
             except BaseException:api.close();raise
+        stage='api_start'
         child=spawn()
+        stage='admission'
         start=now()
         while len([t for t in samples if t>=start])<22:
             phase(720);require(not error,'postgres_telemetry')
             time.sleep(.2)
         window=[t for t in samples if t>=start]
         require(len(window)>=20 and window[-1]-window[0]>=20 and max(b-a for a,b in zip(window,window[1:]))<2,'preflight_window')
-        gate(True);result.update(admitted=True,preflight_span=window[-1]-window[0],schema=26);save()
+        gate(True);result.update(admitted=True,preflight=[window[0],window[-1]],preflight_span=window[-1]-window[0],schema=26);save()
         child.close();child=None
         from app.main import app
         from pool_lab import lab_client
         from fixture import prepare
+        stage='fixture'
         with lab_client(app) as api:
             fixtures={d:(prepare(api,dsn,d,True),prepare(api,dsn,d,False)) for d in (18,32)}
+        result['fixture_catalog']=fixture_catalog(fixtures);save()
         phase(1200)
         for b in result['batches']:
             phase(2965);gate(True)
             a,z=fixtures[b['clip']];pairs=choose(a,z,b)
             probes=[z,a] if b['topology']=='two-tenants' else [z]
+            stage='api_start'
             if b['temperature']=='cold':child=spawn()
+            stage='fixture'
+            b['generation']=child.generation
             b['pid']=child.p.pid
             base=child.rpc(dict(op='baseline',assets=pairs,clip=b['clip'],probers=probes),25)
             require('baseline' in base,'baseline')
             b['probe_scopes']=[alias(obj['tenant']) for obj in probes]
             b['baseline']=[[times(v) for v in pair] for pair in base['baseline']]
+            stage='admission'
             gate(True);b.update(issued=b['n'],status='IN PROGRESS',utc=time.time(),began=now());save()
-            reply=child.rpc(dict(op='execute'),30)
-            if 'stop' in reply:
-                b['partial']=[{k:number(v[k]) for k in ('http','start','end','backend','latency_ms','render_start','render_end') if k in v}
-                              for v in reply.get('partial',[]) if v.get('start',0)>=b.get('began',0)]
-            require('stop' not in reply,'render_invariant')
+            stage='renderer_request'
+            reply=child.rpc(dict(op='execute'),45)
             b['requests']=project(reply,pairs,b['clip'])
             b['probes']=[[times(v) for v in pair] for pair in reply['probes']]
             b['delta_ms']=[[number(v) for v in pair] for pair in reply['delta_ms']]
@@ -169,10 +193,14 @@ def run():
             if b['temperature']=='warm':child.close();child=None
         result['status']='PASS'
     except Exception as exc:
-        result['reason']=str(exc) if type(exc)==Stop else type(exc).__name__
+        result['diagnostic']=failure(stage,exc)
+        result['reason']=result['diagnostic']['code']
         result['status']='FAIL' if any(b['issued'] for b in result['batches']) else 'BLOCKED'
     finally:
-        if child:child.close()
+        try:
+            if child:child.close()
+        except Exception as exc:
+            result.update(status='FAIL',reason='cleanup_identity',diagnostic=failure('cleanup',exc))
         stop.set()
         if 'thread' in locals():thread.join(3)
         for b in result['batches']:
@@ -181,4 +209,9 @@ def run():
         save()
     return int(result['status']!='PASS')
 
-if __name__=='__main__':sys.exit(run())
+if __name__=='__main__':
+    try:sys.exit(run())
+    except Exception as exc:
+        diag=failure('admission',exc)
+        atomic(ROOT/'startup-stop.json',diag)
+        sys.exit(1)
