@@ -2,9 +2,9 @@
 
 ## Tiếp quản sau merge #73 · 30/11/2026
 
-**Main đã chứng nhận** tại `85d1826b0a7ae27b2c50b0c2a548255dc40cbf8c`, tree `485472730e4fcd83f26e46b8444902b7f6610037`. #73 được chấp thuận cho hồ sơ preflight nội bộ. Vòng mailbox, renderer và restore vẫn **BLOCKED**. Nhánh audit đã tích hợp main vào lịch sử #65. Người điều phối lấy đúng một permalink của phiếu từ [draft PR #65](https://github.com/datnv41001/ai-company/pull/65); reviewer độc lập cần lưu câu trả lời đầu và chấm trên đúng SHA/tree trước quyết định merge. [Chứng nhận, nguồn transcript và giới hạn quyền](docs/evaluation/knowledge-handoff/KC-AUDIT-01-MANIFEST.md)
+**Main đã chứng nhận** tại `85d1826b0a7ae27b2c50b0c2a548255dc40cbf8c`, tree `485472730e4fcd83f26e46b8444902b7f6610037`. #73 được chấp thuận cho hồ sơ preflight nội bộ. Vòng mailbox, renderer và restore vẫn **BLOCKED**. Nhánh audit đã tích hợp main vào lịch sử #65. Independent Technical Reviewer đã chấm tiếp quản tri thức từ xa **PASS_WITH_CONDITIONS** trên `8cf72349`. Nhóm 1–4 và 6 PASS; nhóm 5 có điều kiện. Bản bổ sung tài liệu sau phiên chờ đối chiếu diff và quyết định riêng trên [draft PR #65](https://github.com/datnv41001/ai-company/pull/65). [Phiếu chấm và giới hạn xác minh](docs/evaluation/knowledge-handoff/KC-AUDIT-01-DRILL.md) [Chứng nhận, nguồn transcript và giới hạn quyền](docs/evaluation/knowledge-handoff/KC-AUDIT-01-MANIFEST.md)
 
-Chỉ mở lại preflight khi Product Owner xác nhận đã giải phóng tài nguyên hoặc chỉ định lab cục bộ khác. Quan sát mới ≥20 giây; ngưỡng chung 2 GiB, renderer 4 GiB, disk ≥20 GiB, giới hạn CPU và các điều kiện dừng đã duyệt. Lượt này chỉ tích hợp tài liệu. Business-accepted Marketing Work Units đã xác minh: **0**. Production và Commercial GA **NO-GO**.
+Chỉ mở lại preflight khi Product Owner xác nhận đã giải phóng tài nguyên hoặc chỉ định lab cục bộ khác. Quan sát mới ≥20 giây; ngưỡng chung 2 GiB, renderer 4 GiB, disk ≥20 GiB, giới hạn CPU và các điều kiện dừng đã duyệt. [Task brief AMC-OPS-QUAL-01A](docs/evaluation/bounded-operations/AMC-OPS-QUAL-01A-TASK.md) ghi phạm vi và điểm dừng để DBA, Workforce và chủ Knowledge dùng sau khi có quyền chạy. Lượt này chỉ tích hợp tài liệu. Business-accepted Marketing Work Units đã xác minh: **0**. Production và Commercial GA **NO-GO**.
 
 ### Lịch sử bàn giao trước #73
 

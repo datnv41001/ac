@@ -1,6 +1,10 @@
 # AMC-KC-AUDIT-01 · Kiểm toán tri thức và bàn giao dự án
 
-## Tích hợp #65 trên main sau #73 · 30/11/2026
+## Quyết định Independent Reviewer · FINAL-CLOSURE-03
+
+Independent Technical Reviewer ghi **PASS_WITH_CONDITIONS** cho tiếp quản tri thức từ xa trên `8cf72349` và giữ **ACCEPTED** cho KC-01–07 trong phạm vi tài liệu ở bảng dưới. Cây bàn giao bổ sung phiếu chấm, metadata bằng chứng và kế hoạch vận hành. Reviewer cần đối chiếu riêng delta kể từ SHA được chấm. [Ma trận sáu nhóm](KC-AUDIT-01-DRILL.md) · [Điều kiện và manifest](KC-AUDIT-01-MANIFEST.md)
+
+## Tích hợp #65 trên main sau #73 · lịch sử trước khi chấm phiên
 
 **ACCEPTED trong phạm vi tài liệu đã review.** Đối chiếu dưới đây do Codex thực hiện sau khi ghép hai lịch sử. Phán quyết về lần Cold Handoff mới thuộc Independent Reviewer. Core v26; charter vẫn 49 module, 37 vai trò logic và 24 workflow cha.
 

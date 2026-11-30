@@ -1,30 +1,37 @@
 {
-  "base": "85d1826b0a7ae27b2c50b0c2a548255dc40cbf8c",
-  "audit_previous_head": "3a9d8908fed6bb062cc364f43d79889647075f0d",
-  "checked_paths": [
-    ".github/pull_request_template.md",
-    "AGENTS.md",
-    "HANDOFF.md",
-    "README.md",
-    "docs/IMPLEMENTATION_STATUS.md",
-    "docs/KNOWLEDGE_MAP.md",
-    "docs/PRODUCT_MISSION.md",
-    "docs/PRODUCT_SPEC_V1.md",
-    "docs/SECURITY_AND_GA_BLOCKERS.md",
-    "docs/evaluation/DEPARTMENT-CAPABILITY-REGISTER.md",
-    "docs/evaluation/knowledge-handoff/KC-AUDIT-01-COLD-PROMPT.md",
-    "docs/evaluation/knowledge-handoff/KC-AUDIT-01-DRILL.md",
-    "docs/evaluation/knowledge-handoff/KC-AUDIT-01-MANIFEST.md",
-    "docs/evaluation/knowledge-handoff/KC-AUDIT-01.md",
-    "docs/evaluation/round64/closure/NEXT-65.md"
+  "baseline": "85d1826b0a7ae27b2c50b0c2a548255dc40cbf8c",
+  "assessed_commit": "8cf72349a98ff50e410def20c34e8718f9e5dce7",
+  "assessed_tree": "d5439533e7940624f74774894661509120aa8cb4",
+  "session": "KC-AUDIT-01-20261130-0923-CHATGPT",
+  "assessed_groups": [
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS_WITH_CONDITIONS",
+    "PASS"
   ],
-  "relative_markdown_references": 561,
-  "markdown_fragments": 16,
-  "broken": [],
+  "remote_knowledge_retrieval": "PASS_WITH_CONDITIONS",
+  "full_blindness": "NOT_VERIFIABLE",
+  "runtime_verification": "NOT RUN",
+  "full_operational_handoff": "NOT_VERIFIABLE",
+  "lab": "BLOCKED",
+  "kc01_to_07": "ACCEPTED (documentation)",
+  "production": "NO-GO",
+  "commercial_ga": "NO-GO",
   "charter": [
     49,
     37,
     24
+  ],
+  "layers": [
+    "SaaS Core",
+    "Business Knowledge",
+    "AI Workforce",
+    "Marketing Operations",
+    "Execution Gateway",
+    "Business Outcomes",
+    "Continuous Learning"
   ],
   "roadmap": [
     "P00",
@@ -40,32 +47,6 @@
     "P10",
     "P11",
     "P12"
-  ],
-  "layers": [
-    "SaaS Core",
-    "Business Knowledge",
-    "AI Workforce",
-    "Marketing Operations",
-    "Execution Gateway",
-    "Business Outcomes",
-    "Continuous Learning"
-  ],
-  "levels": [
-    "L0",
-    "L1",
-    "L2",
-    "L3",
-    "L4",
-    "L5",
-    "L6"
-  ],
-  "decision_rights": [
-    "Product Owner",
-    "Chief Product Architect",
-    "Marketing Domain Expert",
-    "AI Agent Architect",
-    "Independent Technical Reviewer",
-    "Implementer and maintainer"
   ],
   "task_fields": [
     "Task ID",
@@ -84,13 +65,6 @@
     "Required evidence",
     "Stop conditions, rollback requirements and expected handoff"
   ],
-  "verdicts": [
-    "PASS",
-    "PASS_WITH_CONDITIONS",
-    "CHANGES_REQUIRED",
-    "BLOCKED",
-    "NOT_VERIFIABLE"
-  ],
   "component_pr_heads_ancestors_of_main": {
     "50": "104af78ba2475973404c1043706042595b3b97bf",
     "51": "a5909321ed012c6ea99fcc0fdfadceb3c334c3ca",
@@ -98,8 +72,13 @@
     "54": "eff86cda2f99dd10244dc8127451e941bb546a3c",
     "55": "1202b4321ecd452d3b4bb2373a65b780c63e24f9"
   },
-  "cold_prompt_groups": 6,
-  "documentation_diff_files": 19,
-  "runtime_smoke": "NOT RUN",
-  "cold_handoff": "NOT_VERIFIABLE"
+  "link_scope": "All tracked Markdown files. Relative inline/reference targets, HTML href/src, repository blob/tree paths and target fragments. Third-party pages, GitHub PR/jobs and application routes are outside the Git tree.",
+  "links": {
+    "markdown_files": 286,
+    "relative_references": 2208,
+    "fragments": 215,
+    "repository_url_references": 68
+  },
+  "issues": [],
+  "unavailable_targets": []
 }

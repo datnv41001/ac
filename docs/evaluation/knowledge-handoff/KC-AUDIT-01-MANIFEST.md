@@ -1,6 +1,17 @@
 # Manifest công bố · AMC-KC-AUDIT-01-CLOSURE
 
-## Gói tích hợp sau #73
+## Hồ sơ trình Independent Technical Review · FINAL-CLOSURE-03
+
+| Vật chứng | Định danh và quyền truy xuất |
+|---|---|
+| Cây được đọc trong phiên | Commit `8cf72349a98ff50e410def20c34e8718f9e5dce7`, tree `d5439533e7940624f74774894661509120aa8cb4`. [Phiếu cố định](https://github.com/datnv41001/ai-company/blob/8cf72349a98ff50e410def20c34e8718f9e5dce7/docs/evaluation/knowledge-handoff/KC-AUDIT-01-COLD-PROMPT.md) |
+| Câu trả lời đầu do Product Owner bàn giao | TXT nguyên byte, 43.780 byte, 723 dòng. SHA-256 `9f5fe68efb6b9325c09fb48cae22fd9af3ebb68c6997724f136e36c295708309`. Bản local riêng ngoài Git, truy xuất qua điều phối viên. |
+| Phiếu đối chiếu CLOSURE-02 | Bản local cùng transcript. SHA-256 `44755e20bc42c0f23915f6d9429f22d4c4b417a3cc61081e6fdf2003a4abc424`. Kết luận của reviewer, provenance, giới hạn và sai số ở [DRILL](KC-AUDIT-01-DRILL.md). |
+| Phần thay đổi sau phiên | So patch từ commit được đọc tới candidate tài liệu; so toàn bộ diff với main bằng [manifest từng blob](KC-AUDIT-01-INTEGRATION-MANIFEST.json). Kiểm lại byte và SHA-256, kiểm file ngoài phạm vi và [receipt tĩnh](KC-AUDIT-01-INTEGRATION-CHECKS.json). Git tree cuối định danh cả manifest; ghi bên ngoài cây để tránh tự tham chiếu. |
+
+Điều kiện transcript đầu tiên và kết luận độc lập đã có cho **tiếp quản tri thức từ xa**. Independent Technical Reviewer còn phải xét phần thay đổi sau phiên và quyết định đối với tài liệu ở đúng tree. Chấp thuận có điều kiện đã được ghi cho phạm vi này. Nếu muốn xác nhận quyền API thực cấp, tính mù hoàn toàn hay bàn giao vận hành, hồ sơ hiện tại chưa đủ. Mọi quyết định đổi phạm vi hoặc miễn điều kiện thuộc Product Owner; chỉ thị hiện hành giữ nguyên các điều kiện. Production và Commercial GA **NO-GO**.
+
+## Lịch sử gói tích hợp sau #73 trước phiên Cold Handoff
 
 Base main `85d1826b0a7ae27b2c50b0c2a548255dc40cbf8c`, tree `485472730e4fcd83f26e46b8444902b7f6610037`. Parent audit trước đồng bộ là `3a9d8908fed6bb062cc364f43d79889647075f0d`. Phiên bản chính xác của candidate, trial, tree và SHA-256 manifest nằm trong [mô tả PR #65](https://github.com/datnv41001/ai-company/pull/65). Manifest JSON băm từng blob trong diff với main, trừ chính manifest. [Manifest hiện hành](KC-AUDIT-01-INTEGRATION-MANIFEST.json)
 

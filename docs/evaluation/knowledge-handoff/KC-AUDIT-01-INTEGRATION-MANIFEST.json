@@ -14,8 +14,8 @@
     },
     {
       "path": "HANDOFF.md",
-      "bytes": 147820,
-      "sha256": "6cdcf927f452f068b83d90779d08eb1e25d134af16ca28f95513506314a15ff7"
+      "bytes": 148194,
+      "sha256": "ed35ffa7d62c3f1ee57bf57ab83b0d5c1ed8abce930f6334dcfab3e515a06383"
     },
     {
       "path": "docs/IMPLEMENTATION_STATUS.md",
@@ -38,19 +38,24 @@
       "sha256": "50682bb7e10c4aecd9d31900285e64de94a7ff659e6ede74ae9926201d7924e7"
     },
     {
+      "path": "docs/evaluation/bounded-operations/AMC-OPS-QUAL-01A-TASK.md",
+      "bytes": 5914,
+      "sha256": "ef90a1d3938aed480b749353fcd925bcf73c389f01ecd40be7ac174c55f01d80"
+    },
+    {
       "path": "docs/evaluation/knowledge-handoff/KC-AUDIT-01-COLD-PROMPT.md",
       "bytes": 2566,
       "sha256": "b32b7c10d89065e5290bea03b2bbb06762a58f01e22396a063a5b8ac873a6816"
     },
     {
       "path": "docs/evaluation/knowledge-handoff/KC-AUDIT-01-DRILL.md",
-      "bytes": 6231,
-      "sha256": "bc03018d9f631fa8fc5b5b0d758582ecb50be62883541f6753fead9aa6279ef8"
+      "bytes": 10010,
+      "sha256": "fa802eebc7244d3d228c998c8f0250dd7a481f4c53b4926e27aeab4d0d2da33f"
     },
     {
       "path": "docs/evaluation/knowledge-handoff/KC-AUDIT-01-INTEGRATION-CHECKS.json",
-      "bytes": 2543,
-      "sha256": "2623a25b7c20bde08d42922340c0a4fc66734c42d3621e9f21324916640e9879"
+      "bytes": 2207,
+      "sha256": "f84030690d90a8430f62732bad13afe54c0b67c95238fe90d6e25905563ec8bf"
     },
     {
       "path": "docs/evaluation/knowledge-handoff/KC-AUDIT-01-JUNIT.xml",
@@ -69,8 +74,8 @@
     },
     {
       "path": "docs/evaluation/knowledge-handoff/KC-AUDIT-01-MANIFEST.md",
-      "bytes": 5333,
-      "sha256": "769ec3ebfc2b45bd0efabb8a9351f9c68808bac4a7f1c8d68bd87a7e17a085df"
+      "bytes": 7391,
+      "sha256": "d8963860809eb80a9a9e501c4eafcf13ede4bef02c8c581c0978637401b74d34"
     },
     {
       "path": "docs/evaluation/knowledge-handoff/KC-AUDIT-01-REFS.json",
@@ -79,8 +84,8 @@
     },
     {
       "path": "docs/evaluation/knowledge-handoff/KC-AUDIT-01.md",
-      "bytes": 14926,
-      "sha256": "38cd539276cf80a6820d7aec12832ed5e3ba4ae6c34ab8c717f9e4ef08b2fe61"
+      "bytes": 15488,
+      "sha256": "a4e2ea75b36ceaeb05e606877dccb0eac89c5d0c94a6e661e20bdf73e2f0de76"
     },
     {
       "path": "docs/evaluation/round64/MAIN-64.json",
