@@ -1,5 +1,5 @@
 """Single synthetic API process for one cold/warm pair. Commands arrive only through stdin."""
-import base64,hashlib,json,os,sys,time,threading,contextvars
+import base64,hashlib,json,os,sys,time,threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from uuid import uuid4
@@ -10,22 +10,20 @@ from app.database import engine
 from app import storyboard_distribution as dist
 from pool_lab import lab_client
 from sqlalchemy import event
-from starlette.requests import Request
+
 from contract import Stop,alias
 from diagnostics import StageStop,failure,progress
 from isolation import deny_model
+from probe_schedule import RenderStarts,request_ctx,trace_scope
 deny_model()
 clock=time.perf_counter
-request_ctx=contextvars.ContextVar('request_id',default=None)
 traces={}
-render_started=threading.Event()
-@app.middleware('http')
-async def trace_scope(request:Request,call_next):
-    token=request_ctx.set(request.headers.get('x-lab-request'))
-    try:return await call_next(request)
-    finally:request_ctx.reset(token)
+app.middleware('http')(trace_scope)
+
 def trace():
-    return traces.get(request_ctx.get())
+    request=request_ctx.get()
+    entry=traces.get(request.headers.get('x-lab-request')) if request is not None else None
+    return entry[0] if entry is not None else None
 @event.listens_for(engine,'before_cursor_execute')
 def before(conn,cursor,statement,params,context,many):
     t=trace()
@@ -49,8 +47,10 @@ for op in ('do_commit','do_rollback'):
     setattr(engine.dialect,op,wrap(getattr(engine.dialect,op),op))
 renderer=dist.render_bytes
 def timed_render(*args,**kw):
-    t=trace();assert t is not None
-    t['render_start']=clock();render_started.set()
+    request=request_ctx.get()
+    t,expected_tenant,starts=traces[request.headers['x-lab-request']]
+    t['render_start']=clock()
+    starts.entered(expected_tenant, request.path_params.get('tenant_id'))
     try:return renderer(*args,**kw)
     finally:t['render_end']=clock()
 dist.render_bytes=timed_render
@@ -73,9 +73,10 @@ def probe(q,actor,op):
     return {'start':begin,'end':end,'ms':(end-begin)*1000,'op':op,'tenant':alias(actor['tenant'])}
 def tell(v):
     print(json.dumps(v,separators=(',',':')),flush=True)
-def target(api,actor,body,clip,barrier,other):
+def target(api,actor,body,clip,barrier,other,starts):
     rid=uuid4().hex;body=body|{'request_id':rid}
-    t=traces[rid]={'locks':[],'do_commit':[],'do_rollback':[],'id':rid}
+    t={'locks':[],'do_commit':[],'do_rollback':[],'id':rid}
+    traces[rid]=(t,actor['scope']['tenant_id'],starts)
     barrier.wait(timeout=5);t['utc_start']=time.time();start=t['start']=clock()
     progress(Path('/out'),'started',rid)
     response=api.post(actor['url'],headers=actor['headers']|{'x-lab-request':rid},json=body)
@@ -127,20 +128,20 @@ def serve():
                     qs=[prep_probe(api,a) for a in probers]
                     tell({'baseline':baseline})
                 else:
-                    render_started.clear();barrier=threading.Barrier(len(assets)+1)
+                    traces.clear()
+                    starts=RenderStarts(a['scope']['tenant_id'] for a,b in assets)
+                    barrier=threading.Barrier(len(assets)+1)
                     with ThreadPoolExecutor(max_workers=len(assets)+2*len(qs)) as pool:
-                        targets=[pool.submit(target,api,a,b,clip,barrier,next(p for p in probers if p['tenant']!=a['tenant'])) for a,b in assets]
+                        targets=[pool.submit(target,api,a,b,clip,barrier,next(p for p in probers if p['tenant']!=a['tenant']),starts) for a,b in assets]
+                        probes=[[pool.submit(starts.during_foreign_render,a['tenant'],probe,q,a,op)
+                                 for q,op in zip(pair,('edit','qa'),strict=True)] for pair,a in zip(qs,probers,strict=True)]
                         barrier.wait(timeout=5)
-                        if not render_started.wait(10):
-                            if any(f.done() for f in targets):next(f for f in targets if f.done()).result()
-                            raise RuntimeError('No render start telemetry')
-                        probes=[[pool.submit(probe,q,a,op) for q,op in zip(pair,('edit','qa'),strict=True)] for pair,a in zip(qs,probers,strict=True)]
+                        rows=[f.result() for f in targets]
                         observed=[[f.result() for f in pair] for pair in probes]
                         delta=[[v['ms']-base['ms'] for v,base in zip(pair,bs)] for pair,bs in zip(observed,baseline)]
-                        rows=[f.result() for f in targets]
                     tell({'requests':rows,'probes':observed,'delta_ms':delta,'throughput':len(rows)/(max(t['end'] for t in rows)-min(t['start'] for t in rows))})
             except BaseException as ex:
-                tell({'stop':failure('renderer_request' if cmd['op']=='execute' else 'fixture',ex),'partial':list(traces.values())})
+                tell({'stop':failure('renderer_request' if cmd['op']=='execute' else 'fixture',ex),'partial':[entry[0] for entry in traces.values()]})
                 break
 
 if __name__=='__main__':

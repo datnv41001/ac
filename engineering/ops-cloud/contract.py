@@ -64,9 +64,11 @@ def fixture_catalog(fixtures):
 def probe_overlap(rows, scopes, probes):
     for tenant,pair in zip(scopes,probes,strict=True):
         foreign=[r for r in rows if r['scope']['tenant_id']!=tenant]
-        for sample in pair:
-            require(any(sample['start']<r['render_end'] and sample['end']>r['render_start']
-                        for r in (foreign or rows)),'probe_overlap')
+        require(foreign and len(pair)==2, 'probe_overlap')
+        for op,sample in zip(('edit','qa'),pair,strict=True):
+            require(sample['tenant']==tenant and sample['op']==op, 'scope_or_pin')
+            require(any(max(sample['start'],r['render_start']) < min(sample['end'],r['render_end'])
+                        for r in foreign),'probe_overlap')
 
 def project(raw,pairs,clip):
     require(len(raw['requests'])==len(pairs),'partial_receipt')

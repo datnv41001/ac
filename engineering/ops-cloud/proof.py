@@ -16,7 +16,7 @@ def batch_proof(b):
     tenants = [r['scope']['tenant_id'] for r in rows]
     peers = b['probe_scopes']
     require(len(peers) == len(set(peers)) and peers[0] != tenants[0], 'probe_scope')
-    if b['topology'] == 'two-tenants':
+    if b['topology'] == 'two-tenants' and len(rows) == 2:
         require(peers[1] == tenants[0], 'probe_scope')
     if len(rows) == 2:
         x, y = rows
