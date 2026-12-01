@@ -1,0 +1,233 @@
+{
+  "source_archive_sha256": "929382a5132e9330d44e233832defcfb5d9a3a7bda481bcd8b1b839d98001686",
+  "cases": {
+    "SC01": {
+      "raw_sha256": "bf5ff06c092ff2b72e49a0cfc29a4e13268fca0e2ef76230c1b0636987cdb971",
+      "http": 200,
+      "ledger": {
+        "state": "FAIL",
+        "ledger": "SETTLED",
+        "matches_raw": true
+      },
+      "usage": {
+        "input_tokens": 524,
+        "microusd": 0,
+        "output_tokens": 275
+      },
+      "validator": {
+        "reason": "unbound_model_citation",
+        "status": "REJECTED"
+      },
+      "latency_ms": 7978.095,
+      "bad_handle": 4,
+      "bad_quote_at_valid_handle": 0,
+      "total_citations": 4,
+      "d31_request_sha256": "79dcda24dc175fea477064a78257abb11a2754aafece6347a633ac1f68ee9920",
+      "input_token_reservation": 4393,
+      "output_token_cap": 512,
+      "provider_cost_cap_microusd": 0
+    },
+    "SC02": {
+      "raw_sha256": "acd1de7faa37381492936db1952d6b9976efa02b76acb9abe294b6e0814729c2",
+      "http": 200,
+      "ledger": {
+        "state": "FAIL",
+        "ledger": "SETTLED",
+        "matches_raw": true
+      },
+      "usage": {
+        "input_tokens": 495,
+        "microusd": 0,
+        "output_tokens": 401
+      },
+      "validator": {
+        "reason": "unbound_model_citation",
+        "status": "REJECTED"
+      },
+      "latency_ms": 9921.266,
+      "bad_handle": 8,
+      "bad_quote_at_valid_handle": 0,
+      "total_citations": 8,
+      "d31_request_sha256": "b3c9664c42c2b926e4c2cbc404cb120742bba40aa101da5318b0328916eef6ae",
+      "input_token_reservation": 4306,
+      "output_token_cap": 512,
+      "provider_cost_cap_microusd": 0
+    },
+    "SC03": {
+      "raw_sha256": "c8ec8df94aa333546457dffb19869820448b90d88123a19862c48ca489492f93",
+      "http": 200,
+      "ledger": {
+        "state": "FAIL",
+        "ledger": "SETTLED",
+        "matches_raw": true
+      },
+      "usage": {
+        "input_tokens": 514,
+        "microusd": 0,
+        "output_tokens": 296
+      },
+      "validator": {
+        "reason": "unbound_model_citation",
+        "status": "REJECTED"
+      },
+      "latency_ms": 7784.29,
+      "bad_handle": 4,
+      "bad_quote_at_valid_handle": 0,
+      "total_citations": 4,
+      "d31_request_sha256": "4a806f69cb0ec3dafb89a4083dbc04540aaa0aa1b838fe4152d9e7c16ef5daef",
+      "input_token_reservation": 4411,
+      "output_token_cap": 512,
+      "provider_cost_cap_microusd": 0
+    },
+    "SC04": {
+      "raw_sha256": "4d03d2a5cc471cab31b2d4454ccb3da4279e6fc5b47736260ba541479c3303aa",
+      "http": 200,
+      "ledger": {
+        "state": "FAIL",
+        "ledger": "SETTLED",
+        "matches_raw": true
+      },
+      "usage": {
+        "input_tokens": 503,
+        "microusd": 0,
+        "output_tokens": 241
+      },
+      "validator": {
+        "reason": "unbound_model_citation",
+        "status": "REJECTED"
+      },
+      "latency_ms": 6729.658,
+      "bad_handle": 0,
+      "bad_quote_at_valid_handle": 1,
+      "total_citations": 4,
+      "d31_request_sha256": "d845f6b8355d019cb6592c072b7f213137b8d130ce851cecadbbbe6a6b10f177",
+      "input_token_reservation": 4376,
+      "output_token_cap": 512,
+      "provider_cost_cap_microusd": 0
+    },
+    "SC05": {
+      "raw_sha256": "72465d7c6b058dae00b9f2d58ca0f96b271eada6498b280fb1b3e22a60132050",
+      "http": 200,
+      "ledger": {
+        "state": "FAIL",
+        "ledger": "SETTLED",
+        "matches_raw": true
+      },
+      "usage": {
+        "input_tokens": 495,
+        "microusd": 0,
+        "output_tokens": 454
+      },
+      "validator": {
+        "reason": "unbound_model_citation",
+        "status": "REJECTED"
+      },
+      "latency_ms": 11156.037,
+      "bad_handle": 8,
+      "bad_quote_at_valid_handle": 0,
+      "total_citations": 8,
+      "d31_request_sha256": "ff20f677a3be3ec76b403868562cf9e22b48d8c0283b84577868e09b6e4bfe90",
+      "input_token_reservation": 4269,
+      "output_token_cap": 512,
+      "provider_cost_cap_microusd": 0
+    },
+    "SC06": {
+      "raw_sha256": "e14023ec546599c842c625c615f6b3c197486dbebaa0ffb6279b2cab1309fac9",
+      "http": 200,
+      "ledger": {
+        "state": "FAIL",
+        "ledger": "SETTLED",
+        "matches_raw": true
+      },
+      "usage": {
+        "input_tokens": 537,
+        "microusd": 0,
+        "output_tokens": 430
+      },
+      "validator": {
+        "reason": "unbound_model_citation",
+        "status": "REJECTED"
+      },
+      "latency_ms": 10804.582,
+      "bad_handle": 7,
+      "bad_quote_at_valid_handle": 0,
+      "total_citations": 7,
+      "d31_request_sha256": "216eb91caa5f9e379f11ed5ec9784dd3cc7357323a93a6690e7765242a142c13",
+      "input_token_reservation": 4325,
+      "output_token_cap": 512,
+      "provider_cost_cap_microusd": 0
+    },
+    "SC07": {
+      "raw_sha256": "f35406155628aa5889b10629612cd22cb12889e395e8a42ad8df6e9de2c38646",
+      "http": 200,
+      "ledger": {
+        "state": "FAIL",
+        "ledger": "SETTLED",
+        "matches_raw": true
+      },
+      "usage": {
+        "input_tokens": 523,
+        "microusd": 0,
+        "output_tokens": 320
+      },
+      "validator": {
+        "reason": "unbound_model_citation",
+        "status": "REJECTED"
+      },
+      "latency_ms": 8417.773,
+      "bad_handle": 4,
+      "bad_quote_at_valid_handle": 0,
+      "total_citations": 4,
+      "d31_request_sha256": "189971d277934f6b29f041f3a7f23e2055af6a28240469a0455a7709ecfd8a1f",
+      "input_token_reservation": 4328,
+      "output_token_cap": 512,
+      "provider_cost_cap_microusd": 0
+    },
+    "SC08": {
+      "raw_sha256": "25b8df9a52a94343d55330a9581927bc1e34966f9b71d4684c4e471956cf50e1",
+      "http": 200,
+      "ledger": {
+        "state": "FAIL",
+        "ledger": "SETTLED",
+        "matches_raw": true
+      },
+      "usage": {
+        "input_tokens": 548,
+        "microusd": 0,
+        "output_tokens": 122
+      },
+      "validator": {
+        "reason": "unbound_model_citation",
+        "status": "REJECTED"
+      },
+      "latency_ms": 4483.035,
+      "bad_handle": 3,
+      "bad_quote_at_valid_handle": 0,
+      "total_citations": 3,
+      "d31_request_sha256": "c561a87bbe43943169c7e8be5069302057285f7852f9011abb2659e606c52e4d",
+      "input_token_reservation": 4485,
+      "output_token_cap": 512,
+      "provider_cost_cap_microusd": 0
+    }
+  },
+  "execution": "COMPLETE",
+  "quality": "FAIL (independent reviewer)",
+  "telemetry_coverage": true,
+  "cleanup": {
+    "removed": {
+      "client": "164d422d1c4176b5677d58b5a1716b5f5fb76f3ea475838098262896b6e1082f",
+      "engine": "8e1dedd54a2faa3ce4412e6153f0e081cb708129a64df5e2f67272c167c666b7",
+      "prep": "790bed5b53a3e6bcca7ae89d16c4c87e13b2c6cdd5bfc7d7171a0953ec54d3ad"
+    },
+    "live": "success",
+    "dependencies_removed": true,
+    "lab_containers_removed": true,
+    "weights_removed": true
+  },
+  "samples": 71,
+  "min_ram_gib": 14.277046203613281,
+  "min_disk_gib": 83.083740234375,
+  "max_engine_rss_gib": 0.7609443664550781,
+  "reserve_per_arm": 34893,
+  "maximum_single_reservation": 4485
+}

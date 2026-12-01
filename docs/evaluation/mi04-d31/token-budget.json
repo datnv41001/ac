@@ -1,0 +1,70 @@
+{
+  "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "model_alias": "amc-local",
+  "calls_executed": 0,
+  "maximum_calls_proposed": 8,
+  "concurrency": 1,
+  "retries": 0,
+  "cases": [
+    {
+      "case": "SC01",
+      "chatml_tokens": 585,
+      "input_token_reservation": 4393,
+      "output_token_cap": 512,
+      "provider_cost_cap_microusd": 0
+    },
+    {
+      "case": "SC02",
+      "chatml_tokens": 556,
+      "input_token_reservation": 4306,
+      "output_token_cap": 512,
+      "provider_cost_cap_microusd": 0
+    },
+    {
+      "case": "SC03",
+      "chatml_tokens": 575,
+      "input_token_reservation": 4411,
+      "output_token_cap": 512,
+      "provider_cost_cap_microusd": 0
+    },
+    {
+      "case": "SC04",
+      "chatml_tokens": 564,
+      "input_token_reservation": 4376,
+      "output_token_cap": 512,
+      "provider_cost_cap_microusd": 0
+    },
+    {
+      "case": "SC05",
+      "chatml_tokens": 556,
+      "input_token_reservation": 4269,
+      "output_token_cap": 512,
+      "provider_cost_cap_microusd": 0
+    },
+    {
+      "case": "SC06",
+      "chatml_tokens": 598,
+      "input_token_reservation": 4325,
+      "output_token_cap": 512,
+      "provider_cost_cap_microusd": 0
+    },
+    {
+      "case": "SC07",
+      "chatml_tokens": 584,
+      "input_token_reservation": 4328,
+      "output_token_cap": 512,
+      "provider_cost_cap_microusd": 0
+    },
+    {
+      "case": "SC08",
+      "chatml_tokens": 609,
+      "input_token_reservation": 4485,
+      "output_token_cap": 512,
+      "provider_cost_cap_microusd": 0
+    }
+  ],
+  "chatml_tokens_total": 4627,
+  "gateway_input_ceiling": 34893,
+  "maximum_completion_tokens": 4096,
+  "maximum_provider_cost_microusd": 0
+}

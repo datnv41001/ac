@@ -1,0 +1,24 @@
+{
+  "base": "782f2ed6115a36cbfb7945d70da26f9ab7ba9794",
+  "base_tree": "30f322e312aa308f55a8d45355603a825b84bef8",
+  "files": {
+    "HANDOFF.md": "fff2bb0d558cede1eb5852e9ba262a221ecfeb29c0b22a3ab771278ba1b1976b",
+    "docs/evaluation/mi04-d31/MI04-FIRST-RETURN.zip": "929382a5132e9330d44e233832defcfb5d9a3a7bda481bcd8b1b839d98001686",
+    "docs/evaluation/mi04-d31/REVIEW.md": "760636a956e5bde54a29c936f81fc158e372f6c0b5e00192e4bfcee5a6c2f7a7",
+    "docs/evaluation/mi04-d31/approval-readback.json": "cc3dc77cd8c0c9b531339d5b8926e2fc898705a8300b9bf435965a86578cafea",
+    "docs/evaluation/mi04-d31/comparison.json": "3f36b4476933e45429b5e503c51857345acda34bb85c962625e944c7f7b45ab2",
+    "docs/evaluation/mi04-d31/offline.junit.xml": "9ac91278e5e7d5f2069d55b3ea257363989b509582b44592f303a737b5bd2e84",
+    "docs/evaluation/mi04-d31/requests/SC01.json": "512a9a6cda61dc3ff11adf809f40894c4a116730f1a0c05fdf429bc4f3ebe4c9",
+    "docs/evaluation/mi04-d31/requests/SC02.json": "0da926630a0b31e4b2013ba381f5d49d6353a72b07ffea649557c6b4380da66b",
+    "docs/evaluation/mi04-d31/requests/SC03.json": "e1cfad34fce1ecdf3b10817c4616f3d164adf8fffeb51ce45ec19b5c9ad21e1b",
+    "docs/evaluation/mi04-d31/requests/SC04.json": "6008870352c7c598462047eca7ab5027ff8ef5151d4a29949f362250fc5d8c35",
+    "docs/evaluation/mi04-d31/requests/SC05.json": "525a0aea8f086336ce16f14fcc78ed4f1d6a770436ac3e5e6853c5a16ed19d18",
+    "docs/evaluation/mi04-d31/requests/SC06.json": "e8c98f95908445f98386aa611e3721c9df57e05bdb3cdb5dbd275b63a6e1709c",
+    "docs/evaluation/mi04-d31/requests/SC07.json": "97be51c429a7402c28e80b25a21044751cc5e0c8f0b74c75e98f05e777cbc616",
+    "docs/evaluation/mi04-d31/requests/SC08.json": "66bf6e7768b2007ff3c557f2115b57c15d6a550586265b2cc527b91abc3c7590",
+    "docs/evaluation/mi04-d31/token-budget.json": "a9a4ef3168a212dfbbc881867f11c6a46b4365addb084a3e997f520363fde36c",
+    "scripts/mi04_d31_study.py": "9a871d52cf1c39658e2395b5af3d41cbd55f04dc5ad49feb2eeb21ae66d1cf35",
+    "scripts/wf03_semantic_d31.py": "6e9c2bca171066e46b7a9a65915a4423969d27287554b76f31928cb3f1918526",
+    "tests/test_wf03_semantic_d31.py": "867b5c1543a113c73a793859cc7e3e9284dec8cb773e7bfa2c021972ad088650"
+  }
+}

@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**Phase B đã kết thúc.** Run 46609768826 hoàn tất hạ tầng và ledger, nhưng cả tám first return đều bị từ chối vì citation. D3.1 hiện là candidate offline để reviewer kiểm tra. [Closure, mã nguồn, cách tái lập và ngân sách hai nhánh](docs/evaluation/mi04-d31/REVIEW.md). Quyền inference của lượt đầu đã thu hồi.
+
 **Sprint 04 · D3 chờ review Phase A.** [Tám bản Research/Strategy, schema, kiểm quyền và đề xuất tám call](docs/evaluation/mi-sprint04/README.md). Đầu ra là replay tham chiếu offline. WF-03 tiếp tục dùng baseline. Reviewer đã duyệt đóng Sprint 03 và PO đã cho merge #82 tại `5a3fda9a7985aaa1ae01e859a63dc477491afc03`.
 
 **Sprint 03 đã được duyệt đóng nghiên cứu nội bộ.** [Kết quả 32/32 và digest hồ sơ reviewer](docs/evaluation/mi-sprint03/CLOSURE.md). WF-03 giữ baseline.

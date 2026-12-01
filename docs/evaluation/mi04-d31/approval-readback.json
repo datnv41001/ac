@@ -1,0 +1,32 @@
+{
+  "environment": {
+    "checked": [
+      "AMC_MI04_APPROVED_RUN_ID",
+      "AMC_MI04_APPROVED_SHA"
+    ],
+    "found": [],
+    "total_variables": 0
+  },
+  "repository": {
+    "checked": [
+      "AMC_MI04_APPROVED_RUN_ID",
+      "AMC_MI04_APPROVED_SHA"
+    ],
+    "found": [],
+    "total_variables": 0
+  },
+  "checked_utc": "2026-12-01T09:06:11.614638+00:00",
+  "revocation_receipt": {
+    "run": "46609768826",
+    "verified_absent": [
+      "AMC_MI04_APPROVED_RUN_ID",
+      "AMC_MI04_APPROVED_SHA"
+    ],
+    "at": 1796115087.6362028
+  },
+  "pr83": {
+    "draft": true,
+    "state": "open",
+    "sha": "782f2ed6115a36cbfb7945d70da26f9ab7ba9794"
+  }
+}
