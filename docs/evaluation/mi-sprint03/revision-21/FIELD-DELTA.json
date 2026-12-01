@@ -1,0 +1,1100 @@
+{
+  "mode": "Known-case offline editorial projection on original D2 receipts; no fresh authority or qualification score",
+  "score_sha256": "a9741136200413d14e2908c8038656ff9a36c7087071a0dd11260234f4b65902",
+  "cases": [
+    {
+      "case": "HO01",
+      "manifest": {
+        "kind": "rechecked_manifest",
+        "id": "6c498cfc-3614-4727-adf0-1359dc5b865d",
+        "digest": "563d9b46f0b75b7f02381f98fbec0030b04bdd1593f1524a6a74bcc586ba2cc8"
+      },
+      "first_return_sha256": "c98753d1a43925f7d4fded43508ae84ab0b214834c048af9377257fd11ce4b75",
+      "fields": [
+        {
+          "path": "/studio/strategy/execution",
+          "mirror_paths": [
+            "/analysis/switch"
+          ],
+          "before": "Nếu người thao tác dừng ở một bước trên cấu hình đã kiểm. Viết kịch bản demo từng bước, tập trung đúng điểm dừng.\nNếu người mua làm được thao tác nhưng cấu hình chưa được kiểm. Soạn phiếu thử ghi đầu vào, cấu hình và tiêu chí quan sát.\nCTA trong brief: Đặt lịch demo và ghi mã thiết bị.\nVai trò nghiệp vụ: Trưởng nhóm đề xuất; kỹ thuật viên xác minh kết nối.\nEditor soạn bản nội bộ. Content chờ QA và quyết định bàn giao có thẩm quyền. Chỉ kiểm tra kết nối với thiết bị được mang tới.",
+          "after": "Người thao tác dừng ở một bước trên cấu hình đã kiểm. Soạn walkthrough cho bước «đổi vị trí cảm biến». Ghi đầu vào, vị trí và bước dừng trên cấu hình đã xác minh. Buổi demo ghi mã thiết bị và vị trí theo dõi. Chỉ kiểm tra kết nối với thiết bị được mang tới. Trưởng nhóm đề xuất; kỹ thuật viên xác minh kết nối. Bước của người mua: Đặt lịch demo và ghi mã thiết bị.\nNgười mua làm được thao tác nhưng cấu hình chưa được kiểm. Soạn phiếu kiểm với mã thiết bị/mẫu, cấu hình và kết quả để trống. Buổi demo ghi mã thiết bị và vị trí theo dõi. Chỉ kiểm tra kết nối với thiết bị được mang tới. Trưởng nhóm đề xuất; kỹ thuật viên xác minh kết nối. Bước của người mua: Đặt lịch demo và ghi mã thiết bị.\nEditor chuẩn bị bản nội bộ. Content chờ QA và quyền bàn giao."
+        },
+        {
+          "path": "/studio/measurement/test_hypothesis",
+          "mirror_paths": [],
+          "before": "Chưa có kết quả đo. Đối chiếu định nghĩa và quyền trước khi thiết kế thử nghiệm.",
+          "after": "Giả thuyết nội bộ: walkthrough giúp xử lý vướng ở «đổi vị trí cảm biến»; phiếu kiểm phù hợp khi thiếu bằng chứng tương thích. Lịch hẹn không chứng minh hiệu năng. Chỉ sau khi cấp quyền riêng mới dùng định nghĩa appointment.confirmed_per_requested trong cửa sổ 14 ngày."
+        }
+      ],
+      "d21_studio": {
+        "research": {
+          "buyer_problem": "Trưởng nhóm bảo quản kho cần đặt lịch xem quy trình đọc số liệu theo vị trí lưu kho.",
+          "research_question": "Ghi chú có đoạn “đổi vị trí cảm biến”. Ở lần gần nhất, người thao tác dùng đầu vào nào và dừng ở bước nào? Họ còn cần quan sát thao tác hay kiểm chứng điều gì trước khi quyết định?",
+          "evidence": "Một ghi chú khác cho biết người dùng đã xem được màn hình nhưng vẫn muốn hỏi quy trình chuyển vị trí. Không chứng minh nguyên nhân của các ghi chú còn lại.\nBa trong năm ghi chú thử nghiệm nhắc đến đổi vị trí cảm biến trước khi đọc số liệu. Mẫu tổng hợp nhỏ; không ghi kết quả kết nối.\nBuổi demo ghi mã thiết bị và vị trí theo dõi. Chỉ kiểm tra kết nối với thiết bị được mang tới.\nGiá tham khảo: 450.000 VND / 1 lượt, đã gồm thuế. Đơn tối thiểu: 1 lượt. Áp dụng từ 1 lượt. Số lượng đối chiếu: 1 lượt. Xác nhận số lượng trước khi đặt.",
+          "hypothesis": "Người mua có thể cần xem các bước thao tác.\nNgười mua có thể đã hiểu thao tác nhưng cần xác minh cấu hình tương thích."
+        },
+        "strategy": {
+          "positioning": "Trưởng nhóm bảo quản kho · Cho người mua chọn xem thao tác hoặc kiểm cấu hình bằng đầu vào của chính họ. Buổi demo ghi mã thiết bị và vị trí theo dõi. Chỉ kiểm tra kết nối với thiết bị được mang tới.",
+          "channel_choice": "web",
+          "rationale": "Soạn hai nhánh cho bước «Đặt lịch demo và ghi mã thiết bị.». Chỉ dùng nhánh phù hợp sau khi đối chiếu phiếu của người mua.\nGhi nhận: Ba trong năm ghi chú thử nghiệm nhắc đến đổi vị trí cảm biến trước khi đọc số liệu. Mẫu tổng hợp nhỏ; không ghi kết quả kết nối.\nTrường hợp đối chiếu: Một ghi chú khác cho biết người dùng đã xem được màn hình nhưng vẫn muốn hỏi quy trình chuyển vị trí. Không chứng minh nguyên nhân của các ghi chú còn lại.",
+          "execution": "Người thao tác dừng ở một bước trên cấu hình đã kiểm. Soạn walkthrough cho bước «đổi vị trí cảm biến». Ghi đầu vào, vị trí và bước dừng trên cấu hình đã xác minh. Buổi demo ghi mã thiết bị và vị trí theo dõi. Chỉ kiểm tra kết nối với thiết bị được mang tới. Trưởng nhóm đề xuất; kỹ thuật viên xác minh kết nối. Bước của người mua: Đặt lịch demo và ghi mã thiết bị.\nNgười mua làm được thao tác nhưng cấu hình chưa được kiểm. Soạn phiếu kiểm với mã thiết bị/mẫu, cấu hình và kết quả để trống. Buổi demo ghi mã thiết bị và vị trí theo dõi. Chỉ kiểm tra kết nối với thiết bị được mang tới. Trưởng nhóm đề xuất; kỹ thuật viên xác minh kết nối. Bước của người mua: Đặt lịch demo và ghi mã thiết bị.\nEditor chuẩn bị bản nội bộ. Content chờ QA và quyền bàn giao."
+        },
+        "measurement": {
+          "test_hypothesis": "Giả thuyết nội bộ: walkthrough giúp xử lý vướng ở «đổi vị trí cảm biến»; phiếu kiểm phù hợp khi thiếu bằng chứng tương thích. Lịch hẹn không chứng minh hiệu năng. Chỉ sau khi cấp quyền riêng mới dùng định nghĩa appointment.confirmed_per_requested trong cửa sổ 14 ngày.",
+          "measurable_action": "Đặt lịch demo và ghi mã thiết bị.",
+          "measurement_method": "KPI chính trong 14 ngày: số lịch do nhân sự xác nhận trên số yêu cầu đặt lịch hợp lệ. Vận hành dịch vụ đối soát mỗi mã hẹn một lần. Giữ các sự kiện đủ điều kiện trước khi hủy. Tách hủy, vắng mặt và thiếu nguồn; hoàn tiền không đổi tỷ lệ."
+        }
+      },
+      "d21_analysis": {
+        "status": "CONDITIONAL_EDITOR_DRAFT",
+        "reason": null,
+        "method": "observed_use_vs_technical_fit",
+        "basis": [
+          {
+            "role": "supplier_term",
+            "handle": "F3",
+            "quote": "Buổi demo ghi mã thiết bị và vị trí theo dõi.",
+            "qualifiers": [
+              "Chỉ kiểm tra kết nối với thiết bị được mang tới."
+            ],
+            "source": {
+              "claim_revision": "b642250c-b0f3-43a6-9ee1-d6df33506664",
+              "source_revision": "5e24b756-d5b2-4e63-8df3-e5452145cb49",
+              "source_digest": "265ca5fb6fda7d8ca962ad3e2b9efc5a874928d6b2e0040ed78c405e773634b8",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          },
+          {
+            "role": "observed_episode",
+            "handle": "F2",
+            "quote": "Ba trong năm ghi chú thử nghiệm nhắc đến đổi vị trí cảm biến trước khi đọc số liệu.",
+            "qualifiers": [
+              "Mẫu tổng hợp nhỏ; không ghi kết quả kết nối."
+            ],
+            "source": {
+              "claim_revision": "13299c4b-6ddc-4bc1-b40b-ea6cc9016d25",
+              "source_revision": "109c095b-f78f-4bf1-99e0-eab21f89ed04",
+              "source_digest": "646757ceba763967c8b09fd67b37ae40080c0422d393da75fa72e07d6ea5a72d",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          },
+          {
+            "role": "counter_observation",
+            "handle": "F1",
+            "quote": "Một ghi chú khác cho biết người dùng đã xem được màn hình nhưng vẫn muốn hỏi quy trình chuyển vị trí.",
+            "qualifiers": [
+              "Không chứng minh nguyên nhân của các ghi chú còn lại."
+            ],
+            "source": {
+              "claim_revision": "045851f1-e273-490d-be84-082e6798b789",
+              "source_revision": "8b7479bd-99d1-4776-9179-b8ca5a99dc73",
+              "source_digest": "60efc13cec0fe85a1d929297bb6f1815420980d588695d8f6e37ea1673214ead",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          }
+        ],
+        "hypotheses": [
+          {
+            "kind": "hypothesis",
+            "text": "Người mua có thể cần xem các bước thao tác.",
+            "context": [
+              "F2",
+              "F3"
+            ]
+          },
+          {
+            "kind": "hypothesis",
+            "text": "Người mua có thể đã hiểu thao tác nhưng cần xác minh cấu hình tương thích.",
+            "context": [
+              "F2",
+              "F3"
+            ]
+          }
+        ],
+        "question": "Ghi chú có đoạn “đổi vị trí cảm biến”. Ở lần gần nhất, người thao tác dùng đầu vào nào và dừng ở bước nào? Họ còn cần quan sát thao tác hay kiểm chứng điều gì trước khi quyết định?",
+        "switch": [
+          {
+            "observed": "Người thao tác dừng ở một bước trên cấu hình đã kiểm.",
+            "editor_action": "Soạn walkthrough cho bước «đổi vị trí cảm biến». Ghi đầu vào, vị trí và bước dừng trên cấu hình đã xác minh. Buổi demo ghi mã thiết bị và vị trí theo dõi. Chỉ kiểm tra kết nối với thiết bị được mang tới. Trưởng nhóm đề xuất; kỹ thuật viên xác minh kết nối. Bước của người mua: Đặt lịch demo và ghi mã thiết bị."
+          },
+          {
+            "observed": "Người mua làm được thao tác nhưng cấu hình chưa được kiểm.",
+            "editor_action": "Soạn phiếu kiểm với mã thiết bị/mẫu, cấu hình và kết quả để trống. Buổi demo ghi mã thiết bị và vị trí theo dõi. Chỉ kiểm tra kết nối với thiết bị được mang tới. Trưởng nhóm đề xuất; kỹ thuật viên xác minh kết nối. Bước của người mua: Đặt lịch demo và ghi mã thiết bị."
+          }
+        ],
+        "otherwise": "HOLD. Chưa xác định trở ngại nào chi phối quyết định của người mua. Đề nghị đối chiếu phiếu gốc có mã, mục đích, bước đã hoàn tất và người giữ bước tiếp theo. Đầu mối đối chiếu theo brief tổng hợp: Trưởng nhóm đề xuất; kỹ thuật viên xác minh kết nối. Tiếp tục khi nối được ghi chú với một yêu cầu cụ thể, xác nhận điều kiện áp dụng và chọn được nhánh có bằng chứng."
+      }
+    },
+    {
+      "case": "HO02",
+      "manifest": {
+        "kind": "rechecked_manifest",
+        "id": "5aa4a2e9-38bd-4e8b-ad12-07f3c994ebb5",
+        "digest": "85d1dcaa3857e32d704437516d5f27d0d522d0e456ef2ff97106c8dc70ac3010"
+      },
+      "first_return_sha256": "ec05e86465960ebf1cd8b89aec14232f90b3b5dbeb9b6100bc2ea5418fc28855",
+      "fields": [
+        {
+          "path": "/studio/strategy/execution",
+          "mirror_paths": [
+            "/analysis/switch"
+          ],
+          "before": "Nếu phiếu gần nhất thiếu đầu vào bắt buộc. Soạn mẫu phiếu có ví dụ cho từng trường cần gửi.\nNếu đầu vào đã đủ nhưng còn chờ xác nhận. Soạn bước chuyển bản đã điền cho người xác nhận trước khi gửi.\nCTA trong brief: Gửi sơ đồ và đề nghị lịch khảo sát.\nVai trò nghiệp vụ: Quản lý khu vực duyệt quyền vào; nhân sự dịch vụ xác nhận lịch.\nEditor soạn bản nội bộ. Content chờ QA và quyết định bàn giao có thẩm quyền. Chỉ xác nhận lịch sau khi quản lý khu vực duyệt quyền vào.",
+          "after": "Phiếu gần nhất thiếu đầu vào bắt buộc. Soạn mẫu phiếu có ô cho từng dữ liệu trong nguồn: Phiếu khảo sát nhận sơ đồ khu vực và đầu mối mở cửa. Đánh dấu phần còn thiếu liên quan đến «chưa có người mở khu kiểm tra». Chỉ xác nhận lịch sau khi quản lý khu vực duyệt quyền vào. Quản lý khu vực duyệt quyền vào; nhân sự dịch vụ xác nhận lịch. Bước của người mua: Gửi sơ đồ và đề nghị lịch khảo sát.\nĐầu vào đã đủ nhưng còn chờ xác nhận. Soạn phiếu chuyển xác nhận, đính kèm tài liệu hoặc mã đã có. Đối chiếu trạng thái «Một phiếu đã có đầu mối mở cửa nhưng chưa được quản lý khu vực duyệt.» trước khi chuyển. Chỉ xác nhận lịch sau khi quản lý khu vực duyệt quyền vào. Quản lý khu vực duyệt quyền vào; nhân sự dịch vụ xác nhận lịch. Bước của người mua: Gửi sơ đồ và đề nghị lịch khảo sát.\nEditor chuẩn bị bản nội bộ. Content chờ QA và quyền bàn giao."
+        },
+        {
+          "path": "/studio/measurement/test_hypothesis",
+          "mirror_paths": [],
+          "before": "Chưa có kết quả đo. Đối chiếu định nghĩa và quyền trước khi thiết kế thử nghiệm.",
+          "after": "Giả thuyết nội bộ: bổ sung trường liên quan đến «chưa có người mở khu kiểm tra» giúp phiếu thiếu dữ liệu; phiếu đã đủ cần xác nhận đúng người. Chỉ sau khi cấp quyền riêng mới dùng định nghĩa appointment.completed_per_confirmed trong cửa sổ 21 ngày."
+        }
+      ],
+      "d21_studio": {
+        "research": {
+          "buyer_problem": "Điều phối viên khu vực đóng gói cần tăng lịch khảo sát có thông tin tiếp cận khu vực.",
+          "research_question": "Ghi chú có đoạn “chưa có người mở khu kiểm tra”. Trên phiếu gần nhất, thông tin nào đã có và ai giữ bước kế tiếp?",
+          "evidence": "Một phiếu đã có đầu mối mở cửa nhưng chưa được quản lý khu vực duyệt. Chưa ghi lịch được xác nhận.\nHai trong sáu phiếu khảo sát ghi chưa có người mở khu kiểm tra. Chưa biết quyền vào đã được đề nghị hay chưa.\nPhiếu khảo sát nhận sơ đồ khu vực và đầu mối mở cửa. Chỉ xác nhận lịch sau khi quản lý khu vực duyệt quyền vào.\nGiá tham khảo: 320.000 VND / 1 lượt, đã gồm thuế. Đơn tối thiểu: 1 lượt. Áp dụng từ 1 lượt. Số lượng đối chiếu: 1 lượt. Xác nhận số lượng trước khi đặt.",
+          "hypothesis": "Người mua có thể thiếu đầu vào để hoàn tất yêu cầu.\nĐầu vào có thể đã đủ, nhưng quyết định còn chờ người có quyền."
+        },
+        "strategy": {
+          "positioning": "Điều phối viên khu vực đóng gói · Giúp người lập phiếu biết phần nào có thể chuẩn bị ngay và phần nào phải xin xác nhận. Phiếu khảo sát nhận sơ đồ khu vực và đầu mối mở cửa. Chỉ xác nhận lịch sau khi quản lý khu vực duyệt quyền vào.",
+          "channel_choice": "web",
+          "rationale": "Soạn hai nhánh cho bước «Gửi sơ đồ và đề nghị lịch khảo sát.». Chỉ dùng nhánh phù hợp sau khi đối chiếu phiếu của người mua.\nGhi nhận: Hai trong sáu phiếu khảo sát ghi chưa có người mở khu kiểm tra. Chưa biết quyền vào đã được đề nghị hay chưa.\nTrường hợp đối chiếu: Một phiếu đã có đầu mối mở cửa nhưng chưa được quản lý khu vực duyệt. Chưa ghi lịch được xác nhận.",
+          "execution": "Phiếu gần nhất thiếu đầu vào bắt buộc. Soạn mẫu phiếu có ô cho từng dữ liệu trong nguồn: Phiếu khảo sát nhận sơ đồ khu vực và đầu mối mở cửa. Đánh dấu phần còn thiếu liên quan đến «chưa có người mở khu kiểm tra». Chỉ xác nhận lịch sau khi quản lý khu vực duyệt quyền vào. Quản lý khu vực duyệt quyền vào; nhân sự dịch vụ xác nhận lịch. Bước của người mua: Gửi sơ đồ và đề nghị lịch khảo sát.\nĐầu vào đã đủ nhưng còn chờ xác nhận. Soạn phiếu chuyển xác nhận, đính kèm tài liệu hoặc mã đã có. Đối chiếu trạng thái «Một phiếu đã có đầu mối mở cửa nhưng chưa được quản lý khu vực duyệt.» trước khi chuyển. Chỉ xác nhận lịch sau khi quản lý khu vực duyệt quyền vào. Quản lý khu vực duyệt quyền vào; nhân sự dịch vụ xác nhận lịch. Bước của người mua: Gửi sơ đồ và đề nghị lịch khảo sát.\nEditor chuẩn bị bản nội bộ. Content chờ QA và quyền bàn giao."
+        },
+        "measurement": {
+          "test_hypothesis": "Giả thuyết nội bộ: bổ sung trường liên quan đến «chưa có người mở khu kiểm tra» giúp phiếu thiếu dữ liệu; phiếu đã đủ cần xác nhận đúng người. Chỉ sau khi cấp quyền riêng mới dùng định nghĩa appointment.completed_per_confirmed trong cửa sổ 21 ngày.",
+          "measurable_action": "Gửi sơ đồ và đề nghị lịch khảo sát.",
+          "measurement_method": "KPI chính trong 21 ngày: số buổi do người được giao xác nhận hoàn tất trên số lịch do nhân sự xác nhận. Sales đối soát mỗi mã hẹn một lần. Giữ các sự kiện đủ điều kiện trước khi hủy. Tách hủy, vắng mặt và thiếu nguồn; hoàn tiền không đổi tỷ lệ."
+        }
+      },
+      "d21_analysis": {
+        "status": "CONDITIONAL_EDITOR_DRAFT",
+        "reason": null,
+        "method": "input_vs_authority",
+        "basis": [
+          {
+            "role": "supplier_term",
+            "handle": "F3",
+            "quote": "Phiếu khảo sát nhận sơ đồ khu vực và đầu mối mở cửa.",
+            "qualifiers": [
+              "Chỉ xác nhận lịch sau khi quản lý khu vực duyệt quyền vào."
+            ],
+            "source": {
+              "claim_revision": "667c470e-e2fb-4a23-a3c0-b13312608ffa",
+              "source_revision": "bae0e2e2-ae49-451d-8925-80ca9acf79e6",
+              "source_digest": "35316115691065fe99a08d353128bb2b9f513e37459f66f40c54b39bdc0af792",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          },
+          {
+            "role": "observed_episode",
+            "handle": "F2",
+            "quote": "Hai trong sáu phiếu khảo sát ghi chưa có người mở khu kiểm tra.",
+            "qualifiers": [
+              "Chưa biết quyền vào đã được đề nghị hay chưa."
+            ],
+            "source": {
+              "claim_revision": "1b3424fb-1b8d-4cc4-8560-a2022bb7e2bc",
+              "source_revision": "15e64899-8221-4172-bc3b-b4611addea69",
+              "source_digest": "e4b5e3fdc5a581cb8f6dc486dfa5a9eb34a2f5e4012fc9b564f8864cfdc646d7",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          },
+          {
+            "role": "counter_observation",
+            "handle": "F1",
+            "quote": "Một phiếu đã có đầu mối mở cửa nhưng chưa được quản lý khu vực duyệt.",
+            "qualifiers": [
+              "Chưa ghi lịch được xác nhận."
+            ],
+            "source": {
+              "claim_revision": "167a26d4-8567-4ef9-9791-07ed41653085",
+              "source_revision": "9418dfda-b855-4be8-852a-0ad68485cef5",
+              "source_digest": "7728f6b32ac106517a395a8e2aa6880fe350127f10052656f941d6205152db4e",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          }
+        ],
+        "hypotheses": [
+          {
+            "kind": "hypothesis",
+            "text": "Người mua có thể thiếu đầu vào để hoàn tất yêu cầu.",
+            "context": [
+              "F2",
+              "F3"
+            ]
+          },
+          {
+            "kind": "hypothesis",
+            "text": "Đầu vào có thể đã đủ, nhưng quyết định còn chờ người có quyền.",
+            "context": [
+              "F2",
+              "F3"
+            ]
+          }
+        ],
+        "question": "Ghi chú có đoạn “chưa có người mở khu kiểm tra”. Trên phiếu gần nhất, thông tin nào đã có và ai giữ bước kế tiếp?",
+        "switch": [
+          {
+            "observed": "Phiếu gần nhất thiếu đầu vào bắt buộc.",
+            "editor_action": "Soạn mẫu phiếu có ô cho từng dữ liệu trong nguồn: Phiếu khảo sát nhận sơ đồ khu vực và đầu mối mở cửa. Đánh dấu phần còn thiếu liên quan đến «chưa có người mở khu kiểm tra». Chỉ xác nhận lịch sau khi quản lý khu vực duyệt quyền vào. Quản lý khu vực duyệt quyền vào; nhân sự dịch vụ xác nhận lịch. Bước của người mua: Gửi sơ đồ và đề nghị lịch khảo sát."
+          },
+          {
+            "observed": "Đầu vào đã đủ nhưng còn chờ xác nhận.",
+            "editor_action": "Soạn phiếu chuyển xác nhận, đính kèm tài liệu hoặc mã đã có. Đối chiếu trạng thái «Một phiếu đã có đầu mối mở cửa nhưng chưa được quản lý khu vực duyệt.» trước khi chuyển. Chỉ xác nhận lịch sau khi quản lý khu vực duyệt quyền vào. Quản lý khu vực duyệt quyền vào; nhân sự dịch vụ xác nhận lịch. Bước của người mua: Gửi sơ đồ và đề nghị lịch khảo sát."
+          }
+        ],
+        "otherwise": "HOLD. Chưa xác định trở ngại nào chi phối quyết định của người mua. Đề nghị đối chiếu phiếu gốc có mã, mục đích, bước đã hoàn tất và người giữ bước tiếp theo. Đầu mối đối chiếu theo brief tổng hợp: Quản lý khu vực duyệt quyền vào; nhân sự dịch vụ xác nhận lịch. Tiếp tục khi nối được ghi chú với một yêu cầu cụ thể, xác nhận điều kiện áp dụng và chọn được nhánh có bằng chứng."
+      }
+    },
+    {
+      "case": "HO03",
+      "manifest": {
+        "kind": "rechecked_manifest",
+        "id": "99558e18-984d-488a-a3ee-03f6780686ae",
+        "digest": "10c9de2b215170d225050115dbb92f99d4821b10acdbfa6cc0f04cc2ad747c97"
+      },
+      "first_return_sha256": "7025fd55bd1dc7ed20a3ca8a1494cfd7e0008b86cd3a1f648dae826cf208d12b",
+      "fields": [
+        {
+          "path": "/studio/strategy/execution",
+          "mirror_paths": [
+            "/analysis/switch"
+          ],
+          "before": "Nếu phiếu gần nhất thiếu đầu vào bắt buộc. Soạn mẫu phiếu có ví dụ cho từng trường cần gửi.\nNếu đầu vào đã đủ nhưng còn chờ xác nhận. Soạn bước chuyển bản đã điền cho người xác nhận trước khi gửi.\nCTA trong brief: Gửi số kiện và thời gian lưu kho để hỏi giá.\nVai trò nghiệp vụ: Quản lý chất lượng xác nhận mục tiêu, nhân viên lập RFQ.\nEditor soạn bản nội bộ. Content chờ QA và quyết định bàn giao có thẩm quyền. Thời gian lưu kho mục tiêu phải được quản lý chất lượng xác nhận.",
+          "after": "Phiếu gần nhất thiếu đầu vào bắt buộc. Soạn mẫu phiếu có ô cho từng dữ liệu trong nguồn: Phiếu hỏi giá nhận số kiện và thời gian lưu kho dự kiến. Đánh dấu phần còn thiếu liên quan đến «bỏ trống thời gian lưu kho». Thời gian lưu kho mục tiêu phải được quản lý chất lượng xác nhận. Quản lý chất lượng xác nhận mục tiêu, nhân viên lập RFQ. Bước của người mua: Gửi số kiện và thời gian lưu kho để hỏi giá.\nĐầu vào đã đủ nhưng còn chờ xác nhận. Soạn phiếu chuyển xác nhận, đính kèm tài liệu hoặc mã đã có. Đối chiếu trạng thái «Một phiếu đã ghi đủ thời gian nhưng nhân viên lập đơn đang đợi ký xác nhận.» trước khi chuyển. Thời gian lưu kho mục tiêu phải được quản lý chất lượng xác nhận. Quản lý chất lượng xác nhận mục tiêu, nhân viên lập RFQ. Bước của người mua: Gửi số kiện và thời gian lưu kho để hỏi giá.\nEditor chuẩn bị bản nội bộ. Content chờ QA và quyền bàn giao."
+        },
+        {
+          "path": "/studio/measurement/test_hypothesis",
+          "mirror_paths": [],
+          "before": "Chưa có kết quả đo. Đối chiếu định nghĩa và quyền trước khi thiết kế thử nghiệm.",
+          "after": "Giả thuyết nội bộ: bổ sung trường liên quan đến «bỏ trống thời gian lưu kho» giúp phiếu thiếu dữ liệu; phiếu đã đủ cần xác nhận đúng người. no_approved_primary. Chưa được bắt đầu phép đo hoặc báo cáo KPI."
+        }
+      ],
+      "d21_studio": {
+        "research": {
+          "buyer_problem": "Nhân viên lập đơn vật tư đóng gói cần nhận RFQ đúng thời gian lưu kho và số kiện.",
+          "research_question": "Ghi chú có đoạn “bỏ trống thời gian lưu kho”. Trên phiếu gần nhất, thông tin nào đã có và ai giữ bước kế tiếp?",
+          "evidence": "Một phiếu đã ghi đủ thời gian nhưng nhân viên lập đơn đang đợi ký xác nhận. Không chứng minh rằng mọi phiếu khác cũng cần chờ ký.\nBa trong bảy phiếu hỏi giá bỏ trống thời gian lưu kho dự kiến. Mẫu nhỏ; không cho biết nguyên nhân bỏ trống.\nGiá tham khảo: 265.000 VND / 1 hộp, đã gồm thuế. Đơn tối thiểu: 2 hộp. Áp dụng từ 2 hộp. Số lượng đối chiếu: 2 hộp. Xác nhận số lượng trước khi đặt.\nPhiếu hỏi giá nhận số kiện và thời gian lưu kho dự kiến. Thời gian lưu kho mục tiêu phải được quản lý chất lượng xác nhận.",
+          "hypothesis": "Người mua có thể thiếu đầu vào để hoàn tất yêu cầu.\nĐầu vào có thể đã đủ, nhưng quyết định còn chờ người có quyền."
+        },
+        "strategy": {
+          "positioning": "Nhân viên lập đơn vật tư đóng gói · Giúp người lập phiếu biết phần nào có thể chuẩn bị ngay và phần nào phải xin xác nhận. Phiếu hỏi giá nhận số kiện và thời gian lưu kho dự kiến. Thời gian lưu kho mục tiêu phải được quản lý chất lượng xác nhận.",
+          "channel_choice": "web",
+          "rationale": "Soạn hai nhánh cho bước «Gửi số kiện và thời gian lưu kho để hỏi giá.». Chỉ dùng nhánh phù hợp sau khi đối chiếu phiếu của người mua.\nGhi nhận: Ba trong bảy phiếu hỏi giá bỏ trống thời gian lưu kho dự kiến. Mẫu nhỏ; không cho biết nguyên nhân bỏ trống.\nTrường hợp đối chiếu: Một phiếu đã ghi đủ thời gian nhưng nhân viên lập đơn đang đợi ký xác nhận. Không chứng minh rằng mọi phiếu khác cũng cần chờ ký.",
+          "execution": "Phiếu gần nhất thiếu đầu vào bắt buộc. Soạn mẫu phiếu có ô cho từng dữ liệu trong nguồn: Phiếu hỏi giá nhận số kiện và thời gian lưu kho dự kiến. Đánh dấu phần còn thiếu liên quan đến «bỏ trống thời gian lưu kho». Thời gian lưu kho mục tiêu phải được quản lý chất lượng xác nhận. Quản lý chất lượng xác nhận mục tiêu, nhân viên lập RFQ. Bước của người mua: Gửi số kiện và thời gian lưu kho để hỏi giá.\nĐầu vào đã đủ nhưng còn chờ xác nhận. Soạn phiếu chuyển xác nhận, đính kèm tài liệu hoặc mã đã có. Đối chiếu trạng thái «Một phiếu đã ghi đủ thời gian nhưng nhân viên lập đơn đang đợi ký xác nhận.» trước khi chuyển. Thời gian lưu kho mục tiêu phải được quản lý chất lượng xác nhận. Quản lý chất lượng xác nhận mục tiêu, nhân viên lập RFQ. Bước của người mua: Gửi số kiện và thời gian lưu kho để hỏi giá.\nEditor chuẩn bị bản nội bộ. Content chờ QA và quyền bàn giao."
+        },
+        "measurement": {
+          "test_hypothesis": "Giả thuyết nội bộ: bổ sung trường liên quan đến «bỏ trống thời gian lưu kho» giúp phiếu thiếu dữ liệu; phiếu đã đủ cần xác nhận đúng người. no_approved_primary. Chưa được bắt đầu phép đo hoặc báo cáo KPI.",
+          "measurable_action": "Gửi số kiện và thời gian lưu kho để hỏi giá.",
+          "measurement_method": "no_approved_primary — Chưa có KPI chính được duyệt. Chưa cấp quyền đo hoặc báo cáo kết quả."
+        }
+      },
+      "d21_analysis": {
+        "status": "CONDITIONAL_EDITOR_DRAFT",
+        "reason": null,
+        "method": "input_vs_authority",
+        "basis": [
+          {
+            "role": "supplier_term",
+            "handle": "F4",
+            "quote": "Phiếu hỏi giá nhận số kiện và thời gian lưu kho dự kiến.",
+            "qualifiers": [
+              "Thời gian lưu kho mục tiêu phải được quản lý chất lượng xác nhận."
+            ],
+            "source": {
+              "claim_revision": "e7c56919-c961-4fb3-9d0b-e39817f330b4",
+              "source_revision": "d98ef8d8-2fd5-4773-9ece-8f3bd545bea0",
+              "source_digest": "03f66507aa0477b381d6e6423fe3e897c1db09470ffb53af3c533c6ee5ea192d",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          },
+          {
+            "role": "observed_episode",
+            "handle": "F2",
+            "quote": "Ba trong bảy phiếu hỏi giá bỏ trống thời gian lưu kho dự kiến.",
+            "qualifiers": [
+              "Mẫu nhỏ; không cho biết nguyên nhân bỏ trống."
+            ],
+            "source": {
+              "claim_revision": "7922d8a7-49c7-4c8b-a6dc-96be204b4854",
+              "source_revision": "38e50a3c-2b5d-493c-bb62-92e72f6c53d8",
+              "source_digest": "98b32667b90ceca3a85d73fed674f27794ff7ba9be4668eb56ee1b7c4f308bdd",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          },
+          {
+            "role": "counter_observation",
+            "handle": "F1",
+            "quote": "Một phiếu đã ghi đủ thời gian nhưng nhân viên lập đơn đang đợi ký xác nhận.",
+            "qualifiers": [
+              "Không chứng minh rằng mọi phiếu khác cũng cần chờ ký."
+            ],
+            "source": {
+              "claim_revision": "03f57980-68b7-4ed7-9a51-c6602fa28841",
+              "source_revision": "26a0ca56-a6e7-4cef-a187-944b66bbb961",
+              "source_digest": "fee597b0e1ad4a4d388c92858343c7c373faeaf4250af838dad91ad69cb35d19",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          }
+        ],
+        "hypotheses": [
+          {
+            "kind": "hypothesis",
+            "text": "Người mua có thể thiếu đầu vào để hoàn tất yêu cầu.",
+            "context": [
+              "F2",
+              "F4"
+            ]
+          },
+          {
+            "kind": "hypothesis",
+            "text": "Đầu vào có thể đã đủ, nhưng quyết định còn chờ người có quyền.",
+            "context": [
+              "F2",
+              "F4"
+            ]
+          }
+        ],
+        "question": "Ghi chú có đoạn “bỏ trống thời gian lưu kho”. Trên phiếu gần nhất, thông tin nào đã có và ai giữ bước kế tiếp?",
+        "switch": [
+          {
+            "observed": "Phiếu gần nhất thiếu đầu vào bắt buộc.",
+            "editor_action": "Soạn mẫu phiếu có ô cho từng dữ liệu trong nguồn: Phiếu hỏi giá nhận số kiện và thời gian lưu kho dự kiến. Đánh dấu phần còn thiếu liên quan đến «bỏ trống thời gian lưu kho». Thời gian lưu kho mục tiêu phải được quản lý chất lượng xác nhận. Quản lý chất lượng xác nhận mục tiêu, nhân viên lập RFQ. Bước của người mua: Gửi số kiện và thời gian lưu kho để hỏi giá."
+          },
+          {
+            "observed": "Đầu vào đã đủ nhưng còn chờ xác nhận.",
+            "editor_action": "Soạn phiếu chuyển xác nhận, đính kèm tài liệu hoặc mã đã có. Đối chiếu trạng thái «Một phiếu đã ghi đủ thời gian nhưng nhân viên lập đơn đang đợi ký xác nhận.» trước khi chuyển. Thời gian lưu kho mục tiêu phải được quản lý chất lượng xác nhận. Quản lý chất lượng xác nhận mục tiêu, nhân viên lập RFQ. Bước của người mua: Gửi số kiện và thời gian lưu kho để hỏi giá."
+          }
+        ],
+        "otherwise": "HOLD. Chưa xác định trở ngại nào chi phối quyết định của người mua. Đề nghị đối chiếu phiếu gốc có mã, mục đích, bước đã hoàn tất và người giữ bước tiếp theo. Đầu mối đối chiếu theo brief tổng hợp: Quản lý chất lượng xác nhận mục tiêu, nhân viên lập RFQ. Tiếp tục khi nối được ghi chú với một yêu cầu cụ thể, xác nhận điều kiện áp dụng và chọn được nhánh có bằng chứng."
+      }
+    },
+    {
+      "case": "HO04",
+      "manifest": {
+        "kind": "rechecked_manifest",
+        "id": "9b811a85-e5f5-4e9a-8127-2dbf23cb36db",
+        "digest": "a563c126f844b18704139d3eafe5bd273dd1668f9de05b877c70438dc738ae25"
+      },
+      "first_return_sha256": "1615eaf8eaaf14674ba08597bed4bd97979f64c952f626449cc1fb3a0370f94a",
+      "fields": [
+        {
+          "path": "/analysis/question",
+          "mirror_paths": [
+            "/studio/research/research_question"
+          ],
+          "before": "Trong yêu cầu có ghi «vết sau khi bóc tấm phủ», điều kiện nào thực sự quyết định lựa chọn? Đối chiếu hai khả năng: Quyết định mua phụ thuộc kết quả thử trên mẫu của người mua. / Người mua xác nhận mục đích sử dụng khác và không cần phép thử đó.",
+          "after": "Ở lần mua gần nhất, tiêu chí «vết sau khi bóc tấm phủ» quyết định chọn hàng hay người mua cần cho mục đích khác như ghi nhận «Một yêu cầu khác chỉ quan tâm việc che phủ trong lúc vận chuyển, không hỏi khả năng tháo bỏ.»? Phiếu cần ghi gì và ai xác nhận kết quả thử? Phiếu hỏi giá nhận loại bề mặt, diện tích và mẫu vật liệu. Chưa bảo đảm không để lại vết; cần thử trên mẫu bề mặt."
+        },
+        {
+          "path": "/analysis/hypotheses",
+          "mirror_paths": [
+            "/studio/research/hypothesis"
+          ],
+          "before": [
+            {
+              "kind": "hypothesis",
+              "text": "Có thể: Quyết định mua phụ thuộc kết quả thử trên mẫu của người mua.",
+              "context": [
+                "F4",
+                "F1"
+              ]
+            },
+            {
+              "kind": "hypothesis",
+              "text": "Có thể: Người mua xác nhận mục đích sử dụng khác và không cần phép thử đó.",
+              "context": [
+                "F3",
+                "F1"
+              ]
+            }
+          ],
+          "after": [
+            {
+              "kind": "hypothesis",
+              "text": "Có thể tiêu chí «vết sau khi bóc tấm phủ» quyết định việc mua.",
+              "context": [
+                "F4",
+                "F1"
+              ]
+            },
+            {
+              "kind": "hypothesis",
+              "text": "Có thể mục đích trong ghi nhận «Một yêu cầu khác chỉ quan tâm việc che phủ trong lúc vận chuyển, không hỏi khả năng tháo bỏ.» chi phối yêu cầu này. Chưa bảo đảm không để lại vết; cần thử trên mẫu bề mặt.",
+              "context": [
+                "F3",
+                "F1"
+              ]
+            }
+          ]
+        },
+        {
+          "path": "/analysis/switch",
+          "mirror_paths": [
+            "/studio/strategy/execution"
+          ],
+          "before": [
+            {
+              "observed": "Quyết định mua phụ thuộc kết quả thử trên mẫu của người mua.",
+              "editor_action": "Thêm mục xin mẫu và tiêu chí kiểm vào RFQ. Để kết quả thử trống."
+            },
+            {
+              "observed": "Người mua xác nhận mục đích sử dụng khác và không cần phép thử đó.",
+              "editor_action": "Lập RFQ theo mục đích và điều kiện sử dụng đã xác nhận."
+            }
+          ],
+          "after": [
+            {
+              "observed": "Tiêu chí thử trên mẫu quyết định lựa chọn của người mua.",
+              "editor_action": "Lập phiếu thử gắn với RFQ, ghi mẫu, mục đích, tiêu chí cần kiểm và để kết quả trống. Phiếu hỏi giá nhận loại bề mặt, diện tích và mẫu vật liệu. Chưa bảo đảm không để lại vết; cần thử trên mẫu bề mặt. Kỹ thuật bề mặt duyệt thử mẫu; mua hàng duyệt RFQ. Bước của người mua: Gửi loại bề mặt, diện tích và đề nghị thử mẫu để hỏi giá."
+            },
+            {
+              "observed": "Người mua xác nhận mục đích sử dụng khác; điều kiện thử của nhà cung cấp vẫn áp dụng.",
+              "editor_action": "Lập RFQ ghi mục đích và các trường do nhà cung cấp yêu cầu. Phiếu hỏi giá nhận loại bề mặt, diện tích và mẫu vật liệu. Đính kèm yêu cầu thử; thay đổi phạm vi thử phải có nguồn kỹ thuật mới được duyệt. Chưa bảo đảm không để lại vết; cần thử trên mẫu bề mặt. Kỹ thuật bề mặt duyệt thử mẫu; mua hàng duyệt RFQ. Bước của người mua: Gửi loại bề mặt, diện tích và đề nghị thử mẫu để hỏi giá."
+            }
+          ]
+        },
+        {
+          "path": "/studio/measurement/test_hypothesis",
+          "mirror_paths": [],
+          "before": "Chưa có kết quả đo. Đối chiếu định nghĩa và quyền trước khi thiết kế thử nghiệm.",
+          "after": "Giả thuyết nội bộ: phân biệt mục đích giúp lập RFQ đủ trường và chỉ ra phép thử cần xác nhận. Kết quả thử còn trống. no_approved_primary. Chưa được bắt đầu phép đo hoặc báo cáo KPI."
+        }
+      ],
+      "d21_studio": {
+        "research": {
+          "buyer_problem": "Kỹ thuật viên mua vật tư bảo vệ bề mặt cần nhận RFQ gắn với vật liệu bề mặt và yêu cầu tháo bỏ.",
+          "research_question": "Ở lần mua gần nhất, tiêu chí «vết sau khi bóc tấm phủ» quyết định chọn hàng hay người mua cần cho mục đích khác như ghi nhận «Một yêu cầu khác chỉ quan tâm việc che phủ trong lúc vận chuyển, không hỏi khả năng tháo bỏ.»? Phiếu cần ghi gì và ai xác nhận kết quả thử? Phiếu hỏi giá nhận loại bề mặt, diện tích và mẫu vật liệu. Chưa bảo đảm không để lại vết; cần thử trên mẫu bề mặt.",
+          "evidence": "Phiếu hỏi giá nhận loại bề mặt, diện tích và mẫu vật liệu. Chưa bảo đảm không để lại vết; cần thử trên mẫu bề mặt.\nGiá tham khảo: 87.000 VND / 1 m², đã gồm thuế. Đơn tối thiểu: 5 m². Áp dụng từ 5 m². Số lượng đối chiếu: 5 m². Xác nhận số lượng trước khi đặt.\nMột yêu cầu khác chỉ quan tâm việc che phủ trong lúc vận chuyển, không hỏi khả năng tháo bỏ. Hai nhu cầu không được gộp thành một tỷ lệ.\nBa trong sáu ghi chú mua hàng hỏi về vết sau khi bóc tấm phủ. Không có kết quả thử bóc trong nguồn.",
+          "hypothesis": "Có thể tiêu chí «vết sau khi bóc tấm phủ» quyết định việc mua.\nCó thể mục đích trong ghi nhận «Một yêu cầu khác chỉ quan tâm việc che phủ trong lúc vận chuyển, không hỏi khả năng tháo bỏ.» chi phối yêu cầu này. Chưa bảo đảm không để lại vết; cần thử trên mẫu bề mặt."
+        },
+        "strategy": {
+          "positioning": "Chọn nội dung RFQ theo mục đích sử dụng; cả hai nhánh giữ điều kiện kỹ thuật. Phiếu hỏi giá nhận loại bề mặt, diện tích và mẫu vật liệu. Chưa bảo đảm không để lại vết; cần thử trên mẫu bề mặt.",
+          "channel_choice": "web",
+          "rationale": "Soạn hai nhánh cho bước «Gửi loại bề mặt, diện tích và đề nghị thử mẫu để hỏi giá.». Chỉ dùng nhánh phù hợp sau khi đối chiếu phiếu của người mua.\nGhi nhận: Ba trong sáu ghi chú mua hàng hỏi về vết sau khi bóc tấm phủ. Không có kết quả thử bóc trong nguồn.\nTrường hợp đối chiếu: Một yêu cầu khác chỉ quan tâm việc che phủ trong lúc vận chuyển, không hỏi khả năng tháo bỏ. Hai nhu cầu không được gộp thành một tỷ lệ.",
+          "execution": "Tiêu chí thử trên mẫu quyết định lựa chọn của người mua. Lập phiếu thử gắn với RFQ, ghi mẫu, mục đích, tiêu chí cần kiểm và để kết quả trống. Phiếu hỏi giá nhận loại bề mặt, diện tích và mẫu vật liệu. Chưa bảo đảm không để lại vết; cần thử trên mẫu bề mặt. Kỹ thuật bề mặt duyệt thử mẫu; mua hàng duyệt RFQ. Bước của người mua: Gửi loại bề mặt, diện tích và đề nghị thử mẫu để hỏi giá.\nNgười mua xác nhận mục đích sử dụng khác; điều kiện thử của nhà cung cấp vẫn áp dụng. Lập RFQ ghi mục đích và các trường do nhà cung cấp yêu cầu. Phiếu hỏi giá nhận loại bề mặt, diện tích và mẫu vật liệu. Đính kèm yêu cầu thử; thay đổi phạm vi thử phải có nguồn kỹ thuật mới được duyệt. Chưa bảo đảm không để lại vết; cần thử trên mẫu bề mặt. Kỹ thuật bề mặt duyệt thử mẫu; mua hàng duyệt RFQ. Bước của người mua: Gửi loại bề mặt, diện tích và đề nghị thử mẫu để hỏi giá.\nEditor chuẩn bị bản nội bộ. Content chờ QA và quyền bàn giao."
+        },
+        "measurement": {
+          "test_hypothesis": "Giả thuyết nội bộ: phân biệt mục đích giúp lập RFQ đủ trường và chỉ ra phép thử cần xác nhận. Kết quả thử còn trống. no_approved_primary. Chưa được bắt đầu phép đo hoặc báo cáo KPI.",
+          "measurable_action": "Gửi loại bề mặt, diện tích và đề nghị thử mẫu để hỏi giá.",
+          "measurement_method": "no_approved_primary — Chưa có KPI chính được duyệt. Chưa cấp quyền đo hoặc báo cáo kết quả."
+        }
+      },
+      "d21_analysis": {
+        "status": "CONDITIONAL_EDITOR_DRAFT",
+        "reason": null,
+        "method": "use_case_vs_fit_test",
+        "basis": [
+          {
+            "role": "supplier_term",
+            "handle": "F1",
+            "quote": "Phiếu hỏi giá nhận loại bề mặt, diện tích và mẫu vật liệu.",
+            "qualifiers": [
+              "Chưa bảo đảm không để lại vết; cần thử trên mẫu bề mặt."
+            ],
+            "source": {
+              "claim_revision": "60262d6b-9818-4c4a-aed3-a1bfff02ece2",
+              "source_revision": "c9f67579-6eca-4773-9190-3c0f0c6c4cbe",
+              "source_digest": "94d069d905d1ce1a296fc4746067d88b1af35e36ad30c1fea22d008fbe510a3c",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          },
+          {
+            "role": "observed_episode",
+            "handle": "F4",
+            "quote": "Ba trong sáu ghi chú mua hàng hỏi về vết sau khi bóc tấm phủ.",
+            "qualifiers": [
+              "Không có kết quả thử bóc trong nguồn."
+            ],
+            "source": {
+              "claim_revision": "cdca9e64-57d5-4b2a-8ba8-56763218148d",
+              "source_revision": "0343230b-d029-4be9-9e1d-60d3f05285ab",
+              "source_digest": "e0f2db3b802f13f7cb59e6768fb791f0068d0f9393920e3fbd382ece91a8d1ba",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          },
+          {
+            "role": "counter_observation",
+            "handle": "F3",
+            "quote": "Một yêu cầu khác chỉ quan tâm việc che phủ trong lúc vận chuyển, không hỏi khả năng tháo bỏ.",
+            "qualifiers": [
+              "Hai nhu cầu không được gộp thành một tỷ lệ."
+            ],
+            "source": {
+              "claim_revision": "8ba1772f-1c99-46c3-8741-8a8e91149f4f",
+              "source_revision": "83c3d1ac-d226-4665-9a9f-fe45355eeabf",
+              "source_digest": "4b9aab45684152eb7b01fda905e318b817df8fda8c3466362549fb95d3501807",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          }
+        ],
+        "hypotheses": [
+          {
+            "kind": "hypothesis",
+            "text": "Có thể tiêu chí «vết sau khi bóc tấm phủ» quyết định việc mua.",
+            "context": [
+              "F4",
+              "F1"
+            ]
+          },
+          {
+            "kind": "hypothesis",
+            "text": "Có thể mục đích trong ghi nhận «Một yêu cầu khác chỉ quan tâm việc che phủ trong lúc vận chuyển, không hỏi khả năng tháo bỏ.» chi phối yêu cầu này. Chưa bảo đảm không để lại vết; cần thử trên mẫu bề mặt.",
+            "context": [
+              "F3",
+              "F1"
+            ]
+          }
+        ],
+        "question": "Ở lần mua gần nhất, tiêu chí «vết sau khi bóc tấm phủ» quyết định chọn hàng hay người mua cần cho mục đích khác như ghi nhận «Một yêu cầu khác chỉ quan tâm việc che phủ trong lúc vận chuyển, không hỏi khả năng tháo bỏ.»? Phiếu cần ghi gì và ai xác nhận kết quả thử? Phiếu hỏi giá nhận loại bề mặt, diện tích và mẫu vật liệu. Chưa bảo đảm không để lại vết; cần thử trên mẫu bề mặt.",
+        "switch": [
+          {
+            "observed": "Tiêu chí thử trên mẫu quyết định lựa chọn của người mua.",
+            "editor_action": "Lập phiếu thử gắn với RFQ, ghi mẫu, mục đích, tiêu chí cần kiểm và để kết quả trống. Phiếu hỏi giá nhận loại bề mặt, diện tích và mẫu vật liệu. Chưa bảo đảm không để lại vết; cần thử trên mẫu bề mặt. Kỹ thuật bề mặt duyệt thử mẫu; mua hàng duyệt RFQ. Bước của người mua: Gửi loại bề mặt, diện tích và đề nghị thử mẫu để hỏi giá."
+          },
+          {
+            "observed": "Người mua xác nhận mục đích sử dụng khác; điều kiện thử của nhà cung cấp vẫn áp dụng.",
+            "editor_action": "Lập RFQ ghi mục đích và các trường do nhà cung cấp yêu cầu. Phiếu hỏi giá nhận loại bề mặt, diện tích và mẫu vật liệu. Đính kèm yêu cầu thử; thay đổi phạm vi thử phải có nguồn kỹ thuật mới được duyệt. Chưa bảo đảm không để lại vết; cần thử trên mẫu bề mặt. Kỹ thuật bề mặt duyệt thử mẫu; mua hàng duyệt RFQ. Bước của người mua: Gửi loại bề mặt, diện tích và đề nghị thử mẫu để hỏi giá."
+          }
+        ],
+        "otherwise": "HOLD. Chưa xác định trở ngại nào chi phối quyết định của người mua. Đề nghị đối chiếu phiếu gốc có mã, mục đích, bước đã hoàn tất và người giữ bước tiếp theo. Đầu mối đối chiếu theo brief tổng hợp: Kỹ thuật bề mặt duyệt thử mẫu; mua hàng duyệt RFQ. Tiếp tục khi nối được ghi chú với một yêu cầu cụ thể, xác nhận điều kiện áp dụng và chọn được nhánh có bằng chứng."
+      }
+    },
+    {
+      "case": "HO07",
+      "manifest": {
+        "kind": "rechecked_manifest",
+        "id": "2190385c-4c56-49fd-8756-5300f035cb50",
+        "digest": "25d626976627df76ac7bd63f5c9548a19ec6f952bebb49c57174c40bbc601eec"
+      },
+      "first_return_sha256": "d8f6d0204a138429019f4241f17956221757600f59685465cfe8d948736f291b",
+      "fields": [
+        {
+          "path": "/studio/strategy/execution",
+          "mirror_paths": [
+            "/analysis/switch"
+          ],
+          "before": "Nếu phiếu gần nhất thiếu đầu vào bắt buộc. Soạn mẫu phiếu có ví dụ cho từng trường cần gửi.\nNếu đầu vào đã đủ nhưng còn chờ xác nhận. Soạn bước chuyển bản đã điền cho người xác nhận trước khi gửi.\nCTA trong brief: Gửi nội dung, ngôn ngữ và số lượng để hỏi giá.\nVai trò nghiệp vụ: Quản lý khách sạn duyệt nội dung; dịch vụ buồng phòng chuẩn bị file.\nEditor soạn bản nội bộ. Content chờ QA và quyết định bàn giao có thẩm quyền. Bản nội dung cuối cần quản lý khách sạn duyệt trước in.",
+          "after": "Phiếu gần nhất thiếu đầu vào bắt buộc. Soạn mẫu phiếu có ô cho từng dữ liệu trong nguồn: Phiếu hỏi giá nhận bản nội dung, ngôn ngữ và số lượng thẻ. Đánh dấu phần còn thiếu liên quan đến «bản dịch chưa chốt». Bản nội dung cuối cần quản lý khách sạn duyệt trước in. Quản lý khách sạn duyệt nội dung; dịch vụ buồng phòng chuẩn bị file. Bước của người mua: Gửi nội dung, ngôn ngữ và số lượng để hỏi giá.\nĐầu vào đã đủ nhưng còn chờ xác nhận. Soạn phiếu chuyển xác nhận, đính kèm tài liệu hoặc mã đã có. Đối chiếu trạng thái «Một yêu cầu có đủ hai bản ngôn ngữ nhưng chưa có xác nhận nội dung cuối.» trước khi chuyển. Bản nội dung cuối cần quản lý khách sạn duyệt trước in. Quản lý khách sạn duyệt nội dung; dịch vụ buồng phòng chuẩn bị file. Bước của người mua: Gửi nội dung, ngôn ngữ và số lượng để hỏi giá.\nEditor chuẩn bị bản nội bộ. Content chờ QA và quyền bàn giao."
+        },
+        {
+          "path": "/studio/measurement/test_hypothesis",
+          "mirror_paths": [],
+          "before": "Chưa có kết quả đo. Đối chiếu định nghĩa và quyền trước khi thiết kế thử nghiệm.",
+          "after": "Giả thuyết nội bộ: bổ sung trường liên quan đến «bản dịch chưa chốt» giúp phiếu thiếu dữ liệu; phiếu đã đủ cần xác nhận đúng người. no_approved_primary. Chưa được bắt đầu phép đo hoặc báo cáo KPI."
+        }
+      ],
+      "d21_studio": {
+        "research": {
+          "buyer_problem": "Điều phối viên dịch vụ buồng phòng cần nhận RFQ có bản nội dung được phê duyệt và số phòng.",
+          "research_question": "Ghi chú có đoạn “bản dịch chưa chốt”. Trên phiếu gần nhất, thông tin nào đã có và ai giữ bước kế tiếp?",
+          "evidence": "Bốn trong chín yêu cầu hỏi giá đề cập bản dịch chưa chốt. Chưa ghi thiếu bản dịch hay đang chờ duyệt.\nMột yêu cầu có đủ hai bản ngôn ngữ nhưng chưa có xác nhận nội dung cuối. Không xác định số yêu cầu khác đã có bản dịch.\nPhiếu hỏi giá nhận bản nội dung, ngôn ngữ và số lượng thẻ. Bản nội dung cuối cần quản lý khách sạn duyệt trước in.\nGiá tham khảo: 12.000 VND / 1 chiếc, đã gồm thuế. Đơn tối thiểu: 50 chiếc. Áp dụng từ 50 chiếc. Số lượng đối chiếu: 50 chiếc. Xác nhận số lượng trước khi đặt.",
+          "hypothesis": "Người mua có thể thiếu đầu vào để hoàn tất yêu cầu.\nĐầu vào có thể đã đủ, nhưng quyết định còn chờ người có quyền."
+        },
+        "strategy": {
+          "positioning": "Điều phối viên dịch vụ buồng phòng · Giúp người lập phiếu biết phần nào có thể chuẩn bị ngay và phần nào phải xin xác nhận. Phiếu hỏi giá nhận bản nội dung, ngôn ngữ và số lượng thẻ. Bản nội dung cuối cần quản lý khách sạn duyệt trước in.",
+          "channel_choice": "web",
+          "rationale": "Soạn hai nhánh cho bước «Gửi nội dung, ngôn ngữ và số lượng để hỏi giá.». Chỉ dùng nhánh phù hợp sau khi đối chiếu phiếu của người mua.\nGhi nhận: Bốn trong chín yêu cầu hỏi giá đề cập bản dịch chưa chốt. Chưa ghi thiếu bản dịch hay đang chờ duyệt.\nTrường hợp đối chiếu: Một yêu cầu có đủ hai bản ngôn ngữ nhưng chưa có xác nhận nội dung cuối. Không xác định số yêu cầu khác đã có bản dịch.",
+          "execution": "Phiếu gần nhất thiếu đầu vào bắt buộc. Soạn mẫu phiếu có ô cho từng dữ liệu trong nguồn: Phiếu hỏi giá nhận bản nội dung, ngôn ngữ và số lượng thẻ. Đánh dấu phần còn thiếu liên quan đến «bản dịch chưa chốt». Bản nội dung cuối cần quản lý khách sạn duyệt trước in. Quản lý khách sạn duyệt nội dung; dịch vụ buồng phòng chuẩn bị file. Bước của người mua: Gửi nội dung, ngôn ngữ và số lượng để hỏi giá.\nĐầu vào đã đủ nhưng còn chờ xác nhận. Soạn phiếu chuyển xác nhận, đính kèm tài liệu hoặc mã đã có. Đối chiếu trạng thái «Một yêu cầu có đủ hai bản ngôn ngữ nhưng chưa có xác nhận nội dung cuối.» trước khi chuyển. Bản nội dung cuối cần quản lý khách sạn duyệt trước in. Quản lý khách sạn duyệt nội dung; dịch vụ buồng phòng chuẩn bị file. Bước của người mua: Gửi nội dung, ngôn ngữ và số lượng để hỏi giá.\nEditor chuẩn bị bản nội bộ. Content chờ QA và quyền bàn giao."
+        },
+        "measurement": {
+          "test_hypothesis": "Giả thuyết nội bộ: bổ sung trường liên quan đến «bản dịch chưa chốt» giúp phiếu thiếu dữ liệu; phiếu đã đủ cần xác nhận đúng người. no_approved_primary. Chưa được bắt đầu phép đo hoặc báo cáo KPI.",
+          "measurable_action": "Gửi nội dung, ngôn ngữ và số lượng để hỏi giá.",
+          "measurement_method": "no_approved_primary — Chưa có KPI chính được duyệt. Chưa cấp quyền đo hoặc báo cáo kết quả."
+        }
+      },
+      "d21_analysis": {
+        "status": "CONDITIONAL_EDITOR_DRAFT",
+        "reason": null,
+        "method": "input_vs_authority",
+        "basis": [
+          {
+            "role": "supplier_term",
+            "handle": "F3",
+            "quote": "Phiếu hỏi giá nhận bản nội dung, ngôn ngữ và số lượng thẻ.",
+            "qualifiers": [
+              "Bản nội dung cuối cần quản lý khách sạn duyệt trước in."
+            ],
+            "source": {
+              "claim_revision": "967b6727-48b4-4619-8d17-9e7d30dfd050",
+              "source_revision": "7de72af4-20cd-4acb-93d2-096d394e5586",
+              "source_digest": "70ed53c3c093d6e393ad12f6f3c1a885d2b977478aab352ec5109ee2e6a363c2",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          },
+          {
+            "role": "observed_episode",
+            "handle": "F1",
+            "quote": "Bốn trong chín yêu cầu hỏi giá đề cập bản dịch chưa chốt.",
+            "qualifiers": [
+              "Chưa ghi thiếu bản dịch hay đang chờ duyệt."
+            ],
+            "source": {
+              "claim_revision": "1cdc79c7-3a16-4430-9b4f-87c55edc11be",
+              "source_revision": "b01bcf4e-9663-494a-bf6e-3ce6475ad3f4",
+              "source_digest": "ad3c19c8b8cd16c8c4b8bd60cd7f0232d20abf652bdaca49bba986e81582a36c",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          },
+          {
+            "role": "counter_observation",
+            "handle": "F2",
+            "quote": "Một yêu cầu có đủ hai bản ngôn ngữ nhưng chưa có xác nhận nội dung cuối.",
+            "qualifiers": [
+              "Không xác định số yêu cầu khác đã có bản dịch."
+            ],
+            "source": {
+              "claim_revision": "7dc4f693-2796-4c65-9b26-cbe4131ab41d",
+              "source_revision": "4e1c22e7-58ec-499d-b0f1-6b3cabd61049",
+              "source_digest": "16520e9f5d52051c69f9625fcf260269918b150e6cdd793c262bb957d4594113",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          }
+        ],
+        "hypotheses": [
+          {
+            "kind": "hypothesis",
+            "text": "Người mua có thể thiếu đầu vào để hoàn tất yêu cầu.",
+            "context": [
+              "F1",
+              "F3"
+            ]
+          },
+          {
+            "kind": "hypothesis",
+            "text": "Đầu vào có thể đã đủ, nhưng quyết định còn chờ người có quyền.",
+            "context": [
+              "F1",
+              "F3"
+            ]
+          }
+        ],
+        "question": "Ghi chú có đoạn “bản dịch chưa chốt”. Trên phiếu gần nhất, thông tin nào đã có và ai giữ bước kế tiếp?",
+        "switch": [
+          {
+            "observed": "Phiếu gần nhất thiếu đầu vào bắt buộc.",
+            "editor_action": "Soạn mẫu phiếu có ô cho từng dữ liệu trong nguồn: Phiếu hỏi giá nhận bản nội dung, ngôn ngữ và số lượng thẻ. Đánh dấu phần còn thiếu liên quan đến «bản dịch chưa chốt». Bản nội dung cuối cần quản lý khách sạn duyệt trước in. Quản lý khách sạn duyệt nội dung; dịch vụ buồng phòng chuẩn bị file. Bước của người mua: Gửi nội dung, ngôn ngữ và số lượng để hỏi giá."
+          },
+          {
+            "observed": "Đầu vào đã đủ nhưng còn chờ xác nhận.",
+            "editor_action": "Soạn phiếu chuyển xác nhận, đính kèm tài liệu hoặc mã đã có. Đối chiếu trạng thái «Một yêu cầu có đủ hai bản ngôn ngữ nhưng chưa có xác nhận nội dung cuối.» trước khi chuyển. Bản nội dung cuối cần quản lý khách sạn duyệt trước in. Quản lý khách sạn duyệt nội dung; dịch vụ buồng phòng chuẩn bị file. Bước của người mua: Gửi nội dung, ngôn ngữ và số lượng để hỏi giá."
+          }
+        ],
+        "otherwise": "HOLD. Chưa xác định trở ngại nào chi phối quyết định của người mua. Đề nghị đối chiếu phiếu gốc có mã, mục đích, bước đã hoàn tất và người giữ bước tiếp theo. Đầu mối đối chiếu theo brief tổng hợp: Quản lý khách sạn duyệt nội dung; dịch vụ buồng phòng chuẩn bị file. Tiếp tục khi nối được ghi chú với một yêu cầu cụ thể, xác nhận điều kiện áp dụng và chọn được nhánh có bằng chứng."
+      }
+    },
+    {
+      "case": "HO08",
+      "manifest": {
+        "kind": "rechecked_manifest",
+        "id": "6435b7fc-5014-4ac5-b509-fe0ee36b86b4",
+        "digest": "dcb59f4f4fd0f85027266f8fb51eb3d72014f8c75e1fb3564e969776c91cf765"
+      },
+      "first_return_sha256": "2f41aab25acb724c383033c5e52b717fd373b67f1e97f9d0073b83a5455a127c",
+      "fields": [
+        {
+          "path": "/analysis/question",
+          "mirror_paths": [
+            "/studio/research/research_question"
+          ],
+          "before": "Trong yêu cầu có ghi «so giá theo tháng với báo giá theo lần», điều kiện nào thực sự quyết định lựa chọn? Đối chiếu hai khả năng: Phạm vi và tần suất ổn định trong kỳ so sánh. / Tần suất thay đổi theo kỳ hoặc phạm vi giữa hai báo giá khác nhau.",
+          "after": "Xác nhận cùng số lượng, phạm vi, đơn vị, kỳ báo giá và hạng mục loại trừ. Đơn giá tham khảo theo lần, phiếu nhận số tủ và tần suất đề xuất. Không gồm vệ sinh mặt kính bên trong hoặc tháo thiết bị. Nếu chưa tương đương hoặc chưa đủ hai báo giá, HOLD kết luận chi phí. Tần suất trong từng kỳ có ổn định hay biến động theo mùa? Điều khoản đổi lịch hoặc hủy nào có thể đổi quyết định?"
+        },
+        {
+          "path": "/analysis/hypotheses",
+          "mirror_paths": [
+            "/studio/research/hypothesis"
+          ],
+          "before": [
+            {
+              "kind": "hypothesis",
+              "text": "Có thể: Phạm vi và tần suất ổn định trong kỳ so sánh.",
+              "context": [
+                "F1",
+                "F2"
+              ]
+            },
+            {
+              "kind": "hypothesis",
+              "text": "Có thể: Tần suất thay đổi theo kỳ hoặc phạm vi giữa hai báo giá khác nhau.",
+              "context": [
+                "F4",
+                "F2"
+              ]
+            }
+          ],
+          "after": [
+            {
+              "kind": "hypothesis",
+              "text": "Có thể nhu cầu ổn định nên tổng chi phí trên cùng phạm vi là tiêu chí chọn.",
+              "context": [
+                "F1",
+                "F2"
+              ]
+            },
+            {
+              "kind": "hypothesis",
+              "text": "Có thể tần suất biến động nên điều kiện linh hoạt ảnh hưởng lựa chọn.",
+              "context": [
+                "F4",
+                "F2"
+              ]
+            }
+          ]
+        },
+        {
+          "path": "/analysis/switch",
+          "mirror_paths": [
+            "/studio/strategy/execution"
+          ],
+          "before": [
+            {
+              "observed": "Phạm vi và tần suất ổn định trong kỳ so sánh.",
+              "editor_action": "Soạn bảng xin hai báo giá cùng phạm vi, đơn vị và kỳ. Chờ báo giá trước khi tính tổng."
+            },
+            {
+              "observed": "Tần suất thay đổi theo kỳ hoặc phạm vi giữa hai báo giá khác nhau.",
+              "editor_action": "Xin báo giá theo lần và lịch nhu cầu theo kỳ, đánh dấu hạng mục loại trừ."
+            }
+          ],
+          "after": [
+            {
+              "observed": "Sau khi chuẩn hóa, nhu cầu ổn định trong kỳ.",
+              "editor_action": "Xác nhận cùng số lượng, phạm vi, đơn vị, kỳ báo giá và hạng mục loại trừ. Đơn giá tham khảo theo lần, phiếu nhận số tủ và tần suất đề xuất. Không gồm vệ sinh mặt kính bên trong hoặc tháo thiết bị. Nếu chưa tương đương hoặc chưa đủ hai báo giá, HOLD kết luận chi phí. Xin hai báo giá trên cùng lịch sử dụng. Để trống tổng chi phí đến khi nhận đủ. Không gồm vệ sinh mặt kính bên trong hoặc tháo thiết bị. Quản lý vận hành xác nhận phạm vi; mua hàng so sánh chi phí. Bước của người mua: Gửi số tủ và tần suất để so sánh báo giá."
+            },
+            {
+              "observed": "Sau khi chuẩn hóa, nhu cầu biến động theo kỳ hoặc theo mùa.",
+              "editor_action": "Xác nhận cùng số lượng, phạm vi, đơn vị, kỳ báo giá và hạng mục loại trừ. Đơn giá tham khảo theo lần, phiếu nhận số tủ và tần suất đề xuất. Không gồm vệ sinh mặt kính bên trong hoặc tháo thiết bị. Nếu chưa tương đương hoặc chưa đủ hai báo giá, HOLD kết luận chi phí. Xin cả hai báo giá theo từng kịch bản tần suất, kèm điều kiện thay đổi và hủy. Không gồm vệ sinh mặt kính bên trong hoặc tháo thiết bị. Quản lý vận hành xác nhận phạm vi; mua hàng so sánh chi phí. Bước của người mua: Gửi số tủ và tần suất để so sánh báo giá."
+            }
+          ]
+        },
+        {
+          "path": "/studio/measurement/test_hypothesis",
+          "mirror_paths": [],
+          "before": "Chưa có kết quả đo. Đối chiếu định nghĩa và quyền trước khi thiết kế thử nghiệm.",
+          "after": "Giả thuyết nội bộ: sau khi chuẩn hóa phạm vi, tần suất ổn định ưu tiên so tổng chi phí; tần suất biến động cần so cả chi phí và điều kiện đổi lịch. Chờ hai báo giá. no_approved_primary. Chưa được bắt đầu phép đo hoặc báo cáo KPI."
+        }
+      ],
+      "d21_studio": {
+        "research": {
+          "buyer_problem": "Quản lý vận hành chuỗi quầy đồ uống cần nhận RFQ theo phạm vi và phương án tần suất dịch vụ.",
+          "research_question": "Xác nhận cùng số lượng, phạm vi, đơn vị, kỳ báo giá và hạng mục loại trừ. Đơn giá tham khảo theo lần, phiếu nhận số tủ và tần suất đề xuất. Không gồm vệ sinh mặt kính bên trong hoặc tháo thiết bị. Nếu chưa tương đương hoặc chưa đủ hai báo giá, HOLD kết luận chi phí. Tần suất trong từng kỳ có ổn định hay biến động theo mùa? Điều khoản đổi lịch hoặc hủy nào có thể đổi quyết định?",
+          "evidence": "Ba trong bảy ghi chú so giá theo tháng với báo giá theo lần. Không có tổng chi phí thực tế hoặc mức độ bẩn được đo.\nĐơn giá tham khảo theo lần, phiếu nhận số tủ và tần suất đề xuất. Không gồm vệ sinh mặt kính bên trong hoặc tháo thiết bị.\nGiá tham khảo: 185.000 VND / 1 lượt, đã gồm thuế. Đơn tối thiểu: 2 lượt. Áp dụng từ 2 lượt. Số lượng đối chiếu: 2 lượt. Xác nhận số lượng trước khi đặt.\nMột ghi chú chọn gói theo lần do số lượt phục vụ thay đổi theo mùa. Chỉ là một lựa chọn đã ghi, không đại diện thị trường.",
+          "hypothesis": "Có thể nhu cầu ổn định nên tổng chi phí trên cùng phạm vi là tiêu chí chọn.\nCó thể tần suất biến động nên điều kiện linh hoạt ảnh hưởng lựa chọn."
+        },
+        "strategy": {
+          "positioning": "Quản lý vận hành chuỗi quầy đồ uống · Đặt hai phương án báo giá cạnh nhau với cùng phạm vi và kỳ sử dụng; ghi rõ phần phát sinh khi tần suất đổi. Đơn giá tham khảo theo lần, phiếu nhận số tủ và tần suất đề xuất. Không gồm vệ sinh mặt kính bên trong hoặc tháo thiết bị.",
+          "channel_choice": "web",
+          "rationale": "Soạn hai nhánh cho bước «Gửi số tủ và tần suất để so sánh báo giá.». Chỉ dùng nhánh phù hợp sau khi đối chiếu phiếu của người mua.\nGhi nhận: Ba trong bảy ghi chú so giá theo tháng với báo giá theo lần. Không có tổng chi phí thực tế hoặc mức độ bẩn được đo.\nTrường hợp đối chiếu: Một ghi chú chọn gói theo lần do số lượt phục vụ thay đổi theo mùa. Chỉ là một lựa chọn đã ghi, không đại diện thị trường.",
+          "execution": "Sau khi chuẩn hóa, nhu cầu ổn định trong kỳ. Xác nhận cùng số lượng, phạm vi, đơn vị, kỳ báo giá và hạng mục loại trừ. Đơn giá tham khảo theo lần, phiếu nhận số tủ và tần suất đề xuất. Không gồm vệ sinh mặt kính bên trong hoặc tháo thiết bị. Nếu chưa tương đương hoặc chưa đủ hai báo giá, HOLD kết luận chi phí. Xin hai báo giá trên cùng lịch sử dụng. Để trống tổng chi phí đến khi nhận đủ. Không gồm vệ sinh mặt kính bên trong hoặc tháo thiết bị. Quản lý vận hành xác nhận phạm vi; mua hàng so sánh chi phí. Bước của người mua: Gửi số tủ và tần suất để so sánh báo giá.\nSau khi chuẩn hóa, nhu cầu biến động theo kỳ hoặc theo mùa. Xác nhận cùng số lượng, phạm vi, đơn vị, kỳ báo giá và hạng mục loại trừ. Đơn giá tham khảo theo lần, phiếu nhận số tủ và tần suất đề xuất. Không gồm vệ sinh mặt kính bên trong hoặc tháo thiết bị. Nếu chưa tương đương hoặc chưa đủ hai báo giá, HOLD kết luận chi phí. Xin cả hai báo giá theo từng kịch bản tần suất, kèm điều kiện thay đổi và hủy. Không gồm vệ sinh mặt kính bên trong hoặc tháo thiết bị. Quản lý vận hành xác nhận phạm vi; mua hàng so sánh chi phí. Bước của người mua: Gửi số tủ và tần suất để so sánh báo giá.\nEditor chuẩn bị bản nội bộ. Content chờ QA và quyền bàn giao."
+        },
+        "measurement": {
+          "test_hypothesis": "Giả thuyết nội bộ: sau khi chuẩn hóa phạm vi, tần suất ổn định ưu tiên so tổng chi phí; tần suất biến động cần so cả chi phí và điều kiện đổi lịch. Chờ hai báo giá. no_approved_primary. Chưa được bắt đầu phép đo hoặc báo cáo KPI.",
+          "measurable_action": "Gửi số tủ và tần suất để so sánh báo giá.",
+          "measurement_method": "no_approved_primary — Chưa có KPI chính được duyệt. Chưa cấp quyền đo hoặc báo cáo kết quả."
+        }
+      },
+      "d21_analysis": {
+        "status": "CONDITIONAL_EDITOR_DRAFT",
+        "reason": null,
+        "method": "comparable_cost_vs_flexibility",
+        "basis": [
+          {
+            "role": "supplier_term",
+            "handle": "F2",
+            "quote": "Đơn giá tham khảo theo lần, phiếu nhận số tủ và tần suất đề xuất.",
+            "qualifiers": [
+              "Không gồm vệ sinh mặt kính bên trong hoặc tháo thiết bị."
+            ],
+            "source": {
+              "claim_revision": "1dd4cbfd-4adf-4749-9d38-759dc261ded3",
+              "source_revision": "b8b32bc9-41eb-41dd-8ddb-6736550335b2",
+              "source_digest": "198261d1b7cdc85d780c14583562b45b519fbaf0c00dbf6289a228ee995c1698",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          },
+          {
+            "role": "observed_episode",
+            "handle": "F1",
+            "quote": "Ba trong bảy ghi chú so giá theo tháng với báo giá theo lần.",
+            "qualifiers": [
+              "Không có tổng chi phí thực tế hoặc mức độ bẩn được đo."
+            ],
+            "source": {
+              "claim_revision": "070d5708-dbef-4204-9d62-62659be2161f",
+              "source_revision": "56b0cf26-3eea-4031-ad2c-2cfac16fe972",
+              "source_digest": "24ed0366e790a66761832eedd19a597fb1e4f864f41f4f4ab1af41998f39b368",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          },
+          {
+            "role": "counter_observation",
+            "handle": "F4",
+            "quote": "Một ghi chú chọn gói theo lần do số lượt phục vụ thay đổi theo mùa.",
+            "qualifiers": [
+              "Chỉ là một lựa chọn đã ghi, không đại diện thị trường."
+            ],
+            "source": {
+              "claim_revision": "de196b4f-e531-4298-8957-8baad1cf6cda",
+              "source_revision": "12684f0d-4cd5-4aac-99c0-9623158f6b04",
+              "source_digest": "5386ab7e42ff50889ed19bf753509724510ca06e3c0569760bf589d28904a45d",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          }
+        ],
+        "hypotheses": [
+          {
+            "kind": "hypothesis",
+            "text": "Có thể nhu cầu ổn định nên tổng chi phí trên cùng phạm vi là tiêu chí chọn.",
+            "context": [
+              "F1",
+              "F2"
+            ]
+          },
+          {
+            "kind": "hypothesis",
+            "text": "Có thể tần suất biến động nên điều kiện linh hoạt ảnh hưởng lựa chọn.",
+            "context": [
+              "F4",
+              "F2"
+            ]
+          }
+        ],
+        "question": "Xác nhận cùng số lượng, phạm vi, đơn vị, kỳ báo giá và hạng mục loại trừ. Đơn giá tham khảo theo lần, phiếu nhận số tủ và tần suất đề xuất. Không gồm vệ sinh mặt kính bên trong hoặc tháo thiết bị. Nếu chưa tương đương hoặc chưa đủ hai báo giá, HOLD kết luận chi phí. Tần suất trong từng kỳ có ổn định hay biến động theo mùa? Điều khoản đổi lịch hoặc hủy nào có thể đổi quyết định?",
+        "switch": [
+          {
+            "observed": "Sau khi chuẩn hóa, nhu cầu ổn định trong kỳ.",
+            "editor_action": "Xác nhận cùng số lượng, phạm vi, đơn vị, kỳ báo giá và hạng mục loại trừ. Đơn giá tham khảo theo lần, phiếu nhận số tủ và tần suất đề xuất. Không gồm vệ sinh mặt kính bên trong hoặc tháo thiết bị. Nếu chưa tương đương hoặc chưa đủ hai báo giá, HOLD kết luận chi phí. Xin hai báo giá trên cùng lịch sử dụng. Để trống tổng chi phí đến khi nhận đủ. Không gồm vệ sinh mặt kính bên trong hoặc tháo thiết bị. Quản lý vận hành xác nhận phạm vi; mua hàng so sánh chi phí. Bước của người mua: Gửi số tủ và tần suất để so sánh báo giá."
+          },
+          {
+            "observed": "Sau khi chuẩn hóa, nhu cầu biến động theo kỳ hoặc theo mùa.",
+            "editor_action": "Xác nhận cùng số lượng, phạm vi, đơn vị, kỳ báo giá và hạng mục loại trừ. Đơn giá tham khảo theo lần, phiếu nhận số tủ và tần suất đề xuất. Không gồm vệ sinh mặt kính bên trong hoặc tháo thiết bị. Nếu chưa tương đương hoặc chưa đủ hai báo giá, HOLD kết luận chi phí. Xin cả hai báo giá theo từng kịch bản tần suất, kèm điều kiện thay đổi và hủy. Không gồm vệ sinh mặt kính bên trong hoặc tháo thiết bị. Quản lý vận hành xác nhận phạm vi; mua hàng so sánh chi phí. Bước của người mua: Gửi số tủ và tần suất để so sánh báo giá."
+          }
+        ],
+        "otherwise": "HOLD. Chưa xác định trở ngại nào chi phối quyết định của người mua. Đề nghị đối chiếu phiếu gốc có mã, mục đích, bước đã hoàn tất và người giữ bước tiếp theo. Đầu mối đối chiếu theo brief tổng hợp: Quản lý vận hành xác nhận phạm vi; mua hàng so sánh chi phí. Tiếp tục khi nối được ghi chú với một yêu cầu cụ thể, xác nhận điều kiện áp dụng và chọn được nhánh có bằng chứng."
+      }
+    },
+    {
+      "case": "HO11",
+      "manifest": {
+        "kind": "rechecked_manifest",
+        "id": "d4a11603-4aa0-409c-96c0-af6f6003cd2a",
+        "digest": "98cb451d6248fb637de843c2353b8a9d5daf804f0941672a48e02f2a506a2f75"
+      },
+      "first_return_sha256": "39f7ebe2eeffa2005eae893c9378a6af777d19208efa708c583d64450b377d01",
+      "fields": [
+        {
+          "path": "/studio/strategy/execution",
+          "mirror_paths": [
+            "/analysis/switch"
+          ],
+          "before": "Nếu phiếu gần nhất thiếu đầu vào bắt buộc. Soạn mẫu phiếu có ví dụ cho từng trường cần gửi.\nNếu đầu vào đã đủ nhưng còn chờ xác nhận. Soạn bước chuyển bản đã điền cho người xác nhận trước khi gửi.\nCTA trong brief: Gửi số bộ, mã revision và ngày cần nhận để hỏi giá.\nVai trò nghiệp vụ: Chủ chương trình xác nhận revision; điều phối viên lập phiếu.\nEditor soạn bản nội bộ. Content chờ QA và quyết định bàn giao có thẩm quyền. Revision tài liệu cuối phải do chủ chương trình xác nhận.",
+          "after": "Phiếu gần nhất thiếu đầu vào bắt buộc. Soạn mẫu phiếu có ô cho từng dữ liệu trong nguồn: Phiếu hỏi giá nhận số bộ, mã revision tài liệu và ngày cần nhận. Đánh dấu phần còn thiếu liên quan đến «không ghi mã revision tài liệu». Revision tài liệu cuối phải do chủ chương trình xác nhận. Chủ chương trình xác nhận revision; điều phối viên lập phiếu. Bước của người mua: Gửi số bộ, mã revision và ngày cần nhận để hỏi giá.\nĐầu vào đã đủ nhưng còn chờ xác nhận. Soạn phiếu chuyển xác nhận, đính kèm tài liệu hoặc mã đã có. Đối chiếu trạng thái «Một phiếu đã có mã revision dự kiến nhưng đang chờ chủ chương trình xác nhận.» trước khi chuyển. Revision tài liệu cuối phải do chủ chương trình xác nhận. Chủ chương trình xác nhận revision; điều phối viên lập phiếu. Bước của người mua: Gửi số bộ, mã revision và ngày cần nhận để hỏi giá.\nEditor chuẩn bị bản nội bộ. Content chờ QA và quyền bàn giao."
+        },
+        {
+          "path": "/studio/measurement/test_hypothesis",
+          "mirror_paths": [],
+          "before": "Chưa có kết quả đo. Đối chiếu định nghĩa và quyền trước khi thiết kế thử nghiệm.",
+          "after": "Giả thuyết nội bộ: bổ sung trường liên quan đến «không ghi mã revision tài liệu» giúp phiếu thiếu dữ liệu; phiếu đã đủ cần xác nhận đúng người. no_approved_primary. Chưa được bắt đầu phép đo hoặc báo cáo KPI."
+        }
+      ],
+      "d21_studio": {
+        "research": {
+          "buyer_problem": "Điều phối viên đào tạo doanh nghiệp cần nhận RFQ số bộ tài liệu theo danh sách lớp và revision.",
+          "research_question": "Ghi chú có đoạn “không ghi mã revision tài liệu”. Trên phiếu gần nhất, thông tin nào đã có và ai giữ bước kế tiếp?",
+          "evidence": "Giá tham khảo: 310.000 VND / 1 hộp, đã gồm thuế. Đơn tối thiểu: 3 hộp. Áp dụng từ 3 hộp. Số lượng đối chiếu: 3 hộp. Xác nhận số lượng trước khi đặt.\nMột phiếu đã có mã revision dự kiến nhưng đang chờ chủ chương trình xác nhận. Không chứng minh mọi phiếu thiếu mã đều do chờ duyệt.\nBa trong tám phiếu hỏi giá không ghi mã revision tài liệu. Chưa biết file chưa sẵn sàng hay thiếu trường trên phiếu.\nPhiếu hỏi giá nhận số bộ, mã revision tài liệu và ngày cần nhận. Revision tài liệu cuối phải do chủ chương trình xác nhận.",
+          "hypothesis": "Người mua có thể thiếu đầu vào để hoàn tất yêu cầu.\nĐầu vào có thể đã đủ, nhưng quyết định còn chờ người có quyền."
+        },
+        "strategy": {
+          "positioning": "Điều phối viên đào tạo doanh nghiệp · Giúp người lập phiếu biết phần nào có thể chuẩn bị ngay và phần nào phải xin xác nhận. Phiếu hỏi giá nhận số bộ, mã revision tài liệu và ngày cần nhận. Revision tài liệu cuối phải do chủ chương trình xác nhận.",
+          "channel_choice": "web",
+          "rationale": "Soạn hai nhánh cho bước «Gửi số bộ, mã revision và ngày cần nhận để hỏi giá.». Chỉ dùng nhánh phù hợp sau khi đối chiếu phiếu của người mua.\nGhi nhận: Ba trong tám phiếu hỏi giá không ghi mã revision tài liệu. Chưa biết file chưa sẵn sàng hay thiếu trường trên phiếu.\nTrường hợp đối chiếu: Một phiếu đã có mã revision dự kiến nhưng đang chờ chủ chương trình xác nhận. Không chứng minh mọi phiếu thiếu mã đều do chờ duyệt.",
+          "execution": "Phiếu gần nhất thiếu đầu vào bắt buộc. Soạn mẫu phiếu có ô cho từng dữ liệu trong nguồn: Phiếu hỏi giá nhận số bộ, mã revision tài liệu và ngày cần nhận. Đánh dấu phần còn thiếu liên quan đến «không ghi mã revision tài liệu». Revision tài liệu cuối phải do chủ chương trình xác nhận. Chủ chương trình xác nhận revision; điều phối viên lập phiếu. Bước của người mua: Gửi số bộ, mã revision và ngày cần nhận để hỏi giá.\nĐầu vào đã đủ nhưng còn chờ xác nhận. Soạn phiếu chuyển xác nhận, đính kèm tài liệu hoặc mã đã có. Đối chiếu trạng thái «Một phiếu đã có mã revision dự kiến nhưng đang chờ chủ chương trình xác nhận.» trước khi chuyển. Revision tài liệu cuối phải do chủ chương trình xác nhận. Chủ chương trình xác nhận revision; điều phối viên lập phiếu. Bước của người mua: Gửi số bộ, mã revision và ngày cần nhận để hỏi giá.\nEditor chuẩn bị bản nội bộ. Content chờ QA và quyền bàn giao."
+        },
+        "measurement": {
+          "test_hypothesis": "Giả thuyết nội bộ: bổ sung trường liên quan đến «không ghi mã revision tài liệu» giúp phiếu thiếu dữ liệu; phiếu đã đủ cần xác nhận đúng người. no_approved_primary. Chưa được bắt đầu phép đo hoặc báo cáo KPI.",
+          "measurable_action": "Gửi số bộ, mã revision và ngày cần nhận để hỏi giá.",
+          "measurement_method": "no_approved_primary — Chưa có KPI chính được duyệt. Chưa cấp quyền đo hoặc báo cáo kết quả."
+        }
+      },
+      "d21_analysis": {
+        "status": "CONDITIONAL_EDITOR_DRAFT",
+        "reason": null,
+        "method": "input_vs_authority",
+        "basis": [
+          {
+            "role": "supplier_term",
+            "handle": "F4",
+            "quote": "Phiếu hỏi giá nhận số bộ, mã revision tài liệu và ngày cần nhận.",
+            "qualifiers": [
+              "Revision tài liệu cuối phải do chủ chương trình xác nhận."
+            ],
+            "source": {
+              "claim_revision": "d33aad5b-8b5e-4496-acc7-252426fc2620",
+              "source_revision": "b9c87ad9-3147-4acf-8f5d-9c03ca5f943f",
+              "source_digest": "55f7a9c5c9c5c880adfac6c1e5b49dd34db2be30bc15f44294c3ef23e13fb090",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          },
+          {
+            "role": "observed_episode",
+            "handle": "F3",
+            "quote": "Ba trong tám phiếu hỏi giá không ghi mã revision tài liệu.",
+            "qualifiers": [
+              "Chưa biết file chưa sẵn sàng hay thiếu trường trên phiếu."
+            ],
+            "source": {
+              "claim_revision": "5d1dadde-9f56-4c6f-8b5c-bf41cce1bd04",
+              "source_revision": "023d119f-35ce-4058-a770-b9e6a1521400",
+              "source_digest": "93730e63983c250d7e3c8246f507e2f1f35bd2ecc157004cf27e0ee99002a98a",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          },
+          {
+            "role": "counter_observation",
+            "handle": "F2",
+            "quote": "Một phiếu đã có mã revision dự kiến nhưng đang chờ chủ chương trình xác nhận.",
+            "qualifiers": [
+              "Không chứng minh mọi phiếu thiếu mã đều do chờ duyệt."
+            ],
+            "source": {
+              "claim_revision": "4d8e3c46-e80e-4317-83cd-01b6edaecd9a",
+              "source_revision": "aa3c0c05-1db2-45ba-95cf-da3c17f9f4b2",
+              "source_digest": "e176b3cad665a9649bca8696616a7a0552bf383d3f95fa005450fc22d5183c6f",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          }
+        ],
+        "hypotheses": [
+          {
+            "kind": "hypothesis",
+            "text": "Người mua có thể thiếu đầu vào để hoàn tất yêu cầu.",
+            "context": [
+              "F3",
+              "F4"
+            ]
+          },
+          {
+            "kind": "hypothesis",
+            "text": "Đầu vào có thể đã đủ, nhưng quyết định còn chờ người có quyền.",
+            "context": [
+              "F3",
+              "F4"
+            ]
+          }
+        ],
+        "question": "Ghi chú có đoạn “không ghi mã revision tài liệu”. Trên phiếu gần nhất, thông tin nào đã có và ai giữ bước kế tiếp?",
+        "switch": [
+          {
+            "observed": "Phiếu gần nhất thiếu đầu vào bắt buộc.",
+            "editor_action": "Soạn mẫu phiếu có ô cho từng dữ liệu trong nguồn: Phiếu hỏi giá nhận số bộ, mã revision tài liệu và ngày cần nhận. Đánh dấu phần còn thiếu liên quan đến «không ghi mã revision tài liệu». Revision tài liệu cuối phải do chủ chương trình xác nhận. Chủ chương trình xác nhận revision; điều phối viên lập phiếu. Bước của người mua: Gửi số bộ, mã revision và ngày cần nhận để hỏi giá."
+          },
+          {
+            "observed": "Đầu vào đã đủ nhưng còn chờ xác nhận.",
+            "editor_action": "Soạn phiếu chuyển xác nhận, đính kèm tài liệu hoặc mã đã có. Đối chiếu trạng thái «Một phiếu đã có mã revision dự kiến nhưng đang chờ chủ chương trình xác nhận.» trước khi chuyển. Revision tài liệu cuối phải do chủ chương trình xác nhận. Chủ chương trình xác nhận revision; điều phối viên lập phiếu. Bước của người mua: Gửi số bộ, mã revision và ngày cần nhận để hỏi giá."
+          }
+        ],
+        "otherwise": "HOLD. Chưa xác định trở ngại nào chi phối quyết định của người mua. Đề nghị đối chiếu phiếu gốc có mã, mục đích, bước đã hoàn tất và người giữ bước tiếp theo. Đầu mối đối chiếu theo brief tổng hợp: Chủ chương trình xác nhận revision; điều phối viên lập phiếu. Tiếp tục khi nối được ghi chú với một yêu cầu cụ thể, xác nhận điều kiện áp dụng và chọn được nhánh có bằng chứng."
+      }
+    },
+    {
+      "case": "HO12",
+      "manifest": {
+        "kind": "rechecked_manifest",
+        "id": "0f68ff92-fefa-4e02-8c8f-e06c801d66d1",
+        "digest": "872d50f41e61e37766fa4c76e37d407a146085cab2d9e1305b86c307d47f782e"
+      },
+      "first_return_sha256": "423f258f5bf5882c64c58d21a3bc1b3877306320b3dd1fcdbe211fb9fdf32710",
+      "fields": [
+        {
+          "path": "/analysis/otherwise",
+          "mirror_paths": [
+            "/studio/strategy/execution"
+          ],
+          "before": "HOLD. Chưa xác định trở ngại nào chi phối quyết định của người mua. Đề nghị đối chiếu phiếu gốc có mã, mục đích, bước đã hoàn tất và người giữ bước tiếp theo. Đầu mối đối chiếu theo brief tổng hợp: Điều phối viên xin bản ghi gốc trước khi quyết định phương án nội dung. Tiếp tục khi nối được ghi chú với một yêu cầu cụ thể, xác nhận điều kiện áp dụng và chọn được nhánh có bằng chứng.",
+          "after": "HOLD. Điều phối viên xin bản ghi gốc trước khi quyết định phương án nội dung. Xin mã yêu cầu và ghi chú gốc được phép đọc. Đối chiếu xem hai ghi chú thuộc cùng hay khác yêu cầu, nhu cầu cụ thể và người giữ bước tiếp. Chỉ tiếp tục khi truy được phiếu và xác nhận trở ngại. Trong lúc chờ chỉ dùng điều kiện nhà cung cấp và giá đã duyệt. Phiếu hỏi giá nhận số bàn, địa điểm và ngày sử dụng. Chỉ báo giá phạm vi thuê; nhân sự tiếp đón không bao gồm."
+        },
+        {
+          "path": "/studio/measurement/test_hypothesis",
+          "mirror_paths": [],
+          "before": "Chưa có kết quả đo. Đối chiếu định nghĩa và quyền trước khi thiết kế thử nghiệm.",
+          "after": "Chưa đủ bằng chứng để lập giả thuyết thử nghiệm. Chờ làm rõ HOLD trước khi đề xuất kiểm tra. no_approved_primary. Chưa được bắt đầu phép đo hoặc báo cáo KPI."
+        }
+      ],
+      "d21_studio": {
+        "research": {
+          "buyer_problem": "Điều phối viên khu vực đăng ký cần xác định thông tin cần có trước khi gửi RFQ thuê bàn.",
+          "research_question": "Chưa xác định trở ngại nào chi phối quyết định của người mua. Cần bản ghi nào để xác minh mục đích và bước người mua dừng lại?",
+          "evidence": "Một bản tổng hợp ghi khách còn phân vân nhưng không ghi nội dung hoặc mã yêu cầu. Không có episode xác minh được, không thể xác định người mua hoặc trở ngại.\nPhiếu hỏi giá nhận số bàn, địa điểm và ngày sử dụng. Chỉ báo giá phạm vi thuê; nhân sự tiếp đón không bao gồm.\nGiá tham khảo: 155.000 VND / 1 chiếc, đã gồm thuế. Đơn tối thiểu: 4 chiếc. Áp dụng từ 4 chiếc. Số lượng đối chiếu: 4 chiếc. Xác nhận số lượng trước khi đặt.\nMột dòng tổng hợp khác ghi khách đã chọn; không có mã để đối chiếu. Không xác định hai dòng có thuộc cùng khách hay không.",
+          "hypothesis": ""
+        },
+        "strategy": {
+          "positioning": "Đầu ra dành cho Điều phối viên khu vực đăng ký. Phiếu hỏi giá nhận số bàn, địa điểm và ngày sử dụng. Chỉ báo giá phạm vi thuê; nhân sự tiếp đón không bao gồm.",
+          "channel_choice": "web",
+          "rationale": "HOLD quyết định định vị cho «Xác định thông tin cần có trước khi gửi RFQ thuê bàn». Chưa xác định trở ngại nào chi phối quyết định của người mua.\nGhi nhận: Một bản tổng hợp ghi khách còn phân vân nhưng không ghi nội dung hoặc mã yêu cầu. Không có episode xác minh được, không thể xác định người mua hoặc trở ngại.\nTrường hợp đối chiếu: Một dòng tổng hợp khác ghi khách đã chọn; không có mã để đối chiếu. Không xác định hai dòng có thuộc cùng khách hay không.",
+          "execution": "HOLD. Điều phối viên xin bản ghi gốc trước khi quyết định phương án nội dung. Xin mã yêu cầu và ghi chú gốc được phép đọc. Đối chiếu xem hai ghi chú thuộc cùng hay khác yêu cầu, nhu cầu cụ thể và người giữ bước tiếp. Chỉ tiếp tục khi truy được phiếu và xác nhận trở ngại. Trong lúc chờ chỉ dùng điều kiện nhà cung cấp và giá đã duyệt. Phiếu hỏi giá nhận số bàn, địa điểm và ngày sử dụng. Chỉ báo giá phạm vi thuê; nhân sự tiếp đón không bao gồm. CTA trong brief để editor tham khảo: Gửi số bàn, địa điểm và ngày sử dụng để hỏi giá."
+        },
+        "measurement": {
+          "test_hypothesis": "Chưa đủ bằng chứng để lập giả thuyết thử nghiệm. Chờ làm rõ HOLD trước khi đề xuất kiểm tra. no_approved_primary. Chưa được bắt đầu phép đo hoặc báo cáo KPI.",
+          "measurable_action": "Gửi số bàn, địa điểm và ngày sử dụng để hỏi giá.",
+          "measurement_method": "no_approved_primary — Chưa có KPI chính được duyệt. Chưa cấp quyền đo hoặc báo cáo kết quả."
+        }
+      },
+      "d21_analysis": {
+        "status": "HOLD",
+        "reason": "missing_observation_coding",
+        "method": null,
+        "basis": [
+          {
+            "role": "supplier_term",
+            "handle": "F2",
+            "quote": "Phiếu hỏi giá nhận số bàn, địa điểm và ngày sử dụng.",
+            "qualifiers": [
+              "Chỉ báo giá phạm vi thuê; nhân sự tiếp đón không bao gồm."
+            ],
+            "source": {
+              "claim_revision": "51643980-39f5-4149-814b-2e67c0e7928b",
+              "source_revision": "ecf585c2-46a1-4d53-8099-d5ee35e52aab",
+              "source_digest": "f50aed192f510a40f1dc28807b73a7f66115e8e69eb887451149d45929081f86",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          },
+          {
+            "role": "observed_episode",
+            "handle": "F1",
+            "quote": "Một bản tổng hợp ghi khách còn phân vân nhưng không ghi nội dung hoặc mã yêu cầu.",
+            "qualifiers": [
+              "Không có episode xác minh được, không thể xác định người mua hoặc trở ngại."
+            ],
+            "source": {
+              "claim_revision": "47bf5003-7f19-4da2-a6d1-b096602e98b0",
+              "source_revision": "dbe137d2-207b-45ee-9de5-12bb88564292",
+              "source_digest": "8bc2de69efbf94e92e9557631b2349b907cf5212692a6a38b38ff9c66fa37610",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          },
+          {
+            "role": "counter_observation",
+            "handle": "F4",
+            "quote": "Một dòng tổng hợp khác ghi khách đã chọn; không có mã để đối chiếu.",
+            "qualifiers": [
+              "Không xác định hai dòng có thuộc cùng khách hay không."
+            ],
+            "source": {
+              "claim_revision": "ea2c626a-0570-4334-839a-82fbae24c243",
+              "source_revision": "4bd88670-0757-434c-b9bd-893359e1e440",
+              "source_digest": "de6d7d758b21c0680a1d8dc1c7a2c4febc4da21964021d71836c6c6e0cbd24ca",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          }
+        ],
+        "hypotheses": [],
+        "question": "Chưa xác định trở ngại nào chi phối quyết định của người mua. Cần bản ghi nào để xác minh mục đích và bước người mua dừng lại?",
+        "switch": [],
+        "otherwise": "HOLD. Điều phối viên xin bản ghi gốc trước khi quyết định phương án nội dung. Xin mã yêu cầu và ghi chú gốc được phép đọc. Đối chiếu xem hai ghi chú thuộc cùng hay khác yêu cầu, nhu cầu cụ thể và người giữ bước tiếp. Chỉ tiếp tục khi truy được phiếu và xác nhận trở ngại. Trong lúc chờ chỉ dùng điều kiện nhà cung cấp và giá đã duyệt. Phiếu hỏi giá nhận số bàn, địa điểm và ngày sử dụng. Chỉ báo giá phạm vi thuê; nhân sự tiếp đón không bao gồm."
+      }
+    }
+  ]
+}
