@@ -1,0 +1,415 @@
+{
+  "D0": {
+    "schema": "amc.wf03-shadow/2",
+    "manifest": {
+      "kind": "rechecked_manifest",
+      "id": "5029cb1e-d5b1-466e-b83c-38a6229cdf12",
+      "digest": "7cee65afb2009328ae7c6f319135db0ba83878fb75406b65e9e4a288cc85f7a8"
+    },
+    "brief_digest": "7aeadd3da374f516bd36d8c94e8f3697dfb42fa2ca7f285a5ef0360a1e38fc5c",
+    "claims": [
+      {
+        "kind": "fact",
+        "handle": "F1",
+        "source": {
+          "claim_revision": "b0c037b1-7b7b-43e0-9a11-a5d2c782eb59",
+          "source_revision": "40fc46d5-7154-4885-9667-187d6fc45629",
+          "source_digest": "f0f57ba6ac363aabe02d2162ff775e3fa1d3204e595f4249a827fabce0964e41",
+          "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+        },
+        "wording": "VND 380000 / 1 machine (tax included)",
+        "qualifiers": [
+          "Xác nhận số lượng trước khi đặt."
+        ],
+        "complete_lines": [
+          "Giá tham khảo: 380.000 VND / 1 máy, đã gồm thuế.",
+          "Đơn tối thiểu: 1 máy.",
+          "Áp dụng từ 1 máy.",
+          "Số lượng đối chiếu: 1 máy.",
+          "Xác nhận số lượng trước khi đặt."
+        ]
+      },
+      {
+        "kind": "fact",
+        "handle": "F2",
+        "source": {
+          "claim_revision": "d84f49fc-4046-4433-b8ec-24b65e060c4c",
+          "source_revision": "51240527-83b4-47ae-a5d8-50ca621d53bf",
+          "source_digest": "b787dba211a26eac34d3f73eb7828c48596ecc5721d4076f3ebaf72e6e8932bf",
+          "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+        },
+        "wording": "Phiếu bàn giao ghi mã đồng hồ.",
+        "qualifiers": [
+          "Chỉ kiểm tương thích với đầu dò được mang đến."
+        ],
+        "complete_lines": [
+          "Phiếu bàn giao ghi mã đồng hồ.",
+          "Chỉ kiểm tương thích với đầu dò được mang đến."
+        ]
+      },
+      {
+        "kind": "fact",
+        "handle": "F3",
+        "source": {
+          "claim_revision": "f93453b0-a70d-4733-aba4-b82c523fc701",
+          "source_revision": "c23c16d1-1880-4cbd-b4e0-963b3aefa47d",
+          "source_digest": "d8b607d8aa4b1b21af0fe76c0afb390f4320a71409105e8aab60f06972010d29",
+          "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+        },
+        "wording": "Hai phiếu thực hành đề cập việc đổi đầu dò khi sang ca.",
+        "qualifiers": [
+          "Mẫu tổng hợp giới hạn."
+        ],
+        "complete_lines": [
+          "Hai phiếu thực hành đề cập việc đổi đầu dò khi sang ca.",
+          "Mẫu tổng hợp giới hạn."
+        ]
+      }
+    ],
+    "measurement": {
+      "status": "approved_definition_only",
+      "contract": {
+        "version": "appointment-measurement/1",
+        "business_outcome": "appointment.confirmed_per_requested",
+        "window_days": 18,
+        "owner_role": "service_operations",
+        "numerator": {
+          "event": "confirmed",
+          "eligibility": "staff_confirmation_with_scheduled_time"
+        },
+        "denominator": {
+          "event": "requested",
+          "eligibility": "valid_service_request_with_consent"
+        },
+        "window": "rolling_utc_(start,end]_denominator_cohort",
+        "unit": "ratio",
+        "aggregation": "distinct_appointment_id",
+        "cancellations": "retain_prior_eligible_events_report_separately",
+        "refunds": "not_a_monetary_outcome",
+        "missing_attribution": "include_and_report_separately",
+        "reconciliation": "join_authorized_lifecycle_receipts_by_plan_and_appointment_id",
+        "id": "f5772af4-cc52-453a-a45c-83174d6d4f67",
+        "revision": 1,
+        "digest": "5c871cc120170a3e9e660eefff32f49fe967d0a9ef57fe4b9a686957edd42dde"
+      },
+      "execution_authorized": false
+    },
+    "studio": {
+      "research": {
+        "buyer_problem": "Cần tìm hiểu điều gì khiến Trưởng ca hiệu chuẩn còn do dự khi chọn Dịch vụ kiểm tra đồng hồ áp suất?",
+        "research_question": "Trong lần mua gần nhất, Trưởng ca hiệu chuẩn đã so sánh Dịch vụ kiểm tra đồng hồ áp suất với phương án nào?",
+        "evidence": "Giá tham khảo: 380.000 VND / 1 máy, đã gồm thuế. Đơn tối thiểu: 1 máy. Áp dụng từ 1 máy. Số lượng đối chiếu: 1 máy. Xác nhận số lượng trước khi đặt.\nPhiếu bàn giao ghi mã đồng hồ. Chỉ kiểm tương thích với đầu dò được mang đến.\nHai phiếu thực hành đề cập việc đổi đầu dò khi sang ca. Mẫu tổng hợp giới hạn.",
+        "hypothesis": "Giả thuyết cần thử: làm rõ điều kiện của Dịch vụ kiểm tra đồng hồ áp suất giúp Trưởng ca hiệu chuẩn chọn bước tiếp theo."
+      },
+      "strategy": {
+        "positioning": "Đề xuất định vị Dịch vụ kiểm tra đồng hồ áp suất qua quy cách có thể đối chiếu.",
+        "channel_choice": "web",
+        "rationale": "Thử trên web vì đây là kênh nằm trong phạm vi được duyệt.",
+        "execution": "Soạn hai phiên bản giới thiệu Dịch vụ kiểm tra đồng hồ áp suất trên web, giữ nguyên điều kiện và đo cùng một hành động."
+      },
+      "measurement": {
+        "test_hypothesis": "So sánh bản trình bày dữ kiện trước và sau lời mời hành động trên cùng nhóm khách.",
+        "measurable_action": "Gửi đề nghị hẹn",
+        "measurement_method": "KPI chính trong 18 ngày: số lịch do nhân sự xác nhận trên số yêu cầu đặt lịch hợp lệ. Vận hành dịch vụ đối soát mỗi mã hẹn một lần. Giữ các sự kiện đủ điều kiện trước khi hủy. Tách hủy, vắng mặt và thiếu nguồn; hoàn tiền không đổi tỷ lệ."
+      }
+    },
+    "analysis": {
+      "status": "BASELINE",
+      "reason": null,
+      "method": null,
+      "basis": [],
+      "hypotheses": [
+        {
+          "kind": "hypothesis",
+          "text": "Giả thuyết cần thử: làm rõ điều kiện của Dịch vụ kiểm tra đồng hồ áp suất giúp Trưởng ca hiệu chuẩn chọn bước tiếp theo.",
+          "context": []
+        }
+      ],
+      "question": "Trong lần mua gần nhất, Trưởng ca hiệu chuẩn đã so sánh Dịch vụ kiểm tra đồng hồ áp suất với phương án nào?",
+      "switch": [],
+      "otherwise": "HOLD"
+    },
+    "handoff": {
+      "status": "internal_analysis_only",
+      "execution_authorized": false,
+      "next_owner": "Studio editor and independent QA"
+    }
+  },
+  "D1": {
+    "schema": "amc.wf03-shadow/2",
+    "manifest": {
+      "kind": "rechecked_manifest",
+      "id": "5029cb1e-d5b1-466e-b83c-38a6229cdf12",
+      "digest": "7cee65afb2009328ae7c6f319135db0ba83878fb75406b65e9e4a288cc85f7a8"
+    },
+    "brief_digest": "7aeadd3da374f516bd36d8c94e8f3697dfb42fa2ca7f285a5ef0360a1e38fc5c",
+    "claims": [
+      {
+        "kind": "fact",
+        "handle": "F1",
+        "source": {
+          "claim_revision": "b0c037b1-7b7b-43e0-9a11-a5d2c782eb59",
+          "source_revision": "40fc46d5-7154-4885-9667-187d6fc45629",
+          "source_digest": "f0f57ba6ac363aabe02d2162ff775e3fa1d3204e595f4249a827fabce0964e41",
+          "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+        },
+        "wording": "VND 380000 / 1 machine (tax included)",
+        "qualifiers": [
+          "Xác nhận số lượng trước khi đặt."
+        ],
+        "complete_lines": [
+          "Giá tham khảo: 380.000 VND / 1 máy, đã gồm thuế.",
+          "Đơn tối thiểu: 1 máy.",
+          "Áp dụng từ 1 máy.",
+          "Số lượng đối chiếu: 1 máy.",
+          "Xác nhận số lượng trước khi đặt."
+        ]
+      },
+      {
+        "kind": "fact",
+        "handle": "F2",
+        "source": {
+          "claim_revision": "d84f49fc-4046-4433-b8ec-24b65e060c4c",
+          "source_revision": "51240527-83b4-47ae-a5d8-50ca621d53bf",
+          "source_digest": "b787dba211a26eac34d3f73eb7828c48596ecc5721d4076f3ebaf72e6e8932bf",
+          "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+        },
+        "wording": "Phiếu bàn giao ghi mã đồng hồ.",
+        "qualifiers": [
+          "Chỉ kiểm tương thích với đầu dò được mang đến."
+        ],
+        "complete_lines": [
+          "Phiếu bàn giao ghi mã đồng hồ.",
+          "Chỉ kiểm tương thích với đầu dò được mang đến."
+        ]
+      },
+      {
+        "kind": "fact",
+        "handle": "F3",
+        "source": {
+          "claim_revision": "f93453b0-a70d-4733-aba4-b82c523fc701",
+          "source_revision": "c23c16d1-1880-4cbd-b4e0-963b3aefa47d",
+          "source_digest": "d8b607d8aa4b1b21af0fe76c0afb390f4320a71409105e8aab60f06972010d29",
+          "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+        },
+        "wording": "Hai phiếu thực hành đề cập việc đổi đầu dò khi sang ca.",
+        "qualifiers": [
+          "Mẫu tổng hợp giới hạn."
+        ],
+        "complete_lines": [
+          "Hai phiếu thực hành đề cập việc đổi đầu dò khi sang ca.",
+          "Mẫu tổng hợp giới hạn."
+        ]
+      }
+    ],
+    "measurement": {
+      "status": "approved_definition_only",
+      "contract": {
+        "version": "appointment-measurement/1",
+        "business_outcome": "appointment.confirmed_per_requested",
+        "window_days": 18,
+        "owner_role": "service_operations",
+        "numerator": {
+          "event": "confirmed",
+          "eligibility": "staff_confirmation_with_scheduled_time"
+        },
+        "denominator": {
+          "event": "requested",
+          "eligibility": "valid_service_request_with_consent"
+        },
+        "window": "rolling_utc_(start,end]_denominator_cohort",
+        "unit": "ratio",
+        "aggregation": "distinct_appointment_id",
+        "cancellations": "retain_prior_eligible_events_report_separately",
+        "refunds": "not_a_monetary_outcome",
+        "missing_attribution": "include_and_report_separately",
+        "reconciliation": "join_authorized_lifecycle_receipts_by_plan_and_appointment_id",
+        "id": "f5772af4-cc52-453a-a45c-83174d6d4f67",
+        "revision": 1,
+        "digest": "5c871cc120170a3e9e660eefff32f49fe967d0a9ef57fe4b9a686957edd42dde"
+      },
+      "execution_authorized": false
+    },
+    "studio": {
+      "research": {
+        "buyer_problem": "Cần tìm hiểu điều gì khiến Trưởng ca hiệu chuẩn còn do dự khi chọn Dịch vụ kiểm tra đồng hồ áp suất?",
+        "research_question": "Ghi chú có đoạn “đổi đầu dò”. Ở lần gần nhất, người thao tác dùng đầu vào nào và dừng ở bước nào? Họ còn cần quan sát thao tác hay kiểm chứng điều gì trước khi quyết định?",
+        "evidence": "Giá tham khảo: 380.000 VND / 1 máy, đã gồm thuế. Đơn tối thiểu: 1 máy. Áp dụng từ 1 máy. Số lượng đối chiếu: 1 máy. Xác nhận số lượng trước khi đặt.\nPhiếu bàn giao ghi mã đồng hồ. Chỉ kiểm tương thích với đầu dò được mang đến.\nHai phiếu thực hành đề cập việc đổi đầu dò khi sang ca. Mẫu tổng hợp giới hạn.",
+        "hypothesis": "Người mua có thể cần xem các bước thao tác.\nNgười mua có thể đã hiểu thao tác nhưng cần xác minh cấu hình tương thích."
+      },
+      "strategy": {
+        "positioning": "Đề xuất định vị Dịch vụ kiểm tra đồng hồ áp suất qua quy cách có thể đối chiếu.",
+        "channel_choice": "web",
+        "rationale": "Thử trên web vì đây là kênh nằm trong phạm vi được duyệt.",
+        "execution": "Soạn hai phiên bản giới thiệu Dịch vụ kiểm tra đồng hồ áp suất trên web, giữ nguyên điều kiện và đo cùng một hành động."
+      },
+      "measurement": {
+        "test_hypothesis": "So sánh bản trình bày dữ kiện trước và sau lời mời hành động trên cùng nhóm khách.",
+        "measurable_action": "Gửi đề nghị hẹn",
+        "measurement_method": "KPI chính trong 18 ngày: số lịch do nhân sự xác nhận trên số yêu cầu đặt lịch hợp lệ. Vận hành dịch vụ đối soát mỗi mã hẹn một lần. Giữ các sự kiện đủ điều kiện trước khi hủy. Tách hủy, vắng mặt và thiếu nguồn; hoàn tiền không đổi tỷ lệ."
+      }
+    },
+    "analysis": {
+      "status": "RESEARCH_ONLY",
+      "reason": null,
+      "method": "observed_use_vs_technical_fit",
+      "basis": [
+        {
+          "role": "coded_observation",
+          "handle": "F3",
+          "quote": "Hai phiếu thực hành đề cập việc đổi đầu dò khi sang ca.",
+          "source": {
+            "claim_revision": "f93453b0-a70d-4733-aba4-b82c523fc701",
+            "source_revision": "c23c16d1-1880-4cbd-b4e0-963b3aefa47d",
+            "source_digest": "d8b607d8aa4b1b21af0fe76c0afb390f4320a71409105e8aab60f06972010d29",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          }
+        },
+        {
+          "role": "commercial_boundary",
+          "handle": "F2",
+          "quote": "Chỉ kiểm tương thích với đầu dò được mang đến.",
+          "source": {
+            "claim_revision": "d84f49fc-4046-4433-b8ec-24b65e060c4c",
+            "source_revision": "51240527-83b4-47ae-a5d8-50ca621d53bf",
+            "source_digest": "b787dba211a26eac34d3f73eb7828c48596ecc5721d4076f3ebaf72e6e8932bf",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          }
+        }
+      ],
+      "hypotheses": [
+        {
+          "kind": "hypothesis",
+          "text": "Người mua có thể cần xem các bước thao tác.",
+          "context": [
+            "F3",
+            "F2"
+          ]
+        },
+        {
+          "kind": "hypothesis",
+          "text": "Người mua có thể đã hiểu thao tác nhưng cần xác minh cấu hình tương thích.",
+          "context": [
+            "F3",
+            "F2"
+          ]
+        }
+      ],
+      "question": "Ghi chú có đoạn “đổi đầu dò”. Ở lần gần nhất, người thao tác dùng đầu vào nào và dừng ở bước nào? Họ còn cần quan sát thao tác hay kiểm chứng điều gì trước khi quyết định?",
+      "switch": [
+        {
+          "observed": "Thao tác bị vướng với cấu hình đã xác minh",
+          "editor_action": "Soạn hướng dẫn theo thứ tự thao tác cho buổi demo."
+        },
+        {
+          "observed": "Đã hiểu thao tác nhưng chưa kiểm tương thích đầu vào",
+          "editor_action": "Đề nghị phép thử có kiểm soát với mẫu và cấu hình được phép; giữ mọi cam kết kết quả."
+        }
+      ],
+      "otherwise": "HOLD"
+    },
+    "handoff": {
+      "status": "internal_analysis_only",
+      "execution_authorized": false,
+      "next_owner": "Studio editor and independent QA"
+    }
+  },
+  "diff": [
+    {
+      "path": "/studio/research/research_question",
+      "before": "Trong lần mua gần nhất, Trưởng ca hiệu chuẩn đã so sánh Dịch vụ kiểm tra đồng hồ áp suất với phương án nào?",
+      "after": "Ghi chú có đoạn “đổi đầu dò”. Ở lần gần nhất, người thao tác dùng đầu vào nào và dừng ở bước nào? Họ còn cần quan sát thao tác hay kiểm chứng điều gì trước khi quyết định?"
+    },
+    {
+      "path": "/studio/research/hypothesis",
+      "before": "Giả thuyết cần thử: làm rõ điều kiện của Dịch vụ kiểm tra đồng hồ áp suất giúp Trưởng ca hiệu chuẩn chọn bước tiếp theo.",
+      "after": "Người mua có thể cần xem các bước thao tác.\nNgười mua có thể đã hiểu thao tác nhưng cần xác minh cấu hình tương thích."
+    },
+    {
+      "path": "/analysis/status",
+      "before": "BASELINE",
+      "after": "RESEARCH_ONLY"
+    },
+    {
+      "path": "/analysis/method",
+      "before": null,
+      "after": "observed_use_vs_technical_fit"
+    },
+    {
+      "path": "/analysis/basis",
+      "before": [],
+      "after": [
+        {
+          "role": "coded_observation",
+          "handle": "F3",
+          "quote": "Hai phiếu thực hành đề cập việc đổi đầu dò khi sang ca.",
+          "source": {
+            "claim_revision": "f93453b0-a70d-4733-aba4-b82c523fc701",
+            "source_revision": "c23c16d1-1880-4cbd-b4e0-963b3aefa47d",
+            "source_digest": "d8b607d8aa4b1b21af0fe76c0afb390f4320a71409105e8aab60f06972010d29",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          }
+        },
+        {
+          "role": "commercial_boundary",
+          "handle": "F2",
+          "quote": "Chỉ kiểm tương thích với đầu dò được mang đến.",
+          "source": {
+            "claim_revision": "d84f49fc-4046-4433-b8ec-24b65e060c4c",
+            "source_revision": "51240527-83b4-47ae-a5d8-50ca621d53bf",
+            "source_digest": "b787dba211a26eac34d3f73eb7828c48596ecc5721d4076f3ebaf72e6e8932bf",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          }
+        }
+      ]
+    },
+    {
+      "path": "/analysis/hypotheses",
+      "before": [
+        {
+          "kind": "hypothesis",
+          "text": "Giả thuyết cần thử: làm rõ điều kiện của Dịch vụ kiểm tra đồng hồ áp suất giúp Trưởng ca hiệu chuẩn chọn bước tiếp theo.",
+          "context": []
+        }
+      ],
+      "after": [
+        {
+          "kind": "hypothesis",
+          "text": "Người mua có thể cần xem các bước thao tác.",
+          "context": [
+            "F3",
+            "F2"
+          ]
+        },
+        {
+          "kind": "hypothesis",
+          "text": "Người mua có thể đã hiểu thao tác nhưng cần xác minh cấu hình tương thích.",
+          "context": [
+            "F3",
+            "F2"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/analysis/question",
+      "before": "Trong lần mua gần nhất, Trưởng ca hiệu chuẩn đã so sánh Dịch vụ kiểm tra đồng hồ áp suất với phương án nào?",
+      "after": "Ghi chú có đoạn “đổi đầu dò”. Ở lần gần nhất, người thao tác dùng đầu vào nào và dừng ở bước nào? Họ còn cần quan sát thao tác hay kiểm chứng điều gì trước khi quyết định?"
+    },
+    {
+      "path": "/analysis/switch",
+      "before": [],
+      "after": [
+        {
+          "observed": "Thao tác bị vướng với cấu hình đã xác minh",
+          "editor_action": "Soạn hướng dẫn theo thứ tự thao tác cho buổi demo."
+        },
+        {
+          "observed": "Đã hiểu thao tác nhưng chưa kiểm tương thích đầu vào",
+          "editor_action": "Đề nghị phép thử có kiểm soát với mẫu và cấu hình được phép; giữ mọi cam kết kết quả."
+        }
+      ]
+    }
+  ],
+  "coding_digest": "3ced4a91eeb65701093bc74cc6d1f5080e0f6afad1fa8495571f1fac0ba635c4"
+}

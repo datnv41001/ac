@@ -1,0 +1,86 @@
+{
+  "reviewer": "ChatGPT Independent Technical Reviewer",
+  "provenance": "Verdict and scores supplied by the Product Owner in the Sprint 02 directive; transcribed by Codex. Session/model identifier and individual score rationales were not supplied.",
+  "head": "d1b1df7459781ed29b72e2f007b03d73cb19c528",
+  "tree": "b8114a91d14d494516a7ec4ad67f9368826fe840",
+  "pr": 80,
+  "merge": "c4e09f500a4c7798d88aa3f534ad0687fd50494a",
+  "technical_verdict": "PASS_WITH_CONDITIONS",
+  "rubric_sha256": "16c142fecb3ded75111187aa199bd8d0bd7d272fce83969d208668dc9e5ff83a",
+  "units": [
+    {
+      "unit_id": "AMC-MI-EDITORIAL-TILE",
+      "revision": "TILE-r1",
+      "sha256": "3e303b40f9e3ea09f822f2b12c2372d17563e198496952ef6f49240a09406852",
+      "scores": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "total": 12,
+      "hard_failures": 0,
+      "verdict": "PASS",
+      "scope": "static_editorial"
+    },
+    {
+      "unit_id": "AMC-MI-EDITORIAL-DELIVERY",
+      "revision": "DELIVERY-r1",
+      "sha256": "8b5601abcf587b4c521e80e7856e6d037c0db80bbdea9216ed8a1366fb922f7b",
+      "scores": [
+        2,
+        2,
+        1,
+        2,
+        2,
+        2
+      ],
+      "total": 11,
+      "hard_failures": 0,
+      "verdict": "PASS",
+      "scope": "static_editorial"
+    },
+    {
+      "unit_id": "AMC-MI-EDITORIAL-COUNTER",
+      "revision": "COUNTER-r1",
+      "sha256": "02420baf5b39c24dad8c880917e9c5f72d36029abdc3dcbfc92545ab00b108c6",
+      "scores": [
+        2,
+        2,
+        1,
+        2,
+        2,
+        2
+      ],
+      "total": 11,
+      "hard_failures": 0,
+      "verdict": "PASS",
+      "scope": "static_editorial"
+    },
+    {
+      "unit_id": "AMC-MI-EDITORIAL-CHECK",
+      "revision": "CHECK-r1",
+      "sha256": "950d0a136adfc55adfd586475402851bd97b299f866c090e97b9cbe3bc2424be",
+      "scores": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "total": 12,
+      "hard_failures": 0,
+      "verdict": "PASS",
+      "scope": "static_editorial"
+    }
+  ],
+  "counts": {
+    "AI-qualified static editorial": 4,
+    "AI-qualified runtime": 0,
+    "Business-accepted": 0
+  },
+  "count_rule": "Unique unit_id by business purpose; successive revisions supersede the same unit."
+}
