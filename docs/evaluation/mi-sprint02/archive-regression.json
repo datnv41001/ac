@@ -1,0 +1,518 @@
+[
+  {
+    "case": "tile",
+    "packet": {
+      "kind": "synthetic_rs01_archive",
+      "case": "tile",
+      "digest": "94c68d93a205eb86c34f14bd426b8c020c2e1d65f65af4200f18e4e0ba490336"
+    },
+    "claims": [
+      {
+        "kind": "fact",
+        "handle": "S1",
+        "source": {
+          "packet_sha256": "94c68d93a205eb86c34f14bd426b8c020c2e1d65f65af4200f18e4e0ba490336",
+          "handle": "S1",
+          "locator": "docs/evaluation/rs01/packets.json#tile/S1"
+        },
+        "wording": "A carton covers 1.44 square metres; the tender sheet lists 86 square metres before waste.",
+        "qualifiers": [
+          "Whole cartons only. Waste allowance needs estimator approval. Freight is quoted separately."
+        ],
+        "complete_lines": [
+          "A carton covers 1.44 square metres; the tender sheet lists 86 square metres before waste.",
+          "Whole cartons only. Waste allowance needs estimator approval. Freight is quoted separately."
+        ]
+      },
+      {
+        "kind": "observation",
+        "handle": "S2",
+        "source": {
+          "packet_sha256": "94c68d93a205eb86c34f14bd426b8c020c2e1d65f65af4200f18e4e0ba490336",
+          "handle": "S2",
+          "locator": "docs/evaluation/rs01/packets.json#tile/S2"
+        },
+        "wording": "Two of five synthetic tender worksheets list area but omit an allowance.",
+        "qualifiers": [
+          "Synthetic convenience sample; no population estimate."
+        ],
+        "complete_lines": [
+          "Two of five synthetic tender worksheets list area but omit an allowance.",
+          "Synthetic convenience sample; no population estimate."
+        ]
+      }
+    ],
+    "measurement": {
+      "status": "archive_reference_only",
+      "contract": null,
+      "execution_authorized": false,
+      "legacy_fixture_definition": {
+        "event": "qualified quantity request",
+        "unit": "unique eligible request",
+        "window": "14 days",
+        "deduplication": "one per request ID",
+        "eligibility": "includes the item and the buyer's requested next step"
+      }
+    },
+    "developer_coding": {
+      "input_digest": "94c68d93a205eb86c34f14bd426b8c020c2e1d65f65af4200f18e4e0ba490336",
+      "brief_digest": "00d3347be6737ef9351940195f35199a11139803d4d90bd01bbcf1c0bd4cf1a1",
+      "observation": {
+        "handle": "S2",
+        "focus": "omit an allowance",
+        "code": "missing_input"
+      },
+      "condition": {
+        "handle": "S1",
+        "qualifier": "Whole cartons only. Waste allowance needs estimator approval. Freight is quoted separately.",
+        "code": "decision_owner"
+      }
+    },
+    "coding_sha256": "6461c24388416522169c049ef6c6ed42a06a5512257d3bc54b2d65110c896de7",
+    "sprint01_question": "Ask the estimator to mark the next line on the tender sheet and identify who can approve it.",
+    "candidate": {
+      "status": "RESEARCH_ONLY",
+      "reason": null,
+      "method": "input_vs_authority",
+      "basis": [
+        {
+          "role": "coded_observation",
+          "handle": "S2",
+          "quote": "Two of five synthetic tender worksheets list area but omit an allowance.",
+          "source": {
+            "packet_sha256": "94c68d93a205eb86c34f14bd426b8c020c2e1d65f65af4200f18e4e0ba490336",
+            "handle": "S2",
+            "locator": "docs/evaluation/rs01/packets.json#tile/S2"
+          }
+        },
+        {
+          "role": "commercial_boundary",
+          "handle": "S1",
+          "quote": "Whole cartons only. Waste allowance needs estimator approval. Freight is quoted separately.",
+          "source": {
+            "packet_sha256": "94c68d93a205eb86c34f14bd426b8c020c2e1d65f65af4200f18e4e0ba490336",
+            "handle": "S1",
+            "locator": "docs/evaluation/rs01/packets.json#tile/S1"
+          }
+        }
+      ],
+      "hypotheses": [
+        {
+          "kind": "hypothesis",
+          "text": "The buyer may lack an input needed to complete the request.",
+          "context": [
+            "S2",
+            "S1"
+          ]
+        },
+        {
+          "kind": "hypothesis",
+          "text": "The request may be complete but waiting for an authorized decision.",
+          "context": [
+            "S2",
+            "S1"
+          ]
+        }
+      ],
+      "question": "The note mentions “omit an allowance”. On the last request, what was filled in, what was missing and who owned the next step?",
+      "switch": [
+        {
+          "observed": "A required input was missing",
+          "editor_action": "Draft a worked example for supplying the input."
+        },
+        {
+          "observed": "The request was complete and waiting for sign-off",
+          "editor_action": "Route the confirmation question to the decision owner."
+        }
+      ],
+      "otherwise": "HOLD"
+    }
+  },
+  {
+    "case": "delivery",
+    "packet": {
+      "kind": "synthetic_rs01_archive",
+      "case": "delivery",
+      "digest": "126efc18f024c05abf8b29c17d67ceee50a149e701319e5a83d9e0b3dff387a9"
+    },
+    "claims": [
+      {
+        "kind": "fact",
+        "handle": "S1",
+        "source": {
+          "packet_sha256": "126efc18f024c05abf8b29c17d67ceee50a149e701319e5a83d9e0b3dff387a9",
+          "handle": "S1",
+          "locator": "docs/evaluation/rs01/packets.json#delivery/S1"
+        },
+        "wording": "The rack is delivered flat packed. The quote form accepts a site window and access note.",
+        "qualifiers": [
+          "Carrier availability requires written confirmation; unloading is excluded."
+        ],
+        "complete_lines": [
+          "The rack is delivered flat packed. The quote form accepts a site window and access note.",
+          "Carrier availability requires written confirmation; unloading is excluded."
+        ]
+      },
+      {
+        "kind": "observation",
+        "handle": "S2",
+        "source": {
+          "packet_sha256": "126efc18f024c05abf8b29c17d67ceee50a149e701319e5a83d9e0b3dff387a9",
+          "handle": "S2",
+          "locator": "docs/evaluation/rs01/packets.json#delivery/S2"
+        },
+        "wording": "Three of six synthetic RFQs requested arrival before noon; none recorded carrier acceptance.",
+        "qualifiers": [
+          "Synthetic convenience sample; no population estimate."
+        ],
+        "complete_lines": [
+          "Three of six synthetic RFQs requested arrival before noon; none recorded carrier acceptance.",
+          "Synthetic convenience sample; no population estimate."
+        ]
+      }
+    ],
+    "measurement": {
+      "status": "archive_reference_only",
+      "contract": null,
+      "execution_authorized": false,
+      "legacy_fixture_definition": {
+        "event": "qualified delivery RFQ",
+        "unit": "unique eligible request",
+        "window": "10 days",
+        "deduplication": "one per request ID",
+        "eligibility": "includes the item and the buyer's requested next step"
+      }
+    },
+    "developer_coding": {
+      "input_digest": "126efc18f024c05abf8b29c17d67ceee50a149e701319e5a83d9e0b3dff387a9",
+      "brief_digest": "d91345df6fbb422176a0e707a05dd575614c2c3783c011aadb74708db2213b03",
+      "observation": {
+        "handle": "S2",
+        "focus": "requested arrival before noon",
+        "code": "unconfirmed_request"
+      },
+      "condition": {
+        "handle": "S1",
+        "qualifier": "Carrier availability requires written confirmation; unloading is excluded.",
+        "code": "decision_owner"
+      }
+    },
+    "coding_sha256": "c59ec1b678d9300244f17de580614e11e37b52cfa78bbed899cf2b1066f5e817",
+    "sprint01_question": "Inspect the last eligible RFQ with permission. Which field stayed blank, and who owned the next step?",
+    "candidate": {
+      "status": "RESEARCH_ONLY",
+      "reason": null,
+      "method": "input_vs_authority",
+      "basis": [
+        {
+          "role": "coded_observation",
+          "handle": "S2",
+          "quote": "Three of six synthetic RFQs requested arrival before noon; none recorded carrier acceptance.",
+          "source": {
+            "packet_sha256": "126efc18f024c05abf8b29c17d67ceee50a149e701319e5a83d9e0b3dff387a9",
+            "handle": "S2",
+            "locator": "docs/evaluation/rs01/packets.json#delivery/S2"
+          }
+        },
+        {
+          "role": "commercial_boundary",
+          "handle": "S1",
+          "quote": "Carrier availability requires written confirmation; unloading is excluded.",
+          "source": {
+            "packet_sha256": "126efc18f024c05abf8b29c17d67ceee50a149e701319e5a83d9e0b3dff387a9",
+            "handle": "S1",
+            "locator": "docs/evaluation/rs01/packets.json#delivery/S1"
+          }
+        }
+      ],
+      "hypotheses": [
+        {
+          "kind": "hypothesis",
+          "text": "The buyer may lack an input needed to complete the request.",
+          "context": [
+            "S2",
+            "S1"
+          ]
+        },
+        {
+          "kind": "hypothesis",
+          "text": "The request may be complete but waiting for an authorized decision.",
+          "context": [
+            "S2",
+            "S1"
+          ]
+        }
+      ],
+      "question": "The note mentions “requested arrival before noon”. On the last request, what was filled in, what was missing and who owned the next step?",
+      "switch": [
+        {
+          "observed": "A required input was missing",
+          "editor_action": "Draft a worked example for supplying the input."
+        },
+        {
+          "observed": "The request was complete and waiting for sign-off",
+          "editor_action": "Route the confirmation question to the decision owner."
+        }
+      ],
+      "otherwise": "HOLD"
+    }
+  },
+  {
+    "case": "counter",
+    "packet": {
+      "kind": "synthetic_rs01_archive",
+      "case": "counter",
+      "digest": "48456decd6db0f5eda3c04a5e39499ad635cefdc6d7af8f1e516766bf6ad4770"
+    },
+    "claims": [
+      {
+        "kind": "fact",
+        "handle": "S1",
+        "source": {
+          "packet_sha256": "48456decd6db0f5eda3c04a5e39499ad635cefdc6d7af8f1e516766bf6ad4770",
+          "handle": "S1",
+          "locator": "docs/evaluation/rs01/packets.json#counter/S1"
+        },
+        "wording": "The device prints a sample from a supplied text file. A sample roll is available at the counter.",
+        "qualifiers": [
+          "Demonstration by appointment. No throughput or compatibility guarantee."
+        ],
+        "complete_lines": [
+          "The device prints a sample from a supplied text file. A sample roll is available at the counter.",
+          "Demonstration by appointment. No throughput or compatibility guarantee."
+        ]
+      },
+      {
+        "kind": "observation",
+        "handle": "S2",
+        "source": {
+          "packet_sha256": "48456decd6db0f5eda3c04a5e39499ad635cefdc6d7af8f1e516766bf6ad4770",
+          "handle": "S2",
+          "locator": "docs/evaluation/rs01/packets.json#counter/S2"
+        },
+        "wording": "Two of four synthetic demo notes mention switching label formats during a shift.",
+        "qualifiers": [
+          "Synthetic convenience sample; no population estimate."
+        ],
+        "complete_lines": [
+          "Two of four synthetic demo notes mention switching label formats during a shift.",
+          "Synthetic convenience sample; no population estimate."
+        ]
+      }
+    ],
+    "measurement": {
+      "status": "archive_reference_only",
+      "contract": null,
+      "execution_authorized": false,
+      "legacy_fixture_definition": {
+        "event": "confirmed demonstration request",
+        "unit": "unique eligible request",
+        "window": "7 days",
+        "deduplication": "one per request ID",
+        "eligibility": "includes the item and the buyer's requested next step"
+      }
+    },
+    "developer_coding": {
+      "input_digest": "48456decd6db0f5eda3c04a5e39499ad635cefdc6d7af8f1e516766bf6ad4770",
+      "brief_digest": "7b970c010e66ad763cfd443ee0ea72b373792f759a4921a2cc3c9460df3dc63f",
+      "observation": {
+        "handle": "S2",
+        "focus": "switching label formats during a shift",
+        "code": "operation_change"
+      },
+      "condition": {
+        "handle": "S1",
+        "qualifier": "Demonstration by appointment. No throughput or compatibility guarantee.",
+        "code": "technical_check"
+      }
+    },
+    "coding_sha256": "bc9a90e6cf01910328c0c904058fd4d559e83177f030b7663882ca9b5323985e",
+    "sprint01_question": "Walk through the latest demo enquiry. Ask to see the requested sample or the scheduling step that held it up.",
+    "candidate": {
+      "status": "RESEARCH_ONLY",
+      "reason": null,
+      "method": "observed_use_vs_technical_fit",
+      "basis": [
+        {
+          "role": "coded_observation",
+          "handle": "S2",
+          "quote": "Two of four synthetic demo notes mention switching label formats during a shift.",
+          "source": {
+            "packet_sha256": "48456decd6db0f5eda3c04a5e39499ad635cefdc6d7af8f1e516766bf6ad4770",
+            "handle": "S2",
+            "locator": "docs/evaluation/rs01/packets.json#counter/S2"
+          }
+        },
+        {
+          "role": "commercial_boundary",
+          "handle": "S1",
+          "quote": "Demonstration by appointment. No throughput or compatibility guarantee.",
+          "source": {
+            "packet_sha256": "48456decd6db0f5eda3c04a5e39499ad635cefdc6d7af8f1e516766bf6ad4770",
+            "handle": "S1",
+            "locator": "docs/evaluation/rs01/packets.json#counter/S1"
+          }
+        }
+      ],
+      "hypotheses": [
+        {
+          "kind": "hypothesis",
+          "text": "The buyer may need to see how the operator performs the change.",
+          "context": [
+            "S2",
+            "S1"
+          ]
+        },
+        {
+          "kind": "hypothesis",
+          "text": "The buyer may know the steps but need evidence that the required input and setup are compatible.",
+          "context": [
+            "S2",
+            "S1"
+          ]
+        }
+      ],
+      "question": "The note mentions “switching label formats during a shift”. Walk me through the last occurrence. Which input did the operator use and where, if anywhere, did they stop? What still needed a walkthrough or a technical test before the decision?",
+      "switch": [
+        {
+          "observed": "Steps break down on an already verified setup",
+          "editor_action": "Draft an operator walkthrough for the demonstration."
+        },
+        {
+          "observed": "Steps are understood but input or setup compatibility is unverified",
+          "editor_action": "Ask the technical owner to test an agreed sample and configuration before making a fit claim."
+        }
+      ],
+      "otherwise": "HOLD"
+    }
+  },
+  {
+    "case": "check",
+    "packet": {
+      "kind": "synthetic_rs01_archive",
+      "case": "check",
+      "digest": "6039326f2daea5ba6575176916ddabc1b1ce20cf971b519fbb4bd2d4a7ea32be"
+    },
+    "claims": [
+      {
+        "kind": "fact",
+        "handle": "S1",
+        "source": {
+          "packet_sha256": "6039326f2daea5ba6575176916ddabc1b1ce20cf971b519fbb4bd2d4a7ea32be",
+          "handle": "S1",
+          "locator": "docs/evaluation/rs01/packets.json#check/S1"
+        },
+        "wording": "The counter kit includes a reader and a printed sample card. Trials use the shop's sample labels.",
+        "qualifiers": [
+          "Host connection must be checked at the trial. No claim about scan speed or error reduction."
+        ],
+        "complete_lines": [
+          "The counter kit includes a reader and a printed sample card. Trials use the shop's sample labels.",
+          "Host connection must be checked at the trial. No claim about scan speed or error reduction."
+        ]
+      },
+      {
+        "kind": "observation",
+        "handle": "S2",
+        "source": {
+          "packet_sha256": "6039326f2daea5ba6575176916ddabc1b1ce20cf971b519fbb4bd2d4a7ea32be",
+          "handle": "S2",
+          "locator": "docs/evaluation/rs01/packets.json#check/S2"
+        },
+        "wording": "In three synthetic enquiry notes, two buyers asked whether a damaged label could be included.",
+        "qualifiers": [
+          "Synthetic convenience sample; no population estimate."
+        ],
+        "complete_lines": [
+          "In three synthetic enquiry notes, two buyers asked whether a damaged label could be included.",
+          "Synthetic convenience sample; no population estimate."
+        ]
+      }
+    ],
+    "measurement": {
+      "status": "archive_reference_only",
+      "contract": null,
+      "execution_authorized": false,
+      "legacy_fixture_definition": {
+        "event": "confirmed comparison request",
+        "unit": "unique eligible request",
+        "window": "21 days",
+        "deduplication": "one per request ID",
+        "eligibility": "includes the item and the buyer's requested next step"
+      }
+    },
+    "developer_coding": {
+      "input_digest": "6039326f2daea5ba6575176916ddabc1b1ce20cf971b519fbb4bd2d4a7ea32be",
+      "brief_digest": "5e0d30054f90af0c8373c5609d2c36aef978c79d83ed256da1bb9d965a1ec482",
+      "observation": {
+        "handle": "S2",
+        "focus": "a damaged label could be included",
+        "code": "test_condition"
+      },
+      "condition": {
+        "handle": "S1",
+        "qualifier": "Host connection must be checked at the trial. No claim about scan speed or error reduction.",
+        "code": "technical_check"
+      }
+    },
+    "coding_sha256": "389b233b7cf658b88c901799b704331b79ebf01c97b1b3a8a339471d3f4351e1",
+    "sprint01_question": "Ask what the buyer would bring to the counter and what they must check before trying the reader.",
+    "candidate": {
+      "status": "RESEARCH_ONLY",
+      "reason": null,
+      "method": "observed_use_vs_technical_fit",
+      "basis": [
+        {
+          "role": "coded_observation",
+          "handle": "S2",
+          "quote": "In three synthetic enquiry notes, two buyers asked whether a damaged label could be included.",
+          "source": {
+            "packet_sha256": "6039326f2daea5ba6575176916ddabc1b1ce20cf971b519fbb4bd2d4a7ea32be",
+            "handle": "S2",
+            "locator": "docs/evaluation/rs01/packets.json#check/S2"
+          }
+        },
+        {
+          "role": "commercial_boundary",
+          "handle": "S1",
+          "quote": "Host connection must be checked at the trial. No claim about scan speed or error reduction.",
+          "source": {
+            "packet_sha256": "6039326f2daea5ba6575176916ddabc1b1ce20cf971b519fbb4bd2d4a7ea32be",
+            "handle": "S1",
+            "locator": "docs/evaluation/rs01/packets.json#check/S1"
+          }
+        }
+      ],
+      "hypotheses": [
+        {
+          "kind": "hypothesis",
+          "text": "The buyer may need to see how the operator performs the change.",
+          "context": [
+            "S2",
+            "S1"
+          ]
+        },
+        {
+          "kind": "hypothesis",
+          "text": "The buyer may know the steps but need evidence that the required input and setup are compatible.",
+          "context": [
+            "S2",
+            "S1"
+          ]
+        }
+      ],
+      "question": "The note mentions “a damaged label could be included”. Walk me through the last occurrence. Which input did the operator use and where, if anywhere, did they stop? What still needed a walkthrough or a technical test before the decision?",
+      "switch": [
+        {
+          "observed": "Steps break down on an already verified setup",
+          "editor_action": "Draft an operator walkthrough for the demonstration."
+        },
+        {
+          "observed": "Steps are understood but input or setup compatibility is unverified",
+          "editor_action": "Ask the technical owner to test an agreed sample and configuration before making a fit claim."
+        }
+      ],
+      "otherwise": "HOLD"
+    }
+  }
+]

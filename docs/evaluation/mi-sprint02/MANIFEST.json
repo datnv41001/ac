@@ -1,0 +1,87 @@
+{
+  "schema": "amc.mi02.freeze/1",
+  "base_merge_80": "c4e09f500a4c7798d88aa3f534ad0687fd50494a",
+  "candidate": "fb3e06f792ab3c81a204a460c2ce9bdea52766bc",
+  "candidate_tree": "aef04da43c0edc566648839eeb21b476a321326e",
+  "production_baseline": "WF-03 unchanged",
+  "model_invocations": 0,
+  "holdout": {
+    "executed": 0,
+    "planned": 12,
+    "fixture_commitment": null,
+    "status": "awaiting reviewer after candidate freeze",
+    "single_AI_review": "exploratory",
+    "promotion": false
+  },
+  "synthetic_smoke_cards": {
+    "bench-gauge": {
+      "input_digest": "7cee65afb2009328ae7c6f319135db0ba83878fb75406b65e9e4a288cc85f7a8",
+      "brief_digest": "7aeadd3da374f516bd36d8c94e8f3697dfb42fa2ca7f285a5ef0360a1e38fc5c",
+      "observation": {
+        "handle": "F3",
+        "focus": "đổi đầu dò",
+        "code": "operation_change"
+      },
+      "condition": {
+        "handle": "F2",
+        "qualifier": "Chỉ kiểm tương thích với đầu dò được mang đến.",
+        "code": "technical_check"
+      }
+    },
+    "bin-divider": {
+      "input_digest": "367a204aadc1c809935ea21d4e4e6332c6c2e6a513517a6ccda9b1f4594f0da3",
+      "brief_digest": "d470e5358d5d49ca435cfc613ccaad38c9bbbf65f418b4ff923d2c42c56b5456",
+      "observation": {
+        "handle": "F2",
+        "focus": "thiếu kích thước ô",
+        "code": "missing_input"
+      },
+      "condition": {
+        "handle": "F3",
+        "qualifier": "Kích thước lắp đặt phải được bên mua xác nhận.",
+        "code": "decision_owner"
+      }
+    }
+  },
+  "checks": {
+    "base": {
+      "tests": 853,
+      "errors": 0,
+      "skipped": 333,
+      "failures": 0,
+      "passed": 520,
+      "seconds": 418.387
+    },
+    "focused": {
+      "tests": 30,
+      "errors": 0,
+      "skipped": 0,
+      "failures": 0,
+      "passed": 30,
+      "seconds": 14.129
+    },
+    "final": {
+      "tests": 870,
+      "errors": 0,
+      "skipped": 333,
+      "failures": 0,
+      "passed": 537,
+      "seconds": 408.831
+    }
+  },
+  "database": "Synthetic SQLite. PostgreSQL role tests skipped.",
+  "receipt": "REVIEW-RECEIPT.json",
+  "files_sha256": {
+    "HANDOFF.md": "36ca1f0944c89b26f3cbde8f7dbeb78ad8a04b2bda8ba772acae1c1697b5fcf8",
+    "docs/evaluation/mi-sprint02/README.md": "fbc450905e347be21c90c55a9a3d3ed1631193290c4c5a5e55c9ed5a7bdce8bf",
+    "docs/evaluation/mi-sprint02/REVIEW-RECEIPT.json": "9a9638395632cc21d54ecb4fa7749e6eeadcd14c6c65b1d1fde3e7983a4dedd7",
+    "docs/evaluation/mi-sprint02/SHADOW.md": "0267dccdc10de0359b231d9679bf1be53b6aec507a4222efa75d34690df83610",
+    "docs/evaluation/mi-sprint02/archive-regression.json": "9af2a35b3921edb78ea908cba2797702bd49834b9e486a1c92470776d616228d",
+    "docs/evaluation/mi-sprint02/bench-gauge.json": "e769985ceb8827e0de5a8732d8b30818c4711b6372c73f5b84c98d7f864b6974",
+    "docs/evaluation/mi-sprint02/bin-divider.json": "883e59fc803348eb8c38364985f003fc5e2d9fb3f5ff335ddcffbb9db60fc43f",
+    "docs/evaluation/mi-sprint02/focused.xml": "9ffd450cd8bd0592665439cce26efcbaffaff0be72768248d580b04dd3372de1",
+    "scripts/wf03_shadow.py": "aff5318d982e976e180edb003fe1bb4039f41879207b338574426271ccd38bdc",
+    "scripts/wf03_shadow_regression.py": "d540f99b32028f2ddc516ce122d04dd81e94d39ff75cad8971bc7478373953a8",
+    "tests/test_wf03_shadow.py": "f710b068fbd3cce95fea182e6d806e3c9c76e07334b540c74e2d4c128cc9befb"
+  }
+}

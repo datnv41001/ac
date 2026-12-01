@@ -1,0 +1,369 @@
+{
+  "D0": {
+    "schema": "amc.wf03-shadow/2",
+    "manifest": {
+      "kind": "rechecked_manifest",
+      "id": "808ff21b-730e-41e1-9594-56b1d85fd5d6",
+      "digest": "367a204aadc1c809935ea21d4e4e6332c6c2e6a513517a6ccda9b1f4594f0da3"
+    },
+    "brief_digest": "d470e5358d5d49ca435cfc613ccaad38c9bbbf65f418b4ff923d2c42c56b5456",
+    "claims": [
+      {
+        "kind": "fact",
+        "handle": "F1",
+        "source": {
+          "claim_revision": "54588048-ed49-49bf-8216-e447c86d97d3",
+          "source_revision": "3b4cb491-3c9b-4428-8493-a4058ada25d0",
+          "source_digest": "ddb294eafa85f3e08f848a21aa6d1d0e1fbfded513cb138ff6dce25c31327be6",
+          "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+        },
+        "wording": "VND 215000 / 1 box (tax included)",
+        "qualifiers": [
+          "Xác nhận số lượng trước khi đặt."
+        ],
+        "complete_lines": [
+          "Giá tham khảo: 215.000 VND / 1 hộp, đã gồm thuế.",
+          "Đơn tối thiểu: 1 hộp.",
+          "Áp dụng từ 1 hộp.",
+          "Số lượng đối chiếu: 1 hộp.",
+          "Xác nhận số lượng trước khi đặt."
+        ]
+      },
+      {
+        "kind": "fact",
+        "handle": "F2",
+        "source": {
+          "claim_revision": "f440ee77-ee35-42d8-bde5-2528f9d70e61",
+          "source_revision": "cf78242c-7512-4e68-bb4b-7e44854c03a6",
+          "source_digest": "001b338069f9e49e9eca41739578b171c075da2f81f08ab81e186cae7f661c27",
+          "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+        },
+        "wording": "Hai phiếu hỏi giá còn thiếu kích thước ô.",
+        "qualifiers": [
+          "Mẫu tổng hợp giới hạn."
+        ],
+        "complete_lines": [
+          "Hai phiếu hỏi giá còn thiếu kích thước ô.",
+          "Mẫu tổng hợp giới hạn."
+        ]
+      },
+      {
+        "kind": "fact",
+        "handle": "F3",
+        "source": {
+          "claim_revision": "ff5de042-d26b-45be-aedf-4bb5c0492f8a",
+          "source_revision": "638b3b64-bf13-4171-946e-a410e3f0ad7a",
+          "source_digest": "9b12dc18af49cf19279fdc09c9626b9bed4b452f83d8a9d5623f2bc537b52324",
+          "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+        },
+        "wording": "Phiếu hỏi giá nhận kích thước ô và số hộp.",
+        "qualifiers": [
+          "Kích thước lắp đặt phải được bên mua xác nhận."
+        ],
+        "complete_lines": [
+          "Phiếu hỏi giá nhận kích thước ô và số hộp.",
+          "Kích thước lắp đặt phải được bên mua xác nhận."
+        ]
+      }
+    ],
+    "measurement": {
+      "status": "no_approved_primary",
+      "contract": null,
+      "execution_authorized": false
+    },
+    "studio": {
+      "research": {
+        "buyer_problem": "Cần tìm hiểu điều gì khiến Phụ trách mua hàng kho phụ tùng còn do dự khi chọn Bộ vách chia ô kho?",
+        "research_question": "Trong lần mua gần nhất, Phụ trách mua hàng kho phụ tùng đã so sánh Bộ vách chia ô kho với phương án nào?",
+        "evidence": "Giá tham khảo: 215.000 VND / 1 hộp, đã gồm thuế. Đơn tối thiểu: 1 hộp. Áp dụng từ 1 hộp. Số lượng đối chiếu: 1 hộp. Xác nhận số lượng trước khi đặt.\nHai phiếu hỏi giá còn thiếu kích thước ô. Mẫu tổng hợp giới hạn.\nPhiếu hỏi giá nhận kích thước ô và số hộp. Kích thước lắp đặt phải được bên mua xác nhận.",
+        "hypothesis": "Giả thuyết cần thử: làm rõ điều kiện của Bộ vách chia ô kho giúp Phụ trách mua hàng kho phụ tùng chọn bước tiếp theo."
+      },
+      "strategy": {
+        "positioning": "Đề xuất định vị Bộ vách chia ô kho qua quy cách có thể đối chiếu.",
+        "channel_choice": "web",
+        "rationale": "Thử trên web vì đây là kênh nằm trong phạm vi được duyệt.",
+        "execution": "Soạn hai phiên bản giới thiệu Bộ vách chia ô kho trên web, giữ nguyên điều kiện và đo cùng một hành động."
+      },
+      "measurement": {
+        "test_hypothesis": "So sánh bản trình bày dữ kiện trước và sau lời mời hành động trên cùng nhóm khách.",
+        "measurable_action": "Yêu cầu báo giá",
+        "measurement_method": "Theo dõi số yêu cầu hoàn tất trên lượt vào trang. Đối chiếu mã yêu cầu khi bộ phận phụ trách tiếp nhận."
+      }
+    },
+    "analysis": {
+      "status": "BASELINE",
+      "reason": null,
+      "method": null,
+      "basis": [],
+      "hypotheses": [
+        {
+          "kind": "hypothesis",
+          "text": "Giả thuyết cần thử: làm rõ điều kiện của Bộ vách chia ô kho giúp Phụ trách mua hàng kho phụ tùng chọn bước tiếp theo.",
+          "context": []
+        }
+      ],
+      "question": "Trong lần mua gần nhất, Phụ trách mua hàng kho phụ tùng đã so sánh Bộ vách chia ô kho với phương án nào?",
+      "switch": [],
+      "otherwise": "HOLD"
+    },
+    "handoff": {
+      "status": "internal_analysis_only",
+      "execution_authorized": false,
+      "next_owner": "Studio editor and independent QA"
+    }
+  },
+  "D1": {
+    "schema": "amc.wf03-shadow/2",
+    "manifest": {
+      "kind": "rechecked_manifest",
+      "id": "808ff21b-730e-41e1-9594-56b1d85fd5d6",
+      "digest": "367a204aadc1c809935ea21d4e4e6332c6c2e6a513517a6ccda9b1f4594f0da3"
+    },
+    "brief_digest": "d470e5358d5d49ca435cfc613ccaad38c9bbbf65f418b4ff923d2c42c56b5456",
+    "claims": [
+      {
+        "kind": "fact",
+        "handle": "F1",
+        "source": {
+          "claim_revision": "54588048-ed49-49bf-8216-e447c86d97d3",
+          "source_revision": "3b4cb491-3c9b-4428-8493-a4058ada25d0",
+          "source_digest": "ddb294eafa85f3e08f848a21aa6d1d0e1fbfded513cb138ff6dce25c31327be6",
+          "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+        },
+        "wording": "VND 215000 / 1 box (tax included)",
+        "qualifiers": [
+          "Xác nhận số lượng trước khi đặt."
+        ],
+        "complete_lines": [
+          "Giá tham khảo: 215.000 VND / 1 hộp, đã gồm thuế.",
+          "Đơn tối thiểu: 1 hộp.",
+          "Áp dụng từ 1 hộp.",
+          "Số lượng đối chiếu: 1 hộp.",
+          "Xác nhận số lượng trước khi đặt."
+        ]
+      },
+      {
+        "kind": "fact",
+        "handle": "F2",
+        "source": {
+          "claim_revision": "f440ee77-ee35-42d8-bde5-2528f9d70e61",
+          "source_revision": "cf78242c-7512-4e68-bb4b-7e44854c03a6",
+          "source_digest": "001b338069f9e49e9eca41739578b171c075da2f81f08ab81e186cae7f661c27",
+          "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+        },
+        "wording": "Hai phiếu hỏi giá còn thiếu kích thước ô.",
+        "qualifiers": [
+          "Mẫu tổng hợp giới hạn."
+        ],
+        "complete_lines": [
+          "Hai phiếu hỏi giá còn thiếu kích thước ô.",
+          "Mẫu tổng hợp giới hạn."
+        ]
+      },
+      {
+        "kind": "fact",
+        "handle": "F3",
+        "source": {
+          "claim_revision": "ff5de042-d26b-45be-aedf-4bb5c0492f8a",
+          "source_revision": "638b3b64-bf13-4171-946e-a410e3f0ad7a",
+          "source_digest": "9b12dc18af49cf19279fdc09c9626b9bed4b452f83d8a9d5623f2bc537b52324",
+          "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+        },
+        "wording": "Phiếu hỏi giá nhận kích thước ô và số hộp.",
+        "qualifiers": [
+          "Kích thước lắp đặt phải được bên mua xác nhận."
+        ],
+        "complete_lines": [
+          "Phiếu hỏi giá nhận kích thước ô và số hộp.",
+          "Kích thước lắp đặt phải được bên mua xác nhận."
+        ]
+      }
+    ],
+    "measurement": {
+      "status": "no_approved_primary",
+      "contract": null,
+      "execution_authorized": false
+    },
+    "studio": {
+      "research": {
+        "buyer_problem": "Cần tìm hiểu điều gì khiến Phụ trách mua hàng kho phụ tùng còn do dự khi chọn Bộ vách chia ô kho?",
+        "research_question": "Ghi chú có đoạn “thiếu kích thước ô”. Trên phiếu gần nhất, thông tin nào đã có và ai giữ bước kế tiếp?",
+        "evidence": "Giá tham khảo: 215.000 VND / 1 hộp, đã gồm thuế. Đơn tối thiểu: 1 hộp. Áp dụng từ 1 hộp. Số lượng đối chiếu: 1 hộp. Xác nhận số lượng trước khi đặt.\nHai phiếu hỏi giá còn thiếu kích thước ô. Mẫu tổng hợp giới hạn.\nPhiếu hỏi giá nhận kích thước ô và số hộp. Kích thước lắp đặt phải được bên mua xác nhận.",
+        "hypothesis": "Người mua có thể thiếu đầu vào để hoàn tất yêu cầu.\nĐầu vào có thể đã đủ, nhưng quyết định còn chờ người có quyền."
+      },
+      "strategy": {
+        "positioning": "Đề xuất định vị Bộ vách chia ô kho qua quy cách có thể đối chiếu.",
+        "channel_choice": "web",
+        "rationale": "Thử trên web vì đây là kênh nằm trong phạm vi được duyệt.",
+        "execution": "Soạn hai phiên bản giới thiệu Bộ vách chia ô kho trên web, giữ nguyên điều kiện và đo cùng một hành động."
+      },
+      "measurement": {
+        "test_hypothesis": "So sánh bản trình bày dữ kiện trước và sau lời mời hành động trên cùng nhóm khách.",
+        "measurable_action": "Yêu cầu báo giá",
+        "measurement_method": "Theo dõi số yêu cầu hoàn tất trên lượt vào trang. Đối chiếu mã yêu cầu khi bộ phận phụ trách tiếp nhận."
+      }
+    },
+    "analysis": {
+      "status": "RESEARCH_ONLY",
+      "reason": null,
+      "method": "input_vs_authority",
+      "basis": [
+        {
+          "role": "coded_observation",
+          "handle": "F2",
+          "quote": "Hai phiếu hỏi giá còn thiếu kích thước ô.",
+          "source": {
+            "claim_revision": "f440ee77-ee35-42d8-bde5-2528f9d70e61",
+            "source_revision": "cf78242c-7512-4e68-bb4b-7e44854c03a6",
+            "source_digest": "001b338069f9e49e9eca41739578b171c075da2f81f08ab81e186cae7f661c27",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          }
+        },
+        {
+          "role": "commercial_boundary",
+          "handle": "F3",
+          "quote": "Kích thước lắp đặt phải được bên mua xác nhận.",
+          "source": {
+            "claim_revision": "ff5de042-d26b-45be-aedf-4bb5c0492f8a",
+            "source_revision": "638b3b64-bf13-4171-946e-a410e3f0ad7a",
+            "source_digest": "9b12dc18af49cf19279fdc09c9626b9bed4b452f83d8a9d5623f2bc537b52324",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          }
+        }
+      ],
+      "hypotheses": [
+        {
+          "kind": "hypothesis",
+          "text": "Người mua có thể thiếu đầu vào để hoàn tất yêu cầu.",
+          "context": [
+            "F2",
+            "F3"
+          ]
+        },
+        {
+          "kind": "hypothesis",
+          "text": "Đầu vào có thể đã đủ, nhưng quyết định còn chờ người có quyền.",
+          "context": [
+            "F2",
+            "F3"
+          ]
+        }
+      ],
+      "question": "Ghi chú có đoạn “thiếu kích thước ô”. Trên phiếu gần nhất, thông tin nào đã có và ai giữ bước kế tiếp?",
+      "switch": [
+        {
+          "observed": "Thiếu đầu vào trên phiếu",
+          "editor_action": "Soạn ví dụ thu thập thông tin."
+        },
+        {
+          "observed": "Phiếu đủ nhưng chờ quyết định",
+          "editor_action": "Chuyển yêu cầu xác nhận cho người có quyền."
+        }
+      ],
+      "otherwise": "HOLD"
+    },
+    "handoff": {
+      "status": "internal_analysis_only",
+      "execution_authorized": false,
+      "next_owner": "Studio editor and independent QA"
+    }
+  },
+  "diff": [
+    {
+      "path": "/studio/research/research_question",
+      "before": "Trong lần mua gần nhất, Phụ trách mua hàng kho phụ tùng đã so sánh Bộ vách chia ô kho với phương án nào?",
+      "after": "Ghi chú có đoạn “thiếu kích thước ô”. Trên phiếu gần nhất, thông tin nào đã có và ai giữ bước kế tiếp?"
+    },
+    {
+      "path": "/studio/research/hypothesis",
+      "before": "Giả thuyết cần thử: làm rõ điều kiện của Bộ vách chia ô kho giúp Phụ trách mua hàng kho phụ tùng chọn bước tiếp theo.",
+      "after": "Người mua có thể thiếu đầu vào để hoàn tất yêu cầu.\nĐầu vào có thể đã đủ, nhưng quyết định còn chờ người có quyền."
+    },
+    {
+      "path": "/analysis/status",
+      "before": "BASELINE",
+      "after": "RESEARCH_ONLY"
+    },
+    {
+      "path": "/analysis/method",
+      "before": null,
+      "after": "input_vs_authority"
+    },
+    {
+      "path": "/analysis/basis",
+      "before": [],
+      "after": [
+        {
+          "role": "coded_observation",
+          "handle": "F2",
+          "quote": "Hai phiếu hỏi giá còn thiếu kích thước ô.",
+          "source": {
+            "claim_revision": "f440ee77-ee35-42d8-bde5-2528f9d70e61",
+            "source_revision": "cf78242c-7512-4e68-bb4b-7e44854c03a6",
+            "source_digest": "001b338069f9e49e9eca41739578b171c075da2f81f08ab81e186cae7f661c27",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          }
+        },
+        {
+          "role": "commercial_boundary",
+          "handle": "F3",
+          "quote": "Kích thước lắp đặt phải được bên mua xác nhận.",
+          "source": {
+            "claim_revision": "ff5de042-d26b-45be-aedf-4bb5c0492f8a",
+            "source_revision": "638b3b64-bf13-4171-946e-a410e3f0ad7a",
+            "source_digest": "9b12dc18af49cf19279fdc09c9626b9bed4b452f83d8a9d5623f2bc537b52324",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          }
+        }
+      ]
+    },
+    {
+      "path": "/analysis/hypotheses",
+      "before": [
+        {
+          "kind": "hypothesis",
+          "text": "Giả thuyết cần thử: làm rõ điều kiện của Bộ vách chia ô kho giúp Phụ trách mua hàng kho phụ tùng chọn bước tiếp theo.",
+          "context": []
+        }
+      ],
+      "after": [
+        {
+          "kind": "hypothesis",
+          "text": "Người mua có thể thiếu đầu vào để hoàn tất yêu cầu.",
+          "context": [
+            "F2",
+            "F3"
+          ]
+        },
+        {
+          "kind": "hypothesis",
+          "text": "Đầu vào có thể đã đủ, nhưng quyết định còn chờ người có quyền.",
+          "context": [
+            "F2",
+            "F3"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/analysis/question",
+      "before": "Trong lần mua gần nhất, Phụ trách mua hàng kho phụ tùng đã so sánh Bộ vách chia ô kho với phương án nào?",
+      "after": "Ghi chú có đoạn “thiếu kích thước ô”. Trên phiếu gần nhất, thông tin nào đã có và ai giữ bước kế tiếp?"
+    },
+    {
+      "path": "/analysis/switch",
+      "before": [],
+      "after": [
+        {
+          "observed": "Thiếu đầu vào trên phiếu",
+          "editor_action": "Soạn ví dụ thu thập thông tin."
+        },
+        {
+          "observed": "Phiếu đủ nhưng chờ quyết định",
+          "editor_action": "Chuyển yêu cầu xác nhận cho người có quyền."
+        }
+      ]
+    }
+  ],
+  "coding_digest": "e8113439f726603a9a8593119ac80a29953580a823d74829f9004cb9964ec792"
+}
