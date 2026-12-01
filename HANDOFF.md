@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**Sprint 03 đã được duyệt đóng nghiên cứu nội bộ.** [Kết quả 32/32 và digest hồ sơ reviewer](docs/evaluation/mi-sprint03/CLOSURE.md). WF-03 giữ baseline.
+
 **MI Sprint 03 · D2.1 chờ reviewer.** [20 trường đã sửa, quyền đo và protocol coding](docs/evaluation/mi-sprint03/revision-21/README.md). #81 đã merge nghiên cứu nội bộ với verdict Sprint 02 INCONCLUSIVE. Điểm 13/16 Research và 13/16 Strategy thuộc D2. Reviewer sẽ chấm D2.1 riêng.
 
 **Marketing Intelligence Sprint 03 · chờ chấm D2.** Đọc [tám bản Strategy cho editor và bốn giá r2](docs/evaluation/mi-sprint03/README.md). [Hồ sơ Sprint 02](docs/evaluation/mi-sprint03/SPRINT02-CLOSURE.md) ghi verdict INCONCLUSIVE. D2 là candidate nghiên cứu riêng, WF-03 tiếp tục dùng baseline. Sổ nghiệm thu là 4 static editorial, 0 runtime và 0 business-accepted.
