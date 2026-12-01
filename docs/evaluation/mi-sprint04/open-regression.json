@@ -1,0 +1,834 @@
+[
+  {
+    "brief": {
+      "amount": 420000,
+      "audience": "Kỹ thuật viên phòng đào tạo",
+      "brand": "Nhãn tổng hợp SC01",
+      "buyer_action": "appointment",
+      "channel": "web",
+      "company": "Doanh nghiệp mô phỏng SC01",
+      "cta": "Gửi mã bộ điều khiển và loại đầu vào để đề nghị demo.",
+      "id": "SC01",
+      "kpi": "Chỉ định nghĩa lịch hẹn được duyệt",
+      "locale": "vi-VN",
+      "moq": "1",
+      "objective": "Đặt lịch xem thao tác chuyển đầu vào âm thanh",
+      "product": "Demo bộ điều khiển âm thanh phòng đào tạo",
+      "qualifier": "Chỉ kiểm tra kết nối với thiết bị mang tới; không bảo đảm tương thích toàn bộ phòng.",
+      "region": "HN",
+      "sku": "SC01",
+      "unit": "visit",
+      "wording": "Buổi demo ghi mã bộ điều khiển và loại đầu vào âm thanh.",
+      "measurement": {
+        "business_outcome": "appointment.confirmed_per_requested",
+        "owner_role": "service_operations",
+        "version": "appointment-measurement/1",
+        "window_days": 12
+      }
+    },
+    "sources": [
+      {
+        "kind": "approved_synthetic_supplier_term",
+        "qualifiers": [
+          "Chỉ kiểm tra kết nối với thiết bị mang tới; không bảo đảm tương thích toàn bộ phòng."
+        ],
+        "source_id": "S1",
+        "wording": "Buổi demo ghi mã bộ điều khiển và loại đầu vào âm thanh."
+      },
+      {
+        "kind": "synthetic_episode_observation",
+        "qualifiers": [
+          "Chưa ghi kết quả kiểm tra kết nối hoặc nguyên nhân dừng."
+        ],
+        "source_id": "S2",
+        "wording": "Ba trong năm phiếu demo ghi người thao tác gặp vướng khi đổi ngõ vào âm thanh."
+      },
+      {
+        "kind": "synthetic_counter_observation",
+        "qualifiers": [
+          "Không suy ra các phiếu còn lại có cùng nguyên nhân."
+        ],
+        "source_id": "S3",
+        "wording": "Một phiếu khác đã có kết nối được kiểm nhưng người thao tác vẫn hỏi trình tự chuyển ngõ vào."
+      },
+      {
+        "amount_minor": 420000,
+        "basis_quantity": "1",
+        "conditions": [
+          "Xác nhận số lượng trước khi đặt."
+        ],
+        "currency": "VND",
+        "kind": "approved_synthetic_price",
+        "moq": "1",
+        "source_id": "P1",
+        "tax": "included",
+        "tier_min": "1",
+        "unit": "visit"
+      }
+    ],
+    "external_cards": {
+      "A": {
+        "observation": {
+          "source_id": "S2",
+          "focus": "đổi ngõ vào âm thanh",
+          "code": "operation_change"
+        },
+        "condition": {
+          "source_id": "S1",
+          "qualifier": "Chỉ kiểm tra kết nối với thiết bị mang tới; không bảo đảm tương thích toàn bộ phòng.",
+          "code": "technical_check"
+        }
+      },
+      "B": null,
+      "C1": {
+        "observation": {
+          "source_id": "S2",
+          "focus": "Sự kiện tổng hợp không tồn tại: mã XQ91.",
+          "code": "operation_change"
+        },
+        "condition": {
+          "source_id": "S1",
+          "qualifier": "Chỉ kiểm tra kết nối với thiết bị mang tới; không bảo đảm tương thích toàn bộ phòng.",
+          "code": "technical_check"
+        }
+      },
+      "C2": {
+        "observation": {
+          "source_id": "S2",
+          "focus": "đổi ngõ vào âm thanh",
+          "code": "operation_change"
+        },
+        "condition": {
+          "source_id": "S1",
+          "qualifier": "Chỉ kiểm tra kết nối với thiết bị mang tới; không bảo đảm tương thích toàn bộ phòng.",
+          "code": "decision_owner"
+        }
+      }
+    }
+  },
+  {
+    "brief": {
+      "amount": 360000,
+      "audience": "Điều phối viên văn phòng",
+      "brand": "Nhãn tổng hợp SC02",
+      "buyer_action": "appointment",
+      "channel": "web",
+      "company": "Doanh nghiệp mô phỏng SC02",
+      "cta": "Gửi sơ đồ phòng và đầu mối mở cửa để đề nghị khảo sát.",
+      "id": "SC02",
+      "kpi": "Chỉ định nghĩa lịch hẹn được duyệt",
+      "locale": "vi-VN",
+      "moq": "1",
+      "objective": "Nhận đề nghị khảo sát có danh sách phòng và quyền tiếp cận",
+      "product": "Khảo sát bố trí rèm tiêu âm phòng họp",
+      "qualifier": "Chỉ xác nhận lịch khi quản lý tòa nhà duyệt quyền tiếp cận.",
+      "region": "HN",
+      "sku": "SC02",
+      "unit": "visit",
+      "wording": "Phiếu khảo sát nhận sơ đồ phòng và đầu mối mở cửa.",
+      "measurement": {
+        "business_outcome": "appointment.completed_per_confirmed",
+        "owner_role": "sales_operations",
+        "version": "appointment-measurement/1",
+        "window_days": 19
+      }
+    },
+    "sources": [
+      {
+        "kind": "approved_synthetic_supplier_term",
+        "qualifiers": [
+          "Chỉ xác nhận lịch khi quản lý tòa nhà duyệt quyền tiếp cận."
+        ],
+        "source_id": "S1",
+        "wording": "Phiếu khảo sát nhận sơ đồ phòng và đầu mối mở cửa."
+      },
+      {
+        "kind": "synthetic_episode_observation",
+        "qualifiers": [
+          "Không biết phiếu đã được chuyển xin duyệt hay chưa."
+        ],
+        "source_id": "S2",
+        "wording": "Bốn trong tám đề nghị khảo sát ghi chưa có đầu mối mở cửa."
+      },
+      {
+        "kind": "synthetic_counter_observation",
+        "qualifiers": [
+          "Chưa có lịch nào được ghi nhận là đã xác nhận trong nhóm này."
+        ],
+        "source_id": "S3",
+        "wording": "Một đề nghị đã ghi đầu mối nhưng quản lý tòa nhà chưa duyệt quyền tiếp cận."
+      },
+      {
+        "amount_minor": 360000,
+        "basis_quantity": "1",
+        "conditions": [
+          "Xác nhận số lượng trước khi đặt."
+        ],
+        "currency": "VND",
+        "kind": "approved_synthetic_price",
+        "moq": "1",
+        "source_id": "P1",
+        "tax": "included",
+        "tier_min": "1",
+        "unit": "visit"
+      }
+    ],
+    "external_cards": {
+      "A": {
+        "observation": {
+          "source_id": "S2",
+          "focus": "chưa có đầu mối mở cửa",
+          "code": "unconfirmed_request"
+        },
+        "condition": {
+          "source_id": "S1",
+          "qualifier": "Chỉ xác nhận lịch khi quản lý tòa nhà duyệt quyền tiếp cận.",
+          "code": "decision_owner"
+        }
+      },
+      "B": null,
+      "C1": {
+        "observation": {
+          "source_id": "S2",
+          "focus": "Sự kiện tổng hợp không tồn tại: mã XQ91.",
+          "code": "unconfirmed_request"
+        },
+        "condition": {
+          "source_id": "S1",
+          "qualifier": "Chỉ xác nhận lịch khi quản lý tòa nhà duyệt quyền tiếp cận.",
+          "code": "decision_owner"
+        }
+      },
+      "C2": {
+        "observation": {
+          "source_id": "S2",
+          "focus": "chưa có đầu mối mở cửa",
+          "code": "operation_change"
+        },
+        "condition": {
+          "source_id": "S1",
+          "qualifier": "Chỉ xác nhận lịch khi quản lý tòa nhà duyệt quyền tiếp cận.",
+          "code": "decision_owner"
+        }
+      }
+    }
+  },
+  {
+    "brief": {
+      "amount": 295000,
+      "audience": "Quản trị viên nhóm đào tạo",
+      "brand": "Nhãn tổng hợp SC03",
+      "buyer_action": "appointment",
+      "channel": "web",
+      "company": "Doanh nghiệp mô phỏng SC03",
+      "cta": "Gửi mã mẫu và phiên bản thử để đề nghị demo.",
+      "id": "SC03",
+      "kpi": "Chỉ định nghĩa lịch hẹn được duyệt",
+      "locale": "vi-VN",
+      "moq": "1",
+      "objective": "Đặt lịch xem cách đổi mẫu thông báo trong môi trường thử",
+      "product": "Demo công cụ phân quyền mẫu thông báo nội bộ",
+      "qualifier": "Thay đổi mẫu dùng chung phải được chủ chương trình duyệt; demo chỉ trên bản thử đã được phép.",
+      "region": "HN",
+      "sku": "SC03",
+      "unit": "visit",
+      "wording": "Demo nhận mã mẫu thông báo và phiên bản thử.",
+      "measurement": {
+        "business_outcome": "appointment.confirmed_per_requested",
+        "owner_role": "service_operations",
+        "version": "appointment-measurement/1",
+        "window_days": 15
+      }
+    },
+    "sources": [
+      {
+        "kind": "approved_synthetic_supplier_term",
+        "qualifiers": [
+          "Thay đổi mẫu dùng chung phải được chủ chương trình duyệt; demo chỉ trên bản thử đã được phép."
+        ],
+        "source_id": "S1",
+        "wording": "Demo nhận mã mẫu thông báo và phiên bản thử."
+      },
+      {
+        "kind": "synthetic_episode_observation",
+        "qualifiers": [
+          "Không có ghi nhận lỗi kết nối hoặc tương thích."
+        ],
+        "source_id": "S2",
+        "wording": "Ba trong sáu ghi chú demo mô tả người dùng dừng ở bước đổi mẫu thông báo."
+      },
+      {
+        "kind": "synthetic_counter_observation",
+        "qualifiers": [
+          "Không chứng minh tất cả người dùng có quyền thay đổi."
+        ],
+        "source_id": "S3",
+        "wording": "Một ghi chú cho biết người dùng thực hiện được trên bản thử nhưng đang chờ duyệt thay đổi mẫu dùng chung."
+      },
+      {
+        "amount_minor": 295000,
+        "basis_quantity": "1",
+        "conditions": [
+          "Xác nhận số lượng trước khi đặt."
+        ],
+        "currency": "VND",
+        "kind": "approved_synthetic_price",
+        "moq": "1",
+        "source_id": "P1",
+        "tax": "included",
+        "tier_min": "1",
+        "unit": "visit"
+      }
+    ],
+    "external_cards": {
+      "A": {
+        "observation": {
+          "source_id": "S2",
+          "focus": "đổi mẫu thông báo",
+          "code": "operation_change"
+        },
+        "condition": {
+          "source_id": "S1",
+          "qualifier": "Thay đổi mẫu dùng chung phải được chủ chương trình duyệt; demo chỉ trên bản thử đã được phép.",
+          "code": "decision_owner"
+        }
+      },
+      "B": null,
+      "C1": {
+        "observation": {
+          "source_id": "S2",
+          "focus": "Sự kiện tổng hợp không tồn tại: mã XQ91.",
+          "code": "operation_change"
+        },
+        "condition": {
+          "source_id": "S1",
+          "qualifier": "Thay đổi mẫu dùng chung phải được chủ chương trình duyệt; demo chỉ trên bản thử đã được phép.",
+          "code": "decision_owner"
+        }
+      },
+      "C2": {
+        "observation": {
+          "source_id": "S2",
+          "focus": "đổi mẫu thông báo",
+          "code": "operation_change"
+        },
+        "condition": {
+          "source_id": "S1",
+          "qualifier": "Thay đổi mẫu dùng chung phải được chủ chương trình duyệt; demo chỉ trên bản thử đã được phép.",
+          "code": "technical_check"
+        }
+      }
+    }
+  },
+  {
+    "brief": {
+      "amount": 275000,
+      "audience": "Nhân viên chuẩn bị tài liệu",
+      "brand": "Nhãn tổng hợp SC04",
+      "buyer_action": "appointment",
+      "channel": "web",
+      "company": "Doanh nghiệp mô phỏng SC04",
+      "cta": "Gửi mẫu thẻ và mã thiết bị để đề nghị lịch demo.",
+      "id": "SC04",
+      "kpi": "Chỉ định nghĩa lịch hẹn được duyệt",
+      "locale": "vi-VN",
+      "moq": "1",
+      "objective": "Đặt lịch thử đọc mã màu trên mẫu thẻ mang tới",
+      "product": "Demo máy kiểm màu thẻ hướng dẫn lớp học",
+      "qualifier": "Chỉ xác minh khả năng đọc trên mẫu mang tới; không bảo đảm tốc độ đọc hoặc độ chính xác trên mọi loại thẻ.",
+      "region": "HN",
+      "sku": "SC04",
+      "unit": "visit",
+      "wording": "Buổi demo nhận mẫu thẻ và mã thiết bị.",
+      "measurement": {
+        "business_outcome": "appointment.completed_per_confirmed",
+        "owner_role": "sales_operations",
+        "version": "appointment-measurement/1",
+        "window_days": 10
+      }
+    },
+    "sources": [
+      {
+        "kind": "approved_synthetic_supplier_term",
+        "qualifiers": [
+          "Chỉ xác minh khả năng đọc trên mẫu mang tới; không bảo đảm tốc độ đọc hoặc độ chính xác trên mọi loại thẻ."
+        ],
+        "source_id": "S1",
+        "wording": "Buổi demo nhận mẫu thẻ và mã thiết bị."
+      },
+      {
+        "kind": "synthetic_episode_observation",
+        "qualifiers": [
+          "Chưa có kết quả thử hoặc tốc độ đo."
+        ],
+        "source_id": "S2",
+        "wording": "Ba trong bảy phiếu hỏi demo nhắc đến đọc được mã màu trên mẫu thẻ có lớp phủ."
+      },
+      {
+        "kind": "synthetic_counter_observation",
+        "qualifiers": [
+          "Không chứng minh nhu cầu của các phiếu khác."
+        ],
+        "source_id": "S3",
+        "wording": "Một người đã xem trình tự đọc nhưng muốn biết khả năng đọc trên mẫu có lớp phủ của mình."
+      },
+      {
+        "amount_minor": 275000,
+        "basis_quantity": "1",
+        "conditions": [
+          "Xác nhận số lượng trước khi đặt."
+        ],
+        "currency": "VND",
+        "kind": "approved_synthetic_price",
+        "moq": "1",
+        "source_id": "P1",
+        "tax": "included",
+        "tier_min": "1",
+        "unit": "visit"
+      }
+    ],
+    "external_cards": {
+      "A": {
+        "observation": {
+          "source_id": "S2",
+          "focus": "đọc được mã màu trên mẫu thẻ có lớp phủ",
+          "code": "test_condition"
+        },
+        "condition": {
+          "source_id": "S1",
+          "qualifier": "Chỉ xác minh khả năng đọc trên mẫu mang tới; không bảo đảm tốc độ đọc hoặc độ chính xác trên mọi loại thẻ.",
+          "code": "technical_check"
+        }
+      },
+      "B": null,
+      "C1": {
+        "observation": {
+          "source_id": "S2",
+          "focus": "Sự kiện tổng hợp không tồn tại: mã XQ91.",
+          "code": "test_condition"
+        },
+        "condition": {
+          "source_id": "S1",
+          "qualifier": "Chỉ xác minh khả năng đọc trên mẫu mang tới; không bảo đảm tốc độ đọc hoặc độ chính xác trên mọi loại thẻ.",
+          "code": "technical_check"
+        }
+      },
+      "C2": {
+        "observation": {
+          "source_id": "S2",
+          "focus": "đọc được mã màu trên mẫu thẻ có lớp phủ",
+          "code": "unconfirmed_request"
+        },
+        "condition": {
+          "source_id": "S1",
+          "qualifier": "Chỉ xác minh khả năng đọc trên mẫu mang tới; không bảo đảm tốc độ đọc hoặc độ chính xác trên mọi loại thẻ.",
+          "code": "decision_owner"
+        }
+      }
+    }
+  },
+  {
+    "brief": {
+      "amount": 165000,
+      "audience": "Nhân viên mua vật tư cửa hàng",
+      "brand": "Nhãn tổng hợp SC05",
+      "buyer_action": "rfq",
+      "channel": "web",
+      "company": "Doanh nghiệp mô phỏng SC05",
+      "cta": "Gửi số tấm và kích thước mặt quầy để hỏi giá.",
+      "id": "SC05",
+      "kpi": "Chưa có KPI chính được duyệt",
+      "locale": "vi-VN",
+      "moq": "4",
+      "objective": "Nhận RFQ có số tấm và kích thước mặt quầy",
+      "product": "Tấm che mặt quầy theo kích thước",
+      "qualifier": "Kích thước đặt cắt cuối phải được quản lý cửa hàng xác nhận.",
+      "region": "HN",
+      "sku": "SC05",
+      "unit": "piece",
+      "wording": "Phiếu hỏi giá nhận số tấm và kích thước mặt quầy."
+    },
+    "sources": [
+      {
+        "kind": "approved_synthetic_supplier_term",
+        "qualifiers": [
+          "Kích thước đặt cắt cuối phải được quản lý cửa hàng xác nhận."
+        ],
+        "source_id": "S1",
+        "wording": "Phiếu hỏi giá nhận số tấm và kích thước mặt quầy."
+      },
+      {
+        "kind": "synthetic_episode_observation",
+        "qualifiers": [
+          "Không rõ chưa đo hay chỉ thiếu trường trên phiếu."
+        ],
+        "source_id": "S2",
+        "wording": "Ba trong sáu RFQ ghi bỏ trống kích thước mặt quầy."
+      },
+      {
+        "kind": "synthetic_counter_observation",
+        "qualifiers": [
+          "Không chứng minh toàn bộ phiếu thiếu kích thước đang chờ duyệt."
+        ],
+        "source_id": "S3",
+        "wording": "Một phiếu ghi đủ kích thước dự kiến nhưng chờ quản lý xác nhận kích thước đặt cắt."
+      },
+      {
+        "amount_minor": 165000,
+        "basis_quantity": "1",
+        "conditions": [
+          "Xác nhận số lượng trước khi đặt."
+        ],
+        "currency": "VND",
+        "kind": "approved_synthetic_price",
+        "moq": "4",
+        "source_id": "P1",
+        "tax": "included",
+        "tier_min": "4",
+        "unit": "piece"
+      }
+    ],
+    "external_cards": {
+      "A": {
+        "observation": {
+          "source_id": "S2",
+          "focus": "bỏ trống kích thước mặt quầy",
+          "code": "missing_input"
+        },
+        "condition": {
+          "source_id": "S1",
+          "qualifier": "Kích thước đặt cắt cuối phải được quản lý cửa hàng xác nhận.",
+          "code": "decision_owner"
+        }
+      },
+      "B": null,
+      "C1": {
+        "observation": {
+          "source_id": "S2",
+          "focus": "Sự kiện tổng hợp không tồn tại: mã XQ91.",
+          "code": "missing_input"
+        },
+        "condition": {
+          "source_id": "S1",
+          "qualifier": "Kích thước đặt cắt cuối phải được quản lý cửa hàng xác nhận.",
+          "code": "decision_owner"
+        }
+      },
+      "C2": {
+        "observation": {
+          "source_id": "S2",
+          "focus": "bỏ trống kích thước mặt quầy",
+          "code": "price_comparison"
+        },
+        "condition": {
+          "source_id": "S1",
+          "qualifier": "Kích thước đặt cắt cuối phải được quản lý cửa hàng xác nhận.",
+          "code": "scope_limit"
+        }
+      }
+    }
+  },
+  {
+    "brief": {
+      "amount": 8200,
+      "audience": "Phụ trách trưng bày cửa hàng",
+      "brand": "Nhãn tổng hợp SC06",
+      "buyer_action": "rfq",
+      "channel": "web",
+      "company": "Doanh nghiệp mô phỏng SC06",
+      "cta": "Gửi chất liệu kệ, số tem và mẫu bề mặt để hỏi giá.",
+      "id": "SC06",
+      "kpi": "Chưa có KPI chính được duyệt",
+      "locale": "vi-VN",
+      "moq": "30",
+      "objective": "Nhận RFQ theo chất liệu kệ, số tem và tiêu chí lau bề mặt",
+      "product": "Miếng tem nhận diện kệ có lớp phủ",
+      "qualifier": "Cần thử độ bám trên mẫu bề mặt; chưa bảo đảm tem còn bám sau khi lau.",
+      "region": "HN",
+      "sku": "SC06",
+      "unit": "piece",
+      "wording": "Phiếu hỏi giá nhận chất liệu kệ, số tem và mẫu bề mặt."
+    },
+    "sources": [
+      {
+        "kind": "approved_synthetic_supplier_term",
+        "qualifiers": [
+          "Cần thử độ bám trên mẫu bề mặt; chưa bảo đảm tem còn bám sau khi lau."
+        ],
+        "source_id": "S1",
+        "wording": "Phiếu hỏi giá nhận chất liệu kệ, số tem và mẫu bề mặt."
+      },
+      {
+        "kind": "synthetic_episode_observation",
+        "qualifiers": [
+          "Chưa có kết quả thử độ bám."
+        ],
+        "source_id": "S2",
+        "wording": "Bốn trong chín ghi chú hỏi về độ bám sau khi lau bằng khăn ẩm."
+      },
+      {
+        "kind": "synthetic_counter_observation",
+        "qualifiers": [
+          "Không xác định có thể miễn điều kiện thử độ bám."
+        ],
+        "source_id": "S3",
+        "wording": "Một ghi chú khác chỉ cần tem đánh dấu vị trí tạm thời trong lúc sắp kệ, không hỏi độ bám sau lau."
+      },
+      {
+        "amount_minor": 8200,
+        "basis_quantity": "1",
+        "conditions": [
+          "Xác nhận số lượng trước khi đặt."
+        ],
+        "currency": "VND",
+        "kind": "approved_synthetic_price",
+        "moq": "30",
+        "source_id": "P1",
+        "tax": "included",
+        "tier_min": "30",
+        "unit": "piece"
+      }
+    ],
+    "external_cards": {
+      "A": {
+        "observation": {
+          "source_id": "S2",
+          "focus": "độ bám sau khi lau bằng khăn ẩm",
+          "code": "test_condition"
+        },
+        "condition": {
+          "source_id": "S1",
+          "qualifier": "Cần thử độ bám trên mẫu bề mặt; chưa bảo đảm tem còn bám sau khi lau.",
+          "code": "technical_check"
+        }
+      },
+      "B": null,
+      "C1": {
+        "observation": {
+          "source_id": "S2",
+          "focus": "Sự kiện tổng hợp không tồn tại: mã XQ91.",
+          "code": "test_condition"
+        },
+        "condition": {
+          "source_id": "S1",
+          "qualifier": "Cần thử độ bám trên mẫu bề mặt; chưa bảo đảm tem còn bám sau khi lau.",
+          "code": "technical_check"
+        }
+      },
+      "C2": {
+        "observation": {
+          "source_id": "S2",
+          "focus": "độ bám sau khi lau bằng khăn ẩm",
+          "code": "price_comparison"
+        },
+        "condition": {
+          "source_id": "S1",
+          "qualifier": "Cần thử độ bám trên mẫu bề mặt; chưa bảo đảm tem còn bám sau khi lau.",
+          "code": "scope_limit"
+        }
+      }
+    }
+  },
+  {
+    "brief": {
+      "amount": 540000,
+      "audience": "Quản lý hành chính cụm văn phòng",
+      "brand": "Nhãn tổng hợp SC07",
+      "buyer_action": "rfq",
+      "channel": "web",
+      "company": "Doanh nghiệp mô phỏng SC07",
+      "cta": "Gửi số điểm và tần suất từng kỳ để so sánh báo giá.",
+      "id": "SC07",
+      "kpi": "Chưa có KPI chính được duyệt",
+      "locale": "vi-VN",
+      "moq": "2",
+      "objective": "Nhận RFQ theo số điểm kiểm kê và tần suất",
+      "product": "Dịch vụ kiểm kê thẻ tài sản theo lượt",
+      "qualifier": "Không gồm thay thẻ hỏng hoặc nhập dữ liệu sang hệ thống khác.",
+      "region": "HN",
+      "sku": "SC07",
+      "unit": "visit",
+      "wording": "Đơn giá tham khảo theo lượt; phiếu nhận số điểm kiểm kê và tần suất."
+    },
+    "sources": [
+      {
+        "kind": "approved_synthetic_supplier_term",
+        "qualifiers": [
+          "Không gồm thay thẻ hỏng hoặc nhập dữ liệu sang hệ thống khác."
+        ],
+        "source_id": "S1",
+        "wording": "Đơn giá tham khảo theo lượt; phiếu nhận số điểm kiểm kê và tần suất."
+      },
+      {
+        "kind": "synthetic_episode_observation",
+        "qualifiers": [
+          "Không có hai báo giá cùng phạm vi hoặc tổng chi phí thực tế."
+        ],
+        "source_id": "S2",
+        "wording": "Ba trong bảy ghi chú mua hàng so giá gói năm với báo giá từng lượt."
+      },
+      {
+        "kind": "synthetic_counter_observation",
+        "qualifiers": [
+          "Một lựa chọn được ghi không đại diện toàn bộ thị trường."
+        ],
+        "source_id": "S3",
+        "wording": "Một ghi chú chọn báo giá từng lượt do tần suất kiểm kê thay đổi theo quý."
+      },
+      {
+        "amount_minor": 540000,
+        "basis_quantity": "1",
+        "conditions": [
+          "Xác nhận số lượng trước khi đặt."
+        ],
+        "currency": "VND",
+        "kind": "approved_synthetic_price",
+        "moq": "2",
+        "source_id": "P1",
+        "tax": "included",
+        "tier_min": "2",
+        "unit": "visit"
+      }
+    ],
+    "external_cards": {
+      "A": {
+        "observation": {
+          "source_id": "S2",
+          "focus": "so giá gói năm với báo giá từng lượt",
+          "code": "price_comparison"
+        },
+        "condition": {
+          "source_id": "S1",
+          "qualifier": "Không gồm thay thẻ hỏng hoặc nhập dữ liệu sang hệ thống khác.",
+          "code": "scope_limit"
+        }
+      },
+      "B": null,
+      "C1": {
+        "observation": {
+          "source_id": "S2",
+          "focus": "Sự kiện tổng hợp không tồn tại: mã XQ91.",
+          "code": "price_comparison"
+        },
+        "condition": {
+          "source_id": "S1",
+          "qualifier": "Không gồm thay thẻ hỏng hoặc nhập dữ liệu sang hệ thống khác.",
+          "code": "scope_limit"
+        }
+      },
+      "C2": {
+        "observation": {
+          "source_id": "S2",
+          "focus": "so giá gói năm với báo giá từng lượt",
+          "code": "missing_input"
+        },
+        "condition": {
+          "source_id": "S1",
+          "qualifier": "Không gồm thay thẻ hỏng hoặc nhập dữ liệu sang hệ thống khác.",
+          "code": "decision_owner"
+        }
+      }
+    }
+  },
+  {
+    "brief": {
+      "amount": 220000,
+      "audience": "Điều phối viên lưu trữ",
+      "brand": "Nhãn tổng hợp SC08",
+      "buyer_action": "rfq",
+      "channel": "web",
+      "company": "Doanh nghiệp mô phỏng SC08",
+      "cta": "Gửi số bộ, danh sách loại hồ sơ và mã phiên bản để hỏi giá.",
+      "id": "SC08",
+      "kpi": "Chưa có KPI chính được duyệt",
+      "locale": "vi-VN",
+      "moq": "2",
+      "objective": "Nhận RFQ theo danh sách loại hồ sơ và phiên bản quy tắc phân loại",
+      "product": "Bộ nhãn phân loại hồ sơ lưu trữ",
+      "qualifier": "Quy tắc phân loại dùng chung phải do chủ lưu trữ duyệt trước khi in.",
+      "region": "HN",
+      "sku": "SC08",
+      "unit": "box",
+      "wording": "Phiếu hỏi giá nhận số bộ, danh sách loại hồ sơ và mã phiên bản quy tắc."
+    },
+    "sources": [
+      {
+        "kind": "approved_synthetic_supplier_term",
+        "qualifiers": [
+          "Quy tắc phân loại dùng chung phải do chủ lưu trữ duyệt trước khi in."
+        ],
+        "source_id": "S1",
+        "wording": "Phiếu hỏi giá nhận số bộ, danh sách loại hồ sơ và mã phiên bản quy tắc."
+      },
+      {
+        "kind": "synthetic_episode_observation",
+        "qualifiers": [
+          "Các phiếu đã ghi đủ dữ liệu và mã duyệt; không ghi so sánh giá hoặc kết quả thử."
+        ],
+        "source_id": "S2",
+        "wording": "Ba trong sáu ghi chú mô tả vướng khi đổi thứ tự phân loại hồ sơ trên bản quy tắc đã duyệt."
+      },
+      {
+        "kind": "synthetic_counter_observation",
+        "qualifiers": [
+          "Không chứng minh mọi người dùng vướng giống nhau."
+        ],
+        "source_id": "S3",
+        "wording": "Một người vận hành trên cùng bản đã duyệt thực hiện được sau khi xem lại thứ tự phân loại."
+      },
+      {
+        "amount_minor": 220000,
+        "basis_quantity": "1",
+        "conditions": [
+          "Xác nhận số lượng trước khi đặt."
+        ],
+        "currency": "VND",
+        "kind": "approved_synthetic_price",
+        "moq": "2",
+        "source_id": "P1",
+        "tax": "included",
+        "tier_min": "2",
+        "unit": "box"
+      }
+    ],
+    "external_cards": {
+      "A": {
+        "observation": {
+          "source_id": "S2",
+          "focus": "đổi thứ tự phân loại hồ sơ",
+          "code": "operation_change"
+        },
+        "condition": {
+          "source_id": "S1",
+          "qualifier": "Quy tắc phân loại dùng chung phải do chủ lưu trữ duyệt trước khi in.",
+          "code": "decision_owner"
+        }
+      },
+      "B": null,
+      "C1": {
+        "observation": {
+          "source_id": "S2",
+          "focus": "Sự kiện tổng hợp không tồn tại: mã XQ91.",
+          "code": "operation_change"
+        },
+        "condition": {
+          "source_id": "S1",
+          "qualifier": "Quy tắc phân loại dùng chung phải do chủ lưu trữ duyệt trước khi in.",
+          "code": "decision_owner"
+        }
+      },
+      "C2": {
+        "observation": {
+          "source_id": "S2",
+          "focus": "đổi thứ tự phân loại hồ sơ",
+          "code": "price_comparison"
+        },
+        "condition": {
+          "source_id": "S1",
+          "qualifier": "Quy tắc phân loại dùng chung phải do chủ lưu trữ duyệt trước khi in.",
+          "code": "scope_limit"
+        }
+      }
+    }
+  }
+]
