@@ -1,0 +1,141 @@
+{
+  "baseline": "1595cb7ec0dcc966b661d70ad0cfcf31261c9ceb",
+  "baseline_tree": "1dd0c1e75b44ea0a6ac83af512d04b3764480c4b",
+  "decision_owner": "ChatGPT; technical and marketing decisions pending",
+  "runtime_fingerprint_after_relocation": "bd378006cfedbd661d0ef7d2d241c01ee7e72bcefa6ca659ad0577df5b5038f1",
+  "python": "3.12.14",
+  "local_database": "SQLite; PostgreSQL not provisioned in this sprint",
+  "tests": {
+    "existing_research_strategy_controls": {
+      "tests": 74,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 15,
+      "passed": 59,
+      "seconds": 15.125,
+      "skip_reasons": {
+        "Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests": 3,
+        "Requires disposable PostgreSQL roles": 2,
+        "Requires authorized synthetic PostgreSQL roles": 8,
+        "PostgreSQL registry": 2
+      },
+      "failed_or_errored": []
+    },
+    "intermediate_full_suite": {
+      "tests": 840,
+      "failures": 6,
+      "errors": 0,
+      "skipped": 333,
+      "passed": 501,
+      "seconds": 347.604,
+      "skip_reasons": {
+        "requires PostgreSQL": 39,
+        "Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests": 157,
+        "PostgreSQL registry": 80,
+        "PostgreSQL publisher": 1,
+        "Requires isolated PostgreSQL dispatcher and scoped sessions": 3,
+        "requires disposable PostgreSQL": 19,
+        "Requires a disposable PostgreSQL database": 1,
+        "Requires a disposable PostgreSQL runtime": 1,
+        "Requires disposable PostgreSQL": 1,
+        "Real scoped PostgreSQL dispatcher required": 1,
+        "Real pool lease and scope locks required": 4,
+        "Requires separate real worker and Knowledge transactions": 6,
+        "Real reader edition and row policies required": 2,
+        "Real campaign registry and PostgreSQL grants required": 1,
+        "Real agency registry and PostgreSQL grants required": 1,
+        "Requires authorized synthetic PostgreSQL roles": 8,
+        "Requires disposable PostgreSQL roles": 2,
+        "Requires disposable authentic PostgreSQL roles": 6
+      },
+      "failed_or_errored": [
+        "test_changed_runtime_with_same_legacy_digest_yields[app/workforce_gateway.py-MAX_OUTPUT = 640-MAX_OUTPUT = 800]",
+        "test_changed_runtime_with_same_legacy_digest_yields[app/dynamic_plan.py-{0,23}-{0,15}]",
+        "test_changed_runtime_with_same_legacy_digest_yields[app/workforce_gateway.py-encode()) + 512-encode()) + 1024]",
+        "test_changed_runtime_with_same_legacy_digest_yields[app/workforce_gateway.py-999999) // 1000000-999998) // 1000000]",
+        "test_changed_runtime_with_same_legacy_digest_yields[app/workforce_evidence.py-re.compile(pattern, re.IGNORECASE)-re.compile(pattern)]",
+        "test_fingerprint_is_approved_per_adapter"
+      ]
+    },
+    "final_full_suite": {
+      "tests": 853,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 333,
+      "passed": 520,
+      "seconds": 338.053,
+      "skip_reasons": {
+        "requires PostgreSQL": 39,
+        "Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests": 157,
+        "PostgreSQL registry": 80,
+        "PostgreSQL publisher": 1,
+        "Requires isolated PostgreSQL dispatcher and scoped sessions": 3,
+        "requires disposable PostgreSQL": 19,
+        "Requires a disposable PostgreSQL database": 1,
+        "Requires a disposable PostgreSQL runtime": 1,
+        "Requires disposable PostgreSQL": 1,
+        "Real scoped PostgreSQL dispatcher required": 1,
+        "Real pool lease and scope locks required": 4,
+        "Requires separate real worker and Knowledge transactions": 6,
+        "Real reader edition and row policies required": 2,
+        "Real campaign registry and PostgreSQL grants required": 1,
+        "Real agency registry and PostgreSQL grants required": 1,
+        "Requires authorized synthetic PostgreSQL roles": 8,
+        "Requires disposable PostgreSQL roles": 2,
+        "Requires disposable authentic PostgreSQL roles": 6
+      },
+      "failed_or_errored": []
+    },
+    "final_candidate_regression": {
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 13,
+      "seconds": 6.556,
+      "skip_reasons": {},
+      "failed_or_errored": []
+    }
+  },
+  "initial_failure_disposition": "During development the candidate lived under app/, an input to the approved runtime fingerprint. The candidate was relocated to scripts/. The app, catalog and migrations trees are identical to baseline. The full suite was started again after relocation; the candidate-specific suite was also executed on the final test source.",
+  "cases_in_cli_order": [
+    "tile",
+    "delivery",
+    "counter",
+    "check"
+  ],
+  "lineage": {
+    "r1": "Codex-authored editorial examples",
+    "candidate.json": "deterministic execution on four locked public packets; editorial interview methods",
+    "holdout": "design only",
+    "new_model_calls": 0,
+    "business_accepted_units": 0
+  },
+  "files_sha256": {
+    "docs/evaluation/mi-sprint01/candidate.json": "03b9ad99eccab4dbb2a24ab28c0504d8e9ca83da27aa4689da9cd628b80170a4",
+    "docs/evaluation/mi-sprint01/cost/06-CHI-PHI.xlsx": "d647a3dc637b726b774749c267248dafaec9870b71f7766c61e0f5a21c4ae113",
+    "docs/evaluation/mi-sprint01/cost/cost-tests.json": "d25aa8e501195d984b01254c329dede05f42807748a02a4360aded0a7d681c65",
+    "docs/evaluation/mi-sprint01/cost/cost.mjs": "c2e49d8b7a49c6ea441ee59d8c893481cfbdce49e0af13b9ed9b156515f9fdf1",
+    "docs/evaluation/mi-sprint01/DECISIONS.md": "93a0537d14eade12cab59e4b5a85eae00f941ba9f559c29d867c709ec7bb835a",
+    "docs/evaluation/mi-sprint01/HOLDOUT.md": "11a281062d4caead287eaf89db212b140207335e90d8805015b397b2a70655b1",
+    "docs/evaluation/mi-sprint01/r1/.gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+    "docs/evaluation/mi-sprint01/r1/00-KE-HOACH.md": "adbc0a869e7b37d05cbacc7ea36b9878532d4a9978ddb81ebdd8a746e10d0cce",
+    "docs/evaluation/mi-sprint01/r1/01-KIEM-KE.md": "d68f578f48d21ad468ee1fee89dd275618bc0a2b2975e12abc4adbfc1aad30b6",
+    "docs/evaluation/mi-sprint01/r1/02-NANG-LUC-VA-TAI-SU-DUNG.md": "013a0d47da33a7e3949c3b9e93fd356bcbbdb09d10e6c77fc3bc70293756f92b",
+    "docs/evaluation/mi-sprint01/r1/03-WF03-STUDIO.md": "a76b2ff5ac65565f23e343322845889280f2ef7d71371b552a9c92bc96c10e44",
+    "docs/evaluation/mi-sprint01/r1/04-CHATGPT-QUALIFICATION.md": "16c142fecb3ded75111187aa199bd8d0bd7d272fce83969d208668dc9e5ff83a",
+    "docs/evaluation/mi-sprint01/r1/05-RESTORE.md": "049c68d3bd53dd82ca539db309498d1a9e35fcac4b0a95767b6338017fc7d204",
+    "docs/evaluation/mi-sprint01/r1/08-RESTORE-AUTHORITY.md": "4ea08ff07eacd202fc309b4d1810bd9cad3f1280d49c0eb09743a78c7741d5fe",
+    "docs/evaluation/mi-sprint01/r1/AMC-AI-LED-REVIEW.zip": "b92faa75d86136741dc93a1c5706b3e796fc0e4e6d9a43ac870ee507196a7f7c",
+    "docs/evaluation/mi-sprint01/r1/baseline-RS02.json": "c0e4a9341dfb161f3340d326643319800297d85977ee45ff06191158535c9db1",
+    "docs/evaluation/mi-sprint01/r1/inputs-RS01.json": "84720f37065fc9500ae6bfdd90b21d47bab4ab129b0404529c4f7345001a3b51",
+    "docs/evaluation/mi-sprint01/r1/MANIFEST.json": "82f89ae5ce18fc3e1dcedb30d23ed8dba8a31e4a64d1f56850b835fa6d666055",
+    "docs/evaluation/mi-sprint01/README.md": "766f83e12876a30647aa0056ffd8c8272978443d0140d5612d95df901af99887",
+    "docs/evaluation/mi-sprint01/regression.xml": "e42bee0befe175519bc5f4baa32eec0170f7804e03d9e0985ddba7547208d6f6",
+    "docs/evaluation/mi-sprint01/RESTORE-ADR.md": "941f0fb908d26c635c6b79227fd42dbee09cf6b778e559bd75612b6eae5ba1ad",
+    "HANDOFF.md": "758755e564ec7d1aac91ffdc6f9fe0d45c92876939796a92e4dad5cbea718466",
+    "scripts/wf03_decision_candidate.py": "62e993dcadbaaf0ae04caf7e988d8fc79ce06e8dfda80c2d6518101a6f80d458",
+    "scripts/wf03_review_candidate.py": "e1febdff54263ff499c420552307ab0f2cd7598c2cf86c30840d4cbeaa3f7a41",
+    "tests/test_wf03_decision_candidate.py": "5b3c2c36c26c4892d2899d206fe4472006cb1d62a470f7ef884c07c0d888010f"
+  }
+}
