@@ -1,0 +1,39 @@
+{
+  "base": "f43c34da1e4a1c352eb38397eabd6e59006a11bd",
+  "candidate": "bd7d10e48b3a2d24e59df90c5297e182cb52e669",
+  "tree_candidate": "12945cdff79d84c2feffa5e93fa743241a11618b",
+  "review_manifest": "973ccf2cc752c36fd6b68bf11b461fcfeca633ada43db4bd10b7b3f34b9a1285",
+  "files": {
+    "HANDOFF.md": "551c7208c84017699dd82fc34323efe217c481847dada2c06346877abc527499",
+    ".github/workflows/mi04-matched.yml": "2b9a2ae7f64e5a7321a8c4682a72874410137e3946781f57a8b2b3f268f16ae2",
+    "engineering/mi04-live/evidence.py": "0bec4cf8ede4e92dfe97479f423a0292c8b992d0895dd662400c88295774f96c",
+    "engineering/mi04-live/launch.sh": "f328ae60aeb5502effbeb7adaa8c9c916a6690aa96089bc47b37b01bd41a1365",
+    "engineering/mi04-live/observer.py": "8728519bd406cf987def447d4e1df8224bbfbcc9c7d2cd5db395b82b88e05dc4",
+    "engineering/mi04-live/study.py": "b4732f48e6f9331b48e818ba5b72f7f193b35877ae35693cacc8b4c9df938976",
+    "engineering/mi04-live/AMC-MI04-D31-REVIEW.zip": "fa075ead825d478a09a64273c3551b7a1131b39e9ffcc707382f803a67b36f0c",
+    "engineering/mi04-live/MATCHED.md": "ed4fed026805f29ec2e8dfafd4a245992a0f5393519777137115b6da54ee7bdc",
+    "engineering/mi04-live/check_matched.py": "e8a7e78006c8b67e8d2f8531592b4b7b59cc1abfa873e6e509907030e3db6212",
+    "engineering/mi04-live/check_weights.sh": "232c601ff182b50cb307ccbdefa0d74e3a8296d42ef7489b79979615b731738c",
+    "engineering/mi04-live/matched.junit.xml": "bc3e27de9e431b34f10909f5335e85beb53c479abf8c2d3e573c559512b119a4",
+    "engineering/mi04-live/matched.py": "49835bdae5003f294550b0f1a78db0c9e606665cdbae8d03d9dace9d9e332d44",
+    "engineering/mi04-live/matched_admission.py": "168a532d16055eee98d9bd009b2e6889780b580518f9d8a8a3ce7aab63b70861",
+    "engineering/mi04-live/matched_pins.py": "82d43cb42bb485b2ad45692f5b3221b0f51f8bd21417832089cec885a62cbeb3",
+    "engineering/mi04-live/prepare_weights.sh": "a0d95fdd028823b2a87f81b51c8502f0656af90b725d3c92bf56ffa2e8346df7",
+    "engineering/mi04-live/receipts.py": "13111ab65d8e3b956ece12bcfcee63b2f413fb23c44dbc5b4acc4d79469d5c36",
+    "engineering/mi04-live/client.lock": "615a30add4edcc40ca7bb71c0b964e8bd219048ea6014171eeea9fd571c36523"
+  },
+  "offline": {
+    "tests": 27,
+    "subtests": 25,
+    "errors": 0,
+    "failures": 0,
+    "actionlint": "PASS",
+    "ruff": "PASS",
+    "bash_syntax": "PASS",
+    "second_shard_corrupt": "STOP_BEFORE_LOAD"
+  },
+  "hosted": {
+    "A": "NOT_RUN",
+    "B": "NOT_RUN"
+  }
+}
