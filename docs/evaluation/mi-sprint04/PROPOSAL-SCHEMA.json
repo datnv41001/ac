@@ -1,0 +1,80 @@
+{
+  "$defs": {
+    "Citation": {
+      "additionalProperties": false,
+      "properties": {
+        "handle": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Handle",
+          "type": "string"
+        },
+        "quote": {
+          "maxLength": 320,
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        },
+        "predicate": {
+          "enum": [
+            "missing_input",
+            "awaiting_approval",
+            "operation_step",
+            "fit_test",
+            "alternate_use",
+            "compare_quotes",
+            "variable_demand"
+          ],
+          "title": "Predicate",
+          "type": "string"
+        },
+        "relation": {
+          "enum": [
+            "supports",
+            "contradicts",
+            "insufficient"
+          ],
+          "title": "Relation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "handle",
+        "quote",
+        "predicate",
+        "relation"
+      ],
+      "title": "Citation",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "method": {
+      "enum": [
+        "input_vs_authority",
+        "operation_vs_permission",
+        "observed_use_vs_technical_fit",
+        "use_case_vs_fit_test",
+        "comparable_cost_vs_flexibility",
+        "HOLD"
+      ],
+      "title": "Method",
+      "type": "string"
+    },
+    "citations": {
+      "items": {
+        "$ref": "#/$defs/Citation"
+      },
+      "maxItems": 8,
+      "title": "Citations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "method",
+    "citations"
+  ],
+  "title": "Proposal",
+  "type": "object"
+}

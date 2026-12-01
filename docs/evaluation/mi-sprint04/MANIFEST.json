@@ -1,0 +1,189 @@
+{
+  "task": "AMC-MI-SPRINT04-D3-A",
+  "base": "5a3fda9a7985aaa1ae01e859a63dc477491afc03",
+  "base_tree": "c394bcb44ea007014d342c942c248044c1092f0c",
+  "origin": "Codex-authored offline responses with real SQLite Knowledge admission and recheck",
+  "upstream_synthetic_fixture_sha256": "e5596d47779d7bf8695de14090b0e998d244f2cbb0d43796d9716e3ec5b326d4",
+  "adapter_digest": "e2363a2ea2f0eae252924600b63f657ddddf58bf1e0445d18d2c6152db008f87",
+  "frozen": false,
+  "prior_study": "Closed at PR 82. This open regression has no blind score.",
+  "results": {
+    "baseline": {
+      "tests": 891,
+      "skipped": 333,
+      "failures": 0,
+      "errors": 0,
+      "passed": 558,
+      "elapsed_seconds": 390.325,
+      "skip_reasons": {
+        "requires PostgreSQL": 39,
+        "Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests": 157,
+        "PostgreSQL registry": 80,
+        "PostgreSQL publisher": 1,
+        "Requires isolated PostgreSQL dispatcher and scoped sessions": 3,
+        "requires disposable PostgreSQL": 19,
+        "Requires a disposable PostgreSQL database": 1,
+        "Requires a disposable PostgreSQL runtime": 1,
+        "Requires disposable PostgreSQL": 1,
+        "Real scoped PostgreSQL dispatcher required": 1,
+        "Real pool lease and scope locks required": 4,
+        "Requires separate real worker and Knowledge transactions": 6,
+        "Real reader edition and row policies required": 2,
+        "Real campaign registry and PostgreSQL grants required": 1,
+        "Real agency registry and PostgreSQL grants required": 1,
+        "Requires authorized synthetic PostgreSQL roles": 8,
+        "Requires disposable PostgreSQL roles": 2,
+        "Requires disposable authentic PostgreSQL roles": 6
+      }
+    },
+    "focused": {
+      "tests": 32,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "passed": 32,
+      "elapsed_seconds": 62.219,
+      "skip_reasons": {}
+    },
+    "full": {
+      "tests": 902,
+      "skipped": 333,
+      "failures": 0,
+      "errors": 0,
+      "passed": 569,
+      "elapsed_seconds": 491.376,
+      "skip_reasons": {
+        "requires PostgreSQL": 39,
+        "Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests": 157,
+        "PostgreSQL registry": 80,
+        "PostgreSQL publisher": 1,
+        "Requires isolated PostgreSQL dispatcher and scoped sessions": 3,
+        "requires disposable PostgreSQL": 19,
+        "Requires a disposable PostgreSQL database": 1,
+        "Requires a disposable PostgreSQL runtime": 1,
+        "Requires disposable PostgreSQL": 1,
+        "Real scoped PostgreSQL dispatcher required": 1,
+        "Real pool lease and scope locks required": 4,
+        "Requires separate real worker and Knowledge transactions": 6,
+        "Real reader edition and row policies required": 2,
+        "Real campaign registry and PostgreSQL grants required": 1,
+        "Real agency registry and PostgreSQL grants required": 1,
+        "Requires authorized synthetic PostgreSQL roles": 8,
+        "Requires disposable PostgreSQL roles": 2,
+        "Requires disposable authentic PostgreSQL roles": 6
+      }
+    }
+  },
+  "scope": {
+    "model_calls": 0,
+    "provider_cost": 0,
+    "git_actions_dispatched": 0,
+    "live_ledger_entries": 0,
+    "conditional": 4,
+    "hold": 4,
+    "c1_blocked_before_request": 8,
+    "c2_semantic_mismatch": 8
+  },
+  "files": [
+    {
+      "path": "docs/evaluation/mi-sprint04/baseline.junit.xml",
+      "bytes": 167033,
+      "sha256": "c0e2517adecfaddb616dadc88923986bcaee38c88dee5f6c7a6d01d7574caac9"
+    },
+    {
+      "path": "docs/evaluation/mi-sprint04/BUDGET.json",
+      "bytes": 1735,
+      "sha256": "359e7cf315e2f9867a2eab69dc1d33a44d8f92ecdb9005fc96b7220f73e29eb3"
+    },
+    {
+      "path": "docs/evaluation/mi-sprint04/focused.junit.xml",
+      "bytes": 4182,
+      "sha256": "a19b0219df6dfcda8796b8705ad5dce3b1634074e98f33fcb395e3485b8b3be8"
+    },
+    {
+      "path": "docs/evaluation/mi-sprint04/full.junit.xml",
+      "bytes": 168260,
+      "sha256": "0d5df5350e93a1b8bb3383acb819135e98b4788ac8d6714cf0d90014c5f5abe1"
+    },
+    {
+      "path": "docs/evaluation/mi-sprint04/open-regression.json",
+      "bytes": 29841,
+      "sha256": "bc752713982dfb408f0c8c2ac92ec2ae1066bb13235b3dec1c2eebd6457dc989"
+    },
+    {
+      "path": "docs/evaluation/mi-sprint04/PROPOSAL-SCHEMA.json",
+      "bytes": 1676,
+      "sha256": "4a931c41ac37b969ccb8f0571a92b7c4af31454a30f855d838c8aef6483433ac"
+    },
+    {
+      "path": "docs/evaluation/mi-sprint04/README.md",
+      "bytes": 8916,
+      "sha256": "9bc34291ac360e77bb480e8f3dedea6c5e281c1ff46ea432491740204cad0e5d"
+    },
+    {
+      "path": "docs/evaluation/mi-sprint04/replay/SC01.json",
+      "bytes": 18354,
+      "sha256": "3449677360c96969dbfea4c01d53dd988a53f80b709321c020d600a2806d7d22"
+    },
+    {
+      "path": "docs/evaluation/mi-sprint04/replay/SC02.json",
+      "bytes": 18913,
+      "sha256": "067fc194a2496363cf7a3603ec550b5421082fb7c008acd56a16d0ca6abf4aee"
+    },
+    {
+      "path": "docs/evaluation/mi-sprint04/replay/SC03.json",
+      "bytes": 19313,
+      "sha256": "6878cb0f2895f44b3cc19acef7f1013a15e8d0c1ae7c49d6a533e64641fed2e1"
+    },
+    {
+      "path": "docs/evaluation/mi-sprint04/replay/SC04.json",
+      "bytes": 17896,
+      "sha256": "b639af558a50750e216366d13401152a55464b245253f6046a663911a2fb2a07"
+    },
+    {
+      "path": "docs/evaluation/mi-sprint04/replay/SC05.json",
+      "bytes": 17626,
+      "sha256": "aa9a137e27e8ddce9c69acb4f52cfb0c41b39e9a6e267d5474891a988ab77820"
+    },
+    {
+      "path": "docs/evaluation/mi-sprint04/replay/SC06.json",
+      "bytes": 16525,
+      "sha256": "fc84c0d29a437d74084daff84eaaf02ed99688a0a1657427631687731c897e5d"
+    },
+    {
+      "path": "docs/evaluation/mi-sprint04/replay/SC07.json",
+      "bytes": 18134,
+      "sha256": "4da2f563df5bd7f6246e5cad024e8ddc3baf880799069c9020ed144963e69b11"
+    },
+    {
+      "path": "docs/evaluation/mi-sprint04/replay/SC08.json",
+      "bytes": 18229,
+      "sha256": "b82a5b50fcb252a99b3889c6906fd2617e1a32582dedc5c03c5e630b2b325aca"
+    },
+    {
+      "path": "HANDOFF.md",
+      "bytes": 151710,
+      "sha256": "82aa08b3114b6bb347cfc398c1fc85a325cdde25699d13fe23ef314faa30691a"
+    },
+    {
+      "path": "scripts/mi04_budget.py",
+      "bytes": 2491,
+      "sha256": "2f988199a4e39e2825aeeae726dd5a28a43ee84bce66d9f4da483747178318a1"
+    },
+    {
+      "path": "scripts/wf03_semantic_adapter.py",
+      "bytes": 10976,
+      "sha256": "5c515c9b6d2bb1499c967e7ea7265c01b5305a7bf23f52995322887066028864"
+    },
+    {
+      "path": "scripts/wf03_semantic_evidence.py",
+      "bytes": 8673,
+      "sha256": "b1bba8c73828f12168967a160b0c031e52c2c30e8a3ca46bf24bed7e2d8671a3"
+    },
+    {
+      "path": "tests/test_wf03_semantic_d3.py",
+      "bytes": 9009,
+      "sha256": "aca1fbe1e5c497263436e9fadea9e7238e03a45e207d81e9786cc80f7d01367c"
+    }
+  ]
+}

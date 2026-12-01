@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**Sprint 04 · D3 chờ review Phase A.** [Tám bản Research/Strategy, schema, kiểm quyền và đề xuất tám call](docs/evaluation/mi-sprint04/README.md). Đầu ra là replay tham chiếu offline. WF-03 tiếp tục dùng baseline. Reviewer đã duyệt đóng Sprint 03 và PO đã cho merge #82 tại `5a3fda9a7985aaa1ae01e859a63dc477491afc03`.
+
 **Sprint 03 đã được duyệt đóng nghiên cứu nội bộ.** [Kết quả 32/32 và digest hồ sơ reviewer](docs/evaluation/mi-sprint03/CLOSURE.md). WF-03 giữ baseline.
 
 **MI Sprint 03 · D2.1 chờ reviewer.** [20 trường đã sửa, quyền đo và protocol coding](docs/evaluation/mi-sprint03/revision-21/README.md). #81 đã merge nghiên cứu nội bộ với verdict Sprint 02 INCONCLUSIVE. Điểm 13/16 Research và 13/16 Strategy thuộc D2. Reviewer sẽ chấm D2.1 riêng.
