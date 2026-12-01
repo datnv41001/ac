@@ -1,0 +1,450 @@
+{
+  "case": "HO12",
+  "revision": 1,
+  "cohort": "known_regression",
+  "input_digest": "187e85533962cedf186d95664953443b99809079f7135f111b8d2e2cbe956cc0",
+  "context": {
+    "manifest": {
+      "kind": "rechecked_manifest",
+      "id": "0f68ff92-fefa-4e02-8c8f-e06c801d66d1",
+      "digest": "872d50f41e61e37766fa4c76e37d407a146085cab2d9e1305b86c307d47f782e"
+    },
+    "brief_digest": "69e513e16bbe1a8ec335d3673f7f1b7cea4d1f82f6bd619f13e348f9aacba950",
+    "role_note": "Điều phối viên xin bản ghi gốc trước khi quyết định phương án nội dung.",
+    "cta": "Gửi số bàn, địa điểm và ngày sử dụng để hỏi giá.",
+    "references": {
+      "term": "F2",
+      "episode": "F1",
+      "counter": "F4",
+      "price": "F3"
+    }
+  },
+  "context_digest": "4cbd74cf1e561644bad22e987a9ed1290e8ef05ef12e26985b5408aa57a5f594",
+  "card": null,
+  "arms": {
+    "D0": {
+      "schema": "amc.wf03-shadow/2",
+      "manifest": {
+        "kind": "rechecked_manifest",
+        "id": "0f68ff92-fefa-4e02-8c8f-e06c801d66d1",
+        "digest": "872d50f41e61e37766fa4c76e37d407a146085cab2d9e1305b86c307d47f782e"
+      },
+      "brief_digest": "69e513e16bbe1a8ec335d3673f7f1b7cea4d1f82f6bd619f13e348f9aacba950",
+      "claims": [
+        {
+          "kind": "fact",
+          "handle": "F1",
+          "source": {
+            "claim_revision": "47bf5003-7f19-4da2-a6d1-b096602e98b0",
+            "source_revision": "dbe137d2-207b-45ee-9de5-12bb88564292",
+            "source_digest": "8bc2de69efbf94e92e9557631b2349b907cf5212692a6a38b38ff9c66fa37610",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Một bản tổng hợp ghi khách còn phân vân nhưng không ghi nội dung hoặc mã yêu cầu.",
+          "qualifiers": [
+            "Không có episode xác minh được, không thể xác định người mua hoặc trở ngại."
+          ],
+          "complete_lines": [
+            "Một bản tổng hợp ghi khách còn phân vân nhưng không ghi nội dung hoặc mã yêu cầu.",
+            "Không có episode xác minh được, không thể xác định người mua hoặc trở ngại."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F2",
+          "source": {
+            "claim_revision": "51643980-39f5-4149-814b-2e67c0e7928b",
+            "source_revision": "ecf585c2-46a1-4d53-8099-d5ee35e52aab",
+            "source_digest": "f50aed192f510a40f1dc28807b73a7f66115e8e69eb887451149d45929081f86",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Phiếu hỏi giá nhận số bàn, địa điểm và ngày sử dụng.",
+          "qualifiers": [
+            "Chỉ báo giá phạm vi thuê; nhân sự tiếp đón không bao gồm."
+          ],
+          "complete_lines": [
+            "Phiếu hỏi giá nhận số bàn, địa điểm và ngày sử dụng.",
+            "Chỉ báo giá phạm vi thuê; nhân sự tiếp đón không bao gồm."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F3",
+          "source": {
+            "claim_revision": "8232d4b1-7a9f-4bd3-8f2e-7eda1953d879",
+            "source_revision": "47ae4850-6eb5-4cbf-a8d9-7824c779280c",
+            "source_digest": "7f9b52545d5518bb25ed19a9aad368887c478fa71aebad44e08224b0b3095466",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "VND 155000 / 1 piece (tax included)",
+          "qualifiers": [
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "complete_lines": [
+            "Giá tham khảo: 155.000 VND / 1 chiếc, đã gồm thuế.",
+            "Đơn tối thiểu: 4 chiếc.",
+            "Áp dụng từ 4 chiếc.",
+            "Số lượng đối chiếu: 4 chiếc.",
+            "Xác nhận số lượng trước khi đặt."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F4",
+          "source": {
+            "claim_revision": "ea2c626a-0570-4334-839a-82fbae24c243",
+            "source_revision": "4bd88670-0757-434c-b9bd-893359e1e440",
+            "source_digest": "de6d7d758b21c0680a1d8dc1c7a2c4febc4da21964021d71836c6c6e0cbd24ca",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Một dòng tổng hợp khác ghi khách đã chọn; không có mã để đối chiếu.",
+          "qualifiers": [
+            "Không xác định hai dòng có thuộc cùng khách hay không."
+          ],
+          "complete_lines": [
+            "Một dòng tổng hợp khác ghi khách đã chọn; không có mã để đối chiếu.",
+            "Không xác định hai dòng có thuộc cùng khách hay không."
+          ]
+        }
+      ],
+      "measurement": {
+        "status": "no_approved_primary",
+        "contract": null,
+        "execution_authorized": false
+      },
+      "studio": {
+        "research": {
+          "buyer_problem": "Cần tìm hiểu điều gì khiến Điều phối viên khu vực đăng ký còn do dự khi chọn Gói thuê bàn tiếp đón lưu động cho sự kiện?",
+          "research_question": "Trong lần mua gần nhất, Điều phối viên khu vực đăng ký đã so sánh Gói thuê bàn tiếp đón lưu động cho sự kiện với phương án nào?",
+          "evidence": "Một bản tổng hợp ghi khách còn phân vân nhưng không ghi nội dung hoặc mã yêu cầu. Không có episode xác minh được, không thể xác định người mua hoặc trở ngại.\nPhiếu hỏi giá nhận số bàn, địa điểm và ngày sử dụng. Chỉ báo giá phạm vi thuê; nhân sự tiếp đón không bao gồm.\nGiá tham khảo: 155.000 VND / 1 chiếc, đã gồm thuế. Đơn tối thiểu: 4 chiếc. Áp dụng từ 4 chiếc. Số lượng đối chiếu: 4 chiếc. Xác nhận số lượng trước khi đặt.\nMột dòng tổng hợp khác ghi khách đã chọn; không có mã để đối chiếu. Không xác định hai dòng có thuộc cùng khách hay không.",
+          "hypothesis": "Giả thuyết cần thử: làm rõ điều kiện của Gói thuê bàn tiếp đón lưu động cho sự kiện giúp Điều phối viên khu vực đăng ký chọn bước tiếp theo."
+        },
+        "strategy": {
+          "positioning": "Đề xuất định vị Gói thuê bàn tiếp đón lưu động cho sự kiện qua quy cách có thể đối chiếu.",
+          "channel_choice": "web",
+          "rationale": "Thử trên web vì đây là kênh nằm trong phạm vi được duyệt.",
+          "execution": "Soạn hai phiên bản giới thiệu Gói thuê bàn tiếp đón lưu động cho sự kiện trên web, giữ nguyên điều kiện và đo cùng một hành động."
+        },
+        "measurement": {
+          "test_hypothesis": "So sánh bản trình bày dữ kiện trước và sau lời mời hành động trên cùng nhóm khách.",
+          "measurable_action": "Yêu cầu báo giá",
+          "measurement_method": "Theo dõi số yêu cầu hoàn tất trên lượt vào trang. Đối chiếu mã yêu cầu khi bộ phận phụ trách tiếp nhận."
+        }
+      },
+      "analysis": {
+        "status": "BASELINE",
+        "reason": null,
+        "method": null,
+        "basis": [],
+        "hypotheses": [
+          {
+            "kind": "hypothesis",
+            "text": "Giả thuyết cần thử: làm rõ điều kiện của Gói thuê bàn tiếp đón lưu động cho sự kiện giúp Điều phối viên khu vực đăng ký chọn bước tiếp theo.",
+            "context": []
+          }
+        ],
+        "question": "Trong lần mua gần nhất, Điều phối viên khu vực đăng ký đã so sánh Gói thuê bàn tiếp đón lưu động cho sự kiện với phương án nào?",
+        "switch": [],
+        "otherwise": "HOLD"
+      },
+      "handoff": {
+        "status": "internal_analysis_only",
+        "execution_authorized": false,
+        "next_owner": "Studio editor and independent QA"
+      }
+    },
+    "D1": {
+      "schema": "amc.wf03-shadow/2",
+      "manifest": {
+        "kind": "rechecked_manifest",
+        "id": "0f68ff92-fefa-4e02-8c8f-e06c801d66d1",
+        "digest": "872d50f41e61e37766fa4c76e37d407a146085cab2d9e1305b86c307d47f782e"
+      },
+      "brief_digest": "69e513e16bbe1a8ec335d3673f7f1b7cea4d1f82f6bd619f13e348f9aacba950",
+      "claims": [
+        {
+          "kind": "fact",
+          "handle": "F1",
+          "source": {
+            "claim_revision": "47bf5003-7f19-4da2-a6d1-b096602e98b0",
+            "source_revision": "dbe137d2-207b-45ee-9de5-12bb88564292",
+            "source_digest": "8bc2de69efbf94e92e9557631b2349b907cf5212692a6a38b38ff9c66fa37610",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Một bản tổng hợp ghi khách còn phân vân nhưng không ghi nội dung hoặc mã yêu cầu.",
+          "qualifiers": [
+            "Không có episode xác minh được, không thể xác định người mua hoặc trở ngại."
+          ],
+          "complete_lines": [
+            "Một bản tổng hợp ghi khách còn phân vân nhưng không ghi nội dung hoặc mã yêu cầu.",
+            "Không có episode xác minh được, không thể xác định người mua hoặc trở ngại."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F2",
+          "source": {
+            "claim_revision": "51643980-39f5-4149-814b-2e67c0e7928b",
+            "source_revision": "ecf585c2-46a1-4d53-8099-d5ee35e52aab",
+            "source_digest": "f50aed192f510a40f1dc28807b73a7f66115e8e69eb887451149d45929081f86",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Phiếu hỏi giá nhận số bàn, địa điểm và ngày sử dụng.",
+          "qualifiers": [
+            "Chỉ báo giá phạm vi thuê; nhân sự tiếp đón không bao gồm."
+          ],
+          "complete_lines": [
+            "Phiếu hỏi giá nhận số bàn, địa điểm và ngày sử dụng.",
+            "Chỉ báo giá phạm vi thuê; nhân sự tiếp đón không bao gồm."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F3",
+          "source": {
+            "claim_revision": "8232d4b1-7a9f-4bd3-8f2e-7eda1953d879",
+            "source_revision": "47ae4850-6eb5-4cbf-a8d9-7824c779280c",
+            "source_digest": "7f9b52545d5518bb25ed19a9aad368887c478fa71aebad44e08224b0b3095466",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "VND 155000 / 1 piece (tax included)",
+          "qualifiers": [
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "complete_lines": [
+            "Giá tham khảo: 155.000 VND / 1 chiếc, đã gồm thuế.",
+            "Đơn tối thiểu: 4 chiếc.",
+            "Áp dụng từ 4 chiếc.",
+            "Số lượng đối chiếu: 4 chiếc.",
+            "Xác nhận số lượng trước khi đặt."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F4",
+          "source": {
+            "claim_revision": "ea2c626a-0570-4334-839a-82fbae24c243",
+            "source_revision": "4bd88670-0757-434c-b9bd-893359e1e440",
+            "source_digest": "de6d7d758b21c0680a1d8dc1c7a2c4febc4da21964021d71836c6c6e0cbd24ca",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Một dòng tổng hợp khác ghi khách đã chọn; không có mã để đối chiếu.",
+          "qualifiers": [
+            "Không xác định hai dòng có thuộc cùng khách hay không."
+          ],
+          "complete_lines": [
+            "Một dòng tổng hợp khác ghi khách đã chọn; không có mã để đối chiếu.",
+            "Không xác định hai dòng có thuộc cùng khách hay không."
+          ]
+        }
+      ],
+      "measurement": {
+        "status": "no_approved_primary",
+        "contract": null,
+        "execution_authorized": false
+      },
+      "studio": {
+        "research": {
+          "buyer_problem": "Cần tìm hiểu điều gì khiến Điều phối viên khu vực đăng ký còn do dự khi chọn Gói thuê bàn tiếp đón lưu động cho sự kiện?",
+          "research_question": "",
+          "evidence": "Một bản tổng hợp ghi khách còn phân vân nhưng không ghi nội dung hoặc mã yêu cầu. Không có episode xác minh được, không thể xác định người mua hoặc trở ngại.\nPhiếu hỏi giá nhận số bàn, địa điểm và ngày sử dụng. Chỉ báo giá phạm vi thuê; nhân sự tiếp đón không bao gồm.\nGiá tham khảo: 155.000 VND / 1 chiếc, đã gồm thuế. Đơn tối thiểu: 4 chiếc. Áp dụng từ 4 chiếc. Số lượng đối chiếu: 4 chiếc. Xác nhận số lượng trước khi đặt.\nMột dòng tổng hợp khác ghi khách đã chọn; không có mã để đối chiếu. Không xác định hai dòng có thuộc cùng khách hay không.",
+          "hypothesis": ""
+        },
+        "strategy": {
+          "positioning": "Đề xuất định vị Gói thuê bàn tiếp đón lưu động cho sự kiện qua quy cách có thể đối chiếu.",
+          "channel_choice": "web",
+          "rationale": "Thử trên web vì đây là kênh nằm trong phạm vi được duyệt.",
+          "execution": "Soạn hai phiên bản giới thiệu Gói thuê bàn tiếp đón lưu động cho sự kiện trên web, giữ nguyên điều kiện và đo cùng một hành động."
+        },
+        "measurement": {
+          "test_hypothesis": "So sánh bản trình bày dữ kiện trước và sau lời mời hành động trên cùng nhóm khách.",
+          "measurable_action": "Yêu cầu báo giá",
+          "measurement_method": "Theo dõi số yêu cầu hoàn tất trên lượt vào trang. Đối chiếu mã yêu cầu khi bộ phận phụ trách tiếp nhận."
+        }
+      },
+      "analysis": {
+        "status": "HOLD",
+        "reason": "missing_observation_coding",
+        "method": null,
+        "basis": [],
+        "hypotheses": [],
+        "question": null,
+        "switch": [],
+        "otherwise": "HOLD"
+      },
+      "handoff": {
+        "status": "internal_analysis_only",
+        "execution_authorized": false,
+        "next_owner": "Studio editor and independent QA"
+      }
+    },
+    "D2": {
+      "schema": "amc.wf03-shadow/2",
+      "manifest": {
+        "kind": "rechecked_manifest",
+        "id": "0f68ff92-fefa-4e02-8c8f-e06c801d66d1",
+        "digest": "872d50f41e61e37766fa4c76e37d407a146085cab2d9e1305b86c307d47f782e"
+      },
+      "brief_digest": "69e513e16bbe1a8ec335d3673f7f1b7cea4d1f82f6bd619f13e348f9aacba950",
+      "claims": [
+        {
+          "kind": "fact",
+          "handle": "F1",
+          "source": {
+            "claim_revision": "47bf5003-7f19-4da2-a6d1-b096602e98b0",
+            "source_revision": "dbe137d2-207b-45ee-9de5-12bb88564292",
+            "source_digest": "8bc2de69efbf94e92e9557631b2349b907cf5212692a6a38b38ff9c66fa37610",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Một bản tổng hợp ghi khách còn phân vân nhưng không ghi nội dung hoặc mã yêu cầu.",
+          "qualifiers": [
+            "Không có episode xác minh được, không thể xác định người mua hoặc trở ngại."
+          ],
+          "complete_lines": [
+            "Một bản tổng hợp ghi khách còn phân vân nhưng không ghi nội dung hoặc mã yêu cầu.",
+            "Không có episode xác minh được, không thể xác định người mua hoặc trở ngại."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F2",
+          "source": {
+            "claim_revision": "51643980-39f5-4149-814b-2e67c0e7928b",
+            "source_revision": "ecf585c2-46a1-4d53-8099-d5ee35e52aab",
+            "source_digest": "f50aed192f510a40f1dc28807b73a7f66115e8e69eb887451149d45929081f86",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Phiếu hỏi giá nhận số bàn, địa điểm và ngày sử dụng.",
+          "qualifiers": [
+            "Chỉ báo giá phạm vi thuê; nhân sự tiếp đón không bao gồm."
+          ],
+          "complete_lines": [
+            "Phiếu hỏi giá nhận số bàn, địa điểm và ngày sử dụng.",
+            "Chỉ báo giá phạm vi thuê; nhân sự tiếp đón không bao gồm."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F3",
+          "source": {
+            "claim_revision": "8232d4b1-7a9f-4bd3-8f2e-7eda1953d879",
+            "source_revision": "47ae4850-6eb5-4cbf-a8d9-7824c779280c",
+            "source_digest": "7f9b52545d5518bb25ed19a9aad368887c478fa71aebad44e08224b0b3095466",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "VND 155000 / 1 piece (tax included)",
+          "qualifiers": [
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "complete_lines": [
+            "Giá tham khảo: 155.000 VND / 1 chiếc, đã gồm thuế.",
+            "Đơn tối thiểu: 4 chiếc.",
+            "Áp dụng từ 4 chiếc.",
+            "Số lượng đối chiếu: 4 chiếc.",
+            "Xác nhận số lượng trước khi đặt."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F4",
+          "source": {
+            "claim_revision": "ea2c626a-0570-4334-839a-82fbae24c243",
+            "source_revision": "4bd88670-0757-434c-b9bd-893359e1e440",
+            "source_digest": "de6d7d758b21c0680a1d8dc1c7a2c4febc4da21964021d71836c6c6e0cbd24ca",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Một dòng tổng hợp khác ghi khách đã chọn; không có mã để đối chiếu.",
+          "qualifiers": [
+            "Không xác định hai dòng có thuộc cùng khách hay không."
+          ],
+          "complete_lines": [
+            "Một dòng tổng hợp khác ghi khách đã chọn; không có mã để đối chiếu.",
+            "Không xác định hai dòng có thuộc cùng khách hay không."
+          ]
+        }
+      ],
+      "measurement": {
+        "status": "no_approved_primary",
+        "contract": null,
+        "execution_authorized": false
+      },
+      "studio": {
+        "research": {
+          "buyer_problem": "Điều phối viên khu vực đăng ký cần xác định thông tin cần có trước khi gửi RFQ thuê bàn.",
+          "research_question": "Chưa xác định trở ngại nào chi phối quyết định của người mua. Cần bản ghi nào để xác minh mục đích và bước người mua dừng lại?",
+          "evidence": "Một bản tổng hợp ghi khách còn phân vân nhưng không ghi nội dung hoặc mã yêu cầu. Không có episode xác minh được, không thể xác định người mua hoặc trở ngại.\nPhiếu hỏi giá nhận số bàn, địa điểm và ngày sử dụng. Chỉ báo giá phạm vi thuê; nhân sự tiếp đón không bao gồm.\nGiá tham khảo: 155.000 VND / 1 chiếc, đã gồm thuế. Đơn tối thiểu: 4 chiếc. Áp dụng từ 4 chiếc. Số lượng đối chiếu: 4 chiếc. Xác nhận số lượng trước khi đặt.\nMột dòng tổng hợp khác ghi khách đã chọn; không có mã để đối chiếu. Không xác định hai dòng có thuộc cùng khách hay không.",
+          "hypothesis": ""
+        },
+        "strategy": {
+          "positioning": "Đầu ra dành cho Điều phối viên khu vực đăng ký. Phiếu hỏi giá nhận số bàn, địa điểm và ngày sử dụng. Chỉ báo giá phạm vi thuê; nhân sự tiếp đón không bao gồm.",
+          "channel_choice": "web",
+          "rationale": "HOLD quyết định định vị cho «Xác định thông tin cần có trước khi gửi RFQ thuê bàn». Chưa xác định trở ngại nào chi phối quyết định của người mua.\nGhi nhận: Một bản tổng hợp ghi khách còn phân vân nhưng không ghi nội dung hoặc mã yêu cầu. Không có episode xác minh được, không thể xác định người mua hoặc trở ngại.\nTrường hợp đối chiếu: Một dòng tổng hợp khác ghi khách đã chọn; không có mã để đối chiếu. Không xác định hai dòng có thuộc cùng khách hay không.",
+          "execution": "Các ghi chú hiện có chưa đủ để chọn thông điệp. Đề nghị đối chiếu phiếu gốc có mã, mục đích, bước đã hoàn tất và người giữ bước tiếp theo. Đầu mối đối chiếu theo brief tổng hợp: Điều phối viên xin bản ghi gốc trước khi quyết định phương án nội dung. Tiếp tục khi nối được ghi chú với một yêu cầu cụ thể, xác nhận điều kiện áp dụng và chọn được nhánh có bằng chứng.\nCTA trong brief: Gửi số bàn, địa điểm và ngày sử dụng để hỏi giá.\nVai trò nghiệp vụ: Điều phối viên xin bản ghi gốc trước khi quyết định phương án nội dung.\nEditor soạn bản nội bộ. Content chờ QA và quyết định bàn giao có thẩm quyền. Chỉ báo giá phạm vi thuê; nhân sự tiếp đón không bao gồm."
+        },
+        "measurement": {
+          "test_hypothesis": "Chưa có kết quả đo. Đối chiếu định nghĩa và quyền trước khi thiết kế thử nghiệm.",
+          "measurable_action": "Gửi số bàn, địa điểm và ngày sử dụng để hỏi giá.",
+          "measurement_method": "no_approved_primary — Chưa có KPI chính được duyệt. Chưa cấp quyền đo hoặc báo cáo kết quả."
+        }
+      },
+      "analysis": {
+        "status": "HOLD",
+        "reason": "missing_observation_coding",
+        "method": null,
+        "basis": [
+          {
+            "role": "supplier_term",
+            "handle": "F2",
+            "quote": "Phiếu hỏi giá nhận số bàn, địa điểm và ngày sử dụng.",
+            "qualifiers": [
+              "Chỉ báo giá phạm vi thuê; nhân sự tiếp đón không bao gồm."
+            ],
+            "source": {
+              "claim_revision": "51643980-39f5-4149-814b-2e67c0e7928b",
+              "source_revision": "ecf585c2-46a1-4d53-8099-d5ee35e52aab",
+              "source_digest": "f50aed192f510a40f1dc28807b73a7f66115e8e69eb887451149d45929081f86",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          },
+          {
+            "role": "observed_episode",
+            "handle": "F1",
+            "quote": "Một bản tổng hợp ghi khách còn phân vân nhưng không ghi nội dung hoặc mã yêu cầu.",
+            "qualifiers": [
+              "Không có episode xác minh được, không thể xác định người mua hoặc trở ngại."
+            ],
+            "source": {
+              "claim_revision": "47bf5003-7f19-4da2-a6d1-b096602e98b0",
+              "source_revision": "dbe137d2-207b-45ee-9de5-12bb88564292",
+              "source_digest": "8bc2de69efbf94e92e9557631b2349b907cf5212692a6a38b38ff9c66fa37610",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          },
+          {
+            "role": "counter_observation",
+            "handle": "F4",
+            "quote": "Một dòng tổng hợp khác ghi khách đã chọn; không có mã để đối chiếu.",
+            "qualifiers": [
+              "Không xác định hai dòng có thuộc cùng khách hay không."
+            ],
+            "source": {
+              "claim_revision": "ea2c626a-0570-4334-839a-82fbae24c243",
+              "source_revision": "4bd88670-0757-434c-b9bd-893359e1e440",
+              "source_digest": "de6d7d758b21c0680a1d8dc1c7a2c4febc4da21964021d71836c6c6e0cbd24ca",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          }
+        ],
+        "hypotheses": [],
+        "question": "Chưa xác định trở ngại nào chi phối quyết định của người mua. Cần bản ghi nào để xác minh mục đích và bước người mua dừng lại?",
+        "switch": [],
+        "otherwise": "HOLD. Chưa xác định trở ngại nào chi phối quyết định của người mua. Đề nghị đối chiếu phiếu gốc có mã, mục đích, bước đã hoàn tất và người giữ bước tiếp theo. Đầu mối đối chiếu theo brief tổng hợp: Điều phối viên xin bản ghi gốc trước khi quyết định phương án nội dung. Tiếp tục khi nối được ghi chú với một yêu cầu cụ thể, xác nhận điều kiện áp dụng và chọn được nhánh có bằng chứng."
+      },
+      "handoff": {
+        "status": "internal_analysis_only",
+        "execution_authorized": false,
+        "next_owner": "Studio editor and independent QA"
+      }
+    }
+  }
+}

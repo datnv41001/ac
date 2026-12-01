@@ -1,0 +1,390 @@
+{
+  "case": "HO09",
+  "revision": 2,
+  "cohort": "price_supplement",
+  "input_digest": "80a519c884987eb7c00d5cfb572cdd6b8b638a2fca1820f6b0e8b15c151bd2d3",
+  "context": {
+    "manifest": {
+      "kind": "rechecked_manifest",
+      "id": "24193228-bb02-4ad5-ba1f-1aa686ae063f",
+      "digest": "247194e5255c81f53ba9f23b25ca5c60907d7ebd1757f5ae7be65abdf7b845ca"
+    },
+    "brief_digest": "68f8dce0659d08e60d74d36a78b419cb7d83e0c2e5641145def5cc90491deb40",
+    "role_note": "Điều phối viên nội dung xác nhận mẫu; kỹ thuật sự kiện xác nhận cấu hình.",
+    "cta": "Đặt lịch demo và gửi đoạn mô phỏng, cấu hình trình chiếu.",
+    "references": {
+      "term": "F1",
+      "episode": "F3",
+      "counter": "F2",
+      "price": "F4"
+    }
+  },
+  "context_digest": "7efad3c0d217143286e02122ef106e227f1036562ca4f49a92e717647222a082",
+  "card": {
+    "input_digest": "247194e5255c81f53ba9f23b25ca5c60907d7ebd1757f5ae7be65abdf7b845ca",
+    "brief_digest": "68f8dce0659d08e60d74d36a78b419cb7d83e0c2e5641145def5cc90491deb40",
+    "observation": {
+      "handle": "F3",
+      "focus": "phần người nói chuyển giữa hai ngôn ngữ",
+      "code": "test_condition"
+    },
+    "condition": {
+      "handle": "F1",
+      "qualifier": "Chỉ kiểm trên nội dung và cấu hình được đăng ký; không bảo đảm độ chính xác.",
+      "code": "technical_check"
+    }
+  },
+  "arms": {
+    "D0": {
+      "schema": "amc.wf03-shadow/2",
+      "manifest": {
+        "kind": "rechecked_manifest",
+        "id": "24193228-bb02-4ad5-ba1f-1aa686ae063f",
+        "digest": "247194e5255c81f53ba9f23b25ca5c60907d7ebd1757f5ae7be65abdf7b845ca"
+      },
+      "brief_digest": "68f8dce0659d08e60d74d36a78b419cb7d83e0c2e5641145def5cc90491deb40",
+      "claims": [
+        {
+          "kind": "fact",
+          "handle": "F1",
+          "source": {
+            "claim_revision": "09b5406a-231e-48c8-8cf3-04ed22825fd3",
+            "source_revision": "36677d41-98e5-4d1a-b098-f56f51d35adb",
+            "source_digest": "abfd0f84bd65310eec8d227a12d1882c782b8007874fcc5757ee70c056639247",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Demo nhận đoạn nội dung mô phỏng và cấu hình trình chiếu.",
+          "qualifiers": [
+            "Chỉ kiểm trên nội dung và cấu hình được đăng ký; không bảo đảm độ chính xác."
+          ],
+          "complete_lines": [
+            "Demo nhận đoạn nội dung mô phỏng và cấu hình trình chiếu.",
+            "Chỉ kiểm trên nội dung và cấu hình được đăng ký; không bảo đảm độ chính xác."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F2",
+          "source": {
+            "claim_revision": "471ecd55-7766-4bfe-a2a0-aa15de03676f",
+            "source_revision": "1af8f622-af1e-4f03-ab2a-1bb6d80af4b7",
+            "source_digest": "d404dd0f50f75b505f51aee908cc77ac3eb68bdf5911449e5d372ec6e5b67f3d",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Một ghi chú ghi người điều phối đã biết cách chọn ngôn ngữ nhưng muốn thử bản trình chiếu đang dùng.",
+          "qualifiers": [
+            "Chưa có kết quả thử tương thích."
+          ],
+          "complete_lines": [
+            "Một ghi chú ghi người điều phối đã biết cách chọn ngôn ngữ nhưng muốn thử bản trình chiếu đang dùng.",
+            "Chưa có kết quả thử tương thích."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F3",
+          "source": {
+            "claim_revision": "5910fd20-34e9-4741-a859-9e5e78f388a1",
+            "source_revision": "ee9f0b5e-80d4-4cb1-8275-05d883509bca",
+            "source_digest": "b337f987a0a3c3ebc5cf96176b2d73ed6c3c130dd9cc9afe1e5bcba33103c666",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Bốn trong mười ghi chú thử nhắc đến phần người nói chuyển giữa hai ngôn ngữ.",
+          "qualifiers": [
+            "Không đo độ chính xác hoặc độ trễ."
+          ],
+          "complete_lines": [
+            "Bốn trong mười ghi chú thử nhắc đến phần người nói chuyển giữa hai ngôn ngữ.",
+            "Không đo độ chính xác hoặc độ trễ."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F4",
+          "source": {
+            "claim_revision": "63a7bbf3-f1f8-49ef-aae6-5d8a3bd9f207",
+            "source_revision": "ad891676-d01b-4785-8792-ba4afb316ab7",
+            "source_digest": "93c12fad4fda4dedb85ab148fb1f2228bca5e1ce3344c3a2cacd24fe6923ad08",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "VND 510000 / 1 visit (tax included)",
+          "qualifiers": [
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "complete_lines": [
+            "Giá tham khảo: 510.000 VND / 1 lượt, đã gồm thuế.",
+            "Đơn tối thiểu: 1 lượt.",
+            "Áp dụng từ 1 lượt.",
+            "Số lượng đối chiếu: 1 lượt.",
+            "Xác nhận số lượng trước khi đặt."
+          ]
+        }
+      ],
+      "measurement": {
+        "status": "approved_definition_only",
+        "contract": {
+          "version": "appointment-measurement/1",
+          "business_outcome": "appointment.confirmed_per_requested",
+          "window_days": 28,
+          "owner_role": "service_operations",
+          "numerator": {
+            "event": "confirmed",
+            "eligibility": "staff_confirmation_with_scheduled_time"
+          },
+          "denominator": {
+            "event": "requested",
+            "eligibility": "valid_service_request_with_consent"
+          },
+          "window": "rolling_utc_(start,end]_denominator_cohort",
+          "unit": "ratio",
+          "aggregation": "distinct_appointment_id",
+          "cancellations": "retain_prior_eligible_events_report_separately",
+          "refunds": "not_a_monetary_outcome",
+          "missing_attribution": "include_and_report_separately",
+          "reconciliation": "join_authorized_lifecycle_receipts_by_plan_and_appointment_id",
+          "id": "f68028de-95a4-48ca-ab21-7be80f1c4117",
+          "revision": 1,
+          "digest": "7b19471c6afc243caa17ae8fa0cce0dcf9b20ddfcafa7e9f84be65420420fcc3"
+        },
+        "execution_authorized": false
+      },
+      "studio": {
+        "research": {
+          "buyer_problem": "Cần tìm hiểu điều gì khiến Điều phối viên nội dung hội thảo còn do dự khi chọn Dịch vụ demo công cụ phụ đề trực tiếp cho buổi tập huấn?",
+          "research_question": "Trong lần mua gần nhất, Điều phối viên nội dung hội thảo đã so sánh Dịch vụ demo công cụ phụ đề trực tiếp cho buổi tập huấn với phương án nào?",
+          "evidence": "Demo nhận đoạn nội dung mô phỏng và cấu hình trình chiếu. Chỉ kiểm trên nội dung và cấu hình được đăng ký; không bảo đảm độ chính xác.\nMột ghi chú ghi người điều phối đã biết cách chọn ngôn ngữ nhưng muốn thử bản trình chiếu đang dùng. Chưa có kết quả thử tương thích.\nBốn trong mười ghi chú thử nhắc đến phần người nói chuyển giữa hai ngôn ngữ. Không đo độ chính xác hoặc độ trễ.\nGiá tham khảo: 510.000 VND / 1 lượt, đã gồm thuế. Đơn tối thiểu: 1 lượt. Áp dụng từ 1 lượt. Số lượng đối chiếu: 1 lượt. Xác nhận số lượng trước khi đặt.",
+          "hypothesis": "Giả thuyết cần thử: làm rõ điều kiện của Dịch vụ demo công cụ phụ đề trực tiếp cho buổi tập huấn giúp Điều phối viên nội dung hội thảo chọn bước tiếp theo."
+        },
+        "strategy": {
+          "positioning": "Đề xuất định vị Dịch vụ demo công cụ phụ đề trực tiếp cho buổi tập huấn qua quy cách có thể đối chiếu.",
+          "channel_choice": "web",
+          "rationale": "Thử trên web vì đây là kênh nằm trong phạm vi được duyệt.",
+          "execution": "Soạn hai phiên bản giới thiệu Dịch vụ demo công cụ phụ đề trực tiếp cho buổi tập huấn trên web, giữ nguyên điều kiện và đo cùng một hành động."
+        },
+        "measurement": {
+          "test_hypothesis": "So sánh bản trình bày dữ kiện trước và sau lời mời hành động trên cùng nhóm khách.",
+          "measurable_action": "Gửi đề nghị hẹn",
+          "measurement_method": "KPI chính trong 28 ngày: số lịch do nhân sự xác nhận trên số yêu cầu đặt lịch hợp lệ. Vận hành dịch vụ đối soát mỗi mã hẹn một lần. Giữ các sự kiện đủ điều kiện trước khi hủy. Tách hủy, vắng mặt và thiếu nguồn; hoàn tiền không đổi tỷ lệ."
+        }
+      },
+      "analysis": {
+        "status": "BASELINE",
+        "reason": null,
+        "method": null,
+        "basis": [],
+        "hypotheses": [
+          {
+            "kind": "hypothesis",
+            "text": "Giả thuyết cần thử: làm rõ điều kiện của Dịch vụ demo công cụ phụ đề trực tiếp cho buổi tập huấn giúp Điều phối viên nội dung hội thảo chọn bước tiếp theo.",
+            "context": []
+          }
+        ],
+        "question": "Trong lần mua gần nhất, Điều phối viên nội dung hội thảo đã so sánh Dịch vụ demo công cụ phụ đề trực tiếp cho buổi tập huấn với phương án nào?",
+        "switch": [],
+        "otherwise": "HOLD"
+      },
+      "handoff": {
+        "status": "internal_analysis_only",
+        "execution_authorized": false,
+        "next_owner": "Studio editor and independent QA"
+      }
+    },
+    "D1": {
+      "schema": "amc.wf03-shadow/2",
+      "manifest": {
+        "kind": "rechecked_manifest",
+        "id": "24193228-bb02-4ad5-ba1f-1aa686ae063f",
+        "digest": "247194e5255c81f53ba9f23b25ca5c60907d7ebd1757f5ae7be65abdf7b845ca"
+      },
+      "brief_digest": "68f8dce0659d08e60d74d36a78b419cb7d83e0c2e5641145def5cc90491deb40",
+      "claims": [
+        {
+          "kind": "fact",
+          "handle": "F1",
+          "source": {
+            "claim_revision": "09b5406a-231e-48c8-8cf3-04ed22825fd3",
+            "source_revision": "36677d41-98e5-4d1a-b098-f56f51d35adb",
+            "source_digest": "abfd0f84bd65310eec8d227a12d1882c782b8007874fcc5757ee70c056639247",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Demo nhận đoạn nội dung mô phỏng và cấu hình trình chiếu.",
+          "qualifiers": [
+            "Chỉ kiểm trên nội dung và cấu hình được đăng ký; không bảo đảm độ chính xác."
+          ],
+          "complete_lines": [
+            "Demo nhận đoạn nội dung mô phỏng và cấu hình trình chiếu.",
+            "Chỉ kiểm trên nội dung và cấu hình được đăng ký; không bảo đảm độ chính xác."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F2",
+          "source": {
+            "claim_revision": "471ecd55-7766-4bfe-a2a0-aa15de03676f",
+            "source_revision": "1af8f622-af1e-4f03-ab2a-1bb6d80af4b7",
+            "source_digest": "d404dd0f50f75b505f51aee908cc77ac3eb68bdf5911449e5d372ec6e5b67f3d",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Một ghi chú ghi người điều phối đã biết cách chọn ngôn ngữ nhưng muốn thử bản trình chiếu đang dùng.",
+          "qualifiers": [
+            "Chưa có kết quả thử tương thích."
+          ],
+          "complete_lines": [
+            "Một ghi chú ghi người điều phối đã biết cách chọn ngôn ngữ nhưng muốn thử bản trình chiếu đang dùng.",
+            "Chưa có kết quả thử tương thích."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F3",
+          "source": {
+            "claim_revision": "5910fd20-34e9-4741-a859-9e5e78f388a1",
+            "source_revision": "ee9f0b5e-80d4-4cb1-8275-05d883509bca",
+            "source_digest": "b337f987a0a3c3ebc5cf96176b2d73ed6c3c130dd9cc9afe1e5bcba33103c666",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Bốn trong mười ghi chú thử nhắc đến phần người nói chuyển giữa hai ngôn ngữ.",
+          "qualifiers": [
+            "Không đo độ chính xác hoặc độ trễ."
+          ],
+          "complete_lines": [
+            "Bốn trong mười ghi chú thử nhắc đến phần người nói chuyển giữa hai ngôn ngữ.",
+            "Không đo độ chính xác hoặc độ trễ."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F4",
+          "source": {
+            "claim_revision": "63a7bbf3-f1f8-49ef-aae6-5d8a3bd9f207",
+            "source_revision": "ad891676-d01b-4785-8792-ba4afb316ab7",
+            "source_digest": "93c12fad4fda4dedb85ab148fb1f2228bca5e1ce3344c3a2cacd24fe6923ad08",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "VND 510000 / 1 visit (tax included)",
+          "qualifiers": [
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "complete_lines": [
+            "Giá tham khảo: 510.000 VND / 1 lượt, đã gồm thuế.",
+            "Đơn tối thiểu: 1 lượt.",
+            "Áp dụng từ 1 lượt.",
+            "Số lượng đối chiếu: 1 lượt.",
+            "Xác nhận số lượng trước khi đặt."
+          ]
+        }
+      ],
+      "measurement": {
+        "status": "approved_definition_only",
+        "contract": {
+          "version": "appointment-measurement/1",
+          "business_outcome": "appointment.confirmed_per_requested",
+          "window_days": 28,
+          "owner_role": "service_operations",
+          "numerator": {
+            "event": "confirmed",
+            "eligibility": "staff_confirmation_with_scheduled_time"
+          },
+          "denominator": {
+            "event": "requested",
+            "eligibility": "valid_service_request_with_consent"
+          },
+          "window": "rolling_utc_(start,end]_denominator_cohort",
+          "unit": "ratio",
+          "aggregation": "distinct_appointment_id",
+          "cancellations": "retain_prior_eligible_events_report_separately",
+          "refunds": "not_a_monetary_outcome",
+          "missing_attribution": "include_and_report_separately",
+          "reconciliation": "join_authorized_lifecycle_receipts_by_plan_and_appointment_id",
+          "id": "f68028de-95a4-48ca-ab21-7be80f1c4117",
+          "revision": 1,
+          "digest": "7b19471c6afc243caa17ae8fa0cce0dcf9b20ddfcafa7e9f84be65420420fcc3"
+        },
+        "execution_authorized": false
+      },
+      "studio": {
+        "research": {
+          "buyer_problem": "Cần tìm hiểu điều gì khiến Điều phối viên nội dung hội thảo còn do dự khi chọn Dịch vụ demo công cụ phụ đề trực tiếp cho buổi tập huấn?",
+          "research_question": "Ghi chú có đoạn “phần người nói chuyển giữa hai ngôn ngữ”. Ở lần gần nhất, người thao tác dùng đầu vào nào và dừng ở bước nào? Họ còn cần quan sát thao tác hay kiểm chứng điều gì trước khi quyết định?",
+          "evidence": "Demo nhận đoạn nội dung mô phỏng và cấu hình trình chiếu. Chỉ kiểm trên nội dung và cấu hình được đăng ký; không bảo đảm độ chính xác.\nMột ghi chú ghi người điều phối đã biết cách chọn ngôn ngữ nhưng muốn thử bản trình chiếu đang dùng. Chưa có kết quả thử tương thích.\nBốn trong mười ghi chú thử nhắc đến phần người nói chuyển giữa hai ngôn ngữ. Không đo độ chính xác hoặc độ trễ.\nGiá tham khảo: 510.000 VND / 1 lượt, đã gồm thuế. Đơn tối thiểu: 1 lượt. Áp dụng từ 1 lượt. Số lượng đối chiếu: 1 lượt. Xác nhận số lượng trước khi đặt.",
+          "hypothesis": "Người mua có thể cần xem các bước thao tác.\nNgười mua có thể đã hiểu thao tác nhưng cần xác minh cấu hình tương thích."
+        },
+        "strategy": {
+          "positioning": "Đề xuất định vị Dịch vụ demo công cụ phụ đề trực tiếp cho buổi tập huấn qua quy cách có thể đối chiếu.",
+          "channel_choice": "web",
+          "rationale": "Thử trên web vì đây là kênh nằm trong phạm vi được duyệt.",
+          "execution": "Soạn hai phiên bản giới thiệu Dịch vụ demo công cụ phụ đề trực tiếp cho buổi tập huấn trên web, giữ nguyên điều kiện và đo cùng một hành động."
+        },
+        "measurement": {
+          "test_hypothesis": "So sánh bản trình bày dữ kiện trước và sau lời mời hành động trên cùng nhóm khách.",
+          "measurable_action": "Gửi đề nghị hẹn",
+          "measurement_method": "KPI chính trong 28 ngày: số lịch do nhân sự xác nhận trên số yêu cầu đặt lịch hợp lệ. Vận hành dịch vụ đối soát mỗi mã hẹn một lần. Giữ các sự kiện đủ điều kiện trước khi hủy. Tách hủy, vắng mặt và thiếu nguồn; hoàn tiền không đổi tỷ lệ."
+        }
+      },
+      "analysis": {
+        "status": "RESEARCH_ONLY",
+        "reason": null,
+        "method": "observed_use_vs_technical_fit",
+        "basis": [
+          {
+            "role": "coded_observation",
+            "handle": "F3",
+            "quote": "Bốn trong mười ghi chú thử nhắc đến phần người nói chuyển giữa hai ngôn ngữ.",
+            "source": {
+              "claim_revision": "5910fd20-34e9-4741-a859-9e5e78f388a1",
+              "source_revision": "ee9f0b5e-80d4-4cb1-8275-05d883509bca",
+              "source_digest": "b337f987a0a3c3ebc5cf96176b2d73ed6c3c130dd9cc9afe1e5bcba33103c666",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          },
+          {
+            "role": "commercial_boundary",
+            "handle": "F1",
+            "quote": "Chỉ kiểm trên nội dung và cấu hình được đăng ký; không bảo đảm độ chính xác.",
+            "source": {
+              "claim_revision": "09b5406a-231e-48c8-8cf3-04ed22825fd3",
+              "source_revision": "36677d41-98e5-4d1a-b098-f56f51d35adb",
+              "source_digest": "abfd0f84bd65310eec8d227a12d1882c782b8007874fcc5757ee70c056639247",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          }
+        ],
+        "hypotheses": [
+          {
+            "kind": "hypothesis",
+            "text": "Người mua có thể cần xem các bước thao tác.",
+            "context": [
+              "F3",
+              "F1"
+            ]
+          },
+          {
+            "kind": "hypothesis",
+            "text": "Người mua có thể đã hiểu thao tác nhưng cần xác minh cấu hình tương thích.",
+            "context": [
+              "F3",
+              "F1"
+            ]
+          }
+        ],
+        "question": "Ghi chú có đoạn “phần người nói chuyển giữa hai ngôn ngữ”. Ở lần gần nhất, người thao tác dùng đầu vào nào và dừng ở bước nào? Họ còn cần quan sát thao tác hay kiểm chứng điều gì trước khi quyết định?",
+        "switch": [
+          {
+            "observed": "Thao tác bị vướng với cấu hình đã xác minh",
+            "editor_action": "Soạn hướng dẫn theo thứ tự thao tác cho buổi demo."
+          },
+          {
+            "observed": "Đã hiểu thao tác nhưng chưa kiểm tương thích đầu vào",
+            "editor_action": "Đề nghị phép thử có kiểm soát với mẫu và cấu hình được phép; giữ mọi cam kết kết quả."
+          }
+        ],
+        "otherwise": "HOLD"
+      },
+      "handoff": {
+        "status": "internal_analysis_only",
+        "execution_authorized": false,
+        "next_owner": "Studio editor and independent QA"
+      }
+    }
+  }
+}

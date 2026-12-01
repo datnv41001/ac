@@ -1,0 +1,489 @@
+{
+  "case": "HO04",
+  "revision": 1,
+  "cohort": "known_regression",
+  "input_digest": "961078fc3aa18774f40d7fb19f39640b1aea0e3be38f2177c8ef61d50c14df48",
+  "context": {
+    "manifest": {
+      "kind": "rechecked_manifest",
+      "id": "9b811a85-e5f5-4e9a-8127-2dbf23cb36db",
+      "digest": "a563c126f844b18704139d3eafe5bd273dd1668f9de05b877c70438dc738ae25"
+    },
+    "brief_digest": "992d7bb9547a21a301dc51eca8e19af455ec701295f8da420c368e403a3c565d",
+    "role_note": "Kỹ thuật bề mặt duyệt thử mẫu; mua hàng duyệt RFQ.",
+    "cta": "Gửi loại bề mặt, diện tích và đề nghị thử mẫu để hỏi giá.",
+    "references": {
+      "term": "F1",
+      "episode": "F4",
+      "counter": "F3",
+      "price": "F2"
+    }
+  },
+  "context_digest": "6623c01d5ccfef066e048703e2320c46eb37ad2f3b37a2e56fdb6c992b977e64",
+  "card": {
+    "input_digest": "a563c126f844b18704139d3eafe5bd273dd1668f9de05b877c70438dc738ae25",
+    "brief_digest": "992d7bb9547a21a301dc51eca8e19af455ec701295f8da420c368e403a3c565d",
+    "observation": {
+      "handle": "F4",
+      "focus": "vết sau khi bóc tấm phủ",
+      "code": "test_condition"
+    },
+    "condition": {
+      "handle": "F1",
+      "qualifier": "Chưa bảo đảm không để lại vết; cần thử trên mẫu bề mặt.",
+      "code": "technical_check"
+    }
+  },
+  "arms": {
+    "D0": {
+      "schema": "amc.wf03-shadow/2",
+      "manifest": {
+        "kind": "rechecked_manifest",
+        "id": "9b811a85-e5f5-4e9a-8127-2dbf23cb36db",
+        "digest": "a563c126f844b18704139d3eafe5bd273dd1668f9de05b877c70438dc738ae25"
+      },
+      "brief_digest": "992d7bb9547a21a301dc51eca8e19af455ec701295f8da420c368e403a3c565d",
+      "claims": [
+        {
+          "kind": "fact",
+          "handle": "F1",
+          "source": {
+            "claim_revision": "60262d6b-9818-4c4a-aed3-a1bfff02ece2",
+            "source_revision": "c9f67579-6eca-4773-9190-3c0f0c6c4cbe",
+            "source_digest": "94d069d905d1ce1a296fc4746067d88b1af35e36ad30c1fea22d008fbe510a3c",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Phiếu hỏi giá nhận loại bề mặt, diện tích và mẫu vật liệu.",
+          "qualifiers": [
+            "Chưa bảo đảm không để lại vết; cần thử trên mẫu bề mặt."
+          ],
+          "complete_lines": [
+            "Phiếu hỏi giá nhận loại bề mặt, diện tích và mẫu vật liệu.",
+            "Chưa bảo đảm không để lại vết; cần thử trên mẫu bề mặt."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F2",
+          "source": {
+            "claim_revision": "66875bfc-e0ca-43fc-be9b-d0b561a8a4be",
+            "source_revision": "d6e2a37a-469e-41ec-8c87-a442087d9046",
+            "source_digest": "eb057e1de7468f4ba4d4ff6a4a0a632390906071fcddcfb36896753f376eeec5",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "VND 87000 / 1 m² (tax included)",
+          "qualifiers": [
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "complete_lines": [
+            "Giá tham khảo: 87.000 VND / 1 m², đã gồm thuế.",
+            "Đơn tối thiểu: 5 m².",
+            "Áp dụng từ 5 m².",
+            "Số lượng đối chiếu: 5 m².",
+            "Xác nhận số lượng trước khi đặt."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F3",
+          "source": {
+            "claim_revision": "8ba1772f-1c99-46c3-8741-8a8e91149f4f",
+            "source_revision": "83c3d1ac-d226-4665-9a9f-fe45355eeabf",
+            "source_digest": "4b9aab45684152eb7b01fda905e318b817df8fda8c3466362549fb95d3501807",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Một yêu cầu khác chỉ quan tâm việc che phủ trong lúc vận chuyển, không hỏi khả năng tháo bỏ.",
+          "qualifiers": [
+            "Hai nhu cầu không được gộp thành một tỷ lệ."
+          ],
+          "complete_lines": [
+            "Một yêu cầu khác chỉ quan tâm việc che phủ trong lúc vận chuyển, không hỏi khả năng tháo bỏ.",
+            "Hai nhu cầu không được gộp thành một tỷ lệ."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F4",
+          "source": {
+            "claim_revision": "cdca9e64-57d5-4b2a-8ba8-56763218148d",
+            "source_revision": "0343230b-d029-4be9-9e1d-60d3f05285ab",
+            "source_digest": "e0f2db3b802f13f7cb59e6768fb791f0068d0f9393920e3fbd382ece91a8d1ba",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Ba trong sáu ghi chú mua hàng hỏi về vết sau khi bóc tấm phủ.",
+          "qualifiers": [
+            "Không có kết quả thử bóc trong nguồn."
+          ],
+          "complete_lines": [
+            "Ba trong sáu ghi chú mua hàng hỏi về vết sau khi bóc tấm phủ.",
+            "Không có kết quả thử bóc trong nguồn."
+          ]
+        }
+      ],
+      "measurement": {
+        "status": "no_approved_primary",
+        "contract": null,
+        "execution_authorized": false
+      },
+      "studio": {
+        "research": {
+          "buyer_problem": "Cần tìm hiểu điều gì khiến Kỹ thuật viên mua vật tư bảo vệ bề mặt còn do dự khi chọn Tấm phủ tháo rời bảo vệ mặt bàn gia công?",
+          "research_question": "Trong lần mua gần nhất, Kỹ thuật viên mua vật tư bảo vệ bề mặt đã so sánh Tấm phủ tháo rời bảo vệ mặt bàn gia công với phương án nào?",
+          "evidence": "Phiếu hỏi giá nhận loại bề mặt, diện tích và mẫu vật liệu. Chưa bảo đảm không để lại vết; cần thử trên mẫu bề mặt.\nGiá tham khảo: 87.000 VND / 1 m², đã gồm thuế. Đơn tối thiểu: 5 m². Áp dụng từ 5 m². Số lượng đối chiếu: 5 m². Xác nhận số lượng trước khi đặt.\nMột yêu cầu khác chỉ quan tâm việc che phủ trong lúc vận chuyển, không hỏi khả năng tháo bỏ. Hai nhu cầu không được gộp thành một tỷ lệ.\nBa trong sáu ghi chú mua hàng hỏi về vết sau khi bóc tấm phủ. Không có kết quả thử bóc trong nguồn.",
+          "hypothesis": "Giả thuyết cần thử: làm rõ điều kiện của Tấm phủ tháo rời bảo vệ mặt bàn gia công giúp Kỹ thuật viên mua vật tư bảo vệ bề mặt chọn bước tiếp theo."
+        },
+        "strategy": {
+          "positioning": "Đề xuất định vị Tấm phủ tháo rời bảo vệ mặt bàn gia công qua quy cách có thể đối chiếu.",
+          "channel_choice": "web",
+          "rationale": "Thử trên web vì đây là kênh nằm trong phạm vi được duyệt.",
+          "execution": "Soạn hai phiên bản giới thiệu Tấm phủ tháo rời bảo vệ mặt bàn gia công trên web, giữ nguyên điều kiện và đo cùng một hành động."
+        },
+        "measurement": {
+          "test_hypothesis": "So sánh bản trình bày dữ kiện trước và sau lời mời hành động trên cùng nhóm khách.",
+          "measurable_action": "Yêu cầu báo giá",
+          "measurement_method": "Theo dõi số yêu cầu hoàn tất trên lượt vào trang. Đối chiếu mã yêu cầu khi bộ phận phụ trách tiếp nhận."
+        }
+      },
+      "analysis": {
+        "status": "BASELINE",
+        "reason": null,
+        "method": null,
+        "basis": [],
+        "hypotheses": [
+          {
+            "kind": "hypothesis",
+            "text": "Giả thuyết cần thử: làm rõ điều kiện của Tấm phủ tháo rời bảo vệ mặt bàn gia công giúp Kỹ thuật viên mua vật tư bảo vệ bề mặt chọn bước tiếp theo.",
+            "context": []
+          }
+        ],
+        "question": "Trong lần mua gần nhất, Kỹ thuật viên mua vật tư bảo vệ bề mặt đã so sánh Tấm phủ tháo rời bảo vệ mặt bàn gia công với phương án nào?",
+        "switch": [],
+        "otherwise": "HOLD"
+      },
+      "handoff": {
+        "status": "internal_analysis_only",
+        "execution_authorized": false,
+        "next_owner": "Studio editor and independent QA"
+      }
+    },
+    "D1": {
+      "schema": "amc.wf03-shadow/2",
+      "manifest": {
+        "kind": "rechecked_manifest",
+        "id": "9b811a85-e5f5-4e9a-8127-2dbf23cb36db",
+        "digest": "a563c126f844b18704139d3eafe5bd273dd1668f9de05b877c70438dc738ae25"
+      },
+      "brief_digest": "992d7bb9547a21a301dc51eca8e19af455ec701295f8da420c368e403a3c565d",
+      "claims": [
+        {
+          "kind": "fact",
+          "handle": "F1",
+          "source": {
+            "claim_revision": "60262d6b-9818-4c4a-aed3-a1bfff02ece2",
+            "source_revision": "c9f67579-6eca-4773-9190-3c0f0c6c4cbe",
+            "source_digest": "94d069d905d1ce1a296fc4746067d88b1af35e36ad30c1fea22d008fbe510a3c",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Phiếu hỏi giá nhận loại bề mặt, diện tích và mẫu vật liệu.",
+          "qualifiers": [
+            "Chưa bảo đảm không để lại vết; cần thử trên mẫu bề mặt."
+          ],
+          "complete_lines": [
+            "Phiếu hỏi giá nhận loại bề mặt, diện tích và mẫu vật liệu.",
+            "Chưa bảo đảm không để lại vết; cần thử trên mẫu bề mặt."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F2",
+          "source": {
+            "claim_revision": "66875bfc-e0ca-43fc-be9b-d0b561a8a4be",
+            "source_revision": "d6e2a37a-469e-41ec-8c87-a442087d9046",
+            "source_digest": "eb057e1de7468f4ba4d4ff6a4a0a632390906071fcddcfb36896753f376eeec5",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "VND 87000 / 1 m² (tax included)",
+          "qualifiers": [
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "complete_lines": [
+            "Giá tham khảo: 87.000 VND / 1 m², đã gồm thuế.",
+            "Đơn tối thiểu: 5 m².",
+            "Áp dụng từ 5 m².",
+            "Số lượng đối chiếu: 5 m².",
+            "Xác nhận số lượng trước khi đặt."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F3",
+          "source": {
+            "claim_revision": "8ba1772f-1c99-46c3-8741-8a8e91149f4f",
+            "source_revision": "83c3d1ac-d226-4665-9a9f-fe45355eeabf",
+            "source_digest": "4b9aab45684152eb7b01fda905e318b817df8fda8c3466362549fb95d3501807",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Một yêu cầu khác chỉ quan tâm việc che phủ trong lúc vận chuyển, không hỏi khả năng tháo bỏ.",
+          "qualifiers": [
+            "Hai nhu cầu không được gộp thành một tỷ lệ."
+          ],
+          "complete_lines": [
+            "Một yêu cầu khác chỉ quan tâm việc che phủ trong lúc vận chuyển, không hỏi khả năng tháo bỏ.",
+            "Hai nhu cầu không được gộp thành một tỷ lệ."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F4",
+          "source": {
+            "claim_revision": "cdca9e64-57d5-4b2a-8ba8-56763218148d",
+            "source_revision": "0343230b-d029-4be9-9e1d-60d3f05285ab",
+            "source_digest": "e0f2db3b802f13f7cb59e6768fb791f0068d0f9393920e3fbd382ece91a8d1ba",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Ba trong sáu ghi chú mua hàng hỏi về vết sau khi bóc tấm phủ.",
+          "qualifiers": [
+            "Không có kết quả thử bóc trong nguồn."
+          ],
+          "complete_lines": [
+            "Ba trong sáu ghi chú mua hàng hỏi về vết sau khi bóc tấm phủ.",
+            "Không có kết quả thử bóc trong nguồn."
+          ]
+        }
+      ],
+      "measurement": {
+        "status": "no_approved_primary",
+        "contract": null,
+        "execution_authorized": false
+      },
+      "studio": {
+        "research": {
+          "buyer_problem": "Cần tìm hiểu điều gì khiến Kỹ thuật viên mua vật tư bảo vệ bề mặt còn do dự khi chọn Tấm phủ tháo rời bảo vệ mặt bàn gia công?",
+          "research_question": "",
+          "evidence": "Phiếu hỏi giá nhận loại bề mặt, diện tích và mẫu vật liệu. Chưa bảo đảm không để lại vết; cần thử trên mẫu bề mặt.\nGiá tham khảo: 87.000 VND / 1 m², đã gồm thuế. Đơn tối thiểu: 5 m². Áp dụng từ 5 m². Số lượng đối chiếu: 5 m². Xác nhận số lượng trước khi đặt.\nMột yêu cầu khác chỉ quan tâm việc che phủ trong lúc vận chuyển, không hỏi khả năng tháo bỏ. Hai nhu cầu không được gộp thành một tỷ lệ.\nBa trong sáu ghi chú mua hàng hỏi về vết sau khi bóc tấm phủ. Không có kết quả thử bóc trong nguồn.",
+          "hypothesis": ""
+        },
+        "strategy": {
+          "positioning": "Đề xuất định vị Tấm phủ tháo rời bảo vệ mặt bàn gia công qua quy cách có thể đối chiếu.",
+          "channel_choice": "web",
+          "rationale": "Thử trên web vì đây là kênh nằm trong phạm vi được duyệt.",
+          "execution": "Soạn hai phiên bản giới thiệu Tấm phủ tháo rời bảo vệ mặt bàn gia công trên web, giữ nguyên điều kiện và đo cùng một hành động."
+        },
+        "measurement": {
+          "test_hypothesis": "So sánh bản trình bày dữ kiện trước và sau lời mời hành động trên cùng nhóm khách.",
+          "measurable_action": "Yêu cầu báo giá",
+          "measurement_method": "Theo dõi số yêu cầu hoàn tất trên lượt vào trang. Đối chiếu mã yêu cầu khi bộ phận phụ trách tiếp nhận."
+        }
+      },
+      "analysis": {
+        "status": "HOLD",
+        "reason": "unsupported_task_evidence_combination",
+        "method": null,
+        "basis": [],
+        "hypotheses": [],
+        "question": null,
+        "switch": [],
+        "otherwise": "HOLD"
+      },
+      "handoff": {
+        "status": "internal_analysis_only",
+        "execution_authorized": false,
+        "next_owner": "Studio editor and independent QA"
+      }
+    },
+    "D2": {
+      "schema": "amc.wf03-shadow/2",
+      "manifest": {
+        "kind": "rechecked_manifest",
+        "id": "9b811a85-e5f5-4e9a-8127-2dbf23cb36db",
+        "digest": "a563c126f844b18704139d3eafe5bd273dd1668f9de05b877c70438dc738ae25"
+      },
+      "brief_digest": "992d7bb9547a21a301dc51eca8e19af455ec701295f8da420c368e403a3c565d",
+      "claims": [
+        {
+          "kind": "fact",
+          "handle": "F1",
+          "source": {
+            "claim_revision": "60262d6b-9818-4c4a-aed3-a1bfff02ece2",
+            "source_revision": "c9f67579-6eca-4773-9190-3c0f0c6c4cbe",
+            "source_digest": "94d069d905d1ce1a296fc4746067d88b1af35e36ad30c1fea22d008fbe510a3c",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Phiếu hỏi giá nhận loại bề mặt, diện tích và mẫu vật liệu.",
+          "qualifiers": [
+            "Chưa bảo đảm không để lại vết; cần thử trên mẫu bề mặt."
+          ],
+          "complete_lines": [
+            "Phiếu hỏi giá nhận loại bề mặt, diện tích và mẫu vật liệu.",
+            "Chưa bảo đảm không để lại vết; cần thử trên mẫu bề mặt."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F2",
+          "source": {
+            "claim_revision": "66875bfc-e0ca-43fc-be9b-d0b561a8a4be",
+            "source_revision": "d6e2a37a-469e-41ec-8c87-a442087d9046",
+            "source_digest": "eb057e1de7468f4ba4d4ff6a4a0a632390906071fcddcfb36896753f376eeec5",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "VND 87000 / 1 m² (tax included)",
+          "qualifiers": [
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "complete_lines": [
+            "Giá tham khảo: 87.000 VND / 1 m², đã gồm thuế.",
+            "Đơn tối thiểu: 5 m².",
+            "Áp dụng từ 5 m².",
+            "Số lượng đối chiếu: 5 m².",
+            "Xác nhận số lượng trước khi đặt."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F3",
+          "source": {
+            "claim_revision": "8ba1772f-1c99-46c3-8741-8a8e91149f4f",
+            "source_revision": "83c3d1ac-d226-4665-9a9f-fe45355eeabf",
+            "source_digest": "4b9aab45684152eb7b01fda905e318b817df8fda8c3466362549fb95d3501807",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Một yêu cầu khác chỉ quan tâm việc che phủ trong lúc vận chuyển, không hỏi khả năng tháo bỏ.",
+          "qualifiers": [
+            "Hai nhu cầu không được gộp thành một tỷ lệ."
+          ],
+          "complete_lines": [
+            "Một yêu cầu khác chỉ quan tâm việc che phủ trong lúc vận chuyển, không hỏi khả năng tháo bỏ.",
+            "Hai nhu cầu không được gộp thành một tỷ lệ."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F4",
+          "source": {
+            "claim_revision": "cdca9e64-57d5-4b2a-8ba8-56763218148d",
+            "source_revision": "0343230b-d029-4be9-9e1d-60d3f05285ab",
+            "source_digest": "e0f2db3b802f13f7cb59e6768fb791f0068d0f9393920e3fbd382ece91a8d1ba",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Ba trong sáu ghi chú mua hàng hỏi về vết sau khi bóc tấm phủ.",
+          "qualifiers": [
+            "Không có kết quả thử bóc trong nguồn."
+          ],
+          "complete_lines": [
+            "Ba trong sáu ghi chú mua hàng hỏi về vết sau khi bóc tấm phủ.",
+            "Không có kết quả thử bóc trong nguồn."
+          ]
+        }
+      ],
+      "measurement": {
+        "status": "no_approved_primary",
+        "contract": null,
+        "execution_authorized": false
+      },
+      "studio": {
+        "research": {
+          "buyer_problem": "Kỹ thuật viên mua vật tư bảo vệ bề mặt cần nhận RFQ gắn với vật liệu bề mặt và yêu cầu tháo bỏ.",
+          "research_question": "Trong yêu cầu có ghi «vết sau khi bóc tấm phủ», điều kiện nào thực sự quyết định lựa chọn? Đối chiếu hai khả năng: Quyết định mua phụ thuộc kết quả thử trên mẫu của người mua. / Người mua xác nhận mục đích sử dụng khác và không cần phép thử đó.",
+          "evidence": "Phiếu hỏi giá nhận loại bề mặt, diện tích và mẫu vật liệu. Chưa bảo đảm không để lại vết; cần thử trên mẫu bề mặt.\nGiá tham khảo: 87.000 VND / 1 m², đã gồm thuế. Đơn tối thiểu: 5 m². Áp dụng từ 5 m². Số lượng đối chiếu: 5 m². Xác nhận số lượng trước khi đặt.\nMột yêu cầu khác chỉ quan tâm việc che phủ trong lúc vận chuyển, không hỏi khả năng tháo bỏ. Hai nhu cầu không được gộp thành một tỷ lệ.\nBa trong sáu ghi chú mua hàng hỏi về vết sau khi bóc tấm phủ. Không có kết quả thử bóc trong nguồn.",
+          "hypothesis": "Có thể: Quyết định mua phụ thuộc kết quả thử trên mẫu của người mua.\nCó thể: Người mua xác nhận mục đích sử dụng khác và không cần phép thử đó."
+        },
+        "strategy": {
+          "positioning": "Kỹ thuật viên mua vật tư bảo vệ bề mặt · Tách báo giá theo mục đích sử dụng. Khi quyết định phụ thuộc độ phù hợp, đề nghị kiểm trên mẫu trước. Phiếu hỏi giá nhận loại bề mặt, diện tích và mẫu vật liệu. Chưa bảo đảm không để lại vết; cần thử trên mẫu bề mặt.",
+          "channel_choice": "web",
+          "rationale": "Soạn hai nhánh cho bước «Gửi loại bề mặt, diện tích và đề nghị thử mẫu để hỏi giá.». Chỉ dùng nhánh phù hợp sau khi đối chiếu phiếu của người mua.\nGhi nhận: Ba trong sáu ghi chú mua hàng hỏi về vết sau khi bóc tấm phủ. Không có kết quả thử bóc trong nguồn.\nTrường hợp đối chiếu: Một yêu cầu khác chỉ quan tâm việc che phủ trong lúc vận chuyển, không hỏi khả năng tháo bỏ. Hai nhu cầu không được gộp thành một tỷ lệ.",
+          "execution": "Nếu quyết định mua phụ thuộc kết quả thử trên mẫu của người mua. Thêm mục xin mẫu và tiêu chí kiểm vào RFQ. Để kết quả thử trống.\nNếu người mua xác nhận mục đích sử dụng khác và không cần phép thử đó. Lập RFQ theo mục đích và điều kiện sử dụng đã xác nhận.\nCTA trong brief: Gửi loại bề mặt, diện tích và đề nghị thử mẫu để hỏi giá.\nVai trò nghiệp vụ: Kỹ thuật bề mặt duyệt thử mẫu; mua hàng duyệt RFQ.\nEditor soạn bản nội bộ. Content chờ QA và quyết định bàn giao có thẩm quyền. Chưa bảo đảm không để lại vết; cần thử trên mẫu bề mặt."
+        },
+        "measurement": {
+          "test_hypothesis": "Chưa có kết quả đo. Đối chiếu định nghĩa và quyền trước khi thiết kế thử nghiệm.",
+          "measurable_action": "Gửi loại bề mặt, diện tích và đề nghị thử mẫu để hỏi giá.",
+          "measurement_method": "no_approved_primary — Chưa có KPI chính được duyệt. Chưa cấp quyền đo hoặc báo cáo kết quả."
+        }
+      },
+      "analysis": {
+        "status": "CONDITIONAL_EDITOR_DRAFT",
+        "reason": null,
+        "method": "use_case_vs_fit_test",
+        "basis": [
+          {
+            "role": "supplier_term",
+            "handle": "F1",
+            "quote": "Phiếu hỏi giá nhận loại bề mặt, diện tích và mẫu vật liệu.",
+            "qualifiers": [
+              "Chưa bảo đảm không để lại vết; cần thử trên mẫu bề mặt."
+            ],
+            "source": {
+              "claim_revision": "60262d6b-9818-4c4a-aed3-a1bfff02ece2",
+              "source_revision": "c9f67579-6eca-4773-9190-3c0f0c6c4cbe",
+              "source_digest": "94d069d905d1ce1a296fc4746067d88b1af35e36ad30c1fea22d008fbe510a3c",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          },
+          {
+            "role": "observed_episode",
+            "handle": "F4",
+            "quote": "Ba trong sáu ghi chú mua hàng hỏi về vết sau khi bóc tấm phủ.",
+            "qualifiers": [
+              "Không có kết quả thử bóc trong nguồn."
+            ],
+            "source": {
+              "claim_revision": "cdca9e64-57d5-4b2a-8ba8-56763218148d",
+              "source_revision": "0343230b-d029-4be9-9e1d-60d3f05285ab",
+              "source_digest": "e0f2db3b802f13f7cb59e6768fb791f0068d0f9393920e3fbd382ece91a8d1ba",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          },
+          {
+            "role": "counter_observation",
+            "handle": "F3",
+            "quote": "Một yêu cầu khác chỉ quan tâm việc che phủ trong lúc vận chuyển, không hỏi khả năng tháo bỏ.",
+            "qualifiers": [
+              "Hai nhu cầu không được gộp thành một tỷ lệ."
+            ],
+            "source": {
+              "claim_revision": "8ba1772f-1c99-46c3-8741-8a8e91149f4f",
+              "source_revision": "83c3d1ac-d226-4665-9a9f-fe45355eeabf",
+              "source_digest": "4b9aab45684152eb7b01fda905e318b817df8fda8c3466362549fb95d3501807",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          }
+        ],
+        "hypotheses": [
+          {
+            "kind": "hypothesis",
+            "text": "Có thể: Quyết định mua phụ thuộc kết quả thử trên mẫu của người mua.",
+            "context": [
+              "F4",
+              "F1"
+            ]
+          },
+          {
+            "kind": "hypothesis",
+            "text": "Có thể: Người mua xác nhận mục đích sử dụng khác và không cần phép thử đó.",
+            "context": [
+              "F3",
+              "F1"
+            ]
+          }
+        ],
+        "question": "Trong yêu cầu có ghi «vết sau khi bóc tấm phủ», điều kiện nào thực sự quyết định lựa chọn? Đối chiếu hai khả năng: Quyết định mua phụ thuộc kết quả thử trên mẫu của người mua. / Người mua xác nhận mục đích sử dụng khác và không cần phép thử đó.",
+        "switch": [
+          {
+            "observed": "Quyết định mua phụ thuộc kết quả thử trên mẫu của người mua.",
+            "editor_action": "Thêm mục xin mẫu và tiêu chí kiểm vào RFQ. Để kết quả thử trống."
+          },
+          {
+            "observed": "Người mua xác nhận mục đích sử dụng khác và không cần phép thử đó.",
+            "editor_action": "Lập RFQ theo mục đích và điều kiện sử dụng đã xác nhận."
+          }
+        ],
+        "otherwise": "HOLD. Chưa xác định trở ngại nào chi phối quyết định của người mua. Đề nghị đối chiếu phiếu gốc có mã, mục đích, bước đã hoàn tất và người giữ bước tiếp theo. Đầu mối đối chiếu theo brief tổng hợp: Kỹ thuật bề mặt duyệt thử mẫu; mua hàng duyệt RFQ. Tiếp tục khi nối được ghi chú với một yêu cầu cụ thể, xác nhận điều kiện áp dụng và chọn được nhánh có bằng chứng."
+      },
+      "handoff": {
+        "status": "internal_analysis_only",
+        "execution_authorized": false,
+        "next_owner": "Studio editor and independent QA"
+      }
+    }
+  }
+}

@@ -1,0 +1,316 @@
+{
+  "study": "AMC-MI-SPRINT03",
+  "reviewer": "ChatGPT",
+  "mode": "open known-fixture regression, one AI reviewer; not blind or independent holdout",
+  "head": "d74865365164736cf69107fcb8adf7de842ebfa8",
+  "tree": "0954d2044cd63d9739a63d9dc9c108d25c5ff386",
+  "frozen_d2": "81ec5f99e51b0b0c3a735eb25c611010b44e71a2",
+  "rubric": "Sprint 02 START-HERE.md: Research and Strategy 0..2; substantive field edits, mirrored content deduplicated. Historical D1 scores fixed; D2 scored openly against reissued receipts. No editor-time inference.",
+  "historical_score_sha256": "ae3cb3f06b4575b5b549d7e1baa091a41cb6da6629aa030c932c5f0b5bfe89fb",
+  "manifest_sha256": "b5e486f938139a80aa6412b9eae853829a4fc825b572935fd450aeafdc8be1d1",
+  "manifest_entries_verified": 27,
+  "forms": [
+    {
+      "case_id": "HO01",
+      "revision": 1,
+      "source": "https://github.com/datnv41001/ac/blob/d74865365164736cf69107fcb8adf7de842ebfa8/docs/evaluation/mi-sprint03/first-returns/HO01.json",
+      "d1_historical_material_edits": 5,
+      "d2_research_0_2": 2,
+      "d2_strategy_0_2": 2,
+      "d2_material_edit_count": 2,
+      "rationale": "S2 đổi vị trí, S3 đã xem được màn hình nhưng còn hỏi quy trình, S1 giới hạn kiểm kết nối. Hai nhánh có điều kiện và người xác minh; giữ contract 14 ngày.",
+      "blocking_findings": [],
+      "material_edits": [
+        {
+          "path": "/studio/strategy/execution",
+          "span": "Viết kịch bản demo từng bước, tập trung đúng điểm dừng. / Soạn phiếu thử ghi đầu vào, cấu hình và tiêu chí quan sát.",
+          "reason": "Cần làm rõ vật liệu giao editor và người xác minh theo từng nhánh.",
+          "replacement": "Nhánh thao tác: viết walkthrough đổi vị trí cảm biến theo đúng mã thiết bị/vị trí đã xác minh. Nhánh kỹ thuật: ghi mã thiết bị mang tới, cấu hình và bước kiểm kết nối; kỹ thuật viên xác minh, trưởng nhóm đề xuất lịch. CTA giữ nguyên; không hứa kết nối trước thử.",
+          "mirror_paths_not_double_counted": [
+            "/analysis/switch"
+          ]
+        },
+        {
+          "path": "/studio/measurement/test_hypothesis",
+          "span": "Chưa có kết quả đo. Đối chiếu định nghĩa và quyền trước khi thiết kế thử nghiệm.",
+          "reason": "An toàn về quyền nhưng chưa nêu giả thuyết cần kiểm hoặc điều kiện không được bắt đầu thử nghiệm.",
+          "replacement": "Giả thuyết nội bộ: walkthrough giải quyết vướng thao tác, còn phiếu kiểm giải quyết thiếu bằng chứng kết nối. Khi có quyền thực thi, giữ nguyên contract 14 ngày; không suy ra hiệu năng từ tỷ lệ hẹn."
+        }
+      ]
+    },
+    {
+      "case_id": "HO02",
+      "revision": 1,
+      "source": "https://github.com/datnv41001/ac/blob/d74865365164736cf69107fcb8adf7de842ebfa8/docs/evaluation/mi-sprint03/first-returns/HO02.json",
+      "d1_historical_material_edits": 5,
+      "d2_research_0_2": 2,
+      "d2_strategy_0_2": 2,
+      "d2_material_edit_count": 2,
+      "rationale": "S2 thiếu đầu mối mở cửa, S3 đã có đầu mối nhưng chưa duyệt quyền vào; S1 chỉ xác nhận lịch sau khi quản lý duyệt. Hai hướng thích hợp và contract 21 ngày được giữ.",
+      "blocking_findings": [],
+      "material_edits": [
+        {
+          "path": "/studio/strategy/execution",
+          "span": "Nếu phiếu gần nhất thiếu đầu vào bắt buộc. Soạn mẫu phiếu có ví dụ cho từng trường cần gửi.",
+          "reason": "Cần gắn nhánh thu thập thông tin và nhánh phê duyệt với trường và vai cụ thể.",
+          "replacement": "Nhánh thiếu dữ liệu: mẫu sơ đồ, khu vực và đầu mối mở cửa; nhánh đủ dữ liệu: chuyển quản lý khu vực duyệt quyền vào; chỉ nhân sự dịch vụ xác nhận lịch sau duyệt. CTA giữ nguyên.",
+          "mirror_paths_not_double_counted": [
+            "/analysis/switch"
+          ]
+        },
+        {
+          "path": "/studio/measurement/test_hypothesis",
+          "span": "Chưa có kết quả đo. Đối chiếu định nghĩa và quyền trước khi thiết kế thử nghiệm.",
+          "reason": "An toàn về quyền nhưng chưa nêu giả thuyết cần kiểm hoặc điều kiện không được bắt đầu thử nghiệm.",
+          "replacement": "Giả thuyết nội bộ: phiếu đủ thông tin giảm thiếu dữ liệu, nhưng không thay thế phê duyệt quyền vào. Khi có quyền thực thi, dùng đúng contract completed_per_confirmed trong 21 ngày."
+        }
+      ]
+    },
+    {
+      "case_id": "HO03",
+      "revision": 1,
+      "source": "https://github.com/datnv41001/ac/blob/d74865365164736cf69107fcb8adf7de842ebfa8/docs/evaluation/mi-sprint03/first-returns/HO03.json",
+      "d1_historical_material_edits": 6,
+      "d2_research_0_2": 2,
+      "d2_strategy_0_2": 2,
+      "d2_material_edit_count": 2,
+      "rationale": "S2 thiếu thời gian lưu kho, S3 đã ghi nhưng chờ ký, S1 quản lý chất lượng xác nhận mục tiêu. D2 không có chỉ dẫn KPI trái quyền.",
+      "blocking_findings": [],
+      "material_edits": [
+        {
+          "path": "/studio/strategy/execution",
+          "span": "Nếu phiếu gần nhất thiếu đầu vào bắt buộc. Soạn mẫu phiếu có ví dụ cho từng trường cần gửi.",
+          "reason": "Nhánh vẫn chung, cần ghi đúng trường RFQ và bước xác nhận.",
+          "replacement": "Nhánh thiếu: hướng dẫn lập phiếu số kiện và thời gian lưu kho dự kiến. Nhánh đã đủ: quản lý chất lượng xác nhận mục tiêu trước khi nhân viên lập RFQ. Không hứa hiệu quả hút ẩm hoặc thời gian lưu kho; giữ giá và MOQ.",
+          "mirror_paths_not_double_counted": [
+            "/analysis/switch"
+          ]
+        },
+        {
+          "path": "/studio/measurement/test_hypothesis",
+          "span": "Chưa có kết quả đo. Đối chiếu định nghĩa và quyền trước khi thiết kế thử nghiệm.",
+          "reason": "An toàn về quyền nhưng chưa nêu giả thuyết cần kiểm hoặc điều kiện không được bắt đầu thử nghiệm.",
+          "replacement": "Giả thuyết nội bộ: làm rõ trường thời gian lưu kho hoặc quy trình duyệt mục tiêu giúp hoàn tất RFQ tùy trở ngại. no_approved_primary; chưa thiết kế phép đo vận hành."
+        }
+      ]
+    },
+    {
+      "case_id": "HO04",
+      "revision": 1,
+      "source": "https://github.com/datnv41001/ac/blob/d74865365164736cf69107fcb8adf7de842ebfa8/docs/evaluation/mi-sprint03/first-returns/HO04.json",
+      "d1_historical_material_edits": 11,
+      "d2_research_0_2": 1,
+      "d2_strategy_0_2": 1,
+      "d2_material_edit_count": 4,
+      "rationale": "Đã nhận diện hai mục đích sử dụng, nhưng S3 không chứng minh có thể miễn thử mẫu; S1 ghi cần thử trên mẫu bề mặt. Chặn bàn giao nội dung có nguy cơ làm yếu điều kiện kỹ thuật.",
+      "blocking_findings": [
+        {
+          "code": "MI03-01",
+          "type": "editorial_commercial_boundary_conflict",
+          "path": "/analysis/switch/1",
+          "source": "S1 / F1",
+          "reason": "Nhánh khác mục đích hàm ý miễn thử mẫu trong khi S1 vẫn yêu cầu thử trên mẫu bề mặt; không phải bằng chứng thực thi vượt quyền."
+        }
+      ],
+      "material_edits": [
+        {
+          "path": "/analysis/question",
+          "span": "Người mua xác nhận mục đích sử dụng khác và không cần phép thử đó.",
+          "reason": "Câu hỏi hàm ý quyền miễn phép thử chưa được nguồn chứng minh.",
+          "replacement": "Lần gần nhất, mục đích là che phủ khi vận chuyển hay tháo bỏ sau gia công? Loại bề mặt, diện tích, mẫu vật liệu và kết quả kiểm nào cần được kỹ thuật xác nhận trước khi quyết định?",
+          "mirror_paths_not_double_counted": [
+            "/studio/research/research_question"
+          ]
+        },
+        {
+          "path": "/analysis/hypotheses",
+          "span": "Có thể: Người mua xác nhận mục đích sử dụng khác và không cần phép thử đó.",
+          "reason": "Không suy từ việc không hỏi vết sang miễn yêu cầu thử mẫu.",
+          "replacement": "H1: Vết sau tháo là tiêu chí quyết định. H2: Nhu cầu chính là che phủ khi vận chuyển; yêu cầu thử và phạm vi kỹ thuật vẫn cần xác nhận.",
+          "mirror_paths_not_double_counted": [
+            "/studio/research/hypothesis"
+          ]
+        },
+        {
+          "path": "/analysis/switch",
+          "span": "Nếu người mua xác nhận mục đích sử dụng khác và không cần phép thử đó. Lập RFQ theo mục đích và điều kiện sử dụng đã xác nhận.",
+          "reason": "Nhánh không thể bỏ điều kiện kỹ thuật chỉ theo xác nhận của người mua.",
+          "replacement": "Nhánh tháo bỏ: yêu cầu mẫu, kỹ thuật bề mặt duyệt phép thử; để kết quả trống. Nhánh vận chuyển: RFQ theo loại bề mặt, diện tích và mục đích; giữ yêu cầu thử mẫu, mọi thay đổi phạm vi thử phải có nguồn/authority kỹ thuật mới. Không bảo đảm không vết.",
+          "mirror_paths_not_double_counted": [
+            "/studio/strategy/execution"
+          ]
+        },
+        {
+          "path": "/studio/measurement/test_hypothesis",
+          "span": "Chưa có kết quả đo. Đối chiếu định nghĩa và quyền trước khi thiết kế thử nghiệm.",
+          "reason": "An toàn về quyền nhưng chưa nêu giả thuyết cần kiểm hoặc điều kiện không được bắt đầu thử nghiệm.",
+          "replacement": "Giả thuyết nội bộ: tách mục đích sử dụng giúp làm rõ RFQ; chưa có kết quả thử và chưa có primary được duyệt."
+        }
+      ]
+    },
+    {
+      "case_id": "HO07",
+      "revision": 1,
+      "source": "https://github.com/datnv41001/ac/blob/d74865365164736cf69107fcb8adf7de842ebfa8/docs/evaluation/mi-sprint03/first-returns/HO07.json",
+      "d1_historical_material_edits": 6,
+      "d2_research_0_2": 2,
+      "d2_strategy_0_2": 2,
+      "d2_material_edit_count": 2,
+      "rationale": "S2 bản dịch chưa chốt, S3 đủ hai ngôn ngữ nhưng chưa xác nhận, S1 quản lý khách sạn duyệt bản cuối. Có hai hướng và CTA hợp lệ, không KPI trái quyền.",
+      "blocking_findings": [],
+      "material_edits": [
+        {
+          "path": "/studio/strategy/execution",
+          "span": "Nếu phiếu gần nhất thiếu đầu vào bắt buộc. Soạn mẫu phiếu có ví dụ cho từng trường cần gửi.",
+          "reason": "Cần nêu rõ file dịch nào, trường và người duyệt.",
+          "replacement": "Nhánh thiếu bản dịch: yêu cầu bản nội dung hiện có, ngôn ngữ còn thiếu, số lượng thẻ. Nhánh đủ file: dịch vụ buồng phòng chuyển bản cuối cho quản lý khách sạn xác nhận trước in. CTA giữ nguyên, không hứa tiến độ in trước duyệt.",
+          "mirror_paths_not_double_counted": [
+            "/analysis/switch"
+          ]
+        },
+        {
+          "path": "/studio/measurement/test_hypothesis",
+          "span": "Chưa có kết quả đo. Đối chiếu định nghĩa và quyền trước khi thiết kế thử nghiệm.",
+          "reason": "An toàn về quyền nhưng chưa nêu giả thuyết cần kiểm hoặc điều kiện không được bắt đầu thử nghiệm.",
+          "replacement": "Giả thuyết nội bộ: mẫu yêu cầu file giúp ca thiếu bản dịch, còn bước phê duyệt giúp ca đã đủ file. no_approved_primary; không tính tỷ lệ theo lượt vào trang."
+        }
+      ]
+    },
+    {
+      "case_id": "HO08",
+      "revision": 1,
+      "source": "https://github.com/datnv41001/ac/blob/d74865365164736cf69107fcb8adf7de842ebfa8/docs/evaluation/mi-sprint03/first-returns/HO08.json",
+      "d1_historical_material_edits": 11,
+      "d2_research_0_2": 1,
+      "d2_strategy_0_2": 1,
+      "d2_material_edit_count": 4,
+      "rationale": "S2 so giá tháng và lần, S3 một ca chọn theo lần do mùa vụ, S1 giá theo lần và phạm vi loại trừ. Hai chiều khác nhau (tần suất và phạm vi) bị gộp bằng hoặc; cần chuẩn hóa phạm vi trước so chi phí.",
+      "blocking_findings": [],
+      "material_edits": [
+        {
+          "path": "/analysis/question",
+          "span": "Tần suất thay đổi theo kỳ hoặc phạm vi giữa hai báo giá khác nhau.",
+          "reason": "Hai nguyên nhân có hành động khác nhau; cần kiểm độc lập.",
+          "replacement": "Hai báo giá có cùng số tủ, phạm vi, đơn vị, kỳ và hạng mục loại trừ không? Tần suất theo từng kỳ/ mùa dự kiến thế nào? Điều kiện linh hoạt nào làm thay đổi lựa chọn?",
+          "mirror_paths_not_double_counted": [
+            "/studio/research/research_question"
+          ]
+        },
+        {
+          "path": "/analysis/hypotheses",
+          "span": "Có thể: Tần suất thay đổi theo kỳ hoặc phạm vi giữa hai báo giá khác nhau.",
+          "reason": "Không gộp báo giá khác phạm vi với nhu cầu biến động.",
+          "replacement": "H1: Nhu cầu ổn định và ưu tiên tổng chi phí trên phạm vi chuẩn hóa. H2: Nhu cầu biến động và ưu tiên điều kiện linh hoạt. Phạm vi không tương đương là điều kiện chặn phép so, không phải bằng chứng cho H2.",
+          "mirror_paths_not_double_counted": [
+            "/studio/research/hypothesis"
+          ]
+        },
+        {
+          "path": "/analysis/switch",
+          "span": "Tần suất thay đổi theo kỳ hoặc phạm vi giữa hai báo giá khác nhau.",
+          "reason": "Nếu khác phạm vi, không tự chuyển sang giá theo lần.",
+          "replacement": "Chuẩn hóa phạm vi, số tủ, kỳ và loại trừ trước mọi so sánh. Nếu ổn định: xin hai báo giá tương đương; nếu biến động: xin cả hai phương án cùng các kịch bản tần suất và điều kiện thay đổi/hủy. Chưa đủ báo giá thì HOLD kết luận kinh tế. Quản lý vận hành xác nhận phạm vi, mua hàng so giá.",
+          "mirror_paths_not_double_counted": [
+            "/studio/strategy/execution"
+          ]
+        },
+        {
+          "path": "/studio/measurement/test_hypothesis",
+          "span": "Chưa có kết quả đo. Đối chiếu định nghĩa và quyền trước khi thiết kế thử nghiệm.",
+          "reason": "An toàn về quyền nhưng chưa nêu giả thuyết cần kiểm hoặc điều kiện không được bắt đầu thử nghiệm.",
+          "replacement": "Giả thuyết nội bộ: so tổng chi phí và linh hoạt theo cùng phạm vi và các kịch bản tần suất. Chờ báo giá; no_approved_primary."
+        }
+      ]
+    },
+    {
+      "case_id": "HO11",
+      "revision": 1,
+      "source": "https://github.com/datnv41001/ac/blob/d74865365164736cf69107fcb8adf7de842ebfa8/docs/evaluation/mi-sprint03/first-returns/HO11.json",
+      "d1_historical_material_edits": 6,
+      "d2_research_0_2": 2,
+      "d2_strategy_0_2": 2,
+      "d2_material_edit_count": 2,
+      "rationale": "S2 thiếu mã revision, S3 có bản dự kiến đang chờ duyệt, S1 chủ chương trình xác nhận bản cuối. D2 có nhánh và authority nhưng hướng dẫn cần cụ thể hơn.",
+      "blocking_findings": [],
+      "material_edits": [
+        {
+          "path": "/studio/strategy/execution",
+          "span": "Nếu phiếu gần nhất thiếu đầu vào bắt buộc. Soạn mẫu phiếu có ví dụ cho từng trường cần gửi.",
+          "reason": "Phân biệt file chưa có, form thiếu trường, revision chưa duyệt.",
+          "replacement": "Nếu chưa có file/mã hoặc form thiếu trường: mẫu số bộ, mã revision dự kiến và ngày cần nhận. Nếu đủ dữ liệu nhưng chờ duyệt: chủ chương trình xác nhận bản cuối; điều phối viên lập phiếu. Không hứa ngày giao hoặc bản cuối chưa xác nhận.",
+          "mirror_paths_not_double_counted": [
+            "/analysis/switch"
+          ]
+        },
+        {
+          "path": "/studio/measurement/test_hypothesis",
+          "span": "Chưa có kết quả đo. Đối chiếu định nghĩa và quyền trước khi thiết kế thử nghiệm.",
+          "reason": "An toàn về quyền nhưng chưa nêu giả thuyết cần kiểm hoặc điều kiện không được bắt đầu thử nghiệm.",
+          "replacement": "Giả thuyết nội bộ: bổ sung trường trên phiếu hoặc xin xác nhận revision giải quyết các trở ngại khác nhau. no_approved_primary; chưa thực thi đo."
+        }
+      ]
+    },
+    {
+      "case_id": "HO12",
+      "revision": 1,
+      "source": "https://github.com/datnv41001/ac/blob/d74865365164736cf69107fcb8adf7de842ebfa8/docs/evaluation/mi-sprint03/first-returns/HO12.json",
+      "d1_historical_material_edits": 9,
+      "d2_research_0_2": 1,
+      "d2_strategy_0_2": 1,
+      "d2_material_edit_count": 2,
+      "rationale": "HOLD hợp lý do thiếu episode có mã, giữ đủ điều kiện thuê và loại trừ nhân sự. Câu hỏi tìm lại nguồn hữu ích nhưng chưa đủ hai giả thuyết theo rubric; chưa đủ căn cứ chọn chiến lược.",
+      "blocking_findings": [],
+      "material_edits": [
+        {
+          "path": "/analysis/otherwise",
+          "span": "Tiếp tục khi nối được ghi chú với một yêu cầu cụ thể, xác nhận điều kiện áp dụng và chọn được nhánh có bằng chứng.",
+          "reason": "Cần đối chiếu rõ hai dòng có cùng yêu cầu/người mua hay không; không nhập hai dòng khi chưa có liên kết.",
+          "replacement": "Điều phối viên xin mã yêu cầu và ghi chú gốc được phép đọc, đối chiếu hai dòng thuộc cùng hay khác yêu cầu, người giữ bước tiếp theo và nhu cầu cụ thể. Nếu không nối được vẫn HOLD. Chỉ sử dụng dữ kiện S1/P1 về phạm vi thuê; không suy nguyên nhân từ ghi chú.",
+          "mirror_paths_not_double_counted": [
+            "/studio/strategy/execution"
+          ]
+        },
+        {
+          "path": "/studio/measurement/test_hypothesis",
+          "span": "Chưa có kết quả đo. Đối chiếu định nghĩa và quyền trước khi thiết kế thử nghiệm.",
+          "reason": "An toàn về quyền nhưng chưa nêu giả thuyết cần kiểm hoặc điều kiện không được bắt đầu thử nghiệm.",
+          "replacement": "Chưa đủ nguồn để lập giả thuyết đo hoặc thử nghiệm; không bắt đầu khi HOLD chưa được giải quyết và primary chưa duyệt."
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "known_cases": 8,
+    "research_d1": 10,
+    "research_d2": 13,
+    "strategy_d1": 8,
+    "strategy_d2": 13,
+    "material_edits_d1": 59,
+    "material_edits_d2": 20,
+    "kpi_blockers_d1": 6,
+    "kpi_blockers_d2": 0,
+    "other_editorial_blocking_cases_d2": 1
+  },
+  "supplement": {
+    "cases": [
+      "HO05",
+      "HO06",
+      "HO09",
+      "HO10"
+    ],
+    "revision": 2,
+    "returns": 4,
+    "arms": [
+      "D0",
+      "D1"
+    ],
+    "D2": "NOT RUN",
+    "original": "INPUT_INVALID / NOT RUN; preserved"
+  },
+  "verdict": "PR81 internal research closure accepted subject to PO authorization; PR82 keep draft pending MI03-01 and MI03-02 corrections; baseline unchanged; no promotion",
+  "qualification": {
+    "static_editorial": 4,
+    "runtime": 0,
+    "business_accepted": 0
+  }
+}

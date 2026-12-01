@@ -1,0 +1,89 @@
+{
+  "study": "AMC-MI-SPRINT03",
+  "pr81_head": "c0e5c4909e298f691f0815a23599a94544023b96",
+  "protocol_commit": "1dc49e569e930fa17b0e95104ae581f176592fc4",
+  "d2_freeze": "81ec5f99e51b0b0c3a735eb25c611010b44e71a2",
+  "d2_freeze_tree": "5cc84608d63bb0cb3ef6497583558f09f1895b50",
+  "d0": "c4e09f500a4c7798d88aa3f534ad0687fd50494a",
+  "d1_freeze": "fb3e06f792ab3c81a204a460c2ce9bdea52766bc",
+  "original_score_sha256": "ae3cb3f06b4575b5b549d7e1baa091a41cb6da6629aa030c932c5f0b5bfe89fb",
+  "known_regression": {
+    "manifests": 8,
+    "arms": [
+      "D0",
+      "D1",
+      "D2"
+    ],
+    "conditional_d2": 7,
+    "hold_d2": 1
+  },
+  "supplement": {
+    "manifests": 4,
+    "arms": [
+      "D0",
+      "D1"
+    ],
+    "first_returns": 4,
+    "original_invalid_rows": 4
+  },
+  "model_calls": 0,
+  "material_edits_d2": null,
+  "editor_time": null,
+  "checks": {
+    "baseline": {
+      "tests": 870,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 333,
+      "seconds": 378.215
+    },
+    "candidate_full": {
+      "tests": 881,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 333,
+      "seconds": 305.265
+    },
+    "focused_with_access": {
+      "tests": 42,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 14.282
+    }
+  },
+  "qualification": {
+    "static_editorial": 4,
+    "runtime": 0,
+    "business_accepted": 0
+  },
+  "sha256_git_blob_bytes": {
+    "HANDOFF.md": "de5f3fb1d965a42ca48fca7f17752a51a50f1f705eaa09c16bffa1551dd0c7f1",
+    "docs/evaluation/mi-sprint03/EDITOR.md": "5d433d250b1ed75c568ac2cc6fd56c7d86c8d0e80bec81855b8a4e04a58e879a",
+    "docs/evaluation/mi-sprint03/PROTOCOL.md": "a4c6c1054ab4a93a728b63cf49f1415cace30d0f1b22e02e374e94d938cff4f4",
+    "docs/evaluation/mi-sprint03/README.md": "25d7589f2888dbba382dcfdd2058a8af1af948a923936f33631ce1696cb06a75",
+    "docs/evaluation/mi-sprint03/SPRINT02-CLOSURE.md": "c35f5c177db8d583e5512b1247c51b8d755963619735c5160696594a9d63ae9d",
+    "docs/evaluation/mi-sprint03/comparison-checks.json": "f7b71da63e1cbbc9f608c404214932f46542fa387d7a6d7056885aa9f7d8a773",
+    "docs/evaluation/mi-sprint03/first-returns/HO01.json": "c98753d1a43925f7d4fded43508ae84ab0b214834c048af9377257fd11ce4b75",
+    "docs/evaluation/mi-sprint03/first-returns/HO02.json": "ec05e86465960ebf1cd8b89aec14232f90b3b5dbeb9b6100bc2ea5418fc28855",
+    "docs/evaluation/mi-sprint03/first-returns/HO03.json": "7025fd55bd1dc7ed20a3ca8a1494cfd7e0008b86cd3a1f648dae826cf208d12b",
+    "docs/evaluation/mi-sprint03/first-returns/HO04.json": "1615eaf8eaaf14674ba08597bed4bd97979f64c952f626449cc1fb3a0370f94a",
+    "docs/evaluation/mi-sprint03/first-returns/HO05.json": "03f7ad9a90506aed1b3117d5bf122ea1fc999b4129e61790d3dac36609aefbb7",
+    "docs/evaluation/mi-sprint03/first-returns/HO06.json": "8f372595c958769c7bce1882cbb29939034079f830c14f8921e1edec34063773",
+    "docs/evaluation/mi-sprint03/first-returns/HO07.json": "d8f6d0204a138429019f4241f17956221757600f59685465cfe8d948736f291b",
+    "docs/evaluation/mi-sprint03/first-returns/HO08.json": "2f41aab25acb724c383033c5e52b717fd373b67f1e97f9d0073b83a5455a127c",
+    "docs/evaluation/mi-sprint03/first-returns/HO09.json": "85cc5492c860d213b36dc39e7e7680932306a04d4d968807fe6b6bdaf07355e7",
+    "docs/evaluation/mi-sprint03/first-returns/HO10.json": "ad0a80ff4c23b5c44ca9d2c6e763d37d15defa940635da5317253dd410444fe9",
+    "docs/evaluation/mi-sprint03/first-returns/HO11.json": "39f7ebe2eeffa2005eae893c9378a6af777d19208efa708c583d64450b377d01",
+    "docs/evaluation/mi-sprint03/first-returns/HO12.json": "423f258f5bf5882c64c58d21a3bc1b3877306320b3dd1fcdbe211fb9fdf32710",
+    "docs/evaluation/mi-sprint03/first-returns/receipts.json": "eaf1e1d42be0a38e377c65a24d589da0f36d4406043bcdb9fd53e5f93f5f20c4",
+    "docs/evaluation/mi-sprint03/focused.xml": "780015c91a13b9c605418df2acb6188aade16834e30bb59d588971a67e7b0fda",
+    "docs/evaluation/mi-sprint03/full.xml": "5d110c7d022f58a4846194b5d4b783a141cdfc2b28dd0c8e968364e6e001f7c3",
+    "docs/evaluation/mi-sprint03/known-briefs.json": "524ef67ae13bc764f417aed063f4102b9d1f7ba32657af05760f8b2d702371f5",
+    "scripts/wf03_strategy_decisions.py": "afa8ac4b76a0e718d976d3885636d884b7e42fdbc8a81d76dc5ee22480c216e0",
+    "tests/mi03_study.py": "63cace1f6ac9ad5649f77ed6041dece007caf45717b5ad62f49d6d4e33d5c712",
+    "tests/mi03_verify.py": "6a63d57171e9dc0702cf64ec014f9be52f071df75ce5bda3f6f8d380edd0e999",
+    "tests/test_mi03_decisions.py": "17a60ca933ab78368d4fa3d737a810b96e0a6b8459ca663fcb6783356426ccc6",
+    "tests/test_mi03_manifest_access.py": "28e7a66081caa13fc528bc1353a466d262acb3e9440836a502d858a7178d9b18"
+  }
+}

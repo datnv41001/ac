@@ -1,5 +1,11 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**Sprint 03 đã được duyệt đóng nghiên cứu nội bộ.** [Kết quả 32/32 và digest hồ sơ reviewer](docs/evaluation/mi-sprint03/CLOSURE.md). WF-03 giữ baseline.
+
+**MI Sprint 03 · D2.1 chờ reviewer.** [20 trường đã sửa, quyền đo và protocol coding](docs/evaluation/mi-sprint03/revision-21/README.md). #81 đã merge nghiên cứu nội bộ với verdict Sprint 02 INCONCLUSIVE. Điểm 13/16 Research và 13/16 Strategy thuộc D2. Reviewer sẽ chấm D2.1 riêng.
+
+**Marketing Intelligence Sprint 03 · chờ chấm D2.** Đọc [tám bản Strategy cho editor và bốn giá r2](docs/evaluation/mi-sprint03/README.md). [Hồ sơ Sprint 02](docs/evaluation/mi-sprint03/SPRINT02-CLOSURE.md) ghi verdict INCONCLUSIVE. D2 là candidate nghiên cứu riêng, WF-03 tiếp tục dùng baseline. Sổ nghiệm thu là 4 static editorial, 0 runtime và 0 business-accepted.
+
 **Marketing Intelligence Sprint 02 · chờ ChatGPT review.** [Receipt 4 unit biên tập và ví dụ shadow D0/D1](docs/evaluation/mi-sprint02/README.md). PR #80 đã merge nội bộ. Sổ qualification hiện tại: static editorial 4, runtime 0, business-accepted 0. Phép so trên brief mới chờ reviewer cấp fixture sau khi khóa candidate. Restore vẫn BLOCKED.
 
 **Marketing Intelligence Sprint 01 · chờ ChatGPT review.** [Bốn bản r1, candidate WF-03, kiểm thử và phiếu chấm](docs/evaluation/mi-sprint01/README.md). Công cụ offline đọc manifest hoặc fixture tổng hợp. WF-03 đã duyệt tiếp tục là baseline. Chưa có kết quả holdout hoặc quyết định tăng số work unit.

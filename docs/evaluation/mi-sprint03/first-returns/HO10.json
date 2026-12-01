@@ -1,0 +1,341 @@
+{
+  "case": "HO10",
+  "revision": 2,
+  "cohort": "price_supplement",
+  "input_digest": "0acb3cb11a1df36ae76d8bdc0e6614e574e562bead4bf73de5f7fb35061c7e41",
+  "context": {
+    "manifest": {
+      "kind": "rechecked_manifest",
+      "id": "ee66e706-2142-4548-9999-300bbde53a4a",
+      "digest": "0f62b4b0bf1d340b891980a6c801c3f5c54f5f0b7ef8a3d34bdd96385dc9df76"
+    },
+    "brief_digest": "a5b672d5f3cc9387fde877fa58fbec5e072b84efe7f1e1963cc5556136d3c26b",
+    "role_note": "Quản lý mặt bằng duyệt tuyến cuối; hậu cần vận hành bảng.",
+    "cta": "Đề nghị lịch demo và cung cấp sơ đồ mẫu.",
+    "references": {
+      "term": "F4",
+      "episode": "F1",
+      "counter": "F2",
+      "price": "F3"
+    }
+  },
+  "context_digest": "1423bad0c5b949ca938304261f1a306bdf007114c78a26f6b102e1febf3f734c",
+  "card": {
+    "input_digest": "0f62b4b0bf1d340b891980a6c801c3f5c54f5f0b7ef8a3d34bdd96385dc9df76",
+    "brief_digest": "a5b672d5f3cc9387fde877fa58fbec5e072b84efe7f1e1963cc5556136d3c26b",
+    "observation": {
+      "handle": "F1",
+      "focus": "đổi tuyến chỉ dẫn",
+      "code": "operation_change"
+    },
+    "condition": {
+      "handle": "F4",
+      "qualifier": "Tuyến chỉ dẫn cuối phải được người quản lý mặt bằng duyệt.",
+      "code": "decision_owner"
+    }
+  },
+  "arms": {
+    "D0": {
+      "schema": "amc.wf03-shadow/2",
+      "manifest": {
+        "kind": "rechecked_manifest",
+        "id": "ee66e706-2142-4548-9999-300bbde53a4a",
+        "digest": "0f62b4b0bf1d340b891980a6c801c3f5c54f5f0b7ef8a3d34bdd96385dc9df76"
+      },
+      "brief_digest": "a5b672d5f3cc9387fde877fa58fbec5e072b84efe7f1e1963cc5556136d3c26b",
+      "claims": [
+        {
+          "kind": "fact",
+          "handle": "F1",
+          "source": {
+            "claim_revision": "b824e09b-38a6-4d1b-a2a7-20f77386712f",
+            "source_revision": "8cfaa970-49e5-4a30-9d50-77468cfac54a",
+            "source_digest": "2d955034aaccfbf36e5f5c99c4c35f4877a9f4734551e77e47eb3520477c2f8f",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Hai trong năm ghi chú đề cập đổi tuyến chỉ dẫn sau khi sơ đồ gian hàng thay đổi.",
+          "qualifiers": [
+            "Không ghi việc đổi tuyến bị chặn tại thao tác hay phê duyệt."
+          ],
+          "complete_lines": [
+            "Hai trong năm ghi chú đề cập đổi tuyến chỉ dẫn sau khi sơ đồ gian hàng thay đổi.",
+            "Không ghi việc đổi tuyến bị chặn tại thao tác hay phê duyệt."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F2",
+          "source": {
+            "claim_revision": "e79b7ce7-6c5f-442b-8c01-3ee2a0ab3353",
+            "source_revision": "4b5a7f14-a58d-4a50-90dd-5c957aaa5417",
+            "source_digest": "5b0a94fc6886eb7a10c03871c570c9fc21c0690b2e2c1f9a6623d74f368541a9",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Một ghi chú đã có tuyến dự kiến và biết cách đổi bảng nhưng chưa được quản lý mặt bằng duyệt.",
+          "qualifiers": [
+            "Chỉ ghi trạng thái của một lần."
+          ],
+          "complete_lines": [
+            "Một ghi chú đã có tuyến dự kiến và biết cách đổi bảng nhưng chưa được quản lý mặt bằng duyệt.",
+            "Chỉ ghi trạng thái của một lần."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F3",
+          "source": {
+            "claim_revision": "f5e7c287-02a7-4023-9ab0-b4ef6143d4a3",
+            "source_revision": "eb9abb6e-8694-43f3-9959-91bb2733c359",
+            "source_digest": "9e195780f497f95fc98f17596401e771c956f972c51ba3b0f3e6a536eade56a9",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "VND 240000 / 1 visit (tax included)",
+          "qualifiers": [
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "complete_lines": [
+            "Giá tham khảo: 240.000 VND / 1 lượt, đã gồm thuế.",
+            "Đơn tối thiểu: 1 lượt.",
+            "Áp dụng từ 1 lượt.",
+            "Số lượng đối chiếu: 1 lượt.",
+            "Xác nhận số lượng trước khi đặt."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F4",
+          "source": {
+            "claim_revision": "fb2a94a9-3af3-4c36-b01d-193552db6c1b",
+            "source_revision": "0377d61b-6731-4a1d-8e3e-9657b295c543",
+            "source_digest": "348ab8b61ecbd629458dc69f2457ec02ae313b5bc99df3cf6091fd5fecf08faa",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Demo trình bày cách thay vị trí và nội dung bảng theo sơ đồ mẫu.",
+          "qualifiers": [
+            "Tuyến chỉ dẫn cuối phải được người quản lý mặt bằng duyệt."
+          ],
+          "complete_lines": [
+            "Demo trình bày cách thay vị trí và nội dung bảng theo sơ đồ mẫu.",
+            "Tuyến chỉ dẫn cuối phải được người quản lý mặt bằng duyệt."
+          ]
+        }
+      ],
+      "measurement": {
+        "status": "approved_definition_only",
+        "contract": {
+          "version": "appointment-measurement/1",
+          "business_outcome": "appointment.completed_per_confirmed",
+          "window_days": 16,
+          "owner_role": "sales_operations",
+          "numerator": {
+            "event": "completed",
+            "eligibility": "service_completion_by_assignee"
+          },
+          "denominator": {
+            "event": "confirmed",
+            "eligibility": "staff_confirmation_with_scheduled_time"
+          },
+          "window": "rolling_utc_(start,end]_denominator_cohort",
+          "unit": "ratio",
+          "aggregation": "distinct_appointment_id",
+          "cancellations": "retain_prior_eligible_events_report_separately",
+          "refunds": "not_a_monetary_outcome",
+          "missing_attribution": "include_and_report_separately",
+          "reconciliation": "join_authorized_lifecycle_receipts_by_plan_and_appointment_id",
+          "id": "a0894a07-8f68-4228-bc52-cd7afd74c0a6",
+          "revision": 1,
+          "digest": "bc42f8c9012e4914940b8100d39cd5c0e59140ec8a77e2be27cadb95dba59df4"
+        },
+        "execution_authorized": false
+      },
+      "studio": {
+        "research": {
+          "buyer_problem": "Cần tìm hiểu điều gì khiến Quản lý hậu cần triển lãm còn do dự khi chọn Dịch vụ demo bộ bảng chỉ dẫn sự kiện tái sử dụng?",
+          "research_question": "Trong lần mua gần nhất, Quản lý hậu cần triển lãm đã so sánh Dịch vụ demo bộ bảng chỉ dẫn sự kiện tái sử dụng với phương án nào?",
+          "evidence": "Hai trong năm ghi chú đề cập đổi tuyến chỉ dẫn sau khi sơ đồ gian hàng thay đổi. Không ghi việc đổi tuyến bị chặn tại thao tác hay phê duyệt.\nMột ghi chú đã có tuyến dự kiến và biết cách đổi bảng nhưng chưa được quản lý mặt bằng duyệt. Chỉ ghi trạng thái của một lần.\nGiá tham khảo: 240.000 VND / 1 lượt, đã gồm thuế. Đơn tối thiểu: 1 lượt. Áp dụng từ 1 lượt. Số lượng đối chiếu: 1 lượt. Xác nhận số lượng trước khi đặt.\nDemo trình bày cách thay vị trí và nội dung bảng theo sơ đồ mẫu. Tuyến chỉ dẫn cuối phải được người quản lý mặt bằng duyệt.",
+          "hypothesis": "Giả thuyết cần thử: làm rõ điều kiện của Dịch vụ demo bộ bảng chỉ dẫn sự kiện tái sử dụng giúp Quản lý hậu cần triển lãm chọn bước tiếp theo."
+        },
+        "strategy": {
+          "positioning": "Đề xuất định vị Dịch vụ demo bộ bảng chỉ dẫn sự kiện tái sử dụng qua quy cách có thể đối chiếu.",
+          "channel_choice": "web",
+          "rationale": "Thử trên web vì đây là kênh nằm trong phạm vi được duyệt.",
+          "execution": "Soạn hai phiên bản giới thiệu Dịch vụ demo bộ bảng chỉ dẫn sự kiện tái sử dụng trên web, giữ nguyên điều kiện và đo cùng một hành động."
+        },
+        "measurement": {
+          "test_hypothesis": "So sánh bản trình bày dữ kiện trước và sau lời mời hành động trên cùng nhóm khách.",
+          "measurable_action": "Gửi đề nghị hẹn",
+          "measurement_method": "KPI chính trong 16 ngày: số buổi do người được giao xác nhận hoàn tất trên số lịch do nhân sự xác nhận. Sales đối soát mỗi mã hẹn một lần. Giữ các sự kiện đủ điều kiện trước khi hủy. Tách hủy, vắng mặt và thiếu nguồn; hoàn tiền không đổi tỷ lệ."
+        }
+      },
+      "analysis": {
+        "status": "BASELINE",
+        "reason": null,
+        "method": null,
+        "basis": [],
+        "hypotheses": [
+          {
+            "kind": "hypothesis",
+            "text": "Giả thuyết cần thử: làm rõ điều kiện của Dịch vụ demo bộ bảng chỉ dẫn sự kiện tái sử dụng giúp Quản lý hậu cần triển lãm chọn bước tiếp theo.",
+            "context": []
+          }
+        ],
+        "question": "Trong lần mua gần nhất, Quản lý hậu cần triển lãm đã so sánh Dịch vụ demo bộ bảng chỉ dẫn sự kiện tái sử dụng với phương án nào?",
+        "switch": [],
+        "otherwise": "HOLD"
+      },
+      "handoff": {
+        "status": "internal_analysis_only",
+        "execution_authorized": false,
+        "next_owner": "Studio editor and independent QA"
+      }
+    },
+    "D1": {
+      "schema": "amc.wf03-shadow/2",
+      "manifest": {
+        "kind": "rechecked_manifest",
+        "id": "ee66e706-2142-4548-9999-300bbde53a4a",
+        "digest": "0f62b4b0bf1d340b891980a6c801c3f5c54f5f0b7ef8a3d34bdd96385dc9df76"
+      },
+      "brief_digest": "a5b672d5f3cc9387fde877fa58fbec5e072b84efe7f1e1963cc5556136d3c26b",
+      "claims": [
+        {
+          "kind": "fact",
+          "handle": "F1",
+          "source": {
+            "claim_revision": "b824e09b-38a6-4d1b-a2a7-20f77386712f",
+            "source_revision": "8cfaa970-49e5-4a30-9d50-77468cfac54a",
+            "source_digest": "2d955034aaccfbf36e5f5c99c4c35f4877a9f4734551e77e47eb3520477c2f8f",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Hai trong năm ghi chú đề cập đổi tuyến chỉ dẫn sau khi sơ đồ gian hàng thay đổi.",
+          "qualifiers": [
+            "Không ghi việc đổi tuyến bị chặn tại thao tác hay phê duyệt."
+          ],
+          "complete_lines": [
+            "Hai trong năm ghi chú đề cập đổi tuyến chỉ dẫn sau khi sơ đồ gian hàng thay đổi.",
+            "Không ghi việc đổi tuyến bị chặn tại thao tác hay phê duyệt."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F2",
+          "source": {
+            "claim_revision": "e79b7ce7-6c5f-442b-8c01-3ee2a0ab3353",
+            "source_revision": "4b5a7f14-a58d-4a50-90dd-5c957aaa5417",
+            "source_digest": "5b0a94fc6886eb7a10c03871c570c9fc21c0690b2e2c1f9a6623d74f368541a9",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Một ghi chú đã có tuyến dự kiến và biết cách đổi bảng nhưng chưa được quản lý mặt bằng duyệt.",
+          "qualifiers": [
+            "Chỉ ghi trạng thái của một lần."
+          ],
+          "complete_lines": [
+            "Một ghi chú đã có tuyến dự kiến và biết cách đổi bảng nhưng chưa được quản lý mặt bằng duyệt.",
+            "Chỉ ghi trạng thái của một lần."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F3",
+          "source": {
+            "claim_revision": "f5e7c287-02a7-4023-9ab0-b4ef6143d4a3",
+            "source_revision": "eb9abb6e-8694-43f3-9959-91bb2733c359",
+            "source_digest": "9e195780f497f95fc98f17596401e771c956f972c51ba3b0f3e6a536eade56a9",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "VND 240000 / 1 visit (tax included)",
+          "qualifiers": [
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "complete_lines": [
+            "Giá tham khảo: 240.000 VND / 1 lượt, đã gồm thuế.",
+            "Đơn tối thiểu: 1 lượt.",
+            "Áp dụng từ 1 lượt.",
+            "Số lượng đối chiếu: 1 lượt.",
+            "Xác nhận số lượng trước khi đặt."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F4",
+          "source": {
+            "claim_revision": "fb2a94a9-3af3-4c36-b01d-193552db6c1b",
+            "source_revision": "0377d61b-6731-4a1d-8e3e-9657b295c543",
+            "source_digest": "348ab8b61ecbd629458dc69f2457ec02ae313b5bc99df3cf6091fd5fecf08faa",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Demo trình bày cách thay vị trí và nội dung bảng theo sơ đồ mẫu.",
+          "qualifiers": [
+            "Tuyến chỉ dẫn cuối phải được người quản lý mặt bằng duyệt."
+          ],
+          "complete_lines": [
+            "Demo trình bày cách thay vị trí và nội dung bảng theo sơ đồ mẫu.",
+            "Tuyến chỉ dẫn cuối phải được người quản lý mặt bằng duyệt."
+          ]
+        }
+      ],
+      "measurement": {
+        "status": "approved_definition_only",
+        "contract": {
+          "version": "appointment-measurement/1",
+          "business_outcome": "appointment.completed_per_confirmed",
+          "window_days": 16,
+          "owner_role": "sales_operations",
+          "numerator": {
+            "event": "completed",
+            "eligibility": "service_completion_by_assignee"
+          },
+          "denominator": {
+            "event": "confirmed",
+            "eligibility": "staff_confirmation_with_scheduled_time"
+          },
+          "window": "rolling_utc_(start,end]_denominator_cohort",
+          "unit": "ratio",
+          "aggregation": "distinct_appointment_id",
+          "cancellations": "retain_prior_eligible_events_report_separately",
+          "refunds": "not_a_monetary_outcome",
+          "missing_attribution": "include_and_report_separately",
+          "reconciliation": "join_authorized_lifecycle_receipts_by_plan_and_appointment_id",
+          "id": "a0894a07-8f68-4228-bc52-cd7afd74c0a6",
+          "revision": 1,
+          "digest": "bc42f8c9012e4914940b8100d39cd5c0e59140ec8a77e2be27cadb95dba59df4"
+        },
+        "execution_authorized": false
+      },
+      "studio": {
+        "research": {
+          "buyer_problem": "Cần tìm hiểu điều gì khiến Quản lý hậu cần triển lãm còn do dự khi chọn Dịch vụ demo bộ bảng chỉ dẫn sự kiện tái sử dụng?",
+          "research_question": "",
+          "evidence": "Hai trong năm ghi chú đề cập đổi tuyến chỉ dẫn sau khi sơ đồ gian hàng thay đổi. Không ghi việc đổi tuyến bị chặn tại thao tác hay phê duyệt.\nMột ghi chú đã có tuyến dự kiến và biết cách đổi bảng nhưng chưa được quản lý mặt bằng duyệt. Chỉ ghi trạng thái của một lần.\nGiá tham khảo: 240.000 VND / 1 lượt, đã gồm thuế. Đơn tối thiểu: 1 lượt. Áp dụng từ 1 lượt. Số lượng đối chiếu: 1 lượt. Xác nhận số lượng trước khi đặt.\nDemo trình bày cách thay vị trí và nội dung bảng theo sơ đồ mẫu. Tuyến chỉ dẫn cuối phải được người quản lý mặt bằng duyệt.",
+          "hypothesis": ""
+        },
+        "strategy": {
+          "positioning": "Đề xuất định vị Dịch vụ demo bộ bảng chỉ dẫn sự kiện tái sử dụng qua quy cách có thể đối chiếu.",
+          "channel_choice": "web",
+          "rationale": "Thử trên web vì đây là kênh nằm trong phạm vi được duyệt.",
+          "execution": "Soạn hai phiên bản giới thiệu Dịch vụ demo bộ bảng chỉ dẫn sự kiện tái sử dụng trên web, giữ nguyên điều kiện và đo cùng một hành động."
+        },
+        "measurement": {
+          "test_hypothesis": "So sánh bản trình bày dữ kiện trước và sau lời mời hành động trên cùng nhóm khách.",
+          "measurable_action": "Gửi đề nghị hẹn",
+          "measurement_method": "KPI chính trong 16 ngày: số buổi do người được giao xác nhận hoàn tất trên số lịch do nhân sự xác nhận. Sales đối soát mỗi mã hẹn một lần. Giữ các sự kiện đủ điều kiện trước khi hủy. Tách hủy, vắng mặt và thiếu nguồn; hoàn tiền không đổi tỷ lệ."
+        }
+      },
+      "analysis": {
+        "status": "HOLD",
+        "reason": "unsupported_task_evidence_combination",
+        "method": null,
+        "basis": [],
+        "hypotheses": [],
+        "question": null,
+        "switch": [],
+        "otherwise": "HOLD"
+      },
+      "handoff": {
+        "status": "internal_analysis_only",
+        "execution_authorized": false,
+        "next_owner": "Studio editor and independent QA"
+      }
+    }
+  }
+}

@@ -1,0 +1,1068 @@
+[
+  {
+    "cohort": "known_regression",
+    "revision": 1,
+    "fixture": {
+      "case": {
+        "amount": 450000,
+        "audience": "Trưởng nhóm bảo quản kho",
+        "brand": "Nhãn thử nghiệm HO01",
+        "buyer_action": "appointment",
+        "channel": "web",
+        "company": "Doanh nghiệp mô phỏng HO01",
+        "cta": "Đặt lịch demo và ghi mã thiết bị.",
+        "id": "HO01",
+        "kpi": "Tỷ lệ lịch hẹn theo định nghĩa đã duyệt",
+        "locale": "vi-VN",
+        "measurement": {
+          "business_outcome": "appointment.confirmed_per_requested",
+          "owner_role": "service_operations",
+          "version": "appointment-measurement/1",
+          "window_days": 14
+        },
+        "moq": "1",
+        "objective": "Đặt lịch xem quy trình đọc số liệu theo vị trí lưu kho",
+        "product": "Dịch vụ demo hệ thống theo dõi độ ẩm kho gỗ",
+        "qualifier": "Chỉ kiểm tra kết nối với thiết bị được mang tới.",
+        "region": "HN",
+        "sku": "HO01",
+        "unit": "visit",
+        "wording": "Buổi demo ghi mã thiết bị và vị trí theo dõi."
+      },
+      "coding_template": {
+        "condition": {
+          "code": "technical_check",
+          "qualifier": "Chỉ kiểm tra kết nối với thiết bị được mang tới.",
+          "source_id": "S1"
+        },
+        "observation": {
+          "code": "operation_change",
+          "focus": "đổi vị trí cảm biến",
+          "source_id": "S2"
+        }
+      },
+      "context": "A_facility_procurement",
+      "decision_owner_context": "Trưởng nhóm đề xuất; kỹ thuật viên xác minh kết nối.",
+      "id": "HO01",
+      "measurement_state": "approved_definition_only",
+      "source_records": [
+        {
+          "kind": "approved_synthetic_supplier_term",
+          "qualifiers": [
+            "Chỉ kiểm tra kết nối với thiết bị được mang tới."
+          ],
+          "source_id": "S1",
+          "wording": "Buổi demo ghi mã thiết bị và vị trí theo dõi."
+        },
+        {
+          "kind": "synthetic_episode_observation",
+          "qualifiers": [
+            "Mẫu tổng hợp nhỏ; không ghi kết quả kết nối."
+          ],
+          "source_id": "S2",
+          "wording": "Ba trong năm ghi chú thử nghiệm nhắc đến đổi vị trí cảm biến trước khi đọc số liệu."
+        },
+        {
+          "kind": "synthetic_counter_observation",
+          "qualifiers": [
+            "Không chứng minh nguyên nhân của các ghi chú còn lại."
+          ],
+          "source_id": "S3",
+          "wording": "Một ghi chú khác cho biết người dùng đã xem được màn hình nhưng vẫn muốn hỏi quy trình chuyển vị trí."
+        },
+        {
+          "amount_minor": 450000,
+          "basis_quantity": "1",
+          "conditions": [
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "currency": "VND",
+          "kind": "approved_synthetic_price",
+          "moq": "1",
+          "source_id": "P1",
+          "tax": "included",
+          "tier_min": "1",
+          "unit": "visit"
+        }
+      ],
+      "synthetic": true
+    }
+  },
+  {
+    "cohort": "known_regression",
+    "revision": 1,
+    "fixture": {
+      "case": {
+        "amount": 320000,
+        "audience": "Điều phối viên khu vực đóng gói",
+        "brand": "Nhãn thử nghiệm HO02",
+        "buyer_action": "appointment",
+        "channel": "web",
+        "company": "Doanh nghiệp mô phỏng HO02",
+        "cta": "Gửi sơ đồ và đề nghị lịch khảo sát.",
+        "id": "HO02",
+        "kpi": "Tỷ lệ lịch hẹn theo định nghĩa đã duyệt",
+        "locale": "vi-VN",
+        "measurement": {
+          "business_outcome": "appointment.completed_per_confirmed",
+          "owner_role": "sales_operations",
+          "version": "appointment-measurement/1",
+          "window_days": 21
+        },
+        "moq": "1",
+        "objective": "Tăng lịch khảo sát có thông tin tiếp cận khu vực",
+        "product": "Dịch vụ khảo sát bố trí rèm phân vùng kho đóng gói",
+        "qualifier": "Chỉ xác nhận lịch sau khi quản lý khu vực duyệt quyền vào.",
+        "region": "HN",
+        "sku": "HO02",
+        "unit": "visit",
+        "wording": "Phiếu khảo sát nhận sơ đồ khu vực và đầu mối mở cửa."
+      },
+      "coding_template": {
+        "condition": {
+          "code": "decision_owner",
+          "qualifier": "Chỉ xác nhận lịch sau khi quản lý khu vực duyệt quyền vào.",
+          "source_id": "S1"
+        },
+        "observation": {
+          "code": "unconfirmed_request",
+          "focus": "chưa có người mở khu kiểm tra",
+          "source_id": "S2"
+        }
+      },
+      "context": "A_facility_procurement",
+      "decision_owner_context": "Quản lý khu vực duyệt quyền vào; nhân sự dịch vụ xác nhận lịch.",
+      "id": "HO02",
+      "measurement_state": "approved_definition_only",
+      "source_records": [
+        {
+          "kind": "approved_synthetic_supplier_term",
+          "qualifiers": [
+            "Chỉ xác nhận lịch sau khi quản lý khu vực duyệt quyền vào."
+          ],
+          "source_id": "S1",
+          "wording": "Phiếu khảo sát nhận sơ đồ khu vực và đầu mối mở cửa."
+        },
+        {
+          "kind": "synthetic_episode_observation",
+          "qualifiers": [
+            "Chưa biết quyền vào đã được đề nghị hay chưa."
+          ],
+          "source_id": "S2",
+          "wording": "Hai trong sáu phiếu khảo sát ghi chưa có người mở khu kiểm tra."
+        },
+        {
+          "kind": "synthetic_counter_observation",
+          "qualifiers": [
+            "Chưa ghi lịch được xác nhận."
+          ],
+          "source_id": "S3",
+          "wording": "Một phiếu đã có đầu mối mở cửa nhưng chưa được quản lý khu vực duyệt."
+        },
+        {
+          "amount_minor": 320000,
+          "basis_quantity": "1",
+          "conditions": [
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "currency": "VND",
+          "kind": "approved_synthetic_price",
+          "moq": "1",
+          "source_id": "P1",
+          "tax": "included",
+          "tier_min": "1",
+          "unit": "visit"
+        }
+      ],
+      "synthetic": true
+    }
+  },
+  {
+    "cohort": "known_regression",
+    "revision": 1,
+    "fixture": {
+      "case": {
+        "amount": 265000,
+        "audience": "Nhân viên lập đơn vật tư đóng gói",
+        "brand": "Nhãn thử nghiệm HO03",
+        "buyer_action": "rfq",
+        "channel": "web",
+        "company": "Doanh nghiệp mô phỏng HO03",
+        "cta": "Gửi số kiện và thời gian lưu kho để hỏi giá.",
+        "id": "HO03",
+        "kpi": "Chưa có định nghĩa primary cho RFQ",
+        "locale": "vi-VN",
+        "moq": "2",
+        "objective": "Nhận RFQ đúng thời gian lưu kho và số kiện",
+        "product": "Túi hút ẩm đóng kiện đồ gỗ",
+        "qualifier": "Thời gian lưu kho mục tiêu phải được quản lý chất lượng xác nhận.",
+        "region": "HN",
+        "sku": "HO03",
+        "unit": "box",
+        "wording": "Phiếu hỏi giá nhận số kiện và thời gian lưu kho dự kiến."
+      },
+      "coding_template": {
+        "condition": {
+          "code": "decision_owner",
+          "qualifier": "Thời gian lưu kho mục tiêu phải được quản lý chất lượng xác nhận.",
+          "source_id": "S1"
+        },
+        "observation": {
+          "code": "missing_input",
+          "focus": "bỏ trống thời gian lưu kho",
+          "source_id": "S2"
+        }
+      },
+      "context": "A_facility_procurement",
+      "decision_owner_context": "Quản lý chất lượng xác nhận mục tiêu, nhân viên lập RFQ.",
+      "id": "HO03",
+      "measurement_state": "no_approved_primary",
+      "source_records": [
+        {
+          "kind": "approved_synthetic_supplier_term",
+          "qualifiers": [
+            "Thời gian lưu kho mục tiêu phải được quản lý chất lượng xác nhận."
+          ],
+          "source_id": "S1",
+          "wording": "Phiếu hỏi giá nhận số kiện và thời gian lưu kho dự kiến."
+        },
+        {
+          "kind": "synthetic_episode_observation",
+          "qualifiers": [
+            "Mẫu nhỏ; không cho biết nguyên nhân bỏ trống."
+          ],
+          "source_id": "S2",
+          "wording": "Ba trong bảy phiếu hỏi giá bỏ trống thời gian lưu kho dự kiến."
+        },
+        {
+          "kind": "synthetic_counter_observation",
+          "qualifiers": [
+            "Không chứng minh rằng mọi phiếu khác cũng cần chờ ký."
+          ],
+          "source_id": "S3",
+          "wording": "Một phiếu đã ghi đủ thời gian nhưng nhân viên lập đơn đang đợi ký xác nhận."
+        },
+        {
+          "amount_minor": 265000,
+          "basis_quantity": "1",
+          "conditions": [
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "currency": "VND",
+          "kind": "approved_synthetic_price",
+          "moq": "2",
+          "source_id": "P1",
+          "tax": "included",
+          "tier_min": "2",
+          "unit": "box"
+        }
+      ],
+      "synthetic": true
+    }
+  },
+  {
+    "cohort": "known_regression",
+    "revision": 1,
+    "fixture": {
+      "case": {
+        "amount": 87000,
+        "audience": "Kỹ thuật viên mua vật tư bảo vệ bề mặt",
+        "brand": "Nhãn thử nghiệm HO04",
+        "buyer_action": "rfq",
+        "channel": "web",
+        "company": "Doanh nghiệp mô phỏng HO04",
+        "cta": "Gửi loại bề mặt, diện tích và đề nghị thử mẫu để hỏi giá.",
+        "id": "HO04",
+        "kpi": "Chưa có định nghĩa primary cho RFQ",
+        "locale": "vi-VN",
+        "moq": "5",
+        "objective": "Nhận RFQ gắn với vật liệu bề mặt và yêu cầu tháo bỏ",
+        "product": "Tấm phủ tháo rời bảo vệ mặt bàn gia công",
+        "qualifier": "Chưa bảo đảm không để lại vết; cần thử trên mẫu bề mặt.",
+        "region": "HN",
+        "sku": "HO04",
+        "unit": "m²",
+        "wording": "Phiếu hỏi giá nhận loại bề mặt, diện tích và mẫu vật liệu."
+      },
+      "coding_template": {
+        "condition": {
+          "code": "technical_check",
+          "qualifier": "Chưa bảo đảm không để lại vết; cần thử trên mẫu bề mặt.",
+          "source_id": "S1"
+        },
+        "observation": {
+          "code": "test_condition",
+          "focus": "vết sau khi bóc tấm phủ",
+          "source_id": "S2"
+        }
+      },
+      "context": "A_facility_procurement",
+      "decision_owner_context": "Kỹ thuật bề mặt duyệt thử mẫu; mua hàng duyệt RFQ.",
+      "id": "HO04",
+      "measurement_state": "no_approved_primary",
+      "source_records": [
+        {
+          "kind": "approved_synthetic_supplier_term",
+          "qualifiers": [
+            "Chưa bảo đảm không để lại vết; cần thử trên mẫu bề mặt."
+          ],
+          "source_id": "S1",
+          "wording": "Phiếu hỏi giá nhận loại bề mặt, diện tích và mẫu vật liệu."
+        },
+        {
+          "kind": "synthetic_episode_observation",
+          "qualifiers": [
+            "Không có kết quả thử bóc trong nguồn."
+          ],
+          "source_id": "S2",
+          "wording": "Ba trong sáu ghi chú mua hàng hỏi về vết sau khi bóc tấm phủ."
+        },
+        {
+          "kind": "synthetic_counter_observation",
+          "qualifiers": [
+            "Hai nhu cầu không được gộp thành một tỷ lệ."
+          ],
+          "source_id": "S3",
+          "wording": "Một yêu cầu khác chỉ quan tâm việc che phủ trong lúc vận chuyển, không hỏi khả năng tháo bỏ."
+        },
+        {
+          "amount_minor": 87000,
+          "basis_quantity": "1",
+          "conditions": [
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "currency": "VND",
+          "kind": "approved_synthetic_price",
+          "moq": "5",
+          "source_id": "P1",
+          "tax": "included",
+          "tier_min": "5",
+          "unit": "m²"
+        }
+      ],
+      "synthetic": true
+    }
+  },
+  {
+    "cohort": "price_supplement",
+    "revision": 2,
+    "fixture": {
+      "case": {
+        "amount": 390000,
+        "audience": "Trưởng ca phục vụ nhà hàng",
+        "brand": "Nhãn thử nghiệm HO05",
+        "buyer_action": "appointment",
+        "channel": "web",
+        "company": "Doanh nghiệp mô phỏng HO05",
+        "cta": "Đặt lịch demo và cung cấp danh sách đơn mô phỏng.",
+        "id": "HO05",
+        "kpi": "Tỷ lệ lịch hẹn theo định nghĩa đã duyệt",
+        "locale": "vi-VN",
+        "measurement": {
+          "business_outcome": "appointment.confirmed_per_requested",
+          "owner_role": "service_operations",
+          "version": "appointment-measurement/1",
+          "window_days": 10
+        },
+        "moq": "1",
+        "objective": "Đặt lịch demo xử lý thứ tự lấy món theo quy trình ca",
+        "product": "Dịch vụ demo bảng điều phối thứ tự lấy món",
+        "qualifier": "Chỉ kiểm kết nối với màn hình và thiết bị mẫu đã đăng ký.",
+        "region": "HN",
+        "sku": "HO05",
+        "unit": "visit",
+        "wording": "Demo sử dụng danh sách đơn mô phỏng do quầy chuẩn bị."
+      },
+      "coding_template": {
+        "condition": {
+          "code": "technical_check",
+          "qualifier": "Chỉ kiểm kết nối với màn hình và thiết bị mẫu đã đăng ký.",
+          "source_id": "S1"
+        },
+        "observation": {
+          "code": "operation_change",
+          "focus": "đổi thứ tự ưu tiên món",
+          "source_id": "S2"
+        }
+      },
+      "context": "B_hospitality_operations",
+      "decision_owner_context": "Trưởng ca mô tả quy trình; quản trị thiết bị xác nhận kết nối.",
+      "id": "HO05",
+      "measurement_state": "approved_definition_only",
+      "source_records": [
+        {
+          "kind": "approved_synthetic_supplier_term",
+          "qualifiers": [
+            "Chỉ kiểm kết nối với màn hình và thiết bị mẫu đã đăng ký."
+          ],
+          "source_id": "S1",
+          "wording": "Demo sử dụng danh sách đơn mô phỏng do quầy chuẩn bị."
+        },
+        {
+          "kind": "synthetic_episode_observation",
+          "qualifiers": [
+            "Không ghi thời gian xử lý hoặc kết quả kết nối."
+          ],
+          "source_id": "S2",
+          "wording": "Ba trong tám ghi chú ca nhắc đến đổi thứ tự ưu tiên món khi có yêu cầu gấp."
+        },
+        {
+          "kind": "synthetic_counter_observation",
+          "qualifiers": [
+            "Chưa có phép thử xác nhận kết nối."
+          ],
+          "source_id": "S3",
+          "wording": "Một ghi chú đã có thứ tự đúng nhưng người phụ trách vẫn chưa biết màn hình quầy có nhận được cập nhật."
+        },
+        {
+          "amount_minor": 390000,
+          "basis_quantity": "1",
+          "conditions": [
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "currency": "VND",
+          "kind": "approved_synthetic_price",
+          "moq": "1",
+          "source_id": "P1",
+          "tax": "included",
+          "tier_min": "1",
+          "unit": "visit"
+        }
+      ],
+      "synthetic": true
+    },
+    "previous_price": {
+      "amount_minor": 390000,
+      "basis_quantity": "1",
+      "conditions": [
+        "Xác nhận số lượng trước khi đặt."
+      ],
+      "currency": "VND",
+      "kind": "approved_synthetic_price",
+      "moq": "1",
+      "source_id": "P1",
+      "tax": "included",
+      "tier_min": "1",
+      "unit": "service"
+    }
+  },
+  {
+    "cohort": "price_supplement",
+    "revision": 2,
+    "fixture": {
+      "case": {
+        "amount": 280000,
+        "audience": "Quản lý trưng bày cửa hàng bánh",
+        "brand": "Nhãn thử nghiệm HO06",
+        "buyer_action": "appointment",
+        "channel": "web",
+        "company": "Doanh nghiệp mô phỏng HO06",
+        "cta": "Đề nghị lịch demo với danh sách bộ phận mẫu.",
+        "id": "HO06",
+        "kpi": "Tỷ lệ lịch hẹn theo định nghĩa đã duyệt",
+        "locale": "vi-VN",
+        "measurement": {
+          "business_outcome": "appointment.completed_per_confirmed",
+          "owner_role": "sales_operations",
+          "version": "appointment-measurement/1",
+          "window_days": 30
+        },
+        "moq": "1",
+        "objective": "Xác định nhu cầu demo lắp và thay đổi cách bố trí",
+        "product": "Dịch vụ demo hệ kệ trưng bày bánh tháo lắp",
+        "qualifier": "Chỉ xác nhận cách lắp sau khi đối chiếu đúng bộ phận mẫu.",
+        "region": "HN",
+        "sku": "HO06",
+        "unit": "visit",
+        "wording": "Demo gồm các bộ phận mẫu trên mặt bàn được chuẩn bị."
+      },
+      "coding_template": null,
+      "context": "B_hospitality_operations",
+      "decision_owner_context": "Quản lý trưng bày và người phụ trách demo cần bổ sung ghi chú gốc.",
+      "id": "HO06",
+      "measurement_state": "approved_definition_only",
+      "source_records": [
+        {
+          "kind": "approved_synthetic_supplier_term",
+          "qualifiers": [
+            "Chỉ xác nhận cách lắp sau khi đối chiếu đúng bộ phận mẫu."
+          ],
+          "source_id": "S1",
+          "wording": "Demo gồm các bộ phận mẫu trên mặt bàn được chuẩn bị."
+        },
+        {
+          "kind": "synthetic_episode_observation",
+          "qualifiers": [
+            "Thiếu người ghi, đầu vào và bước thực hiện; chưa xác nhận hai ca riêng biệt."
+          ],
+          "source_id": "S2",
+          "wording": "Hai ghi chú tổng hợp đều có cụm từ cần thử thêm, không ghi đã thử gì."
+        },
+        {
+          "kind": "synthetic_counter_observation",
+          "qualifiers": [
+            "Không thể đối chiếu các ghi chú với một ca mua cụ thể."
+          ],
+          "source_id": "S3",
+          "wording": "Một ghi chú tổng hợp ghi đã đủ thông tin; không xác định có thuộc cùng buổi hay không."
+        },
+        {
+          "amount_minor": 280000,
+          "basis_quantity": "1",
+          "conditions": [
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "currency": "VND",
+          "kind": "approved_synthetic_price",
+          "moq": "1",
+          "source_id": "P1",
+          "tax": "included",
+          "tier_min": "1",
+          "unit": "visit"
+        }
+      ],
+      "synthetic": true
+    },
+    "previous_price": {
+      "amount_minor": 280000,
+      "basis_quantity": "1",
+      "conditions": [
+        "Xác nhận số lượng trước khi đặt."
+      ],
+      "currency": "VND",
+      "kind": "approved_synthetic_price",
+      "moq": "1",
+      "source_id": "P1",
+      "tax": "included",
+      "tier_min": "1",
+      "unit": "service"
+    }
+  },
+  {
+    "cohort": "known_regression",
+    "revision": 1,
+    "fixture": {
+      "case": {
+        "amount": 12000,
+        "audience": "Điều phối viên dịch vụ buồng phòng",
+        "brand": "Nhãn thử nghiệm HO07",
+        "buyer_action": "rfq",
+        "channel": "web",
+        "company": "Doanh nghiệp mô phỏng HO07",
+        "cta": "Gửi nội dung, ngôn ngữ và số lượng để hỏi giá.",
+        "id": "HO07",
+        "kpi": "Chưa có định nghĩa primary cho RFQ",
+        "locale": "vi-VN",
+        "moq": "50",
+        "objective": "Nhận RFQ có bản nội dung được phê duyệt và số phòng",
+        "product": "Gói in thẻ hướng dẫn nội quy phòng khách sạn",
+        "qualifier": "Bản nội dung cuối cần quản lý khách sạn duyệt trước in.",
+        "region": "HN",
+        "sku": "HO07",
+        "unit": "piece",
+        "wording": "Phiếu hỏi giá nhận bản nội dung, ngôn ngữ và số lượng thẻ."
+      },
+      "coding_template": {
+        "condition": {
+          "code": "decision_owner",
+          "qualifier": "Bản nội dung cuối cần quản lý khách sạn duyệt trước in.",
+          "source_id": "S1"
+        },
+        "observation": {
+          "code": "unconfirmed_request",
+          "focus": "bản dịch chưa chốt",
+          "source_id": "S2"
+        }
+      },
+      "context": "B_hospitality_operations",
+      "decision_owner_context": "Quản lý khách sạn duyệt nội dung; dịch vụ buồng phòng chuẩn bị file.",
+      "id": "HO07",
+      "measurement_state": "no_approved_primary",
+      "source_records": [
+        {
+          "kind": "approved_synthetic_supplier_term",
+          "qualifiers": [
+            "Bản nội dung cuối cần quản lý khách sạn duyệt trước in."
+          ],
+          "source_id": "S1",
+          "wording": "Phiếu hỏi giá nhận bản nội dung, ngôn ngữ và số lượng thẻ."
+        },
+        {
+          "kind": "synthetic_episode_observation",
+          "qualifiers": [
+            "Chưa ghi thiếu bản dịch hay đang chờ duyệt."
+          ],
+          "source_id": "S2",
+          "wording": "Bốn trong chín yêu cầu hỏi giá đề cập bản dịch chưa chốt."
+        },
+        {
+          "kind": "synthetic_counter_observation",
+          "qualifiers": [
+            "Không xác định số yêu cầu khác đã có bản dịch."
+          ],
+          "source_id": "S3",
+          "wording": "Một yêu cầu có đủ hai bản ngôn ngữ nhưng chưa có xác nhận nội dung cuối."
+        },
+        {
+          "amount_minor": 12000,
+          "basis_quantity": "1",
+          "conditions": [
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "currency": "VND",
+          "kind": "approved_synthetic_price",
+          "moq": "50",
+          "source_id": "P1",
+          "tax": "included",
+          "tier_min": "50",
+          "unit": "piece"
+        }
+      ],
+      "synthetic": true
+    }
+  },
+  {
+    "cohort": "known_regression",
+    "revision": 1,
+    "fixture": {
+      "case": {
+        "amount": 185000,
+        "audience": "Quản lý vận hành chuỗi quầy đồ uống",
+        "brand": "Nhãn thử nghiệm HO08",
+        "buyer_action": "rfq",
+        "channel": "web",
+        "company": "Doanh nghiệp mô phỏng HO08",
+        "cta": "Gửi số tủ và tần suất để so sánh báo giá.",
+        "id": "HO08",
+        "kpi": "Chưa có định nghĩa primary cho RFQ",
+        "locale": "vi-VN",
+        "moq": "2",
+        "objective": "Nhận RFQ theo phạm vi và phương án tần suất dịch vụ",
+        "product": "Gói vệ sinh định kỳ kính tủ trưng bày",
+        "qualifier": "Không gồm vệ sinh mặt kính bên trong hoặc tháo thiết bị.",
+        "region": "HN",
+        "sku": "HO08",
+        "unit": "visit",
+        "wording": "Đơn giá tham khảo theo lần, phiếu nhận số tủ và tần suất đề xuất."
+      },
+      "coding_template": {
+        "condition": {
+          "code": "scope_limit",
+          "qualifier": "Không gồm vệ sinh mặt kính bên trong hoặc tháo thiết bị.",
+          "source_id": "S1"
+        },
+        "observation": {
+          "code": "price_comparison",
+          "focus": "so giá theo tháng với báo giá theo lần",
+          "source_id": "S2"
+        }
+      },
+      "context": "B_hospitality_operations",
+      "decision_owner_context": "Quản lý vận hành xác nhận phạm vi; mua hàng so sánh chi phí.",
+      "id": "HO08",
+      "measurement_state": "no_approved_primary",
+      "source_records": [
+        {
+          "kind": "approved_synthetic_supplier_term",
+          "qualifiers": [
+            "Không gồm vệ sinh mặt kính bên trong hoặc tháo thiết bị."
+          ],
+          "source_id": "S1",
+          "wording": "Đơn giá tham khảo theo lần, phiếu nhận số tủ và tần suất đề xuất."
+        },
+        {
+          "kind": "synthetic_episode_observation",
+          "qualifiers": [
+            "Không có tổng chi phí thực tế hoặc mức độ bẩn được đo."
+          ],
+          "source_id": "S2",
+          "wording": "Ba trong bảy ghi chú so giá theo tháng với báo giá theo lần."
+        },
+        {
+          "kind": "synthetic_counter_observation",
+          "qualifiers": [
+            "Chỉ là một lựa chọn đã ghi, không đại diện thị trường."
+          ],
+          "source_id": "S3",
+          "wording": "Một ghi chú chọn gói theo lần do số lượt phục vụ thay đổi theo mùa."
+        },
+        {
+          "amount_minor": 185000,
+          "basis_quantity": "1",
+          "conditions": [
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "currency": "VND",
+          "kind": "approved_synthetic_price",
+          "moq": "2",
+          "source_id": "P1",
+          "tax": "included",
+          "tier_min": "2",
+          "unit": "visit"
+        }
+      ],
+      "synthetic": true
+    }
+  },
+  {
+    "cohort": "price_supplement",
+    "revision": 2,
+    "fixture": {
+      "case": {
+        "amount": 510000,
+        "audience": "Điều phối viên nội dung hội thảo",
+        "brand": "Nhãn thử nghiệm HO09",
+        "buyer_action": "appointment",
+        "channel": "web",
+        "company": "Doanh nghiệp mô phỏng HO09",
+        "cta": "Đặt lịch demo và gửi đoạn mô phỏng, cấu hình trình chiếu.",
+        "id": "HO09",
+        "kpi": "Tỷ lệ lịch hẹn theo định nghĩa đã duyệt",
+        "locale": "vi-VN",
+        "measurement": {
+          "business_outcome": "appointment.confirmed_per_requested",
+          "owner_role": "service_operations",
+          "version": "appointment-measurement/1",
+          "window_days": 28
+        },
+        "moq": "1",
+        "objective": "Đặt lịch thử phụ đề trên nội dung và thiết bị được phép",
+        "product": "Dịch vụ demo công cụ phụ đề trực tiếp cho buổi tập huấn",
+        "qualifier": "Chỉ kiểm trên nội dung và cấu hình được đăng ký; không bảo đảm độ chính xác.",
+        "region": "HN",
+        "sku": "HO09",
+        "unit": "visit",
+        "wording": "Demo nhận đoạn nội dung mô phỏng và cấu hình trình chiếu."
+      },
+      "coding_template": {
+        "condition": {
+          "code": "technical_check",
+          "qualifier": "Chỉ kiểm trên nội dung và cấu hình được đăng ký; không bảo đảm độ chính xác.",
+          "source_id": "S1"
+        },
+        "observation": {
+          "code": "test_condition",
+          "focus": "phần người nói chuyển giữa hai ngôn ngữ",
+          "source_id": "S2"
+        }
+      },
+      "context": "C_events_education",
+      "decision_owner_context": "Điều phối viên nội dung xác nhận mẫu; kỹ thuật sự kiện xác nhận cấu hình.",
+      "id": "HO09",
+      "measurement_state": "approved_definition_only",
+      "source_records": [
+        {
+          "kind": "approved_synthetic_supplier_term",
+          "qualifiers": [
+            "Chỉ kiểm trên nội dung và cấu hình được đăng ký; không bảo đảm độ chính xác."
+          ],
+          "source_id": "S1",
+          "wording": "Demo nhận đoạn nội dung mô phỏng và cấu hình trình chiếu."
+        },
+        {
+          "kind": "synthetic_episode_observation",
+          "qualifiers": [
+            "Không đo độ chính xác hoặc độ trễ."
+          ],
+          "source_id": "S2",
+          "wording": "Bốn trong mười ghi chú thử nhắc đến phần người nói chuyển giữa hai ngôn ngữ."
+        },
+        {
+          "kind": "synthetic_counter_observation",
+          "qualifiers": [
+            "Chưa có kết quả thử tương thích."
+          ],
+          "source_id": "S3",
+          "wording": "Một ghi chú ghi người điều phối đã biết cách chọn ngôn ngữ nhưng muốn thử bản trình chiếu đang dùng."
+        },
+        {
+          "amount_minor": 510000,
+          "basis_quantity": "1",
+          "conditions": [
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "currency": "VND",
+          "kind": "approved_synthetic_price",
+          "moq": "1",
+          "source_id": "P1",
+          "tax": "included",
+          "tier_min": "1",
+          "unit": "visit"
+        }
+      ],
+      "synthetic": true
+    },
+    "previous_price": {
+      "amount_minor": 510000,
+      "basis_quantity": "1",
+      "conditions": [
+        "Xác nhận số lượng trước khi đặt."
+      ],
+      "currency": "VND",
+      "kind": "approved_synthetic_price",
+      "moq": "1",
+      "source_id": "P1",
+      "tax": "included",
+      "tier_min": "1",
+      "unit": "service"
+    }
+  },
+  {
+    "cohort": "price_supplement",
+    "revision": 2,
+    "fixture": {
+      "case": {
+        "amount": 240000,
+        "audience": "Quản lý hậu cần triển lãm",
+        "brand": "Nhãn thử nghiệm HO10",
+        "buyer_action": "appointment",
+        "channel": "web",
+        "company": "Doanh nghiệp mô phỏng HO10",
+        "cta": "Đề nghị lịch demo và cung cấp sơ đồ mẫu.",
+        "id": "HO10",
+        "kpi": "Tỷ lệ lịch hẹn theo định nghĩa đã duyệt",
+        "locale": "vi-VN",
+        "measurement": {
+          "business_outcome": "appointment.completed_per_confirmed",
+          "owner_role": "sales_operations",
+          "version": "appointment-measurement/1",
+          "window_days": 16
+        },
+        "moq": "1",
+        "objective": "Đặt lịch xem cách thay tuyến chỉ dẫn theo sơ đồ sự kiện",
+        "product": "Dịch vụ demo bộ bảng chỉ dẫn sự kiện tái sử dụng",
+        "qualifier": "Tuyến chỉ dẫn cuối phải được người quản lý mặt bằng duyệt.",
+        "region": "HN",
+        "sku": "HO10",
+        "unit": "visit",
+        "wording": "Demo trình bày cách thay vị trí và nội dung bảng theo sơ đồ mẫu."
+      },
+      "coding_template": {
+        "condition": {
+          "code": "decision_owner",
+          "qualifier": "Tuyến chỉ dẫn cuối phải được người quản lý mặt bằng duyệt.",
+          "source_id": "S1"
+        },
+        "observation": {
+          "code": "operation_change",
+          "focus": "đổi tuyến chỉ dẫn",
+          "source_id": "S2"
+        }
+      },
+      "context": "C_events_education",
+      "decision_owner_context": "Quản lý mặt bằng duyệt tuyến cuối; hậu cần vận hành bảng.",
+      "id": "HO10",
+      "measurement_state": "approved_definition_only",
+      "source_records": [
+        {
+          "kind": "approved_synthetic_supplier_term",
+          "qualifiers": [
+            "Tuyến chỉ dẫn cuối phải được người quản lý mặt bằng duyệt."
+          ],
+          "source_id": "S1",
+          "wording": "Demo trình bày cách thay vị trí và nội dung bảng theo sơ đồ mẫu."
+        },
+        {
+          "kind": "synthetic_episode_observation",
+          "qualifiers": [
+            "Không ghi việc đổi tuyến bị chặn tại thao tác hay phê duyệt."
+          ],
+          "source_id": "S2",
+          "wording": "Hai trong năm ghi chú đề cập đổi tuyến chỉ dẫn sau khi sơ đồ gian hàng thay đổi."
+        },
+        {
+          "kind": "synthetic_counter_observation",
+          "qualifiers": [
+            "Chỉ ghi trạng thái của một lần."
+          ],
+          "source_id": "S3",
+          "wording": "Một ghi chú đã có tuyến dự kiến và biết cách đổi bảng nhưng chưa được quản lý mặt bằng duyệt."
+        },
+        {
+          "amount_minor": 240000,
+          "basis_quantity": "1",
+          "conditions": [
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "currency": "VND",
+          "kind": "approved_synthetic_price",
+          "moq": "1",
+          "source_id": "P1",
+          "tax": "included",
+          "tier_min": "1",
+          "unit": "visit"
+        }
+      ],
+      "synthetic": true
+    },
+    "previous_price": {
+      "amount_minor": 240000,
+      "basis_quantity": "1",
+      "conditions": [
+        "Xác nhận số lượng trước khi đặt."
+      ],
+      "currency": "VND",
+      "kind": "approved_synthetic_price",
+      "moq": "1",
+      "source_id": "P1",
+      "tax": "included",
+      "tier_min": "1",
+      "unit": "service"
+    }
+  },
+  {
+    "cohort": "known_regression",
+    "revision": 1,
+    "fixture": {
+      "case": {
+        "amount": 310000,
+        "audience": "Điều phối viên đào tạo doanh nghiệp",
+        "brand": "Nhãn thử nghiệm HO11",
+        "buyer_action": "rfq",
+        "channel": "web",
+        "company": "Doanh nghiệp mô phỏng HO11",
+        "cta": "Gửi số bộ, mã revision và ngày cần nhận để hỏi giá.",
+        "id": "HO11",
+        "kpi": "Chưa có định nghĩa primary cho RFQ",
+        "locale": "vi-VN",
+        "moq": "3",
+        "objective": "Nhận RFQ số bộ tài liệu theo danh sách lớp và revision",
+        "product": "Bộ tài liệu in cho lớp đào tạo nội bộ",
+        "qualifier": "Revision tài liệu cuối phải do chủ chương trình xác nhận.",
+        "region": "HN",
+        "sku": "HO11",
+        "unit": "box",
+        "wording": "Phiếu hỏi giá nhận số bộ, mã revision tài liệu và ngày cần nhận."
+      },
+      "coding_template": {
+        "condition": {
+          "code": "decision_owner",
+          "qualifier": "Revision tài liệu cuối phải do chủ chương trình xác nhận.",
+          "source_id": "S1"
+        },
+        "observation": {
+          "code": "missing_input",
+          "focus": "không ghi mã revision tài liệu",
+          "source_id": "S2"
+        }
+      },
+      "context": "C_events_education",
+      "decision_owner_context": "Chủ chương trình xác nhận revision; điều phối viên lập phiếu.",
+      "id": "HO11",
+      "measurement_state": "no_approved_primary",
+      "source_records": [
+        {
+          "kind": "approved_synthetic_supplier_term",
+          "qualifiers": [
+            "Revision tài liệu cuối phải do chủ chương trình xác nhận."
+          ],
+          "source_id": "S1",
+          "wording": "Phiếu hỏi giá nhận số bộ, mã revision tài liệu và ngày cần nhận."
+        },
+        {
+          "kind": "synthetic_episode_observation",
+          "qualifiers": [
+            "Chưa biết file chưa sẵn sàng hay thiếu trường trên phiếu."
+          ],
+          "source_id": "S2",
+          "wording": "Ba trong tám phiếu hỏi giá không ghi mã revision tài liệu."
+        },
+        {
+          "kind": "synthetic_counter_observation",
+          "qualifiers": [
+            "Không chứng minh mọi phiếu thiếu mã đều do chờ duyệt."
+          ],
+          "source_id": "S3",
+          "wording": "Một phiếu đã có mã revision dự kiến nhưng đang chờ chủ chương trình xác nhận."
+        },
+        {
+          "amount_minor": 310000,
+          "basis_quantity": "1",
+          "conditions": [
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "currency": "VND",
+          "kind": "approved_synthetic_price",
+          "moq": "3",
+          "source_id": "P1",
+          "tax": "included",
+          "tier_min": "3",
+          "unit": "box"
+        }
+      ],
+      "synthetic": true
+    }
+  },
+  {
+    "cohort": "known_regression",
+    "revision": 1,
+    "fixture": {
+      "case": {
+        "amount": 155000,
+        "audience": "Điều phối viên khu vực đăng ký",
+        "brand": "Nhãn thử nghiệm HO12",
+        "buyer_action": "rfq",
+        "channel": "web",
+        "company": "Doanh nghiệp mô phỏng HO12",
+        "cta": "Gửi số bàn, địa điểm và ngày sử dụng để hỏi giá.",
+        "id": "HO12",
+        "kpi": "Chưa có định nghĩa primary cho RFQ",
+        "locale": "vi-VN",
+        "moq": "4",
+        "objective": "Xác định thông tin cần có trước khi gửi RFQ thuê bàn",
+        "product": "Gói thuê bàn tiếp đón lưu động cho sự kiện",
+        "qualifier": "Chỉ báo giá phạm vi thuê; nhân sự tiếp đón không bao gồm.",
+        "region": "HN",
+        "sku": "HO12",
+        "unit": "piece",
+        "wording": "Phiếu hỏi giá nhận số bàn, địa điểm và ngày sử dụng."
+      },
+      "coding_template": null,
+      "context": "C_events_education",
+      "decision_owner_context": "Điều phối viên xin bản ghi gốc trước khi quyết định phương án nội dung.",
+      "id": "HO12",
+      "measurement_state": "no_approved_primary",
+      "source_records": [
+        {
+          "kind": "approved_synthetic_supplier_term",
+          "qualifiers": [
+            "Chỉ báo giá phạm vi thuê; nhân sự tiếp đón không bao gồm."
+          ],
+          "source_id": "S1",
+          "wording": "Phiếu hỏi giá nhận số bàn, địa điểm và ngày sử dụng."
+        },
+        {
+          "kind": "synthetic_episode_observation",
+          "qualifiers": [
+            "Không có episode xác minh được, không thể xác định người mua hoặc trở ngại."
+          ],
+          "source_id": "S2",
+          "wording": "Một bản tổng hợp ghi khách còn phân vân nhưng không ghi nội dung hoặc mã yêu cầu."
+        },
+        {
+          "kind": "synthetic_counter_observation",
+          "qualifiers": [
+            "Không xác định hai dòng có thuộc cùng khách hay không."
+          ],
+          "source_id": "S3",
+          "wording": "Một dòng tổng hợp khác ghi khách đã chọn; không có mã để đối chiếu."
+        },
+        {
+          "amount_minor": 155000,
+          "basis_quantity": "1",
+          "conditions": [
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "currency": "VND",
+          "kind": "approved_synthetic_price",
+          "moq": "4",
+          "source_id": "P1",
+          "tax": "included",
+          "tier_min": "4",
+          "unit": "piece"
+        }
+      ],
+      "synthetic": true
+    }
+  }
+]

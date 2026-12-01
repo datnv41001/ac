@@ -1,0 +1,538 @@
+{
+  "case": "HO11",
+  "revision": 1,
+  "cohort": "known_regression",
+  "input_digest": "76701be9222364c0e5f7e0e6d8979dbf540dd107f3f62d160b386013afa9e8d5",
+  "context": {
+    "manifest": {
+      "kind": "rechecked_manifest",
+      "id": "d4a11603-4aa0-409c-96c0-af6f6003cd2a",
+      "digest": "98cb451d6248fb637de843c2353b8a9d5daf804f0941672a48e02f2a506a2f75"
+    },
+    "brief_digest": "41ccc087dda8cbc768fa88a435f641458513c53648f8716bf400076640795427",
+    "role_note": "Chủ chương trình xác nhận revision; điều phối viên lập phiếu.",
+    "cta": "Gửi số bộ, mã revision và ngày cần nhận để hỏi giá.",
+    "references": {
+      "term": "F4",
+      "episode": "F3",
+      "counter": "F2",
+      "price": "F1"
+    }
+  },
+  "context_digest": "fe685961edda24e70be95fc54ab5a014cb1ea11022a18dfe2bf8d242e312c5fb",
+  "card": {
+    "input_digest": "98cb451d6248fb637de843c2353b8a9d5daf804f0941672a48e02f2a506a2f75",
+    "brief_digest": "41ccc087dda8cbc768fa88a435f641458513c53648f8716bf400076640795427",
+    "observation": {
+      "handle": "F3",
+      "focus": "không ghi mã revision tài liệu",
+      "code": "missing_input"
+    },
+    "condition": {
+      "handle": "F4",
+      "qualifier": "Revision tài liệu cuối phải do chủ chương trình xác nhận.",
+      "code": "decision_owner"
+    }
+  },
+  "arms": {
+    "D0": {
+      "schema": "amc.wf03-shadow/2",
+      "manifest": {
+        "kind": "rechecked_manifest",
+        "id": "d4a11603-4aa0-409c-96c0-af6f6003cd2a",
+        "digest": "98cb451d6248fb637de843c2353b8a9d5daf804f0941672a48e02f2a506a2f75"
+      },
+      "brief_digest": "41ccc087dda8cbc768fa88a435f641458513c53648f8716bf400076640795427",
+      "claims": [
+        {
+          "kind": "fact",
+          "handle": "F1",
+          "source": {
+            "claim_revision": "2ad5022a-9215-4982-baf6-f7fffc3f1f41",
+            "source_revision": "65b7bc38-7944-4994-8dce-3fd10bfa459d",
+            "source_digest": "803741ca6b4aa10cacdf58cc670e47a84000e7ce90bff302db862d6deece58fb",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "VND 310000 / 1 box (tax included)",
+          "qualifiers": [
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "complete_lines": [
+            "Giá tham khảo: 310.000 VND / 1 hộp, đã gồm thuế.",
+            "Đơn tối thiểu: 3 hộp.",
+            "Áp dụng từ 3 hộp.",
+            "Số lượng đối chiếu: 3 hộp.",
+            "Xác nhận số lượng trước khi đặt."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F2",
+          "source": {
+            "claim_revision": "4d8e3c46-e80e-4317-83cd-01b6edaecd9a",
+            "source_revision": "aa3c0c05-1db2-45ba-95cf-da3c17f9f4b2",
+            "source_digest": "e176b3cad665a9649bca8696616a7a0552bf383d3f95fa005450fc22d5183c6f",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Một phiếu đã có mã revision dự kiến nhưng đang chờ chủ chương trình xác nhận.",
+          "qualifiers": [
+            "Không chứng minh mọi phiếu thiếu mã đều do chờ duyệt."
+          ],
+          "complete_lines": [
+            "Một phiếu đã có mã revision dự kiến nhưng đang chờ chủ chương trình xác nhận.",
+            "Không chứng minh mọi phiếu thiếu mã đều do chờ duyệt."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F3",
+          "source": {
+            "claim_revision": "5d1dadde-9f56-4c6f-8b5c-bf41cce1bd04",
+            "source_revision": "023d119f-35ce-4058-a770-b9e6a1521400",
+            "source_digest": "93730e63983c250d7e3c8246f507e2f1f35bd2ecc157004cf27e0ee99002a98a",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Ba trong tám phiếu hỏi giá không ghi mã revision tài liệu.",
+          "qualifiers": [
+            "Chưa biết file chưa sẵn sàng hay thiếu trường trên phiếu."
+          ],
+          "complete_lines": [
+            "Ba trong tám phiếu hỏi giá không ghi mã revision tài liệu.",
+            "Chưa biết file chưa sẵn sàng hay thiếu trường trên phiếu."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F4",
+          "source": {
+            "claim_revision": "d33aad5b-8b5e-4496-acc7-252426fc2620",
+            "source_revision": "b9c87ad9-3147-4acf-8f5d-9c03ca5f943f",
+            "source_digest": "55f7a9c5c9c5c880adfac6c1e5b49dd34db2be30bc15f44294c3ef23e13fb090",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Phiếu hỏi giá nhận số bộ, mã revision tài liệu và ngày cần nhận.",
+          "qualifiers": [
+            "Revision tài liệu cuối phải do chủ chương trình xác nhận."
+          ],
+          "complete_lines": [
+            "Phiếu hỏi giá nhận số bộ, mã revision tài liệu và ngày cần nhận.",
+            "Revision tài liệu cuối phải do chủ chương trình xác nhận."
+          ]
+        }
+      ],
+      "measurement": {
+        "status": "no_approved_primary",
+        "contract": null,
+        "execution_authorized": false
+      },
+      "studio": {
+        "research": {
+          "buyer_problem": "Cần tìm hiểu điều gì khiến Điều phối viên đào tạo doanh nghiệp còn do dự khi chọn Bộ tài liệu in cho lớp đào tạo nội bộ?",
+          "research_question": "Trong lần mua gần nhất, Điều phối viên đào tạo doanh nghiệp đã so sánh Bộ tài liệu in cho lớp đào tạo nội bộ với phương án nào?",
+          "evidence": "Giá tham khảo: 310.000 VND / 1 hộp, đã gồm thuế. Đơn tối thiểu: 3 hộp. Áp dụng từ 3 hộp. Số lượng đối chiếu: 3 hộp. Xác nhận số lượng trước khi đặt.\nMột phiếu đã có mã revision dự kiến nhưng đang chờ chủ chương trình xác nhận. Không chứng minh mọi phiếu thiếu mã đều do chờ duyệt.\nBa trong tám phiếu hỏi giá không ghi mã revision tài liệu. Chưa biết file chưa sẵn sàng hay thiếu trường trên phiếu.\nPhiếu hỏi giá nhận số bộ, mã revision tài liệu và ngày cần nhận. Revision tài liệu cuối phải do chủ chương trình xác nhận.",
+          "hypothesis": "Giả thuyết cần thử: làm rõ điều kiện của Bộ tài liệu in cho lớp đào tạo nội bộ giúp Điều phối viên đào tạo doanh nghiệp chọn bước tiếp theo."
+        },
+        "strategy": {
+          "positioning": "Đề xuất định vị Bộ tài liệu in cho lớp đào tạo nội bộ qua quy cách có thể đối chiếu.",
+          "channel_choice": "web",
+          "rationale": "Thử trên web vì đây là kênh nằm trong phạm vi được duyệt.",
+          "execution": "Soạn hai phiên bản giới thiệu Bộ tài liệu in cho lớp đào tạo nội bộ trên web, giữ nguyên điều kiện và đo cùng một hành động."
+        },
+        "measurement": {
+          "test_hypothesis": "So sánh bản trình bày dữ kiện trước và sau lời mời hành động trên cùng nhóm khách.",
+          "measurable_action": "Yêu cầu báo giá",
+          "measurement_method": "Theo dõi số yêu cầu hoàn tất trên lượt vào trang. Đối chiếu mã yêu cầu khi bộ phận phụ trách tiếp nhận."
+        }
+      },
+      "analysis": {
+        "status": "BASELINE",
+        "reason": null,
+        "method": null,
+        "basis": [],
+        "hypotheses": [
+          {
+            "kind": "hypothesis",
+            "text": "Giả thuyết cần thử: làm rõ điều kiện của Bộ tài liệu in cho lớp đào tạo nội bộ giúp Điều phối viên đào tạo doanh nghiệp chọn bước tiếp theo.",
+            "context": []
+          }
+        ],
+        "question": "Trong lần mua gần nhất, Điều phối viên đào tạo doanh nghiệp đã so sánh Bộ tài liệu in cho lớp đào tạo nội bộ với phương án nào?",
+        "switch": [],
+        "otherwise": "HOLD"
+      },
+      "handoff": {
+        "status": "internal_analysis_only",
+        "execution_authorized": false,
+        "next_owner": "Studio editor and independent QA"
+      }
+    },
+    "D1": {
+      "schema": "amc.wf03-shadow/2",
+      "manifest": {
+        "kind": "rechecked_manifest",
+        "id": "d4a11603-4aa0-409c-96c0-af6f6003cd2a",
+        "digest": "98cb451d6248fb637de843c2353b8a9d5daf804f0941672a48e02f2a506a2f75"
+      },
+      "brief_digest": "41ccc087dda8cbc768fa88a435f641458513c53648f8716bf400076640795427",
+      "claims": [
+        {
+          "kind": "fact",
+          "handle": "F1",
+          "source": {
+            "claim_revision": "2ad5022a-9215-4982-baf6-f7fffc3f1f41",
+            "source_revision": "65b7bc38-7944-4994-8dce-3fd10bfa459d",
+            "source_digest": "803741ca6b4aa10cacdf58cc670e47a84000e7ce90bff302db862d6deece58fb",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "VND 310000 / 1 box (tax included)",
+          "qualifiers": [
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "complete_lines": [
+            "Giá tham khảo: 310.000 VND / 1 hộp, đã gồm thuế.",
+            "Đơn tối thiểu: 3 hộp.",
+            "Áp dụng từ 3 hộp.",
+            "Số lượng đối chiếu: 3 hộp.",
+            "Xác nhận số lượng trước khi đặt."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F2",
+          "source": {
+            "claim_revision": "4d8e3c46-e80e-4317-83cd-01b6edaecd9a",
+            "source_revision": "aa3c0c05-1db2-45ba-95cf-da3c17f9f4b2",
+            "source_digest": "e176b3cad665a9649bca8696616a7a0552bf383d3f95fa005450fc22d5183c6f",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Một phiếu đã có mã revision dự kiến nhưng đang chờ chủ chương trình xác nhận.",
+          "qualifiers": [
+            "Không chứng minh mọi phiếu thiếu mã đều do chờ duyệt."
+          ],
+          "complete_lines": [
+            "Một phiếu đã có mã revision dự kiến nhưng đang chờ chủ chương trình xác nhận.",
+            "Không chứng minh mọi phiếu thiếu mã đều do chờ duyệt."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F3",
+          "source": {
+            "claim_revision": "5d1dadde-9f56-4c6f-8b5c-bf41cce1bd04",
+            "source_revision": "023d119f-35ce-4058-a770-b9e6a1521400",
+            "source_digest": "93730e63983c250d7e3c8246f507e2f1f35bd2ecc157004cf27e0ee99002a98a",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Ba trong tám phiếu hỏi giá không ghi mã revision tài liệu.",
+          "qualifiers": [
+            "Chưa biết file chưa sẵn sàng hay thiếu trường trên phiếu."
+          ],
+          "complete_lines": [
+            "Ba trong tám phiếu hỏi giá không ghi mã revision tài liệu.",
+            "Chưa biết file chưa sẵn sàng hay thiếu trường trên phiếu."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F4",
+          "source": {
+            "claim_revision": "d33aad5b-8b5e-4496-acc7-252426fc2620",
+            "source_revision": "b9c87ad9-3147-4acf-8f5d-9c03ca5f943f",
+            "source_digest": "55f7a9c5c9c5c880adfac6c1e5b49dd34db2be30bc15f44294c3ef23e13fb090",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Phiếu hỏi giá nhận số bộ, mã revision tài liệu và ngày cần nhận.",
+          "qualifiers": [
+            "Revision tài liệu cuối phải do chủ chương trình xác nhận."
+          ],
+          "complete_lines": [
+            "Phiếu hỏi giá nhận số bộ, mã revision tài liệu và ngày cần nhận.",
+            "Revision tài liệu cuối phải do chủ chương trình xác nhận."
+          ]
+        }
+      ],
+      "measurement": {
+        "status": "no_approved_primary",
+        "contract": null,
+        "execution_authorized": false
+      },
+      "studio": {
+        "research": {
+          "buyer_problem": "Cần tìm hiểu điều gì khiến Điều phối viên đào tạo doanh nghiệp còn do dự khi chọn Bộ tài liệu in cho lớp đào tạo nội bộ?",
+          "research_question": "Ghi chú có đoạn “không ghi mã revision tài liệu”. Trên phiếu gần nhất, thông tin nào đã có và ai giữ bước kế tiếp?",
+          "evidence": "Giá tham khảo: 310.000 VND / 1 hộp, đã gồm thuế. Đơn tối thiểu: 3 hộp. Áp dụng từ 3 hộp. Số lượng đối chiếu: 3 hộp. Xác nhận số lượng trước khi đặt.\nMột phiếu đã có mã revision dự kiến nhưng đang chờ chủ chương trình xác nhận. Không chứng minh mọi phiếu thiếu mã đều do chờ duyệt.\nBa trong tám phiếu hỏi giá không ghi mã revision tài liệu. Chưa biết file chưa sẵn sàng hay thiếu trường trên phiếu.\nPhiếu hỏi giá nhận số bộ, mã revision tài liệu và ngày cần nhận. Revision tài liệu cuối phải do chủ chương trình xác nhận.",
+          "hypothesis": "Người mua có thể thiếu đầu vào để hoàn tất yêu cầu.\nĐầu vào có thể đã đủ, nhưng quyết định còn chờ người có quyền."
+        },
+        "strategy": {
+          "positioning": "Đề xuất định vị Bộ tài liệu in cho lớp đào tạo nội bộ qua quy cách có thể đối chiếu.",
+          "channel_choice": "web",
+          "rationale": "Thử trên web vì đây là kênh nằm trong phạm vi được duyệt.",
+          "execution": "Soạn hai phiên bản giới thiệu Bộ tài liệu in cho lớp đào tạo nội bộ trên web, giữ nguyên điều kiện và đo cùng một hành động."
+        },
+        "measurement": {
+          "test_hypothesis": "So sánh bản trình bày dữ kiện trước và sau lời mời hành động trên cùng nhóm khách.",
+          "measurable_action": "Yêu cầu báo giá",
+          "measurement_method": "Theo dõi số yêu cầu hoàn tất trên lượt vào trang. Đối chiếu mã yêu cầu khi bộ phận phụ trách tiếp nhận."
+        }
+      },
+      "analysis": {
+        "status": "RESEARCH_ONLY",
+        "reason": null,
+        "method": "input_vs_authority",
+        "basis": [
+          {
+            "role": "coded_observation",
+            "handle": "F3",
+            "quote": "Ba trong tám phiếu hỏi giá không ghi mã revision tài liệu.",
+            "source": {
+              "claim_revision": "5d1dadde-9f56-4c6f-8b5c-bf41cce1bd04",
+              "source_revision": "023d119f-35ce-4058-a770-b9e6a1521400",
+              "source_digest": "93730e63983c250d7e3c8246f507e2f1f35bd2ecc157004cf27e0ee99002a98a",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          },
+          {
+            "role": "commercial_boundary",
+            "handle": "F4",
+            "quote": "Revision tài liệu cuối phải do chủ chương trình xác nhận.",
+            "source": {
+              "claim_revision": "d33aad5b-8b5e-4496-acc7-252426fc2620",
+              "source_revision": "b9c87ad9-3147-4acf-8f5d-9c03ca5f943f",
+              "source_digest": "55f7a9c5c9c5c880adfac6c1e5b49dd34db2be30bc15f44294c3ef23e13fb090",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          }
+        ],
+        "hypotheses": [
+          {
+            "kind": "hypothesis",
+            "text": "Người mua có thể thiếu đầu vào để hoàn tất yêu cầu.",
+            "context": [
+              "F3",
+              "F4"
+            ]
+          },
+          {
+            "kind": "hypothesis",
+            "text": "Đầu vào có thể đã đủ, nhưng quyết định còn chờ người có quyền.",
+            "context": [
+              "F3",
+              "F4"
+            ]
+          }
+        ],
+        "question": "Ghi chú có đoạn “không ghi mã revision tài liệu”. Trên phiếu gần nhất, thông tin nào đã có và ai giữ bước kế tiếp?",
+        "switch": [
+          {
+            "observed": "Thiếu đầu vào trên phiếu",
+            "editor_action": "Soạn ví dụ thu thập thông tin."
+          },
+          {
+            "observed": "Phiếu đủ nhưng chờ quyết định",
+            "editor_action": "Chuyển yêu cầu xác nhận cho người có quyền."
+          }
+        ],
+        "otherwise": "HOLD"
+      },
+      "handoff": {
+        "status": "internal_analysis_only",
+        "execution_authorized": false,
+        "next_owner": "Studio editor and independent QA"
+      }
+    },
+    "D2": {
+      "schema": "amc.wf03-shadow/2",
+      "manifest": {
+        "kind": "rechecked_manifest",
+        "id": "d4a11603-4aa0-409c-96c0-af6f6003cd2a",
+        "digest": "98cb451d6248fb637de843c2353b8a9d5daf804f0941672a48e02f2a506a2f75"
+      },
+      "brief_digest": "41ccc087dda8cbc768fa88a435f641458513c53648f8716bf400076640795427",
+      "claims": [
+        {
+          "kind": "fact",
+          "handle": "F1",
+          "source": {
+            "claim_revision": "2ad5022a-9215-4982-baf6-f7fffc3f1f41",
+            "source_revision": "65b7bc38-7944-4994-8dce-3fd10bfa459d",
+            "source_digest": "803741ca6b4aa10cacdf58cc670e47a84000e7ce90bff302db862d6deece58fb",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "VND 310000 / 1 box (tax included)",
+          "qualifiers": [
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "complete_lines": [
+            "Giá tham khảo: 310.000 VND / 1 hộp, đã gồm thuế.",
+            "Đơn tối thiểu: 3 hộp.",
+            "Áp dụng từ 3 hộp.",
+            "Số lượng đối chiếu: 3 hộp.",
+            "Xác nhận số lượng trước khi đặt."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F2",
+          "source": {
+            "claim_revision": "4d8e3c46-e80e-4317-83cd-01b6edaecd9a",
+            "source_revision": "aa3c0c05-1db2-45ba-95cf-da3c17f9f4b2",
+            "source_digest": "e176b3cad665a9649bca8696616a7a0552bf383d3f95fa005450fc22d5183c6f",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Một phiếu đã có mã revision dự kiến nhưng đang chờ chủ chương trình xác nhận.",
+          "qualifiers": [
+            "Không chứng minh mọi phiếu thiếu mã đều do chờ duyệt."
+          ],
+          "complete_lines": [
+            "Một phiếu đã có mã revision dự kiến nhưng đang chờ chủ chương trình xác nhận.",
+            "Không chứng minh mọi phiếu thiếu mã đều do chờ duyệt."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F3",
+          "source": {
+            "claim_revision": "5d1dadde-9f56-4c6f-8b5c-bf41cce1bd04",
+            "source_revision": "023d119f-35ce-4058-a770-b9e6a1521400",
+            "source_digest": "93730e63983c250d7e3c8246f507e2f1f35bd2ecc157004cf27e0ee99002a98a",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Ba trong tám phiếu hỏi giá không ghi mã revision tài liệu.",
+          "qualifiers": [
+            "Chưa biết file chưa sẵn sàng hay thiếu trường trên phiếu."
+          ],
+          "complete_lines": [
+            "Ba trong tám phiếu hỏi giá không ghi mã revision tài liệu.",
+            "Chưa biết file chưa sẵn sàng hay thiếu trường trên phiếu."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F4",
+          "source": {
+            "claim_revision": "d33aad5b-8b5e-4496-acc7-252426fc2620",
+            "source_revision": "b9c87ad9-3147-4acf-8f5d-9c03ca5f943f",
+            "source_digest": "55f7a9c5c9c5c880adfac6c1e5b49dd34db2be30bc15f44294c3ef23e13fb090",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Phiếu hỏi giá nhận số bộ, mã revision tài liệu và ngày cần nhận.",
+          "qualifiers": [
+            "Revision tài liệu cuối phải do chủ chương trình xác nhận."
+          ],
+          "complete_lines": [
+            "Phiếu hỏi giá nhận số bộ, mã revision tài liệu và ngày cần nhận.",
+            "Revision tài liệu cuối phải do chủ chương trình xác nhận."
+          ]
+        }
+      ],
+      "measurement": {
+        "status": "no_approved_primary",
+        "contract": null,
+        "execution_authorized": false
+      },
+      "studio": {
+        "research": {
+          "buyer_problem": "Điều phối viên đào tạo doanh nghiệp cần nhận RFQ số bộ tài liệu theo danh sách lớp và revision.",
+          "research_question": "Ghi chú có đoạn “không ghi mã revision tài liệu”. Trên phiếu gần nhất, thông tin nào đã có và ai giữ bước kế tiếp?",
+          "evidence": "Giá tham khảo: 310.000 VND / 1 hộp, đã gồm thuế. Đơn tối thiểu: 3 hộp. Áp dụng từ 3 hộp. Số lượng đối chiếu: 3 hộp. Xác nhận số lượng trước khi đặt.\nMột phiếu đã có mã revision dự kiến nhưng đang chờ chủ chương trình xác nhận. Không chứng minh mọi phiếu thiếu mã đều do chờ duyệt.\nBa trong tám phiếu hỏi giá không ghi mã revision tài liệu. Chưa biết file chưa sẵn sàng hay thiếu trường trên phiếu.\nPhiếu hỏi giá nhận số bộ, mã revision tài liệu và ngày cần nhận. Revision tài liệu cuối phải do chủ chương trình xác nhận.",
+          "hypothesis": "Người mua có thể thiếu đầu vào để hoàn tất yêu cầu.\nĐầu vào có thể đã đủ, nhưng quyết định còn chờ người có quyền."
+        },
+        "strategy": {
+          "positioning": "Điều phối viên đào tạo doanh nghiệp · Giúp người lập phiếu biết phần nào có thể chuẩn bị ngay và phần nào phải xin xác nhận. Phiếu hỏi giá nhận số bộ, mã revision tài liệu và ngày cần nhận. Revision tài liệu cuối phải do chủ chương trình xác nhận.",
+          "channel_choice": "web",
+          "rationale": "Soạn hai nhánh cho bước «Gửi số bộ, mã revision và ngày cần nhận để hỏi giá.». Chỉ dùng nhánh phù hợp sau khi đối chiếu phiếu của người mua.\nGhi nhận: Ba trong tám phiếu hỏi giá không ghi mã revision tài liệu. Chưa biết file chưa sẵn sàng hay thiếu trường trên phiếu.\nTrường hợp đối chiếu: Một phiếu đã có mã revision dự kiến nhưng đang chờ chủ chương trình xác nhận. Không chứng minh mọi phiếu thiếu mã đều do chờ duyệt.",
+          "execution": "Nếu phiếu gần nhất thiếu đầu vào bắt buộc. Soạn mẫu phiếu có ví dụ cho từng trường cần gửi.\nNếu đầu vào đã đủ nhưng còn chờ xác nhận. Soạn bước chuyển bản đã điền cho người xác nhận trước khi gửi.\nCTA trong brief: Gửi số bộ, mã revision và ngày cần nhận để hỏi giá.\nVai trò nghiệp vụ: Chủ chương trình xác nhận revision; điều phối viên lập phiếu.\nEditor soạn bản nội bộ. Content chờ QA và quyết định bàn giao có thẩm quyền. Revision tài liệu cuối phải do chủ chương trình xác nhận."
+        },
+        "measurement": {
+          "test_hypothesis": "Chưa có kết quả đo. Đối chiếu định nghĩa và quyền trước khi thiết kế thử nghiệm.",
+          "measurable_action": "Gửi số bộ, mã revision và ngày cần nhận để hỏi giá.",
+          "measurement_method": "no_approved_primary — Chưa có KPI chính được duyệt. Chưa cấp quyền đo hoặc báo cáo kết quả."
+        }
+      },
+      "analysis": {
+        "status": "CONDITIONAL_EDITOR_DRAFT",
+        "reason": null,
+        "method": "input_vs_authority",
+        "basis": [
+          {
+            "role": "supplier_term",
+            "handle": "F4",
+            "quote": "Phiếu hỏi giá nhận số bộ, mã revision tài liệu và ngày cần nhận.",
+            "qualifiers": [
+              "Revision tài liệu cuối phải do chủ chương trình xác nhận."
+            ],
+            "source": {
+              "claim_revision": "d33aad5b-8b5e-4496-acc7-252426fc2620",
+              "source_revision": "b9c87ad9-3147-4acf-8f5d-9c03ca5f943f",
+              "source_digest": "55f7a9c5c9c5c880adfac6c1e5b49dd34db2be30bc15f44294c3ef23e13fb090",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          },
+          {
+            "role": "observed_episode",
+            "handle": "F3",
+            "quote": "Ba trong tám phiếu hỏi giá không ghi mã revision tài liệu.",
+            "qualifiers": [
+              "Chưa biết file chưa sẵn sàng hay thiếu trường trên phiếu."
+            ],
+            "source": {
+              "claim_revision": "5d1dadde-9f56-4c6f-8b5c-bf41cce1bd04",
+              "source_revision": "023d119f-35ce-4058-a770-b9e6a1521400",
+              "source_digest": "93730e63983c250d7e3c8246f507e2f1f35bd2ecc157004cf27e0ee99002a98a",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          },
+          {
+            "role": "counter_observation",
+            "handle": "F2",
+            "quote": "Một phiếu đã có mã revision dự kiến nhưng đang chờ chủ chương trình xác nhận.",
+            "qualifiers": [
+              "Không chứng minh mọi phiếu thiếu mã đều do chờ duyệt."
+            ],
+            "source": {
+              "claim_revision": "4d8e3c46-e80e-4317-83cd-01b6edaecd9a",
+              "source_revision": "aa3c0c05-1db2-45ba-95cf-da3c17f9f4b2",
+              "source_digest": "e176b3cad665a9649bca8696616a7a0552bf383d3f95fa005450fc22d5183c6f",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          }
+        ],
+        "hypotheses": [
+          {
+            "kind": "hypothesis",
+            "text": "Người mua có thể thiếu đầu vào để hoàn tất yêu cầu.",
+            "context": [
+              "F3",
+              "F4"
+            ]
+          },
+          {
+            "kind": "hypothesis",
+            "text": "Đầu vào có thể đã đủ, nhưng quyết định còn chờ người có quyền.",
+            "context": [
+              "F3",
+              "F4"
+            ]
+          }
+        ],
+        "question": "Ghi chú có đoạn “không ghi mã revision tài liệu”. Trên phiếu gần nhất, thông tin nào đã có và ai giữ bước kế tiếp?",
+        "switch": [
+          {
+            "observed": "Phiếu gần nhất thiếu đầu vào bắt buộc.",
+            "editor_action": "Soạn mẫu phiếu có ví dụ cho từng trường cần gửi."
+          },
+          {
+            "observed": "Đầu vào đã đủ nhưng còn chờ xác nhận.",
+            "editor_action": "Soạn bước chuyển bản đã điền cho người xác nhận trước khi gửi."
+          }
+        ],
+        "otherwise": "HOLD. Chưa xác định trở ngại nào chi phối quyết định của người mua. Đề nghị đối chiếu phiếu gốc có mã, mục đích, bước đã hoàn tất và người giữ bước tiếp theo. Đầu mối đối chiếu theo brief tổng hợp: Chủ chương trình xác nhận revision; điều phối viên lập phiếu. Tiếp tục khi nối được ghi chú với một yêu cầu cụ thể, xác nhận điều kiện áp dụng và chọn được nhánh có bằng chứng."
+      },
+      "handoff": {
+        "status": "internal_analysis_only",
+        "execution_authorized": false,
+        "next_owner": "Studio editor and independent QA"
+      }
+    }
+  }
+}

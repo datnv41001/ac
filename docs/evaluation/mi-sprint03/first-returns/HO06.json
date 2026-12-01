@@ -1,0 +1,328 @@
+{
+  "case": "HO06",
+  "revision": 2,
+  "cohort": "price_supplement",
+  "input_digest": "03158c00e6f92de962a9983ef188c5235c84bc9824a7e755d62183b10d816f81",
+  "context": {
+    "manifest": {
+      "kind": "rechecked_manifest",
+      "id": "d557d794-3603-4275-b6aa-a878b0919583",
+      "digest": "40c7d279c6d6b027eb5873fa99f27057fbc204e5d86d80a767b38ef8ba98484d"
+    },
+    "brief_digest": "ebc1da0b5b33a9e314437a08f29234045dc08942d9953a691dd36fb16180a3cb",
+    "role_note": "Quản lý trưng bày và người phụ trách demo cần bổ sung ghi chú gốc.",
+    "cta": "Đề nghị lịch demo với danh sách bộ phận mẫu.",
+    "references": {
+      "term": "F1",
+      "episode": "F2",
+      "counter": "F4",
+      "price": "F3"
+    }
+  },
+  "context_digest": "8471b921138e62fe23bbac03653947c18ce36d73301a7646b51701d326cf8aa1",
+  "card": null,
+  "arms": {
+    "D0": {
+      "schema": "amc.wf03-shadow/2",
+      "manifest": {
+        "kind": "rechecked_manifest",
+        "id": "d557d794-3603-4275-b6aa-a878b0919583",
+        "digest": "40c7d279c6d6b027eb5873fa99f27057fbc204e5d86d80a767b38ef8ba98484d"
+      },
+      "brief_digest": "ebc1da0b5b33a9e314437a08f29234045dc08942d9953a691dd36fb16180a3cb",
+      "claims": [
+        {
+          "kind": "fact",
+          "handle": "F1",
+          "source": {
+            "claim_revision": "324a176d-0af9-42fe-a969-fd311b0de09f",
+            "source_revision": "e5bc2991-c9a6-4455-a744-72000711c5f1",
+            "source_digest": "329d8eb303dfa3d14c58c37961e17f71bd475eea5ef6aece3ede8c95f1a4b6b1",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Demo gồm các bộ phận mẫu trên mặt bàn được chuẩn bị.",
+          "qualifiers": [
+            "Chỉ xác nhận cách lắp sau khi đối chiếu đúng bộ phận mẫu."
+          ],
+          "complete_lines": [
+            "Demo gồm các bộ phận mẫu trên mặt bàn được chuẩn bị.",
+            "Chỉ xác nhận cách lắp sau khi đối chiếu đúng bộ phận mẫu."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F2",
+          "source": {
+            "claim_revision": "8ae54bef-64b4-4959-9e3d-10b7b9ab3351",
+            "source_revision": "db69319e-2563-47b2-ad4d-df666b6e7981",
+            "source_digest": "7f65bc6e05607ce1d414b610e60c383fc5ff10d70b90b2584f7daa7f5550cdf5",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Hai ghi chú tổng hợp đều có cụm từ cần thử thêm, không ghi đã thử gì.",
+          "qualifiers": [
+            "Thiếu người ghi, đầu vào và bước thực hiện; chưa xác nhận hai ca riêng biệt."
+          ],
+          "complete_lines": [
+            "Hai ghi chú tổng hợp đều có cụm từ cần thử thêm, không ghi đã thử gì.",
+            "Thiếu người ghi, đầu vào và bước thực hiện; chưa xác nhận hai ca riêng biệt."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F3",
+          "source": {
+            "claim_revision": "9239d87e-e703-45dd-a978-61cec3211485",
+            "source_revision": "68b91b7d-a804-44d3-873b-952422f0bed8",
+            "source_digest": "0701784466e3d3dd144f5910f01ae2f26d29a9868ab73c1ecc5f1f771407d7fe",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "VND 280000 / 1 visit (tax included)",
+          "qualifiers": [
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "complete_lines": [
+            "Giá tham khảo: 280.000 VND / 1 lượt, đã gồm thuế.",
+            "Đơn tối thiểu: 1 lượt.",
+            "Áp dụng từ 1 lượt.",
+            "Số lượng đối chiếu: 1 lượt.",
+            "Xác nhận số lượng trước khi đặt."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F4",
+          "source": {
+            "claim_revision": "d7f52a2c-290b-4178-8e57-d99b619c713f",
+            "source_revision": "ac4ac0c1-9064-4a7b-9f3e-dd9c69212267",
+            "source_digest": "4d80648f3bcd570556d1ee8aaf0c920aeb4a7fd2b6bab2d3b668100ce72d9d51",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Một ghi chú tổng hợp ghi đã đủ thông tin; không xác định có thuộc cùng buổi hay không.",
+          "qualifiers": [
+            "Không thể đối chiếu các ghi chú với một ca mua cụ thể."
+          ],
+          "complete_lines": [
+            "Một ghi chú tổng hợp ghi đã đủ thông tin; không xác định có thuộc cùng buổi hay không.",
+            "Không thể đối chiếu các ghi chú với một ca mua cụ thể."
+          ]
+        }
+      ],
+      "measurement": {
+        "status": "approved_definition_only",
+        "contract": {
+          "version": "appointment-measurement/1",
+          "business_outcome": "appointment.completed_per_confirmed",
+          "window_days": 30,
+          "owner_role": "sales_operations",
+          "numerator": {
+            "event": "completed",
+            "eligibility": "service_completion_by_assignee"
+          },
+          "denominator": {
+            "event": "confirmed",
+            "eligibility": "staff_confirmation_with_scheduled_time"
+          },
+          "window": "rolling_utc_(start,end]_denominator_cohort",
+          "unit": "ratio",
+          "aggregation": "distinct_appointment_id",
+          "cancellations": "retain_prior_eligible_events_report_separately",
+          "refunds": "not_a_monetary_outcome",
+          "missing_attribution": "include_and_report_separately",
+          "reconciliation": "join_authorized_lifecycle_receipts_by_plan_and_appointment_id",
+          "id": "ed1c2346-6d2e-4122-bed8-447f394b9967",
+          "revision": 1,
+          "digest": "c065896770347e664f507e03fc2c0edc1cf2ae35397084b1173f835b7cfb1d97"
+        },
+        "execution_authorized": false
+      },
+      "studio": {
+        "research": {
+          "buyer_problem": "Cần tìm hiểu điều gì khiến Quản lý trưng bày cửa hàng bánh còn do dự khi chọn Dịch vụ demo hệ kệ trưng bày bánh tháo lắp?",
+          "research_question": "Trong lần mua gần nhất, Quản lý trưng bày cửa hàng bánh đã so sánh Dịch vụ demo hệ kệ trưng bày bánh tháo lắp với phương án nào?",
+          "evidence": "Demo gồm các bộ phận mẫu trên mặt bàn được chuẩn bị. Chỉ xác nhận cách lắp sau khi đối chiếu đúng bộ phận mẫu.\nHai ghi chú tổng hợp đều có cụm từ cần thử thêm, không ghi đã thử gì. Thiếu người ghi, đầu vào và bước thực hiện; chưa xác nhận hai ca riêng biệt.\nGiá tham khảo: 280.000 VND / 1 lượt, đã gồm thuế. Đơn tối thiểu: 1 lượt. Áp dụng từ 1 lượt. Số lượng đối chiếu: 1 lượt. Xác nhận số lượng trước khi đặt.\nMột ghi chú tổng hợp ghi đã đủ thông tin; không xác định có thuộc cùng buổi hay không. Không thể đối chiếu các ghi chú với một ca mua cụ thể.",
+          "hypothesis": "Giả thuyết cần thử: làm rõ điều kiện của Dịch vụ demo hệ kệ trưng bày bánh tháo lắp giúp Quản lý trưng bày cửa hàng bánh chọn bước tiếp theo."
+        },
+        "strategy": {
+          "positioning": "Đề xuất định vị Dịch vụ demo hệ kệ trưng bày bánh tháo lắp qua quy cách có thể đối chiếu.",
+          "channel_choice": "web",
+          "rationale": "Thử trên web vì đây là kênh nằm trong phạm vi được duyệt.",
+          "execution": "Soạn hai phiên bản giới thiệu Dịch vụ demo hệ kệ trưng bày bánh tháo lắp trên web, giữ nguyên điều kiện và đo cùng một hành động."
+        },
+        "measurement": {
+          "test_hypothesis": "So sánh bản trình bày dữ kiện trước và sau lời mời hành động trên cùng nhóm khách.",
+          "measurable_action": "Gửi đề nghị hẹn",
+          "measurement_method": "KPI chính trong 30 ngày: số buổi do người được giao xác nhận hoàn tất trên số lịch do nhân sự xác nhận. Sales đối soát mỗi mã hẹn một lần. Giữ các sự kiện đủ điều kiện trước khi hủy. Tách hủy, vắng mặt và thiếu nguồn; hoàn tiền không đổi tỷ lệ."
+        }
+      },
+      "analysis": {
+        "status": "BASELINE",
+        "reason": null,
+        "method": null,
+        "basis": [],
+        "hypotheses": [
+          {
+            "kind": "hypothesis",
+            "text": "Giả thuyết cần thử: làm rõ điều kiện của Dịch vụ demo hệ kệ trưng bày bánh tháo lắp giúp Quản lý trưng bày cửa hàng bánh chọn bước tiếp theo.",
+            "context": []
+          }
+        ],
+        "question": "Trong lần mua gần nhất, Quản lý trưng bày cửa hàng bánh đã so sánh Dịch vụ demo hệ kệ trưng bày bánh tháo lắp với phương án nào?",
+        "switch": [],
+        "otherwise": "HOLD"
+      },
+      "handoff": {
+        "status": "internal_analysis_only",
+        "execution_authorized": false,
+        "next_owner": "Studio editor and independent QA"
+      }
+    },
+    "D1": {
+      "schema": "amc.wf03-shadow/2",
+      "manifest": {
+        "kind": "rechecked_manifest",
+        "id": "d557d794-3603-4275-b6aa-a878b0919583",
+        "digest": "40c7d279c6d6b027eb5873fa99f27057fbc204e5d86d80a767b38ef8ba98484d"
+      },
+      "brief_digest": "ebc1da0b5b33a9e314437a08f29234045dc08942d9953a691dd36fb16180a3cb",
+      "claims": [
+        {
+          "kind": "fact",
+          "handle": "F1",
+          "source": {
+            "claim_revision": "324a176d-0af9-42fe-a969-fd311b0de09f",
+            "source_revision": "e5bc2991-c9a6-4455-a744-72000711c5f1",
+            "source_digest": "329d8eb303dfa3d14c58c37961e17f71bd475eea5ef6aece3ede8c95f1a4b6b1",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Demo gồm các bộ phận mẫu trên mặt bàn được chuẩn bị.",
+          "qualifiers": [
+            "Chỉ xác nhận cách lắp sau khi đối chiếu đúng bộ phận mẫu."
+          ],
+          "complete_lines": [
+            "Demo gồm các bộ phận mẫu trên mặt bàn được chuẩn bị.",
+            "Chỉ xác nhận cách lắp sau khi đối chiếu đúng bộ phận mẫu."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F2",
+          "source": {
+            "claim_revision": "8ae54bef-64b4-4959-9e3d-10b7b9ab3351",
+            "source_revision": "db69319e-2563-47b2-ad4d-df666b6e7981",
+            "source_digest": "7f65bc6e05607ce1d414b610e60c383fc5ff10d70b90b2584f7daa7f5550cdf5",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Hai ghi chú tổng hợp đều có cụm từ cần thử thêm, không ghi đã thử gì.",
+          "qualifiers": [
+            "Thiếu người ghi, đầu vào và bước thực hiện; chưa xác nhận hai ca riêng biệt."
+          ],
+          "complete_lines": [
+            "Hai ghi chú tổng hợp đều có cụm từ cần thử thêm, không ghi đã thử gì.",
+            "Thiếu người ghi, đầu vào và bước thực hiện; chưa xác nhận hai ca riêng biệt."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F3",
+          "source": {
+            "claim_revision": "9239d87e-e703-45dd-a978-61cec3211485",
+            "source_revision": "68b91b7d-a804-44d3-873b-952422f0bed8",
+            "source_digest": "0701784466e3d3dd144f5910f01ae2f26d29a9868ab73c1ecc5f1f771407d7fe",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "VND 280000 / 1 visit (tax included)",
+          "qualifiers": [
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "complete_lines": [
+            "Giá tham khảo: 280.000 VND / 1 lượt, đã gồm thuế.",
+            "Đơn tối thiểu: 1 lượt.",
+            "Áp dụng từ 1 lượt.",
+            "Số lượng đối chiếu: 1 lượt.",
+            "Xác nhận số lượng trước khi đặt."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F4",
+          "source": {
+            "claim_revision": "d7f52a2c-290b-4178-8e57-d99b619c713f",
+            "source_revision": "ac4ac0c1-9064-4a7b-9f3e-dd9c69212267",
+            "source_digest": "4d80648f3bcd570556d1ee8aaf0c920aeb4a7fd2b6bab2d3b668100ce72d9d51",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Một ghi chú tổng hợp ghi đã đủ thông tin; không xác định có thuộc cùng buổi hay không.",
+          "qualifiers": [
+            "Không thể đối chiếu các ghi chú với một ca mua cụ thể."
+          ],
+          "complete_lines": [
+            "Một ghi chú tổng hợp ghi đã đủ thông tin; không xác định có thuộc cùng buổi hay không.",
+            "Không thể đối chiếu các ghi chú với một ca mua cụ thể."
+          ]
+        }
+      ],
+      "measurement": {
+        "status": "approved_definition_only",
+        "contract": {
+          "version": "appointment-measurement/1",
+          "business_outcome": "appointment.completed_per_confirmed",
+          "window_days": 30,
+          "owner_role": "sales_operations",
+          "numerator": {
+            "event": "completed",
+            "eligibility": "service_completion_by_assignee"
+          },
+          "denominator": {
+            "event": "confirmed",
+            "eligibility": "staff_confirmation_with_scheduled_time"
+          },
+          "window": "rolling_utc_(start,end]_denominator_cohort",
+          "unit": "ratio",
+          "aggregation": "distinct_appointment_id",
+          "cancellations": "retain_prior_eligible_events_report_separately",
+          "refunds": "not_a_monetary_outcome",
+          "missing_attribution": "include_and_report_separately",
+          "reconciliation": "join_authorized_lifecycle_receipts_by_plan_and_appointment_id",
+          "id": "ed1c2346-6d2e-4122-bed8-447f394b9967",
+          "revision": 1,
+          "digest": "c065896770347e664f507e03fc2c0edc1cf2ae35397084b1173f835b7cfb1d97"
+        },
+        "execution_authorized": false
+      },
+      "studio": {
+        "research": {
+          "buyer_problem": "Cần tìm hiểu điều gì khiến Quản lý trưng bày cửa hàng bánh còn do dự khi chọn Dịch vụ demo hệ kệ trưng bày bánh tháo lắp?",
+          "research_question": "",
+          "evidence": "Demo gồm các bộ phận mẫu trên mặt bàn được chuẩn bị. Chỉ xác nhận cách lắp sau khi đối chiếu đúng bộ phận mẫu.\nHai ghi chú tổng hợp đều có cụm từ cần thử thêm, không ghi đã thử gì. Thiếu người ghi, đầu vào và bước thực hiện; chưa xác nhận hai ca riêng biệt.\nGiá tham khảo: 280.000 VND / 1 lượt, đã gồm thuế. Đơn tối thiểu: 1 lượt. Áp dụng từ 1 lượt. Số lượng đối chiếu: 1 lượt. Xác nhận số lượng trước khi đặt.\nMột ghi chú tổng hợp ghi đã đủ thông tin; không xác định có thuộc cùng buổi hay không. Không thể đối chiếu các ghi chú với một ca mua cụ thể.",
+          "hypothesis": ""
+        },
+        "strategy": {
+          "positioning": "Đề xuất định vị Dịch vụ demo hệ kệ trưng bày bánh tháo lắp qua quy cách có thể đối chiếu.",
+          "channel_choice": "web",
+          "rationale": "Thử trên web vì đây là kênh nằm trong phạm vi được duyệt.",
+          "execution": "Soạn hai phiên bản giới thiệu Dịch vụ demo hệ kệ trưng bày bánh tháo lắp trên web, giữ nguyên điều kiện và đo cùng một hành động."
+        },
+        "measurement": {
+          "test_hypothesis": "So sánh bản trình bày dữ kiện trước và sau lời mời hành động trên cùng nhóm khách.",
+          "measurable_action": "Gửi đề nghị hẹn",
+          "measurement_method": "KPI chính trong 30 ngày: số buổi do người được giao xác nhận hoàn tất trên số lịch do nhân sự xác nhận. Sales đối soát mỗi mã hẹn một lần. Giữ các sự kiện đủ điều kiện trước khi hủy. Tách hủy, vắng mặt và thiếu nguồn; hoàn tiền không đổi tỷ lệ."
+        }
+      },
+      "analysis": {
+        "status": "HOLD",
+        "reason": "missing_observation_coding",
+        "method": null,
+        "basis": [],
+        "hypotheses": [],
+        "question": null,
+        "switch": [],
+        "otherwise": "HOLD"
+      },
+      "handoff": {
+        "status": "internal_analysis_only",
+        "execution_authorized": false,
+        "next_owner": "Studio editor and independent QA"
+      }
+    }
+  }
+}

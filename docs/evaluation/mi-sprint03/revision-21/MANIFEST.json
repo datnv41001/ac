@@ -1,0 +1,48 @@
+{
+  "reviewed_d2": "d74865365164736cf69107fcb8adf7de842ebfa8",
+  "frozen_d21": "8b79a8f9d195989f9a3644d81dcdbad7eec75298",
+  "merge81": "2a93705f836064ab53579a1379397164cfe1f380",
+  "qualifications": {
+    "static_editorial": 4,
+    "runtime": 0,
+    "business_accepted": 0
+  },
+  "cases": 8,
+  "locked_material_edits": 20,
+  "d21_remaining_material_edits": null,
+  "d21_reviewer_score": null,
+  "model_calls": 0,
+  "tests": {
+    "pre": {
+      "tests": 882,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 333
+    },
+    "post": {
+      "tests": 891,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 333
+    },
+    "focused": {
+      "tests": 51,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "git_blob_sha256": {
+    "HANDOFF.md": "5f7b984690352a27da59a1ee0da7dfe16606acf70b80d832d600370f53d58c94",
+    "docs/evaluation/mi-sprint03/revision-21/CODING-STUDY.md": "a6d96904dac0a3fec8e57202cd879de4f1eff979da6ee48b870e6a38690a9825",
+    "docs/evaluation/mi-sprint03/revision-21/FIELD-DELTA.json": "f19d148da75de86ebe27caded2f7d36deb50e5f38c60f1bb73993e1b7b11c7e5",
+    "docs/evaluation/mi-sprint03/revision-21/MI03-REVIEW-SCORES.json": "a9741136200413d14e2908c8038656ff9a36c7087071a0dd11260234f4b65902",
+    "docs/evaluation/mi-sprint03/revision-21/README.md": "9342dadea767cbea9bb5a641dcff2c16969b5c67a3fb28359fd15ea695428ac4",
+    "docs/evaluation/mi-sprint03/revision-21/focused.xml": "7d704a506067642ec48183c7fa280769a751787675be259396be9c3dd6124480",
+    "docs/evaluation/mi-sprint03/revision-21/post.xml": "536b55d054c2bdbc0865be552c34364377540eaa6228cf0fb4d6c0646eae30a0",
+    "scripts/mi03_review_delta.py": "f0bd63abfa24885476e53cfafb37005713d94623d6a4072377c8431dd4586aa8",
+    "scripts/wf03_strategy_revision.py": "1bd32edfbac30d6ddab40b4ea01cb475c590571004c7a73c2b34689026d98e9e",
+    "tests/test_mi03_revision.py": "f0afc611df66095339d44d7abaef572177c9108d00cb1d4fdc3fe719806ca4fa"
+  },
+  "mode": "known regression; paired archive rendering and live SQLite admission controls"
+}
