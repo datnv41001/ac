@@ -21,8 +21,16 @@ REASONS=set('runner paths checkout clock machine_budget host_telemetry_gap cpu_c
 def clean_reason(obj):
     if 'reason' in obj and obj['reason'] not in REASONS|CODES|{'probe_overlap','cgroup'}:obj['reason']='internal_error'
 
+def validate_diagnostics(doc):
+    if 'diagnostic' in doc:
+        check(doc['diagnostic'])
+    if 'secondary_diagnostics' in doc:
+        others=doc['secondary_diagnostics']
+        require('diagnostic' in doc and doc['status']!='PASS' and isinstance(others,list) and len(others)<=16,'diagnostic')
+        for item in others:check(item)
+
 def validate_matrix(doc):
-    keys(doc,'status sha tree batches admitted preflight_span environment system_id roles schema reason pg_version_num preflight diagnostic fixture_catalog',('batches','status','sha','tree'))
+    keys(doc,'status sha tree batches admitted preflight_span environment system_id roles schema reason pg_version_num preflight diagnostic secondary_diagnostics fixture_catalog',('batches','status','sha','tree'))
     require(doc['sha']==SHA and doc['tree']==TREE,'wrong_runtime')
     match(doc['status'],LABEL)
     clean_reason(doc)
@@ -31,7 +39,7 @@ def validate_matrix(doc):
         for slots in catalog.values():
             require(isinstance(slots,list) and len(slots)==len(set(slots))==3,'topology')
             for item in slots:match(item,HEX)
-    if 'diagnostic' in doc:check(doc['diagnostic'])
+    validate_diagnostics(doc)
     if 'preflight' in doc:numeric(doc['preflight'])
     if 'system_id' in doc:match(doc['system_id'],IDENT)
     if 'environment' in doc:
@@ -94,10 +102,10 @@ def validate_matrix(doc):
     return doc
 
 def validate_host(d):
-    keys(d,'status phase cleanup runtime tree workflow_sha harness_tree run_id image_version runner_image cpu affinity cgroup quota memory_max post_dependency_ram post_dependency_disk volume_kib system_id reason wall_seconds recovery_seconds started finished isolation counts postcheck diagnostic observed_ids',('status','runtime','tree'))
+    keys(d,'status phase cleanup runtime tree workflow_sha harness_tree run_id image_version runner_image cpu affinity cgroup quota memory_max post_dependency_ram post_dependency_disk volume_kib system_id reason wall_seconds recovery_seconds started finished isolation counts postcheck diagnostic secondary_diagnostics observed_ids',('status','runtime','tree'))
     require(d['runtime']==SHA and d['tree']==TREE,'runtime')
     match(d['status'],LABEL);clean_reason(d)
-    if 'diagnostic' in d:check(d['diagnostic'])
+    validate_diagnostics(d)
     for key,names in [('postcheck','api postgres volume image containers volumes images child private'),('isolation','namespace private_ports nonroot readonly capabilities privileges mounts environment')]:
         if key in d:
             keys(d[key],names,names.split())
@@ -134,8 +142,19 @@ def safe_series(src,name):
                 keys(row,'t utc ram free cpu pgdata',('t','utc','ram','free','cpu','pgdata'))
                 for v in row.values():numeric(v)
             else:
-                keys(row,'t utc wal db temp sessions processes',('t','utc','wal','db','temp','sessions','processes'))
+                keys(row,'t utc wal db temp sessions processes retired_backends required_pids',('t','utc','wal','db','temp','sessions','processes'))
                 for k in ('t','utc','wal','db','temp','processes'):numeric(row[k])
+                if 'required_pids' in row:
+                    required=row['required_pids']
+                    require(isinstance(required,list) and all(type(pid) is int and pid>0 for pid in required)
+                            and len(set(required))==len(required) and 1 in required
+                            and set(required)<={p[0] for p in row['processes']}, 'postgres_telemetry')
+                if 'retired_backends' in row:
+                    retired=row['retired_backends']
+                    require(isinstance(retired,list) and all(type(pid) is int and pid>0 for pid in retired),'postgres_telemetry')
+                    sampled={p[0] for p in row['processes']}
+                    require(len(retired)==len(set(retired)) and set(retired)=={s[0] for s in row['sessions']}-sampled,
+                            'postgres_telemetry')
                 for pid,wait,state,block,granted,waiting in row['sessions']:
                     numeric([pid,block,granted,waiting])
                     if wait is not None:match(wait,r'[A-Za-z0-9_]{1,64}')

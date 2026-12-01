@@ -1,0 +1,17 @@
+{
+  "source": "71914e0:engineering/ops-cloud/execute.py",
+  "method": "unmodified function with synthetic procfs reads",
+  "results": {
+    "zombie": {
+      "exception": "KeyError",
+      "missing_field": "VmRSS"
+    },
+    "disappeared": {
+      "returned": null
+    },
+    "live_missing_field": {
+      "exception": "KeyError",
+      "missing_field": "VmRSS"
+    }
+  }
+}

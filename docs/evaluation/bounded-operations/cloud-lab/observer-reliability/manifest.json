@@ -1,0 +1,67 @@
+{
+  "base": "71914e000d3fbd1bce674882a3e6b82a4f442856",
+  "harness_tree": "2d5b4282fc1623b38d60626c0864ff6a959f5202",
+  "runtime": "7695565d16591dd367d392e8fa1c34655aaefcd7",
+  "runtime_tree": "96857a2e908bf8daaaf1db6f12b04edaf551c25a",
+  "files": {
+    ".github/workflows/amc-ops-qualification.yml": "62ea547464a1593f4181a427ab8b0c56283db03eb1a3c241b94e954fb8536283",
+    "docs/evaluation/bounded-operations/cloud-lab/observer-reliability/REVIEW.md": "4c9b37f0254f9bd3740a918b9d4b97d57883df9c553ea7e70d1299558e5a9b4c",
+    "docs/evaluation/bounded-operations/cloud-lab/observer-reliability/junit.xml": "aeb150a8f21dcd501023d15da91dcbe18e67299516ee4fc2b0162dc83dce0a7e",
+    "docs/evaluation/bounded-operations/cloud-lab/observer-reliability/legacy-proc-reproduction.json": "fa71275cb98582adf91b13c723230e15ae8e94c4795156b61cdbd815d6a0e095",
+    "engineering/ops-cloud/README.md": "7932359e34d9757d5ec58caf5f360377a4d26776786465a6b016523c44bcc445",
+    "engineering/ops-cloud/diagnostics.py": "bfcfded57849c7464c2a8a62c2366023c6e7ac6f053f574fd98dfaaef02a0305",
+    "engineering/ops-cloud/execute.py": "d3f1363f0b138a405af2e014572182f2a947c2c7623a6c4288a770c4fd83d5c9",
+    "engineering/ops-cloud/launch.py": "f42e8c1252d8bdb6edbb8b1620e7cc9e9b2ed2a8df7002de6023f8269bcfade7",
+    "engineering/ops-cloud/observer.py": "456b7f9dbf352f3cf1add096e75692181150e43246b64cb4bbade7ca1698d883",
+    "engineering/ops-cloud/proof.py": "7335d91acb06c471c89ab8ef086a95bf7310a4554928cc1ae0884ad8bb9e1f1b",
+    "engineering/ops-cloud/seal.py": "ae1b2b5ecdd77c36c52c41e8b021287faa4c3b9cb3f0bdea37f725d9f3817d66",
+    "engineering/ops-cloud/test_observer.py": "48384fa8adf75746324acaf432a709645b8b4449505123c42c65986d44675cda",
+    "engineering/ops-cloud/test_offline.py": "7f0938667f197c763a1777ce88cff7d68feb7f02539a75c6c1985e25092c83a2"
+  },
+  "history": [
+    {
+      "run": 46552810372,
+      "archive": "4012e20f7a6ffb134b42caa7f20420089adcbaf849d98363fe159ae839d8ac7d",
+      "members": {
+        "host.json": "ff4df5df5abf47c95fd07aa16f29807e68bcf688aa584021307c394346b46dd1",
+        "host.jsonl": "13255a6b196ef250f08b2d7503f6ee1d93f433dc29ce3ae9145efbc00ac482d0",
+        "matrix.json": "858ec499196811587f2764ec08c8bda73084628f43229db37f407a8c2e2cf594",
+        "postgres.jsonl": "616ac44678a1f98b205c435305af453a16d92272f17d899a51c37683d2e8997e",
+        "summary.json": "d6937e3a7b72e88acff6c81139b19126825f80a5ea10a8a500c76261805a431a"
+      }
+    },
+    {
+      "run": 46558198780,
+      "archive": "cc8b257d9873b52435cba6689c90ea821309bca7a59a9ef9c7301c82ca70a240",
+      "members": {
+        "host.json": "9704a379f6255b1f0b9e6a38a3ba2223ad13e4fef1454ab19cf076f56d44ae91",
+        "host.jsonl": "f61de8d536d41cb3f5636d8b2d0b7d5ad85d3d631291083e7baa1ea5a72520ac",
+        "matrix.json": "13fa18ed9e22d1ad58222811b2d57d1b9a5dea9c11896888fdf6698f9469e1c6",
+        "postgres.jsonl": "4d9ba36cd2b2cab60b68f8239591884471b8083fc349cf110e07018b18ee3375",
+        "summary.json": "ea71aa6dd14b93e45fb975ebb26335ff0bdc43af0cac240fefc35b3f54afe65f"
+      }
+    },
+    {
+      "run": 46561316741,
+      "archive": "996f192409a5ec8b34ef9d8f0108fc9a87a1bf53aee6ecde1e5be13337d96a17",
+      "members": {
+        "host.json": "ce432373c9ee2a32fe33f8c7fea42d97283af70a148554f41c4b0a9ba893559d",
+        "host.jsonl": "b4868c03516eeb25cbf86749cbf8dfa4d3fa6f8771fde535ec81e84bc8c83455",
+        "matrix.json": "2d01119b1bd985e8727d28343c6f9093f44b363d661501d0b0d70dd883c8d1ad",
+        "postgres.jsonl": "d1f22b38f53fa7eb07682f992482747f4fc5c5d29a102a5214c986cf6eabf27e",
+        "summary.json": "e68b83f12e6cce6d99f4cc8cf8e075054ec90d37a0cf5ef26d4e9230bca37cc7"
+      }
+    }
+  ],
+  "revoked": {
+    "utc": "2026-12-01T02:34:17.419917+00:00",
+    "run": "46561316741",
+    "variables_remaining": 0
+  },
+  "approval_variables_at_readback": 0,
+  "offline": {
+    "passed": 89,
+    "subtests_passed": 27,
+    "hosted_runs": 0
+  }
+}
