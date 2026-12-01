@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**01/12/2026 · Đóng nghiên cứu D3.1; D3.2 chờ review offline.** [Closure, hồ sơ gốc, bản Strategy và phiếu recovery](docs/evaluation/mi04-d32/README.md). H/A/B đủ 24 first return, 0/24 Strategy. A 21/80, B 23/80; superiority INCONCLUSIVE, model qualification FAIL. D3.2 xử lý span, quyết định có căn cứ và giao việc cho editor trên nhánh nghiên cứu. [Bước tiếp theo thuộc reviewer](docs/evaluation/mi04-d32/HOLDOUT.md): khóa ít nhất 16 brief mới và gold riêng sau freeze. MI04-D31-R01–R04 OPEN. WF-03 và WF-06/1 giữ baseline.
+
 **D3.1 · Chờ review workflow và ngân sách.** [Candidate đã khóa, ba nhánh H/A/B và cách kiểm chứng](engineering/mi04-live/MATCHED.md). Phase B lịch sử hoàn tất hạ tầng, 0/8 output qua validator. A/B chưa chạy.
 
 **MI Sprint 04 · Phase B chờ review đường chạy.** [Harness, cách cấp quyền một lượt và giải mã first returns](engineering/mi04-live/README.md). Candidate được ghim ở PR #83. Hai finding MI04-01 và MI04-02 vẫn là đối tượng chẩn đoán. Đếm invocation và work unit từ receipt thực của lượt được duyệt. Bản sửa MI04-LIVE-01/02 đã thêm watchdog, pin client và đối soát raw HTTP trước settlement. Bản sửa chờ reviewer kiểm định lại PR #84.

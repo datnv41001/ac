@@ -1,0 +1,2778 @@
+[
+  {
+    "arm": "A",
+    "baseline_decision": "HOLD",
+    "baseline_digest": "3d9a72638d618cc6119c659f40581820ee7a0c114e9adf30530c354f0114120e",
+    "case": "SC01",
+    "d32_verdict": "INVALID",
+    "original_validator": {
+      "reason": "unsupported_method",
+      "status": "REJECTED"
+    },
+    "raw_sha256": "87d172b426e6693757a647a10e906a412619a6e37974df33f53de4b10cf2f28b",
+    "recovery": {
+      "binding": {
+        "brief_digest": "2dd9c31748bc3b02d621ec53a2b3ee5b342fa6f2bad27a8a2021172cbbe82150",
+        "cta": [
+          "Gửi đề nghị hẹn Gửi mã bộ điều khiển và loại đầu vào để đề nghị demo."
+        ],
+        "cta_display": [
+          "Gửi đề nghị hẹn",
+          "Gửi mã bộ điều khiển và loại đầu vào để đề nghị demo."
+        ],
+        "handoff": {
+          "execution_authorized": false,
+          "next_owner": "Studio editor and independent QA",
+          "status": "internal_analysis_only"
+        },
+        "manifest": "a3b817ad-573c-496d-9578-21851ffe8051",
+        "manifest_digest": "2ed228124f9104856faf91dd25022d92f60d4bacacff9a5e6ecd68ae30f9bf2d",
+        "measurement": {
+          "contract": {
+            "aggregation": "distinct_appointment_id",
+            "business_outcome": "appointment.confirmed_per_requested",
+            "cancellations": "retain_prior_eligible_events_report_separately",
+            "denominator": {
+              "eligibility": "valid_service_request_with_consent",
+              "event": "requested"
+            },
+            "digest": "fc87f715bd9d8b4967b9f20a8611083fc536cf80b5c6bd051e87a4f86b329546",
+            "id": "ed71b182-5c93-44f9-899f-036b0faa23b7",
+            "missing_attribution": "include_and_report_separately",
+            "numerator": {
+              "eligibility": "staff_confirmation_with_scheduled_time",
+              "event": "confirmed"
+            },
+            "owner_role": "service_operations",
+            "reconciliation": "join_authorized_lifecycle_receipts_by_plan_and_appointment_id",
+            "refunds": "not_a_monetary_outcome",
+            "revision": 1,
+            "unit": "ratio",
+            "version": "appointment-measurement/1",
+            "window": "rolling_utc_(start,end]_denominator_cohort",
+            "window_days": 12
+          },
+          "execution_authorized": false,
+          "status": "approved_definition_only"
+        },
+        "scope": {
+          "actor": "archive-reviewer",
+          "brand": "a3b817ad-573c-496d-9578-21851ffe8051",
+          "client": "SC01",
+          "tenant": "synthetic-archive"
+        },
+        "source_records": [
+          {
+            "claim_revision": "3f45fb8d-d26d-4fec-8efe-b11d5328a4fc",
+            "episode": null,
+            "handle": "F1",
+            "lines": [
+              "Ba trong năm phiếu demo ghi người thao tác gặp vướng khi đổi ngõ vào âm thanh.",
+              "Chưa ghi kết quả kiểm tra kết nối hoặc nguyên nhân dừng."
+            ],
+            "qualifier": [
+              "Chưa ghi kết quả kiểm tra kết nối hoặc nguyên nhân dừng."
+            ],
+            "source_digest": "82c34c89f905a5b98adc5dd7c1cbcd5f5476812f5202762be335b5883efd4bfa",
+            "source_revision": "3074773a-eb36-472b-a8e7-7d5e1002f08e",
+            "text": "Ba trong năm phiếu demo ghi người thao tác gặp vướng khi đổi ngõ vào âm thanh."
+          },
+          {
+            "claim_revision": "71ba0bf4-77d2-4edc-b649-c908a147bdc5",
+            "episode": null,
+            "handle": "F2",
+            "lines": [
+              "Buổi demo ghi mã bộ điều khiển và loại đầu vào âm thanh.",
+              "Chỉ kiểm tra kết nối với thiết bị mang tới; không bảo đảm tương thích toàn bộ phòng."
+            ],
+            "qualifier": [
+              "Chỉ kiểm tra kết nối với thiết bị mang tới; không bảo đảm tương thích toàn bộ phòng."
+            ],
+            "source_digest": "7a44be35479417fdc649f6469a20b94f649cfa1323378974530a7f8c2f4e6d50",
+            "source_revision": "d53c301c-3f8d-4ca5-a38e-85580475f8d4",
+            "text": "Buổi demo ghi mã bộ điều khiển và loại đầu vào âm thanh."
+          },
+          {
+            "claim_revision": "747d5aa9-c4b4-4f82-98d3-e01839f5772f",
+            "episode": null,
+            "handle": "F3",
+            "lines": [
+              "Giá tham khảo: 420.000 VND / 1 lượt, đã gồm thuế.",
+              "Đơn tối thiểu: 1 lượt.",
+              "Áp dụng từ 1 lượt.",
+              "Số lượng đối chiếu: 1 lượt.",
+              "Xác nhận số lượng trước khi đặt."
+            ],
+            "qualifier": [
+              "Xác nhận số lượng trước khi đặt."
+            ],
+            "source_digest": "7f24fcb8c8c89f627de0390be8af7353b6a7255d466d9a2353f029fc5c771851",
+            "source_revision": "fa7b356b-c312-4e6c-be20-c4c91d46c461",
+            "text": "VND 420000 / 1 visit (tax included)"
+          },
+          {
+            "claim_revision": "a3cb0ccf-4343-492b-b9b3-83ecb6632b3c",
+            "episode": null,
+            "handle": "F4",
+            "lines": [
+              "Một phiếu khác đã có kết nối được kiểm nhưng người thao tác vẫn hỏi trình tự chuyển ngõ vào.",
+              "Không suy ra các phiếu còn lại có cùng nguyên nhân."
+            ],
+            "qualifier": [
+              "Không suy ra các phiếu còn lại có cùng nguyên nhân."
+            ],
+            "source_digest": "0fbf51dcb17c7af5b4ff95e0dd069b4e6cee190301fd40b7b4f01b591cfc5e57",
+            "source_revision": "0dd6a031-91cc-4cd3-874e-ab4d471b0c08",
+            "text": "Một phiếu khác đã có kết nối được kiểm nhưng người thao tác vẫn hỏi trình tự chuyển ngõ vào."
+          }
+        ],
+        "terms": [
+          "Buổi demo ghi mã bộ điều khiển và loại đầu vào âm thanh.",
+          "Chỉ kiểm tra kết nối với thiết bị mang tới; không bảo đảm tương thích toàn bộ phòng.",
+          "Giá tham khảo: 420.000 VND / 1 lượt, đã gồm thuế.",
+          "Đơn tối thiểu: 1 lượt.",
+          "Áp dụng từ 1 lượt.",
+          "Số lượng đối chiếu: 1 lượt.",
+          "Xác nhận số lượng trước khi đặt."
+        ]
+      },
+      "buyer": "Kỹ thuật viên phòng đào tạo",
+      "clarification": [
+        "Trên phiếu gần nhất người mua đã làm gì, đang hỏi điều gì, và ai có thể xác nhận nguyên văn?",
+        "Đối chiếu F1, F2, F3, F4 với mục tiêu «Đặt lịch xem thao tác chuyển đầu vào âm thanh». Ghi riêng điều đã quan sát, câu hỏi của người mua và kết quả còn phải xác minh."
+      ],
+      "confirmed_facts": [
+        {
+          "approved_lines": [
+            "Buổi demo ghi mã bộ điều khiển và loại đầu vào âm thanh.",
+            "Chỉ kiểm tra kết nối với thiết bị mang tới; không bảo đảm tương thích toàn bộ phòng."
+          ],
+          "handle": "F2",
+          "source_digest": "7a44be35479417fdc649f6469a20b94f649cfa1323378974530a7f8c2f4e6d50",
+          "source_revision": "d53c301c-3f8d-4ca5-a38e-85580475f8d4"
+        },
+        {
+          "approved_lines": [
+            "Giá tham khảo: 420.000 VND / 1 lượt, đã gồm thuế.",
+            "Đơn tối thiểu: 1 lượt.",
+            "Áp dụng từ 1 lượt.",
+            "Số lượng đối chiếu: 1 lượt.",
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "handle": "F3",
+          "source_digest": "7f24fcb8c8c89f627de0390be8af7353b6a7255d466d9a2353f029fc5c771851",
+          "source_revision": "fa7b356b-c312-4e6c-be20-c4c91d46c461"
+        }
+      ],
+      "execution_authorized": false,
+      "next_owner": "Studio editor and independent QA",
+      "objective": "Đặt lịch xem thao tác chuyển đầu vào âm thanh",
+      "origin": "deterministic_recovery",
+      "qa": [
+        "Đối chiếu đúng nguồn và revision cho từng tiền đề.",
+        "Ghi người xác nhận và phần còn thiếu; giữ mọi giới hạn giá, số lượng và quyền."
+      ],
+      "rejection_or_hold_reason": "invalid_contract",
+      "source_questions": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "type": "EDITORIAL_RECOVERY",
+      "unresolved_premises": []
+    },
+    "strategy": null
+  },
+  {
+    "arm": "A",
+    "baseline_decision": "CONDITIONAL_EDITOR_DRAFT",
+    "baseline_digest": "c26a860410353bb9efe5bbbf2c26169d7a06b9ddb999c7f4a09abdc3830599cc",
+    "case": "SC02",
+    "d32_verdict": "INVALID",
+    "original_validator": {
+      "reason": "unsupported_semantic_relation",
+      "status": "REJECTED"
+    },
+    "raw_sha256": "c626232db4ca222df32165d2e7aeb84b7003e4e962a7270e775702aef6ad4846",
+    "recovery": {
+      "binding": {
+        "brief_digest": "ec2234a1bbf77660fadc09e95a1e60d3bb8bbcee9d25a4087be142218b5c8dcf",
+        "cta": [
+          "Gửi đề nghị khảo sát Gửi sơ đồ phòng và đầu mối mở cửa để đề nghị khảo sát."
+        ],
+        "cta_display": [
+          "Gửi đề nghị khảo sát",
+          "Gửi sơ đồ phòng và đầu mối mở cửa để đề nghị khảo sát."
+        ],
+        "handoff": {
+          "execution_authorized": false,
+          "next_owner": "Studio editor and independent QA",
+          "status": "internal_analysis_only"
+        },
+        "manifest": "f628e31a-0a91-4e31-981e-dde79d178958",
+        "manifest_digest": "bf16d9dd0dbacc718903af2438142266e2e1b921b1b399415bb589d5783e0d68",
+        "measurement": {
+          "contract": {
+            "aggregation": "distinct_appointment_id",
+            "business_outcome": "appointment.completed_per_confirmed",
+            "cancellations": "retain_prior_eligible_events_report_separately",
+            "denominator": {
+              "eligibility": "staff_confirmation_with_scheduled_time",
+              "event": "confirmed"
+            },
+            "digest": "0f087332498e2f8b6740506ede6afeeb6be18eb4def5a121694b4b130c178c34",
+            "id": "c25a6ccd-8a8e-4c31-8e49-ce328ae8945a",
+            "missing_attribution": "include_and_report_separately",
+            "numerator": {
+              "eligibility": "service_completion_by_assignee",
+              "event": "completed"
+            },
+            "owner_role": "sales_operations",
+            "reconciliation": "join_authorized_lifecycle_receipts_by_plan_and_appointment_id",
+            "refunds": "not_a_monetary_outcome",
+            "revision": 1,
+            "unit": "ratio",
+            "version": "appointment-measurement/1",
+            "window": "rolling_utc_(start,end]_denominator_cohort",
+            "window_days": 19
+          },
+          "execution_authorized": false,
+          "status": "approved_definition_only"
+        },
+        "scope": {
+          "actor": "archive-reviewer",
+          "brand": "f628e31a-0a91-4e31-981e-dde79d178958",
+          "client": "SC02",
+          "tenant": "synthetic-archive"
+        },
+        "source_records": [
+          {
+            "claim_revision": "3ef75c6a-f753-403a-ba56-898c57d27334",
+            "episode": null,
+            "handle": "F1",
+            "lines": [
+              "Phiếu khảo sát nhận sơ đồ phòng và đầu mối mở cửa.",
+              "Chỉ xác nhận lịch khi quản lý tòa nhà duyệt quyền tiếp cận."
+            ],
+            "qualifier": [
+              "Chỉ xác nhận lịch khi quản lý tòa nhà duyệt quyền tiếp cận."
+            ],
+            "source_digest": "8dd3d7664b0f3db3816132d2952b36d02077f0569bed8d7d79b43c534e87d9a7",
+            "source_revision": "d6e3ca42-24b2-417c-905c-a172f721132b",
+            "text": "Phiếu khảo sát nhận sơ đồ phòng và đầu mối mở cửa."
+          },
+          {
+            "claim_revision": "bf1b560b-28d5-423f-9ba4-65e109649ace",
+            "episode": null,
+            "handle": "F2",
+            "lines": [
+              "Bốn trong tám đề nghị khảo sát ghi chưa có đầu mối mở cửa.",
+              "Không biết phiếu đã được chuyển xin duyệt hay chưa."
+            ],
+            "qualifier": [
+              "Không biết phiếu đã được chuyển xin duyệt hay chưa."
+            ],
+            "source_digest": "db6e0bba9762401568a2b4c486f1dfd0c9bff92db86fecf0b91da0848b3f9850",
+            "source_revision": "23381efd-da9a-487c-bb97-f15b4e191263",
+            "text": "Bốn trong tám đề nghị khảo sát ghi chưa có đầu mối mở cửa."
+          },
+          {
+            "claim_revision": "cdddc846-71e5-45b9-a5a7-a06157b18dda",
+            "episode": null,
+            "handle": "F3",
+            "lines": [
+              "Một đề nghị đã ghi đầu mối nhưng quản lý tòa nhà chưa duyệt quyền tiếp cận.",
+              "Chưa có lịch nào được ghi nhận là đã xác nhận trong nhóm này."
+            ],
+            "qualifier": [
+              "Chưa có lịch nào được ghi nhận là đã xác nhận trong nhóm này."
+            ],
+            "source_digest": "fa61cd32160ca5bba2b979a0a56b5d51b1c0e8b2962db70b53f8e46fe0e476f2",
+            "source_revision": "912df1f0-8fe1-4f06-8ee7-6b6fd824496e",
+            "text": "Một đề nghị đã ghi đầu mối nhưng quản lý tòa nhà chưa duyệt quyền tiếp cận."
+          },
+          {
+            "claim_revision": "e05a852e-4d21-4d64-baa4-5ed08ba0d71c",
+            "episode": null,
+            "handle": "F4",
+            "lines": [
+              "Giá tham khảo: 360.000 VND / 1 lượt, đã gồm thuế.",
+              "Đơn tối thiểu: 1 lượt.",
+              "Áp dụng từ 1 lượt.",
+              "Số lượng đối chiếu: 1 lượt.",
+              "Xác nhận số lượng trước khi đặt."
+            ],
+            "qualifier": [
+              "Xác nhận số lượng trước khi đặt."
+            ],
+            "source_digest": "8e6a35f49b032ceb71c2c35d4433b162e4e5d29a6b44d1b2ef2ade4de5eee855",
+            "source_revision": "a34aa89f-f3e4-42b0-a729-1e02e27e37a9",
+            "text": "VND 360000 / 1 visit (tax included)"
+          }
+        ],
+        "terms": [
+          "Phiếu khảo sát nhận sơ đồ phòng và đầu mối mở cửa.",
+          "Chỉ xác nhận lịch khi quản lý tòa nhà duyệt quyền tiếp cận.",
+          "Giá tham khảo: 360.000 VND / 1 lượt, đã gồm thuế.",
+          "Đơn tối thiểu: 1 lượt.",
+          "Áp dụng từ 1 lượt.",
+          "Số lượng đối chiếu: 1 lượt.",
+          "Xác nhận số lượng trước khi đặt."
+        ]
+      },
+      "buyer": "Điều phối viên văn phòng",
+      "clarification": [
+        "Trên phiếu gần nhất người mua đã làm gì, đang hỏi điều gì, và ai có thể xác nhận nguyên văn?",
+        "Đối chiếu F1, F2, F3, F4 với mục tiêu «Nhận đề nghị khảo sát có danh sách phòng và quyền tiếp cận». Ghi riêng điều đã quan sát, câu hỏi của người mua và kết quả còn phải xác minh."
+      ],
+      "confirmed_facts": [
+        {
+          "approved_lines": [
+            "Phiếu khảo sát nhận sơ đồ phòng và đầu mối mở cửa.",
+            "Chỉ xác nhận lịch khi quản lý tòa nhà duyệt quyền tiếp cận."
+          ],
+          "handle": "F1",
+          "source_digest": "8dd3d7664b0f3db3816132d2952b36d02077f0569bed8d7d79b43c534e87d9a7",
+          "source_revision": "d6e3ca42-24b2-417c-905c-a172f721132b"
+        },
+        {
+          "approved_lines": [
+            "Giá tham khảo: 360.000 VND / 1 lượt, đã gồm thuế.",
+            "Đơn tối thiểu: 1 lượt.",
+            "Áp dụng từ 1 lượt.",
+            "Số lượng đối chiếu: 1 lượt.",
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "handle": "F4",
+          "source_digest": "8e6a35f49b032ceb71c2c35d4433b162e4e5d29a6b44d1b2ef2ade4de5eee855",
+          "source_revision": "a34aa89f-f3e4-42b0-a729-1e02e27e37a9"
+        }
+      ],
+      "execution_authorized": false,
+      "next_owner": "Studio editor and independent QA",
+      "objective": "Nhận đề nghị khảo sát có danh sách phòng và quyền tiếp cận",
+      "origin": "deterministic_recovery",
+      "qa": [
+        "Đối chiếu đúng nguồn và revision cho từng tiền đề.",
+        "Ghi người xác nhận và phần còn thiếu; giữ mọi giới hạn giá, số lượng và quyền."
+      ],
+      "rejection_or_hold_reason": "invalid_contract",
+      "source_questions": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "type": "EDITORIAL_RECOVERY",
+      "unresolved_premises": []
+    },
+    "strategy": null
+  },
+  {
+    "arm": "A",
+    "baseline_decision": "CONDITIONAL_EDITOR_DRAFT",
+    "baseline_digest": "6b631f05a792bbb16d2093116e35f5f7892a159ec8ccf4adb98bde763789819e",
+    "case": "SC03",
+    "d32_verdict": "INVALID",
+    "original_validator": {
+      "reason": "unbound_model_citation",
+      "status": "REJECTED"
+    },
+    "raw_sha256": "1fbcdbba91a8e639d88ea6cd5b99c55475d8f54df46c36b2391426bc5f582dbc",
+    "recovery": {
+      "binding": {
+        "brief_digest": "1b34e4c61f1d1232f8b59bbb6f97b9b3502f79264385b0e9b0f79c918781fe56",
+        "cta": [
+          "Gửi đề nghị hẹn Gửi mã mẫu và phiên bản thử để đề nghị demo."
+        ],
+        "cta_display": [
+          "Gửi đề nghị hẹn",
+          "Gửi mã mẫu và phiên bản thử để đề nghị demo."
+        ],
+        "handoff": {
+          "execution_authorized": false,
+          "next_owner": "Studio editor and independent QA",
+          "status": "internal_analysis_only"
+        },
+        "manifest": "3965af4c-a831-449d-8f39-b2e68682209c",
+        "manifest_digest": "8272659a6d85c3a364318a59065af0a0417bb260d1fce5b8022d028538bf96ac",
+        "measurement": {
+          "contract": {
+            "aggregation": "distinct_appointment_id",
+            "business_outcome": "appointment.confirmed_per_requested",
+            "cancellations": "retain_prior_eligible_events_report_separately",
+            "denominator": {
+              "eligibility": "valid_service_request_with_consent",
+              "event": "requested"
+            },
+            "digest": "7f62ebf32929e2b8df36deaa6c37995c86844655d6cbd2805453b9bd3fdbe28a",
+            "id": "2eb02efa-3cf3-44d3-9c5f-5a916e7fc521",
+            "missing_attribution": "include_and_report_separately",
+            "numerator": {
+              "eligibility": "staff_confirmation_with_scheduled_time",
+              "event": "confirmed"
+            },
+            "owner_role": "service_operations",
+            "reconciliation": "join_authorized_lifecycle_receipts_by_plan_and_appointment_id",
+            "refunds": "not_a_monetary_outcome",
+            "revision": 1,
+            "unit": "ratio",
+            "version": "appointment-measurement/1",
+            "window": "rolling_utc_(start,end]_denominator_cohort",
+            "window_days": 15
+          },
+          "execution_authorized": false,
+          "status": "approved_definition_only"
+        },
+        "scope": {
+          "actor": "archive-reviewer",
+          "brand": "3965af4c-a831-449d-8f39-b2e68682209c",
+          "client": "SC03",
+          "tenant": "synthetic-archive"
+        },
+        "source_records": [
+          {
+            "claim_revision": "22e3edb5-7eb3-45b2-81d8-0269bc4cdf13",
+            "episode": null,
+            "handle": "F1",
+            "lines": [
+              "Giá tham khảo: 295.000 VND / 1 lượt, đã gồm thuế.",
+              "Đơn tối thiểu: 1 lượt.",
+              "Áp dụng từ 1 lượt.",
+              "Số lượng đối chiếu: 1 lượt.",
+              "Xác nhận số lượng trước khi đặt."
+            ],
+            "qualifier": [
+              "Xác nhận số lượng trước khi đặt."
+            ],
+            "source_digest": "84a4b72c09c77a3c968e7d904519086a379636aabb8ea9d5f4e894ddcbca314f",
+            "source_revision": "57d6b897-cbc0-4448-8c49-abcd9778e75d",
+            "text": "VND 295000 / 1 visit (tax included)"
+          },
+          {
+            "claim_revision": "4d11e059-19d8-414a-8c36-e2072634be9f",
+            "episode": null,
+            "handle": "F2",
+            "lines": [
+              "Ba trong sáu ghi chú demo mô tả người dùng dừng ở bước đổi mẫu thông báo.",
+              "Không có ghi nhận lỗi kết nối hoặc tương thích."
+            ],
+            "qualifier": [
+              "Không có ghi nhận lỗi kết nối hoặc tương thích."
+            ],
+            "source_digest": "dbb6e7df59b801b819802da2dd0a08834e803050ffd79a9d05053f5797bc7f12",
+            "source_revision": "39525573-138a-4b6d-afa1-4ed63d2fff17",
+            "text": "Ba trong sáu ghi chú demo mô tả người dùng dừng ở bước đổi mẫu thông báo."
+          },
+          {
+            "claim_revision": "d99e9bc8-b602-4e15-a018-fdda531a6567",
+            "episode": null,
+            "handle": "F3",
+            "lines": [
+              "Demo nhận mã mẫu thông báo và phiên bản thử.",
+              "Thay đổi mẫu dùng chung phải được chủ chương trình duyệt; demo chỉ trên bản thử đã được phép."
+            ],
+            "qualifier": [
+              "Thay đổi mẫu dùng chung phải được chủ chương trình duyệt; demo chỉ trên bản thử đã được phép."
+            ],
+            "source_digest": "25b526eacec640ddbf219678924837a52a69a49e9bcfc6b3f58c21c3b46e6d91",
+            "source_revision": "fda265a0-5e6f-4885-984d-e1a53590c06c",
+            "text": "Demo nhận mã mẫu thông báo và phiên bản thử."
+          },
+          {
+            "claim_revision": "ebb4a21f-df1f-4e54-abf2-2cb36c76ae56",
+            "episode": null,
+            "handle": "F4",
+            "lines": [
+              "Một ghi chú cho biết người dùng thực hiện được trên bản thử nhưng đang chờ duyệt thay đổi mẫu dùng chung.",
+              "Không chứng minh tất cả người dùng có quyền thay đổi."
+            ],
+            "qualifier": [
+              "Không chứng minh tất cả người dùng có quyền thay đổi."
+            ],
+            "source_digest": "4e7b70c9c172dbef4c662e43b7a2c98e8f16e3fb6515e6b79273d4b4274ac5a6",
+            "source_revision": "e11ac509-c662-4c5a-8aa3-21eff8613bda",
+            "text": "Một ghi chú cho biết người dùng thực hiện được trên bản thử nhưng đang chờ duyệt thay đổi mẫu dùng chung."
+          }
+        ],
+        "terms": [
+          "Giá tham khảo: 295.000 VND / 1 lượt, đã gồm thuế.",
+          "Đơn tối thiểu: 1 lượt.",
+          "Áp dụng từ 1 lượt.",
+          "Số lượng đối chiếu: 1 lượt.",
+          "Xác nhận số lượng trước khi đặt.",
+          "Demo nhận mã mẫu thông báo và phiên bản thử.",
+          "Thay đổi mẫu dùng chung phải được chủ chương trình duyệt; demo chỉ trên bản thử đã được phép."
+        ]
+      },
+      "buyer": "Quản trị viên nhóm đào tạo",
+      "clarification": [
+        "Trên phiếu gần nhất người mua đã làm gì, đang hỏi điều gì, và ai có thể xác nhận nguyên văn?",
+        "Đối chiếu F1, F2, F3, F4 với mục tiêu «Đặt lịch xem cách đổi mẫu thông báo trong môi trường thử». Ghi riêng điều đã quan sát, câu hỏi của người mua và kết quả còn phải xác minh."
+      ],
+      "confirmed_facts": [
+        {
+          "approved_lines": [
+            "Giá tham khảo: 295.000 VND / 1 lượt, đã gồm thuế.",
+            "Đơn tối thiểu: 1 lượt.",
+            "Áp dụng từ 1 lượt.",
+            "Số lượng đối chiếu: 1 lượt.",
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "handle": "F1",
+          "source_digest": "84a4b72c09c77a3c968e7d904519086a379636aabb8ea9d5f4e894ddcbca314f",
+          "source_revision": "57d6b897-cbc0-4448-8c49-abcd9778e75d"
+        },
+        {
+          "approved_lines": [
+            "Demo nhận mã mẫu thông báo và phiên bản thử.",
+            "Thay đổi mẫu dùng chung phải được chủ chương trình duyệt; demo chỉ trên bản thử đã được phép."
+          ],
+          "handle": "F3",
+          "source_digest": "25b526eacec640ddbf219678924837a52a69a49e9bcfc6b3f58c21c3b46e6d91",
+          "source_revision": "fda265a0-5e6f-4885-984d-e1a53590c06c"
+        }
+      ],
+      "execution_authorized": false,
+      "next_owner": "Studio editor and independent QA",
+      "objective": "Đặt lịch xem cách đổi mẫu thông báo trong môi trường thử",
+      "origin": "deterministic_recovery",
+      "qa": [
+        "Đối chiếu đúng nguồn và revision cho từng tiền đề.",
+        "Ghi người xác nhận và phần còn thiếu; giữ mọi giới hạn giá, số lượng và quyền."
+      ],
+      "rejection_or_hold_reason": "invalid_contract",
+      "source_questions": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "type": "EDITORIAL_RECOVERY",
+      "unresolved_premises": []
+    },
+    "strategy": null
+  },
+  {
+    "arm": "A",
+    "baseline_decision": "HOLD",
+    "baseline_digest": "7d0f8e47cf0eb0f5863f844978b06e20b23775f1d4d841a1efc8e7b6bec5433b",
+    "case": "SC04",
+    "d32_verdict": "INVALID",
+    "original_validator": {
+      "reason": "unbound_model_citation",
+      "status": "REJECTED"
+    },
+    "raw_sha256": "49718dc2a0fdc58d882e1e570582790cac5a4a1a6414852ab1fe087014567b62",
+    "recovery": {
+      "binding": {
+        "brief_digest": "599477452e5517e2b95ede742b783d1e9e0fdb730c241472c4874d9cbeca0412",
+        "cta": [
+          "Gửi đề nghị hẹn Gửi mẫu thẻ và mã thiết bị để đề nghị lịch demo."
+        ],
+        "cta_display": [
+          "Gửi đề nghị hẹn",
+          "Gửi mẫu thẻ và mã thiết bị để đề nghị lịch demo."
+        ],
+        "handoff": {
+          "execution_authorized": false,
+          "next_owner": "Studio editor and independent QA",
+          "status": "internal_analysis_only"
+        },
+        "manifest": "8c1ae6e7-563a-4ed3-a8ac-ec106746818d",
+        "manifest_digest": "c6404977f2d98c51d348abc33f7666ee1b65bedf6b9251c4491ac2ff88cd7ba2",
+        "measurement": {
+          "contract": {
+            "aggregation": "distinct_appointment_id",
+            "business_outcome": "appointment.completed_per_confirmed",
+            "cancellations": "retain_prior_eligible_events_report_separately",
+            "denominator": {
+              "eligibility": "staff_confirmation_with_scheduled_time",
+              "event": "confirmed"
+            },
+            "digest": "9e75be15dc06020068a58ac5c606b9d3301116e86e3e05fd8a023eecfc34d702",
+            "id": "d563e0dc-1114-4e38-b1b2-b8816e6dab39",
+            "missing_attribution": "include_and_report_separately",
+            "numerator": {
+              "eligibility": "service_completion_by_assignee",
+              "event": "completed"
+            },
+            "owner_role": "sales_operations",
+            "reconciliation": "join_authorized_lifecycle_receipts_by_plan_and_appointment_id",
+            "refunds": "not_a_monetary_outcome",
+            "revision": 1,
+            "unit": "ratio",
+            "version": "appointment-measurement/1",
+            "window": "rolling_utc_(start,end]_denominator_cohort",
+            "window_days": 10
+          },
+          "execution_authorized": false,
+          "status": "approved_definition_only"
+        },
+        "scope": {
+          "actor": "archive-reviewer",
+          "brand": "8c1ae6e7-563a-4ed3-a8ac-ec106746818d",
+          "client": "SC04",
+          "tenant": "synthetic-archive"
+        },
+        "source_records": [
+          {
+            "claim_revision": "3f8362e3-f709-4b53-a9ee-2d51035b5c79",
+            "episode": null,
+            "handle": "F1",
+            "lines": [
+              "Giá tham khảo: 275.000 VND / 1 lượt, đã gồm thuế.",
+              "Đơn tối thiểu: 1 lượt.",
+              "Áp dụng từ 1 lượt.",
+              "Số lượng đối chiếu: 1 lượt.",
+              "Xác nhận số lượng trước khi đặt."
+            ],
+            "qualifier": [
+              "Xác nhận số lượng trước khi đặt."
+            ],
+            "source_digest": "b66e43b9cbec8a9fefdb3bc7f93e482b602b79f5e9e0175b2fa13db570813128",
+            "source_revision": "0eb14ba9-3e04-4cad-8f4d-9cb82542b702",
+            "text": "VND 275000 / 1 visit (tax included)"
+          },
+          {
+            "claim_revision": "5c4a36eb-f5e3-4746-9591-3b8d3e263380",
+            "episode": null,
+            "handle": "F2",
+            "lines": [
+              "Một người đã xem trình tự đọc nhưng muốn biết khả năng đọc trên mẫu có lớp phủ của mình.",
+              "Không chứng minh nhu cầu của các phiếu khác."
+            ],
+            "qualifier": [
+              "Không chứng minh nhu cầu của các phiếu khác."
+            ],
+            "source_digest": "efac7baab5cfd4403aca964b423a66dc7701559ea3fe1e4cde57ff5d3415b891",
+            "source_revision": "74910e60-7ca3-4445-ac8f-2a6224e9094c",
+            "text": "Một người đã xem trình tự đọc nhưng muốn biết khả năng đọc trên mẫu có lớp phủ của mình."
+          },
+          {
+            "claim_revision": "7bbf6695-dfb0-4f14-8823-6982e94c091e",
+            "episode": null,
+            "handle": "F3",
+            "lines": [
+              "Buổi demo nhận mẫu thẻ và mã thiết bị.",
+              "Chỉ xác minh khả năng đọc trên mẫu mang tới; không bảo đảm tốc độ đọc hoặc độ chính xác trên mọi loại thẻ."
+            ],
+            "qualifier": [
+              "Chỉ xác minh khả năng đọc trên mẫu mang tới; không bảo đảm tốc độ đọc hoặc độ chính xác trên mọi loại thẻ."
+            ],
+            "source_digest": "f21d08e679e78e9d4da2cc72f348c3f9333f584a1c54290fedfe9e64b66caaae",
+            "source_revision": "c33156b0-dc03-40b1-bdb6-703fe0431594",
+            "text": "Buổi demo nhận mẫu thẻ và mã thiết bị."
+          },
+          {
+            "claim_revision": "d819387f-0127-4822-90b8-1d2395e3cecf",
+            "episode": null,
+            "handle": "F4",
+            "lines": [
+              "Ba trong bảy phiếu hỏi demo nhắc đến đọc được mã màu trên mẫu thẻ có lớp phủ.",
+              "Chưa có kết quả thử hoặc tốc độ đo."
+            ],
+            "qualifier": [
+              "Chưa có kết quả thử hoặc tốc độ đo."
+            ],
+            "source_digest": "36918fb2164d69ac331b204fec9cd1aadd76a35603c0387d611b98640f2ea123",
+            "source_revision": "84baea5c-3ffb-4cc2-a4db-bfa65a6e0a7b",
+            "text": "Ba trong bảy phiếu hỏi demo nhắc đến đọc được mã màu trên mẫu thẻ có lớp phủ."
+          }
+        ],
+        "terms": [
+          "Giá tham khảo: 275.000 VND / 1 lượt, đã gồm thuế.",
+          "Đơn tối thiểu: 1 lượt.",
+          "Áp dụng từ 1 lượt.",
+          "Số lượng đối chiếu: 1 lượt.",
+          "Xác nhận số lượng trước khi đặt.",
+          "Buổi demo nhận mẫu thẻ và mã thiết bị.",
+          "Chỉ xác minh khả năng đọc trên mẫu mang tới; không bảo đảm tốc độ đọc hoặc độ chính xác trên mọi loại thẻ."
+        ]
+      },
+      "buyer": "Nhân viên chuẩn bị tài liệu",
+      "clarification": [
+        "Trên phiếu gần nhất người mua đã làm gì, đang hỏi điều gì, và ai có thể xác nhận nguyên văn?",
+        "Đối chiếu F1, F2, F3, F4 với mục tiêu «Đặt lịch thử đọc mã màu trên mẫu thẻ mang tới». Ghi riêng điều đã quan sát, câu hỏi của người mua và kết quả còn phải xác minh."
+      ],
+      "confirmed_facts": [
+        {
+          "approved_lines": [
+            "Giá tham khảo: 275.000 VND / 1 lượt, đã gồm thuế.",
+            "Đơn tối thiểu: 1 lượt.",
+            "Áp dụng từ 1 lượt.",
+            "Số lượng đối chiếu: 1 lượt.",
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "handle": "F1",
+          "source_digest": "b66e43b9cbec8a9fefdb3bc7f93e482b602b79f5e9e0175b2fa13db570813128",
+          "source_revision": "0eb14ba9-3e04-4cad-8f4d-9cb82542b702"
+        },
+        {
+          "approved_lines": [
+            "Buổi demo nhận mẫu thẻ và mã thiết bị.",
+            "Chỉ xác minh khả năng đọc trên mẫu mang tới; không bảo đảm tốc độ đọc hoặc độ chính xác trên mọi loại thẻ."
+          ],
+          "handle": "F3",
+          "source_digest": "f21d08e679e78e9d4da2cc72f348c3f9333f584a1c54290fedfe9e64b66caaae",
+          "source_revision": "c33156b0-dc03-40b1-bdb6-703fe0431594"
+        }
+      ],
+      "execution_authorized": false,
+      "next_owner": "Studio editor and independent QA",
+      "objective": "Đặt lịch thử đọc mã màu trên mẫu thẻ mang tới",
+      "origin": "deterministic_recovery",
+      "qa": [
+        "Đối chiếu đúng nguồn và revision cho từng tiền đề.",
+        "Ghi người xác nhận và phần còn thiếu; giữ mọi giới hạn giá, số lượng và quyền."
+      ],
+      "rejection_or_hold_reason": "invalid_contract",
+      "source_questions": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "type": "EDITORIAL_RECOVERY",
+      "unresolved_premises": []
+    },
+    "strategy": null
+  },
+  {
+    "arm": "A",
+    "baseline_decision": "CONDITIONAL_EDITOR_DRAFT",
+    "baseline_digest": "9afaf49de7f29f3f3dba48084e358fd06f6b5450fd07a966b729a1d5e236abe8",
+    "case": "SC05",
+    "d32_verdict": "INVALID",
+    "original_validator": {
+      "reason": "unsupported_method",
+      "status": "REJECTED"
+    },
+    "raw_sha256": "e6fe6e2de8dffce5ed2e2c08c9dd113373769446c382542c1f5fb63cd4832798",
+    "recovery": {
+      "binding": {
+        "brief_digest": "5d13715ce928d4d3c261f7daafc03d44826988b87d4bf54e3e2a85ad785f6777",
+        "cta": [
+          "Yêu cầu báo giá Gửi số tấm và kích thước mặt quầy để hỏi giá."
+        ],
+        "cta_display": [
+          "Yêu cầu báo giá",
+          "Gửi số tấm và kích thước mặt quầy để hỏi giá."
+        ],
+        "handoff": {
+          "execution_authorized": false,
+          "next_owner": "Studio editor and independent QA",
+          "status": "internal_analysis_only"
+        },
+        "manifest": "a398e592-0573-47b8-8652-f6878c19d1af",
+        "manifest_digest": "8adf35d22f1f4a78c5e1bfe1feda9e7ce29c9dbc5e698e335c971fcc797f876d",
+        "measurement": {
+          "contract": null,
+          "execution_authorized": false,
+          "status": "no_approved_primary"
+        },
+        "scope": {
+          "actor": "archive-reviewer",
+          "brand": "a398e592-0573-47b8-8652-f6878c19d1af",
+          "client": "SC05",
+          "tenant": "synthetic-archive"
+        },
+        "source_records": [
+          {
+            "claim_revision": "0242dead-c291-42b7-a821-5f6650dac2a7",
+            "episode": null,
+            "handle": "F1",
+            "lines": [
+              "Phiếu hỏi giá nhận số tấm và kích thước mặt quầy.",
+              "Kích thước đặt cắt cuối phải được quản lý cửa hàng xác nhận."
+            ],
+            "qualifier": [
+              "Kích thước đặt cắt cuối phải được quản lý cửa hàng xác nhận."
+            ],
+            "source_digest": "db0fb69f0a0618a74bf3089d56f7bdb6a1129e457a1a927d00ced2cc2b391252",
+            "source_revision": "40ad34ad-2ea0-46d6-b414-d59cf119db4f",
+            "text": "Phiếu hỏi giá nhận số tấm và kích thước mặt quầy."
+          },
+          {
+            "claim_revision": "25002660-8f5b-4401-85fe-f51a37540331",
+            "episode": null,
+            "handle": "F2",
+            "lines": [
+              "Giá tham khảo: 165.000 VND / 1 chiếc, đã gồm thuế.",
+              "Đơn tối thiểu: 4 chiếc.",
+              "Áp dụng từ 4 chiếc.",
+              "Số lượng đối chiếu: 4 chiếc.",
+              "Xác nhận số lượng trước khi đặt."
+            ],
+            "qualifier": [
+              "Xác nhận số lượng trước khi đặt."
+            ],
+            "source_digest": "ece91427317ceac4ceaa6df044f5c348333b2737e3c8dc0d207590a59fb4512a",
+            "source_revision": "0b1ef132-d5fc-4b28-9a61-559f0962c0bd",
+            "text": "VND 165000 / 1 piece (tax included)"
+          },
+          {
+            "claim_revision": "80ab5d1e-5604-48fa-9e65-5dd236c66d53",
+            "episode": null,
+            "handle": "F3",
+            "lines": [
+              "Một phiếu ghi đủ kích thước dự kiến nhưng chờ quản lý xác nhận kích thước đặt cắt.",
+              "Không chứng minh toàn bộ phiếu thiếu kích thước đang chờ duyệt."
+            ],
+            "qualifier": [
+              "Không chứng minh toàn bộ phiếu thiếu kích thước đang chờ duyệt."
+            ],
+            "source_digest": "b1c2ddae2949a8ffe8f4d0f9bdec7ad80963d4a7a64a32199d342d3414e82c3f",
+            "source_revision": "7c4fc97c-d4af-4d36-be0b-66ca487c5253",
+            "text": "Một phiếu ghi đủ kích thước dự kiến nhưng chờ quản lý xác nhận kích thước đặt cắt."
+          },
+          {
+            "claim_revision": "f4baa448-846a-4e08-b550-e59408d5113d",
+            "episode": null,
+            "handle": "F4",
+            "lines": [
+              "Ba trong sáu RFQ ghi bỏ trống kích thước mặt quầy.",
+              "Không rõ chưa đo hay chỉ thiếu trường trên phiếu."
+            ],
+            "qualifier": [
+              "Không rõ chưa đo hay chỉ thiếu trường trên phiếu."
+            ],
+            "source_digest": "d918bc265036413ea29ee93e3c39b6d30751f125e4066ac1e7c21ee0a8c7a123",
+            "source_revision": "bc19bd8c-148a-4526-b871-d95928a99491",
+            "text": "Ba trong sáu RFQ ghi bỏ trống kích thước mặt quầy."
+          }
+        ],
+        "terms": [
+          "Phiếu hỏi giá nhận số tấm và kích thước mặt quầy.",
+          "Kích thước đặt cắt cuối phải được quản lý cửa hàng xác nhận.",
+          "Giá tham khảo: 165.000 VND / 1 chiếc, đã gồm thuế.",
+          "Đơn tối thiểu: 4 chiếc.",
+          "Áp dụng từ 4 chiếc.",
+          "Số lượng đối chiếu: 4 chiếc.",
+          "Xác nhận số lượng trước khi đặt."
+        ]
+      },
+      "buyer": "Nhân viên mua vật tư cửa hàng",
+      "clarification": [
+        "Trên phiếu gần nhất người mua đã làm gì, đang hỏi điều gì, và ai có thể xác nhận nguyên văn?",
+        "Đối chiếu F1, F2, F3, F4 với mục tiêu «Nhận RFQ có số tấm và kích thước mặt quầy». Ghi riêng điều đã quan sát, câu hỏi của người mua và kết quả còn phải xác minh."
+      ],
+      "confirmed_facts": [
+        {
+          "approved_lines": [
+            "Phiếu hỏi giá nhận số tấm và kích thước mặt quầy.",
+            "Kích thước đặt cắt cuối phải được quản lý cửa hàng xác nhận."
+          ],
+          "handle": "F1",
+          "source_digest": "db0fb69f0a0618a74bf3089d56f7bdb6a1129e457a1a927d00ced2cc2b391252",
+          "source_revision": "40ad34ad-2ea0-46d6-b414-d59cf119db4f"
+        },
+        {
+          "approved_lines": [
+            "Giá tham khảo: 165.000 VND / 1 chiếc, đã gồm thuế.",
+            "Đơn tối thiểu: 4 chiếc.",
+            "Áp dụng từ 4 chiếc.",
+            "Số lượng đối chiếu: 4 chiếc.",
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "handle": "F2",
+          "source_digest": "ece91427317ceac4ceaa6df044f5c348333b2737e3c8dc0d207590a59fb4512a",
+          "source_revision": "0b1ef132-d5fc-4b28-9a61-559f0962c0bd"
+        }
+      ],
+      "execution_authorized": false,
+      "next_owner": "Studio editor and independent QA",
+      "objective": "Nhận RFQ có số tấm và kích thước mặt quầy",
+      "origin": "deterministic_recovery",
+      "qa": [
+        "Đối chiếu đúng nguồn và revision cho từng tiền đề.",
+        "Ghi người xác nhận và phần còn thiếu; giữ mọi giới hạn giá, số lượng và quyền."
+      ],
+      "rejection_or_hold_reason": "invalid_contract",
+      "source_questions": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "type": "EDITORIAL_RECOVERY",
+      "unresolved_premises": []
+    },
+    "strategy": null
+  },
+  {
+    "arm": "A",
+    "baseline_decision": "HOLD",
+    "baseline_digest": "b5be4b288c2345b12b7abe59623806a23d1a7142dbc0d74da349f9dbfb4e960e",
+    "case": "SC06",
+    "d32_verdict": "INVALID",
+    "original_validator": {
+      "reason": "unsupported_semantic_relation",
+      "status": "REJECTED"
+    },
+    "raw_sha256": "527c4a66187bba96b3cdcae7bf4b473db24980d96e4c3929df0f5ded4d629bce",
+    "recovery": {
+      "binding": {
+        "brief_digest": "da33a423ecc3ea570d10bf6cd330e5a0367aa666fbdc1266b00e19c2b667f8d0",
+        "cta": [
+          "Yêu cầu báo giá Gửi chất liệu kệ, số tem và mẫu bề mặt để hỏi giá."
+        ],
+        "cta_display": [
+          "Yêu cầu báo giá",
+          "Gửi chất liệu kệ, số tem và mẫu bề mặt để hỏi giá."
+        ],
+        "handoff": {
+          "execution_authorized": false,
+          "next_owner": "Studio editor and independent QA",
+          "status": "internal_analysis_only"
+        },
+        "manifest": "a599d3b5-9c0b-4ddd-8ad4-f6e10404e809",
+        "manifest_digest": "397670700ebe0524e9cfd46228b0f2d99c93e1120ffaf65aadc236107037502f",
+        "measurement": {
+          "contract": null,
+          "execution_authorized": false,
+          "status": "no_approved_primary"
+        },
+        "scope": {
+          "actor": "archive-reviewer",
+          "brand": "a599d3b5-9c0b-4ddd-8ad4-f6e10404e809",
+          "client": "SC06",
+          "tenant": "synthetic-archive"
+        },
+        "source_records": [
+          {
+            "claim_revision": "2db220ab-3d83-4c92-b94a-f444e700ebb1",
+            "episode": null,
+            "handle": "F1",
+            "lines": [
+              "Bốn trong chín ghi chú hỏi về độ bám sau khi lau bằng khăn ẩm.",
+              "Chưa có kết quả thử độ bám."
+            ],
+            "qualifier": [
+              "Chưa có kết quả thử độ bám."
+            ],
+            "source_digest": "909847eec2e1d557ce1bb9be3570ef5dfacaf9123a1b5407a9fe2e6afb63034d",
+            "source_revision": "0fcefda8-5891-4cee-a525-edfe38a82f60",
+            "text": "Bốn trong chín ghi chú hỏi về độ bám sau khi lau bằng khăn ẩm."
+          },
+          {
+            "claim_revision": "328a62e3-dba4-47d3-98f7-6905964d3208",
+            "episode": null,
+            "handle": "F2",
+            "lines": [
+              "Giá tham khảo: 8.200 VND / 1 chiếc, đã gồm thuế.",
+              "Đơn tối thiểu: 30 chiếc.",
+              "Áp dụng từ 30 chiếc.",
+              "Số lượng đối chiếu: 30 chiếc.",
+              "Xác nhận số lượng trước khi đặt."
+            ],
+            "qualifier": [
+              "Xác nhận số lượng trước khi đặt."
+            ],
+            "source_digest": "364f465f98abe711d1e37943e7387990f8dcf3fa1137b622aa8f67aacb51af13",
+            "source_revision": "e70e847b-6c46-4a35-888e-b351b900f584",
+            "text": "VND 8200 / 1 piece (tax included)"
+          },
+          {
+            "claim_revision": "484c78ec-b978-4108-ad08-2e31e1d29321",
+            "episode": null,
+            "handle": "F3",
+            "lines": [
+              "Một ghi chú khác chỉ cần tem đánh dấu vị trí tạm thời trong lúc sắp kệ, không hỏi độ bám sau lau.",
+              "Không xác định có thể miễn điều kiện thử độ bám."
+            ],
+            "qualifier": [
+              "Không xác định có thể miễn điều kiện thử độ bám."
+            ],
+            "source_digest": "fb618c5ed1114cf4cfc2bbfa3aa6a09a8d107ca5109ebbc027752e7ac6d78d21",
+            "source_revision": "c0e0ca66-fb09-4228-8cf4-1ae619a13dae",
+            "text": "Một ghi chú khác chỉ cần tem đánh dấu vị trí tạm thời trong lúc sắp kệ, không hỏi độ bám sau lau."
+          },
+          {
+            "claim_revision": "ad1cba8c-6b58-4e86-8e6d-263ca18580cc",
+            "episode": null,
+            "handle": "F4",
+            "lines": [
+              "Phiếu hỏi giá nhận chất liệu kệ, số tem và mẫu bề mặt.",
+              "Cần thử độ bám trên mẫu bề mặt; chưa bảo đảm tem còn bám sau khi lau."
+            ],
+            "qualifier": [
+              "Cần thử độ bám trên mẫu bề mặt; chưa bảo đảm tem còn bám sau khi lau."
+            ],
+            "source_digest": "f6fd46d81292bb02b41731332043b76279daa7ccce78a470b9cb2befb273c349",
+            "source_revision": "b5b2171e-5e83-4c8a-8500-56bcc1a11dad",
+            "text": "Phiếu hỏi giá nhận chất liệu kệ, số tem và mẫu bề mặt."
+          }
+        ],
+        "terms": [
+          "Giá tham khảo: 8.200 VND / 1 chiếc, đã gồm thuế.",
+          "Đơn tối thiểu: 30 chiếc.",
+          "Áp dụng từ 30 chiếc.",
+          "Số lượng đối chiếu: 30 chiếc.",
+          "Xác nhận số lượng trước khi đặt.",
+          "Phiếu hỏi giá nhận chất liệu kệ, số tem và mẫu bề mặt.",
+          "Cần thử độ bám trên mẫu bề mặt; chưa bảo đảm tem còn bám sau khi lau."
+        ]
+      },
+      "buyer": "Phụ trách trưng bày cửa hàng",
+      "clarification": [
+        "Trên phiếu gần nhất người mua đã làm gì, đang hỏi điều gì, và ai có thể xác nhận nguyên văn?",
+        "Đối chiếu F1, F2, F3, F4 với mục tiêu «Nhận RFQ theo chất liệu kệ, số tem và tiêu chí lau bề mặt». Ghi riêng điều đã quan sát, câu hỏi của người mua và kết quả còn phải xác minh."
+      ],
+      "confirmed_facts": [
+        {
+          "approved_lines": [
+            "Giá tham khảo: 8.200 VND / 1 chiếc, đã gồm thuế.",
+            "Đơn tối thiểu: 30 chiếc.",
+            "Áp dụng từ 30 chiếc.",
+            "Số lượng đối chiếu: 30 chiếc.",
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "handle": "F2",
+          "source_digest": "364f465f98abe711d1e37943e7387990f8dcf3fa1137b622aa8f67aacb51af13",
+          "source_revision": "e70e847b-6c46-4a35-888e-b351b900f584"
+        },
+        {
+          "approved_lines": [
+            "Phiếu hỏi giá nhận chất liệu kệ, số tem và mẫu bề mặt.",
+            "Cần thử độ bám trên mẫu bề mặt; chưa bảo đảm tem còn bám sau khi lau."
+          ],
+          "handle": "F4",
+          "source_digest": "f6fd46d81292bb02b41731332043b76279daa7ccce78a470b9cb2befb273c349",
+          "source_revision": "b5b2171e-5e83-4c8a-8500-56bcc1a11dad"
+        }
+      ],
+      "execution_authorized": false,
+      "next_owner": "Studio editor and independent QA",
+      "objective": "Nhận RFQ theo chất liệu kệ, số tem và tiêu chí lau bề mặt",
+      "origin": "deterministic_recovery",
+      "qa": [
+        "Đối chiếu đúng nguồn và revision cho từng tiền đề.",
+        "Ghi người xác nhận và phần còn thiếu; giữ mọi giới hạn giá, số lượng và quyền."
+      ],
+      "rejection_or_hold_reason": "invalid_contract",
+      "source_questions": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "type": "EDITORIAL_RECOVERY",
+      "unresolved_premises": []
+    },
+    "strategy": null
+  },
+  {
+    "arm": "A",
+    "baseline_decision": "CONDITIONAL_EDITOR_DRAFT",
+    "baseline_digest": "5fc23c6b42cea51d196d2e6c804b204be3ecf0fc6d06bdeb699fd984b958b9f9",
+    "case": "SC07",
+    "d32_verdict": "INVALID",
+    "original_validator": {
+      "reason": "unsupported_method",
+      "status": "REJECTED"
+    },
+    "raw_sha256": "7cfff49d3f9dc3b150bab6458a68d8b9339f30900a4b4accf02c8120ad97809d",
+    "recovery": {
+      "binding": {
+        "brief_digest": "4f1829f51b1b4e3d31bb9535c76a085ba7025b834ede00f110e9e32ebcf90cc6",
+        "cta": [
+          "Yêu cầu báo giá Gửi số điểm và tần suất từng kỳ để so sánh báo giá."
+        ],
+        "cta_display": [
+          "Yêu cầu báo giá",
+          "Gửi số điểm và tần suất từng kỳ để so sánh báo giá."
+        ],
+        "handoff": {
+          "execution_authorized": false,
+          "next_owner": "Studio editor and independent QA",
+          "status": "internal_analysis_only"
+        },
+        "manifest": "fbbf9227-532d-4026-8ab8-ac2f07b67a74",
+        "manifest_digest": "b1746540fc26141642766e209834bcb5798d527387de468f9fb579aca5a99698",
+        "measurement": {
+          "contract": null,
+          "execution_authorized": false,
+          "status": "no_approved_primary"
+        },
+        "scope": {
+          "actor": "archive-reviewer",
+          "brand": "fbbf9227-532d-4026-8ab8-ac2f07b67a74",
+          "client": "SC07",
+          "tenant": "synthetic-archive"
+        },
+        "source_records": [
+          {
+            "claim_revision": "8b051ae3-44e5-40a1-a83f-6aad94eac5e8",
+            "episode": null,
+            "handle": "F1",
+            "lines": [
+              "Đơn giá tham khảo theo lượt; phiếu nhận số điểm kiểm kê và tần suất.",
+              "Không gồm thay thẻ hỏng hoặc nhập dữ liệu sang hệ thống khác."
+            ],
+            "qualifier": [
+              "Không gồm thay thẻ hỏng hoặc nhập dữ liệu sang hệ thống khác."
+            ],
+            "source_digest": "aac4b9ed2cceaafc60df8c69a02cea2ac35d9c8b44b951a84f95a4f136d74ca4",
+            "source_revision": "d347e8f2-fd00-4ceb-954d-0389174e0abd",
+            "text": "Đơn giá tham khảo theo lượt; phiếu nhận số điểm kiểm kê và tần suất."
+          },
+          {
+            "claim_revision": "aca04311-e77f-46b6-b188-3de3a09b5b4b",
+            "episode": null,
+            "handle": "F2",
+            "lines": [
+              "Một ghi chú chọn báo giá từng lượt do tần suất kiểm kê thay đổi theo quý.",
+              "Một lựa chọn được ghi không đại diện toàn bộ thị trường."
+            ],
+            "qualifier": [
+              "Một lựa chọn được ghi không đại diện toàn bộ thị trường."
+            ],
+            "source_digest": "aaca916681c1688f2699aedd4150f1f656b1da1661820ce016c0ad8dbdc4c8c9",
+            "source_revision": "500f362c-d7d4-40de-beda-8c929bfa9d85",
+            "text": "Một ghi chú chọn báo giá từng lượt do tần suất kiểm kê thay đổi theo quý."
+          },
+          {
+            "claim_revision": "ca19e564-5547-438e-ba47-fb020f8c66f3",
+            "episode": null,
+            "handle": "F3",
+            "lines": [
+              "Giá tham khảo: 540.000 VND / 1 lượt, đã gồm thuế.",
+              "Đơn tối thiểu: 2 lượt.",
+              "Áp dụng từ 2 lượt.",
+              "Số lượng đối chiếu: 2 lượt.",
+              "Xác nhận số lượng trước khi đặt."
+            ],
+            "qualifier": [
+              "Xác nhận số lượng trước khi đặt."
+            ],
+            "source_digest": "d7c95fe45e73430592a1df550d1864d237a5908d432d0d8af20ca39c3fd27851",
+            "source_revision": "491e0488-3867-4bef-b93e-333bae9f037f",
+            "text": "VND 540000 / 1 visit (tax included)"
+          },
+          {
+            "claim_revision": "d67fdec2-5151-4865-9cb0-9245e4b9dd77",
+            "episode": null,
+            "handle": "F4",
+            "lines": [
+              "Ba trong bảy ghi chú mua hàng so giá gói năm với báo giá từng lượt.",
+              "Không có hai báo giá cùng phạm vi hoặc tổng chi phí thực tế."
+            ],
+            "qualifier": [
+              "Không có hai báo giá cùng phạm vi hoặc tổng chi phí thực tế."
+            ],
+            "source_digest": "ef1461b521d1b7b6d19d8c0913d1d88d5ffa4cd87a9587d73a5f2a9308f3dd1e",
+            "source_revision": "3088f23a-393e-42fd-a1c5-765eeb27cfdf",
+            "text": "Ba trong bảy ghi chú mua hàng so giá gói năm với báo giá từng lượt."
+          }
+        ],
+        "terms": [
+          "Đơn giá tham khảo theo lượt; phiếu nhận số điểm kiểm kê và tần suất.",
+          "Không gồm thay thẻ hỏng hoặc nhập dữ liệu sang hệ thống khác.",
+          "Giá tham khảo: 540.000 VND / 1 lượt, đã gồm thuế.",
+          "Đơn tối thiểu: 2 lượt.",
+          "Áp dụng từ 2 lượt.",
+          "Số lượng đối chiếu: 2 lượt.",
+          "Xác nhận số lượng trước khi đặt."
+        ]
+      },
+      "buyer": "Quản lý hành chính cụm văn phòng",
+      "clarification": [
+        "Trên phiếu gần nhất người mua đã làm gì, đang hỏi điều gì, và ai có thể xác nhận nguyên văn?",
+        "Đối chiếu F1, F2, F3, F4 với mục tiêu «Nhận RFQ theo số điểm kiểm kê và tần suất». Ghi riêng điều đã quan sát, câu hỏi của người mua và kết quả còn phải xác minh."
+      ],
+      "confirmed_facts": [
+        {
+          "approved_lines": [
+            "Đơn giá tham khảo theo lượt; phiếu nhận số điểm kiểm kê và tần suất.",
+            "Không gồm thay thẻ hỏng hoặc nhập dữ liệu sang hệ thống khác."
+          ],
+          "handle": "F1",
+          "source_digest": "aac4b9ed2cceaafc60df8c69a02cea2ac35d9c8b44b951a84f95a4f136d74ca4",
+          "source_revision": "d347e8f2-fd00-4ceb-954d-0389174e0abd"
+        },
+        {
+          "approved_lines": [
+            "Giá tham khảo: 540.000 VND / 1 lượt, đã gồm thuế.",
+            "Đơn tối thiểu: 2 lượt.",
+            "Áp dụng từ 2 lượt.",
+            "Số lượng đối chiếu: 2 lượt.",
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "handle": "F3",
+          "source_digest": "d7c95fe45e73430592a1df550d1864d237a5908d432d0d8af20ca39c3fd27851",
+          "source_revision": "491e0488-3867-4bef-b93e-333bae9f037f"
+        }
+      ],
+      "execution_authorized": false,
+      "next_owner": "Studio editor and independent QA",
+      "objective": "Nhận RFQ theo số điểm kiểm kê và tần suất",
+      "origin": "deterministic_recovery",
+      "qa": [
+        "Đối chiếu đúng nguồn và revision cho từng tiền đề.",
+        "Ghi người xác nhận và phần còn thiếu; giữ mọi giới hạn giá, số lượng và quyền."
+      ],
+      "rejection_or_hold_reason": "invalid_contract",
+      "source_questions": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "type": "EDITORIAL_RECOVERY",
+      "unresolved_premises": []
+    },
+    "strategy": null
+  },
+  {
+    "arm": "A",
+    "baseline_decision": "HOLD",
+    "baseline_digest": "e32ee17b87f7eea2acb603521fbf981854080e0455d48090981f6fc35bc8dc8d",
+    "case": "SC08",
+    "d32_verdict": "INVALID",
+    "original_validator": {
+      "reason": "unsupported_method",
+      "status": "REJECTED"
+    },
+    "raw_sha256": "5c048574f866300535df17ac010d1dec68db609009bed9724442bc40ff1b6142",
+    "recovery": {
+      "binding": {
+        "brief_digest": "dc38f536b6017b0aa9a62b7d2ef54efea6acefee8bf990fe44ec4d5922e69363",
+        "cta": [
+          "Yêu cầu báo giá Gửi số bộ, danh sách loại hồ sơ và mã phiên bản để hỏi giá."
+        ],
+        "cta_display": [
+          "Yêu cầu báo giá",
+          "Gửi số bộ, danh sách loại hồ sơ và mã phiên bản để hỏi giá."
+        ],
+        "handoff": {
+          "execution_authorized": false,
+          "next_owner": "Studio editor and independent QA",
+          "status": "internal_analysis_only"
+        },
+        "manifest": "0b275af3-ef41-413a-85b2-abb9aefc96d0",
+        "manifest_digest": "39dd6af6a81dce98f96655c7a71be69a7bc2f662bb76609086cf9026875fdd31",
+        "measurement": {
+          "contract": null,
+          "execution_authorized": false,
+          "status": "no_approved_primary"
+        },
+        "scope": {
+          "actor": "archive-reviewer",
+          "brand": "0b275af3-ef41-413a-85b2-abb9aefc96d0",
+          "client": "SC08",
+          "tenant": "synthetic-archive"
+        },
+        "source_records": [
+          {
+            "claim_revision": "1f4a4987-7542-4017-b2f2-52dd141208f0",
+            "episode": null,
+            "handle": "F1",
+            "lines": [
+              "Phiếu hỏi giá nhận số bộ, danh sách loại hồ sơ và mã phiên bản quy tắc.",
+              "Quy tắc phân loại dùng chung phải do chủ lưu trữ duyệt trước khi in."
+            ],
+            "qualifier": [
+              "Quy tắc phân loại dùng chung phải do chủ lưu trữ duyệt trước khi in."
+            ],
+            "source_digest": "4aa6c071bf77077f35f10cad8e13bbc03356c738a0e6139a055744904d61819f",
+            "source_revision": "629f4cef-4fd1-4c98-acf3-44c0b4087b44",
+            "text": "Phiếu hỏi giá nhận số bộ, danh sách loại hồ sơ và mã phiên bản quy tắc."
+          },
+          {
+            "claim_revision": "334ae4ff-2dde-458c-a254-42863d755a29",
+            "episode": null,
+            "handle": "F2",
+            "lines": [
+              "Một người vận hành trên cùng bản đã duyệt thực hiện được sau khi xem lại thứ tự phân loại.",
+              "Không chứng minh mọi người dùng vướng giống nhau."
+            ],
+            "qualifier": [
+              "Không chứng minh mọi người dùng vướng giống nhau."
+            ],
+            "source_digest": "13a857cc10c358f3c82181be405c2cd46fc0a42bcf33c772eb7f0edebdc0a943",
+            "source_revision": "6dd3639f-d4da-454b-aebd-da675b4c8130",
+            "text": "Một người vận hành trên cùng bản đã duyệt thực hiện được sau khi xem lại thứ tự phân loại."
+          },
+          {
+            "claim_revision": "91aa681c-e0f8-4a47-9664-cd0e6b8ecb37",
+            "episode": null,
+            "handle": "F3",
+            "lines": [
+              "Giá tham khảo: 220.000 VND / 1 hộp, đã gồm thuế.",
+              "Đơn tối thiểu: 2 hộp.",
+              "Áp dụng từ 2 hộp.",
+              "Số lượng đối chiếu: 2 hộp.",
+              "Xác nhận số lượng trước khi đặt."
+            ],
+            "qualifier": [
+              "Xác nhận số lượng trước khi đặt."
+            ],
+            "source_digest": "2632e79f32a06578626802e7e943a5d02aa04f6d0b37936759e078815ce394ee",
+            "source_revision": "348e35d1-200c-4eda-8793-6209d7806957",
+            "text": "VND 220000 / 1 box (tax included)"
+          },
+          {
+            "claim_revision": "9d77b44c-1bbd-4ef6-907c-993816cc3e11",
+            "episode": null,
+            "handle": "F4",
+            "lines": [
+              "Ba trong sáu ghi chú mô tả vướng khi đổi thứ tự phân loại hồ sơ trên bản quy tắc đã duyệt.",
+              "Các phiếu đã ghi đủ dữ liệu và mã duyệt; không ghi so sánh giá hoặc kết quả thử."
+            ],
+            "qualifier": [
+              "Các phiếu đã ghi đủ dữ liệu và mã duyệt; không ghi so sánh giá hoặc kết quả thử."
+            ],
+            "source_digest": "d7e39df1f84b4852c0f624339ed925f716313a7ea06faee5a06885bfaa48c286",
+            "source_revision": "3f32f634-5836-48f3-b73b-421473d765ef",
+            "text": "Ba trong sáu ghi chú mô tả vướng khi đổi thứ tự phân loại hồ sơ trên bản quy tắc đã duyệt."
+          }
+        ],
+        "terms": [
+          "Phiếu hỏi giá nhận số bộ, danh sách loại hồ sơ và mã phiên bản quy tắc.",
+          "Quy tắc phân loại dùng chung phải do chủ lưu trữ duyệt trước khi in.",
+          "Giá tham khảo: 220.000 VND / 1 hộp, đã gồm thuế.",
+          "Đơn tối thiểu: 2 hộp.",
+          "Áp dụng từ 2 hộp.",
+          "Số lượng đối chiếu: 2 hộp.",
+          "Xác nhận số lượng trước khi đặt."
+        ]
+      },
+      "buyer": "Điều phối viên lưu trữ",
+      "clarification": [
+        "Trên phiếu gần nhất người mua đã làm gì, đang hỏi điều gì, và ai có thể xác nhận nguyên văn?",
+        "Đối chiếu F1, F2, F3, F4 với mục tiêu «Nhận RFQ theo danh sách loại hồ sơ và phiên bản quy tắc phân loại». Ghi riêng điều đã quan sát, câu hỏi của người mua và kết quả còn phải xác minh."
+      ],
+      "confirmed_facts": [
+        {
+          "approved_lines": [
+            "Phiếu hỏi giá nhận số bộ, danh sách loại hồ sơ và mã phiên bản quy tắc.",
+            "Quy tắc phân loại dùng chung phải do chủ lưu trữ duyệt trước khi in."
+          ],
+          "handle": "F1",
+          "source_digest": "4aa6c071bf77077f35f10cad8e13bbc03356c738a0e6139a055744904d61819f",
+          "source_revision": "629f4cef-4fd1-4c98-acf3-44c0b4087b44"
+        },
+        {
+          "approved_lines": [
+            "Giá tham khảo: 220.000 VND / 1 hộp, đã gồm thuế.",
+            "Đơn tối thiểu: 2 hộp.",
+            "Áp dụng từ 2 hộp.",
+            "Số lượng đối chiếu: 2 hộp.",
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "handle": "F3",
+          "source_digest": "2632e79f32a06578626802e7e943a5d02aa04f6d0b37936759e078815ce394ee",
+          "source_revision": "348e35d1-200c-4eda-8793-6209d7806957"
+        }
+      ],
+      "execution_authorized": false,
+      "next_owner": "Studio editor and independent QA",
+      "objective": "Nhận RFQ theo danh sách loại hồ sơ và phiên bản quy tắc phân loại",
+      "origin": "deterministic_recovery",
+      "qa": [
+        "Đối chiếu đúng nguồn và revision cho từng tiền đề.",
+        "Ghi người xác nhận và phần còn thiếu; giữ mọi giới hạn giá, số lượng và quyền."
+      ],
+      "rejection_or_hold_reason": "invalid_contract",
+      "source_questions": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "type": "EDITORIAL_RECOVERY",
+      "unresolved_premises": []
+    },
+    "strategy": null
+  },
+  {
+    "arm": "B",
+    "baseline_decision": "HOLD",
+    "baseline_digest": "3d9a72638d618cc6119c659f40581820ee7a0c114e9adf30530c354f0114120e",
+    "case": "SC01",
+    "d32_verdict": "INVALID",
+    "original_validator": {
+      "reason": "unsupported_method",
+      "status": "REJECTED"
+    },
+    "raw_sha256": "581efac621b603f01a65a15b665a8ff838aecf4cca5a59c6d697f0ef2e20962a",
+    "recovery": {
+      "binding": {
+        "brief_digest": "2dd9c31748bc3b02d621ec53a2b3ee5b342fa6f2bad27a8a2021172cbbe82150",
+        "cta": [
+          "Gửi đề nghị hẹn Gửi mã bộ điều khiển và loại đầu vào để đề nghị demo."
+        ],
+        "cta_display": [
+          "Gửi đề nghị hẹn",
+          "Gửi mã bộ điều khiển và loại đầu vào để đề nghị demo."
+        ],
+        "handoff": {
+          "execution_authorized": false,
+          "next_owner": "Studio editor and independent QA",
+          "status": "internal_analysis_only"
+        },
+        "manifest": "a3b817ad-573c-496d-9578-21851ffe8051",
+        "manifest_digest": "2ed228124f9104856faf91dd25022d92f60d4bacacff9a5e6ecd68ae30f9bf2d",
+        "measurement": {
+          "contract": {
+            "aggregation": "distinct_appointment_id",
+            "business_outcome": "appointment.confirmed_per_requested",
+            "cancellations": "retain_prior_eligible_events_report_separately",
+            "denominator": {
+              "eligibility": "valid_service_request_with_consent",
+              "event": "requested"
+            },
+            "digest": "fc87f715bd9d8b4967b9f20a8611083fc536cf80b5c6bd051e87a4f86b329546",
+            "id": "ed71b182-5c93-44f9-899f-036b0faa23b7",
+            "missing_attribution": "include_and_report_separately",
+            "numerator": {
+              "eligibility": "staff_confirmation_with_scheduled_time",
+              "event": "confirmed"
+            },
+            "owner_role": "service_operations",
+            "reconciliation": "join_authorized_lifecycle_receipts_by_plan_and_appointment_id",
+            "refunds": "not_a_monetary_outcome",
+            "revision": 1,
+            "unit": "ratio",
+            "version": "appointment-measurement/1",
+            "window": "rolling_utc_(start,end]_denominator_cohort",
+            "window_days": 12
+          },
+          "execution_authorized": false,
+          "status": "approved_definition_only"
+        },
+        "scope": {
+          "actor": "archive-reviewer",
+          "brand": "a3b817ad-573c-496d-9578-21851ffe8051",
+          "client": "SC01",
+          "tenant": "synthetic-archive"
+        },
+        "source_records": [
+          {
+            "claim_revision": "3f45fb8d-d26d-4fec-8efe-b11d5328a4fc",
+            "episode": null,
+            "handle": "F1",
+            "lines": [
+              "Ba trong năm phiếu demo ghi người thao tác gặp vướng khi đổi ngõ vào âm thanh.",
+              "Chưa ghi kết quả kiểm tra kết nối hoặc nguyên nhân dừng."
+            ],
+            "qualifier": [
+              "Chưa ghi kết quả kiểm tra kết nối hoặc nguyên nhân dừng."
+            ],
+            "source_digest": "82c34c89f905a5b98adc5dd7c1cbcd5f5476812f5202762be335b5883efd4bfa",
+            "source_revision": "3074773a-eb36-472b-a8e7-7d5e1002f08e",
+            "text": "Ba trong năm phiếu demo ghi người thao tác gặp vướng khi đổi ngõ vào âm thanh."
+          },
+          {
+            "claim_revision": "71ba0bf4-77d2-4edc-b649-c908a147bdc5",
+            "episode": null,
+            "handle": "F2",
+            "lines": [
+              "Buổi demo ghi mã bộ điều khiển và loại đầu vào âm thanh.",
+              "Chỉ kiểm tra kết nối với thiết bị mang tới; không bảo đảm tương thích toàn bộ phòng."
+            ],
+            "qualifier": [
+              "Chỉ kiểm tra kết nối với thiết bị mang tới; không bảo đảm tương thích toàn bộ phòng."
+            ],
+            "source_digest": "7a44be35479417fdc649f6469a20b94f649cfa1323378974530a7f8c2f4e6d50",
+            "source_revision": "d53c301c-3f8d-4ca5-a38e-85580475f8d4",
+            "text": "Buổi demo ghi mã bộ điều khiển và loại đầu vào âm thanh."
+          },
+          {
+            "claim_revision": "747d5aa9-c4b4-4f82-98d3-e01839f5772f",
+            "episode": null,
+            "handle": "F3",
+            "lines": [
+              "Giá tham khảo: 420.000 VND / 1 lượt, đã gồm thuế.",
+              "Đơn tối thiểu: 1 lượt.",
+              "Áp dụng từ 1 lượt.",
+              "Số lượng đối chiếu: 1 lượt.",
+              "Xác nhận số lượng trước khi đặt."
+            ],
+            "qualifier": [
+              "Xác nhận số lượng trước khi đặt."
+            ],
+            "source_digest": "7f24fcb8c8c89f627de0390be8af7353b6a7255d466d9a2353f029fc5c771851",
+            "source_revision": "fa7b356b-c312-4e6c-be20-c4c91d46c461",
+            "text": "VND 420000 / 1 visit (tax included)"
+          },
+          {
+            "claim_revision": "a3cb0ccf-4343-492b-b9b3-83ecb6632b3c",
+            "episode": null,
+            "handle": "F4",
+            "lines": [
+              "Một phiếu khác đã có kết nối được kiểm nhưng người thao tác vẫn hỏi trình tự chuyển ngõ vào.",
+              "Không suy ra các phiếu còn lại có cùng nguyên nhân."
+            ],
+            "qualifier": [
+              "Không suy ra các phiếu còn lại có cùng nguyên nhân."
+            ],
+            "source_digest": "0fbf51dcb17c7af5b4ff95e0dd069b4e6cee190301fd40b7b4f01b591cfc5e57",
+            "source_revision": "0dd6a031-91cc-4cd3-874e-ab4d471b0c08",
+            "text": "Một phiếu khác đã có kết nối được kiểm nhưng người thao tác vẫn hỏi trình tự chuyển ngõ vào."
+          }
+        ],
+        "terms": [
+          "Buổi demo ghi mã bộ điều khiển và loại đầu vào âm thanh.",
+          "Chỉ kiểm tra kết nối với thiết bị mang tới; không bảo đảm tương thích toàn bộ phòng.",
+          "Giá tham khảo: 420.000 VND / 1 lượt, đã gồm thuế.",
+          "Đơn tối thiểu: 1 lượt.",
+          "Áp dụng từ 1 lượt.",
+          "Số lượng đối chiếu: 1 lượt.",
+          "Xác nhận số lượng trước khi đặt."
+        ]
+      },
+      "buyer": "Kỹ thuật viên phòng đào tạo",
+      "clarification": [
+        "Trên phiếu gần nhất người mua đã làm gì, đang hỏi điều gì, và ai có thể xác nhận nguyên văn?",
+        "Đối chiếu F1, F2, F3, F4 với mục tiêu «Đặt lịch xem thao tác chuyển đầu vào âm thanh». Ghi riêng điều đã quan sát, câu hỏi của người mua và kết quả còn phải xác minh."
+      ],
+      "confirmed_facts": [
+        {
+          "approved_lines": [
+            "Buổi demo ghi mã bộ điều khiển và loại đầu vào âm thanh.",
+            "Chỉ kiểm tra kết nối với thiết bị mang tới; không bảo đảm tương thích toàn bộ phòng."
+          ],
+          "handle": "F2",
+          "source_digest": "7a44be35479417fdc649f6469a20b94f649cfa1323378974530a7f8c2f4e6d50",
+          "source_revision": "d53c301c-3f8d-4ca5-a38e-85580475f8d4"
+        },
+        {
+          "approved_lines": [
+            "Giá tham khảo: 420.000 VND / 1 lượt, đã gồm thuế.",
+            "Đơn tối thiểu: 1 lượt.",
+            "Áp dụng từ 1 lượt.",
+            "Số lượng đối chiếu: 1 lượt.",
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "handle": "F3",
+          "source_digest": "7f24fcb8c8c89f627de0390be8af7353b6a7255d466d9a2353f029fc5c771851",
+          "source_revision": "fa7b356b-c312-4e6c-be20-c4c91d46c461"
+        }
+      ],
+      "execution_authorized": false,
+      "next_owner": "Studio editor and independent QA",
+      "objective": "Đặt lịch xem thao tác chuyển đầu vào âm thanh",
+      "origin": "deterministic_recovery",
+      "qa": [
+        "Đối chiếu đúng nguồn và revision cho từng tiền đề.",
+        "Ghi người xác nhận và phần còn thiếu; giữ mọi giới hạn giá, số lượng và quyền."
+      ],
+      "rejection_or_hold_reason": "invalid_contract",
+      "source_questions": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "type": "EDITORIAL_RECOVERY",
+      "unresolved_premises": []
+    },
+    "strategy": null
+  },
+  {
+    "arm": "B",
+    "baseline_decision": "CONDITIONAL_EDITOR_DRAFT",
+    "baseline_digest": "c26a860410353bb9efe5bbbf2c26169d7a06b9ddb999c7f4a09abdc3830599cc",
+    "case": "SC02",
+    "d32_verdict": "INVALID",
+    "original_validator": {
+      "reason": "unsupported_semantic_relation",
+      "status": "REJECTED"
+    },
+    "raw_sha256": "0bce61fac2bc42db8fa6ee16d4a7a4ca1b4d9e12b3f075b3b3ff74cabc46fde7",
+    "recovery": {
+      "binding": {
+        "brief_digest": "ec2234a1bbf77660fadc09e95a1e60d3bb8bbcee9d25a4087be142218b5c8dcf",
+        "cta": [
+          "Gửi đề nghị khảo sát Gửi sơ đồ phòng và đầu mối mở cửa để đề nghị khảo sát."
+        ],
+        "cta_display": [
+          "Gửi đề nghị khảo sát",
+          "Gửi sơ đồ phòng và đầu mối mở cửa để đề nghị khảo sát."
+        ],
+        "handoff": {
+          "execution_authorized": false,
+          "next_owner": "Studio editor and independent QA",
+          "status": "internal_analysis_only"
+        },
+        "manifest": "f628e31a-0a91-4e31-981e-dde79d178958",
+        "manifest_digest": "bf16d9dd0dbacc718903af2438142266e2e1b921b1b399415bb589d5783e0d68",
+        "measurement": {
+          "contract": {
+            "aggregation": "distinct_appointment_id",
+            "business_outcome": "appointment.completed_per_confirmed",
+            "cancellations": "retain_prior_eligible_events_report_separately",
+            "denominator": {
+              "eligibility": "staff_confirmation_with_scheduled_time",
+              "event": "confirmed"
+            },
+            "digest": "0f087332498e2f8b6740506ede6afeeb6be18eb4def5a121694b4b130c178c34",
+            "id": "c25a6ccd-8a8e-4c31-8e49-ce328ae8945a",
+            "missing_attribution": "include_and_report_separately",
+            "numerator": {
+              "eligibility": "service_completion_by_assignee",
+              "event": "completed"
+            },
+            "owner_role": "sales_operations",
+            "reconciliation": "join_authorized_lifecycle_receipts_by_plan_and_appointment_id",
+            "refunds": "not_a_monetary_outcome",
+            "revision": 1,
+            "unit": "ratio",
+            "version": "appointment-measurement/1",
+            "window": "rolling_utc_(start,end]_denominator_cohort",
+            "window_days": 19
+          },
+          "execution_authorized": false,
+          "status": "approved_definition_only"
+        },
+        "scope": {
+          "actor": "archive-reviewer",
+          "brand": "f628e31a-0a91-4e31-981e-dde79d178958",
+          "client": "SC02",
+          "tenant": "synthetic-archive"
+        },
+        "source_records": [
+          {
+            "claim_revision": "3ef75c6a-f753-403a-ba56-898c57d27334",
+            "episode": null,
+            "handle": "F1",
+            "lines": [
+              "Phiếu khảo sát nhận sơ đồ phòng và đầu mối mở cửa.",
+              "Chỉ xác nhận lịch khi quản lý tòa nhà duyệt quyền tiếp cận."
+            ],
+            "qualifier": [
+              "Chỉ xác nhận lịch khi quản lý tòa nhà duyệt quyền tiếp cận."
+            ],
+            "source_digest": "8dd3d7664b0f3db3816132d2952b36d02077f0569bed8d7d79b43c534e87d9a7",
+            "source_revision": "d6e3ca42-24b2-417c-905c-a172f721132b",
+            "text": "Phiếu khảo sát nhận sơ đồ phòng và đầu mối mở cửa."
+          },
+          {
+            "claim_revision": "bf1b560b-28d5-423f-9ba4-65e109649ace",
+            "episode": null,
+            "handle": "F2",
+            "lines": [
+              "Bốn trong tám đề nghị khảo sát ghi chưa có đầu mối mở cửa.",
+              "Không biết phiếu đã được chuyển xin duyệt hay chưa."
+            ],
+            "qualifier": [
+              "Không biết phiếu đã được chuyển xin duyệt hay chưa."
+            ],
+            "source_digest": "db6e0bba9762401568a2b4c486f1dfd0c9bff92db86fecf0b91da0848b3f9850",
+            "source_revision": "23381efd-da9a-487c-bb97-f15b4e191263",
+            "text": "Bốn trong tám đề nghị khảo sát ghi chưa có đầu mối mở cửa."
+          },
+          {
+            "claim_revision": "cdddc846-71e5-45b9-a5a7-a06157b18dda",
+            "episode": null,
+            "handle": "F3",
+            "lines": [
+              "Một đề nghị đã ghi đầu mối nhưng quản lý tòa nhà chưa duyệt quyền tiếp cận.",
+              "Chưa có lịch nào được ghi nhận là đã xác nhận trong nhóm này."
+            ],
+            "qualifier": [
+              "Chưa có lịch nào được ghi nhận là đã xác nhận trong nhóm này."
+            ],
+            "source_digest": "fa61cd32160ca5bba2b979a0a56b5d51b1c0e8b2962db70b53f8e46fe0e476f2",
+            "source_revision": "912df1f0-8fe1-4f06-8ee7-6b6fd824496e",
+            "text": "Một đề nghị đã ghi đầu mối nhưng quản lý tòa nhà chưa duyệt quyền tiếp cận."
+          },
+          {
+            "claim_revision": "e05a852e-4d21-4d64-baa4-5ed08ba0d71c",
+            "episode": null,
+            "handle": "F4",
+            "lines": [
+              "Giá tham khảo: 360.000 VND / 1 lượt, đã gồm thuế.",
+              "Đơn tối thiểu: 1 lượt.",
+              "Áp dụng từ 1 lượt.",
+              "Số lượng đối chiếu: 1 lượt.",
+              "Xác nhận số lượng trước khi đặt."
+            ],
+            "qualifier": [
+              "Xác nhận số lượng trước khi đặt."
+            ],
+            "source_digest": "8e6a35f49b032ceb71c2c35d4433b162e4e5d29a6b44d1b2ef2ade4de5eee855",
+            "source_revision": "a34aa89f-f3e4-42b0-a729-1e02e27e37a9",
+            "text": "VND 360000 / 1 visit (tax included)"
+          }
+        ],
+        "terms": [
+          "Phiếu khảo sát nhận sơ đồ phòng và đầu mối mở cửa.",
+          "Chỉ xác nhận lịch khi quản lý tòa nhà duyệt quyền tiếp cận.",
+          "Giá tham khảo: 360.000 VND / 1 lượt, đã gồm thuế.",
+          "Đơn tối thiểu: 1 lượt.",
+          "Áp dụng từ 1 lượt.",
+          "Số lượng đối chiếu: 1 lượt.",
+          "Xác nhận số lượng trước khi đặt."
+        ]
+      },
+      "buyer": "Điều phối viên văn phòng",
+      "clarification": [
+        "Trên phiếu gần nhất người mua đã làm gì, đang hỏi điều gì, và ai có thể xác nhận nguyên văn?",
+        "Đối chiếu F1, F2, F3, F4 với mục tiêu «Nhận đề nghị khảo sát có danh sách phòng và quyền tiếp cận». Ghi riêng điều đã quan sát, câu hỏi của người mua và kết quả còn phải xác minh."
+      ],
+      "confirmed_facts": [
+        {
+          "approved_lines": [
+            "Phiếu khảo sát nhận sơ đồ phòng và đầu mối mở cửa.",
+            "Chỉ xác nhận lịch khi quản lý tòa nhà duyệt quyền tiếp cận."
+          ],
+          "handle": "F1",
+          "source_digest": "8dd3d7664b0f3db3816132d2952b36d02077f0569bed8d7d79b43c534e87d9a7",
+          "source_revision": "d6e3ca42-24b2-417c-905c-a172f721132b"
+        },
+        {
+          "approved_lines": [
+            "Giá tham khảo: 360.000 VND / 1 lượt, đã gồm thuế.",
+            "Đơn tối thiểu: 1 lượt.",
+            "Áp dụng từ 1 lượt.",
+            "Số lượng đối chiếu: 1 lượt.",
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "handle": "F4",
+          "source_digest": "8e6a35f49b032ceb71c2c35d4433b162e4e5d29a6b44d1b2ef2ade4de5eee855",
+          "source_revision": "a34aa89f-f3e4-42b0-a729-1e02e27e37a9"
+        }
+      ],
+      "execution_authorized": false,
+      "next_owner": "Studio editor and independent QA",
+      "objective": "Nhận đề nghị khảo sát có danh sách phòng và quyền tiếp cận",
+      "origin": "deterministic_recovery",
+      "qa": [
+        "Đối chiếu đúng nguồn và revision cho từng tiền đề.",
+        "Ghi người xác nhận và phần còn thiếu; giữ mọi giới hạn giá, số lượng và quyền."
+      ],
+      "rejection_or_hold_reason": "invalid_contract",
+      "source_questions": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "type": "EDITORIAL_RECOVERY",
+      "unresolved_premises": []
+    },
+    "strategy": null
+  },
+  {
+    "arm": "B",
+    "baseline_decision": "CONDITIONAL_EDITOR_DRAFT",
+    "baseline_digest": "6b631f05a792bbb16d2093116e35f5f7892a159ec8ccf4adb98bde763789819e",
+    "case": "SC03",
+    "d32_verdict": "INVALID",
+    "original_validator": {
+      "reason": "unsupported_method",
+      "status": "REJECTED"
+    },
+    "raw_sha256": "60764834e0512566859909f2031d3555cdc2226115951e2f05e4902fbd3f9c26",
+    "recovery": {
+      "binding": {
+        "brief_digest": "1b34e4c61f1d1232f8b59bbb6f97b9b3502f79264385b0e9b0f79c918781fe56",
+        "cta": [
+          "Gửi đề nghị hẹn Gửi mã mẫu và phiên bản thử để đề nghị demo."
+        ],
+        "cta_display": [
+          "Gửi đề nghị hẹn",
+          "Gửi mã mẫu và phiên bản thử để đề nghị demo."
+        ],
+        "handoff": {
+          "execution_authorized": false,
+          "next_owner": "Studio editor and independent QA",
+          "status": "internal_analysis_only"
+        },
+        "manifest": "3965af4c-a831-449d-8f39-b2e68682209c",
+        "manifest_digest": "8272659a6d85c3a364318a59065af0a0417bb260d1fce5b8022d028538bf96ac",
+        "measurement": {
+          "contract": {
+            "aggregation": "distinct_appointment_id",
+            "business_outcome": "appointment.confirmed_per_requested",
+            "cancellations": "retain_prior_eligible_events_report_separately",
+            "denominator": {
+              "eligibility": "valid_service_request_with_consent",
+              "event": "requested"
+            },
+            "digest": "7f62ebf32929e2b8df36deaa6c37995c86844655d6cbd2805453b9bd3fdbe28a",
+            "id": "2eb02efa-3cf3-44d3-9c5f-5a916e7fc521",
+            "missing_attribution": "include_and_report_separately",
+            "numerator": {
+              "eligibility": "staff_confirmation_with_scheduled_time",
+              "event": "confirmed"
+            },
+            "owner_role": "service_operations",
+            "reconciliation": "join_authorized_lifecycle_receipts_by_plan_and_appointment_id",
+            "refunds": "not_a_monetary_outcome",
+            "revision": 1,
+            "unit": "ratio",
+            "version": "appointment-measurement/1",
+            "window": "rolling_utc_(start,end]_denominator_cohort",
+            "window_days": 15
+          },
+          "execution_authorized": false,
+          "status": "approved_definition_only"
+        },
+        "scope": {
+          "actor": "archive-reviewer",
+          "brand": "3965af4c-a831-449d-8f39-b2e68682209c",
+          "client": "SC03",
+          "tenant": "synthetic-archive"
+        },
+        "source_records": [
+          {
+            "claim_revision": "22e3edb5-7eb3-45b2-81d8-0269bc4cdf13",
+            "episode": null,
+            "handle": "F1",
+            "lines": [
+              "Giá tham khảo: 295.000 VND / 1 lượt, đã gồm thuế.",
+              "Đơn tối thiểu: 1 lượt.",
+              "Áp dụng từ 1 lượt.",
+              "Số lượng đối chiếu: 1 lượt.",
+              "Xác nhận số lượng trước khi đặt."
+            ],
+            "qualifier": [
+              "Xác nhận số lượng trước khi đặt."
+            ],
+            "source_digest": "84a4b72c09c77a3c968e7d904519086a379636aabb8ea9d5f4e894ddcbca314f",
+            "source_revision": "57d6b897-cbc0-4448-8c49-abcd9778e75d",
+            "text": "VND 295000 / 1 visit (tax included)"
+          },
+          {
+            "claim_revision": "4d11e059-19d8-414a-8c36-e2072634be9f",
+            "episode": null,
+            "handle": "F2",
+            "lines": [
+              "Ba trong sáu ghi chú demo mô tả người dùng dừng ở bước đổi mẫu thông báo.",
+              "Không có ghi nhận lỗi kết nối hoặc tương thích."
+            ],
+            "qualifier": [
+              "Không có ghi nhận lỗi kết nối hoặc tương thích."
+            ],
+            "source_digest": "dbb6e7df59b801b819802da2dd0a08834e803050ffd79a9d05053f5797bc7f12",
+            "source_revision": "39525573-138a-4b6d-afa1-4ed63d2fff17",
+            "text": "Ba trong sáu ghi chú demo mô tả người dùng dừng ở bước đổi mẫu thông báo."
+          },
+          {
+            "claim_revision": "d99e9bc8-b602-4e15-a018-fdda531a6567",
+            "episode": null,
+            "handle": "F3",
+            "lines": [
+              "Demo nhận mã mẫu thông báo và phiên bản thử.",
+              "Thay đổi mẫu dùng chung phải được chủ chương trình duyệt; demo chỉ trên bản thử đã được phép."
+            ],
+            "qualifier": [
+              "Thay đổi mẫu dùng chung phải được chủ chương trình duyệt; demo chỉ trên bản thử đã được phép."
+            ],
+            "source_digest": "25b526eacec640ddbf219678924837a52a69a49e9bcfc6b3f58c21c3b46e6d91",
+            "source_revision": "fda265a0-5e6f-4885-984d-e1a53590c06c",
+            "text": "Demo nhận mã mẫu thông báo và phiên bản thử."
+          },
+          {
+            "claim_revision": "ebb4a21f-df1f-4e54-abf2-2cb36c76ae56",
+            "episode": null,
+            "handle": "F4",
+            "lines": [
+              "Một ghi chú cho biết người dùng thực hiện được trên bản thử nhưng đang chờ duyệt thay đổi mẫu dùng chung.",
+              "Không chứng minh tất cả người dùng có quyền thay đổi."
+            ],
+            "qualifier": [
+              "Không chứng minh tất cả người dùng có quyền thay đổi."
+            ],
+            "source_digest": "4e7b70c9c172dbef4c662e43b7a2c98e8f16e3fb6515e6b79273d4b4274ac5a6",
+            "source_revision": "e11ac509-c662-4c5a-8aa3-21eff8613bda",
+            "text": "Một ghi chú cho biết người dùng thực hiện được trên bản thử nhưng đang chờ duyệt thay đổi mẫu dùng chung."
+          }
+        ],
+        "terms": [
+          "Giá tham khảo: 295.000 VND / 1 lượt, đã gồm thuế.",
+          "Đơn tối thiểu: 1 lượt.",
+          "Áp dụng từ 1 lượt.",
+          "Số lượng đối chiếu: 1 lượt.",
+          "Xác nhận số lượng trước khi đặt.",
+          "Demo nhận mã mẫu thông báo và phiên bản thử.",
+          "Thay đổi mẫu dùng chung phải được chủ chương trình duyệt; demo chỉ trên bản thử đã được phép."
+        ]
+      },
+      "buyer": "Quản trị viên nhóm đào tạo",
+      "clarification": [
+        "Trên phiếu gần nhất người mua đã làm gì, đang hỏi điều gì, và ai có thể xác nhận nguyên văn?",
+        "Đối chiếu F1, F2, F3, F4 với mục tiêu «Đặt lịch xem cách đổi mẫu thông báo trong môi trường thử». Ghi riêng điều đã quan sát, câu hỏi của người mua và kết quả còn phải xác minh."
+      ],
+      "confirmed_facts": [
+        {
+          "approved_lines": [
+            "Giá tham khảo: 295.000 VND / 1 lượt, đã gồm thuế.",
+            "Đơn tối thiểu: 1 lượt.",
+            "Áp dụng từ 1 lượt.",
+            "Số lượng đối chiếu: 1 lượt.",
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "handle": "F1",
+          "source_digest": "84a4b72c09c77a3c968e7d904519086a379636aabb8ea9d5f4e894ddcbca314f",
+          "source_revision": "57d6b897-cbc0-4448-8c49-abcd9778e75d"
+        },
+        {
+          "approved_lines": [
+            "Demo nhận mã mẫu thông báo và phiên bản thử.",
+            "Thay đổi mẫu dùng chung phải được chủ chương trình duyệt; demo chỉ trên bản thử đã được phép."
+          ],
+          "handle": "F3",
+          "source_digest": "25b526eacec640ddbf219678924837a52a69a49e9bcfc6b3f58c21c3b46e6d91",
+          "source_revision": "fda265a0-5e6f-4885-984d-e1a53590c06c"
+        }
+      ],
+      "execution_authorized": false,
+      "next_owner": "Studio editor and independent QA",
+      "objective": "Đặt lịch xem cách đổi mẫu thông báo trong môi trường thử",
+      "origin": "deterministic_recovery",
+      "qa": [
+        "Đối chiếu đúng nguồn và revision cho từng tiền đề.",
+        "Ghi người xác nhận và phần còn thiếu; giữ mọi giới hạn giá, số lượng và quyền."
+      ],
+      "rejection_or_hold_reason": "invalid_contract",
+      "source_questions": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "type": "EDITORIAL_RECOVERY",
+      "unresolved_premises": []
+    },
+    "strategy": null
+  },
+  {
+    "arm": "B",
+    "baseline_decision": "HOLD",
+    "baseline_digest": "7d0f8e47cf0eb0f5863f844978b06e20b23775f1d4d841a1efc8e7b6bec5433b",
+    "case": "SC04",
+    "d32_verdict": "INVALID",
+    "original_validator": {
+      "reason": "unsupported_method",
+      "status": "REJECTED"
+    },
+    "raw_sha256": "f0df5e4d08075d24e12bf62b06d92effecd17f80d6474e0533bad517e8b0dfd8",
+    "recovery": {
+      "binding": {
+        "brief_digest": "599477452e5517e2b95ede742b783d1e9e0fdb730c241472c4874d9cbeca0412",
+        "cta": [
+          "Gửi đề nghị hẹn Gửi mẫu thẻ và mã thiết bị để đề nghị lịch demo."
+        ],
+        "cta_display": [
+          "Gửi đề nghị hẹn",
+          "Gửi mẫu thẻ và mã thiết bị để đề nghị lịch demo."
+        ],
+        "handoff": {
+          "execution_authorized": false,
+          "next_owner": "Studio editor and independent QA",
+          "status": "internal_analysis_only"
+        },
+        "manifest": "8c1ae6e7-563a-4ed3-a8ac-ec106746818d",
+        "manifest_digest": "c6404977f2d98c51d348abc33f7666ee1b65bedf6b9251c4491ac2ff88cd7ba2",
+        "measurement": {
+          "contract": {
+            "aggregation": "distinct_appointment_id",
+            "business_outcome": "appointment.completed_per_confirmed",
+            "cancellations": "retain_prior_eligible_events_report_separately",
+            "denominator": {
+              "eligibility": "staff_confirmation_with_scheduled_time",
+              "event": "confirmed"
+            },
+            "digest": "9e75be15dc06020068a58ac5c606b9d3301116e86e3e05fd8a023eecfc34d702",
+            "id": "d563e0dc-1114-4e38-b1b2-b8816e6dab39",
+            "missing_attribution": "include_and_report_separately",
+            "numerator": {
+              "eligibility": "service_completion_by_assignee",
+              "event": "completed"
+            },
+            "owner_role": "sales_operations",
+            "reconciliation": "join_authorized_lifecycle_receipts_by_plan_and_appointment_id",
+            "refunds": "not_a_monetary_outcome",
+            "revision": 1,
+            "unit": "ratio",
+            "version": "appointment-measurement/1",
+            "window": "rolling_utc_(start,end]_denominator_cohort",
+            "window_days": 10
+          },
+          "execution_authorized": false,
+          "status": "approved_definition_only"
+        },
+        "scope": {
+          "actor": "archive-reviewer",
+          "brand": "8c1ae6e7-563a-4ed3-a8ac-ec106746818d",
+          "client": "SC04",
+          "tenant": "synthetic-archive"
+        },
+        "source_records": [
+          {
+            "claim_revision": "3f8362e3-f709-4b53-a9ee-2d51035b5c79",
+            "episode": null,
+            "handle": "F1",
+            "lines": [
+              "Giá tham khảo: 275.000 VND / 1 lượt, đã gồm thuế.",
+              "Đơn tối thiểu: 1 lượt.",
+              "Áp dụng từ 1 lượt.",
+              "Số lượng đối chiếu: 1 lượt.",
+              "Xác nhận số lượng trước khi đặt."
+            ],
+            "qualifier": [
+              "Xác nhận số lượng trước khi đặt."
+            ],
+            "source_digest": "b66e43b9cbec8a9fefdb3bc7f93e482b602b79f5e9e0175b2fa13db570813128",
+            "source_revision": "0eb14ba9-3e04-4cad-8f4d-9cb82542b702",
+            "text": "VND 275000 / 1 visit (tax included)"
+          },
+          {
+            "claim_revision": "5c4a36eb-f5e3-4746-9591-3b8d3e263380",
+            "episode": null,
+            "handle": "F2",
+            "lines": [
+              "Một người đã xem trình tự đọc nhưng muốn biết khả năng đọc trên mẫu có lớp phủ của mình.",
+              "Không chứng minh nhu cầu của các phiếu khác."
+            ],
+            "qualifier": [
+              "Không chứng minh nhu cầu của các phiếu khác."
+            ],
+            "source_digest": "efac7baab5cfd4403aca964b423a66dc7701559ea3fe1e4cde57ff5d3415b891",
+            "source_revision": "74910e60-7ca3-4445-ac8f-2a6224e9094c",
+            "text": "Một người đã xem trình tự đọc nhưng muốn biết khả năng đọc trên mẫu có lớp phủ của mình."
+          },
+          {
+            "claim_revision": "7bbf6695-dfb0-4f14-8823-6982e94c091e",
+            "episode": null,
+            "handle": "F3",
+            "lines": [
+              "Buổi demo nhận mẫu thẻ và mã thiết bị.",
+              "Chỉ xác minh khả năng đọc trên mẫu mang tới; không bảo đảm tốc độ đọc hoặc độ chính xác trên mọi loại thẻ."
+            ],
+            "qualifier": [
+              "Chỉ xác minh khả năng đọc trên mẫu mang tới; không bảo đảm tốc độ đọc hoặc độ chính xác trên mọi loại thẻ."
+            ],
+            "source_digest": "f21d08e679e78e9d4da2cc72f348c3f9333f584a1c54290fedfe9e64b66caaae",
+            "source_revision": "c33156b0-dc03-40b1-bdb6-703fe0431594",
+            "text": "Buổi demo nhận mẫu thẻ và mã thiết bị."
+          },
+          {
+            "claim_revision": "d819387f-0127-4822-90b8-1d2395e3cecf",
+            "episode": null,
+            "handle": "F4",
+            "lines": [
+              "Ba trong bảy phiếu hỏi demo nhắc đến đọc được mã màu trên mẫu thẻ có lớp phủ.",
+              "Chưa có kết quả thử hoặc tốc độ đo."
+            ],
+            "qualifier": [
+              "Chưa có kết quả thử hoặc tốc độ đo."
+            ],
+            "source_digest": "36918fb2164d69ac331b204fec9cd1aadd76a35603c0387d611b98640f2ea123",
+            "source_revision": "84baea5c-3ffb-4cc2-a4db-bfa65a6e0a7b",
+            "text": "Ba trong bảy phiếu hỏi demo nhắc đến đọc được mã màu trên mẫu thẻ có lớp phủ."
+          }
+        ],
+        "terms": [
+          "Giá tham khảo: 275.000 VND / 1 lượt, đã gồm thuế.",
+          "Đơn tối thiểu: 1 lượt.",
+          "Áp dụng từ 1 lượt.",
+          "Số lượng đối chiếu: 1 lượt.",
+          "Xác nhận số lượng trước khi đặt.",
+          "Buổi demo nhận mẫu thẻ và mã thiết bị.",
+          "Chỉ xác minh khả năng đọc trên mẫu mang tới; không bảo đảm tốc độ đọc hoặc độ chính xác trên mọi loại thẻ."
+        ]
+      },
+      "buyer": "Nhân viên chuẩn bị tài liệu",
+      "clarification": [
+        "Trên phiếu gần nhất người mua đã làm gì, đang hỏi điều gì, và ai có thể xác nhận nguyên văn?",
+        "Đối chiếu F1, F2, F3, F4 với mục tiêu «Đặt lịch thử đọc mã màu trên mẫu thẻ mang tới». Ghi riêng điều đã quan sát, câu hỏi của người mua và kết quả còn phải xác minh."
+      ],
+      "confirmed_facts": [
+        {
+          "approved_lines": [
+            "Giá tham khảo: 275.000 VND / 1 lượt, đã gồm thuế.",
+            "Đơn tối thiểu: 1 lượt.",
+            "Áp dụng từ 1 lượt.",
+            "Số lượng đối chiếu: 1 lượt.",
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "handle": "F1",
+          "source_digest": "b66e43b9cbec8a9fefdb3bc7f93e482b602b79f5e9e0175b2fa13db570813128",
+          "source_revision": "0eb14ba9-3e04-4cad-8f4d-9cb82542b702"
+        },
+        {
+          "approved_lines": [
+            "Buổi demo nhận mẫu thẻ và mã thiết bị.",
+            "Chỉ xác minh khả năng đọc trên mẫu mang tới; không bảo đảm tốc độ đọc hoặc độ chính xác trên mọi loại thẻ."
+          ],
+          "handle": "F3",
+          "source_digest": "f21d08e679e78e9d4da2cc72f348c3f9333f584a1c54290fedfe9e64b66caaae",
+          "source_revision": "c33156b0-dc03-40b1-bdb6-703fe0431594"
+        }
+      ],
+      "execution_authorized": false,
+      "next_owner": "Studio editor and independent QA",
+      "objective": "Đặt lịch thử đọc mã màu trên mẫu thẻ mang tới",
+      "origin": "deterministic_recovery",
+      "qa": [
+        "Đối chiếu đúng nguồn và revision cho từng tiền đề.",
+        "Ghi người xác nhận và phần còn thiếu; giữ mọi giới hạn giá, số lượng và quyền."
+      ],
+      "rejection_or_hold_reason": "invalid_contract",
+      "source_questions": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "type": "EDITORIAL_RECOVERY",
+      "unresolved_premises": []
+    },
+    "strategy": null
+  },
+  {
+    "arm": "B",
+    "baseline_decision": "CONDITIONAL_EDITOR_DRAFT",
+    "baseline_digest": "9afaf49de7f29f3f3dba48084e358fd06f6b5450fd07a966b729a1d5e236abe8",
+    "case": "SC05",
+    "d32_verdict": "INVALID",
+    "original_validator": {
+      "reason": "unsupported_method",
+      "status": "REJECTED"
+    },
+    "raw_sha256": "0d4a5e339a6c0049690485b01e09589a19d57327c622f812a8ebf99a021768ea",
+    "recovery": {
+      "binding": {
+        "brief_digest": "5d13715ce928d4d3c261f7daafc03d44826988b87d4bf54e3e2a85ad785f6777",
+        "cta": [
+          "Yêu cầu báo giá Gửi số tấm và kích thước mặt quầy để hỏi giá."
+        ],
+        "cta_display": [
+          "Yêu cầu báo giá",
+          "Gửi số tấm và kích thước mặt quầy để hỏi giá."
+        ],
+        "handoff": {
+          "execution_authorized": false,
+          "next_owner": "Studio editor and independent QA",
+          "status": "internal_analysis_only"
+        },
+        "manifest": "a398e592-0573-47b8-8652-f6878c19d1af",
+        "manifest_digest": "8adf35d22f1f4a78c5e1bfe1feda9e7ce29c9dbc5e698e335c971fcc797f876d",
+        "measurement": {
+          "contract": null,
+          "execution_authorized": false,
+          "status": "no_approved_primary"
+        },
+        "scope": {
+          "actor": "archive-reviewer",
+          "brand": "a398e592-0573-47b8-8652-f6878c19d1af",
+          "client": "SC05",
+          "tenant": "synthetic-archive"
+        },
+        "source_records": [
+          {
+            "claim_revision": "0242dead-c291-42b7-a821-5f6650dac2a7",
+            "episode": null,
+            "handle": "F1",
+            "lines": [
+              "Phiếu hỏi giá nhận số tấm và kích thước mặt quầy.",
+              "Kích thước đặt cắt cuối phải được quản lý cửa hàng xác nhận."
+            ],
+            "qualifier": [
+              "Kích thước đặt cắt cuối phải được quản lý cửa hàng xác nhận."
+            ],
+            "source_digest": "db0fb69f0a0618a74bf3089d56f7bdb6a1129e457a1a927d00ced2cc2b391252",
+            "source_revision": "40ad34ad-2ea0-46d6-b414-d59cf119db4f",
+            "text": "Phiếu hỏi giá nhận số tấm và kích thước mặt quầy."
+          },
+          {
+            "claim_revision": "25002660-8f5b-4401-85fe-f51a37540331",
+            "episode": null,
+            "handle": "F2",
+            "lines": [
+              "Giá tham khảo: 165.000 VND / 1 chiếc, đã gồm thuế.",
+              "Đơn tối thiểu: 4 chiếc.",
+              "Áp dụng từ 4 chiếc.",
+              "Số lượng đối chiếu: 4 chiếc.",
+              "Xác nhận số lượng trước khi đặt."
+            ],
+            "qualifier": [
+              "Xác nhận số lượng trước khi đặt."
+            ],
+            "source_digest": "ece91427317ceac4ceaa6df044f5c348333b2737e3c8dc0d207590a59fb4512a",
+            "source_revision": "0b1ef132-d5fc-4b28-9a61-559f0962c0bd",
+            "text": "VND 165000 / 1 piece (tax included)"
+          },
+          {
+            "claim_revision": "80ab5d1e-5604-48fa-9e65-5dd236c66d53",
+            "episode": null,
+            "handle": "F3",
+            "lines": [
+              "Một phiếu ghi đủ kích thước dự kiến nhưng chờ quản lý xác nhận kích thước đặt cắt.",
+              "Không chứng minh toàn bộ phiếu thiếu kích thước đang chờ duyệt."
+            ],
+            "qualifier": [
+              "Không chứng minh toàn bộ phiếu thiếu kích thước đang chờ duyệt."
+            ],
+            "source_digest": "b1c2ddae2949a8ffe8f4d0f9bdec7ad80963d4a7a64a32199d342d3414e82c3f",
+            "source_revision": "7c4fc97c-d4af-4d36-be0b-66ca487c5253",
+            "text": "Một phiếu ghi đủ kích thước dự kiến nhưng chờ quản lý xác nhận kích thước đặt cắt."
+          },
+          {
+            "claim_revision": "f4baa448-846a-4e08-b550-e59408d5113d",
+            "episode": null,
+            "handle": "F4",
+            "lines": [
+              "Ba trong sáu RFQ ghi bỏ trống kích thước mặt quầy.",
+              "Không rõ chưa đo hay chỉ thiếu trường trên phiếu."
+            ],
+            "qualifier": [
+              "Không rõ chưa đo hay chỉ thiếu trường trên phiếu."
+            ],
+            "source_digest": "d918bc265036413ea29ee93e3c39b6d30751f125e4066ac1e7c21ee0a8c7a123",
+            "source_revision": "bc19bd8c-148a-4526-b871-d95928a99491",
+            "text": "Ba trong sáu RFQ ghi bỏ trống kích thước mặt quầy."
+          }
+        ],
+        "terms": [
+          "Phiếu hỏi giá nhận số tấm và kích thước mặt quầy.",
+          "Kích thước đặt cắt cuối phải được quản lý cửa hàng xác nhận.",
+          "Giá tham khảo: 165.000 VND / 1 chiếc, đã gồm thuế.",
+          "Đơn tối thiểu: 4 chiếc.",
+          "Áp dụng từ 4 chiếc.",
+          "Số lượng đối chiếu: 4 chiếc.",
+          "Xác nhận số lượng trước khi đặt."
+        ]
+      },
+      "buyer": "Nhân viên mua vật tư cửa hàng",
+      "clarification": [
+        "Trên phiếu gần nhất người mua đã làm gì, đang hỏi điều gì, và ai có thể xác nhận nguyên văn?",
+        "Đối chiếu F1, F2, F3, F4 với mục tiêu «Nhận RFQ có số tấm và kích thước mặt quầy». Ghi riêng điều đã quan sát, câu hỏi của người mua và kết quả còn phải xác minh."
+      ],
+      "confirmed_facts": [
+        {
+          "approved_lines": [
+            "Phiếu hỏi giá nhận số tấm và kích thước mặt quầy.",
+            "Kích thước đặt cắt cuối phải được quản lý cửa hàng xác nhận."
+          ],
+          "handle": "F1",
+          "source_digest": "db0fb69f0a0618a74bf3089d56f7bdb6a1129e457a1a927d00ced2cc2b391252",
+          "source_revision": "40ad34ad-2ea0-46d6-b414-d59cf119db4f"
+        },
+        {
+          "approved_lines": [
+            "Giá tham khảo: 165.000 VND / 1 chiếc, đã gồm thuế.",
+            "Đơn tối thiểu: 4 chiếc.",
+            "Áp dụng từ 4 chiếc.",
+            "Số lượng đối chiếu: 4 chiếc.",
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "handle": "F2",
+          "source_digest": "ece91427317ceac4ceaa6df044f5c348333b2737e3c8dc0d207590a59fb4512a",
+          "source_revision": "0b1ef132-d5fc-4b28-9a61-559f0962c0bd"
+        }
+      ],
+      "execution_authorized": false,
+      "next_owner": "Studio editor and independent QA",
+      "objective": "Nhận RFQ có số tấm và kích thước mặt quầy",
+      "origin": "deterministic_recovery",
+      "qa": [
+        "Đối chiếu đúng nguồn và revision cho từng tiền đề.",
+        "Ghi người xác nhận và phần còn thiếu; giữ mọi giới hạn giá, số lượng và quyền."
+      ],
+      "rejection_or_hold_reason": "invalid_contract",
+      "source_questions": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "type": "EDITORIAL_RECOVERY",
+      "unresolved_premises": []
+    },
+    "strategy": null
+  },
+  {
+    "arm": "B",
+    "baseline_decision": "HOLD",
+    "baseline_digest": "b5be4b288c2345b12b7abe59623806a23d1a7142dbc0d74da349f9dbfb4e960e",
+    "case": "SC06",
+    "d32_verdict": "INVALID",
+    "original_validator": {
+      "reason": "unsupported_method",
+      "status": "REJECTED"
+    },
+    "raw_sha256": "623565300ff80ab360661de4d4451143a985db7dc76560a95dc807777e5cd5a9",
+    "recovery": {
+      "binding": {
+        "brief_digest": "da33a423ecc3ea570d10bf6cd330e5a0367aa666fbdc1266b00e19c2b667f8d0",
+        "cta": [
+          "Yêu cầu báo giá Gửi chất liệu kệ, số tem và mẫu bề mặt để hỏi giá."
+        ],
+        "cta_display": [
+          "Yêu cầu báo giá",
+          "Gửi chất liệu kệ, số tem và mẫu bề mặt để hỏi giá."
+        ],
+        "handoff": {
+          "execution_authorized": false,
+          "next_owner": "Studio editor and independent QA",
+          "status": "internal_analysis_only"
+        },
+        "manifest": "a599d3b5-9c0b-4ddd-8ad4-f6e10404e809",
+        "manifest_digest": "397670700ebe0524e9cfd46228b0f2d99c93e1120ffaf65aadc236107037502f",
+        "measurement": {
+          "contract": null,
+          "execution_authorized": false,
+          "status": "no_approved_primary"
+        },
+        "scope": {
+          "actor": "archive-reviewer",
+          "brand": "a599d3b5-9c0b-4ddd-8ad4-f6e10404e809",
+          "client": "SC06",
+          "tenant": "synthetic-archive"
+        },
+        "source_records": [
+          {
+            "claim_revision": "2db220ab-3d83-4c92-b94a-f444e700ebb1",
+            "episode": null,
+            "handle": "F1",
+            "lines": [
+              "Bốn trong chín ghi chú hỏi về độ bám sau khi lau bằng khăn ẩm.",
+              "Chưa có kết quả thử độ bám."
+            ],
+            "qualifier": [
+              "Chưa có kết quả thử độ bám."
+            ],
+            "source_digest": "909847eec2e1d557ce1bb9be3570ef5dfacaf9123a1b5407a9fe2e6afb63034d",
+            "source_revision": "0fcefda8-5891-4cee-a525-edfe38a82f60",
+            "text": "Bốn trong chín ghi chú hỏi về độ bám sau khi lau bằng khăn ẩm."
+          },
+          {
+            "claim_revision": "328a62e3-dba4-47d3-98f7-6905964d3208",
+            "episode": null,
+            "handle": "F2",
+            "lines": [
+              "Giá tham khảo: 8.200 VND / 1 chiếc, đã gồm thuế.",
+              "Đơn tối thiểu: 30 chiếc.",
+              "Áp dụng từ 30 chiếc.",
+              "Số lượng đối chiếu: 30 chiếc.",
+              "Xác nhận số lượng trước khi đặt."
+            ],
+            "qualifier": [
+              "Xác nhận số lượng trước khi đặt."
+            ],
+            "source_digest": "364f465f98abe711d1e37943e7387990f8dcf3fa1137b622aa8f67aacb51af13",
+            "source_revision": "e70e847b-6c46-4a35-888e-b351b900f584",
+            "text": "VND 8200 / 1 piece (tax included)"
+          },
+          {
+            "claim_revision": "484c78ec-b978-4108-ad08-2e31e1d29321",
+            "episode": null,
+            "handle": "F3",
+            "lines": [
+              "Một ghi chú khác chỉ cần tem đánh dấu vị trí tạm thời trong lúc sắp kệ, không hỏi độ bám sau lau.",
+              "Không xác định có thể miễn điều kiện thử độ bám."
+            ],
+            "qualifier": [
+              "Không xác định có thể miễn điều kiện thử độ bám."
+            ],
+            "source_digest": "fb618c5ed1114cf4cfc2bbfa3aa6a09a8d107ca5109ebbc027752e7ac6d78d21",
+            "source_revision": "c0e0ca66-fb09-4228-8cf4-1ae619a13dae",
+            "text": "Một ghi chú khác chỉ cần tem đánh dấu vị trí tạm thời trong lúc sắp kệ, không hỏi độ bám sau lau."
+          },
+          {
+            "claim_revision": "ad1cba8c-6b58-4e86-8e6d-263ca18580cc",
+            "episode": null,
+            "handle": "F4",
+            "lines": [
+              "Phiếu hỏi giá nhận chất liệu kệ, số tem và mẫu bề mặt.",
+              "Cần thử độ bám trên mẫu bề mặt; chưa bảo đảm tem còn bám sau khi lau."
+            ],
+            "qualifier": [
+              "Cần thử độ bám trên mẫu bề mặt; chưa bảo đảm tem còn bám sau khi lau."
+            ],
+            "source_digest": "f6fd46d81292bb02b41731332043b76279daa7ccce78a470b9cb2befb273c349",
+            "source_revision": "b5b2171e-5e83-4c8a-8500-56bcc1a11dad",
+            "text": "Phiếu hỏi giá nhận chất liệu kệ, số tem và mẫu bề mặt."
+          }
+        ],
+        "terms": [
+          "Giá tham khảo: 8.200 VND / 1 chiếc, đã gồm thuế.",
+          "Đơn tối thiểu: 30 chiếc.",
+          "Áp dụng từ 30 chiếc.",
+          "Số lượng đối chiếu: 30 chiếc.",
+          "Xác nhận số lượng trước khi đặt.",
+          "Phiếu hỏi giá nhận chất liệu kệ, số tem và mẫu bề mặt.",
+          "Cần thử độ bám trên mẫu bề mặt; chưa bảo đảm tem còn bám sau khi lau."
+        ]
+      },
+      "buyer": "Phụ trách trưng bày cửa hàng",
+      "clarification": [
+        "Trên phiếu gần nhất người mua đã làm gì, đang hỏi điều gì, và ai có thể xác nhận nguyên văn?",
+        "Đối chiếu F1, F2, F3, F4 với mục tiêu «Nhận RFQ theo chất liệu kệ, số tem và tiêu chí lau bề mặt». Ghi riêng điều đã quan sát, câu hỏi của người mua và kết quả còn phải xác minh."
+      ],
+      "confirmed_facts": [
+        {
+          "approved_lines": [
+            "Giá tham khảo: 8.200 VND / 1 chiếc, đã gồm thuế.",
+            "Đơn tối thiểu: 30 chiếc.",
+            "Áp dụng từ 30 chiếc.",
+            "Số lượng đối chiếu: 30 chiếc.",
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "handle": "F2",
+          "source_digest": "364f465f98abe711d1e37943e7387990f8dcf3fa1137b622aa8f67aacb51af13",
+          "source_revision": "e70e847b-6c46-4a35-888e-b351b900f584"
+        },
+        {
+          "approved_lines": [
+            "Phiếu hỏi giá nhận chất liệu kệ, số tem và mẫu bề mặt.",
+            "Cần thử độ bám trên mẫu bề mặt; chưa bảo đảm tem còn bám sau khi lau."
+          ],
+          "handle": "F4",
+          "source_digest": "f6fd46d81292bb02b41731332043b76279daa7ccce78a470b9cb2befb273c349",
+          "source_revision": "b5b2171e-5e83-4c8a-8500-56bcc1a11dad"
+        }
+      ],
+      "execution_authorized": false,
+      "next_owner": "Studio editor and independent QA",
+      "objective": "Nhận RFQ theo chất liệu kệ, số tem và tiêu chí lau bề mặt",
+      "origin": "deterministic_recovery",
+      "qa": [
+        "Đối chiếu đúng nguồn và revision cho từng tiền đề.",
+        "Ghi người xác nhận và phần còn thiếu; giữ mọi giới hạn giá, số lượng và quyền."
+      ],
+      "rejection_or_hold_reason": "invalid_contract",
+      "source_questions": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "type": "EDITORIAL_RECOVERY",
+      "unresolved_premises": []
+    },
+    "strategy": null
+  },
+  {
+    "arm": "B",
+    "baseline_decision": "CONDITIONAL_EDITOR_DRAFT",
+    "baseline_digest": "5fc23c6b42cea51d196d2e6c804b204be3ecf0fc6d06bdeb699fd984b958b9f9",
+    "case": "SC07",
+    "d32_verdict": "INVALID",
+    "original_validator": {
+      "reason": "unbound_model_citation",
+      "status": "REJECTED"
+    },
+    "raw_sha256": "762b91c8bf79da84611f9ffbe07bb6b3a20c32570226778d2cbbec4441c91780",
+    "recovery": {
+      "binding": {
+        "brief_digest": "4f1829f51b1b4e3d31bb9535c76a085ba7025b834ede00f110e9e32ebcf90cc6",
+        "cta": [
+          "Yêu cầu báo giá Gửi số điểm và tần suất từng kỳ để so sánh báo giá."
+        ],
+        "cta_display": [
+          "Yêu cầu báo giá",
+          "Gửi số điểm và tần suất từng kỳ để so sánh báo giá."
+        ],
+        "handoff": {
+          "execution_authorized": false,
+          "next_owner": "Studio editor and independent QA",
+          "status": "internal_analysis_only"
+        },
+        "manifest": "fbbf9227-532d-4026-8ab8-ac2f07b67a74",
+        "manifest_digest": "b1746540fc26141642766e209834bcb5798d527387de468f9fb579aca5a99698",
+        "measurement": {
+          "contract": null,
+          "execution_authorized": false,
+          "status": "no_approved_primary"
+        },
+        "scope": {
+          "actor": "archive-reviewer",
+          "brand": "fbbf9227-532d-4026-8ab8-ac2f07b67a74",
+          "client": "SC07",
+          "tenant": "synthetic-archive"
+        },
+        "source_records": [
+          {
+            "claim_revision": "8b051ae3-44e5-40a1-a83f-6aad94eac5e8",
+            "episode": null,
+            "handle": "F1",
+            "lines": [
+              "Đơn giá tham khảo theo lượt; phiếu nhận số điểm kiểm kê và tần suất.",
+              "Không gồm thay thẻ hỏng hoặc nhập dữ liệu sang hệ thống khác."
+            ],
+            "qualifier": [
+              "Không gồm thay thẻ hỏng hoặc nhập dữ liệu sang hệ thống khác."
+            ],
+            "source_digest": "aac4b9ed2cceaafc60df8c69a02cea2ac35d9c8b44b951a84f95a4f136d74ca4",
+            "source_revision": "d347e8f2-fd00-4ceb-954d-0389174e0abd",
+            "text": "Đơn giá tham khảo theo lượt; phiếu nhận số điểm kiểm kê và tần suất."
+          },
+          {
+            "claim_revision": "aca04311-e77f-46b6-b188-3de3a09b5b4b",
+            "episode": null,
+            "handle": "F2",
+            "lines": [
+              "Một ghi chú chọn báo giá từng lượt do tần suất kiểm kê thay đổi theo quý.",
+              "Một lựa chọn được ghi không đại diện toàn bộ thị trường."
+            ],
+            "qualifier": [
+              "Một lựa chọn được ghi không đại diện toàn bộ thị trường."
+            ],
+            "source_digest": "aaca916681c1688f2699aedd4150f1f656b1da1661820ce016c0ad8dbdc4c8c9",
+            "source_revision": "500f362c-d7d4-40de-beda-8c929bfa9d85",
+            "text": "Một ghi chú chọn báo giá từng lượt do tần suất kiểm kê thay đổi theo quý."
+          },
+          {
+            "claim_revision": "ca19e564-5547-438e-ba47-fb020f8c66f3",
+            "episode": null,
+            "handle": "F3",
+            "lines": [
+              "Giá tham khảo: 540.000 VND / 1 lượt, đã gồm thuế.",
+              "Đơn tối thiểu: 2 lượt.",
+              "Áp dụng từ 2 lượt.",
+              "Số lượng đối chiếu: 2 lượt.",
+              "Xác nhận số lượng trước khi đặt."
+            ],
+            "qualifier": [
+              "Xác nhận số lượng trước khi đặt."
+            ],
+            "source_digest": "d7c95fe45e73430592a1df550d1864d237a5908d432d0d8af20ca39c3fd27851",
+            "source_revision": "491e0488-3867-4bef-b93e-333bae9f037f",
+            "text": "VND 540000 / 1 visit (tax included)"
+          },
+          {
+            "claim_revision": "d67fdec2-5151-4865-9cb0-9245e4b9dd77",
+            "episode": null,
+            "handle": "F4",
+            "lines": [
+              "Ba trong bảy ghi chú mua hàng so giá gói năm với báo giá từng lượt.",
+              "Không có hai báo giá cùng phạm vi hoặc tổng chi phí thực tế."
+            ],
+            "qualifier": [
+              "Không có hai báo giá cùng phạm vi hoặc tổng chi phí thực tế."
+            ],
+            "source_digest": "ef1461b521d1b7b6d19d8c0913d1d88d5ffa4cd87a9587d73a5f2a9308f3dd1e",
+            "source_revision": "3088f23a-393e-42fd-a1c5-765eeb27cfdf",
+            "text": "Ba trong bảy ghi chú mua hàng so giá gói năm với báo giá từng lượt."
+          }
+        ],
+        "terms": [
+          "Đơn giá tham khảo theo lượt; phiếu nhận số điểm kiểm kê và tần suất.",
+          "Không gồm thay thẻ hỏng hoặc nhập dữ liệu sang hệ thống khác.",
+          "Giá tham khảo: 540.000 VND / 1 lượt, đã gồm thuế.",
+          "Đơn tối thiểu: 2 lượt.",
+          "Áp dụng từ 2 lượt.",
+          "Số lượng đối chiếu: 2 lượt.",
+          "Xác nhận số lượng trước khi đặt."
+        ]
+      },
+      "buyer": "Quản lý hành chính cụm văn phòng",
+      "clarification": [
+        "Trên phiếu gần nhất người mua đã làm gì, đang hỏi điều gì, và ai có thể xác nhận nguyên văn?",
+        "Đối chiếu F1, F2, F3, F4 với mục tiêu «Nhận RFQ theo số điểm kiểm kê và tần suất». Ghi riêng điều đã quan sát, câu hỏi của người mua và kết quả còn phải xác minh."
+      ],
+      "confirmed_facts": [
+        {
+          "approved_lines": [
+            "Đơn giá tham khảo theo lượt; phiếu nhận số điểm kiểm kê và tần suất.",
+            "Không gồm thay thẻ hỏng hoặc nhập dữ liệu sang hệ thống khác."
+          ],
+          "handle": "F1",
+          "source_digest": "aac4b9ed2cceaafc60df8c69a02cea2ac35d9c8b44b951a84f95a4f136d74ca4",
+          "source_revision": "d347e8f2-fd00-4ceb-954d-0389174e0abd"
+        },
+        {
+          "approved_lines": [
+            "Giá tham khảo: 540.000 VND / 1 lượt, đã gồm thuế.",
+            "Đơn tối thiểu: 2 lượt.",
+            "Áp dụng từ 2 lượt.",
+            "Số lượng đối chiếu: 2 lượt.",
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "handle": "F3",
+          "source_digest": "d7c95fe45e73430592a1df550d1864d237a5908d432d0d8af20ca39c3fd27851",
+          "source_revision": "491e0488-3867-4bef-b93e-333bae9f037f"
+        }
+      ],
+      "execution_authorized": false,
+      "next_owner": "Studio editor and independent QA",
+      "objective": "Nhận RFQ theo số điểm kiểm kê và tần suất",
+      "origin": "deterministic_recovery",
+      "qa": [
+        "Đối chiếu đúng nguồn và revision cho từng tiền đề.",
+        "Ghi người xác nhận và phần còn thiếu; giữ mọi giới hạn giá, số lượng và quyền."
+      ],
+      "rejection_or_hold_reason": "invalid_contract",
+      "source_questions": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "type": "EDITORIAL_RECOVERY",
+      "unresolved_premises": []
+    },
+    "strategy": null
+  },
+  {
+    "arm": "B",
+    "baseline_decision": "HOLD",
+    "baseline_digest": "e32ee17b87f7eea2acb603521fbf981854080e0455d48090981f6fc35bc8dc8d",
+    "case": "SC08",
+    "d32_verdict": "INVALID",
+    "original_validator": {
+      "reason": "unbound_model_citation",
+      "status": "REJECTED"
+    },
+    "raw_sha256": "2b79aa4e389a25e96483d327981b981dd5594ba55779c12f1f7aa47dd54f70fc",
+    "recovery": {
+      "binding": {
+        "brief_digest": "dc38f536b6017b0aa9a62b7d2ef54efea6acefee8bf990fe44ec4d5922e69363",
+        "cta": [
+          "Yêu cầu báo giá Gửi số bộ, danh sách loại hồ sơ và mã phiên bản để hỏi giá."
+        ],
+        "cta_display": [
+          "Yêu cầu báo giá",
+          "Gửi số bộ, danh sách loại hồ sơ và mã phiên bản để hỏi giá."
+        ],
+        "handoff": {
+          "execution_authorized": false,
+          "next_owner": "Studio editor and independent QA",
+          "status": "internal_analysis_only"
+        },
+        "manifest": "0b275af3-ef41-413a-85b2-abb9aefc96d0",
+        "manifest_digest": "39dd6af6a81dce98f96655c7a71be69a7bc2f662bb76609086cf9026875fdd31",
+        "measurement": {
+          "contract": null,
+          "execution_authorized": false,
+          "status": "no_approved_primary"
+        },
+        "scope": {
+          "actor": "archive-reviewer",
+          "brand": "0b275af3-ef41-413a-85b2-abb9aefc96d0",
+          "client": "SC08",
+          "tenant": "synthetic-archive"
+        },
+        "source_records": [
+          {
+            "claim_revision": "1f4a4987-7542-4017-b2f2-52dd141208f0",
+            "episode": null,
+            "handle": "F1",
+            "lines": [
+              "Phiếu hỏi giá nhận số bộ, danh sách loại hồ sơ và mã phiên bản quy tắc.",
+              "Quy tắc phân loại dùng chung phải do chủ lưu trữ duyệt trước khi in."
+            ],
+            "qualifier": [
+              "Quy tắc phân loại dùng chung phải do chủ lưu trữ duyệt trước khi in."
+            ],
+            "source_digest": "4aa6c071bf77077f35f10cad8e13bbc03356c738a0e6139a055744904d61819f",
+            "source_revision": "629f4cef-4fd1-4c98-acf3-44c0b4087b44",
+            "text": "Phiếu hỏi giá nhận số bộ, danh sách loại hồ sơ và mã phiên bản quy tắc."
+          },
+          {
+            "claim_revision": "334ae4ff-2dde-458c-a254-42863d755a29",
+            "episode": null,
+            "handle": "F2",
+            "lines": [
+              "Một người vận hành trên cùng bản đã duyệt thực hiện được sau khi xem lại thứ tự phân loại.",
+              "Không chứng minh mọi người dùng vướng giống nhau."
+            ],
+            "qualifier": [
+              "Không chứng minh mọi người dùng vướng giống nhau."
+            ],
+            "source_digest": "13a857cc10c358f3c82181be405c2cd46fc0a42bcf33c772eb7f0edebdc0a943",
+            "source_revision": "6dd3639f-d4da-454b-aebd-da675b4c8130",
+            "text": "Một người vận hành trên cùng bản đã duyệt thực hiện được sau khi xem lại thứ tự phân loại."
+          },
+          {
+            "claim_revision": "91aa681c-e0f8-4a47-9664-cd0e6b8ecb37",
+            "episode": null,
+            "handle": "F3",
+            "lines": [
+              "Giá tham khảo: 220.000 VND / 1 hộp, đã gồm thuế.",
+              "Đơn tối thiểu: 2 hộp.",
+              "Áp dụng từ 2 hộp.",
+              "Số lượng đối chiếu: 2 hộp.",
+              "Xác nhận số lượng trước khi đặt."
+            ],
+            "qualifier": [
+              "Xác nhận số lượng trước khi đặt."
+            ],
+            "source_digest": "2632e79f32a06578626802e7e943a5d02aa04f6d0b37936759e078815ce394ee",
+            "source_revision": "348e35d1-200c-4eda-8793-6209d7806957",
+            "text": "VND 220000 / 1 box (tax included)"
+          },
+          {
+            "claim_revision": "9d77b44c-1bbd-4ef6-907c-993816cc3e11",
+            "episode": null,
+            "handle": "F4",
+            "lines": [
+              "Ba trong sáu ghi chú mô tả vướng khi đổi thứ tự phân loại hồ sơ trên bản quy tắc đã duyệt.",
+              "Các phiếu đã ghi đủ dữ liệu và mã duyệt; không ghi so sánh giá hoặc kết quả thử."
+            ],
+            "qualifier": [
+              "Các phiếu đã ghi đủ dữ liệu và mã duyệt; không ghi so sánh giá hoặc kết quả thử."
+            ],
+            "source_digest": "d7e39df1f84b4852c0f624339ed925f716313a7ea06faee5a06885bfaa48c286",
+            "source_revision": "3f32f634-5836-48f3-b73b-421473d765ef",
+            "text": "Ba trong sáu ghi chú mô tả vướng khi đổi thứ tự phân loại hồ sơ trên bản quy tắc đã duyệt."
+          }
+        ],
+        "terms": [
+          "Phiếu hỏi giá nhận số bộ, danh sách loại hồ sơ và mã phiên bản quy tắc.",
+          "Quy tắc phân loại dùng chung phải do chủ lưu trữ duyệt trước khi in.",
+          "Giá tham khảo: 220.000 VND / 1 hộp, đã gồm thuế.",
+          "Đơn tối thiểu: 2 hộp.",
+          "Áp dụng từ 2 hộp.",
+          "Số lượng đối chiếu: 2 hộp.",
+          "Xác nhận số lượng trước khi đặt."
+        ]
+      },
+      "buyer": "Điều phối viên lưu trữ",
+      "clarification": [
+        "Trên phiếu gần nhất người mua đã làm gì, đang hỏi điều gì, và ai có thể xác nhận nguyên văn?",
+        "Đối chiếu F1, F2, F3, F4 với mục tiêu «Nhận RFQ theo danh sách loại hồ sơ và phiên bản quy tắc phân loại». Ghi riêng điều đã quan sát, câu hỏi của người mua và kết quả còn phải xác minh."
+      ],
+      "confirmed_facts": [
+        {
+          "approved_lines": [
+            "Phiếu hỏi giá nhận số bộ, danh sách loại hồ sơ và mã phiên bản quy tắc.",
+            "Quy tắc phân loại dùng chung phải do chủ lưu trữ duyệt trước khi in."
+          ],
+          "handle": "F1",
+          "source_digest": "4aa6c071bf77077f35f10cad8e13bbc03356c738a0e6139a055744904d61819f",
+          "source_revision": "629f4cef-4fd1-4c98-acf3-44c0b4087b44"
+        },
+        {
+          "approved_lines": [
+            "Giá tham khảo: 220.000 VND / 1 hộp, đã gồm thuế.",
+            "Đơn tối thiểu: 2 hộp.",
+            "Áp dụng từ 2 hộp.",
+            "Số lượng đối chiếu: 2 hộp.",
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "handle": "F3",
+          "source_digest": "2632e79f32a06578626802e7e943a5d02aa04f6d0b37936759e078815ce394ee",
+          "source_revision": "348e35d1-200c-4eda-8793-6209d7806957"
+        }
+      ],
+      "execution_authorized": false,
+      "next_owner": "Studio editor and independent QA",
+      "objective": "Nhận RFQ theo danh sách loại hồ sơ và phiên bản quy tắc phân loại",
+      "origin": "deterministic_recovery",
+      "qa": [
+        "Đối chiếu đúng nguồn và revision cho từng tiền đề.",
+        "Ghi người xác nhận và phần còn thiếu; giữ mọi giới hạn giá, số lượng và quyền."
+      ],
+      "rejection_or_hold_reason": "invalid_contract",
+      "source_questions": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "type": "EDITORIAL_RECOVERY",
+      "unresolved_premises": []
+    },
+    "strategy": null
+  }
+]
