@@ -55,9 +55,9 @@ def coverage(out, matrix):
         return False
 
 
-def reconcile(out):
+def reconcile(out, approved=APPROVED_REQUESTS, arm=None):
     matrix = json.loads((out / "matrix.json").read_bytes())
-    if set(matrix) != set(APPROVED_REQUESTS):
+    if set(matrix) != set(approved):
         raise ValueError("slot_denominator")
     rows = {}
     path = out / "usage.sqlite"
@@ -79,7 +79,7 @@ def reconcile(out):
         raw = out / (key + ".raw")
         if row and row[1] == "SETTLED":
             try:
-                expected = APPROVED_REQUESTS[key]
+                expected = approved[key]
                 inputs, outputs, finish, raw_hash, wire_hash, http_hash = verify(raw, expected)
                 check["matches_raw"] = (
                     row == (expected, "SETTLED", inputs, outputs, 0, raw_hash, wire_hash, http_hash)
@@ -110,6 +110,10 @@ def reconcile(out):
         and set(cleanup.get("removed", {})) == {"prep", "engine", "client"}
         and cleanup.get("weights_removed") is True
     )
+    if complete and arm is not None:
+        from matched_pins import verify_arm
+
+        complete = verify_arm(out, arm, matrix)
     report = {
         "scope": "synthetic study only",
         "slots": checks,
@@ -124,16 +128,16 @@ def reconcile(out):
     return report
 
 
-def seal(out):
+def seal(out, approved=APPROVED_REQUESTS, arm=None):
     try:
-        report = reconcile(out)
+        report = reconcile(out, approved, arm)
     except (OSError, ValueError, sqlite3.Error, KeyError, TypeError) as exc:
         # A torn ledger must not prevent delivery of the untouched raw first returns.
         report = {
             "execution_verdict": "INCOMPLETE",
             "model_quality_verdict": "PENDING_INDEPENDENT_REVIEW",
             "audit_error": type(exc).__name__,
-            "slots": dict.fromkeys(APPROVED_REQUESTS, "NOT_VERIFIABLE"),
+            "slots": dict.fromkeys(approved, "NOT_VERIFIABLE"),
         }
         save(out / "accounting.json", report)
     paths = [
@@ -147,6 +151,7 @@ def seal(out):
                 "matrix.json",
                 "run.json",
                 "context.json",
+                "matched-admission.json",
                 "engine.txt",
                 "candidate.txt",
                 "resources.jsonl",
@@ -212,6 +217,11 @@ if __name__ == "__main__":
         initialize(target)
     elif action == "seal":
         if seal(target)["execution_verdict"] != "COMPLETE":
+            sys.exit(1)
+    elif action == "matched-seal":
+        from matched_pins import REQUESTS
+
+        if seal(target, REQUESTS, os.environ["AMC_MATCHED_ARM"])["execution_verdict"] != "COMPLETE":
             sys.exit(1)
     elif action == "recover":
         recover(target, Path(sys.argv[3]))

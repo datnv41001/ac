@@ -30,7 +30,7 @@ def record(path, value):
     tmp.replace(path)
 
 
-def corpus(checkout):
+def corpus(checkout, *, historical_handoff=None):
     directory = checkout / "docs/evaluation/mi-sprint04"
     raw = (directory / "MANIFEST.json").read_bytes()
     if sha(raw) != MANIFEST:
@@ -39,7 +39,8 @@ def corpus(checkout):
     if len(files) != 20 or len({f["path"] for f in files}) != 20:
         raise ValueError("manifest_count")
     for f in files:
-        data = (checkout / f["path"]).read_bytes()
+        path = historical_handoff if historical_handoff is not None and f["path"] == "HANDOFF.md" else checkout / f["path"]
+        data = path.read_bytes()
         if len(data) != f["bytes"] or sha(data) != f["sha256"]:
             raise ValueError("member_digest")
     budgets = json.loads((directory / "BUDGET.json").read_bytes())["cases"]
@@ -65,7 +66,7 @@ def corpus(checkout):
 RULES_ONLY = object()
 
 
-def assemble(r, raw=RULES_ONLY):
+def projection(r):
     # The permission for this study covers fixed synthetic archive reads only. No live workspace writes.
     baseline = r["output"]["result"]
     keyed = {c["handle"]: c for field in ("facts", "observations", "unclassified_sources") for c in baseline[field]}
@@ -82,7 +83,13 @@ def assemble(r, raw=RULES_ONLY):
     )
     if any(sheet[k]["execution_authorized"] is not False for k in ("measurement", "handoff")):
         raise ValueError("archive_authority")
-    edges = semantics.relations(claims)
+    return sheet, context
+
+
+def assemble(r, raw=RULES_ONLY):
+    sheet, _ = projection(r)
+    baseline = r["output"]["result"]
+    edges = semantics.relations(sheet["claims"])
     method, reason = semantics.decide(edges)
     chosen = method
     if raw is not RULES_ONLY:
@@ -169,8 +176,9 @@ def wall_timeout(_signum, _frame):
     raise TimeoutError("absolute_call_deadline")
 
 
-def execute(checkout, out, deadline):
-    records = corpus(checkout)
+def execute(checkout, out, deadline, matched=None):
+    load = corpus if matched is None else matched.corpus
+    records = load(checkout)
     cfg = gateway.Gateway("local", "amc-local", "http://127.0.0.1:8080/v1", 0, 0, 90)
     with closing(sqlite3.connect(out / "usage.sqlite")) as db:
         init_db(db)
@@ -203,7 +211,10 @@ def execute(checkout, out, deadline):
             ids = [m["id"] for m in client.get(cfg.url + "/models").raise_for_status().json()["data"]]
             if context != 8192 or config["total_slots"] != 1 or cfg.model not in ids:
                 raise ValueError("context_or_alias")
-            record(out / "context.json", dict(n_ctx=context, slots=1, model_alias=cfg.model))
+            metadata = dict(n_ctx=context, slots=1, model_alias=cfg.model)
+            if matched is not None:
+                metadata.update(matched.tokenizer(client, records, context))
+            record(out / "context.json", metadata)
         for i, r in enumerate(records):
             key, body = r["case"], r["request"]
             if time.monotonic() + 90 >= deadline:
@@ -237,14 +248,16 @@ def execute(checkout, out, deadline):
                     slot["finish_reason"] = finish
                 except (KeyError, IndexError, TypeError, ValueError, gateway.GatewayError) as exc:
                     raise ValueError("usage_or_envelope_unverified") from exc
+                if matched is not None and inputs != metadata["tokenizer"][key]["tokens"]:
+                    raise ValueError("tokenizer_usage_mismatch")
                 if error:
                     slot.update(state="FAIL", validator={"status": "NOT_RUN", "reason": error})
                     continue
-                fresh = corpus(checkout)[i]
+                fresh = load(checkout)[i]
                 if fresh != r:
                     raise ValueError("authority_changed")
                 try:
-                    strategy = assemble(fresh, raw)
+                    strategy = assemble(fresh, raw) if matched is None else matched.accept(fresh, raw)
                 except ValueError as exc:
                     slot.update(state="FAIL", validator={"status": "REJECTED", "reason": str(exc)})
                 else:
@@ -275,4 +288,9 @@ def execute(checkout, out, deadline):
 
 
 if __name__ == "__main__":
-    execute(Path(sys.argv[1]), Path(sys.argv[2]), float(sys.argv[3]))
+    profile = None
+    if os.environ.get("AMC_MATCHED_ARM"):
+        from matched import Profile
+
+        profile = Profile(os.environ["AMC_MATCHED_ARM"])
+    execute(Path(sys.argv[1]), Path(sys.argv[2]), float(sys.argv[3]), profile)

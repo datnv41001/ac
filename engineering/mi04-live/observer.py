@@ -207,13 +207,15 @@ def cleanup(lab):
                 raise ValueError("foreign_dependency_directory")
             shutil.rmtree(deps)
         result["dependencies_removed"] = not deps.exists()
-        weights = lab / "model.gguf"
-        if weights.exists() or weights.is_symlink():
-            st = weights.lstat()
-            if weights.is_symlink() or f"{st.st_dev}:{st.st_ino}" != (lab / "model.identity").read_text().strip():
-                raise ValueError("foreign_weights_file")
-            weights.unlink()
-        result.update(lab_containers_removed=True, weights_removed=not (lab / "model.gguf").exists())
+        names = ["model"] if os.environ.get("AMC_MATCHED_ARM") != "B" else ["model", "model-2"]
+        for name in names:
+            weights = lab / (name + ".gguf")
+            if weights.exists() or weights.is_symlink():
+                st = weights.lstat()
+                if weights.is_symlink() or f"{st.st_dev}:{st.st_ino}" != (lab / (name + ".identity")).read_text().strip():
+                    raise ValueError("foreign_weights_file")
+                weights.unlink()
+        result.update(lab_containers_removed=True, weights_removed=all(not (lab / (n + ".gguf")).exists() for n in names))
     finally:
         write(lab / "out/cleanup.json", result)
 
