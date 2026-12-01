@@ -1,0 +1,96 @@
+{
+  "at": "2026-11-30T14:40:47.028375+00:00",
+  "repo": "datnv41001/ac",
+  "id": 1468316820,
+  "visibility": "public",
+  "default_branch": "main",
+  "main": "813b59fee57484e4929c1873e2675d9feb1cf752",
+  "tree": "96857a2e908bf8daaaf1db6f12b04edaf551c25a",
+  "upstreams": [
+    {
+      "name": "actions/checkout",
+      "ref": "v4",
+      "sha": "11d5960a326750d5838078e36cf38b85af677262",
+      "license": "MIT",
+      "url": "https://github.com/actions/checkout/commit/11d5960a326750d5838078e36cf38b85af677262"
+    },
+    {
+      "name": "actions/upload-artifact",
+      "ref": "v4",
+      "sha": "ea165f8d65b6e75b540449e92b4886f43607fa02",
+      "license": "MIT",
+      "url": "https://github.com/actions/upload-artifact/commit/ea165f8d65b6e75b540449e92b4886f43607fa02"
+    },
+    {
+      "name": "actions/runner-images",
+      "ref": "main",
+      "sha": "b5fe94923bb682f9054a06b78ec6cc91340aaf8d",
+      "license": "MIT",
+      "url": "https://github.com/actions/runner-images/commit/b5fe94923bb682f9054a06b78ec6cc91340aaf8d"
+    },
+    {
+      "name": "testcontainers/testcontainers-python",
+      "ref": "main",
+      "sha": "6146aa1170f415fcc825ed9bddc4eacbeb937a12",
+      "license": "Apache-2.0",
+      "url": "https://github.com/testcontainers/testcontainers-python/commit/6146aa1170f415fcc825ed9bddc4eacbeb937a12"
+    },
+    {
+      "name": "thiagokokada/free-disk-space",
+      "ref": "main",
+      "sha": "36acb471c3627309dc6702e832ca6f02911318f8",
+      "license": "MIT",
+      "url": "https://github.com/thiagokokada/free-disk-space/commit/36acb471c3627309dc6702e832ca6f02911318f8"
+    }
+  ],
+  "images": [
+    {
+      "name": "postgres",
+      "tag": "16.16-alpine",
+      "index": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+      "amd64": "sha256:9d9e487c1bd6413c52ccb3c02f46c8e37fa1e1d1a32a84519eb4e68d0ad1da30"
+    },
+    {
+      "name": "python",
+      "tag": "3.12.16-slim-bookworm",
+      "index": "sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64",
+      "amd64": "sha256:1475c4f5b6bcb7d35e57661d6f5d7429ec4041275633c15f2b49350ac898276d"
+    }
+  ],
+  "actions": [
+    {
+      "name": "AIRC design contracts",
+      "state": "active"
+    },
+    {
+      "name": "AIRC synthetic worker isolation",
+      "state": "active"
+    },
+    {
+      "name": "Business Profile design contracts",
+      "state": "active"
+    },
+    {
+      "name": "C3 matched 7B role evaluation",
+      "state": "active"
+    },
+    {
+      "name": "Verify bootstrap",
+      "state": "active"
+    },
+    {
+      "name": "Matched department comparison",
+      "state": "active"
+    },
+    {
+      "name": "Synthetic Keycloak lab",
+      "state": "active"
+    }
+  ],
+  "policy": {
+    "public_read_http": 401
+  },
+  "machines": {
+    "public_read_http": 401
+  }
+}
