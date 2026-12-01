@@ -1,6 +1,6 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
-**MI Sprint 04 · Phase B chờ review đường chạy.** [Harness, cách cấp quyền một lượt và giải mã first returns](engineering/mi04-live/README.md). Candidate được ghim ở PR #83. Hai finding MI04-01 và MI04-02 vẫn là đối tượng chẩn đoán. Đếm invocation và work unit từ receipt thực của lượt được duyệt.
+**MI Sprint 04 · Phase B chờ review đường chạy.** [Harness, cách cấp quyền một lượt và giải mã first returns](engineering/mi04-live/README.md). Candidate được ghim ở PR #83. Hai finding MI04-01 và MI04-02 vẫn là đối tượng chẩn đoán. Đếm invocation và work unit từ receipt thực của lượt được duyệt. Bản sửa MI04-LIVE-01/02 đã thêm watchdog, pin client và đối soát raw HTTP trước settlement. Bản sửa chờ reviewer kiểm định lại PR #84.
 
 **Sprint 03 đã được duyệt đóng nghiên cứu nội bộ.** [Kết quả 32/32 và digest hồ sơ reviewer](docs/evaluation/mi-sprint03/CLOSURE.md). WF-03 giữ baseline.
 

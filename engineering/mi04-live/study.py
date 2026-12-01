@@ -1,6 +1,7 @@
 """Single-attempt Phase B study. The fixture archive is read-only and grants no product rights."""
 
-import hashlib
+from receipts import sha, encode, verify
+from observer import admit
 from contextlib import closing
 import json
 import os
@@ -21,14 +22,6 @@ MANIFEST = "06ee8e4ee53ecb6ff116ee1ae8d0fcce90a83f56650cc6a59c0c2c89522bc3b1"
 CASES = tuple(f"SC{i:02}" for i in range(1, 9))
 MODEL = "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"
 ENGINE = "ghcr.io/ggml-org/llama.cpp:server@sha256:20db01dc9a92bff54a5b9fe4078caa52be6a0c1fa73859c6449e25b9cb67f998"
-
-
-def sha(data):
-    return hashlib.sha256(data).hexdigest()
-
-
-def encode(value):
-    return json.dumps(value, ensure_ascii=False, separators=(",", ":"), sort_keys=True).encode()
 
 
 def record(path, value):
@@ -107,35 +100,46 @@ def assemble(r, raw=RULES_ONLY):
 
 def init_db(db):
     db.execute(
-        "CREATE TABLE charges(slot TEXT PRIMARY KEY, request_digest TEXT NOT NULL, state TEXT NOT NULL, input_tokens INTEGER, output_tokens INTEGER, microusd INTEGER)"
+        "CREATE TABLE charges(slot TEXT PRIMARY KEY, request_digest TEXT NOT NULL, state TEXT NOT NULL, input_tokens INTEGER, output_tokens INTEGER, microusd INTEGER, raw_digest TEXT, wire_digest TEXT, transport_digest TEXT)"
     )
     db.commit()
 
 
 def reserve(db, key, body):
     with db:
-        db.execute("INSERT INTO charges VALUES(?,?, 'HELD',NULL,NULL,NULL)", (key, sha(encode(body))))
+        db.execute("INSERT INTO charges VALUES(?,?, 'HELD',NULL,NULL,NULL,NULL,NULL,NULL)", (key, sha(encode(body))))
 
 
-def settle(db, key, body, cfg, usage):
-    price = gateway.measured_cost(cfg, body, *usage)
+def settle(db, key, body, cfg, path):
+    inputs, outputs, finish, raw, wire, transport = verify(path, sha(encode(body)))
+    price = gateway.measured_cost(cfg, body, inputs, outputs)
     with db:
         row = db.execute(
-            "UPDATE charges SET state='SETTLED',input_tokens=?,output_tokens=?,microusd=? WHERE slot=? AND request_digest=? AND state='HELD'",
-            (*usage, price, key, sha(encode(body))),
+            "UPDATE charges SET state='SETTLED',input_tokens=?,output_tokens=?,microusd=?, raw_digest=?, wire_digest=?, transport_digest=? WHERE slot=? AND request_digest=? AND state='HELD'",
+            (inputs, outputs, price, raw, wire, transport, key, sha(encode(body))),
         )
         if row.rowcount != 1:
             raise ValueError("duplicate_or_unreserved_usage")
-    return price
+    return inputs, outputs, price, finish
 
 
 def first_return(cfg, body, path):
     """Tap the real HTTP response before Gateway parses status, JSON, finish reason or usage."""
 
     def check_request(req):
+        heartbeat = admit(Path("/control"))
         if req.url != cfg.url + "/chat/completions" or req.method != "POST" or json.loads(req.content) != {**body, "seed": 42}:
             raise ValueError("wire_request_mismatch")
-        record(path.with_suffix(".request.json"), {"wire_body_sha256": sha(req.content), "request_digest": sha(encode(body))})
+        record(
+            path.with_suffix(".request.json"),
+            {
+                "admission_sequence": heartbeat["sequence"],
+                "sent_mono": time.monotonic(),
+                "wire_utf8": req.content.decode("utf-8"),
+                "wire_body_sha256": sha(req.content),
+                "request_digest": sha(encode(body)),
+            },
+        )
 
     class RecordingClient(httpx.Client):
         def send(self, request, **kwargs):
@@ -204,6 +208,7 @@ def execute(checkout, out, deadline):
             key, body = r["case"], r["request"]
             if time.monotonic() + 90 >= deadline:
                 raise TimeoutError("preserve_cleanup_budget")
+            admit(Path("/control"))
             slot = matrix[key]
             slot.update(state="ISSUED", gateway_payload_digest=sha(encode({**body, "seed": 42})), input_reservation=gateway.reserve_tokens(body))
             reserve(db, key, body)
@@ -220,17 +225,16 @@ def execute(checkout, out, deadline):
                     error = str(exc)
                 finally:
                     signal.alarm(0)
-                    slot["latency_ms"] = round((time.monotonic() - started) * 1000, 3)
+                    slot["return_mono"] = time.monotonic()
+                    slot["latency_ms"] = round((slot["return_mono"] - started) * 1000, 3)
                 slot["gateway"] = {"status": "REJECTED" if error else "RETURNED", "reason": error}
                 if not path.exists():
                     raise ValueError("missing_first_return")
                 slot["raw_sha256"] = sha(path.read_bytes())
                 try:
-                    msg = json.loads(path.read_bytes())
-                    usage = (msg["usage"]["prompt_tokens"], msg["usage"]["completion_tokens"])
-                    price = settle(db, key, body, cfg, usage)
-                    slot["usage"] = dict(input_tokens=usage[0], output_tokens=usage[1], microusd=price)
-                    slot["finish_reason"] = msg["choices"][0].get("finish_reason")
+                    inputs, outputs, price, finish = settle(db, key, body, cfg, path)
+                    slot["usage"] = dict(input_tokens=inputs, output_tokens=outputs, microusd=price)
+                    slot["finish_reason"] = finish
                 except (KeyError, IndexError, TypeError, ValueError, gateway.GatewayError) as exc:
                     raise ValueError("usage_or_envelope_unverified") from exc
                 if error:
@@ -251,7 +255,23 @@ def execute(checkout, out, deadline):
             finally:
                 record(out / "matrix.json", matrix)
                 entries = db.execute("SELECT * FROM charges ORDER BY slot").fetchall()
-                record(out / "study-ledger.json", dict(columns=["slot", "request_digest", "state", "input_tokens", "output_tokens", "microusd"], rows=entries))
+                record(
+                    out / "study-ledger.json",
+                    dict(
+                        columns=[
+                            "slot",
+                            "request_digest",
+                            "state",
+                            "input_tokens",
+                            "output_tokens",
+                            "microusd",
+                            "raw_digest",
+                            "wire_digest",
+                            "transport_digest",
+                        ],
+                        rows=entries,
+                    ),
+                )
 
 
 if __name__ == "__main__":

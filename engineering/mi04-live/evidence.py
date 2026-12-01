@@ -7,10 +7,10 @@ import io
 import json
 import os
 from pathlib import Path
-import shutil
+from receipts import APPROVED_REQUESTS, verify
 import sqlite3
 import sys
-import time
+from observer import assess, MAX_GAP
 import zipfile
 
 
@@ -30,62 +30,112 @@ def initialize(out):
     save(out / "run.json", {k: os.environ[k] for k in ("GITHUB_SHA", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT", "RUNNER_OS", "RUNNER_ARCH")})
 
 
-def sample(out):
-    mem = dict(line.split(":", 1) for line in Path("/proc/meminfo").read_text().splitlines())
-    cpu = Path("/proc/stat").read_text().splitlines()[0].split()[1:9]
-    rss = None
+def coverage(out, matrix):
     try:
-        pid = int((out.parent / "engine.pid").read_text())
-        status = Path(f"/proc/{pid}/status").read_text().splitlines()
-        rss = next((int(line.split()[1]) for line in status if line.startswith("VmRSS:")), None)
-    except (FileNotFoundError, ProcessLookupError, ValueError):
-        pass  # Engine startup and retirement are outside individual calls.
-    return dict(
-        monotonic=time.monotonic(),
-        utc=time.time(),
-        cpu_ticks=list(map(int, cpu)),
-        available_kib=int(mem["MemAvailable"].split()[0]),
-        disk_free=shutil.disk_usage(out).free,
-        engine_rss_kib=rss,
-    )
+        rows = [json.loads(line) for line in (out / "resources.jsonl").read_text().splitlines()]
+        if len(rows) < 3:
+            return False
+        prev = high = None
+        for seq, row in enumerate(rows, 1):
+            if row["sequence"] != seq or any(row[k] != rows[0][k] for k in ("engine_pid", "engine_generation", "observer_pid")):
+                return False
+            high = assess(row, prev, high)
+            prev = row
+        for key, slot in matrix.items():
+            if slot["state"] == "NOT_RUN":
+                continue
+            request = json.loads((out / (key + ".request.json")).read_bytes())
+            seq = request["admission_sequence"]
+            if not 3 <= seq <= len(rows) or not 0 <= request["sent_mono"] - rows[seq - 1]["monotonic"] <= MAX_GAP:
+                return False
+            if not request["sent_mono"] <= slot["return_mono"] <= rows[-1]["monotonic"] + MAX_GAP:
+                return False
+        return True
+    except (OSError, ValueError, KeyError, TypeError, IndexError):
+        return False
 
 
 def reconcile(out):
-    """Audit the durable study ledger read-only, including abrupt exits before JSON export."""
     matrix = json.loads((out / "matrix.json").read_bytes())
+    if set(matrix) != set(APPROVED_REQUESTS):
+        raise ValueError("slot_denominator")
     rows = {}
     path = out / "usage.sqlite"
     if path.is_file():
         with closing(sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)) as db:
             if db.execute("SELECT 1 FROM sqlite_master WHERE name='charges'").fetchone():
-                rows = {r[0]: r[1:] for r in db.execute("SELECT slot, request_digest,state,input_tokens,output_tokens,microusd FROM charges ORDER BY slot")}
+                rows = {
+                    r[0]: r[1:]
+                    for r in db.execute(
+                        "SELECT slot,request_digest,state,input_tokens,output_tokens,microusd,raw_digest,wire_digest,transport_digest FROM charges"
+                    )
+                }
+    unresolved = set(rows) - set(matrix)
     checks = {}
     for key, slot in matrix.items():
         row = rows.get(key)
-        check = {"state": slot["state"], "ledger": "NO_ENTRY" if row is None else row[1], "matches_raw": None}
+        state = slot["state"]
+        check = {"state": state, "ledger": row[1] if row else "NO_ENTRY", "matches_raw": None}
+        raw = out / (key + ".raw")
         if row and row[1] == "SETTLED":
             try:
-                data = json.loads((out / (key + ".raw")).read_bytes())
-                check["matches_raw"] = (data["usage"]["prompt_tokens"], data["usage"]["completion_tokens"], 0) == tuple(row[2:]) and row[0] == slot[
-                    "request_digest"
-                ]
-            except (KeyError, ValueError, OSError):
+                expected = APPROVED_REQUESTS[key]
+                inputs, outputs, finish, raw_hash, wire_hash, http_hash = verify(raw, expected)
+                check["matches_raw"] = (
+                    row == (expected, "SETTLED", inputs, outputs, 0, raw_hash, wire_hash, http_hash)
+                    and slot["request_digest"] == expected
+                    and slot["raw_sha256"] == raw_hash
+                    and slot["finish_reason"] == finish
+                    and slot["usage"] == dict(input_tokens=inputs, output_tokens=outputs, microusd=0)
+                )
+            except (KeyError, IndexError, TypeError, AttributeError, ValueError, OSError):
                 check["matches_raw"] = False
+        elif row or state != "NOT_RUN" or any(raw.with_suffix(s).exists() for s in (".raw", ".request.json", ".http.json")):
+            unresolved.add(key)
+        if check["matches_raw"] is False or (row and state not in {"FAIL", "HOLD", "CONDITIONAL_EDITOR_DRAFT"}):
+            unresolved.add(key)
         checks[key] = check
-    save(
-        out / "accounting.json",
-        {
-            "scope": "single synthetic study; product ledger entries 0",
-            "slots": checks,
-            "ledger_rows": rows,
-            "settled": sum(v["ledger"] == "SETTLED" for v in checks.values()),
-            "unresolved": [k for k, v in checks.items() if v["ledger"] == "HELD" or v["matches_raw"] is False or v["state"] == "ISSUED"],
-        },
+    settled = sum(v["ledger"] == "SETTLED" for v in checks.values())
+    stop = (out / "observer-stop.json").exists()
+    cleanup = json.loads((out / "cleanup.json").read_bytes()) if (out / "cleanup.json").is_file() else {}
+    telemetry = coverage(out, matrix)
+    complete = (
+        telemetry
+        and settled == 8
+        and not unresolved
+        and not stop
+        and cleanup.get("live") == "success"
+        and cleanup.get("lab_containers_removed") is True
+        and cleanup.get("dependencies_removed") is True
+        and set(cleanup.get("removed", {})) == {"prep", "engine", "client"}
+        and cleanup.get("weights_removed") is True
     )
+    report = {
+        "scope": "synthetic study only",
+        "slots": checks,
+        "ledger_rows": rows,
+        "settled": settled,
+        "unresolved": sorted(unresolved),
+        "telemetry_coverage": telemetry,
+        "execution_verdict": "COMPLETE" if complete else "INCOMPLETE",
+        "model_quality_verdict": "PENDING_INDEPENDENT_REVIEW",
+    }
+    save(out / "accounting.json", report)
+    return report
 
 
 def seal(out):
-    reconcile(out)
+    try:
+        report = reconcile(out)
+    except (OSError, ValueError, sqlite3.Error, KeyError, TypeError) as exc:
+        # A torn ledger must not prevent delivery of the untouched raw first returns.
+        report = {
+            "execution_verdict": "INCOMPLETE",
+            "model_quality_verdict": "PENDING_INDEPENDENT_REVIEW",
+            "audit_error": type(exc).__name__,
+            "slots": dict.fromkeys(APPROVED_REQUESTS, "NOT_VERIFIABLE"),
+        }
+        save(out / "accounting.json", report)
     paths = [
         p
         for p in sorted(out.iterdir())
@@ -101,11 +151,16 @@ def seal(out):
                 "candidate.txt",
                 "resources.jsonl",
                 "cleanup.json",
+                "observer-stop.json",
+                "observer-stop-last.json",
+                "observer-beat-last.json",
                 "study-ledger.json",
                 "accounting.json",
                 "model.sha256",
                 "engine-state.json",
                 "client-state.json",
+                "prep-state.json",
+                "client-pin.txt",
             }
             or p.name in {f"SC{i:02}.{tail}" for i in range(1, 9) for tail in ("raw", "http.json", "request.json")}
         )
@@ -121,6 +176,8 @@ def seal(out):
     coded = base64.b64encode(payload).decode()
     for i in range(0, len(coded), 2048):
         print("MI04_ZIP_PART", i // 2048, coded[i : i + 2048])
+
+    return report
 
 
 def recover(log, archive):
@@ -153,13 +210,9 @@ if __name__ == "__main__":
     action, target = sys.argv[1], Path(sys.argv[2])
     if action == "init":
         initialize(target)
-    elif action == "observe":
-        with (target / "resources.jsonl").open("a", buffering=1) as f:
-            while True:
-                print(json.dumps(sample(target)), file=f)
-                time.sleep(2)
     elif action == "seal":
-        seal(target)
+        if seal(target)["execution_verdict"] != "COMPLETE":
+            sys.exit(1)
     elif action == "recover":
         recover(target, Path(sys.argv[3]))
     else:

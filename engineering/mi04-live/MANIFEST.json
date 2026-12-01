@@ -3,18 +3,18 @@
   "workflow_base": "5a3fda9a7985aaa1ae01e859a63dc477491afc03",
   "checks": {
     "offline": {
-      "tests": "12",
+      "tests": "43",
       "skipped": "0",
       "failures": "0",
       "errors": "0",
-      "time": "8.891"
+      "time": "14.633"
     },
     "regression": {
       "tests": "891",
       "skipped": "333",
       "failures": "0",
       "errors": "0",
-      "time": "387.496"
+      "time": "475.813"
     }
   },
   "request_slots": 8,
@@ -25,48 +25,86 @@
   "files": [
     {
       "path": "HANDOFF.md",
-      "sha256": "0436bdb1ab576c39900ba02e27b2e46a244b1dae2f02567c871da32efd383eb6",
-      "size": 151713
+      "size": 151876,
+      "sha256": "a8022f3c67020364a939d6dd65ab76228f2ee0fe94166dfd59250f38c8517617"
     },
     {
       "path": ".github/workflows/mi04-live.yml",
-      "sha256": "67d61abc0d45c8fd73982aa240a32b15510ea0d62f91c980ecf10fc01ef1dda1",
-      "size": 3400
+      "size": 2531,
+      "sha256": "b0788be6253f3d4af6021cd23b36fbe8b4509bd4ecb6fab7773a4431f9da62c0"
     },
     {
       "path": "engineering/mi04-live/study.py",
-      "sha256": "35290581ecddc3c468553f0472d4a5001c90b744a30872108f05203d003a7543",
-      "size": 11532
+      "size": 12362,
+      "sha256": "ad952ed3a5932cbb4f0a1f772892692ed230f0e3f5eb278ae82f545610d24d16"
     },
     {
       "path": "engineering/mi04-live/evidence.py",
-      "sha256": "b3f8465db95d06597d808cf6c79f053a9494d09f7d57d64a6ab98187193792a1",
-      "size": 6320
+      "size": 8721,
+      "sha256": "5e3b038846f79209615f458a24b300192dec70ce12d4448a7fe59abafa3cbdde"
     },
     {
       "path": "engineering/mi04-live/check_offline.py",
-      "sha256": "018a5b8db6b23445667770feef681cb4307a187630a2cfd6834e0882f28aeaca",
-      "size": 9568
+      "size": 24668,
+      "sha256": "94d7e71824f00ea236bd7f27162230758aa4757b5645cc27f80fa16fc8bc1fc1"
     },
     {
       "path": "engineering/mi04-live/launch.sh",
-      "sha256": "abeb4179d94d81ad4d2b3fc9d9d485140208da1e0c53dcedf1c94755d8901c40",
-      "size": 2960
+      "size": 4338,
+      "sha256": "2f6e15fe39ddccb1fbf704186aec40bfeefc1f201a160b4fe2d18732d84929d8"
     },
     {
       "path": "engineering/mi04-live/README.md",
-      "sha256": "b7b39a6490b177fd9a13979e06b09de32379742efa21a6a647804a9a508d7612",
-      "size": 6745
+      "size": 9215,
+      "sha256": "66542259420208d535d30a492ef3c7e6fe3a60fa6537b2dab2d4c979c2f0ab3c"
     },
     {
       "path": "engineering/mi04-live/offline.junit.xml",
-      "sha256": "39fd0c651e2a8358817d89029ebe2f003761747766cbba1e5a4f2cc64b97d51d",
-      "size": 1136
+      "size": 2442,
+      "sha256": "efdce87746b806ee2ca9210b55bd3e65b5d53022e7d1aa55ec540368b7868c9b"
     },
     {
       "path": "engineering/mi04-live/regression.junit.xml",
-      "sha256": "20067c0909a59a52d676e68aea47f3f8d336da9c6d8c9659aa4d078eec93003b",
-      "size": 167033
+      "size": 167034,
+      "sha256": "36f6d46406dc6e9f85918abe47ace43a5b995d4f9fa0f0849f5deeb1f6463dcc"
+    },
+    {
+      "path": "engineering/mi04-live/receipts.py",
+      "size": 2781,
+      "sha256": "13111ab65d8e3b956ece12bcfcee63b2f413fb23c44dbc5b4acc4d79469d5c36"
+    },
+    {
+      "path": "engineering/mi04-live/observer.py",
+      "size": 9247,
+      "sha256": "f620bde25b219456cd569cb6b14f7b5cab6174ca635831c9bccf2f3a39700f2d"
+    },
+    {
+      "path": "engineering/mi04-live/client.lock",
+      "size": 3208,
+      "sha256": "615a30add4edcc40ca7bb71c0b964e8bd219048ea6014171eeea9fd571c36523"
     }
-  ]
+  ],
+  "remediation": {
+    "reviewed_parent": "8a2a129c70b69c9491ade1840f99e0fba219c408",
+    "baseline_manifest_blobs": 9,
+    "transport_regression": {
+      "input": "complete JSON, Content-Length larger than observed by one byte",
+      "old_state": "SETTLED",
+      "patched_state": "HELD",
+      "later_slots": "7 NOT_RUN",
+      "origin": "offline HTTP responder"
+    },
+    "watchdog_test": "Terminated sampler while substitute local child processes were running. Verified both stopped. Docker CLI simulated.",
+    "checks": {
+      "actionlint": "1.7.12 PASS",
+      "actionlint_release_zip_sha256": "6e7241b51e6817ea6a047693d8e6fed13b31819c9a0dd6c5a726e1592d22f6e9",
+      "bash_syntax": "PASS",
+      "ruff": "PASS",
+      "wheels_validated": 33,
+      "linux_amd64_dependency_closure_missing": 0
+    },
+    "client_linux_amd64": "sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217",
+    "hosted_execution": "NOT_RUN",
+    "model_quality": "PENDING_INDEPENDENT_REVIEW"
+  }
 }

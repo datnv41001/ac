@@ -52,9 +52,6 @@ jobs:
           set -eu
           left=$(python3 -c 'import time,os;print(int(float(os.environ["MI04_DEADLINE"])-time.monotonic()))')
           test "$left" -gt 90
-          python3 reviewed/engineering/mi04-live/evidence.py observe "$RUNNER_TEMP/mi04/out" &
-          monitor=$!
-          trap 'kill "$monitor" 2>/dev/null || true' EXIT
           timeout --kill-after=5 "$left" bash reviewed/engineering/mi04-live/launch.sh
       - name: Stop and verify lab
         if: ${{ always() && steps.evidence.outcome == 'success' }}
@@ -62,18 +59,7 @@ jobs:
           LIVE: ${{ steps.live.outcome }}
         run: |
           set -eu
-          root="$RUNNER_TEMP/mi04"
-          for role in client engine; do
-            if docker inspect "mi04-$role" >/dev/null 2>&1; then
-              docker inspect -f '{"oom":{{.State.OOMKilled}},"exit":{{.State.ExitCode}},"running":{{.State.Running}}}' "mi04-$role" > "$root/out/$role-state.json"
-              docker rm -f "mi04-$role" >/dev/null
-            fi
-          done
-          rm -f -- "$root/model.gguf"
-          ids=$(docker ps -a --format '{{.Names}}')
-          if grep -Eq '^mi04-(client|engine)$' <<< "$ids"; then exit 1; fi
-          test ! -e "$root/model.gguf"
-          python3 -c 'import json,os,time; print(json.dumps(dict(lab_containers_removed=True,weights_removed=True,live=os.environ["LIVE"],monotonic=time.monotonic())))' > "$root/out/cleanup.json"
+          python3 reviewed/engineering/mi04-live/observer.py cleanup "$RUNNER_TEMP/mi04"
       - name: Seal synthetic evidence to the run log
         if: ${{ always() && steps.evidence.outcome == 'success' }}
         run: python3 reviewed/engineering/mi04-live/evidence.py seal "$RUNNER_TEMP/mi04/out"
