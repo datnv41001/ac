@@ -1,0 +1,122 @@
+{
+  "certificate": "CERTIFICATE.md",
+  "scope": "R60-03 phase 1, concurrency 1/2",
+  "production_qualification": "OPEN",
+  "archives": [
+    {
+      "run_id": 46552810372,
+      "attempt": 1,
+      "url": "https://github.com/datnv41001/ac/actions/runs/46552810372",
+      "workflow_sha": "baaea652303e77de36f1e9e8847d233d4652476f",
+      "runtime": "7695565d16591dd367d392e8fa1c34655aaefcd7",
+      "harness": "787178f8b0760ea0d5687e4c7c67d069409da1ee",
+      "zip": "artifacts/46552810372.zip",
+      "bytes": 6087,
+      "sha256": "4012e20f7a6ffb134b42caa7f20420089adcbaf849d98363fe159ae839d8ac7d",
+      "members": {
+        "host.json": "ff4df5df5abf47c95fd07aa16f29807e68bcf688aa584021307c394346b46dd1",
+        "host.jsonl": "13255a6b196ef250f08b2d7503f6ee1d93f433dc29ce3ae9145efbc00ac482d0",
+        "matrix.json": "858ec499196811587f2764ec08c8bda73084628f43229db37f407a8c2e2cf594",
+        "postgres.jsonl": "616ac44678a1f98b205c435305af453a16d92272f17d899a51c37683d2e8997e",
+        "summary.json": "d6937e3a7b72e88acff6c81139b19126825f80a5ea10a8a500c76261805a431a"
+      },
+      "verdict": "BLOCKED",
+      "batch_counts": {
+        "NOT RUN": 24
+      },
+      "issued": 0,
+      "observed": {
+        "started": 0,
+        "committed": 0
+      },
+      "primary_reason": "internal_error"
+    },
+    {
+      "run_id": 46558198780,
+      "attempt": 1,
+      "url": "https://github.com/datnv41001/ac/actions/runs/46558198780",
+      "workflow_sha": "5b7a5bd3687a11db6da0733fc917817060a31555",
+      "runtime": "7695565d16591dd367d392e8fa1c34655aaefcd7",
+      "harness": "72471030862a470f15d81c81fccd8d404c2b39b2",
+      "zip": "artifacts/46558198780.zip",
+      "bytes": 32874,
+      "sha256": "cc8b257d9873b52435cba6689c90ea821309bca7a59a9ef9c7301c82ca70a240",
+      "members": {
+        "host.json": "9704a379f6255b1f0b9e6a38a3ba2223ad13e4fef1454ab19cf076f56d44ae91",
+        "host.jsonl": "f61de8d536d41cb3f5636d8b2d0b7d5ad85d3d631291083e7baa1ea5a72520ac",
+        "matrix.json": "13fa18ed9e22d1ad58222811b2d57d1b9a5dea9c11896888fdf6698f9469e1c6",
+        "postgres.jsonl": "4d9ba36cd2b2cab60b68f8239591884471b8083fc349cf110e07018b18ee3375",
+        "summary.json": "ea71aa6dd14b93e45fb975ebb26335ff0bdc43af0cac240fefc35b3f54afe65f"
+      },
+      "verdict": "FAIL",
+      "batch_counts": {
+        "PASS": 16,
+        "FAIL": 1,
+        "NOT RUN": 7
+      },
+      "issued": 22,
+      "observed": {
+        "started": 22,
+        "committed": 22
+      },
+      "primary_reason": "probe_overlap"
+    },
+    {
+      "run_id": 46561316741,
+      "attempt": 1,
+      "url": "https://github.com/datnv41001/ac/actions/runs/46561316741",
+      "workflow_sha": "71914e000d3fbd1bce674882a3e6b82a4f442856",
+      "runtime": "7695565d16591dd367d392e8fa1c34655aaefcd7",
+      "harness": "5daf479b914721936a7dfe0f3d31eb0a626ce55a",
+      "zip": "artifacts/46561316741.zip",
+      "bytes": 32637,
+      "sha256": "996f192409a5ec8b34ef9d8f0108fc9a87a1bf53aee6ecde1e5be13337d96a17",
+      "members": {
+        "host.json": "ce432373c9ee2a32fe33f8c7fea42d97283af70a148554f41c4b0a9ba893559d",
+        "host.jsonl": "b4868c03516eeb25cbf86749cbf8dfa4d3fa6f8771fde535ec81e84bc8c83455",
+        "matrix.json": "2d01119b1bd985e8727d28343c6f9093f44b363d661501d0b0d70dd883c8d1ad",
+        "postgres.jsonl": "d1f22b38f53fa7eb07682f992482747f4fc5c5d29a102a5214c986cf6eabf27e",
+        "summary.json": "e68b83f12e6cce6d99f4cc8cf8e075054ec90d37a0cf5ef26d4e9230bca37cc7"
+      },
+      "verdict": "FAIL",
+      "batch_counts": {
+        "PASS": 16,
+        "NOT RUN": 8
+      },
+      "issued": 20,
+      "observed": {
+        "started": 20,
+        "committed": 20
+      },
+      "primary_reason": "postgres_telemetry"
+    },
+    {
+      "run_id": 46565638356,
+      "attempt": 1,
+      "url": "https://github.com/datnv41001/ac/actions/runs/46565638356",
+      "workflow_sha": "92bf91dda63b53af35e2109fae9ddc14d25a3a1d",
+      "runtime": "7695565d16591dd367d392e8fa1c34655aaefcd7",
+      "harness": "2d5b4282fc1623b38d60626c0864ff6a959f5202",
+      "zip": "artifacts/46565638356.zip",
+      "bytes": 43976,
+      "sha256": "887b797b0ad8e11c628bdcbe51bb18b99825cb484727c91b6d14eac5ed3d1a36",
+      "members": {
+        "host.json": "b4cb747f442b3afbd79d73939e623302e216826c9bc85eceeff60d560837f99d",
+        "host.jsonl": "52ee91c2b0b3bd2ccca1dd279b8e27bef9685162c969f584ba2c132b8f95c92d",
+        "matrix.json": "5360633a7968cd078d689359989010d72bae8b87a91cdb182b525acc45ae8dc7",
+        "postgres.jsonl": "89528ff928215ceed0030e35a480c7b57e16363b90788a61e89eada47fdd214a",
+        "summary.json": "99db98857ddbdcd15307a0e3bcba11c77f789d3933b4622351093671f270d7d0"
+      },
+      "verdict": "PASS",
+      "batch_counts": {
+        "PASS": 24
+      },
+      "issued": 36,
+      "observed": {
+        "started": 36,
+        "committed": 36
+      },
+      "primary_reason": null
+    }
+  ]
+}
