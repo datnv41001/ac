@@ -4,7 +4,8 @@ from pathlib import Path
 import psycopg
 from psycopg import sql
 from contract import SHA,TREE,Stop,admission,alias,atomic,choose,fixture_catalog,host,matrix,number,probe_overlap,project,require,times
-from diagnostics import StageStop, failure
+from diagnostics import StageStop, failure, record_stop
+from observer import ChildSlot, Observation, observe, step
 from isolation import deny_model
 
 ROOT=Path('/out')
@@ -21,15 +22,24 @@ class API:
         self.p=subprocess.Popen([sys.executable,'-B',str(KIT/'batch_api.py')],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,text=True,bufsize=1)
         self.q=queue.Queue()
         def read():
-            for line in self.p.stdout:self.q.put(line)
-            self.q.put(None)
-        threading.Thread(target=read,daemon=True).start()
-    def rpc(self,cmd,timeout):
+            try:
+                for line in self.p.stdout:self.q.put(line)
+            except (OSError, UnicodeError) as exc:
+                self.q.put(StageStop(failure('rpc',exc)))
+            finally:
+                self.q.put(None)
+        self.reader=threading.Thread(target=read,daemon=True)
+        self.reader.start()
+    def rpc(self,cmd,timeout,health=None):
         if cmd is not None:
-            self.p.stdin.write(json.dumps(cmd)+'\n')
-            self.p.stdin.flush()
+            try:
+                self.p.stdin.write(json.dumps(cmd)+'\n')
+                self.p.stdin.flush()
+            except (OSError,UnicodeError) as exc:
+                raise StageStop(failure('rpc',exc)) from None
         deadline=now()+timeout
         while True:
+            if health is not None:health()
             remain=deadline-now()
             require(remain>0,'rpc_timeout')
             try:
@@ -41,8 +51,12 @@ class API:
                         if not marker.with_name(marker.name.replace('started-','returned-',1)).exists():
                             stamp=marker.read_text('ascii')
                             if stamp:require(now()-float(stamp)<=30,'request_timeout')
+        if isinstance(line,StageStop):raise line
         require(line is not None,'api_exit')
-        reply=json.loads(line)
+        try:
+            reply=json.loads(line)
+        except json.JSONDecodeError as exc:
+            raise StageStop(failure('rpc',exc)) from None
         if isinstance(reply.get('stop'),dict):raise StageStop(reply['stop'])
         return reply
     def close(self):
@@ -50,14 +64,10 @@ class API:
             self.p.terminate()
             try:self.p.wait(3)
             except subprocess.TimeoutExpired:self.p.kill();self.p.wait(2)
-
-def proc_metrics(pid):
-    try:
-        status=dict(line.split(':',1) for line in Path(f'/proc/{pid}/status').read_text().splitlines())
-        ticks=Path(f'/proc/{pid}/stat').read_text().rsplit(')',1)[1].split()
-        return [pid,int(status['VmRSS'].split()[0])*1024,int(status['VmHWM'].split()[0])*1024,
-                (int(ticks[11])+int(ticks[12]))/os.sysconf('SC_CLK_TCK')]
-    except (FileNotFoundError,ProcessLookupError):return None
+        self.reader.join(2)
+        require(not self.reader.is_alive(),'api_exit')
+        self.p.stdout.close()
+        self.p.stdin.close()
 
 def run():
     os.umask(0o077)
@@ -82,8 +92,20 @@ def run():
     save()
     child=None
     stop=threading.Event()
-    error=[]
-    samples=[]
+    observation=Observation()
+    slot=ChildSlot()
+    thread=None
+    pending_cleanup=[]
+    def close_child(api):
+        try:
+            slot.retire(api.p)
+        except Exception:
+            try:
+                api.close()
+            except Exception as cleanup_exc:
+                pending_cleanup.append(failure('cleanup',cleanup_exc))
+            raise
+        api.close()
     stage='authentication'
     try:
         with psycopg.connect(dsn,autocommit=True,connect_timeout=3) as admin:
@@ -115,48 +137,47 @@ def run():
                 perms=admin.execute("select rolsuper,rolbypassrls,has_column_privilege(rolname,'amc_ops.attempts','result','select') from pg_roles where rolname=%s",(role,)).fetchone()
                 require(perms and perms[:2]==(False,False) and (role=='amc_dispatch' or not perms[2]),'role_projection')
                 result['roles'][role]=list(perms)
-        def observe():
-            try:
-                with psycopg.connect(host='127.0.0.1',port=5432,user='lab_observer',password=observer,dbname=db,
-                                     connect_timeout=3,options='-c statement_timeout=1500',autocommit=True) as conn,(ROOT/'postgres.jsonl').open('x') as f:
-                    while not stop.is_set():
-                        t=now()
-                        wal,size,temp=conn.execute("select pg_wal_lsn_diff(pg_current_wal_lsn(),%s)::bigint,pg_database_size(current_database()),temp_bytes from pg_stat_database where datname=current_database()",(lsn,)).fetchone()
-                        atomic(ROOT/'db-counters.json',[wal,temp])
-                        sess=conn.execute('select * from observer.sessions()').fetchall()
-                        state=snapshot()
-                        admission(state['ram'],min(state['free'].values()),size+temp+wal,0)
-                        row=dict(t=t,utc=time.time(),wal=wal,db=size,temp=temp,sessions=sess,
-                                 processes=[v for pid in {1,os.getpid(),*(s[0] for s in sess),*([child.p.pid] if child else [])}
-                                            if (v:=proc_metrics(pid)) is not None])
-                        f.write(json.dumps(row)+'\n');f.flush()
-                        require(not samples or 0<t-samples[-1]<2,'postgres_telemetry')
-                        samples.append(t)
-                        stop.wait(max(0,1-(now()-t)))
-            except Exception:error.append('postgres_telemetry')
-        thread=threading.Thread(target=observe,daemon=True);thread.start()
+        def connect_observer():
+            return psycopg.connect(host='127.0.0.1',port=5432,user='lab_observer',password=observer,dbname=db,
+                                   connect_timeout=3,options='-c statement_timeout=1500',autocommit=True)
+        thread=threading.Thread(target=observe,args=(connect_observer,lsn,ROOT,snapshot,stop,observation,slot),daemon=True)
+        thread.start()
         def gate(render=False):
-            require(not error and samples and now()-samples[-1]<2,'telemetry')
+            observation.snapshot(fresh=True)
             state=snapshot();admission(state['ram'],min(state['free'].values()),0,0,render)
         def spawn():
             api=API()
+            try:
+                slot.register(api.p)
+            except Exception:
+                try:
+                    api.close()
+                except Exception as cleanup_exc:
+                    pending_cleanup.append(failure('cleanup',cleanup_exc))
+                raise
             try:
                 ready=api.rpc(None,12)
                 require(ready.get('ready') and ready['pid']==api.p.pid,'api_health')
                 api.generation=ready['generation']
                 return api
-            except BaseException:api.close();raise
+            except BaseException:
+                try:
+                    close_child(api)
+                except Exception as cleanup_exc:
+                    pending_cleanup.append(failure('cleanup',cleanup_exc))
+                raise
         stage='api_start'
         child=spawn()
         stage='admission'
         start=now()
-        while len([t for t in samples if t>=start])<22:
-            phase(720);require(not error,'postgres_telemetry')
+        while len([t for t in observation.snapshot() if t>=start])<22:
+            phase(720)
             time.sleep(.2)
-        window=[t for t in samples if t>=start]
+        window=[t for t in observation.snapshot(fresh=True) if t>=start]
         require(len(window)>=20 and window[-1]-window[0]>=20 and max(b-a for a,b in zip(window,window[1:]))<2,'preflight_window')
         gate(True);result.update(admitted=True,preflight=[window[0],window[-1]],preflight_span=window[-1]-window[0],schema=26);save()
-        child.close();child=None
+        retiring,child=child,None
+        close_child(retiring)
         from app.main import app
         from pool_lab import lab_client
         from fixture import prepare
@@ -174,37 +195,53 @@ def run():
             stage='fixture'
             b['generation']=child.generation
             b['pid']=child.p.pid
-            base=child.rpc(dict(op='baseline',assets=pairs,clip=b['clip'],probers=probes),25)
+            base=child.rpc(dict(op='baseline',assets=pairs,clip=b['clip'],probers=probes),25,lambda:observation.snapshot(fresh=True))
             require('baseline' in base,'baseline')
             b['probe_scopes']=[alias(obj['tenant']) for obj in probes]
             b['baseline']=[[times(v) for v in pair] for pair in base['baseline']]
             stage='admission'
             gate(True);b.update(issued=b['n'],status='IN PROGRESS',utc=time.time(),began=now());save()
             stage='renderer_request'
-            reply=child.rpc(dict(op='execute'),45)
+            reply=child.rpc(dict(op='execute'),45,lambda:observation.snapshot(fresh=True))
             b['requests']=project(reply,pairs,b['clip'])
             b['probes']=[[times(v) for v in pair] for pair in reply['probes']]
             b['delta_ms']=[[number(v) for v in pair] for pair in reply['delta_ms']]
             probe_overlap(b['requests'],b['probe_scopes'],b['probes'])
             require(len(b['delta_ms'])==len(probes) and all(len(p)==2 and max(p)<=500 for p in b['delta_ms']),'edit_qa')
             gate();b['throughput']=number(reply['throughput']);b['status']='PASS';save()
-            if b['temperature']=='warm':child.close();child=None
+            if b['temperature']=='warm':
+                retiring,child=child,None
+                close_child(retiring)
         result['status']='PASS'
     except Exception as exc:
-        result['diagnostic']=failure(stage,exc)
-        result['reason']=result['diagnostic']['code']
+        record_stop(result,failure(stage,exc))
         result['status']='FAIL' if any(b['issued'] for b in result['batches']) else 'BLOCKED'
     finally:
         try:
-            if child:child.close()
+            if child:close_child(child)
         except Exception as exc:
-            result.update(status='FAIL',reason='cleanup_identity',diagnostic=failure('cleanup',exc))
+            pending_cleanup.append(failure('cleanup',exc))
         stop.set()
-        if 'thread' in locals():thread.join(3)
+        if thread is not None and thread.ident is not None:
+            thread.join(3)
+            if thread.is_alive():
+                try:
+                    with step("join"):
+                        raise Stop("postgres_telemetry")
+                except StageStop as exc:
+                    pending_cleanup.append(exc.receipt)
+        for diagnostic in [*observation.faults(), *pending_cleanup]:
+            record_stop(result,diagnostic)
+        if "diagnostic" in result:
+            result['status']='FAIL' if any(b['issued'] for b in result['batches']) else 'BLOCKED'
         for b in result['batches']:
             if b['status']=='IN PROGRESS':b['status']='FAIL'
-        if error:result.update(status='BLOCKED',reason='postgres_telemetry')
-        save()
+        try:
+            save()
+        except (OSError,ValueError,TypeError):
+            if 'diagnostic' in result:
+                raise StageStop(result['diagnostic']) from None
+            raise
     return int(result['status']!='PASS')
 
 if __name__=='__main__':

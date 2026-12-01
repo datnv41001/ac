@@ -103,6 +103,7 @@ def series_proof(host,doc,series,identity):
             window=[r['t'] for r in rows if first<=r['t']<=last]
             require(window and window[0]==first and window[-1]==last and last-first>=20,'preflight_window')
             for r in rows:
+                require(len(r.get('required_pids',[])) in (3,4) and 'retired_backends' in r,'postgres_telemetry')
                 require(all(len(p)==4 and type(p[0]) is int and p[0]>0 and 0<p[1]<=p[2] and p[3]>=0 for p in r['processes']),'postgres_telemetry')
                 require(r['processes'] and r['sessions'] and min(r['db'],r['temp'],r['wal'])>=0 and r['db']+r['temp']+r['wal']<=2*GIB,'postgres_telemetry')
         else:

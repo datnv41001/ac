@@ -56,6 +56,10 @@ Kiểm thử lịch A trước B, B trước A, render đồng thời, sai scope
 
 [Run 46558198780](https://github.com/datnv41001/ac/actions/runs/46558198780) có 16 batch PASS, một FAIL và bảy NOT RUN. Hai request của batch 17 trả HTTP 200, nhưng cả Edit và QA của B kết thúc trước khi A bắt đầu render. Một trong hai mẫu PostgreSQL trong cửa sổ request cho thấy backend A (7414) chờ advisory lock với B (7409) là blocker. Cận giữ khóa đầu tiên đến commit của A là 1774,50–1775,17 ms; của B là 1077,11–1077,69 ms. Telemetry thiếu định danh khóa và thời điểm bắt đầu/kết thúc chờ. Phạm vi khóa và ảnh hưởng nhân quả đến latency còn mở.
 
+### Chẩn đoán observer
+
+[Xem phân tích run 46561316741 và quy trình đọc receipt](../../docs/evaluation/bounded-operations/cloud-lab/observer-reliability/REVIEW.md). Chạy thêm `test_observer.py` trong lệnh pytest offline ở trên. Nếu thư mục tạm mặc định của Windows thuộc SID khác, truyền `--basetemp` trỏ tới **thư mục mới, chưa tồn tại** trong vùng evidence được phép ghi.
+
 ## Diễn giải kết quả
 
 Cold/warm áp dụng cho process API. OS page cache và PostgreSQL cache tồn tại suốt job, không được flush giữa hai batch. Lock hold là cận suy từ thời gian statement và transaction, observer lấy mẫu có thể bỏ lỡ một wait ngắn. Cùng một VM chạy DB, API và observer nên cạnh tranh CPU là một phần của phép đo. So sánh Windows chỉ sau khi nêu CPU model, quota/affinity, PID, phiên bản, giới hạn disk, cold/warm và cỡ mẫu. Các ngưỡng chỉ áp dụng cho qualification tổng hợp. Kết quả chưa xác lập SLA production.

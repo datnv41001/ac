@@ -167,7 +167,7 @@ class SealEvidence(unittest.TestCase):
         self.series={}
         for name in ('host','postgres'):
             self.series[name]=[dict(t=i,utc=i+1000,**(dict(ram=6*GIB,free=[25*GIB],cpu=20,pgdata=1024) if name=='host' else
-                dict(wal=8,db=1024,temp=0,processes=[[1,10,12,1]],sessions=[[1,None,'active',[],1,0]]))) for i in range(99,221)]
+                dict(wal=8,db=1024,temp=0,required_pids=[1,2,3],retired_backends=[],processes=[[pid,10,12,1] for pid in (1,2,3)],sessions=[[1,None,'active',[],1,0]]))) for i in range(99,221)]
     def check(self):
         for n,data in [('matrix',self.doc),('host',self.host)]:
             (self.root/(n+'.json')).write_text(json.dumps(data))

@@ -1,7 +1,7 @@
 """Host supervisor. Run only in a separately authorized, single-use Linux lab."""
 import json, os, re, secrets, shutil, signal, subprocess, sys, tempfile, threading, time
 from pathlib import Path
-from diagnostics import StageStop,failure
+from diagnostics import StageStop,check,failure,record_stop
 from contract import alias,SHA,TREE,Stop,admission,atomic,host,cgsetting,require
 
 PG='postgres:16.16-alpine@sha256:9d9e487c1bd6413c52ccb3c02f46c8e37fa1e1d1a32a84519eb4e68d0ad1da30'
@@ -79,6 +79,7 @@ def main():
     atomic(out/'host.json',status)
     paths=[runtime,kit,out,tmp,Path('/tmp')]
     prev=host(paths);last=time.monotonic();high=0
+    volume_lock=threading.Lock()
     volume_metrics=False
     recovering=False
     def tick(render=False):
@@ -97,15 +98,19 @@ def main():
             require(s['oom']==prev['oom'],'oom')
             pgseries=out/'postgres.jsonl'
             if pgseries.exists() and not recovering:
+                marker=out/'observer-stop.json'
+                if marker.exists():
+                    raise StageStop(check(json.loads(marker.read_bytes())))
                 require(time.time()-pgseries.stat().st_mtime<2,'postgres_telemetry')
             pgbytes=0
-            if volume_metrics:
-                fields=cmd('docker','exec',pg,'sh','-ec','df -Pk "$PGDATA" | tail -1; du -sk "$PGDATA"',timeout=2).splitlines()
-                s['free']['PGDATA']=int(fields[0].split()[-3])*1024
-                pgbytes=int(fields[1].split()[0])*1024
-                counters=out/'db-counters.json'
-                churn=json.loads(counters.read_text()) if counters.exists() else [0,0]
-                admission(s['ram'],min(s['free'].values()),pgbytes+sum(churn),high)
+            with volume_lock:
+                if volume_metrics:
+                    fields=cmd('docker','exec',pg,'sh','-ec','df -Pk "$PGDATA" | tail -1; du -sk "$PGDATA"',timeout=2).splitlines()
+                    s['free']['PGDATA']=int(fields[0].split()[-3])*1024
+                    pgbytes=int(fields[1].split()[0])*1024
+                    counters=out/'db-counters.json'
+                    churn=json.loads(counters.read_text()) if counters.exists() else [0,0]
+                    admission(s['ram'],min(s['free'].values()),pgbytes+sum(churn),high)
             with (out/'host.jsonl').open('a') as f:
                 f.write(json.dumps(dict(t=t,utc=time.time(),ram=s['ram'],free=list(s['free'].values()),cpu=cpu,pgdata=pgbytes))+'\n')
             prev=s;last=t
@@ -119,9 +124,9 @@ def main():
                 tick()
                 stopped.wait(max(0,1-(time.monotonic()-sample)))
         except Exception as exc:
-            faults.append(str(exc) if type(exc)==Stop else 'host_telemetry_gap')
+            faults.append(failure('admission',exc))
     def guard():
-        if faults:raise Stop(faults[0])
+        if faults:raise StageStop(faults[0])
         require(time.monotonic()-start<2990,'machine_budget')
     watcher=threading.Thread(target=monitor,daemon=True)
     def bounded(args,limit,stdin=None):
@@ -167,7 +172,8 @@ def main():
         sid=re.search(r'^Database system identifier:\s*(\d+)$',ctrl,re.M).group(1)
         cfg=json.loads(cmd('docker','inspect',pg))[0]
         require(cfg['HostConfig']['NetworkMode']=='none' and not cfg['HostConfig']['PortBindings'] and cfg['State']['Running'],'pg_isolation')
-        volume_metrics=True
+        with volume_lock:
+            volume_metrics=True
         guard()
         status.update(phase='renderer',system_id=sid);atomic(out/'host.json',status)
         cmd('docker','create','--name',api,'--label','amc.lab='+label,'--network','container:'+pg,'--pid','container:'+pg,
@@ -186,21 +192,27 @@ def main():
         guard();status.update(status='PASS',phase='complete')
     except BaseException as ex:
         diagnostic=failure(stage,ex)
-        status.update(reason=diagnostic['code'],diagnostic=diagnostic)
+        record_stop(status,diagnostic)
         try:
             if (out/'startup-stop.json').exists():
-                from diagnostics import check
-                status['diagnostic']=check(json.loads((out/'startup-stop.json').read_text()))
-                status['reason']=status['diagnostic']['code']
+                startup=check(json.loads((out/'startup-stop.json').read_text()))
+                if diagnostic['code']=='stage_exit':
+                    status.update(diagnostic=startup,reason=startup['code'])
+                else:
+                    record_stop(status,startup)
             result=json.loads((out/'matrix.json').read_text())
             if result.get('diagnostic') and diagnostic['code']=='stage_exit':
-                from diagnostics import check
-                status['diagnostic']=check(result['diagnostic']);status['reason']=status['diagnostic']['code']
+                source=check(result['diagnostic'])
+                if status['diagnostic']==diagnostic:
+                    status.update(diagnostic=source,reason=source['code'])
+                else:
+                    record_stop(status,source)
             if any(b['issued'] for b in result['batches']):status['status']='FAIL'
         except (OSError,ValueError,Stop,KeyError):pass
     finally:
         recovering=True
-        volume_metrics=False
+        with volume_lock:
+            volume_metrics=False
         recovery_start=time.monotonic()
         resources=[('api','container',api),('postgres','container',pg),('volume','volume',vol),('image','image',image)]
         def recovery_query(*args,timeout=12):
@@ -216,9 +228,10 @@ def main():
         finished=time.monotonic()
         cleaned=cleaned and not watcher.is_alive() and finished-start<=3240
         status.update(cleanup=cleaned,finished=finished,wall_seconds=finished-start,recovery_seconds=finished-recovery_start)
-        if not cleaned and 'diagnostic' not in status:status['diagnostic']=failure('cleanup',Stop('cleanup_identity'))
-        if faults and 'diagnostic' not in status:
-            status['diagnostic']=failure('admission',Stop(faults[0]));status['reason']=status['diagnostic']['code']
+        for fault in faults:
+            record_stop(status,fault)
+        if not cleaned:
+            record_stop(status,failure('cleanup',Stop('cleanup_identity')))
         if not cleaned or (faults and status['status']=='PASS'):
             if status['status']!='FAIL':status['status']='BLOCKED'
         atomic(out/'host.json',status)

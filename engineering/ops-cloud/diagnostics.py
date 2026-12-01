@@ -11,6 +11,15 @@ CODES = set('stage_timeout rpc_timeout request_timeout stage_exit api_exit http_
 SITES = {'batch_api.py','execute.py','fixture.py','launch.py','contract.py','seal.py','proof.py','diagnostics.py'}
 CLASSES = {'Stop','TimeoutExpired','CalledProcessError','AssertionError','ValueError','RuntimeError','OperationalError','PermissionError','OSError','Unknown','None'}
 
+STAGES.update({"observer", "rpc"})
+SITES.add("observer.py")
+CLASSES.update({"KeyError", "IndexError", "FileNotFoundError", "ProcessLookupError",
+                "QueryCanceled", "InterfaceError", "DiskFull", "UnicodeDecodeError", "BrokenPipeError",
+                "TypeError", "TimeoutError", "JSONDecodeError", "DatabaseError", "ProgrammingError"})
+OBSERVER_STEPS = set("connect open counters counters_write sessions resources required_process api_process backend_process "
+                     "confirm_exit freshness write flush close_file close_connection join persist schedule".split())
+
+
 class StageStop(Stop):
     def __init__(self, receipt):
         self.receipt = check(receipt)
@@ -46,6 +55,9 @@ def destination_assertion(exc):
 def check(d):
     fields = {'stage','utc','mono','exit_code','timeout','code','exception','file','line'}
     sites = SITES | {None}
+    if "observer_step" in d:
+        fields.add("observer_step")
+        require(d["stage"] == "observer" and d["observer_step"] in OBSERVER_STEPS, "diagnostic")
     if "substage" in d:
         fields |= {"substage", "http_status", "destination_line"}
         sites = {DESTINATION_FILE, ACCEPTED_FILE}
@@ -65,8 +77,11 @@ def failure(stage, exc):
     if isinstance(exc,StageStop):
         return exc.receipt
     frames=[f for f in traceback.extract_tb(exc.__traceback__) if Path(f.filename).name in SITES]
+    if stage == "observer":
+        frames = [f for f in frames if f.name != "require"]
     where=frames[-1] if frames else None
     code=str(exc) if isinstance(exc,Stop) and str(exc) in CODES else 'internal_error'
+    if stage=='rpc' and code=='internal_error':code='api_exit'
     if isinstance(exc,subprocess.TimeoutExpired):code='stage_timeout'
     if isinstance(exc,subprocess.CalledProcessError):code='stage_exit'
     if stage=='migration' and isinstance(exc,subprocess.CalledProcessError):code='migration'
@@ -77,6 +92,17 @@ def failure(stage, exc):
     return check(dict(stage=stage,utc=time.time(),mono=time.monotonic(),exit_code=getattr(exc,'returncode',None),
                       timeout=code in {'stage_timeout','rpc_timeout','request_timeout','probe_event_timeout','pg_start'},code=code,
                       exception=cls if cls in CLASSES else 'Unknown',file=Path(where.filename).name if where else None,line=where.lineno if where else 0) | detail)
+
+def record_stop(result, diagnostic):
+    """Retain the primary STOP across cleanup and observer shutdown."""
+    diagnostic = check(diagnostic)
+    if "diagnostic" not in result:
+        result.update(diagnostic=diagnostic, reason=diagnostic["code"])
+    elif diagnostic != result["diagnostic"]:
+        others = result.setdefault("secondary_diagnostics", [])
+        if diagnostic not in others:
+            others.append(diagnostic)
+
 
 def progress(path,event,rid):
     require(event in ('started','returned','committed'),'diagnostic')
