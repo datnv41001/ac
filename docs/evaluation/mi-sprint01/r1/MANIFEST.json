@@ -1,0 +1,59 @@
+{
+  "main": "1595cb7ec0dcc966b661d70ad0cfcf31261c9ceb",
+  "tree": "1dd0c1e75b44ea0a6ac83af512d04b3764480c4b",
+  "coverage": {
+    "modules": 49,
+    "logical_roles": 37,
+    "parent_workflows": 24,
+    "layers": 7,
+    "phases": 13,
+    "maturity_levels": 7
+  },
+  "units": {
+    "tile": {
+      "revision": "TILE-r1",
+      "sha256": "3e303b40f9e3ea09f822f2b12c2372d17563e198496952ef6f49240a09406852",
+      "status": "awaiting_chatgpt_review"
+    },
+    "delivery": {
+      "revision": "DELIVERY-r1",
+      "sha256": "8b5601abcf587b4c521e80e7856e6d037c0db80bbdea9216ed8a1366fb922f7b",
+      "status": "awaiting_chatgpt_review"
+    },
+    "counter": {
+      "revision": "COUNTER-r1",
+      "sha256": "02420baf5b39c24dad8c880917e9c5f72d36029abdc3dcbfc92545ab00b108c6",
+      "status": "awaiting_chatgpt_review"
+    },
+    "check": {
+      "revision": "CHECK-r1",
+      "sha256": "950d0a136adfc55adfd586475402851bd97b299f866c090e97b9cbe3bc2424be",
+      "status": "awaiting_chatgpt_review"
+    }
+  },
+  "unit_hash_rule": "UTF-8 section starting with ## heading, LF endings, one trailing LF, no BOM",
+  "archived_case_arms": 8,
+  "checks": [
+    "charter/catalog ID enumeration",
+    "pinned Git tree and file targets",
+    "4 case source/measurement windows and output sections",
+    "8 historical case/arm keys",
+    "tile minimum whole cartons",
+    "bundle readback and SHA-256"
+  ],
+  "runtime_tests_this_round": 0,
+  "new_model_invocations": 0,
+  "new_qualified_ai_units": 0,
+  "business_accepted_units": 0,
+  "files": {
+    "00-KE-HOACH.md": "adbc0a869e7b37d05cbacc7ea36b9878532d4a9978ddb81ebdd8a746e10d0cce",
+    "01-KIEM-KE.md": "d68f578f48d21ad468ee1fee89dd275618bc0a2b2975e12abc4adbfc1aad30b6",
+    "02-NANG-LUC-VA-TAI-SU-DUNG.md": "013a0d47da33a7e3949c3b9e93fd356bcbbdb09d10e6c77fc3bc70293756f92b",
+    "03-WF03-STUDIO.md": "a76b2ff5ac65565f23e343322845889280f2ef7d71371b552a9c92bc96c10e44",
+    "04-CHATGPT-QUALIFICATION.md": "16c142fecb3ded75111187aa199bd8d0bd7d272fce83969d208668dc9e5ff83a",
+    "05-RESTORE.md": "049c68d3bd53dd82ca539db309498d1a9e35fcac4b0a95767b6338017fc7d204",
+    "08-RESTORE-AUTHORITY.md": "4ea08ff07eacd202fc309b4d1810bd9cad3f1280d49c0eb09743a78c7741d5fe",
+    "baseline-RS02.json": "c0e4a9341dfb161f3340d326643319800297d85977ee45ff06191158535c9db1",
+    "inputs-RS01.json": "84720f37065fc9500ae6bfdd90b21d47bab4ab129b0404529c4f7345001a3b51"
+  }
+}

@@ -1,0 +1,470 @@
+[
+  {
+    "version": "wf03-decision-review/1",
+    "origin": "deterministic_candidate",
+    "input": {
+      "kind": "synthetic_rs01_archive",
+      "case": "tile",
+      "digest": "94c68d93a205eb86c34f14bd426b8c020c2e1d65f65af4200f18e4e0ba490336"
+    },
+    "brief_digest": "00d3347be6737ef9351940195f35199a11139803d4d90bd01bbcf1c0bd4cf1a1",
+    "scope": {
+      "product": "Floor tile K18",
+      "audience": "Contractor estimators preparing a tender for a clinic",
+      "region": "Hanoi",
+      "channel": "product enquiry page",
+      "locale": "en",
+      "objective": "Request a project quantity quote",
+      "briefed_action": "Request a project quantity quote"
+    },
+    "claims": [
+      {
+        "kind": "fact",
+        "handle": "S1",
+        "source": {
+          "packet_sha256": "94c68d93a205eb86c34f14bd426b8c020c2e1d65f65af4200f18e4e0ba490336",
+          "handle": "S1",
+          "locator": "docs/evaluation/rs01/packets.json#tile/S1"
+        },
+        "wording": "A carton covers 1.44 square metres; the tender sheet lists 86 square metres before waste.",
+        "qualifiers": [
+          "Whole cartons only. Waste allowance needs estimator approval. Freight is quoted separately."
+        ],
+        "complete_lines": [
+          "A carton covers 1.44 square metres; the tender sheet lists 86 square metres before waste.",
+          "Whole cartons only. Waste allowance needs estimator approval. Freight is quoted separately."
+        ]
+      },
+      {
+        "kind": "observation",
+        "handle": "S2",
+        "source": {
+          "packet_sha256": "94c68d93a205eb86c34f14bd426b8c020c2e1d65f65af4200f18e4e0ba490336",
+          "handle": "S2",
+          "locator": "docs/evaluation/rs01/packets.json#tile/S2"
+        },
+        "wording": "Two of five synthetic tender worksheets list area but omit an allowance.",
+        "qualifiers": [
+          "Synthetic convenience sample; no population estimate."
+        ],
+        "complete_lines": [
+          "Two of five synthetic tender worksheets list area but omit an allowance.",
+          "Synthetic convenience sample; no population estimate."
+        ]
+      }
+    ],
+    "research": {
+      "status": "hold_pending_discriminating_observation",
+      "method": "quantity",
+      "method_origin": "Codex-authored editorial interview method selected deterministically",
+      "hypotheses": [
+        {
+          "kind": "hypothesis",
+          "option": "explain_use",
+          "text": "The estimator cannot translate the stated area into a whole-carton request.",
+          "context_handles": [
+            "S1",
+            "S2"
+          ],
+          "editorial_alternative": "Explain the product in use"
+        },
+        {
+          "kind": "hypothesis",
+          "option": "explain_terms",
+          "text": "The estimator can work out coverage but lacks authority to choose the waste allowance.",
+          "context_handles": [
+            "S1",
+            "S2"
+          ],
+          "editorial_alternative": "Clarify the offer before purchase"
+        }
+      ],
+      "discriminating_question": "Ask the estimator to mark the next line on the tender sheet and identify who can approve it.",
+      "evidence_to_collect": {
+        "audience": "Contractor estimators preparing a tender for a clinic",
+        "channel": "product enquiry page",
+        "unit": "two distinct eligible buying episodes with permission",
+        "record": [
+          "first information sought",
+          "observable next step or hand-off",
+          "contrary episode"
+        ]
+      },
+      "switch_rule": {
+        "if_both_episodes": {
+          "needs a worked quantity example": "propose explain_use for internal review",
+          "waits for approval of the allowance": "propose explain_terms for internal review"
+        },
+        "mixed_missing_or_out_of_scope": "hold and return to the commissioning owner"
+      }
+    },
+    "measurement": {
+      "status": "archive_reference_only",
+      "contract": null,
+      "execution_authorized": false,
+      "legacy_fixture_definition": {
+        "event": "qualified quantity request",
+        "unit": "unique eligible request",
+        "window": "14 days",
+        "deduplication": "one per request ID",
+        "eligibility": "includes the item and the buyer's requested next step"
+      }
+    },
+    "handoff": {
+      "status": "internal_analysis_only",
+      "execution_authorized": false,
+      "next_owner": "Studio editor and independent QA"
+    }
+  },
+  {
+    "version": "wf03-decision-review/1",
+    "origin": "deterministic_candidate",
+    "input": {
+      "kind": "synthetic_rs01_archive",
+      "case": "delivery",
+      "digest": "126efc18f024c05abf8b29c17d67ceee50a149e701319e5a83d9e0b3dff387a9"
+    },
+    "brief_digest": "d91345df6fbb422176a0e707a05dd575614c2c3783c011aadb74708db2213b03",
+    "scope": {
+      "product": "Modular storage rack R7",
+      "audience": "Warehouse buyers arranging delivery to a site with a loading window",
+      "region": "Hai Phong",
+      "channel": "product enquiry page",
+      "locale": "en",
+      "objective": "Submit a delivery-window RFQ",
+      "briefed_action": "Submit a delivery-window RFQ"
+    },
+    "claims": [
+      {
+        "kind": "fact",
+        "handle": "S1",
+        "source": {
+          "packet_sha256": "126efc18f024c05abf8b29c17d67ceee50a149e701319e5a83d9e0b3dff387a9",
+          "handle": "S1",
+          "locator": "docs/evaluation/rs01/packets.json#delivery/S1"
+        },
+        "wording": "The rack is delivered flat packed. The quote form accepts a site window and access note.",
+        "qualifiers": [
+          "Carrier availability requires written confirmation; unloading is excluded."
+        ],
+        "complete_lines": [
+          "The rack is delivered flat packed. The quote form accepts a site window and access note.",
+          "Carrier availability requires written confirmation; unloading is excluded."
+        ]
+      },
+      {
+        "kind": "observation",
+        "handle": "S2",
+        "source": {
+          "packet_sha256": "126efc18f024c05abf8b29c17d67ceee50a149e701319e5a83d9e0b3dff387a9",
+          "handle": "S2",
+          "locator": "docs/evaluation/rs01/packets.json#delivery/S2"
+        },
+        "wording": "Three of six synthetic RFQs requested arrival before noon; none recorded carrier acceptance.",
+        "qualifiers": [
+          "Synthetic convenience sample; no population estimate."
+        ],
+        "complete_lines": [
+          "Three of six synthetic RFQs requested arrival before noon; none recorded carrier acceptance.",
+          "Synthetic convenience sample; no population estimate."
+        ]
+      }
+    ],
+    "research": {
+      "status": "hold_pending_discriminating_observation",
+      "method": "delivery",
+      "method_origin": "Codex-authored editorial interview method selected deterministically",
+      "hypotheses": [
+        {
+          "kind": "hypothesis",
+          "option": "explain_use",
+          "text": "The buyer needs help recording the site's receiving constraints.",
+          "context_handles": [
+            "S1",
+            "S2"
+          ],
+          "editorial_alternative": "Explain the product in use"
+        },
+        {
+          "kind": "hypothesis",
+          "option": "explain_terms",
+          "text": "The buyer has the constraints but needs a carrier's written confirmation before proceeding.",
+          "context_handles": [
+            "S1",
+            "S2"
+          ],
+          "editorial_alternative": "Clarify the offer before purchase"
+        }
+      ],
+      "discriminating_question": "Inspect the last eligible RFQ with permission. Which field stayed blank, and who owned the next step?",
+      "evidence_to_collect": {
+        "audience": "Warehouse buyers arranging delivery to a site with a loading window",
+        "channel": "product enquiry page",
+        "unit": "two distinct eligible buying episodes with permission",
+        "record": [
+          "first information sought",
+          "observable next step or hand-off",
+          "contrary episode"
+        ]
+      },
+      "switch_rule": {
+        "if_both_episodes": {
+          "cannot specify the site access or window": "propose explain_use for internal review",
+          "has supplied access and awaits carrier confirmation": "propose explain_terms for internal review"
+        },
+        "mixed_missing_or_out_of_scope": "hold and return to the commissioning owner"
+      }
+    },
+    "measurement": {
+      "status": "archive_reference_only",
+      "contract": null,
+      "execution_authorized": false,
+      "legacy_fixture_definition": {
+        "event": "qualified delivery RFQ",
+        "unit": "unique eligible request",
+        "window": "10 days",
+        "deduplication": "one per request ID",
+        "eligibility": "includes the item and the buyer's requested next step"
+      }
+    },
+    "handoff": {
+      "status": "internal_analysis_only",
+      "execution_authorized": false,
+      "next_owner": "Studio editor and independent QA"
+    }
+  },
+  {
+    "version": "wf03-decision-review/1",
+    "origin": "deterministic_candidate",
+    "input": {
+      "kind": "synthetic_rs01_archive",
+      "case": "counter",
+      "digest": "48456decd6db0f5eda3c04a5e39499ad635cefdc6d7af8f1e516766bf6ad4770"
+    },
+    "brief_digest": "7b970c010e66ad763cfd443ee0ea72b373792f759a4921a2cc3c9460df3dc63f",
+    "scope": {
+      "product": "Countertop label printer L2",
+      "audience": "Shop supervisors choosing a printer for relabelling returns at a shared counter",
+      "region": "Da Nang",
+      "channel": "product enquiry page",
+      "locale": "en",
+      "objective": "Request a label demonstration",
+      "briefed_action": "Request a label demonstration"
+    },
+    "claims": [
+      {
+        "kind": "fact",
+        "handle": "S1",
+        "source": {
+          "packet_sha256": "48456decd6db0f5eda3c04a5e39499ad635cefdc6d7af8f1e516766bf6ad4770",
+          "handle": "S1",
+          "locator": "docs/evaluation/rs01/packets.json#counter/S1"
+        },
+        "wording": "The device prints a sample from a supplied text file. A sample roll is available at the counter.",
+        "qualifiers": [
+          "Demonstration by appointment. No throughput or compatibility guarantee."
+        ],
+        "complete_lines": [
+          "The device prints a sample from a supplied text file. A sample roll is available at the counter.",
+          "Demonstration by appointment. No throughput or compatibility guarantee."
+        ]
+      },
+      {
+        "kind": "observation",
+        "handle": "S2",
+        "source": {
+          "packet_sha256": "48456decd6db0f5eda3c04a5e39499ad635cefdc6d7af8f1e516766bf6ad4770",
+          "handle": "S2",
+          "locator": "docs/evaluation/rs01/packets.json#counter/S2"
+        },
+        "wording": "Two of four synthetic demo notes mention switching label formats during a shift.",
+        "qualifiers": [
+          "Synthetic convenience sample; no population estimate."
+        ],
+        "complete_lines": [
+          "Two of four synthetic demo notes mention switching label formats during a shift.",
+          "Synthetic convenience sample; no population estimate."
+        ]
+      }
+    ],
+    "research": {
+      "status": "hold_pending_discriminating_observation",
+      "method": "demonstration",
+      "method_origin": "Codex-authored editorial interview method selected deterministically",
+      "hypotheses": [
+        {
+          "kind": "hypothesis",
+          "option": "explain_use",
+          "text": "The supervisor needs to see the supplied text printed during the shift task.",
+          "context_handles": [
+            "S1",
+            "S2"
+          ],
+          "editorial_alternative": "Explain the product in use"
+        },
+        {
+          "kind": "hypothesis",
+          "option": "explain_terms",
+          "text": "The supervisor understands the sample but needs to arrange who attends the appointment.",
+          "context_handles": [
+            "S1",
+            "S2"
+          ],
+          "editorial_alternative": "Clarify the offer before purchase"
+        }
+      ],
+      "discriminating_question": "Walk through the latest demo enquiry. Ask to see the requested sample or the scheduling step that held it up.",
+      "evidence_to_collect": {
+        "audience": "Shop supervisors choosing a printer for relabelling returns at a shared counter",
+        "channel": "product enquiry page",
+        "unit": "two distinct eligible buying episodes with permission",
+        "record": [
+          "first information sought",
+          "observable next step or hand-off",
+          "contrary episode"
+        ]
+      },
+      "switch_rule": {
+        "if_both_episodes": {
+          "first seeks a sample output to inspect": "propose explain_use for internal review",
+          "has a sample and seeks an appointment arrangement": "propose explain_terms for internal review"
+        },
+        "mixed_missing_or_out_of_scope": "hold and return to the commissioning owner"
+      }
+    },
+    "measurement": {
+      "status": "archive_reference_only",
+      "contract": null,
+      "execution_authorized": false,
+      "legacy_fixture_definition": {
+        "event": "confirmed demonstration request",
+        "unit": "unique eligible request",
+        "window": "7 days",
+        "deduplication": "one per request ID",
+        "eligibility": "includes the item and the buyer's requested next step"
+      }
+    },
+    "handoff": {
+      "status": "internal_analysis_only",
+      "execution_authorized": false,
+      "next_owner": "Studio editor and independent QA"
+    }
+  },
+  {
+    "version": "wf03-decision-review/1",
+    "origin": "deterministic_candidate",
+    "input": {
+      "kind": "synthetic_rs01_archive",
+      "case": "check",
+      "digest": "6039326f2daea5ba6575176916ddabc1b1ce20cf971b519fbb4bd2d4a7ea32be"
+    },
+    "brief_digest": "5e0d30054f90af0c8373c5609d2c36aef978c79d83ed256da1bb9d965a1ec482",
+    "scope": {
+      "product": "Compact barcode reader C4",
+      "audience": "Retail purchasing leads comparing readers for receiving stock at the service counter",
+      "region": "Can Tho",
+      "channel": "product enquiry page",
+      "locale": "en",
+      "objective": "Request a side-by-side counter trial",
+      "briefed_action": "Request a side-by-side counter trial"
+    },
+    "claims": [
+      {
+        "kind": "fact",
+        "handle": "S1",
+        "source": {
+          "packet_sha256": "6039326f2daea5ba6575176916ddabc1b1ce20cf971b519fbb4bd2d4a7ea32be",
+          "handle": "S1",
+          "locator": "docs/evaluation/rs01/packets.json#check/S1"
+        },
+        "wording": "The counter kit includes a reader and a printed sample card. Trials use the shop's sample labels.",
+        "qualifiers": [
+          "Host connection must be checked at the trial. No claim about scan speed or error reduction."
+        ],
+        "complete_lines": [
+          "The counter kit includes a reader and a printed sample card. Trials use the shop's sample labels.",
+          "Host connection must be checked at the trial. No claim about scan speed or error reduction."
+        ]
+      },
+      {
+        "kind": "observation",
+        "handle": "S2",
+        "source": {
+          "packet_sha256": "6039326f2daea5ba6575176916ddabc1b1ce20cf971b519fbb4bd2d4a7ea32be",
+          "handle": "S2",
+          "locator": "docs/evaluation/rs01/packets.json#check/S2"
+        },
+        "wording": "In three synthetic enquiry notes, two buyers asked whether a damaged label could be included.",
+        "qualifiers": [
+          "Synthetic convenience sample; no population estimate."
+        ],
+        "complete_lines": [
+          "In three synthetic enquiry notes, two buyers asked whether a damaged label could be included.",
+          "Synthetic convenience sample; no population estimate."
+        ]
+      }
+    ],
+    "research": {
+      "status": "hold_pending_discriminating_observation",
+      "method": "comparison",
+      "method_origin": "Codex-authored editorial interview method selected deterministically",
+      "hypotheses": [
+        {
+          "kind": "hypothesis",
+          "option": "explain_use",
+          "text": "The buyer wants a repeatable comparison with the shop's own label conditions.",
+          "context_handles": [
+            "S1",
+            "S2"
+          ],
+          "editorial_alternative": "Explain the product in use"
+        },
+        {
+          "kind": "hypothesis",
+          "option": "explain_terms",
+          "text": "The buyer has identified the labels but needs to verify the host setup before a trial.",
+          "context_handles": [
+            "S1",
+            "S2"
+          ],
+          "editorial_alternative": "Clarify the offer before purchase"
+        }
+      ],
+      "discriminating_question": "Ask what the buyer would bring to the counter and what they must check before trying the reader.",
+      "evidence_to_collect": {
+        "audience": "Retail purchasing leads comparing readers for receiving stock at the service counter",
+        "channel": "product enquiry page",
+        "unit": "two distinct eligible buying episodes with permission",
+        "record": [
+          "first information sought",
+          "observable next step or hand-off",
+          "contrary episode"
+        ]
+      },
+      "switch_rule": {
+        "if_both_episodes": {
+          "needs a repeatable label comparison": "propose explain_use for internal review",
+          "has the labels and first checks the host setup": "propose explain_terms for internal review"
+        },
+        "mixed_missing_or_out_of_scope": "hold and return to the commissioning owner"
+      }
+    },
+    "measurement": {
+      "status": "archive_reference_only",
+      "contract": null,
+      "execution_authorized": false,
+      "legacy_fixture_definition": {
+        "event": "confirmed comparison request",
+        "unit": "unique eligible request",
+        "window": "21 days",
+        "deduplication": "one per request ID",
+        "eligibility": "includes the item and the buyer's requested next step"
+      }
+    },
+    "handoff": {
+      "status": "internal_analysis_only",
+      "execution_authorized": false,
+      "next_owner": "Studio editor and independent QA"
+    }
+  }
+]

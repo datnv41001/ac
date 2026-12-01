@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**Marketing Intelligence Sprint 01 · chờ ChatGPT review.** [Bốn bản r1, candidate WF-03, kiểm thử và phiếu chấm](docs/evaluation/mi-sprint01/README.md). Công cụ offline đọc manifest hoặc fixture tổng hợp. WF-03 đã duyệt tiếp tục là baseline. Chưa có kết quả holdout hoặc quyết định tăng số work unit.
+
 **Cloud Lab 11 · R60-03 phase 1 PASS.** Independent Technical Reviewer accepted the bounded synthetic renderer at concurrency 1/2. Start with the [certificate and original evidence](docs/evaluation/bounded-operations/cloud-lab/renderer-phase-1/CERTIFICATE.md), then the [three independent workstreams](docs/evaluation/bounded-operations/cloud-lab/renderer-phase-1/ROADMAP.md). Business-accepted work units verified to date: 0. R60-03 production qualification and R71-01 remain OPEN. Restore BLOCKED. Production and Commercial GA NO-GO.
 
 **Lịch sử Cloud Lab · PR #75, CHANGES_REQUESTED.** [Bản sửa LAB-03, bằng chứng offline và quyết định của chủ dịch vụ](docs/evaluation/bounded-operations/cloud-lab/REMEDIATION.md). Điều kiện trước push là xác minh Render.

@@ -1,0 +1,117 @@
+{
+  "cases": [
+    {
+      "name": "empty template",
+      "result": "PASS"
+    },
+    {
+      "name": "partial ledger flags existing overspend",
+      "result": "PASS"
+    },
+    {
+      "name": "partial ledger under cap",
+      "result": "PASS"
+    },
+    {
+      "name": "complete allocation and cumulative labor including rework",
+      "result": "PASS"
+    },
+    {
+      "name": "signed headroom after actual overrun",
+      "result": "PASS"
+    },
+    {
+      "name": "B5 rejects 0",
+      "result": "PASS"
+    },
+    {
+      "name": "B5 rejects 91",
+      "result": "PASS"
+    },
+    {
+      "name": "B5 rejects -1",
+      "result": "PASS"
+    },
+    {
+      "name": "B6 rejects -1",
+      "result": "PASS"
+    },
+    {
+      "name": "C21 rejects -9",
+      "result": "PASS"
+    },
+    {
+      "name": "D22 rejects -10",
+      "result": "PASS"
+    },
+    {
+      "name": "E31 rejects -1",
+      "result": "PASS"
+    },
+    {
+      "name": "B35 rejects -100",
+      "result": "PASS"
+    },
+    {
+      "name": "C35 rejects -0.1",
+      "result": "PASS"
+    },
+    {
+      "name": "C35 rejects 1.01",
+      "result": "PASS"
+    },
+    {
+      "name": "C15 rejects \"abc\"",
+      "result": "PASS"
+    },
+    {
+      "name": "D15 rejects \" \"",
+      "result": "PASS"
+    },
+    {
+      "name": "E27 rejects true",
+      "result": "PASS"
+    },
+    {
+      "name": "B35 rejects \"unknown\"",
+      "result": "PASS"
+    },
+    {
+      "name": "pasted formula \"75\"",
+      "result": "PASS"
+    },
+    {
+      "name": "pasted formula 1/0",
+      "result": "PASS"
+    },
+    {
+      "name": "pasted formula \"\"",
+      "result": "PASS"
+    },
+    {
+      "name": "G22 requires meaningful reference",
+      "result": "PASS"
+    },
+    {
+      "name": "G27 requires meaningful reference",
+      "result": "PASS"
+    },
+    {
+      "name": "G35 requires meaningful reference",
+      "result": "PASS"
+    },
+    {
+      "name": "D35 requires meaningful reference",
+      "result": "PASS"
+    },
+    {
+      "name": "B3 requires meaningful reference",
+      "result": "PASS"
+    },
+    {
+      "name": "zero is legitimate with receipts",
+      "result": "PASS"
+    }
+  ],
+  "total": 28
+}
