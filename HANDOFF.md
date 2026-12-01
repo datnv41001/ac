@@ -1,6 +1,8 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
-**Cloud Lab · PR #75, CHANGES_REQUESTED.** [Bản sửa LAB-03, bằng chứng offline và quyết định của chủ dịch vụ](docs/evaluation/bounded-operations/cloud-lab/REMEDIATION.md). Điều kiện trước push là xác minh Render.
+**Cloud Lab 11 · R60-03 phase 1 PASS.** Independent Technical Reviewer accepted the bounded synthetic renderer at concurrency 1/2. Start with the [certificate and original evidence](docs/evaluation/bounded-operations/cloud-lab/renderer-phase-1/CERTIFICATE.md), then the [three independent workstreams](docs/evaluation/bounded-operations/cloud-lab/renderer-phase-1/ROADMAP.md). Business-accepted work units verified to date: 0. R60-03 production qualification and R71-01 remain OPEN. Restore BLOCKED. Production and Commercial GA NO-GO.
+
+**Lịch sử Cloud Lab · PR #75, CHANGES_REQUESTED.** [Bản sửa LAB-03, bằng chứng offline và quyết định của chủ dịch vụ](docs/evaluation/bounded-operations/cloud-lab/REMEDIATION.md). Điều kiện trước push là xác minh Render.
 
 **Lịch sử LAB-02 · draft cho Independent Review.** Hồ sơ [công bố Renderer trên GitHub Actions](docs/evaluation/bounded-operations/cloud-lab/REVIEW.md) ghim riêng workflow, harness và runtime. Renderer NOT RUN (0/36), Restore BLOCKED, R60-03 và R71-01 OPEN.
 
