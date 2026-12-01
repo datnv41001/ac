@@ -40,6 +40,14 @@
 
 Từ thư mục này, chạy `python -B test_offline.py`. Các adapter có nguồn nội bộ từ fixture của Recovery-02 và instrumentation của Recovery-03. Các test dùng dữ liệu giả lập, bao gồm cả một ma trận đầy đủ trong bộ nhớ. Các kết quả này không cung cấp latency hoặc receipt nghiệp vụ từ renderer.
 
+### Fixture 18 giây và 32 giây
+
+Run [46552810372](https://github.com/datnv41001/ac/actions/runs/46552810372) dừng khi chuẩn bị landing, trước request Renderer đầu tiên. Artifact gốc chỉ ghi `fixture.py:40`. Đối chứng SQLite ở runtime `7695565d` tái hiện HTTP 409 tại `approved_destination` dòng 76 và assertion ở `knowledge_fixtures.py:21`. Brief giáo dục gốc dùng `choose_session`. Chỉ đổi thành RFQ vẫn thiếu đơn vị bán đã duyệt.
+
+Harness tạo brief RFQ mới cho buổi đọc nhịp 18 giây, kèm báo giá tổng hợp theo lượt. Storyboard và landing dùng cùng hành động từ lúc lập brief. Ca khay linh kiện giữ nguyên 32 giây. Harness chuẩn bị cả hai độ dài cho hai tenant và kiểm tra các pin trước vòng cấp request. Diagnostic của assertion landing chỉ ghi substage, mã HTTP khi có response, tên tệp được phép và số dòng.
+
+Để kiểm lại offline, dùng Python cùng dependencies test của runtime đã ghim. Đặt `PYTHONPATH` gồm thư mục harness, checkout runtime và thư mục `tests` của runtime. Đặt `DATABASE_URL=sqlite:///:memory:` và `AMC_DEV_MAILBOX_DIR` trỏ vào thư mục tạm riêng. Từ harness chạy `python -B -m pytest -p no:cacheprovider -p agency_fixtures test_fixture_compatibility.py test_offline.py`. Các phép kiểm dùng API QA và landing thật trên SQLite, mô phỏng publisher và hàng đợi PostgreSQL. Qualification trên hosted runner vẫn cần quyết định riêng.
+
 ## Diễn giải kết quả
 
 Cold/warm áp dụng cho process API. OS page cache và PostgreSQL cache tồn tại suốt job, không được flush giữa hai batch. Lock hold là cận suy từ thời gian statement và transaction, observer lấy mẫu có thể bỏ lỡ một wait ngắn. Cùng một VM chạy DB, API và observer nên cạnh tranh CPU là một phần của phép đo. So sánh Windows chỉ sau khi nêu CPU model, quota/affinity, PID, phiên bản, giới hạn disk, cold/warm và cỡ mẫu. Các ngưỡng chỉ áp dụng cho qualification tổng hợp. Kết quả chưa xác lập SLA production.

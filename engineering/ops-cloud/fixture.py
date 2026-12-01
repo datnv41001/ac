@@ -1,5 +1,5 @@
 """Create two independently approved boards in one brand and a board in a second tenant."""
-import json
+from contract import require
 from uuid import uuid4
 from test_video_storyboard import CASES,start,work
 from test_storyboard_distribution import approved_destination
@@ -10,8 +10,29 @@ from knowledge_fixtures import accepted
 from test_workforce import DATA
 from pool_lab import Lab
 
+def renderer_case(clip):
+    name = {18: "rhythm-class", 32: "index-tray"}[clip]
+    case = next(c for c in CASES if c["id"] == name)
+    if clip == 18:
+        # Commission a new synthetic quotation brief before either manifest is signed.
+        # The pinned landing helper commissions RFQ copy. The original educational brief stays intact.
+        return case | {"buyer_action": "rfq", "objective": "Nhận yêu cầu báo giá " + case["product"],
+                       "kpi": "Số yêu cầu báo giá buổi luyện tập", "unit": "visit", "amount": 90000,
+                       "wording": "Có thẻ nhịp.", "qualifier": "Trong lớp."}
+    return case
+
+
+def check_destination(clip, intent, scope, landing, plan):
+    require(intent["duration_seconds"] == clip and intent["buyer_action"] == plan["buyer_action"] == "rfq"
+            and plan["scope"]["campaign_id"] == scope["campaign_id"]
+            and landing["kind"] == "landing" and landing["plan_id"] == plan["id"]
+            and landing["plan_digest"] == plan["digest"]
+            and landing["manifest"]["id"] == plan["manifests"]["landing"]["id"]
+            and landing["manifest"]["digest"] == plan["manifests"]["landing"]["digest"], "scope_or_pin")
+
+
 def prepare(api,dsn,clip,second):
-    case=next(c for c in CASES if c['id']==('rhythm-class' if clip==18 else 'index-tray'))
+    case = renderer_case(clip)
     lab=Lab(api,dsn,workflow='dynamic-v1')
     try:
         base,owner,buyer,prep,snap,queued=start(lab,case)
@@ -38,6 +59,7 @@ def prepare(api,dsn,clip,second):
             queued2=accepted(api.post(briefs+'/'+brief['id']+'/run',headers=headers,json=dict(workflow='dynamic-v1',registry_workflow=sel['workflow'],budget_microusd=0,knowledge_manifest={'id':ss['id'],'digest':ss['digest']})))
             boards.append(sign(queued2))
         landing_url,landing,plan=approved_destination(lab,base,owner,buyer,prep,snap,qa)
+        check_destination(clip, snap["projection"]["task_intent"], scope, landing, plan)
         brand=lab.owner.execute('select brand_id from campaigns where id=%s',(scope['campaign_id'],)).fetchone()[0]
         return dict(base=base,tenant=owner['tenant'],scope=dict(client_id=lab.cases[0][3],brand_id=brand,campaign_id=scope['campaign_id'],tenant_id=owner['tenant']),
                     headers=headers,qa=qa['headers'],boards=[b|dict(expected_landing_digest=landing['digest'],style='parts') for b in boards],url=landing_url+'/storyboard-distributions')
