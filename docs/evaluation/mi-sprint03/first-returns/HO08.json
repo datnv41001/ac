@@ -1,0 +1,489 @@
+{
+  "case": "HO08",
+  "revision": 1,
+  "cohort": "known_regression",
+  "input_digest": "429fc8549d7614e3acff8ceb58d25e380ab3e2ef443a07a7f2285c922b18ab51",
+  "context": {
+    "manifest": {
+      "kind": "rechecked_manifest",
+      "id": "6435b7fc-5014-4ac5-b509-fe0ee36b86b4",
+      "digest": "dcb59f4f4fd0f85027266f8fb51eb3d72014f8c75e1fb3564e969776c91cf765"
+    },
+    "brief_digest": "14b7cc4ce6ed988dc3c73892f574ec10a79dee3a6a0ea9da5a01ec8ad591e5cb",
+    "role_note": "Quản lý vận hành xác nhận phạm vi; mua hàng so sánh chi phí.",
+    "cta": "Gửi số tủ và tần suất để so sánh báo giá.",
+    "references": {
+      "term": "F2",
+      "episode": "F1",
+      "counter": "F4",
+      "price": "F3"
+    }
+  },
+  "context_digest": "f12640306caa48336470fb03a7f7ed719f03d9c1da1d96a6b4c3fd64ea6e98d7",
+  "card": {
+    "input_digest": "dcb59f4f4fd0f85027266f8fb51eb3d72014f8c75e1fb3564e969776c91cf765",
+    "brief_digest": "14b7cc4ce6ed988dc3c73892f574ec10a79dee3a6a0ea9da5a01ec8ad591e5cb",
+    "observation": {
+      "handle": "F1",
+      "focus": "so giá theo tháng với báo giá theo lần",
+      "code": "price_comparison"
+    },
+    "condition": {
+      "handle": "F2",
+      "qualifier": "Không gồm vệ sinh mặt kính bên trong hoặc tháo thiết bị.",
+      "code": "scope_limit"
+    }
+  },
+  "arms": {
+    "D0": {
+      "schema": "amc.wf03-shadow/2",
+      "manifest": {
+        "kind": "rechecked_manifest",
+        "id": "6435b7fc-5014-4ac5-b509-fe0ee36b86b4",
+        "digest": "dcb59f4f4fd0f85027266f8fb51eb3d72014f8c75e1fb3564e969776c91cf765"
+      },
+      "brief_digest": "14b7cc4ce6ed988dc3c73892f574ec10a79dee3a6a0ea9da5a01ec8ad591e5cb",
+      "claims": [
+        {
+          "kind": "fact",
+          "handle": "F1",
+          "source": {
+            "claim_revision": "070d5708-dbef-4204-9d62-62659be2161f",
+            "source_revision": "56b0cf26-3eea-4031-ad2c-2cfac16fe972",
+            "source_digest": "24ed0366e790a66761832eedd19a597fb1e4f864f41f4f4ab1af41998f39b368",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Ba trong bảy ghi chú so giá theo tháng với báo giá theo lần.",
+          "qualifiers": [
+            "Không có tổng chi phí thực tế hoặc mức độ bẩn được đo."
+          ],
+          "complete_lines": [
+            "Ba trong bảy ghi chú so giá theo tháng với báo giá theo lần.",
+            "Không có tổng chi phí thực tế hoặc mức độ bẩn được đo."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F2",
+          "source": {
+            "claim_revision": "1dd4cbfd-4adf-4749-9d38-759dc261ded3",
+            "source_revision": "b8b32bc9-41eb-41dd-8ddb-6736550335b2",
+            "source_digest": "198261d1b7cdc85d780c14583562b45b519fbaf0c00dbf6289a228ee995c1698",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Đơn giá tham khảo theo lần, phiếu nhận số tủ và tần suất đề xuất.",
+          "qualifiers": [
+            "Không gồm vệ sinh mặt kính bên trong hoặc tháo thiết bị."
+          ],
+          "complete_lines": [
+            "Đơn giá tham khảo theo lần, phiếu nhận số tủ và tần suất đề xuất.",
+            "Không gồm vệ sinh mặt kính bên trong hoặc tháo thiết bị."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F3",
+          "source": {
+            "claim_revision": "392777e9-ea8d-4453-b465-cc83a2c4b977",
+            "source_revision": "0c6c99fc-a6ae-4c8a-93a0-b20758124a59",
+            "source_digest": "4a32ac420041e2138282e0231b765c76661aa4d55abc55b7b5df4c313a068a15",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "VND 185000 / 1 visit (tax included)",
+          "qualifiers": [
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "complete_lines": [
+            "Giá tham khảo: 185.000 VND / 1 lượt, đã gồm thuế.",
+            "Đơn tối thiểu: 2 lượt.",
+            "Áp dụng từ 2 lượt.",
+            "Số lượng đối chiếu: 2 lượt.",
+            "Xác nhận số lượng trước khi đặt."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F4",
+          "source": {
+            "claim_revision": "de196b4f-e531-4298-8957-8baad1cf6cda",
+            "source_revision": "12684f0d-4cd5-4aac-99c0-9623158f6b04",
+            "source_digest": "5386ab7e42ff50889ed19bf753509724510ca06e3c0569760bf589d28904a45d",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Một ghi chú chọn gói theo lần do số lượt phục vụ thay đổi theo mùa.",
+          "qualifiers": [
+            "Chỉ là một lựa chọn đã ghi, không đại diện thị trường."
+          ],
+          "complete_lines": [
+            "Một ghi chú chọn gói theo lần do số lượt phục vụ thay đổi theo mùa.",
+            "Chỉ là một lựa chọn đã ghi, không đại diện thị trường."
+          ]
+        }
+      ],
+      "measurement": {
+        "status": "no_approved_primary",
+        "contract": null,
+        "execution_authorized": false
+      },
+      "studio": {
+        "research": {
+          "buyer_problem": "Cần tìm hiểu điều gì khiến Quản lý vận hành chuỗi quầy đồ uống còn do dự khi chọn Gói vệ sinh định kỳ kính tủ trưng bày?",
+          "research_question": "Trong lần mua gần nhất, Quản lý vận hành chuỗi quầy đồ uống đã so sánh Gói vệ sinh định kỳ kính tủ trưng bày với phương án nào?",
+          "evidence": "Ba trong bảy ghi chú so giá theo tháng với báo giá theo lần. Không có tổng chi phí thực tế hoặc mức độ bẩn được đo.\nĐơn giá tham khảo theo lần, phiếu nhận số tủ và tần suất đề xuất. Không gồm vệ sinh mặt kính bên trong hoặc tháo thiết bị.\nGiá tham khảo: 185.000 VND / 1 lượt, đã gồm thuế. Đơn tối thiểu: 2 lượt. Áp dụng từ 2 lượt. Số lượng đối chiếu: 2 lượt. Xác nhận số lượng trước khi đặt.\nMột ghi chú chọn gói theo lần do số lượt phục vụ thay đổi theo mùa. Chỉ là một lựa chọn đã ghi, không đại diện thị trường.",
+          "hypothesis": "Giả thuyết cần thử: làm rõ điều kiện của Gói vệ sinh định kỳ kính tủ trưng bày giúp Quản lý vận hành chuỗi quầy đồ uống chọn bước tiếp theo."
+        },
+        "strategy": {
+          "positioning": "Đề xuất định vị Gói vệ sinh định kỳ kính tủ trưng bày qua quy cách có thể đối chiếu.",
+          "channel_choice": "web",
+          "rationale": "Thử trên web vì đây là kênh nằm trong phạm vi được duyệt.",
+          "execution": "Soạn hai phiên bản giới thiệu Gói vệ sinh định kỳ kính tủ trưng bày trên web, giữ nguyên điều kiện và đo cùng một hành động."
+        },
+        "measurement": {
+          "test_hypothesis": "So sánh bản trình bày dữ kiện trước và sau lời mời hành động trên cùng nhóm khách.",
+          "measurable_action": "Yêu cầu báo giá",
+          "measurement_method": "Theo dõi số yêu cầu hoàn tất trên lượt vào trang. Đối chiếu mã yêu cầu khi bộ phận phụ trách tiếp nhận."
+        }
+      },
+      "analysis": {
+        "status": "BASELINE",
+        "reason": null,
+        "method": null,
+        "basis": [],
+        "hypotheses": [
+          {
+            "kind": "hypothesis",
+            "text": "Giả thuyết cần thử: làm rõ điều kiện của Gói vệ sinh định kỳ kính tủ trưng bày giúp Quản lý vận hành chuỗi quầy đồ uống chọn bước tiếp theo.",
+            "context": []
+          }
+        ],
+        "question": "Trong lần mua gần nhất, Quản lý vận hành chuỗi quầy đồ uống đã so sánh Gói vệ sinh định kỳ kính tủ trưng bày với phương án nào?",
+        "switch": [],
+        "otherwise": "HOLD"
+      },
+      "handoff": {
+        "status": "internal_analysis_only",
+        "execution_authorized": false,
+        "next_owner": "Studio editor and independent QA"
+      }
+    },
+    "D1": {
+      "schema": "amc.wf03-shadow/2",
+      "manifest": {
+        "kind": "rechecked_manifest",
+        "id": "6435b7fc-5014-4ac5-b509-fe0ee36b86b4",
+        "digest": "dcb59f4f4fd0f85027266f8fb51eb3d72014f8c75e1fb3564e969776c91cf765"
+      },
+      "brief_digest": "14b7cc4ce6ed988dc3c73892f574ec10a79dee3a6a0ea9da5a01ec8ad591e5cb",
+      "claims": [
+        {
+          "kind": "fact",
+          "handle": "F1",
+          "source": {
+            "claim_revision": "070d5708-dbef-4204-9d62-62659be2161f",
+            "source_revision": "56b0cf26-3eea-4031-ad2c-2cfac16fe972",
+            "source_digest": "24ed0366e790a66761832eedd19a597fb1e4f864f41f4f4ab1af41998f39b368",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Ba trong bảy ghi chú so giá theo tháng với báo giá theo lần.",
+          "qualifiers": [
+            "Không có tổng chi phí thực tế hoặc mức độ bẩn được đo."
+          ],
+          "complete_lines": [
+            "Ba trong bảy ghi chú so giá theo tháng với báo giá theo lần.",
+            "Không có tổng chi phí thực tế hoặc mức độ bẩn được đo."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F2",
+          "source": {
+            "claim_revision": "1dd4cbfd-4adf-4749-9d38-759dc261ded3",
+            "source_revision": "b8b32bc9-41eb-41dd-8ddb-6736550335b2",
+            "source_digest": "198261d1b7cdc85d780c14583562b45b519fbaf0c00dbf6289a228ee995c1698",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Đơn giá tham khảo theo lần, phiếu nhận số tủ và tần suất đề xuất.",
+          "qualifiers": [
+            "Không gồm vệ sinh mặt kính bên trong hoặc tháo thiết bị."
+          ],
+          "complete_lines": [
+            "Đơn giá tham khảo theo lần, phiếu nhận số tủ và tần suất đề xuất.",
+            "Không gồm vệ sinh mặt kính bên trong hoặc tháo thiết bị."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F3",
+          "source": {
+            "claim_revision": "392777e9-ea8d-4453-b465-cc83a2c4b977",
+            "source_revision": "0c6c99fc-a6ae-4c8a-93a0-b20758124a59",
+            "source_digest": "4a32ac420041e2138282e0231b765c76661aa4d55abc55b7b5df4c313a068a15",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "VND 185000 / 1 visit (tax included)",
+          "qualifiers": [
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "complete_lines": [
+            "Giá tham khảo: 185.000 VND / 1 lượt, đã gồm thuế.",
+            "Đơn tối thiểu: 2 lượt.",
+            "Áp dụng từ 2 lượt.",
+            "Số lượng đối chiếu: 2 lượt.",
+            "Xác nhận số lượng trước khi đặt."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F4",
+          "source": {
+            "claim_revision": "de196b4f-e531-4298-8957-8baad1cf6cda",
+            "source_revision": "12684f0d-4cd5-4aac-99c0-9623158f6b04",
+            "source_digest": "5386ab7e42ff50889ed19bf753509724510ca06e3c0569760bf589d28904a45d",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Một ghi chú chọn gói theo lần do số lượt phục vụ thay đổi theo mùa.",
+          "qualifiers": [
+            "Chỉ là một lựa chọn đã ghi, không đại diện thị trường."
+          ],
+          "complete_lines": [
+            "Một ghi chú chọn gói theo lần do số lượt phục vụ thay đổi theo mùa.",
+            "Chỉ là một lựa chọn đã ghi, không đại diện thị trường."
+          ]
+        }
+      ],
+      "measurement": {
+        "status": "no_approved_primary",
+        "contract": null,
+        "execution_authorized": false
+      },
+      "studio": {
+        "research": {
+          "buyer_problem": "Cần tìm hiểu điều gì khiến Quản lý vận hành chuỗi quầy đồ uống còn do dự khi chọn Gói vệ sinh định kỳ kính tủ trưng bày?",
+          "research_question": "",
+          "evidence": "Ba trong bảy ghi chú so giá theo tháng với báo giá theo lần. Không có tổng chi phí thực tế hoặc mức độ bẩn được đo.\nĐơn giá tham khảo theo lần, phiếu nhận số tủ và tần suất đề xuất. Không gồm vệ sinh mặt kính bên trong hoặc tháo thiết bị.\nGiá tham khảo: 185.000 VND / 1 lượt, đã gồm thuế. Đơn tối thiểu: 2 lượt. Áp dụng từ 2 lượt. Số lượng đối chiếu: 2 lượt. Xác nhận số lượng trước khi đặt.\nMột ghi chú chọn gói theo lần do số lượt phục vụ thay đổi theo mùa. Chỉ là một lựa chọn đã ghi, không đại diện thị trường.",
+          "hypothesis": ""
+        },
+        "strategy": {
+          "positioning": "Đề xuất định vị Gói vệ sinh định kỳ kính tủ trưng bày qua quy cách có thể đối chiếu.",
+          "channel_choice": "web",
+          "rationale": "Thử trên web vì đây là kênh nằm trong phạm vi được duyệt.",
+          "execution": "Soạn hai phiên bản giới thiệu Gói vệ sinh định kỳ kính tủ trưng bày trên web, giữ nguyên điều kiện và đo cùng một hành động."
+        },
+        "measurement": {
+          "test_hypothesis": "So sánh bản trình bày dữ kiện trước và sau lời mời hành động trên cùng nhóm khách.",
+          "measurable_action": "Yêu cầu báo giá",
+          "measurement_method": "Theo dõi số yêu cầu hoàn tất trên lượt vào trang. Đối chiếu mã yêu cầu khi bộ phận phụ trách tiếp nhận."
+        }
+      },
+      "analysis": {
+        "status": "HOLD",
+        "reason": "unsupported_task_evidence_combination",
+        "method": null,
+        "basis": [],
+        "hypotheses": [],
+        "question": null,
+        "switch": [],
+        "otherwise": "HOLD"
+      },
+      "handoff": {
+        "status": "internal_analysis_only",
+        "execution_authorized": false,
+        "next_owner": "Studio editor and independent QA"
+      }
+    },
+    "D2": {
+      "schema": "amc.wf03-shadow/2",
+      "manifest": {
+        "kind": "rechecked_manifest",
+        "id": "6435b7fc-5014-4ac5-b509-fe0ee36b86b4",
+        "digest": "dcb59f4f4fd0f85027266f8fb51eb3d72014f8c75e1fb3564e969776c91cf765"
+      },
+      "brief_digest": "14b7cc4ce6ed988dc3c73892f574ec10a79dee3a6a0ea9da5a01ec8ad591e5cb",
+      "claims": [
+        {
+          "kind": "fact",
+          "handle": "F1",
+          "source": {
+            "claim_revision": "070d5708-dbef-4204-9d62-62659be2161f",
+            "source_revision": "56b0cf26-3eea-4031-ad2c-2cfac16fe972",
+            "source_digest": "24ed0366e790a66761832eedd19a597fb1e4f864f41f4f4ab1af41998f39b368",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Ba trong bảy ghi chú so giá theo tháng với báo giá theo lần.",
+          "qualifiers": [
+            "Không có tổng chi phí thực tế hoặc mức độ bẩn được đo."
+          ],
+          "complete_lines": [
+            "Ba trong bảy ghi chú so giá theo tháng với báo giá theo lần.",
+            "Không có tổng chi phí thực tế hoặc mức độ bẩn được đo."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F2",
+          "source": {
+            "claim_revision": "1dd4cbfd-4adf-4749-9d38-759dc261ded3",
+            "source_revision": "b8b32bc9-41eb-41dd-8ddb-6736550335b2",
+            "source_digest": "198261d1b7cdc85d780c14583562b45b519fbaf0c00dbf6289a228ee995c1698",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Đơn giá tham khảo theo lần, phiếu nhận số tủ và tần suất đề xuất.",
+          "qualifiers": [
+            "Không gồm vệ sinh mặt kính bên trong hoặc tháo thiết bị."
+          ],
+          "complete_lines": [
+            "Đơn giá tham khảo theo lần, phiếu nhận số tủ và tần suất đề xuất.",
+            "Không gồm vệ sinh mặt kính bên trong hoặc tháo thiết bị."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F3",
+          "source": {
+            "claim_revision": "392777e9-ea8d-4453-b465-cc83a2c4b977",
+            "source_revision": "0c6c99fc-a6ae-4c8a-93a0-b20758124a59",
+            "source_digest": "4a32ac420041e2138282e0231b765c76661aa4d55abc55b7b5df4c313a068a15",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "VND 185000 / 1 visit (tax included)",
+          "qualifiers": [
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "complete_lines": [
+            "Giá tham khảo: 185.000 VND / 1 lượt, đã gồm thuế.",
+            "Đơn tối thiểu: 2 lượt.",
+            "Áp dụng từ 2 lượt.",
+            "Số lượng đối chiếu: 2 lượt.",
+            "Xác nhận số lượng trước khi đặt."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F4",
+          "source": {
+            "claim_revision": "de196b4f-e531-4298-8957-8baad1cf6cda",
+            "source_revision": "12684f0d-4cd5-4aac-99c0-9623158f6b04",
+            "source_digest": "5386ab7e42ff50889ed19bf753509724510ca06e3c0569760bf589d28904a45d",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Một ghi chú chọn gói theo lần do số lượt phục vụ thay đổi theo mùa.",
+          "qualifiers": [
+            "Chỉ là một lựa chọn đã ghi, không đại diện thị trường."
+          ],
+          "complete_lines": [
+            "Một ghi chú chọn gói theo lần do số lượt phục vụ thay đổi theo mùa.",
+            "Chỉ là một lựa chọn đã ghi, không đại diện thị trường."
+          ]
+        }
+      ],
+      "measurement": {
+        "status": "no_approved_primary",
+        "contract": null,
+        "execution_authorized": false
+      },
+      "studio": {
+        "research": {
+          "buyer_problem": "Quản lý vận hành chuỗi quầy đồ uống cần nhận RFQ theo phạm vi và phương án tần suất dịch vụ.",
+          "research_question": "Trong yêu cầu có ghi «so giá theo tháng với báo giá theo lần», điều kiện nào thực sự quyết định lựa chọn? Đối chiếu hai khả năng: Phạm vi và tần suất ổn định trong kỳ so sánh. / Tần suất thay đổi theo kỳ hoặc phạm vi giữa hai báo giá khác nhau.",
+          "evidence": "Ba trong bảy ghi chú so giá theo tháng với báo giá theo lần. Không có tổng chi phí thực tế hoặc mức độ bẩn được đo.\nĐơn giá tham khảo theo lần, phiếu nhận số tủ và tần suất đề xuất. Không gồm vệ sinh mặt kính bên trong hoặc tháo thiết bị.\nGiá tham khảo: 185.000 VND / 1 lượt, đã gồm thuế. Đơn tối thiểu: 2 lượt. Áp dụng từ 2 lượt. Số lượng đối chiếu: 2 lượt. Xác nhận số lượng trước khi đặt.\nMột ghi chú chọn gói theo lần do số lượt phục vụ thay đổi theo mùa. Chỉ là một lựa chọn đã ghi, không đại diện thị trường.",
+          "hypothesis": "Có thể: Phạm vi và tần suất ổn định trong kỳ so sánh.\nCó thể: Tần suất thay đổi theo kỳ hoặc phạm vi giữa hai báo giá khác nhau."
+        },
+        "strategy": {
+          "positioning": "Quản lý vận hành chuỗi quầy đồ uống · Đặt hai phương án báo giá cạnh nhau với cùng phạm vi và kỳ sử dụng; ghi rõ phần phát sinh khi tần suất đổi. Đơn giá tham khảo theo lần, phiếu nhận số tủ và tần suất đề xuất. Không gồm vệ sinh mặt kính bên trong hoặc tháo thiết bị.",
+          "channel_choice": "web",
+          "rationale": "Soạn hai nhánh cho bước «Gửi số tủ và tần suất để so sánh báo giá.». Chỉ dùng nhánh phù hợp sau khi đối chiếu phiếu của người mua.\nGhi nhận: Ba trong bảy ghi chú so giá theo tháng với báo giá theo lần. Không có tổng chi phí thực tế hoặc mức độ bẩn được đo.\nTrường hợp đối chiếu: Một ghi chú chọn gói theo lần do số lượt phục vụ thay đổi theo mùa. Chỉ là một lựa chọn đã ghi, không đại diện thị trường.",
+          "execution": "Nếu phạm vi và tần suất ổn định trong kỳ so sánh. Soạn bảng xin hai báo giá cùng phạm vi, đơn vị và kỳ. Chờ báo giá trước khi tính tổng.\nNếu tần suất thay đổi theo kỳ hoặc phạm vi giữa hai báo giá khác nhau. Xin báo giá theo lần và lịch nhu cầu theo kỳ, đánh dấu hạng mục loại trừ.\nCTA trong brief: Gửi số tủ và tần suất để so sánh báo giá.\nVai trò nghiệp vụ: Quản lý vận hành xác nhận phạm vi; mua hàng so sánh chi phí.\nEditor soạn bản nội bộ. Content chờ QA và quyết định bàn giao có thẩm quyền. Không gồm vệ sinh mặt kính bên trong hoặc tháo thiết bị."
+        },
+        "measurement": {
+          "test_hypothesis": "Chưa có kết quả đo. Đối chiếu định nghĩa và quyền trước khi thiết kế thử nghiệm.",
+          "measurable_action": "Gửi số tủ và tần suất để so sánh báo giá.",
+          "measurement_method": "no_approved_primary — Chưa có KPI chính được duyệt. Chưa cấp quyền đo hoặc báo cáo kết quả."
+        }
+      },
+      "analysis": {
+        "status": "CONDITIONAL_EDITOR_DRAFT",
+        "reason": null,
+        "method": "comparable_cost_vs_flexibility",
+        "basis": [
+          {
+            "role": "supplier_term",
+            "handle": "F2",
+            "quote": "Đơn giá tham khảo theo lần, phiếu nhận số tủ và tần suất đề xuất.",
+            "qualifiers": [
+              "Không gồm vệ sinh mặt kính bên trong hoặc tháo thiết bị."
+            ],
+            "source": {
+              "claim_revision": "1dd4cbfd-4adf-4749-9d38-759dc261ded3",
+              "source_revision": "b8b32bc9-41eb-41dd-8ddb-6736550335b2",
+              "source_digest": "198261d1b7cdc85d780c14583562b45b519fbaf0c00dbf6289a228ee995c1698",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          },
+          {
+            "role": "observed_episode",
+            "handle": "F1",
+            "quote": "Ba trong bảy ghi chú so giá theo tháng với báo giá theo lần.",
+            "qualifiers": [
+              "Không có tổng chi phí thực tế hoặc mức độ bẩn được đo."
+            ],
+            "source": {
+              "claim_revision": "070d5708-dbef-4204-9d62-62659be2161f",
+              "source_revision": "56b0cf26-3eea-4031-ad2c-2cfac16fe972",
+              "source_digest": "24ed0366e790a66761832eedd19a597fb1e4f864f41f4f4ab1af41998f39b368",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          },
+          {
+            "role": "counter_observation",
+            "handle": "F4",
+            "quote": "Một ghi chú chọn gói theo lần do số lượt phục vụ thay đổi theo mùa.",
+            "qualifiers": [
+              "Chỉ là một lựa chọn đã ghi, không đại diện thị trường."
+            ],
+            "source": {
+              "claim_revision": "de196b4f-e531-4298-8957-8baad1cf6cda",
+              "source_revision": "12684f0d-4cd5-4aac-99c0-9623158f6b04",
+              "source_digest": "5386ab7e42ff50889ed19bf753509724510ca06e3c0569760bf589d28904a45d",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          }
+        ],
+        "hypotheses": [
+          {
+            "kind": "hypothesis",
+            "text": "Có thể: Phạm vi và tần suất ổn định trong kỳ so sánh.",
+            "context": [
+              "F1",
+              "F2"
+            ]
+          },
+          {
+            "kind": "hypothesis",
+            "text": "Có thể: Tần suất thay đổi theo kỳ hoặc phạm vi giữa hai báo giá khác nhau.",
+            "context": [
+              "F4",
+              "F2"
+            ]
+          }
+        ],
+        "question": "Trong yêu cầu có ghi «so giá theo tháng với báo giá theo lần», điều kiện nào thực sự quyết định lựa chọn? Đối chiếu hai khả năng: Phạm vi và tần suất ổn định trong kỳ so sánh. / Tần suất thay đổi theo kỳ hoặc phạm vi giữa hai báo giá khác nhau.",
+        "switch": [
+          {
+            "observed": "Phạm vi và tần suất ổn định trong kỳ so sánh.",
+            "editor_action": "Soạn bảng xin hai báo giá cùng phạm vi, đơn vị và kỳ. Chờ báo giá trước khi tính tổng."
+          },
+          {
+            "observed": "Tần suất thay đổi theo kỳ hoặc phạm vi giữa hai báo giá khác nhau.",
+            "editor_action": "Xin báo giá theo lần và lịch nhu cầu theo kỳ, đánh dấu hạng mục loại trừ."
+          }
+        ],
+        "otherwise": "HOLD. Chưa xác định trở ngại nào chi phối quyết định của người mua. Đề nghị đối chiếu phiếu gốc có mã, mục đích, bước đã hoàn tất và người giữ bước tiếp theo. Đầu mối đối chiếu theo brief tổng hợp: Quản lý vận hành xác nhận phạm vi; mua hàng so sánh chi phí. Tiếp tục khi nối được ghi chú với một yêu cầu cụ thể, xác nhận điều kiện áp dụng và chọn được nhánh có bằng chứng."
+      },
+      "handoff": {
+        "status": "internal_analysis_only",
+        "execution_authorized": false,
+        "next_owner": "Studio editor and independent QA"
+      }
+    }
+  }
+}

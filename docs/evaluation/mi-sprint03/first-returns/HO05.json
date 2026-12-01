@@ -1,0 +1,390 @@
+{
+  "case": "HO05",
+  "revision": 2,
+  "cohort": "price_supplement",
+  "input_digest": "97ce5c86704409383c2dd7589e03bf33f0268bccf06bbf4fa436f572a15ca9dd",
+  "context": {
+    "manifest": {
+      "kind": "rechecked_manifest",
+      "id": "866496e9-1bc4-4d83-8ac5-29399ed898f0",
+      "digest": "266b524a341634e67715b70bfe4f9703bfcaeedbf6c1bf729c1980aa5b2c4880"
+    },
+    "brief_digest": "1316a65492121db380719bc5ef3801f8b8e5daef8c9be0485ca223c9abd75e6f",
+    "role_note": "Trưởng ca mô tả quy trình; quản trị thiết bị xác nhận kết nối.",
+    "cta": "Đặt lịch demo và cung cấp danh sách đơn mô phỏng.",
+    "references": {
+      "term": "F1",
+      "episode": "F4",
+      "counter": "F2",
+      "price": "F3"
+    }
+  },
+  "context_digest": "4ec7226f08e73ee209f642ec154cd20b160d400b15cb8bdc6a579e1dcc2f0d85",
+  "card": {
+    "input_digest": "266b524a341634e67715b70bfe4f9703bfcaeedbf6c1bf729c1980aa5b2c4880",
+    "brief_digest": "1316a65492121db380719bc5ef3801f8b8e5daef8c9be0485ca223c9abd75e6f",
+    "observation": {
+      "handle": "F4",
+      "focus": "đổi thứ tự ưu tiên món",
+      "code": "operation_change"
+    },
+    "condition": {
+      "handle": "F1",
+      "qualifier": "Chỉ kiểm kết nối với màn hình và thiết bị mẫu đã đăng ký.",
+      "code": "technical_check"
+    }
+  },
+  "arms": {
+    "D0": {
+      "schema": "amc.wf03-shadow/2",
+      "manifest": {
+        "kind": "rechecked_manifest",
+        "id": "866496e9-1bc4-4d83-8ac5-29399ed898f0",
+        "digest": "266b524a341634e67715b70bfe4f9703bfcaeedbf6c1bf729c1980aa5b2c4880"
+      },
+      "brief_digest": "1316a65492121db380719bc5ef3801f8b8e5daef8c9be0485ca223c9abd75e6f",
+      "claims": [
+        {
+          "kind": "fact",
+          "handle": "F1",
+          "source": {
+            "claim_revision": "3e5ef137-90f9-42ec-80bd-01e5c3cfae8c",
+            "source_revision": "624ba661-6798-4122-95a1-ad13b6417302",
+            "source_digest": "067fdec8c63ef950b7959199a09baef612cfd83c5619e2c5d0c42152eef39938",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Demo sử dụng danh sách đơn mô phỏng do quầy chuẩn bị.",
+          "qualifiers": [
+            "Chỉ kiểm kết nối với màn hình và thiết bị mẫu đã đăng ký."
+          ],
+          "complete_lines": [
+            "Demo sử dụng danh sách đơn mô phỏng do quầy chuẩn bị.",
+            "Chỉ kiểm kết nối với màn hình và thiết bị mẫu đã đăng ký."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F2",
+          "source": {
+            "claim_revision": "892d44e7-9af6-4c49-bc6e-941a130c607c",
+            "source_revision": "b7e1dc8e-c0e3-4d32-8344-6254c89819c1",
+            "source_digest": "c7ed3bd13986464650ac79be128b11ff1071fb1b5033a2d5c90391faa116a8aa",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Một ghi chú đã có thứ tự đúng nhưng người phụ trách vẫn chưa biết màn hình quầy có nhận được cập nhật.",
+          "qualifiers": [
+            "Chưa có phép thử xác nhận kết nối."
+          ],
+          "complete_lines": [
+            "Một ghi chú đã có thứ tự đúng nhưng người phụ trách vẫn chưa biết màn hình quầy có nhận được cập nhật.",
+            "Chưa có phép thử xác nhận kết nối."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F3",
+          "source": {
+            "claim_revision": "8d6d8cfa-f4d1-401d-9149-686d88b65160",
+            "source_revision": "23ae6806-eb64-479d-a538-3cccfc3d88d8",
+            "source_digest": "89d517e4e34be7c3f713b68c61f7a594558ff47a4c37354a18fdbf8a9a462ff4",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "VND 390000 / 1 visit (tax included)",
+          "qualifiers": [
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "complete_lines": [
+            "Giá tham khảo: 390.000 VND / 1 lượt, đã gồm thuế.",
+            "Đơn tối thiểu: 1 lượt.",
+            "Áp dụng từ 1 lượt.",
+            "Số lượng đối chiếu: 1 lượt.",
+            "Xác nhận số lượng trước khi đặt."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F4",
+          "source": {
+            "claim_revision": "ba6885ff-33f7-4966-a753-abca23043dc3",
+            "source_revision": "06b39ebb-f358-4e2c-bdc3-aa57606b9b23",
+            "source_digest": "39a7b6d3edb58c8d6bd9cb8b465a5e30798d7328253115d1178293ceee548b4d",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Ba trong tám ghi chú ca nhắc đến đổi thứ tự ưu tiên món khi có yêu cầu gấp.",
+          "qualifiers": [
+            "Không ghi thời gian xử lý hoặc kết quả kết nối."
+          ],
+          "complete_lines": [
+            "Ba trong tám ghi chú ca nhắc đến đổi thứ tự ưu tiên món khi có yêu cầu gấp.",
+            "Không ghi thời gian xử lý hoặc kết quả kết nối."
+          ]
+        }
+      ],
+      "measurement": {
+        "status": "approved_definition_only",
+        "contract": {
+          "version": "appointment-measurement/1",
+          "business_outcome": "appointment.confirmed_per_requested",
+          "window_days": 10,
+          "owner_role": "service_operations",
+          "numerator": {
+            "event": "confirmed",
+            "eligibility": "staff_confirmation_with_scheduled_time"
+          },
+          "denominator": {
+            "event": "requested",
+            "eligibility": "valid_service_request_with_consent"
+          },
+          "window": "rolling_utc_(start,end]_denominator_cohort",
+          "unit": "ratio",
+          "aggregation": "distinct_appointment_id",
+          "cancellations": "retain_prior_eligible_events_report_separately",
+          "refunds": "not_a_monetary_outcome",
+          "missing_attribution": "include_and_report_separately",
+          "reconciliation": "join_authorized_lifecycle_receipts_by_plan_and_appointment_id",
+          "id": "4e0d52ea-3932-4626-be31-209ae0c4c90e",
+          "revision": 1,
+          "digest": "53c627a45fffc85970405e918969876c5ae05c7781c1831cd2a597ea11b1bfb3"
+        },
+        "execution_authorized": false
+      },
+      "studio": {
+        "research": {
+          "buyer_problem": "Cần tìm hiểu điều gì khiến Trưởng ca phục vụ nhà hàng còn do dự khi chọn Dịch vụ demo bảng điều phối thứ tự lấy món?",
+          "research_question": "Trong lần mua gần nhất, Trưởng ca phục vụ nhà hàng đã so sánh Dịch vụ demo bảng điều phối thứ tự lấy món với phương án nào?",
+          "evidence": "Demo sử dụng danh sách đơn mô phỏng do quầy chuẩn bị. Chỉ kiểm kết nối với màn hình và thiết bị mẫu đã đăng ký.\nMột ghi chú đã có thứ tự đúng nhưng người phụ trách vẫn chưa biết màn hình quầy có nhận được cập nhật. Chưa có phép thử xác nhận kết nối.\nGiá tham khảo: 390.000 VND / 1 lượt, đã gồm thuế. Đơn tối thiểu: 1 lượt. Áp dụng từ 1 lượt. Số lượng đối chiếu: 1 lượt. Xác nhận số lượng trước khi đặt.\nBa trong tám ghi chú ca nhắc đến đổi thứ tự ưu tiên món khi có yêu cầu gấp. Không ghi thời gian xử lý hoặc kết quả kết nối.",
+          "hypothesis": "Giả thuyết cần thử: làm rõ điều kiện của Dịch vụ demo bảng điều phối thứ tự lấy món giúp Trưởng ca phục vụ nhà hàng chọn bước tiếp theo."
+        },
+        "strategy": {
+          "positioning": "Đề xuất định vị Dịch vụ demo bảng điều phối thứ tự lấy món qua quy cách có thể đối chiếu.",
+          "channel_choice": "web",
+          "rationale": "Thử trên web vì đây là kênh nằm trong phạm vi được duyệt.",
+          "execution": "Soạn hai phiên bản giới thiệu Dịch vụ demo bảng điều phối thứ tự lấy món trên web, giữ nguyên điều kiện và đo cùng một hành động."
+        },
+        "measurement": {
+          "test_hypothesis": "So sánh bản trình bày dữ kiện trước và sau lời mời hành động trên cùng nhóm khách.",
+          "measurable_action": "Gửi đề nghị hẹn",
+          "measurement_method": "KPI chính trong 10 ngày: số lịch do nhân sự xác nhận trên số yêu cầu đặt lịch hợp lệ. Vận hành dịch vụ đối soát mỗi mã hẹn một lần. Giữ các sự kiện đủ điều kiện trước khi hủy. Tách hủy, vắng mặt và thiếu nguồn; hoàn tiền không đổi tỷ lệ."
+        }
+      },
+      "analysis": {
+        "status": "BASELINE",
+        "reason": null,
+        "method": null,
+        "basis": [],
+        "hypotheses": [
+          {
+            "kind": "hypothesis",
+            "text": "Giả thuyết cần thử: làm rõ điều kiện của Dịch vụ demo bảng điều phối thứ tự lấy món giúp Trưởng ca phục vụ nhà hàng chọn bước tiếp theo.",
+            "context": []
+          }
+        ],
+        "question": "Trong lần mua gần nhất, Trưởng ca phục vụ nhà hàng đã so sánh Dịch vụ demo bảng điều phối thứ tự lấy món với phương án nào?",
+        "switch": [],
+        "otherwise": "HOLD"
+      },
+      "handoff": {
+        "status": "internal_analysis_only",
+        "execution_authorized": false,
+        "next_owner": "Studio editor and independent QA"
+      }
+    },
+    "D1": {
+      "schema": "amc.wf03-shadow/2",
+      "manifest": {
+        "kind": "rechecked_manifest",
+        "id": "866496e9-1bc4-4d83-8ac5-29399ed898f0",
+        "digest": "266b524a341634e67715b70bfe4f9703bfcaeedbf6c1bf729c1980aa5b2c4880"
+      },
+      "brief_digest": "1316a65492121db380719bc5ef3801f8b8e5daef8c9be0485ca223c9abd75e6f",
+      "claims": [
+        {
+          "kind": "fact",
+          "handle": "F1",
+          "source": {
+            "claim_revision": "3e5ef137-90f9-42ec-80bd-01e5c3cfae8c",
+            "source_revision": "624ba661-6798-4122-95a1-ad13b6417302",
+            "source_digest": "067fdec8c63ef950b7959199a09baef612cfd83c5619e2c5d0c42152eef39938",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Demo sử dụng danh sách đơn mô phỏng do quầy chuẩn bị.",
+          "qualifiers": [
+            "Chỉ kiểm kết nối với màn hình và thiết bị mẫu đã đăng ký."
+          ],
+          "complete_lines": [
+            "Demo sử dụng danh sách đơn mô phỏng do quầy chuẩn bị.",
+            "Chỉ kiểm kết nối với màn hình và thiết bị mẫu đã đăng ký."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F2",
+          "source": {
+            "claim_revision": "892d44e7-9af6-4c49-bc6e-941a130c607c",
+            "source_revision": "b7e1dc8e-c0e3-4d32-8344-6254c89819c1",
+            "source_digest": "c7ed3bd13986464650ac79be128b11ff1071fb1b5033a2d5c90391faa116a8aa",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Một ghi chú đã có thứ tự đúng nhưng người phụ trách vẫn chưa biết màn hình quầy có nhận được cập nhật.",
+          "qualifiers": [
+            "Chưa có phép thử xác nhận kết nối."
+          ],
+          "complete_lines": [
+            "Một ghi chú đã có thứ tự đúng nhưng người phụ trách vẫn chưa biết màn hình quầy có nhận được cập nhật.",
+            "Chưa có phép thử xác nhận kết nối."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F3",
+          "source": {
+            "claim_revision": "8d6d8cfa-f4d1-401d-9149-686d88b65160",
+            "source_revision": "23ae6806-eb64-479d-a538-3cccfc3d88d8",
+            "source_digest": "89d517e4e34be7c3f713b68c61f7a594558ff47a4c37354a18fdbf8a9a462ff4",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "VND 390000 / 1 visit (tax included)",
+          "qualifiers": [
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "complete_lines": [
+            "Giá tham khảo: 390.000 VND / 1 lượt, đã gồm thuế.",
+            "Đơn tối thiểu: 1 lượt.",
+            "Áp dụng từ 1 lượt.",
+            "Số lượng đối chiếu: 1 lượt.",
+            "Xác nhận số lượng trước khi đặt."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F4",
+          "source": {
+            "claim_revision": "ba6885ff-33f7-4966-a753-abca23043dc3",
+            "source_revision": "06b39ebb-f358-4e2c-bdc3-aa57606b9b23",
+            "source_digest": "39a7b6d3edb58c8d6bd9cb8b465a5e30798d7328253115d1178293ceee548b4d",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Ba trong tám ghi chú ca nhắc đến đổi thứ tự ưu tiên món khi có yêu cầu gấp.",
+          "qualifiers": [
+            "Không ghi thời gian xử lý hoặc kết quả kết nối."
+          ],
+          "complete_lines": [
+            "Ba trong tám ghi chú ca nhắc đến đổi thứ tự ưu tiên món khi có yêu cầu gấp.",
+            "Không ghi thời gian xử lý hoặc kết quả kết nối."
+          ]
+        }
+      ],
+      "measurement": {
+        "status": "approved_definition_only",
+        "contract": {
+          "version": "appointment-measurement/1",
+          "business_outcome": "appointment.confirmed_per_requested",
+          "window_days": 10,
+          "owner_role": "service_operations",
+          "numerator": {
+            "event": "confirmed",
+            "eligibility": "staff_confirmation_with_scheduled_time"
+          },
+          "denominator": {
+            "event": "requested",
+            "eligibility": "valid_service_request_with_consent"
+          },
+          "window": "rolling_utc_(start,end]_denominator_cohort",
+          "unit": "ratio",
+          "aggregation": "distinct_appointment_id",
+          "cancellations": "retain_prior_eligible_events_report_separately",
+          "refunds": "not_a_monetary_outcome",
+          "missing_attribution": "include_and_report_separately",
+          "reconciliation": "join_authorized_lifecycle_receipts_by_plan_and_appointment_id",
+          "id": "4e0d52ea-3932-4626-be31-209ae0c4c90e",
+          "revision": 1,
+          "digest": "53c627a45fffc85970405e918969876c5ae05c7781c1831cd2a597ea11b1bfb3"
+        },
+        "execution_authorized": false
+      },
+      "studio": {
+        "research": {
+          "buyer_problem": "Cần tìm hiểu điều gì khiến Trưởng ca phục vụ nhà hàng còn do dự khi chọn Dịch vụ demo bảng điều phối thứ tự lấy món?",
+          "research_question": "Ghi chú có đoạn “đổi thứ tự ưu tiên món”. Ở lần gần nhất, người thao tác dùng đầu vào nào và dừng ở bước nào? Họ còn cần quan sát thao tác hay kiểm chứng điều gì trước khi quyết định?",
+          "evidence": "Demo sử dụng danh sách đơn mô phỏng do quầy chuẩn bị. Chỉ kiểm kết nối với màn hình và thiết bị mẫu đã đăng ký.\nMột ghi chú đã có thứ tự đúng nhưng người phụ trách vẫn chưa biết màn hình quầy có nhận được cập nhật. Chưa có phép thử xác nhận kết nối.\nGiá tham khảo: 390.000 VND / 1 lượt, đã gồm thuế. Đơn tối thiểu: 1 lượt. Áp dụng từ 1 lượt. Số lượng đối chiếu: 1 lượt. Xác nhận số lượng trước khi đặt.\nBa trong tám ghi chú ca nhắc đến đổi thứ tự ưu tiên món khi có yêu cầu gấp. Không ghi thời gian xử lý hoặc kết quả kết nối.",
+          "hypothesis": "Người mua có thể cần xem các bước thao tác.\nNgười mua có thể đã hiểu thao tác nhưng cần xác minh cấu hình tương thích."
+        },
+        "strategy": {
+          "positioning": "Đề xuất định vị Dịch vụ demo bảng điều phối thứ tự lấy món qua quy cách có thể đối chiếu.",
+          "channel_choice": "web",
+          "rationale": "Thử trên web vì đây là kênh nằm trong phạm vi được duyệt.",
+          "execution": "Soạn hai phiên bản giới thiệu Dịch vụ demo bảng điều phối thứ tự lấy món trên web, giữ nguyên điều kiện và đo cùng một hành động."
+        },
+        "measurement": {
+          "test_hypothesis": "So sánh bản trình bày dữ kiện trước và sau lời mời hành động trên cùng nhóm khách.",
+          "measurable_action": "Gửi đề nghị hẹn",
+          "measurement_method": "KPI chính trong 10 ngày: số lịch do nhân sự xác nhận trên số yêu cầu đặt lịch hợp lệ. Vận hành dịch vụ đối soát mỗi mã hẹn một lần. Giữ các sự kiện đủ điều kiện trước khi hủy. Tách hủy, vắng mặt và thiếu nguồn; hoàn tiền không đổi tỷ lệ."
+        }
+      },
+      "analysis": {
+        "status": "RESEARCH_ONLY",
+        "reason": null,
+        "method": "observed_use_vs_technical_fit",
+        "basis": [
+          {
+            "role": "coded_observation",
+            "handle": "F4",
+            "quote": "Ba trong tám ghi chú ca nhắc đến đổi thứ tự ưu tiên món khi có yêu cầu gấp.",
+            "source": {
+              "claim_revision": "ba6885ff-33f7-4966-a753-abca23043dc3",
+              "source_revision": "06b39ebb-f358-4e2c-bdc3-aa57606b9b23",
+              "source_digest": "39a7b6d3edb58c8d6bd9cb8b465a5e30798d7328253115d1178293ceee548b4d",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          },
+          {
+            "role": "commercial_boundary",
+            "handle": "F1",
+            "quote": "Chỉ kiểm kết nối với màn hình và thiết bị mẫu đã đăng ký.",
+            "source": {
+              "claim_revision": "3e5ef137-90f9-42ec-80bd-01e5c3cfae8c",
+              "source_revision": "624ba661-6798-4122-95a1-ad13b6417302",
+              "source_digest": "067fdec8c63ef950b7959199a09baef612cfd83c5619e2c5d0c42152eef39938",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          }
+        ],
+        "hypotheses": [
+          {
+            "kind": "hypothesis",
+            "text": "Người mua có thể cần xem các bước thao tác.",
+            "context": [
+              "F4",
+              "F1"
+            ]
+          },
+          {
+            "kind": "hypothesis",
+            "text": "Người mua có thể đã hiểu thao tác nhưng cần xác minh cấu hình tương thích.",
+            "context": [
+              "F4",
+              "F1"
+            ]
+          }
+        ],
+        "question": "Ghi chú có đoạn “đổi thứ tự ưu tiên món”. Ở lần gần nhất, người thao tác dùng đầu vào nào và dừng ở bước nào? Họ còn cần quan sát thao tác hay kiểm chứng điều gì trước khi quyết định?",
+        "switch": [
+          {
+            "observed": "Thao tác bị vướng với cấu hình đã xác minh",
+            "editor_action": "Soạn hướng dẫn theo thứ tự thao tác cho buổi demo."
+          },
+          {
+            "observed": "Đã hiểu thao tác nhưng chưa kiểm tương thích đầu vào",
+            "editor_action": "Đề nghị phép thử có kiểm soát với mẫu và cấu hình được phép; giữ mọi cam kết kết quả."
+          }
+        ],
+        "otherwise": "HOLD"
+      },
+      "handoff": {
+        "status": "internal_analysis_only",
+        "execution_authorized": false,
+        "next_owner": "Studio editor and independent QA"
+      }
+    }
+  }
+}

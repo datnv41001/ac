@@ -1,0 +1,607 @@
+{
+  "case": "HO01",
+  "revision": 1,
+  "cohort": "known_regression",
+  "input_digest": "36ae44878dffdd46b7f2dd309eb2ed0a8513d58f0bafa1c8385f24bf6e792de4",
+  "context": {
+    "manifest": {
+      "kind": "rechecked_manifest",
+      "id": "6c498cfc-3614-4727-adf0-1359dc5b865d",
+      "digest": "563d9b46f0b75b7f02381f98fbec0030b04bdd1593f1524a6a74bcc586ba2cc8"
+    },
+    "brief_digest": "89b7e3b963a910765af25889689b837379b570850edea9cb4d0140e732ed302e",
+    "role_note": "Trưởng nhóm đề xuất; kỹ thuật viên xác minh kết nối.",
+    "cta": "Đặt lịch demo và ghi mã thiết bị.",
+    "references": {
+      "term": "F3",
+      "episode": "F2",
+      "counter": "F1",
+      "price": "F4"
+    }
+  },
+  "context_digest": "b8e8db94087d47a5794ba7d27f88aee622ca09b42bdbf252b57c46c47069b540",
+  "card": {
+    "input_digest": "563d9b46f0b75b7f02381f98fbec0030b04bdd1593f1524a6a74bcc586ba2cc8",
+    "brief_digest": "89b7e3b963a910765af25889689b837379b570850edea9cb4d0140e732ed302e",
+    "observation": {
+      "handle": "F2",
+      "focus": "đổi vị trí cảm biến",
+      "code": "operation_change"
+    },
+    "condition": {
+      "handle": "F3",
+      "qualifier": "Chỉ kiểm tra kết nối với thiết bị được mang tới.",
+      "code": "technical_check"
+    }
+  },
+  "arms": {
+    "D0": {
+      "schema": "amc.wf03-shadow/2",
+      "manifest": {
+        "kind": "rechecked_manifest",
+        "id": "6c498cfc-3614-4727-adf0-1359dc5b865d",
+        "digest": "563d9b46f0b75b7f02381f98fbec0030b04bdd1593f1524a6a74bcc586ba2cc8"
+      },
+      "brief_digest": "89b7e3b963a910765af25889689b837379b570850edea9cb4d0140e732ed302e",
+      "claims": [
+        {
+          "kind": "fact",
+          "handle": "F1",
+          "source": {
+            "claim_revision": "045851f1-e273-490d-be84-082e6798b789",
+            "source_revision": "8b7479bd-99d1-4776-9179-b8ca5a99dc73",
+            "source_digest": "60efc13cec0fe85a1d929297bb6f1815420980d588695d8f6e37ea1673214ead",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Một ghi chú khác cho biết người dùng đã xem được màn hình nhưng vẫn muốn hỏi quy trình chuyển vị trí.",
+          "qualifiers": [
+            "Không chứng minh nguyên nhân của các ghi chú còn lại."
+          ],
+          "complete_lines": [
+            "Một ghi chú khác cho biết người dùng đã xem được màn hình nhưng vẫn muốn hỏi quy trình chuyển vị trí.",
+            "Không chứng minh nguyên nhân của các ghi chú còn lại."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F2",
+          "source": {
+            "claim_revision": "13299c4b-6ddc-4bc1-b40b-ea6cc9016d25",
+            "source_revision": "109c095b-f78f-4bf1-99e0-eab21f89ed04",
+            "source_digest": "646757ceba763967c8b09fd67b37ae40080c0422d393da75fa72e07d6ea5a72d",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Ba trong năm ghi chú thử nghiệm nhắc đến đổi vị trí cảm biến trước khi đọc số liệu.",
+          "qualifiers": [
+            "Mẫu tổng hợp nhỏ; không ghi kết quả kết nối."
+          ],
+          "complete_lines": [
+            "Ba trong năm ghi chú thử nghiệm nhắc đến đổi vị trí cảm biến trước khi đọc số liệu.",
+            "Mẫu tổng hợp nhỏ; không ghi kết quả kết nối."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F3",
+          "source": {
+            "claim_revision": "b642250c-b0f3-43a6-9ee1-d6df33506664",
+            "source_revision": "5e24b756-d5b2-4e63-8df3-e5452145cb49",
+            "source_digest": "265ca5fb6fda7d8ca962ad3e2b9efc5a874928d6b2e0040ed78c405e773634b8",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Buổi demo ghi mã thiết bị và vị trí theo dõi.",
+          "qualifiers": [
+            "Chỉ kiểm tra kết nối với thiết bị được mang tới."
+          ],
+          "complete_lines": [
+            "Buổi demo ghi mã thiết bị và vị trí theo dõi.",
+            "Chỉ kiểm tra kết nối với thiết bị được mang tới."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F4",
+          "source": {
+            "claim_revision": "bebd7c69-fd73-4df1-a2cf-58564395f90e",
+            "source_revision": "1f9ab9b4-6e4e-45b4-b094-fe0eef850546",
+            "source_digest": "1abe88d79dbe106e39f9b13666769076791a548173a867fd0a6de3020bb61e59",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "VND 450000 / 1 visit (tax included)",
+          "qualifiers": [
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "complete_lines": [
+            "Giá tham khảo: 450.000 VND / 1 lượt, đã gồm thuế.",
+            "Đơn tối thiểu: 1 lượt.",
+            "Áp dụng từ 1 lượt.",
+            "Số lượng đối chiếu: 1 lượt.",
+            "Xác nhận số lượng trước khi đặt."
+          ]
+        }
+      ],
+      "measurement": {
+        "status": "approved_definition_only",
+        "contract": {
+          "version": "appointment-measurement/1",
+          "business_outcome": "appointment.confirmed_per_requested",
+          "window_days": 14,
+          "owner_role": "service_operations",
+          "numerator": {
+            "event": "confirmed",
+            "eligibility": "staff_confirmation_with_scheduled_time"
+          },
+          "denominator": {
+            "event": "requested",
+            "eligibility": "valid_service_request_with_consent"
+          },
+          "window": "rolling_utc_(start,end]_denominator_cohort",
+          "unit": "ratio",
+          "aggregation": "distinct_appointment_id",
+          "cancellations": "retain_prior_eligible_events_report_separately",
+          "refunds": "not_a_monetary_outcome",
+          "missing_attribution": "include_and_report_separately",
+          "reconciliation": "join_authorized_lifecycle_receipts_by_plan_and_appointment_id",
+          "id": "06ff9578-34f9-4482-9684-754ced41e387",
+          "revision": 1,
+          "digest": "5155f2df707613624441aefe0be413dfbdef47d88a1c227c93a12647c6aad4cf"
+        },
+        "execution_authorized": false
+      },
+      "studio": {
+        "research": {
+          "buyer_problem": "Cần tìm hiểu điều gì khiến Trưởng nhóm bảo quản kho còn do dự khi chọn Dịch vụ demo hệ thống theo dõi độ ẩm kho gỗ?",
+          "research_question": "Trong lần mua gần nhất, Trưởng nhóm bảo quản kho đã so sánh Dịch vụ demo hệ thống theo dõi độ ẩm kho gỗ với phương án nào?",
+          "evidence": "Một ghi chú khác cho biết người dùng đã xem được màn hình nhưng vẫn muốn hỏi quy trình chuyển vị trí. Không chứng minh nguyên nhân của các ghi chú còn lại.\nBa trong năm ghi chú thử nghiệm nhắc đến đổi vị trí cảm biến trước khi đọc số liệu. Mẫu tổng hợp nhỏ; không ghi kết quả kết nối.\nBuổi demo ghi mã thiết bị và vị trí theo dõi. Chỉ kiểm tra kết nối với thiết bị được mang tới.\nGiá tham khảo: 450.000 VND / 1 lượt, đã gồm thuế. Đơn tối thiểu: 1 lượt. Áp dụng từ 1 lượt. Số lượng đối chiếu: 1 lượt. Xác nhận số lượng trước khi đặt.",
+          "hypothesis": "Giả thuyết cần thử: làm rõ điều kiện của Dịch vụ demo hệ thống theo dõi độ ẩm kho gỗ giúp Trưởng nhóm bảo quản kho chọn bước tiếp theo."
+        },
+        "strategy": {
+          "positioning": "Đề xuất định vị Dịch vụ demo hệ thống theo dõi độ ẩm kho gỗ qua quy cách có thể đối chiếu.",
+          "channel_choice": "web",
+          "rationale": "Thử trên web vì đây là kênh nằm trong phạm vi được duyệt.",
+          "execution": "Soạn hai phiên bản giới thiệu Dịch vụ demo hệ thống theo dõi độ ẩm kho gỗ trên web, giữ nguyên điều kiện và đo cùng một hành động."
+        },
+        "measurement": {
+          "test_hypothesis": "So sánh bản trình bày dữ kiện trước và sau lời mời hành động trên cùng nhóm khách.",
+          "measurable_action": "Gửi đề nghị hẹn",
+          "measurement_method": "KPI chính trong 14 ngày: số lịch do nhân sự xác nhận trên số yêu cầu đặt lịch hợp lệ. Vận hành dịch vụ đối soát mỗi mã hẹn một lần. Giữ các sự kiện đủ điều kiện trước khi hủy. Tách hủy, vắng mặt và thiếu nguồn; hoàn tiền không đổi tỷ lệ."
+        }
+      },
+      "analysis": {
+        "status": "BASELINE",
+        "reason": null,
+        "method": null,
+        "basis": [],
+        "hypotheses": [
+          {
+            "kind": "hypothesis",
+            "text": "Giả thuyết cần thử: làm rõ điều kiện của Dịch vụ demo hệ thống theo dõi độ ẩm kho gỗ giúp Trưởng nhóm bảo quản kho chọn bước tiếp theo.",
+            "context": []
+          }
+        ],
+        "question": "Trong lần mua gần nhất, Trưởng nhóm bảo quản kho đã so sánh Dịch vụ demo hệ thống theo dõi độ ẩm kho gỗ với phương án nào?",
+        "switch": [],
+        "otherwise": "HOLD"
+      },
+      "handoff": {
+        "status": "internal_analysis_only",
+        "execution_authorized": false,
+        "next_owner": "Studio editor and independent QA"
+      }
+    },
+    "D1": {
+      "schema": "amc.wf03-shadow/2",
+      "manifest": {
+        "kind": "rechecked_manifest",
+        "id": "6c498cfc-3614-4727-adf0-1359dc5b865d",
+        "digest": "563d9b46f0b75b7f02381f98fbec0030b04bdd1593f1524a6a74bcc586ba2cc8"
+      },
+      "brief_digest": "89b7e3b963a910765af25889689b837379b570850edea9cb4d0140e732ed302e",
+      "claims": [
+        {
+          "kind": "fact",
+          "handle": "F1",
+          "source": {
+            "claim_revision": "045851f1-e273-490d-be84-082e6798b789",
+            "source_revision": "8b7479bd-99d1-4776-9179-b8ca5a99dc73",
+            "source_digest": "60efc13cec0fe85a1d929297bb6f1815420980d588695d8f6e37ea1673214ead",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Một ghi chú khác cho biết người dùng đã xem được màn hình nhưng vẫn muốn hỏi quy trình chuyển vị trí.",
+          "qualifiers": [
+            "Không chứng minh nguyên nhân của các ghi chú còn lại."
+          ],
+          "complete_lines": [
+            "Một ghi chú khác cho biết người dùng đã xem được màn hình nhưng vẫn muốn hỏi quy trình chuyển vị trí.",
+            "Không chứng minh nguyên nhân của các ghi chú còn lại."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F2",
+          "source": {
+            "claim_revision": "13299c4b-6ddc-4bc1-b40b-ea6cc9016d25",
+            "source_revision": "109c095b-f78f-4bf1-99e0-eab21f89ed04",
+            "source_digest": "646757ceba763967c8b09fd67b37ae40080c0422d393da75fa72e07d6ea5a72d",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Ba trong năm ghi chú thử nghiệm nhắc đến đổi vị trí cảm biến trước khi đọc số liệu.",
+          "qualifiers": [
+            "Mẫu tổng hợp nhỏ; không ghi kết quả kết nối."
+          ],
+          "complete_lines": [
+            "Ba trong năm ghi chú thử nghiệm nhắc đến đổi vị trí cảm biến trước khi đọc số liệu.",
+            "Mẫu tổng hợp nhỏ; không ghi kết quả kết nối."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F3",
+          "source": {
+            "claim_revision": "b642250c-b0f3-43a6-9ee1-d6df33506664",
+            "source_revision": "5e24b756-d5b2-4e63-8df3-e5452145cb49",
+            "source_digest": "265ca5fb6fda7d8ca962ad3e2b9efc5a874928d6b2e0040ed78c405e773634b8",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Buổi demo ghi mã thiết bị và vị trí theo dõi.",
+          "qualifiers": [
+            "Chỉ kiểm tra kết nối với thiết bị được mang tới."
+          ],
+          "complete_lines": [
+            "Buổi demo ghi mã thiết bị và vị trí theo dõi.",
+            "Chỉ kiểm tra kết nối với thiết bị được mang tới."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F4",
+          "source": {
+            "claim_revision": "bebd7c69-fd73-4df1-a2cf-58564395f90e",
+            "source_revision": "1f9ab9b4-6e4e-45b4-b094-fe0eef850546",
+            "source_digest": "1abe88d79dbe106e39f9b13666769076791a548173a867fd0a6de3020bb61e59",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "VND 450000 / 1 visit (tax included)",
+          "qualifiers": [
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "complete_lines": [
+            "Giá tham khảo: 450.000 VND / 1 lượt, đã gồm thuế.",
+            "Đơn tối thiểu: 1 lượt.",
+            "Áp dụng từ 1 lượt.",
+            "Số lượng đối chiếu: 1 lượt.",
+            "Xác nhận số lượng trước khi đặt."
+          ]
+        }
+      ],
+      "measurement": {
+        "status": "approved_definition_only",
+        "contract": {
+          "version": "appointment-measurement/1",
+          "business_outcome": "appointment.confirmed_per_requested",
+          "window_days": 14,
+          "owner_role": "service_operations",
+          "numerator": {
+            "event": "confirmed",
+            "eligibility": "staff_confirmation_with_scheduled_time"
+          },
+          "denominator": {
+            "event": "requested",
+            "eligibility": "valid_service_request_with_consent"
+          },
+          "window": "rolling_utc_(start,end]_denominator_cohort",
+          "unit": "ratio",
+          "aggregation": "distinct_appointment_id",
+          "cancellations": "retain_prior_eligible_events_report_separately",
+          "refunds": "not_a_monetary_outcome",
+          "missing_attribution": "include_and_report_separately",
+          "reconciliation": "join_authorized_lifecycle_receipts_by_plan_and_appointment_id",
+          "id": "06ff9578-34f9-4482-9684-754ced41e387",
+          "revision": 1,
+          "digest": "5155f2df707613624441aefe0be413dfbdef47d88a1c227c93a12647c6aad4cf"
+        },
+        "execution_authorized": false
+      },
+      "studio": {
+        "research": {
+          "buyer_problem": "Cần tìm hiểu điều gì khiến Trưởng nhóm bảo quản kho còn do dự khi chọn Dịch vụ demo hệ thống theo dõi độ ẩm kho gỗ?",
+          "research_question": "Ghi chú có đoạn “đổi vị trí cảm biến”. Ở lần gần nhất, người thao tác dùng đầu vào nào và dừng ở bước nào? Họ còn cần quan sát thao tác hay kiểm chứng điều gì trước khi quyết định?",
+          "evidence": "Một ghi chú khác cho biết người dùng đã xem được màn hình nhưng vẫn muốn hỏi quy trình chuyển vị trí. Không chứng minh nguyên nhân của các ghi chú còn lại.\nBa trong năm ghi chú thử nghiệm nhắc đến đổi vị trí cảm biến trước khi đọc số liệu. Mẫu tổng hợp nhỏ; không ghi kết quả kết nối.\nBuổi demo ghi mã thiết bị và vị trí theo dõi. Chỉ kiểm tra kết nối với thiết bị được mang tới.\nGiá tham khảo: 450.000 VND / 1 lượt, đã gồm thuế. Đơn tối thiểu: 1 lượt. Áp dụng từ 1 lượt. Số lượng đối chiếu: 1 lượt. Xác nhận số lượng trước khi đặt.",
+          "hypothesis": "Người mua có thể cần xem các bước thao tác.\nNgười mua có thể đã hiểu thao tác nhưng cần xác minh cấu hình tương thích."
+        },
+        "strategy": {
+          "positioning": "Đề xuất định vị Dịch vụ demo hệ thống theo dõi độ ẩm kho gỗ qua quy cách có thể đối chiếu.",
+          "channel_choice": "web",
+          "rationale": "Thử trên web vì đây là kênh nằm trong phạm vi được duyệt.",
+          "execution": "Soạn hai phiên bản giới thiệu Dịch vụ demo hệ thống theo dõi độ ẩm kho gỗ trên web, giữ nguyên điều kiện và đo cùng một hành động."
+        },
+        "measurement": {
+          "test_hypothesis": "So sánh bản trình bày dữ kiện trước và sau lời mời hành động trên cùng nhóm khách.",
+          "measurable_action": "Gửi đề nghị hẹn",
+          "measurement_method": "KPI chính trong 14 ngày: số lịch do nhân sự xác nhận trên số yêu cầu đặt lịch hợp lệ. Vận hành dịch vụ đối soát mỗi mã hẹn một lần. Giữ các sự kiện đủ điều kiện trước khi hủy. Tách hủy, vắng mặt và thiếu nguồn; hoàn tiền không đổi tỷ lệ."
+        }
+      },
+      "analysis": {
+        "status": "RESEARCH_ONLY",
+        "reason": null,
+        "method": "observed_use_vs_technical_fit",
+        "basis": [
+          {
+            "role": "coded_observation",
+            "handle": "F2",
+            "quote": "Ba trong năm ghi chú thử nghiệm nhắc đến đổi vị trí cảm biến trước khi đọc số liệu.",
+            "source": {
+              "claim_revision": "13299c4b-6ddc-4bc1-b40b-ea6cc9016d25",
+              "source_revision": "109c095b-f78f-4bf1-99e0-eab21f89ed04",
+              "source_digest": "646757ceba763967c8b09fd67b37ae40080c0422d393da75fa72e07d6ea5a72d",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          },
+          {
+            "role": "commercial_boundary",
+            "handle": "F3",
+            "quote": "Chỉ kiểm tra kết nối với thiết bị được mang tới.",
+            "source": {
+              "claim_revision": "b642250c-b0f3-43a6-9ee1-d6df33506664",
+              "source_revision": "5e24b756-d5b2-4e63-8df3-e5452145cb49",
+              "source_digest": "265ca5fb6fda7d8ca962ad3e2b9efc5a874928d6b2e0040ed78c405e773634b8",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          }
+        ],
+        "hypotheses": [
+          {
+            "kind": "hypothesis",
+            "text": "Người mua có thể cần xem các bước thao tác.",
+            "context": [
+              "F2",
+              "F3"
+            ]
+          },
+          {
+            "kind": "hypothesis",
+            "text": "Người mua có thể đã hiểu thao tác nhưng cần xác minh cấu hình tương thích.",
+            "context": [
+              "F2",
+              "F3"
+            ]
+          }
+        ],
+        "question": "Ghi chú có đoạn “đổi vị trí cảm biến”. Ở lần gần nhất, người thao tác dùng đầu vào nào và dừng ở bước nào? Họ còn cần quan sát thao tác hay kiểm chứng điều gì trước khi quyết định?",
+        "switch": [
+          {
+            "observed": "Thao tác bị vướng với cấu hình đã xác minh",
+            "editor_action": "Soạn hướng dẫn theo thứ tự thao tác cho buổi demo."
+          },
+          {
+            "observed": "Đã hiểu thao tác nhưng chưa kiểm tương thích đầu vào",
+            "editor_action": "Đề nghị phép thử có kiểm soát với mẫu và cấu hình được phép; giữ mọi cam kết kết quả."
+          }
+        ],
+        "otherwise": "HOLD"
+      },
+      "handoff": {
+        "status": "internal_analysis_only",
+        "execution_authorized": false,
+        "next_owner": "Studio editor and independent QA"
+      }
+    },
+    "D2": {
+      "schema": "amc.wf03-shadow/2",
+      "manifest": {
+        "kind": "rechecked_manifest",
+        "id": "6c498cfc-3614-4727-adf0-1359dc5b865d",
+        "digest": "563d9b46f0b75b7f02381f98fbec0030b04bdd1593f1524a6a74bcc586ba2cc8"
+      },
+      "brief_digest": "89b7e3b963a910765af25889689b837379b570850edea9cb4d0140e732ed302e",
+      "claims": [
+        {
+          "kind": "fact",
+          "handle": "F1",
+          "source": {
+            "claim_revision": "045851f1-e273-490d-be84-082e6798b789",
+            "source_revision": "8b7479bd-99d1-4776-9179-b8ca5a99dc73",
+            "source_digest": "60efc13cec0fe85a1d929297bb6f1815420980d588695d8f6e37ea1673214ead",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Một ghi chú khác cho biết người dùng đã xem được màn hình nhưng vẫn muốn hỏi quy trình chuyển vị trí.",
+          "qualifiers": [
+            "Không chứng minh nguyên nhân của các ghi chú còn lại."
+          ],
+          "complete_lines": [
+            "Một ghi chú khác cho biết người dùng đã xem được màn hình nhưng vẫn muốn hỏi quy trình chuyển vị trí.",
+            "Không chứng minh nguyên nhân của các ghi chú còn lại."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F2",
+          "source": {
+            "claim_revision": "13299c4b-6ddc-4bc1-b40b-ea6cc9016d25",
+            "source_revision": "109c095b-f78f-4bf1-99e0-eab21f89ed04",
+            "source_digest": "646757ceba763967c8b09fd67b37ae40080c0422d393da75fa72e07d6ea5a72d",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Ba trong năm ghi chú thử nghiệm nhắc đến đổi vị trí cảm biến trước khi đọc số liệu.",
+          "qualifiers": [
+            "Mẫu tổng hợp nhỏ; không ghi kết quả kết nối."
+          ],
+          "complete_lines": [
+            "Ba trong năm ghi chú thử nghiệm nhắc đến đổi vị trí cảm biến trước khi đọc số liệu.",
+            "Mẫu tổng hợp nhỏ; không ghi kết quả kết nối."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F3",
+          "source": {
+            "claim_revision": "b642250c-b0f3-43a6-9ee1-d6df33506664",
+            "source_revision": "5e24b756-d5b2-4e63-8df3-e5452145cb49",
+            "source_digest": "265ca5fb6fda7d8ca962ad3e2b9efc5a874928d6b2e0040ed78c405e773634b8",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Buổi demo ghi mã thiết bị và vị trí theo dõi.",
+          "qualifiers": [
+            "Chỉ kiểm tra kết nối với thiết bị được mang tới."
+          ],
+          "complete_lines": [
+            "Buổi demo ghi mã thiết bị và vị trí theo dõi.",
+            "Chỉ kiểm tra kết nối với thiết bị được mang tới."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F4",
+          "source": {
+            "claim_revision": "bebd7c69-fd73-4df1-a2cf-58564395f90e",
+            "source_revision": "1f9ab9b4-6e4e-45b4-b094-fe0eef850546",
+            "source_digest": "1abe88d79dbe106e39f9b13666769076791a548173a867fd0a6de3020bb61e59",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "VND 450000 / 1 visit (tax included)",
+          "qualifiers": [
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "complete_lines": [
+            "Giá tham khảo: 450.000 VND / 1 lượt, đã gồm thuế.",
+            "Đơn tối thiểu: 1 lượt.",
+            "Áp dụng từ 1 lượt.",
+            "Số lượng đối chiếu: 1 lượt.",
+            "Xác nhận số lượng trước khi đặt."
+          ]
+        }
+      ],
+      "measurement": {
+        "status": "approved_definition_only",
+        "contract": {
+          "version": "appointment-measurement/1",
+          "business_outcome": "appointment.confirmed_per_requested",
+          "window_days": 14,
+          "owner_role": "service_operations",
+          "numerator": {
+            "event": "confirmed",
+            "eligibility": "staff_confirmation_with_scheduled_time"
+          },
+          "denominator": {
+            "event": "requested",
+            "eligibility": "valid_service_request_with_consent"
+          },
+          "window": "rolling_utc_(start,end]_denominator_cohort",
+          "unit": "ratio",
+          "aggregation": "distinct_appointment_id",
+          "cancellations": "retain_prior_eligible_events_report_separately",
+          "refunds": "not_a_monetary_outcome",
+          "missing_attribution": "include_and_report_separately",
+          "reconciliation": "join_authorized_lifecycle_receipts_by_plan_and_appointment_id",
+          "id": "06ff9578-34f9-4482-9684-754ced41e387",
+          "revision": 1,
+          "digest": "5155f2df707613624441aefe0be413dfbdef47d88a1c227c93a12647c6aad4cf"
+        },
+        "execution_authorized": false
+      },
+      "studio": {
+        "research": {
+          "buyer_problem": "Trưởng nhóm bảo quản kho cần đặt lịch xem quy trình đọc số liệu theo vị trí lưu kho.",
+          "research_question": "Ghi chú có đoạn “đổi vị trí cảm biến”. Ở lần gần nhất, người thao tác dùng đầu vào nào và dừng ở bước nào? Họ còn cần quan sát thao tác hay kiểm chứng điều gì trước khi quyết định?",
+          "evidence": "Một ghi chú khác cho biết người dùng đã xem được màn hình nhưng vẫn muốn hỏi quy trình chuyển vị trí. Không chứng minh nguyên nhân của các ghi chú còn lại.\nBa trong năm ghi chú thử nghiệm nhắc đến đổi vị trí cảm biến trước khi đọc số liệu. Mẫu tổng hợp nhỏ; không ghi kết quả kết nối.\nBuổi demo ghi mã thiết bị và vị trí theo dõi. Chỉ kiểm tra kết nối với thiết bị được mang tới.\nGiá tham khảo: 450.000 VND / 1 lượt, đã gồm thuế. Đơn tối thiểu: 1 lượt. Áp dụng từ 1 lượt. Số lượng đối chiếu: 1 lượt. Xác nhận số lượng trước khi đặt.",
+          "hypothesis": "Người mua có thể cần xem các bước thao tác.\nNgười mua có thể đã hiểu thao tác nhưng cần xác minh cấu hình tương thích."
+        },
+        "strategy": {
+          "positioning": "Trưởng nhóm bảo quản kho · Cho người mua chọn xem thao tác hoặc kiểm cấu hình bằng đầu vào của chính họ. Buổi demo ghi mã thiết bị và vị trí theo dõi. Chỉ kiểm tra kết nối với thiết bị được mang tới.",
+          "channel_choice": "web",
+          "rationale": "Soạn hai nhánh cho bước «Đặt lịch demo và ghi mã thiết bị.». Chỉ dùng nhánh phù hợp sau khi đối chiếu phiếu của người mua.\nGhi nhận: Ba trong năm ghi chú thử nghiệm nhắc đến đổi vị trí cảm biến trước khi đọc số liệu. Mẫu tổng hợp nhỏ; không ghi kết quả kết nối.\nTrường hợp đối chiếu: Một ghi chú khác cho biết người dùng đã xem được màn hình nhưng vẫn muốn hỏi quy trình chuyển vị trí. Không chứng minh nguyên nhân của các ghi chú còn lại.",
+          "execution": "Nếu người thao tác dừng ở một bước trên cấu hình đã kiểm. Viết kịch bản demo từng bước, tập trung đúng điểm dừng.\nNếu người mua làm được thao tác nhưng cấu hình chưa được kiểm. Soạn phiếu thử ghi đầu vào, cấu hình và tiêu chí quan sát.\nCTA trong brief: Đặt lịch demo và ghi mã thiết bị.\nVai trò nghiệp vụ: Trưởng nhóm đề xuất; kỹ thuật viên xác minh kết nối.\nEditor soạn bản nội bộ. Content chờ QA và quyết định bàn giao có thẩm quyền. Chỉ kiểm tra kết nối với thiết bị được mang tới."
+        },
+        "measurement": {
+          "test_hypothesis": "Chưa có kết quả đo. Đối chiếu định nghĩa và quyền trước khi thiết kế thử nghiệm.",
+          "measurable_action": "Đặt lịch demo và ghi mã thiết bị.",
+          "measurement_method": "KPI chính trong 14 ngày: số lịch do nhân sự xác nhận trên số yêu cầu đặt lịch hợp lệ. Vận hành dịch vụ đối soát mỗi mã hẹn một lần. Giữ các sự kiện đủ điều kiện trước khi hủy. Tách hủy, vắng mặt và thiếu nguồn; hoàn tiền không đổi tỷ lệ."
+        }
+      },
+      "analysis": {
+        "status": "CONDITIONAL_EDITOR_DRAFT",
+        "reason": null,
+        "method": "observed_use_vs_technical_fit",
+        "basis": [
+          {
+            "role": "supplier_term",
+            "handle": "F3",
+            "quote": "Buổi demo ghi mã thiết bị và vị trí theo dõi.",
+            "qualifiers": [
+              "Chỉ kiểm tra kết nối với thiết bị được mang tới."
+            ],
+            "source": {
+              "claim_revision": "b642250c-b0f3-43a6-9ee1-d6df33506664",
+              "source_revision": "5e24b756-d5b2-4e63-8df3-e5452145cb49",
+              "source_digest": "265ca5fb6fda7d8ca962ad3e2b9efc5a874928d6b2e0040ed78c405e773634b8",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          },
+          {
+            "role": "observed_episode",
+            "handle": "F2",
+            "quote": "Ba trong năm ghi chú thử nghiệm nhắc đến đổi vị trí cảm biến trước khi đọc số liệu.",
+            "qualifiers": [
+              "Mẫu tổng hợp nhỏ; không ghi kết quả kết nối."
+            ],
+            "source": {
+              "claim_revision": "13299c4b-6ddc-4bc1-b40b-ea6cc9016d25",
+              "source_revision": "109c095b-f78f-4bf1-99e0-eab21f89ed04",
+              "source_digest": "646757ceba763967c8b09fd67b37ae40080c0422d393da75fa72e07d6ea5a72d",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          },
+          {
+            "role": "counter_observation",
+            "handle": "F1",
+            "quote": "Một ghi chú khác cho biết người dùng đã xem được màn hình nhưng vẫn muốn hỏi quy trình chuyển vị trí.",
+            "qualifiers": [
+              "Không chứng minh nguyên nhân của các ghi chú còn lại."
+            ],
+            "source": {
+              "claim_revision": "045851f1-e273-490d-be84-082e6798b789",
+              "source_revision": "8b7479bd-99d1-4776-9179-b8ca5a99dc73",
+              "source_digest": "60efc13cec0fe85a1d929297bb6f1815420980d588695d8f6e37ea1673214ead",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          }
+        ],
+        "hypotheses": [
+          {
+            "kind": "hypothesis",
+            "text": "Người mua có thể cần xem các bước thao tác.",
+            "context": [
+              "F2",
+              "F3"
+            ]
+          },
+          {
+            "kind": "hypothesis",
+            "text": "Người mua có thể đã hiểu thao tác nhưng cần xác minh cấu hình tương thích.",
+            "context": [
+              "F2",
+              "F3"
+            ]
+          }
+        ],
+        "question": "Ghi chú có đoạn “đổi vị trí cảm biến”. Ở lần gần nhất, người thao tác dùng đầu vào nào và dừng ở bước nào? Họ còn cần quan sát thao tác hay kiểm chứng điều gì trước khi quyết định?",
+        "switch": [
+          {
+            "observed": "Người thao tác dừng ở một bước trên cấu hình đã kiểm.",
+            "editor_action": "Viết kịch bản demo từng bước, tập trung đúng điểm dừng."
+          },
+          {
+            "observed": "Người mua làm được thao tác nhưng cấu hình chưa được kiểm.",
+            "editor_action": "Soạn phiếu thử ghi đầu vào, cấu hình và tiêu chí quan sát."
+          }
+        ],
+        "otherwise": "HOLD. Chưa xác định trở ngại nào chi phối quyết định của người mua. Đề nghị đối chiếu phiếu gốc có mã, mục đích, bước đã hoàn tất và người giữ bước tiếp theo. Đầu mối đối chiếu theo brief tổng hợp: Trưởng nhóm đề xuất; kỹ thuật viên xác minh kết nối. Tiếp tục khi nối được ghi chú với một yêu cầu cụ thể, xác nhận điều kiện áp dụng và chọn được nhánh có bằng chứng."
+      },
+      "handoff": {
+        "status": "internal_analysis_only",
+        "execution_authorized": false,
+        "next_owner": "Studio editor and independent QA"
+      }
+    }
+  }
+}

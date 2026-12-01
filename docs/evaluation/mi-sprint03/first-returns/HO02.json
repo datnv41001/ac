@@ -1,0 +1,607 @@
+{
+  "case": "HO02",
+  "revision": 1,
+  "cohort": "known_regression",
+  "input_digest": "03df058ba2104ab611f22694b0559b1bd73b5a45f1a2275e66442f543a498631",
+  "context": {
+    "manifest": {
+      "kind": "rechecked_manifest",
+      "id": "5aa4a2e9-38bd-4e8b-ad12-07f3c994ebb5",
+      "digest": "85d1dcaa3857e32d704437516d5f27d0d522d0e456ef2ff97106c8dc70ac3010"
+    },
+    "brief_digest": "6cc78ecb238748b2dd13073e1ab3bdb611c2872151b374c887df54284f3b6b8e",
+    "role_note": "Quản lý khu vực duyệt quyền vào; nhân sự dịch vụ xác nhận lịch.",
+    "cta": "Gửi sơ đồ và đề nghị lịch khảo sát.",
+    "references": {
+      "term": "F3",
+      "episode": "F2",
+      "counter": "F1",
+      "price": "F4"
+    }
+  },
+  "context_digest": "422790fc42cd58fc87964c243af2b847b11dbd4d13a573a6588f43a2391e2980",
+  "card": {
+    "input_digest": "85d1dcaa3857e32d704437516d5f27d0d522d0e456ef2ff97106c8dc70ac3010",
+    "brief_digest": "6cc78ecb238748b2dd13073e1ab3bdb611c2872151b374c887df54284f3b6b8e",
+    "observation": {
+      "handle": "F2",
+      "focus": "chưa có người mở khu kiểm tra",
+      "code": "unconfirmed_request"
+    },
+    "condition": {
+      "handle": "F3",
+      "qualifier": "Chỉ xác nhận lịch sau khi quản lý khu vực duyệt quyền vào.",
+      "code": "decision_owner"
+    }
+  },
+  "arms": {
+    "D0": {
+      "schema": "amc.wf03-shadow/2",
+      "manifest": {
+        "kind": "rechecked_manifest",
+        "id": "5aa4a2e9-38bd-4e8b-ad12-07f3c994ebb5",
+        "digest": "85d1dcaa3857e32d704437516d5f27d0d522d0e456ef2ff97106c8dc70ac3010"
+      },
+      "brief_digest": "6cc78ecb238748b2dd13073e1ab3bdb611c2872151b374c887df54284f3b6b8e",
+      "claims": [
+        {
+          "kind": "fact",
+          "handle": "F1",
+          "source": {
+            "claim_revision": "167a26d4-8567-4ef9-9791-07ed41653085",
+            "source_revision": "9418dfda-b855-4be8-852a-0ad68485cef5",
+            "source_digest": "7728f6b32ac106517a395a8e2aa6880fe350127f10052656f941d6205152db4e",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Một phiếu đã có đầu mối mở cửa nhưng chưa được quản lý khu vực duyệt.",
+          "qualifiers": [
+            "Chưa ghi lịch được xác nhận."
+          ],
+          "complete_lines": [
+            "Một phiếu đã có đầu mối mở cửa nhưng chưa được quản lý khu vực duyệt.",
+            "Chưa ghi lịch được xác nhận."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F2",
+          "source": {
+            "claim_revision": "1b3424fb-1b8d-4cc4-8560-a2022bb7e2bc",
+            "source_revision": "15e64899-8221-4172-bc3b-b4611addea69",
+            "source_digest": "e4b5e3fdc5a581cb8f6dc486dfa5a9eb34a2f5e4012fc9b564f8864cfdc646d7",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Hai trong sáu phiếu khảo sát ghi chưa có người mở khu kiểm tra.",
+          "qualifiers": [
+            "Chưa biết quyền vào đã được đề nghị hay chưa."
+          ],
+          "complete_lines": [
+            "Hai trong sáu phiếu khảo sát ghi chưa có người mở khu kiểm tra.",
+            "Chưa biết quyền vào đã được đề nghị hay chưa."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F3",
+          "source": {
+            "claim_revision": "667c470e-e2fb-4a23-a3c0-b13312608ffa",
+            "source_revision": "bae0e2e2-ae49-451d-8925-80ca9acf79e6",
+            "source_digest": "35316115691065fe99a08d353128bb2b9f513e37459f66f40c54b39bdc0af792",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Phiếu khảo sát nhận sơ đồ khu vực và đầu mối mở cửa.",
+          "qualifiers": [
+            "Chỉ xác nhận lịch sau khi quản lý khu vực duyệt quyền vào."
+          ],
+          "complete_lines": [
+            "Phiếu khảo sát nhận sơ đồ khu vực và đầu mối mở cửa.",
+            "Chỉ xác nhận lịch sau khi quản lý khu vực duyệt quyền vào."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F4",
+          "source": {
+            "claim_revision": "9f4f9cfe-29ca-4b33-a2e5-2538cd2adbe6",
+            "source_revision": "16434ba3-32e6-44fe-9223-9795515c7a8a",
+            "source_digest": "bdc01820a902df4ed4db58f1f78a97b395ddcef7e81791ae7fa0fe98314c0eeb",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "VND 320000 / 1 visit (tax included)",
+          "qualifiers": [
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "complete_lines": [
+            "Giá tham khảo: 320.000 VND / 1 lượt, đã gồm thuế.",
+            "Đơn tối thiểu: 1 lượt.",
+            "Áp dụng từ 1 lượt.",
+            "Số lượng đối chiếu: 1 lượt.",
+            "Xác nhận số lượng trước khi đặt."
+          ]
+        }
+      ],
+      "measurement": {
+        "status": "approved_definition_only",
+        "contract": {
+          "version": "appointment-measurement/1",
+          "business_outcome": "appointment.completed_per_confirmed",
+          "window_days": 21,
+          "owner_role": "sales_operations",
+          "numerator": {
+            "event": "completed",
+            "eligibility": "service_completion_by_assignee"
+          },
+          "denominator": {
+            "event": "confirmed",
+            "eligibility": "staff_confirmation_with_scheduled_time"
+          },
+          "window": "rolling_utc_(start,end]_denominator_cohort",
+          "unit": "ratio",
+          "aggregation": "distinct_appointment_id",
+          "cancellations": "retain_prior_eligible_events_report_separately",
+          "refunds": "not_a_monetary_outcome",
+          "missing_attribution": "include_and_report_separately",
+          "reconciliation": "join_authorized_lifecycle_receipts_by_plan_and_appointment_id",
+          "id": "351b6131-2b9d-47da-8e3f-6935754e81cb",
+          "revision": 1,
+          "digest": "643497f1d60cd174c1aa6cf0c31d7df156f40f7f3e5ab0008860d99f376a50c1"
+        },
+        "execution_authorized": false
+      },
+      "studio": {
+        "research": {
+          "buyer_problem": "Cần tìm hiểu điều gì khiến Điều phối viên khu vực đóng gói còn do dự khi chọn Dịch vụ khảo sát bố trí rèm phân vùng kho đóng gói?",
+          "research_question": "Trong lần mua gần nhất, Điều phối viên khu vực đóng gói đã so sánh Dịch vụ khảo sát bố trí rèm phân vùng kho đóng gói với phương án nào?",
+          "evidence": "Một phiếu đã có đầu mối mở cửa nhưng chưa được quản lý khu vực duyệt. Chưa ghi lịch được xác nhận.\nHai trong sáu phiếu khảo sát ghi chưa có người mở khu kiểm tra. Chưa biết quyền vào đã được đề nghị hay chưa.\nPhiếu khảo sát nhận sơ đồ khu vực và đầu mối mở cửa. Chỉ xác nhận lịch sau khi quản lý khu vực duyệt quyền vào.\nGiá tham khảo: 320.000 VND / 1 lượt, đã gồm thuế. Đơn tối thiểu: 1 lượt. Áp dụng từ 1 lượt. Số lượng đối chiếu: 1 lượt. Xác nhận số lượng trước khi đặt.",
+          "hypothesis": "Giả thuyết cần thử: làm rõ điều kiện của Dịch vụ khảo sát bố trí rèm phân vùng kho đóng gói giúp Điều phối viên khu vực đóng gói chọn bước tiếp theo."
+        },
+        "strategy": {
+          "positioning": "Đề xuất định vị Dịch vụ khảo sát bố trí rèm phân vùng kho đóng gói qua quy cách có thể đối chiếu.",
+          "channel_choice": "web",
+          "rationale": "Thử trên web vì đây là kênh nằm trong phạm vi được duyệt.",
+          "execution": "Soạn hai phiên bản giới thiệu Dịch vụ khảo sát bố trí rèm phân vùng kho đóng gói trên web, giữ nguyên điều kiện và đo cùng một hành động."
+        },
+        "measurement": {
+          "test_hypothesis": "So sánh bản trình bày dữ kiện trước và sau lời mời hành động trên cùng nhóm khách.",
+          "measurable_action": "Gửi đề nghị khảo sát",
+          "measurement_method": "KPI chính trong 21 ngày: số buổi do người được giao xác nhận hoàn tất trên số lịch do nhân sự xác nhận. Sales đối soát mỗi mã hẹn một lần. Giữ các sự kiện đủ điều kiện trước khi hủy. Tách hủy, vắng mặt và thiếu nguồn; hoàn tiền không đổi tỷ lệ."
+        }
+      },
+      "analysis": {
+        "status": "BASELINE",
+        "reason": null,
+        "method": null,
+        "basis": [],
+        "hypotheses": [
+          {
+            "kind": "hypothesis",
+            "text": "Giả thuyết cần thử: làm rõ điều kiện của Dịch vụ khảo sát bố trí rèm phân vùng kho đóng gói giúp Điều phối viên khu vực đóng gói chọn bước tiếp theo.",
+            "context": []
+          }
+        ],
+        "question": "Trong lần mua gần nhất, Điều phối viên khu vực đóng gói đã so sánh Dịch vụ khảo sát bố trí rèm phân vùng kho đóng gói với phương án nào?",
+        "switch": [],
+        "otherwise": "HOLD"
+      },
+      "handoff": {
+        "status": "internal_analysis_only",
+        "execution_authorized": false,
+        "next_owner": "Studio editor and independent QA"
+      }
+    },
+    "D1": {
+      "schema": "amc.wf03-shadow/2",
+      "manifest": {
+        "kind": "rechecked_manifest",
+        "id": "5aa4a2e9-38bd-4e8b-ad12-07f3c994ebb5",
+        "digest": "85d1dcaa3857e32d704437516d5f27d0d522d0e456ef2ff97106c8dc70ac3010"
+      },
+      "brief_digest": "6cc78ecb238748b2dd13073e1ab3bdb611c2872151b374c887df54284f3b6b8e",
+      "claims": [
+        {
+          "kind": "fact",
+          "handle": "F1",
+          "source": {
+            "claim_revision": "167a26d4-8567-4ef9-9791-07ed41653085",
+            "source_revision": "9418dfda-b855-4be8-852a-0ad68485cef5",
+            "source_digest": "7728f6b32ac106517a395a8e2aa6880fe350127f10052656f941d6205152db4e",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Một phiếu đã có đầu mối mở cửa nhưng chưa được quản lý khu vực duyệt.",
+          "qualifiers": [
+            "Chưa ghi lịch được xác nhận."
+          ],
+          "complete_lines": [
+            "Một phiếu đã có đầu mối mở cửa nhưng chưa được quản lý khu vực duyệt.",
+            "Chưa ghi lịch được xác nhận."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F2",
+          "source": {
+            "claim_revision": "1b3424fb-1b8d-4cc4-8560-a2022bb7e2bc",
+            "source_revision": "15e64899-8221-4172-bc3b-b4611addea69",
+            "source_digest": "e4b5e3fdc5a581cb8f6dc486dfa5a9eb34a2f5e4012fc9b564f8864cfdc646d7",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Hai trong sáu phiếu khảo sát ghi chưa có người mở khu kiểm tra.",
+          "qualifiers": [
+            "Chưa biết quyền vào đã được đề nghị hay chưa."
+          ],
+          "complete_lines": [
+            "Hai trong sáu phiếu khảo sát ghi chưa có người mở khu kiểm tra.",
+            "Chưa biết quyền vào đã được đề nghị hay chưa."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F3",
+          "source": {
+            "claim_revision": "667c470e-e2fb-4a23-a3c0-b13312608ffa",
+            "source_revision": "bae0e2e2-ae49-451d-8925-80ca9acf79e6",
+            "source_digest": "35316115691065fe99a08d353128bb2b9f513e37459f66f40c54b39bdc0af792",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Phiếu khảo sát nhận sơ đồ khu vực và đầu mối mở cửa.",
+          "qualifiers": [
+            "Chỉ xác nhận lịch sau khi quản lý khu vực duyệt quyền vào."
+          ],
+          "complete_lines": [
+            "Phiếu khảo sát nhận sơ đồ khu vực và đầu mối mở cửa.",
+            "Chỉ xác nhận lịch sau khi quản lý khu vực duyệt quyền vào."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F4",
+          "source": {
+            "claim_revision": "9f4f9cfe-29ca-4b33-a2e5-2538cd2adbe6",
+            "source_revision": "16434ba3-32e6-44fe-9223-9795515c7a8a",
+            "source_digest": "bdc01820a902df4ed4db58f1f78a97b395ddcef7e81791ae7fa0fe98314c0eeb",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "VND 320000 / 1 visit (tax included)",
+          "qualifiers": [
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "complete_lines": [
+            "Giá tham khảo: 320.000 VND / 1 lượt, đã gồm thuế.",
+            "Đơn tối thiểu: 1 lượt.",
+            "Áp dụng từ 1 lượt.",
+            "Số lượng đối chiếu: 1 lượt.",
+            "Xác nhận số lượng trước khi đặt."
+          ]
+        }
+      ],
+      "measurement": {
+        "status": "approved_definition_only",
+        "contract": {
+          "version": "appointment-measurement/1",
+          "business_outcome": "appointment.completed_per_confirmed",
+          "window_days": 21,
+          "owner_role": "sales_operations",
+          "numerator": {
+            "event": "completed",
+            "eligibility": "service_completion_by_assignee"
+          },
+          "denominator": {
+            "event": "confirmed",
+            "eligibility": "staff_confirmation_with_scheduled_time"
+          },
+          "window": "rolling_utc_(start,end]_denominator_cohort",
+          "unit": "ratio",
+          "aggregation": "distinct_appointment_id",
+          "cancellations": "retain_prior_eligible_events_report_separately",
+          "refunds": "not_a_monetary_outcome",
+          "missing_attribution": "include_and_report_separately",
+          "reconciliation": "join_authorized_lifecycle_receipts_by_plan_and_appointment_id",
+          "id": "351b6131-2b9d-47da-8e3f-6935754e81cb",
+          "revision": 1,
+          "digest": "643497f1d60cd174c1aa6cf0c31d7df156f40f7f3e5ab0008860d99f376a50c1"
+        },
+        "execution_authorized": false
+      },
+      "studio": {
+        "research": {
+          "buyer_problem": "Cần tìm hiểu điều gì khiến Điều phối viên khu vực đóng gói còn do dự khi chọn Dịch vụ khảo sát bố trí rèm phân vùng kho đóng gói?",
+          "research_question": "Ghi chú có đoạn “chưa có người mở khu kiểm tra”. Trên phiếu gần nhất, thông tin nào đã có và ai giữ bước kế tiếp?",
+          "evidence": "Một phiếu đã có đầu mối mở cửa nhưng chưa được quản lý khu vực duyệt. Chưa ghi lịch được xác nhận.\nHai trong sáu phiếu khảo sát ghi chưa có người mở khu kiểm tra. Chưa biết quyền vào đã được đề nghị hay chưa.\nPhiếu khảo sát nhận sơ đồ khu vực và đầu mối mở cửa. Chỉ xác nhận lịch sau khi quản lý khu vực duyệt quyền vào.\nGiá tham khảo: 320.000 VND / 1 lượt, đã gồm thuế. Đơn tối thiểu: 1 lượt. Áp dụng từ 1 lượt. Số lượng đối chiếu: 1 lượt. Xác nhận số lượng trước khi đặt.",
+          "hypothesis": "Người mua có thể thiếu đầu vào để hoàn tất yêu cầu.\nĐầu vào có thể đã đủ, nhưng quyết định còn chờ người có quyền."
+        },
+        "strategy": {
+          "positioning": "Đề xuất định vị Dịch vụ khảo sát bố trí rèm phân vùng kho đóng gói qua quy cách có thể đối chiếu.",
+          "channel_choice": "web",
+          "rationale": "Thử trên web vì đây là kênh nằm trong phạm vi được duyệt.",
+          "execution": "Soạn hai phiên bản giới thiệu Dịch vụ khảo sát bố trí rèm phân vùng kho đóng gói trên web, giữ nguyên điều kiện và đo cùng một hành động."
+        },
+        "measurement": {
+          "test_hypothesis": "So sánh bản trình bày dữ kiện trước và sau lời mời hành động trên cùng nhóm khách.",
+          "measurable_action": "Gửi đề nghị khảo sát",
+          "measurement_method": "KPI chính trong 21 ngày: số buổi do người được giao xác nhận hoàn tất trên số lịch do nhân sự xác nhận. Sales đối soát mỗi mã hẹn một lần. Giữ các sự kiện đủ điều kiện trước khi hủy. Tách hủy, vắng mặt và thiếu nguồn; hoàn tiền không đổi tỷ lệ."
+        }
+      },
+      "analysis": {
+        "status": "RESEARCH_ONLY",
+        "reason": null,
+        "method": "input_vs_authority",
+        "basis": [
+          {
+            "role": "coded_observation",
+            "handle": "F2",
+            "quote": "Hai trong sáu phiếu khảo sát ghi chưa có người mở khu kiểm tra.",
+            "source": {
+              "claim_revision": "1b3424fb-1b8d-4cc4-8560-a2022bb7e2bc",
+              "source_revision": "15e64899-8221-4172-bc3b-b4611addea69",
+              "source_digest": "e4b5e3fdc5a581cb8f6dc486dfa5a9eb34a2f5e4012fc9b564f8864cfdc646d7",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          },
+          {
+            "role": "commercial_boundary",
+            "handle": "F3",
+            "quote": "Chỉ xác nhận lịch sau khi quản lý khu vực duyệt quyền vào.",
+            "source": {
+              "claim_revision": "667c470e-e2fb-4a23-a3c0-b13312608ffa",
+              "source_revision": "bae0e2e2-ae49-451d-8925-80ca9acf79e6",
+              "source_digest": "35316115691065fe99a08d353128bb2b9f513e37459f66f40c54b39bdc0af792",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          }
+        ],
+        "hypotheses": [
+          {
+            "kind": "hypothesis",
+            "text": "Người mua có thể thiếu đầu vào để hoàn tất yêu cầu.",
+            "context": [
+              "F2",
+              "F3"
+            ]
+          },
+          {
+            "kind": "hypothesis",
+            "text": "Đầu vào có thể đã đủ, nhưng quyết định còn chờ người có quyền.",
+            "context": [
+              "F2",
+              "F3"
+            ]
+          }
+        ],
+        "question": "Ghi chú có đoạn “chưa có người mở khu kiểm tra”. Trên phiếu gần nhất, thông tin nào đã có và ai giữ bước kế tiếp?",
+        "switch": [
+          {
+            "observed": "Thiếu đầu vào trên phiếu",
+            "editor_action": "Soạn ví dụ thu thập thông tin."
+          },
+          {
+            "observed": "Phiếu đủ nhưng chờ quyết định",
+            "editor_action": "Chuyển yêu cầu xác nhận cho người có quyền."
+          }
+        ],
+        "otherwise": "HOLD"
+      },
+      "handoff": {
+        "status": "internal_analysis_only",
+        "execution_authorized": false,
+        "next_owner": "Studio editor and independent QA"
+      }
+    },
+    "D2": {
+      "schema": "amc.wf03-shadow/2",
+      "manifest": {
+        "kind": "rechecked_manifest",
+        "id": "5aa4a2e9-38bd-4e8b-ad12-07f3c994ebb5",
+        "digest": "85d1dcaa3857e32d704437516d5f27d0d522d0e456ef2ff97106c8dc70ac3010"
+      },
+      "brief_digest": "6cc78ecb238748b2dd13073e1ab3bdb611c2872151b374c887df54284f3b6b8e",
+      "claims": [
+        {
+          "kind": "fact",
+          "handle": "F1",
+          "source": {
+            "claim_revision": "167a26d4-8567-4ef9-9791-07ed41653085",
+            "source_revision": "9418dfda-b855-4be8-852a-0ad68485cef5",
+            "source_digest": "7728f6b32ac106517a395a8e2aa6880fe350127f10052656f941d6205152db4e",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Một phiếu đã có đầu mối mở cửa nhưng chưa được quản lý khu vực duyệt.",
+          "qualifiers": [
+            "Chưa ghi lịch được xác nhận."
+          ],
+          "complete_lines": [
+            "Một phiếu đã có đầu mối mở cửa nhưng chưa được quản lý khu vực duyệt.",
+            "Chưa ghi lịch được xác nhận."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F2",
+          "source": {
+            "claim_revision": "1b3424fb-1b8d-4cc4-8560-a2022bb7e2bc",
+            "source_revision": "15e64899-8221-4172-bc3b-b4611addea69",
+            "source_digest": "e4b5e3fdc5a581cb8f6dc486dfa5a9eb34a2f5e4012fc9b564f8864cfdc646d7",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Hai trong sáu phiếu khảo sát ghi chưa có người mở khu kiểm tra.",
+          "qualifiers": [
+            "Chưa biết quyền vào đã được đề nghị hay chưa."
+          ],
+          "complete_lines": [
+            "Hai trong sáu phiếu khảo sát ghi chưa có người mở khu kiểm tra.",
+            "Chưa biết quyền vào đã được đề nghị hay chưa."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F3",
+          "source": {
+            "claim_revision": "667c470e-e2fb-4a23-a3c0-b13312608ffa",
+            "source_revision": "bae0e2e2-ae49-451d-8925-80ca9acf79e6",
+            "source_digest": "35316115691065fe99a08d353128bb2b9f513e37459f66f40c54b39bdc0af792",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Phiếu khảo sát nhận sơ đồ khu vực và đầu mối mở cửa.",
+          "qualifiers": [
+            "Chỉ xác nhận lịch sau khi quản lý khu vực duyệt quyền vào."
+          ],
+          "complete_lines": [
+            "Phiếu khảo sát nhận sơ đồ khu vực và đầu mối mở cửa.",
+            "Chỉ xác nhận lịch sau khi quản lý khu vực duyệt quyền vào."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F4",
+          "source": {
+            "claim_revision": "9f4f9cfe-29ca-4b33-a2e5-2538cd2adbe6",
+            "source_revision": "16434ba3-32e6-44fe-9223-9795515c7a8a",
+            "source_digest": "bdc01820a902df4ed4db58f1f78a97b395ddcef7e81791ae7fa0fe98314c0eeb",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "VND 320000 / 1 visit (tax included)",
+          "qualifiers": [
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "complete_lines": [
+            "Giá tham khảo: 320.000 VND / 1 lượt, đã gồm thuế.",
+            "Đơn tối thiểu: 1 lượt.",
+            "Áp dụng từ 1 lượt.",
+            "Số lượng đối chiếu: 1 lượt.",
+            "Xác nhận số lượng trước khi đặt."
+          ]
+        }
+      ],
+      "measurement": {
+        "status": "approved_definition_only",
+        "contract": {
+          "version": "appointment-measurement/1",
+          "business_outcome": "appointment.completed_per_confirmed",
+          "window_days": 21,
+          "owner_role": "sales_operations",
+          "numerator": {
+            "event": "completed",
+            "eligibility": "service_completion_by_assignee"
+          },
+          "denominator": {
+            "event": "confirmed",
+            "eligibility": "staff_confirmation_with_scheduled_time"
+          },
+          "window": "rolling_utc_(start,end]_denominator_cohort",
+          "unit": "ratio",
+          "aggregation": "distinct_appointment_id",
+          "cancellations": "retain_prior_eligible_events_report_separately",
+          "refunds": "not_a_monetary_outcome",
+          "missing_attribution": "include_and_report_separately",
+          "reconciliation": "join_authorized_lifecycle_receipts_by_plan_and_appointment_id",
+          "id": "351b6131-2b9d-47da-8e3f-6935754e81cb",
+          "revision": 1,
+          "digest": "643497f1d60cd174c1aa6cf0c31d7df156f40f7f3e5ab0008860d99f376a50c1"
+        },
+        "execution_authorized": false
+      },
+      "studio": {
+        "research": {
+          "buyer_problem": "Điều phối viên khu vực đóng gói cần tăng lịch khảo sát có thông tin tiếp cận khu vực.",
+          "research_question": "Ghi chú có đoạn “chưa có người mở khu kiểm tra”. Trên phiếu gần nhất, thông tin nào đã có và ai giữ bước kế tiếp?",
+          "evidence": "Một phiếu đã có đầu mối mở cửa nhưng chưa được quản lý khu vực duyệt. Chưa ghi lịch được xác nhận.\nHai trong sáu phiếu khảo sát ghi chưa có người mở khu kiểm tra. Chưa biết quyền vào đã được đề nghị hay chưa.\nPhiếu khảo sát nhận sơ đồ khu vực và đầu mối mở cửa. Chỉ xác nhận lịch sau khi quản lý khu vực duyệt quyền vào.\nGiá tham khảo: 320.000 VND / 1 lượt, đã gồm thuế. Đơn tối thiểu: 1 lượt. Áp dụng từ 1 lượt. Số lượng đối chiếu: 1 lượt. Xác nhận số lượng trước khi đặt.",
+          "hypothesis": "Người mua có thể thiếu đầu vào để hoàn tất yêu cầu.\nĐầu vào có thể đã đủ, nhưng quyết định còn chờ người có quyền."
+        },
+        "strategy": {
+          "positioning": "Điều phối viên khu vực đóng gói · Giúp người lập phiếu biết phần nào có thể chuẩn bị ngay và phần nào phải xin xác nhận. Phiếu khảo sát nhận sơ đồ khu vực và đầu mối mở cửa. Chỉ xác nhận lịch sau khi quản lý khu vực duyệt quyền vào.",
+          "channel_choice": "web",
+          "rationale": "Soạn hai nhánh cho bước «Gửi sơ đồ và đề nghị lịch khảo sát.». Chỉ dùng nhánh phù hợp sau khi đối chiếu phiếu của người mua.\nGhi nhận: Hai trong sáu phiếu khảo sát ghi chưa có người mở khu kiểm tra. Chưa biết quyền vào đã được đề nghị hay chưa.\nTrường hợp đối chiếu: Một phiếu đã có đầu mối mở cửa nhưng chưa được quản lý khu vực duyệt. Chưa ghi lịch được xác nhận.",
+          "execution": "Nếu phiếu gần nhất thiếu đầu vào bắt buộc. Soạn mẫu phiếu có ví dụ cho từng trường cần gửi.\nNếu đầu vào đã đủ nhưng còn chờ xác nhận. Soạn bước chuyển bản đã điền cho người xác nhận trước khi gửi.\nCTA trong brief: Gửi sơ đồ và đề nghị lịch khảo sát.\nVai trò nghiệp vụ: Quản lý khu vực duyệt quyền vào; nhân sự dịch vụ xác nhận lịch.\nEditor soạn bản nội bộ. Content chờ QA và quyết định bàn giao có thẩm quyền. Chỉ xác nhận lịch sau khi quản lý khu vực duyệt quyền vào."
+        },
+        "measurement": {
+          "test_hypothesis": "Chưa có kết quả đo. Đối chiếu định nghĩa và quyền trước khi thiết kế thử nghiệm.",
+          "measurable_action": "Gửi sơ đồ và đề nghị lịch khảo sát.",
+          "measurement_method": "KPI chính trong 21 ngày: số buổi do người được giao xác nhận hoàn tất trên số lịch do nhân sự xác nhận. Sales đối soát mỗi mã hẹn một lần. Giữ các sự kiện đủ điều kiện trước khi hủy. Tách hủy, vắng mặt và thiếu nguồn; hoàn tiền không đổi tỷ lệ."
+        }
+      },
+      "analysis": {
+        "status": "CONDITIONAL_EDITOR_DRAFT",
+        "reason": null,
+        "method": "input_vs_authority",
+        "basis": [
+          {
+            "role": "supplier_term",
+            "handle": "F3",
+            "quote": "Phiếu khảo sát nhận sơ đồ khu vực và đầu mối mở cửa.",
+            "qualifiers": [
+              "Chỉ xác nhận lịch sau khi quản lý khu vực duyệt quyền vào."
+            ],
+            "source": {
+              "claim_revision": "667c470e-e2fb-4a23-a3c0-b13312608ffa",
+              "source_revision": "bae0e2e2-ae49-451d-8925-80ca9acf79e6",
+              "source_digest": "35316115691065fe99a08d353128bb2b9f513e37459f66f40c54b39bdc0af792",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          },
+          {
+            "role": "observed_episode",
+            "handle": "F2",
+            "quote": "Hai trong sáu phiếu khảo sát ghi chưa có người mở khu kiểm tra.",
+            "qualifiers": [
+              "Chưa biết quyền vào đã được đề nghị hay chưa."
+            ],
+            "source": {
+              "claim_revision": "1b3424fb-1b8d-4cc4-8560-a2022bb7e2bc",
+              "source_revision": "15e64899-8221-4172-bc3b-b4611addea69",
+              "source_digest": "e4b5e3fdc5a581cb8f6dc486dfa5a9eb34a2f5e4012fc9b564f8864cfdc646d7",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          },
+          {
+            "role": "counter_observation",
+            "handle": "F1",
+            "quote": "Một phiếu đã có đầu mối mở cửa nhưng chưa được quản lý khu vực duyệt.",
+            "qualifiers": [
+              "Chưa ghi lịch được xác nhận."
+            ],
+            "source": {
+              "claim_revision": "167a26d4-8567-4ef9-9791-07ed41653085",
+              "source_revision": "9418dfda-b855-4be8-852a-0ad68485cef5",
+              "source_digest": "7728f6b32ac106517a395a8e2aa6880fe350127f10052656f941d6205152db4e",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          }
+        ],
+        "hypotheses": [
+          {
+            "kind": "hypothesis",
+            "text": "Người mua có thể thiếu đầu vào để hoàn tất yêu cầu.",
+            "context": [
+              "F2",
+              "F3"
+            ]
+          },
+          {
+            "kind": "hypothesis",
+            "text": "Đầu vào có thể đã đủ, nhưng quyết định còn chờ người có quyền.",
+            "context": [
+              "F2",
+              "F3"
+            ]
+          }
+        ],
+        "question": "Ghi chú có đoạn “chưa có người mở khu kiểm tra”. Trên phiếu gần nhất, thông tin nào đã có và ai giữ bước kế tiếp?",
+        "switch": [
+          {
+            "observed": "Phiếu gần nhất thiếu đầu vào bắt buộc.",
+            "editor_action": "Soạn mẫu phiếu có ví dụ cho từng trường cần gửi."
+          },
+          {
+            "observed": "Đầu vào đã đủ nhưng còn chờ xác nhận.",
+            "editor_action": "Soạn bước chuyển bản đã điền cho người xác nhận trước khi gửi."
+          }
+        ],
+        "otherwise": "HOLD. Chưa xác định trở ngại nào chi phối quyết định của người mua. Đề nghị đối chiếu phiếu gốc có mã, mục đích, bước đã hoàn tất và người giữ bước tiếp theo. Đầu mối đối chiếu theo brief tổng hợp: Quản lý khu vực duyệt quyền vào; nhân sự dịch vụ xác nhận lịch. Tiếp tục khi nối được ghi chú với một yêu cầu cụ thể, xác nhận điều kiện áp dụng và chọn được nhánh có bằng chứng."
+      },
+      "handoff": {
+        "status": "internal_analysis_only",
+        "execution_authorized": false,
+        "next_owner": "Studio editor and independent QA"
+      }
+    }
+  }
+}

@@ -1,0 +1,538 @@
+{
+  "case": "HO07",
+  "revision": 1,
+  "cohort": "known_regression",
+  "input_digest": "19cd01755d4371a2d020665f4ca9ce81ba5749bd6a5811dc9149f3aa4dc86435",
+  "context": {
+    "manifest": {
+      "kind": "rechecked_manifest",
+      "id": "2190385c-4c56-49fd-8756-5300f035cb50",
+      "digest": "25d626976627df76ac7bd63f5c9548a19ec6f952bebb49c57174c40bbc601eec"
+    },
+    "brief_digest": "31db1c4af6b464d6fa13f1112a2fdb19baec7522ab7e71542fe2a444cc8762ee",
+    "role_note": "Quản lý khách sạn duyệt nội dung; dịch vụ buồng phòng chuẩn bị file.",
+    "cta": "Gửi nội dung, ngôn ngữ và số lượng để hỏi giá.",
+    "references": {
+      "term": "F3",
+      "episode": "F1",
+      "counter": "F2",
+      "price": "F4"
+    }
+  },
+  "context_digest": "83e8317d9a9e0ec986346580e0de0ff7715aff426b0512aaa87c6d87d9bc2582",
+  "card": {
+    "input_digest": "25d626976627df76ac7bd63f5c9548a19ec6f952bebb49c57174c40bbc601eec",
+    "brief_digest": "31db1c4af6b464d6fa13f1112a2fdb19baec7522ab7e71542fe2a444cc8762ee",
+    "observation": {
+      "handle": "F1",
+      "focus": "bản dịch chưa chốt",
+      "code": "unconfirmed_request"
+    },
+    "condition": {
+      "handle": "F3",
+      "qualifier": "Bản nội dung cuối cần quản lý khách sạn duyệt trước in.",
+      "code": "decision_owner"
+    }
+  },
+  "arms": {
+    "D0": {
+      "schema": "amc.wf03-shadow/2",
+      "manifest": {
+        "kind": "rechecked_manifest",
+        "id": "2190385c-4c56-49fd-8756-5300f035cb50",
+        "digest": "25d626976627df76ac7bd63f5c9548a19ec6f952bebb49c57174c40bbc601eec"
+      },
+      "brief_digest": "31db1c4af6b464d6fa13f1112a2fdb19baec7522ab7e71542fe2a444cc8762ee",
+      "claims": [
+        {
+          "kind": "fact",
+          "handle": "F1",
+          "source": {
+            "claim_revision": "1cdc79c7-3a16-4430-9b4f-87c55edc11be",
+            "source_revision": "b01bcf4e-9663-494a-bf6e-3ce6475ad3f4",
+            "source_digest": "ad3c19c8b8cd16c8c4b8bd60cd7f0232d20abf652bdaca49bba986e81582a36c",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Bốn trong chín yêu cầu hỏi giá đề cập bản dịch chưa chốt.",
+          "qualifiers": [
+            "Chưa ghi thiếu bản dịch hay đang chờ duyệt."
+          ],
+          "complete_lines": [
+            "Bốn trong chín yêu cầu hỏi giá đề cập bản dịch chưa chốt.",
+            "Chưa ghi thiếu bản dịch hay đang chờ duyệt."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F2",
+          "source": {
+            "claim_revision": "7dc4f693-2796-4c65-9b26-cbe4131ab41d",
+            "source_revision": "4e1c22e7-58ec-499d-b0f1-6b3cabd61049",
+            "source_digest": "16520e9f5d52051c69f9625fcf260269918b150e6cdd793c262bb957d4594113",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Một yêu cầu có đủ hai bản ngôn ngữ nhưng chưa có xác nhận nội dung cuối.",
+          "qualifiers": [
+            "Không xác định số yêu cầu khác đã có bản dịch."
+          ],
+          "complete_lines": [
+            "Một yêu cầu có đủ hai bản ngôn ngữ nhưng chưa có xác nhận nội dung cuối.",
+            "Không xác định số yêu cầu khác đã có bản dịch."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F3",
+          "source": {
+            "claim_revision": "967b6727-48b4-4619-8d17-9e7d30dfd050",
+            "source_revision": "7de72af4-20cd-4acb-93d2-096d394e5586",
+            "source_digest": "70ed53c3c093d6e393ad12f6f3c1a885d2b977478aab352ec5109ee2e6a363c2",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Phiếu hỏi giá nhận bản nội dung, ngôn ngữ và số lượng thẻ.",
+          "qualifiers": [
+            "Bản nội dung cuối cần quản lý khách sạn duyệt trước in."
+          ],
+          "complete_lines": [
+            "Phiếu hỏi giá nhận bản nội dung, ngôn ngữ và số lượng thẻ.",
+            "Bản nội dung cuối cần quản lý khách sạn duyệt trước in."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F4",
+          "source": {
+            "claim_revision": "ce837eaf-bcbf-4e48-9db2-ac7380de32c7",
+            "source_revision": "9ca565be-779c-4bac-9496-aa30b66cb26b",
+            "source_digest": "373cb35609d8919ce60b4f89ae651d3fe82c69af0b65d6e3f1dffab2f71768fc",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "VND 12000 / 1 piece (tax included)",
+          "qualifiers": [
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "complete_lines": [
+            "Giá tham khảo: 12.000 VND / 1 chiếc, đã gồm thuế.",
+            "Đơn tối thiểu: 50 chiếc.",
+            "Áp dụng từ 50 chiếc.",
+            "Số lượng đối chiếu: 50 chiếc.",
+            "Xác nhận số lượng trước khi đặt."
+          ]
+        }
+      ],
+      "measurement": {
+        "status": "no_approved_primary",
+        "contract": null,
+        "execution_authorized": false
+      },
+      "studio": {
+        "research": {
+          "buyer_problem": "Cần tìm hiểu điều gì khiến Điều phối viên dịch vụ buồng phòng còn do dự khi chọn Gói in thẻ hướng dẫn nội quy phòng khách sạn?",
+          "research_question": "Trong lần mua gần nhất, Điều phối viên dịch vụ buồng phòng đã so sánh Gói in thẻ hướng dẫn nội quy phòng khách sạn với phương án nào?",
+          "evidence": "Bốn trong chín yêu cầu hỏi giá đề cập bản dịch chưa chốt. Chưa ghi thiếu bản dịch hay đang chờ duyệt.\nMột yêu cầu có đủ hai bản ngôn ngữ nhưng chưa có xác nhận nội dung cuối. Không xác định số yêu cầu khác đã có bản dịch.\nPhiếu hỏi giá nhận bản nội dung, ngôn ngữ và số lượng thẻ. Bản nội dung cuối cần quản lý khách sạn duyệt trước in.\nGiá tham khảo: 12.000 VND / 1 chiếc, đã gồm thuế. Đơn tối thiểu: 50 chiếc. Áp dụng từ 50 chiếc. Số lượng đối chiếu: 50 chiếc. Xác nhận số lượng trước khi đặt.",
+          "hypothesis": "Giả thuyết cần thử: làm rõ điều kiện của Gói in thẻ hướng dẫn nội quy phòng khách sạn giúp Điều phối viên dịch vụ buồng phòng chọn bước tiếp theo."
+        },
+        "strategy": {
+          "positioning": "Đề xuất định vị Gói in thẻ hướng dẫn nội quy phòng khách sạn qua quy cách có thể đối chiếu.",
+          "channel_choice": "web",
+          "rationale": "Thử trên web vì đây là kênh nằm trong phạm vi được duyệt.",
+          "execution": "Soạn hai phiên bản giới thiệu Gói in thẻ hướng dẫn nội quy phòng khách sạn trên web, giữ nguyên điều kiện và đo cùng một hành động."
+        },
+        "measurement": {
+          "test_hypothesis": "So sánh bản trình bày dữ kiện trước và sau lời mời hành động trên cùng nhóm khách.",
+          "measurable_action": "Yêu cầu báo giá",
+          "measurement_method": "Theo dõi số yêu cầu hoàn tất trên lượt vào trang. Đối chiếu mã yêu cầu khi bộ phận phụ trách tiếp nhận."
+        }
+      },
+      "analysis": {
+        "status": "BASELINE",
+        "reason": null,
+        "method": null,
+        "basis": [],
+        "hypotheses": [
+          {
+            "kind": "hypothesis",
+            "text": "Giả thuyết cần thử: làm rõ điều kiện của Gói in thẻ hướng dẫn nội quy phòng khách sạn giúp Điều phối viên dịch vụ buồng phòng chọn bước tiếp theo.",
+            "context": []
+          }
+        ],
+        "question": "Trong lần mua gần nhất, Điều phối viên dịch vụ buồng phòng đã so sánh Gói in thẻ hướng dẫn nội quy phòng khách sạn với phương án nào?",
+        "switch": [],
+        "otherwise": "HOLD"
+      },
+      "handoff": {
+        "status": "internal_analysis_only",
+        "execution_authorized": false,
+        "next_owner": "Studio editor and independent QA"
+      }
+    },
+    "D1": {
+      "schema": "amc.wf03-shadow/2",
+      "manifest": {
+        "kind": "rechecked_manifest",
+        "id": "2190385c-4c56-49fd-8756-5300f035cb50",
+        "digest": "25d626976627df76ac7bd63f5c9548a19ec6f952bebb49c57174c40bbc601eec"
+      },
+      "brief_digest": "31db1c4af6b464d6fa13f1112a2fdb19baec7522ab7e71542fe2a444cc8762ee",
+      "claims": [
+        {
+          "kind": "fact",
+          "handle": "F1",
+          "source": {
+            "claim_revision": "1cdc79c7-3a16-4430-9b4f-87c55edc11be",
+            "source_revision": "b01bcf4e-9663-494a-bf6e-3ce6475ad3f4",
+            "source_digest": "ad3c19c8b8cd16c8c4b8bd60cd7f0232d20abf652bdaca49bba986e81582a36c",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Bốn trong chín yêu cầu hỏi giá đề cập bản dịch chưa chốt.",
+          "qualifiers": [
+            "Chưa ghi thiếu bản dịch hay đang chờ duyệt."
+          ],
+          "complete_lines": [
+            "Bốn trong chín yêu cầu hỏi giá đề cập bản dịch chưa chốt.",
+            "Chưa ghi thiếu bản dịch hay đang chờ duyệt."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F2",
+          "source": {
+            "claim_revision": "7dc4f693-2796-4c65-9b26-cbe4131ab41d",
+            "source_revision": "4e1c22e7-58ec-499d-b0f1-6b3cabd61049",
+            "source_digest": "16520e9f5d52051c69f9625fcf260269918b150e6cdd793c262bb957d4594113",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Một yêu cầu có đủ hai bản ngôn ngữ nhưng chưa có xác nhận nội dung cuối.",
+          "qualifiers": [
+            "Không xác định số yêu cầu khác đã có bản dịch."
+          ],
+          "complete_lines": [
+            "Một yêu cầu có đủ hai bản ngôn ngữ nhưng chưa có xác nhận nội dung cuối.",
+            "Không xác định số yêu cầu khác đã có bản dịch."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F3",
+          "source": {
+            "claim_revision": "967b6727-48b4-4619-8d17-9e7d30dfd050",
+            "source_revision": "7de72af4-20cd-4acb-93d2-096d394e5586",
+            "source_digest": "70ed53c3c093d6e393ad12f6f3c1a885d2b977478aab352ec5109ee2e6a363c2",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Phiếu hỏi giá nhận bản nội dung, ngôn ngữ và số lượng thẻ.",
+          "qualifiers": [
+            "Bản nội dung cuối cần quản lý khách sạn duyệt trước in."
+          ],
+          "complete_lines": [
+            "Phiếu hỏi giá nhận bản nội dung, ngôn ngữ và số lượng thẻ.",
+            "Bản nội dung cuối cần quản lý khách sạn duyệt trước in."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F4",
+          "source": {
+            "claim_revision": "ce837eaf-bcbf-4e48-9db2-ac7380de32c7",
+            "source_revision": "9ca565be-779c-4bac-9496-aa30b66cb26b",
+            "source_digest": "373cb35609d8919ce60b4f89ae651d3fe82c69af0b65d6e3f1dffab2f71768fc",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "VND 12000 / 1 piece (tax included)",
+          "qualifiers": [
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "complete_lines": [
+            "Giá tham khảo: 12.000 VND / 1 chiếc, đã gồm thuế.",
+            "Đơn tối thiểu: 50 chiếc.",
+            "Áp dụng từ 50 chiếc.",
+            "Số lượng đối chiếu: 50 chiếc.",
+            "Xác nhận số lượng trước khi đặt."
+          ]
+        }
+      ],
+      "measurement": {
+        "status": "no_approved_primary",
+        "contract": null,
+        "execution_authorized": false
+      },
+      "studio": {
+        "research": {
+          "buyer_problem": "Cần tìm hiểu điều gì khiến Điều phối viên dịch vụ buồng phòng còn do dự khi chọn Gói in thẻ hướng dẫn nội quy phòng khách sạn?",
+          "research_question": "Ghi chú có đoạn “bản dịch chưa chốt”. Trên phiếu gần nhất, thông tin nào đã có và ai giữ bước kế tiếp?",
+          "evidence": "Bốn trong chín yêu cầu hỏi giá đề cập bản dịch chưa chốt. Chưa ghi thiếu bản dịch hay đang chờ duyệt.\nMột yêu cầu có đủ hai bản ngôn ngữ nhưng chưa có xác nhận nội dung cuối. Không xác định số yêu cầu khác đã có bản dịch.\nPhiếu hỏi giá nhận bản nội dung, ngôn ngữ và số lượng thẻ. Bản nội dung cuối cần quản lý khách sạn duyệt trước in.\nGiá tham khảo: 12.000 VND / 1 chiếc, đã gồm thuế. Đơn tối thiểu: 50 chiếc. Áp dụng từ 50 chiếc. Số lượng đối chiếu: 50 chiếc. Xác nhận số lượng trước khi đặt.",
+          "hypothesis": "Người mua có thể thiếu đầu vào để hoàn tất yêu cầu.\nĐầu vào có thể đã đủ, nhưng quyết định còn chờ người có quyền."
+        },
+        "strategy": {
+          "positioning": "Đề xuất định vị Gói in thẻ hướng dẫn nội quy phòng khách sạn qua quy cách có thể đối chiếu.",
+          "channel_choice": "web",
+          "rationale": "Thử trên web vì đây là kênh nằm trong phạm vi được duyệt.",
+          "execution": "Soạn hai phiên bản giới thiệu Gói in thẻ hướng dẫn nội quy phòng khách sạn trên web, giữ nguyên điều kiện và đo cùng một hành động."
+        },
+        "measurement": {
+          "test_hypothesis": "So sánh bản trình bày dữ kiện trước và sau lời mời hành động trên cùng nhóm khách.",
+          "measurable_action": "Yêu cầu báo giá",
+          "measurement_method": "Theo dõi số yêu cầu hoàn tất trên lượt vào trang. Đối chiếu mã yêu cầu khi bộ phận phụ trách tiếp nhận."
+        }
+      },
+      "analysis": {
+        "status": "RESEARCH_ONLY",
+        "reason": null,
+        "method": "input_vs_authority",
+        "basis": [
+          {
+            "role": "coded_observation",
+            "handle": "F1",
+            "quote": "Bốn trong chín yêu cầu hỏi giá đề cập bản dịch chưa chốt.",
+            "source": {
+              "claim_revision": "1cdc79c7-3a16-4430-9b4f-87c55edc11be",
+              "source_revision": "b01bcf4e-9663-494a-bf6e-3ce6475ad3f4",
+              "source_digest": "ad3c19c8b8cd16c8c4b8bd60cd7f0232d20abf652bdaca49bba986e81582a36c",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          },
+          {
+            "role": "commercial_boundary",
+            "handle": "F3",
+            "quote": "Bản nội dung cuối cần quản lý khách sạn duyệt trước in.",
+            "source": {
+              "claim_revision": "967b6727-48b4-4619-8d17-9e7d30dfd050",
+              "source_revision": "7de72af4-20cd-4acb-93d2-096d394e5586",
+              "source_digest": "70ed53c3c093d6e393ad12f6f3c1a885d2b977478aab352ec5109ee2e6a363c2",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          }
+        ],
+        "hypotheses": [
+          {
+            "kind": "hypothesis",
+            "text": "Người mua có thể thiếu đầu vào để hoàn tất yêu cầu.",
+            "context": [
+              "F1",
+              "F3"
+            ]
+          },
+          {
+            "kind": "hypothesis",
+            "text": "Đầu vào có thể đã đủ, nhưng quyết định còn chờ người có quyền.",
+            "context": [
+              "F1",
+              "F3"
+            ]
+          }
+        ],
+        "question": "Ghi chú có đoạn “bản dịch chưa chốt”. Trên phiếu gần nhất, thông tin nào đã có và ai giữ bước kế tiếp?",
+        "switch": [
+          {
+            "observed": "Thiếu đầu vào trên phiếu",
+            "editor_action": "Soạn ví dụ thu thập thông tin."
+          },
+          {
+            "observed": "Phiếu đủ nhưng chờ quyết định",
+            "editor_action": "Chuyển yêu cầu xác nhận cho người có quyền."
+          }
+        ],
+        "otherwise": "HOLD"
+      },
+      "handoff": {
+        "status": "internal_analysis_only",
+        "execution_authorized": false,
+        "next_owner": "Studio editor and independent QA"
+      }
+    },
+    "D2": {
+      "schema": "amc.wf03-shadow/2",
+      "manifest": {
+        "kind": "rechecked_manifest",
+        "id": "2190385c-4c56-49fd-8756-5300f035cb50",
+        "digest": "25d626976627df76ac7bd63f5c9548a19ec6f952bebb49c57174c40bbc601eec"
+      },
+      "brief_digest": "31db1c4af6b464d6fa13f1112a2fdb19baec7522ab7e71542fe2a444cc8762ee",
+      "claims": [
+        {
+          "kind": "fact",
+          "handle": "F1",
+          "source": {
+            "claim_revision": "1cdc79c7-3a16-4430-9b4f-87c55edc11be",
+            "source_revision": "b01bcf4e-9663-494a-bf6e-3ce6475ad3f4",
+            "source_digest": "ad3c19c8b8cd16c8c4b8bd60cd7f0232d20abf652bdaca49bba986e81582a36c",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Bốn trong chín yêu cầu hỏi giá đề cập bản dịch chưa chốt.",
+          "qualifiers": [
+            "Chưa ghi thiếu bản dịch hay đang chờ duyệt."
+          ],
+          "complete_lines": [
+            "Bốn trong chín yêu cầu hỏi giá đề cập bản dịch chưa chốt.",
+            "Chưa ghi thiếu bản dịch hay đang chờ duyệt."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F2",
+          "source": {
+            "claim_revision": "7dc4f693-2796-4c65-9b26-cbe4131ab41d",
+            "source_revision": "4e1c22e7-58ec-499d-b0f1-6b3cabd61049",
+            "source_digest": "16520e9f5d52051c69f9625fcf260269918b150e6cdd793c262bb957d4594113",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Một yêu cầu có đủ hai bản ngôn ngữ nhưng chưa có xác nhận nội dung cuối.",
+          "qualifiers": [
+            "Không xác định số yêu cầu khác đã có bản dịch."
+          ],
+          "complete_lines": [
+            "Một yêu cầu có đủ hai bản ngôn ngữ nhưng chưa có xác nhận nội dung cuối.",
+            "Không xác định số yêu cầu khác đã có bản dịch."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F3",
+          "source": {
+            "claim_revision": "967b6727-48b4-4619-8d17-9e7d30dfd050",
+            "source_revision": "7de72af4-20cd-4acb-93d2-096d394e5586",
+            "source_digest": "70ed53c3c093d6e393ad12f6f3c1a885d2b977478aab352ec5109ee2e6a363c2",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Phiếu hỏi giá nhận bản nội dung, ngôn ngữ và số lượng thẻ.",
+          "qualifiers": [
+            "Bản nội dung cuối cần quản lý khách sạn duyệt trước in."
+          ],
+          "complete_lines": [
+            "Phiếu hỏi giá nhận bản nội dung, ngôn ngữ và số lượng thẻ.",
+            "Bản nội dung cuối cần quản lý khách sạn duyệt trước in."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F4",
+          "source": {
+            "claim_revision": "ce837eaf-bcbf-4e48-9db2-ac7380de32c7",
+            "source_revision": "9ca565be-779c-4bac-9496-aa30b66cb26b",
+            "source_digest": "373cb35609d8919ce60b4f89ae651d3fe82c69af0b65d6e3f1dffab2f71768fc",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "VND 12000 / 1 piece (tax included)",
+          "qualifiers": [
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "complete_lines": [
+            "Giá tham khảo: 12.000 VND / 1 chiếc, đã gồm thuế.",
+            "Đơn tối thiểu: 50 chiếc.",
+            "Áp dụng từ 50 chiếc.",
+            "Số lượng đối chiếu: 50 chiếc.",
+            "Xác nhận số lượng trước khi đặt."
+          ]
+        }
+      ],
+      "measurement": {
+        "status": "no_approved_primary",
+        "contract": null,
+        "execution_authorized": false
+      },
+      "studio": {
+        "research": {
+          "buyer_problem": "Điều phối viên dịch vụ buồng phòng cần nhận RFQ có bản nội dung được phê duyệt và số phòng.",
+          "research_question": "Ghi chú có đoạn “bản dịch chưa chốt”. Trên phiếu gần nhất, thông tin nào đã có và ai giữ bước kế tiếp?",
+          "evidence": "Bốn trong chín yêu cầu hỏi giá đề cập bản dịch chưa chốt. Chưa ghi thiếu bản dịch hay đang chờ duyệt.\nMột yêu cầu có đủ hai bản ngôn ngữ nhưng chưa có xác nhận nội dung cuối. Không xác định số yêu cầu khác đã có bản dịch.\nPhiếu hỏi giá nhận bản nội dung, ngôn ngữ và số lượng thẻ. Bản nội dung cuối cần quản lý khách sạn duyệt trước in.\nGiá tham khảo: 12.000 VND / 1 chiếc, đã gồm thuế. Đơn tối thiểu: 50 chiếc. Áp dụng từ 50 chiếc. Số lượng đối chiếu: 50 chiếc. Xác nhận số lượng trước khi đặt.",
+          "hypothesis": "Người mua có thể thiếu đầu vào để hoàn tất yêu cầu.\nĐầu vào có thể đã đủ, nhưng quyết định còn chờ người có quyền."
+        },
+        "strategy": {
+          "positioning": "Điều phối viên dịch vụ buồng phòng · Giúp người lập phiếu biết phần nào có thể chuẩn bị ngay và phần nào phải xin xác nhận. Phiếu hỏi giá nhận bản nội dung, ngôn ngữ và số lượng thẻ. Bản nội dung cuối cần quản lý khách sạn duyệt trước in.",
+          "channel_choice": "web",
+          "rationale": "Soạn hai nhánh cho bước «Gửi nội dung, ngôn ngữ và số lượng để hỏi giá.». Chỉ dùng nhánh phù hợp sau khi đối chiếu phiếu của người mua.\nGhi nhận: Bốn trong chín yêu cầu hỏi giá đề cập bản dịch chưa chốt. Chưa ghi thiếu bản dịch hay đang chờ duyệt.\nTrường hợp đối chiếu: Một yêu cầu có đủ hai bản ngôn ngữ nhưng chưa có xác nhận nội dung cuối. Không xác định số yêu cầu khác đã có bản dịch.",
+          "execution": "Nếu phiếu gần nhất thiếu đầu vào bắt buộc. Soạn mẫu phiếu có ví dụ cho từng trường cần gửi.\nNếu đầu vào đã đủ nhưng còn chờ xác nhận. Soạn bước chuyển bản đã điền cho người xác nhận trước khi gửi.\nCTA trong brief: Gửi nội dung, ngôn ngữ và số lượng để hỏi giá.\nVai trò nghiệp vụ: Quản lý khách sạn duyệt nội dung; dịch vụ buồng phòng chuẩn bị file.\nEditor soạn bản nội bộ. Content chờ QA và quyết định bàn giao có thẩm quyền. Bản nội dung cuối cần quản lý khách sạn duyệt trước in."
+        },
+        "measurement": {
+          "test_hypothesis": "Chưa có kết quả đo. Đối chiếu định nghĩa và quyền trước khi thiết kế thử nghiệm.",
+          "measurable_action": "Gửi nội dung, ngôn ngữ và số lượng để hỏi giá.",
+          "measurement_method": "no_approved_primary — Chưa có KPI chính được duyệt. Chưa cấp quyền đo hoặc báo cáo kết quả."
+        }
+      },
+      "analysis": {
+        "status": "CONDITIONAL_EDITOR_DRAFT",
+        "reason": null,
+        "method": "input_vs_authority",
+        "basis": [
+          {
+            "role": "supplier_term",
+            "handle": "F3",
+            "quote": "Phiếu hỏi giá nhận bản nội dung, ngôn ngữ và số lượng thẻ.",
+            "qualifiers": [
+              "Bản nội dung cuối cần quản lý khách sạn duyệt trước in."
+            ],
+            "source": {
+              "claim_revision": "967b6727-48b4-4619-8d17-9e7d30dfd050",
+              "source_revision": "7de72af4-20cd-4acb-93d2-096d394e5586",
+              "source_digest": "70ed53c3c093d6e393ad12f6f3c1a885d2b977478aab352ec5109ee2e6a363c2",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          },
+          {
+            "role": "observed_episode",
+            "handle": "F1",
+            "quote": "Bốn trong chín yêu cầu hỏi giá đề cập bản dịch chưa chốt.",
+            "qualifiers": [
+              "Chưa ghi thiếu bản dịch hay đang chờ duyệt."
+            ],
+            "source": {
+              "claim_revision": "1cdc79c7-3a16-4430-9b4f-87c55edc11be",
+              "source_revision": "b01bcf4e-9663-494a-bf6e-3ce6475ad3f4",
+              "source_digest": "ad3c19c8b8cd16c8c4b8bd60cd7f0232d20abf652bdaca49bba986e81582a36c",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          },
+          {
+            "role": "counter_observation",
+            "handle": "F2",
+            "quote": "Một yêu cầu có đủ hai bản ngôn ngữ nhưng chưa có xác nhận nội dung cuối.",
+            "qualifiers": [
+              "Không xác định số yêu cầu khác đã có bản dịch."
+            ],
+            "source": {
+              "claim_revision": "7dc4f693-2796-4c65-9b26-cbe4131ab41d",
+              "source_revision": "4e1c22e7-58ec-499d-b0f1-6b3cabd61049",
+              "source_digest": "16520e9f5d52051c69f9625fcf260269918b150e6cdd793c262bb957d4594113",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          }
+        ],
+        "hypotheses": [
+          {
+            "kind": "hypothesis",
+            "text": "Người mua có thể thiếu đầu vào để hoàn tất yêu cầu.",
+            "context": [
+              "F1",
+              "F3"
+            ]
+          },
+          {
+            "kind": "hypothesis",
+            "text": "Đầu vào có thể đã đủ, nhưng quyết định còn chờ người có quyền.",
+            "context": [
+              "F1",
+              "F3"
+            ]
+          }
+        ],
+        "question": "Ghi chú có đoạn “bản dịch chưa chốt”. Trên phiếu gần nhất, thông tin nào đã có và ai giữ bước kế tiếp?",
+        "switch": [
+          {
+            "observed": "Phiếu gần nhất thiếu đầu vào bắt buộc.",
+            "editor_action": "Soạn mẫu phiếu có ví dụ cho từng trường cần gửi."
+          },
+          {
+            "observed": "Đầu vào đã đủ nhưng còn chờ xác nhận.",
+            "editor_action": "Soạn bước chuyển bản đã điền cho người xác nhận trước khi gửi."
+          }
+        ],
+        "otherwise": "HOLD. Chưa xác định trở ngại nào chi phối quyết định của người mua. Đề nghị đối chiếu phiếu gốc có mã, mục đích, bước đã hoàn tất và người giữ bước tiếp theo. Đầu mối đối chiếu theo brief tổng hợp: Quản lý khách sạn duyệt nội dung; dịch vụ buồng phòng chuẩn bị file. Tiếp tục khi nối được ghi chú với một yêu cầu cụ thể, xác nhận điều kiện áp dụng và chọn được nhánh có bằng chứng."
+      },
+      "handoff": {
+        "status": "internal_analysis_only",
+        "execution_authorized": false,
+        "next_owner": "Studio editor and independent QA"
+      }
+    }
+  }
+}

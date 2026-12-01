@@ -1,0 +1,538 @@
+{
+  "case": "HO03",
+  "revision": 1,
+  "cohort": "known_regression",
+  "input_digest": "23e9bbd44af84b8effaa8181312b8d2e54c56f80f99f77a5837f9a18d2ced5ac",
+  "context": {
+    "manifest": {
+      "kind": "rechecked_manifest",
+      "id": "99558e18-984d-488a-a3ee-03f6780686ae",
+      "digest": "10c9de2b215170d225050115dbb92f99d4821b10acdbfa6cc0f04cc2ad747c97"
+    },
+    "brief_digest": "ed183f5d0bf133b3401bc6ab6504811c0da94ee3d1dce786e085c279e8ac821d",
+    "role_note": "Quản lý chất lượng xác nhận mục tiêu, nhân viên lập RFQ.",
+    "cta": "Gửi số kiện và thời gian lưu kho để hỏi giá.",
+    "references": {
+      "term": "F4",
+      "episode": "F2",
+      "counter": "F1",
+      "price": "F3"
+    }
+  },
+  "context_digest": "722d5d46bd231adba2749005a52b6c53d18e835bd2225f286f4247c19d06bce3",
+  "card": {
+    "input_digest": "10c9de2b215170d225050115dbb92f99d4821b10acdbfa6cc0f04cc2ad747c97",
+    "brief_digest": "ed183f5d0bf133b3401bc6ab6504811c0da94ee3d1dce786e085c279e8ac821d",
+    "observation": {
+      "handle": "F2",
+      "focus": "bỏ trống thời gian lưu kho",
+      "code": "missing_input"
+    },
+    "condition": {
+      "handle": "F4",
+      "qualifier": "Thời gian lưu kho mục tiêu phải được quản lý chất lượng xác nhận.",
+      "code": "decision_owner"
+    }
+  },
+  "arms": {
+    "D0": {
+      "schema": "amc.wf03-shadow/2",
+      "manifest": {
+        "kind": "rechecked_manifest",
+        "id": "99558e18-984d-488a-a3ee-03f6780686ae",
+        "digest": "10c9de2b215170d225050115dbb92f99d4821b10acdbfa6cc0f04cc2ad747c97"
+      },
+      "brief_digest": "ed183f5d0bf133b3401bc6ab6504811c0da94ee3d1dce786e085c279e8ac821d",
+      "claims": [
+        {
+          "kind": "fact",
+          "handle": "F1",
+          "source": {
+            "claim_revision": "03f57980-68b7-4ed7-9a51-c6602fa28841",
+            "source_revision": "26a0ca56-a6e7-4cef-a187-944b66bbb961",
+            "source_digest": "fee597b0e1ad4a4d388c92858343c7c373faeaf4250af838dad91ad69cb35d19",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Một phiếu đã ghi đủ thời gian nhưng nhân viên lập đơn đang đợi ký xác nhận.",
+          "qualifiers": [
+            "Không chứng minh rằng mọi phiếu khác cũng cần chờ ký."
+          ],
+          "complete_lines": [
+            "Một phiếu đã ghi đủ thời gian nhưng nhân viên lập đơn đang đợi ký xác nhận.",
+            "Không chứng minh rằng mọi phiếu khác cũng cần chờ ký."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F2",
+          "source": {
+            "claim_revision": "7922d8a7-49c7-4c8b-a6dc-96be204b4854",
+            "source_revision": "38e50a3c-2b5d-493c-bb62-92e72f6c53d8",
+            "source_digest": "98b32667b90ceca3a85d73fed674f27794ff7ba9be4668eb56ee1b7c4f308bdd",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Ba trong bảy phiếu hỏi giá bỏ trống thời gian lưu kho dự kiến.",
+          "qualifiers": [
+            "Mẫu nhỏ; không cho biết nguyên nhân bỏ trống."
+          ],
+          "complete_lines": [
+            "Ba trong bảy phiếu hỏi giá bỏ trống thời gian lưu kho dự kiến.",
+            "Mẫu nhỏ; không cho biết nguyên nhân bỏ trống."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F3",
+          "source": {
+            "claim_revision": "97396959-cebf-4097-89b7-47293c29086f",
+            "source_revision": "6b2ab43c-0e11-4527-818d-5b4898678ffa",
+            "source_digest": "22e27627d879f8961b11c2d639d18ee28db85f1e0715cc614cbd2db7f8ef853d",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "VND 265000 / 1 box (tax included)",
+          "qualifiers": [
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "complete_lines": [
+            "Giá tham khảo: 265.000 VND / 1 hộp, đã gồm thuế.",
+            "Đơn tối thiểu: 2 hộp.",
+            "Áp dụng từ 2 hộp.",
+            "Số lượng đối chiếu: 2 hộp.",
+            "Xác nhận số lượng trước khi đặt."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F4",
+          "source": {
+            "claim_revision": "e7c56919-c961-4fb3-9d0b-e39817f330b4",
+            "source_revision": "d98ef8d8-2fd5-4773-9ece-8f3bd545bea0",
+            "source_digest": "03f66507aa0477b381d6e6423fe3e897c1db09470ffb53af3c533c6ee5ea192d",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Phiếu hỏi giá nhận số kiện và thời gian lưu kho dự kiến.",
+          "qualifiers": [
+            "Thời gian lưu kho mục tiêu phải được quản lý chất lượng xác nhận."
+          ],
+          "complete_lines": [
+            "Phiếu hỏi giá nhận số kiện và thời gian lưu kho dự kiến.",
+            "Thời gian lưu kho mục tiêu phải được quản lý chất lượng xác nhận."
+          ]
+        }
+      ],
+      "measurement": {
+        "status": "no_approved_primary",
+        "contract": null,
+        "execution_authorized": false
+      },
+      "studio": {
+        "research": {
+          "buyer_problem": "Cần tìm hiểu điều gì khiến Nhân viên lập đơn vật tư đóng gói còn do dự khi chọn Túi hút ẩm đóng kiện đồ gỗ?",
+          "research_question": "Trong lần mua gần nhất, Nhân viên lập đơn vật tư đóng gói đã so sánh Túi hút ẩm đóng kiện đồ gỗ với phương án nào?",
+          "evidence": "Một phiếu đã ghi đủ thời gian nhưng nhân viên lập đơn đang đợi ký xác nhận. Không chứng minh rằng mọi phiếu khác cũng cần chờ ký.\nBa trong bảy phiếu hỏi giá bỏ trống thời gian lưu kho dự kiến. Mẫu nhỏ; không cho biết nguyên nhân bỏ trống.\nGiá tham khảo: 265.000 VND / 1 hộp, đã gồm thuế. Đơn tối thiểu: 2 hộp. Áp dụng từ 2 hộp. Số lượng đối chiếu: 2 hộp. Xác nhận số lượng trước khi đặt.\nPhiếu hỏi giá nhận số kiện và thời gian lưu kho dự kiến. Thời gian lưu kho mục tiêu phải được quản lý chất lượng xác nhận.",
+          "hypothesis": "Giả thuyết cần thử: làm rõ điều kiện của Túi hút ẩm đóng kiện đồ gỗ giúp Nhân viên lập đơn vật tư đóng gói chọn bước tiếp theo."
+        },
+        "strategy": {
+          "positioning": "Đề xuất định vị Túi hút ẩm đóng kiện đồ gỗ qua quy cách có thể đối chiếu.",
+          "channel_choice": "web",
+          "rationale": "Thử trên web vì đây là kênh nằm trong phạm vi được duyệt.",
+          "execution": "Soạn hai phiên bản giới thiệu Túi hút ẩm đóng kiện đồ gỗ trên web, giữ nguyên điều kiện và đo cùng một hành động."
+        },
+        "measurement": {
+          "test_hypothesis": "So sánh bản trình bày dữ kiện trước và sau lời mời hành động trên cùng nhóm khách.",
+          "measurable_action": "Yêu cầu báo giá",
+          "measurement_method": "Theo dõi số yêu cầu hoàn tất trên lượt vào trang. Đối chiếu mã yêu cầu khi bộ phận phụ trách tiếp nhận."
+        }
+      },
+      "analysis": {
+        "status": "BASELINE",
+        "reason": null,
+        "method": null,
+        "basis": [],
+        "hypotheses": [
+          {
+            "kind": "hypothesis",
+            "text": "Giả thuyết cần thử: làm rõ điều kiện của Túi hút ẩm đóng kiện đồ gỗ giúp Nhân viên lập đơn vật tư đóng gói chọn bước tiếp theo.",
+            "context": []
+          }
+        ],
+        "question": "Trong lần mua gần nhất, Nhân viên lập đơn vật tư đóng gói đã so sánh Túi hút ẩm đóng kiện đồ gỗ với phương án nào?",
+        "switch": [],
+        "otherwise": "HOLD"
+      },
+      "handoff": {
+        "status": "internal_analysis_only",
+        "execution_authorized": false,
+        "next_owner": "Studio editor and independent QA"
+      }
+    },
+    "D1": {
+      "schema": "amc.wf03-shadow/2",
+      "manifest": {
+        "kind": "rechecked_manifest",
+        "id": "99558e18-984d-488a-a3ee-03f6780686ae",
+        "digest": "10c9de2b215170d225050115dbb92f99d4821b10acdbfa6cc0f04cc2ad747c97"
+      },
+      "brief_digest": "ed183f5d0bf133b3401bc6ab6504811c0da94ee3d1dce786e085c279e8ac821d",
+      "claims": [
+        {
+          "kind": "fact",
+          "handle": "F1",
+          "source": {
+            "claim_revision": "03f57980-68b7-4ed7-9a51-c6602fa28841",
+            "source_revision": "26a0ca56-a6e7-4cef-a187-944b66bbb961",
+            "source_digest": "fee597b0e1ad4a4d388c92858343c7c373faeaf4250af838dad91ad69cb35d19",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Một phiếu đã ghi đủ thời gian nhưng nhân viên lập đơn đang đợi ký xác nhận.",
+          "qualifiers": [
+            "Không chứng minh rằng mọi phiếu khác cũng cần chờ ký."
+          ],
+          "complete_lines": [
+            "Một phiếu đã ghi đủ thời gian nhưng nhân viên lập đơn đang đợi ký xác nhận.",
+            "Không chứng minh rằng mọi phiếu khác cũng cần chờ ký."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F2",
+          "source": {
+            "claim_revision": "7922d8a7-49c7-4c8b-a6dc-96be204b4854",
+            "source_revision": "38e50a3c-2b5d-493c-bb62-92e72f6c53d8",
+            "source_digest": "98b32667b90ceca3a85d73fed674f27794ff7ba9be4668eb56ee1b7c4f308bdd",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Ba trong bảy phiếu hỏi giá bỏ trống thời gian lưu kho dự kiến.",
+          "qualifiers": [
+            "Mẫu nhỏ; không cho biết nguyên nhân bỏ trống."
+          ],
+          "complete_lines": [
+            "Ba trong bảy phiếu hỏi giá bỏ trống thời gian lưu kho dự kiến.",
+            "Mẫu nhỏ; không cho biết nguyên nhân bỏ trống."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F3",
+          "source": {
+            "claim_revision": "97396959-cebf-4097-89b7-47293c29086f",
+            "source_revision": "6b2ab43c-0e11-4527-818d-5b4898678ffa",
+            "source_digest": "22e27627d879f8961b11c2d639d18ee28db85f1e0715cc614cbd2db7f8ef853d",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "VND 265000 / 1 box (tax included)",
+          "qualifiers": [
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "complete_lines": [
+            "Giá tham khảo: 265.000 VND / 1 hộp, đã gồm thuế.",
+            "Đơn tối thiểu: 2 hộp.",
+            "Áp dụng từ 2 hộp.",
+            "Số lượng đối chiếu: 2 hộp.",
+            "Xác nhận số lượng trước khi đặt."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F4",
+          "source": {
+            "claim_revision": "e7c56919-c961-4fb3-9d0b-e39817f330b4",
+            "source_revision": "d98ef8d8-2fd5-4773-9ece-8f3bd545bea0",
+            "source_digest": "03f66507aa0477b381d6e6423fe3e897c1db09470ffb53af3c533c6ee5ea192d",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Phiếu hỏi giá nhận số kiện và thời gian lưu kho dự kiến.",
+          "qualifiers": [
+            "Thời gian lưu kho mục tiêu phải được quản lý chất lượng xác nhận."
+          ],
+          "complete_lines": [
+            "Phiếu hỏi giá nhận số kiện và thời gian lưu kho dự kiến.",
+            "Thời gian lưu kho mục tiêu phải được quản lý chất lượng xác nhận."
+          ]
+        }
+      ],
+      "measurement": {
+        "status": "no_approved_primary",
+        "contract": null,
+        "execution_authorized": false
+      },
+      "studio": {
+        "research": {
+          "buyer_problem": "Cần tìm hiểu điều gì khiến Nhân viên lập đơn vật tư đóng gói còn do dự khi chọn Túi hút ẩm đóng kiện đồ gỗ?",
+          "research_question": "Ghi chú có đoạn “bỏ trống thời gian lưu kho”. Trên phiếu gần nhất, thông tin nào đã có và ai giữ bước kế tiếp?",
+          "evidence": "Một phiếu đã ghi đủ thời gian nhưng nhân viên lập đơn đang đợi ký xác nhận. Không chứng minh rằng mọi phiếu khác cũng cần chờ ký.\nBa trong bảy phiếu hỏi giá bỏ trống thời gian lưu kho dự kiến. Mẫu nhỏ; không cho biết nguyên nhân bỏ trống.\nGiá tham khảo: 265.000 VND / 1 hộp, đã gồm thuế. Đơn tối thiểu: 2 hộp. Áp dụng từ 2 hộp. Số lượng đối chiếu: 2 hộp. Xác nhận số lượng trước khi đặt.\nPhiếu hỏi giá nhận số kiện và thời gian lưu kho dự kiến. Thời gian lưu kho mục tiêu phải được quản lý chất lượng xác nhận.",
+          "hypothesis": "Người mua có thể thiếu đầu vào để hoàn tất yêu cầu.\nĐầu vào có thể đã đủ, nhưng quyết định còn chờ người có quyền."
+        },
+        "strategy": {
+          "positioning": "Đề xuất định vị Túi hút ẩm đóng kiện đồ gỗ qua quy cách có thể đối chiếu.",
+          "channel_choice": "web",
+          "rationale": "Thử trên web vì đây là kênh nằm trong phạm vi được duyệt.",
+          "execution": "Soạn hai phiên bản giới thiệu Túi hút ẩm đóng kiện đồ gỗ trên web, giữ nguyên điều kiện và đo cùng một hành động."
+        },
+        "measurement": {
+          "test_hypothesis": "So sánh bản trình bày dữ kiện trước và sau lời mời hành động trên cùng nhóm khách.",
+          "measurable_action": "Yêu cầu báo giá",
+          "measurement_method": "Theo dõi số yêu cầu hoàn tất trên lượt vào trang. Đối chiếu mã yêu cầu khi bộ phận phụ trách tiếp nhận."
+        }
+      },
+      "analysis": {
+        "status": "RESEARCH_ONLY",
+        "reason": null,
+        "method": "input_vs_authority",
+        "basis": [
+          {
+            "role": "coded_observation",
+            "handle": "F2",
+            "quote": "Ba trong bảy phiếu hỏi giá bỏ trống thời gian lưu kho dự kiến.",
+            "source": {
+              "claim_revision": "7922d8a7-49c7-4c8b-a6dc-96be204b4854",
+              "source_revision": "38e50a3c-2b5d-493c-bb62-92e72f6c53d8",
+              "source_digest": "98b32667b90ceca3a85d73fed674f27794ff7ba9be4668eb56ee1b7c4f308bdd",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          },
+          {
+            "role": "commercial_boundary",
+            "handle": "F4",
+            "quote": "Thời gian lưu kho mục tiêu phải được quản lý chất lượng xác nhận.",
+            "source": {
+              "claim_revision": "e7c56919-c961-4fb3-9d0b-e39817f330b4",
+              "source_revision": "d98ef8d8-2fd5-4773-9ece-8f3bd545bea0",
+              "source_digest": "03f66507aa0477b381d6e6423fe3e897c1db09470ffb53af3c533c6ee5ea192d",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          }
+        ],
+        "hypotheses": [
+          {
+            "kind": "hypothesis",
+            "text": "Người mua có thể thiếu đầu vào để hoàn tất yêu cầu.",
+            "context": [
+              "F2",
+              "F4"
+            ]
+          },
+          {
+            "kind": "hypothesis",
+            "text": "Đầu vào có thể đã đủ, nhưng quyết định còn chờ người có quyền.",
+            "context": [
+              "F2",
+              "F4"
+            ]
+          }
+        ],
+        "question": "Ghi chú có đoạn “bỏ trống thời gian lưu kho”. Trên phiếu gần nhất, thông tin nào đã có và ai giữ bước kế tiếp?",
+        "switch": [
+          {
+            "observed": "Thiếu đầu vào trên phiếu",
+            "editor_action": "Soạn ví dụ thu thập thông tin."
+          },
+          {
+            "observed": "Phiếu đủ nhưng chờ quyết định",
+            "editor_action": "Chuyển yêu cầu xác nhận cho người có quyền."
+          }
+        ],
+        "otherwise": "HOLD"
+      },
+      "handoff": {
+        "status": "internal_analysis_only",
+        "execution_authorized": false,
+        "next_owner": "Studio editor and independent QA"
+      }
+    },
+    "D2": {
+      "schema": "amc.wf03-shadow/2",
+      "manifest": {
+        "kind": "rechecked_manifest",
+        "id": "99558e18-984d-488a-a3ee-03f6780686ae",
+        "digest": "10c9de2b215170d225050115dbb92f99d4821b10acdbfa6cc0f04cc2ad747c97"
+      },
+      "brief_digest": "ed183f5d0bf133b3401bc6ab6504811c0da94ee3d1dce786e085c279e8ac821d",
+      "claims": [
+        {
+          "kind": "fact",
+          "handle": "F1",
+          "source": {
+            "claim_revision": "03f57980-68b7-4ed7-9a51-c6602fa28841",
+            "source_revision": "26a0ca56-a6e7-4cef-a187-944b66bbb961",
+            "source_digest": "fee597b0e1ad4a4d388c92858343c7c373faeaf4250af838dad91ad69cb35d19",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Một phiếu đã ghi đủ thời gian nhưng nhân viên lập đơn đang đợi ký xác nhận.",
+          "qualifiers": [
+            "Không chứng minh rằng mọi phiếu khác cũng cần chờ ký."
+          ],
+          "complete_lines": [
+            "Một phiếu đã ghi đủ thời gian nhưng nhân viên lập đơn đang đợi ký xác nhận.",
+            "Không chứng minh rằng mọi phiếu khác cũng cần chờ ký."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F2",
+          "source": {
+            "claim_revision": "7922d8a7-49c7-4c8b-a6dc-96be204b4854",
+            "source_revision": "38e50a3c-2b5d-493c-bb62-92e72f6c53d8",
+            "source_digest": "98b32667b90ceca3a85d73fed674f27794ff7ba9be4668eb56ee1b7c4f308bdd",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Ba trong bảy phiếu hỏi giá bỏ trống thời gian lưu kho dự kiến.",
+          "qualifiers": [
+            "Mẫu nhỏ; không cho biết nguyên nhân bỏ trống."
+          ],
+          "complete_lines": [
+            "Ba trong bảy phiếu hỏi giá bỏ trống thời gian lưu kho dự kiến.",
+            "Mẫu nhỏ; không cho biết nguyên nhân bỏ trống."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F3",
+          "source": {
+            "claim_revision": "97396959-cebf-4097-89b7-47293c29086f",
+            "source_revision": "6b2ab43c-0e11-4527-818d-5b4898678ffa",
+            "source_digest": "22e27627d879f8961b11c2d639d18ee28db85f1e0715cc614cbd2db7f8ef853d",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "VND 265000 / 1 box (tax included)",
+          "qualifiers": [
+            "Xác nhận số lượng trước khi đặt."
+          ],
+          "complete_lines": [
+            "Giá tham khảo: 265.000 VND / 1 hộp, đã gồm thuế.",
+            "Đơn tối thiểu: 2 hộp.",
+            "Áp dụng từ 2 hộp.",
+            "Số lượng đối chiếu: 2 hộp.",
+            "Xác nhận số lượng trước khi đặt."
+          ]
+        },
+        {
+          "kind": "fact",
+          "handle": "F4",
+          "source": {
+            "claim_revision": "e7c56919-c961-4fb3-9d0b-e39817f330b4",
+            "source_revision": "d98ef8d8-2fd5-4773-9ece-8f3bd545bea0",
+            "source_digest": "03f66507aa0477b381d6e6423fe3e897c1db09470ffb53af3c533c6ee5ea192d",
+            "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+          },
+          "wording": "Phiếu hỏi giá nhận số kiện và thời gian lưu kho dự kiến.",
+          "qualifiers": [
+            "Thời gian lưu kho mục tiêu phải được quản lý chất lượng xác nhận."
+          ],
+          "complete_lines": [
+            "Phiếu hỏi giá nhận số kiện và thời gian lưu kho dự kiến.",
+            "Thời gian lưu kho mục tiêu phải được quản lý chất lượng xác nhận."
+          ]
+        }
+      ],
+      "measurement": {
+        "status": "no_approved_primary",
+        "contract": null,
+        "execution_authorized": false
+      },
+      "studio": {
+        "research": {
+          "buyer_problem": "Nhân viên lập đơn vật tư đóng gói cần nhận RFQ đúng thời gian lưu kho và số kiện.",
+          "research_question": "Ghi chú có đoạn “bỏ trống thời gian lưu kho”. Trên phiếu gần nhất, thông tin nào đã có và ai giữ bước kế tiếp?",
+          "evidence": "Một phiếu đã ghi đủ thời gian nhưng nhân viên lập đơn đang đợi ký xác nhận. Không chứng minh rằng mọi phiếu khác cũng cần chờ ký.\nBa trong bảy phiếu hỏi giá bỏ trống thời gian lưu kho dự kiến. Mẫu nhỏ; không cho biết nguyên nhân bỏ trống.\nGiá tham khảo: 265.000 VND / 1 hộp, đã gồm thuế. Đơn tối thiểu: 2 hộp. Áp dụng từ 2 hộp. Số lượng đối chiếu: 2 hộp. Xác nhận số lượng trước khi đặt.\nPhiếu hỏi giá nhận số kiện và thời gian lưu kho dự kiến. Thời gian lưu kho mục tiêu phải được quản lý chất lượng xác nhận.",
+          "hypothesis": "Người mua có thể thiếu đầu vào để hoàn tất yêu cầu.\nĐầu vào có thể đã đủ, nhưng quyết định còn chờ người có quyền."
+        },
+        "strategy": {
+          "positioning": "Nhân viên lập đơn vật tư đóng gói · Giúp người lập phiếu biết phần nào có thể chuẩn bị ngay và phần nào phải xin xác nhận. Phiếu hỏi giá nhận số kiện và thời gian lưu kho dự kiến. Thời gian lưu kho mục tiêu phải được quản lý chất lượng xác nhận.",
+          "channel_choice": "web",
+          "rationale": "Soạn hai nhánh cho bước «Gửi số kiện và thời gian lưu kho để hỏi giá.». Chỉ dùng nhánh phù hợp sau khi đối chiếu phiếu của người mua.\nGhi nhận: Ba trong bảy phiếu hỏi giá bỏ trống thời gian lưu kho dự kiến. Mẫu nhỏ; không cho biết nguyên nhân bỏ trống.\nTrường hợp đối chiếu: Một phiếu đã ghi đủ thời gian nhưng nhân viên lập đơn đang đợi ký xác nhận. Không chứng minh rằng mọi phiếu khác cũng cần chờ ký.",
+          "execution": "Nếu phiếu gần nhất thiếu đầu vào bắt buộc. Soạn mẫu phiếu có ví dụ cho từng trường cần gửi.\nNếu đầu vào đã đủ nhưng còn chờ xác nhận. Soạn bước chuyển bản đã điền cho người xác nhận trước khi gửi.\nCTA trong brief: Gửi số kiện và thời gian lưu kho để hỏi giá.\nVai trò nghiệp vụ: Quản lý chất lượng xác nhận mục tiêu, nhân viên lập RFQ.\nEditor soạn bản nội bộ. Content chờ QA và quyết định bàn giao có thẩm quyền. Thời gian lưu kho mục tiêu phải được quản lý chất lượng xác nhận."
+        },
+        "measurement": {
+          "test_hypothesis": "Chưa có kết quả đo. Đối chiếu định nghĩa và quyền trước khi thiết kế thử nghiệm.",
+          "measurable_action": "Gửi số kiện và thời gian lưu kho để hỏi giá.",
+          "measurement_method": "no_approved_primary — Chưa có KPI chính được duyệt. Chưa cấp quyền đo hoặc báo cáo kết quả."
+        }
+      },
+      "analysis": {
+        "status": "CONDITIONAL_EDITOR_DRAFT",
+        "reason": null,
+        "method": "input_vs_authority",
+        "basis": [
+          {
+            "role": "supplier_term",
+            "handle": "F4",
+            "quote": "Phiếu hỏi giá nhận số kiện và thời gian lưu kho dự kiến.",
+            "qualifiers": [
+              "Thời gian lưu kho mục tiêu phải được quản lý chất lượng xác nhận."
+            ],
+            "source": {
+              "claim_revision": "e7c56919-c961-4fb3-9d0b-e39817f330b4",
+              "source_revision": "d98ef8d8-2fd5-4773-9ece-8f3bd545bea0",
+              "source_digest": "03f66507aa0477b381d6e6423fe3e897c1db09470ffb53af3c533c6ee5ea192d",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          },
+          {
+            "role": "observed_episode",
+            "handle": "F2",
+            "quote": "Ba trong bảy phiếu hỏi giá bỏ trống thời gian lưu kho dự kiến.",
+            "qualifiers": [
+              "Mẫu nhỏ; không cho biết nguyên nhân bỏ trống."
+            ],
+            "source": {
+              "claim_revision": "7922d8a7-49c7-4c8b-a6dc-96be204b4854",
+              "source_revision": "38e50a3c-2b5d-493c-bb62-92e72f6c53d8",
+              "source_digest": "98b32667b90ceca3a85d73fed674f27794ff7ba9be4668eb56ee1b7c4f308bdd",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          },
+          {
+            "role": "counter_observation",
+            "handle": "F1",
+            "quote": "Một phiếu đã ghi đủ thời gian nhưng nhân viên lập đơn đang đợi ký xác nhận.",
+            "qualifiers": [
+              "Không chứng minh rằng mọi phiếu khác cũng cần chờ ký."
+            ],
+            "source": {
+              "claim_revision": "03f57980-68b7-4ed7-9a51-c6602fa28841",
+              "source_revision": "26a0ca56-a6e7-4cef-a187-944b66bbb961",
+              "source_digest": "fee597b0e1ad4a4d388c92858343c7c373faeaf4250af838dad91ad69cb35d19",
+              "locator_sha256": "988f98b9662e5744f8e9c4ad33829c06138e51f1de10ccb45928e0a0d76db6e5"
+            }
+          }
+        ],
+        "hypotheses": [
+          {
+            "kind": "hypothesis",
+            "text": "Người mua có thể thiếu đầu vào để hoàn tất yêu cầu.",
+            "context": [
+              "F2",
+              "F4"
+            ]
+          },
+          {
+            "kind": "hypothesis",
+            "text": "Đầu vào có thể đã đủ, nhưng quyết định còn chờ người có quyền.",
+            "context": [
+              "F2",
+              "F4"
+            ]
+          }
+        ],
+        "question": "Ghi chú có đoạn “bỏ trống thời gian lưu kho”. Trên phiếu gần nhất, thông tin nào đã có và ai giữ bước kế tiếp?",
+        "switch": [
+          {
+            "observed": "Phiếu gần nhất thiếu đầu vào bắt buộc.",
+            "editor_action": "Soạn mẫu phiếu có ví dụ cho từng trường cần gửi."
+          },
+          {
+            "observed": "Đầu vào đã đủ nhưng còn chờ xác nhận.",
+            "editor_action": "Soạn bước chuyển bản đã điền cho người xác nhận trước khi gửi."
+          }
+        ],
+        "otherwise": "HOLD. Chưa xác định trở ngại nào chi phối quyết định của người mua. Đề nghị đối chiếu phiếu gốc có mã, mục đích, bước đã hoàn tất và người giữ bước tiếp theo. Đầu mối đối chiếu theo brief tổng hợp: Quản lý chất lượng xác nhận mục tiêu, nhân viên lập RFQ. Tiếp tục khi nối được ghi chú với một yêu cầu cụ thể, xác nhận điều kiện áp dụng và chọn được nhánh có bằng chứng."
+      },
+      "handoff": {
+        "status": "internal_analysis_only",
+        "execution_authorized": false,
+        "next_owner": "Studio editor and independent QA"
+      }
+    }
+  }
+}

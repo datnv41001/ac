@@ -1,0 +1,94 @@
+[
+  {
+    "id": "HO01",
+    "study_revision": 1,
+    "source_price_and_displayed_qualifiers": "verified",
+    "archived_controls": "same research method, question, switches, Strategy, measurement display and commercial lines on a fresh SQLite manifest",
+    "d2_primary_status": "approved_definition_only",
+    "d2_decision_status": "CONDITIONAL_EDITOR_DRAFT"
+  },
+  {
+    "id": "HO02",
+    "study_revision": 1,
+    "source_price_and_displayed_qualifiers": "verified",
+    "archived_controls": "same research method, question, switches, Strategy, measurement display and commercial lines on a fresh SQLite manifest",
+    "d2_primary_status": "approved_definition_only",
+    "d2_decision_status": "CONDITIONAL_EDITOR_DRAFT"
+  },
+  {
+    "id": "HO03",
+    "study_revision": 1,
+    "source_price_and_displayed_qualifiers": "verified",
+    "archived_controls": "same research method, question, switches, Strategy, measurement display and commercial lines on a fresh SQLite manifest",
+    "d2_primary_status": "no_approved_primary",
+    "d2_decision_status": "CONDITIONAL_EDITOR_DRAFT"
+  },
+  {
+    "id": "HO04",
+    "study_revision": 1,
+    "source_price_and_displayed_qualifiers": "verified",
+    "archived_controls": "same research method, question, switches, Strategy, measurement display and commercial lines on a fresh SQLite manifest",
+    "d2_primary_status": "no_approved_primary",
+    "d2_decision_status": "CONDITIONAL_EDITOR_DRAFT"
+  },
+  {
+    "id": "HO05",
+    "study_revision": 2,
+    "source_price_and_displayed_qualifiers": "verified",
+    "original_status": "INPUT_INVALID / NOT RUN",
+    "supplement_status": "first D0 and D1 retained"
+  },
+  {
+    "id": "HO06",
+    "study_revision": 2,
+    "source_price_and_displayed_qualifiers": "verified",
+    "original_status": "INPUT_INVALID / NOT RUN",
+    "supplement_status": "first D0 and D1 retained"
+  },
+  {
+    "id": "HO07",
+    "study_revision": 1,
+    "source_price_and_displayed_qualifiers": "verified",
+    "archived_controls": "same research method, question, switches, Strategy, measurement display and commercial lines on a fresh SQLite manifest",
+    "d2_primary_status": "no_approved_primary",
+    "d2_decision_status": "CONDITIONAL_EDITOR_DRAFT"
+  },
+  {
+    "id": "HO08",
+    "study_revision": 1,
+    "source_price_and_displayed_qualifiers": "verified",
+    "archived_controls": "same research method, question, switches, Strategy, measurement display and commercial lines on a fresh SQLite manifest",
+    "d2_primary_status": "no_approved_primary",
+    "d2_decision_status": "CONDITIONAL_EDITOR_DRAFT"
+  },
+  {
+    "id": "HO09",
+    "study_revision": 2,
+    "source_price_and_displayed_qualifiers": "verified",
+    "original_status": "INPUT_INVALID / NOT RUN",
+    "supplement_status": "first D0 and D1 retained"
+  },
+  {
+    "id": "HO10",
+    "study_revision": 2,
+    "source_price_and_displayed_qualifiers": "verified",
+    "original_status": "INPUT_INVALID / NOT RUN",
+    "supplement_status": "first D0 and D1 retained"
+  },
+  {
+    "id": "HO11",
+    "study_revision": 1,
+    "source_price_and_displayed_qualifiers": "verified",
+    "archived_controls": "same research method, question, switches, Strategy, measurement display and commercial lines on a fresh SQLite manifest",
+    "d2_primary_status": "no_approved_primary",
+    "d2_decision_status": "CONDITIONAL_EDITOR_DRAFT"
+  },
+  {
+    "id": "HO12",
+    "study_revision": 1,
+    "source_price_and_displayed_qualifiers": "verified",
+    "archived_controls": "same research method, question, switches, Strategy, measurement display and commercial lines on a fresh SQLite manifest",
+    "d2_primary_status": "no_approved_primary",
+    "d2_decision_status": "HOLD"
+  }
+]
