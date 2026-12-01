@@ -1,0 +1,42 @@
+{
+  "SC01": {
+    "baseline_member_sha256": "32e49e4e8598c0c4f165262d0f5115ac07107e458e87ad667695b16f222ce460",
+    "brief_digest": "2dd9c31748bc3b02d621ec53a2b3ee5b342fa6f2bad27a8a2021172cbbe82150",
+    "decision": "HOLD"
+  },
+  "SC02": {
+    "baseline_member_sha256": "e8d23d745f5963f2908a34fbebfe7b79b29d36f11c94c96af4a117d4e5bb22c2",
+    "brief_digest": "ec2234a1bbf77660fadc09e95a1e60d3bb8bbcee9d25a4087be142218b5c8dcf",
+    "decision": "CONDITIONAL_EDITOR_DRAFT"
+  },
+  "SC03": {
+    "baseline_member_sha256": "23c82c806677d04f2e6f8956c26b95f94c8c2fe815ecc91aed8227b9b624ed04",
+    "brief_digest": "1b34e4c61f1d1232f8b59bbb6f97b9b3502f79264385b0e9b0f79c918781fe56",
+    "decision": "CONDITIONAL_EDITOR_DRAFT"
+  },
+  "SC04": {
+    "baseline_member_sha256": "30667c45a77242b05dab1dc57facd097e22cca96f341fd6396ec744545d6cd81",
+    "brief_digest": "599477452e5517e2b95ede742b783d1e9e0fdb730c241472c4874d9cbeca0412",
+    "decision": "HOLD"
+  },
+  "SC05": {
+    "baseline_member_sha256": "266bf220a0746909e4c1417f9fcad051a27e6af41b157339b97ea9a47f028ea0",
+    "brief_digest": "5d13715ce928d4d3c261f7daafc03d44826988b87d4bf54e3e2a85ad785f6777",
+    "decision": "CONDITIONAL_EDITOR_DRAFT"
+  },
+  "SC06": {
+    "baseline_member_sha256": "70d5c265ea8fb7f686dd53dc44c6fd315608ad53bb67c88b266cfe0b49b05c40",
+    "brief_digest": "da33a423ecc3ea570d10bf6cd330e5a0367aa666fbdc1266b00e19c2b667f8d0",
+    "decision": "HOLD"
+  },
+  "SC07": {
+    "baseline_member_sha256": "49dc045f1ed20051a88e35ec70958f5444dccf6ddc73f43ff24b23ba39ed9857",
+    "brief_digest": "4f1829f51b1b4e3d31bb9535c76a085ba7025b834ede00f110e9e32ebcf90cc6",
+    "decision": "CONDITIONAL_EDITOR_DRAFT"
+  },
+  "SC08": {
+    "baseline_member_sha256": "7151511e40da3c0f63a2b6c5e17daeae644f94ce963c01328eb370464807e9ee",
+    "brief_digest": "dc38f536b6017b0aa9a62b7d2ef54efea6acefee8bf990fe44ec4d5922e69363",
+    "decision": "HOLD"
+  }
+}

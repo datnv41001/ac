@@ -1,0 +1,240 @@
+{
+  "dataset": "Codex development control",
+  "input": {
+    "allow_receipt": true,
+    "proposal": null,
+    "snapshot": {
+      "brief_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "buyer": "Điều phối viên tại quầy nhận hồ sơ",
+      "cta": [
+        "Gửi phiếu",
+        "Gửi phiếu"
+      ],
+      "handoff": {
+        "execution_authorized": false,
+        "next_owner": "Studio editor và QA",
+        "status": "internal_analysis_only"
+      },
+      "manifest": "manifest-1",
+      "manifest_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "measurement": {
+        "contract": null,
+        "execution_authorized": false,
+        "status": "no_approved_primary"
+      },
+      "objective": "Chuẩn bị bản nháp hướng dẫn để phân biệt hồ sơ thiếu dữ liệu và hồ sơ đang chờ duyệt.",
+      "scope": {
+        "actor": "editor",
+        "brand": "b",
+        "client": "c",
+        "tenant": "t"
+      },
+      "sources": [
+        {
+          "claim_revision": "c1",
+          "episode": "E1",
+          "handle": "F1",
+          "lines": [
+            "Người mua chưa điền đủ thông tin."
+          ],
+          "qualifier": [],
+          "source_digest": "8ffe4ffe82ece16880d1463b1bfd8e69344a73e4f7899b20f506c2776aaecdad",
+          "source_revision": "s1",
+          "text": "Người mua chưa điền đủ thông tin."
+        },
+        {
+          "claim_revision": "c1",
+          "episode": "E2",
+          "handle": "F2",
+          "lines": [
+            "Khách hàng đang chờ phê duyệt."
+          ],
+          "qualifier": [],
+          "source_digest": "c76121db4318ae3938ce8dfe1d9f5a54977a6dd9155165ebd2ddcaccdb421ca9",
+          "source_revision": "s1",
+          "text": "Khách hàng đang chờ phê duyệt."
+        },
+        {
+          "claim_revision": "c1",
+          "episode": null,
+          "handle": "P",
+          "lines": [
+            "Giá tham khảo: 240.000 VND / 1 lượt, đã gồm thuế.",
+            "Đơn tối thiểu: 2 lượt.",
+            "Chỉ áp dụng tại quầy."
+          ],
+          "qualifier": [
+            "Chỉ áp dụng tại quầy."
+          ],
+          "source_digest": "9e793e88fc156f16c21db61485703fd0d886cc82266b9a174ada7895e2d81a7d",
+          "source_revision": "s1",
+          "text": "Nhà cung cấp giới hạn phạm vi tại quầy."
+        }
+      ],
+      "terms": [
+        "Giá tham khảo: 240.000 VND / 1 lượt, đã gồm thuế.",
+        "Đơn tối thiểu: 2 lượt.",
+        "Chỉ áp dụng tại quầy."
+      ],
+      "version": "mi04-d32/1"
+    }
+  },
+  "output": {
+    "analysis": [
+      {
+        "episode": "E1",
+        "evidence_state": "missing_data",
+        "handle": "F1",
+        "kind": "buyer_episode",
+        "predicate": "missing_input",
+        "quote": "Người mua chưa điền đủ thông tin.",
+        "relation": "supports",
+        "source_digest": "8ffe4ffe82ece16880d1463b1bfd8e69344a73e4f7899b20f506c2776aaecdad",
+        "span_id": "909e99f88c41f82fd73550ffdccbafd68e1cc951360e4281e6a21d0ec6195e19"
+      },
+      {
+        "episode": "E2",
+        "evidence_state": "awaiting_authority",
+        "handle": "F2",
+        "kind": "buyer_episode",
+        "predicate": "awaiting_approval",
+        "quote": "Khách hàng đang chờ phê duyệt.",
+        "relation": "supports",
+        "source_digest": "c76121db4318ae3938ce8dfe1d9f5a54977a6dd9155165ebd2ddcaccdb421ca9",
+        "span_id": "b533c2fb0bc24483d920678ff3a3c5de68da065b80b42883078ac1809b6b9842"
+      },
+      {
+        "episode": null,
+        "evidence_state": "supplier_attribution",
+        "handle": "P",
+        "kind": "supplier_statement",
+        "predicate": null,
+        "quote": "Nhà cung cấp giới hạn phạm vi tại quầy.",
+        "relation": "insufficient",
+        "source_digest": "9e793e88fc156f16c21db61485703fd0d886cc82266b9a174ada7895e2d81a7d",
+        "span_id": "626cb010f4cc0ab66bf3d32bd24e92a5a7270f1656fc50abfff11c4fa8811362"
+      },
+      {
+        "episode": null,
+        "evidence_state": "qualified_text",
+        "handle": "P",
+        "kind": "binding_constraint",
+        "predicate": null,
+        "quote": "Chỉ áp dụng tại quầy.",
+        "relation": "insufficient",
+        "source_digest": "9e793e88fc156f16c21db61485703fd0d886cc82266b9a174ada7895e2d81a7d",
+        "span_id": "27dabe9e9fa3ef9fdf9ed98e46f35abfcf3ccc7b46ff087d4e60b69525ce9e00"
+      }
+    ],
+    "execution_authorized": false,
+    "origin": "offline_shadow",
+    "proposal_digest": "bd0a053c626ca77fa4b897d64d06c6a6a950a2a5d79c650c97d1bdb8930ef1bc",
+    "recovery": null,
+    "semantic_verdict": "distinct_premises_supported",
+    "status": "ACCEPTED_STRATEGY",
+    "strategy": {
+      "binding": {
+        "brief_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "cta": [
+          "Gửi phiếu",
+          "Gửi phiếu"
+        ],
+        "cta_display": [
+          "Gửi phiếu"
+        ],
+        "handoff": {
+          "execution_authorized": false,
+          "next_owner": "Studio editor và QA",
+          "status": "internal_analysis_only"
+        },
+        "manifest": "manifest-1",
+        "manifest_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "measurement": {
+          "contract": null,
+          "execution_authorized": false,
+          "status": "no_approved_primary"
+        },
+        "scope": {
+          "actor": "editor",
+          "brand": "b",
+          "client": "c",
+          "tenant": "t"
+        },
+        "source_records": [
+          {
+            "claim_revision": "c1",
+            "episode": "E1",
+            "handle": "F1",
+            "lines": [
+              "Người mua chưa điền đủ thông tin."
+            ],
+            "qualifier": [],
+            "source_digest": "8ffe4ffe82ece16880d1463b1bfd8e69344a73e4f7899b20f506c2776aaecdad",
+            "source_revision": "s1",
+            "text": "Người mua chưa điền đủ thông tin."
+          },
+          {
+            "claim_revision": "c1",
+            "episode": "E2",
+            "handle": "F2",
+            "lines": [
+              "Khách hàng đang chờ phê duyệt."
+            ],
+            "qualifier": [],
+            "source_digest": "c76121db4318ae3938ce8dfe1d9f5a54977a6dd9155165ebd2ddcaccdb421ca9",
+            "source_revision": "s1",
+            "text": "Khách hàng đang chờ phê duyệt."
+          },
+          {
+            "claim_revision": "c1",
+            "episode": null,
+            "handle": "P",
+            "lines": [
+              "Giá tham khảo: 240.000 VND / 1 lượt, đã gồm thuế.",
+              "Đơn tối thiểu: 2 lượt.",
+              "Chỉ áp dụng tại quầy."
+            ],
+            "qualifier": [
+              "Chỉ áp dụng tại quầy."
+            ],
+            "source_digest": "9e793e88fc156f16c21db61485703fd0d886cc82266b9a174ada7895e2d81a7d",
+            "source_revision": "s1",
+            "text": "Nhà cung cấp giới hạn phạm vi tại quầy."
+          }
+        ],
+        "terms": [
+          "Giá tham khảo: 240.000 VND / 1 lượt, đã gồm thuế.",
+          "Đơn tối thiểu: 2 lượt.",
+          "Chỉ áp dụng tại quầy."
+        ]
+      },
+      "buyer": "Điều phối viên tại quầy nhận hồ sơ",
+      "method": "input_vs_authority",
+      "objective": "Chuẩn bị bản nháp hướng dẫn để phân biệt hồ sơ thiếu dữ liệu và hồ sơ đang chờ duyệt.",
+      "options": [
+        {
+          "editor_action": "Soạn phiếu bổ sung có tên trường, nguồn dữ liệu và người điền.",
+          "evidence": [
+            "909e99f88c41f82fd73550ffdccbafd68e1cc951360e4281e6a21d0ec6195e19"
+          ],
+          "premise": "missing_input",
+          "question": "Trên phiếu gần nhất, trường bắt buộc nào còn trống và ai có dữ liệu để điền?",
+          "switch_if": "Chọn nhánh có bằng chứng ở phiếu tiếp theo; dừng nếu hai nguồn mâu thuẫn."
+        },
+        {
+          "editor_action": "Soạn bước xin xác nhận có revision, vai trò người duyệt và trạng thái phản hồi.",
+          "evidence": [
+            "b533c2fb0bc24483d920678ff3a3c5de68da065b80b42883078ac1809b6b9842"
+          ],
+          "premise": "awaiting_approval",
+          "question": "Ai có quyền duyệt bản này, và đã có xác nhận gắn với đúng revision chưa?",
+          "switch_if": "Chọn nhánh có bằng chứng ở phiếu tiếp theo; dừng nếu hai nguồn mâu thuẫn."
+        }
+      ],
+      "positioning": "Giúp người lập phiếu biết phần nào có thể chuẩn bị ngay và phần nào phải xin xác nhận.",
+      "scope_limit": "individual_episodes_only"
+    },
+    "structural_verdict": "VALID",
+    "version": "mi04-d32/1"
+  }
+}
