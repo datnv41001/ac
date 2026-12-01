@@ -1,0 +1,65 @@
+name: Bounded D3 semantic diagnostic
+on:
+  workflow_dispatch:
+    inputs:
+      reviewed_sha:
+        description: Reviewed workflow merge SHA on main
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: amc-mi04-live
+  cancel-in-progress: false
+jobs:
+  diagnostic:
+    if: >-
+      github.repository_id == '1468316820' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/main' && inputs.reviewed_sha == github.sha && github.run_attempt == '1'
+    environment: renderer-qualification
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Verify this single run
+        id: admission
+        env:
+          AUTH_SHA: ${{ vars.AMC_MI04_APPROVED_SHA }}
+          AUTH_RUN: ${{ vars.AMC_MI04_APPROVED_RUN_ID }}
+          HOST: ${{ runner.environment }}
+        run: |
+          set -eu
+          test "$HOST/$RUNNER_OS/$RUNNER_ARCH" = github-hosted/Linux/X64
+          test "$AUTH_SHA" = "$GITHUB_SHA"
+          test "$GITHUB_WORKFLOW_SHA" = "$GITHUB_SHA"
+          test "$AUTH_RUN" = "$GITHUB_RUN_ID"
+          echo "MI04_DEADLINE=$(python3 -c 'import time; print(time.monotonic()+1010)')" >> "$GITHUB_ENV"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: reviewed
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Initialize evidence
+        id: evidence
+        run: python3 reviewed/engineering/mi04-live/evidence.py init "$RUNNER_TEMP/mi04/out"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: candidate
+          ref: 782f2ed6115a36cbfb7945d70da26f9ab7ba9794
+          persist-credentials: false
+      - name: Isolated diagnostic
+        id: live
+        run: |
+          set -eu
+          left=$(python3 -c 'import time,os;print(int(float(os.environ["MI04_DEADLINE"])-time.monotonic()))')
+          test "$left" -gt 90
+          timeout --kill-after=5 "$left" bash reviewed/engineering/mi04-live/launch.sh
+      - name: Stop and verify lab
+        if: ${{ always() && steps.evidence.outcome == 'success' }}
+        env:
+          LIVE: ${{ steps.live.outcome }}
+        run: |
+          set -eu
+          python3 reviewed/engineering/mi04-live/observer.py cleanup "$RUNNER_TEMP/mi04"
+      - name: Seal synthetic evidence to the run log
+        if: ${{ always() && steps.evidence.outcome == 'success' }}
+        run: python3 reviewed/engineering/mi04-live/evidence.py seal "$RUNNER_TEMP/mi04/out"
