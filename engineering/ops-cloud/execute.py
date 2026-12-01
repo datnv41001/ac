@@ -168,7 +168,7 @@ def run():
         for b in result['batches']:
             phase(2965);gate(True)
             a,z=fixtures[b['clip']];pairs=choose(a,z,b)
-            probes=[z,a] if b['topology']=='two-tenants' else [z]
+            probes=[p for p in (z,a) if any(actor['scope']['tenant_id'] != p['tenant'] for actor,_ in pairs)]
             stage='api_start'
             if b['temperature']=='cold':child=spawn()
             stage='fixture'
@@ -186,9 +186,7 @@ def run():
             b['probes']=[[times(v) for v in pair] for pair in reply['probes']]
             b['delta_ms']=[[number(v) for v in pair] for pair in reply['delta_ms']]
             probe_overlap(b['requests'],b['probe_scopes'],b['probes'])
-            require(len(b['delta_ms'])==len(probes) and all(len(p)==2 and
-                    (not any(r['scope']['tenant_id']!=tenant for r in b['requests']) or max(p)<=500)
-                    for p,tenant in zip(b['delta_ms'],b['probe_scopes'],strict=True)),'edit_qa')
+            require(len(b['delta_ms'])==len(probes) and all(len(p)==2 and max(p)<=500 for p in b['delta_ms']),'edit_qa')
             gate();b['throughput']=number(reply['throughput']);b['status']='PASS';save()
             if b['temperature']=='warm':child.close();child=None
         result['status']='PASS'

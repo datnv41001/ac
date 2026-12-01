@@ -90,7 +90,7 @@ class Disclosure(unittest.TestCase):
                            utc_start=start+1000,utc_end=start+1001,render_start=start+.1,render_end=start+.9,
                            locks=[[start,start+.1]],do_commit=[[start+.9,start+1]],commit_ms=100)
                 items.append(row)
-            peers=[alias('B'),alias('A')] if b['topology']=='two-tenants' else [alias('B')]
+            peers=[alias('B'),alias('A')] if b['topology']=='two-tenants' and b['n']==2 else [alias('B')]
             def probes(t):
                 return [[dict(start=t,end=t+.1,ms=100,tenant=scope,op=op) for op in ('edit','qa')] for scope in peers]
             b.update(issued=b['n'],status='PASS',pid=100+i//2,generation=f'{i//2:032x}',requests=project({'requests':items},pairs,b['clip']),
@@ -190,7 +190,7 @@ class SealEvidence(unittest.TestCase):
     def test_wrong_harness(self):self.identity['harness_tree']='c'*40;self.rejects()
     def test_wrong_run(self):self.identity['run_id']='111';self.rejects()
     def test_wrong_topology(self):self.doc['batches'][12]['requests'][1]['board_id']='0'*64;self.rejects()
-    def test_duplicate_probe(self):self.doc['batches'][4]['probe_scopes'][1]=self.doc['batches'][4]['probe_scopes'][0];self.rejects()
+    def test_duplicate_probe(self):self.doc['batches'][16]['probe_scopes'][1]=self.doc['batches'][16]['probe_scopes'][0];self.rejects()
     def test_wrong_probe_tenant(self):self.doc['batches'][0]['baseline'][0][1]['tenant']='0'*64;self.rejects()
     def test_swapped_board_pin(self):self.doc['fixture_catalog']['18'].reverse();self.rejects()
     def test_missing_role(self):del self.doc['roles']['amc_dispatch'];self.rejects()

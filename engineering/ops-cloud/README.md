@@ -48,6 +48,14 @@ Harness tạo brief RFQ mới cho buổi đọc nhịp 18 giây, kèm báo giá 
 
 Để kiểm lại offline, dùng Python cùng dependencies test của runtime đã ghim. Đặt `PYTHONPATH` gồm thư mục harness, checkout runtime và thư mục `tests` của runtime. Đặt `DATABASE_URL=sqlite:///:memory:` và `AMC_DEV_MAILBOX_DIR` trỏ vào thư mục tạm riêng. Từ harness chạy `python -B -m pytest -p no:cacheprovider -p agency_fixtures test_fixture_compatibility.py test_offline.py`. Các phép kiểm dùng API QA và landing thật trên SQLite, mô phỏng publisher và hàng đợi PostgreSQL. Qualification trên hosted runner vẫn cần quyết định riêng.
 
+### Điều phối Edit/QA theo tenant
+
+Mỗi batch tạo event riêng cho từng tenant có request render. Tại lối vào renderer, request ID nối với tenant dự kiến và tenant trên route đã xác thực. Edit và QA chờ event của tenant khác. Khi hai tenant cùng render, cả hai cặp probe chờ độc lập; khi chỉ A render, chỉ B có phép đo liên tenant. Hai request cùng tenant dùng tín hiệu renderer đầu tiên của tenant đó. Mỗi phép đo vẫn phải có khoảng giao dương với thời gian render thực tế của tenant khác và delta so với baseline tối đa 500 ms. Thiếu tín hiệu trong 10 giây thì dừng.
+
+Kiểm thử lịch A trước B, B trước A, render đồng thời, sai scope, mất event và không giao thời gian bằng cách thêm `test_probe_schedule.py` vào lệnh pytest ở trên. Phép thử dùng đồng bộ event, API tổng hợp trong bộ nhớ và dữ liệu SQLite.
+
+[Run 46558198780](https://github.com/datnv41001/ac/actions/runs/46558198780) có 16 batch PASS, một FAIL và bảy NOT RUN. Hai request của batch 17 trả HTTP 200, nhưng cả Edit và QA của B kết thúc trước khi A bắt đầu render. Một trong hai mẫu PostgreSQL trong cửa sổ request cho thấy backend A (7414) chờ advisory lock với B (7409) là blocker. Cận giữ khóa đầu tiên đến commit của A là 1774,50–1775,17 ms; của B là 1077,11–1077,69 ms. Telemetry thiếu định danh khóa và thời điểm bắt đầu/kết thúc chờ. Phạm vi khóa và ảnh hưởng nhân quả đến latency còn mở.
+
 ## Diễn giải kết quả
 
 Cold/warm áp dụng cho process API. OS page cache và PostgreSQL cache tồn tại suốt job, không được flush giữa hai batch. Lock hold là cận suy từ thời gian statement và transaction, observer lấy mẫu có thể bỏ lỡ một wait ngắn. Cùng một VM chạy DB, API và observer nên cạnh tranh CPU là một phần của phép đo. So sánh Windows chỉ sau khi nêu CPU model, quota/affinity, PID, phiên bản, giới hạn disk, cold/warm và cỡ mẫu. Các ngưỡng chỉ áp dụng cho qualification tổng hợp. Kết quả chưa xác lập SLA production.

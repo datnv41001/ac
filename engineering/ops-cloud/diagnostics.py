@@ -7,7 +7,7 @@ from pathlib import Path
 from contract import Stop, require
 
 STAGES = set('dependency docker postgres_start authentication migration api_start fixture admission renderer_request media_verification evidence_seal artifact_upload cleanup'.split())
-CODES = set('stage_timeout rpc_timeout request_timeout stage_exit api_exit http_status render_invariant media scope_or_pin role_projection migration api_health baseline preflight_window telemetry postgres_telemetry cancelled pg_start pg_disk pg_isolation isolation matrix machine_budget cleanup_identity ram disk growth cpu clock cgroup oom host_telemetry_gap cpu_counter cluster_identity scram edit_qa probe_overlap internal_error'.split())
+CODES = set('stage_timeout rpc_timeout request_timeout stage_exit api_exit http_status render_invariant media scope_or_pin role_projection migration api_health baseline preflight_window telemetry postgres_telemetry cancelled pg_start pg_disk pg_isolation isolation matrix machine_budget cleanup_identity ram disk growth cpu clock cgroup oom host_telemetry_gap cpu_counter cluster_identity scram edit_qa probe_overlap probe_event_timeout internal_error'.split())
 SITES = {'batch_api.py','execute.py','fixture.py','launch.py','contract.py','seal.py','proof.py','diagnostics.py'}
 CLASSES = {'Stop','TimeoutExpired','CalledProcessError','AssertionError','ValueError','RuntimeError','OperationalError','PermissionError','OSError','Unknown','None'}
 
@@ -75,7 +75,7 @@ def failure(stage, exc):
     if detail.get('http_status') is not None:
         code = 'http_status'
     return check(dict(stage=stage,utc=time.time(),mono=time.monotonic(),exit_code=getattr(exc,'returncode',None),
-                      timeout=code in {'stage_timeout','rpc_timeout','request_timeout','pg_start'},code=code,
+                      timeout=code in {'stage_timeout','rpc_timeout','request_timeout','probe_event_timeout','pg_start'},code=code,
                       exception=cls if cls in CLASSES else 'Unknown',file=Path(where.filename).name if where else None,line=where.lineno if where else 0) | detail)
 
 def progress(path,event,rid):

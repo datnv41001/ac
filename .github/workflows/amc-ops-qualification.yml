@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
-      LAB_HARNESS_TREE: 72471030862a470f15d81c81fccd8d404c2b39b2
+      LAB_HARNESS_TREE: 5daf479b914721936a7dfe0f3d31eb0a626ce55a
     steps:
       - name: Verify authorization for this revision
         env:

@@ -80,11 +80,10 @@ def validate_matrix(doc):
                 require(row['http']//100==2 and row['foreign_read_http'] in (403,404) and
                         0<row['latency_ms']<=30000 and row['locks'] and row['do_commit'],'render_invariant')
             require(len(b['delta_ms'])==len(b['probes'])==len(b['baseline'])==len(b['probe_scopes'])==
-                    (2 if b['topology']=='two-tenants' else 1),'edit_qa')
-            for base,observed,deltas,tenant in zip(b['baseline'],b['probes'],b['delta_ms'],b['probe_scopes'],strict=True):
-                foreign=any(r['scope']['tenant_id']!=tenant for r in b['requests'])
+                    (2 if b['topology']=='two-tenants' and b['n']==2 else 1),'edit_qa')
+            for base,observed,deltas in zip(b['baseline'],b['probes'],b['delta_ms'],strict=True):
                 require(len(base)==len(deltas)==len(observed)==2 and all(
-                    abs((o['ms']-a['ms'])-v)<.001 and (not foreign or v<=500) for a,o,v in zip(base,observed,deltas,strict=True)),'edit_qa')
+                    abs((o['ms']-a['ms'])-v)<.001 and v<=500 for a,o,v in zip(base,observed,deltas,strict=True)),'edit_qa')
     if doc['status']=='PASS':
         require(doc.get('schema')==26 and doc.get('admitted') is True and all(b['status']=='PASS' for b in doc['batches']),'incomplete_pass')
         rows=[r for b in doc['batches'] for r in b['requests']]
