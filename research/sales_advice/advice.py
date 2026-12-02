@@ -503,12 +503,21 @@ def carton_value(row, kind):
     return None
 
 
-def carton_problem(rows, reason):
+def carton_problem(rows, reason, *, target=None, confirm=None):
     handles = ", ".join(sorted({r["source_id"] for r in rows}))
-    return gap("catalog_owner", reason,
-               "Đối chiếu nhãn và bảng kê thành phần hiện hành của đúng mã thùng và lô."
-               + (f" Kiểm phiếu {handles}." if handles else ""),
-               "Bảng kê xác nhận mã thùng, phạm vi, danh sách mã thành phần và số món áp dụng cho từng mã.")
+    if target is not None and confirm:
+        subject = f'{target["sku"]} ({target["scope"]})'
+        action = f"Đối chiếu bảng kê đóng gói hiện hành của {subject} để xác minh {confirm}."
+        resume = f"Bảng kê có hiệu lực cho {subject} xác nhận {confirm} và giải quyết mọi chênh lệch liên quan."
+    else:
+        action = "Đối chiếu nhãn và bảng kê thành phần hiện hành của đúng mã thùng và lô."
+        resume = "Bảng kê xác nhận mã thùng, phạm vi, danh sách mã thành phần và số món áp dụng cho từng mã."
+    return gap("catalog_owner", reason, action + (f" Kiểm phiếu {handles}." if handles else ""), resume)
+
+
+def conflicting_counts(rows, kind):
+    counts = {carton_value(row, kind) for row in rows}
+    return len(counts - {None}) > 1
 
 
 def carton_counts(q, rows, parent):
@@ -577,7 +586,10 @@ def carton_counts(q, rows, parent):
                                           "expression":" + ".join(ids),"result":str(subtotal),"unit":"món/thùng",
                                           "qualifiers":[roster_row["excerpt"]]}})
         else:
-            gaps.extend(carton_problem(disputed.get(("total",""),[]),"Chưa xác nhận được tổng số món trong một thùng.")[1])
+            sources = disputed.get(("total", ""), [])
+            why = ("Các phiếu hiện hành ghi tổng số món khác nhau."
+                   if conflicting_counts(sources, "total") else "Chưa xác nhận được tổng số món trong một thùng.")
+            gaps.extend(carton_problem(sources, why, target=rows[0], confirm="tổng số món trong một thùng")[1])
     if all_parts:
         if dynamic or roster_issue:
             why = ("Thành phần có thể đổi giữa các thùng. Chưa xác nhận số món từng SKU của thùng cụ thể."
@@ -596,8 +608,50 @@ def carton_counts(q, rows, parent):
                 why = (f"Chưa xác nhận số món cho SKU {detail}." if detail else
                        "Chưa có bảng kê đầy đủ để xác nhận số món của từng SKU.")
                 conflicts_here = [r for k in missing for r in disputed.get(("child",k),[])]
-                gaps.extend(carton_problem(conflicts_here,why)[1])
+                conflicting = sorted(k for k in missing if conflicting_counts(disputed.get(("child", k), []), "child"))
+                if conflicting:
+                    why = f"Các phiếu hiện hành ghi số món khác nhau cho mã {', '.join(conflicting)}."
+                    other_missing = sorted(missing - set(conflicting))
+                    if other_missing:
+                        why += f" Chưa xác nhận số món cho SKU {', '.join(other_missing)}."
+                confirm = f"số món của mã {detail}" if detail else "số món của từng mã"
+                if each and not roster:
+                    confirm += " và danh sách đầy đủ các mã trong thùng"
+                gaps.extend(carton_problem(conflicts_here, why, target=rows[0], confirm=confirm)[1])
     return claims, gaps
+
+
+def carton_reply(rows, claims, gaps):
+    """Render admitted facts for a buyer. Exact quotes and staff tasks remain in the contract."""
+    by_id = {r["source_id"]: r for r in rows}
+    total = None
+    components = []
+    from_roster = False
+    for claim in claims:
+        row = by_id[claim["source_ids"][0]]
+        kind, key = carton_field(row)
+        if claim["kind"] == "derived" and kind == "roster":
+            total = claim["calculation"]["result"]
+            from_roster = True
+        elif claim["kind"] == "quoted" and kind in {"total", "child"} and carton_value(row, kind) is not None:
+            if kind == "total":
+                total = row["raw_value"].strip()
+            else:
+                components.append(f"mã {key} có {row['raw_value'].strip()} món")
+        else:
+            # For mixed intents keep the exact qualified copy of every claim.
+            break
+    else:
+        subject = f'{rows[0]["sku"]} ({rows[0]["scope"]})'
+        sentences = []
+        if total:
+            lead = "Theo bảng kê đầy đủ, mỗi thùng" if from_roster else "Mỗi thùng"
+            sentences.append(f"{lead} {subject} có {total} món.")
+        if components:
+            lead = "Trong đó, " if total else f"Trong một thùng {subject}, "
+            sentences.append(lead + ", ".join(components) + ".")
+        return " ".join(sentences + [msg for msg, _ in gaps])
+    return " ".join([claim["text"] for claim in claims] + [msg for msg, _ in gaps])
 
 
 def advise(data):
@@ -605,6 +659,8 @@ def advise(data):
     q = norm(data["question"])
     policy = data["policy"]
     claims, gaps = [], []
+    carton_context = None
+    needs_packing_list = False
     if policy["authority"] != AUTHORITY or set(policy["rules"]) != RULES:
         _, gaps = gap("sales", "Phạm vi tư vấn chưa được xác nhận cho chính sách này.",
                       "Kiểm lại quyền tư vấn và các điều kiện còn hiệu lực.", "Chính sách đã được xác nhận đầy đủ.")
@@ -632,6 +688,9 @@ def advise(data):
                                 mixed = carton_problem([], "Chưa xác nhận bảng kê đúng lô khách hỏi.")
                             else:
                                 mixed = carton_counts(part, rows, rows[0]["sku"])
+                            if mixed is not None:
+                                carton_context = rows
+                                needs_packing_list |= bool(mixed[1])
                         new_claims, missing = clause(part, rows) if mixed is None else mixed
                         claims.extend(c for c in new_claims if c not in claims)
                         gaps.extend(g for g in missing if g not in gaps)
@@ -640,7 +699,11 @@ def advise(data):
     actions = [action for _, action in gaps] or [{"role": "sales", "action": "Giải thích quy cách theo đúng phiếu đã dẫn.",
                                                  "resume_condition": "Khách xác nhận đúng mã và phạm vi sử dụng."}]
     reply = " ".join([c["text"] for c in claims] + missing)
-    if gaps:
+    if carton_context:
+        reply = carton_reply(carton_context, claims, gaps)
+        if needs_packing_list:
+            reply += " Cần đối chiếu bảng kê đóng gói của đúng lô."
+    elif gaps:
         reply += " " + " ".join(a["action"] for a in actions)
     return {"schema": "amc.sales-advice-output/1", "case_id": data["case_id"], "decision": decision,
             "customer_reply": reply.strip(), "claims": claims, "missing": missing, "next_actions": actions,
