@@ -1,5 +1,7 @@
 # Tiếp quản AMC từ một checkout
 
+**Lộ trình đang dùng ngày 02/12/2026.** [Điểm tiếp tục và hàng ưu tiên](AMC-ROADMAP.md) · [Đầu ra/phép kiểm theo từng module, vai trò và workflow](AMC-WORK-BREAKDOWN.md) · [Nguồn công khai và phép thử áp dụng](research/AMC-APPLIED-SOURCES.md). Cập nhật điểm tiếp tục khi một milestone có receipt mới hoặc khi PO đổi ưu tiên.
+
 Muốn biết **bản nào hiện ở main, bản nào còn đang review và việc kế tiếp thuộc ai**, bắt đầu tại [đầu HANDOFF](../HANDOFF.md). Khi thấy mục có ngày cũ trong bất kỳ report nào, chỉ áp dụng số liệu cho SHA của mục đó. [Kiểm toán continuity ngày 27/11](evaluation/knowledge-handoff/KC-AUDIT-01.md)
 
 | Loại tri thức | Nơi cập nhật khi thay đổi |
