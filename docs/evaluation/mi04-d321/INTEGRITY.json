@@ -1,0 +1,20 @@
+{
+  "binding_checked": {
+    "SC01-SC08": 16,
+    "development": 3,
+    "published32": 30
+  },
+  "contract_sha256": "067ca2d448a8f9860558e21c75c982ea1ab8eca38c5729d7f3325d810302ff6e",
+  "denied_null": 2,
+  "input_members": 32,
+  "input_sha256": "33e22c634da5afb754e782b2db95e116fad5dd904b23126b55abd2befbd81c1f",
+  "operator_labels_sha256": "20d8bf7843caf05fdb58d46758cd2e1770fbfe155be8d3d02b11f746465fc030",
+  "original_offsets_and_source_integrity": {
+    "development_edges": 12,
+    "historical_edges": 150,
+    "published32_edges": 140
+  },
+  "study": "D3.2.1 offline, known cohorts",
+  "trace_members": 51,
+  "traces_sha256": "d01c3f60ac1bfef9163491c7c3c185db45616d1b68a9bc9cd6e7a84346300c09"
+}

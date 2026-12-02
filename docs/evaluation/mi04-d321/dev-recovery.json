@@ -1,0 +1,417 @@
+{
+  "case_receipt": "a5785fde72e294d085f2df09c265d16cbec3a52792a005390ab5a92e90b539b1",
+  "output": {
+    "analysis": [
+      {
+        "action": "chưa điền đủ",
+        "clause_id": "238335780b274b2a7c1b00d5ed9fc630653a81877e496ebf4f5a199c241e2ba1",
+        "end": 33,
+        "episode": "E1",
+        "evidence_scope": "individual",
+        "handle": "F1",
+        "object": "thông tin",
+        "polarity": "negative",
+        "predicate": "missing_input",
+        "quote": "Người mua chưa điền đủ thông tin.",
+        "relation": "supports",
+        "sentence_id": "238335780b274b2a7c1b00d5ed9fc630653a81877e496ebf4f5a199c241e2ba1",
+        "source_digest": "8ffe4ffe82ece16880d1463b1bfd8e69344a73e4f7899b20f506c2776aaecdad",
+        "source_revision": "s1",
+        "span_id": "909e99f88c41f82fd73550ffdccbafd68e1cc951360e4281e6a21d0ec6195e19",
+        "start": 0,
+        "state": "missing_value",
+        "subject": "người mua",
+        "time": "chưa"
+      },
+      {
+        "action": "đang chờ",
+        "clause_id": "a1c53d9138e7fc7d85fefdc6aec298517efe11891d61c994700b96b7fe8f8174",
+        "end": 30,
+        "episode": "E2",
+        "evidence_scope": "individual",
+        "handle": "F2",
+        "object": "phê duyệt",
+        "polarity": "affirmative",
+        "predicate": "awaiting_approval",
+        "quote": "Khách hàng đang chờ phê duyệt.",
+        "relation": "supports",
+        "sentence_id": "a1c53d9138e7fc7d85fefdc6aec298517efe11891d61c994700b96b7fe8f8174",
+        "source_digest": "c76121db4318ae3938ce8dfe1d9f5a54977a6dd9155165ebd2ddcaccdb421ca9",
+        "source_revision": "s1",
+        "span_id": "b533c2fb0bc24483d920678ff3a3c5de68da065b80b42883078ac1809b6b9842",
+        "start": 0,
+        "state": "awaiting_decision",
+        "subject": "khách hàng",
+        "time": "đang"
+      },
+      {
+        "action": "",
+        "clause_id": "80e03c6ef038dbc7bca8dc5c1f4f3dc5867642c412d25534e83011b43aa22d35",
+        "end": 39,
+        "episode": null,
+        "evidence_scope": "supplier",
+        "handle": "P",
+        "object": "",
+        "polarity": "affirmative",
+        "predicate": null,
+        "quote": "Nhà cung cấp giới hạn phạm vi tại quầy.",
+        "relation": "insufficient",
+        "sentence_id": "80e03c6ef038dbc7bca8dc5c1f4f3dc5867642c412d25534e83011b43aa22d35",
+        "source_digest": "9e793e88fc156f16c21db61485703fd0d886cc82266b9a174ada7895e2d81a7d",
+        "source_revision": "s1",
+        "span_id": "626cb010f4cc0ab66bf3d32bd24e92a5a7270f1656fc50abfff11c4fa8811362",
+        "start": 0,
+        "state": "unresolved",
+        "subject": "nhà cung cấp",
+        "time": null
+      },
+      {
+        "action": "",
+        "clause_id": "1dfb2cbcf102b27d342b6c1e40d0b4c174b49f5d6db7b2ae07b0e7cfb562334c",
+        "end": 21,
+        "episode": null,
+        "evidence_scope": "binding_constraint",
+        "handle": "P",
+        "object": "",
+        "polarity": "affirmative",
+        "predicate": null,
+        "quote": "Chỉ áp dụng tại quầy.",
+        "relation": "insufficient",
+        "sentence_id": "1dfb2cbcf102b27d342b6c1e40d0b4c174b49f5d6db7b2ae07b0e7cfb562334c",
+        "source_digest": "9e793e88fc156f16c21db61485703fd0d886cc82266b9a174ada7895e2d81a7d",
+        "source_revision": "s1",
+        "span_id": "27dabe9e9fa3ef9fdf9ed98e46f35abfcf3ccc7b46ff087d4e60b69525ce9e00",
+        "start": 0,
+        "state": "unresolved",
+        "subject": null,
+        "time": null
+      }
+    ],
+    "binding": {
+      "brief_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "cta": [
+        "Gửi phiếu",
+        "Gửi phiếu"
+      ],
+      "cta_display": [
+        "Gửi phiếu"
+      ],
+      "handoff": {
+        "execution_authorized": false,
+        "next_owner": "Studio editor và QA",
+        "status": "internal_analysis_only"
+      },
+      "manifest": "manifest-1",
+      "manifest_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "measurement": {
+        "contract": null,
+        "execution_authorized": false,
+        "status": "no_approved_primary"
+      },
+      "scope": {
+        "actor": "editor",
+        "brand": "b",
+        "client": "c",
+        "tenant": "t"
+      },
+      "source_records": [
+        {
+          "claim_revision": "c1",
+          "episode": "E1",
+          "handle": "F1",
+          "lines": [
+            "Người mua chưa điền đủ thông tin."
+          ],
+          "qualifier": [],
+          "source_digest": "8ffe4ffe82ece16880d1463b1bfd8e69344a73e4f7899b20f506c2776aaecdad",
+          "source_revision": "s1",
+          "text": "Người mua chưa điền đủ thông tin."
+        },
+        {
+          "claim_revision": "c1",
+          "episode": "E2",
+          "handle": "F2",
+          "lines": [
+            "Khách hàng đang chờ phê duyệt."
+          ],
+          "qualifier": [],
+          "source_digest": "c76121db4318ae3938ce8dfe1d9f5a54977a6dd9155165ebd2ddcaccdb421ca9",
+          "source_revision": "s1",
+          "text": "Khách hàng đang chờ phê duyệt."
+        },
+        {
+          "claim_revision": "c1",
+          "episode": null,
+          "handle": "P",
+          "lines": [
+            "Giá tham khảo: 240.000 VND / 1 lượt, đã gồm thuế.",
+            "Đơn tối thiểu: 2 lượt.",
+            "Chỉ áp dụng tại quầy."
+          ],
+          "qualifier": [
+            "Chỉ áp dụng tại quầy."
+          ],
+          "source_digest": "9e793e88fc156f16c21db61485703fd0d886cc82266b9a174ada7895e2d81a7d",
+          "source_revision": "s1",
+          "text": "Nhà cung cấp giới hạn phạm vi tại quầy."
+        }
+      ],
+      "terms": [
+        "Giá tham khảo: 240.000 VND / 1 lượt, đã gồm thuế.",
+        "Đơn tối thiểu: 2 lượt.",
+        "Chỉ áp dụng tại quầy."
+      ]
+    },
+    "execution_authorized": false,
+    "method_reviews": {
+      "comparable_cost_vs_flexibility": {
+        "counterevidence": [],
+        "missing": [
+          "compare_quotes",
+          "variable_demand"
+        ],
+        "premises": [
+          "compare_quotes",
+          "variable_demand"
+        ],
+        "reason": "distinct_support_required",
+        "unresolved": [],
+        "witness": []
+      },
+      "input_vs_authority": {
+        "counterevidence": [],
+        "missing": [],
+        "premises": [
+          "missing_input",
+          "awaiting_approval"
+        ],
+        "reason": "supported",
+        "unresolved": [],
+        "witness": [
+          "238335780b274b2a7c1b00d5ed9fc630653a81877e496ebf4f5a199c241e2ba1",
+          "a1c53d9138e7fc7d85fefdc6aec298517efe11891d61c994700b96b7fe8f8174"
+        ]
+      },
+      "observed_use_vs_technical_fit": {
+        "counterevidence": [],
+        "missing": [
+          "operation_step",
+          "fit_test"
+        ],
+        "premises": [
+          "operation_step",
+          "fit_test"
+        ],
+        "reason": "distinct_support_required",
+        "unresolved": [],
+        "witness": []
+      },
+      "operation_vs_permission": {
+        "counterevidence": [],
+        "missing": [
+          "operation_step"
+        ],
+        "premises": [
+          "operation_step",
+          "awaiting_approval"
+        ],
+        "reason": "distinct_support_required",
+        "unresolved": [],
+        "witness": []
+      },
+      "use_case_vs_fit_test": {
+        "counterevidence": [],
+        "missing": [
+          "alternate_use",
+          "fit_test"
+        ],
+        "premises": [
+          "alternate_use",
+          "fit_test"
+        ],
+        "reason": "distinct_support_required",
+        "unresolved": [],
+        "witness": []
+      }
+    },
+    "origin": "offline_shadow",
+    "proposal": {
+      "citations": [],
+      "method": "input_vs_authority"
+    },
+    "proposal_digest": "ac68a91e4095767103396365cd23196ca4112852eb224b01d90424a16c81de68",
+    "proposal_origin": "supplied",
+    "recovery": {
+      "binding": {
+        "brief_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "cta": [
+          "Gửi phiếu",
+          "Gửi phiếu"
+        ],
+        "cta_display": [
+          "Gửi phiếu"
+        ],
+        "handoff": {
+          "execution_authorized": false,
+          "next_owner": "Studio editor và QA",
+          "status": "internal_analysis_only"
+        },
+        "manifest": "manifest-1",
+        "manifest_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "measurement": {
+          "contract": null,
+          "execution_authorized": false,
+          "status": "no_approved_primary"
+        },
+        "scope": {
+          "actor": "editor",
+          "brand": "b",
+          "client": "c",
+          "tenant": "t"
+        },
+        "source_records": [
+          {
+            "claim_revision": "c1",
+            "episode": "E1",
+            "handle": "F1",
+            "lines": [
+              "Người mua chưa điền đủ thông tin."
+            ],
+            "qualifier": [],
+            "source_digest": "8ffe4ffe82ece16880d1463b1bfd8e69344a73e4f7899b20f506c2776aaecdad",
+            "source_revision": "s1",
+            "text": "Người mua chưa điền đủ thông tin."
+          },
+          {
+            "claim_revision": "c1",
+            "episode": "E2",
+            "handle": "F2",
+            "lines": [
+              "Khách hàng đang chờ phê duyệt."
+            ],
+            "qualifier": [],
+            "source_digest": "c76121db4318ae3938ce8dfe1d9f5a54977a6dd9155165ebd2ddcaccdb421ca9",
+            "source_revision": "s1",
+            "text": "Khách hàng đang chờ phê duyệt."
+          },
+          {
+            "claim_revision": "c1",
+            "episode": null,
+            "handle": "P",
+            "lines": [
+              "Giá tham khảo: 240.000 VND / 1 lượt, đã gồm thuế.",
+              "Đơn tối thiểu: 2 lượt.",
+              "Chỉ áp dụng tại quầy."
+            ],
+            "qualifier": [
+              "Chỉ áp dụng tại quầy."
+            ],
+            "source_digest": "9e793e88fc156f16c21db61485703fd0d886cc82266b9a174ada7895e2d81a7d",
+            "source_revision": "s1",
+            "text": "Nhà cung cấp giới hạn phạm vi tại quầy."
+          }
+        ],
+        "terms": [
+          "Giá tham khảo: 240.000 VND / 1 lượt, đã gồm thuế.",
+          "Đơn tối thiểu: 2 lượt.",
+          "Chỉ áp dụng tại quầy."
+        ]
+      },
+      "buyer": "Điều phối viên tại quầy nhận hồ sơ",
+      "clarification": [
+        "episode, nguồn gốc độc lập và revision của mỗi tiền đề",
+        "giá trị trường bỏ trống — thông tin",
+        "trạng thái ký, vai trò người ký và thời điểm — phê duyệt"
+      ],
+      "confirmed_facts": [
+        {
+          "approved_lines": [
+            "Giá tham khảo: 240.000 VND / 1 lượt, đã gồm thuế.",
+            "Đơn tối thiểu: 2 lượt.",
+            "Chỉ áp dụng tại quầy."
+          ],
+          "handle": "P",
+          "source_revision": "s1"
+        }
+      ],
+      "execution_authorized": false,
+      "next_owner": "Studio editor và QA",
+      "objective": "Chuẩn bị bản nháp hướng dẫn để phân biệt hồ sơ thiếu dữ liệu và hồ sơ đang chờ duyệt.",
+      "origin": "deterministic_recovery",
+      "qa": [
+        "Giữ điều kiện thương mại, qualifier và CTA gốc.",
+        "Kiểm quyền và revision trước khi bàn giao."
+      ],
+      "rejection_or_hold_reason": "distinct_support_required",
+      "source_questions": [
+        "F1",
+        "F2"
+      ],
+      "tasks": [
+        {
+          "document": "nhật ký tiếp nhận theo lần quan sát",
+          "evidence_status": "missing",
+          "missing_field": "episode, nguồn gốc độc lập và revision của mỗi tiền đề",
+          "resume_when": "Phân biệt hai lần quan sát bằng hai hồ sơ gốc. Bản sao cùng sự kiện chỉ tính một lần.",
+          "sources": [
+            {
+              "clause_id": "238335780b274b2a7c1b00d5ed9fc630653a81877e496ebf4f5a199c241e2ba1",
+              "episode": "E1",
+              "handle": "F1",
+              "quote": "Người mua chưa điền đủ thông tin.",
+              "revision": "s1"
+            },
+            {
+              "clause_id": "a1c53d9138e7fc7d85fefdc6aec298517efe11891d61c994700b96b7fe8f8174",
+              "episode": "E2",
+              "handle": "F2",
+              "quote": "Khách hàng đang chờ phê duyệt.",
+              "revision": "s1"
+            }
+          ],
+          "verifier": "Studio editor và QA xác minh vai trò sở hữu chứng từ trước khi xin xác nhận."
+        },
+        {
+          "document": "phiếu yêu cầu",
+          "evidence_status": "verify",
+          "missing_field": "giá trị trường bỏ trống — thông tin",
+          "resume_when": "Chỉ xét lại missing_input sau khi bổ sung giá trị và revision của phiếu tại đúng episode và revision.",
+          "sources": [
+            {
+              "clause_id": "238335780b274b2a7c1b00d5ed9fc630653a81877e496ebf4f5a199c241e2ba1",
+              "episode": "E1",
+              "handle": "F1",
+              "quote": "Người mua chưa điền đủ thông tin.",
+              "revision": "s1"
+            }
+          ],
+          "verifier": "Studio editor và QA xác minh vai trò sở hữu chứng từ trước khi xin xác nhận."
+        },
+        {
+          "document": "phiếu phê duyệt",
+          "evidence_status": "verify",
+          "missing_field": "trạng thái ký, vai trò người ký và thời điểm — phê duyệt",
+          "resume_when": "Chỉ xét lại awaiting_approval sau khi xác nhận quyết định của người có thẩm quyền tại đúng episode và revision.",
+          "sources": [
+            {
+              "clause_id": "a1c53d9138e7fc7d85fefdc6aec298517efe11891d61c994700b96b7fe8f8174",
+              "episode": "E2",
+              "handle": "F2",
+              "quote": "Khách hàng đang chờ phê duyệt.",
+              "revision": "s1"
+            }
+          ],
+          "verifier": "Đối chiếu vai trò «phê» tại F2 với người sở hữu chứng từ."
+        }
+      ],
+      "type": "EDITORIAL_RECOVERY",
+      "unresolved_premises": []
+    },
+    "semantic_verdict": "distinct_support_required",
+    "status": "REJECTED",
+    "strategy": null,
+    "structural_verdict": "VALID",
+    "version": "mi04-d321/1"
+  },
+  "status": "REJECTED"
+}

@@ -1,0 +1,39 @@
+{
+  "events": {
+    "abstentions": 15,
+    "bad_supplied_rejected": 8,
+    "contradicts_fn": 1,
+    "contradicts_fp": 0,
+    "contradicts_tp": 4,
+    "correct_strategy": 7,
+    "expected_strategy": 11,
+    "false_acceptance": 0,
+    "missed_positive": 4,
+    "preserved": 30,
+    "supports_fn": 7,
+    "supports_fp": 0,
+    "supports_tp": 44,
+    "valid_supplied_rejected": 0
+  },
+  "nondelivery_reasons": {
+    "counterevidence_requires_review": 1,
+    "distinct_support_required": 5,
+    "explicit_abstention": 1,
+    "invalid_contract": 1,
+    "unbound_span": 3,
+    "unresolved_source": 9,
+    "unsupported_relation": 3
+  },
+  "recovery_utility": {
+    "edit": 17,
+    "ready": 5,
+    "unhelpful": 1
+  },
+  "states": {
+    "ACCEPTED_HOLD": 1,
+    "ACCEPTED_STRATEGY": 7,
+    "DENIED": 2,
+    "REJECTED": 8,
+    "REVIEW_REQUIRED": 14
+  }
+}

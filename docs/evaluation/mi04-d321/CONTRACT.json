@@ -1,0 +1,1009 @@
+{
+  "denied": {
+    "output": null,
+    "status": "DENIED"
+  },
+  "input": {
+    "$defs": {
+      "Scope": {
+        "additionalProperties": false,
+        "properties": {
+          "actor": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Actor",
+            "type": "string"
+          },
+          "brand": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Brand",
+            "type": "string"
+          },
+          "client": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Client",
+            "type": "string"
+          },
+          "tenant": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Tenant",
+            "type": "string"
+          }
+        },
+        "required": [
+          "actor",
+          "tenant",
+          "client",
+          "brand"
+        ],
+        "title": "Scope",
+        "type": "object"
+      },
+      "Snapshot": {
+        "additionalProperties": false,
+        "properties": {
+          "brief_digest": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Brief Digest",
+            "type": "string"
+          },
+          "buyer": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Buyer",
+            "type": "string"
+          },
+          "cta": {
+            "items": {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Cta",
+            "type": "array"
+          },
+          "handoff": {
+            "additionalProperties": true,
+            "title": "Handoff",
+            "type": "object"
+          },
+          "manifest": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Manifest",
+            "type": "string"
+          },
+          "manifest_digest": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Manifest Digest",
+            "type": "string"
+          },
+          "measurement": {
+            "additionalProperties": true,
+            "title": "Measurement",
+            "type": "object"
+          },
+          "objective": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Objective",
+            "type": "string"
+          },
+          "scope": {
+            "$ref": "#/$defs/Scope"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/$defs/Source"
+            },
+            "minItems": 1,
+            "title": "Sources",
+            "type": "array"
+          },
+          "terms": {
+            "items": {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Terms",
+            "type": "array"
+          },
+          "version": {
+            "const": "mi04-d32/1",
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "version",
+          "scope",
+          "manifest",
+          "manifest_digest",
+          "brief_digest",
+          "buyer",
+          "objective",
+          "cta",
+          "terms",
+          "measurement",
+          "handoff",
+          "sources"
+        ],
+        "title": "Snapshot",
+        "type": "object"
+      },
+      "Source": {
+        "additionalProperties": false,
+        "properties": {
+          "claim_revision": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Claim Revision",
+            "type": "string"
+          },
+          "episode": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Episode"
+          },
+          "handle": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Handle",
+            "type": "string"
+          },
+          "lines": {
+            "items": {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Lines",
+            "type": "array"
+          },
+          "qualifier": {
+            "items": {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            "title": "Qualifier",
+            "type": "array"
+          },
+          "source_digest": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Source Digest",
+            "type": "string"
+          },
+          "source_revision": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Source Revision",
+            "type": "string"
+          },
+          "text": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "handle",
+          "episode",
+          "text",
+          "qualifier",
+          "lines",
+          "claim_revision",
+          "source_revision",
+          "source_digest"
+        ],
+        "title": "Source",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "allow_receipt": {
+        "default": true,
+        "title": "Allow Receipt",
+        "type": "boolean"
+      },
+      "proposal": {
+        "anyOf": [
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Proposal"
+      },
+      "snapshot": {
+        "$ref": "#/$defs/Snapshot"
+      }
+    },
+    "required": [
+      "snapshot"
+    ],
+    "title": "BlindCase",
+    "type": "object"
+  },
+  "invalid": {
+    "output": null,
+    "status": "NOT_RUN"
+  },
+  "output": {
+    "$defs": {
+      "Binding": {
+        "additionalProperties": false,
+        "properties": {
+          "brief_digest": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Brief Digest",
+            "type": "string"
+          },
+          "cta": {
+            "items": {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Cta",
+            "type": "array"
+          },
+          "cta_display": {
+            "items": {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Cta Display",
+            "type": "array"
+          },
+          "handoff": {
+            "additionalProperties": true,
+            "title": "Handoff",
+            "type": "object"
+          },
+          "manifest": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Manifest",
+            "type": "string"
+          },
+          "manifest_digest": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Manifest Digest",
+            "type": "string"
+          },
+          "measurement": {
+            "additionalProperties": true,
+            "title": "Measurement",
+            "type": "object"
+          },
+          "scope": {
+            "$ref": "#/$defs/Scope"
+          },
+          "source_records": {
+            "items": {
+              "$ref": "#/$defs/Source"
+            },
+            "title": "Source Records",
+            "type": "array"
+          },
+          "terms": {
+            "items": {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Terms",
+            "type": "array"
+          }
+        },
+        "required": [
+          "scope",
+          "manifest",
+          "manifest_digest",
+          "brief_digest",
+          "terms",
+          "measurement",
+          "handoff",
+          "cta",
+          "cta_display",
+          "source_records"
+        ],
+        "title": "Binding",
+        "type": "object"
+      },
+      "Edge": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "title": "Action",
+            "type": "string"
+          },
+          "clause_id": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Clause Id",
+            "type": "string"
+          },
+          "end": {
+            "title": "End",
+            "type": "integer"
+          },
+          "episode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Episode"
+          },
+          "evidence_scope": {
+            "title": "Evidence Scope",
+            "type": "string"
+          },
+          "handle": {
+            "title": "Handle",
+            "type": "string"
+          },
+          "object": {
+            "title": "Object",
+            "type": "string"
+          },
+          "polarity": {
+            "title": "Polarity",
+            "type": "string"
+          },
+          "predicate": {
+            "anyOf": [
+              {
+                "enum": [
+                  "missing_input",
+                  "awaiting_approval",
+                  "operation_step",
+                  "fit_test",
+                  "alternate_use",
+                  "compare_quotes",
+                  "variable_demand"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Predicate"
+          },
+          "quote": {
+            "title": "Quote",
+            "type": "string"
+          },
+          "relation": {
+            "enum": [
+              "supports",
+              "contradicts",
+              "insufficient"
+            ],
+            "title": "Relation",
+            "type": "string"
+          },
+          "sentence_id": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Sentence Id",
+            "type": "string"
+          },
+          "source_digest": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Source Digest",
+            "type": "string"
+          },
+          "source_revision": {
+            "title": "Source Revision",
+            "type": "string"
+          },
+          "span_id": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Span Id",
+            "type": "string"
+          },
+          "start": {
+            "title": "Start",
+            "type": "integer"
+          },
+          "state": {
+            "title": "State",
+            "type": "string"
+          },
+          "subject": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subject"
+          },
+          "time": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Time"
+          }
+        },
+        "required": [
+          "span_id",
+          "sentence_id",
+          "clause_id",
+          "handle",
+          "source_revision",
+          "source_digest",
+          "episode",
+          "start",
+          "end",
+          "quote",
+          "subject",
+          "evidence_scope",
+          "action",
+          "object",
+          "predicate",
+          "relation",
+          "state",
+          "polarity",
+          "time"
+        ],
+        "title": "Edge",
+        "type": "object"
+      },
+      "EvidenceTask": {
+        "additionalProperties": false,
+        "properties": {
+          "document": {
+            "title": "Document",
+            "type": "string"
+          },
+          "evidence_status": {
+            "enum": [
+              "missing",
+              "verify",
+              "disputed"
+            ],
+            "title": "Evidence Status",
+            "type": "string"
+          },
+          "missing_field": {
+            "title": "Missing Field",
+            "type": "string"
+          },
+          "resume_when": {
+            "title": "Resume When",
+            "type": "string"
+          },
+          "sources": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Sources",
+            "type": "array"
+          },
+          "verifier": {
+            "title": "Verifier",
+            "type": "string"
+          }
+        },
+        "required": [
+          "evidence_status",
+          "document",
+          "missing_field",
+          "sources",
+          "verifier",
+          "resume_when"
+        ],
+        "title": "EvidenceTask",
+        "type": "object"
+      },
+      "Option": {
+        "additionalProperties": false,
+        "properties": {
+          "editor_action": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Editor Action",
+            "type": "string"
+          },
+          "evidence": {
+            "items": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "title": "Evidence",
+            "type": "array"
+          },
+          "premise": {
+            "enum": [
+              "missing_input",
+              "awaiting_approval",
+              "operation_step",
+              "fit_test",
+              "alternate_use",
+              "compare_quotes",
+              "variable_demand"
+            ],
+            "title": "Premise",
+            "type": "string"
+          },
+          "question": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Question",
+            "type": "string"
+          },
+          "switch_if": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Switch If",
+            "type": "string"
+          }
+        },
+        "required": [
+          "premise",
+          "evidence",
+          "editor_action",
+          "question",
+          "switch_if"
+        ],
+        "title": "Option",
+        "type": "object"
+      },
+      "Recovery": {
+        "additionalProperties": false,
+        "properties": {
+          "binding": {
+            "$ref": "#/$defs/Binding"
+          },
+          "buyer": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Buyer",
+            "type": "string"
+          },
+          "clarification": {
+            "items": {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Clarification",
+            "type": "array"
+          },
+          "confirmed_facts": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Confirmed Facts",
+            "type": "array"
+          },
+          "execution_authorized": {
+            "const": false,
+            "title": "Execution Authorized",
+            "type": "boolean"
+          },
+          "next_owner": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Next Owner",
+            "type": "string"
+          },
+          "objective": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Objective",
+            "type": "string"
+          },
+          "origin": {
+            "const": "deterministic_recovery",
+            "title": "Origin",
+            "type": "string"
+          },
+          "qa": {
+            "items": {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Qa",
+            "type": "array"
+          },
+          "rejection_or_hold_reason": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Rejection Or Hold Reason",
+            "type": "string"
+          },
+          "source_questions": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Source Questions",
+            "type": "array"
+          },
+          "tasks": {
+            "items": {
+              "$ref": "#/$defs/EvidenceTask"
+            },
+            "title": "Tasks",
+            "type": "array"
+          },
+          "type": {
+            "const": "EDITORIAL_RECOVERY",
+            "title": "Type",
+            "type": "string"
+          },
+          "unresolved_premises": {
+            "items": {
+              "enum": [
+                "missing_input",
+                "awaiting_approval",
+                "operation_step",
+                "fit_test",
+                "alternate_use",
+                "compare_quotes",
+                "variable_demand"
+              ],
+              "type": "string"
+            },
+            "title": "Unresolved Premises",
+            "type": "array"
+          }
+        },
+        "required": [
+          "type",
+          "origin",
+          "rejection_or_hold_reason",
+          "confirmed_facts",
+          "unresolved_premises",
+          "source_questions",
+          "clarification",
+          "buyer",
+          "objective",
+          "binding",
+          "next_owner",
+          "qa",
+          "execution_authorized",
+          "tasks"
+        ],
+        "title": "Recovery",
+        "type": "object"
+      },
+      "Scope": {
+        "additionalProperties": false,
+        "properties": {
+          "actor": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Actor",
+            "type": "string"
+          },
+          "brand": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Brand",
+            "type": "string"
+          },
+          "client": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Client",
+            "type": "string"
+          },
+          "tenant": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Tenant",
+            "type": "string"
+          }
+        },
+        "required": [
+          "actor",
+          "tenant",
+          "client",
+          "brand"
+        ],
+        "title": "Scope",
+        "type": "object"
+      },
+      "Source": {
+        "additionalProperties": false,
+        "properties": {
+          "claim_revision": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Claim Revision",
+            "type": "string"
+          },
+          "episode": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Episode"
+          },
+          "handle": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Handle",
+            "type": "string"
+          },
+          "lines": {
+            "items": {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Lines",
+            "type": "array"
+          },
+          "qualifier": {
+            "items": {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            "title": "Qualifier",
+            "type": "array"
+          },
+          "source_digest": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Source Digest",
+            "type": "string"
+          },
+          "source_revision": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Source Revision",
+            "type": "string"
+          },
+          "text": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "handle",
+          "episode",
+          "text",
+          "qualifier",
+          "lines",
+          "claim_revision",
+          "source_revision",
+          "source_digest"
+        ],
+        "title": "Source",
+        "type": "object"
+      },
+      "Strategy": {
+        "additionalProperties": false,
+        "properties": {
+          "binding": {
+            "$ref": "#/$defs/Binding"
+          },
+          "buyer": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Buyer",
+            "type": "string"
+          },
+          "method": {
+            "enum": [
+              "input_vs_authority",
+              "operation_vs_permission",
+              "observed_use_vs_technical_fit",
+              "use_case_vs_fit_test",
+              "comparable_cost_vs_flexibility",
+              "HOLD",
+              "REVIEW_REQUIRED"
+            ],
+            "title": "Method",
+            "type": "string"
+          },
+          "objective": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Objective",
+            "type": "string"
+          },
+          "options": {
+            "items": {
+              "$ref": "#/$defs/Option"
+            },
+            "title": "Options",
+            "type": "array"
+          },
+          "positioning": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Positioning",
+            "type": "string"
+          },
+          "scope_limit": {
+            "const": "individual_episodes_only",
+            "title": "Scope Limit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "method",
+          "buyer",
+          "objective",
+          "positioning",
+          "scope_limit",
+          "options",
+          "binding"
+        ],
+        "title": "Strategy",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "analysis": {
+        "items": {
+          "$ref": "#/$defs/Edge"
+        },
+        "title": "Analysis",
+        "type": "array"
+      },
+      "binding": {
+        "$ref": "#/$defs/Binding"
+      },
+      "execution_authorized": {
+        "const": false,
+        "title": "Execution Authorized",
+        "type": "boolean"
+      },
+      "method_reviews": {
+        "additionalProperties": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "title": "Method Reviews",
+        "type": "object"
+      },
+      "origin": {
+        "const": "offline_shadow",
+        "title": "Origin",
+        "type": "string"
+      },
+      "proposal": {
+        "additionalProperties": true,
+        "title": "Proposal",
+        "type": "object"
+      },
+      "proposal_digest": {
+        "pattern": "^[0-9a-f]{64}$",
+        "title": "Proposal Digest",
+        "type": "string"
+      },
+      "proposal_origin": {
+        "enum": [
+          "source_only",
+          "supplied"
+        ],
+        "title": "Proposal Origin",
+        "type": "string"
+      },
+      "recovery": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Recovery"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "semantic_verdict": {
+        "title": "Semantic Verdict",
+        "type": "string"
+      },
+      "status": {
+        "enum": [
+          "REJECTED",
+          "ACCEPTED_HOLD",
+          "REVIEW_REQUIRED",
+          "ACCEPTED_STRATEGY"
+        ],
+        "title": "Status",
+        "type": "string"
+      },
+      "strategy": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Strategy"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "structural_verdict": {
+        "enum": [
+          "VALID",
+          "INVALID"
+        ],
+        "title": "Structural Verdict",
+        "type": "string"
+      },
+      "version": {
+        "const": "mi04-d321/1",
+        "title": "Version",
+        "type": "string"
+      }
+    },
+    "required": [
+      "version",
+      "origin",
+      "proposal_origin",
+      "proposal",
+      "proposal_digest",
+      "structural_verdict",
+      "semantic_verdict",
+      "status",
+      "analysis",
+      "method_reviews",
+      "binding",
+      "strategy",
+      "recovery",
+      "execution_authorized"
+    ],
+    "title": "Result",
+    "type": "object"
+  },
+  "span_offsets": "half-open Unicode code points of original source field",
+  "version": "mi04-d321/1"
+}
