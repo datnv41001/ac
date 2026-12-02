@@ -11,7 +11,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from app import c3_assets, production_landing
+from research.sales_advice import carton_assets
 
 fixtures = runpy.run_path(str(Path(__file__).with_name("test_mixed.py")))
 engine = fixtures["engine"]
@@ -29,33 +29,12 @@ def require(value, reason):
         raise Refused(reason)
 
 
-def claim_facts(advice):
-    return [{"id": digest(c), "wording": c["text"]} for c in advice["claims"]]
-
-
 def compose(data, advice):
-    facts = claim_facts(advice)
-    headline = "Đối chiếu quy cách thùng " + PLAN["product_id"]
-    status = " ".join(advice["missing"]) or "Đã đối chiếu phần khách hỏi với quy cách hiện hành."
-    projection = {"locale": data["locale"], "product": PLAN["product_id"],
-                  "region": "Hồ sơ tổng hợp", "facts": facts}
-    ids = [f["id"] for f in facts]
-    checkpoints = {
-        "content": {"sections": {"headline": headline, "value_proposition": status,
-                                  "benefit": "Xem quy cách áp dụng bên dưới.",
-                                  "call_to_action": "Đối chiếu nhãn và bảng kê"}, "source_ids": ids},
-        "seo": {"sections": {"page_title": headline, "meta_description": status,
-                              "search_intent": "Tra quy cách theo mã thùng."}, "source_ids": ids},
-    }
-    return c3_assets.artifacts(c3_assets.LANDING, projection, checkpoints)
+    return carton_assets.compose(data, advice, PLAN["product_id"])
 
 
 def page(content):
-    facts = content["evidence_report"]["facts"]
-    copy_fields = dict(content["buyer_copy"], commercial_terms="\n".join(f["text"] for f in facts)
-                       or "Chưa xác nhận được số liệu cho câu hỏi này.")
-    return production_landing.produce({"copy": copy_fields, "seo": content["seo_fields"]},
-                                      PLAN, {"locale": "vi-VN"})[1]["landing.html"][1]
+    return carton_assets.render_page(content, PLAN["product_id"])
 
 
 class CustomerText(HTMLParser):
@@ -81,16 +60,8 @@ class CustomerText(HTMLParser):
             self.text.extend(line.strip() for line in data.splitlines() if line.strip())
 
 
-def snapshot(data, scope):
-    engine.validate(data)
-    return digest({"scope": scope, "catalog": data})
-
-
-def source_bindings(data, advice):
-    rows = {row["source_id"]: row for row in data["records"]}
-    return [{"claim_id": digest(c), "sources": [
-        {k: rows[s][k] for k in ("source_id", "sku", "scope", "revision", "record_sha256")}
-        for s in c["source_ids"]]} for c in advice["claims"]]
+snapshot = carton_assets.snapshot
+source_bindings = carton_assets.source_bindings
 
 
 def handoff(data):

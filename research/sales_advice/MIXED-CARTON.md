@@ -28,4 +28,6 @@ Cả bốn khâu dùng chung nguồn. Bản đồ claim → source ID/revision/d
 
 ## Phạm vi kiểm định
 
+Lượt sau đã kiểm [vòng editor sửa, QA duyệt và Sales nhận lại đúng revision](EDITOR-CLAIM.md). Đối chứng bao gồm phần dư 7 món chưa có nguồn và trang SEO bị thay sau duyệt.
+
 Dùng `test_mixed.py` kiểm logic Sales và `test_mixed_handoff.py` kiểm bản bàn giao, preview Content, HTML, metadata và nguồn. Hai entry point Content/Landing là mã gốc của AMC. Snapshot Catalog và phân công vai trò là dữ liệu DEV. Catalog API, ACL PostgreSQL, Studio, publish, CRM và thao tác của nhân viên chưa được kiểm chứng trong lượt này. Thiếu kết nối API không làm mất giá trị của việc kiểm claim trên HTML; nó giới hạn kết luận về sự liền mạch của quy trình triển khai. Nguồn gốc rubric và ba DEV dùng chung với đợt Sales Advice trước. Mẫu số độc lập 12 ca chưa mở.

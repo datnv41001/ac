@@ -1,6 +1,8 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
-**02/12/2026 · Khi PO nói “tiếp tục”, mở [lộ trình và việc đang chờ](docs/AMC-ROADMAP.md).** Mốc Sales DEV local là `ef7932bf`. Bước kế là kiểm vòng sửa lời tư vấn từ Catalog qua Content, Landing tới Sales trên fixture thùng hỗn hợp. [Chi tiết 49 module, 37 vai trò, 24 workflow](docs/AMC-WORK-BREAKDOWN.md) · [Nghiên cứu theo vấn đề](docs/research/AMC-APPLIED-SOURCES.md).
+**02/12/2026 · AMC-EDITOR-CLAIM-01 đã kiểm DEV.** [Kết quả bốn khâu và đối chứng](research/sales_advice/EDITOR-CLAIM.md). Bản đúng được duyệt trả PARTIAL. Thêm lượng từng SKU thiếu nguồn bị chặn trước khi tới Sales. Bước tiếp là Independent Reviewer xem bản đã khóa và mức dùng được của lời giao Catalog. 12 ca kín chờ quyền riêng.
+
+**02/12/2026 · Mốc trước vòng editor.** Sales DEV local tại `ef7932bf` là đầu vào của phép thử ở mục trên. [Lộ trình và việc đang chờ](docs/AMC-ROADMAP.md) · [Chi tiết 49 module, 37 vai trò, 24 workflow](docs/AMC-WORK-BREAKDOWN.md) · [Nghiên cứu theo vấn đề](docs/research/AMC-APPLIED-SOURCES.md).
 
 Các mục có thời điểm cũ bên dưới thuộc lịch sử. Reviewer đã kết thúc D3.1 H/A/B với 0/24 Strategy. Toolchain giữ BLOCKED, Decision Study 24/24 NOT_RUN, work order thật đang chờ. Đối chiếu bằng chứng và trạng thái phát hành ở lộ trình trước khi mở lại một việc.
 
