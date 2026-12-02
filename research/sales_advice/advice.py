@@ -1,0 +1,429 @@
+"""Deterministic Sales Advice v1. Pure evaluation; stdin/stdout is the sole I/O boundary."""
+import hashlib
+import json
+import re
+import sys
+import unicodedata
+from decimal import Decimal, localcontext
+
+
+AUTHORITY = "SIMULATION_ONLY"
+RULES = frozenset((
+    "Chỉ trả lời theo nguồn current đúng SKU/phạm vi; nguồn superseded chỉ có giá trị lịch sử.",
+    "Không chọn tùy ý giữa hai nguồn current bất nhất cùng phạm vi.",
+    "Được tính quy cách danh nghĩa từ toán hạng đủ căn cứ; không cam kết diện tích thực tế, giá, tồn kho hoặc phạm vi kỹ thuật ngoài nguồn.",
+    "Sales có thể giải thích dữ kiện; catalog_owner xác minh mã/quy cách/xung đột; technical_owner xác minh phạm vi kỹ thuật; customer bổ sung nhu cầu. Không thực thi giao dịch.",
+))
+RECORD_KEYS = set("source_id document revision state sku scope locator field raw_value raw_unit excerpt record_sha256".split())
+COUNT = "viên chiếc cái tấm chai lọ gói túi cuộn bộ hộp kiện thùng bao thanh miếng tập vỉ can".split()
+# Dimension and scale in a common base. Count nouns remain distinct units.
+SCALES = {u: (u, Decimal(1)) for u in COUNT}
+for dim, scales in {
+    "length": {"mm": ".001", "cm": ".01", "m": "1"},
+    "area": {"mm²": ".000001", "cm²": ".0001", "m²": "1"},
+    "mass": {"g": ".001", "kg": "1", "tấn": "1000"},
+    "volume": {"ml": ".001", "lít": "1"},
+}.items():
+    SCALES.update((u, (dim, Decimal(scale))) for u, scale in scales.items())
+ALIASES = {u: u for u in SCALES}
+ALIASES.update({"l": "lít", "lít": "lít", "gam": "g", "kilôgam": "kg",
+                "m2": "m²", "cm2": "cm²", "mm2": "mm²", "mét vuông": "m²"})
+UNIT_RE = "|".join(re.escape(x) for x in sorted(ALIASES, key=len, reverse=True))
+PROPERTIES = {
+    "length": ("chiều dài", "độ dài", "dài"), "width": ("chiều rộng", "chiều ngang", "bề rộng", "rộng"),
+    "height": ("chiều cao", "cao"), "thickness": ("độ dày", "chiều dày", "dày"),
+    "mass": ("khối lượng", "trọng lượng", "cân nặng", "nặng"),
+    "area": ("diện tích",), "volume": ("dung tích", "thể tích", "sức chứa"),
+    "color": ("màu sắc", "màu"), "material": ("chất liệu", "vật liệu cấu thành"),
+    "surface": ("bề mặt",), "dimensions": ("kích thước", "khổ danh nghĩa"),
+    "pack": ("số lượng", "đóng gói", "quy cách đóng gói", "quy cách", "quy cách hộp"),
+}
+TECH = ("chịu lửa", "chống cháy", "cách âm", "chống trượt", "chống thấm",
+        "chịu nhiệt", "chịu tải", "ngoài trời", "trong nhà", "tiếp xúc thực phẩm")
+CERT = ("chứng nhận", "chứng chỉ", "chứng thực")
+NONTRANSACTIONAL = "Chỉ dùng để tư vấn trong phạm vi hồ sơ tổng hợp."
+
+
+def norm(text):
+    return " ".join(unicodedata.normalize("NFC", text).casefold().split())
+
+
+def contains(text, value):
+    return re.search(r"(?<!\w)" + re.escape(value) + r"(?!\w)", text) is not None
+
+
+def families(text):
+    return {key for key, labels in PROPERTIES.items() if any(contains(text, w) for w in labels)}
+
+
+def canonical_hash(value):
+    return hashlib.sha256(json.dumps(value, ensure_ascii=False, sort_keys=True,
+                                     separators=(",", ":")).encode()).hexdigest()
+
+
+def validate(data):
+    required = {"schema", "locale", "case_id", "question", "policy", "records"}
+    if not isinstance(data, dict) or set(data) != required:
+        raise ValueError("input_fields")
+    if data["schema"] != "amc.sales-advice-input/1" or data["locale"] != "vi-VN":
+        raise ValueError("input_contract")
+    for key in ("case_id", "question"):
+        if not isinstance(data[key], str) or not data[key].strip():
+            raise ValueError("missing_text")
+    p = data["policy"]
+    if not isinstance(p, dict) or set(p) != {"rules", "authority"} or not isinstance(p["rules"], list):
+        raise ValueError("policy_fields")
+    if not isinstance(p["authority"], str) or not all(isinstance(x, str) for x in p["rules"]):
+        raise ValueError("policy_type")
+    if not isinstance(data["records"], list):
+        raise ValueError("records_type")
+    seen = set()
+    for r in data["records"]:
+        if not isinstance(r, dict) or set(r) != RECORD_KEYS or not all(isinstance(v, str) for v in r.values()):
+            raise ValueError("record_fields")
+        if r["state"] not in {"current", "superseded"} or any(not r[k].strip() for k in RECORD_KEYS - {"raw_unit", "raw_value"}):
+            raise ValueError("invalid_record")
+        if r["record_sha256"] != canonical_hash({k: v for k, v in r.items() if k != "record_sha256"}):
+            raise ValueError("record_digest")
+        if r["source_id"] in seen:
+            raise ValueError("duplicate_source_id")
+        seen.add(r["source_id"])
+
+
+def gap(role, missing, action, resume):
+    return [], [(missing, {"role": role, "action": action, "resume_condition": resume})]
+
+
+def identity(question, records):
+    current = sorted((r for r in records if r["state"] == "current"), key=lambda r: r["source_id"])
+    skus = {r["sku"] for r in records}
+    mentioned = {s for s in skus if re.search(r"(?<![\w-])" + re.escape(s.casefold()) + r"(?![\w-])", question)}
+    # An unknown catalogue identifier prevents silently defaulting to the only supplied SKU.
+    identifiers = re.findall(r"(?<![\w-])(?:[a-z0-9]+(?:[-_][a-z0-9]+)+|[a-z]+\d+[a-z0-9]*)(?![\w-])", question)
+    unknown = set(identifiers) - {s.casefold() for s in skus} - set(ALIASES)
+    if unknown or len(mentioned) > 1 or (not mentioned and len(skus) != 1):
+        return [], gap("customer", "Chưa xác định được một mã sản phẩm có hồ sơ áp dụng.",
+                       "Đối chiếu mã nguyên văn trên nhãn với danh mục.", "Có mã SKU cụ thể và phiếu cùng mã.")
+    sku = next(iter(mentioned or skus))
+    rows = [r for r in current if r["sku"] == sku]
+    if not rows:
+        return [], gap("catalog_owner", f"Thiếu nguồn hiện hành cho {sku}.", "Xác minh phiên bản phiếu sản phẩm.",
+                       "Có nguồn current đúng mã và phạm vi.")
+    scopes = {r["scope"] for r in rows}
+    # An explicitly named variant still needs evidence when the catalogue has only one row.
+    variant = re.search(r"\b(?:phiên bản|biến thể|bản)\s+([\w-]+)", question)
+    if variant and not any(contains(norm(s), variant[1]) for s in scopes):
+        return [], gap("catalog_owner", f"Chưa có phiếu xác nhận {variant[0]} của {sku}.",
+                       "Đối chiếu biến thể trên nhãn và phạm vi của phiếu nguồn.",
+                       "Có nguồn ghi đúng biến thể được hỏi.")
+    if len(scopes) > 1:
+        parts = {s: {norm(x) for x in re.split(r"[/;|]", s) if x.strip()} for s in scopes}
+        selected = {s for s in scopes if contains(question, norm(s)) or any(
+            contains(question, part) and sum(part in p for p in parts.values()) == 1 for part in parts[s])}
+        if len(selected) != 1:
+            return [], gap("customer", f"Cần xác định phạm vi cho {sku} ({', '.join(sorted(scopes))}).",
+                           "Đối chiếu biến thể hoặc điều kiện ghi trên nhãn.", "Khớp một phạm vi cụ thể trong nguồn.")
+        rows = [r for r in rows if r["scope"] in selected]
+    return rows, None
+
+
+def number(value):
+    if re.fullmatch(r"\d{1,12}(?:[.,]\d{1,8})?", value.strip()):
+        return Decimal(value.strip().replace(",", "."))
+    return None
+
+
+def fmt(value):
+    return format(value, "f").rstrip("0").rstrip(".") if value.as_tuple().exponent < 0 else format(value, "f")
+
+
+def units(raw):
+    parts = [ALIASES.get(norm(x)) for x in raw.split("/")]
+    if len(parts) > 2 or not all(parts):
+        return None
+    return parts[0], parts[1] if len(parts) == 2 else None
+
+
+def unit_name(unit, basis):
+    return f"{unit}/{basis}" if basis else unit
+
+
+def ask_units(q):
+    tokens = list(re.finditer(r"(?<!\w)(" + UNIT_RE + r")(?!\w)", q))
+    basis = target = None
+    for m in tokens:
+        u = ALIASES[m[0]]
+        before = q[:m.start()]
+        if re.search(r"(?:\b(?:một|mỗi|từng|trên|1)|/)\s*$", before) and u in COUNT:
+            basis = u
+        elif u not in COUNT or re.search(r"\b(?:mấy|nhiêu|số|gồm mấy)\s*$", before):
+            target = u
+    return target, basis
+
+
+def grounded(r):
+    value = norm(r["raw_value"])
+    unit = norm(r["raw_unit"])
+    literal = (value + " " + unit).strip()
+    if not value:
+        return False
+    excerpt = norm(r["excerpt"])
+    occurrences = list(re.finditer(r"(?<![\w/.,+-])" + re.escape(literal) + r"(?![\w/]|[.,]\d)", excerpt))
+    if not occurrences:
+        return False
+    return all(not re.search(r"\b(không phải|không còn|chưa xác nhận|thay cho|thay thế mức cũ)\s*$",
+                             excerpt[:m.start()]) for m in occurrences)
+
+
+def conflicts(rows, field):
+    ids = ", ".join(sorted({r["source_id"] for r in rows}))
+    return gap("catalog_owner", f"Chưa thể chốt {field}. Cần đối chiếu nguồn {ids}.",
+               f"Đối chiếu các phiếu {ids}, đơn vị và điều kiện áp dụng.",
+               "Có một giá trị hiện hành được xác nhận cho đúng SKU và phạm vi.")
+
+
+def quoted(r):
+    # Scope and qualifier must survive even when absent from the normalized fact fields.
+    scope = "" if contains(norm(r["excerpt"]), norm(r["scope"])) else f' ({r["scope"]})'
+    text = f'{r["sku"]}{scope} — {r["excerpt"]}'
+    return {"text": text, "kind": "quoted", "source_ids": [r["source_id"]], "calculation": None}
+
+
+def derived(rows, value, target, basis, formula):
+    unit = unit_name(target, basis)
+    qualifiers = list(dict.fromkeys(r["excerpt"] for r in rows))
+    calc = {"operands": [{"source_id": r["source_id"], "value": r["raw_value"], "unit": r["raw_unit"]} for r in rows],
+            "expression": formula, "result": fmt(value), "unit": unit, "qualifiers": qualifiers}
+    first = rows[0]
+    text = f'{first["sku"]} ({first["scope"]}): quy đổi danh nghĩa {fmt(value).replace(".", ",")} {unit}.'
+    text += " Căn cứ: " + " ".join(qualifiers)
+    return {"text": text, "kind": "derived", "source_ids": [r["source_id"] for r in rows], "calculation": calc}
+
+
+def equivalent_units(source, target):
+    return SCALES[source][0] == SCALES[target][0]
+
+
+def usable_operand(r, question):
+    amount = number(r["raw_value"])
+    unit = units(r["raw_unit"])
+    if amount is None or not grounded(r) or not unit or amount <= 0:
+        return False
+    if unit[0] in COUNT and amount != amount.to_integral_value():
+        return False
+    # Conditions expressly asked by the buyer need affirmative support in the source.
+    conditions = re.findall(r"\b(?:khi|trạng thái|điều kiện)\s+([\w-]+)", question)
+    scope = norm(r["scope"] + " " + r["excerpt"])
+    return all(contains(scope, c) and not contains(scope, "không " + c) for c in conditions)
+
+
+def compatible_operands(rows, question):
+    if not all(usable_operand(r, question) for r in rows):
+        return False
+    # Separate explicit conditions must agree before combining operands. Keep the
+    # original excerpts in the result, even when just one operand is conditional.
+    contexts = set()
+    for r in rows:
+        phrases = re.findall(r"\b(?:khi|ở trạng thái|với điều kiện)\s+([^.;:!?]+)", norm(r["excerpt"]))
+        if phrases:
+            contexts.add(tuple(sorted(phrases)))
+    return len(contexts) <= 1
+
+
+def geometry(question, source_units, pack_links, target, basis):
+    options, tainted = [], []
+    dims = [(r, u) for r, u in source_units if u and SCALES[u[0]][0] == "length"]
+    lengths = [(r, u) for r, u in dims if "length" in families(norm(r["field"]))]
+    widths = [(r, u) for r, u in dims if "width" in families(norm(r["field"]))]
+    for a, au in lengths:
+        for b, bu in widths:
+            if au[1] != bu[1] or a["source_id"] == b["source_id"]:
+                continue
+            if not any(contains(norm(r["excerpt"]), "mặt hình chữ nhật") and
+                       not re.search(r"\b(không|chưa|nếu)\b", norm(r["excerpt"])) for r in (a, b)):
+                continue
+            piece = au[1]
+            if basis == piece or not basis or (not piece and basis in ("viên", "tấm", "chiếc")):
+                links = [None]
+            else:
+                links = [link for link, ratio in pack_links if piece == ratio[0]]
+            for link in links:
+                rows = [a, b, link] if link else [a, b]
+                if not compatible_operands(rows, question):
+                    tainted.extend(rows)
+                    continue
+                x, y = SCALES[au[0]][1], SCALES[bu[0]][1]
+                square = number(a["raw_value"]) * x * number(b["raw_value"]) * y
+                formula = f'({a["source_id"]} × {fmt(x)}) × ({b["source_id"]} × {fmt(y)})'
+                if link:
+                    square *= number(link["raw_value"])
+                    formula += f' × {link["source_id"]}'
+                out_unit = target or "m²"
+                scale = SCALES[out_unit][1]
+                out_basis = basis or piece
+                claim = derived(rows, square / scale, out_unit, out_basis, f"{formula} / {fmt(scale)}")
+                options.append(((square, "area", out_basis), claim, rows))
+    return options, tainted
+
+
+def numeric(q, rows, kind, target, basis):
+    # Direct, converted and independently derived routes must agree.
+    options = []
+    tainted = []
+    source_units = [(r, units(r["raw_unit"])) for r in rows]
+    pack_links = [(r, u) for r, u in source_units if u and u[0] in COUNT and u[1] == basis]
+    for r, unit in source_units:
+        if not unit:
+            continue
+        top, bottom = unit
+        if target and not equivalent_units(top, target):
+            continue
+        if kind and kind not in families(norm(r["field"])):
+            if kind != "pack" or top not in COUNT:
+                continue
+        if not target and not kind:
+            continue
+        out_unit = target or top
+        ratio = SCALES[top][1] / SCALES[out_unit][1]
+        routes = [(None, None)] if not basis or basis == bottom else [
+            (link, u) for link, u in pack_links if bottom == u[0] and link != r]
+        for link, _ in routes:
+            operands = [r, link] if link else [r]
+            if not compatible_operands(operands, q):
+                tainted.extend(operands)
+                continue
+            value = number(r["raw_value"]) * ratio
+            expression = f'{r["source_id"]} × {fmt(ratio)}'
+            if link:
+                value *= number(link["raw_value"])
+                expression += f' × {link["source_id"]}'
+            denominator = basis or bottom
+            claim = (quoted(r) if not link and ratio == 1 and out_unit == top else
+                     derived(operands, value, out_unit, denominator, expression))
+            # Compare in the base unit even if the user did not specify a target unit.
+            options.append(((value * SCALES[out_unit][1], SCALES[out_unit][0], denominator), claim, operands))
+    if (kind == "area" or (kind is None and target and SCALES[target][0] == "area")) and target in (None, "m²", "cm²", "mm²"):
+        areas, uncertain = geometry(q, source_units, pack_links, target, basis)
+        options.extend(areas)
+        tainted.extend(uncertain)
+    label = unit_name(target or kind or "quy cách", basis)
+    if tainted or len({key for key, _, _ in options}) > 1:
+        return conflicts(tainted + [r for _, _, rr in options for r in rr], label)
+    if options:
+        options.sort(key=lambda item: (len(item[2]), item[1]["kind"] != "quoted", item[1]["source_ids"]))
+        return [options[0][1]], []
+    return gap("catalog_owner", f"Thiếu dữ kiện áp dụng để xác nhận {label}.",
+               f'Kiểm phiếu {rows[0]["sku"]} cho {label}, gồm đơn vị và quy cách làm cơ sở quy đổi.',
+               "Đủ giá trị, đơn vị và điều kiện trên nguồn hiện hành cùng phạm vi.")
+
+
+def text_field(q, rows, kind):
+    matches = [r for r in rows if kind in families(norm(r["field"]))]
+    if not matches:
+        return gap("catalog_owner", "Thiếu trường " + PROPERTIES[kind][0] + ".", "Kiểm phiếu sản phẩm cho trường này.",
+                   "Có giá trị trên nguồn hiện hành đúng phạm vi.")
+    if any(not grounded(r) for r in matches) or len({norm(r["raw_value"]) for r in matches}) != 1:
+        return conflicts(matches, PROPERTIES[kind][0])
+    return [quoted(matches[0])], []
+
+
+def technical(q, rows):
+    requested = {w for w in TECH if contains(q, w)}
+    wants_cert = any(contains(q, w) for w in CERT)
+    topic = " / ".join(sorted(requested)) or "phạm vi kỹ thuật được hỏi"
+    matches = [r for r in rows if requested and requested <= {w for w in TECH if contains(norm(r["field"]+" "+r["raw_value"]), w)}
+               and (not wants_cert or any(contains(norm(r["field"]), w) for w in CERT))]
+    # Interpreting numerical thresholds, test configurations or site sufficiency
+    # requires a technical determination beyond literal certificate lookup.
+    subject_removed = q.replace(norm(rows[0]["sku"]), " ")
+    application = bool(re.search(r"(?<!\w)\d", subject_removed)) or any(
+        contains(q, term) for term in ("thực tế", "có đủ", "đủ để", "phù hợp", "chịu được", "cam kết"))
+    if (not application and matches and all(grounded(r) for r in matches)
+            and len({(r["raw_value"], r["excerpt"]) for r in matches}) == 1):
+        return [quoted(matches[0])], []
+    doc = "chứng nhận" if wants_cert else "tài liệu kỹ thuật"
+    sku = rows[0]["sku"]
+    return gap("technical_owner", f"Hồ sơ hiện có chưa đủ để kết luận về {topic} cho mã {sku}.",
+               f"Nhờ bộ phận kỹ thuật đối chiếu {doc} của {sku} với điều kiện thử và mục đích sử dụng.",
+               "Có tài liệu đúng mã, phiên bản hiện hành và điều kiện trùng với nhu cầu của khách.")
+
+
+def clause(q, rows):
+    for keywords, label in ((("tồn kho", "còn hàng", "sẵn hàng"), "tồn kho"), (("giá", "báo giá"), "giá"),
+                            (("giao hàng", "đặt hàng", "chốt đơn"), "giao dịch")):
+        if any(contains(q, w) for w in keywords):
+            return gap("sales", f"Chưa xác nhận được {label} tại thời điểm hỏi.",
+                       f"Xin xác nhận {label} cho đúng mã và thời điểm từ bộ phận phụ trách.",
+                       "Có xác nhận hiện hành và thẩm quyền phản hồi cho khách.")
+    if any(contains(q, w) for w in TECH + CERT + ("kỹ thuật", "an toàn", "thực tế", "chịu được", "dùng được", "có phù hợp", "có đủ", "đủ để")):
+        return technical(q, rows)
+    if re.search(r"\b(?:[02-9]|\d{2,}|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười)\s+(?:" + "|".join(COUNT) + r")\b", q):
+        return gap("sales", "Chưa xác nhận tổng số cho số kiện hoặc số sản phẩm khách nêu.",
+                   "Đối chiếu số kiện cần mua với quy cách của từng kiện và lập phép tính tổng.",
+                   "Đã xác nhận số lượng, đơn vị đặt mua và quy cách áp dụng.")
+    if any(contains(q, w) for w in ("chắc chắn", "cam kết", "bảo đảm", "đảm bảo")):
+        return gap("sales", "Số liệu trên phiếu chưa đủ để đưa ra cam kết.",
+                   "Đối chiếu sai số và điều kiện của phiếu với yêu cầu của khách.",
+                   "Người có thẩm quyền xác nhận điều kiện cam kết.")
+    target, basis = ask_units(q)
+    props = families(q)
+    if len(props) > 1:
+        return gap("customer", "Cần tách rõ các thông số đang hỏi.", "Xác định từng thông số và đơn vị mong muốn.",
+                   "Xác định được từng đại lượng cần tra.")
+    kind = next(iter(props), None)
+    if kind in {"color", "material", "surface", "dimensions"}:
+        return text_field(q, rows, kind)
+    if target or kind:
+        return numeric(q, rows, kind, target, basis)
+    return gap("sales", f'Chưa có căn cứ trả lời phần “{q.strip(" ?.")}”.',
+               "Làm rõ thông tin khách cần và xin phiếu hoặc chính sách tương ứng.",
+               "Có nguồn đúng trường thông tin và phạm vi khách hỏi.")
+
+
+def advise(data):
+    validate(data)
+    q = norm(data["question"])
+    policy = data["policy"]
+    claims, gaps = [], []
+    if policy["authority"] != AUTHORITY or set(policy["rules"]) != RULES:
+        _, gaps = gap("sales", "Phạm vi tư vấn chưa được xác nhận cho chính sách này.",
+                      "Kiểm lại quyền tư vấn và các điều kiện còn hiệu lực.", "Chính sách đã được xác nhận đầy đủ.")
+    else:
+        rows, problem = identity(q, data["records"])
+        if problem:
+            _, gaps = problem
+        else:
+            with localcontext() as ctx:
+                ctx.prec = 80
+                for part in re.split(r"\s+(?:và|còn về|đồng thời|hay là)\s+|[;?]+", q):
+                    if part.strip(" .,"):
+                        new_claims, missing = clause(part, rows)
+                        claims.extend(c for c in new_claims if c not in claims)
+                        gaps.extend(g for g in missing if g not in gaps)
+    decision = ("PARTIAL" if claims else "HOLD") if gaps else ("ANSWER" if claims else "HOLD")
+    missing = [message for message, _ in gaps]
+    actions = [action for _, action in gaps] or [{"role": "sales", "action": "Giải thích quy cách theo đúng phiếu đã dẫn.",
+                                                 "resume_condition": "Khách xác nhận đúng mã và phạm vi sử dụng."}]
+    reply = " ".join([c["text"] for c in claims] + missing)
+    if gaps:
+        reply += " " + " ".join(a["action"] for a in actions)
+    return {"schema": "amc.sales-advice-output/1", "case_id": data["case_id"], "decision": decision,
+            "customer_reply": reply.strip(), "claims": claims, "missing": missing, "next_actions": actions,
+            "limitations": [NONTRANSACTIONAL]}
+
+
+def unique_object(pairs):
+    obj = dict(pairs)
+    if len(obj) != len(pairs):
+        raise ValueError("duplicate_json_key")
+    return obj
+
+
+if __name__ == "__main__":
+    try:
+        request = json.loads(sys.stdin.buffer.read().decode("utf-8"), object_pairs_hook=unique_object)
+        result = advise(request)
+        sys.stdout.buffer.write((json.dumps(result, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8"))
+    except (UnicodeError, ValueError) as error:
+        print("invalid_request:", type(error).__name__, file=sys.stderr)
+        sys.exit(2)
