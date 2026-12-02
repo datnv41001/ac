@@ -30,6 +30,10 @@ Nguyên tắc nghiệp vụ lấy từ Knowledge (dữ kiện và điều kiện
 
 ## Giới hạn đã biết
 
+Revision nghiên cứu về số đo kiểm vật được đo trước khi sử dụng dữ kiện. Đối tượng được khai báo trên field, scope hoặc excerpt có thể là sản phẩm, kiện đóng gói, phần hàng tịnh hoặc bao bì rỗng. Câu hỏi mơ hồ được chuyển lại khách; trường còn thiếu hoặc hồ sơ không thống nhất được chuyển chủ danh mục. Giới hạn còn lại gồm tên sản phẩm vốn là hộp/bao bì và mô tả phủ định hoặc nhiều đối tượng trong cùng một câu tự do. Các nhãn này là cách diễn giải cục bộ của candidate; một ontology cho mọi ngành vẫn chưa được kiểm định.
+
+Giữ chỉ đạo nghiên cứu và tự kiểm cho toàn bộ charter ở [ma trận 24 workflow](WORKFLOWS.md). Các quyết định tái sử dụng và mức độ truy cập thực tế của từng nguồn được ghi trong [sổ nghiên cứu](SOURCE-NOTES.md).
+
 - Bộ phân tích nhận một số cách hỏi tiếng Việt. Câu hỏi ghép ngầm, phạm vi tự do, ngoại lệ viết trong văn xuôi và từ đồng nghĩa mới cần đánh giá riêng. Từ khóa hoặc một trích đoạn khớp không tự xác lập nghĩa của toàn bộ tài liệu.
 - Định danh mặc định theo SKU duy nhất khi khách không ghi mã. Hồ sơ nhiều phạm vi cần điều kiện chọn rõ. Tên đơn vị đếm phải nối được bằng một quan hệ đóng gói có nguồn. Câu hỏi tổng cho nhiều kiện, quan hệ qua nhiều tầng bao bì hoặc cam kết diện tích thi công chuyển sang xác minh.
 - Quy cách hình chữ nhật cần căn cứ hình dạng, hai chiều dài rộng và đơn vị tương thích. Tính theo thùng cần thêm quan hệ với đơn vị thành phẩm. So sánh ngưỡng kỹ thuật và xác nhận chứng nhận theo cấu hình thuộc trách nhiệm người phụ trách kỹ thuật.

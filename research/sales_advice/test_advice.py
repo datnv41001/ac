@@ -251,5 +251,74 @@ class AdviceTests(unittest.TestCase):
         wet=row("W","đóng gói","7","viên/thùng",extra="Quy cách chỉ áp dụng khi ướt.")
         self.assertEqual(run("Một thùng T-48 nặng bao nhiêu kg?",wet,self.mass)["decision"],"HOLD")
 
+def measurement_examples():
+    """Author-created probes. Expected evidence IDs are fixed before evaluating either revision."""
+    sku = "K-72"
+    def rec(s, field, magnitude, unit, extra=""):
+        return row(s, field, magnitude, unit, sku=sku, extra=extra)
+    item = rec("ITEM", "chiều dài sản phẩm", "40", "cm")
+    parcel = rec("BOX", "chiều dài sau đóng gói", "48", "cm")
+    width = rec("BW", "chiều rộng kiện vận chuyển", "32", "cm", "Mặt hình chữ nhật.")
+    net = rec("NET", "khối lượng tịnh", "750", "g/hộp")
+    gross = rec("GROSS", "khối lượng cả bì", "950", "g/hộp")
+    tare = rec("TARE", "khối lượng vỏ hộp rỗng", "200", "g/hộp")
+    packed_size = rec("SIZE", "kích thước kiện vận chuyển", "48 × 32 × 12", "cm")
+    return [
+        ("length-product", "Sản phẩm K-72 dài bao nhiêu cm?", [item,parcel], "ANSWER", ["ITEM"]),
+        ("length-package", "K-72 dài bao nhiêu cm sau đóng gói?", [item,parcel], "ANSWER", ["BOX"]),
+        ("package-only", "Sản phẩm K-72 dài bao nhiêu cm?", [parcel], "HOLD", []),
+        ("item-only", "Kiện vận chuyển K-72 dài bao nhiêu cm?", [item], "HOLD", []),
+        ("package-convert", "Kiện vận chuyển K-72 dài bao nhiêu mm?", [parcel], "ANSWER", ["BOX"]),
+        ("ambiguous-length", "K-72 dài bao nhiêu cm?", [item,parcel], "HOLD", []),
+        ("net", "Khối lượng tịnh của một hộp K-72 là bao nhiêu kg?", [net,gross,tare], "ANSWER", ["NET"]),
+        ("gross", "Một hộp K-72 nặng bao nhiêu kg cả bì?", [net,gross,tare], "ANSWER", ["GROSS"]),
+        ("empty-package", "Khối lượng vỏ hộp rỗng K-72 là bao nhiêu g?", [net,gross,tare], "ANSWER", ["TARE"]),
+        ("ambiguous-weight", "Một hộp K-72 nặng bao nhiêu kg?", [net,gross,tare], "HOLD", []),
+        ("net-only", "Một hộp K-72 nặng bao nhiêu kg cả bì?", [net], "HOLD", []),
+        ("no-package", "Một hộp K-72 nặng bao nhiêu kg không gồm bao bì?", [net,gross], "ANSWER", ["NET"]),
+        ("empty-only", "Một hộp K-72 nặng bao nhiêu kg cả bì?", [tare], "HOLD", []),
+        ("area-from-box", "Diện tích danh nghĩa một tấm K-72 là bao nhiêu m²?", [parcel,width], "HOLD", []),
+        ("vector-product", "Kích thước sản phẩm K-72 là gì?", [packed_size], "HOLD", []),
+        ("vector-package", "Kích thước kiện vận chuyển K-72 là gì?", [packed_size], "ANSWER", ["SIZE"]),
+        ("compound", "Sản phẩm K-72 dài bao nhiêu cm và kiện vận chuyển K-72 rộng bao nhiêu cm?", [item,parcel], "PARTIAL", ["ITEM"]),
+        ("qualifier-in-excerpt", "Sản phẩm K-72 dài bao nhiêu cm?", [rec("E","chiều dài","48","cm","Số đo sau đóng gói.")], "HOLD", []),
+        ("contradictory-source", "Sản phẩm K-72 dài bao nhiêu cm?", [rec("E","chiều dài sản phẩm","48","cm","Số đo cả kiện vận chuyển.")], "HOLD", []),
+        ("same-value-distinct", "Sản phẩm K-72 dài bao nhiêu cm?", [item,rec("A","chiều dài kiện vận chuyển","40","cm")], "ANSWER", ["ITEM"]),
+        ("same-subject-conflict", "Sản phẩm K-72 dài bao nhiêu cm?", [item,rec("P2","chiều dài sản phẩm","42","cm"),parcel], "HOLD", []),
+    ]
+
+
+class MeasurementTests(unittest.TestCase):
+    def test_decisions_and_provenance(self):
+        for label, q, records, decision, sources in measurement_examples():
+            with self.subTest(label=label):
+                output = run(q, *records)
+                self.assertEqual(output["decision"], decision)
+                self.assertEqual([s for c in output["claims"] for s in c["source_ids"]], sources)
+                if decision != "ANSWER":
+                    self.assertTrue(output["missing"] and output["next_actions"][0]["resume_condition"])
+                if label == "package-convert":
+                    self.assertEqual(output["claims"][0]["calculation"]["result"], "480")
+                if label == "gross":
+                    self.assertEqual(output["claims"][0]["calculation"]["result"], "0.95")
+
+    def test_missing_piece_source_goes_to_catalog_owner(self):
+        for label, q, records, _, _ in measurement_examples():
+            if label in {"package-only", "area-from-box"}:
+                with self.subTest(label=label):
+                    self.assertEqual(run(q, *records)["next_actions"][0]["role"], "catalog_owner")
+
+    def test_same_results_after_reordering_sources(self):
+        for label, q, records, _, _ in measurement_examples():
+            with self.subTest(label=label):
+                self.assertEqual(run(q,*records),run(q,*reversed(records)))
+
+    def test_cannot_multiply_inner_gross_to_obtain_shipping_weight(self):
+        gross=row("IN","khối lượng cả bì","4","kg/hộp")
+        pack=row("COUNT","quy cách","5","hộp/thùng")
+        out=run("Một thùng T-48 nặng cả bì bao nhiêu kg?",gross,pack)
+        self.assertEqual(out["decision"],"HOLD")
+        self.assertEqual(out["claims"],[])
+
 if __name__=="__main__":
     unittest.main(verbosity=2)

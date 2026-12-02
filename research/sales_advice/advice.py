@@ -230,6 +230,77 @@ def compatible_operands(rows, question):
     return len(contexts) <= 1
 
 
+PHYSICAL = {"length", "width", "height", "thickness", "mass", "area", "volume", "dimensions"}
+# The subject of a measurement is independent of its SI dimension and selling unit.
+# Match complete phrases, consuming negated packaging qualifiers before shorter forms.
+SUBJECT_PHRASES = {
+    "item": ("sản phẩm", "bản thân sản phẩm", "trước khi đóng gói"),
+    "net": ("khối lượng tịnh", "trọng lượng tịnh", "không bao gồm bao bì", "không gồm bao bì",
+            "không tính bao bì", "chưa gồm bao bì", "trừ bì"),
+    "packed": ("cả bì", "gồm cả bao bì", "bao gồm bao bì", "gồm bao bì", "sau đóng gói",
+               "sau khi đóng gói", "sản phẩm sau đóng gói", "sản phẩm sau khi đóng gói",
+               "kiện vận chuyển", "kiện hàng", "gói hàng", "kích thước thùng", "kích thước hộp"),
+    "tare": ("vỏ hộp rỗng", "hộp rỗng", "thùng rỗng", "bao bì rỗng", "khối lượng bì"),
+}
+SUBJECT_WORDS = {v: k for k, phrases in SUBJECT_PHRASES.items() for v in phrases}
+SUBJECT_RE = re.compile(r"(?<!\w)(?:" + "|".join(
+    re.escape(v) for v in sorted(SUBJECT_WORDS, key=len, reverse=True)) + r")(?!\w)")
+SUBJECT_NAMES = {"item": "sản phẩm", "net": "phần hàng tịnh",
+                 "packed": "kiện đã đóng gói", "tare": "bao bì rỗng"}
+
+
+def measurement_subject(text):
+    found = set()
+    text = norm(text)
+    for match in SUBJECT_RE.finditer(text):
+        if re.search(r"\b(?:không phải|chưa xác nhận|không áp dụng cho)\s*$", text[:match.start()]):
+            return "ambiguous"
+        found.add(SUBJECT_WORDS[match[0]])
+    if found == {"net", "item"}:
+        return "net"
+    return "ambiguous" if len(found) > 1 else next(iter(found), None)
+
+
+def bind_measurement(q, rows, kind, target, basis):
+    """Select applicable direct measures and geometry operands; keep count links separate."""
+    wanted = measurement_subject(q)
+    if wanted is None and basis in {"viên", "tấm", "chiếc"} and kind in {"length", "width", "height", "thickness", "area"}:
+        wanted = "item"
+    selected, links, labels, unresolved = [], [], set(), []
+    for r in rows:
+        unit = units(r["raw_unit"])
+        if unit and unit[0] in COUNT:
+            links.append(r)
+            continue
+        props = families(norm(r["field"]))
+        area_operand = (kind == "area" or target in ("m²", "cm²", "mm²")) and props & {"length", "width"}
+        if kind and kind not in props and not area_operand:
+            continue
+        if not kind and target and (not unit or not equivalent_units(unit[0], target)) and not area_operand:
+            continue
+        source = measurement_subject(" ".join(r[k] for k in ("field", "scope", "excerpt")))
+        if source == "ambiguous":
+            unresolved.append(r)
+            continue
+        if source:
+            labels.add(source)
+        if source == wanted or (not source and wanted in (None, "item")) or (not wanted and source == "item"):
+            selected.append(r)
+    if unresolved:
+        return [], conflicts(unresolved, "đối tượng được đo")
+    if wanted == "ambiguous" or (not wanted and labels - {"item"}):
+        names = ", ".join(SUBJECT_NAMES[k] for k in sorted(labels)) or "sản phẩm và kiện hàng"
+        return [], gap("customer", f"Cần xác định đối tượng đo ({names}).",
+                       "Hỏi khách cần số đo sản phẩm, phần hàng tịnh, cả kiện hay vỏ rỗng.",
+                       "Khách xác định đối tượng và có phiếu ghi đúng đối tượng đó.")
+    if wanted and not selected:
+        name = SUBJECT_NAMES[wanted]
+        return [], gap("catalog_owner", f"Thiếu số đo của {name} cho mã {rows[0]['sku']}.",
+                       f"Xin phiếu hiện hành ghi rõ số đo của {name}, đơn vị và quy cách.",
+                       "Có nguồn đúng mã, đúng vật được đo và đúng đơn vị.")
+    return selected + links, None
+
+
 def geometry(question, source_units, pack_links, target, basis):
     options, tainted = [], []
     dims = [(r, u) for r, u in source_units if u and SCALES[u[0]][0] == "length"]
@@ -288,6 +359,8 @@ def numeric(q, rows, kind, target, basis):
         routes = [(None, None)] if not basis or basis == bottom else [
             (link, u) for link, u in pack_links if bottom == u[0] and link != r]
         for link, _ in routes:
+            if link and measurement_subject(q) in {"packed", "tare"}:
+                continue  # Outer packaging adds an unknown weight.
             operands = [r, link] if link else [r]
             if not compatible_operands(operands, q):
                 tainted.extend(operands)
@@ -367,10 +440,21 @@ def clause(q, rows):
                    "Người có thẩm quyền xác nhận điều kiện cam kết.")
     target, basis = ask_units(q)
     props = families(q)
+    if props & PHYSICAL:
+        props.discard("pack")  # "sau đóng gói" qualifies the measurement.
     if len(props) > 1:
         return gap("customer", "Cần tách rõ các thông số đang hỏi.", "Xác định từng thông số và đơn vị mong muốn.",
                    "Xác định được từng đại lượng cần tra.")
     kind = next(iter(props), None)
+    if kind in PHYSICAL or (target and target not in COUNT):
+        chosen, problem = bind_measurement(q, rows, kind, target, basis)
+        if problem:
+            return problem
+        if not chosen:
+            return gap("catalog_owner", "Thiếu thông số đúng đối tượng được hỏi.",
+                       f"Đối chiếu phiếu hiện hành của {rows[0]['sku']} với thông số khách cần.",
+                       "Có giá trị, đơn vị và đối tượng đo trên cùng hồ sơ.")
+        rows = chosen
     if kind in {"color", "material", "surface", "dimensions"}:
         return text_field(q, rows, kind)
     if target or kind:
