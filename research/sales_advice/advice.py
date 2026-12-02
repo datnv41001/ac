@@ -464,6 +464,142 @@ def clause(q, rows):
                "Có nguồn đúng trường thông tin và phạm vi khách hỏi.")
 
 
+# A component belongs to the parent SKU and the scope of its own source row.
+# These are catalog field labels, never inferred from the number of rows supplied.
+CARTON_TOTAL = {"tổng số món", "tổng số món trong thùng", "tổng số món mỗi thùng"}
+CARTON_ROSTER = "danh sách sku cố định đầy đủ"
+CARTON_MODE = "kiểu thành phần"
+SKU_CODE = r"[a-z0-9][a-z0-9._-]*"
+CHILD_FIELD = re.compile(rf"(?:số món|số lượng) (?:của )?sku\s+({SKU_CODE})", re.I | re.ASCII)
+
+
+def carton_field(row):
+    field = norm(row["field"])
+    if field in CARTON_TOTAL:
+        return "total", ""
+    if field in (CARTON_ROSTER, CARTON_MODE):
+        return ("roster" if field == CARTON_ROSTER else "mode"), ""
+    match = CHILD_FIELD.fullmatch(field)
+    return ("child", match[1].upper()) if match else (None, "")
+
+
+def carton_value(row, kind):
+    # Exact scalar declarations only. A forecast, sample, or upper limit is not
+    # the exact composition of a carton. Unparsed source conditions require review.
+    value = row["raw_value"].strip()
+    unit = row["raw_unit"].strip()
+    literal = norm(f'{row["field"]}: {value} {unit}'.strip()).rstrip(".")
+    excerpt = norm(row["excerpt"]).replace(" .", ".").rstrip(".")
+    if excerpt not in {literal, literal + ". phạm vi: " + norm(row["scope"])}:
+        return None
+    if kind == "roster":
+        parts = [x.strip().upper() for x in re.split(r"[;,]", value)]
+        if not unit and len(parts) >= 2 and len(parts) == len(set(parts)) and all(re.fullmatch(SKU_CODE,p,re.I|re.ASCII) for p in parts):
+            return tuple(sorted(parts))
+    elif kind == "mode" and not unit and norm(value) in {"cố định", "thay đổi theo thùng"}:
+        return norm(value)
+    elif kind in {"total","child"} and norm(unit) == "món/thùng" and re.fullmatch(r"[1-9][0-9]{0,11}", value):
+        return int(value)
+    return None
+
+
+def carton_problem(rows, reason):
+    handles = ", ".join(sorted({r["source_id"] for r in rows}))
+    return gap("catalog_owner", reason,
+               "Đối chiếu nhãn và bảng kê thành phần hiện hành của đúng mã thùng và lô."
+               + (f" Kiểm phiếu {handles}." if handles else ""),
+               "Bảng kê xác nhận mã thùng, phạm vi, danh sách mã thành phần và số món áp dụng cho từng mã.")
+
+
+def carton_counts(q, rows, parent):
+    """Return a substantiated answer for one question clause, or defer unrelated clauses."""
+    if any(contains(q, word) for word in ("tồn kho", "còn hàng", "sẵn hàng", "giá", "báo giá", "giao hàng", "đặt hàng",
+                                          "cam kết", "kỹ thuật", "an toàn", *TECH, *CERT)):
+        return None
+    bare_child = re.fullmatch(rf"\s*sku\s+({SKU_CODE})\s*", q)
+    asks_quantity = re.search(r"\b(?:bao nhiêu|mấy|số lượng|số món|tổng|số sku)\b", q)
+    if not asks_quantity and not bare_child:
+        return None
+    if not re.search(r"\b(món|thành phần|phân bổ|cơ cấu|(?:từng|mỗi|theo) (?:mã|sku|loại)|số sku)\b", q) and not (
+        bare_child and bare_child[1].casefold() != parent.casefold()
+    ):
+        return None
+    if re.search(r"\b(bao nhiêu loại|mấy loại|số loại|bao nhiêu mã|mấy mã|số sku|bao nhiêu sku)\b", q):
+        return carton_problem([], "Cần xác nhận số loại SKU, một trường riêng với tổng số món.")
+    if any(n != "1" for n in re.findall(r"\b(\d+(?:[.,]\d+)?|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười|nhiều)\s+thùng\b", q)):
+        return carton_problem([], "Các phiếu quy cách này chỉ xác nhận cho một thùng.")
+    if re.search(r"\b\d+\s+món\b", q) or re.search(
+        r"\bmón\s+(?!(?:của (?:từng |mỗi )?(?:sku|mã|loại)|(?:trong|trên) (?:một |mỗi |1 )?thùng|mỗi|từng|theo|là|tất cả|tổng cộng)\b)\w", q
+    ):
+        return carton_problem([], "Cần đối chiếu riêng số lượng hoặc nhóm món khách vừa nêu.")
+    named = {m.upper() for m in re.findall(rf"\bsku\s+({SKU_CODE})(?![\w.-])", q)
+             if m.casefold() != parent.casefold()}
+    each = bool(re.search(r"\b(từng|mỗi|theo|các)\s+(sku|mã|loại)\b|\b(cơ cấu|thành phần|phân bổ)\b", q))
+    if each:
+        named = set()
+    all_parts = each or bool(named)
+    want_total = contains(q,"tổng") or not all_parts
+    groups = {}
+    for r in rows:
+        kind, key = carton_field(r)
+        if kind:
+            groups.setdefault((kind,key),[]).append(r)
+    resolved, disputed = {}, {}
+    for (kind,key), items in groups.items():
+        values = {carton_value(r,kind) for r in items}
+        if None in values or len(values) != 1:
+            disputed[kind,key] = items
+        else:
+            resolved[kind,key] = (values.pop(),items[0])
+    total, total_row = resolved.get(("total",""), (None,None))
+    roster, roster_row = resolved.get(("roster",""), (None,None))
+    mode, _ = resolved.get(("mode",""), (None,None))
+    children = {key:pair for (kind,key),pair in resolved.items() if kind=="child"}
+    bad_children = {key for kind,key in disputed if kind=="child"}
+    roster_issue = ("roster","") in disputed or ("mode","") in disputed
+    dynamic = mode == "thay đổi theo thùng"
+    subtotal = sum(n for n,_ in children.values())
+    complete = bool(roster and not roster_issue and not dynamic and set(roster)==set(children) and not bad_children)
+    if not dynamic and (roster and (children.keys() | bad_children) - set(roster)
+                        or total is not None and (subtotal > total or complete and subtotal != total)):
+        return carton_problem([r for rr in groups.values() for r in rr],
+                              "Bảng kê và số lượng khai báo không khớp. Chưa thể chốt các số liệu liên quan.")
+    claims, gaps = [], []
+    if want_total:
+        if total_row:
+            claims.append(quoted(total_row))
+        elif complete and ("total","") not in disputed:
+            operands = [children[k][1] for k in roster]
+            ids = [r["source_id"] for r in operands]
+            claims.append({"kind":"derived", "source_ids":[roster_row["source_id"],*ids],
+                           "text":f'{parent} ({roster_row["scope"]}): tổng {subtotal} món/thùng theo bảng kê đầy đủ.',
+                           "calculation":{"operands":[{"value":r["raw_value"],"unit":r["raw_unit"],"source_id":r["source_id"]} for r in operands],
+                                          "expression":" + ".join(ids),"result":str(subtotal),"unit":"món/thùng",
+                                          "qualifiers":[roster_row["excerpt"]]}})
+        else:
+            gaps.extend(carton_problem(disputed.get(("total",""),[]),"Chưa xác nhận được tổng số món trong một thùng.")[1])
+    if all_parts:
+        if dynamic or roster_issue:
+            why = ("Thành phần có thể đổi giữa các thùng. Chưa xác nhận số món từng SKU của thùng cụ thể."
+                   if dynamic else "Nguồn về cơ cấu thùng chưa thống nhất hoặc còn điều kiện chưa xác nhận.")
+            gaps.extend(carton_problem(groups.get(("mode",""),[])+groups.get(("roster",""),[]),why)[1])
+        else:
+            selected = named if named else set(children)
+            for key in sorted(selected & children.keys()):
+                c = quoted(children[key][1])
+                if each and complete:
+                    c["source_ids"].append(roster_row["source_id"])
+                claims.append(c)
+            missing = (named if named else set(roster or ()) | bad_children) - children.keys()
+            if missing or (each and not complete):
+                detail = ", ".join(sorted(missing))
+                why = (f"Chưa xác nhận số món cho SKU {detail}." if detail else
+                       "Chưa có bảng kê đầy đủ để xác nhận số món của từng SKU.")
+                conflicts_here = [r for k in missing for r in disputed.get(("child",k),[])]
+                gaps.extend(carton_problem(conflicts_here,why)[1])
+    return claims, gaps
+
+
 def advise(data):
     validate(data)
     q = norm(data["question"])
@@ -473,7 +609,13 @@ def advise(data):
         _, gaps = gap("sales", "Phạm vi tư vấn chưa được xác nhận cho chính sách này.",
                       "Kiểm lại quyền tư vấn và các điều kiện còn hiệu lực.", "Chính sách đã được xác nhận đầy đủ.")
     else:
-        rows, problem = identity(q, data["records"])
+        carton = any(carton_field(r)[0] for r in data["records"]) or "thùng hỗn hợp" in q
+        lookup = q
+        if carton:
+            # Child IDs in explicit SKU queries are not additional container identities.
+            lookup = re.sub(rf"\bcủa sku\s+{SKU_CODE}(?![\w.-])(?:\s+và sku\s+{SKU_CODE}(?![\w.-]))*",
+                            "của sku thành phần", q)
+        rows, problem = identity(lookup, data["records"])
         if problem:
             _, gaps = problem
         else:
@@ -481,7 +623,16 @@ def advise(data):
                 ctx.prec = 80
                 for part in re.split(r"\s+(?:và|còn về|đồng thời|hay là)\s+|[;?]+", q):
                     if part.strip(" .,"):
-                        new_claims, missing = clause(part, rows)
+                        mixed = None
+                        if carton and (any(carton_field(r)[0] for r in rows) or "thùng hỗn hợp" in q):
+                            # A lot in the question is a condition even if only one lot was supplied.
+                            lots = re.findall(r"\blô\s+(.+?)(?=\s+(?:có|gồm|chứa|tổng|và|thì|là)\b|[?,;.!]|$)", q)
+                            scopes = {norm(s) for s in re.split(r"[/;|]", rows[0]["scope"])}
+                            if any("lô " + lot.strip() not in scopes for lot in lots):
+                                mixed = carton_problem([], "Chưa xác nhận bảng kê đúng lô khách hỏi.")
+                            else:
+                                mixed = carton_counts(part, rows, rows[0]["sku"])
+                        new_claims, missing = clause(part, rows) if mixed is None else mixed
                         claims.extend(c for c in new_claims if c not in claims)
                         gaps.extend(g for g in missing if g not in gaps)
     decision = ("PARTIAL" if claims else "HOLD") if gaps else ("ANSWER" if claims else "HOLD")
