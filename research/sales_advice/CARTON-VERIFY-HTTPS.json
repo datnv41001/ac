@@ -1,0 +1,38 @@
+{
+  "review": "AMC-EDITOR-CLAIM-02",
+  "scope": "Synthetic DEV, HTTPS click on approved static Landing",
+  "date_local": "2026-12-02",
+  "repository": "datnv41001/ac",
+  "commit": "96edee286a1480ce7f0d8271c6677998e3679eae",
+  "github_source_file": "research/sales_advice/CARTON-VERIFY-DEV.html",
+  "github_source_size_bytes": 3636,
+  "github_source_sha256": "3e22a0715453c2a38009898ee10a5d609c69754cca1b7339c54f6a49a5e020e8",
+  "preview_provider": "raw.githack.com DEV, explicitly approved",
+  "preview_url": "https://raw.githack.com/datnv41001/ac/96edee286a1480ce7f0d8271c6677998e3679eae/research/sales_advice/CARTON-VERIFY-DEV.html",
+  "https_verification": {
+    "source_download": "HTTP 200, source digest matched",
+    "proxy_standalone_download": "HTTP 403; proxy response bytes not hashed",
+    "browser_source_notice": "Opened using the service's Open the page button for the pinned file"
+  },
+  "before_click": {
+    "url": "https://raw.githack.com/datnv41001/ac/96edee286a1480ce7f0d8271c6677998e3679eae/research/sales_advice/CARTON-VERIFY-DEV.html",
+    "page_title": "Đối chiếu quy cách thùng SET-47",
+    "focused": "document"
+  },
+  "action_clicked": "Đối chiếu nhãn và bảng kê",
+  "after_click": {
+    "url": "https://raw.githack.com/datnv41001/ac/96edee286a1480ce7f0d8271c6677998e3679eae/research/sales_advice/CARTON-VERIFY-DEV.html#doi-chieu",
+    "focused_element": {
+      "id": "doi-chieu",
+      "name": "Đối chiếu nhãn và bảng kê của SET-47"
+    },
+    "confirmed": [
+      "SET-47 — tổng số món: 12 món/thùng. Phạm vi: lô xanh.",
+      "SET-47 — số món của SKU VA-2: 5 món/thùng. Phạm vi: lô xanh."
+    ],
+    "unverified": "Chưa xác nhận số món cho SKU VB-7.",
+    "next_action": "Nếu thiếu dòng hoặc nhãn khác bảng kê, cung cấp mã thùng và mã lô cho Sales để chủ danh mục xác minh."
+  },
+  "verdict": "PASS_HTTPS_CLICK_SYNTHETIC_DEV",
+  "independent_cases_run": 0
+}

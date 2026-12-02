@@ -1,6 +1,6 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
-**02/12/2026 · AMC-EDITOR-CLAIM-02 chờ Independent Reviewer.** Nút Landing của ca thùng hỗn hợp mở hướng dẫn đối chiếu tại trang. Việc giao Catalog nêu phiếu thành phần, revision và vị trí. [Phạm vi, kết quả DEV và câu hỏi review](research/sales_advice/CARTON-VERIFY.md) · [Receipt kỹ thuật](research/sales_advice/CARTON-VERIFY-RECEIPT.json). Bộ 12 ca độc lập chờ quyền riêng.
+**02/12/2026 · AMC-EDITOR-CLAIM-02 đã chốt PASS trong phạm vi DEV tại `96edee28`.** ChatGPT đã bấm liên kết HTTPS và quan sát focus đến đúng SET-47 lô xanh. Sales giao Catalog phiếu R v3 §2 để xác nhận thành phần; số món VB-7 chờ dòng số lượng riêng. [Biên nhận bấm nút](research/sales_advice/CARTON-VERIFY-HTTPS.json) · [Kết luận review và phiếu quyết định cho 12 ca](research/sales_advice/CARTON-VERIFY.md#amc-se-12-r1). 0/12 ca kín đã cấp. Bước tiếp theo là PO quyết định quyền chạy candidate Sales ở đúng SHA; reviewer tiếp tục giữ input, gold và allocation.
 
 **02/12/2026 · AMC-EDITOR-CLAIM-01 đã kiểm DEV.** [Kết quả bốn khâu và đối chứng](research/sales_advice/EDITOR-CLAIM.md). Bản đúng được duyệt trả PARTIAL. Thêm lượng từng SKU thiếu nguồn bị chặn trước khi tới Sales. Bước tiếp là Independent Reviewer xem bản đã khóa và mức dùng được của lời giao Catalog. 12 ca kín chờ quyền riêng.
 
