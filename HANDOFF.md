@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**02/12/2026 · Marketing Intelligence D3.2.1, chờ Independent Review.** D3.2 giữ CHANGES_REQUESTED tại `d1b6b62f`. Bản nghiên cứu riêng bàn giao Strategy đúng hướng ở 7/11 ca dương đã công bố, 23 phiếu recovery và 2 DENIED/null. [Kết quả, mẫu công việc và đường tái lập](docs/evaluation/mi04-d321/README.md). Reviewer kiểm candidate đã khóa trước khi cung cấp brief mới. Giá trị thực tế của editor chưa được đo. R01–R04 OPEN.
+
 **01/12/2026 · Đóng nghiên cứu D3.1; D3.2 chờ review offline.** [Closure, hồ sơ gốc, bản Strategy và phiếu recovery](docs/evaluation/mi04-d32/README.md). H/A/B đủ 24 first return, 0/24 Strategy. A 21/80, B 23/80; superiority INCONCLUSIVE, model qualification FAIL. D3.2 xử lý span, quyết định có căn cứ và giao việc cho editor trên nhánh nghiên cứu. [Bước tiếp theo thuộc reviewer](docs/evaluation/mi04-d32/HOLDOUT.md): khóa ít nhất 16 brief mới và gold riêng sau freeze. MI04-D31-R01–R04 OPEN. WF-03 và WF-06/1 giữ baseline.
 
 **D3.1 · Chờ review workflow và ngân sách.** [Candidate đã khóa, ba nhánh H/A/B và cách kiểm chứng](engineering/mi04-live/MATCHED.md). Phase B lịch sử hoàn tất hạ tầng, 0/8 output qua validator. A/B chưa chạy.

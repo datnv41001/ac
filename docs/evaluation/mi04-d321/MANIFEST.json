@@ -1,0 +1,119 @@
+{
+  "base": "d1b6b62f31d1023a4695c1957cd907639449845d",
+  "base_tree": "0803736ed0416e7544dfd8d4a8860b958253f42b",
+  "contract_sha256": "067ca2d448a8f9860558e21c75c982ea1ab8eca38c5729d7f3325d810302ff6e",
+  "coverage": "All changed paths relative to D3.2 except this manifest. Final commit and tree recorded externally after commit.",
+  "files": {
+    "HANDOFF.md": {
+      "bytes": 153209,
+      "git_blob": "b9a867af2d5daa9b0195938144efe070ae6f3782",
+      "sha256": "735a9d64c106a38a395b09aefe59d8b0b6ebdc31a45630f6dc108409bfa55995"
+    },
+    "docs/IMPLEMENTATION_STATUS.md": {
+      "bytes": 33352,
+      "git_blob": "25a5fc3560a0a437abde924ec36fe24f0d1c9e0f",
+      "sha256": "b0ac822aa7ba2b756679116e55221508803225090cc879daa03a64a3684fec6f"
+    },
+    "docs/evaluation/mi04-d321/ADR.md": {
+      "bytes": 5207,
+      "git_blob": "a7273384a1e233602011f381c9c0dee58f53180a",
+      "sha256": "b9ea39c58d8698d16aaeda6af810268348ae231257725cf2c1301fd159c2ea9b"
+    },
+    "docs/evaluation/mi04-d321/AMC-MI04-D321-OFFLINE-01.md": {
+      "bytes": 13117,
+      "git_blob": "c6b3195a7addd1bb7f4a57943cb465bd5b9acc71",
+      "sha256": "821012e28299c7fcfb2c3438b8a49735fcc9d171f8c86d5b7931a4a6df04036d"
+    },
+    "docs/evaluation/mi04-d321/CLOSURE.md": {
+      "bytes": 1598,
+      "git_blob": "f19ad1e9200e7318d46ea9e39f94920157f4bfcf",
+      "sha256": "558e30b2dd36f0208a6e5e9280d2db2a3a66eb466eb57773d1579e5279126257"
+    },
+    "docs/evaluation/mi04-d321/CONTRACT.json": {
+      "bytes": 24556,
+      "git_blob": "a4c25019df479395196000b5672404339bba53bc",
+      "sha256": "067ca2d448a8f9860558e21c75c982ea1ab8eca38c5729d7f3325d810302ff6e"
+    },
+    "docs/evaluation/mi04-d321/COUNTS.json": {
+      "bytes": 1050,
+      "git_blob": "99882ff5728d2e65b317cb28b569748f6d8ecb1a",
+      "sha256": "088b4e76bd44ce703c277dbbee2c6373758890b92561a2c40bd244d70a633699"
+    },
+    "docs/evaluation/mi04-d321/INTEGRITY.json": {
+      "bytes": 701,
+      "git_blob": "48de63d6036c0ba4edc4ae11829c81183fd2c5bf",
+      "sha256": "4ce67e8de647bfd3f4e7500fd73a7b2cd88619ed19e7004bbcce9edfd8490d18"
+    },
+    "docs/evaluation/mi04-d321/METRICS.json": {
+      "bytes": 843,
+      "git_blob": "a4d05b7b3707f83ec9317e899b4add6277138bdb",
+      "sha256": "bbf47cdb3863aa95c7b03579a6eef3b078951b94e1a9e6edd9bb66c73c67e1c1"
+    },
+    "docs/evaluation/mi04-d321/README.md": {
+      "bytes": 6215,
+      "git_blob": "2d797f96418455a96625cc896b53c1ebe8bdc9d6",
+      "sha256": "e456f4d85d250c9b46aa8c7fb15074ccfcb37e820965d3ea5908a64dc88d72e6"
+    },
+    "docs/evaluation/mi04-d321/TEST-EVIDENCE.zip": {
+      "bytes": 89103,
+      "git_blob": "35978e73179c7e8668db18641e7bd7e28303573b",
+      "sha256": "3233238cde271d438aca726a9c140244edbda5cfbe3d3ae0a4e9e86a5a492033"
+    },
+    "docs/evaluation/mi04-d321/TESTS.md": {
+      "bytes": 3688,
+      "git_blob": "e91e6cc94a6ea68c142950be0f5c961b2ddab141",
+      "sha256": "93ed8de50430e41008ecc20c61100117ac84a866f1a8c16a7fb7f2297feb3a07"
+    },
+    "docs/evaluation/mi04-d321/dev-recovery.json": {
+      "bytes": 14801,
+      "git_blob": "82d4aa1c9c3648c55641a616585ef1b91706da89",
+      "sha256": "e2d56db2ffb868bbf3c5b706e37a9f3c9db77b5b2eb69e79c389bca7c9a5df9f"
+    },
+    "docs/evaluation/mi04-d321/dev-strategy.json": {
+      "bytes": 12853,
+      "git_blob": "f9de9ec7f58aa8f8085f5d20533468952ab71c88",
+      "sha256": "3b931ae9081bd6bd44305daecc2c76c023806db07c668f729e27ab354dde4436"
+    },
+    "scripts/mi04_d321.py": {
+      "bytes": 15508,
+      "git_blob": "c0e431a6e5a7ab61f7851105531ff12eab46f6ee",
+      "sha256": "d209e156aa665e6f2e25b9abdac96f50d6e79229959b2bb51a231e841d768a56"
+    },
+    "scripts/mi04_d321_clauses.py": {
+      "bytes": 11033,
+      "git_blob": "7ec60024c35afa9ef4844abb38067c138d602ce8",
+      "sha256": "2267bb11652d01462b0f6341ef96d98ae005bc66ab420caa3561ddd3fdb42726"
+    },
+    "scripts/mi04_d321_metrics.py": {
+      "bytes": 3993,
+      "git_blob": "373342efd467021256af8be1e5bec4ed3ba6e770",
+      "sha256": "d30c3bf38b4945109cda5c60196d2e970131d068570f3557644978fb7a3ecb79"
+    },
+    "scripts/mi04_d321_study.py": {
+      "bytes": 3632,
+      "git_blob": "a58efeddacf598c94ec1d8d4c192ca4bd06a5dc6",
+      "sha256": "cb08cbbd85363f0cec7ffddc5a13480d131c6a345a48f6501c61580b528393a5"
+    },
+    "tests/test_mi04_d321.py": {
+      "bytes": 10713,
+      "git_blob": "7dc6b1cf0e2571c86c2e1ae77f0369c569c267a2",
+      "sha256": "483335f46859a42d52088738d6c45b917c7438e95eee4380f7f874a9faf98872"
+    }
+  },
+  "implementation": "368a4170fd03de0daccb45352422586dbbba5393",
+  "protected_objects": {
+    ".github": "d7fe7c07626fbcfe6a0c896fb2be1b630a3ab56d",
+    "app": "d76a2d59c63d4c8d05b8d55c1bce31a3ff53cbff",
+    "catalog": "6ddf35d895b1e7223ed32857c775d31185ee247c",
+    "docs/PRODUCT_SPEC_V1.md": "d6c1d5c3af911c120ab903e70cd7b95929088b36",
+    "docs/evaluation/mi04-d32": "69aa92079f7201ccd796085497f1eefc6519d7ac",
+    "engineering/mi04-live": "308346191dddcacfe5f063d2b01a75e0dea181a1",
+    "migrations": "6981c435bc4c32a5e2a23d8fbb2cf641df94b411",
+    "scripts/mi04_d32.py": "5065f1f745b7e02f189ae47a9d8654714f4a73e0",
+    "scripts/mi04_d32_manifest.py": "3030e41d408314d11e71e04eadc443e74e793525",
+    "scripts/mi04_d32_study.py": "9cb94b35d646d2e43b4e756352882b97709c20eb",
+    "scripts/wf03_strategy_decisions.py": "23d05792ab699cbeb2ccca7fd1e6d92c7b3126f0"
+  },
+  "task": "AMC-MI04-D321-OFFLINE-01",
+  "tested_code_tree": "c9298893e6661cfdbabb2549c934a9b9bdc00dfc"
+}

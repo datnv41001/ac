@@ -1,0 +1,47 @@
+{
+  "cohorts": {
+    "SC01-SC08": {
+      "reasons": {
+        "invalid_contract": 16
+      },
+      "slots": 16,
+      "statuses": {
+        "REJECTED": 16
+      }
+    },
+    "development": {
+      "reasons": {
+        "distinct_support_required": 1,
+        "explicit_abstention": 1,
+        "supported": 1
+      },
+      "slots": 3,
+      "statuses": {
+        "ACCEPTED_HOLD": 1,
+        "ACCEPTED_STRATEGY": 1,
+        "REJECTED": 1
+      }
+    },
+    "published32": {
+      "reasons": {
+        "counterevidence_requires_review": 1,
+        "distinct_support_required": 5,
+        "explicit_abstention": 1,
+        "invalid_contract": 1,
+        "supported": 7,
+        "unbound_span": 3,
+        "unresolved_source": 9,
+        "unsupported_relation": 3
+      },
+      "slots": 32,
+      "statuses": {
+        "ACCEPTED_HOLD": 1,
+        "ACCEPTED_STRATEGY": 7,
+        "DENIED": 2,
+        "REJECTED": 8,
+        "REVIEW_REQUIRED": 14
+      }
+    }
+  },
+  "traces_sha256": "d01c3f60ac1bfef9163491c7c3c185db45616d1b68a9bc9cd6e7a84346300c09"
+}

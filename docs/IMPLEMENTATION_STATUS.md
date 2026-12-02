@@ -1,5 +1,7 @@
 # Trạng thái hiện thực và nghiệm thu V1
 
+**02/12/2026 · D3.2.1, nghiên cứu offline.** Clause parser, quyết định có witness theo episode và phiếu recovery được kiểm trên development, SC01–SC08 và 32 ca D3.2 được công bố. [Mẫu số, lỗi còn lại và nguồn nhãn](evaluation/mi04-d321/README.md). Giữ nguyên WF-03, WF-06/1, 0 AI-qualified runtime và 0 Business-accepted. Holdout mới chờ Independent Reviewer.
+
 **01/12/2026 · Marketing Intelligence.** D3.1 kết thúc nghiên cứu với 0/24 Strategy và verdict model qualification FAIL. D3.2 là nguyên mẫu shadow offline, có development controls và replay lịch sử. [Bằng chứng cùng các giới hạn](evaluation/mi04-d32/README.md). Chờ Independent Reviewer khóa tập mới và chấm chất lượng Strategy/recovery. Giữ 4 static editorial, 0 runtime, 0 business-accepted. Renderer phase 1 PASS trong phạm vi cũ; Restore BLOCKED, Production và Commercial GA NO-GO.
 
 **Sau #73 · ACCEPTED cho hồ sơ preflight, AMC-OPS-QUAL-01A BLOCKED.** Tổng hợp Sales sandbox của #72 kết thúc tại receipt tiếp nhận, 0 báo giá, đơn hàng và doanh thu. Sổ nghiệp vụ vẫn ghi 0 Business-accepted Marketing Work Units. R64-02, R68-01, R70-01, R71-01/02 và R60-03 mở. Kết quả âm RS-01 và giới hạn nghiên cứu RS-02 tiếp tục áp dụng cho WF-03; baseline Content là WF-06/1. D/A/C tối đa 72 lượt PROPOSED; O-09 chưa niêm phong, chưa chạy; hai phương án practitioner chưa được duyệt. [Hồ sơ AI và practitioner](evaluation/sales-reliability/READINESS.md) · [RS-02](evaluation/rs02/README.md) · [Handoff](../HANDOFF.md)
