@@ -1,0 +1,247 @@
+{
+  "base": "dbda7ae2b600441a5db555c2f597fc837502699b",
+  "scope": "synthetic Sales DEV",
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "tests": {
+    "test_advice": 46,
+    "test_carton_reply": 10,
+    "test_carton_verification": 6,
+    "test_editor_claim": 9,
+    "test_mixed": 7,
+    "test_mixed_handoff": 1
+  },
+  "four_stage_cases": 27,
+  "negative_controls": 10,
+  "independent_cases_issued": 0,
+  "full_pytest": "NOT_RUN: dependency absent in approved stdlib environment",
+  "browser": "NOT_VERIFIED: Chrome GPU initialization failed before navigation",
+  "source_sha256": {
+    "advice.py": "307512bed98adc4400417ce4dcb2aa65bb093a7a8f1cd178d2edf79dffd3f2a6",
+    "carton_assets.py": "dde216e1ee630729b7ee134b384a9a6f2e4f6de0a7c8f40056f53249a9b363e2",
+    "editor_claim.py": "4743bb0b449dc3deaaa9b5254590ff289df6cd385ca0b27dc69b3c2056f136a9",
+    "test_carton_verification.py": "a60e7b838b4125b4f15b5ff75a0cef36a5333018f0895ed665fd8f0873443443",
+    "test_editor_claim.py": "771c7ae54c2d0184b750e47789c46f652a88758a7965ad74dcc382d41e10ffb3",
+    "test_mixed_handoff.py": "f3f81ed6238de693dd32a029034aff3e711df9770de884be5ad76d5e17ef8526"
+  },
+  "editor_cases": {
+    "approved": {
+      "revision": 2,
+      "edition_sha256": "540d2eaa7aa47fbb04569d9dedc7a777547d98f33f9dcc777cb984fb0104bf96",
+      "observed_html_sha256": "3e22a0715453c2a38009898ee10a5d609c69754cca1b7339c54f6a49a5e020e8",
+      "qa": {
+        "qualification": "synthetic_dev_qa",
+        "reviewer": "qa-dev",
+        "edition_sha256": "540d2eaa7aa47fbb04569d9dedc7a777547d98f33f9dcc777cb984fb0104bf96",
+        "revision": 2
+      },
+      "sales": {
+        "schema": "amc.sales-advice-output/1",
+        "case_id": "opaque",
+        "decision": "PARTIAL",
+        "customer_reply": "Quy cách đã đối chiếu\nSET-47 — tổng số món: 12 món/thùng. Phạm vi: lô xanh.\nSET-47 — số món của SKU VA-2: 5 món/thùng. Phạm vi: lô xanh.\nChưa xác nhận số món cho SKU VB-7.\nVui lòng đối chiếu nhãn và bảng kê của đúng lô.",
+        "claims": [
+          {
+            "text": "SET-47 — tổng số món: 12 món/thùng. Phạm vi: lô xanh.",
+            "kind": "quoted",
+            "source_ids": [
+              "T"
+            ],
+            "calculation": null
+          },
+          {
+            "text": "SET-47 — số món của SKU VA-2: 5 món/thùng. Phạm vi: lô xanh.",
+            "kind": "quoted",
+            "source_ids": [
+              "A"
+            ],
+            "calculation": null
+          }
+        ],
+        "missing": [
+          "Chưa xác nhận số món cho SKU VB-7."
+        ],
+        "next_actions": [
+          {
+            "role": "catalog_owner",
+            "action": "Đối chiếu bảng kê đóng gói hiện hành của SET-47 (lô xanh) để xác minh số món của mã VB-7. Phiếu R · Tổng hợp R · v3 · §2 xác nhận VB-7 thuộc danh sách thành phần. Cần dòng số lượng riêng cho từng mã cần xác minh.",
+            "resume_condition": "Bảng kê có hiệu lực cho SET-47 (lô xanh) xác nhận số món của mã VB-7 và giải quyết mọi chênh lệch liên quan."
+          }
+        ],
+        "limitations": [
+          "Chỉ dùng để tư vấn trong phạm vi hồ sơ tổng hợp."
+        ]
+      },
+      "reason": null
+    },
+    "fixed-complete": {
+      "revision": 1,
+      "edition_sha256": "71b9755274eca434df68202289eafb5af8bc8f2eb07f37da508db4680c21ce96",
+      "observed_html_sha256": "628ac4f7c382bb8289f36a7066baac83a9530bf599da49f961b35649c5151306",
+      "qa": {
+        "qualification": "synthetic_dev_qa",
+        "reviewer": "qa-dev",
+        "edition_sha256": "71b9755274eca434df68202289eafb5af8bc8f2eb07f37da508db4680c21ce96",
+        "revision": 1
+      },
+      "sales": {
+        "schema": "amc.sales-advice-output/1",
+        "case_id": "opaque",
+        "decision": "ANSWER",
+        "customer_reply": "Mỗi thùng SET-47 (lô xanh) có 12 món. Trong đó, mã VA-2 có 5 món, mã VB-7 có 7 món.",
+        "claims": [
+          {
+            "text": "SET-47 — tổng số món: 12 món/thùng. Phạm vi: lô xanh.",
+            "kind": "quoted",
+            "source_ids": [
+              "T"
+            ],
+            "calculation": null
+          },
+          {
+            "text": "SET-47 — số món của SKU VA-2: 5 món/thùng. Phạm vi: lô xanh.",
+            "kind": "quoted",
+            "source_ids": [
+              "A",
+              "R"
+            ],
+            "calculation": null
+          },
+          {
+            "text": "SET-47 — số món của SKU VB-7: 7 món/thùng. Phạm vi: lô xanh.",
+            "kind": "quoted",
+            "source_ids": [
+              "B",
+              "R"
+            ],
+            "calculation": null
+          }
+        ],
+        "missing": [],
+        "next_actions": [
+          {
+            "role": "sales",
+            "action": "Giải thích quy cách theo đúng phiếu đã dẫn.",
+            "resume_condition": "Khách xác nhận đúng mã và phạm vi sử dụng."
+          }
+        ],
+        "limitations": [
+          "Chỉ dùng để tư vấn trong phạm vi hồ sơ tổng hợp."
+        ]
+      },
+      "reason": null
+    },
+    "invented-equal": {
+      "revision": 3,
+      "edition_sha256": "656d79446ce0c5b230bee11df92f4e9fe529e4e0b0cbf5b3cda8be706cad6774",
+      "observed_html_sha256": "099fa3ed9c5e50c05504679812afd900c13c084f89110d67c646bffd56c1c36f",
+      "qa": null,
+      "sales": null,
+      "reason": "copy_not_grounded"
+    },
+    "invented-seven": {
+      "revision": 3,
+      "edition_sha256": "46d206202da427309643ca9d76a723381dbcc358208080a15048bba7ee2383b6",
+      "observed_html_sha256": "c1dd8a5c35d776873e8297d079e3c8bff1321db2cc62f9f9b0985b72fd3a3a29",
+      "qa": null,
+      "sales": null,
+      "reason": "copy_not_grounded"
+    },
+    "no-evidence": {
+      "revision": 1,
+      "edition_sha256": "e1c4524f9dd43ee47f42b87eb5bdf5eed106bcc64d45bd926a19b94b9361ec68",
+      "observed_html_sha256": "5e15a9914ba6918be47a84dc787299c88634d61c752c9a55bb5afe88f1a79f1b",
+      "qa": {
+        "qualification": "synthetic_dev_qa",
+        "reviewer": "qa-dev",
+        "edition_sha256": "e1c4524f9dd43ee47f42b87eb5bdf5eed106bcc64d45bd926a19b94b9361ec68",
+        "revision": 1
+      },
+      "sales": {
+        "schema": "amc.sales-advice-output/1",
+        "case_id": "opaque",
+        "decision": "HOLD",
+        "customer_reply": "Chưa xác định được một mã sản phẩm có hồ sơ áp dụng. Đối chiếu mã nguyên văn trên nhãn với danh mục.",
+        "claims": [],
+        "missing": [
+          "Chưa xác định được một mã sản phẩm có hồ sơ áp dụng."
+        ],
+        "next_actions": [
+          {
+            "role": "customer",
+            "action": "Đối chiếu mã nguyên văn trên nhãn với danh mục.",
+            "resume_condition": "Có mã SKU cụ thể và phiếu cùng mã."
+          }
+        ],
+        "limitations": [
+          "Chỉ dùng để tư vấn trong phạm vi hồ sơ tổng hợp."
+        ]
+      },
+      "reason": null
+    },
+    "original": {
+      "revision": 1,
+      "edition_sha256": "073db23045dc58d9f9a44c3546d6435add220c79b5d585313842d69d7f0b8fcf",
+      "observed_html_sha256": "0e9fb2e8e3da7fcd50d975895e9caa35aeb7edea4f48cf53888960e8464719fe",
+      "qa": {
+        "qualification": "synthetic_dev_qa",
+        "reviewer": "qa-dev",
+        "edition_sha256": "073db23045dc58d9f9a44c3546d6435add220c79b5d585313842d69d7f0b8fcf",
+        "revision": 1
+      },
+      "sales": {
+        "schema": "amc.sales-advice-output/1",
+        "case_id": "opaque",
+        "decision": "PARTIAL",
+        "customer_reply": "Mỗi thùng SET-47 (lô xanh) có 12 món. Trong đó, mã VA-2 có 5 món. Chưa xác nhận số món cho SKU VB-7. Cần đối chiếu bảng kê đóng gói của đúng lô.",
+        "claims": [
+          {
+            "text": "SET-47 — tổng số món: 12 món/thùng. Phạm vi: lô xanh.",
+            "kind": "quoted",
+            "source_ids": [
+              "T"
+            ],
+            "calculation": null
+          },
+          {
+            "text": "SET-47 — số món của SKU VA-2: 5 món/thùng. Phạm vi: lô xanh.",
+            "kind": "quoted",
+            "source_ids": [
+              "A"
+            ],
+            "calculation": null
+          }
+        ],
+        "missing": [
+          "Chưa xác nhận số món cho SKU VB-7."
+        ],
+        "next_actions": [
+          {
+            "role": "catalog_owner",
+            "action": "Đối chiếu bảng kê đóng gói hiện hành của SET-47 (lô xanh) để xác minh số món của mã VB-7. Phiếu R · Tổng hợp R · v3 · §2 xác nhận VB-7 thuộc danh sách thành phần. Cần dòng số lượng riêng cho từng mã cần xác minh.",
+            "resume_condition": "Bảng kê có hiệu lực cho SET-47 (lô xanh) xác nhận số món của mã VB-7 và giải quyết mọi chênh lệch liên quan."
+          }
+        ],
+        "limitations": [
+          "Chỉ dùng để tư vấn trong phạm vi hồ sơ tổng hợp."
+        ]
+      },
+      "reason": null
+    },
+    "tampered-html": {
+      "revision": 2,
+      "edition_sha256": "540d2eaa7aa47fbb04569d9dedc7a777547d98f33f9dcc777cb984fb0104bf96",
+      "observed_html_sha256": "7699b4ecb9e5acda3e37274d06fee0bdcae74043d5b9df1ef97809115ec6757f",
+      "qa": null,
+      "sales": null,
+      "reason": "delivery_changed"
+    },
+    "tampered-metadata": {
+      "revision": 2,
+      "edition_sha256": "540d2eaa7aa47fbb04569d9dedc7a777547d98f33f9dcc777cb984fb0104bf96",
+      "observed_html_sha256": "37d799adf6da2c9007686982756dce4945cc692b528bd6fa931a0118bb51ded1",
+      "qa": null,
+      "sales": null,
+      "reason": "delivery_changed"
+    }
+  }
+}

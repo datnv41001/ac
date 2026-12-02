@@ -41,10 +41,14 @@ class CustomerText(HTMLParser):
     def __init__(self):
         super().__init__()
         self.in_script = False
+        self.in_header = False
+        self.header = []
         self.text = []
         self.description = []
 
     def handle_starttag(self, tag, attrs):
+        if tag == "header":
+            self.in_header = True
         if tag in ("script", "style"):
             self.in_script = True
         attributes = dict(attrs)
@@ -52,12 +56,17 @@ class CustomerText(HTMLParser):
             self.description.append(attributes.get("content"))
 
     def handle_endtag(self, tag):
+        if tag == "header":
+            self.in_header = False
         if tag in ("script", "style"):
             self.in_script = False
 
     def handle_data(self, data):
         if not self.in_script:
-            self.text.extend(line.strip() for line in data.splitlines() if line.strip())
+            lines = [line.strip() for line in data.splitlines() if line.strip()]
+            self.text.extend(lines)
+            if self.in_header:
+                self.header.extend(lines)
 
 
 snapshot = carton_assets.snapshot
@@ -85,7 +94,7 @@ def sales_receive(delivery, current, scope):
         require(claim["text"] in doc.text, "landing_claim_missing")
     if result["missing"]:
         qualifier = " ".join(result["missing"])
-        require(qualifier in doc.text and doc.description == [qualifier], "landing_qualifier_missing")
+        require(qualifier in doc.header and doc.description == [qualifier], "landing_qualifier_missing")
     # The preview is deterministic. Additional copy anywhere needs another editorial review.
     require(delivery["html"] == page(approved), "landing_differs_from_reviewed_copy")
     return result
