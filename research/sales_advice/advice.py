@@ -1227,38 +1227,44 @@ def civil_day(text):
 def effective_releases(documents, batch, as_of, mark, setup):
     """Require an affirmative, in-scope release later than every applicable stop."""
     if not batch or not as_of or not (today := civil_day(as_of)):
-        return [], "Chưa xác định được một đợt và ngày tra cứu hợp lệ."
+        return [], "Chưa xác định được một đợt và ngày tra cứu hợp lệ.", {}
     stops, grants, details = [], [], []
+    exclusions = {}
+
+    def explain(row, reason):
+        exclusions[row["source_id"]] = reason
+        details.append(f"{row['document']} bản {row['revision']} {reason}.")
+
     for row in documents:
         text = norm(row["excerpt"]).removesuffix(".")
         source_batch = BATCH.match(text)
         if source_batch and source_batch[1] != batch:
             if norm(row["field"]) == "quyền dùng lại số đo":
-                details.append(f"{row['document']} bản {row['revision']} ghi đợt {source_batch[1].upper()}.")
+                explain(row, f"ghi đợt {source_batch[1].upper()}")
             continue
         parsed = ORDER_PERIOD.fullmatch(text)
         if not parsed or parsed[1] != batch:
-            return [], "Chưa xác định được đợt hoặc phạm vi hiệu lực của văn bản hiện hành."
+            return [], "Chưa xác định được đợt hoặc phạm vi hiệu lực của văn bản hiện hành.", exclusions
         start, end, body = parsed.group(2, 3, 4)
         if any((" năm " in d) != (" năm " in as_of) for d in (start, end) if d):
-            return [], "Chưa đối chiếu được năm áp dụng với thời điểm khách hỏi."
+            return [], "Chưa đối chiếu được năm áp dụng với thời điểm khách hỏi.", exclusions
         begins = civil_day(start)
         ends = civil_day(end) if end else None
         if not begins or (end and (not ends or ends < begins)):
-            return [], "Khoảng ngày hiệu lực trên văn bản chưa đủ căn cứ."
+            return [], "Khoảng ngày hiệu lực trên văn bản chưa đủ căn cứ.", exclusions
         if begins > today:
             if norm(row["field"]) == "quyền dùng lại số đo":
-                details.append(f"{row['document']} bản {row['revision']} chỉ có hiệu lực từ {start}.")
+                explain(row, f"chỉ có hiệu lực từ {start}")
             continue
         if norm(row["field"]) == "hiệu lực số đo":
             stop = re.fullmatch(BOTH_MARKS_STOP + r"(?:\. văn bản mở lại sau ngày này chỉ có hiệu lực "
                                 r"cho vạch và phạm vi ghi trên văn bản)?", body)
             if not stop or not re.fullmatch(BOTH_MARKS_STOP, norm(row["raw_value"])):
-                return [], "Chưa xác định được phạm vi của lệnh ngừng đang có trong hồ sơ."
-            stops.append(begins)
+                return [], "Chưa xác định được phạm vi của lệnh ngừng đang có trong hồ sơ.", exclusions
+            stops.append((begins, row, start))
             continue
         if ends and today > ends:
-            details.append(f"{row['document']} bản {row['revision']} đã hết hiệu lực sau {end}.")
+            explain(row, f"đã hết hiệu lực sau {end}")
             continue
         product = " ".join(scope_levels(row)[:2])
         grant = re.fullmatch(r"cho phép dùng lại số đo đến vạch ([\w -]+?) trên " + re.escape(product)
@@ -1266,21 +1272,61 @@ def effective_releases(documents, batch, as_of, mark, setup):
                              + r"(?:\. văn bản này chỉ mở lại đúng vạch nêu trên)?", body)
         if (not grant or row["raw_unit"] or norm(row["raw_value"]) not in
                 {"cho phép dùng lại số đo", "cho phép dùng lại ở vạch nêu trong văn bản"}):
-            return [], "Nội dung văn bản chưa xác nhận rõ quyền dùng lại cho cấu hình đang hỏi."
+            return [], "Nội dung văn bản chưa xác nhận rõ quyền dùng lại cho cấu hình đang hỏi.", exclusions
         if grant[1] == mark:
-            grants.append((begins, row))
+            grants.append((begins, row, start))
         else:
-            details.append(f"{row['document']} bản {row['revision']} chỉ cho phép dùng lại ở vạch {grant[1]}.")
-    latest_stop = max(stops, default=None)
-    valid = [row for begins, row in grants if not latest_stop or begins > latest_stop]
+            explain(row, f"chỉ cho phép dùng lại ở vạch {grant[1]}")
+    latest_stop = max(stops, key=lambda entry: entry[0], default=None)
+    valid = []
+    for begins, row, start in grants:
+        if latest_stop is None or begins > latest_stop[0]:
+            valid.append(row)
+        else:
+            stop_date, stop_row, stop_start = latest_stop
+            order = "trước" if begins < stop_date else "cùng ngày với"
+            exclusions[row["source_id"]] = f"{start}, {order} lệnh ngừng {source_reference(stop_row)} {stop_start}"
     if grants and not valid:
         details.append("Văn bản mở lại chưa có hiệu lực sau lệnh ngừng mới nhất.")
-    return valid, " ".join(dict.fromkeys(details))
+    return valid, " ".join(dict.fromkeys(details)), exclusions
 
 
-def release_decision(measurement, documents, reading_rows, context, mark, setup, subject):
+def excluded_sheet_references(records, identity_row, requested_mark, setup):
+    """Cite rejected sheets for Catalog only. Never feed these rows into claim selection."""
+    references = []
+    header = scope_levels(identity_row)[:2]
+    for row in sorted(records, key=lambda r: r["source_id"]):
+        scope = scope_levels(row)
+        if row["sku"] != identity_row["sku"] or scope[:2] != header or len(scope) not in (2, 3):
+            continue
+        field = norm(row["field"]).replace(" tới vạch ", " đến vạch ")
+        declared = volume_mark(field)
+        if (declared[0] if declared else field) != requested_mark[0]:
+            continue
+        sheet_setup = scope[2] if len(scope) == 3 else setup
+        statements = volume_statements(row)
+        if not statements:
+            continue
+        label, value = volume_observation(statements[0], sheet_setup)
+        measured = volume_mark(label)
+        if (not measured or measured[0] != requested_mark[0] or (declared and declared != measured)
+                or value != norm(row["raw_value"] + " " + row["raw_unit"])):
+            continue
+        reasons = []
+        if row["state"] == "superseded":
+            reasons.append("đã bị thay thế")
+        if not applies_to_setup(sheet_setup, setup, field):
+            reasons.append(f"ghi cấu hình {sheet_setup}, cần {setup}")
+        if measured != requested_mark:
+            reasons.append(f"đo đến vạch {measured[1]}, cần vạch {requested_mark[1]}")
+        if reasons:
+            references.append(f"{source_reference(row)} ({', '.join(reasons)})")
+    return references
+
+
+def release_decision(measurement, documents, reading_rows, context, mark, setup, subject, excluded_sheets):
     batch, as_of = context
-    grants, detail = effective_releases(documents, batch, as_of, mark, setup)
+    grants, detail, exclusions = effective_releases(documents, batch, as_of, mark, setup)
     claims, measurement_gaps = measurement
     period = (f"đợt {batch.upper()}" if batch else "đợt cần xác nhận")
     if as_of:
@@ -1304,18 +1350,29 @@ def release_decision(measurement, documents, reading_rows, context, mark, setup,
                      " ".join(action["action"] for _, action in measurement_gaps))
         resume.append("phiếu đo hiện hành, giá trị, đơn vị, revision và vị trí")
     # Trace the documents already at hand without asking Catalog to reacquire them.
-    refs = [source_reference(r) for r in documents]
+    refs = []
+    for row in documents:
+        reference = source_reference(row)
+        if not grants and row["source_id"] in exclusions:
+            reference += f" ({exclusions[row['source_id']]})"
+        refs.append(reference)
     if claims:
         ids = {sid for c in claims for sid in c["source_ids"]}
         refs.extend(source_reference(r) for r in reading_rows if r["source_id"] in ids)
     ticket = f"{subject}, {period}. " + " ".join(tasks)
+    if excluded_sheets:
+        refs.extend(excluded_sheets)
+        if grants:
+            ticket += f" Quyền dùng lại ở vạch {mark} đã được xác nhận."
+    if exclusions and claims and not grants and not measurement_gaps:
+        ticket += f" Đã có phép đo đúng vạch {mark} và cấu hình {setup}."
     if refs:
         ticket += " Hồ sơ: " + "; ".join(dict.fromkeys(refs)) + "."
     return gap("catalog_owner", " ".join(reasons), ticket,
                f"Sales báo lại {subject}, {period} khi Catalog xác nhận " + " và ".join(resume) + ".")
 
 
-def configured_clause(q, setups, rows, header, context=None):
+def configured_clause(q, setups, rows, header, context=None, catalog_records=()):
     """Bind only the requested field to its source scopes within a verified variant."""
     if context:
         q = AS_OF.sub(" ", q)
@@ -1393,7 +1450,8 @@ def configured_clause(q, setups, rows, header, context=None):
     if requested_mark and context:
         documents = [r for r in rows if norm(r["field"]) in AUTHORITY_FIELDS and
                      (len(scope_levels(r)) == 2 or scope_levels(r)[2] == setup)]
-        return release_decision(measurement, documents, matched, context, requested_mark[1], setup, subject)
+        excluded = excluded_sheet_references(catalog_records, rows[0], requested_mark, setup) if measurement[1] else []
+        return release_decision(measurement, documents, matched, context, requested_mark[1], setup, subject, excluded)
     return measurement
 
 
@@ -1770,7 +1828,7 @@ def advise(data):
                         if header:
                             # A later change of configuration cannot ground an earlier answer.
                             setups = {m[1].strip() for m in SETUP.finditer(part)} or setups
-                            bound = configured_clause(part, setups, eligible, header, context)
+                            bound = configured_clause(part, setups, eligible, header, context, data["records"])
                         if (bound is None and review_volume and not carton and
                                 ("volume" in families(part) or
                                  any(contains(part, u) for u in ("ml", "l", "lít")))):
