@@ -1125,8 +1125,16 @@ def screen_mark_evidence(rows, requested, setup):
     return [r for r in usable if r["source_id"] not in withheld], issues, display_spans
 
 
+def dispute_resume(subject, disputed_ids, require_release=False):
+    sheets = ("hai phiếu đo hiện hành " + " và ".join(disputed_ids) if len(disputed_ids) == 2
+              else "các phiếu đo hiện hành " + ", ".join(disputed_ids))
+    permission = "xác nhận văn bản cho phép dùng lại đúng vạch sau lệnh đình chỉ, " if require_release else ""
+    return (f"Đối với {subject}, Sales chỉ được báo số sau khi Catalog {permission}đối soát {sheets}, "
+            "rồi chốt giá trị được báo, đơn vị, revision và vị trí trên nguồn làm căn cứ.")
+
+
 def configured_measure(rows, label, subject, setup, condition, kind, target):
-    """Check a direct observation and its measurement basis before comparing units."""
+    """Return the measurement decision and the IDs of any comparable sheets in dispute."""
     applicable = []
     invalid = []
     requested_mark = volume_mark(label) if kind == "volume" else None
@@ -1185,27 +1193,29 @@ def configured_measure(rows, label, subject, setup, condition, kind, target):
         actions = list(dict.fromkeys(action for _, action, _ in pending))
         if applicable:
             actions.append("Đối chiếu với " + "; ".join(source_reference(r) for _, _, r in applicable) + ".")
-        return gap("catalog_owner", message, f"Catalog xác minh {subject}. " + " ".join(actions), resume)
+        return gap("catalog_owner", message, f"Catalog xác minh {subject}. " + " ".join(actions), resume), ()
     if not applicable and not invalid:
         return gap("catalog_owner", f"Chưa có số đo hiện hành cho {subject}.",
-                   f"Bổ sung phiếu hoặc đo {subject}, ghi đơn vị và vị trí trên tài liệu.", resume)
+                   f"Bổ sung phiếu hoặc đo {subject}, ghi đơn vị và vị trí trên tài liệu.", resume), ()
     measured_rows = [row for _, _, row in applicable]
     bases = {basis for _, basis, _ in applicable}
     if len(bases) == 1 and len({value for value, _, _ in applicable}) > 1:
         ticket = f"Catalog phân xử {subject}: " + "; ".join(documented_value(r) for r in measured_rows) + "."
         if invalid:
             ticket += " Kiểm riêng căn cứ chưa rõ trên " + "; ".join(source_reference(r) for r in invalid) + "."
-        return gap("catalog_owner", f"Các phiếu hiện hành chưa thống nhất về {subject}.", ticket, resume)
+        ids = tuple(row["source_id"] for row in measured_rows)
+        return gap("catalog_owner", f"Các phiếu hiện hành chưa thống nhất về {subject}.", ticket,
+                   dispute_resume(subject, ids)), ids
     if invalid or len(bases) > 1:
         review_rows = invalid or measured_rows
         return gap("catalog_owner", f"Chưa xác nhận cùng điều kiện đo cho {subject}.",
                    f"Đối chiếu điều kiện, số đo và đơn vị cho {subject}: " +
-                   "; ".join(source_reference(row) for row in review_rows) + ".", resume)
+                   "; ".join(source_reference(row) for row in review_rows) + ".", resume), ()
     # Validate signed rows above. At presentation time keep the original
     # observation and its qualifiers, excluding directives about another mark.
     presentation = [dict(r, excerpt=display_spans[r["source_id"]]) if r["source_id"] in display_spans else r
                     for r in measured_rows]
-    return numeric("", presentation, kind, target, None)
+    return numeric("", presentation, kind, target, None), ()
 
 
 AUTHORITY_FIELDS = {"hiệu lực số đo", "quyền dùng lại số đo"}
@@ -1356,7 +1366,7 @@ def excluded_sheet_references(records, identity_row, requested_mark, setup):
     return references if has_target_sheet else references + other_identities
 
 
-def release_decision(measurement, documents, reading_rows, context, mark, setup, subject, excluded_sheets):
+def release_decision(measurement, disputed_ids, documents, reading_rows, context, mark, setup, subject, excluded_sheets):
     batch, as_of = context
     grants, detail, exclusions = effective_releases(documents, batch, as_of, mark, setup)
     claims, measurement_gaps = measurement
@@ -1400,8 +1410,11 @@ def release_decision(measurement, documents, reading_rows, context, mark, setup,
         ticket += f" Đã có phép đo đúng vạch {mark} và cấu hình {setup}."
     if refs:
         ticket += " Hồ sơ: " + "; ".join(dict.fromkeys(refs)) + "."
-    return gap("catalog_owner", " ".join(reasons), ticket,
-               f"Sales báo lại {subject}, {period} khi Catalog xác nhận " + " và ".join(resume) + ".")
+    if disputed_ids:
+        condition = dispute_resume(f"{subject}, {period}", disputed_ids, require_release=not grants)
+    else:
+        condition = f"Sales báo lại {subject}, {period} khi Catalog xác nhận " + " và ".join(resume) + "."
+    return gap("catalog_owner", " ".join(reasons), ticket, condition)
 
 
 def configured_clause(q, setups, rows, header, context=None, catalog_records=()):
@@ -1478,12 +1491,13 @@ def configured_clause(q, setups, rows, header, context=None, catalog_records=())
             return catalog_fact(matched, label, require_included=color[1], bound_color=True)
         return gap("catalog_owner", f"Chưa có phiếu xác nhận {subject}.",
                    f"Bổ sung nguồn hiện hành cho {subject}.", f"Catalog xác nhận đúng {subject}.")
-    measurement = configured_measure(matched, label, subject, setup, condition, kind, target)
+    measurement, disputed_ids = configured_measure(matched, label, subject, setup, condition, kind, target)
     if requested_mark and context:
         documents = [r for r in rows if norm(r["field"]) in AUTHORITY_FIELDS and
                      (len(scope_levels(r)) == 2 or scope_levels(r)[2] == setup)]
         excluded = excluded_sheet_references(catalog_records, rows[0], requested_mark, setup) if measurement[1] else []
-        return release_decision(measurement, documents, matched, context, requested_mark[1], setup, subject, excluded)
+        return release_decision(measurement, disputed_ids, documents, matched, context, requested_mark[1],
+                                setup, subject, excluded)
     return measurement
 
 
