@@ -870,35 +870,83 @@ def volume_statements(row):
     return [s.strip() for s in re.findall(r"(?:[^.;!?]|\.(?=\d))+[.;!?]?", row["excerpt"]) if s.strip()]
 
 
-def mark_notice(note):
-    """Return a mark and optional document/revision for a complete directive."""
-    check = re.fullmatch(r"(?:riêng )?vạch ([\w -]+?) đang được kiểm lại", note)
+BOTH_MARKS_STOP = (r"(?:ngừng|dừng|tạm dừng|đình chỉ) (?:dùng|sử dụng) "
+                   r"(?:số(?: đo)? (?:của |ở |tại )?cả hai vạch|cả hai số(?: đo)?)")
+
+
+def mark_notice(part):
+    """Keep the citation's printed spelling and split an explicit second order."""
+    note = " ".join(unicodedata.normalize("NFC", part).strip(" .;").split())
+    if re.fullmatch(BOTH_MARKS_STOP, note, re.I):
+        return "both", "", ""
+    check = re.fullmatch(r"(?:riêng )?vạch ([\w -]+?) đang được kiểm lại", note, re.I)
     if check:
-        return "review", check[1], ""
+        return "review", norm(check[1]), ""
     stop = re.fullmatch(
         r"(?:riêng |đối với )?vạch ([\w -]+?):\s*(?:tạm dừng|tạm ngừng|đình chỉ)(?: sử dụng)? số đo"
-        r"(?: (?:trên|của) (.+?))?(?: đến khi (?:catalog đối soát xong|có phiếu xác nhận))?", note)
-    if stop:
-        return "suspended", stop[1], stop[2] or ""
+        r"(?: (?:trên|của) (.+?))?(?: đến khi (?:catalog đối soát xong|có phiếu xác nhận))?", note, re.I)
+    if not stop:
+        return None
+    reference = stop[2] or ""
+    both = re.fullmatch(r"(.+?)(?:,\s*|\s+)(?:và|đồng thời)\s+" + BOTH_MARKS_STOP, reference, re.I)
+    if both:
+        prefix = both[1]
+        if (prefix.count("«") == prefix.count("»") and prefix.count("“") == prefix.count("”")
+                and prefix.count('"') % 2 == 0):
+            return "both", norm(stop[1]), prefix
+    return "suspended", norm(stop[1]), reference
+
+
+def sheet_citation(reference, editions):
+    """Parse exactly one sheet and an optional edition. Never trim trailing instructions."""
+    words = reference.split()
+    for name in sorted(editions, key=len, reverse=True):
+        size = len(name.split())
+        title = " ".join(words[:size])
+        if norm(title) == name:
+            edition = " ".join(words[size:])
+            break
+    else:
+        external = re.fullmatch(r'(«[^«»]+»|“[^“”]+”|"[^"]+"|(?:(?:phiếu|sổ|bảng|biên bản) )?[a-z]+[-_]\d+[a-z0-9_-]*)(?: (.+))?',
+                                reference, re.I)
+        if not external:
+            return None
+        title = external[1].strip('«»“”"')
+        edition = external[2] or ""
+    registered = editions.get(norm(title), {})
+    # A registered literal is authoritative even if its name contains "phiên bản".
+    if not edition or norm(edition) in registered:
+        return title, edition
+    edition, labeled = re.subn(r"^(?:revision|phiên bản|bản)\s+", "", edition, flags=re.I)
+    quoted = re.fullmatch(r'«([^«»]+)»|“([^“”]+)”|"([^"]+)"', edition)
+    if quoted:
+        return title, next(v for v in quoted.groups() if v is not None)
+    key = norm(edition)
+    compact = r"[a-z]|[a-z]*\d[a-z0-9]*|[a-z0-9]+(?:[-._/][a-z0-9]+)+"
+    if key in registered or re.fullmatch(compact, key):
+        return title, edition
+    # An absent, unquoted numbered edition must follow a family actually
+    # present on this sheet, including every word on either side of each number.
+    if re.search(r"\d", key) and any(re.sub(r"\d+", "#", key) == re.sub(r"\d+", "#", v)
+                                      for v in registered):
+        return title, edition
+    # A labeled sibling (e.g. one colour in an edition series) may replace
+    # one final name token, never append a clause to a known version.
+    family, _, suffix = key.rpartition(" ")
+    if (labeled and " " in family and suffix.isalpha()
+            and any(v.rpartition(" ")[0] == family and v.rpartition(" ")[2].isalpha() for v in registered)):
+        return title, edition
     return None
 
-
-def single_sheet_reference(reference, names):
-    """Require the whole reference to be a title/ID, optionally with one revision.
-
-    mark_notice captures free text after the document introducer. An unresolved
-    reference can be irrelevant; a second instruction hidden in that text cannot.
-    """
-    sheet_id = r"(?:(?:phiếu|sổ|bảng|biên bản) )?[a-z]+[-_]\d+[a-z0-9_-]*"
-    literal_title = rf"«[^«»]+»|“[^“”]+”|{sheet_id}"
-    if reference in names or re.fullmatch(literal_title, reference):
-        return True
-    title, _, revision = reference.rpartition(" ")
-    compact_revision = r"[a-z]|[a-z]*\d[a-z0-9]*|[a-z0-9]+(?:[-._/][a-z0-9]+)+"
-    if not re.fullmatch(compact_revision, revision):
-        return False
-    title = title.removesuffix(" revision").removesuffix(" phiên bản")
-    return title in names or bool(re.fullmatch(literal_title, title))
+def unresolved_edition_explanation(mark, citation, editions):
+    title, edition = citation
+    if not edition:
+        return f"Thông báo về vạch {mark} chưa ghi phiên bản của {title}."
+    present = sorted(editions.get(norm(title), {}).values())
+    if present:
+        return (f"Thông báo về vạch {mark} dẫn {title} bản {edition}, còn hồ sơ có "
+                f"{', '.join(present)}. Cần xác nhận thông báo có áp dụng cho phiếu hiện có hay không.")
+    return f"Thông báo về vạch {mark} dẫn {title} bản {edition}. Hồ sơ chưa có bản được dẫn để đối chiếu."
 
 
 def screen_mark_evidence(rows, requested, setup):
@@ -907,7 +955,7 @@ def screen_mark_evidence(rows, requested, setup):
     display_spans = {}
     known_marks = {requested}
     references = {}
-    document_names = set()
+    editions = {}
     sheets = []
 
     def flag(kind, action, explanation=""):
@@ -915,8 +963,8 @@ def screen_mark_evidence(rows, requested, setup):
 
     for row in rows:
         for key in ("source_id", "document"):
-            document_names.add(norm(row[key]))
-            reference = norm(row[key] + " " + row["revision"])
+            editions.setdefault(norm(row[key]), {})[norm(row["revision"])] = row["revision"]
+            reference = (norm(row[key]), norm(row["revision"]))
             references.setdefault(reference, set()).add(row["source_id"])
         parts = volume_statements(row)
         first = parts[0] if parts else ""
@@ -939,7 +987,7 @@ def screen_mark_evidence(rows, requested, setup):
 
         # A note can be the only statement on the signed sheet. An unfamiliar
         # compound statement cannot establish a foreign-only scope via its label.
-        notice_only = bool(parts and mark_notice(norm(parts[0]).rstrip(".;")))
+        notice_only = bool(parts and mark_notice(parts[0]))
         if declared and declared != requested and not observation and not notice_only:
             flag("scope", f"Đối chiếu phạm vi trích đoạn với nhãn «{row['field']}» trên {ref}.")
         if observed and observed != requested:
@@ -970,21 +1018,32 @@ def screen_mark_evidence(rows, requested, setup):
             if provisional and observed and note in ("đang kiểm lại hiệu lực của số đo ở vạch này",
                     "catalog đang kiểm lại hiệu lực của số đo ở vạch này", "chưa được báo giá trị cho khách"):
                 continue
-            directive = mark_notice(note)
+            directive = mark_notice(part)
             if directive:
                 effect, mark, reference = directive
-                foreign_mark = mark != requested[1] and (requested[0], mark) in known_marks
-                if reference and reference not in references:
-                    if foreign_mark and single_sheet_reference(reference, document_names):
+                citation = sheet_citation(reference, editions) if reference else None
+                bound = (norm(citation[0]), norm(citation[1])) if citation else None
+                cited = f" dẫn «{reference}»" if citation else ""
+                if effect == "both":
+                    flag("notice", f"Phiếu {ref}{cited}. Xác minh hiệu lực của lệnh ngừng dùng số đo của cả hai vạch "
+                         f"đối với vạch {requested[1]} và phiếu được phép dùng khi báo lại.",
+                         "Thông báo yêu cầu ngừng dùng số đo của cả hai vạch.")
+                elif (requested[0], mark) not in known_marks:
+                    flag("notice", f"Đối chiếu tên vạch {mark} trên {ref}{cited} với vạch {requested[1]}; "
+                         "xác minh thông báo có ảnh hưởng đến số đo đang hỏi hay không.",
+                         f"Thông báo ghi vạch {mark}. Chưa rõ tên này có chỉ vạch {requested[1]} đang hỏi hay không.")
+                elif reference and not citation:
+                    flag("notice", f"Kiểm tra nguyên văn ghi chú trên {ref}; tách tên tài liệu, phiên bản và phạm vi lệnh.",
+                         f"Chưa xác định được phạm vi ghi chú về vạch {mark} để xác nhận số đo đến vạch {requested[1]}.")
+                elif reference and bound not in references:
+                    if mark != requested[1]:
                         continue
-                    flag("scope", f"Đối chiếu phạm vi và hiệu lực trên {ref}; xác định tài liệu và revision được dẫn «{reference}».")
+                    flag("notice", f"Đối chiếu phạm vi và hiệu lực trên {ref}; xác định tài liệu và revision được dẫn «{norm(reference)}».",
+                         unresolved_edition_explanation(mark, citation, editions))
+                elif mark == requested[1] and effect == "review":
+                    flag("review", f"Kiểm hiệu lực của vạch đang được kiểm lại trên {ref}.")
                 elif mark == requested[1]:
-                    if effect == "review":
-                        flag("review", f"Kiểm hiệu lực của vạch đang được kiểm lại trên {ref}.")
-                    else:
-                        suspensions.append((reference, ref))
-                elif not foreign_mark:
-                    flag("scope", f"Xác minh ghi chú về vạch «{mark}» trên {ref}.")
+                    suspensions.append((bound, ref))
             else:
                 flag("scope", f"Làm rõ phạm vi và hiệu lực của ghi chú trên {ref}.")
         if notice_only or provisional or (observed and observed != requested):
@@ -1060,7 +1119,8 @@ def configured_measure(rows, label, subject, setup, condition, kind, target):
             message = f"Chưa xác nhận được số đo cho {subject}."
         explanations = dict.fromkeys(note for _, _, note in pending if note)
         if explanations:
-            message += " " + " ".join(explanations)
+            detail = " ".join(explanations)
+            message = detail if reasons == {"notice"} else message + " " + detail
         actions = list(dict.fromkeys(action for _, action, _ in pending))
         if applicable:
             actions.append("Đối chiếu với " + "; ".join(source_reference(r) for _, _, r in applicable) + ".")
