@@ -837,9 +837,9 @@ def applies_to_setup(scope, setup, field):
     return False
 
 
-def volume_observation(row, setup):
+def volume_observation(excerpt, setup):
     """Separate the measured field from its reading on a single scoped statement."""
-    excerpt = norm(row["excerpt"]).removesuffix(".")
+    excerpt = norm(excerpt).rstrip(".;")
     if setup:
         prefix = "khi " + setup + ", "
         suffix = " khi " + setup
@@ -865,15 +865,127 @@ def volume_mark(label):
     return None
 
 
+def volume_statements(row):
+    # Keep verbatim spans for quotations. A decimal point belongs to the reading.
+    return [s.strip() for s in re.findall(r"(?:[^.;!?]|\.(?=\d))+[.;!?]?", row["excerpt"]) if s.strip()]
+
+
+def mark_notice(note):
+    """Return a mark and optional document/revision for a complete directive."""
+    check = re.fullmatch(r"(?:riêng )?vạch ([\w -]+?) đang được kiểm lại", note)
+    if check:
+        return "review", check[1], ""
+    stop = re.fullmatch(
+        r"(?:riêng |đối với )?vạch ([\w -]+?):\s*(?:tạm dừng|tạm ngừng|đình chỉ)(?: sử dụng)? số đo"
+        r"(?: (?:trên|của) (.+?))?(?: đến khi (?:catalog đối soát xong|có phiếu xác nhận))?", note)
+    if stop:
+        return "suspended", stop[1], stop[2] or ""
+    return None
+
+
+def screen_mark_evidence(rows, requested, setup):
+    """Read notices before filtering their carrier sheets by the measured mark."""
+    usable, issues, suspensions = [], [], []
+    display_spans = {}
+    known_marks = {requested}
+    references = {}
+    sheets = []
+    for row in rows:
+        for key in ("source_id", "document"):
+            reference = norm(row[key] + " " + row["revision"])
+            references.setdefault(reference, set()).add(row["source_id"])
+        parts = volume_statements(row)
+        first = parts[0] if parts else ""
+        provisional = " tạm ghi " in norm(first)
+        text = norm(first).replace(" tạm ghi ", " là ")
+        observation, reading = volume_observation(text, setup)
+        observed = volume_mark(observation)
+        if observed:
+            known_marks.add(observed)
+        sheets.append((row, parts, observation, observed, reading, provisional))
+
+    for row, parts, observation, observed, reading, provisional in sheets:
+        declared = volume_mark(norm(row["field"]).replace(" tới vạch ", " đến vạch "))
+        ref = source_reference(row)
+        if declared and observed and declared != observed and requested in (declared, observed):
+            issues.append(("scope", f"Đối chiếu nhãn «{row['field']}» với trích đoạn «{observation}» trên {ref}; xác nhận vạch thực đo."))
+        if provisional and requested in (observed, declared):
+            issues.append(("review", f"Kiểm hiệu lực của số tạm ghi trên {ref}."))
+
+        # A note can be the only statement on the signed sheet. An unfamiliar
+        # compound statement cannot establish a foreign-only scope via its label.
+        notice_only = bool(parts and mark_notice(norm(parts[0]).rstrip(".;")))
+        if declared and declared != requested and not observation and not notice_only:
+            issues.append(("scope", f"Đối chiếu phạm vi trích đoạn với nhãn «{row['field']}» trên {ref}."))
+        if observed and observed != requested:
+            value = re.escape(norm(row["raw_value"] + " " + row["raw_unit"]))
+            if reading != "chưa công bố" and not re.fullmatch(
+                    rf"(?:khoảng |xấp xỉ )?{value}(?: theo lần cân thử)?", reading):
+                issues.append(("scope", f"Kiểm phạm vi điều kiện đi kèm số đo trên {ref}."))
+
+        local = [] if notice_only else parts[:1]
+        exclusive = False
+        for part in parts if notice_only else parts[1:]:
+            note = norm(part).rstrip(".;")
+            if observed and note == "chỉ áp dụng cho vạch " + observed[1]:
+                exclusive = True
+                local.append(part)
+                continue
+            if exclusive and re.fullmatch(r"(?:con số|số ghi|số đo) (?:trên|này) không dùng cho (?:bất kỳ )?mốc (?:nào )?khác", note):
+                local.append(part)
+                continue
+            if note in ("phiếu chưa ghi vạch đo", "chưa ghi vạch đo"):
+                reason = "unmarked" if observation == requested[0] and not declared else "scope"
+                issues.append((reason, f"Phiếu {ref} chưa ghi vạch đo; bổ sung phiếu hoặc đo lại đúng vạch được hỏi."))
+                continue
+            if provisional and observed and note in ("đang kiểm lại hiệu lực của số đo ở vạch này",
+                    "catalog đang kiểm lại hiệu lực của số đo ở vạch này", "chưa được báo giá trị cho khách"):
+                continue
+            directive = mark_notice(note)
+            if directive:
+                effect, mark, reference = directive
+                if reference and reference not in references:
+                    issues.append(("scope", f"Đối chiếu phạm vi và hiệu lực trên {ref}; xác định tài liệu và revision được dẫn «{reference}»."))
+                elif mark == requested[1]:
+                    if effect == "review":
+                        issues.append(("review", f"Kiểm hiệu lực của vạch đang được kiểm lại trên {ref}."))
+                    else:
+                        suspensions.append((reference, ref))
+                elif (requested[0], mark) not in known_marks:
+                    issues.append(("scope", f"Xác minh ghi chú về vạch «{mark}» trên {ref}."))
+            else:
+                issues.append(("scope", f"Làm rõ phạm vi và hiệu lực của ghi chú trên {ref}."))
+        if notice_only or provisional or (observed and observed != requested):
+            continue
+        if len(local) < len(parts):
+            display_spans[row["source_id"]] = " ".join(local)
+        usable.append(row)
+
+    withheld = set()
+    for reference, notice_ref in suspensions:
+        affected = [r for r in usable if not reference or r["source_id"] in references[reference]]
+        withheld.update(r["source_id"] for r in affected)
+        action = f"Kiểm hiệu lực theo ghi chú đình chỉ trên {notice_ref}"
+        if affected:
+            action += " và phiếu đo " + "; ".join(source_reference(r) for r in affected)
+        # With an exact reference, other valid and independent sheets can still ground the reply.
+        issues.append(("suspended", action + "."))
+    return [r for r in usable if r["source_id"] not in withheld], issues, display_spans
+
+
 def configured_measure(rows, label, subject, setup, condition, kind, target):
     """Check a direct observation and its measurement basis before comparing units."""
     applicable = []
     invalid = []
     requested_mark = volume_mark(label) if kind == "volume" else None
+    issues, display_spans = [], {}
+    if requested_mark:
+        rows, issues, display_spans = screen_mark_evidence(rows, requested_mark, setup)
     for row in rows:
         value = norm(row["raw_value"] + " " + row["raw_unit"])
         if kind == "volume":
-            observed_label, observed_value = volume_observation(row, setup)
+            primary = next(iter(volume_statements(row)), "") if requested_mark else row["excerpt"]
+            observed_label, observed_value = volume_observation(primary, setup)
             declared_mark = volume_mark(norm(row["field"]).replace(" tới vạch ", " đến vạch "))
             if requested_mark:
                 observed_mark = volume_mark(observed_label)
@@ -904,6 +1016,20 @@ def configured_measure(rows, label, subject, setup, condition, kind, target):
         else:
             invalid.append(row)
     resume = f"Catalog xác nhận giá trị, đơn vị và phiếu hiện hành (revision, vị trí) cho {subject} trước khi Sales báo khách."
+    # A notice naming one sheet cannot revoke an independent current reading.
+    pending = [(reason, action) for reason, action in issues if reason not in ("suspended", "unmarked") or not applicable]
+    if pending:
+        reasons = {reason for reason, _ in pending}
+        if "suspended" in reasons:
+            message = f"Số đo cho {subject} đang tạm dừng sử dụng."
+        elif "review" in reasons:
+            message = f"Hiệu lực của số đo cho {subject} đang được kiểm tra."
+        else:
+            message = f"Chưa xác nhận được số đo cho {subject}."
+        actions = list(dict.fromkeys(action for _, action in pending))
+        if applicable:
+            actions.append("Đối chiếu với " + "; ".join(source_reference(r) for _, _, r in applicable) + ".")
+        return gap("catalog_owner", message, f"Catalog xác minh {subject}. " + " ".join(actions), resume)
     if not applicable and not invalid:
         return gap("catalog_owner", f"Chưa có số đo hiện hành cho {subject}.",
                    f"Bổ sung phiếu hoặc đo {subject}, ghi đơn vị và vị trí trên tài liệu.", resume)
@@ -919,7 +1045,11 @@ def configured_measure(rows, label, subject, setup, condition, kind, target):
         return gap("catalog_owner", f"Chưa xác nhận cùng điều kiện đo cho {subject}.",
                    f"Đối chiếu điều kiện, số đo và đơn vị cho {subject}: " +
                    "; ".join(source_reference(row) for row in review_rows) + ".", resume)
-    return numeric("", measured_rows, kind, target, None)
+    # Validate signed rows above. At presentation time keep the original
+    # observation and its qualifiers, excluding directives about another mark.
+    presentation = [dict(r, excerpt=display_spans[r["source_id"]]) if r["source_id"] in display_spans else r
+                    for r in measured_rows]
+    return numeric("", presentation, kind, target, None)
 
 
 def configured_clause(q, setups, rows, header):
