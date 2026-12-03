@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**03/12/2026 · AMC-SALES-STOP-REOPENING-01 chờ reviewer.** Bốn ca LX-85 extra_stop có phiếu GP ngày 6/8 và lệnh dừng KC ngày 17/8. Sales giữ dung tích, trả màu và khối lượng khi khách hỏi. Catalog chỉ cần xác minh văn bản mở lại đúng vạch có hiệu lực sau KC. Bằng chứng gồm bốn phiếu đã sửa, 98 stdout LX-85 khác khớp nguyên byte với parent và 30 ca CLI DEV mới. Reviewer đọc riêng điều kiện báo lại rồi đối chiếu ngày, vạch và chứng từ. [Hồ sơ DEV](research/sales_advice/STOP-REOPENING.md).
+
 **03/12/2026 · AMC-SALES-SIGNED-READING-01 chờ review DEV.** RV-63 tại `bd1ab438` giữ 0/24 ca dùng ngay. Trên sản phẩm DEV LX-85, Sales báo 599 mL khi phiếu chốt SR đủ căn cứ và văn bản cho phép dùng lại đúng phạm vi. Phiếu chuyển tin thiếu vị trí kết luận tạo một việc cho Catalog. Cả hai lời khách đều trả màu mép ngoài và khối lượng cốc rời. [Phân tích nguyên nhân và bằng chứng CLI](research/sales_advice/SIGNED-READING.md).
 
 **03/12/2026 · AMC-SALES-CONFLICT-RESUME-01 chờ reviewer.** Với hai phiếu hiện hành mâu thuẫn, điều kiện báo lại tự nêu đúng phiếu, người đối soát và bốn thông tin phải chốt. Nếu thiếu quyền dùng lại, Sales cũng phải chờ xác nhận văn bản áp dụng. Hai ca CLI TH-92 giữ nguyên lời khách và toàn bộ phần giao việc ngoài điều kiện này. Reviewer đọc riêng điều kiện, rồi đối chiếu với phiếu và stdout gốc. [Phạm vi và kết quả DEV](research/sales_advice/CONFLICT-RESUME.md).
