@@ -4,6 +4,7 @@ import json
 import re
 import sys
 import unicodedata
+from datetime import date
 from decimal import Decimal, localcontext
 
 
@@ -133,14 +134,22 @@ def variant_scopes(tail, scopes):
     return matched, label
 
 
+# Bind identifiers by their label in the question, not by their shape or prefix.
+ID_TOKEN = r"(?<![\w-])(?:[a-z0-9]+(?:[-_][a-z0-9]+)+|[a-z]+\d+[a-z0-9]*)(?![\w-])"
+BATCH = re.compile(r"\b(?:mã )?đợt\s+(" + ID_TOKEN + r")")
+DAY = r"ngày \d{1,2} tháng \d{1,2}(?: năm \d{4})?"
+AS_OF = re.compile(r"\b(?:tính đến|tính tới|tại thời điểm|vào) (" + DAY + r")")
+
+
 def identity(question, records):
     current = sorted((r for r in records if r["state"] == "current"), key=lambda r: r["source_id"])
     skus = {r["sku"] for r in records}
-    mentioned = {s for s in skus if re.search(r"(?<![\w-])" + re.escape(s.casefold()) + r"(?![\w-])", question)}
+    product_text = BATCH.sub(" ", question)
+    mentioned = {s for s in skus if re.search(r"(?<![\w-])" + re.escape(s.casefold()) + r"(?![\w-])", product_text)}
     # An unknown catalogue identifier prevents silently defaulting to the only supplied SKU.
-    identifiers = re.findall(r"(?<![\w-])(?:[a-z0-9]+(?:[-_][a-z0-9]+)+|[a-z]+\d+[a-z0-9]*)(?![\w-])", question)
+    identifiers = re.findall(ID_TOKEN, product_text)
     unknown = set(identifiers) - {s.casefold() for s in skus} - set(ALIASES)
-    if unknown or len(mentioned) > 1 or (not mentioned and len(skus) != 1):
+    if unknown or len(mentioned) > 1 or (not mentioned and (len(skus) != 1 or product_text != question)):
         return [], gap("customer", "Chưa xác định được một mã sản phẩm có hồ sơ áp dụng.",
                        "Đối chiếu mã nguyên văn trên nhãn với danh mục.", "Có mã SKU cụ thể và phiếu cùng mã.")
     sku = next(iter(mentioned or skus))
@@ -151,7 +160,7 @@ def identity(question, records):
     scopes = {norm(r["scope"]) for r in rows}
     # Identity has already checked every code. Only the exact selected SKU in
     # parentheses is metadata; other parentheticals and trailing qualifiers matter.
-    selector = norm(re.sub(sku_annotation(sku), " ", variant_question(question, sku, scopes)))
+    selector = norm(re.sub(sku_annotation(sku), " ", variant_question(product_text, sku, scopes)))
     selections = [variant_scopes(selector[m.end():], scopes) for m in VARIANT.finditer(selector)]
     labels = {label for _, label in selections}
     # A coordinated second descriptor may omit the marker ("bản A và B").
@@ -1199,8 +1208,118 @@ def configured_measure(rows, label, subject, setup, condition, kind, target):
     return numeric("", presentation, kind, target, None)
 
 
-def configured_clause(q, setups, rows, header):
+AUTHORITY_FIELDS = {"hiệu lực số đo", "quyền dùng lại số đo"}
+ORDER_PERIOD = re.compile(r"(?:mã )?đợt (" + ID_TOKEN + r"), từ (" + DAY +
+                          r")(?: đến (?:hết )?(" + DAY + r"))?, (.+)")
+
+
+def civil_day(text):
+    """Yearless dates are comparable only within one named batch and date precision."""
+    day, month, *year = map(int, re.findall(r"\d+", text))
+    if not year and month == 2 and day == 29:
+        return None
+    try:
+        return date(year[0] if year else 2000, month, day)
+    except ValueError:
+        return None
+
+
+def effective_releases(documents, batch, as_of, mark, setup):
+    """Require an affirmative, in-scope release later than every applicable stop."""
+    if not batch or not as_of or not (today := civil_day(as_of)):
+        return [], "Chưa xác định được một đợt và ngày tra cứu hợp lệ."
+    stops, grants, details = [], [], []
+    for row in documents:
+        text = norm(row["excerpt"]).removesuffix(".")
+        source_batch = BATCH.match(text)
+        if source_batch and source_batch[1] != batch:
+            if norm(row["field"]) == "quyền dùng lại số đo":
+                details.append(f"{row['document']} bản {row['revision']} ghi đợt {source_batch[1].upper()}.")
+            continue
+        parsed = ORDER_PERIOD.fullmatch(text)
+        if not parsed or parsed[1] != batch:
+            return [], "Chưa xác định được đợt hoặc phạm vi hiệu lực của văn bản hiện hành."
+        start, end, body = parsed.group(2, 3, 4)
+        if any((" năm " in d) != (" năm " in as_of) for d in (start, end) if d):
+            return [], "Chưa đối chiếu được năm áp dụng với thời điểm khách hỏi."
+        begins = civil_day(start)
+        ends = civil_day(end) if end else None
+        if not begins or (end and (not ends or ends < begins)):
+            return [], "Khoảng ngày hiệu lực trên văn bản chưa đủ căn cứ."
+        if begins > today:
+            if norm(row["field"]) == "quyền dùng lại số đo":
+                details.append(f"{row['document']} bản {row['revision']} chỉ có hiệu lực từ {start}.")
+            continue
+        if norm(row["field"]) == "hiệu lực số đo":
+            stop = re.fullmatch(BOTH_MARKS_STOP + r"(?:\. văn bản mở lại sau ngày này chỉ có hiệu lực "
+                                r"cho vạch và phạm vi ghi trên văn bản)?", body)
+            if not stop or not re.fullmatch(BOTH_MARKS_STOP, norm(row["raw_value"])):
+                return [], "Chưa xác định được phạm vi của lệnh ngừng đang có trong hồ sơ."
+            stops.append(begins)
+            continue
+        if ends and today > ends:
+            details.append(f"{row['document']} bản {row['revision']} đã hết hiệu lực sau {end}.")
+            continue
+        product = " ".join(scope_levels(row)[:2])
+        grant = re.fullmatch(r"cho phép dùng lại số đo đến vạch ([\w -]+?) trên " + re.escape(product)
+                             + r", khi " + re.escape(setup)
+                             + r"(?:\. văn bản này chỉ mở lại đúng vạch nêu trên)?", body)
+        if (not grant or row["raw_unit"] or norm(row["raw_value"]) not in
+                {"cho phép dùng lại số đo", "cho phép dùng lại ở vạch nêu trong văn bản"}):
+            return [], "Nội dung văn bản chưa xác nhận rõ quyền dùng lại cho cấu hình đang hỏi."
+        if grant[1] == mark:
+            grants.append((begins, row))
+        else:
+            details.append(f"{row['document']} bản {row['revision']} chỉ cho phép dùng lại ở vạch {grant[1]}.")
+    latest_stop = max(stops, default=None)
+    valid = [row for begins, row in grants if not latest_stop or begins > latest_stop]
+    if grants and not valid:
+        details.append("Văn bản mở lại chưa có hiệu lực sau lệnh ngừng mới nhất.")
+    return valid, " ".join(dict.fromkeys(details))
+
+
+def release_decision(measurement, documents, reading_rows, context, mark, setup, subject):
+    batch, as_of = context
+    grants, detail = effective_releases(documents, batch, as_of, mark, setup)
+    claims, measurement_gaps = measurement
+    period = (f"đợt {batch.upper()}" if batch else "đợt cần xác nhận")
+    if as_of:
+        period += ", " + as_of
+    if claims and grants and not measurement_gaps:
+        for claim in claims:
+            claim["source_ids"].extend(r["source_id"] for r in grants)
+            claim["text"] += f" Số đo được phép dùng lại ở vạch {mark} cho {period}."
+        return claims, []
+
+    reasons, tasks, resume = [], [], []
+    if not grants:
+        reasons.append(f"Chưa xác nhận quyền dùng lại số đo ở vạch {mark} cho {period}.")
+        if detail:
+            reasons.append(detail)
+        tasks.append("Xác minh văn bản cho phép dùng lại còn hiệu lực ở đúng vạch sau lệnh đình chỉ.")
+        resume.append("văn bản cho phép áp dụng sau lệnh đình chỉ")
+    if measurement_gaps:
+        reasons.extend(msg for msg, _ in measurement_gaps)
+        tasks.append("Đối soát phiếu đo hiện hành đúng vạch và cấu hình. " +
+                     " ".join(action["action"] for _, action in measurement_gaps))
+        resume.append("phiếu đo hiện hành, giá trị, đơn vị, revision và vị trí")
+    # Trace the documents already at hand without asking Catalog to reacquire them.
+    refs = [source_reference(r) for r in documents]
+    if claims:
+        ids = {sid for c in claims for sid in c["source_ids"]}
+        refs.extend(source_reference(r) for r in reading_rows if r["source_id"] in ids)
+    ticket = f"{subject}, {period}. " + " ".join(tasks)
+    if refs:
+        ticket += " Hồ sơ: " + "; ".join(dict.fromkeys(refs)) + "."
+    return gap("catalog_owner", " ".join(reasons), ticket,
+               f"Sales báo lại {subject}, {period} khi Catalog xác nhận " + " và ".join(resume) + ".")
+
+
+def configured_clause(q, setups, rows, header, context=None):
     """Bind only the requested field to its source scopes within a verified variant."""
+    if context:
+        q = AS_OF.sub(" ", q)
+        q = re.sub(r"\b(?:của\s+)?" + BATCH.pattern, " ", q)
     text = catalog_field_question(q, rows).strip(" ?.!")
     # Extract only a delimited setup. All other words still belong to the ask.
     text = SETUP.sub("", text).strip(" ,")
@@ -1230,6 +1349,10 @@ def configured_clause(q, setups, rows, header):
     requested = label + " đi kèm" if color and color[1] else label
     scoped = []
     requested_mark = volume_mark(label) if kind == "volume" else None
+    if context and kind == "volume" and not requested_mark:
+        return gap("catalog_owner", f"Chưa xác định được vạch cần tra cho {header}.",
+                   "Xác minh vạch khách hỏi trước khi đối chiếu văn bản cho phép và phiếu đo.",
+                   "Vạch được xác định cùng căn cứ cho phép dùng lại và giá trị đo đúng cấu hình.")
     for row in rows:
         source_field = norm(row["field"])
         if kind == "volume":
@@ -1266,7 +1389,12 @@ def configured_clause(q, setups, rows, header):
             return catalog_fact(matched, label, require_included=color[1], bound_color=True)
         return gap("catalog_owner", f"Chưa có phiếu xác nhận {subject}.",
                    f"Bổ sung nguồn hiện hành cho {subject}.", f"Catalog xác nhận đúng {subject}.")
-    return configured_measure(matched, label, subject, setup, condition, kind, target)
+    measurement = configured_measure(matched, label, subject, setup, condition, kind, target)
+    if requested_mark and context:
+        documents = [r for r in rows if norm(r["field"]) in AUTHORITY_FIELDS and
+                     (len(scope_levels(r)) == 2 or scope_levels(r)[2] == setup)]
+        return release_decision(measurement, documents, matched, context, requested_mark[1], setup, subject)
+    return measurement
 
 
 def color_observation(row, field):
@@ -1627,6 +1755,14 @@ def advise(data):
             with localcontext() as ctx:
                 ctx.prec = 80
                 header = "" if carton else configured_variant(eligible, lookup)
+                batches, dates = set(BATCH.findall(q)), set(AS_OF.findall(q))
+                review_volume = bool(batches or dates or any(norm(r["field"]) in AUTHORITY_FIELDS for r in eligible))
+                context = None
+                if review_volume:
+                    batch = next(iter(batches)) if len(batches) == 1 else None
+                    if re.search(r"\b(?:trừ|không phải) (?:mã )?đợt\b", q):
+                        batch = None
+                    context = (batch, next(iter(dates)) if len(dates) == 1 else None)
                 setups = set()
                 for part in question_parts(q, eligible[0]["sku"], component_conditions=bool(header)):
                     if part.strip(" .,"):
@@ -1634,7 +1770,14 @@ def advise(data):
                         if header:
                             # A later change of configuration cannot ground an earlier answer.
                             setups = {m[1].strip() for m in SETUP.finditer(part)} or setups
-                            bound = configured_clause(part, setups, eligible, header)
+                            bound = configured_clause(part, setups, eligible, header, context)
+                        if (bound is None and review_volume and not carton and
+                                ("volume" in families(part) or
+                                 any(contains(part, u) for u in ("ml", "l", "lít")))):
+                            # An unparsed recovery question cannot fall back to unguarded numeric advice.
+                            bound = gap("catalog_owner", "Chưa xác định được vạch và phạm vi dùng lại số đo.",
+                                        "Xác minh vạch, cấu hình và căn cứ dùng lại của số đo khách hỏi.",
+                                        "Đã gắn đúng vạch với quyền dùng lại và phiếu đo hiện hành.")
                         if bound is not None:
                             new_claims, missing = bound
                             claims.extend(c for c in new_claims if c not in claims)
