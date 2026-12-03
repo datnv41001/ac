@@ -1134,10 +1134,10 @@ def screen_mark_evidence(rows, requested, setup, signed_readings):
     return [r for r in usable if r["source_id"] not in withheld], issues, display_spans
 
 
-def dispute_resume(subject, disputed_ids, release_document=""):
+def dispute_resume(subject, disputed_ids, release_check=""):
     sheets = ("hai phiếu đo hiện hành " + " và ".join(disputed_ids) if len(disputed_ids) == 2
               else "các phiếu đo hiện hành " + ", ".join(disputed_ids))
-    permission = f"xác nhận {release_document}, " if release_document else ""
+    permission = f"{release_check}, " if release_check else ""
     return (f"Đối với {subject}, Sales chỉ được báo số sau khi Catalog {permission}đối soát {sheets}, "
             "rồi chốt giá trị được báo, đơn vị, revision và vị trí trên nguồn làm căn cứ.")
 
@@ -1244,6 +1244,51 @@ def civil_day(text):
         return None
 
 
+def granted_mark(row, body, setup):
+    product = " ".join(scope_levels(row)[:2])
+    grant = re.fullmatch(r"cho phép dùng lại số đo đến vạch ([\w -]+?) trên " + re.escape(product)
+                         + r", khi " + re.escape(setup)
+                         + r"(?:\. văn bản này chỉ mở lại đúng vạch nêu trên)?", body)
+    if (grant and not row["raw_unit"] and norm(row["raw_value"]) in
+            {"cho phép dùng lại số đo", "cho phép dùng lại ở vạch nêu trong văn bản"}):
+        return grant[1]
+    return None
+
+
+def excluded_permit_references(records, barrier, batch, as_of, mark, setup):
+    """Ticket-only citations. An archived or differently configured permit cannot authorize a claim."""
+    stop_day, order, _ = barrier
+    header = scope_levels(order)[:2]
+    today = civil_day(as_of)
+    references = []
+    for row in sorted(records, key=lambda r: r["source_id"]):
+        if row["sku"] != order["sku"] or norm(row["field"]) != "quyền dùng lại số đo":
+            continue
+        scope = scope_levels(row)
+        if len(scope) not in (2, 3) or scope[:2] != header:
+            continue
+        written_setup = scope[2] if len(scope) == 3 else setup
+        reasons = []
+        if row["state"] == "superseded":
+            reasons.append("đã bị thay thế")
+        if written_setup != setup:
+            reasons.append(f"áp dụng khi {written_setup}, khách hỏi khi {setup}")
+        if not reasons:
+            continue
+        period = ORDER_PERIOD.fullmatch(norm(row["excerpt"]).removesuffix("."))
+        if not period or period[1] != batch or granted_mark(row, period[4], written_setup) != mark:
+            continue
+        start, end = period.group(2, 3)
+        if any((" năm " in d) != (" năm " in as_of) for d in (start, end) if d):
+            continue
+        begins = civil_day(start)
+        ends = civil_day(end) if end else None
+        if not begins or not stop_day < begins <= today or (end and (not ends or ends < today)):
+            continue
+        references.append(f"{source_reference(row)} ({start}, {', '.join(reasons)})")
+    return references
+
+
 def effective_releases(documents, batch, as_of, mark, setup, signed_stops):
     """Require an affirmative, in-scope release later than every applicable stop."""
     stops = list(signed_stops)
@@ -1254,7 +1299,7 @@ def effective_releases(documents, batch, as_of, mark, setup, signed_stops):
 
     def denied(reason):
         # Preserve the dated barrier for the standalone ticket even if a permit cannot be parsed.
-        return [], reason, exclusions, latest_order() if signed_stops else None
+        return [], reason, exclusions, latest_order() if signed_stops else None, ""
 
     if not batch or not as_of or not (today := civil_day(as_of)):
         return denied("Chưa xác định được một đợt và ngày tra cứu hợp lệ.")
@@ -1302,29 +1347,38 @@ def effective_releases(documents, batch, as_of, mark, setup, signed_stops):
         if ends and today > ends:
             explain(row, f"đã hết hiệu lực sau {end}")
             continue
-        product = " ".join(scope_levels(row)[:2])
-        grant = re.fullmatch(r"cho phép dùng lại số đo đến vạch ([\w -]+?) trên " + re.escape(product)
-                             + r", khi " + re.escape(setup)
-                             + r"(?:\. văn bản này chỉ mở lại đúng vạch nêu trên)?", body)
-        if (not grant or row["raw_unit"] or norm(row["raw_value"]) not in
-                {"cho phép dùng lại số đo", "cho phép dùng lại ở vạch nêu trong văn bản"}):
+        authorized_mark = granted_mark(row, body, setup)
+        if not authorized_mark:
             return denied("Nội dung văn bản chưa xác nhận rõ quyền dùng lại cho cấu hình đang hỏi.")
-        if signed_stops and not all(usable_reference(row[k]) for k in ("revision", "locator")):
-            explain(row, "thiếu revision hoặc vị trí nguồn để xác minh văn bản mở lại")
-            continue
-        if grant[1] == mark:
+        if authorized_mark == mark:
             grants.append((begins, row, start))
         else:
-            explain(row, f"chỉ cho phép dùng lại ở vạch {grant[1]}")
+            explain(row, f"chỉ cho phép dùng lại ở vạch {authorized_mark}")
     latest_stop = latest_order()
     valid = []
+    incomplete = []
     for begins, row, start in grants:
-        if latest_stop is None or begins > latest_stop[0]:
-            valid.append(row)
-        else:
+        if latest_stop and begins <= latest_stop[0]:
             stop_date, stop_row, stop_start = latest_stop
             order = "trước" if begins < stop_date else "cùng ngày với"
             exclusions[row["source_id"]] = f"{start}, {order} lệnh ngừng {source_reference(stop_row)} {stop_start}"
+            continue
+        if signed_stops:
+            missing = [label for key, label in (("revision", "revision phát hành"), ("locator", "vị trí điều khoản mở lại"))
+                       if not usable_reference(row[key])]
+            if missing:
+                what = " và ".join(missing)
+                citation = [row["document"]]
+                if usable_reference(row["revision"]):
+                    citation.append(f"bản {row['revision']}")
+                if usable_reference(row["locator"]):
+                    citation.append(row["locator"])
+                need = f"{what} trên văn bản {row['source_id']} ({', '.join(citation)})"
+                exclusions[row["source_id"]] = f"{start}, thiếu {what}"
+                # One otherwise applicable permit suffices. Prefer fewer missing fields, then the newest.
+                incomplete.append((len(missing), -begins.toordinal(), row["source_id"], need))
+                continue
+        valid.append(row)
     if grants and not valid and not signed_stops:
         details.append("Văn bản mở lại chưa có hiệu lực sau lệnh ngừng mới nhất.")
     # The ticket names all orders in the dossier, even if the permit gate passed.
@@ -1332,7 +1386,8 @@ def effective_releases(documents, batch, as_of, mark, setup, signed_stops):
     if foreign_stops:
         exclusions.update(foreign_stops)
         exclusions.update(dated_stops)
-    return valid, " ".join(dict.fromkeys(details)), exclusions, latest_stop if signed_stops else None
+    need = min(incomplete)[-1] if incomplete and not valid else ""
+    return valid, " ".join(dict.fromkeys(details)), exclusions, latest_stop if signed_stops else None, need
 
 
 def excluded_sheet_references(records, identity_row, requested_mark, setup):
@@ -1507,9 +1562,9 @@ def settlement_followup(rows, records, label, setup, context):
 
 
 def release_decision(measurement, disputed_ids, documents, reading_rows, context, mark, setup, subject, excluded_sheets,
-                     followup, signed_stops):
+                     followup, signed_stops, catalog_records):
     batch, as_of = context
-    grants, detail, exclusions, barrier = effective_releases(documents, batch, as_of, mark, setup, signed_stops)
+    grants, detail, exclusions, barrier, permit_need = effective_releases(documents, batch, as_of, mark, setup, signed_stops)
     claims, measurement_gaps = measurement
     period = (f"đợt {batch.upper()}" if batch else "đợt cần xác nhận")
     if as_of:
@@ -1525,13 +1580,19 @@ def release_decision(measurement, disputed_ids, documents, reading_rows, context
     if not grants:
         if barrier:
             _, order, issued = barrier
-            reopening = (f"văn bản mở lại quyền dùng số đo ở đúng vạch {mark} "
-                         f"có hiệu lực sau lệnh {order['source_id']} {issued}")
-            reasons.append(f"Lệnh {order['source_id']} {issued} dừng dùng số đo. "
-                           f"Tôi chỉ báo số khi Catalog xác nhận {reopening}.")
-            tasks.append(f"Catalog cần xác minh {reopening} cho đúng đợt và cấu hình đang hỏi. "
-                         f"Căn cứ dừng: {source_reference(order)}.")
-            resume.append(reopening)
+            document = (f"văn bản mở lại quyền dùng số đo ở đúng vạch {mark} "
+                        f"có hiệu lực sau lệnh {order['source_id']} {issued}")
+            if permit_need:
+                reasons.append(f"Tôi đang chờ Catalog bổ sung {permit_need}. "
+                               f"Tôi chỉ báo số sau khi Catalog đối chiếu điều khoản đó và xác nhận {document}.")
+                reopening = f"bổ sung {permit_need} và đối chiếu điều khoản tại vị trí đó để xác nhận {document}"
+                tasks.append(f"Catalog {reopening} cho đúng đợt và cấu hình đang hỏi. Căn cứ dừng: {source_reference(order)}.")
+            else:
+                reopening = f"xác nhận {document}"
+                reasons.append(f"Lệnh {order['source_id']} {issued} dừng dùng số đo. "
+                               f"Tôi chỉ báo số khi Catalog {reopening}.")
+                tasks.append(f"Catalog cần xác minh {document} cho đúng đợt và cấu hình đang hỏi. "
+                             f"Căn cứ dừng: {source_reference(order)}.")
         else:
             reasons.append(f"Chưa xác nhận quyền dùng lại số đo ở vạch {mark} cho {period}.")
             tasks.append("Xác minh văn bản cho phép dùng lại còn hiệu lực ở đúng vạch sau lệnh đình chỉ.")
@@ -1555,6 +1616,8 @@ def release_decision(measurement, disputed_ids, documents, reading_rows, context
         if row["source_id"] in exclusions and (not grants or norm(row["field"]) == "hiệu lực số đo"):
             reference += f" ({exclusions[row['source_id']]})"
         refs.append(reference)
+    if barrier and not grants:
+        refs.extend(excluded_permit_references(catalog_records, barrier, batch, as_of, mark, setup))
     if claims:
         ids = {sid for c in claims for sid in c["source_ids"]}
         refs.extend(source_reference(r) for r in reading_rows if r["source_id"] in ids)
@@ -1568,11 +1631,12 @@ def release_decision(measurement, disputed_ids, documents, reading_rows, context
     if refs:
         ticket += " Hồ sơ: " + "; ".join(dict.fromkeys(refs)) + "."
     if disputed_ids:
-        release_document = "" if grants else reopening or "văn bản cho phép dùng lại đúng vạch sau lệnh đình chỉ"
-        condition = dispute_resume(f"{subject}, {period}", disputed_ids, release_document)
+        release_check = "" if grants else reopening or "xác nhận văn bản cho phép dùng lại đúng vạch sau lệnh đình chỉ"
+        condition = dispute_resume(f"{subject}, {period}", disputed_ids, release_check)
     elif reopening:
-        condition = (f"Sales chỉ được báo {subject}, {period} khi Catalog xác nhận "
-                     + " và ".join(resume) + ".")
+        if permit_need and resume:
+            resume[0] = "xác nhận " + resume[0]
+        condition = f"Sales chỉ được báo {subject}, {period} khi Catalog " + " và ".join([reopening, *resume]) + "."
     else:
         condition = f"Sales báo lại {subject}, {period} khi Catalog xác nhận " + " và ".join(resume) + "."
     return gap("catalog_owner", " ".join(reasons), ticket, condition)
@@ -1678,7 +1742,7 @@ def configured_clause(q, setups, rows, header, context=None, catalog_records=())
         excluded = (excluded_sheet_references(catalog_records, rows[0], requested_mark, setup)
                     if measurement[1] and not followup else [])
         return release_decision(measurement, disputed_ids, documents, matched, context, requested_mark[1],
-                                setup, subject, excluded, followup, signed_stops)
+                                setup, subject, excluded, followup, signed_stops, catalog_records)
     return measurement
 
 
