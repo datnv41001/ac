@@ -97,14 +97,27 @@ def gap(role, missing, action, resume):
 VARIANT = re.compile(r"\b(?:phiên bản|biến thể|bản)\s+")
 
 
-def variant_scopes(question, scopes):
-    """Resolve a named variant against complete scope components, including coating."""
-    variant = VARIANT.search(question)
-    if not variant:
-        return scopes, None
-    descriptor = re.split(
-        r"[,;:.?!]|\s+(?:có|là|dùng|mang|thì|nên|và|để|nặng|dài|rộng|cao|dày|màu gì)\b",
-        question[variant.end():], maxsplit=1)[0].strip()
+def variant_question(question, sku, scopes):
+    """A catalogue noun next to its SKU can itself contain the word 'bản'."""
+    for scope in sorted(scopes):
+        name, separator, variants = scope.partition(",")
+        if separator and VARIANT.search(name) and not VARIANT.match(name) and VARIANT.search(variants):
+            # Mask only the documented noun, preserving the SKU and every selector outside it.
+            name_pattern = r"(?<![\w-])" + re.escape(name.strip())
+            following = (r"(?=(?:\s+" + re.escape(norm(sku)) + r"(?![\w-])|"
+                         r"[\s,]+(?:phiên bản|biến thể|bản)\s+))")
+            question = re.sub(name_pattern + following, " ", question)
+    return question
+
+
+def variant_descriptor(tail):
+    # "Dài" can belong to the label; "dài bao nhiêu" starts a measurement question.
+    return re.split(r"[,;:.?!]|\s+(?:có|là|dùng|mang mã|thì|nên|để|màu gì|"
+                    r"(?:nặng|dài|rộng|cao|dày) (?:bao nhiêu|mấy))\b", tail, maxsplit=1)[0].strip()
+
+
+def variant_scopes(tail, scopes):
+    descriptor = variant_descriptor(tail)
     label = "bản " + descriptor
     accepted = {descriptor, label, "phiên bản " + descriptor, "biến thể " + descriptor}
     if descriptor.startswith("phủ "):
@@ -129,10 +142,21 @@ def identity(question, records):
     if not rows:
         return [], gap("catalog_owner", f"Thiếu nguồn hiện hành cho {sku}.", "Xác minh phiên bản phiếu sản phẩm.",
                        "Có nguồn current đúng mã và phạm vi.")
-    if len(VARIANT.findall(question)) > 1 or re.search(r"\b(?:không(?: phải)?|trừ)\s+(?:phiên bản|biến thể|bản)\b", question):
+    scopes = {norm(r["scope"]) for r in rows}
+    selector = variant_question(question, sku, scopes)
+    selections = [variant_scopes(selector[m.end():], scopes) for m in VARIANT.finditer(selector)]
+    labels = {label for _, label in selections}
+    # A coordinated second descriptor may omit the marker ("bản A và B").
+    bare_labels = {VARIANT.sub("", part.strip(), count=1) for scope in scopes
+                   for part in re.split(r"[,;/|]", scope) if VARIANT.match(part.strip())}
+    alternative = any(re.search(r"\b(?:và|hoặc|hay)\s+" + re.escape(label) + r"(?!\w)", selector)
+                      for label in bare_labels)
+    if (len(labels) > 1 or (selections and alternative) or
+            re.search(r"\b(?:không(?: phải)?|trừ)\s+(?:phiên bản|biến thể|bản)\b", selector)):
         return [], gap("customer", f"Cần xác định biến thể áp dụng của {sku}.",
                        "Xin khách xác nhận một biến thể cho yêu cầu này.", "Đã xác nhận biến thể trên nhãn.")
-    scopes, variant = variant_scopes(question, {norm(r["scope"]) for r in rows})
+    if selections:
+        scopes, variant = selections[0]
     if not scopes:
         return [], gap("catalog_owner", f"Chưa có phiếu xác nhận {variant} của {sku}.",
                        "Đối chiếu biến thể trên nhãn và phạm vi của phiếu nguồn.",
@@ -438,6 +462,8 @@ def numeric(q, rows, kind, target, basis):
 def text_field(q, rows, kind):
     matches = [r for r in rows if kind in families(norm(r["field"]))
                and norm(r["field"]) not in CATALOG_LABELS]
+    if kind == "color":
+        matches = [r for r in matches if norm(r["field"]) in PROPERTIES["color"]]
     if not matches:
         return gap("catalog_owner", "Thiếu trường " + PROPERTIES[kind][0] + ".", "Kiểm phiếu sản phẩm cho trường này.",
                    "Có giá trị trên nguồn hiện hành đúng phạm vi.")
@@ -467,13 +493,48 @@ def catalog_topics(q):
     return topics
 
 
-def named_descriptive_field(q, sku):
-    # Exact request for a labeled descriptive field. Only the SKU may be omitted;
-    # a longer field name never falls back to a different, shorter field.
-    m = re.search(r"\b((?:họa tiết|ký hiệu|hướng|vị trí|kiểu) [\w -]+?)"
-                  r"(?: của " + re.escape(norm(sku)) + r")? (?:là gì|như thế nào|ở đâu|nào)$",
-                  q.strip(" .?"))
+def named_descriptive_field(q):
+    # Match the complete field; never truncate to a better-known component.
+    m = re.search(r"\b((?:họa tiết|ký hiệu|hướng|vị trí|kiểu|mã) [\w -]+?)"
+                  r" (?:là gì|như thế nào|ở đâu|nào)$", q.strip(" .?"))
     return m[1] if m else None
+
+
+def catalog_field_question(q, rows):
+    """Remove the already resolved entity from the field lookup, never from the authority check."""
+    sku = rows[0]["sku"]
+    scopes = {norm(r["scope"]) for r in rows}
+    text = variant_question(q, sku, scopes)
+    for marker in reversed(list(VARIANT.finditer(text))):
+        tail = text[marker.end():]
+        matched, _ = variant_scopes(tail, scopes)
+        if matched:
+            text = text[:marker.start()] + " " + tail[len(variant_descriptor(tail)):]
+    # A product reference can precede, interrupt, or follow a named field.
+    return norm(re.sub(r"(?<![\w-])(?:(?:của|cho)\s+)?" + re.escape(norm(sku)) +
+                       r"(?![\w-])", " ", text)).strip(" ,")
+
+
+def component_color(q):
+    text = q.strip(" .?")
+    match = re.search(r"\bmàu (?:của )?([\w -]+?)( đi kèm)? (?:là màu gì|là gì|màu gì)$", text)
+    if not match:
+        match = re.fullmatch(r"màu (?:của )?([\w -]+?)( đi kèm)?", text)
+    if not match:
+        match = re.search(r"(?:^|,\s*)([\w -]+?)( đi kèm)? (?:có )?màu (?:gì|nào)$", text)
+    if match and match[1].strip() not in {"sắc", "sản phẩm", "có", "gì", "nào"}:
+        return "màu " + match[1].strip(), bool(match[2])
+    return None
+
+
+def included_component(row, field):
+    subject = re.escape(field.removeprefix("màu "))
+    # Require a local link to the component, not merely "đi kèm" somewhere on the sheet.
+    linked = r"\b" + subject + r" (?:[\w]+ )?đi kèm\b"
+    parts = re.split(r"[;,.!?]", norm(row["excerpt"]))
+    if any(re.search(r"\b(?:không|chưa|trừ)\b", p) and contains(p, "đi kèm") for p in parts):
+        return False
+    return norm(row["field"]) == field + " đi kèm" or any(re.search(linked, p) for p in parts)
 
 
 def catalog_grounded(row, identifier):
@@ -499,16 +560,18 @@ def plain_catalog_statement(row, field):
                             + re.escape(value), wording) for label in labels)
 
 
-def catalog_fact(rows, field):
-    matches = [r for r in rows if CATALOG_LABELS.get(norm(r["field"]), norm(r["field"])) == field]
+def catalog_fact(rows, field, require_included=False):
+    labels = {field, field + " đi kèm"} if require_included else {field}
+    matches = [r for r in rows if CATALOG_LABELS.get(norm(r["field"]), norm(r["field"])) in labels]
     subject = f'{rows[0]["sku"]} ({rows[0]["scope"]})'
     resume = f"Catalog xác nhận {field} theo phiếu hiện hành cho {subject}."
     if not matches:
         return gap("catalog_owner", f"Chưa có nguồn xác nhận {field} cho {subject}.",
                    f"Bổ sung {field} trên phiếu đúng phạm vi của {subject}.", resume)
     refs = [f'{r["source_id"]} · {r["document"]} · {r["revision"]} · {r["locator"]}' for r in matches]
-    identifier = field == "mã thẻ đối chiếu" or field.startswith("ký hiệu ")
-    if not all(catalog_grounded(r, identifier) for r in matches):
+    identifier = field.startswith(("mã ", "ký hiệu "))
+    if not all(catalog_grounded(r, identifier) and (not require_included or included_component(r, field))
+               for r in matches):
         return gap("catalog_owner", f"Chưa xác nhận được {field} từ trích đoạn cho {subject}.",
                    f"Kiểm lại trích đoạn và giá trị của {field} cho {subject}: " + "; ".join(refs), resume)
     values = {(r["raw_value"].strip() if identifier else norm(r["raw_value"]), norm(r["raw_unit"]))
@@ -565,19 +628,23 @@ def clause(q, rows):
         return gap("sales", "Số liệu trên phiếu chưa đủ để đưa ra cam kết.",
                    "Đối chiếu sai số và điều kiện của phiếu với yêu cầu của khách.",
                    "Người có thẩm quyền xác nhận điều kiện cam kết.")
-    target, basis = ask_units(q)
-    props = families(q)
-    topics = catalog_topics(q)
-    named = named_descriptive_field(q, rows[0]["sku"])
+    field_question = catalog_field_question(q, rows)
+    target, basis = ask_units(field_question)
+    props = families(field_question)
+    topics = catalog_topics(field_question)
+    named = named_descriptive_field(field_question)
+    colour = component_color(field_question)
     if named:
         topics = {CATALOG_LABELS.get(named, named)}
+    elif colour:
+        topics = {colour[0]}
     if topics and not (target or props & PHYSICAL):
         if re.search(r"\b(?:nếu|liệu|được không|hay không)\b|\bkhông\s*[?.!]*$", q):
             return gap("sales", "Chưa đủ căn cứ để xác nhận điều kiện khách hỏi.",
                        "Đối chiếu yêu cầu cụ thể với hướng dẫn áp dụng của sản phẩm.",
                        "Có nguồn hiện hành nêu rõ điều kiện được hỏi.")
         if len(topics) == 1:
-            return catalog_fact(rows, topics.pop())
+            return catalog_fact(rows, topics.pop(), require_included=bool(colour and colour[1] and not named))
         return gap("customer", "Cần tách rõ các trường danh mục đang hỏi.",
                    "Xác định từng trường khách cần đối chiếu.", "Xác định được trường cần tra.")
     if props & PHYSICAL:
