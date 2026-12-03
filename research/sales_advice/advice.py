@@ -372,12 +372,16 @@ def whole_height_request(q):
     return subject, ", ".join(conditions)
 
 
-def matches_height_record(excerpt, subject, value, configuration):
-    removal, _, requested_pose = configuration.partition(", ")
+def height_pose_pattern(subject):
     surface = re.escape(subject.removeprefix("chiều cao toàn "))
-    pose = re.compile(rf"(?:bề )?mặt (?:của )?{surface} (?:(?:được )?(?:đặt|để) )?"
+    return re.compile(rf"(?:bề )?mặt (?:của )?{surface} (?:(?:được )?(?:đặt|để) )?"
                       r"(?:(?:nằm |theo phương )?(?P<horizontal>ngang)|(?:dựng |theo phương )?(?:thẳng )?"
                       r"(?P<vertical>đứng)|(?:nằm )?(?P<inclined>nghiêng))")
+
+
+def matches_height_record(excerpt, subject, value, configuration):
+    removal, _, requested_pose = configuration.partition(", ")
+    pose = height_pose_pattern(subject)
     # Only detach an affirmative pose of this surface from the measured statement.
     # Keep decimal commas intact. Extra text such as a retraction invalidates the match.
     clauses = re.split(r"(?<!\d),\s*|,(?!\d)\s*|\s+và\s+(?=(?:bề )?mặt )", excerpt.removesuffix("."))
@@ -404,6 +408,31 @@ def height_ticket(target, check=""):
     return gap("catalog_owner", f"Chưa có số đo xác nhận {target}.",
                (check + " " if check else "") + f"Nhờ Catalog đo và ghi {target} trên phiếu hiện hành, kèm đơn vị.",
                f"Chỉ báo lại khi có phiếu hiện hành xác nhận {target} và đơn vị đo.")
+
+
+def documented_height_dispute(rows, subject, target):
+    # These rows each passed the whole-statement and numeric operand checks.
+    pattern = height_pose_pattern(subject)
+    poses = {}
+    for row in rows:
+        pose = pattern.search(norm(row["excerpt"]))
+        poses[pose.lastgroup if pose else None] = pose[0] if pose else ""
+    if len(poses) > 1:
+        if None in poses:
+            return gap("catalog_owner", f"Chưa đủ căn cứ so sánh tư thế đo cho {target}.",
+                       "Xác minh tư thế còn thiếu trên phiếu cho " + target + ": " +
+                       "; ".join(source_reference(r) for r in rows) + ".",
+                       "Các phiếu xác nhận cùng tư thế với cấu hình khách cần.")
+        return gap("customer", f"Các phiếu ghi số đo ở các tư thế khác nhau cho {target}.",
+                   "Hỏi khách cần tư thế nào: " + " hay ".join(poses.values()) + ".",
+                   "Khách xác nhận tư thế để chọn số đo tương ứng.")
+    pose_text = next(iter(poses.values()))
+    if pose_text and not pattern.search(target):
+        target += ", " + pose_text
+    sheets = "Hai phiếu" if len(rows) == 2 else "Các phiếu"
+    return gap("catalog_owner", f"{sheets} hiện hành chưa thống nhất về {target}.",
+               f"Catalog phân xử {target}: " + "; ".join(documented_value(r) for r in rows) + ".",
+               f"Catalog xác nhận giá trị áp dụng cho {target}, kèm phiếu có hiệu lực, revision và vị trí trước khi Sales báo khách.")
 
 
 def whole_height_rows(rows, subject, configuration):
@@ -516,7 +545,7 @@ def geometry(question, source_units, pack_links, target, basis):
     return options, tainted
 
 
-def numeric(q, rows, kind, target, basis):
+def numeric(q, rows, kind, target, basis, *, whole_subject="", height_target=""):
     # Direct, converted and independently derived routes must agree.
     options = []
     tainted = []
@@ -559,11 +588,22 @@ def numeric(q, rows, kind, target, basis):
         options.extend(areas)
         tainted.extend(uncertain)
     label = unit_name(target or kind or "quy cách", basis)
-    if tainted or len({key for key, _, _ in options}) > 1:
-        return conflicts(tainted + [r for _, _, rr in options for r in rr], label)
+    disagree = len({key for key, _, _ in options}) > 1
+    if tainted or disagree:
+        if height_target and disagree and not tainted and all(len(operands) == 1 for _, _, operands in options):
+            direct = sorted((operands[0] for _, _, operands in options), key=lambda r: r["source_id"])
+            return documented_height_dispute(direct, whole_subject, height_target)
+        unresolved = tainted + [r for _, _, operands in options for r in operands]
+        if height_target:
+            refs = "; ".join(source_reference(r) for r in sorted(
+                {r["source_id"]: r for r in unresolved}.values(), key=lambda r: r["source_id"]))
+            return height_ticket(height_target, f"Kiểm tra đơn vị và điều kiện trên phiếu: {refs}.")
+        return conflicts(unresolved, label)
     if options:
         options.sort(key=lambda item: (len(item[2]), item[1]["kind"] != "quoted", item[1]["source_ids"]))
         return [options[0][1]], []
+    if height_target:
+        return height_ticket(height_target)
     return gap("catalog_owner", f"Thiếu dữ kiện áp dụng để xác nhận {label}.",
                f'Kiểm phiếu {rows[0]["sku"]} cho {label}, gồm đơn vị và quy cách làm cơ sở quy đổi.',
                "Đủ giá trị, đơn vị và điều kiện trên nguồn hiện hành cùng phạm vi.")
@@ -646,7 +686,7 @@ RECAP_LEAD = (r"(?:(?:vui lòng|làm ơn) )?(?:(?:cho (?:tôi|mình|em) )?"
               r"(?:nghe|xem)|nhắc|nói|đọc|tóm tắt) lại")
 RECIPIENT = r"(?:giúp|cho) (?:mình|tôi|em)"
 RECAP = (RECAP_LEAD + rf"(?: {RECIPIENT})? (?:đúng )?(?:cả hai|hai|các|những) "
-         r"(?:thông tin|mục|trường|ý) (?:này|đó|trên|ở trên|vừa hỏi|đã hỏi)"
+         r"(?:thông tin|mục|trường|ý) (?:này|đó|ấy|trên|ở trên|vừa hỏi|đã hỏi)"
          + rf"(?: {RECIPIENT})?(?: nhé| nha)?")
 
 
@@ -739,6 +779,15 @@ def plain_catalog_statement(row, field):
                             + re.escape(value), wording) for label in labels)
 
 
+def source_reference(row):
+    return f'{row["source_id"]} · {row["document"]} · {row["revision"]} · {row["locator"]}'
+
+
+def documented_value(row):
+    value = (row["raw_value"] + " " + row["raw_unit"]).strip()
+    return f"{value} [{source_reference(row)}]"
+
+
 def catalog_fact(rows, field, require_included=False):
     labels = {field, field + " đi kèm"} if require_included else {field}
     matches = [r for r in rows if CATALOG_LABELS.get(norm(r["field"]), norm(r["field"])) in labels]
@@ -747,7 +796,7 @@ def catalog_fact(rows, field, require_included=False):
     if not matches:
         return gap("catalog_owner", f"Chưa có nguồn xác nhận {field} cho {subject}.",
                    f"Bổ sung {field} trên phiếu đúng phạm vi của {subject}.", resume)
-    refs = [f'{r["source_id"]} · {r["document"]} · {r["revision"]} · {r["locator"]}' for r in matches]
+    refs = [source_reference(r) for r in matches]
     identifier = field.startswith(("mã ", "ký hiệu "))
     if not all(catalog_grounded(r, identifier) and (not require_included or included_component(r, field))
                for r in matches):
@@ -756,8 +805,7 @@ def catalog_fact(rows, field, require_included=False):
     values = {(r["raw_value"].strip() if identifier else norm(r["raw_value"]), norm(r["raw_unit"]))
               for r in matches}
     if len(values) > 1:
-        alternatives = [f'{r["raw_value"]} {r["raw_unit"]}'.strip() + f" [{ref}]"
-                        for r, ref in zip(matches, refs)]
+        alternatives = [documented_value(r) for r in matches]
         return gap("catalog_owner", f"Các phiếu hiện hành chưa thống nhất về {field} cho {subject}.",
                    f"Catalog phân xử trường “{field}” của {subject}: " + "; ".join(alternatives) + ".",
                    resume + " Ghi rõ giá trị áp dụng và phiếu làm căn cứ trước khi báo khách.")
@@ -840,7 +888,7 @@ def clause(q, rows):
         return gap("customer", "Cần tách rõ các thông số đang hỏi.", "Xác định từng thông số và đơn vị mong muốn.",
                    "Xác định được từng đại lượng cần tra.")
     kind = next(iter(props), None)
-    measurement_target = ""
+    subject = measurement_target = ""
     if kind == "height":
         subject, state = whole_height_request(field_question)
         if subject:
@@ -861,10 +909,7 @@ def clause(q, rows):
     if kind in {"color", "material", "surface", "dimensions"}:
         return text_field(q, rows, kind)
     if target or kind:
-        claims, missing = numeric(q, rows, kind, target, basis)
-        if measurement_target and missing:
-            return height_ticket(measurement_target, missing[0][1]["action"])
-        return claims, missing
+        return numeric(q, rows, kind, target, basis, whole_subject=subject, height_target=measurement_target)
     return gap("sales", f'Chưa có căn cứ trả lời phần “{q.strip(" ?.")}”.',
                "Làm rõ thông tin khách cần và xin phiếu hoặc chính sách tương ứng.",
                "Có nguồn đúng trường thông tin và phạm vi khách hỏi.")

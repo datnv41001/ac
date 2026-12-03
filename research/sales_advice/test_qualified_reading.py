@@ -141,7 +141,9 @@ class QualifiedReadingTests(unittest.TestCase):
         self.assertEqual(out["decision"],"PARTIAL")
         self.assertNotIn("276 mm",out["customer_reply"])
         self.assertNotIn("278 mm",out["customer_reply"])
-        self.assertIn("D, I",out["next_actions"][0]["action"])
+        ticket, = out["next_actions"]
+        for detail in ("phân xử", POSE, "276 mm [D · Tổng hợp D · v3 · §2]", "278 mm [I · Tổng hợp I · v3 · §2]"):
+            self.assertIn(detail,ticket["action"])
 
     def test_explicit_orientation_is_not_lost_after_a_comma(self):
         for condition, allowed in (("với mặt bàn nằm ngang",True),("với mặt bàn dựng đứng",False),

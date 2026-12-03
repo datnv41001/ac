@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**03/12/2026 · AMC-SALES-MEASURE-DISPUTE-01.** Reviewer dùng ngay 29/36 lời đáp tại `317796dd`. Candidate phân xử số đo theo đúng cấu hình và giữ phần đã có nguồn. Catalog nhận giá trị, phiếu, revision và vị trí. Câu nhắc “đọc lại hai thông tin ấy” giữ nguyên phần việc của câu gốc. 24/24 ca DEV mới và 178/178 unittest Sales đạt. [First return QL/PD và bằng chứng DEV](research/sales_advice/MEASURE-DISPUTE.md). Chờ reviewer thử ca độc lập. R1 giữ 12/12 NOT_RUN, R2 giữ NO-GO.
+
 **03/12/2026 · AMC-SALES-QUALIFIED-READING-01.** Reviewer dùng ngay 10/24 lời đáp của parent `39488f07`. Candidate trả 383 mm từ MT M7 trên câu hỏi mới, giữ điều kiện tháo đủ bốn chân và mặt bục nằm ngang. 18/18 ca DEV mới kiểm cả câu nhắc lẫn câu hỏi đi kèm. [Số đo MT, so sánh DEV và giới hạn](research/sales_advice/QUALIFIED-READING.md). Bước tiếp theo là review độc lập. R2 giữ NO-GO, R1 giữ 12/12 NOT_RUN.
 
 **03/12/2026 · AMC-SALES-MEASURE-RECAP-01.** Reviewer dùng ngay 40/48 lời đáp của parent `1c88a83b`. Sáu phiếu thiếu trạng thái tháo chân, hai câu nhắc lại phát sinh việc Sales. Candidate qua 18/18 ca DEV mới và 158/158 unittest Sales. [Kết quả, first return và điểm cần reviewer thử độc lập](research/sales_advice/MEASURE-RECAP.md). R2 giữ NO-GO tại `96edee28`, R1 giữ 12/12 NOT_RUN.

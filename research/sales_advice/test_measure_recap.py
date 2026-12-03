@@ -151,8 +151,9 @@ class MeasureRecapTests(unittest.TestCase):
         self.assertEqual([c["source_ids"] for c in out["claims"]], [["F"]])
         self.assertNotIn("377",out["customer_reply"])
         self.assertNotIn("391",out["customer_reply"])
-        ticket, = [a for a in out["next_actions"] if "phân xử" not in a["action"]]
-        for term in (STATE, HEIGHT, SKU, SCOPE, "M, N"):
+        ticket, = [a for a in out["next_actions"] if HEIGHT in a["action"]]
+        for term in ("phân xử", STATE, HEIGHT, SKU, SCOPE, "391 mm [M · Tổng hợp M · v3 · §2]",
+                     "377 mm [N · Tổng hợp N · v3 · §2]"):
             self.assertIn(term, ticket["action"])
 
     def test_negated_removal_keeps_its_meaning(self):
