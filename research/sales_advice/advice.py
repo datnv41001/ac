@@ -1230,6 +1230,7 @@ def effective_releases(documents, batch, as_of, mark, setup):
         return [], "Chưa xác định được một đợt và ngày tra cứu hợp lệ.", {}
     stops, grants, details = [], [], []
     exclusions = {}
+    foreign_stops, dated_stops = {}, {}
 
     def explain(row, reason):
         exclusions[row["source_id"]] = reason
@@ -1241,6 +1242,8 @@ def effective_releases(documents, batch, as_of, mark, setup):
         if source_batch and source_batch[1] != batch:
             if norm(row["field"]) == "quyền dùng lại số đo":
                 explain(row, f"ghi đợt {source_batch[1].upper()}")
+            else:
+                foreign_stops[row["source_id"]] = f"thuộc đợt {source_batch[1].upper()}, ngoài đợt {batch.upper()}"
             continue
         parsed = ORDER_PERIOD.fullmatch(text)
         if not parsed or parsed[1] != batch:
@@ -1255,6 +1258,8 @@ def effective_releases(documents, batch, as_of, mark, setup):
         if begins > today:
             if norm(row["field"]) == "quyền dùng lại số đo":
                 explain(row, f"chỉ có hiệu lực từ {start}")
+            else:
+                dated_stops[row["source_id"]] = f"thuộc đợt {batch.upper()}, chỉ bắt đầu từ {start}"
             continue
         if norm(row["field"]) == "hiệu lực số đo":
             stop = re.fullmatch(BOTH_MARKS_STOP + r"(?:\. văn bản mở lại sau ngày này chỉ có hiệu lực "
@@ -1262,6 +1267,8 @@ def effective_releases(documents, batch, as_of, mark, setup):
             if not stop or not re.fullmatch(BOTH_MARKS_STOP, norm(row["raw_value"])):
                 return [], "Chưa xác định được phạm vi của lệnh ngừng đang có trong hồ sơ.", exclusions
             stops.append((begins, row, start))
+            dated_stops[row["source_id"]] = (f"áp dụng cho đợt {batch.upper()} từ {start}" +
+                                             (f" đến hết {end}" if end else ""))
             continue
         if ends and today > ends:
             explain(row, f"đã hết hiệu lực sau {end}")
@@ -1288,16 +1295,22 @@ def effective_releases(documents, batch, as_of, mark, setup):
             exclusions[row["source_id"]] = f"{start}, {order} lệnh ngừng {source_reference(stop_row)} {stop_start}"
     if grants and not valid:
         details.append("Văn bản mở lại chưa có hiệu lực sau lệnh ngừng mới nhất.")
+    # The ticket names all orders in the dossier, even if the permit gate passed.
+    # Only disambiguate the list when it includes an order from another batch.
+    if foreign_stops:
+        exclusions.update(foreign_stops)
+        exclusions.update(dated_stops)
     return valid, " ".join(dict.fromkeys(details)), exclusions
 
 
 def excluded_sheet_references(records, identity_row, requested_mark, setup):
     """Cite rejected sheets for Catalog only. Never feed these rows into claim selection."""
-    references = []
+    references, other_identities = [], []
+    has_target_sheet = False
     header = scope_levels(identity_row)[:2]
     for row in sorted(records, key=lambda r: r["source_id"]):
         scope = scope_levels(row)
-        if row["sku"] != identity_row["sku"] or scope[:2] != header or len(scope) not in (2, 3):
+        if len(scope) not in (2, 3) or scope[0] != header[0]:
             continue
         field = norm(row["field"]).replace(" tới vạch ", " đến vạch ")
         declared = volume_mark(field)
@@ -1313,6 +1326,22 @@ def excluded_sheet_references(records, identity_row, requested_mark, setup):
                 or value != norm(row["raw_value"] + " " + row["raw_unit"])):
             continue
         reasons = []
+        wrong_sku = row["sku"] != identity_row["sku"]
+        wrong_variant = scope[1] != header[1]
+        if wrong_sku or wrong_variant:
+            # Only a current, otherwise matching measurement from this product family
+            # can explain an identity mismatch. Never copy its number into the ticket.
+            unit = units(row["raw_unit"])
+            if (row["state"] != "current" or not VARIANT.match(scope[1]) or measured != requested_mark
+                    or len(scope) != 3 or sheet_setup != setup or number(row["raw_value"]) is None
+                    or not unit or unit[1] or SCALES[unit[0]][0] != "volume"):
+                continue
+            if wrong_sku:
+                reasons.append(f"ghi SKU {row['sku']}, cần SKU {identity_row['sku']}")
+            if wrong_variant:
+                reasons.append(f"ghi {scope[1]}, cần {header[1]}")
+            other_identities.append(f"{source_reference(row)} ({', '.join(reasons)})")
+            continue
         if row["state"] == "superseded":
             reasons.append("đã bị thay thế")
         if not applies_to_setup(sheet_setup, setup, field):
@@ -1321,7 +1350,10 @@ def excluded_sheet_references(records, identity_row, requested_mark, setup):
             reasons.append(f"đo đến vạch {measured[1]}, cần vạch {requested_mark[1]}")
         if reasons:
             references.append(f"{source_reference(row)} ({', '.join(reasons)})")
-    return references
+        else:
+            has_target_sheet = True
+    # A dispute between target sheets must be resolved from those sheets alone.
+    return references if has_target_sheet else references + other_identities
 
 
 def release_decision(measurement, documents, reading_rows, context, mark, setup, subject, excluded_sheets):
@@ -1353,7 +1385,7 @@ def release_decision(measurement, documents, reading_rows, context, mark, setup,
     refs = []
     for row in documents:
         reference = source_reference(row)
-        if not grants and row["source_id"] in exclusions:
+        if row["source_id"] in exclusions and (not grants or norm(row["field"]) == "hiệu lực số đo"):
             reference += f" ({exclusions[row['source_id']]})"
         refs.append(reference)
     if claims:
