@@ -95,16 +95,22 @@ def gap(role, missing, action, resume):
 
 
 VARIANT = re.compile(r"\b(?:phiên bản|biến thể|bản)\s+")
+REQUEST_LEAD = (r"(?:(?:tôi|mình|em) (?:cần|muốn) (?:biết|ghi(?: lại)?|hỏi)|"
+                r"(?:vui lòng )?cho (?:(?:tôi|mình|em) )?(?:biết|hỏi))")
+
+
+def sku_annotation(sku):
+    return r"\(\s*" + re.escape(norm(sku)) + r"\s*\)"
 
 
 def variant_question(question, sku, scopes):
-    """A catalogue noun next to its SKU can itself contain the word 'bản'."""
+    """Separate the documented product noun from the customer's variant selector."""
     for scope in sorted(scopes):
         name, separator, variants = scope.partition(",")
-        if separator and VARIANT.search(name) and not VARIANT.match(name) and VARIANT.search(variants):
+        if separator and not VARIANT.match(name) and VARIANT.search(variants):
             # Mask only the documented noun, preserving the SKU and every selector outside it.
             name_pattern = r"(?<![\w-])" + re.escape(name.strip())
-            following = (r"(?=(?:\s+" + re.escape(norm(sku)) + r"(?![\w-])|"
+            following = (r"(?=(?:\s+" + re.escape(norm(sku)) + r"(?![\w-])|\s*" + sku_annotation(sku) + r"|"
                          r"[\s,]+(?:phiên bản|biến thể|bản)\s+))")
             question = re.sub(name_pattern + following, " ", question)
     return question
@@ -112,7 +118,7 @@ def variant_question(question, sku, scopes):
 
 def variant_descriptor(tail):
     # "Dài" can belong to the label; "dài bao nhiêu" starts a measurement question.
-    return re.split(r"[,;:.?!]|\s+(?:có|là|dùng|mang mã|thì|nên|để|màu gì|"
+    return re.split(r"[,;:.?!]|\s+(?:" + REQUEST_LEAD + r"|có|là|dùng|mang mã|thì|nên|để|màu gì|"
                     r"(?:nặng|dài|rộng|cao|dày) (?:bao nhiêu|mấy))\b", tail, maxsplit=1)[0].strip()
 
 
@@ -143,7 +149,9 @@ def identity(question, records):
         return [], gap("catalog_owner", f"Thiếu nguồn hiện hành cho {sku}.", "Xác minh phiên bản phiếu sản phẩm.",
                        "Có nguồn current đúng mã và phạm vi.")
     scopes = {norm(r["scope"]) for r in rows}
-    selector = variant_question(question, sku, scopes)
+    # Identity has already checked every code. Only the exact selected SKU in
+    # parentheses is metadata; other parentheticals and trailing qualifiers matter.
+    selector = norm(re.sub(sku_annotation(sku), " ", variant_question(question, sku, scopes)))
     selections = [variant_scopes(selector[m.end():], scopes) for m in VARIANT.finditer(selector)]
     labels = {label for _, label in selections}
     # A coordinated second descriptor may omit the marker ("bản A và B").
@@ -330,8 +338,46 @@ def measurement_subject(text):
     return "ambiguous" if len(found) > 1 else next(iter(found), None)
 
 
+WHOLE_HEIGHT = re.compile(r"\bchiều cao (?:của )?toàn (?:bộ )?")
+
+
+def whole_height_rows(rows, subject):
+    heights, count_links = [], []
+    for row in rows:
+        field = WHOLE_HEIGHT.sub("chiều cao toàn ", norm(row["field"]))
+        unit = units(row["raw_unit"])
+        if field not in (subject, "chiều cao"):
+            if unit and unit[0] in COUNT:
+                count_links.append(row)
+            continue
+        excerpt = WHOLE_HEIGHT.sub("chiều cao toàn ", norm(row["excerpt"]))
+        value = norm(row["raw_value"] + " " + row["raw_unit"])
+        # A generic height label needs an explicit subject and value in one statement.
+        if field != subject and not re.search(r"(?:^|[.;!?]\s*)" + re.escape(subject) +
+                r"(?: là |\s*:\s*)" + re.escape(value) + r"(?![\w/]|[.,]\d)", excerpt):
+            continue
+        if (not unit or SCALES[unit[0]][0] != "length" or
+                (contains(excerpt, "chiều cao") and not contains(excerpt, subject))):
+            return [], gap("catalog_owner", f"Chưa thể xác nhận {subject} theo phiếu {row['source_id']}.",
+                           f"Kiểm đối tượng đo và đơn vị độ dài trên phiếu {row['document']}, {row['revision']}, {row['locator']}.",
+                           "Phiếu và trích đoạn cùng xác nhận số đo toàn sản phẩm với đơn vị độ dài.")
+        heights.append(row)
+    if not heights:
+        return [], gap("catalog_owner", f"Chưa có phiếu xác nhận {subject}.",
+                       f"Xin phiếu đo {subject} đúng biến thể, đơn vị và trạng thái lắp.",
+                       "Có số đo toàn sản phẩm cùng điều kiện áp dụng.")
+    return heights + count_links, None
+
+
 def bind_measurement(q, rows, kind, target, basis):
     """Select applicable direct measures and geometry operands; keep count links separate."""
+    if kind == "height":
+        whole = re.search(WHOLE_HEIGHT.pattern + r"([\w -]+?)"
+                          r"(?=\s+(?:là|bao nhiêu|tính|khi|thì|bằng)\b|[?.,:;!]|$)", norm(q))
+        if whole:
+            rows, problem = whole_height_rows(rows, "chiều cao toàn " + whole[1].strip())
+            if problem:
+                return [], problem
     wanted = measurement_subject(q)
     if wanted is None and basis in {"viên", "tấm", "chiếc"} and kind in {"length", "width", "height", "thickness", "area"}:
         wanted = "item"
@@ -494,8 +540,6 @@ def catalog_topics(q):
 
 
 DESCRIPTIVE_HEAD = r"(?:họa tiết|ký hiệu|hướng|vị trí|kiểu|mã)"
-REQUEST_LEAD = (r"(?:(?:tôi|mình|em) (?:cần|muốn) (?:biết|ghi(?: lại)?|hỏi)|"
-                r"(?:vui lòng )?cho (?:(?:tôi|mình|em) )?biết)")
 
 
 def named_descriptive_field(q):
@@ -514,26 +558,31 @@ def catalog_field_question(q, rows):
     sku = rows[0]["sku"]
     scopes = {norm(r["scope"]) for r in rows}
     text = variant_question(q, sku, scopes)
+    # Remove the bound reference before parsing the variant, wherever it appears.
+    names = {s.split(",", 1)[0].strip() for s in scopes if "," in s}
+    name = "|".join(re.escape(n) for n in sorted(names, key=len, reverse=True) if n)
+    code = re.escape(norm(sku))
+    text = re.sub(sku_annotation(sku), " " + norm(sku) + " ", text)
+    reference = (rf"(?:(?:{name})\s+)?" if name else "") + code
+    text = norm(re.sub(r"(?<![\w-])(?:(?:của|cho|với)\s+)?" + reference + r"(?![\w-])",
+                       " ", text))
     for marker in reversed(list(VARIANT.finditer(text))):
         tail = text[marker.end():]
         matched, _ = variant_scopes(tail, scopes)
         if matched:
             prefix = re.sub(r"\b(?:của|cho|với)\s+$", "", text[:marker.start()])
             text = prefix + " " + tail[len(variant_descriptor(tail)):]
-    # Consume a documented product name only when attached to its verified SKU.
-    names = {s.split(",", 1)[0].strip() for s in scopes if "," in s}
-    name = "|".join(re.escape(n) for n in sorted(names, key=len, reverse=True) if n)
-    code = re.escape(norm(sku))
-    reference = (rf"(?:(?:{name})\s+)?" if name else "") + rf"(?:{code}|\({code}\))"
-    text = norm(re.sub(r"(?<![\w-])(?:(?:của|cho|với)\s+)?" + reference + r"(?![\w-])",
-                       " ", text)).strip(" ,")
+    text = norm(text).strip(" ,")
+    text = re.sub(r"^(?:nhắc lại(?: giúp (?:mình|tôi|em))?\s*:\s*|còn\s+)", "", text)
+    text = text.removesuffix(" thì sao")
     return re.sub(r"^" + REQUEST_LEAD + r"(?:\s*:\s*|\s+)", "", text)
 
 
 def question_parts(question):
     # Preserve bare commas in entity references, measurements and qualifiers.
     separator = (r"\s+(?:và|còn về|đồng thời|hay là)\s+|,\s*còn\s+|[;?]+|"
-                 r"\.\s+(?=(?:giá|báo giá|tồn kho|giao hàng)\b)")
+                 r"\.\s+(?=(?:giá|báo giá|tồn kho|giao hàng|chiều cao|nhắc lại|"
+                 r"chân (?:sau|trước)[\w -]* (?:có )?màu (?:gì|nào))\b)")
     if re.search(r"\b" + REQUEST_LEAD + r"\b", question) and re.search(r"\blần lượt là gì[? .]*$", question):
         separator += r"|\s+(?:cùng với|cũng như)\s+(?=(?:" + DESCRIPTIVE_HEAD + r"|màu)\s+)"
     parts = [p.strip(" ,") for p in re.split(
@@ -543,6 +592,9 @@ def question_parts(question):
         # substantive condition, authorization request or commercial ask survives.
         parts[-1] = re.sub(r"(?:\.\s*(?:cả hai|hai|các|những) (?:thông tin|mục|trường)"
                            r"(?: (?:này|đó|trên))? (?:lần lượt )?là gì|,\s*lần lượt là gì)\s*$", "", parts[-1])
+        recap = (r"nhắc lại(?: giúp (?:mình|tôi|em))? (?:cả hai|hai) (?:thông tin|mục|trường)"
+                 r" (?:này|đó|trên)(?: nhé)?[.!]?")
+        parts = [p for i, p in enumerate(parts) if i == 0 or not re.fullmatch(recap, p)]
     return parts
 
 
@@ -573,6 +625,18 @@ def catalog_grounded(row, identifier):
         return False
     if identifier and not contains(row["excerpt"], row["raw_value"].strip()):
         return False
+    field = norm(row["field"])
+    side = re.search(r"\b(\w+) (trước|sau)\b", field) if field.startswith("màu ") else None
+    if side:
+        opposite = side[1] + (" trước" if side[2] == "sau" else " sau")
+        excerpt = norm(row["excerpt"])
+        if contains(excerpt, opposite):
+            # A front-only quote cannot establish the rear colour through its field name.
+            statements = re.split(r"[.,;!?]", excerpt)
+            if (any("chỉ áp dụng" in s and contains(s, opposite) for s in statements) or
+                    not any(contains(s, side[0]) and contains(s, norm(row["raw_value"]))
+                            and not contains(s, opposite) for s in statements)):
+                return False
     for statement in re.split(r"[,;.!?]", norm(row["excerpt"])):
         if contains(statement, norm(row["raw_value"])) and re.search(
                 r"\b(?:không (?:dùng|sử dụng|chọn|còn|áp dụng|phải)|chưa (?:duyệt|xác nhận))\b", statement):
@@ -643,9 +707,18 @@ def technical(q, rows):
 
 
 def clause(q, rows):
+    field_question = catalog_field_question(q, rows)
+    commercial = q
+    # 'Giá' is also the catalogue noun for a rack. Keep every separate price
+    # request; ignore the noun only inside a whole-rack or documented attribute.
+    if any(norm(r["scope"]).startswith("giá ") for r in rows):
+        commercial = re.sub(WHOLE_HEIGHT.pattern + r"giá\b", " ", field_question)
+        for field in {norm(r["field"]) for r in rows}:
+            if field.endswith(" giá") and families(field):
+                commercial = re.sub(r"(?<!\w)" + re.escape(field) + r"(?!\w)", " ", commercial)
     for keywords, label in ((("tồn kho", "còn hàng", "sẵn hàng"), "tồn kho"), (("giá", "báo giá"), "giá"),
                             (("giao hàng", "đặt hàng", "chốt đơn"), "giao dịch")):
-        if any(contains(q, w) for w in keywords):
+        if any(contains(commercial if w == "giá" else q, w) for w in keywords):
             return gap("sales", f"Chưa xác nhận được {label} tại thời điểm hỏi.",
                        f"Xin xác nhận {label} cho đúng mã và thời điểm từ bộ phận phụ trách.",
                        "Có xác nhận hiện hành và thẩm quyền phản hồi cho khách.")
@@ -659,7 +732,6 @@ def clause(q, rows):
         return gap("sales", "Số liệu trên phiếu chưa đủ để đưa ra cam kết.",
                    "Đối chiếu sai số và điều kiện của phiếu với yêu cầu của khách.",
                    "Người có thẩm quyền xác nhận điều kiện cam kết.")
-    field_question = catalog_field_question(q, rows)
     target, basis = ask_units(field_question)
     props = families(field_question)
     topics = catalog_topics(field_question)

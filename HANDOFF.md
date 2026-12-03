@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**03/12/2026 · AMC-SALES-SKU-FOLLOWUP-01.** Reviewer dùng ngay 8/24 lời đáp của parent `73825ba0`. Trên hai sản phẩm DEV mới, candidate đạt 36/36 ca qua CLI. Cả 18 cặp giữ nguyên lời đáp và phiếu giao việc khi di chuyển SKU trong ngoặc. Reviewer tiếp quản việc thử sản phẩm và lời hỏi độc lập, gồm câu hỏi thêm về chiều cao và chân sau. [Kết quả, đầu ra và giới hạn](research/sales_advice/SKU-FOLLOWUP.md). R2 giữ NO-GO tại `96edee28`, R1 giữ 12/12 NOT_RUN.
+
 **03/12/2026 · AMC-SALES-FIELD-PAIR-01.** Reviewer dùng ngay 8/12 lời đáp của parent `d0a037d4`. Bốn câu ghép diễn đạt lại bị HOLD thừa. Candidate mới đạt 32/32 ca DEV đối chứng về thứ tự trường, vị trí SKU và cách ghép câu. [Bảng so sánh, kết quả và giới hạn](research/sales_advice/FIELD-PAIR.md). Bước kế tiếp là reviewer kiểm bằng sản phẩm và lời hỏi mới. R2 giữ NO-GO trên `96edee28`, R1 giữ 12/12 NOT_RUN.
 
 **03/12/2026 · AMC-SALES-VARIANT-SCOPE-01.** Reviewer dùng ngay 4/8 lời đáp của parent `4d07268b`. Candidate mới phân biệt tên sản phẩm, biến thể và bộ phận khách hỏi. Hai chiều mang vai/xách tay đã qua DEV. [Phạm vi, kết quả và câu hỏi cho reviewer](research/sales_advice/VARIANT-SCOPE.md). Independent Reviewer sẽ dùng ca mới. R2 vẫn NO-GO tại `96edee28`, R1 vẫn 12/12 NOT_RUN.
