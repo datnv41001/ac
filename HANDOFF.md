@@ -1,8 +1,10 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**03/12/2026 · AMC-SALES-CONFIGURED-FIELDS-01 chờ review.** Lượt độc lập DN-87 trên `a3046d6e` đạt 0/24 dùng ngay. Cả 24 ca nhận đúng biến thể rồi dừng ở bước chọn cùng một phạm vi nguồn cho mọi trường. Candidate mới chọn nguồn riêng cho dung tích, màu bộ phận và khối lượng linh kiện. Trên 24 ca DEV bình ủ trà, parent đạt 0/24 và candidate đạt 24/24. [Nguyên nhân, phiếu Catalog và giới hạn](research/sales_advice/CONFIGURED-FIELDS.md). Bước tiếp theo là reviewer kiểm lời khách và việc Catalog nhận trên candidate đã khóa.
+
 **03/12/2026 · Đã chốt review AMC-SALES-MEASURE-DISPUTE-01.** Tại commit `a3046d6e294250572643aa636517e86280013f93`, tree `f0fae6a4c0f12c25aef64af459c883c25075abc3`, reviewer đánh giá **40/40** lời đáp và phiếu nội bộ dùng ngay trên sản phẩm tổng hợp GT-82, **0 ca cần sửa**. Sales chọn đúng 12 ANSWER và 28 PARTIAL. Cả 80/80 khẳng định về sản phẩm đều có nguồn. Trong 12/12 ca tranh chấp chiều cao, khách được báo hai phiếu chưa thống nhất và Catalog nhận đủ giá trị, đơn vị, tài liệu, revision và vị trí. Hai câu nhắc thuần giữ nguyên việc của câu nền. Cả 20 câu nhắc có hỏi thêm chiều cao đều được trả lời đúng theo nguồn. [Kết quả theo nhóm và checksum reviewer](research/sales_advice/MEASURE-DISPUTE.md#review-doc-lap).
 
-**Việc kế tiếp** · Reviewer chọn một dòng sản phẩm tổng hợp khác GT-82 và các sản phẩm DEV, khóa trước bộ nguồn và tiêu chí dùng ngay rồi thử chính commit trên. Kết quả sản phẩm mới được ghi riêng. R2 tại `96edee28` giữ NO-GO, 0/12 dùng ngay. R1 giữ 12/12 NOT_RUN. Chưa có work unit được doanh nghiệp nghiệm thu. [Các bước và tiêu chí thử](docs/AMC-ROADMAP.md#thu-san-pham-moi).
+**Lượt sau GT-82** · Reviewer đã thử DN-87 trên cùng commit. R2 tại `96edee28` giữ NO-GO, 0/12 dùng ngay. R1 giữ 12/12 NOT_RUN. Chưa có work unit được doanh nghiệp nghiệm thu. [Các bước và tiêu chí thử](docs/AMC-ROADMAP.md#thu-san-pham-moi).
 
 **03/12/2026 · AMC-SALES-QUALIFIED-READING-01.** Reviewer dùng ngay 10/24 lời đáp của parent `39488f07`. Candidate trả 383 mm từ MT M7 trên câu hỏi mới, giữ điều kiện tháo đủ bốn chân và mặt bục nằm ngang. 18/18 ca DEV mới kiểm cả câu nhắc lẫn câu hỏi đi kèm. [Số đo MT, so sánh DEV và giới hạn](research/sales_advice/QUALIFIED-READING.md). Bước tiếp theo là review độc lập. R2 giữ NO-GO, R1 giữ 12/12 NOT_RUN.
 

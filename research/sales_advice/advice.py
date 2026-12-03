@@ -690,7 +690,7 @@ RECAP = (RECAP_LEAD + rf"(?: {RECIPIENT})? (?:đúng )?(?:cả hai|hai|các|nh�
          + rf"(?: {RECIPIENT})?(?: nhé| nha)?")
 
 
-def question_parts(question, sku):
+def question_parts(question, sku, *, component_conditions=False):
     # Preserve bare commas in entity references, measurements and qualifiers.
     separator = (r"\s+(?:và|còn về|đồng thời|hay là)\s+|,\s*còn\s+|[;?]+|"
                  r"\.\s+(?=(?:giá|báo giá|tồn kho|giao hàng|chiều cao|" + RECAP_LEAD + r"|nếu (?:đã )?tháo|"
@@ -704,6 +704,15 @@ def question_parts(question, sku):
     start = 0
     for boundary in re.finditer(separator, question):
         if any(left <= boundary.start() < right for left, right in states):
+            continue
+        # A weighing condition can contain several qualifiers, including an
+        # excluded part. Keep that part with its mass request.
+        if (component_conditions and boundary[0].strip() == "và" and
+                re.search(r"\b(?:khối lượng|trọng lượng|nặng)\b[^?;!]*\bkhi\b", question[start:boundary.start()]) and
+                re.match(r"(?:(?:không )?có|không kèm|không gồm)\s+[^?;!]+?(?=[;?!]|$)",
+                         question[boundary.end():]) and
+                not re.search(r"\b(?:bao nhiêu|màu gì|được không|là gì|hay không)\b",
+                              re.split(r"[?;!]|\s+và\s+", question[boundary.end():], maxsplit=1)[0])):
             continue
         parts.append(question[start:boundary.start()])
         start = boundary.end()
@@ -786,6 +795,142 @@ def source_reference(row):
 def documented_value(row):
     value = (row["raw_value"] + " " + row["raw_unit"]).strip()
     return f"{value} [{source_reference(row)}]"
+
+
+# A catalog scope may have three levels: product, variant, and applicability.
+# Only use this interpretation when every eligible row has the same header.
+def scope_levels(row):
+    return [norm(part) for part in row["scope"].split(",")]
+
+
+def configured_variant(rows, question):
+    scopes = [scope_levels(row) for row in rows]
+    if not all(len(parts) in (2, 3) and VARIANT.match(parts[1]) for parts in scopes):
+        return ""
+    headers = {(p[0], p[1]) for p in scopes}
+    if len(headers) == 1 and any(len(p) == 3 for p in scopes):
+        name, variant = headers.pop()
+        descriptor = VARIANT.sub("", variant, count=1)
+        if any(contains(question, prefix + descriptor) for prefix in ("phiên bản ", "biến thể ", "bản ")):
+            return f"{rows[0]['sku']} ({name}, {variant})"
+    return ""
+
+
+SETUP_VERB = r"(?:gắn|tháo|lắp|rút|cài|gỡ)"
+SETUP = re.compile(r"\bkhi ((?:(?:không|chưa) )?" + SETUP_VERB +
+                   r"\s+[^,;?.!]+?)(?=,\s*|\s+thì\b|\s+là bao nhiêu\b|[;?.!]|$)")
+
+
+def applies_to_setup(scope, setup, field):
+    if not scope or scope == setup:
+        return True
+    # A component supplied alongside the product is a separate evidence scope.
+    part = re.fullmatch(r"(.+) rời đi kèm", scope)
+    if part:
+        return contains(field, part[1] + " đi kèm")
+    both = re.fullmatch(r"cả khi (" + SETUP_VERB + r") và (" + SETUP_VERB + r") (.+)", scope)
+    if both:
+        if not setup:
+            return True  # The quoted claim carries the explicit two-state scope.
+        operation = re.split(r" (?:tại|ở|vào|ra khỏi|khỏi) ", setup, maxsplit=1)[0]
+        return operation in {both[1] + " " + both[3], both[2] + " " + both[3]}
+    return False
+
+
+def configured_measure(rows, label, subject, setup, condition, kind, target):
+    """Check a direct observation and its measurement basis before comparing units."""
+    applicable = []
+    invalid = []
+    for row in rows:
+        excerpt = norm(row["excerpt"]).removesuffix(".")
+        value = norm(row["raw_value"] + " " + row["raw_unit"])
+        unit = units(row["raw_unit"])
+        valid_unit = unit and not unit[1] and SCALES[unit[0]][0] == kind
+        if kind == "volume":
+            statement = re.escape(label) + r"(?: là |\s*:\s*)" + re.escape(value)
+            qualifier = re.escape("khi " + setup)
+            wording = rf"(?:{qualifier}, {statement}|{statement} {qualifier})" if setup else statement
+            match = re.fullmatch(wording, excerpt)
+            basis = setup
+        else:
+            component = re.sub(r"^(?:khối lượng|trọng lượng) (?:của )?", "", label)
+            wording = (rf"(?:{re.escape(component)} (?:cân )?nặng |{re.escape(label)}(?: là |\s*:\s*))"
+                       + re.escape(value) + r"(?: khi ([^.;!?]+))?")
+            match = re.fullmatch(wording, excerpt)
+            basis = (match[1] or "") if match else ""
+        if valid_unit and usable_operand(row, "") and match and (not condition or condition == basis):
+            canonical = number(row["raw_value"]) * SCALES[unit[0]][1]
+            applicable.append((canonical, basis, row))
+        else:
+            invalid.append(row)
+    resume = f"Catalog xác nhận giá trị, đơn vị và phiếu hiện hành (revision, vị trí) cho {subject} trước khi Sales báo khách."
+    if not rows:
+        return gap("catalog_owner", f"Chưa có số đo hiện hành cho {subject}.",
+                   f"Bổ sung phiếu hoặc đo {subject}, ghi đơn vị và vị trí trên tài liệu.", resume)
+    if invalid or len({basis for _, basis, _ in applicable}) > 1:
+        return gap("catalog_owner", f"Chưa xác nhận cùng điều kiện đo cho {subject}.",
+                   f"Đối chiếu điều kiện, số đo và đơn vị cho {subject}: " +
+                   "; ".join(source_reference(row) for row in rows) + ".", resume)
+    if len({value for value, _, _ in applicable}) > 1:
+        return gap("catalog_owner", f"Các phiếu hiện hành chưa thống nhất về {subject}.",
+                   f"Catalog phân xử {subject}: " + "; ".join(documented_value(r) for r in rows) + ".", resume)
+    return numeric("", rows, kind, target, None)
+
+
+def configured_clause(q, setups, rows, header):
+    """Bind only the requested field to its source scopes within a verified variant."""
+    text = catalog_field_question(q, rows).strip(" ?.!")
+    # Extract only a delimited setup. All other words still belong to the ask.
+    text = SETUP.sub("", text).strip(" ,")
+    text = re.sub(r"^(?:thì |thêm )", "", text)
+    color = component_color(text)
+    measure = re.fullmatch(r"((?:dung tích|thể tích|khối lượng|trọng lượng) [\w -]+?)"
+                           r"(?: khi (.+?))?(?: (?:là )?bao nhiêu(?: (" + UNIT_RE + r"))?)?", text)
+    if not color and not measure:
+        return None
+    if any(contains(text, word) for word in (*TECH, *CERT, "giá", "tồn kho", "cam kết", "đặt hàng", "giao hàng")):
+        return None
+    label = color[0] if color else measure[1]
+    condition = (measure[2] or "") if measure else ""
+    target = ALIASES[measure[3]] if measure and measure[3] else None
+    kind = "volume" if label.startswith(("dung tích", "thể tích")) else "mass"
+    if target and SCALES[target][0] != kind:
+        return None
+    field = label.removesuffix(" đi kèm")
+    requested = label + " đi kèm" if color and color[1] else label
+    scoped = []
+    for row in rows:
+        source_field = norm(row["field"])
+        if source_field in (field, requested) or (not color and field.startswith(source_field + " ")):
+            levels = scope_levels(row)
+            scoped.append((row, levels[2] if len(levels) == 3 else ""))
+    setup = next(iter(setups)) if len(setups) == 1 else ""
+    if len(setups) != 1 and any(re.match(SETUP_VERB + r" ", scope) for _, scope in scoped):
+        return gap("customer", f"Cần xác định cấu hình áp dụng cho {label} của {header}.",
+                   f"Hỏi khách cấu hình cần tra riêng cho {label}.", "Khách xác nhận một cấu hình cụ thể.")
+    matched = [row for row, scope in scoped if applies_to_setup(scope, setup, requested)]
+    subject = requested + " của " + header
+    if setup and (kind == "volume" or color):
+        subject += " khi " + setup
+    if condition:
+        subject += " khi " + condition
+    if color:
+        if matched:
+            component = re.escape(label.removeprefix("màu "))
+            for row in matched:
+                # The label and value alone could describe two different parts.
+                value = re.escape(norm(row["raw_value"]))
+                statement = re.split(r"[.,;!?]", norm(row["excerpt"]), maxsplit=1)[0]
+                if not re.fullmatch(rf"(?:{component}(?: đi kèm)? (?:có )?màu |"
+                                    rf"màu (?:của )?{component}(?: đi kèm)?(?: là |\s*:\s*)){value}", statement):
+                    refs = "; ".join(source_reference(r) for r in matched)
+                    return gap("catalog_owner", f"Chưa xác nhận được {subject} từ trích đoạn.",
+                               f"Đối chiếu bộ phận và màu cho {subject}: {refs}.",
+                               f"Catalog xác nhận đúng bộ phận trên phiếu hiện hành cho {subject}.")
+            return catalog_fact(matched, label, require_included=color[1])
+        return gap("catalog_owner", f"Chưa có phiếu xác nhận {subject}.",
+                   f"Bổ sung nguồn hiện hành cho {subject}.", f"Catalog xác nhận đúng {subject}.")
+    return configured_measure(matched, label, subject, setup, condition, kind, target)
 
 
 def catalog_fact(rows, field, require_included=False):
@@ -1135,8 +1280,20 @@ def advise(data):
         else:
             with localcontext() as ctx:
                 ctx.prec = 80
-                for part in question_parts(q, eligible[0]["sku"]):
+                header = "" if carton else configured_variant(eligible, lookup)
+                setups = set()
+                for part in question_parts(q, eligible[0]["sku"], component_conditions=bool(header)):
                     if part.strip(" .,"):
+                        bound = None
+                        if header:
+                            # A later change of configuration cannot ground an earlier answer.
+                            setups = {m[1].strip() for m in SETUP.finditer(part)} or setups
+                            bound = configured_clause(part, setups, eligible, header)
+                        if bound is not None:
+                            new_claims, missing = bound
+                            claims.extend(c for c in new_claims if c not in claims)
+                            gaps.extend(g for g in missing if g not in gaps)
+                            continue
                         rows, scope_problem = scoped_rows(eligible, part, lookup)
                         if scope_problem:
                             gaps.extend(g for g in scope_problem[1] if g not in gaps)
