@@ -5,7 +5,7 @@ Cập nhật ngày 03/12/2026 theo giờ Việt Nam. Chủ sản phẩm giữ qu
 ## Khi chủ sản phẩm nói “tiếp tục”
 
 1. Đọc mục này, đầu [HANDOFF](../HANDOFF.md), [sổ trạng thái](IMPLEMENTATION_STATUS.md) và [các cổng phát hành](SECURITY_AND_GA_BLOCKERS.md). Đối chiếu nhánh, SHA/tree, diff và việc chưa push trước khi viết. Nhánh chính là `main`. Một nhánh nghiên cứu hoặc một file trên máy chưa chứng minh main có chức năng đó.
-2. **AMC-SALES-NOTICE-SCOPE-01 chờ reviewer.** Đánh giá 16 lời khách, 8 phiếu Catalog đã sửa trên BC-64 và cách xử lý phiên bản nhiều từ trên BL-52. Kiểm riêng mức gửi nguyên văn và việc Catalog được giao. [Đầu ra và tiêu chí kiểm](../research/sales_advice/NOTICE-SCOPE.md).
+2. **AMC-SALES-QUOTED-ORDERS-01 chờ reviewer.** Chấm cặp LM-62 có cùng câu chữ trong tên phiên bản hoặc trong chỉ thị độc lập. Đọc nguyên văn cả câu ghép về màu và khối lượng, qualifier, tài liệu được dẫn và điều kiện Catalog giao lại cho Sales. Đánh giá độc lập trên dữ liệu mới cần quyền riêng. [Đầu ra và tiêu chí kiểm](../research/sales_advice/QUOTED-ORDERS.md).
 3. Mỗi lượt chọn một việc mà người nhận có thể dùng hoặc đánh giá, ghi giả định, tìm bằng chứng ngược, viết phép thử chặn lỗi rồi thực hiện. Tách thử thuận, thử nghịch và phần chưa đo. Mỗi milestone đã xong ghi commit, tree, artifact, người nhận, việc kế tiếp và điều kiện dừng. Đẩy nhánh milestone khi quyền GitHub và trigger phù hợp. Merge vào main cần quyết định riêng.
 4. Khi bị chặn, giữ lần trả về đầu, lý do, chủ quyết định và điều kiện mở lại. Tiếp tục việc độc lập đứng kế trong hàng ưu tiên. Kiểm nguồn và công nghệ trong lúc xử lý vấn đề cụ thể theo [sổ nghiên cứu](research/AMC-APPLIED-SOURCES.md). Cập nhật con trỏ trong cùng thay đổi nếu bước kế tiếp đã đổi.
 

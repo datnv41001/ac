@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**03/12/2026 · AMC-SALES-QUOTED-ORDERS-01 chờ reviewer.** HS-94 trên parent `c27f8db5` giữ kết quả 0/24 toàn ca, 0/12 cặp. Trên sản phẩm DEV mới LM-62, Sales báo dung tích khi câu đình chỉ nằm trong tên bản của vạch khác. Với lệnh thật, Sales giữ dung tích và trả các đặc điểm độc lập có nguồn. So sánh CLI đạt 32/32 theo tiêu chí DEV, parent 0/32. Reviewer chấm riêng lời gửi khách và việc Catalog cần làm. [Hồ sơ DEV](research/sales_advice/QUOTED-ORDERS.md).
+
 **03/12/2026 · AMC-SALES-NOTICE-SCOPE-01 chờ reviewer.** Trên parent `21c3f555`, reviewer chấm BC-64 đạt 16/32 toàn ca. Bản mới sửa đúng 16 lời Sales và 8 phiếu Catalog; 16 stdout BC-64 còn lại cùng 32 stdout TR-46 khớp byte. Đã kiểm 40 ca DEV mới BL-52 và 234 unittest Sales. [Ví dụ, bằng chứng và giới hạn](research/sales_advice/NOTICE-SCOPE.md). Bước kế tiếp là chấm độc lập lời gửi khách, phiếu phân xử tên vạch và lệnh ngừng cả hai vạch.
 
 **03/12/2026 · AMC-SALES-MARK-EXPLANATION-01 chờ reviewer.** Reviewer đã chấm parent `78ddc647` đạt 24/32 lời khách TR-46 và 20/20 phiếu Catalog dùng ngay. Bản mới sửa lý do chờ trên đúng tám câu; 24 đầu ra còn lại khớp byte. Trên BC-64, cả tám ghi chú chỉ thuộc vạch kia có revision thiếu đều cho phép Sales trả số đúng. Tám ca thiếu revision ở chính vạch hỏi giữ số. [Đầu ra mẫu, đối chứng và giới hạn](research/sales_advice/MARK-EXPLANATION.md).

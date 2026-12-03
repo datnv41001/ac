@@ -827,7 +827,8 @@ def applies_to_setup(scope, setup, field):
     # A component supplied alongside the product is a separate evidence scope.
     part = re.fullmatch(r"(.+) rời đi kèm", scope)
     if part:
-        return contains(field, part[1] + " đi kèm")
+        return contains(field, part[1] + " đi kèm") or field in {
+            "khối lượng " + part[1] + " rời", "trọng lượng " + part[1] + " rời"}
     both = re.fullmatch(r"cả khi (" + SETUP_VERB + r") và (" + SETUP_VERB + r") (.+)", scope)
     if both:
         if not setup:
@@ -865,9 +866,44 @@ def volume_mark(label):
     return None
 
 
+TITLE_DELIMITERS = {"«": "»", "“": "”", '"': '"', "(": ")"}
+
+
+def title_spans(text):
+    """Return complete outer spans. An unmatched delimiter leaves the scope unresolved."""
+    spans, stack = [], []
+    for i, char in enumerate(text):
+        if stack and char == stack[-1]:
+            stack.pop()
+            if not stack:
+                spans.append((start, i + 1))
+        elif char in TITLE_DELIMITERS:
+            if not stack:
+                start = i
+            stack.append(TITLE_DELIMITERS[char])
+        elif char in TITLE_DELIMITERS.values():
+            return None
+    return None if stack else spans
+
+
+def directive_surface(text):
+    """Preserve offsets into the source while hiding punctuation and verbs in titles."""
+    spans = title_spans(text)
+    if spans is None:
+        return None
+    visible = list(text)
+    for start, end in spans:
+        visible[start:end] = ["_"] * (end - start)
+    return "".join(visible)
+
+
 def volume_statements(row):
-    # Keep verbatim spans for quotations. A decimal point belongs to the reading.
-    return [s.strip() for s in re.findall(r"(?:[^.;!?]|\.(?=\d))+[.;!?]?", row["excerpt"]) if s.strip()]
+    excerpt = row["excerpt"]
+    surface = directive_surface(excerpt)
+    if surface is None:
+        return None
+    return [excerpt[m.start():m.end()].strip()
+            for m in re.finditer(r"(?:[^.;!?]|\.(?=\d))+[.;!?]?", surface) if m[0].strip()]
 
 
 BOTH_MARKS_STOP = (r"(?:ngừng|dừng|tạm dừng|đình chỉ) (?:dùng|sử dụng) "
@@ -888,12 +924,11 @@ def mark_notice(part):
     if not stop:
         return None
     reference = stop[2] or ""
-    both = re.fullmatch(r"(.+?)(?:,\s*|\s+)(?:và|đồng thời)\s+" + BOTH_MARKS_STOP, reference, re.I)
-    if both:
-        prefix = both[1]
-        if (prefix.count("«") == prefix.count("»") and prefix.count("“") == prefix.count("”")
-                and prefix.count('"') % 2 == 0):
-            return "both", norm(stop[1]), prefix
+    surface = directive_surface(reference)
+    if surface is not None:
+        both = re.fullmatch(r"(.+?)(?:,\s*|\s+)(?:và|đồng thời)\s+" + BOTH_MARKS_STOP, surface, re.I)
+        if both:
+            return "both", norm(stop[1]), reference[:both.end(1)]
     return "suspended", norm(stop[1]), reference
 
 
@@ -918,9 +953,8 @@ def sheet_citation(reference, editions):
     if not edition or norm(edition) in registered:
         return title, edition
     edition, labeled = re.subn(r"^(?:revision|phiên bản|bản)\s+", "", edition, flags=re.I)
-    quoted = re.fullmatch(r'«([^«»]+)»|“([^“”]+)”|"([^"]+)"', edition)
-    if quoted:
-        return title, next(v for v in quoted.groups() if v is not None)
+    if title_spans(edition) == [(0, len(edition))] and edition[1:-1].strip():
+        return title, edition[1:-1]
     key = norm(edition)
     compact = r"[a-z]|[a-z]*\d[a-z0-9]*|[a-z0-9]+(?:[-._/][a-z0-9]+)+"
     if key in registered or re.fullmatch(compact, key):
@@ -967,6 +1001,10 @@ def screen_mark_evidence(rows, requested, setup):
             reference = (norm(row[key]), norm(row["revision"]))
             references.setdefault(reference, set()).add(row["source_id"])
         parts = volume_statements(row)
+        if parts is None:
+            flag("scope", f"Đối chiếu ranh giới tên phiên bản và phạm vi lệnh trên {source_reference(row)}.",
+                 "Dấu bao tên phiên bản trên phiếu chưa khớp nên chưa xác định được phạm vi lệnh.")
+            continue
         first = parts[0] if parts else ""
         provisional = " tạm ghi " in norm(first)
         text = norm(first).replace(" tạm ghi ", " là ")
@@ -1002,7 +1040,10 @@ def screen_mark_evidence(rows, requested, setup):
         if unmarked:
             flag("unmarked", f"Phiếu {ref} chưa ghi vạch đo; bổ sung phiếu hoặc đo lại đúng vạch được hỏi.",
                  "Phiếu hiện có chưa ghi số đo đến vạch nào.")
+        previous_citation = None
         for part in parts if notice_only else parts[1:]:
+            preceding = previous_citation
+            previous_citation = None
             note = norm(part).rstrip(".;")
             if observed and note == "chỉ áp dụng cho vạch " + observed[1]:
                 exclusive = True
@@ -1024,10 +1065,21 @@ def screen_mark_evidence(rows, requested, setup):
                 citation = sheet_citation(reference, editions) if reference else None
                 bound = (norm(citation[0]), norm(citation[1])) if citation else None
                 cited = f" dẫn «{reference}»" if citation else ""
+                previous_citation = citation
                 if effect == "both":
-                    flag("notice", f"Phiếu {ref}{cited}. Xác minh hiệu lực của lệnh ngừng dùng số đo của cả hai vạch "
-                         f"đối với vạch {requested[1]} và phiếu được phép dùng khi báo lại.",
-                         "Thông báo yêu cầu ngừng dùng số đo của cả hai vạch.")
+                    if not reference and preceding:
+                        doc, edition = preceding
+                        cited = f" dẫn {doc}" + (f", phiên bản «{edition}»" if edition else "")
+                    if reference:
+                        flag("notice", f"Phiếu {ref}{cited}. Xác minh hiệu lực của lệnh ngừng dùng số đo của cả hai vạch "
+                             f"đối với vạch {requested[1]} và phiếu được phép dùng khi báo lại.",
+                             "Thông báo yêu cầu ngừng dùng số đo của cả hai vạch.")
+                    else:
+                        flag("notice", f"Phiếu {ref}{cited}. Lệnh riêng ngừng dùng số đo ở cả hai vạch. "
+                             f"Đối chiếu xem đã có văn bản cho phép dùng lại số đo ở vạch {requested[1]} "
+                             "và phiếu đo hiện hành tương ứng hay chưa.",
+                             f"Thông báo yêu cầu ngừng dùng số đo của cả hai vạch. "
+                             f"Tôi sẽ báo dung tích đến vạch {requested[1]} khi có phiếu cho phép dùng lại số đo.")
                 elif (requested[0], mark) not in known_marks:
                     flag("notice", f"Đối chiếu tên vạch {mark} trên {ref}{cited} với vạch {requested[1]}; "
                          "xác minh thông báo có ảnh hưởng đến số đo đang hỏi hay không.",
@@ -1153,6 +1205,12 @@ def configured_clause(q, setups, rows, header):
     # Extract only a delimited setup. All other words still belong to the ask.
     text = SETUP.sub("", text).strip(" ,")
     text = re.sub(r"^(?:thì |thêm )", "", text)
+    # The grammatical subject of a weight question is the component being weighed.
+    mass_ask = re.fullmatch(r"([\w -]+?)(?: cân)? nặng bao nhiêu(?: (" + UNIT_RE + r"))?(?: khi (.+))?", text)
+    if mass_ask:
+        component, unit, weighing_condition = mass_ask.groups()
+        text = "khối lượng " + component + (" khi " + weighing_condition if weighing_condition else "")
+        text += " bao nhiêu" + (" " + unit if unit else "")
     color = component_color(text)
     measure = re.fullmatch(r"((?:dung tích|thể tích|khối lượng|trọng lượng) [\w -]+?)"
                            r"(?: khi (.+?))?(?: (?:là )?bao nhiêu(?: (" + UNIT_RE + r"))?)?", text)
@@ -1180,7 +1238,10 @@ def configured_clause(q, setups, rows, header):
             # reading explicitly tagged with another mark on the same metric.
             if requested_mark and volume_mark(source_field):
                 source_field = source_field.partition(" đến vạch ")[0]
-        if source_field in (field, requested) or (not color and field.startswith(source_field + " ")):
+        # Include the observation by its subject, then validate its value.
+        # Dropping it here on a value mismatch would hide a conflicting record.
+        specific_color = color and field.startswith(source_field + " ") and color_observation(row, field) is not None
+        if source_field in (field, requested) or specific_color or (not color and field.startswith(source_field + " ")):
             levels = scope_levels(row)
             scoped.append((row, levels[2] if len(levels) == 3 else ""))
     setup = next(iter(setups)) if len(setups) == 1 else ""
@@ -1195,26 +1256,31 @@ def configured_clause(q, setups, rows, header):
         subject += " khi " + condition
     if color:
         if matched:
-            component = re.escape(label.removeprefix("màu "))
             for row in matched:
                 # The label and value alone could describe two different parts.
-                value = re.escape(norm(row["raw_value"]))
-                statement = re.split(r"[.,;!?]", norm(row["excerpt"]), maxsplit=1)[0]
-                if not re.fullmatch(rf"(?:{component}(?: đi kèm)? (?:có )?màu |"
-                                    rf"màu (?:của )?{component}(?: đi kèm)?(?: là |\s*:\s*)){value}", statement):
+                if color_observation(row, label) != norm(row["raw_value"]):
                     refs = "; ".join(source_reference(r) for r in matched)
                     return gap("catalog_owner", f"Chưa xác nhận được {subject} từ trích đoạn.",
                                f"Đối chiếu bộ phận và màu cho {subject}: {refs}.",
                                f"Catalog xác nhận đúng bộ phận trên phiếu hiện hành cho {subject}.")
-            return catalog_fact(matched, label, require_included=color[1])
+            return catalog_fact(matched, label, require_included=color[1], bound_color=True)
         return gap("catalog_owner", f"Chưa có phiếu xác nhận {subject}.",
                    f"Bổ sung nguồn hiện hành cho {subject}.", f"Catalog xác nhận đúng {subject}.")
     return configured_measure(matched, label, subject, setup, condition, kind, target)
 
 
-def catalog_fact(rows, field, require_included=False):
+def color_observation(row, field):
+    component = re.escape(field.removeprefix("màu "))
+    statement = re.split(r"[.,;!?]", norm(row["excerpt"]), maxsplit=1)[0]
+    match = re.fullmatch(rf"(?:{component}(?: đi kèm)? (?:có )?màu |"
+                         rf"màu (?:của )?{component}(?: đi kèm)?(?: là |\s*:\s*))(.+)", statement)
+    return match[1] if match else None
+
+
+def catalog_fact(rows, field, require_included=False, *, bound_color=False):
     labels = {field, field + " đi kèm"} if require_included else {field}
-    matches = [r for r in rows if CATALOG_LABELS.get(norm(r["field"]), norm(r["field"])) in labels]
+    matches = rows if bound_color else [
+        r for r in rows if CATALOG_LABELS.get(norm(r["field"]), norm(r["field"])) in labels]
     subject = f'{rows[0]["sku"]} ({rows[0]["scope"]})'
     resume = f"Catalog xác nhận {field} theo phiếu hiện hành cho {subject}."
     if not matches:

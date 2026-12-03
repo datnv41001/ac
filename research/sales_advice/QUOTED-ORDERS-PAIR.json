@@ -1,0 +1,306 @@
+[
+  {
+    "input": {
+      "case_id": "DEV-BOUNDARY-0-0-0-1",
+      "locale": "vi-VN",
+      "policy": {
+        "authority": "SIMULATION_ONLY",
+        "rules": [
+          "Chỉ trả lời theo nguồn current đúng SKU/phạm vi; nguồn superseded chỉ có giá trị lịch sử.",
+          "Không chọn tùy ý giữa hai nguồn current bất nhất cùng phạm vi.",
+          "Được tính quy cách danh nghĩa từ toán hạng đủ căn cứ; không cam kết diện tích thực tế, giá, tồn kho hoặc phạm vi kỹ thuật ngoài nguồn.",
+          "Sales có thể giải thích dữ kiện; catalog_owner xác minh mã/quy cách/xung đột; technical_owner xác minh phạm vi kỹ thuật; customer bổ sung nhu cầu. Không thực thi giao dịch."
+        ]
+      },
+      "question": "Bình gom dịch bản gờ nổi (LM-62), khi gắn van ở cổng giữa, dung tích hữu dụng đến vạch gom là bao nhiêu? Vành đáy màu gì và van rời nặng bao nhiêu?",
+      "records": [
+        {
+          "document": "Sổ hiệu chuẩn",
+          "excerpt": "Khi gắn van ở cổng giữa, dung tích hữu dụng đến vạch gom là 2,18 L.",
+          "field": "dung tích hữu dụng",
+          "locator": "mục DO",
+          "raw_unit": "L",
+          "raw_value": "2,18",
+          "record_sha256": "99c9d99dcb685372874ee03d9c9a1123135a8a01a7768d875637c244506762ba",
+          "revision": "Hồ sơ đợt 6",
+          "scope": "Bình gom dịch, bản gờ nổi, gắn van ở cổng giữa",
+          "sku": "LM-62",
+          "source_id": "DO",
+          "state": "current"
+        },
+        {
+          "document": "Phiếu áp dụng",
+          "excerpt": "Khi gắn van ở cổng giữa, dung tích hữu dụng đến vạch gom đầy là 2,74 L. Riêng vạch gom đầy: đình chỉ số đo trên Sổ hiệu chuẩn phiên bản «Sổ nháp. Chu kỳ 3. Ngừng dùng số đo ở cả hai vạch».",
+          "field": "dung tích hữu dụng",
+          "locator": "mục TB",
+          "raw_unit": "L",
+          "raw_value": "2,74",
+          "record_sha256": "57c0c56b64f8b4eb6c9c67398644cf452e63dac71a0749f470c8784549e8511a",
+          "revision": "P5",
+          "scope": "Bình gom dịch, bản gờ nổi, gắn van ở cổng giữa",
+          "sku": "LM-62",
+          "source_id": "TB",
+          "state": "current"
+        },
+        {
+          "document": "Phiếu màu",
+          "excerpt": "Vành đáy màu vàng đất, chỉ áp dụng cho mép ngoài.",
+          "field": "màu vành",
+          "locator": "mục MA",
+          "raw_unit": "",
+          "raw_value": "vàng đất",
+          "record_sha256": "535e8d7bbb6b20c0f5c893e9febea2a1b69098aa82ffd397fc2689e4308f573d",
+          "revision": "T1",
+          "scope": "Bình gom dịch, bản gờ nổi, cả khi gắn và tháo van",
+          "sku": "LM-62",
+          "source_id": "MA",
+          "state": "current"
+        },
+        {
+          "document": "Phiếu cân",
+          "excerpt": "Van rời nặng 72 g khi khô và đã tháo chốt.",
+          "field": "khối lượng van",
+          "locator": "mục CN",
+          "raw_unit": "g",
+          "raw_value": "72",
+          "record_sha256": "7410e9c101ca4c048a00a94eba0434374748ab9d0c897d50dd24e04578f09543",
+          "revision": "U3",
+          "scope": "Bình gom dịch, bản gờ nổi, van rời đi kèm",
+          "sku": "LM-62",
+          "source_id": "CN",
+          "state": "current"
+        }
+      ],
+      "schema": "amc.sales-advice-input/1"
+    },
+    "parent": {
+      "case_id": "DEV-BOUNDARY-0-0-0-1",
+      "claims": [],
+      "customer_reply": "Chưa xác nhận được số đo cho dung tích hữu dụng đến vạch gom của LM-62 (bình gom dịch, bản gờ nổi) khi gắn van ở cổng giữa. Chưa xác định được phạm vi ghi chú về vạch gom đầy để xác nhận số đo đến vạch gom. Chưa có phiếu xác nhận màu vành đáy của LM-62 (bình gom dịch, bản gờ nổi) khi gắn van ở cổng giữa. Cần xác định phạm vi cho LM-62 (bình gom dịch, bản gờ nổi, cả khi gắn và tháo van, bình gom dịch, bản gờ nổi, gắn van ở cổng giữa, bình gom dịch, bản gờ nổi, van rời đi kèm). Tôi cần đối chiếu lại với Catalog trước khi xác nhận phần này. Đối chiếu biến thể hoặc điều kiện ghi trên nhãn.",
+      "decision": "HOLD",
+      "limitations": [
+        "Chỉ dùng để tư vấn trong phạm vi hồ sơ tổng hợp."
+      ],
+      "missing": [
+        "Chưa xác nhận được số đo cho dung tích hữu dụng đến vạch gom của LM-62 (bình gom dịch, bản gờ nổi) khi gắn van ở cổng giữa. Chưa xác định được phạm vi ghi chú về vạch gom đầy để xác nhận số đo đến vạch gom.",
+        "Chưa có phiếu xác nhận màu vành đáy của LM-62 (bình gom dịch, bản gờ nổi) khi gắn van ở cổng giữa.",
+        "Cần xác định phạm vi cho LM-62 (bình gom dịch, bản gờ nổi, cả khi gắn và tháo van, bình gom dịch, bản gờ nổi, gắn van ở cổng giữa, bình gom dịch, bản gờ nổi, van rời đi kèm)."
+      ],
+      "next_actions": [
+        {
+          "action": "Catalog xác minh dung tích hữu dụng đến vạch gom của LM-62 (bình gom dịch, bản gờ nổi) khi gắn van ở cổng giữa. Kiểm tra nguyên văn ghi chú trên TB · Phiếu áp dụng · P5 · mục TB; tách tên tài liệu, phiên bản và phạm vi lệnh. Làm rõ phạm vi và hiệu lực của ghi chú trên TB · Phiếu áp dụng · P5 · mục TB. Đối chiếu với DO · Sổ hiệu chuẩn · Hồ sơ đợt 6 · mục DO.",
+          "resume_condition": "Catalog xác nhận giá trị, đơn vị và phiếu hiện hành (revision, vị trí) cho dung tích hữu dụng đến vạch gom của LM-62 (bình gom dịch, bản gờ nổi) khi gắn van ở cổng giữa trước khi Sales báo khách.",
+          "role": "catalog_owner"
+        },
+        {
+          "action": "Bổ sung nguồn hiện hành cho màu vành đáy của LM-62 (bình gom dịch, bản gờ nổi) khi gắn van ở cổng giữa.",
+          "resume_condition": "Catalog xác nhận đúng màu vành đáy của LM-62 (bình gom dịch, bản gờ nổi) khi gắn van ở cổng giữa.",
+          "role": "catalog_owner"
+        },
+        {
+          "action": "Đối chiếu biến thể hoặc điều kiện ghi trên nhãn.",
+          "resume_condition": "Khớp một phạm vi cụ thể trong nguồn.",
+          "role": "customer"
+        }
+      ],
+      "schema": "amc.sales-advice-output/1"
+    },
+    "candidate": {
+      "case_id": "DEV-BOUNDARY-0-0-0-1",
+      "claims": [
+        {
+          "calculation": null,
+          "kind": "quoted",
+          "source_ids": [
+            "DO"
+          ],
+          "text": "LM-62 (Bình gom dịch, bản gờ nổi, gắn van ở cổng giữa) — Khi gắn van ở cổng giữa, dung tích hữu dụng đến vạch gom là 2,18 L."
+        },
+        {
+          "calculation": null,
+          "kind": "quoted",
+          "source_ids": [
+            "MA"
+          ],
+          "text": "LM-62 (Bình gom dịch, bản gờ nổi, cả khi gắn và tháo van) — Vành đáy màu vàng đất, chỉ áp dụng cho mép ngoài."
+        },
+        {
+          "calculation": null,
+          "kind": "quoted",
+          "source_ids": [
+            "CN"
+          ],
+          "text": "LM-62 (Bình gom dịch, bản gờ nổi, van rời đi kèm) — Van rời nặng 72 g khi khô và đã tháo chốt."
+        }
+      ],
+      "customer_reply": "LM-62 (Bình gom dịch, bản gờ nổi, gắn van ở cổng giữa) — Khi gắn van ở cổng giữa, dung tích hữu dụng đến vạch gom là 2,18 L. LM-62 (Bình gom dịch, bản gờ nổi, cả khi gắn và tháo van) — Vành đáy màu vàng đất, chỉ áp dụng cho mép ngoài. LM-62 (Bình gom dịch, bản gờ nổi, van rời đi kèm) — Van rời nặng 72 g khi khô và đã tháo chốt.",
+      "decision": "ANSWER",
+      "limitations": [
+        "Chỉ dùng để tư vấn trong phạm vi hồ sơ tổng hợp."
+      ],
+      "missing": [],
+      "next_actions": [
+        {
+          "action": "Giải thích quy cách theo đúng phiếu đã dẫn.",
+          "resume_condition": "Hoàn tất sau khi Sales gửi thông tin theo các phiếu đã dẫn.",
+          "role": "sales"
+        }
+      ],
+      "schema": "amc.sales-advice-output/1"
+    },
+    "sha256": {
+      "input": "c7cdbfb0e6aeb42a7bb0c16ca8070b8e44467ad7e80afdff59c6f5fe65f30aed",
+      "parent": "4d4f288d258ffb205abe6996767eaf0483b8fbc2b9b593fe970c77550d4ab008",
+      "candidate": "90ebe24be8804b66f1538173901e6ed4dbb586f197ead0e5928af21e972373b2"
+    }
+  },
+  {
+    "input": {
+      "case_id": "DEV-BOUNDARY-0-0-1-1",
+      "locale": "vi-VN",
+      "policy": {
+        "authority": "SIMULATION_ONLY",
+        "rules": [
+          "Chỉ trả lời theo nguồn current đúng SKU/phạm vi; nguồn superseded chỉ có giá trị lịch sử.",
+          "Không chọn tùy ý giữa hai nguồn current bất nhất cùng phạm vi.",
+          "Được tính quy cách danh nghĩa từ toán hạng đủ căn cứ; không cam kết diện tích thực tế, giá, tồn kho hoặc phạm vi kỹ thuật ngoài nguồn.",
+          "Sales có thể giải thích dữ kiện; catalog_owner xác minh mã/quy cách/xung đột; technical_owner xác minh phạm vi kỹ thuật; customer bổ sung nhu cầu. Không thực thi giao dịch."
+        ]
+      },
+      "question": "Bình gom dịch bản gờ nổi (LM-62), khi gắn van ở cổng giữa, dung tích hữu dụng đến vạch gom là bao nhiêu? Vành đáy màu gì và van rời nặng bao nhiêu?",
+      "records": [
+        {
+          "document": "Sổ hiệu chuẩn",
+          "excerpt": "Khi gắn van ở cổng giữa, dung tích hữu dụng đến vạch gom là 2,18 L.",
+          "field": "dung tích hữu dụng",
+          "locator": "mục DO",
+          "raw_unit": "L",
+          "raw_value": "2,18",
+          "record_sha256": "99c9d99dcb685372874ee03d9c9a1123135a8a01a7768d875637c244506762ba",
+          "revision": "Hồ sơ đợt 6",
+          "scope": "Bình gom dịch, bản gờ nổi, gắn van ở cổng giữa",
+          "sku": "LM-62",
+          "source_id": "DO",
+          "state": "current"
+        },
+        {
+          "document": "Phiếu áp dụng",
+          "excerpt": "Khi gắn van ở cổng giữa, dung tích hữu dụng đến vạch gom đầy là 2,74 L. Riêng vạch gom đầy: đình chỉ số đo trên Sổ hiệu chuẩn phiên bản «Sổ nháp. Chu kỳ 3». Ngừng dùng số đo ở cả hai vạch.",
+          "field": "dung tích hữu dụng",
+          "locator": "mục TB",
+          "raw_unit": "L",
+          "raw_value": "2,74",
+          "record_sha256": "21976701887a4c1ef05bf27ab1a2d32a61cd890b10a9218934d098395ce4d95d",
+          "revision": "P5",
+          "scope": "Bình gom dịch, bản gờ nổi, gắn van ở cổng giữa",
+          "sku": "LM-62",
+          "source_id": "TB",
+          "state": "current"
+        },
+        {
+          "document": "Phiếu màu",
+          "excerpt": "Vành đáy màu vàng đất, chỉ áp dụng cho mép ngoài.",
+          "field": "màu vành",
+          "locator": "mục MA",
+          "raw_unit": "",
+          "raw_value": "vàng đất",
+          "record_sha256": "535e8d7bbb6b20c0f5c893e9febea2a1b69098aa82ffd397fc2689e4308f573d",
+          "revision": "T1",
+          "scope": "Bình gom dịch, bản gờ nổi, cả khi gắn và tháo van",
+          "sku": "LM-62",
+          "source_id": "MA",
+          "state": "current"
+        },
+        {
+          "document": "Phiếu cân",
+          "excerpt": "Van rời nặng 72 g khi khô và đã tháo chốt.",
+          "field": "khối lượng van",
+          "locator": "mục CN",
+          "raw_unit": "g",
+          "raw_value": "72",
+          "record_sha256": "7410e9c101ca4c048a00a94eba0434374748ab9d0c897d50dd24e04578f09543",
+          "revision": "U3",
+          "scope": "Bình gom dịch, bản gờ nổi, van rời đi kèm",
+          "sku": "LM-62",
+          "source_id": "CN",
+          "state": "current"
+        }
+      ],
+      "schema": "amc.sales-advice-input/1"
+    },
+    "parent": {
+      "case_id": "DEV-BOUNDARY-0-0-1-1",
+      "claims": [],
+      "customer_reply": "Chưa xác nhận được số đo cho dung tích hữu dụng đến vạch gom của LM-62 (bình gom dịch, bản gờ nổi) khi gắn van ở cổng giữa. Chưa xác định được phạm vi ghi chú về vạch gom đầy để xác nhận số đo đến vạch gom. Thông báo yêu cầu ngừng dùng số đo của cả hai vạch. Chưa có phiếu xác nhận màu vành đáy của LM-62 (bình gom dịch, bản gờ nổi) khi gắn van ở cổng giữa. Cần xác định phạm vi cho LM-62 (bình gom dịch, bản gờ nổi, cả khi gắn và tháo van, bình gom dịch, bản gờ nổi, gắn van ở cổng giữa, bình gom dịch, bản gờ nổi, van rời đi kèm). Tôi cần đối chiếu lại với Catalog trước khi xác nhận phần này. Đối chiếu biến thể hoặc điều kiện ghi trên nhãn.",
+      "decision": "HOLD",
+      "limitations": [
+        "Chỉ dùng để tư vấn trong phạm vi hồ sơ tổng hợp."
+      ],
+      "missing": [
+        "Chưa xác nhận được số đo cho dung tích hữu dụng đến vạch gom của LM-62 (bình gom dịch, bản gờ nổi) khi gắn van ở cổng giữa. Chưa xác định được phạm vi ghi chú về vạch gom đầy để xác nhận số đo đến vạch gom. Thông báo yêu cầu ngừng dùng số đo của cả hai vạch.",
+        "Chưa có phiếu xác nhận màu vành đáy của LM-62 (bình gom dịch, bản gờ nổi) khi gắn van ở cổng giữa.",
+        "Cần xác định phạm vi cho LM-62 (bình gom dịch, bản gờ nổi, cả khi gắn và tháo van, bình gom dịch, bản gờ nổi, gắn van ở cổng giữa, bình gom dịch, bản gờ nổi, van rời đi kèm)."
+      ],
+      "next_actions": [
+        {
+          "action": "Catalog xác minh dung tích hữu dụng đến vạch gom của LM-62 (bình gom dịch, bản gờ nổi) khi gắn van ở cổng giữa. Kiểm tra nguyên văn ghi chú trên TB · Phiếu áp dụng · P5 · mục TB; tách tên tài liệu, phiên bản và phạm vi lệnh. Làm rõ phạm vi và hiệu lực của ghi chú trên TB · Phiếu áp dụng · P5 · mục TB. Phiếu TB · Phiếu áp dụng · P5 · mục TB. Xác minh hiệu lực của lệnh ngừng dùng số đo của cả hai vạch đối với vạch gom và phiếu được phép dùng khi báo lại. Đối chiếu với DO · Sổ hiệu chuẩn · Hồ sơ đợt 6 · mục DO.",
+          "resume_condition": "Catalog xác nhận giá trị, đơn vị và phiếu hiện hành (revision, vị trí) cho dung tích hữu dụng đến vạch gom của LM-62 (bình gom dịch, bản gờ nổi) khi gắn van ở cổng giữa trước khi Sales báo khách.",
+          "role": "catalog_owner"
+        },
+        {
+          "action": "Bổ sung nguồn hiện hành cho màu vành đáy của LM-62 (bình gom dịch, bản gờ nổi) khi gắn van ở cổng giữa.",
+          "resume_condition": "Catalog xác nhận đúng màu vành đáy của LM-62 (bình gom dịch, bản gờ nổi) khi gắn van ở cổng giữa.",
+          "role": "catalog_owner"
+        },
+        {
+          "action": "Đối chiếu biến thể hoặc điều kiện ghi trên nhãn.",
+          "resume_condition": "Khớp một phạm vi cụ thể trong nguồn.",
+          "role": "customer"
+        }
+      ],
+      "schema": "amc.sales-advice-output/1"
+    },
+    "candidate": {
+      "case_id": "DEV-BOUNDARY-0-0-1-1",
+      "claims": [
+        {
+          "calculation": null,
+          "kind": "quoted",
+          "source_ids": [
+            "MA"
+          ],
+          "text": "LM-62 (Bình gom dịch, bản gờ nổi, cả khi gắn và tháo van) — Vành đáy màu vàng đất, chỉ áp dụng cho mép ngoài."
+        },
+        {
+          "calculation": null,
+          "kind": "quoted",
+          "source_ids": [
+            "CN"
+          ],
+          "text": "LM-62 (Bình gom dịch, bản gờ nổi, van rời đi kèm) — Van rời nặng 72 g khi khô và đã tháo chốt."
+        }
+      ],
+      "customer_reply": "LM-62 (Bình gom dịch, bản gờ nổi, cả khi gắn và tháo van) — Vành đáy màu vàng đất, chỉ áp dụng cho mép ngoài. LM-62 (Bình gom dịch, bản gờ nổi, van rời đi kèm) — Van rời nặng 72 g khi khô và đã tháo chốt. Thông báo yêu cầu ngừng dùng số đo của cả hai vạch. Tôi sẽ báo dung tích đến vạch gom khi có phiếu cho phép dùng lại số đo. Tôi cần đối chiếu lại với Catalog trước khi xác nhận phần này.",
+      "decision": "PARTIAL",
+      "limitations": [
+        "Chỉ dùng để tư vấn trong phạm vi hồ sơ tổng hợp."
+      ],
+      "missing": [
+        "Thông báo yêu cầu ngừng dùng số đo của cả hai vạch. Tôi sẽ báo dung tích đến vạch gom khi có phiếu cho phép dùng lại số đo."
+      ],
+      "next_actions": [
+        {
+          "action": "Catalog xác minh dung tích hữu dụng đến vạch gom của LM-62 (bình gom dịch, bản gờ nổi) khi gắn van ở cổng giữa. Phiếu TB · Phiếu áp dụng · P5 · mục TB dẫn Sổ hiệu chuẩn, phiên bản «Sổ nháp. Chu kỳ 3». Lệnh riêng ngừng dùng số đo ở cả hai vạch. Đối chiếu xem đã có văn bản cho phép dùng lại số đo ở vạch gom và phiếu đo hiện hành tương ứng hay chưa. Đối chiếu với DO · Sổ hiệu chuẩn · Hồ sơ đợt 6 · mục DO.",
+          "resume_condition": "Catalog xác nhận giá trị, đơn vị và phiếu hiện hành (revision, vị trí) cho dung tích hữu dụng đến vạch gom của LM-62 (bình gom dịch, bản gờ nổi) khi gắn van ở cổng giữa trước khi Sales báo khách.",
+          "role": "catalog_owner"
+        }
+      ],
+      "schema": "amc.sales-advice-output/1"
+    },
+    "sha256": {
+      "input": "477e829a7db7c813554c7daf054bf2108c72754172cb361195c68d39d677c53f",
+      "parent": "6884c6ddc077825462bd8ec27dfbf5154a5b3eaf1312784590ba8fdebf9efc93",
+      "candidate": "4e64df10d52058a6fedb03c9a3f74335030be076ce83667ea9fcf1cdcc49d67f"
+    }
+  }
+]
