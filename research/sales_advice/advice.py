@@ -350,6 +350,8 @@ def whole_height_request(q):
     if not whole:
         return "", ""
     subject = "chiều cao toàn " + whole[1].strip()
+    # Keep a surface condition supplied by the buyer, including an unknown pose.
+    # It must be checked against the same measurement as the removal condition.
     removal = REMOVAL.search(q)
     if not removal:
         return subject, ""
@@ -359,7 +361,43 @@ def whole_height_request(q):
         timing = "khi"
     else:
         timing = "sau khi"
-    return subject, f"{timing} {removal[2].strip()}"
+    state_parts = re.split(r"\s+và\s+(?=(?:với )?(?:bề )?mặt\s)", removal[2].strip())
+    conditions = [f"{timing} {state_parts[0]}", *state_parts[1:]]
+    outside_removal = q[:removal.start()] + "," + q[removal.end():]
+    outside_removal = outside_removal.replace(whole[0], ",", 1)
+    for chunk in re.split(r"[,;:.!?]|\b(?:thì|là bao nhiêu|còn bao nhiêu)\b", outside_removal):
+        condition = chunk.strip()
+        if re.search(r"\bmặt\s", condition):
+            conditions.append(condition)
+    return subject, ", ".join(conditions)
+
+
+def matches_height_record(excerpt, subject, value, configuration):
+    removal, _, requested_pose = configuration.partition(", ")
+    surface = re.escape(subject.removeprefix("chiều cao toàn "))
+    pose = re.compile(rf"(?:bề )?mặt (?:của )?{surface} (?:(?:được )?(?:đặt|để) )?"
+                      r"(?:(?:nằm |theo phương )?(?P<horizontal>ngang)|(?:dựng |theo phương )?(?:thẳng )?"
+                      r"(?P<vertical>đứng)|(?:nằm )?(?P<inclined>nghiêng))")
+    # Only detach an affirmative pose of this surface from the measured statement.
+    # Keep decimal commas intact. Extra text such as a retraction invalidates the match.
+    clauses = re.split(r"(?<!\d),\s*|,(?!\d)\s*|\s+và\s+(?=(?:bề )?mặt )", excerpt.removesuffix("."))
+    poses, measured_clauses = [], []
+    for clause in clauses:
+        match = pose.fullmatch(clause)
+        if match:
+            poses.append(match.lastgroup)
+        else:
+            measured_clauses.append(clause)
+    if len(poses) > 1:
+        return False
+    if requested_pose:
+        wanted = pose.fullmatch(re.sub(r"^(?:với|khi|nếu) ", "", requested_pose))
+        if not wanted or poses != [wanted.lastgroup]:
+            return False
+    measure = re.escape(subject) + r"(?: là |\s*:\s*)" + re.escape(value)
+    state = re.escape(removal)
+    core = ", ".join(measured_clauses)
+    return re.fullmatch(rf"(?:{measure} {state}|{state}, {measure})", core) is not None
 
 
 def height_ticket(target, check=""):
@@ -382,10 +420,8 @@ def whole_height_rows(rows, subject, configuration):
         if configuration:
             # Match one documented measurement, including the complete physical state.
             # An earlier installed height or an unmeasured state elsewhere is insufficient.
-            measure = re.escape(subject) + r"(?: là |\s*:\s*)" + re.escape(value)
-            state = re.escape(configuration)
             if (not unit or unit[1] or SCALES[unit[0]][0] != "length" or
-                    not re.fullmatch(rf"(?:{measure} {state}|{state},\s*{measure})[.]?", excerpt)):
+                    not matches_height_record(excerpt, subject, value, configuration)):
                 continue
         # A generic height label needs an explicit subject and value in one statement.
         if not configuration and field != subject and not re.search(r"(?:^|[.;!?]\s*)" + re.escape(subject) +
@@ -606,10 +642,18 @@ def catalog_field_question(q, rows):
     return re.sub(r"^" + REQUEST_LEAD + r"(?:\s*:\s*|\s+)", "", text)
 
 
+RECAP_LEAD = (r"(?:(?:vui lòng|làm ơn) )?(?:(?:cho (?:tôi|mình|em) )?"
+              r"(?:nghe|xem)|nhắc|nói|đọc|tóm tắt) lại")
+RECIPIENT = r"(?:giúp|cho) (?:mình|tôi|em)"
+RECAP = (RECAP_LEAD + rf"(?: {RECIPIENT})? (?:đúng )?(?:cả hai|hai|các|những) "
+         r"(?:thông tin|mục|trường|ý) (?:này|đó|trên|ở trên|vừa hỏi|đã hỏi)"
+         + rf"(?: {RECIPIENT})?(?: nhé| nha)?")
+
+
 def question_parts(question, sku):
     # Preserve bare commas in entity references, measurements and qualifiers.
     separator = (r"\s+(?:và|còn về|đồng thời|hay là)\s+|,\s*còn\s+|[;?]+|"
-                 r"\.\s+(?=(?:giá|báo giá|tồn kho|giao hàng|chiều cao|nhắc lại|nếu (?:đã )?tháo|"
+                 r"\.\s+(?=(?:giá|báo giá|tồn kho|giao hàng|chiều cao|" + RECAP_LEAD + r"|nếu (?:đã )?tháo|"
                  r"chân (?:sau|trước)[\w -]* (?:có )?màu (?:gì|nào))\b)")
     if re.search(r"\b" + REQUEST_LEAD + r"\b", question) and re.search(r"\blần lượt là gì[? .]*$", question):
         separator += r"|\s+(?:cùng với|cũng như)\s+(?=(?:" + DESCRIPTIVE_HEAD + r"|màu)\s+)"
@@ -630,9 +674,11 @@ def question_parts(question, sku):
         # substantive condition, authorization request or commercial ask survives.
         parts[-1] = re.sub(r"(?:\.\s*(?:cả hai|hai|các|những) (?:thông tin|mục|trường)"
                            r"(?: (?:này|đó|trên))? (?:lần lượt )?là gì|,\s*lần lượt là gì)\s*$", "", parts[-1])
-        recap = (r"nhắc lại(?: giúp (?:mình|tôi|em))? (?:cả hai|hai) (?:thông tin|mục|trường)"
-                 r" (?:này|đó|trên)(?: nhé)?(?:\s*" + sku_annotation(sku) + r")?[.!]?")
-        parts = [p for i, p in enumerate(parts) if i == 0 or not re.fullmatch(recap, p)]
+        # Consume a complete backwards reference only after an actual request.
+        # A prefix before a comma or "rồi" leaves the new request for normal routing.
+        recap = re.compile(r"^" + RECAP + r"(?:\s*" + sku_annotation(sku) + r")?"
+                           r"(?:[.!]?$|\s*[:,]\s*|\s+(?:rồi|sau đó)\s+)")
+        parts = [parts[0]] + [tail for p in parts[1:] if (tail := recap.sub("", p, count=1))]
     return parts
 
 

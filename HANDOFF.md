@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**03/12/2026 · AMC-SALES-QUALIFIED-READING-01.** Reviewer dùng ngay 10/24 lời đáp của parent `39488f07`. Candidate trả 383 mm từ MT M7 trên câu hỏi mới, giữ điều kiện tháo đủ bốn chân và mặt bục nằm ngang. 18/18 ca DEV mới kiểm cả câu nhắc lẫn câu hỏi đi kèm. [Số đo MT, so sánh DEV và giới hạn](research/sales_advice/QUALIFIED-READING.md). Bước tiếp theo là review độc lập. R2 giữ NO-GO, R1 giữ 12/12 NOT_RUN.
+
 **03/12/2026 · AMC-SALES-MEASURE-RECAP-01.** Reviewer dùng ngay 40/48 lời đáp của parent `1c88a83b`. Sáu phiếu thiếu trạng thái tháo chân, hai câu nhắc lại phát sinh việc Sales. Candidate qua 18/18 ca DEV mới và 158/158 unittest Sales. [Kết quả, first return và điểm cần reviewer thử độc lập](research/sales_advice/MEASURE-RECAP.md). R2 giữ NO-GO tại `96edee28`, R1 giữ 12/12 NOT_RUN.
 
 **03/12/2026 · AMC-SALES-SKU-FOLLOWUP-01.** Reviewer dùng ngay 8/24 lời đáp của parent `73825ba0`. Trên hai sản phẩm DEV mới, candidate đạt 36/36 ca qua CLI. Cả 18 cặp giữ nguyên lời đáp và phiếu giao việc khi di chuyển SKU trong ngoặc. Reviewer tiếp quản việc thử sản phẩm và lời hỏi độc lập, gồm câu hỏi thêm về chiều cao và chân sau. [Kết quả, đầu ra và giới hạn](research/sales_advice/SKU-FOLLOWUP.md). R2 giữ NO-GO tại `96edee28`, R1 giữ 12/12 NOT_RUN.
