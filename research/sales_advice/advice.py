@@ -339,9 +339,36 @@ def measurement_subject(text):
 
 
 WHOLE_HEIGHT = re.compile(r"\bchiều cao (?:của )?toàn (?:bộ )?")
+REMOVAL = re.compile(
+    r"\b(trước khi|sau khi|khi|nếu)\s+(?:đã\s+)?((?:(?:chưa|không) )?(?:tháo|gỡ|rút)\s+.+?)"
+    r"(?=\s+(?:thì|còn bao nhiêu|là bao nhiêu|chiều cao|và (?:màu|mã|giá|tồn kho|chân sau có màu))\b|[,;:?.!]|$)")
 
 
-def whole_height_rows(rows, subject):
+def whole_height_request(q):
+    whole = re.search(WHOLE_HEIGHT.pattern + r"([\w -]+?)"
+                      r"(?=\s+(?:còn|là|bao nhiêu|tính|trước khi|sau khi|nếu|khi|thì|bằng)\b|[?.,:;!]|$)", q)
+    if not whole:
+        return "", ""
+    subject = "chiều cao toàn " + whole[1].strip()
+    removal = REMOVAL.search(q)
+    if not removal:
+        return subject, ""
+    if removal[1] == "trước khi":
+        timing = "trước khi"
+    elif removal[2].startswith(("chưa ", "không ")):
+        timing = "khi"
+    else:
+        timing = "sau khi"
+    return subject, f"{timing} {removal[2].strip()}"
+
+
+def height_ticket(target, check=""):
+    return gap("catalog_owner", f"Chưa có số đo xác nhận {target}.",
+               (check + " " if check else "") + f"Nhờ Catalog đo và ghi {target} trên phiếu hiện hành, kèm đơn vị.",
+               f"Chỉ báo lại khi có phiếu hiện hành xác nhận {target} và đơn vị đo.")
+
+
+def whole_height_rows(rows, subject, configuration):
     heights, count_links = [], []
     for row in rows:
         field = WHOLE_HEIGHT.sub("chiều cao toàn ", norm(row["field"]))
@@ -352,8 +379,16 @@ def whole_height_rows(rows, subject):
             continue
         excerpt = WHOLE_HEIGHT.sub("chiều cao toàn ", norm(row["excerpt"]))
         value = norm(row["raw_value"] + " " + row["raw_unit"])
+        if configuration:
+            # Match one documented measurement, including the complete physical state.
+            # An earlier installed height or an unmeasured state elsewhere is insufficient.
+            measure = re.escape(subject) + r"(?: là |\s*:\s*)" + re.escape(value)
+            state = re.escape(configuration)
+            if (not unit or unit[1] or SCALES[unit[0]][0] != "length" or
+                    not re.fullmatch(rf"(?:{measure} {state}|{state},\s*{measure})[.]?", excerpt)):
+                continue
         # A generic height label needs an explicit subject and value in one statement.
-        if field != subject and not re.search(r"(?:^|[.;!?]\s*)" + re.escape(subject) +
+        if not configuration and field != subject and not re.search(r"(?:^|[.;!?]\s*)" + re.escape(subject) +
                 r"(?: là |\s*:\s*)" + re.escape(value) + r"(?![\w/]|[.,]\d)", excerpt):
             continue
         if (not unit or SCALES[unit[0]][0] != "length" or
@@ -371,13 +406,6 @@ def whole_height_rows(rows, subject):
 
 def bind_measurement(q, rows, kind, target, basis):
     """Select applicable direct measures and geometry operands; keep count links separate."""
-    if kind == "height":
-        whole = re.search(WHOLE_HEIGHT.pattern + r"([\w -]+?)"
-                          r"(?=\s+(?:là|bao nhiêu|tính|khi|thì|bằng)\b|[?.,:;!]|$)", norm(q))
-        if whole:
-            rows, problem = whole_height_rows(rows, "chiều cao toàn " + whole[1].strip())
-            if problem:
-                return [], problem
     wanted = measurement_subject(q)
     if wanted is None and basis in {"viên", "tấm", "chiếc"} and kind in {"length", "width", "height", "thickness", "area"}:
         wanted = "item"
@@ -578,22 +606,32 @@ def catalog_field_question(q, rows):
     return re.sub(r"^" + REQUEST_LEAD + r"(?:\s*:\s*|\s+)", "", text)
 
 
-def question_parts(question):
+def question_parts(question, sku):
     # Preserve bare commas in entity references, measurements and qualifiers.
     separator = (r"\s+(?:và|còn về|đồng thời|hay là)\s+|,\s*còn\s+|[;?]+|"
-                 r"\.\s+(?=(?:giá|báo giá|tồn kho|giao hàng|chiều cao|nhắc lại|"
+                 r"\.\s+(?=(?:giá|báo giá|tồn kho|giao hàng|chiều cao|nhắc lại|nếu (?:đã )?tháo|"
                  r"chân (?:sau|trước)[\w -]* (?:có )?màu (?:gì|nào))\b)")
     if re.search(r"\b" + REQUEST_LEAD + r"\b", question) and re.search(r"\blần lượt là gì[? .]*$", question):
         separator += r"|\s+(?:cùng với|cũng như)\s+(?=(?:" + DESCRIPTIVE_HEAD + r"|màu)\s+)"
-    parts = [p.strip(" ,") for p in re.split(
-        separator, question) if p.strip(" .,")]
+    # A conjunction inside a requested configuration joins physical changes.
+    # Splitting it would admit a measurement covering only the first change.
+    states = [m.span(2) for m in REMOVAL.finditer(question)] if WHOLE_HEIGHT.search(question) else []
+    parts = []
+    start = 0
+    for boundary in re.finditer(separator, question):
+        if any(left <= boundary.start() < right for left, right in states):
+            continue
+        parts.append(question[start:boundary.start()])
+        start = boundary.end()
+    parts.append(question[start:])
+    parts = [p.strip(" ,") for p in parts if p.strip(" .,")]
     if len(parts) >= 2:
         # Discard only a trailing question that refers back to the list. A new
         # substantive condition, authorization request or commercial ask survives.
         parts[-1] = re.sub(r"(?:\.\s*(?:cả hai|hai|các|những) (?:thông tin|mục|trường)"
                            r"(?: (?:này|đó|trên))? (?:lần lượt )?là gì|,\s*lần lượt là gì)\s*$", "", parts[-1])
         recap = (r"nhắc lại(?: giúp (?:mình|tôi|em))? (?:cả hai|hai) (?:thông tin|mục|trường)"
-                 r" (?:này|đó|trên)(?: nhé)?[.!]?")
+                 r" (?:này|đó|trên)(?: nhé)?(?:\s*" + sku_annotation(sku) + r")?[.!]?")
         parts = [p for i, p in enumerate(parts) if i == 0 or not re.fullmatch(recap, p)]
     return parts
 
@@ -756,8 +794,17 @@ def clause(q, rows):
         return gap("customer", "Cần tách rõ các thông số đang hỏi.", "Xác định từng thông số và đơn vị mong muốn.",
                    "Xác định được từng đại lượng cần tra.")
     kind = next(iter(props), None)
+    measurement_target = ""
+    if kind == "height":
+        subject, state = whole_height_request(field_question)
+        if subject:
+            if state:
+                measurement_target = f'{subject} của {rows[0]["sku"]} ({rows[0]["scope"]}) {state}'
+            rows, problem = whole_height_rows(rows, subject, state)
+            if problem:
+                return height_ticket(measurement_target) if measurement_target else problem
     if kind in PHYSICAL or (target and target not in COUNT):
-        chosen, problem = bind_measurement(q, rows, kind, target, basis)
+        chosen, problem = bind_measurement(field_question, rows, kind, target, basis)
         if problem:
             return problem
         if not chosen:
@@ -768,7 +815,10 @@ def clause(q, rows):
     if kind in {"color", "material", "surface", "dimensions"}:
         return text_field(q, rows, kind)
     if target or kind:
-        return numeric(q, rows, kind, target, basis)
+        claims, missing = numeric(q, rows, kind, target, basis)
+        if measurement_target and missing:
+            return height_ticket(measurement_target, missing[0][1]["action"])
+        return claims, missing
     return gap("sales", f'Chưa có căn cứ trả lời phần “{q.strip(" ?.")}”.',
                "Làm rõ thông tin khách cần và xin phiếu hoặc chính sách tương ứng.",
                "Có nguồn đúng trường thông tin và phạm vi khách hỏi.")
@@ -994,7 +1044,7 @@ def advise(data):
         else:
             with localcontext() as ctx:
                 ctx.prec = 80
-                for part in question_parts(q):
+                for part in question_parts(q, eligible[0]["sku"]):
                     if part.strip(" .,"):
                         rows, scope_problem = scoped_rows(eligible, part, lookup)
                         if scope_problem:
