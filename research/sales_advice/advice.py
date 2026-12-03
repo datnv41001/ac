@@ -682,7 +682,7 @@ def catalog_field_question(q, rows):
     return re.sub(r"^" + REQUEST_LEAD + r"(?:\s*:\s*|\s+)", "", text)
 
 
-RECAP_LEAD = (r"(?:(?:vui lòng|làm ơn) )?(?:(?:cho (?:tôi|mình|em) )?"
+RECAP_LEAD = (r"(?:(?:vui lòng|làm ơn|xin) )?(?:(?:cho (?:tôi|mình|em) )?"
               r"(?:nghe|xem)|nhắc|nói|đọc|tóm tắt) lại")
 RECIPIENT = r"(?:giúp|cho) (?:mình|tôi|em)"
 RECAP = (RECAP_LEAD + rf"(?: {RECIPIENT})? (?:đúng )?(?:cả hai|hai|các|những) "
@@ -709,7 +709,7 @@ def question_parts(question, sku, *, component_conditions=False):
         # excluded part. Keep that part with its mass request.
         if (component_conditions and boundary[0].strip() == "và" and
                 re.search(r"\b(?:khối lượng|trọng lượng|nặng)\b[^?;!]*\bkhi\b", question[start:boundary.start()]) and
-                re.match(r"(?:(?:không )?có|không kèm|không gồm)\s+[^?;!]+?(?=[;?!]|$)",
+                re.match(r"(?:(?:không )?có|không kèm|không gồm|đã tháo|đã gỡ)\s+[^?;!]+?(?=[;?!]|$)",
                          question[boundary.end():]) and
                 not re.search(r"\b(?:bao nhiêu|màu gì|được không|là gì|hay không)\b",
                               re.split(r"[?;!]|\s+và\s+", question[boundary.end():], maxsplit=1)[0])):
@@ -837,44 +837,89 @@ def applies_to_setup(scope, setup, field):
     return False
 
 
+def volume_observation(row, setup):
+    """Separate the measured field from its reading on a single scoped statement."""
+    excerpt = norm(row["excerpt"]).removesuffix(".")
+    if setup:
+        prefix = "khi " + setup + ", "
+        suffix = " khi " + setup
+        if excerpt.startswith(prefix):
+            excerpt = excerpt[len(prefix):]
+        elif excerpt.endswith(suffix):
+            excerpt = excerpt[:-len(suffix)]
+        else:
+            return "", ""
+    match = re.fullmatch(r"((?:dung tích|thể tích) [\w -]+?)(?: là |\s*:\s*)(.+)", excerpt)
+    if not match or re.search(r"[;!?]|\.(?!\d)|\b(?:vạch|còn|nhưng|và)\b", match[2]):
+        return "", ""
+    return match[1].replace(" tới vạch ", " đến vạch "), match[2]
+
+
+def volume_mark(label):
+    metric, separator, mark = label.partition(" đến vạch ")
+    # A limit, negation or alternative after the mark is not a second mark name.
+    if (separator and re.fullmatch(r"[\w-]+(?: [\w-]+)*", mark)
+            and not re.search(r"\b(?:tối đa|tối thiểu|ít nhất|nhiều nhất|chưa|không|khoảng|xấp xỉ|"
+                              r"có thể|ước tính|chỉ|khi|và|hoặc|hay|là|trừ)\b", mark)):
+        return metric, mark
+    return None
+
+
 def configured_measure(rows, label, subject, setup, condition, kind, target):
     """Check a direct observation and its measurement basis before comparing units."""
     applicable = []
     invalid = []
+    requested_mark = volume_mark(label) if kind == "volume" else None
     for row in rows:
-        excerpt = norm(row["excerpt"]).removesuffix(".")
         value = norm(row["raw_value"] + " " + row["raw_unit"])
-        unit = units(row["raw_unit"])
-        valid_unit = unit and not unit[1] and SCALES[unit[0]][0] == kind
         if kind == "volume":
-            statement = re.escape(label) + r"(?: là |\s*:\s*)" + re.escape(value)
-            qualifier = re.escape("khi " + setup)
-            wording = rf"(?:{qualifier}, {statement}|{statement} {qualifier})" if setup else statement
-            match = re.fullmatch(wording, excerpt)
+            observed_label, observed_value = volume_observation(row, setup)
+            declared_mark = volume_mark(norm(row["field"]).replace(" tới vạch ", " đến vạch "))
+            if requested_mark:
+                observed_mark = volume_mark(observed_label)
+                # Conflicting attribution in a potentially applicable record is
+                # unresolved, even if the raw number agrees with another sheet.
+                if declared_mark and observed_mark and declared_mark != observed_mark:
+                    if requested_mark in (declared_mark, observed_mark):
+                        invalid.append(row)
+                    continue
+                source_mark = observed_mark or declared_mark
+                if source_mark and source_mark[0] == requested_mark[0] and source_mark != requested_mark:
+                    continue
+                if not source_mark and observed_label == requested_mark[0]:
+                    continue  # Unmarked reading of the generic metric.
+            match = observed_label == label and observed_value == value
             basis = setup
         else:
             component = re.sub(r"^(?:khối lượng|trọng lượng) (?:của )?", "", label)
             wording = (rf"(?:{re.escape(component)} (?:cân )?nặng |{re.escape(label)}(?: là |\s*:\s*))"
                        + re.escape(value) + r"(?: khi ([^.;!?]+))?")
-            match = re.fullmatch(wording, excerpt)
+            match = re.fullmatch(wording, norm(row["excerpt"]).removesuffix("."))
             basis = (match[1] or "") if match else ""
+        unit = units(row["raw_unit"])
+        valid_unit = unit and not unit[1] and SCALES[unit[0]][0] == kind
         if valid_unit and usable_operand(row, "") and match and (not condition or condition == basis):
             canonical = number(row["raw_value"]) * SCALES[unit[0]][1]
             applicable.append((canonical, basis, row))
         else:
             invalid.append(row)
     resume = f"Catalog xác nhận giá trị, đơn vị và phiếu hiện hành (revision, vị trí) cho {subject} trước khi Sales báo khách."
-    if not rows:
+    if not applicable and not invalid:
         return gap("catalog_owner", f"Chưa có số đo hiện hành cho {subject}.",
                    f"Bổ sung phiếu hoặc đo {subject}, ghi đơn vị và vị trí trên tài liệu.", resume)
-    if invalid or len({basis for _, basis, _ in applicable}) > 1:
+    measured_rows = [row for _, _, row in applicable]
+    bases = {basis for _, basis, _ in applicable}
+    if len(bases) == 1 and len({value for value, _, _ in applicable}) > 1:
+        ticket = f"Catalog phân xử {subject}: " + "; ".join(documented_value(r) for r in measured_rows) + "."
+        if invalid:
+            ticket += " Kiểm riêng căn cứ chưa rõ trên " + "; ".join(source_reference(r) for r in invalid) + "."
+        return gap("catalog_owner", f"Các phiếu hiện hành chưa thống nhất về {subject}.", ticket, resume)
+    if invalid or len(bases) > 1:
+        review_rows = invalid or measured_rows
         return gap("catalog_owner", f"Chưa xác nhận cùng điều kiện đo cho {subject}.",
                    f"Đối chiếu điều kiện, số đo và đơn vị cho {subject}: " +
-                   "; ".join(source_reference(row) for row in rows) + ".", resume)
-    if len({value for value, _, _ in applicable}) > 1:
-        return gap("catalog_owner", f"Các phiếu hiện hành chưa thống nhất về {subject}.",
-                   f"Catalog phân xử {subject}: " + "; ".join(documented_value(r) for r in rows) + ".", resume)
-    return numeric("", rows, kind, target, None)
+                   "; ".join(source_reference(row) for row in review_rows) + ".", resume)
+    return numeric("", measured_rows, kind, target, None)
 
 
 def configured_clause(q, setups, rows, header):
@@ -894,13 +939,22 @@ def configured_clause(q, setups, rows, header):
     condition = (measure[2] or "") if measure else ""
     target = ALIASES[measure[3]] if measure and measure[3] else None
     kind = "volume" if label.startswith(("dung tích", "thể tích")) else "mass"
+    if kind == "volume":
+        label = label.replace(" tới vạch ", " đến vạch ")
     if target and SCALES[target][0] != kind:
         return None
     field = label.removesuffix(" đi kèm")
     requested = label + " đi kèm" if color and color[1] else label
     scoped = []
+    requested_mark = volume_mark(label) if kind == "volume" else None
     for row in rows:
         source_field = norm(row["field"])
+        if kind == "volume":
+            source_field = source_field.replace(" tới vạch ", " đến vạch ")
+            # Read the quote as well as the field metadata before dropping a
+            # reading explicitly tagged with another mark on the same metric.
+            if requested_mark and volume_mark(source_field):
+                source_field = source_field.partition(" đến vạch ")[0]
         if source_field in (field, requested) or (not color and field.startswith(source_field + " ")):
             levels = scope_levels(row)
             scoped.append((row, levels[2] if len(levels) == 3 else ""))
@@ -1262,6 +1316,7 @@ def advise(data):
     q = norm(data["question"])
     policy = data["policy"]
     claims, gaps = [], []
+    header = ""
     carton_context = None
     needs_packing_list = False
     if policy["authority"] != AUTHORITY or set(policy["rules"]) != RULES:
@@ -1315,8 +1370,10 @@ def advise(data):
                         gaps.extend(g for g in missing if g not in gaps)
     decision = ("PARTIAL" if claims else "HOLD") if gaps else ("ANSWER" if claims else "HOLD")
     missing = [message for message, _ in gaps]
+    resume = ("Hoàn tất sau khi Sales gửi thông tin theo các phiếu đã dẫn."
+              if header else "Khách xác nhận đúng mã và phạm vi sử dụng.")
     actions = [action for _, action in gaps] or [{"role": "sales", "action": "Giải thích quy cách theo đúng phiếu đã dẫn.",
-                                                 "resume_condition": "Khách xác nhận đúng mã và phạm vi sử dụng."}]
+                                                 "resume_condition": resume}]
     reply = " ".join([c["text"] for c in claims] + missing)
     if carton_context:
         reply = carton_reply(carton_context, claims, gaps)
