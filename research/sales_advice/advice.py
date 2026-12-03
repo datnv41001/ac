@@ -94,6 +94,26 @@ def gap(role, missing, action, resume):
     return [], [(missing, {"role": role, "action": action, "resume_condition": resume})]
 
 
+VARIANT = re.compile(r"\b(?:phiên bản|biến thể|bản)\s+")
+
+
+def variant_scopes(question, scopes):
+    """Resolve a named variant against complete scope components, including coating."""
+    variant = VARIANT.search(question)
+    if not variant:
+        return scopes, None
+    descriptor = re.split(
+        r"[,;:.?!]|\s+(?:có|là|dùng|mang|thì|nên|và|để|nặng|dài|rộng|cao|dày|màu gì)\b",
+        question[variant.end():], maxsplit=1)[0].strip()
+    label = "bản " + descriptor
+    accepted = {descriptor, label, "phiên bản " + descriptor, "biến thể " + descriptor}
+    if descriptor.startswith("phủ "):
+        finish = descriptor.removeprefix("phủ ")
+        accepted.update({"bề mặt " + finish, "bề mặt " + descriptor, "lớp " + descriptor})
+    matched = {s for s in scopes if accepted.intersection(norm(p) for p in re.split(r"[,;/|]", s))}
+    return matched, label
+
+
 def identity(question, records):
     current = sorted((r for r in records if r["state"] == "current"), key=lambda r: r["source_id"])
     skus = {r["sku"] for r in records}
@@ -109,13 +129,38 @@ def identity(question, records):
     if not rows:
         return [], gap("catalog_owner", f"Thiếu nguồn hiện hành cho {sku}.", "Xác minh phiên bản phiếu sản phẩm.",
                        "Có nguồn current đúng mã và phạm vi.")
-    scopes = {r["scope"] for r in rows}
-    # An explicitly named variant still needs evidence when the catalogue has only one row.
-    variant = re.search(r"\b(?:phiên bản|biến thể|bản)\s+([\w-]+)", question)
-    if variant and not any(contains(norm(s), variant[1]) for s in scopes):
-        return [], gap("catalog_owner", f"Chưa có phiếu xác nhận {variant[0]} của {sku}.",
+    if len(VARIANT.findall(question)) > 1 or re.search(r"\b(?:không(?: phải)?|trừ)\s+(?:phiên bản|biến thể|bản)\b", question):
+        return [], gap("customer", f"Cần xác định biến thể áp dụng của {sku}.",
+                       "Xin khách xác nhận một biến thể cho yêu cầu này.", "Đã xác nhận biến thể trên nhãn.")
+    scopes, variant = variant_scopes(question, {norm(r["scope"]) for r in rows})
+    if not scopes:
+        return [], gap("catalog_owner", f"Chưa có phiếu xác nhận {variant} của {sku}.",
                        "Đối chiếu biến thể trên nhãn và phạm vi của phiếu nguồn.",
                        "Có nguồn ghi đúng biến thể được hỏi.")
+    return [r for r in rows if norm(r["scope"]) in scopes], None
+
+
+def return_channels(text):
+    labels = {"tại quầy": ("tại quầy", "ở quầy"), "bưu gửi": ("bưu gửi", "bưu điện")}
+    return {key for key, words in labels.items() if any(contains(text, w) for w in words)}
+
+
+def scoped_rows(rows, part, question):
+    sku = rows[0]["sku"]
+    scopes = {norm(r["scope"]) for r in rows}
+    if catalog_topics(part) & {"địa điểm trả", "hạn trả"}:
+        channels = return_channels(part) or return_channels(question)
+        if len(channels) == 1:
+            channel = next(iter(channels))
+            scopes = {s for s in scopes if return_channels(s) == channels and not
+                      re.search(r"\b(?:không|trừ|chỉ mượn)\b", s)}
+            if not scopes:
+                return [], gap("catalog_owner", f"Thiếu phiếu trả mẫu {channel} của {sku}.",
+                               f"Xác minh quy định trả mẫu {channel} cho {sku}.",
+                               "Có phiếu hiện hành xác nhận đúng kênh trả mẫu.")
+        elif channels:
+            return [], gap("customer", "Cần xác định kênh trả mẫu.",
+                           "Xác nhận kênh khách sẽ dùng.", "Đã xác định một kênh cho câu hỏi này.")
     if len(scopes) > 1:
         parts = {s: {norm(x) for x in re.split(r"[/;|]", s) if x.strip()} for s in scopes}
         selected = {s for s in scopes if contains(question, norm(s)) or any(
@@ -123,8 +168,8 @@ def identity(question, records):
         if len(selected) != 1:
             return [], gap("customer", f"Cần xác định phạm vi cho {sku} ({', '.join(sorted(scopes))}).",
                            "Đối chiếu biến thể hoặc điều kiện ghi trên nhãn.", "Khớp một phạm vi cụ thể trong nguồn.")
-        rows = [r for r in rows if r["scope"] in selected]
-    return rows, None
+        scopes = selected
+    return [r for r in rows if norm(r["scope"]) in scopes], None
 
 
 def number(value):
@@ -391,13 +436,95 @@ def numeric(q, rows, kind, target, basis):
 
 
 def text_field(q, rows, kind):
-    matches = [r for r in rows if kind in families(norm(r["field"]))]
+    matches = [r for r in rows if kind in families(norm(r["field"]))
+               and norm(r["field"]) not in CATALOG_LABELS]
     if not matches:
         return gap("catalog_owner", "Thiếu trường " + PROPERTIES[kind][0] + ".", "Kiểm phiếu sản phẩm cho trường này.",
                    "Có giá trị trên nguồn hiện hành đúng phạm vi.")
     if any(not grounded(r) for r in matches) or len({norm(r["raw_value"]) for r in matches}) != 1:
         return conflicts(matches, PROPERTIES[kind][0])
     return [quoted(matches[0])], []
+
+
+# These names denote specific catalog fields. A reference card identifies a
+# sample; its code cannot serve as the product's colour, or vice versa.
+CATALOG_FIELDS = {
+    "mã thẻ đối chiếu": ("mã thẻ đối chiếu", "mã thẻ màu", "mã thẻ tham chiếu"),
+    "kiểu khóa": ("kiểu khóa", "loại khóa", "cơ cấu khóa"),
+    "địa điểm trả": ("địa điểm trả", "điểm trả", "nơi trả mẫu", "điểm trả mẫu", "địa điểm trả mẫu"),
+    "hạn trả": ("hạn trả", "hạn trả mẫu", "thời hạn trả", "thời hạn trả mẫu"),
+}
+CATALOG_LABELS = {label: field for field, labels in CATALOG_FIELDS.items() for label in labels}
+
+
+def catalog_topics(q):
+    topics = {field for label, field in CATALOG_LABELS.items() if contains(q, label)}
+    if (any(contains(q, noun) for noun in ("thẻ màu", "thẻ đối chiếu", "thẻ tham chiếu"))
+            and any(contains(q, term) for term in ("mã nào", "mang mã gì", "thẻ nào"))):
+        topics.add("mã thẻ đối chiếu")
+    if contains(q, "trả mẫu ở đâu"):
+        topics.add("địa điểm trả")
+    return topics
+
+
+def named_descriptive_field(q, sku):
+    # Exact request for a labeled descriptive field. Only the SKU may be omitted;
+    # a longer field name never falls back to a different, shorter field.
+    m = re.search(r"\b((?:họa tiết|ký hiệu|hướng|vị trí|kiểu) [\w -]+?)"
+                  r"(?: của " + re.escape(norm(sku)) + r")? (?:là gì|như thế nào|ở đâu|nào)$",
+                  q.strip(" .?"))
+    return m[1] if m else None
+
+
+def catalog_grounded(row, identifier):
+    if not grounded(row):
+        return False
+    if identifier and not contains(row["excerpt"], row["raw_value"].strip()):
+        return False
+    for statement in re.split(r"[,;.!?]", norm(row["excerpt"])):
+        if contains(statement, norm(row["raw_value"])) and re.search(
+                r"\b(?:không (?:dùng|sử dụng|chọn|còn|áp dụng|phải)|chưa (?:duyệt|xác nhận))\b", statement):
+            return False
+    return True
+
+
+def plain_catalog_statement(row, field):
+    """A restatement of the field and value only, with no unattached qualifiers."""
+    wording = norm(row["excerpt"]).strip(" .:")
+    value = norm((row["raw_value"] + " " + row["raw_unit"]).strip())
+    labels = set(CATALOG_FIELDS.get(field, (field,)))
+    if field == "mã thẻ đối chiếu":
+        labels.update(("thẻ đối chiếu", "thẻ màu", "thẻ tham chiếu"))
+    return any(re.fullmatch(re.escape(label) + r"(?:\s*:\s*| (?:là|mang mã|có mã) )"
+                            + re.escape(value), wording) for label in labels)
+
+
+def catalog_fact(rows, field):
+    matches = [r for r in rows if CATALOG_LABELS.get(norm(r["field"]), norm(r["field"])) == field]
+    subject = f'{rows[0]["sku"]} ({rows[0]["scope"]})'
+    resume = f"Catalog xác nhận {field} theo phiếu hiện hành cho {subject}."
+    if not matches:
+        return gap("catalog_owner", f"Chưa có nguồn xác nhận {field} cho {subject}.",
+                   f"Bổ sung {field} trên phiếu đúng phạm vi của {subject}.", resume)
+    refs = [f'{r["source_id"]} · {r["document"]} · {r["revision"]} · {r["locator"]}' for r in matches]
+    identifier = field == "mã thẻ đối chiếu" or field.startswith("ký hiệu ")
+    if not all(catalog_grounded(r, identifier) for r in matches):
+        return gap("catalog_owner", f"Chưa xác nhận được {field} từ trích đoạn cho {subject}.",
+                   f"Kiểm lại trích đoạn và giá trị của {field} cho {subject}: " + "; ".join(refs), resume)
+    values = {(r["raw_value"].strip() if identifier else norm(r["raw_value"]), norm(r["raw_unit"]))
+              for r in matches}
+    if len(values) > 1:
+        alternatives = [f'{r["raw_value"]} {r["raw_unit"]}'.strip() + f" [{ref}]"
+                        for r, ref in zip(matches, refs)]
+        return gap("catalog_owner", f"Các phiếu hiện hành chưa thống nhất về {field} cho {subject}.",
+                   f"Catalog phân xử trường “{field}” của {subject}: " + "; ".join(alternatives) + ".",
+                   resume + " Ghi rõ giá trị áp dụng và phiếu làm căn cứ trước khi báo khách.")
+    if len({norm(r["excerpt"]) for r in matches}) > 1 and not all(plain_catalog_statement(r, field) for r in matches):
+        return gap("catalog_owner", f"Cần đối chiếu điều kiện đi kèm {field} cho {subject}.",
+                   f"So sánh các trích đoạn của {subject}: " + "; ".join(refs), resume)
+    claim = quoted(matches[0])
+    claim["source_ids"] = [r["source_id"] for r in matches]
+    return [claim], []
 
 
 def technical(q, rows):
@@ -440,6 +567,19 @@ def clause(q, rows):
                    "Người có thẩm quyền xác nhận điều kiện cam kết.")
     target, basis = ask_units(q)
     props = families(q)
+    topics = catalog_topics(q)
+    named = named_descriptive_field(q, rows[0]["sku"])
+    if named:
+        topics = {CATALOG_LABELS.get(named, named)}
+    if topics and not (target or props & PHYSICAL):
+        if re.search(r"\b(?:nếu|liệu|được không|hay không)\b|\bkhông\s*[?.!]*$", q):
+            return gap("sales", "Chưa đủ căn cứ để xác nhận điều kiện khách hỏi.",
+                       "Đối chiếu yêu cầu cụ thể với hướng dẫn áp dụng của sản phẩm.",
+                       "Có nguồn hiện hành nêu rõ điều kiện được hỏi.")
+        if len(topics) == 1:
+            return catalog_fact(rows, topics.pop())
+        return gap("customer", "Cần tách rõ các trường danh mục đang hỏi.",
+                   "Xác định từng trường khách cần đối chiếu.", "Xác định được trường cần tra.")
     if props & PHYSICAL:
         props.discard("pack")  # "sau đóng gói" qualifies the measurement.
     if len(props) > 1:
@@ -678,14 +818,18 @@ def advise(data):
             # Child IDs in explicit SKU queries are not additional container identities.
             lookup = re.sub(rf"\bcủa sku\s+{SKU_CODE}(?![\w.-])(?:\s+và sku\s+{SKU_CODE}(?![\w.-]))*",
                             "của sku thành phần", q)
-        rows, problem = identity(lookup, data["records"])
+        eligible, problem = identity(lookup, data["records"])
         if problem:
             _, gaps = problem
         else:
             with localcontext() as ctx:
                 ctx.prec = 80
-                for part in re.split(r"\s+(?:và|còn về|đồng thời|hay là)\s+|[;?]+", q):
+                for part in re.split(r"\s+(?:và|còn về|đồng thời|hay là)\s+|,\s*còn\s+|[;?]+", q):
                     if part.strip(" .,"):
+                        rows, scope_problem = scoped_rows(eligible, part, lookup)
+                        if scope_problem:
+                            gaps.extend(g for g in scope_problem[1] if g not in gaps)
+                            continue
                         mixed = None
                         if carton and (any(carton_field(r)[0] for r in rows) or "thùng hỗn hợp" in q):
                             # A lot in the question is a condition even if only one lot was supplied.
@@ -711,7 +855,11 @@ def advise(data):
         if needs_packing_list:
             reply += " Cần đối chiếu bảng kê đóng gói của đúng lô."
     elif gaps:
-        reply += " " + " ".join(a["action"] for a in actions)
+        # Catalog's ticket contains document locators and unresolved values. Give
+        # Sales that detail in next_actions without presenting either value to buyers.
+        followups = dict.fromkeys("Tôi cần đối chiếu lại với Catalog trước khi xác nhận phần này."
+                                  if a["role"] == "catalog_owner" else a["action"] for a in actions)
+        reply += " " + " ".join(followups)
     return {"schema": "amc.sales-advice-output/1", "case_id": data["case_id"], "decision": decision,
             "customer_reply": reply.strip(), "claims": claims, "missing": missing, "next_actions": actions,
             "limitations": [NONTRANSACTIONAL]}

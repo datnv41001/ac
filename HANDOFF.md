@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**03/12/2026 · AMC-SALES-SCOPED-FACTS-01 chờ review DEV.** Candidate mới tách phần đã có nguồn khỏi mã đối chiếu còn xung đột, lập phiếu cho Catalog từ hai tài liệu hiện hành. [Bằng chứng DEV và phạm vi](research/sales_advice/SCOPED-FACTS.md). Kết quả R2 của candidate 96edee28 là NO-GO, 0/12 dùng ngay. R1 vẫn 12/12 NOT_RUN. Việc tiếp theo là reviewer kiểm lời đáp và phiếu chuyển việc trên candidate mới.
+
 **02/12/2026 · AMC-EDITOR-CLAIM-02 chờ Independent Reviewer.** Nút Landing của ca thùng hỗn hợp mở hướng dẫn đối chiếu tại trang. Việc giao Catalog nêu phiếu thành phần, revision và vị trí. [Phạm vi, kết quả DEV và câu hỏi review](research/sales_advice/CARTON-VERIFY.md) · [Receipt kỹ thuật](research/sales_advice/CARTON-VERIFY-RECEIPT.json). Bộ 12 ca độc lập chờ quyền riêng.
 
 **02/12/2026 · AMC-EDITOR-CLAIM-01 đã kiểm DEV.** [Kết quả bốn khâu và đối chứng](research/sales_advice/EDITOR-CLAIM.md). Bản đúng được duyệt trả PARTIAL. Thêm lượng từng SKU thiếu nguồn bị chặn trước khi tới Sales. Bước tiếp là Independent Reviewer xem bản đã khóa và mức dùng được của lời giao Catalog. 12 ca kín chờ quyền riêng.
