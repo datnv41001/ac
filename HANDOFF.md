@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**03/12/2026 · AMC-SALES-MARK-EXPLANATION-01 chờ reviewer.** Reviewer đã chấm parent `78ddc647` đạt 24/32 lời khách TR-46 và 20/20 phiếu Catalog dùng ngay. Bản mới sửa lý do chờ trên đúng tám câu; 24 đầu ra còn lại khớp byte. Trên BC-64, cả tám ghi chú chỉ thuộc vạch kia có revision thiếu đều cho phép Sales trả số đúng. Tám ca thiếu revision ở chính vạch hỏi giữ số. [Đầu ra mẫu, đối chứng và giới hạn](research/sales_advice/MARK-EXPLANATION.md).
+
 **03/12/2026 · AMC-SALES-MARK-AUTHORITY-01 chờ reviewer.** MH-73 trên `2e0c7b66` đạt 8/20 toàn ca. Candidate nghiên cứu xử lý ghi chú đình chỉ theo vạch, tài liệu và revision trước khi Sales báo số. DEV mới đạt 32/32 qua CLI, gồm 12 ANSWER và 20 PARTIAL. 218 unittest Sales đạt. [Hồ sơ, mẫu lời khách và phiếu Catalog](research/sales_advice/MARK-AUTHORITY.md). Reviewer kiểm các đầu ra đã khóa và phạm vi ngữ pháp. Mọi lượt kín lịch sử giữ bằng chứng riêng.
 
 **03/12/2026 · AMC-SALES-MEASUREMENT-MARK-01 chờ review.** HOLDOUT-02 trên `11f53a40` có 2/24 lời khách và 0/24 toàn ca dùng ngay. Candidate nghiên cứu mới chọn đúng vạch trước khi so số, giữ phần Sales trả được và chuyển đúng dữ kiện cần Catalog xác minh. 30/30 ca DEV mới và 206 unittest Sales đạt. [Nguồn, ví dụ và tiêu chí review](research/sales_advice/MEASUREMENT-MARK.md). Bước kế tiếp là reviewer kiểm bản đã khóa. Giữ nguyên kết quả hai holdout, R2 NO-GO và R1 NOT_RUN.
