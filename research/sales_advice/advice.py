@@ -493,10 +493,19 @@ def catalog_topics(q):
     return topics
 
 
+DESCRIPTIVE_HEAD = r"(?:họa tiết|ký hiệu|hướng|vị trí|kiểu|mã)"
+REQUEST_LEAD = (r"(?:(?:tôi|mình|em) (?:cần|muốn) (?:biết|ghi(?: lại)?|hỏi)|"
+                r"(?:vui lòng )?cho (?:(?:tôi|mình|em) )?biết)")
+
+
 def named_descriptive_field(q):
     # Match the complete field; never truncate to a better-known component.
-    m = re.search(r"\b((?:họa tiết|ký hiệu|hướng|vị trí|kiểu|mã) [\w -]+?)"
-                  r" (?:là gì|như thế nào|ở đâu|nào)$", q.strip(" .?"))
+    text = q.strip(" .?")
+    m = re.search(r"\b(" + DESCRIPTIVE_HEAD + r" [\w -]+?)"
+                  r" (?:là gì|như thế nào|ở đâu|nào)$", text)
+    if not m:
+        # In a coordinated request the interrogative may be shared with the other field.
+        m = re.fullmatch(r"(" + DESCRIPTIVE_HEAD + r" [\w -]+)", text)
     return m[1] if m else None
 
 
@@ -509,10 +518,32 @@ def catalog_field_question(q, rows):
         tail = text[marker.end():]
         matched, _ = variant_scopes(tail, scopes)
         if matched:
-            text = text[:marker.start()] + " " + tail[len(variant_descriptor(tail)):]
-    # A product reference can precede, interrupt, or follow a named field.
-    return norm(re.sub(r"(?<![\w-])(?:(?:của|cho)\s+)?" + re.escape(norm(sku)) +
-                       r"(?![\w-])", " ", text)).strip(" ,")
+            prefix = re.sub(r"\b(?:của|cho|với)\s+$", "", text[:marker.start()])
+            text = prefix + " " + tail[len(variant_descriptor(tail)):]
+    # Consume a documented product name only when attached to its verified SKU.
+    names = {s.split(",", 1)[0].strip() for s in scopes if "," in s}
+    name = "|".join(re.escape(n) for n in sorted(names, key=len, reverse=True) if n)
+    code = re.escape(norm(sku))
+    reference = (rf"(?:(?:{name})\s+)?" if name else "") + rf"(?:{code}|\({code}\))"
+    text = norm(re.sub(r"(?<![\w-])(?:(?:của|cho|với)\s+)?" + reference + r"(?![\w-])",
+                       " ", text)).strip(" ,")
+    return re.sub(r"^" + REQUEST_LEAD + r"(?:\s*:\s*|\s+)", "", text)
+
+
+def question_parts(question):
+    # Preserve bare commas in entity references, measurements and qualifiers.
+    separator = (r"\s+(?:và|còn về|đồng thời|hay là)\s+|,\s*còn\s+|[;?]+|"
+                 r"\.\s+(?=(?:giá|báo giá|tồn kho|giao hàng)\b)")
+    if re.search(r"\b" + REQUEST_LEAD + r"\b", question) and re.search(r"\blần lượt là gì[? .]*$", question):
+        separator += r"|\s+(?:cùng với|cũng như)\s+(?=(?:" + DESCRIPTIVE_HEAD + r"|màu)\s+)"
+    parts = [p.strip(" ,") for p in re.split(
+        separator, question) if p.strip(" .,")]
+    if len(parts) >= 2:
+        # Discard only a trailing question that refers back to the list. A new
+        # substantive condition, authorization request or commercial ask survives.
+        parts[-1] = re.sub(r"(?:\.\s*(?:cả hai|hai|các|những) (?:thông tin|mục|trường)"
+                           r"(?: (?:này|đó|trên))? (?:lần lượt )?là gì|,\s*lần lượt là gì)\s*$", "", parts[-1])
+    return parts
 
 
 def component_color(q):
@@ -891,7 +922,7 @@ def advise(data):
         else:
             with localcontext() as ctx:
                 ctx.prec = 80
-                for part in re.split(r"\s+(?:và|còn về|đồng thời|hay là)\s+|,\s*còn\s+|[;?]+", q):
+                for part in question_parts(q):
                     if part.strip(" .,"):
                         rows, scope_problem = scoped_rows(eligible, part, lookup)
                         if scope_problem:
