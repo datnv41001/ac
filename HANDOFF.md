@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**03/12/2026 · AMC-SALES-SIGNED-READING-01 chờ review DEV.** RV-63 tại `bd1ab438` giữ 0/24 ca dùng ngay. Trên sản phẩm DEV LX-85, Sales báo 599 mL khi phiếu chốt SR đủ căn cứ và văn bản cho phép dùng lại đúng phạm vi. Phiếu chuyển tin thiếu vị trí kết luận tạo một việc cho Catalog. Cả hai lời khách đều trả màu mép ngoài và khối lượng cốc rời. [Phân tích nguyên nhân và bằng chứng CLI](research/sales_advice/SIGNED-READING.md).
+
 **03/12/2026 · AMC-SALES-CONFLICT-RESUME-01 chờ reviewer.** Với hai phiếu hiện hành mâu thuẫn, điều kiện báo lại tự nêu đúng phiếu, người đối soát và bốn thông tin phải chốt. Nếu thiếu quyền dùng lại, Sales cũng phải chờ xác nhận văn bản áp dụng. Hai ca CLI TH-92 giữ nguyên lời khách và toàn bộ phần giao việc ngoài điều kiện này. Reviewer đọc riêng điều kiện, rồi đối chiếu với phiếu và stdout gốc. [Phạm vi và kết quả DEV](research/sales_advice/CONFLICT-RESUME.md).
 
 **03/12/2026 · AMC-SALES-BATCH-SCOPE-01 chờ reviewer.** Trên PH-68 tại `336da9a9`, 24/24 lời Sales đạt, 10/16 phiếu Catalog dùng được nguyên văn. Candidate mới gắn lệnh dừng với đợt trong phiếu và dẫn phép đo bị loại do biến thể hoặc SKU khác. Kiểm trên TH-92 với 48 ca DEV cho 48 lời khách khớp parent, 28 phiếu chỉ đổi trường hành động, 20 stdout còn lại nguyên byte. [Hồ sơ và bốn mẫu CLI](research/sales_advice/BATCH-SCOPE.md). Bước kế tiếp là reviewer chấm các phiếu DEV đã khóa. Kết quả PH-68, CD-39 và HS-94 giữ ở revision đã chạy.

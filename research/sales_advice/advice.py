@@ -139,6 +139,7 @@ ID_TOKEN = r"(?<![\w-])(?:[a-z0-9]+(?:[-_][a-z0-9]+)+|[a-z]+\d+[a-z0-9]*)(?![\w-
 BATCH = re.compile(r"\b(?:mã )?đợt\s+(" + ID_TOKEN + r")")
 DAY = r"ngày \d{1,2} tháng \d{1,2}(?: năm \d{4})?"
 AS_OF = re.compile(r"\b(?:tính đến|tính tới|tại thời điểm|vào) (" + DAY + r")")
+DATED_BATCH = re.compile(r"\bcho (?:mã )?đợt (" + ID_TOKEN + r"),\s*(" + DAY + r")(?=[,;?.!]|$)")
 
 
 def identity(question, records):
@@ -702,7 +703,8 @@ RECAP = (RECAP_LEAD + rf"(?: {RECIPIENT})? (?:đúng )?(?:cả hai|hai|các|nh�
 def question_parts(question, sku, *, component_conditions=False):
     # Preserve bare commas in entity references, measurements and qualifiers.
     separator = (r"\s+(?:và|còn về|đồng thời|hay là)\s+|,\s*còn\s+|[;?]+|"
-                 r"\.\s+(?=(?:giá|báo giá|tồn kho|giao hàng|chiều cao|" + RECAP_LEAD + r"|nếu (?:đã )?tháo|"
+                 r"\.\s+(?=(?:giá|báo giá|tồn kho|giao hàng|chiều cao|cho (?:tôi|mình|em) (?:cả )?(?:màu|khối lượng|trọng lượng)|"
+                 + RECAP_LEAD + r"|nếu (?:đã )?tháo|"
                  r"chân (?:sau|trước)[\w -]* (?:có )?màu (?:gì|nào))\b)")
     if re.search(r"\b" + REQUEST_LEAD + r"\b", question) and re.search(r"\blần lượt là gì[? .]*$", question):
         separator += r"|\s+(?:cùng với|cũng như)\s+(?=(?:" + DESCRIPTIVE_HEAD + r"|màu)\s+)"
@@ -825,13 +827,15 @@ def configured_variant(rows, question):
     return ""
 
 
-SETUP_VERB = r"(?:gắn|tháo|lắp|rút|cài|gỡ)"
+SETUP_VERB = r"(?:gắn|tháo|lắp|rút|cài|gài|gỡ)"
 SETUP = re.compile(r"\bkhi ((?:(?:không|chưa) )?" + SETUP_VERB +
                    r"\s+[^,;?.!]+?)(?=,\s*|\s+thì\b|\s+là bao nhiêu\b|[;?.!]|$)")
 
 
 def applies_to_setup(scope, setup, field):
     if not scope or scope == setup:
+        return True
+    if field == "màu " + scope:
         return True
     # A component supplied alongside the product is a separate evidence scope.
     part = re.fullmatch(r"(.+) rời đi kèm", scope)
@@ -847,7 +851,7 @@ def applies_to_setup(scope, setup, field):
     return False
 
 
-def volume_observation(excerpt, setup):
+def volume_observation(excerpt, setup, *, signed=False):
     """Separate the measured field from its reading on a single scoped statement."""
     excerpt = norm(excerpt).rstrip(".;")
     if setup:
@@ -859,6 +863,8 @@ def volume_observation(excerpt, setup):
             excerpt = excerpt[:-len(suffix)]
         else:
             return "", ""
+    if signed:
+        excerpt = excerpt.replace(" được báo là ", " là ", 1)
     match = re.fullmatch(r"((?:dung tích|thể tích) [\w -]+?)(?: là |\s*:\s*)(.+)", excerpt)
     if not match or re.search(r"[;!?]|\.(?!\d)|\b(?:vạch|còn|nhưng|và)\b", match[2]):
         return "", ""
@@ -992,7 +998,7 @@ def unresolved_edition_explanation(mark, citation, editions):
     return f"Thông báo về vạch {mark} dẫn {title} bản {edition}. Hồ sơ chưa có bản được dẫn để đối chiếu."
 
 
-def screen_mark_evidence(rows, requested, setup):
+def screen_mark_evidence(rows, requested, setup, signed_readings):
     """Read notices before filtering their carrier sheets by the measured mark."""
     usable, issues, suspensions = [], [], []
     display_spans = {}
@@ -1009,7 +1015,10 @@ def screen_mark_evidence(rows, requested, setup):
             editions.setdefault(norm(row[key]), {})[norm(row["revision"])] = row["revision"]
             reference = (norm(row[key]), norm(row["revision"]))
             references.setdefault(reference, set()).add(row["source_id"])
-        parts = volume_statements(row)
+        signed = signed_readings.get(row["source_id"])
+        parts = [signed] if signed else volume_statements(row)
+        if signed:
+            display_spans[row["source_id"]] = signed
         if parts is None:
             flag("scope", f"Đối chiếu ranh giới tên phiên bản và phạm vi lệnh trên {source_reference(row)}.",
                  "Dấu bao tên phiên bản trên phiếu chưa khớp nên chưa xác định được phạm vi lệnh.")
@@ -1017,7 +1026,7 @@ def screen_mark_evidence(rows, requested, setup):
         first = parts[0] if parts else ""
         provisional = " tạm ghi " in norm(first)
         text = norm(first).replace(" tạm ghi ", " là ")
-        observation, reading = volume_observation(text, setup)
+        observation, reading = volume_observation(text, setup, signed=bool(signed))
         observed = volume_mark(observation)
         if observed:
             known_marks.add(observed)
@@ -1133,19 +1142,20 @@ def dispute_resume(subject, disputed_ids, require_release=False):
             "rồi chốt giá trị được báo, đơn vị, revision và vị trí trên nguồn làm căn cứ.")
 
 
-def configured_measure(rows, label, subject, setup, condition, kind, target):
+def configured_measure(rows, label, subject, setup, condition, kind, target, signed_readings):
     """Return the measurement decision and the IDs of any comparable sheets in dispute."""
     applicable = []
     invalid = []
     requested_mark = volume_mark(label) if kind == "volume" else None
     issues, display_spans = [], {}
     if requested_mark:
-        rows, issues, display_spans = screen_mark_evidence(rows, requested_mark, setup)
+        rows, issues, display_spans = screen_mark_evidence(rows, requested_mark, setup, signed_readings)
     for row in rows:
         value = norm(row["raw_value"] + " " + row["raw_unit"])
         if kind == "volume":
-            primary = next(iter(volume_statements(row)), "") if requested_mark else row["excerpt"]
-            observed_label, observed_value = volume_observation(primary, setup)
+            signed = signed_readings.get(row["source_id"])
+            primary = signed or (next(iter(volume_statements(row)), "") if requested_mark else row["excerpt"])
+            observed_label, observed_value = volume_observation(primary, setup, signed=bool(signed))
             declared_mark = volume_mark(norm(row["field"]).replace(" tới vạch ", " đến vạch "))
             if requested_mark:
                 observed_mark = volume_mark(observed_label)
@@ -1366,7 +1376,121 @@ def excluded_sheet_references(records, identity_row, requested_mark, setup):
     return references if has_target_sheet else references + other_identities
 
 
-def release_decision(measurement, disputed_ids, documents, reading_rows, context, mark, setup, subject, excluded_sheets):
+SHEET_LIST = r"[\w-]+(?:(?:,\s*| (?:và|với) )[\w-]+)+"
+
+
+def archived_sheets(id_list, records, row, label, setup):
+    """Resolve every cited sheet against the original SKU, configuration, measured mark and unit."""
+    ids = re.split(r",\s*| (?:và|với) ", id_list)
+    if len(set(ids)) != len(ids) or len(ids) < 2:
+        return False
+    for sid in ids:
+        refs = [r for r in records if norm(r["source_id"]) == sid]
+        if len(refs) != 1:
+            return False
+        ref = refs[0]
+        if (ref["state"] != "superseded" or ref["sku"] != row["sku"]
+                or scope_levels(ref) != scope_levels(row) or not usable_operand(ref, "")):
+            return False
+        field = norm(ref["field"]).replace(" tới vạch ", " đến vạch ")
+        unit = units(ref["raw_unit"])
+        if (field not in (label, volume_mark(label)[0]) or not unit or unit[1]
+                or SCALES[unit[0]][0] != "volume" or volume_observation(ref["excerpt"], setup)
+                != (label, norm(ref["raw_value"] + " " + ref["raw_unit"]))):
+            return False
+    return True
+
+
+def signed_reading(row, records, label, setup, context):
+    """Accept an issued, scoped conclusion; an arbitrary observation later in a memo cannot authorize a value."""
+    parts = volume_statements(row)
+    if not parts or len(parts) != 3 or scope_levels(row)[-1] != setup:
+        return None
+    product = " ".join(scope_levels(row)[:2])
+    archive_clause = r"(?:hai |các )?phiếu (" + SHEET_LIST + r") đã (?:được )?lưu lịch sử"
+    issue_clause = (r"catalog đã (?:đối soát và ký chốt|ký xác nhận kết quả đối soát) (?:riêng )?cho "
+                    + re.escape(product) + r", đợt (" + ID_TOKEN + r"), (" + DAY + r")")
+    history, issue, reading = None, None, None
+    for part in parts:
+        text = norm(part).rstrip(".")
+        if match := re.fullmatch(archive_clause, text):
+            history = match[1]
+        elif match := re.fullmatch(issue_clause, text):
+            issue = match
+        elif (" được báo là " in text and volume_observation(text, setup, signed=True)
+              == (label, norm(row["raw_value"] + " " + row["raw_unit"]))):
+            reading = part
+    batch, as_of = context
+    if not history or not issue or not reading or not as_of or issue[1] != batch:
+        return None
+    issued, asked = civil_day(issue[2]), civil_day(as_of)
+    if (not issued or not asked or (" năm " in issue[2]) != (" năm " in as_of) or issued > asked
+            or not archived_sheets(history, records, row, label, setup)):
+        return None
+    if norm(row["document"]) == "phiếu chuyển tin" or not usable_reference(row["revision"]):
+        return None
+    return reading
+
+
+def usable_reference(value):
+    return bool(value.strip()) and not re.search(r"\b(?:thiếu|chưa|không rõ)\b|^(?:n/?a|tbd|unknown|[-?]+)$", norm(value))
+
+
+def settlement_followup(rows, records, label, setup, context):
+    """Read progress solely as a request for documentation. Its copied number cannot become a claim."""
+    batch, as_of = context
+    if not batch or not as_of or not civil_day(as_of):
+        return None
+    mark = volume_mark(label)[1]
+    needs = []
+    for row in rows:
+        if norm(row["field"]) != "tiến độ xử lý" or scope_levels(row)[-1] != setup:
+            continue
+        parts = volume_statements(row)
+        if not parts:
+            continue
+        scope = re.escape(f"vạch {mark}, đợt {batch}, {as_of}")
+        status = norm(row["raw_value"])
+        locator_missing = status == "thiếu vị trí dòng kết luận"
+        if not locator_missing and status != "chưa phát hành kết luận":
+            continue
+        history, need, incomplete = None, None, False
+        for part in parts:
+            text = norm(part).rstrip(".;")
+            if match := re.fullmatch(r"catalog đã đối soát (?:các phiếu |hai phiếu )?(" + SHEET_LIST + ")", text):
+                if history or not locator_missing:
+                    break
+                history = match[1]
+            elif match := re.fullmatch(r"(?:bản chuyển tin chép|phiếu dẫn lại) kết quả \d+(?:[.,]\d+)? [\w]+ từ "
+                                       r"(biên bản [\w -]+? (?:bản|revision) [\w.-]+) cho " + scope, part.strip(" .;"), re.I):
+                if need or not locator_missing:
+                    break
+                need = "vị trí dòng kết luận trong " + match[1]
+            elif re.fullmatch(r"(?:bản chuyển tin |phiếu )?(?:thiếu|chưa có) vị trí dòng kết luận trong biên bản chính thức", text):
+                if not locator_missing:
+                    break
+                incomplete = True
+            elif match := re.fullmatch(r"catalog sẽ đối soát (?:các phiếu )?(" + SHEET_LIST + ") ở " + scope, text):
+                if history or locator_missing:
+                    break
+                history = match[1]
+                need = "kết luận đã phát hành ghi giá trị, đơn vị, revision và vị trí nguồn"
+            elif re.fullmatch(r"(?:mới ghi lịch xử lý, )?chưa phát hành kết luận(?:, chưa chốt giá trị để báo số)?", text):
+                if locator_missing:
+                    break
+                incomplete = True
+            elif text not in ("chưa được dùng để báo số", "cần lấy vị trí nguồn chốt"):
+                break
+        else:
+            if history and need and incomplete and archived_sheets(history, records, row, label, setup):
+                needs.append((row, need))
+    if len(needs) == 1:
+        return needs[0]
+    return None
+
+
+def release_decision(measurement, disputed_ids, documents, reading_rows, context, mark, setup, subject, excluded_sheets,
+                     followup=None):
     batch, as_of = context
     grants, detail, exclusions = effective_releases(documents, batch, as_of, mark, setup)
     claims, measurement_gaps = measurement
@@ -1386,7 +1510,12 @@ def release_decision(measurement, disputed_ids, documents, reading_rows, context
             reasons.append(detail)
         tasks.append("Xác minh văn bản cho phép dùng lại còn hiệu lực ở đúng vạch sau lệnh đình chỉ.")
         resume.append("văn bản cho phép áp dụng sau lệnh đình chỉ")
-    if measurement_gaps:
+    if followup:
+        note, need = followup
+        reasons.append(f"Chưa thể báo {subject} vì còn thiếu {need}.")
+        tasks.append(f"Catalog bổ sung {need} cho đúng vạch {mark}. Căn cứ chuyển việc: {source_reference(note)}.")
+        resume.append(need)
+    elif measurement_gaps:
         reasons.extend(msg for msg, _ in measurement_gaps)
         tasks.append("Đối soát phiếu đo hiện hành đúng vạch và cấu hình. " +
                      " ".join(action["action"] for _, action in measurement_gaps))
@@ -1426,6 +1555,9 @@ def configured_clause(q, setups, rows, header, context=None, catalog_records=())
     # Extract only a delimited setup. All other words still belong to the ask.
     text = SETUP.sub("", text).strip(" ,")
     text = re.sub(r"^(?:thì |thêm )", "", text)
+    text = re.sub(r"^(?:tôi|mình|em) (?:cần|muốn) (?=dung tích |thể tích |màu |khối lượng |trọng lượng )", "", text)
+    text = re.sub(r"^cho (?:tôi|mình|em) (?:cả )?(?=màu |khối lượng |trọng lượng )", "", text)
+    text = re.sub(r"^(khối lượng|trọng lượng) của ", r"\1 ", text)
     # The grammatical subject of a weight question is the component being weighed.
     mass_ask = re.fullmatch(r"([\w -]+?)(?: cân)? nặng bao nhiêu(?: (" + UNIT_RE + r"))?(?: khi (.+))?", text)
     if mass_ask:
@@ -1491,13 +1623,25 @@ def configured_clause(q, setups, rows, header, context=None, catalog_records=())
             return catalog_fact(matched, label, require_included=color[1], bound_color=True)
         return gap("catalog_owner", f"Chưa có phiếu xác nhận {subject}.",
                    f"Bổ sung nguồn hiện hành cho {subject}.", f"Catalog xác nhận đúng {subject}.")
-    measurement, disputed_ids = configured_measure(matched, label, subject, setup, condition, kind, target)
+    signed = {}
+    followup = None
+    if requested_mark and context:
+        for row in matched:
+            reading = signed_reading(row, catalog_records, label, setup, context)
+            if reading and usable_reference(row["locator"]):
+                signed[row["source_id"]] = reading
+            elif reading and len(matched) == 1:
+                followup = (row, f"vị trí dòng kết luận trong {row['document']} bản {row['revision']}")
+        if not matched:
+            followup = settlement_followup(rows, catalog_records, label, setup, context)
+    measurement, disputed_ids = configured_measure(matched, label, subject, setup, condition, kind, target, signed)
     if requested_mark and context:
         documents = [r for r in rows if norm(r["field"]) in AUTHORITY_FIELDS and
                      (len(scope_levels(r)) == 2 or scope_levels(r)[2] == setup)]
-        excluded = excluded_sheet_references(catalog_records, rows[0], requested_mark, setup) if measurement[1] else []
+        excluded = (excluded_sheet_references(catalog_records, rows[0], requested_mark, setup)
+                    if measurement[1] and not followup else [])
         return release_decision(measurement, disputed_ids, documents, matched, context, requested_mark[1],
-                                setup, subject, excluded)
+                                setup, subject, excluded, followup)
     return measurement
 
 
@@ -1837,6 +1981,8 @@ def carton_reply(rows, claims, gaps):
 def advise(data):
     validate(data)
     q = norm(data["question"])
+    # A trailing batch/date is a request qualifier, including after a parenthesized SKU.
+    q = DATED_BATCH.sub(r", tính đến \2 của đợt \1", q)
     policy = data["policy"]
     claims, gaps = [], []
     header = ""
