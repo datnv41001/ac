@@ -1,5 +1,7 @@
 # AMC · Lộ trình phát triển và điểm tiếp quản
 
+**Sau review TW-61.** Đọc điểm cho `research/amc-sales-signed-line` trên sáu câu cần sửa và sản phẩm DEV bình chia hồ giấy GL-57. Đối chiếu việc nào đã có chứng từ, việc nào còn phải lấy dòng nguồn, ai xác nhận quyền dùng lại và phần nào khách có thể nhận ngay. Khi reviewer hoàn tất, dùng điểm từng trường để xác định bước tiếp theo. [Task nghiên cứu](../research/sales_advice/SIGNED-LINE.md).
+
 **Sau review DK-83.** Đọc điểm reviewer của nhánh `research/amc-sales-reading-provenance`. Kiểm 10 câu DK-83, các phiếu trên đầu vào cũ có thay đổi và 38 câu DEV TW-61. Ưu tiên khả năng sử dụng từng phiếu khi đọc riêng, nhất là lúc có cả chênh lệch số và thiếu quyền dùng số theo ngày. Chỉ xem xét phép thử kín mới sau quyết định riêng. [Task](../research/sales_advice/READING-PROVENANCE.md).
 
 **Sau review LA-76.** Trên nhánh `research/amc-sales-reading-reconcile`, đối chiếu sáu câu LA-76, các thay đổi ngoài sáu câu và 52 câu DEV của DK-83. Khi có điểm reviewer, ghi riêng số câu có thể gửi khách và số phiếu Catalog có thể dùng ngay trước khi đề xuất thử trên sản phẩm mới. [Task](../research/sales_advice/READING-RECONCILE.md).

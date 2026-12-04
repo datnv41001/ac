@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**AMC-SALES-SIGNED-LINE-01.** Reviewer chấm `70e7de7e`: DK-83 đạt 10/10 câu sửa, TW-61 đạt 32/38 toàn ca. Nhánh `research/amc-sales-signed-line` xử lý ba hồ sơ TW-61 còn lại ở câu đơn và câu ghép. Kiểm phiếu Catalog và điều kiện báo lại khi một dòng ký đã có và một dòng còn thiếu. Với ghi chú chờ tra vị trí, kiểm Sales và Catalog có phân biệt dòng gộp trên CP với dòng ký riêng cho dung tích. [Task và tiêu chí](research/sales_advice/SIGNED-LINE.md).
+
 **AMC-SALES-READING-PROVENANCE-01.** Reviewer chấm `ccf3de2f`: LA-76 đạt 6/6 câu cần sửa, DK-83 đạt 42/52 toàn ca và 50/52 lời khách. Mười câu DK-83 cần chỉnh gồm năm hồ sơ dùng chung chứng từ theo cặp câu đơn/câu ghép. Nhánh `research/amc-sales-reading-provenance` xử lý cách ghi ô trống và ô văn bản, vai trò dòng đo gộp, đích danh phiếu bị đình chỉ và quyền báo số sau lệnh dừng. Đối chiếu thêm sản phẩm DEV TW-61 và các điều kiện của màu, khối lượng theo từng bộ phận. [Task và tiêu chí](research/sales_advice/READING-PROVENANCE.md).
 
 **AMC-SALES-READING-RECONCILE-01.** Sáu câu LA-76 của bản cha `26db15ee` thuộc ba hồ sơ, mỗi hồ sơ có câu đơn và câu ghép. Bản nghiên cứu phân biệt ô số đang tra với dòng ký đọc được, giải thích khi chưa có dòng riêng cho dung tích và giao Catalog một lần đối soát các nguồn còn hiệu lực. Reviewer đọc riêng lời khách, phiếu Catalog và điều kiện báo lại. Kiểm thêm trên bình chia nước men DK-83. [Task và tiêu chí](research/sales_advice/READING-RECONCILE.md).
