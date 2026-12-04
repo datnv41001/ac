@@ -4,6 +4,8 @@ Cập nhật ngày 04/12/2026 theo giờ Việt Nam. Chủ sản phẩm giữ qu
 
 ## Khi chủ sản phẩm nói “tiếp tục”
 
+**Điểm tiếp tục sau sáu ca JP-74.** Đọc kết quả reviewer cho nhánh `research/amc-sales-reading-dates`. Kiểm riêng việc báo số cho hai ngày cùng đủ căn cứ, trường hợp quyền đổi giữa hai ngày và căn cứ loại từng phiếu đo trên việc giao Catalog. Dùng hồ sơ DEV đã khóa. Hai lượt kín VT-93 và RV-63 đã kết thúc. [Phạm vi và phép thử](../research/sales_advice/READING-DATES.md).
+
 **Ưu tiên sau VT-93.** Đọc [review của candidate xử lý phiếu đo và quyền mở lại](../research/sales_advice/SCOPED-READING.md) cùng biên nhận CLI. Reviewer kiểm số mL được phép báo, hai trường độc lập và nội dung việc Catalog khi thiếu căn cứ. Lượt kín VT-93 và RV-63 đã dùng hết. Một phép thử kín mới cần reviewer khóa riêng và PO cấp quyền.
 
 1. Đọc mục này, đầu [HANDOFF](../HANDOFF.md), [sổ trạng thái](IMPLEMENTATION_STATUS.md) và [các cổng phát hành](SECURITY_AND_GA_BLOCKERS.md). Đối chiếu nhánh, SHA/tree, diff và việc chưa push trước khi viết. Nhánh chính là `main`. Một nhánh nghiên cứu hoặc một file trên máy chưa chứng minh main có chức năng đó.

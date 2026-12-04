@@ -15,7 +15,7 @@ PROFILES = ("ready", "near", "wrong_dimension", "no_permit", "permit_wrong_mark"
             "permit_future", "new_stop", "both", "wrong_mark", "wrong_setup", "no_reading", "two_agree",
             "two_disagree", "unsigned", "foreign_sku", "missing_locator", "ambiguous_date", "revoked",
             "permit_wrong_setup", "permit_missing_locator", "same_day", "future_measure", "second_grant")
-READY = {"ready", "two_agree", "second_grant"}
+READY = {"ready", "two_agree", "second_grant", "ambiguous_date"}
 
 
 def fixture(profile, compound):
@@ -167,8 +167,7 @@ class ScopedReadingTests(unittest.TestCase):
                         act, = out["next_actions"]
                         self.assertNotIn("1427", reply)
                         self.assertNotIn("1421", reply)
-                        if profile != "ambiguous_date":
-                            self.assertEqual(act["role"], "catalog_owner")
+                        self.assertEqual(act["role"], "catalog_owner")
                         if profile in ("new_stop","both"):
                             self.assertIn("KD", act["resume_condition"])
                             self.assertIn("15 tháng 11", act["resume_condition"])

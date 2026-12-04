@@ -1801,6 +1801,49 @@ def release_decision(measurement, disputed_ids, documents, reading_rows, context
     return gap("catalog_owner", " ".join(reasons), ticket, condition)
 
 
+def signed_observation(row, metric):
+    name = " ".join(scope_levels(row)[:2])
+    excerpt = norm(row["excerpt"]).rstrip(".")
+    issue = re.fullmatch(r"catalog (đã|chưa) đối soát và ký phát hành kết luận (" + DAY + r") cho "
+                         + re.escape(name) + r", (?:đợt|lô) (" + ID_TOKEN + r")\. (.+)", excerpt)
+    if issue:
+        signed, day, lot, observation = issue.groups()
+    else:
+        independent = re.fullmatch(r"đo và ký xác nhận (" + DAY + r") cho (?:đợt|lô) (" + ID_TOKEN
+                                   + r"): (.+)\. phiếu kiểm độc lập, còn hiệu lực", excerpt)
+        if not independent:
+            return None
+        day, lot, observation = independent.groups()
+        signed = "đã"
+    reading = re.fullmatch(r"khi ([^,;.!?]+), " + re.escape(metric) + r" (?:đến|tới|tại|ở) vạch ([\w -]+?) "
+                           r"(?:được chốt |được báo )?là (\d+(?:[.,]\d+)?) (" + UNIT_RE + r")", observation)
+    return signed, day, lot, reading
+
+
+def excluded_reading_references(records, selected, setup, mark, batch, metric):
+    """Catalog-only provenance. Require the same product family, variant, field, setup, mark and lot."""
+    references = []
+    scope = scope_levels(selected)[:2] + [setup]
+    for row in sorted(records, key=lambda r: r["source_id"]):
+        reasons = []
+        if row["sku"] != selected["sku"]:
+            reasons.append(f"thuộc SKU {row['sku']}, khách hỏi {selected['sku']}")
+        if row["state"] == "superseded":
+            reasons.append("đã bị thay thế")
+        if not reasons or scope_levels(row) != scope:
+            continue
+        field = norm(row["field"])
+        if (metric and field != metric) or families(field) != {"volume"}:
+            continue
+        observation = signed_observation(row, field)
+        if not observation:
+            continue
+        signed, _, lot, reading = observation
+        if signed == "đã" and lot == batch and reading and reading.group(1, 2) == (setup, mark):
+            references.append(f"{source_reference(row)} ({', '.join(reasons)})")
+    return references
+
+
 def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subject):
     """Bind signed observations to the question before using either their quote or number."""
     valid, rejected, elsewhere = [], [], []
@@ -1811,27 +1854,15 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
         if scope_levels(row)[-1] != setup:
             elsewhere.append((row, f"thuộc cấu hình {scope_levels(row)[-1]}"))
             continue
-        name = " ".join(scope_levels(row)[:2])
-        excerpt = norm(row["excerpt"]).rstrip(".")
-        issue = re.fullmatch(r"catalog (đã|chưa) đối soát và ký phát hành kết luận (" + DAY + r") cho "
-                             + re.escape(name) + r", (?:đợt|lô) (" + ID_TOKEN + r")\. (.+)", excerpt)
-        if issue:
-            signed, day, lot, observation = issue.groups()
-        else:
-            independent = re.fullmatch(r"đo và ký xác nhận (" + DAY + r") cho (?:đợt|lô) (" + ID_TOKEN
-                                       + r"): (.+)\. phiếu kiểm độc lập, còn hiệu lực", excerpt)
-            if independent:
-                day, lot, observation = independent.groups()
-                signed = "đã"
-            else:
-                rejected.append((row, "chưa xác minh được kết luận đã ký và phạm vi câu đo",
-                                 f"đối chiếu kết luận đã ký của {ref} cho {subject}"))
-                continue
+        observation = signed_observation(row, metric)
+        if not observation:
+            rejected.append((row, "chưa xác minh được kết luận đã ký và phạm vi câu đo",
+                             f"đối chiếu kết luận đã ký của {ref} cho {subject}"))
+            continue
+        signed, day, lot, reading = observation
         if lot != batch:
             elsewhere.append((row, f"ghi đợt {lot.upper()}"))
             continue
-        reading = re.fullmatch(r"khi ([^,;.!?]+), " + re.escape(metric) + r" (?:đến|tới|tại|ở) vạch ([\w -]+?) "
-                               r"(?:được chốt |được báo )?là (\d+(?:[.,]\d+)?) (" + UNIT_RE + r")", observation)
         if not reading:
             rejected.append((row, "câu kết luận chưa xác nhận rõ số, đơn vị và điều kiện đo",
                              f"lấy dòng kết luận đã ký ghi đúng vạch và cấu hình trên {ref}"))
@@ -1894,11 +1925,11 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
     return c, []
 
 
-def dated_volume(q, rows, header, setup, mark, batch, day):
+def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day):
     metrics = {norm(r["field"]) for r in rows if families(norm(r["field"])) == {"volume"}}
     named = {m for m in metrics if contains(q, m)}
     options = named or metrics
-    subject = f"Dung tích đến vạch {mark} của {header} khi {setup}, đợt {batch.upper()}, {day}"
+    subject = f"Dung tích đến vạch {mark} của {header} khi {setup}, đợt {batch.upper()}, {display_day}"
     if len(options) > 1:
         return gap("customer", "Có nhiều đại lượng dung tích trên cùng hồ sơ.",
                    "Xác nhận đại lượng dung tích cần tra.", "Đã xác định một đại lượng duy nhất.")
@@ -1908,7 +1939,8 @@ def dated_volume(q, rows, header, setup, mark, batch, day):
     if len(targets) > 1 or (other_target and SCALES[ALIASES[other_target[1]]][0] != "volume"):
         return gap("customer", "Đơn vị khách muốn nhận chưa xác định được cho dung tích.",
                    "Xác nhận một đơn vị dung tích để báo lại.", "Khách chọn một đơn vị dung tích.")
-    claim, issues = dated_measurement_rows(rows, next(iter(options), ""), mark, setup, batch, day,
+    metric = next(iter(options), "")
+    claim, issues = dated_measurement_rows(rows, metric, mark, setup, batch, day,
                                            next(iter(targets), "ml"), subject)
     docs = [r for r in rows if norm(r["field"]) in AUTHORITY_FIELDS and
             (len(scope_levels(r)) == 2 or scope_levels(r)[-1] == setup)]
@@ -1922,7 +1954,7 @@ def dated_volume(q, rows, header, setup, mark, batch, day):
     outside = []
     if not grants:
         limit = f"sau lệnh {barrier[1]['source_id']} {barrier[2]}" if barrier else "sau lệnh dừng áp dụng"
-        condition = f"quyền dùng lại số đo đúng vạch {mark}, đợt {batch.upper()}, cấu hình {setup}, có hiệu lực {limit} tại {day}"
+        condition = f"quyền dùng lại số đo đúng vạch {mark}, đợt {batch.upper()}, cấu hình {setup}, có hiệu lực {limit} tại {display_day}"
         reasons.append(f"Chưa xác nhận được {condition}.")
         if detail and detail != "Văn bản mở lại chưa có hiệu lực sau lệnh ngừng mới nhất.":
             reasons.append(detail)
@@ -1948,11 +1980,43 @@ def dated_volume(q, rows, header, setup, mark, batch, day):
         action += " Quyền dùng lại đúng phạm vi đã có."
     if refs.strip("; "):
         action += " Căn cứ: " + refs.strip("; ") + "."
+    if issues:
+        excluded_reads = excluded_reading_references(records, rows[0], setup, mark, batch, metric)
+        if excluded_reads:
+            action += " Phiếu đo đã loại: " + "; ".join(excluded_reads) + "."
     return gap("catalog_owner", " ".join(reasons), action,
                f"Sales chỉ được báo {subject} sau khi Catalog " + " và ".join(work) + ".")
 
 
-def dated_question(q, rows, header):
+MONTH_YEAR = r"(?: tháng |/)(\d{1,2})(?:(?: năm |/)(\d{4}))?"
+DATE_PAIR = re.compile(r"(?<![\w/])(?:ngày )?(\d{1,2})(?:" + MONTH_YEAR
+                       + r")? (hoặc|hay|và) (?:ngày )?(\d{1,2})" + MONTH_YEAR + r"(?![\w/])")
+
+
+def requested_reading_days(primary):
+    """Recognize a coordinated pair of dates without consuming any other scope alternative."""
+    match = DATE_PAIR.search(primary)
+    if not match:
+        days = list(dict.fromkeys(re.findall(DAY, primary)))
+        if re.search(r"\b\d{1,2}/\d", primary) or len(days) != 1:
+            days = []
+        return days, primary, False
+    left, month, year, joiner, right, other_month, other_year = match.groups()
+    # In "25 hoặc 26/4" both days share the suffix. A month written on its
+    # own supplies no implicit year when the other date explicitly has one.
+    if month and bool(year) != bool(other_year):
+        return [], primary, False
+    remainder = primary[:match.start()] + " " + primary[match.end():]
+    if (re.search(r"(?:\btừ|\btrước|\bsau|\bđến)\s*$", primary[:match.start()])
+            or re.search(r"\bngày \d|\b\d{1,2}/\d{1,2}\b|\b(?:hoặc|hay)\b", remainder)):
+        return [], primary, False
+    dates = []
+    for d, m, y in ((left, month or other_month, year or other_year), (right, other_month, other_year)):
+        dates.append(f"ngày {int(d)} tháng {int(m)}" + (f" năm {y}" if y else ""))
+    return list(dict.fromkeys(dates)), remainder, joiner == "và"
+
+
+def dated_question(q, rows, header, records):
     """Collect dossier selectors across sentences before routing independent requests."""
     # A section after the volume question may ask for independent facts. Route
     # unrecognised follow-ups explicitly rather than silently dropping the request.
@@ -1962,23 +2026,40 @@ def dated_question(q, rows, header):
                       q, maxsplit=1)
     primary = follow[0]
     batches = set(BATCH.findall(q))
-    days = set(re.findall(DAY, q))
+    days, scope_text, both_requested = requested_reading_days(primary)
     marks = set(re.findall(r"\bvạch ([\w-]+(?: [\w-]+)*?)(?=\s+(?:khi|lúc|ứng với|vào|của|trên|"
                            r"là|được|có|cho|thì|bao nhiêu)|[,;:.!?]|$)", primary))
     scopes = {scope_levels(r)[-1] for r in rows if len(scope_levels(r)) == 3 and
               (norm(r["field"]) in AUTHORITY_FIELDS or "volume" in families(norm(r["field"])))}
     end = r"(?=\s*(?:[,.;:?!]|$)|\s+(?:trên|của|ngày|đợt|lô|là|được|thì|ở vạch|tại vạch)\b)"
     configs = {s for s in scopes if re.search(r"(?<![\w-])" + re.escape(s) + end, primary)}
-    unsafe = re.search(r"\b(?:không|trừ|ngoại trừ|hoặc|thay vì|thay cho|nhưng|ước tính|tối đa|tối thiểu)\b", primary)
+    unsafe = re.search(r"\b(?:không|trừ|ngoại trừ|hoặc|hay|thay vì|thay cho|nhưng|ước tính|tối đa|tối thiểu)\b", scope_text)
     if (re.search(r"\b(?:giá|đặt hàng|tồn kho|giao hàng|giảm giá|cam kết)\b", primary)
             or families(primary) - {"volume"} or any(contains(primary, term) for term in (*TECH, *CERT))):
         unsafe = True
-    if any(len(items) != 1 for items in (marks, batches, days, configs)) or unsafe or not civil_day(next(iter(days))):
+    if any(len(items) != 1 for items in (marks, batches, configs)) or unsafe or not days or not all(map(civil_day, days)):
         result, gaps = gap("customer", "Chưa xác định duy nhất vạch, cấu hình, đợt và ngày cần tra.",
                            "Xác nhận phạm vi tra cứu còn chưa rõ.", "Có một vạch, cấu hình, đợt và ngày xác định.")
     else:
-        result, gaps = dated_volume(primary, rows, header, next(iter(configs)), next(iter(marks)),
-                                    next(iter(batches)), next(iter(days)))
+        display_day = " và ".join(days)
+        def for_day(day, label):
+            return dated_volume(primary, rows, header, next(iter(configs)), next(iter(marks)),
+                                next(iter(batches)), day, records, label)
+
+        outcomes = [for_day(day, display_day) for day in days]
+        result, gaps = outcomes[0]
+        if len(days) == 2 and outcomes[0] != outcomes[1]:
+            if both_requested or all(claims and not missing for claims, missing in outcomes):
+                # Distinct effective evidence must retain its own date on both claims and tickets.
+                result, gaps = [], []
+                for day in days:
+                    daily_claims, daily_gaps = for_day(day, day)
+                    result.extend(daily_claims)
+                    gaps.extend(daily_gaps)
+            else:
+                result, gaps = gap("customer", "Căn cứ để báo dung tích khác nhau giữa hai ngày đã nêu.",
+                                   f"Cho biết ngày cần ghi là {days[0]} hay {days[1]}.",
+                                   "Sales đối chiếu quyền và phiếu đo tại ngày khách chọn trước khi báo số.")
     if len(follow) == 2:
         for part in question_parts(follow[1], rows[0]["sku"]):
             extra, missing = dated_component(part, rows)
@@ -2537,7 +2618,7 @@ def advise(data):
                     context = (batch, next(iter(dates)) if len(dates) == 1 else None)
                 setups = set()
                 if dated and header:
-                    claims, gaps = dated_question(lookup, eligible, header)
+                    claims, gaps = dated_question(lookup, eligible, header, data["records"])
                     parts = []
                 else:
                     parts = question_parts(q, eligible[0]["sku"], component_conditions=bool(header))
