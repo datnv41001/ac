@@ -10,7 +10,7 @@ PROFILES = (
     "different", "pending", "missing_right", "expired", "no_single", "other_stop",
     "noisy", "scope_question", "ambiguous_expired", "local_difference", "local_pending", "missing_location", "empty_policy",
 )
-QUOTABLE = {"local", "self_named"}
+QUOTABLE = {"local", "self_named", "unknown_target", "missing_location"}
 
 
 def fixture(profile, compound):

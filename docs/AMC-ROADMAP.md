@@ -1,5 +1,7 @@
 # AMC · Lộ trình phát triển và điểm tiếp quản
 
+**Sau review KV-84.** Reviewer chấm [sáu câu mục tiêu](../research/sales_advice/REVIEW-TARGET.md) và các đối chứng ZT-46 ở hai cách hỏi. Ưu tiên kiểm bốn câu phải trả số ngay, hai câu cần Catalog xác nhận theo từng nhánh và mọi trường hợp ràng buộc chính dòng ký hoặc quyền sử dụng. Giữ điểm DEV và kết quả VT-93, RV-63 tách riêng.
+
 **Sau review PV-72.** Ưu tiên tám câu của bốn hồ sơ: dừng đích danh dòng riêng, rà soát chưa rõ đối tượng, hai số lệch và ô số đang tra. Đối chứng riêng trường hợp chứng từ xác nhận rà soát chỉ áp dụng cho một phiếu, thiếu quyền ngày hỏi và thiếu dòng đo. Bước tiếp theo là review các first return DEV trên PV-72 và KV-84 theo [task](../research/sales_advice/NOTE-REVIEW.md). Hồ sơ lịch sử VT-93 và RV-63 đã khóa.
 
 **Sau review GL-57.** Đọc điểm trên nhánh `research/amc-sales-note-scope` cho 12 ca GL-57 và bình chia màu in PV-72. Ưu tiên phát hiện Sales giữ thừa số đo đã có quyền, báo sớm khi lệnh còn hiệu lực hoặc chuyển sang Catalog việc kiểm vật lý ngoài câu hỏi. Quyết định chạy bộ kín thuộc lượt phê duyệt riêng. [Task](../research/sales_advice/NOTE-SCOPE.md).

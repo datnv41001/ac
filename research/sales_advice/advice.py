@@ -1896,20 +1896,47 @@ def documented_volume(row, amount, symbol):
 
 
 PENDING_RECORD_REVIEW = re.compile(r"(?:đang chờ|chờ|cần) (?:tổ trưởng )?rà soát (?:biên bản|hồ sơ)")
-REVIEW_SCOPE = re.compile(r"việc rà soát này chỉ áp dụng cho phiếu (này|[\w-]+)")
+REVIEW_SCOPE = re.compile(r"việc rà soát này chỉ áp dụng cho phiếu ([\w-]+)\s*(\?)?", re.I)
+DOCUMENT_CODE = re.compile(r"[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*", re.ASCII)
 
 
-def mixed_note_requirements(row, reading, readings):
+def review_targets(label, sources):
+    key = norm(label)
+    return [src for src in sources if key in
+            (norm(src["source_id"]), re.sub(r"^(?:phiếu|sổ) ", "", norm(src["document"])))]
+
+
+def distinct_document_code(label):
+    return bool(DOCUMENT_CODE.fullmatch(label) and usable_reference(label) and norm(label) != "kia")
+
+
+def pending_review(notes, own, bases):
+    if not notes or not PENDING_RECORD_REVIEW.fullmatch(norm(notes[0])):
+        return None
+    if len(notes) == 1:
+        return own, notes[0]
+    scope = REVIEW_SCOPE.fullmatch(notes[1]) if len(notes) == 2 else None
+    if scope and scope[2]:
+        label = scope[1]
+        if norm(label) in {"này", norm(own)}:
+            return own, ". ".join(notes)
+        if distinct_document_code(label) and not review_targets(label, bases):
+            return label, ". ".join(notes)
+    return None
+
+
+def mixed_note_requirements(row, reading, readings, bases):
     """Keep signed-line location requests separate from orders restricting a source."""
     excerpt = " ".join(unicodedata.normalize("NFC", row["excerpt"]).split())
     observation = re.search(re.escape(reading.string[:reading.end(4)]), excerpt, re.I)
     if not observation:
-        return [], False, [], [excerpt]
+        return [], False, [], [excerpt], False
     eligible = {norm(r["source_id"]): r for _, r, _, _ in readings}
     targets = {}
     directed = []
     locate_line = False
     other_notes = []
+    detached_review = False
     clauses = re.split(r"[.;!]|(?<=\?)|,\s*(?=(?:cần|chờ|đang chờ|ngừng|tạm dừng|đình chỉ|việc rà soát này)\b)",
                        excerpt[observation.end():], flags=re.I)
     for index, clause in enumerate(clauses):
@@ -1918,17 +1945,20 @@ def mixed_note_requirements(row, reading, readings):
         if not wording or wording == "phiếu kiểm độc lập, còn hiệu lực":
             continue
         # A scope attestation applies only to the immediately preceding review.
-        # Preserve questions, intervening instructions and unrecognized targets.
-        scope = REVIEW_SCOPE.fullmatch(wording)
-        if scope and index and other_notes and other_notes[-1] == clauses[index - 1].strip(" ,:"):
+        # A question never narrows the review. Match the signed and authority
+        # documents before treating a named third paper as independent.
+        scope = REVIEW_SCOPE.fullmatch(clause)
+        if scope and not scope[2] and index and other_notes and other_notes[-1] == clauses[index - 1].strip(" ,:"):
             if PENDING_RECORD_REVIEW.fullmatch(norm(other_notes[-1])):
                 target = scope[1]
-                if target in {"này", norm(row["source_id"])}:
+                affected = [] if norm(target) == "này" else review_targets(target, bases)
+                if affected:
                     other_notes.pop()
+                    directed.extend(("xác nhận đã rà soát trước khi dùng", src) for src in affected)
                     continue
-                if target in eligible:
+                if norm(target) in {"này", norm(row["source_id"])} or distinct_document_code(target):
                     other_notes.pop()
-                    directed.append(("xác nhận đã rà soát trước khi dùng", eligible[target]))
+                    detached_review = True
                     continue
         if re.fullmatch(r"(?:tên|mã) biểu mẫu (?:nhắc đến|ghi|là) [\w-]+", wording):
             continue
@@ -1966,10 +1996,10 @@ def mixed_note_requirements(row, reading, readings):
                 targets[verify[1]] = eligible[verify[1]]["source_id"]
             else:
                 other_notes.append(clause)
-    return list(targets.values()), locate_line, directed, other_notes
+    return list(targets.values()), locate_line, directed, other_notes, detached_review
 
 
-def mixed_reading_issue(row, reading, exact, readings, mark, dispute_lines, excluded, permission_basis):
+def mixed_reading_issue(row, reading, exact, readings, mark, dispute_lines, excluded, permission_basis, bases):
     """Resolve a mixed paper only against independent signed readings of this scope."""
     amount, symbol = reading.group(3, 4)
     written_unit = {"ml": "mL", "l": "L"}.get(symbol, symbol)
@@ -2011,11 +2041,13 @@ def mixed_reading_issue(row, reading, exact, readings, mark, dispute_lines, excl
     if not readings and reasons:
         reasons.append("phiếu ghi chung dung tích và khối lượng, còn thiếu dòng ký riêng cho dung tích")
     if not exact:
-        references, locate_line, directed, other_notes = mixed_note_requirements(row, reading, readings)
+        references, locate_line, directed, other_notes, detached = mixed_note_requirements(row, reading, readings, bases)
+        pending = pending_review(other_notes, row["source_id"], bases)
         if not references and not directed and not other_notes:
             # The signed reading has its own evidence and date-specific grant.
             # A locator request on the mixed form cannot suspend that reading.
-            if not discrepancy and not missing and values == {value}:
+            locator_only = missing == ["vị trí dòng"] and detached
+            if not discrepancy and (not missing or locator_only) and values == {value}:
                 return None
             if not locate_line:
                 if not readings and not reasons:
@@ -2072,23 +2104,22 @@ def mixed_reading_issue(row, reading, exact, readings, mark, dispute_lines, excl
                           "Ghi giá trị, đơn vị, revision và vị trí của nguồn được chọn")
                 promise = ("Tôi chỉ báo số sau khi Catalog xác minh kết luận được chọn đã được phép dùng lại "
                            "hoặc có nguồn thay thế đã ký đúng phạm vi, cùng quyền dùng số cho ngày anh/chị hỏi.")
-        elif (len(other_notes) == 1 and PENDING_RECORD_REVIEW.fullmatch(norm(other_notes[0]))
-              and len(readings) == 1 and not (directed or missing or locate_line or discrepancy)
+        elif (pending and len(readings) == 1 and not (directed or missing or locate_line or discrepancy)
               and values == {value} and permission_basis is not None):
-            own = row["source_id"]
+            limited_to, note = pending
             signed = readings[0][1]
             sid = signed["source_id"]
-            question = f"chỉ áp dụng cho {own} hay còn ràng buộc {sid}"
+            question = f"chỉ áp dụng cho {limited_to} hay còn ràng buộc {sid}"
             why = f"chưa rõ việc rà soát {question}"
             quote_from = (f"báo ngay theo dòng ký {sid} và {permission_basis}" if permission_basis else
                           f"chỉ báo theo dòng ký {sid} sau khi có quyền dùng số cho ngày khách hỏi")
             wait_for = f"chờ Catalog xác nhận đã rà soát và được dùng lại {sid}"
             if not permission_basis:
                 wait_for += " cùng quyền dùng số cho ngày khách hỏi"
-            task = (f"xác nhận ghi chú “{other_notes[0]}” tại {ref} {question}. "
-                    f"Dòng đo riêng đã ký tại {source_reference(signed)}. Nếu chỉ áp dụng cho {own}, "
+            task = (f"xác nhận ghi chú “{note}” tại {ref} {question}. "
+                    f"Dòng đo riêng đã ký tại {source_reference(signed)}. Nếu chỉ áp dụng cho {limited_to}, "
                     f"Sales {quote_from}; nếu còn ràng buộc {sid}, Sales {wait_for}")
-            promise = (f"Sau khi Catalog làm rõ phạm vi, nếu chỉ áp dụng cho {own}, tôi {quote_from}. "
+            promise = (f"Sau khi Catalog làm rõ phạm vi, nếu chỉ áp dụng cho {limited_to}, tôi {quote_from}. "
                        f"Nếu ghi chú còn ràng buộc {sid}, tôi {wait_for}.")
             return why, task, promise
         elif directed and not other_notes:
@@ -2161,7 +2192,7 @@ def mixed_reading_issue(row, reading, exact, readings, mark, dispute_lines, excl
     return why, (f"bổ sung {locate} của {ref}, rồi " if missing else "") + reconcile, ""
 
 
-def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subject, *, permission_basis, cite_reading=False):
+def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subject, *, permission_basis, authority_rows, cite_reading=False):
     """Bind signed observations to the question before using either their quote or number."""
     valid, rejected, elsewhere, mixed_readings = [], [], [], []
     for row in rows:
@@ -2236,7 +2267,8 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
                 for r, note in elsewhere}
     for mixed_row, reading, exact in mixed_readings:
         issue = mixed_reading_issue(mixed_row, reading, exact, valid, mark, dispute_lines, excluded,
-                                    permission_basis if len(mixed_readings) == 1 and not rejected else None)
+                                    permission_basis if len(mixed_readings) == 1 and not rejected else None,
+                                    readings + authority_rows)
         if issue:
             reason, task, promise = issue
             issues.append((f"Trên phiếu {mixed_row['source_id']}, {reason}", task))
@@ -2297,7 +2329,7 @@ def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day,
                                                                  expired_periods=expired_periods)
     permission = (", ".join(g["source_id"] for g in grants) + f" cho {display_day}") if grants else ""
     claim, issues, promises = dated_measurement_rows(rows, metric, mark, setup, batch, day, next(iter(targets), "ml"),
-                                                     subject, permission_basis=permission,
+                                                     subject, permission_basis=permission, authority_rows=docs,
                                                      cite_reading=bool(QUANTITY_ESTIMATE.search(q)))
     if grants and claim:
         claim["source_ids"].extend(g["source_id"] for g in grants)
