@@ -1468,8 +1468,8 @@ def archived_sheets(id_list, records, row, label, setup):
     return True
 
 
-def signed_reading(row, records, label, setup, context):
-    """Accept an issued, scoped conclusion; an arbitrary observation later in a memo cannot authorize a value."""
+def settlement_clauses(row, setup):
+    """Recognize the archive, issue and observation clauses without approving their content."""
     parts = volume_statements(row)
     if not parts or scope_levels(row)[-1] != setup:
         return None
@@ -1480,7 +1480,7 @@ def signed_reading(row, records, label, setup, context):
         return None
     product = " ".join(scope_levels(row)[:2])
     archive_clause = r"(?:hai |các )?phiếu (" + SHEET_LIST + r") đã (?:được )?lưu lịch sử"
-    issue_clause = (r"catalog đã (?:đối soát và ký chốt|ký xác nhận kết quả đối soát) (?:riêng )?cho "
+    issue_clause = (r"catalog (đã|chưa) (?:đối soát và ký chốt|ký xác nhận kết quả đối soát) (?:riêng )?cho "
                     + re.escape(product) + r", đợt (" + ID_TOKEN + r"), (" + DAY + r")")
     history, issue, reading = None, None, None
     for part in parts:
@@ -1489,19 +1489,97 @@ def signed_reading(row, records, label, setup, context):
             history = match[1]
         elif match := re.fullmatch(issue_clause, text):
             issue = match
-        elif (" được báo là " in text and volume_observation(text, setup, signed=True)
-              == (label, norm(row["raw_value"] + " " + row["raw_unit"]))):
+        elif " được báo là " in text:
             reading = part
+    if history and issue and reading:
+        return history, issue.groups(), reading, bool(stop_parts)
+    return None
+
+
+def assess_settlement(row, records, label, setup, context):
+    """Return a verified reading or documented reasons to withhold it; unknown prose stays unresolved."""
+    clauses = settlement_clauses(row, setup)
     batch, as_of = context
-    if not history or not issue or not reading or not as_of or issue[1] != batch:
-        return None
-    issued, asked = civil_day(issue[2]), civil_day(as_of)
-    if (not issued or not asked or (" năm " in issue[2]) != (" năm " in as_of) or issued > asked
-            or not archived_sheets(history, records, row, label, setup)):
-        return None
-    if norm(row["document"]) == "phiếu chuyển tin" or not usable_reference(row["revision"]):
-        return None
-    return reading, issue[2] if stop_parts else None
+    if not clauses or not batch or not as_of:
+        return None, []
+    history, (signed, written_batch, written_day), reading, stops_both = clauses
+    issued, asked = civil_day(written_day), civil_day(as_of)
+    if not issued or not asked or (" năm " in written_day) != (" năm " in as_of):
+        return None, []
+
+    sid = row["source_id"]
+    fixes = []
+    observed, value = volume_observation(reading, setup, signed=True)
+    if observed != label:
+        written = SETUP.search(norm(reading))
+        if not written or written[1] == setup:
+            return None, []
+        observed, value = volume_observation(reading, written[1], signed=True)
+        if observed != label:
+            return None, []
+        fixes.append((f"Phạm vi trên {sid} ghi {setup}, nhưng câu đo mô tả {written[1]}.",
+                      f"lấy kết luận đã ký cho cấu hình {setup}"))
+    if value != norm(row["raw_value"] + " " + row["raw_unit"]):
+        # Quote numbers internally only when the shown value and unit really occur in the source.
+        quoted = re.search(r" được báo là (\d+(?:[.,]\d+)?\s+(?:" + UNIT_RE + r"))(?=[.;!?]?\s*(?:$|khi ))",
+                           reading, re.I)
+        if not quoted or norm(quoted[1]) != value:
+            return None, []
+        amount, unit = quoted[1].split(maxsplit=1)
+        quantities = []
+        for qty, symbol in ((amount, unit), (row["raw_value"], row["raw_unit"])):
+            scale, parsed = units(symbol), number(qty)
+            if not scale or scale[1] or SCALES[scale[0]][0] != "volume" or parsed is None:
+                return None, []
+            quantities.append(parsed * SCALES[scale[0]][1])
+        if quantities[0] == quantities[1]:
+            # A different spelling or equivalent unit does not establish a numerical conflict.
+            return None, []
+        fixes.append((f"Trường giá trị và trích đoạn kết luận của {sid} ghi hai số khác nhau.",
+                      f"đối chiếu trường giá trị {row['raw_value']} {row['raw_unit']} với trích đoạn "
+                      f"{quoted[1]} trên {sid}, rồi lấy bản đính chính đã ký xác nhận số và đơn vị"))
+    if signed != "đã":
+        fixes.append((f"Phiếu {sid} ghi Catalog chưa đối soát và ký chốt.",
+                      f"hoàn tất đối soát và lấy kết luận đã ký phát hành cho {sid}"))
+    if issued > asked:
+        fixes.append((f"Phiếu {sid} ghi {written_day}, sau ngày khách hỏi ({as_of}).",
+                      f"lấy kết luận có hiệu lực tại {as_of} cho đúng đợt {batch.upper()}"))
+    if written_batch != batch:
+        fixes.append((f"Phiếu {sid} ghi đợt {written_batch.upper()}, còn khách hỏi đợt {batch.upper()}.",
+                      f"lấy biên bản chốt ghi đúng đợt {batch.upper()} của khách"))
+    if not archived_sheets(history, records, row, label, setup):
+        ids = set(re.split(r",\s*| (?:và|với) ", history))
+        foreign = [r for r in records if norm(r["source_id"]) in ids and r["sku"] != row["sku"]]
+        if not foreign:
+            # Unresolved history must never be presented as a specific SKU mismatch.
+            return None, []
+        for ref in sorted(foreign, key=lambda r: r["source_id"]):
+            fixes.append((f"Biên bản {sid} dẫn phiếu lịch sử {ref['source_id']} thuộc SKU "
+                          f"{ref['sku']}, còn khách hỏi {row['sku']}.",
+                          f"đối chiếu liên kết từ {sid} tới {source_reference(ref)} và xác nhận lại "
+                          f"kết luận bằng lịch sử đúng SKU {row['sku']}"))
+    if norm(row["document"]) == "phiếu chuyển tin":
+        fixes.append((f"{sid} là phiếu chuyển tin chép lại kết quả.",
+                      f"lấy biên bản chính thức làm căn cứ cho {sid}, có chữ ký, phiên bản phát hành và vị trí dòng kết luận"))
+    if not usable_reference(row["revision"]):
+        fixes.append((f"Phiếu {sid} chưa xác định được phiên bản phát hành.",
+                      f"bổ sung phiên bản phát hành của {sid} và đối chiếu dòng kết luận trên đúng bản đó"))
+    if fixes and not usable_reference(row["locator"]):
+        fixes.append((f"Phiếu {sid} còn thiếu vị trí dòng kết luận.",
+                      f"bổ sung vị trí dòng kết luận trên {sid}"))
+    if row["state"] == "superseded":
+        # Cite a retired conclusion only when it actually bound this requested measurement.
+        if fixes:
+            return None, []
+        fixes.append((f"Biên bản đo {sid} đã bị thay thế, hồ sơ chưa có kết luận hiện hành cho số đo này.",
+                      f"lấy biên bản hiện hành thay cho {sid} và xác nhận giá trị, đơn vị, revision và vị trí dòng kết luận"))
+    elif fixes and stops_both:
+        fixes.append((f"{sid} còn có lệnh ngừng dùng số đo của cả hai vạch.",
+                      f"đối chiếu phạm vi của lệnh dừng trên {sid} và xác nhận quyền mở lại "
+                      f"đúng vạch {volume_mark(label)[1]} có hiệu lực sau lệnh dừng áp dụng"))
+    if fixes:
+        return None, fixes
+    return (reading, written_day if stops_both else None), []
 
 
 def usable_reference(value):
@@ -1562,7 +1640,7 @@ def settlement_followup(rows, records, label, setup, context):
 
 
 def release_decision(measurement, disputed_ids, documents, reading_rows, context, mark, setup, subject, excluded_sheets,
-                     followup, signed_stops, catalog_records):
+                     followup, signed_stops, catalog_records, repairs, fully_diagnosed):
     batch, as_of = context
     grants, detail, exclusions, barrier, permit_need = effective_releases(documents, batch, as_of, mark, setup, signed_stops)
     claims, measurement_gaps = measurement
@@ -1604,11 +1682,21 @@ def release_decision(measurement, disputed_ids, documents, reading_rows, context
         reasons.append(f"Chưa thể báo {subject} vì còn thiếu {need}.")
         tasks.append(f"Catalog bổ sung {need} cho đúng vạch {mark}. Căn cứ chuyển việc: {source_reference(note)}.")
         resume.append(need)
-    elif measurement_gaps:
+    elif measurement_gaps and not fully_diagnosed:
         reasons.extend(msg for msg, _ in measurement_gaps)
         tasks.append("Đối soát phiếu đo hiện hành đúng vạch và cấu hình. " +
                      " ".join(action["action"] for _, action in measurement_gaps))
         resume.append("phiếu đo hiện hành, giá trị, đơn vị, revision và vị trí")
+    # Diagnostics can refine an existing hold, never grant use of a rejected measurement.
+    checks = []
+    repair_refs = []
+    if measurement_gaps:
+        for row, findings in repairs:
+            repair_refs.append(source_reference(row) + (" (đã bị thay thế)" if row["state"] == "superseded" else ""))
+            for reason, correction in findings:
+                reasons.append(reason)
+                tasks.append(f"{reason} Catalog cần {correction}.")
+                checks.append(correction)
     # Trace the documents already at hand without asking Catalog to reacquire them.
     refs = []
     for row in documents:
@@ -1624,8 +1712,9 @@ def release_decision(measurement, disputed_ids, documents, reading_rows, context
     ticket = f"{subject}, {period}. " + " ".join(tasks)
     if excluded_sheets:
         refs.extend(excluded_sheets)
-        if grants:
+        if grants and (not repairs or fully_diagnosed):
             ticket += f" Quyền dùng lại ở vạch {mark} đã được xác nhận."
+    refs.extend(repair_refs)
     if exclusions and claims and not grants and not measurement_gaps:
         ticket += f" Đã có phép đo đúng vạch {mark} và cấu hình {setup}."
     if refs:
@@ -1633,12 +1722,22 @@ def release_decision(measurement, disputed_ids, documents, reading_rows, context
     if disputed_ids:
         release_check = "" if grants else reopening or "xác nhận văn bản cho phép dùng lại đúng vạch sau lệnh đình chỉ"
         condition = dispute_resume(f"{subject}, {period}", disputed_ids, release_check)
+    elif checks:
+        steps = [reopening] if reopening else []
+        if resume:
+            steps.append("xác nhận " + " và ".join(resume))
+        steps.extend(checks)
+        condition = f"Sales chỉ được báo {subject}, {period} sau khi Catalog " + " và ".join(steps) + "."
+        if not any(row["state"] == "superseded" for row, _ in repairs):
+            condition += " Số báo khách phải khớp giá trị, đơn vị, revision và vị trí dòng kết luận trên phiếu hiện hành."
     elif reopening:
         if permit_need and resume:
             resume[0] = "xác nhận " + resume[0]
         condition = f"Sales chỉ được báo {subject}, {period} khi Catalog " + " và ".join([reopening, *resume]) + "."
     else:
         condition = f"Sales báo lại {subject}, {period} khi Catalog xác nhận " + " và ".join(resume) + "."
+    if disputed_ids and checks:
+        condition += " Trước khi báo số, Catalog cũng phải " + " và ".join(checks) + "."
     return gap("catalog_owner", " ".join(reasons), ticket, condition)
 
 
@@ -1721,10 +1820,19 @@ def configured_clause(q, setups, rows, header, context=None, catalog_records=())
                    f"Bổ sung nguồn hiện hành cho {subject}.", f"Catalog xác nhận đúng {subject}.")
     signed = {}
     signed_stops = []
+    repairs = []
+    diagnosed_ids = set()
+    fully_diagnosed = False
     followup = None
     if requested_mark and context:
         for row in matched:
-            conclusion = signed_reading(row, catalog_records, label, setup, context)
+            conclusion, findings = assess_settlement(row, catalog_records, label, setup, context)
+            if findings:
+                repairs.append((row, findings))
+                # Keep other sheets, notices and label mismatches visible to the general measurement checks.
+                if (len(volume_statements(row)) == 3 and
+                        norm(row["field"]).replace(" tới vạch ", " đến vạch ") in (label, requested_mark[0])):
+                    diagnosed_ids.add(row["source_id"])
             if conclusion:
                 reading, stop_day = conclusion
                 if stop_day:
@@ -1735,14 +1843,36 @@ def configured_clause(q, setups, rows, header, context=None, catalog_records=())
                     followup = (row, f"vị trí dòng kết luận trong {row['document']} bản {row['revision']}")
         if not matched:
             followup = settlement_followup(rows, catalog_records, label, setup, context)
+            if not followup:
+                for row in sorted(catalog_records, key=lambda r: r["source_id"]):
+                    if (row["state"] != "superseded" or row["sku"] != rows[0]["sku"]
+                            or scope_levels(row) != [*scope_levels(rows[0])[:2], setup]
+                            or norm(row["field"]).replace(" tới vạch ", " đến vạch ") not in (label, requested_mark[0])):
+                        continue
+                    _, findings = assess_settlement(row, catalog_records, label, setup, context)
+                    if findings:
+                        repairs.append((row, findings))
+                fully_diagnosed = bool(repairs)
     measurement, disputed_ids = configured_measure(matched, label, subject, setup, condition, kind, target, signed)
+    if diagnosed_ids and measurement[1]:
+        remaining = [row for row in matched if row["source_id"] not in diagnosed_ids]
+        fully_diagnosed = not remaining
+        if remaining:
+            # Explain the original blocked result. Never use this comparison as permission to release it.
+            (comparables, gaps), _ = configured_measure(remaining, label, subject, setup, condition, kind, target, signed)
+            cited = {sid for claim in comparables for sid in claim["source_ids"]}
+            if not gaps and cited == {row["source_id"] for row in remaining}:
+                fully_diagnosed = True
+                for row in remaining:
+                    repairs.append((row, [(f"Phiếu {row['source_id']} cũng ghi phép đo hiện hành cho cùng phạm vi.",
+                                           f"đối chiếu kết luận đã sửa với {source_reference(row)} trước khi chọn giá trị")]))
     if requested_mark and context:
         documents = [r for r in rows if norm(r["field"]) in AUTHORITY_FIELDS and
                      (len(scope_levels(r)) == 2 or scope_levels(r)[2] == setup)]
         excluded = (excluded_sheet_references(catalog_records, rows[0], requested_mark, setup)
                     if measurement[1] and not followup else [])
         return release_decision(measurement, disputed_ids, documents, matched, context, requested_mark[1],
-                                setup, subject, excluded, followup, signed_stops, catalog_records)
+                                setup, subject, excluded, followup, signed_stops, catalog_records, repairs, fully_diagnosed)
     return measurement
 
 

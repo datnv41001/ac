@@ -1,11 +1,11 @@
 # AMC · Lộ trình phát triển và điểm tiếp quản
 
-Cập nhật ngày 03/12/2026 theo giờ Việt Nam. Chủ sản phẩm giữ quyền quyết định phạm vi, dữ liệu, ngân sách và phát hành. Mục tiêu là giảm phần việc Marketing và Sales mà cá nhân, đội in-house và agency phải làm lại. Đơn vị giá trị cuối cùng là **một đầu ra đúng revision mà doanh nghiệp thực sự sử dụng và người có thẩm quyền tiếp nhận**. Số đã xác minh hiện tại **0**.
+Cập nhật ngày 04/12/2026 theo giờ Việt Nam. Chủ sản phẩm giữ quyền quyết định phạm vi, dữ liệu, ngân sách và phát hành. Mục tiêu là giảm phần việc Marketing và Sales mà cá nhân, đội in-house và agency phải làm lại. Đơn vị giá trị cuối cùng là **một đầu ra đúng revision mà doanh nghiệp thực sự sử dụng và người có thẩm quyền tiếp nhận**. Số đã xác minh hiện tại **0**.
 
 ## Khi chủ sản phẩm nói “tiếp tục”
 
 1. Đọc mục này, đầu [HANDOFF](../HANDOFF.md), [sổ trạng thái](IMPLEMENTATION_STATUS.md) và [các cổng phát hành](SECURITY_AND_GA_BLOCKERS.md). Đối chiếu nhánh, SHA/tree, diff và việc chưa push trước khi viết. Nhánh chính là `main`. Một nhánh nghiên cứu hoặc một file trên máy chưa chứng minh main có chức năng đó.
-2. **AMC-SALES-PERMIT-TRACE-01 chờ reviewer.** Trên parent, reviewer chấm 4/4 ca extra_stop đạt và 24/30 ca DEV mở lại đủ dùng nguyên văn. Revision này xử lý sáu ca VM. Kiểm từng hành động Catalog, đọc riêng điều kiện Sales báo số khi lấy được vị trí trên bản đã xác định, rồi đối chiếu ca dương có quyền thay thế hợp lệ. RV-63 giữ NO-GO tại candidate cũ. [Kết quả DEV và câu hỏi nghiệm thu](../research/sales_advice/PERMIT-TRACE.md).
+2. **AMC-SALES-SETTLEMENT-TRACE-01 chờ reviewer.** Đối chiếu 36 ca LX-85 cần chỉnh với từng biên bản và đọc riêng các trường cho Sales và Catalog. Trên bộ DEV mới XZ-36, kiểm ca nhiều thiếu sót, phép đo khác cùng phạm vi và văn bản đã thay thế. Reviewer quyết định mức dùng nguyên văn và có cần bộ thử mới hay không. RV-63 giữ NO-GO tại candidate cũ. [Hồ sơ kiểm thử](../research/sales_advice/SETTLEMENT-TRACE.md).
 3. Mỗi lượt chọn một việc mà người nhận có thể dùng hoặc đánh giá, ghi giả định, tìm bằng chứng ngược, viết phép thử chặn lỗi rồi thực hiện. Tách thử thuận, thử nghịch và phần chưa đo. Mỗi milestone đã xong ghi commit, tree, artifact, người nhận, việc kế tiếp và điều kiện dừng. Đẩy nhánh milestone khi quyền GitHub và trigger phù hợp. Merge vào main cần quyết định riêng.
 4. Khi bị chặn, giữ lần trả về đầu, lý do, chủ quyết định và điều kiện mở lại. Tiếp tục việc độc lập đứng kế trong hàng ưu tiên. Kiểm nguồn và công nghệ trong lúc xử lý vấn đề cụ thể theo [sổ nghiên cứu](research/AMC-APPLIED-SOURCES.md). Cập nhật con trỏ trong cùng thay đổi nếu bước kế tiếp đã đổi.
 
