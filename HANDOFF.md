@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**AMC-SALES-READING-RECONCILE-01.** Sáu câu LA-76 của bản cha `26db15ee` thuộc ba hồ sơ, mỗi hồ sơ có câu đơn và câu ghép. Bản nghiên cứu phân biệt ô số đang tra với dòng ký đọc được, giải thích khi chưa có dòng riêng cho dung tích và giao Catalog một lần đối soát các nguồn còn hiệu lực. Reviewer đọc riêng lời khách, phiếu Catalog và điều kiện báo lại. Kiểm thêm trên bình chia nước men DK-83. [Task và tiêu chí](research/sales_advice/READING-RECONCILE.md).
+
 **AMC-SALES-READING-DISCREPANCY-01.** Reviewer chấm `3c8b4d3c`: cả bốn câu CB-37 có chỉ thị XM về VN đã đạt. Trên DEV, CB-37 dùng ngay 44/52 ca và EK-42 dùng ngay 48/62 ca. Nhánh `research/amc-sales-reading-discrepancy` xử lý 8 và 14 ca còn lại. Kiểm riêng lời khách khi có chênh số, thứ tự phân xử các phiếu đã ký và điều kiện Sales tiếp tục tư vấn sau khi kiểm quyền. [Task và phép thử DEV](research/sales_advice/READING-DISCREPANCY.md).
 
 **AMC-SALES-READING-CLEARANCE-01.** Trên bản cha `c64bdf62`, reviewer chấm 30/52 ca CB-37 dùng ngay. Nhánh `research/amc-sales-reading-clearance` sửa 11 hồ sơ ở cả câu đơn và câu ghép. Đọc riêng lời Sales, phiếu Catalog và điều kiện báo lại. Đặc biệt kiểm chỉ thị trên XM về chính VN, quyền còn hiệu lực, cách giải quyết số lệch và việc báo từng vạch khi đủ nguồn. Reviewer nhận cả các đầu ra DEV mới của bình chia mực EK-42. [Task và bằng chứng](research/sales_advice/READING-CLEARANCE.md).

@@ -1,5 +1,7 @@
 # AMC · Lộ trình phát triển và điểm tiếp quản
 
+**Sau review LA-76.** Trên nhánh `research/amc-sales-reading-reconcile`, đối chiếu sáu câu LA-76, các thay đổi ngoài sáu câu và 52 câu DEV của DK-83. Khi có điểm reviewer, ghi riêng số câu có thể gửi khách và số phiếu Catalog có thể dùng ngay trước khi đề xuất thử trên sản phẩm mới. [Task](../research/sales_advice/READING-RECONCILE.md).
+
 **Sau review EK-42.** Đọc điểm reviewer cho nhánh `research/amc-sales-reading-discrepancy`. Kiểm 22 ca có nhận xét và bộ DEV bình chia tinh dầu LA-76. Kiểm xem khách có hiểu đúng vì sao phải chờ, Catalog có dùng hết các phiếu đã ký trước khi yêu cầu thêm chứng từ và Sales có biết ai kiểm quyền hay chưa. [Task](../research/sales_advice/READING-DISCREPANCY.md).
 
 **Sau review CB-37.** Đọc kết quả reviewer cho candidate trên nhánh `research/amc-sales-reading-clearance`. Kiểm điều kiện dùng lại phiếu đo sau xác minh, cách đối soát giá trị và đơn vị, hai vạch độc lập, câu hỏi làm rõ và người kiểm quyền. Dùng bằng chứng DEV của CB-37 và EK-42 cho quyết định này. VT-93 và RV-63 đã khóa riêng. [Task](../research/sales_advice/READING-CLEARANCE.md).
