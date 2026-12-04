@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**AMC-SALES-READING-FOLLOWUP-01.** Reviewer đã xác nhận quyết định đúng trên 52/52 ca ở bản cha. Nhánh này xử lý hai lời ZT-46 và tám ca XQ-39. Xem công việc Catalog khi dòng đo đã ký thiếu revision, khi dòng gộp lệch dung tích, và kiểm quyền độc lập khi ngày hỏi rơi sau hạn. Đối chứng DEV mới dùng bình chia keo giấy MN-53. [Task và tiêu chí](research/sales_advice/READING-FOLLOWUP.md).
+
 **AMC-SALES-REVIEW-BASIS-01.** Bảy hồ sơ ZT-46 có câu hỏi đơn và câu hỏi ghép. Nếu chỉ HB thiếu revision, Sales có thể báo 842 mL ngày 8/7 từ dòng đo VK và quyền NM. Khi chứng từ cấp quyền cần rà soát, khi VK thiếu vị trí hoặc khi ghi chú chưa rõ đích, đọc riêng phần trả khách, phiếu Catalog và điều kiện báo lại. Bộ DEV mới dùng bình chia dầu khuôn XQ-39. [Task và tiêu chí](research/sales_advice/REVIEW-BASIS.md).
 
 **AMC-SALES-REVIEW-TARGET-01.** Reviewer chấm PV-72 đạt 12/12 và KV-84 đạt 32/38 tại `c5787688`. Nhánh `research/amc-sales-review-target` xử lý sáu câu KV-84. Khi việc rà soát chỉ liên quan HD, hoặc chỉ thiếu vị trí trên MP đã giới hạn phạm vi, Sales dùng dòng ký RN và quyền PG. Khi phạm vi vẫn là câu hỏi, Catalog xác nhận chỉ MP hay còn ràng buộc RN. Đối chứng DEV mới trên bình rót sáp ZT-46 kiểm cả trường hợp mã được hỏi là phiếu cấp quyền, số đo lệch hoặc thiếu vị trí của chính dòng đo. [Task và tiêu chí](research/sales_advice/REVIEW-TARGET.md).

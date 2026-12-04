@@ -1,5 +1,7 @@
 # AMC · Lộ trình phát triển và điểm tiếp quản
 
+**Sau review ZT-46 và XQ-39.** Bước kế tiếp là chấm mười câu cần sửa và các đối chứng MN-53 dựa trên first return của [candidate nghiên cứu](../research/sales_advice/READING-FOLLOWUP.md). Kiểm riêng Catalog nhận đúng dòng đã ký khi thiếu revision, có thể phân xử chênh lệch trong một lần, và Sales giải thích quyền theo ngày hết hạn.
+
 **Sau review ZT-46.** Bàn giao 14 câu đã có nhận xét và các đối chứng XQ-39 trên [candidate nghiên cứu](../research/sales_advice/REVIEW-BASIS.md). Reviewer chấm riêng khả năng trả khách ngay, việc Catalog phải làm và điều kiện cho phép Sales báo lại; đặc biệt kiểm ca phiếu gộp thiếu revision, quyền theo ngày đang chờ rà soát và hai việc có đích chưa rõ. Chờ kết quả độc lập trước quyết định kế tiếp.
 
 **Sau review KV-84.** Reviewer chấm [sáu câu mục tiêu](../research/sales_advice/REVIEW-TARGET.md) và các đối chứng ZT-46 ở hai cách hỏi. Ưu tiên kiểm bốn câu phải trả số ngay, hai câu cần Catalog xác nhận theo từng nhánh và mọi trường hợp ràng buộc chính dòng ký hoặc quyền sử dụng. Giữ điểm DEV và kết quả VT-93, RV-63 tách riêng.

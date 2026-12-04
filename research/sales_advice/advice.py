@@ -2013,7 +2013,8 @@ def unresolved_review_scope(notes):
             "rồi xác định phạm vi của việc còn lại")
 
 
-def mixed_reading_issue(row, reading, notes, readings, mark, dispute_lines, excluded, permission_basis, bases, grant_reviews):
+def mixed_reading_issue(row, reading, notes, readings, mark, dispute_lines, excluded, permission_basis, bases,
+                        grant_reviews, customer_review):
     """Resolve a mixed paper only against independent signed readings of this scope."""
     amount, symbol = reading.group(3, 4)
     written_unit = {"ml": "mL", "l": "L"}.get(symbol, symbol)
@@ -2154,6 +2155,8 @@ def mixed_reading_issue(row, reading, notes, readings, mark, dispute_lines, excl
                         + ("." if permission_basis else " và phải có quyền còn hiệu lực cho ngày hỏi."))
             why = f"cần {question}; chưa rõ ghi chú ràng buộc {sid} hay {permits}"
             task = f"{question} trên {ref}; đối chiếu dòng ký {source_reference(signed)} và quyền {permits}. {branches}"
+            if len(other_notes) > 2:
+                customer_review.update(source=row["source_id"], question=question, signed=sid)
             for name in grant_reviews:
                 if not grant_reviews[name]:
                     grant_reviews[name] = "possible"
@@ -2228,10 +2231,42 @@ def mixed_reading_issue(row, reading, notes, readings, mark, dispute_lines, excl
     return why, (f"bổ sung {locate} của {ref}, rồi " if missing else "") + reconcile, ""
 
 
-def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subject, *, permission_basis, authority_rows, grant_reviews, cite_reading=False):
+def incomplete_line_followup(observation, mixed, mixed_value, permission):
+    """A missing citation field prevents quoting. The signed line still exists for reconciliation."""
+    value, signed, _, _ = observation
+    sid = signed["source_id"]
+    ref = source_reference(signed)
+    if usable_reference(signed["revision"]):
+        missing = "vị trí"
+        why = f"Trên phiếu {sid} bản {signed['revision']}, dòng đo riêng đã ký; chỉ thiếu vị trí của dòng đó"
+        step = f"bổ sung và đối chiếu vị trí dòng đo riêng đã ký trên {ref}"
+    else:
+        missing = "revision"
+        why = f"Trên phiếu {sid} đã có dòng đo riêng đã ký tại {signed['locator']}; chỉ thiếu revision của phiếu"
+        step = f"xác minh revision và đối chiếu đúng dòng đo riêng đã ký tại {ref}"
+    if value == mixed_value:
+        after = (f"báo theo {sid} và {permission}" if permission else
+                 f"chỉ báo theo {sid} sau khi có quyền dùng số cho ngày hỏi")
+        return (why, f"{step}; nếu {missing} khớp dòng đã ký thì Sales {after}",
+                f"Khi Catalog đối chiếu đúng {missing} dòng đã ký trên {sid}, tôi {after}.")
+
+    scale = SCALES["ml"][1]
+    other = mixed["source_id"]
+    why = (f"Dòng đo riêng đã ký trên {sid} còn thiếu {missing}. Dòng đó và dòng ghi gộp "
+           f"trên {other} chưa thống nhất về dung tích")
+    task = (f"{step}; đối soát {fmt(value / scale)} mL trên {ref} với "
+            f"{documented_value(mixed)} ({fmt(mixed_value / scale)} mL), chênh "
+            f"{fmt(abs(value - mixed_value) / scale)} mL; chốt một lần giá trị, đơn vị, revision và "
+            "vị trí nguồn của dòng đo riêng đã ký đúng phạm vi được dùng để báo")
+    after = (f"theo quyền {permission}" if permission else "khi có quyền dùng số còn hiệu lực cho ngày hỏi")
+    return why, task, f"Sau khi Catalog tra {missing} của {sid} và phân xử hai phiếu, tôi sẽ báo số đã xác nhận {after}."
+
+
+def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subject, *, permission_basis,
+                           authority_rows, grant_reviews, customer_review, cite_reading=False):
     """Bind signed observations to the question before using either their quote or number."""
     valid, rejected, elsewhere, mixed_readings = [], [], [], []
-    unlocated = []
+    incomplete_lines = []
     for row in rows:
         field = norm(row["field"])
         # A signed single value attributed to two different quantities cannot
@@ -2284,10 +2319,10 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
         if missing:
             detail = " và ".join(missing)
             rejected.append((row, "thiếu " + detail, f"bổ sung {detail} trên {ref}"))
-            if missing == ["vị trí dòng kết luận"]:
+            if len(missing) == 1:
                 value, reason = documented_volume(row, amount, symbol)
                 if not reason:
-                    unlocated.append((value, row, amount, ALIASES[symbol]))
+                    incomplete_lines.append((value, row, amount, ALIASES[symbol]))
             continue
         value, reason = documented_volume(row, amount, symbol)
         if not reason:
@@ -2306,24 +2341,21 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
     dispute_lines = [] if len(values) > 1 else None
     excluded = {r["source_id"]: f"{source_reference(r)} ({note}, không dùng cho đợt {batch.upper()} đang hỏi)"
                 for r, note in elsewhere}
-    bases = readings + [r for _, r, _, _ in unlocated] + authority_rows
+    bases = readings + [r for _, r, _, _ in incomplete_lines] + authority_rows
     for mixed_row, reading, exact in mixed_readings:
-        notes = None if exact else mixed_note_requirements(mixed_row, reading, valid + unlocated, bases)
-        if (not valid and len(unlocated) == len(rejected) == len(mixed_readings) == 1
-                and notes == ([], False, [], [], True)
-                and documented_volume(mixed_row, *reading.group(3, 4))[0] == unlocated[0][0]):
-            signed = unlocated[0][1]
-            sid = signed["source_id"]
-            reason = f"Trên phiếu {sid} bản {signed['revision']}, dòng đo riêng đã ký; chỉ thiếu vị trí của dòng đó"
-            task = f"bổ sung và đối chiếu vị trí dòng đo riêng đã ký trên {source_reference(signed)}"
-            after = (f"báo theo {sid} và {permission_basis}" if permission_basis else
-                     f"chỉ báo theo {sid} sau khi có quyền dùng số cho ngày hỏi")
-            issues[0] = (reason, f"{task}; nếu vị trí khớp dòng đã ký thì Sales {after}")
-            promises.append(f"Khi Catalog đối chiếu đúng vị trí dòng đã ký trên {sid}, tôi {after}.")
-            continue
+        notes = None if exact else mixed_note_requirements(mixed_row, reading, valid + incomplete_lines, bases)
+        if (not valid and len(incomplete_lines) == len(rejected) == len(mixed_readings) == 1
+                and (notes is None or notes == ([], False, [], [], True))):
+            mixed_value, error = documented_volume(mixed_row, *reading.group(3, 4))
+            if not error and (mixed_value == incomplete_lines[0][0] or
+                              all(usable_reference(mixed_row[key]) for key in ("revision", "locator"))):
+                reason, task, promise = incomplete_line_followup(incomplete_lines[0], mixed_row, mixed_value, permission_basis)
+                issues[0] = (reason, task)
+                promises.append(promise)
+                continue
         issue = mixed_reading_issue(mixed_row, reading, notes, valid, mark, dispute_lines, excluded,
                                     permission_basis if len(mixed_readings) == 1 and not rejected else None,
-                                    bases, grant_reviews)
+                                    bases, grant_reviews, customer_review)
         if issue:
             reason, task, promise = issue
             issues.append((f"Trên phiếu {mixed_row['source_id']}, {reason}", task))
@@ -2384,8 +2416,10 @@ def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day,
                                                                  expired_periods=expired_periods)
     permission = (", ".join(g["source_id"] for g in grants) + f" cho {display_day}") if grants else ""
     grant_reviews = dict.fromkeys((g["source_id"] for g in grants), "")
+    customer_review = {}
     claim, issues, promises = dated_measurement_rows(rows, metric, mark, setup, batch, day, next(iter(targets), "ml"),
-                                                     subject, permission_basis=permission, authority_rows=docs, grant_reviews=grant_reviews,
+                                                     subject, permission_basis=permission, authority_rows=docs,
+                                                     grant_reviews=grant_reviews, customer_review=customer_review,
                                                      cite_reading=bool(QUANTITY_ESTIMATE.search(q)))
     if grants and claim:
         claim["source_ids"].extend(g["source_id"] for g in grants)
@@ -2482,6 +2516,26 @@ def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day,
                        f"Sales chỉ được báo {subject} sau khi Catalog " + steps + ".")
     if followup or promises:
         gaps[0][1]["customer_followup"] = " ".join(filter(None, [*promises, followup]))
+    if customer_review and len(issues) == 1:
+        # Render the scoped review once for the buyer. The ticket and its standalone
+        # release condition retain the full source and permission checks.
+        sid = customer_review["signed"]
+        inquiry = f"Tôi sẽ nhờ Catalog đọc ghi chú trên {customer_review['source']} để {customer_review['question']}."
+        if grants:
+            sources = ", ".join(grant_reviews)
+            response = (f"Nếu cả dòng đo {sid} và quyền {sources} đều ngoài phạm vi rà soát, "
+                        f"tôi sẽ báo theo {sid} và {permission}. Nếu một hoặc cả hai bị ràng buộc, "
+                        "tôi sẽ báo sau khi Catalog xác nhận từng chứng từ liên quan.")
+        else:
+            if detail:
+                inquiry += " " + detail
+            order = f" sau lệnh {barrier[1]['source_id']}" if barrier else ""
+            requirement = f"văn bản cấp quyền dùng số ở vạch {mark} cho {display_day}{order}"
+            if need:
+                requirement += f" với {need} đã đối chiếu"
+            response = (f"Dù dòng đo {sid} nằm ngoài phạm vi rà soát, tôi chỉ báo khi Catalog xác nhận {requirement}. "
+                        "Nếu ghi chú ràng buộc dòng đo hoặc văn bản mở lại, Catalog còn phải xác nhận từng chứng từ liên quan.")
+        gaps[0][1].update(customer_reason=inquiry, customer_followup=response)
     if mark_checks is not None:
         if issues and not grants:
             task = "xác minh cả phiếu đo đã ký và quyền dùng số còn hiệu lực"
@@ -3369,7 +3423,7 @@ def carton_reply(rows, claims, gaps):
 
 
 def sales_reply(claims, gaps):
-    parts = [c["text"] for c in claims] + [reason for reason, _ in gaps]
+    parts = [c["text"] for c in claims] + [a.get("customer_reason", reason) for reason, a in gaps]
     followups = dict.fromkeys(a.get("customer_followup", "Tôi cần đối chiếu lại với Catalog trước khi xác nhận phần này."
                                     if a["role"] == "catalog_owner" else a["action"]) for _, a in gaps)
     return " ".join([*parts, *followups])
@@ -3482,6 +3536,7 @@ def advise(data):
         reply = mark_reply or sales_reply(claims, gaps)
     for action in actions:
         action.pop("customer_followup", None)
+        action.pop("customer_reason", None)
     return {"schema": "amc.sales-advice-output/1", "case_id": data["case_id"], "decision": decision,
             "customer_reply": reply.strip(), "claims": claims, "missing": missing, "next_actions": actions,
             "limitations": [NONTRANSACTIONAL]}
