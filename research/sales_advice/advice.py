@@ -1319,7 +1319,7 @@ def excluded_permit_references(records, barrier, batch, as_of, mark, setup):
     return references
 
 
-def effective_releases(documents, batch, as_of, mark, setup, signed_stops):
+def effective_releases(documents, batch, as_of, mark, setup, signed_stops, *, expired_periods=None):
     """Require an affirmative, in-scope release later than every applicable stop."""
     stops = list(signed_stops)
     exclusions = {}
@@ -1337,9 +1337,9 @@ def effective_releases(documents, batch, as_of, mark, setup, signed_stops):
     foreign_stops, dated_stops = {}, {}
     explicit_barrier = False
 
-    def explain(row, reason):
+    def explain(row, reason, description=None):
         exclusions[row["source_id"]] = reason
-        details.append(f"{row['document']} bản {row['revision']} {reason}.")
+        details.append(f"{row['document']} bản {row['revision']} {description or reason}.")
 
     for row in documents:
         text = norm(row["excerpt"]).removesuffix(".")
@@ -1369,7 +1369,8 @@ def effective_releases(documents, batch, as_of, mark, setup, signed_stops):
             return denied("Khoảng ngày hiệu lực trên văn bản chưa đủ căn cứ.")
         if begins > today:
             if norm(row["field"]) == "quyền dùng lại số đo":
-                explain(row, f"chỉ có hiệu lực từ {start}")
+                incomplete_ref = not all(usable_reference(row[k]) for k in ("revision", "locator"))
+                explain(row, f"chỉ có hiệu lực từ {start}", f"ghi mốc bắt đầu {start}" if incomplete_ref else None)
             else:
                 dated_stops[row["source_id"]] = f"thuộc đợt {batch.upper()}, chỉ bắt đầu từ {start}"
             continue
@@ -1396,6 +1397,9 @@ def effective_releases(documents, batch, as_of, mark, setup, signed_stops):
             continue
         if ends and today > ends:
             explain(row, f"đã hết hiệu lực sau {end}")
+            if (expired_periods is not None and granted_mark(row, body, setup) == mark
+                    and all(usable_reference(row[k]) for k in ("revision", "locator"))):
+                expired_periods.append((begins, ends, row["source_id"]))
             continue
         authorized_mark = granted_mark(row, body, setup)
         if not authorized_mark:
@@ -1945,7 +1949,9 @@ def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day,
                                            next(iter(targets), "ml"), subject)
     docs = [r for r in rows if norm(r["field"]) in AUTHORITY_FIELDS and
             (len(scope_levels(r)) == 2 or scope_levels(r)[-1] == setup)]
-    grants, detail, excluded, barrier, need = effective_releases(docs, batch, day, mark, setup, [])
+    expired_periods = []
+    grants, detail, excluded, barrier, need = effective_releases(docs, batch, day, mark, setup, [],
+                                                                 expired_periods=expired_periods)
     if grants and claim:
         claim["source_ids"].extend(g["source_id"] for g in grants)
         claim["text"] += " Số đo đã được mở lại theo " + ", ".join(g["source_id"] for g in grants) + "."
@@ -1960,12 +1966,18 @@ def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day,
         earlier_reading = barrier and any(observed < barrier[0] for observed, _, _, _ in verified_periods)
         later = [(start, source, end) for _, start, source, end in verified_periods
                  if earlier_reading and civil_day(start) > civil_day(day)]
+        # An expired permit explains a lapse only if it superseded the applicable stop.
+        last_expiry = max(((ends, source) for begins, ends, source in expired_periods
+                           if barrier and begins > barrier[0]), default=None)
         if later and claim:
             start, source, end = min(later, key=lambda item: (civil_day(item[0]), item[1]))
             reasons.append(f"Riêng {display_day}, lệnh {barrier[1]['source_id']} chặn số đo ở vạch {mark}. "
                            f"{source} mở lại vạch này từ {start}" + (f" đến hết {end}" if end else "") + ".")
             followup = f"Catalog cần xác minh quyền dùng số đo cho {display_day} trước khi Sales báo lại."
-        else:
+            if end:
+                followup = (f"Catalog sẽ kiểm tra quyền dùng số đo sau lệnh {barrier[1]['source_id']} "
+                            f"cho {display_day} trước khi Sales báo lại.")
+        elif not (need or last_expiry):
             reasons.append(f"Chưa xác nhận được {condition}.")
         generic = "Văn bản mở lại chưa có hiệu lực sau lệnh ngừng mới nhất."
         if verified_periods:
@@ -1982,8 +1994,14 @@ def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day,
                 outside.append(f"{source_reference(row)} (ghi cấu hình {scope[2]})")
         if need:
             work.append(f"bổ sung {need} và đối chiếu điều khoản để xác nhận {condition}")
+            reasons.append(f"Riêng {display_day}, Sales còn thiếu {need} để xác minh quyền báo số ở vạch {mark}.")
+            followup = f"Catalog sẽ đối chiếu điều khoản mở lại cho {display_day} trước khi Sales báo số."
         else:
             work.append(f"xác nhận văn bản cấp {condition}")
+            if last_expiry and not followup:
+                _, source = last_expiry
+                followup = (f"Catalog sẽ kiểm tra quyền dùng số đo ở vạch {mark} cho {display_day} "
+                            f"sau khi {source} hết hạn, rồi Sales mới báo lại.")
     refs = "; ".join(source_reference(r) + (f" ({excluded[r['source_id']]})" if r["source_id"] in excluded else "") for r in docs)
     if claim:
         refs += "; " + "; ".join(source_reference(r) for r in rows if r["source_id"] in claim["source_ids"])
@@ -2132,6 +2150,18 @@ def dated_question(q, rows, header, records):
         result, gaps = gap("customer", "Chưa rõ mốc ngày áp dụng cho vạch nào.",
                            f"Cho {days[0]}, anh/chị muốn tra {choices}? Nếu cần tra vạch khác vào ngày khác, xin ghi rõ ngày đó.",
                            "Khi khách xác nhận vạch và ngày tương ứng, Sales kiểm phiếu đo, lệnh dừng và quyền mở lại đúng vạch tại ngày đó.")
+    elif (qualifiers == ["không"] and not other_request and len(configs) == len(marks) == len(batches) == 1
+          and re.search(r"\b(?:khi|lúc) không " + re.escape(next(iter(configs))) + end, primary)):
+        setup, = configs
+        component = re.fullmatch(r"(?:gài|cài|đặt|gắn|lắp|khóa) (.+?) (?:ở|vào|tại|trên) .+", setup)
+        position = (f"Hiện {component[1]} ở vị trí nào, hay đã được tháo ra?" if component
+                    else "Anh/chị đang dùng cấu hình nào?")
+        dates = day_questions or ([] if days else ["Anh/chị cần tra ngày nào?"])
+        resume = ("Sau khi khách xác nhận cấu hình thực tế, Sales kiểm phiếu đo, lệnh dừng và quyền mở lại "
+                  f"đúng vạch {next(iter(marks))}, đợt {next(iter(batches)).upper()} "
+                  + ("cho từng ngày trong khoảng khách xác nhận." if interval else "cho ngày khách cần tra."))
+        result, gaps = gap("customer", f"Phiếu cho cấu hình {setup} chưa đủ để báo số ở cấu hình khác.",
+                           " ".join([position, *dates]), resume)
     elif any(len(items) != 1 for items in (marks, batches, configs)) or qualifiers or other_request:
         result, gaps = gap("customer", "Chưa xác định duy nhất vạch, cấu hình, đợt và ngày cần tra.",
                            "Xác nhận phạm vi tra cứu còn chưa rõ.", "Có một vạch, cấu hình, đợt và ngày xác định.")

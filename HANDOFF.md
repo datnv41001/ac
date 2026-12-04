@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**04/12/2026 · AMC-SALES-PERMISSION-FOLLOWUP-01.** Reviewer yêu cầu sửa sáu lời tư vấn CK-65 tại `45dc43dd`. Candidate mới nhận biết cấu hình bị khách loại, hẹn kiểm quyền riêng trước và sau khi giấy mở lại hết hạn, và cho khách biết văn bản đang thiếu căn cứ nào. Khi tiếp quản, đối chiếu sáu ca với scorecard bản cha, so từng phiếu Catalog và đọc thêm bộ DEV bình chia sáp PX-71. [Hồ sơ và tiêu chí](research/sales_advice/PERMISSION-FOLLOWUP.md).
+
 **04/12/2026 · AMC-SALES-INTERVAL-ADVICE-01.** Với SG-58, DC và MQ cho phép Sales báo 718 mL cho ngày 12/9 ngay cả khi khách chưa nêu ngày bắt đầu. Trong khoảng 12–14/9, DV chặn ngày 13/9 và HQ mở lại đúng vạch từ 14/9. Reviewer cần kiểm từng lời Sales, phiếu giao Catalog và điều kiện báo lại trên 14 ca SG-58 đã chỉ ra và bộ DEV mới CK-65. [Task và cách đối chiếu](research/sales_advice/INTERVAL-ADVICE.md).
 
 **04/12/2026 · AMC-SALES-DAILY-EVIDENCE-01.** Bản nghiên cứu sau `8387a1a2` trả phần dung tích đủ nguồn theo từng ngày cho cả câu dùng “và” lẫn “hoặc”. Trên NT-86, thiếu quyền và thiếu phiếu đo tạo hai loại việc Catalog riêng; mốc không hợp lệ hoặc tương đối chỉ tạo câu hỏi về ngày cho khách. Có 14 đầu ra DEV thay đổi và 302 đầu ra khớp byte với bản cha. Sản phẩm DEV mới SG-58 kiểm quyền dừng giữa khoảng và mở lại sau đó. Bước tiếp theo là reviewer đối chiếu lời gửi khách, phiếu Catalog và điều kiện báo lại trên first return đã khóa. VT-93 và RV-63 giữ kết quả kín gốc 0/24. [Task và bằng chứng](research/sales_advice/DAILY-EVIDENCE.md).

@@ -4,6 +4,8 @@ Cập nhật ngày 04/12/2026 theo giờ Việt Nam. Chủ sản phẩm giữ qu
 
 ## Khi chủ sản phẩm nói “tiếp tục”
 
+**Sau sáu ca CK-65.** Đọc kết quả reviewer của nhánh `research/amc-sales-permission-followup`. Reviewer chấm riêng câu hỏi gửi khách, lý do giữ số, lời hẹn cho từng ngày và phiếu Catalog. Đối chứng PX-71 có giấy hết hạn, giấy mới thay thế, lệnh dừng mới và thiếu vị trí điều khoản. VT-93 và RV-63 đã khóa ở revision gốc. [Hồ sơ DEV](../research/sales_advice/PERMISSION-FOLLOWUP.md).
+
 **Điểm tiếp tục sau SG-58.** Đọc kết quả review nhánh `research/amc-sales-interval-advice`. Kiểm xem Sales trả ngay ngày biên, hỏi đúng ngày hoặc vạch còn thiếu và diễn đạt chính xác thời điểm một văn bản mở lại có hiệu lực. CK-65 bổ sung trường hợp giữa khoảng có hai ngày bị chặn, văn bản hết hạn và văn bản thiếu vị trí. VT-93 và RV-63 đã khóa kết quả ở revision gốc. [Hồ sơ DEV](../research/sales_advice/INTERVAL-ADVICE.md).
 
 **Điểm tiếp tục sau 14 ca NT-86.** Đọc kết quả reviewer cho nhánh `research/amc-sales-daily-evidence`. Ưu tiên ca một khoảng có ngày bị dừng ở giữa, ca vừa thiếu quyền vừa có ngày chưa rõ, và đối chiếu lời Sales với từng ngày đủ căn cứ. [Hồ sơ DEV](../research/sales_advice/DAILY-EVIDENCE.md).
