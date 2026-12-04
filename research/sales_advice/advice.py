@@ -1871,16 +1871,27 @@ def excluded_reading_references(records, selected, setup, mark, batch, metric):
     return references
 
 
-def documented_volume(row, amount, symbol):
+UNVERIFIED_VOLUME_VALUE = "chưa xác minh được số dương ở trường giá trị và dòng ký"
+
+
+def volume_operands(row, amount, symbol):
+    """Return comparable field and quote values in mL, keeping an unreadable value distinct from a mismatch."""
     unit = units(row["raw_unit"])
     raw = number(row["raw_value"])
     quote_unit = ALIASES[symbol]
     if not unit or unit[1] or SCALES[unit[0]][0] != "volume" or SCALES[quote_unit][0] != "volume":
-        return None, "đơn vị ở trường số hoặc trong kết luận không phải đơn vị dung tích"
-    if (raw is None or raw <= 0 or (printed := number(amount)) is None or
-            printed * SCALES[quote_unit][1] != raw * SCALES[unit[0]][1]):
-        return None, "số trong trường giá trị và số trong kết luận không bằng nhau sau quy đổi"
-    return raw * SCALES[unit[0]][1], ""
+        return None, None, "đơn vị ở trường số hoặc trong kết luận không phải đơn vị dung tích"
+    printed = number(amount)
+    if raw is None or raw <= 0 or printed is None or printed <= 0:
+        return None, None, UNVERIFIED_VOLUME_VALUE
+    field_ml, quote_ml = raw * SCALES[unit[0]][1], printed * SCALES[quote_unit][1]
+    reason = "" if field_ml == quote_ml else "số trong trường giá trị và số trong kết luận không bằng nhau sau quy đổi"
+    return field_ml, quote_ml, reason
+
+
+def documented_volume(row, amount, symbol):
+    value, _, reason = volume_operands(row, amount, symbol)
+    return (None if reason else value), reason
 
 
 def mixed_reading_issue(row, reading, exact, readings, mark):
@@ -1892,9 +1903,22 @@ def mixed_reading_issue(row, reading, exact, readings, mark):
     both = f"dung tích và khối lượng được ghi chung bằng một giá trị ({written_unit}) nên chưa thể báo dung tích"
     missing = [name for key, name in (("revision", "revision"), ("locator", "vị trí dòng"))
                if not usable_reference(row[key])]
-    value, discrepancy = documented_volume(row, amount, symbol)
+    field_ml, quote_ml, discrepancy = volume_operands(row, amount, symbol)
+    value = None if discrepancy else field_ml
     independent = "; ".join(documented_value(r) for _, r, _, _ in readings)
     values = {v for v, _, _, _ in readings}
+    # Customer copy names the kind of discrepancy. Only the Catalog task contains disputed operands.
+    differences = []
+    if field_ml is not None and field_ml != quote_ml:
+        differences.append("trường số khác dòng ký của chính phiếu này")
+    if quote_ml is not None and values and quote_ml not in values:
+        sources = ", ".join(r["source_id"] for _, r, _, _ in readings)
+        differences.append(f"dòng ký của phiếu này và phiếu đo {sources} cho số khác nhau dù cùng phạm vi")
+    reasons = differences.copy()
+    if discrepancy == UNVERIFIED_VOLUME_VALUE:
+        reasons.append(discrepancy)
+    if missing:
+        reasons.append("thiếu " + " và ".join(missing) + " để kiểm đúng dòng nguồn")
     reconcile = (f"đối chiếu trường giá trị {documented_value(row)} và trích đoạn ký ghi {quote}"
                  + (f" với {independent}" if independent else "")
                  + "; xác minh dòng nào đo riêng dung tích, phân xử mọi sai khác và chốt giá trị, đơn vị, "
@@ -1910,7 +1934,8 @@ def mixed_reading_issue(row, reading, exact, readings, mark):
         if references and restricted:
             target = ", ".join(references)
             why = f"có chỉ thị yêu cầu xác minh trước khi dùng kết luận {target}"
-            promise = (f"Tôi chỉ báo số sau khi Catalog xác nhận {target} được dùng lại hoặc có phiếu thay thế "
+            check = "đối soát chênh lệch và " if differences else ""
+            promise = (f"Tôi chỉ báo số sau khi Catalog {check}xác nhận {target} được dùng lại hoặc có phiếu thay thế "
                        "đã ký đúng phạm vi và đủ quyền dùng số cho ngày anh/chị hỏi.")
             task = (f"đối chiếu chỉ thị trên {ref} với {independent}; xác nhận bằng văn bản rằng {target} "
                     "được dùng lại sau xác minh hoặc xác nhận phiếu đo thay thế đã ký, hiện hành, "
@@ -1923,12 +1948,20 @@ def mixed_reading_issue(row, reading, exact, readings, mark):
             task += " sau khi bổ sung " + " và ".join(missing) + " của " + row["source_id"]
         if discrepancy or (values and values != {value}):
             task = reconcile + "; " + task
+        if reasons:
+            why += ". Phiếu " + row["source_id"] + " còn cần đối chiếu vì " + " và ".join(reasons)
         return why, task + "; kiểm quyền dùng số còn hiệu lực cho ngày khách hỏi", promise
     # Multiple disagreeing signed readings already have their own adjudication ticket.
     # A mixed field matching one of them adds no independent side to the dispute.
-    if not readings or (len(values) > 1 and value in values and not missing):
-        return both, (f"đối chiếu {ref}, xác minh giá trị nào thuộc dung tích và lấy dòng đo đã ký "
-                      f"ghi riêng giá trị, đơn vị, revision và vị trí cho vạch {mark}"), ""
+    if len(values) > 1 and value in values and not missing:
+        return both, "", ""
+    if not readings:
+        task = (f"đối chiếu {ref}, xác minh giá trị nào thuộc dung tích và lấy dòng đo đã ký "
+                f"ghi riêng giá trị, đơn vị, revision và vị trí cho vạch {mark}")
+        if reasons:
+            task = (f"đối chiếu trường giá trị {documented_value(row)} với dòng ký ghi {quote}, "
+                    + ("bổ sung " + " và ".join(missing) + ", " if missing else "") + "rồi " + task)
+        return (", đồng thời ".join(reasons) if reasons else both), task, ""
     locate = " và ".join(missing)
     if not discrepancy and values == {value}:
         if not missing:
@@ -1938,7 +1971,8 @@ def mixed_reading_issue(row, reading, exact, readings, mark):
                 f"bổ sung {locate} của {ref}; đối chiếu dòng đó ({quote}) với {independent}. "
                 "Nếu cùng phạm vi, tương đương về dung tích, không có chỉ thị hạn chế và quyền còn hiệu lực, "
                 "dùng số trên phiếu đo riêng đã ký; nếu còn khác biệt, chốt giá trị, đơn vị, revision và vị trí nguồn trước khi báo", "")
-    return both, (f"bổ sung {locate} của {ref}, rồi " if missing else "") + reconcile, ""
+    why = ", đồng thời ".join(reasons) if reasons else both
+    return why, (f"bổ sung {locate} của {ref}, rồi " if missing else "") + reconcile, ""
 
 
 def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subject, *, cite_reading=False):
@@ -2021,7 +2055,8 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
     if len(values) > 1:
         issues.append(("Các phiếu hiện hành cùng phạm vi chưa thống nhất",
                        "đối soát " + "; ".join(documented_value(r) for r in readings)
-                       + " rồi chốt giá trị, đơn vị, revision và vị trí dòng nguồn"))
+                       + " rồi chốt giá trị, đơn vị, revision và vị trí dòng nguồn được dùng; "
+                         "chỉ bổ sung chứng từ nếu các dòng đã ký hiện có chưa phân xử được chênh lệch"))
     elif rejected and valid:
         issues.append(("Có thêm phiếu đo cùng phạm vi", "so bản đã làm rõ với " + "; ".join(documented_value(r) for r in readings)))
     elif not issues and not valid:
@@ -2075,7 +2110,7 @@ def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day,
         claim["text"] += " Số đo đã được mở lại theo " + ", ".join(g["source_id"] for g in grants) + "."
         return [claim], []
     reasons = [reason + "." for reason, _ in issues]
-    work = [task for _, task in issues]
+    work = [task for _, task in issues if task]
     outside = []
     followup = ""
     if not grants:
@@ -3059,7 +3094,10 @@ def advise(data):
     needs_packing_list = False
     if policy["authority"] != AUTHORITY or set(policy["rules"]) != RULES:
         _, gaps = gap("sales", "Phạm vi tư vấn chưa được xác nhận cho chính sách này.",
-                      "Kiểm lại quyền tư vấn và các điều kiện còn hiệu lực.", "Chính sách đã được xác nhận đầy đủ.")
+                      "Kiểm lại quyền tư vấn và các điều kiện còn hiệu lực.",
+                      "Sales chỉ tiếp tục tư vấn khi đã đối chiếu chính sách được phê duyệt và xác nhận "
+                      "đúng thẩm quyền, đủ các quy tắc áp dụng. Sales kiểm nguồn còn hiệu lực cho từng thông tin; "
+                      "chỉ báo số đo khi có phiếu đo đã ký đúng phạm vi và đủ quyền dùng số cho ngày khách hỏi.")
         gaps[0][1]["customer_followup"] = "Tôi sẽ kiểm tra quyền tư vấn và báo lại khi các điều kiện được xác nhận."
     else:
         carton = any(carton_field(r)[0] for r in data["records"]) or "thùng hỗn hợp" in q

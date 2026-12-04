@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**AMC-SALES-READING-DISCREPANCY-01.** Reviewer chấm `3c8b4d3c`: cả bốn câu CB-37 có chỉ thị XM về VN đã đạt. Trên DEV, CB-37 dùng ngay 44/52 ca và EK-42 dùng ngay 48/62 ca. Nhánh `research/amc-sales-reading-discrepancy` xử lý 8 và 14 ca còn lại. Kiểm riêng lời khách khi có chênh số, thứ tự phân xử các phiếu đã ký và điều kiện Sales tiếp tục tư vấn sau khi kiểm quyền. [Task và phép thử DEV](research/sales_advice/READING-DISCREPANCY.md).
+
 **AMC-SALES-READING-CLEARANCE-01.** Trên bản cha `c64bdf62`, reviewer chấm 30/52 ca CB-37 dùng ngay. Nhánh `research/amc-sales-reading-clearance` sửa 11 hồ sơ ở cả câu đơn và câu ghép. Đọc riêng lời Sales, phiếu Catalog và điều kiện báo lại. Đặc biệt kiểm chỉ thị trên XM về chính VN, quyền còn hiệu lực, cách giải quyết số lệch và việc báo từng vạch khi đủ nguồn. Reviewer nhận cả các đầu ra DEV mới của bình chia mực EK-42. [Task và bằng chứng](research/sales_advice/READING-CLEARANCE.md).
 
 **04/12/2026 · AMC-SALES-MEASURED-ANSWER-01.** Sáu ca NR-54 chuyển sang nhánh nghiên cứu `research/amc-sales-measured-answer` từ `e6109106`. Khi số đo theo BT đã được VO cho phép, kiểm lời khách muốn biết con số “ước tính” và hồ sơ có CX ghi chung hai đại lượng. Khi khách hỏi bản quai thẳng, đọc riêng phiếu Catalog và điều kiện báo lại cho dung tích, màu móc và khối lượng cốc. Sản phẩm DEV CB-37 có thêm trường hợp số khác, ghi chú đình chỉ và hai vạch trong cùng câu. [Task và phép kiểm](research/sales_advice/MEASURED-ANSWER.md).
