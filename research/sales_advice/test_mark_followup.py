@@ -124,7 +124,7 @@ class MarkFollowupTests(unittest.TestCase):
         for p in ("mixed","mixed_with_clean","mixed_expired","mixed_other_mark","mixed_other_lot","mixed_future","mixed_other_sku"):
             with self.subTest(p=p):
                 first=advise(fixture(p,False))
-                blocked=p in ("mixed","mixed_with_clean","mixed_expired")
+                blocked=p in ("mixed","mixed_expired")
                 self.assertEqual("783 mL" in first["customer_reply"],not blocked)
                 if blocked:
                     a,=first["next_actions"]
@@ -162,8 +162,10 @@ class MarkFollowupTests(unittest.TestCase):
                     obj=fixture(p,compound)
                     first=advise(obj)
                     self.assertEqual(first,advise(dict(obj,records=obj["records"][::-1])))
-                    if p in ("wrong_variant","estimate_quantity"):
+                    if p=="wrong_variant":
                         self.assertNotIn("783 mL",first["customer_reply"])
+                    if p=="estimate_quantity":
+                        self.assertIn("ngày 14 tháng 7: 783 mL",first["customer_reply"])
                     if p!="wrong_variant":
                         self.assertEqual("57 g khi khô, đã tháo chốt thép" in first["customer_reply"],compound)
                         self.assertEqual("xanh lam" in first["customer_reply"],compound)

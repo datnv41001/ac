@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**04/12/2026 · AMC-SALES-MEASURED-ANSWER-01.** Sáu ca NR-54 chuyển sang nhánh nghiên cứu `research/amc-sales-measured-answer` từ `e6109106`. Khi số đo theo BT đã được VO cho phép, kiểm lời khách muốn biết con số “ước tính” và hồ sơ có CX ghi chung hai đại lượng. Khi khách hỏi bản quai thẳng, đọc riêng phiếu Catalog và điều kiện báo lại cho dung tích, màu móc và khối lượng cốc. Sản phẩm DEV CB-37 có thêm trường hợp số khác, ghi chú đình chỉ và hai vạch trong cùng câu. [Task và phép kiểm](research/sales_advice/MEASURED-ANSWER.md).
+
 **04/12/2026 · AMC-SALES-MARK-FOLLOWUP-01.** Trên parent `56792b35`, reviewer cho 34/42 ca UV-46 dùng ngay. Tám ca cần sửa thuộc bốn hồ sơ. Khi tiếp quản, đọc lời khách, việc giao Catalog và điều kiện báo lại trên nhánh `research/amc-sales-mark-followup`. Kiểm số 641 mL theo QN/LF ngày 18/5 khi khách hỏi thêm màu thân bồn, yêu cầu vị trí van và vạch, phiếu QN gộp hai đại lượng và lời hẹn riêng từng vạch. Sản phẩm DEV mới NR-54 có trường hợp cả hai vạch đều đo được nhưng quyền khác nhau theo ngày. [Task và kiểm thử](research/sales_advice/MARK-FOLLOWUP.md).
 
 **04/12/2026 · AMC-SALES-DATED-FOLLOWUP-01.** Hai ca CK-65 và mười ca PX-71 trên parent `b779cd0d` được kiểm lại qua CLI. Reviewer cần đọc riêng lời hẹn sau DQ cho 18–19/3, sau ZE cho 8–9/6, cùng phần xử lý RB sai vạch hoặc hết hạn. Bộ DEV mới UV-46 kiểm hai vạch trên cùng ngày, lệnh dừng mới và câu hỏi chỉ thiếu một phần phạm vi. VT-93 và RV-63 giữ kết quả gốc. [Hồ sơ kiểm thử](research/sales_advice/DATED-FOLLOWUP.md).

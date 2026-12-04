@@ -143,7 +143,7 @@ AS_OF = re.compile(r"\b(?:tính đến|tính tới|tại thời điểm|vào) ("
 DATED_BATCH = re.compile(r"\bcho (?:mã )?đợt (" + ID_TOKEN + r"),\s*(" + DAY + r")(?=[,;?.!]|$)")
 
 
-def identity(question, records):
+def identity(question, records, *, dated=False):
     current = sorted((r for r in records if r["state"] == "current"), key=lambda r: r["source_id"])
     skus = {r["sku"] for r in records}
     product_text = BATCH.sub(" ", question)
@@ -177,6 +177,10 @@ def identity(question, records):
     if selections:
         scopes, variant = selections[0]
     if not scopes:
+        if dated:
+            handoff = missing_dated_variant(question, sku, variant)
+            if handoff is not None:
+                return [], handoff
         return [], gap("catalog_owner", f"Chưa có phiếu xác nhận {variant} của {sku}.",
                        "Đối chiếu biến thể trên nhãn và phạm vi của phiếu nguồn.",
                        "Có nguồn ghi đúng biến thể được hỏi.")
@@ -1809,7 +1813,7 @@ def release_decision(measurement, disputed_ids, documents, reading_rows, context
     return gap("catalog_owner", " ".join(reasons), ticket, condition)
 
 
-def signed_observation(row, metric):
+def signed_observation(row, metric, *, allow_notes=False):
     name = " ".join(scope_levels(row)[:2])
     excerpt = norm(row["excerpt"]).rstrip(".")
     issue = re.fullmatch(r"catalog (đã|chưa) đối soát và ký phát hành kết luận (" + DAY + r") cho "
@@ -1818,13 +1822,14 @@ def signed_observation(row, metric):
         signed, day, lot, observation = issue.groups()
     else:
         independent = re.fullmatch(r"đo và ký xác nhận (" + DAY + r") cho (?:đợt|lô) (" + ID_TOKEN
-                                   + r"): (.+)\. phiếu kiểm độc lập, còn hiệu lực", excerpt)
+                                   + r"): (.+)\. phiếu kiểm độc lập, còn hiệu lực" + (r"(?:\. .+)?" if allow_notes else ""), excerpt)
         if not independent:
             return None
         day, lot, observation = independent.groups()
         signed = "đã"
     reading = re.fullmatch(r"khi ([^,;.!?]+), " + re.escape(metric) + r" (?:đến|tới|tại|ở) vạch ([\w -]+?) "
-                           r"(?:được chốt |được báo )?là (\d+(?:[.,]\d+)?) (" + UNIT_RE + r")", observation)
+                           r"(?:được chốt |được báo )?là (\d+(?:[.,]\d+)?) (" + UNIT_RE + r")"
+                           + (r"(?=$|[\s,.;:(])(?:.+)?" if allow_notes else ""), observation)
     return signed, day, lot, reading
 
 
@@ -1866,9 +1871,21 @@ def excluded_reading_references(records, selected, setup, mark, batch, metric):
     return references
 
 
-def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subject):
+def documented_volume(row, amount, symbol):
+    unit = units(row["raw_unit"])
+    raw = number(row["raw_value"])
+    quote_unit = ALIASES[symbol]
+    if not unit or unit[1] or SCALES[unit[0]][0] != "volume" or SCALES[quote_unit][0] != "volume":
+        return None, "đơn vị ở trường số hoặc trong kết luận không phải đơn vị dung tích"
+    if (raw is None or raw <= 0 or (printed := number(amount)) is None or
+            printed * SCALES[quote_unit][1] != raw * SCALES[unit[0]][1]):
+        return None, "số trong trường giá trị và số trong kết luận không bằng nhau sau quy đổi"
+    return raw * SCALES[unit[0]][1], ""
+
+
+def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subject, *, cite_reading=False):
     """Bind signed observations to the question before using either their quote or number."""
-    valid, rejected, elsewhere = [], [], []
+    valid, rejected, elsewhere, mixed_readings = [], [], [], []
     for row in rows:
         field = norm(row["field"])
         # A signed single value attributed to two different quantities cannot
@@ -1881,15 +1898,24 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
         ref = source_reference(row)
         if mixed:
             observed = signed_observation(row, field)
+            exact = bool(observed and observed[3])
+            if not exact:
+                # Locate a qualified paper for adjudication. Its extra clause
+                # can never be discarded as an equivalent, unqualified reading.
+                observed = signed_observation(row, field, allow_notes=True)
             if not observed or scope_levels(row)[-1] != setup:
                 continue
             signed, day, lot, reading = observed
             if (signed == "đã" and reading and reading.group(1, 2) == (setup, mark) and lot == batch
                     and civil_day(day) and (" năm " in day) == (" năm " in as_of) and civil_day(day) <= civil_day(as_of)):
                 symbol = {"l": "L", "ml": "mL"}.get(reading[4], reading[4])
-                rejected.append((row, f"dung tích và khối lượng được ghi chung bằng một giá trị ({symbol}) nên chưa thể báo dung tích",
-                                 f"đối chiếu {ref}, xác minh giá trị nào thuộc dung tích và lấy dòng đo đã ký "
-                                 f"ghi riêng giá trị, đơn vị, revision và vị trí cho vạch {mark}"))
+                value = None
+                if exact and all(usable_reference(row[k]) for k in ("revision", "locator")):
+                    value, _ = documented_volume(row, reading[3], reading[4])
+                issue = (row, f"dung tích và khối lượng được ghi chung bằng một giá trị ({symbol}) nên chưa thể báo dung tích",
+                         f"đối chiếu {ref}, xác minh giá trị nào thuộc dung tích và lấy dòng đo đã ký "
+                         f"ghi riêng giá trị, đơn vị, revision và vị trí cho vạch {mark}")
+                mixed_readings.append((value, issue))
             continue
         if scope_levels(row)[-1] != setup:
             elsewhere.append((row, f"thuộc cấu hình {scope_levels(row)[-1]}"))
@@ -1920,22 +1946,18 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
             detail = " và ".join(missing)
             rejected.append((row, "thiếu " + detail, f"bổ sung {detail} trên {ref}"))
             continue
-        unit = units(row["raw_unit"])
-        raw = number(row["raw_value"])
-        quote_unit = ALIASES[symbol]
-        if not unit or unit[1] or SCALES[unit[0]][0] != "volume" or SCALES[quote_unit][0] != "volume":
-            reason = "đơn vị ở trường số hoặc trong kết luận không phải đơn vị dung tích"
-        elif (raw is None or raw <= 0 or (printed := number(amount)) is None or
-              printed * SCALES[quote_unit][1] != raw * SCALES[unit[0]][1]):
-            reason = "số trong trường giá trị và số trong kết luận không bằng nhau sau quy đổi"
-        else:
-            valid.append((raw * SCALES[unit[0]][1], row, amount, quote_unit))
+        value, reason = documented_volume(row, amount, symbol)
+        if not reason:
+            valid.append((value, row, amount, ALIASES[symbol]))
             continue
         written_unit = {"ml": "mL", "l": "L"}.get(symbol, symbol)
         rejected.append((row, reason, f"đối chiếu {row['raw_value']} {row['raw_unit']} với {amount} {written_unit} "
                          f"trên {ref} và lấy bản đính chính đã ký ghi giá trị, đơn vị dung tích, revision và vị trí"))
 
     values = {v[0] for v in valid}
+    # Mixed papers never supply the answer. A matching magnitude doesn't
+    # invalidate a separate signed reading. Every unresolved discrepancy stays.
+    rejected.extend(issue for value, issue in mixed_readings if values != {value})
     readings = [v[1] for v in valid]
     issues = [(f"Trên phiếu {r['source_id']}, {reason}", task) for r, reason, task in rejected]
     if len(values) > 1:
@@ -1961,6 +1983,8 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
     c["calculation"]["qualifiers"] = [r["excerpt"] for r in readings]
     if quote_unit != target:
         c["text"] += f" Dòng đo trên {row['source_id']} ghi {amount.replace('.', ',')} {source_symbol}."
+    elif cite_reading or mixed_readings:
+        c["text"] += f" Số đo đã được ký xác nhận trên phiếu {', '.join(c['source_ids'])}."
     c["calculation"]["unit"] = symbol
     return c, []
 
@@ -1981,8 +2005,8 @@ def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day,
         return gap("customer", "Đơn vị khách muốn nhận chưa xác định được cho dung tích.",
                    "Xác nhận một đơn vị dung tích để báo lại.", "Khách chọn một đơn vị dung tích.")
     metric = next(iter(options), "")
-    claim, issues = dated_measurement_rows(rows, metric, mark, setup, batch, day,
-                                           next(iter(targets), "ml"), subject)
+    claim, issues = dated_measurement_rows(rows, metric, mark, setup, batch, day, next(iter(targets), "ml"),
+                                           subject, cite_reading=bool(QUANTITY_ESTIMATE.search(q)))
     docs = [r for r in rows if norm(r["field"]) in AUTHORITY_FIELDS and
             (len(scope_levels(r)) == 2 or scope_levels(r)[-1] == setup)]
     expired_periods = []
@@ -2225,8 +2249,7 @@ def dated_mark_days(primary, rows, header, setup, mark, batch, days, records, ma
     return result, gaps
 
 
-def dated_question(q, rows, header, records):
-    """Collect dossier selectors across sentences before routing independent requests."""
+def dated_request_parts(q, sku):
     # A complete, independent component question can precede or follow the
     # measurement. Keep its own field and subject together through source lookup.
     component_parts = []
@@ -2246,11 +2269,74 @@ def dated_question(q, rows, header, records):
     follow = re.split(r"(?:[.?!;]\s+|,\s*(?:còn )?|\s+và\s+)(?=(?:(?:(?:xin |vui lòng )?ghi "
                       r"(?:luôn |thêm |cả )?|cho tôi (?:cả )?|tôi (?:cũng )?cần )?" + field_start + r")\b)",
                       q, maxsplit=1)
-    primary = follow[0]
+    if len(follow) == 2:
+        component_parts.extend(question_parts(follow[1], sku))
+    return follow[0], list(dict.fromkeys(component_parts))
+
+
+QUANTITY_ESTIMATE = re.compile(r"\bvạch ([\w-]+(?: [\w-]+)*?) (ước tính )(?=(?:là )?bao nhiêu (?:ml|lít|l)\b)")
+
+
+def requested_marks(primary):
+    return set(re.findall(r"\bvạch ([\w-]+(?: [\w-]+)*?)(?=\s+(?:khi|lúc|ứng với|vào|của|trên|"
+                          r"là|được|có|cho|thì|bao nhiêu|(?:hoặc|hay|và) vạch)|[,;:.!?]|$)", primary))
+
+
+def missing_dated_variant(question, sku, variant):
+    """Make a request for evidence using only the buyer's selectors."""
+    primary, components = dated_request_parts(question, sku)
+    fields = list(dict.fromkeys(component_field(c) for c in components))
+    if any(not field.startswith(("màu ", "khối lượng ", "trọng lượng ")) or
+           any(contains(field, term) for term in ("tồn kho", "giao hàng", "đặt hàng", "báo giá", "giảm giá", *TECH, *CERT))
+           for field in fields):
+        # Other requests keep the existing identity gate and cannot acquire a
+        # per-field permission to respond from a Catalog document.
+        return None
+    days, _, questions, _ = requested_reading_days(primary)
+    marks = sorted(requested_marks(primary))
+    batches = sorted(set(BATCH.findall(primary)))
+    setups = sorted({m[1] for m in re.finditer(r"\b(?:khi|lúc) ([^,;.!?]+?)(?=,|\s+thì\b|[;.!?]|$)", primary)})
+    if len(batches) == len(setups) == 1 and marks and days and not questions:
+        scope = (f"{sku} {variant}, đợt {batches[0].upper()}, khi {setups[0]}, "
+                 + " và ".join("vạch " + m for m in marks) + ", " + ", ".join(days))
+    else:
+        scope = f"{sku} {variant} theo yêu cầu của khách “{question.strip()}”"
+    evidence = f"phiếu đo đã ký đúng phạm vi và quyền dùng số còn hiệu lực sau lệnh dừng áp dụng (nếu có) cho {scope}"
+    action = f"Đối chiếu nhãn {sku} {variant}. Xác minh {evidence}, ghi giá trị, đơn vị, revision và vị trí nguồn."
+    resume = f"Sales chỉ báo dung tích khi Catalog xác nhận {evidence}."
+    pending = "dung tích"
+    if fields:
+        extra = " và ".join(fields)
+        pending += ", " + extra
+        for field in fields:
+            condition = "điều kiện áp dụng"
+            if field.startswith("màu "):
+                condition = "mặt quan sát và điều kiện lớp phủ nếu có"
+            elif field.startswith(("khối lượng ", "trọng lượng ")):
+                condition = "điều kiện cân và phụ kiện có mặt hoặc đã tháo"
+            source = f"nguồn hiện hành cho {field} đúng bộ phận của {sku} {variant}, ghi rõ {condition}"
+            action += f" Tra {source}."
+            resume += f" Sales được báo riêng {field} khi Catalog xác minh {source}."
+    _, gaps = gap("catalog_owner", f"Chưa có phiếu xác nhận {variant} của {sku}.", action, resume)
+    gaps[0][1]["customer_followup"] = f"Tôi sẽ nhờ Catalog kiểm {pending} của {variant} và báo lại từng phần khi đủ căn cứ."
+    return [], gaps
+
+
+def dated_question(q, rows, header, records):
+    """Collect dossier selectors across sentences before routing independent requests."""
+    primary, component_parts = dated_request_parts(q, rows[0]["sku"])
+    reading_request = primary
+    # “ước tính ... bao nhiêu mL” can modify the requested answer. Never turn
+    # uncertainty about the configuration, a source, or a limit into permission.
+    amount_query = QUANTITY_ESTIMATE.search(primary)
+    if amount_query:
+        label = "vạch " + amount_query[1]
+        longer = label + " ước tính"
+        if not any(contains(norm(row["excerpt"]), longer) for row in rows):
+            primary = primary[:amount_query.start(2)] + primary[amount_query.end(2):]
     batches = set(BATCH.findall(q))
     days, scope_text, day_questions, interval = requested_reading_days(primary)
-    marks = set(re.findall(r"\bvạch ([\w-]+(?: [\w-]+)*?)(?=\s+(?:khi|lúc|ứng với|vào|của|trên|"
-                           r"là|được|có|cho|thì|bao nhiêu|(?:hoặc|hay|và) vạch)|[,;:.!?]|$)", primary))
+    marks = requested_marks(primary)
     scopes = {scope_levels(r)[-1] for r in rows if len(scope_levels(r)) == 3 and
               (norm(r["field"]) in AUTHORITY_FIELDS or "volume" in families(norm(r["field"])))}
     end = r"(?=\s*(?:[,.;:?!]|$)|\s+(?:trên|của|ngày|đợt|lô|là|được|thì|ở vạch|tại vạch)\b)"
@@ -2322,7 +2408,7 @@ def dated_question(q, rows, header, records):
         result, gaps = [], []
         for mark in sorted(marks):
             checks = {} if len(marks) > 1 else None
-            claims, missing = dated_mark_days(primary, rows, header, next(iter(configs)), mark,
+            claims, missing = dated_mark_days(reading_request, rows, header, next(iter(configs)), mark,
                                               next(iter(batches)), days, records, checks)
             result.extend(claims)
             gaps.extend(missing)
@@ -2345,9 +2431,7 @@ def dated_question(q, rows, header, records):
                              INTERVAL_RESUME if interval else
                              "Sales kiểm phiếu đo và quyền dùng tại ngày khách xác nhận trước khi báo dung tích cho ngày đó.")
             gaps.extend(missing)
-    if len(follow) == 2:
-        component_parts.extend(question_parts(follow[1], rows[0]["sku"]))
-    for part in dict.fromkeys(component_parts):
+    for part in component_parts:
         extra, missing = dated_component(part, rows)
         result.extend(extra)
         gaps.extend(missing)
@@ -2358,11 +2442,15 @@ def dated_question(q, rows, header, records):
     return result, gaps, "\n\n".join(by_mark)
 
 
-def dated_component(part, rows):
+def component_field(part):
     text = re.sub(r"^(?:(?:xin |vui lòng )?ghi (?:thêm |luôn |cả )?|cho tôi (?:cả )?|tôi (?:cũng )?cần )",
                   "", part.strip(" .?!"))
     text = re.sub(r"\b(màu|khối lượng|trọng lượng) của ",r"\1 ",text)
-    field = re.sub(r" (?:vào (?:hai |các )?ô (?:kế bên|còn lại)|để đối chiếu phụ tùng)$","",text)
+    return re.sub(r" (?:vào (?:hai |các )?ô (?:kế bên|còn lại)|để đối chiếu phụ tùng)$","",text)
+
+
+def dated_component(part, rows):
+    field = component_field(part)
     if not field.startswith(("màu ", "khối lượng ", "trọng lượng ")):
         return clause(part,rows)
     component = re.sub(r"^(?:màu|khối lượng|trọng lượng) ","",field)
@@ -2905,7 +2993,7 @@ def advise(data):
             # Child IDs in explicit SKU queries are not additional container identities.
             lookup = re.sub(rf"\bcủa sku\s+{SKU_CODE}(?![\w.-])(?:\s+và sku\s+{SKU_CODE}(?![\w.-]))*",
                             "của sku thành phần", q)
-        eligible, problem = identity(lookup, data["records"])
+        eligible, problem = identity(lookup, data["records"], dated=dated)
         if problem:
             _, gaps = problem
         else:
