@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**04/12/2026 · AMC-SALES-SETTLEMENT-UNITS-01.** Trên parent fa7c2d68, reviewer ghi nhận 10/38 ca XZ-36 còn cần sửa. Sales và Catalog cần phân biệt số đo quy đổi tương đương với đơn vị sai chiều, liên kết số với phiếu cạnh tranh, xin một kết luận đúng đợt và đợi đủ quyền lẫn kết luận đo. Phạm vi là DEV công khai, contract SALES-ADVICE/1 giữ nguyên. Đối chiếu từng trường của 10 ca, kiểm byte 132 stdout hồi quy và các đối chứng DEV còn lại, rồi bàn giao first return khóa theo commit cho reviewer độc lập. Điểm RV-63 và các lượt kín giữ nguyên. Có thể quay lại parent để khôi phục hành vi trước thay đổi.
+
 **04/12/2026 · AMC-SALES-SETTLEMENT-TRACE-01 chờ review DEV.** Reviewer đã chấm parent 35c00b99 đạt 96/132 LX-85 và 36/36 XN-47. Revision mới xử lý chín nhóm biên bản còn lại. Khi KC bị thay thế, phiếu Catalog dẫn cả V8 và phần 2, ô KC, yêu cầu lấy kết luận hiện hành. Khi trường giá trị và trích đoạn khác nhau, chỉ Catalog nhận hai số để đối chiếu. [Chín nhóm sửa và mẫu bằng chứng](research/sales_advice/SETTLEMENT-TRACE.md). RV-63 giữ NO-GO tại bd1ab438.
 
 **03/12/2026 · AMC-SALES-PERMIT-TRACE-01 chờ review DEV.** Ở sáu ca LX-85, Catalog thấy lý do loại VM bản M3 hoặc chỉ nhận việc lấy vị trí điều khoản mở lại trên M3. Sales chỉ báo số sau khi Catalog đối chiếu điều khoản tại đó và xác nhận quyền sau QS. 126 stdout DEV khác khớp byte với parent. Đối chứng mới trên XN-47 có 36 ca CLI và bộ Sales có 278 unittest đạt. [Hồ sơ và cách kiểm](research/sales_advice/PERMIT-TRACE.md).

@@ -105,10 +105,10 @@ class SettlementTraceTests(unittest.TestCase):
                     req=fixture(profile,compound)
                     out=advise(req)
                     self.assertEqual(out,advise(dict(req,records=list(reversed(req["records"])))))
-                    ready=profile in ("signed","revoked_plus_current")
+                    ready=profile in ("signed","revoked_plus_current","equivalent_quote")
                     self.assertEqual(out["decision"], "ANSWER" if ready else "PARTIAL" if compound else "HOLD")
                     reply=out["customer_reply"]
-                    self.assertEqual("648 mL" in reply,ready)
+                    self.assertEqual("648 ml" in reply.casefold(),ready)
                     self.assertEqual(dev["COLOR"] in reply,compound)
                     self.assertEqual(dev["MASS"] in reply,compound)
                     if profile in TARGETS:
@@ -120,20 +120,48 @@ class SettlementTraceTests(unittest.TestCase):
                     if profile=="two_defects":
                         self.assertIn("MR-24",reply)
                         self.assertIn("chưa",reply)
-                        self.assertIn("ký",action["action"])
+                        for field in ("action","resume_condition"):
+                            self.assertIn("ký phát hành cho đúng đợt MR-42",action[field])
+                            self.assertNotIn("ký phát hành cho UL",action[field])
                     if profile in ("foreign_archive_only","revoked_plus_current"):
                         self.assertNotIn("UL ·",action["action"])
                     if profile=="unparsed_notice":
                         self.assertIn("cả hai vạch",reply)
+                        self.assertIn("kết luận đo đã chỉnh sửa",reply)
+                        self.assertIn("sau lệnh dừng trên UL ngày 21 tháng 8",reply)
+                        self.assertNotIn("khi có phiếu cho phép dùng lại số đo",reply)
                         self.assertIn("sau lệnh dừng",action["resume_condition"])
                         self.assertNotIn("đã được xác nhận",action["action"])
                     if profile=="second_measure":
                         self.assertIn("UL",action["action"])
-                        self.assertIn("DS ·",action["resume_condition"])
+                        self.assertIn("648 mL [DS · Hồ sơ TL · V8 · phần 2, ô TL]",action["action"])
                         self.assertNotIn("Làm rõ phạm vi",action["action"])
                         self.assertNotIn("657 mL",reply)
                     if profile in ("equivalent_quote","wrong_dimension"):
                         self.assertNotIn("hai số khác nhau",reply)
+                    if profile=="equivalent_quote":
+                        self.assertEqual(action["role"],"sales")
+                        claim = out["claims"][0]
+                        self.assertEqual(claim["source_ids"],["UL","GP"])
+                        self.assertEqual(claim["calculation"]["result"],"648")
+                        self.assertIn("0.648 L",claim["text"])
+                    if profile=="wrong_dimension":
+                        self.assertIn("đơn vị mét vuông",reply)
+                        for field in ("action","resume_condition"):
+                            for term in ("648 mL","648 mét vuông","đính chính đã ký","đơn vị dung tích"):
+                                self.assertIn(term,action[field])
+
+    def test_equivalent_reading_still_needs_signed_current_scope_and_release(self):
+        for profile in ("unsigned","future","other_batch","revoked","wrong_setup"):
+            with self.subTest(profile=profile):
+                req = fixture(profile, False)
+                req["records"] = [
+                    edit(r, excerpt=r["excerpt"].replace("648 mL", "0,648 L"))
+                    if r["source_id"] == "UL" else r for r in req["records"]]
+                self.assertEqual(advise(req)["decision"], "HOLD")
+        req = fixture("equivalent_quote", False)
+        req["records"] = [r for r in req["records"] if r["source_id"] != "GP"]
+        self.assertEqual(advise(req)["decision"], "HOLD")
 
 
 if __name__ == "__main__":

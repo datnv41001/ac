@@ -1093,11 +1093,13 @@ def screen_mark_evidence(rows, requested, setup, signed_readings):
                              f"đối với vạch {requested[1]} và phiếu được phép dùng khi báo lại.",
                              "Thông báo yêu cầu ngừng dùng số đo của cả hai vạch.")
                     else:
+                        explanation = "Thông báo yêu cầu ngừng dùng số đo của cả hai vạch."
+                        if not settlement_clauses(row, setup):
+                            explanation += f" Tôi sẽ báo dung tích đến vạch {requested[1]} khi có phiếu cho phép dùng lại số đo."
                         flag("notice", f"Phiếu {ref}{cited}. Lệnh riêng ngừng dùng số đo ở cả hai vạch. "
                              f"Đối chiếu xem đã có văn bản cho phép dùng lại số đo ở vạch {requested[1]} "
                              "và phiếu đo hiện hành tương ứng hay chưa.",
-                             f"Thông báo yêu cầu ngừng dùng số đo của cả hai vạch. "
-                             f"Tôi sẽ báo dung tích đến vạch {requested[1]} khi có phiếu cho phép dùng lại số đo.")
+                             explanation)
                 elif (requested[0], mark) not in known_marks:
                     flag("notice", f"Đối chiếu tên vạch {mark} trên {ref}{cited} với vạch {requested[1]}; "
                          "xác minh thông báo có ảnh hưởng đến số đo đang hỏi hay không.",
@@ -1146,6 +1148,7 @@ def configured_measure(rows, label, subject, setup, condition, kind, target, sig
     """Return the measurement decision and the IDs of any comparable sheets in dispute."""
     applicable = []
     invalid = []
+    equivalent_targets = {}
     requested_mark = volume_mark(label) if kind == "volume" else None
     issues, display_spans = [], {}
     if requested_mark:
@@ -1170,6 +1173,13 @@ def configured_measure(rows, label, subject, setup, condition, kind, target, sig
                     continue
                 if not source_mark and observed_label == requested_mark[0]:
                     continue  # Unmarked reading of the generic metric.
+            if signed and observed_label == label and observed_value != value:
+                # assess_settlement already proved exact equality in volume units. Use the
+                # signed operand and original sentence for numeric() and its conversion trace.
+                amount, symbol = observed_value.split(maxsplit=1)
+                equivalent_targets[row["source_id"]] = units(row["raw_unit"])[0]
+                row = dict(row, raw_value=amount, raw_unit=symbol, excerpt=signed)
+                value = observed_value
             match = observed_label == label and observed_value == value
             basis = setup
         else:
@@ -1225,6 +1235,8 @@ def configured_measure(rows, label, subject, setup, condition, kind, target, sig
     # observation and its qualifiers, excluding directives about another mark.
     presentation = [dict(r, excerpt=display_spans[r["source_id"]]) if r["source_id"] in display_spans else r
                     for r in measured_rows]
+    if not target and len(presentation) == 1:
+        target = equivalent_targets.get(presentation[0]["source_id"])
     return numeric("", presentation, kind, target, None), ()
 
 
@@ -1526,25 +1538,31 @@ def assess_settlement(row, records, label, setup, context):
         if not quoted or norm(quoted[1]) != value:
             return None, []
         amount, unit = quoted[1].split(maxsplit=1)
-        quantities = []
-        for qty, symbol in ((amount, unit), (row["raw_value"], row["raw_unit"])):
-            scale, parsed = units(symbol), number(qty)
-            if not scale or scale[1] or SCALES[scale[0]][0] != "volume" or parsed is None:
-                return None, []
-            quantities.append(parsed * SCALES[scale[0]][1])
-        if quantities[0] == quantities[1]:
-            # A different spelling or equivalent unit does not establish a numerical conflict.
+        printed, stored = units(unit), units(row["raw_unit"])
+        qty, raw = number(amount), number(row["raw_value"])
+        if (not printed or printed[1] or not stored or stored[1] or SCALES[stored[0]][0] != "volume"
+                or qty is None or raw is None):
             return None, []
-        fixes.append((f"Trường giá trị và trích đoạn kết luận của {sid} ghi hai số khác nhau.",
-                      f"đối chiếu trường giá trị {row['raw_value']} {row['raw_unit']} với trích đoạn "
-                      f"{quoted[1]} trên {sid}, rồi lấy bản đính chính đã ký xác nhận số và đơn vị"))
-    if signed != "đã":
+        dimension, factor = SCALES[printed[0]]
+        if dimension != "volume":
+            fixes.append((f"Kết luận trên {sid} dùng đơn vị {unit} nên chưa xác nhận được dung tích.",
+                          f"đối chiếu trường {row['raw_value']} {row['raw_unit']} với trích đoạn {quoted[1]} "
+                          f"trên {sid}, lấy bản đính chính đã ký ghi giá trị, đơn vị dung tích và vị trí dòng kết luận"))
+        elif qty * factor != raw * SCALES[stored[0]][1]:
+            fixes.append((f"Trường giá trị và trích đoạn kết luận của {sid} ghi hai số khác nhau.",
+                          f"đối chiếu trường giá trị {row['raw_value']} {row['raw_unit']} với trích đoạn "
+                          f"{quoted[1]} trên {sid}, rồi lấy bản đính chính đã ký xác nhận số và đơn vị"))
+    if signed != "đã" and written_batch != batch:
+        fixes.append((f"Phiếu {sid} chưa được đối soát và ký chốt, lại ghi đợt {written_batch.upper()} "
+                      f"trong khi khách hỏi đợt {batch.upper()}.",
+                      f"lấy một kết luận đã đối soát và ký phát hành cho đúng đợt {batch.upper()} của khách"))
+    elif signed != "đã":
         fixes.append((f"Phiếu {sid} ghi Catalog chưa đối soát và ký chốt.",
                       f"hoàn tất đối soát và lấy kết luận đã ký phát hành cho {sid}"))
     if issued > asked:
         fixes.append((f"Phiếu {sid} ghi {written_day}, sau ngày khách hỏi ({as_of}).",
                       f"lấy kết luận có hiệu lực tại {as_of} cho đúng đợt {batch.upper()}"))
-    if written_batch != batch:
+    if written_batch != batch and signed == "đã":
         fixes.append((f"Phiếu {sid} ghi đợt {written_batch.upper()}, còn khách hỏi đợt {batch.upper()}.",
                       f"lấy biên bản chốt ghi đúng đợt {batch.upper()} của khách"))
     if not archived_sheets(history, records, row, label, setup):
@@ -1574,7 +1592,12 @@ def assess_settlement(row, records, label, setup, context):
         fixes.append((f"Biên bản đo {sid} đã bị thay thế, hồ sơ chưa có kết luận hiện hành cho số đo này.",
                       f"lấy biên bản hiện hành thay cho {sid} và xác nhận giá trị, đơn vị, revision và vị trí dòng kết luận"))
     elif fixes and stops_both:
-        fixes.append((f"{sid} còn có lệnh ngừng dùng số đo của cả hai vạch.",
+        stop = f"lệnh dừng trên {sid}"
+        if signed == "đã" and written_batch == batch and issued <= asked:
+            stop += f" {written_day}"
+        fixes.append((f"{sid} còn có lệnh ngừng dùng số đo của cả hai vạch. "
+                      f"Tôi chỉ báo dung tích sau khi Catalog có kết luận đo đã chỉnh sửa, ký xác nhận "
+                      f"và văn bản mở lại quyền dùng số đo đúng vạch {volume_mark(label)[1]} có hiệu lực sau {stop}.",
                       f"đối chiếu phạm vi của lệnh dừng trên {sid} và xác nhận quyền mở lại "
                       f"đúng vạch {volume_mark(label)[1]} có hiệu lực sau lệnh dừng áp dụng"))
     if fixes:
@@ -1865,7 +1888,7 @@ def configured_clause(q, setups, rows, header, context=None, catalog_records=())
                 fully_diagnosed = True
                 for row in remaining:
                     repairs.append((row, [(f"Phiếu {row['source_id']} cũng ghi phép đo hiện hành cho cùng phạm vi.",
-                                           f"đối chiếu kết luận đã sửa với {source_reference(row)} trước khi chọn giá trị")]))
+                                           f"đối chiếu kết luận đã sửa với {documented_value(row)} trước khi chọn giá trị")]))
     if requested_mark and context:
         documents = [r for r in rows if norm(r["field"]) in AUTHORITY_FIELDS and
                      (len(scope_levels(r)) == 2 or scope_levels(r)[2] == setup)]
