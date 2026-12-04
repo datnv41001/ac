@@ -4,6 +4,8 @@ Cập nhật ngày 04/12/2026 theo giờ Việt Nam. Chủ sản phẩm giữ qu
 
 ## Khi chủ sản phẩm nói “tiếp tục”
 
+**Sau tám ca UV-46.** Lấy kết quả reviewer của nhánh `research/amc-sales-mark-followup`. Trên NR-54, kiểm người nhận có thể dùng nguyên văn lời tư vấn và phiếu giao việc khi màu bộ phận, phiếu đo và quyền có nguồn độc lập. VT-93 và RV-63 giữ kết quả tại các revision đã khóa. [Hồ sơ DEV](../research/sales_advice/MARK-FOLLOWUP.md).
+
 **Sau hai ca CK-65 và mười ca PX-71.** Đọc kết quả reviewer cho nhánh `research/amc-sales-dated-followup`. Đối chiếu riêng ngày được báo, lý do giữ số, câu hỏi khách phải trả lời và phần Catalog cần xác minh. Với UV-46, đặc biệt kiểm hai vạch có quyền khác nhau và việc giữ đúng các qualifier của màu, khối lượng. [Phạm vi DEV](../research/sales_advice/DATED-FOLLOWUP.md).
 
 **Sau sáu ca CK-65.** Đọc kết quả reviewer của nhánh `research/amc-sales-permission-followup`. Reviewer chấm riêng câu hỏi gửi khách, lý do giữ số, lời hẹn cho từng ngày và phiếu Catalog. Đối chứng PX-71 có giấy hết hạn, giấy mới thay thế, lệnh dừng mới và thiếu vị trí điều khoản. VT-93 và RV-63 đã khóa ở revision gốc. [Hồ sơ DEV](../research/sales_advice/PERMISSION-FOLLOWUP.md).

@@ -1870,9 +1870,27 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
     """Bind signed observations to the question before using either their quote or number."""
     valid, rejected, elsewhere = [], [], []
     for row in rows:
-        if norm(row["field"]) != metric:
+        field = norm(row["field"])
+        # A signed single value attributed to two different quantities cannot
+        # support either quantity. Refer only an observation in the requested scope.
+        quantity_names = re.split(r"\s+(?:và|với)\s+|\s*/\s*", field, maxsplit=1)
+        mixed = (len(quantity_names) == 2 and [families(name) for name in quantity_names] in
+                 ([{"volume"}, {"mass"}], [{"mass"}, {"volume"}]))
+        if field != metric and not mixed:
             continue
         ref = source_reference(row)
+        if mixed:
+            observed = signed_observation(row, field)
+            if not observed or scope_levels(row)[-1] != setup:
+                continue
+            signed, day, lot, reading = observed
+            if (signed == "đã" and reading and reading.group(1, 2) == (setup, mark) and lot == batch
+                    and civil_day(day) and (" năm " in day) == (" năm " in as_of) and civil_day(day) <= civil_day(as_of)):
+                symbol = {"l": "L", "ml": "mL"}.get(reading[4], reading[4])
+                rejected.append((row, f"dung tích và khối lượng được ghi chung bằng một giá trị ({symbol}) nên chưa thể báo dung tích",
+                                 f"đối chiếu {ref}, xác minh giá trị nào thuộc dung tích và lấy dòng đo đã ký "
+                                 f"ghi riêng giá trị, đơn vị, revision và vị trí cho vạch {mark}"))
+            continue
         if scope_levels(row)[-1] != setup:
             elsewhere.append((row, f"thuộc cấu hình {scope_levels(row)[-1]}"))
             continue
@@ -1947,7 +1965,8 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
     return c, []
 
 
-def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day, verified_periods=(), separate_tickets=False):
+def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day, verified_periods=(), separate_tickets=False,
+                 mark_checks=None):
     metrics = {norm(r["field"]) for r in rows if dated_volume_field(r)}
     named = {m for m in metrics if contains(q, m)}
     options = named or metrics
@@ -2053,6 +2072,20 @@ def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day,
                        f"Sales chỉ được báo {subject} sau khi Catalog " + " và ".join(work) + ".")
     if followup:
         gaps[0][1]["customer_followup"] = followup
+    if mark_checks is not None:
+        if issues and not grants:
+            task = "xác minh cả phiếu đo đã ký và quyền dùng số còn hiệu lực"
+        elif issues:
+            task = "xác minh phiếu đo đã ký đúng phạm vi"
+        else:
+            task = "kiểm quyền dùng số" + (f" sau lệnh {barrier[1]['source_id']}" if barrier else "")
+        if need:
+            task += f", gồm {need}"
+        # A rejection requiring correction or adjudication matters to the buyer.
+        for reason, _ in issues:
+            if reason.startswith(("Trên phiếu ", "Các phiếu hiện hành")):
+                task += f" ({reason})"
+        mark_checks.append(task)
     return claims, gaps
 
 
@@ -2151,22 +2184,22 @@ def requested_reading_days(primary):
     return list(dict.fromkeys(dates)), remainder, list(dict.fromkeys(questions)), interval
 
 
-def dated_mark_days(primary, rows, header, setup, mark, batch, days, records, multiple_marks):
+def dated_mark_days(primary, rows, header, setup, mark, batch, days, records, mark_checks):
     """Evaluate and group dates for just one mark; permissions never cross marks."""
-    def for_day(day, label, verified=(), separate=False):
+    def for_day(day, label, verified=(), separate=False, checks=None):
         return dated_volume(primary, rows, header, setup, mark, batch,
-                            day, records, label, verified, separate)
+                            day, records, label, verified, separate, checks)
 
     result, gaps = [], []
     # A common display label compares the complete result (including the actual
     # authorizing documents). Each date is still evaluated on its own evidence.
     groups = [days] if days else []
     periods = []
-    separate = multiple_marks
+    separate = mark_checks is not None
     if len(days) > 1:
         by_day = {day: for_day(day, "") for day in days}
         groups = [list(group) for _, group in groupby(days, key=by_day.__getitem__)]
-        separate = multiple_marks or sum(any(a["role"] == "catalog_owner" for _, a in by_day[group[0]][1])
+        separate = separate or sum(any(a["role"] == "catalog_owner" for _, a in by_day[group[0]][1])
                        for group in groups) > 1
         # Only describe a reopening affirmed by a dated claim on this very request.
         # The document's effective start can precede the first later date the buyer asks about.
@@ -2183,7 +2216,10 @@ def dated_mark_days(primary, rows, header, setup, mark, batch, days, records, mu
                 periods.append((min(cited[row["source_id"]]), start, row["source_id"], end_date))
     for applicable in groups:
         label = ", ".join(applicable[:-1]) + " và " + applicable[-1] if len(applicable) > 1 else applicable[0]
-        claims, missing = for_day(applicable[0], label, periods, separate)
+        needs = [] if mark_checks is not None else None
+        claims, missing = for_day(applicable[0], label, periods, separate, needs)
+        for need in needs or ():
+            mark_checks.setdefault(need, []).extend(applicable)
         result.extend(claims)
         gaps.extend(missing)
     return result, gaps
@@ -2191,6 +2227,19 @@ def dated_mark_days(primary, rows, header, setup, mark, batch, days, records, mu
 
 def dated_question(q, rows, header, records):
     """Collect dossier selectors across sentences before routing independent requests."""
+    # A complete, independent component question can precede or follow the
+    # measurement. Keep its own field and subject together through source lookup.
+    component_parts = []
+    standalone = re.compile(r"(?:^|(?<=[.!?;])\s+)(?:(?:vui lòng )?cho (?:tôi )?biết|tôi (?:cũng )?cần) "
+                            r"((?:màu|khối lượng|trọng lượng) (?:của )?[^\W\d_]+(?: [^\W\d_]+){0,5})"
+                            r"(?=[.!?;]|$)")
+    def take_component(match):
+        field = match[1]
+        if re.search(r"\b(?:khi|nếu|chưa|không|hoặc|và|vạch|đợt|lô|ngày|trừ|nhưng|tối đa|ước tính)\b", field):
+            return match[0]
+        component_parts.append(field)
+        return " "
+    q = standalone.sub(take_component, q)
     # A section after the volume question may ask for independent facts. Route
     # unrecognised follow-ups explicitly rather than silently dropping the request.
     field_start = r"(?:màu|khối lượng|trọng lượng|giá|tồn kho|giao hàng|chiều cao|chất liệu)"
@@ -2234,14 +2283,16 @@ def dated_question(q, rows, header, records):
     only_mark_choice = (len(marks) == 2 and len(days) == len(configs) == len(batches) == 1
                         and not day_questions and not other_request and qualifiers in (["hoặc"], ["hay"])
                         and re.search(r"\b(?:hoặc|hay) vạch ", primary))
+    by_mark = []
     if only_mark_choice:
         choices = " hay ".join(f"vạch {mark}" for mark in sorted(marks))
         result, gaps = gap("customer", "Chưa rõ mốc ngày áp dụng cho vạch nào.",
                            f"Cho {days[0]}, anh/chị muốn tra {choices}? Nếu cần tra vạch khác vào ngày khác, xin ghi rõ ngày đó.",
                            "Khi khách xác nhận vạch và ngày tương ứng, Sales kiểm phiếu đo, lệnh dừng và quyền mở lại đúng vạch tại ngày đó.")
-    elif ((len(marks) == 1 or mark_join) and sorted(qualifiers) == sorted(["không", *mark_qualifiers])
+    elif ((len(marks) == 1 or mark_join) and sorted(qualifiers) in
+          (sorted(["không", *mark_qualifiers]), sorted(["ước tính", "không", *mark_qualifiers]))
           and not other_request and len(configs) == len(batches) == 1
-          and re.search(r"\b(?:khi|lúc) không " + re.escape(next(iter(configs))) + end, primary)):
+          and re.search(r"\b(?:khi|lúc) (?:ước tính )?không " + re.escape(next(iter(configs))) + end, primary)):
         setup, = configs
         component = re.fullmatch(r"(?:gài|cài|đặt|gắn|lắp|khóa) (.+?) (?:ở|vào|tại|trên) .+", setup)
         position = (f"Hiện {component[1]} ở vị trí nào, hay đã được tháo ra?" if component
@@ -2270,21 +2321,41 @@ def dated_question(q, rows, header, records):
     else:
         result, gaps = [], []
         for mark in sorted(marks):
+            checks = {} if len(marks) > 1 else None
             claims, missing = dated_mark_days(primary, rows, header, next(iter(configs)), mark,
-                                              next(iter(batches)), days, records, len(marks) > 1)
+                                              next(iter(batches)), days, records, checks)
             result.extend(claims)
             gaps.extend(missing)
+            if checks is not None:
+                lines = [c["text"] for c in claims]
+                for task, labels in checks.items():
+                    if len(labels) > 2 and all(civil_day(b) - civil_day(a) == timedelta(days=1)
+                                               for a, b in zip(labels, labels[1:])):
+                        period = f"từ {labels[0]} đến hết {labels[-1]}"
+                    else:
+                        period = "vào " + (", ".join(labels[:-1]) + " và " if len(labels) > 1 else "") + labels[-1]
+                    lines.append(f"Catalog sẽ {task} cho vạch {mark} {period} trước khi Sales báo số.")
+                if not checks:
+                    lines.extend(f"{reason} {action['action']}" for reason, action in missing)
+                if lines:
+                    by_mark.append(f"Vạch {mark} — " + " ".join(lines))
+        mark_claims, mark_gaps = len(result), len(gaps)
         for question in day_questions:
             _, missing = gap("customer", "Khoảng ngày cần tra còn chưa rõ." if interval else "Còn một mốc ngày cần làm rõ.", question,
                              INTERVAL_RESUME if interval else
                              "Sales kiểm phiếu đo và quyền dùng tại ngày khách xác nhận trước khi báo dung tích cho ngày đó.")
             gaps.extend(missing)
     if len(follow) == 2:
-        for part in question_parts(follow[1], rows[0]["sku"]):
-            extra, missing = dated_component(part, rows)
-            result.extend(extra)
-            gaps.extend(missing)
-    return result, gaps
+        component_parts.extend(question_parts(follow[1], rows[0]["sku"]))
+    for part in dict.fromkeys(component_parts):
+        extra, missing = dated_component(part, rows)
+        result.extend(extra)
+        gaps.extend(missing)
+    if by_mark:
+        extra_text = sales_reply(result[mark_claims:], gaps[mark_gaps:])
+        if extra_text:
+            by_mark.append(extra_text)
+    return result, gaps, "\n\n".join(by_mark)
 
 
 def dated_component(part, rows):
@@ -2298,8 +2369,13 @@ def dated_component(part, rows):
     matches = [r for r in rows if norm(r["field"]) == field and scope_levels(r)[-1] == component]
     if matches and all(component_fact_bound(r,component) for r in matches):
         return catalog_fact(matches,field,bound_color=True)
-    return gap("catalog_owner",f"Chưa xác nhận được {field}.",
-               f"Kiểm phiếu hiện hành của {component} cho {field}.", f"Có nguồn đúng {field}.")
+    name, variant = scope_levels(rows[0])[:2]
+    subject = f"{rows[0]['sku']} ({name}, {variant})"
+    claims, missing = gap("catalog_owner", f"Chưa xác nhận được {field}.",
+                          f"Tìm phiếu hiện hành xác nhận {field} của {subject}, ghi revision, vị trí và điều kiện áp dụng.",
+                          f"Sales báo lại {field} khi Catalog xác nhận nguồn hiện hành đúng bộ phận của {subject} và điều kiện áp dụng.")
+    missing[0][1]["customer_followup"] = f"Catalog sẽ kiểm nguồn cho {field} rồi tôi báo lại phần này."
+    return claims, missing
 
 
 def component_fact_bound(row, component):
@@ -2791,6 +2867,14 @@ def carton_reply(rows, claims, gaps):
     return " ".join([claim["text"] for claim in claims] + [msg for msg, _ in gaps])
 
 
+def sales_reply(claims, gaps):
+    parts = [c["text"] for c in claims] + [reason for reason, _ in gaps]
+    followups = dict.fromkeys(
+        a.get("customer_followup", "Tôi cần đối chiếu lại với Catalog trước khi xác nhận phần này.")
+        if a["role"] == "catalog_owner" else a["action"] for _, a in gaps)
+    return " ".join([*parts, *followups])
+
+
 def advise(data):
     validate(data)
     q = norm(data["question"])
@@ -2798,6 +2882,7 @@ def advise(data):
     q = DATED_BATCH.sub(r", tính đến \2 của đợt \1", q)
     policy = data["policy"]
     claims, gaps = [], []
+    mark_reply = ""
     header = ""
     carton_context = None
     needs_packing_list = False
@@ -2837,7 +2922,7 @@ def advise(data):
                     context = (batch, next(iter(dates)) if len(dates) == 1 else None)
                 setups = set()
                 if dated and header:
-                    claims, gaps = dated_question(lookup, eligible, header, data["records"])
+                    claims, gaps, mark_reply = dated_question(lookup, eligible, header, data["records"])
                     parts = []
                 else:
                     parts = question_parts(q, eligible[0]["sku"], component_conditions=bool(header))
@@ -2885,17 +2970,14 @@ def advise(data):
               if header else "Khách xác nhận đúng mã và phạm vi sử dụng.")
     actions = [action for _, action in gaps] or [{"role": "sales", "action": "Giải thích quy cách theo đúng phiếu đã dẫn.",
                                                  "resume_condition": resume}]
-    reply = " ".join([c["text"] for c in claims] + missing)
     if carton_context:
         reply = carton_reply(carton_context, claims, gaps)
         if needs_packing_list:
             reply += " Cần đối chiếu bảng kê đóng gói của đúng lô."
-    elif gaps:
-        # Catalog's ticket contains document locators and unresolved values. Give
-        # Sales that detail in next_actions without presenting either value to buyers.
-        followups = dict.fromkeys(a.pop("customer_followup", "Tôi cần đối chiếu lại với Catalog trước khi xác nhận phần này.")
-                                  if a["role"] == "catalog_owner" else a["action"] for a in actions)
-        reply += " " + " ".join(followups)
+    else:
+        reply = mark_reply or sales_reply(claims, gaps)
+    for action in actions:
+        action.pop("customer_followup", None)
     return {"schema": "amc.sales-advice-output/1", "case_id": data["case_id"], "decision": decision,
             "customer_reply": reply.strip(), "claims": claims, "missing": missing, "next_actions": actions,
             "limitations": [NONTRANSACTIONAL]}

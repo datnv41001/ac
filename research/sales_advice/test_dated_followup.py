@@ -132,7 +132,7 @@ class DatedFollowupTests(unittest.TestCase):
                         self.assertIn(word,a["resume_condition"])
 
     def test_authority_and_invariant_claims(self):
-        expected = {"citation":[15], "renewed":[19], "valid":[18], "both_confirmed":[15,18]}
+        expected = {"citation":[15], "renewed":[19], "valid":[18], "both_confirmed":[15,18], "explicit_color":[18]}
         for profile in PROFILES:
             for compound in (False,True):
                 with self.subTest(profile=profile, compound=compound):

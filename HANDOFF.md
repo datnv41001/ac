@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**04/12/2026 · AMC-SALES-MARK-FOLLOWUP-01.** Trên parent `56792b35`, reviewer cho 34/42 ca UV-46 dùng ngay. Tám ca cần sửa thuộc bốn hồ sơ. Khi tiếp quản, đọc lời khách, việc giao Catalog và điều kiện báo lại trên nhánh `research/amc-sales-mark-followup`. Kiểm số 641 mL theo QN/LF ngày 18/5 khi khách hỏi thêm màu thân bồn, yêu cầu vị trí van và vạch, phiếu QN gộp hai đại lượng và lời hẹn riêng từng vạch. Sản phẩm DEV mới NR-54 có trường hợp cả hai vạch đều đo được nhưng quyền khác nhau theo ngày. [Task và kiểm thử](research/sales_advice/MARK-FOLLOWUP.md).
+
 **04/12/2026 · AMC-SALES-DATED-FOLLOWUP-01.** Hai ca CK-65 và mười ca PX-71 trên parent `b779cd0d` được kiểm lại qua CLI. Reviewer cần đọc riêng lời hẹn sau DQ cho 18–19/3, sau ZE cho 8–9/6, cùng phần xử lý RB sai vạch hoặc hết hạn. Bộ DEV mới UV-46 kiểm hai vạch trên cùng ngày, lệnh dừng mới và câu hỏi chỉ thiếu một phần phạm vi. VT-93 và RV-63 giữ kết quả gốc. [Hồ sơ kiểm thử](research/sales_advice/DATED-FOLLOWUP.md).
 
 **04/12/2026 · AMC-SALES-PERMISSION-FOLLOWUP-01.** Reviewer yêu cầu sửa sáu lời tư vấn CK-65 tại `45dc43dd`. Candidate mới nhận biết cấu hình bị khách loại, hẹn kiểm quyền riêng trước và sau khi giấy mở lại hết hạn, và cho khách biết văn bản đang thiếu căn cứ nào. Khi tiếp quản, đối chiếu sáu ca với scorecard bản cha, so từng phiếu Catalog và đọc thêm bộ DEV bình chia sáp PX-71. [Hồ sơ và tiêu chí](research/sales_advice/PERMISSION-FOLLOWUP.md).
