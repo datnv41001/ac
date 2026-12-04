@@ -4,6 +4,8 @@ Cập nhật ngày 04/12/2026 theo giờ Việt Nam. Chủ sản phẩm giữ qu
 
 ## Khi chủ sản phẩm nói “tiếp tục”
 
+**Điểm tiếp tục sau SG-58.** Đọc kết quả review nhánh `research/amc-sales-interval-advice`. Kiểm xem Sales trả ngay ngày biên, hỏi đúng ngày hoặc vạch còn thiếu và diễn đạt chính xác thời điểm một văn bản mở lại có hiệu lực. CK-65 bổ sung trường hợp giữa khoảng có hai ngày bị chặn, văn bản hết hạn và văn bản thiếu vị trí. VT-93 và RV-63 đã khóa kết quả ở revision gốc. [Hồ sơ DEV](../research/sales_advice/INTERVAL-ADVICE.md).
+
 **Điểm tiếp tục sau 14 ca NT-86.** Đọc kết quả reviewer cho nhánh `research/amc-sales-daily-evidence`. Ưu tiên ca một khoảng có ngày bị dừng ở giữa, ca vừa thiếu quyền vừa có ngày chưa rõ, và đối chiếu lời Sales với từng ngày đủ căn cứ. [Hồ sơ DEV](../research/sales_advice/DAILY-EVIDENCE.md).
 
 **Điểm tiếp tục sau sáu ca JP-74.** Đọc kết quả reviewer cho nhánh `research/amc-sales-reading-dates`. Kiểm riêng việc báo số cho hai ngày cùng đủ căn cứ, trường hợp quyền đổi giữa hai ngày và căn cứ loại từng phiếu đo trên việc giao Catalog. Dùng hồ sơ DEV đã khóa. Hai lượt kín VT-93 và RV-63 đã kết thúc. [Phạm vi và phép thử](../research/sales_advice/READING-DATES.md).

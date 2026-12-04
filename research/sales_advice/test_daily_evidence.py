@@ -71,7 +71,7 @@ class DailyEvidenceTests(unittest.TestCase):
             "grant_or": [13], "grant_and": [13], "signed_or": [13], "stop_or": [12], "stop_and": [12],
             "stop_between": [12, 14], "list": [12, 14, 17], "extra": [12, 14, 17],
             "range_all": [12, 13, 14], "mixed_gaps": [13], "relative_plus": [12], "invalid_plus": [12],
-            "repeated": [12], "month_end": [30], "relative_range": [12], "relative_weekend": [12],
+            "repeated": [12], "month_end": [30], "relative_range": [12], "relative_weekend": [12], "open_tail": [12],
         }
         catalog = {"grant_or","grant_and","signed_or","stop_or","stop_and","stop_between","mixed_gaps"}
         clear = {"list","extra","month_end","range_all","repeated"}

@@ -1926,7 +1926,7 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
     return c, []
 
 
-def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day):
+def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day, verified_periods=()):
     metrics = {norm(r["field"]) for r in rows if families(norm(r["field"])) == {"volume"}}
     named = {m for m in metrics if contains(q, m)}
     options = named or metrics
@@ -1953,12 +1953,29 @@ def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day)
     reasons = [reason + "." for reason, _ in issues]
     work = [task for _, task in issues]
     outside = []
+    followup = ""
     if not grants:
         limit = f"sau lệnh {barrier[1]['source_id']} {barrier[2]}" if barrier else "sau lệnh dừng áp dụng"
         condition = f"quyền dùng lại số đo đúng vạch {mark}, đợt {batch.upper()}, cấu hình {setup}, có hiệu lực {limit} tại {display_day}"
-        reasons.append(f"Chưa xác nhận được {condition}.")
-        if detail and detail != "Văn bản mở lại chưa có hiệu lực sau lệnh ngừng mới nhất.":
-            reasons.append(detail)
+        earlier_reading = barrier and any(observed < barrier[0] for observed, _, _, _ in verified_periods)
+        later = [(start, source, end) for _, start, source, end in verified_periods
+                 if earlier_reading and civil_day(start) > civil_day(day)]
+        if later and claim:
+            start, source, end = min(later, key=lambda item: (civil_day(item[0]), item[1]))
+            reasons.append(f"Riêng {display_day}, lệnh {barrier[1]['source_id']} chặn số đo ở vạch {mark}. "
+                           f"{source} mở lại vạch này từ {start}" + (f" đến hết {end}" if end else "") + ".")
+            followup = f"Catalog cần xác minh quyền dùng số đo cho {display_day} trước khi Sales báo lại."
+        else:
+            reasons.append(f"Chưa xác nhận được {condition}.")
+        generic = "Văn bản mở lại chưa có hiệu lực sau lệnh ngừng mới nhất."
+        if verified_periods:
+            detail = detail.removesuffix(generic).strip()
+        if detail and detail != generic:
+            if followup:
+                notice = next(r for r in docs if r["source_id"] == source)
+                detail = detail.replace(f"{notice['document']} bản {notice['revision']} chỉ có hiệu lực từ {start}.", "").strip()
+            if detail:
+                reasons.append(detail)
         for row in rows:
             scope = scope_levels(row)
             if len(scope) == 3 and scope[2] != setup and norm(row["field"]) == "quyền dùng lại số đo":
@@ -1985,8 +2002,11 @@ def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day)
         excluded_reads = excluded_reading_references(records, rows[0], setup, mark, batch, metric)
         if excluded_reads:
             action += " Phiếu đo đã loại: " + "; ".join(excluded_reads) + "."
-    return gap("catalog_owner", " ".join(reasons), action,
-               f"Sales chỉ được báo {subject} sau khi Catalog " + " và ".join(work) + ".")
+    claims, gaps = gap("catalog_owner", " ".join(reasons), action,
+                       f"Sales chỉ được báo {subject} sau khi Catalog " + " và ".join(work) + ".")
+    if followup:
+        gaps[0][1]["customer_followup"] = followup
+    return claims, gaps
 
 
 RELATIVE_DAY = (r"(?:(?:đầu |cuối )?(?:tuần|tháng) (?:này|sau|tới|trước)"
@@ -1995,6 +2015,9 @@ CALENDAR_DAY = re.compile(r"(?:ngày )?(\d{1,2})(?:(?: tháng |/)(\d{1,2})(?:(?:
 DATE_ITEM = rf"(?:{CALENDAR_DAY.pattern}|{RELATIVE_DAY})"
 DAY_JOIN = r"(?:, *(?:(?:cũng có thể|hoặc|và) )?| (?:hoặc|hay|và|đến|tới) | *[–-] *)"
 DAY_LIST = re.compile(rf"(?<![\w/-])(?:từ )?{DATE_ITEM}(?:{DAY_JOIN}{DATE_ITEM})*(?![\w/–-])")
+INTERVAL_RESUME = ("Khi khách xác nhận khoảng cần tra, Sales kiểm phiếu đo, lệnh dừng và quyền mở lại "
+                   "đúng vạch, cấu hình và đợt cho từng ngày, gồm cả các ngày ở giữa. "
+                   "Chỉ báo dung tích cho những ngày đủ cả số đo và quyền sử dụng.")
 
 
 def requested_reading_days(primary):
@@ -2002,28 +2025,35 @@ def requested_reading_days(primary):
     spans = [m for m in DAY_LIST.finditer(primary)
              if re.search(r"ngày|tháng|/|" + RELATIVE_DAY, m[0])]
     if len(spans) != 1:
-        return [], primary, []
+        return [], primary, [], False
     match, = spans
     before, after = primary[:match.start()], primary[match.end():]
     remainder = before + " " + after
-    if (re.search(r"\b(?:trước|sau|kể từ|(?<!tính )đến) *$", before)
-            or re.match(r"\s*(?:trở (?:đi|về trước)|về (?:sau|trước))\b", after)
-            or re.search(r"\b(?:ngày \d|\d{1,2}/\d|từ ngày|trừ ngày)\b", remainder)):
-        return [], primary, []
+    strict = re.search(r"\b(trước|sau) *$", before)
+    exclude = re.search(r"\b(?:ngoại trừ|trừ) *$", before)
+    inclusive = re.match(r"\s*(trở (?:đi|về trước)|về (?:sau|trước))\b", after)
+    if re.search(r"\b(?:kể từ|(?<!tính )đến) *$", before):
+        return [], primary, [], False
+    if exclude:
+        remainder = before[:exclude.start()] + " " + after
+    if re.search(r"\b(?:ngày \d|\d{1,2}/\d|từ ngày|trừ ngày)\b", remainder):
+        return [], primary, [], False
     expression = match[0]
     items = [m[0] for m in re.finditer(DATE_ITEM, expression)]
     interval = bool(re.search(r" (?:đến|tới) |[–-]", expression))
-    if (expression.startswith("từ ") and not interval) or (interval and len(items) != 2):
-        return [], primary, []
+    if ((expression.startswith("từ ") and not (interval or inclusive)) or (interval and len(items) != 2)
+            or ((strict or inclusive) and len(items) != 1) or (inclusive and (strict or exclude))):
+        return [], primary, [], False
 
     # Resolve a shared suffix right to left (12, 14 và 17/9). Relative
     # expressions are never filled using the machine clock.
     dates, questions = [], []
     suffix = None
-    for item in reversed(items):
+    for index, item in reversed(list(enumerate(items))):
         parts = CALENDAR_DAY.fullmatch(item)
         if not parts:
-            questions.append(f"Cho biết ngày cụ thể của “{item}”.")
+            field = ("ngày bắt đầu" if index == 0 else "ngày kết thúc") if interval else "ngày cụ thể"
+            questions.append(f"Cho biết {field} của “{item}”.")
             suffix = None
             continue
         d, m, y = parts.groups()
@@ -2042,14 +2072,28 @@ def requested_reading_days(primary):
             questions.append(f"Xác nhận ngày hợp lệ thay cho {label}.")
     dates.reverse()
     questions.reverse()
+    if exclude:
+        exclusion = expression
+        if dates and not questions and not interval:
+            exclusion = " và ".join(dates)
+        if len(dates) > 1 and re.search(r"\b(?:hoặc|hay)\b", expression):
+            return [], remainder, [f"Anh/chị muốn tra ngày hoặc khoảng nào? Với {exclusion}, "
+                                   "anh/chị muốn loại ngày nào hay loại tất cả?"], True
+        return [], remainder, [f"Sau khi loại {exclusion}, anh/chị muốn tra ngày nào hoặc khoảng nào?"], True
+    if strict:
+        return [], remainder, [f"Anh/chị muốn tra ngày cụ thể hoặc khoảng nào {strict[1]} {expression}?"], True
+    if inclusive:
+        edge = "ngày bắt đầu" if "trước" in inclusive[1] else "ngày kết thúc"
+        questions.append(f"Cho biết {edge} của khoảng cần tra.")
+        return dates, remainder, questions, True
     if interval and len(dates) == 2:
         first, last = map(civil_day, dates)
         has_year = " năm " in dates[0]
         length = (last - first).days
         if has_year != (" năm " in dates[1]) or length < 0:
-            return [], remainder, [f"Xác nhận hai đầu mốc và năm của khoảng “{expression}”."]
+            return [], remainder, [f"Xác nhận hai đầu mốc và năm của khoảng “{expression}”."], True
         if length > 365:
-            return [], remainder, ["Cho biết khoảng tối đa 366 ngày cần tra trong một lượt."]
+            return [], remainder, ["Cho biết khoảng tối đa 366 ngày cần tra trong một lượt."], True
         dates = []
         for offset in range(length + 1):
             current = first + timedelta(days=offset)
@@ -2057,7 +2101,7 @@ def requested_reading_days(primary):
                 questions.append("Cho biết năm để xác định có ngày 29 tháng 2 trong khoảng này.")
                 continue
             dates.append(f"ngày {current.day} tháng {current.month}" + (f" năm {current.year}" if has_year else ""))
-    return list(dict.fromkeys(dates)), remainder, list(dict.fromkeys(questions))
+    return list(dict.fromkeys(dates)), remainder, list(dict.fromkeys(questions)), interval
 
 
 def dated_question(q, rows, header, records):
@@ -2070,18 +2114,25 @@ def dated_question(q, rows, header, records):
                       q, maxsplit=1)
     primary = follow[0]
     batches = set(BATCH.findall(q))
-    days, scope_text, day_questions = requested_reading_days(primary)
+    days, scope_text, day_questions, interval = requested_reading_days(primary)
     marks = set(re.findall(r"\bvạch ([\w-]+(?: [\w-]+)*?)(?=\s+(?:khi|lúc|ứng với|vào|của|trên|"
-                           r"là|được|có|cho|thì|bao nhiêu)|[,;:.!?]|$)", primary))
+                           r"là|được|có|cho|thì|bao nhiêu|(?:hoặc|hay) vạch)|[,;:.!?]|$)", primary))
     scopes = {scope_levels(r)[-1] for r in rows if len(scope_levels(r)) == 3 and
               (norm(r["field"]) in AUTHORITY_FIELDS or "volume" in families(norm(r["field"])))}
     end = r"(?=\s*(?:[,.;:?!]|$)|\s+(?:trên|của|ngày|đợt|lô|là|được|thì|ở vạch|tại vạch)\b)"
     configs = {s for s in scopes if re.search(r"(?<![\w-])" + re.escape(s) + end, primary)}
-    unsafe = re.search(r"\b(?:không|trừ|ngoại trừ|hoặc|hay|thay vì|thay cho|nhưng|ước tính|tối đa|tối thiểu)\b", scope_text)
-    if (re.search(r"\b(?:giá|đặt hàng|tồn kho|giao hàng|giảm giá|cam kết)\b", primary)
-            or families(primary) - {"volume"} or any(contains(primary, term) for term in (*TECH, *CERT))):
-        unsafe = True
-    if any(len(items) != 1 for items in (marks, batches, configs)) or unsafe:
+    qualifiers = re.findall(r"\b(?:không|ngoại trừ|trừ|hoặc|hay|thay vì|thay cho|nhưng|ước tính|tối đa|tối thiểu)\b", scope_text)
+    other_request = (re.search(r"\b(?:giá|đặt hàng|tồn kho|giao hàng|giảm giá|cam kết)\b", primary)
+                     or families(primary) - {"volume"} or any(contains(primary, term) for term in (*TECH, *CERT)))
+    only_mark_choice = (len(marks) == 2 and len(days) == len(configs) == len(batches) == 1
+                        and not day_questions and not other_request and qualifiers in (["hoặc"], ["hay"])
+                        and re.search(r"\b(?:hoặc|hay) vạch ", primary))
+    if only_mark_choice:
+        choices = " hay ".join(f"vạch {mark}" for mark in sorted(marks))
+        result, gaps = gap("customer", "Chưa rõ mốc ngày áp dụng cho vạch nào.",
+                           f"Cho {days[0]}, anh/chị muốn tra {choices}? Nếu cần tra vạch khác vào ngày khác, xin ghi rõ ngày đó.",
+                           "Khi khách xác nhận vạch và ngày tương ứng, Sales kiểm phiếu đo, lệnh dừng và quyền mở lại đúng vạch tại ngày đó.")
+    elif any(len(items) != 1 for items in (marks, batches, configs)) or qualifiers or other_request:
         result, gaps = gap("customer", "Chưa xác định duy nhất vạch, cấu hình, đợt và ngày cần tra.",
                            "Xác nhận phạm vi tra cứu còn chưa rõ.", "Có một vạch, cấu hình, đợt và ngày xác định.")
     elif not (days or day_questions):
@@ -2089,23 +2140,39 @@ def dated_question(q, rows, header, records):
                            "Cho biết ngày cụ thể hoặc ngày đầu và ngày cuối của khoảng cần tra.",
                            "Sales kiểm phiếu đo và quyền dùng tại các ngày khách xác nhận.")
     else:
-        def for_day(day, label):
+        def for_day(day, label, verified=()):
             return dated_volume(primary, rows, header, next(iter(configs)), next(iter(marks)),
-                                next(iter(batches)), day, records, label)
+                                next(iter(batches)), day, records, label, verified)
 
         result, gaps = [], []
         # A common display label compares the complete result (including the actual
         # authorizing documents). Each date is still evaluated on its own evidence.
         groups = [days] if days else []
+        periods = []
         if len(days) > 1:
-            groups = [list(group) for _, group in groupby(days, key=lambda day: for_day(day, ""))]
+            by_day = {day: for_day(day, "") for day in days}
+            groups = [list(group) for _, group in groupby(days, key=by_day.__getitem__)]
+            # Only describe a reopening affirmed by a dated claim on this very request.
+            # The document's effective start can precede the first later date the buyer asks about.
+            cited = {}
+            for day, (claims, _) in by_day.items():
+                for claim in claims:
+                    for source in claim["source_ids"]:
+                        cited.setdefault(source, []).append(civil_day(day))
+            for row in rows:
+                if row["source_id"] in cited and norm(row["field"]) == "quyền dùng lại số đo":
+                    text = norm(row["excerpt"]).removesuffix(".")
+                    classic = ORDER_PERIOD.fullmatch(text)
+                    _, start, end_date, _ = classic.groups() if classic else dated_order(text, next(iter(configs)))
+                    periods.append((min(cited[row["source_id"]]), start, row["source_id"], end_date))
         for applicable in groups:
             label = ", ".join(applicable[:-1]) + " và " + applicable[-1] if len(applicable) > 1 else applicable[0]
-            claims, missing = for_day(applicable[0], label)
+            claims, missing = for_day(applicable[0], label, periods)
             result.extend(claims)
             gaps.extend(missing)
         for question in day_questions:
-            _, missing = gap("customer", "Còn một mốc ngày cần làm rõ.", question,
+            _, missing = gap("customer", "Khoảng ngày cần tra còn chưa rõ." if interval else "Còn một mốc ngày cần làm rõ.", question,
+                             INTERVAL_RESUME if interval else
                              "Sales kiểm phiếu đo và quyền dùng tại ngày khách xác nhận trước khi báo dung tích cho ngày đó.")
             gaps.extend(missing)
     if len(follow) == 2:
@@ -2722,7 +2789,7 @@ def advise(data):
     elif gaps:
         # Catalog's ticket contains document locators and unresolved values. Give
         # Sales that detail in next_actions without presenting either value to buyers.
-        followups = dict.fromkeys("Tôi cần đối chiếu lại với Catalog trước khi xác nhận phần này."
+        followups = dict.fromkeys(a.pop("customer_followup", "Tôi cần đối chiếu lại với Catalog trước khi xác nhận phần này.")
                                   if a["role"] == "catalog_owner" else a["action"] for a in actions)
         reply += " " + " ".join(followups)
     return {"schema": "amc.sales-advice-output/1", "case_id": data["case_id"], "decision": decision,
