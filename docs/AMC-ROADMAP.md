@@ -4,6 +4,8 @@ Cập nhật ngày 04/12/2026 theo giờ Việt Nam. Chủ sản phẩm giữ qu
 
 ## Khi chủ sản phẩm nói “tiếp tục”
 
+**Ưu tiên sau VT-93.** Đọc [review của candidate xử lý phiếu đo và quyền mở lại](../research/sales_advice/SCOPED-READING.md) cùng biên nhận CLI. Reviewer kiểm số mL được phép báo, hai trường độc lập và nội dung việc Catalog khi thiếu căn cứ. Lượt kín VT-93 và RV-63 đã dùng hết. Một phép thử kín mới cần reviewer khóa riêng và PO cấp quyền.
+
 1. Đọc mục này, đầu [HANDOFF](../HANDOFF.md), [sổ trạng thái](IMPLEMENTATION_STATUS.md) và [các cổng phát hành](SECURITY_AND_GA_BLOCKERS.md). Đối chiếu nhánh, SHA/tree, diff và việc chưa push trước khi viết. Nhánh chính là `main`. Một nhánh nghiên cứu hoặc một file trên máy chưa chứng minh main có chức năng đó.
 2. **AMC-SALES-SETTLEMENT-TRACE-01 chờ reviewer.** Đối chiếu 36 ca LX-85 cần chỉnh với từng biên bản và đọc riêng các trường cho Sales và Catalog. Trên bộ DEV mới XZ-36, kiểm ca nhiều thiếu sót, phép đo khác cùng phạm vi và văn bản đã thay thế. Reviewer quyết định mức dùng nguyên văn và có cần bộ thử mới hay không. RV-63 giữ NO-GO tại candidate cũ. [Hồ sơ kiểm thử](../research/sales_advice/SETTLEMENT-TRACE.md).
 3. Mỗi lượt chọn một việc mà người nhận có thể dùng hoặc đánh giá, ghi giả định, tìm bằng chứng ngược, viết phép thử chặn lỗi rồi thực hiện. Tách thử thuận, thử nghịch và phần chưa đo. Mỗi milestone đã xong ghi commit, tree, artifact, người nhận, việc kế tiếp và điều kiện dừng. Đẩy nhánh milestone khi quyền GitHub và trigger phù hợp. Merge vào main cần quyết định riêng.
