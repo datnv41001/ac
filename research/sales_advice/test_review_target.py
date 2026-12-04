@@ -11,7 +11,7 @@ PROFILES = (
     "no_reading_locator", "no_grant", "wrong_lot", "different", "pending",
     "other_stop", "unspecified", "unattached", "no_revision", "denied",
 )
-QUOTABLE = {"plain", "third", "own_locator_missing", "third_locator_missing"}
+QUOTABLE = {"plain", "third", "own_locator_missing", "third_locator_missing", "no_revision"}
 
 
 def fixture(profile, compound):
