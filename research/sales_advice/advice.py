@@ -1900,9 +1900,10 @@ def mixed_note_requirements(row, reading, readings):
     excerpt = " ".join(unicodedata.normalize("NFC", row["excerpt"]).split())
     observation = re.search(re.escape(reading.string[:reading.end(4)]), excerpt, re.I)
     if not observation:
-        return [], [], False, []
-    eligible = {norm(r["source_id"]): r["source_id"] for _, r, _, _ in readings}
+        return [], False, [], [excerpt]
+    eligible = {norm(r["source_id"]): r for _, r, _, _ in readings}
     targets = {}
+    directed = []
     locate_line = False
     other_notes = []
     clauses = re.split(r"[.;!?]|,\s*(?=(?:cần|chờ|đang chờ|ngừng|tạm dừng|đình chỉ)\b)",
@@ -1914,9 +1915,23 @@ def mixed_note_requirements(row, reading, readings):
             continue
         if re.fullmatch(r"(?:tên|mã) biểu mẫu (?:nhắc đến|ghi|là) [\w-]+", wording):
             continue
-        if re.fullmatch(r"(?:đang chờ|chờ|cần) (?:xác minh|kiểm tra|đối chiếu) vị trí (?:của )?"
-                        r"dòng (?:đã )?ký(?: trên phiếu này)?", wording):
-            locate_line = True
+        locator = re.fullmatch(r"(không cần|đang chờ|chờ|cần) (?:xác minh|kiểm tra|đối chiếu) vị trí "
+                               r"(?:của )?dòng (?:đã )?ký(?: trên phiếu này)?", wording)
+        if locator:
+            if locator[1] != "không cần":
+                locate_line = True
+            continue
+        # Only a complete, unqualified physical inspection is separate from the
+        # measurement. A condition such as “trước khi dùng số …” must stay open.
+        if re.fullmatch(r"(?:đang chờ|chờ|cần) (?:tổ trưởng )?(?:xác minh|kiểm tra|đối chiếu) "
+                        r"(?:lớp phủ|vị trí (?:tem|nhãn)(?: (?:ở|trên) mặt (?:trước|sau|trên|dưới))?)", wording):
+            continue
+        check = re.fullmatch(r"(?:chờ|cần|phải) (?:kiểm tra|xác minh|đối chiếu) "
+                             r"(?:(vị trí (?:của )?dòng (?:đã )?ký) trên phiếu|"
+                             r"(lớp phủ) trước khi (?:sử dụng|dùng) (?:số|phiếu|kết luận)) ([\w-]+)", wording)
+        if check and check[3] in eligible:
+            instruction = "xác minh vị trí dòng ký trên" if check[1] else "xác nhận lớp phủ trước khi dùng số trên"
+            directed.append((instruction, eligible[check[3]]))
             continue
         if not re.search(r"\b(?:ngừng|đình chỉ|tạm dừng|chưa được|xác minh|kiểm tra)\b", wording):
             other_notes.append(clause)
@@ -1926,19 +1941,18 @@ def mixed_note_requirements(row, reading, readings):
                                 r"(?:có xác minh|được xác minh))", clause)
         if explicit:
             name = norm(explicit[1])
-            targets[name] = eligible.get(name, explicit[1])
+            targets[name] = eligible[name]["source_id"] if name in eligible else explicit[1]
         else:
             verify = re.fullmatch(r"(?:cần|phải) (?:xác minh|kiểm tra) trước khi (?:dùng|sử dụng) "
                                   r"(?:số|kết luận|phiếu) ([\w-]+)", wording)
             if verify and verify[1] in eligible:
-                targets[verify[1]] = eligible[verify[1]]
+                targets[verify[1]] = eligible[verify[1]]["source_id"]
             else:
                 other_notes.append(clause)
-    missing = [label for name, label in targets.items() if name not in eligible]
-    return list(targets.values()), missing, locate_line, other_notes
+    return list(targets.values()), locate_line, directed, other_notes
 
 
-def mixed_reading_issue(row, reading, exact, readings, mark, dispute_lines):
+def mixed_reading_issue(row, reading, exact, readings, mark, dispute_lines, excluded):
     """Resolve a mixed paper only against independent signed readings of this scope."""
     amount, symbol = reading.group(3, 4)
     written_unit = {"ml": "mL", "l": "L"}.get(symbol, symbol)
@@ -1979,6 +1993,20 @@ def mixed_reading_issue(row, reading, exact, readings, mark, dispute_lines):
         reasons.append("thiếu " + " và ".join(missing) + " để kiểm đúng dòng nguồn")
     if not readings and reasons:
         reasons.append("phiếu ghi chung dung tích và khối lượng, còn thiếu dòng ký riêng cho dung tích")
+    if not exact:
+        references, locate_line, directed, other_notes = mixed_note_requirements(row, reading, readings)
+        if not references and not directed and not other_notes:
+            # The signed reading has its own evidence and date-specific grant.
+            # A locator request on the mixed form cannot suspend that reading.
+            if not discrepancy and not missing and values == {value}:
+                return None
+            if not locate_line:
+                if not readings and not reasons:
+                    return ("phiếu ghi chung dung tích và khối lượng, còn thiếu dòng ký riêng cho dung tích",
+                            f"lấy dòng ký riêng cho dung tích đúng vạch {mark}, cấu hình và đợt; "
+                            "ghi giá trị, đơn vị, revision và vị trí nguồn được dùng", "")
+                # Still adjudicate any discrepancy or missing source reference.
+                exact = True
     if dispute_lines is not None and exact and value in values and not missing:
         matches = ", ".join(r["source_id"] for v, r, _, _ in readings if v == value)
         dispute_lines.append(f"dòng gộp {documented_value(row)} trùng {matches} sau quy đổi "
@@ -1991,9 +2019,10 @@ def mixed_reading_issue(row, reading, exact, readings, mark, dispute_lines):
                  + "; xác minh dòng nào đo riêng dung tích, phân xử mọi sai khác và chốt giá trị, đơn vị, "
                    "revision và vị trí nguồn đã ký được dùng trước khi báo")
     if not exact:
-        references, named_missing, locate_line, other_notes = mixed_note_requirements(row, reading, readings)
         promise = ""
         if references:
+            available = {r["source_id"]: r for _, r, _, _ in readings}
+            named_missing = [name for name in references if name not in available]
             target = ", ".join(references)
             why = f"có chỉ thị yêu cầu xác minh trước khi dùng kết luận {target}"
             check = "đối soát chênh lệch và " if differences else ""
@@ -2010,19 +2039,24 @@ def mixed_reading_issue(row, reading, exact, readings, mark, dispute_lines):
                         f"Nếu dùng {target}, lấy dòng đã ký và xác nhận bằng văn bản rằng {target} được dùng lại; "
                         "nếu dùng nguồn thay thế, xác nhận dòng thay thế đã ký, hiện hành, đúng phạm vi. "
                         "Ghi giá trị, đơn vị, revision và vị trí của nguồn được chọn")
+                if len(references) == 1 and target in excluded:
+                    task = f"loại dòng {excluded[target]}; " + task
             if len(references) > 1:
-                available = {r["source_id"]: r for _, r, _, _ in readings}
                 choices = []
                 for name in references:
                     line = available.get(name)
                     step = (f"dùng dòng đã ký tại {source_reference(line)}" if line else
                             "lấy dòng ký riêng cho dung tích đúng vạch, cấu hình và đợt")
+                    if not line and name in excluded:
+                        step = f"loại dòng {excluded[name]}; " + step
                     choices.append(f"Nếu chọn {name}, {step} và lấy xác nhận bằng văn bản cho phép dùng lại {name}.")
                 task = (f"kiểm chỉ thị trên {ref}. " + " ".join(choices)
                         + " Nếu chọn nguồn thay thế, kiểm dòng đo riêng đã ký, hiện hành, đúng phạm vi. "
                           "Ghi giá trị, đơn vị, revision và vị trí của nguồn được chọn")
                 promise = ("Tôi chỉ báo số sau khi Catalog xác minh kết luận được chọn đã được phép dùng lại "
                            "hoặc có nguồn thay thế đã ký đúng phạm vi, cùng quyền dùng số cho ngày anh/chị hỏi.")
+        elif directed and not other_notes:
+            why = task = ""
         else:
             why = "có ghi chú chưa xác minh ảnh hưởng đến việc dùng số đo"
             task = (f"làm rõ phạm vi và hiệu lực của ghi chú trên {ref}; xác nhận phiếu đo đã ký được dùng "
@@ -2048,6 +2082,11 @@ def mixed_reading_issue(row, reading, exact, readings, mark, dispute_lines):
                 why += " và còn ghi chú khác cần làm rõ"
                 quoted = "; ".join(f"“{clause}”" for clause in other_notes)
                 task += f"; đối chiếu ghi chú khác trên {row['source_id']} ({quoted}) trước khi dùng số"
+        if directed:
+            detail = " và ".join(f"{step} phiếu {src['source_id']}" for step, src in directed)
+            work = " và ".join(f"{step} {source_reference(src)}" for step, src in directed)
+            why = (why + ". Catalog còn cần " if why else "cần ") + detail
+            task = (task + "; " if task else "") + f"theo chỉ dẫn trên {ref}, {work} trước khi báo"
         if missing:
             task += " sau khi bổ sung " + " và ".join(missing) + " của " + row["source_id"]
         if dispute_lines is None and (discrepancy or (values and values != {value})):
@@ -2148,8 +2187,10 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
     issues = [(f"Trên phiếu {r['source_id']}, {reason}", task) for r, reason, task in rejected]
     promises = []
     dispute_lines = [] if len(values) > 1 else None
+    excluded = {r["source_id"]: f"{source_reference(r)} ({note}, không dùng cho đợt {batch.upper()} đang hỏi)"
+                for r, note in elsewhere}
     for mixed_row, reading, exact in mixed_readings:
-        issue = mixed_reading_issue(mixed_row, reading, exact, valid, mark, dispute_lines)
+        issue = mixed_reading_issue(mixed_row, reading, exact, valid, mark, dispute_lines, excluded)
         if issue:
             reason, task, promise = issue
             issues.append((f"Trên phiếu {mixed_row['source_id']}, {reason}", task))

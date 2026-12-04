@@ -89,12 +89,15 @@ class SignedLineTests(unittest.TestCase):
                         else:
                             self.assertIn("lấy dòng ký riêng cho dung tích", portion)
                             self.assertNotIn("dùng dòng đã ký", portion)
+                            if profile == "outside_lot" and code == "KD-3":
+                                for term in ("Sổ KD-3 · T5 · trang 9 ô KD-3", "LD-32", "LD-24"):
+                                    self.assertIn(term, portion)
                         self.assertIn("xác nhận bằng văn bản", portion)
                     for term in ("thay thế", "đã ký", "revision", "vị trí", "quyền"):
                         self.assertIn(term, text)
 
     def test_locating_a_mixed_line_cannot_satisfy_the_volume_gate(self):
-        for profile in ("locator", "mention", "mention_comma", "locator_present", "locator_no_right", "locator_and_stop", "extra_check"):
+        for profile in ("locator", "mention", "locator_no_right", "locator_and_stop", "extra_check"):
             with self.subTest(profile=profile):
                 result = advise(fixture(profile, False))
                 for text in (result["customer_reply"], *fields(result)):
@@ -103,22 +106,20 @@ class SignedLineTests(unittest.TestCase):
                     self.assertIn("BM", text)
                     if profile == "mention":
                         self.assertNotIn("QL", text)
-                    if profile == "mention_comma":
-                        self.assertNotIn("QL được dùng lại", text)
                     if profile == "extra_check":
-                        self.assertIn("ghi chú khác", text)
+                        self.assertNotIn("ghi chú khác", text)
+                        self.assertNotIn("lớp phủ", text)
                 for text in fields(result):
                     self.assertIn("trang 9 ô BM", text)
-                    if profile == "locator_present":
-                        self.assertIn("trang 9 ô QL", text)
-                        self.assertNotIn("lấy dòng ký riêng", text)
                     if profile == "locator_no_right":
                         self.assertIn("sau lệnh TX", text)
-                    if profile == "extra_check":
-                        self.assertIn("tổ trưởng xác minh lớp phủ", text)
         for profile in ("unrelated", "negated"):
             result = advise(fixture(profile, False))
-            self.assertNotIn("cần xác minh vị trí dòng ký", result["customer_reply"])
+            for text in (result["customer_reply"], *fields(result)):
+                self.assertIn("dòng ký riêng cho dung tích", text)
+                self.assertNotIn("có ghi chú chưa xác minh", text)
+                self.assertNotIn("làm rõ phạm vi", text)
+                self.assertNotIn("cần xác minh vị trí dòng ký", text)
 
     def test_scope_and_authority_with_independent_component_questions(self):
         for profile in PROFILES:
@@ -128,9 +129,11 @@ class SignedLineTests(unittest.TestCase):
                     result = advise(request)
                     self.assertEqual(result, advise(dict(request, records=list(reversed(request["records"])))))
                     claims = [c for c in result["claims"] if c["calculation"]]
-                    if profile in ("signed", "equivalent", "foreign_note"):
+                    if profile in ("signed", "equivalent", "foreign_note", "mention_comma", "locator_present"):
                         claim, = claims
                         self.assertEqual((claim["source_ids"], claim["calculation"]["result"]), (["QL", "ER"], "754"))
+                        self.assertEqual(result["decision"], "ANSWER")
+                        self.assertNotIn("catalog_owner", [a["role"] for a in result["next_actions"]])
                     else:
                         self.assertFalse(claims)
                         self.assertNotRegex(result["customer_reply"], r"\b(?:0,)?754\s*(?:mL|L)\b")

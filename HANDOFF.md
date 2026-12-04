@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**AMC-SALES-NOTE-SCOPE-01.** Reviewer chấp nhận cả 6 câu TW-61 của `c657bf59` và chỉ ra 12 câu GL-57 cần sửa. Nhánh `research/amc-sales-note-scope` sửa kỳ vọng và cách chọn nguồn cho 4 câu ngày 8/6 có QL và ER. Kiểm phiếu KD-3 sai đợt, ghi chú phủ định, việc kiểm tem và lớp phủ, cùng điều kiện chỉ định rõ nguồn phải xác minh. Phép thử DEV mới dùng bình chia màu in PV-72. [Task, phạm vi và tiêu chí](research/sales_advice/NOTE-SCOPE.md).
+
 **AMC-SALES-SIGNED-LINE-01.** Reviewer chấm `70e7de7e`: DK-83 đạt 10/10 câu sửa, TW-61 đạt 32/38 toàn ca. Nhánh `research/amc-sales-signed-line` xử lý ba hồ sơ TW-61 còn lại ở câu đơn và câu ghép. Kiểm phiếu Catalog và điều kiện báo lại khi một dòng ký đã có và một dòng còn thiếu. Với ghi chú chờ tra vị trí, kiểm Sales và Catalog có phân biệt dòng gộp trên CP với dòng ký riêng cho dung tích. [Task và tiêu chí](research/sales_advice/SIGNED-LINE.md).
 
 **AMC-SALES-READING-PROVENANCE-01.** Reviewer chấm `ccf3de2f`: LA-76 đạt 6/6 câu cần sửa, DK-83 đạt 42/52 toàn ca và 50/52 lời khách. Mười câu DK-83 cần chỉnh gồm năm hồ sơ dùng chung chứng từ theo cặp câu đơn/câu ghép. Nhánh `research/amc-sales-reading-provenance` xử lý cách ghi ô trống và ô văn bản, vai trò dòng đo gộp, đích danh phiếu bị đình chỉ và quyền báo số sau lệnh dừng. Đối chiếu thêm sản phẩm DEV TW-61 và các điều kiện của màu, khối lượng theo từng bộ phận. [Task và tiêu chí](research/sales_advice/READING-PROVENANCE.md).

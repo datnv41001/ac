@@ -1,5 +1,7 @@
 # AMC · Lộ trình phát triển và điểm tiếp quản
 
+**Sau review GL-57.** Đọc điểm trên nhánh `research/amc-sales-note-scope` cho 12 ca GL-57 và bình chia màu in PV-72. Ưu tiên phát hiện Sales giữ thừa số đo đã có quyền, báo sớm khi lệnh còn hiệu lực hoặc chuyển sang Catalog việc kiểm vật lý ngoài câu hỏi. Quyết định chạy bộ kín thuộc lượt phê duyệt riêng. [Task](../research/sales_advice/NOTE-SCOPE.md).
+
 **Sau review TW-61.** Đọc điểm cho `research/amc-sales-signed-line` trên sáu câu cần sửa và sản phẩm DEV bình chia hồ giấy GL-57. Đối chiếu việc nào đã có chứng từ, việc nào còn phải lấy dòng nguồn, ai xác nhận quyền dùng lại và phần nào khách có thể nhận ngay. Khi reviewer hoàn tất, dùng điểm từng trường để xác định bước tiếp theo. [Task nghiên cứu](../research/sales_advice/SIGNED-LINE.md).
 
 **Sau review DK-83.** Đọc điểm reviewer của nhánh `research/amc-sales-reading-provenance`. Kiểm 10 câu DK-83, các phiếu trên đầu vào cũ có thay đổi và 38 câu DEV TW-61. Ưu tiên khả năng sử dụng từng phiếu khi đọc riêng, nhất là lúc có cả chênh lệch số và thiếu quyền dùng số theo ngày. Chỉ xem xét phép thử kín mới sau quyết định riêng. [Task](../research/sales_advice/READING-PROVENANCE.md).
