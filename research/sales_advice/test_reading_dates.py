@@ -74,8 +74,8 @@ class ReadingDatesTests(unittest.TestCase):
                     req = fixture(profile, compound)
                     out = advise(req)
                     self.assertEqual(out, advise(dict(req, records=req["records"][::-1])))
-                    ready = profile in ("dates", "short", "reversed", "replacement", "both_requested")
-                    partial_day = profile == "both_cross_stop"
+                    ready = profile in ("dates", "short", "reversed", "replacement", "both_requested", "range", "extra_day")
+                    partial_day = profile in ("both_cross_stop","later_grant","later_stop","later_measure","invalid_day","other_choice")
                     self.assertEqual(out["decision"], "ANSWER" if ready else "PARTIAL" if compound or partial_day else "HOLD")
                     reply = out["customer_reply"]
                     self.assertEqual("863 mL" in reply, ready or partial_day)
@@ -87,18 +87,30 @@ class ReadingDatesTests(unittest.TestCase):
                         if profile != "replacement":
                             for day in (25, 26):
                                 self.assertIn(f"ngày {day} tháng 4", reply)
-                    elif profile in ("later_grant", "later_stop", "later_measure"):
+                        if profile == "extra_day":
+                            self.assertIn("ngày 29 tháng 4",reply)
+                    elif profile in ("invalid_day", "other_choice"):
                         self.assertEqual(action["role"], "customer")
-                        self.assertIn("ngày", action["action"])
+                        self.assertIn("31 tháng 4" if profile=="invalid_day" else "tuần sau",action["action"])
                         self.assertNotIn("cấu hình", action["action"])
+                        self.assertIn("ngày 25 tháng 4",out["claims"][0]["text"])
+                        self.assertEqual("ngày 26 tháng 4" in out["claims"][0]["text"],profile=="other_choice")
                     elif profile == "both_blocked":
                         self.assertEqual(action["role"], "catalog_owner")
                         self.assertNotIn("lấy phiếu đo", action["action"])
                     elif partial_day:
-                        self.assertIn("ngày 25 tháng 4: 863 mL", reply)
-                        self.assertNotIn("ngày 26 tháng 4: 863", reply)
-                        self.assertIn("ngày 26 tháng 4", action["action"])
-                        self.assertIn("ZX", action["resume_condition"])
+                        stop = profile in ("both_cross_stop","later_stop")
+                        admitted, withheld = (25,26) if stop else (26,25)
+                        self.assertIn(f"ngày {admitted} tháng 4: 863 mL",reply)
+                        self.assertNotIn(f"ngày {withheld} tháng 4",out["claims"][0]["text"])
+                        self.assertEqual(action["role"],"catalog_owner")
+                        self.assertIn(f"ngày {withheld} tháng 4",action["resume_condition"])
+                        if stop:
+                            self.assertIn("ZX",action["resume_condition"])
+                        if profile == "later_measure":
+                            self.assertIn("Quyền dùng lại đúng phạm vi đã có.",action["action"])
+                        else:
+                            self.assertIn("Phiếu đo đúng phạm vi đã có.",action["action"])
 
     def test_excluded_evidence_is_only_on_catalog_ticket(self):
         for profile in ("foreign", "superseded", "both_exclusions", "unrelated", "other_setup", "replacement"):

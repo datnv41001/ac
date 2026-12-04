@@ -4,7 +4,8 @@ import json
 import re
 import sys
 import unicodedata
-from datetime import date
+from datetime import date, timedelta
+from itertools import groupby
 from decimal import Decimal, localcontext
 
 
@@ -1988,32 +1989,75 @@ def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day)
                f"Sales chỉ được báo {subject} sau khi Catalog " + " và ".join(work) + ".")
 
 
-MONTH_YEAR = r"(?: tháng |/)(\d{1,2})(?:(?: năm |/)(\d{4}))?"
-DATE_PAIR = re.compile(r"(?<![\w/])(?:ngày )?(\d{1,2})(?:" + MONTH_YEAR
-                       + r")? (hoặc|hay|và) (?:ngày )?(\d{1,2})" + MONTH_YEAR + r"(?![\w/])")
+RELATIVE_DAY = (r"(?:(?:đầu |cuối )?(?:tuần|tháng) (?:này|sau|tới|trước)"
+                r"|(?:sáng|chiều|tối) mai|hôm (?:nay|qua|sau)|ngày (?:mai|kế tiếp))")
+CALENDAR_DAY = re.compile(r"(?:ngày )?(\d{1,2})(?:(?: tháng |/)(\d{1,2})(?:(?: năm |/)(\d{4}))?)?")
+DATE_ITEM = rf"(?:{CALENDAR_DAY.pattern}|{RELATIVE_DAY})"
+DAY_JOIN = r"(?:, *(?:(?:cũng có thể|hoặc|và) )?| (?:hoặc|hay|và|đến|tới) | *[–-] *)"
+DAY_LIST = re.compile(rf"(?<![\w/-])(?:từ )?{DATE_ITEM}(?:{DAY_JOIN}{DATE_ITEM})*(?![\w/–-])")
 
 
 def requested_reading_days(primary):
-    """Recognize a coordinated pair of dates without consuming any other scope alternative."""
-    match = DATE_PAIR.search(primary)
-    if not match:
-        days = list(dict.fromkeys(re.findall(DAY, primary)))
-        if re.search(r"\b\d{1,2}/\d", primary) or len(days) != 1:
-            days = []
-        return days, primary, False
-    left, month, year, joiner, right, other_month, other_year = match.groups()
-    # In "25 hoặc 26/4" both days share the suffix. A month written on its
-    # own supplies no implicit year when the other date explicitly has one.
-    if month and bool(year) != bool(other_year):
-        return [], primary, False
-    remainder = primary[:match.start()] + " " + primary[match.end():]
-    if (re.search(r"(?:\btừ|\btrước|\bsau|\bđến)\s*$", primary[:match.start()])
-            or re.search(r"\bngày \d|\b\d{1,2}/\d{1,2}\b|\b(?:hoặc|hay)\b", remainder)):
-        return [], primary, False
-    dates = []
-    for d, m, y in ((left, month or other_month, year or other_year), (right, other_month, other_year)):
-        dates.append(f"ngày {int(d)} tháng {int(m)}" + (f" năm {y}" if y else ""))
-    return list(dict.fromkeys(dates)), remainder, joiner == "và"
+    """Bind one calendar expression; leave alternative marks, batches and negations visible."""
+    spans = [m for m in DAY_LIST.finditer(primary)
+             if re.search(r"ngày|tháng|/|" + RELATIVE_DAY, m[0])]
+    if len(spans) != 1:
+        return [], primary, []
+    match, = spans
+    before, after = primary[:match.start()], primary[match.end():]
+    remainder = before + " " + after
+    if (re.search(r"\b(?:trước|sau|kể từ|(?<!tính )đến) *$", before)
+            or re.match(r"\s*(?:trở (?:đi|về trước)|về (?:sau|trước))\b", after)
+            or re.search(r"\b(?:ngày \d|\d{1,2}/\d|từ ngày|trừ ngày)\b", remainder)):
+        return [], primary, []
+    expression = match[0]
+    items = [m[0] for m in re.finditer(DATE_ITEM, expression)]
+    interval = bool(re.search(r" (?:đến|tới) |[–-]", expression))
+    if (expression.startswith("từ ") and not interval) or (interval and len(items) != 2):
+        return [], primary, []
+
+    # Resolve a shared suffix right to left (12, 14 và 17/9). Relative
+    # expressions are never filled using the machine clock.
+    dates, questions = [], []
+    suffix = None
+    for item in reversed(items):
+        parts = CALENDAR_DAY.fullmatch(item)
+        if not parts:
+            questions.append(f"Cho biết ngày cụ thể của “{item}”.")
+            suffix = None
+            continue
+        d, m, y = parts.groups()
+        if m:
+            suffix = (m, y)
+        if not suffix:
+            questions.append(f"Cho biết tháng và năm nếu có của ngày {int(d)}.")
+            continue
+        m, y = suffix
+        label = f"ngày {int(d)} tháng {int(m)}" + (f" năm {y}" if y else "")
+        if civil_day(label):
+            dates.append(label)
+        elif not y and (int(d), int(m)) == (29, 2):
+            questions.append("Cho biết năm của ngày 29 tháng 2 để kiểm tra ngày nhuận.")
+        else:
+            questions.append(f"Xác nhận ngày hợp lệ thay cho {label}.")
+    dates.reverse()
+    questions.reverse()
+    if interval and len(dates) == 2:
+        first, last = map(civil_day, dates)
+        has_year = " năm " in dates[0]
+        length = (last - first).days
+        if has_year != (" năm " in dates[1]) or length < 0:
+            return [], remainder, [f"Xác nhận hai đầu mốc và năm của khoảng “{expression}”."]
+        if length > 365:
+            return [], remainder, ["Cho biết khoảng tối đa 366 ngày cần tra trong một lượt."]
+        dates = []
+        for offset in range(length + 1):
+            current = first + timedelta(days=offset)
+            if not has_year and (current.month, current.day) == (2, 29):
+                questions.append("Cho biết năm để xác định có ngày 29 tháng 2 trong khoảng này.")
+                continue
+            dates.append(f"ngày {current.day} tháng {current.month}" + (f" năm {current.year}" if has_year else ""))
+    return list(dict.fromkeys(dates)), remainder, list(dict.fromkeys(questions))
 
 
 def dated_question(q, rows, header, records):
@@ -2026,7 +2070,7 @@ def dated_question(q, rows, header, records):
                       q, maxsplit=1)
     primary = follow[0]
     batches = set(BATCH.findall(q))
-    days, scope_text, both_requested = requested_reading_days(primary)
+    days, scope_text, day_questions = requested_reading_days(primary)
     marks = set(re.findall(r"\bvạch ([\w-]+(?: [\w-]+)*?)(?=\s+(?:khi|lúc|ứng với|vào|của|trên|"
                            r"là|được|có|cho|thì|bao nhiêu)|[,;:.!?]|$)", primary))
     scopes = {scope_levels(r)[-1] for r in rows if len(scope_levels(r)) == 3 and
@@ -2037,29 +2081,33 @@ def dated_question(q, rows, header, records):
     if (re.search(r"\b(?:giá|đặt hàng|tồn kho|giao hàng|giảm giá|cam kết)\b", primary)
             or families(primary) - {"volume"} or any(contains(primary, term) for term in (*TECH, *CERT))):
         unsafe = True
-    if any(len(items) != 1 for items in (marks, batches, configs)) or unsafe or not days or not all(map(civil_day, days)):
+    if any(len(items) != 1 for items in (marks, batches, configs)) or unsafe:
         result, gaps = gap("customer", "Chưa xác định duy nhất vạch, cấu hình, đợt và ngày cần tra.",
                            "Xác nhận phạm vi tra cứu còn chưa rõ.", "Có một vạch, cấu hình, đợt và ngày xác định.")
+    elif not (days or day_questions):
+        result, gaps = gap("customer", "Chưa xác định được ngày cần tra.",
+                           "Cho biết ngày cụ thể hoặc ngày đầu và ngày cuối của khoảng cần tra.",
+                           "Sales kiểm phiếu đo và quyền dùng tại các ngày khách xác nhận.")
     else:
-        display_day = " và ".join(days)
         def for_day(day, label):
             return dated_volume(primary, rows, header, next(iter(configs)), next(iter(marks)),
                                 next(iter(batches)), day, records, label)
 
-        outcomes = [for_day(day, display_day) for day in days]
-        result, gaps = outcomes[0]
-        if len(days) == 2 and outcomes[0] != outcomes[1]:
-            if both_requested or all(claims and not missing for claims, missing in outcomes):
-                # Distinct effective evidence must retain its own date on both claims and tickets.
-                result, gaps = [], []
-                for day in days:
-                    daily_claims, daily_gaps = for_day(day, day)
-                    result.extend(daily_claims)
-                    gaps.extend(daily_gaps)
-            else:
-                result, gaps = gap("customer", "Căn cứ để báo dung tích khác nhau giữa hai ngày đã nêu.",
-                                   f"Cho biết ngày cần ghi là {days[0]} hay {days[1]}.",
-                                   "Sales đối chiếu quyền và phiếu đo tại ngày khách chọn trước khi báo số.")
+        result, gaps = [], []
+        # A common display label compares the complete result (including the actual
+        # authorizing documents). Each date is still evaluated on its own evidence.
+        groups = [days] if days else []
+        if len(days) > 1:
+            groups = [list(group) for _, group in groupby(days, key=lambda day: for_day(day, ""))]
+        for applicable in groups:
+            label = ", ".join(applicable[:-1]) + " và " + applicable[-1] if len(applicable) > 1 else applicable[0]
+            claims, missing = for_day(applicable[0], label)
+            result.extend(claims)
+            gaps.extend(missing)
+        for question in day_questions:
+            _, missing = gap("customer", "Còn một mốc ngày cần làm rõ.", question,
+                             "Sales kiểm phiếu đo và quyền dùng tại ngày khách xác nhận trước khi báo dung tích cho ngày đó.")
+            gaps.extend(missing)
     if len(follow) == 2:
         for part in question_parts(follow[1], rows[0]["sku"]):
             extra, missing = dated_component(part, rows)
