@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**AMC-SALES-READING-VALIDATION-01.** Reviewer đã chấm 8/8 câu MN-53 đạt cả ba trường. Candidate kế tiếp sửa sáu câu AR-68: xác thực dòng GT khi ô số đang tra, nêu vai trò PS khi ba giá trị lệch, gộp hai điều kiện cho ngày 9/5 sau QP. Đối chứng DEV mới dùng bình chia hồ vải DH-42. [Task và tiêu chí](research/sales_advice/READING-VALIDATION.md).
+
 **AMC-SALES-SIGNED-RECORD-01.** Reviewer chấm cả mười mục ZT-46/XQ-39 của bản cha đạt và ghi nhận bốn hồ sơ MN-53 còn cần chỉnh. Candidate nối việc phân xử ô số với dòng ký trên cùng phiếu, việc tra thông tin truy vết của dòng đã ký, điều kiện loại phiên bản bị thay thế và lời hẹn quyền hết hạn. Đối chứng DEV mới dùng bình rót men phủ AR-68. [Task và tiêu chí](research/sales_advice/SIGNED-RECORD.md).
 
 **AMC-SALES-READING-FOLLOWUP-01.** Reviewer đã xác nhận quyết định đúng trên 52/52 ca ở bản cha. Nhánh này xử lý hai lời ZT-46 và tám ca XQ-39. Xem công việc Catalog khi dòng đo đã ký thiếu revision, khi dòng gộp lệch dung tích, và kiểm quyền độc lập khi ngày hỏi rơi sau hạn. Đối chứng DEV mới dùng bình chia keo giấy MN-53. [Task và tiêu chí](research/sales_advice/READING-FOLLOWUP.md).

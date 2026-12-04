@@ -2257,6 +2257,21 @@ def incomplete_line_followup(observation, mixed, mixed_value, permission, custom
 
     scale = SCALES["ml"][1]
     field_value, _, _ = volume_operands(signed, amount, unit)
+    if field_value is None:
+        cell = "ô số đang tra" if norm(signed["raw_value"]) == "đang tra" else "ô số chưa xác minh được"
+        citation = f"tra {missing} và " if missing else ""
+        why = (f"Trên phiếu {sid}, {cell} nhưng đã có dòng đo riêng đã ký. "
+               f"Catalog cần {citation}xác thực chính dòng đó")
+        signed_unit = "mL" if ALIASES[unit] == "ml" else "L"
+        task = (f"{step}; xác thực dòng đã ký ghi {amount} {signed_unit} và đối chiếu với tình trạng {cell} "
+                f"trên {sid}")
+        if mixed is not None and mixed_value != value:
+            why += f"; phiếu gộp {mixed['source_id']} cũng cho kết quả khác"
+            task += f"; đối soát trong cùng lần với dòng gộp {documented_value(mixed)}"
+        after = f"quyền {permission}" if permission else "quyền dùng số còn hiệu lực cho ngày hỏi"
+        task += (f"; chốt giá trị, đơn vị, revision và vị trí của nguồn hiện hành cùng {after}. "
+                 f"Chỉ khi không xác thực được dòng trên {sid}, tìm nguồn đo riêng thay thế đã ký đúng phạm vi")
+        return why, task, ""
     if field_value != value:
         why = (f"Trên phiếu {sid}, ô số và dòng ký của chính phiếu chưa thống nhất về dung tích"
                + (f"; cần tra {missing} của dòng đã ký" if missing else ""))
@@ -2272,7 +2287,11 @@ def incomplete_line_followup(observation, mixed, mixed_value, permission, custom
             task += "; lấy bản đính chính đã ký xác nhận kết quả đối soát"
         task += "; chốt một lần giá trị, đơn vị, revision và vị trí của dòng đo riêng đã ký, hiện hành được dùng"
         clearance = f"theo quyền {permission}" if permission else "khi đủ quyền dùng số cho ngày hỏi"
-        return why, task, f"Tôi sẽ báo {clearance} sau khi Catalog xác nhận giá trị trên dòng đo đã đối soát."
+        promise = f"Tôi sẽ báo {clearance} sau khi Catalog xác nhận giá trị trên dòng đo đã đối soát."
+        if mixed is not None and mixed_value not in (value, field_value):
+            notice = f"Phiếu gộp {mixed['source_id']} cũng ghi một giá trị khác và sẽ được kiểm trong cùng lần đối soát."
+            promise = f"{notice} {promise}"
+        return why, task, promise
 
     if mixed is None or value == mixed_value:
         if not permission and customer_review is not None:
@@ -2280,6 +2299,7 @@ def incomplete_line_followup(observation, mixed, mixed_value, permission, custom
             if not absent_locator:
                 citation += " tại " + signed["locator"]
             customer_review["citation"] = citation
+            customer_review["has_signed_locator"] = not absent_locator
         after = (f"báo theo {sid} và {permission}" if permission else
                  f"chỉ báo theo {sid} sau khi có quyền dùng số cho ngày hỏi")
         task = f"{step}; nếu {missing} khớp dòng đã ký thì Sales {after}"
@@ -2357,6 +2377,12 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
         field_value, quote_value, reason = volume_operands(row, amount, symbol)
         if missing or reason:
             detail = " và ".join(missing)
+            if field_value is None and quote_value is not None and number(row["raw_value"]) is None:
+                observation = (quote_value, row, amount, symbol)
+                incomplete_lines.append(observation)
+                why, task, _ = incomplete_line_followup(observation, None, None, permission_basis)
+                rejected.append((row, why.removeprefix(f"Trên phiếu {row['source_id']}, "), task))
+                continue
             if field_value is not None and quote_value is not None:
                 observation = (quote_value, row, amount, symbol)
                 incomplete_lines.append(observation)
@@ -2571,12 +2597,14 @@ def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day,
     claims, gaps = gap("catalog_owner", " ".join(reasons), action, resume)
     if followup or promises:
         gaps[0][1]["customer_followup"] = " ".join(filter(None, [*promises, followup]))
-    if "citation" in customer_review and not grants and last_expiry and not need:
+    if ("citation" in customer_review and not grants and barrier and not need
+            and (last_expiry or (customer_review["has_signed_locator"] and not detail and len(issues) == 1 and not later))):
         order = f" sau lệnh {barrier[1]['source_id']}"
         followup = (f"Tôi sẽ báo dung tích cho {display_day} khi Catalog đối chiếu {customer_review['citation']} "
                     f"và xác nhận quyền dùng lại số ở vạch {mark}, cấu hình {setup}, đợt {batch.upper()}{order} cho ngày đó.")
-        expiry_notice = detail or f"{last_expiry[1]} đã hết hiệu lực sau {last_expiry[3]}."
-        gaps[0][1].update(customer_reason=expiry_notice, customer_followup=followup)
+        notice = detail or (f"{last_expiry[1]} đã hết hiệu lực sau {last_expiry[3]}." if last_expiry
+                            else "Quyền dùng số sau lệnh dừng còn chờ xác nhận.")
+        gaps[0][1].update(customer_reason=notice, customer_followup=followup)
     elif "question" in customer_review and len(issues) == 1:
         # Render the scoped review once for the buyer. The ticket and its standalone
         # release condition retain the full source and permission checks.
