@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**04/12/2026 · AMC-SALES-DATED-FOLLOWUP-01.** Hai ca CK-65 và mười ca PX-71 trên parent `b779cd0d` được kiểm lại qua CLI. Reviewer cần đọc riêng lời hẹn sau DQ cho 18–19/3, sau ZE cho 8–9/6, cùng phần xử lý RB sai vạch hoặc hết hạn. Bộ DEV mới UV-46 kiểm hai vạch trên cùng ngày, lệnh dừng mới và câu hỏi chỉ thiếu một phần phạm vi. VT-93 và RV-63 giữ kết quả gốc. [Hồ sơ kiểm thử](research/sales_advice/DATED-FOLLOWUP.md).
+
 **04/12/2026 · AMC-SALES-PERMISSION-FOLLOWUP-01.** Reviewer yêu cầu sửa sáu lời tư vấn CK-65 tại `45dc43dd`. Candidate mới nhận biết cấu hình bị khách loại, hẹn kiểm quyền riêng trước và sau khi giấy mở lại hết hạn, và cho khách biết văn bản đang thiếu căn cứ nào. Khi tiếp quản, đối chiếu sáu ca với scorecard bản cha, so từng phiếu Catalog và đọc thêm bộ DEV bình chia sáp PX-71. [Hồ sơ và tiêu chí](research/sales_advice/PERMISSION-FOLLOWUP.md).
 
 **04/12/2026 · AMC-SALES-INTERVAL-ADVICE-01.** Với SG-58, DC và MQ cho phép Sales báo 718 mL cho ngày 12/9 ngay cả khi khách chưa nêu ngày bắt đầu. Trong khoảng 12–14/9, DV chặn ngày 13/9 và HQ mở lại đúng vạch từ 14/9. Reviewer cần kiểm từng lời Sales, phiếu giao Catalog và điều kiện báo lại trên 14 ca SG-58 đã chỉ ra và bộ DEV mới CK-65. [Task và cách đối chiếu](research/sales_advice/INTERVAL-ADVICE.md).

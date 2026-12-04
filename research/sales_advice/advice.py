@@ -1395,13 +1395,16 @@ def effective_releases(documents, batch, as_of, mark, setup, signed_stops, *, ex
             dated_stops[row["source_id"]] = (f"áp dụng cho đợt {batch.upper()} từ {start}" +
                                              (f" đến hết {end}" if end else ""))
             continue
-        if ends and today > ends:
-            explain(row, f"đã hết hiệu lực sau {end}")
-            if (expired_periods is not None and granted_mark(row, body, setup) == mark
-                    and all(usable_reference(row[k]) for k in ("revision", "locator"))):
-                expired_periods.append((begins, ends, row["source_id"]))
-            continue
         authorized_mark = granted_mark(row, body, setup)
+        if ends and today > ends:
+            expiry = f"đã hết hiệu lực sau {end}"
+            if authorized_mark and authorized_mark != mark:
+                expiry = f"chỉ cho phép dùng lại ở vạch {authorized_mark}, {expiry}"
+            explain(row, expiry)
+            if (expired_periods is not None and authorized_mark == mark
+                    and all(usable_reference(row[k]) for k in ("revision", "locator"))):
+                expired_periods.append((begins, ends, row["source_id"], start, end))
+            continue
         if not authorized_mark:
             return denied("Nội dung văn bản chưa xác nhận rõ quyền dùng lại cho cấu hình đang hỏi.")
         if authorized_mark == mark:
@@ -1825,6 +1828,20 @@ def signed_observation(row, metric):
     return signed, day, lot, reading
 
 
+def dated_volume_field(row):
+    field = norm(row["field"])
+    if families(field) == {"volume"}:
+        return True
+    # A metric can name its subject, e.g. “dung tích bồn màu”. Only accept
+    # the abbreviated noun if its words occur in order in the catalog name.
+    head = re.fullmatch(r"(?:dung tích|thể tích|sức chứa) (.+)", field)
+    scope = scope_levels(row)
+    if not head or not scope or re.search(r"\b(?:và|hoặc|hay|không)\b|[,;/]", head[1]):
+        return False
+    product_words = iter(scope[0].split())
+    return all(word in product_words for word in head[1].split())
+
+
 def excluded_reading_references(records, selected, setup, mark, batch, metric):
     """Catalog-only provenance. Require the same product family, variant, field, setup, mark and lot."""
     references = []
@@ -1838,7 +1855,7 @@ def excluded_reading_references(records, selected, setup, mark, batch, metric):
         if not reasons or scope_levels(row) != scope:
             continue
         field = norm(row["field"])
-        if (metric and field != metric) or families(field) != {"volume"}:
+        if (metric and field != metric) or not dated_volume_field(row):
             continue
         observation = signed_observation(row, field)
         if not observation:
@@ -1930,8 +1947,8 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
     return c, []
 
 
-def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day, verified_periods=()):
-    metrics = {norm(r["field"]) for r in rows if families(norm(r["field"])) == {"volume"}}
+def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day, verified_periods=(), separate_tickets=False):
+    metrics = {norm(r["field"]) for r in rows if dated_volume_field(r)}
     named = {m for m in metrics if contains(q, m)}
     options = named or metrics
     subject = f"Dung tích đến vạch {mark} của {header} khi {setup}, đợt {batch.upper()}, {display_day}"
@@ -1967,7 +1984,7 @@ def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day,
         later = [(start, source, end) for _, start, source, end in verified_periods
                  if earlier_reading and civil_day(start) > civil_day(day)]
         # An expired permit explains a lapse only if it superseded the applicable stop.
-        last_expiry = max(((ends, source) for begins, ends, source in expired_periods
+        last_expiry = max(((ends, source, start_label, end_label) for begins, ends, source, start_label, end_label in expired_periods
                            if barrier and begins > barrier[0]), default=None)
         if later and claim:
             start, source, end = min(later, key=lambda item: (civil_day(item[0]), item[1]))
@@ -1980,9 +1997,9 @@ def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day,
         elif not (need or last_expiry):
             reasons.append(f"Chưa xác nhận được {condition}.")
         generic = "Văn bản mở lại chưa có hiệu lực sau lệnh ngừng mới nhất."
-        if verified_periods:
-            detail = detail.removesuffix(generic).strip()
-        if detail and detail != generic:
+        # A denial on the requested day says nothing about rights on earlier days.
+        detail = detail.removesuffix(generic).strip()
+        if detail:
             if followup:
                 notice = next(r for r in docs if r["source_id"] == source)
                 detail = detail.replace(f"{notice['document']} bản {notice['revision']} chỉ có hiệu lực từ {start}.", "").strip()
@@ -1996,12 +2013,20 @@ def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day,
             work.append(f"bổ sung {need} và đối chiếu điều khoản để xác nhận {condition}")
             reasons.append(f"Riêng {display_day}, Sales còn thiếu {need} để xác minh quyền báo số ở vạch {mark}.")
             followup = f"Catalog sẽ đối chiếu điều khoản mở lại cho {display_day} trước khi Sales báo số."
+            if separate_tickets:
+                followup = f"Riêng {display_day}, Catalog sẽ đối chiếu {need} để xác nhận quyền báo số ở vạch {mark}."
         else:
             work.append(f"xác nhận văn bản cấp {condition}")
             if last_expiry and not followup:
-                _, source = last_expiry
+                _, source, first, last = last_expiry
+                if not any(source == cited for _, _, cited, _ in verified_periods):
+                    window = first if first == last else f"từ {first} đến hết {last}"
+                    reasons.append(f"{source} đã mở vạch {mark} {window} sau lệnh {barrier[1]['source_id']}.")
                 followup = (f"Catalog sẽ kiểm tra quyền dùng số đo ở vạch {mark} cho {display_day} "
                             f"sau khi {source} hết hạn, rồi Sales mới báo lại.")
+            elif separate_tickets and barrier and not followup:
+                followup = (f"Catalog sẽ kiểm quyền dùng số đo ở vạch {mark} sau lệnh {barrier[1]['source_id']} "
+                            f"cho {display_day} trước khi Sales báo lại.")
     refs = "; ".join(source_reference(r) + (f" ({excluded[r['source_id']]})" if r["source_id"] in excluded else "") for r in docs)
     if claim:
         refs += "; " + "; ".join(source_reference(r) for r in rows if r["source_id"] in claim["source_ids"])
@@ -2009,6 +2034,10 @@ def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day,
         refs += "; " + "; ".join(outside)
     if issues and not grants:
         reasons.append("Tôi chỉ báo lại khi cả kết luận đo đã xác minh và quyền mở lại đều đủ.")
+        if followup:
+            order = f" sau lệnh {barrier[1]['source_id']}" if barrier else ""
+            followup = (f"Sales chỉ báo số cho {display_day} khi Catalog xác minh được cả phiếu đo đã ký đúng vạch "
+                        f"{mark}, cấu hình {setup}, đợt {batch.upper()} và quyền dùng số đo{order} còn hiệu lực cho ngày đó.")
     action = f"{subject}. Catalog cần " + " và ".join(work) + "."
     if claim:
         action += " Phiếu đo đúng phạm vi đã có."
@@ -2122,6 +2151,44 @@ def requested_reading_days(primary):
     return list(dict.fromkeys(dates)), remainder, list(dict.fromkeys(questions)), interval
 
 
+def dated_mark_days(primary, rows, header, setup, mark, batch, days, records, multiple_marks):
+    """Evaluate and group dates for just one mark; permissions never cross marks."""
+    def for_day(day, label, verified=(), separate=False):
+        return dated_volume(primary, rows, header, setup, mark, batch,
+                            day, records, label, verified, separate)
+
+    result, gaps = [], []
+    # A common display label compares the complete result (including the actual
+    # authorizing documents). Each date is still evaluated on its own evidence.
+    groups = [days] if days else []
+    periods = []
+    separate = multiple_marks
+    if len(days) > 1:
+        by_day = {day: for_day(day, "") for day in days}
+        groups = [list(group) for _, group in groupby(days, key=by_day.__getitem__)]
+        separate = multiple_marks or sum(any(a["role"] == "catalog_owner" for _, a in by_day[group[0]][1])
+                       for group in groups) > 1
+        # Only describe a reopening affirmed by a dated claim on this very request.
+        # The document's effective start can precede the first later date the buyer asks about.
+        cited = {}
+        for day, (claims, _) in by_day.items():
+            for claim in claims:
+                for source in claim["source_ids"]:
+                    cited.setdefault(source, []).append(civil_day(day))
+        for row in rows:
+            if row["source_id"] in cited and norm(row["field"]) == "quyền dùng lại số đo":
+                text = norm(row["excerpt"]).removesuffix(".")
+                classic = ORDER_PERIOD.fullmatch(text)
+                _, start, end_date, _ = classic.groups() if classic else dated_order(text, setup)
+                periods.append((min(cited[row["source_id"]]), start, row["source_id"], end_date))
+    for applicable in groups:
+        label = ", ".join(applicable[:-1]) + " và " + applicable[-1] if len(applicable) > 1 else applicable[0]
+        claims, missing = for_day(applicable[0], label, periods, separate)
+        result.extend(claims)
+        gaps.extend(missing)
+    return result, gaps
+
+
 def dated_question(q, rows, header, records):
     """Collect dossier selectors across sentences before routing independent requests."""
     # A section after the volume question may ask for independent facts. Route
@@ -2134,14 +2201,36 @@ def dated_question(q, rows, header, records):
     batches = set(BATCH.findall(q))
     days, scope_text, day_questions, interval = requested_reading_days(primary)
     marks = set(re.findall(r"\bvạch ([\w-]+(?: [\w-]+)*?)(?=\s+(?:khi|lúc|ứng với|vào|của|trên|"
-                           r"là|được|có|cho|thì|bao nhiêu|(?:hoặc|hay) vạch)|[,;:.!?]|$)", primary))
+                           r"là|được|có|cho|thì|bao nhiêu|(?:hoặc|hay|và) vạch)|[,;:.!?]|$)", primary))
     scopes = {scope_levels(r)[-1] for r in rows if len(scope_levels(r)) == 3 and
               (norm(r["field"]) in AUTHORITY_FIELDS or "volume" in families(norm(r["field"])))}
     end = r"(?=\s*(?:[,.;:?!]|$)|\s+(?:trên|của|ngày|đợt|lô|là|được|thì|ở vạch|tại vạch)\b)"
     configs = {s for s in scopes if re.search(r"(?<![\w-])" + re.escape(s) + end, primary)}
     qualifiers = re.findall(r"\b(?:không|ngoại trừ|trừ|hoặc|hay|thay vì|thay cho|nhưng|ước tính|tối đa|tối thiểu)\b", scope_text)
+    # The product and marks can themselves contain a property word. Remove only
+    # source-bound names from the property check; leave the buyer's actual ask intact.
+    property_text = primary
+    if families(primary) - {"volume"}:
+        identity_name = " ".join(scope_levels(rows[0])[:2])
+        if identity_name:
+            property_text = re.sub(r"(?<!\w)" + re.escape(identity_name) + r"(?!\w)", " ", property_text)
+        for mark in marks:
+            label = "vạch " + mark
+            boundary = r"(?<!\w)" + re.escape(label) + r"(?!\w)"
+            in_record = re.compile(boundary + r"(?= khi | trên | (?:được |là )| và vạch |[.,;!?]|$)")
+            if any(in_record.search(norm(row["excerpt"])) for row in rows
+                   if dated_volume_field(row) or norm(row["field"]) in AUTHORITY_FIELDS):
+                property_text = re.sub(boundary, " ", property_text)
     other_request = (re.search(r"\b(?:giá|đặt hàng|tồn kho|giao hàng|giảm giá|cam kết)\b", primary)
-                     or families(primary) - {"volume"} or any(contains(primary, term) for term in (*TECH, *CERT)))
+                     or families(property_text) - {"volume"} or any(contains(primary, term) for term in (*TECH, *CERT)))
+    # Distinguish a choice between explicitly named marks from a disjunction elsewhere.
+    mark_join = ""
+    if len(marks) == 2:
+        options = "(?:" + "|".join(re.escape(mark) for mark in sorted(marks, key=len, reverse=True)) + ")"
+        pair = re.search(r"\bvạch (" + options + r") (hoặc|hay|và) vạch (" + options + r")(?!\w)", primary)
+        if pair and {pair[1], pair[3]} == marks:
+            mark_join = pair[2]
+    mark_qualifiers = [mark_join] if mark_join in ("hoặc", "hay") else []
     only_mark_choice = (len(marks) == 2 and len(days) == len(configs) == len(batches) == 1
                         and not day_questions and not other_request and qualifiers in (["hoặc"], ["hay"])
                         and re.search(r"\b(?:hoặc|hay) vạch ", primary))
@@ -2150,19 +2239,28 @@ def dated_question(q, rows, header, records):
         result, gaps = gap("customer", "Chưa rõ mốc ngày áp dụng cho vạch nào.",
                            f"Cho {days[0]}, anh/chị muốn tra {choices}? Nếu cần tra vạch khác vào ngày khác, xin ghi rõ ngày đó.",
                            "Khi khách xác nhận vạch và ngày tương ứng, Sales kiểm phiếu đo, lệnh dừng và quyền mở lại đúng vạch tại ngày đó.")
-    elif (qualifiers == ["không"] and not other_request and len(configs) == len(marks) == len(batches) == 1
+    elif ((len(marks) == 1 or mark_join) and sorted(qualifiers) == sorted(["không", *mark_qualifiers])
+          and not other_request and len(configs) == len(batches) == 1
           and re.search(r"\b(?:khi|lúc) không " + re.escape(next(iter(configs))) + end, primary)):
         setup, = configs
         component = re.fullmatch(r"(?:gài|cài|đặt|gắn|lắp|khóa) (.+?) (?:ở|vào|tại|trên) .+", setup)
         position = (f"Hiện {component[1]} ở vị trí nào, hay đã được tháo ra?" if component
                     else "Anh/chị đang dùng cấu hình nào?")
-        dates = day_questions or ([] if days else ["Anh/chị cần tra ngày nào?"])
+        questions = [position]
+        if mark_qualifiers:
+            choices = " hay ".join(f"vạch {m}" for m in sorted(marks))
+            questions.append(f"Anh/chị cần tra {choices}, hay cả hai?")
+        questions.extend(day_questions or ([] if days else ["Anh/chị cần tra ngày nào?"]))
+        mark_scope = "từng vạch khách chọn" if mark_join else f"đúng vạch {next(iter(marks))}"
+        calendar = "cho từng ngày khách cần tra." if mark_join else "cho ngày khách cần tra."
         resume = ("Sau khi khách xác nhận cấu hình thực tế, Sales kiểm phiếu đo, lệnh dừng và quyền mở lại "
-                  f"đúng vạch {next(iter(marks))}, đợt {next(iter(batches)).upper()} "
-                  + ("cho từng ngày trong khoảng khách xác nhận." if interval else "cho ngày khách cần tra."))
+                  f"{mark_scope}, đợt {next(iter(batches)).upper()} "
+                  + ("cho từng ngày trong khoảng khách xác nhận." if interval else
+                     calendar))
         result, gaps = gap("customer", f"Phiếu cho cấu hình {setup} chưa đủ để báo số ở cấu hình khác.",
-                           " ".join([position, *dates]), resume)
-    elif any(len(items) != 1 for items in (marks, batches, configs)) or qualifiers or other_request:
+                           " ".join(questions), resume)
+    elif ((len(marks) != 1 and mark_join != "và") or len(batches) != 1 or len(configs) != 1
+          or qualifiers or other_request):
         result, gaps = gap("customer", "Chưa xác định duy nhất vạch, cấu hình, đợt và ngày cần tra.",
                            "Xác nhận phạm vi tra cứu còn chưa rõ.", "Có một vạch, cấu hình, đợt và ngày xác định.")
     elif not (days or day_questions):
@@ -2170,34 +2268,10 @@ def dated_question(q, rows, header, records):
                            "Cho biết ngày cụ thể hoặc ngày đầu và ngày cuối của khoảng cần tra.",
                            "Sales kiểm phiếu đo và quyền dùng tại các ngày khách xác nhận.")
     else:
-        def for_day(day, label, verified=()):
-            return dated_volume(primary, rows, header, next(iter(configs)), next(iter(marks)),
-                                next(iter(batches)), day, records, label, verified)
-
         result, gaps = [], []
-        # A common display label compares the complete result (including the actual
-        # authorizing documents). Each date is still evaluated on its own evidence.
-        groups = [days] if days else []
-        periods = []
-        if len(days) > 1:
-            by_day = {day: for_day(day, "") for day in days}
-            groups = [list(group) for _, group in groupby(days, key=by_day.__getitem__)]
-            # Only describe a reopening affirmed by a dated claim on this very request.
-            # The document's effective start can precede the first later date the buyer asks about.
-            cited = {}
-            for day, (claims, _) in by_day.items():
-                for claim in claims:
-                    for source in claim["source_ids"]:
-                        cited.setdefault(source, []).append(civil_day(day))
-            for row in rows:
-                if row["source_id"] in cited and norm(row["field"]) == "quyền dùng lại số đo":
-                    text = norm(row["excerpt"]).removesuffix(".")
-                    classic = ORDER_PERIOD.fullmatch(text)
-                    _, start, end_date, _ = classic.groups() if classic else dated_order(text, next(iter(configs)))
-                    periods.append((min(cited[row["source_id"]]), start, row["source_id"], end_date))
-        for applicable in groups:
-            label = ", ".join(applicable[:-1]) + " và " + applicable[-1] if len(applicable) > 1 else applicable[0]
-            claims, missing = for_day(applicable[0], label, periods)
+        for mark in sorted(marks):
+            claims, missing = dated_mark_days(primary, rows, header, next(iter(configs)), mark,
+                                              next(iter(batches)), days, records, len(marks) > 1)
             result.extend(claims)
             gaps.extend(missing)
         for question in day_questions:
