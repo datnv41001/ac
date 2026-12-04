@@ -1883,6 +1883,64 @@ def documented_volume(row, amount, symbol):
     return raw * SCALES[unit[0]][1], ""
 
 
+def mixed_reading_issue(row, reading, exact, readings, mark):
+    """Resolve a mixed paper only against independent signed readings of this scope."""
+    amount, symbol = reading.group(3, 4)
+    written_unit = {"ml": "mL", "l": "L"}.get(symbol, symbol)
+    quote = f"{amount.replace('.', ',')} {written_unit}"
+    ref = source_reference(row)
+    both = f"dung tích và khối lượng được ghi chung bằng một giá trị ({written_unit}) nên chưa thể báo dung tích"
+    missing = [name for key, name in (("revision", "revision"), ("locator", "vị trí dòng"))
+               if not usable_reference(row[key])]
+    value, discrepancy = documented_volume(row, amount, symbol)
+    independent = "; ".join(documented_value(r) for _, r, _, _ in readings)
+    values = {v for v, _, _, _ in readings}
+    reconcile = (f"đối chiếu trường giá trị {documented_value(row)} và trích đoạn ký ghi {quote}"
+                 + (f" với {independent}" if independent else "")
+                 + "; xác minh dòng nào đo riêng dung tích, phân xử mọi sai khác và chốt giá trị, đơn vị, "
+                   "revision và vị trí nguồn đã ký được dùng trước khi báo")
+    if not exact:
+        # Restrict name matching to the qualification after the observed amount.
+        # A paper's own heading or the product name cannot put a different reading on hold.
+        tail = norm(row["excerpt"]).partition(reading.string[:reading.end(4)])[2]
+        references = [r["source_id"] for _, r, _, _ in readings
+                      if re.search(r"(?<![\w-])" + re.escape(norm(r["source_id"])) + r"(?![\w-])", tail)]
+        restricted = re.search(r"\b(?:ngừng|đình chỉ|tạm dừng|chưa được|xác minh|kiểm tra)\b", tail)
+        promise = ""
+        if references and restricted:
+            target = ", ".join(references)
+            why = f"có chỉ thị yêu cầu xác minh trước khi dùng kết luận {target}"
+            promise = (f"Tôi chỉ báo số sau khi Catalog xác nhận {target} được dùng lại hoặc có phiếu thay thế "
+                       "đã ký đúng phạm vi và đủ quyền dùng số cho ngày anh/chị hỏi.")
+            task = (f"đối chiếu chỉ thị trên {ref} với {independent}; xác nhận bằng văn bản rằng {target} "
+                    "được dùng lại sau xác minh hoặc xác nhận phiếu đo thay thế đã ký, hiện hành, "
+                    "đúng vạch, cấu hình và đợt; ghi giá trị, đơn vị, revision và vị trí của nguồn được chọn")
+        else:
+            why = "có ghi chú chưa xác minh ảnh hưởng đến việc dùng số đo"
+            task = (f"làm rõ phạm vi và hiệu lực của ghi chú trên {ref}; xác nhận phiếu đo đã ký được dùng "
+                    f"cho vạch {mark}, ghi giá trị, đơn vị, revision và vị trí nguồn")
+        if missing:
+            task += " sau khi bổ sung " + " và ".join(missing) + " của " + row["source_id"]
+        if discrepancy or (values and values != {value}):
+            task = reconcile + "; " + task
+        return why, task + "; kiểm quyền dùng số còn hiệu lực cho ngày khách hỏi", promise
+    # Multiple disagreeing signed readings already have their own adjudication ticket.
+    # A mixed field matching one of them adds no independent side to the dispute.
+    if not readings or (len(values) > 1 and value in values and not missing):
+        return both, (f"đối chiếu {ref}, xác minh giá trị nào thuộc dung tích và lấy dòng đo đã ký "
+                      f"ghi riêng giá trị, đơn vị, revision và vị trí cho vạch {mark}"), ""
+    locate = " và ".join(missing)
+    if not discrepancy and values == {value}:
+        if not missing:
+            return None
+        revision = f"bản {row['revision']} " if usable_reference(row["revision"]) else ""
+        return (f"{revision}thiếu {locate} để kiểm dòng ghi chung hai đại lượng",
+                f"bổ sung {locate} của {ref}; đối chiếu dòng đó ({quote}) với {independent}. "
+                "Nếu cùng phạm vi, tương đương về dung tích, không có chỉ thị hạn chế và quyền còn hiệu lực, "
+                "dùng số trên phiếu đo riêng đã ký; nếu còn khác biệt, chốt giá trị, đơn vị, revision và vị trí nguồn trước khi báo", "")
+    return both, (f"bổ sung {locate} của {ref}, rồi " if missing else "") + reconcile, ""
+
+
 def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subject, *, cite_reading=False):
     """Bind signed observations to the question before using either their quote or number."""
     valid, rejected, elsewhere, mixed_readings = [], [], [], []
@@ -1908,14 +1966,7 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
             signed, day, lot, reading = observed
             if (signed == "đã" and reading and reading.group(1, 2) == (setup, mark) and lot == batch
                     and civil_day(day) and (" năm " in day) == (" năm " in as_of) and civil_day(day) <= civil_day(as_of)):
-                symbol = {"l": "L", "ml": "mL"}.get(reading[4], reading[4])
-                value = None
-                if exact and all(usable_reference(row[k]) for k in ("revision", "locator")):
-                    value, _ = documented_volume(row, reading[3], reading[4])
-                issue = (row, f"dung tích và khối lượng được ghi chung bằng một giá trị ({symbol}) nên chưa thể báo dung tích",
-                         f"đối chiếu {ref}, xác minh giá trị nào thuộc dung tích và lấy dòng đo đã ký "
-                         f"ghi riêng giá trị, đơn vị, revision và vị trí cho vạch {mark}")
-                mixed_readings.append((value, issue))
+                mixed_readings.append((row, reading, exact))
             continue
         if scope_levels(row)[-1] != setup:
             elsewhere.append((row, f"thuộc cấu hình {scope_levels(row)[-1]}"))
@@ -1957,22 +2008,29 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
     values = {v[0] for v in valid}
     # Mixed papers never supply the answer. A matching magnitude doesn't
     # invalidate a separate signed reading. Every unresolved discrepancy stays.
-    rejected.extend(issue for value, issue in mixed_readings if values != {value})
     readings = [v[1] for v in valid]
     issues = [(f"Trên phiếu {r['source_id']}, {reason}", task) for r, reason, task in rejected]
+    promises = []
+    for mixed_row, reading, exact in mixed_readings:
+        issue = mixed_reading_issue(mixed_row, reading, exact, valid, mark)
+        if issue:
+            reason, task, promise = issue
+            issues.append((f"Trên phiếu {mixed_row['source_id']}, {reason}", task))
+            if promise and promise not in promises:
+                promises.append(promise)
     if len(values) > 1:
         issues.append(("Các phiếu hiện hành cùng phạm vi chưa thống nhất",
                        "đối soát " + "; ".join(documented_value(r) for r in readings)
                        + " rồi chốt giá trị, đơn vị, revision và vị trí dòng nguồn"))
     elif rejected and valid:
         issues.append(("Có thêm phiếu đo cùng phạm vi", "so bản đã làm rõ với " + "; ".join(documented_value(r) for r in readings)))
-    elif not rejected and not valid:
+    elif not issues and not valid:
         why = "; ".join(f"Phiếu {r['source_id']} {note}" for r, note in elsewhere) or "Thiếu kết luận đo hiện hành"
         refs = "; ".join(f"{source_reference(r)} ({note})" for r, note in elsewhere)
         issues.append((why, "lấy phiếu đo đã ký đúng vạch và cấu hình nêu trên, ghi giá trị, đơn vị, revision và vị trí"
                        + (f"; phiếu đã kiểm: {refs}" if refs else "")))
     if issues:
-        return None, issues
+        return None, issues, promises
     value = next(iter(values)) / SCALES[target][1]
     symbol = "mL" if target == "ml" else "L"
     _, row, amount, quote_unit = valid[0]
@@ -1986,7 +2044,7 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
     elif cite_reading or mixed_readings:
         c["text"] += f" Số đo đã được ký xác nhận trên phiếu {', '.join(c['source_ids'])}."
     c["calculation"]["unit"] = symbol
-    return c, []
+    return c, [], promises
 
 
 def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day, verified_periods=(), separate_tickets=False,
@@ -2005,8 +2063,8 @@ def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day,
         return gap("customer", "Đơn vị khách muốn nhận chưa xác định được cho dung tích.",
                    "Xác nhận một đơn vị dung tích để báo lại.", "Khách chọn một đơn vị dung tích.")
     metric = next(iter(options), "")
-    claim, issues = dated_measurement_rows(rows, metric, mark, setup, batch, day, next(iter(targets), "ml"),
-                                           subject, cite_reading=bool(QUANTITY_ESTIMATE.search(q)))
+    claim, issues, promises = dated_measurement_rows(rows, metric, mark, setup, batch, day, next(iter(targets), "ml"),
+                                                     subject, cite_reading=bool(QUANTITY_ESTIMATE.search(q)))
     docs = [r for r in rows if norm(r["field"]) in AUTHORITY_FIELDS and
             (len(scope_levels(r)) == 2 or scope_levels(r)[-1] == setup)]
     expired_periods = []
@@ -2094,8 +2152,8 @@ def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day,
             action += " Phiếu đo đã loại: " + "; ".join(excluded_reads) + "."
     claims, gaps = gap("catalog_owner", " ".join(reasons), action,
                        f"Sales chỉ được báo {subject} sau khi Catalog " + " và ".join(work) + ".")
-    if followup:
-        gaps[0][1]["customer_followup"] = followup
+    if followup or promises:
+        gaps[0][1]["customer_followup"] = " ".join(filter(None, [*promises, followup]))
     if mark_checks is not None:
         if issues and not grants:
             task = "xác minh cả phiếu đo đã ký và quyền dùng số còn hiệu lực"
@@ -2109,6 +2167,8 @@ def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day,
         for reason, _ in issues:
             if reason.startswith(("Trên phiếu ", "Các phiếu hiện hành")):
                 task += f" ({reason})"
+        if promises:
+            task += " (" + " ".join(promises) + ")"
         mark_checks.append(task)
     return claims, gaps
 
@@ -2296,14 +2356,20 @@ def missing_dated_variant(question, sku, variant):
     marks = sorted(requested_marks(primary))
     batches = sorted(set(BATCH.findall(primary)))
     setups = sorted({m[1] for m in re.finditer(r"\b(?:khi|lúc) ([^,;.!?]+?)(?=,|\s+thì\b|[;.!?]|$)", primary)})
-    if len(batches) == len(setups) == 1 and marks and days and not questions:
-        scope = (f"{sku} {variant}, đợt {batches[0].upper()}, khi {setups[0]}, "
-                 + " và ".join("vạch " + m for m in marks) + ", " + ", ".join(days))
+    bound = len(batches) == len(setups) == 1 and marks and days and not questions
+    if bound:
+        config = f"{sku} {variant}, đợt {batches[0].upper()}, khi {setups[0]}"
+        scope = config + ", " + " và ".join("vạch " + m for m in marks) + ", " + ", ".join(days)
     else:
         scope = f"{sku} {variant} theo yêu cầu của khách “{question.strip()}”"
     evidence = f"phiếu đo đã ký đúng phạm vi và quyền dùng số còn hiệu lực sau lệnh dừng áp dụng (nếu có) cho {scope}"
     action = f"Đối chiếu nhãn {sku} {variant}. Xác minh {evidence}, ghi giá trị, đơn vị, revision và vị trí nguồn."
     resume = f"Sales chỉ báo dung tích khi Catalog xác nhận {evidence}."
+    if bound and len(marks) > 1:
+        resume = (f"Với {config}, {', '.join(days)}, Sales được báo riêng từng vạch. "
+                  + " ".join(f"Chỉ báo vạch {m} khi Catalog xác nhận phiếu đo đã ký cho vạch {m} "
+                             "và quyền dùng số của chính vạch đó còn hiệu lực sau lệnh dừng áp dụng (nếu có)."
+                             for m in marks))
     pending = "dung tích"
     if fields:
         extra = " và ".join(fields)
@@ -2329,11 +2395,19 @@ def dated_question(q, rows, header, records):
     # “ước tính ... bao nhiêu mL” can modify the requested answer. Never turn
     # uncertainty about the configuration, a source, or a limit into permission.
     amount_query = QUANTITY_ESTIMATE.search(primary)
+    ambiguous_marks = ()
     if amount_query:
         label = "vạch " + amount_query[1]
         longer = label + " ước tính"
         if not any(contains(norm(row["excerpt"]), longer) for row in rows):
             primary = primary[:amount_query.start(2)] + primary[amount_query.end(2):]
+        else:
+            def documented_label(text):
+                pattern = re.compile(r"(?<!\w)" + re.escape(text) + r"(?= (?:được chốt là|được báo là|là|khi)\b)")
+                return any(pattern.search(norm(row["excerpt"])) for row in rows
+                           if dated_volume_field(row) or norm(row["field"]) in AUTHORITY_FIELDS)
+            if documented_label(label) and documented_label(longer):
+                ambiguous_marks = (label, longer)
     batches = set(BATCH.findall(q))
     days, scope_text, day_questions, interval = requested_reading_days(primary)
     marks = requested_marks(primary)
@@ -2370,7 +2444,15 @@ def dated_question(q, rows, header, records):
                         and not day_questions and not other_request and qualifiers in (["hoặc"], ["hay"])
                         and re.search(r"\b(?:hoặc|hay) vạch ", primary))
     by_mark = []
-    if only_mark_choice:
+    if (ambiguous_marks and len(days) == len(configs) == len(batches) == 1 and not day_questions
+            and not other_request and qualifiers == ["ước tính"]):
+        batch, = batches
+        setup, = configs
+        result, gaps = gap("customer", "Có hai tên vạch phù hợp với cách hỏi.",
+                           f"Anh/chị muốn tra {ambiguous_marks[0]} hay {ambiguous_marks[1]}?",
+                           f"Khi khách chọn vạch, Sales kiểm phiếu đo đã ký và quyền mở lại của đúng vạch đó "
+                           f"cho {header}, đợt {batch.upper()}, khi {setup}, {days[0]} trước khi báo dung tích.")
+    elif only_mark_choice:
         choices = " hay ".join(f"vạch {mark}" for mark in sorted(marks))
         result, gaps = gap("customer", "Chưa rõ mốc ngày áp dụng cho vạch nào.",
                            f"Cho {days[0]}, anh/chị muốn tra {choices}? Nếu cần tra vạch khác vào ngày khác, xin ghi rõ ngày đó.",
@@ -2390,6 +2472,8 @@ def dated_question(q, rows, header, records):
         questions.extend(day_questions or ([] if days else ["Anh/chị cần tra ngày nào?"]))
         mark_scope = "từng vạch khách chọn" if mark_join else f"đúng vạch {next(iter(marks))}"
         calendar = "cho từng ngày khách cần tra." if mark_join else "cho ngày khách cần tra."
+        if days and not day_questions and not mark_join:
+            calendar = "cho " + ", ".join(days) + "."
         resume = ("Sau khi khách xác nhận cấu hình thực tế, Sales kiểm phiếu đo, lệnh dừng và quyền mở lại "
                   f"{mark_scope}, đợt {next(iter(batches)).upper()} "
                   + ("cho từng ngày trong khoảng khách xác nhận." if interval else
@@ -2957,9 +3041,8 @@ def carton_reply(rows, claims, gaps):
 
 def sales_reply(claims, gaps):
     parts = [c["text"] for c in claims] + [reason for reason, _ in gaps]
-    followups = dict.fromkeys(
-        a.get("customer_followup", "Tôi cần đối chiếu lại với Catalog trước khi xác nhận phần này.")
-        if a["role"] == "catalog_owner" else a["action"] for _, a in gaps)
+    followups = dict.fromkeys(a.get("customer_followup", "Tôi cần đối chiếu lại với Catalog trước khi xác nhận phần này."
+                                    if a["role"] == "catalog_owner" else a["action"]) for _, a in gaps)
     return " ".join([*parts, *followups])
 
 
@@ -2977,6 +3060,7 @@ def advise(data):
     if policy["authority"] != AUTHORITY or set(policy["rules"]) != RULES:
         _, gaps = gap("sales", "Phạm vi tư vấn chưa được xác nhận cho chính sách này.",
                       "Kiểm lại quyền tư vấn và các điều kiện còn hiệu lực.", "Chính sách đã được xác nhận đầy đủ.")
+        gaps[0][1]["customer_followup"] = "Tôi sẽ kiểm tra quyền tư vấn và báo lại khi các điều kiện được xác nhận."
     else:
         carton = any(carton_field(r)[0] for r in data["records"]) or "thùng hỗn hợp" in q
         lookup = q

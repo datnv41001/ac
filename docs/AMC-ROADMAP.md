@@ -1,5 +1,7 @@
 # AMC · Lộ trình phát triển và điểm tiếp quản
 
+**Sau review CB-37.** Đọc kết quả reviewer cho candidate trên nhánh `research/amc-sales-reading-clearance`. Kiểm điều kiện dùng lại phiếu đo sau xác minh, cách đối soát giá trị và đơn vị, hai vạch độc lập, câu hỏi làm rõ và người kiểm quyền. Dùng bằng chứng DEV của CB-37 và EK-42 cho quyết định này. VT-93 và RV-63 đã khóa riêng. [Task](../research/sales_advice/READING-CLEARANCE.md).
+
 Cập nhật ngày 04/12/2026 theo giờ Việt Nam. Chủ sản phẩm giữ quyền quyết định phạm vi, dữ liệu, ngân sách và phát hành. Mục tiêu là giảm phần việc Marketing và Sales mà cá nhân, đội in-house và agency phải làm lại. Đơn vị giá trị cuối cùng là **một đầu ra đúng revision mà doanh nghiệp thực sự sử dụng và người có thẩm quyền tiếp nhận**. Số đã xác minh hiện tại **0**.
 
 ## Khi chủ sản phẩm nói “tiếp tục”
