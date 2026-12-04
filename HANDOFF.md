@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**AMC-SALES-READING-PROVENANCE-01.** Reviewer chấm `ccf3de2f`: LA-76 đạt 6/6 câu cần sửa, DK-83 đạt 42/52 toàn ca và 50/52 lời khách. Mười câu DK-83 cần chỉnh gồm năm hồ sơ dùng chung chứng từ theo cặp câu đơn/câu ghép. Nhánh `research/amc-sales-reading-provenance` xử lý cách ghi ô trống và ô văn bản, vai trò dòng đo gộp, đích danh phiếu bị đình chỉ và quyền báo số sau lệnh dừng. Đối chiếu thêm sản phẩm DEV TW-61 và các điều kiện của màu, khối lượng theo từng bộ phận. [Task và tiêu chí](research/sales_advice/READING-PROVENANCE.md).
+
 **AMC-SALES-READING-RECONCILE-01.** Sáu câu LA-76 của bản cha `26db15ee` thuộc ba hồ sơ, mỗi hồ sơ có câu đơn và câu ghép. Bản nghiên cứu phân biệt ô số đang tra với dòng ký đọc được, giải thích khi chưa có dòng riêng cho dung tích và giao Catalog một lần đối soát các nguồn còn hiệu lực. Reviewer đọc riêng lời khách, phiếu Catalog và điều kiện báo lại. Kiểm thêm trên bình chia nước men DK-83. [Task và tiêu chí](research/sales_advice/READING-RECONCILE.md).
 
 **AMC-SALES-READING-DISCREPANCY-01.** Reviewer chấm `3c8b4d3c`: cả bốn câu CB-37 có chỉ thị XM về VN đã đạt. Trên DEV, CB-37 dùng ngay 44/52 ca và EK-42 dùng ngay 48/62 ca. Nhánh `research/amc-sales-reading-discrepancy` xử lý 8 và 14 ca còn lại. Kiểm riêng lời khách khi có chênh số, thứ tự phân xử các phiếu đã ký và điều kiện Sales tiếp tục tư vấn sau khi kiểm quyền. [Task và phép thử DEV](research/sales_advice/READING-DISCREPANCY.md).

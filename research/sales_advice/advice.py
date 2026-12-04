@@ -1895,12 +1895,44 @@ def documented_volume(row, amount, symbol):
     return (None if reason else value), reason
 
 
+def restricted_readings(row, reading, readings):
+    """Bind the target of each restriction to its clause, even if its paper is missing."""
+    excerpt = " ".join(unicodedata.normalize("NFC", row["excerpt"]).split())
+    observation = re.search(re.escape(reading.string[:reading.end(4)]), excerpt, re.I)
+    if not observation:
+        return [], []
+    eligible = {norm(r["source_id"]): r["source_id"] for _, r, _, _ in readings}
+    targets = {}
+    for clause in re.split(r"[.;!?]", excerpt[observation.end():]):
+        if not re.search(r"\b(?:ngừng|đình chỉ|tạm dừng|chưa được|xác minh|kiểm tra)\b", norm(clause)):
+            continue
+        explicit = re.fullmatch(r"(?i:(?:ngừng|tạm dừng|đình chỉ) (?:dùng|sử dụng) (?:kết luận|phiếu)) "
+                                r"([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*)(?i: (?:cho )?(?:tới|đến) khi "
+                                r"(?:có xác minh|được xác minh))", clause.strip(" ,:"))
+        if explicit:
+            name = norm(explicit[1])
+            targets[name] = eligible.get(name, explicit[1])
+        else:
+            for name, original in eligible.items():
+                if re.search(r"(?<![\w-])" + re.escape(name) + r"(?![\w-])", norm(clause)):
+                    targets[name] = original
+    return list(targets.values()), [label for name, label in targets.items() if name not in eligible]
+
+
 def mixed_reading_issue(row, reading, exact, readings, mark, dispute_lines):
     """Resolve a mixed paper only against independent signed readings of this scope."""
     amount, symbol = reading.group(3, 4)
     written_unit = {"ml": "mL", "l": "L"}.get(symbol, symbol)
     quote = f"{amount.replace('.', ',')} {written_unit}"
     ref = source_reference(row)
+    cell = row["raw_value"]
+    if number(cell) is None:
+        content = f"ghi “{cell}”" if cell.strip() else "trống"
+        unit = row["raw_unit"].strip()
+        unit_note = f"ghi {unit}" if unit else "trống"
+        field_evidence = f"ô giá trị {content}, cột đơn vị {unit_note} [{ref}]"
+    else:
+        field_evidence = f"trường giá trị {documented_value(row)}"
     both = f"dung tích và khối lượng được ghi chung bằng một giá trị ({written_unit}) nên chưa thể báo dung tích"
     missing = [name for key, name in (("revision", "revision"), ("locator", "vị trí dòng"))
                if not usable_reference(row[key])]
@@ -1928,33 +1960,42 @@ def mixed_reading_issue(row, reading, exact, readings, mark, dispute_lines):
         reasons.append("thiếu " + " và ".join(missing) + " để kiểm đúng dòng nguồn")
     if not readings and reasons:
         reasons.append("phiếu ghi chung dung tích và khối lượng, còn thiếu dòng ký riêng cho dung tích")
-    # A corroborating mixed form does not add another measurement to an existing dispute.
-    if len(values) > 1 and exact and value in values and not missing:
+    if dispute_lines is not None and exact and value in values and not missing:
+        matches = ", ".join(r["source_id"] for v, r, _, _ in readings if v == value)
+        dispute_lines.append(f"dòng gộp {documented_value(row)} trùng {matches} sau quy đổi "
+                             "nhưng không xác nhận riêng dung tích")
         return both, "", ""
     if dispute_lines is not None:
-        dispute_lines.append(f"trường giá trị {documented_value(row)}, dòng ký ghi {quote}")
-    reconcile = (f"đối chiếu trường giá trị {documented_value(row)} và trích đoạn ký ghi {quote}"
+        dispute_lines.append(f"{field_evidence}, dòng ký ghi {quote}")
+    reconcile = (f"đối chiếu {field_evidence} và trích đoạn ký ghi {quote}"
                  + (f" với {independent}" if independent else "")
                  + "; xác minh dòng nào đo riêng dung tích, phân xử mọi sai khác và chốt giá trị, đơn vị, "
                    "revision và vị trí nguồn đã ký được dùng trước khi báo")
     if not exact:
-        # Restrict name matching to the qualification after the observed amount.
-        # A paper's own heading or the product name cannot put a different reading on hold.
-        tail = norm(row["excerpt"]).partition(reading.string[:reading.end(4)])[2]
-        references = [r["source_id"] for _, r, _, _ in readings
-                      if re.search(r"(?<![\w-])" + re.escape(norm(r["source_id"])) + r"(?![\w-])", tail)]
-        restricted = re.search(r"\b(?:ngừng|đình chỉ|tạm dừng|chưa được|xác minh|kiểm tra)\b", tail)
+        references, named_missing = restricted_readings(row, reading, readings)
         promise = ""
-        if references and restricted:
+        if references:
             target = ", ".join(references)
             why = f"có chỉ thị yêu cầu xác minh trước khi dùng kết luận {target}"
             check = "đối soát chênh lệch và " if differences else ""
             promise = (f"Tôi chỉ báo số sau khi Catalog {check}xác nhận {target} được dùng lại hoặc có phiếu thay thế "
                        "đã ký đúng phạm vi và đủ quyền dùng số cho ngày anh/chị hỏi.")
-            against = f" với {independent}" if dispute_lines is None else ""
+            against = f" với {independent}" if independent and dispute_lines is None and not named_missing else ""
             task = (f"đối chiếu chỉ thị trên {ref}{against}; xác nhận bằng văn bản rằng {target} "
                     "được dùng lại sau xác minh hoặc xác nhận phiếu đo thay thế đã ký, hiện hành, "
                     "đúng vạch, cấu hình và đợt; ghi giá trị, đơn vị, revision và vị trí của nguồn được chọn")
+            if named_missing:
+                why = (f"chỉ thị ngừng dùng kết luận {target} cho đến khi xác minh; "
+                       f"hồ sơ còn thiếu dòng đo riêng hợp lệ của {', '.join(named_missing)}")
+                restricted_source = target if len(references) == 1 else "một trong các kết luận bị dừng"
+                chosen = target if len(references) == 1 else "kết luận đã chọn"
+                task = (f"kiểm chỉ thị trên {ref} về {target}; chọn dòng ký riêng cho dung tích đúng vạch, cấu hình và đợt. "
+                        f"Nếu dùng {restricted_source}, lấy dòng đã ký và xác nhận bằng văn bản rằng {chosen} được dùng lại; "
+                        "nếu dùng nguồn thay thế, xác nhận dòng thay thế đã ký, hiện hành, đúng phạm vi. "
+                        "Ghi giá trị, đơn vị, revision và vị trí của nguồn được chọn")
+                if len(references) > 1:
+                    promise = ("Tôi chỉ báo số sau khi Catalog xác minh kết luận được chọn đã được phép dùng lại "
+                               "hoặc có nguồn thay thế đã ký đúng phạm vi, cùng quyền dùng số cho ngày anh/chị hỏi.")
         else:
             why = "có ghi chú chưa xác minh ảnh hưởng đến việc dùng số đo"
             task = (f"làm rõ phạm vi và hiệu lực của ghi chú trên {ref}; xác nhận phiếu đo đã ký được dùng "
@@ -1970,7 +2011,7 @@ def mixed_reading_issue(row, reading, exact, readings, mark, dispute_lines):
         task = (f"đối chiếu {ref}, xác minh giá trị nào thuộc dung tích và lấy dòng đo đã ký "
                 f"ghi riêng giá trị, đơn vị, revision và vị trí cho vạch {mark}")
         if reasons:
-            task = (f"đối chiếu trường giá trị {documented_value(row)} với dòng ký ghi {quote}, "
+            task = (f"đối chiếu {field_evidence} với dòng ký ghi {quote}, "
                     + ("bổ sung " + " và ".join(missing) + ", " if missing else "") + "rồi " + task)
         return (", đồng thời ".join(reasons) if reasons else both), task, ""
     locate = " và ".join(missing)
@@ -2129,6 +2170,7 @@ def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day,
     work = [task for _, task in issues if task]
     outside = []
     followup = ""
+    permission_work = ""
     if not grants:
         limit = f"sau lệnh {barrier[1]['source_id']} {barrier[2]}" if barrier else "sau lệnh dừng áp dụng"
         condition = f"quyền dùng lại số đo đúng vạch {mark}, đợt {batch.upper()}, cấu hình {setup}, có hiệu lực {limit} tại {display_day}"
@@ -2162,13 +2204,13 @@ def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day,
             if len(scope) == 3 and scope[2] != setup and norm(row["field"]) == "quyền dùng lại số đo":
                 outside.append(f"{source_reference(row)} (ghi cấu hình {scope[2]})")
         if need:
-            work.append(f"bổ sung {need} và đối chiếu điều khoản để xác nhận {condition}")
+            permission_work = f"bổ sung {need} và đối chiếu điều khoản để xác nhận {condition}"
             reasons.append(f"Riêng {display_day}, Sales còn thiếu {need} để xác minh quyền báo số ở vạch {mark}.")
             followup = f"Catalog sẽ đối chiếu điều khoản mở lại cho {display_day} trước khi Sales báo số."
             if separate_tickets:
                 followup = f"Riêng {display_day}, Catalog sẽ đối chiếu {need} để xác nhận quyền báo số ở vạch {mark}."
         else:
-            work.append(f"xác nhận văn bản cấp {condition}")
+            permission_work = f"xác nhận văn bản cấp {condition}"
             if last_expiry and not followup:
                 _, source, first, last = last_expiry
                 if not any(source == cited for _, _, cited, _ in verified_periods):
@@ -2190,7 +2232,10 @@ def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day,
             order = f" sau lệnh {barrier[1]['source_id']}" if barrier else ""
             followup = (f"Sales chỉ báo số cho {display_day} khi Catalog xác minh được cả phiếu đo đã ký đúng vạch "
                         f"{mark}, cấu hình {setup}, đợt {batch.upper()} và quyền dùng số đo{order} còn hiệu lực cho ngày đó.")
-    action = f"{subject}. Catalog cần " + " và ".join(work) + "."
+    steps = " và ".join(work)
+    if permission_work:
+        steps = (steps + ". Trước khi Sales báo số, Catalog phải " if steps else "") + permission_work
+    action = f"{subject}. Catalog cần " + steps + "."
     if claim:
         action += " Phiếu đo đúng phạm vi đã có."
     elif grants:
@@ -2202,7 +2247,7 @@ def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day,
         if excluded_reads:
             action += " Phiếu đo đã loại: " + "; ".join(excluded_reads) + "."
     claims, gaps = gap("catalog_owner", " ".join(reasons), action,
-                       f"Sales chỉ được báo {subject} sau khi Catalog " + " và ".join(work) + ".")
+                       f"Sales chỉ được báo {subject} sau khi Catalog " + steps + ".")
     if followup or promises:
         gaps[0][1]["customer_followup"] = " ".join(filter(None, [*promises, followup]))
     if mark_checks is not None:
@@ -2605,7 +2650,8 @@ def component_fact_bound(row, component):
     value = norm((row["raw_value"]+" "+row["raw_unit"]).strip())
     prefix = re.escape(component)
     if norm(row["field"]).startswith("màu "):
-        pattern = prefix + r" (?:có (?:mặt|phần) (?:hướng|quay) [\w -]+ )?(?:có )?màu " + re.escape(value)
+        surface = r"có (?:(?:mặt|phần) (?:hướng|quay) [\w -]+|mặt (?:trên|dưới|trong|ngoài)) "
+        pattern = prefix + r" (?:" + surface + r")?(?:có )?màu " + re.escape(value)
         if re.search(r"\b(?:không|chưa|trừ)\b",re.split(r"[.;!?]",norm(row["excerpt"]),maxsplit=1)[0]):
             return False
     else:
