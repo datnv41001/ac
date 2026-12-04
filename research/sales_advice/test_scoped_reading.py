@@ -186,6 +186,11 @@ class ScopedReadingTests(unittest.TestCase):
                         if profile in ("wrong_dimension","near","wrong_mark","wrong_setup","future_measure","missing_locator"):
                             self.assertNotIn("xác nhận văn bản",act["action"])
                             self.assertIn("DM",act["action"])
+                            self.assertIn("Quyền dùng lại đúng phạm vi đã có.",act["action"])
+                        if profile == "wrong_mark":
+                            self.assertIn("vạch xả men",act["action"])
+                        if profile == "wrong_setup":
+                            self.assertIn(OTHER,act["action"])
                         if profile == "permit_missing_locator":
                             for word in ("vị trí", "CH", "TG", "5 tháng 11"):
                                 self.assertIn(word,act["resume_condition"])

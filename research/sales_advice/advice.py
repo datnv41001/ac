@@ -1875,8 +1875,8 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
         issues.append(("Có thêm phiếu đo cùng phạm vi", "so bản đã làm rõ với " + "; ".join(documented_value(r) for r in readings)))
     elif not rejected and not valid:
         why = "; ".join(f"Phiếu {r['source_id']} {note}" for r, note in elsewhere) or "Thiếu kết luận đo hiện hành"
-        refs = "; ".join(source_reference(r) for r, _ in elsewhere)
-        issues.append((why, f"lấy phiếu đo đã ký đúng {subject}, ghi giá trị, đơn vị, revision và vị trí"
+        refs = "; ".join(f"{source_reference(r)} ({note})" for r, note in elsewhere)
+        issues.append((why, "lấy phiếu đo đã ký đúng vạch và cấu hình nêu trên, ghi giá trị, đơn vị, revision và vị trí"
                        + (f"; phiếu đã kiểm: {refs}" if refs else "")))
     if issues:
         return None, issues
@@ -1942,6 +1942,10 @@ def dated_volume(q, rows, header, setup, mark, batch, day):
     if issues and not grants:
         reasons.append("Tôi chỉ báo lại khi cả kết luận đo đã xác minh và quyền mở lại đều đủ.")
     action = f"{subject}. Catalog cần " + " và ".join(work) + "."
+    if claim:
+        action += " Phiếu đo đúng phạm vi đã có."
+    elif grants:
+        action += " Quyền dùng lại đúng phạm vi đã có."
     if refs.strip("; "):
         action += " Căn cứ: " + refs.strip("; ") + "."
     return gap("catalog_owner", " ".join(reasons), action,
