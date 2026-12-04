@@ -1,5 +1,7 @@
 # AMC · Lộ trình phát triển và điểm tiếp quản
 
+**Sau review MN-53.** Reviewer sẽ chấm tám câu mục tiêu, các điều kiện báo lại đổi trên đầu vào cũ và các ca DEV của AR-68. Ưu tiên xem phiếu giao có phân biệt rõ ô số và dòng ký của cùng nguồn, xác thực đúng dòng đã ký, loại nguồn hết hiệu lực và giữ quyền theo ngày trong một lời hẹn. [Task nghiên cứu](../research/sales_advice/SIGNED-RECORD.md).
+
 **Sau review ZT-46 và XQ-39.** Bước kế tiếp là chấm mười câu cần sửa và các đối chứng MN-53 dựa trên first return của [candidate nghiên cứu](../research/sales_advice/READING-FOLLOWUP.md). Kiểm riêng Catalog nhận đúng dòng đã ký khi thiếu revision, có thể phân xử chênh lệch trong một lần, và Sales giải thích quyền theo ngày hết hạn.
 
 **Sau review ZT-46.** Bàn giao 14 câu đã có nhận xét và các đối chứng XQ-39 trên [candidate nghiên cứu](../research/sales_advice/REVIEW-BASIS.md). Reviewer chấm riêng khả năng trả khách ngay, việc Catalog phải làm và điều kiện cho phép Sales báo lại; đặc biệt kiểm ca phiếu gộp thiếu revision, quyền theo ngày đang chờ rà soát và hai việc có đích chưa rõ. Chờ kết quả độc lập trước quyết định kế tiếp.
