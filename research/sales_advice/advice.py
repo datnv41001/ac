@@ -2572,9 +2572,16 @@ def signed_reconciliation(readings, *, conditional=False):
             + conclusion + " một dòng hiện hành đúng phạm vi, ghi giá trị, đơn vị, revision và vị trí")
 
 
+PENDING_READING_CONDITION = re.compile(
+    r"(?:chờ|đang chờ|cần) (?:xác minh|xác nhận|kiểm tra) "
+    r"(?:điều kiện (hiệu chuẩn)(?: riêng)? (?:của|cho) cấu hình(?: này)?|"
+    r"(niêm phong)(?: riêng)? (?:của|cho) (?:lô|đợt)(?: hàng)?(?: này)?)"
+)
+
+
 def dispute_controls(mixed_notes, bases, readings):
     """Bind each instruction to a source. Unrecognised or ambiguous document types stay in full review."""
-    stops, reviews, questions, calibration = {}, {}, [], []
+    stops, reviews, questions, conditions = {}, {}, [], {}
     reading_ids = {r["source_id"] for r in readings}
     for row, _, notes in mixed_notes:
         if notes is None:
@@ -2589,10 +2596,13 @@ def dispute_controls(mixed_notes, bases, readings):
             if step != "xác nhận đã rà soát trước khi dùng" or norm(doc["field"]) != "quyền dùng lại số đo":
                 return None
             reviews.setdefault(doc["source_id"], []).append(ref)
-        if other and all(re.fullmatch(r"(?:chờ|đang chờ|cần) (?:xác minh|xác nhận|kiểm tra) điều kiện hiệu chuẩn"
-                                      r"(?: riêng)? (?:của|cho) cấu hình(?: này)?", norm(clause)) for clause in other):
-            calibration.append(row)
-        elif other:
+        if other:
+            matched = [PENDING_READING_CONDITION.fullmatch(norm(clause)) for clause in other]
+            if all(matched):
+                for condition in matched:
+                    kind = condition[1] or condition[2]
+                    conditions.setdefault(kind, {})[row["source_id"]] = row
+                continue
             scope = REVIEW_SCOPE.fullmatch(other[-1])
             if len(other) != 2 or not PENDING_RECORD_REVIEW.fullmatch(norm(other[0])) or not scope or not scope[2]:
                 return None
@@ -2601,30 +2611,39 @@ def dispute_controls(mixed_notes, bases, readings):
                 return None
             questions.append((scope[1], row))
     if questions or stops:
-        return stops, reviews, questions, calibration
+        return stops, reviews, questions, conditions
     return None
 
 
-def reinstatement_followup(valid, available, stops, calibration, foreign, permit, setup, batch):
-    """The day-specific permit is valid already. Identify the outstanding reading evidence."""
+def reinstatement_followup(valid, available, stops, conditions, foreign, permit, setup, batch):
+    """Resolve the reading independently of whether the caller has a usable permit."""
     readings = {row["source_id"]: row for _, row, _, _ in valid}
     orders = {name: " và ".join(dict.fromkeys(source_reference(row) for row in rows)) for name, rows in stops.items()}
     stopped_ids = " và ".join(stops)
     issuers = " và ".join(dict.fromkeys(row["source_id"] for rows in stops.values() for row in rows))
     notice = f"{issuers} đang dừng dùng {stopped_ids}."
-    authority = permit["source_id"]
-    if calibration:
+    authority = permit["source_id"] if permit else "quyền đủ điều kiện cho ngày hỏi"
+    if conditions:
         if len(available) != 1 or len(stops) != 1:
             return None
         free = available[0][1]
         name = free["source_id"]
-        origins = " và ".join(dict.fromkeys(source_reference(row) for row in calibration))
-        notice += f" Catalog cần làm rõ điều kiện hiệu chuẩn khi {setup} có áp dụng cho dòng {name} hay không."
-        task = (f"làm rõ điều kiện hiệu chuẩn trên {origins} đối với cấu hình {setup} và {source_reference(free)}. "
-                f"Nếu điều kiện không áp dụng cho {name} hoặc Catalog đã xác nhận {name} đã đáp ứng điều kiện, "
-                f"dùng dòng {name} với {authority}. Nếu chọn {stopped_ids}, cần văn bản cho dùng lại theo "
-                f"{orders[stopped_ids]} và xử lý điều kiện hiệu chuẩn áp dụng cho dòng được chọn")
-        promise = "Tôi sẽ báo khi Catalog xác nhận dòng đo được chọn đủ điều kiện hiệu chuẩn và được phép dùng"
+        labels = {"hiệu chuẩn": "điều kiện hiệu chuẩn", "niêm phong": f"niêm phong đợt {batch.upper()}"}
+        subject = " và ".join(labels[k] for k in sorted(conditions))
+        sources = " và ".join(labels[k] + " trên " + " và ".join(source_reference(row) for row in conditions[k].values())
+                              for k in sorted(conditions))
+        notice += f" Catalog cần làm rõ {subject} khi {setup} có áp dụng cho dòng {name} hay không."
+        gate = (f"Nếu điều kiện không áp dụng cho {name} hoặc Catalog đã xác nhận {name} đã đáp ứng điều kiện, "
+                f"dùng dòng {name} với {authority}" if len(conditions) == 1 else
+                f"Với từng yêu cầu, xác nhận yêu cầu đó không áp dụng cho {name} hoặc {name} đã đáp ứng. "
+                f"Khi tất cả yêu cầu áp dụng đều đạt, dùng dòng {name} với {authority}")
+        task = (f"làm rõ {sources} đối với cấu hình {setup} và {source_reference(free)}. "
+                f"{gate}. Nếu chọn {stopped_ids}, cần văn bản cho dùng lại theo "
+                f"{orders[stopped_ids]} và xử lý {subject} áp dụng cho dòng được chọn")
+        compare_when = f"{stopped_ids} đã được mở lại, hai dòng cùng đủ điều kiện và số vẫn lệch"
+        promise = ("Tôi sẽ báo khi Catalog xác nhận dòng đo được chọn đủ điều kiện hiệu chuẩn và được phép dùng"
+                   if set(conditions)=={"hiệu chuẩn"} else
+                   f"Tôi sẽ báo khi Catalog làm rõ {subject} và xác nhận dòng đo được chọn đủ điều kiện sử dụng")
     else:
         holds = "; ".join(f"{source_reference(readings[name])} theo {origin}" for name, origin in orders.items())
         excluded = "; ".join(f"{source_reference(row)} ({reason}, khác đợt {batch.upper()} đang hỏi)" for row, reason in foreign)
@@ -2634,31 +2653,45 @@ def reinstatement_followup(valid, available, stops, calibration, foreign, permit
         if foreign:
             outside = "; ".join(f"{row['source_id']} {reason}" for row, reason in foreign)
             notice += f" {outside}, khác đợt {batch.upper()} đang hỏi."
-        if len({value for value, _, _, _ in valid}) > 1:
+        compare_when = f"các dòng {stopped_ids} cùng được dùng lại và vẫn lệch"
+        if len({value for value, _, _, _ in valid}) > 1 and (permit or len(valid) != 2):
             task += f". Chỉ khi các dòng {stopped_ids} cùng được dùng lại và vẫn lệch mới đối soát một lần trước khi báo"
         promise = "Tôi sẽ báo khi có văn bản cho dùng lại dòng được chọn hoặc có một dòng độc lập đã ký đúng phạm vi"
-    task += (f". Chốt giá trị, đơn vị, revision và vị trí của dòng đủ điều kiện với quyền "
-             f"{source_reference(permit)} đã có cho ngày hỏi")
-    return notice + f" Quyền {authority} đã đủ", task, promise
+    if (conditions or not permit) and len(valid) == 2 and valid[0][0] != valid[1][0]:
+        difference = fmt(abs(valid[0][0] - valid[1][0]) / SCALES["ml"][1]).replace(".", ",")
+        task += (f". Chỉ khi {compare_when} mới đối soát một lần {documented_value(valid[0][1])} "
+                 f"với {documented_value(valid[1][1])} (lệch {difference} mL)")
+    task += ". Chốt giá trị, đơn vị, revision và vị trí của dòng đủ điều kiện"
+    if permit:
+        task += f" với quyền {source_reference(permit)} đã có cho ngày hỏi"
+        notice += f" Quyền {authority} đã đủ"
+    else:
+        if not conditions:
+            notice += " Cần văn bản cho dùng lại dòng được chọn hoặc một dòng độc lập đã ký."
+        promise = "Tôi sẽ báo khi có cả dòng dung tích đủ điều kiện sử dụng và quyền báo số đúng phạm vi"
+    return notice.rstrip("."), task, promise
 
 
 def scoped_volume_dispute(valid, controls, permits, grant_reviews, trace_repairs, unbound_reviews,
                           customer_review, target, subject, clearance, elsewhere, setup, batch):
-    stops, reviews, questions, calibration = controls
+    stops, reviews, questions, conditions = controls
     readings = [line[1] for line in valid]
     available = [line for line in valid if line[1]["source_id"] not in stops]
     for name, source in unbound_reviews:
         reviews.setdefault(name, []).append(source)
     independent = grant_reviews.keys() - reviews.keys()
     foreign = [(row, reason) for row, reason in elsewhere if reason.startswith("ghi đợt ")]
-    if stops and independent and not questions and (calibration or (not available and (len(stops) > 1 or foreign))):
-        result = reinstatement_followup(valid, available, stops, calibration, foreign, permits[min(independent)], setup, batch)
+    if stops and not questions and (conditions or (not available and (len(stops) > 1 or foreign))):
+        permit = permits[min(independent)] if independent else None
+        result = reinstatement_followup(valid, available, stops, conditions, foreign, permit, setup, batch)
         if result:
             why, task, promise = result
+            if not permit:
+                customer_review["pending_reading_grant"] = reviews
             customer_review.update(dispute_notice=why, dispute_followup=promise, routed_review=True)
             customer_review.pop("cell_checks", None)
             return None, [(why, task)], []
-    if calibration or len({line[0] for line in valid}) < 2:
+    if conditions or len({line[0] for line in valid}) < 2:
         return None
     # Without an identified permit review, a bare stop alone does not settle
     # the prior dispute. Two named stops may leave a third independent reading.
@@ -3170,6 +3203,34 @@ def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day,
             reading_ids = ", ".join(claim["source_ids"])
             followup = (f"Dòng đo {reading_ids} đã đủ. Tôi sẽ báo theo dòng này khi Catalog xác nhận "
                         f"quyền dùng số đúng vạch cho {display_day}{stop}.")
+    if "pending_reading_grant" in customer_review:
+        reviews = customer_review["pending_reading_grant"]
+        if grants:
+            steps = []
+            for row in grants:
+                name = row["source_id"]
+                origins = " và ".join(dict.fromkeys(reviews[name]))
+                steps.append(f"nếu chọn {source_reference(row)}, hoàn tất rà soát {name} theo {origins}")
+            permission_work = ("xử lý riêng quyền báo số: " + "; ".join(steps) +
+                               ". Hoặc dùng một quyền thay thế đã xác minh " + clearance)
+            options = " hoặc ".join(
+                f"rà soát {row['source_id']} theo " + " và ".join(dict.fromkeys(
+                    ref.partition(" · ")[0] for ref in reviews[row["source_id"]])) for row in grants
+            )
+            permission_notice = f"Nếu chọn quyền hiện có, Catalog cần {options}"
+        else:
+            # effective_releases already evaluated date, mark, lot, and the latest
+            # stop. Reuse its specific exclusions in the two standalone fields.
+            denied = [f"{row['source_id']} {excluded[row['source_id']]}" for row in docs
+                      if norm(row["field"]) == "quyền dùng lại số đo" and row["source_id"] in excluded]
+            if need:
+                denied.append(f"còn thiếu {need}")
+            permission_notice = ". ".join(denied) or detail.strip(".") or "Chưa có văn bản mở lại đúng phạm vi"
+            if denied:
+                permission_work += ". Căn cứ loại hoặc cần bổ sung: " + ". ".join(denied)
+            if barrier:
+                permission_notice = permission_notice.replace(source_reference(barrier[1]), barrier[1]["source_id"])
+        customer_review["dispute_notice"] += ". " + permission_notice.rstrip(".")
     refs = "; ".join(source_reference(r) + (f" ({excluded[r['source_id']]})" if r["source_id"] in excluded else "") for r in docs)
     if claim:
         refs += "; " + "; ".join(source_reference(r) for r in rows if r["source_id"] in claim["source_ids"])

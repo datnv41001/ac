@@ -1,5 +1,7 @@
 # AMC · Lộ trình phát triển và điểm tiếp quản
 
+**Sau review FW-62.** Nhận điểm ba trường của hai câu RT-84, 16 câu FW-62 và bộ DEV LK-83 sau khi khóa first return. Kiểm riêng nhánh một dòng được dùng, hai dòng lệch khi cùng đủ điều kiện, quyền theo ngày và phạm vi của từng yêu cầu kỹ thuật. [Task](../research/sales_advice/CONDITIONAL-READING.md).
+
 **Sau review RT-84.** Kiểm liệu Sales và Catalog có phân biệt được quyền đã có với dòng đo còn bị dừng, loại đúng đợt ngoài phạm vi và xử lý điều kiện hiệu chuẩn trước khi báo số. Đọc điểm độc lập cho sáu câu RT-84 và các cặp DEV FW-62 trước khi quyết định revision tiếp theo. [Task](../research/sales_advice/READING-REINSTATEMENT.md).
 
 **Sau review AG-91.** Kiểm việc dành cho Catalog khi một dòng bị dừng nhưng vẫn có một dòng độc lập. Kiểm riêng câu hỏi chưa rõ về phạm vi và trường hợp phải có văn bản mới được dùng lại nguồn. Bộ DEV RT-84 tách quyền mở lại còn thiếu, quyền đã có, quyền đi kèm rà soát, và kiểm cả tác động khi đảo vị trí chứng từ. Đọc phiếu điểm reviewer trước khi chọn revision tiếp theo. [Phạm vi](../research/sales_advice/DISPUTE-SCOPE.md).
