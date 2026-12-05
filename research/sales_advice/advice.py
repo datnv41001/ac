@@ -1323,7 +1323,7 @@ def excluded_permit_references(records, barrier, batch, as_of, mark, setup):
     return references
 
 
-def effective_releases(documents, batch, as_of, mark, setup, signed_stops, *, expired_periods=None):
+def effective_releases(documents, batch, as_of, mark, setup, signed_stops, *, expired_periods=None, trace_repairs=None):
     """Require an affirmative, in-scope release later than every applicable stop."""
     stops = list(signed_stops)
     exclusions = {}
@@ -1435,6 +1435,8 @@ def effective_releases(documents, batch, as_of, mark, setup, signed_stops, *, ex
                 if usable_reference(row["locator"]):
                     citation.append(row["locator"])
                 need = f"{what} trên văn bản {row['source_id']} ({', '.join(citation)})"
+                if trace_repairs is not None:
+                    trace_repairs[row["source_id"]] = need
                 exclusions[row["source_id"]] = f"{start}, thiếu {what}"
                 # One otherwise applicable permit suffices. Prefer fewer missing fields, then the newest.
                 incomplete.append((len(missing), -begins.toordinal(), row["source_id"], need))
@@ -1931,7 +1933,7 @@ def pending_review(notes, own, bases):
     return None
 
 
-def mixed_note_requirements(row, reading, readings, bases):
+def mixed_note_requirements(row, reading, readings, bases, *, unbound_reviews=None):
     """Keep signed-line location requests separate from orders restricting a source."""
     excerpt = " ".join(unicodedata.normalize("NFC", row["excerpt"]).split())
     observation = re.search(re.escape(reading.string[:reading.end(4)]), excerpt, re.I)
@@ -1963,6 +1965,10 @@ def mixed_note_requirements(row, reading, readings, bases):
                     directed.extend(("xác nhận đã rà soát trước khi dùng", src) for src in affected)
                     continue
                 if norm(target) in {"này", norm(row["source_id"])} or distinct_document_code(target):
+                    if (unbound_reviews is not None and distinct_document_code(target)
+                            and norm(target) not in {"này", norm(row["source_id"])}):
+                        # A named paper absent today may be the permit supplied on follow-up.
+                        unbound_reviews.append((target, source_reference(row)))
                     other_notes.pop()
                     detached_review = True
                     continue
@@ -2416,14 +2422,35 @@ def optional_mixed_check(row, reading, mass_lines):
             + f" trên {source_reference(row)} trước khi so với ô của {ids}. Chỉ chốt theo dòng đo riêng đã ký.")
 
 
-def signed_basis_review(signed, mixed_notes, grants, permission, clearance):
+def permit_routes(permits, trace_repairs, reviews, *, pending_scope=False):
+    """Offer one verifiable path per permit. All instructions on the selected path apply."""
+    routes = []
+    for name, row in sorted(permits.items()):
+        steps = []
+        if name in trace_repairs:
+            steps.append(f"bổ sung và xác thực {trace_repairs[name]}")
+        if name in reviews:
+            origins = " và ".join(dict.fromkeys(reviews[name]))
+            steps.append(f"rà soát {name} theo {origins} trước khi dùng, kể cả khi đổi nguồn đo")
+        if steps:
+            routes.append(f"dùng {source_reference(row)} sau khi " + " và ".join(steps))
+        else:
+            routes.append(f"dùng {source_reference(row)}" + ("" if pending_scope else " đã đủ quyền"))
+        if pending_scope:
+            routes[-1] += f" (chỉ rà soát {name} nếu chính quyền này thuộc phạm vi đã xác nhận)"
+    return " hoặc ".join(routes)
+
+
+def signed_basis_review(signed, mixed_notes, permits, trace_repairs, permission, clearance):
     """Resolve the note's scope before asking for work on a reading or a permit."""
     sid = signed["source_id"]
+    grants = [name for name in permits if name not in trace_repairs]
     permit = ", ".join(grants)
     checks, reasons = [], []
     ambiguous = False
     measurement_stopped = False
-    grant_checks = []
+    grant_checks = {}
+    scope_checks = []
     for source, _, notes in mixed_notes:
         if notes is None or notes == ([], False, [], [], True):
             continue
@@ -2440,9 +2467,9 @@ def signed_basis_review(signed, mixed_notes, grants, permission, clearance):
                           "vị trí và đúng phạm vi")
         for step, doc in directed:
             name = doc["source_id"]
-            if step != "xác nhận đã rà soát trước khi dùng" or name not in grants:
+            if step != "xác nhận đã rà soát trước khi dùng" or name not in permits:
                 return None
-            grant_checks.append(name)
+            grant_checks.setdefault(name, []).append(ref)
             reasons.append(f"{origin} yêu cầu rà soát quyền {name} trước khi báo")
             checks.append(f"xác nhận đã rà soát {source_reference(doc)} theo {ref} và quyền còn hiệu lực cho ngày hỏi, "
                           f"kể cả khi đổi nguồn đo mà vẫn dùng {name}")
@@ -2455,12 +2482,40 @@ def signed_basis_review(signed, mixed_notes, grants, permission, clearance):
             ambiguous = True
             note = f"“{scope[1]}?”" if named_question else "phạm vi điều khoản"
             reasons.append(f"ghi chú {note} trên {origin} chưa xác định rõ chứng từ phải rà soát")
+            scope_checks.append(f"làm rõ {note} trên {ref}")
             checks.append(f"làm rõ {note} trên {ref} trước khi giao rà soát. Nếu cả dòng đo {sid} và quyền {permit} "
                           f"đều ngoài phạm vi, báo ngay theo {sid} và {permission}")
         if not (stops or directed or other):
             return None
     if not checks or (ambiguous and (measurement_stopped or grant_checks)):
         return None
+    if len(permits) > 1 and not measurement_stopped:
+        alternatives = permit_routes(permits, trace_repairs, grant_checks, pending_scope=ambiguous)
+        choices = " hoặc ".join(grants)
+        if ambiguous:
+            why = ". ".join(reason[0].upper() + reason[1:] for reason in reasons)
+            task = (" và ".join(scope_checks) + f" trước khi giao việc. Nếu dòng {source_reference(signed)} "
+                    f"ngoài phạm vi, dùng ngay dòng đó với một quyền đã đủ và ngoài phạm vi. "
+                    f"Nếu dòng đo bị ràng buộc, xác minh trước khi dùng hoặc chọn dòng đo riêng độc lập đã ký "
+                    f"đúng phạm vi. Với quyền, chọn một đường: {alternatives}")
+            pairs = " hoặc ".join(f"{sid}/{name}" for name in grants)
+            promise = (f"Sau khi rõ phạm vi, tôi sẽ báo ngay theo {pairs} nếu cả dòng đo và quyền của cặp đó đều "
+                       "ngoài phạm vi rà soát. Nếu còn ràng buộc, tôi chờ xác minh phần liên quan của cặp được chọn.")
+            if len(grants) == 2:
+                first, second = grants
+                task += (f". Nếu chỉ {second} bị ràng buộc, báo theo {sid}/{first}. "
+                         f"Nếu chỉ {first} bị ràng buộc, báo theo {sid}/{second}")
+        else:
+            why = (reasons[0][0].upper() + reasons[0][1:] if len(grant_checks) == 1 else
+                   f"Dòng đo {sid} đã đủ; cần hoàn tất rà soát cho một quyền được chọn")
+            task = f"dùng dòng đã ký {source_reference(signed)} với một quyền: {alternatives}"
+            if len(grants) == 1:
+                promise = f"Dòng đo {sid} đã đủ. Tôi sẽ báo theo {sid} khi Catalog xác nhận đã rà soát và có thể dùng quyền {permission}."
+            else:
+                promise = (f"Tôi sẽ báo theo {sid} khi Catalog chọn một quyền ({choices}) và hoàn tất "
+                           "việc rà soát của chính quyền ấy.")
+        task += f". Sales báo khi dòng đo và một quyền {clearance} đã được xác nhận"
+        return [(why, task)], [promise]
     if ambiguous:
         task = ("; ".join(checks) + f". Nếu dòng đo {source_reference(signed)} bị ràng buộc, xác minh trước khi dùng "
                 "hoặc chọn dòng dung tích riêng đã ký đúng phạm vi, đủ giá trị, đơn vị, revision và vị trí. "
@@ -2484,7 +2539,8 @@ def signed_basis_review(signed, mixed_notes, grants, permission, clearance):
 
 
 def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subject, *, permission_basis,
-                           authority_rows, grant_reviews, customer_review, alternative_grant_scope, cite_reading=False):
+                           authority_rows, grant_reviews, trace_repairs, customer_review, alternative_grant_scope,
+                           cite_reading=False):
     """Bind signed observations to the question before using either their quote or number."""
     valid, rejected, elsewhere, mixed_readings = [], [], [], []
     incomplete_lines = []
@@ -2600,7 +2656,9 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
         why, task, promise = incomplete_line_followup(incomplete_lines[0], None, None, permission_basis, customer_review)
         issues[0] = (why, task)
         promises.append(promise)
-    mixed_notes = [(row, reading, None if exact else mixed_note_requirements(row, reading, valid + incomplete_lines, bases))
+    unbound_reviews = []
+    mixed_notes = [(row, reading, None if exact else mixed_note_requirements(row, reading, valid + incomplete_lines, bases,
+                                                                            unbound_reviews=unbound_reviews))
                    for row, reading, exact in mixed_readings]
     # A signed mass and a mixed-quantity line are not competing signed volumes.
     # Keep restrictions on the selected reading or its grant in the usual adjudication path.
@@ -2637,10 +2695,27 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
          and all(step == review_step and norm(doc["field"]) == "quyền dùng lại số đo" for step, doc in notes[2]))
         for _, _, notes in mixed_notes)
     independent_permits = grant_reviews.keys() - directed_permits
+    permits = {r["source_id"]: r for r in authority_rows if r["source_id"] in grant_reviews or r["source_id"] in trace_repairs}
+    if solely_permits and len(values) > 1 and grant_reviews and (only_mass_gaps or not rejected):
+        origins = {}
+        for note_row, _, notes in mixed_notes:
+            for _, doc in notes[2] if notes else ():
+                origins.setdefault(doc["source_id"], []).append(source_reference(note_row))
+        ids = ", ".join(r["source_id"] for r in readings)
+        task = ("đối soát một lần các dòng dung tích riêng đã ký " + " và ".join(documented_value(r) for r in readings)
+                + ". Chốt một dòng hiện hành đúng phạm vi, ghi giá trị, đơn vị, revision và vị trí. "
+                + "Với quyền, " + permit_routes(permits, trace_repairs, origins))
+        customer_review.pop("cell_checks", None)
+        customer_review["routed_review"] = True
+        return None, [(f"Các dòng dung tích đã ký trên {ids} chưa thống nhất", task)], [
+            f"Tôi sẽ báo sau khi Catalog đối soát {ids}, chốt một giá trị có nguồn và xác nhận quyền dùng cho ngày hỏi."]
     if solely_permits and independent_permits and len(values) == 1 and (only_mass_gaps or not rejected):
-        customer_review["selected_permits"] = independent_permits
+        # All remaining permits passed admission. Cite one reproducible authorization.
+        customer_review["selected_permit"] = min(independent_permits)
         detached_notes = True
-    if only_mass_gaps and valid and not detached_notes and len(values) == 1:
+    permit_choice_only = (not rejected and len(permits) > 1 and
+                          all(not notes or not (notes[0] or notes[1]) for _, _, notes in mixed_notes))
+    if (only_mass_gaps or permit_choice_only) and valid and not detached_notes and len(values) == 1:
         # Equivalent independent readings can stand on their own when every order
         # names only a different reading. A grant restriction applies across readings.
         stops_only = all(notes is None or notes == ([], False, [], [], True)
@@ -2657,22 +2732,25 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
         grant_only_notes = all(
             notes is None or notes == ([], False, [], [], True) or (
                 notes[2] and not (notes[0] or notes[1] or notes[3])
-                and all(step == "xác nhận đã rà soát trước khi dùng" and doc["source_id"] in grant_reviews
+                and all(step == "xác nhận đã rà soát trước khi dùng" and doc["source_id"] in permits
                         for step, doc in notes[2])
             ) for _, _, notes in mixed_notes
         )
         if not detached_notes and (len(valid) == 1 or grant_only_notes) and permission_basis:
-            routed = signed_basis_review(readings[0], mixed_notes, grant_reviews, permission_basis, alternative_grant_scope)
+            routed = signed_basis_review(readings[0], mixed_notes, permits, trace_repairs, permission_basis,
+                                         alternative_grant_scope)
             if routed:
                 customer_review.pop("cell_checks", None)
                 customer_review["routed_review"] = True
                 return None, *routed
-    independent_line = bool(valid) and detached_notes and (only_mass_gaps or "selected_permits" in customer_review)
+    independent_line = bool(valid) and detached_notes and (only_mass_gaps or "selected_permit" in customer_review)
     if independent_line:
         issues.clear()
         customer_review.pop("cell_checks", None)
         if not permission_basis and len(values) == 1:
             customer_review["verified_basis"] = ", ".join(source_reference(r) for r in readings)
+    if unbound_reviews and not grant_reviews:
+        customer_review["conditional_permit_reviews"] = unbound_reviews
     primary_id = incomplete_lines[0][1]["source_id"] if single_incomplete else None
     shared_reviews = {r["source_id"] for r, _, notes in mixed_notes if notes
                       and any(step == review_step and src["source_id"] == primary_id for step, src in notes[2])}
@@ -2795,8 +2873,9 @@ def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day,
     docs = [r for r in rows if norm(r["field"]) in AUTHORITY_FIELDS and
             (len(scope_levels(r)) == 2 or scope_levels(r)[-1] == setup)]
     expired_periods = []
+    trace_repairs = {}
     grants, detail, excluded, barrier, need = effective_releases(docs, batch, day, mark, setup, [],
-                                                                 expired_periods=expired_periods)
+                                                                 expired_periods=expired_periods, trace_repairs=trace_repairs)
     permission = (", ".join(g["source_id"] for g in grants) + f" cho {display_day}") if grants else ""
     stop = f" sau lệnh {barrier[1]['source_id']} {barrier[2]}" if barrier else ""
     clearance = (f"đúng vạch {mark}, cấu hình {setup}, đợt {batch.upper()}, có hiệu lực{stop} "
@@ -2805,12 +2884,12 @@ def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day,
     customer_review = {}
     claim, issues, promises = dated_measurement_rows(rows, metric, mark, setup, batch, day, next(iter(targets), "ml"),
                                                      subject, permission_basis=permission, authority_rows=docs,
-                                                     grant_reviews=grant_reviews, customer_review=customer_review,
+                                                     grant_reviews=grant_reviews, trace_repairs=trace_repairs, customer_review=customer_review,
                                                      alternative_grant_scope=clearance,
                                                      cite_reading=bool(QUANTITY_ESTIMATE.search(q)))
     if grants and claim:
-        if "selected_permits" in customer_review:
-            grants = [g for g in grants if g["source_id"] in customer_review["selected_permits"]]
+        if "selected_permit" in customer_review:
+            grants = [g for g in grants if g["source_id"] == customer_review["selected_permit"]]
         claim["source_ids"].extend(g["source_id"] for g in grants)
         claim["text"] += " Số đo đã được mở lại theo " + ", ".join(g["source_id"] for g in grants) + "."
         return [claim], []
@@ -2869,6 +2948,11 @@ def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day,
             elif separate_tickets and barrier and not followup:
                 followup = (f"Catalog sẽ kiểm quyền dùng số đo ở vạch {mark} sau lệnh {barrier[1]['source_id']} "
                             f"cho {display_day} trước khi Sales báo lại.")
+    if claim and not grants and customer_review.get("conditional_permit_reviews"):
+        conditions = [f"nếu chọn {name}, rà soát {name} theo {source} trước khi dùng"
+                      for name, source in dict.fromkeys(customer_review["conditional_permit_reviews"])]
+        permission_work += ". Khi tìm được văn bản, " + "; ".join(conditions) + (
+            f". Hoặc dùng một văn bản quyền độc lập {clearance} cho dòng đo {', '.join(claim['source_ids'])}")
     refs = "; ".join(source_reference(r) + (f" ({excluded[r['source_id']]})" if r["source_id"] in excluded else "") for r in docs)
     if claim:
         refs += "; " + "; ".join(source_reference(r) for r in rows if r["source_id"] in claim["source_ids"])

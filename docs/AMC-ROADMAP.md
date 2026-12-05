@@ -1,5 +1,7 @@
 # AMC · Lộ trình phát triển và điểm tiếp quản
 
+**Sau review CK-82.** Kiểm từng đường báo lại khi một quyền đã đủ, một quyền thiếu vị trí hoặc revision, hai quyền đều cần rà hoặc có nhiều ghi chú trên cùng một quyền. Trên LS-67, kiểm thêm hai dòng độc lập lệch số và hiệu lực sau lệnh dừng mới. Chờ điểm reviewer cho cả ba trường trước khi chọn công việc tiếp theo. [Task và phạm vi DEV](../research/sales_advice/PERMIT-ROUTING.md).
+
 **Sau review JH-64 và BQ-75.** Chấm riêng lời khách, việc giao Catalog và điều kiện báo lại của mười câu cần chỉnh. Trên CK-82, kiểm liệu Sales có dùng ngay quyền độc lập còn hiệu lực, giữ số khi ghi chú chưa rõ và chỉ giao đối soát dòng dung tích bị lệch. Quyết định bước tiếp theo sau điểm reviewer. [Phép thử DEV](../research/sales_advice/PERMIT-CHOICE.md).
 
 **Sau review JH-64.** Kiểm xem Sales có thể làm theo điều kiện báo lại khi đọc riêng, và Catalog chỉ nhận phần thiếu của nguồn thực sự định dùng. Trên BQ-75 cần đối chiếu thêm ngày hết quyền, lệnh dừng mới, hai giá trị riêng bất đồng và ghi chú đồng thời ràng buộc cả dòng đo lẫn quyền. [Phạm vi DEV](../research/sales_advice/SIGNED-BASIS.md).

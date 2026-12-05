@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**AMC-SALES-PERMIT-ROUTING-01.** Reviewer yêu cầu chỉnh bảy hồ sơ CK-82 ở cả câu đơn và ghép. Xét riêng dòng dung tích và văn bản quyền thực sự định dùng ở ngày hỏi. Nếu chưa rõ đích rà thì làm rõ trước. Khi hai dòng dung tích riêng mâu thuẫn, giao một lần phân xử cả hai và ghi rõ quyền có thể dùng sau đó. Chấm 14 câu cũ cùng 48 câu DEV bình định lượng hồ in LS-67. [Task](research/sales_advice/PERMIT-ROUTING.md).
+
 **AMC-SALES-PERMIT-CHOICE-01.** Giao reviewer hai câu JH-64, tám câu BQ-75 và hai mươi hồ sơ DEV bình rót mực phủ CK-82, mỗi hồ sơ có hai dạng hỏi. Khi đọc riêng phiếu Catalog, kiểm xem phải xác minh dòng đo, quyền được chọn hay phạm vi của ghi chú trước. Đối chiếu cả trường hợp quyền thay thế có mặt và đủ hiệu lực sau lệnh dừng. [Task và kiểm thử](research/sales_advice/PERMIT-CHOICE.md).
 
 **AMC-SALES-SIGNED-BASIS-01.** JH-64 cần chỉnh 14 câu sau review e131443d. Khi NX đã đủ, điều kiện báo lại dẫn đúng dòng NX sau khi có quyền ngày hỏi. Catalog loại dòng sai đợt hoặc chỉ tra truy vết của chính dòng đã ký. Tách riêng chỉ thị WY về nguồn đo, văn bản mở lại và phạm vi còn là câu hỏi. Chấm các trường được sửa cùng DEV mới BQ-75, gồm nguồn thay thế tương đương và quyền dùng chung bị ràng buộc. [Task](research/sales_advice/SIGNED-BASIS.md).
