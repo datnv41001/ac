@@ -1,5 +1,7 @@
 # AMC · Lộ trình phát triển và điểm tiếp quản
 
+**Sau review LS-67.** Chấm riêng việc giao Catalog và câu Sales hẹn báo lại khi một chứng từ vừa treo kết luận đo vừa đặt câu hỏi về quyền. Với lệnh dừng mới hơn các quyền hiện hành, kiểm tra việc duy nhất còn thiếu theo ngày. Bộ DEV TR-59 có các đối chứng về văn bản mới đúng hoặc sai phạm vi, nguồn đo thực sự bất đồng và quyền thiếu truy vết. Mốc tiếp theo là đọc điểm reviewer trước khi chọn revision tiếp theo. [Phạm vi và tiêu chí](../research/sales_advice/READING-RELEASE.md).
+
 **Sau review CK-82.** Kiểm từng đường báo lại khi một quyền đã đủ, một quyền thiếu vị trí hoặc revision, hai quyền đều cần rà hoặc có nhiều ghi chú trên cùng một quyền. Trên LS-67, kiểm thêm hai dòng độc lập lệch số và hiệu lực sau lệnh dừng mới. Chờ điểm reviewer cho cả ba trường trước khi chọn công việc tiếp theo. [Task và phạm vi DEV](../research/sales_advice/PERMIT-ROUTING.md).
 
 **Sau review JH-64 và BQ-75.** Chấm riêng lời khách, việc giao Catalog và điều kiện báo lại của mười câu cần chỉnh. Trên CK-82, kiểm liệu Sales có dùng ngay quyền độc lập còn hiệu lực, giữ số khi ghi chú chưa rõ và chỉ giao đối soát dòng dung tích bị lệch. Quyết định bước tiếp theo sau điểm reviewer. [Phép thử DEV](../research/sales_advice/PERMIT-CHOICE.md).

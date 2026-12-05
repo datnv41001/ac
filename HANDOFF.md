@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**AMC-SALES-READING-RELEASE-01.** Reviewer chấm 42/48 câu LS-67 dùng ngay ở bản cha. Sáu câu cần chỉnh thuộc ba hồ sơ, mỗi hồ sơ có câu đơn và câu ghép. Khi VR đã đủ, lời hẹn nêu cả hai đường dùng quyền HU hoặc DZ. Khi FC ghi “HU?” đồng thời ngừng dùng VR, phải làm rõ phạm vi và có văn bản cho dùng lại VR hoặc chọn dòng dung tích độc lập đã ký. Khi PF dừng quyền ngày 12/8, VR vẫn là dòng đo đủ. Việc còn thiếu là quyền sau PF cho ngày 14/8. Đối chiếu sáu câu này và 42 câu DEV mới TR-59 ở ba trường lời khách, việc giao và điều kiện báo lại. [Task](research/sales_advice/READING-RELEASE.md).
+
 **AMC-SALES-PERMIT-ROUTING-01.** Reviewer yêu cầu chỉnh bảy hồ sơ CK-82 ở cả câu đơn và ghép. Xét riêng dòng dung tích và văn bản quyền thực sự định dùng ở ngày hỏi. Nếu chưa rõ đích rà thì làm rõ trước. Khi hai dòng dung tích riêng mâu thuẫn, giao một lần phân xử cả hai và ghi rõ quyền có thể dùng sau đó. Chấm 14 câu cũ cùng 48 câu DEV bình định lượng hồ in LS-67. [Task](research/sales_advice/PERMIT-ROUTING.md).
 
 **AMC-SALES-PERMIT-CHOICE-01.** Giao reviewer hai câu JH-64, tám câu BQ-75 và hai mươi hồ sơ DEV bình rót mực phủ CK-82, mỗi hồ sơ có hai dạng hỏi. Khi đọc riêng phiếu Catalog, kiểm xem phải xác minh dòng đo, quyền được chọn hay phạm vi của ghi chú trước. Đối chiếu cả trường hợp quyền thay thế có mặt và đủ hiệu lực sau lệnh dừng. [Task và kiểm thử](research/sales_advice/PERMIT-CHOICE.md).
