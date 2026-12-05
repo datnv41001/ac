@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**AMC-SALES-PERMIT-CHOICE-01.** Giao reviewer hai câu JH-64, tám câu BQ-75 và hai mươi hồ sơ DEV bình rót mực phủ CK-82, mỗi hồ sơ có hai dạng hỏi. Khi đọc riêng phiếu Catalog, kiểm xem phải xác minh dòng đo, quyền được chọn hay phạm vi của ghi chú trước. Đối chiếu cả trường hợp quyền thay thế có mặt và đủ hiệu lực sau lệnh dừng. [Task và kiểm thử](research/sales_advice/PERMIT-CHOICE.md).
+
 **AMC-SALES-SIGNED-BASIS-01.** JH-64 cần chỉnh 14 câu sau review e131443d. Khi NX đã đủ, điều kiện báo lại dẫn đúng dòng NX sau khi có quyền ngày hỏi. Catalog loại dòng sai đợt hoặc chỉ tra truy vết của chính dòng đã ký. Tách riêng chỉ thị WY về nguồn đo, văn bản mở lại và phạm vi còn là câu hỏi. Chấm các trường được sửa cùng DEV mới BQ-75, gồm nguồn thay thế tương đương và quyền dùng chung bị ràng buộc. [Task](research/sales_advice/SIGNED-BASIS.md).
 
 **AMC-SALES-SOURCE-CHOICE-01.** PF-83 giữ lời khách ở cả hai dạng hỏi của ba hồ sơ. Khi chọn FV, Catalog làm rõ ô 0 trước khi so. Việc phân xử chênh 2 mL hoặc tìm vị trí LC C7 chỉ thuộc nhánh dùng LC. Kiểm bằng CLI cả trường hợp đã có một dòng dung tích độc lập hiện hành, đúng phạm vi và quyền tại ngày hỏi. Reviewer chấm lại sáu phiếu và bốn điều kiện báo lại, cùng 44 câu DEV JH-64. [Task và tiêu chí](research/sales_advice/SOURCE-CHOICE.md).
