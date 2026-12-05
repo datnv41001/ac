@@ -1328,7 +1328,7 @@ def missing_permit_trace(row):
             if not usable_reference(row[key])]
 
 
-def effective_releases(documents, batch, as_of, mark, setup, signed_stops, *, expired_periods=None, trace_repairs=None):
+def effective_releases(documents, batch, as_of, mark, setup, signed_stops, *, expired_periods=None, trace_repairs=None, trace_starts=None):
     """Require an affirmative, in-scope release later than every applicable stop."""
     stops = list(signed_stops)
     exclusions = {}
@@ -1441,6 +1441,8 @@ def effective_releases(documents, batch, as_of, mark, setup, signed_stops, *, ex
                 need = f"{what} trên văn bản {row['source_id']} ({', '.join(citation)})"
                 if trace_repairs is not None:
                     trace_repairs[row["source_id"]] = need
+                if trace_starts is not None:
+                    trace_starts[row["source_id"]] = start
                 exclusions[row["source_id"]] = f"{start}, thiếu {what}"
                 # One otherwise applicable permit suffices. Prefer fewer missing fields, then the newest.
                 incomplete.append((len(missing), -begins.toordinal(), row["source_id"], need))
@@ -2575,7 +2577,8 @@ def signed_reconciliation(readings, *, conditional=False):
 PENDING_READING_CONDITION = re.compile(
     r"(?:chờ|đang chờ|cần) (?:xác minh|xác nhận|kiểm tra) "
     r"(?:điều kiện (hiệu chuẩn)(?: riêng)? (?:của|cho) cấu hình(?: này)?|"
-    r"(niêm phong)(?: riêng)? (?:của|cho) (?:lô|đợt)(?: hàng)?(?: này)?)"
+    r"(niêm phong)(?: riêng)? (?:của|cho) (?:lô|đợt)(?: hàng)?(?: này)?|"
+    r"(phụ lục)(?: riêng)? (?:của|cho) biểu mẫu(?: này)?)"
 )
 
 
@@ -2600,7 +2603,7 @@ def dispute_controls(mixed_notes, bases, readings):
             matched = [PENDING_READING_CONDITION.fullmatch(norm(clause)) for clause in other]
             if all(matched):
                 for condition in matched:
-                    kind = condition[1] or condition[2]
+                    kind = next(label for label in condition.groups() if label)
                     conditions.setdefault(kind, {})[row["source_id"]] = row
                 continue
             scope = REVIEW_SCOPE.fullmatch(other[-1])
@@ -2628,7 +2631,8 @@ def reinstatement_followup(valid, available, stops, conditions, foreign, permit,
             return None
         free = available[0][1]
         name = free["source_id"]
-        labels = {"hiệu chuẩn": "điều kiện hiệu chuẩn", "niêm phong": f"niêm phong đợt {batch.upper()}"}
+        labels = {"hiệu chuẩn": "điều kiện hiệu chuẩn", "niêm phong": f"niêm phong đợt {batch.upper()}",
+                  "phụ lục": "phụ lục của biểu mẫu"}
         subject = " và ".join(labels[k] for k in sorted(conditions))
         sources = " và ".join(labels[k] + " trên " + " và ".join(source_reference(row) for row in conditions[k].values())
                               for k in sorted(conditions))
@@ -2644,6 +2648,8 @@ def reinstatement_followup(valid, available, stops, conditions, foreign, permit,
         promise = ("Tôi sẽ báo khi Catalog xác nhận dòng đo được chọn đủ điều kiện hiệu chuẩn và được phép dùng"
                    if set(conditions)=={"hiệu chuẩn"} else
                    f"Tôi sẽ báo khi Catalog làm rõ {subject} và xác nhận dòng đo được chọn đủ điều kiện sử dụng")
+        if "phụ lục" in conditions and permit:
+            promise = f"Khi Catalog xác nhận dòng {name} đủ điều kiện, tôi sẽ báo theo {name} với quyền {authority}"
     else:
         holds = "; ".join(f"{source_reference(readings[name])} theo {origin}" for name, origin in orders.items())
         excluded = "; ".join(f"{source_reference(row)} ({reason}, khác đợt {batch.upper()} đang hỏi)" for row, reason in foreign)
@@ -3118,8 +3124,10 @@ def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day,
             (len(scope_levels(r)) == 2 or scope_levels(r)[-1] == setup)]
     expired_periods = []
     trace_repairs = {}
-    grants, detail, excluded, barrier, need = effective_releases(docs, batch, day, mark, setup, [],
-                                                                 expired_periods=expired_periods, trace_repairs=trace_repairs)
+    trace_starts = {}
+    grants, detail, excluded, barrier, need = effective_releases(
+        docs, batch, day, mark, setup, [], expired_periods=expired_periods,
+        trace_repairs=trace_repairs, trace_starts=trace_starts)
     permission = (", ".join(g["source_id"] for g in grants) + f" cho {display_day}") if grants else ""
     stop = f" sau lệnh {barrier[1]['source_id']} {barrier[2]}" if barrier else ""
     clearance = (f"đúng vạch {mark}, cấu hình {setup}, đợt {batch.upper()}, có hiệu lực{stop} "
@@ -3203,6 +3211,7 @@ def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day,
             reading_ids = ", ".join(claim["source_ids"])
             followup = (f"Dòng đo {reading_ids} đã đủ. Tôi sẽ báo theo dòng này khi Catalog xác nhận "
                         f"quyền dùng số đúng vạch cho {display_day}{stop}.")
+    cited_trace = None
     if "pending_reading_grant" in customer_review:
         reviews = customer_review["pending_reading_grant"]
         if grants:
@@ -3221,17 +3230,24 @@ def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day,
         else:
             # effective_releases already evaluated date, mark, lot, and the latest
             # stop. Reuse its specific exclusions in the two standalone fields.
+            # Cite the selected repair once per field; keep exclusions for other permits.
+            cited_trace = next((name for name, repair in trace_repairs.items() if repair == need), None)
             denied = [f"{row['source_id']} {excluded[row['source_id']]}" for row in docs
-                      if norm(row["field"]) == "quyền dùng lại số đo" and row["source_id"] in excluded]
-            if need:
-                denied.append(f"còn thiếu {need}")
-            permission_notice = ". ".join(denied) or detail.strip(".") or "Chưa có văn bản mở lại đúng phạm vi"
+                      if norm(row["field"]) == "quyền dùng lại số đo" and row["source_id"] in excluded
+                      and row["source_id"] != cited_trace]
+            if cited_trace:
+                trace = f"{need}, ghi {trace_starts[cited_trace]}"
+                permission_work = f"xác định {trace}, rồi xác nhận {condition}"
+                permission_notice = ". ".join([f"Catalog cần xác định {trace}", *denied])
+            else:
+                permission_notice = ". ".join(denied) or detail.strip(".") or "Chưa có văn bản mở lại đúng phạm vi"
             if denied:
                 permission_work += ". Căn cứ loại hoặc cần bổ sung: " + ". ".join(denied)
             if barrier:
                 permission_notice = permission_notice.replace(source_reference(barrier[1]), barrier[1]["source_id"])
         customer_review["dispute_notice"] += ". " + permission_notice.rstrip(".")
-    refs = "; ".join(source_reference(r) + (f" ({excluded[r['source_id']]})" if r["source_id"] in excluded else "") for r in docs)
+    refs = "; ".join(source_reference(r) + (f" ({excluded[r['source_id']]})" if r["source_id"] in excluded else "")
+                     for r in docs if r["source_id"] != cited_trace)
     if claim:
         refs += "; " + "; ".join(source_reference(r) for r in rows if r["source_id"] in claim["source_ids"])
     if outside:

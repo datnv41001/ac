@@ -1,5 +1,7 @@
 # AMC · Lộ trình phát triển và điểm tiếp quản
 
+**Sau review LK-83.** Đối chiếu bốn đầu ra LK-83 với phiếu điểm cha và chấm ba trường của 30 câu DEV PR-56. Ưu tiên nguồn phụ lục, phạm vi niêm phong, việc phân xử khi chỉ một dòng đủ và tình huống có nhiều văn bản quyền. [Task](../research/sales_advice/READING-ANNEX.md).
+
 **Sau review FW-62.** Nhận điểm ba trường của hai câu RT-84, 16 câu FW-62 và bộ DEV LK-83 sau khi khóa first return. Kiểm riêng nhánh một dòng được dùng, hai dòng lệch khi cùng đủ điều kiện, quyền theo ngày và phạm vi của từng yêu cầu kỹ thuật. [Task](../research/sales_advice/CONDITIONAL-READING.md).
 
 **Sau review RT-84.** Kiểm liệu Sales và Catalog có phân biệt được quyền đã có với dòng đo còn bị dừng, loại đúng đợt ngoài phạm vi và xử lý điều kiện hiệu chuẩn trước khi báo số. Đọc điểm độc lập cho sáu câu RT-84 và các cặp DEV FW-62 trước khi quyết định revision tiếp theo. [Task](../research/sales_advice/READING-REINSTATEMENT.md).
