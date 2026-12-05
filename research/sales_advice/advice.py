@@ -2574,7 +2574,7 @@ def signed_reconciliation(readings, *, conditional=False):
 
 def dispute_controls(mixed_notes, bases, readings):
     """Bind each instruction to a source. Unrecognised or ambiguous document types stay in full review."""
-    stops, reviews, questions = {}, {}, []
+    stops, reviews, questions, calibration = {}, {}, [], []
     reading_ids = {r["source_id"] for r in readings}
     for row, _, notes in mixed_notes:
         if notes is None:
@@ -2589,7 +2589,10 @@ def dispute_controls(mixed_notes, bases, readings):
             if step != "xác nhận đã rà soát trước khi dùng" or norm(doc["field"]) != "quyền dùng lại số đo":
                 return None
             reviews.setdefault(doc["source_id"], []).append(ref)
-        if other:
+        if other and all(re.fullmatch(r"(?:chờ|đang chờ|cần) (?:xác minh|xác nhận|kiểm tra) điều kiện hiệu chuẩn"
+                                      r"(?: riêng)? (?:của|cho) cấu hình(?: này)?", norm(clause)) for clause in other):
+            calibration.append(row)
+        elif other:
             scope = REVIEW_SCOPE.fullmatch(other[-1])
             if len(other) != 2 or not PENDING_RECORD_REVIEW.fullmatch(norm(other[0])) or not scope or not scope[2]:
                 return None
@@ -2597,25 +2600,73 @@ def dispute_controls(mixed_notes, bases, readings):
             if len(matches) != 1 or norm(matches[0]["field"]) != "quyền dùng lại số đo":
                 return None
             questions.append((scope[1], row))
-    # A stop alone does not resolve an existing multi-source dispute. Use the
-    # narrower path only when the note identifies a distinct permit review.
-    if questions or (stops and reviews):
-        return stops, reviews, questions
+    if questions or stops:
+        return stops, reviews, questions, calibration
     return None
 
 
+def reinstatement_followup(valid, available, stops, calibration, foreign, permit, setup, batch):
+    """The day-specific permit is valid already. Identify the outstanding reading evidence."""
+    readings = {row["source_id"]: row for _, row, _, _ in valid}
+    orders = {name: " và ".join(dict.fromkeys(source_reference(row) for row in rows)) for name, rows in stops.items()}
+    stopped_ids = " và ".join(stops)
+    issuers = " và ".join(dict.fromkeys(row["source_id"] for rows in stops.values() for row in rows))
+    notice = f"{issuers} đang dừng dùng {stopped_ids}."
+    authority = permit["source_id"]
+    if calibration:
+        if len(available) != 1 or len(stops) != 1:
+            return None
+        free = available[0][1]
+        name = free["source_id"]
+        origins = " và ".join(dict.fromkeys(source_reference(row) for row in calibration))
+        notice += f" Catalog cần làm rõ điều kiện hiệu chuẩn khi {setup} có áp dụng cho dòng {name} hay không."
+        task = (f"làm rõ điều kiện hiệu chuẩn trên {origins} đối với cấu hình {setup} và {source_reference(free)}. "
+                f"Nếu điều kiện không áp dụng cho {name} hoặc Catalog đã xác nhận {name} đã đáp ứng điều kiện, "
+                f"dùng dòng {name} với {authority}. Nếu chọn {stopped_ids}, cần văn bản cho dùng lại theo "
+                f"{orders[stopped_ids]} và xử lý điều kiện hiệu chuẩn áp dụng cho dòng được chọn")
+        promise = "Tôi sẽ báo khi Catalog xác nhận dòng đo được chọn đủ điều kiện hiệu chuẩn và được phép dùng"
+    else:
+        holds = "; ".join(f"{source_reference(readings[name])} theo {origin}" for name, origin in orders.items())
+        excluded = "; ".join(f"{source_reference(row)} ({reason}, khác đợt {batch.upper()} đang hỏi)" for row, reason in foreign)
+        task = (f"loại {excluded}. Sau đó lấy " if excluded else "lấy ") + (
+            f"văn bản cho dùng lại riêng dòng được chọn ({holds}), hoặc lấy một dòng độc lập hiện hành "
+            f"đã ký đúng vạch, cấu hình và đợt {batch.upper()}")
+        if foreign:
+            outside = "; ".join(f"{row['source_id']} {reason}" for row, reason in foreign)
+            notice += f" {outside}, khác đợt {batch.upper()} đang hỏi."
+        if len({value for value, _, _, _ in valid}) > 1:
+            task += f". Chỉ khi các dòng {stopped_ids} cùng được dùng lại và vẫn lệch mới đối soát một lần trước khi báo"
+        promise = "Tôi sẽ báo khi có văn bản cho dùng lại dòng được chọn hoặc có một dòng độc lập đã ký đúng phạm vi"
+    task += (f". Chốt giá trị, đơn vị, revision và vị trí của dòng đủ điều kiện với quyền "
+             f"{source_reference(permit)} đã có cho ngày hỏi")
+    return notice + f" Quyền {authority} đã đủ", task, promise
+
+
 def scoped_volume_dispute(valid, controls, permits, grant_reviews, trace_repairs, unbound_reviews,
-                          customer_review, target, subject, clearance):
-    stops, reviews, questions = controls
+                          customer_review, target, subject, clearance, elsewhere, setup, batch):
+    stops, reviews, questions, calibration = controls
     readings = [line[1] for line in valid]
     available = [line for line in valid if line[1]["source_id"] not in stops]
-    # The shortcut needs a usable alternative with one agreed value. More complex
-    # or completely suspended sets remain in the conservative adjudication path.
-    if stops and (len(stops) != 1 or len({line[0] for line in available}) != 1):
-        return None
     for name, source in unbound_reviews:
         reviews.setdefault(name, []).append(source)
     independent = grant_reviews.keys() - reviews.keys()
+    foreign = [(row, reason) for row, reason in elsewhere if reason.startswith("ghi đợt ")]
+    if stops and independent and not questions and (calibration or (not available and (len(stops) > 1 or foreign))):
+        result = reinstatement_followup(valid, available, stops, calibration, foreign, permits[min(independent)], setup, batch)
+        if result:
+            why, task, promise = result
+            customer_review.update(dispute_notice=why, dispute_followup=promise, routed_review=True)
+            customer_review.pop("cell_checks", None)
+            return None, [(why, task)], []
+    if calibration or len({line[0] for line in valid}) < 2:
+        return None
+    # Without an identified permit review, a bare stop alone does not settle
+    # the prior dispute. Two named stops may leave a third independent reading.
+    if not questions and not reviews and not (len(stops) > 1 and independent):
+        return None
+    if stops and (len({line[0] for line in available}) != 1 or
+                  (len(stops) != 1 and (not independent or questions))):
+        return None
     if stops and independent and not questions:
         customer_review["selected_permit"] = min(independent)
         return signed_volume_claim(available, target, subject, cite_reading=True), [], []
@@ -2817,11 +2868,15 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
         for _, _, notes in mixed_notes)
     independent_permits = grant_reviews.keys() - directed_permits
     permits = {r["source_id"]: r for r in authority_rows if r["source_id"] in grant_reviews or r["source_id"] in trace_repairs}
-    if len(values) > 1 and (only_mass_gaps or not rejected):
+    if valid and (only_mass_gaps or not rejected):
         controls = dispute_controls(mixed_notes, bases, readings)
-        if controls:
+        # Matching, complete records already have a per-document reinstatement
+        # path. Route only disagreements, exclusions, or a calibration condition.
+        if controls and (len(values) > 1 or rejected or elsewhere or controls[3] or
+                         any(documented_volume(row, *reading.group(3, 4))[0] not in values
+                             for row, reading, _ in mixed_readings)):
             routed = scoped_volume_dispute(valid, controls, permits, grant_reviews, trace_repairs, unbound_reviews,
-                                          customer_review, target, subject, alternative_grant_scope)
+                                          customer_review, target, subject, alternative_grant_scope, elsewhere, setup, batch)
             if routed is not None:
                 return routed
     # A missing permit changes how to clear the right, not which signed volumes disagree.

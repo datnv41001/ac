@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**AMC-SALES-READING-REINSTATEMENT-01.** Trên RT-84, LE đã đủ cho 17/9. Nếu FN dừng cả DJ và VX thì chỉ cần khôi phục dòng được chọn hoặc lấy dòng độc lập đủ căn cứ. VX đo đợt PV-36 không dùng cho PV-63. Khi FN nêu điều kiện hiệu chuẩn, Catalog phải xác định ảnh hưởng đến VX ở cấu hình đang hỏi. Reviewer chấm sáu câu này và bộ DEV bình chia dầu in FW-62, gồm cả lệnh trên hai chứng từ, quyền hết hiệu lực tại ngày hỏi và nguồn thứ ba còn dùng được. [Phạm vi và tiêu chí](research/sales_advice/READING-REINSTATEMENT.md).
+
 **AMC-SALES-DISPUTE-SCOPE-01.** Trên AG-91, đọc riêng ba trường của hai câu hỏi về “RK?” trên BN và hai câu có BN dừng MA. Catalog làm rõ câu hỏi về quyền, đối soát MA/UV một lần và kiểm quyền 16/7 sau HU. Khi MA còn bị đình chỉ, UV đã có dòng độc lập. Chỉ nhánh chọn dùng lại MA cần văn bản xác nhận trước khi phân xử. Chấm thêm các câu DEV RT-84 ở cả hai dạng hỏi, nhất là khi quyền thay thế đã đủ hoặc nhiều ghi chú cùng xuất hiện. [Task và tiêu chí](research/sales_advice/DISPUTE-SCOPE.md).
 
 **AMC-SALES-SIGNED-DISPUTE-01.** Hai câu TR-59 còn lại hỏi về các dòng ký PH 684 mL và EX 691 mL. Catalog cần chốt một giá trị có nguồn, rồi kiểm quyền đúng vạch, cấu hình và đợt cho ngày 15/4 sau KD 12/4. Nếu chọn BT thì rà BT theo LC. Câu ghép vẫn trả ngay màu nắp và khối lượng đai có nguồn. Reviewer chấm riêng ba trường trên hai câu này và 32 câu DEV bình định lượng men lót AG-91. [Task và phạm vi nghiệm thu](research/sales_advice/SIGNED-DISPUTE.md).
