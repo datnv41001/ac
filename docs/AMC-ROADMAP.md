@@ -1,5 +1,7 @@
 # AMC · Lộ trình phát triển và điểm tiếp quản
 
+**Sau review JH-64.** Kiểm xem Sales có thể làm theo điều kiện báo lại khi đọc riêng, và Catalog chỉ nhận phần thiếu của nguồn thực sự định dùng. Trên BQ-75 cần đối chiếu thêm ngày hết quyền, lệnh dừng mới, hai giá trị riêng bất đồng và ghi chú đồng thời ràng buộc cả dòng đo lẫn quyền. [Phạm vi DEV](../research/sales_advice/SIGNED-BASIS.md).
+
 **Sau review PF-83.** Ưu tiên giảm việc đối soát không cần cho Catalog khi Sales đã có nguồn đo riêng và quyền. Kiểm cả lệnh ngừng dùng chính nguồn được chọn, quyền hết hạn và hai dòng độc lập bất đồng. Mốc tiếp theo là điểm reviewer cho PF-83 và DEV bình rót sơn lót JH-64. [Phạm vi](../research/sales_advice/SOURCE-CHOICE.md).
 
 **Sau review MK-61.** Chấm riêng phiếu Catalog mass_other và lời khách expired_dispute. Trên PF-83, kiểm các giá trị bằng nhau sau quy đổi, chênh lệch phân số, nhiều phiếu gộp, dòng sai phạm vi và trường hợp hết hạn đi kèm chênh lệch. [Tiêu chí](../research/sales_advice/VOLUME-RECONCILIATION.md).
