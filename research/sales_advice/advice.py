@@ -2724,16 +2724,29 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
         for _, _, notes in mixed_notes)
     independent_permits = grant_reviews.keys() - directed_permits
     permits = {r["source_id"]: r for r in authority_rows if r["source_id"] in grant_reviews or r["source_id"] in trace_repairs}
-    if solely_permits and len(values) > 1 and grant_reviews and (only_mass_gaps or not rejected):
+    # A missing permit changes how to clear the right, not which signed volumes disagree.
+    # An unresolved note about a reading still goes through the full review below.
+    permit_only_dispute = solely_permits or (not grant_reviews and detached_notes and unbound_reviews)
+    if permit_only_dispute and len(values) > 1 and (only_mass_gaps or not rejected):
         origins = {}
         for note_row, _, notes in mixed_notes:
             for _, doc in notes[2] if notes else ():
                 origins.setdefault(doc["source_id"], []).append(source_reference(note_row))
         ids = ", ".join(r["source_id"] for r in readings)
         task = ("đối soát một lần các dòng dung tích riêng đã ký " + " và ".join(documented_value(r) for r in readings)
-                + ". Chốt một dòng hiện hành đúng phạm vi, ghi giá trị, đơn vị, revision và vị trí. "
-                + "Với quyền, " + permit_routes(permits, trace_repairs, origins))
+                + ". Chốt một dòng hiện hành đúng phạm vi, ghi giá trị, đơn vị, revision và vị trí")
         customer_review.pop("cell_checks", None)
+        if not grant_reviews:
+            for name, sources in origins.items():
+                unbound_reviews.extend((name, source) for source in sources)
+            customer_review["conditional_permit_reviews"] = unbound_reviews
+            labels = [r["source_id"] for r in readings]
+            sources = " và ".join(labels) if len(labels) == 2 else ids
+            count = "Hai" if len(labels) == 2 else "Các"
+            why = f"{count} dòng dung tích đã ký trên {sources} chưa thống nhất"
+            customer_review["dispute_notice"] = why
+            return None, [(why, task)], []
+        task += ". Với quyền, " + permit_routes(permits, trace_repairs, origins)
         customer_review["routed_review"] = True
         return None, [(f"Các dòng dung tích đã ký trên {ids} chưa thống nhất", task)], [
             f"Tôi sẽ báo sau khi Catalog đối soát {ids}, chốt một giá trị có nguồn và xác nhận quyền dùng cho ngày hỏi."]
@@ -2987,11 +3000,13 @@ def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day,
             elif separate_tickets and barrier and not followup:
                 followup = (f"Catalog sẽ kiểm quyền dùng số đo ở vạch {mark} sau lệnh {barrier[1]['source_id']} "
                             f"cho {display_day} trước khi Sales báo lại.")
-    if claim and not grants and customer_review.get("conditional_permit_reviews"):
+    if not grants and customer_review.get("conditional_permit_reviews"):
         conditions = [f"nếu chọn {name}, rà soát {name} theo {source} trước khi dùng"
                       for name, source in dict.fromkeys(customer_review["conditional_permit_reviews"])]
-        permission_work += ". Khi tìm được văn bản, " + "; ".join(conditions) + (
-            f". Hoặc dùng một văn bản quyền độc lập {clearance} cho dòng đo {', '.join(claim['source_ids'])}")
+        if claim or "dispute_notice" in customer_review:
+            permission_work += ". Khi tìm được văn bản, " + "; ".join(conditions)
+        if claim:
+            permission_work += f". Hoặc dùng một văn bản quyền độc lập {clearance} cho dòng đo {', '.join(claim['source_ids'])}"
         if customer_review.get("reading_waits_only_for_permit"):
             reading_ids = ", ".join(claim["source_ids"])
             followup = (f"Dòng đo {reading_ids} đã đủ. Tôi sẽ báo theo dòng này khi Catalog xác nhận "
@@ -3062,7 +3077,11 @@ def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day,
     claims, gaps = gap("catalog_owner", " ".join(reasons), action, resume)
     if followup or promises:
         gaps[0][1]["customer_followup"] = " ".join(filter(None, [*promises, followup]))
-    if (not grants and barrier and last_expiry and not later and not need and len(issues) == 1
+    if "dispute_notice" in customer_review:
+        gaps[0][1].update(customer_reason=customer_review["dispute_notice"] + ".",
+                          customer_followup=f"Tôi sẽ báo khi Catalog chốt một số đo có nguồn và xác nhận "
+                                            f"quyền báo số cho {display_day}{stop}.")
+    elif (not grants and barrier and last_expiry and not later and not need and len(issues) == 1
             and "pending_signed_line" in customer_review):
         notice = detail or f"{last_expiry[1]} đã hết hiệu lực sau {last_expiry[3]}."
         followup = (f"Tôi sẽ báo dung tích cho {display_day} khi Catalog {customer_review['pending_signed_line']} "
