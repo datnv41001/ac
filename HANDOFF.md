@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**AMC-SALES-GRANT-FOLLOWUP-01.** Tám câu LB-49 được sửa sau review 65c6453c. Phiếu Catalog dẫn ô GX và dòng ký khác đơn vị. Khi chờ quyền, điều kiện báo lại dẫn nguồn TP và loại GX cũ. Khi cần rà cả GX và UF, phiếu giữ CM/HJ theo đúng đích, dùng một bước kiểm quyền theo ngày. Lời khách gộp thông tin UF hết hiệu lực với việc tra GX và xin quyền mới. Đọc [task](research/sales_advice/GRANT-FOLLOWUP.md) và kiểm các ca DEV mới trên MK-61.
+
 **AMC-SALES-READING-AUTHORITY-01.** Sau review DH-42 đạt 4/4, ba hồ sơ KY-58 cần chỉnh ở hai dạng hỏi. Candidate phân biệt khối lượng trên dòng ký với dung tích, áp dụng rà soát QD cho mọi nguồn đo và gộp lần kiểm quyền sau các chỉ dẫn trên AV. Reviewer chấm riêng sáu câu KY-58 và DEV mới LB-49. [Task](research/sales_advice/READING-AUTHORITY.md).
 
 **AMC-SALES-READING-ELIGIBILITY-01.** Reviewer chấm 6/6 ca AR-68 dùng ngay, DH-42 còn bốn câu. Khi cột NK ghi g, Catalog tra vị trí và xác thực đơn vị trên dòng ký trước khi báo dung tích. Khi BT ràng buộc NK, việc rà soát theo BT thuộc nhánh dùng NK. Đọc riêng nhánh nguồn thay thế và kiểm quyền theo ngày. Đối chứng DEV mới dùng bình rót dịch nhuộm KY-58. [Task nghiên cứu](research/sales_advice/READING-ELIGIBILITY.md).

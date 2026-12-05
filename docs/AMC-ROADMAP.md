@@ -1,5 +1,7 @@
 # AMC · Lộ trình phát triển và điểm tiếp quản
 
+**Sau review LB-49.** Reviewer chấm riêng lời khách, phiếu Catalog và điều kiện báo lại trên MK-61 và các câu có stdout đổi. Kiểm thứ tự chứng từ, các nhánh nguồn thay thế, ngày còn quyền và ghi chú hết hạn cùng chênh lệch. [Tiêu chí](../research/sales_advice/GRANT-FOLLOWUP.md).
+
 **Sau review KY-58.** Đối chiếu sáu câu sửa và DEV mới trên LB-49. Đọc riêng phiếu Catalog và điều kiện báo lại khi đổi nguồn đo, dùng quyền đang chờ rà soát, hoặc gặp nhiều chỉ dẫn. Ghi điểm từng trường trước khi chọn revision tiếp theo. [Tiêu chí](../research/sales_advice/READING-AUTHORITY.md).
 
 **Sau review DH-42.** Chấm lại bốn ca mục tiêu trên đầu ra CLI đã khóa. Đối chiếu nguyên văn lời khách ở hai ca BT ràng buộc NK, sau đó chấm riêng các ca KY-58 để kiểm sự phân biệt giữa điều kiện dùng nguồn đo, điều kiện tìm nguồn thay thế và quyền dùng số theo ngày. [Task và tiêu chí](../research/sales_advice/READING-ELIGIBILITY.md).
