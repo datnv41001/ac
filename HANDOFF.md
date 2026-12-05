@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**AMC-SALES-SOURCE-CHOICE-01.** PF-83 giữ lời khách ở cả hai dạng hỏi của ba hồ sơ. Khi chọn FV, Catalog làm rõ ô 0 trước khi so. Việc phân xử chênh 2 mL hoặc tìm vị trí LC C7 chỉ thuộc nhánh dùng LC. Kiểm bằng CLI cả trường hợp đã có một dòng dung tích độc lập hiện hành, đúng phạm vi và quyền tại ngày hỏi. Reviewer chấm lại sáu phiếu và bốn điều kiện báo lại, cùng 44 câu DEV JH-64. [Task và tiêu chí](research/sales_advice/SOURCE-CHOICE.md).
+
 **AMC-SALES-VOLUME-RECONCILIATION-01.** MK-61 cần chỉnh bốn câu sau review 74b59829. Phiếu giao phân biệt dòng khối lượng đã ký với hai giá trị dung tích cần so khi chọn TR. Khi PG đã hết hạn và TR lệch AZ, Sales hẹn đối soát, chốt dòng dung tích và xác nhận quyền ngày hỏi. Reviewer chấm bốn câu cùng DEV mới PF-83. [Task](research/sales_advice/VOLUME-RECONCILIATION.md).
 
 **AMC-SALES-GRANT-FOLLOWUP-01.** Tám câu LB-49 được sửa sau review 65c6453c. Phiếu Catalog dẫn ô GX và dòng ký khác đơn vị. Khi chờ quyền, điều kiện báo lại dẫn nguồn TP và loại GX cũ. Khi cần rà cả GX và UF, phiếu giữ CM/HJ theo đúng đích, dùng một bước kiểm quyền theo ngày. Lời khách gộp thông tin UF hết hiệu lực với việc tra GX và xin quyền mới. Đọc [task](research/sales_advice/GRANT-FOLLOWUP.md) và kiểm các ca DEV mới trên MK-61.

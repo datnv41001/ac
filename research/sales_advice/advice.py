@@ -2368,7 +2368,16 @@ def mass_line_cell_check(row, amount, symbol, mixed_readings):
     task = (f"Nếu chọn {row['source_id']}, đối chiếu ô số {cell} với dòng ký {amount} {symbol} "
             f"trên {source_reference(row)}")
     if value == 0:
-        return task + " trước khi xác nhận dòng dung tích đã ký."
+        task = (f"Nếu chọn {row['source_id']}, xác minh ô {cell} trên {source_reference(row)} "
+                "là số đo thực hay ký hiệu bỏ trống")
+        peers = []
+        for mixed, reading, _ in mixed_readings:
+            volume, _ = documented_volume(mixed, *reading.group(3, 4))
+            if volume is not None and all(usable_reference(mixed[k]) for k in ("revision", "locator")):
+                peers.append(documented_value(mixed))
+        if peers:
+            task += "; chỉ khi ô này được xác nhận là số đo mới so với dòng gộp " + " và ".join(peers)
+        return task + ". Chốt theo dòng dung tích riêng đã ký."
     cell_volume = value * SCALES[unit[0]][1]
     ml_scale = SCALES["ml"][1]
     comparisons = []
@@ -2385,6 +2394,26 @@ def mass_line_cell_check(row, amount, symbol, mixed_readings):
         return (task + f", đồng thời so ô {cell} với " + " và ".join(comparisons)
                 + ", rồi phân xử chênh lệch và chốt một dòng dung tích đã ký, đủ đơn vị, revision và vị trí trước khi báo.")
     return task + " trước khi xác nhận dòng dung tích đã ký."
+
+
+def optional_mixed_check(row, reading, mass_lines):
+    """Describe defects of a corroborating volume entry only on the route that uses it."""
+    amount, symbol = reading.group(3, 4)
+    field_value, signed_value, _ = volume_operands(row, amount, symbol)
+    if field_value is None or signed_value is None:
+        return ""
+    missing = [name for key, name in (("revision", "revision"), ("locator", "vị trí dòng"))
+               if not usable_reference(row[key])]
+    checks = ["tra " + " và ".join(missing)] if missing else []
+    if field_value != signed_value:
+        delta = fmt(abs(field_value - signed_value) / SCALES["ml"][1]).replace(".", ",")
+        quote = amount.replace(".", ",") + (" mL" if ALIASES[symbol] == "ml" else " L")
+        checks.append(f"phân xử ô {row['raw_value']} {row['raw_unit']} với dòng ký {quote}, lệch {delta} mL")
+    if not checks:
+        return ""
+    ids = ", ".join(r["source_id"] for r, _, _ in mass_lines)
+    return (f"Nếu dùng {row['source_id']} để đối soát {ids}, " + " và ".join(checks)
+            + f" trên {source_reference(row)} trước khi so với ô của {ids}. Chỉ chốt theo dòng đo riêng đã ký.")
 
 
 def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subject, *, permission_basis,
@@ -2506,6 +2535,15 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
         promises.append(promise)
     mixed_notes = [(row, reading, None if exact else mixed_note_requirements(row, reading, valid + incomplete_lines, bases))
                    for row, reading, exact in mixed_readings]
+    # A signed mass and a mixed-quantity line are not competing signed volumes.
+    # Keep restrictions on the selected reading or its grant in the usual adjudication path.
+    only_mass_gaps = bool(mass_lines) and len(mass_lines) == len(rejected)
+    independent_line = only_mass_gaps and bool(valid) and all(
+        notes is None or notes == ([], False, [], [], True) for _, _, notes in mixed_notes
+    )
+    if independent_line:
+        issues.clear()
+        customer_review.pop("cell_checks", None)
     primary_id = incomplete_lines[0][1]["source_id"] if single_incomplete else None
     review_step = "xác nhận đã rà soát trước khi dùng"
     shared_reviews = {r["source_id"] for r, _, notes in mixed_notes if notes
@@ -2516,6 +2554,8 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
     joint_grant = bool(shared_reviews and grant_directives and volume_operands(
         incomplete_lines[0][1], incomplete_lines[0][2], incomplete_lines[0][3])[0] is None)
     for mixed_row, reading, notes in mixed_notes:
+        if independent_line:
+            continue
         if mass_lines and len(mass_lines) == len(rejected) and not valid and notes == ([], False, [], [], True):
             # An intact mixed form with an unrelated note is not a second request for the same missing line.
             _, mixed_error = documented_volume(mixed_row, *reading.group(3, 4))
@@ -2550,6 +2590,11 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
                                     bases, grant_reviews, customer_review, defer_day_check=defer_permission)
         if issue:
             reason, task, promise = issue
+            if only_mass_gaps and not valid and (notes is None or notes == ([], False, [], [], True)):
+                step = optional_mixed_check(mixed_row, reading, mass_lines)
+                if step:
+                    customer_review.setdefault("mixed_source_steps", []).append(step)
+                    task = ""
             if notes and single_incomplete:
                 # A review of the grant is independent of the choice of measurement.
                 affected = [src for step, src in notes[2] if step == review_step and src["source_id"] in grant_reviews]
@@ -2575,7 +2620,7 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
                        "đối soát " + "; ".join(operands) + choose
                        + "rồi chốt giá trị, đơn vị, revision và vị trí dòng nguồn được dùng; "
                          "chỉ bổ sung chứng từ nếu các dòng đã ký hiện có chưa phân xử được chênh lệch"))
-    elif rejected and valid:
+    elif rejected and valid and not independent_line:
         issues.append(("Có thêm phiếu đo cùng phạm vi", "so bản đã làm rõ với " + "; ".join(documented_value(r) for r in readings)))
     elif not issues and not valid:
         why = "; ".join(f"Phiếu {r['source_id']} {note}" for r, note in elsewhere) or "Thiếu kết luận đo hiện hành"
@@ -2718,6 +2763,13 @@ def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day,
                               f"{grant_ref} theo {origins}{clearance} cho {display_day} trước khi Sales báo số.")
     resume = f"Sales chỉ được báo {subject} sau khi Catalog " + release_steps
     action = f"{subject}. Catalog cần " + (release_steps if joint_grant else steps + ".")
+    if customer_review.get("mixed_source_steps"):
+        clearance = f"quyền {permission}" if grants else "quyền dùng lại còn hiệu lực cho ngày hỏi sau lệnh dừng"
+        branches = (" " + " ".join(customer_review["mixed_source_steps"])
+                    + f" Nếu có nguồn độc lập hiện hành, có dòng dung tích riêng đã ký, đủ giá trị, đơn vị, "
+                      f"revision, vị trí, đúng vạch, cấu hình, đợt và {clearance}, Sales báo ngay theo nguồn đó.")
+        action += branches
+        resume += branches
     for cell_check in customer_review.get("cell_checks", ()):
         action += " " + cell_check
     if claim:
