@@ -1,5 +1,7 @@
 # AMC · Lộ trình phát triển và điểm tiếp quản
 
+**Sau review MK-61.** Chấm riêng phiếu Catalog mass_other và lời khách expired_dispute. Trên PF-83, kiểm các giá trị bằng nhau sau quy đổi, chênh lệch phân số, nhiều phiếu gộp, dòng sai phạm vi và trường hợp hết hạn đi kèm chênh lệch. [Tiêu chí](../research/sales_advice/VOLUME-RECONCILIATION.md).
+
 **Sau review LB-49.** Reviewer chấm riêng lời khách, phiếu Catalog và điều kiện báo lại trên MK-61 và các câu có stdout đổi. Kiểm thứ tự chứng từ, các nhánh nguồn thay thế, ngày còn quyền và ghi chú hết hạn cùng chênh lệch. [Tiêu chí](../research/sales_advice/GRANT-FOLLOWUP.md).
 
 **Sau review KY-58.** Đối chiếu sáu câu sửa và DEV mới trên LB-49. Đọc riêng phiếu Catalog và điều kiện báo lại khi đổi nguồn đo, dùng quyền đang chờ rà soát, hoặc gặp nhiều chỉ dẫn. Ghi điểm từng trường trước khi chọn revision tiếp theo. [Tiêu chí](../research/sales_advice/READING-AUTHORITY.md).

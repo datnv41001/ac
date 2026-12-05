@@ -2288,9 +2288,12 @@ def incomplete_line_followup(observation, mixed, mixed_value, permission, custom
         if mixed is not None and mixed_value != value:
             why += f"; phiếu gộp {mixed['source_id']} cũng cho kết quả khác"
             task += f"; đối soát trong cùng lần với dòng gộp {documented_value(mixed)}"
-        if (customer_review is not None and not permission and missing and discrepancy == UNVERIFIED_VOLUME_VALUE
-                and (mixed is None or mixed_value == value)):
-            customer_review["pending_signed_line"] = f"tra {missing} và xác thực dòng đã ký trên {sid}"
+        if customer_review is not None and not permission and missing and discrepancy == UNVERIFIED_VOLUME_VALUE:
+            release_work = f"tra {missing} và xác thực dòng đã ký trên {sid}"
+            if mixed is not None and mixed_value != value:
+                release_work += (f", đối soát chênh lệch với phiếu gộp {mixed['source_id']}, "
+                                 "chốt số đo theo một dòng dung tích riêng đã ký")
+            customer_review["pending_signed_line"] = release_work
         after = f"quyền {permission}" if permission else "quyền dùng số còn hiệu lực cho ngày hỏi"
         if release_after_review is not None:
             # A review of this named paper must precede its release, outside the alternative.
@@ -2355,6 +2358,35 @@ def incomplete_line_followup(observation, mixed, mixed_value, permission, custom
     return why, task, f"Sau khi Catalog tra {missing} của {sid} và phân xử hai phiếu, tôi sẽ báo số đã xác nhận {after}."
 
 
+def mass_line_cell_check(row, amount, symbol, mixed_readings):
+    """Give Catalog the two volume operands. The signed mass explains why this row cannot release a volume."""
+    unit = units(row["raw_unit"])
+    value = number(row["raw_value"])
+    if value is None or not unit or unit[1] or SCALES[unit[0]][0] != "volume":
+        return ""
+    cell = f"{row['raw_value']} {row['raw_unit']}"
+    task = (f"Nếu chọn {row['source_id']}, đối chiếu ô số {cell} với dòng ký {amount} {symbol} "
+            f"trên {source_reference(row)}")
+    if value == 0:
+        return task + " trước khi xác nhận dòng dung tích đã ký."
+    cell_volume = value * SCALES[unit[0]][1]
+    ml_scale = SCALES["ml"][1]
+    comparisons = []
+    for mixed, reading, _ in mixed_readings:
+        if not all(usable_reference(mixed[k]) for k in ("revision", "locator")):
+            continue
+        mixed_volume, error = documented_volume(mixed, *reading.group(3, 4))
+        if error or mixed_volume == cell_volume:
+            continue
+        volume_ml = fmt(mixed_volume / ml_scale).replace(".", ",")
+        delta_ml = fmt(abs(mixed_volume - cell_volume) / ml_scale).replace(".", ",")
+        comparisons.append(f"dòng gộp {documented_value(mixed)} ({volume_ml} mL, lệch {delta_ml} mL so với ô số)")
+    if comparisons:
+        return (task + f", đồng thời so ô {cell} với " + " và ".join(comparisons)
+                + ", rồi phân xử chênh lệch và chốt một dòng dung tích đã ký, đủ đơn vị, revision và vị trí trước khi báo.")
+    return task + " trước khi xác nhận dòng dung tích đã ký."
+
+
 def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subject, *, permission_basis,
                            authority_rows, grant_reviews, customer_review, cite_reading=False):
     """Bind signed observations to the question before using either their quote or number."""
@@ -2412,13 +2444,7 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
                    if not usable_reference(row[key])]
         if SCALES[ALIASES[symbol]][0] == "mass":
             # A locator can authenticate this weight, but can never establish a volume.
-            mass_lines.append(row)
-            cell_unit = units(row["raw_unit"])
-            if (cell_unit and not cell_unit[1] and SCALES[cell_unit[0]][0] == "volume"
-                    and number(row["raw_value"]) is not None):
-                customer_review.setdefault("cell_checks", []).append(
-                    f"Nếu chọn {row['source_id']}, đối chiếu ô số {row['raw_value']} {row['raw_unit']} "
-                    f"với dòng ký {amount} {symbol} trên {ref} trước khi xác nhận dòng dung tích đã ký.")
+            mass_lines.append((row, amount, symbol))
             reason = f"dòng ký ghi khối lượng bằng {symbol}, chưa có dòng ký xác nhận dung tích"
             clearance = f"quyền {permission_basis}" if permission_basis else "quyền dùng số còn hiệu lực cho ngày hỏi"
             task = (f"loại dòng ký ghi {amount} {symbol} trên {ref} khỏi căn cứ báo dung tích. "
@@ -2457,6 +2483,10 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
             continue
         valid.append((field_value, row, amount, ALIASES[symbol]))
 
+    for row, amount, symbol in mass_lines:
+        task = mass_line_cell_check(row, amount, symbol, mixed_readings)
+        if task:
+            customer_review.setdefault("cell_checks", []).append(task)
     values = {v[0] for v in valid}
     # Mixed papers never supply the answer. A matching magnitude doesn't
     # invalidate a separate signed reading. Every unresolved discrepancy stays.
@@ -2466,7 +2496,7 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
     dispute_lines = [] if len(values) > 1 else None
     excluded = {r["source_id"]: f"{source_reference(r)} ({note}, không dùng cho đợt {batch.upper()} đang hỏi)"
                 for r, note in elsewhere}
-    bases = readings + [r for _, r, _, _ in incomplete_lines] + mass_lines + authority_rows
+    bases = readings + [r for _, r, _, _ in incomplete_lines] + [r for r, _, _ in mass_lines] + authority_rows
     single_incomplete = not valid and len(incomplete_lines) == len(rejected) == 1
     release_after_review = []
     if (single_incomplete and not mixed_readings and

@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**AMC-SALES-VOLUME-RECONCILIATION-01.** MK-61 cần chỉnh bốn câu sau review 74b59829. Phiếu giao phân biệt dòng khối lượng đã ký với hai giá trị dung tích cần so khi chọn TR. Khi PG đã hết hạn và TR lệch AZ, Sales hẹn đối soát, chốt dòng dung tích và xác nhận quyền ngày hỏi. Reviewer chấm bốn câu cùng DEV mới PF-83. [Task](research/sales_advice/VOLUME-RECONCILIATION.md).
+
 **AMC-SALES-GRANT-FOLLOWUP-01.** Tám câu LB-49 được sửa sau review 65c6453c. Phiếu Catalog dẫn ô GX và dòng ký khác đơn vị. Khi chờ quyền, điều kiện báo lại dẫn nguồn TP và loại GX cũ. Khi cần rà cả GX và UF, phiếu giữ CM/HJ theo đúng đích, dùng một bước kiểm quyền theo ngày. Lời khách gộp thông tin UF hết hiệu lực với việc tra GX và xin quyền mới. Đọc [task](research/sales_advice/GRANT-FOLLOWUP.md) và kiểm các ca DEV mới trên MK-61.
 
 **AMC-SALES-READING-AUTHORITY-01.** Sau review DH-42 đạt 4/4, ba hồ sơ KY-58 cần chỉnh ở hai dạng hỏi. Candidate phân biệt khối lượng trên dòng ký với dung tích, áp dụng rà soát QD cho mọi nguồn đo và gộp lần kiểm quyền sau các chỉ dẫn trên AV. Reviewer chấm riêng sáu câu KY-58 và DEV mới LB-49. [Task](research/sales_advice/READING-AUTHORITY.md).
