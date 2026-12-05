@@ -1,5 +1,7 @@
 # AMC · Lộ trình phát triển và điểm tiếp quản
 
+**Sau review PR-56.** Chấm hai câu PR-56 trên hồ sơ có điều khoản còn chờ xác nhận và 28 câu DEV HN-45. Kiểm riêng công việc Catalog nhận với một dòng đủ, hai dòng còn lệch, quyền chưa hiệu lực, ghi chú thiếu nguồn và các điều khoản được ghi ở nhiều nơi. [Task](../research/sales_advice/PENDING-CLAUSE.md).
+
 **Sau review LK-83.** Đối chiếu bốn đầu ra LK-83 với phiếu điểm cha và chấm ba trường của 30 câu DEV PR-56. Ưu tiên nguồn phụ lục, phạm vi niêm phong, việc phân xử khi chỉ một dòng đủ và tình huống có nhiều văn bản quyền. [Task](../research/sales_advice/READING-ANNEX.md).
 
 **Sau review FW-62.** Nhận điểm ba trường của hai câu RT-84, 16 câu FW-62 và bộ DEV LK-83 sau khi khóa first return. Kiểm riêng nhánh một dòng được dùng, hai dòng lệch khi cùng đủ điều kiện, quyền theo ngày và phạm vi của từng yêu cầu kỹ thuật. [Task](../research/sales_advice/CONDITIONAL-READING.md).

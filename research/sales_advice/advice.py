@@ -2578,7 +2578,8 @@ PENDING_READING_CONDITION = re.compile(
     r"(?:chờ|đang chờ|cần) (?:xác minh|xác nhận|kiểm tra) "
     r"(?:điều kiện (hiệu chuẩn)(?: riêng)? (?:của|cho) cấu hình(?: này)?|"
     r"(niêm phong)(?: riêng)? (?:của|cho) (?:lô|đợt)(?: hàng)?(?: này)?|"
-    r"(phụ lục)(?: riêng)? (?:của|cho) biểu mẫu(?: này)?)"
+    r"(phụ lục)(?: riêng)? (?:của|cho) biểu mẫu(?: này)?)|"
+    r"(điều khoản)(?: khác| bổ sung| này)? (?:còn |đang |vẫn )?chờ (?:xác minh|xác nhận)"
 )
 
 
@@ -2618,7 +2619,7 @@ def dispute_controls(mixed_notes, bases, readings):
     return None
 
 
-def reinstatement_followup(valid, available, stops, conditions, foreign, permit, setup, batch):
+def reinstatement_followup(valid, available, stops, conditions, foreign, permit, setup, batch, clearance):
     """Resolve the reading independently of whether the caller has a usable permit."""
     readings = {row["source_id"]: row for _, row, _, _ in valid}
     orders = {name: " và ".join(dict.fromkeys(source_reference(row) for row in rows)) for name, rows in stops.items()}
@@ -2632,11 +2633,24 @@ def reinstatement_followup(valid, available, stops, conditions, foreign, permit,
         free = available[0][1]
         name = free["source_id"]
         labels = {"hiệu chuẩn": "điều kiện hiệu chuẩn", "niêm phong": f"niêm phong đợt {batch.upper()}",
-                  "phụ lục": "phụ lục của biểu mẫu"}
+                  "phụ lục": "phụ lục của biểu mẫu", "điều khoản": "điều khoản chờ xác nhận"}
         subject = " và ".join(labels[k] for k in sorted(conditions))
         sources = " và ".join(labels[k] + " trên " + " và ".join(source_reference(row) for row in conditions[k].values())
                               for k in sorted(conditions))
-        notice += f" Catalog cần làm rõ {subject} khi {setup} có áp dụng cho dòng {name} hay không."
+        if "điều khoản" in conditions:
+            # The source records a pending clause, but supplies neither its content nor its target.
+            # Keep each clause with its own document until Catalog resolves applicability.
+            by_source = {}
+            for kind in sorted(conditions):
+                for code, row in conditions[kind].items():
+                    by_source.setdefault((code, source_reference(row)), []).append(labels[kind])
+            subject = "; ".join(f"{' và '.join(items)} trên {code}" for (code, _), items in by_source.items())
+            sources = "; ".join(f"{' và '.join(items)} trên {ref}" for (_, ref), items in by_source.items())
+            notice += (f" Catalog cần xác định nội dung và phạm vi của {subject} đối với dòng {name} "
+                       f"khi {setup}, đợt {batch.upper()}.")
+            sources = "nội dung và phạm vi của " + sources
+        else:
+            notice += f" Catalog cần làm rõ {subject} khi {setup} có áp dụng cho dòng {name} hay không."
         gate = (f"Nếu điều kiện không áp dụng cho {name} hoặc Catalog đã xác nhận {name} đã đáp ứng điều kiện, "
                 f"dùng dòng {name} với {authority}" if len(conditions) == 1 else
                 f"Với từng yêu cầu, xác nhận yêu cầu đó không áp dụng cho {name} hoặc {name} đã đáp ứng. "
@@ -2648,7 +2662,7 @@ def reinstatement_followup(valid, available, stops, conditions, foreign, permit,
         promise = ("Tôi sẽ báo khi Catalog xác nhận dòng đo được chọn đủ điều kiện hiệu chuẩn và được phép dùng"
                    if set(conditions)=={"hiệu chuẩn"} else
                    f"Tôi sẽ báo khi Catalog làm rõ {subject} và xác nhận dòng đo được chọn đủ điều kiện sử dụng")
-        if "phụ lục" in conditions and permit:
+        if permit and ("phụ lục" in conditions or "điều khoản" in conditions):
             promise = f"Khi Catalog xác nhận dòng {name} đủ điều kiện, tôi sẽ báo theo {name} với quyền {authority}"
     else:
         holds = "; ".join(f"{source_reference(readings[name])} theo {origin}" for name, origin in orders.items())
@@ -2669,7 +2683,8 @@ def reinstatement_followup(valid, available, stops, conditions, foreign, permit,
                  f"với {documented_value(valid[1][1])} (lệch {difference} mL)")
     task += ". Chốt giá trị, đơn vị, revision và vị trí của dòng đủ điều kiện"
     if permit:
-        task += f" với quyền {source_reference(permit)} đã có cho ngày hỏi"
+        permit_scope = clearance if "điều khoản" in conditions else "đã có cho ngày hỏi"
+        task += f" với quyền {source_reference(permit)} {permit_scope}"
         notice += f" Quyền {authority} đã đủ"
     else:
         if not conditions:
@@ -2689,7 +2704,7 @@ def scoped_volume_dispute(valid, controls, permits, grant_reviews, trace_repairs
     foreign = [(row, reason) for row, reason in elsewhere if reason.startswith("ghi đợt ")]
     if stops and not questions and (conditions or (not available and (len(stops) > 1 or foreign))):
         permit = permits[min(independent)] if independent else None
-        result = reinstatement_followup(valid, available, stops, conditions, foreign, permit, setup, batch)
+        result = reinstatement_followup(valid, available, stops, conditions, foreign, permit, setup, batch, clearance)
         if result:
             why, task, promise = result
             if not permit:
