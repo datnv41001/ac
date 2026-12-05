@@ -1874,16 +1874,22 @@ def excluded_readings(records, selected, setup, mark, batch, metric):
 UNVERIFIED_VOLUME_VALUE = "chưa xác minh được số dương ở trường giá trị và dòng ký"
 
 
+INVALID_VOLUME_FIELD_UNIT = "đơn vị ở cột số chưa xác nhận được dung tích"
+
+
 def volume_operands(row, amount, symbol):
     """Return both operands in the catalog's base volume unit, keeping an unreadable value distinct from a mismatch."""
     unit = units(row["raw_unit"])
     raw = number(row["raw_value"])
     quote_unit = ALIASES[symbol]
-    if not unit or unit[1] or SCALES[unit[0]][0] != "volume" or SCALES[quote_unit][0] != "volume":
+    if SCALES[quote_unit][0] != "volume":
         return None, None, "đơn vị ở trường số hoặc trong kết luận không phải đơn vị dung tích"
     printed = number(amount)
-    field_ml = raw * SCALES[unit[0]][1] if raw is not None and raw > 0 else None
     quote_ml = printed * SCALES[quote_unit][1] if printed is not None and printed > 0 else None
+    if not unit or unit[1] or SCALES[unit[0]][0] != "volume":
+        # Retain the signed operand for Catalog. An incompatible cell never supplies a volume.
+        return None, quote_ml, INVALID_VOLUME_FIELD_UNIT
+    field_ml = raw * SCALES[unit[0]][1] if raw is not None and raw > 0 else None
     if field_ml is None or quote_ml is None:
         return field_ml, quote_ml, UNVERIFIED_VOLUME_VALUE
     reason = "" if field_ml == quote_ml else "số trong trường giá trị và số trong kết luận không bằng nhau sau quy đổi"
@@ -2231,7 +2237,7 @@ def mixed_reading_issue(row, reading, notes, readings, mark, dispute_lines, excl
     return why, (f"bổ sung {locate} của {ref}, rồi " if missing else "") + reconcile, ""
 
 
-def incomplete_line_followup(observation, mixed, mixed_value, permission, customer_review=None):
+def incomplete_line_followup(observation, mixed, mixed_value, permission, customer_review=None, release_after_review=None):
     """Keep the field and signed excerpt distinct until their values and citation are verified."""
     value, signed, amount, unit = observation
     sid = signed["source_id"]
@@ -2256,7 +2262,7 @@ def incomplete_line_followup(observation, mixed, mixed_value, permission, custom
         step = f"kiểm đúng dòng đo riêng đã ký tại {ref}"
 
     scale = SCALES["ml"][1]
-    field_value, _, _ = volume_operands(signed, amount, unit)
+    field_value, _, discrepancy = volume_operands(signed, amount, unit)
     if field_value is None:
         cell = "ô số đang tra" if norm(signed["raw_value"]) == "đang tra" else "ô số chưa xác minh được"
         citation = f"tra {missing} và " if missing else ""
@@ -2265,10 +2271,27 @@ def incomplete_line_followup(observation, mixed, mixed_value, permission, custom
         signed_unit = "mL" if ALIASES[unit] == "ml" else "L"
         task = (f"{step}; xác thực dòng đã ký ghi {amount} {signed_unit} và đối chiếu với tình trạng {cell} "
                 f"trên {sid}")
+        if discrepancy == INVALID_VOLUME_FIELD_UNIT:
+            field_unit = units(signed["raw_unit"])
+            column = (f"cột đơn vị ghi {signed['raw_unit']}" if field_unit else
+                      "cột đơn vị chưa rõ")
+            pending = "ô số đang tra, " if norm(signed["raw_value"]) == "đang tra" else ""
+            why = (f"Trên phiếu {sid}, {pending}{column}, còn dòng đã ký ghi dung tích bằng {signed_unit}. "
+                   f"Catalog cần {citation}đối chiếu đơn vị để xác thực dòng dung tích hiện hành")
+            task = (f"{step}; đối chiếu {column} với dòng đã ký ghi {amount} {signed_unit}"
+                    + (f" trong khi {cell}" if pending else "")
+                    + "; xác minh đúng đơn vị của dòng dung tích hiện hành")
         if mixed is not None and mixed_value != value:
             why += f"; phiếu gộp {mixed['source_id']} cũng cho kết quả khác"
             task += f"; đối soát trong cùng lần với dòng gộp {documented_value(mixed)}"
         after = f"quyền {permission}" if permission else "quyền dùng số còn hiệu lực cho ngày hỏi"
+        if release_after_review is not None:
+            # A review of this named paper must precede its release, outside the alternative.
+            release_after_review.append(
+                f"chỉ sau khi hoàn tất các bước trên mới chốt giá trị, đơn vị, revision và vị trí để báo theo {sid} cùng {after}. "
+                f"Chỉ khi không dùng được dòng trên {sid}, xác thực nguồn đo riêng thay thế đã ký, "
+                "hiện hành, đúng phạm vi và đủ quyền dùng số cho ngày hỏi")
+            return why, f"xét hai nhánh. Để dùng {sid}, {task}", ""
         task += (f"; chốt giá trị, đơn vị, revision và vị trí của nguồn hiện hành cùng {after}. "
                  f"Chỉ khi không xác thực được dòng trên {sid}, tìm nguồn đo riêng thay thế đã ký đúng phạm vi")
         return why, task, ""
@@ -2377,7 +2400,8 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
         field_value, quote_value, reason = volume_operands(row, amount, symbol)
         if missing or reason:
             detail = " và ".join(missing)
-            if field_value is None and quote_value is not None and number(row["raw_value"]) is None:
+            if field_value is None and quote_value is not None and (
+                    reason == INVALID_VOLUME_FIELD_UNIT or number(row["raw_value"]) is None):
                 observation = (quote_value, row, amount, symbol)
                 incomplete_lines.append(observation)
                 why, task, _ = incomplete_line_followup(observation, None, None, permission_basis)
@@ -2414,6 +2438,7 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
                 for r, note in elsewhere}
     bases = readings + [r for _, r, _, _ in incomplete_lines] + authority_rows
     single_incomplete = not valid and len(incomplete_lines) == len(rejected) == 1
+    release_after_review = []
     if (single_incomplete and not mixed_readings and
             all(not usable_reference(incomplete_lines[0][1][key]) for key in ("revision","locator"))):
         why, task, promise = incomplete_line_followup(incomplete_lines[0], None, None, permission_basis, customer_review)
@@ -2421,6 +2446,15 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
         promises.append(promise)
     for mixed_row, reading, exact in mixed_readings:
         notes = None if exact else mixed_note_requirements(mixed_row, reading, valid + incomplete_lines, bases)
+        if single_incomplete and notes and not release_after_review:
+            line = incomplete_lines[0]
+            if (any(step == "xác nhận đã rà soát trước khi dùng" and target["source_id"] == line[1]["source_id"]
+                    for step, target in notes[2])
+                    and volume_operands(line[1], line[2], line[3])[0] is None):
+                mixed_value, error = documented_volume(mixed_row, *reading.group(3, 4))
+                why, task, _ = incomplete_line_followup(line, None if error else mixed_row, mixed_value,
+                                                        permission_basis, release_after_review=release_after_review)
+                issues[0] = (why, task)
         if (single_incomplete and len(mixed_readings) == 1
                 and (notes is None or notes == ([], False, [], [], True))):
             mixed_value, error = documented_volume(mixed_row, *reading.group(3, 4))
@@ -2454,6 +2488,9 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
         issues.append((why, "lấy phiếu đo đã ký đúng vạch và cấu hình nêu trên, ghi giá trị, đơn vị, revision và vị trí"
                        + (f"; phiếu đã kiểm: {refs}" if refs else "")))
     if issues:
+        if release_after_review:
+            why, work = issues[-1]
+            issues[-1] = (why, "; ".join(filter(None, (work, *release_after_review))))
         return None, issues, promises
     value = next(iter(values)) / SCALES[target][1]
     symbol = "mL" if target == "ml" else "L"
