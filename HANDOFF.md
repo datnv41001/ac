@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**AMC-SALES-READING-AUTHORITY-01.** Sau review DH-42 đạt 4/4, ba hồ sơ KY-58 cần chỉnh ở hai dạng hỏi. Candidate phân biệt khối lượng trên dòng ký với dung tích, áp dụng rà soát QD cho mọi nguồn đo và gộp lần kiểm quyền sau các chỉ dẫn trên AV. Reviewer chấm riêng sáu câu KY-58 và DEV mới LB-49. [Task](research/sales_advice/READING-AUTHORITY.md).
+
 **AMC-SALES-READING-ELIGIBILITY-01.** Reviewer chấm 6/6 ca AR-68 dùng ngay, DH-42 còn bốn câu. Khi cột NK ghi g, Catalog tra vị trí và xác thực đơn vị trên dòng ký trước khi báo dung tích. Khi BT ràng buộc NK, việc rà soát theo BT thuộc nhánh dùng NK. Đọc riêng nhánh nguồn thay thế và kiểm quyền theo ngày. Đối chứng DEV mới dùng bình rót dịch nhuộm KY-58. [Task nghiên cứu](research/sales_advice/READING-ELIGIBILITY.md).
 
 **AMC-SALES-READING-VALIDATION-01.** Reviewer đã chấm 8/8 câu MN-53 đạt cả ba trường. Candidate kế tiếp sửa sáu câu AR-68: xác thực dòng GT khi ô số đang tra, nêu vai trò PS khi ba giá trị lệch, gộp hai điều kiện cho ngày 9/5 sau QP. Đối chứng DEV mới dùng bình chia hồ vải DH-42. [Task và tiêu chí](research/sales_advice/READING-VALIDATION.md).
