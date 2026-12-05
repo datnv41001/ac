@@ -1,5 +1,7 @@
 # AMC · Lộ trình phát triển và điểm tiếp quản
 
+**Sau review AG-91.** Kiểm việc dành cho Catalog khi một dòng bị dừng nhưng vẫn có một dòng độc lập. Kiểm riêng câu hỏi chưa rõ về phạm vi và trường hợp phải có văn bản mới được dùng lại nguồn. Bộ DEV RT-84 tách quyền mở lại còn thiếu, quyền đã có, quyền đi kèm rà soát, và kiểm cả tác động khi đảo vị trí chứng từ. Đọc phiếu điểm reviewer trước khi chọn revision tiếp theo. [Phạm vi](../research/sales_advice/DISPUTE-SCOPE.md).
+
 **Sau review TR-59.** Chấm xem lời khách đã giải thích gọn lý do chờ và điều kiện báo lại chưa. Đọc riêng phiếu Catalog để kiểm việc phân xử hai dòng ký, quyền mở lại và khi nào phải rà một mã quyền cụ thể. Trên AG-91 có thêm đối chứng ba số, cùng số sau quy đổi, lệnh tương lai, phiếu sai đợt và quyền mới còn thiếu vị trí. Chọn bước phát triển tiếp theo sau khi có điểm reviewer. [Phạm vi DEV](../research/sales_advice/SIGNED-DISPUTE.md).
 
 **Sau review LS-67.** Chấm riêng việc giao Catalog và câu Sales hẹn báo lại khi một chứng từ vừa treo kết luận đo vừa đặt câu hỏi về quyền. Với lệnh dừng mới hơn các quyền hiện hành, kiểm tra việc duy nhất còn thiếu theo ngày. Bộ DEV TR-59 có các đối chứng về văn bản mới đúng hoặc sai phạm vi, nguồn đo thực sự bất đồng và quyền thiếu truy vết. Mốc tiếp theo là đọc điểm reviewer trước khi chọn revision tiếp theo. [Phạm vi và tiêu chí](../research/sales_advice/READING-RELEASE.md).

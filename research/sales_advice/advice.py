@@ -2440,7 +2440,7 @@ def permit_routes(permits, trace_repairs, reviews, *, pending_scope=False):
             routes.append(f"dùng {source_reference(row)} sau khi " + " và ".join(steps))
         else:
             routes.append(f"dùng {source_reference(row)}" + ("" if pending_scope else " đã đủ quyền"))
-        if pending_scope:
+        if pending_scope and name not in reviews:
             routes[-1] += f" (chỉ rà soát {name} nếu chính quyền này thuộc phạm vi đã xác nhận)"
     return " hoặc ".join(routes)
 
@@ -2564,6 +2564,99 @@ def signed_basis_review(signed, mixed_notes, permits, trace_repairs, permission,
     else:
         promise = f"Dòng đo {sid} đã đủ. Tôi sẽ báo theo {sid} khi Catalog xác nhận đã rà soát và có thể dùng quyền {permission}."
     return [(why, task)], [promise]
+
+
+def signed_reconciliation(readings, *, conditional=False):
+    conclusion = ", rồi chốt" if conditional else ". Chốt"
+    return ("đối soát một lần các dòng dung tích riêng đã ký " + " và ".join(documented_value(r) for r in readings)
+            + conclusion + " một dòng hiện hành đúng phạm vi, ghi giá trị, đơn vị, revision và vị trí")
+
+
+def dispute_controls(mixed_notes, bases, readings):
+    """Bind each instruction to a source. Unrecognised or ambiguous document types stay in full review."""
+    stops, reviews, questions = {}, {}, []
+    reading_ids = {r["source_id"] for r in readings}
+    for row, _, notes in mixed_notes:
+        if notes is None:
+            continue
+        suspended, locate, directed, other, _ = notes
+        if locate or not reading_ids.issuperset(suspended) or not all(usable_reference(row[k]) for k in ("revision", "locator")):
+            return None
+        ref = source_reference(row)
+        for name in suspended:
+            stops.setdefault(name, []).append(row)
+        for step, doc in directed:
+            if step != "xác nhận đã rà soát trước khi dùng" or norm(doc["field"]) != "quyền dùng lại số đo":
+                return None
+            reviews.setdefault(doc["source_id"], []).append(ref)
+        if other:
+            scope = REVIEW_SCOPE.fullmatch(other[-1])
+            if len(other) != 2 or not PENDING_RECORD_REVIEW.fullmatch(norm(other[0])) or not scope or not scope[2]:
+                return None
+            matches = review_targets(scope[1], bases)
+            if len(matches) != 1 or norm(matches[0]["field"]) != "quyền dùng lại số đo":
+                return None
+            questions.append((scope[1], row))
+    # A stop alone does not resolve an existing multi-source dispute. Use the
+    # narrower path only when the note identifies a distinct permit review.
+    if questions or (stops and reviews):
+        return stops, reviews, questions
+    return None
+
+
+def scoped_volume_dispute(valid, controls, permits, grant_reviews, trace_repairs, unbound_reviews,
+                          customer_review, target, subject, clearance):
+    stops, reviews, questions = controls
+    readings = [line[1] for line in valid]
+    available = [line for line in valid if line[1]["source_id"] not in stops]
+    # The shortcut needs a usable alternative with one agreed value. More complex
+    # or completely suspended sets remain in the conservative adjudication path.
+    if stops and (len(stops) != 1 or len({line[0] for line in available}) != 1):
+        return None
+    for name, source in unbound_reviews:
+        reviews.setdefault(name, []).append(source)
+    independent = grant_reviews.keys() - reviews.keys()
+    if stops and independent and not questions:
+        customer_review["selected_permit"] = min(independent)
+        return signed_volume_claim(available, target, subject, cite_reading=True), [], []
+
+    tasks, notices = [], []
+    if questions:
+        for name, source in questions:
+            tasks.append(f"làm rõ phạm vi ghi chú “{name}?” trên {source_reference(source)} "
+                         f"(chỉ quyền {name} hay cả chứng từ khác sẽ dùng)")
+            notices.append(f"Cần làm rõ “{name}?” trên {source['source_id']}")
+        tasks.append("chỉ rà soát chứng từ được chọn nếu ghi chú đã làm rõ ràng buộc chứng từ đó")
+    if stops:
+        name, orders = next(iter(stops.items()))
+        origin_ids = " và ".join(dict.fromkeys(row["source_id"] for row in orders))
+        order_refs = " và ".join(dict.fromkeys(source_reference(row) for row in orders))
+        free = available[0][1]
+        alternative = free["source_id"]
+        gate = (f"Xác nhận ghi chú đã được làm rõ và hoàn tất mọi rà soát áp dụng cho {alternative} cùng quyền sẽ dùng"
+                if questions else "Dòng này đã đủ căn cứ đo. Chỉ còn xác nhận quyền báo số đúng phạm vi")
+        tasks.append(f"dùng dòng độc lập {source_reference(free)} khi {name} còn bị đình chỉ. "
+                     f"{gate}. "
+                     f"Nếu chọn dùng lại {name}, lấy văn bản xác nhận cho dùng lại theo {order_refs} trước, "
+                     f"rồi {signed_reconciliation(readings, conditional=True)}")
+        notices.append(f"{origin_ids} đang dừng dùng {name}. Nếu chọn dùng lại {name}, cần văn bản xác nhận "
+                       f"rồi mới đối soát với {alternative}")
+        permission_check = "làm rõ ghi chú và xác nhận quyền báo số" if questions else "xác nhận quyền báo số"
+        promise = f"Tôi sẽ báo theo dòng độc lập {alternative} khi Catalog {permission_check}"
+    else:
+        tasks.append(signed_reconciliation(readings))
+        ids = " và ".join(r["source_id"] for r in readings)
+        notices.append(f"Các dòng dung tích đã ký trên {ids} chưa thống nhất")
+        promise = "Tôi sẽ báo khi Catalog làm rõ ghi chú, chốt một dòng đo có nguồn và xác nhận quyền báo số"
+    if grant_reviews:
+        tasks.append("chọn một quyền " + clearance + ": " + permit_routes(permits, trace_repairs, reviews,
+                                                                          pending_scope=bool(questions)))
+    else:
+        customer_review["conditional_permit_reviews"] = [(name, ref) for name, refs in reviews.items() for ref in refs]
+    why = ". ".join(notices)
+    customer_review.update(dispute_notice=why, dispute_followup=promise, routed_review=True)
+    customer_review.pop("cell_checks", None)
+    return None, [(why, ", sau đó ".join(tasks))], []
 
 
 def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subject, *, permission_basis,
@@ -2724,6 +2817,13 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
         for _, _, notes in mixed_notes)
     independent_permits = grant_reviews.keys() - directed_permits
     permits = {r["source_id"]: r for r in authority_rows if r["source_id"] in grant_reviews or r["source_id"] in trace_repairs}
+    if len(values) > 1 and (only_mass_gaps or not rejected):
+        controls = dispute_controls(mixed_notes, bases, readings)
+        if controls:
+            routed = scoped_volume_dispute(valid, controls, permits, grant_reviews, trace_repairs, unbound_reviews,
+                                          customer_review, target, subject, alternative_grant_scope)
+            if routed is not None:
+                return routed
     # A missing permit changes how to clear the right, not which signed volumes disagree.
     # An unresolved note about a reading still goes through the full review below.
     permit_only_dispute = solely_permits or (not grant_reviews and detached_notes and unbound_reviews)
@@ -2733,8 +2833,7 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
             for _, doc in notes[2] if notes else ():
                 origins.setdefault(doc["source_id"], []).append(source_reference(note_row))
         ids = ", ".join(r["source_id"] for r in readings)
-        task = ("đối soát một lần các dòng dung tích riêng đã ký " + " và ".join(documented_value(r) for r in readings)
-                + ". Chốt một dòng hiện hành đúng phạm vi, ghi giá trị, đơn vị, revision và vị trí")
+        task = signed_reconciliation(readings)
         customer_review.pop("cell_checks", None)
         if not grant_reviews:
             for name, sources in origins.items():
@@ -2890,7 +2989,12 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
             why, work = issues[-1]
             issues[-1] = (why, "; ".join(filter(None, (work, *release_after_review))))
         return None, issues, promises
-    value = next(iter(values)) / SCALES[target][1]
+    return signed_volume_claim(valid, target, subject, cite_reading=cite_reading or bool(mixed_readings)), [], promises
+
+
+def signed_volume_claim(valid, target, subject, *, cite_reading):
+    readings = [line[1] for line in valid]
+    value = valid[0][0] / SCALES[target][1]
     symbol = "mL" if target == "ml" else "L"
     _, row, amount, quote_unit = valid[0]
     source_symbol = "mL" if quote_unit == "ml" else "L"
@@ -2900,10 +3004,10 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
     c["calculation"]["qualifiers"] = [r["excerpt"] for r in readings]
     if quote_unit != target:
         c["text"] += f" Dòng đo trên {row['source_id']} ghi {amount.replace('.', ',')} {source_symbol}."
-    elif cite_reading or mixed_readings:
+    elif cite_reading:
         c["text"] += f" Số đo đã được ký xác nhận trên phiếu {', '.join(c['source_ids'])}."
     c["calculation"]["unit"] = symbol
-    return c, [], promises
+    return c
 
 
 def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day, verified_periods=(), separate_tickets=False,
@@ -3078,9 +3182,9 @@ def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day,
     if followup or promises:
         gaps[0][1]["customer_followup"] = " ".join(filter(None, [*promises, followup]))
     if "dispute_notice" in customer_review:
+        promise = customer_review.get("dispute_followup", "Tôi sẽ báo khi Catalog chốt một số đo có nguồn và xác nhận quyền báo số")
         gaps[0][1].update(customer_reason=customer_review["dispute_notice"] + ".",
-                          customer_followup=f"Tôi sẽ báo khi Catalog chốt một số đo có nguồn và xác nhận "
-                                            f"quyền báo số cho {display_day}{stop}.")
+                          customer_followup=f"{promise} cho {display_day}{stop}.")
     elif (not grants and barrier and last_expiry and not later and not need and len(issues) == 1
             and "pending_signed_line" in customer_review):
         notice = detail or f"{last_expiry[1]} đã hết hiệu lực sau {last_expiry[3]}."
