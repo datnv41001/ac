@@ -81,6 +81,32 @@ class WorkOrderTests(unittest.TestCase):
         self.assertEqual((note["step"], note["proposed_lead"]), (5, "ai-managing-director"))
         self.assertEqual(result["authorization"], "NONE")
 
+    def test_scoped_exception_handoff_does_not_grant_execution(self):
+        catalog = {"owner_role": "ai-product-marketing-gtm",
+                   "resolve": "Xác minh số lượng của một SKU đúng lô.",
+                   "continue_with": "Sales trả tổng đã xác nhận."}
+        step = dict(self.product["workflows"][-1], on_blocked=catalog)
+        plan = build(dict(self.product, workflows=[step]), self.routes)
+        self.assertEqual(plan["route"][0]["proposed_handoff"]["on_blocked"], catalog)
+        self.assertEqual(plan["authorization"], "NONE")
+        self.assertIn("acceptance_owner", plan["open_decisions"])
+
+    def test_incomplete_or_unauthorized_exception_description(self):
+        valid = {"owner_role": "ai-market-researcher", "resolve": "Xác minh nguồn.",
+                 "continue_with": "Tiếp tục phần đã có căn cứ."}
+        for value in (None, "retry", {}, dict(valid, owner_role="unknown"), dict(valid, resolve=" "),
+                      dict(valid, continue_with=False), dict(valid, authorization="granted")):
+            step = dict(self.product["workflows"][0], on_blocked=value)
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                build(dict(self.product, workflows=[step]), self.routes)
+
+    def test_exception_does_not_duplicate_work(self):
+        stage = self.product["workflows"][0]
+        extra = dict(stage, on_blocked={"owner_role": "ai-product-marketing-gtm",
+                     "resolve": "Kiểm nguồn.", "continue_with": "Giữ phần đủ căn cứ."})
+        with self.assertRaisesRegex(ValueError, "identical handoff"):
+            build(dict(self.product, workflows=[stage, extra]), self.routes)
+
     def test_drift_fails_before_planning(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

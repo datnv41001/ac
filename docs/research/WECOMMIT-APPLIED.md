@@ -52,6 +52,10 @@ Ngày đối chiếu 06/12/2026. [Sổ nguồn theo từng mục](WECOMMIT-SOURC
 
 ## Task và bàn giao
 
+**Thay đổi dùng chung cho công ty.** Công cụ lập phiếu nay nhận nhánh xử lý `on_blocked` cho một bước của bất kỳ workflow nào. PM có thể đọc chính xác “ai nhận lại, cần giải quyết gì, phần nào tiếp tục” trong JSON xuất ra. Ở luồng Sales, Catalog chỉ nhận dòng VB-7 thiếu. Ở [luồng Agency](../examples/work-order-agency.json), Research nhận lại câu hỏi phân biệt vướng chi phí với vướng kỹ thuật, còn Strategist giao được hai CTA có điều kiện cho Account ngay. Một lời khai tự cấp quyền hay vai trò ngoài charter làm phiếu không hợp lệ. Đây là hướng dẫn lập việc ngoại tuyến; việc phân quyền và giao người thật thuộc workflow hiện hành.
+
+**Bằng chứng của phần sửa.** Hai đối chứng thất bại trước khi sửa; sau sửa 12/12 unit test công cụ đạt. Đã chạy CLI cho cả hai loại doanh nghiệp, kiểm quyền vẫn là `NONE`, đối chiếu brief cũ và danh mục cho kết quả giống nguyên byte. Môi trường Python 3.12.14 standard library không có pytest, nên chưa chạy full suite ứng dụng.
+
 **Kiểm chứng cục bộ.** Python 3.12.14 tạo được bản giao tám bước bằng entry point hiện có. Trạng thái `DRAFT_FOR_REVIEW`, quyền `NONE`. Còn năm quyết định: xác nhận nhu cầu thật, ca dùng, người có quyền nhận, ngân sách và thời gian/công sửa theo cách hiện tại. Kiểm đồ án phủ 24 workflow, 49 module, 37 vai trò. Chín test work order, chín test Editor và sáu test Landing đạt. Bài kiểm giao việc cũ báo 27 handoff và 10 đối chứng bị từ chối. Các test kiểm hợp đồng và dữ kiện DEV. Mức hữu ích của câu mở video và hiệu quả bán hàng cần lượt sử dụng riêng.
 
 | Trường AMC | Phạm vi của lượt này |

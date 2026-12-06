@@ -1,6 +1,6 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
-**AMC-WECOMMIT-APPLIED-01.** Đã lập [sổ nguồn công khai](docs/research/WECOMMIT-SOURCES.md) và [bản giao video → Landing → Sales](docs/research/WECOMMIT-APPLIED.md). Mở [brief mẫu](docs/examples/work-order-video-to-sales.json) qua công cụ work order hiện có. Bước có thể quyết định giá trị tiếp theo là chủ nghiệp vụ xác nhận một lần sử dụng thật và cách đo công hỏi lại. Hướng nghiên cứu này bổ sung cho review KN-48/CP-84.
+**AMC-WECOMMIT-APPLIED-01.** [Sổ nguồn công khai](docs/research/WECOMMIT-SOURCES.md) và [bản giao video → Landing → Sales](docs/research/WECOMMIT-APPLIED.md) liên kết bài học với quyết định của doanh nghiệp. Công cụ work order hỗ trợ `on_blocked` cho từng bước. [In-house](docs/examples/work-order-video-to-sales.json) chuyển riêng số SKU thiếu cho Catalog; [Agency](docs/examples/work-order-agency.json) chuyển phần chứng cứ chưa phân xử cho Research. Khi tiếp quản, hỏi chủ nghiệp vụ xác nhận một lần sử dụng thật để đo công hỏi lại và công sửa. Hướng này bổ sung cho review KN-48/CP-84.
 
 **Điểm vào cho AI và người giao việc.** [Hướng dẫn toàn dự án](docs/AMC-WORK-ORDER.md) nối một nhu cầu với trình tự workflow, người nhận, điều kiện duyệt và bằng chứng sử dụng. Dùng hai brief mẫu để xem phiếu cho In-house và Agency. Việc gần nhất là lấy kết quả review KN-48/CP-84, rồi đối chiếu với nhu cầu thật của pilot và chi phí trước khi quyết định ưu tiên vòng sửa tiếp.
 

@@ -127,13 +127,22 @@ def build_context(brief, routes):
     known_roles = {r for route in routes.values() for r in route["roles"]}
     handoff_fields = {"workflow", "lead_role", "deliver", "to", "ready_when"}
     for step in steps:
-        if (not isinstance(step, dict) or step.keys() != handoff_fields
-                or not all(isinstance(v, str) and v.strip() for v in step.values())):
+        if (not isinstance(step, dict) or not handoff_fields <= step.keys()
+                or step.keys() - (handoff_fields | {"on_blocked"})
+                or not all(isinstance(step[k], str) and step[k].strip() for k in handoff_fields)):
             raise ValueError("Each handoff needs workflow, lead_role, deliver, to and ready_when")
         key = step["workflow"]
         if key not in routes or step["lead_role"] not in known_roles:
             raise ValueError(f"Unknown workflow or logical role: {key}, {step['lead_role']}")
-        signature = tuple(sorted(step.items()))
+        if "on_blocked" in step:
+            blocked = step["on_blocked"]
+            if (not isinstance(blocked, dict) or blocked.keys() != {"owner_role", "resolve", "continue_with"}
+                    or not all(isinstance(v, str) and v.strip() for v in blocked.values())):
+                raise ValueError(f"{key}: on_blocked needs owner_role, resolve and continue_with")
+            if blocked["owner_role"] not in known_roles:
+                raise ValueError(f"{key}: unknown role for blocked work: {blocked['owner_role']}")
+        # A different exception note does not create a second delivery.
+        signature = tuple(sorted((k, step[k]) for k in handoff_fields))
         if signature in seen:
             raise ValueError(f"{key}: identical handoff already present")
         seen.add(signature)

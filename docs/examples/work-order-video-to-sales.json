@@ -47,7 +47,12 @@
       "lead_role": "ai-solutions-consultant",
       "deliver": "Lời khách nêu phần đủ nguồn. Chuyển đúng một việc về số VB-7 cho Catalog.",
       "to": "Catalog và người bán",
-      "ready_when": "Không suy số lượng từ phần dư; người nhận biết đúng SKU, lô và chứng từ cần xem."
+      "ready_when": "Không suy số lượng từ phần dư. Người nhận biết đúng SKU, lô và chứng từ cần xem.",
+      "on_blocked": {
+        "owner_role": "ai-product-marketing-gtm",
+        "resolve": "Catalog xác minh riêng dòng số lượng VB-7 của SET-47 lô xanh và trả revision, vị trí cho Sales. Phiếu R v3 §2 chỉ xác nhận thành phần.",
+        "continue_with": "Sales trả ngay tổng 12 món/thùng và 5 món VA-2/thùng của lô xanh. Giữ số lượng VB-7 chờ xác nhận."
+      }
     },
     {
       "workflow": "WF-14",

@@ -39,6 +39,8 @@ Chi tiết theo từng workflow, 49 module và 37 vai trò được duy trì t�
 
 Khi việc đi từ nội dung tới Sales, dùng [brief video → Landing → Sales](examples/work-order-video-to-sales.json) với cùng lệnh `--brief` bên dưới. [Bản giao mẫu](research/WECOMMIT-APPLIED.md) có hai câu mở, một CTA, việc giao Catalog và cách đo số lần hỏi lại. Ví dụ dùng dữ liệu DEV đã khóa.
 
+Khi phòng nhận việc có thể gặp một vướng mắc cụ thể, thêm `on_blocked` vào bước đó. Ghi `owner_role` theo mã vai trò trong charter, `resolve` cho đúng dữ kiện hoặc quyết định cần xử lý, và `continue_with` cho phần có thể giao ngay. Nếu toàn bộ đầu ra phụ thuộc cùng một căn cứ, ghi rõ phải chờ và điều kiện tiếp tục. Trường này chỉ mô tả việc chuyển nội bộ trong bản nháp. Tại lúc sử dụng vẫn phải kiểm quyền đọc nguồn, quyền của bên nhận và người có thẩm quyền hành động. Brief cũ có thể bỏ trường này. Hai ví dụ In-house và Agency minh họa việc quy trách nhiệm cho Catalog và Research.
+
 Từ gốc repo, dùng Python 3.12.14. Kết quả JSON ra stdout để con người đọc hoặc AI dùng làm ngữ cảnh. Dùng dữ liệu tổng hợp cho tài liệu public. Giữ brief thật và chứng từ ở kho đã duyệt.
 
 ```text
