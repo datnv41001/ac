@@ -3715,8 +3715,18 @@ def withdrawal_targets(row, batch, day):
                         "chưa thống nhất phạm vi phụ lục": "annex",
                         "phạm vi riêng chưa xác định theo biên bản khác": "minutes",
                         "chưa xác định quyền với hồ sơ còn lại": "remaining_records"}
-        while sentences and sentences[-1] in clause_types:
-            pending.add(clause_types[sentences.pop()])
+        unresolved_order = re.compile(r"(?:văn bản còn có một |có một )?lệnh mới chưa xác định (?:được )?đối tượng")
+        while sentences:
+            suffix = sentences[-1]
+            if suffix in clause_types:
+                pending.add(clause_types[suffix])
+            elif unresolved_order.fullmatch(suffix):
+                pending.add("order_target")
+            else:
+                break
+            sentences.pop()
+        if "order_target" in pending and not {"annex", "minutes", "permission", "journal"} <= pending:
+            return None
         match = re.fullmatch(rf"từ ({DAY}), rút kết luận ([\w-]+) của (?:đợt|lô) ({ID_TOKEN})\. "
                              r"không dùng \2 để xác lập số đo hoặc làm căn cứ cấp quyền báo số\.?", ". ".join(sentences))
         verb = "rút"
@@ -3834,7 +3844,8 @@ def withdrawn_volume(rows, directives, docs, metric, mark, setup, batch, day, ta
         domains = set().union(*(p.pending_clauses for _, p in pairs))
         pending = " và ".join(label for key, label in (("permission", "quyền báo số"), ("journal", "nhật ký đo"),
                                                        ("annex", "phạm vi phụ lục"), ("minutes", "biên bản được dẫn"),
-                                                       ("remaining_records", "các hồ sơ còn lại")) if key in domains)
+                                                       ("remaining_records", "các hồ sơ còn lại"),
+                                                       ("order_target", "đối tượng của lệnh mới")) if key in domains)
         return gap("catalog_owner", f"Chưa rõ phạm vi của điều khoản đang chờ phân xử về {pending}.",
                    f"{subject}. Xác minh điều khoản, dòng đo và giấy phép áp dụng.",
                    f"Chỉ báo {subject} khi đã xác minh dòng đo và quyền đúng phạm vi sau khi làm rõ điều khoản.")
@@ -3867,15 +3878,21 @@ def withdrawn_volume(rows, directives, docs, metric, mark, setup, batch, day, ta
 
 def cited_annex_handoff(row, directive, reading, missing, right, expiry, subject, day, stop):
     """Request evidence for each affected leg. A pending clause can never authorize delivery."""
-    rid, pid = reading["source_id"], right["source_id"]
+    rid = reading["source_id"]
+    pid = right["source_id"] if right else None
     dr = f"{row['source_id']} bản {row['revision']}"
     remaining = "remaining_records" in directive.pending_clauses
+    unknown_target = "order_target" in directive.pending_clauses
+    candidates = f"{rid}, {pid}" if pid and not expiry else f"{rid}, quyền mới"
     check = (f"Đọc phụ lục tại {source_reference(row)}" if directive.located else
              f"Tra vị trí phụ lục trên {dr}")
     check += f" và đối chiếu biên bản được dẫn. Xét riêng nhật ký {rid} và điều khoản quyền báo số."
     if remaining:
-        check += (f" Làm rõ mệnh đề về các hồ sơ còn lại có ràng buộc {rid}, {pid} hoặc nguồn thay "
+        check += (f" Làm rõ mệnh đề về các hồ sơ còn lại có ràng buộc {candidates} hoặc nguồn thay "
                   "đang xét hay không; chỉ dùng chứng từ khi đã xác nhận được phép sử dụng.")
+    if unknown_target:
+        check += (f" Xác định đối tượng của lệnh mới: {candidates} hay nguồn thay. "
+                  "Giữ chứng từ còn dùng được, chỉ xử lý phần bị ràng buộc.")
     trace = " và ".join(missing)
     ref = rid if "revision" in missing else f"{rid} bản {reading['revision']}"
     if "vị trí" not in missing:
@@ -3886,21 +3903,32 @@ def cited_annex_handoff(row, directive, reading, missing, right, expiry, subject
     else:
         reading_step = (f"Giữ dòng ký trên {source_reference(reading)} nếu nhật ký được phép dùng; "
                         "nếu bị hạn chế, xác nhận được dùng lại hoặc chọn dòng thay đã ký đủ căn cứ.")
-    if expiry:
+    if not right:
+        right_step = (f"Hồ sơ thiếu văn bản mở lại. Lấy văn bản cho phép báo số đúng phạm vi cho {day}, cấp{stop}. "
+                      f"Xác thực văn bản theo {dr} nếu thuộc diện rà soát.")
+    elif expiry:
         right_step = (f"{pid} đã hết hiệu lực sau {expiry}. Lấy quyền mới đúng phạm vi cho {day}, cấp{stop}. "
                       f"Kiểm quyền mới theo điều khoản trên {dr} nếu thuộc diện rà soát.")
     else:
         right_step = (f"Với cả hai đường đo, dùng {pid} khi điều khoản trên {dr} cho phép, hoặc xác thực "
                       f"quyền thay đủ căn cứ cho {day}{stop}.")
-    reason = (f"Phải đối chiếu phụ lục trên {dr} với biên bản được dẫn để biết nhật ký {rid} có được dùng "
-              f"và quyền {pid} có áp dụng cho {day} hay không.")
-    if expiry:
+    if not right:
+        reason = (f"Hồ sơ thiếu văn bản mở lại cho {day}{stop}. Cần đối chiếu phụ lục trên {dr} và biên bản được dẫn "
+                  f"để biết nhật ký {rid} có được dùng, đồng thời lấy quyền cho đúng vạch, cấu hình và đợt đang hỏi.")
+    elif expiry:
         reason = (f"{pid} đã hết hiệu lực sau {expiry}. Cần kiểm nhật ký {rid} theo phụ lục trên {dr} và "
                   f"biên bản được dẫn, đồng thời xin quyền mới cho {subject}, cấp{stop}.")
-    if remaining:
-        reason += f" Cần làm rõ điều khoản về các hồ sơ còn lại áp dụng cho {rid}, {pid} hay cả nguồn thay."
+    else:
+        reason = (f"Phải đối chiếu phụ lục trên {dr} với biên bản được dẫn để biết nhật ký {rid} có được dùng "
+                  f"và quyền {pid} có áp dụng cho {day} hay không.")
+    if remaining and not unknown_target:
+        reason += f" Cần làm rõ điều khoản về các hồ sơ còn lại áp dụng cho {candidates} hay cả nguồn thay."
+    if unknown_target:
+        reason += f" Lệnh mới chưa rõ đối tượng; cần xác định ảnh hưởng tới {candidates} và nguồn thay đang xét."
     if missing:
         reason += f" Dòng ký {rid} còn thiếu {trace}."
+        if expiry and remaining:
+            reason += " Nếu chưa xác thực được dòng này, có thể dùng dòng thay đã ký, đủ truy vết và đúng phạm vi."
     work = f"{subject}. {check} {reading_step} {right_step}"
     release_reading = f"Dùng {rid} nếu nhật ký được phép sử dụng"
     if missing:
@@ -3911,6 +3939,8 @@ def cited_annex_handoff(row, directive, reading, missing, right, expiry, subject
     scope_gate = f"Sau khi xác định riêng phạm vi nhật ký và giấy phép trong phụ lục {dr} và biên bản được dẫn"
     if remaining:
         scope_gate += ", kể cả phạm vi của điều khoản về các hồ sơ còn lại đối với nguồn thay"
+    if unknown_target:
+        scope_gate += f", và làm rõ đối tượng của lệnh mới để xác nhận {candidates} hoặc nguồn thay được phép dùng"
     resume = f"{scope_gate}, Sales chỉ báo {subject} khi đủ hai căn cứ. {release_reading} {right_step}"
     claims, gaps = gap("catalog_owner", reason, work, resume)
     gaps[0][1]["customer_followup"] = f"Tôi sẽ báo dung tích khi Catalog xác nhận đủ dòng đo và quyền cho {day}."
@@ -3942,11 +3972,12 @@ def pending_clause_ticket(row, directive, proof, alternative, subject, day):
         return None
     reading, missing = proof["trace_only"][0] if needs_trace else (readings[0], ())
     permit = proof["permit"]
-    if minutes and (remaining or missing or not permit):
+    if minutes and (remaining or missing or not permit or "order_target" in directive.pending_clauses):
         if permit != alternative["permit"] or proof["stop"] != alternative["stop"]:
             return None
         expiry = None
-        if not permit:
+        if not permit and not (proof["no_grant_document"] and proof["only_stop"] and
+                               proof["only_stop"] == alternative["only_stop"]):
             # Only identify an expired grant if both scope interpretations agree.
             rejected = proof["rejected_grant"]
             expired = proof["expired"]
@@ -4372,7 +4403,8 @@ def volume_under_withdrawals(rows, directives, docs, metric, mark, setup, batch,
             key, why = next(iter(unusable.items()))
             rejected = permits[key], why
         only_stop = barrier[1]["source_id"] if valid_barrier and sum(norm(r["field"]) == "hiệu lực số đo" for r in docs) == 1 else None
-        proof.update(readings=[line[1] for line in readings], conflict=conflict, permit=permit, stop=stop,
+        proof.update(no_grant_document=all(norm(r["field"]) == "hiệu lực số đo" for r in docs),
+                     readings=[line[1] for line in readings], conflict=conflict, permit=permit, stop=stop,
                      expired=expired, only_stop=only_stop, foreign_readings=foreign_readings, reading_repairs=repairs,
                      trace_only=trace_only, permit_without_locator=permits.get(trace_id), rejected_grant=rejected)
     if measurement and not permit and unresolved_order and valid_barrier:
