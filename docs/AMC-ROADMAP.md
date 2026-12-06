@@ -1,5 +1,7 @@
 # AMC · Lộ trình phát triển và điểm tiếp quản
 
+**Sau sửa CP-84.** Reviewer kiểm sáu lời và phiếu CP-84, rồi đối chiếu bình pha màu BN-62 với các đối chứng về tiêu đề, liên hệ ở vị trí nguồn, quyền theo ngày và sai đợt. [Hồ sơ DEV](../research/sales_advice/REFERENCE-SCOPE.md).
+
 **Sau sửa KN-48.** Reviewer đọc riêng lời Sales, phiếu Catalog và điều kiện báo lại của bốn câu KN-48. Trên bình chia dịch tráng CP-84, kiểm cả trường hợp chính quyền báo số có dẫn mã bị cấm, quyền đã hết hạn hoặc có dòng thứ ba mâu thuẫn. [Task](../research/sales_advice/REFERENCE-MEANING.md).
 
 **Sau review UF-53.** Đọc điểm của reviewer cho tám câu đã sửa và 36 câu KN-48. Đối chiếu việc chọn dòng độc lập, xử lý chứng từ bị thay thế và trường hợp chỉ nhắc mã mà chưa chứng minh phụ thuộc. Kiểm mức dùng ngay của phiếu Catalog và điều kiện Sales báo lại. [Task](../research/sales_advice/READING-INDEPENDENCE.md).

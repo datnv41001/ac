@@ -72,6 +72,7 @@ def fixture(profile, compound):
 
 READY = {p: ("751", {"DN", "GV"}) for p in ("explicit", "order_no_location", "order_no_revision", "index_equal")}
 READY["swapped_dependency"] = ("736", {"QR", "GV"})
+READY["index_only"] = ("736", {"QR", "GV"})
 
 
 class ReferenceMeaningTests(unittest.TestCase):

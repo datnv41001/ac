@@ -2600,6 +2600,7 @@ def source_ban_followup(valid, notes_by_source, prohibitions, permit_rows, grant
     readings = {row["source_id"] for _, row, _, _ in valid}
     unlisted = prohibitions.keys() - readings - permit_rows.keys()
     references = {}
+    title_notes = {}
     possible_bases = [line[1] for line in valid] + [permit_rows[p] for p in granted if p in permit_rows]
     for code in sorted(unlisted):
         if not distinct_document_code(code) or review_targets(code, scoped_rows):
@@ -2608,8 +2609,15 @@ def source_ban_followup(valid, notes_by_source, prohibitions, permit_rows, grant
         # entire code so that a different, hyphenated identifier stays distinct.
         token = re.compile(r"(?<![\w-])" + re.escape(code) + r"(?![\w-])", re.IGNORECASE)
         for record in possible_bases:
-            if any(token.search(record[k]) for k in ("document", "excerpt", "locator")):
-                references.setdefault(record["source_id"], []).append(code)
+            in_evidence = any(token.search(record[k]) for k in ("excerpt", "locator"))
+            if in_evidence or token.search(record["document"]):
+                sid = record["source_id"]
+                references.setdefault(sid, []).append(code)
+                if not in_evidence:
+                    title = norm(record["document"])
+                    for note in ("mục tra", "chờ xác minh"):
+                        if any(title == norm(f"{kind} {sid} ({note} {code})") for kind in ("Phiếu", "Sổ")):
+                            title_notes[sid, code] = note
     by_order = {}
     missing_trace = {}
     for name, orders in prohibitions.items():
@@ -2641,7 +2649,14 @@ def source_ban_followup(valid, notes_by_source, prohibitions, permit_rows, grant
 
     candidates = [line for line in valid if line[1]["source_id"] not in prohibitions]
     eligible = [line for line in candidates if line[1]["source_id"] not in references]
-    linked = [line[1] for line in candidates if line[1]["source_id"] in references]
+    if not eligible:
+        # A catalog index in the title alone does not suspend the signed value.
+        # A reference in the signed evidence or locator is still material.
+        eligible = [line for line in candidates
+                    if all(title_notes.get((line[1]["source_id"], code)) == "mục tra"
+                           for code in references[line[1]["source_id"]])]
+    eligible_ids = {line[1]["source_id"] for line in eligible}
+    linked = [line[1] for line in candidates if line[1]["source_id"] not in eligible_ids]
     indexed = {}
     if eligible and linked and len({line[0] for line in candidates}) > 1:
         # A signed basis explicitly derived from a restricted source need not be
@@ -2652,14 +2667,13 @@ def source_ban_followup(valid, notes_by_source, prohibitions, permit_rows, grant
             codes = references[sid]
             if any(title == norm(f"{kind} {sid} theo {code}") for code in codes for kind in ("Phiếu", "Sổ")):
                 continue
-            if len(codes) != 1 or not any(title == norm(f"{kind} {sid} (mục tra {codes[0]})")
-                                          for kind in ("Phiếu", "Sổ")):
+            if len(codes) != 1 or (sid, codes[0]) not in title_notes:
                 return None
             indexed[sid] = codes[0]
     if any(action == "lấy" for _, _, action in checks) and len(eligible) != 1:
         return None  # The instruction's scope cannot be assigned to one remaining measurement.
     comparison = [line for line in candidates
-                  if line[1]["source_id"] not in references or line[1]["source_id"] in indexed]
+                  if line[1]["source_id"] in eligible_ids or line[1]["source_id"] in indexed]
     values = {line[0] for line in comparison}
     linked_permits = sorted((granted.keys() - prohibitions.keys()) & references.keys())
     permits = sorted(granted.keys() - prohibitions.keys() - references.keys())
@@ -2719,12 +2733,20 @@ def source_ban_followup(valid, notes_by_source, prohibitions, permit_rows, grant
         if indexed:
             for sid, code in indexed.items():
                 orders = " và ".join(dict.fromkeys(clause_location(r) for r in prohibitions[code]))
-                tasks.append(f"làm rõ căn cứ ký của {sid}, vì mục tra {code} chưa chứng minh sự phụ thuộc. "
+                note = title_notes[sid, code]
+                if note == "chờ xác minh":
+                    notices.append(f"Catalog cần làm rõ {sid} có dựa vào {code} hay không")
+                    reason = f"ghi chú “{note} {code}” chưa cho biết dòng ký có dựa vào {code} hay không"
+                else:
+                    reason = f"mục tra {code} chưa chứng minh sự phụ thuộc"
+                tasks.append(f"làm rõ căn cứ ký của {sid}, vì {reason}. "
                              f"Nếu xác nhận {sid} thực sự phụ thuộc {code} bị cấm theo {orders}, loại {sid}")
             if len(comparison) == 2:
                 task = f"nếu cả hai dòng còn đủ căn cứ, {task}. Nếu chỉ còn dòng độc lập {available}, chốt dòng đó"
             else:
-                task += ". Chỉ phân xử các dòng còn đủ căn cứ sau khi xác minh mục tra"
+                pending_titles = any(title_notes[sid, code] == "chờ xác minh" for sid, code in indexed.items())
+                target_note = "phạm vi các dẫn chiếu" if pending_titles else "mục tra"
+                task += f". Chỉ phân xử các dòng còn đủ căn cứ sau khi xác minh {target_note}"
         pending = "Catalog chốt một dòng đo" if indexed else "Catalog chốt được một dòng đo sau khi phân xử"
     elif checks:
         task = "giữ dòng " + source_reference(eligible[0][1]) + " để xác minh điều kiện chọn nguồn"
@@ -3219,6 +3241,9 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
             result = source_ban_followup(valid, controls_notes, prohibitions, permit_rows, grant_reviews, rows,
                                          target, subject, setup, batch, alternative_grant_scope, customer_review)
             if result is not None:
+                if customer_review.get("checking_linked_reading"):
+                    customer_review["other_batch_readings"] = [
+                        excluded[row["source_id"]] for row, reason in elsewhere if reason.startswith("ghi đợt ")]
                 return result
         why = "; ".join(f"{' và '.join(dict.fromkeys(clause_location(r) for r in docs))} cấm dùng {name}"
                         for name, docs in prohibitions.items())
@@ -3625,6 +3650,8 @@ def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day,
         action += " Quyền dùng lại đúng phạm vi đã có."
     if refs.strip("; "):
         action += " Căn cứ: " + refs.strip("; ") + "."
+    if customer_review.get("other_batch_readings"):
+        action += " Phiếu khác đợt đã loại: " + "; ".join(customer_review["other_batch_readings"]) + "."
     if issues or claim:
         excluded_reads = excluded_readings(records, rows[0], setup, mark, batch, metric)
         if excluded_reads:
