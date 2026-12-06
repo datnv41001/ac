@@ -3714,7 +3714,7 @@ def withdrawal_targets(row, batch, day):
     if not match:
         # Peel only complete, attributed pending clauses. Unrecognized text stays
         # in the operative statement and fails its full-match below.
-        sentences = norm(row["excerpt"]).removesuffix(".").split(". ")
+        sentences = re.split(r"\. |(?<=\?) ", norm(row["excerpt"]).removesuffix("."))
         clause_types = {"chờ phân xử cả các giấy phép khác": "permission", "chờ phân xử cả nhật ký đo": "journal",
                         "chưa thống nhất phạm vi phụ lục": "annex",
                         "phạm vi riêng chưa xác định theo biên bản khác": "minutes",
@@ -3723,6 +3723,8 @@ def withdrawal_targets(row, batch, day):
         unresolved_order = re.compile(r"(?:văn bản còn có một |có một )?lệnh mới chưa xác định (?:được )?đối tượng")
         pending_attachment = re.compile(r"trưởng ca (?:còn|đang) kiểm (?:hồ sơ|tài liệu) đính kèm")
         returned_document = re.compile(r"trưởng ca đã trả lại (?:một )?(?:hồ sơ|tài liệu) chưa rõ nội dung")
+        return_question = re.compile(r"trưởng ca có trả lại (?:hồ sơ|tài liệu) (?:hay )?không\?")
+        package_return = re.compile(r"thủ kho đã trả lại (?:một )?(?:hộp đựng|thùng đựng)")
         while sentences:
             suffix = sentences[-1]
             if suffix in clause_types:
@@ -3733,10 +3735,19 @@ def withdrawal_targets(row, batch, day):
                 pending.add("attachment_review")
             elif returned_document.fullmatch(suffix):
                 pending.add("returned_document")
+            elif return_question.fullmatch(suffix):
+                pending.add("return_question")
+            elif package_return.fullmatch(suffix):
+                # A physical container is not a measurement or a permission document.
+                pass
             else:
                 break
             sentences.pop()
-        if pending.intersection({"order_target", "form_effectivity", "attachment_review", "returned_document"}) and not {"annex", "minutes", "permission", "journal"} <= pending:
+        if pending.intersection({"order_target", "form_effectivity", "attachment_review"}) and not {"annex", "minutes", "permission", "journal"} <= pending:
+            return None
+        if pending.intersection({"returned_document", "return_question"}) and not {"minutes", "permission", "journal"} <= pending:
+            return None
+        if {"returned_document", "return_question"} <= pending:
             return None
         match = re.fullmatch(rf"từ ({DAY}), rút kết luận ([\w-]+) của (?:đợt|lô) ({ID_TOKEN})\. "
                              r"không dùng \2 để xác lập số đo hoặc làm căn cứ cấp quyền báo số\.?", ". ".join(sentences))
@@ -3859,7 +3870,8 @@ def withdrawn_volume(rows, directives, docs, metric, mark, setup, batch, day, ta
                                                        ("order_target", "đối tượng của lệnh mới"),
                                                        ("form_effectivity", "hiệu lực biểu mẫu đã đổi"),
                                                        ("attachment_review", "hồ sơ đính kèm trưởng ca đang kiểm"),
-                                                       ("returned_document", "tài liệu trưởng ca đã trả lại")) if key in domains)
+                                                       ("returned_document", "tài liệu trưởng ca đã trả lại"),
+                                                       ("return_question", "việc trưởng ca có trả tài liệu hay không")) if key in domains)
         return gap("catalog_owner", f"Chưa rõ phạm vi của điều khoản đang chờ phân xử về {pending}.",
                    f"{subject}. Xác minh điều khoản, dòng đo và giấy phép áp dụng.",
                    f"Chỉ báo {subject} khi đã xác minh dòng đo và quyền đúng phạm vi sau khi làm rõ điều khoản.")
@@ -3900,11 +3912,13 @@ def cited_annex_handoff(row, directive, reading, missing, right, expiry, subject
     form_changed = "form_effectivity" in directive.pending_clauses
     attachment = "attachment_review" in directive.pending_clauses
     returned = "returned_document" in directive.pending_clauses
+    question = "return_question" in directive.pending_clauses
+    document = "phụ lục" if "annex" in directive.pending_clauses else "điều khoản"
     candidates = f"{rid}, {pid}" if pid and not (expiry or wrong_mark) else f"{rid}, quyền mới"
-    check = (f"Đọc phụ lục tại {source_reference(row)}" if directive.located else
-             f"Tra vị trí phụ lục trên {dr}")
+    check = (f"Đọc {document} tại {source_reference(row)}" if directive.located else
+             f"Tra vị trí {document} trên {dr}")
     check += f" và đối chiếu biên bản được dẫn. Xét riêng nhật ký {rid} và điều khoản quyền báo số."
-    if remaining and not (form_changed or attachment or returned):
+    if remaining and not (form_changed or attachment or returned or question):
         check += (f" Làm rõ mệnh đề về các hồ sơ còn lại có ràng buộc {candidates} hoặc nguồn thay "
                   "đang xét hay không; chỉ dùng chứng từ khi đã xác nhận được phép sử dụng.")
     if unknown_target:
@@ -3913,7 +3927,7 @@ def cited_annex_handoff(row, directive, reading, missing, right, expiry, subject
     if form_changed:
         check += (f" Xác định biểu mẫu nào đã đổi, thời điểm có hiệu lực và việc đổi mẫu có ràng buộc "
                   f"{candidates} hoặc nguồn thay cho {day} hay không. Chỉ xử lý chứng từ bị ảnh hưởng.")
-    if attachment or returned:
+    if attachment or returned or question:
         right_to_check = f"quyền {pid}" if pid and not (expiry or wrong_mark) else "quyền mới"
         affected_records = f"nhật ký {rid}, {right_to_check} hoặc nguồn thay"
     if attachment:
@@ -3922,6 +3936,9 @@ def cited_annex_handoff(row, directive, reading, missing, right, expiry, subject
     if returned:
         check += (f" Xác định tài liệu nào trưởng ca đã trả lại, nội dung và phạm vi của tài liệu đó. "
                   f"Làm rõ việc trả lại ảnh hưởng thế nào tới {affected_records} cho {day}.")
+    if question:
+        check += (f" Xác nhận trưởng ca có trả tài liệu hay không. Nếu có, xác định tài liệu và ảnh hưởng "
+                  f"tới {affected_records}; nếu không, chỉ đối chiếu các ràng buộc về nhật ký và quyền.")
     trace = " và ".join(missing)
     ref = rid if "revision" in missing else f"{rid} bản {reading['revision']}"
     if "vị trí" not in missing:
@@ -3971,12 +3988,20 @@ def cited_annex_handoff(row, directive, reading, missing, right, expiry, subject
                       f"quyền {pid} hoặc nguồn thay nào còn dùng được cho {day}.")
         else:
             reason += f" {form_notice} Cần xác minh ảnh hưởng tới {candidates} hoặc nguồn thay cho ngày hỏi."
-    if attachment or returned:
+    if attachment or returned or question:
         state = "trưởng ca đang kiểm hồ sơ đính kèm" if attachment else ""
         if returned:
             state += (" và " if state else "") + "trưởng ca đã trả lại một tài liệu chưa rõ nội dung"
         lookup = "xác định tài liệu đã trả lại và làm rõ ảnh hưởng" if returned else "biết việc kiểm ảnh hưởng thế nào"
-        notice = (f"{dr} ghi {state}. Cần đối chiếu phụ lục và biên bản được dẫn "
+        if attachment and returned:
+            lookup = "tra hồ sơ đang kiểm, xác định tài liệu đã trả và làm rõ ảnh hưởng của từng việc"
+        if question:
+            state += (" và " if state else "") + "chưa rõ trưởng ca có trả tài liệu hay không"
+            lookup = ("kiểm phạm vi nhật ký và giấy phép, xác nhận việc trả tài liệu "
+                      "và chỉ khi có trả mới xét ảnh hưởng của việc đó")
+            if attachment:
+                lookup = "tra ảnh hưởng của hồ sơ đang kiểm, " + lookup
+        notice = (f"{dr} ghi {state}. Cần đối chiếu {document} và biên bản được dẫn "
                   f"để {lookup} đến {affected_records} cho {day}.")
         if form_changed or unknown_target:
             reason += " " + notice
@@ -3988,7 +4013,7 @@ def cited_annex_handoff(row, directive, reading, missing, right, expiry, subject
                 exclusion = f"{pid} bản {right['revision']} {limit}."
             elif expiry:
                 exclusion = f"{pid} đã hết hiệu lực sau {expiry}."
-            reason = (f"{exclusion} {dr} ghi {state}. Cần đối chiếu phụ lục và biên bản được dẫn "
+            reason = (f"{exclusion} {dr} ghi {state}. Cần đối chiếu {document} và biên bản được dẫn "
                       f"để {lookup} đến {affected_records}, đồng thời xin văn bản cho phép báo "
                       f"{subject[:1].lower() + subject[1:]}, cấp{stop}.")
     if missing:
@@ -4002,8 +4027,8 @@ def cited_annex_handoff(row, directive, reading, missing, right, expiry, subject
     release_reading += (f"; nếu không xác thực được {trace} hoặc nhật ký bị hạn chế" if missing
                         else "; nếu nhật ký bị hạn chế")
     release_reading += ", dùng dòng thay đã ký đúng phạm vi, đủ truy vết và được phép dùng."
-    scope_gate = f"Sau khi xác định riêng phạm vi nhật ký và giấy phép trong phụ lục {dr} và biên bản được dẫn"
-    if remaining and not (attachment or returned):
+    scope_gate = f"Sau khi xác định riêng phạm vi nhật ký và giấy phép trong {document} {dr} và biên bản được dẫn"
+    if remaining and not (attachment or returned or question):
         scope_gate += ", kể cả phạm vi của điều khoản về các hồ sơ còn lại đối với nguồn thay"
     if unknown_target:
         scope_gate += f", và làm rõ đối tượng của lệnh mới để xác nhận {candidates} hoặc nguồn thay được phép dùng"
@@ -4013,8 +4038,11 @@ def cited_annex_handoff(row, directive, reading, missing, right, expiry, subject
         scope_gate += f" và xác minh ảnh hưởng của hồ sơ đính kèm trưởng ca đang kiểm tới {affected_records}"
     if returned:
         scope_gate += f" và làm rõ tài liệu nào trưởng ca đã trả lại cùng ảnh hưởng tới {affected_records}"
+    if question:
+        scope_gate += (f" và xác nhận trưởng ca có trả tài liệu hay không (chỉ xét ảnh hưởng tới "
+                       f"{affected_records} nếu thực sự có trả tài liệu liên quan)")
     resume = f"{scope_gate}, Sales chỉ báo {subject} khi đủ hai căn cứ. {release_reading} {right_step}"
-    if form_changed or attachment or returned:
+    if form_changed or attachment or returned or question:
         resume += " Nếu chỉ một chứng từ bị ảnh hưởng, giữ chứng từ còn đủ và chỉ xác minh hoặc thay phần đó."
     claims, gaps = gap("catalog_owner", reason, work, resume)
     gaps[0][1]["customer_followup"] = f"Tôi sẽ báo dung tích khi Catalog xác nhận đủ dòng đo và quyền cho {day}."
@@ -4037,7 +4065,8 @@ def pending_clause_ticket(row, directive, proof, alternative, subject, day, mark
     remaining = "remaining_records" in directive.pending_clauses
     if remaining and not minutes:
         return None
-    if minutes and not annex:
+    document_event = directive.pending_clauses.intersection({"returned_document", "return_question"})
+    if minutes and not annex and not document_event:
         return None
     if annex and not (review_journal and review_permission):
         # The annex could affect either leg. Do not mark the other leg cleared.
@@ -4047,7 +4076,7 @@ def pending_clause_ticket(row, directive, proof, alternative, subject, day, mark
     reading, missing = proof["trace_only"][0] if needs_trace else (readings[0], ())
     permit = proof["permit"]
     if minutes and (remaining or missing or not permit or directive.pending_clauses.intersection(
-            {"order_target", "form_effectivity", "attachment_review", "returned_document"})):
+            {"order_target", "form_effectivity", "attachment_review", "returned_document", "return_question"})):
         if permit != alternative["permit"] or proof["stop"] != alternative["stop"]:
             return None
         expiry = None

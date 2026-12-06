@@ -75,7 +75,13 @@ class ReturnedDocumentTests(unittest.TestCase):
                         continue
                     action, = result["next_actions"]
                     self.assertEqual(action["role"], "catalog_owner")
-                    if profile in ("unconfirmed_return", "incomplete_annex", "unrelated_return"):
+                    if profile == "incomplete_annex":
+                        for field in (reply, action["action"], action["resume_condition"]):
+                            self.assertIn("trưởng ca đã trả lại", field)
+                            self.assertIn("biên bản", field)
+                            self.assertNotIn("phụ lục", field)
+                        continue
+                    if profile in ("unconfirmed_return", "unrelated_return"):
                         self.assertNotIn("trưởng ca đã trả lại", reply.lower())
                         continue
                     has_return = "returned" in profile
