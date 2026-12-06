@@ -29,12 +29,12 @@
 | 21 | [Giao diện báo cáo quản lý](https://www.youtube.com/watch?v=2w6wxkZczfg) | bản ghi có mốc |
 | 22 | [Điểm mới của model](https://www.youtube.com/watch?v=xxsBPZy5oDs) | tiêu đề |
 | 23 | [Chia việc động](https://www.youtube.com/watch?v=VqLcktHEh9U) | bản ghi có mốc |
-| 24 | [Vòng cải tiến AI](https://www.youtube.com/watch?v=eAqR-ptRBkk) | mô tả |
+| 24 | [Vòng cải tiến AI](https://www.youtube.com/watch?v=eAqR-ptRBkk) | [bản ghi có mốc · lượt bổ sung](WECOMMIT-FOLLOWUP.md) |
 | 25 | [Quan hệ giữa các thực thể](https://www.youtube.com/watch?v=yWzBn8fVY0Q) | bản ghi có mốc |
 | 26 | [Tra lại tri thức đã lưu](https://www.youtube.com/watch?v=C4Mm2uHFOnc) | bản ghi có mốc |
 | 27 | [Trí nhớ và giới hạn ngữ cảnh](https://www.youtube.com/watch?v=MshYeoy8g2o) | bản ghi có mốc |
 | 28 | [Dịch vụ quản lý agent](https://www.youtube.com/watch?v=2QWrb8JX5js) | tiêu đề |
-| 29 | [Model nhỏ](https://www.youtube.com/watch?v=ipdnadayIHk) | mô tả |
+| 29 | [Model nhỏ](https://www.youtube.com/watch?v=ipdnadayIHk) | [bản ghi có mốc · lượt bổ sung](WECOMMIT-FOLLOWUP.md) |
 | 30 | [So sánh công cụ agent](https://www.youtube.com/watch?v=HF0eqUc9f40) | tiêu đề |
 | 31 | [Lấy dữ liệu web](https://www.youtube.com/watch?v=tOCFm34q34s) | bản ghi có mốc |
 | 32 | [Vai trò và chi phí nhiều model](https://www.youtube.com/watch?v=jAGI65kmsds) | bản ghi có mốc |
@@ -100,9 +100,9 @@
 | 92 | [Autocomplete và dấu vết nhu cầu](https://www.youtube.com/watch?v=DahXbEN91qo) | bản ghi có mốc |
 | 93 | [Vector search](https://www.youtube.com/watch?v=qslGfiM67dE) | bản ghi có mốc |
 | 94 | [Kafka](https://www.youtube.com/watch?v=0EBy1G_E9xk) | tiêu đề |
-| 95 | [Search engine quy mô lớn](https://www.youtube.com/watch?v=ihp2twFPfG4) | mô tả |
+| 95 | [Search engine quy mô lớn](https://www.youtube.com/watch?v=ihp2twFPfG4) | [bản ghi có mốc · lượt bổ sung](WECOMMIT-FOLLOWUP.md) |
 | 96 | [Index không gian](https://www.youtube.com/watch?v=jRdwy9LNSCw) | tiêu đề |
-| 97 | [Quyết định chọn database](https://www.youtube.com/watch?v=f-G8M_Ko4KI) | mô tả |
+| 97 | [Quyết định chọn database](https://www.youtube.com/watch?v=f-G8M_Ko4KI) | [bản ghi có mốc · lượt bổ sung](WECOMMIT-FOLLOWUP.md) |
 | 98 | [Kiến trúc Quora](https://www.youtube.com/watch?v=5z5_fMQn4Tc) | tiêu đề |
 | 99 | [Học MongoDB](https://www.youtube.com/watch?v=8Nx7cdwT86c) | tiêu đề |
 | 100 | [Tối ưu SQL](https://www.youtube.com/watch?v=HH6z5jCY7-Y) | tiêu đề |
@@ -159,16 +159,16 @@
 | STT | Chủ đề và nguồn | Mức tiếp cận |
 |---:|---|---|
 | 1 | [Quyết định sai và người can thiệp](https://www.youtube.com/shorts/1GJCouADnSw) | bản ghi có mốc |
-| 2 | [Ba điều kiện làm việc với agent](https://www.youtube.com/shorts/6mVRt0wQvj8) | tiêu đề · chưa lấy được lời thoại |
-| 3 | [Rủi ro nghề nghiệp](https://www.youtube.com/shorts/sOuSUr_bjpM) | tiêu đề · chưa lấy được lời thoại |
-| 4 | [Dự đoán retention đối thủ](https://www.youtube.com/shorts/dpe8RbANtuo) | tiêu đề · chưa lấy được lời thoại |
+| 2 | [Ba điều kiện làm việc với agent](https://www.youtube.com/shorts/6mVRt0wQvj8) | [bản ghi có mốc · lượt bổ sung](WECOMMIT-FOLLOWUP.md) |
+| 3 | [Rủi ro nghề nghiệp](https://www.youtube.com/shorts/sOuSUr_bjpM) | [bản ghi có mốc · lượt bổ sung](WECOMMIT-FOLLOWUP.md) |
+| 4 | [Dự đoán retention đối thủ](https://www.youtube.com/shorts/dpe8RbANtuo) | [bản ghi có mốc · lượt bổ sung](WECOMMIT-FOLLOWUP.md) |
 | 5 | [Sản xuất hàng loạt và chất lượng](https://www.youtube.com/shorts/Bkho8SSx02o) | bản ghi có mốc |
-| 6 | [Agent sai dù đã giao việc](https://www.youtube.com/shorts/qf1VjDqrP50) | tiêu đề · chưa lấy được lời thoại |
+| 6 | [Agent sai dù đã giao việc](https://www.youtube.com/shorts/qf1VjDqrP50) | [bản ghi có mốc · lượt bổ sung](WECOMMIT-FOLLOWUP.md) |
 | 7 | [Nguồn chuẩn bị trước khi sản xuất video](https://www.youtube.com/shorts/PR5VMO6o7-Q) | bản ghi có mốc |
-| 8 | [Cạnh tranh trong ứng dụng AI](https://www.youtube.com/shorts/kCcs1_TBhKQ) | tiêu đề · chưa lấy được lời thoại |
-| 9 | [Phản hồi bình luận tự động](https://www.youtube.com/shorts/RIdUF9WMnnw) | tiêu đề · chưa lấy được lời thoại |
-| 10 | [Khi nào làm Second Brain](https://www.youtube.com/shorts/E9WYFZHRUjo) | tiêu đề · chưa lấy được lời thoại |
-| 11 | [Kinh nghiệm chi thử quảng cáo](https://www.youtube.com/shorts/ZiyIokf2CpY) | tiêu đề · chưa lấy được lời thoại |
+| 8 | [Cạnh tranh trong ứng dụng AI](https://www.youtube.com/shorts/kCcs1_TBhKQ) | [bản ghi có mốc · lượt bổ sung](WECOMMIT-FOLLOWUP.md) |
+| 9 | [Phản hồi bình luận tự động](https://www.youtube.com/shorts/RIdUF9WMnnw) | [bản ghi có mốc · lượt bổ sung](WECOMMIT-FOLLOWUP.md) |
+| 10 | [Khi nào làm Second Brain](https://www.youtube.com/shorts/E9WYFZHRUjo) | [bản ghi có mốc · lượt bổ sung](WECOMMIT-FOLLOWUP.md) |
+| 11 | [Kinh nghiệm chi thử quảng cáo](https://www.youtube.com/shorts/ZiyIokf2CpY) | [bản ghi có mốc · lượt bổ sung](WECOMMIT-FOLLOWUP.md) |
 | 12 | [Giới thiệu khóa học](https://www.youtube.com/shorts/YDDHI5S7dhs) | tiêu đề |
 | 13 | [Chương trình database](https://www.youtube.com/shorts/iS9S5VHDgLk) | tiêu đề |
 | 14 | [Constraint bảng](https://www.youtube.com/shorts/oO_SB2GOy4U) | tiêu đề |

@@ -1,5 +1,7 @@
 # Từ nhu cầu doanh nghiệp đến công việc được tiếp nhận
 
+**Phối hợp các điểm tiếp xúc.** Khi FAQ, Landing và Sales cùng dùng đúng một bản tư vấn, xem [ca DEV gom một việc xác minh về Catalog](research/WECOMMIT-FOLLOWUP.md). Danh sách nội bộ giữ từng lời trả, nguồn và nơi cần nhận kết quả.
+
 Áp dụng cho mọi thay đổi của AMC, từ bán dịch vụ, nghiên cứu và sản xuất Marketing tới kỹ thuật, vận hành và thu phí. Bắt đầu bằng **quyết định người nhận cần đưa ra**. Chẳng hạn, trưởng Sales cần quyết định số nào có thể báo khách hôm nay; một bảng thông số đẹp vẫn chưa giải quyết được việc nếu người bán phải tự xác minh lại toàn bộ.
 
 ## Dùng trong công việc hằng ngày

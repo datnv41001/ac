@@ -1,5 +1,7 @@
 # Từ kênh Wecommit đến một việc Sales có thể dùng
 
+**Cập nhật sau lượt rà đầu tiên (06/12/2026).** Đã đối chiếu trực tiếp lời thoại của bốn video và tám Shorts còn thiếu, khép danh sách chọn đọc sâu. Có [mốc của cả 12 và phép thử gộp việc Catalog qua ba kênh](WECOMMIT-FOLLOWUP.md). Thống kê và giới hạn bên dưới ghi lại thời điểm của lượt rà đầu tiên.
+
 Ngày đối chiếu 06/12/2026. [Sổ nguồn theo từng mục](WECOMMIT-SOURCES.md) · [Phiếu DEV mở được bằng công cụ giao việc AMC](../examples/work-order-video-to-sales.json) · [Dữ kiện gốc của SET-47](../../research/sales_advice/CARTON-VERIFY.md).
 
 ## Quyết định
