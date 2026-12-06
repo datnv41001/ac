@@ -14,13 +14,15 @@ scope = fixtures["scope"]
 grants = {r: {"roles": [r], "scope": scope} for r in ("editor", "qa", "sales")}
 
 
-def delivery(case="fixed-missing-line", *, data=None, scope=scope, document="guide-47", product="SET-47"):
+def delivery(case="fixed-missing-line", *, data=None, scope=scope, document="guide-47", product="SET-47",
+             reviewer="qa"):
     data = fixtures["catalog"](case) if data is None else data
     permissions = {r: {"roles": [r], "scope": scope} for r in grants}
+    permissions[reviewer] = permissions["qa"]
     desk = ReviewDesk(document, product, scope)
     text = fixtures["fixtures"]["engine"].advise(data)["customer_reply"]
     draft = desk.submit(data, scope, text, None, "editor", permissions)
-    desk.approve(draft, data, scope, "qa", permissions)
+    desk.approve(draft, data, scope, reviewer, permissions)
     return desk, draft, data
 
 
@@ -34,6 +36,32 @@ def demo():
     before = {ref: desk.receive(draft, data, scope, "sales", grants) for ref in refs}
     after = plan([(ref, desk, draft, data) for ref in refs])
     return {"scope": scope, "before": before, "after": after}
+
+
+def authority_demo():
+    permissions = deepcopy(grants)
+    permissions["landing-qa"] = permissions["qa"]
+    sales_source = fixtures["catalog"]("fixed-missing-line")
+    for record in sales_source["records"]:
+        record["scope"] = "lô vàng"
+        record["excerpt"] = record["excerpt"].replace("lô xanh", "lô vàng")
+        if record["source_id"] == "R":
+            record.update(revision="v4", locator="§4")
+            for field in ("raw_value", "excerpt"):
+                record[field] = record[field].replace("VB-7", "VC-8")
+        record["record_sha256"] = fixtures["digest"]({k: v for k, v in record.items() if k != "record_sha256"})
+    faq = ("FAQ", *delivery())
+    landing = ("Landing", *delivery(document="landing-guide", reviewer="landing-qa"))
+    sales = ("Sales", *delivery(document="sales-guide", data=sales_source))
+
+    def rows():
+        yield faq
+        del permissions["landing-qa"]
+        yield landing
+        yield sales
+
+    mixed = plan(rows(), permissions)
+    return {"mixed": mixed, "authorized_only": plan([faq, sales], permissions)}
 
 
 class CatalogQueueTests(unittest.TestCase):
@@ -112,10 +140,98 @@ class CatalogQueueTests(unittest.TestCase):
             with self.subTest(dimension=dim), self.assertRaisesRegex(Refused, "scope_changed"):
                 plan([("ok", *delivery()), ("foreign", *other)])
 
-    def test_revoked_qa_or_sales_permission_is_enforced(self):
-        for actor in ("qa", "sales"):
-            with self.subTest(role=actor), self.assertRaisesRegex(Refused, "role_denied"):
-                plan([("one", *delivery())], {k: v for k, v in grants.items() if k != actor})
+    def test_withdrawn_qa_returns_only_reference_and_denial(self):
+        result = plan([("one", *delivery())], {k: v for k, v in grants.items() if k != "qa"})
+        self.assertEqual(result["deliveries"], {"one": {"status": "DENIED"}})
+        self.assertEqual(result["catalog_tasks"], [])
+
+    def test_landing_denied_other_two_keep_complete_deliveries_and_individual_tasks(self):
+        result = authority_demo()
+        mixed, valid = result["mixed"], result["authorized_only"]
+        self.assertEqual(list(mixed["deliveries"]), ["FAQ", "Landing", "Sales"])
+        self.assertEqual(mixed["deliveries"].pop("Landing"), {"status": "DENIED"})
+        self.assertEqual(mixed, valid)
+        self.assertEqual([t["touchpoints"] for t in mixed["catalog_tasks"]], [["FAQ"], ["Sales"]])
+        for component, task in zip(("VB-7", "VC-8"), mixed["catalog_tasks"], strict=True):
+            self.assertIn(component, task["action"]["action"])
+            self.assertIn(component, task["action"]["resume_condition"])
+
+    def test_global_sales_revocation_returns_no_batch(self):
+        d = delivery()
+        for when in ("before", "between", "at_release"):
+            permissions = deepcopy(grants)
+            visited = []
+            if when == "before":
+                del permissions["sales"]
+
+            def rows():
+                visited.append("FAQ")
+                yield ("FAQ", *d)
+                if when == "between":
+                    del permissions["qa"]
+                    del permissions["sales"]
+                visited.append("Landing")
+                yield ("Landing", *d)
+                if when == "at_release":
+                    del permissions["sales"]
+                visited.append("end")
+
+            with self.subTest(when=when):
+                with self.assertRaises(Refused) as denied:
+                    plan(rows(), permissions)
+                self.assertEqual(denied.exception.args, ("role_denied",))
+                self.assertEqual(visited, {"before": [], "between": ["FAQ", "Landing"],
+                                           "at_release": ["FAQ", "Landing", "end"]}[when])
+
+    def test_only_still_authorized_references_remain_on_shared_task_at_release(self):
+        d = delivery()
+        other = delivery(reviewer="other-qa")
+        permissions = deepcopy(grants)
+        permissions["other-qa"] = permissions["qa"]
+
+        def rows():
+            yield ("FAQ", *other)
+            yield ("Landing", *d)
+            yield ("Sales", *other)
+            del permissions["qa"]
+
+        result = plan(rows(), permissions)
+        self.assertEqual(result["deliveries"]["Landing"], {"status": "DENIED"})
+        task, = result["catalog_tasks"]
+        self.assertEqual(task["touchpoints"], ["FAQ", "Sales"])
+        self.assertEqual(task["action"], result["deliveries"]["Sales"]["advice"]["next_actions"][0])
+
+    def test_revoke_after_last_item_removes_sole_catalog_task_and_all_its_metadata(self):
+        permissions = deepcopy(grants)
+        d = delivery()
+
+        def rows():
+            yield ("seen", *d)
+            del permissions["qa"]
+
+        self.assertEqual(plan(rows(), permissions), {
+            "status": "DEV_INTERNAL_DRAFT", "authorization": "NONE",
+            "deliveries": {"seen": {"status": "DENIED"}}, "catalog_tasks": []})
+
+    def test_unapproved_draft_is_still_an_integrity_failure(self):
+        desk, current, data = delivery()
+        new = desk.submit(data, scope, current["text"], fixtures["digest"](current["edition"]), "editor", grants)
+        with self.assertRaisesRegex(Refused, "approval_missing"):
+            plan([("FAQ", *delivery()), ("Landing", desk, new, data)])
+
+    def test_restored_qa_does_not_replay_a_denied_row(self):
+        permissions = deepcopy(grants)
+        d = delivery()
+
+        def rows():
+            removed = permissions.pop("qa")
+            yield ("denied", *d)
+            permissions["qa"] = removed
+            yield ("eligible", *d)
+
+        result = plan(rows(), permissions)
+        self.assertEqual(result["deliveries"]["denied"], {"status": "DENIED"})
+        self.assertEqual(result["catalog_tasks"][0]["touchpoints"], ["eligible"])
 
     def test_no_overwrite_on_duplicate_touchpoint(self):
         d = delivery()
@@ -139,5 +255,7 @@ class CatalogQueueTests(unittest.TestCase):
 if __name__ == "__main__":
     if sys.argv[1:] == ["--demo"]:
         print(json.dumps(demo(), ensure_ascii=False, indent=2))
+    elif sys.argv[1:] == ["--authority-demo"]:
+        print(json.dumps(authority_demo(), ensure_ascii=False, indent=2))
     else:
         unittest.main(verbosity=2)

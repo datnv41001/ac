@@ -1,0 +1,269 @@
+{
+  "mixed": {
+    "status": "DEV_INTERNAL_DRAFT",
+    "authorization": "NONE",
+    "deliveries": {
+      "FAQ": {
+        "edition_sha256": "cadbf933993bd6f3e384f8dcfb02b1f68b11e97f420f588293a8ea817674bc31",
+        "advice": {
+          "schema": "amc.sales-advice-output/1",
+          "case_id": "opaque",
+          "decision": "PARTIAL",
+          "customer_reply": "Mỗi thùng SET-47 (lô xanh) có 12 món. Trong đó, mã VA-2 có 5 món. Chưa xác nhận số món cho SKU VB-7. Cần đối chiếu bảng kê đóng gói của đúng lô.",
+          "claims": [
+            {
+              "text": "SET-47 — tổng số món: 12 món/thùng. Phạm vi: lô xanh.",
+              "kind": "quoted",
+              "source_ids": [
+                "T"
+              ],
+              "calculation": null
+            },
+            {
+              "text": "SET-47 — số món của SKU VA-2: 5 món/thùng. Phạm vi: lô xanh.",
+              "kind": "quoted",
+              "source_ids": [
+                "A"
+              ],
+              "calculation": null
+            }
+          ],
+          "missing": [
+            "Chưa xác nhận số món cho SKU VB-7."
+          ],
+          "next_actions": [
+            {
+              "role": "catalog_owner",
+              "action": "Đối chiếu bảng kê đóng gói hiện hành của SET-47 (lô xanh) để xác minh số món của mã VB-7. Phiếu R · Tổng hợp R · v3 · §2 xác nhận VB-7 thuộc danh sách thành phần. Cần dòng số lượng riêng cho từng mã cần xác minh.",
+              "resume_condition": "Bảng kê có hiệu lực cho SET-47 (lô xanh) xác nhận số món của mã VB-7 và giải quyết mọi chênh lệch liên quan."
+            }
+          ],
+          "limitations": [
+            "Chỉ dùng để tư vấn trong phạm vi hồ sơ tổng hợp."
+          ]
+        }
+      },
+      "Landing": {
+        "status": "DENIED"
+      },
+      "Sales": {
+        "edition_sha256": "08b0809cbda9c914b59c889c685e86c431ceacb3e2b562dd1306023c8d8be8f6",
+        "advice": {
+          "schema": "amc.sales-advice-output/1",
+          "case_id": "opaque",
+          "decision": "PARTIAL",
+          "customer_reply": "Mỗi thùng SET-47 (lô vàng) có 12 món. Trong đó, mã VA-2 có 5 món. Chưa xác nhận số món cho SKU VC-8. Cần đối chiếu bảng kê đóng gói của đúng lô.",
+          "claims": [
+            {
+              "text": "SET-47 — tổng số món: 12 món/thùng. Phạm vi: lô vàng.",
+              "kind": "quoted",
+              "source_ids": [
+                "T"
+              ],
+              "calculation": null
+            },
+            {
+              "text": "SET-47 — số món của SKU VA-2: 5 món/thùng. Phạm vi: lô vàng.",
+              "kind": "quoted",
+              "source_ids": [
+                "A"
+              ],
+              "calculation": null
+            }
+          ],
+          "missing": [
+            "Chưa xác nhận số món cho SKU VC-8."
+          ],
+          "next_actions": [
+            {
+              "role": "catalog_owner",
+              "action": "Đối chiếu bảng kê đóng gói hiện hành của SET-47 (lô vàng) để xác minh số món của mã VC-8. Phiếu R · Tổng hợp R · v4 · §4 xác nhận VC-8 thuộc danh sách thành phần. Cần dòng số lượng riêng cho từng mã cần xác minh.",
+              "resume_condition": "Bảng kê có hiệu lực cho SET-47 (lô vàng) xác nhận số món của mã VC-8 và giải quyết mọi chênh lệch liên quan."
+            }
+          ],
+          "limitations": [
+            "Chỉ dùng để tư vấn trong phạm vi hồ sơ tổng hợp."
+          ]
+        }
+      }
+    },
+    "catalog_tasks": [
+      {
+        "document": "guide-47",
+        "revision": 1,
+        "product": "SET-47",
+        "scope": {
+          "tenant": "dev-tenant",
+          "client": "dev-client",
+          "brand": "dev-brand"
+        },
+        "source_scopes": [
+          "lô xanh"
+        ],
+        "edition_sha256": "cadbf933993bd6f3e384f8dcfb02b1f68b11e97f420f588293a8ea817674bc31",
+        "action": {
+          "role": "catalog_owner",
+          "action": "Đối chiếu bảng kê đóng gói hiện hành của SET-47 (lô xanh) để xác minh số món của mã VB-7. Phiếu R · Tổng hợp R · v3 · §2 xác nhận VB-7 thuộc danh sách thành phần. Cần dòng số lượng riêng cho từng mã cần xác minh.",
+          "resume_condition": "Bảng kê có hiệu lực cho SET-47 (lô xanh) xác nhận số món của mã VB-7 và giải quyết mọi chênh lệch liên quan."
+        },
+        "touchpoints": [
+          "FAQ"
+        ]
+      },
+      {
+        "document": "sales-guide",
+        "revision": 1,
+        "product": "SET-47",
+        "scope": {
+          "tenant": "dev-tenant",
+          "client": "dev-client",
+          "brand": "dev-brand"
+        },
+        "source_scopes": [
+          "lô vàng"
+        ],
+        "edition_sha256": "08b0809cbda9c914b59c889c685e86c431ceacb3e2b562dd1306023c8d8be8f6",
+        "action": {
+          "role": "catalog_owner",
+          "action": "Đối chiếu bảng kê đóng gói hiện hành của SET-47 (lô vàng) để xác minh số món của mã VC-8. Phiếu R · Tổng hợp R · v4 · §4 xác nhận VC-8 thuộc danh sách thành phần. Cần dòng số lượng riêng cho từng mã cần xác minh.",
+          "resume_condition": "Bảng kê có hiệu lực cho SET-47 (lô vàng) xác nhận số món của mã VC-8 và giải quyết mọi chênh lệch liên quan."
+        },
+        "touchpoints": [
+          "Sales"
+        ]
+      }
+    ]
+  },
+  "authorized_only": {
+    "status": "DEV_INTERNAL_DRAFT",
+    "authorization": "NONE",
+    "deliveries": {
+      "FAQ": {
+        "edition_sha256": "cadbf933993bd6f3e384f8dcfb02b1f68b11e97f420f588293a8ea817674bc31",
+        "advice": {
+          "schema": "amc.sales-advice-output/1",
+          "case_id": "opaque",
+          "decision": "PARTIAL",
+          "customer_reply": "Mỗi thùng SET-47 (lô xanh) có 12 món. Trong đó, mã VA-2 có 5 món. Chưa xác nhận số món cho SKU VB-7. Cần đối chiếu bảng kê đóng gói của đúng lô.",
+          "claims": [
+            {
+              "text": "SET-47 — tổng số món: 12 món/thùng. Phạm vi: lô xanh.",
+              "kind": "quoted",
+              "source_ids": [
+                "T"
+              ],
+              "calculation": null
+            },
+            {
+              "text": "SET-47 — số món của SKU VA-2: 5 món/thùng. Phạm vi: lô xanh.",
+              "kind": "quoted",
+              "source_ids": [
+                "A"
+              ],
+              "calculation": null
+            }
+          ],
+          "missing": [
+            "Chưa xác nhận số món cho SKU VB-7."
+          ],
+          "next_actions": [
+            {
+              "role": "catalog_owner",
+              "action": "Đối chiếu bảng kê đóng gói hiện hành của SET-47 (lô xanh) để xác minh số món của mã VB-7. Phiếu R · Tổng hợp R · v3 · §2 xác nhận VB-7 thuộc danh sách thành phần. Cần dòng số lượng riêng cho từng mã cần xác minh.",
+              "resume_condition": "Bảng kê có hiệu lực cho SET-47 (lô xanh) xác nhận số món của mã VB-7 và giải quyết mọi chênh lệch liên quan."
+            }
+          ],
+          "limitations": [
+            "Chỉ dùng để tư vấn trong phạm vi hồ sơ tổng hợp."
+          ]
+        }
+      },
+      "Sales": {
+        "edition_sha256": "08b0809cbda9c914b59c889c685e86c431ceacb3e2b562dd1306023c8d8be8f6",
+        "advice": {
+          "schema": "amc.sales-advice-output/1",
+          "case_id": "opaque",
+          "decision": "PARTIAL",
+          "customer_reply": "Mỗi thùng SET-47 (lô vàng) có 12 món. Trong đó, mã VA-2 có 5 món. Chưa xác nhận số món cho SKU VC-8. Cần đối chiếu bảng kê đóng gói của đúng lô.",
+          "claims": [
+            {
+              "text": "SET-47 — tổng số món: 12 món/thùng. Phạm vi: lô vàng.",
+              "kind": "quoted",
+              "source_ids": [
+                "T"
+              ],
+              "calculation": null
+            },
+            {
+              "text": "SET-47 — số món của SKU VA-2: 5 món/thùng. Phạm vi: lô vàng.",
+              "kind": "quoted",
+              "source_ids": [
+                "A"
+              ],
+              "calculation": null
+            }
+          ],
+          "missing": [
+            "Chưa xác nhận số món cho SKU VC-8."
+          ],
+          "next_actions": [
+            {
+              "role": "catalog_owner",
+              "action": "Đối chiếu bảng kê đóng gói hiện hành của SET-47 (lô vàng) để xác minh số món của mã VC-8. Phiếu R · Tổng hợp R · v4 · §4 xác nhận VC-8 thuộc danh sách thành phần. Cần dòng số lượng riêng cho từng mã cần xác minh.",
+              "resume_condition": "Bảng kê có hiệu lực cho SET-47 (lô vàng) xác nhận số món của mã VC-8 và giải quyết mọi chênh lệch liên quan."
+            }
+          ],
+          "limitations": [
+            "Chỉ dùng để tư vấn trong phạm vi hồ sơ tổng hợp."
+          ]
+        }
+      }
+    },
+    "catalog_tasks": [
+      {
+        "document": "guide-47",
+        "revision": 1,
+        "product": "SET-47",
+        "scope": {
+          "tenant": "dev-tenant",
+          "client": "dev-client",
+          "brand": "dev-brand"
+        },
+        "source_scopes": [
+          "lô xanh"
+        ],
+        "edition_sha256": "cadbf933993bd6f3e384f8dcfb02b1f68b11e97f420f588293a8ea817674bc31",
+        "action": {
+          "role": "catalog_owner",
+          "action": "Đối chiếu bảng kê đóng gói hiện hành của SET-47 (lô xanh) để xác minh số món của mã VB-7. Phiếu R · Tổng hợp R · v3 · §2 xác nhận VB-7 thuộc danh sách thành phần. Cần dòng số lượng riêng cho từng mã cần xác minh.",
+          "resume_condition": "Bảng kê có hiệu lực cho SET-47 (lô xanh) xác nhận số món của mã VB-7 và giải quyết mọi chênh lệch liên quan."
+        },
+        "touchpoints": [
+          "FAQ"
+        ]
+      },
+      {
+        "document": "sales-guide",
+        "revision": 1,
+        "product": "SET-47",
+        "scope": {
+          "tenant": "dev-tenant",
+          "client": "dev-client",
+          "brand": "dev-brand"
+        },
+        "source_scopes": [
+          "lô vàng"
+        ],
+        "edition_sha256": "08b0809cbda9c914b59c889c685e86c431ceacb3e2b562dd1306023c8d8be8f6",
+        "action": {
+          "role": "catalog_owner",
+          "action": "Đối chiếu bảng kê đóng gói hiện hành của SET-47 (lô vàng) để xác minh số món của mã VC-8. Phiếu R · Tổng hợp R · v4 · §4 xác nhận VC-8 thuộc danh sách thành phần. Cần dòng số lượng riêng cho từng mã cần xác minh.",
+          "resume_condition": "Bảng kê có hiệu lực cho SET-47 (lô vàng) xác nhận số món của mã VC-8 và giải quyết mọi chênh lệch liên quan."
+        },
+        "touchpoints": [
+          "Sales"
+        ]
+      }
+    ]
+  }
+}
