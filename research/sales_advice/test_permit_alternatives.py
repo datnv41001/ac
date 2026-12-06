@@ -58,7 +58,7 @@ class PermitAlternativesTests(unittest.TestCase):
                     req=fixture(profile,compound)
                     out=common["engine"].advise(req)
                     self.assertEqual(out,common["engine"].advise(dict(req,records=req["records"][::-1])))
-                    ready=profile in ("unrelated","valid_substitute")
+                    ready=profile in ("unrelated","valid_substitute","no_locator","wrong_scope","stop_named")
                     attrs=compound and profile!="no_policy"
                     self.assertEqual(out["decision"],"ANSWER" if ready else "PARTIAL" if attrs else "HOLD")
                     reply=out["customer_reply"]
