@@ -2664,7 +2664,12 @@ def paired_locator_recovery(gap, other, other_missing, blocked, indexed, referen
         why += f". Quyền {name} theo {sid} đang chịu lệnh dừng"
         work += (f". Xác minh quyền {source_reference(permit_rows[name])} độc lập với {sid} hoặc lấy quyền thay thế "
                  f"{clearance}" + (order_step if not linked and not other_missing else ""))
-        promise = (promise if linked or other_missing else f"Tôi sẽ báo theo {aid}") + f" khi có quyền {name} độc lập hoặc quyền thay thế"
+        if linked:
+            promise = (f"Tôi chỉ báo dung tích khi Catalog xác nhận đủ hai điều kiện. "
+                       f"Dòng đo ({aid} hoặc phiếu đo thay thế) phải độc lập với {sid}. "
+                       f"Quyền báo số ({name} hoặc văn bản thay thế) cũng phải độc lập với {sid} và còn hiệu lực")
+        else:
+            promise = (promise if other_missing else f"Tôi sẽ báo theo {aid}") + f" khi có quyền {name} độc lập hoặc quyền thay thế"
     elif other_missing or linked:
         promise += " và có quyền hợp lệ"
     review.update(dispute_notice=why, dispute_followup=promise, routed_review=True)

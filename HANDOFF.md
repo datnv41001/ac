@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**AMC-SALES-DUAL-CLEARANCE-01.** AX-83 có hai lời hẹn phải nói rõ cả dòng đo và quyền báo số đều độc lập với NX, dù thay chứng từ nào. Đọc điểm reviewer cho hai câu mục tiêu và các đối chứng JG-69. [Task](research/sales_advice/DUAL-CLEARANCE.md).
+
 **AMC-SALES-BASIS-ROUTING-01.** Trên NQ-74, tách việc xác thực dòng ký DV/MR khỏi việc cấp quyền KP. Khi cả hai thiếu vị trí và RN ghi dừng MR, ưu tiên tra vị trí DV độc lập. Khi DV đủ, chỉ giải quyết căn cứ KP hoặc quyền cho ngày 14/9 sau JT. Reviewer chấm 12 câu đã sửa và 28 câu DEV AX-83. [Task](research/sales_advice/BASIS-ROUTING.md).
 
 **AMC-SALES-INDEPENDENT-ROW-01.** Hai câu RF-92 trả ngay theo VS/TH cho ngày 16/10. Nếu BM C4 thiếu vị trí, chỉ tra điều khoản cấm khi viện lệnh. Dòng độc lập đủ căn cứ có thể dùng với TH; muốn dùng lại DR cần căn cứ cho phép và vị trí dòng ký. Reviewer kiểm bốn câu và đối chứng NQ-74. [Task](research/sales_advice/INDEPENDENT-ROW.md).
