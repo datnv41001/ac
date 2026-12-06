@@ -2598,6 +2598,8 @@ def source_ban_followup(valid, notes_by_source, prohibitions, permit_rows, grant
                         setup, batch, clearance, customer_review, *, locator_gap=None):
     """Resolve the measurement and permission independently after excluding named sources."""
     readings = {row["source_id"] for _, row, _, _ in valid}
+    if locator_gap is not None:
+        readings.add(locator_gap[1]["source_id"])
     unlisted = prohibitions.keys() - readings - permit_rows.keys()
     references = {}
     title_notes = {}
@@ -2656,19 +2658,75 @@ def source_ban_followup(valid, notes_by_source, prohibitions, permit_rows, grant
     if locator_gap is not None:
         _, signed, amount, symbol = locator_gap
         sid = signed["source_id"]
-        if sid not in index_only or sid in prohibitions or checks or (granted and not permits):
+        if checks or missing_trace or any(granted.values()):
+            return None
+        if valid and (len(valid) != 1 or valid[0][1]["source_id"] in references
+                      or valid[0][1]["source_id"] in prohibitions):
+            return None
+        pending = [code for code in references.get(sid, ()) if title_notes.get((sid, code)) == "chờ xác minh"]
+        blocked = sid in prohibitions
+        if not blocked and sid not in index_only and (not pending or set(pending) != set(references[sid])):
             return None
         signed_unit = "mL" if ALIASES[symbol] == "ml" else "L"
         document = f"{signed['document']} bản {signed['revision']}"
         why = f"Catalog cần tìm vị trí dòng dung tích đã ký trên {document}"
         task = (f"tra vị trí và xác thực chính dòng dung tích đã ký ghi {amount} {signed_unit} trên {document} "
-                f"(vị trí hiện ghi “{signed['locator']}”). Chỉ khi không xác thực được dòng {sid} mới lấy "
-                "dòng dung tích thay thế hiện hành đã ký đúng phạm vi, đủ giá trị, đơn vị, revision và vị trí")
+                f"(vị trí hiện ghi “{signed['locator']}”)")
+        if not valid:
+            task += (f". Chỉ khi không xác thực được dòng {sid} mới lấy dòng dung tích thay thế hiện hành "
+                     "đã ký đúng phạm vi, đủ giá trị, đơn vị, revision và vị trí")
         promise = "Tôi sẽ báo sau khi Catalog xác thực được dòng ký và vị trí nguồn"
+        _, _, unit_issue = volume_operands(signed, amount, symbol)
+        if blocked:
+            orders = " và ".join(source_reference(row) for row in prohibitions[sid])
+            why = f"{' và '.join(row['source_id'] for row in prohibitions[sid])} cấm dùng {sid}"
+            task = f"loại {sid} theo {orders}. Lấy dòng dung tích độc lập hiện hành đã ký đúng phạm vi, đủ giá trị, đơn vị, revision và vị trí"
+            promise = "Tôi sẽ báo khi Catalog có dòng đo độc lập đã xác thực"
+            customer_review["checking_linked_reading"] = True
+            if valid:
+                task = f"loại {sid} theo {orders}. Chọn dòng độc lập {source_reference(valid[0][1])}"
+        else:
+            if pending:
+                basis = " và ".join(pending)
+                orders = " và ".join(dict.fromkeys(source_reference(r) for c in pending for r in prohibitions[c]))
+                why += f" và làm rõ ghi chú chờ xác minh {basis}"
+                task = (f"tra vị trí và xác thực dòng ký {amount} {signed_unit} trên {document}. Xác minh dòng {sid} "
+                        f"có phụ thuộc {basis} bị cấm theo {orders}. Chỉ dùng {sid} nếu độc lập và xác thực được; "
+                        "nếu phụ thuộc hoặc không xác thực được, chọn dòng dung tích thay thế hiện hành đã ký đủ truy vết")
+                promise = "Tôi sẽ báo khi có dòng độc lập đã xác thực"
+            if unit_issue == INVALID_VOLUME_FIELD_UNIT:
+                why += f". Đơn vị ở cột số ({signed['raw_unit']}) khác đơn vị dung tích trên dòng ký"
+                task = (f"tra vị trí và xác thực dòng ký {amount} {signed_unit} trên {document}, đối chiếu cột ghi "
+                        f"{signed['raw_unit']} với đơn vị trên dòng ký. Chốt giá trị và đơn vị dung tích đã xác thực. "
+                        "Chỉ tìm dòng đo thay thế hiện hành đã ký đủ truy vết nếu không giải quyết được bất nhất")
+                promise = "Tôi sẽ báo sau khi Catalog xác thực vị trí và đơn vị của dòng dung tích"
+                if pending:
+                    return None  # A unit correction alone cannot settle a pending dependency.
+            if valid:
+                other_ml, other, _, _ = valid[0]
+                other_ref = source_reference(other)
+                if locator_gap[0] != other_ml:
+                    delta = fmt(abs(locator_gap[0]-other_ml) / SCALES["ml"][1]).replace(".", ",")
+                    why += f". Hai dòng ký {sid} và {other['source_id']} chưa thống nhất"
+                    task += (f". Chỉ khi {sid} đã xác thực, đủ căn cứ và còn lệch mới đối soát một lần với "
+                             f"{documented_value(other)} (lệch {delta} mL), rồi chốt một nguồn đủ giá trị, đơn vị, revision và vị trí")
+                    promise = "Tôi sẽ báo khi Catalog chốt được một dòng có căn cứ"
+                task += f". Nếu loại được {sid}, dùng {other_ref}"
         if permits:
             name = permits[0]
             why += f". Quyền {name} đã đủ"
             task += f". Dùng dòng đã xác thực với quyền {source_reference(permit_rows[name])}"
+        elif granted:
+            linked = sorted((granted.keys() & references.keys()) - prohibitions.keys())
+            if not linked:
+                return None
+            name = linked[0]
+            basis = " và ".join(references[name])
+            orders = " và ".join(dict.fromkeys(source_reference(r) for c in references[name] for r in prohibitions[c]))
+            why += f". Quyền {name} dẫn {basis}"
+            task += (f". Dù chọn nguồn đo nào, xác minh quyền {source_reference(permit_rows[name])} có căn cứ "
+                     f"độc lập với {basis} theo {orders}, hoặc lấy quyền thay thế {clearance}")
+            promise += f", đồng thời có quyền hợp lệ ({name} độc lập với {basis} hoặc quyền thay thế)"
         else:
             promise += " và có quyền dùng số đúng phạm vi"
         customer_review.update(dispute_notice=why, dispute_followup=promise, routed_review=True)
@@ -3151,6 +3209,8 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
             if field_value is None and quote_value is not None and (
                     reason == INVALID_VOLUME_FIELD_UNIT or number(row["raw_value"]) is None):
                 observation = (quote_value, row, amount, symbol)
+                if reason == INVALID_VOLUME_FIELD_UNIT and usable_reference(row["revision"]) and not usable_reference(row["locator"]):
+                    locator_gap = observation
                 incomplete_lines.append(observation)
                 why, task, _ = incomplete_line_followup(observation, None, None, permission_basis)
                 rejected.append((row, why.removeprefix(f"Trên phiếu {row['source_id']}, "), task))
@@ -3273,7 +3333,7 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
         barred_permits = prohibitions.keys() & permit_rows.keys()
         if barred_permits:
             customer_review["barred_permits"] = barred_permits
-        repair_locator = locator_gap if single_incomplete else None
+        repair_locator = locator_gap if len(incomplete_lines) == len(rejected) == 1 else None
         if not unbound_reviews and (not rejected or only_mass_gaps or repair_locator is not None):
             result = source_ban_followup(valid, controls_notes, prohibitions, permit_rows, grant_reviews, rows,
                                          target, subject, setup, batch, alternative_grant_scope, customer_review,
