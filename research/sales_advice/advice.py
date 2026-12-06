@@ -3802,12 +3802,9 @@ def withdrawn_volume(rows, directives, docs, metric, mark, setup, batch, day, ta
             if statement:
                 permits[row["source_id"]] = row
                 orders.append(dict(row, excerpt=statement))
-    grants, _, rejected_permits, barrier, permit_repair = effective_releases(orders, batch, day, mark, setup, [])
-    excluded.update({key: reason for key, reason in rejected_permits.items() if key in permits})
-    exclusions = ". ".join(f"{source_reference(r)}: {excluded[r['source_id']]}" for r in rows if r["source_id"] in excluded)
-    provenance = " Chỉ thị áp dụng: " + ", ".join(source_reference(r) for r in directives) + "."
-    if exclusions:
-        provenance += " Loại khỏi căn cứ báo số: " + exclusions + "."
+    trace_repairs = {}
+    grants, _, rejected_permits, barrier, permit_repair = effective_releases(
+        orders, batch, day, mark, setup, [], trace_repairs=trace_repairs)
     future_only = bool(future_stops) and len(future_stops) == sum(norm(r["field"]) == "hiệu lực số đo" for r in docs)
     valid_barrier = barrier and all(usable_reference(barrier[1][k]) for k in ("revision", "locator"))
     permit = permits[grants[0]["source_id"]] if grants and (future_only or valid_barrier) else None
@@ -3824,6 +3821,33 @@ def withdrawn_volume(rows, directives, docs, metric, mark, setup, batch, day, ta
             pending_right = permits[possible[0]["source_id"]]
     conflict = len({line[0] for line in readings}) > 1
     measurement = readings[0] if readings and not conflict else None
+    trace_id = None
+    if measurement and permit_repair and (future_only or valid_barrier):
+        # Use the permit selected by the authority check after date, scope and withdrawal checks.
+        trace_id = next((key for key, need in trace_repairs.items()
+                         if need == permit_repair and usable_reference(permits[key]["revision"])
+                         and not usable_reference(permits[key]["locator"])), None)
+    excluded.update({key: reason for key, reason in rejected_permits.items() if key in permits and key != trace_id})
+    exclusions = ". ".join(f"{source_reference(r)}: {excluded[r['source_id']]}" for r in rows if r["source_id"] in excluded)
+    provenance = " Chỉ thị áp dụng: " + ", ".join(source_reference(r) for r in directives) + "."
+    if exclusions:
+        provenance += " Loại khỏi căn cứ báo số: " + exclusions + "."
+    if trace_id:
+        permit_ref = f"{trace_id} bản {permits[trace_id]['revision']}"
+        reading_ref = source_reference(measurement[1])
+        scope = f"vạch {mark}, đợt {batch.upper()}, khi {setup}"
+        fallback = (f"Chỉ tìm quyền thay thế độc lập với {blocked} và đúng phạm vi này "
+                    f"nếu không xác thực được {trace_id}.")
+        claims, missing = gap(
+            "catalog_owner", f"Chưa báo dung tích vì {permit_ref} còn thiếu vị trí điều khoản.",
+            f"{subject}. Giữ dòng đo trên {reading_ref}. Tra vị trí điều khoản trên {permit_ref} "
+            f"và xác thực quyền áp dụng cho yêu cầu này{stop}. {fallback}{provenance}",
+            f"{subject}. Sales được báo theo {reading_ref} khi Catalog xác thực vị trí điều khoản trên {permit_ref} "
+            f"và xác nhận điều khoản cho phép dùng số đo đúng phạm vi và ngày trên{stop}. {fallback}{provenance}")
+        missing[0][1]["customer_followup"] = (
+            f"Tôi sẽ báo lại khi Catalog xác thực được vị trí điều khoản trên {permit_ref} "
+            f"và xác nhận quyền báo số cho {day} ở {scope}.")
+        return claims, missing
     if measurement and permit:
         claim = signed_volume_claim([measurement], target, subject, cite_reading=True)
         claim["source_ids"].append(permit["source_id"])
