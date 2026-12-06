@@ -3689,6 +3689,7 @@ class Withdrawal(NamedTuple):
     quote: str
     lot: str
     located: bool
+    permit_rider: bool
 
 
 def withdrawal_targets(row, batch, day):
@@ -3700,9 +3701,13 @@ def withdrawal_targets(row, batch, day):
         norm(row["excerpt"]))
     verb = "dừng"
     lot = batch
+    permit_rider = False
     if not match:
+        excerpt = norm(row["excerpt"])
+        rider = " chờ phân xử cả các giấy phép khác."
+        permit_rider = excerpt.endswith(rider)
         match = re.fullmatch(rf"từ ({DAY}), rút kết luận ([\w-]+) của (?:đợt|lô) ({ID_TOKEN})\. "
-                             r"không dùng \2 để xác lập số đo hoặc làm căn cứ cấp quyền báo số\.?", norm(row["excerpt"]))
+                             r"không dùng \2 để xác lập số đo hoặc làm căn cứ cấp quyền báo số\.?", excerpt.removesuffix(rider))
         verb = "rút"
         if match:
             lot = match[3]
@@ -3722,7 +3727,7 @@ def withdrawal_targets(row, batch, day):
             identifiers = re.findall(r"(?<![\w-])[A-Z][A-Z0-9_-]*(?![\w-])", row["raw_value"] + " " + row["excerpt"])
             if not {*cell, match[2]} <= {norm(i) for i in identifiers}:
                 return None
-    return Withdrawal(cell, match[2], lot, usable_reference(row["locator"]))
+    return Withdrawal(cell, match[2], lot, usable_reference(row["locator"]), permit_rider)
 
 
 DIRECT_READING = re.compile(r"(?:phép đo được thực hiện|đã đo) trực tiếp(?: tại bàn (?:cân đong|kiểm|đo))? và ký từ sổ đo riêng")
@@ -3735,6 +3740,15 @@ SIGNING_LOG = re.compile(r"\. nhật ký bàn giao xác nhận quyết định n
                          r"và đối chiếu lệnh ([\w-]+) cùng ngày\.?$")
 
 
+def title_sources(row):
+    # Read explicit *identifiers* only. Free text in a title cannot certify provenance.
+    match = re.fullmatch(r"(.+?) (?:theo|dẫn|dựa trên) ([A-Z][A-Z0-9_-]*(?: và theo [A-Z][A-Z0-9_-]*)*)",
+                         row["document"].strip())
+    if match:
+        return norm(match[1]), tuple(norm(s) for s in match[2].split(" và theo "))
+    return norm(row["document"]), ()
+
+
 def independent_statement(row, withdrawn, evidence, named_origins=None, *, conditional_links=()):
     """A positive provenance statement qualifies only the operative sentence on this record."""
     text = norm(row["excerpt"]).rstrip(".")
@@ -3744,6 +3758,10 @@ def independent_statement(row, withdrawn, evidence, named_origins=None, *, condi
     if link and link[2] in conditional_links and link[2] not in withdrawn:
         # Used only to describe the branch where the named reference is still usable.
         title = link[1]
+    elif conditional_links:
+        prefix, references = title_sources(row)
+        if set(references).intersection(conditional_links) and not set(references).intersection(withdrawn):
+            title = prefix
     named = re.fullmatch(re.escape(NAMED_ORIGIN[evidence]) + r" độc lập với ([\w-]+)", basis)
     if (not sep or not (evidence.fullmatch(basis) or named and named[1] in
                         (withdrawn if named_origins is None else named_origins))
@@ -3763,7 +3781,7 @@ def withdrawn_volume(rows, directives, docs, metric, mark, setup, batch, day, ta
     possible = {code for _, p in pairs for code in (*p.cell, p.quote)}
     notes = []
     for row, p in pairs:
-        if p.cell == (p.quote,) and p.lot == batch and p.located:
+        if p.cell == (p.quote,) and p.lot == batch and p.located and not p.permit_rider:
             continue
         note = (f"{source_reference(row)}: ô ghi " + (" hoặc ".join(i.upper() for i in p.cell) or "rút hết")
                 + f", trích đoạn ghi {p.quote.upper()}")
@@ -3775,6 +3793,32 @@ def withdrawn_volume(rows, directives, docs, metric, mark, setup, batch, day, ta
     traced = [row for row, p in pairs if p.located and p.lot == batch]
     args = rows, traced, docs, metric, mark, setup, batch, day, target, subject
     result = volume_under_withdrawals(*args, possible, possible, confirmed, notes)
+    # A rider on permissions never grants clearance. Only retain an independently
+    # verified measurement and identify the particular permit requiring clarification.
+    if any(p.permit_rider for _, p in pairs):
+        proof = {}
+        volume_under_withdrawals(*args, possible, possible, confirmed, notes, proof=proof)
+        alternative = {}
+        volume_under_withdrawals(*args, confirmed, possible, confirmed, notes, proof=alternative)
+        if (len(pairs) == 1 and pairs[0][1].lot == batch and pairs[0][1].cell and
+                len(proof["readings"]) == 1 and proof["readings"] == alternative["readings"] and proof["permit"]):
+            directive, _ = pairs[0]
+            reading, = proof["readings"]
+            permit = proof["permit"]
+            dr = directive["source_id"] + " bản " + directive["revision"]
+            check = f"xác minh vị trí và nội dung điều khoản trên {dr} để biết có ràng buộc {permit['source_id']} hay không"
+            path = (f"Nếu điều khoản không ràng buộc {permit['source_id']}, dùng {reading['source_id']}/{permit['source_id']}. "
+                    f"Nếu có, chỉ báo khi được xác nhận dùng lại {permit['source_id']} hoặc có quyền thay đúng phạm vi "
+                    f"cho {day}{proof['stop']}, đủ revision và vị trí.")
+            work = f"Giữ dòng đo {source_reference(reading)}; {check}. {path}"
+            claims, gaps = gap("catalog_owner", f"Chưa rõ điều khoản về các giấy phép khác trên {dr} có ràng buộc "
+                               f"{permit['source_id']} hay không.", f"{subject}. {work}", f"{subject}. {work}")
+            gaps[0][1]["customer_followup"] = (f"Tôi sẽ giữ dòng đo {reading['source_id']} và báo khi Catalog "
+                                              f"xác nhận quyền dùng số cho {day}.")
+            return claims, gaps
+        return gap("catalog_owner", "Chưa rõ phạm vi của điều khoản đang chờ phân xử về quyền báo số.",
+                   f"{subject}. Xác minh điều khoản, dòng đo và giấy phép áp dụng.",
+                   f"Chỉ báo {subject} khi đã xác minh dòng đo và quyền đúng phạm vi sau khi làm rõ điều khoản.")
     if not notes:
         return result
     # The selected evidence must survive either target, and must not conceal a competing
@@ -3790,7 +3834,7 @@ def withdrawn_volume(rows, directives, docs, metric, mark, setup, batch, day, ta
                 narrow_claims[0]["calculation"]["result"] == broad_claims[0]["calculation"]["result"]):
             return result
         if len(pairs) == 1:
-            issue = withdrawal_followup(subject, notes[0], pairs[0][1], proof, day)
+            issue = withdrawal_followup(subject, notes[0], pairs[0][1], proof, day, batch)
             if issue:
                 return issue
         if not open_scope and not narrow_claims and not broad_claims:
@@ -3802,12 +3846,36 @@ def withdrawn_volume(rows, directives, docs, metric, mark, setup, batch, day, ta
                "còn dùng được đúng phạm vi, các dòng đo cùng phạm vi đã thống nhất.")
 
 
-def withdrawal_followup(subject, trace, directive, proof, day):
+def withdrawal_followup(subject, trace, directive, proof, day, batch):
     """Build a conditional handoff from rows that passed the ordinary reading and permit checks."""
     readings, permit = proof["readings"], proof["permit"]
+    targets = {*directive.cell, directive.quote}
+    if (not readings and permit and directive.lot != batch and len(proof["foreign_readings"]) == 1
+            and not proof["reading_repairs"] and not title_sources(permit)[1]):
+        row, lot = proof["foreign_readings"][0]
+        if lot == directive.lot:
+            reason = f"Dòng đo {row['source_id']} thuộc đợt {lot.upper()}; còn thiếu dòng đo cho đợt {batch.upper()}."
+            work = (f"Giữ quyền {source_reference(permit)} cho {day}. {reason} "
+                    f"Xác thực dòng đo đã ký đúng vạch và cấu hình của đợt {batch.upper()}, đủ giá trị, đơn vị, revision và vị trí.")
+            claims, gaps = gap("catalog_owner", reason, f"{subject}. {work}", f"{subject}. {work} Khi đủ, Sales báo theo quyền {permit['source_id']}.")
+            gaps[0][1]["customer_followup"] = f"Tôi sẽ báo theo quyền {permit['source_id']} đã có khi Catalog xác nhận dòng đo đúng đợt."
+            return claims, gaps
+    if (len(readings) == 1 and not permit and len(proof["expired"]) == 1 and proof["only_stop"]
+            and norm(proof["only_stop"]) in targets and directive.lot == batch and directive.located and directive.cell
+            and not targets.intersection(title_sources(readings[0])[1] + (norm(readings[0]["source_id"]),))
+            and independent_statement(readings[0], targets, DIRECT_READING)):
+        _, _, grant, _, end = proof["expired"][0]
+        stop_id = proof["only_stop"]
+        reason = f"Quyền {grant} đã hết hiệu lực sau {end}."
+        steps = (f"Giữ dòng đo {source_reference(readings[0])}. {reason} Xác minh quyền đúng phạm vi cho {day}. "
+                 f"Nếu {stop_id} còn hiệu lực, quyền phải được cấp{proof['stop']}. Nếu {stop_id} bị rút, "
+                 f"chỉ cần quyền còn hiệu lực cho ngày hỏi. Một quyền đáp ứng cả hai nhánh là đủ.")
+        claims, gaps = gap("catalog_owner", reason, f"{subject}. {trace}. {steps}", f"{subject}. {steps}")
+        gaps[0][1]["customer_followup"] = (f"Tôi sẽ báo khi Catalog xác nhận quyền cho {day}; "
+                                         f"chỉ cần quyền cấp{proof['stop']} nếu {stop_id} còn hiệu lực.")
+        return claims, gaps
     if not readings or not permit:
         return None
-    targets = {*directive.cell, directive.quote}
     permit_id = permit["source_id"]
     permit_ref = source_reference(permit)
     issued = re.match(r"quyết định cấp và bắt đầu hiệu lực (" + DAY + r")", norm(permit["excerpt"]))
@@ -3851,6 +3919,7 @@ def withdrawal_followup(subject, trace, directive, proof, day):
     branches = []
     reasons = []
     named_only = True
+    linked_rows = []
     for row, label, replacement in ((reading, "dòng đo", "dòng đo độc lập đã ký đúng phạm vi, đủ revision và vị trí"),
                                       (permit, "quyền", f"quyền thay đúng phạm vi cho {day}{proof['stop']}, đủ revision và vị trí")):
         code = row["source_id"]
@@ -3863,22 +3932,38 @@ def withdrawal_followup(subject, trace, directive, proof, day):
             if links:
                 named_only = False
                 target = ", ".join(links)
+                linked_rows.append(links)
                 other_targets = ", ".join(sorted(t.upper() for t in targets if t.upper() not in links))
+                if not other_targets:
+                    return None
                 reference = permit_ok if row is permit else source_reference(row)
-                branches.append(f"Nếu chỉ rút {other_targets}, dùng {reference}. Nếu rút {target}, "
+                ancillary = [s.upper() for s in title_sources(row)[1] if s not in targets]
+                usable = f"dùng {reference}"
+                if ancillary and row is reading and not targets.intersection(title_sources(permit)[1] + (norm(permit_id),)):
+                    usable = f"dòng ký trên {reference} có căn cứ độc lập; dùng {reading_id}/{permit_id}"
+                branches.append(f"Nếu chỉ rút {other_targets}, {usable}. Nếu rút {target}, "
                                 f"xác minh xuất xứ {code} độc lập với {target} hoặc xác thực {replacement}.")
+                if ancillary:
+                    branches.append(f"{', '.join(ancillary)} chỉ là nguồn dẫn trong tên {code}, ngoài các đích rút ghi trên chỉ thị.")
                 reasons.append(f"tên {label} {code} dẫn {target} và chưa rõ chỉ thị có rút {target}")
     if not branches:
         return None
     keep = ""
-    if len(branches) == 1:
+    if len(reasons) == 1:
         affected_reading = norm(reading_id) in targets or any(contains(norm(reading["document"]), t) for t in targets)
         keep = f"Giữ quyền {permit_ok}. " if affected_reading else f"Giữ dòng đo {reading_ref}. "
     work = keep + " ".join(branches)
     reason = ("Chưa báo dung tích vì hai trường trên chỉ thị không thống nhất về nguồn bị rút."
               if len(directive.cell) == 1 and named_only
               else "Chưa báo dung tích vì " + " và ".join(reasons) + ".")
-    return ticket(reason, work, work + " Sales báo khi có đủ cả dòng đo và quyền theo nhánh tương ứng.")
+    claims, gaps = ticket(reason, work, work + " Sales báo khi có đủ cả dòng đo và quyền theo nhánh tương ứng.")
+    if len(linked_rows) == 2 and linked_rows[0] == linked_rows[1]:
+        reference = ", ".join(linked_rows[0])
+        gaps[0][1].update(customer_reason=f"Cả dòng đo {reading_id} và quyền {permit_id} đều dẫn {reference}.",
+                          customer_followup="Tôi sẽ báo dung tích khi Catalog xác định nguồn dẫn có bị rút hay không và xác nhận đủ cả hai căn cứ.")
+    elif any(s not in targets for s in title_sources(reading)[1]) and linked_rows:
+        gaps[0][1]["customer_followup"] = f"Tôi sẽ giữ quyền {permit_id} và báo khi Catalog làm rõ đích rút và xác nhận dòng đo dùng được."
+    return claims, gaps
 
 
 def volume_under_withdrawals(rows, directives, docs, metric, mark, setup, batch, day, target, subject,
@@ -3887,6 +3972,7 @@ def volume_under_withdrawals(rows, directives, docs, metric, mark, setup, batch,
     readings = []
     repairs = []
     customer_repair = ""
+    foreign_readings = []
     excluded = {}
     for row in rows:
         if norm(row["source_id"]) in codes:
@@ -3931,6 +4017,7 @@ def volume_under_withdrawals(rows, directives, docs, metric, mark, setup, batch,
         signed, when, lot, reading = obs
         if lot != batch:
             excluded[row["source_id"]] = f"ghi đợt {lot.upper()}"
+            foreign_readings.append((row, lot))
             continue
         if reading[2] != mark:
             excluded[row["source_id"]] = f"ghi vạch {reading[2]}"
@@ -4007,9 +4094,10 @@ def volume_under_withdrawals(rows, directives, docs, metric, mark, setup, batch,
                 if linked and DIRECT_PERMISSION.fullmatch(basis) and not any(contains(text, code) for code in codes):
                     disputed_permits[row["source_id"]] = (row, clause, ", ".join(linked))
     trace_repairs = {}
+    expired = []
     grants, _, rejected_permits, barrier, permit_repair = effective_releases(
         orders, batch, day, mark, setup, [], trace_repairs=trace_repairs, signed_after=signed_after,
-        unresolved_order=unresolved_order)
+        unresolved_order=unresolved_order, expired_periods=expired)
     future_only = bool(future_stops) and len(future_stops) == sum(norm(r["field"]) == "hiệu lực số đo" for r in docs)
     valid_barrier = barrier and all(usable_reference(barrier[1][k]) for k in ("revision", "locator"))
     permit = permits[grants[0]["source_id"]] if grants and (future_only or valid_barrier) else None
@@ -4027,7 +4115,9 @@ def volume_under_withdrawals(rows, directives, docs, metric, mark, setup, batch,
     conflict = len({line[0] for line in readings}) > 1
     measurement = readings[0] if readings and not conflict else None
     if proof is not None:
-        proof.update(readings=[line[1] for line in readings], conflict=conflict, permit=permit, stop=stop)
+        only_stop = barrier[1]["source_id"] if valid_barrier and sum(norm(r["field"]) == "hiệu lực số đo" for r in docs) == 1 else None
+        proof.update(readings=[line[1] for line in readings], conflict=conflict, permit=permit, stop=stop,
+                     expired=expired, only_stop=only_stop, foreign_readings=foreign_readings, reading_repairs=repairs)
     if measurement and not permit and unresolved_order and valid_barrier:
         key = sorted(unresolved_order)[0]
         ties = unresolved_order[key]
