@@ -70,7 +70,7 @@ class PermitDayOrderTests(unittest.TestCase):
                     req = fixture(profile, compound)
                     result = base["engine"].advise(req)
                     self.assertEqual(result, base["engine"].advise(dict(req, records=req["records"][::-1])))
-                    ready = profile in ("last", "same_confirmed", "second_stop_before")
+                    ready = profile in ("last", "same_confirmed", "second_stop_before", "wrong_target")
                     attrs = compound and profile != "denied"
                     self.assertEqual(result["decision"], "ANSWER" if ready else "PARTIAL" if attrs else "HOLD")
                     reply = result["customer_reply"]

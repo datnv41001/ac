@@ -1445,8 +1445,7 @@ def effective_releases(documents, batch, as_of, mark, setup, signed_stops, *, ex
             if (unresolved_order is not None and begins == stop_date and not missing_permit_trace(row)
                     and row["source_id"] in (signed_after or {})
                     and all(usable_reference(s[k]) for s in ties for k in ("revision", "locator"))):
-                unresolved_order[row["source_id"]] = [s for s in ties if norm(s["source_id"])
-                                                      not in (signed_after or {}).get(row["source_id"], ())]
+                unresolved_order[row["source_id"]] = sorted(ties, key=lambda s: s["source_id"])
             continue
         if signed_stops or explicit_barrier or not usable_reference(row["revision"]) or not usable_reference(row["locator"]):
             missing = missing_permit_trace(row)
@@ -3684,8 +3683,8 @@ def signed_volume_claim(valid, target, subject, *, cite_reading):
     return c
 
 
-def withdrawal_target(row, batch, day):
-    """Bind the continuing withdrawal to its target, product, lot and effective date."""
+def withdrawal_targets(row, batch, day):
+    """Read both target fields, after checking the directive's trace, scope and date."""
     name = " ".join(scope_levels(row)[:2])
     match = re.fullmatch(
         rf"({DAY}), catalog rút kết luận ([\w-]+) cho {re.escape(name)}, (?:đợt|lô) {re.escape(batch)}\. "
@@ -3696,11 +3695,18 @@ def withdrawal_target(row, batch, day):
         match = re.fullmatch(rf"từ ({DAY}), rút kết luận ([\w-]+) của (?:đợt|lô) {re.escape(batch)}\. "
                              r"không dùng \2 để xác lập số đo hoặc làm căn cứ cấp quyền báo số\.?", norm(row["excerpt"]))
         verb = "rút"
-    if (match and not row["raw_unit"] and norm(row["raw_value"]) == verb + " " + match[2]
+    cell = re.fullmatch(verb + r" ([\w-]+)", norm(row["raw_value"]))
+    if match and cell and cell[1] != match[2]:
+        # A difference is bounded only when both fields name a document.
+        # A scope such as "rút hết" cannot be treated as another source ID.
+        identifiers = re.findall(r"(?<![\w-])[A-Z][A-Z0-9_-]*(?![\w-])", row["raw_value"] + " " + row["excerpt"])
+        if not {cell[1], match[2]} <= {norm(i) for i in identifiers}:
+            return None
+    if (match and cell and not row["raw_unit"]
             and all(usable_reference(row[k]) for k in ("revision", "locator"))
             and (" năm " in match[1]) == (" năm " in day) and civil_day(match[1]) and civil_day(day)
             and civil_day(match[1]) <= civil_day(day)):
-        return match[2]
+        return cell[1], match[2]
     return None
 
 
@@ -3714,13 +3720,14 @@ SIGNING_LOG = re.compile(r"\. nhật ký bàn giao xác nhận quyết định n
                          r"và đối chiếu lệnh ([\w-]+) cùng ngày\.?$")
 
 
-def independent_statement(row, withdrawn, evidence):
+def independent_statement(row, withdrawn, evidence, named_origins=None):
     """A positive provenance statement qualifies only the operative sentence on this record."""
     text = norm(row["excerpt"]).rstrip(".")
     statement, sep, basis = text.rpartition(". ")
     title = norm(row["document"])
     named = re.fullmatch(re.escape(NAMED_ORIGIN[evidence]) + r" độc lập với ([\w-]+)", basis)
-    if (not sep or not (evidence.fullmatch(basis) or named and named[1] in withdrawn)
+    if (not sep or not (evidence.fullmatch(basis) or named and named[1] in
+                        (withdrawn if named_origins is None else named_origins))
             or re.search(r"\b(?:theo|dẫn|dựa trên)\b", title)
             or any(contains(title + " " + statement, code) for code in withdrawn)):
         return None
@@ -3728,11 +3735,39 @@ def independent_statement(row, withdrawn, evidence):
 
 
 def withdrawn_volume(rows, directives, docs, metric, mark, setup, batch, day, target, subject):
-    codes = {withdrawal_target(r, batch, day) for r in directives}
-    if None in codes:
+    pairs = [(r, withdrawal_targets(r, batch, day)) for r in directives]
+    if any(not pair for _, pair in pairs):
         return gap("catalog_owner", "Chưa xác minh được phạm vi chỉ thị rút nguồn.",
                    f"Đối chiếu chỉ thị với SKU, đợt và ngày áp dụng cho {subject}.",
                    f"Chỉ báo {subject} khi phạm vi chỉ thị, dòng đo và quyền áp dụng đã được xác minh.")
+    confirmed = {cell for _, (cell, quote) in pairs if cell == quote}
+    possible = {code for _, pair in pairs for code in pair}
+    notes = [f"{source_reference(row)}: ô ghi {cell.upper()}, trích đoạn ghi {quote.upper()}"
+             for row, (cell, quote) in pairs if cell != quote]
+    args = rows, directives, docs, metric, mark, setup, batch, day, target, subject
+    result = volume_under_withdrawals(*args, possible, possible, confirmed, notes)
+    if not notes:
+        return result
+    # The selected evidence must survive either target, and must not conceal a competing
+    # signed reading that could still be usable under the other interpretation.
+    uncertain = possible - confirmed
+    orders = [r for r in docs if norm(r["field"]) == "hiệu lực số đo"]
+    if not any(norm(r["source_id"]) in uncertain for r in (*directives, *orders)):
+        broad = volume_under_withdrawals(*args, confirmed, possible, confirmed, notes)
+        narrow_claims, _ = result
+        broad_claims, _ = broad
+        if ([c["calculation"]["result"] for c in narrow_claims]
+                == [c["calculation"]["result"] for c in broad_claims]):
+            return result
+    trace = "; ".join(notes)
+    return gap("catalog_owner", "Chưa báo dung tích vì hai trường trên chỉ thị không thống nhất về nguồn bị rút.",
+               f"{subject}. Đối chiếu đích rút trên {trace}. Kiểm các dòng đo hoặc quyền dựa vào nguồn liên quan.",
+               f"Sales báo {subject} khi Catalog chốt đúng đích trên {trace} và xác nhận dòng đo, quyền "
+               "còn dùng được đúng phạm vi, các dòng đo cùng phạm vi đã thống nhất.")
+
+
+def volume_under_withdrawals(rows, directives, docs, metric, mark, setup, batch, day, target, subject,
+                             codes, named_origins, confirmed, notes):
     blocked = ", ".join(sorted(code.upper() for code in codes))
     readings = []
     repairs = []
@@ -3740,7 +3775,8 @@ def withdrawn_volume(rows, directives, docs, metric, mark, setup, batch, day, ta
     excluded = {}
     for row in rows:
         if norm(row["source_id"]) in codes:
-            excluded[row["source_id"]] = "nguồn đã rút"
+            excluded[row["source_id"]] = ("nguồn đã rút" if norm(row["source_id"]) in confirmed
+                                          else "đích có thể bị rút theo chỉ thị chưa thống nhất")
         elif norm(row["field"]) in (metric, "quyền dùng lại số đo"):
             references = [code.upper() for code in sorted(codes)
                           if contains(norm(row["document"] + " " + row["excerpt"]), code)]
@@ -3749,7 +3785,7 @@ def withdrawn_volume(rows, directives, docs, metric, mark, setup, batch, day, ta
     for row in rows:
         if norm(row["field"]) != metric or scope_levels(row)[-1] != setup or norm(row["source_id"]) in codes:
             continue
-        statement = independent_statement(row, codes, DIRECT_READING)
+        statement = independent_statement(row, codes, DIRECT_READING, named_origins)
         review_step = ""
         review_reason = ""
         review_followup = ""
@@ -3762,7 +3798,7 @@ def withdrawn_volume(rows, directives, docs, metric, mark, setup, batch, day, ta
                 review_step = (f"đối chiếu sổ gốc của {code} vì tên phiếu dẫn {blocked} nhưng dòng ký ghi đo trực tiếp; "
                                f"chỉ dùng {code} nếu xác minh được xuất xứ độc lập với {blocked}, hoặc chọn dòng độc lập khác")
             elif basis == "chưa xác nhận mức đã ghi":
-                statement = independent_statement(dict(row, excerpt=signed_text), codes, DIRECT_READING)
+                statement = independent_statement(dict(row, excerpt=signed_text), codes, DIRECT_READING, named_origins)
                 review_step = f"xác nhận trị số cuối cùng của dòng ký {code} còn bảo lưu, hoặc chọn dòng độc lập khác"
                 review_reason = f"phiếu {code} ghi chưa xác nhận mức đã đo"
                 review_followup = f"xác nhận trị số cuối cùng trên {code} hoặc xác thực một dòng đo độc lập khác"
@@ -3839,7 +3875,7 @@ def withdrawn_volume(rows, directives, docs, metric, mark, setup, batch, day, ta
             text = norm(row["excerpt"])
             journal = SIGNING_LOG.search(text)
             operative = dict(row, excerpt=text[:journal.start()]) if journal else row
-            statement = independent_statement(operative, codes, DIRECT_PERMISSION)
+            statement = independent_statement(operative, codes, DIRECT_PERMISSION, named_origins)
             if statement:
                 excluded.pop(row["source_id"], None)
                 if statement.startswith("quyết định cấp và bắt đầu hiệu lực "):
@@ -3875,14 +3911,22 @@ def withdrawn_volume(rows, directives, docs, metric, mark, setup, batch, day, ta
     measurement = readings[0] if readings and not conflict else None
     if measurement and not permit and unresolved_order and valid_barrier:
         key = sorted(unresolved_order)[0]
-        stops = ", ".join(source_reference(s) for s in sorted(unresolved_order[key], key=lambda s: s["source_id"]))
+        ties = unresolved_order[key]
+        pending = [s for s in ties if norm(s["source_id"]) not in signed_after[key]]
+        stops = ", ".join(source_reference(s) for s in pending)
         check = f"xác minh thứ tự ký từ nhật ký để biết {source_reference(permits[key])} có được ký sau {stops} cùng ngày hay không"
-        stop_ids = ", ".join(sorted(s["source_id"] for s in unresolved_order[key]))
+        stop_ids = ", ".join(s["source_id"] for s in pending)
+        replacement_order = "sau lệnh"
+        if len(ties) > 1:
+            replacement_order = "sau tất cả các lệnh " + ", ".join(s["source_id"] for s in ties)
+        alternatives = [f"{source_reference(permits[k])}: {reason}" for k, reason in sorted(rejected_permits.items())
+                        if k in permits and k not in unresolved_order]
+        screened = (" Quyền thay đã kiểm chưa dùng được: " + "; ".join(alternatives) + ".") if alternatives else ""
         claims, missing = gap("catalog_owner", f"Chưa báo dung tích vì chưa rõ quyền {key} được ký trước hay sau lệnh {stop_ids} cùng ngày.",
-                              f"{subject}. Giữ dòng đo {source_reference(measurement[1])}. Catalog cần {check}.",
+                              f"{subject}. Giữ dòng đo {source_reference(measurement[1])}. Catalog cần {check}.{screened}",
                               f"Sales chỉ báo {subject} theo {source_reference(measurement[1])} khi Catalog xác nhận "
                               f"thứ tự ký: {source_reference(permits[key])} được ký sau {stops}, hoặc xác thực được "
-                              f"quyền thay thế độc lập với {blocked}, đúng phạm vi, có revision và vị trí, cấp sau lệnh.")
+                              f"quyền thay thế độc lập với {blocked}, đúng phạm vi, có revision và vị trí, cấp {replacement_order}.")
         missing[0][1]["customer_followup"] = f"Tôi sẽ báo lại khi Catalog xác nhận quyền {key} được ký sau {stop_ids} hoặc có quyền thay thế hợp lệ cho {day}."
         return claims, missing
     trace_id = None
@@ -3910,6 +3954,8 @@ def withdrawn_volume(rows, directives, docs, metric, mark, setup, batch, day, ta
     excluded.update({key: reason for key, reason in rejected_permits.items() if key in permits and key != trace_id})
     exclusions = ". ".join(f"{source_reference(r)}: {excluded[r['source_id']]}" for r in rows if r["source_id"] in excluded)
     provenance = " Chỉ thị áp dụng: " + ", ".join(source_reference(r) for r in directives) + "."
+    if notes:
+        provenance += " Catalog đối chiếu riêng đích ghi trên " + "; ".join(notes) + "."
     if exclusions:
         provenance += " Loại khỏi căn cứ báo số: " + exclusions + "."
     if disputed_id:
