@@ -3841,7 +3841,11 @@ def withdrawn_volume(rows, directives, docs, metric, mark, setup, batch, day, ta
         # stay outside the authorized permit set and can only produce a Catalog task.
         clauses = [dict(row, excerpt=clause) for row, clause, _ in disputed_permits.values()]
         traces = {}
-        eligible, _, _, _, need = effective_releases(orders + clauses, batch, day, mark, setup, [], trace_repairs=traces)
+        eligible, _, scope_exclusions, _, need = effective_releases(
+            orders + clauses, batch, day, mark, setup, [], trace_repairs=traces)
+        for key, reason in scope_exclusions.items():
+            if key in disputed_permits and key not in traces:
+                excluded[key] += f"; {reason}"
         disputed_id = next((r["source_id"] for r in eligible if r["source_id"] in disputed_permits), None)
         if not disputed_id and need:
             disputed_id = next((key for key, why in traces.items() if why == need and key in disputed_permits), None)
@@ -3872,9 +3876,14 @@ def withdrawn_volume(rows, directives, docs, metric, mark, setup, batch, day, ta
             f"{subject}. Để Sales báo theo {reading_ref} bằng quyền trên {ref}, Catalog phải xác minh từ hồ sơ "
             f"thẩm tra gốc rằng {origin}, đồng thời {location} để xác nhận quyền cho yêu cầu này{stop}. "
             f"Sales cũng có thể báo theo cùng dòng đo khi Catalog xác thực được {fallback}.{provenance}")
+        if usable_reference(row["locator"]):
+            check = f"kiểm hồ sơ thẩm tra và xác nhận {origin} tại {row['locator']}"
+            if not usable_reference(row["revision"]):
+                check += ", đồng thời xác thực revision phát hành"
+        else:
+            check = f"kiểm hồ sơ thẩm tra và xác nhận {origin}, đồng thời xác thực vị trí điều khoản"
         missing[0][1]["customer_followup"] = (
-            f"Tôi sẽ báo lại khi Catalog kiểm hồ sơ thẩm tra và xác nhận {origin}, đồng thời xác thực vị trí "
-            f"điều khoản cho {day} ở vạch {mark}, đợt {batch.upper()}, khi {setup}. "
+            f"Tôi sẽ báo lại khi Catalog {check} cho {day} ở vạch {mark}, đợt {batch.upper()}, khi {setup}. "
             f"Tôi cũng có thể báo khi Catalog xác thực được {fallback}.")
         return claims, missing
     if trace_id:
