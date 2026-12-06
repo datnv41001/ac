@@ -1,5 +1,6 @@
 """Same approved guide at three synthetic touchpoints. Run with --demo for the handoff."""
 from copy import deepcopy
+from itertools import permutations
 import json
 from pathlib import Path
 import runpy
@@ -64,7 +65,52 @@ def authority_demo():
     return {"mixed": mixed, "authorized_only": plan([faq, sales], permissions)}
 
 
+def order_demo(order=("Landing", "Sales", "FAQ")):
+    permissions = {**grants, "landing-qa": grants["qa"]}
+    sources = {"Landing": delivery(reviewer="landing-qa"), "FAQ": delivery(),
+               "Sales": delivery(document="sales-guide")}
+
+    def rows():
+        for ref in order:
+            yield (ref, *sources[ref])
+        del permissions["landing-qa"]
+
+    mixed = plan(rows(), permissions)
+    authorized_only = plan([(ref, *sources[ref]) for ref in order if ref != "Landing"], permissions)
+    return {"mixed": mixed, "authorized_only": authorized_only}
+
+
 class CatalogQueueTests(unittest.TestCase):
+    def test_queue_order_equals_authorized_only_for_every_arrival_order(self):
+        for order in permutations(("Landing", "Sales", "FAQ")):
+            with self.subTest(order=order):
+                result = order_demo(order)
+                mixed, valid = result["mixed"], result["authorized_only"]
+                self.assertEqual(mixed["deliveries"].pop("Landing"), {"status": "DENIED"})
+                self.assertEqual([t["touchpoints"] for t in valid["catalog_tasks"]],
+                                 [[ref] for ref in order if ref != "Landing"])
+                self.assertEqual([t["touchpoints"] for t in mixed["catalog_tasks"]],
+                                 [t["touchpoints"] for t in valid["catalog_tasks"]])
+                self.assertEqual(mixed, valid)
+
+    def test_multiple_shared_tasks_take_order_from_their_first_surviving_references(self):
+        permissions = {**grants, "withdrawn": grants["qa"]}
+        first, second, third = (delivery(document=name) for name in ("a", "b", "c"))
+        authorized = [("third", *third), ("second", *second), ("first", *first), ("second-again", *second)]
+
+        def rows():
+            yield ("denied-a", *delivery(document="a", reviewer="withdrawn"))
+            yield ("denied-b", *delivery(document="b", reviewer="withdrawn"))
+            yield from authorized
+            del permissions["withdrawn"]
+
+        mixed = plan(rows(), permissions)
+        for ref in ("denied-a", "denied-b"):
+            self.assertEqual(mixed["deliveries"].pop(ref), {"status": "DENIED"})
+        self.assertEqual([t["touchpoints"] for t in mixed["catalog_tasks"]],
+                         [["third"], ["second", "second-again"], ["first"]])
+        self.assertEqual(mixed, plan(authorized, permissions))
+
     def test_three_independent_receipts_one_source_check(self):
         result = demo()
         before, after = result["before"], result["after"]
@@ -257,5 +303,7 @@ if __name__ == "__main__":
         print(json.dumps(demo(), ensure_ascii=False, indent=2))
     elif sys.argv[1:] == ["--authority-demo"]:
         print(json.dumps(authority_demo(), ensure_ascii=False, indent=2))
+    elif sys.argv[1:] == ["--order-demo"]:
+        print(json.dumps(order_demo(), ensure_ascii=False, indent=2))
     else:
         unittest.main(verbosity=2)

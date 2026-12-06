@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**AMC-CATALOG-QUEUE-ORDER-01.** [Phiếu và kết quả DEV](docs/research/CATALOG-QUEUE-ORDER.md). Catalog nhận phiếu theo lần xuất hiện đầu tiên của việc ở một dòng còn quyền. Khi QA Landing mất quyền cuối lượt Landing → Sales → FAQ, Sales rồi FAQ khớp toàn bộ đối chứng. Landing chỉ có DENIED. Bản cha `57ba6925` là mốc đối chiếu.
+
 **AMC-CATALOG-QUEUE-AUTHORITY-01.** [Phiếu thay đổi, đối chứng và lệnh chạy](docs/research/CATALOG-QUEUE-AUTHORITY.md). Candidate nghiên cứu trên bản cha `019a7a1a`. Lượt mất riêng QA Landing trả hai phiếu Catalog độc lập và một trạng thái DENIED. Thu hồi Sales trên cả scope dừng trả nội dung; ca mọi quyền còn hiệu lực khớp stdout bản cha. Bước kế là reviewer tái lập lượt hỗn hợp với hai người QA và kiểm quyền tại thời điểm bàn giao.
 
 **AMC-WECOMMIT-FOLLOWUP-02** · [12 mục đã hoàn tất và kết quả DEV](docs/research/WECOMMIT-FOLLOWUP.md). Ba điểm tiếp xúc dùng cùng Guide chuyển một lần xác minh VB-7 tới Catalog, giữ đủ ba bản Sales đã duyệt. Có đối chứng khác lô, SKU, revision và quyền. Tiếp theo, reviewer đối chiếu bản trước/sau bằng lệnh demo rồi chủ nghiệp vụ quyết định có quan sát công thực tế tại một ca làm việc hay không. Work order thật đang chờ.
