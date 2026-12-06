@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**AMC-SALES-REFERENCE-MEANING-01.** Với KN-48, MN theo PY thì Sales dùng BV và LA cho ngày 18/11 dù CX thiếu vị trí. Khi tên MN chỉ ghi “mục tra PY”, Catalog xử lý chênh lệch giữa hai dòng ký trong một lần và chốt nguồn. Reviewer chấm bốn câu KN-48 và hai dạng hỏi của 16 hồ sơ DEV CP-84. [Task](research/sales_advice/REFERENCE-MEANING.md).
+
 **AMC-SALES-READING-INDEPENDENCE-01.** Khi DV dẫn UX còn KL độc lập, Sales dùng KL/MT để trả 586 mL cho UF-53 ngày 16/7. Khi hai dòng độc lập lệch 14 mL, Catalog đối soát một lần. Nếu các phiếu đều dẫn UX, Catalog xác minh một dòng định dùng; khi KL bị thay thế, kiểm DV trước. Bước tiếp theo là chấm tám câu UF-53 và 36 câu DEV KN-48. [Task](research/sales_advice/READING-INDEPENDENCE.md).
 
 **AMC-SALES-INDEPENDENT-BASIS-01.** QH-76 có ba cách xử lý dẫn chiếu WQ. Chỉ JD dẫn mã thì Sales dùng TY/EM để báo 634 mL cho 19/8. EM dẫn mã thì Catalog chỉ kiểm quyền độc lập hoặc quyền thay thế. JD và TY lệch 17 mL thì Catalog chốt nguồn sau một lần đối soát, chỉ tra revision BS khi cần dùng lệnh WQ. Reviewer chấm sáu câu này và 36 câu DEV UF-53. [Task](research/sales_advice/INDEPENDENT-BASIS.md).

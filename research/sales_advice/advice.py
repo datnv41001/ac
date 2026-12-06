@@ -2642,19 +2642,25 @@ def source_ban_followup(valid, notes_by_source, prohibitions, permit_rows, grant
     candidates = [line for line in valid if line[1]["source_id"] not in prohibitions]
     eligible = [line for line in candidates if line[1]["source_id"] not in references]
     linked = [line[1] for line in candidates if line[1]["source_id"] in references]
+    indexed = {}
     if eligible and linked and len({line[0] for line in candidates}) > 1:
-        # Disregard a competing value only with a traceable ban and explicit
-        # dependency in the title. An incidental mention cannot settle a conflict.
+        # A signed basis explicitly derived from a restricted source need not be
+        # used to answer from an independent one. An index entry proves no such dependency.
         for row in linked:
-            codes = references[row["source_id"]]
-            titles = {norm(f"{kind} {row['source_id']} theo {code}")
-                      for kind in ("Phiếu", "Sổ") for code in codes
-                      if any(code in targets for targets in by_order.values())}
-            if norm(row["document"]) not in titles:
+            sid = row["source_id"]
+            title = norm(row["document"])
+            codes = references[sid]
+            if any(title == norm(f"{kind} {sid} theo {code}") for code in codes for kind in ("Phiếu", "Sổ")):
+                continue
+            if len(codes) != 1 or not any(title == norm(f"{kind} {sid} (mục tra {codes[0]})")
+                                          for kind in ("Phiếu", "Sổ")):
                 return None
+            indexed[sid] = codes[0]
     if any(action == "lấy" for _, _, action in checks) and len(eligible) != 1:
         return None  # The instruction's scope cannot be assigned to one remaining measurement.
-    values = {line[0] for line in eligible}
+    comparison = [line for line in candidates
+                  if line[1]["source_id"] not in references or line[1]["source_id"] in indexed]
+    values = {line[0] for line in comparison}
     linked_permits = sorted((granted.keys() - prohibitions.keys()) & references.keys())
     permits = sorted(granted.keys() - prohibitions.keys() - references.keys())
     if len(values) == 1 and permits and not checks:
@@ -2667,6 +2673,8 @@ def source_ban_followup(valid, notes_by_source, prohibitions, permit_rows, grant
     notices, tasks = [], []
     for (issuer, reference), blocked in by_order.items():
         names = " và ".join("quyền " + name if name in permit_rows else name for name in sorted(blocked))
+        if indexed and blocked <= set(indexed.values()):
+            continue  # Bind the restriction to the indexed record in the reconciliation below.
         notices.append(f"{issuer} cấm dùng {names}")
         if linked and not eligible and blocked <= unlisted:
             continue  # Identify the affected signed records in the recovery step.
@@ -2701,13 +2709,23 @@ def source_ban_followup(valid, notes_by_source, prohibitions, permit_rows, grant
     elif len(values) > 1:
         if checks:
             return None  # The remaining lines cannot yet be compared as admissible measurements.
-        notices.append(f"Hai dòng đo {available} chưa thống nhất" if len(eligible) == 2 else
-                       f"Các dòng đo {available} chưa thống nhất")
+        names = " và ".join(line[1]["source_id"] for line in comparison)
+        notices.append(f"Hai dòng đo {names} chưa thống nhất" if len(comparison) == 2 else
+                       f"Các dòng đo {names} chưa thống nhất")
         difference = None
-        if len(eligible) == 2:
-            difference = fmt(abs(eligible[0][0] - eligible[1][0]) / SCALES["ml"][1]).replace(".", ",")
-        task = signed_reconciliation([line[1] for line in eligible], difference_ml=difference)
-        pending = "Catalog chốt được một dòng đo sau khi phân xử"
+        if len(comparison) == 2:
+            difference = fmt(abs(comparison[0][0] - comparison[1][0]) / SCALES["ml"][1]).replace(".", ",")
+        task = signed_reconciliation([line[1] for line in comparison], difference_ml=difference)
+        if indexed:
+            for sid, code in indexed.items():
+                orders = " và ".join(dict.fromkeys(clause_location(r) for r in prohibitions[code]))
+                tasks.append(f"làm rõ căn cứ ký của {sid}, vì mục tra {code} chưa chứng minh sự phụ thuộc. "
+                             f"Nếu xác nhận {sid} thực sự phụ thuộc {code} bị cấm theo {orders}, loại {sid}")
+            if len(comparison) == 2:
+                task = f"nếu cả hai dòng còn đủ căn cứ, {task}. Nếu chỉ còn dòng độc lập {available}, chốt dòng đó"
+            else:
+                task += ". Chỉ phân xử các dòng còn đủ căn cứ sau khi xác minh mục tra"
+        pending = "Catalog chốt một dòng đo" if indexed else "Catalog chốt được một dòng đo sau khi phân xử"
     elif checks:
         task = "giữ dòng " + source_reference(eligible[0][1]) + " để xác minh điều kiện chọn nguồn"
         pending = f"Catalog xác nhận dùng được {eligible[0][1]['source_id']}"
@@ -2737,6 +2755,8 @@ def source_ban_followup(valid, notes_by_source, prohibitions, permit_rows, grant
         permit_ref = source_reference(permit_rows[name])
         if customer_review.get("checking_linked_reading"):
             tasks.append(f"dùng dòng vừa xác minh với quyền {permit_ref}")
+        elif indexed:
+            tasks.append(f"báo theo dòng đã chốt với quyền {permit_ref}, {clearance}")
         else:
             tasks.append(f"khi {basis} đủ căn cứ, dùng {basis} với quyền {permit_ref}")
         promise = f"Tôi sẽ báo với quyền {name} khi {pending}"

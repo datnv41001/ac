@@ -70,6 +70,7 @@ class ReadingIndependenceTests(unittest.TestCase):
     def test_independent_measurement_wins_with_valid_permission(self):
         for profile, value, ids in (
             ("first_depends", "703", {"BV","LA"}), ("second_depends", "687", {"MN","LA"}),
+            ("untraced_dependency", "703", {"BV","LA"}),
             ("third_agrees", "703", {"BV","FD","LA"}), ("stale_linked", "703", {"BV","LA"}),
         ):
             with self.subTest(profile=profile):
@@ -120,7 +121,7 @@ class ReadingIndependenceTests(unittest.TestCase):
 
     def test_scope_permission_and_independent_attributes(self):
         ready = {"first_depends", "second_depends", "third_agrees", "stale_linked",
-                 "equal_missing_location", "retired_ban"}
+                 "equal_missing_location", "retired_ban", "untraced_dependency"}
         for profile in PROFILES:
             for compound in (False, True):
                 with self.subTest(profile=profile, compound=compound):
