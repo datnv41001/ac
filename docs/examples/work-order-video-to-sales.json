@@ -1,0 +1,74 @@
+{
+  "id": "DEV-SET47-VIDEO-TO-SALES",
+  "mode": "in_house",
+  "beneficiary": "Người mua kiểm thùng và nhân viên Sales cần giải đáp quy cách đúng lô.",
+  "job": "Từ một video giải thích ngắn, người mua có tìm được đúng dòng trên bảng kê và biết nên hỏi ai nếu thiếu số lượng của một SKU?",
+  "deliverable": "Hai mở đầu video, một thân bài, một CTA đối chiếu, lời Sales trả ngay và việc xác minh riêng của Catalog.",
+  "acceptance": "Người xem có thể xác định tổng thùng, số đã biết và số cần xác minh. Revision này chỉ dùng nguồn tổng hợp SET-47 lô xanh. Mọi nội dung nhắc VB-7 đều giữ số lượng chưa xác nhận. Chỉ báo số sau khi Catalog có dòng số lượng đúng SKU và lô.",
+  "value_hypothesis": "So với gửi bảng kê chung, giảm số lần Sales và người mua phải hỏi lại để tìm đúng dòng. Dùng câu hỏi tương đương, đo công xác minh và rework; lượt xem không chứng minh tiết kiệm.",
+  "scope": "DEV tổng hợp SET-47, lô xanh. Hành trình giả định, dùng nội bộ.",
+  "source_revision": "AMC-EDITOR-CLAIM-02, research/sales_advice/CARTON-VERIFY.md và CARTON-VERIFY-DEV.html tại 589efbb26205a17e5e1867b4270e3b7a48d26593.",
+  "need_receipt": null,
+  "use_window": null,
+  "acceptance_owner": null,
+  "budget_approval": null,
+  "baseline_observation": null,
+  "workflows": [
+    {
+      "workflow": "WF-16",
+      "lead_role": "ai-product-marketing-gtm",
+      "deliver": "Phiếu tổng 12 món/thùng, VA-2 có 5 món/thùng, VB-7 thuộc cấu hình nhưng chưa có số lượng.",
+      "to": "Editor và QA",
+      "ready_when": "Đối chiếu SET-47 và lô xanh; ghi riêng nguồn danh sách thành phần R v3 §2 và dòng định lượng cần tìm."
+    },
+    {
+      "workflow": "WF-07",
+      "lead_role": "ai-copywriter-content-strategist",
+      "deliver": "Hai cách mở đầu cùng thân lời thoại và CTA trong WECOMMIT-APPLIED.md.",
+      "to": "Creative",
+      "ready_when": "Hai bản chỉ đổi câu mở. Mọi số có cùng đơn vị và lô."
+    },
+    {
+      "workflow": "WF-08",
+      "lead_role": "ai-video-storyboard",
+      "deliver": "Storyboard minh họa nhãn thùng, mã lô và dòng SKU đang chờ; giữ qualifier trên hình.",
+      "to": "Editor và QA",
+      "ready_when": "Kiểm cả lời đọc, phụ đề, số in trên hình; mẫu minh họa có nhãn DEV."
+    },
+    {
+      "workflow": "WF-13",
+      "lead_role": "ai-website-cro-specialist",
+      "deliver": "Preview CTA Đối chiếu nhãn và bảng kê, đích #doi-chieu.",
+      "to": "Sales",
+      "ready_when": "Đúng mục SET-47, lô xanh; phần VB-7 chỉ rõ cần xác minh."
+    },
+    {
+      "workflow": "WF-20",
+      "lead_role": "ai-solutions-consultant",
+      "deliver": "Lời khách nêu phần đủ nguồn. Chuyển đúng một việc về số VB-7 cho Catalog.",
+      "to": "Catalog và người bán",
+      "ready_when": "Không suy số lượng từ phần dư; người nhận biết đúng SKU, lô và chứng từ cần xem."
+    },
+    {
+      "workflow": "WF-14",
+      "lead_role": "ai-crm-lifecycle-specialist",
+      "deliver": "Đề xuất ghi nhận một yêu cầu xác minh khi có quyền, kèm trạng thái và người trả lời.",
+      "to": "Sales phụ trách",
+      "ready_when": "Phân biệt yêu cầu hỏi hàng và đồng ý nhận tiếp thị. Trùng yêu cầu không tạo lead mới."
+    },
+    {
+      "workflow": "WF-18",
+      "lead_role": "ai-marketing-data-analyst",
+      "deliver": "Đề xuất phiếu theo dõi khả năng tự đối chiếu, công sửa và câu hỏi lặp.",
+      "to": "Chủ nghiệp vụ",
+      "ready_when": "Khi chưa có lượt dùng thật hay contract được duyệt, để kết quả N/E và no_approved_primary."
+    },
+    {
+      "workflow": "WF-23",
+      "lead_role": "ai-cost-capacity-analyst",
+      "deliver": "Dự kiến đối soát công tạo, kiểm nguồn, sửa, QA và sử dụng theo từng việc.",
+      "to": "PO và chủ nghiệp vụ",
+      "ready_when": "Tính chi phí trên việc được nhận khi có chứng từ và mẫu số dương. Chỉ người có thẩm quyền quyết định mở pilot."
+    }
+  ]
+}

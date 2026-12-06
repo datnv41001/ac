@@ -37,6 +37,8 @@ Chi tiết theo từng workflow, 49 module và 37 vai trò được duy trì t�
 
 ## Mở việc từ checkout
 
+Khi việc đi từ nội dung tới Sales, dùng [brief video → Landing → Sales](examples/work-order-video-to-sales.json) với cùng lệnh `--brief` bên dưới. [Bản giao mẫu](research/WECOMMIT-APPLIED.md) có hai câu mở, một CTA, việc giao Catalog và cách đo số lần hỏi lại. Ví dụ dùng dữ liệu DEV đã khóa.
+
 Từ gốc repo, dùng Python 3.12.14. Kết quả JSON ra stdout để con người đọc hoặc AI dùng làm ngữ cảnh. Dùng dữ liệu tổng hợp cho tài liệu public. Giữ brief thật và chứng từ ở kho đã duyệt.
 
 ```text
