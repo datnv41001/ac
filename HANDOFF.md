@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**AMC-SALES-BASIS-ROUTING-01.** Trên NQ-74, tách việc xác thực dòng ký DV/MR khỏi việc cấp quyền KP. Khi cả hai thiếu vị trí và RN ghi dừng MR, ưu tiên tra vị trí DV độc lập. Khi DV đủ, chỉ giải quyết căn cứ KP hoặc quyền cho ngày 14/9 sau JT. Reviewer chấm 12 câu đã sửa và 28 câu DEV AX-83. [Task](research/sales_advice/BASIS-ROUTING.md).
+
 **AMC-SALES-INDEPENDENT-ROW-01.** Hai câu RF-92 trả ngay theo VS/TH cho ngày 16/10. Nếu BM C4 thiếu vị trí, chỉ tra điều khoản cấm khi viện lệnh. Dòng độc lập đủ căn cứ có thể dùng với TH; muốn dùng lại DR cần căn cứ cho phép và vị trí dòng ký. Reviewer kiểm bốn câu và đối chứng NQ-74. [Task](research/sales_advice/INDEPENDENT-ROW.md).
 
 **AMC-SALES-LOCATOR-AUTHORITY-01.** Mười câu TD-78 tách việc xác thực dòng ký khỏi quyền báo số. HX dẫn NZ thì cần xác minh quyền hoặc có quyền thay thế dù dùng dòng đo nào. Khi FK và AE khác số, trước hết tra vị trí FK, chỉ đối soát khi cả hai dòng đủ căn cứ. Kiểm thêm cột g khác dòng ký bằng L và lệnh cấm đích danh. Reviewer chấm mười câu mục tiêu cùng 24 câu DEV RF-92. [Phạm vi và nghiệm thu](research/sales_advice/LOCATOR-AUTHORITY.md).

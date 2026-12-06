@@ -1,5 +1,7 @@
 # AMC · Lộ trình phát triển và điểm tiếp quản
 
+**Sau sửa NQ-74.** Kiểm việc giao từng chứng từ trong sáu hồ sơ. Trên AX-83, đọc riêng câu trả khách, việc giao và điều kiện báo lại khi cả dòng và quyền dẫn NX, có quyền thay thế, nguồn sai đợt hoặc số trên dòng dẫn chiếu còn lệch. [Phạm vi DEV](../research/sales_advice/BASIS-ROUTING.md).
+
 **Sau sửa RF-92.** Chấm lời khách, việc giao và điều kiện báo lại ở ca VS/TH đủ và ca BM còn thiếu vị trí điều khoản. Trên NQ-74, kiểm dòng thay thế thật sự độc lập, quyền tại ngày hỏi và thứ tự nguồn. [Phạm vi DEV](../research/sales_advice/INDEPENDENT-ROW.md).
 
 **Sau sửa TD-78.** Reviewer kiểm phiếu theo từng nguồn, tính dùng ngay của lời Sales và điều kiện báo lại ở cả hai dạng hỏi. Bộ DEV RF-92 bổ sung quyền thay thế, hai phụ thuộc đồng thời, thiếu vị trí lệnh cấm và hai số tương đương. [Task](../research/sales_advice/LOCATOR-AUTHORITY.md).

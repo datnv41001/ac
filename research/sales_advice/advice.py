@@ -2594,8 +2594,85 @@ PENDING_GUIDANCE = re.compile(
 )
 
 
+def paired_locator_recovery(gap, other, other_missing, blocked, indexed, references, permits,
+                            granted, permit_rows, prohibitions, clearance, review):
+    """Route only the unresolved parts of a traced reading pair. Never issue a volume."""
+    value, source, amount, symbol = gap
+    other_value, alternate, other_amount, other_symbol = other
+    sid, aid = source["source_id"], alternate["source_id"]
+    if aid in prohibitions or (not blocked and not indexed):
+        return None
+    if any(volume_operands(row, qty, unit)[2] for row, qty, unit in
+           ((source, amount, symbol), (alternate, other_amount, other_symbol))):
+        return None
+    def follows(row):
+        return (set(references.get(row["source_id"], ())) == {sid} and
+                any(norm(row["document"]) == norm(f"{kind} {row['source_id']} theo {sid}") for kind in ("Phiếu", "Sổ")))
+    linked = follows(alternate)
+    if references.get(aid) and not linked:
+        return None
+    if not blocked and not linked and value != other_value:
+        return None  # The ordinary discrepancy procedure or conservative fallback still applies.
+    issuer = " và ".join(clause_location(r) for r in prohibitions.get(sid, ()))
+    order_step = (f". Nếu viện lệnh trên {issuer}, tra vị trí điều khoản cấm {sid}. "
+                  f"Thiếu vị trí điều khoản không mở lại {sid}"
+                  if blocked and any(not usable_reference(r["locator"]) for r in prohibitions[sid]) else "")
+    alt_ref = source_reference(alternate)
+    if linked and not blocked:
+        agreement = "Hai số trùng nhau" if value == other_value else "Hai số chưa thống nhất"
+        why = f"{aid} theo {sid}. {agreement}, còn thiếu vị trí dòng ký trên {sid}"
+        work = (f"tra vị trí và xác thực dòng {sid} bản {source['revision']} đã ký {amount} "
+                f"{'mL' if ALIASES[symbol]=='ml' else 'L'}. Mục tra trong tên {sid} không làm mất hiệu lực dòng ký. "
+                f"{alt_ref} theo {sid} nên không xác nhận độc lập. Chỉ tìm dòng độc lập thay thế nếu không xác thực được nguồn đo")
+        promise = f"Tôi sẽ báo khi Catalog xác thực được vị trí dòng ký {sid} hoặc có dòng độc lập đủ căn cứ"
+        if value != other_value:
+            delta = fmt(abs(value - other_value) / SCALES["ml"][1]).replace(".", ",")
+            work += (f". Làm rõ vì sao {documented_value(alternate)} khác dòng ký trên {sid}. "
+                     f"Nếu cả hai dòng đủ căn cứ mà còn lệch {delta} mL, đối soát một lần và chốt một nguồn "
+                     "đủ giá trị, đơn vị, revision và vị trí; nếu loại được dòng dẫn chiếu thì dùng dòng đã xác thực")
+            promise = "Tôi sẽ báo khi Catalog đã giải quyết chênh lệch và chốt một dòng có căn cứ"
+    elif linked:
+        why = f"{issuer} ghi dừng {sid}. {aid} theo {sid} nên chưa có căn cứ độc lập"
+        work = (f"xác minh {alt_ref} có căn cứ ký độc lập với {sid} hoặc lấy dòng độc lập khác đã ký đủ truy vết"
+                + order_step + f". Chỉ dùng lại {sid} khi có căn cứ cho phép và đã xác thực vị trí dòng ký")
+        promise = f"Tôi sẽ báo khi {aid} được xác thực độc lập hoặc có dòng độc lập thay thế"
+    elif other_missing and blocked:
+        why = f"Dòng độc lập {aid} còn thiếu vị trí dòng ký"
+        work = (f"tra vị trí và xác thực dòng {aid} bản {alternate['revision']} ký {other_amount} "
+                f"{'mL' if ALIASES[other_symbol]=='ml' else 'L'}. Nếu không xác thực được {aid}, lấy dòng đo độc lập khác đủ truy vết"
+                + order_step)
+        promise = f"Tôi sẽ báo khi xác thực được dòng {aid} và vị trí, hoặc có dòng độc lập đủ căn cứ"
+    elif not other_missing:
+        if permits:
+            return None  # The caller can report immediately using the independent row.
+        why = f"Dòng đo {aid} đã đủ căn cứ"
+        work = f"giữ dòng đo đã xác thực {alt_ref}"
+        promise = f"Tôi sẽ báo theo {aid} ngay khi có quyền dùng số đúng phạm vi"
+        if not granted:
+            review["permit_only_reading"] = aid
+    else:
+        return None
+    if permits:
+        name = permits[0]
+        why += f". Quyền {name} đã đủ"
+        work += f". Dùng dòng đã xác thực với quyền {source_reference(permit_rows[name])}"
+    elif granted:
+        options = sorted(p for p in granted if p not in prohibitions and follows(permit_rows[p]))
+        if not options or not blocked:
+            return None
+        name = options[0]
+        why += f". Quyền {name} theo {sid} đang chịu lệnh dừng"
+        work += (f". Xác minh quyền {source_reference(permit_rows[name])} độc lập với {sid} hoặc lấy quyền thay thế "
+                 f"{clearance}" + (order_step if not linked and not other_missing else ""))
+        promise = (promise if linked or other_missing else f"Tôi sẽ báo theo {aid}") + f" khi có quyền {name} độc lập hoặc quyền thay thế"
+    elif other_missing or linked:
+        promise += " và có quyền hợp lệ"
+    review.update(dispute_notice=why, dispute_followup=promise, routed_review=True)
+    return None, [(why, work)], []
+
+
 def source_ban_followup(valid, notes_by_source, prohibitions, permit_rows, granted, scoped_rows, target, subject,
-                        setup, batch, clearance, customer_review, *, locator_gap=None):
+                        setup, batch, clearance, customer_review, *, locator_gap=None, other_gap=None):
     """Resolve the measurement and permission independently after excluding named sources."""
     readings = {row["source_id"] for _, row, _, _ in valid}
     if locator_gap is not None:
@@ -2604,6 +2681,8 @@ def source_ban_followup(valid, notes_by_source, prohibitions, permit_rows, grant
     references = {}
     title_notes = {}
     possible_bases = [line[1] for line in valid] + [permit_rows[p] for p in granted if p in permit_rows]
+    if other_gap:
+        possible_bases.append(other_gap[1])
     gap_id = None
     if locator_gap is not None:
         # Inspect the title for routing. This row cannot enter a numeric claim.
@@ -2622,9 +2701,6 @@ def source_ban_followup(valid, notes_by_source, prohibitions, permit_rows, grant
                 continue
             in_evidence = any(token.search(record[k]) for k in ("excerpt", "locator"))
             if in_evidence or token.search(record["document"]):
-                if code == gap_id and code not in prohibitions:
-                    # This basis cites the unverified row. Do not certify independence.
-                    return None
                 sid = record["source_id"]
                 references.setdefault(sid, []).append(code)
                 if not in_evidence:
@@ -2672,6 +2748,15 @@ def source_ban_followup(valid, notes_by_source, prohibitions, permit_rows, grant
         _, signed, amount, symbol = locator_gap
         sid = signed["source_id"]
         if checks or missing_trace or any(granted.values()):
+            return None
+        pair = other_gap or (valid[0] if len(valid) == 1 else None)
+        if pair and (not missing_ban_locators or len(prohibitions) == 1):
+            result = paired_locator_recovery(locator_gap, pair, bool(other_gap), sid in prohibitions,
+                                             sid in index_only, references, permits, granted, permit_rows,
+                                             prohibitions, clearance, customer_review)
+            if result is not None:
+                return result
+        if other_gap or (sid not in prohibitions and any(sid in codes for codes in references.values())):
             return None
         if valid and (len(valid) != 1 or valid[0][1]["source_id"] in references
                       or valid[0][1]["source_id"] in prohibitions):
@@ -3170,6 +3255,7 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
     valid, rejected, elsewhere, mixed_readings = [], [], [], []
     incomplete_lines = []
     locator_gap = None
+    clean_locator_gaps = []
     mass_lines = []
     for row in rows:
         field = norm(row["field"])
@@ -3248,6 +3334,7 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
                 incomplete_lines.append(observation)
                 if not reason and usable_reference(row["revision"]) and not usable_reference(row["locator"]):
                     locator_gap = observation
+                    clean_locator_gaps.append(observation)
                 if missing and field_value != quote_value:
                     why, task, _ = incomplete_line_followup(observation, None, None, permission_basis)
                     rejected.append((row, why.removeprefix(f"Trên phiếu {row['source_id']}, "), task))
@@ -3362,10 +3449,16 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
         if barred_permits:
             customer_review["barred_permits"] = barred_permits
         repair_locator = locator_gap if len(incomplete_lines) == len(rejected) == 1 else None
+        other_gap = None
+        if not valid and len(clean_locator_gaps) == len(rejected) == 2:
+            barred = [line for line in clean_locator_gaps if line[1]["source_id"] in prohibitions]
+            if len(barred) == 1:
+                repair_locator = barred[0]
+                other_gap = next(line for line in clean_locator_gaps if line is not repair_locator)
         if not unbound_reviews and (not rejected or only_mass_gaps or repair_locator is not None):
             result = source_ban_followup(valid, controls_notes, prohibitions, permit_rows, grant_reviews, rows,
                                          target, subject, setup, batch, alternative_grant_scope, customer_review,
-                                         locator_gap=repair_locator)
+                                         locator_gap=repair_locator, other_gap=other_gap)
             if result is not None:
                 if customer_review.get("checking_linked_reading"):
                     customer_review["other_batch_readings"] = [
@@ -3677,6 +3770,13 @@ def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day,
             elif separate_tickets and barrier and not followup:
                 followup = (f"Catalog sẽ kiểm quyền dùng số đo ở vạch {mark} sau lệnh {barrier[1]['source_id']} "
                             f"cho {display_day} trước khi Sales báo lại.")
+    if not grants and customer_review.get("permit_only_reading"):
+        denials = [f"{r['source_id']} {excluded[r['source_id']]}" for r in docs
+                   if norm(r["field"]) == "quyền dùng lại số đo" and r["source_id"] in excluded]
+        if denials:
+            notice = ". ".join(denials)
+            customer_review["dispute_notice"] += ". " + notice
+            permission_work += f". Căn cứ cần thay hoặc bổ sung: {notice}"
     if not grants and customer_review.get("replacement_permit_bases"):
         if last_expiry:
             _, expired_id, _, end_label = last_expiry
