@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**AMC-SALES-READING-RESTRICTIONS-01.** Bản nghiên cứu xử lý sáu câu HN-45. Phiếu chỉ rõ lệnh cấm ME, vị trí điều khoản AT M2 còn thiếu, hoặc văn bản cho mở riêng dòng được chọn. BY cấp quyền cho ngày 16/6. Reviewer đối chiếu từng trường với first return và đối chứng YH-63. [Task](research/sales_advice/READING-RESTRICTIONS.md).
+
 **AMC-SALES-PENDING-CLAUSE-01.** Hai câu PR-56 còn chờ làm rõ điều khoản NF. Catalog tìm nội dung và phạm vi của phụ lục cùng điều khoản chưa rõ với dòng CA ở MG-28. Khi CA đủ thì báo theo CA/AL cho 14/5. Nếu UR được mở lại và cả hai dòng còn lệch 11 mL, đối soát một lần. Bộ DEV HN-45 kiểm chứng từ ở hai nguồn và quyền theo ngày. [Task và phạm vi](research/sales_advice/PENDING-CLAUSE.md).
 
 **AMC-SALES-READING-ANNEX-01.** Reviewer chấm hai câu đơn/ghép cho mỗi hồ sơ LK-83 còn lỗi trên bản cha e11dcf46. QP có hai điều khoản cần xác minh trước khi dùng VJ cho CF-24. Nếu chọn DK cần văn bản mở lại, và chỉ khi cả hai dòng đủ mà còn lệch 13 mL thì phân xử một lần. Phiếu ZL thiếu vị trí được giao một lần cùng ngày văn bản và ngày cần quyền. Đối chứng PR-56 thử hai nguồn điều khoản, thay đổi đơn vị, quyền thiếu truy vết và quyền thay thế. [Task và phép thử](research/sales_advice/READING-ANNEX.md).

@@ -1,5 +1,7 @@
 # AMC · Lộ trình phát triển và điểm tiếp quản
 
+**Sau review HN-45.** Chấm sáu câu đã sửa và 32 câu DEV YH-63 trên cùng revision. Kiểm việc Sales có dùng nguồn bị cấm, có xin mở lại cả hai dòng dù chỉ chọn một, và có yêu cầu đối soát khi chỉ một dòng đủ dùng. Reviewer chấm riêng khả năng dùng ngay của lời khách, phiếu Catalog và điều kiện báo lại. [Task](../research/sales_advice/READING-RESTRICTIONS.md).
+
 **Sau review PR-56.** Chấm hai câu PR-56 trên hồ sơ có điều khoản còn chờ xác nhận và 28 câu DEV HN-45. Kiểm riêng công việc Catalog nhận với một dòng đủ, hai dòng còn lệch, quyền chưa hiệu lực, ghi chú thiếu nguồn và các điều khoản được ghi ở nhiều nơi. [Task](../research/sales_advice/PENDING-CLAUSE.md).
 
 **Sau review LK-83.** Đối chiếu bốn đầu ra LK-83 với phiếu điểm cha và chấm ba trường của 30 câu DEV PR-56. Ưu tiên nguồn phụ lục, phạm vi niêm phong, việc phân xử khi chỉ một dòng đủ và tình huống có nhiều văn bản quyền. [Task](../research/sales_advice/READING-ANNEX.md).
