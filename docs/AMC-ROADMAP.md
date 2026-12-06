@@ -1,5 +1,7 @@
 # AMC · Lộ trình phát triển và điểm tiếp quản
 
+**Sau HOLDOUT YQ-830.** Giữ verdict NO-GO của 6623afca. Trên revision nghiên cứu, reviewer kiểm lại 24 đầu ra hồi quy và bộ DEV mới QM-91. Đánh giá tổng quát hóa cần sản phẩm mới sau khi khóa candidate. [Task](../research/sales_advice/WITHDRAWN-BASIS.md).
+
 **Sau sửa AX-83.** Reviewer chấm lời hẹn khi cả hai chứng từ dẫn cùng nguồn đang dừng. Trên JG-69, đối chiếu với trường hợp chỉ một chứng từ còn vướng và trường hợp có quyền thay thế đủ căn cứ. [Phạm vi DEV](../research/sales_advice/DUAL-CLEARANCE.md).
 
 **Sau sửa NQ-74.** Kiểm việc giao từng chứng từ trong sáu hồ sơ. Trên AX-83, đọc riêng câu trả khách, việc giao và điều kiện báo lại khi cả dòng và quyền dẫn NX, có quyền thay thế, nguồn sai đợt hoặc số trên dòng dẫn chiếu còn lệch. [Phạm vi DEV](../research/sales_advice/BASIS-ROUTING.md).

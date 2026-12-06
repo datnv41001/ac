@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**AMC-SALES-WITHDRAWN-BASIS-01.** Dùng 24 ca YQ-830 đã công bố làm hồi quy trên revision mới. Reviewer chấm việc trả ngay nguồn đo, quyền và thuộc tính tách riêng, cùng phạm vi phiếu Catalog. QM-91 dùng làm đối chứng DEV về hiệu lực, sai đơn vị/giá trị, tính độc lập và xung đột. [Task](research/sales_advice/WITHDRAWN-BASIS.md).
+
 **AMC-SALES-DUAL-CLEARANCE-01.** AX-83 có hai lời hẹn phải nói rõ cả dòng đo và quyền báo số đều độc lập với NX, dù thay chứng từ nào. Đọc điểm reviewer cho hai câu mục tiêu và các đối chứng JG-69. [Task](research/sales_advice/DUAL-CLEARANCE.md).
 
 **AMC-SALES-BASIS-ROUTING-01.** Trên NQ-74, tách việc xác thực dòng ký DV/MR khỏi việc cấp quyền KP. Khi cả hai thiếu vị trí và RN ghi dừng MR, ưu tiên tra vị trí DV độc lập. Khi DV đủ, chỉ giải quyết căn cứ KP hoặc quyền cho ngày 14/9 sau JT. Reviewer chấm 12 câu đã sửa và 28 câu DEV AX-83. [Task](research/sales_advice/BASIS-ROUTING.md).
