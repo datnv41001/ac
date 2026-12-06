@@ -2648,29 +2648,40 @@ def reinstatement_followup(valid, available, stops, conditions, foreign, permit,
     if prohibitions or (conditions and not available and len(stops) > 1):
         excluded = set(prohibitions or {})
         remaining = [name for name in stops if name not in excluded]
-        clauses = "; ".join(f"{labels[k]} trên " + " và ".join(clause_location(row) for row in records.values())
-                            for k, records in sorted(conditions.items()))
-        restriction = "; ".join(f"{' và '.join(dict.fromkeys(clause_location(r) for r in sources))} cấm dùng {name}"
-                                for name, sources in (prohibitions or {}).items())
-        if restriction:
-            notice = (notice + " " if stops else "") + restriction + "."
-        task = restriction + "; " if restriction else ""
+        clause_docs = {}
+        for kind in sorted(conditions):
+            for code, row in conditions[kind].items():
+                clause_docs.setdefault((code, clause_location(row)), []).append(labels[kind])
+        clauses = "; ".join(" và ".join(items) + " trên " + ref for (_, ref), items in clause_docs.items())
+        brief_clauses = "; ".join(" và ".join(items) + " trên " + code for (code, _), items in clause_docs.items())
+        exclusions = []
+        if not stops:
+            notice = ""
+        for name, sources in (prohibitions or {}).items():
+            names = " và ".join(dict.fromkeys(r["source_id"] for r in sources))
+            references = " và ".join(dict.fromkeys(clause_location(r) for r in sources))
+            notice += f" {names} cấm dùng {name}."
+            exclusions.append(f"loại {name} vì {references} cấm dùng {name}")
+        task = "; ".join(exclusions) + ". " if exclusions else ""
         if locate:
             notice += f" Catalog cần {locate}."
             task += locate + "; "
         if remaining:
             refs = "; ".join(f"{source_reference(readings[name])} theo {orders[name]}" for name in remaining)
-            notice += " Chỉ cần văn bản mở lại dòng được chọn hoặc một dòng đo độc lập đủ căn cứ."
-            task += (f"nếu chọn {' hoặc '.join(remaining)}, lấy văn bản mở lại riêng dòng được chọn ({refs}). "
-                     "Hoặc dùng một dòng dung tích độc lập hiện hành đã ký đúng vạch, cấu hình và đợt")
+            choice = " hoặc ".join(remaining)
+            notice += (f" Nếu chọn {choice}, cần văn bản mở lại riêng dòng được chọn. "
+                       "Cũng có thể dùng một dòng đo độc lập đủ căn cứ.")
+            route = (f"lấy văn bản mở lại riêng dòng được chọn nếu dùng {choice} ({refs}), "
+                     "hoặc chọn một dòng dung tích độc lập hiện hành đã ký đúng vạch, cấu hình và đợt")
+            task += route[0].upper() + route[1:] if task.endswith(". ") else route
         else:
             task += "chọn dòng dung tích độc lập hiện hành đã ký đúng vạch, cấu hình và đợt, ngoài các dòng bị cấm"
         if clauses:
-            notice += f" Catalog cần làm rõ {clauses} cho dòng được chọn."
+            notice += f" Catalog cần làm rõ {brief_clauses} cho dòng được chọn."
             task += (f". Xác minh nội dung và phạm vi của {clauses} khi {setup}, đợt {batch.upper()}; "
                      "chỉ dùng dòng được chọn khi từng điều kiện áp dụng đều đã đạt")
         compare_when = "hai dòng " + " và ".join(remaining) + " cùng được mở lại, cùng đủ điều kiện và vẫn lệch"
-        promise = f"Tôi sẽ báo theo dòng được chọn khi Catalog xác nhận đủ căn cứ và quyền {authority}"
+        promise = f"Tôi sẽ báo theo dòng được chọn đã được Catalog xác nhận, với quyền {authority}"
     elif conditions:
         if len(available) != 1 or len(stops) != 1:
             return None

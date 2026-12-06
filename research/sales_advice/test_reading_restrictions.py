@@ -87,6 +87,8 @@ class ReadingRestrictionTests(unittest.TestCase):
                         self.assertIn(anchor, text)
                     self.assertNotIn("đối soát", text)
                     self.assertNotIn("0,657", text)
+                    self.assertNotIn("Catalog HQ ·", text)
+                    self.assertRegex(text, r"(Nếu chọn PF|nếu dùng PF)\b")
 
     def test_locate_the_order_before_interpreting_scope(self):
         for text in self.fields("locator"):
@@ -105,6 +107,7 @@ class ReadingRestrictionTests(unittest.TestCase):
                 self.assertIn("dòng được chọn", field)
                 self.assertIn("văn bản", field)
                 self.assertIn("phụ lục", field)
+                self.assertNotIn("Catalog nếu chọn", field)
             for field in (ticket, resume):
                 self.assertEqual(field.count("đối soát"), int(case != "both_equal"))
                 if case != "both_equal":
