@@ -69,6 +69,12 @@ class PermitLocatorTests(unittest.TestCase):
                         continue
                     job, = ret["next_actions"]
                     self.assertEqual(job["role"], "catalog_owner")
+                    if profile=="linked":
+                        reply = ret["customer_reply"]
+                        self.assertIn("NZ bản H4",reply)
+                        self.assertIn("độc lập với KP",reply)
+                        self.assertIn("vị trí điều khoản",reply)
+                        continue
                     if profile not in ("locator","after_stop_locator"):
                         self.assertNotIn("NZ bản H4",ret["customer_reply"])
                         continue

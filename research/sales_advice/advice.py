@@ -3780,6 +3780,7 @@ def withdrawn_volume(rows, directives, docs, metric, mark, setup, batch, day, ta
 
     orders = []
     permits = {}
+    disputed_permits = {}
     future_stops = []
     pending_orders = []
     for row in docs:
@@ -3802,6 +3803,13 @@ def withdrawn_volume(rows, directives, docs, metric, mark, setup, batch, day, ta
             if statement:
                 permits[row["source_id"]] = row
                 orders.append(dict(row, excerpt=statement))
+            elif norm(row["field"]) == "quyền dùng lại số đo":
+                title = norm(row["document"])
+                text = norm(row["excerpt"]).rstrip(".")
+                clause, _, basis = text.rpartition(". ")
+                linked = sorted(code.upper() for code in codes if contains(title, code))
+                if linked and DIRECT_PERMISSION.fullmatch(basis) and not any(contains(text, code) for code in codes):
+                    disputed_permits[row["source_id"]] = (row, clause, ", ".join(linked))
     trace_repairs = {}
     grants, _, rejected_permits, barrier, permit_repair = effective_releases(
         orders, batch, day, mark, setup, [], trace_repairs=trace_repairs)
@@ -3827,11 +3835,48 @@ def withdrawn_volume(rows, directives, docs, metric, mark, setup, batch, day, ta
         trace_id = next((key for key, need in trace_repairs.items()
                          if need == permit_repair and usable_reference(permits[key]["revision"])
                          and not usable_reference(permits[key]["locator"])), None)
+    disputed_id = None
+    if measurement and disputed_permits and not (permit or permit_repair) and (future_only or valid_barrier):
+        # Check whether repairing provenance could help this request. Diagnostic grants
+        # stay outside the authorized permit set and can only produce a Catalog task.
+        clauses = [dict(row, excerpt=clause) for row, clause, _ in disputed_permits.values()]
+        traces = {}
+        eligible, _, _, _, need = effective_releases(orders + clauses, batch, day, mark, setup, [], trace_repairs=traces)
+        disputed_id = next((r["source_id"] for r in eligible if r["source_id"] in disputed_permits), None)
+        if not disputed_id and need:
+            disputed_id = next((key for key, why in traces.items() if why == need and key in disputed_permits), None)
+        if disputed_id:
+            excluded.pop(disputed_id, None)
     excluded.update({key: reason for key, reason in rejected_permits.items() if key in permits and key != trace_id})
     exclusions = ". ".join(f"{source_reference(r)}: {excluded[r['source_id']]}" for r in rows if r["source_id"] in excluded)
     provenance = " Chỉ thị áp dụng: " + ", ".join(source_reference(r) for r in directives) + "."
     if exclusions:
         provenance += " Loại khỏi căn cứ báo số: " + exclusions + "."
+    if disputed_id:
+        row, _, linked = disputed_permits[disputed_id]
+        ref = disputed_id
+        if usable_reference(row["revision"]):
+            ref += f" bản {row['revision']}"
+        location = (f"đối chiếu điều khoản tại {row['locator']}" if usable_reference(row["locator"])
+                    else "tìm vị trí điều khoản và xác thực nội dung tại đó")
+        if not usable_reference(row["revision"]):
+            location = "xác thực revision phát hành, rồi " + location
+        reading_ref = source_reference(measurement[1])
+        origin = f"quyền trên {ref} độc lập với {linked}"
+        fallback = f"quyền thay thế độc lập với {blocked}, đủ revision, vị trí và đúng phạm vi này"
+        claims, missing = gap(
+            "catalog_owner", f"Chưa báo dung tích vì tên phiếu {disputed_id} dẫn {linked} đã bị rút, "
+            f"còn nội dung phiếu ghi đã thẩm tra riêng.",
+            f"{subject}. Giữ dòng đo trên {reading_ref}. Đối chiếu tên phiếu với hồ sơ thẩm tra gốc để xác minh "
+            f"{origin}. Nếu dùng {disputed_id}, cần {location} cho yêu cầu trên{stop}. Có thể dùng {fallback}.{provenance}",
+            f"{subject}. Để Sales báo theo {reading_ref} bằng quyền trên {ref}, Catalog phải xác minh từ hồ sơ "
+            f"thẩm tra gốc rằng {origin}, đồng thời {location} để xác nhận quyền cho yêu cầu này{stop}. "
+            f"Sales cũng có thể báo theo cùng dòng đo khi Catalog xác thực được {fallback}.{provenance}")
+        missing[0][1]["customer_followup"] = (
+            f"Tôi sẽ báo lại khi Catalog kiểm hồ sơ thẩm tra và xác nhận {origin}, đồng thời xác thực vị trí "
+            f"điều khoản cho {day} ở vạch {mark}, đợt {batch.upper()}, khi {setup}. "
+            f"Tôi cũng có thể báo khi Catalog xác thực được {fallback}.")
+        return claims, missing
     if trace_id:
         permit_ref = f"{trace_id} bản {permits[trace_id]['revision']}"
         reading_ref = source_reference(measurement[1])
