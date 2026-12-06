@@ -88,7 +88,7 @@ class WithdrawnBasisTests(unittest.TestCase):
                     req = fixture(profile, compound)
                     result = advise(req)
                     self.assertEqual(result, advise(dict(req, records=req["records"][::-1])))
-                    expected = ("ANSWER" if profile in ("ready","replacement") else
+                    expected = ("ANSWER" if profile in ("ready","replacement","future_order") else
                                 "PARTIAL" if compound and profile!="no_policy" else "HOLD")
                     self.assertEqual(result["decision"], expected)
                     reply = result["customer_reply"]

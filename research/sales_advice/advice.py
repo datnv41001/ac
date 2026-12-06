@@ -3702,6 +3702,7 @@ def withdrawn_volume(rows, directives, docs, metric, mark, setup, batch, day, ta
     blocked = ", ".join(sorted(code.upper() for code in codes))
     readings = []
     repairs = []
+    customer_repair = ""
     excluded = {}
     for row in rows:
         if norm(row["source_id"]) in codes:
@@ -3715,8 +3716,24 @@ def withdrawn_volume(rows, directives, docs, metric, mark, setup, batch, day, ta
         if norm(row["field"]) != metric or scope_levels(row)[-1] != setup or norm(row["source_id"]) in codes:
             continue
         statement = independent_statement(row, codes, DIRECT_READING)
+        review_step = ""
+        review_reason = ""
+        review_followup = ""
         if not statement:
-            continue
+            text = norm(row["excerpt"]).rstrip(".")
+            signed_text, _, basis = text.rpartition(". ")
+            code = row["source_id"]
+            if DIRECT_READING.fullmatch(basis) and any(contains(norm(row["document"]), c) for c in codes):
+                statement = signed_text
+                review_step = (f"đối chiếu sổ gốc của {code} vì tên phiếu dẫn {blocked} nhưng dòng ký ghi đo trực tiếp; "
+                               f"chỉ dùng {code} nếu xác minh được xuất xứ độc lập với {blocked}, hoặc chọn dòng độc lập khác")
+            elif basis == "chưa xác nhận mức đã ghi":
+                statement = independent_statement(dict(row, excerpt=signed_text), codes, DIRECT_READING)
+                review_step = f"xác nhận trị số cuối cùng của dòng ký {code} còn bảo lưu, hoặc chọn dòng độc lập khác"
+                review_reason = f"phiếu {code} ghi chưa xác nhận mức đã đo"
+                review_followup = f"xác nhận trị số cuối cùng trên {code} hoặc xác thực một dòng đo độc lập khác"
+            if not statement:
+                continue
         signed_row = dict(row, excerpt=statement)
         # A typed volume row may name the vessel in the field and only the quantity in its signed sentence.
         for label in dict.fromkeys((metric, "dung tích", "thể tích")):
@@ -3741,22 +3758,45 @@ def withdrawn_volume(rows, directives, docs, metric, mark, setup, batch, day, ta
         missing_trace = [label for key,label in (("revision", "revision"), ("locator", "vị trí"))
                          if not usable_reference(row[key])]
         steps = []
+        reason = review_reason or f"còn thiếu dòng đo có căn cứ độc lập với {blocked}"
+        followup = review_followup
+        if review_step:
+            steps.append(review_step)
         if missing_trace:
             steps.append(f"bổ sung {' và '.join(missing_trace)} cho dòng {row['source_id']} đã ký {amount} {display_unit}")
+            reason = f"dòng đã ký trên {row['source_id']} còn thiếu {' và '.join(missing_trace)}"
+            followup = f"xác thực {' và '.join(missing_trace)} của dòng đã ký trên {row['source_id']}"
         if issue:
             steps.append(f"đối chiếu ô {row['raw_value']} {row['raw_unit']} với dòng ký {amount} {display_unit} và chốt một giá trị dung tích")
+            reason = f"ô số và dòng ký trong cùng phiếu {row['source_id']} chưa thống nhất"
+            followup = f"đối chiếu ô số với dòng ký trên {row['source_id']} và chốt một giá trị dung tích"
         if steps:
-            repairs.append((source_reference(row), " và ".join(steps)))
+            repair = " và ".join(steps)
+            ref = source_reference(row)
+            task = f"kiểm tra {ref} để {repair}" if review_step else f"{repair} trên {ref}"
+            repairs.append((task, reason, followup))
         else:
             readings.append((value, row, amount, ALIASES[unit]))
 
     orders = []
     permits = {}
+    future_stops = []
+    pending_orders = []
     for row in docs:
         if norm(row["field"]) == "hiệu lực số đo":
             # Strip only this redundant instruction. Other riders remain subject to the authority parser.
             text = norm(row["excerpt"]).rstrip(".").removesuffix("; muốn báo khách phải có quyền dùng lại đúng phạm vi")
             orders.append(dict(row, excerpt=text))
+            core, _, rider = text.partition("; ")
+            parsed = dated_order(core, setup)
+            if (parsed and parsed[0] == batch and parsed[3] == "đình chỉ số đo ở cả hai vạch"
+                    and norm(row["raw_value"]) == "đình chỉ sử dụng số đo" and not row["raw_unit"]
+                    and all(usable_reference(row[k]) for k in ("revision", "locator"))
+                    and (" năm " in parsed[1]) == (" năm " in day) and civil_day(parsed[1])):
+                if not rider and civil_day(parsed[1]) > civil_day(day):
+                    future_stops.append(row)
+                if rider == "còn một điều khoản khác chưa rõ" and civil_day(parsed[1]) <= civil_day(day):
+                    pending_orders.append((row, core))
         elif norm(row["source_id"]) not in codes:
             statement = independent_statement(row, codes, DIRECT_PERMISSION)
             if statement:
@@ -3768,9 +3808,20 @@ def withdrawn_volume(rows, directives, docs, metric, mark, setup, batch, day, ta
     provenance = " Chỉ thị áp dụng: " + ", ".join(source_reference(r) for r in directives) + "."
     if exclusions:
         provenance += " Loại khỏi căn cứ báo số: " + exclusions + "."
-    permit = permits[grants[0]["source_id"]] if grants and barrier and all(
-        usable_reference(barrier[1][k]) for k in ("revision", "locator")) else None
-    stop = f" sau lệnh {barrier[1]['source_id']} {barrier[2]}" if barrier else " sau lệnh dừng áp dụng"
+    future_only = bool(future_stops) and len(future_stops) == sum(norm(r["field"]) == "hiệu lực số đo" for r in docs)
+    valid_barrier = barrier and all(usable_reference(barrier[1][k]) for k in ("revision", "locator"))
+    permit = permits[grants[0]["source_id"]] if grants and (future_only or valid_barrier) else None
+    stop = "" if future_only else " sau lệnh dừng áp dụng"
+    if barrier:
+        stop = f" sau lệnh {barrier[1]['source_id']} {barrier[2]}"
+    pending_right = None
+    if len(pending_orders) == 1 and not permit:
+        # Diagnose the otherwise applicable grant. This path can only issue a Catalog task.
+        order, core = pending_orders[0]
+        provisional = [dict(r, excerpt=core) if r["source_id"] == order["source_id"] else r for r in orders]
+        possible, _, _, _, _ = effective_releases(provisional, batch, day, mark, setup, [])
+        if possible:
+            pending_right = permits[possible[0]["source_id"]]
     conflict = len({line[0] for line in readings}) > 1
     measurement = readings[0] if readings and not conflict else None
     if measurement and permit:
@@ -3788,18 +3839,24 @@ def withdrawn_volume(rows, directives, docs, metric, mark, setup, batch, day, ta
             tasks.append(signed_reconciliation([line[1] for line in readings]))
             reasons.append("các dòng đo độc lập chưa thống nhất")
         elif len(repairs) == 1:
-            ref, repair = repairs[0]
-            tasks.append(f"{repair} trên {ref}")
-            reasons.append("dòng đo độc lập cần được đối chiếu")
+            task, reason, customer_repair = repairs[0]
+            tasks.append(task)
+            reasons.append(reason)
         else:
             tasks.append(f"xác minh dòng đo đã ký độc lập với {blocked}, từ phiếu hiện có hoặc phiếu thay thế, ghi giá trị, đơn vị, revision và vị trí")
             reasons.append(f"còn thiếu dòng đo có căn cứ độc lập với {blocked}")
     if not permit:
-        if permit_repair and barrier:
+        if pending_right:
+            reason = f"cần làm rõ điều khoản trong {order['source_id']} có ảnh hưởng đến quyền {pending_right['source_id']} cho {day} hay không"
+            tasks.append(f"đối chiếu điều khoản còn mở trên {source_reference(order)} với {source_reference(pending_right)}; "
+                         f"xác nhận quyền cho {day} hoặc lấy quyền thay thế đáp ứng điều khoản đã làm rõ")
+            reasons.append(reason)
+        elif permit_repair and barrier:
             tasks.append(f"bổ sung {permit_repair} cho quyền báo số độc lập với {blocked}{stop}")
         else:
             tasks.append(f"xác minh quyền báo số độc lập với {blocked}, từ văn bản hiện có hoặc thay thế đúng phạm vi{stop}, ghi revision và vị trí")
-        reasons.append(f"còn thiếu quyền báo số độc lập với {blocked}{stop}")
+        if not pending_right:
+            reasons.append(f"còn thiếu quyền báo số độc lập với {blocked}{stop}")
     retained = (f" Giữ dòng đo đã xác thực trên {source_reference(measurement[1])}." if measurement else
                 f" Giữ quyền đã xác thực trên {source_reference(permit)}{stop}." if permit else "")
     work = " và ".join(tasks)
@@ -3811,6 +3868,11 @@ def withdrawn_volume(rows, directives, docs, metric, mark, setup, batch, day, ta
                  f"một dòng đo đã ký độc lập với {blocked} cho {day}, cùng quyền {permit['source_id']} đã có" if permit else
                  f"cả dòng đo và quyền báo số cho {day}{stop} đều độc lập với {blocked}, kể cả khi dùng chứng từ thay thế")
     missing[0][1]["customer_followup"] = f"Tôi sẽ báo lại số ở vạch {mark} sau khi Catalog xác nhận {condition}."
+    if customer_repair and permit:
+        missing[0][1]["customer_followup"] = f"Tôi sẽ báo lại theo quyền {permit['source_id']} cho {day} sau khi Catalog {customer_repair}."
+    if pending_right and measurement:
+        missing[0][1]["customer_followup"] = (f"Tôi sẽ báo lại sau khi Catalog xác nhận dùng được {pending_right['source_id']} "
+                                             f"cho {day} hoặc có quyền thay thế đáp ứng điều khoản đó.")
     return claims, missing
 
 
