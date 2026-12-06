@@ -1,5 +1,7 @@
 # AMC · Lộ trình phát triển và điểm tiếp quản
 
+**Sau sửa BN-62.** Chấm hai dạng hỏi cho LC thiếu vị trí và VP hết hạn. Trên bình chia dịch phủ TD-78, kiểm riêng trường hợp thiếu cả vị trí lẫn quyền, quyền thay thế, lệnh cấm trực tiếp, hai dòng khác số và thiếu chính sách. Quyết định bước tiếp theo từ ba trường reviewer chấm trên first return. [Phạm vi DEV](../research/sales_advice/INDEX-CLEARANCE.md).
+
 **Sau sửa CP-84.** Reviewer kiểm sáu lời và phiếu CP-84, rồi đối chiếu bình pha màu BN-62 với các đối chứng về tiêu đề, liên hệ ở vị trí nguồn, quyền theo ngày và sai đợt. [Hồ sơ DEV](../research/sales_advice/REFERENCE-SCOPE.md).
 
 **Sau sửa KN-48.** Reviewer đọc riêng lời Sales, phiếu Catalog và điều kiện báo lại của bốn câu KN-48. Trên bình chia dịch tráng CP-84, kiểm cả trường hợp chính quyền báo số có dẫn mã bị cấm, quyền đã hết hạn hoặc có dòng thứ ba mâu thuẫn. [Task](../research/sales_advice/REFERENCE-MEANING.md).

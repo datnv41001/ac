@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**AMC-SALES-INDEX-CLEARANCE-01.** Khi LC D6 thiếu vị trí, Sales giữ kín dung tích và Catalog tra, xác thực dòng ký 802 mL. VP đã đủ cho 11/7. Khi LC đầy đủ nhưng VP đã hết hạn, giữ lời Sales, dùng lại căn cứ đo và xin quyền có hiệu lực cho đúng vạch, cấu hình và đợt sau lệnh GX ngày 4/7. Reviewer đọc riêng lời khách, phiếu Catalog và điều kiện báo lại trên bốn câu BN-62 và bộ DEV TD-78. [Task và tiêu chí](research/sales_advice/INDEX-CLEARANCE.md).
+
 **AMC-SALES-REFERENCE-SCOPE-01.** Trên CP-84, QR ký 736 mL và chỉ có mục tra AJ trong tên. Khi DN cũ và GV đủ, Sales báo ngay cho ngày 17/4. Khi QR ghi “chờ xác minh AJ” còn DN hiện hành, Catalog xác định QR có dựa vào AJ, rồi dùng DN với GV hoặc đối soát hai dòng một lần. Phiếu Catalog giải thích DN của DX-46 bị loại khi khách hỏi DX-45. [Task và cách kiểm](research/sales_advice/REFERENCE-SCOPE.md). Reviewer chấm sáu câu mục tiêu và bộ DEV mới BN-62. Kết quả VT-93 và RV-63 thuộc các lượt kín ban đầu.
 
 **AMC-SALES-REFERENCE-MEANING-01.** Với KN-48, MN theo PY thì Sales dùng BV và LA cho ngày 18/11 dù CX thiếu vị trí. Khi tên MN chỉ ghi “mục tra PY”, Catalog xử lý chênh lệch giữa hai dòng ký trong một lần và chốt nguồn. Reviewer chấm bốn câu KN-48 và hai dạng hỏi của 16 hồ sơ DEV CP-84. [Task](research/sales_advice/REFERENCE-MEANING.md).

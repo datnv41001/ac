@@ -2595,13 +2595,16 @@ PENDING_GUIDANCE = re.compile(
 
 
 def source_ban_followup(valid, notes_by_source, prohibitions, permit_rows, granted, scoped_rows, target, subject,
-                        setup, batch, clearance, customer_review):
+                        setup, batch, clearance, customer_review, *, locator_gap=None):
     """Resolve the measurement and permission independently after excluding named sources."""
     readings = {row["source_id"] for _, row, _, _ in valid}
     unlisted = prohibitions.keys() - readings - permit_rows.keys()
     references = {}
     title_notes = {}
     possible_bases = [line[1] for line in valid] + [permit_rows[p] for p in granted if p in permit_rows]
+    if locator_gap is not None:
+        # Inspect the title for routing. This row cannot enter a numeric claim.
+        possible_bases.append(locator_gap[1])
     for code in sorted(unlisted):
         if not distinct_document_code(code) or review_targets(code, scoped_rows):
             return None
@@ -2647,14 +2650,36 @@ def source_ban_followup(valid, notes_by_source, prohibitions, permit_rows, grant
             checks.append((source_reference(row), guidance[1] if guidance else match[1],
                            "lấy" if guidance else "kiểm tra"))
 
+    index_only = {sid for sid, codes in references.items()
+                  if all(title_notes.get((sid, code)) == "mục tra" for code in codes)}
+    permits = sorted(granted.keys() - prohibitions.keys() - references.keys())
+    if locator_gap is not None:
+        _, signed, amount, symbol = locator_gap
+        sid = signed["source_id"]
+        if sid not in index_only or sid in prohibitions or checks or (granted and not permits):
+            return None
+        signed_unit = "mL" if ALIASES[symbol] == "ml" else "L"
+        document = f"{signed['document']} bản {signed['revision']}"
+        why = f"Catalog cần tìm vị trí dòng dung tích đã ký trên {document}"
+        task = (f"tra vị trí và xác thực chính dòng dung tích đã ký ghi {amount} {signed_unit} trên {document} "
+                f"(vị trí hiện ghi “{signed['locator']}”). Chỉ khi không xác thực được dòng {sid} mới lấy "
+                "dòng dung tích thay thế hiện hành đã ký đúng phạm vi, đủ giá trị, đơn vị, revision và vị trí")
+        promise = "Tôi sẽ báo sau khi Catalog xác thực được dòng ký và vị trí nguồn"
+        if permits:
+            name = permits[0]
+            why += f". Quyền {name} đã đủ"
+            task += f". Dùng dòng đã xác thực với quyền {source_reference(permit_rows[name])}"
+        else:
+            promise += " và có quyền dùng số đúng phạm vi"
+        customer_review.update(dispute_notice=why, dispute_followup=promise, routed_review=True)
+        return None, [(why, task)], []
+
     candidates = [line for line in valid if line[1]["source_id"] not in prohibitions]
     eligible = [line for line in candidates if line[1]["source_id"] not in references]
     if not eligible:
         # A catalog index in the title alone does not suspend the signed value.
         # A reference in the signed evidence or locator is still material.
-        eligible = [line for line in candidates
-                    if all(title_notes.get((line[1]["source_id"], code)) == "mục tra"
-                           for code in references[line[1]["source_id"]])]
+        eligible = [line for line in candidates if line[1]["source_id"] in index_only]
     eligible_ids = {line[1]["source_id"] for line in eligible}
     linked = [line[1] for line in candidates if line[1]["source_id"] not in eligible_ids]
     indexed = {}
@@ -2676,7 +2701,6 @@ def source_ban_followup(valid, notes_by_source, prohibitions, permit_rows, grant
                   if line[1]["source_id"] in eligible_ids or line[1]["source_id"] in indexed]
     values = {line[0] for line in comparison}
     linked_permits = sorted((granted.keys() - prohibitions.keys()) & references.keys())
-    permits = sorted(granted.keys() - prohibitions.keys() - references.keys())
     if len(values) == 1 and permits and not checks:
         if linked_permits:
             customer_review["selected_permit"] = permits[0]
@@ -2684,6 +2708,11 @@ def source_ban_followup(valid, notes_by_source, prohibitions, permit_rows, grant
             customer_review["independent_measurement_basis"] = " và ".join(source_reference(line[1]) for line in eligible)
         return signed_volume_claim(eligible, target, subject, cite_reading=True), [], []
 
+    # With an established reading and no current permit, an index is relevant
+    # only if the replacement permit itself relies on the prohibited source.
+    permit_only_codes = set()
+    if not granted and not linked and not checks and len(values) == 1:
+        permit_only_codes = {code for sid in eligible_ids & index_only for code in references[sid]}
     notices, tasks = [], []
     for (issuer, reference), blocked in by_order.items():
         names = " và ".join("quyền " + name if name in permit_rows else name for name in sorted(blocked))
@@ -2694,10 +2723,12 @@ def source_ban_followup(valid, notes_by_source, prohibitions, permit_rows, grant
             continue  # Identify the affected signed records in the recovery step.
         if linked_permits and not permits and blocked <= unlisted:
             continue  # The authority review below cites the order and gives the actionable next step.
-        tasks.append(f"loại {names} theo {reference}")
+        if not blocked <= permit_only_codes:
+            tasks.append(f"loại {names} theo {reference}")
         for name in sorted(blocked & unlisted):
             notices.append(f"Hồ sơ chưa có phiếu mang mã {name}")
-            tasks.append(f"chỉ xác minh liên hệ với {name} nếu chứng từ định dùng có dẫn mã này")
+            if name not in permit_only_codes:
+                tasks.append(f"chỉ xác minh liên hệ với {name} nếu chứng từ định dùng có dẫn mã này")
     available = " và ".join(line[1]["source_id"] for line in eligible)
     if not eligible and linked:
         descriptions = [f"{row['source_id']} dẫn {' và '.join(references[row['source_id']])}" for row in linked]
@@ -2803,6 +2834,8 @@ def source_ban_followup(valid, notes_by_source, prohibitions, permit_rows, grant
         else:
             promise = f"Tôi sẽ báo theo {available} ngay khi có {right}"
     why = ". ".join(notices)
+    if permit_only_codes:
+        customer_review["replacement_permit_bases"] = sorted(permit_only_codes)
     customer_review.update(dispute_notice=why, dispute_followup=promise, routed_review=True)
     customer_review.pop("cell_checks", None)
     return None, [(why, "; ".join(tasks))], []
@@ -3050,6 +3083,7 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
     """Bind signed observations to the question before using either their quote or number."""
     valid, rejected, elsewhere, mixed_readings = [], [], [], []
     incomplete_lines = []
+    locator_gap = None
     mass_lines = []
     for row in rows:
         field = norm(row["field"])
@@ -3124,6 +3158,8 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
             if field_value is not None and quote_value is not None:
                 observation = (quote_value, row, amount, symbol)
                 incomplete_lines.append(observation)
+                if not reason and usable_reference(row["revision"]) and not usable_reference(row["locator"]):
+                    locator_gap = observation
                 if missing and field_value != quote_value:
                     why, task, _ = incomplete_line_followup(observation, None, None, permission_basis)
                     rejected.append((row, why.removeprefix(f"Trên phiếu {row['source_id']}, "), task))
@@ -3237,9 +3273,11 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
         barred_permits = prohibitions.keys() & permit_rows.keys()
         if barred_permits:
             customer_review["barred_permits"] = barred_permits
-        if not unbound_reviews and (not rejected or only_mass_gaps):
+        repair_locator = locator_gap if single_incomplete else None
+        if not unbound_reviews and (not rejected or only_mass_gaps or repair_locator is not None):
             result = source_ban_followup(valid, controls_notes, prohibitions, permit_rows, grant_reviews, rows,
-                                         target, subject, setup, batch, alternative_grant_scope, customer_review)
+                                         target, subject, setup, batch, alternative_grant_scope, customer_review,
+                                         locator_gap=repair_locator)
             if result is not None:
                 if customer_review.get("checking_linked_reading"):
                     customer_review["other_batch_readings"] = [
@@ -3551,6 +3589,13 @@ def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day,
             elif separate_tickets and barrier and not followup:
                 followup = (f"Catalog sẽ kiểm quyền dùng số đo ở vạch {mark} sau lệnh {barrier[1]['source_id']} "
                             f"cho {display_day} trước khi Sales báo lại.")
+    if not grants and customer_review.get("replacement_permit_bases"):
+        if last_expiry:
+            _, expired_id, _, end_label = last_expiry
+            permission_work += f" thay cho {expired_id} đã hết hiệu lực sau {end_label}"
+        restricted = " và ".join(customer_review["replacement_permit_bases"])
+        permission_work += (f". Chỉ rà căn cứ của văn bản quyền mới nếu văn bản đó thực sự "
+                            f"dựa vào {restricted} bị cấm")
     if not grants and customer_review.get("conditional_permit_reviews"):
         conditions = [f"nếu chọn {name}, rà soát {name} theo {source} trước khi dùng"
                       for name, source in dict.fromkeys(customer_review["conditional_permit_reviews"])]
