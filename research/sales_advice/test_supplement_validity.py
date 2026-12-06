@@ -94,7 +94,9 @@ class SupplementValidityTests(unittest.TestCase):
                         if profile == "equivalent":
                             self.assertNotIn("đối soát", ticket)
                     elif profile == "other_mark":
-                        self.assertNotIn("FY", ticket)
+                        for term in ("FY · Phiếu đo FY · B4 · trang 3 dòng 6", "0,834 L", "vạch tràn"):
+                            self.assertIn(term, ticket)
+                        self.assertNotIn("FY", resume)
                     if profile == "expired_permission":
                         self.assertIn("14 tháng 11", ticket)
                     if profile == "no_permission":

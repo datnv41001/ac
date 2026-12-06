@@ -3905,7 +3905,7 @@ def withdrawn_volume(rows, directives, docs, metric, mark, setup, batch, day, ta
 
 
 def cited_annex_handoff(row, directive, reading, missing, right, expiry, subject, day, stop, mark, wrong_mark,
-                       *, second_reading=None, conflict=False):
+                       *, second_reading=None, conflict=False, off_mark_lines=()):
     """Request evidence for each affected leg. A pending clause can never authorize delivery."""
     rid = reading["source_id"]
     pid = right["source_id"] if right else None
@@ -3946,6 +3946,8 @@ def cited_annex_handoff(row, directive, reading, missing, right, expiry, subject
     if supplement:
         check += (f" Xác định phiếu đo bổ sung được dẫn, phạm vi và hiệu lực của phiếu cho {day}; "
                   f"làm rõ ảnh hưởng tới {candidates} hoặc nguồn thay trước khi chọn dòng đo.")
+        for line in off_mark_lines:
+            check += f" Loại {line} khỏi phép so dung tích ở vạch {mark}."
     trace = " và ".join(missing)
     ref = rid if "revision" in missing else f"{rid} bản {reading['revision']}"
     if "vị trí" not in missing:
@@ -4045,11 +4047,24 @@ def cited_annex_handoff(row, directive, reading, missing, right, expiry, subject
     if supplement:
         notice = (f"Catalog cần tra {document} {dr} và biên bản được dẫn để kiểm hiệu lực phiếu đo bổ sung "
                   f"và xác định dòng đo nào được dùng cho {day}.")
-        if right and not (expiry or wrong_mark or missing or attachment or returned or question or form_changed or unknown_target):
-            reason = notice
+        if not (missing or attachment or returned or question or form_changed or unknown_target):
+            if not right or expiry or wrong_mark:
+                if wrong_mark:
+                    unavailable = f"{pid} bản {right['revision']} {limit}."
+                elif expiry:
+                    unavailable = f"Quyền {pid} đã hết hiệu lực sau {expiry}."
+                else:
+                    unavailable = "Hồ sơ thiếu văn bản mở lại."
+                reason = (f"{unavailable} Catalog sẽ tra {document} {dr} và biên bản được dẫn để kiểm hiệu lực "
+                          f"phiếu đo bổ sung, đồng thời xin quyền báo {subject[:1].lower() + subject[1:]}"
+                          f"{', cấp' + stop if stop else ''}.")
+            else:
+                reason = notice
         else:
             reason += " " + notice
-        if reconciliation:
+        if off_mark_lines and second_reading is None:
+            reading_step += f" Hiện chưa có hai dòng đủ căn cứ ở vạch {mark} để đối soát."
+        elif reconciliation:
             reading_step += " " + reconciliation
     work = f"{subject}. {check} {reading_step} {right_step}"
     release_reading = f"Dùng {rid} nếu nhật ký được phép sử dụng"
@@ -4138,9 +4153,10 @@ def pending_clause_ticket(row, directive, proof, alternative, subject, day, mark
                 wrong_mark, expiry = proof["wrong_marks"][pid]
             else:
                 return None
+        off_mark_lines = sorted(proof["off_mark_lines"] & alternative["off_mark_lines"])
         return cited_annex_handoff(row, directive, reading, missing, permit, expiry, subject, day, proof["stop"],
                                    mark, wrong_mark, second_reading=readings[1] if paired_supplement else None,
-                                   conflict=proof["conflict"])
+                                   conflict=proof["conflict"], off_mark_lines=off_mark_lines)
     if not permit:
         return None
     rid, pid = reading["source_id"], permit["source_id"]
@@ -4402,6 +4418,7 @@ def volume_under_withdrawals(rows, directives, docs, metric, mark, setup, batch,
     trace_only = []
     customer_repair = ""
     foreign_readings = []
+    off_mark_lines = set()
     excluded = {}
     for row in rows:
         if norm(row["source_id"]) in codes:
@@ -4450,7 +4467,6 @@ def volume_under_withdrawals(rows, directives, docs, metric, mark, setup, batch,
             continue
         if reading[2] != mark:
             excluded[row["source_id"]] = f"ghi vạch {reading[2]}"
-            continue
         if (signed != "đã" or reading[1] != setup
                 or not civil_day(when) or (" năm " in when) != (" năm " in day) or civil_day(when) > civil_day(day)):
             continue
@@ -4459,6 +4475,11 @@ def volume_under_withdrawals(rows, directives, docs, metric, mark, setup, batch,
         display_unit = {"ml": "mL", "l": "L"}.get(ALIASES[unit], unit)
         missing_trace = [label for key,label in (("revision", "revision"), ("locator", "vị trí"))
                          if not usable_reference(row[key])]
+        if reading[2] != mark:
+            if proof is not None and not (missing_trace or issue or review_step):
+                signed_unit = "L" if ALIASES[unit] == "lít" else display_unit
+                off_mark_lines.add(f"{source_reference(row)} (dòng ký ghi {amount} {signed_unit} ở vạch {reading[2]})")
+            continue
         steps = []
         reason = review_reason or f"còn thiếu dòng đo có căn cứ độc lập với {blocked}"
         followup = review_followup
@@ -4562,7 +4583,8 @@ def volume_under_withdrawals(rows, directives, docs, metric, mark, setup, batch,
         proof.update(no_grant_document=all(norm(r["field"]) == "hiệu lực số đo" for r in docs),
                      readings=[line[1] for line in readings], conflict=conflict, permit=permit, stop=stop,
                      expired=expired, wrong_marks=wrong_marks, only_stop=only_stop, foreign_readings=foreign_readings, reading_repairs=repairs,
-                     trace_only=trace_only, permit_without_locator=permits.get(trace_id), rejected_grant=rejected)
+                     trace_only=trace_only, permit_without_locator=permits.get(trace_id), rejected_grant=rejected,
+                     off_mark_lines=off_mark_lines)
     if measurement and not permit and unresolved_order and valid_barrier:
         key = sorted(unresolved_order)[0]
         ties = unresolved_order[key]
