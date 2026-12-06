@@ -1,5 +1,7 @@
 # AMC · Lộ trình phát triển và điểm tiếp quản
 
+**Sau review UF-53.** Đọc điểm của reviewer cho tám câu đã sửa và 36 câu KN-48. Đối chiếu việc chọn dòng độc lập, xử lý chứng từ bị thay thế và trường hợp chỉ nhắc mã mà chưa chứng minh phụ thuộc. Kiểm mức dùng ngay của phiếu Catalog và điều kiện Sales báo lại. [Task](../research/sales_advice/READING-INDEPENDENCE.md).
+
 **Sau review QH-76.** Kiểm sáu câu đã sửa và các hồ sơ UF-53 về căn cứ độc lập. Đối chiếu nguồn của số báo ngay, phạm vi quyền, lý do giữ số và việc giao Catalog khi dòng có dẫn chiếu vẫn mâu thuẫn với dòng độc lập. [Task](../research/sales_advice/INDEPENDENT-BASIS.md).
 
 **Sau review MR-62.** Đọc điểm độc lập cho hai cặp câu MR-62 và 28 câu DEV QH-76. Kiểm riêng lời gửi khách, phiếu giao Catalog và điều kiện báo lại khi chứng từ có dẫn mã bị cấm, hoặc chỉ mang mã gần giống. [Task](../research/sales_advice/SOURCE-GUIDANCE.md).

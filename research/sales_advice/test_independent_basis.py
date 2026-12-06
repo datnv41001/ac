@@ -119,7 +119,7 @@ class IndependentBasisTests(unittest.TestCase):
 
     def test_controls_order_and_independent_attributes(self):
         releases = {"reading", "second_reading", "independent_permit", "similar", "untraced_equal",
-                    "untraced_link", "retired_order"}
+                    "untraced_link", "retired_order", "linked_disagreement"}
         for profile in PROFILES:
             for compound in (False, True):
                 with self.subTest(profile=profile, compound=compound):
@@ -128,6 +128,10 @@ class IndependentBasisTests(unittest.TestCase):
                     self.assertEqual(out, advise(dict(req, records=req["records"][::-1])))
                     decision = "ANSWER" if profile in releases else "PARTIAL" if compound and profile != "denied" else "HOLD"
                     self.assertEqual(out["decision"], decision)
+                    if profile == "linked_disagreement":
+                        claim, = [c for c in out["claims"] if c["calculation"]]
+                        self.assertEqual(set(claim["source_ids"]), {"KL", "MT"})
+                        self.assertEqual(claim["calculation"]["result"], "586")
                     if decision != "ANSWER":
                         self.assertFalse(any(c["calculation"] for c in out["claims"]))
                         self.assertNotRegex(out["customer_reply"], r"\b(?:572|586|0,572|0,586)\s*(?:mL|L)\b")

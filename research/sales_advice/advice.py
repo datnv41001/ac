@@ -2611,16 +2611,17 @@ def source_ban_followup(valid, notes_by_source, prohibitions, permit_rows, grant
             if any(token.search(record[k]) for k in ("document", "excerpt", "locator")):
                 references.setdefault(record["source_id"], []).append(code)
     by_order = {}
-    missing_revision = {}
+    missing_trace = {}
     for name, orders in prohibitions.items():
         for row in orders:
-            if not usable_reference(row["locator"]):
-                return None
-            if not usable_reference(row["revision"]):
-                if name not in unlisted:
+            has_revision = usable_reference(row["revision"])
+            has_locator = usable_reference(row["locator"])
+            if not (has_revision and has_locator):
+                if name not in unlisted or not (has_revision or has_locator):
                     return None
-                ref = f"{row['source_id']} · {row['document']} · {row['locator']}"
-                missing_revision.setdefault(ref, set()).add(name)
+                missing, known = ("vị trí điều khoản", row["revision"]) if has_revision else ("revision", row["locator"])
+                ref = f"{row['source_id']} · {row['document']} · {known}"
+                missing_trace.setdefault((ref, missing), set()).add(name)
                 continue
             by_order.setdefault((row["source_id"], source_reference(row)), set()).add(name)
     checks = []
@@ -2640,9 +2641,17 @@ def source_ban_followup(valid, notes_by_source, prohibitions, permit_rows, grant
 
     candidates = [line for line in valid if line[1]["source_id"] not in prohibitions]
     eligible = [line for line in candidates if line[1]["source_id"] not in references]
-    if len(eligible) < len(candidates) and len({line[0] for line in candidates}) > 1:
-        # A reference calls independence into question. It cannot settle a real numerical disagreement.
-        return None
+    linked = [line[1] for line in candidates if line[1]["source_id"] in references]
+    if eligible and linked and len({line[0] for line in candidates}) > 1:
+        # Disregard a competing value only with a traceable ban and explicit
+        # dependency in the title. An incidental mention cannot settle a conflict.
+        for row in linked:
+            codes = references[row["source_id"]]
+            titles = {norm(f"{kind} {row['source_id']} theo {code}")
+                      for kind in ("Phiếu", "Sổ") for code in codes
+                      if any(code in targets for targets in by_order.values())}
+            if norm(row["document"]) not in titles:
+                return None
     if any(action == "lấy" for _, _, action in checks) and len(eligible) != 1:
         return None  # The instruction's scope cannot be assigned to one remaining measurement.
     values = {line[0] for line in eligible}
@@ -2659,6 +2668,8 @@ def source_ban_followup(valid, notes_by_source, prohibitions, permit_rows, grant
     for (issuer, reference), blocked in by_order.items():
         names = " và ".join("quyền " + name if name in permit_rows else name for name in sorted(blocked))
         notices.append(f"{issuer} cấm dùng {names}")
+        if linked and not eligible and blocked <= unlisted:
+            continue  # Identify the affected signed records in the recovery step.
         if linked_permits and not permits and blocked <= unlisted:
             continue  # The authority review below cites the order and gives the actionable next step.
         tasks.append(f"loại {names} theo {reference}")
@@ -2666,7 +2677,25 @@ def source_ban_followup(valid, notes_by_source, prohibitions, permit_rows, grant
             notices.append(f"Hồ sơ chưa có phiếu mang mã {name}")
             tasks.append(f"chỉ xác minh liên hệ với {name} nếu chứng từ định dùng có dẫn mã này")
     available = " và ".join(line[1]["source_id"] for line in eligible)
-    if not eligible:
+    if not eligible and linked:
+        descriptions = [f"{row['source_id']} dẫn {' và '.join(references[row['source_id']])}" for row in linked]
+        notices.append(" và ".join(descriptions) + ", nên cần xác minh căn cứ độc lập của dòng định dùng")
+        linked_values = {line[0] for line in candidates}
+        if len(linked) > 1:
+            notices.append("Các số đo trùng nhau vẫn chưa đủ để xác nhận dung tích" if len(linked_values) == 1
+                           else "Các dòng này còn ghi số đo khác nhau")
+        refs = " hoặc ".join(source_reference(row) for row in linked)
+        codes = " và ".join(sorted({code for row in linked for code in references[row["source_id"]]}))
+        rules = " và ".join(dict.fromkeys(
+            clause_location(order) for row in linked for code in references[row["source_id"]] for order in prohibitions[code]))
+        task = (f"chọn một dòng trong các phiếu {refs}" if len(linked) > 1 else f"kiểm dòng hiện hành {refs}")
+        task += (f", xác minh căn cứ ký độc lập với {codes} theo {rules}. Chỉ khi chưa xác minh được dòng này "
+                 "mới tìm dòng thay thế hiện hành đã ký đúng vạch, cấu hình và đợt, đủ giá trị, đơn vị, revision và vị trí")
+        if len(linked_values) > 1:
+            task += ". Nếu có hai dòng được xác nhận độc lập mà số đo còn lệch, đối soát một lần và chốt một nguồn"
+        pending = "Catalog xác nhận dòng đã chọn có căn cứ độc lập hoặc chốt được dòng thay thế đủ căn cứ"
+        customer_review["checking_linked_reading"] = True
+    elif not eligible:
         task = "lấy một dòng dung tích độc lập hiện hành đã ký đúng vạch, cấu hình và đợt, đủ giá trị, đơn vị, revision và vị trí"
         pending = "có một dòng đo độc lập đã ký, đúng phạm vi"
     elif len(values) > 1:
@@ -2693,9 +2722,9 @@ def source_ban_followup(valid, notes_by_source, prohibitions, permit_rows, grant
         pending = ""
     if task:
         tasks.append(task)
-    for ref, codes in missing_revision.items():
+    for (ref, missing), codes in missing_trace.items():
         names = " và ".join(sorted(codes))
-        tasks.append(f"chỉ tra revision của {ref} nếu phải dựa vào lệnh về {names}")
+        tasks.append(f"chỉ tra {missing} của {ref} nếu phải dựa vào lệnh về {names}")
     selected = eligible[0][1]["source_id"] if checks and eligible else "dòng định dùng"
     for reference, document, action in dict.fromkeys(checks):
         notices.append(f"Catalog cần {action} {document} đối với {selected}")
@@ -2705,7 +2734,11 @@ def source_ban_followup(valid, notes_by_source, prohibitions, permit_rows, grant
         name = permits[0]
         notices.append(f"Quyền {name} đã đủ")
         basis = f"dòng {selected}" if checks and eligible else "dòng đo được chọn"
-        tasks.append(f"khi {basis} đủ căn cứ, dùng {basis} với quyền {source_reference(permit_rows[name])}")
+        permit_ref = source_reference(permit_rows[name])
+        if customer_review.get("checking_linked_reading"):
+            tasks.append(f"dùng dòng vừa xác minh với quyền {permit_ref}")
+        else:
+            tasks.append(f"khi {basis} đủ căn cứ, dùng {basis} với quyền {permit_ref}")
         promise = f"Tôi sẽ báo với quyền {name} khi {pending}"
     elif linked_permits:
         options = []
@@ -3577,12 +3610,15 @@ def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day,
         if excluded_reads:
             if issues:
                 action += " Phiếu đo đã loại: " + "; ".join(ref for _, ref in excluded_reads) + "."
-            retired = [ref for r, ref in excluded_reads if r["state"] == "superseded" and r["sku"] == rows[0]["sku"]]
+            retired = [(r, ref) for r, ref in excluded_reads if r["state"] == "superseded" and r["sku"] == rows[0]["sku"]]
             if retired:
+                if customer_review.get("checking_linked_reading"):
+                    old_ids = [r["source_id"] for r, _ in retired]
+                    customer_review["dispute_notice"] += ". " + " và ".join(old_ids) + " đã bị thay thế"
                 selected = ""
                 if claim:
                     selected = " tại " + "; ".join(source_reference(r) for r in rows if r["source_id"] in claim["source_ids"])
-                resume += " Chỉ dùng dòng đo đã ký hiện hành" + selected + ", loại " + "; ".join(retired) + "."
+                resume += " Chỉ dùng dòng đo đã ký hiện hành" + selected + ", loại " + "; ".join(ref for _, ref in retired) + "."
     claims, gaps = gap("catalog_owner", " ".join(reasons), action, resume)
     if followup or promises:
         gaps[0][1]["customer_followup"] = " ".join(filter(None, [*promises, followup]))
