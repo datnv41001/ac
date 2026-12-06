@@ -1286,6 +1286,16 @@ def dated_order(text, setup):
                      + ID_TOKEN + r") khi " + re.escape(setup), text)
     if m:
         return m[3], m[1], None, m[2]
+    grant = re.fullmatch(r"quyết định cấp và bắt đầu hiệu lực (" + DAY + r"), đến hết (" + DAY
+                         + r"), cho (?:đợt|lô) (" + ID_TOKEN + r")\. (.+)", text)
+    if grant:
+        return grant[3], grant[1], grant[2], grant[4]
+    stop = re.fullmatch(r"lệnh (" + DAY + r"): (?:kể từ ngày này ngừng dùng số đo|đình chỉ lại việc báo dung tích) ở cả hai vạch của "
+                        r"(?:đợt|lô) (" + ID_TOKEN + r") khi " + re.escape(setup)
+                        + r"\. (?:muốn báo khách phải có văn bản mở lại sau lệnh cho đúng phạm vi|"
+                        r"phải có quyền cấp sau lệnh này mới được báo khách)", text)
+    if stop:
+        return stop[2], stop[1], None, "đình chỉ số đo ở cả hai vạch"
     return None
 
 
@@ -1328,7 +1338,8 @@ def missing_permit_trace(row):
             if not usable_reference(row[key])]
 
 
-def effective_releases(documents, batch, as_of, mark, setup, signed_stops, *, expired_periods=None, trace_repairs=None, trace_starts=None):
+def effective_releases(documents, batch, as_of, mark, setup, signed_stops, *, expired_periods=None, trace_repairs=None,
+                       trace_starts=None, signed_after=None, unresolved_order=None):
     """Require an affirmative, in-scope release later than every applicable stop."""
     stops = list(signed_stops)
     exclusions = {}
@@ -1424,10 +1435,18 @@ def effective_releases(documents, batch, as_of, mark, setup, signed_stops, *, ex
     valid = []
     incomplete = []
     for begins, row, start in grants:
-        if latest_stop and begins <= latest_stop[0]:
+        ties = [order for d, order, _ in stops if d == begins]
+        after_all = ties and all(norm(s["source_id"]) in (signed_after or {}).get(row["source_id"], ())
+                                 for s in ties)
+        if latest_stop and (begins < latest_stop[0] or (begins == latest_stop[0] and not after_all)):
             stop_date, stop_row, stop_start = latest_stop
             order = "trước" if begins < stop_date else "cùng ngày với"
             exclusions[row["source_id"]] = f"{start}, {order} lệnh ngừng {source_reference(stop_row)} {stop_start}"
+            if (unresolved_order is not None and begins == stop_date and not missing_permit_trace(row)
+                    and row["source_id"] in (signed_after or {})
+                    and all(usable_reference(s[k]) for s in ties for k in ("revision", "locator"))):
+                unresolved_order[row["source_id"]] = [s for s in ties if norm(s["source_id"])
+                                                      not in (signed_after or {}).get(row["source_id"], ())]
             continue
         if signed_stops or explicit_barrier or not usable_reference(row["revision"]) or not usable_reference(row["locator"]):
             missing = missing_permit_trace(row)
@@ -1829,11 +1848,13 @@ def signed_observation(row, metric, *, allow_notes=False):
     if issue:
         signed, day, lot, observation = issue.groups()
     else:
+        issued = re.fullmatch(r"(" + DAY + r"), catalog ký phát hành dòng đo trực tiếp của " + re.escape(name)
+                              + r", (?:đợt|lô) (" + ID_TOKEN + r")\. (.+)", excerpt)
         independent = re.fullmatch(r"đo và ký xác nhận (" + DAY + r") cho (?:đợt|lô) (" + ID_TOKEN
                                    + r"): (.+)\. phiếu kiểm độc lập, còn hiệu lực" + (r"(?:\. .+)?" if allow_notes else ""), excerpt)
-        if not independent:
+        if not (issued or independent):
             return None
-        day, lot, observation = independent.groups()
+        day, lot, observation = (issued or independent).groups()
         signed = "đã"
     reading = re.fullmatch(r"khi ([^,;.!?]+), " + re.escape(metric) + r" (?:đến|tới|tại|ở) vạch ([\w -]+?) "
                            r"(?:được chốt |được báo )?là (\d+(?:[.,]\d+)?) (" + UNIT_RE + r")"
@@ -3670,7 +3691,12 @@ def withdrawal_target(row, batch, day):
         rf"({DAY}), catalog rút kết luận ([\w-]+) cho {re.escape(name)}, (?:đợt|lô) {re.escape(batch)}\. "
         r"không được sử dụng kết luận \2 hoặc lấy nó làm căn cứ cấp quyền báo số\. chỉ thị này vẫn còn hiệu lực\.?",
         norm(row["excerpt"]))
-    if (match and not row["raw_unit"] and norm(row["raw_value"]) == "dừng " + match[2]
+    verb = "dừng"
+    if not match:
+        match = re.fullmatch(rf"từ ({DAY}), rút kết luận ([\w-]+) của (?:đợt|lô) {re.escape(batch)}\. "
+                             r"không dùng \2 để xác lập số đo hoặc làm căn cứ cấp quyền báo số\.?", norm(row["excerpt"]))
+        verb = "rút"
+    if (match and not row["raw_unit"] and norm(row["raw_value"]) == verb + " " + match[2]
             and all(usable_reference(row[k]) for k in ("revision", "locator"))
             and (" năm " in match[1]) == (" năm " in day) and civil_day(match[1]) and civil_day(day)
             and civil_day(match[1]) <= civil_day(day)):
@@ -3680,6 +3706,12 @@ def withdrawal_target(row, batch, day):
 
 DIRECT_READING = re.compile(r"(?:phép đo được thực hiện|đã đo) trực tiếp(?: tại bàn (?:cân đong|kiểm|đo))? và ký từ sổ đo riêng")
 DIRECT_PERMISSION = re.compile(r"(?:quyết định|văn bản cấp quyền) dựa trên biên bản thẩm tra (?:riêng|độc lập) của người cấp quyền")
+NAMED_ORIGIN = {
+    DIRECT_READING: "người đo dùng bình chuẩn riêng và sổ thí nghiệm",
+    DIRECT_PERMISSION: "người cấp quyền ký từ hồ sơ thẩm định riêng,",
+}
+SIGNING_LOG = re.compile(r"\. nhật ký bàn giao xác nhận quyết định này được ký sau khi đã nhận "
+                         r"và đối chiếu lệnh ([\w-]+) cùng ngày\.?$")
 
 
 def independent_statement(row, withdrawn, evidence):
@@ -3687,8 +3719,10 @@ def independent_statement(row, withdrawn, evidence):
     text = norm(row["excerpt"]).rstrip(".")
     statement, sep, basis = text.rpartition(". ")
     title = norm(row["document"])
-    if (not sep or not evidence.fullmatch(basis) or re.search(r"\b(?:theo|dẫn|dựa trên)\b", title)
-            or any(contains(title + " " + text, code) for code in withdrawn)):
+    named = re.fullmatch(re.escape(NAMED_ORIGIN[evidence]) + r" độc lập với ([\w-]+)", basis)
+    if (not sep or not (evidence.fullmatch(basis) or named and named[1] in withdrawn)
+            or re.search(r"\b(?:theo|dẫn|dựa trên)\b", title)
+            or any(contains(title + " " + statement, code) for code in withdrawn)):
         return None
     return statement
 
@@ -3777,10 +3811,13 @@ def withdrawn_volume(rows, directives, docs, metric, mark, setup, batch, day, ta
             repairs.append((task, reason, followup))
         else:
             readings.append((value, row, amount, ALIASES[unit]))
+            excluded.pop(row["source_id"], None)
 
     orders = []
     permits = {}
     disputed_permits = {}
+    signed_after = {}
+    unresolved_order = {}
     future_stops = []
     pending_orders = []
     for row in docs:
@@ -3799,8 +3836,14 @@ def withdrawn_volume(rows, directives, docs, metric, mark, setup, batch, day, ta
                 if rider == "còn một điều khoản khác chưa rõ" and civil_day(parsed[1]) <= civil_day(day):
                     pending_orders.append((row, core))
         elif norm(row["source_id"]) not in codes:
-            statement = independent_statement(row, codes, DIRECT_PERMISSION)
+            text = norm(row["excerpt"])
+            journal = SIGNING_LOG.search(text)
+            operative = dict(row, excerpt=text[:journal.start()]) if journal else row
+            statement = independent_statement(operative, codes, DIRECT_PERMISSION)
             if statement:
+                excluded.pop(row["source_id"], None)
+                if statement.startswith("quyết định cấp và bắt đầu hiệu lực "):
+                    signed_after[row["source_id"]] = {journal[1]} if journal else set()
                 permits[row["source_id"]] = row
                 orders.append(dict(row, excerpt=statement))
             elif norm(row["field"]) == "quyền dùng lại số đo":
@@ -3812,7 +3855,8 @@ def withdrawn_volume(rows, directives, docs, metric, mark, setup, batch, day, ta
                     disputed_permits[row["source_id"]] = (row, clause, ", ".join(linked))
     trace_repairs = {}
     grants, _, rejected_permits, barrier, permit_repair = effective_releases(
-        orders, batch, day, mark, setup, [], trace_repairs=trace_repairs)
+        orders, batch, day, mark, setup, [], trace_repairs=trace_repairs, signed_after=signed_after,
+        unresolved_order=unresolved_order)
     future_only = bool(future_stops) and len(future_stops) == sum(norm(r["field"]) == "hiệu lực số đo" for r in docs)
     valid_barrier = barrier and all(usable_reference(barrier[1][k]) for k in ("revision", "locator"))
     permit = permits[grants[0]["source_id"]] if grants and (future_only or valid_barrier) else None
@@ -3829,6 +3873,18 @@ def withdrawn_volume(rows, directives, docs, metric, mark, setup, batch, day, ta
             pending_right = permits[possible[0]["source_id"]]
     conflict = len({line[0] for line in readings}) > 1
     measurement = readings[0] if readings and not conflict else None
+    if measurement and not permit and unresolved_order and valid_barrier:
+        key = sorted(unresolved_order)[0]
+        stops = ", ".join(source_reference(s) for s in sorted(unresolved_order[key], key=lambda s: s["source_id"]))
+        check = f"xác minh thứ tự ký từ nhật ký để biết {source_reference(permits[key])} có được ký sau {stops} cùng ngày hay không"
+        stop_ids = ", ".join(sorted(s["source_id"] for s in unresolved_order[key]))
+        claims, missing = gap("catalog_owner", f"Chưa báo dung tích vì chưa rõ quyền {key} được ký trước hay sau lệnh {stop_ids} cùng ngày.",
+                              f"{subject}. Giữ dòng đo {source_reference(measurement[1])}. Catalog cần {check}.",
+                              f"Sales chỉ báo {subject} theo {source_reference(measurement[1])} khi Catalog xác nhận "
+                              f"thứ tự ký: {source_reference(permits[key])} được ký sau {stops}, hoặc xác thực được "
+                              f"quyền thay thế độc lập với {blocked}, đúng phạm vi, có revision và vị trí, cấp sau lệnh.")
+        missing[0][1]["customer_followup"] = f"Tôi sẽ báo lại khi Catalog xác nhận quyền {key} được ký sau {stop_ids} hoặc có quyền thay thế hợp lệ cho {day}."
+        return claims, missing
     trace_id = None
     if measurement and permit_repair and (future_only or valid_barrier):
         # Use the permit selected by the authority check after date, scope and withdrawal checks.
@@ -4414,7 +4470,7 @@ def dated_request_parts(q, sku):
     # unrecognised follow-ups explicitly rather than silently dropping the request.
     field_start = r"(?:màu|khối lượng|trọng lượng|giá|tồn kho|giao hàng|chiều cao|chất liệu)"
     follow = re.split(r"(?:[.?!;]\s+|,\s*(?:còn )?|\s+và\s+)(?=(?:(?:(?:xin |vui lòng )?ghi "
-                      r"(?:luôn |thêm |cả )?|cho tôi (?:cả )?|tôi (?:cũng )?cần )?" + field_start + r")\b)",
+                      r"(?:giúp tôi )?(?:luôn |thêm |cả )?|cho tôi (?:cả )?|tôi (?:cũng )?cần )?" + field_start + r")\b)",
                       q, maxsplit=1)
     if len(follow) == 2:
         component_parts.extend(question_parts(follow[1], sku))
@@ -4425,7 +4481,7 @@ QUANTITY_ESTIMATE = re.compile(r"\bvạch ([\w-]+(?: [\w-]+)*?) (ước tính )(
 
 
 def requested_marks(primary):
-    return set(re.findall(r"\bvạch ([\w-]+(?: [\w-]+)*?)(?=\s+(?:khi|lúc|ứng với|vào|của|trên|"
+    return set(re.findall(r"\bvạch ([\w-]+(?: [\w-]+)*?)(?=\s+(?:khi|lúc|ứng với|vào|ngày (?=\d)|của|trên|"
                           r"chứa (?=bao nhiêu\b)|là|được|có|cho|thì|bao nhiêu|(?:hoặc|hay|và) vạch)|[,;:.!?]|$)", primary))
 
 
@@ -4628,7 +4684,7 @@ def dated_question(q, rows, header, records):
 
 
 def component_field(part):
-    text = re.sub(r"^(?:(?:xin |vui lòng )?ghi (?:thêm |luôn |cả )?|cho tôi (?:cả )?|tôi (?:cũng )?cần )",
+    text = re.sub(r"^(?:(?:xin |vui lòng )?ghi (?:giúp tôi )?(?:thêm |luôn |cả )?|cho tôi (?:cả )?|tôi (?:cũng )?cần )",
                   "", part.strip(" .?!"))
     text = re.sub(r"\b(màu|khối lượng|trọng lượng) của ",r"\1 ",text)
     return re.sub(r" (?:vào (?:hai |các )?ô (?:kế bên|còn lại)|để đối chiếu phụ tùng)$","",text)
@@ -4636,7 +4692,7 @@ def component_field(part):
 
 def dated_component(part, rows):
     field = component_field(part)
-    field = field.removesuffix(" theo điều kiện kiểm tra")
+    field = field.removesuffix(" theo điều kiện kiểm tra").removesuffix(" theo điều kiện trên phiếu")
     if not field.startswith(("màu ", "khối lượng ", "trọng lượng ")):
         return clause(part,rows)
     component = re.sub(r"^(?:màu|khối lượng|trọng lượng) ","",field)
@@ -4671,7 +4727,7 @@ def component_fact_bound(row, component):
         unit = units(row["raw_unit"])
         if not unit or unit[1] or SCALES[unit[0]][0] != "mass" or not usable_operand(row,""):
             return False
-        pattern = prefix + r" (?:cân )?nặng " + re.escape(value)
+        pattern = prefix + r" (?:rời )?(?:cân )?nặng " + re.escape(value)
     return bool(re.match(pattern + r"(?=[.,;!?]| khi | sau khi |$)",norm(row["excerpt"])) and catalog_grounded(row,False))
 
 
