@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**AMC-SALES-SOURCE-GUIDANCE-01.** Bốn ca MR-62 tách hướng dẫn của tổ trưởng theo RD cho KF khỏi việc đối soát hai dòng đo. Khi RD cấm ZX mà hồ sơ không có phiếu ZX, Catalog phân xử 798 mL trên KF và 0,816 L trên NG một lần, rồi dùng WA cho 21/10 sau khi chốt nguồn. Reviewer chấm thêm 28 ca DEV QH-76. [Task](research/sales_advice/SOURCE-GUIDANCE.md).
+
 **AMC-SALES-SOURCE-ELIGIBILITY-01.** Mười câu YH-63 phân biệt việc xin quyền với việc phân xử dòng đo. Khi DT bị cấm, Catalog lấy quyền thay thế cho 18/9 sau VS và phân xử PF/LS lệch 15 mL. Nếu PF đã đủ và chỉ thiếu quyền, Sales chờ quyền. HQ yêu cầu biên bản riêng thì tra biên bản cho PF. Nếu HQ cấm cả hai dòng, chỉ cần dòng độc lập đủ căn cứ cùng DT đã có. Reviewer chấm thêm ca DEV MR-62. [Task](research/sales_advice/SOURCE-ELIGIBILITY.md).
 
 **AMC-SALES-READING-RESTRICTIONS-01.** Bản nghiên cứu xử lý sáu câu HN-45. Phiếu chỉ rõ lệnh cấm ME, vị trí điều khoản AT M2 còn thiếu, hoặc văn bản cho mở riêng dòng được chọn. BY cấp quyền cho ngày 16/6. Reviewer đối chiếu từng trường với first return và đối chứng YH-63. [Task](research/sales_advice/READING-RESTRICTIONS.md).

@@ -2588,14 +2588,26 @@ CHECK_BEFORE_SELECTION = re.compile(
     r"(?:phải|cần) (?:kiểm tra|xác minh|đối chiếu) (biên bản(?: riêng)?|phụ lục(?: riêng)?) "
     r"trước khi (?:chọn|sử dụng) (?:kết luận|dòng đo)"
 )
+PENDING_GUIDANCE = re.compile(
+    r"(?:(?:đang |vẫn |còn )?chờ|cần (?:lấy|xin)) "
+    r"(hướng dẫn(?: đặc biệt| riêng)? (?:của|từ) (?:tổ trưởng|trưởng ca|bộ phận kỹ thuật))"
+)
 
 
-def source_ban_followup(valid, notes_by_source, prohibitions, permit_rows, granted, target, subject,
+def source_ban_followup(valid, notes_by_source, prohibitions, permit_rows, granted, scoped_rows, target, subject,
                         setup, batch, customer_review):
     """Resolve the measurement and permission independently after excluding named sources."""
     readings = {row["source_id"] for _, row, _, _ in valid}
-    if not prohibitions.keys() <= readings | permit_rows.keys():
-        return None
+    unlisted = prohibitions.keys() - readings - permit_rows.keys()
+    for code in unlisted:
+        if not distinct_document_code(code) or review_targets(code, scoped_rows):
+            return None
+        # A reference on a proposed basis can make the ban relevant. Match the
+        # entire code so that a different, hyphenated identifier stays distinct.
+        token = re.compile(r"(?<![\w-])" + re.escape(code) + r"(?![\w-])", re.IGNORECASE)
+        for record in [line[1] for line in valid] + [permit_rows[p] for p in granted if p in permit_rows]:
+            if any(token.search(record[k]) for k in ("document", "excerpt", "locator")):
+                return None
     by_order = {}
     for name, orders in prohibitions.items():
         for row in orders:
@@ -2611,11 +2623,15 @@ def source_ban_followup(valid, notes_by_source, prohibitions, permit_rows, grant
             return None
         for clause in clauses:
             match = CHECK_BEFORE_SELECTION.fullmatch(norm(clause))
-            if not match or not all(usable_reference(row[k]) for k in ("revision", "locator")):
+            guidance = PENDING_GUIDANCE.fullmatch(norm(clause))
+            if not (match or guidance) or not all(usable_reference(row[k]) for k in ("revision", "locator")):
                 return None
-            checks.append((source_reference(row), match[1]))
+            checks.append((source_reference(row), guidance[1] if guidance else match[1],
+                           "lấy" if guidance else "kiểm tra"))
 
     eligible = [line for line in valid if line[1]["source_id"] not in prohibitions]
+    if any(action == "lấy" for _, _, action in checks) and len(eligible) != 1:
+        return None  # The instruction's scope cannot be assigned to one remaining measurement.
     values = {line[0] for line in eligible}
     permits = sorted(granted.keys() - prohibitions.keys())
     if len(values) == 1 and permits and not checks:
@@ -2626,6 +2642,9 @@ def source_ban_followup(valid, notes_by_source, prohibitions, permit_rows, grant
         names = " và ".join("quyền " + name if name in permit_rows else name for name in sorted(blocked))
         notices.append(f"{issuer} cấm dùng {names}")
         tasks.append(f"loại {names} theo {reference}")
+        for name in sorted(blocked & unlisted):
+            notices.append(f"Hồ sơ chưa có phiếu mang mã {name}")
+            tasks.append(f"chỉ xác minh liên hệ với {name} nếu chứng từ định dùng có dẫn mã này")
     available = " và ".join(line[1]["source_id"] for line in eligible)
     if not eligible:
         task = "lấy một dòng dung tích độc lập hiện hành đã ký đúng vạch, cấu hình và đợt, đủ giá trị, đơn vị, revision và vị trí"
@@ -2649,9 +2668,9 @@ def source_ban_followup(valid, notes_by_source, prohibitions, permit_rows, grant
         pending = ""
     tasks.append(task)
     selected = eligible[0][1]["source_id"] if checks and eligible else "dòng định dùng"
-    for reference, document in dict.fromkeys(checks):
-        notices.append(f"Catalog cần kiểm tra {document} đối với {selected}")
-        tasks.append(f"kiểm tra {document} theo {reference}, xác định nội dung và phạm vi áp dụng cho {selected} "
+    for reference, document, action in dict.fromkeys(checks):
+        notices.append(f"Catalog cần {action} {document} đối với {selected}")
+        tasks.append(f"{action} {document} theo {reference}, xác định nội dung và phạm vi áp dụng cho {selected} "
                      f"khi {setup}, đợt {batch.upper()}; chỉ dùng dòng đã đáp ứng mọi điều kiện áp dụng")
     if permits:
         name = permits[0]
@@ -3102,7 +3121,7 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
         if barred_permits:
             customer_review["barred_permits"] = barred_permits
         if not unbound_reviews and (not rejected or only_mass_gaps):
-            result = source_ban_followup(valid, controls_notes, prohibitions, permit_rows, grant_reviews,
+            result = source_ban_followup(valid, controls_notes, prohibitions, permit_rows, grant_reviews, rows,
                                          target, subject, setup, batch, customer_review)
             if result is not None:
                 return result
