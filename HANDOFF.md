@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**AMC-SALES-SOURCE-ELIGIBILITY-01.** Mười câu YH-63 phân biệt việc xin quyền với việc phân xử dòng đo. Khi DT bị cấm, Catalog lấy quyền thay thế cho 18/9 sau VS và phân xử PF/LS lệch 15 mL. Nếu PF đã đủ và chỉ thiếu quyền, Sales chờ quyền. HQ yêu cầu biên bản riêng thì tra biên bản cho PF. Nếu HQ cấm cả hai dòng, chỉ cần dòng độc lập đủ căn cứ cùng DT đã có. Reviewer chấm thêm ca DEV MR-62. [Task](research/sales_advice/SOURCE-ELIGIBILITY.md).
+
 **AMC-SALES-READING-RESTRICTIONS-01.** Bản nghiên cứu xử lý sáu câu HN-45. Phiếu chỉ rõ lệnh cấm ME, vị trí điều khoản AT M2 còn thiếu, hoặc văn bản cho mở riêng dòng được chọn. BY cấp quyền cho ngày 16/6. Reviewer đối chiếu từng trường với first return và đối chứng YH-63. [Task](research/sales_advice/READING-RESTRICTIONS.md).
 
 **AMC-SALES-PENDING-CLAUSE-01.** Hai câu PR-56 còn chờ làm rõ điều khoản NF. Catalog tìm nội dung và phạm vi của phụ lục cùng điều khoản chưa rõ với dòng CA ở MG-28. Khi CA đủ thì báo theo CA/AL cho 14/5. Nếu UR được mở lại và cả hai dòng còn lệch 11 mL, đối soát một lần. Bộ DEV HN-45 kiểm chứng từ ở hai nguồn và quyền theo ngày. [Task và phạm vi](research/sales_advice/PENDING-CLAUSE.md).
