@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**AMC-SALES-INDEPENDENT-ROW-01.** Hai câu RF-92 trả ngay theo VS/TH cho ngày 16/10. Nếu BM C4 thiếu vị trí, chỉ tra điều khoản cấm khi viện lệnh. Dòng độc lập đủ căn cứ có thể dùng với TH; muốn dùng lại DR cần căn cứ cho phép và vị trí dòng ký. Reviewer kiểm bốn câu và đối chứng NQ-74. [Task](research/sales_advice/INDEPENDENT-ROW.md).
+
 **AMC-SALES-LOCATOR-AUTHORITY-01.** Mười câu TD-78 tách việc xác thực dòng ký khỏi quyền báo số. HX dẫn NZ thì cần xác minh quyền hoặc có quyền thay thế dù dùng dòng đo nào. Khi FK và AE khác số, trước hết tra vị trí FK, chỉ đối soát khi cả hai dòng đủ căn cứ. Kiểm thêm cột g khác dòng ký bằng L và lệnh cấm đích danh. Reviewer chấm mười câu mục tiêu cùng 24 câu DEV RF-92. [Phạm vi và nghiệm thu](research/sales_advice/LOCATOR-AUTHORITY.md).
 
 **AMC-SALES-INDEX-CLEARANCE-01.** Khi LC D6 thiếu vị trí, Sales giữ kín dung tích và Catalog tra, xác thực dòng ký 802 mL. VP đã đủ cho 11/7. Khi LC đầy đủ nhưng VP đã hết hạn, giữ lời Sales, dùng lại căn cứ đo và xin quyền có hiệu lực cho đúng vạch, cấu hình và đợt sau lệnh GX ngày 4/7. Reviewer đọc riêng lời khách, phiếu Catalog và điều kiện báo lại trên bốn câu BN-62 và bộ DEV TD-78. [Task và tiêu chí](research/sales_advice/INDEX-CLEARANCE.md).

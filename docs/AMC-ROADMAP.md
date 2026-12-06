@@ -1,5 +1,7 @@
 # AMC · Lộ trình phát triển và điểm tiếp quản
 
+**Sau sửa RF-92.** Chấm lời khách, việc giao và điều kiện báo lại ở ca VS/TH đủ và ca BM còn thiếu vị trí điều khoản. Trên NQ-74, kiểm dòng thay thế thật sự độc lập, quyền tại ngày hỏi và thứ tự nguồn. [Phạm vi DEV](../research/sales_advice/INDEPENDENT-ROW.md).
+
 **Sau sửa TD-78.** Reviewer kiểm phiếu theo từng nguồn, tính dùng ngay của lời Sales và điều kiện báo lại ở cả hai dạng hỏi. Bộ DEV RF-92 bổ sung quyền thay thế, hai phụ thuộc đồng thời, thiếu vị trí lệnh cấm và hai số tương đương. [Task](../research/sales_advice/LOCATOR-AUTHORITY.md).
 
 **Sau sửa BN-62.** Chấm hai dạng hỏi cho LC thiếu vị trí và VP hết hạn. Trên bình chia dịch phủ TD-78, kiểm riêng trường hợp thiếu cả vị trí lẫn quyền, quyền thay thế, lệnh cấm trực tiếp, hai dòng khác số và thiếu chính sách. Quyết định bước tiếp theo từ ba trường reviewer chấm trên first return. [Phạm vi DEV](../research/sales_advice/INDEX-CLEARANCE.md).

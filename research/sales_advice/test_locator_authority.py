@@ -63,7 +63,7 @@ class LocatorAuthorityTests(unittest.TestCase):
                 case = fixture(profile, True)
                 out = advise(case)
                 self.assertEqual(out, advise(dict(case,records=case["records"][::-1])))
-                if profile == "ready":
+                if profile in ("ready", "equal"):
                     self.assertIn("527 mL", out["customer_reply"])
                 else:
                     self.assertNotRegex(out["customer_reply"], "527|548")
