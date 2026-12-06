@@ -41,6 +41,8 @@ For an inapplicable field, record the reason. Use the existing PR template to re
 
 Project: commercial AI Marketing Company V1.0. Single complete product scope; no partial release masquerading as GA.
 
+For work anywhere in AMC, start with the beneficiary, the decision the output enables, the receiving role, and the evidence of actual use. Follow the [company-wide work-order guide](docs/AMC-WORK-ORDER.md). Use `scripts/work_order_context.py --lookup <workflow, module or role ID>` or supply a short brief to assemble the applicable charter, handoffs and approval conditions. In the existing task fields, record the changed behavior, an example where work can proceed, a counterexample, and what must survive the handoff. Reuse existing workers and receipts. Treat plans as drafts until the responsible owner verifies inputs and authority. On “continue”, read HANDOFF and the reviewer disposition, then pick the next work item by the user decision it unblocks.
+
 **Mandatory read order:**
 1. `README.md`, the [knowledge map](docs/KNOWLEDGE_MAP.md) and the current entry of `HANDOFF.md` (checkout, evidence and next task)
 2. [Product Mission](docs/PRODUCT_MISSION.md) (customer work and commercial qualification) and `docs/PRODUCT_SPEC_V1.md` (authoritative V1 scope). In each handoff, identify the user, the work AMC takes on, the usable output and the evidence for quality, time or cost. Record unmeasured outcomes and the next test.

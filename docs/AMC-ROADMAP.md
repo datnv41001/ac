@@ -1,5 +1,7 @@
 # AMC · Lộ trình phát triển và điểm tiếp quản
 
+**Chọn việc kế tiếp.** Dùng [hướng dẫn spec và giao việc](AMC-WORK-ORDER.md) từ discovery, sản xuất tới vận hành và đối soát doanh thu. Ưu tiên lỗi chặn quyết định thực hoặc làm sai quyền; khi đã có đối chứng kỹ thuật cho vấn đề, chuyển sang kiểm người nhận dùng bản giao và đo công sửa. Dùng hồ sơ riêng để ghi nhu cầu, quyền, chi phí và quyết định của doanh nghiệp.
+
 **Sau sửa KN-48.** Reviewer đọc riêng lời Sales, phiếu Catalog và điều kiện báo lại của bốn câu KN-48. Trên bình chia dịch tráng CP-84, kiểm cả trường hợp chính quyền báo số có dẫn mã bị cấm, quyền đã hết hạn hoặc có dòng thứ ba mâu thuẫn. [Task](../research/sales_advice/REFERENCE-MEANING.md).
 
 **Sau review UF-53.** Đọc điểm của reviewer cho tám câu đã sửa và 36 câu KN-48. Đối chiếu việc chọn dòng độc lập, xử lý chứng từ bị thay thế và trường hợp chỉ nhắc mã mà chưa chứng minh phụ thuộc. Kiểm mức dùng ngay của phiếu Catalog và điều kiện Sales báo lại. [Task](../research/sales_advice/READING-INDEPENDENCE.md).

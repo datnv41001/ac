@@ -1,0 +1,22 @@
+{
+  "id": "DEMO-CATALOG-SALES",
+  "mode": "in_house",
+  "beneficiary": "Nhân viên Sales và người mua đang đối chiếu một thùng hỗn hợp",
+  "job": "Khách cần biết tổng số món và số từng SKU của đúng lô để quyết định có nhận thùng.",
+  "deliverable": "Một phiếu Catalog, đoạn Content, CTA Landing tới đúng SKU/lô và câu trả lời Sales.",
+  "acceptance": "Trên fixture SET-47 lô xanh, giữ tổng 12 và VA-2 có 5. Khi thiếu dòng VB-7, cả bốn điểm nhận đều giữ trạng thái cần xác minh. Khi có bản kê đúng lô được duyệt, chỉ cập nhật các claim phụ thuộc.",
+  "value_hypothesis": "Giảm số lần Sales phải hỏi lại cả thùng. Quan sát công tra nguồn, công sửa và quyết định nhận đúng revision so với cách hiện tại.",
+  "workflows": [
+    {"workflow":"WF-16","lead_role":"ai-product-marketing-gtm","deliver":"Phiếu dữ kiện SET-47 có tổng, thành phần, lô và dòng còn thiếu.","to":"Editor","ready_when":"Định lượng nào cũng có nguồn của đúng lô hoặc được ghi chờ xác minh."},
+    {"workflow":"WF-07","lead_role":"ai-copywriter-content-strategist","deliver":"Bản copy và bảng nguồn cho các claim.","to":"QA nội dung và người làm Landing","ready_when":"QA duyệt đúng revision; copy giữ trạng thái VB-7."},
+    {"workflow":"WF-13","lead_role":"ai-website-cro-specialist","deliver":"Preview trang có CTA đối chiếu SKU và lô.","to":"Sales","ready_when":"CTA tới đúng phần lô xanh; copy hiển thị và metadata cùng không suy ra số VB-7."},
+    {"workflow":"WF-20","lead_role":"ai-solutions-consultant","deliver":"Lời khách và phiếu xin riêng số VB-7.","to":"Người bán và chủ Catalog","ready_when":"Người bán dùng được phần 12 món và VA-2, Catalog biết dòng cần xác minh."}
+  ],
+  "scope": "DEV tổng hợp, SET-47 lô xanh",
+  "need_receipt": null,
+  "source_revision": "Nguồn DEV tổng hợp tại AMC-EDITOR-CLAIM-02; nguồn dùng với khách thật chờ chủ Catalog.",
+  "use_window": null,
+  "acceptance_owner": null,
+  "budget_approval": null,
+  "baseline_observation": null
+}
