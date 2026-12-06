@@ -85,7 +85,14 @@ class SupplementScopeTests(unittest.TestCase):
                             self.assertIn(term, ticket)
                         self.assertNotIn("GM", action["resume_condition"])
                     elif profile.startswith("off_mark"):
-                        self.assertNotIn("GM", ticket)
+                        for term in ("GM · Phiếu đo GM · C7 · trang 8 dòng 2", "0,651 L", "vạch tràn"):
+                            self.assertIn(term, ticket)
+                        if profile == "off_mark_other_lot":
+                            self.assertIn("đợt PN-275, khách hỏi đợt PN-274", ticket)
+                        else:
+                            self.assertIn("ô số ghi", ticket)
+                            self.assertIn("chưa có dòng ký", ticket)
+                        self.assertNotIn("GM", action["resume_condition"])
                     if profile == "equivalent":
                         self.assertIn("cùng dung tích", ticket)
                         self.assertNotIn("đối soát", ticket)

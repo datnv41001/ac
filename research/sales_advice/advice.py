@@ -3905,7 +3905,7 @@ def withdrawn_volume(rows, directives, docs, metric, mark, setup, batch, day, ta
 
 
 def cited_annex_handoff(row, directive, reading, missing, right, expiry, subject, day, stop, mark, wrong_mark,
-                       *, second_reading=None, conflict=False, off_mark_lines=()):
+                       *, second_reading=None, conflict=False, excluded_measurements=()):
     """Request evidence for each affected leg. A pending clause can never authorize delivery."""
     rid = reading["source_id"]
     pid = right["source_id"] if right else None
@@ -3946,7 +3946,7 @@ def cited_annex_handoff(row, directive, reading, missing, right, expiry, subject
     if supplement:
         check += (f" Xác định phiếu đo bổ sung được dẫn, phạm vi và hiệu lực của phiếu cho {day}; "
                   f"làm rõ ảnh hưởng tới {candidates} hoặc nguồn thay trước khi chọn dòng đo.")
-        for line in off_mark_lines:
+        for line in excluded_measurements:
             check += f" Loại {line} khỏi phép so dung tích ở vạch {mark}."
     trace = " và ".join(missing)
     ref = rid if "revision" in missing else f"{rid} bản {reading['revision']}"
@@ -4062,7 +4062,7 @@ def cited_annex_handoff(row, directive, reading, missing, right, expiry, subject
                 reason = notice
         else:
             reason += " " + notice
-        if off_mark_lines and second_reading is None:
+        if excluded_measurements and second_reading is None:
             reading_step += f" Hiện chưa có hai dòng đủ căn cứ ở vạch {mark} để đối soát."
         elif reconciliation:
             reading_step += " " + reconciliation
@@ -4153,10 +4153,10 @@ def pending_clause_ticket(row, directive, proof, alternative, subject, day, mark
                 wrong_mark, expiry = proof["wrong_marks"][pid]
             else:
                 return None
-        off_mark_lines = sorted(proof["off_mark_lines"] & alternative["off_mark_lines"])
+        excluded_measurements = sorted(proof["excluded_measurements"] & alternative["excluded_measurements"])
         return cited_annex_handoff(row, directive, reading, missing, permit, expiry, subject, day, proof["stop"],
                                    mark, wrong_mark, second_reading=readings[1] if paired_supplement else None,
-                                   conflict=proof["conflict"], off_mark_lines=off_mark_lines)
+                                   conflict=proof["conflict"], excluded_measurements=excluded_measurements)
     if not permit:
         return None
     rid, pid = reading["source_id"], permit["source_id"]
@@ -4418,7 +4418,7 @@ def volume_under_withdrawals(rows, directives, docs, metric, mark, setup, batch,
     trace_only = []
     customer_repair = ""
     foreign_readings = []
-    off_mark_lines = set()
+    excluded_measurements = set()
     excluded = {}
     for row in rows:
         if norm(row["source_id"]) in codes:
@@ -4451,6 +4451,13 @@ def volume_under_withdrawals(rows, directives, docs, metric, mark, setup, batch,
                 review_reason = f"phiếu {code} ghi chưa xác nhận mức đã đo"
                 review_followup = f"xác nhận trị số cuối cùng trên {code} hoặc xác thực một dòng đo độc lập khác"
             if not statement:
+                if (proof is not None and usable_reference(row["revision"]) and usable_reference(row["locator"])
+                        and re.fullmatch(r"dự kiến (?:ghi|đo) [\w -]+[,;]\s*chưa (?:có dòng ký|được ký xác nhận)", text)):
+                    cell_unit = units(row["raw_unit"])
+                    if (number(row["raw_value"]) is not None and cell_unit and not cell_unit[1]
+                            and SCALES[cell_unit[0]][0] == "volume"):
+                        excluded_measurements.add(f"{source_reference(row)} (ô số ghi {row['raw_value']} {row['raw_unit']}; "
+                                           f"trích đoạn ghi “{row['excerpt']}”)")
                 continue
         signed_row = dict(row, excerpt=statement)
         # A typed volume row may name the vessel in the field and only the quantity in its signed sentence.
@@ -4464,8 +4471,7 @@ def volume_under_withdrawals(rows, directives, docs, metric, mark, setup, batch,
         if lot != batch:
             excluded[row["source_id"]] = f"ghi đợt {lot.upper()}"
             foreign_readings.append((row, lot))
-            continue
-        if reading[2] != mark:
+        elif reading[2] != mark:
             excluded[row["source_id"]] = f"ghi vạch {reading[2]}"
         if (signed != "đã" or reading[1] != setup
                 or not civil_day(when) or (" năm " in when) != (" năm " in day) or civil_day(when) > civil_day(day)):
@@ -4475,10 +4481,11 @@ def volume_under_withdrawals(rows, directives, docs, metric, mark, setup, batch,
         display_unit = {"ml": "mL", "l": "L"}.get(ALIASES[unit], unit)
         missing_trace = [label for key,label in (("revision", "revision"), ("locator", "vị trí"))
                          if not usable_reference(row[key])]
-        if reading[2] != mark:
+        if reading[2] != mark or lot != batch:
             if proof is not None and not (missing_trace or issue or review_step):
                 signed_unit = "L" if ALIASES[unit] == "lít" else display_unit
-                off_mark_lines.add(f"{source_reference(row)} (dòng ký ghi {amount} {signed_unit} ở vạch {reading[2]})")
+                lot_note = f", đợt {lot.upper()}, khách hỏi đợt {batch.upper()}" if lot != batch else ""
+                excluded_measurements.add(f"{source_reference(row)} (dòng ký ghi {amount} {signed_unit} ở vạch {reading[2]}{lot_note})")
             continue
         steps = []
         reason = review_reason or f"còn thiếu dòng đo có căn cứ độc lập với {blocked}"
@@ -4584,7 +4591,7 @@ def volume_under_withdrawals(rows, directives, docs, metric, mark, setup, batch,
                      readings=[line[1] for line in readings], conflict=conflict, permit=permit, stop=stop,
                      expired=expired, wrong_marks=wrong_marks, only_stop=only_stop, foreign_readings=foreign_readings, reading_repairs=repairs,
                      trace_only=trace_only, permit_without_locator=permits.get(trace_id), rejected_grant=rejected,
-                     off_mark_lines=off_mark_lines)
+                     excluded_measurements=excluded_measurements)
     if measurement and not permit and unresolved_order and valid_barrier:
         key = sorted(unresolved_order)[0]
         ties = unresolved_order[key]
