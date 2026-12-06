@@ -3712,7 +3712,8 @@ def withdrawal_targets(row, batch, day):
         # in the operative statement and fails its full-match below.
         sentences = norm(row["excerpt"]).removesuffix(".").split(". ")
         clause_types = {"chờ phân xử cả các giấy phép khác": "permission", "chờ phân xử cả nhật ký đo": "journal",
-                        "chưa thống nhất phạm vi phụ lục": "annex"}
+                        "chưa thống nhất phạm vi phụ lục": "annex",
+                        "phạm vi riêng chưa xác định theo biên bản khác": "minutes"}
         while sentences and sentences[-1] in clause_types:
             pending.add(clause_types[sentences.pop()])
         match = re.fullmatch(rf"từ ({DAY}), rút kết luận ([\w-]+) của (?:đợt|lô) ({ID_TOKEN})\. "
@@ -3831,7 +3832,7 @@ def withdrawn_volume(rows, directives, docs, metric, mark, setup, batch, day, ta
             return claims, gaps
         domains = set().union(*(p.pending_clauses for _, p in pairs))
         pending = " và ".join(label for key, label in (("permission", "quyền báo số"), ("journal", "nhật ký đo"),
-                                                       ("annex", "phạm vi phụ lục")) if key in domains)
+                                                       ("annex", "phạm vi phụ lục"), ("minutes", "biên bản được dẫn")) if key in domains)
         return gap("catalog_owner", f"Chưa rõ phạm vi của điều khoản đang chờ phân xử về {pending}.",
                    f"{subject}. Xác minh điều khoản, dòng đo và giấy phép áp dụng.",
                    f"Chỉ báo {subject} khi đã xác minh dòng đo và quyền đúng phạm vi sau khi làm rõ điều khoản.")
@@ -3874,6 +3875,9 @@ def pending_clause_ticket(row, directive, proof, alternative, subject, day):
     review_journal = "journal" in directive.pending_clauses
     review_permission = "permission" in directive.pending_clauses
     annex = "annex" in directive.pending_clauses
+    minutes = "minutes" in directive.pending_clauses
+    if minutes and not annex:
+        return None
     if annex and not (review_journal and review_permission):
         # The annex could affect either leg. Do not mark the other leg cleared.
         return None
@@ -3895,7 +3899,7 @@ def pending_clause_ticket(row, directive, proof, alternative, subject, day):
         if "vị trí" not in missing:
             ref += f" tại {reading['locator']}"
         checks.append(f"Xác thực {trace} dòng đã ký trên {ref}.")
-        if "revision" in missing:
+        if "revision" in missing and (not review_journal or review_permission):
             checks.append(f"Chỉ xin dòng đo thay đúng phạm vi nếu không xác thực được {rid}.")
         concerns.append(f"{trace} dòng ký {rid}")
         requirements.append(f"{trace} dòng ký {rid} đã được xác thực hoặc có dòng đo thay đủ căn cứ")
@@ -3915,8 +3919,13 @@ def pending_clause_ticket(row, directive, proof, alternative, subject, day):
     if annex:
         directive_check = (f"Đọc phạm vi phụ lục trên {source_reference(row)}" if directive.located else
                            f"Tra vị trí và xác minh phạm vi phụ lục trên {dr}")
+    if minutes:
+        directive_check += " và đối chiếu biên bản được dẫn"
     checks.append(f"{directive_check} để xác định riêng " + " và ".join(affected) + " hay không.")
-    if review_journal:
+    if review_journal and needs_trace and not review_permission:
+        checks.append(f"Dùng {rid} khi dòng ký đủ truy vết và nhật ký được phép sử dụng. "
+                      "Nếu thiếu một trong hai điều kiện, chọn một dòng thay đã ký, đủ truy vết và đúng phạm vi.")
+    elif review_journal:
         checks.append(f"Nếu nhật ký đo bị ràng buộc, xác nhận được dùng lại {rid} hoặc tìm dòng thay đã ký; nếu không, giữ dòng đã xác thực.")
     if review_permission:
         checks.append(f"Nếu giấy phép bị ràng buộc, xác nhận được dùng lại {pid} hoặc xác thực quyền thay {scope}; nếu không, dùng {pid}.")
@@ -3944,6 +3953,15 @@ def pending_clause_ticket(row, directive, proof, alternative, subject, day):
                       f"và phần rà giấy phép của {pid}." + (f" Dòng ký {rid} còn thiếu {trace}." if needs_trace else ""))
             resume = (f"Làm rõ phạm vi phụ lục trên {dr}. Nếu nhật ký {rid} và quyền {pid} đều dùng được và đủ truy vết, "
                       f"báo theo {rid}/{pid}. Nếu có ràng buộc, chỉ xử lý phần bị ảnh hưởng. {resume}")
+    if minutes:
+        reason = (f"Phải đối chiếu phụ lục trên {dr} với biên bản được dẫn để biết nhật ký {rid} có được dùng "
+                  f"và quyền {pid} có áp dụng cho {day} hay không.")
+        if needs_trace:
+            reason += f" Dòng ký {rid} còn thiếu {trace}."
+        resume = (f"Đối chiếu phụ lục trên {dr} và biên bản được dẫn. Báo theo {rid}/{pid} nếu dòng đo "
+                  f"đủ truy vết, nhật ký được phép dùng và quyền có hiệu lực {scope}. Giữ căn cứ nào đã đủ. "
+                  f"Nếu nhật ký bị hạn chế, xác nhận được dùng lại {rid} hoặc chọn dòng thay đã ký đúng phạm vi. "
+                  f"Nếu quyền bị hạn chế, xác nhận được dùng lại {pid} hoặc có quyền thay hợp lệ {scope}.")
     claims, gaps = gap("catalog_owner", reason, f"{subject}. {work}", resume)
     gaps[0][1]["customer_followup"] = followup
     return claims, gaps
@@ -4384,6 +4402,11 @@ def volume_under_withdrawals(rows, directives, docs, metric, mark, setup, batch,
         claim["_sales_delivery"] = (f"{subject}: {claim['calculation']['result']} {claim['calculation']['unit']} "
                                     f"theo {source_reference(measurement[1])} và {source_reference(permit)}{stop}."
                                     + provenance.rstrip("."))
+        if notes:
+            # Returned only if the outer withdrawal check also clears the competing scope.
+            claim["_sales_complete"] = True
+            claim["_sales_delivery"] = (f"{subject}: {claim['calculation']['result']} {claim['calculation']['unit']} "
+                                        f"theo {source_reference(measurement[1])} và {source_reference(permit)}")
         return [claim], []
 
     tasks, reasons = [], []
@@ -5730,8 +5753,18 @@ def advise(data):
               if header else "Khách xác nhận đúng mã và phạm vi sử dụng.")
     actions = [action for _, action in gaps] or [{"role": "sales", "action": "Giải thích quy cách theo đúng phiếu đã dẫn.",
                                                  "resume_condition": resume}]
-    deliveries = [c.pop("_sales_delivery") for c in claims if "_sales_delivery" in c]
+    deliveries, other_details = [], []
+    complete_delivery = False
+    for claim in claims:
+        if claim.pop("_sales_complete", False):
+            complete_delivery = True
+        if "_sales_delivery" in claim:
+            deliveries.append(claim.pop("_sales_delivery"))
+        else:
+            other_details.append(claim["text"].rstrip("."))
     if deliveries and not gaps:
+        if complete_delivery:
+            deliveries.extend(other_details)
         details = ". ".join(dict.fromkeys(deliveries))
         actions = [dict(role="sales", action="Gửi khách các thông tin đã xác minh. " + details + ".",
                         resume_condition="Hoàn tất khi Sales báo khách theo căn cứ đã xác minh. " + details + ".")]
