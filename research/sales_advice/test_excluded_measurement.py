@@ -83,7 +83,17 @@ class ExcludedMeasurementTests(unittest.TestCase):
                         for term in ("ô số", "dự kiến", "chưa"):
                             self.assertIn(term, ticket.lower())
                         self.assertNotIn("dòng ký ghi 0,586", ticket)
-                    elif profile in ("no_statement", "withdrawn_record", "no_supplement_id"):
+                    elif profile in ("no_statement", "withdrawn_record"):
+                        for term in ("JW · Phiếu đo JW · V5 · trang 9 mục 5", "0,586 L"):
+                            self.assertIn(term, ticket)
+                        if profile == "withdrawn_record":
+                            self.assertIn("bản đã bị thay thế", ticket)
+                            self.assertIn("chưa có dòng ký", ticket)
+                        else:
+                            self.assertIn("Biểu mẫu tham khảo", ticket)
+                            self.assertIn("chưa chứng minh có dòng đo đã ký cho vạch cấp của đợt TR-216", ticket)
+                        self.assertNotIn("JW", resume)
+                    elif profile == "no_supplement_id":
                         self.assertNotIn("JW", ticket)
                     elif profile == "equivalent":
                         self.assertIn("cùng dung tích", ticket)

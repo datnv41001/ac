@@ -3814,7 +3814,7 @@ def independent_statement(row, withdrawn, evidence, named_origins=None, *, condi
     return statement
 
 
-def withdrawn_volume(rows, directives, docs, metric, mark, setup, batch, day, target, subject):
+def withdrawn_volume(rows, directives, docs, metric, mark, setup, batch, day, target, subject, *, records):
     pairs = [(r, withdrawal_targets(r, batch, day)) for r in directives]
     if any(not pair for _, pair in pairs):
         return gap("catalog_owner", "Chưa xác minh được phạm vi chỉ thị rút nguồn.",
@@ -3844,7 +3844,7 @@ def withdrawn_volume(rows, directives, docs, metric, mark, setup, batch, day, ta
         alternative = {}
         volume_under_withdrawals(*args, confirmed, possible, confirmed, notes, proof=alternative)
         if len(pairs) == 1 and pairs[0][1].lot == batch and pairs[0][1].cell:
-            issue = pending_clause_ticket(*pairs[0], proof, alternative, subject, day, mark)
+            issue = pending_clause_ticket(*pairs[0], proof, alternative, subject, day, mark, records)
             if issue:
                 return issue
         if (len(pairs) == 1 and pairs[0][1].lot == batch and pairs[0][1].cell and
@@ -4102,7 +4102,27 @@ def cited_annex_handoff(row, directive, reading, missing, right, expiry, subject
     return claims, gaps
 
 
-def pending_clause_ticket(row, directive, proof, alternative, subject, day, mark):
+def unverified_cell_note(row, mark, batch):
+    """Describe a traceable numeric cell for Catalog without admitting it as a reading."""
+    if not all(usable_reference(row[k]) for k in ("revision", "locator")):
+        return None
+    unit = units(row["raw_unit"])
+    if number(row["raw_value"]) is None or not unit or unit[1] or SCALES[unit[0]][0] != "volume":
+        return None
+    text = norm(row["excerpt"]).rstrip(".")
+    reference_only = re.fullmatch(r"(?:biểu mẫu|mẫu|tài liệu) (?:chỉ (?:để|dùng để) )?tham khảo", text)
+    planned = re.fullmatch(r"dự kiến (?:ghi|đo) [\w -]+[,;]\s*chưa (?:có dòng ký|được ký xác nhận)", text)
+    if not (reference_only or planned):
+        return None
+    details = f"ô số ghi {row['raw_value']} {row['raw_unit']}; trích đoạn ghi “{row['excerpt']}”"
+    if reference_only:
+        details += f"; chưa chứng minh có dòng đo đã ký cho vạch {mark} của đợt {batch.upper()}"
+    if row["state"] == "superseded":
+        details = "bản đã bị thay thế; " + details
+    return f"{source_reference(row)} ({details})"
+
+
+def pending_clause_ticket(row, directive, proof, alternative, subject, day, mark, records):
     """A conditional handoff: neither a missing locator nor a disputed clause grants authority."""
     readings = proof["readings"]
     if (readings != alternative["readings"] or proof["trace_only"] != alternative["trace_only"]
@@ -4153,10 +4173,18 @@ def pending_clause_ticket(row, directive, proof, alternative, subject, day, mark
                 wrong_mark, expiry = proof["wrong_marks"][pid]
             else:
                 return None
-        excluded_measurements = sorted(proof["excluded_measurements"] & alternative["excluded_measurements"])
+        excluded_measurements = proof["excluded_measurements"] & alternative["excluded_measurements"]
+        if "supplement_validity" in directive.pending_clauses:
+            # History is read only for the ticket, after both interpretations agree on the current evidence.
+            for record in records:
+                if (record["state"] == "superseded" and record["sku"] == reading["sku"]
+                        and scope_levels(record) == scope_levels(reading) and norm(record["field"]) == norm(reading["field"])):
+                    note = unverified_cell_note(record, mark, directive.lot)
+                    if note:
+                        excluded_measurements.add(note)
         return cited_annex_handoff(row, directive, reading, missing, permit, expiry, subject, day, proof["stop"],
                                    mark, wrong_mark, second_reading=readings[1] if paired_supplement else None,
-                                   conflict=proof["conflict"], excluded_measurements=excluded_measurements)
+                                   conflict=proof["conflict"], excluded_measurements=sorted(excluded_measurements))
     if not permit:
         return None
     rid, pid = reading["source_id"], permit["source_id"]
@@ -4451,13 +4479,10 @@ def volume_under_withdrawals(rows, directives, docs, metric, mark, setup, batch,
                 review_reason = f"phiếu {code} ghi chưa xác nhận mức đã đo"
                 review_followup = f"xác nhận trị số cuối cùng trên {code} hoặc xác thực một dòng đo độc lập khác"
             if not statement:
-                if (proof is not None and usable_reference(row["revision"]) and usable_reference(row["locator"])
-                        and re.fullmatch(r"dự kiến (?:ghi|đo) [\w -]+[,;]\s*chưa (?:có dòng ký|được ký xác nhận)", text)):
-                    cell_unit = units(row["raw_unit"])
-                    if (number(row["raw_value"]) is not None and cell_unit and not cell_unit[1]
-                            and SCALES[cell_unit[0]][0] == "volume"):
-                        excluded_measurements.add(f"{source_reference(row)} (ô số ghi {row['raw_value']} {row['raw_unit']}; "
-                                           f"trích đoạn ghi “{row['excerpt']}”)")
+                if proof is not None:
+                    note = unverified_cell_note(row, mark, batch)
+                    if note:
+                        excluded_measurements.add(note)
                 continue
         signed_row = dict(row, excerpt=statement)
         # A typed volume row may name the vessel in the field and only the quantity in its signed sentence.
@@ -4762,7 +4787,8 @@ def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day,
     directives = [r for r in rows if norm(r["field"]) == "chỉ thị sử dụng nguồn" and
                   (len(scope_levels(r)) == 2 or scope_levels(r)[-1] == setup)]
     if directives:
-        return withdrawn_volume(rows, directives, docs, metric, mark, setup, batch, day, next(iter(targets), "ml"), subject)
+        return withdrawn_volume(rows, directives, docs, metric, mark, setup, batch, day,
+                                next(iter(targets), "ml"), subject, records=records)
     expired_periods = []
     trace_repairs = {}
     trace_starts = {}
