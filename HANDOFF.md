@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**AMC-SALES-INDEPENDENT-BASIS-01.** QH-76 có ba cách xử lý dẫn chiếu WQ. Chỉ JD dẫn mã thì Sales dùng TY/EM để báo 634 mL cho 19/8. EM dẫn mã thì Catalog chỉ kiểm quyền độc lập hoặc quyền thay thế. JD và TY lệch 17 mL thì Catalog chốt nguồn sau một lần đối soát, chỉ tra revision BS khi cần dùng lệnh WQ. Reviewer chấm sáu câu này và 36 câu DEV UF-53. [Task](research/sales_advice/INDEPENDENT-BASIS.md).
+
 **AMC-SALES-SOURCE-GUIDANCE-01.** Bốn ca MR-62 tách hướng dẫn của tổ trưởng theo RD cho KF khỏi việc đối soát hai dòng đo. Khi RD cấm ZX mà hồ sơ không có phiếu ZX, Catalog phân xử 798 mL trên KF và 0,816 L trên NG một lần, rồi dùng WA cho 21/10 sau khi chốt nguồn. Reviewer chấm thêm 28 ca DEV QH-76. [Task](research/sales_advice/SOURCE-GUIDANCE.md).
 
 **AMC-SALES-SOURCE-ELIGIBILITY-01.** Mười câu YH-63 phân biệt việc xin quyền với việc phân xử dòng đo. Khi DT bị cấm, Catalog lấy quyền thay thế cho 18/9 sau VS và phân xử PF/LS lệch 15 mL. Nếu PF đã đủ và chỉ thiếu quyền, Sales chờ quyền. HQ yêu cầu biên bản riêng thì tra biên bản cho PF. Nếu HQ cấm cả hai dòng, chỉ cần dòng độc lập đủ căn cứ cùng DT đã có. Reviewer chấm thêm ca DEV MR-62. [Task](research/sales_advice/SOURCE-ELIGIBILITY.md).

@@ -1,5 +1,7 @@
 # AMC · Lộ trình phát triển và điểm tiếp quản
 
+**Sau review QH-76.** Kiểm sáu câu đã sửa và các hồ sơ UF-53 về căn cứ độc lập. Đối chiếu nguồn của số báo ngay, phạm vi quyền, lý do giữ số và việc giao Catalog khi dòng có dẫn chiếu vẫn mâu thuẫn với dòng độc lập. [Task](../research/sales_advice/INDEPENDENT-BASIS.md).
+
 **Sau review MR-62.** Đọc điểm độc lập cho hai cặp câu MR-62 và 28 câu DEV QH-76. Kiểm riêng lời gửi khách, phiếu giao Catalog và điều kiện báo lại khi chứng từ có dẫn mã bị cấm, hoặc chỉ mang mã gần giống. [Task](../research/sales_advice/SOURCE-GUIDANCE.md).
 
 **Sau review YH-63.** Kiểm lại tám câu cần sửa nghiệp vụ, hai câu cần sửa chữ hoa và 34 câu DEV MR-62. Kiểm cả trường hợp sau khi loại một quyền bị cấm vẫn còn quyền khác hợp lệ, hoặc các dòng đo bị cấm vẫn còn một dòng độc lập được phép dùng. [Task](../research/sales_advice/SOURCE-ELIGIBILITY.md).

@@ -2595,24 +2595,33 @@ PENDING_GUIDANCE = re.compile(
 
 
 def source_ban_followup(valid, notes_by_source, prohibitions, permit_rows, granted, scoped_rows, target, subject,
-                        setup, batch, customer_review):
+                        setup, batch, clearance, customer_review):
     """Resolve the measurement and permission independently after excluding named sources."""
     readings = {row["source_id"] for _, row, _, _ in valid}
     unlisted = prohibitions.keys() - readings - permit_rows.keys()
-    for code in unlisted:
+    references = {}
+    possible_bases = [line[1] for line in valid] + [permit_rows[p] for p in granted if p in permit_rows]
+    for code in sorted(unlisted):
         if not distinct_document_code(code) or review_targets(code, scoped_rows):
             return None
         # A reference on a proposed basis can make the ban relevant. Match the
         # entire code so that a different, hyphenated identifier stays distinct.
         token = re.compile(r"(?<![\w-])" + re.escape(code) + r"(?![\w-])", re.IGNORECASE)
-        for record in [line[1] for line in valid] + [permit_rows[p] for p in granted if p in permit_rows]:
+        for record in possible_bases:
             if any(token.search(record[k]) for k in ("document", "excerpt", "locator")):
-                return None
+                references.setdefault(record["source_id"], []).append(code)
     by_order = {}
+    missing_revision = {}
     for name, orders in prohibitions.items():
         for row in orders:
-            if not all(usable_reference(row[k]) for k in ("revision", "locator")):
+            if not usable_reference(row["locator"]):
                 return None
+            if not usable_reference(row["revision"]):
+                if name not in unlisted:
+                    return None
+                ref = f"{row['source_id']} · {row['document']} · {row['locator']}"
+                missing_revision.setdefault(ref, set()).add(name)
+                continue
             by_order.setdefault((row["source_id"], source_reference(row)), set()).add(name)
     checks = []
     for row, _, notes in notes_by_source:
@@ -2629,18 +2638,29 @@ def source_ban_followup(valid, notes_by_source, prohibitions, permit_rows, grant
             checks.append((source_reference(row), guidance[1] if guidance else match[1],
                            "lấy" if guidance else "kiểm tra"))
 
-    eligible = [line for line in valid if line[1]["source_id"] not in prohibitions]
+    candidates = [line for line in valid if line[1]["source_id"] not in prohibitions]
+    eligible = [line for line in candidates if line[1]["source_id"] not in references]
+    if len(eligible) < len(candidates) and len({line[0] for line in candidates}) > 1:
+        # A reference calls independence into question. It cannot settle a real numerical disagreement.
+        return None
     if any(action == "lấy" for _, _, action in checks) and len(eligible) != 1:
         return None  # The instruction's scope cannot be assigned to one remaining measurement.
     values = {line[0] for line in eligible}
-    permits = sorted(granted.keys() - prohibitions.keys())
+    linked_permits = sorted((granted.keys() - prohibitions.keys()) & references.keys())
+    permits = sorted(granted.keys() - prohibitions.keys() - references.keys())
     if len(values) == 1 and permits and not checks:
+        if linked_permits:
+            customer_review["selected_permit"] = permits[0]
+        if references:
+            customer_review["independent_measurement_basis"] = " và ".join(source_reference(line[1]) for line in eligible)
         return signed_volume_claim(eligible, target, subject, cite_reading=True), [], []
 
     notices, tasks = [], []
     for (issuer, reference), blocked in by_order.items():
         names = " và ".join("quyền " + name if name in permit_rows else name for name in sorted(blocked))
         notices.append(f"{issuer} cấm dùng {names}")
+        if linked_permits and not permits and blocked <= unlisted:
+            continue  # The authority review below cites the order and gives the actionable next step.
         tasks.append(f"loại {names} theo {reference}")
         for name in sorted(blocked & unlisted):
             notices.append(f"Hồ sơ chưa có phiếu mang mã {name}")
@@ -2662,11 +2682,20 @@ def source_ban_followup(valid, notes_by_source, prohibitions, permit_rows, grant
     elif checks:
         task = "giữ dòng " + source_reference(eligible[0][1]) + " để xác minh điều kiện chọn nguồn"
         pending = f"Catalog xác nhận dùng được {eligible[0][1]['source_id']}"
+    elif linked_permits and not permits:
+        notices.append(f"Các dòng đo {available} đã ký và thống nhất" if len(eligible) > 1 else
+                       f"Dòng đo {available} đã ký và đủ căn cứ")
+        task = ""
+        pending = ""
     else:
         notices.append(f"Dòng đo {available} đã ký và đủ căn cứ")
         task = "giữ dòng đo đã ký " + " và ".join(source_reference(line[1]) for line in eligible)
         pending = ""
-    tasks.append(task)
+    if task:
+        tasks.append(task)
+    for ref, codes in missing_revision.items():
+        names = " và ".join(sorted(codes))
+        tasks.append(f"chỉ tra revision của {ref} nếu phải dựa vào lệnh về {names}")
     selected = eligible[0][1]["source_id"] if checks and eligible else "dòng định dùng"
     for reference, document, action in dict.fromkeys(checks):
         notices.append(f"Catalog cần {action} {document} đối với {selected}")
@@ -2678,6 +2707,19 @@ def source_ban_followup(valid, notes_by_source, prohibitions, permit_rows, grant
         basis = f"dòng {selected}" if checks and eligible else "dòng đo được chọn"
         tasks.append(f"khi {basis} đủ căn cứ, dùng {basis} với quyền {source_reference(permit_rows[name])}")
         promise = f"Tôi sẽ báo với quyền {name} khi {pending}"
+    elif linked_permits:
+        options = []
+        for name in linked_permits:
+            codes = references[name]
+            orders = " và ".join(dict.fromkeys(clause_location(row) for code in codes for row in prohibitions[code]))
+            labels = " và ".join(codes)
+            notices.append(f"Quyền {name} có dẫn {labels}")
+            options.append(f"xác minh {source_reference(permit_rows[name])} có căn cứ độc lập với {labels} "
+                           f"theo {orders}")
+        tasks.append(" hoặc ".join(options) + f"; nếu chưa xác nhận được, lấy quyền thay thế {clearance}")
+        if len(values) == 1 and not checks:
+            tasks.append("giá trị đo đã có căn cứ tại " + " và ".join(documented_value(line[1]) for line in eligible))
+        promise = "Tôi sẽ báo khi " + (pending + " và " if pending else "") + "có quyền độc lập đã xác minh hoặc quyền thay thế"
     else:
         replace = bool(prohibitions.keys() & permit_rows.keys())
         right = "quyền thay thế" if replace else "quyền dùng số đúng phạm vi"
@@ -3122,7 +3164,7 @@ def dated_measurement_rows(rows, metric, mark, setup, batch, as_of, target, subj
             customer_review["barred_permits"] = barred_permits
         if not unbound_reviews and (not rejected or only_mass_gaps):
             result = source_ban_followup(valid, controls_notes, prohibitions, permit_rows, grant_reviews, rows,
-                                         target, subject, setup, batch, customer_review)
+                                         target, subject, setup, batch, alternative_grant_scope, customer_review)
             if result is not None:
                 return result
         why = "; ".join(f"{' và '.join(dict.fromkeys(clause_location(r) for r in docs))} cấm dùng {name}"
@@ -3369,6 +3411,11 @@ def dated_volume(q, rows, header, setup, mark, batch, day, records, display_day,
             grants = [g for g in grants if g["source_id"] == customer_review["selected_permit"]]
         claim["source_ids"].extend(g["source_id"] for g in grants)
         claim["text"] += " Số đo đã được mở lại theo " + ", ".join(g["source_id"] for g in grants) + "."
+        if "independent_measurement_basis" in customer_review:
+            permits = " và ".join(source_reference(g) for g in grants)
+            amount = claim["calculation"]
+            claim["_sales_delivery"] = (f"{subject}: {amount['result']} {amount['unit']} theo "
+                                        f"{customer_review['independent_measurement_basis']} và quyền {permits}")
         return [claim], []
     reasons = [reason + "." for reason, _ in issues]
     work = [task for _, task in issues if task]
@@ -4570,6 +4617,11 @@ def advise(data):
               if header else "Khách xác nhận đúng mã và phạm vi sử dụng.")
     actions = [action for _, action in gaps] or [{"role": "sales", "action": "Giải thích quy cách theo đúng phiếu đã dẫn.",
                                                  "resume_condition": resume}]
+    deliveries = [c.pop("_sales_delivery") for c in claims if "_sales_delivery" in c]
+    if deliveries and not gaps:
+        details = ". ".join(dict.fromkeys(deliveries))
+        actions = [dict(role="sales", action="Gửi khách các thông tin đã xác minh. " + details + ".",
+                        resume_condition="Hoàn tất khi Sales báo khách theo căn cứ đã xác minh. " + details + ".")]
     if carton_context:
         reply = carton_reply(carton_context, claims, gaps)
         if needs_packing_list:

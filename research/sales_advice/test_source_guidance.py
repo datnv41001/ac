@@ -114,11 +114,12 @@ class SourceGuidanceTests(unittest.TestCase):
                     result = advise(req)
                     self.assertEqual(result, advise(dict(req, records=req["records"][::-1])))
                     claims = [c for c in result["claims"] if c["calculation"]]
-                    if p in ("equivalent","similar_code","retired_order"):
+                    if p in ("equivalent","similar_code","retired_order","linked_reading"):
                         self.assertEqual(result["decision"], "ANSWER")
                         self.assertEqual(len(claims), 1)
                         self.assertEqual(claims[0]["calculation"]["result"], "634")
-                        self.assertTrue({"JD","TY","EM"} <= set(claims[0]["source_ids"]))
+                        sources = {"TY", "EM"} if p == "linked_reading" else {"JD", "TY", "EM"}
+                        self.assertEqual(set(claims[0]["source_ids"]), sources)
                     else:
                         self.assertEqual(result["decision"], "PARTIAL" if compound and p!="denied" else "HOLD")
                         self.assertFalse(claims)
