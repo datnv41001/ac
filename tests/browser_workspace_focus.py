@@ -8,6 +8,7 @@ import pytest
 from playwright.sync_api import expect, sync_playwright
 
 from agency_fixtures import account, create
+from identity_fixtures import invite_member
 from app.database import get_db
 from app.main import app
 from app.models import WorkTask
@@ -26,6 +27,18 @@ def test_campaign_focus_and_navigation(api):
              "objective": "Nhận yêu cầu báo giá từ nhà thầu phòng thu tại Hà Nội.", "brand_id": brand["id"]}
     campaign = create(api, base + "/campaigns", owner, {**brief, "name": "Ra mắt bộ sưu tập Mộc"})
     empty = create(api, base + "/campaigns", owner, {**brief, "name": "Chiến dịch kế tiếp"})
+    recipient = account(api, "NguoiGiaoBrief")
+    invite_member(api, base, owner["headers"], recipient["headers"], email=recipient["email"],
+                  role="client_viewer", client_id=client_row["id"])
+    for title in ["Bộ nội dung tư vấn phòng thu", "Bài giới thiệu bộ sưu tập Mộc"]:
+        created = create(api, base + "/workforce/briefs", owner, {"campaign_id": campaign["id"],
+                         "recipient_id": recipient["id"], "title": title})
+    submitted = api.put(base + "/workforce/briefs/" + created["id"] + "/submission", headers=recipient["headers"],
+                        json={"objective": brief["objective"], "audience": "Nhà thầu phòng thu",
+                              "offer": "Tấm tiêu âm Mộc", "sources": [{"label": "Quy cách DEV", "excerpt": "Tấm tiêu âm dùng cho phòng thu."}]})
+    assert submitted.is_success, submitted.text
+    create(api, base + "/deliverables", owner, {"campaign_id": campaign["id"],
+           "title": "Bộ câu hỏi tư vấn phòng thu", "content": {"draft": "Tài liệu nội bộ"}})
     plan = api.post(base + "/campaigns/" + campaign["id"] + "/plan", headers=owner["headers"])
     assert plan.status_code == 200
     tasks = plan.json()["tasks"]
@@ -50,7 +63,7 @@ def test_campaign_focus_and_navigation(api):
         page.get_by_role("button",name="1 nhiệm vụ cần xử lý").click()
         expect(page.locator(".needs-attention summary")).to_be_focused()
         page.get_by_role("button",name="1 bản giao chờ QA hoặc cần sửa").click()
-        expect(page.locator("#command-outcomes li").first).to_be_focused()
+        expect(page.locator("#command-outcomes li").filter(has_text=asset["title"])).to_be_focused()
         page.locator(".background-work > summary").focus()
         page.keyboard.press("Enter")
         expect(page.locator("#command-runs")).to_be_visible()
@@ -86,6 +99,36 @@ def test_campaign_focus_and_navigation(api):
             page.locator(f".sidebar [data-route={route}]").click()
             expect(page.locator("body")).to_have_attribute("data-screen",route)
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            surfaces = {"campaigns":"#campaigns-list", "workforce":".team-overview",
+                        "reviews":"#review-panel", "deliverables":"#deliverables-list"}
+            if route in surfaces:
+                surface = page.locator(surfaces[route])
+                expect(surface.locator(".workspace-distribution")).to_be_visible()
+                expect(surface.locator("figcaption strong")).to_have_text("1" if route == "reviews" else "2")
+                for theme in ["dark","light"]:
+                    page.locator("#account-trigger").click()
+                    page.locator("#theme-mode").select_option(theme)
+                    page.keyboard.press("Escape")
+                    expect(page.locator("html")).to_have_attribute("data-theme",theme)
+                    audit = contrast(page, surfaces[route] + " .workspace-distribution", route)
+                    assert not audit["failed"], audit
+                    if evidence:
+                        page.mouse.move(0,0)
+                        page.screenshot(path=str(Path(evidence) / f"{route}-{theme}.png"))
+                page.set_viewport_size({"width":390,"height":844})
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), route
+                page.set_viewport_size({"width":1440,"height":960})
+                if route == "reviews":
+                    surface.get_by_role("button",name="Nội dung giới thiệu tấm gỗ Mộc",exact=False).click()
+                    expect(surface.get_by_label("Bản làm việc",exact=True)).to_have_value(asset["id"])
+                if route == "workforce":
+                    surface.get_by_role("button",name="Bài giới thiệu bộ sưu tập Mộc",exact=False).click()
+                    expect(page.locator("#workforce-panel details[open] > summary").last).to_contain_text("Đã nhận brief")
+                if route == "campaigns":
+                    page.locator("#engine-select").select_option(campaign["id"])
+                    jump = page.locator(".engine-nav").get_by_role("button",name="Kế hoạch",exact=True)
+                    jump.click()
+                    expect(jump).to_have_attribute("aria-current","location")
             if evidence:
                 page.screenshot(path=str(Path(evidence) / f"screen-{route}.png"))
         page.locator(".sidebar [data-route=campaigns]").click()

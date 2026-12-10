@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="/static/catalog.css">
   <link rel="stylesheet" href="/static/design-system.css">
   <script src="/static/screens.js" defer></script>
+  <script src="/static/workspace-status.js" defer></script>
   <script src="/static/command-center.js" defer></script>
   <link rel="stylesheet" href="/static/campaign-lab.css">
   <script src="/static/campaign-lab.js" defer></script>
@@ -178,7 +179,7 @@
           <div id="lab-results"></div>
         </section>
         <div data-screen="deliverables" class="section-head"><div><h2>Bản giao</h2></div></div>
-        <div data-screen="deliverables" class="two-col"><div class="panel"><h4>Yêu cầu thực thi bên ngoài</h4><p>Thiết kế để yêu cầu duyệt trước khi đăng bài, gửi email, thay đổi ngân sách. Gọi API thực tế chưa được bật.</p><div id="actions-list" class="empty">Chưa có yêu cầu hành động.</div></div><div class="panel"><h4>Tài liệu bàn giao</h4><p>Các bản nháp và kết quả AI cần được kiểm duyệt trước khi sử dụng.</p><div id="deliverables-list" class="empty">Chưa có tài liệu.</div></div></div>
+        <div data-screen="deliverables" class="delivery-layout"><section class="panel"><h3>Tài liệu bàn giao</h3><div id="deliverables-list" class="empty">Chưa có tài liệu.</div></section><section class="panel"><h3>Yêu cầu thực thi bên ngoài</h3><div id="actions-list" class="empty">Chưa có yêu cầu hành động.</div><details><summary>Phạm vi thực thi</summary><p>Đăng bài, gửi email và thay đổi ngân sách cần được duyệt. Gọi API thực tế chưa được bật.</p></details></section></div>
       </section>
       <section id="onboarding" data-screen="account" class="section-panel hidden">
         <h3 id="entry-title">Tài khoản của bạn</h3>

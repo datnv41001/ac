@@ -197,6 +197,20 @@ function createWorkforce(root, api, notify, onActivity=()=>{}) {
     const keepOpen=expanded ?? root.querySelector("details")?.open;
     root.replaceChildren();
     if(external&&!briefs.length)return;
+    const briefLinks=new Map();
+    if (!external) {
+      const overview=node(root,'section'); overview.className='panel team-overview';
+      node(overview,'h2','Đội ngũ AI');
+      showWorkspaceDistribution(overview,'Brief của đội',briefs.map(b=>b.submitted?'Đã nhận brief':'Chờ brief'));
+      overview.prepend(overview.querySelector('h2'));
+      if (!briefs.length) node(overview,'p','Chưa có brief được giao.');
+      for (const b of briefs) {
+        const jump=node(overview,'button',b.title); jump.type='button'; jump.className='workspace-row-link';
+        const badge=node(jump,'span',b.submitted?'Đã nhận brief':'Chờ brief');
+        badge.className='state-chip'; badge.dataset.tone=workspaceTone(badge.textContent);
+        briefLinks.set(b.id,jump);
+      }
+    }
     const box=node(root,'details');box.className='panel';box.open=Boolean(keepOpen);
     node(box,'summary',external?'Brief Marketing của bạn':'Điều phối Marketing AI');
     if(mode==='inhouse' && ['owner','admin','editor'].includes(role)){
@@ -248,6 +262,8 @@ function createWorkforce(root, api, notify, onActivity=()=>{}) {
     }
     for(const b of briefs) {
       const row=node(box,'details');node(row,'summary',b.title+(b.submitted?' · Đã nhận brief':' · Chờ brief'));
+      const jump=briefLinks.get(b.id);
+      if (jump) jump.onclick=()=>{box.open=true;row.open=true;row.querySelector('summary').focus();};
       if(external&&!b.submitted) {
         taskIntentForm(row,{},async intent=>{await api(base+'/briefs/'+b.id+'/task-submission','PUT',intent);await reload();},
           {title:'Yêu cầu cho AI Director',button:'Gửi yêu cầu cho đội Marketing'});

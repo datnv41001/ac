@@ -107,7 +107,13 @@
     const tenant = state.tenantId;
     const generation = workspaceGeneration;
     const data = await api(tenantPath('operations'));
-    if (workspaceGeneration !== generation || state.tenantId !== tenant || !data.available) return;
+    if (workspaceGeneration !== generation || state.tenantId !== tenant) return;
+    if (!data.available) {
+      $('operations-month').textContent='Môi trường này chưa cung cấp số liệu điều hành agency.';
+      $('operations-values').replaceChildren();
+      $('operations-panel').classList.remove('hidden');
+      return;
+    }
     $('operations-month').textContent = 'Kỳ UTC ' + data.month + (data.enabled ? ' · Đang điều phối' : ' · Chưa bật pool');
     const labels = {'Hạn mức (micro-USD)':data.ceiling ?? 'Chưa thiết lập','Đang giữ (micro-USD)':data.held,
       'Đã ghi chi (micro-USD)':data.spent,'Lượt xử lý':data.attempts,'Đang xử lý':data.active};
@@ -350,11 +356,16 @@
       const query=new URLSearchParams({brand:c.brand_id,campaign:c.id});
       return `<div class="item campaign-entry">
         <div><a class="campaign-name" href="#/overview?${esc(query.toString())}">${esc(c.name)}</a><small>${esc(c.objective)}</small></div>
-        <div class="item-actions"><span class="state-chip">${esc(campaignStatus[c.status] || c.status)}</span>
+        <div class="item-actions"><span class="state-chip" data-tone="${workspaceTone(campaignStatus[c.status])}">${esc(campaignStatus[c.status] || c.status)}</span>
           <button class="small secondary ${state.readOnly ? 'hidden' : ''}" data-action="plan" data-id="${esc(c.id)}">Phân rã việc</button></div></div>`;
     }).join('') : '<div class="empty">Chưa có chiến dịch.</div>';
     $('actions-list').innerHTML = actions.length ? actions.map(a=>`<div class="item"><div><strong>${esc(a.action_kind)}</strong><small>${esc(a.state)} · ${esc(a.id.slice(0,8))}</small></div><span class="tag">${esc(a.state)}</span></div>`).join('') : '<div class="empty">Chưa có yêu cầu hành động.</div>';
-    $('deliverables-list').innerHTML = deliverables.length ? deliverables.map(a=>`<div class="item"><div><strong>${esc(a.title)}</strong><small>${esc(a.id.slice(0,8))}</small></div><span class="tag">${esc(deliverableStage(a))}</span></div>`).join('') : '<div class="empty">Chưa có tài liệu.</div>';
+    $('deliverables-list').innerHTML = deliverables.length ? deliverables.map(a=>{
+      const stage=deliverableStage(a);
+      return `<div class="item"><div><strong>${esc(a.title)}</strong><small>${esc(state.campaigns.find(c=>c.id===a.campaign_id)?.name || a.id.slice(0,8))}</small></div><span class="state-chip" data-tone="${workspaceTone(stage)}">${esc(stage)}</span></div>`;
+    }).join('') : '<div class="empty">Chưa có tài liệu.</div>';
+    if (deliverables.length) showWorkspaceDistribution($('deliverables-list'),'Tài liệu theo trạng thái',deliverables.map(deliverableStage));
+    if (state.campaigns.length) showWorkspaceDistribution($('campaigns-list'),'Chiến dịch theo trạng thái',state.campaigns.map(c=>campaignStatus[c.status] || c.status));
   };
   function clearWorkspacePresentation() {
     workspaceGeneration++;

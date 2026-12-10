@@ -294,7 +294,12 @@ function createCampaignEngine(api) {
       section.tabIndex=-1;
       section.setAttribute('aria-label',name);
       jump.setAttribute('aria-controls',section.id);
-      jump.onclick=()=>section.focus();
+      if(key==='overview')jump.setAttribute('aria-current','location');
+      jump.onclick=()=>{
+        nav.querySelector('[aria-current]')?.removeAttribute('aria-current');
+        jump.setAttribute('aria-current','location');
+        section.focus();
+      };
     }
     const reload=add(board,'button','Tải lại trạng thái','secondary');reload.type='button';reload.onclick=load;
   }
