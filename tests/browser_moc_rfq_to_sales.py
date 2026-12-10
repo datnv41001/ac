@@ -126,5 +126,13 @@ def test_click_to_sales(api, workforce, monkeypatch, layout, qty, area, days, wi
                     "occurred_at":record["occurred_at"], "required_date":row["required_date"],
                     "sales_state":row["state"], "visible_card":card.inner_text()}
                 (out / (layout+".json")).write_bytes(json.dumps(receipt,ensure_ascii=False,indent=2).encode())
+            if layout == "specification":
+                page.evaluate("location.hash='/campaigns'")
+                page.locator("#engine-select").select_option(plan["campaign_id"])
+                bars = page.locator("#engine-dashboard .funnel-bar")
+                expect(bars).to_have_count(5)
+                expect(bars.first).to_have_attribute("max","1")
+                expect(bars.first).to_have_attribute("value","1")
+                expect(bars.last).to_have_attribute("value","0")
         finally:
             browser.close()

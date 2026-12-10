@@ -34,6 +34,7 @@
   <script src="/static/recipients.js" defer></script>
   <script src="/static/reviews.js" defer></script>
   <link rel="stylesheet" href="/static/review-evidence.css">
+  <link rel="stylesheet" href="/static/workspace-focus.css">
   <script src="/static/app.js" defer></script>
 </head>
 <body>
@@ -62,6 +63,7 @@
         <button type="button" class="icon-button secondary" id="menu-toggle" aria-label="Mở điều hướng" aria-expanded="false" aria-controls="workspace-sidebar"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#menu"/></svg></button>
         <b class="top-brand">AMC</b>
         <button type="button" class="context-trigger secondary" id="scope-trigger" popovertarget="scope-menu" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#workspace"/></svg><span id="scope-label">Không gian làm việc</span><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#chevron"/></svg></button>
+        <span id="workspace-location" hidden></span>
         <div id="scope-menu" class="tool-popover" popover>
           <h3>Phạm vi làm việc</h3>
           <label id="workspace-choice">Không gian làm việc<select id="workspace-select"></select></label>
@@ -108,13 +110,6 @@
           <div><h2 id="command-title">Trung tâm điều hành</h2><p id="command-client-total"></p></div>
           <button type="button" class="secondary" id="command-refresh">Cập nhật</button>
         </header>
-        <div class="scope-heading"><h3>Toàn workspace</h3></div>
-        <div class="command-totals" aria-label="Tổng hợp trong workspace">
-          <div class="metric"><span>Chiến dịch</span><strong id="command-campaign-count">—</strong></div>
-          <div class="metric"><span>Bản giao</span><strong id="command-deliverable-count">—</strong></div>
-          <div class="metric"><span>Chờ QA</span><strong id="command-review-count">—</strong></div>
-          <div class="metric"><span>Đã qua QA</span><strong id="command-approved-count">—</strong></div>
-        </div>
         <section class="command-hero" aria-labelledby="progress-heading"><div class="hero-head">
           <div><h3 id="progress-heading">Kế hoạch Marketing</h3><p id="command-scope"></p></div>
           <label for="command-campaign">Chiến dịch theo dõi<select id="command-campaign"></select></label>
@@ -124,11 +119,21 @@
           <div class="hero-action"><a id="command-new-link" href="#campaign-form">Tạo chiến dịch</a><a id="command-plan-link" href="#campaigns-list">Mở kế hoạch chiến dịch</a></div>
         </section>
         <div id="command-status" role="status" aria-live="polite"></div>
-        <div class="scope-heading"><h3>Trong chiến dịch</h3><span id="campaign-caption"></span></div><div class="command-columns"><section class="command-card"><h3>Bộ phận phụ trách</h3><ul id="command-departments"></ul></section>
+        <div class="scope-heading"><h3>Trong chiến dịch</h3><span id="campaign-caption"></span></div>
+        <div class="command-columns"><section class="command-card decision-card"><h3>Việc cần xem</h3><ul id="command-decisions"></ul></section>
+          <section class="command-card task-distribution"><h3>Phân bổ nhiệm vụ</h3><div id="command-distribution"></div></section>
           <section class="command-card"><h3>Hàng đợi công việc</h3><ul id="command-tasks"></ul></section>
           <section class="command-card"><h3>Kết quả bàn giao</h3><ul id="command-outcomes"></ul></section>
-          <section class="command-card"><h3>Thực thi AI</h3><ul id="command-runs"></ul><details class="capability-list"><summary>Workflow đã triển khai</summary><ul id="command-capabilities"></ul></details></section></div>
-        <section class="business-results"><h3>Kết quả kinh doanh</h3><p>Chưa có nguồn đo lead, doanh thu hoặc chuyển đổi cho chiến dịch.</p></section>
+          <section class="command-card"><h3>Bộ phận phụ trách</h3><ul id="command-departments"></ul></section>
+          <details class="command-card background-work"><summary>Hoạt động nền của AI</summary><ul id="command-runs"></ul><details class="capability-list"><summary>Workflow đã triển khai</summary><ul id="command-capabilities"></ul></details></details></div>
+        <div class="scope-heading"><h3>Toàn workspace</h3></div>
+        <div class="command-totals" aria-label="Tổng hợp trong workspace">
+          <div class="metric"><span>Chiến dịch</span><strong id="command-campaign-count">—</strong></div>
+          <div class="metric"><span>Bản giao</span><strong id="command-deliverable-count">—</strong></div>
+          <div class="metric"><span>Chờ QA</span><strong id="command-review-count">—</strong></div>
+          <div class="metric"><span>Đã qua QA</span><strong id="command-approved-count">—</strong></div>
+        </div>
+        <details class="business-results"><summary>Kết quả kinh doanh</summary><p>Chưa có nguồn đo lead, doanh thu hoặc chuyển đổi cho chiến dịch.</p></details>
       </section>
         <section id="knowledge-panel" data-screen="knowledge" class="knowledge hidden" aria-labelledby="knowledge-title">
           <header class="knowledge-heading"><div><p id="knowledge-org"></p><h2 id="knowledge-title" tabindex="-1">Hồ sơ doanh nghiệp</h2></div><span id="knowledge-progress"></span></header>

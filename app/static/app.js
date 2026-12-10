@@ -345,7 +345,14 @@
     campaignLab.scope(state.tenantId, state.readOnly ? [] : state.campaigns);
     campaignEngine.scope(state.tenantId, state.role, state.readOnly ? [] : state.campaigns, state.userId);
     campaignDesk.scope(state.tenantId,state.role,state.campaigns,state.userId);
-    $('campaigns-list').innerHTML = state.campaigns.length ? state.campaigns.map(c=>`<div class="item"><div><strong>${esc(c.name)}</strong><small>${esc(c.objective)} · ${esc(c.status)}</small></div><div class="item-actions ${state.readOnly ? 'hidden' : ''}"><button class="small secondary" data-action="plan" data-id="${esc(c.id)}">Phân rã việc</button></div></div>`).join('') : '<div class="empty">Chưa có chiến dịch.</div>';
+    const campaignStatus = {draft:'Nháp', planned:'Đã lập kế hoạch', active:'Đang triển khai', completed:'Hoàn tất'};
+    $('campaigns-list').innerHTML = state.campaigns.length ? state.campaigns.map(c=>{
+      const query=new URLSearchParams({brand:c.brand_id,campaign:c.id});
+      return `<div class="item campaign-entry">
+        <div><a class="campaign-name" href="#/overview?${esc(query.toString())}">${esc(c.name)}</a><small>${esc(c.objective)}</small></div>
+        <div class="item-actions"><span class="state-chip">${esc(campaignStatus[c.status] || c.status)}</span>
+          <button class="small secondary ${state.readOnly ? 'hidden' : ''}" data-action="plan" data-id="${esc(c.id)}">Phân rã việc</button></div></div>`;
+    }).join('') : '<div class="empty">Chưa có chiến dịch.</div>';
     $('actions-list').innerHTML = actions.length ? actions.map(a=>`<div class="item"><div><strong>${esc(a.action_kind)}</strong><small>${esc(a.state)} · ${esc(a.id.slice(0,8))}</small></div><span class="tag">${esc(a.state)}</span></div>`).join('') : '<div class="empty">Chưa có yêu cầu hành động.</div>';
     $('deliverables-list').innerHTML = deliverables.length ? deliverables.map(a=>`<div class="item"><div><strong>${esc(a.title)}</strong><small>${esc(a.id.slice(0,8))}</small></div><span class="tag">${esc(deliverableStage(a))}</span></div>`).join('') : '<div class="empty">Chưa có tài liệu.</div>';
   };

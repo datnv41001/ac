@@ -40,6 +40,8 @@ function createWorkspaceScreens(onHistoryScope) {
     document.body.dataset.screen = view;
     const title=document.querySelector('a[data-route="'+view+'"]')?.getAttribute('aria-label');
     document.title=(title ? title+' · ' : '')+'AMC';
+    el('workspace-location').textContent=title || '';
+    el('workspace-location').hidden=!title;
     for(const pane of document.querySelectorAll('[data-screen]:not(body)')){
       const notice=revoked && pane.id==='knowledge-panel';
       pane.classList.toggle('screen-off',pane.dataset.screen!==view && !notice);
@@ -82,6 +84,8 @@ function createWorkspaceScreens(onHistoryScope) {
     el('toolbar-brand').replaceChildren(); el('toolbar-brand-choice').hidden=true;
     document.querySelectorAll('.screen-off').forEach(p=>p.classList.remove('screen-off'));
     document.title='AMC | AI Marketing Company';
+    el('workspace-location').hidden=true;
+    el('workspace-location').textContent='';
     for(const link of document.querySelectorAll('a[data-route]')){
       link.setAttribute('href','#/'+link.dataset.route);
       link.removeAttribute('aria-current');

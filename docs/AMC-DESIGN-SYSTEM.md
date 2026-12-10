@@ -25,6 +25,8 @@ Job `compose-browser` chạy Chromium trên PostgreSQL ở 1440, 1280, 820, 390 
 
 ## Mục tiêu của từng màn hình
 
+Trong Tổng quan, đặt mục tiêu và tiến độ của một chiến dịch trước số tổng của workspace. Mục “Việc cần xem” dẫn tới nhiệm vụ vướng hoặc bản giao cần duyệt. Biểu đồ dùng mẫu số của chiến dịch đang chọn. Hoạt động nền của AI mở theo yêu cầu. Ở trang Chiến dịch, các thanh trong phễu RFQ dùng số lượt gửi hợp lệ của kế hoạch làm mẫu số. Trang quản trị dùng cùng màu, chữ và khoảng cách với phần nghiệp vụ. Landing xuất cho khách dùng stylesheet riêng.
+
 Mỗi màn hình cần trả lời người dùng đang ở tổ chức nào, dữ liệu thuộc phạm vi nào và thao tác tiếp theo dẫn tới đâu. Đặt tiêu đề và hành động chính trước các công cụ phụ. Với quy trình dài, người dùng có thể rời đi, tải lại và trở về đúng ngữ cảnh theo hợp đồng dữ liệu của tính năng. Chỉ thêm nhãn, mô tả hoặc biểu tượng khi chúng hỗ trợ quyết định hoặc thao tác cụ thể.
 
 | Thành phần | Quy tắc triển khai |

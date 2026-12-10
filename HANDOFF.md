@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**10/12/2026 · Workspace chiến dịch, bản DEV.** Người phụ trách nhìn thấy mục tiêu, tiến độ, nhiệm vụ vướng và bản giao chờ xử lý trên Tổng quan. Chọn tên chiến dịch để mở đúng phạm vi; mở hoạt động nền khi cần. Biểu đồ sử dụng dữ liệu API của phiên hiện hành. Bước tiếp theo là để người dùng thử tìm việc cần quyết qua giao diện. [Phạm vi, phép thử và ảnh](docs/evaluation/workspace-focus.md).
+
 **10/12/2026 · Landing Mộc chốt PASS_DEV tại `2e633f12`.** Reviewer đóng 3/3 finding của `37f601ac`. Trong Chromium/SQLite, 3/3 lượt bấm gửi từ ba bố cục đến đúng inbox Sales sau phân công qua giao diện. Thẻ hiển thị ba câu trả lời, ngày lịch và consent lúc gửi. Bước nghiệp vụ đề xuất là cho Sales dùng một phiếu RFQ để lập nháp phản hồi, kiểm căn cứ về giá và ghi phần phải hỏi lại. H801 giữ WORK_ORDER_PENDING, chưa thử tại quầy. Business-accepted Marketing Work Units = 0. [Chi tiết nghiệm thu và bằng chứng từng lượt](docs/evaluation/moc-rfq/README.md).
 
 **10/12/2026 · Landing Mộc, nhánh nghiên cứu.** Ba bố cục tùy chọn trong Landing Studio dùng chung copy, SEO và form của plan. RFQ MOC-12 đi từ form đến inbox Sales trên SQLite tổng hợp. Brief, nguồn, bằng chứng, giới hạn và cách mở trang ở [AMC-LANDING-MOC-01](docs/evaluation/moc-rfq/README.md). Chờ review. H801 giữ WORK_ORDER_PENDING.

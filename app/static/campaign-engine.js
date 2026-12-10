@@ -247,7 +247,15 @@ function createCampaignEngine(api) {
       add(section,'p','Trong vòng đời kế hoạch này. Mỗi hồ sơ được tính một lần ở từng bước đã đạt.');
       for(const [key,name] of [['valid_submissions','Lượt gửi hợp lệ'],['qualified_rfqs','RFQ đã đủ điều kiện'],
         ['sales_accepted','Sales đã tiếp nhận'],['quotes_issued','Báo giá đã phát hành'],['orders','Đơn từng ghi nhận']]){
-        line(section,name,'',String(intake[key]));
+        const count=intake[key], total=intake.valid_submissions;
+        const body=line(section,name,'',Number.isInteger(count) ? String(count) : 'Chưa đo');
+        if (Number.isInteger(total) && total>0 && Number.isInteger(count) && count>=0 && count<=total) {
+          const bar=add(body,'progress',null,'funnel-bar');
+          bar.max=total;
+          bar.value=count;
+          bar.setAttribute('aria-label',name);
+          bar.setAttribute('aria-valuetext',count+' trên '+total+' lượt gửi hợp lệ');
+        }
       }
       line(section,'Doanh thu xác nhận hiện tại','Sau hoàn tiền và hủy · sandbox',money(intake.confirmed_revenue_vnd));
       line(section,'Đang tư vấn','Trạng thái hiện tại',String(intake.current_states.consulting||0));
