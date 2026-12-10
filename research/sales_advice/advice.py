@@ -5407,16 +5407,24 @@ def signed_dossier(rows, records, setup, mark, batch, day, target, subject):
                      f"Lấy bản đính chính hoặc quyền khác xác nhận được quyền cho {subject}, cấp{after}{excluded}")
                 authority_followups.append(f"Catalog xác minh được quyền bao phủ {day} "
                                            "bằng bản đính chính hoặc quyền khác hợp lệ")
+    customer_followup = "Tôi sẽ báo khi Catalog xác minh xong phần còn thiếu cho đúng ngày và vạch."
     target_review = bool(stop_pair and stop_pair[2] == "trace_target")
     if target_review:
         plain, restricted, _ = stop_pair
         a, b = plain["source_id"], restricted["source_id"]
         inquiries = []
-        if norm(plain["document"]) != norm(restricted["document"]):
+        conditional_revision = ""
+        different_books = norm(plain["document"]) != norm(restricted["document"])
+        if different_books:
             inquiries.append(f"xác minh {restricted['document']} và {plain['document']} ghi cùng một quyền hay hai quyền riêng")
         if norm(plain["revision"]) != norm(restricted["revision"]):
-            inquiries.append(f"tra quan hệ thay thế giữa {restricted['revision']} và {plain['revision']} "
-                             f"và hiệu lực của từng điều khoản cho {day}")
+            revision_check = (f"tra quan hệ thay thế giữa {restricted['revision']} và {plain['revision']} "
+                              f"và hiệu lực của từng điều khoản cho {day}")
+            if different_books:
+                conditional_revision = (f"Chỉ khi hai sổ ghi cùng một quyền hoặc có dẫn chiếu liên quan tới {a} "
+                                        f"mới {revision_check}. ")
+            else:
+                inquiries.append(revision_check)
         interval = GRANT_LINE_RANGE.fullmatch(norm(restricted["locator"]))
         if interval:
             if not 0 < int(interval[2]) <= int(interval[3]) or (interval[1] and not int(interval[1])):
@@ -5427,10 +5435,16 @@ def signed_dossier(rows, records, setup, mark, batch, day, target, subject):
         inquiry = ", đồng thời ".join(inquiries)
         need(f"chưa rõ lệnh {b} có dừng quyền {a} hay không",
              f"Đối chiếu bản gốc {source_reference(restricted)} với {source_reference(plain)} để {inquiry}. "
-             f"Nếu {a} còn hiệu lực riêng cho {subject}, dùng {a}. Chỉ khi {a} cũng bị dừng hoặc chưa xác thực được, "
+             f"Nếu {a} còn hiệu lực riêng cho {subject}, dùng {a}. {conditional_revision}"
+             f"Chỉ khi {a} cũng bị dừng hoặc chưa xác thực được, "
              f"lấy văn bản mở lại hoặc quyền thay đúng phạm vi cho {day}, cấp sau {stop['source_id']} {stop_text[1]}")
-        authority_followups.append(f"Catalog đối chiếu lệnh {b} với quyền {a} để {inquiry} "
-                                   f"và xác nhận quyền báo số cho {day}")
+        if conditional_revision:
+            customer_followup = (f"Catalog sẽ kiểm xem lệnh {b} trong {restricted['document']} có ràng buộc "
+                                 f"quyền {a} trong {plain['document']} hay không. {conditional_revision}"
+                                 f"Tôi chỉ báo khi Catalog xác nhận quyền cho {day}.")
+        else:
+            authority_followups.append(f"Catalog đối chiếu lệnh {b} với quyền {a} để {inquiry} "
+                                       f"và xác nhận quyền báo số cho {day}")
     elif stop_pair and stop_pair[2] == "unlocated":
         plain, restricted, _ = stop_pair
         a, b = plain["source_id"], restricted["source_id"]
@@ -5471,10 +5485,9 @@ def signed_dossier(rows, records, setup, mark, batch, day, target, subject):
     independent_line_can_supply = not readings
     disputed = False
     alternative_journal = ""
-    customer_followup = "Tôi sẽ báo khi Catalog xác minh xong phần còn thiếu cho đúng ngày và vạch."
     if authority_followups:
         customer_followup = "Tôi chỉ báo khi " + " và ".join(authority_followups) + "."
-    elif stop_pair:
+    elif stop_pair and not target_review:
         customer_followup = (f"Tôi sẽ nhờ Catalog kiểm bản gốc để biết {a} còn hiệu lực riêng hay cũng bị dừng theo {b}. "
                              "Nếu quyền cũng bị dừng, cần thông báo mở lại hoặc quyền thay thế cho ngày hỏi.")
     if primary:
@@ -5545,6 +5558,9 @@ def signed_dossier(rows, records, setup, mark, batch, day, target, subject):
                      f"Tra {missing} thực tế của dòng dung tích đã ký {source_reference(counter)}; nếu vẫn thiếu, xin kết luận bằng văn bản theo {directive['source_id']} cho phép dùng nhật ký độc lập")
             if result and result[0] != check[0]:
                 disputed = True
+                if target_review:
+                    customer_followup = (customer_followup.rstrip(".") + " và đối soát hai dòng ký "
+                                         f"{primary['source_id']}/{counter['source_id']} một lần, chốt số được dùng.")
                 reconcile = signed_reconciliation([primary,counter], conditional=True,
                                                  difference_ml=fmt(abs(result[0]-check[0])/SCALES["ml"][1]))
                 need("hai dòng ký có số khác nhau", "Khi cả hai dòng đủ truy vết, đúng phạm vi và còn lệch sau quy đổi, " + reconcile)
