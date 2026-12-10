@@ -2,6 +2,7 @@
 
 1. **Mục tiêu.** Ai giao việc, AMC đảm nhiệm bước nào, ai dùng đầu ra và tiêu chí chấp nhận là gì?
 2. **Trước thay đổi.** Mô tả hành vi quan sát được, bằng chứng ban đầu và ảnh hưởng.
+   Với việc xuyên phòng, ghi thứ tự workflow và người nhận ở mỗi lần chuyển. Liên kết [phiếu ngữ cảnh](../docs/AMC-WORK-ORDER.md) nếu đã có. Trong task hiện hữu, nêu ca đủ căn cứ, ca phải dừng hoặc trả một phần và tiêu chí phân biệt hai ca.
 3. **Base.** Nhánh, SHA đầy đủ, schema hoặc hợp đồng liên quan.
 4. **Phương án.** Lý do chọn, phương án đã thử hoặc loại, trade-off và điều có thể làm thay đổi quyết định.
 5. **Nguồn đã dùng.** Link nguồn trong/ngoài repo, ngày, phiên bản và quyền dùng lại nếu áp dụng.
@@ -13,6 +14,7 @@
 8. **Chưa hiện thực.** Nêu phần còn mở trong phạm vi và dependency.
 9. **Kiểm thử thực tế.** Lệnh tái lập, môi trường, fixture, đạt/trượt/skip, nguyên nhân và artifact. Giữ kết quả lần đầu khi sửa lỗi.
 10. **Đầu ra nghiệp vụ.** Link bản giao, revision, quyết định của người nhận và số đo chất lượng, công sức, thời gian, chi phí so với baseline. Ghi rõ chỉ số chưa đo và phép thử tiếp theo. [Chuẩn nghiệm thu](../docs/PRODUCT_MISSION.md)
+    Khi đề xuất bán dịch vụ, ghi khách cần mua việc gì, tín hiệu sử dụng hoặc trả tiền nào đã quan sát được và khoản nào còn là giả thuyết.
 11. **Hạn chế, rủi ro, rollback.** Dữ liệu, quyền hạn và lịch sử bị ảnh hưởng, cách phục hồi và cách xác nhận sau phục hồi.
 12. **Tài liệu.** Mục có trách nhiệm trong HANDOFF, ADR, đặc tả, runbook, nguồn hoặc báo cáo đã cập nhật cùng PR.
 

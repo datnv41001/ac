@@ -1,0 +1,30 @@
+{
+  "id": "DEMO-AGENCY-STRATEGY",
+  "mode": "agency",
+  "beneficiary": "Account phụ trách một nhãn hàng và người duyệt kế hoạch quý",
+  "job": "Chọn phân khúc ưu tiên cho một chiến dịch thử khi có hai cách giải thích về việc người mua chưa yêu cầu báo giá.",
+  "deliverable": "Brief đã làm rõ, bảng chứng cứ cho hai giả thuyết, đề xuất chiến lược có điều kiện đổi hướng và phiếu quyết định kế hoạch.",
+  "acceptance": "Account truy được từng claim về nguồn đúng client/brand. Người duyệt nhìn được lựa chọn, phương án thay thế và bằng chứng cần bổ sung. Khi chưa có primary KPI được duyệt, giữ đề xuất đo riêng.",
+  "value_hypothesis": "Giảm giờ Account và Strategist sửa bản đề xuất trước khi khách có thể quyết định. Đối soát giờ và phí dịch vụ của hợp đồng riêng với ngân sách media.",
+  "workflows": [
+    {"workflow":"WF-01","lead_role":"ai-business-development","deliver":"Brief về quyết định quý, phạm vi dịch vụ và số vòng sửa đề xuất.","to":"Account và người duyệt phía khách","ready_when":"Hai bên xác nhận phạm vi, người nhận và quyền dùng nguồn."},
+    {"workflow":"WF-02","lead_role":"ai-brand-strategist","deliver":"Bộ nguồn brand có quyền sử dụng và revision.","to":"Research","ready_when":"Đã tách nguồn của client khác và dữ kiện quá hạn."},
+    {"workflow":"WF-03","lead_role":"ai-market-researcher","deliver":"Hai giả thuyết về lý do chưa yêu cầu báo giá và chứng cứ phân biệt.","to":"Strategist","ready_when":"Mỗi quan sát có nguồn, qualifier và câu hỏi có thể đổi quyết định."},
+    {"workflow":"WF-04","lead_role":"ai-marketing-strategist","deliver":"Đề xuất phân khúc, định vị, CTA và điều kiện đổi hướng.","to":"Người duyệt Marketing phía khách","ready_when":"Người nhận chọn được một nhánh; phép đo chưa duyệt ở trạng thái đề xuất.",
+      "on_blocked":{
+        "owner_role":"ai-market-researcher",
+        "resolve":"Research tìm bằng chứng đúng client phân biệt vướng chi phí đơn hàng với vướng điều kiện kỹ thuật. Nếu còn mơ hồ, trả câu hỏi cụ thể về cho Account xác nhận.",
+        "continue_with":"Strategist giao hai CTA có điều kiện. Account có thể trình phương án cho khách; quyết định chọn phân khúc và chi media chờ căn cứ và người duyệt."
+      }},
+    {"workflow":"WF-06","lead_role":"ai-resource-project-manager","deliver":"Workback cho phương án đã chọn.","to":"Campaign owner","ready_when":"Có owner, deadline, dependency và quyết định cần duyệt trước phân phối."},
+    {"workflow":"WF-18","lead_role":"ai-marketing-data-analyst","deliver":"Khi kỳ đóng và có nguồn, báo cáo phân khúc và RFQ.","to":"Account","ready_when":"KPI có contract, phần thiếu dữ liệu và giới hạn attribution hiển thị."},
+    {"workflow":"WF-23","lead_role":"ai-cost-capacity-analyst","deliver":"Bàn giao kỳ gồm công sửa, chi phí giao, phí dịch vụ và việc tiếp theo.","to":"Finance và Account Director","ready_when":"Đối soát phí dịch vụ riêng với ngân sách media. Thiếu chứng từ thì giữ chưa đo."}
+  ],
+  "scope": "Agency và brand giả định, chưa có SOW thật",
+  "need_receipt": null,
+  "source_revision": null,
+  "use_window": null,
+  "acceptance_owner": null,
+  "budget_approval": null,
+  "baseline_observation": null
+}

@@ -12,14 +12,22 @@ class Refused(ValueError):
     pass
 
 
+class ReviewerDenied(Refused):
+    """The reviewer of this edition no longer holds the scoped QA grant."""
+
+
 def require(condition, reason):
     if not condition:
         raise Refused(reason)
 
 
-def check_actor(actor, role, scope, grants):
+def has_role(actor, role, scope, grants):
     grant = grants.get(actor, {})
-    require(role in grant.get("roles", ()) and grant.get("scope") == scope, "role_denied")
+    return role in grant.get("roles", ()) and grant.get("scope") == scope
+
+
+def check_actor(actor, role, scope, grants):
+    require(has_role(actor, role, scope, grants), "role_denied")
 
 
 def supported_copy(text, advice):
@@ -118,9 +126,17 @@ class ReviewDesk:
         return self.approval
 
     def receive(self, draft, catalog, scope, actor, grants):
+        advice, _ = self.receive_with_reviewer(draft, catalog, scope, actor, grants)
+        return advice
+
+    def receive_with_reviewer(self, draft, catalog, scope, actor, grants):
+        """Return the approving identity to coordinators that recheck a batch at delivery."""
         advice = self._current(draft, catalog, scope)
         check_actor(actor, "sales", scope, grants)
-        require(self._approval is not None and self._approval["edition_sha256"] == self._head,
+        approval = self._approval
+        require(approval is not None and approval["edition_sha256"] == self._head,
                 "approval_missing")
-        check_actor(self._approval["reviewer"], "qa", scope, grants)
-        return dict(advice, customer_reply=draft["text"])
+        reviewer = approval["reviewer"]
+        if not has_role(reviewer, "qa", scope, grants):
+            raise ReviewerDenied("role_denied")
+        return dict(advice, customer_reply=draft["text"]), reviewer
