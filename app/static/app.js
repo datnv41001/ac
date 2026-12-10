@@ -80,13 +80,34 @@
   const campaignLab = createCampaignLab(api);
   const campaignEngine = createCampaignEngine(api);
   const campaignDesk = createCampaignRoleDesk(api);
+  function restoreCampaignPlan(params) {
+    const campaign=state.campaigns.find(c=>c.id===params.get('campaign') &&
+      (!params.get('brand') || c.brand_id===params.get('brand')));
+    if(campaign)campaignEngine.openPlan(campaign.id);
+  }
   const screens = createWorkspaceScreens(id => {
     const membership=state.memberships.find(m=>m.tenant_id===id);
     if(!membership) return false;
     enter(state.token,membership,state.email).catch(e=>msg(e.message,true));
     return true;
-  });
+  },restoreCampaignPlan);
   const command = createCommandCenter(api,screens);
+  $('engine-select').addEventListener('change',()=>{
+    const campaign=state.campaigns.find(c=>c.id===$('engine-select').value);
+    screens.context(campaign?.brand_id || '',campaign?.id || '');
+  });
+  $('command-plan-link').addEventListener('click',event=>{
+    if(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button!==0)return;
+    const link=event.currentTarget;
+    if(!link.hash.startsWith('#/campaigns?'))return;
+    const query=new URLSearchParams(link.hash.split('?')[1]);
+    const campaign=state.campaigns.find(c=>c.id===query.get('campaign') && c.brand_id===query.get('brand'));
+    if(!campaign)return;
+    event.preventDefault();
+    screens.navigate('campaigns');
+    screens.context(campaign.brand_id,campaign.id);
+    campaignEngine.openPlan(campaign.id,true);
+  });
   const workforce = createWorkforce($('workforce-panel'),api,msg,(tenant,briefs,runs)=>command.activity(tenant,briefs,runs));
   const portal = createReviewPanel($('review-panel'),api,msg);
   const accessPanel = createRecipientPanel($('recipient-panel'), api, msg, async tenantId => {
@@ -377,6 +398,7 @@
     option(state.clients, 'brand-client', 'Chọn khách hàng'); option(state.brands, 'campaign-brand', 'Chọn thương hiệu');
     campaignLab.scope(state.tenantId, state.readOnly ? [] : state.campaigns);
     campaignEngine.scope(state.tenantId, state.role, state.readOnly ? [] : state.campaigns, state.userId);
+    if(document.body.dataset.screen==='campaigns')restoreCampaignPlan(screens.params());
     campaignDesk.scope(state.tenantId,state.role,state.campaigns,state.userId);
     const campaignStatus = {draft:'Nháp', planned:'Đã lập kế hoạch', active:'Đang triển khai', completed:'Hoàn tất'};
     $('campaigns-list').innerHTML = state.campaigns.length ? state.campaigns.map(c=>{

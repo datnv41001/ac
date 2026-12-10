@@ -1,6 +1,6 @@
 /* Only the active membership may resolve a deep link. Identifiers in a URL
    select an already authorized option, never a new API resource. */
-function createWorkspaceScreens(onHistoryScope) {
+function createWorkspaceScreens(onHistoryScope,onCampaignPlan) {
   const el = id => document.getElementById(id);
   const setupChoices=el('workspace-forms').querySelectorAll('.settings-picker button');
   function selectSetup(id) {
@@ -72,6 +72,7 @@ function createWorkspaceScreens(onHistoryScope) {
     const target=allowed(view) ? view : preferred();
     write(url(target,parse().params),replace);
     draw(target,focus);
+    if(target==='campaigns')onCampaignPlan?.(parse().params);
     if(target==='knowledge') document.dispatchEvent(new CustomEvent('amc-open-brand',{detail:parse().params.get('brand')}));
     if(target==='overview') onContext?.(parse().params);
   }

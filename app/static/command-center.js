@@ -1,6 +1,6 @@
 // The list carries the server's decision and exact assessment binding. Sharing remains a server command.
 function deliverableStage(doc) {
-  if (doc.status !== 'approved') return ({submitted:'Chờ QA',draft:'Nháp',rejected:'Cần sửa'})[doc.status] || doc.status || 'Chưa xác định';
+  if (doc.status !== 'approved') return ({submitted:'Chờ QA',draft:'Nháp',rejected:'Cần sửa',shared:'Đã bàn giao'})[doc.status] || doc.status || 'Chưa xác định';
   const report=doc.qa_evidence;
   const current=Boolean(doc.reviewed_by) && Number.isInteger(doc.qa_revision) && doc.qa_revision>0 && doc.qa_approved_revision===doc.qa_revision &&
     report?.qa_revision===doc.qa_revision && /^[a-f0-9]{64}$/.test(doc.qa_approved_digest || '') &&
@@ -266,6 +266,9 @@ function createCommandCenter(api,screens) {
     write('command-progress-label','—');
     write('command-objective',campaign?.objective || (campaign?'Chưa ghi mục tiêu.':'Chọn chiến dịch sau khi tạo hồ sơ đầu tiên.'));
     by('command-plan-link').hidden = !campaign || local.role === 'viewer';
+    by('command-plan-link').href=campaign && ['owner','admin'].includes(local.role)
+      ? '#/campaigns?'+new URLSearchParams({brand:campaign.brand_id,campaign:campaign.id})
+      : '#campaigns-list';
     const firstAction=by('command-new-link');
     firstAction.hidden = Boolean(campaign) || local.role === 'viewer';
     const next=!local.clients.length ? ['client-form','Thêm doanh nghiệp'] : !local.brands.length ?

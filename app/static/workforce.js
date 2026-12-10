@@ -206,6 +206,7 @@ function createWorkforce(root, api, notify, onActivity=()=>{}) {
       if (!briefs.length) node(overview,'p','Chưa có brief được giao.');
       for (const b of briefs) {
         const jump=node(overview,'button',b.title); jump.type='button'; jump.className='workspace-row-link';
+        labelCampaignRow(jump,b.title,b.campaign_id,campaigns);
         const badge=node(jump,'span',b.submitted?'Đã nhận brief':'Chờ brief');
         badge.className='state-chip'; badge.dataset.tone=workspaceTone(badge.textContent);
         briefLinks.set(b.id,jump);

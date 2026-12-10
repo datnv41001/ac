@@ -337,6 +337,7 @@ function createReviewPanel(root, api, notify) {
       if (!waiting.length) el('p','Chưa có tài liệu chờ QA hoặc cần sửa.',queue);
       for (const doc of waiting) {
         const jump=button(queue,doc.title,()=>openDraft(doc.id)); jump.className='workspace-row-link';
+        labelCampaignRow(jump,doc.title,doc.campaign_id,campaigns);
         const badge=el('span',deliverableStage(doc),jump);
         badge.className='state-chip'; badge.dataset.tone='attention';
       }

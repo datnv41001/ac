@@ -1,4 +1,17 @@
 /* Summarize only the records already available to the current workspace reader. */
+function labelCampaignRow(button,title,campaignId,campaigns) {
+  const label=document.createElement('span');
+  label.className='workspace-row-label';
+  label.textContent=title;
+  const campaign=campaigns.find(c=>c.id===campaignId);
+  if(campaign){
+    const detail=document.createElement('small');
+    const sameName=campaigns.some(c=>c.id!==campaign.id && c.name===campaign.name);
+    detail.textContent=sameName?campaign.name+' · '+campaign.id.slice(0,8):campaign.name;
+    label.append(detail);
+  }
+  button.replaceChildren(label);
+}
 function workspaceTone(stage) {
   if (['Đã qua QA','Hoàn tất','Đã nhận brief','Đã bàn giao'].includes(stage)) return 'done';
   if (['Chờ QA','Cần sửa','Chờ brief'].includes(stage)) return 'attention';

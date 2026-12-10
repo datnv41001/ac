@@ -508,5 +508,10 @@ function createCampaignEngine(api) {
     }catch(e){if(epoch===generation){board.replaceChildren();status.textContent=e.message;const retry=add(board,'button','Thử tải lại');retry.onclick=load;}}
     finally{if(epoch===generation)panel.removeAttribute('aria-busy');}
   }
-  return {scope};
+  function openPlan(id,focus=false) {
+    if(panel.hidden || !campaigns.some(c=>c.id===id))return;
+    if(selected!==id){selected=id;selector.value=id;load();}
+    if(focus)selector.focus();
+  }
+  return {scope,openPlan};
 }
