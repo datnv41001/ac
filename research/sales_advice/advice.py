@@ -1263,6 +1263,12 @@ def civil_day(text):
 
 
 def granted_mark(row, body, setup):
+    variant = scope_levels(row)[1:2]
+    if variant and norm(row["raw_value"]) == "cho phép báo số" and not row["raw_unit"]:
+        bound = re.fullmatch(r"mở lại quyền báo dung tích cho vạch ([\w -]+?), " + re.escape(setup)
+                             + ", " + re.escape(variant[0]), body)
+        if bound:
+            return bound[1]
     product = " ".join(scope_levels(row)[:2])
     grant = re.fullmatch(r"cho phép dùng lại số đo đến vạch ([\w -]+?) trên " + re.escape(product)
                          + r", khi " + re.escape(setup)
@@ -1297,6 +1303,15 @@ def dated_order(text, setup):
                         r"phải có quyền cấp sau lệnh này mới được báo khách)", text)
     if stop:
         return stop[2], stop[1], None, "đình chỉ số đo ở cả hai vạch"
+    stop = re.fullmatch(r"từ (" + DAY + r"), ngừng dùng số đo để tư vấn cả hai vạch của đợt (" + ID_TOKEN
+                        + "), " + re.escape(setup) + r"\. muốn báo khách cần quyền mở lại sau lệnh cho vạch và cấu hình đang hỏi", text)
+    if stop:
+        return stop[2], stop[1], None, "đình chỉ số đo ở cả hai vạch"
+    grant = re.fullmatch(r"quyết định cấp và bắt đầu hiệu lực (" + DAY + r"), đến hết (" + DAY
+                         + r")\. (mở lại quyền báo dung tích cho vạch [^.;]+), đợt (" + ID_TOKEN
+                         + r")(?:\. ký từ thẩm định độc lập với [\w -]+)?", text)
+    if grant:
+        return grant[4], grant[1], grant[2], grant[3]
     return None
 
 
@@ -1398,7 +1413,7 @@ def effective_releases(documents, batch, as_of, mark, setup, signed_stops, *, ex
         if norm(row["field"]) == "hiệu lực số đo":
             stop = re.fullmatch(BOTH_MARKS_STOP + r"(?:\. văn bản mở lại sau ngày này chỉ có hiệu lực "
                                 r"cho vạch và phạm vi ghi trên văn bản)?", body)
-            if not classic and norm(row["raw_value"]) == "đình chỉ sử dụng số đo" and not row["raw_unit"]:
+            if not classic and norm(row["raw_value"]) in {"đình chỉ sử dụng số đo", "ngừng báo số"} and not row["raw_unit"]:
                 listed = re.fullmatch(r"đình chỉ dùng số đo (?:tại|ở) vạch (.+?) khi " + re.escape(setup), body)
                 if listed:
                     marks = listed[1].split(" và vạch ")
@@ -1861,9 +1876,11 @@ def signed_observation(row, metric, *, allow_notes=False):
                               + r", (?:đợt|lô) (" + ID_TOKEN + r")\. (.+)", excerpt)
         independent = re.fullmatch(r"đo và ký xác nhận (" + DAY + r") cho (?:đợt|lô) (" + ID_TOKEN
                                    + r"): (.+)\. phiếu kiểm độc lập, còn hiệu lực" + (r"(?:\. .+)?" if allow_notes else ""), excerpt)
-        if not (issued or independent):
+        direct = re.fullmatch(r"(" + DAY + r"), catalog ký dòng (?:đo trực tiếp|kiểm độc lập): "
+                              + re.escape(", ".join(scope_levels(row)[:2])) + r", đợt (" + ID_TOKEN + r"), (.+)", excerpt)
+        if not (issued or independent or direct):
             return None
-        day, lot, observation = (issued or independent).groups()
+        day, lot, observation = (issued or independent or direct).groups()
         signed = "đã"
     reading = re.fullmatch(r"khi ([^,;.!?]+), " + re.escape(metric) + r" (?:đến|tới|tại|ở) vạch ([\w -]+?) "
                            r"(?:được chốt |được báo )?là (\d+(?:[.,]\d+)?) (" + UNIT_RE + r")"
@@ -3699,10 +3716,34 @@ class Withdrawal(NamedTuple):
     lot: str
     located: bool
     pending_clauses: frozenset
+    named_document: str = ""
 
 
 def withdrawal_targets(row, batch, day):
     """Read the actual lot and the two target fields without authorizing a source."""
+    if norm(row["raw_value"]) == "phạm vi nhật ký" and not row["raw_unit"]:
+        prefix = re.fullmatch(r"(" + DAY + r"), rút kết luận ([\w -]+) của đợt (" + ID_TOKEN
+                              + r") khỏi căn cứ đo và cấp quyền\. (.+)", norm(row["excerpt"]).rstrip("."))
+        if not prefix or prefix[3] != batch or not usable_reference(row["revision"]):
+            return None
+        issued = civil_day(prefix[1])
+        if not issued or (" năm " in day) != (" năm " in prefix[1]) or issued > civil_day(day):
+            return None
+        confirmed = ("phụ lục đã đối chiếu xong. cho dùng các dòng dung tích đã ký đúng phạm vi và quyền độc lập còn hiệu lực. "
+                     "phiếu tham khảo nếu có chỉ được truy thêm khi cần chọn nguồn thay")
+        pending = frozenset()
+        named = ""
+        if prefix[4] != confirmed:
+            suffix = r"quyền báo số hoặc nguồn thay cho đợt " + re.escape(batch)
+            specific = re.fullmatch(r"biên bản dẫn đích danh ([\w -]+)\. catalog phải tra phụ lục và biên bản để xác thực "
+                                    r"chứng từ này trước khi cho dùng nhật ký [\w-]+, " + suffix, prefix[4])
+            generic = re.fullmatch(r"chờ xác định phiếu đo bổ sung mà biên bản dẫn\. trước khi dùng nhật ký [\w-]+, "
+                                   + suffix + r", catalog phải đối chiếu phụ lục và biên bản để xác định phiếu, phạm vi và hiệu lực", prefix[4])
+            if not (specific or generic):
+                return None
+            named = specific[1] if specific else ""
+            pending = frozenset({"annex", "minutes", "permission", "journal", "supplement_validity"})
+        return Withdrawal((prefix[2],), prefix[2], batch, usable_reference(row["locator"]), pending, named)
     name = " ".join(scope_levels(row)[:2])
     match = re.fullmatch(
         rf"({DAY}), catalog rút kết luận ([\w-]+) cho {re.escape(name)}, (?:đợt|lô) {re.escape(batch)}\. "
@@ -3799,6 +3840,18 @@ def independent_statement(row, withdrawn, evidence, named_origins=None, *, condi
     statement, sep, basis = text.rpartition(". ")
     title = norm(row["document"])
     link = re.fullmatch(r"(.+?) (?:theo|dẫn|dựa trên) ([\w-]+)", title)
+    if not re.search(r"\b(?:theo|dẫn|dựa trên)\b", title) and not any(contains(title, code) for code in withdrawn):
+        # Provenance can be stated before the measurement or after the grant.
+        # The operative text must still pass the scope, signature, unit and date checks.
+        if evidence is DIRECT_READING:
+            direct = re.fullmatch(r"(" + DAY + r"), catalog ký dòng đo trực tiếp bằng bộ chuẩn riêng, độc lập với ([\w -]+): (.+)", text)
+            if direct and direct[2] in withdrawn and not any(contains(direct[3], code) for code in withdrawn):
+                return f"{direct[1]}, catalog ký dòng đo trực tiếp: {direct[3]}"
+            if re.match(rf"{DAY}, catalog ký dòng kiểm độc lập: ", text) and not any(contains(text, code) for code in withdrawn):
+                return text
+        elif basis.startswith("ký từ thẩm định độc lập với ") and basis.removeprefix("ký từ thẩm định độc lập với ") in withdrawn:
+            if not any(contains(statement, code) for code in withdrawn):
+                return statement
     if conditional_links:
         prefix, references = title_sources(row)
         if set(references).intersection(conditional_links) and not set(references).intersection(withdrawn):
@@ -3820,6 +3873,11 @@ def withdrawn_volume(rows, directives, docs, metric, mark, setup, batch, day, ta
         return gap("catalog_owner", "Chưa xác minh được phạm vi chỉ thị rút nguồn.",
                    f"Đối chiếu chỉ thị với SKU, đợt và ngày áp dụng cho {subject}.",
                    f"Chỉ báo {subject} khi phạm vi chỉ thị, dòng đo và quyền áp dụng đã được xác minh.")
+    for row, rule in pairs:
+        if norm(row["raw_value"]) == "phạm vi nhật ký" and not rule.located:
+            return gap("catalog_owner", "Thiếu vị trí điều khoản rút nguồn.",
+                       f"Tra vị trí điều khoản trên {row['source_id']} bản {row['revision']} cho {subject}.",
+                       f"Chỉ báo {subject} sau khi xác thực điều khoản, dòng đo và quyền sử dụng đúng phạm vi.")
     confirmed = {p.quote for _, p in pairs if p.cell == (p.quote,) and p.lot == batch and p.located}
     possible = {code for _, p in pairs for code in (*p.cell, p.quote)}
     notes = []
@@ -3878,6 +3936,20 @@ def withdrawn_volume(rows, directives, docs, metric, mark, setup, batch, day, ta
                    f"{subject}. Xác minh điều khoản, dòng đo và giấy phép áp dụng.",
                    f"Chỉ báo {subject} khi đã xác minh dòng đo và quyền đúng phạm vi sau khi làm rõ điều khoản.")
     if not notes:
+        if not result[0] and len(pairs) == 1 and norm(pairs[0][0]["raw_value"]) == "phạm vi nhật ký":
+            # Historical readings explain the missing basis. They never enter the calculation.
+            origin = pairs[0][1].quote
+            for archived in records:
+                if (archived["state"] != "superseded" or archived["sku"] != pairs[0][0]["sku"]
+                        or norm(archived["scope"]) != norm(pairs[0][0]["scope"]) or norm(archived["field"]) != metric):
+                    continue
+                statement = independent_statement(archived, {origin}, DIRECT_READING)
+                if not statement:
+                    continue
+                obs = signed_observation(dict(archived, excerpt=statement), "dung tích")
+                if obs and obs[3] and obs[2] == batch and obs[3][2] == mark:
+                    for _, task in result[1]:
+                        task["action"] += f" Loại {source_reference(archived)} vì bản đo này đã bị thay thế."
         return result
     # The selected evidence must survive either target, and must not conceal a competing
     # signed reading that could still be usable under the other interpretation.
@@ -3950,7 +4022,10 @@ def cited_annex_handoff(row, directive, reading, missing, right, expiry, subject
             check += f" Loại {line} khỏi phép so dung tích ở vạch {mark}."
         against = rid if second_reading is None else f"{rid} và {second_reading['source_id']}"
         for cell in unlocated_cells:
-            check += " " + cell.catalog_note(row["source_id"], against)
+            named = directive.named_document.split()[-1:] == [norm(cell.code)]
+            check += " " + cell.catalog_note(row["source_id"], against, named=named)
+        if directive.named_document:
+            check += f" Biên bản dẫn đích danh {directive.named_document.upper()}; xác thực chính chứng từ được dẫn."
     trace = " và ".join(missing)
     ref = rid if "revision" in missing else f"{rid} bản {reading['revision']}"
     if "vị trí" not in missing:
@@ -4105,7 +4180,8 @@ def cited_annex_handoff(row, directive, reading, missing, right, expiry, subject
     return claims, gaps
 
 
-REFERENCE_FORM = re.compile(r"(?:biểu mẫu|mẫu|tài liệu) (?:chỉ (?:để|dùng để) )?tham khảo")
+REFERENCE_FORM = re.compile(r"(?:biểu mẫu|mẫu|tài liệu) (?:chỉ (?:để|dùng để) )?tham khảo|"
+                            r"ô in sẵn chỉ dùng làm tham khảo\. trích đoạn này không có xác nhận đo")
 
 
 class UnlocatedReferenceCell(NamedTuple):
@@ -4116,13 +4192,16 @@ class UnlocatedReferenceCell(NamedTuple):
     dimension: str
     retired: bool
 
-    def catalog_note(self, annex, against):
+    def catalog_note(self, annex, against, *, named=False):
         status = " đã bị thay thế và" if self.retired else ""
         note = f"{self.code} bản {self.revision}{status} thiếu vị trí nguồn. Ô {self.value} {self.unit} chỉ để tham khảo, "
         if self.dimension == "mass":
             note += f"ghi khối lượng nên loại khỏi phép so với {against}. "
         else:
             note += f"chưa dùng để so với {against}. "
+        if named:
+            task = "Tìm bản hiện hành" if self.retired else "Tra vị trí và dòng dung tích đã ký"
+            return note + f"{task} vì {annex} dẫn đích danh {self.code}."
         if self.retired:
             return note + f"Chỉ tìm bản hiện hành nếu {annex} dẫn đến {self.code} hoặc Catalog cần nguồn thay."
         line = "dòng dung tích đã ký" if self.dimension == "mass" else "dòng ký"
@@ -4769,6 +4848,8 @@ def volume_under_withdrawals(rows, directives, docs, metric, mark, setup, batch,
         claim["_sales_delivery"] = (f"{subject}: {claim['calculation']['result']} {claim['calculation']['unit']} "
                                     f"theo {source_reference(measurement[1])} và {source_reference(permit)}{stop}."
                                     + provenance.rstrip("."))
+        if any(norm(r["raw_value"]) == "phạm vi nhật ký" for r in directives):
+            claim["_sales_complete"] = True
         if notes:
             # Returned only if the outer withdrawal check also clears the competing scope.
             claim["_sales_complete"] = True
@@ -4800,6 +4881,11 @@ def volume_under_withdrawals(rows, directives, docs, metric, mark, setup, batch,
             tasks.append(f"xác minh quyền báo số độc lập với {blocked}, từ văn bản hiện có hoặc thay thế đúng phạm vi{stop}, ghi revision và vị trí")
         if not pending_right:
             reasons.append(f"còn thiếu quyền báo số độc lập với {blocked}{stop}")
+        if measurement and any(norm(r["raw_value"]) == "phạm vi nhật ký" for r in directives):
+            if expired:
+                reasons.append("quyền " + ", ".join(f"{key} hết hạn sau {last}" for _, _, key, _, last in expired))
+            elif not any(norm(r["field"]) == "quyền dùng lại số đo" for r in docs):
+                reasons.append("hồ sơ chưa có văn bản mở lại")
     retained = (f" Giữ dòng đo đã xác thực trên {source_reference(measurement[1])}." if measurement else
                 f" Giữ quyền đã xác thực trên {source_reference(permit)}{stop}." if permit else "")
     work = " và ".join(tasks)
@@ -4813,6 +4899,10 @@ def volume_under_withdrawals(rows, directives, docs, metric, mark, setup, batch,
     missing[0][1]["customer_followup"] = f"Tôi sẽ báo lại số ở vạch {mark} sau khi Catalog xác nhận {condition}."
     if customer_repair and permit:
         missing[0][1]["customer_followup"] = f"Tôi sẽ báo lại theo quyền {permit['source_id']} cho {day} sau khi Catalog {customer_repair}."
+    if conflict and permit and any(norm(r["raw_value"]) == "phạm vi nhật ký" for r in directives):
+        names = " và ".join(r["source_id"] for _, r, _, _ in readings)
+        missing[0][1]["customer_followup"] = (f"Tôi sẽ báo số theo quyền {permit['source_id']} cho {day} "
+                                              f"khi Catalog đối soát {names} và chốt dòng áp dụng.")
     if pending_right and measurement:
         missing[0][1]["customer_followup"] = (f"Tôi sẽ báo lại sau khi Catalog xác nhận dùng được {pending_right['source_id']} "
                                              f"cho {day} hoặc có quyền thay thế đáp ứng điều khoản đó.")
@@ -5149,7 +5239,8 @@ def requested_reading_days(primary):
     strict = re.search(r"\b(trước|sau) *$", before)
     exclude = re.search(r"\b(?:ngoại trừ|trừ) *$", before)
     inclusive = re.match(r"\s*(trở (?:đi|về trước)|về (?:sau|trước))\b", after)
-    if re.search(r"\b(?:kể từ|(?<!tính )đến) *$", before):
+    point_in_time = re.fullmatch(r"\s*đến\s*", before) and after.startswith(",")
+    if not point_in_time and re.search(r"\b(?:kể từ|(?<!tính )đến) *$", before):
         return [], primary, [], False
     if exclude:
         remainder = before[:exclude.start()] + " " + after
@@ -5266,6 +5357,7 @@ def dated_request_parts(q, sku):
     # A complete, independent component question can precede or follow the
     # measurement. Keep its own field and subject together through source lookup.
     component_parts = []
+    q = re.sub(r"([.?!;])\s+(?:ghi giúp|cho biết thêm)\s+(?=màu |khối lượng |trọng lượng )", r"\1 ", q)
     standalone = re.compile(r"(?:^|(?<=[.!?;])\s+)(?:(?:vui lòng )?cho (?:tôi )?biết|tôi (?:cũng )?cần) "
                             r"((?:màu|khối lượng|trọng lượng) (?:của )?[^\W\d_]+(?: [^\W\d_]+){0,5})"
                             r"(?=[.!?;]|$)")
@@ -5390,6 +5482,11 @@ def dated_question(q, rows, header, records):
         identity_name = " ".join(scope_levels(rows[0])[:2])
         if identity_name:
             property_text = re.sub(r"(?<!\w)" + re.escape(identity_name) + r"(?!\w)", " ", property_text)
+        property_text = variant_question(property_text, rows[0]["sku"], {norm(r["scope"]) for r in rows})
+        # An annotated SKU may be separated from its product noun by an inserted comma.
+        noun = re.escape(scope_levels(rows[0])[0])
+        property_text = re.sub(r"(?<!\w)" + noun + r"(?=\s*,\s*" + sku_annotation(rows[0]["sku"]) + ")",
+                               " ", property_text)
         for mark in marks:
             label = "vạch " + mark
             boundary = r"(?<!\w)" + re.escape(label) + r"(?!\w)"
@@ -5497,6 +5594,9 @@ def component_field(part):
     text = re.sub(r"^(?:(?:xin |vui lòng )?ghi (?:giúp tôi )?(?:thêm |luôn |cả )?|cho tôi (?:cả )?|tôi (?:cũng )?cần )",
                   "", part.strip(" .?!"))
     text = re.sub(r"\b(màu|khối lượng|trọng lượng) của ",r"\1 ",text)
+    weighed = re.fullmatch(r"([\w -]+) nặng bao nhiêu(?: trong điều kiện trên phiếu)?", text)
+    if weighed:
+        return "khối lượng " + weighed[1]
     return re.sub(r" (?:vào (?:hai |các )?ô (?:kế bên|còn lại)|để đối chiếu phụ tùng)$","",text)
 
 
@@ -6052,6 +6152,7 @@ def advise(data):
             # identify the workplace or setup rather than extending its label.
             for sku in {r["sku"] for r in data["records"]}:
                 lookup = re.sub(sku_annotation(sku), lambda m: ", " + m[0] + ", ", lookup)
+                lookup = re.sub(r"\bmã " + re.escape(norm(sku)) + r"(?= của đợt )", lambda m: ", " + m[0] + ",", lookup)
         if carton:
             # Child IDs in explicit SKU queries are not additional container identities.
             lookup = re.sub(rf"\bcủa sku\s+{SKU_CODE}(?![\w.-])(?:\s+và sku\s+{SKU_CODE}(?![\w.-]))*",
