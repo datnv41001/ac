@@ -3949,7 +3949,9 @@ def withdrawn_volume(rows, directives, docs, metric, mark, setup, batch, day, ta
                 obs = signed_observation(dict(archived, excerpt=statement), "dung tích")
                 if obs and obs[3] and obs[2] == batch and obs[3][2] == mark:
                     for _, task in result[1]:
-                        task["action"] += f" Loại {source_reference(archived)} vì bản đo này đã bị thay thế."
+                        exclusion = f" Loại {source_reference(archived)} vì bản đo này đã bị thay thế."
+                        task["action"] += exclusion
+                        task["resume_condition"] += exclusion
         return result
     # The selected evidence must survive either target, and must not conceal a competing
     # signed reading that could still be usable under the other interpretation.
@@ -4173,6 +4175,15 @@ def cited_annex_handoff(row, directive, reading, missing, right, expiry, subject
         if reconciliation:
             release_reading += " " + reconciliation
     resume = f"{scope_gate}, Sales chỉ báo {subject} khi đủ hai căn cứ. {release_reading} {right_step}"
+    for cell in unlocated_cells:
+        if directive.named_document.split()[-1:] == [norm(cell.code)]:
+            reference = f"{cell.code} bản {cell.revision}"
+            if cell.retired:
+                prerequisite = (f"{reference} đã bị thay thế. Catalog phải tìm bản hiện hành và xác thực "
+                                "vị trí cùng dòng dung tích đã ký trên bản đó.")
+            else:
+                prerequisite = f"Catalog phải xác thực vị trí và dòng dung tích đã ký trên {reference} do {dr} dẫn."
+            resume = f"{prerequisite} Loại ô tham khảo {cell.value} {cell.unit} khỏi phép so dung tích. {resume}"
     if form_changed or attachment or returned or question:
         resume += " Nếu chỉ một chứng từ bị ảnh hưởng, giữ chứng từ còn đủ và chỉ xác minh hoặc thay phần đó."
     claims, gaps = gap("catalog_owner", reason, work, resume)
@@ -4858,6 +4869,8 @@ def volume_under_withdrawals(rows, directives, docs, metric, mark, setup, batch,
         return [claim], []
 
     tasks, reasons = [], []
+    register_scope = any(norm(r["raw_value"]) == "phạm vi nhật ký" for r in directives)
+    resume_work = ""
     if not measurement:
         if conflict:
             tasks.append(signed_reconciliation([line[1] for line in readings]))
@@ -4868,6 +4881,9 @@ def volume_under_withdrawals(rows, directives, docs, metric, mark, setup, batch,
             reasons.append(reason)
         else:
             tasks.append(f"xác minh dòng đo đã ký độc lập với {blocked}, từ phiếu hiện có hoặc phiếu thay thế, ghi giá trị, đơn vị, revision và vị trí")
+            if register_scope and permit:
+                resume_work = (f"lấy dòng đo hiện hành đã ký đúng phạm vi, độc lập với {blocked}, "
+                               "xác thực giá trị, đơn vị, revision và vị trí dòng ký")
             reasons.append(f"còn thiếu dòng đo có căn cứ độc lập với {blocked}")
     if not permit:
         if pending_right:
@@ -4877,11 +4893,15 @@ def volume_under_withdrawals(rows, directives, docs, metric, mark, setup, batch,
             reasons.append(reason)
         elif permit_repair and barrier:
             tasks.append(f"bổ sung {permit_repair} cho quyền báo số độc lập với {blocked}{stop}")
+        elif register_scope and measurement and not any(norm(r["field"]) == "quyền dùng lại số đo" for r in docs):
+            tasks.append(f"bổ sung và xác thực văn bản mở lại độc lập với {blocked} cho vạch {mark}, "
+                         f"đợt {batch.upper()}, khi {setup}, có hiệu lực cho {day}, "
+                         f"được cấp{stop}, ghi revision và vị trí điều khoản")
         else:
             tasks.append(f"xác minh quyền báo số độc lập với {blocked}, từ văn bản hiện có hoặc thay thế đúng phạm vi{stop}, ghi revision và vị trí")
         if not pending_right:
             reasons.append(f"còn thiếu quyền báo số độc lập với {blocked}{stop}")
-        if measurement and any(norm(r["raw_value"]) == "phạm vi nhật ký" for r in directives):
+        if measurement and register_scope:
             if expired:
                 reasons.append("quyền " + ", ".join(f"{key} hết hạn sau {last}" for _, _, key, _, last in expired))
             elif not any(norm(r["field"]) == "quyền dùng lại số đo" for r in docs):
@@ -4892,7 +4912,7 @@ def volume_under_withdrawals(rows, directives, docs, metric, mark, setup, batch,
     scope = subject.removeprefix("Dung tích đến ")
     claims, missing = gap("catalog_owner", "Chưa báo dung tích vì " + " và ".join(reasons) + ".",
                           f"{subject}.{provenance}{retained} Catalog cần {work}.",
-                          f"Trước khi báo dung tích đến {scope}, Sales cần Catalog {work}.{retained}{provenance}")
+                          f"Trước khi báo dung tích đến {scope}, Sales cần Catalog {resume_work or work}.{retained}{provenance}")
     condition = (f"quyền báo số độc lập với {blocked} cho {day}{stop}" if measurement else
                  f"một dòng đo đã ký độc lập với {blocked} cho {day}, cùng quyền {permit['source_id']} đã có" if permit else
                  f"cả dòng đo và quyền báo số cho {day}{stop} đều độc lập với {blocked}, kể cả khi dùng chứng từ thay thế")
