@@ -5426,16 +5426,21 @@ def signed_dossier(rows, records, setup, mark, batch, day, target, subject):
             else:
                 inquiries.append(revision_check)
         interval = GRANT_LINE_RANGE.fullmatch(norm(restricted["locator"]))
+        conditional_range = ""
         if interval:
             if not 0 < int(interval[2]) <= int(interval[3]) or (interval[1] and not int(interval[1])):
-                inquiries.append(f"xác minh lại địa chỉ {restricted['locator']} trên bản gốc và điều khoản bị dừng")
+                range_check = f"xác minh lại địa chỉ {restricted['locator']} trên bản gốc và điều khoản bị dừng"
             else:
                 missing = "mục và điều khoản" if not interval[1] else "điều khoản"
-                inquiries.append(f"tra {missing} thực sự bị dừng trong dải {restricted['locator']}")
+                range_check = f"tra {missing} thực sự bị dừng trong dải {restricted['locator']}"
+            if different_books:
+                conditional_range = f"Chỉ khi còn phải xác định đích lệnh {b} đối với {a} mới {range_check}. "
+            else:
+                inquiries.append(range_check)
         inquiry = ", đồng thời ".join(inquiries)
         need(f"chưa rõ lệnh {b} có dừng quyền {a} hay không",
              f"Đối chiếu bản gốc {source_reference(restricted)} với {source_reference(plain)} để {inquiry}. "
-             f"Nếu {a} còn hiệu lực riêng cho {subject}, dùng {a}. {conditional_revision}"
+             f"Nếu {a} còn hiệu lực riêng cho {subject}, dùng {a}. {conditional_range}{conditional_revision}"
              f"Chỉ khi {a} cũng bị dừng hoặc chưa xác thực được, "
              f"lấy văn bản mở lại hoặc quyền thay đúng phạm vi cho {day}, cấp sau {stop['source_id']} {stop_text[1]}")
         if conditional_revision:
