@@ -46,7 +46,7 @@ class CountercheckRemedy(unittest.TestCase):
             for w in (0,1):
                 with self.subTest(profile=profile,compound=w):
                     output=engine["advise"](fixture(profile,w))
-                    ready=profile in {"current","future","concurrent","written"}
+                    ready=profile in {"current","future","concurrent","written","different_location"}
                     self.assertEqual(output["decision"],"ANSWER" if ready else "PARTIAL" if w else "HOLD")
                     reply=output["customer_reply"]
                     self.assertEqual("715 mL" in reply,ready)
