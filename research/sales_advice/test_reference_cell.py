@@ -82,7 +82,12 @@ class ReferenceCellTests(unittest.TestCase):
                             self.assertIn("Biểu mẫu tham khảo", text)
                             self.assertIn("chưa chứng minh", text)
                         self.assertNotIn("LS", resume)
-                    elif profile in ("other_sku", "other_setup", "other_metric", "no_locator"):
+                    elif profile == "no_locator":
+                        for term in ("LS bản K8 thiếu vị trí nguồn", "Ô 0,778 L chỉ để tham khảo, chưa dùng để so với NF",
+                                     "Chỉ tra vị trí và dòng ký trên LS nếu EK dẫn đến LS hoặc Catalog cần dùng LS"):
+                            self.assertIn(term, text)
+                        self.assertNotIn("LS", resume)
+                    elif profile in ("other_sku", "other_setup", "other_metric"):
                         self.assertNotIn("Phiếu đo LS", text)
 
 
