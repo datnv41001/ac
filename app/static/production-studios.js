@@ -104,7 +104,7 @@ function mountProductionStudio(host,api,path,view,kind,isDirty){
       const versions=select(controls,'Lịch sử bản sản xuất',all.map(row=>[row.id,'Bản '+row.version+' · Studio '+row.studio_revision]));
       versions.onchange=()=>show(all.find(row=>row.id===versions.value)).catch(e=>tell.textContent=e.message);
     }
-    let palette,motif,layout,custom;
+    let palette,motif,layout,custom,landingLayout;
     if(kind==='creative'){
       palette=select(controls,'Bảng màu đề xuất',[['forest','Rừng và chanh'],['cobalt','Cobalt và san hô'],['custom','Chọn màu theo brand']]);
       const paletteForm=add(controls,'div');paletteForm.hidden=true;
@@ -117,11 +117,19 @@ function mountProductionStudio(host,api,path,view,kind,isDirty){
       if(current?.design){const design=current.design;palette.value=design.palette;motif.value=design.motif;layout.value=design.layout;
         if(design.palette==='custom'){paletteForm.hidden=false;custom.forEach((field,i)=>field.value=design.colors[i]);}}
     }
+    if(kind==='landing'){
+      landingLayout=select(controls,'Bố cục theo mục tiêu',[
+        ['','Mặc định Studio'],['project','Giới thiệu sản phẩm hoặc dịch vụ'],
+        ['specification','Đối chiếu quy cách và điều kiện'],['quick','Yêu cầu nhanh · ưu tiên biểu mẫu']
+      ]);
+      landingLayout.value=current?.landing_layout||'';
+    }
     button(controls,kind==='creative'?'Dựng master và các định dạng':'Dựng trang từ các phần đã duyệt',async()=>{
       if(isDirty())throw new Error('Hãy lưu và duyệt nội dung đang sửa.');
       const groups=kind==='creative'?['copy','creative_brief']:['copy','seo'];
       const args={kind,expected_revision:view.revision,expected_plan_digest:view.channel_edition.plan.plan_digest,
         expected_groups:Object.fromEntries(groups.map(g=>[g,view.asset_digests[g]])),expected_version:current?.version||0};
+      if(kind==='landing' && landingLayout.value)args.landing_layout=landingLayout.value;
       if(kind==='creative')Object.assign(args,{palette:palette.value==='custom'?'forest':palette.value,
         ...(palette.value==='custom'?{colors:custom.map(c=>c.value)}:{}),motif:motif.value,layout:layout.value});
       await api(base,'POST',args);await load();

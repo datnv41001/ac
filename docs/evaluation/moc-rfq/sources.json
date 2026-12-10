@@ -1,0 +1,33 @@
+{
+  "commit": "9d456b213f9723ae31a714e6d409cc8f49ee3f70",
+  "path": "docs/evaluation/campaign-engine/workforce/acoustic-panel",
+  "git_blobs": {
+    "approved-inputs.json": "2f9bf7d93ffa1771267dbec1ba4afeeb4327563c",
+    "journey.json": "524849ba0ef6bb8adf82985f2b94f02737732683",
+    "landing-review.json": "ebcfd11b84329cbd4da0ef52bb21571f7f7a2a7d",
+    "strategy-review.json": "4a14cf0e5e512a9da3ee509041db4478fd651070"
+  },
+  "plan_digest": "4aa40ca0f37276cdf5980bb49f6fffe674cbac628ba893451bef8427c5498386",
+  "manifests": {
+    "landing": {
+      "id": "7ca90231-1da3-4340-ad0e-8599d76e76b2",
+      "digest": "770c6e90656e32f88eff7dee2b5ae10a44221c453e55544b7a6e81edb26d0d6d",
+      "brief_id": "637b77e9-3112-4d30-8cec-50f92d927d2e",
+      "workflow": "WF-13/landing-seo-draft@6"
+    },
+    "strategy": {
+      "id": "49564b6f-043a-4163-b813-aeb8ba4efe42",
+      "digest": "c642c9eceaa88015381febfb1f809a022d9654d09a9d5e2ea3ff41d908db5b19",
+      "brief_id": "02159cca-e0e5-4214-9d87-eb102d462423",
+      "workflow": "WF-03/research-strategy-draft@3"
+    }
+  },
+  "status": "DEV only; archived source validity is historical",
+  "files_sha256": {
+    "project.html": "e7f2627c88b5927fefd9124af2502b8ce31d346ed62c7d9c7fde6bb19539726a",
+    "specification.html": "d5abe45c13f7322648d7a6a2fe2b880036cf22f0dca333671c9059c84213128a",
+    "quick.html": "8e6f9374662f403a372e58e7c6382c1303d9156dd579d28d04d5d70d5900da72",
+    "brief-content-seo.json": "56ab38b19e0663a580918302a72a3f14c0265f1d5c91bd53922858c8bde66a4b",
+    "sales.md": "0b57cf38ba6a04aad9e34639adcdef778168b1d4c45aaa33f3d93fae3875baf9"
+  }
+}

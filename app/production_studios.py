@@ -17,6 +17,7 @@ from . import c3_boundaries, c3_reviewer, c3_studio_routes, campaign_operations 
 from . import campaign_operations_appointments as appointments
 from . import campaign_operations_crm as crm, production_creative, production_landing
 from .business_intake import validate_answers
+from .landing_layouts import Layout
 from .campaign_operations_contracts import Appointment, IntakeAppointment, RFQ, SessionEvent
 from .campaign_planner import active_plan, campaign_store
 from .database import get_db
@@ -37,6 +38,7 @@ Color = Annotated[str, Field(pattern=r"^#[A-Fa-f0-9]{6}$")]
 
 class Prepare(Input):
     kind: Literal["creative", "landing"]
+    landing_layout: Layout | None = None
     expected_revision: Annotated[int, Field(gt=0, strict=True)]
     expected_plan_digest: Hash
     expected_groups: dict[str, Hash]
@@ -217,6 +219,7 @@ def history(tenant_id: str, did: str, user: Actor, db: DB):
             "studio_revision": row.result["studio_revision"],
             "files": row.result["files"],
             "design": {k: row.result["master"][k] for k in ("palette", "motif", "layout", "colors")} if row.result["kind"] == "creative" else None,
+            "landing_layout": row.result["master"].get("landing_layout"),
             "approval": None if not (signed := approval(store, row)) else {"id": signed.id, "actor": signed.actor},
         }
         for row in packages(store, doc)
@@ -234,6 +237,10 @@ def prepare(tenant_id: str, did: str, body: Prepare, user: Actor, db: DB):
     if body.kind == "landing" and not plan["selling_unit"]:
         conflict("Approve the product selling unit before producing a transactional landing page")
     options = body.model_dump(include={"palette", "layout", "motif", "colors"}, exclude_none=True) if body.kind == "creative" else {}
+    if body.landing_layout is not None:
+        if body.kind != "landing":
+            raise HTTPException(422, "Landing layout requires a landing package")
+        options["landing_layout"] = body.landing_layout
     signature = digest(canonical([body.kind, doc.qa_revision, plan["digest"], hashes, receipts, options]))
     prior = next(iter(packages(store, doc, body.kind)), None)
     version = prior.result["version"] if prior else 0
@@ -246,7 +253,7 @@ def prepare(tenant_id: str, did: str, body: Prepare, user: Actor, db: DB):
     if body.kind == "creative":
         master, files = production_creative.produce(groups, projection, options)
     else:
-        master, files = production_landing.produce(groups, plan, projection)
+        master, files = production_landing.produce(groups, plan, projection, layout=body.landing_layout)
     inventory = {name: {"mime": mime, "bytes": len(data), "sha256": sha256(data).hexdigest()} for name, (mime, data) in files.items()}
     if sum(f["bytes"] for f in inventory.values()) > 2_000_000:
         raise HTTPException(422, "The rendering exceeds the local package size limit")

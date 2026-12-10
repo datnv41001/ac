@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**10/12/2026 · Landing Mộc, nhánh nghiên cứu.** Ba bố cục tùy chọn trong Landing Studio dùng chung copy, SEO và form của plan. RFQ MOC-12 đi từ form đến inbox Sales trên SQLite tổng hợp. Brief, nguồn, bằng chứng, giới hạn và cách mở trang ở [AMC-LANDING-MOC-01](docs/evaluation/moc-rfq/README.md). Chờ review. H801 giữ WORK_ORDER_PENDING.
+
 **D3.1 · Chờ review workflow và ngân sách.** [Candidate đã khóa, ba nhánh H/A/B và cách kiểm chứng](engineering/mi04-live/MATCHED.md). Phase B lịch sử hoàn tất hạ tầng, 0/8 output qua validator. A/B chưa chạy.
 
 **MI Sprint 04 · Phase B chờ review đường chạy.** [Harness, cách cấp quyền một lượt và giải mã first returns](engineering/mi04-live/README.md). Candidate được ghim ở PR #83. Hai finding MI04-01 và MI04-02 vẫn là đối tượng chẩn đoán. Đếm invocation và work unit từ receipt thực của lượt được duyệt. Bản sửa MI04-LIVE-01/02 đã thêm watchdog, pin client và đối soát raw HTTP trước settlement. Bản sửa chờ reviewer kiểm định lại PR #84.

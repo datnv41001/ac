@@ -1,0 +1,80 @@
+{
+  "scope": "synthetic SQLite; seeded worker completion; fixture QA",
+  "sku": "MOC-12",
+  "package": "a8241471-dd20-4c3f-82d9-e7c6c0c63276",
+  "revision": 2,
+  "html_sha256": "2905798bf15e7a13a54fe2a7c4557070d51db1da5101bd5559b2646f11c578e4",
+  "plan_digest": "2992947e7e8b1dbc5b751fe494cb50e04472d081de45bccfabd76a83dac2443f",
+  "contract_digest": "6a77672a3fcd6310335645e26033272d4125a6dd1cffb33d469d2a9ecac59220",
+  "inquiry": "92fb3bbaf2b04c91be8c8e9899f23f6869fd61ad0ab92e2312bec7e36070ed00",
+  "kind": "rfq",
+  "source": "landing",
+  "intake": {
+    "contract_digest": "6a77672a3fcd6310335645e26033272d4125a6dd1cffb33d469d2a9ecac59220",
+    "revision": 1,
+    "answers": {
+      "box_count": 8,
+      "destination": "north",
+      "need_date": "2"
+    },
+    "fields": [
+      {
+        "id": "box_count",
+        "required": true,
+        "label": "số hộp",
+        "maps_to": "quantity",
+        "type": "integer",
+        "unit": "box",
+        "unit_label": "hộp",
+        "minimum": 1,
+        "maximum": 100
+      },
+      {
+        "id": "destination",
+        "required": true,
+        "label": "địa bàn",
+        "maps_to": "location",
+        "type": "enum",
+        "options": [
+          {
+            "value": "north",
+            "label": "Cơ sở thử A"
+          },
+          {
+            "value": "south",
+            "label": "Cơ sở thử B"
+          }
+        ]
+      },
+      {
+        "id": "need_date",
+        "required": true,
+        "label": "thời điểm cần hàng",
+        "maps_to": "required_date",
+        "type": "enum",
+        "options": [
+          {
+            "value": "2",
+            "label": "Sau hai ngày"
+          },
+          {
+            "value": "7",
+            "label": "Sau một tuần"
+          }
+        ]
+      }
+    ],
+    "mapped": {
+      "quantity": 8,
+      "location": "north",
+      "required_date": "2"
+    },
+    "consent": {
+      "purpose": "quote_request",
+      "granted": true
+    }
+  },
+  "sales_fixture_state": "assigned",
+  "assignment_receipt": "5f219814-fd0e-40e7-9dc0-00c3d2e28300",
+  "assigned_to_real_sales": false
+}
