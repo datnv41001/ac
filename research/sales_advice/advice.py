@@ -1909,17 +1909,24 @@ def measured_value(observation, metric, allow_notes=False):
                         + (r"(?=$|[\s,.;:(])(?:.+)?" if allow_notes else ""), observation)
 
 
+def short_signed_measurement(row, metric, excerpt):
+    parts = scope_levels(row)
+    if metric not in ("thể tích", "dung tích") or len(parts) != 3:
+        return None
+    name, variant, _ = parts
+    return re.fullmatch(rf"ngày ({SHORT_DAY}), catalog ký xác nhận " + re.escape(metric)
+                        + r" trực tiếp ở vạch ([\w -]+?), " + re.escape(name) + r" \(([^()]+)\), "
+                        + re.escape(variant) + rf", đợt ({ID_TOKEN}), khi ([^,;.!?]+?) là (\d+(?:[.,]\d+)?) ({UNIT_RE})", excerpt)
+
+
 def signed_observation(row, metric, *, allow_notes=False):
     name = " ".join(scope_levels(row)[:2])
     excerpt = norm(row["excerpt"]).rstrip(".")
-    if metric in ("thể tích", "dung tích") and len(scope_levels(row)) == 3:
-        direct = re.fullmatch(rf"ngày ({SHORT_DAY}), catalog ký xác nhận " + re.escape(metric)
-                              + r" trực tiếp ở vạch ([\w -]+?), " + printed_identity(row)
-                              + rf", đợt ({ID_TOKEN}), khi ([^,;.!?]+?) là (\d+(?:[.,]\d+)?) ({UNIT_RE})", excerpt)
-        if direct:
-            day, mark, batch, setup, amount, unit = direct.groups()
-            observation = f"khi {setup}, {metric} đến vạch {mark} là {amount} {unit}"
-            return "đã", long_day(day), batch, measured_value(observation, metric)
+    direct = short_signed_measurement(row, metric, excerpt)
+    if direct and direct[3] == norm(row["sku"]):
+        day, mark, _, batch, setup, amount, unit = direct.groups()
+        observation = f"khi {setup}, {metric} đến vạch {mark} là {amount} {unit}"
+        return "đã", long_day(day), batch, measured_value(observation, metric)
     issue = re.fullmatch(r"catalog (đã|chưa) đối soát và ký phát hành kết luận (" + DAY + r") cho "
                          + re.escape(name) + r", (?:đợt|lô) (" + ID_TOKEN + r")\. (.+)", excerpt)
     if issue:
@@ -3944,6 +3951,11 @@ def independent_statement(row, withdrawn, evidence, named_origins=None, *, condi
     return statement
 
 
+def conditional_annex_comparison():
+    return ("Chỉ khi hai dòng dung tích đã ký đều hiện hành, đúng phạm vi, được phép dùng "
+            "và còn lệch sau quy đổi, Catalog mới đối soát một lần rồi chốt một nguồn ký, giá trị, đơn vị, revision và vị trí.")
+
+
 def verified_countercheck(record, directive, rule, proof, result, mark, setup, batch, subject):
     """The named annex verifies a reading; it cannot supply a missing sales permit."""
     if (len(proof["readings"]) != 1 or not proof["permit"] or not result[0] or result[1]
@@ -3957,7 +3969,7 @@ def verified_countercheck(record, directive, rule, proof, result, mark, setup, b
     signed = re.fullmatch(r"dòng dung tích hiện hành do catalog ký theo phép đo độc lập với " + re.escape(rule.quote)
                           + " cho vạch " + re.escape(mark) + ", " + printed_identity(record) + ", đợt " + re.escape(batch)
                           + ", khi " + re.escape(setup) + rf": (\d+(?:[.,]\d+)?) ({UNIT_RE})\. đã đối chiếu phụ lục, "
-                          + "xác thực đúng vị trí dòng ký là điều kiện cuối để dùng sổ " + ids[0] + " và quyền " + ids[1]
+                          + "xác thực đúng vị trí dòng ký là điều kiện cuối để dùng sổ " + ids[0] + r" và quyền ([\w-]+)"
                           + r"\.?", norm(record["excerpt"]))
     if not signed:
         return None
@@ -3967,16 +3979,41 @@ def verified_countercheck(record, directive, rule, proof, result, mark, setup, b
     missing = [label for key, label in (("revision", "revision"), ("locator", "vị trí"))
                if not usable_reference(record[key])]
     work = []
+    mismatch = signed[3] != norm(permit["source_id"])
+    source = record["source_id"]
+    reference = f"{source} bản {record['revision']}" if usable_reference(record["revision"]) else source
     if missing:
-        work.append(f"tra {' và '.join(missing)} của dòng {record['source_id']} đã ký {record['raw_value']} {record['raw_unit']}")
+        work.append(f"tra {' và '.join(missing)} của dòng {reference} đã ký {record['raw_value']} {record['raw_unit']}")
+    if mismatch:
+        work.append(f"xác thực hoặc bổ sung kết luận bằng văn bản của Catalog cho phép dùng dòng {reading['source_id']} "
+                    f"với quyền {permit['source_id']} hoặc quyền thay độc lập, đúng phạm vi, còn hiệu lực sau lệnh dừng. "
+                    f"Kết luận tại {source_reference(record)} dẫn quyền {signed[3].upper()}")
     measured, _, _ = volume_operands(reading, reading["raw_value"], norm(reading["raw_unit"]))
-    if value != measured:
+    unresolved = bool(work)
+    if value != measured and not unresolved:
         work.append(signed_reconciliation([reading, record]))
     if work:
         steps = " rồi ".join(work)
         keep = f"Giữ dòng {source_reference(reading)} và quyền {source_reference(permit)} theo điều kiện trên {source_reference(directive)}."
-        return gap("catalog_owner", "Chưa chốt được dòng đối chứng mà phụ lục yêu cầu.",
-                   f"{subject}. {keep} Catalog cần {steps}.", f"{subject}. {keep} Sales chỉ báo sau khi Catalog {steps}.")
+        later = " " + conditional_annex_comparison() if unresolved and value != measured else ""
+        if mismatch:
+            why = (f"Dòng đối chứng trên {reference} đã ký. Kết luận dẫn quyền {signed[3].upper()}, "
+                   f"còn quyền cần dùng là {permit['source_id']}.")
+            if missing:
+                why += f" Dòng ký còn thiếu {' và '.join(missing)}."
+            follow = "Tôi sẽ báo khi Catalog xác thực kết luận áp dụng cho đúng quyền hoặc quyền thay đủ căn cứ."
+        elif missing:
+            why = f"Dòng dung tích đối chứng trên {reference} đã ký, còn thiếu {' và '.join(missing)}."
+            follow = "Tôi sẽ báo sau khi Catalog xác thực " + " và ".join(missing) + " của dòng ký."
+        else:
+            why = "Số đo trên hai dòng dung tích đã ký còn lệch sau quy đổi."
+            follow = f"Catalog sẽ đối soát một lần rồi tôi báo theo quyền {permit['source_id']} khi đã chốt dòng dùng được."
+        if unresolved and value != measured:
+            follow += " Nếu hai dòng đủ căn cứ còn lệch, Catalog sẽ đối soát một lần trước khi báo."
+        claims, gaps = gap("catalog_owner", why, f"{subject}. {keep} Catalog cần {steps}.{later}",
+                           f"{subject}. {keep} Sales chỉ báo sau khi Catalog {steps}.{later}")
+        gaps[0][1]["customer_followup"] = follow
+        return claims, gaps
     claim, = result[0]
     claim["source_ids"].extend([directive["source_id"], record["source_id"]])
     claim["text"] += f" Đã xác thực phụ lục {directive['source_id']} tại dòng đối chứng {source_reference(record)}."
@@ -4030,15 +4067,21 @@ def withdrawn_volume(rows, directives, docs, metric, mark, setup, batch, day, ta
             for record in sorted(reference, key=lambda r: r["source_id"]):
                 ref = source_reference(record)
                 if record["state"] == "superseded":
-                    steps.append(f"Loại {ref} đã bị thay thế và tìm bản hiện hành.")
+                    steps.append(f"Loại {ref} đã bị thay thế. Tìm revision hiện hành của {record['source_id']}, "
+                                 "xác thực vị trí và dòng dung tích đã ký trên revision đó.")
                 unit = units(record["raw_unit"])
                 if unit and SCALES[unit[0]][0] != "volume":
                     steps.append(f"Loại ô {record['raw_value']} {record['raw_unit']} khỏi phép so dung tích.")
+                elif norm(record["excerpt"]).rstrip(".") == "ô in sẵn là trị số tham khảo. không có dòng đo dung tích được ký xác nhận":
+                    steps.append(f"Ô tham khảo {record['raw_value']} {record['raw_unit']} chưa ký, loại khỏi phép so dung tích.")
+                if record["state"] == "superseded":
+                    continue
                 if not usable_reference(record["locator"]):
                     steps.append(f"Tra vị trí và xác thực dòng dung tích đã ký trên bản hiện hành của {ref}.")
                 else:
                     steps.append(f"Xác thực dòng dung tích đã ký tại {ref}.")
             steps.append("Nếu thiếu dòng ký, cần kết luận bằng văn bản của Catalog cho phép dùng căn cứ độc lập.")
+            steps.append(conditional_annex_comparison())
             work = " ".join(steps)
             if not proof["conflict"] and len(proof["readings"]) == 1:
                 work += f" Giữ dòng đo {source_reference(proof['readings'][0])} nếu phụ lục cho phép."
@@ -4739,6 +4782,7 @@ def volume_under_withdrawals(rows, directives, docs, metric, mark, setup, batch,
     excluded_measurements = set()
     unlocated_cells = set()
     excluded = {}
+    scoped_register = any(norm(r["raw_value"]) == "phạm vi căn cứ" for r in directives)
     for row in rows:
         if norm(row["source_id"]) in codes:
             excluded[row["source_id"]] = ("nguồn đã rút" if norm(row["source_id"]) in confirmed
@@ -4784,6 +4828,16 @@ def volume_under_withdrawals(rows, directives, docs, metric, mark, setup, batch,
             if obs and obs[3]:
                 break
         if not obs or not obs[3]:
+            if scoped_register and not review_step:
+                for label in ("dung tích", "thể tích"):
+                    printed = short_signed_measurement(row, label, statement)
+                    if printed and printed[3] != norm(row["sku"]):
+                        both = f"dòng ký ghi {printed[3].upper()}, còn SKU khách hỏi là {row['sku']}"
+                        needed = (f"xác thực dòng dung tích đã ký đúng {row['sku']} hoặc lấy dòng thay độc lập "
+                                  "có đủ giá trị, đơn vị, revision và vị trí")
+                        repairs.append((f"loại dòng {source_reference(row)} vì {both}, {needed}", both, needed))
+                        excluded.pop(row["source_id"], None)
+                        break
             continue
         signed, when, lot, reading = obs
         if lot != batch:
@@ -4814,7 +4868,14 @@ def volume_under_withdrawals(rows, directives, docs, metric, mark, setup, batch,
             steps.append(f"bổ sung {' và '.join(missing_trace)} cho dòng {row['source_id']} đã ký {amount} {display_unit}")
             reason = f"dòng đã ký trên {row['source_id']} còn thiếu {' và '.join(missing_trace)}"
             followup = f"xác thực {' và '.join(missing_trace)} của dòng đã ký trên {row['source_id']}"
-        if issue:
+        if (issue and scoped_register and not review_step and SCALES[ALIASES[unit]][0] != "volume"
+                and any(short_signed_measurement(row, label, statement) for label in ("dung tích", "thể tích"))):
+            excluded.pop(row["source_id"], None)
+            steps.append(f"loại ô {row['raw_value']} {row['raw_unit']} vì dòng ký ghi {amount} {display_unit}, "
+                         "lấy dòng dung tích đã ký đính chính hoặc dòng thay độc lập đủ giá trị, đơn vị, revision và vị trí")
+            reason = f"dòng đã ký trên {row['source_id']} ghi đơn vị khối lượng, chưa xác nhận dung tích"
+            followup = "xác thực dòng dung tích đã ký đính chính hoặc dòng thay độc lập đúng phạm vi"
+        elif issue:
             steps.append(f"đối chiếu ô {row['raw_value']} {row['raw_unit']} với dòng ký {amount} {display_unit} và chốt một giá trị dung tích")
             reason = f"ô số và dòng ký trong cùng phiếu {row['source_id']} chưa thống nhất"
             followup = f"đối chiếu ô số với dòng ký trên {row['source_id']} và chốt một giá trị dung tích"
@@ -5020,7 +5081,6 @@ def volume_under_withdrawals(rows, directives, docs, metric, mark, setup, batch,
 
     tasks, reasons = [], []
     register_scope = any(register_directive(r) for r in directives)
-    scoped_register = any(norm(r["raw_value"]) == "phạm vi căn cứ" for r in directives)
     resume_work = ""
     if not measurement:
         if conflict:
