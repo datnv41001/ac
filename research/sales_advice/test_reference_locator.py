@@ -77,6 +77,14 @@ class ReferenceLocatorTests(unittest.TestCase):
                         self.assertNotIn("JM", task["resume_condition"])
                     else:
                         self.assertNotIn(condition, action)
+                    if profile == "mass_cell":
+                        for term in ("JM bản R9 thiếu vị trí", "0,639 g", "khối lượng", "so với RF",
+                                     "dòng dung tích đã ký trên JM nếu CW dẫn đến JM hoặc Catalog cần dùng JM"):
+                            self.assertIn(term, action)
+                    if profile == "old_cell":
+                        for term in ("JM bản R9 đã bị thay thế", "thiếu vị trí", "0,639 L chỉ để tham khảo",
+                                     "Chỉ tìm bản hiện hành nếu CW dẫn đến JM hoặc Catalog cần nguồn thay"):
+                            self.assertIn(term, action)
 
 
 if __name__ == "__main__":

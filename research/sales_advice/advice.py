@@ -3948,11 +3948,9 @@ def cited_annex_handoff(row, directive, reading, missing, right, expiry, subject
                   f"làm rõ ảnh hưởng tới {candidates} hoặc nguồn thay trước khi chọn dòng đo.")
         for line in excluded_measurements:
             check += f" Loại {line} khỏi phép so dung tích ở vạch {mark}."
-        for code, revision, value, unit in unlocated_cells:
-            against = rid if second_reading is None else f"{rid} và {second_reading['source_id']}"
-            check += (f" {code} bản {revision} thiếu vị trí nguồn. Ô {value} {unit} chỉ để tham khảo, "
-                      f"chưa dùng để so với {against}. Chỉ tra vị trí và dòng ký trên {code} nếu "
-                      f"{row['source_id']} dẫn đến {code} hoặc Catalog cần dùng {code} làm căn cứ.")
+        against = rid if second_reading is None else f"{rid} và {second_reading['source_id']}"
+        for cell in unlocated_cells:
+            check += " " + cell.catalog_note(row["source_id"], against)
     trace = " và ".join(missing)
     ref = rid if "revision" in missing else f"{rid} bản {reading['revision']}"
     if "vị trí" not in missing:
@@ -4110,6 +4108,42 @@ def cited_annex_handoff(row, directive, reading, missing, right, expiry, subject
 REFERENCE_FORM = re.compile(r"(?:biểu mẫu|mẫu|tài liệu) (?:chỉ (?:để|dùng để) )?tham khảo")
 
 
+class UnlocatedReferenceCell(NamedTuple):
+    code: str
+    revision: str
+    value: str
+    unit: str
+    dimension: str
+    retired: bool
+
+    def catalog_note(self, annex, against):
+        status = " đã bị thay thế và" if self.retired else ""
+        note = f"{self.code} bản {self.revision}{status} thiếu vị trí nguồn. Ô {self.value} {self.unit} chỉ để tham khảo, "
+        if self.dimension == "mass":
+            note += f"ghi khối lượng nên loại khỏi phép so với {against}. "
+        else:
+            note += f"chưa dùng để so với {against}. "
+        if self.retired:
+            return note + f"Chỉ tìm bản hiện hành nếu {annex} dẫn đến {self.code} hoặc Catalog cần nguồn thay."
+        line = "dòng dung tích đã ký" if self.dimension == "mass" else "dòng ký"
+        return note + (f"Chỉ tra vị trí và {line} trên {self.code} nếu {annex} dẫn đến {self.code} "
+                       f"hoặc Catalog cần dùng {self.code} làm căn cứ.")
+
+
+def unlocated_reference_cell(row):
+    if (usable_reference(row["locator"]) or not usable_reference(row["revision"])
+            or not REFERENCE_FORM.fullmatch(norm(row["excerpt"]).rstrip("."))):
+        return None
+    unit = units(row["raw_unit"])
+    if number(row["raw_value"]) is None or not unit or unit[1]:
+        return None
+    dimension = SCALES[unit[0]][0]
+    if dimension in ("volume", "mass"):
+        return UnlocatedReferenceCell(row["source_id"], row["revision"], row["raw_value"],
+                                      row["raw_unit"], dimension, row["state"] == "superseded")
+    return None
+
+
 def has_volume_cell(row):
     unit = units(row["raw_unit"])
     return number(row["raw_value"]) is not None and unit is not None and not unit[1] and SCALES[unit[0]][0] == "volume"
@@ -4186,6 +4220,7 @@ def pending_clause_ticket(row, directive, proof, alternative, subject, day, mark
             else:
                 return None
         excluded_measurements = proof["excluded_measurements"] & alternative["excluded_measurements"]
+        unlocated_cells = proof["unlocated_cells"] & alternative["unlocated_cells"]
         if "supplement_validity" in directive.pending_clauses:
             # History is read only for the ticket, after both interpretations agree on the current evidence.
             for record in records:
@@ -4194,10 +4229,12 @@ def pending_clause_ticket(row, directive, proof, alternative, subject, day, mark
                     note = unverified_cell_note(record, mark, directive.lot)
                     if note:
                         excluded_measurements.add(note)
+                    elif cell := unlocated_reference_cell(record):
+                        unlocated_cells.add(cell)
         return cited_annex_handoff(row, directive, reading, missing, permit, expiry, subject, day, proof["stop"],
                                    mark, wrong_mark, second_reading=readings[1] if paired_supplement else None,
                                    conflict=proof["conflict"], excluded_measurements=sorted(excluded_measurements),
-                                   unlocated_cells=sorted(proof["unlocated_cells"] & alternative["unlocated_cells"]))
+                                   unlocated_cells=sorted(unlocated_cells))
     if not permit:
         return None
     rid, pid = reading["source_id"], permit["source_id"]
@@ -4497,9 +4534,8 @@ def volume_under_withdrawals(rows, directives, docs, metric, mark, setup, batch,
                     note = unverified_cell_note(row, mark, batch)
                     if note:
                         excluded_measurements.add(note)
-                    elif (row["state"] == "current" and not usable_reference(row["locator"])
-                          and usable_reference(row["revision"]) and REFERENCE_FORM.fullmatch(text) and has_volume_cell(row)):
-                        unlocated_cells.add((row["source_id"], row["revision"], row["raw_value"], row["raw_unit"]))
+                    elif cell := unlocated_reference_cell(row):
+                        unlocated_cells.add(cell)
                 continue
         signed_row = dict(row, excerpt=statement)
         # A typed volume row may name the vessel in the field and only the quantity in its signed sentence.
