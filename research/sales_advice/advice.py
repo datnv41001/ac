@@ -6845,6 +6845,200 @@ def carton_reply(rows, claims, gaps):
     return " ".join([claim["text"] for claim in claims] + [msg for msg, _ in gaps])
 
 
+def notice_address_relation(stop, permit):
+    """Coordinates are comparable only in the same register and edition."""
+    if (not traced(stop) or not traced(permit) or
+            any(norm(stop[k]) != norm(permit[k]) for k in ("document", "revision"))):
+        return "unknown"
+    interval = GRANT_LINE_RANGE.fullmatch(norm(stop["locator"]))
+    section, line = grant_position(permit["locator"])
+    if not interval or not interval[1] or not section or not line or len(line) > 9:
+        return "unknown"
+    first, last = int(interval[2]), int(interval[3])
+    if not 0 < first <= last or not int(interval[1]):
+        return "unknown"
+    inside = section == interval[1].lstrip("0") and first <= int(line) <= last
+    return "stopped" if inside else "clear"
+
+
+def notice_target(row, permit, serial, text):
+    """Explicit named targets take precedence over a coincidental register address."""
+    if not traced(row):
+        return "unknown"
+    if text == ("tạm dừng tất cả quyền trong đợt này. chỉ báo khi có văn bản gỡ lệnh "
+                "hoặc văn bản ngoại lệ có thẩm quyền cho đợt và có quyền đúng ngày hỏi."):
+        return "batch"
+    if text == ("dừng dùng các quyền được ghi trong dải địa chỉ của thông báo này "
+                "cho tới khi có văn bản mở lại."):
+        return notice_address_relation(row, permit)
+    if not serial:
+        return "unknown"
+    separate = re.fullmatch(r"chỉ tạm dừng giấy ([\w-]+)\. hai giấy \1 và ([\w-]+) được cấp riêng\. "
+                            r"giấy \2 tiếp tục có hiệu lực theo kỳ hạn riêng\.", text)
+    if separate and separate[1] != separate[2] and separate[2] == serial:
+        return "clear"
+    if text == (f"tạm dừng cả giấy mang số {serial} trong sổ phát hành. chỉ báo lại khi có văn bản "
+                "mở lại giấy đó hoặc có quyền khác đúng phạm vi cấp sau thông báo."):
+        return "stopped"
+    return "unknown"
+
+
+def register_reading(row, place, primary):
+    amount = r"([0-9]+(?:[.,][0-9]+)?) (ml|l|lít|g|kg)"
+    if primary:
+        pattern = rf"catalog đã ký dòng đo riêng của {place}, xác nhận {amount} theo chuẩn đong độc lập\."
+    else:
+        pattern = rf"dòng dung tích đối chứng đã ký, có hiệu lực cho {place}\. kết quả {amount}\."
+    matched = re.fullmatch(pattern, norm(row["excerpt"]))
+    if matched and traced(row):
+        value, error = documented_volume(row, *matched.groups())
+        if not error:
+            return value, row, matched[1], ALIASES[matched[2]]
+    return None
+
+
+def register_advice(q, rows):
+    """A notice is a control on a grant, not a substitute grant or measurement."""
+    notice_field = "thông báo về quyền"
+    if not any(norm(row["field"]) == notice_field for row in rows) or "volume" not in families(q):
+        return None
+    scopes = {tuple(scope_levels(r)) for r in rows if norm(r["field"]) == "dung tích sử dụng"}
+    matches = [s for s in scopes if len(s) == 3 and all(contains(q, part) for part in s)]
+    dates = re.findall(r"\bngày (" + SHORT_DAY + r")(?![/\d])", q)
+    lots = BATCH.findall(q)
+    marks = re.findall(r"\bvạch ([\w -]+?)(?= cho đợt\b|[,.;?!]|$)", q)
+    ambiguous = re.search(r"\b(?:trừ|không phải|thay vì|hoặc|trở về trước|trở đi)\b", q)
+    if (ambiguous or len(matches) != 1 or len(dates) != 1 or len(lots) != 1 or len(marks) != 1
+            or not civil_day(dates[0]) or len(re.findall(SHORT_DAY, q)) != 1 or re.search(SHORT_DAY + r"/\d+", q)):
+        return gap("customer", "Cần xác định một cấu hình, đợt, vạch và ngày hỏi.",
+                   "Xác nhận phạm vi còn thiếu của câu hỏi.", "Đã xác định đúng phạm vi để đối chiếu quyền.")
+    scope, day, lot, mark = matches[0], dates[0], lots[0], marks[0].strip()
+    sku = rows[0]["sku"]
+    subject = f"{sku}, {', '.join(scope)}, đợt {lot.upper()}, vạch {mark}"
+    place = re.escape(norm(subject))
+    fields = {}
+    components = {}
+    extra_control = False
+    for row in rows:
+        path = tuple(scope_levels(row))
+        field = norm(row["field"])
+        if path == scope:
+            fields.setdefault(field, []).append(row)
+        elif path[:-1] == scope and contains(q, field) and field in {
+                "màu " + path[-1], "khối lượng " + path[-1], "trọng lượng " + path[-1]}:
+            components.setdefault(field, []).append(row)
+        elif path == scope[:len(path)] and field in AUTHORITY_FIELDS | DOSSIER_CONTROLS | {notice_field}:
+            extra_control = True
+    claims, tasks, causes = [], [], []
+    def need(reason, work):
+        causes.append(reason)
+        tasks.append(work)
+
+    component_gaps = []
+    def missing_component(field):
+        _, missing = gap("catalog_owner", f"Thiếu nguồn đã xác thực cho {field}.",
+                         f"Tra nguồn hiện hành của {field} cho {sku}, đúng bộ phận và điều kiện.",
+                         f"Sales chỉ báo {field} sau khi Catalog xác nhận giá trị, điều kiện, revision và vị trí nguồn.")
+        component_gaps.extend(missing)
+
+    for field, items in components.items():
+        if len(items) == 1 and traced(items[0]) and grounded(items[0]):
+            claims.append(quoted(items[0]))
+        else:
+            missing_component(field)
+    attribute_question = q
+    for part in (*scope, "vạch " + mark):
+        attribute_question = attribute_question.replace(part, " ")
+    for family, label in (("color", "màu"), ("mass", "khối lượng")):
+        if family in families(attribute_question) and not any(family in families(field) for field in components):
+            missing_component(f"{label} của bộ phận được hỏi")
+    measure, check = "dung tích sử dụng", "dòng đối chứng đã ký"
+    grant, stop = "quyền tư vấn", "lệnh dừng tư vấn"
+    if extra_control or set(fields) - {measure, check, grant, stop, notice_field}:
+        need("còn điều khoản chưa xác minh", f"Kiểm phạm vi điều khoản bổ sung cho {subject}")
+    readings = []
+    for field in (measure, check):
+        for row in fields.get(field, []):
+            reading = register_reading(row, place, field == measure)
+            if reading:
+                readings.append(reading)
+            else:
+                need(f"dòng {row['source_id']} chưa đủ căn cứ",
+                     f"Xác thực dòng dung tích đã ký đúng phạm vi, giá trị, đơn vị và vị trí trên {source_reference(row)}")
+    if not readings:
+        need("thiếu dòng đo đủ căn cứ", f"Lấy dòng dung tích hiện hành đã ký cho {subject}")
+    values = {reading[0] for reading in readings}
+    disputed = len(values) > 1
+    if disputed:
+        difference = fmt((max(values) - min(values)) / SCALES["ml"][1])
+        need("hai dòng đo đã ký chưa thống nhất",
+             signed_reconciliation([reading[1] for reading in readings], difference_ml=difference))
+    barriers, permits = fields.get(stop, []), fields.get(grant, [])
+    barrier = None
+    if len(barriers) == 1 and traced(barriers[0]) and norm(barriers[0]["raw_value"]) == "dừng" and not barriers[0]["raw_unit"]:
+        match = re.fullmatch(rf"từ ({SHORT_DAY}), dừng báo dung tích cho {place} cho tới khi được cấp quyền "
+                             r"đúng phạm vi sau lệnh\.", norm(barriers[0]["excerpt"]))
+        barrier = civil_day(match[1]) if match else None
+    permit = permits[0] if len(permits) == 1 else None
+    serial, valid = None, False
+    if permit and traced(permit) and norm(permit["raw_value"]) == "mở lại" and not permit["raw_unit"]:
+        match = re.fullmatch(rf"cho phép sales báo dung tích của {place}\. giấy số ([\w-]+) cấp ngày ({SHORT_DAY}), "
+                             rf"hiệu lực đến hết ({SHORT_DAY}), được duyệt độc lập với sổ chuyển ca và nguồn thử máy\.",
+                             norm(permit["excerpt"]))
+        if match:
+            serial = match[1]
+            start, end = civil_day(match[2]), civil_day(match[3])
+            valid = bool(barrier and start and end and barrier < start <= civil_day(day) <= end)
+    if not valid:
+        need("chưa xác nhận được quyền cho ngày hỏi",
+             f"Xác thực hoặc bổ sung quyền cho {subject} ngày {day}, cấp sau lệnh dừng đúng phạm vi")
+    notices_clear = True
+    for note in fields.get(notice_field, []):
+        match = re.fullmatch(rf"ngày ({SHORT_DAY}), với {place}\. (.+)", norm(note["excerpt"]))
+        when = civil_day(match[1]) if match else None
+        if when and when > civil_day(day) and traced(note):
+            continue
+        kind = "unknown"
+        if (permit and when and norm(note["raw_value"]) == "đích lệnh" and not note["raw_unit"]):
+            kind = notice_target(note, permit, serial, match[2])
+        notices_clear = notices_clear and kind == "clear"
+        note_ref = source_reference(note)
+        permit_ref = source_reference(permit) if permit else "quyền định dùng"
+        if kind == "unknown":
+            need(f"chưa rõ {note['source_id']} có dừng quyền định dùng",
+                 f"Xác định đích lệnh trên {note_ref} đối với {permit_ref}. Chỉ tra dải dòng nếu sổ, revision "
+                 "và dẫn chiếu chưa xác định được đích. Dùng quyền riêng nếu xác nhận còn hiệu lực; "
+                 "nếu quyền bị dừng, lấy văn bản mở lại hoặc quyền thay đúng phạm vi")
+        elif kind == "batch":
+            need("đợt đang bị dừng", f"Lấy văn bản gỡ lệnh {note_ref} hoặc ngoại lệ có thẩm quyền cho đợt")
+        elif kind == "stopped":
+            need(f"quyền {permit['source_id']} thuộc lệnh dừng",
+                 f"Xác thực văn bản mở lại {permit_ref} hoặc quyền khác đúng phạm vi cấp sau {note_ref}")
+    if not fields.get(notice_field):
+        need("thiếu căn cứ về đích lệnh", "Xác minh thông báo áp dụng cho đúng cấu hình")
+    if tasks:
+        context = f"{subject} ngày {day}"
+        retain = []
+        if readings and not disputed:
+            retain.append("Giữ dòng ký " + ", ".join(source_reference(v[1]) for v in readings))
+        if valid and notices_clear and fields.get(notice_field) and not extra_control:
+            retain.append(f"Giữ quyền {source_reference(permit)} cho {day}")
+        work = ". ".join(tasks + retain)
+        reason = "Chưa thể báo dung tích vì " + " và ".join(causes) + "."
+        resume = f"Cho {context}, Catalog cần hoàn tất: {work}. Sales chỉ báo giá trị đã chốt khi đủ dòng ký và quyền đúng ngày."
+        _, gaps = gap("catalog_owner", reason, f"Cho {context}: {work}.", resume)
+        gaps[0][1]["customer_followup"] = (f"Tôi sẽ báo sau khi Catalog xác nhận quyền cho {day} "
+                                           + ("và chốt một giá trị sau đối soát." if disputed else "và dòng ký đủ căn cứ."))
+        return claims, gaps + component_gaps
+    value_claim = signed_volume_claim(readings, "ml", f"{subject} ngày {day}", cite_reading=True)
+    value_claim["source_ids"].append(permit["source_id"])
+    value_claim["source_ids"].extend(r["source_id"] for r in fields[notice_field] + barriers)
+    value_claim["text"] += f" Quyền {source_reference(permit)} còn hiệu lực cho {day}."
+    value_claim["_sales_delivery"] = value_claim["text"]
+    value_claim["_sales_complete"] = True
+    return [value_claim, *claims], component_gaps
+
+
 def sales_reply(claims, gaps):
     parts = [c["text"] for c in claims] + [a.get("customer_reason", reason) for reason, a in gaps]
     followups = dict.fromkeys(a.get("customer_followup", "Tôi cần đối chiếu lại với Catalog trước khi xác nhận phần này."
@@ -6903,7 +7097,11 @@ def advise(data):
                         batch = None
                     context = (batch, next(iter(dates)) if len(dates) == 1 else None)
                 setups = set()
-                if dated and header:
+                registered = register_advice(q, eligible) if not carton else None
+                if registered is not None:
+                    claims, gaps = registered
+                    parts = []
+                elif dated and header:
                     claims, gaps, mark_reply = dated_question(lookup, eligible, header, data["records"])
                     parts = []
                 else:
