@@ -7007,6 +7007,7 @@ def register_advice(q, rows):
                 missing_locator.append(row)
             else:
                 rejected.append(row)
+    choice = None
     if rejected and missing_locator and not readings:
         reasons = ", ".join(excluded_reading_reason(row, lot) for row in rejected)
         signed = " hoặc ".join(f"{row['source_id']} {row['revision']}" for row in missing_locator)
@@ -7047,6 +7048,7 @@ def register_advice(q, rows):
     permit = permits[0] if len(permits) == 1 else None
     serial, valid = None, False
     grant_reason = "chưa xác nhận được quyền cho ngày hỏi"
+    exclusions = []
     grant_work = f"Xác thực hoặc bổ sung quyền cho {subject} ngày {day}, cấp{after}"
     if permit and traced(permit) and norm(permit["raw_value"]) == "mở lại" and not permit["raw_unit"]:
         grant_scope = re.escape(norm(subject).rsplit(", vạch ", 1)[0])
@@ -7057,7 +7059,6 @@ def register_advice(q, rows):
             grant_mark, serial, issued, expiry = match.groups()
             start, end = civil_day(issued), civil_day(expiry)
             valid = bool(barrier and start and end and grant_mark == mark and barrier < start <= civil_day(day) <= end)
-            exclusions = []
             if grant_mark != mark:
                 exclusions.append(f"chỉ mở vạch {grant_mark}")
             if start and end and start <= end < civil_day(day):
@@ -7066,8 +7067,14 @@ def register_advice(q, rows):
                 grant_reason = f"{permit['source_id']} " + " và ".join(exclusions)
                 grant_work = (f"Loại {source_reference(permit)} vì " + " và ".join(exclusions)
                               + f". Lấy quyền khác cho {subject} ngày {day}, cấp{after}")
+    customer_intro = "Tôi sẽ báo sau khi Catalog "
     if not valid:
-        need(grant_reason, grant_work, f"có quyền đúng vạch {mark} cho {day}{after}")
+        grant_promise = f"có quyền đúng vạch {mark} cho {day}{after}"
+        if choice and exclusions:
+            promises.remove(choice)
+            customer_intro = f"Catalog sẽ {choice}. Dù dùng dòng nào, tôi chỉ báo số khi "
+            grant_promise = f"có quyền mới cho vạch {mark} ngày {day}, được cấp{after}"
+        need(grant_reason, grant_work, grant_promise)
     notices_clear = True
     for note in fields.get(notice_field, []):
         match = re.fullmatch(rf"ngày ({SHORT_DAY}), với {place}\. (.+)", norm(note["excerpt"]))
@@ -7134,7 +7141,7 @@ def register_advice(q, rows):
             else:
                 sources = ", ".join(r[1]["source_id"] for r in readings)
                 ordered.append(f"đối soát các dòng ký {sources} một lần và chốt số được báo cho {day}")
-        gaps[0][1]["customer_followup"] = "Tôi sẽ báo sau khi Catalog " + " và ".join(ordered) + "."
+        gaps[0][1]["customer_followup"] = customer_intro + " và ".join(ordered) + "."
         return claims, gaps + component_gaps
     value_claim = signed_volume_claim(readings, "ml", f"{subject} ngày {day}", cite_reading=True)
     if missing_locator:
