@@ -1,11 +1,15 @@
 # AMC · Lộ trình phát triển và điểm tiếp quản
 
-Cập nhật ngày 02/12/2026 theo giờ Việt Nam. Chủ sản phẩm giữ quyền quyết định phạm vi, dữ liệu, ngân sách và phát hành. Mục tiêu là giảm phần việc Marketing và Sales mà cá nhân, đội in-house và agency phải làm lại. Đơn vị giá trị cuối cùng là **một đầu ra đúng revision mà doanh nghiệp thực sự sử dụng và người có thẩm quyền tiếp nhận**. Số đã xác minh hiện tại **0**.
+Cập nhật ngày 10/12/2026 theo giờ Việt Nam. Chủ sản phẩm giữ quyền quyết định phạm vi, dữ liệu, ngân sách và phát hành. Mục tiêu là giảm phần việc Marketing và Sales mà cá nhân, đội in-house và agency phải làm lại. Đơn vị giá trị cuối cùng là **một đầu ra đúng revision mà doanh nghiệp thực sự sử dụng và người có thẩm quyền tiếp nhận**. Số đã xác minh hiện tại **0**.
 
 ## Khi chủ sản phẩm nói “tiếp tục”
 
+**Mốc 10/12/2026 · Landing Mộc PASS_DEV.** Tại `2e633f12bcce516230afa97ff3d3d431dcc0aa36`, cả 3/3 lượt bấm gửi từ bố cục Giới thiệu, Quy cách và Yêu cầu nhanh đến đúng inbox Sales trên Chromium/SQLite. Reviewer đóng 3/3 finding về phạm vi HN cạnh giá, giới hạn biểu mẫu thử 1–100 hộp và ngày lịch/consent trên thẻ. Có thể lần lại theo `docs/evaluation/moc-rfq/click-to-sales/` tại commit trên. Mốc đạt là Sales đã nhận đúng việc trong DEV.
+
+**Ưu tiên nghiệp vụ tiếp theo · từ RFQ đến bản nháp Sales dùng được.** Đề xuất chọn phiếu Mộc 8 hộp để Sales soạn một phản hồi từ dữ kiện khách đã gửi. Kiểm rằng Sales dùng lại số hộp, địa bàn và ngày cần hàng, đối chiếu F1/F2, xác minh giá hiện hành trước khi báo chính thức và chỉ chuyển Catalog câu hỏi thiếu nguồn. Người phụ trách Sales đánh dấu dùng ngay, cần sửa hoặc trả lại; ghi trường sửa, lý do và phút công thực tế khi có work order được duyệt. H801 giữ WORK_ORDER_PENDING, chưa thử tại quầy. Business-accepted Marketing Work Units = 0.
+
 1. Đọc mục này, đầu [HANDOFF](../HANDOFF.md), [sổ trạng thái](IMPLEMENTATION_STATUS.md) và [các cổng phát hành](SECURITY_AND_GA_BLOCKERS.md). Đối chiếu nhánh, SHA/tree, diff và việc chưa push trước khi viết. Nhánh chính là `main`. Một nhánh nghiên cứu hoặc một file trên máy chưa chứng minh main có chức năng đó.
-2. **Con trỏ hiện tại là AMC-EDITOR-CLAIM-01 · READY_FOR_DEV trong phạm vi DEV tổng hợp đã duyệt.** Bắt đầu ở bước số 1 của phiếu 15 trường bên dưới. Nếu phiên trước đã có commit kèm receipt đạt, đọc dòng bàn giao mới nhất và đi tiếp từ phép kiểm còn thiếu. Nếu có work order thật vừa được duyệt, ưu tiên giao đúng Guide theo work order đó.
+2. **Bước đề xuất hiện tại là phiếu Mộc 8 hộp ở trên.** Dùng phiếu DEV để đánh giá bản nháp. Chỉ ghi nhận sử dụng thực tế khi có work order và bằng chứng tiếp nhận. AMC-EDITOR-CLAIM-01 ở phần dưới là mốc lịch sử.
 3. Mỗi lượt chọn một việc mà người nhận có thể dùng hoặc đánh giá, ghi giả định, tìm bằng chứng ngược, viết phép thử chặn lỗi rồi thực hiện. Tách thử thuận, thử nghịch và phần chưa đo. Mỗi milestone đã xong ghi commit, tree, artifact, người nhận, việc kế tiếp và điều kiện dừng. Đẩy nhánh milestone khi quyền GitHub và trigger phù hợp. Merge vào main cần quyết định riêng.
 4. Khi bị chặn, giữ lần trả về đầu, lý do, chủ quyết định và điều kiện mở lại. Tiếp tục việc độc lập đứng kế trong hàng ưu tiên. Kiểm nguồn và công nghệ trong lúc xử lý vấn đề cụ thể theo [sổ nghiên cứu](research/AMC-APPLIED-SOURCES.md). Cập nhật con trỏ trong cùng thay đổi nếu bước kế tiếp đã đổi.
 
