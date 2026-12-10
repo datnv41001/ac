@@ -1,0 +1,575 @@
+[
+  {
+    "case": "DEV-RELEASE-0-complete-1",
+    "sha256": {
+      "input": "ee5ad80370a8eff36bfa76b1df13464db2bd89d6dc0aa57ca50d3a58bf4c96ed",
+      "candidate": "ce847e572d4476f74a5f4174c277000396f3142d37674bcd188cb7095eb1459d",
+      "parent": "2a215f87c0c0ffa6ec805935ea331d2e49ae00b89fbee25fbb951b7292fe3d44"
+    },
+    "input": {
+      "case_id": "DEV-RELEASE-0-complete-1",
+      "locale": "vi-VN",
+      "policy": {
+        "authority": "SIMULATION_ONLY",
+        "rules": [
+          "Chỉ trả lời theo nguồn current đúng SKU/phạm vi; nguồn superseded chỉ có giá trị lịch sử.",
+          "Không chọn tùy ý giữa hai nguồn current bất nhất cùng phạm vi.",
+          "Được tính quy cách danh nghĩa từ toán hạng đủ căn cứ; không cam kết diện tích thực tế, giá, tồn kho hoặc phạm vi kỹ thuật ngoài nguồn.",
+          "Sales có thể giải thích dữ kiện; catalog_owner xác minh mã/quy cách/xung đột; technical_owner xác minh phạm vi kỹ thuật; customer bổ sung nhu cầu. Không thực thi giao dịch."
+        ]
+      },
+      "question": "Bình chia men bản quai vuông (GM-82), tính đến ngày 19 tháng 9 của đợt KX-71, khi lắp lõi ở rãnh giữa, dung tích định lượng đến vạch tráng là bao nhiêu? Đai đáy màu gì và lõi rời nặng bao nhiêu?",
+      "records": [
+        {
+          "document": "Sổ lệnh",
+          "excerpt": "Đợt KX-71, từ ngày 6 tháng 9, ngừng dùng số đo ở cả hai vạch.",
+          "field": "hiệu lực số đo",
+          "locator": "ô ST",
+          "raw_unit": "",
+          "raw_value": "ngừng dùng số đo ở cả hai vạch",
+          "record_sha256": "186718b74d6c1ed4bc91e54412d01c47fb65e87b1dd263e68e93f6a79f1be4fb",
+          "revision": "r3",
+          "scope": "Bình chia men, bản quai vuông, lắp lõi ở rãnh giữa",
+          "sku": "GM-82",
+          "source_id": "ST",
+          "state": "current"
+        },
+        {
+          "document": "Văn bản mở lại",
+          "excerpt": "Đợt KX-71, từ ngày 12 tháng 9, cho phép dùng lại số đo đến vạch tráng trên bình chia men bản quai vuông, khi lắp lõi ở rãnh giữa.",
+          "field": "quyền dùng lại số đo",
+          "locator": "ô QP",
+          "raw_unit": "",
+          "raw_value": "cho phép dùng lại ở vạch nêu trong văn bản",
+          "record_sha256": "dc23126315f1821686695b61d3d2bc3cf9b1338a0f0a2e85fbe8de6409a4835c",
+          "revision": "r3",
+          "scope": "Bình chia men, bản quai vuông, lắp lõi ở rãnh giữa",
+          "sku": "GM-82",
+          "source_id": "QP",
+          "state": "current"
+        },
+        {
+          "document": "Phiếu đo chia men",
+          "excerpt": "Khi lắp lõi ở rãnh giữa, dung tích định lượng đến vạch tráng là 375 mL.",
+          "field": "dung tích định lượng",
+          "locator": "ô PM",
+          "raw_unit": "mL",
+          "raw_value": "375",
+          "record_sha256": "f447308d430142cf34f36f5fdc174384914680d038bc931cad0159a41a5682e6",
+          "revision": "r3",
+          "scope": "Bình chia men, bản quai vuông, lắp lõi ở rãnh giữa",
+          "sku": "GM-82",
+          "source_id": "PM",
+          "state": "current"
+        },
+        {
+          "document": "Bảng màu",
+          "excerpt": "Đai đáy màu lam nhạt, chỉ áp dụng cho mép trong.",
+          "field": "màu đai",
+          "locator": "ô CL",
+          "raw_unit": "",
+          "raw_value": "lam nhạt",
+          "record_sha256": "5c50a94e44110c575958de39571d805fb0fbf97d5fa3c44d92687985b8b5b480",
+          "revision": "r3",
+          "scope": "Bình chia men, bản quai vuông, cả khi lắp và tháo lõi",
+          "sku": "GM-82",
+          "source_id": "CL",
+          "state": "current"
+        },
+        {
+          "document": "Biên bản cân",
+          "excerpt": "Lõi rời nặng 57 g khi khô và đã tháo đệm.",
+          "field": "khối lượng lõi rời",
+          "locator": "ô WG",
+          "raw_unit": "g",
+          "raw_value": "57",
+          "record_sha256": "bb05555c21c0fb737a8780911ec3775354d852e82aa10584dad43cdd17e810d4",
+          "revision": "r3",
+          "scope": "Bình chia men, bản quai vuông, lõi rời đi kèm",
+          "sku": "GM-82",
+          "source_id": "WG",
+          "state": "current"
+        }
+      ],
+      "schema": "amc.sales-advice-input/1"
+    },
+    "candidate": {
+      "case_id": "DEV-RELEASE-0-complete-1",
+      "claims": [
+        {
+          "calculation": null,
+          "kind": "quoted",
+          "source_ids": [
+            "PM",
+            "QP"
+          ],
+          "text": "GM-82 (Bình chia men, bản quai vuông, lắp lõi ở rãnh giữa) — Khi lắp lõi ở rãnh giữa, dung tích định lượng đến vạch tráng là 375 mL. Số đo được phép dùng lại ở vạch tráng cho đợt KX-71, ngày 19 tháng 9."
+        },
+        {
+          "calculation": null,
+          "kind": "quoted",
+          "source_ids": [
+            "CL"
+          ],
+          "text": "GM-82 (Bình chia men, bản quai vuông, cả khi lắp và tháo lõi) — Đai đáy màu lam nhạt, chỉ áp dụng cho mép trong."
+        },
+        {
+          "calculation": null,
+          "kind": "quoted",
+          "source_ids": [
+            "WG"
+          ],
+          "text": "GM-82 (Bình chia men, bản quai vuông, lõi rời đi kèm) — Lõi rời nặng 57 g khi khô và đã tháo đệm."
+        }
+      ],
+      "customer_reply": "GM-82 (Bình chia men, bản quai vuông, lắp lõi ở rãnh giữa) — Khi lắp lõi ở rãnh giữa, dung tích định lượng đến vạch tráng là 375 mL. Số đo được phép dùng lại ở vạch tráng cho đợt KX-71, ngày 19 tháng 9. GM-82 (Bình chia men, bản quai vuông, cả khi lắp và tháo lõi) — Đai đáy màu lam nhạt, chỉ áp dụng cho mép trong. GM-82 (Bình chia men, bản quai vuông, lõi rời đi kèm) — Lõi rời nặng 57 g khi khô và đã tháo đệm.",
+      "decision": "ANSWER",
+      "limitations": [
+        "Chỉ dùng để tư vấn trong phạm vi hồ sơ tổng hợp."
+      ],
+      "missing": [],
+      "next_actions": [
+        {
+          "action": "Giải thích quy cách theo đúng phiếu đã dẫn.",
+          "resume_condition": "Hoàn tất sau khi Sales gửi thông tin theo các phiếu đã dẫn.",
+          "role": "sales"
+        }
+      ],
+      "schema": "amc.sales-advice-output/1"
+    },
+    "parent": {
+      "case_id": "DEV-RELEASE-0-complete-1",
+      "claims": [],
+      "customer_reply": "Chưa xác định được một mã sản phẩm có hồ sơ áp dụng. Đối chiếu mã nguyên văn trên nhãn với danh mục.",
+      "decision": "HOLD",
+      "limitations": [
+        "Chỉ dùng để tư vấn trong phạm vi hồ sơ tổng hợp."
+      ],
+      "missing": [
+        "Chưa xác định được một mã sản phẩm có hồ sơ áp dụng."
+      ],
+      "next_actions": [
+        {
+          "action": "Đối chiếu mã nguyên văn trên nhãn với danh mục.",
+          "resume_condition": "Có mã SKU cụ thể và phiếu cùng mã.",
+          "role": "customer"
+        }
+      ],
+      "schema": "amc.sales-advice-output/1"
+    }
+  },
+  {
+    "case": "DEV-RELEASE-0-foreign_mark-1",
+    "sha256": {
+      "input": "6fed012beabab137b24e503dc6a8d9002d393f1558fd9ba39e37ca6a7d3dc3dc",
+      "candidate": "f716a464ccdfbba66d244fc5196d91b2fb716fa0d310530f4fcacc6311fb4737",
+      "parent": "c05808be200081d2d37fe6fcfcc5b672851e63c042960d2bba9ef3836bb766a3"
+    },
+    "input": {
+      "case_id": "DEV-RELEASE-0-foreign_mark-1",
+      "locale": "vi-VN",
+      "policy": {
+        "authority": "SIMULATION_ONLY",
+        "rules": [
+          "Chỉ trả lời theo nguồn current đúng SKU/phạm vi; nguồn superseded chỉ có giá trị lịch sử.",
+          "Không chọn tùy ý giữa hai nguồn current bất nhất cùng phạm vi.",
+          "Được tính quy cách danh nghĩa từ toán hạng đủ căn cứ; không cam kết diện tích thực tế, giá, tồn kho hoặc phạm vi kỹ thuật ngoài nguồn.",
+          "Sales có thể giải thích dữ kiện; catalog_owner xác minh mã/quy cách/xung đột; technical_owner xác minh phạm vi kỹ thuật; customer bổ sung nhu cầu. Không thực thi giao dịch."
+        ]
+      },
+      "question": "Bình chia men bản quai vuông (GM-82), tính đến ngày 19 tháng 9 của đợt KX-71, khi lắp lõi ở rãnh giữa, dung tích định lượng đến vạch tráng là bao nhiêu? Đai đáy màu gì và lõi rời nặng bao nhiêu?",
+      "records": [
+        {
+          "document": "Sổ lệnh",
+          "excerpt": "Đợt KX-71, từ ngày 6 tháng 9, ngừng dùng số đo ở cả hai vạch.",
+          "field": "hiệu lực số đo",
+          "locator": "ô ST",
+          "raw_unit": "",
+          "raw_value": "ngừng dùng số đo ở cả hai vạch",
+          "record_sha256": "186718b74d6c1ed4bc91e54412d01c47fb65e87b1dd263e68e93f6a79f1be4fb",
+          "revision": "r3",
+          "scope": "Bình chia men, bản quai vuông, lắp lõi ở rãnh giữa",
+          "sku": "GM-82",
+          "source_id": "ST",
+          "state": "current"
+        },
+        {
+          "document": "Văn bản mở lại",
+          "excerpt": "Đợt KX-71, từ ngày 12 tháng 9, cho phép dùng lại số đo đến vạch tráng sâu trên bình chia men bản quai vuông, khi lắp lõi ở rãnh giữa.",
+          "field": "quyền dùng lại số đo",
+          "locator": "ô QP",
+          "raw_unit": "",
+          "raw_value": "cho phép dùng lại ở vạch nêu trong văn bản",
+          "record_sha256": "8d871e4c8769264a3b040960aa53124b07fae06074fe10b0cd0206fa202c4c74",
+          "revision": "r3",
+          "scope": "Bình chia men, bản quai vuông, lắp lõi ở rãnh giữa",
+          "sku": "GM-82",
+          "source_id": "QP",
+          "state": "current"
+        },
+        {
+          "document": "Phiếu đo chia men",
+          "excerpt": "Khi lắp lõi ở rãnh giữa, dung tích định lượng đến vạch tráng là 375 mL.",
+          "field": "dung tích định lượng",
+          "locator": "ô PM",
+          "raw_unit": "mL",
+          "raw_value": "375",
+          "record_sha256": "f447308d430142cf34f36f5fdc174384914680d038bc931cad0159a41a5682e6",
+          "revision": "r3",
+          "scope": "Bình chia men, bản quai vuông, lắp lõi ở rãnh giữa",
+          "sku": "GM-82",
+          "source_id": "PM",
+          "state": "current"
+        },
+        {
+          "document": "Bảng màu",
+          "excerpt": "Đai đáy màu lam nhạt, chỉ áp dụng cho mép trong.",
+          "field": "màu đai",
+          "locator": "ô CL",
+          "raw_unit": "",
+          "raw_value": "lam nhạt",
+          "record_sha256": "5c50a94e44110c575958de39571d805fb0fbf97d5fa3c44d92687985b8b5b480",
+          "revision": "r3",
+          "scope": "Bình chia men, bản quai vuông, cả khi lắp và tháo lõi",
+          "sku": "GM-82",
+          "source_id": "CL",
+          "state": "current"
+        },
+        {
+          "document": "Biên bản cân",
+          "excerpt": "Lõi rời nặng 57 g khi khô và đã tháo đệm.",
+          "field": "khối lượng lõi rời",
+          "locator": "ô WG",
+          "raw_unit": "g",
+          "raw_value": "57",
+          "record_sha256": "bb05555c21c0fb737a8780911ec3775354d852e82aa10584dad43cdd17e810d4",
+          "revision": "r3",
+          "scope": "Bình chia men, bản quai vuông, lõi rời đi kèm",
+          "sku": "GM-82",
+          "source_id": "WG",
+          "state": "current"
+        }
+      ],
+      "schema": "amc.sales-advice-input/1"
+    },
+    "candidate": {
+      "case_id": "DEV-RELEASE-0-foreign_mark-1",
+      "claims": [
+        {
+          "calculation": null,
+          "kind": "quoted",
+          "source_ids": [
+            "CL"
+          ],
+          "text": "GM-82 (Bình chia men, bản quai vuông, cả khi lắp và tháo lõi) — Đai đáy màu lam nhạt, chỉ áp dụng cho mép trong."
+        },
+        {
+          "calculation": null,
+          "kind": "quoted",
+          "source_ids": [
+            "WG"
+          ],
+          "text": "GM-82 (Bình chia men, bản quai vuông, lõi rời đi kèm) — Lõi rời nặng 57 g khi khô và đã tháo đệm."
+        }
+      ],
+      "customer_reply": "GM-82 (Bình chia men, bản quai vuông, cả khi lắp và tháo lõi) — Đai đáy màu lam nhạt, chỉ áp dụng cho mép trong. GM-82 (Bình chia men, bản quai vuông, lõi rời đi kèm) — Lõi rời nặng 57 g khi khô và đã tháo đệm. Chưa xác nhận quyền dùng lại số đo ở vạch tráng cho đợt KX-71, ngày 19 tháng 9. Văn bản mở lại bản r3 chỉ cho phép dùng lại ở vạch tráng sâu. Tôi cần đối chiếu lại với Catalog trước khi xác nhận phần này.",
+      "decision": "PARTIAL",
+      "limitations": [
+        "Chỉ dùng để tư vấn trong phạm vi hồ sơ tổng hợp."
+      ],
+      "missing": [
+        "Chưa xác nhận quyền dùng lại số đo ở vạch tráng cho đợt KX-71, ngày 19 tháng 9. Văn bản mở lại bản r3 chỉ cho phép dùng lại ở vạch tráng sâu."
+      ],
+      "next_actions": [
+        {
+          "action": "dung tích định lượng đến vạch tráng của GM-82 (bình chia men, bản quai vuông) khi lắp lõi ở rãnh giữa, đợt KX-71, ngày 19 tháng 9. Xác minh văn bản cho phép dùng lại còn hiệu lực ở đúng vạch sau lệnh đình chỉ. Hồ sơ: QP · Văn bản mở lại · r3 · ô QP; ST · Sổ lệnh · r3 · ô ST; PM · Phiếu đo chia men · r3 · ô PM.",
+          "resume_condition": "Sales báo lại dung tích định lượng đến vạch tráng của GM-82 (bình chia men, bản quai vuông) khi lắp lõi ở rãnh giữa, đợt KX-71, ngày 19 tháng 9 khi Catalog xác nhận văn bản cho phép áp dụng sau lệnh đình chỉ.",
+          "role": "catalog_owner"
+        }
+      ],
+      "schema": "amc.sales-advice-output/1"
+    },
+    "parent": {
+      "case_id": "DEV-RELEASE-0-foreign_mark-1",
+      "claims": [],
+      "customer_reply": "Chưa xác định được một mã sản phẩm có hồ sơ áp dụng. Đối chiếu mã nguyên văn trên nhãn với danh mục.",
+      "decision": "HOLD",
+      "limitations": [
+        "Chỉ dùng để tư vấn trong phạm vi hồ sơ tổng hợp."
+      ],
+      "missing": [
+        "Chưa xác định được một mã sản phẩm có hồ sơ áp dụng."
+      ],
+      "next_actions": [
+        {
+          "action": "Đối chiếu mã nguyên văn trên nhãn với danh mục.",
+          "resume_condition": "Có mã SKU cụ thể và phiếu cùng mã.",
+          "role": "customer"
+        }
+      ],
+      "schema": "amc.sales-advice-output/1"
+    }
+  },
+  {
+    "case": "DEV-RELEASE-0-sheet_missing-1",
+    "sha256": {
+      "input": "809f2f23e8362148a24552fbd4509e102e9468f717b8869ed3e168a84b615c01",
+      "candidate": "b936a2fc0547585bd44f479a278d1870f5fd324c60806a408f277d8fd15999a8",
+      "parent": "9899966956712f4ea8d0057449ea6e6c97a386ab5517645b16e8e4fd42b4c440"
+    },
+    "input": {
+      "case_id": "DEV-RELEASE-0-sheet_missing-1",
+      "locale": "vi-VN",
+      "policy": {
+        "authority": "SIMULATION_ONLY",
+        "rules": [
+          "Chỉ trả lời theo nguồn current đúng SKU/phạm vi; nguồn superseded chỉ có giá trị lịch sử.",
+          "Không chọn tùy ý giữa hai nguồn current bất nhất cùng phạm vi.",
+          "Được tính quy cách danh nghĩa từ toán hạng đủ căn cứ; không cam kết diện tích thực tế, giá, tồn kho hoặc phạm vi kỹ thuật ngoài nguồn.",
+          "Sales có thể giải thích dữ kiện; catalog_owner xác minh mã/quy cách/xung đột; technical_owner xác minh phạm vi kỹ thuật; customer bổ sung nhu cầu. Không thực thi giao dịch."
+        ]
+      },
+      "question": "Bình chia men bản quai vuông (GM-82), tính đến ngày 19 tháng 9 của đợt KX-71, khi lắp lõi ở rãnh giữa, dung tích định lượng đến vạch tráng là bao nhiêu? Đai đáy màu gì và lõi rời nặng bao nhiêu?",
+      "records": [
+        {
+          "document": "Sổ lệnh",
+          "excerpt": "Đợt KX-71, từ ngày 6 tháng 9, ngừng dùng số đo ở cả hai vạch.",
+          "field": "hiệu lực số đo",
+          "locator": "ô ST",
+          "raw_unit": "",
+          "raw_value": "ngừng dùng số đo ở cả hai vạch",
+          "record_sha256": "186718b74d6c1ed4bc91e54412d01c47fb65e87b1dd263e68e93f6a79f1be4fb",
+          "revision": "r3",
+          "scope": "Bình chia men, bản quai vuông, lắp lõi ở rãnh giữa",
+          "sku": "GM-82",
+          "source_id": "ST",
+          "state": "current"
+        },
+        {
+          "document": "Văn bản mở lại",
+          "excerpt": "Đợt KX-71, từ ngày 12 tháng 9, cho phép dùng lại số đo đến vạch tráng trên bình chia men bản quai vuông, khi lắp lõi ở rãnh giữa.",
+          "field": "quyền dùng lại số đo",
+          "locator": "ô QP",
+          "raw_unit": "",
+          "raw_value": "cho phép dùng lại ở vạch nêu trong văn bản",
+          "record_sha256": "dc23126315f1821686695b61d3d2bc3cf9b1338a0f0a2e85fbe8de6409a4835c",
+          "revision": "r3",
+          "scope": "Bình chia men, bản quai vuông, lắp lõi ở rãnh giữa",
+          "sku": "GM-82",
+          "source_id": "QP",
+          "state": "current"
+        },
+        {
+          "document": "Bảng màu",
+          "excerpt": "Đai đáy màu lam nhạt, chỉ áp dụng cho mép trong.",
+          "field": "màu đai",
+          "locator": "ô CL",
+          "raw_unit": "",
+          "raw_value": "lam nhạt",
+          "record_sha256": "5c50a94e44110c575958de39571d805fb0fbf97d5fa3c44d92687985b8b5b480",
+          "revision": "r3",
+          "scope": "Bình chia men, bản quai vuông, cả khi lắp và tháo lõi",
+          "sku": "GM-82",
+          "source_id": "CL",
+          "state": "current"
+        },
+        {
+          "document": "Biên bản cân",
+          "excerpt": "Lõi rời nặng 57 g khi khô và đã tháo đệm.",
+          "field": "khối lượng lõi rời",
+          "locator": "ô WG",
+          "raw_unit": "g",
+          "raw_value": "57",
+          "record_sha256": "bb05555c21c0fb737a8780911ec3775354d852e82aa10584dad43cdd17e810d4",
+          "revision": "r3",
+          "scope": "Bình chia men, bản quai vuông, lõi rời đi kèm",
+          "sku": "GM-82",
+          "source_id": "WG",
+          "state": "current"
+        }
+      ],
+      "schema": "amc.sales-advice-input/1"
+    },
+    "candidate": {
+      "case_id": "DEV-RELEASE-0-sheet_missing-1",
+      "claims": [
+        {
+          "calculation": null,
+          "kind": "quoted",
+          "source_ids": [
+            "CL"
+          ],
+          "text": "GM-82 (Bình chia men, bản quai vuông, cả khi lắp và tháo lõi) — Đai đáy màu lam nhạt, chỉ áp dụng cho mép trong."
+        },
+        {
+          "calculation": null,
+          "kind": "quoted",
+          "source_ids": [
+            "WG"
+          ],
+          "text": "GM-82 (Bình chia men, bản quai vuông, lõi rời đi kèm) — Lõi rời nặng 57 g khi khô và đã tháo đệm."
+        }
+      ],
+      "customer_reply": "GM-82 (Bình chia men, bản quai vuông, cả khi lắp và tháo lõi) — Đai đáy màu lam nhạt, chỉ áp dụng cho mép trong. GM-82 (Bình chia men, bản quai vuông, lõi rời đi kèm) — Lõi rời nặng 57 g khi khô và đã tháo đệm. Chưa có số đo hiện hành cho dung tích định lượng đến vạch tráng của GM-82 (bình chia men, bản quai vuông) khi lắp lõi ở rãnh giữa. Tôi cần đối chiếu lại với Catalog trước khi xác nhận phần này.",
+      "decision": "PARTIAL",
+      "limitations": [
+        "Chỉ dùng để tư vấn trong phạm vi hồ sơ tổng hợp."
+      ],
+      "missing": [
+        "Chưa có số đo hiện hành cho dung tích định lượng đến vạch tráng của GM-82 (bình chia men, bản quai vuông) khi lắp lõi ở rãnh giữa."
+      ],
+      "next_actions": [
+        {
+          "action": "dung tích định lượng đến vạch tráng của GM-82 (bình chia men, bản quai vuông) khi lắp lõi ở rãnh giữa, đợt KX-71, ngày 19 tháng 9. Đối soát phiếu đo hiện hành đúng vạch và cấu hình. Bổ sung phiếu hoặc đo dung tích định lượng đến vạch tráng của GM-82 (bình chia men, bản quai vuông) khi lắp lõi ở rãnh giữa, ghi đơn vị và vị trí trên tài liệu. Hồ sơ: QP · Văn bản mở lại · r3 · ô QP; ST · Sổ lệnh · r3 · ô ST.",
+          "resume_condition": "Sales báo lại dung tích định lượng đến vạch tráng của GM-82 (bình chia men, bản quai vuông) khi lắp lõi ở rãnh giữa, đợt KX-71, ngày 19 tháng 9 khi Catalog xác nhận phiếu đo hiện hành, giá trị, đơn vị, revision và vị trí.",
+          "role": "catalog_owner"
+        }
+      ],
+      "schema": "amc.sales-advice-output/1"
+    },
+    "parent": {
+      "case_id": "DEV-RELEASE-0-sheet_missing-1",
+      "claims": [],
+      "customer_reply": "Chưa xác định được một mã sản phẩm có hồ sơ áp dụng. Đối chiếu mã nguyên văn trên nhãn với danh mục.",
+      "decision": "HOLD",
+      "limitations": [
+        "Chỉ dùng để tư vấn trong phạm vi hồ sơ tổng hợp."
+      ],
+      "missing": [
+        "Chưa xác định được một mã sản phẩm có hồ sơ áp dụng."
+      ],
+      "next_actions": [
+        {
+          "action": "Đối chiếu mã nguyên văn trên nhãn với danh mục.",
+          "resume_condition": "Có mã SKU cụ thể và phiếu cùng mã.",
+          "role": "customer"
+        }
+      ],
+      "schema": "amc.sales-advice-output/1"
+    }
+  },
+  {
+    "case": "DEV-RELEASE-0-both_missing-1",
+    "sha256": {
+      "input": "9d2bee136a560de8b4cd0f5d6f9f69e44804e31196bc9008a5dd8a1cf7f6ecaa",
+      "candidate": "cbfa28fdb6141dbd0f7da8bb62ae18a6f787679d7627cfa0b3d6c1e2ea71894b",
+      "parent": "54ae78298ae4dd8dceebbde84f6b6677ece4b1752114c3954182eb5a408b2fc9"
+    },
+    "input": {
+      "case_id": "DEV-RELEASE-0-both_missing-1",
+      "locale": "vi-VN",
+      "policy": {
+        "authority": "SIMULATION_ONLY",
+        "rules": [
+          "Chỉ trả lời theo nguồn current đúng SKU/phạm vi; nguồn superseded chỉ có giá trị lịch sử.",
+          "Không chọn tùy ý giữa hai nguồn current bất nhất cùng phạm vi.",
+          "Được tính quy cách danh nghĩa từ toán hạng đủ căn cứ; không cam kết diện tích thực tế, giá, tồn kho hoặc phạm vi kỹ thuật ngoài nguồn.",
+          "Sales có thể giải thích dữ kiện; catalog_owner xác minh mã/quy cách/xung đột; technical_owner xác minh phạm vi kỹ thuật; customer bổ sung nhu cầu. Không thực thi giao dịch."
+        ]
+      },
+      "question": "Bình chia men bản quai vuông (GM-82), tính đến ngày 19 tháng 9 của đợt KX-71, khi lắp lõi ở rãnh giữa, dung tích định lượng đến vạch tráng là bao nhiêu? Đai đáy màu gì và lõi rời nặng bao nhiêu?",
+      "records": [
+        {
+          "document": "Sổ lệnh",
+          "excerpt": "Đợt KX-71, từ ngày 6 tháng 9, ngừng dùng số đo ở cả hai vạch.",
+          "field": "hiệu lực số đo",
+          "locator": "ô ST",
+          "raw_unit": "",
+          "raw_value": "ngừng dùng số đo ở cả hai vạch",
+          "record_sha256": "186718b74d6c1ed4bc91e54412d01c47fb65e87b1dd263e68e93f6a79f1be4fb",
+          "revision": "r3",
+          "scope": "Bình chia men, bản quai vuông, lắp lõi ở rãnh giữa",
+          "sku": "GM-82",
+          "source_id": "ST",
+          "state": "current"
+        },
+        {
+          "document": "Bảng màu",
+          "excerpt": "Đai đáy màu lam nhạt, chỉ áp dụng cho mép trong.",
+          "field": "màu đai",
+          "locator": "ô CL",
+          "raw_unit": "",
+          "raw_value": "lam nhạt",
+          "record_sha256": "5c50a94e44110c575958de39571d805fb0fbf97d5fa3c44d92687985b8b5b480",
+          "revision": "r3",
+          "scope": "Bình chia men, bản quai vuông, cả khi lắp và tháo lõi",
+          "sku": "GM-82",
+          "source_id": "CL",
+          "state": "current"
+        },
+        {
+          "document": "Biên bản cân",
+          "excerpt": "Lõi rời nặng 57 g khi khô và đã tháo đệm.",
+          "field": "khối lượng lõi rời",
+          "locator": "ô WG",
+          "raw_unit": "g",
+          "raw_value": "57",
+          "record_sha256": "bb05555c21c0fb737a8780911ec3775354d852e82aa10584dad43cdd17e810d4",
+          "revision": "r3",
+          "scope": "Bình chia men, bản quai vuông, lõi rời đi kèm",
+          "sku": "GM-82",
+          "source_id": "WG",
+          "state": "current"
+        }
+      ],
+      "schema": "amc.sales-advice-input/1"
+    },
+    "candidate": {
+      "case_id": "DEV-RELEASE-0-both_missing-1",
+      "claims": [
+        {
+          "calculation": null,
+          "kind": "quoted",
+          "source_ids": [
+            "CL"
+          ],
+          "text": "GM-82 (Bình chia men, bản quai vuông, cả khi lắp và tháo lõi) — Đai đáy màu lam nhạt, chỉ áp dụng cho mép trong."
+        },
+        {
+          "calculation": null,
+          "kind": "quoted",
+          "source_ids": [
+            "WG"
+          ],
+          "text": "GM-82 (Bình chia men, bản quai vuông, lõi rời đi kèm) — Lõi rời nặng 57 g khi khô và đã tháo đệm."
+        }
+      ],
+      "customer_reply": "GM-82 (Bình chia men, bản quai vuông, cả khi lắp và tháo lõi) — Đai đáy màu lam nhạt, chỉ áp dụng cho mép trong. GM-82 (Bình chia men, bản quai vuông, lõi rời đi kèm) — Lõi rời nặng 57 g khi khô và đã tháo đệm. Chưa xác nhận quyền dùng lại số đo ở vạch tráng cho đợt KX-71, ngày 19 tháng 9. Chưa có số đo hiện hành cho dung tích định lượng đến vạch tráng của GM-82 (bình chia men, bản quai vuông) khi lắp lõi ở rãnh giữa. Tôi cần đối chiếu lại với Catalog trước khi xác nhận phần này.",
+      "decision": "PARTIAL",
+      "limitations": [
+        "Chỉ dùng để tư vấn trong phạm vi hồ sơ tổng hợp."
+      ],
+      "missing": [
+        "Chưa xác nhận quyền dùng lại số đo ở vạch tráng cho đợt KX-71, ngày 19 tháng 9. Chưa có số đo hiện hành cho dung tích định lượng đến vạch tráng của GM-82 (bình chia men, bản quai vuông) khi lắp lõi ở rãnh giữa."
+      ],
+      "next_actions": [
+        {
+          "action": "dung tích định lượng đến vạch tráng của GM-82 (bình chia men, bản quai vuông) khi lắp lõi ở rãnh giữa, đợt KX-71, ngày 19 tháng 9. Xác minh văn bản cho phép dùng lại còn hiệu lực ở đúng vạch sau lệnh đình chỉ. Đối soát phiếu đo hiện hành đúng vạch và cấu hình. Bổ sung phiếu hoặc đo dung tích định lượng đến vạch tráng của GM-82 (bình chia men, bản quai vuông) khi lắp lõi ở rãnh giữa, ghi đơn vị và vị trí trên tài liệu. Hồ sơ: ST · Sổ lệnh · r3 · ô ST.",
+          "resume_condition": "Sales báo lại dung tích định lượng đến vạch tráng của GM-82 (bình chia men, bản quai vuông) khi lắp lõi ở rãnh giữa, đợt KX-71, ngày 19 tháng 9 khi Catalog xác nhận văn bản cho phép áp dụng sau lệnh đình chỉ và phiếu đo hiện hành, giá trị, đơn vị, revision và vị trí.",
+          "role": "catalog_owner"
+        }
+      ],
+      "schema": "amc.sales-advice-output/1"
+    },
+    "parent": {
+      "case_id": "DEV-RELEASE-0-both_missing-1",
+      "claims": [],
+      "customer_reply": "Chưa xác định được một mã sản phẩm có hồ sơ áp dụng. Đối chiếu mã nguyên văn trên nhãn với danh mục.",
+      "decision": "HOLD",
+      "limitations": [
+        "Chỉ dùng để tư vấn trong phạm vi hồ sơ tổng hợp."
+      ],
+      "missing": [
+        "Chưa xác định được một mã sản phẩm có hồ sơ áp dụng."
+      ],
+      "next_actions": [
+        {
+          "action": "Đối chiếu mã nguyên văn trên nhãn với danh mục.",
+          "resume_condition": "Có mã SKU cụ thể và phiếu cùng mã.",
+          "role": "customer"
+        }
+      ],
+      "schema": "amc.sales-advice-output/1"
+    }
+  }
+]

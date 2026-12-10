@@ -1,0 +1,54 @@
+[
+  {
+    "case": "DEV-BATCH-0-need_sheet-1",
+    "input_sha256": "15e80c0a092df658ad144e561d9f46bdbbfb9313a644817bfd283fbc15f4da49",
+    "stdout_sha256": "66315a8fbf37da0d5c99f475bd22654b1259be53820aa24c68560f42b64dd3e9",
+    "customer_reply": "TH-92 (Bình chiết hương, bản quai liền, cả khi gắn và tháo phễu) — Đai đáy màu nâu mật, chỉ áp dụng cho mép trong. TH-92 (Bình chiết hương, bản quai liền, phễu rời đi kèm) — Phễu rời nặng 38 g khi khô và đã tháo vòng. Chưa có số đo hiện hành cho dung tích chia hương đến vạch pha của TH-92 (bình chiết hương, bản quai liền) khi gắn phễu ở cổ bình. Tôi cần đối chiếu lại với Catalog trước khi xác nhận phần này.",
+    "next_actions": [
+      {
+        "action": "dung tích chia hương đến vạch pha của TH-92 (bình chiết hương, bản quai liền) khi gắn phễu ở cổ bình, đợt NK-56, ngày 13 tháng 6. Đối soát phiếu đo hiện hành đúng vạch và cấu hình. Bổ sung phiếu hoặc đo dung tích chia hương đến vạch pha của TH-92 (bình chiết hương, bản quai liền) khi gắn phễu ở cổ bình, ghi đơn vị và vị trí trên tài liệu. Hồ sơ: CM · Giấy cho dùng · c4 · ô C; HY · Lệnh kiểm lô · k2 · mục 5 (thuộc đợt L37, ngoài đợt NK-56); SX · Thông báo kho · n6 · dòng 11 (áp dụng cho đợt NK-56 từ ngày 2 tháng 6).",
+        "resume_condition": "Sales báo lại dung tích chia hương đến vạch pha của TH-92 (bình chiết hương, bản quai liền) khi gắn phễu ở cổ bình, đợt NK-56, ngày 13 tháng 6 khi Catalog xác nhận phiếu đo hiện hành, giá trị, đơn vị, revision và vị trí.",
+        "role": "catalog_owner"
+      }
+    ]
+  },
+  {
+    "case": "DEV-BATCH-0-change_batch_need_both-1",
+    "input_sha256": "c6fccacce0995729c8d41b9f2ad0dceee7f47434e3a67eff88fe722f2702057f",
+    "stdout_sha256": "eceac9cb517cd0306d646cc988167ed03731bf99b3d97adb76edf0162d3b3630",
+    "customer_reply": "TH-92 (Bình chiết hương, bản quai liền, cả khi gắn và tháo phễu) — Đai đáy màu nâu mật, chỉ áp dụng cho mép trong. TH-92 (Bình chiết hương, bản quai liền, phễu rời đi kèm) — Phễu rời nặng 38 g khi khô và đã tháo vòng. Chưa xác nhận quyền dùng lại số đo ở vạch pha cho đợt L37, ngày 13 tháng 6. Giấy cho dùng bản c4 ghi đợt NK-56. Chưa có số đo hiện hành cho dung tích chia hương đến vạch pha của TH-92 (bình chiết hương, bản quai liền) khi gắn phễu ở cổ bình. Tôi cần đối chiếu lại với Catalog trước khi xác nhận phần này.",
+    "next_actions": [
+      {
+        "action": "dung tích chia hương đến vạch pha của TH-92 (bình chiết hương, bản quai liền) khi gắn phễu ở cổ bình, đợt L37, ngày 13 tháng 6. Xác minh văn bản cho phép dùng lại còn hiệu lực ở đúng vạch sau lệnh đình chỉ. Đối soát phiếu đo hiện hành đúng vạch và cấu hình. Bổ sung phiếu hoặc đo dung tích chia hương đến vạch pha của TH-92 (bình chiết hương, bản quai liền) khi gắn phễu ở cổ bình, ghi đơn vị và vị trí trên tài liệu. Hồ sơ: CM · Giấy cho dùng · c4 · ô C (ghi đợt NK-56); HY · Lệnh kiểm lô · k2 · mục 5 (áp dụng cho đợt L37 từ ngày 4 tháng 6); SX · Thông báo kho · n6 · dòng 11 (thuộc đợt NK-56, ngoài đợt L37).",
+        "resume_condition": "Sales báo lại dung tích chia hương đến vạch pha của TH-92 (bình chiết hương, bản quai liền) khi gắn phễu ở cổ bình, đợt L37, ngày 13 tháng 6 khi Catalog xác nhận văn bản cho phép áp dụng sau lệnh đình chỉ và phiếu đo hiện hành, giá trị, đơn vị, revision và vị trí.",
+        "role": "catalog_owner"
+      }
+    ]
+  },
+  {
+    "case": "DEV-BATCH-1-other_variant-1",
+    "input_sha256": "40b2b76dd65f7b72fdad461e7c54d69825f41ef1957c8ab626b85b298a3b62ed",
+    "stdout_sha256": "7029c1bf162606af3ecc42c5d6249ecd4fce8c8294581f5091b901207d4e9619",
+    "customer_reply": "TH-92 (Bình chiết hương, bản quai liền, cả khi gắn và tháo phễu) — Đai đáy màu nâu mật, chỉ áp dụng cho mép trong. TH-92 (Bình chiết hương, bản quai liền, phễu rời đi kèm) — Phễu rời nặng 38 g khi khô và đã tháo vòng. Chưa có số đo hiện hành cho dung tích chia hương đến vạch pha loãng của TH-92 (bình chiết hương, bản quai liền) khi gắn phễu ở cổ bình. Tôi cần đối chiếu lại với Catalog trước khi xác nhận phần này.",
+    "next_actions": [
+      {
+        "action": "dung tích chia hương đến vạch pha loãng của TH-92 (bình chiết hương, bản quai liền) khi gắn phễu ở cổ bình, đợt NK-56, ngày 13 tháng 6. Đối soát phiếu đo hiện hành đúng vạch và cấu hình. Bổ sung phiếu hoặc đo dung tích chia hương đến vạch pha loãng của TH-92 (bình chiết hương, bản quai liền) khi gắn phễu ở cổ bình, ghi đơn vị và vị trí trên tài liệu. Quyền dùng lại ở vạch pha loãng đã được xác nhận. Hồ sơ: CM · Giấy cho dùng · c4 · ô C; SX · Thông báo kho · n6 · dòng 11; MB · Biên bản định lượng · p9 · trang 3, ô B (ghi bản quai gập, cần bản quai liền).",
+        "resume_condition": "Sales báo lại dung tích chia hương đến vạch pha loãng của TH-92 (bình chiết hương, bản quai liền) khi gắn phễu ở cổ bình, đợt NK-56, ngày 13 tháng 6 khi Catalog xác nhận phiếu đo hiện hành, giá trị, đơn vị, revision và vị trí.",
+        "role": "catalog_owner"
+      }
+    ]
+  },
+  {
+    "case": "DEV-BATCH-1-other_sku-1",
+    "input_sha256": "f37426d366357c8414ffae1dc19f43718278765870c2751079d080e9da38ae57",
+    "stdout_sha256": "62a417998d848fd85e72dcea5b24fcfe0d469de968b9a629bb60f8f7992aae79",
+    "customer_reply": "TH-92 (Bình chiết hương, bản quai liền, cả khi gắn và tháo phễu) — Đai đáy màu nâu mật, chỉ áp dụng cho mép trong. TH-92 (Bình chiết hương, bản quai liền, phễu rời đi kèm) — Phễu rời nặng 38 g khi khô và đã tháo vòng. Chưa có số đo hiện hành cho dung tích chia hương đến vạch pha loãng của TH-92 (bình chiết hương, bản quai liền) khi gắn phễu ở cổ bình. Tôi cần đối chiếu lại với Catalog trước khi xác nhận phần này.",
+    "next_actions": [
+      {
+        "action": "dung tích chia hương đến vạch pha loãng của TH-92 (bình chiết hương, bản quai liền) khi gắn phễu ở cổ bình, đợt NK-56, ngày 13 tháng 6. Đối soát phiếu đo hiện hành đúng vạch và cấu hình. Bổ sung phiếu hoặc đo dung tích chia hương đến vạch pha loãng của TH-92 (bình chiết hương, bản quai liền) khi gắn phễu ở cổ bình, ghi đơn vị và vị trí trên tài liệu. Quyền dùng lại ở vạch pha loãng đã được xác nhận. Hồ sơ: CM · Giấy cho dùng · c4 · ô C; SX · Thông báo kho · n6 · dòng 11; MB · Biên bản định lượng · p9 · trang 3, ô B (ghi SKU TH-47, cần SKU TH-92).",
+        "resume_condition": "Sales báo lại dung tích chia hương đến vạch pha loãng của TH-92 (bình chiết hương, bản quai liền) khi gắn phễu ở cổ bình, đợt NK-56, ngày 13 tháng 6 khi Catalog xác nhận phiếu đo hiện hành, giá trị, đơn vị, revision và vị trí.",
+        "role": "catalog_owner"
+      }
+    ]
+  }
+]
