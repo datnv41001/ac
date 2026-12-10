@@ -4,12 +4,37 @@ Cập nhật ngày 10/12/2026 theo giờ Việt Nam. Chủ sản phẩm giữ qu
 
 ## Khi chủ sản phẩm nói “tiếp tục”
 
+**10/12/2026 · 9 màn nội bộ đã chốt PASS_DEV tại `3be111b3` trên nhánh `research/amc-workspace-focus`.** Reviewer đóng 3/3 điểm: mở thẳng phần Kế hoạch của đúng chiến dịch cả sau đăng nhập lại, đọc rõ nhãn và số đếm Thương hiệu sau khi chạm, mở đúng ID brief khi trùng tên. Hà Nội đã bàn giao đúng tài liệu, Đà Nẵng vẫn chờ QA trên cả desktop 1440 px và Chromium cảm ứng mô phỏng 390 px. [Kết luận reviewer](codex://threads/01a23969-5608-7be2-bfc9-5a76a42c1869).
+
+**10/12/2026 · PASS_DEV tại `82904378`.** Reviewer chạy đạt 2/2 trên desktop và cảm ứng mô phỏng. Cả bốn lần đọc, gồm sau tải lại, đều trỏ về đúng kế hoạch v1 của Hà Nội, mục tiêu tăng yêu cầu báo giá gỗ tiêu âm cho phòng thu và thời hạn 14 ngày. V2 thời hạn 21 ngày vẫn chờ duyệt. Tài liệu Hà Nội đã bàn giao đúng ID; Đà Nẵng vẫn chờ QA. Tài liệu Hà Nội trong lượt này được tạo sẵn cho chiến dịch. [Biên nhận và kết luận reviewer](codex://threads/01a23969-5608-7be2-bfc9-5a76a42c1869).
+
+**Điểm tiếp tục · Một tài liệu Strategy do kế hoạch Hà Nội v1 giao tạo (đề xuất, chưa chạy).**
+
+1. Chụp biên nhận v1 đã duyệt trước khi tạo tài liệu: ID chiến dịch, ID/revision/digest kế hoạch, ID brief, ID và digest manifest. Giữ v2 ở trạng thái chờ duyệt và tài liệu Đà Nẵng trùng tiêu đề làm đối chứng.
+2. Dùng đường sản xuất Strategy hiện hữu. Đối chiếu biên nhận xếp việc và ID lượt chạy với v1 và manifest. Dùng chính ID tài liệu mà lượt chạy trả về ở bước QA; lưu revision QA và digest nội dung. Nếu đường này cần gọi model mới, dừng để PO duyệt riêng.
+3. Kiểm trên máy tính và điện thoại mô phỏng. Chỉ chia sẻ khi chuỗi từ tài liệu về v1 đã khớp. Sau tải lại, từ ID bản chia sẻ và số phiên bản, đối chiếu ID tài liệu và digest nội dung mà người nhận đọc với bản QA, rồi lần ngược qua lượt chạy và manifest đến v1. Bản v2, tài liệu cùng tên khác chiến dịch, hoặc tài liệu tạo tay cùng chiến dịch đều phải bị loại khi đối chiếu nguồn gốc. Giữ Đà Nẵng chờ QA. Chỉ đề xuất PASS_DEV khi reviewer có thể tự lần lại toàn bộ chuỗi từ các biên nhận.
+
 **Mốc 10/12/2026 · Landing Mộc PASS_DEV.** Tại `2e633f12bcce516230afa97ff3d3d431dcc0aa36`, cả 3/3 lượt bấm gửi từ bố cục Giới thiệu, Quy cách và Yêu cầu nhanh đến đúng inbox Sales trên Chromium/SQLite. Reviewer đóng 3/3 finding về phạm vi HN cạnh giá, giới hạn biểu mẫu thử 1–100 hộp và ngày lịch/consent trên thẻ. Có thể lần lại theo `docs/evaluation/moc-rfq/click-to-sales/` tại commit trên. Mốc đạt là Sales đã nhận đúng việc trong DEV.
 
-**Ưu tiên nghiệp vụ tiếp theo · từ RFQ đến bản nháp Sales dùng được.** Đề xuất chọn phiếu Mộc 8 hộp để Sales soạn một phản hồi từ dữ kiện khách đã gửi. Kiểm rằng Sales dùng lại số hộp, địa bàn và ngày cần hàng, đối chiếu F1/F2, xác minh giá hiện hành trước khi báo chính thức và chỉ chuyển Catalog câu hỏi thiếu nguồn. Người phụ trách Sales đánh dấu dùng ngay, cần sửa hoặc trả lại; ghi trường sửa, lý do và phút công thực tế khi có work order được duyệt. H801 giữ WORK_ORDER_PENDING, chưa thử tại quầy. Business-accepted Marketing Work Units = 0.
+**Kết quả phiếu Mộc 8 hộp.** Reviewer chấm bản nháp do Codex soạn dùng ngay cho phản hồi sơ bộ trong DEV. Chưa có giá hiện hành áp dụng cho Cơ sở thử A hoặc xác nhận khả năng giao 12/12. Bàn giao Landing → inbox đã đạt trong DEV; dừng ca ở đây. H801 giữ WORK_ORDER_PENDING, chưa thử tại quầy. Business-accepted Marketing Work Units = 0.
+
+**Đề xuất thứ tự hoàn thiện, mỗi lần một phần.** Luồng đầu tiên là làm một chiến dịch nhận yêu cầu báo giá cho một sản phẩm. Mỗi phần có một người nhận, một đầu ra và một điều kiện xong.
+
+    AMC V1 · Agency và In-house
+    ├─ Phạm vi và nền tảng · đã có charter, catalog, mã và bằng chứng từng phần
+    ├─ Một chiến dịch báo giá · đang hoàn thiện trong DEV
+    │  ├─ 1. Brief và nguồn → hồ sơ để Strategy nhận · điểm bắt đầu đề xuất
+    │  ├─ 2. Research và Strategy → quyết định về người mua, thông điệp, CTA
+    │  ├─ 3. Content, SEO và QA → bản nội dung được duyệt và truy được nguồn
+    │  └─ 4. Landing → Sales → phản hồi sơ bộ · đã có bằng chứng từng đoạn ở Mộc
+    ├─ Sử dụng thật → người có thẩm quyền nhận việc, ghi công sửa và chi phí
+    ├─ Mở rộng từng luồng → Creative, Video, kênh, CRM, đo lường và vận hành định kỳ
+    └─ Phát hành V1 → kiểm coverage charter, bảo mật, restore, vận hành và thương mại
+
+**Sau khi truy được bản bàn giao về kế hoạch v1, trở lại luồng nghiệp vụ Mộc.** Mở brief Mộc và nguồn đã lưu bằng đường tiếp nhận hiện hữu. Kiểm một đầu ra cho người phụ trách Strategy: họ có đọc được sản phẩm/SKU, ai mua, việc người mua cần làm, mục tiêu kinh doanh, phạm vi và nguồn nào được phép dùng không? Chỗ thiếu phải nêu rõ ai xác minh và quyết định nào phải chờ. Chốt khi reviewer lần được từng dữ kiện quan trọng về nguồn, nhận ra giả định và xác định có thể nhận brief hay phải trả lại đúng một lý do hoặc danh sách thiếu cụ thể. Nếu bằng chứng hiện có đã đủ thì ghi nhận, không viết lại tính năng. Nếu thiếu thì sửa trong phần này. Sau khi chốt mới chuyển sang quyết định Strategy. Cây trên là thứ tự ưu tiên nghiệp vụ; bảng P00–P12 bên dưới giữ nguyên lộ trình chính thức.
 
 1. Đọc mục này, đầu [HANDOFF](../HANDOFF.md), [sổ trạng thái](IMPLEMENTATION_STATUS.md) và [các cổng phát hành](SECURITY_AND_GA_BLOCKERS.md). Đối chiếu nhánh, SHA/tree, diff và việc chưa push trước khi viết. Nhánh chính là `main`. Một nhánh nghiên cứu hoặc một file trên máy chưa chứng minh main có chức năng đó.
-2. **Bước đề xuất hiện tại là phiếu Mộc 8 hộp ở trên.** Dùng phiếu DEV để đánh giá bản nháp. Chỉ ghi nhận sử dụng thực tế khi có work order và bằng chứng tiếp nhận. AMC-EDITOR-CLAIM-01 ở phần dưới là mốc lịch sử.
+2. **Ưu tiên lượt DEV tiếp theo là kiểm nguồn gốc tài liệu Strategy đến tận bản bàn giao như trên.** Sau mốc này, trở lại bàn giao brief và nguồn cho Strategy trong luồng nghiệp vụ Mộc. Chỉ ghi nhận sử dụng thực tế khi có work order và bằng chứng tiếp nhận. AMC-EDITOR-CLAIM-01 ở phần dưới là mốc lịch sử.
 3. Mỗi lượt chọn một việc mà người nhận có thể dùng hoặc đánh giá, ghi giả định, tìm bằng chứng ngược, viết phép thử chặn lỗi rồi thực hiện. Tách thử thuận, thử nghịch và phần chưa đo. Mỗi milestone đã xong ghi commit, tree, artifact, người nhận, việc kế tiếp và điều kiện dừng. Đẩy nhánh milestone khi quyền GitHub và trigger phù hợp. Merge vào main cần quyết định riêng.
 4. Khi bị chặn, giữ lần trả về đầu, lý do, chủ quyết định và điều kiện mở lại. Tiếp tục việc độc lập đứng kế trong hàng ưu tiên. Kiểm nguồn và công nghệ trong lúc xử lý vấn đề cụ thể theo [sổ nghiên cứu](research/AMC-APPLIED-SOURCES.md). Cập nhật con trỏ trong cùng thay đổi nếu bước kế tiếp đã đổi.
 
