@@ -1,5 +1,25 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**10/12/2026 · PASS_DEV tại `8290437820f5955d62b68a659efd68fac0423511` — đọc kế hoạch đã duyệt và bàn giao đúng tài liệu.** Reviewer chạy đạt 2/2 lượt trên SQLite và Chromium cục bộ (chuột 1440 px, cảm ứng mô phỏng 390 px). Cả khi mở và sau tải lại, đăng nhập lại, Hà Nội hiện v1 đã duyệt, mục tiêu “Tăng yêu cầu báo giá tấm gỗ cho dự án phòng thu”, thời hạn 14 ngày. ID chiến dịch, ID kế hoạch và digest khớp biên nhận duyệt ở cả bốn lần đọc. V2 có ID riêng, thời hạn 21 ngày và vẫn chờ duyệt. QA 200 và chia sẻ 201 cùng trỏ tới ID tài liệu Hà Nội; tài liệu Đà Nẵng trùng tên vẫn ở trạng thái Chờ QA. Gói bàn giao đạt 7/7 bài kiểm (gồm ba hồi quy Landing Mộc), reviewer xác minh 17/17 checksum. SHA-256 biên nhận reviewer: `2d448afe4600cf6a45326529a8258368a0e55312c69b1e199f18f79572d2886d`. [Chat reviewer](codex://threads/01a23969-5608-7be2-bfc9-5a76a42c1869) · [Phép kiểm đã chạy](tests/browser_workspace_journey.py).
+
+**Bước tiếp theo đề xuất · Truy nguồn một tài liệu Strategy Hà Nội từ bản bàn giao về kế hoạch v1.** Lượt trên dùng tài liệu DEV tạo sẵn cho chiến dịch. Phép kiểm mới cần lấy tài liệu do chính lượt sản xuất được v1 giao việc tạo ra. Ghi ID và digest của kế hoạch, brief và manifest trước khi tạo. Theo [đường giao việc Strategy](tests/campaign_planner_journey.py), lấy biên nhận xếp việc, ID lượt chạy và `deliverable_id` từ [API sản xuất](app/campaign_planner.py). Khi duyệt và chia sẻ, nối ID tài liệu, revision QA và digest nội dung với phiên bản người nhận đọc lại sau tải trang. Revision kế hoạch, revision QA và số phiên bản chia sẻ có ý nghĩa riêng; đối chiếu từng trường với biên nhận tương ứng. Kiểm cả 1440/390 px với v2 vẫn chờ duyệt và tài liệu Đà Nẵng cùng tên vẫn chờ QA. Dừng trước chia sẻ nếu thiếu mắt xích hoặc digest sai. Phép kiểm này chưa chạy; nếu cần inference mới thì trình PO trước. H801 giữ WORK_ORDER_PENDING. Business-accepted Marketing Work Units = 0.
+
+**10/12/2026 · PASS_DEV cho hành trình qua 9 màn nội bộ tại `3be111b327ca530057db0d7bcea188476de30262`.** Reviewer đã chạy lại trên Chromium cục bộ với SQLite và dữ liệu tổng hợp, bằng chuột ở 1440 px và cảm ứng mô phỏng ở 390 px. Chín màn gồm Tổng quan, Hồ sơ doanh nghiệp, Chiến dịch, Đội ngũ AI, Phê duyệt, Bàn giao, Thiết lập nghiệp vụ, Điều hành agency và Tài khoản.
+
+| Ba điểm reviewer đã đóng từ `f2a0b242` | Bằng chứng |
+|---|---|
+| Nút **Mở kế hoạch chiến dịch** | Một lần bấm đưa đúng phần Kế hoạch của Phòng thu Hà Nội vào khung nhìn, đặt tiêu điểm tại `engine-area-plan` và đánh dấu mục đang chọn. Tải lại và đăng nhập lại vẫn đúng. |
+| **Thương hiệu** trong Thiết lập nghiệp vụ | Ngay sau khi chạm, tương phản nhãn/số đếm lần lượt đạt 6,50:1 và 13,37:1 ở giao diện sáng, 7,42:1 và 10,88:1 ở giao diện tối. Dùng Tab thấy viền tiêu điểm 3 px, Enter mở đúng biểu mẫu. |
+| Hai brief và tài liệu trùng tên | Kiểm theo ID cho thấy chỉ brief Hà Nội mở. Duyệt và chia sẻ đúng ID tài liệu (HTTP 200 và 201). Màn Bàn giao ghi Hà Nội **Đã bàn giao**, Đà Nẵng **Chờ QA**. |
+
+Gói bàn giao đạt 8/8 bài kiểm, gồm ba hồi quy Landing Mộc. Reviewer đối chiếu 29/29 checksum, chạy đạt 3/3 bài hành trình và quản trị cùng 2/2 bài bàn phím. SHA-256 của `RECEIPT.json` là `bfd14f8331253086895bdfbfc477488b494e1519066da8f523a36bc06cab3e70`. [Chat reviewer và hồ sơ](codex://threads/01a23969-5608-7be2-bfc9-5a76a42c1869) · [Bài kiểm hành trình](tests/browser_workspace_journey.py).
+
+Fixture tại `3be111b3` chưa có kế hoạch được duyệt. Lượt kế tiếp dùng [fixture duyệt kế hoạch](tests/browser_campaign_engine.py) đã được reviewer chốt tại `82904378` ở đầu hồ sơ.
+
+**10/12/2026 · Landing Mộc chốt PASS_DEV tại `2e633f12`.** Reviewer đóng 3/3 finding của `37f601ac`. Trong Chromium/SQLite, 3/3 lượt bấm gửi từ ba bố cục đến đúng inbox Sales sau phân công qua giao diện. Thẻ hiển thị ba câu trả lời, ngày lịch và consent lúc gửi. Bước nghiệp vụ đề xuất là cho Sales dùng một phiếu RFQ để lập nháp phản hồi, kiểm căn cứ về giá và ghi phần phải hỏi lại. H801 giữ WORK_ORDER_PENDING, chưa thử tại quầy. Business-accepted Marketing Work Units = 0. [Chi tiết nghiệm thu và bằng chứng từng lượt](docs/evaluation/moc-rfq/README.md).
+
+**10/12/2026 · Landing Mộc, nhánh nghiên cứu.** Ba bố cục tùy chọn trong Landing Studio dùng chung copy, SEO và form của plan. RFQ MOC-12 đi từ form đến inbox Sales trên SQLite tổng hợp. Brief, nguồn, bằng chứng, giới hạn và cách mở trang ở [AMC-LANDING-MOC-01](docs/evaluation/moc-rfq/README.md). Chờ review. H801 giữ WORK_ORDER_PENDING.
+
 **D3.1 · Chờ review workflow và ngân sách.** [Candidate đã khóa, ba nhánh H/A/B và cách kiểm chứng](engineering/mi04-live/MATCHED.md). Phase B lịch sử hoàn tất hạ tầng, 0/8 output qua validator. A/B chưa chạy.
 
 **MI Sprint 04 · Phase B chờ review đường chạy.** [Harness, cách cấp quyền một lượt và giải mã first returns](engineering/mi04-live/README.md). Candidate được ghim ở PR #83. Hai finding MI04-01 và MI04-02 vẫn là đối tượng chẩn đoán. Đếm invocation và work unit từ receipt thực của lượt được duyệt. Bản sửa MI04-LIVE-01/02 đã thêm watchdog, pin client và đối soát raw HTTP trước settlement. Bản sửa chờ reviewer kiểm định lại PR #84.

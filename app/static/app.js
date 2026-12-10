@@ -78,15 +78,37 @@
   };
   const knowledge = createKnowledgePanel($('knowledge-panel'), api, refreshWorkforce);
   const campaignLab = createCampaignLab(api);
-  const campaignEngine = createCampaignEngine(api);
+  const campaignEngine = createCampaignEngine(api, id=>{
+    const params=screens.params();
+    return document.body.dataset.screen==='campaigns' && params.get('campaign')===id ? params.get('area') : null;
+  },(campaign,area)=>screens.context(campaign.brand_id,campaign.id,true,area));
   const campaignDesk = createCampaignRoleDesk(api);
+  function restoreCampaignPlan(params,focus=false) {
+    const campaign=state.campaigns.find(c=>c.id===params.get('campaign') &&
+      (!params.get('brand') || c.brand_id===params.get('brand')));
+    if(campaign)campaignEngine.openPlan(campaign.id,focus ? params.get('area') : null);
+  }
   const screens = createWorkspaceScreens(id => {
     const membership=state.memberships.find(m=>m.tenant_id===id);
     if(!membership) return false;
     enter(state.token,membership,state.email).catch(e=>msg(e.message,true));
     return true;
-  });
+  },params=>restoreCampaignPlan(params,true));
   const command = createCommandCenter(api,screens);
+  $('engine-select').addEventListener('change',()=>{
+    const campaign=state.campaigns.find(c=>c.id===$('engine-select').value);
+    screens.context(campaign?.brand_id || '',campaign?.id || '');
+  });
+  $('command-plan-link').addEventListener('click',event=>{
+    if(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button!==0)return;
+    const link=event.currentTarget;
+    if(!link.hash.startsWith('#/campaigns?'))return;
+    const query=new URLSearchParams(link.hash.split('?')[1]);
+    const campaign=state.campaigns.find(c=>c.id===query.get('campaign') && c.brand_id===query.get('brand'));
+    if(!campaign)return;
+    event.preventDefault();
+    screens.navigate('campaigns',{params:query});
+  });
   const workforce = createWorkforce($('workforce-panel'),api,msg,(tenant,briefs,runs)=>command.activity(tenant,briefs,runs));
   const portal = createReviewPanel($('review-panel'),api,msg);
   const accessPanel = createRecipientPanel($('recipient-panel'), api, msg, async tenantId => {
@@ -102,23 +124,53 @@
     $('workspace-choice').classList.toggle('hidden', me.tenants.length < 2);
     await enter(state.token, me.tenants.find(m => m.tenant_id === tenantId), me.email);
   });
+  let operationsRequest=0;
+  function clearOperations(){
+    $('operations-values').replaceChildren();
+    $('operations-diagnostics').replaceChildren();
+    $('operations-detail').hidden=true;
+    $('operations-detail').open=false;
+    $('operations-month').textContent='';
+    delete $('operations-month').dataset.tone;
+  }
   const operations = async () => {
     if (!['owner','admin'].includes(state.role)) return;
     const tenant = state.tenantId;
     const generation = workspaceGeneration;
-    const data = await api(tenantPath('operations'));
-    if (workspaceGeneration !== generation || state.tenantId !== tenant || !data.available) return;
+    const sequence=++operationsRequest;
+    const current=()=>workspaceGeneration===generation && state.tenantId===tenant && sequence===operationsRequest;
+    let data;
+    try { data=await api(tenantPath('operations')); } catch(error) {
+      if(!current())return;
+      clearOperations();
+      $('operations-month').textContent='Chưa tải được số liệu của kỳ này.';
+      throw error;
+    }
+    if (!current()) return;
+    if (!data.available) {
+      clearOperations();
+      $('operations-month').textContent='Môi trường này chưa cung cấp số liệu điều hành agency.';
+      $('operations-panel').classList.remove('hidden');
+      return;
+    }
     $('operations-month').textContent = 'Kỳ UTC ' + data.month + (data.enabled ? ' · Đang điều phối' : ' · Chưa bật pool');
-    const labels = {'Hạn mức (micro-USD)':data.ceiling ?? 'Chưa thiết lập','Đang giữ (micro-USD)':data.held,
-      'Đã ghi chi (micro-USD)':data.spent,'Lượt xử lý':data.attempts,'Đang xử lý':data.active};
-    if (data.director_first_total) labels['Director đạt lần đầu'] = data.director_first_ok + '/' + data.director_first_total;
-    if (data.input_tokens || data.output_tokens) labels['Token đầu vào / đầu ra'] = data.input_tokens + ' / ' + data.output_tokens;
-    if (data.ceiling != null && data.held + data.spent >= data.ceiling) labels['Ngân sách'] = 'Đã chạm hạn mức';
-    for (const [key,count] of Object.entries(data.outcomes || {})) labels[key] = count;
-    $('operations-values').replaceChildren(...Object.entries(labels).flatMap(([label,value]) => {
+    const atLimit=data.ceiling!=null && data.held+data.spent>=data.ceiling;
+    $('operations-month').dataset.tone=atLimit?'attention':'neutral';
+    if (atLimit) $('operations-month').textContent+=' · Đã chạm hạn mức';
+    const primary={'Hạn mức (micro-USD)':data.ceiling ?? 'Chưa thiết lập','Đã ghi chi (micro-USD)':data.spent,
+      'Đang giữ (micro-USD)':data.held,'Đang xử lý':data.active};
+    const diagnostics={'Lượt xử lý':data.attempts,...data.outcomes};
+    if (data.director_first_total) diagnostics['Director đạt lần đầu'] = data.director_first_ok + '/' + data.director_first_total;
+    if (data.input_tokens || data.output_tokens) diagnostics['Token đầu vào / đầu ra'] = data.input_tokens + ' / ' + data.output_tokens;
+    function display(id,values){$(id).replaceChildren(...Object.entries(values).map(([label,value]) => {
+      const group=document.createElement('div');
       const term = document.createElement('dt'), number = document.createElement('dd');
-      term.textContent = label; number.textContent = String(value); return [term,number];
-    }));
+      term.textContent = label; number.textContent = typeof value==='number'?value.toLocaleString('vi-VN'):String(value);
+      group.append(term,number);return group;
+    }));}
+    display('operations-values',primary);
+    display('operations-diagnostics',diagnostics);
+    $('operations-detail').hidden=false;
     $('operations-panel').classList.remove('hidden');
   };
   $('operations-refresh').addEventListener('click', () => operations().catch(e => msg(e.message,true)));
@@ -141,7 +193,7 @@
     $('review-panel').before($('recipient-panel'));
     state.token = token; state.tenantId = tenantId; state.mode = membership.mode; state.email = email;
     portal.setContext({tenant:tenantId,role:membership.role});
-    $('operations-panel').classList.add('hidden'); $('operations-values').replaceChildren();
+    $('operations-panel').classList.add('hidden'); clearOperations();
     accessPanel.reset(); workforce.reset();
     state.role = membership.role;
     state.readOnly = ['viewer', 'client_viewer'].includes(membership.role);
@@ -155,7 +207,10 @@
     msg('');
     try { await refresh(); }
     finally {
-      if (entry===workspaceGeneration) delete $('workspace').dataset.loading;
+      if (entry===workspaceGeneration) {
+        delete $('workspace').dataset.loading;
+        if(document.body.dataset.screen==='campaigns')restoreCampaignPlan(screens.params(),true);
+      }
     }
   };
   const session = async (result, email) => {
@@ -338,16 +393,32 @@
     $(id).innerHTML = `<option value="">${esc(empty)}</option>` + items.map(i=>`<option value="${esc(i.id)}">${esc(i.name)}</option>`).join('');
   };
   const render = (actions, deliverables) => {
+    $('settings-client-count').textContent=state.clients.length;
+    $('settings-brand-count').textContent=state.brands.length;
+    $('settings-campaign-count').textContent=state.campaigns.length;
     $('client-scope').textContent = state.readOnly
       ? [...state.clients.map(c => c.name), ...state.brands.map(b => b.name)].join(' · ')
       : '';
     option(state.clients, 'brand-client', 'Chọn khách hàng'); option(state.brands, 'campaign-brand', 'Chọn thương hiệu');
     campaignLab.scope(state.tenantId, state.readOnly ? [] : state.campaigns);
     campaignEngine.scope(state.tenantId, state.role, state.readOnly ? [] : state.campaigns, state.userId);
+    if(document.body.dataset.screen==='campaigns')restoreCampaignPlan(screens.params());
     campaignDesk.scope(state.tenantId,state.role,state.campaigns,state.userId);
-    $('campaigns-list').innerHTML = state.campaigns.length ? state.campaigns.map(c=>`<div class="item"><div><strong>${esc(c.name)}</strong><small>${esc(c.objective)} · ${esc(c.status)}</small></div><div class="item-actions ${state.readOnly ? 'hidden' : ''}"><button class="small secondary" data-action="plan" data-id="${esc(c.id)}">Phân rã việc</button></div></div>`).join('') : '<div class="empty">Chưa có chiến dịch.</div>';
+    const campaignStatus = {draft:'Nháp', planned:'Đã lập kế hoạch', active:'Đang triển khai', completed:'Hoàn tất'};
+    $('campaigns-list').innerHTML = state.campaigns.length ? state.campaigns.map(c=>{
+      const query=new URLSearchParams({brand:c.brand_id,campaign:c.id});
+      return `<div class="item campaign-entry">
+        <div><a class="campaign-name" href="#/overview?${esc(query.toString())}">${esc(c.name)}</a><small>${esc(c.objective)}</small></div>
+        <div class="item-actions"><span class="state-chip" data-tone="${workspaceTone(campaignStatus[c.status])}">${esc(campaignStatus[c.status] || c.status)}</span>
+          <button class="small secondary ${state.readOnly ? 'hidden' : ''}" data-action="plan" data-id="${esc(c.id)}">Phân rã việc</button></div></div>`;
+    }).join('') : '<div class="empty">Chưa có chiến dịch.</div>';
     $('actions-list').innerHTML = actions.length ? actions.map(a=>`<div class="item"><div><strong>${esc(a.action_kind)}</strong><small>${esc(a.state)} · ${esc(a.id.slice(0,8))}</small></div><span class="tag">${esc(a.state)}</span></div>`).join('') : '<div class="empty">Chưa có yêu cầu hành động.</div>';
-    $('deliverables-list').innerHTML = deliverables.length ? deliverables.map(a=>`<div class="item"><div><strong>${esc(a.title)}</strong><small>${esc(a.id.slice(0,8))}</small></div><span class="tag">${esc(deliverableStage(a))}</span></div>`).join('') : '<div class="empty">Chưa có tài liệu.</div>';
+    $('deliverables-list').innerHTML = deliverables.length ? deliverables.map(a=>{
+      const stage=deliverableStage(a);
+      return `<div class="item"><div><strong>${esc(a.title)}</strong><small>${esc(state.campaigns.find(c=>c.id===a.campaign_id)?.name || a.id.slice(0,8))}</small></div><span class="state-chip" data-tone="${workspaceTone(stage)}">${esc(stage)}</span></div>`;
+    }).join('') : '<div class="empty">Chưa có tài liệu.</div>';
+    if (deliverables.length) showWorkspaceDistribution($('deliverables-list'),'Tài liệu theo trạng thái',deliverables.map(deliverableStage));
+    if (state.campaigns.length) showWorkspaceDistribution($('campaigns-list'),'Chiến dịch theo trạng thái',state.campaigns.map(c=>campaignStatus[c.status] || c.status));
   };
   function clearWorkspacePresentation() {
     workspaceGeneration++;
@@ -359,8 +430,7 @@
     state.clients=[]; state.brands=[]; state.campaigns=[];
     render([],[]);
     $('operations-panel').classList.add('hidden');
-    $('operations-values').replaceChildren();
-    $('operations-month').textContent='';
+    clearOperations();
     $('workspace').classList.add('hidden');
     delete $('workspace').dataset.loading;
     $('workspace-choice').classList.add('hidden');
@@ -413,14 +483,14 @@
         organization: state.memberships.find(m => m.tenant_id === tenantId)?.organization_name || '',
         clients, brands
       }), operations(), refreshWorkforce(tenantId),portal.show(deliverables,campaigns,refresh),
-        accessPanel.show(tenantId, state.role, clients, brands, campaigns)]);
+        accessPanel.show(tenantId, state.role, clients, brands, campaigns,membership.organization_name)]);
     } catch (error) {
       if (generation !== workspaceGeneration || sequence !== refreshSequence) return;
       if ([401,403].includes(error.status)) { authLost(); return; }
       state.clients = []; state.brands = []; state.campaigns = [];
       render([], []);
       command.clear();
-      $('operations-panel').classList.add('hidden'); $('operations-values').replaceChildren();
+      $('operations-panel').classList.add('hidden'); clearOperations();
       knowledge.reset(); accessPanel.reset(); workforce.reset();
       $('review-panel').replaceChildren();
       throw error;

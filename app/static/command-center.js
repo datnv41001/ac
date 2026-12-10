@@ -1,6 +1,6 @@
 // The list carries the server's decision and exact assessment binding. Sharing remains a server command.
 function deliverableStage(doc) {
-  if (doc.status !== 'approved') return ({submitted:'Chờ QA',draft:'Nháp',rejected:'Cần sửa'})[doc.status] || doc.status || 'Chưa xác định';
+  if (doc.status !== 'approved') return ({submitted:'Chờ QA',draft:'Nháp',rejected:'Cần sửa',shared:'Đã bàn giao'})[doc.status] || doc.status || 'Chưa xác định';
   const report=doc.qa_evidence;
   const current=Boolean(doc.reviewed_by) && Number.isInteger(doc.qa_revision) && doc.qa_revision>0 && doc.qa_approved_revision===doc.qa_revision &&
     report?.qa_revision===doc.qa_revision && /^[a-f0-9]{64}$/.test(doc.qa_approved_digest || '') &&
@@ -23,6 +23,8 @@ function createCommandCenter(api,screens) {
     submitted:'Chờ QA', approved:'Đã qua QA', rejected:'Cần sửa', changes_requested:'Cần sửa',
   };
   const completed = new Set(['completed','done','succeeded']);
+  const activeStates = new Set(['running','active','in_progress']);
+  const attentionStates = new Set(['blocked','failed','changes_requested','rejected']);
   const text = (tag,value,className) => {
     const part = document.createElement(tag);
     part.textContent = value;
@@ -69,7 +71,11 @@ function createCommandCenter(api,screens) {
     for (const id of ['command-campaign-count','command-deliverable-count','command-review-count','command-approved-count','command-progress-label'])
       write(id,'—');
     by('command-progress').removeAttribute('value');
+    by('command-distribution').replaceChildren();
+    by('command-decisions').replaceChildren();
+    by('command-progress-label').style.removeProperty('--portion');
     write('command-progress-caption','');
+    write('progress-heading','Kế hoạch Marketing');
     write('command-status','');
   }
   function departments(tasks) {
@@ -101,12 +107,66 @@ function createCommandCenter(api,screens) {
       li.append(details);return li;
     }));
   }
+  function drawFocus(tasks, message) {
+    const chart = by('command-distribution'), decisions = by('command-decisions');
+    chart.replaceChildren();
+    decisions.replaceChildren();
+    if (!tasks?.length) chart.append(text('p',message || 'Chưa có nhiệm vụ để phân bổ.','empty'));
+    else {
+      const counts = [0,0,0,0];
+      for (const task of tasks) {
+        if (completed.has(task.status)) counts[0]++;
+        else if (activeStates.has(task.status)) counts[1]++;
+        else if (attentionStates.has(task.status)) counts[2]++;
+        else counts[3]++;
+      }
+      ['Hoàn tất','Đang làm','Cần xử lý','Còn lại'].forEach((label,index)=>{
+        const group=text('div','','chart-row'), name=text('span',label);
+        const bar=document.createElement('progress');
+        bar.max=tasks.length;
+        bar.value=counts[index];
+        bar.setAttribute('aria-label',label);
+        bar.setAttribute('aria-valuetext',counts[index]+' trên '+tasks.length+' nhiệm vụ');
+        group.append(name,bar,text('strong',counts[index]));
+        chart.append(group);
+      });
+    }
+    function jump(label, title, firstItem) {
+      const item=document.createElement('li'), button=text('button',label,'focus-jump');
+      button.type='button';
+      if (title) button.append(text('small',title));
+      button.addEventListener('click',()=>{
+        const destination=firstItem();
+        if (!destination) return;
+        if (destination.tagName==='DETAILS') {
+          destination.open=true;
+          destination.querySelector('summary').focus();
+          return;
+        }
+        destination.tabIndex=-1;
+        destination.focus();
+      });
+      item.append(button);
+      decisions.append(item);
+    }
+    const issues=(tasks || []).filter(task=>attentionStates.has(task.status));
+    if (issues.length) jump(issues.length+' nhiệm vụ cần xử lý',currentTasks.find(task=>attentionStates.has(task.status))?.title,
+      ()=>by('command-tasks').querySelector('.needs-attention details'));
+    const waiting=context.deliverables.filter(d=>d.campaign_id===selectedCampaign &&
+      ['Chờ QA','Cần sửa'].includes(deliverableStage(d)));
+    if (waiting.length) jump(waiting.length+' bản giao chờ QA hoặc cần sửa',waiting[0].title,
+      ()=>by('command-outcomes').querySelector('[data-tone="attention"]')?.closest('li'));
+    if (message || !decisions.children.length)
+      decisions.append(text('li',message || 'Chưa có nhiệm vụ vướng hoặc bản giao chờ xử lý.','empty'));
+  }
   function drawTasks(tasks) {
     const ordering = Object.keys(phases);
     const rank = r => ordering.includes(r.workflow_key) ? ordering.indexOf(r.workflow_key) : ordering.length;
     currentTasks = [...tasks].sort((a,b) => rank(a)-rank(b));
     const done = tasks.filter(r=>completed.has(r.status)).length;
     write('command-progress-label',tasks.length ? Math.round(done*100/tasks.length)+'%' : '—');
+    by('command-progress-label').style.setProperty('--portion',(tasks.length ? done*100/tasks.length : 0)+'%');
+    drawFocus(tasks);
     const meter = by('command-progress');
     if (tasks.length) { meter.max = tasks.length; meter.value = done; } else meter.removeAttribute('value');
     write('command-progress-caption',tasks.length ? done+' / '+tasks.length+' nhiệm vụ hoàn tất' : 'Chưa có nhiệm vụ để tính tiến độ.');
@@ -114,10 +174,12 @@ function createCommandCenter(api,screens) {
     flow.replaceChildren(...currentTasks.map((r,i) => {
       const step = document.createElement('li'), trigger=text('button',phase(r),'phase-button');
       trigger.type='button';
-      step.dataset.state = completed.has(r.status) ? 'done' : ['running','active','in_progress'].includes(r.status) ? 'active' : 'pending';
+      step.dataset.state = completed.has(r.status) ? 'done' : activeStates.has(r.status) ? 'active' :
+        attentionStates.has(r.status) ? 'attention' : 'pending';
       trigger.setAttribute('aria-label',phase(r)+' · '+status(r.status)+'. Xem nhiệm vụ');
       trigger.title = status(r.status);
       trigger.prepend(text('span',String(i+1).padStart(2,'0'),'step-number'));
+      if (step.dataset.state==='attention') trigger.append(text('small',status(r.status),'phase-alert'));
       trigger.addEventListener('click',()=>{
         const detail=by('command-tasks').children[i]?.querySelector('details');
         if(!detail) return;
@@ -130,6 +192,7 @@ function createCommandCenter(api,screens) {
     const list = by('command-tasks');
     if (tasks.length) list.replaceChildren(...currentTasks.map(r=>{
       const li=document.createElement('li'), details=document.createElement('details'), summary=text('summary',phase(r)+' · '+status(r.status));
+      if (attentionStates.has(r.status)) li.className='needs-attention';
       details.append(summary,text('p',r.title || 'Chưa có mô tả.'));
       if(r.expected_output) details.append(text('small','Đầu ra dự kiến · '+r.expected_output));
       li.append(details);
@@ -194,13 +257,18 @@ function createCommandCenter(api,screens) {
     controller = new AbortController();
     const campaign = local.campaigns.find(c=>c.id===campaignControl.value);
     selectedCampaign = campaign?.id || '';
+    write('progress-heading',campaign?.name || 'Kế hoạch Marketing');
     write('campaign-caption',campaign?.name || 'Chưa chọn chiến dịch');
     currentTasks = [];
     by('command-flow').replaceChildren();
     by('command-progress').removeAttribute('value');
+    by('command-progress-label').style.removeProperty('--portion');
     write('command-progress-label','—');
     write('command-objective',campaign?.objective || (campaign?'Chưa ghi mục tiêu.':'Chọn chiến dịch sau khi tạo hồ sơ đầu tiên.'));
     by('command-plan-link').hidden = !campaign || local.role === 'viewer';
+    by('command-plan-link').href=campaign && ['owner','admin'].includes(local.role)
+      ? '#/campaigns?'+new URLSearchParams({brand:campaign.brand_id,campaign:campaign.id,area:'plan'})
+      : '#campaigns-list';
     const firstAction=by('command-new-link');
     firstAction.hidden = Boolean(campaign) || local.role === 'viewer';
     const next=!local.clients.length ? ['client-form','Thêm doanh nghiệp'] : !local.brands.length ?
@@ -220,6 +288,7 @@ function createCommandCenter(api,screens) {
     }
     box.setAttribute('aria-busy','true');
     write('command-status','Đang tải nhiệm vụ…');
+    drawFocus(null,'Đang tải nhiệm vụ của chiến dịch.');
     write('command-progress-caption','Đang tải tiến độ.');
     loadingRows(by('command-tasks'),'Đang tải nhiệm vụ.');
     loadingRows(by('command-departments'),'Đang tải phân công.');
@@ -237,6 +306,7 @@ function createCommandCenter(api,screens) {
         return;
       }
       write('command-status','Chưa tải được nhiệm vụ. Bấm Cập nhật để thử lại.');
+      drawFocus(null,'Chưa tải được nhiệm vụ của chiến dịch.');
       write('command-progress-caption','Chưa nhận được dữ liệu tiến độ.');
       note(by('command-tasks'),'Chưa nhận được danh sách nhiệm vụ.');
       note(by('command-departments'),'Chưa nhận được dữ liệu phân công.');

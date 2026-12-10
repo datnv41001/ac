@@ -1,0 +1,26 @@
+* { box-sizing: border-box }
+:root { color-scheme: light dark; --ink:#242c25; --muted:#465447; --bg:#f4f1e8; --card:#fffcf4; --line:#b7baa9; --accent:#234c38; --on-accent:#fffaf0 }
+body { margin:0; background:var(--bg); color:var(--ink); font:1rem/1.55 "Segoe UI",system-ui,sans-serif }
+main { width:min(100%,76rem); margin:auto; padding:clamp(1rem,4vw,3.5rem); overflow-wrap:anywhere }
+.mast { display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; align-items:center; padding-block:.65rem; border-block:1px solid var(--ink); font-weight:650 }
+.mast small { font-weight:400; color:var(--muted) }
+header { padding:clamp(2rem,6vw,5rem) 0; border-bottom:1px solid var(--line) }
+h1 { font:500 clamp(2.6rem,6.4vw,5.6rem)/1.04 Georgia,serif; letter-spacing:-.045em; margin:0 0 var(--size-4); max-width:19ch }
+header p { font-size:clamp(1.05rem,2vw,1.38rem); color:var(--muted); max-width:56ch }
+p { margin:.55em 0; white-space:pre-line }
+h2 { font-size:1.35rem; margin:0 0 var(--size-3) }
+.panels { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--size-5); padding-top:var(--size-5); align-items:start }
+section,form { padding:clamp(1rem,3vw,2rem); background:var(--card); border:1px solid var(--line); border-radius:.45rem }
+.project .usage { background:var(--accent); color:var(--on-accent) }
+.project form { grid-column:1/-1 }
+.specification header { padding-block:var(--size-7) }
+.specification .terms { grid-row:span 2; border-top:5px solid var(--accent); font-size:1.16rem }
+.quick .panels { grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) }
+.quick form { grid-row:span 2; border-top:5px solid var(--accent) }
+label { display:block; max-width:38rem; margin:.85rem 0; font-weight:550 }
+input:not([type=checkbox]),select { display:block; font:inherit; width:100%; padding:.55rem; min-height:44px; background:var(--card); color:var(--ink); border:1px solid var(--muted); border-radius:.28rem }
+input[type=checkbox] { width:1.2rem; height:1.2rem; vertical-align:middle; margin:0 .5rem 0 0 }
+button { min-height:44px; padding:.65rem 1.2rem; border:0; border-radius:.3rem; background:var(--accent); color:var(--on-accent); font:600 1rem/1.45 "Segoe UI",system-ui,sans-serif; cursor:pointer }
+:focus-visible { outline:3px solid #ba672d; outline-offset:3px }
+@media(max-width:680px) { .panels,.quick .panels { grid-template-columns:minmax(0,1fr) } }
+@media(prefers-color-scheme:dark) { :root { --ink:#eef2e8; --muted:#c0cdbf; --bg:#18201c; --card:#202b24; --line:#627168; --accent:#c8dfa7; --on-accent:#19271a } }

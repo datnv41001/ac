@@ -1,0 +1,86 @@
+[
+  {
+    "width": 1440,
+    "theme": "light",
+    "layout": "specification",
+    "keyboard_submit": "local_preview",
+    "dom_ready_ms": 32.80000001192093
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "layout": "quick",
+    "keyboard_submit": "local_preview",
+    "dom_ready_ms": 29
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "layout": "project",
+    "keyboard_submit": "local_preview",
+    "dom_ready_ms": 15.199999988079071
+  },
+  {
+    "width": 820,
+    "theme": "light",
+    "layout": "specification",
+    "keyboard_submit": "local_preview",
+    "dom_ready_ms": 26.400000005960464
+  },
+  {
+    "width": 820,
+    "theme": "light",
+    "layout": "quick",
+    "keyboard_submit": "local_preview",
+    "dom_ready_ms": 19.19999998807907
+  },
+  {
+    "width": 820,
+    "theme": "light",
+    "layout": "project",
+    "keyboard_submit": "local_preview",
+    "dom_ready_ms": 18.200000017881393
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "layout": "specification",
+    "keyboard_submit": "local_preview",
+    "dom_ready_ms": 34.5
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "layout": "quick",
+    "keyboard_submit": "local_preview",
+    "dom_ready_ms": 18.30000001192093
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "layout": "project",
+    "keyboard_submit": "local_preview",
+    "dom_ready_ms": 14.400000005960464
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "layout": "specification",
+    "keyboard_submit": "local_preview",
+    "dom_ready_ms": 26.5
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "layout": "quick",
+    "keyboard_submit": "local_preview",
+    "dom_ready_ms": 14.599999994039536
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "layout": "project",
+    "keyboard_submit": "local_preview",
+    "dom_ready_ms": 15.099999994039536
+  }
+]

@@ -1,5 +1,5 @@
 /* Workspace data lives in memory; a scope change invalidates every in-flight response. */
-function createCampaignEngine(api) {
+function createCampaignEngine(api,readArea,writeArea) {
   const by = id => document.getElementById(id);
   const panel = by('campaign-engine'), selector = by('engine-select'), board = by('engine-dashboard');
   const status = by('engine-status'), caption = by('engine-caption'), number = new Intl.NumberFormat('vi-VN');
@@ -19,6 +19,14 @@ function createCampaignEngine(api) {
   const channelName = value => ({web:'Trang web',search:'Tìm kiếm',social:'Mạng xã hội',email:'Email'})[value.toLowerCase()] || value;
   const label = v => states[v] || v || 'Chưa ghi nhận';
   let tenant = '', role = '', actor = '', generation = 0, abort, selected = '', campaigns = [];
+  const sections=new Map();
+  function focusSection(key) {
+    const target=sections.get(key);
+    if(!target)return;
+    board.querySelector('[aria-current="location"]')?.removeAttribute('aria-current');
+    target.jump.setAttribute('aria-current','location');
+    target.section.focus();
+  }
   function add(parent, tag, title, cls) {
     const e = document.createElement(tag);
     if (title != null) e.textContent = title;
@@ -27,6 +35,7 @@ function createCampaignEngine(api) {
   }
   function reset() {
     generation++; abort?.abort(); abort = null;
+    sections.clear();
     board.replaceChildren(); status.textContent = ''; panel.removeAttribute('aria-busy');
     caption.textContent = 'Chọn chiến dịch để xem mục tiêu, kế hoạch và kết quả sandbox.';
   }
@@ -247,7 +256,15 @@ function createCampaignEngine(api) {
       add(section,'p','Trong vòng đời kế hoạch này. Mỗi hồ sơ được tính một lần ở từng bước đã đạt.');
       for(const [key,name] of [['valid_submissions','Lượt gửi hợp lệ'],['qualified_rfqs','RFQ đã đủ điều kiện'],
         ['sales_accepted','Sales đã tiếp nhận'],['quotes_issued','Báo giá đã phát hành'],['orders','Đơn từng ghi nhận']]){
-        line(section,name,'',String(intake[key]));
+        const count=intake[key], total=intake.valid_submissions;
+        const body=line(section,name,'',Number.isInteger(count) ? String(count) : 'Chưa đo');
+        if (Number.isInteger(total) && total>0 && Number.isInteger(count) && count>=0 && count<=total) {
+          const bar=add(body,'progress',null,'funnel-bar');
+          bar.max=total;
+          bar.value=count;
+          bar.setAttribute('aria-label',name);
+          bar.setAttribute('aria-valuetext',count+' trên '+total+' lượt gửi hợp lệ');
+        }
       }
       line(section,'Doanh thu xác nhận hiện tại','Sau hoàn tiền và hủy · sandbox',money(intake.confirmed_revenue_vnd));
       line(section,'Đang tư vấn','Trạng thái hiện tại',String(intake.current_states.consulting||0));
@@ -286,7 +303,12 @@ function createCampaignEngine(api) {
       section.tabIndex=-1;
       section.setAttribute('aria-label',name);
       jump.setAttribute('aria-controls',section.id);
-      jump.onclick=()=>section.focus();
+      sections.set(key,{jump,section});
+      if(key==='overview')jump.setAttribute('aria-current','location');
+      jump.onclick=()=>{
+        writeArea(campaigns.find(c=>c.id===selected),key);
+        focusSection(key);
+      };
     }
     const reload=add(board,'button','Tải lại trạng thái','secondary');reload.type='button';reload.onclick=load;
   }
@@ -492,8 +514,14 @@ function createCampaignEngine(api) {
       const [planner,ops]=await Promise.all([get('/engine/planner'),get('/sandbox')]);
       const prod=planner.active?await get('/engine/plans/'+planner.active.id+'/production'):{runs:[],assets:[]};
       if(epoch!==generation)return;draw(planner,prod,ops);status.textContent='Đã cập nhật dữ liệu sandbox.';
+      focusSection(readArea(selected));
     }catch(e){if(epoch===generation){board.replaceChildren();status.textContent=e.message;const retry=add(board,'button','Thử tải lại');retry.onclick=load;}}
     finally{if(epoch===generation)panel.removeAttribute('aria-busy');}
   }
-  return {scope};
+  function openPlan(id,area) {
+    if(panel.hidden || !campaigns.some(c=>c.id===id))return;
+    if(selected!==id){selected=id;selector.value=id;load();}
+    else if(area && sections.has(area))focusSection(area);
+  }
+  return {scope,openPlan};
 }

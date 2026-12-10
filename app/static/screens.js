@@ -1,7 +1,17 @@
 /* Only the active membership may resolve a deep link. Identifiers in a URL
    select an already authorized option, never a new API resource. */
-function createWorkspaceScreens(onHistoryScope) {
+function createWorkspaceScreens(onHistoryScope,onCampaignPlan) {
   const el = id => document.getElementById(id);
+  const setupChoices=el('workspace-forms').querySelectorAll('.settings-picker button');
+  function selectSetup(id) {
+    for(const choice of setupChoices) {
+      const target=choice.getAttribute('aria-controls');
+      choice.setAttribute('aria-pressed',String(target===id));
+      el(target).hidden=target!==id;
+    }
+  }
+  for(const choice of setupChoices) choice.onclick=()=>selectSetup(choice.getAttribute('aria-controls'));
+  selectSetup('client-form');
   const legacy = {'#command-center':'overview','#knowledge-title':'knowledge','#campaigns-list':'campaigns',
     '#workspace-forms':'settings','#workforce-panel':'workforce','#review-panel':'reviews','#deliverables-list':'deliverables',
     '#client-form':'settings','#brand-form':'settings','#campaign-form':'settings','#onboarding':'account'};
@@ -20,6 +30,8 @@ function createWorkspaceScreens(onHistoryScope) {
   };
   function url(view, params, workspace=tenant) {
     const next = new URL(location.href);
+    params = new URLSearchParams(params);
+    if(view!=='campaigns')params.delete('area');
     next.searchParams.set('workspace',workspace);
     if (view!=='reviews') next.searchParams.delete('review');
     const query = params.toString();
@@ -40,6 +52,8 @@ function createWorkspaceScreens(onHistoryScope) {
     document.body.dataset.screen = view;
     const title=document.querySelector('a[data-route="'+view+'"]')?.getAttribute('aria-label');
     document.title=(title ? title+' · ' : '')+'AMC';
+    el('workspace-location').textContent=title || '';
+    el('workspace-location').hidden=!title;
     for(const pane of document.querySelectorAll('[data-screen]:not(body)')){
       const notice=revoked && pane.id==='knowledge-panel';
       pane.classList.toggle('screen-off',pane.dataset.screen!==view && !notice);
@@ -55,17 +69,21 @@ function createWorkspaceScreens(onHistoryScope) {
       window.scrollTo({top:0,behavior:'instant'});
     }
   }
-  function navigate(view, {replace=false,focus=true}={}) {
+  function navigate(view, {replace=false,focus=true,params=parse().params}={}) {
     if(!tenant) return;
     const target=allowed(view) ? view : preferred();
-    write(url(target,parse().params),replace);
+    write(url(target,params),replace);
     draw(target,focus);
+    if(target==='campaigns')onCampaignPlan?.(parse().params);
     if(target==='knowledge') document.dispatchEvent(new CustomEvent('amc-open-brand',{detail:parse().params.get('brand')}));
     if(target==='overview') onContext?.(parse().params);
   }
   function enter(membership, lost=false) {
     const loc = new URL(location.href);
     const matches=loc.searchParams.get('workspace') === membership.tenant_id;
+    const requestedSetup=[...setupChoices].find(choice=>'#'+choice.getAttribute('aria-controls')===loc.hash);
+    selectSetup(matches && requestedSetup ? requestedSetup.getAttribute('aria-controls') : 'client-form');
+    for(const form of el('workspace-forms').querySelectorAll('form'))form.reset();
     const link=parse();
     tenant=membership.tenant_id; role=membership.role; mode=membership.mode; revoked=lost; onContext=null;
     const target=(matches && allowed(link.view)) ? link.view : (loc.searchParams.has('review')?'reviews':preferred());
@@ -82,17 +100,22 @@ function createWorkspaceScreens(onHistoryScope) {
     el('toolbar-brand').replaceChildren(); el('toolbar-brand-choice').hidden=true;
     document.querySelectorAll('.screen-off').forEach(p=>p.classList.remove('screen-off'));
     document.title='AMC | AI Marketing Company';
+    el('workspace-location').hidden=true;
+    el('workspace-location').textContent='';
     for(const link of document.querySelectorAll('a[data-route]')){
       link.setAttribute('href','#/'+link.dataset.route);
       link.removeAttribute('aria-current');
     }
     closeMenus();
   }
-  function context(brand,campaign,replace=true) {
+  function context(brand,campaign,replace=true,area) {
     if (!tenant || role==='client_viewer') return;
     const params = new URLSearchParams();
     if (brand) params.set('brand',brand);
     if (campaign) params.set('campaign',campaign);
+    const previous=parse().params;
+    if (area===undefined && previous.get('campaign')===campaign) area=previous.get('area');
+    if (area && screen==='campaigns') params.set('area',area);
     write(url(screen,params),replace);
   }
   document.addEventListener('amc-brand-selection',event=>{
@@ -108,6 +131,7 @@ function createWorkspaceScreens(onHistoryScope) {
     event.preventDefault(); navigate(target);
     if(legacy[link.hash]){
       const targetEl=el(link.hash.slice(1));
+      if(targetEl?.matches('#workspace-forms form')) selectSetup(targetEl.id);
       if (targetEl?.id==='campaign-form'){
         const brand=parse().params.get('brand'), select=el('campaign-brand');
         if(brand && [...select.options].some(option=>option.value===brand)) select.value=brand;

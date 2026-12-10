@@ -201,6 +201,7 @@ function createReviewPanel(root, api, notify) {
   function staff(ctx,panel,docs,campaigns) {
     const box=el('details',null,panel); el('summary','Soạn và bàn giao cho khách',box);
     const pick=field(box,'Bản làm việc','select');
+    pick.setAttribute('aria-label','Bản làm việc');
     pick.add(new Option('Tạo bản mới',''));
     docs.forEach(d=>pick.add(new Option(d.title+' · '+(d.status==='approved'?'QA đã duyệt':labels[d.status]||d.status),d.id)));
     if(ctx.draftId && docs.some(d=>d.id===ctx.draftId)){pick.value=ctx.draftId;box.open=true;}
@@ -313,11 +314,12 @@ function createReviewPanel(root, api, notify) {
       }
     }
     pick.onchange=()=>{ctx.draftId=pick.value;draw();};draw();
+    return id=>{pick.value=id;pick.onchange();box.open=true;pick.focus();};
   }
   async function load(ctx,docs,campaigns,selected=null) {
     const ticket=++generation;
     root.replaceChildren();
-    const heading=el('h3','Bàn giao và duyệt nội dung',root);
+    const heading=el('h2','Bàn giao và duyệt nội dung',root);
     const content=el('div',null,root);
     let rows;
     try {rows=await api(url(ctx,'reviews'),'GET',null,true);} catch(error) {
@@ -327,7 +329,19 @@ function createReviewPanel(root, api, notify) {
     }
     if(context!==ctx || generation!==ticket)return;
     heading.tabIndex=-1;
-    if(['owner','admin','editor'].includes(ctx.role))staff(ctx,content,docs,campaigns);
+    if(['owner','admin','editor'].includes(ctx.role)){
+      const queue=el('section',null,content);
+      const waiting=docs.filter(doc=>['Chờ QA','Cần sửa'].includes(deliverableStage(doc)));
+      showWorkspaceDistribution(queue,'Tài liệu cần xử lý',waiting.map(deliverableStage));
+      const openDraft=staff(ctx,content,docs,campaigns);
+      if (!waiting.length) el('p','Chưa có tài liệu chờ QA hoặc cần sửa.',queue);
+      for (const doc of waiting) {
+        const jump=button(queue,doc.title,()=>openDraft(doc.id)); jump.className='workspace-row-link';
+        labelCampaignRow(jump,doc.title,doc.campaign_id,campaigns);
+        const badge=el('span',deliverableStage(doc),jump);
+        badge.className='state-chip'; badge.dataset.tone='attention';
+      }
+    }
     const list=el('div',null,content); list.className='review-buttons';
     const body=el('article',null,content); body.setAttribute('aria-live','polite');
     const addRows = items => {

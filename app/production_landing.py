@@ -2,6 +2,7 @@
 
 from html import escape
 from decimal import Decimal
+from . import landing_layouts
 
 CSS = """
 :root{color-scheme:light;--bg:#f6f6ed;--ink:#152f26;--panel:#fffef7;--line:#b4c3af;--lime:#d8f282}
@@ -33,7 +34,7 @@ window.addEventListener('message',e=>{if(e.source===parent&&e.data?.type==='amc-
 
 
 # Legacy exports keep their original bytes. New exports ask only the fields approved in this plan.
-def approved_form(contract, cta):
+def approved_form(contract, cta, heading=None):
     controls = []
     for field in contract["fields"]:
         name = escape(field["id"])
@@ -43,7 +44,13 @@ def approved_form(contract, cta):
         if not field["required"]:
             label += " (tùy chọn)" if contract["locale"] == "vi-VN" else " (optional)"
         if field["type"] == "integer":
-            label += f' ({escape(field.get("unit_label", field["unit"]))})'
+            unit = escape(field.get("unit_label", field["unit"]))
+            if heading:
+                limits = f'{field["minimum"]}–{field["maximum"]} {unit}'
+                label += (f' · Giới hạn biểu mẫu thử: {limits}' if contract["locale"] == "vi-VN"
+                          else f' · Test form range: {limits}')
+            else:
+                label += f' ({unit})'
             control = f'<input {attrs} type="number" step="1" min="{field["minimum"]}" max="{field["maximum"]}">'
         else:
             options = "".join(f'<option value="{escape(o["value"])}">{escape(o["label"])}</option>' for o in field["options"])
@@ -59,13 +66,23 @@ def approved_form(contract, cta):
     elif qualification["accept_inquiries"] and len(minimums) == 1 and Decimal(minimums[0]) > 1:
         note = ("Nếu cần ít hơn mức tối thiểu, bạn vẫn có thể gửi nhu cầu để được tư vấn. Yêu cầu này chưa đủ điều kiện báo giá."
                 if vi else "Below the minimum order, you can still send an inquiry for advice. It does not yet qualify for a quote.")
-    return (f'<form id="request" data-contract="{escape(contract["digest"])}"><h2>{escape(cta)}</h2>'
+    guidance = ""
+    if heading and contract["action"] == "rfq":
+        required_fields = {field["id"] for field in contract["fields"] if field["required"]}
+        if required_fields == {"box_count", "destination"}:
+            guidance = ("Cho biết số hộp dự kiến và khu vực giao hàng để lập báo giá." if vi
+                        else "Tell us how many boxes you need and the delivery area for your quote.")
+        elif required_fields == {"box_count", "destination", "need_date"}:
+            guidance = ("Cho biết số hộp dự kiến, khu vực giao hàng và thời điểm cần hàng để lập báo giá." if vi
+                        else "Tell us how many boxes you need, the delivery area and when you need them for your quote.")
+    return (f'<form id="request" data-contract="{escape(contract["digest"])}"><h2>{escape(heading or cta)}</h2>'
+            + (f'<p>{escape(guidance)}</p>' if guidance else "")
             + (f'<p>{escape(note)}</p>' if note else "")
             + "".join(controls) + f'<label><input type="checkbox" name="consent" required>{escape(contract["consent"]["label"])}</label>'
             + f'<button type="submit">{escape(cta)}</button><p role="status" aria-live="polite"></p></form>')
 
 
-def produce(groups, plan, projection):
+def produce(groups, plan, projection, layout=None):
     copy = groups["copy"]
     seo = groups["seo"]
     cta = copy["call_to_action"]
@@ -82,17 +99,18 @@ def produce(groups, plan, projection):
         return escape(str(value), quote=True)  # only text nodes and quoted attributes
 
     contract = plan.get("intake_contract")
+    heading = t("Thông tin yêu cầu", "Request details") if layout else cta
     if contract:
-        form = approved_form(contract, cta)
+        form = approved_form(contract, cta, heading if layout else None)
         message = """{type:'amc-landing-submit/2',lang:document.documentElement.lang,contract_digest:form.dataset.contract,consent:form.consent.checked,
  answers:Object.fromEntries(Array.from(form.querySelectorAll('[data-answer]')).filter(el=>el.value!=='')
  .map(el=>[el.name,el.type==='number'?Number(el.value):el.value]))}"""
     else:
         message = "{type:'amc-landing-submit/1',quantity:Number(form.quantity.value),place:form.place.value,days:Number(form.days.value)}"
-        form = f"""<form id="request"><h2>{safe(cta)}</h2><label>{t("Số lượng", "Quantity")} ({safe(plan["selling_unit"])})<input type="number" name="quantity" required min="1" max="100" step="1" value="1"></label>
+        form = f"""<form id="request"><h2>{safe(heading)}</h2><label>{t("Số lượng", "Quantity")} ({safe(plan["selling_unit"])})<input type="number" name="quantity" required min="1" max="100" step="1" value="1"></label>
 <label>{t("Địa điểm thử", "Synthetic location")}<select name="place"><option value="north">{t("Cơ sở thử A", "Test site A")}</option><option value="south">{t("Cơ sở thử B", "Test site B")}</option></select></label>
 <label>{t("Lịch dịch vụ dự kiến" if action == "appointment" else "Ngày cần hàng", "Requested service slot" if action == "appointment" else "Required delivery date")}<select name="days"><option value="2">{t("Sau hai ngày", "In two days")}</option><option value="7">{t("Sau một tuần", "In one week")}</option></select></label>
-<button type="submit">{t("Gửi yêu cầu tổng hợp", "Submit test request")}</button><p role="status" aria-live="polite"></p></form>"""
+<button type="submit">{safe(cta) if layout else t("Gửi yêu cầu tổng hợp", "Submit test request")}</button><p role="status" aria-live="polite"></p></form>"""
     bridge = BRIDGE.replace("__AMC_SELECTIONS__", message)
     if contract:
         # In the small Studio frame, adding a receipt expands the form below the submit button.
@@ -109,7 +127,10 @@ new MutationObserver(()=>output.scrollIntoView({block:'nearest',inline:'nearest'
 <div class="grid">{"".join("<section><h2>" + safe(name) + "</h2><p>" + safe(text) + "</p></section>" for name, text in sections)}</div>
 {form}
 </main><script>{bridge}</script></body></html>"""
+    if layout:
+        html = landing_layouts.render(layout, copy, seo, plan, projection, form, bridge)
     return {
+        **({"landing_layout": layout} if layout else {}),
         "contract": "amc.sandbox-landing/2" if contract else "amc.sandbox-landing/1",
         **({"intake_contract": contract} if contract else {}),
         "kind": action,

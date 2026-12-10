@@ -106,12 +106,12 @@ function createRecipientPanel(root, api, notify, enterInvitedWorkspace) {
       if (ticket === revision) await enterInvitedWorkspace(i.tenant_id);
     });
   }
-  async function show(tenant, role, clients, brands, campaigns, expanded = Boolean(root.querySelector(":scope > details[open]"))) {
+  async function show(tenant, role, clients, brands, campaigns, organization='', expanded = Boolean(root.querySelector(":scope > details[open]"))) {
     const ticket = ++revision;
     root.replaceChildren();
     const base = '/api/tenants/'+encodeURIComponent(tenant);
     const admin = ['admin','owner'].includes(role);
-    const refresh = () => ticket === revision && show(tenant, role, clients, brands, campaigns, true);
+    const refresh = () => ticket === revision && show(tenant, role, clients, brands, campaigns, organization, true);
     let inbox, grants, invites;
     try {
       [inbox, grants, invites] = await Promise.all([api('/api/me/invitations'),
@@ -123,6 +123,17 @@ function createRecipientPanel(root, api, notify, enterInvitedWorkspace) {
       return;
     }
     if (ticket !== revision) return;
+    if(tenant){
+      const head=node(root,'header');head.className='panel account-overview';
+      node(head,'h2','Tài khoản và quyền truy cập');
+      const summary=node(head,'dl');summary.className='management-metrics';
+      const facts=[['Không gian làm việc',organization],['Vai trò hiện tại',role==='owner'?'Chủ sở hữu':roles[role]],
+        ['Lời mời cần phản hồi',inbox.length]];
+      if(admin)facts.push(['Người nhận có quyền',grants.length]);
+      for(const [label,value] of facts){
+        const group=node(summary,'div');node(group,'dt',label);node(group,'dd',String(value ?? '—'));
+      }
+    }
     for (const i of inbox) offer(i, async () => {
       await api('/api/me/invitations/'+i.id+'/accept', 'POST');
       if (ticket === revision) await enterInvitedWorkspace(i.tenant_id);

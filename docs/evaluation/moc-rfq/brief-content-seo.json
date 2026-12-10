@@ -1,0 +1,124 @@
+{
+  "origin": "Codex editorial DEV; archived WF-03/13 evidence; no new workforce run",
+  "brief": {
+    "brief_id": "637b77e9-3112-4d30-8cec-50f92d927d2e",
+    "audience": "Nhà thầu phòng thu",
+    "objective": "Tăng yêu cầu báo giá tấm gỗ cho dự án phòng thu",
+    "region": "HN",
+    "sku": "MOC-12",
+    "manifests": {
+      "landing": {
+        "id": "7ca90231-1da3-4340-ad0e-8599d76e76b2",
+        "digest": "770c6e90656e32f88eff7dee2b5ae10a44221c453e55544b7a6e81edb26d0d6d",
+        "brief_id": "637b77e9-3112-4d30-8cec-50f92d927d2e",
+        "workflow": "WF-13/landing-seo-draft@6"
+      },
+      "strategy": {
+        "id": "49564b6f-043a-4163-b813-aeb8ba4efe42",
+        "digest": "c642c9eceaa88015381febfb1f809a022d9654d09a9d5e2ea3ff41d908db5b19",
+        "brief_id": "02159cca-e0e5-4214-9d87-eb102d462423",
+        "workflow": "WF-03/research-strategy-draft@3"
+      }
+    },
+    "plan_revision": 1,
+    "scope": {
+      "brand_id": "b120ed79-26ad-4a8b-b995-5c9d481fd2c9",
+      "client_id": "6d36b0d5-7289-477e-b598-9ef04002b8ce",
+      "tenant_id": "a554c5d3-a527-4a53-a006-ca09f19096b5",
+      "campaign_id": "c85eff13-3bd3-412a-a3dd-f0f4d2f989dd"
+    }
+  },
+  "archived_strategy": {
+    "positioning": "Đề xuất định vị Tấm gỗ tiêu âm Mộc qua quy cách có thể đối chiếu.",
+    "channel_choice": "web",
+    "rationale": "Thử trên web vì đây là kênh nằm trong phạm vi được duyệt.",
+    "execution": "Soạn hai phiên bản giới thiệu Tấm gỗ tiêu âm Mộc trên web, giữ nguyên điều kiện và đo cùng một hành động."
+  },
+  "editor_decision": "Ưu tiên quy cách và điều kiện giá trước biểu mẫu. Với nhà thầu đã biết mã hàng, có thể đặt biểu mẫu lên trước. Chưa đo hiệu quả chuyển đổi.",
+  "copy": {
+    "headline": "Tấm gỗ tiêu âm Mộc",
+    "value_proposition": "Đối chiếu quy cách và điều kiện áp dụng của Tấm gỗ tiêu âm Mộc trước khi lựa chọn.",
+    "benefit": "Lớp mặt phủ veneer. Dùng trong nhà.",
+    "commercial_terms": "Lớp mặt phủ veneer. Dùng trong nhà.\nGiá tham khảo: 430.000 VND / 1 hộp, đã gồm thuế. Đơn tối thiểu: 1 hộp. Áp dụng từ 1 hộp. Số lượng đối chiếu: 1 hộp. Xác nhận số lượng trước khi đặt.",
+    "call_to_action": "Yêu cầu báo giá"
+  },
+  "seo": {
+    "page_title": "Tấm gỗ tiêu âm Mộc | HN",
+    "meta_description": "Xem thông tin về Tấm gỗ tiêu âm Mộc tại HN. Yêu cầu báo giá",
+    "search_intent": "Tìm hiểu điều kiện lựa chọn Tấm gỗ tiêu âm Mộc tại HN."
+  },
+  "intake": {
+    "version": "business-intake/1",
+    "revision": 1,
+    "action": "rfq",
+    "locale": "vi-VN",
+    "plan_id": "ad47c0bb-262e-470a-b165-38f50ac4b030",
+    "subject": "318d7373-91c2-4e1a-8be2-ea5f70efedb0",
+    "unit": "box",
+    "fields": [
+      {
+        "id": "box_count",
+        "required": true,
+        "label": "số hộp",
+        "maps_to": "quantity",
+        "type": "integer",
+        "unit": "box",
+        "unit_label": "hộp",
+        "minimum": 1,
+        "maximum": 100
+      },
+      {
+        "id": "destination",
+        "required": true,
+        "label": "địa bàn",
+        "maps_to": "location",
+        "type": "enum",
+        "options": [
+          {
+            "value": "north",
+            "label": "Cơ sở thử A"
+          },
+          {
+            "value": "south",
+            "label": "Cơ sở thử B"
+          }
+        ]
+      },
+      {
+        "id": "need_date",
+        "required": true,
+        "label": "thời điểm cần hàng",
+        "maps_to": "required_date",
+        "type": "enum",
+        "options": [
+          {
+            "value": "2",
+            "label": "Sau hai ngày"
+          },
+          {
+            "value": "7",
+            "label": "Sau một tuần"
+          }
+        ]
+      }
+    ],
+    "source": {
+      "purpose": "offline_editorial_preview",
+      "historical_plan": "4aa40ca0f37276cdf5980bb49f6fffe674cbac628ba893451bef8427c5498386"
+    },
+    "selection": "plan",
+    "measurement_digest": null,
+    "consent": {
+      "purpose": "quote_request",
+      "required": true,
+      "label": "Tôi đồng ý gửi yêu cầu thử cho bộ phận phụ trách."
+    },
+    "qualification": {
+      "accept_inquiries": true,
+      "minimum_order_quantities": [
+        "1"
+      ]
+    },
+    "digest": "b850f752365e13a1c4e5afca850d9839e818c86d5ac9d7cecd7f62634ee558de"
+  }
+}
