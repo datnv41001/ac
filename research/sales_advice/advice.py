@@ -4006,9 +4006,11 @@ def verified_countercheck(record, directive, rule, proof, result, mark, setup, b
         if mismatch:
             why = (f"Dòng đối chứng trên {reference} đã ký. Kết luận dẫn quyền {signed[3].upper()}, "
                    f"còn quyền cần dùng là {permit['source_id']}.")
+            follow = "Tôi sẽ báo khi Catalog xác thực kết luận áp dụng cho đúng quyền hoặc quyền thay đủ căn cứ."
             if missing:
                 why += f" Dòng ký còn thiếu {' và '.join(missing)}."
-            follow = "Tôi sẽ báo khi Catalog xác thực kết luận áp dụng cho đúng quyền hoặc quyền thay đủ căn cứ."
+                follow = (f"Tôi chỉ báo sau khi Catalog xác thực {' và '.join(missing)} của dòng ký trên {reference} "
+                          f"và xác nhận kết luận áp dụng cho quyền {permit['source_id']} hoặc quyền thay đủ căn cứ.")
         elif missing:
             why = f"Dòng dung tích đối chứng trên {reference} đã ký, còn thiếu {' và '.join(missing)}."
             follow = "Tôi sẽ báo sau khi Catalog xác thực " + " và ".join(missing) + " của dòng ký."
@@ -4016,7 +4018,8 @@ def verified_countercheck(record, directive, rule, proof, result, mark, setup, b
             why = "Số đo trên hai dòng dung tích đã ký còn lệch sau quy đổi."
             follow = f"Catalog sẽ đối soát một lần rồi tôi báo theo quyền {permit['source_id']} khi đã chốt dòng dùng được."
         if unresolved and value != measured:
-            follow += " Nếu hai dòng đủ căn cứ còn lệch, Catalog sẽ đối soát một lần trước khi báo."
+            conversion = " sau quy đổi" if missing and mismatch else ""
+            follow += f" Nếu hai dòng đủ căn cứ còn lệch{conversion}, Catalog sẽ đối soát một lần trước khi báo."
         claims, gaps = gap("catalog_owner", why, f"{subject}. {keep} Catalog cần {steps}.{later}",
                            f"{subject}. {keep} Sales chỉ báo sau khi Catalog {steps}.{later}")
         gaps[0][1]["customer_followup"] = follow
@@ -4071,6 +4074,7 @@ def withdrawn_volume(rows, directives, docs, metric, mark, setup, batch, day, ta
                 if resolved:
                     return resolved
             steps = [f"Tra {rule.named_document.upper()} được dẫn trên {source_reference(directive)}."]
+            fallback = "Nếu thiếu dòng ký, cần kết luận bằng văn bản của Catalog cho phép dùng căn cứ độc lập."
             for record in sorted(reference, key=lambda r: r["source_id"]):
                 ref = source_reference(record)
                 if record["state"] == "superseded":
@@ -4086,8 +4090,12 @@ def withdrawn_volume(rows, directives, docs, metric, mark, setup, batch, day, ta
                 if not usable_reference(record["locator"]):
                     steps.append(f"Tra vị trí và xác thực dòng dung tích đã ký trên bản hiện hành của {ref}.")
                 else:
-                    steps.append(f"Xác thực dòng dung tích đã ký tại {ref}.")
-            steps.append("Nếu thiếu dòng ký, cần kết luận bằng văn bản của Catalog cho phép dùng căn cứ độc lập.")
+                    steps.append(f"{ref} là vị trí của trường “{record['field']}” ghi {record['raw_value']} {record['raw_unit']}. "
+                                 "Tìm dòng dung tích hiện hành "
+                                 f"đã ký trong {record['document']}. Nếu tìm thấy, xác thực và ghi revision cùng vị trí thực tế của dòng ký.")
+                    fallback = (f"Nếu vẫn thiếu dòng ký, xin kết luận bằng văn bản của Catalog theo {directive['source_id']} "
+                                "cho phép dùng căn cứ độc lập trước khi báo số.")
+            steps.append(fallback)
             steps.append(conditional_annex_comparison())
             work = " ".join(steps)
             if not proof["conflict"] and len(proof["readings"]) == 1:
