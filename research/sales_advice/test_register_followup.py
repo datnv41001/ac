@@ -47,7 +47,7 @@ class RegisterFollowup(unittest.TestCase):
             for compound in (0,1):
                 with self.subTest(profile=profile,compound=compound):
                     out = engine["advise"](fixture(profile, compound))
-                    ready = profile in {"ready", "similar_serial"}
+                    ready = profile in {"ready", "similar_serial", "unverified_reading"}
                     self.assertEqual(out["decision"], "ANSWER" if ready else "PARTIAL" if compound else "HOLD")
                     reply = out["customer_reply"]
                     ticket, = out["next_actions"]
@@ -56,6 +56,12 @@ class RegisterFollowup(unittest.TestCase):
                     self.assertEqual("826 mL" in reply,ready)
                     if ready:
                         self.assertEqual(ticket["role"],"sales")
+                        if profile == "unverified_reading":
+                            volume, = (c for c in out["claims"] if c["kind"] == "derived")
+                            self.assertTrue({"SK", "UK"}.issubset(volume["source_ids"]))
+                            self.assertNotIn("ML", volume["source_ids"])
+                            self.assertIn("trang 11, dòng 2", reply)
+                            self.assertEqual(out["missing"], [])
                         continue
                     follow = reply.split("Tôi sẽ báo")[-1].lower()
                     self.assertNotIn("và dòng ký đủ căn cứ",follow)

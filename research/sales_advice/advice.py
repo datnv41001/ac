@@ -6908,7 +6908,7 @@ def register_reading(row, place, primary):
     else:
         pattern = rf"dòng dung tích đối chứng đã ký, có hiệu lực cho {place}\. kết quả {amount}\."
     matched = re.fullmatch(pattern, norm(row["excerpt"]))
-    if matched and traced(row):
+    if matched:
         value, error = documented_volume(row, *matched.groups())
         if not error:
             return value, row, matched[1], ALIASES[matched[2]]
@@ -6979,16 +6979,24 @@ def register_advice(q, rows):
         need("còn điều khoản chưa xác minh", f"Kiểm phạm vi điều khoản bổ sung cho {subject}",
              "xác minh phạm vi điều khoản bổ sung")
     readings = []
+    missing_locator = []
     for field in (measure, check):
         for row in fields.get(field, []):
             reading = register_reading(row, place, field == measure)
-            if reading:
+            if reading and traced(row):
                 readings.append(reading)
+            elif reading and usable_reference(row["revision"]):
+                missing_locator.append(row)
             else:
                 need(f"dòng {row['source_id']} chưa đủ căn cứ",
                      f"Xác thực dòng dung tích đã ký đúng phạm vi, giá trị, đơn vị và vị trí trên {source_reference(row)}",
                      f"xác thực dòng đo trên {row['source_id']}")
-    if not readings:
+    if not readings and missing_locator:
+        references = " hoặc ".join(source_reference(row) for row in missing_locator)
+        need("thiếu vị trí dòng đo đã ký",
+             f"Tra vị trí và xác thực một dòng dung tích đã ký trên {references} cho {subject}",
+             "xác thực vị trí của dòng dung tích đã ký đúng phạm vi")
+    elif not readings:
         need("thiếu dòng đo đủ căn cứ", f"Lấy dòng dung tích hiện hành đã ký cho {subject}",
              "có dòng dung tích hiện hành đã ký đúng phạm vi")
     values = {reading[0] for reading in readings}
@@ -7100,6 +7108,9 @@ def register_advice(q, rows):
         gaps[0][1]["customer_followup"] = "Tôi sẽ báo sau khi Catalog " + " và ".join(ordered) + "."
         return claims, gaps + component_gaps
     value_claim = signed_volume_claim(readings, "ml", f"{subject} ngày {day}", cite_reading=True)
+    if missing_locator:
+        references = ", ".join(source_reference(row) for _, row, _, _ in readings)
+        value_claim["text"] += f" Căn cứ đo: {references}."
     value_claim["source_ids"].append(permit["source_id"])
     value_claim["source_ids"].extend(r["source_id"] for r in fields[notice_field] + barriers)
     value_claim["text"] += f" Quyền {source_reference(permit)} còn hiệu lực cho {day}."
