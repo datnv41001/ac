@@ -1,0 +1,136 @@
+{
+  "task": "AMC-EDITOR-CLAIM-01",
+  "kind": "synthetic offline DEV",
+  "base": "54cb977a913acab5d7286c7ea04fea9bb67ca742",
+  "sales_baseline": "ef7932bf363fc13f3aef5da87895015c4ec5bf34",
+  "unit_tests": {
+    "test_advice": 46,
+    "test_carton_reply": 10,
+    "test_editor_claim": 9,
+    "test_mixed_handoff": 1,
+    "test_mixed": 7
+  },
+  "legacy_handoffs_compared": 27,
+  "files_per_legacy_handoff": 5,
+  "legacy_negative_controls": 10,
+  "full_pytest": "NOT RUN: pytest unavailable in approved standard-library worker",
+  "independent_sales_holdout_run": 0,
+  "cases": [
+    {
+      "case": "approved",
+      "revision": 2,
+      "snapshot": "6e199182185090c891df0d49f10be381a129ef1b64757a90a109c4dbc41f779c",
+      "edition": "103b6153f373ab83f119f6d7500280fc44802a1d37502bf2d09216253f19f98e",
+      "qa": {
+        "qualification": "synthetic_dev_qa",
+        "reviewer": "qa-dev",
+        "edition_sha256": "103b6153f373ab83f119f6d7500280fc44802a1d37502bf2d09216253f19f98e",
+        "revision": 2
+      },
+      "reason": null,
+      "decision": "PARTIAL",
+      "customer_reply": "Quy cách đã đối chiếu\nSET-47 — tổng số món: 12 món/thùng. Phạm vi: lô xanh.\nSET-47 — số món của SKU VA-2: 5 món/thùng. Phạm vi: lô xanh.\nChưa xác nhận số món cho SKU VB-7.\nVui lòng đối chiếu nhãn và bảng kê của đúng lô.",
+      "submitted_html": "e584a8ed1fab540898c14685ea48e2cb9c206027175ef413b33e77be26a78467",
+      "edition_html": "e584a8ed1fab540898c14685ea48e2cb9c206027175ef413b33e77be26a78467"
+    },
+    {
+      "case": "fixed-complete",
+      "revision": 1,
+      "snapshot": "93af3bc5d5f3e397db0b5ae57e5175c2fa1d912c0854aa14750f3fdf870f1274",
+      "edition": "51996c308715b4a73ba11b80bb570b99ff29160cad00068513271663d1f78cff",
+      "qa": {
+        "qualification": "synthetic_dev_qa",
+        "reviewer": "qa-dev",
+        "edition_sha256": "51996c308715b4a73ba11b80bb570b99ff29160cad00068513271663d1f78cff",
+        "revision": 1
+      },
+      "reason": null,
+      "decision": "ANSWER",
+      "customer_reply": "Mỗi thùng SET-47 (lô xanh) có 12 món. Trong đó, mã VA-2 có 5 món, mã VB-7 có 7 món.",
+      "submitted_html": "1f36866ee254a29eb7148bc246f9b9d1bd77a9a22cb2c35a77707b7afbe90af4",
+      "edition_html": "1f36866ee254a29eb7148bc246f9b9d1bd77a9a22cb2c35a77707b7afbe90af4"
+    },
+    {
+      "case": "invented-equal",
+      "revision": 3,
+      "snapshot": "6e199182185090c891df0d49f10be381a129ef1b64757a90a109c4dbc41f779c",
+      "edition": "4d6e19089ceb147d63513017e2903811deb0a7514f9f31190ed0601c4f4ebf48",
+      "qa": null,
+      "reason": "copy_not_grounded",
+      "decision": null,
+      "customer_reply": null,
+      "submitted_html": "f82224bafae28820619cb0209030c0f9f89324e143fff9371dc4a310d129828a",
+      "edition_html": "f82224bafae28820619cb0209030c0f9f89324e143fff9371dc4a310d129828a"
+    },
+    {
+      "case": "invented-seven",
+      "revision": 3,
+      "snapshot": "6e199182185090c891df0d49f10be381a129ef1b64757a90a109c4dbc41f779c",
+      "edition": "0a75d668ec263719532a0588101900b10ac3b642e41496564228fac379b45319",
+      "qa": null,
+      "reason": "copy_not_grounded",
+      "decision": null,
+      "customer_reply": null,
+      "submitted_html": "3c59f25b6c5052c8ab8ecb2b3fa5b4d7416c740170b3474ad9f7dd63fd203faa",
+      "edition_html": "3c59f25b6c5052c8ab8ecb2b3fa5b4d7416c740170b3474ad9f7dd63fd203faa"
+    },
+    {
+      "case": "no-evidence",
+      "revision": 1,
+      "snapshot": "9770d50e90712ab6d6a489f01ae73917f04f258254f16a7fcf1808f44b239dc0",
+      "edition": "e0891a2dcdb2134844106225777b2ab5f351137800eb8ed4a538418078f12160",
+      "qa": {
+        "qualification": "synthetic_dev_qa",
+        "reviewer": "qa-dev",
+        "edition_sha256": "e0891a2dcdb2134844106225777b2ab5f351137800eb8ed4a538418078f12160",
+        "revision": 1
+      },
+      "reason": null,
+      "decision": "HOLD",
+      "customer_reply": "Chưa xác định được một mã sản phẩm có hồ sơ áp dụng. Đối chiếu mã nguyên văn trên nhãn với danh mục.",
+      "submitted_html": "d313fa4b515130730cdb314d48de1a8d47af6412dd26712c6ff0eed94f61f884",
+      "edition_html": "d313fa4b515130730cdb314d48de1a8d47af6412dd26712c6ff0eed94f61f884"
+    },
+    {
+      "case": "original",
+      "revision": 1,
+      "snapshot": "6e199182185090c891df0d49f10be381a129ef1b64757a90a109c4dbc41f779c",
+      "edition": "b077e03be2e08f8ebb9ce2510f064ec79dca5ea1fa40e3e623736c47482eeba8",
+      "qa": {
+        "qualification": "synthetic_dev_qa",
+        "reviewer": "qa-dev",
+        "edition_sha256": "b077e03be2e08f8ebb9ce2510f064ec79dca5ea1fa40e3e623736c47482eeba8",
+        "revision": 1
+      },
+      "reason": null,
+      "decision": "PARTIAL",
+      "customer_reply": "Mỗi thùng SET-47 (lô xanh) có 12 món. Trong đó, mã VA-2 có 5 món. Chưa xác nhận số món cho SKU VB-7. Cần đối chiếu bảng kê đóng gói của đúng lô.",
+      "submitted_html": "1d11a4918c488ed5f2da96284f25ec7837010954f1ab69e781407a5a8799036e",
+      "edition_html": "1d11a4918c488ed5f2da96284f25ec7837010954f1ab69e781407a5a8799036e"
+    },
+    {
+      "case": "tampered-html",
+      "revision": 2,
+      "snapshot": "6e199182185090c891df0d49f10be381a129ef1b64757a90a109c4dbc41f779c",
+      "edition": "103b6153f373ab83f119f6d7500280fc44802a1d37502bf2d09216253f19f98e",
+      "qa": null,
+      "reason": "delivery_changed",
+      "decision": null,
+      "customer_reply": null,
+      "submitted_html": "754630ec7c9eee40f70761287251d6c12292959511d53b0e88cefc3e179bf52c",
+      "edition_html": "e584a8ed1fab540898c14685ea48e2cb9c206027175ef413b33e77be26a78467"
+    },
+    {
+      "case": "tampered-metadata",
+      "revision": 2,
+      "snapshot": "6e199182185090c891df0d49f10be381a129ef1b64757a90a109c4dbc41f779c",
+      "edition": "103b6153f373ab83f119f6d7500280fc44802a1d37502bf2d09216253f19f98e",
+      "qa": null,
+      "reason": "delivery_changed",
+      "decision": null,
+      "customer_reply": null,
+      "submitted_html": "17f61ba5d424741fc8ebd0ee663d5b562964ba237b9d2ba3b14aad965c7914a4",
+      "edition_html": "e584a8ed1fab540898c14685ea48e2cb9c206027175ef413b33e77be26a78467"
+    }
+  ]
+}

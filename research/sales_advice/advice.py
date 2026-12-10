@@ -503,7 +503,7 @@ def carton_value(row, kind):
     return None
 
 
-def carton_problem(rows, reason, *, target=None, confirm=None):
+def carton_problem(rows, reason, *, target=None, confirm=None, roster_row=None, roster_members=()):
     handles = ", ".join(sorted({r["source_id"] for r in rows}))
     if target is not None and confirm:
         subject = f'{target["sku"]} ({target["scope"]})'
@@ -512,7 +512,13 @@ def carton_problem(rows, reason, *, target=None, confirm=None):
     else:
         action = "Đối chiếu nhãn và bảng kê thành phần hiện hành của đúng mã thùng và lô."
         resume = "Bảng kê xác nhận mã thùng, phạm vi, danh sách mã thành phần và số món áp dụng cho từng mã."
-    return gap("catalog_owner", reason, action + (f" Kiểm phiếu {handles}." if handles else ""), resume)
+    if handles:
+        action += f" Kiểm phiếu {handles}."
+    if roster_row is not None and roster_members:
+        action += (f" Phiếu {roster_row['source_id']} · {roster_row['document']} · {roster_row['revision']}"
+                   f" · {roster_row['locator']} xác nhận {', '.join(sorted(roster_members))} thuộc danh sách"
+                   " thành phần. Cần dòng số lượng riêng cho từng mã cần xác minh.")
+    return gap("catalog_owner", reason, action, resume)
 
 
 def conflicting_counts(rows, kind):
@@ -617,7 +623,8 @@ def carton_counts(q, rows, parent):
                 confirm = f"số món của mã {detail}" if detail else "số món của từng mã"
                 if each and not roster:
                     confirm += " và danh sách đầy đủ các mã trong thùng"
-                gaps.extend(carton_problem(conflicts_here, why, target=rows[0], confirm=confirm)[1])
+                gaps.extend(carton_problem(conflicts_here, why, target=rows[0], confirm=confirm,
+                                           roster_row=roster_row, roster_members=missing.intersection(roster or ()))[1])
     return claims, gaps
 
 
