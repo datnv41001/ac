@@ -66,7 +66,7 @@ class SignedDossier(unittest.TestCase):
             for compound in (0,1):
                 with self.subTest(profile=profile,compound=compound):
                     out=engine["advise"](fixture(profile,compound))
-                    ready=profile in ("equal","memo")
+                    ready=profile in ("equal","memo","duplicate_grant","missing_line","future_reading")
                     self.assertEqual(out["decision"], "ANSWER" if ready else "PARTIAL" if compound else "HOLD")
                     reply=out["customer_reply"]
                     self.assertEqual("457 mL" in reply, ready)

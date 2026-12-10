@@ -5213,6 +5213,13 @@ def signed_dossier(rows, records, setup, mark, batch, day, target, subject):
     directive = control("chỉ thị dùng nguồn", "điều kiện tư vấn")
     policy = (re.fullmatch(r"loại ([^.!?]+) của đợt " + re.escape(batch) + r" khỏi căn cứ đo và cấp quyền\. (.+)",
                            norm(directive["excerpt"])) if directive else None)
+    if policy and policy[2].endswith(" ngừng cấp số cho tới khi có lệnh mới."):
+        ref = source_reference(directive)
+        result, gaps = gap("catalog_owner", f"{directive['source_id']} đang ngừng cấp số cho tới khi có lệnh mới.",
+                   f"Tra lệnh mới theo {ref} cho {subject}; xác minh mốc hiệu lực và quyền tư vấn tại ngày khách hỏi.",
+                   f"Chỉ báo {subject} khi có lệnh mới thay điều khoản ngừng cấp số trên {ref}, dòng ký và quyền còn hiệu lực đúng phạm vi.")
+        gaps[0][1]["customer_followup"] = "Tôi sẽ báo khi Catalog xác nhận lệnh mới cho phép tư vấn trở lại và quyền còn hiệu lực cho ngày hỏi."
+        return result, gaps
     annex = None
     if policy and policy[2] != ANNEX_CLOSED:
         named = re.fullmatch(r"phụ lục dẫn đích danh ([^.!?]+)\. " + re.escape(ANNEX_REVIEW), policy[2])
@@ -5233,11 +5240,14 @@ def signed_dossier(rows, records, setup, mark, batch, day, target, subject):
                               r"muốn báo lại cần quyền đúng phạm vi cấp sau lệnh này\.", norm(stop["excerpt"])) if stop else None)
     barrier = civil_day(stop_text[1]) if stop_text else None
     as_of = civil_day(day)
-    grant = control("quyền tư vấn", "mở lại")
-    permit = (re.fullmatch(rf"cấp ngày ({SHORT_DAY}), hiệu lực từ ngày ký đến hết ({SHORT_DAY})\. "
-                           r"mở lại quyền báo dung tích ở vạch ([^,]+), " + re.escape(f"{name}, {variant}, {setup}")
-                           + rf", đợt ([\w-]+)\. kết quả thẩm định giấy phép độc lập với {origin}\.",
-                           norm(grant["excerpt"])) if grant else None)
+    grants = sorted(by("quyền tư vấn"), key=lambda r: r["source_id"])
+    grant_pattern = re.compile(rf"cấp ngày ({SHORT_DAY}), hiệu lực từ ngày ký đến hết ({SHORT_DAY})\. "
+                               r"mở lại quyền báo dung tích ở vạch ([^,]+), " + re.escape(f"{name}, {variant}, {setup}")
+                               + rf", đợt ([\w-]+)\. kết quả thẩm định giấy phép độc lập với {origin}\.")
+    permits = [grant_pattern.fullmatch(norm(r["excerpt"])) if traced(r) and norm(r["raw_value"])=="mở lại"
+               and not r["raw_unit"] else None for r in grants]
+    grant = grants[0] if grants else None
+    permit = permits[0] if permits else None
     needs = []
     reasons = []
     def need(reason, task):
@@ -5247,8 +5257,14 @@ def signed_dossier(rows, records, setup, mark, batch, day, target, subject):
         need("chưa xác thực lệnh dừng", f"Xác minh ngày ký và phạm vi lệnh dừng cho {subject}")
     issued = civil_day(permit[1]) if permit else None
     until = civil_day(permit[2]) if permit else None
-    permitted = (issued and until and barrier and barrier < issued <= as_of <= until and
-                 permit[3] == mark and permit[4] == batch)
+    def covers(p):
+        if not p or not barrier or p[3] != mark or p[4] != batch:
+            return False
+        start, end = civil_day(p[1]), civil_day(p[2])
+        return bool(start and end and barrier < start <= as_of <= end)
+
+    permitted = bool(permits) and all(covers(p) for p in permits)
+    grant_ids = ", ".join(r["source_id"] for r in grants)
     if not permitted:
         faults = []
         if until and until < as_of:
@@ -5267,18 +5283,24 @@ def signed_dossier(rows, records, setup, mark, batch, day, target, subject):
     readings = [r for r in current if dated_volume_field(r)]
     primary = one(readings)
     result = None
+    reading_issue = None
+    independent_line_can_supply = not readings
+    disputed = False
+    alternative_journal = ""
+    customer_followup = "Tôi sẽ báo khi Catalog xác minh xong phần còn thiếu cho đúng ngày và vạch."
     if primary:
         prefix = rf"ngày (?P<date>{SHORT_DAY}), catalog ký dòng đong trực tiếp đến vạch {re.escape(mark)} của {place}"
         result, error = dossier_reading(primary, prefix, rf"phép đo truy về bộ chuẩn riêng, độc lập với {origin}\.", day=as_of)
         if not result or not traced(primary):
             why = error or "thiếu revision hoặc vị trí dòng ký"
-            need(why, f"Xác thực {source_reference(primary)} ({why}) hoặc lấy dòng ký độc lập đúng phạm vi")
+            independent_line_can_supply = error == "ngày đo chưa có hiệu lực"
+            reading_issue = (why, f"Xác thực {source_reference(primary)} ({why}) hoặc lấy dòng ký độc lập đúng phạm vi")
     else:
         old = [source_reference(r) for r in same if r["state"]=="superseded" and dated_volume_field(r)]
         why = ("Dòng đo đã bị thay thế: " + ", ".join(old)) if old else "Chưa có một dòng đo chính hiện hành xác định"
-        need(why, why + ". Lấy dòng hiện hành đã ký độc lập đúng phạm vi, có revision và vị trí")
+        reading_issue = (why, why + ". Lấy dòng hiện hành đã ký độc lập đúng phạm vi, có revision và vị trí")
 
-    evidence = [directive, stop, grant]
+    evidence = [directive, stop, *grants]
     if annex:
         refs = [r for r in same if norm(r["document"]) == annex]
         cells = [r for r in refs if norm(r["field"]) == "ô trên biểu mẫu"]
@@ -5293,21 +5315,36 @@ def signed_dossier(rows, records, setup, mark, batch, day, target, subject):
         waiver = None
         if memo and primary and grant and not signed:
             statement = (rf"catalog ký kết luận cho vạch {re.escape(mark)} của {place} ngày ({SHORT_DAY})\. "
-                         + re.escape(f"đã kiểm {annex} không có dòng dung tích ký. cho phép dùng {norm(primary['document'])} "
-                                     f"độc lập với {policy[1]}, theo {norm(grant['document'])} nếu quyền còn hiệu lực. "
-                                     "biên bản này không cấp lại quyền tư vấn."))
+                         + re.escape(f"đã kiểm {annex} không có dòng dung tích ký. cho phép dùng ")
+                         + r"([^.!?]+?)" + re.escape(f" độc lập với {policy[1]}, theo ")
+                         + "(?:" + "|".join(re.escape(norm(g["document"])) for g in grants) + ")"
+                         + re.escape(" nếu quyền còn hiệu lực. biên bản này không cấp lại quyền tư vấn."))
             match = re.fullmatch(statement, norm(memo["excerpt"]))
             if match and civil_day(match[1]) == as_of:
-                waiver = memo
+                if match[2] == norm(primary["document"]):
+                    waiver = memo
+                else:
+                    alternative_journal = match[2][0].upper() + match[2][1:]
         if waiver:
             evidence.append(waiver)
+        elif alternative_journal:
+            customer_followup = (f"Tôi sẽ báo khi Catalog xác thực dòng đo trong “{alternative_journal}” "
+                                 f"hoặc có kết luận cho phép dùng {primary['source_id']} và quyền tư vấn đủ cho ngày hỏi.")
+            need(f"{memo['source_id']} chỉ cho dùng “{alternative_journal}”, chưa cho dùng {primary['source_id']}",
+                 f"Theo {source_reference(memo)}, xác thực dòng ký đúng phạm vi trong “{alternative_journal}” "
+                 f"hoặc lấy kết luận đúng phạm vi cho phép dùng {primary['document']} ({primary['source_id']})")
         elif check:
-            evidence.append(counter)
+            if independent_line_can_supply and traced(counter):
+                result = check
+                reading_issue = None
+            else:
+                evidence.append(counter)
             if not traced(counter):
                 missing = " và ".join(k for k in ("revision","vị trí") if not usable_reference(counter["revision" if k=="revision" else "locator"]))
                 need(f"dòng ký {counter['source_id']} thiếu {missing}",
                      f"Tra {missing} thực tế của dòng dung tích đã ký {source_reference(counter)}; nếu vẫn thiếu, xin kết luận bằng văn bản theo {directive['source_id']} cho phép dùng nhật ký độc lập")
             if result and result[0] != check[0]:
+                disputed = True
                 reconcile = signed_reconciliation([primary,counter], conditional=True,
                                                  difference_ml=fmt(abs(result[0]-check[0])/SCALES["ml"][1]))
                 need("hai dòng ký có số khác nhau", "Khi cả hai dòng đủ truy vết, đúng phạm vi và còn lệch sau quy đổi, " + reconcile)
@@ -5316,26 +5353,33 @@ def signed_dossier(rows, records, setup, mark, batch, day, target, subject):
                                (", bản đã bị thay thế." if r["state"]=="superseded" else ".") for r in cells)
             if counter:
                 details += f" Loại {documented_value(counter)} vì {error}."
+                signed_sku = re.search(r" của [^()]+\(([\w-]+)\),", counter["excerpt"], re.I)
+                if signed_sku and norm(signed_sku[1]) != norm(sku):
+                    details += f" Nhãn ghi {sku} nhưng trích đoạn ký ghi {signed_sku[1]}; cần dòng đính chính đúng SKU."
             need("chưa có dòng đối chứng dung tích đã ký đủ căn cứ",
                  f"{details} Tra dòng dung tích ký riêng hiện hành của {annex}, lấy revision và vị trí thật. "
                  f"Nếu vẫn thiếu, cần kết luận bằng văn bản theo {directive['source_id']} cho phép dùng nhật ký độc lập. "
                  "Nếu tìm thấy hai dòng đủ căn cứ mà còn lệch sau quy đổi, đối soát một lần rồi chốt nguồn và số")
+    if reading_issue:
+        need(*reading_issue)
     if needs:
         plan = ". ".join(needs).rstrip(".") + "."
         kept = []
         if permitted:
-            kept.append("quyền " + grant["source_id"])
-        if result and traced(primary):
-            kept.append("dòng ký " + primary["source_id"])
+            kept.append("quyền " + grant_ids)
+        if result and traced(result[1]) and not (disputed or alternative_journal):
+            kept.append("dòng ký " + result[1]["source_id"])
         retained = (" Giữ " + " và ".join(kept) + ".") if kept else ""
+        if disputed:
+            retained += " Lưu cả hai dòng làm chứng cứ. Sales chỉ báo số theo dòng Catalog chốt, kèm giá trị, đơn vị, revision và vị trí nguồn."
         gaps = gap("catalog_owner", "Chưa báo dung tích vì " + ", ".join(reasons) + ".", plan + retained,
                    f"Chỉ báo {subject} sau khi Catalog hoàn tất phần sau. " + plan + retained)
-        gaps[1][0][1]["customer_followup"] = "Tôi sẽ báo khi Catalog xác minh xong phần còn thiếu cho đúng ngày và vạch."
+        gaps[1][0][1]["customer_followup"] = customer_followup
         return gaps
     claim = signed_volume_claim([result], target, subject, cite_reading=True)
     claim["source_ids"].extend(r["source_id"] for r in evidence)
     claim["calculation"]["qualifiers"].extend(r["excerpt"] for r in evidence)
-    claim["text"] = claim["text"].rstrip(".") + f" theo quyền {grant['source_id']}."
+    claim["text"] = claim["text"].rstrip(".") + f" theo quyền {grant_ids}."
     claim["_sales_delivery"] = claim["text"].rstrip(".")
     claim["_sales_complete"] = True
     return [claim], []
@@ -5935,8 +5979,11 @@ def dated_question(q, rows, header, records):
             label = "vạch " + mark
             boundary = r"(?<!\w)" + re.escape(label) + r"(?!\w)"
             in_record = re.compile(boundary + r"(?= khi | trên | (?:được |là )| và vạch |[.,;!?]|$)")
-            if any(in_record.search(norm(row["excerpt"])) for row in rows
-                   if dated_volume_field(row) or norm(row["field"]) in AUTHORITY_FIELDS):
+            signed_label = re.compile(boundary + r" của " + printed_identity(rows[0]) + r", đợt ")
+            if (any(in_record.search(norm(row["excerpt"])) for row in rows
+                    if dated_volume_field(row) or norm(row["field"]) in AUTHORITY_FIELDS)
+                or any(signed_label.search(norm(row["excerpt"])) for row in rows
+                       if norm(row["field"]) in {"dòng đối chứng đã ký","dung tích sử dụng"})):
                 property_text = re.sub(boundary, " ", property_text)
     other_request = (re.search(r"\b(?:giá|đặt hàng|tồn kho|giao hàng|giảm giá|cam kết)\b", primary)
                      or families(property_text) - {"volume"} or any(contains(primary, term) for term in (*TECH, *CERT)))
@@ -5988,6 +6035,14 @@ def dated_question(q, rows, header, records):
                      calendar))
         result, gaps = gap("customer", f"Phiếu cho cấu hình {setup} chưa đủ để báo số ở cấu hình khác.",
                            " ".join(questions), resume)
+    elif (not configs and len(scopes) == 1 and len(marks) == len(days) == len(batches) == 1
+          and not (qualifiers or other_request or day_questions) and any(norm(r["field"]) in DOSSIER_CONTROLS for r in rows)
+          and (setting := re.fullmatch(r"(?:lắp|gắn|đặt|gài) (.+?) (?:ở|vào|tại) nấc (.+)", next(iter(scopes))))):
+        part, level = setting.groups()
+        result, gaps = gap("customer", f"Chưa rõ nấc lắp {part}.", f"Anh/chị đang lắp {part} ở nấc nào?",
+                           f"Sales chỉ báo khi khách xác nhận nấc lắp {part} khớp dòng đo và quyền cho vạch "
+                           f"{next(iter(marks))}, đợt {next(iter(batches)).upper()}, {days[0]} "
+                           f"(hồ sơ đang có ở nấc {level}).")
     elif ((len(marks) != 1 and mark_join != "và") or len(batches) != 1 or len(configs) != 1
           or qualifiers or other_request):
         result, gaps = gap("customer", "Chưa xác định duy nhất vạch, cấu hình, đợt và ngày cần tra.",
