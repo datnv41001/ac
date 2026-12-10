@@ -2,6 +2,8 @@
 
 ### Revision 2 · AMC-LANDING-MOC-02
 
+**Đã chốt PASS_DEV.** Independent Reviewer đối chiếu gói với commit `2e633f12bcce516230afa97ff3d3d431dcc0aa36`, tree `5e2d6793322c505d52cd3e735fb864144a70b64d`, và đóng cả ba finding. **3/3 lượt bấm gửi đến đúng inbox Sales.** Test xác minh người nhận trong phiên Sales và so toàn bộ intake; receipt rút gọn lưu mã sự kiện và nội dung thẻ. SHA-256 của REPORT.md độc lập là `f3ddbc451d7fd276bdc1fd8a62ee5a3d13cd79ec0cbda8342da9427f37c36517`, của RECEIPT.json là `e6a34173869725e95ec42c36e37249f58c0dca29a64f18dd3ba5ba28ab5fe85a`. Kết quả thuộc môi trường DEV tổng hợp.
+
 **Kết quả DEV 10/12/2026.** Chromium mở Studio trên localhost, kiểm HTML khớp digest của package được duyệt, bấm gửi trong iframe. Tài khoản điều phối phân công bằng giao diện. Tài khoản Sales đăng nhập ở phiên riêng để đọc đúng inquiry từ API và thẻ inbox. Fixture SQLite chuẩn bị trạng thái worker đã hoàn thành, không chạy model. Mỗi receipt dưới đây có mã inquiry, submission, assignment, timestamp gốc, ngày lịch, consent và nội dung thẻ. Các digest của gói runtime thuộc lần cấp plan này, khác với bản HTML tĩnh dùng plan lịch sử.
 
 | Mẫu và màn hình | Khách đã gửi | Thẻ Sales đọc được | Bằng chứng |
