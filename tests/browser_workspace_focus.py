@@ -207,8 +207,9 @@ def test_management_screens(api):
                 manage.click()
             for width, theme in [(1440,"light"),(1440,"dark"),(390,"light")]:
                 page.set_viewport_size({"width":width,"height":960 if width==1440 else 844})
-                page.emulate_media(color_scheme=theme)
+                page.emulate_media(color_scheme=theme,reduced_motion="reduce")
                 expect(page.locator("html")).to_have_attribute("data-theme",theme)
+                page.evaluate("()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))")
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), route
                 audit=contrast(page,scope,route)
                 assert not audit["failed"],audit

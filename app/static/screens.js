@@ -30,6 +30,8 @@ function createWorkspaceScreens(onHistoryScope,onCampaignPlan) {
   };
   function url(view, params, workspace=tenant) {
     const next = new URL(location.href);
+    params = new URLSearchParams(params);
+    if(view!=='campaigns')params.delete('area');
     next.searchParams.set('workspace',workspace);
     if (view!=='reviews') next.searchParams.delete('review');
     const query = params.toString();
@@ -67,10 +69,10 @@ function createWorkspaceScreens(onHistoryScope,onCampaignPlan) {
       window.scrollTo({top:0,behavior:'instant'});
     }
   }
-  function navigate(view, {replace=false,focus=true}={}) {
+  function navigate(view, {replace=false,focus=true,params=parse().params}={}) {
     if(!tenant) return;
     const target=allowed(view) ? view : preferred();
-    write(url(target,parse().params),replace);
+    write(url(target,params),replace);
     draw(target,focus);
     if(target==='campaigns')onCampaignPlan?.(parse().params);
     if(target==='knowledge') document.dispatchEvent(new CustomEvent('amc-open-brand',{detail:parse().params.get('brand')}));
@@ -106,11 +108,14 @@ function createWorkspaceScreens(onHistoryScope,onCampaignPlan) {
     }
     closeMenus();
   }
-  function context(brand,campaign,replace=true) {
+  function context(brand,campaign,replace=true,area) {
     if (!tenant || role==='client_viewer') return;
     const params = new URLSearchParams();
     if (brand) params.set('brand',brand);
     if (campaign) params.set('campaign',campaign);
+    const previous=parse().params;
+    if (area===undefined && previous.get('campaign')===campaign) area=previous.get('area');
+    if (area && screen==='campaigns') params.set('area',area);
     write(url(screen,params),replace);
   }
   document.addEventListener('amc-brand-selection',event=>{

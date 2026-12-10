@@ -267,7 +267,7 @@ function createCommandCenter(api,screens) {
     write('command-objective',campaign?.objective || (campaign?'Chưa ghi mục tiêu.':'Chọn chiến dịch sau khi tạo hồ sơ đầu tiên.'));
     by('command-plan-link').hidden = !campaign || local.role === 'viewer';
     by('command-plan-link').href=campaign && ['owner','admin'].includes(local.role)
-      ? '#/campaigns?'+new URLSearchParams({brand:campaign.brand_id,campaign:campaign.id})
+      ? '#/campaigns?'+new URLSearchParams({brand:campaign.brand_id,campaign:campaign.id,area:'plan'})
       : '#campaigns-list';
     const firstAction=by('command-new-link');
     firstAction.hidden = Boolean(campaign) || local.role === 'viewer';

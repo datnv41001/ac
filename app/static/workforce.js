@@ -263,8 +263,12 @@ function createWorkforce(root, api, notify, onActivity=()=>{}) {
     }
     for(const b of briefs) {
       const row=node(box,'details');node(row,'summary',b.title+(b.submitted?' · Đã nhận brief':' · Chờ brief'));
+      row.id='workforce-brief-'+b.id;
       const jump=briefLinks.get(b.id);
-      if (jump) jump.onclick=()=>{box.open=true;row.open=true;row.querySelector('summary').focus();};
+      if (jump) {
+        jump.setAttribute('aria-controls',row.id);
+        jump.onclick=()=>{box.open=true;row.open=true;row.querySelector('summary').focus();};
+      }
       if(external&&!b.submitted) {
         taskIntentForm(row,{},async intent=>{await api(base+'/briefs/'+b.id+'/task-submission','PUT',intent);await reload();},
           {title:'Yêu cầu cho AI Director',button:'Gửi yêu cầu cho đội Marketing'});

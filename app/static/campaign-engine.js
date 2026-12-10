@@ -1,5 +1,5 @@
 /* Workspace data lives in memory; a scope change invalidates every in-flight response. */
-function createCampaignEngine(api) {
+function createCampaignEngine(api,readArea,writeArea) {
   const by = id => document.getElementById(id);
   const panel = by('campaign-engine'), selector = by('engine-select'), board = by('engine-dashboard');
   const status = by('engine-status'), caption = by('engine-caption'), number = new Intl.NumberFormat('vi-VN');
@@ -19,6 +19,14 @@ function createCampaignEngine(api) {
   const channelName = value => ({web:'Trang web',search:'Tìm kiếm',social:'Mạng xã hội',email:'Email'})[value.toLowerCase()] || value;
   const label = v => states[v] || v || 'Chưa ghi nhận';
   let tenant = '', role = '', actor = '', generation = 0, abort, selected = '', campaigns = [];
+  const sections=new Map();
+  function focusSection(key) {
+    const target=sections.get(key);
+    if(!target)return;
+    board.querySelector('[aria-current="location"]')?.removeAttribute('aria-current');
+    target.jump.setAttribute('aria-current','location');
+    target.section.focus();
+  }
   function add(parent, tag, title, cls) {
     const e = document.createElement(tag);
     if (title != null) e.textContent = title;
@@ -27,6 +35,7 @@ function createCampaignEngine(api) {
   }
   function reset() {
     generation++; abort?.abort(); abort = null;
+    sections.clear();
     board.replaceChildren(); status.textContent = ''; panel.removeAttribute('aria-busy');
     caption.textContent = 'Chọn chiến dịch để xem mục tiêu, kế hoạch và kết quả sandbox.';
   }
@@ -294,11 +303,11 @@ function createCampaignEngine(api) {
       section.tabIndex=-1;
       section.setAttribute('aria-label',name);
       jump.setAttribute('aria-controls',section.id);
+      sections.set(key,{jump,section});
       if(key==='overview')jump.setAttribute('aria-current','location');
       jump.onclick=()=>{
-        nav.querySelector('[aria-current]')?.removeAttribute('aria-current');
-        jump.setAttribute('aria-current','location');
-        section.focus();
+        writeArea(campaigns.find(c=>c.id===selected),key);
+        focusSection(key);
       };
     }
     const reload=add(board,'button','Tải lại trạng thái','secondary');reload.type='button';reload.onclick=load;
@@ -505,13 +514,14 @@ function createCampaignEngine(api) {
       const [planner,ops]=await Promise.all([get('/engine/planner'),get('/sandbox')]);
       const prod=planner.active?await get('/engine/plans/'+planner.active.id+'/production'):{runs:[],assets:[]};
       if(epoch!==generation)return;draw(planner,prod,ops);status.textContent='Đã cập nhật dữ liệu sandbox.';
+      focusSection(readArea(selected));
     }catch(e){if(epoch===generation){board.replaceChildren();status.textContent=e.message;const retry=add(board,'button','Thử tải lại');retry.onclick=load;}}
     finally{if(epoch===generation)panel.removeAttribute('aria-busy');}
   }
-  function openPlan(id,focus=false) {
+  function openPlan(id,area) {
     if(panel.hidden || !campaigns.some(c=>c.id===id))return;
     if(selected!==id){selected=id;selector.value=id;load();}
-    if(focus)selector.focus();
+    else if(area && sections.has(area))focusSection(area);
   }
   return {scope,openPlan};
 }

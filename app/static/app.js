@@ -78,19 +78,22 @@
   };
   const knowledge = createKnowledgePanel($('knowledge-panel'), api, refreshWorkforce);
   const campaignLab = createCampaignLab(api);
-  const campaignEngine = createCampaignEngine(api);
+  const campaignEngine = createCampaignEngine(api, id=>{
+    const params=screens.params();
+    return document.body.dataset.screen==='campaigns' && params.get('campaign')===id ? params.get('area') : null;
+  },(campaign,area)=>screens.context(campaign.brand_id,campaign.id,true,area));
   const campaignDesk = createCampaignRoleDesk(api);
-  function restoreCampaignPlan(params) {
+  function restoreCampaignPlan(params,focus=false) {
     const campaign=state.campaigns.find(c=>c.id===params.get('campaign') &&
       (!params.get('brand') || c.brand_id===params.get('brand')));
-    if(campaign)campaignEngine.openPlan(campaign.id);
+    if(campaign)campaignEngine.openPlan(campaign.id,focus ? params.get('area') : null);
   }
   const screens = createWorkspaceScreens(id => {
     const membership=state.memberships.find(m=>m.tenant_id===id);
     if(!membership) return false;
     enter(state.token,membership,state.email).catch(e=>msg(e.message,true));
     return true;
-  },restoreCampaignPlan);
+  },params=>restoreCampaignPlan(params,true));
   const command = createCommandCenter(api,screens);
   $('engine-select').addEventListener('change',()=>{
     const campaign=state.campaigns.find(c=>c.id===$('engine-select').value);
@@ -104,9 +107,7 @@
     const campaign=state.campaigns.find(c=>c.id===query.get('campaign') && c.brand_id===query.get('brand'));
     if(!campaign)return;
     event.preventDefault();
-    screens.navigate('campaigns');
-    screens.context(campaign.brand_id,campaign.id);
-    campaignEngine.openPlan(campaign.id,true);
+    screens.navigate('campaigns',{params:query});
   });
   const workforce = createWorkforce($('workforce-panel'),api,msg,(tenant,briefs,runs)=>command.activity(tenant,briefs,runs));
   const portal = createReviewPanel($('review-panel'),api,msg);
@@ -206,7 +207,10 @@
     msg('');
     try { await refresh(); }
     finally {
-      if (entry===workspaceGeneration) delete $('workspace').dataset.loading;
+      if (entry===workspaceGeneration) {
+        delete $('workspace').dataset.loading;
+        if(document.body.dataset.screen==='campaigns')restoreCampaignPlan(screens.params(),true);
+      }
     }
   };
   const session = async (result, email) => {

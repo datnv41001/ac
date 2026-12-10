@@ -266,11 +266,13 @@
 #workspace-forms.hidden,#workspace-forms.screen-off {display:none;}
 .settings-picker {display:grid;gap:.45rem;}
 .main .settings-picker button {
+  -webkit-tap-highlight-color: transparent;
   display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.8rem 1rem;margin:0;
   text-align:left;color:var(--ink);background:var(--paper);border:1px solid var(--border);border-radius:11px;
 }
 .main .settings-picker button:hover,.main .settings-picker button[aria-pressed=true] {background:var(--tint);color:var(--accent);}
 .main .settings-picker button[aria-pressed=true] {border-color:var(--accent);box-shadow:inset 3px 0 var(--accent);}
+.main .settings-picker button:active {background:var(--tint);color:var(--accent);outline:2px solid var(--accent);outline-offset:1px;}
 .settings-picker span {
   color:var(--ink);background:var(--layer-2);border-radius:1rem;
   min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums;
