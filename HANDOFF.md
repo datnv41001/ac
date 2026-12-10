@@ -1,6 +1,16 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
-**10/12/2026 · Workspace chiến dịch, bản DEV.** Người phụ trách nhìn thấy mục tiêu, tiến độ, nhiệm vụ vướng và bản giao chờ xử lý trên Tổng quan. Chọn tên chiến dịch để mở đúng phạm vi; mở hoạt động nền khi cần. Biểu đồ sử dụng dữ liệu API của phiên hiện hành. Bước tiếp theo là để người dùng thử tìm việc cần quyết qua giao diện. [Phạm vi, phép thử và ảnh](docs/evaluation/workspace-focus.md).
+**10/12/2026 · PASS_DEV cho hành trình qua 9 màn nội bộ tại `3be111b327ca530057db0d7bcea188476de30262`.** Reviewer đã chạy lại trên Chromium cục bộ với SQLite và dữ liệu tổng hợp, bằng chuột ở 1440 px và cảm ứng mô phỏng ở 390 px. Chín màn gồm Tổng quan, Hồ sơ doanh nghiệp, Chiến dịch, Đội ngũ AI, Phê duyệt, Bàn giao, Thiết lập nghiệp vụ, Điều hành agency và Tài khoản.
+
+| Ba điểm reviewer đã đóng từ `f2a0b242` | Bằng chứng |
+|---|---|
+| Nút **Mở kế hoạch chiến dịch** | Một lần bấm đưa đúng phần Kế hoạch của Phòng thu Hà Nội vào khung nhìn, đặt tiêu điểm tại `engine-area-plan` và đánh dấu mục đang chọn. Tải lại và đăng nhập lại vẫn đúng. |
+| **Thương hiệu** trong Thiết lập nghiệp vụ | Ngay sau khi chạm, tương phản nhãn/số đếm lần lượt đạt 6,50:1 và 13,37:1 ở giao diện sáng, 7,42:1 và 10,88:1 ở giao diện tối. Dùng Tab thấy viền tiêu điểm 3 px, Enter mở đúng biểu mẫu. |
+| Hai brief và tài liệu trùng tên | Kiểm theo ID cho thấy chỉ brief Hà Nội mở. Duyệt và chia sẻ đúng ID tài liệu (HTTP 200 và 201). Màn Bàn giao ghi Hà Nội **Đã bàn giao**, Đà Nẵng **Chờ QA**. |
+
+Gói bàn giao đạt 8/8 bài kiểm, gồm ba hồi quy Landing Mộc. Reviewer đối chiếu 29/29 checksum, chạy đạt 3/3 bài hành trình và quản trị cùng 2/2 bài bàn phím. SHA-256 của `RECEIPT.json` là `bfd14f8331253086895bdfbfc477488b494e1519066da8f523a36bc06cab3e70`. [Chat reviewer và hồ sơ](codex://threads/01a23969-5608-7be2-bfc9-5a76a42c1869) · [Bài kiểm hành trình](tests/browser_workspace_journey.py).
+
+**Bước kế tiếp đề xuất, chưa chạy:** fixture vừa nghiệm thu chưa có kế hoạch được duyệt. Dùng [fixture duyệt kế hoạch hiện có](tests/browser_campaign_engine.py) để ghi ID chiến dịch, ID kế hoạch, revision và digest đã duyệt trước khi bấm. Chạy lại hành trình Hà Nội/Đà Nẵng trên hai kích thước. Chỉ chốt khi mục Kế hoạch hiển thị đúng revision, mục tiêu và thời hạn của bản đã duyệt sau cả tải lại, brief và tài liệu đúng ID đi đến Bàn giao, còn tài liệu đối chứng vẫn chờ QA. H801 giữ WORK_ORDER_PENDING. Business-accepted Marketing Work Units = 0.
 
 **10/12/2026 · Landing Mộc chốt PASS_DEV tại `2e633f12`.** Reviewer đóng 3/3 finding của `37f601ac`. Trong Chromium/SQLite, 3/3 lượt bấm gửi từ ba bố cục đến đúng inbox Sales sau phân công qua giao diện. Thẻ hiển thị ba câu trả lời, ngày lịch và consent lúc gửi. Bước nghiệp vụ đề xuất là cho Sales dùng một phiếu RFQ để lập nháp phản hồi, kiểm căn cứ về giá và ghi phần phải hỏi lại. H801 giữ WORK_ORDER_PENDING, chưa thử tại quầy. Business-accepted Marketing Work Units = 0. [Chi tiết nghiệm thu và bằng chứng từng lượt](docs/evaluation/moc-rfq/README.md).
 
