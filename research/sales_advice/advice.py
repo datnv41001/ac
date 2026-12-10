@@ -5198,6 +5198,7 @@ def dossier_reading(row, prefix, suffix, *, day=None):
 
 LOCAL_GRANT_STOP = " tạm dừng dùng quyền này cho tới khi có thông báo."
 BATCH_GRANT_STOP = LOCAL_GRANT_STOP + " lệnh này áp dụng cho mọi quyền của đợt."
+GRANT_LINE_RANGE = re.compile(r"(?:mục ([0-9]{1,9}),?\s+)?dòng ([0-9]{1,9})\s*[-–—]\s*([0-9]{1,9})")
 
 
 def grant_position(locator):
@@ -5230,10 +5231,19 @@ def grant_stop_pair(grants, permits, covers):
         restricted = grants[1-i]
         if not covers(permits[i]) or restricted["raw_unit"] or norm(restricted["raw_value"]) != "mở lại":
             continue
-        if any(norm(plain[k]) != norm(restricted[k]) for k in ("document","revision")):
-            continue
         if norm(restricted["excerpt"]) == norm(plain["excerpt"]) + LOCAL_GRANT_STOP:
+            if any(norm(plain[k]) != norm(restricted[k]) for k in ("document","revision")):
+                return plain, restricted, "trace_target"
             address = grant_position(plain["locator"])
+            interval = GRANT_LINE_RANGE.fullmatch(norm(restricted["locator"]))
+            if interval:
+                section, first, last = interval.groups()
+                bounds_valid = 0 < int(first) <= int(last) and (section is None or int(section) > 0)
+                if bounds_valid and all(address) and len(address[1]) <= 9 and traced(restricted):
+                    different_section = section is not None and section.lstrip("0") != address[0]
+                    if different_section or not int(first) <= int(address[1]) <= int(last):
+                        return plain, restricted, "separate"
+                return plain, restricted, "trace_target"
             stopped = grant_position(restricted["locator"])
             if all(address):
                 if traced(restricted) and any(y and x != y for x, y in zip(address, stopped)):
@@ -5397,7 +5407,31 @@ def signed_dossier(rows, records, setup, mark, batch, day, target, subject):
                      f"Lấy bản đính chính hoặc quyền khác xác nhận được quyền cho {subject}, cấp{after}{excluded}")
                 authority_followups.append(f"Catalog xác minh được quyền bao phủ {day} "
                                            "bằng bản đính chính hoặc quyền khác hợp lệ")
-    if stop_pair and stop_pair[2] == "unlocated":
+    target_review = bool(stop_pair and stop_pair[2] == "trace_target")
+    if target_review:
+        plain, restricted, _ = stop_pair
+        a, b = plain["source_id"], restricted["source_id"]
+        inquiries = []
+        if norm(plain["document"]) != norm(restricted["document"]):
+            inquiries.append(f"xác minh {restricted['document']} và {plain['document']} ghi cùng một quyền hay hai quyền riêng")
+        if norm(plain["revision"]) != norm(restricted["revision"]):
+            inquiries.append(f"tra quan hệ thay thế giữa {restricted['revision']} và {plain['revision']} "
+                             f"và hiệu lực của từng điều khoản cho {day}")
+        interval = GRANT_LINE_RANGE.fullmatch(norm(restricted["locator"]))
+        if interval:
+            if not 0 < int(interval[2]) <= int(interval[3]) or (interval[1] and not int(interval[1])):
+                inquiries.append(f"xác minh lại địa chỉ {restricted['locator']} trên bản gốc và điều khoản bị dừng")
+            else:
+                missing = "mục và điều khoản" if not interval[1] else "điều khoản"
+                inquiries.append(f"tra {missing} thực sự bị dừng trong dải {restricted['locator']}")
+        inquiry = ", đồng thời ".join(inquiries)
+        need(f"chưa rõ lệnh {b} có dừng quyền {a} hay không",
+             f"Đối chiếu bản gốc {source_reference(restricted)} với {source_reference(plain)} để {inquiry}. "
+             f"Nếu {a} còn hiệu lực riêng cho {subject}, dùng {a}. Chỉ khi {a} cũng bị dừng hoặc chưa xác thực được, "
+             f"lấy văn bản mở lại hoặc quyền thay đúng phạm vi cho {day}, cấp sau {stop['source_id']} {stop_text[1]}")
+        authority_followups.append(f"Catalog đối chiếu lệnh {b} với quyền {a} để {inquiry} "
+                                   f"và xác nhận quyền báo số cho {day}")
+    elif stop_pair and stop_pair[2] == "unlocated":
         plain, restricted, _ = stop_pair
         a, b = plain["source_id"], restricted["source_id"]
         missing = missing_grant_position(restricted["locator"])
@@ -5540,7 +5574,14 @@ def signed_dossier(rows, records, setup, mark, batch, day, target, subject):
             retained += " Lưu cả hai dòng làm chứng cứ. Sales chỉ báo số theo dòng Catalog chốt, kèm giá trị, đơn vị, revision và vị trí nguồn."
         gaps = gap("catalog_owner", "Chưa báo dung tích vì " + ", ".join(reasons) + ".", plan + retained,
                    f"Chỉ báo {subject} sau khi Catalog hoàn tất phần sau. " + plan + retained)
-        gaps[1][0][1]["customer_followup"] = customer_followup
+        ticket = gaps[1][0][1]
+        ticket["customer_followup"] = customer_followup
+        if target_review and len(needs) == 1 and result and traced(result[1]):
+            measurement = signed_volume_claim([result], target, subject, cite_reading=False)["calculation"]
+            value = measurement["result"].replace(".", ",")
+            ticket["resume_condition"] += (f" Khi Catalog xác nhận {a} còn hiệu lực riêng cho {day} "
+                                           f"hoặc xác thực được quyền mở lại hay thay thế nêu trên, Sales được báo "
+                                           f"{value} {measurement['unit']} theo dòng ký {result[1]['source_id']}.")
         return gaps
     claim = signed_volume_claim([result], target, subject, cite_reading=True)
     claim["source_ids"].extend(r["source_id"] for r in evidence)
