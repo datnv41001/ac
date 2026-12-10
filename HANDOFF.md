@@ -1,5 +1,16 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+## Kiểm định runtime của bản gộp ngày 10/12/2026
+
+PO phê duyệt kiểm định lại cây của `4aa59c49` trước khi cập nhật `main`. Ba tệp Python của Landing làm fingerprint thay đổi. Tại cùng bộ 33 phiên bản package trong `requirements-registry.txt`, kiểm riêng hai interpreter trên Windows x64. Mười manifest có contract trong `catalog/` cùng adapter lịch sử `seo@2` cho 28 tên/phiên bản và 14 digest khác nhau. Đã đối chiếu với main gốc `9d456b21` cả digest hợp đồng và mã module dựng request, validate. Mỗi tên được kiểm với digest đúng, digest sai và tên chưa đăng ký.
+
+| CPython | Fingerprint của bản gộp |
+|---|---|
+| 3.12.14 | `cfd343dc13ea124671aaeb4b5eab69f45d4f1561d5fba07eccbfad8ff3339d29` |
+| 3.12.16 | `115f715fc9661aa2ba4bfaec279dcd326634e34b8d238eb73e541dbe229c174c` |
+
+Trên máy tiếp quản, cài theo các tệp requirements của repo rồi chạy `python -m pytest -q`. [Các đối chứng fingerprint](tests/test_adapter_fingerprint.py) kiểm thay đổi mã và thu hồi phê duyệt. Mốc này xác minh tương thích runtime trong DEV. PostgreSQL, triển khai production và nghiệm thu nghiệp vụ có cổng riêng.
+
 ## Tiếp quản trên main
 
 Theo quyết định PO ngày 10/12/2026, các thay đổi tiếp theo thực hiện trực tiếp trên `main`. Đọc [hướng dẫn lấy mã](docs/AMC-START-ON-ANOTHER-MACHINE.md) và [lộ trình](docs/AMC-ROADMAP.md). Công việc tiếp theo là truy nguồn tài liệu Strategy Hà Nội về đúng kế hoạch v1 đã duyệt. Các mục có ngày ở phía dưới ghi lại kết quả DEV và quyết định tại thời điểm tương ứng.
