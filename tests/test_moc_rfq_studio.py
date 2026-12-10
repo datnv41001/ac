@@ -16,13 +16,12 @@ from test_channel_editions import sqlite_channel, workforce  # noqa: F401
 from test_claim_desk import reader
 
 
-def prepare_moc_landing(api, workforce, monkeypatch):
+def prepare_moc_landing(api, workforce_data, monkeypatch):
     case = next(c for c in CASES if c["sku"] == "MOC-12")
-    doc, snap, plan, editor, _, _ = sqlite_channel(api, workforce, monkeypatch, case)
-    owner, _, _, base, *_ = workforce
+    doc, snap, plan, editor, _, _ = sqlite_channel(api, workforce_data, monkeypatch, case)
+    owner, _, _, base, *_ = workforce_data
     qa = reader(api, owner, "admin")
     url = doc + "/studio"
-    prod = url + "/production"
 
     def post(actor, path, data):
         return api.post(path, headers=actor["headers"], json=data)
