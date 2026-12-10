@@ -3951,9 +3951,13 @@ def independent_statement(row, withdrawn, evidence, named_origins=None, *, condi
     return statement
 
 
-def conditional_annex_comparison():
+def conditional_annex_comparison(readings=(), *, difference_ml=None):
+    if readings:
+        task = signed_reconciliation(readings, conditional=True, difference_ml=difference_ml)
+    else:
+        task = "đối soát một lần rồi chốt một nguồn ký, giá trị, đơn vị, revision và vị trí"
     return ("Chỉ khi hai dòng dung tích đã ký đều hiện hành, đúng phạm vi, được phép dùng "
-            "và còn lệch sau quy đổi, Catalog mới đối soát một lần rồi chốt một nguồn ký, giá trị, đơn vị, revision và vị trí.")
+            f"và còn lệch sau quy đổi, Catalog mới {task}.")
 
 
 def verified_countercheck(record, directive, rule, proof, result, mark, setup, batch, subject):
@@ -3995,7 +3999,10 @@ def verified_countercheck(record, directive, rule, proof, result, mark, setup, b
     if work:
         steps = " rồi ".join(work)
         keep = f"Giữ dòng {source_reference(reading)} và quyền {source_reference(permit)} theo điều kiện trên {source_reference(directive)}."
-        later = " " + conditional_annex_comparison() if unresolved and value != measured else ""
+        later = ""
+        if unresolved and value != measured:
+            difference = fmt(abs(value - measured) / SCALES["ml"][1]).replace(".", ",")
+            later = " " + conditional_annex_comparison([reading, record], difference_ml=difference)
         if mismatch:
             why = (f"Dòng đối chứng trên {reference} đã ký. Kết luận dẫn quyền {signed[3].upper()}, "
                    f"còn quyền cần dùng là {permit['source_id']}.")
@@ -4871,11 +4878,15 @@ def volume_under_withdrawals(rows, directives, docs, metric, mark, setup, batch,
         if (issue and scoped_register and not review_step and SCALES[ALIASES[unit]][0] != "volume"
                 and any(short_signed_measurement(row, label, statement) for label in ("dung tích", "thể tích"))):
             excluded.pop(row["source_id"], None)
-            steps.append(f"loại ô {row['raw_value']} {row['raw_unit']} vì dòng ký ghi {amount} {display_unit}, "
-                         "lấy dòng dung tích đã ký đính chính hoặc dòng thay độc lập đủ giá trị, đơn vị, revision và vị trí")
+            task = (f"loại ô {row['raw_value']} {row['raw_unit']} trên {source_reference(row)} vì dòng ký ghi "
+                    f"{amount} {display_unit}. Nếu dùng {row['source_id']}, xác thực dòng dung tích đã ký đính chính, "
+                    "ghi giá trị, đơn vị, revision và vị trí của dòng đính chính. Nếu dùng chứng từ thay độc lập "
+                    "đúng phạm vi, xác thực dòng dung tích đã ký và ghi giá trị, đơn vị, tên tài liệu, revision và vị trí của dòng thay")
             reason = f"dòng đã ký trên {row['source_id']} ghi đơn vị khối lượng, chưa xác nhận dung tích"
             followup = "xác thực dòng dung tích đã ký đính chính hoặc dòng thay độc lập đúng phạm vi"
-        elif issue:
+            repairs.append((task, reason, followup))
+            continue
+        if issue:
             steps.append(f"đối chiếu ô {row['raw_value']} {row['raw_unit']} với dòng ký {amount} {display_unit} và chốt một giá trị dung tích")
             reason = f"ô số và dòng ký trong cùng phiếu {row['source_id']} chưa thống nhất"
             followup = f"đối chiếu ô số với dòng ký trên {row['source_id']} và chốt một giá trị dung tích"
