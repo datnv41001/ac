@@ -1,5 +1,35 @@
 # AMC-LANDING-MOC-01 · Brief đến Sales
 
+### Revision 2 · AMC-LANDING-MOC-02
+
+**Kết quả DEV 10/12/2026.** Chromium mở Studio trên localhost, kiểm HTML khớp digest của package được duyệt, bấm gửi trong iframe. Tài khoản điều phối phân công bằng giao diện. Tài khoản Sales đăng nhập ở phiên riêng để đọc đúng inquiry từ API và thẻ inbox. Fixture SQLite chuẩn bị trạng thái worker đã hoàn thành, không chạy model. Mỗi receipt dưới đây có mã inquiry, submission, assignment, timestamp gốc, ngày lịch, consent và nội dung thẻ. Các digest của gói runtime thuộc lần cấp plan này, khác với bản HTML tĩnh dùng plan lịch sử.
+
+| Mẫu và màn hình | Khách đã gửi | Thẻ Sales đọc được | Bằng chứng |
+|---|---|---|---|
+| Giới thiệu · 1280 px | 1 hộp, cơ sở B, sau một tuần | 17/12/2026, đã đồng ý gửi yêu cầu báo giá | [Receipt](click-to-sales/project.json) · [Ảnh thẻ](click-to-sales/project-sales.png) |
+| Quy cách · 820 px | 8 hộp, cơ sở A, sau hai ngày | 12/12/2026, đã đồng ý gửi yêu cầu báo giá | [Receipt](click-to-sales/specification.json) · [Ảnh thẻ](click-to-sales/specification-sales.png) |
+| Yêu cầu nhanh · 390 px | 100 hộp, cơ sở A, sau một tuần | 17/12/2026, đã đồng ý gửi yêu cầu báo giá | [Receipt](click-to-sales/quick.json) · [Ảnh thẻ](click-to-sales/quick-sales.png) |
+
+Cả ba luồng kiểm phần giá có HN, nhãn giới hạn biểu mẫu thử lấy từ hợp đồng, 0 và 101 hộp không hợp lệ, form thiếu consent không hợp lệ. Ngày trên thẻ lấy trực tiếp từ ngày cần hàng của backend. Consent được ghi rõ là quyết định tại lúc gửi. Đã qua 3 lượt browser đến inbox, 9 test hồi quy và 12 kiểm tra trang mở riêng. Lệnh E2E là `python -m pytest tests/browser_moc_rfq_to_sales.py`, dùng biến `AMC_BROWSER_EXECUTABLE` để chọn Chromium và `AMC_MOC_CLICK_EVIDENCE` để lưu ảnh, receipt. Mốc trước sửa: 37f601ac.
+
+| Trường | Phạm vi đã giao |
+|---|---|
+| 1. ID | AMC-LANDING-MOC-02 |
+| 2. Bối cảnh | Reviewer yêu cầu sửa ba điểm trên 37f601ac và nối thao tác submit tới inbox. |
+| 3. Người dùng | Nhà thầu cần biết phạm vi giá và giới hạn form thử. Sales cần ngày cụ thể, mục đích và trạng thái consent. |
+| 4. Căn cứ | Phán quyết DEV, projection.region, intake.fields, intake.consent và required_date trong hồ sơ RFQ. |
+| 5. Mốc | 37f601acf8d32d27514d0b1ca935cfa3c8641306 |
+| 6. Phạm vi | Ba mẫu opt-in, thẻ Sales và kiểm trình duyệt nội bộ. |
+| 7. Ngoài phạm vi | H801, giá hiện hành, dữ liệu thật, xuất bản và production. |
+| 8. Chức năng | Ghi phạm vi cạnh điều kiện, giới hạn cạnh ô nhập, ngày lịch và consent trên phiếu. |
+| 9. Kỹ thuật | Lấy giá trị từ dữ liệu đã lưu. Dùng Chromium, server cục bộ và SQLite hiện có. |
+| 10. Nghiệm thu | Ba form gửi được tới đúng người nhận. Đối chiếu ngày, ba câu trả lời và consent. |
+| 11. Test | Kiểm mặc định/opt-in, biên form, điều kiện thiếu consent và inbox đăng nhập. |
+| 12. Quyền | Mọi tài khoản, yêu cầu và phân công thuộc fixture. |
+| 13. Tài liệu | Hồ sơ này, bằng chứng trình duyệt và HANDOFF. |
+| 14. Bằng chứng | HTML, inbox, mã yêu cầu, mã phân công, digest và kết quả test. |
+| 15. Dừng/bàn giao | Dừng nếu không truy được cùng một inquiry. Giữ revision cha và chuyển reviewer chấm độc lập. |
+
 | Trường | Quyết định |
 |---|---|
 | 1. ID | AMC-LANDING-MOC-01 |

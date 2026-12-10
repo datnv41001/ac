@@ -16,8 +16,7 @@ from test_channel_editions import sqlite_channel, workforce  # noqa: F401
 from test_claim_desk import reader
 
 
-@pytest.mark.parametrize("api", ["sqlite"], indirect=True)
-def test_moc_from_editorial_fields_to_inquiry(api, workforce, monkeypatch):  # noqa: F811
+def prepare_moc_landing(api, workforce, monkeypatch):
     case = next(c for c in CASES if c["sku"] == "MOC-12")
     doc, snap, plan, editor, _, _ = sqlite_channel(api, workforce, monkeypatch, case)
     owner, _, _, base, *_ = workforce
@@ -44,6 +43,18 @@ def test_moc_from_editorial_fields_to_inquiry(api, workforce, monkeypatch):  # n
         "expected_content_digest": submitted["qa_evidence"]["content_digest"]}))
     request = {"kind": "landing", "expected_revision": saved["revision"], "expected_plan_digest": plan["digest"],
                "expected_groups": {k: saved["asset_digests"][k] for k in ("copy","seo")}}
+    return doc, plan, qa, request
+
+
+@pytest.mark.parametrize("api", ["sqlite"], indirect=True)
+def test_moc_from_editorial_fields_to_inquiry(api, workforce, monkeypatch):  # noqa: F811
+    doc, plan, qa, request = prepare_moc_landing(api, workforce, monkeypatch)
+    owner, _, _, base, *_ = workforce
+    prod = doc + "/studio/production"
+
+    def post(actor, path, data):
+        return api.post(path, headers=actor["headers"], json=data)
+
     old = accepted(post(owner, prod, {**request,"expected_version": 0}))
     args = {**request,"expected_version": 1,"landing_layout": "specification"}
     current = accepted(post(owner, prod, args))
@@ -74,7 +85,7 @@ def test_moc_from_editorial_fields_to_inquiry(api, workforce, monkeypatch):  # n
     assert row["intake"] == value["value"]["intake"] and row["assignee_id"] == seller["id"]
     if path := os.getenv("AMC_MOC_RECEIPT"):
         Path(path).write_text(json.dumps({"scope":"synthetic SQLite; seeded worker completion; fixture QA",
-            "sku":case["sku"],"package":current["id"],"revision":current["version"],"html_sha256":current["files"]["landing.html"]["sha256"],
+            "sku":plan["sku"],"package":current["id"],"revision":current["version"],"html_sha256":current["files"]["landing.html"]["sha256"],
             "plan_digest":plan["digest"],"contract_digest":contract["digest"],"inquiry":value["entity_id"],
             "kind":value["kind"],"source":value["origin"],"intake":value["value"]["intake"],
             "sales_fixture_state":row["state"], "assignment_receipt":assignment["id"],

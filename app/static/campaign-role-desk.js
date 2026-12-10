@@ -72,6 +72,16 @@ function createCampaignRoleDesk(api) {
         const answer=value.intake.answers[f.id];
         if(answer!==undefined)node(card,'p',f.label+' · '+(f.options?.find(o=>o.value===answer)?.label||answer)+(f.unit?' '+(f.unit_label||f.unit):''));
       }
+      if(x.entity==='leads'){
+        if(value.required_date){
+          const [year,month,day]=value.required_date.split('-');
+          node(card,'p','Ngày cần hàng · '+[day,month,year].join('/'));
+        }
+        const consent=value.intake.consent;
+        const purpose=consent?.purpose==='quote_request'?'Yêu cầu báo giá':consent?.purpose;
+        const status=consent?.granted===true?'Đã đồng ý':consent?.granted===false?'Không đồng ý':'Chưa ghi nhận';
+        node(card,'p','Đồng ý khi gửi phiếu · '+(purpose||'Chưa ghi mục đích')+' · '+status);
+      }
       if(value.missing?.includes('commercial_moq'))node(card,'p','Cần đối chiếu số lượng đặt tối thiểu trước khi báo giá.');
     }
     if(value.feedback?.length)for(const entry of value.feedback.filter(x=>x.step==='consultation')){

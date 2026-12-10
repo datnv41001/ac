@@ -27,7 +27,9 @@ def render(layout: Layout, copy, seo, plan, projection, form, bridge):
     benefit = f'<section class="usage"><h2>{usage}</h2><p>{txt(copy["benefit"])}</p></section>'
     commercial = copy["commercial_terms"]
     distinct = commercial.removeprefix(copy["benefit"] + "\n")
-    facts = f'<section class="terms"><h2>{terms}</h2><p>{txt(distinct or commercial)}</p></section>'
+    region = projection.get("region")
+    region_line = f'<p>{t("Phạm vi áp dụng", "Applicable area")}: {txt(region)}</p>' if region else ""
+    facts = f'<section class="terms"><h2>{terms}</h2>{region_line}<p>{txt(distinct or commercial)}</p></section>'
     order = {"project": (benefit, facts, form), "specification": (facts, benefit, form),
              "quick": (form, facts, benefit)}
     tokens = (STATIC / "vendor/open-props/sizes.css").read_text(encoding="utf-8")

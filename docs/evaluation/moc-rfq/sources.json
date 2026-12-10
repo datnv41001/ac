@@ -24,9 +24,9 @@
   },
   "status": "DEV only; archived source validity is historical",
   "files_sha256": {
-    "project.html": "e7f2627c88b5927fefd9124af2502b8ce31d346ed62c7d9c7fde6bb19539726a",
-    "specification.html": "d5abe45c13f7322648d7a6a2fe2b880036cf22f0dca333671c9059c84213128a",
-    "quick.html": "8e6f9374662f403a372e58e7c6382c1303d9156dd579d28d04d5d70d5900da72",
+    "project.html": "0f267b8c40b2a81092a6640865577c72bedf9efdad6944d8847f66653dd7bf6c",
+    "specification.html": "f6df83e765e50c5d246d2651dc8d213debd402a0b34a58d2ddcc52006fe16483",
+    "quick.html": "5e4567d4f5ce995d3cf93e01dcfbd314b68241e011ccbecfeda9e732080b07dd",
     "brief-content-seo.json": "56ab38b19e0663a580918302a72a3f14c0265f1d5c91bd53922858c8bde66a4b",
     "sales.md": "0b57cf38ba6a04aad9e34639adcdef778168b1d4c45aaa33f3d93fae3875baf9"
   }

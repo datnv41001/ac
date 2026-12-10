@@ -1,0 +1,25 @@
+{
+  "scope": "Chrome localhost + SQLite; seeded completed worker; synthetic actors",
+  "layout": "project",
+  "width": 1280,
+  "sku": "MOC-12",
+  "html_sha256": "ab6cef9729538b113ad904a6b3969789c36f3fa4514c91a5d04e2b014ded4f78",
+  "package_id": "c8553ef6-3f1b-411b-95bd-d2408bfa0ab1",
+  "package_digest": "1d9ffb4d9211a7c0b627eee9da82484c1234d0d48964b329f27556e1daea83e5",
+  "inquiry": "d48a79162ab3c20e9f8ddf05789ae29e7b3fd675c4243e1353fc5a60e7ee5718",
+  "submission_receipt": "e3fa9ee4-cc60-4abc-840d-52500cd4299c",
+  "assignment_receipt": "a0250de3-ffaf-44b1-8222-44200ec5e657",
+  "answers": {
+    "box_count": 1,
+    "destination": "south",
+    "need_date": "7"
+  },
+  "consent": {
+    "purpose": "quote_request",
+    "granted": true
+  },
+  "occurred_at": "2026-12-10T13:45:06.498022+00:00",
+  "required_date": "2026-12-17",
+  "sales_state": "assigned",
+  "visible_card": "Yêu cầu báo giá · d48a79162ab3c20e9f8ddf05789ae29e7b3fd675c4243e1353fc5a60e7ee5718\nPhiếu khách đã gửi\n\nsố hộp · 1 hộp\n\nđịa bàn · Cơ sở thử B\n\nthời điểm cần hàng · Sau một tuần\n\nNgày cần hàng · 17/12/2026\n\nĐồng ý khi gửi phiếu · Yêu cầu báo giá · Đã đồng ý\n\nĐã phân công · Lần cập nhật 2\n\nSynthetic site B\n\nThao tác\nTiếp nhận\nTừ chối\nNhận xét và lý do\nGhi nhận"
+}

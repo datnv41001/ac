@@ -1,5 +1,7 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+**10/12/2026 · AMC-LANDING-MOC-02.** Ba bố cục hiện phạm vi HN cạnh giá và giới hạn biểu mẫu thử cạnh ô số hộp. Thẻ Sales hiển thị ngày cần hàng và consent lúc gửi. Chromium đã bấm gửi qua cả ba trang, điều phối qua giao diện, đối chiếu ba inquiry trong inbox Sales bằng phiên riêng. [Bảng receipt và ảnh của từng ca](docs/evaluation/moc-rfq/README.md). H801 WORK_ORDER_PENDING.
+
 **10/12/2026 · Landing Mộc, nhánh nghiên cứu.** Ba bố cục tùy chọn trong Landing Studio dùng chung copy, SEO và form của plan. RFQ MOC-12 đi từ form đến inbox Sales trên SQLite tổng hợp. Brief, nguồn, bằng chứng, giới hạn và cách mở trang ở [AMC-LANDING-MOC-01](docs/evaluation/moc-rfq/README.md). Chờ review. H801 giữ WORK_ORDER_PENDING.
 
 **D3.1 · Chờ review workflow và ngân sách.** [Candidate đã khóa, ba nhánh H/A/B và cách kiểm chứng](engineering/mi04-live/MATCHED.md). Phase B lịch sử hoàn tất hạ tầng, 0/8 output qua validator. A/B chưa chạy.

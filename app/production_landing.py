@@ -44,7 +44,13 @@ def approved_form(contract, cta, heading=None):
         if not field["required"]:
             label += " (tùy chọn)" if contract["locale"] == "vi-VN" else " (optional)"
         if field["type"] == "integer":
-            label += f' ({escape(field.get("unit_label", field["unit"]))})'
+            unit = escape(field.get("unit_label", field["unit"]))
+            if heading:
+                limits = f'{field["minimum"]}–{field["maximum"]} {unit}'
+                label += (f' · Giới hạn biểu mẫu thử: {limits}' if contract["locale"] == "vi-VN"
+                          else f' · Test form range: {limits}')
+            else:
+                label += f' ({unit})'
             control = f'<input {attrs} type="number" step="1" min="{field["minimum"]}" max="{field["maximum"]}">'
         else:
             options = "".join(f'<option value="{escape(o["value"])}">{escape(o["label"])}</option>' for o in field["options"])
