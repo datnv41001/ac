@@ -5196,6 +5196,51 @@ def dossier_reading(row, prefix, suffix, *, day=None):
     return (value, row, amount, ALIASES[symbol]), ""
 
 
+def grant_stop_pair(grants, permits, covers):
+    """A conditional excerpt and its unqualified twin require a source readback."""
+    if len(grants) != 2:
+        return None
+    for i, plain in enumerate(grants):
+        restricted = grants[1-i]
+        if not covers(permits[i]) or not traced(restricted) or restricted["raw_unit"] or norm(restricted["raw_value"]) != "mở lại":
+            continue
+        if any(norm(plain[k]) != norm(restricted[k]) for k in ("document","revision","locator")):
+            continue
+        stop_text = " tạm dừng dùng quyền này cho tới khi có thông báo."
+        if norm(restricted["excerpt"]) == norm(plain["excerpt"]) + stop_text:
+            return plain, restricted
+    return None
+
+
+def countercheck_remedy(row, check, error, batch, mark):
+    """Repair the annex measurement on its own merits before considering another journal."""
+    ref = source_reference(row)
+    line = row["source_id"]
+    if check:
+        missing = " và ".join(label for key,label in (("revision","revision"),("locator","vị trí"))
+                              if not usable_reference(row[key]))
+        reason = f"Dòng dung tích đã ký {line} thiếu {missing}"
+        task = f"Tra {missing} thực tế của dòng dung tích đã ký trên {ref}"
+        follow = f"Catalog sẽ xác thực {missing} dòng ký {line}"
+    else:
+        lots = BATCH.findall(norm(row["excerpt"]))
+        reason = f"Dòng ký {line} chưa xác nhận dung tích đúng phạm vi"
+        detail = error
+        if len(lots)==1 and lots[0]!=batch:
+            reason = f"Dòng ký {line} thuộc đợt {lots[0].upper()}, khách hỏi đợt {batch.upper()}"
+            detail = reason
+        elif error == "đơn vị ở trường số hoặc trong kết luận không phải đơn vị dung tích":
+            signed_mass = re.search(r": [0-9]+(?:[.,][0-9]+)? (g|kg)\. phép đo độc lập với ", norm(row["excerpt"]))
+            reason = (f"Dòng ký {line} ghi khối lượng bằng {signed_mass[1]}, chưa xác nhận dung tích"
+                      if signed_mass else f"Dòng ký {line} chưa xác nhận đơn vị dung tích")
+        task = (f"Loại {documented_value(row)} ({detail}). Lấy một dòng dung tích hiện hành đã ký của "
+                f"{row['document']} cho vạch {mark}, đợt {batch.upper()}, đúng cấu hình, có revision và vị trí thật")
+        if error == "đơn vị ở trường số hoặc trong kết luận không phải đơn vị dung tích":
+            task += "; có thể dùng dòng dung tích đã đính chính và ký"
+        follow = f"Catalog sẽ tìm dòng dung tích đã ký cho đúng vạch và đợt {batch.upper()}"
+    return reason, task, follow
+
+
 def signed_dossier(rows, records, setup, mark, batch, day, target, subject):
     sku = rows[0]["sku"]
     name, variant = scope_levels(rows[0])[:2]
@@ -5265,7 +5310,15 @@ def signed_dossier(rows, records, setup, mark, batch, day, target, subject):
 
     permitted = bool(permits) and all(covers(p) for p in permits)
     grant_ids = ", ".join(r["source_id"] for r in grants)
-    if not permitted:
+    stop_pair = grant_stop_pair(grants, permits, covers) if not permitted else None
+    if stop_pair:
+        plain, restricted = stop_pair
+        a, b = plain["source_id"], restricted["source_id"]
+        need(f"Chưa rõ lệnh dừng trên {b} có ràng buộc {a} hay không",
+             f"Đối chiếu bản gốc {source_reference(restricted)} với trích đoạn {a} tại cùng vị trí. "
+             f"Nếu điều khoản chỉ dừng {b} và xác thực {a} có hiệu lực riêng cho {subject}, dùng {a}. "
+             f"Nếu điều khoản cũng dừng {a}, chờ thông báo mở lại hoặc lấy quyền thay thế đúng phạm vi và ngày hỏi")
+    elif not permitted:
         faults = []
         if until and until < as_of:
             faults.append(f"hết hạn sau {permit[2]}")
@@ -5288,6 +5341,9 @@ def signed_dossier(rows, records, setup, mark, batch, day, target, subject):
     disputed = False
     alternative_journal = ""
     customer_followup = "Tôi sẽ báo khi Catalog xác minh xong phần còn thiếu cho đúng ngày và vạch."
+    if stop_pair:
+        customer_followup = (f"Tôi sẽ nhờ Catalog kiểm bản gốc để biết {a} còn hiệu lực riêng hay cũng bị dừng theo {b}. "
+                             "Nếu quyền cũng bị dừng, cần thông báo mở lại hoặc quyền thay thế cho ngày hỏi.")
     if primary:
         prefix = rf"ngày (?P<date>{SHORT_DAY}), catalog ký dòng đong trực tiếp đến vạch {re.escape(mark)} của {place}"
         result, error = dossier_reading(primary, prefix, rf"phép đo truy về bộ chuẩn riêng, độc lập với {origin}\.", day=as_of)
@@ -5333,6 +5389,15 @@ def signed_dossier(rows, records, setup, mark, batch, day, target, subject):
             need(f"{memo['source_id']} chỉ cho dùng “{alternative_journal}”, chưa cho dùng {primary['source_id']}",
                  f"Theo {source_reference(memo)}, xác thực dòng ký đúng phạm vi trong “{alternative_journal}” "
                  f"hoặc lấy kết luận đúng phạm vi cho phép dùng {primary['document']} ({primary['source_id']})")
+        elif independent_line_can_supply and counter and (not check or not traced(counter)):
+            reason, task, follow = countercheck_remedy(counter, check, error, batch, mark)
+            rights = f"quyền {grant_ids}" if permitted else "quyền được xác minh đúng phạm vi và ngày hỏi"
+            need(reason, f"{task}. Khi dòng này đủ căn cứ, dùng với {rights} và báo số. "
+                 f"Chỉ khi không xác thực được dòng của sổ và cần dùng nhật ký khác, lấy dòng nhật ký đã ký, "
+                 f"có hiệu lực cho {day} và kết luận bằng văn bản theo {directive['source_id']} cho phép dùng đúng dòng đó")
+            reading_issue = None
+            promise = f"{follow}; tôi sẽ báo khi có dòng hợp lệ và {rights}."
+            customer_followup = customer_followup + " " + promise if stop_pair else promise
         elif check:
             if independent_line_can_supply and traced(counter):
                 result = check
