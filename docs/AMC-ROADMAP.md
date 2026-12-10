@@ -2,6 +2,16 @@
 
 Cập nhật ngày 10/12/2026 theo giờ Việt Nam. Chủ sản phẩm giữ quyền quyết định phạm vi, dữ liệu, ngân sách và phát hành. Mục tiêu là giảm phần việc Marketing và Sales mà cá nhân, đội in-house và agency phải làm lại. Đơn vị giá trị cuối cùng là **một đầu ra đúng revision mà doanh nghiệp thực sự sử dụng và người có thẩm quyền tiếp nhận**. Số đã xác minh hiện tại **0**.
 
+## Nhánh làm việc và các mốc đã gộp
+
+Từ 10/12/2026, PO chọn `main` cho phát triển và bàn giao giữa các máy. Mã giao diện, Landing Mộc, Sales Advice và hàng đợi Catalog cùng có mặt trong checkout. Mỗi mốc nghiên cứu vẫn giữ commit và bằng chứng riêng. Bước kế tiếp là kiểm nguồn gốc bản bàn giao Strategy Hà Nội.
+
+| Phần | Bằng chứng lịch sử |
+|---|---|
+| Sales Advice, các ca DEV và phương pháp kiểm sản phẩm mới | [Lộ trình tại 8542ca20](https://github.com/datnv41001/ac/blob/8542ca2078707df5372f236b6ed7365d728ef5e5/docs/AMC-ROADMAP.md) |
+| Hàng đợi Catalog và quyền QA ở từng điểm tiếp xúc | [Lộ trình tại fb36a00c](https://github.com/datnv41001/ac/blob/fb36a00c8daa1826de92660571d2b6ac1d6f7ede/docs/AMC-ROADMAP.md) |
+| CTA đối chiếu SKU/lô và phiếu Catalog | [Lộ trình tại 214a180f](https://github.com/datnv41001/ac/blob/214a180ff1b57b62bc0b2e531adc5c967617f2e3/docs/AMC-ROADMAP.md) |
+
 ## Khi chủ sản phẩm nói “tiếp tục”
 
 **10/12/2026 · 9 màn nội bộ đã chốt PASS_DEV tại `3be111b3` trên nhánh `research/amc-workspace-focus`.** Reviewer đóng 3/3 điểm: mở thẳng phần Kế hoạch của đúng chiến dịch cả sau đăng nhập lại, đọc rõ nhãn và số đếm Thương hiệu sau khi chạm, mở đúng ID brief khi trùng tên. Hà Nội đã bàn giao đúng tài liệu, Đà Nẵng vẫn chờ QA trên cả desktop 1440 px và Chromium cảm ứng mô phỏng 390 px. [Kết luận reviewer](codex://threads/01a23969-5608-7be2-bfc9-5a76a42c1869).
@@ -35,10 +45,10 @@ Cập nhật ngày 10/12/2026 theo giờ Việt Nam. Chủ sản phẩm giữ qu
 
 1. Đọc mục này, đầu [HANDOFF](../HANDOFF.md), [sổ trạng thái](IMPLEMENTATION_STATUS.md) và [các cổng phát hành](SECURITY_AND_GA_BLOCKERS.md). Đối chiếu nhánh, SHA/tree, diff và việc chưa push trước khi viết. Nhánh chính là `main`. Một nhánh nghiên cứu hoặc một file trên máy chưa chứng minh main có chức năng đó.
 2. **Ưu tiên lượt DEV tiếp theo là kiểm nguồn gốc tài liệu Strategy đến tận bản bàn giao như trên.** Sau mốc này, trở lại bàn giao brief và nguồn cho Strategy trong luồng nghiệp vụ Mộc. Chỉ ghi nhận sử dụng thực tế khi có work order và bằng chứng tiếp nhận. AMC-EDITOR-CLAIM-01 ở phần dưới là mốc lịch sử.
-3. Mỗi lượt chọn một việc mà người nhận có thể dùng hoặc đánh giá, ghi giả định, tìm bằng chứng ngược, viết phép thử chặn lỗi rồi thực hiện. Tách thử thuận, thử nghịch và phần chưa đo. Mỗi milestone đã xong ghi commit, tree, artifact, người nhận, việc kế tiếp và điều kiện dừng. Đẩy nhánh milestone khi quyền GitHub và trigger phù hợp. Merge vào main cần quyết định riêng.
+3. Mỗi lượt chọn một việc mà người nhận có thể dùng hoặc đánh giá, ghi giả định, tìm bằng chứng ngược, viết phép thử chặn lỗi rồi thực hiện. Tách thử thuận, thử nghịch và phần chưa đo. Mỗi milestone đã xong ghi commit, tree, artifact, người nhận, việc kế tiếp và điều kiện dừng. Kiểm thử trên main local trước khi cập nhật main trên GitHub theo quyền PO đã cấp.
 4. Khi bị chặn, giữ lần trả về đầu, lý do, chủ quyết định và điều kiện mở lại. Tiếp tục việc độc lập đứng kế trong hàng ưu tiên. Kiểm nguồn và công nghệ trong lúc xử lý vấn đề cụ thể theo [sổ nghiên cứu](research/AMC-APPLIED-SOURCES.md). Cập nhật con trỏ trong cùng thay đổi nếu bước kế tiếp đã đổi.
 
-## Bản đồ bằng chứng tại ngày bàn giao
+## Bản đồ bằng chứng lịch sử tại thời điểm lập hồ sơ
 
 | Phần việc | Đã quan sát hoặc được reviewer nghiệm thu | Điều quyết định bước kế |
 |---|---|---|

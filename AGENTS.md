@@ -1,5 +1,7 @@
 # AMC Engineering Rules for Codex / Claude / Human Developers
 
+**Working branch (PO, 10 December 2026).** Work directly on `main` for all subsequent AMC changes. Test the integrated tree locally before publishing. Historical research references remain available by commit. See [cross-machine checkout](docs/AMC-START-ON-ANOTHER-MACHINE.md).
+
 ## Mandate and decision rights
 
 On 27 November 2026 the Independent Reviewer relayed the Product Owner's MASTER DIRECTIVE. Its nine subjects are the product objective, architect and reviewer responsibilities, context recovery, research, architecture principles, review, task generation, knowledge continuity and the immediate audit. The owner specified the five review outcomes in the [PR template](.github/pull_request_template.md). The matrix below is the operational interpretation prepared for the repository. The [audit provenance](docs/evaluation/knowledge-handoff/KC-AUDIT-01.md#directive-provenance) records what was attested and how it was received.
