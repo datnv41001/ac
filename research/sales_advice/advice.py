@@ -5196,6 +5196,22 @@ def dossier_reading(row, prefix, suffix, *, day=None):
     return (value, row, amount, ALIASES[symbol]), ""
 
 
+LOCAL_GRANT_STOP = " tạm dừng dùng quyền này cho tới khi có thông báo."
+BATCH_GRANT_STOP = LOCAL_GRANT_STOP + " lệnh này áp dụng cho mọi quyền của đợt."
+
+
+def missing_grant_position(locator):
+    section = re.fullmatch(r"mục ([1-9][0-9]*)", norm(locator))
+    if section:
+        return f"số dòng trong mục {section[1]}"
+    line = re.fullmatch(r"dòng ([1-9][0-9]*)", norm(locator))
+    if line:
+        return f"số mục của dòng {line[1]}"
+    if not usable_reference(locator):
+        return "cả mục và dòng"
+    return ""
+
+
 def grant_stop_pair(grants, permits, covers):
     """Resolve an explicitly local suspension against its matching grant clause."""
     def position(row):
@@ -5207,15 +5223,16 @@ def grant_stop_pair(grants, permits, covers):
         return None
     for i, plain in enumerate(grants):
         restricted = grants[1-i]
-        if not covers(permits[i]) or not traced(restricted) or restricted["raw_unit"] or norm(restricted["raw_value"]) != "mở lại":
+        if not covers(permits[i]) or restricted["raw_unit"] or norm(restricted["raw_value"]) != "mở lại":
             continue
         if any(norm(plain[k]) != norm(restricted[k]) for k in ("document","revision")):
             continue
-        stop_text = " tạm dừng dùng quyền này cho tới khi có thông báo."
-        if norm(restricted["excerpt"]) == norm(plain["excerpt"]) + stop_text:
+        if norm(restricted["excerpt"]) == norm(plain["excerpt"]) + LOCAL_GRANT_STOP:
             p, r = position(plain), position(restricted)
-            if norm(plain["locator"]) == norm(restricted["locator"]) or (p and r):
-                return plain, restricted, bool(p and r and p != r)
+            if p and missing_grant_position(restricted["locator"]):
+                return plain, restricted, "unlocated"
+            if traced(restricted) and (norm(plain["locator"]) == norm(restricted["locator"]) or (p and r)):
+                return plain, restricted, "separate" if p and r and p != r else "shared"
     return None
 
 
@@ -5323,22 +5340,66 @@ def signed_dossier(rows, records, setup, mark, batch, day, target, subject):
         start, end = civil_day(p[1]), civil_day(p[2])
         return bool(start and end and barrier < start <= as_of <= end)
 
+    grant_reviews = list(zip(grants, permits))
     permitted = bool(permits) and all(covers(p) for p in permits)
     stop_pair = grant_stop_pair(grants, permits, covers) if not permitted else None
-    if stop_pair and stop_pair[2]:
+    if stop_pair and stop_pair[2] == "separate":
         grant = stop_pair[0]
         grants = [grant]
         permitted = True
         stop_pair = None
     grant_ids = ", ".join(r["source_id"] for r in grants)
-    if stop_pair:
+    authority_followups = []
+    for row, parsed in grant_reviews:
+        excerpt = norm(row["excerpt"])
+        if excerpt.endswith(BATCH_GRANT_STOP):
+            scope_match = grant_pattern.fullmatch(excerpt.removesuffix(BATCH_GRANT_STOP))
+            if scope_match and scope_match[4] == batch:
+                ref = source_reference(row)
+                trace = "" if traced(row) else "Xác thực revision và vị trí điều khoản trên bản gốc. "
+                need(f"{row['source_id']} dừng mọi quyền tư vấn của đợt {batch.upper()}",
+                     f"Theo {ref}, lệnh dừng bao trùm mọi quyền của đợt {batch.upper()}. "
+                     f"{trace}Lấy văn bản gỡ lệnh hoặc văn bản ngoại lệ có thẩm quyền áp dụng cho {subject}; "
+                     "xác thực phạm vi, ngày hiệu lực của văn bản và quyền tư vấn còn hiệu lực cho ngày hỏi")
+                authority_followups.append("có văn bản gỡ lệnh hoặc ngoại lệ có thẩm quyền "
+                                           f"áp dụng cho {day}, cùng quyền tư vấn còn hiệu lực")
+        if parsed and parsed[3] == mark and parsed[4] == batch:
+            start, end = civil_day(parsed[1]), civil_day(parsed[2])
+            if start and end and start > end:
+                ref = source_reference(row)
+                after = f" sau {stop['source_id']} {stop_text[1]}" if stop_text else " sau lệnh dừng đã xác minh"
+                suspended = []
+                for other in grants:
+                    local = norm(other["excerpt"])
+                    if local.endswith(LOCAL_GRANT_STOP):
+                        base = grant_pattern.fullmatch(local.removesuffix(LOCAL_GRANT_STOP))
+                        if base and base[3] == mark and base[4] == batch:
+                            suspended.append(source_reference(other))
+                excluded = ". Loại quyền đang bị dừng tại " + ", ".join(suspended) if suspended else ""
+                need(f"{row['source_id']} ghi cấp {parsed[1]} nhưng hết hạn {parsed[2]}",
+                     f"Đối chiếu mốc cấp {parsed[1]} và hết hạn {parsed[2]} với bản gốc {ref}. "
+                     f"Lấy bản đính chính hoặc quyền khác xác nhận được quyền cho {subject}, cấp{after}{excluded}")
+                authority_followups.append(f"Catalog xác minh được quyền bao phủ {day} "
+                                           "bằng bản đính chính hoặc quyền khác hợp lệ")
+    if stop_pair and stop_pair[2] == "unlocated":
+        plain, restricted, _ = stop_pair
+        a, b = plain["source_id"], restricted["source_id"]
+        missing = missing_grant_position(restricted["locator"])
+        need(f"chưa xác định vị trí lệnh dừng trên {b} để biết quyền {a} có bị ràng buộc",
+             f"Tra {missing} trên {source_reference(restricted)} rồi đối chiếu với {source_reference(plain)}. "
+             f"Nếu lệnh chỉ dừng {b} và xác thực được hiệu lực riêng của {a} cho {subject}, dùng {a}. "
+             f"Nếu {a} cũng bị dừng hoặc chưa xác thực được, chỉ báo khi có văn bản mở lại hoặc quyền thay "
+             "hợp lệ đúng phạm vi và ngày hỏi")
+        authority_followups.append(f"Catalog tra vị trí lệnh dừng trên {b}, kiểm xem lệnh có áp dụng "
+                                   f"cho {a} và xác nhận được quyền cho {day}")
+    elif stop_pair:
         plain, restricted, _ = stop_pair
         a, b = plain["source_id"], restricted["source_id"]
         need(f"Chưa rõ lệnh dừng trên {b} có ràng buộc {a} hay không",
              f"Đối chiếu bản gốc {source_reference(restricted)} với trích đoạn {a} tại cùng vị trí. "
              f"Nếu điều khoản chỉ dừng {b} và xác thực {a} có hiệu lực riêng cho {subject}, dùng {a}. "
              f"Nếu điều khoản cũng dừng {a}, chờ thông báo mở lại hoặc lấy quyền thay thế đúng phạm vi và ngày hỏi")
-    elif not permitted:
+    elif not permitted and not authority_followups:
         faults = []
         if until and until < as_of:
             faults.append(f"hết hạn sau {permit[2]}")
@@ -5361,7 +5422,9 @@ def signed_dossier(rows, records, setup, mark, batch, day, target, subject):
     disputed = False
     alternative_journal = ""
     customer_followup = "Tôi sẽ báo khi Catalog xác minh xong phần còn thiếu cho đúng ngày và vạch."
-    if stop_pair:
+    if authority_followups:
+        customer_followup = "Tôi chỉ báo khi " + " và ".join(authority_followups) + "."
+    elif stop_pair:
         customer_followup = (f"Tôi sẽ nhờ Catalog kiểm bản gốc để biết {a} còn hiệu lực riêng hay cũng bị dừng theo {b}. "
                              "Nếu quyền cũng bị dừng, cần thông báo mở lại hoặc quyền thay thế cho ngày hỏi.")
     if primary:
@@ -5419,7 +5482,7 @@ def signed_dossier(rows, records, setup, mark, batch, day, target, subject):
             need(reason, task)
             reading_issue = None
             promise = f"{follow}; tôi sẽ báo khi có dòng hợp lệ và {rights}."
-            customer_followup = customer_followup + " " + promise if stop_pair else promise
+            customer_followup = customer_followup + " " + promise if (stop_pair or authority_followups) else promise
         elif check:
             if independent_line_can_supply and traced(counter):
                 result = check
