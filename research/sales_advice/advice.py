@@ -6915,6 +6915,23 @@ def register_reading(row, place, primary):
     return None
 
 
+def excluded_reading_reason(row, lot):
+    """Explain why this record cannot supply the requested signed volume."""
+    excerpt = norm(row["excerpt"])
+    unit = ALIASES.get(norm(row["raw_unit"]))
+    if unit and SCALES[unit][0] == "mass":
+        reason = f"ghi đơn vị khối lượng {row['raw_unit']}"
+    elif re.search(r"\bchưa ký\b", excerpt):
+        reason = "chưa ký"
+    else:
+        batches = set(BATCH.findall(excerpt))
+        if len(batches) == 1 and lot not in batches:
+            reason = f"ghi đợt {next(iter(batches)).upper()}, khách hỏi đợt {lot.upper()}"
+        else:
+            reason = "chưa xác thực được dòng dung tích đã ký đúng phạm vi"
+    return f"{row['source_id']} {reason}"
+
+
 def register_advice(q, rows):
     """A notice is a control on a grant, not a substitute grant or measurement."""
     notice_field = "thông báo về quyền"
@@ -6980,6 +6997,7 @@ def register_advice(q, rows):
              "xác minh phạm vi điều khoản bổ sung")
     readings = []
     missing_locator = []
+    rejected = []
     for field in (measure, check):
         for row in fields.get(field, []):
             reading = register_reading(row, place, field == measure)
@@ -6988,17 +7006,28 @@ def register_advice(q, rows):
             elif reading and usable_reference(row["revision"]):
                 missing_locator.append(row)
             else:
-                need(f"dòng {row['source_id']} chưa đủ căn cứ",
-                     f"Xác thực dòng dung tích đã ký đúng phạm vi, giá trị, đơn vị và vị trí trên {source_reference(row)}",
-                     f"xác thực dòng đo trên {row['source_id']}")
-    if not readings and missing_locator:
-        references = " hoặc ".join(source_reference(row) for row in missing_locator)
-        need("thiếu vị trí dòng đo đã ký",
-             f"Tra vị trí và xác thực một dòng dung tích đã ký trên {references} cho {subject}",
-             "xác thực vị trí của dòng dung tích đã ký đúng phạm vi")
-    elif not readings:
-        need("thiếu dòng đo đủ căn cứ", f"Lấy dòng dung tích hiện hành đã ký cho {subject}",
-             "có dòng dung tích hiện hành đã ký đúng phạm vi")
+                rejected.append(row)
+    if rejected and missing_locator and not readings:
+        reasons = ", ".join(excluded_reading_reason(row, lot) for row in rejected)
+        signed = " hoặc ".join(f"{row['source_id']} {row['revision']}" for row in missing_locator)
+        replacement = f"một dòng dung tích hiện hành đã ký, đúng phạm vi và đợt {lot.upper()}, có revision và vị trí nguồn"
+        choice = f"xác thực vị trí dòng đã ký trên {signed} hoặc lấy {replacement}"
+        need(f"dòng đã ký trên {signed} còn thiếu vị trí, còn {reasons}",
+             f"Loại khỏi căn cứ đo: {reasons}. Cho {subject}, chỉ cần {choice}", choice)
+    else:
+        for row in rejected:
+            need(f"dòng {row['source_id']} chưa đủ căn cứ",
+                 f"Xác thực dòng dung tích đã ký đúng phạm vi, giá trị, đơn vị và vị trí trên {source_reference(row)}",
+                 f"xác thực dòng đo trên {row['source_id']}")
+        if not readings:
+            if missing_locator:
+                references = " hoặc ".join(source_reference(row) for row in missing_locator)
+                need("thiếu vị trí dòng đo đã ký",
+                     f"Tra vị trí và xác thực một dòng dung tích đã ký trên {references} cho {subject}",
+                     "xác thực vị trí của dòng dung tích đã ký đúng phạm vi")
+            else:
+                need("thiếu dòng đo đủ căn cứ", f"Lấy dòng dung tích hiện hành đã ký cho {subject}",
+                     "có dòng dung tích hiện hành đã ký đúng phạm vi")
     values = {reading[0] for reading in readings}
     disputed = len(values) > 1
     if disputed:
@@ -7139,7 +7168,7 @@ def advise(data):
     needs_packing_list = False
     if policy["authority"] != AUTHORITY or set(policy["rules"]) != RULES:
         _, gaps = gap("sales", "Phạm vi tư vấn chưa được xác nhận cho chính sách này.",
-                      "Kiểm lại quyền tư vấn và các điều kiện còn hiệu lực.",
+                      f"Đối chiếu chính sách tư vấn được phê duyệt, xác nhận đúng thẩm quyền và đủ {len(RULES)} quy tắc trước khi tư vấn.",
                       "Sales chỉ tiếp tục tư vấn khi đã đối chiếu chính sách được phê duyệt và xác nhận "
                       "đúng thẩm quyền, đủ các quy tắc áp dụng. Sales kiểm nguồn còn hiệu lực cho từng thông tin; "
                       "chỉ báo số đo khi có phiếu đo đã ký đúng phạm vi và đủ quyền dùng số cho ngày khách hỏi.")
