@@ -45,7 +45,7 @@ class GrantRemedies(unittest.TestCase):
             for c in (0,1):
                 with self.subTest(profile=profile,compound=c):
                     result=base["engine"]["advise"](fixture(profile,c))
-                    ready=profile=="local"
+                    ready=profile in {"local","line_only"}
                     self.assertEqual(result["decision"],"ANSWER" if ready else "PARTIAL" if c else "HOLD")
                     reply=result["customer_reply"]
                     self.assertEqual("483 mL" in reply,ready)
@@ -56,8 +56,8 @@ class GrantRemedies(unittest.TestCase):
                     for text in (action["action"],action["resume_condition"]):
                         if not ready:
                             self.assertIn("Giữ dòng ký NL",text)
-                        if profile in {"section_only","line_only","no_locator"}:
-                            missing={"section_only":"số dòng trong mục 4","line_only":"số mục của dòng 5","no_locator":"cả mục và dòng"}[profile]
+                        if profile in {"section_only","no_locator"}:
+                            missing={"section_only":"số dòng trong mục 4","no_locator":"cả mục và dòng"}[profile]
                             for term in (missing,"WR","HP","mục 4 dòng 2","Nếu","18 tháng 7"):
                                 self.assertIn(term,text)
                             self.assertIn("WR",reply)

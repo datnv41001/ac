@@ -5200,13 +5200,23 @@ LOCAL_GRANT_STOP = " tạm dừng dùng quyền này cho tới khi có thông b�
 BATCH_GRANT_STOP = LOCAL_GRANT_STOP + " lệnh này áp dụng cho mọi quyền của đợt."
 
 
+def grant_position(locator):
+    """Known coordinates of a single clause. Ranges and zero are not addresses."""
+    match = re.fullmatch(r"(?:mục ([0-9]+)(?:,?\s+dòng ([0-9]+))?|dòng ([0-9]+))", norm(locator))
+    if not match:
+        return None, None
+    section, line = match[1], match[2] or match[3]
+    if any(n is not None and not n.strip("0") for n in (section, line)):
+        return None, None
+    return (section.lstrip("0") if section else None, line.lstrip("0") if line else None)
+
+
 def missing_grant_position(locator):
-    section = re.fullmatch(r"mục ([1-9][0-9]*)", norm(locator))
-    if section:
-        return f"số dòng trong mục {section[1]}"
-    line = re.fullmatch(r"dòng ([1-9][0-9]*)", norm(locator))
-    if line:
-        return f"số mục của dòng {line[1]}"
+    section, line = grant_position(locator)
+    if section and not line:
+        return f"số dòng trong mục {section}"
+    if line and not section:
+        return f"số mục của dòng {line}"
     if not usable_reference(locator):
         return "cả mục và dòng"
     return ""
@@ -5214,11 +5224,6 @@ def missing_grant_position(locator):
 
 def grant_stop_pair(grants, permits, covers):
     """Resolve an explicitly local suspension against its matching grant clause."""
-    def position(row):
-        loc = re.fullmatch(r"mục ([0-9]+),?\s+dòng ([0-9]+)", norm(row["locator"]))
-        if loc and all(int(n) > 0 for n in loc.groups()):
-            return tuple(int(n) for n in loc.groups())
-        return None
     if len(grants) != 2:
         return None
     for i, plain in enumerate(grants):
@@ -5228,11 +5233,16 @@ def grant_stop_pair(grants, permits, covers):
         if any(norm(plain[k]) != norm(restricted[k]) for k in ("document","revision")):
             continue
         if norm(restricted["excerpt"]) == norm(plain["excerpt"]) + LOCAL_GRANT_STOP:
-            p, r = position(plain), position(restricted)
-            if p and missing_grant_position(restricted["locator"]):
-                return plain, restricted, "unlocated"
-            if traced(restricted) and (norm(plain["locator"]) == norm(restricted["locator"]) or (p and r)):
-                return plain, restricted, "separate" if p and r and p != r else "shared"
+            address = grant_position(plain["locator"])
+            stopped = grant_position(restricted["locator"])
+            if all(address):
+                if traced(restricted) and any(y and x != y for x, y in zip(address, stopped)):
+                    return plain, restricted, "separate"
+                if missing_grant_position(restricted["locator"]):
+                    return plain, restricted, "unlocated"
+            if traced(restricted) and (norm(plain["locator"]) == norm(restricted["locator"])
+                                       or (all(address) and address == stopped)):
+                return plain, restricted, "shared"
     return None
 
 
@@ -5365,7 +5375,13 @@ def signed_dossier(rows, records, setup, mark, batch, day, target, subject):
                                            f"áp dụng cho {day}, cùng quyền tư vấn còn hiệu lực")
         if parsed and parsed[3] == mark and parsed[4] == batch:
             start, end = civil_day(parsed[1]), civil_day(parsed[2])
-            if start and end and start > end:
+            if start and end and as_of < start <= end and not any(covers(p) for p in permits):
+                after = f"sau {stop['source_id']} {stop_text[1]}" if stop_text else "sau lệnh dừng đã xác minh"
+                need(f"{row['source_id']} chỉ có hiệu lực từ {parsed[1]} đến hết {parsed[2]}, chưa tới ngày hiệu lực",
+                     f"{source_reference(row)} chỉ có hiệu lực từ {parsed[1]} đến hết {parsed[2]}. "
+                     f"Lấy quyền khác được cấp {after} và có hiệu lực cho {subject}")
+                authority_followups.append(f"Catalog có quyền khác đúng phạm vi cho {day}")
+            elif start and end and start > end:
                 ref = source_reference(row)
                 after = f" sau {stop['source_id']} {stop_text[1]}" if stop_text else " sau lệnh dừng đã xác minh"
                 suspended = []
