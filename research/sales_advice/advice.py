@@ -6861,10 +6861,17 @@ def notice_address_relation(stop, permit):
     return "stopped" if inside else "clear"
 
 
+def separate_registered_grant(text, serial):
+    separate = re.fullmatch(r"chỉ tạm dừng giấy ([\w-]+)\. hai giấy \1 và ([\w-]+) được cấp riêng\. "
+                            r"giấy \2 tiếp tục có hiệu lực theo kỳ hạn riêng\."
+                            r"(?: đính chính: không được dùng \1\.)?", text)
+    return bool(separate and separate[1] != separate[2] and separate[2] == serial)
+
+
 def notice_target(row, permit, serial, text):
     """Explicit named targets take precedence over a coincidental register address."""
     if not traced(row):
-        return "unknown"
+        return "untraced"
     if text == ("tạm dừng tất cả quyền trong đợt này. chỉ báo khi có văn bản gỡ lệnh "
                 "hoặc văn bản ngoại lệ có thẩm quyền cho đợt và có quyền đúng ngày hỏi."):
         return "batch"
@@ -6873,14 +6880,25 @@ def notice_target(row, permit, serial, text):
         return notice_address_relation(row, permit)
     if not serial:
         return "unknown"
-    separate = re.fullmatch(r"chỉ tạm dừng giấy ([\w-]+)\. hai giấy \1 và ([\w-]+) được cấp riêng\. "
-                            r"giấy \2 tiếp tục có hiệu lực theo kỳ hạn riêng\.", text)
-    if separate and separate[1] != separate[2] and separate[2] == serial:
+    if text.endswith(f". đính chính: không được dùng {serial}."):
+        return "corrected_stop"
+    if separate_registered_grant(text, serial):
         return "clear"
     if text == (f"tạm dừng cả giấy mang số {serial} trong sổ phát hành. chỉ báo lại khi có văn bản "
                 "mở lại giấy đó hoặc có quyền khác đúng phạm vi cấp sau thông báo."):
         return "stopped"
     return "unknown"
+
+
+def notice_range_task(locator):
+    interval = GRANT_LINE_RANGE.fullmatch(norm(locator))
+    if interval and int(interval[2]) > int(interval[3]):
+        return (f"Nếu còn phải dùng dải để xác định đích, xác minh hai đầu dải {locator} "
+                "và thứ tự ghi trên bản gốc rồi đối chiếu với địa chỉ giấy quyền")
+    if interval and not interval[1]:
+        return (f"Nếu còn phải dùng dải để xác định đích, tra mục chứa dải {locator} "
+                "trên bản gốc rồi đối chiếu với mục và dòng của giấy quyền")
+    return "Chỉ tra dải dòng nếu sổ, revision và dẫn chiếu chưa xác định được đích"
 
 
 def register_reading(row, place, primary):
@@ -6930,9 +6948,12 @@ def register_advice(q, rows):
         elif path == scope[:len(path)] and field in AUTHORITY_FIELDS | DOSSIER_CONTROLS | {notice_field}:
             extra_control = True
     claims, tasks, causes = [], [], []
-    def need(reason, work):
+    promises = []
+    ticket_steps = []
+    def need(reason, work, promise):
         causes.append(reason)
         tasks.append(work)
+        promises.append(promise)
 
     component_gaps = []
     def missing_component(field):
@@ -6955,7 +6976,8 @@ def register_advice(q, rows):
     measure, check = "dung tích sử dụng", "dòng đối chứng đã ký"
     grant, stop = "quyền tư vấn", "lệnh dừng tư vấn"
     if extra_control or set(fields) - {measure, check, grant, stop, notice_field}:
-        need("còn điều khoản chưa xác minh", f"Kiểm phạm vi điều khoản bổ sung cho {subject}")
+        need("còn điều khoản chưa xác minh", f"Kiểm phạm vi điều khoản bổ sung cho {subject}",
+             "xác minh phạm vi điều khoản bổ sung")
     readings = []
     for field in (measure, check):
         for row in fields.get(field, []):
@@ -6964,34 +6986,51 @@ def register_advice(q, rows):
                 readings.append(reading)
             else:
                 need(f"dòng {row['source_id']} chưa đủ căn cứ",
-                     f"Xác thực dòng dung tích đã ký đúng phạm vi, giá trị, đơn vị và vị trí trên {source_reference(row)}")
+                     f"Xác thực dòng dung tích đã ký đúng phạm vi, giá trị, đơn vị và vị trí trên {source_reference(row)}",
+                     f"xác thực dòng đo trên {row['source_id']}")
     if not readings:
-        need("thiếu dòng đo đủ căn cứ", f"Lấy dòng dung tích hiện hành đã ký cho {subject}")
+        need("thiếu dòng đo đủ căn cứ", f"Lấy dòng dung tích hiện hành đã ký cho {subject}",
+             "có dòng dung tích hiện hành đã ký đúng phạm vi")
     values = {reading[0] for reading in readings}
     disputed = len(values) > 1
     if disputed:
         difference = fmt((max(values) - min(values)) / SCALES["ml"][1])
         need("hai dòng đo đã ký chưa thống nhất",
-             signed_reconciliation([reading[1] for reading in readings], difference_ml=difference))
+             signed_reconciliation([reading[1] for reading in readings], difference_ml=difference),
+             "chốt một giá trị sau đối soát")
     barriers, permits = fields.get(stop, []), fields.get(grant, [])
     barrier = None
+    after = " sau lệnh dừng đúng phạm vi"
     if len(barriers) == 1 and traced(barriers[0]) and norm(barriers[0]["raw_value"]) == "dừng" and not barriers[0]["raw_unit"]:
         match = re.fullmatch(rf"từ ({SHORT_DAY}), dừng báo dung tích cho {place} cho tới khi được cấp quyền "
                              r"đúng phạm vi sau lệnh\.", norm(barriers[0]["excerpt"]))
         barrier = civil_day(match[1]) if match else None
+        if barrier:
+            after = f" sau {barriers[0]['source_id']} ngày {match[1]}"
     permit = permits[0] if len(permits) == 1 else None
     serial, valid = None, False
+    grant_reason = "chưa xác nhận được quyền cho ngày hỏi"
+    grant_work = f"Xác thực hoặc bổ sung quyền cho {subject} ngày {day}, cấp{after}"
     if permit and traced(permit) and norm(permit["raw_value"]) == "mở lại" and not permit["raw_unit"]:
-        match = re.fullmatch(rf"cho phép sales báo dung tích của {place}\. giấy số ([\w-]+) cấp ngày ({SHORT_DAY}), "
+        grant_scope = re.escape(norm(subject).rsplit(", vạch ", 1)[0])
+        match = re.fullmatch(rf"cho phép sales báo dung tích của {grant_scope}, vạch ([\w -]+)\. giấy số ([\w-]+) cấp ngày ({SHORT_DAY}), "
                              rf"hiệu lực đến hết ({SHORT_DAY}), được duyệt độc lập với sổ chuyển ca và nguồn thử máy\.",
                              norm(permit["excerpt"]))
         if match:
-            serial = match[1]
-            start, end = civil_day(match[2]), civil_day(match[3])
-            valid = bool(barrier and start and end and barrier < start <= civil_day(day) <= end)
+            grant_mark, serial, issued, expiry = match.groups()
+            start, end = civil_day(issued), civil_day(expiry)
+            valid = bool(barrier and start and end and grant_mark == mark and barrier < start <= civil_day(day) <= end)
+            exclusions = []
+            if grant_mark != mark:
+                exclusions.append(f"chỉ mở vạch {grant_mark}")
+            if start and end and start <= end < civil_day(day):
+                exclusions.append(f"hết hiệu lực sau {expiry}")
+            if exclusions:
+                grant_reason = f"{permit['source_id']} " + " và ".join(exclusions)
+                grant_work = (f"Loại {source_reference(permit)} vì " + " và ".join(exclusions)
+                              + f". Lấy quyền khác cho {subject} ngày {day}, cấp{after}")
     if not valid:
-        need("chưa xác nhận được quyền cho ngày hỏi",
-             f"Xác thực hoặc bổ sung quyền cho {subject} ngày {day}, cấp sau lệnh dừng đúng phạm vi")
+        need(grant_reason, grant_work, f"có quyền đúng vạch {mark} cho {day}{after}")
     notices_clear = True
     for note in fields.get(notice_field, []):
         match = re.fullmatch(rf"ngày ({SHORT_DAY}), với {place}\. (.+)", norm(note["excerpt"]))
@@ -7006,16 +7045,37 @@ def register_advice(q, rows):
         permit_ref = source_reference(permit) if permit else "quyền định dùng"
         if kind == "unknown":
             need(f"chưa rõ {note['source_id']} có dừng quyền định dùng",
-                 f"Xác định đích lệnh trên {note_ref} đối với {permit_ref}. Chỉ tra dải dòng nếu sổ, revision "
-                 "và dẫn chiếu chưa xác định được đích. Dùng quyền riêng nếu xác nhận còn hiệu lực; "
-                 "nếu quyền bị dừng, lấy văn bản mở lại hoặc quyền thay đúng phạm vi")
+                 f"Xác định đích lệnh trên {note_ref} đối với {permit_ref}. {notice_range_task(note['locator'])}. "
+                 "Dùng quyền riêng nếu xác nhận còn hiệu lực; nếu quyền bị dừng, lấy văn bản mở lại hoặc quyền thay đúng phạm vi",
+                 f"xác nhận quyền cho {day}" if disputed else
+                 f"xác định {note['source_id']} có dừng {permit['source_id'] if permit else 'giấy quyền'} hay không "
+                 f"và xác nhận quyền có hiệu lực cho {day}")
+        elif kind == "untraced":
+            missing = " và ".join(label for key, label in (("revision","revision"), ("locator","vị trí điều khoản"))
+                                  if not usable_reference(note[key]))
+            if separate_registered_grant(match[2], serial):
+                clause = f"hai giấy được cấp riêng và {serial.upper()} còn hiệu lực riêng cho {day}"
+            else:
+                clause = f"lệnh có áp dụng cho {serial.upper() if serial else permit_ref} vào ngày {day} hay không"
+            work = f"Tra {missing} trên bản gốc {note_ref} để xác định {clause}"
+            need(f"{note['source_id']} thiếu {missing}", work,
+                 f"đối chiếu {missing} trên {note['source_id']} để xác định {clause}")
         elif kind == "batch":
-            need("đợt đang bị dừng", f"Lấy văn bản gỡ lệnh {note_ref} hoặc ngoại lệ có thẩm quyền cho đợt")
+            need("đợt đang bị dừng", f"Lấy văn bản gỡ lệnh {note_ref} hoặc ngoại lệ có thẩm quyền cho đợt",
+                 f"có văn bản gỡ lệnh toàn đợt hoặc ngoại lệ có thẩm quyền và xác nhận quyền còn hiệu lực cho {day}")
+            ticket_steps.append(f"Sau khi có văn bản, xác nhận quyền đúng phạm vi còn hiệu lực cho ngày {day}")
         elif kind == "stopped":
             need(f"quyền {permit['source_id']} thuộc lệnh dừng",
-                 f"Xác thực văn bản mở lại {permit_ref} hoặc quyền khác đúng phạm vi cấp sau {note_ref}")
+                 f"Xác thực văn bản mở lại {permit_ref} hoặc quyền khác đúng phạm vi cấp sau {note_ref}",
+                 f"có văn bản mở lại quyền hoặc quyền thay đúng phạm vi cho {day}")
+        elif kind == "corrected_stop":
+            need(f"đính chính trên {note['source_id']} cấm dùng giấy {serial.upper()}",
+                 f"Loại giấy {serial.upper()} theo đính chính tại {note_ref}. Chỉ dùng lại khi có văn bản mở lại "
+                 f"hoặc lấy quyền thay đúng phạm vi cho {day} cấp sau {note['source_id']} ngày {match[1]}",
+                 f"có văn bản mở lại giấy {serial.upper()} hoặc quyền thay cho {day} cấp sau đính chính")
     if not fields.get(notice_field):
-        need("thiếu căn cứ về đích lệnh", "Xác minh thông báo áp dụng cho đúng cấu hình")
+        need("thiếu căn cứ về đích lệnh", "Xác minh thông báo áp dụng cho đúng cấu hình",
+             f"xác nhận thông báo áp dụng cho quyền ngày {day}")
     if tasks:
         context = f"{subject} ngày {day}"
         retain = []
@@ -7026,9 +7086,18 @@ def register_advice(q, rows):
         work = ". ".join(tasks + retain)
         reason = "Chưa thể báo dung tích vì " + " và ".join(causes) + "."
         resume = f"Cho {context}, Catalog cần hoàn tất: {work}. Sales chỉ báo giá trị đã chốt khi đủ dòng ký và quyền đúng ngày."
-        _, gaps = gap("catalog_owner", reason, f"Cho {context}: {work}.", resume)
-        gaps[0][1]["customer_followup"] = (f"Tôi sẽ báo sau khi Catalog xác nhận quyền cho {day} "
-                                           + ("và chốt một giá trị sau đối soát." if disputed else "và dòng ký đủ căn cứ."))
+        assignment = ". ".join(tasks + list(dict.fromkeys(ticket_steps)) + retain)
+        _, gaps = gap("catalog_owner", reason, f"Cho {context}: {assignment}.", resume)
+        # Resolve permission before giving the reconciled value to Sales.
+        conclusion = "chốt một giá trị sau đối soát"
+        ordered = [p for p in dict.fromkeys(promises) if p != conclusion]
+        if disputed:
+            if ordered:
+                ordered.append(conclusion)
+            else:
+                sources = ", ".join(r[1]["source_id"] for r in readings)
+                ordered.append(f"đối soát các dòng ký {sources} một lần và chốt số được báo cho {day}")
+        gaps[0][1]["customer_followup"] = "Tôi sẽ báo sau khi Catalog " + " và ".join(ordered) + "."
         return claims, gaps + component_gaps
     value_claim = signed_volume_claim(readings, "ml", f"{subject} ngày {day}", cite_reading=True)
     value_claim["source_ids"].append(permit["source_id"])
