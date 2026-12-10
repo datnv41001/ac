@@ -260,7 +260,13 @@ function createKnowledgePanel(root, api, refreshWorkforce) {
     claimDesk=null;
     catalogDrawer.hidden=false;
     openCatalog();
-    progress.textContent = `${data.completion.filled}/${data.completion.total} trường đã lưu cho thương hiệu`;
+    const completion=data.completion;
+    const missing=completion.missing.filter(k=>data.fields[k]?.mode!=='empty');
+    const intentional=completion.missing.filter(k=>data.fields[k]?.mode==='empty');
+    progress.innerHTML=`<div><strong>${completion.filled}/${completion.total} trường đã lưu cho thương hiệu</strong>
+      <progress aria-label="Mức hoàn thiện hồ sơ thương hiệu" value="${Number(completion.filled)}" max="${Number(completion.total)}"></progress></div>
+      ${missing.length?`<p>Chưa có thông tin: ${missing.map(k=>html(names[k])).join(', ')}.</p>`:''}
+      ${intentional.length?`<p>Chủ động để trống: ${intentional.map(k=>html(names[k])).join(', ')}.</p>`:''}`;
     const tabs = {company:'Hồ sơ chung',brand:'Theo thương hiệu',briefs:'Brief nháp',claims:'Nguồn và nhận định'};
     if(view==='claims'){
       edit=null;
@@ -493,6 +499,7 @@ function createKnowledgePanel(root, api, refreshWorkforce) {
     if(create){
       const f=byId(create+'-form');
       document.querySelector('[data-route="settings"]').click();
+      document.querySelector(`.settings-picker [aria-controls="${f.id}"]`).click();
       if(create==='brand')f.elements.client_id.value=client;
       f.elements.name.focus();return;
     }

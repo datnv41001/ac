@@ -150,3 +150,77 @@ def test_campaign_focus_and_navigation(api):
             }""")
             (Path(evidence)/"navigation.json").write_text(json.dumps(perf,indent=2),encoding="utf-8")
         browser.close()
+
+
+@pytest.mark.parametrize("api", ["sqlite"], indirect=True)
+def test_management_screens(api):
+    owner = account(api, "MocStudio")
+    base = "/api/tenants/" + owner["tenant"]
+    client_row = create(api, base + "/clients", owner, {"name": "Vật liệu Hải Đăng"})
+    create(api, base + "/brands", owner, {"client_id": client_row["id"], "name": "Mộc"})
+    evidence = os.getenv("AMC_WORKSPACE_SCREENSHOTS")
+    with local_api() as origin, sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=os.getenv("AMC_BROWSER_EXECUTABLE") or None)
+        page = login(browser, origin, owner["tenant"], owner, "knowledge", 1440)
+        page.emulate_media(reduced_motion="reduce")
+        for route, scope in [("knowledge","#knowledge-progress"), ("operations","#operations-panel"),
+                             ("settings",".settings-picker"), ("account",".account-overview")]:
+            page.locator(f".sidebar [data-route={route}]").click()
+            if route == "knowledge":
+                expect(page.locator(scope)).to_contain_text("0/4")
+                page.locator("#knowledge-name").fill("Vật liệu Hải Đăng")
+                page.locator("#knowledge-sells").fill("Tấm gỗ tiêu âm")
+                page.get_by_role("button",name="Lưu thay đổi",exact=True).click()
+                expect(page.locator(scope)).to_contain_text("2/4")
+                expect(page.locator(scope)).to_contain_text("Chưa có thông tin: Khách hàng mục tiêu, Mục tiêu")
+            elif route == "operations":
+                expect(page.locator("#operations-month")).to_contain_text("chưa cung cấp số liệu")
+                expect(page.locator("#operations-detail")).to_be_hidden()
+                # Render the PostgreSQL API response shape as a UI fixture; SQLite provides no agency pool.
+                page.route("**/tenants/*/operations",lambda r:r.fulfill(json={
+                    "available":True,"month":"2026-12","enabled":True,"ceiling":1000000,
+                    "spent":750000,"held":250000,"attempts":12,"active":2,"outcomes":{"completed":10},
+                    "input_tokens":800,"output_tokens":200}))
+                page.locator("#operations-refresh").click()
+                expect(page.locator("#operations-month")).to_contain_text("Đã chạm hạn mức")
+                expect(page.locator("#operations-values")).to_contain_text("750.000")
+                summary = page.locator("#operations-detail > summary")
+                summary.click()
+                expect(page.locator("#operations-diagnostics")).to_contain_text("800 / 200")
+                summary.click()
+            elif route == "settings":
+                picker=page.locator(".settings-picker")
+                picker.get_by_role("button",name="Thương hiệu").click()
+                page.locator("#brand-form [name=name]").fill("Bản đang nhập")
+                picker.get_by_role("button",name="Chiến dịch").click()
+                expect(page.locator("#brand-form")).to_be_hidden()
+                expect(page.locator("#campaign-form")).to_be_visible()
+                picker.get_by_role("button",name="Thương hiệu").click()
+                expect(page.locator("#brand-form [name=name]")).to_have_value("Bản đang nhập")
+                page.locator("#brand-form [name=name]").fill("")
+            else:
+                expect(page.locator(scope)).to_contain_text("MocStudio")
+                expect(page.locator(scope)).to_contain_text("Chủ sở hữu")
+                manage=page.get_by_text("Quản lý người nhận và lời mời",exact=True)
+                manage.click()
+                expect(page.get_by_label("Email người nhận")).to_be_visible()
+                manage.click()
+            for width, theme in [(1440,"light"),(1440,"dark"),(390,"light")]:
+                page.set_viewport_size({"width":width,"height":960 if width==1440 else 844})
+                page.emulate_media(color_scheme=theme)
+                expect(page.locator("html")).to_have_attribute("data-theme",theme)
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), route
+                audit=contrast(page,scope,route)
+                assert not audit["failed"],audit
+                if evidence:
+                    Path(evidence).mkdir(parents=True,exist_ok=True)
+                    page.evaluate("window.scrollTo(0,0)")
+                    page.mouse.move(0,0)
+                    page.screenshot(path=str(Path(evidence)/f"{route}-{width}-{theme}.png"))
+            page.set_viewport_size({"width":1440,"height":960})
+            if route=="operations":
+                page.unroute("**/tenants/*/operations")
+                page.locator("#operations-refresh").click()
+                expect(page.locator("#operations-values")).to_be_empty()
+                expect(page.locator("#operations-diagnostics")).to_be_empty()
+        browser.close()

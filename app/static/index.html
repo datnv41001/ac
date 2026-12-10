@@ -137,21 +137,28 @@
         <details class="business-results"><summary>Kết quả kinh doanh</summary><p>Chưa có nguồn đo lead, doanh thu hoặc chuyển đổi cho chiến dịch.</p></details>
       </section>
         <section id="knowledge-panel" data-screen="knowledge" class="knowledge hidden" aria-labelledby="knowledge-title">
-          <header class="knowledge-heading"><div><p id="knowledge-org"></p><h2 id="knowledge-title" tabindex="-1">Hồ sơ doanh nghiệp</h2></div><span id="knowledge-progress"></span></header>
+          <header class="knowledge-heading"><div><p id="knowledge-org"></p><h2 id="knowledge-title" tabindex="-1">Hồ sơ doanh nghiệp</h2></div></header>
           <div id="knowledge-context" class="knowledge-grid"></div>
+          <div id="knowledge-progress"></div>
           <div id="knowledge-status" role="status" aria-live="polite"></div>
           <div id="knowledge-content"></div>
           <details id="catalog-drawer"><summary>Danh mục, điều khoản và mục tiêu</summary><section id="catalog-pane" aria-label="Danh mục Marketing"></section></details>
         </section>
         <section id="operations-panel" data-screen="operations" class="panel hidden" aria-labelledby="operations-title">
-          <h3 id="operations-title">Điều hành agency</h3><p id="operations-month"></p><dl id="operations-values"></dl>
-          <button type="button" id="operations-refresh">Cập nhật số liệu</button>
+          <header class="management-head"><h2 id="operations-title">Điều hành agency</h2><button type="button" id="operations-refresh" class="secondary">Cập nhật số liệu</button></header>
+          <p id="operations-month" role="status"></p><dl id="operations-values"></dl>
+          <details id="operations-detail" hidden><summary>Chi tiết xử lý của AI</summary><dl id="operations-diagnostics"></dl></details>
         </section>
         <section id="workforce-panel" data-screen="workforce" aria-label="Brief Marketing và tiến độ"></section>
         <section data-screen="account" id="recipient-panel" aria-label="Quyền khách hàng"></section>
         <section id="review-panel" data-screen="reviews" class="panel"></section>
         <div data-screen="settings" class="section-head"><h2>Thiết lập nghiệp vụ</h2></div>
-        <div id="workspace-forms" data-screen="settings" class="triple">
+        <div id="workspace-forms" data-screen="settings" class="settings-layout">
+          <div class="settings-picker" role="group" aria-label="Chọn việc cần thiết lập">
+            <button type="button" aria-controls="client-form" aria-pressed="true">Khách hàng <span id="settings-client-count"></span></button>
+            <button type="button" aria-controls="brand-form" aria-pressed="false">Thương hiệu <span id="settings-brand-count"></span></button>
+            <button type="button" aria-controls="campaign-form" aria-pressed="false">Chiến dịch <span id="settings-campaign-count"></span></button>
+          </div>
           <form id="client-form" class="panel"><h4>Khách hàng</h4><p>Thêm doanh nghiệp sẽ được quản lý Marketing.</p><label>Tên khách hàng<input name="name" required minlength="2"></label><label>Lĩnh vực<input name="sector" placeholder="Ví dụ: SaaS, Bán lẻ"></label><button type="submit">Thêm khách hàng</button></form>
           <form id="brand-form" class="panel"><h4>Thương hiệu</h4><p>Ghi rõ sự thật sản phẩm và quy chuẩn thương hiệu.</p><label>Khách hàng<select name="client_id" id="brand-client" required></select></label><label>Tên thương hiệu<input name="name" required minlength="2"></label><label>Quy chuẩn<input name="brand_guidelines" placeholder="Giọng điệu, claims không được dùng"></label><label>Thông tin sản phẩm được xác minh<input name="product_truth" placeholder="Nguồn sự thật sản phẩm"></label><button type="submit">Tạo Brand Kit</button></form>
           <form id="campaign-form" class="panel"><h4>Chiến dịch</h4><p>Đặt mục tiêu và brief để phân rã công việc Marketing.</p><label>Thương hiệu<select name="brand_id" id="campaign-brand" required></select></label><label>Tên chiến dịch<input name="name" required minlength="2"></label><label>Mục tiêu<input name="objective" required minlength="5"></label><label>Brief<textarea name="brief" rows="3" minlength="10" required></textarea></label><button type="submit">Tạo chiến dịch</button></form>

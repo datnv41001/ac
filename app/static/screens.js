@@ -2,6 +2,16 @@
    select an already authorized option, never a new API resource. */
 function createWorkspaceScreens(onHistoryScope) {
   const el = id => document.getElementById(id);
+  const setupChoices=el('workspace-forms').querySelectorAll('.settings-picker button');
+  function selectSetup(id) {
+    for(const choice of setupChoices) {
+      const target=choice.getAttribute('aria-controls');
+      choice.setAttribute('aria-pressed',String(target===id));
+      el(target).hidden=target!==id;
+    }
+  }
+  for(const choice of setupChoices) choice.onclick=()=>selectSetup(choice.getAttribute('aria-controls'));
+  selectSetup('client-form');
   const legacy = {'#command-center':'overview','#knowledge-title':'knowledge','#campaigns-list':'campaigns',
     '#workspace-forms':'settings','#workforce-panel':'workforce','#review-panel':'reviews','#deliverables-list':'deliverables',
     '#client-form':'settings','#brand-form':'settings','#campaign-form':'settings','#onboarding':'account'};
@@ -68,6 +78,9 @@ function createWorkspaceScreens(onHistoryScope) {
   function enter(membership, lost=false) {
     const loc = new URL(location.href);
     const matches=loc.searchParams.get('workspace') === membership.tenant_id;
+    const requestedSetup=[...setupChoices].find(choice=>'#'+choice.getAttribute('aria-controls')===loc.hash);
+    selectSetup(matches && requestedSetup ? requestedSetup.getAttribute('aria-controls') : 'client-form');
+    for(const form of el('workspace-forms').querySelectorAll('form'))form.reset();
     const link=parse();
     tenant=membership.tenant_id; role=membership.role; mode=membership.mode; revoked=lost; onContext=null;
     const target=(matches && allowed(link.view)) ? link.view : (loc.searchParams.has('review')?'reviews':preferred());
@@ -112,6 +125,7 @@ function createWorkspaceScreens(onHistoryScope) {
     event.preventDefault(); navigate(target);
     if(legacy[link.hash]){
       const targetEl=el(link.hash.slice(1));
+      if(targetEl?.matches('#workspace-forms form')) selectSetup(targetEl.id);
       if (targetEl?.id==='campaign-form'){
         const brand=parse().params.get('brand'), select=el('campaign-brand');
         if(brand && [...select.options].some(option=>option.value===brand)) select.value=brand;
