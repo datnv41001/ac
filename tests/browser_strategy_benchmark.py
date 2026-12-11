@@ -101,7 +101,8 @@ def gate(folder, ids):
     out = {}
     for key in ids:
         runs = [json.loads(path.read_text(encoding="utf-8")) for path in sorted(folder.glob(f"run-{key}-*.json"))]
-        summary = json.loads((folder / f"summary-{key}.json").read_text(encoding="utf-8"))
+        saved = folder / f"summary-{key}.json"
+        summary = json.loads(saved.read_text(encoding="utf-8")) if saved.exists() else summarise(runs)
         expected = [run["projection"] for run in runs]
         out[key] = {
             "runs": len(runs),
