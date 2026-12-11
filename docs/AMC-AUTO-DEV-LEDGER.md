@@ -10,13 +10,14 @@ Khôi phục nhanh từ bảng này; mỗi lượt có tiến triển cập nh�
 
 | Mục | Giá trị |
 |---|---|
-| HEAD của `main` | `c8b756a`; các commit mới hơn ghi ở lưu trữ phần A |
+| HEAD của `main` | `e087b1f` và commit ghi sổ ngay sau nó; các commit mới hơn ghi ở lưu trữ phần A |
 | Milestone | M1 · truy nguồn và bàn giao tài liệu Strategy Hà Nội (mục 9) |
 | Hạng mục đang làm | Không có hạng mục `IN_PROGRESS` |
 | Việc kế | AD-01: chạy mô hình địa phương cho run WF-03 của kế hoạch Hà Nội v1; cách làm có sẵn ghi ở phiếu AD-01 |
-| Lượt trước | Phiên làm việc với chủ dự án ngày 11/12/2026: gộp mandate V2 vào sổ, lưu trữ, Master Instructions và lời gọi lịch. Chưa có lượt định kỳ nào làm việc tới nơi |
+| Lượt trước | Phiên làm việc với chủ dự án ngày 11/12/2026, 10:09 đến 10:35: gộp mandate V2 (`12fbe9f`, `e087b1f`). Chưa có lượt định kỳ nào làm việc tới nơi |
+| Lịch | Lời gọi đã cập nhật theo mandate V2; lần kiểm tra 11/12/2026 lúc 10:33 cho thấy lịch đang tạm dừng, cần chủ dự án bật lại (mục 10) |
 | Blocker | Không (mục 11) |
-| Sàn test | Mặc định 597 đạt, 333 bỏ qua, 43 subtest; PostgreSQL đầy đủ 907 đạt, 2 bỏ qua |
+| Sàn test | Mặc định 598 đạt, 333 bỏ qua, 43 subtest; PostgreSQL đầy đủ 907 đạt, 2 bỏ qua |
 | Fingerprint runtime | Đang `APPROVED`; bảng đầy đủ ở lưu trữ phần D |
 | Review quản trị | 0 trên 8 lượt có tiến triển từ review gần nhất; 0 trên 32 lượt từ lần rà toàn lộ trình |
 | Lab | Hai container `amc-auto-pg` và `amc-auto-model` đang chạy trên loopback |
@@ -210,6 +211,7 @@ Không tự làm; chỉ chuẩn bị tài liệu và phép thử để chủ d�
 | Phát hành adapter hay manifest mới; sửa nguồn đóng băng; lớp tích hợp nhiều nhà cung cấp mô hình | Làm hết hiệu lực manifest đã ghim; chi phí và dữ liệu gửi cho nhà cung cấp | Đề xuất trong ADR khi có hạng mục cần; không kích hoạt |
 | Thay đổi điều lệ 49 module, 37 vai trò, 24 workflow | Phạm vi chính thức | Đề xuất kèm bằng chứng ở AD-10, AD-12, AD-31; không tự áp dụng |
 | Duyệt quyền cho lệnh của lịch nếu ứng dụng hỏi | Quyền của máy và tài khoản | Chưa quan sát được lượt định kỳ nào làm việc tới nơi |
+| Bật lại lịch tự động trên trang Automations | Trạng thái bật hay tắt của lịch không đổi được bằng công cụ của phiên; lần kiểm tra 11/12/2026 lúc 10:33 cho thấy đang tạm dừng | Lời gọi mới đã lưu và trùng khít với bản trong repo; sổ và lưu trữ đã sẵn sàng cho lượt kế |
 
 ## 11. Rủi ro và blocker
 
@@ -219,6 +221,7 @@ Rủi ro: điều chưa xảy ra nhưng có thể làm hỏng kết quả hoặc
 |---|---|---|---|
 | Model trình diễn Qwen2.5-0.5B cho đầu ra chưa đủ chất lượng nghề nghiệp | Người nhận không dùng được tài liệu do WF-03 tạo; năng lực AI không thể nâng chỉ bằng hướng dẫn | Chủ dự án (chọn model, chi phí) | Mở |
 | Chưa có lượt định kỳ nào làm việc tới nơi; ứng dụng có thể hỏi cấp quyền cho lệnh của lịch | Lượt đứng chờ, không ai duyệt; toàn bộ kế hoạch chỉ nằm trên giấy | Chủ dự án (duyệt quyền) | Chưa rõ |
+| Lịch đang tạm dừng (ghi ngày 11/12/2026 lúc 10:33); nếu không bật lại thì không có lượt nào chạy | Vòng lặp không tiến dù sổ đã sẵn sàng | Chủ dự án (bật lại) | Đang xảy ra |
 | `main` cục bộ chưa trên GitHub; bundle sao lưu nằm cùng một ổ đĩa | Mất công việc nếu hỏng máy hay hỏng ổ; người khác clone chưa có thay đổi | Chủ dự án (push hay sao lưu từ xa) | Mở |
 | Fixture hiện có thiên về một ngành (gỗ, Mộc) | Hệ thống bị tối ưu riêng cho một ngành | Vòng tự động | AD-31 |
 | Lịch 15 phút tiêu hao hạn mức gói | Hết hạn giữa chừng | Chủ dự án (tạm dừng) | Mở |
@@ -251,7 +254,7 @@ Cập nhật từ trạng thái hạng mục và các ma trận đã có; không
 | Chi phí toàn hành trình | Chưa đo; AD-32 |
 | Lỗi tồn đọng và nghiêm trọng | 0 lỗi nghiêm trọng biết đến trong vòng tự động |
 | Blocker | Không |
-| Technical debt | Hai tệp nghiên cứu bị dẫn nhưng không có (AD-29); fixture thiên về một ngành (AD-31); chưa có ma trận phủ (AD-10, AD-12) |
+| Technical debt | Hai tệp nghiên cứu và 9 đường dẫn `research/amc-sales-*` trong `HANDOFF.md` bị dẫn nhưng không có (AD-29); fixture thiên về một ngành (AD-31); chưa có ma trận phủ (AD-10, AD-12) |
 | Rủi ro | Mục 11 |
 | Điều kiện production | NO-GO, theo `SECURITY_AND_GA_BLOCKERS.md` |
 | Điều kiện thương mại hóa | NO-GO |
