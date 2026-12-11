@@ -156,7 +156,8 @@ Số đo nền trên cây sạch tại `86e2d924`:
 | Bộ test | Kết quả |
 |---|---|
 | Mặc định (SQLite), cả hai interpreter | 576 đạt, 333 bỏ qua, 43 subtest đạt; 322,34 s trên 3.12.16 |
-| Trình duyệt `tests/browser_strategy_provenance.py` với PostgreSQL | 3 đạt (1440 chuột, 390 cảm ứng, SQLite từ chối); bằng chứng ở `$W/evidence/browser` |
+| Mặc định (SQLite) trên `auto-dev` sau khi thêm `tests/test_auto_tooling.py` — sàn cho mọi lượt chạy | 594 đạt, 333 bỏ qua, 43 subtest đạt; 382,49 s trên 3.12.16 |
+| Trình duyệt `tests/browser_strategy_provenance.py` với PostgreSQL | 3 đạt (1440 chuột, 390 cảm ứng, SQLite từ chối); bằng chứng ở `$W/evidence/browser` và `$W/evidence/lab-check` |
 
 ## 10. Nhật ký lượt chạy
 
@@ -164,7 +165,7 @@ Ghi thêm dòng mới nhất ở trên: ngày giờ, mã, kết quả, commit, t
 
 | Lượt | Hạng mục | Kết quả | Commit | Test | Việc kế |
 |---|---|---|---|---|---|
-| 2026-12-11 | AD-00 | Dựng nền: nhánh `auto-dev`, `scripts/auto_runtime_lock.py` (thử đủ nhánh duyệt và từ chối trên bản sao vứt đi), `scripts/auto_lab.py` (PostgreSQL tạm, migration, publish, máy chủ mô hình, khóa lượt chạy), sổ này. Kiểm provenance chạy lại trên lab: 3 đạt. | xem `git log auto-dev` | ruff sạch | AD-01 |
+| 2026-12-11 | AD-00 | Dựng nền: nhánh `auto-dev`, `scripts/auto_runtime_lock.py` (thử đủ nhánh duyệt và từ chối trên bản sao vứt đi), `scripts/auto_lab.py` (PostgreSQL tạm, migration, publish, máy chủ mô hình, khóa lượt chạy), `tests/test_auto_tooling.py`, sổ này. Kiểm provenance chạy lại trên lab: 3 đạt. | `6ebd0e9`, `78a2afc`, `c9dfe8a` | ruff sạch; bộ mặc định 594 đạt, 333 bỏ qua, 43 subtest | AD-01 |
 
 ## 11. Quyết định thuộc chủ dự án
 
