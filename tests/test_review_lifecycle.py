@@ -54,6 +54,18 @@ def event(api, base, who, review, kind, **changes):
     return api.post(base + f"/reviews/{review['id']}/events", headers=who["headers"], json={**payload, **changes})
 
 
+@pytest.mark.parametrize("api", ["postgres"], indirect=True)
+def test_shared_record_without_plan_block_passes_the_plan_policy(api, delivery):
+    # The plan policy of migration 027 meets "no block" as JSON null here: the ORM binds None that way, and
+    # JSON null is a scalar, which the policy must tell apart before it inspects a block.
+    owner, base, _, _, _, _, _, share, _ = delivery
+    v = share()
+    with engine.connect() as conn:
+        conn.execute(text("SELECT set_config('amc.user_id',:u,true),set_config('amc.tenant_id',:t,true)"), {"u": owner["id"], "t": owner["tenant"]})
+        assert conn.scalar(text("SELECT jsonb_typeof(plan) FROM client_reviews WHERE id=:i"), {"i": v["id"]}) == "null"
+    assert api.get(base + "/reviews/" + v["id"], headers=owner["headers"]).json()["plan"] is None
+
+
 def test_exact_version_and_independent_rights(api, delivery):
     owner, base, ((alice, _), (bob, _)), editor, reviewer, viewer, path, share, grant = delivery
     assert api.get(base + "/reviews", headers=alice["headers"]).json() == []
