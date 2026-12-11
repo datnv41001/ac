@@ -12,7 +12,7 @@ Khôi phục nhanh từ bảng này; mỗi lượt có tiến triển cập nh�
 |---|---|
 | HEAD của `main` | Đối chiếu bằng `git log -5 --oneline`; commit gần nhất ghi ở dòng mới nhất của lưu trữ phần A |
 | Milestone | M1 đã chốt ở L3 trong lab. M2 · năng lực AI đang làm: `AD-25` đóng ở L3 ở lượt 18:57 (năm lần chạy WF-03 trên cùng một nội dung brief). Kế tiếp `AD-34` → `AD-46` → `AD-35` → `AD-36` (mục 9) |
-| Hạng mục đang làm | Không có hạng mục `IN_PROGRESS`. AD-47 đóng ở lượt 19:40 (DONE, L3): `auto_lab.py run-status` không còn sập khi đầu ra PowerShell có byte ngoài ASCII; phần liệt kê tiến trình hiện đúng chữ tiếng Việt; có phép thử trong bộ mặc định. Lượt này không gọi mô hình và không đổi mã sản phẩm |
+| Hạng mục đang làm | `AD-34` (IN_PROGRESS, mở lúc 19:59): kiểm kê tài sản đánh giá AI có sẵn trong repo rồi lập bảng 21 tiêu chí của AMC AI Capability Benchmark ↔ dụng cụ có sẵn ↔ phần phải xây. Hạng mục nghiên cứu, dành trọn lượt; không gọi mô hình |
 | Việc kế | AD-34: kiểm kê tài sản đánh giá AI có sẵn (`docs/evaluation`, `tests/evaluation`, sổ năng lực) rồi lập bảng 21 tiêu chí ↔ dụng cụ có sẵn ↔ phần phải xây; lập phiếu 15 trường trước khi làm; không gọi mô hình khi phiếu chưa ghi ngân sách. Sau AD-34: AD-46 (quyết định thứ tự dữ kiện, kèm phép thử) rồi AD-35. Kế thừa: AD-44 (chạy lại ba phép thử trên một cơ sở dữ liệu trống ở lược đồ 27); phép thử âm ở cấp SQL cho chính sách (AD-04, AD-05); `tests/check_*` với lược đồ 27 (AD-41); thứ tự nâng cấp (AD-45). |
 | Lượt trước | Lượt định kỳ 2026-12-11, 19:40 đến 19:54: đóng AD-47. Đo: PowerShell mặc định ghi đầu ra bị chuyển hướng theo IBM437; đặt UTF-8 thì ra UTF-8 đúng. Sửa `processes()` của `scripts/auto_lab.py`: yêu cầu UTF-8 từ PowerShell, giải mã byte với thay thế ký tự lỗi, trả rỗng khi lệnh lỗi hoặc thiếu PowerShell. Phép thử mới `2 failed, 1 passed in 1.11s` với mã cũ (`$W/logs/AD-47-red.log`), `3 passed in 0.52s` với mã mới; tái hiện thật với một tiến trình mang chữ tiếng Việt: `run-status` thoát 0 ở cả hai chế độ. Bộ mặc định trên cây đúng bằng commit mã `9c46e1f`: 956 phép thử thu thập, 621 đạt, 335 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (363,17 s). Không gọi mô hình (số khối `prompt eval time` trước và sau lượt đều là 51). Lịch: ứng dụng vẫn báo tạm dừng nhưng lượt này vẫn được kích hoạt và làm việc tới nơi. Commit mã `9c46e1f`, cộng commit ghi sổ |
 | Lịch | Lời gọi vẫn trùng khít với bản sao (lần kiểm gần nhất 11/12/2026 lúc 19:45). Ứng dụng vẫn báo `enabled` 0, trạng thái `paused` (từ 19:25), nhưng lượt định kỳ 19:40 vẫn được kích hoạt và làm việc tới nơi; vòng tự động không tự tạm dừng. Chủ dự án nên kiểm tra trên trang Automations vì trạng thái hiển thị chưa khớp với thực tế. Mười lượt định kỳ có tiến triển tính đến lượt này; năm lượt không có khóa; review 8 kế tiếp sau sáu lượt có tiến triển nữa |
@@ -163,7 +163,7 @@ Trạng thái: `OPEN` chưa làm · `IN_PROGRESS` đang làm · `DONE` · `BLOCK
 | AD-31 | 4 · Bản đồ 10 hành trình người dùng (phần G) ↔ module ↔ workflow ↔ mức L ↔ gap; fixture đa ngành | Mỗi hành trình có ca thành công, thất bại, thiếu dữ liệu, thiếu quyền, người tiếp quản | OPEN |
 | AD-32 | 6 · Kiểm kê bộ chuẩn bị pilot mà lộ trình ghi là đã có (Kit 00–06, rubric 10 mục, workbook chi phí): tệp nào thật sự có trong checkout; đối chiếu với danh mục chuẩn bị L4 đến L6 ở phần K | Bảng tệp có thật và chỗ thiếu; lấp chỗ thiếu bằng tài liệu và phép thử | OPEN |
 | AD-33 | 0 · Kiểm chứng cơ chế vận hành theo mười điểm của chủ dự án ngày 11/12/2026: phục hồi bundle, bộ đếm lượt, dữ liệu ngoài bundle, kiểm kê test bỏ qua, gói quyết định, bảng chứng cứ lịch | Biên nhận phục hồi; ba tài liệu mới; sáu đề xuất ở lưu trữ phần G | DONE |
-| AD-34 | 4 · Kiểm kê tài sản đánh giá AI có sẵn (`docs/evaluation`, `tests/evaluation`, sổ năng lực) rồi thiết kế AMC AI Capability Benchmark theo 21 tiêu chí, dùng lại bộ holdout và công cụ đo có sẵn | Bảng tiêu chí ↔ dụng cụ có sẵn ↔ phần phải xây; không dựng trùng | OPEN |
+| AD-34 | 4 · Kiểm kê tài sản đánh giá AI có sẵn (`docs/evaluation`, `tests/evaluation`, sổ năng lực) rồi thiết kế AMC AI Capability Benchmark theo 21 tiêu chí, dùng lại bộ holdout và công cụ đo có sẵn | IN_PROGRESS | OPEN |
 | AD-35 | 4 · Chạy benchmark với model trình diễn trên bộ holdout có sẵn; phân tích giới hạn của model; so với baseline tất định | Điểm theo từng tiêu chí đo được, lỗi điển hình có trích dẫn, token và độ trễ; không kết luận từ một lần chạy | OPEN |
 | AD-36 | 4 · Hoàn tất gói XD-02 "model mạnh hơn và phần cứng": so local, API, hybrid theo phần cứng, chất lượng, chi phí, quyền truy cập; tra giá hiện hành và ghi nguồn | Gói 11 trường đủ số đo; một dòng ở mục 10 | OPEN |
 | AD-37 | 4 · Phân loại sâu phần test bỏ qua còn lại sau kiểm kê: tầm quan trọng theo module, điều kiện chạy, test quan trọng nên đưa vào bộ mặc định | Bảng phân loại và quyết định từng nhóm | OPEN |
@@ -192,9 +192,28 @@ Module ở giai đoạn 3 làm theo đúng tín hiệu nghiệm thu ở [danh m�
 
 Mỗi hạng mục khi bắt đầu có một bảng đủ 15 trường theo `AGENTS.md`, kèm mức ưu tiên, phụ thuộc và rủi ro. Khi hạng mục đóng, chuyển phiếu sang lưu trữ phần E.
 
-### Chưa có phiếu đang mở
+### AD-34 · Kiểm kê tài sản đánh giá AI có sẵn và thiết kế AMC AI Capability Benchmark theo 21 tiêu chí
 
-Không có phiếu đang mở. AD-02, AD-03, AD-25, AD-43, AD-47, phiếu của lượt 14:39 và phiếu chốt M1 đã đóng; phiếu của chúng ở lưu trữ phần E. Lượt kế lập phiếu 15 trường cho AD-34 trước khi làm.
+Ưu tiên bậc 4, milestone M2. Không phụ thuộc hạng mục khác (dùng số đo của AD-25). Rủi ro: kiểm kê chỉ ghép tên tệp mà không đọc nội dung, hoặc dựng lại công cụ đã có.
+
+| Trường | Nội dung |
+|---|---|
+| 1. Task ID | AD-34. Khóa lượt lấy với mã `AD-34`. |
+| 2. Background | Phần H của Master Instructions nêu 21 tiêu chí và yêu cầu «kiểm kê dụng cụ đo đã có trong repository trước khi tạo mới». Repo có `docs/evaluation` (53 mục ở gốc), `tests/evaluation` (11 mục ở gốc), sổ năng lực `docs/evaluation/DEPARTMENT-CAPABILITY-REGISTER.md`; sổ ghi bộ holdout 50 brief và rubric pilot là đã có. AD-25 vừa thêm một dụng cụ đo độ ổn định cho WF-03. Chưa có bảng nào đối chiếu tiêu chí với dụng cụ. |
+| 3. Business objective | Chủ dự án thấy ngay, cho từng tiêu chí trong 21 tiêu chí: hôm nay đo được gì bằng công cụ đã có, thiếu gì, phải xây gì; để lượt benchmark (AD-35) và gói chọn model (AD-36) không dựng trùng và không bỏ sót. |
+| 4. Canonical references | Master Instructions phần H và phần K; `docs/evaluation/DEPARTMENT-CAPABILITY-REGISTER.md`; `docs/evaluation/C3-HOLDOUT-AND-PILOT.md`; `docs/evaluation/C3-QUALITY-RESULTS.md`; `tests/evaluation/`; mục 9 của sổ. |
+| 5. Current baseline commit | `main` tại `a79572d2238faa7090a2e79eea3a529c4431f3d9` (đầu lượt 19:58 ngày 11/12/2026). |
+| 6. Scope | Đọc và đếm tài sản đánh giá (văn bản, bộ dữ liệu, công cụ, job CI). Viết `docs/AMC-AI-CAPABILITY-BENCHMARK-DESIGN.md`: bảng 21 dòng (tiêu chí; dụng cụ và dữ liệu đã có, kèm đường dẫn; đo được gì hôm nay; phần phải xây; cách tính điểm đề xuất) và đề xuất cho AD-35 (tiêu chí đo bằng máy được ngay, bộ dữ liệu dùng lại, ngân sách mô hình). Nguồn ghi vào lưu trữ phần C, quyết định vào phần B. |
+| 7. Non-scope | Không chạy benchmark (AD-35); không gọi mô hình; không viết công cụ chấm điểm mới vào repo; không sửa kết quả đã khóa; không đổi nội dung rubric đã có (chỉ đề xuất); không đụng gói XD-02 (AD-36). |
+| 8. Functional requirements | Mỗi tiêu chí trong 21 tiêu chí ở phần H xuất hiện đúng một lần, nguyên văn; mỗi đường dẫn dẫn đến tệp thật (một script kiểm lại); mỗi dòng phân biệt «có», «có một phần», «chưa có»; số đếm lấy từ tệp, ghi nơi đếm. |
+| 9. Technical constraints | Chỉ tài liệu trong repo; script kiểm tra đặt ngoài repo (`$W/tmp`). Không gọi mô hình. Không đổi mã nên không cần chạy lại bộ mặc định. |
+| 10. Acceptance criteria | Bảng 21 dòng có đủ ba cột (dụng cụ có sẵn, phần phải xây, cách đo) nằm trong repo; script kiểm tra xác nhận 21 tên tiêu chí khớp phần H và mọi đường dẫn dẫn tới tệp tồn tại; có quyết định viết rõ AD-35 sẽ đo những tiêu chí nào trước và vì sao. |
+| 11. Test requirements | Script kiểm tên tiêu chí và đường dẫn; kiểm hình dạng bảng và cuối dòng của tài liệu; `git diff --stat` chỉ có tài liệu. |
+| 12. Security requirements | Tài liệu đánh giá trong repo là dữ liệu tổng hợp; không ghi bí mật; không in ENVFILE. |
+| 13. Documentation requirements | Mục 0, 7, 8, 9, 12 của sổ; một dòng lưu trữ phần A; quyết định phần B; nguồn phần C; phiếu sang phần E khi đóng. |
+| 14. Required evidence | `docs/AMC-AI-CAPABILITY-BENCHMARK-DESIGN.md`; `$W/evidence/AD-34/inventory.txt` (danh mục và số đếm); `$W/logs/AD-34-*`. |
+| 15. Stop, rollback, handoff | Dừng khi cần chạy mô hình hay công cụ mới để kiểm kê. Hoàn nguyên bằng `git checkout`. Bàn giao cho AD-35 và AD-46. |
+
 
 ## 9. Milestone hiện tại và tiêu chí
 
