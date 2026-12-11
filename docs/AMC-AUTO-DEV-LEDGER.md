@@ -1,4 +1,4 @@
-# AMC · Sổ phát triển tự động trên nhánh `auto-dev`
+# AMC · Sổ phát triển tự động trên `main`
 
 Sổ này là trí nhớ chung của các lượt chạy tự động. Đọc từ đầu đến mục 5 trước khi làm bất cứ điều gì, rồi làm đúng **một** hạng mục, ghi kết quả vào mục 9 và 10, giải phóng khóa. Các nguồn song song vẫn là nguồn chuẩn: [Luật dự án](../AGENTS.md), [đầu HANDOFF](../HANDOFF.md), [lộ trình](AMC-ROADMAP.md), [danh mục 49 module](AMC-WORK-BREAKDOWN.md), [cổng phát hành](SECURITY_AND_GA_BLOCKERS.md), [trạng thái hiện thực](IMPLEMENTATION_STATUS.md).
 
@@ -8,7 +8,7 @@ Chủ dự án ghi ngày 11/12/2026: giao toàn quyền để hoàn thiện AMC,
 
 Cách hiểu đang áp dụng (ghi rõ để chủ dự án phản đối được):
 
-- Tự chủ **trong phạm vi kỹ thuật ở môi trường phát triển**: mã, migration, test, giao diện, tài liệu, công cụ lab, trên một nhánh cục bộ.
+- Tự chủ **trong phạm vi kỹ thuật ở môi trường phát triển**: mã, migration, test, giao diện, tài liệu, công cụ lab, trên nhánh `main` của bản sao làm việc. Chủ dự án yêu cầu ngày 11/12/2026: mọi thứ nằm trên `main`, không tạo nhánh khác.
 - Không tự chủ với những gì `AGENTS.md` giữ cho chủ sản phẩm: chi tiêu, dữ liệu, pháp lý, tác động bên ngoài, phát hành, nghiệm thu nghiệp vụ và quyết định thương mại. Danh sách ở mục 11.
 - Lượt gọi mô hình địa phương đã ghim (loopback, phí provider bằng 0) nằm trong phạm vi kiểm thử chức năng. Lệnh dừng riêng của PO ngày 11/12 cho nhiệm vụ truy nguồn đã được thay bằng ủy quyền này; nếu chủ dự án nói khác thì dừng ngay hạng mục AD-01.
 - "Xong" với vòng tự động nghĩa là mọi hạng mục nhóm A đã DONE hoặc đã ghi rõ lý do bị chặn. Nó không nghĩa là sản phẩm được nghiệm thu hay được phép chạy production.
@@ -17,7 +17,7 @@ Cách hiểu đang áp dụng (ghi rõ để chủ dự án phản đối đư�
 
 | Thứ | Nơi |
 |---|---|
-| Bản sao làm việc | `C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main` — nhánh `auto-dev`, tiếp nối thẳng `main` tại `86e2d924b5d31c472715f380d1c4c41f120b0c6b`. Không push. |
+| Bản sao làm việc | `C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main` — nhánh `main`, nhánh duy nhất, dẫn trực tiếp từ `86e2d924b5d31c472715f380d1c4c41f120b0c6b`. Chưa đẩy lên GitHub cho đến khi chủ dự án yêu cầu. |
 | Checkout tham chiếu | `C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-MAIN-INTEGRATION` — chỉ đọc, thuộc tài khoản khác, không ghi vào đây. |
 | Thư mục ngoài repo | `C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\`: `lab\auto.env`, `lab\RUN.lock`, `evidence\<mã hạng mục>\`, `logs\`. |
 | Interpreter đã ghim | `C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-MAIN-RUNTIME-QUAL\python\python.exe` (CPython 3.12.16, 33 gói khớp `requirements-registry.txt`). |
@@ -36,7 +36,7 @@ set -a; . "$W/lab/auto.env"; set +a; export AMC_TEST_PG=1 PYTHONPATH=.
 
 ## 3. Giới hạn cứng
 
-1. Không push, không sửa checkout tham chiếu, không đổi cấu hình git toàn cục của máy.
+1. Mọi commit nằm trên `main`; không tạo nhánh khác. Không push, không sửa checkout tham chiếu, không đổi cấu hình git toàn cục của máy.
 2. Không đụng production, tài khoản quảng cáo hay mạng xã hội của bên thứ ba, dữ liệu cá nhân thật, tài khoản thanh toán, chi tiêu. Ghi ra bên ngoài (đăng, gửi email, quảng cáo, xóa) giữ nguyên trạng thái từ chối cứng.
 3. Không làm yếu cơ chế an toàn: cấm tự duyệt, QA theo revision và digest, RLS, hàng rào ghi của writer, hạn mức danh tính, phiên thiết bị, khóa runtime. Không xóa hay nới phép thử âm để bộ test xanh.
 4. Không sửa các nguồn đóng băng ở mục 6, không phát hành adapter hay manifest mới, không đổi nhãn `specification_only` của vai trò và workflow trong `catalog/`.
@@ -69,7 +69,7 @@ Thang L0 đặc tả → L1 có mã → L2 kiểm kỹ thuật → L3 tích hợ
    - Thay đổi giao diện: chạy hoặc viết test trình duyệt, chụp ảnh 1440 px (chuột) và 390 px (cảm ứng mô phỏng) vào `$W/evidence/<mã>/`, giao diện sáng và tối.
    - Toàn bộ bộ mặc định `"$PY" -m pytest -q -p no:cacheprovider` (không có `AMC_TEST_PG`): không thất bại, số đạt không ít hơn số ghi ở mục 9.
    - Sửa tệp dưới `app/`, `migrations/`, `catalog/` hoặc hai tệp requirements: `auto_runtime_lock.py check`. `APPROVABLE` thì `append --reason "<thay đổi>"`; `REFUSED` thì hoàn nguyên phần làm thay đổi adapter. Ghi fingerprint vào mục 9 trong cùng commit.
-6. **Lưu.** Commit cục bộ trên `auto-dev`, thông điệp ngắn nêu hành vi. Chưa xong thì dừng ở trạng thái nhất quán: hoặc commit phần không làm bộ test đỏ, hoặc hoàn nguyên và ghi bước đã làm trong phiếu.
+6. **Lưu.** Commit cục bộ trên `main`, thông điệp ngắn nêu hành vi. Chưa xong thì dừng ở trạng thái nhất quán: hoặc commit phần không làm bộ test đỏ, hoặc hoàn nguyên và ghi bước đã làm trong phiếu.
 7. **Ghi sổ.** Cập nhật mục 7, 8, 9. Hạng mục DONE cần: tóm tắt, câu lệnh, số test, giới hạn, và mục "Thách thức dành cho người phản biện".
 8. **Nhả khóa.** `"$PY" scripts/auto_lab.py run-end --env-file "$W/lab/auto.env"`. Kết thúc bằng báo cáo tiếng Việt: hạng mục, commit, test, việc kế.
 
@@ -131,7 +131,7 @@ Mỗi hạng mục khi bắt đầu có một bảng đủ 15 trường theo `AG
 | 2. Background | Đã chứng minh `tests/browser_strategy_provenance.py`: kế hoạch v1 → brief → manifest → phiếu xếp việc → run `queued` trên PostgreSQL, ở 1440 và 390. Chưa có tài liệu vì `WF-03/research-strategy-draft@3` không có adapter tất định; `deliverable_id` chỉ xuất hiện sau khi worker gọi mô hình. |
 | 3. Business objective | Người phụ trách Strategy nhận được một tài liệu do đúng kế hoạch đã duyệt giao tạo, để thử bước "brief và nguồn → hồ sơ cho Strategy" của luồng Mộc. |
 | 4. Canonical references | [Lộ trình](AMC-ROADMAP.md) mục "Điểm tiếp tục"; [PLANNER](campaign-engine/PLANNER.md); `tests/campaign_planner_journey.py`; job `workforce-model` trong `.github/workflows/ci.yml`; [ADR-005](ADR-005-AI-WORKFORCE.md). |
-| 5. Current baseline commit | `auto-dev` tại commit ghi sổ này (xem `git log -1`), tiếp nối `main` `86e2d924b5d31c472715f380d1c4c41f120b0c6b`. |
+| 5. Current baseline commit | `main` tại commit ghi sổ này (xem `git log -1`), sau `86e2d924b5d31c472715f380d1c4c41f120b0c6b`. |
 | 6. Scope | Dùng `scripts/auto_lab.py model-up`; cấp LOGIN pool và route trên database lab bằng script sẵn có; chạy worker cho run đã xếp hàng; thu ID tài liệu, checkpoint, usage. Mở rộng `browser_strategy_provenance.py` hoặc thêm tệp test kế bên. |
 | 7. Non-scope | QA và chia sẻ (AD-02); sửa prompt, adapter, manifest; mô hình khác; provider trả phí; chạy trên môi trường thật. |
 | 8. Functional requirements | Run chuyển từ `queued` sang có tài liệu `awaiting_qa`; `campaign_commission` và `c3_manifest` trên run không đổi; journal ghi từng lần gọi. |
@@ -145,7 +145,7 @@ Mỗi hạng mục khi bắt đầu có một bảng đủ 15 trường theo `AG
 
 ## 9. Bản ghi fingerprint runtime và số đo nền
 
-Chỉ ghi fingerprint do `auto_runtime_lock.py append` in ra. Khi chủ dự án gộp `auto-dev` vào `main`, cần kiểm định lại đúng cây gộp như đã làm ngày 10/12/2026.
+Chỉ ghi fingerprint do `auto_runtime_lock.py append` in ra. Trước khi cập nhật `main` lên GitHub, cần kiểm định lại đúng cây đó như đã làm ngày 10/12/2026.
 
 | Lần | Commit | Interpreter | Fingerprint | Lý do |
 |---|---|---|---|---|
@@ -156,7 +156,7 @@ Số đo nền trên cây sạch tại `86e2d924`:
 | Bộ test | Kết quả |
 |---|---|
 | Mặc định (SQLite), cả hai interpreter | 576 đạt, 333 bỏ qua, 43 subtest đạt; 322,34 s trên 3.12.16 |
-| Mặc định (SQLite) trên `auto-dev` sau khi thêm `tests/test_auto_tooling.py` — sàn cho mọi lượt chạy | 594 đạt, 333 bỏ qua, 43 subtest đạt; 382,49 s trên 3.12.16 |
+| Mặc định (SQLite) trên `main` sau khi thêm `tests/test_auto_tooling.py` — sàn cho mọi lượt chạy | 594 đạt, 333 bỏ qua, 43 subtest đạt; 382,49 s trên 3.12.16 |
 | Trình duyệt `tests/browser_strategy_provenance.py` với PostgreSQL | 3 đạt (1440 chuột, 390 cảm ứng, SQLite từ chối); bằng chứng ở `$W/evidence/browser` và `$W/evidence/lab-check` |
 
 ## 10. Nhật ký lượt chạy
@@ -165,7 +165,7 @@ Ghi thêm dòng mới nhất ở trên: ngày giờ, mã, kết quả, commit, t
 
 | Lượt | Hạng mục | Kết quả | Commit | Test | Việc kế |
 |---|---|---|---|---|---|
-| 2026-12-11 | AD-00 | Dựng nền: nhánh `auto-dev`, `scripts/auto_runtime_lock.py` (thử đủ nhánh duyệt và từ chối trên bản sao vứt đi), `scripts/auto_lab.py` (PostgreSQL tạm, migration, publish, máy chủ mô hình, khóa lượt chạy), `tests/test_auto_tooling.py`, sổ này. Kiểm provenance chạy lại trên lab: 3 đạt. | `6ebd0e9`, `78a2afc`, `c9dfe8a` | ruff sạch; bộ mặc định 594 đạt, 333 bỏ qua, 43 subtest | AD-01 |
+| 2026-12-11 | AD-00 | Dựng nền: `scripts/auto_runtime_lock.py` (thử đủ nhánh duyệt và từ chối trên bản sao vứt đi), `scripts/auto_lab.py` (PostgreSQL tạm, migration, publish, máy chủ mô hình, khóa lượt chạy), `tests/test_auto_tooling.py`, sổ này. Kiểm provenance chạy lại trên lab: 3 đạt. Chủ dự án yêu cầu mọi thứ trên `main`; nhánh phụ đã gộp vào `main` và xoá. | `6ebd0e9`, `78a2afc`, `c9dfe8a`, `9670899` | ruff sạch; bộ mặc định 594 đạt, 333 bỏ qua, 43 subtest | AD-01 |
 
 ## 11. Quyết định thuộc chủ dự án
 
@@ -173,7 +173,7 @@ Không tự làm; chỉ chuẩn bị tài liệu và phép thử để chủ d�
 
 | Việc | Vì sao thuộc chủ dự án | AMC đã chuẩn bị |
 |---|---|---|
-| Gộp `auto-dev` vào `main`, push, cập nhật GitHub | `AGENTS.md`: người bảo trì được ủy quyền mới merge; cần kiểm định lại fingerprint của cây gộp | Nhánh tuyến tính, sổ này |
+| Đẩy `main` lên GitHub | `AGENTS.md`: người bảo trì được ủy quyền mới cập nhật `main`; cần kiểm định lại fingerprint của đúng cây đó | Lịch sử tuyến tính trên `main`, sổ này |
 | Chọn mô hình mạnh hơn, phần cứng, ngân sách mô hình cho production | Chi tiêu và chất lượng đầu ra | Đo của model trình diễn ở giai đoạn 1 |
 | Đầu nối thật: OAuth, đăng bài, quảng cáo, email, CRM | Quyền nền tảng, chi tiêu, tác động bên ngoài | Thiết kế và phép thử ở sandbox; ghi ngoài vẫn bị từ chối |
 | Thanh toán: PSP, hóa đơn, thuế | Tài chính, pháp lý | AD-08 chỉ làm entitlement trong sandbox |
