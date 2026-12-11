@@ -13,6 +13,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
+from playwright.sync_api import expect, sync_playwright
 
 from agency_fixtures import account
 from app import c3_assets, c3_customer_assets
@@ -179,3 +180,55 @@ def test_unreviewed_strategy_document_stays_with_staff(api):
     commission = trace["commission"]
     assert (trace["deliverable_id"], commission["plan_id"], commission["revision"], commission["duration_days"]) == (document["id"], active["id"], 1, 14)
     assert (pending["revision"], pending["duration_days"], pending["status"]) == (2, 21, "proposed")
+    origin = str(api.base_url).rstrip("/")
+
+    # The customer opens the shared document in the browser, by keyboard, and again after a reload. The staff
+    # sentences of the same document never appear on the customer's page; the buyer action label and the channel
+    # name are shared with the customer edition, so they prove nothing.
+    shared_values = {str(value) for group in customer_groups for value in edition[group].values()}
+    staff_text = [" ".join(str(value).split()) for group in GROUPS for value in edition[group].values()
+                  if str(value) not in shared_values and len(str(value).split()) > 1]
+    reads, errors = {}, []
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=os.getenv("AMC_BROWSER_EXECUTABLE") or None)
+        for width in (1440, 390):
+            touch = width == 390
+            page = browser.new_page(viewport={"width": width, "height": 844 if touch else 900}, is_mobile=touch, has_touch=touch,
+                                    color_scheme="dark", reduced_motion="reduce")
+            page.on("pageerror", lambda error: errors.append(str(error)))
+            pane = page.locator("#review-panel")
+            item = pane.get_by_role("button", name=review["title"] + " · v1 · Chờ khách duyệt")
+
+            def sign_in():
+                form = page.locator("#login-form")
+                form.get_by_label("Email").fill(recipient["email"])
+                form.get_by_label("Mật khẩu").fill(recipient["password"])
+                (form.get_by_role("button").tap() if touch else form.get_by_role("button").click())
+
+            def open_shared(stage):
+                expect(page.locator("#workspace")).to_be_visible()
+                page.evaluate("location.hash='/reviews'")
+                expect(item).to_be_visible()
+                item.focus()
+                page.keyboard.press("Enter")
+                expect(pane.locator("pre")).to_have_text(review["preview"])
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                reads[stage] = " ".join(pane.inner_text().split())
+                for theme in ("light", "dark"):
+                    page.emulate_media(color_scheme=theme)
+                    expect(page.locator("html")).to_have_attribute("data-theme", theme)
+                    if folder:
+                        (folder / "recipient").mkdir(parents=True, exist_ok=True)
+                        page.screenshot(path=str(folder / "recipient" / f"{stage}-{width}-{theme}.png"))
+
+            page.goto(origin + "/?workspace=" + owner["tenant"])
+            sign_in()
+            open_shared("opened")
+            page.reload()
+            sign_in()
+            open_shared("reloaded")
+            page.close()
+        browser.close()
+    save(folder, "recipient-page.json", {"title": review["title"], "reads": reads, "page_errors": errors})
+    assert not errors, errors
+    assert set(reads) == {"opened", "reloaded"} and all(text not in reads["reloaded"] for text in staff_text)
