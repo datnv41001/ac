@@ -1,8 +1,10 @@
-"""What a commissioned Strategy run leaves for staff and for the customer before any review.
+"""The commissioned Strategy document reaches the customer only through revisions that independent QA has signed.
 
-Continues browser_strategy_model_return.py. The worker's document is opened in Marketing Studio and in the
-customer's review list: the specialist text sits in the staff bundle, nothing reaches the customer before
-independent QA, and sharing is refused. Editing, signoff, QA and sharing are the next steps of AD-02.
+Continues browser_strategy_model_return.py. After the run the specialist text sits in the staff bundle and nothing
+reaches the customer (sharing is refused). The editor replaces the failing text with the Studio's own suggestions, an
+independent reviewer signs every group of that revision, QA approves it, and sharing still waits for the customer
+edition. With the customer edition signed and approved, sharing hands the customer one pending review whose digest is
+the approved one. The recipient's page after a reload is the remaining step of AD-02.
 """
 import json
 import os
@@ -13,7 +15,7 @@ from pathlib import Path
 import pytest
 
 from agency_fixtures import account
-from app import c3_assets
+from app import c3_assets, c3_customer_assets
 from browser_strategy_model_return import ROOT, PlanLab, drive, model_facts
 from browser_strategy_provenance import campaign_with_waiting_document, commission_path, production, save, studio
 from browser_workspace_journey import setup_approved_plan
@@ -87,3 +89,93 @@ def test_unreviewed_strategy_document_stays_with_staff(api):
     waiting = {name: accepted(api.get(base + "/deliverables/" + doc["id"], headers=owner["headers"]))["status"]
                for name, doc in (("hand_made_same_campaign", hand_made), ("same_title_other_campaign", same_title))}
     assert set(waiting.values()) == {"submitted"}
+
+    # The editor keeps this document but replaces the model's failing text with the Studio's own suggestions
+    # for the approved facts, then submits the new revision.
+    groups = {group: view["suggestions"][group] for group in GROUPS}
+    edited = accepted(api.patch(path + "/studio", headers=author["headers"], json={"expected_revision": view["revision"], "groups": groups}))
+    submitted = accepted(api.post(path + "/submit", headers=author["headers"]))
+    terms = {"expected_qa_revision": submitted["qa_revision"], "expected_content_digest": submitted["qa_evidence"]["content_digest"]}
+    owner_view = accepted(api.get(path + "/studio", headers=owner["headers"]))
+    save(folder, "edited.json", {
+        "revision_before": view["revision"], "edited": {key: edited[key] for key in ("revision", "status", "approvals", "quality_issues", "groups")},
+        "submitted": {key: submitted.get(key) for key in ("id", "status", "qa_revision")}, "terms": terms,
+        "asset_digests": owner_view["asset_digests"],
+        "findings": [{key: row.get(key) for key in ("field", "outcome", "reason")} for row in owner_view["findings"]],
+        "replaced": sorted(f"{group}.{field}" for group in GROUPS for field in groups[group] if groups[group][field] != view["groups"][group][field]),
+    })
+    assert (edited["revision"], edited["status"], edited["approvals"]) == (view["revision"] + 1, "draft", {}) and not edited["quality_issues"], edited["quality_issues"]
+    assert (submitted["status"], submitted["qa_revision"]) == ("submitted", edited["revision"])
+
+    def sign(group, revision, asset_digest, actor=owner):
+        return api.post(path + "/studio/approvals", headers=actor["headers"], json={
+            "group": group, "expected_revision": revision, "expected_asset_digest": asset_digest,
+            "note": "Đối chiếu từng trường với đề xuất của Studio cho dữ kiện đã duyệt.",
+        })
+
+    # Signoff is bound to one submitted revision and its asset digests: stale, altered or self-review is refused.
+    note = {"group": "research", "expected_revision": edited["revision"], "expected_asset_digest": owner_view["asset_digests"]["research"]}
+    refused = {
+        "stale_revision": sign("research", view["revision"], view["asset_digests"]["research"]).status_code,
+        "other_digest": sign("research", edited["revision"], "0" * 64).status_code,
+        "editor_signs": api.post(path + "/studio/approvals", headers=author["headers"], json=note | {"note": "Bi tập không được tự ký bản của mình."}).status_code,
+    }
+    assert refused["stale_revision"] == refused["other_digest"] == 412 and refused["editor_signs"] in (403, 404), refused
+    signed = {}
+    for group in sorted(GROUPS):
+        signed = accepted(sign(group, edited["revision"], owner_view["asset_digests"][group]))
+    save(folder, "signoffs.json", {"refused": refused, "approvals": signed["approvals"]})
+    assert set(signed["approvals"]) == GROUPS and {row["actor"] for row in signed["approvals"].values()} == {owner["id"]}
+
+    # QA approval needs every signature and binds the approved revision and digest.
+    approved = api.post(path + "/review", headers=owner["headers"], json=terms | {"decision": "approved", "note": "Đã đối chiếu bản sửa với dữ kiện đã duyệt."})
+    save(folder, "qa-approval.json", {"http": approved.status_code, "response": approved.json(), **terms})
+    assert approved.is_success, approved.text()
+    assert approved.json()["status"] == "approved"
+    expires = (datetime.now(timezone.utc) + timedelta(days=7)).isoformat()
+    stale = api.post(path + "/share", headers=owner["headers"], json={"expires_at": expires, "expected_qa_revision": view["revision"], "expected_content_digest": terms["expected_content_digest"]})
+    gate = api.post(path + "/share", headers=owner["headers"], json=terms | {"expires_at": expires})
+    save(folder, "share-after-qa.json", {"stale_http": stale.status_code, "http": gate.status_code, "response": gate.json(), **terms})
+    assert stale.status_code == 412, stale.text()
+    assert gate.status_code == 409 and "customer asset edition" in gate.json()["detail"], gate.text()
+    assert customer_sees() == []
+
+    # The customer edition is what may leave the agency: the editor adds the two customer groups and submits again.
+    customer_groups = {"client_strategy", "client_measurement"}
+    edition = {group: view["suggestions"][group] for group in GROUPS | customer_groups}
+    customer = accepted(api.patch(path + "/studio", headers=author["headers"], json={"expected_revision": edited["revision"], "groups": edition, "delivery_version": c3_customer_assets.VERSION}))
+    resubmitted = accepted(api.post(path + "/submit", headers=author["headers"]))
+    final = {"expected_qa_revision": resubmitted["qa_revision"], "expected_content_digest": resubmitted["qa_evidence"]["content_digest"]}
+    owner_view = accepted(api.get(path + "/studio", headers=owner["headers"]))
+    save(folder, "customer-edition.json", {
+        "revision": customer["revision"], "status": customer["status"], "delivery_version": customer["delivery_version"], "preview": customer["preview"],
+        "quality_issues": customer["quality_issues"], "findings": [{key: row.get(key) for key in ("field", "outcome", "reason")} for row in owner_view["findings"]],
+        "terms": final,
+    })
+    assert (customer["revision"], customer["status"], set(customer["groups"])) == (edited["revision"] + 1, "draft", GROUPS | customer_groups)
+    assert not customer["quality_issues"] and not customer["approvals"]
+    approvals = {}
+    for group in sorted(customer["groups"]):
+        approvals = accepted(sign(group, final["expected_qa_revision"], owner_view["asset_digests"][group]))["approvals"]
+    assert set(approvals) == GROUPS | customer_groups
+    approved = api.post(path + "/review", headers=owner["headers"], json=final | {"decision": "approved", "note": "Đã đối chiếu bản cho khách với dữ kiện đã duyệt."})
+    assert approved.is_success and approved.json()["status"] == "approved", approved.text()
+    shared = api.post(path + "/share", headers=owner["headers"], json=final | {"expires_at": expires})
+    save(folder, "shared.json", {"http": shared.status_code, "response": shared.json(), "approvals": approvals, **final})
+    assert shared.status_code == 201, shared.text()
+    review = shared.json()
+    assert (review["deliverable_id"], review["digest"], review["title"], review["preview"]) == (
+        document["id"], final["expected_content_digest"], customer["preview"]["title"], customer["preview"]["body"])
+    # The customer now holds exactly one pending review, carrying the digest QA approved; the hand-made and same-title
+    # documents of this tenant are not in it.
+    inbox = customer_sees()
+    save(folder, "recipient-inbox.json", {"inbox": inbox, "opened": accepted(api.get(base + "/reviews/" + review["id"], headers=recipient["headers"]))})
+    assert [(row["id"], row["digest"], row["version"], row["status"]) for row in inbox] == [(review["id"], final["expected_content_digest"], 1, "pending")]
+    opened = accepted(api.get(base + "/reviews/" + review["id"], headers=recipient["headers"]))
+    assert (opened["digest"], opened["title"], opened["preview"], opened["status"]) == (review["digest"], review["title"], review["preview"], "pending")
+    assert len(customer_sees()) == 1 and accepted(api.get(base + "/reviews", headers=owner["headers"]))[0]["id"] == review["id"]
+    # What the customer holds traces back to the run and to the approved plan revision 1, never to the pending revision 2.
+    trace = next(item for item in production(api, owner, base, hanoi, active)["runs"] if item["id"] == run["id"])
+    commission = trace["commission"]
+    assert (trace["deliverable_id"], commission["plan_id"], commission["revision"], commission["duration_days"]) == (document["id"], active["id"], 1, 14)
+    assert (pending["revision"], pending["duration_days"], pending["status"]) == (2, 21, "proposed")
