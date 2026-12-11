@@ -61,6 +61,10 @@ Phép đối chứng của lượt 23 (đã hoàn nguyên): gỡ so khớp tenan
 
 Phép đối chứng của lượt 24 (đã hoàn nguyên): bỏ điều kiện tenant của chiến dịch ở tác vụ nội bộ thì phép thử đó đỏ (1/1); bỏ `user.id` khỏi khóa workspace thì phép thử đó đỏ (1/1). Đọc mã về `request_id`: là khóa bấm trùng có phạm vi ở `app/identity.py` (người dùng + khóa), `app/campaign_operations.py` và `app/campaign_role_desk.py` (chiến dịch + khóa), `app/production_studios.py` (phạm vi + khóa); cách dùng ở `app/storyboard_distribution.py` chưa đọc. Dòng 3 sau lượt 24: 10/24 thao tác có phép thử quét, 1 ghi là không áp dụng, còn 13 thao tác: tri thức, không gian nghiệp vụ, dẫn chứng nội dung, bàn giao Studio, kế hoạch của engine, điều phối sandbox, phân phối storyboard và các lượt thăm, nộp bài.
 
+| 25 | `8b83601` | 8 | `tests/test_error_response_hygiene.py::test_bound_values_stay_out_of_database_error_text` (một phép thử theo hai nhánh; nhánh SQLite chỉ đọc cấu hình engine) | đạt | đạt | Văn bản lỗi cơ sở dữ liệu không mang giá trị đã truyền vào câu lệnh: đỏ trước khi sửa ở cả hai nhánh (`$W/logs/AD-05e-red-sqlite.log`, `AD-05e-red-postgres.log`), xanh sau khi sửa; sửa: `hide_parameters=True` khi tạo engine ở `app/database.py` |
+
+Lượt 25: phần (b) còn thiếu của dòng 8 (dòng log của server khi lỗi cơ sở dữ liệu) đã sửa và có phép thử. Còn thiếu của dòng 8: (a) các router ngoài `app/main.py`; (c) phản hồi 422 của route ngoài xác thực.
+
 ## Kiểm lại
 
 Mỗi `tệp::hàm` ở trên do script đối chiếu với mã nguồn lúc lập; để kiểm lại sau khi mã đổi: liệt kê lại các hàm `test_*` của tệp được dẫn và tìm tên hàm. Khi AD-05 thêm phép thử thì cập nhật ma trận ở đây, ghi thêm dòng mới thay vì sửa dòng cũ, và nêu lượt cùng commit.

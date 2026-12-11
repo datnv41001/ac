@@ -48,3 +48,6 @@ Bài học do chính vòng tự động ghi lại sau khi trả giá bằng th�
 41. Kiểm kê theo hậu tố `id` bắt cả khóa bấm trùng (`request_id`), không chỉ mã đối tượng; khi đọc một kiểm kê như vậy phải tách hai loại ra trước khi đếm việc còn lại.
 
 42. Một giả định về mã trạng thái phải đọc từ mã trước khi viết vào phép thử: tôi giả định người ngoài tenant nhận 403 ở điểm thêm thành viên, sản phẩm trả 404 để giấu sự tồn tại của tenant; viết sai giả định làm phép thử đỏ một lần vì lý do không phải lỗi sản phẩm.
+
+43. Một phát hiện mà vòng tự động sửa được trong khoảng mười dòng thì sửa ở lượt kế tiếp, không để nằm trong danh sách: lỗi engine không ẩn tham số trong văn bản lỗi đã được ghi ở lượt 21 và chỉ sửa ở lượt 25.
+44. Chạy `git add` trong một lệnh riêng ngay trước `git status --short` và commit: hai lần thêm tệp khóa runtime cùng các tệp khác ngay sau một lệnh có heredoc, Git báo không tìm thấy đường dẫn dù tệp đang theo dõi và đã sửa; thêm riêng thì được.
