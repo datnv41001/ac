@@ -42,3 +42,7 @@ Bài học do chính vòng tự động ghi lại sau khi trả giá bằng th�
 
 37. Mỗi đột biến cho phép đối chứng nên chạy riêng: gộp hai đột biến làm bốn biến thể đỏ vì tác dụng phụ của đột biến thứ hai (trường `tenant_id` trong mô hình làm yêu cầu tạo nhãn hiệu lỗi 500), che mất việc biến thể nào đỏ vì lý do gì.
 38. Để kiểm kê route và mô hình thân yêu cầu, đọc `app.openapi()` thay vì đối tượng route: ở FastAPI 0.165 thuộc tính `body_params` không còn cho biết kiểu mô hình qua `type_` hay `type`.
+
+39. Một phép thử đỏ đơn lẻ trong bộ mặc định phải được tái hiện và giải thích trước khi gọi là nhiễu hay hồi quy: chạy lẻ nhiều lần, chạy lại toàn bộ, rồi đọc cơ chế (lượt 23: đồng hồ 15,6 ms một bước và sắp theo UUID).
+40. Một script đột biến từ chối khi chuỗi cần gỡ xuất hiện hai lần trong tệp (đúng), nhưng lần chạy pytest ngay sau đó là lần chạy trên mã nguyên vẹn: xóa log của lần chạy đó ngay để không nhầm nó với kết quả đột biến, rồi gắn đột biến lại theo ngữ cảnh duy nhất.
+41. Kiểm kê theo hậu tố `id` bắt cả khóa bấm trùng (`request_id`), không chỉ mã đối tượng; khi đọc một kiểm kê như vậy phải tách hai loại ra trước khi đếm việc còn lại.
