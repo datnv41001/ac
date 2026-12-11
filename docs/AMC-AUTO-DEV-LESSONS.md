@@ -39,3 +39,6 @@ Bài học do chính vòng tự động ghi lại sau khi trả giá bằng th�
 
 35. Một phép thử âm giữ nghiêm ngặt điều bị cấm; một hiện tượng kèm theo (kết nối bị ngắt ở server thật) thì đo, ghi thành hạng mục riêng và cho phép thử chấp nhận nó như một câu trả lời không lộ gì, thay vì đánh dấu xfail hay bỏ nhánh cơ sở dữ liệu.
 36. Trước khi tin một phép thử âm mới xanh, gắn tạm một cơ chế vi phạm rồi chạy lại: phép thử phải đỏ, và hoàn nguyên tạm thời đó trước khi đi tiếp (lượt 21: bộ xử lý 500 echo văn bản exception làm 6/6 biến thể của phép thử đó đỏ).
+
+37. Mỗi đột biến cho phép đối chứng nên chạy riêng: gộp hai đột biến làm bốn biến thể đỏ vì tác dụng phụ của đột biến thứ hai (trường `tenant_id` trong mô hình làm yêu cầu tạo nhãn hiệu lỗi 500), che mất việc biến thể nào đỏ vì lý do gì.
+38. Để kiểm kê route và mô hình thân yêu cầu, đọc `app.openapi()` thay vì đối tượng route: ở FastAPI 0.165 thuộc tính `body_params` không còn cho biết kiểu mô hình qua `type_` hay `type`.
