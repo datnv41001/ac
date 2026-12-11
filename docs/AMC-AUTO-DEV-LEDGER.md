@@ -11,8 +11,8 @@ Khôi phục nhanh từ bảng này; mỗi lượt có tiến triển cập nh�
 | Mục | Giá trị |
 |---|---|
 | HEAD của `main` | Đối chiếu bằng `git log -5 --oneline`; commit gần nhất ghi ở dòng mới nhất của lưu trữ phần A |
-| Milestone | M1 đã chốt ở L3 trong lab lúc 18:50 ngày 11/12/2026 (báo cáo tám câu ở lưu trữ phần A). Việc còn lại của luồng M1: AD-39, AD-40, AD-42, AD-44, AD-45. Hiện tại M2 · năng lực AI: `AD-25` → `AD-34` → `AD-35` → `AD-36` (mục 9) |
-| Hạng mục đang làm | Không có hạng mục `IN_PROGRESS`. Lượt này chốt M1 ở L3: bộ mặc định có nhánh PostgreSQL đầy đủ trên cây có sửa AD-43 cho 944 đạt, 3 lỗi, 2 bỏ qua, 43 subtest đạt (2556,57 s; 16:00:28 đến 16:43:12); ba phép thử còn lỗi là phép thử chạy mã của revision lịch sử (AD-44, còn mở). AD-45 mới ghi hệ quả triển khai của lược đồ 27 |
+| Milestone | M1 đã chốt ở L3 trong lab (báo cáo tám câu ở lưu trữ phần A). Hiện tại M2 · năng lực AI: `AD-25` → `AD-34` → `AD-35` → `AD-36` (mục 9) |
+| Hạng mục đang làm | `AD-25` (IN_PROGRESS, mở lúc 19:04): đo độ ổn định của WF-03 trên cùng một nội dung brief, năm lần chạy, giữ mọi lần trả về đầu. Review quản trị sau 8 lượt đã ghi ở lưu trữ phần A ở đầu lượt này |
 | Việc kế | Lượt kế là lượt đầu sau lượt có tiến triển thứ 8 nên bắt đầu bằng review quản trị theo mục 5, ghi kết luận vào lưu trữ phần A rồi đặt lại bộ đếm «từ review 8». Sau review: AD-25, lập phiếu 15 trường ở mục 8 và ghi ngân sách mô hình vào phiếu trước khi gọi; đo độ ổn định của WF-03 trên cùng một brief (ít nhất ba lượt chạy, giữ first return); tỉ lệ hoàn thành, token, độ trễ, tỉ lệ bản phải sửa, so với đề xuất tất định của Studio. Kế thừa: AD-44 (chạy lại ba phép thử với bản sao đã nới cổng trên một cơ sở dữ liệu trống ở lược đồ 27 để tách nguyên nhân môi trường khỏi mã); phép thử âm ở cấp SQL cho chính sách (AD-04, AD-05); `tests/check_*` với lược đồ 27 (AD-41) |
 | Lượt trước | Lượt định kỳ 2026-12-11, 15:53 đến 18:50: chốt M1 ở L3. Bộ PostgreSQL đầy đủ trên cây có sửa AD-43: 944 đạt, 3 lỗi, 2 bỏ qua, 43 subtest đạt (2556,57 s; 16:00:28 đến 16:43:12); ba phép thử còn lỗi là AD-44. Thử nới cổng lược đồ trong bản sao giải nén của mã cũ: mã cũ khởi động được nhưng ba phép thử vẫn lỗi vì hai khác biệt chưa giải thích, nên hoàn nguyên và ghi lại. Viết báo cáo tám câu ở lưu trữ phần A; thêm AD-45. Không đổi mã; mọi thay đổi nằm trong commit ghi sổ của lượt này, HEAD trước lượt `f81be093`. Bộ test xong lúc 16:43:12, nhưng phiên kết thúc lượt khi nó còn chạy nền và chỉ được tiếp tục lúc 18:42, nên khóa bị giữ quá hai giờ. Không gọi mô hình; số khối `prompt eval time` trong nhật ký container mô hình trước và sau lượt đều là 33 |
 | Lịch | Đang bật (lần kiểm gần nhất 11/12/2026 lúc 16:02: lời gọi vẫn trùng khít với bản sao). Ba lượt định kỳ đầu có tiến triển đã điền đủ ba cột và kết luận ở lưu trữ phần F; tám lượt có tiến triển tính đến lượt này; năm lượt không có khóa (bốn BUSY, một BLOCKED); lượt kế bắt đầu bằng review 8 |
@@ -30,7 +30,7 @@ Khôi phục nhanh từ bảng này; mỗi lượt có tiến triển cập nh�
 | Trong đó có tiến triển | 8 | Không |
 | Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng | 0 | Không |
 | Lượt BUSY hoặc BLOCKED: không có khóa | 5 | Không |
-| Lượt có tiến triển từ review 8 gần nhất | 8 | Sau một lần review 8 |
+| Lượt có tiến triển từ review 8 gần nhất | 0 | Sau một lần review 8; review làm ở đầu lượt 18:57 ngày 11/12/2026 |
 | Lượt có tiến triển từ lần rà 32 gần nhất | 8 | Chỉ sau một lần rà 32; review 8 không đổi số này |
 
 Quy tắc cập nhật bộ đếm nằm ở mục 5, đoạn "Review quản trị". Lượt không có khóa không sửa sổ nên không tự cộng được: trước khi kết thúc nó thêm đúng một dòng vào `$W/logs/run-tally.log` (giờ, `BUSY` hoặc `BLOCKED`, mã hạng mục của khóa). Lượt kế tiếp có khóa đếm các dòng sau số đã ghi trong `$W/logs/run-tally.folded` (chưa có tệp thì tính từ đầu), cộng vào hai bộ đếm "không có khóa", rồi ghi số dòng đã cộng vào tệp đó.
@@ -154,7 +154,7 @@ Trạng thái: `OPEN` chưa làm · `IN_PROGRESS` đang làm · `DONE` · `BLOCK
 | AD-22 | 7 · Dọn mã chết và trùng lặp có bằng chứng | Không còn tham chiếu, bộ test không giảm số đạt | OPEN |
 | AD-23 | 7 · Hiệu năng truy vấn có đo trước và sau | Số đo và commit | OPEN |
 | AD-24 | 8 · Báo cáo sẵn sàng phát hành V1 cho chủ dự án | Ma trận 49/37/24 với mức L và cổng còn mở | OPEN |
-| AD-25 | 1 · Đo độ ổn định của WF-03 trên cùng một brief: ít nhất ba lượt chạy, giữ first return | Tỉ lệ hoàn thành, token, độ trễ, tỉ lệ bản phải sửa; không kết luận ổn định từ một lần | OPEN |
+| AD-25 | 1 · Đo độ ổn định của WF-03 trên cùng một brief: ít nhất ba lượt chạy, giữ first return | Tỉ lệ hoàn thành, token, độ trễ, tỉ lệ bản phải sửa; không kết luận ổn định từ một lần | IN_PROGRESS |
 | AD-26 | 6 · Kiểm kê 9 màn theo ba cấp người dùng: người phổ thông, chuyên gia, chủ doanh nghiệp | Bảng màn → cấp người dùng → gap; hạng mục sinh ra | OPEN |
 | AD-27 | 6 · Màn Tổng quan cho chủ doanh nghiệp: tiền chi, việc xong và đang làm, khách, doanh thu, rủi ro, việc cần quyết | Ô chưa có dữ liệu hiện "chưa đo"; kiểm 1440 px và 390 px | OPEN |
 | AD-28 | 6 · Tư vấn bằng ngôn ngữ tự nhiên: yêu cầu → hiểu mục tiêu → đề xuất → kế hoạch → nhiệm vụ | Đề xuất thiết kế dựa trên nghiên cứu Sales Advice; chưa triển khai khi chưa có phiếu | OPEN |
@@ -182,9 +182,7 @@ Module ở giai đoạn 3 làm theo đúng tín hiệu nghiệm thu ở [danh m�
 
 **Phụ thuộc.** AD-02 cần AD-01; AD-03 cần AD-02; AD-05 cần AD-04; AD-11 cần AD-10; AD-13 cần AD-12; AD-19 cần AD-06 đến AD-09; AD-25 cần AD-01; AD-27 cần AD-26; AD-30 và AD-31 dùng kết quả AD-10, AD-12; AD-21 cần AD-20; AD-35 cần AD-34; AD-36 cần AD-25 và AD-35; AD-37 cần AD-33. Lỗi bảo mật nghiêm trọng hoặc mất dữ liệu phát hiện ra thì xử lý trước mọi hạng mục. AD-41 cần một cơ sở dữ liệu tạm trong container lab, không dùng cơ sở dữ liệu chứa bằng chứng. AD-44 còn mở sau khi M1 chốt ở L3 (vốn định xong trước hoặc cùng lượt chốt); nên xong trước khi chuẩn bị phát hành. AD-45 nên được quyết trước khi chuẩn bị phát hành (AD-24).
 
-**Ghi chú khi rà điều lệ cho M1 (11/12/2026).** AD-04 đưa chính sách chèn `review_plan_context` của PostgreSQL vào ma trận phép thử âm ở cấp SQL (khối sai digest, thiếu trường, thừa khóa); AD-05 viết phép thử đó. AD-39, AD-40, AD-42 là việc còn thiếu của luồng truy nguồn và bàn giao; AD-41 là nợ kiểm tra nâng cấp từ lược đồ 27; AD-43 và AD-44 sinh ra từ lần chạy bộ PostgreSQL đầy đủ đầu tiên sau lược đồ 27.
-
-**Ghi chú khi chốt M1 (11/12/2026).** AD-04 đưa chính sách chèn `review_plan_context` của PostgreSQL vào ma trận phép thử âm ở cấp SQL (khối sai digest, thiếu trường, thừa khóa); AD-05 viết phép thử đó. AD-39, AD-40, AD-42 là việc còn thiếu của luồng truy nguồn và bàn giao; AD-41 là nợ kiểm tra nâng cấp; AD-43 và AD-44 sinh ra từ lần chạy bộ PostgreSQL đầy đủ đầu tiên sau lược đồ 27; AD-45 sinh ra khi tìm cách sửa AD-44.
+**Ghi chú khi rà điều lệ và khi chốt M1 (11/12/2026; hai đoạn ghi cách nhau một lượt được gộp ở review 8).** AD-04 đưa chính sách chèn `review_plan_context` của PostgreSQL vào ma trận phép thử âm ở cấp SQL (khối sai digest, thiếu trường, thừa khóa); AD-05 viết phép thử đó. AD-39, AD-40, AD-42 là việc còn thiếu của luồng truy nguồn và bàn giao; AD-41 là nợ kiểm tra nâng cấp; AD-43 và AD-44 sinh ra từ lần chạy bộ PostgreSQL đầy đủ đầu tiên sau lược đồ 27; AD-45 sinh ra khi tìm cách sửa AD-44.
 
 **Backlog động.** Hạng mục mới ghi thêm dòng vào bảng trên với mã kế tiếp, người nhận, tín hiệu xong và lý do nguồn gốc.
 
@@ -192,13 +190,35 @@ Module ở giai đoạn 3 làm theo đúng tín hiệu nghiệm thu ở [danh m�
 
 Mỗi hạng mục khi bắt đầu có một bảng đủ 15 trường theo `AGENTS.md`, kèm mức ưu tiên, phụ thuộc và rủi ro. Khi hạng mục đóng, chuyển phiếu sang lưu trữ phần E.
 
+### AD-25 · Đo độ ổn định của WF-03 trên cùng một nội dung brief
+
+Ưu tiên bậc 4, milestone M2. Cần AD-01 (đã xong). Rủi ro: mẫu nhỏ (năm lần) nên chỉ mô tả được, không ngoại suy; đo bằng model trình diễn nên không nói gì về model mạnh hơn.
+
+| Trường | Nội dung |
+|---|---|
+| 1. Task ID | AD-25. Khóa lượt lấy với mã `AD-25`. |
+| 2. Background | AD-01 và AD-02 cho thấy lần trả về của model trình diễn luôn cần sửa (một lỗi lặp trường, sáu câu bằng chứng chờ chuyên gia); mỗi lượt chỉ chạy một lần, trên một kế hoạch tổng hợp mới. Chưa có số đo độ ổn định. Sản phẩm gắn một brief với đúng một run: gửi lại yêu cầu cho cùng brief trả về run hiện hữu (`app/workforce.py`, hàm `queue`), nên mỗi lần chạy cần một bản sao của brief. |
+| 3. Business objective | Chủ dự án và người phụ trách Strategy biết trước khi tin đầu ra của WF-03: chạy lại cùng một nội dung brief thì bao nhiêu lần xong, tốn bao nhiêu token và thời gian, bao nhiêu bản phải sửa. Là số đo đầu vào cho AD-34, AD-35 và gói XD-02. |
+| 4. Canonical references | Mục 9 (AD-25); `tests/browser_strategy_model_return.py`; `tests/browser_strategy_qa_share.py`; [ADR-005](ADR-005-AI-WORKFORCE.md); `docs/evaluation/c3-product-v2/RESULTS.md` (kết quả 0/8 đã có); lưu trữ phần E (AD-01, AD-02). |
+| 5. Current baseline commit | `main` tại `2400eae5566aa643e1fa2a38283c55e369dfb1e7` (đầu lượt 18:57 ngày 11/12/2026). |
+| 6. Scope | Thêm phép thử hành trình `tests/browser_strategy_stability.py`: chạy WF-03 nhiều lần trên cùng nội dung brief (kế hoạch Hà Nội v1 của fixture), giữ mọi lần trả về đầu kể cả lỗi; ghi token, độ trễ từng lần gọi và cả run, băm thông điệp gửi vào mô hình, tín hiệu rà soát của sản phẩm (lỗi chất lượng, câu bằng chứng chưa giải quyết). Thêm hàm tóm tắt không đụng cơ sở dữ liệu ở `scripts/strategy_stability.py` và phép thử của nó trong bộ mặc định. Chạy năm lần (tiêu chí tối thiểu là ba). |
+| 7. Non-scope | Không sửa prompt, adapter, manifest, nguồn đóng băng; không đổi model; không sửa đầu ra; không QA, không chia sẻ; không kết luận về chất lượng nghề nghiệp; không đụng AD-34 đến AD-36. |
+| 8. Functional requirements | Mỗi lần chạy: run gắn với đúng kế hoạch đã duyệt (digest kế hoạch và manifest như AD-01); tệp `run-<số>.json` lưu trước mọi xác luận. Tóm tắt tính từ các tệp đó: tỉ lệ hoàn thành, token, độ trễ, tỉ lệ bản phải sửa theo rà soát của sản phẩm, số trường đồng nhất giữa các lần. Phép thử hành trình là dụng cụ đo: xanh nghĩa là phép đo lành lạnh, kết quả đo nằm ở tệp tóm tắt. |
+| 9. Technical constraints | Chỉ mô hình ghim qua loopback, một slot, phí nhà cung cấp 0. Ngân sách mô hình: 5 run × 3 lần gọi = 15 lần gọi; trần 18 lần gọi (6 run) để chịu một lần hao vì công cụ. Không chạy lại để lấy kết quả đẹp hơn. Đối chiếu bằng số khối `prompt eval time` trong nhật ký container mô hình trước và sau. Theo các lượt trước: khoảng 2 300 token vào, 300 token ra mỗi run. |
+| 10. Acceptance criteria | Ít nhất ba lượt chạy trên cùng nội dung brief có bằng chứng; băm thông điệp cho thấy các lần giống nhau ở mức nào; có số đo tỉ lệ hoàn thành, token, độ trễ, tỉ lệ bản phải sửa; mọi lần lỗi được giữ; không kết luận ổn định từ một lần chạy. |
+| 11. Test requirements | `ruff`; phép thử của hàm tóm tắt trong bộ mặc định (SQLite); phép thử hành trình chạy đích danh với lab và mô hình; bộ mặc định trên cây cuối: 0 lỗi, số đạt không dưới sàn. |
+| 12. Security requirements | Chỉ dữ liệu tổng hợp; LOGIN pool như AD-01; bằng chứng chỉ có id, digest, số đo và nội dung mô hình của fixture; không ghi bí mật. |
+| 13. Documentation requirements | Mục 0, 7, 8, 11, 12 của sổ; một dòng lưu trữ phần A; quyết định ở phần B nếu có. Không sửa Roadmap và Handoff trong hạng mục này. |
+| 14. Required evidence | `$W/evidence/AD-25/run-<số>.json`, `summary.json`; log `$W/logs/AD-25-*.log`; số khối mô hình trước và sau ở `$W/logs/AD-25-model-before.txt` và `AD-25-model-after.txt`. |
+| 15. Stop, rollback, handoff | Dừng khi mô hình không trả lời, khi cần quyền mới, hoặc khi hết trần 18 lần gọi. Hoàn nguyên bằng `git checkout`. Kết quả đưa vào AD-34, AD-35 và gói XD-02. |
+
 ### Chưa có phiếu đang mở
 
-Không có phiếu đang mở. AD-02, AD-03, AD-43, phiếu của lượt 14:39 và phiếu chốt M1 đã đóng; phiếu của chúng ở lưu trữ phần E. Lượt kế bắt đầu bằng review quản trị, rồi lập phiếu 15 trường cho AD-25 trước khi gọi mô hình.
+Không có phiếu nào khác đang mở ngoài phiếu AD-25 ở trên. AD-02, AD-03, AD-43, phiếu của lượt 14:39 và phiếu chốt M1 đã đóng; phiếu của chúng ở lưu trữ phần E.
 
 ## 9. Milestone hiện tại và tiêu chí
 
-**M1 · Luồng Mộc, bước truy nguồn và bàn giao tài liệu Strategy Hà Nội.** `AD-01` → `AD-02` → `AD-03`, rồi `AD-25`. Đây là việc hiện tại, không phải mục tiêu cố định của lịch. Xong hoặc bị chặn thì lượt sau xác định việc kế từ trạng thái toàn sản phẩm. Fixture Hà Nội và Mộc chỉ là một hành trình kiểm chứng đại diện; cái cần chứng minh là năng lực tổng quát.
+**M1 · Luồng Mộc, bước truy nguồn và bàn giao tài liệu Strategy Hà Nội (đã chốt ở L3 lúc 18:50 ngày 11/12/2026).** `AD-01` → `AD-02` → `AD-03`. Đây từng là việc hiện tại, không phải mục tiêu cố định của lịch; đã xong thì việc kế được xác định từ trạng thái toàn sản phẩm, là M2 ở dưới. Fixture Hà Nội và Mộc chỉ là một hành trình kiểm chứng đại diện; cái cần chứng minh là năng lực tổng quát.
 
 - AD-01: WF-03 thực sự dùng kế hoạch Hà Nội v1 đã duyệt (mục tiêu "Tăng yêu cầu báo giá tấm gỗ cho dự án phòng thu", thời hạn 14 ngày) để tạo tài liệu Strategy. Lưu campaign ID, plan ID, revision, run ID, deliverable ID, checkpoint và usage thực tế theo contract. Đã có first return hợp lệ thì dùng lại; không chạy lại chỉ để có kết quả đẹp hơn. Đạt ở lượt định kỳ 2026-12-11 lúc 11:43: ba lần gọi mô hình, 2 301 token vào, 329 token ra, phí nhà cung cấp 0; chi tiết ở lưu trữ phần E.
 - AD-02: QA đúng revision và digest của chính tài liệu vừa tạo. Bàn giao qua đường ứng dụng tới người nhận thử nghiệm trong lab. Sau tải lại, người nhận mở đúng tài liệu, thấy đúng mục tiêu và thời hạn 14 ngày của v1, truy ngược được tới v1. Kiểm riêng ba trường hợp dễ nhầm: v2 Hà Nội đang chờ duyệt với thời hạn 21 ngày; tài liệu Đà Nẵng trùng tên vẫn chờ QA; bản tạo tay không được nhận thay cho đầu ra của WF-03. Đạt ở lượt định kỳ 13:13 ngày 11/12/2026, mức L3 trong lab (`tests/browser_strategy_qa_share.py`: `1 passed in 29.13s` với PostgreSQL lab và mô hình ghim; `tests/test_review_plan_context.py` thuộc bộ mặc định). Chuỗi đã kiểm: chưa QA thì khách không thấy gì và chia sẻ bị từ chối 409 (12:19); sửa bản, ký độc lập, duyệt QA, bản cho khách, chia sẻ, khách nhận đúng digest đã duyệt (12:35); trang nhận mở bằng bàn phím ở 1440 px và 390 px, sáng và tối, trước và sau khi tải lại (12:57); khối «Kế hoạch đã duyệt» trong bản chia sẻ và trang nhận, thêm 820 px (13:13). Chi tiết và thách thức phản biện ở lưu trữ phần E.
@@ -218,7 +238,7 @@ Sau M2: M3 · bảo mật bắt buộc (`AD-04` → `AD-05`), rồi bốn module
 
 **Báo cáo khi đóng milestone.** Ghi ở lưu trữ phần A; chỉ trả lời bằng bằng chứng, chưa đo thì ghi "chưa đo". (1) Người dùng nào được hưởng lợi? (2) Họ có thể giao công việc gì cho AMC? (3) AMC thực hiện công việc đó như thế nào? (4) Đầu ra có sử dụng được không? (5) Có cần con người làm lại không? (6) Điều gì chưa được chứng minh? (7) Chi phí thực hiện là bao nhiêu? (8) Còn thiếu gì để khách hàng thực sự sử dụng?
 
-Đã có bằng chứng: plan v1 → brief → manifest → phiếu xếp việc → run (`tests/browser_strategy_provenance.py`); worker pool thực thi run trên mô hình ghim, ba checkpoint, tài liệu `submitted` (`tests/browser_strategy_model_return.py`); sửa bản, ký độc lập, duyệt QA, bản cho khách, chia sẻ, trang nhận của khách mang khối kế hoạch v1 (`tests/browser_strategy_qa_share.py`; `$W/evidence/AD-02/run6d-2026-12-11T1344`); chuỗi từ bản người nhận về kế hoạch được kiểm bằng công cụ (`scripts/provenance_chain.py`, 13 mắt xích khớp; `docs/AMC-STRATEGY-PROVENANCE-EVIDENCE.md`). Chưa có: báo cáo chốt milestone, đối chiếu điều lệ, đo độ ổn định (AD-25).
+Đã có bằng chứng: plan v1 → brief → manifest → phiếu xếp việc → run (`tests/browser_strategy_provenance.py`); worker pool thực thi run trên mô hình ghim, ba checkpoint, tài liệu `submitted` (`tests/browser_strategy_model_return.py`); sửa bản, ký độc lập, duyệt QA, bản cho khách, chia sẻ, trang nhận của khách mang khối kế hoạch v1 (`tests/browser_strategy_qa_share.py`; `$W/evidence/AD-02/run6d-2026-12-11T1344`); chuỗi từ bản người nhận về kế hoạch được kiểm bằng công cụ (`scripts/provenance_chain.py`, 13 mắt xích khớp; `docs/AMC-STRATEGY-PROVENANCE-EVIDENCE.md`); báo cáo chốt milestone và đối chiếu điều lệ (lưu trữ phần A). Chưa có: đo độ ổn định (AD-25, đang làm).
 
 ## 10. Việc thuộc chủ dự án
 

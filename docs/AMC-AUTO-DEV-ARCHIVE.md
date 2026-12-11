@@ -16,6 +16,28 @@ Lịch sử và bằng chứng dài hạn của vòng phát triển tự động
 
 Mới nhất ở trên. Một dòng cho mỗi lượt: giờ, mã, kết quả, commit, test, việc kế.
 
+**Review quản trị sau tám lượt có tiến triển · viết lúc 19:04 ngày 11/12/2026 ở đầu lượt AD-25 · do chính phiên làm việc tự viết, tự kiểm, chưa có người phản biện độc lập.**
+
+1. **Giá trị đã tạo.** (a) Một hành trình có đầu ra dùng được trong lab: tài liệu Strategy từ kế hoạch đã duyệt tới trang người nhận thử nghiệm, kiểm lại được bằng một câu lệnh (AD-01, AD-02, AD-03; L3). (b) Một hồi quy chia sẻ trên PostgreSQL được lộ ra và sửa (AD-43). (c) Nền vận hành của lịch: khóa lượt, sao lưu kèm diễn tập phục hồi, bộ đếm, gói quyết định, kiểm kê phép thử bỏ qua (AD-00, AD-33). Chưa tạo được: năng lực AI có bằng chứng (AI-qualified runtime 0; cả sáu trường do mô hình viết đều bị thay bằng đề xuất tất định trước khi QA) và giá trị cho người dùng thật.
+
+2. **Thời gian.** Tám lượt định kỳ có tiến triển dùng 259 phút tính theo giờ ghi ở bảng trên (đã trừ 127 phút phiên đứng yên của lượt 15:53); trung bình 32 phút một lượt, dài nhất 69, ngắn nhất 13; 5 lượt vượt mốc 20 phút của lời gọi. Ba dòng trước lịch (AD-00 và hai dòng AD-33) là làm việc cùng chủ dự án. Từ `86e2d924` tới `2400eae` có 32 commit: mã sản phẩm 8 tệp, thêm 170 dòng, bớt 4; phép thử và công cụ 13 tệp, thêm 2 064 dòng; tài liệu 10 tệp, thêm 1 426 dòng. Tỉ lệ này nói lên điều ở mục 3 và 4.
+
+3. **Vấn đề lặp lại.** Bốn lỗi đã có bài học viết xuống rồi tái diễn: script ghi sổ phải viết lại nhiều bản (lượt 14:39 và 15:53); chép tay giờ và mã băm sai (các lượt 12:19 đến 14:06); quên ghi fingerprint trước khi chạy phép thử cần adapter (13:13); kết thúc lượt khi còn việc chạy nền (bài học lượt 14:07, vi phạm ở lượt 15:53, để lại một lượt BLOCKED). Bài học chỉ bằng chữ thì không ngăn được.
+
+4. **Quá phức tạp.** Có, ở phần ghi sổ: mỗi lượt một script 300 đến 440 dòng cho bốn tài liệu, và đó là nơi phát sinh hầu hết lỗi của lượt. Giao thức sổ là phần chủ dự án đã duyệt nên giữ nguyên; phần công cụ tôi tự tạo thì gọn lại (mục 8b).
+
+5. **Đào sâu một trường hợp.** Có, AD-44: một phần của hai lượt cho ba phép thử chạy mã của revision lịch sử, chưa ra kết quả, lần thử đã hoàn nguyên. Ba phép thử đó và AD-45 thực chất là một câu hỏi phải trả lời trước khi phát hành: sản phẩm có phải giữ khả năng nâng cấp lần lượt (bản cũ và bản mới chạy song song) hay không. Ngừng đào trong M2; quay lại một lần, có giới hạn, khi làm AD-45.
+
+6. **Chức năng quan trọng đang bị bỏ.** (a) Văn phong bản cho khách vẫn như báo cáo nội bộ, trên hành trình duy nhất đang chạy được (rủi ro mở từ 13:44). (b) Vòng khách duyệt hoặc từ chối bản bàn giao (AD-42). (c) Phép thử âm ở cấp SQL cho chính sách khối kế hoạch (AD-04, AD-05). (d) Đo năng lực AI (M2, bắt đầu ở lượt này).
+
+7. **Test chỉ chứng minh fixture.** Hành trình trình duyệt điều khiển ký, QA và chia sẻ bằng tài khoản thử, và thay cả sáu trường của mô hình bằng đề xuất tất định trước khi QA: nó chứng minh đường đi của dữ liệu, không chứng minh năng lực AI. 335 phép thử của bộ mặc định bỏ qua trên SQLite. Trong cả ngày, mã sản phẩm đổi 170 dòng; phần lớn thời gian đi cho nền vận hành và phép thử hành trình.
+
+8. **Đơn giản hóa được.** (a) Gộp AD-44 và AD-45 thành một quyết định về hợp đồng nâng cấp, thay vì tìm cách làm xanh ba phép thử của hợp đồng cũ. (b) Dừng viết một script ghi sổ mới cho mỗi lượt: dùng chung một thư viện nhỏ (thay dòng theo tiền tố, bộ đếm, dòng nhật ký, phép tự kiểm) và mỗi lượt chỉ viết phần chữ. (c) Dọn sổ: hai đoạn ghi chú trùng nhau ở mục 7 và hai câu đã lỗi thời ở mục 9, làm trong lượt này.
+
+9. **Có cần chuyển trọng tâm.** Có, và đã nằm trong kế hoạch: từ đường ống và truy nguồn (M1) sang đo năng lực AI (M2). Giữ nguyên thứ tự chủ dự án đã duyệt. Thêm một yêu cầu cho M2: mọi kết luận về năng lực là số đo trên lần trả về đầu, giữ cả lần lỗi.
+
+10. **Đổi cách làm từ lượt này.** (1) Script ghi sổ tự kiểm chỗ giữ còn sót trên từng dòng mới hoặc dòng đã đổi so với HEAD. (2) Việc chạy dưới năm phút chạy ở tiền cảnh trong một lần gọi công cụ; việc dài hơn chia nhỏ; không kết thúc lượt khi còn việc nợ. (3) Con số và mã bám chỉ do script lấy từ tệp hoặc Git. (4) Sau mỗi lượt có gọi mô hình, đối chiếu số khối `prompt eval time` trước và sau với ngân sách trong phiếu.
+
 **Báo cáo đóng milestone M1 · chốt lúc 18:50 ngày 11/12/2026 · mức L3 trong phòng lab, chưa nghiệm thu nghiệp vụ (L4).**
 
 Phạm vi đo: một tài liệu Strategy của fixture Hà Nội, từ kế hoạch đã duyệt v1 tới trang người nhận thử nghiệm. Mỗi câu dẫn bằng chứng hoặc ghi «chưa đo». Toàn bộ do một mô hình, một phiên tạo và tự kiểm; chưa có reviewer độc lập.
