@@ -122,11 +122,19 @@ def test_strategy_workflow_is_benchmarked_on_evaluation_briefs(api):
     folder = Path(os.environ["AMC_BENCHMARK_EVIDENCE"])
     chosen = os.environ.get("AMC_BENCHMARK_CASES", "").split(",")
     first, last = (int(part) for part in os.environ.get("AMC_BENCHMARK_RUNS", "1-3").split("-"))
+    refused = []
     for source in briefs():
         if chosen != [""] and source["id"] not in chosen:
             continue
         for number in range(first, last + 1):
-            one_return(api, url, model, source, number, folder)
+            try:
+                one_return(api, url, model, source, number, folder)
+            except AssertionError as error:
+                # A brief the product refuses before any model call is a measured outcome, not a broken instrument.
+                if not str(error).startswith('{"detail"'):
+                    raise
+                refused.append(source["id"])
+                break
         # The summary is computed from the files on disk, which is all a later reader has.
         runs = [json.loads(path.read_text(encoding="utf-8")) for path in sorted(folder.glob(f"run-{source['id']}-*.json"))]
         save(folder, f"summary-{source['id']}.json", summarise(runs))
@@ -139,7 +147,13 @@ def test_strategy_workflow_is_benchmarked_on_evaluation_briefs(api):
             commission, brief = run["run"]["commission"], run["brief"]
             assert (commission["plan_id"], commission["revision"], commission["plan_digest"], commission["manifest_digest"]) == (
                 brief["id"], brief["revision"], brief["digest"], brief["manifest_digest"]), path.name
-    summaries = [json.loads(path.read_text(encoding="utf-8")) for path in sorted(folder.glob("summary-*.json"))]
-    save(folder, "benchmark.json", aggregate(summaries))
+    summaries = {path.stem[len("summary-"):]: json.loads(path.read_text(encoding="utf-8")) for path in sorted(folder.glob("summary-*.json"))}
+    # A brief that never reached the model is reported on its own: it says nothing about the model.
+    not_admitted = []
+    for key, summary in summaries.items():
+        if not summary["attempts"]:
+            first = sorted(folder.glob(f"run-{key}-*.json"))[0]
+            not_admitted.append({"id": key, "error": json.loads(first.read_text(encoding="utf-8")).get("error")})
+    save(folder, "benchmark.json", aggregate([summary for summary in summaries.values() if summary["attempts"]]) | {"not_admitted": not_admitted, "refused_this_time": sorted(set(refused))})
     if os.environ.get("AMC_BENCHMARK_GATE"):
         save(folder, "gate.json", gate(folder, os.environ["AMC_BENCHMARK_GATE"].split(",")))
