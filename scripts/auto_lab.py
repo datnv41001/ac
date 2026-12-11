@@ -5,7 +5,9 @@ Usage, from the repository root, with the pinned interpreter:
   python scripts/auto_lab.py migrate --env-file <file outside the repository> [--publish catalog/<release>.json ...]
   python scripts/auto_lab.py model-up --env-file <file outside the repository>
   python scripts/auto_lab.py run-begin --env-file <file outside the repository> --item <work item>
-  python scripts/auto_lab.py run-end --env-file <file outside the repository>
+  python scripts/auto_lab.py run-status --env-file <file outside the repository>
+  python scripts/auto_lab.py run-end --env-file <file outside the repository> --token <printed by run-begin>
+  python scripts/auto_lab.py run-revoke --env-file <file outside the repository>   # a person, after confirming the earlier run ended
   python scripts/auto_lab.py reset --env-file <file outside the repository>
   python scripts/auto_lab.py status
   python scripts/auto_lab.py down
@@ -14,8 +16,9 @@ Usage, from the repository root, with the pinned interpreter:
 and both DSNs to the env file; repeating it changes nothing. `migrate` applies every migration and
 republishes the releases the CI job publishes, which is also safe to repeat. `model-up` fetches the
 pinned weights and runs the llama.cpp server named in compose.yaml on a loopback port; it adds
-AMC_LOCAL_MODEL_URL to the env file. `run-begin` takes a lock beside the env file and exits 3 while
-another run holds it. The database is amc_test_auto, a name the PostgreSQL test arm accepts.
+AMC_LOCAL_MODEL_URL to the env file. `run-begin` takes a lock beside the env file, prints a token for it and
+exits 3 while any earlier lock exists, however old; `run-end` removes only the lock that token belongs to.
+The database is amc_test_auto, a name the PostgreSQL test arm accepts.
 Load the file with:  set -a; . <env file>; set +a
 """
 
@@ -225,37 +228,86 @@ def status():
             print(f"{name}: absent")
 
 
+def run_lock(path):
+    return env_file(path).with_name("RUN.lock")
+
+
 def run_begin(path, item):
-    """Take the run lock next to the env file, so two runs never edit the same tree. Exit 3 when one is active."""
-    lock = env_file(path).with_name("RUN.lock")
+    """Take the run lock beside the env file so two runs never edit one tree. An existing lock is never replaced."""
+    lock = run_lock(path)
     lock.parent.mkdir(parents=True, exist_ok=True)
-    note = f"item={item}\nstarted={time.strftime('%Y-%m-%dT%H:%M:%S')}\n"
+    note = f"item={item}\nstarted={time.strftime('%Y-%m-%dT%H:%M:%S')}\ntoken={secrets.token_hex(8)}\n"
     try:
         with lock.open("x", encoding="utf-8") as out:
             out.write(note)
     except FileExistsError:
         held = read(lock)
-        age = time.time() - lock.stat().st_mtime
-        if age < STALE_SECONDS:
-            print(f"BUSY: {held.get('item')} started {held.get('started')}; leave the tree alone")
-            return 3
-        print(f"STALE: {held.get('item')} started {held.get('started')}, {int(age // 60)} minutes old; check git status before continuing it")
-        lock.write_text(note, encoding="utf-8", newline="\n")
+        age = int((time.time() - lock.stat().st_mtime) // 60)
+        state = "BUSY" if age < STALE_SECONDS // 60 else "STALE"
+        print(f"{state}: {held.get('item')} started {held.get('started')}, {age} minutes old; leave the tree alone")
+        if state == "STALE":
+            print("The lock was left in place. Only a person who confirmed that the earlier run has ended may run run-revoke.")
+        return 3, ""
+    return 0, read(lock)["token"]
+
+
+def run_end(path, token):
+    """Release the lock only while it is still the one this run took."""
+    lock = run_lock(path)
+    held = read(lock) if lock.exists() else None
+    if not held:
+        print("There is no run lock to release")
+        return 1
+    if not token or held.get("token") != token:
+        print("The run lock belongs to another run or was replaced; it is left in place")
+        return 1
+    lock.unlink()
+    print("run lock released")
     return 0
 
 
-def run_end(path):
-    env_file(path).with_name("RUN.lock").unlink(missing_ok=True)
-    print("run lock released")
+def run_revoke(path):
+    """For a person who confirmed the earlier run has ended. An automated run never calls this."""
+    lock = run_lock(path)
+    held = read(lock) if lock.exists() else None
+    if not held:
+        print("There is no run lock to revoke")
+        return 1
+    lock.unlink()
+    print(f"revoked the lock of {held.get('item')} started {held.get('started')}")
+    return 0
+
+
+def processes():
+    """Python processes running this repository's tooling. A read-only hint, not proof that a run is active."""
+    query = (
+        "Get-CimInstance Win32_Process -Filter \"Name='python.exe'\" | "
+        f"Where-Object {{ $_.CommandLine -like '*{ROOT.parent.name}*' -or $_.CommandLine -match 'pytest|uvicorn|migrations[\\\\/]apply.py' }} | "
+        "ForEach-Object { '{0} {1}' -f $_.ProcessId, $_.CommandLine }"
+    )
+    found = subprocess.run(["powershell", "-NoProfile", "-Command", query], capture_output=True, text=True)
+    return found.stdout.strip() if found.returncode == 0 else ""
+
+
+def run_status(path):
+    lock = run_lock(path)
+    if lock.exists():
+        held = read(lock)
+        print(f"run lock: item={held.get('item')} started={held.get('started')} age={int((time.time() - lock.stat().st_mtime) // 60)} minutes")
+    else:
+        print("run lock: none")
+    for line in processes().splitlines():
+        print("python process:", line[:240])
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("up", "migrate", "model-up", "reset", "run-begin", "run-end"):
+    for name in ("up", "migrate", "model-up", "reset", "run-begin", "run-end", "run-status", "run-revoke"):
         commands.add_parser(name, help=argparse.SUPPRESS).add_argument("--env-file", required=True)
     commands.choices["migrate"].add_argument("--publish", action="append", default=[], help="publish one more release, as a repository path")
     commands.choices["run-begin"].add_argument("--item", required=True, help="work item this run takes")
+    commands.choices["run-end"].add_argument("--token", required=True, help="the token run-begin printed for this run")
     for name in ("status", "down", "model-down"):
         commands.add_parser(name, help=argparse.SUPPRESS)
     args = parser.parse_args()
@@ -276,9 +328,16 @@ def main():
         elif args.command == "model-down":
             stop("model")
         elif args.command == "run-begin":
-            return run_begin(args.env_file, args.item)
+            code, token = run_begin(args.env_file, args.item)
+            if token:
+                print("token=" + token)
+            return code
         elif args.command == "run-end":
-            run_end(args.env_file)
+            return run_end(args.env_file, args.token)
+        elif args.command == "run-status":
+            run_status(args.env_file)
+        elif args.command == "run-revoke":
+            return run_revoke(args.env_file)
         else:
             status()
     except (RuntimeError, ValueError, OSError, subprocess.CalledProcessError) as exc:

@@ -70,18 +70,45 @@ def test_same_named_container_without_the_lab_label_is_untouched(monkeypatch):
         auto_lab.container("database")
 
 
-def test_one_run_at_a_time_and_a_stale_lock_is_taken_over(tmp_path):
-    env = tmp_path / "lab.env"
-    held = tmp_path / "RUN.lock"
-    assert auto_lab.run_begin(env, "AD-01") == 0
-    assert auto_lab.run_begin(env, "AD-02") == 3
-    assert "item=AD-01" in held.read_text(encoding="utf-8")
+def test_one_run_at_a_time_and_an_old_lock_is_never_replaced(capsys, tmp_path):
+    env, held = tmp_path / "lab.env", tmp_path / "RUN.lock"
+    code, token = auto_lab.run_begin(env, "AD-01")
+    assert code == 0 and token
+    assert auto_lab.run_begin(env, "AD-02") == (3, "")
+    assert "BUSY" in capsys.readouterr().out
     old = time.time() - auto_lab.STALE_SECONDS - 60
     os.utime(held, (old, old))
-    assert auto_lab.run_begin(env, "AD-02") == 0
-    assert "item=AD-02" in held.read_text(encoding="utf-8")
-    auto_lab.run_end(env)
+    assert auto_lab.run_begin(env, "AD-02") == (3, "")
+    assert "STALE" in capsys.readouterr().out
+    assert "item=AD-01" in held.read_text(encoding="utf-8")
+
+
+def test_only_the_run_that_took_the_lock_releases_it(tmp_path):
+    env, held = tmp_path / "lab.env", tmp_path / "RUN.lock"
+    _, token = auto_lab.run_begin(env, "AD-01")
+    assert auto_lab.run_end(env, "0" * 16) == 1
+    assert auto_lab.run_end(env, "") == 1
+    assert held.exists()
+    assert auto_lab.run_end(env, token) == 0
     assert not held.exists()
+    assert auto_lab.run_end(env, token) == 1
+
+
+def test_revoking_a_lock_is_a_separate_human_command(tmp_path):
+    env, held = tmp_path / "lab.env", tmp_path / "RUN.lock"
+    auto_lab.run_begin(env, "AD-01")
+    assert auto_lab.run_revoke(env) == 0
+    assert not held.exists()
+    assert auto_lab.run_revoke(env) == 1
+
+
+def test_run_status_reports_the_lock_without_its_token(capsys, monkeypatch, tmp_path):
+    env = tmp_path / "lab.env"
+    _, token = auto_lab.run_begin(env, "AD-01")
+    monkeypatch.setattr(auto_lab, "processes", lambda: "")
+    auto_lab.run_status(env)
+    out = capsys.readouterr().out
+    assert "item=AD-01" in out and token not in out
 
 
 def test_every_frozen_path_exists_in_this_checkout():
