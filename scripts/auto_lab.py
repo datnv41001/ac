@@ -281,12 +281,18 @@ def run_revoke(path):
 def processes():
     """Python processes running this repository's tooling. A read-only hint, not proof that a run is active."""
     query = (
+        # Windows PowerShell writes legacy code pages unless asked; UTF-8 keeps every command line readable.
+        "[Console]::OutputEncoding=[Text.Encoding]::UTF8; "
         "Get-CimInstance Win32_Process -Filter \"Name='python.exe'\" | "
         f"Where-Object {{ $_.CommandLine -like '*{ROOT.parent.name}*' -or $_.CommandLine -match 'pytest|uvicorn|migrations[\\\\/]apply.py' }} | "
         "ForEach-Object { '{0} {1}' -f $_.ProcessId, $_.CommandLine }"
     )
-    found = subprocess.run(["powershell", "-NoProfile", "-Command", query], capture_output=True, text=True)
-    return found.stdout.strip() if found.returncode == 0 else ""
+    try:
+        found = subprocess.run(["powershell", "-NoProfile", "-Command", query], capture_output=True)
+    except OSError:
+        return ""
+    # Bytes, decoded here: a text pipe would use the interpreter's default encoding and can fail to read at all.
+    return found.stdout.decode("utf-8", "replace").strip() if found.returncode == 0 else ""
 
 
 def run_status(path):
