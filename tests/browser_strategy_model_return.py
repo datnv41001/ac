@@ -27,6 +27,7 @@ from knowledge_fixtures import accepted
 from pool_lab import Lab, Worker
 from scripts.fetch_workforce_model import DIGEST
 from scripts.provision_pool import route
+from scripts.strategy_stability import request_digests
 
 ROOT = Path(__file__).resolve().parents[1]
 RUN = ("id", "state", "deliverable_id", "checkpoint_count", "budget_microusd", "reserved_microusd", "last_error", "journal")
@@ -83,7 +84,9 @@ def drive(lab, run_id, attempts):
             sleep(0.1)
             continue
         assert job["run"] == run_id
-        entry = {"attempt_id": job["id"], "skill": job["body"]["response_format"]["json_schema"]["name"]}
+        entry = {"attempt_id": job["id"], "skill": job["body"]["response_format"]["json_schema"]["name"], "messages": job["body"]["messages"],
+                 **request_digests(job["body"])}
+        started = monotonic()
         try:
             output, inputs, outputs = infer(lab.config, job["body"])
             entry.update(input_tokens=inputs, output_tokens=outputs, raw_output=output, reported=True)
@@ -93,6 +96,7 @@ def drive(lab, run_id, attempts):
             if exc.usage:
                 entry.update(input_tokens=exc.usage[1], output_tokens=exc.usage[2])
             assert report(worker.conn, job, result=exc.usage, error=str(exc))
+        entry["seconds"] = round(monotonic() - started, 3)
         attempts.append(entry)
 
 
