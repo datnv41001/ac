@@ -9,6 +9,8 @@ Lịch sử và bằng chứng dài hạn của vòng phát triển tự động
 | C | Nguồn nghiên cứu | Khi nghiên cứu phục vụ hạng mục |
 | D | Số đo nền và fingerprint runtime | Khi có số đo mới hoặc fingerprint mới |
 | E | Phiếu của hạng mục đã đóng | Khi hạng mục đóng |
+| F | Kiểm chứng lịch tự động: 12 điểm chứng cứ của ba lượt đầu | Mỗi lượt trong ba lượt định kỳ đầu có tiến triển |
+| G | Đề xuất chờ chủ dự án duyệt đối với văn bản được bảo vệ | Khi lập đề xuất; khi được duyệt hoặc bị từ chối |
 
 ## A. Nhật ký
 
@@ -16,12 +18,13 @@ Mới nhất ở trên. Một dòng cho mỗi lượt: giờ, mã, kết quả, 
 
 | Lượt | Hạng mục | Kết quả | Commit | Test | Việc kế |
 |---|---|---|---|---|---|
+| 2026-12-11, 10:48 đến 11:35 (khi ghi sổ) | AD-33 | Chủ dự án chốt Instructions V2 và yêu cầu kiểm chứng chín điểm trước khi chạy ổn định. Phiên làm việc với chủ dự án, có khóa. Phát hiện và sửa: `git clone` thường từ bundle để lại cây trống ở nơi nhánh mặc định là `master`; bundle giờ ghi cả `HEAD`, thêm lệnh `--restore-from`, test tái hiện lỗi. Thêm `scripts/skip_inventory.py`: ghi lại và lập bảng 333 phép thử bị bỏ qua, cả 333 cần PostgreSQL. Phát hiện, đã tạm đặt ở mục 0 và chờ duyệt dời vào mục 5: hai bộ đếm review chung một câu đặt lại; không đếm lượt thất bại và BUSY; sao lưu chạy trước khi ghi sổ cuối lượt; quy tắc test thiếu máy tính bảng, bàn phím và số bỏ qua. Đã lập: tài liệu sao lưu và dữ liệu ngoài bundle, gói quyết định XD-01 và XD-02, bảng 12 điểm chứng cứ ở phần F, sáu đề xuất ở phần G. Không gọi mô hình, không đổi mã ứng dụng. | `c8a0668` (công cụ), cộng commit tài liệu của dòng này | ruff sạch; `auto_runtime_lock.py check` APPROVED; bộ mặc định 601 đạt, 333 bỏ qua, 43 subtest đạt trong 477,86 s, 934 phép thử thu thập; 25 test của hai công cụ; log `$W/logs/ad33-pytest-final.log`; phục hồi bundle `RESTORED`, 709 commit, biên nhận `$W/evidence/AD-33/restore-receipt.json` | Chủ dự án duyệt phần G; rồi AD-01 |
 | 2026-12-11, 10:09 đến 10:35 (khi ghi sổ) | AD-00 | Chủ dự án giao "Nâng cấp mandate V2". Phiên làm việc với chủ dự án: tách sổ thành trạng thái nóng và lưu trữ này; chuyển tiêu chí milestone ra khỏi lời gọi lịch vào mục 9 của sổ; gộp mandate vào `docs/AMC-MASTER-INSTRUCTIONS.md`; thêm cơ chế review 8 và 32 lượt, sao lưu cục bộ bằng git bundle (`scripts/auto_backup.py`), hạng mục AD-30 đến AD-32; lưu bản lời gọi cố định ở `docs/AMC-AUTO-DEV-INSTRUCTIONS.md` và đối chiếu ký tự với lời gọi của lịch bằng script (trùng khít, 18 181 ký tự). Quy tắc 11 của sổ nêu rõ vòng tự động chỉ được sửa lỗi cơ học ở mục 2 và 5. Kiểm kê liên kết: 9 đường dẫn `research/amc-sales-*` trong `HANDOFF.md` không có trong checkout, thêm vào AD-29. Sửa một câu ở Master Instructions: bộ kit pilot là lời ghi của lộ trình, chưa kiểm kê tệp. Không gọi mô hình, không đổi mã ứng dụng. | `12fbe9f`, `e087b1f`, cộng commit ghi sổ của dòng này | ruff sạch; `auto_runtime_lock.py check` APPROVED; bộ mặc định 598 đạt, 333 bỏ qua, 43 subtest đạt trong 365,92 s; 22 test công cụ; log `$W/logs/v2-merge-pytest-default.log`; bundle ở `$W/backup` | Chủ dự án bật lại lịch (trạng thái lưu là tạm dừng); rồi AD-01 |
 | 2026-12-11, 09:49 đến sau 10:00 | AD-01 | Lượt định kỳ bắt đầu AD-01: lấy khóa, đọc mã của phòng lab mô hình có sẵn, ghi ghi chú vào phiếu. Chủ dự án dừng lượt để giao Master Instructions; phiên làm việc với chủ dự án dùng tiếp khóa ấy để gộp: `docs/AMC-MASTER-INSTRUCTIONS.md`, sổ (quyết định, rủi ro, blocker, chi phí, bảng điều khiển, thứ tự ưu tiên, hạng mục AD-25 đến AD-29) và nội dung lịch chạy. Không gọi mô hình, không sửa mã. | `39270a1`, `c8b756a` | ruff sạch (không đổi mã); không chạy lại bộ test vì chỉ đổi tài liệu và không có test nào quét `docs/` | AD-01 |
 | 2026-12-11 | AD-00 | Chủ dự án giao bản nháp quy trình mới cho lịch chạy. Đã rà với công cụ thật và áp dụng: `run-begin` không còn ghi đè khóa cũ, `run-end` đòi token, `run-revoke` là lệnh riêng cho người đã xác nhận lượt cũ kết thúc, `run-status` liệt kê tiến trình Python của repo. Đây là phiên làm việc với chủ dự án, không phải lượt chạy định kỳ. | `0a8d263`, `855289f` | ruff sạch; bộ mặc định 597 đạt, 333 bỏ qua, 43 subtest; 21 test công cụ | AD-01 |
 | 2026-12-11 | AD-00 | Dựng nền: `scripts/auto_runtime_lock.py` (thử đủ nhánh duyệt và từ chối trên bản sao vứt đi), `scripts/auto_lab.py` (PostgreSQL tạm, migration, publish, máy chủ mô hình, khóa lượt chạy), `tests/test_auto_tooling.py`, sổ điều hành. Kiểm provenance chạy lại trên lab: 3 đạt. Chủ dự án yêu cầu mọi thứ trên `main`; nhánh phụ đã gộp vào `main` và xoá. | `6ebd0e9`, `78a2afc`, `c9dfe8a`, `9670899`, `d110c12` | ruff sạch; bộ mặc định 594 đạt, 333 bỏ qua, 43 subtest | AD-01 |
 
-Lượt định kỳ của lịch chưa có lượt nào làm việc tới nơi: các lần kích hoạt trước 10:09 đều gặp khóa đang giữ (BUSY) hoặc bị chủ dự án dừng để cập nhật nội dung. Lần kiểm tra 11/12/2026 lúc 10:33: lịch đang tạm dừng; cần chủ dự án bật lại trên trang Automations.
+Lượt định kỳ của lịch chưa có lượt nào làm việc tới nơi: lượt 09:33 gặp khóa đang giữ (BUSY), hai lượt 09:48 và 10:03 bị chủ dự án dừng để cập nhật nội dung. Lịch tạm dừng từ sau 10:03, được bật lại trước 10:48 cùng ngày. Đến 11:30 chưa có lượt định kỳ mới nào được ghi. Trong lúc phiên làm việc với chủ dự án giữ khóa, lượt định kỳ nào đến cũng chỉ báo BUSY.
 
 ## B. Quyết định
 
@@ -29,6 +32,9 @@ Quyết định quan trọng: việc quyết, lý do, phương án đã loại, 
 
 | Ngày | Việc quyết | Lý do | Phương án đã loại | Rủi ro còn lại | Người quyết |
 |---|---|---|---|---|---|
+| 2026-12-11 | Milestone M2 "Năng lực AI: đo thật và quyết định model" đứng ngay sau M1, gồm AD-25, AD-34, AD-35, AD-36 | Chủ dự án xác định năng lực AI là trụ cột chính; repo đã có bằng chứng 0/8 bản dùng được ngay của model trình diễn, nên quyết định model là việc hệ trọng nhất | Để năng lực AI ở giai đoạn ma trận, sau bốn module | Chậm các phép thử âm bắt buộc (AD-04, AD-05) một vài lượt | Vòng tự động, theo chỉ dẫn của chủ dự án ngày 11/12/2026 |
+| 2026-12-11 | Bộ đếm lượt của lịch giữ ở mục 0 của sổ, bốn loại đếm dồn và hai bộ đếm review đặt lại riêng | Bản ghi lượt của ứng dụng không phản ánh kết quả làm việc: lượt 09:33 là BUSY nhưng ghi `running`, hai lượt 09:48 và 10:03 bị dừng nhưng ghi `succeeded`; sổ cũ ghi hai bộ đếm chung một dòng và một câu "đặt lại bộ đếm" | Dùng số đếm của ứng dụng | Vòng tự động cập nhật thiếu một lượt | Vòng tự động |
+| 2026-12-11 | Bundle ghi cả `HEAD`; phép thử phục hồi dùng `--branch main` | Clone thường từ bundle chỉ có `refs/heads/main` không checkout được ở nơi nhánh mặc định là `master` | Giữ nguyên và ghi chú cách clone | Bundle tạo trước commit này vẫn cần `--branch main` | Vòng tự động |
 | 2026-12-11 | Vòng tự động được sửa lỗi cơ học (đường dẫn, câu lệnh, cờ) ở mục 2 và mục 5 của sổ, có ghi vào phần B này. Lời gọi của lịch và bản sao, mục 1, 3, 4, 6, dòng có sẵn ở mục 10, Master Instructions, tiêu chí nghiệm thu và điều kiện dừng thì không được sửa | Một lỗi đường dẫn hay cờ sai không được làm dự án đứng nhiều giờ; nhưng vòng tự động không được tự nới quyền hay tiêu chí | Khóa tuyệt đối mọi mục quy trình: mỗi lỗi chính tả trong lệnh cũng thành blocker chờ người | Vòng tự động gán nhầm một sửa đổi nới lỏng là "cơ học" | Vòng tự động, trong phiên gộp mandate V2 |
 | 2026-12-11 | Lời gọi của lịch mang đủ quy tắc điều hành của mandate V2 ở dạng rút gọn; toàn văn, danh mục kiểm và câu chữ gốc nằm ở `docs/AMC-MASTER-INSTRUCTIONS.md` | Chép nguyên văn 548 dòng vào lời gọi tạo ra hai bản dễ lệch nhau (mandate V2 §13) và tiêu hao hạn mức mỗi 15 phút | Chép nguyên văn mandate vào lời gọi | Sửa một nơi mà quên nơi kia | Vòng tự động, theo yêu cầu của chủ dự án |
 | 2026-12-11 | Lời gọi của lịch chỉ giữ quy tắc cố định; nhiệm vụ hiện tại nằm ở mục 0 và mục 9 của sổ | Ghim một nhiệm vụ vào lời gọi làm lời gọi lỗi thời ngay khi hết milestone (mandate V2 §4) | Giữ tiêu chí Hà Nội trong lời gọi (đã dùng trong buổi sáng) | Lượt nào không đọc sổ sẽ không biết việc hiện tại | Chủ dự án, mandate V2 |
@@ -52,6 +58,8 @@ Mỗi nghiên cứu ghi: ngày, chủ đề, nguồn, ngày truy cập hay phiê
 | 2026-12-11 | Nâng cao cách điều hành dự án tự động | "Nâng cấp mandate V2" do chủ dự án giao; không phải nguồn web | Văn bản của chủ dự án | Điều hành ba cấp; không ghim nhiệm vụ trong lời gọi; review 8 và 32 lượt; phát triển năng lực AI theo execution thật; fixture đa ngành | Sổ mục 0, 5, 9; `docs/AMC-MASTER-INSTRUCTIONS.md`; `docs/AMC-AUTO-DEV-INSTRUCTIONS.md`; AD-30 đến AD-32 |
 | 2026-12-11 | Phạm vi sản phẩm và cách làm việc của một chủ dự án tự động | Master Instructions do chủ dự án giao; không phải nguồn web | Văn bản của chủ dự án | 18 nhóm nghiệp vụ đều đã có chỗ trong 49 module và 24 workflow; thiếu là độ sâu thực hiện | `docs/AMC-MASTER-INSTRUCTIONS.md`; AD-25 đến AD-29 |
 | 2026-12-11 | Thực tế phòng Marketing và quy trình thay thế | Chưa tra; ghi khi làm AD-20 | — | — | — |
+| 2026-12-11 | Xác nhận Instructions V2 và chuyển sang thực thi (mười điểm) | Thư của chủ dự án; không phải nguồn web | Văn bản của chủ dự án | Mục tiêu là hoàn thiện AMC theo điều lệ, không phải hết hạng mục; được tổ chức R&D có phiếu; kiểm soát test bỏ qua; bộ đếm độc lập; kiểm chứng ba lượt; gói quyết định 11 trường; tám câu hỏi khi đóng milestone | Sổ mục 0, 7, 9, 10; `AMC-AUTO-DEV-BACKUP.md`; `AMC-DECISION-PACKAGES.md`; phần F và G |
+| 2026-12-11 | Năng lực của model trình diễn và dụng cụ đánh giá có sẵn trong repo | `docs/evaluation/C3-QUALITY-RESULTS.md`, `docs/evaluation/c3-product-v2/RESULTS.md`, `docs/evaluation/C3_STRONGER_ROLE.md`, `docs/evaluation/C3-LOCAL-RESOURCES.md`, `docs/evaluation/C3-HOLDOUT-AND-PILOT.md`, `docs/evaluation/DEPARTMENT-CAPABILITY-REGISTER.md`, `docs/research/C3-QUALITY-AND-REVIEWER-CAPACITY.md` | Bằng chứng nội bộ của dự án: do agent AI chấm, chưa có phiếu của người hành nghề | 0/8 bản của 0.5B dùng được ngay trên tám brief, bản tất định 2/8; Qwen 7B đã chạy 8 lượt trên CI; bộ holdout 50 brief và rubric pilot đã có | XD-02; AD-34, AD-35, AD-36 |
 
 ## D. Số đo nền và fingerprint runtime
 
@@ -68,9 +76,137 @@ Số đo nền:
 | Mặc định (SQLite), cả hai interpreter, cây sạch tại `86e2d924` | 576 đạt, 333 bỏ qua, 43 subtest đạt; 322,34 s trên 3.12.16 |
 | Mặc định (SQLite) trên `main` sau khi thêm `tests/test_auto_tooling.py` (21 test) | 597 đạt, 333 bỏ qua, 43 subtest đạt; 406,37 s trên 3.12.16 |
 | Mặc định (SQLite) trên `main` tại `e087b1f`, có `scripts/auto_backup.py` và 22 test công cụ | 598 đạt, 333 bỏ qua, 43 subtest đạt; 365,92 s trên 3.12.16. Log ở `$W/logs/v2-merge-pytest-default.log` |
+| Mặc định (SQLite) trên `main` tại `c8a0668`, có thêm `scripts/skip_inventory.py` và 25 test công cụ | 601 đạt, 333 bỏ qua, 43 subtest đạt; 477,86 s trên 3.12.16; 934 phép thử thu thập. Cả 333 phép bỏ qua cần PostgreSQL ([`AMC-TEST-SKIP-INVENTORY.md`](AMC-TEST-SKIP-INVENTORY.md)). Log ở `$W/logs/ad33-pytest-final.log` |
 | Trình duyệt `tests/browser_strategy_provenance.py` với PostgreSQL | 3 đạt (1440 chuột, 390 cảm ứng, SQLite từ chối); bằng chứng ở `$W/evidence/browser` và `$W/evidence/lab-check` |
 | Toàn bộ bộ test với nhánh PostgreSQL trên cây `6ebd0e9` (chưa có `tests/test_auto_tooling.py`) | 907 đạt, 2 bỏ qua, 43 subtest đạt; 2 547,79 s (42 phút 27 giây). Hai ca bỏ qua: `tests/test_device_sessions.py:104` và `:226`. Log ở `$W/logs/baseline-pg-pytest.log` |
 
 ## E. Phiếu của hạng mục đã đóng
 
-Chưa có.
+### AD-33 · Kiểm chứng cơ chế vận hành
+
+Ưu tiên bậc 3: cơ chế vận hành sai thì mọi lượt sau ghi sai trạng thái. Không phụ thuộc hạng mục khác. Rủi ro: dành quá nhiều thời gian cho quản trị thay vì sản phẩm.
+
+| Trường | Nội dung |
+|---|---|
+| 1. Task ID | AD-33. |
+| 2. Background | Chủ dự án chốt Instructions V2 và yêu cầu kiểm chứng chín điểm trước khi chạy ổn định. Đọc lại quy trình thấy: hai bộ đếm review chung một dòng và một câu đặt lại; không đếm lượt thất bại và BUSY; sao lưu chạy trước khi ghi sổ cuối lượt; `git clone` thường từ bundle để lại cây trống ở nơi nhánh mặc định là `master`. |
+| 3. Business objective | Các lượt tự động sau ghi trạng thái đúng, mất ít dữ liệu nhất, và người tiếp quản phục hồi được từ bản sao. |
+| 4. Canonical references | Thư chủ dự án ngày 11/12/2026; mục 5 và mục 10 của sổ; `AGENTS.md` (chạy bộ test trước khi sửa mã; frontend acceptance); [`AMC-AUTO-DEV-BACKUP.md`](AMC-AUTO-DEV-BACKUP.md). |
+| 5. Current baseline commit | `main` tại `c54e16d7d187fe2327bda235bbe41737a98f5e09`. |
+| 6. Scope | Thử phục hồi bundle; sửa `scripts/auto_backup.py` và test; thêm `scripts/skip_inventory.py` với test để ghi lại và lập bảng mọi phép thử bị bỏ qua; đo dữ liệu ngoài bundle; lập bộ đếm lượt; lập gói quyết định; lập bảng chứng cứ lịch; trình đề xuất phần G. |
+| 7. Non-scope | Sửa lời gọi, mục 1, 3, 4, 5, 6 và dòng cũ của mục 10, Master Instructions: chỉ trình đề xuất. Không gọi mô hình. Không đổi mã ứng dụng. |
+| 8. Functional requirements | Bundle ghi cả `HEAD`; lệnh `--restore-from`; test tái hiện lỗi clone ở nơi nhánh mặc định là `master`; bảng kiểm kê nêu đủ mọi phép thử bị bỏ qua. |
+| 9. Technical constraints | Chỉ `scripts/`, `tests/`, `docs/`. Không chạm nguồn đóng băng; fingerprint không đổi. |
+| 10. Acceptance criteria | Phục hồi từ bundle cho đúng commit trong `HEAD.txt`, nhánh `main`, cây sạch, tài liệu bằng blob của bản gốc. Kiểm kê liệt kê đủ số phép thử bỏ qua, mỗi dòng có lý do và điều kiện chạy. |
+| 11. Test requirements | `ruff`; 25 test của hai công cụ (22 của lượt chạy và sao lưu, 3 của kiểm kê); bộ mặc định không dưới sàn ở mục 0. |
+| 12. Security requirements | Không in `lab\auto.env`; biên nhận chỉ chứa mã băm và số đếm. |
+| 13. Documentation requirements | `AMC-AUTO-DEV-BACKUP.md`, `AMC-TEST-SKIP-INVENTORY.md`, `AMC-DECISION-PACKAGES.md`; sổ mục 0, 7, 9, 10, 11, 12; lưu trữ phần A, B, E, F, G. |
+| 14. Required evidence | `$W/evidence/AD-33/restore-receipt.json`; `$W/evidence/AD-33/skip-inventory.json`; `$W/logs/ad33-pytest-skip-inventory.log`. |
+| 15. Stop, rollback, handoff | Dừng phần vượt quyền ở đề xuất phần G. Hoàn nguyên bằng `git checkout`. Bàn giao: chủ dự án duyệt phần G; lượt kế AD-01. |
+
+**Thách thức dành cho người phản biện.** (1) Phép thử phục hồi chạy trên cùng một máy và cùng một ổ đĩa với bundle, chỉ chứng minh bundle đọc được, chưa chứng minh bản sao tồn tại khi hỏng ổ. (2) Kiểm kê test bỏ qua dựa trên lý do ghi lúc chạy; tầm quan trọng theo nghiệp vụ của từng test chưa được người có chuyên môn xét. (3) Bộ đếm lượt do chính vòng tự động cập nhật, chưa có phép thử chống quên cập nhật. Mức đạt: L2, kiểm kỹ thuật trong môi trường phát triển.
+
+## F. Kiểm chứng lịch tự động
+
+Ba lượt định kỳ đầu tiên có tiến triển phải chứng minh 12 điểm dưới đây. Lượt nào điền cột của lượt đó bằng dẫn chứng (lệnh, mã commit, tệp). Lượt thứ ba hoặc phiên làm việc với chủ dự án điền kết luận. Lệnh nào bị ứng dụng hỏi phê duyệt thì ghi đúng lệnh và lý do; không tìm cách vượt qua, không mở quyền rộng hơn cần thiết.
+
+| Điểm chứng cứ | Lượt 1 | Lượt 2 | Lượt 3 |
+|---|---|---|---|
+| 1. Khởi chạy đúng repository: đường dẫn, nhánh `main`, HEAD | | | |
+| 2. Đọc đúng trạng thái hiện tại ở mục 0 | | | |
+| 3. Có quyền thực thi cần thiết; lệnh bị hỏi phê duyệt, nếu có | | | |
+| 4. Khóa lượt: `run-begin` trả 0, nhận được token | | | |
+| 5. Chọn đúng nhiệm vụ theo thứ tự ưu tiên | | | |
+| 6. Thực hiện công việc thật: commit, tệp đổi | | | |
+| 7. Kiểm thử hoặc kiểm chứng thật: lệnh, số đạt, lỗi, bỏ qua | | | |
+| 8. Lưu trạng thái và bằng chứng: mục 0, lưu trữ phần A, `evidence\` | | | |
+| 9. Bảo toàn thay đổi: `HEAD.txt` bằng HEAD sau commit cuối của lượt | | | |
+| 10. Nhả đúng khóa: `run-status` không còn khóa | | | |
+| 11. Lượt sau kế thừa được kết quả của lượt trước | | | |
+| 12. Không cần can thiệp của con người với thao tác thông thường | | | |
+| Kết luận | | | |
+
+## G. Đề xuất chờ chủ dự án duyệt
+
+Các thay đổi dưới đây chạm vào văn bản vòng tự động không được sửa: lời gọi của lịch và bản sao, mục 1, 3, 5 của sổ, Master Instructions. Mỗi đề xuất nêu vấn đề có ảnh hưởng thực tế, chỗ sửa, văn bản cũ và văn bản mới. Lượt chạy không áp dụng đề xuất nào khi chưa ghi "Đã duyệt" ở bảng này.
+
+| Mã | Chỗ sửa | Vấn đề | Trạng thái |
+|---|---|---|---|
+| G-1 | Lời gọi bước 4 và mục "Nghiên cứu"; sổ mục 5 bước 4; Master Instructions phần D | Lời gọi cấm "dành trọn lượt để nghiên cứu", trái với chỉ dẫn của chủ dự án về hạng mục nghiên cứu có phiếu | Chờ duyệt |
+| G-2 | Lời gọi bước 8 và bước 10; sổ mục 5 bước 8 và bước 10 | Sao lưu chạy trước khi ghi sổ cuối lượt; bước 9 và 10 không bắt commit phần ghi sổ | Chờ duyệt |
+| G-3 | Lời gọi bước 9; sổ mục 5 đoạn "Review quản trị" | Hai bộ đếm review chung một câu đặt lại; không đếm lượt thất bại và BUSY; không có quy tắc khi nhiều lượt không tiến triển | Chờ duyệt |
+| G-4 | Lời gọi bước 7; sổ mục 3 quy tắc 8; sổ mục 5 bước 7 | Sàn test chỉ xét số đạt; thiếu máy tính bảng, bàn phím và hiệu năng theo `AGENTS.md`; thiếu lệnh chạy sàn trước khi sửa mã | Chờ duyệt |
+| G-5 | Master Instructions phần H, câu tiêu chí | Danh sách 16 tiêu chí lệch với 18 tiêu chí chủ dự án giao cho benchmark | Chờ duyệt |
+| G-6 | Sổ mục 1 | Chưa có câu nêu mục tiêu cuối cùng của vòng tự động | Chờ duyệt |
+
+### G-1 · Hạng mục nghiên cứu có phiếu được dành trọn lượt
+
+**Lời gọi, bước 4.**
+- Cũ: "4. Nghiên cứu khi cần: tài liệu chính thức, mã nguồn, nghiệp vụ thật, sản phẩm tham chiếu. Ưu tiên nguồn xác minh được; không coi bài quảng cáo là bằng chứng năng lực. Đủ cơ sở rồi thì làm; không dành trọn lượt để nghiên cứu."
+- Mới: "4. Nghiên cứu: tài liệu chính thức, mã nguồn, nghiệp vụ thật, sản phẩm tham chiếu. Ưu tiên nguồn xác minh được; không coi bài quảng cáo là bằng chứng năng lực. Nghiên cứu phục vụ việc đang làm thì đủ cơ sở rồi phải làm. Hạng mục nghiên cứu có phiếu ở mục 8, nêu mục tiêu, thời gian, nguồn lực, tiêu chí đánh giá và đầu ra, thì được dành trọn lượt và phải cho kết quả kiểm chứng, quyết định kỹ thuật, benchmark hoặc phương án có giá trị; không áp dụng công nghệ chưa chứng minh giá trị."
+
+**Lời gọi, mục "Nghiên cứu và phát triển từ nhu cầu người dùng", câu đầu.**
+- Cũ: "Chủ động nghiên cứu nghiệp vụ marketing, sản phẩm trên thị trường và công nghệ, phục vụ việc đang làm (phần D của Master Instructions)."
+- Mới: "Chủ động nghiên cứu nghiệp vụ marketing, nhu cầu thực tế của con người, sản phẩm và công nghệ cạnh tranh, phục vụ việc đang làm hoặc trong hạng mục nghiên cứu có phiếu (phần D của Master Instructions)."
+
+**Sổ mục 5, bước 4.**
+- Cũ: bắt đầu "4. **Nghiên cứu khi cần.** Thiếu thông tin thì tự tìm" và kết thúc "Đủ cơ sở rồi thì làm; không dành trọn lượt để nghiên cứu."
+- Mới: "4. **Nghiên cứu.** Thiếu thông tin thì tự tìm: tài liệu chính thức, mã nguồn, nghiệp vụ thật, sản phẩm tham chiếu, mã nguồn mở. Ưu tiên nguồn xác minh được; không coi bài quảng cáo là bằng chứng năng lực. Nghiên cứu phục vụ việc đang làm thì đủ cơ sở rồi phải làm. Hạng mục nghiên cứu có phiếu 15 trường ở mục 8, thêm mục tiêu, thời gian, nguồn lực, tiêu chí đánh giá và đầu ra, thì được dành trọn lượt và phải cho kết quả kiểm chứng, quyết định kỹ thuật, benchmark hoặc phương án có giá trị; ghi nguồn vào lưu trữ phần C."
+
+**Master Instructions, phần D.**
+- Câu cũ: "Chỉ nghiên cứu khi phục vụ việc đang làm; đủ cơ sở rồi thì triển khai."
+- Câu mới: "Nghiên cứu phục vụ việc đang làm thì đủ cơ sở rồi phải triển khai. Ngoài ra được tổ chức hạng mục nghiên cứu độc lập có phiếu: mục tiêu, thời gian, nguồn lực, tiêu chí đánh giá, đầu ra. Một lượt có thể dành trọn cho một hạng mục như vậy khi nó tạo được kết quả kiểm chứng, quyết định kỹ thuật, benchmark hoặc phương án có giá trị."
+- Thêm vào danh sách công nghệ cần nghiên cứu, trước "đánh giá và độ tin cậy của AI": "phương pháp suy luận và giải quyết vấn đề".
+
+### G-2 · Ghi sổ trước, commit, rồi mới sao lưu
+
+**Lời gọi, bước 8.**
+- Cũ: "8. Lưu kết quả: commit cục bộ trên main, chỉ đúng các tệp của hạng mục; rồi "$PY" scripts/auto_backup.py --folder "$W/backup". Cập nhật mục 0, 7, 8 và 11, 12 khi áp dụng; thêm một dòng vào lưu trữ phần A với mã commit thật, câu lệnh, số đạt/lỗi/bỏ qua, vị trí bằng chứng, chi phí đo được, giới hạn. Hạng mục DONE cần "Thách thức dành cho người phản biện" và mức L đã đạt; chuyển phiếu của nó sang lưu trữ phần E."
+- Mới: "8. Lưu kết quả: cập nhật mục 0, 7, 8 và 11, 12 khi áp dụng; thêm một dòng vào lưu trữ phần A với mã commit của phần mã, câu lệnh, số đạt/lỗi/bỏ qua, vị trí bằng chứng, chi phí đo được, giới hạn. Hạng mục DONE cần "Thách thức dành cho người phản biện" và mức L đã đạt; chuyển phiếu của nó sang lưu trữ phần E."
+
+**Lời gọi, bước 10.**
+- Cũ: bắt đầu "10. Kết thúc: bảo đảm không còn thao tác ghi dở;"
+- Mới: "10. Kết thúc: commit cục bộ trên main phần ghi sổ cùng phần mã còn lại, chỉ đúng các tệp của hạng mục; rồi "$PY" scripts/auto_backup.py --folder "$W/backup" và đối chiếu HEAD.txt với git rev-parse HEAD. Bảo đảm không còn thao tác ghi dở;" (phần sau giữ nguyên).
+
+**Sổ mục 5, bước 8.**
+- Cũ: "8. **Lưu kết quả.** Commit cục bộ trên `main`, chỉ đúng các tệp của hạng mục, thông điệp ngắn nêu hành vi. Rồi `"$PY" scripts/auto_backup.py --folder "$W/backup"`."
+- Mới: "8. **Lưu kết quả.** Commit cục bộ trên `main` phần mã của hạng mục, chỉ đúng các tệp của hạng mục, thông điệp ngắn nêu hành vi." (các câu sau của bước 8 giữ nguyên).
+
+**Sổ mục 5, bước 10.**
+- Cũ: bắt đầu "10. **Kết thúc.** Bảo đảm không còn thao tác ghi dở."
+- Mới: "10. **Kết thúc.** Commit phần ghi sổ của bước 9 nếu còn; rồi `"$PY" scripts/auto_backup.py --folder "$W/backup"` và đối chiếu `HEAD.txt` với `git rev-parse HEAD`. Bảo đảm không còn thao tác ghi dở." (phần sau giữ nguyên).
+
+### G-3 · Bộ đếm lượt độc lập
+
+**Lời gọi, bước 9.**
+- Cũ: "Tăng bộ đếm review ở mục 0 khi lượt có tiến triển."
+- Mới: "Cập nhật bộ đếm lượt ở mục 0 đúng loại: có tiến triển, thất bại, BUSY hoặc BLOCKED. Chỉ đặt lại bộ đếm review 8 sau một lần review 8, và bộ đếm rà 32 sau một lần rà 32."
+
+**Sổ mục 5, đoạn "Review quản trị".**
+- Cũ: "Ghi kết quả vào lưu trữ phần A và đặt lại bộ đếm."
+- Mới: "Ghi kết quả vào lưu trữ phần A và chỉ đặt lại bộ đếm 'lượt có tiến triển từ review 8'; bộ đếm 'từ lần rà 32' chỉ đặt lại sau một lần rà 32. Mỗi lượt cập nhật bộ đếm ở mục 0 theo đúng loại: có tiến triển; thất bại, tức đã lấy khóa mà không ra kết quả kiểm chứng; BUSY hoặc BLOCKED, tức không có khóa. Ba lượt liên tiếp đã lấy khóa mà không có tiến triển thì lượt kế dành cho phân tích nguyên nhân gốc và đề xuất đổi phương pháp, ghi ở lưu trữ phần A; không lặp lại cách làm cũ."
+
+### G-4 · Kiểm soát pass, fail, skip, xfail và kiểm thử giao diện theo AGENTS.md
+
+**Lời gọi, bước 7.**
+- Cũ: "bộ mặc định với AMC_TEST_PG không được đặt, số đạt không dưới sàn ở mục 0; đổi giao diện thì thao tác thật ở 1440 px và 390 px, giao diện sáng và tối;"
+- Mới: "trước khi sửa mã, nếu HEAD hoặc cây sạch khác với commit của sàn ở mục 0 thì chạy bộ mặc định trước; khi có thay đổi mã chạy bộ mặc định với AMC_TEST_PG không được đặt: 0 lỗi, số đạt không dưới sàn, số bỏ qua và xfail không tăng trừ khi phiếu ghi lý do; đổi giao diện thì thao tác thật ở 1440 px, 820 px và 390 px, giao diện sáng và tối, đi hết bằng bàn phím, báo hiệu năng đo được;"
+
+**Sổ mục 3, quy tắc 8.**
+- Cũ: "8. Không xóa bằng chứng nghiệm thu hay các lượt chạy thất bại đã ghi trong repo. Không xóa test để được xanh."
+- Mới: "8. Không xóa bằng chứng nghiệm thu hay các lượt chạy thất bại đã ghi trong repo. Không xóa test để được xanh. Không vô hiệu hóa, xóa hay chuyển test quan trọng thành skip hoặc xfail chỉ để đạt kết quả xanh."
+
+**Sổ mục 5, bước 7.**
+- Dòng "Toàn bộ bộ mặc định khi có thay đổi mã": thêm sau "Không thất bại, số đạt không ít hơn sàn ở mục 0." câu "Số bỏ qua và xfail không cao hơn mức ở mục 0 trừ khi phiếu nêu lý do. Trước khi sửa mã, nếu HEAD hoặc cây sạch khác với commit của sàn thì chạy bộ mặc định trước."
+- Dòng "Thay đổi giao diện": cũ "chụp ảnh 1440 px (chuột) và 390 px (cảm ứng mô phỏng) vào `$W/evidence/<mã>/`, giao diện sáng và tối."; mới "chụp ảnh 1440 px (chuột), 820 px (máy tính bảng) và 390 px (cảm ứng mô phỏng) vào `$W/evidence/<mã>/`, giao diện sáng và tối; duyệt được bằng bàn phím; báo cáo hiệu năng đo được."
+
+### G-5 · Hai mươi mốt tiêu chí đánh giá năng lực vai trò AI
+
+**Master Instructions, phần H.**
+- Câu cũ: "Mỗi vai trò được đánh giá theo: hiểu nghiệp vụ; hiểu người dùng; hiểu bối cảnh doanh nghiệp; dùng đúng tri thức; phân tích dữ liệu; tìm kiếm và kiểm chứng thông tin; suy luận; lựa chọn phương án; dùng công cụ; phối hợp với vai trò khác; tạo đầu ra dùng được; phản biện kết quả; nhận biết giới hạn; xử lý tình huống thiếu dữ liệu; tuân thủ quyền hạn; chi phí và độ trễ."
+- Câu mới: "Mỗi vai trò được đánh giá theo 21 tiêu chí của AMC AI Capability Benchmark: hiểu mục tiêu; hiểu nghiệp vụ marketing; hiểu doanh nghiệp; hiểu khách hàng; nghiên cứu thông tin; sử dụng tri thức; phân tích dữ liệu; suy luận; lựa chọn phương án; giải quyết vấn đề; sáng tạo; thực thi công việc bằng công cụ; phối hợp với các vai trò khác; tự phản biện; nhận biết giới hạn; xử lý tình huống thiếu dữ liệu; tuân thủ quyền hạn; tổng quát hóa qua nhiều ngành; chất lượng đầu ra; tỷ lệ hoàn thành công việc; chi phí và độ trễ. Kiểm kê dụng cụ đo đã có trong repository trước khi tạo mới."
+
+### G-6 · Mục tiêu cuối cùng
+
+**Sổ mục 1**, thêm một dòng đầu danh sách.
+- Dòng mới: "- Mục tiêu là hoàn thiện toàn bộ AMC theo điều lệ hiện tại, phục vụ nhiều ngành nghề, doanh nghiệp, tổ chức, agency, hộ kinh doanh và cá nhân. Các hạng mục AD chỉ là backlog đã xác định. Đóng xong một milestone thì đối chiếu lại điều lệ để tìm việc còn thiếu (mục 9). Không tạo việc vô ích để kéo dài lịch, và không dừng vì hết danh sách trong khi còn việc hợp lệ có giá trị thuộc phạm vi được giao."

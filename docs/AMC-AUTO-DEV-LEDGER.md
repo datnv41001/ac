@@ -10,17 +10,30 @@ Khôi phục nhanh từ bảng này; mỗi lượt có tiến triển cập nh�
 
 | Mục | Giá trị |
 |---|---|
-| HEAD của `main` | `e087b1f` và commit ghi sổ ngay sau nó; các commit mới hơn ghi ở lưu trữ phần A |
-| Milestone | M1 · truy nguồn và bàn giao tài liệu Strategy Hà Nội (mục 9) |
+| HEAD của `main` | Đối chiếu bằng `git log -5 --oneline`; commit gần nhất ghi ở dòng mới nhất của lưu trữ phần A |
+| Milestone | M1 · truy nguồn và bàn giao tài liệu Strategy Hà Nội; kế tiếp M2 · năng lực AI (mục 9) |
 | Hạng mục đang làm | Không có hạng mục `IN_PROGRESS` |
 | Việc kế | AD-01: chạy mô hình địa phương cho run WF-03 của kế hoạch Hà Nội v1; cách làm có sẵn ghi ở phiếu AD-01 |
-| Lượt trước | Phiên làm việc với chủ dự án ngày 11/12/2026, 10:09 đến 10:35: gộp mandate V2 (`12fbe9f`, `e087b1f`). Chưa có lượt định kỳ nào làm việc tới nơi |
-| Lịch | Lời gọi đã cập nhật theo mandate V2; lần kiểm tra 11/12/2026 lúc 10:33 cho thấy lịch đang tạm dừng, cần chủ dự án bật lại (mục 10) |
+| Lượt trước | Phiên làm việc với chủ dự án ngày 11/12/2026: gộp mandate V2 (`12fbe9f`, `e087b1f`), rồi kiểm chứng cơ chế vận hành theo mười điểm của chủ dự án (AD-33). Chưa có lượt định kỳ nào làm việc tới nơi |
+| Lịch | Đang bật (kiểm tra 11/12/2026 lúc 10:48). Ba lượt định kỳ đầu có tiến triển điền 12 điểm chứng cứ ở lưu trữ phần F |
+| Chờ chủ dự án | Sáu đề xuất G-1 đến G-6 ở lưu trữ phần G; hai gói quyết định XD-01, XD-02 (mục 10) |
 | Blocker | Không (mục 11) |
-| Sàn test | Mặc định 598 đạt, 333 bỏ qua, 43 subtest; PostgreSQL đầy đủ 907 đạt, 2 bỏ qua |
+| Sàn test | Mặc định: 934 phép thử thu thập, 601 đạt, 333 bỏ qua, 0 lỗi, 0 xfail. PostgreSQL đầy đủ: 907 đạt, 2 bỏ qua (đo trên cây `6ebd0e9`, trước khi có 25 test công cụ). Phân loại phép thử bỏ qua ở [`AMC-TEST-SKIP-INVENTORY.md`](AMC-TEST-SKIP-INVENTORY.md) |
 | Fingerprint runtime | Đang `APPROVED`; bảng đầy đủ ở lưu trữ phần D |
-| Review quản trị | 0 trên 8 lượt có tiến triển từ review gần nhất; 0 trên 32 lượt từ lần rà toàn lộ trình |
 | Lab | Hai container `amc-auto-pg` và `amc-auto-model` đang chạy trên loopback |
+
+**Bộ đếm lượt của lịch.** Phiên làm việc với chủ dự án không tính. Mỗi lượt cập nhật đúng một loại khi kết thúc.
+
+| Bộ đếm | Giá trị | Đặt lại khi |
+|---|---|---|
+| Lượt đã lấy khóa, tính dồn | 0 | Không |
+| Trong đó có tiến triển | 0 | Không |
+| Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng | 0 | Không |
+| Lượt BUSY hoặc BLOCKED: không có khóa | 0 | Không |
+| Lượt có tiến triển từ review 8 gần nhất | 0 | Sau một lần review 8 |
+| Lượt có tiến triển từ lần rà 32 gần nhất | 0 | Chỉ sau một lần rà 32; review 8 không đổi số này |
+
+Ba lượt liên tiếp đã lấy khóa mà không có tiến triển thì lượt kế dành cho phân tích nguyên nhân gốc và đề xuất đổi phương pháp, ghi ở lưu trữ phần A; không lặp lại cách làm cũ. Lượt BUSY và BLOCKED chỉ tăng bộ đếm, không ghi dòng nhật ký. Hai câu này nằm ở đây trong lúc chờ đề xuất G-3 được duyệt vào mục 5.
 
 ## 1. Ủy quyền, phạm vi và cách điều hành
 
@@ -133,7 +146,7 @@ Trạng thái: `OPEN` chưa làm · `IN_PROGRESS` đang làm · `DONE` · `BLOCK
 | AD-17 | 5 · Cấu hình header bảo mật và cookie cho triển khai sau proxy | Không bật bootstrap production; test header | OPEN |
 | AD-18 | 5 · Danh sách bên thứ ba, giấy phép, SBOM từ gói đã cài | Tệp sinh lại được, không có sai lệch | OPEN |
 | AD-19 | 5 · Threat model cho bốn module mới của giai đoạn 3 | Tài liệu có trust boundary và phép thử | OPEN |
-| AD-20 | 6 · Nghiên cứu có chừng mực thực tế phòng Marketing (lặp lại) | Mỗi lượt một chủ đề, nguồn ghi ở lưu trữ phần C | OPEN |
+| AD-20 | 6 · Nghiên cứu có mục tiêu: nhu cầu người dùng, nghiệp vụ phòng marketing và agency, phương pháp marketing, sản phẩm cạnh tranh, kiến trúc agent, context engineering, RAG, tool calling, MCP, đánh giá và định tuyến model | Mỗi chủ đề một phiếu ở mục 8: mục tiêu, thời gian, nguồn lực, tiêu chí đánh giá, đầu ra kiểm chứng; nguồn ở lưu trữ phần C | OPEN |
 | AD-21 | 6 · Hạng mục sinh ra từ nghiên cứu | Xem "Backlog động" bên dưới | OPEN |
 | AD-22 | 7 · Dọn mã chết và trùng lặp có bằng chứng | Không còn tham chiếu, bộ test không giảm số đạt | OPEN |
 | AD-23 | 7 · Hiệu năng truy vấn có đo trước và sau | Số đo và commit | OPEN |
@@ -146,10 +159,17 @@ Trạng thái: `OPEN` chưa làm · `IN_PROGRESS` đang làm · `DONE` · `BLOCK
 | AD-30 | 4 · Cập nhật sổ năng lực có sẵn cho từng invocation có adapter thật theo 16 tiêu chí ở phần H của Master Instructions; so với baseline tất định khi phù hợp | Mỗi invocation có execution thật, đầu ra, người nhận, test và bằng chứng; không đổi nhãn vai trò | OPEN |
 | AD-31 | 4 · Bản đồ 10 hành trình người dùng (phần G) ↔ module ↔ workflow ↔ mức L ↔ gap; fixture đa ngành | Mỗi hành trình có ca thành công, thất bại, thiếu dữ liệu, thiếu quyền, người tiếp quản | OPEN |
 | AD-32 | 6 · Kiểm kê bộ chuẩn bị pilot mà lộ trình ghi là đã có (Kit 00–06, rubric 10 mục, workbook chi phí): tệp nào thật sự có trong checkout; đối chiếu với danh mục chuẩn bị L4 đến L6 ở phần K | Bảng tệp có thật và chỗ thiếu; lấp chỗ thiếu bằng tài liệu và phép thử | OPEN |
+| AD-33 | 0 · Kiểm chứng cơ chế vận hành theo mười điểm của chủ dự án ngày 11/12/2026: phục hồi bundle, bộ đếm lượt, dữ liệu ngoài bundle, kiểm kê test bỏ qua, gói quyết định, bảng chứng cứ lịch | Biên nhận phục hồi; ba tài liệu mới; sáu đề xuất ở lưu trữ phần G | DONE |
+| AD-34 | 4 · Kiểm kê tài sản đánh giá AI có sẵn (`docs/evaluation`, `tests/evaluation`, sổ năng lực) rồi thiết kế AMC AI Capability Benchmark theo 21 tiêu chí, dùng lại bộ holdout và công cụ đo có sẵn | Bảng tiêu chí ↔ dụng cụ có sẵn ↔ phần phải xây; không dựng trùng | OPEN |
+| AD-35 | 4 · Chạy benchmark với model trình diễn trên bộ holdout có sẵn; phân tích giới hạn của model; so với baseline tất định | Điểm theo từng tiêu chí đo được, lỗi điển hình có trích dẫn, token và độ trễ; không kết luận từ một lần chạy | OPEN |
+| AD-36 | 4 · Hoàn tất gói XD-02 "model mạnh hơn và phần cứng": so local, API, hybrid theo phần cứng, chất lượng, chi phí, quyền truy cập; tra giá hiện hành và ghi nguồn | Gói 11 trường đủ số đo; một dòng ở mục 10 | OPEN |
+| AD-37 | 4 · Phân loại sâu phần test bỏ qua còn lại sau kiểm kê: tầm quan trọng theo module, điều kiện chạy, test quan trọng nên đưa vào bộ mặc định | Bảng phân loại và quyết định từng nhóm | OPEN |
+
+21 tiêu chí của benchmark gồm 18 tiêu chí chủ dự án liệt kê ngày 11/12/2026 và ba tiêu chí có sẵn ở phần H của Master Instructions (phân tích dữ liệu, xử lý tình huống thiếu dữ liệu, tuân thủ quyền hạn); danh sách đầy đủ ở lưu trữ phần G, G-5.
 
 Module ở giai đoạn 3 làm theo đúng tín hiệu nghiệm thu ở [danh mục công việc](AMC-WORK-BREAKDOWN.md), trong sandbox: migration có RLS, API, test âm liên tenant và brand, giao diện cho đúng người nhận, tài liệu.
 
-**Phụ thuộc.** AD-02 cần AD-01; AD-03 cần AD-02; AD-05 cần AD-04; AD-11 cần AD-10; AD-13 cần AD-12; AD-19 cần AD-06 đến AD-09; AD-25 cần AD-01; AD-27 cần AD-26; AD-30 và AD-31 dùng kết quả AD-10, AD-12; AD-21 cần AD-20. Lỗi bảo mật nghiêm trọng hoặc mất dữ liệu phát hiện ra thì xử lý trước mọi hạng mục.
+**Phụ thuộc.** AD-02 cần AD-01; AD-03 cần AD-02; AD-05 cần AD-04; AD-11 cần AD-10; AD-13 cần AD-12; AD-19 cần AD-06 đến AD-09; AD-25 cần AD-01; AD-27 cần AD-26; AD-30 và AD-31 dùng kết quả AD-10, AD-12; AD-21 cần AD-20; AD-35 cần AD-34; AD-36 cần AD-25 và AD-35; AD-37 cần AD-33. Lỗi bảo mật nghiêm trọng hoặc mất dữ liệu phát hiện ra thì xử lý trước mọi hạng mục.
 
 **Backlog động.** Hạng mục mới ghi thêm dòng vào bảng trên với mã kế tiếp, người nhận, tín hiệu xong và lý do nguồn gốc.
 
@@ -188,7 +208,19 @@ Ghi chú sau khi đọc mã (lượt 2026-12-11 09:49, chưa sửa gì): đườ
 - AD-01: WF-03 thực sự dùng kế hoạch Hà Nội v1 đã duyệt (mục tiêu "Tăng yêu cầu báo giá tấm gỗ cho dự án phòng thu", thời hạn 14 ngày) để tạo tài liệu Strategy. Lưu campaign ID, plan ID, revision, run ID, deliverable ID, checkpoint và usage thực tế theo contract. Đã có first return hợp lệ thì dùng lại; không chạy lại chỉ để có kết quả đẹp hơn.
 - AD-02: QA đúng revision và digest của chính tài liệu vừa tạo. Bàn giao qua đường ứng dụng tới người nhận thử nghiệm trong lab. Sau tải lại, người nhận mở đúng tài liệu, thấy đúng mục tiêu và thời hạn 14 ngày của v1, truy ngược được tới v1. Kiểm riêng ba trường hợp dễ nhầm: v2 Hà Nội đang chờ duyệt với thời hạn 21 ngày; tài liệu Đà Nẵng trùng tên vẫn chờ QA; bản tạo tay không được nhận thay cho đầu ra của WF-03.
 - AD-03: Ghi bằng chứng để reviewer đi từ bản người nhận nhìn thấy, qua bản đã QA, lượt tạo, về kế hoạch đã duyệt; nêu rõ mắt xích đã kiểm và còn thiếu.
-- Sau M1: theo lộ trình của dự án, bàn giao brief và nguồn cho Strategy rồi quyết định Strategy. Ghi tiêu chí vào đây trước khi bắt đầu.
+**M2 · Năng lực AI: đo thật và quyết định model.** `AD-25` → `AD-34` → `AD-35` → `AD-36`. Năng lực AI là trụ cột chính của sản phẩm nên đứng ngay sau M1. Đây là các hạng mục nghiên cứu có phiếu; một lượt được dành trọn cho chúng khi tạo ra kết quả kiểm chứng, quyết định kỹ thuật, benchmark hoặc phương án có giá trị.
+
+- AD-25: ít nhất ba lượt chạy WF-03 trên cùng một brief; ghi tỉ lệ hoàn thành, token, độ trễ, tỉ lệ bản phải sửa; giữ first return; không kết luận ổn định từ một lần chạy.
+- AD-34: bảng 21 tiêu chí; mỗi tiêu chí ghi dụng cụ đo đã có trong repo hoặc "chưa có"; nêu bộ holdout và công cụ nào dùng lại; đề xuất phần phải xây. Repo đã có bộ holdout 50 brief, rubric pilot và sổ năng lực; kiểm kê trước khi tạo mới.
+- AD-35: điểm của model trình diễn theo từng tiêu chí đo được bằng máy; lỗi điển hình có trích dẫn; token và độ trễ; so với baseline tất định.
+- AD-36: gói XD-02 đủ 11 trường với số đo của AD-25 và AD-35 và giá đã tra, có nguồn.
+- Sau M1, trước M2, vẫn theo lộ trình của dự án: bàn giao brief và nguồn cho Strategy rồi quyết định Strategy.
+
+Sau M2: M3 · bảo mật bắt buộc (`AD-04` → `AD-05`), rồi bốn module làm trong sandbox (`AD-06` đến `AD-09`). Ghi tiêu chí vào đây trước khi bắt đầu.
+
+**Khi đóng một milestone, hoặc khi còn dưới năm hạng mục OPEN.** Đối chiếu lại toàn bộ điều lệ (49 module, 37 vai trò, 24 workflow), 18 nhóm nghiệp vụ ở phần F, 10 hành trình ở phần G, tiêu chí năng lực AI ở phần H của Master Instructions và điều kiện nghiệm thu. Ghi việc còn thiếu thành hạng mục mới ở mục 7. Hạng mục trong sổ chỉ là backlog đã xác định. Hết hạng mục chưa có nghĩa là hết việc: không tạo việc vô ích để kéo dài lịch, và không dừng khi còn việc hợp lệ có giá trị thuộc phạm vi được giao.
+
+**Báo cáo khi đóng milestone.** Ghi ở lưu trữ phần A; chỉ trả lời bằng bằng chứng, chưa đo thì ghi "chưa đo". (1) Người dùng nào được hưởng lợi? (2) Họ có thể giao công việc gì cho AMC? (3) AMC thực hiện công việc đó như thế nào? (4) Đầu ra có sử dụng được không? (5) Có cần con người làm lại không? (6) Điều gì chưa được chứng minh? (7) Chi phí thực hiện là bao nhiêu? (8) Còn thiếu gì để khách hàng thực sự sử dụng?
 
 Đã có bằng chứng: plan v1 → brief → manifest → phiếu xếp việc → run `queued`, ở 1440 px và 390 px, trước khi gọi mô hình (`tests/browser_strategy_provenance.py`; `$W/evidence/browser`).
 
@@ -213,6 +245,17 @@ Không tự làm; chỉ chuẩn bị tài liệu và phép thử để chủ d�
 | Duyệt quyền cho lệnh của lịch nếu ứng dụng hỏi | Quyền của máy và tài khoản | Chưa quan sát được lượt định kỳ nào làm việc tới nơi |
 | Bật lại lịch tự động trên trang Automations | Trạng thái bật hay tắt của lịch không đổi được bằng công cụ của phiên; lần kiểm tra 11/12/2026 lúc 10:33 cho thấy đang tạm dừng | Lời gọi mới đã lưu và trùng khít với bản trong repo; sổ và lưu trữ đã sẵn sàng cho lượt kế |
 
+Dòng "Bật lại lịch tự động" đã xong: lịch đang bật từ trước lần kiểm tra 11/12/2026 lúc 10:48.
+
+**Gói quyết định.** Khi cần quyền mới, không chỉ báo bị chặn. Lập một gói 11 trường trong [`AMC-DECISION-PACKAGES.md`](AMC-DECISION-PACKAGES.md) rồi thêm một dòng vào bảng: vấn đề; vì sao quyền hiện tại không đủ; các phương án; phương án đề xuất; chi phí; rủi ro; phạm vi quyền cần bổ sung; tiêu chí nghiệm thu; điều kiện dừng; phương án rollback; việc tiếp tục được khi chưa duyệt. Vòng tự động không tự cấp thêm quyền.
+
+| Việc | Vì sao thuộc chủ dự án | AMC đã chuẩn bị |
+|---|---|---|
+| XD-01 · Sao lưu ngoài ổ đĩa | Thiết bị ngoài, tài khoản lưu trữ và quyền đẩy `main` | Gói XD-01; phép thử phục hồi ở [`AMC-AUTO-DEV-BACKUP.md`](AMC-AUTO-DEV-BACKUP.md) |
+| XD-02 · Model mạnh hơn và phần cứng | Tải trọng số khác, image khác, chi tiêu | Gói XD-02 bản nháp; số đo từ AD-25, AD-35, AD-36 |
+| XD-03 đến XD-05 · Pilot nghiệp vụ, tích hợp marketing, production | Người dùng thật, quyền nền tảng, hạ tầng | Chưa đủ dữ liệu; AD-32, AD-06 đến AD-09, AD-16 đến AD-18 |
+| Duyệt sáu đề xuất G-1 đến G-6 | Lời gọi, mục 1, 3, 5 của sổ và Master Instructions không do vòng tự động sửa | Nội dung cũ và mới từng chỗ ở lưu trữ phần G |
+
 ## 11. Rủi ro và blocker
 
 Rủi ro: điều chưa xảy ra nhưng có thể làm hỏng kết quả hoặc làm chậm tiến độ.
@@ -221,7 +264,9 @@ Rủi ro: điều chưa xảy ra nhưng có thể làm hỏng kết quả hoặc
 |---|---|---|---|
 | Model trình diễn Qwen2.5-0.5B cho đầu ra chưa đủ chất lượng nghề nghiệp | Người nhận không dùng được tài liệu do WF-03 tạo; năng lực AI không thể nâng chỉ bằng hướng dẫn | Chủ dự án (chọn model, chi phí) | Mở |
 | Chưa có lượt định kỳ nào làm việc tới nơi; ứng dụng có thể hỏi cấp quyền cho lệnh của lịch | Lượt đứng chờ, không ai duyệt; toàn bộ kế hoạch chỉ nằm trên giấy | Chủ dự án (duyệt quyền) | Chưa rõ |
-| Lịch đang tạm dừng (ghi ngày 11/12/2026 lúc 10:33); nếu không bật lại thì không có lượt nào chạy | Vòng lặp không tiến dù sổ đã sẵn sàng | Chủ dự án (bật lại) | Đang xảy ra |
+| Lịch đã bật lại nhưng chưa có lượt định kỳ nào làm việc tới nơi | Lịch chạy mà không ra việc thật | Vòng tự động điền, chủ dự án đối chiếu 12 điểm ở lưu trữ phần F | Đang xảy ra |
+| Bản ghi lượt của ứng dụng không phản ánh kết quả làm việc: lượt 09:33 là BUSY nhưng ghi `running`; hai lượt 09:48 và 10:03 bị dừng nhưng ghi `succeeded` | Không dùng được để đếm tiến triển | Vòng tự động | Đã xử lý: bộ đếm riêng ở mục 0 |
+| Máy chỉ có một ổ đĩa, còn 16,6 GB trống (11/12/2026); tải trọng số hoặc image mới có thể vượt sàn 10 GB | Không đủ chỗ cho model mạnh hơn | Chủ dự án (XD-01, XD-02) | Mở |
 | `main` cục bộ chưa trên GitHub; bundle sao lưu nằm cùng một ổ đĩa | Mất công việc nếu hỏng máy hay hỏng ổ; người khác clone chưa có thay đổi | Chủ dự án (push hay sao lưu từ xa) | Mở |
 | Fixture hiện có thiên về một ngành (gỗ, Mộc) | Hệ thống bị tối ưu riêng cho một ngành | Vòng tự động | AD-31 |
 | Lịch 15 phút tiêu hao hạn mức gói | Hết hạn giữa chừng | Chủ dự án (tạm dừng) | Mở |
@@ -241,15 +286,16 @@ Cập nhật từ trạng thái hạng mục và các ma trận đã có; không
 
 | Mục | Trạng thái |
 |---|---|
-| Giai đoạn | 3 · Sản phẩm marketing lõi (luồng Mộc, milestone M1) |
-| Hạng mục của vòng tự động | 33 hạng mục: DONE 1, OPEN 32, IN_PROGRESS 0, BLOCKED 0 |
+| Giai đoạn | 3 · Sản phẩm marketing lõi (luồng Mộc, milestone M1; kế tiếp M2 năng lực AI) |
+| Hạng mục của vòng tự động | 37 hạng mục: DONE 2, OPEN 35, IN_PROGRESS 0, BLOCKED 0 |
+| Kiểm thử | Mặc định 934 phép thử: 601 đạt, 333 bỏ qua, 0 lỗi, 0 xfail. Cả 333 phép bỏ qua cần PostgreSQL. Phân loại ở [`AMC-TEST-SKIP-INVENTORY.md`](AMC-TEST-SKIP-INVENTORY.md) |
 | Phạm vi điều lệ | 49 module, 37 vai trò, 24 workflow. Tại mốc #48: 45 module có mã, 4 module đặc tả; 37 vai trò `specification_only`; 24 workflow `specification_only` |
 | Tiến độ theo module và workflow | Chưa có ma trận hiện tại; AD-10, AD-12 |
 | Năng lực theo vai trò AI | Director, Research, Strategy, Content, SEO, Storyboard có adapter thật theo từng phiên bản workflow; 31 vai trò chưa có binding. Chi tiết ở `docs/evaluation/DEPARTMENT-CAPABILITY-REGISTER.md`; AD-30 |
 | Hành trình end-to-end | Một luồng đang làm (Mộc). Bản đồ mười hành trình: AD-31 |
 | Mức trưởng thành | Tối đa L3 trong phòng lab; L4 đến L6 cần người dùng thật và quyền |
 | Khối lượng được kiểm chứng | AI-qualified static editorial 4; AI-qualified runtime 0; Business-accepted Marketing Work Units 0 |
-| Chất lượng đầu ra | Chưa đo với model trình diễn; AD-25 |
+| Chất lượng đầu ra | Đã đo trong repo bằng agent AI: 0/8 bản của model trình diễn dùng được ngay trên tám brief, bản tất định 2/8 (`docs/evaluation/c3-product-v2/RESULTS.md`); 0/10 trên mười brief đại diện (`docs/evaluation/C3-QUALITY-RESULTS.md`). Chưa có phiếu của người làm Marketing. Đo lại trên luồng Hà Nội: AD-25 |
 | Chi phí AI | Phí nhà cung cấp 0; chưa gọi mô hình; AD-01 ghi token lần đầu |
 | Chi phí toàn hành trình | Chưa đo; AD-32 |
 | Lỗi tồn đọng và nghiêm trọng | 0 lỗi nghiêm trọng biết đến trong vòng tự động |
@@ -263,4 +309,4 @@ Cập nhật từ trạng thái hạng mục và các ma trận đã có; không
 
 ## 13. Lưu trữ
 
-Nhật ký lượt (A), quyết định (B), nguồn nghiên cứu (C), số đo nền và fingerprint (D), phiếu đã đóng (E) nằm ở [`AMC-AUTO-DEV-ARCHIVE.md`](AMC-AUTO-DEV-ARCHIVE.md).
+Nhật ký lượt (A), quyết định (B), nguồn nghiên cứu (C), số đo nền và fingerprint (D), phiếu đã đóng (E), kiểm chứng lịch tự động (F), đề xuất chờ duyệt (G) nằm ở [`AMC-AUTO-DEV-ARCHIVE.md`](AMC-AUTO-DEV-ARCHIVE.md). Sao lưu và phục hồi ở [`AMC-AUTO-DEV-BACKUP.md`](AMC-AUTO-DEV-BACKUP.md); gói quyết định ở [`AMC-DECISION-PACKAGES.md`](AMC-DECISION-PACKAGES.md); kiểm kê test bỏ qua ở [`AMC-TEST-SKIP-INVENTORY.md`](AMC-TEST-SKIP-INVENTORY.md).
