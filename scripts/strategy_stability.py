@@ -108,11 +108,66 @@ def summarise(runs):
     }
 
 
+def _merge_counters(counters):
+    return dict(sorted(sum((Counter(counter) for counter in counters), Counter()).items()))
+
+
+def _merge_spreads(spreads):
+    """One spread of several spreads that no longer hold their values; the mean is weighted by count."""
+    spreads = list(spreads)
+    count = sum(part["n"] for part in spreads)
+    if not count:
+        return {"n": 0, "min": None, "mean": None, "max": None}
+    return {"n": count, "min": min(part["min"] for part in spreads), "mean": round(sum(part["mean"] * part["n"] for part in spreads) / count, 3),
+            "max": max(part["max"] for part in spreads)}
+
+
+def aggregate(summaries):
+    """Pure totals over several briefs, each already summarised by ``summarise``. It makes no composite score."""
+    per_run = [entry for summary in summaries for entry in summary["tokens"]["per_run"]]
+    needs_edit = sum(summary["review"]["needs_edit"] for summary in summaries)
+    agreement = [summary["agreement"] for summary in summaries]
+    return {
+        "briefs": len(summaries),
+        "runs": sum(summary["runs"] for summary in summaries),
+        "completed": sum(summary["completed"] for summary in summaries),
+        "completion_rate": _rate(sum(summary["completed"] for summary in summaries), sum(summary["runs"] for summary in summaries)),
+        "attempts": sum(summary["attempts"] for summary in summaries),
+        "failed_attempts": sum(summary["failed_attempts"] for summary in summaries),
+        "briefs_with_one_input_version": sum(1 for part in agreement if part["same_input_in_every_run"]),
+        "briefs_with_identical_returns": sum(1 for part in agreement if part["identical_returns"]),
+        "needs_edit": needs_edit,
+        "needs_edit_rate": _rate(needs_edit, sum(summary["completed"] for summary in summaries)),
+        "quality_issue_reasons": _merge_counters(summary["review"]["quality_issue_reasons"] for summary in summaries),
+        "findings_by_outcome": _merge_counters(summary["review"]["findings_by_outcome"] for summary in summaries),
+        "fields_equal_to_studio_suggestion": sum(sum(summary["review"]["fields_equal_to_studio_suggestion"].values()) for summary in summaries),
+        "model_values_in_preview": sum(summary["model_values_in_preview"] for summary in summaries),
+        "tokens": {
+            "in": sum(summary["tokens"]["in"] for summary in summaries),
+            "out": sum(summary["tokens"]["out"] for summary in summaries),
+            "per_run": {key: _spread(entry[key] for entry in per_run) for key in ("in", "out")},
+        },
+        "latency_s": {
+            "per_call": _merge_spreads(summary["latency_s"]["per_call"] for summary in summaries),
+            "per_run": _merge_spreads(summary["latency_s"]["per_run"] for summary in summaries),
+        },
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--evidence", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True, help="summary file, outside the repository")
+    parser.add_argument("--briefs", action="store_true", help="aggregate every summary-*.json of the folder instead of its runs")
     args = parser.parse_args()
+    if args.briefs:
+        summaries = [json.loads(path.read_text(encoding="utf-8")) for path in sorted(args.evidence.glob("summary-*.json"))]
+        if not summaries:
+            sys.exit("no summary-*.json in " + str(args.evidence))
+        result = aggregate(summaries)
+        args.out.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(json.dumps({key: result[key] for key in ("briefs", "runs", "completed", "completion_rate", "attempts", "failed_attempts", "needs_edit")}), "|", args.out)
+        return
     files = sorted(args.evidence.glob("run-*.json"), key=lambda path: int(re.search(r"(\d+)", path.stem).group(1)))
     if not files:
         sys.exit("no run-<n>.json in " + str(args.evidence))

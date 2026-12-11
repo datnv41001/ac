@@ -68,13 +68,14 @@ def facts(case):
     ]
 
 
-def prepare_inputs(api, owner, customer, client, brand, campaign, case, workflows=(c3_assets.RESEARCH, c3_assets.LANDING)):
+def prepare_inputs(api, owner, customer, client, brand, campaign, case, workflows=(c3_assets.RESEARCH, c3_assets.LANDING), fact_list=None):
+    """Build the brief inputs. A case that names its own facts, channel, region or locale keeps them in both the brief and the manifest."""
     base = "/api/tenants/" + owner["tenant"]
     prep, snaps = None, []
     for workflow in workflows:
         label = "marketing_strategy" if workflow == c3_assets.RESEARCH else "landing_page"
         bid = create(api, base + "/workforce/briefs", owner, {"campaign_id": campaign, "recipient_id": customer["id"], "title": case["objective"]})["id"]
-        intent = INTENT | {k: case[k] for k in ("product", "audience", "buyer_action")}
+        intent = INTENT | {k: case[k] for k in ("product", "audience", "buyer_action")} | {k: case[k] for k in ("channel", "region", "locale") if k in case}
         intent.update(
             deliverable_type=label,
             purpose=case["objective"],
@@ -86,7 +87,7 @@ def prepare_inputs(api, owner, customer, client, brand, campaign, case, workflow
             intent["campaign_limits"] = case["campaign_limits"]
         accepted(api.put(base + "/workforce/briefs/" + bid + "/submission", headers=customer["headers"], json=DATA | {"task_intent": intent}))
         if prep is None:
-            prep = prepared(api, owner, base, client, brand, campaign, bid, workflow, case=case | {"facts": facts(case)})
+            prep = prepared(api, owner, base, client, brand, campaign, bid, workflow, case=case | {"facts": fact_list or facts(case)})
             guide = revision(
                 api, owner, prep["path"], "campaign-voice", "guidelines", {"guidance": "Dùng câu ngắn và nêu rõ điều kiện áp dụng.", "tone": "Cụ thể"}
             )
