@@ -18,6 +18,8 @@ Từ 10/12/2026, PO chọn `main` cho phát triển và bàn giao giữa các m�
 
 **10/12/2026 · PASS_DEV tại `82904378`.** Reviewer chạy đạt 2/2 trên desktop và cảm ứng mô phỏng. Cả bốn lần đọc, gồm sau tải lại, đều trỏ về đúng kế hoạch v1 của Hà Nội, mục tiêu tăng yêu cầu báo giá gỗ tiêu âm cho phòng thu và thời hạn 14 ngày. V2 thời hạn 21 ngày vẫn chờ duyệt. Tài liệu Hà Nội đã bàn giao đúng ID; Đà Nẵng vẫn chờ QA. Tài liệu Hà Nội trong lượt này được tạo sẵn cho chiến dịch. [Biên nhận và kết luận reviewer](codex://threads/01a23969-5608-7be2-bfc9-5a76a42c1869).
 
+**11/12/2026 · Đã chạy trong lab tới L3, chưa PASS_DEV.** Tài liệu Strategy do kế hoạch Hà Nội v1 giao tạo đã đi qua ký độc lập, duyệt QA, chia sẻ tới người nhận thử nghiệm; trang nhận có khối kế hoạch v1 với thời hạn 14 ngày. Chuỗi truy nguồn từ bản người nhận về kế hoạch được kiểm bằng `scripts/provenance_chain.py`: 13 mắt xích khớp, 3 mắt xích thiếu, 0 lệch. Chi tiết, giới hạn và thách thức phản biện ở [bằng chứng truy nguồn](docs/AMC-STRATEGY-PROVENANCE-EVIDENCE.md). Toàn bộ do một phiên tự tạo và tự kiểm; chưa có reviewer độc lập, chưa có người dùng thật. Business-accepted Marketing Work Units = 0.
+
 **Điểm tiếp tục · Một tài liệu Strategy do kế hoạch Hà Nội v1 giao tạo (đề xuất, chưa chạy).**
 
 1. Chụp biên nhận v1 đã duyệt trước khi tạo tài liệu: ID chiến dịch, ID/revision/digest kế hoạch, ID brief, ID và digest manifest. Giữ v2 ở trạng thái chờ duyệt và tài liệu Đà Nẵng trùng tiêu đề làm đối chứng.

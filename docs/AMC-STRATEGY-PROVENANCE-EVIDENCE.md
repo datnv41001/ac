@@ -1,0 +1,56 @@
+# AMC · Bằng chứng truy nguồn: từ bản người nhận về kế hoạch đã duyệt
+
+Mức bằng chứng: L3, tích hợp đã xác minh trong phòng lab trên PostgreSQL lab và mô hình trình diễn đã ghim. Không phải nghiệm thu nghiệp vụ (L4), chưa có người dùng thật, chưa có dữ liệu kinh doanh thật.
+
+## Phạm vi và cách đo
+
+- Cây mã: `main` ngày 11/12/2026, sau khi thêm công cụ kiểm chuỗi; commit ghi ở dòng mới nhất của lưu trữ phần A trong [sổ điều hành](AMC-AUTO-DEV-LEDGER.md). Chuỗi được đo là lần chạy hành trình 13:44 của hạng mục AD-02; bằng chứng ở `$W/evidence/AD-02/run6d-2026-12-11T1344/`.
+- Công cụ: `scripts/provenance_chain.py` đọc thư mục bằng chứng và cơ sở dữ liệu lab (chỉ đọc), đối chiếu từng mắt xích bằng id và digest thật, ghi biên nhận ở `$W/evidence/AD-03/chain-receipt.json`. Phần đánh giá của công cụ có 12 phép thử trong bộ mặc định (`tests/test_provenance_chain.py`).
+- Bộ mặc định trên cây có công cụ này: 614 đạt, 334 bỏ qua, 43 subtest đạt (374.38 s). Log: `$W/logs/AD-03-default-pytest.log`.
+- Chạy lại: `set -a; . "$W/lab/auto.env"; set +a; "$PY" -X utf8 scripts/provenance_chain.py --evidence "$W/evidence/AD-02/run6d-2026-12-11T1344" --out "$W/evidence/AD-03/chain-receipt.json"`. Công cụ trả mã 1 khi có mắt xích lệch.
+
+## Chuỗi đã đo
+
+| Bước | Bản ghi | Giá trị |
+|---|---|---|
+| 1. Bản người nhận | `client_reviews` | id `5ad329e3-33ba-477f-b81f-fd2d5c333881`, phiên bản 1, digest `daf92d387ed1…`; khối kế hoạch: bản gốc 1, digest `e3c055f3b4de…`, 14 ngày |
+| 2. Bản đã QA | `deliverables`, lệnh `c3_qa` | tài liệu `8f114fea-7aa2-4c36-81c7-675d3ac1e858`, revision đã duyệt 3 trên 3 lần lưu, digest `daf92d387ed1…`, trạng thái `shared` |
+| 3. Lượt tạo | `workforce_runs`, lệnh `c3_queue` | run `02b96d4a-3b98-44f5-a0ba-16a034dc3c80`, 3 checkpoint, 3 lần gọi mô hình (2301 token vào, 273 ra), trọng số `74a4da8c9fdb…`; manifest `e6792726-b5a0-4a86-a8db-eef1a568f075` digest `dfc4e7b9425c…`; release `cf9078f2aa28…` |
+| 4. Kế hoạch đã duyệt | lệnh `campaign_plan`, `campaign_plan_approve`, `c3_commission` | kế hoạch `31df0e82-fce0-4c19-a670-aaae7cc70283`, bản gốc 1, digest `e3c055f3b4de…`, trạng thái duyệt `approved` |
+
+Các id và digest rút gọn ở đây; giá trị đầy đủ nằm trong biên nhận của công cụ.
+
+## Mắt xích đã kiểm và còn thiếu
+
+Kết quả: 13 đã kiểm, 3 thiếu, 0 lệch.
+
+| Mắt xích | Trạng thái | Ghi chú |
+|---|---|---|
+| Bản người nhận → tài liệu: `deliverable_id` của bản chia sẻ bằng `id` của tài liệu và bằng `deliverable_id` của run | đã kiểm | — |
+| Bản người nhận → bản đã QA: digest bản chia sẻ bằng `qa_approved_digest`, bằng digest trong `qa_evidence` và bằng digest tính lại từ tiêu đề và bản xem trước | đã kiểm | — |
+| Bản đã QA → quyết định QA: lệnh `c3_qa` nêu đúng tài liệu, run, revision đã duyệt và digest | đã kiểm | — |
+| Chữ ký độc lập: quyết định QA chứa chữ ký của cả năm nhóm (ba nhóm nội bộ, hai nhóm cho khách) | đã kiểm | groups signed before the final QA decision |
+| Tài liệu → lượt tạo: `workforce_run_id` trong tài liệu bằng `id` của run và bằng `id` trong bằng chứng | đã kiểm | — |
+| Lượt tạo → tài liệu: `deliverable_id` của run bằng `id` của tài liệu | đã kiểm | — |
+| Lượt tạo → biên nhận xếp việc: lệnh `c3_queue` nêu đúng run, digest manifest, digest release và digest kế hoạch | đã kiểm | — |
+| Lượt tạo → kế hoạch: commission trên run nêu đúng `plan_id`, revision và digest của bản đề xuất kế hoạch | đã kiểm | — |
+| Kế hoạch → manifest: manifest của commission nằm trong các manifest của bản kế hoạch, cùng digest | đã kiểm | — |
+| Kế hoạch đã duyệt: lệnh duyệt nêu đúng `id`, digest, revision và trạng thái `approved` | đã kiểm | — |
+| Bản người nhận → kế hoạch: khối `plan` của bản chia sẻ bằng sáu trường công khai của bản kế hoạch, ở cơ sở dữ liệu và trong bằng chứng | đã kiểm | — |
+| Biên nhận chia sẻ: lệnh `c3_share` nêu đúng bản chia sẻ, run, tài liệu, revision và digest | đã kiểm | — |
+| Lượt tạo gọi mô hình: số checkpoint trên run, trong bằng chứng và số lần gọi kept đều bằng nhau; trọng số bằng trọng số đã ghim | đã kiểm | checkpoints on the run, in the evidence, attempts kept, weights digest |
+| Văn bản tới tay khách ← mô hình: không lần được | thiếu | no delivered sentence can be traced to the model when the editor replaced the model's fields |
+| Trạng thái run sau khi tài liệu được duyệt và chia sẻ | thiếu | the run keeps awaiting_qa after its document was approved and shared |
+| Khách mở được kế hoạch | thiếu | the record names the plan revision; plans are approved by the agency and are not readable by the customer |
+
+## Mắt xích còn thiếu, giải thích
+
+1. **Văn bản tới tay khách không lần về được mô hình.** Bi tập đã thay cả 6 trường do mô hình viết bằng đề xuất tất định của Studio trước khi QA. Chuỗi này chứng minh truy nguồn và bàn giao của một tài liệu, không chứng minh năng lực của mô hình.
+2. **Run không phản ánh kết quả.** Tài liệu đã được duyệt và chia sẻ nhưng run vẫn ở `awaiting_qa`. Người lần chuỗi phải đi qua trường của tài liệu, không qua trạng thái run.
+3. **Khách không mở được kế hoạch.** Bản chia sẻ nêu id, revision, digest, mục tiêu và thời hạn của kế hoạch, nhưng trang người nhận không có lối mở nội dung kế hoạch. Theo mã, kho kế hoạch chỉ nhận bốn vai trò nội bộ của tenant (owner, admin, editor, viewer ở `app/knowledge_store.py`) nên thành viên có vai trò khác bị từ chối. Mắt xích này công cụ ghi nhận là thiếu cố định; kết luận dựa trên đọc mã và trang đã chụp, chưa có phép thử quyền trong lượt này.
+4. **Màn bàn giao nội bộ chưa đủ chuỗi.** Theo mã, khối `provenance` của `GET …/content-handoff` có brief, run, tài liệu, manifest, chữ ký và biên nhận QA, nhưng không có kế hoạch đã duyệt, biên nhận xếp việc và bản người nhận. Reviewer hiện phải dùng công cụ kiểm chuỗi hoặc tra trực tiếp.
+5. **Một lần chạy, dữ liệu tổng hợp.** Chỉ một kế hoạch của fixture Hà Nội trên lab; chưa nói được gì về độ ổn định (AD-25) hay ngành khác.
+
+## Thách thức dành cho người phản biện
+
+(1) Toàn bộ bằng chứng do một mô hình, một phiên tạo và tự kiểm; chưa có reviewer độc lập. (2) Model là model trình diễn 0.5B và phần việc của nó đã bị thay hết trước khi bàn giao. (3) Công cụ kiểm chuỗi dùng quyền đọc của danh tính migration trong lab, không phải quyền của một reviewer thật. (4) Hai mắt xích thiếu đầu đo từ dữ liệu thật của lượt chạy; mắt xích "khách mở được kế hoạch" dựa trên đọc mã, chưa có phép thử. Với cả ba mắt xích này, công cụ hiện không thể ghi trạng thái đã kiểm. (5) Chữ ký từng nhóm được kiểm bằng sự có mặt trong quyết định QA, chưa kiểm lại digest tài sản của từng chữ ký ở đây. (6) Bộ PostgreSQL đầy đủ và các kiểm tra nâng cấp chưa chạy lại với lược đồ 27. (7) Chưa có phép thử âm ở cấp SQL cho chính sách chèn khối kế hoạch.
