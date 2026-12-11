@@ -1,0 +1,38 @@
+# AMC · Bài học của vòng tự động
+
+Bài học do chính vòng tự động ghi lại sau khi trả giá bằng thời gian; mỗi bài một dòng, đánh số liên tục. Bài học là ghi chú của người làm, không phải quy tắc: quy tắc ở `AGENTS.md` và ở [sổ điều hành](AMC-AUTO-DEV-LEDGER.md). Bài (1) đến (29) chuyển nguyên văn từ dòng «Checkpoint» của sổ ở lượt 17 ngày 11/12/2026 (chỉ viết hoa chữ cái đầu của 28 bài), chưa rà lại lời; bài kế tiếp ghi thẳng vào đây. Sổ giữ một con trỏ tới tệp này.
+
+1. Bộ mặc định không thấy chính sách PostgreSQL
+2. Cột JSON của ORM nhận `None` thành JSON null
+3. Một phép thử chạy mã cũ có thể đỏ vì nhiều lớp
+4. Không kết thúc lượt khi còn việc nợ
+5. Script ghi sổ dùng thư viện chung ở ngoài repo
+6. Khi đo độ ổn định, băm cả phần đầu vào
+7. Công cụ gọi PowerShell nên đọc byte rồi tự giải mã
+8. Không dùng `stash` hay `reset` để kiểm lại RED
+9. Số của trợ lý khảo sát phải kiểm lại bằng script
+10. Phép thử về thứ tự không được giả định thứ tự mã hiệu ngẫu nhiên: liệt kê ngược thứ tự sắp để mã cũ lỗi một cách chắc chắn
+11. Nối câu vào dòng sổ phải chấm câu trước đó
+12. Interpreter ghim không có `psycopg2`; kết nối PostgreSQL ngoài ứng dụng dùng `psycopg` như `scripts/provenance_chain.py`
+13. Script mở hạng mục phải ghi trạng thái vào ô thứ tư của dòng mục 7 và nên chạy kiểm hình dạng ngay sau commit mở (lượt 20:56 ghi sai ô, chỉ phát hiện khi chốt)
+14. Phép đo gặp một brief bị sản phẩm từ chối thì ghi brief đó thành kết quả riêng rồi đo tiếp, không dừng cả lượt
+15. Khi liệt kê log của lượt, bỏ tệp `*-run-begin.out` vì nó chứa token
+16. Mọi nhận định trong báo cáo («năm trường», «toàn bộ lỗi nằm ở sáu trường») phải kiểm bằng script có chuẩn hoá tên trường, vì dữ liệu thô có lúc mang tiền tố `studio.`, có lúc chỉ có tên trống
+17. `PYTHONPATH` trên Windows ngăn bằng dấu chấm phẩy, script kiểm fixture đặt ở `$W/tmp` và chạy với `PYTHONPATH` gồm repo và `tests`
+18. Hành trình đo nhận `id` của bản ghi, không nhận cả bản ghi
+19. Cổng nhiều điều kiện thì tách điều kiện do dữ liệu khỏi điều kiện do mô hình, và không viết lại cổng cho đạt
+20. Cùng một yêu cầu có thể cho nhiều đầu ra vì máy chủ dùng lại kết quả tính toán prompt đã lưu: khi đo độ ổn định, ghi số token máy chủ dùng lại ở mỗi lượt và báo theo trạng thái có tên
+21. Biến thể nhỏ nhất để thử nhân quả là một cờ của chính yêu cầu (`cache_prompt: false`), không cần đổi container
+22. Khi đối chiếu đầu ra của hai phép đo, so từng trường để thấy các bản khác nhau ở đâu
+23. Tệp bằng chứng của phép đo nên ghi cả thời điểm từng lượt gọi (công cụ AD-48 chưa ghi; lấy từ thời điểm sửa của log)
+24. Trước khi dò một endpoint của máy chủ, xem ứng dụng tự gọi địa chỉ nào: lượt 21:45 dò `/props` dưới `/v1` nên ghi sai là máy chủ không mở endpoint đọc thiết lập mặc định, trong khi `/props` nằm ở gốc máy chủ
+25. Digest chuẩn (sắp xếp khóa) không thấy thứ tự khóa, mà thứ tự thuộc tính trong schema đổi đầu ra của mô hình: một công cụ đo ngoài ứng dụng phải gửi thân yêu cầu đúng thứ tự khóa của ứng dụng (PostgreSQL `jsonb`: khóa ngắn trước, rồi theo byte), nếu không là đo một yêu cầu khác
+26. Mọi câu «ở cả ba brief», «mọi lần» phải kiểm bằng script trước khi viết: lượt này suýt ghi ba lần chạy tắt bộ nhớ đệm trùng lần chạy 1 ở cả ba brief, chỉ đúng ở `seller-01`
+27. Ghi câu trả lời của mỗi lượt gọi mô hình xuống tệp ngay khi nhận, trước mọi phép tính khác: một lượt gọi bị lỗi script sau khi máy chủ trả lời nên mất đầu ra
+28. Khi so đầu ra của hai phép đo, dùng một cách băm cho cả hai và lọc theo thân yêu cầu
+29. Chạy script chốt ở chế độ xem trước rồi đọc lại bản xem trước trước khi ghi
+30. Số trong chữ ghi vào sổ chỉ là biến lấy từ tệp hoặc Git; dụng cụ chốt `run_close.py` từ chối ghi khi thấy một con số không rõ nguồn.
+31. Không viết script chốt mới cho từng lượt: dùng `run_close.py` (thao tác và kiểm tra viết một lần), script của lượt chỉ chứa số liệu và chữ.
+32. Mỗi cam kết ghi ở review phải có việc làm ngay trong cùng lượt: review lúc 19:04 ngày 11/12/2026 cam kết bớt script chốt mà tám lượt sau vẫn có tám script chốt mới.
+33. Sau khi sửa một script bằng nhiều lần sửa, kiểm cú pháp bằng `py_compile` và đọc lại tệp trước khi chạy.
+34. Trước khi viết «N lần liên tiếp» hay «mọi lần», đếm từ log hoặc từ tệp bằng chứng.
