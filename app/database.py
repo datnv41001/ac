@@ -19,7 +19,8 @@ if APP_ENV == "production" and not DATABASE_URL.startswith("postgresql"):
     raise RuntimeError("Production requires PostgreSQL; local SQLite is not multi-tenant-safe.")
 
 args = {"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {}
-engine = create_engine(DATABASE_URL, pool_pre_ping=True, connect_args=args)
+# Bound values stay out of database error text, which servers write to their logs.
+engine = create_engine(DATABASE_URL, pool_pre_ping=True, connect_args=args, hide_parameters=True)
 
 if DATABASE_URL.startswith("sqlite"):
     @event.listens_for(engine, "connect")

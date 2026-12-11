@@ -7,7 +7,7 @@ import httpx
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, event
-from sqlalchemy.exc import StatementError
+from sqlalchemy.exc import DBAPIError, StatementError
 from sqlalchemy.orm import Session
 from sqlalchemy.pool import StaticPool
 
@@ -134,3 +134,20 @@ def test_invalid_authentication_input_is_not_echoed(api, path):
     response = api.post(path, json={"email": 123, "password": password})
     assert response.status_code == 422, response.text
     assert password not in response.text and "123" not in response.text
+
+
+def test_bound_values_stay_out_of_database_error_text(api):
+    """A failed statement must not carry its bound values in the exception text, which the server writes to its log."""
+    from sqlalchemy import text
+
+    from app.database import engine
+
+    if engine.dialect.name != "postgresql":
+        # The default suite must not open the file engine; the setting is what the error text depends on.
+        assert engine.hide_parameters is True
+        return
+    secret, note = "SYNTHETIC-SIGNING-KEY-" + uuid4().hex, "SYNTHETIC-NOTE-" + uuid4().hex
+    with pytest.raises(DBAPIError) as caught:
+        with engine.connect() as connection:
+            connection.execute(text("INSERT INTO synthetic_missing_table (secret, note) VALUES (:secret, :note)"), {"secret": secret, "note": note})
+    assert secret not in str(caught.value) and note not in str(caught.value)
