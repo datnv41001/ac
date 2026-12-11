@@ -7,7 +7,7 @@ Mỗi gói có 11 trường: vấn đề; vì sao quyền hiện tại không đ
 | Mã | Việc cần quyết | Trạng thái |
 |---|---|---|
 | XD-01 | Sao lưu ngoài ổ đĩa | Đủ dữ liệu; chờ quyết |
-| XD-02 | Model mạnh hơn và phần cứng | Bản nháp; chờ số đo của AD-25 và AD-35 |
+| XD-02 | Model mạnh hơn và phần cứng | Đủ số đo nền và giá tra ngày 11/12/2026 (AD-36); chờ chủ dự án quyết định |
 | XD-03 | Pilot nghiệp vụ | Chưa lập; chờ kiểm kê bộ pilot ở AD-32 |
 | XD-04 | Tích hợp marketing (đầu nối thật) | Chưa lập; chờ thiết kế và phép thử sandbox ở AD-06 đến AD-09 |
 | XD-05 | Production | Chưa lập; chờ AD-16 đến AD-18 và đánh giá bảo mật độc lập |
@@ -32,17 +32,28 @@ Mỗi gói có 11 trường: vấn đề; vì sao quyền hiện tại không đ
 
 | Trường | Nội dung |
 |---|---|
-| Vấn đề | Model đang ghim là Qwen2.5-0.5B, chỉ để trình diễn. Repo đã đo: hai agent chuyên môn chấm mù cho 0/8 bản của 0.5B dùng được ngay, bản tất định 2/8 ([`c3-product-v2/RESULTS.md`](evaluation/c3-product-v2/RESULTS.md)); phần đánh giá tham khảo của AI thấy 0/10 brief có bản nhận dùng được ([`C3-QUALITY-RESULTS.md`](evaluation/C3-QUALITY-RESULTS.md)). Chưa có phiếu của người làm Marketing. Với model này, năng lực chuyên môn của các vai trò AI không thể đạt chất lượng nghề nghiệp. |
+| Vấn đề | Model đang ghim là Qwen2.5-0.5B, chỉ để trình diễn. Repo đã đo: hai agent chuyên môn chấm mù cho 0/8 bản của 0.5B dùng được ngay, bản tất định 2/8 ([`c3-product-v2/RESULTS.md`](evaluation/c3-product-v2/RESULTS.md)); phần đánh giá tham khảo của AI thấy 0/10 brief có bản nhận dùng được ([`C3-QUALITY-RESULTS.md`](evaluation/C3-QUALITY-RESULTS.md)). Chưa có phiếu của người làm Marketing. Đo trên 8 brief WF-03 (AD-35): 24/24 bản đầu phải sửa ở cả hai trạng thái máy chủ. Với model này, năng lực chuyên môn của các vai trò AI không thể đạt chất lượng nghề nghiệp. |
 | Vì sao quyền hiện tại không đủ | Giới hạn cứng số 5 của sổ: chỉ dùng trọng số đã ghim, không tự tải trọng số khác, không cài phần mềm, không khóa API mới, không dịch vụ trả phí. Chi tiêu và dữ liệu rời máy thuộc chủ dự án. |
 | Phương án | A. Giữ 0.5B: phí 0, chỉ chứng minh được kỹ thuật. B. Model 7B chạy cục bộ trên máy này. C. Model lớn hơn (14B trở lên) trên máy này. D. Model qua API, chỉ dùng cho đánh giá với brief tổng hợp. E. Thuê máy GPU cho các đợt benchmark. F. Kết hợp: model cục bộ cho hồi quy, API cho đánh giá chất lượng. |
-| Phương án đề xuất | Bước đầu là B, vì không mất phí và dữ liệu không rời máy; quyết định sau khi có số đo của AD-25 và AD-35. C không khả thi trên máy này. D, E, F chỉ cân nhắc khi B vẫn không đủ. |
-| Chi phí | A, B: phí nhà cung cấp 0; B cần khoảng 4,7 GB đĩa cho trọng số. D, E: chưa tra giá; AD-36 bổ sung. |
-| Rủi ro | B: máy chỉ còn 16,6 GB đĩa trống và 15,8 GB RAM; chạy song song PostgreSQL và model có thể chật. Repo đã ghi trường hợp bản 7B gọi sản phẩm là "chất lượng cao", "giá tốt" mà nguồn không xác nhận ([`RESULTS.md`](evaluation/c3-product-v2/RESULTS.md)): model mạnh hơn vẫn sinh khẳng định thiếu căn cứ. D: dữ liệu rời máy, phát sinh phí theo token. |
-| Phạm vi quyền cần bổ sung | B: cho phép tải trọng số Qwen2.5-7B-Instruct Q4_K_M theo revision và digest đã ghi trong [`C3_STRONGER_ROLE.md`](evaluation/C3_STRONGER_ROLE.md) (giấy phép Apache-2.0); nếu dùng GPU thì thêm một image llama.cpp khác image đang ghim. D: khóa API và ngân sách theo token. E: ngân sách thuê máy. |
+| Phương án đề xuất | Bước đầu là B, vì không mất phí và dữ liệu không rời máy; quyết định sau khi có số đo của AD-25 và AD-35. Số đo đã có: với model hiện tại 24/24 bản đầu phải sửa; chi phí theo token của phương án D không là trở ngại (đến 0,0209 USD một lần chạy với model đắt nhất trong trường «Chi phí»), thứ cần quyết là khóa API, ngân sách và dữ liệu rời máy. Đề xuất của vòng tự động, chưa quyết: giữ B làm bước đầu; nếu B vẫn không đủ thì cân nhắc D chỉ với brief tổng hợp. C không khả thi trên máy này. D, E, F chỉ cân nhắc khi B vẫn không đủ. |
+| Chi phí | Tra ngày 11/12/2026 ở trang chính thức, giá công bố chưa kể thuế. Cỡ chi phí tính từ token đo của model 0,5B (khoảng 2 505 token vào, 336 token ra mỗi lần chạy WF-03); model khác đếm token khác nhau nên đây là cỡ, không phải hóa đơn. A, B: phí nhà cung cấp 0. B: Qwen2.5-7B-Instruct Q4_K_M ở revision đã ghim gồm hai phân đoạn, tổng 4 683 073 632 byte (4,68 GB), giấy phép Apache-2.0; đĩa còn khoảng 24,2 GB sau khi tải. C: Qwen2.5-14B-Instruct Q4_K_M gồm ba phân đoạn, tổng 8 988 110 496 byte (8,99 GB); đĩa còn khoảng 19,9 GB, vẫn trên mức 10 GB của điều kiện dừng. D, mỗi lần chạy, USD: OpenAI, mức thấp nhất trong 12 mức in trên trang: 0,0002; OpenAI, mức thấp thứ hai: 0,0004; Anthropic Haiku 4.5: 0,0042; Anthropic Sonnet 4.5: 0,0126; Anthropic Opus 4.5: 0,0209; Anthropic Sonnet 5.5: 0,0084; Anthropic Opus 5.5: 0,0168; mỗi 1 000 lần chạy, USD: OpenAI, mức thấp nhất trong 12 mức in trên trang: 0,21; OpenAI, mức thấp thứ hai: 0,42; Anthropic Haiku 4.5: 4,19; Anthropic Sonnet 4.5: 12,56; Anthropic Opus 4.5: 20,94; Anthropic Sonnet 5.5: 8,38; Anthropic Opus 5.5: 16,75. E: thuê theo giờ theo trang RunPod, USD một giờ: RTX A5000 0,27, RTX 3090 0,50, RTX 4090 0,89 (đều 24 GB VRAM); chưa kể lưu trữ và truyền dữ liệu; thời gian chạy một đợt benchmark chưa đo. F: cộng theo phần dùng. Chưa tra: bảng giá Gemini (trang tải về không trích được bằng script trong lượt này) và giá mua phần cứng mới (không nằm trong sáu phương án). Nguồn và số trích ở bảng giá dưới đây và ở lưu trữ phần C; bản lưu trang ở `$W/evidence/AD-36/web/`. |
+| Rủi ro | B: máy còn khoảng 24,2 GB đĩa trống sau khi tải trọng số 4,68 GB (đo lại ngày 11/12/2026 lúc 23:22: 28,9 GB trống; lần đo lúc 10:50 ghi 16,6 GB) và 15,8 GB RAM; chạy song song PostgreSQL và model có thể chật. Repo đã ghi trường hợp bản 7B gọi sản phẩm là "chất lượng cao", "giá tốt" mà nguồn không xác nhận ([`RESULTS.md`](evaluation/c3-product-v2/RESULTS.md)): model mạnh hơn vẫn sinh khẳng định thiếu căn cứ. D: dữ liệu rời máy, phát sinh phí theo token. |
+| Phạm vi quyền cần bổ sung | B: cho phép tải trọng số Qwen2.5-7B-Instruct Q4_K_M theo revision và digest đã ghi trong [`C3_STRONGER_ROLE.md`](evaluation/C3_STRONGER_ROLE.md) (giấy phép Apache-2.0); nếu dùng GPU thì thêm một image llama.cpp khác image đang ghim. D: khóa API và ngân sách theo token (cỡ chi phí ở trường «Chi phí»). E: ngân sách thuê máy. |
 | Tiêu chí nghiệm thu | Chạy benchmark theo 21 tiêu chí trên bộ holdout đã có; so với 0.5B và với baseline tất định trên cùng brief; ghi token, độ trễ, RAM đỉnh, lỗi điển hình có trích dẫn. Không kết luận từ một lần chạy. |
 | Điều kiện dừng | Dừng nếu đĩa còn dưới 10 GB, nếu RAM không đủ ở context 8 192 token, nếu digest trọng số không khớp. |
 | Rollback | Quay về trọng số và image đã ghim trong `scripts/fetch_workforce_model.py` và `compose.yaml`; xóa trọng số mới. |
 | Việc tiếp tục được khi chưa duyệt | Đo độ ổn định của 0.5B (AD-25); kiểm kê dụng cụ đánh giá có sẵn và thiết kế benchmark (AD-34); chạy benchmark với 0.5B (AD-35); hoàn tất gói này (AD-36). |
+
+**Bảng giá đã tra · ngày 11/12/2026, trang tải về lúc 23:49 giờ địa phương; bản lưu ở `$W/evidence/AD-36/web/`, mã băm của sáu trang đầu trong `extract.json`.**
+
+| Nguồn | Nội dung | Giá đọc được | Ghi chú |
+|---|---|---|---|
+| [anthropic.com/pricing](https://www.anthropic.com/pricing) | Anthropic API, USD mỗi 1M token (đọc cache, ghi cache, vào, ra) | Haiku 4.5: 0.10, 1.25, 1, 5; Sonnet 4.5: 0.30, 3.75, 3, 15; Opus 4.5: 0.50, 6.25, 5, 25; Sonnet 5.5: 0.10, 2.50, 2, 10; Opus 5.5: 0.20, 5, 4, 20 | Tên model đứng ngay trước bốn ô giá; ba model cũ khớp giá công bố đã biết từ trước (không lấy từ repo); Haiku 5.5 có bảng theo kích thước prompt nên không dẫn |
+| [openai.com/api/pricing](https://openai.com/api/pricing/) | OpenAI API, USD mỗi 1M token (vào, vào từ cache, ra) | 0.05 / 0.005 / 0.25 và 0.10 / 0.01 / 0.50 (hai mức thấp nhất trong 12 mức) | Chưa gắn được tên model bằng script; tiêu đề trang khi tải: «Business Pricing \| OpenAI» |
+| [runpod.io/pricing](https://www.runpod.io/pricing) | Thuê GPU theo giờ, USD | RTX A5000 0.27; RTX 3090 0.5; RTX 4090 0.89 | Loại máy (cộng đồng hay riêng) không phân biệt được trong bản trích |
+| [Danh mục tệp Qwen2.5-7B-Instruct-GGUF ở revision đã ghim](https://huggingface.co/api/models/Qwen/Qwen2.5-7B-Instruct-GGUF/tree/main?revision=bb5d59e06d9551d752d08b292a50eb208b07ab1f) | Kích thước tệp Q4_K_M | 4 683 073 632 byte | Giấy phép Apache-2.0 theo thẻ model |
+| [Danh mục tệp Qwen2.5-14B-Instruct-GGUF](https://huggingface.co/api/models/Qwen/Qwen2.5-14B-Instruct-GGUF/tree/main) | Kích thước tệp Q4_K_M | 8 988 110 496 byte | Đọc ở nhánh chính lúc 23:52, chưa ghim revision; chưa có trong `C3_STRONGER_ROLE.md` |
+| [ai.google.dev/gemini-api/docs/pricing](https://ai.google.dev/gemini-api/docs/pricing) | Gemini API | Chưa trích được | Trang tải về 190 677 byte nhưng phần chữ sau khi bỏ thẻ chỉ còn 62 ký tự; để lượt kế |
 
 ## Số đo máy phát triển
 
@@ -54,6 +65,7 @@ Mỗi gói có 11 trường: vấn đề; vì sao quyền hiện tại không đ
 | CPU | Intel Core i5-13400F, 10 nhân, 16 luồng |
 | RAM | 15,8 GB |
 | Ổ đĩa | Một ổ C:, 475,9 GB, còn 16,6 GB trống |
+| Đo lại ngày 11/12/2026 lúc 23:22 | Còn 28,9 GB đĩa trống trên 475,9 GB; RAM 15,8 GB; cùng CPU và GPU (`$W/logs/AD-36-hardware.txt`) |
 | Image máy chủ mô hình đang ghim | `ghcr.io/ggml-org/llama.cpp:server` theo digest trong `compose.yaml`; chưa kiểm build này có dùng GPU không |
 
 ## Tài liệu trong repo đã có về chủ đề này
