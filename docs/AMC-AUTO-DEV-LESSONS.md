@@ -46,3 +46,5 @@ Bài học do chính vòng tự động ghi lại sau khi trả giá bằng th�
 39. Một phép thử đỏ đơn lẻ trong bộ mặc định phải được tái hiện và giải thích trước khi gọi là nhiễu hay hồi quy: chạy lẻ nhiều lần, chạy lại toàn bộ, rồi đọc cơ chế (lượt 23: đồng hồ 15,6 ms một bước và sắp theo UUID).
 40. Một script đột biến từ chối khi chuỗi cần gỡ xuất hiện hai lần trong tệp (đúng), nhưng lần chạy pytest ngay sau đó là lần chạy trên mã nguyên vẹn: xóa log của lần chạy đó ngay để không nhầm nó với kết quả đột biến, rồi gắn đột biến lại theo ngữ cảnh duy nhất.
 41. Kiểm kê theo hậu tố `id` bắt cả khóa bấm trùng (`request_id`), không chỉ mã đối tượng; khi đọc một kiểm kê như vậy phải tách hai loại ra trước khi đếm việc còn lại.
+
+42. Một giả định về mã trạng thái phải đọc từ mã trước khi viết vào phép thử: tôi giả định người ngoài tenant nhận 403 ở điểm thêm thành viên, sản phẩm trả 404 để giấu sự tồn tại của tenant; viết sai giả định làm phép thử đỏ một lần vì lý do không phải lỗi sản phẩm.
