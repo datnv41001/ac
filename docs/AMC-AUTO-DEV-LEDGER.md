@@ -35,6 +35,8 @@ Khôi phục nhanh từ bảng này; mỗi lượt có tiến triển cập nh�
 
 Quy tắc cập nhật bộ đếm nằm ở mục 5, đoạn "Review quản trị". Lượt không có khóa không sửa sổ nên không tự cộng được: trước khi kết thúc nó thêm đúng một dòng vào `$W/logs/run-tally.log` (giờ, `BUSY` hoặc `BLOCKED`, mã hạng mục của khóa). Lượt kế tiếp có khóa đếm các dòng sau số đã ghi trong `$W/logs/run-tally.folded` (chưa có tệp thì tính từ đầu), cộng vào hai bộ đếm "không có khóa", rồi ghi số dòng đã cộng vào tệp đó.
 
+**Checkpoint cho lượt kế (ghi lúc 12:07 ngày 11/12/2026).** Việc ưu tiên: AD-02 theo phiếu nháp ở mục 8. Trước khi sửa, đọc thân các hàm QA và chia sẻ ở các tệp mà phiếu đã liệt kê, rồi bổ sung trường 6, 8 và 11; kiểm trước xem `document.content` có khóa nào giữ các trường của mô hình. Không có thao tác dang dở; cây sạch, HEAD là commit ghi sổ của dòng mới nhất ở lưu trữ phần A. Điều kiện cần kiểm đầu lượt: `backup\HEAD.txt` bằng `git rev-parse HEAD`, và ghi lời xác nhận điểm 9 và điểm 11 của lưu trữ phần F vào dòng A của lượt đó; điền cột Lượt 2 của phần F. Tệp tiếp: `tests/browser_strategy_model_return.py` (dùng lại `PlanLab`, `drive`, `model_facts`); lệnh chạy phép thử hành trình có ở phiếu AD-01 đã đóng, lưu trữ phần E, trường 11. Lab: hai container đang chạy.
+
 ## 1. Ủy quyền, phạm vi và cách điều hành
 
 Chủ dự án giao ngày 11/12/2026: toàn quyền hoàn thiện AMC, tự quyết, tự chạy định kỳ 15 phút một lần, kiêm bảo mật, kiểm thử, dọn và tối ưu, vừa làm vừa nghiên cứu; sau đó nâng cấp thành điều hành toàn bộ sản phẩm (mandate V2) và yêu cầu mọi thứ nằm trên `main`.
