@@ -2,7 +2,7 @@
 
 ## Phát triển tự động trên `main` (11/12/2026)
 
-Các commit phát triển tự động nằm trên `main`, tiếp nối `86e2d924`, trong bản sao làm việc trên máy phát triển; chưa đẩy lên GitHub. Chủ dự án uỷ quyền phát triển tự động theo lịch 15 phút một lần và yêu cầu mọi thứ nằm trên `main`, không có nhánh khác. Giới hạn, quy trình mỗi lượt, danh mục việc và nhật ký nằm ở [sổ phát triển tự động](docs/AMC-AUTO-DEV-LEDGER.md). Hai công cụ mới: `scripts/auto_runtime_lock.py` kiểm lại mọi contract đã phát hành rồi mới ghi fingerprint; `scripts/auto_lab.py` dựng PostgreSQL thử và máy chủ mô hình đã ghim trên loopback, kèm khóa để hai lượt không sửa cùng một cây. Kết quả là kiểm kỹ thuật trong môi trường phát triển, chưa phải nghiệm thu nghiệp vụ.
+Các commit phát triển tự động nằm trên `main`, tiếp nối `86e2d924`, trong bản sao làm việc trên máy phát triển; chưa đẩy lên GitHub. Chủ dự án uỷ quyền phát triển tự động theo lịch 15 phút một lần và yêu cầu mọi thứ nằm trên `main`, không có nhánh khác. Trạng thái, giới hạn, quy trình mỗi lượt, danh mục việc và nhật ký nằm ở [sổ phát triển tự động](docs/AMC-AUTO-DEV-LEDGER.md); tầm nhìn, cách làm việc và danh mục kiểm nằm ở [Master Instructions](docs/AMC-MASTER-INSTRUCTIONS.md). Hai công cụ mới: `scripts/auto_runtime_lock.py` kiểm lại mọi contract đã phát hành rồi mới ghi fingerprint; `scripts/auto_lab.py` dựng PostgreSQL thử và máy chủ mô hình đã ghim trên loopback, kèm khóa để hai lượt không sửa cùng một cây. Kết quả là kiểm kỹ thuật trong môi trường phát triển, chưa phải nghiệm thu nghiệp vụ.
 
 ## Kiểm định runtime của bản gộp ngày 10/12/2026
 
