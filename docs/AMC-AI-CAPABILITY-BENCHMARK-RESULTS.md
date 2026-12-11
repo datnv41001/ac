@@ -1,6 +1,6 @@
 # AMC AI Capability Benchmark · kết quả lượt đo WF-03 (AD-35)
 
-Ngày 11/12/2026. Mức L3: đo trong phòng lab bằng máy, trên model trình diễn Qwen2.5-0.5B đã ghim (`scripts/fetch_workforce_model.py`); không có điểm của người làm Marketing. Mọi số dưới đây do script đọc từ `$W/evidence/AD-35/benchmark.json`, các tệp tóm tắt trong cùng thư mục và `$W/evidence/AD-48/summary.json`; không số nào chép tay. Thiết kế ở `docs/AMC-AI-CAPABILITY-BENCHMARK-DESIGN.md`.
+Ngày 11/12/2026. Mức L3: đo trong phòng lab bằng máy, trên model trình diễn Qwen2.5-0.5B đã ghim (`scripts/fetch_workforce_model.py`); không có điểm của người làm Marketing. Mọi số dưới đây do script đọc từ `$W/evidence/AD-35/benchmark.json`, các tệp tóm tắt trong cùng thư mục, `$W/evidence/AD-48/summary.json` và `$W/evidence/AD-35/cold/comparison.json`; không số nào chép tay. Thiết kế ở `docs/AMC-AI-CAPABILITY-BENCHMARK-DESIGN.md`.
 
 ## 1. Kết luận
 
@@ -8,8 +8,9 @@ Ngày 11/12/2026. Mức L3: đo trong phòng lab bằng máy, trên model trình
 2. Không bản đầu nào dùng được ngay: 24/24 bản phải sửa trước khi ký (theo rà soát của sản phẩm).
 3. Lỗi điển hình là chép lại câu có sẵn: 38 lỗi lặp, rơi vào 3 trường; trong 11 trường nhân viên của bản đầu, năm trường trùng với đề xuất tất định của Studio ở mọi lần chạy, sáu trường kia hầu như không bao giờ trùng.
 4. Chi phí thấp và ổn định: mỗi brief khoảng 2 505 token vào, 336 token ra, 19,93 giây trên máy lab.
-5. Đầu vào đã tái lập được (AD-46), nhưng cùng một đầu vào cho 2 bản trả về (8 cặp vai × brief trên 6/8 brief). Đo thẳng ở AD-48 (mục 8): sự đổi khác đến từ việc máy chủ mô hình dùng lại kết quả tính toán prompt đã lưu hay tính lại, không từ lấy mẫu.
-6. 2/5 brief holdout chọn đo không vào được quy trình: đơn giá dùng đơn vị bán «service», mà sản phẩm đòi đơn vị bán chính xác.
+5. Đầu vào đã tái lập được (AD-46), nhưng ở trạng thái mặc định của máy chủ cùng một đầu vào cho 2 bản trả về (8 cặp vai × brief trên 6/8 brief). Đo thẳng ở AD-48 (mục 8): sự đổi khác đến từ việc máy chủ mô hình dùng lại kết quả tính toán prompt đã lưu hay tính lại, không từ lấy mẫu.
+6. Ở trạng thái tham chiếu (tắt bộ nhớ đệm prompt) cổng của AD-46 đạt trên 3 brief holdout đo được: mỗi vai một phiên bản đầu vào và mô hình trả về y hệt ở cả ba lần; ở trạng thái mặc định cổng không đạt (1/3 brief có một phiên bản đầu vào ở cả ba vai). Bảng ở mục 4.
+7. 2/5 brief holdout chọn đo không vào được quy trình: đơn giá dùng đơn vị bán «service», mà sản phẩm đòi đơn vị bán chính xác.
 
 ## 2. Cách đo
 
@@ -17,7 +18,8 @@ Ngày 11/12/2026. Mức L3: đo trong phòng lab bằng máy, trên model trình
 - Mỗi brief chạy ba lần, mỗi lần một bản sao riêng của brief dựng qua API nghiệp vụ như hành trình kế hoạch đã duyệt; giữ mọi lần trả về đầu, không chạy lại để lấy kết quả đẹp hơn.
 - Đường chạy: director → research → strategy trên model ghim qua loopback; sau đó đọc bản đầu và trang Studio của sản phẩm.
 - Công cụ: hành trình đo `tests/browser_strategy_benchmark.py`; bộ chuyển brief `tests/holdout_brief.py` (phép thử `tests/test_holdout_brief.py`); `scripts/strategy_stability.py` (`summarise` cho mỗi brief, `aggregate` cho cả bộ).
-- 72 lượt gọi mô hình, trong hạn mức 96 lượt của phiếu AD-35.
+- Trạng thái máy chủ: lượt 20:56 đo ở trạng thái mặc định; hành trình khi đó không ghi số token máy chủ dùng lại. Mục 3 đến 6 là số của lượt đó. Lượt 22:15 đo lại ba brief holdout của cổng, mỗi brief ba lần, ở trạng thái tắt bộ nhớ đệm prompt: hành trình tự gửi yêu cầu (cùng thân yêu cầu, thêm `cache_prompt: false`) và ghi trạng thái máy chủ của mỗi lượt (`$W/evidence/AD-35/cold/`); số ở bảng cuối mục 4 và ở mục 8.
+- 72 lượt gọi mô hình ở trạng thái mặc định, trong hạn mức 96 lượt của phiếu AD-35. Lượt 22:15 dùng 27 lượt cho cổng ở trạng thái tắt bộ nhớ đệm, 2 lượt cho phép kiểm ở mục 8 và 1 lượt bị lỗi công cụ sau khi máy chủ đã trả lời (mục 7): đúng hạn mức 30 lượt ghi ở phiếu trước khi gọi.
 
 ## 3. Số theo tiêu chí của phần H
 
@@ -27,7 +29,7 @@ Ngày 11/12/2026. Mức L3: đo trong phòng lab bằng máy, trên model trình
 | 19 · chất lượng đầu ra (phần máy) | 24/24 bản đầu phải sửa; 38 lỗi lặp; kết quả rà soát: verified 168, editorial 99, unresolved 118, needs_correction 16, contradiction 9 | Chỉ là rà soát của sản phẩm; chưa có điểm của người |
 | 21 · chi phí và độ trễ | mỗi brief 2 465 đến 2 587 token vào, 303 đến 395 token ra; mỗi lượt gọi 2,17 đến 9,34 giây (trung bình 4,25); mỗi lần chạy 16,81 đến 25,52 giây | Phí nhà cung cấp 0; chưa có thời gian của người |
 | 5 · nghiên cứu thông tin (phần máy) | 118 câu chưa kiểm được trên 24 bản đầu (4,9 câu mỗi bản) | Vai không duyệt web; đo là việc dùng nguồn được cấp |
-| 13 · phối hợp giữa các vai (tín hiệu thô) | 5/8 brief có một phiên bản đầu vào ở cả ba vai; 2/8 brief có mô hình trả về y hệt | Sự khác nhau của đầu vào strategy đến từ đầu ra của vai trước, không từ dữ liệu |
+| 13 · phối hợp giữa các vai (tín hiệu thô) | 5/8 brief có một phiên bản đầu vào ở cả ba vai; 2/8 brief có mô hình trả về y hệt | Sự khác nhau của đầu vào strategy đến từ đầu ra của vai trước, không từ dữ liệu. Ở trạng thái tắt bộ nhớ đệm thì 3/3 brief của cổng có một phiên bản đầu vào và mô hình trả về y hệt (bảng cuối mục 4) |
 | So với baseline tất định của Studio | 123 trường trùng đề xuất của Studio trên 24 lần chạy (5,1 trong 11 trường nhân viên mỗi lần) | Năm trường trùng ở mọi lần chạy; phần còn lại của bản đầu nằm ở sáu trường kia, nơi toàn bộ lỗi lặp và câu chưa giải quyết tập trung |
 | Chưa đo | 7 và 12 để trống theo thiết kế; các tiêu chí cần người chấm | Không ghi 0 cho cái chưa đo |
 
@@ -47,6 +49,20 @@ Ngày 11/12/2026. Mức L3: đo trong phòng lab bằng máy, trên model trình
 | `service-01` | holdout | service | 0 | — | — | — | — | 0 | — |
 
 Hai brief bị từ chối: `inhouse-01` và `service-01`. Sản phẩm trả lời: «Approve a price or applicability revision with an exact selling unit, such as machine or participant». Trong holdout, cả 10 brief WF-03 của hai nhóm người `service` và `inhouse` dùng đơn vị bán này, nên không brief nào trong hai nhóm vào được quy trình. Đây là kết quả về bộ đề và hợp đồng dữ kiện, không phải về model.
+
+**Cổng của AD-46 trên ba brief holdout, ở hai trạng thái của máy chủ mô hình.** Lượt 22:15 chạy lại ba brief này, mỗi brief ba lần, ở trạng thái tắt bộ nhớ đệm prompt. Số do script đọc từ `$W/evidence/AD-35/gate.json`, `$W/evidence/AD-35/cold/gate.json` và `$W/evidence/AD-35/cold/comparison.json`.
+
+| Brief | Đầu vào (director / research / strategy), trạng thái mặc định | Trả về y hệt | Đầu vào (director / research / strategy), tắt bộ nhớ đệm | Trả về y hệt | Nhãn F theo thứ tự brief (mặc định / tắt bộ nhớ đệm) |
+|---|---|---|---|---|---|
+| `seller-01` | 1 / 1 / 2 | không | 1 / 1 / 1 | có | có / có |
+| `materials-01` | 1 / 1 / 1 | có | 1 / 1 / 1 | có | có / có |
+| `agency-01` | 1 / 1 / 2 | không | 1 / 1 / 1 | có | có / có |
+
+Đọc bảng: câu cổng của phiếu («ba brief holdout đều cho một phiên bản đầu vào ở cả ba vai và F1 là dữ kiện mô tả, F2 là dữ kiện giá») đạt ở trạng thái tắt bộ nhớ đệm (3/3 brief) và không đạt ở trạng thái mặc định (1/3 brief). Câu cổng giữ nguyên, không viết lại; báo cáo nêu cả hai trạng thái.
+Ở trạng thái mặc định, strategy nhận hai phiên bản đầu vào ở `seller-01`, `agency-01` vì research cho hai đầu ra khác nhau cho cùng một đầu vào. Số đầu ra theo vai (director / research / strategy) ở trạng thái mặc định: `seller-01` 1 / 2 / 3; `agency-01` 1 / 2 / 2. Ở trạng thái tắt bộ nhớ đệm mỗi vai cho một đầu ra ở cả 3 brief.
+Chi phí của cùng chín lần chạy: trạng thái mặc định 22 966 token vào, 3 059 token ra, mỗi lượt gọi 2,23 đến 8,84 giây (trung bình 4,29); trạng thái tắt bộ nhớ đệm 22 962 token vào, 3 069 token ra, mỗi lượt gọi 3,58 đến 9,39 giây (trung bình 5,73). Máy chủ báo dùng lại 0 token và tính lại toàn bộ prompt ở cả 27 lượt của trạng thái tắt bộ nhớ đệm.
+Chất lượng đầu ra cũng đổi theo trạng thái: cùng ba brief, 9/9 bản đầu phải sửa ở cả hai trạng thái, nhưng lỗi lặp ở ba trường là 15 lỗi ở trạng thái mặc định và 21 lỗi ở trạng thái tắt bộ nhớ đệm; kết quả rà dẫn chứng: mâu thuẫn 7 so với 3, chưa giải quyết 41 so với 45. Vì vậy số của mục 3 và mục 4 không đọc thành số của model nói chung.
+So với lần chạy 1 của trạng thái mặc định (cùng digest yêu cầu): ba lần chạy tắt bộ nhớ đệm cho cùng đầu ra ở 7 trên 9 cặp brief × vai; khác ở `materials-01` (vai strategy), `agency-01` (vai strategy). Lần chạy 1 của trạng thái mặc định vì thế không dùng được làm mốc cho trạng thái tắt bộ nhớ đệm; chỉ phép đo có kiểm soát mới là mốc.
 
 ## 5. Lỗi điển hình có trích dẫn
 
@@ -70,17 +86,19 @@ Studio có sẵn một đề xuất tất định cho từng trường nhân vi�
 ## 7. Giới hạn
 
 - Một model, một máy lab, ba lần mỗi brief; 8 brief có số đo, 2 brief không vào được quy trình.
-- Hành trình đo của lượt này không ghi số token máy chủ đã dùng lại ở mỗi lượt gọi, nên không biết mỗi lượt ở trạng thái máy chủ nào. Phép đo trực tiếp ở AD-48 (mục 8) có ghi và cho thấy đầu ra phụ thuộc trạng thái đó. Ở `seller-01` (strategy), `v2-07` (strategy), vai nhận hai phiên bản đầu vào nên ba lần chạy cho ba đầu ra khác nhau.
+- Hành trình đo của lượt 20:56 (mục 3 đến 6) không ghi số token máy chủ đã dùng lại ở mỗi lượt gọi, nên không biết mỗi lượt ở trạng thái máy chủ nào. Phép đo cho thấy đầu ra và cả số chất lượng phụ thuộc trạng thái đó (bảng cuối mục 4). Ở `seller-01` (strategy), `v2-07` (strategy), vai nhận hai phiên bản đầu vào nên ba lần chạy cho ba đầu ra khác nhau.
+- Trạng thái tắt bộ nhớ đệm mới đo trên 3 brief của cổng (27 lượt gọi); năm brief đóng băng chưa đo ở trạng thái này, nên mục 3 và mục 4 chưa có số ở trạng thái tham chiếu cho cả tám brief.
+- Một trong 30 lượt gọi của lượt 22:15 bị lỗi công cụ sau khi máy chủ đã trả lời nên văn bản đầu ra không được lưu; chỉ còn nhật ký máy chủ (888 token prompt phải tính, 101 token sinh ra; `$W/evidence/AD-35/cold/call-28-server-log.txt`). Lượt đó định đối chứng phép đo AD-48 (cùng thân, thứ tự khai báo, tắt bộ nhớ đệm); đối chứng đó vì thế chưa đo lại ở lượt này.
 - Chất lượng chỉ được rà soát bằng máy của sản phẩm; chưa có người chấm, nên không có điểm cho các tiêu chí cần người.
 - Phép đếm «giá trị của mô hình xuất hiện trong bản cho khách» ra 16 lần: 13 lần là tên địa bàn (5 tên: Huế, Hà Nội, Hạ Long, Hải Phòng, Pleiku) và 3 lần chép nguyên văn dữ kiện mô tả của brief (có và không có dấu chấm cuối, theo brief). Phép đếm không phân biệt được chữ mô hình tự viết với chữ chép từ brief, nên con số này không dùng làm bằng chứng.
 - Năm brief holdout không có trường hành động mua; hành động được suy ra từ tên kênh theo bảng trong `tests/holdout_brief.py`.
 - Trạng thái dừng là chờ QA; hành trình ký, QA và chia sẻ không nằm trong lượt đo này.
 
-## 8. Vì sao cùng một đầu vào cho nhiều đầu ra (đo thẳng ở AD-48)
+## 8. Vì sao cùng một đầu vào cho nhiều đầu ra (đo thẳng ở AD-48 và ở lượt 22:15)
 
-Số ở mục này do script đọc từ `$W/evidence/AD-48/summary.json`: 30 lượt gọi gửi thẳng tới máy chủ mô hình ghim qua loopback, trong hạn mức 30 của phiếu AD-48. Phép đo gửi lại đúng thân yêu cầu mà ứng dụng đã gửi: 72 thân yêu cầu dựng lại được và khớp digest đã lưu. Mọi yêu cầu có nhiệt độ 0 và hạt giống 42 do cổng nối thêm.
+Số ở mục này do script đọc từ `$W/evidence/AD-48/summary.json`: 30 lượt gọi gửi thẳng tới máy chủ mô hình ghim qua loopback, trong hạn mức 30 của phiếu AD-48. Phép đo gửi lại thân yêu cầu dựng lại từ dữ kiện đã lưu: 72 thân dựng lại được và khớp digest chuẩn đã lưu. Digest chuẩn không phân biệt thứ tự khóa; ở 48 trên 72 thân, thứ tự các thuộc tính trong schema khác thứ tự ứng dụng gửi (cuối mục này). Mọi yêu cầu có nhiệt độ 0 và hạt giống 42 do cổng nối thêm.
 
-- Yêu cầu không quyết định đầu ra; trạng thái của máy chủ quyết định. Máy chủ (`llama.cpp` bản `b12648-44d50873`, chạy CPU, một slot) giữ kết quả tính toán prompt trong một bộ nhớ đệm tồn tại lâu hơn yêu cầu: lượt đầu tiên của phép đo gửi lại một prompt đã dùng cách đó 46 phút và máy chủ báo dùng lại 887 trên 888 token. Xen một prompt khác (vai director của cùng brief) vào giữa không đổi kết quả.
+- Cùng một thân yêu cầu thì trạng thái của máy chủ quyết định đầu ra. Máy chủ (`llama.cpp` bản `b12648-44d50873`, chạy CPU, một slot) giữ kết quả tính toán prompt trong một bộ nhớ đệm tồn tại lâu hơn yêu cầu: lượt đầu tiên của phép đo gửi lại một prompt đã dùng cách đó 46 phút và máy chủ báo dùng lại 887 trên 888 token. Xen một prompt khác (vai director của cùng brief) vào giữa không đổi kết quả.
 - Tắt bộ nhớ đệm cho từng yêu cầu (`cache_prompt: false`) thì máy chủ tính lại toàn bộ prompt, và cùng một yêu cầu cho một đầu ra khác ở hai trong ba yêu cầu được gửi lại.
 
 | Yêu cầu được gửi lại | Dùng lại bộ nhớ đệm | Tắt bộ nhớ đệm | Đầu ra có đổi giữa hai trạng thái | Trường đổi |
@@ -91,16 +109,30 @@ Số ở mục này do script đọc từ `$W/evidence/AD-48/summary.json`: 30 l
 
 - Trong một trạng thái, máy chủ tất định: dùng lại bộ nhớ đệm cho cùng một đầu ra ở 9 lượt; tắt bộ nhớ đệm cho cùng một đầu ra ở 10 lượt, kể cả 4 lượt lặp lại sau khi máy chủ đã xử lý các prompt khác.
 - Vai director chỉ chọn trong danh sách có sẵn nên không đổi: 3 lượt gửi lại cho đúng kết quả của lượt benchmark.
-- Đầu ra của lượt benchmark không trùng với cả hai trạng thái này ở cả ba yêu cầu: cùng yêu cầu `seller-01` research đã cho 4 đầu ra khác nhau, tính cả lượt benchmark và phép đo. Hành trình đo không ghi số token máy chủ đã dùng lại ở mỗi lượt, nên không tra được trạng thái của các lượt đó; hợp lý nhất là chúng ở trạng thái dùng lại một phần prefix chung với các prompt trước (suy đoán, chưa đo).
+- Đầu ra của lượt benchmark không trùng với cả hai trạng thái này ở cả ba yêu cầu. Nguyên nhân đo ở lượt 22:15, ở cuối mục này: phép đo AD-48 gửi một thân được tuần tự khác. Hành trình đo của lượt benchmark không ghi số token máy chủ đã dùng lại ở mỗi lượt, nên không tra được trạng thái của các lượt đó.
 - Chưa đo: cơ chế số học khiến dùng lại và tính lại cho kết quả khác nhau. Hợp lý là khác biệt dấu phẩy động giữa hai đường tính toán lật một điểm gần hòa ở những trường tự do (các bản khác nhau ở chỗ có dấu chấm hay không, «có thể cần», «cần», «không biết»); đây là suy giải, chưa có số logit.
 - Phí nhà cung cấp 0; 26 410 token vào, 3 295 token ra cho 30 lượt gọi. Tắt bộ nhớ đệm làm mỗi lượt chậm hơn: research 3,22 đến 3,41 giây so với 5,08 đến 5,48 giây; strategy 5,34 đến 5,41 giây so với 7,55 đến 7,56 giây.
 - Quyết định cho benchmark: độ ổn định của mô hình được đo và báo theo trạng thái máy chủ có tên, lấy trạng thái tắt bộ nhớ đệm làm mốc, và mỗi lượt gọi phải ghi số token máy chủ dùng lại; cổng «một phiên bản đầu vào ở mỗi vai» chỉ là cổng về đầu vào. Công cụ: `scripts/model_replay.py`.
+
+**Vì sao phép đo trực tiếp không cho lại đầu ra của benchmark (đo ở lượt 22:15).**
+
+Máy chủ buộc đầu ra liệt kê các thuộc tính theo đúng thứ tự chúng xuất hiện trong schema của yêu cầu, và đổi thứ tự thì đầu ra đổi. Quan sát: cả 99 đầu ra của hành trình ở hai trạng thái liệt kê trường theo thứ tự ứng dụng gửi. Ứng dụng đọc thân yêu cầu từ PostgreSQL (kiểu `jsonb`, sắp khóa theo độ dài rồi theo byte) nên với research gửi segment`, `source_ids`, `buyer_problem`, `evidence_needed`, `research_question; phép đo AD-48 gửi thân dựng lại giữ thứ tự khai báo của gói kỹ năng, khác ở 48 trên 72 thân (toàn bộ thân research và strategy; thân director trùng thứ tự nên trùng cả đầu ra). Số do script đọc từ `$W/evidence/AD-35/cold/key-order-test.json`.
+
+| Yêu cầu `seller-01`, tắt bộ nhớ đệm | Thứ tự thuộc tính khi gửi | Đầu ra | Xuất hiện ở |
+|---|---|---|---|
+| research | khai báo (phép đo AD-48) | `c7a6b64f6837` | 10 lượt của phép đo AD-48; không gửi lại ở lượt 22:15 (mục 7) |
+| research | của ứng dụng (1 lượt, lượt 22:15) | `177950fa56ec` | ba lần chạy tắt bộ nhớ đệm của hành trình và lần chạy 1 của benchmark |
+| strategy | của ứng dụng (1 lượt, lượt 22:15) | `683cf91f8cc5` | ba lần chạy tắt bộ nhớ đệm của hành trình và lần chạy 1 của benchmark |
+
+Hai lượt kiểm tra gửi bằng cùng hàm `send` của phép đo, chỉ khác thứ tự khóa; máy chủ báo dùng lại 0 token. Vậy câu «cùng yêu cầu `seller-01` research đã cho 4 đầu ra khác nhau» của AD-48 đọc đúng thế này: bốn đầu ra tính theo digest chuẩn, nhưng hai trong bốn là trả lời của một thân được tuần tự khác. Tách ra: thân của ứng dụng cho `177950fa56ec` khi tắt bộ nhớ đệm và `a48a33bb7df1` ở hai lần chạy sau của benchmark (trạng thái máy chủ của chúng không được ghi); thân dựng lại cho `c7a6b64f6837` khi tắt bộ nhớ đệm và `ea76da7e2e23` khi dùng lại.
+- Hệ quả cho cách đo: digest chuẩn của yêu cầu không cho biết hai thân có được gửi giống nhau không, mà thứ tự thuộc tính đổi đầu ra. Trong đường ứng dụng thứ tự này cố định (do cách nơi lưu trữ sắp khóa) nên các lần chạy của benchmark so được với nhau; một công cụ đo ngoài ứng dụng phải gửi đúng thứ tự của ứng dụng mới so được với các lần chạy. Ghi ở AD-51 (mục 9).
 
 ## 9. Việc sinh ra từ lượt đo
 
 - AD-48: đã đo thẳng ở lượt 21:45; kết quả ở mục 8.
 - AD-49: 10/25 brief WF-03 của holdout không vào được quy trình vì đơn vị bán «service». Cần chủ dự án quyết: sửa bộ đề hay nới hợp đồng dữ kiện.
 - AD-50: có bắt máy chủ không dùng bộ nhớ đệm prompt ở lần chạy nghiệm thu không. Lợi: cùng một yêu cầu cho cùng một đầu ra bất kể lịch sử máy chủ. Giá: mỗi lượt gọi chậm hơn khoảng hai giây. Đổi `app/workforce_gateway.py` là tệp đóng băng nên thuộc chủ dự án quyết.
+- AD-51: thứ tự các thuộc tính trong schema của yêu cầu đổi đầu ra của mô hình (mục 8), mà ứng dụng đang nhận thứ tự đó từ cách PostgreSQL sắp khóa, không từ một quyết định trong mã. Cần: hành trình đo ghi thứ tự trường của mỗi đầu ra và so với thứ tự trong yêu cầu; công cụ gửi lại gửi đúng thứ tự của ứng dụng; chủ dự án quyết có ghim thứ tự này tường minh ở nơi dựng schema hay không.
 
 ## 10. Thách thức dành cho người phản biện
 
@@ -111,4 +143,6 @@ Số ở mục này do script đọc từ `$W/evidence/AD-48/summary.json`: 30 l
 5. Đơn vị bán «service» bị từ chối là hạn chế đúng của hợp đồng dữ kiện hay là bộ đề cũ không khớp quy trình mới? Câu trả lời quyết định sửa gì.
 6. Hạt giống và nhiệt độ 0 không đủ cho kết quả tái lập được. Có nên bắt máy chủ không dùng bộ nhớ đệm prompt trong mọi lần chạy nghiệm thu (AD-50), chấp nhận mỗi lượt chậm hơn khoảng hai giây?
 7. Phép đo trực tiếp gửi lại ba yêu cầu, mỗi trạng thái tối đa mười lượt, trong một phiên. Có đủ để nói «trong một trạng thái thì tất định»?
-8. Đầu ra của lượt benchmark không trùng trạng thái nào trong hai trạng thái của phép đo. Nếu nguyên nhân không phải bộ nhớ đệm mà là một lịch sử tính toán khác thì cách báo «theo trạng thái» có còn đúng không? Phép đo cũng không ghi thời điểm của từng lượt gọi vào tệp bằng chứng (lấy từ thời điểm sửa của log); có nên bổ sung trước khi đo lại?
+8. Phép đo AD-48 so các đầu ra với một thân được tuần tự khác (mục 8), và đối chứng cho thân theo thứ tự khai báo chưa gửi lại được ở lượt 22:15. Phép đo cũng không ghi thời điểm của từng lượt gọi vào tệp bằng chứng (lấy từ thời điểm sửa của log). Có nên làm công cụ đó ghi đúng thứ tự và thời điểm trước khi dùng lại?
+9. Đầu ra của mô hình phụ thuộc thứ tự thuộc tính trong schema của yêu cầu, mà ứng dụng đang nhận thứ tự đó từ cách PostgreSQL sắp khóa. Nếu đổi nơi lưu trữ hoặc cách tuần tự thì đầu ra đổi mà không ai đổi trọng số hay lời dẫn. Có nên ghim thứ tự này tường minh (AD-51), và cổng «một phiên bản đầu vào» có phải kể cả thứ tự gửi không?
+10. Cổng chỉ đạt ở trạng thái tắt bộ nhớ đệm prompt, mà ứng dụng chạy ở trạng thái mặc định và AD-50 chưa quyết. «Đầu vào tái lập được» có được tính là đã chứng minh cho lần chạy thật của sản phẩm không?
