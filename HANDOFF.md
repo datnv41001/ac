@@ -1,5 +1,9 @@
 # Bắt đầu ở đây khi tiếp quản AI Marketing Company
 
+## Phát triển tự động trên nhánh `auto-dev` (11/12/2026)
+
+Nhánh cục bộ `auto-dev` tiếp nối `main` tại `86e2d924`, chưa push và chưa gộp. Chủ dự án uỷ quyền phát triển tự động theo lịch 15 phút một lần. Giới hạn, quy trình mỗi lượt, danh mục việc và nhật ký nằm ở [sổ phát triển tự động](docs/AMC-AUTO-DEV-LEDGER.md). Hai công cụ mới: `scripts/auto_runtime_lock.py` kiểm lại mọi contract đã phát hành rồi mới ghi fingerprint; `scripts/auto_lab.py` dựng PostgreSQL thử và máy chủ mô hình đã ghim trên loopback, kèm khóa để hai lượt không sửa cùng một cây. Kết quả trên nhánh này là kiểm kỹ thuật trong môi trường phát triển, chưa phải nghiệm thu nghiệp vụ và chưa có gì trên `main`.
+
 ## Kiểm định runtime của bản gộp ngày 10/12/2026
 
 PO phê duyệt kiểm định lại cây của `4aa59c49` trước khi cập nhật `main`. Ba tệp Python của Landing làm fingerprint thay đổi. Tại cùng bộ 33 phiên bản package trong `requirements-registry.txt`, kiểm riêng hai interpreter trên Windows x64. Mười manifest có contract trong `catalog/` cùng adapter lịch sử `seo@2` cho 28 tên/phiên bản và 14 digest khác nhau. Đã đối chiếu với main gốc `9d456b21` cả digest hợp đồng và mã module dựng request, validate. Mỗi tên được kiểm với digest đúng, digest sai và tên chưa đăng ký.
