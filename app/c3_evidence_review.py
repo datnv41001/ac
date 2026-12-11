@@ -8,7 +8,7 @@ from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
 
 from . import c3_assets, c3_boundaries as boundaries, c3_content_evidence as evidence, c3_research_instruction as instruction
-from .c3_projection import unpack
+from .c3_projection import numbered_claims, unpack
 from .database import get_db
 from .delivery import working_copy
 from .knowledge_authority import eligible
@@ -40,7 +40,7 @@ class Resolution(SpanDecision):
 def chain(store, payload):
     pinned = payload["pins"]["dependencies"]
     result = {}
-    for fact, rid in zip(payload["projection"]["facts"], sorted(payload["options"]["claims"]), strict=True):
+    for fact, rid in zip(payload["projection"]["facts"], numbered_claims(payload), strict=True):
         claim = store.get(KnowledgeRevision, rid)
         binding = store.get(KnowledgeRevision, claim.data["binding"])
         source = store.get(KnowledgeRevision, binding.data["source"])

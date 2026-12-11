@@ -241,7 +241,7 @@ def build(s, workspace, body):
         from .c3_releases import WORKFLOWS, role_view
         roles = {r:role_view(body.workflow,r,public) for r in ("director",*WORKFLOWS[body.workflow])}
     payload = {"version":VERSION if legacy else TASK_MANIFEST, "as_of": stamp(at), "scope":s.scope, "target":target, "options":options,
-               "brief_pins":pins, "pins":private, "projection":public, "roles":roles}
+               "brief_pins":pins, "pins":private, "projection":public, "roles":roles, "claim_order":"listed"}
     return payload, deps, at
 
 
@@ -361,7 +361,7 @@ def provenance(manifest_id: str, workspace=Depends(ws.reader)):
     snap, data = unpack(s, manifest_id)
     pins = data["pins"]["dependencies"]
     entries = []
-    for public, rid in zip(data["projection"]["facts"], sorted(data["options"]["claims"]), strict=True):
+    for public, rid in zip(data["projection"]["facts"], numbered_claims(data), strict=True):
         claim = s.get(m.KnowledgeRevision, rid)
         bound = s.get(m.KnowledgeRevision, claim.data["binding"])
         source = s.get(m.KnowledgeRevision, bound.data["source"])
@@ -373,9 +373,24 @@ def provenance(manifest_id: str, workspace=Depends(ws.reader)):
     return {"manifest_digest":snap.digest, "entries":entries}
 
 
+def numbered_claims(payload):
+    """Claim revisions in the order the projection numbered them."""
+    claims = payload["options"]["claims"]
+    return list(claims) if payload.get("claim_order") == "listed" else sorted(claims)
+
+
+def recheck_options(payload):
+    """The stored options, numbered as they were when the manifest was prepared.
+
+    Manifests prepared before listed order applied numbered their facts by revision id.
+    """
+    opts = payload["options"]
+    return opts if payload.get("claim_order") == "listed" else {**opts, "claims": sorted(opts["claims"])}
+
+
 def recheck(s, workspace, id_, expected, workflow, brief, stage, *, lock_target=True):
     snap, payload = unpack(s, id_)
-    opts = payload["options"]
+    opts = recheck_options(payload)
     if snap.digest != expected or opts["workflow"] != workflow or (snap.campaign_id, snap.brief_id) != (brief.campaign_id, brief.id):
         conflict("Manifest does not match this workflow and campaign brief")
     target = describe(s, Target.model_validate(opts["target"]), lock=lock_target)

@@ -115,9 +115,10 @@ def legacy(body: Command, s=Depends(writer)):
 
 
 def resolved(s, claims, at):
+    """Claims in the order given: a Marketing manifest numbers them as the requester listed them."""
     deps = {}
     marketing = []
-    for rid in sorted(claims):
+    for rid in claims:
         record = s.get(m.KnowledgeRevision, rid)
         if record.kind != "claim" or record.visibility != "public":
             conflict("Only approved public wording can enter a Marketing projection")
@@ -147,7 +148,8 @@ def preview(body: PreviewIn, s=Depends(writer)):
     def materialize(at):
         if len(set(body.claims)) != len(body.claims):
             invalid("Duplicate claim revision")
-        deps, claims = resolved(s, body.claims, at)
+        # A preview digest does not depend on the order the claims were listed in.
+        deps, claims = resolved(s, sorted(body.claims), at)
         canonical_text = canonical({"version": 1, "scope": s.scope, "target": target, "snapshot_as_of": stamp(at), "claims": claims})
         created = s.now()
         vis = restrictive(*(r.visibility for r in deps.values()))
