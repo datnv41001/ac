@@ -29,6 +29,20 @@ Kho phép thử lúc lập: 167 tệp có hàm phép thử, 555 hàm (`$W/eviden
 8. Phản hồi lỗi, vết và nhật ký không chứa bí mật (chuỗi kết nối, mật khẩu, token) hay dữ liệu của tenant khác.
 9. Phép thử âm ở cấp SQL cho chính sách chèn `review_plan_context` của PostgreSQL: khối sai digest, thiếu trường, thừa khóa (ghi chú khi rà điều lệ ở mục 12 của sổ).
 
+## Dòng thêm bởi AD-05
+
+Phần này chỉ thêm dòng, không sửa các dòng ở trên. Kết quả của từng phép thử lấy từ log của lượt ghi dòng.
+
+| Lượt | Commit | Dòng yêu cầu | Phép thử mới | SQLite | PostgreSQL lab | Điều được kiểm |
+|---|---|---|---|---|---|---|
+| 21 | `ea8612d`, `4c30f0e` | 8 | `tests/test_error_response_hygiene.py::test_failed_request_returns_one_generic_body_and_leaves_no_row` (6 biến thể: ba route ghi × hai loại lỗi) | đạt | đạt | Lỗi bất ngờ ở route tạo khách hàng, nhãn hiệu, chiến dịch (lỗi của tầng dịch vụ sau khi đã ghi tạm; lỗi cơ sở dữ liệu ở bước commit, văn bản lỗi chứa chuỗi kết nối có mật khẩu và ghi chú của tenant khác): yêu cầu trả 500 với cùng một thân cho hai tenant, thân không chứa ba đánh dấu tổng hợp, không có traceback; danh sách sau đó không chứa dòng mới. Phép đối chứng: gắn tạm bộ xử lý 500 echo văn bản exception thì 6/6 biến thể đỏ (`$W/logs/AD-05-mutation-red.log`), đã hoàn nguyên |
+| 21 | `4c30f0e` | 8 | `tests/test_error_response_hygiene.py::test_audit_listing_holds_no_event_or_secret_of_another_tenant` | đạt | đạt | Nhật ký kiểm toán của một tenant (vai admin): sự kiện của tenant kia (khách hàng, nhãn hiệu, người dùng, tenant, thư) không xuất hiện; mật khẩu và bearer token của hai tài khoản không có trong phản hồi; phép đối chứng dương: sự kiện của chính tenant có mặt |
+| 21 | `4c30f0e` | 8 | `tests/test_error_response_hygiene.py::test_invalid_authentication_input_is_not_echoed` (2 biến thể: đăng ký, đăng nhập) | đạt | đạt | Thân yêu cầu không hợp lệ trả 422 mà không echo mật khẩu hay giá trị trường sai |
+
+Phát hiện kèm theo, ghi thành hạng mục AD-53: server thật của lab (uvicorn chạy trên Windows) đóng một số kết nối thay vì trả 500 khi yêu cầu có thân gặp lỗi bất ngờ: 24 lần gửi, 18 lần nhận 500, 6 lần kết nối bị ngắt (`$W/evidence/AD-05/connection-abort-rate.json`). Phép thử coi kết nối bị ngắt là một câu trả lời không lộ gì và gửi lại một lần; hiện tượng này chưa đo ở môi trường triển khai.
+
+Mức phủ của dòng 8 sau lượt 21 (dòng gốc ở bảng trên giữ nguyên): «có» cho ba trường hợp kể trên. Còn thiếu của dòng 8: (b) dòng log của server khi lỗi cơ sở dữ liệu, vì engine chưa đặt `hide_parameters` nên văn bản exception mang tham số của câu lệnh («theo mã»); (a) các router ngoài `app/main.py`; (c) phản hồi 422 của route ngoài xác thực echo giá trị trường không hợp lệ theo mặc định của FastAPI, chưa kiểm có route nào nhận bí mật ở thân yêu cầu không.
+
 ## Kiểm lại
 
 Mỗi `tệp::hàm` ở trên do script đối chiếu với mã nguồn lúc lập; để kiểm lại sau khi mã đổi: liệt kê lại các hàm `test_*` của tệp được dẫn và tìm tên hàm. Khi AD-05 thêm phép thử thì cập nhật ma trận ở đây, ghi thêm dòng mới thay vì sửa dòng cũ, và nêu lượt cùng commit.

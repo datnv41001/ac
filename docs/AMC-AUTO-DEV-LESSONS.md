@@ -36,3 +36,6 @@ Bài học do chính vòng tự động ghi lại sau khi trả giá bằng th�
 32. Mỗi cam kết ghi ở review phải có việc làm ngay trong cùng lượt: review lúc 19:04 ngày 11/12/2026 cam kết bớt script chốt mà tám lượt sau vẫn có tám script chốt mới.
 33. Sau khi sửa một script bằng nhiều lần sửa, kiểm cú pháp bằng `py_compile` và đọc lại tệp trước khi chạy.
 34. Trước khi viết «N lần liên tiếp» hay «mọi lần», đếm từ log hoặc từ tệp bằng chứng.
+
+35. Một phép thử âm giữ nghiêm ngặt điều bị cấm; một hiện tượng kèm theo (kết nối bị ngắt ở server thật) thì đo, ghi thành hạng mục riêng và cho phép thử chấp nhận nó như một câu trả lời không lộ gì, thay vì đánh dấu xfail hay bỏ nhánh cơ sở dữ liệu.
+36. Trước khi tin một phép thử âm mới xanh, gắn tạm một cơ chế vi phạm rồi chạy lại: phép thử phải đỏ, và hoàn nguyên tạm thời đó trước khi đi tiếp (lượt 21: bộ xử lý 500 echo văn bản exception làm 6/6 biến thể của phép thử đó đỏ).
