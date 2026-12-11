@@ -12,7 +12,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from scripts import auto_lab, auto_runtime_lock as lock
+from scripts import auto_backup, auto_lab, auto_runtime_lock as lock
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -191,3 +191,30 @@ def test_pinned_interpreter_resolves_every_released_contract_from_the_command_li
     )
     assert completed.returncode == 0, completed.stdout + completed.stderr
     assert json.loads((tmp_path / "receipt.json").read_text(encoding="utf-8"))["result"] in ("APPROVED", "APPROVABLE")
+
+
+def commit(repo, name):
+    (repo / name).write_text(name, encoding="utf-8")
+    identity = ["-c", "user.name=lab", "-c", "user.email=lab@localhost"]
+    subprocess.run(["git", "add", name], cwd=repo, check=True, capture_output=True)
+    subprocess.run(["git", *identity, "commit", "-q", "-m", name], cwd=repo, check=True, capture_output=True)
+    return subprocess.run(["git", "rev-parse", "main"], cwd=repo, check=True, capture_output=True, text=True).stdout.strip()
+
+
+def test_backup_tracks_main_and_never_lands_inside_the_repository(monkeypatch, tmp_path):
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    subprocess.run(["git", "init", "-q", "-b", "main", str(repo)], check=True, capture_output=True)
+    first = commit(repo, "one")
+    monkeypatch.setattr(auto_backup, "ROOT", repo)
+    folder = tmp_path / "backup"
+    assert auto_backup.backup(folder) == 0 and auto_backup.head_of(folder) == first
+    assert auto_backup.backup(folder) == 0 and auto_backup.head_of(folder) == first
+    with pytest.raises(ValueError, match="outside the repository"):
+        auto_backup.backup(repo / "backup")
+    assert not (repo / "backup").exists()
+    second = commit(repo, "two")
+    assert auto_backup.head_of(folder) == first
+    assert auto_backup.backup(folder) == 0 and auto_backup.head_of(folder) == second
+    verified = subprocess.run(["git", "bundle", "verify", str(folder / "amc-main.bundle")], cwd=repo, capture_output=True, text=True)
+    assert verified.returncode == 0, verified.stderr
