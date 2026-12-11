@@ -13,12 +13,12 @@ Khôi phục nhanh từ bảng này; mỗi lượt có tiến triển cập nh�
 | HEAD của `main` | Đối chiếu bằng `git log -5 --oneline`; commit gần nhất ghi ở dòng mới nhất của lưu trữ phần A |
 | Milestone | M1 · truy nguồn và bàn giao tài liệu Strategy Hà Nội; kế tiếp M2 · năng lực AI (mục 9) |
 | Hạng mục đang làm | Không có hạng mục `IN_PROGRESS` |
-| Việc kế | AD-01: chạy mô hình địa phương cho run WF-03 của kế hoạch Hà Nội v1; cách làm có sẵn ghi ở phiếu AD-01 |
-| Lượt trước | Phiên làm việc với chủ dự án ngày 11/12/2026: gộp mandate V2 (`12fbe9f`, `e087b1f`), rồi kiểm chứng cơ chế vận hành theo mười điểm của chủ dự án (AD-33). Chưa có lượt định kỳ nào làm việc tới nơi |
-| Lịch | Đang bật (kiểm tra 11/12/2026 lúc 10:48). Ba lượt định kỳ đầu có tiến triển điền 12 điểm chứng cứ ở lưu trữ phần F |
+| Việc kế | AD-02: QA, chia sẻ đúng tài liệu của lượt chạy; từ bản người nhận lần về v1 sau khi tải lại; phiếu nháp ở mục 8 |
+| Lượt trước | Lượt định kỳ 2026-12-11, 11:43 đến 12:05: AD-01, lượt định kỳ đầu tiên làm việc tới nơi. Mô hình ghim tạo tài liệu Strategy đầu tiên từ kế hoạch Hà Nội v1 đã duyệt; tài liệu đang chờ QA. Commit `5c73e4ad`, cộng commit ghi sổ của lượt |
+| Lịch | Đang bật (lần kiểm gần nhất 11/12/2026 lúc 11:56: lời gọi vẫn trùng khít với bản sao). Lượt định kỳ đầu có tiến triển (11:43) đã điền cột Lượt 1 ở lưu trữ phần F; còn hai cột |
 | Chờ chủ dự án | Hai gói quyết định XD-01, XD-02 (mục 10); không có đề xuất nào chờ duyệt |
 | Blocker | Không (mục 11) |
-| Sàn test | Mặc định, đo tại `c8a0668`: 934 phép thử thu thập, 601 đạt, 333 bỏ qua, 0 lỗi, 0 xfail. PostgreSQL đầy đủ: 907 đạt, 2 bỏ qua (đo trên cây `6ebd0e9`, trước khi có 25 test công cụ). Phân loại phép thử bỏ qua ở [`AMC-TEST-SKIP-INVENTORY.md`](AMC-TEST-SKIP-INVENTORY.md) |
+| Sàn test | Mặc định, đo tại `5c73e4ad`: 934 phép thử thu thập, 601 đạt, 333 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (381,39 s). Bộ mặc định chỉ thu thập tệp theo mẫu `test_*.py`; phép thử hành trình như `tests/browser_strategy_model_return.py` phải chạy đích danh với lab (AD-38). Giữa commit của sàn và HEAD chỉ có commit tài liệu thì sàn vẫn mô tả HEAD (lưu trữ phần B). PostgreSQL đầy đủ: 907 đạt, 2 bỏ qua (đo trên cây `6ebd0e9`, trước khi có 25 test công cụ). Phân loại phép thử bỏ qua ở [`AMC-TEST-SKIP-INVENTORY.md`](AMC-TEST-SKIP-INVENTORY.md) |
 | Fingerprint runtime | Đang `APPROVED`; bảng đầy đủ ở lưu trữ phần D |
 | Lab | Hai container `amc-auto-pg` và `amc-auto-model` đang chạy trên loopback |
 
@@ -26,12 +26,12 @@ Khôi phục nhanh từ bảng này; mỗi lượt có tiến triển cập nh�
 
 | Bộ đếm | Giá trị | Đặt lại khi |
 |---|---|---|
-| Lượt đã lấy khóa, tính dồn | 0 | Không |
-| Trong đó có tiến triển | 0 | Không |
+| Lượt đã lấy khóa, tính dồn | 1 | Không |
+| Trong đó có tiến triển | 1 | Không |
 | Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng | 0 | Không |
 | Lượt BUSY hoặc BLOCKED: không có khóa | 0 | Không |
-| Lượt có tiến triển từ review 8 gần nhất | 0 | Sau một lần review 8 |
-| Lượt có tiến triển từ lần rà 32 gần nhất | 0 | Chỉ sau một lần rà 32; review 8 không đổi số này |
+| Lượt có tiến triển từ review 8 gần nhất | 1 | Sau một lần review 8 |
+| Lượt có tiến triển từ lần rà 32 gần nhất | 1 | Chỉ sau một lần rà 32; review 8 không đổi số này |
 
 Quy tắc cập nhật bộ đếm nằm ở mục 5, đoạn "Review quản trị". Lượt không có khóa không sửa sổ nên không tự cộng được: trước khi kết thúc nó thêm đúng một dòng vào `$W/logs/run-tally.log` (giờ, `BUSY` hoặc `BLOCKED`, mã hạng mục của khóa). Lượt kế tiếp có khóa đếm các dòng sau số đã ghi trong `$W/logs/run-tally.folded` (chưa có tệp thì tính từ đầu), cộng vào hai bộ đếm "không có khóa", rồi ghi số dòng đã cộng vào tệp đó.
 
@@ -128,7 +128,7 @@ Trạng thái: `OPEN` chưa làm · `IN_PROGRESS` đang làm · `DONE` · `BLOCK
 | Mã | Giai đoạn · việc | Người nhận và tín hiệu xong | Trạng thái |
 |---|---|---|---|
 | AD-00 | Nền: nhánh, khóa runtime, lab, sổ, lịch | Công cụ chạy được; sổ có quy trình | DONE |
-| AD-01 | 1 · Lượt chạy mô hình địa phương đầu tiên cho run WF-03 của kế hoạch Hà Nội v1 | `deliverable_id` khác rỗng, checkpoint và usage được ghi | OPEN |
+| AD-01 | 1 · Lượt chạy mô hình địa phương đầu tiên cho run WF-03 của kế hoạch Hà Nội v1 | `deliverable_id` khác rỗng, checkpoint và usage được ghi | DONE |
 | AD-02 | 1 · QA, chia sẻ đúng tài liệu của lượt chạy; từ bản người nhận lần về v1 sau khi tải lại | digest bản nhận bằng digest đã QA; v2, Đà Nẵng, bản tạo tay bị loại | OPEN |
 | AD-03 | 1 · Ghi bằng chứng truy nguồn vào tài liệu | Mức định tính đúng; có mục thách thức | OPEN |
 | AD-04 | 2 · Đối chiếu 8 phép thử âm bắt buộc với test hiện có | Ma trận phép thử → test, dòng thiếu được nêu | OPEN |
@@ -165,6 +165,7 @@ Trạng thái: `OPEN` chưa làm · `IN_PROGRESS` đang làm · `DONE` · `BLOCK
 | AD-35 | 4 · Chạy benchmark với model trình diễn trên bộ holdout có sẵn; phân tích giới hạn của model; so với baseline tất định | Điểm theo từng tiêu chí đo được, lỗi điển hình có trích dẫn, token và độ trễ; không kết luận từ một lần chạy | OPEN |
 | AD-36 | 4 · Hoàn tất gói XD-02 "model mạnh hơn và phần cứng": so local, API, hybrid theo phần cứng, chất lượng, chi phí, quyền truy cập; tra giá hiện hành và ghi nguồn | Gói 11 trường đủ số đo; một dòng ở mục 10 | OPEN |
 | AD-37 | 4 · Phân loại sâu phần test bỏ qua còn lại sau kiểm kê: tầm quan trọng theo module, điều kiện chạy, test quan trọng nên đưa vào bộ mặc định | Bảng phân loại và quyết định từng nhóm | OPEN |
+| AD-38 | 4 · Kiểm kê các tệp phép thử mà bộ mặc định không thu thập vì tên không theo mẫu `test_*.py`. Đo ngày 11/12/2026: 129 tệp, trong đó 22 tệp có hàm test với 29 hàm; đối chiếu với `.github/workflows/ci.yml` | Bảng tệp → số phép thử → có trong `ci.yml` hay không → lệnh chạy cục bộ; tệp chưa có cổng nào được nêu | OPEN |
 
 21 tiêu chí của benchmark gồm 18 tiêu chí chủ dự án liệt kê ngày 11/12/2026 và ba tiêu chí có sẵn ở phần H của Master Instructions (phân tích dữ liệu, xử lý tình huống thiếu dữ liệu, tuân thủ quyền hạn); danh sách ở phần H của Master Instructions.
 
@@ -178,35 +179,35 @@ Module ở giai đoạn 3 làm theo đúng tín hiệu nghiệm thu ở [danh m�
 
 Mỗi hạng mục khi bắt đầu có một bảng đủ 15 trường theo `AGENTS.md`, kèm mức ưu tiên, phụ thuộc và rủi ro. Khi hạng mục đóng, chuyển phiếu sang lưu trữ phần E.
 
-### AD-01 · Lượt chạy mô hình địa phương đầu tiên
+### AD-02 · QA, chia sẻ đúng tài liệu của lượt chạy
 
-Ưu tiên bậc 4, milestone M1. Không phụ thuộc hạng mục khác. Rủi ro: model trình diễn có thể trả đầu ra lỗi định dạng; giữ lần trả về đầu.
+Ưu tiên bậc 4, milestone M1. Cần AD-01 (đã xong). Rủi ro: QA hoặc chia sẻ nhầm bản chưa duyệt, bản v2 đang chờ duyệt, tài liệu trùng tên của campaign khác, hoặc bản tạo tay.
 
 | Trường | Nội dung |
 |---|---|
-| 1. Task ID | AD-01. |
-| 2. Background | Đã chứng minh `tests/browser_strategy_provenance.py`: kế hoạch v1 → brief → manifest → phiếu xếp việc → run `queued` trên PostgreSQL, ở 1440 và 390. Chưa có tài liệu vì `WF-03/research-strategy-draft@3` không có adapter tất định; `deliverable_id` chỉ xuất hiện sau khi worker gọi mô hình. |
-| 3. Business objective | Người phụ trách Strategy nhận được một tài liệu do đúng kế hoạch đã duyệt giao tạo, để thử bước "brief và nguồn → hồ sơ cho Strategy" của luồng Mộc. |
-| 4. Canonical references | [Lộ trình](AMC-ROADMAP.md) mục "Điểm tiếp tục"; [PLANNER](campaign-engine/PLANNER.md); `tests/campaign_planner_journey.py`; job `workforce-model` trong `.github/workflows/ci.yml`; [ADR-005](ADR-005-AI-WORKFORCE.md). |
-| 5. Current baseline commit | `main` tại commit ghi ở mục 0, sau `86e2d924b5d31c472715f380d1c4c41f120b0c6b`. |
-| 6. Scope | Dùng `scripts/auto_lab.py model-up`; cấp LOGIN pool và route trên database lab bằng script sẵn có; chạy worker cho run đã xếp hàng; thu ID tài liệu, checkpoint, usage. Mở rộng `browser_strategy_provenance.py` hoặc thêm tệp test kế bên. |
-| 7. Non-scope | QA và chia sẻ (AD-02); sửa prompt, adapter, manifest; mô hình khác; provider trả phí; chạy trên môi trường thật. |
-| 8. Functional requirements | Run chuyển từ `queued` sang có tài liệu `awaiting_qa`; `campaign_commission` và `c3_manifest` trên run không đổi; journal ghi từng lần gọi. |
-| 9. Technical constraints | Model và image ghim trong `scripts/fetch_workforce_model.py` và `compose.yaml`; loopback; một slot; phí provider 0. Không sửa nguồn đóng băng. |
-| 10. Acceptance criteria | Một phép thử lặp lại được cho ra `deliverable_id` khác rỗng, số checkpoint ≥ 1, usage trong journal, cùng digest kế hoạch và manifest với biên nhận trước khi xếp việc. Lưu campaign ID, plan ID, revision, run ID, deliverable ID, checkpoint và usage thực tế theo contract. |
-| 11. Test requirements | PostgreSQL lab; chạy thử tối đa ba lần; giữ lần thất bại đầu và lý do. Nếu đã có first return hợp lệ, dùng lại bằng chứng đó; không chạy lại chỉ để có kết quả đẹp hơn. |
-| 12. Security requirements | Chỉ dữ liệu tổng hợp; LOGIN pool riêng với nhóm `amc_pool_worker`/`amc_dispatch`; không ghi bí mật vào bằng chứng. |
-| 13. Documentation requirements | Dòng nhật ký ở lưu trữ phần A, mục 0 và 12 của sổ; sau AD-03 mới sửa ROADMAP và HANDOFF. |
-| 14. Required evidence | `$W/evidence/AD-01/`: biên nhận trước, phản hồi API, dòng đọc lại từ DB, output của worker. |
-| 15. Stop, rollback, handoff | Dừng khi cần adapter hay quyền mới, khi model không khởi động, hoặc sau ba lượt thất bại. Hoàn nguyên bằng `git checkout`; `model-down` khi không dùng nữa. Bàn giao cho AD-02. |
+| 1. Task ID | AD-02. |
+| 2. Background | AD-01 chứng minh kế hoạch Hà Nội v1 đã duyệt tạo được một tài liệu Strategy ở trạng thái `submitted` (chờ QA). `tests/browser_strategy_model_return.py` tạo lại cả chuỗi trong một lần chạy và có các phần dùng lại được (`PlanLab`, `drive`, `model_facts`). Chưa biết `document.content` có khóa nào giữ các trường của mô hình, vì AD-01 chỉ lưu `client_preview`. |
+| 3. Business objective | Người nhận tài liệu mở đúng bản đã QA của mục tiêu và thời hạn 14 ngày của v1, truy ngược được về kế hoạch đã duyệt; bản chưa duyệt hoặc bản nhầm bị loại. |
+| 4. Canonical references | Dòng AD-02 ở mục 9 của sổ; `app/c3_studio_routes.py` (`PATCH ""` và `POST /approvals`); `app/c3_strategy_handoff.py` (`GET` và `POST /content-handoff`); `app/campaign_operations.py` (kiểm chữ ký QA); `app/c3_evidence_review.py`; `tests/test_c3_studio.py`; `tests/browser_delivery.py`; `tests/browser_strategy_provenance.py`; `tests/browser_strategy_model_return.py`. |
+| 5. Current baseline commit | `main` tại commit ghi ở mục 0. |
+| 6. Scope | Đọc và ghi lại đường đi của QA và chia sẻ. Viết phép thử kế bên phép thử của AD-01: QA đúng revision và digest của tài liệu vừa tạo; bàn giao qua API của ứng dụng; người nhận tải lại rồi mở tài liệu; kiểm ba trường hợp dễ nhầm ở mục 9. Chụp 1440 px và 390 px vào `$W/evidence/AD-02/`. |
+| 7. Non-scope | Sửa prompt, adapter, manifest, nguồn đóng băng; đổi quy tắc QA; mô hình khác; môi trường thật; ghi bằng chứng truy nguồn vào tài liệu (AD-03). |
+| 8. Functional requirements | Chỉ bản đã QA đúng digest mới đến tay người nhận; digest bản nhận bằng digest đã QA; bản v2 đang chờ duyệt, tài liệu trùng tên của campaign khác và bản tạo tay không được nhận thay cho đầu ra của WF-03. |
+| 9. Technical constraints | PostgreSQL lab; mô hình ghim qua loopback. Ngân sách mô hình: mỗi lần chạy phép thử là một run với ba lần gọi, khoảng 2 301 token vào; chạy thử tối đa ba lần. Không sửa nguồn đóng băng. |
+| 10. Acceptance criteria | Như dòng AD-02 ở mục 9. |
+| 11. Test requirements | Phép thử đích trên PostgreSQL; `ruff`; bộ mặc định khi đổi mã. Phép thử hành trình có tên `browser_*.py` không được bộ mặc định thu thập: chạy đích danh với lab và ghi đúng lệnh chạy ở đây. |
+| 12. Security requirements | Chỉ dữ liệu tổng hợp; người nhận thử nghiệm nhận qua đúng đường của ứng dụng; không bí mật trong bằng chứng và ảnh chụp. |
+| 13. Documentation requirements | Lưu trữ phần A; mục 0, 9 và 12 của sổ; sau AD-03 mới sửa ROADMAP và HANDOFF. |
+| 14. Required evidence | `$W/evidence/AD-02/`: digest trước và sau QA, phản hồi bàn giao, những gì người nhận thấy sau khi tải lại, ba trường hợp bị loại; ảnh 1440 px và 390 px. |
+| 15. Stop, rollback, handoff | Dừng khi cần quyền mới hoặc phải sửa nguồn đóng băng, hoặc sau ba lượt thất bại. Hoàn nguyên bằng `git checkout`. Bàn giao cho AD-03. |
 
-Ghi chú sau khi đọc mã (lượt 2026-12-11 09:49, chưa sửa gì): đường chạy có sẵn là `tests/pool_lab.Lab(api, dsn, workflow="dynamic-v1")` tạo LOGIN pool và worker; `route(lab.owner, worker, tenant, client, brand, campaign, editor_id)` cho từng worker trong `lab.logins[1:]`; `lab.cases = [(base, owner, recipient, client_id, campaign_id)]` và `lab.case` trước khi gọi `tests/evaluation/c3/run_comparison.run_one(lab, "WF-03", "improved", folder, queued=(run_id, workflow), request_log=...)`. `run_one` lấy việc, gọi `infer(lab.config, body)` rồi `report(...)`; cần `lab.config` có `url` từ `AMC_LOCAL_MODEL_URL`. `qualification.conditions()` kiểm database thử, endpoint loopback và digest trọng số. `Lab.setup` tự gieo ba campaign tổng hợp riêng ngoài phạm vi bài kiểm.
+Ghi chú: phiếu này lập ở cuối lượt AD-01 theo các điểm vào thấy được khi đọc mã; thân các hàm QA và chia sẻ chưa đọc. Lượt kế đọc mã trước, rồi bổ sung trường 6, 8 và 11.
 
 ## 9. Milestone hiện tại và tiêu chí
 
 **M1 · Luồng Mộc, bước truy nguồn và bàn giao tài liệu Strategy Hà Nội.** `AD-01` → `AD-02` → `AD-03`, rồi `AD-25`. Đây là việc hiện tại, không phải mục tiêu cố định của lịch. Xong hoặc bị chặn thì lượt sau xác định việc kế từ trạng thái toàn sản phẩm. Fixture Hà Nội và Mộc chỉ là một hành trình kiểm chứng đại diện; cái cần chứng minh là năng lực tổng quát.
 
-- AD-01: WF-03 thực sự dùng kế hoạch Hà Nội v1 đã duyệt (mục tiêu "Tăng yêu cầu báo giá tấm gỗ cho dự án phòng thu", thời hạn 14 ngày) để tạo tài liệu Strategy. Lưu campaign ID, plan ID, revision, run ID, deliverable ID, checkpoint và usage thực tế theo contract. Đã có first return hợp lệ thì dùng lại; không chạy lại chỉ để có kết quả đẹp hơn.
+- AD-01: WF-03 thực sự dùng kế hoạch Hà Nội v1 đã duyệt (mục tiêu "Tăng yêu cầu báo giá tấm gỗ cho dự án phòng thu", thời hạn 14 ngày) để tạo tài liệu Strategy. Lưu campaign ID, plan ID, revision, run ID, deliverable ID, checkpoint và usage thực tế theo contract. Đã có first return hợp lệ thì dùng lại; không chạy lại chỉ để có kết quả đẹp hơn. Đạt ở lượt định kỳ 2026-12-11 lúc 11:43: ba lần gọi mô hình, 2 301 token vào, 329 token ra, phí nhà cung cấp 0; chi tiết ở lưu trữ phần E.
 - AD-02: QA đúng revision và digest của chính tài liệu vừa tạo. Bàn giao qua đường ứng dụng tới người nhận thử nghiệm trong lab. Sau tải lại, người nhận mở đúng tài liệu, thấy đúng mục tiêu và thời hạn 14 ngày của v1, truy ngược được tới v1. Kiểm riêng ba trường hợp dễ nhầm: v2 Hà Nội đang chờ duyệt với thời hạn 21 ngày; tài liệu Đà Nẵng trùng tên vẫn chờ QA; bản tạo tay không được nhận thay cho đầu ra của WF-03.
 - AD-03: Ghi bằng chứng để reviewer đi từ bản người nhận nhìn thấy, qua bản đã QA, lượt tạo, về kế hoạch đã duyệt; nêu rõ mắt xích đã kiểm và còn thiếu.
 **M2 · Năng lực AI: đo thật và quyết định model.** `AD-25` → `AD-34` → `AD-35` → `AD-36`. Năng lực AI là trụ cột chính của sản phẩm nên đứng ngay sau M1. Đây là các hạng mục nghiên cứu có phiếu; một lượt được dành trọn cho chúng khi tạo ra kết quả kiểm chứng, quyết định kỹ thuật, benchmark hoặc phương án có giá trị.
@@ -223,7 +224,7 @@ Sau M2: M3 · bảo mật bắt buộc (`AD-04` → `AD-05`), rồi bốn module
 
 **Báo cáo khi đóng milestone.** Ghi ở lưu trữ phần A; chỉ trả lời bằng bằng chứng, chưa đo thì ghi "chưa đo". (1) Người dùng nào được hưởng lợi? (2) Họ có thể giao công việc gì cho AMC? (3) AMC thực hiện công việc đó như thế nào? (4) Đầu ra có sử dụng được không? (5) Có cần con người làm lại không? (6) Điều gì chưa được chứng minh? (7) Chi phí thực hiện là bao nhiêu? (8) Còn thiếu gì để khách hàng thực sự sử dụng?
 
-Đã có bằng chứng: plan v1 → brief → manifest → phiếu xếp việc → run `queued`, ở 1440 px và 390 px, trước khi gọi mô hình (`tests/browser_strategy_provenance.py`; `$W/evidence/browser`).
+Đã có bằng chứng: plan v1 → brief → manifest → phiếu xếp việc → run `queued`, ở 1440 px và 390 px, trước khi gọi mô hình (`tests/browser_strategy_provenance.py`; `$W/evidence/browser`). Kế tiếp theo (AD-01): worker pool đã thực thi run đó trên mô hình ghim, ba checkpoint, tài liệu `submitted` chờ QA; digest kế hoạch và manifest trên run bằng với biên nhận xếp việc (`tests/browser_strategy_model_return.py`; `$W/evidence/AD-01`).
 
 ## 10. Việc thuộc chủ dự án
 
@@ -248,6 +249,8 @@ Không tự làm; chỉ chuẩn bị tài liệu và phép thử để chủ d�
 
 Dòng "Bật lại lịch tự động" đã xong: lịch đang bật từ trước lần kiểm tra 11/12/2026 lúc 10:48.
 
+Dòng "Duyệt quyền cho lệnh của lịch nếu ứng dụng hỏi": đã quan sát ở lượt định kỳ 11:43 ngày 11/12/2026, không lệnh nào bị hỏi phê duyệt; tiếp tục ghi ở lưu trữ phần F.
+
 **Gói quyết định.** Khi cần quyền mới, không chỉ báo bị chặn. Lập một gói 11 trường trong [`AMC-DECISION-PACKAGES.md`](AMC-DECISION-PACKAGES.md) rồi thêm một dòng vào bảng: vấn đề; vì sao quyền hiện tại không đủ; các phương án; phương án đề xuất; chi phí; rủi ro; phạm vi quyền cần bổ sung; tiêu chí nghiệm thu; điều kiện dừng; phương án rollback; việc tiếp tục được khi chưa duyệt. Vòng tự động không tự cấp thêm quyền.
 
 | Việc | Vì sao thuộc chủ dự án | AMC đã chuẩn bị |
@@ -266,8 +269,10 @@ Rủi ro: điều chưa xảy ra nhưng có thể làm hỏng kết quả hoặc
 | Rủi ro | Ảnh hưởng | Chủ quyết định | Trạng thái |
 |---|---|---|---|
 | Model trình diễn Qwen2.5-0.5B cho đầu ra chưa đủ chất lượng nghề nghiệp | Người nhận không dùng được tài liệu do WF-03 tạo; năng lực AI không thể nâng chỉ bằng hướng dẫn | Chủ dự án (chọn model, chi phí) | Mở |
-| Chưa có lượt định kỳ nào làm việc tới nơi; ứng dụng có thể hỏi cấp quyền cho lệnh của lịch | Lượt đứng chờ, không ai duyệt; toàn bộ kế hoạch chỉ nằm trên giấy | Chủ dự án (duyệt quyền) | Chưa rõ |
-| Lịch đã bật lại nhưng chưa có lượt định kỳ nào làm việc tới nơi | Lịch chạy mà không ra việc thật | Vòng tự động điền, chủ dự án đối chiếu 12 điểm ở lưu trữ phần F | Đang xảy ra |
+| Quan sát ở AD-01: `test_hypothesis` của Strategy lặp nguyên văn mục tiêu của kế hoạch, `research_question` lặp nguyên văn `primary_assignment` của Director, `rationale` cụt câu; `client_preview` (218 ký tự) gồm tiêu đề, phạm vi và số liệu sản phẩm, các trường của mô hình không xuất hiện trong đó (riêng `positioning` trùng đúng tên sản phẩm nên không phân biệt được bằng chữ) | Tài liệu đến tay người nhận có thể không chứa phần việc của mô hình | Vòng tự động (AD-02 kiểm các khóa còn lại của `document.content`); chủ dự án (chọn model) | Mở |
+| Bộ mặc định chỉ thu thập tệp theo mẫu `test_*.py`. 22 tệp phép thử khác (29 hàm test, gồm phép thử của AD-01) chỉ chạy khi gọi đích danh; `browser_strategy_provenance.py` và `browser_strategy_model_return.py` chưa có trong `ci.yml`. CI GitHub chưa chạy trên commit nào của vòng tự động vì chưa push | Hành trình trình duyệt hỏng mà bộ mặc định vẫn xanh; chỉ phát hiện khi có người chạy đích danh | Vòng tự động (AD-38); chủ dự án (push để CI chạy) | Mở |
+| Chưa có lượt định kỳ nào làm việc tới nơi; ứng dụng có thể hỏi cấp quyền cho lệnh của lịch | Lượt đứng chờ, không ai duyệt; toàn bộ kế hoạch chỉ nằm trên giấy | Chủ dự án (duyệt quyền) | Đã quan sát ở lượt định kỳ 11:43: không lệnh nào bị hỏi phê duyệt (lưu trữ phần F, điểm 3); tiếp tục ghi ở hai lượt kế |
+| Lịch đã bật lại nhưng chưa có lượt định kỳ nào làm việc tới nơi | Lịch chạy mà không ra việc thật | Vòng tự động điền, chủ dự án đối chiếu 12 điểm ở lưu trữ phần F | Đã xử lý: lượt định kỳ 11:43 làm việc tới nơi, ghi ở cột Lượt 1 của lưu trữ phần F |
 | Bản ghi lượt của ứng dụng không phản ánh kết quả làm việc: lượt 09:33 là BUSY nhưng ghi `running`; hai lượt 09:48 và 10:03 bị dừng nhưng ghi `succeeded` | Không dùng được để đếm tiến triển | Vòng tự động | Đã xử lý: bộ đếm riêng ở mục 0 |
 | Máy chỉ có một ổ đĩa, còn 16,6 GB trống (11/12/2026); tải trọng số hoặc image mới có thể vượt sàn 10 GB | Không đủ chỗ cho model mạnh hơn | Chủ dự án (XD-01, XD-02) | Mở |
 | `main` cục bộ chưa trên GitHub; bundle sao lưu nằm cùng một ổ đĩa | Mất công việc nếu hỏng máy hay hỏng ổ; người khác clone chưa có thay đổi | Chủ dự án (push hay sao lưu từ xa) | Mở |
@@ -290,8 +295,8 @@ Cập nhật từ trạng thái hạng mục và các ma trận đã có; không
 | Mục | Trạng thái |
 |---|---|
 | Giai đoạn | 3 · Sản phẩm marketing lõi (luồng Mộc, milestone M1; kế tiếp M2 năng lực AI) |
-| Hạng mục của vòng tự động | 37 hạng mục: DONE 2, OPEN 35, IN_PROGRESS 0, BLOCKED 0 |
-| Kiểm thử | Mặc định 934 phép thử: 601 đạt, 333 bỏ qua, 0 lỗi, 0 xfail. Cả 333 phép bỏ qua cần PostgreSQL. Phân loại ở [`AMC-TEST-SKIP-INVENTORY.md`](AMC-TEST-SKIP-INVENTORY.md) |
+| Hạng mục của vòng tự động | 38 hạng mục: DONE 3, OPEN 35, IN_PROGRESS 0, BLOCKED 0 |
+| Kiểm thử | Mặc định 934 phép thử: 601 đạt, 333 bỏ qua, 0 lỗi, 0 xfail. Cả 333 phép bỏ qua cần PostgreSQL. Phân loại ở [`AMC-TEST-SKIP-INVENTORY.md`](AMC-TEST-SKIP-INVENTORY.md). Phép thử hành trình `browser_*.py` không thuộc bộ mặc định (AD-38) |
 | Phạm vi điều lệ | 49 module, 37 vai trò, 24 workflow. Tại mốc #48: 45 module có mã, 4 module đặc tả; 37 vai trò `specification_only`; 24 workflow `specification_only` |
 | Tiến độ theo module và workflow | Chưa có ma trận hiện tại; AD-10, AD-12 |
 | Năng lực theo vai trò AI | Director, Research, Strategy, Content, SEO, Storyboard có adapter thật theo từng phiên bản workflow; 31 vai trò chưa có binding. Chi tiết ở `docs/evaluation/DEPARTMENT-CAPABILITY-REGISTER.md`; AD-30 |
@@ -299,7 +304,7 @@ Cập nhật từ trạng thái hạng mục và các ma trận đã có; không
 | Mức trưởng thành | Tối đa L3 trong phòng lab; L4 đến L6 cần người dùng thật và quyền |
 | Khối lượng được kiểm chứng | AI-qualified static editorial 4; AI-qualified runtime 0; Business-accepted Marketing Work Units 0 |
 | Chất lượng đầu ra | Đã đo trong repo bằng agent AI: 0/8 bản của model trình diễn dùng được ngay trên tám brief, bản tất định 2/8 (`docs/evaluation/c3-product-v2/RESULTS.md`); 0/10 trên mười brief đại diện (`docs/evaluation/C3-QUALITY-RESULTS.md`). Chưa có phiếu của người làm Marketing. Đo lại trên luồng Hà Nội: AD-25 |
-| Chi phí AI | Phí nhà cung cấp 0; chưa gọi mô hình; AD-01 ghi token lần đầu |
+| Chi phí AI | Phí nhà cung cấp 0. Lượt AD-01 gọi mô hình hai lần, mỗi lần một run với ba lần gọi: lần trả về đầu 2 301 token vào, 329 token ra, 24,329 s; lần xác nhận 2 308 vào, 257 ra, 19,110 s. Chất lượng đầu ra chưa đo ở đây (AD-25) |
 | Chi phí toàn hành trình | Chưa đo; AD-32 |
 | Lỗi tồn đọng và nghiêm trọng | 0 lỗi nghiêm trọng biết đến trong vòng tự động |
 | Blocker | Không |
@@ -308,7 +313,7 @@ Cập nhật từ trạng thái hạng mục và các ma trận đã có; không
 | Điều kiện production | NO-GO, theo `SECURITY_AND_GA_BLOCKERS.md` |
 | Điều kiện thương mại hóa | NO-GO |
 | Giá trị đang tạo | Kiểm chứng truy nguồn một đầu ra từ kế hoạch đã duyệt đến người nhận, trong lab; chưa có giá trị cho doanh nghiệp ngoài lab |
-| Kế tiếp | AD-01 |
+| Kế tiếp | AD-02 |
 
 ## 13. Lưu trữ
 
