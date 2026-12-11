@@ -6,7 +6,7 @@
 
 `scripts/auto_backup.py --folder <thư mục ngoài repo>` tạo `amc-main.bundle` bằng `git bundle create … HEAD main`, kiểm tra bằng `git bundle verify` rồi mới thay bản cũ, và ghi commit vào `HEAD.txt`. Chỉ ghi khi `main` đã chuyển sang commit khác. Bundle chứa lịch sử của `main`; không chứa tệp bị Git bỏ qua và không có gì được đẩy đi đâu.
 
-Quy trình ở mục 5 của [sổ](AMC-AUTO-DEV-LEDGER.md) hiện gọi sao lưu ngay sau commit của hạng mục (bước 8), trước khi ghi sổ ở bước 9. Đề xuất P2 chờ chủ dự án duyệt dời lệnh này xuống sau commit cuối của lượt, commit gồm cả sổ và lưu trữ.
+Quy trình ở mục 5 của [sổ](AMC-AUTO-DEV-LEDGER.md) gọi sao lưu ở bước 10, sau commit cuối của lượt; commit đó gồm cả sổ và lưu trữ. Chủ dự án duyệt thứ tự này ngày 11/12/2026 (đề xuất G-2).
 
 ## Phục hồi
 
