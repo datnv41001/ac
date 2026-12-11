@@ -1,0 +1,122 @@
+"""Row 8 of the mandatory negative tests: an accidental error or log response reveals no secret and no other tenant's data."""
+
+import os
+from uuid import uuid4
+
+import pytest
+from fastapi.testclient import TestClient
+from sqlalchemy import create_engine, event
+from sqlalchemy.exc import StatementError
+from sqlalchemy.orm import Session
+from sqlalchemy.pool import StaticPool
+
+from agency_fixtures import account, create, postgres_api
+from app import main
+from app.database import Base, get_db
+
+ROUTES = ("clients", "brands", "campaigns")
+
+
+@pytest.fixture(params=["sqlite", "postgres"])
+def quiet(request):
+    """The app behind a server that answers an unhandled exception with a 500 response instead of raising it into the test."""
+    if request.param == "postgres":
+        if os.environ.get("AMC_TEST_PG") != "1":
+            pytest.skip("Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests")
+        with postgres_api() as real:
+            yield real
+        return
+    # Same in-memory database as the shared client fixture, but built with raise_server_exceptions=False.
+    engine = create_engine("sqlite+pysqlite:///:memory:", connect_args={"check_same_thread": False}, poolclass=StaticPool)
+
+    @event.listens_for(engine, "connect")
+    def _fk(dbapi_conn, _):
+        dbapi_conn.execute("PRAGMA foreign_keys=ON")
+
+    Base.metadata.create_all(engine)
+
+    def override_db():
+        with Session(engine) as session:
+            yield session
+
+    main.app.dependency_overrides[get_db] = override_db
+    with TestClient(main.app, raise_server_exceptions=False) as client:
+        yield client
+    main.app.dependency_overrides.clear()
+    Base.metadata.drop_all(engine)
+    engine.dispose()
+
+
+def markers():
+    """A signing key, a connection string with a password, and a note that belongs to another tenant; all synthetic."""
+    nonce = uuid4().hex
+    return {"secret": f"SYNTHETIC-SIGNING-KEY-{nonce}", "dsn": f"postgresql://app:SYNTHETIC-PASSWORD-{nonce}@db.invalid/amc",
+            "other": f"SYNTHETIC-NOTE-OF-ANOTHER-TENANT-{nonce}"}
+
+
+def failing(marks, kind):
+    if kind == "service":
+        def audit(*args, **kwargs):
+            raise RuntimeError(f"synthetic service failure {marks['secret']} {marks['other']}")
+        return (main, "audit", audit)
+    def commit(self):
+        raise StatementError("synthetic database failure " + marks["dsn"], "INSERT INTO synthetic (note, key) VALUES (%(note)s, %(key)s)",
+                             {"note": marks["other"], "key": marks["secret"]}, None)
+    return (Session, "commit", commit)
+
+
+@pytest.mark.parametrize("route", ROUTES)
+@pytest.mark.parametrize("kind", ["service", "database"])
+def test_failed_request_returns_one_generic_body_and_leaves_no_row(quiet, monkeypatch, route, kind):
+    marks = markers()
+    owner, other = account(quiet, "AgencyA"), account(quiet, "WorkspaceB")
+    bases = {}
+    for actor, label in ((owner, "A"), (other, "B")):
+        base = bases[actor["id"]] = f"/api/tenants/{actor['tenant']}"
+        actor["client"] = create(quiet, base + "/clients", actor, {"name": f"Client {label}"})["id"]
+        actor["brand"] = create(quiet, base + "/brands", actor, {"client_id": actor["client"], "name": f"Brand {label}"})["id"]
+    name = "Refused " + uuid4().hex
+
+    def payload(actor):
+        return {"clients": lambda: {"name": name},
+                "brands": lambda: {"client_id": actor["client"], "name": name},
+                "campaigns": lambda: {"brand_id": actor["brand"], "name": name, "brief": "Synthetic marketing brief",
+                                      "objective": "Verify error hygiene"}}[route]()
+
+    bodies = []
+    with monkeypatch.context() as patch:
+        patch.setattr(*failing(marks, kind))
+        for actor in (owner, other):
+            response = quiet.post(bases[actor["id"]] + "/" + route, headers=actor["headers"], json=payload(actor))
+            assert response.status_code == 500, response.text
+            assert not any(value in response.text for value in marks.values()), response.text
+            assert "Traceback" not in response.text and 'File "' not in response.text
+            bodies.append(response.content)
+    assert bodies[0] == bodies[1]
+    listing = quiet.get(bases[owner["id"]] + "/" + route, headers=owner["headers"])
+    assert listing.status_code == 200 and name not in listing.text
+
+
+def test_audit_listing_holds_no_event_or_secret_of_another_tenant(api):
+    owner, other = account(api, "AgencyA"), account(api, "WorkspaceB")
+    for actor, label in ((owner, "A"), (other, "B")):
+        base = f"/api/tenants/{actor['tenant']}"
+        actor["made"] = [create(api, base + "/clients", actor, {"name": f"Client {label}"})["id"]]
+        actor["made"].append(create(api, base + "/brands", actor, {"client_id": actor["made"][0], "name": f"Brand {label}"})["id"])
+    for viewer, stranger in ((owner, other), (other, owner)):
+        response = api.get(f"/api/tenants/{viewer['tenant']}/audit", headers=viewer["headers"])
+        assert response.status_code == 200, response.text
+        rows = response.json()
+        assert set(viewer["made"]) <= {row["subject_id"] for row in rows}
+        theirs = {*stranger["made"], stranger["id"], stranger["tenant"], stranger["email"]}
+        assert not theirs & {value for row in rows for value in row.values() if isinstance(value, str)}
+        for secret in (viewer["password"], viewer["headers"]["Authorization"], stranger["password"], stranger["headers"]["Authorization"]):
+            assert secret not in response.text
+
+
+@pytest.mark.parametrize("path", ["/api/auth/register", "/api/auth/login"])
+def test_invalid_authentication_input_is_not_echoed(api, path):
+    password = "SYNTHETIC-PASSWORD-" + uuid4().hex
+    response = api.post(path, json={"email": 123, "password": password})
+    assert response.status_code == 422, response.text
+    assert password not in response.text and "123" not in response.text
