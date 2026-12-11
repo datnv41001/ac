@@ -71,7 +71,7 @@ def migrate(dsn: str, runtime_password: str | None = None):
             raise ValueError("amc_runtime must be an unprivileged role without inherited roles")
         conn.execute("CREATE TABLE IF NOT EXISTS amc_schema_versions (version int PRIMARY KEY)")
         versions = {row[0] for row in conn.execute("SELECT version FROM amc_schema_versions")}
-        if versions - set(range(2, 27)):
+        if versions - set(range(2, 28)):
             raise ValueError("Unknown schema version; use its matching application revision")
         if 16 in versions and 15 not in versions:
             raise ValueError("Isolated schema v16 is missing migration 015; restore a pre-016 backup before upgrading")
@@ -184,6 +184,8 @@ def migrate(dsn: str, runtime_password: str | None = None):
             raise ValueError("Incomplete C3 delivery writer fence")
         if 26 not in versions:
             conn.execute((HERE / "026_campaign_sandbox_writer.sql").read_text(encoding="utf-8"))
+        if 27 not in versions:
+            conn.execute((HERE / "027_review_plan_context.sql").read_text(encoding="utf-8"))
         from migrations.sandbox_contract import BUSINESS_INTAKE, ROLE_DESK, SANDBOX_FENCE
         if not conn.execute("SELECT to_regprocedure('amc_acl.check_business_intake()')").fetchone()[0]:
             conn.execute((HERE / "business_intake.sql").read_text(encoding="utf-8"))
@@ -302,4 +304,4 @@ if __name__ == "__main__":
             publish_registry(conn, json.loads(args.publish_registry.read_text(encoding="utf-8")))
     else:
         migrate(os.environ["AMC_MIGRATION_DSN"], os.getenv("AMC_RUNTIME_PASSWORD"))
-    print("AMC schema version 26 ready")
+    print("AMC schema version 27 ready")

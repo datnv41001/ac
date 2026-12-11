@@ -116,6 +116,24 @@ def capabilities(db, member):
     return member.role in ("editor", "admin", "owner"), False
 
 
+# The public part of an approved campaign plan. Budget and manifests stay with staff.
+PLAN_FIELDS = ("id", "revision", "digest", "objective", "target_outcome", "duration_days")
+
+
+def plan_context(db, user, run):
+    """The approved plan revision a commissioned run was produced from, copied into the customer's record."""
+    commission = run.knowledge.get("campaign_commission")
+    if not commission:
+        return None
+    from . import c3_boundaries, campaign_planner
+    from .workforce_models import WorkforceBrief
+    _, store = c3_boundaries.context(db, user, db.get(WorkforceBrief, run.brief_id), write=False)
+    plan = next((row for row in campaign_planner.history(store, run.campaign_id) if row["id"] == commission["plan_id"]), None)
+    if plan is None or (plan["revision"], plan["digest"]) != (commission["revision"], commission["plan_digest"]):
+        raise HTTPException(409, "The approved campaign plan no longer matches the commission of this document")
+    return {field: plan[field] for field in PLAN_FIELDS}
+
+
 def render(db, member, review):
     events = event_list(db, review)
     item = {k: getattr(review, k) for k in ("id", "deliverable_id", "client_id", "brand_id", "campaign_id", "version", "title", "digest")}
@@ -123,6 +141,7 @@ def render(db, member, review):
     comment, decide = capabilities(db, member)
     item.update(
         preview=review.preview,
+        plan=review.plan,
         can_comment=comment,
         can_decide=decide,
         can_cancel=member.role in ("editor", "admin", "owner"),
@@ -276,6 +295,7 @@ def share(tenant_id: str, did: str, body: Share, user: User = Depends(current_us
     if body.expires_at <= utcnow():
         raise HTTPException(422, "Deadline must be in the future")
     gate = c3_boundaries.boundary(db, user, doc, digest, "share")
+    plan = plan_context(db, user, run) if run else None
     campaign = db.get(Campaign, doc.campaign_id)
     brand = db.get(Brand, campaign.brand_id)
     previous = db.scalar(select(ClientReview).where(ClientReview.deliverable_id == did).order_by(ClientReview.version.desc()).limit(1))
@@ -291,6 +311,7 @@ def share(tenant_id: str, did: str, body: Share, user: User = Depends(current_us
         digest=digest,
         title=doc.title,
         preview=preview,
+        plan=plan,
         qa_by=doc.reviewed_by,
         requested_by=user.id,
         expires_at=body.expires_at.astimezone(timezone.utc),

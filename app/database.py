@@ -136,7 +136,8 @@ def prepare_database(bind, *, verify_identity=True):
         versions = set(conn.scalars(text("SELECT version FROM public.amc_schema_versions")))
         if 16 in versions and 15 not in versions:
             raise RuntimeError("Isolated schema v16 is missing migration 015; restore a pre-016 backup before upgrading")
-        if versions not in (set(range(2, 26)), set(range(2, 27))):
+        # The shared record's plan column is mapped by the ORM, so schema 27 is required, not optional.
+        if versions != set(range(2, 28)):
             raise RuntimeError("Apply the PostgreSQL schema migrations before starting the API")
         enabled = set(conn.scalars(text("""SELECT relname FROM pg_class
             WHERE relnamespace='public'::regnamespace AND relrowsecurity""")))

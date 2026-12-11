@@ -1,7 +1,7 @@
 """Versioned client-facing records. The agency working copy stays in Deliverable."""
 
 from datetime import datetime
-from sqlalchemy import Boolean, CheckConstraint, DateTime, ForeignKey, ForeignKeyConstraint, Index, String, Text, UniqueConstraint, text
+from sqlalchemy import JSON, Boolean, CheckConstraint, DateTime, ForeignKey, ForeignKeyConstraint, Index, String, Text, UniqueConstraint, text
 from sqlalchemy.orm import Mapped, mapped_column
 from .models import Base, new_id, utcnow
 
@@ -51,6 +51,8 @@ class ClientReview(Base):
     qa_by: Mapped[str] = mapped_column(ForeignKey("users.id"))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    # The approved plan revision a commissioned run was produced from, copied at sharing. NULL for other documents.
+    plan: Mapped[dict | None] = mapped_column(JSON, nullable=True)
 
 
 class ReviewEntry(Base):

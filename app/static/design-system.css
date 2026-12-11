@@ -94,6 +94,8 @@ body[data-access] .guest-nav,body[data-role=viewer] .settings-nav{display:none}
 .tag,.state-chip{background:var(--tint);border:1px solid var(--border);color:var(--ink);border-radius:999px;padding:3px 9px;font-size:.75rem;line-height:1.35;font-weight:650}
 .review-preview,.knowledge-body,.knowledge-diff,#recipient-panel details details{background:var(--layer);color:var(--ink);border-radius:9px}
 #review-panel a,.knowledge-link,.knowledge #knowledge-progress{color:var(--accent)}
+.review-plan{background:var(--layer);color:var(--ink);border-radius:9px;padding:12px 14px;margin:12px 0}
+.review-plan p{color:var(--ink);font-size:.92rem;line-height:1.55}.review-plan h5{margin:0 0 6px}
 #recipient-panel > section dt,.knowledge-heading p,.catalog-list li span{color:var(--muted)}
 #review-panel:empty,#recipient-panel:empty,#workforce-panel:empty{display:none}
 .section-head h3,.knowledge h3,.command-card h3{letter-spacing:-.025em}

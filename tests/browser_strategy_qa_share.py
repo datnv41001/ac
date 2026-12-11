@@ -4,7 +4,9 @@ Continues browser_strategy_model_return.py. After the run the specialist text si
 reaches the customer (sharing is refused). The editor replaces the failing text with the Studio's own suggestions, an
 independent reviewer signs every group of that revision, QA approves it, and sharing still waits for the customer
 edition. With the customer edition signed and approved, sharing hands the customer one pending review whose digest is
-the approved one. The recipient's page after a reload is the remaining step of AD-02.
+the approved one. The record also names the approved plan revision the document was produced from, so the
+customer reads its objective and horizon. The recipient opens it in the browser by keyboard at three viewports,
+before and after a reload.
 """
 import json
 import os
@@ -175,6 +177,12 @@ def test_unreviewed_strategy_document_stays_with_staff(api):
     opened = accepted(api.get(base + "/reviews/" + review["id"], headers=recipient["headers"]))
     assert (opened["digest"], opened["title"], opened["preview"], opened["status"]) == (review["digest"], review["title"], review["preview"], "pending")
     assert len(customer_sees()) == 1 and accepted(api.get(base + "/reviews", headers=owner["headers"]))[0]["id"] == review["id"]
+    # The shared review names the approved plan it was produced from, so the customer can see the objective and the
+    # horizon of revision 1 and trace the document back to it without staff access.
+    plan_block = {"id": active["id"], "revision": active["revision"], "digest": active["digest"], "objective": active["objective"],
+                  "target_outcome": active["target_outcome"], "duration_days": active["duration_days"]}
+    save(folder, "plan-context.json", {"review": review.get("plan"), "opened": opened.get("plan"), "expected": plan_block})
+    assert opened.get("plan") == plan_block and review.get("plan") == plan_block, opened.get("plan")
     # What the customer holds traces back to the run and to the approved plan revision 1, never to the pending revision 2.
     trace = next(item for item in production(api, owner, base, hanoi, active)["runs"] if item["id"] == run["id"])
     commission = trace["commission"]
@@ -188,12 +196,13 @@ def test_unreviewed_strategy_document_stays_with_staff(api):
     shared_values = {str(value) for group in customer_groups for value in edition[group].values()}
     staff_text = [" ".join(str(value).split()) for group in GROUPS for value in edition[group].values()
                   if str(value) not in shared_values and len(str(value).split()) > 1]
-    reads, errors = {}, []
+    stages = ("opened", "reloaded")
+    reads, proofs, errors = {}, {}, []
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.getenv("AMC_BROWSER_EXECUTABLE") or None)
-        for width in (1440, 390):
-            touch = width == 390
-            page = browser.new_page(viewport={"width": width, "height": 844 if touch else 900}, is_mobile=touch, has_touch=touch,
+        for width in (1440, 820, 390):
+            touch = width != 1440
+            page = browser.new_page(viewport={"width": width, "height": {1440: 900, 820: 1180, 390: 844}[width]}, is_mobile=width == 390, has_touch=touch,
                                     color_scheme="dark", reduced_motion="reduce")
             page.on("pageerror", lambda error: errors.append(str(error)))
             pane = page.locator("#review-panel")
@@ -213,13 +222,17 @@ def test_unreviewed_strategy_document_stays_with_staff(api):
                 page.keyboard.press("Enter")
                 expect(pane.locator("pre")).to_have_text(review["preview"])
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-                reads[stage] = " ".join(pane.inner_text().split())
+                reads[(width, stage)] = " ".join(pane.inner_text().split())
                 for theme in ("light", "dark"):
                     page.emulate_media(color_scheme=theme)
                     expect(page.locator("html")).to_have_attribute("data-theme", theme)
                     if folder:
                         (folder / "recipient").mkdir(parents=True, exist_ok=True)
                         page.screenshot(path=str(folder / "recipient" / f"{stage}-{width}-{theme}.png"))
+                # The digests sit in a closed disclosure; the keyboard opens it.
+                pane.get_by_text("Dấu xác nhận nội dung SHA-256", exact=True).focus()
+                page.keyboard.press("Enter")
+                proofs[(width, stage)] = " ".join(pane.inner_text().split())
 
             page.goto(origin + "/?workspace=" + owner["tenant"])
             sign_in()
@@ -229,6 +242,17 @@ def test_unreviewed_strategy_document_stays_with_staff(api):
             open_shared("reloaded")
             page.close()
         browser.close()
-    save(folder, "recipient-page.json", {"title": review["title"], "reads": reads, "page_errors": errors})
+    save(folder, "recipient-page.json", {"title": review["title"], "page_errors": errors,
+                                         "reads": {f"{width}-{stage}": text for (width, stage), text in reads.items()},
+                                         "proofs": {f"{width}-{stage}": text for (width, stage), text in proofs.items()}})
     assert not errors, errors
-    assert set(reads) == {"opened", "reloaded"} and all(text not in reads["reloaded"] for text in staff_text)
+    assert set(reads) == {(width, stage) for width in (1440, 820, 390) for stage in stages} and set(proofs) == set(reads)
+    assert all(text not in read for read in reads.values() for text in staff_text)
+    # At every viewport the customer reads which approved plan revision this document belongs to: its objective,
+    # its outcome and the horizon of revision 1, never the pending revision 2 with its 21 days.
+    for read in reads.values():
+        assert active["objective"] in read and "Bản gốc 1 · 14 ngày" in read and active["target_outcome"] in read, read[-400:]
+        assert "Bản gốc 2" not in read and "· 21 ngày" not in read, read[-400:]
+    # Opened by keyboard, the disclosure shows both digests: the reviewed content and the approved plan.
+    for read in proofs.values():
+        assert review["digest"] in read and active["digest"] in read, read[-500:]

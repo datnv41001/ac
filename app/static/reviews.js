@@ -164,10 +164,23 @@ function createReviewPanel(root, api, notify) {
     if (context !== ctx || generation !== current) return;
     el('h4',item.title+' · Phiên bản '+item.version,parent);
     el('p',labels[item.status]+' · Hạn '+new Date(item.expires_at).toLocaleString('vi-VN'),parent);
+    // A document produced from an approved campaign plan names that revision, so the customer reads its
+    // objective and horizon and can refer back to it without staff access.
+    if (item.plan) {
+      const plan=el('section',null,parent); plan.className='review-plan';
+      el('h5','Kế hoạch đã duyệt',plan);
+      el('p','Bản gốc '+item.plan.revision+' · '+item.plan.duration_days+' ngày',plan);
+      el('p','Mục tiêu: '+item.plan.objective,plan);
+      el('p','Kết quả cần đạt: '+item.plan.target_outcome,plan);
+    }
     el('pre',item.preview,parent).className='review-preview';
     const proof = el('details',null,parent);
     el('summary','Dấu xác nhận nội dung SHA-256',proof);
     el('code',item.digest,proof);
+    if (item.plan) {
+      el('p','Dấu của kế hoạch đã duyệt (bản gốc '+item.plan.revision+') SHA-256',proof);
+      el('code',item.plan.digest,proof);
+    }
     const link = el('a','Liên kết bản này',parent);
     const address = new URL(location.pathname,location.origin);
     address.search = new URLSearchParams({workspace:ctx.tenant,review:item.id});
