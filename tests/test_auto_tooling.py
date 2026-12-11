@@ -218,3 +218,15 @@ def test_backup_tracks_main_and_never_lands_inside_the_repository(monkeypatch, t
     assert auto_backup.backup(folder) == 0 and auto_backup.head_of(folder) == second
     verified = subprocess.run(["git", "bundle", "verify", str(folder / "amc-main.bundle")], cwd=repo, capture_output=True, text=True)
     assert verified.returncode == 0, verified.stderr
+    # A new reader clones the bundle where the default branch name is master; main must still be checked out.
+    plain = tmp_path / "plain"
+    cloned = subprocess.run(["git", "-c", "init.defaultBranch=master", "clone", "--quiet", str(folder / "amc-main.bundle"), str(plain)], capture_output=True, text=True)
+    assert cloned.returncode == 0, cloned.stderr
+    assert subprocess.run(["git", "-C", str(plain), "rev-parse", "--abbrev-ref", "HEAD"], capture_output=True, text=True).stdout.strip() == "main"
+    restored = tmp_path / "restored"
+    assert auto_backup.restore(folder / "amc-main.bundle", restored) == second
+    assert (restored / "two").read_text(encoding="utf-8") == "two"
+    with pytest.raises(ValueError, match="empty folder"):
+        auto_backup.restore(folder / "amc-main.bundle", restored)
+    with pytest.raises(ValueError, match="outside the repository"):
+        auto_backup.restore(folder / "amc-main.bundle", repo / "restored")

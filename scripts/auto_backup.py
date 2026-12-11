@@ -2,9 +2,11 @@
 
 Usage, from the repository root, with the pinned interpreter:
   python scripts/auto_backup.py --folder <folder outside the repository>
+  python scripts/auto_backup.py --folder <empty folder outside the repository> --restore-from <bundle>
 
 Writes <folder>/amc-main.bundle with `git bundle create` only when main moved since the last copy, verifies
-the bundle, and records the commit in <folder>/HEAD.txt. Nothing leaves this machine and nothing is pushed.
+the bundle, and records the commit in <folder>/HEAD.txt. With --restore-from it clones that bundle into the
+empty folder instead, as a drill for taking over from the copy. Nothing leaves this machine and nothing is pushed.
 """
 
 import argparse
@@ -37,7 +39,8 @@ def backup(folder):
     staged = target / (BUNDLE + ".tmp")
     staged.unlink(missing_ok=True)
     # Verify before replacing the earlier copy, so a failed run never removes the last good one.
-    subprocess.run(["git", "bundle", "create", str(staged), "main"], cwd=ROOT, check=True, capture_output=True)
+    # HEAD goes in beside main, so a plain clone checks out main even where the reader's default branch is master.
+    subprocess.run(["git", "bundle", "create", str(staged), "HEAD", "main"], cwd=ROOT, check=True, capture_output=True)
     subprocess.run(["git", "bundle", "verify", str(staged)], cwd=ROOT, check=True, capture_output=True)
     staged.replace(target / BUNDLE)
     (target / "HEAD.txt").write_text(head + "\n", encoding="utf-8", newline="\n")
@@ -45,12 +48,29 @@ def backup(folder):
     return 0
 
 
+def restore(bundle, folder):
+    """Clone a bundle into an empty folder outside the repository and return the commit that main points to."""
+    target = Path(folder).resolve()
+    if target.is_relative_to(ROOT):
+        raise ValueError("Restore outside the repository")
+    if target.exists() and any(target.iterdir()):
+        raise ValueError("Restore into an empty folder")
+    subprocess.run(["git", "bundle", "verify", str(bundle)], cwd=ROOT, check=True, capture_output=True)
+    subprocess.run(["git", "clone", "--quiet", "--branch", "main", str(bundle), str(target)], check=True, capture_output=True)
+    head = subprocess.run(["git", "-C", str(target), "rev-parse", "main"], capture_output=True, text=True, check=True)
+    return head.stdout.strip()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--folder", required=True, help="directory that receives the bundle, outside the repository")
+    parser.add_argument("--folder", required=True, help="directory that receives the bundle or the restored copy, outside the repository")
+    parser.add_argument("--restore-from", help="clone this bundle into --folder, which must be empty, and print the commit main points to")
     args = parser.parse_args()
     try:
-        return backup(args.folder)
+        if not args.restore_from:
+            return backup(args.folder)
+        print("restored main at", restore(args.restore_from, args.folder))
+        return 0
     except (ValueError, OSError, subprocess.CalledProcessError) as exc:
         detail = str(exc) if isinstance(exc, (ValueError, OSError)) else f"Command failed: {' '.join(exc.cmd)}\n{exc.stderr}"
         print(detail, file=sys.stderr)
