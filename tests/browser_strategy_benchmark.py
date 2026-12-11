@@ -5,6 +5,11 @@ WF-03 briefs and one holdout WF-03 brief per persona, built through the same bus
 Each run gets its own copy of its brief, and the requests sent to the model are hashed to show how far the inputs agree.
 Nothing is rerun for a better result. The test is a measuring instrument: green means the measurement is sound; the
 measured numbers are in the summary files and in benchmark.json.
+
+``AMC_BENCHMARK_CACHE`` names the state of the model server the calls are made in (AD-48): ``off`` asks the server not to
+reuse its prompt cache, ``default`` leaves it as the application leaves it. With either value the journey makes the gateway's
+call itself, so the server's own account of each call is kept next to the return. Unset, the application's call is used as
+before. Two states are two measurements and belong in two evidence folders.
 """
 import json
 import os
@@ -16,11 +21,13 @@ from uuid import uuid4
 import pytest
 from agency_fixtures import account, create
 from app import c3_assets
+from app.workforce_gateway import GatewayError, infer
 from browser_strategy_model_return import RUN, PlanLab, drive, model_facts
 from browser_strategy_provenance import commission_path, production, save, studio
 from campaign_planner_fixtures import prepare_inputs
 from holdout_brief import brief_case
 from knowledge_fixtures import accepted
+from scripts.model_replay import gateway_payload, send, server_state
 from scripts.strategy_stability import aggregate, summarise
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,10 +45,34 @@ def briefs():
     return [found[key] for key in (*FROZEN, *HOLDOUT)]
 
 
-def one_return(api, url, model, source, number, folder):
+def call_server(config, body, no_cache=False):
+    """The gateway's call to the local provider, made by the journey so the server's account of it is kept.
+
+    Same request, same reading of the answer and same errors as ``workforce_gateway.infer``; ``no_cache`` adds the one
+    flag that tells the server to evaluate the whole prompt (AD-48). The gateway itself is a frozen source and is not changed.
+    """
+    try:
+        answer = send(config.url, gateway_payload(body, no_cache))
+        choice = answer["choices"][0]
+        metered = (None, answer["usage"]["prompt_tokens"], answer["usage"]["completion_tokens"])
+        if choice["finish_reason"] != "stop":
+            raise GatewayError("incomplete_output", metered)
+        try:
+            output = json.loads(choice["message"]["content"])
+        except (ValueError, TypeError):
+            raise GatewayError("provider_or_format", metered) from None
+        return output, metered[1], metered[2], server_state(answer)
+    except GatewayError:
+        raise
+    except (OSError, ValueError, KeyError, IndexError, TypeError):
+        raise GatewayError("provider_or_format") from None
+
+
+def one_return(api, url, model, source, number, folder, call=infer, cache=""):
     """One commissioned run on a fresh copy of one brief; its facts are saved whether or not the run completed."""
     case = brief_case(source)
-    facts = {"number": number, "case": {key: source[key] for key in ("id", "persona", "workflow")} | {"buyer_action": case["buyer_action"]}, "model": model, "attempts": []}
+    facts = {"number": number, "case": {key: source[key] for key in ("id", "persona", "workflow")} | {"buyer_action": case["buyer_action"], "cache": cache or "application call"},
+             "model": model, "attempts": []}
     started, lab = monotonic(), None
     try:
         owner, author, recipient = [account(api, name) for name in ("BenchStudio", "BienTap", "NguoiGiao")]
@@ -67,7 +98,7 @@ def one_return(api, url, model, source, number, folder):
         assert response.is_success, response.text()
         queued = response.json()
         lab.runs = [queued["id"]]
-        drive(lab, queued["id"], facts["attempts"])
+        drive(lab, queued["id"], facts["attempts"], call=call)
         run = next((item for item in production(api, owner, base, campaign, active)["runs"] if item["id"] == queued["id"]), None)
         facts["run"] = None if run is None else {key: run.get(key) for key in RUN} | {"commission": run.get("commission")}
         if run and run["deliverable_id"]:
@@ -123,13 +154,16 @@ def test_strategy_workflow_is_benchmarked_on_evaluation_briefs(api):
     folder = Path(os.environ["AMC_BENCHMARK_EVIDENCE"])
     chosen = os.environ.get("AMC_BENCHMARK_CASES", "").split(",")
     first, last = (int(part) for part in os.environ.get("AMC_BENCHMARK_RUNS", "1-3").split("-"))
+    cache = os.environ.get("AMC_BENCHMARK_CACHE", "")
+    assert cache in ("", "default", "off"), cache
+    call = infer if not cache else lambda config, body: call_server(config, body, no_cache=cache == "off")
     refused = []
     for source in briefs():
         if chosen != [""] and source["id"] not in chosen:
             continue
         for number in range(first, last + 1):
             try:
-                one_return(api, url, model, source, number, folder)
+                one_return(api, url, model, source, number, folder, call=call, cache=cache)
             except AssertionError as error:
                 # A brief the product refuses before any model call is a measured outcome, not a broken instrument.
                 if not str(error).startswith('{"detail"'):
@@ -148,6 +182,12 @@ def test_strategy_workflow_is_benchmarked_on_evaluation_briefs(api):
             commission, brief = run["run"]["commission"], run["brief"]
             assert (commission["plan_id"], commission["revision"], commission["plan_digest"], commission["manifest_digest"]) == (
                 brief["id"], brief["revision"], brief["digest"], brief["manifest_digest"]), path.name
+        if cache == "off":
+            # In this state the server must have evaluated every prompt in full; a call served from its cache would not measure this state.
+            for attempt in run["attempts"]:
+                if attempt.get("reported"):
+                    server = attempt.get("server") or {}
+                    assert server.get("cached_tokens") == 0 and server.get("prompt_n") == server.get("prompt_tokens"), (path.name, server)
     summaries = {path.stem[len("summary-"):]: json.loads(path.read_text(encoding="utf-8")) for path in sorted(folder.glob("summary-*.json"))}
     # A brief that never reached the model is reported on its own: it says nothing about the model.
     not_admitted = []

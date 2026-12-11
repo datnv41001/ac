@@ -69,8 +69,11 @@ def model_facts():
     return url, {"provider": "llama.cpp loopback", "model_sha256": digest, "build": props.get("build_info")}
 
 
-def drive(lab, run_id, attempts):
-    """Take, infer and report until the run leaves the queue; every attempt is kept, failed or not."""
+def drive(lab, run_id, attempts, call=infer):
+    """Take, infer and report until the run leaves the queue; every attempt is kept, failed or not.
+
+    ``call`` is the gateway's inference; a measuring journey may pass its own to keep the server's account of the call.
+    """
     deadline = monotonic() + 300
     while monotonic() < deadline and lab.states()[0] in ("queued", "running"):
         if lab.consume() or lab.dispatch():
@@ -88,8 +91,11 @@ def drive(lab, run_id, attempts):
                  **request_digests(job["body"])}
         started = monotonic()
         try:
-            output, inputs, outputs = infer(lab.config, job["body"])
+            result = call(lab.config, job["body"])
+            output, inputs, outputs = result[:3]
             entry.update(input_tokens=inputs, output_tokens=outputs, raw_output=output, reported=True)
+            if len(result) > 3:
+                entry["server"] = result[3]
             assert report(worker.conn, job, [output, inputs, outputs])
         except GatewayError as exc:
             entry["error"] = str(exc)

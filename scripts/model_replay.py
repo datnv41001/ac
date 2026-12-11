@@ -29,6 +29,19 @@ def request_payload(body, no_cache):
     return {**body, "cache_prompt": False} if no_cache else body
 
 
+def gateway_payload(body, no_cache=False):
+    """The request as the application's gateway sends it to the local provider: the body plus its fixed seed."""
+    return request_payload({**body, "seed": 42}, no_cache)
+
+
+def server_state(answer):
+    """The server's own account of one call: how many prompt tokens it had to evaluate, how many it reused, how long each part took."""
+    usage, timings = answer.get("usage") or {}, answer.get("timings") or {}
+    return {"prompt_n": timings.get("prompt_n"), "cached_tokens": (usage.get("prompt_tokens_details") or {}).get("cached_tokens"),
+            "prompt_ms": timings.get("prompt_ms"), "predicted_ms": timings.get("predicted_ms"),
+            "prompt_tokens": usage.get("prompt_tokens"), "output_tokens": usage.get("completion_tokens")}
+
+
 def replay(body, repeats, block, post, no_cache=False):
     """Send one request body ``repeats`` times; every call is kept, failed or not. A failed call ends the block."""
     payload = request_payload(body, no_cache)
@@ -44,10 +57,9 @@ def replay(body, repeats, block, post, no_cache=False):
             calls.append(call)
             break
         call["seconds"] = round(monotonic() - started, 3)
-        usage, timings = answer.get("usage") or {}, answer.get("timings") or {}
-        call.update(content=content, variant=variant(content), finish_reason=answer["choices"][0].get("finish_reason"), usage=usage, timings=timings,
-                    prompt_n=timings.get("prompt_n"), cached_tokens=(usage.get("prompt_tokens_details") or {}).get("cached_tokens"),
-                    output_tokens=usage.get("completion_tokens"))
+        timings = answer.get("timings") or {}
+        call.update(content=content, variant=variant(content), finish_reason=answer["choices"][0].get("finish_reason"), usage=answer.get("usage") or {}, timings=timings,
+                    **server_state(answer))
         calls.append(call)
     return calls
 

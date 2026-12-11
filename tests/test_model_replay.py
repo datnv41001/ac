@@ -2,12 +2,24 @@
 import hashlib
 import json
 
-from scripts.model_replay import replay, request_payload, summarise, variant
+from scripts.model_replay import gateway_payload, replay, request_payload, server_state, summarise, variant
 
 BODY = {"model": "amc-local", "temperature": 0, "max_tokens": 640, "seed": 42, "messages": [{"role": "user", "content": "brief"}]}
 ANSWER = {"choices": [{"message": {"content": '{"a": "b"}'}, "finish_reason": "stop"}],
           "usage": {"prompt_tokens": 900, "completion_tokens": 12, "prompt_tokens_details": {"cached_tokens": 0}},
-          "timings": {"prompt_n": 900, "prompt_ms": 1200.5, "predicted_n": 12}}
+          "timings": {"prompt_n": 900, "prompt_ms": 1200.5, "predicted_n": 12, "predicted_ms": 3400.25}}
+EMPTY_STATE = {"prompt_n": None, "cached_tokens": None, "prompt_ms": None, "predicted_ms": None, "prompt_tokens": None, "output_tokens": None}
+
+
+def test_server_state_reads_what_the_server_evaluated_and_reused():
+    assert server_state(ANSWER) == {"prompt_n": 900, "cached_tokens": 0, "prompt_ms": 1200.5, "predicted_ms": 3400.25, "prompt_tokens": 900, "output_tokens": 12}
+    assert server_state({"choices": []}) == EMPTY_STATE and server_state({"usage": None, "timings": None}) == EMPTY_STATE
+
+
+def test_gateway_payload_is_the_application_request_for_the_local_provider():
+    body = {key: value for key, value in BODY.items() if key != "seed"}
+    assert gateway_payload(body, no_cache=False) == {**body, "seed": 42} == BODY and "seed" not in body
+    assert gateway_payload(body, no_cache=True) == {**body, "seed": 42, "cache_prompt": False}
 
 
 def call(block, index, content, **changes):
