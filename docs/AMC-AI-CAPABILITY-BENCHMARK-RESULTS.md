@@ -8,7 +8,7 @@ Ngày 11/12/2026. Mức L3: đo trong phòng lab bằng máy, trên model trình
 2. Không bản đầu nào dùng được ngay: 24/24 bản phải sửa trước khi ký (theo rà soát của sản phẩm).
 3. Lỗi điển hình là chép lại câu có sẵn: 38 lỗi lặp, rơi vào 3 trường; trong 11 trường nhân viên của bản đầu, năm trường trùng với đề xuất tất định của Studio ở mọi lần chạy, sáu trường kia hầu như không bao giờ trùng.
 4. Chi phí thấp và ổn định: mỗi brief khoảng 2 505 token vào, 336 token ra, 19,93 giây trên máy lab.
-5. Đầu vào đã tái lập được (AD-46), nhưng mô hình không tất định: ở 6/8 brief có vai nhận đúng cùng một đầu vào mà trả về hai hoặc ba bản khác nhau (8 cặp vai × brief).
+5. Đầu vào đã tái lập được (AD-46), nhưng mô hình không tất định: ở 6/8 brief có vai nhận đúng cùng một đầu vào mà trả về 2 bản khác nhau (8 cặp vai × brief).
 6. 2/5 brief holdout chọn đo không vào được quy trình: đơn giá dùng đơn vị bán «service», mà sản phẩm đòi đơn vị bán chính xác.
 
 ## 2. Cách đo
@@ -70,7 +70,7 @@ Studio có sẵn một đề xuất tất định cho từng trường nhân vi�
 ## 7. Giới hạn
 
 - Một model, một máy lab, ba lần mỗi brief; 8 brief có số đo, 2 brief không vào được quy trình.
-- Tính không tất định chưa truy nguyên nhân: 8 cặp vai × brief có cùng một đầu vào nhưng nhiều đầu ra; director không bao giờ đổi. Ghi thành hạng mục AD-48.
+- Tính không tất định chưa truy nguyên nhân: 8 cặp vai × brief có cùng một đầu vào nhưng 2 đầu ra; director không bao giờ đổi. Ở `seller-01` (strategy), `v2-07` (strategy), vai nhận hai phiên bản đầu vào nên ba lần chạy cho ba đầu ra khác nhau. Ghi thành hạng mục AD-48.
 - Chất lượng chỉ được rà soát bằng máy của sản phẩm; chưa có người chấm, nên không có điểm cho các tiêu chí cần người.
 - Phép đếm «giá trị của mô hình xuất hiện trong bản cho khách» ra 16 lần: 13 lần là tên địa bàn (5 tên: Huế, Hà Nội, Hạ Long, Hải Phòng, Pleiku) và 3 lần chép nguyên văn dữ kiện mô tả của brief (có và không có dấu chấm cuối, theo brief). Phép đếm không phân biệt được chữ mô hình tự viết với chữ chép từ brief, nên con số này không dùng làm bằng chứng.
 - Năm brief holdout không có trường hành động mua; hành động được suy ra từ tên kênh theo bảng trong `tests/holdout_brief.py`.
