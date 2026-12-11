@@ -1,6 +1,8 @@
 # AMC · Sổ phát triển tự động trên `main`
 
-Sổ này là trí nhớ chung của các lượt chạy tự động. Đọc từ đầu đến mục 5 trước khi làm bất cứ điều gì, rồi làm đúng **một** hạng mục, ghi kết quả vào mục 9 và 10, giải phóng khóa. Các nguồn song song vẫn là nguồn chuẩn: [Luật dự án](../AGENTS.md), [đầu HANDOFF](../HANDOFF.md), [lộ trình](AMC-ROADMAP.md), [danh mục 49 module](AMC-WORK-BREAKDOWN.md), [cổng phát hành](SECURITY_AND_GA_BLOCKERS.md), [trạng thái hiện thực](IMPLEMENTATION_STATUS.md).
+Sổ này là trí nhớ chung của các lượt chạy tự động. Đọc trọn sổ trước khi làm bất cứ điều gì, rồi làm đúng **một** hạng mục theo mục 5, ghi kết quả vào mục 7 đến 10, nhả đúng khóa của mình. Các nguồn song song vẫn là nguồn chuẩn: [Luật dự án](../AGENTS.md), [đầu HANDOFF](../HANDOFF.md), [lộ trình](AMC-ROADMAP.md), [danh mục 49 module](AMC-WORK-BREAKDOWN.md), [cổng phát hành](SECURITY_AND_GA_BLOCKERS.md), [trạng thái hiện thực](IMPLEMENTATION_STATUS.md).
+
+**Trạng thái lịch: ĐANG CHẠY.** Khi cần dừng mà không có công cụ tạm dừng lịch, dòng này được đổi thành `YÊU CẦU DỪNG` kèm lý do và thời điểm. Lượt nào đọc thấy thì không phát triển nữa, chỉ báo "CẦN CHỦ DỰ ÁN TẠM DỪNG LỊCH".
 
 ## 1. Ủy quyền và phạm vi
 
@@ -21,7 +23,7 @@ Cách hiểu đang áp dụng (ghi rõ để chủ dự án phản đối đư�
 | Checkout tham chiếu | `C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-MAIN-INTEGRATION` — chỉ đọc, thuộc tài khoản khác, không ghi vào đây. |
 | Thư mục ngoài repo | `C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\`: `lab\auto.env`, `lab\RUN.lock`, `evidence\<mã hạng mục>\`, `logs\`. |
 | Interpreter đã ghim | `C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-MAIN-RUNTIME-QUAL\python\python.exe` (CPython 3.12.16, 33 gói khớp `requirements-registry.txt`). |
-| Phòng lab | `python scripts/auto_lab.py` — `up`, `migrate`, `model-up`, `run-begin`, `run-end`, `status`, `down`; hai container `amc-auto-pg` và `amc-auto-model`, nhãn `amc.purpose=auto-dev`, cổng loopback. |
+| Phòng lab | `python scripts/auto_lab.py` — `up`, `migrate`, `model-up`, `run-begin`, `run-status`, `run-end --token`, `run-revoke`, `status`, `down`; hai container `amc-auto-pg` và `amc-auto-model`, nhãn `amc.purpose=auto-dev`, cổng loopback. |
 | Khóa runtime | `python scripts/auto_runtime_lock.py check` và `append --reason "..."`. |
 | Git Bash | `python3` không có trên PATH; dùng đường dẫn interpreter ở trên. Console là cp1252: thêm `-X utf8` khi in tiếng Việt. |
 
@@ -36,11 +38,11 @@ set -a; . "$W/lab/auto.env"; set +a; export AMC_TEST_PG=1 PYTHONPATH=.
 
 ## 3. Giới hạn cứng
 
-1. Mọi commit nằm trên `main`; không tạo nhánh khác. Không push, không sửa checkout tham chiếu, không đổi cấu hình git toàn cục của máy.
+1. Mọi commit nằm trên `main` cục bộ của bản sao làm việc; không tạo hoặc chuyển nhánh. Không push, không fetch hay pull tự động, không merge, không tạo PR, không sửa checkout tham chiếu, không đổi cấu hình git toàn cục của máy.
 2. Không đụng production, tài khoản quảng cáo hay mạng xã hội của bên thứ ba, dữ liệu cá nhân thật, tài khoản thanh toán, chi tiêu. Ghi ra bên ngoài (đăng, gửi email, quảng cáo, xóa) giữ nguyên trạng thái từ chối cứng.
 3. Không làm yếu cơ chế an toàn: cấm tự duyệt, QA theo revision và digest, RLS, hàng rào ghi của writer, hạn mức danh tính, phiên thiết bị, khóa runtime. Không xóa hay nới phép thử âm để bộ test xanh.
 4. Không sửa các nguồn đóng băng ở mục 6, không phát hành adapter hay manifest mới, không đổi nhãn `specification_only` của vai trò và workflow trong `catalog/`.
-5. Chỉ dùng mô hình địa phương đã ghim qua loopback. Không dịch vụ mô hình trả phí, không khóa API mới, không tải trọng lượng khác trọng số `74a4da8c…` đã ghim.
+5. Chỉ dùng mô hình địa phương đã ghim qua loopback, và chỉ gọi khi hạng mục cùng ngân sách tương ứng đã ghi trong phiếu ở mục 8. Giữ lại cả đầu ra lỗi và usage thực tế. Không dịch vụ mô hình trả phí, không khóa API mới, không tải trọng lượng khác trọng số `74a4da8c…` đã ghim.
 6. Không commit bí mật: `.env`, token, DSN có mật khẩu, dữ liệu khách. Tệp bằng chứng trong repo chỉ chứa ID, digest và số liệu.
 7. Docker: chỉ hai container của lab. Không container, image, volume hay network của dự án khác. Trước khi tải thêm, đĩa còn ít nhất 10 GB.
 8. Không xóa bằng chứng nghiệm thu hay các lượt chạy thất bại đã ghi trong repo. Không xóa test để được xanh.
@@ -58,24 +60,30 @@ Thang L0 đặc tả → L1 có mã → L2 kiểm kỹ thuật → L3 tích hợ
 
 ## 5. Quy trình mỗi lượt chạy
 
-0. **Chốt quyền.** `"$PY" scripts/auto_lab.py run-begin --env-file "$W/lab/auto.env" --item <mã>`. Thoát mã 3 nghĩa là một lượt khác đang giữ: dừng ngay, không đụng cây mã. Thông báo `STALE`: chạy `git status --short` rồi tiếp tục hạng mục đang dở trước khi nhận việc mới.
-1. **Đọc trạng thái.** Mục 7, 8, 9 của sổ này; `git -C "$W/main" status --short --branch`; `git log -5 --oneline`; `git diff --stat`. Xác nhận interpreter tồn tại và `auto_runtime_lock.py check` ra `APPROVED`.
+**Ưu tiên.** Hoàn thành luồng Hà Nội `AD-01` → `AD-02` → `AD-03` trước, theo tiêu chí ở phiếu từng hạng mục. Trong ba hạng mục này, hạng mục nào bị chặn và cần chủ dự án quyết thì ghi blocker và kết thúc lượt; không chuyển sang module khác để lấp thời gian. Sau khi cả ba đạt tiêu chí, mới đi tiếp theo thứ tự bảng mục 7.
+
+0. **Kiểm tra chỉ đọc, rồi chốt quyền.** Trước khi lấy khóa chỉ đọc: đúng repo, nhánh `main` (không detached), interpreter còn tồn tại, `lab/auto.env` còn hiện diện (không in nội dung tệp này); chọn mã hạng mục để truyền vào `--item`. Chưa có `$W/lab/RUN.lock` thì chạy `"$PY" scripts/auto_lab.py run-begin --env-file "$W/lab/auto.env" --item <mã>` và ghi lại dòng `token=` mà nó in. Khóa đã có và dưới hai giờ: kết thúc ngay bằng đúng thông báo "đang có lượt khác", không sửa sổ, không chạy test, không dừng lab, không gọi `run-end`. Khóa quá hai giờ: không gọi `run-begin` để thử, không tự xóa; chỉ đọc `run-status`, nhật ký, log và Git, rồi báo "BLOCKED — khóa cũ cần xác nhận thu hồi" kèm mã hạng mục và dấu vết. `run-begin` không bao giờ ghi đè khóa cũ; `run-revoke` chỉ dành cho người đã xác nhận lượt cũ kết thúc.
+1. **Đọc trạng thái sau khi có khóa.** `git -C "$W/main" status --short --branch`; `git log -5 --oneline`; `git diff --stat`; `git diff --cached --stat`; mục 7, 8, 9 của sổ. Chỉ tiếp tục công việc dở khi xác định được nó thuộc đúng hạng mục qua sổ, log hoặc diff. Thay đổi chưa rõ người tạo thì giữ nguyên: không gom vào commit, không reset, stash hay hoàn nguyên; nếu chồng lên phần cần sửa thì báo đường dẫn và dừng. Xác nhận interpreter tồn tại và `auto_runtime_lock.py check` ra `APPROVED`.
 2. **Chọn một hạng mục.** Hạng mục `IN_PROGRESS` nếu có; nếu không, hạng mục `OPEN` đầu tiên theo thứ tự mà đủ điều kiện. Mỗi lượt một hạng mục, kể cả khi hạng mục đó chỉ tiến được một bước.
-3. **Lập phiếu trước khi sửa.** Hạng mục mới có đủ 15 trường theo mẫu ở mục 8 rồi mới sửa mã. Ghi nhận định riêng của lượt này; không suy diễn từ tài liệu cũ.
-4. **Làm.** Đọc mã liên quan; viết phép thử cháy trước, sửa tối thiểu đúng phong cách của tệp xung quanh; bình luận đặt cạnh chỗ thực thi. Việc cần sửa nguồn đóng băng hoặc phát hành adapter mới thì dừng, ghi `BLOCKED-OWNER` kèm lý do và chuyển hạng mục kế.
+3. **Lập phiếu trước khi sửa.** Hạng mục mới có đủ 15 trường theo mẫu ở mục 8 rồi mới sửa mã; các lượt sau cập nhật cùng phiếu. Phiếu nêu ai dùng kết quả, họ cần hoàn thành việc gì, và quan sát nào từ phía họ chứng minh chức năng hoạt động.
+4. **Làm.** Đọc mã, nơi gọi và test hiện có. Thay đổi hành vi: viết hoặc chọn phép thử tái hiện lỗi, ghi kết quả RED, sửa tối thiểu đúng phong cách của tệp xung quanh, ghi GREEN; bình luận đặt cạnh chỗ thực thi. Việc chỉ đối soát bằng chứng hoặc cập nhật hồ sơ: kiểm artifact, digest và liên kết thật, không tạo lỗi giả để có RED. Việc cần sửa nguồn đóng băng hoặc phát hành adapter mới thì dừng thay đổi đó và ghi `BLOCKED-OWNER` kèm lý do.
 5. **Kiểm.**
    - `"$PY" -m ruff check app tests migrations scripts`.
    - Test nhắm tới trên SQLite, rồi trên PostgreSQL: `"$PY" scripts/auto_lab.py up --env-file "$W/lab/auto.env"`, `migrate` cùng cờ, sau đó `"$PY" -m pytest -q <tệp test>` với môi trường lab đã nạp.
-   - Thay đổi giao diện: chạy hoặc viết test trình duyệt, chụp ảnh 1440 px (chuột) và 390 px (cảm ứng mô phỏng) vào `$W/evidence/<mã>/`, giao diện sáng và tối.
-   - Toàn bộ bộ mặc định `"$PY" -m pytest -q -p no:cacheprovider` (không có `AMC_TEST_PG`): không thất bại, số đạt không ít hơn số ghi ở mục 9.
-   - Sửa tệp dưới `app/`, `migrations/`, `catalog/` hoặc hai tệp requirements: `auto_runtime_lock.py check`. `APPROVABLE` thì `append --reason "<thay đổi>"`; `REFUSED` thì hoàn nguyên phần làm thay đổi adapter. Ghi fingerprint vào mục 9 trong cùng commit.
-6. **Lưu.** Commit cục bộ trên `main`, thông điệp ngắn nêu hành vi. Chưa xong thì dừng ở trạng thái nhất quán: hoặc commit phần không làm bộ test đỏ, hoặc hoàn nguyên và ghi bước đã làm trong phiếu.
-7. **Ghi sổ.** Cập nhật mục 7, 8, 9. Hạng mục DONE cần: tóm tắt, câu lệnh, số test, giới hạn, và mục "Thách thức dành cho người phản biện".
-8. **Nhả khóa.** `"$PY" scripts/auto_lab.py run-end --env-file "$W/lab/auto.env"`. Kết thúc bằng báo cáo tiếng Việt: hạng mục, commit, test, việc kế.
+   - Thay đổi giao diện: thao tác thật qua test trình duyệt, chụp ảnh 1440 px (chuột) và 390 px (cảm ứng mô phỏng) vào `$W/evidence/<mã>/`, giao diện sáng và tối. Bàn giao thì kiểm cả phía người nhận sau khi tải lại.
+   - Toàn bộ bộ mặc định, với `AMC_TEST_PG` không được đặt: `env -u AMC_TEST_PG "$PY" -m pytest -q -p no:cacheprovider`. Không thất bại, số đạt không ít hơn số ghi ở mục 9.
+   - Sửa tệp dưới `app/`, `migrations/`, `catalog/` hoặc hai tệp requirements: `auto_runtime_lock.py check`. `APPROVABLE` thì `append --reason "<thay đổi>"`; `REFUSED` thì dừng thay đổi đó. Không sao chép phê duyệt cũ, không đổi phạm vi fingerprint. Ghi fingerprint vào mục 9 trong cùng commit.
+6. **Lưu.** Commit cục bộ trên `main`, chỉ đúng các tệp của hạng mục, thông điệp ngắn nêu hành vi. Chưa xong thì để `IN_PROGRESS` ở trạng thái nhất quán: hoặc commit phần không làm bộ test đỏ, hoặc hoàn nguyên phần lượt này tạo và ghi bước đã làm trong phiếu.
+7. **Ghi sổ.** Cập nhật mục 7, 8, 9 khi áp dụng và nhật ký mục 10: mã commit thật, câu lệnh, số đạt/lỗi/bỏ qua, vị trí bằng chứng, giới hạn, một bước tiếp theo cụ thể. Hạng mục DONE cần thêm "Thách thức dành cho người phản biện".
+8. **Nhả khóa.** Xác nhận không còn thao tác ghi dở. Đối chiếu `run-status` với nội dung khóa đã ghi đầu lượt; chỉ khi vẫn là khóa của mình mới chạy `"$PY" scripts/auto_lab.py run-end --env-file "$W/lab/auto.env" --token <token>`. Khóa mất hoặc đã đổi thì dừng và báo, không gọi `run-end`.
 
-Ngân sách mỗi lượt khoảng 20 phút làm việc. Toàn bộ bộ test trên PostgreSQL lâu hơn một lượt: chỉ chạy khi kết thúc một giai đoạn, bằng tiến trình tách riêng có ghi log, rồi lượt sau đọc kết quả.
+Bằng chứng vào `$W/evidence/<mã>/`, log vào `$W/logs/`, tên riêng cho từng lượt để giữ cả lần lỗi, first return và lần kiểm sau. Không ghi bí mật vào log, ảnh, diff hay commit. Chưa có kết quả xác nhận thì không báo thao tác nào là thành công.
 
-Dừng hẳn và tạm dừng lịch (`CronPauseSelf`) khi: mọi hạng mục nhóm A đã xong hoặc đều chặn; môi trường hỏng ba lượt liên tiếp; hoặc không còn việc nào không cần chủ dự án. Cùng một hạng mục thất bại ba lượt thì ghi `BLOCKED-TECHNICAL` và chuyển việc, không lặp lại.
+Ngân sách mỗi lượt khoảng 20 phút làm việc. Phép kiểm hợp lệ nào lâu hơn thì để `IN_PROGRESS`; lượt sau kiểm tiến trình hoặc đọc kết quả sẵn có trước khi khởi chạy bản khác. Không đánh DONE khi test còn chạy, chưa chạy hoặc chưa rõ kết quả. Toàn bộ bộ test trên PostgreSQL lâu hơn một lượt: chỉ chạy khi kết thúc một giai đoạn, bằng tiến trình tách riêng có ghi log, rồi lượt sau đọc kết quả.
+
+Báo cáo cuối lượt, tiếng Việt, ngắn: Hạng mục | Ai dùng và đã làm được gì | Commit | Test và bằng chứng | Giới hạn | Việc kế.
+
+**Dừng lịch.** Khi mọi hạng mục đã xong hoặc đều bị chặn và không còn bước tự chủ hợp lệ; khi cùng một lỗi môi trường xảy ra ở ba lượt làm việc liên tiếp (lượt BUSY không tính); hoặc khi dòng trạng thái ở đầu sổ ghi yêu cầu dừng của chủ dự án. Cùng một hạng mục thất bại ba lượt thì ghi `BLOCKED-TECHNICAL`; vẫn giữ thứ tự ưu tiên. Khi cần tạm dừng: chốt sổ, commit; chỉ chạy `auto_lab.py down` khi đang giữ khóa và đã xác minh lab không còn tiến trình hợp lệ đang dùng, rồi nhả đúng khóa của mình; không giữ khóa thì để nguyên repo và lab. Gọi `CronPauseSelf` đúng một lần nếu công cụ có sẵn, và chỉ báo "đã tạm dừng lịch" khi có xác nhận thành công. Không có công cụ hoặc lệnh lỗi thì đổi dòng trạng thái ở đầu sổ thành `YÊU CẦU DỪNG` và báo "CẦN CHỦ DỰ ÁN TẠM DỪNG LỊCH".
 
 ## 6. Nguồn đóng băng
 
@@ -136,8 +144,8 @@ Mỗi hạng mục khi bắt đầu có một bảng đủ 15 trường theo `AG
 | 7. Non-scope | QA và chia sẻ (AD-02); sửa prompt, adapter, manifest; mô hình khác; provider trả phí; chạy trên môi trường thật. |
 | 8. Functional requirements | Run chuyển từ `queued` sang có tài liệu `awaiting_qa`; `campaign_commission` và `c3_manifest` trên run không đổi; journal ghi từng lần gọi. |
 | 9. Technical constraints | Model và image ghim trong `scripts/fetch_workforce_model.py` và `compose.yaml`; loopback; một slot; phí provider 0. Không sửa nguồn đóng băng. |
-| 10. Acceptance criteria | Một phép thử lặp lại được cho ra `deliverable_id` khác rỗng, số checkpoint ≥ 1, usage trong journal, cùng digest kế hoạch và manifest với biên nhận trước khi xếp việc. |
-| 11. Test requirements | PostgreSQL lab; chạy thử tối đa ba lần; giữ lần thất bại đầu và lý do. Không thêm lượt chỉ để lấy kết quả đạt. |
+| 10. Acceptance criteria | Một phép thử lặp lại được cho ra `deliverable_id` khác rỗng, số checkpoint ≥ 1, usage trong journal, cùng digest kế hoạch và manifest với biên nhận trước khi xếp việc. Lưu campaign ID, plan ID, revision, run ID, deliverable ID, checkpoint và usage thực tế theo contract. |
+| 11. Test requirements | PostgreSQL lab; chạy thử tối đa ba lần; giữ lần thất bại đầu và lý do. Nếu đã có first return hợp lệ, dùng lại bằng chứng đó; không chạy lại chỉ để có kết quả đẹp hơn. |
 | 12. Security requirements | Chỉ dữ liệu tổng hợp; LOGIN pool riêng với nhóm `amc_pool_worker`/`amc_dispatch`; không ghi bí mật vào bằng chứng. |
 | 13. Documentation requirements | Mục 9 và 10 của sổ này; sau AD-03 mới sửa ROADMAP và HANDOFF. |
 | 14. Required evidence | `$W/evidence/AD-01/`: biên nhận trước, phản hồi API, dòng đọc lại từ DB, output của worker. |
@@ -156,7 +164,7 @@ Số đo nền trên cây sạch tại `86e2d924`:
 | Bộ test | Kết quả |
 |---|---|
 | Mặc định (SQLite), cả hai interpreter | 576 đạt, 333 bỏ qua, 43 subtest đạt; 322,34 s trên 3.12.16 |
-| Mặc định (SQLite) trên `main` sau khi thêm `tests/test_auto_tooling.py` — sàn cho mọi lượt chạy | 594 đạt, 333 bỏ qua, 43 subtest đạt; 382,49 s trên 3.12.16 |
+| Mặc định (SQLite) trên `main` sau khi thêm `tests/test_auto_tooling.py` (21 test) — sàn cho mọi lượt chạy | 597 đạt, 333 bỏ qua, 43 subtest đạt; 406,37 s trên 3.12.16 |
 | Trình duyệt `tests/browser_strategy_provenance.py` với PostgreSQL | 3 đạt (1440 chuột, 390 cảm ứng, SQLite từ chối); bằng chứng ở `$W/evidence/browser` và `$W/evidence/lab-check` |
 
 ## 10. Nhật ký lượt chạy
@@ -165,6 +173,7 @@ Ghi thêm dòng mới nhất ở trên: ngày giờ, mã, kết quả, commit, t
 
 | Lượt | Hạng mục | Kết quả | Commit | Test | Việc kế |
 |---|---|---|---|---|---|
+| 2026-12-11 | AD-00 | Chủ dự án giao bản nháp quy trình mới cho lịch chạy. Đã rà với công cụ thật và áp dụng: `run-begin` không còn ghi đè khóa cũ, `run-end` đòi token, `run-revoke` là lệnh riêng cho người đã xác nhận lượt cũ kết thúc, `run-status` liệt kê tiến trình Python của repo; sổ đổi theo (ưu tiên luồng Hà Nội, quy tắc khóa, dừng lịch). Đây là thay đổi trong phiên làm việc với chủ dự án, không phải lượt chạy định kỳ. | `0a8d263` | ruff sạch; bộ mặc định 597 đạt, 333 bỏ qua, 43 subtest; 21 test công cụ | AD-01 |
 | 2026-12-11 | AD-00 | Dựng nền: `scripts/auto_runtime_lock.py` (thử đủ nhánh duyệt và từ chối trên bản sao vứt đi), `scripts/auto_lab.py` (PostgreSQL tạm, migration, publish, máy chủ mô hình, khóa lượt chạy), `tests/test_auto_tooling.py`, sổ này. Kiểm provenance chạy lại trên lab: 3 đạt. Chủ dự án yêu cầu mọi thứ trên `main`; nhánh phụ đã gộp vào `main` và xoá. | `6ebd0e9`, `78a2afc`, `c9dfe8a`, `9670899` | ruff sạch; bộ mặc định 594 đạt, 333 bỏ qua, 43 subtest | AD-01 |
 
 ## 11. Quyết định thuộc chủ dự án
