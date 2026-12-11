@@ -79,7 +79,7 @@ Thang L0 đặc tả → L1 có mã → L2 kiểm kỹ thuật → L3 tích hợ
 
 Bằng chứng vào `$W/evidence/<mã>/`, log vào `$W/logs/`, tên riêng cho từng lượt để giữ cả lần lỗi, first return và lần kiểm sau. Không ghi bí mật vào log, ảnh, diff hay commit. Chưa có kết quả xác nhận thì không báo thao tác nào là thành công.
 
-Ngân sách mỗi lượt khoảng 20 phút làm việc. Phép kiểm hợp lệ nào lâu hơn thì để `IN_PROGRESS`; lượt sau kiểm tiến trình hoặc đọc kết quả sẵn có trước khi khởi chạy bản khác. Không đánh DONE khi test còn chạy, chưa chạy hoặc chưa rõ kết quả. Toàn bộ bộ test trên PostgreSQL lâu hơn một lượt: chỉ chạy khi kết thúc một giai đoạn, bằng tiến trình tách riêng có ghi log, rồi lượt sau đọc kết quả.
+Ngân sách mỗi lượt khoảng 20 phút làm việc. Phép kiểm hợp lệ nào lâu hơn thì để `IN_PROGRESS`; lượt sau kiểm tiến trình hoặc đọc kết quả sẵn có trước khi khởi chạy bản khác. Không đánh DONE khi test còn chạy, chưa chạy hoặc chưa rõ kết quả. Toàn bộ bộ test với nhánh PostgreSQL mất khoảng 43 phút trên máy này: chỉ chạy khi kết thúc một giai đoạn, bằng tiến trình tách riêng có ghi log, rồi lượt sau đọc kết quả.
 
 Báo cáo cuối lượt, tiếng Việt, ngắn: Hạng mục | Ai dùng và đã làm được gì | Commit | Test và bằng chứng | Giới hạn | Việc kế.
 
@@ -166,6 +166,7 @@ Số đo nền trên cây sạch tại `86e2d924`:
 | Mặc định (SQLite), cả hai interpreter | 576 đạt, 333 bỏ qua, 43 subtest đạt; 322,34 s trên 3.12.16 |
 | Mặc định (SQLite) trên `main` sau khi thêm `tests/test_auto_tooling.py` (21 test) — sàn cho mọi lượt chạy | 597 đạt, 333 bỏ qua, 43 subtest đạt; 406,37 s trên 3.12.16 |
 | Trình duyệt `tests/browser_strategy_provenance.py` với PostgreSQL | 3 đạt (1440 chuột, 390 cảm ứng, SQLite từ chối); bằng chứng ở `$W/evidence/browser` và `$W/evidence/lab-check` |
+| Toàn bộ bộ test với nhánh PostgreSQL trên cây `6ebd0e9` (chưa có `tests/test_auto_tooling.py`) | 907 đạt, 2 bỏ qua, 43 subtest đạt; 2 547,79 s (42 phút 27 giây). Hai ca bỏ qua: `tests/test_device_sessions.py:104` và `:226`. Log ở `$W/logs/baseline-pg-pytest.log` |
 
 ## 10. Nhật ký lượt chạy
 
