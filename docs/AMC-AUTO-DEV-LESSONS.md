@@ -92,3 +92,6 @@ Bài học do chính vòng tự động ghi lại sau khi trả giá bằng th�
 70. Kiểm kê từ cấu trúc dùng cho việc khác thì phải kiểm lại bằng một con số đã biết trước khi tin: kiểm kê route nhận mã từ thân đọc qua schema OpenAPI thì route có thân là hợp kiểu bị ghi là không có mã. Lập lại bằng cách đọc trực tiếp route và mô hình, đối chiếu tổng số thao tác với số đã biết, rồi ghim danh sách vào một phép thử của bộ mặc định để route mới không thể xuất hiện mà không ai thấy.
 
 71. Trước khi ghi một route là «chưa quét», đọc phép thử có sẵn của route đó trong repo. Kiểm kê ghi bảy thao tác chưa quét, nhưng hai trong đó đã có phép thử trong bộ mặc định (từ chối tenant khác, vai trò sai, người được gán không đủ điều kiện); phần thật sự thiếu chỉ là mã thật của scope khác trong thân. Quét phần thiếu và ghi rõ phần nào đã có ở phép thử nào.
+
+72. Một phép thử âm vẫn xanh khi một lớp bị bỏ là dấu hiệu còn lớp khác giữ, không phải phép thử yếu. Trước khi ghi «đột biến đỏ»: bỏ từng lớp, rồi bỏ thêm lớp cho tới khi phép thử đỏ, ghi lại số lớp và dòng đỏ; một đột biến một lớp còn xanh phải được ghi là «còn lớp khác», không ghi là «đỏ».
+73. Kiểm kê endpoint theo tên trường kết thúc bằng `id` và chỉ ở tầng trên cùng của thân thì bỏ sót mã định danh mang tên khác (như `claim`) và trường trong mô hình lồng. Kiểm kê theo kiểu trường và đi vào mô hình lồng, rồi ghim danh sách.
