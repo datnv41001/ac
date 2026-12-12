@@ -65,6 +65,12 @@ Phép đối chứng của lượt 24 (đã hoàn nguyên): bỏ điều kiện 
 
 Lượt 25: phần (b) còn thiếu của dòng 8 (dòng log của server khi lỗi cơ sở dữ liệu) đã sửa và có phép thử. Còn thiếu của dòng 8: (a) các router ngoài `app/main.py`; (c) phản hồi 422 của route ngoài xác thực.
 
+| 26 | `8d5e936` | 9 | `tests/test_review_plan_context_policy.py::test_insert_policy_refuses_a_plan_block_that_is_not_the_commissioned_plan` | không áp dụng | đạt | Chính sách chèn `review_plan_context` của migration 027 (chỉ có ở PostgreSQL): bản ghi chép qua SQL thô trong phiên của chủ tenant với khối kế hoạch thừa khóa, thiếu trường, có trường là JSON null, chỉ đến commission không run nào tạo ra, sai kiểu đều bị từ chối với SQLSTATE 42501 và không để lại dòng nào; phép đối chứng: cùng phép chép không có khối (SQL NULL và JSON null) được chấp nhận (2/2) và đọc lại được qua API |
+
+Phép đối chứng của lượt 26 (đã hoàn nguyên): bỏ chính sách `review_plan_context` trong cơ sở dữ liệu lab thì phép thử đỏ ở khối đầu tiên (1/1); khôi phục bằng cách chạy lại tệp migration 027: định nghĩa giống hệt bản trước khi bỏ (so sánh `pg_policies`), phép thử xanh lại (1/1). Nhánh SQLite không áp dụng: chính sách theo dòng chỉ có ở PostgreSQL. Phát hiện kèm theo: một bản ghi đã chia sẻ không thể chèn lại bằng SQL, vì lượt chia sẻ đổi bản làm việc sang trạng thái `shared` còn chính sách dễ dãi `review_share` yêu cầu `approved`; phép thử dùng một bản nháp song sinh (cùng tiêu đề, bản xem trước và người duyệt) còn ở trạng thái duyệt làm đích của phép chèn, không sửa dữ liệu lab bằng quyền migration. Giới hạn: chưa có phép thử ở cấp SQL cho nhánh «khối đúng được chấp nhận» và cho khối khớp commission nhưng sai kiểu (cần một run đã lưu có commission); phép thử hàm Python `tests/test_review_plan_context.py` và hành trình AD-02 (không thuộc bộ mặc định, chạy lại lần cuối ở lượt 18:57 ngày 11/12/2026) là bằng chứng gần nhất về nhánh khối đúng.
+
+Dòng 9 sau lượt 26: «có» cho các khối sai; còn thiếu nhánh «khối đúng được chấp nhận» ở cấp SQL.
+
 ## Kiểm lại
 
 Mỗi `tệp::hàm` ở trên do script đối chiếu với mã nguồn lúc lập; để kiểm lại sau khi mã đổi: liệt kê lại các hàm `test_*` của tệp được dẫn và tìm tên hàm. Khi AD-05 thêm phép thử thì cập nhật ma trận ở đây, ghi thêm dòng mới thay vì sửa dòng cũ, và nêu lượt cùng commit.
