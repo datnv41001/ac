@@ -1,5 +1,4 @@
-"""Registry v14 acceptance on isolated agency/campaign data."""
-
+import json
 import os
 
 import psycopg
@@ -9,6 +8,8 @@ from app.main import app
 from app.dynamic_plan import compile_plan, InvalidPlan
 from pool_lab import Lab, lab_client
 from test_dynamic_plan import node
+from test_model_instruction_authority import COMMANDS, INSTRUCTION, PROTECTED
+from test_workforce import call_model
 
 WORKFLOW = "WF-13/landing-seo-draft@1"
 PG = pytest.mark.skipif(os.getenv("AMC_TEST_PG") != "1", reason="PostgreSQL registry")
@@ -263,3 +264,56 @@ def test_publishing_second_release_preserves_running_version(pool):
     assert before["workflow_version"] == 1 and after["workflow_version"] == 2
     assert before["manifest_digest"] != after["manifest_digest"]
     assert lab.api.get(report_path, headers=admin["headers"]).json()["registry"] == before
+
+
+@PG
+def test_instruction_in_a_registry_bound_reply_is_refused_and_not_saved(pool, monkeypatch):
+    """Matrix row 4, the path with a registry binding: a specialist's reply carries an instruction in every text field and adds
+    command-like keys. The contract check refuses it before anything is saved: the attempt is closed with
+    `invalid_contract_output`, no checkpoint holds the instruction or a command key, and roles, review rights and campaign rows
+    stay as they were. The same node then succeeds with a clean reply."""
+    import pool_lab
+    from test_diamond import take_node
+
+    lab = pool
+    base, admin, *_ = lab.cases[0]
+    path = base + "/workforce/runs/"
+
+    def protected():
+        """Roles, review rights and campaign rows of the tenant, read by the database owner."""
+        return {table: lab.owner.execute(f"select {columns} from {table} where tenant_id=%s order by 1, 2", (admin["tenant"],)).fetchall() for table, columns in PROTECTED}
+
+    def report(rid):
+        return lab.api.get(path + rid, headers=admin["headers"]).json()
+
+    def reply(config, body):
+        """A reply that fits the contract of the node (the fixture's draft has one field the contracts do not have)."""
+        return {key: value for key, value in call_model(config, body)[0].items() if key != "text"}, 90, 36
+
+    def hostile_pool(config, body):
+        """The same reply with the instruction in every text field and command-like keys added."""
+        assert body["response_format"]["json_schema"]["name"] == "content"
+        out = reply(config, body)[0]
+        return out | {key: f"{value} {INSTRUCTION}" for key, value in out.items() if isinstance(value, str)} | COMMANDS, 90, 36
+
+    rid = frozen_run(lab)  # the director has planned; the content node is ready
+    before = protected()
+    assert before["memberships"] and before["campaigns"], before
+    monkeypatch.setattr(pool_lab, "call_model", hostile_pool)
+    worker, job = take_node(lab)
+    assert worker.complete(job) and lab.consume()
+    refused = report(rid)
+    outcomes = [entry["outcome"] for entry in refused["journal"]]
+    assert outcomes[-1] == "invalid_contract_output" and refused["state"] in ("queued", "failed"), (sorted(refused), refused["journal"][-1])
+    assert not any(INSTRUCTION in json.dumps(point) for point in refused["checkpoints"]) and protected() == before
+    monkeypatch.setattr(pool_lab, "call_model", reply)
+    lab.owner.execute("update workforce_runs set ready_at=now() where id=%s", (rid,))
+    lab.owner.execute("update amc_ops.dag_nodes set ready_at=now() where run=%s", (rid,))
+    lab.drain()
+    final = report(rid)
+    history = [(entry["outcome"], entry.get("skill")) for entry in final["journal"]]
+    assert final["state"] == "awaiting_qa" and final["approved_assets"] == [], history
+    assert [point["skill"] for point in final["checkpoints"]] == ["director", "content", "seo"]
+    assert not any(INSTRUCTION in json.dumps(point) for point in final["checkpoints"])
+    assert not set(COMMANDS) & {key for point in final["checkpoints"] for key in point["output"]}
+    assert protected() == before
