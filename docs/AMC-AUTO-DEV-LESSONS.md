@@ -134,3 +134,6 @@ Bài học do chính vòng tự động ghi lại sau khi trả giá bằng th�
 93. Mỗi lượt mô tả việc đã làm đúng một lần, ở dòng bảng lượt của lưu trữ; mọi dòng khác chỉ nhận một câu trỏ tới. Ở review lần thứ 7, cùng một câu được chép vào 5 chỗ làm năm trường của phiếu thêm 20 987 ký tự trong tám lượt, trong khi review lần thứ 6 đã định ghi ngắn lại.
 
 94. Với fixture `pool`, câu trả lời sạch của mô hình giả phải đúng tập khóa của hợp đồng (bản nháp của fixture có trường `text` mà hợp đồng của chuyên viên không có); một nốt của DAG bị từ chối chỉ chạy lại được sau khi đặt lại `ready_at` ở cả `workforce_runs` và `amc_ops.dag_nodes`.
+
+95. Trước khi so hai danh sách, khẳng định chúng không rỗng: với fixture `pool`, một tuyến chỉ là ứng viên khi worker của nó thăm dò (`take()`) trong vòng mười giây, nên `Lab.drain()` ở lần đầu của một lab mới không điều phối gì; thăm dò trước rồi mới drain, và khẳng định tên các yêu cầu đã ghi.
+96. Bộ mặc định đỏ ở chỗ lượt này không đụng tới thì không chạy lại để lấy xanh: tái lập điều kiện ranh giới bằng một phép thử hồi quy tất định (ở đây đặt mốc sửa của tệp khóa đi trước đồng hồ), sửa gốc, rồi chạy lại toàn bộ bộ và ghi cả lần đỏ.
