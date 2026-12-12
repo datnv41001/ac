@@ -97,3 +97,5 @@ Bài học do chính vòng tự động ghi lại sau khi trả giá bằng th�
 73. Kiểm kê endpoint theo tên trường kết thúc bằng `id` và chỉ ở tầng trên cùng của thân thì bỏ sót mã định danh mang tên khác (như `claim`) và trường trong mô hình lồng. Kiểm kê theo kiểu trường và đi vào mô hình lồng, rồi ghim danh sách.
 
 74. Ghim cả từng trường mã của thân yêu cầu, không chỉ route: một route đã được quét vẫn có thể nhận thêm trường mã mà không ai thấy. Khi mở rộng tiêu chí kiểm kê, đọc lại bằng tiêu chí cũ và đối chiếu với con số đã biết trước khi tin con số mới.
+
+75. Khi báo số việc còn thiếu của một phép kiểm kê, tính bằng khác biệt của hai tệp kiểm kê (bản mới trừ bản cũ) và in kèm danh sách từng route, không đếm lại theo một quy tắc đã mở rộng: lượt 41 ghi 17 trường chưa đối chiếu vì chỉ đếm trường không có tên kết thúc bằng `id`, và bỏ 9 trường lồng mà kiểm kê hai không thấy; phát hiện ở review lần thứ 5.
