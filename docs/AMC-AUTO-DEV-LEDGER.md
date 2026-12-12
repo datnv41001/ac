@@ -223,6 +223,30 @@ Mỗi hạng mục khi bắt đầu có một bảng đủ 15 trường theo `AG
 | 14. Required evidence | `$W/evidence/AD-35/` (`run-*.json`, `summary-*.json`, `benchmark.json`); `$W/logs/AD-35-*`. Thêm: `$W/evidence/AD-35/gate.json`, `benchmark-digest.txt`, `tooling-error-1-run-seller-01-1.json`; `$W/logs/AD-35-red.log`, `AD-35-green.log`, `AD-35-ruff.log`, `AD-35-smoke-1-tooling-error.log`, `AD-35-smoke-2.log`, `AD-35-gate-1.log`, `AD-35-gate-2.log`, `AD-35-gate-3.log`, `AD-35-frozen.log`, `AD-35-determinism.log`, `AD-35-default.log`, `AD-35-design-check.log`, `AD-35-fixture-compat.log`, `AD-35-automation-check.log`, `AD-35-model-before.txt`, `AD-35-model-after.txt`. `$W/evidence/AD-35/cold/` (`run-*.json`, `summary-*.json`, `benchmark.json`, `gate.json` của trạng thái tắt bộ nhớ đệm); `$W/logs/AD-35b-*` (không kể tệp chứa token của lượt). Thêm ở lượt 22:15: `$W/evidence/AD-35/cold/comparison.json`, `key-order-test.json`, `call-28-server-log.txt`. Thêm ở lượt 23:01: 15 tệp `run-v2-*.json` và 5 tệp `summary-v2-*.json` trong `$W/evidence/AD-35/cold/`; `benchmark.json` của thư mục này gộp tám brief (bản gộp ba brief giữ ở `benchmark-gate-three-briefs.json`); `$W/logs/AD-35c-*`. |
 | 15. Stop, rollback, handoff | Dừng khi sắp vượt ngân sách hoặc phép đo lỗi; hoàn nguyên bằng `git checkout`. Nếu cổng không đạt thì AD-46 giữ `IN_PROGRESS` và ghi nguyên nhân. Xong thì chuyển sang AD-36. Bàn giao ở lượt 20:56: AD-48 đo nguyên nhân mô hình không tất định; AD-49 chờ chủ dự án quyết về 10 brief bị từ chối. Câu cổng ở trường 8 cần viết lại theo kết luận của AD-48 hoặc được chủ dự án xác nhận. Bàn giao từ AD-48 (lượt 21:45): đo cổng ở trạng thái tắt bộ nhớ đệm; hai quyết định chờ chủ dự án là AD-49 và AD-50. Bàn giao từ lượt 22:15: đo năm brief đóng băng ở trạng thái tắt bộ nhớ đệm (ngân sách 48 lượt gọi đã ghi ở trường 9); chờ chủ dự án: AD-49, AD-50, AD-51 và xác nhận cách đọc câu cổng. Bàn giao từ lượt 23:01: hạng mục chờ chủ dự án (AD-49, cách đọc câu cổng); lượt kế bắt đầu bằng review quản trị 8 lượt rồi AD-36. |
 
+### AD-55 · Chạy lại bộ mặc định có nhánh PostgreSQL đầy đủ trên cây sau M3
+
+Phiếu mở lúc 01:07 ngày 13/12/2026, trước khi chạy. Khóa lượt lấy với mã `AD-55`.
+
+Ưu tiên bậc 4: số đo của bộ đầy đủ đã cũ nên ảnh hưởng nhiều hạng mục; mở ở lượt 61 khi chốt M3. Rủi ro: giữ khóa quá hai giờ; vết lỗi dài in giá trị của fixture; lỗi mới bị gộp vào ba lỗi đã biết của AD-44.
+
+| Trường | Nội dung |
+|---|---|
+| 1. Task ID | AD-55. Không mở hạng mục AD khác cho việc chạy lại; lỗi mới sinh ra hạng mục riêng. |
+| 2. Background | Bộ đầy đủ có nhánh PostgreSQL lần cuối chạy ở lượt 15:53 ngày 11/12/2026 trên cây `00813faf`: 944 đạt, 3 lỗi thuộc AD-44, 2 bỏ qua. Từ trước M3 tới HEAD số hàm phép thử trong `tests/` thêm 58 (gồm cả phép thử của hạng mục khác) và có 1 commit đổi tệp dưới `app/` (`8b83601`, kèm tệp khóa runtime); các phép thử chỉ có nhánh lab đến nay chạy riêng từng tệp. Số đo cũ chưa phản ánh cây hiện có. |
+| 3. Business objective | Chủ dự án và người tiếp quản có số đo hiện tại của toàn bộ phép thử trên hai nhánh cơ sở dữ liệu của cây sau M3; lỗi chỉ hiện trên PostgreSQL được biết và có hạng mục thay vì nằm vài lượt. |
+| 4. Canonical references | Mục 2 và mục 5 của sổ (lệnh nạp môi trường lab, chạy bộ mặc định); mục 0 dòng «Sàn test»; mục 12 dòng «Kiểm thử»; lưu trữ phần D; `docs/AMC-TEST-SKIP-INVENTORY.md`; `docs/AMC-AUTO-DEV-LESSONS.md`. |
+| 5. Current baseline commit | `main` tại `8de27a6` (commit ghi sổ của lượt 61); sàn gần nhất đo trên cây `41a79b9`. |
+| 6. Scope | (1) mở phiếu rồi commit; (2) chạy toàn bộ bộ mặc định với `AMC_TEST_PG=1` trên lược đồ 27 của lab, trên cây sạch đã commit, một lần, giữ log; (3) ghi số đạt, lỗi, bỏ qua, xfail, thời gian và commit đo vào mục 0, dòng «Kiểm thử» và lưu trữ phần D; (4) xếp mỗi lỗi: ba lỗi đã biết của AD-44 nêu nguyên nhân, lỗi khác ghi ở mục 11 kèm mức độ và mở hạng mục khi cần; (5) bằng chứng ở `$W/evidence/AD-55/`. |
+| 7. Non-scope | Không đổi mã dưới `app/`, `migrations/`, `catalog/`; không sửa phép thử trong lượt này; không gọi mô hình; không chạy hành trình `browser_*.py` (AD-38); không đối chiếu `tests/check_*` (AD-41). |
+| 8. Functional requirements | Mỗi số lấy bằng script từ dòng tổng kết của pytest; mỗi lỗi được xếp theo phép thử và nguyên nhân; không chạy lại để lấy xanh. |
+| 9. Technical constraints | Nạp tệp môi trường của lab trong ngoặc đơn rồi `export AMC_TEST_PG=1 PYTHONPATH=.`; không in ENVFILE; dùng `--tb=short` để vết lỗi không in giá trị của fixture; chạy ở chế độ nền và giữ khóa dưới hai giờ; token của khóa không ghi. |
+| 10. Acceptance criteria | Số đo của bộ đầy đủ ghi ở mục 0 và phần D kèm commit, thời gian và bằng chứng; ba lỗi của AD-44 nêu kèm nguyên nhân; mọi lỗi khác có hạng mục ở mục 7 hoặc dòng ở mục 11 kèm mức độ. |
+| 11. Test requirements | Không có phép thử mới. Chính lượt này là lần đo: bộ mặc định có nhánh PostgreSQL đầy đủ, một lần, trên cây đã commit. |
+| 12. Security requirements | Dữ liệu thử tổng hợp của lab; không in ENVFILE, DSN, token; log lỗi dùng `--tb=short`; không ghi bí mật vào sổ, tài liệu hay commit. |
+| 13. Documentation requirements | Mục 0 (dòng mới «Bộ đầy đủ có PostgreSQL»; dòng «Sàn test» nếu số bỏ qua đổi), mục 7 (AD-55), mục 11 và mục 12 khi có lỗi mới; lưu trữ phần A (dòng lượt), phần D (dòng số đo). |
+| 14. Required evidence | `$W/evidence/AD-55/` (dòng tổng kết đã lọc, phân loại lỗi, danh sách phép thử chậm nhất); `$W/logs/AD-55a-*`; script `$W/tmp/r62.py`. |
+| 15. Stop, rollback, handoff | Hết thời gian mà bộ còn chạy thì giữ trạng thái nhất quán: ghi «đang chạy» ở mục 0, để IN_PROGRESS và bàn giao lượt kế đọc log. Hoàn nguyên bằng `git checkout`. Bàn giao cho AD-06. |
+
 ## 9. Milestone hiện tại và tiêu chí
 
 **M1 · Luồng Mộc, bước truy nguồn và bàn giao tài liệu Strategy Hà Nội (đã chốt ở L3 lúc 18:50 ngày 11/12/2026).** `AD-01` → `AD-02` → `AD-03`. Đây từng là việc hiện tại, không phải mục tiêu cố định của lịch; đã xong thì việc kế được xác định từ trạng thái toàn sản phẩm, là M2 ở dưới. Fixture Hà Nội và Mộc chỉ là một hành trình kiểm chứng đại diện; cái cần chứng minh là năng lực tổng quát.
