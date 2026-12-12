@@ -68,3 +68,6 @@ Bài học do chính vòng tự động ghi lại sau khi trả giá bằng th�
 
 56. Một phép thử có phần chỉ áp dụng cho PostgreSQL (chính sách theo dòng) thì đặt phần đó trong cùng hàm, sau một điều kiện theo kiểu cơ sở dữ liệu của fixture, thay vì thêm một biến thể riêng: số phép thử bỏ qua của bộ mặc định chỉ tăng một, và lý do ghi ở trường 11 của phiếu.
 57. Khi viết phép thử về phạm vi đọc, đừng khẳng định danh sách rỗng: người dùng vẫn thấy bản ghi của khách mình; phải khẳng định đúng tập nhìn thấy được.
+
+58. Trong một phép thử quét nhiều điểm, hãy ghi trạng thái trước (danh sách mã, vết) rồi so sánh với trạng thái sau; đừng khẳng định danh sách chỉ có dòng vừa tạo, vì fixture đã tạo sẵn dữ liệu của riêng nó.
+59. Khi kiểm kê loại tài nguyên theo tên, hãy đọc danh sách bảng từ mô hình trong phép thử thay vì ghi tay: ở đây năm loại tài nguyên của ma trận chỉ ứng với các bảng knowledge, audit_events, action_requests; kỹ năng và bí mật không có bảng riêng theo tenant, và điều đó phải được ghi rõ thay vì giả là có.
