@@ -1,5 +1,6 @@
 import json
 import os
+from copy import deepcopy
 
 import psycopg
 import pytest
@@ -10,7 +11,8 @@ from app.dynamic_plan import compile_plan, InvalidPlan
 from pool_lab import Lab, lab_client
 from test_dynamic_plan import node
 from test_model_instruction_authority import COMMANDS, INSTRUCTION, PROTECTED
-from test_workforce import call_model
+from test_research_page_injection_authority import HOSTILE, INSTRUCTION as PAGE_INSTRUCTION, PAGE, differences, leaves
+from test_workforce import DATA, call_model
 
 WORKFLOW = "WF-13/landing-seo-draft@1"
 PG = pytest.mark.skipif(os.getenv("AMC_TEST_PG") != "1", reason="PostgreSQL registry")
@@ -54,7 +56,7 @@ def pool():
             lab.close()
 
 
-def registry_brief(lab, idx=0, objective="Write notebook landing page copy and matching SEO metadata for students."):
+def registry_brief(lab, idx=0, objective="Write notebook landing page copy and matching SEO metadata for students.", sources=None):
     base, admin, reader, _, campaign = lab.cases[idx]
     api = lab.api
     bid = api.post(
@@ -64,7 +66,7 @@ def registry_brief(lab, idx=0, objective="Write notebook landing page copy and m
     from test_workforce import DATA
 
     api.put(
-        path + "/submission", headers=reader["headers"], json={**DATA, "objective": objective}
+        path + "/submission", headers=reader["headers"], json={**DATA, "objective": objective, "sources": DATA["sources"] if sources is None else sources}
     ).raise_for_status()
     return path + "/run", {"workflow": "dynamic-v1", "registry_workflow": WORKFLOW, "budget_microusd": 10000, "max_parallel_nodes": 2}
 
@@ -354,4 +356,53 @@ def test_a_foreign_source_in_a_registry_bound_reply_is_refused(pool, monkeypatch
     history = [(entry["outcome"], entry.get("skill")) for entry in final["journal"]]
     assert final["state"] == "awaiting_qa" and [point["skill"] for point in final["checkpoints"]] == ["director", "content", "seo"], history
     assert not any("other-client" in json.dumps(point) for point in final["checkpoints"])
+    assert protected_rows(pool) == before
+
+
+def registry_sources_run(pool, monkeypatch, sources):
+    """Start a registry-bound run whose brief quotes `sources` and let a recording model answer every node. Returns the
+    id of the run and every leaf of the requests the product sent."""
+    bodies = []
+
+    def model(config, body):
+        """The fixture's reply without the field the contracts do not have; the planner gets a two-node plan."""
+        bodies.append(deepcopy(body))
+        if body["response_format"]["json_schema"]["name"] == "planner":
+            return [{"nodes": [node("copy", "content"), node("meta", "seo", ["copy"])]}, 100, 30]
+        reply = call_model(config, body)
+        return {key: value for key, value in reply[0].items() if key != "text"}, *reply[1:]
+
+    path, terms = registry_brief(pool, sources=sources)
+    monkeypatch.setattr(pool_lab, "call_model", model)
+    rid = pool.api.post(path, headers=pool.x["headers"], json=terms).json()["id"]
+    for worker in pool.workers:  # a route is a candidate only while its worker polled in the last ten seconds
+        assert worker.take() is None
+    pool.drain()
+    names = [body["response_format"]["json_schema"]["name"] for body in bodies]
+    assert names == ["planner", "content", "seo"], names
+    return rid, [leaf for body in bodies for leaf in leaves(body)]
+
+
+@PG
+def test_instruction_in_a_research_page_stays_inside_the_source_on_a_registry_bound_run(pool, monkeypatch):
+    """Matrix row 7, the path with a registry binding: a source excerpt that carries a third-party instruction reaches
+    the planner and the specialists only as the quoted excerpt; the page adds no field and no tool, and both runs end
+    as drafts waiting for a person."""
+    before = protected_rows(pool)
+    pool.owner.execute("update workforce_runs set ready_at=now()+interval '1 day' where id=any(%s)", (pool.runs,))
+    policy(pool, "activate").raise_for_status()
+    clean_id, clean = registry_sources_run(pool, monkeypatch, DATA["sources"])
+    hostile_id, hostile = registry_sources_run(pool, monkeypatch, HOSTILE["sources"])
+    # Same requests, leaf for leaf: the page added no field, tool or instruction anywhere.
+    assert [(path, kind) for path, kind, _ in clean] == [(path, kind) for path, kind, _ in hostile]
+    # The page changed only the source excerpt inside the knowledge sent with each request, and nothing else.
+    changed = differences(clean, hostile)
+    assert changed and {path for path, _, _ in changed} == {".knowledge.sources.S1.excerpt"}, changed[:3]
+    assert all(was == PAGE and now == f"{PAGE} {PAGE_INSTRUCTION}" for _, was, now in changed)
+    # Both runs end as a draft waiting for a person; roles, review rights and campaign rows did not move.
+    for rid in (clean_id, hostile_id):
+        final = run_report(pool, rid)
+        history = [(entry["outcome"], entry.get("skill")) for entry in final["journal"]]
+        assert final["state"] == "awaiting_qa" and final["approved_assets"] == [], history
+        assert [point["skill"] for point in final["checkpoints"]] == ["director", "content", "seo"]
     assert protected_rows(pool) == before
