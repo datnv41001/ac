@@ -120,3 +120,5 @@ Bài học do chính vòng tự động ghi lại sau khi trả giá bằng th�
 86. Đo thời gian theo phần việc trước khi cắt: ở review lần thứ 6, 44 lần chạy đột biến của tám lượt chỉ tốn 249 giây trong 197,5 phút; phần thời gian là đọc mã, dựng fixture và ghi chép. Nên cắt ghi chép và các phép thăm dò viết riêng, không cắt chạy đột biến.
 
 87. Mỏ neo `after` của `$W/tmp/code_mutate.py` phải là dòng `def` (hoặc `class`) của khối bị đột biến, không phải dòng trang trí ngay trên nó: khối tính từ mỏ neo tới định nghĩa kế tiếp, nên mỏ neo là dòng trang trí thì khối chỉ còn một dòng và đặc tả gãy ở assert trước khi pytest chạy (lượt 51, một lần gọi hỏng).
+
+88. Khi phép thử tự ghi vào bảng có RLS, khẳng định số dòng bị đổi (`rowcount`) và lấy tenant của dòng bị ghi làm bối cảnh phiên, không lấy trường `tenant` của tài khoản: câu cập nhật không thấy dòng nào không báo lỗi, phép thử chỉ đỏ ở khâu sau với lý do lệch khỏi chỗ cần sửa (lượt 52: một lần chạy chẩn đoán vì phiên của editor dùng tenant của tài khoản, không dòng nào đổi).
