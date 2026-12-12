@@ -4,6 +4,8 @@ The sweep names the resources earlier tests did not: knowledge, traces (audit ev
 receipts. Skills and secrets have no table of their own in the schema (the table list is read from the models),
 so for them the sweep is the tenant path of the API."""
 
+from uuid import uuid4
+
 from sqlalchemy import text
 from sqlalchemy.exc import DBAPIError
 from sqlalchemy.orm import Session
@@ -11,6 +13,8 @@ from sqlalchemy.orm import Session
 from agency_fixtures import account
 from app.access import set_context
 from app.database import Base
+from knowledge_fixtures import accepted, revision
+from test_business_workspace import post
 from test_client_decision_scope import bind_of
 
 KINDS = ("knowledge", "trace", "audit", "action", "receipt", "skill", "secret")
@@ -68,3 +72,39 @@ def test_user_of_another_tenant_cannot_read_write_or_approve_this_tenants_resour
             set_context(db, actor=owner["id"], tenant=owner["tenant"])
             after = db.scalar(text("SELECT to_jsonb(a) FROM action_requests a WHERE id=:id"), {"id": action})
         assert after == before
+
+
+def test_user_of_another_tenant_cannot_write_this_tenants_knowledge_with_a_valid_body(api, agency):
+    owner, base, ((_, first), _) = agency
+    scope = base + f"/clients/{next(iter(first['clients']))}/brands/{next(iter(first['brands']))}"
+    knowledge, objectives = scope + "/knowledge", base + f"/clients/{next(iter(first['clients']))}/company-objectives"
+    theirs = account(api, "OtherTenant")["headers"]
+    pending = revision(api, owner, knowledge, "ceramic", "product", {"name": "Tile", "sku": "T"}, approve=False)
+    objective = post(api, objectives, owner, name="More inquiries", owner="Sales", expected_revision=0)
+
+    def writes():
+        """Four write requests on this tenant's knowledge, each with a fresh command key."""
+        return (
+            ("new market revision", knowledge + "/revisions", {"key": uuid4().hex, "subject": "vn", "kind": "market", "expected_revision": 0, "visibility": "public", "data": {"name": "Vietnam", "locales": ["vi-VN"]}}),
+            ("new product revision", knowledge + "/revisions", {"key": uuid4().hex, "subject": "tray", "kind": "product", "expected_revision": 0, "visibility": "public", "data": {"name": "Tray", "sku": "R"}}),
+            ("decision on a revision", knowledge + f"/revisions/{pending['id']}/events", {"key": uuid4().hex, "expected_digest": pending["digest"], "expected_sequence": 0, "state": "approved", "reason": "Compared with synthetic approved facts"}),
+            ("decision on an objective", objectives + f"/{objective['id']}/events", {"key": uuid4().hex, "expected_sequence": objective["sequence"], "expected_digest": objective["digest"], "state": "approved", "reason": "Synthetic decision"}),
+        )
+
+    def state():
+        """What the tenant's owner sees: the new revisions by kind, the events of the two pending objects and the objectives."""
+        lists = [accepted(api.get(knowledge + f"/revisions?kind={kind}", headers=owner["headers"])) for kind in ("market", "product")]
+        return ([len(rows) for rows in lists],
+                accepted(api.get(knowledge + f"/revisions/{pending['id']}/events", headers=owner["headers"])),
+                accepted(api.get(objectives + f"/{objective['id']}/events", headers=owner["headers"])),
+                [(row["subject"], row["revision"]) for row in accepted(api.get(objectives, headers=owner["headers"]))["items"]])
+
+    before = state()
+    refused = [(name, api.post(url, headers=theirs, json=body).status_code) for name, url, body in writes()]
+    assert [code for _, code in refused] == [404] * len(refused), refused
+    assert state() == before
+    # Control: the tenant's own owner sends the same four requests and each is accepted.
+    for _, url, body in writes():
+        accepted(api.post(url, headers=owner["headers"], json=body))
+    after = state()
+    assert after[0] == [count + 1 for count in before[0]] and len(after[1]) == len(before[1]) + 1 and len(after[2]) == len(before[2]) + 1 and after[3] == before[3], after
