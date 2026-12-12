@@ -17,9 +17,9 @@ def task_selection(api):
 
 
 def outside(own, foreign, fields):
-    """Each listed field replaced by the real record of the other tenant, then each half of the target on its own."""
+    """Each listed field replaced by the real record of the other tenant, then the whole target of that tenant and each half of it on its own."""
     changes = [(field, foreign[field]) for field in fields]
-    return changes + [("target", own["target"] | {"campaign_id": foreign["target"]["campaign_id"]}), ("target", own["target"] | {"brief_id": foreign["target"]["brief_id"]})]
+    return changes + [("target", foreign["target"]), ("target", own["target"] | {"campaign_id": foreign["target"]["campaign_id"]}), ("target", own["target"] | {"brief_id": foreign["target"]["brief_id"]})]
 
 
 def test_manifest_and_readiness_cannot_select_records_of_another_tenant(api):
