@@ -152,7 +152,8 @@ def run_connected_distribution(pool, release, *, inspect_intake=None, evidence_d
         # briefs and product names must never join across the two client IDs.
         other = copy(lab)
         other.cases = [lab.cases[1], lab.cases[0], *lab.cases[2:]]
-        _, _, _, _, _, foreign = start(other, case, **args)
+        other_world = start(other, case, **args)
+        foreign = other_world[5]
         for stage in ("director", "content", "storyboard"):
             work(other, foreign["id"], stage, [])
         foreign_doc, foreign_qa = doc_and_decision(other, base, owner, foreign["id"])
@@ -211,12 +212,13 @@ def run_connected_distribution(pool, release, *, inspect_intake=None, evidence_d
     if inspect_intake is not None:
         inspect_intake(pool, owner, operator, plan, signed_plan, visit, submission, metric, contract)
     if handles is not None:
-        # The caller drives the last step itself (the tests of the storyboard-edition route): the world is handed over here, while
-        # the connected distribution still cites the current storyboard revision.
-        handles |= {"base": base, "owner": owner, "qa": qa, "rid": rid, "trace_url": trace_url, "current": current, "dist": dist, "form": form,
+        # The caller drives the last steps itself (the tests of the storyboard-edition route and of the Landing form): the world is
+        # handed over here, while the connected distribution still cites the current storyboard revision.
+        handles |= {"base": base, "owner": owner, "qa": qa, "rid": rid, "trace_url": trace_url, "current": current, "dist": dist, "form": form, "visit": visit,
+                    "campaign": campaign, "measurement_plan_id": signed_plan["id"],
                     "landing_path": landing_path, "landing": landing, "binding": binding, "landing_did": current_view["landing"]["document_id"]}
         if release == 2:
-            handles |= {"other": other, "foreign_run": foreign["id"], "foreign_terms": foreign_qa, "foreign_document": foreign_doc.rsplit("/", 1)[-1]}
+            handles |= {"other": other, "other_world": other_world, "foreign_run": foreign["id"], "foreign_terms": foreign_qa, "foreign_document": foreign_doc.rsplit("/", 1)[-1]}
         return
     if release == 2:
         changed = accepted(put(trace_url + "/storyboard-edition", current | {
@@ -276,3 +278,34 @@ def test_storyboard_edition_names_only_its_own_distribution(pool):
     changed = accepted(edit(world["rid"], own))
     assert changed["receipt"]["baseline_revision"] == terms["expected_qa_revision"]
     assert changed["receipt"]["edits"]["distribution"] == own["distribution"]
+
+
+@PG
+def test_landing_form_names_only_a_visit_of_this_visitor(pool):
+    """Matrix row 3: the `visit_id` of the Landing form of a distribution. A real visit of another customer's landing in the same
+    tenant, the visit of another user on this distribution, and a visit that exists nowhere are refused and nothing is recorded; the
+    same form with the visitor's own visit is accepted."""
+    lab, api = pool, pool.api
+    world = {}
+    run_connected_distribution(lab, 2, handles=world)
+    owner, qa = world["owner"], world["qa"]
+    # The other customer of the same tenant (same agency owner) gets an approved landing of its own, with a visit on it. The world of
+    # that customer is the one the flow built for its own cross-customer check; `start` cannot run twice for one customer.
+    other, (other_base, _, other_buyer, other_prep, other_snapshot, _) = world["other"], world["other_world"]
+    other_landing, _, _ = approved_destination(other, other_base, owner, other_buyer, other_prep, other_snapshot, qa)
+    foreign_visit = accepted(api.post(other_landing + "/visits", headers=owner["headers"], json={"request_id": uuid4().hex}))
+    # Another user of the tenant opens this distribution.
+    other_user_visit = accepted(api.post(world["dist"] + "/visits", headers=qa["headers"], json={"request_id": uuid4().hex}))
+
+    def form(visit_id):
+        return world["form"] | {"request_id": uuid4().hex, "visit_id": visit_id}
+
+    cases = [("other_customers_landing", foreign_visit["entity_id"]), ("another_users_visit", other_user_visit["entity_id"]),
+             ("no_such_visit", sha256(b"no such visit").hexdigest())]
+    answers = {name: api.post(world["dist"] + "/submissions", headers=owner["headers"], json=form(visit_id)).status_code for name, visit_id in cases}
+    assert list(answers.values()) == [409] * len(cases), answers
+    # Nothing was recorded: the measurement still counts the one valid submission of the flow, and the form of the flow, with the
+    # visitor's own visit, is still accepted when it is sent again (a new request from the same visit would be a duplicate lead).
+    sandbox = accepted(api.get(world["campaign"] + "/sandbox", headers=owner["headers"], params={"measurement_plan_id": world["measurement_plan_id"]}))
+    assert sandbox["intake_measurement"]["valid_submissions"] == 1
+    accepted(api.post(world["dist"] + "/submissions", headers=owner["headers"], json=world["form"]))
