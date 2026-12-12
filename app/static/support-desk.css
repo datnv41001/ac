@@ -1,0 +1,9 @@
+/* Support desk (module SAA-09): one column of incident cards. Actions share a wrapping row, so a narrow screen never scrolls sideways. */
+#support-desk{display:grid;gap:1rem}
+#support-new form{display:grid;gap:.5rem;max-width:40rem}
+.support-card ul{margin:0;padding:0;list-style:none}
+.support-card ol{margin:0;padding-left:1.25rem}
+.support-card summary{cursor:pointer}
+.support-actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:end;margin-top:.5rem}
+.support-actions form{display:flex;flex:1 1 16rem;flex-wrap:wrap;gap:.5rem;align-items:end;margin:0}
+.support-actions form:only-child{flex-grow:0}

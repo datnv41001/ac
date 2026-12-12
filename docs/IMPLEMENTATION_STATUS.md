@@ -1,5 +1,7 @@
 # Trạng thái hiện thực và nghiệm thu V1
 
+**Hỗ trợ và sự cố (SAA-09) · sandbox, vòng tự động nội bộ ngày 13/12/2026.** Một sự cố được báo có owner, hai hạn theo mức và các điều kiện khôi phục phải được xác nhận trước khi đóng; có trang trong workspace và phép thử âm liên tenant, liên khách. Đạt trên SQLite và trên PostgreSQL lab trong máy phát triển; chưa chạy trên CI, chưa nghiệm thu, mức tối đa L3 trong lab. Help center, ticket, thông báo quá hạn và mức SLA cam kết còn mở. [API](../app/support_desk.py) · [Phép thử](../tests/test_support_desk.py) · [Hành trình Chromium](../tests/browser_support_desk.py)
+
 **Sau #73 · ACCEPTED cho hồ sơ preflight, AMC-OPS-QUAL-01A BLOCKED.** Tổng hợp Sales sandbox của #72 kết thúc tại receipt tiếp nhận, 0 báo giá, đơn hàng và doanh thu. Sổ nghiệp vụ vẫn ghi 0 Business-accepted Marketing Work Units. R64-02, R68-01, R70-01, R71-01/02 và R60-03 mở. Kết quả âm RS-01 và giới hạn nghiên cứu RS-02 tiếp tục áp dụng cho WF-03; baseline Content là WF-06/1. D/A/C tối đa 72 lượt PROPOSED; O-09 chưa niêm phong, chưa chạy; hai phương án practitioner chưa được duyệt. [Hồ sơ AI và practitioner](evaluation/sales-reliability/READINESS.md) · [RS-02](evaluation/rs02/README.md) · [Handoff](../HANDOFF.md)
 
 **#72 đã merge nội bộ; vòng vận hành dừng trước khi cấp request.** Sales acceptance chỉ đạt trên sandbox. 838 đạt, 2 skip là kết quả candidate Windows. Merge không chạy hosted CI. Lượt vận hành 01A có telemetry Windows và gap report; sáu ca mailbox, restore và renderer chưa chạy. [Hồ sơ nghiệm thu](evaluation/bounded-operations/README.md)

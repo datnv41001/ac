@@ -172,7 +172,8 @@ def prepare_database(bind, *, verify_identity=True):
         if not conn.scalar(text(GUIDE_FENCE)):
             raise RuntimeError("Apply the PostgreSQL schema migrations for the product guide authority fence")
         # The support desk keeps its own version table; a partial install must not start.
-        if not conn.scalar(text("SELECT to_regclass('amc_acl.support_versions') IS NOT NULL")) or list(conn.scalars(text("SELECT version FROM amc_acl.support_versions ORDER BY version"))) != [1]:
+        from migrations.support_contract import support_installed
+        if not support_installed(conn):
             raise RuntimeError("Run the migration publisher to install the support desk")
         if not verify_identity:
             return

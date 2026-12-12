@@ -34,7 +34,7 @@ Khi đưa hàng vào `in_review`, thay mã tham chiếu hoặc bổ sung một b
 | SAA-06 | Usage & Cost | in_progress | L | Phân bổ đủ loại compute, storage, tool và phí nhà cung cấp | mở |
 | SAA-07 | Marketplace nội bộ | not_started | — | Phát hành, quyền cài và rollback gói nội bộ | mở |
 | SAA-08 | Workspace / Team | in_progress | I · [Mời và nhận vai trò trong workspace](PR15-IDENTITY.md) | [Lời mời trước đăng ký](PR16-ONBOARDING.md). Còn vòng đời thành viên và thiết lập workspace | mở |
-| SAA-09 | Support/Admin | not_started | — | Quy trình support, incident, SLA | mở |
+| SAA-09 | Support/Admin | in_progress | [API](../app/support_desk.py) · [phép thử API](../tests/test_support_desk.py) · [hành trình Chromium](../tests/browser_support_desk.py); chạy cục bộ trên `main` nội bộ ngày 13/12/2026, chưa có URL CI | Sự cố, owner, SLA và điều kiện khôi phục mới có trong sandbox, chưa nghiệm thu; help center, ticket, thông báo quá hạn và mức SLA cam kết còn mở | mở |
 | AGY-01 | Client CRM | in_progress | I | Danh bạ, lead và lịch sử dịch vụ | mở |
 | AGY-02 | Discovery & Brief | in_progress | B | Khảo sát, yêu cầu tài sản và nguồn brief có phiên bản | mở |
 | AGY-03 | Commercial | not_started | — | Phê duyệt SOW, giá và hợp đồng | mở |

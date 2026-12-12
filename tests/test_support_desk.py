@@ -6,23 +6,27 @@ Reading, reporting, naming the owner, acknowledging, confirming and resolving ou
 recorded; on PostgreSQL the same writes are refused by the row policy and by the transition trigger too. The SLA state is a
 pure function of the incident and the clock, so it is measured with a clock the test sets."""
 
-from contextlib import closing
+from contextlib import closing, contextmanager
 from datetime import datetime, timedelta, timezone
+import os
 from uuid import uuid4
 
+import psycopg
 import pytest
 from agency_fixtures import account, create
 from agency_fixtures import invite_member
-from sqlalchemy import text
+from sqlalchemy import create_engine, text
 from sqlalchemy.exc import DBAPIError
 from sqlalchemy.orm import Session
+from sqlalchemy.pool import NullPool
 
 from app.access import set_context
-from app.database import get_db
+from app.database import engine, get_db, prepare_database
 from app.main import app
 from app.security import sign_actor
 from app.support_desk import POLICY, SLA, policy_for, sla_view
 from app.support_models import SupportIncident
+from migrations.support_contract import support_installed
 
 PATH = "/support/incidents"
 RAW = """INSERT INTO support_incidents (id, tenant_id, client_id, reporter_id, request_key, request_digest, kind, severity, status,
@@ -229,3 +233,40 @@ def raw_report(bind, who, tenant, client):
     except DBAPIError as error:
         return error.orig.sqlstate
     return None
+
+
+class SameConnection:
+    """A bind whose only connection is the one the test holds, so startup reads the uncommitted partial state."""
+
+    def __init__(self, dialect, connection):
+        self.dialect, self.held = dialect, connection
+
+    @contextmanager
+    def connect(self):
+        yield self.held
+
+
+@pytest.mark.skipif(os.environ.get("AMC_TEST_PG") != "1", reason="Real version table and startup check required")
+def test_startup_refuses_a_partial_support_desk_line():
+    """With the support desk line installed whole the API starts; without its version table, or with another version, the
+    same startup check refuses. Each partial state exists only inside one transaction of the migration owner, which is
+    rolled back, and the check runs there as the unprivileged login the API uses."""
+    admin = create_engine("postgresql+psycopg://", creator=lambda: psycopg.connect(os.environ["AMC_MIGRATION_DSN"]), poolclass=NullPool)
+    try:
+        with admin.connect() as owner:
+            assert owner.scalar(text("SELECT current_database()")).startswith("amc_test")
+            assert support_installed(owner)
+            for statement in ("DROP TABLE amc_acl.support_versions", "UPDATE amc_acl.support_versions SET version = 2",
+                              "INSERT INTO amc_acl.support_versions VALUES (2)"):
+                owner.rollback()
+                owner.begin()
+                owner.execute(text(statement))
+                assert not support_installed(owner)
+                owner.execute(text("SET LOCAL ROLE amc_runtime"))
+                with pytest.raises(RuntimeError, match="Run the migration publisher to install the support desk"):
+                    prepare_database(SameConnection(admin.dialect, owner))
+                owner.rollback()
+                assert support_installed(owner)
+        prepare_database(engine)
+    finally:
+        admin.dispose()
