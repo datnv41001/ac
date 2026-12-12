@@ -91,6 +91,10 @@ Phép đối chứng của lượt 30 (đã hoàn nguyên): bỏ kiểm tra thà
 
 Phép đối chứng của lượt 31 (đã hoàn nguyên): đọc manifest theo khóa chính, ngoài phạm vi của người gọi, thì phép thử đỏ (1/1): mã trả về đổi thành 409 từ tầng kiểm tra toàn vẹn của manifest, tức tầng thứ hai vẫn từ chối. Đột biến rộng hơn (bỏ phạm vi ở mọi lần tra của kho tri thức) làm gãy khâu dựng dữ liệu của fixture, nên không dùng làm bằng chứng. Chưa đo: bỏ cả hai tầng trong một lần đột biến. Dòng 3 sau lượt 31: còn 12 thao tác (ủy quyền tri thức với `snapshot_id`; các thao tác của không gian làm việc, của tài liệu, của studio, của sandbox và của sản xuất studio).
 
+| 32 | `e431aae` | 3 | `tests/test_knowledge_authorize_scope.py::test_snapshot_of_another_scope_cannot_be_authorized_here` | đạt | đạt | Mã định danh trong thân yêu cầu của route ủy quyền tri thức (`snapshot_id`): preview của tenant khác được nêu dưới phạm vi của tenant này thì nhận 404 ở cả hai chiều; preview của chính tenant nhưng nêu dưới khách và nhãn hiệu khác trong cùng tenant cũng nhận 404; digest sai nhận đúng câu trả lời đó, tức kiểm tra phạm vi chạy trước mọi kiểm tra nội dung. Đối chứng: mỗi chủ tenant xếp hàng preview của mình dưới phạm vi của mình và đọc được biên nhận |
+
+Phép đối chứng của lượt 32 (đã hoàn nguyên): đọc snapshot theo khóa chính, ngoài phạm vi của người gọi, thì phép thử đỏ (1/1): với digest sai mã trả về đổi thành 409, tức kiểm tra nội dung đã chạm vào snapshot của người khác; với digest đúng mã vẫn là 404 nhờ tầng thứ hai (các dòng liên quan của snapshot cũng được tra trong phạm vi của người gọi). Bản phép thử không có yêu cầu digest sai thì đột biến này không làm đỏ (1 đạt; log của lần đó bị lần chạy lại ghi đè), nên không dùng. Dòng 3 sau lượt 32: còn 11 thao tác (không gian làm việc, tài liệu và studio content, sandbox, sản xuất studio).
+
 ## Kiểm lại
 
 Mỗi `tệp::hàm` ở trên do script đối chiếu với mã nguồn lúc lập; để kiểm lại sau khi mã đổi: liệt kê lại các hàm `test_*` của tệp được dẫn và tìm tên hàm. Khi AD-05 thêm phép thử thì cập nhật ma trận ở đây, ghi thêm dòng mới thay vì sửa dòng cũ, và nêu lượt cùng commit.
