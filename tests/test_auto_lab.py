@@ -1,6 +1,8 @@
 """The lab tool's process listing: whatever bytes PowerShell returns, the listing is text and never a crash."""
 
+import os
 import subprocess
+import time
 
 from scripts import auto_lab
 
@@ -46,3 +48,25 @@ def test_run_status_prints_the_lock_line_even_when_the_listing_cannot_be_read(mo
     auto_lab.run_status(folder / "auto.env")
     # The lock is the fact a run decides on; the listing is only a hint and may be absent.
     assert capsys.readouterr().out.splitlines() == ["run lock: item=AD-47 started=2026-12-11T19:40:41 age=0 minutes"]
+
+
+def test_a_fresh_lock_never_reads_as_written_in_the_future(monkeypatch, tmp_path, capsys):
+    # Windows may stamp a file a few milliseconds ahead of the process clock; a lock written a moment ago then read as one minute
+    # in the future (seen once in the default suite of 2026-12-13).
+    folder = tmp_path / "lab"
+    folder.mkdir()
+    (folder / "auto.env").write_text("", encoding="utf-8")
+    lock = folder / "RUN.lock"
+    lock.write_text("item=AD-47\nstarted=2026-12-11T19:40:41\ntoken=" + "0" * 16 + "\n", encoding="utf-8")
+    ahead = time.time() + 20
+    os.utime(lock, (ahead, ahead))
+
+    def missing(*args, **options):
+        raise FileNotFoundError("powershell")
+
+    monkeypatch.setattr(auto_lab.subprocess, "run", missing)
+    auto_lab.run_status(folder / "auto.env")
+    assert capsys.readouterr().out.splitlines() == ["run lock: item=AD-47 started=2026-12-11T19:40:41 age=0 minutes"]
+    # The refusal of a second run-begin reads the same age and stays BUSY.
+    assert auto_lab.run_begin(folder / "auto.env", "AD-47") == (3, "")
+    assert capsys.readouterr().out.splitlines() == ["BUSY: AD-47 started 2026-12-11T19:40:41, 0 minutes old; leave the tree alone"]

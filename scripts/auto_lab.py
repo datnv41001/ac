@@ -232,6 +232,12 @@ def run_lock(path):
     return env_file(path).with_name("RUN.lock")
 
 
+def lock_age(lock):
+    """Whole minutes since the lock file was written, never below zero: Windows may stamp a fresh file a few milliseconds ahead
+    of the process clock, and a lock taken a moment ago must not read as one written in the future."""
+    return max(0, int((time.time() - lock.stat().st_mtime) // 60))
+
+
 def run_begin(path, item):
     """Take the run lock beside the env file so two runs never edit one tree. An existing lock is never replaced."""
     lock = run_lock(path)
@@ -242,7 +248,7 @@ def run_begin(path, item):
             out.write(note)
     except FileExistsError:
         held = read(lock)
-        age = int((time.time() - lock.stat().st_mtime) // 60)
+        age = lock_age(lock)
         state = "BUSY" if age < STALE_SECONDS // 60 else "STALE"
         print(f"{state}: {held.get('item')} started {held.get('started')}, {age} minutes old; leave the tree alone")
         if state == "STALE":
@@ -299,7 +305,7 @@ def run_status(path):
     lock = run_lock(path)
     if lock.exists():
         held = read(lock)
-        print(f"run lock: item={held.get('item')} started={held.get('started')} age={int((time.time() - lock.stat().st_mtime) // 60)} minutes")
+        print(f"run lock: item={held.get('item')} started={held.get('started')} age={lock_age(lock)} minutes")
     else:
         print("run lock: none")
     for line in processes().splitlines():
