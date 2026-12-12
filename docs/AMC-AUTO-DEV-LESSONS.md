@@ -99,3 +99,6 @@ Bài học do chính vòng tự động ghi lại sau khi trả giá bằng th�
 74. Ghim cả từng trường mã của thân yêu cầu, không chỉ route: một route đã được quét vẫn có thể nhận thêm trường mã mà không ai thấy. Khi mở rộng tiêu chí kiểm kê, đọc lại bằng tiêu chí cũ và đối chiếu với con số đã biết trước khi tin con số mới.
 
 75. Khi báo số việc còn thiếu của một phép kiểm kê, tính bằng khác biệt của hai tệp kiểm kê (bản mới trừ bản cũ) và in kèm danh sách từng route, không đếm lại theo một quy tắc đã mở rộng: lượt 41 ghi 17 trường chưa đối chiếu vì chỉ đếm trường không có tên kết thúc bằng `id`, và bỏ 9 trường lồng mà kiểm kê hai không thấy; phát hiện ở review lần thứ 5.
+
+76. Trước khi viết phép thử cho một nhóm route, xếp từng trường mã theo cách tra trong handler: trường chỉ là tên trong phạm vi thì ghi lý do, trường chọn bản ghi của scope khác thì viết phép thử. Nhóm tri thức: 16 trường, chỉ 6 trường cần phép thử.
+77. Khi fixture chạy trên một engine riêng (SQLite trong bộ nhớ của fixture), phép đếm dòng qua `app.database.engine` luôn bằng 0 và phép đếm «không đổi» là rỗng nghĩa. Chứng minh «không ghi gì» bằng quan sát qua API (phiếu lệnh không tồn tại với mã đã gửi, gửi lại cùng mã vẫn bị từ chối, lịch sử không đổi) và giữ một đối chứng dương làm các quan sát đó đổi; đối chứng bắt được lỗi này ở bản đầu của phép thử.
