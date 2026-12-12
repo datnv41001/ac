@@ -227,6 +227,8 @@ Vấp của lượt 60: phép thử dòng 7 chạy trên lab 2 lần trước kh
 
 Dòng 7 và dòng 2 sau lượt 60: dòng 7 «có» cho đường workforce cổ điển (lượt 28) và cho đường có registry binding (lượt 60); dòng 2 có phép thử cho cả hai chiều của duyệt đơn giá (người duyệt của chính khách đó từ lượt 57, người duyệt của khách kia từ lượt 60) và cho các đường duyệt khác từ các lượt trước. Sau lượt này chín dòng thiếu của ma trận đều có phép thử hoặc lý do: dòng 5 chờ bộ nhận webhook đầu tiên, trường hợp tenant tạm ngưng của dòng 6 chờ AD-52. Chưa đo: ở PostgreSQL câu tra `Client` không thấy khách kia, nhiều khả năng do chính sách dòng (RLS); lượt này chưa đối chiếu `pg_policies`.
 
+Trạng thái sau AD-05 (đóng ở lượt 61 lúc 01:00 ngày 13/12/2026, khi chốt M3): bảy trong chín dòng thiếu có phép thử (dòng 1, 2, 3, 4, 7, 8 và phép thử ở cấp SQL của dòng 9); hai dòng còn phần đóng bằng lý do và đã có hạng mục: dòng 5 chờ bộ nhận webhook đầu tiên (AD-56), trường hợp tenant tạm ngưng của dòng 6 chờ AD-52. Bảng tám dòng ở đầu tệp giữ đánh giá của lượt 00:22 ngày 12/12/2026; Bảng «Dòng thêm bởi AD-05» có 43 dòng cho 44 phép thử trong 25 lượt có ghi dòng; 7 dòng chỉ có nhánh PostgreSQL lab. Tiêu chí (5) của M3 đạt kèm một ngoại lệ đã ghi ở đoạn «Phát hiện kèm theo, ghi thành hạng mục AD-53» phía trên.
+
 ## Kiểm lại
 
 Mỗi `tệp::hàm` ở trên do script đối chiếu với mã nguồn lúc lập; để kiểm lại sau khi mã đổi: liệt kê lại các hàm `test_*` của tệp được dẫn và tìm tên hàm. Khi AD-05 thêm phép thử thì cập nhật ma trận ở đây, ghi thêm dòng mới thay vì sửa dòng cũ, và nêu lượt cùng commit.
