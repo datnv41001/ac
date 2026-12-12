@@ -87,6 +87,10 @@ Phép đối chứng của lượt 29 (đã hoàn nguyên): bỏ phạm vi khác
 
 Phép đối chứng của lượt 30 (đã hoàn nguyên): bỏ kiểm tra thành viên ở route duyệt yêu cầu hành động thì phép thử đỏ (1/1): người của tenant kia duyệt được, trả 200 thay cho 404. Phần ở cấp SQL không chạy trên SQLite vì chính sách theo dòng chỉ có ở PostgreSQL. Dòng 1 sau lượt 30: «có» cho đọc, ghi và duyệt giữa hai tenant trên các loại tài nguyên còn thiếu; phần ghi tri thức qua API chưa được thử với thân yêu cầu hợp lệ (chỉ thử đọc).
 
+| 31 | `50adcd8` | 3 | `tests/test_plan_manifest_scope.py::test_plan_cannot_be_made_from_a_manifest_of_another_tenant` | đạt | đạt | Mã định danh trong thân yêu cầu của route tạo kế hoạch engine (`manifest_ids`): chủ của một tenant gửi manifest của tenant khác thì nhận 404, trạng thái planner của chiến dịch không có kế hoạch nào (kế hoạch đã duyệt và kế hoạch đề xuất đều rỗng); thử ở cả hai chiều. Đối chứng: manifest của chính tenant thì trả 201 và planner thấy kế hoạch đề xuất |
+
+Phép đối chứng của lượt 31 (đã hoàn nguyên): đọc manifest theo khóa chính, ngoài phạm vi của người gọi, thì phép thử đỏ (1/1): mã trả về đổi thành 409 từ tầng kiểm tra toàn vẹn của manifest, tức tầng thứ hai vẫn từ chối. Đột biến rộng hơn (bỏ phạm vi ở mọi lần tra của kho tri thức) làm gãy khâu dựng dữ liệu của fixture, nên không dùng làm bằng chứng. Chưa đo: bỏ cả hai tầng trong một lần đột biến. Dòng 3 sau lượt 31: còn 12 thao tác (ủy quyền tri thức với `snapshot_id`; các thao tác của không gian làm việc, của tài liệu, của studio, của sandbox và của sản xuất studio).
+
 ## Kiểm lại
 
 Mỗi `tệp::hàm` ở trên do script đối chiếu với mã nguồn lúc lập; để kiểm lại sau khi mã đổi: liệt kê lại các hàm `test_*` của tệp được dẫn và tìm tên hàm. Khi AD-05 thêm phép thử thì cập nhật ma trận ở đây, ghi thêm dòng mới thay vì sửa dòng cũ, và nêu lượt cùng commit.

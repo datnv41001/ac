@@ -71,3 +71,7 @@ Bài học do chính vòng tự động ghi lại sau khi trả giá bằng th�
 
 58. Trong một phép thử quét nhiều điểm, hãy ghi trạng thái trước (danh sách mã, vết) rồi so sánh với trạng thái sau; đừng khẳng định danh sách chỉ có dòng vừa tạo, vì fixture đã tạo sẵn dữ liệu của riêng nó.
 59. Khi kiểm kê loại tài nguyên theo tên, hãy đọc danh sách bảng từ mô hình trong phép thử thay vì ghi tay: ở đây năm loại tài nguyên của ma trận chỉ ứng với các bảng knowledge, audit_events, action_requests; kỹ năng và bí mật không có bảng riêng theo tenant, và điều đó phải được ghi rõ thay vì giả là có.
+
+60. Không bao giờ để lệnh `env` đứng một mình trên một dòng, dù chỉ để bỏ một biến: không có lệnh phía sau thì `env` in toàn bộ biến môi trường của phiên, gồm cả giá trị mật đã nạp từ tệp env. Viết `env -u BIẾN` và lệnh cần chạy trên cùng một dòng; đã xảy ra một lần ở lượt 31 và phải dựng lại lab để xoay vòng giá trị.
+61. Đột biến phải nằm trên đúng đường được thử. Đột biến trong một hàm dùng chung (bộ lọc phạm vi của mọi lần tra kho tri thức) làm gãy cả khâu dựng dữ liệu của fixture: phép thử đỏ, nhưng không nói gì về tính chất cần thử. Thu hẹp về đúng bước trên đường của route, và ghi rõ đột biến rộng hơn là không dùng làm bằng chứng.
+62. Trước khi khẳng định trạng thái sau một thao tác, đọc giá trị khóa ở trạng thái vừa tạo: ở planner của engine, `active` là kế hoạch đã duyệt, còn kế hoạch vừa đề xuất nằm ở `proposed`.
