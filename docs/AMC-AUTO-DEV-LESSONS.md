@@ -77,3 +77,5 @@ Bài học do chính vòng tự động ghi lại sau khi trả giá bằng th�
 62. Trước khi khẳng định trạng thái sau một thao tác, đọc giá trị khóa ở trạng thái vừa tạo: ở planner của engine, `active` là kế hoạch đã duyệt, còn kế hoạch vừa đề xuất nằm ở `proposed`.
 
 63. Khi hai lớp kiểm tra cùng trả một kết quả, phép thử âm không nhận ra việc bỏ một lớp. Chạy đột biến hẹp trước khi ghi «đỏ ở đột biến»; nếu không đỏ thì thêm một quan sát phân biệt được các lớp (ở route ủy quyền tri thức: digest sai phải nhận cùng 404, nếu không thì 409) hoặc ghi rõ là không đỏ. Và không chạy đột biến khi bộ mặc định đang chạy: tệp dưới `app/` bị đổi tạm trong lúc bộ test đang đọc.
+
+64. Lần rà theo lộ trình cần một script lấy số trên toàn bộ lịch chạy, và phải mô tả đúng số nó đếm: số dòng có giờ ở bảng lượt không bằng số lượt định kỳ (một lượt có thể ghi nhiều dòng, tám dòng đầu có chú thích «khi ghi sổ»). Ghi «số dòng lượt có giờ» kèm cách tính, không ghi «số lượt».
