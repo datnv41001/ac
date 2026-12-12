@@ -204,6 +204,11 @@ def migrate(dsn: str, runtime_password: str | None = None):
         from migrations.product_guide_contract import GUIDE_FENCE
         if not conn.execute(GUIDE_FENCE).fetchone()[0]:
             raise ValueError("Incomplete PostgreSQL product guide authority fence")
+        # The support desk is an independent module line with its own version table, like the business workspace.
+        if not conn.execute("SELECT to_regclass('amc_acl.support_versions')").fetchone()[0]:
+            conn.execute((HERE / "support_desk" / "001_incidents.sql").read_text(encoding="utf-8"))
+        if conn.execute("SELECT version FROM amc_acl.support_versions ORDER BY version").fetchall() != [(1,)]:
+            raise ValueError("Unsupported support desk schema version")
 
 
 def install_device_sessions(conn, material):

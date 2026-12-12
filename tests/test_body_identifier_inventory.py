@@ -180,6 +180,13 @@ PINNED = {
     "POST /api/tenants/{tenant_id}/members": (
         "client_id",
     ),
+    "POST /api/tenants/{tenant_id}/support/incidents": (
+        "brand_id",
+        "client_id",
+    ),
+    "POST /api/tenants/{tenant_id}/support/incidents/{incident_id}/owner": (
+        "owner_id",
+    ),
     "POST /api/tenants/{tenant_id}/workforce/briefs": (
         "campaign_id",
         "recipient_id",
