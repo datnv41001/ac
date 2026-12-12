@@ -95,6 +95,10 @@ Phép đối chứng của lượt 31 (đã hoàn nguyên): đọc manifest theo
 
 Phép đối chứng của lượt 32 (đã hoàn nguyên): đọc snapshot theo khóa chính, ngoài phạm vi của người gọi, thì phép thử đỏ (1/1): với digest sai mã trả về đổi thành 409, tức kiểm tra nội dung đã chạm vào snapshot của người khác; với digest đúng mã vẫn là 404 nhờ tầng thứ hai (các dòng liên quan của snapshot cũng được tra trong phạm vi của người gọi). Bản phép thử không có yêu cầu digest sai thì đột biến này không làm đỏ (1 đạt; log của lần đó bị lần chạy lại ghi đè), nên không dùng. Dòng 3 sau lượt 32: còn 11 thao tác (không gian làm việc, tài liệu và studio content, sandbox, sản xuất studio).
 
+| 34 | `3bace04` | 3 | `tests/test_workspace_brief_scope.py::test_workspace_brief_of_another_scope_cannot_be_used_here` | đạt | đạt | Mã định danh trong thân yêu cầu của hai route marketing của không gian làm việc (`workspace_brief_id` ở `/readiness` và `/manifests`): brief làm việc của tenant khác thì nhận 404 ở cả hai route; brief của chính tenant nhưng nêu dưới nhãn hiệu khác trong cùng tenant cũng nhận 404; claim trùng (vốn bị trả 409) vẫn nhận 404 khi brief là của scope khác, tức kiểm tra phạm vi chạy trước mọi kiểm tra nội dung. Đối chứng: brief của chính mình dưới nhãn hiệu của mình trả «sẵn sàng» và 201; claim trùng trả 409 |
+
+Phép đối chứng của lượt 34 (đã hoàn nguyên): tra brief theo mã, ngoài phạm vi và người sở hữu, thì phép thử đỏ (1/1): với claim trùng mã trả về đổi thành 409, tức yêu cầu đã đi tới kiểm tra nội dung với brief của tenant khác. Bản phép thử không có yêu cầu claim trùng thì đột biến này không làm đỏ, vì tầng thứ hai (các revision mà brief trỏ tới, tra theo phạm vi của người gọi) cũng trả 404. Dòng 3 sau lượt 34: còn 9 thao tác, ba nhóm (tài liệu và studio content; sandbox; sản xuất studio).
+
 ## Kiểm lại
 
 Mỗi `tệp::hàm` ở trên do script đối chiếu với mã nguồn lúc lập; để kiểm lại sau khi mã đổi: liệt kê lại các hàm `test_*` của tệp được dẫn và tìm tên hàm. Khi AD-05 thêm phép thử thì cập nhật ma trận ở đây, ghi thêm dòng mới thay vì sửa dòng cũ, và nêu lượt cùng commit.
