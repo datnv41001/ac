@@ -136,6 +136,47 @@ def test_invalid_authentication_input_is_not_echoed(api, path):
     assert password not in response.text and "123" not in response.text
 
 
+SECRET_ROUTES = [("/api/auth/verify-email", "token"), ("/api/me/invitation-link", "token"), ("/api/me/invitation-link/accept", "token"),
+                 ("/api/auth/reauthenticate", "password")]
+OTHER_SECRET = {"token": "password", "password": "token"}
+
+
+@pytest.mark.parametrize("path, field", SECRET_ROUTES)
+def test_secret_of_a_logged_in_route_is_not_echoed_by_an_invalid_body(api, path, field):
+    """The four routes outside register and login whose body carries a password or a token answer 422 with one generic line per error."""
+    secret = "SYNTHETIC-SECRET-" + uuid4().hex
+    actor = account(api, "AgencyA")
+    refused = api.post(path, headers=actor["headers"], json={field: 123, OTHER_SECRET[field]: secret})
+    assert refused.status_code == 422, refused.text
+    errors = refused.json()["detail"]
+    assert all(error["loc"] == ["body"] and error["msg"] == "Invalid authentication input" for error in errors), refused.text
+    assert secret not in refused.text and "123" not in refused.text
+    # Control: a well-formed body reaches the route, which answers from its own check and does not echo the secret either.
+    reached = api.post(path, headers=actor["headers"], json={field: secret + secret})
+    assert reached.status_code in (400, 401, 403, 404), reached.text
+    assert secret not in reached.text
+
+
+def test_router_included_outside_main_answers_through_the_app_validation_handler(api):
+    """The Studio handoff router is included by the Studio router, not by `app/main.py`; its validation failures still come from the app's handler."""
+    actor = account(api, "AgencyA")
+    path = f"/api/tenants/{actor['tenant']}/deliverables/{uuid4()}/studio/content-handoff"
+    refused = api.post(path, headers=actor["headers"], json={})
+    assert refused.status_code == 422 and "Traceback" not in refused.text and 'File "' not in refused.text, refused.text
+    assert refused.json()["detail"][0]["loc"][0] == "body"
+    # Control: without a session the same route is refused before its body is read.
+    assert api.post(path, json={}).status_code == 401
+
+
+def test_static_mount_answers_a_missing_file_without_a_traceback():
+    """`/static` is a mount, not a router: an existing file is served, a missing one is a bare 404."""
+    client = TestClient(main.app)
+    present = sorted((main.ROOT / "static").glob("*.js"))[0].name
+    assert client.get("/static/" + present).status_code == 200
+    missing = client.get("/static/" + uuid4().hex + ".js")
+    assert missing.status_code == 404 and "Traceback" not in missing.text and str(main.ROOT) not in missing.text
+
+
 def test_bound_values_stay_out_of_database_error_text(api):
     """A failed statement must not carry its bound values in the exception text, which the server writes to its log."""
     from sqlalchemy import text
