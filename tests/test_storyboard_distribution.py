@@ -13,7 +13,9 @@ import pytest
 from app import c3_assets, c3_skill_library, c3_studio, campaign_channels
 from app.knowledge_store import canonical, digest
 from app.revision_qa import content_digest
+from agency_fixtures import account
 from c3_fixtures import capture, withdraw
+from identity_fixtures import invite_member
 from knowledge_fixtures import accepted
 from migrations.apply import publish_registry
 from test_c3_authority import doc_and_decision
@@ -27,7 +29,7 @@ from test_workforce import DATA
 pool = registry_pool
 
 
-def approved_destination(lab, base, owner, buyer, prep, board_snapshot, qa):
+def approved_destination(lab, base, owner, buyer, prep, board_snapshot, qa, *, before_group_approvals=None, before_package_approve=None):
     api = lab.api
     scope = prep["params"]["target"]
     brief = base + "/workforce/briefs"
@@ -65,6 +67,8 @@ def approved_destination(lab, base, owner, buyer, prep, board_snapshot, qa):
     approved = accepted(api.post(doc + "/submit", headers=owner["headers"]))
     unresolved = [(r["field"], r["text"], r["outcome"]) for r in saved["findings"] if r["outcome"] not in ("verified", "editorial")]
     assert not unresolved, unresolved
+    if before_group_approvals is not None:
+        before_group_approvals(studio, saved, groups)
     for group in groups:
         accepted(api.post(studio + "/approvals", headers=qa["headers"], json={
             "group": group, "expected_revision": saved["revision"], "expected_asset_digest": saved["asset_digests"][group],
@@ -77,6 +81,8 @@ def approved_destination(lab, base, owner, buyer, prep, board_snapshot, qa):
         "kind": "landing", "expected_revision": saved["revision"], "expected_plan_digest": plan["digest"], "expected_version": 0,
         "expected_groups": {k: saved["asset_digests"][k] for k in ("copy", "seo")}}))
     url = root + "/" + landing["id"]
+    if before_package_approve is not None:
+        before_package_approve(url, landing)
     accepted(api.post(url + "/approve", headers=qa["headers"], json={
         "expected_digest": landing["digest"], "note": "Đã rà soát bản trang đích và biểu mẫu thử nghiệm."}))
     return url, landing, plan
@@ -88,7 +94,7 @@ def test_connected_distribution(pool, release):
     run_connected_distribution(pool, release, evidence_dir=os.environ.get("AMC_CONNECTED_EVIDENCE"))
 
 
-def run_connected_distribution(pool, release, *, inspect_intake=None, evidence_dir=None, handles=None):
+def run_connected_distribution(pool, release, *, inspect_intake=None, evidence_dir=None, handles=None, hooks=None):
     lab, api = pool, pool.api
     case = next(c for c in CASES if c["id"] == "index-tray")
     case = case | {"objective": "Nhận yêu cầu báo giá " + case["product"]}
@@ -121,7 +127,7 @@ def run_connected_distribution(pool, release, *, inspect_intake=None, evidence_d
     accepted(api.post(board_doc + "/review", headers=qa["headers"], json=original | current))
     signed_document = document_bytes()
     assert content_digest(**signed_document) == current["expected_content_digest"]
-    landing_path, landing, plan = approved_destination(lab, base, owner, buyer, prep, snap, qa)
+    landing_path, landing, plan = approved_destination(lab, base, owner, buyer, prep, snap, qa, **(hooks or {}))
     root = landing_path + "/storyboard-distributions"
     evidence = {"request_scope": "authenticated synthetic", "release": release, "states": states, "worker_journal": trace["journal"],
                 "raw_checkpoint": trace["checkpoints"][-1], "edition_receipt": edition["receipt"],
@@ -309,3 +315,42 @@ def test_landing_form_names_only_a_visit_of_this_visitor(pool):
     sandbox = accepted(api.get(world["campaign"] + "/sandbox", headers=owner["headers"], params={"measurement_plan_id": world["measurement_plan_id"]}))
     assert sandbox["intake_measurement"]["valid_submissions"] == 1
     accepted(api.post(world["dist"] + "/submissions", headers=owner["headers"], json=world["form"]))
+
+
+@PG
+def test_client_reviewer_cannot_approve_studio_work(pool):
+    """Matrix row 2: the Studio group approvals, the production package approval and the storyboard distribution approval. A client
+    reviewer with decide rights, of this customer and of the other customer of the tenant, sends the staff's valid decisions to the
+    objects of both customers: every one is refused, while the staff decisions that follow are accepted."""
+    lab, api = pool, pool.api
+    base, owner, *_ = lab.cases[0]
+    reviewers = []
+    for label, case in zip(("OwnCustomer", "OtherCustomer"), lab.cases[:2], strict=True):
+        viewer = account(api, "ClientReviewer" + label)
+        invite_member(api, base, owner["headers"], viewer["headers"], email=viewer["email"], role="client_viewer", client_id=case[3])
+        rights = {"can_comment": True, "can_decide": True}
+        assert api.put(base + f"/members/{viewer['id']}/review-rights", headers=owner["headers"], json=rights).status_code == 200
+        reviewers.append(viewer)
+    refused = {"groups": [], "package": [], "distribution": []}
+
+    def before_groups(studio, saved, groups):
+        for viewer in reviewers:
+            for group in groups:
+                body = {"group": group, "expected_revision": saved["revision"], "expected_asset_digest": saved["asset_digests"][group],
+                        "note": "Đối chiếu dữ kiện công khai và mục tiêu của bản giao."}
+                refused["groups"].append(api.post(studio + "/approvals", headers=viewer["headers"], json=body).status_code)
+
+    def before_package(url, landing):
+        for viewer in reviewers:
+            body = {"expected_digest": landing["digest"], "note": "Đã rà soát bản trang đích và biểu mẫu thử nghiệm."}
+            refused["package"].append(api.post(url + "/approve", headers=viewer["headers"], json=body).status_code)
+
+    hooks = {"before_group_approvals": before_groups, "before_package_approve": before_package}
+    world = {}
+    run_connected_distribution(lab, 2, handles=world, hooks=hooks)
+    other, (other_base, _, other_buyer, other_prep, other_snapshot, _) = world["other"], world["other_world"]
+    approved_destination(other, other_base, owner, other_buyer, other_prep, other_snapshot, world["qa"], **hooks)
+    decision = {"expected_digest": world["binding"]["distribution_digest"], "note": "Đã đối chiếu khung hình, phụ đề và bản trang đích."}
+    refused["distribution"] += [api.post(world["dist"] + "/approve", headers=viewer["headers"], json=decision).status_code for viewer in reviewers]
+    assert all(refused.values()) and set(sum(refused.values(), [])) == {404}, refused
+    accepted(api.post(world["dist"] + "/approve", headers=world["qa"]["headers"], json=decision))

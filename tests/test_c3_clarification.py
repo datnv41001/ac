@@ -12,6 +12,7 @@ import pytest
 from agency_fixtures import account
 from app import c3_actions, c3_order_units, c3_releases, c3_skill_library, registry_adapters
 from c3_task_fixtures import internal_workspace
+from identity_fixtures import invite_member
 from evaluation.c3.recovery_fixture import attestation, prepare_recovered, start_recovery
 from knowledge_fixtures import accepted
 
@@ -170,3 +171,31 @@ def test_v2_director_assignments_compile_for_each_approved_role(workflow, monkey
     malformed = {"primary_assignment": "research_and_strategy} {", "secondary_assignment": "research_and_strategy}, "}
     with pytest.raises(InvalidPlan):
         compile_plan(c3_skill_library.director_proposal(workflow, malformed), roles)
+
+
+def test_client_reviewer_cannot_approve_the_unit_correction(api):
+    """Matrix row 2: the quote clarification approval (`clarifications/approve`). A client reviewer with decide rights of this client
+    sends the valid decision: it is refused and the proposal stays a draft; the staff reviewer's same decision is accepted."""
+    case = next(c for c in CASES if c["id"] == "service-01")
+    owner, base, client, brand, campaign = internal_workspace(api)
+    s, _ = start_recovery(api, case, owner, base, client, brand, campaign)
+    selected, reviewer = s["params"], s["commercial_reviewer"]
+
+    def post(endpoint, data, who=owner):
+        return api.post(s["marketing"] + "/" + endpoint, headers=who["headers"], json=data)
+
+    issue = accepted(post("readiness", selected))["clarifications"][0]
+    accepted(post("clarifications/propose", {"selection": selected, "correction": attestation(case, issue)}))
+    pending = accepted(api.get(s["marketing"] + "/clarifications", headers=reviewer["headers"]))["items"][0]["proposal"]
+    decision = {"key": str(uuid4()), "proposal": pending["id"], "qualification_revision": pending["qualifications"][0],
+                "reason": "Đối chiếu đúng đơn vị trong bản giá tổng hợp."}
+    viewer = account(api, "ClientReviewer")
+    invite_member(api, base, owner["headers"], viewer["headers"], email=viewer["email"], role="client_viewer", client_id=client)
+    rights = {"can_comment": True, "can_decide": True}
+    assert api.put(base + f"/members/{viewer['id']}/review-rights", headers=owner["headers"], json=rights).status_code == 200
+    refused = post("clarifications/approve", decision, viewer)
+    assert refused.status_code == 404, refused.text
+    inbox = accepted(api.get(s["marketing"] + "/clarifications", headers=reviewer["headers"]))["items"]
+    assert len(inbox) == 1 and inbox[0]["proposal"]["state"] == "draft"
+    resolved = accepted(post("clarifications/approve", decision, reviewer))
+    assert accepted(post("clarifications/approve", decision, reviewer)) == resolved
