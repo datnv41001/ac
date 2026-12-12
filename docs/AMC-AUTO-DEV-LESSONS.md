@@ -126,3 +126,5 @@ Bài học do chính vòng tự động ghi lại sau khi trả giá bằng th�
 89. Trước khi kết luận một nhóm phép thử cần mô hình, đọc hàm mà fixture gọi: `call_model` trong `tests/test_workforce.py` là mô hình giả, nên fixture `pool` chạy trên lab khi container mô hình không chạy; giả định sai này giữ sáu thao tác của dòng 3 ngoài tầm với từ lượt 50 đến lượt 54
 
 90. Sửa tệp phép thử xong thì đọc kết quả của lần sửa rồi mới chạy, không nối lệnh chạy sau lệnh sửa chưa kiểm: lượt 55 tốn một lần chạy lab thừa vì lệnh sửa không áp dụng (tệp đổi sau lần đọc). Và khi phép thử đỏ ở phép duyệt thân yêu cầu (422), sửa dạng mã rồi mới tính là đã đối chiếu với khả năng từ chối.
+
+91. Đọc cách hệ thống suy ra mã định danh của bản ghi trước khi chọn đối chứng dương: ở route nhận biểu mẫu Landing, một yêu cầu mới từ cùng một lượt truy cập là trùng khách mối (nhận 409), nên đối chứng đúng là gửi lại đúng yêu cầu gốc; lượt 56 mất một lần chạy lab vì gửi yêu cầu mới.
