@@ -31,7 +31,7 @@ Khôi phục nhanh từ bảng này; mỗi lượt có tiến triển cập nh�
 | Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng | 0 | Không |
 | Lượt BUSY hoặc BLOCKED: không có khóa | 10 | Không |
 | Lượt có tiến triển từ review 8 gần nhất | 1 | Sau review quản trị lần thứ 5; review gần nhất ở đầu lượt 15:27 ngày 12/12/2026 |
-| Lượt có tiến triển từ lần rà 32 gần nhất | 9 | Chỉ sau một lần rà 32; review 8 không đổi số này |
+| Lượt có tiến triển từ lần rà 32 gần nhất | 10 | Chỉ sau một lần rà 32; review 8 không đổi số này. Sửa lúc 16:00 ngày 12/12/2026: lượt 43 ghi 9 (trùng số sau lượt 42), đúng là 10 |
 
 Quy tắc cập nhật bộ đếm nằm ở mục 5, đoạn "Review quản trị". Lượt không có khóa không sửa sổ nên không tự cộng được: trước khi kết thúc nó thêm đúng một dòng vào `$W/logs/run-tally.log` (giờ, `BUSY` hoặc `BLOCKED`, mã hạng mục của khóa). Lượt kế tiếp có khóa đếm các dòng sau số đã ghi trong `$W/logs/run-tally.folded` (chưa có tệp thì tính từ đầu), cộng vào hai bộ đếm "không có khóa", rồi ghi số dòng đã cộng vào tệp đó.
 
