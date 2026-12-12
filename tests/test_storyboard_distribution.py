@@ -88,7 +88,7 @@ def test_connected_distribution(pool, release):
     run_connected_distribution(pool, release, evidence_dir=os.environ.get("AMC_CONNECTED_EVIDENCE"))
 
 
-def run_connected_distribution(pool, release, *, inspect_intake=None, evidence_dir=None):
+def run_connected_distribution(pool, release, *, inspect_intake=None, evidence_dir=None, handles=None):
     lab, api = pool, pool.api
     case = next(c for c in CASES if c["id"] == "index-tray")
     case = case | {"objective": "Nhận yêu cầu báo giá " + case["product"]}
@@ -210,6 +210,14 @@ def run_connected_distribution(pool, release, *, inspect_intake=None, evidence_d
     assert metric["manual_requests"] == metric["orders"] == 0
     if inspect_intake is not None:
         inspect_intake(pool, owner, operator, plan, signed_plan, visit, submission, metric, contract)
+    if handles is not None:
+        # The caller drives the last step itself (the tests of the storyboard-edition route): the world is handed over here, while
+        # the connected distribution still cites the current storyboard revision.
+        handles |= {"base": base, "owner": owner, "qa": qa, "rid": rid, "trace_url": trace_url, "current": current, "dist": dist, "form": form,
+                    "landing_path": landing_path, "landing": landing, "binding": binding, "landing_did": current_view["landing"]["document_id"]}
+        if release == 2:
+            handles |= {"other": other, "foreign_run": foreign["id"], "foreign_terms": foreign_qa, "foreign_document": foreign_doc.rsplit("/", 1)[-1]}
+        return
     if release == 2:
         changed = accepted(put(trace_url + "/storyboard-edition", current | {
             "mode": "controlled_hook", "hook_variant": "style_alternate",
@@ -235,3 +243,36 @@ def run_connected_distribution(pool, release, *, inspect_intake=None, evidence_d
         for name, item in (("receipt", evidence), ("worker-board", raw), ("approved-edition", edition["storyboard"])):
             (dest / (name + ".json")).write_text(json.dumps(item, ensure_ascii=False, indent=2) + "\n", encoding="utf8", newline="\n")
 
+
+@PG
+def test_storyboard_edition_names_only_its_own_distribution(pool):
+    """Matrix row 3: the three `distribution.*` fields of the storyboard-edition route name a landing document, a landing package and
+    a distribution. A block of another scope, or one that names nothing, is refused and nothing is recorded; the run's own block is
+    accepted. The `visit_id` of the Landing form of the distribution is refused when it names no visit."""
+    lab, api = pool, pool.api
+    world = {}
+    run_connected_distribution(lab, 2, handles=world)
+    owner, terms = world["owner"], world["current"]
+    own = {"mode": "controlled_hook", "hook_variant": "style_alternate",
+           "distribution": {"landing_did": world["landing_did"], "landing_pid": world["landing"]["id"], "distribution_id": world["binding"]["id"]}}
+    foreign_terms = {k: v for k, v in world["foreign_terms"].items() if k.startswith("expected_")}
+
+    def edit(run, block, actor=owner, expected=terms):
+        return api.post(world["base"] + "/workforce/runs/" + run + "/storyboard-edition", headers=actor["headers"], json=expected | block)
+
+    # Another storyboard of the other customer of the same tenant names this landing and this distribution.
+    refused = [("other_storyboard", edit(world["foreign_run"], own, expected=foreign_terms))]
+    # The run's own storyboard names a landing document of another scope, or a landing package or a distribution that exists nowhere
+    # (identifiers shaped like real ones, so that the refusal comes from the lookup and not from the request validation).
+    for field, value in (("landing_did", world["foreign_document"]), ("landing_pid", str(uuid4())), ("distribution_id", str(uuid4()))):
+        refused.append((field, edit(world["rid"], own | {"distribution": own["distribution"] | {field: value}})))
+    # A user of another tenant and a user of the other customer name the run's own block.
+    refused += [("foreign_tenant", edit(world["rid"], own, actor=lab.y)), ("other_customer", edit(world["rid"], own, actor=lab.cases[1][2]))]
+    assert [response.status_code for _, response in refused] == [404] * len(refused), {name: response.text for name, response in refused}
+    form = world["form"] | {"request_id": uuid4().hex, "visit_id": sha256(b"no such visit").hexdigest()}
+    unknown_visit = api.post(world["dist"] + "/submissions", headers=owner["headers"], json=form)
+    assert unknown_visit.status_code == 409, unknown_visit.text
+    # Positive control: the terms current before every refusal still hold, so no refused request changed the storyboard.
+    changed = accepted(edit(world["rid"], own))
+    assert changed["receipt"]["baseline_revision"] == terms["expected_qa_revision"]
+    assert changed["receipt"]["edits"]["distribution"] == own["distribution"]
