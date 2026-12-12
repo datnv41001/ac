@@ -137,3 +137,5 @@ Bài học do chính vòng tự động ghi lại sau khi trả giá bằng th�
 
 95. Trước khi so hai danh sách, khẳng định chúng không rỗng: với fixture `pool`, một tuyến chỉ là ứng viên khi worker của nó thăm dò (`take()`) trong vòng mười giây, nên `Lab.drain()` ở lần đầu của một lab mới không điều phối gì; thăm dò trước rồi mới drain, và khẳng định tên các yêu cầu đã ghi.
 96. Bộ mặc định đỏ ở chỗ lượt này không đụng tới thì không chạy lại để lấy xanh: tái lập điều kiện ranh giới bằng một phép thử hồi quy tất định (ở đây đặt mốc sửa của tệp khóa đi trước đồng hồ), sửa gốc, rồi chạy lại toàn bộ bộ và ghi cả lần đỏ.
+
+97. Trước khi tra một bảng cho vai khách, đọc chính sách đọc của bảng đó trên PostgreSQL: `brands` chỉ cho nhân viên, nên một tra cứu đạt ở SQLite trả rỗng ở lab. Và không đọc lại dòng sau `commit`: chữ ký của phiên gắn với giao dịch, nên câu trả lời phải được dựng trong giao dịch đã ghi.
