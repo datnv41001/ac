@@ -82,3 +82,5 @@ Bài học do chính vòng tự động ghi lại sau khi trả giá bằng th�
 
 65. Trước khi ghi «đỏ ở đột biến», hãy chạy đột biến hẹp trước. Nếu không đỏ, tìm đúng lớp thứ hai bằng một phép chẩn đoán in mã trả về dưới đột biến (tệp tạm, xóa ngay sau khi dùng), rồi chọn một kiểm tra do thân yêu cầu điều khiển và nằm giữa hai lớp làm quan sát phân biệt; kiểm tra đứng sau tầng thứ hai không phân biệt được. Đã gặp ở lượt 32 (digest sai) và lượt 34 (claim trùng).
 66. Một script lấy số liệu phải được kiểm bằng cách in số nó đếm trước khi dùng: ở lượt 34 biến `end` của vòng lặp ghi đè mốc commit cùng tên nên script báo 0 commit trong khi `git rev-list --count` báo 15; lần rà 32 in «21 phút» thay vì «21,9 phút». So sánh với một con số biết trước trước khi ghi vào review.
+
+67. Sau khi chạy đột biến, đọc xem phép thử đỏ ở dòng nào trước khi ghi «đỏ ở đột biến». Một đột biến đối xứng (đổi `==` thành `!=` ở phép so sánh mã) có thể chỉ làm đỏ dòng đối chứng dương, còn dòng từ chối vẫn nhận đúng mã từ chối: khi đó phép thử âm chưa tự bắt được lỗi. Chọn đột biến mô tả đúng lỗi cần chặn (ví dụ: mã không khớp thì rơi về bản ghi bất kỳ) và yêu cầu nó làm đỏ ở chính dòng từ chối.
