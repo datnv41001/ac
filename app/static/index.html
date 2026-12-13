@@ -22,6 +22,8 @@
   <script src="/static/campaign-role-desk.js" defer></script>
   <link rel="stylesheet" href="/static/support-desk.css">
   <script src="/static/support-desk.js" defer></script>
+  <link rel="stylesheet" href="/static/commercial-desk.css">
+  <script src="/static/commercial-desk.js" defer></script>
   <script src="/static/catalog.js" defer></script>
   <script src="/static/marketing-brief.js" defer></script>
   <script src="/static/knowledge.js" defer></script>
@@ -54,6 +56,7 @@
         <a href="#/workforce" data-route="workforce" class="nav workforce-nav" aria-label="Đội ngũ AI" title="Đội ngũ AI"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#team"/></svg><span>Đội ngũ AI</span></a>
         <a href="#/reviews" data-route="reviews" class="nav review-nav" aria-label="Phê duyệt" title="Phê duyệt"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#review"/></svg><span>Phê duyệt</span></a>
         <a href="#/support" data-route="support" class="nav support-nav" aria-label="Hỗ trợ và sự cố" title="Hỗ trợ và sự cố"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#support"/></svg><span>Hỗ trợ và sự cố</span></a>
+        <a href="#/commercial" data-route="commercial" class="nav commercial-nav" aria-label="Hợp đồng phạm vi công việc" title="Hợp đồng phạm vi công việc"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#contract"/></svg><span>Hợp đồng phạm vi công việc</span></a>
         <a href="#/deliverables" data-route="deliverables" class="nav staff-nav" aria-label="Bản giao" title="Bản giao"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#delivery"/></svg><span>Bản giao</span></a>
         <a href="#/operations" data-route="operations" class="nav operations-nav" aria-label="Điều hành agency" title="Điều hành agency"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#finance"/></svg><span>Điều hành agency</span></a>
         <a href="#/settings" data-route="settings" class="nav settings-nav" aria-label="Thiết lập nghiệp vụ" title="Thiết lập nghiệp vụ"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#settings"/></svg><span>Thiết lập nghiệp vụ</span></a>
@@ -164,6 +167,16 @@
           </details>
           <p id="support-notice" role="status" aria-live="polite"></p>
           <div id="support-list"></div>
+        </section>
+        <section id="commercial-desk" data-screen="commercial" class="panel" aria-labelledby="commercial-title" hidden>
+          <h2 id="commercial-title">Hợp đồng phạm vi công việc</h2>
+          <p>Mỗi hợp đồng có các bản đánh số. Khách ký đúng bản đã đọc; agency đổi giá hoặc phạm vi thì lập bản mới và bản cũ hết hiệu lực.</p>
+          <details id="commercial-new">
+            <summary>Lập hợp đồng mới</summary>
+            <form id="commercial-form"></form>
+          </details>
+          <p id="commercial-notice" role="status" aria-live="polite"></p>
+          <div id="commercial-list"></div>
         </section>
         <div data-screen="settings" class="section-head"><h2>Thiết lập nghiệp vụ</h2></div>
         <div id="workspace-forms" data-screen="settings" class="settings-layout">

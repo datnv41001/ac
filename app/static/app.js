@@ -84,6 +84,7 @@
   },(campaign,area)=>screens.context(campaign.brand_id,campaign.id,true,area));
   const campaignDesk = createCampaignRoleDesk(api);
   const supportDesk = createSupportDesk(api);
+  const commercialDesk = createCommercialDesk(api);
   function restoreCampaignPlan(params,focus=false) {
     const campaign=state.campaigns.find(c=>c.id===params.get('campaign') &&
       (!params.get('brand') || c.brand_id===params.get('brand')));
@@ -406,6 +407,7 @@
     if(document.body.dataset.screen==='campaigns')restoreCampaignPlan(screens.params());
     campaignDesk.scope(state.tenantId,state.role,state.campaigns,state.userId);
     supportDesk.scope(state.tenantId,state.role,state.readOnly ? [] : state.clients,state.userId);
+    commercialDesk.scope(state.tenantId,state.role,state.readOnly ? [] : state.clients,state.userId);
     const campaignStatus = {draft:'Nháp', planned:'Đã lập kế hoạch', active:'Đang triển khai', completed:'Hoàn tất'};
     $('campaigns-list').innerHTML = state.campaigns.length ? state.campaigns.map(c=>{
       const query=new URLSearchParams({brand:c.brand_id,campaign:c.id});
