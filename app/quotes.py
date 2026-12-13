@@ -292,12 +292,13 @@ def create_quote(tenant_id: str, body: NewQuote, user: User = Depends(current_us
                   line_version=1, total_minor=total, digest="", author_id=user.id, request_key=body.request_key, request_digest=fingerprint, created_at=now, updated_at=now)
     quote.digest = terms_digest({"tenant_id": tenant_id, "client_id": client.id}, body, rows)
     # The quote stands before its lines: the database itself checks that a line belongs to the current version of a draft.
-    db.add(quote)
-    db.flush()
-    for row in rows:
-        row.quote_id, row.version = quote.id, quote.line_version
-    db.add_all(rows)
+    # Both writes stand in the block that catches a lost race: the key of a request can arrive twice between the lookup and the write.
     try:
+        db.add(quote)
+        db.flush()
+        for row in rows:
+            row.quote_id, row.version = quote.id, quote.line_version
+        db.add_all(rows)
         db.flush()
     except IntegrityError:
         db.rollback()

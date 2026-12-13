@@ -9,11 +9,12 @@ from uuid import uuid4
 import psycopg
 import pytest
 from agency_fixtures import account, create, invite_member
-from sqlalchemy import create_engine, select, text
+from sqlalchemy import create_engine, event, select, text
 from sqlalchemy.exc import DBAPIError
 from sqlalchemy.orm import Session
 from sqlalchemy.pool import NullPool
 
+from app import quotes
 from app.access import set_context
 from app.database import engine, get_db, prepare_database
 from app.main import app
@@ -354,6 +355,113 @@ def test_every_staff_write_leaves_one_audit_event_and_a_client_order_leaves_none
     second = create(api, root + "/quotes", editor, quote_for(client_a, landing, form, title="Autumn campaign"))
     assert api.post(root + "/quotes/" + second["id"] + "/withdraw", headers=owner["headers"]).status_code == 200
     assert audit_of(second["id"]) == [("commercial.quote_created", editor["id"]), ("commercial.quote_withdrawn", owner["id"])]
+
+
+RAW_SERVICE = """INSERT INTO service_items (id, tenant_id, name, description, unit, unit_price_minor, currency, active, author_id, request_key, request_digest, created_at, updated_at)
+                 VALUES (:id, :tenant, 'Written outside the API', 'rival', 'page', 100, 'VND', true, :actor, :key, :fingerprint, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)"""
+RAW_QUOTE = """INSERT INTO quotes (id, tenant_id, client_id, title, cover_note, currency, state, line_version, total_minor, digest, author_id, request_key, request_digest,
+                                 created_at, updated_at)
+               VALUES (:id, :tenant, :client, 'Written outside the API', 'rival', 'VND', 'draft', 1, 100, :fingerprint, :actor, :key, :fingerprint, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)"""
+SPACES = "0" * 64
+
+
+def rival_write(bind, statement, who, tenant, **values):
+    """A write outside the API, in the name of `who`, through another connection, committed before the request goes on."""
+    with Session(bind) as db:
+        set_context(db, actor=who["id"], tenant=tenant)
+        sign_actor(db, who["id"])
+        db.execute(text(statement), {"id": str(uuid4()), "tenant": tenant, "actor": who["id"], **values})
+        db.commit()
+
+
+def test_a_rival_write_between_the_read_and_the_write_is_answered_409_and_keeps_nothing(api, agency, monkeypatch):
+    """Every write path that can lose a race answers 409 and keeps nothing of the losing request. The rival is written by another
+    connection between the lookup and the write of the request (the clock is read exactly there): a catalog entry and a quote that
+    carry the same request key, an order on the same quote, a decline that comes first. The change of a catalog entry has no rival
+    that reaches its branch (the request model already asks for all the table checks), so that one branch is forced by a single
+    database failure injected at the flush."""
+    owner, base, ((alice, a), (_, _)) = agency
+    editor = staff(api, base, owner, "Editor", "editor")
+    root, client_a, tenant = base + PATH, next(iter(a["clients"])), owner["tenant"]
+    landing, form, _ = catalog(api, base, owner)
+    bind = bind_of()
+    real_clock, rivals = quotes.clock, []
+
+    def clock_with_rival(db):
+        answer = real_clock(db)
+        if rivals:
+            rivals.pop()()
+        return answer
+
+    monkeypatch.setattr(quotes, "clock", clock_with_rival)
+    # the catalog: the same request key arrives twice at once; the first one is the entry
+    body = service(name="Copywriting")
+    rivals.append(lambda: rival_write(bind, RAW_SERVICE, owner, tenant, key=body["request_key"], fingerprint=SPACES))
+    refused(api.post(root + "/service-items", headers=owner["headers"], json=body), 409, "already recorded")
+    assert rivals == [] and count("request_key", "service_items", body["request_key"]) == 1
+    kept = scalar("SELECT id FROM service_items WHERE request_key=:value", body["request_key"])
+    assert scalar("SELECT name FROM service_items WHERE id=:value", kept) == "Written outside the API" and audit_of(kept) == []
+    # the quote: the same request key arrives twice at once; the first one is the quote
+    body = quote_for(client_a, landing, form)
+    rivals.append(lambda: rival_write(bind, RAW_QUOTE, editor, tenant, client=client_a, key=body["request_key"], fingerprint=SPACES))
+    refused(api.post(root + "/quotes", headers=editor["headers"], json=body), 409, "already recorded")
+    assert rivals == [] and count("request_key", "quotes", body["request_key"]) == 1
+    kept = scalar("SELECT id FROM quotes WHERE request_key=:value", body["request_key"])
+    assert scalar("SELECT title FROM quotes WHERE id=:value", kept) == "Written outside the API" and audit_of(kept) == [] and count("quote_id", "quote_lines", kept) == 0
+    # the order: another order reaches the sent quote first
+    mine = create(api, root + "/quotes", editor, quote_for(client_a, landing, form))
+    sent = api.post(root + "/quotes/" + mine["id"] + "/send", headers=editor["headers"]).json()
+    rivals.append(lambda: rival_write(bind, RAW_ORDER, alice, tenant, quote=mine["id"], digest=sent["digest"]))
+    refused(api.post(root + "/quotes/" + mine["id"] + "/orders", headers=alice["headers"], json={"digest": sent["digest"]}), 409, "already carries its order")
+    assert rivals == [] and count("quote_id", "orders", mine["id"]) == 1 and state_of(mine["id"]) == "sent"
+    assert audit_of(scalar("SELECT id FROM orders WHERE quote_id=:value", mine["id"])) == []
+    # the decline: the quote was declined by a request that came first
+    second = create(api, root + "/quotes", editor, quote_for(client_a, landing, form))
+    api.post(root + "/quotes/" + second["id"] + "/send", headers=editor["headers"])
+    rivals.append(lambda: rival_write(bind, DECLINE, alice, tenant, quote=second["id"]))
+    refused(api.post(root + "/quotes/" + second["id"] + "/decline", headers=alice["headers"]), 409, "read it again")
+    assert rivals == [] and state_of(second["id"]) == "declined"
+    # the catalog entry: one database failure injected at the flush
+    armed = []
+
+    def fail_once(session, flush_context, instances):
+        if armed:
+            armed.pop()
+            raise DBAPIError("UPDATE service_items", {}, RuntimeError("injected: the database refused the change"))
+
+    event.listen(Session, "before_flush", fail_once)
+    try:
+        armed.append(True)
+        response = api.put(root + "/service-items/" + landing, headers=owner["headers"], json=entry(name="Renamed"))
+    finally:
+        event.remove(Session, "before_flush", fail_once)
+    refused(response, 422, "cannot be changed")
+    assert armed == [] and scalar("SELECT name FROM service_items WHERE id=:value", landing) == "Landing page design"
+
+
+def test_a_value_of_spaces_alone_is_an_invalid_body(api, agency):
+    """The request models ask for as much as the database checks: a name, a unit, a title or an order reference made of spaces
+    alone is refused as an invalid body (422) before the database sees it, and nothing changes."""
+    owner, base, ((alice, a), (_, _)) = agency
+    editor = staff(api, base, owner, "Editor", "editor")
+    root, client_a = base + PATH, next(iter(a["clients"]))
+    landing, form, _ = catalog(api, base, owner)
+
+    def invalid(response, field):
+        assert response.status_code == 422, (response.status_code, response.text)
+        assert field in response.text, response.text
+
+    invalid(api.post(root + "/service-items", headers=owner["headers"], json=service(name="   ")), "name")
+    invalid(api.post(root + "/service-items", headers=owner["headers"], json=service(unit="\t")), "unit")
+    invalid(api.put(root + "/service-items/" + landing, headers=owner["headers"], json=entry(name=" ")), "name")
+    invalid(api.post(root + "/quotes", headers=editor["headers"], json=quote_for(client_a, landing, form, title="  ")), "title")
+    mine = create(api, root + "/quotes", editor, quote_for(client_a, landing, form))
+    invalid(api.put(root + "/quotes/" + mine["id"], headers=owner["headers"],
+                    json={"base_digest": mine["digest"], "title": " ", "cover_note": "Two pages", "currency": "VND", "lines": quote_for(client_a, landing, form)["lines"]}), "title")
+    sent = api.post(root + "/quotes/" + mine["id"] + "/send", headers=editor["headers"]).json()
+    invalid(api.post(root + "/quotes/" + mine["id"] + "/orders", headers=alice["headers"], json={"digest": sent["digest"], "po_reference": "   "}), "po_reference")
+    assert count("quote_id", "orders", mine["id"]) == 0 and state_of(mine["id"]) == "sent" and scalar("SELECT title FROM quotes WHERE id=:value", mine["id"]) == "Spring launch"
+    assert scalar("SELECT name FROM service_items WHERE id=:value", landing) == "Landing page design" and count("name", "service_items", "   ") == 0
 
 
 class SameConnection:

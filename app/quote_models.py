@@ -136,6 +136,10 @@ GUARDS = (
         AND NOT ((OLD.state = 'draft' AND NEW.state IN ('sent','withdrawn'))
                  OR (OLD.state = 'sent' AND NEW.state IN ('withdrawn','ordered','declined')))
        BEGIN SELECT RAISE(ABORT,'This change of state is not allowed here'); END""",
+    """CREATE TRIGGER IF NOT EXISTS quote_closed_kept BEFORE UPDATE OF closed_at, sent_at ON quotes
+       WHEN OLD.state IN ('ordered','declined','withdrawn')
+        AND (NEW.closed_at IS NOT OLD.closed_at OR NEW.sent_at IS NOT OLD.sent_at)
+       BEGIN SELECT RAISE(ABORT,'A closed quote is not changed again'); END""",
     """CREATE TRIGGER IF NOT EXISTS quote_line_current BEFORE INSERT ON quote_lines
        WHEN NOT EXISTS (SELECT 1 FROM quotes q WHERE q.tenant_id=NEW.tenant_id AND q.id=NEW.quote_id AND q.state='draft' AND q.line_version=NEW.version)
        BEGIN SELECT RAISE(ABORT,'A line belongs to the current version of a draft quote'); END""",
