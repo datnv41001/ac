@@ -38,6 +38,7 @@ from .business_workspace import router as workspace_router
 from .marketing_catalog import router as catalog_router
 from .company_objectives import router as objective_router
 from .support_desk import router as support_router
+from .support_ops import router as support_ops_router
 from .webhooks import manage as webhook_manage_router
 from .webhooks import receiver as webhook_receive_router
 from .identity import MailboxConfigurationError, issue, router as identity_router, verify_email
@@ -95,6 +96,7 @@ app.include_router(campaign_role_router)
 app.include_router(production_studios_router)
 app.include_router(storyboard_distribution_router)
 app.include_router(support_router)
+app.include_router(support_ops_router)
 app.include_router(commercial_router)
 app.include_router(quotes_router)
 app.include_router(contracts_router)

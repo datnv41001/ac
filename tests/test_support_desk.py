@@ -300,8 +300,8 @@ def test_startup_refuses_a_partial_support_desk_line():
         with admin.connect() as owner:
             assert owner.scalar(text("SELECT current_database()")).startswith("amc_test")
             assert support_installed(owner)
-            for statement in ("DROP TABLE amc_acl.support_versions", "UPDATE amc_acl.support_versions SET version = 2",
-                              "INSERT INTO amc_acl.support_versions VALUES (2)"):
+            for statement in ("DROP TABLE amc_acl.support_versions", "DELETE FROM amc_acl.support_versions WHERE version = 2",
+                              "INSERT INTO amc_acl.support_versions VALUES (3)"):
                 owner.rollback()
                 owner.begin()
                 owner.execute(text(statement))

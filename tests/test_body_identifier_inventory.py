@@ -204,6 +204,12 @@ PINNED = {
     "POST /api/tenants/{tenant_id}/support/incidents/{incident_id}/owner": (
         "owner_id",
     ),
+    "POST /api/tenants/{tenant_id}/support/tickets": (
+        "client_id",
+    ),
+    "POST /api/tenants/{tenant_id}/support/tickets/{ticket_id}/assign": (
+        "assignee_id",
+    ),
     "POST /api/tenants/{tenant_id}/workforce/briefs": (
         "campaign_id",
         "recipient_id",
