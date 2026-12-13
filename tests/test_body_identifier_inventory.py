@@ -175,6 +175,10 @@ PINNED = {
     "POST /api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/visits": (
         "request_id",
     ),
+    "POST /api/tenants/{tenant_id}/influence/briefs": (
+        "brand_id",
+        "client_id",
+    ),
     "POST /api/tenants/{tenant_id}/invitations": (
         "brand_id",
         "campaign_id",

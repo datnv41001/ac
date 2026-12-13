@@ -29,6 +29,7 @@ from .campaign_operations import router as campaign_operations_router
 from .campaign_role_desk import router as campaign_role_router
 from .commercial import router as commercial_router
 from .billing import router as billing_router
+from .influence import router as influence_router
 from .production_studios import router as production_studios_router
 from .storyboard_distribution import router as storyboard_distribution_router
 from .business_workspace import router as workspace_router
@@ -92,6 +93,7 @@ app.include_router(storyboard_distribution_router)
 app.include_router(support_router)
 app.include_router(commercial_router)
 app.include_router(billing_router)
+app.include_router(influence_router)
 app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
 
 

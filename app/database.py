@@ -183,6 +183,10 @@ def prepare_database(bind, *, verify_identity=True):
         from migrations.billing_contract import billing_installed
         if not billing_installed(conn):
             raise RuntimeError("Run the migration publisher to install the billing module")
+        # The influence module keeps its own version table; a partial install must not start.
+        from migrations.influence_contract import influence_installed
+        if not influence_installed(conn):
+            raise RuntimeError("Run the migration publisher to install the influence module")
         if not verify_identity:
             return
         from .access import set_context
