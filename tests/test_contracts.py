@@ -369,7 +369,7 @@ def test_startup_refuses_a_partial_quotes_v3_line():
         with admin.connect() as owner:
             assert owner.scalar(text("SELECT current_database()")).startswith("amc_test")
             assert quotes_installed(owner)
-            for stmt in ("DROP TABLE amc_acl.quote_versions", "DELETE FROM amc_acl.quote_versions WHERE version = 3", "INSERT INTO amc_acl.quote_versions VALUES (4)"):
+            for stmt in ("DROP TABLE amc_acl.quote_versions", "DELETE FROM amc_acl.quote_versions WHERE version = 4", "INSERT INTO amc_acl.quote_versions VALUES (5)"):
                 owner.rollback()
                 owner.begin()
                 owner.execute(text(stmt))

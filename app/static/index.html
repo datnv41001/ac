@@ -26,6 +26,8 @@
   <script src="/static/commercial-desk.js" defer></script>
   <link rel="stylesheet" href="/static/quote-desk.css">
   <script src="/static/quote-desk.js" defer></script>
+  <link rel="stylesheet" href="/static/contract-desk.css">
+  <script src="/static/contract-desk.js" defer></script>
   <link rel="stylesheet" href="/static/billing-desk.css">
   <script src="/static/billing-desk.js" defer></script>
   <link rel="stylesheet" href="/static/influence-desk.css">
@@ -66,6 +68,7 @@
         <a href="#/support" data-route="support" class="nav support-nav" aria-label="Hỗ trợ và sự cố" title="Hỗ trợ và sự cố"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#support"/></svg><span>Hỗ trợ và sự cố</span></a>
         <a href="#/commercial" data-route="commercial" class="nav commercial-nav" aria-label="Hợp đồng phạm vi công việc" title="Hợp đồng phạm vi công việc"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#contract"/></svg><span>Hợp đồng phạm vi công việc</span></a>
         <a href="#/quotes" data-route="quotes" class="nav quotes-nav" aria-label="Biểu giá và báo giá" title="Biểu giá và báo giá"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#quotes"/></svg><span>Biểu giá và báo giá</span></a>
+        <a href="#/contracts" data-route="contracts" class="nav contracts-nav" aria-label="Hợp đồng và phụ lục" title="Hợp đồng và phụ lục"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#contracts"/></svg><span>Hợp đồng và phụ lục</span></a>
         <a href="#/billing" data-route="billing" class="nav billing-nav" aria-label="Thuê bao và mức dùng" title="Thuê bao và mức dùng"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#billing"/></svg><span>Thuê bao và mức dùng</span></a>
         <a href="#/influence" data-route="influence" class="nav influence-nav" aria-label="Brief truyền thông và quyền duyệt" title="Brief truyền thông và quyền duyệt"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#influence"/></svg><span>Brief truyền thông và quyền duyệt</span></a>
         <a href="#/webhooks" data-route="webhooks" class="nav staff-nav" aria-label="Điểm nhận webhook và sự kiện" title="Điểm nhận webhook và sự kiện"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#webhooks"/></svg><span>Điểm nhận webhook và sự kiện</span></a>
@@ -215,6 +218,19 @@
               <div id="quote-list"></div>
             </section>
           </div>
+        </section>
+        <section id="contract-desk" data-screen="contracts" class="panel" aria-labelledby="contract-title" hidden>
+          <div class="contract-head">
+            <h2 id="contract-title">Hợp đồng và phụ lục</h2>
+            <button type="button" id="contract-reload">Đọc lại</button>
+          </div>
+          <p>Nhân viên lập hợp đồng từ SOW đã ký, gửi khách ký theo mã bản (digest), thêm phụ lục đánh số ghép vào bản in tất định hoặc chấm dứt hợp đồng. Khách chỉ thấy hợp đồng đã gửi của mình.</p>
+          <details id="contract-new">
+            <summary>Lập hợp đồng từ SOW đã ký</summary>
+            <form id="contract-form"></form>
+          </details>
+          <p id="contract-notice" role="status" aria-live="polite"></p>
+          <div id="contract-list"></div>
         </section>
         <section id="billing-desk" data-screen="billing" class="panel" aria-labelledby="billing-title" hidden>
           <h2 id="billing-title">Thuê bao và mức dùng</h2>

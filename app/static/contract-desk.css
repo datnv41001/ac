@@ -1,0 +1,21 @@
+/* Commercial contracts and annexes (AD-58, part two): single-column responsive tracks down to 390 px without
+   horizontal overflow; every digest, annex item and printable preview wraps cleanly inside its container. */
+#contract-desk{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
+.contract-head{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between}
+.contract-head h2{margin:0}
+#contract-new form,.contract-edit form,.contract-sign,.contract-terminate form,.contract-annex-new form,.annex-sign,.annex-withdraw form{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem;max-width:46rem}
+#contract-new form button,.contract-edit form button,.contract-sign button,.contract-terminate form button,.contract-annex-new form button,.annex-sign button,.annex-withdraw form button{justify-self:start}
+#contract-list{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
+.contract-card{display:grid;grid-template-columns:minmax(0,1fr);gap:.4rem;min-width:0}
+.contract-card h3,.contract-card h4{margin:0;overflow-wrap:anywhere}
+.contract-card p{margin:.15rem 0;overflow-wrap:anywhere}
+.contract-total{font-weight:650}
+.contract-digest{font-family:ui-monospace,Consolas,monospace;font-size:.86rem;overflow-wrap:anywhere}
+.contract-actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-top:.3rem}
+.contract-checkbox{display:flex;gap:.5rem;align-items:flex-start;font-weight:400}
+.contract-checkbox input[type=checkbox]{width:auto;margin-top:.2rem;flex:0 0 auto}
+.contract-annexes{display:grid;grid-template-columns:minmax(0,1fr);gap:.55rem;margin-top:.5rem;padding-top:.6rem;border-top:1px solid var(--border);min-width:0}
+.contract-annex-item{display:grid;grid-template-columns:minmax(0,1fr);gap:.3rem;padding:.6rem;border:1px solid var(--border);border-radius:var(--radius);min-width:0}
+.contract-printable{margin:.35rem 0 0;padding:.75rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--layer);color:var(--ink);font-family:ui-monospace,Consolas,monospace;font-size:.84rem;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;overflow-x:auto}
+#contract-desk summary{cursor:pointer}
+#contract-desk input:not([type=checkbox]),#contract-desk textarea,#contract-desk select{max-width:100%;min-width:0}

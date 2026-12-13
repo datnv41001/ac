@@ -316,8 +316,11 @@ def test_only_this_tenant_and_this_client_see_change_send_or_order_a_quote(api, 
     assert raw(bind, RAW_ORDER, alice, owner["tenant"], open_quote["id"], digest, alice["id"]) is None
     assert count("quote_id", "orders", open_quote["id"]) == 1
     # A raw change of a sent quote is refused for staff even where the policy lets staff write; the contact of another client
-    # reaches no row and changes nothing; a second decline of the same quote is refused; an order takes no change at all.
+    # reaches no row and changes nothing; a second decline of the same quote is refused; an illegal state reversal (ordered -> draft)
+    # hits wanted='nobody' and is refused (42501); an order takes no change at all.
     assert raw(bind, TITLE, editor, owner["tenant"], mine["id"], mine["digest"], editor["id"]) == "55000"
+    assert raw(bind, "UPDATE quotes SET state='draft', updated_at=now() WHERE id=:quote", editor, owner["tenant"], mine["id"], mine["digest"], editor["id"]) == "42501"
+    assert state_of(mine["id"]) == "ordered"
     assert raw(bind, DECLINE, bob, owner["tenant"], open_quote["id"], digest, bob["id"]) is None and state_of(open_quote["id"]) == "sent"
     assert raw(bind, DECLINE, bob, owner["tenant"], theirs["id"], theirs["digest"], bob["id"]) is None and state_of(theirs["id"]) == "declined"
     assert raw(bind, DECLINE, bob, owner["tenant"], theirs["id"], theirs["digest"], bob["id"]) == "55000"
@@ -515,7 +518,7 @@ def test_startup_refuses_a_partial_quotes_line():
         with admin.connect() as owner:
             assert owner.scalar(text("SELECT current_database()")).startswith("amc_test")
             assert quotes_installed(owner)
-            for statement in ("DROP TABLE amc_acl.quote_versions", "DELETE FROM amc_acl.quote_versions WHERE version = 3", "INSERT INTO amc_acl.quote_versions VALUES (4)"):
+            for statement in ("DROP TABLE amc_acl.quote_versions", "DELETE FROM amc_acl.quote_versions WHERE version = 4", "INSERT INTO amc_acl.quote_versions VALUES (5)"):
                 owner.rollback()
                 owner.begin()
                 owner.execute(text(statement))

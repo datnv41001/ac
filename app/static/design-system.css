@@ -78,9 +78,9 @@ summary{cursor:pointer;color:var(--ink);padding:9px 0;font-weight:650}
 .top-tools select{width:auto;font-size:.83rem;margin:0;min-height:38px}
 .top-pill{max-width:34ch;color:var(--ink);border:1px solid var(--border);background:var(--paper);font-size:.78rem;border-radius:24px;padding:8px 14px;line-height:1.25}
 #menu-toggle,#menu-close,#nav-backdrop{display:none}
-.staff-nav,.workforce-nav,.review-nav,.settings-nav,.account-nav,.support-nav,.commercial-nav,.quotes-nav,.billing-nav,.influence-nav{display:none}
-body[data-access=staff] :is(.staff-nav,.workforce-nav,.review-nav,.settings-nav,.account-nav,.support-nav,.commercial-nav,.quotes-nav,.billing-nav,.influence-nav),
-body[data-access=portal] :is(.review-nav,.account-nav,.support-nav,.commercial-nav,.quotes-nav,.influence-nav),body[data-access=account] .account-nav{display:flex}
+.staff-nav,.workforce-nav,.review-nav,.settings-nav,.account-nav,.support-nav,.commercial-nav,.quotes-nav,.contracts-nav,.billing-nav,.influence-nav{display:none}
+body[data-access=staff] :is(.staff-nav,.workforce-nav,.review-nav,.settings-nav,.account-nav,.support-nav,.commercial-nav,.quotes-nav,.contracts-nav,.billing-nav,.influence-nav),
+body[data-access=portal] :is(.review-nav,.account-nav,.support-nav,.commercial-nav,.quotes-nav,.contracts-nav,.influence-nav),body[data-access=account] .account-nav{display:flex}
 body[data-access] .guest-nav,body[data-role=viewer] .settings-nav{display:none}
 .invitation-entry .shell{display:block}.invitation-entry #menu-toggle,.invitation-entry #workspace-sidebar{display:none}
 #notice:not(:empty),#knowledge-status:not(:empty){padding:10px 14px;border:1px solid var(--border);background:var(--layer);color:var(--ink);border-radius:8px}

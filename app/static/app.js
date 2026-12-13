@@ -89,6 +89,7 @@
     commercialDesk.scope(state.tenantId, state.role, state.readOnly ? [] : state.clients, state.userId);
     screens.navigate('commercial');
   });
+  const contractDesk = createContractDesk(api);
   const billingDesk = createBillingDesk(api);
   const influenceDesk = createInfluenceDesk(api);
   const webhookDesk = createWebhookDesk(api);
@@ -416,6 +417,7 @@
     supportDesk.scope(state.tenantId,state.role,state.readOnly ? [] : state.clients,state.userId);
     commercialDesk.scope(state.tenantId,state.role,state.readOnly ? [] : state.clients,state.userId);
     quoteDesk.scope(state.tenantId,state.role,state.readOnly ? [] : state.clients,state.userId);
+    contractDesk.scope(state.tenantId,state.role,state.readOnly ? [] : state.clients,state.userId);
     billingDesk.scope(state.tenantId,state.role,state.userId);
     influenceDesk.scope(state.tenantId,state.role,state.readOnly ? [] : state.clients,state.userId,state.readOnly ? [] : state.brands);
     webhookDesk.scope(state.tenantId,state.role,state.userId);
