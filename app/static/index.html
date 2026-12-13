@@ -28,6 +28,8 @@
   <script src="/static/billing-desk.js" defer></script>
   <link rel="stylesheet" href="/static/influence-desk.css">
   <script src="/static/influence-desk.js" defer></script>
+  <link rel="stylesheet" href="/static/webhook-desk.css">
+  <script src="/static/webhook-desk.js" defer></script>
   <script src="/static/catalog.js" defer></script>
   <script src="/static/marketing-brief.js" defer></script>
   <script src="/static/knowledge.js" defer></script>
@@ -63,6 +65,7 @@
         <a href="#/commercial" data-route="commercial" class="nav commercial-nav" aria-label="Hợp đồng phạm vi công việc" title="Hợp đồng phạm vi công việc"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#contract"/></svg><span>Hợp đồng phạm vi công việc</span></a>
         <a href="#/billing" data-route="billing" class="nav billing-nav" aria-label="Thuê bao và mức dùng" title="Thuê bao và mức dùng"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#billing"/></svg><span>Thuê bao và mức dùng</span></a>
         <a href="#/influence" data-route="influence" class="nav influence-nav" aria-label="Brief truyền thông và quyền duyệt" title="Brief truyền thông và quyền duyệt"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#influence"/></svg><span>Brief truyền thông và quyền duyệt</span></a>
+        <a href="#/webhooks" data-route="webhooks" class="nav staff-nav" aria-label="Điểm nhận webhook và sự kiện" title="Điểm nhận webhook và sự kiện"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#webhooks"/></svg><span>Điểm nhận webhook và sự kiện</span></a>
         <a href="#/deliverables" data-route="deliverables" class="nav staff-nav" aria-label="Bản giao" title="Bản giao"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#delivery"/></svg><span>Bản giao</span></a>
         <a href="#/operations" data-route="operations" class="nav operations-nav" aria-label="Điều hành agency" title="Điều hành agency"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#finance"/></svg><span>Điều hành agency</span></a>
         <a href="#/settings" data-route="settings" class="nav settings-nav" aria-label="Thiết lập nghiệp vụ" title="Thiết lập nghiệp vụ"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#settings"/></svg><span>Thiết lập nghiệp vụ</span></a>
@@ -200,6 +203,29 @@
           </details>
           <p id="influence-notice" role="status" aria-live="polite"></p>
           <div id="influence-list"></div>
+        </section>
+        <section id="webhook-desk" data-screen="webhooks" class="panel" aria-labelledby="webhook-title" hidden>
+          <h2 id="webhook-title">Điểm nhận webhook và sự kiện</h2>
+          <p>Nhà cung cấp báo kết quả về điểm nhận của agency. Mỗi sự kiện có chữ ký được ghi đúng một lần kèm một hiệu ứng; gửi lại hoặc gửi hỏng không làm số tiền, số bài đăng, số thư hay số hóa đơn tăng hai lần.</p>
+          <details id="webhook-new">
+            <summary>Lập điểm nhận</summary>
+            <form id="webhook-form"></form>
+          </details>
+          <div id="webhook-secret" class="panel" role="group" aria-labelledby="webhook-secret-title" hidden></div>
+          <p id="webhook-notice" role="status" aria-live="polite"></p>
+          <div class="webhook-columns">
+            <section class="webhook-column" aria-labelledby="webhook-endpoints-title">
+              <h3 id="webhook-endpoints-title">Điểm nhận</h3>
+              <div id="webhook-list"></div>
+            </section>
+            <section class="webhook-column" aria-labelledby="webhook-events-title">
+              <div class="webhook-column-head">
+                <h3 id="webhook-events-title">Sự kiện đã nhận</h3>
+                <button type="button" id="webhook-reload">Đọc lại</button>
+              </div>
+              <div id="webhook-events"></div>
+            </section>
+          </div>
         </section>
         <div data-screen="settings" class="section-head"><h2>Thiết lập nghiệp vụ</h2></div>
         <div id="workspace-forms" data-screen="settings" class="settings-layout">
