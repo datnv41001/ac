@@ -9,6 +9,8 @@ session that only names an endpoint, and a session without the receiver's proof.
 
 from contextlib import closing, contextmanager
 from collections import Counter
+from datetime import datetime, timezone
+import hashlib
 import hmac
 import json
 import os
@@ -150,6 +152,27 @@ def test_a_signed_webhook_is_recorded_once_and_a_replay_or_a_failure_duplicates_
     assert [item["id"] for item in events if item["kind"] == "post"] != [] and len({item["id"] for item in events}) == 6
 
 
+def test_two_deliveries_with_the_same_clock_value_keep_their_order_of_arrival(api, agency, monkeypatch):
+    """Run 79: the browser journey went red once because two deliveries in a row carried the same stamp and the list fell back
+    to the random id. Clock and ids are pinned here, the later event with the smaller id, so only a stamp that moves past the
+    newest one of its endpoint keeps the order: the list is oldest first and the page reverses it."""
+    owner, base, ((alice, _), (bob, _)) = agency
+    created = create(api, base + PATH + "/endpoints", owner, {"provider": PROVIDER})
+    fixed = datetime(2026, 12, 14, tzinfo=timezone.utc)
+    monkeypatch.setattr(webhooks, "clock", lambda db: fixed)
+    head = uuid4().hex[:16]  # ids that no earlier run left in the lab database
+    ids = [head + "b" * 16, head + "e" * 16, head + "a" * 16, head + "d" * 16]  # the first event, its effect, the second event (the smaller id), its effect
+    written = ids[0], ids[2]
+    monkeypatch.setattr(webhooks, "new_id", lambda: ids.pop(0))
+    for kind in ("spend", "post"):
+        assert deliver(api, event(kind), endpoint=created["id"], secret=created["secret"]).status_code == 201
+    events = api.get(base + PATH + "/events", headers=owner["headers"]).json()
+    assert [item["id"] for item in events] == list(written), events
+    assert [item["kind"] for item in events] == ["spend", "post"], events
+    stamped = [datetime.fromisoformat(item["received_at"]) for item in events]
+    assert fixed <= stamped[0] < stamped[1] and (stamped[1] - stamped[0]).total_seconds() < 1, events
+
+
 def test_only_the_owner_of_the_tenant_manages_endpoints_and_only_staff_read_them(api, agency):
     """Another tenant, a client contact, an editor and an administrator create and revoke nothing and read nothing they may not;
     the owner does, and a staff member reads."""
@@ -264,6 +287,43 @@ def test_raw_sql_records_an_event_only_as_the_signed_receiver_and_one_effect_per
         assert raw(bind, statement, {}, **receiver) == "42501"
     events = api.get(base + PATH + "/events", headers=owner["headers"]).json()
     assert Counter((item["provider_event_id"] == recorded["external"], item["effect"]["subject"] == "campaign-raw") for item in events) == {(False, False): 1, (True, True): 1}
+
+
+def test_a_delivery_that_loses_the_race_to_its_own_twin_gets_the_twin_s_answer_and_records_nothing_more(api, agency, monkeypatch):
+    """Run 79: the branch of two simultaneous deliveries of one event had no test and answered 500 on PostgreSQL — after its
+    rollback it read the endpoint of an expired object, in a transaction that had lost the receiver's proof. The rival is
+    written by another connection between the lookup and the insert (the clock is read exactly there): the same digest gets
+    the answer of the rival, another digest a 409, and the ledger holds the rival's event alone either way. PostgreSQL only:
+    SQLite locks the file instead of deciding by the unique key."""
+    owner, base, _ = agency
+    bind = bind_of()
+    if bind.dialect.name != "postgresql":
+        pytest.skip("The race is decided by the unique key on PostgreSQL; SQLite locks the file instead")
+    created = create(api, base + PATH + "/endpoints", owner, {"provider": PROVIDER})
+    endpoint, tenant = created["id"], owner["tenant"]
+    real_clock, rivals = webhooks.clock, []
+
+    def clock_with_rival(db):
+        answer = real_clock(db)
+        if rivals:
+            rival = rivals.pop()
+            assert raw(bind, RAW_EVENT, rival, actor=webhooks.RECEIVER, tenant=tenant, sign=True, endpoint=endpoint) is None
+            assert raw(bind, RAW_EFFECT, {"id": str(uuid4()), "tenant": tenant, "endpoint": endpoint, "event": rival["id"], "kind": "spend"},
+                       actor=webhooks.RECEIVER, tenant=tenant, sign=True, endpoint=endpoint) is None
+        return answer
+
+    monkeypatch.setattr(webhooks, "clock", clock_with_rival)
+    twins = [event("spend"), event("spend")]
+    for twin, same_digest in zip(twins, (True, False)):
+        digest = hashlib.sha256(json.dumps(twin).encode()).hexdigest()
+        rivals.append({"id": str(uuid4()), "tenant": tenant, "endpoint": endpoint, "provider": PROVIDER, "external": twin["id"],
+                       "digest": digest if same_digest else uuid4().hex + uuid4().hex, "result": '{"kind":"spend","rival":true}'})
+        delivered = deliver(api, twin, endpoint=endpoint, secret=created["secret"])
+        assert rivals == []  # the rival was written between the lookup and the insert
+        assert delivered.status_code == (200 if same_digest else 409), delivered.text
+        assert delivered.json() == ({"kind": "spend", "rival": True} if same_digest else {"detail": "The event id was already used for a different delivery"}), delivered.text
+    events = api.get(base + PATH + "/events", headers=owner["headers"]).json()
+    assert Counter((item["provider_event_id"], item["effect"]["subject"]) for item in events) == Counter((twin["id"], "campaign-raw") for twin in twins), events
 
 
 class SameConnection:

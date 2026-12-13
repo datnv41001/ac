@@ -17,7 +17,7 @@ from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from pydantic import BaseModel, ConfigDict, Field, StrictInt
-from sqlalchemy import select, text
+from sqlalchemy import func, select, text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 from starlette.concurrency import run_in_threadpool
@@ -203,6 +203,7 @@ def accept(db, provider, headers, raw):
     if not endpoint or endpoint.provider != provider or endpoint.revoked_at is not None:
         refused()
     set_context(db, actor=RECEIVER, tenant=endpoint.tenant_id)
+    endpoint_id, tenant_id = endpoint.id, endpoint.tenant_id
     # The signature covers the timestamp and the bytes as delivered, compared in constant time; the window keeps a delivery
     # that was intercepted from being accepted later.
     if not hmac.compare_digest(signature(endpoint.secret, timestamp, raw).encode(), given.encode()):
@@ -224,6 +225,11 @@ def accept(db, provider, headers, raw):
         db.commit()
         return 200, answer
     received_at = clock(db)
+    # Two deliveries in a row can be handed the same instant by the clock, and the lists are ordered by this stamp: an event is
+    # stamped after the newest one of its endpoint, so equal stamps cannot put a later arrival before an earlier one.
+    newest = db.scalar(select(func.max(Received.created_at)).where(Received.endpoint_id == endpoint.id))
+    if newest is not None and received_at <= utc(newest):
+        received_at = utc(newest) + timedelta(microseconds=1)
     event = Received(id=new_id(), tenant_id=endpoint.tenant_id, endpoint_id=endpoint.id, provider=endpoint.provider, provider_event_id=delivery.id, kind=kind,
                      body_digest=digest, first_result=None, created_at=received_at)
     effect = Effect(id=new_id(), tenant_id=endpoint.tenant_id, endpoint_id=endpoint.id, event_id=event.id, kind=kind, subject=subject, amount=amount, currency=currency,
@@ -235,14 +241,17 @@ def accept(db, provider, headers, raw):
         db.flush()
     except IntegrityError:
         # The same delivery arrived twice at once; the first one is the event, and the transaction of this attempt is gone.
+        # The endpoint is named by values read before the write: after the rollback its row is behind the policy again, and
+        # the answer is read in the transaction that holds the proof, which lasts no longer than that.
         db.rollback()
-        enter(db, endpoint.id, endpoint.tenant_id)
-        prior = db.scalar(select(Received).where(Received.endpoint_id == endpoint.id, Received.provider_event_id == delivery.id))
+        enter(db, endpoint_id, tenant_id)
+        prior = db.scalar(select(Received).where(Received.endpoint_id == endpoint_id, Received.provider_event_id == delivery.id))
         if not prior or prior.body_digest != digest:
             db.rollback()
             raise HTTPException(409, "The event id was already used for a different delivery") from None
+        answer = prior.first_result
         db.commit()
-        return 200, prior.first_result
+        return 200, answer
     db.add(effect)
     # A failure here rolls the whole transaction back, event included: a failed delivery records nothing.
     db.flush()
