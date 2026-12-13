@@ -26,6 +26,8 @@
   <script src="/static/commercial-desk.js" defer></script>
   <link rel="stylesheet" href="/static/billing-desk.css">
   <script src="/static/billing-desk.js" defer></script>
+  <link rel="stylesheet" href="/static/influence-desk.css">
+  <script src="/static/influence-desk.js" defer></script>
   <script src="/static/catalog.js" defer></script>
   <script src="/static/marketing-brief.js" defer></script>
   <script src="/static/knowledge.js" defer></script>
@@ -60,6 +62,7 @@
         <a href="#/support" data-route="support" class="nav support-nav" aria-label="Hỗ trợ và sự cố" title="Hỗ trợ và sự cố"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#support"/></svg><span>Hỗ trợ và sự cố</span></a>
         <a href="#/commercial" data-route="commercial" class="nav commercial-nav" aria-label="Hợp đồng phạm vi công việc" title="Hợp đồng phạm vi công việc"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#contract"/></svg><span>Hợp đồng phạm vi công việc</span></a>
         <a href="#/billing" data-route="billing" class="nav billing-nav" aria-label="Thuê bao và mức dùng" title="Thuê bao và mức dùng"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#billing"/></svg><span>Thuê bao và mức dùng</span></a>
+        <a href="#/influence" data-route="influence" class="nav influence-nav" aria-label="Brief truyền thông và quyền duyệt" title="Brief truyền thông và quyền duyệt"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#influence"/></svg><span>Brief truyền thông và quyền duyệt</span></a>
         <a href="#/deliverables" data-route="deliverables" class="nav staff-nav" aria-label="Bản giao" title="Bản giao"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#delivery"/></svg><span>Bản giao</span></a>
         <a href="#/operations" data-route="operations" class="nav operations-nav" aria-label="Điều hành agency" title="Điều hành agency"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#finance"/></svg><span>Điều hành agency</span></a>
         <a href="#/settings" data-route="settings" class="nav settings-nav" aria-label="Thiết lập nghiệp vụ" title="Thiết lập nghiệp vụ"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#settings"/></svg><span>Thiết lập nghiệp vụ</span></a>
@@ -187,6 +190,16 @@
           <p id="billing-notice" role="status" aria-live="polite"></p>
           <div id="billing-plans"></div>
           <div id="billing-subscription"></div>
+        </section>
+        <section id="influence-desk" data-screen="influence" class="panel" aria-labelledby="influence-title" hidden>
+          <h2 id="influence-title">Brief truyền thông và quyền duyệt</h2>
+          <p>Mỗi brief có các mục: claim, quyền hình ảnh và phát ngôn, mỗi mục có các bản đánh số. Sửa một mục thì lập bản mới; khách duyệt đúng bản đã đọc. Bàn giao khi mọi mục đều được duyệt ở bản hiện tại.</p>
+          <details id="influence-new">
+            <summary>Lập brief mới</summary>
+            <form id="influence-form"></form>
+          </details>
+          <p id="influence-notice" role="status" aria-live="polite"></p>
+          <div id="influence-list"></div>
         </section>
         <div data-screen="settings" class="section-head"><h2>Thiết lập nghiệp vụ</h2></div>
         <div id="workspace-forms" data-screen="settings" class="settings-layout">

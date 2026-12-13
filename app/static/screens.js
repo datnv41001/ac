@@ -23,7 +23,7 @@ function createWorkspaceScreens(onHistoryScope,onCampaignPlan) {
   const preferred = () => role === 'client_viewer' ? 'reviews' : 'overview';
   const allowed = view => {
     if (!view) return false;
-    if (role === 'client_viewer') return ['reviews','workforce','account','support','commercial'].includes(view);
+    if (role === 'client_viewer') return ['reviews','workforce','account','support','commercial','influence'].includes(view);
     if (view === 'operations') return ['admin','owner'].includes(role) && mode === 'agency';
     if (view === 'settings' && role === 'viewer') return false;
     return [...document.querySelectorAll('a[data-route]')].some(a=>a.dataset.route===view);
