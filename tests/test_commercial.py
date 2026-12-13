@@ -219,6 +219,36 @@ def test_only_this_tenant_and_this_client_see_change_or_sign_a_statement_of_work
         assert db.execute(text("SELECT count(*) FROM sow_revisions WHERE sow_id=:id"), {"id": mine["id"]}).scalar() == 3
         assert db.execute(text("SELECT revision FROM sow_signoffs WHERE sow_id=:id ORDER BY revision"), {"id": mine["id"]}).scalars().all() == [1, 2]
 
+def test_a_client_of_another_tenant_named_in_the_body_cannot_receive_a_statement_of_work(api, agency):
+    """Matrix row 3, the create route and its one identifier field: a `client_id` of another tenant in the body is refused as
+    a client of nowhere and nothing is recorded, in both directions. `tests/test_body_identifier_inventory.py` pins this
+    route for this sweep. The composite foreign key (tenant, client) repeats the rule in the database."""
+    owner, base, ((alice, a), (bob, b)) = agency
+    editor = staff(api, base, owner, "Editor", "editor")
+    stranger = account(api, "Elsewhere")
+    other = "/api/tenants/" + stranger["tenant"] + PATH
+    foreign = create(api, "/api/tenants/" + stranger["tenant"] + "/clients", stranger, {"name": "Client Elsewhere"})
+    path, client_a, client_b = base + PATH, next(iter(a["clients"])), next(iter(b["clients"]))
+    # A staff member of this tenant names the client of the other tenant: refused twice, nothing is recorded.
+    for _ in range(2):
+        assert api.post(path, headers=owner["headers"], json=draft(client_id=foreign["id"])).status_code == 404
+        assert api.post(path, headers=editor["headers"], json=draft(client_id=foreign["id"])).status_code == 404
+    assert api.get(path, headers=owner["headers"]).json() == []
+    # The owner of the other tenant names a client of this tenant in their own tenant: refused twice, nothing is recorded there.
+    for client in (client_a, client_b):
+        assert api.post(other, headers=stranger["headers"], json=draft(client_id=client)).status_code == 404
+    assert api.get(other, headers=stranger["headers"]).json() == []
+    # The control: the same request with a client of the caller's tenant is accepted, by the owner and by an editor for
+    # either client of the tenant; each client's contact reads the statements of that client only.
+    mine = create(api, path, owner, draft(client_id=client_a))
+    theirs = create(api, path, editor, draft(client_id=client_b, title="Autumn campaign"))
+    assert (mine["client_id"], theirs["client_id"], theirs["author_id"]) == (client_a, client_b, editor["id"])
+    assert [item["id"] for item in api.get(path, headers=alice["headers"]).json()] == [mine["id"]]
+    assert [item["id"] for item in api.get(path, headers=bob["headers"]).json()] == [theirs["id"]]
+    assert sorted(item["id"] for item in api.get(path, headers=editor["headers"]).json()) == sorted([mine["id"], theirs["id"]])
+
+
+
 
 def raw_signoff(bind, who, tenant, sow, revision, digest, signer):
     """The SQLSTATE of a raw sign-off outside the API, or None when the database accepted it."""
