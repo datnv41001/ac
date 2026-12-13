@@ -36,6 +36,8 @@ from .business_workspace import router as workspace_router
 from .marketing_catalog import router as catalog_router
 from .company_objectives import router as objective_router
 from .support_desk import router as support_router
+from .webhooks import manage as webhook_manage_router
+from .webhooks import receiver as webhook_receive_router
 from .identity import MailboxConfigurationError, issue, router as identity_router, verify_email
 from .revision_qa import content_digest, evaluate
 from .workforce_evidence import RULESET
@@ -94,6 +96,8 @@ app.include_router(support_router)
 app.include_router(commercial_router)
 app.include_router(billing_router)
 app.include_router(influence_router)
+app.include_router(webhook_manage_router)
+app.include_router(webhook_receive_router)
 app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
 
 

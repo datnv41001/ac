@@ -224,6 +224,11 @@ def migrate(dsn: str, runtime_password: str | None = None):
             conn.execute((HERE / "influence" / "001_briefs.sql").read_text(encoding="utf-8"))
         if conn.execute("SELECT version FROM amc_acl.influence_versions ORDER BY version").fetchall() != [(1,)]:
             raise ValueError("Unsupported influence schema version")
+        # The webhook receiver is an independent line with its own version table, like the influence module.
+        if not conn.execute("SELECT to_regclass('amc_acl.webhook_versions')").fetchone()[0]:
+            conn.execute((HERE / "webhooks" / "001_receiver.sql").read_text(encoding="utf-8"))
+        if conn.execute("SELECT version FROM amc_acl.webhook_versions ORDER BY version").fetchall() != [(1,)]:
+            raise ValueError("Unsupported webhook receiver schema version")
 
 
 def install_device_sessions(conn, material):

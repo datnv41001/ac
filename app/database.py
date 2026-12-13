@@ -187,6 +187,10 @@ def prepare_database(bind, *, verify_identity=True):
         from migrations.influence_contract import influence_installed
         if not influence_installed(conn):
             raise RuntimeError("Run the migration publisher to install the influence module")
+        # The webhook receiver keeps its own version table; a partial install must not start.
+        from migrations.webhooks_contract import webhooks_installed
+        if not webhooks_installed(conn):
+            raise RuntimeError("Run the migration publisher to install the webhook receiver")
         if not verify_identity:
             return
         from .access import set_context
