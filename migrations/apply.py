@@ -229,6 +229,11 @@ def migrate(dsn: str, runtime_password: str | None = None):
             conn.execute((HERE / "webhooks" / "001_receiver.sql").read_text(encoding="utf-8"))
         if conn.execute("SELECT version FROM amc_acl.webhook_versions ORDER BY version").fetchall() != [(1,)]:
             raise ValueError("Unsupported webhook receiver schema version")
+        # The quote module is an independent line with its own version table, like the webhook receiver.
+        if not conn.execute("SELECT to_regclass('amc_acl.quote_versions')").fetchone()[0]:
+            conn.execute((HERE / "quotes" / "001_catalog.sql").read_text(encoding="utf-8"))
+        if conn.execute("SELECT version FROM amc_acl.quote_versions ORDER BY version").fetchall() != [(1,)]:
+            raise ValueError("Unsupported quote schema version")
 
 
 def install_device_sessions(conn, material):

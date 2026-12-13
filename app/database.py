@@ -191,6 +191,10 @@ def prepare_database(bind, *, verify_identity=True):
         from migrations.webhooks_contract import webhooks_installed
         if not webhooks_installed(conn):
             raise RuntimeError("Run the migration publisher to install the webhook receiver")
+        # The quote module keeps its own version table; a partial install must not start.
+        from migrations.quotes_contract import quotes_installed
+        if not quotes_installed(conn):
+            raise RuntimeError("Run the migration publisher to install the quote module")
         if not verify_identity:
             return
         from .access import set_context
