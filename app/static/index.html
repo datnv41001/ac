@@ -24,6 +24,8 @@
   <script src="/static/support-desk.js" defer></script>
   <link rel="stylesheet" href="/static/commercial-desk.css">
   <script src="/static/commercial-desk.js" defer></script>
+  <link rel="stylesheet" href="/static/billing-desk.css">
+  <script src="/static/billing-desk.js" defer></script>
   <script src="/static/catalog.js" defer></script>
   <script src="/static/marketing-brief.js" defer></script>
   <script src="/static/knowledge.js" defer></script>
@@ -57,6 +59,7 @@
         <a href="#/reviews" data-route="reviews" class="nav review-nav" aria-label="Phê duyệt" title="Phê duyệt"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#review"/></svg><span>Phê duyệt</span></a>
         <a href="#/support" data-route="support" class="nav support-nav" aria-label="Hỗ trợ và sự cố" title="Hỗ trợ và sự cố"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#support"/></svg><span>Hỗ trợ và sự cố</span></a>
         <a href="#/commercial" data-route="commercial" class="nav commercial-nav" aria-label="Hợp đồng phạm vi công việc" title="Hợp đồng phạm vi công việc"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#contract"/></svg><span>Hợp đồng phạm vi công việc</span></a>
+        <a href="#/billing" data-route="billing" class="nav billing-nav" aria-label="Thuê bao và mức dùng" title="Thuê bao và mức dùng"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#billing"/></svg><span>Thuê bao và mức dùng</span></a>
         <a href="#/deliverables" data-route="deliverables" class="nav staff-nav" aria-label="Bản giao" title="Bản giao"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#delivery"/></svg><span>Bản giao</span></a>
         <a href="#/operations" data-route="operations" class="nav operations-nav" aria-label="Điều hành agency" title="Điều hành agency"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#finance"/></svg><span>Điều hành agency</span></a>
         <a href="#/settings" data-route="settings" class="nav settings-nav" aria-label="Thiết lập nghiệp vụ" title="Thiết lập nghiệp vụ"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#settings"/></svg><span>Thiết lập nghiệp vụ</span></a>
@@ -177,6 +180,13 @@
           </details>
           <p id="commercial-notice" role="status" aria-live="polite"></p>
           <div id="commercial-list"></div>
+        </section>
+        <section id="billing-desk" data-screen="billing" class="panel" aria-labelledby="billing-title" hidden>
+          <h2 id="billing-title">Thuê bao và mức dùng</h2>
+          <p>Mỗi agency có một thuê bao chia thành các kỳ đánh số. Đổi gói có hiệu lực từ kỳ kế; hủy giữ quyền dùng đến hết kỳ hiện tại. Trước khi cấp việc, các kỳ được đối chiếu với đồng hồ.</p>
+          <p id="billing-notice" role="status" aria-live="polite"></p>
+          <div id="billing-plans"></div>
+          <div id="billing-subscription"></div>
         </section>
         <div data-screen="settings" class="section-head"><h2>Thiết lập nghiệp vụ</h2></div>
         <div id="workspace-forms" data-screen="settings" class="settings-layout">
