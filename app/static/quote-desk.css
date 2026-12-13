@@ -1,0 +1,27 @@
+/* Commercial quotes (AD-58): catalog and quotes sit in responsive tracks that stack cleanly down to 390 px without
+   horizontal scroll; every digest, line and select wraps or shrinks inside its track. */
+#quote-desk{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
+.quote-columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(26rem,100%),1fr));gap:1rem}
+.quote-column{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem;align-content:start;min-width:0}
+.quote-column-head{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between}
+.quote-column-head h3,#quote-catalog-title{margin:0}
+#quote-service-new form,#quote-new form,.quote-service-edit form,.quote-edit form{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem;max-width:44rem}
+#quote-service-new form button,#quote-new form button,.quote-service-edit form button,.quote-edit form button{justify-self:start}
+#quote-service-list,#quote-list{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem}
+.quote-service-card,.quote-card{display:grid;grid-template-columns:minmax(0,1fr);gap:.35rem;min-width:0}
+.quote-service-card h4,.quote-card h4{margin:0;overflow-wrap:anywhere}
+.quote-service-card p,.quote-card p{margin:.15rem 0;overflow-wrap:anywhere}
+.quote-lines-view{margin:.25rem 0;padding-left:1.25rem;overflow-wrap:anywhere}
+.quote-total{font-weight:650}
+.quote-digest{font-family:ui-monospace,Consolas,monospace;font-size:.88rem;overflow-wrap:anywhere}
+.quote-line-rows{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem}
+.quote-line-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(11rem,100%),1fr));gap:.5rem;align-items:end;padding:.5rem;border:1px solid var(--border);border-radius:var(--radius);min-width:0}
+.quote-line-row label,.quote-line-row select,.quote-line-row input{min-width:0;max-width:100%;width:100%}
+.quote-actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-top:.35rem}
+.quote-order,.quote-withdraw form,.quote-decline form{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem;margin-top:.4rem;max-width:44rem}
+.quote-order button,.quote-withdraw button,.quote-decline button{justify-self:start}
+.quote-checkbox{display:flex;gap:.5rem;align-items:flex-start;font-weight:400}
+.quote-checkbox input[type=checkbox]{width:auto;margin-top:.2rem;flex:0 0 auto}
+.quote-sow-link{justify-self:start;font-weight:600;text-decoration:underline}
+#quote-desk summary{cursor:pointer}
+#quote-desk input:not([type=checkbox]),#quote-desk textarea,#quote-desk select{max-width:100%;min-width:0}

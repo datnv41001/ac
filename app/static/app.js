@@ -85,6 +85,10 @@
   const campaignDesk = createCampaignRoleDesk(api);
   const supportDesk = createSupportDesk(api);
   const commercialDesk = createCommercialDesk(api);
+  const quoteDesk = createQuoteDesk(api, () => {
+    commercialDesk.scope(state.tenantId, state.role, state.readOnly ? [] : state.clients, state.userId);
+    screens.navigate('commercial');
+  });
   const billingDesk = createBillingDesk(api);
   const influenceDesk = createInfluenceDesk(api);
   const webhookDesk = createWebhookDesk(api);
@@ -411,6 +415,7 @@
     campaignDesk.scope(state.tenantId,state.role,state.campaigns,state.userId);
     supportDesk.scope(state.tenantId,state.role,state.readOnly ? [] : state.clients,state.userId);
     commercialDesk.scope(state.tenantId,state.role,state.readOnly ? [] : state.clients,state.userId);
+    quoteDesk.scope(state.tenantId,state.role,state.readOnly ? [] : state.clients,state.userId);
     billingDesk.scope(state.tenantId,state.role,state.userId);
     influenceDesk.scope(state.tenantId,state.role,state.readOnly ? [] : state.clients,state.userId,state.readOnly ? [] : state.brands);
     webhookDesk.scope(state.tenantId,state.role,state.userId);

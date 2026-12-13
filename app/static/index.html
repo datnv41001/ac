@@ -24,6 +24,8 @@
   <script src="/static/support-desk.js" defer></script>
   <link rel="stylesheet" href="/static/commercial-desk.css">
   <script src="/static/commercial-desk.js" defer></script>
+  <link rel="stylesheet" href="/static/quote-desk.css">
+  <script src="/static/quote-desk.js" defer></script>
   <link rel="stylesheet" href="/static/billing-desk.css">
   <script src="/static/billing-desk.js" defer></script>
   <link rel="stylesheet" href="/static/influence-desk.css">
@@ -63,6 +65,7 @@
         <a href="#/reviews" data-route="reviews" class="nav review-nav" aria-label="Phê duyệt" title="Phê duyệt"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#review"/></svg><span>Phê duyệt</span></a>
         <a href="#/support" data-route="support" class="nav support-nav" aria-label="Hỗ trợ và sự cố" title="Hỗ trợ và sự cố"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#support"/></svg><span>Hỗ trợ và sự cố</span></a>
         <a href="#/commercial" data-route="commercial" class="nav commercial-nav" aria-label="Hợp đồng phạm vi công việc" title="Hợp đồng phạm vi công việc"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#contract"/></svg><span>Hợp đồng phạm vi công việc</span></a>
+        <a href="#/quotes" data-route="quotes" class="nav quotes-nav" aria-label="Biểu giá và báo giá" title="Biểu giá và báo giá"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#quotes"/></svg><span>Biểu giá và báo giá</span></a>
         <a href="#/billing" data-route="billing" class="nav billing-nav" aria-label="Thuê bao và mức dùng" title="Thuê bao và mức dùng"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#billing"/></svg><span>Thuê bao và mức dùng</span></a>
         <a href="#/influence" data-route="influence" class="nav influence-nav" aria-label="Brief truyền thông và quyền duyệt" title="Brief truyền thông và quyền duyệt"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#influence"/></svg><span>Brief truyền thông và quyền duyệt</span></a>
         <a href="#/webhooks" data-route="webhooks" class="nav staff-nav" aria-label="Điểm nhận webhook và sự kiện" title="Điểm nhận webhook và sự kiện"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#webhooks"/></svg><span>Điểm nhận webhook và sự kiện</span></a>
@@ -186,6 +189,32 @@
           </details>
           <p id="commercial-notice" role="status" aria-live="polite"></p>
           <div id="commercial-list"></div>
+        </section>
+        <section id="quote-desk" data-screen="quotes" class="panel" aria-labelledby="quote-title" hidden>
+          <h2 id="quote-title">Biểu giá và báo giá</h2>
+          <p>Nhân viên lập biểu giá dịch vụ và báo giá nháp theo từng dòng chụp giá. Khách chỉ thấy báo giá đã gửi của mình để từ chối hoặc đặt hàng theo mã bản (digest); nhân viên lập SOW từ đơn hàng đã xác nhận.</p>
+          <p id="quote-notice" role="status" aria-live="polite"></p>
+          <div class="quote-columns">
+            <section id="quote-catalog-section" class="quote-column" aria-labelledby="quote-catalog-title">
+              <h3 id="quote-catalog-title">Biểu giá dịch vụ</h3>
+              <details id="quote-service-new">
+                <summary>Thêm dịch vụ vào biểu giá</summary>
+                <form id="quote-service-form"></form>
+              </details>
+              <div id="quote-service-list"></div>
+            </section>
+            <section id="quote-list-section" class="quote-column" aria-labelledby="quote-list-title">
+              <div class="quote-column-head">
+                <h3 id="quote-list-title">Báo giá và đơn hàng</h3>
+                <button type="button" id="quote-reload">Đọc lại</button>
+              </div>
+              <details id="quote-new">
+                <summary>Lập báo giá nháp</summary>
+                <form id="quote-form"></form>
+              </details>
+              <div id="quote-list"></div>
+            </section>
+          </div>
         </section>
         <section id="billing-desk" data-screen="billing" class="panel" aria-labelledby="billing-title" hidden>
           <h2 id="billing-title">Thuê bao và mức dùng</h2>
