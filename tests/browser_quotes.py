@@ -217,6 +217,7 @@ def test_staff_manage_catalog_quotes_and_sow_while_client_orders_or_declines_fro
             expect(reader.locator("#quote-catalog-section")).to_be_hidden()
             expect(reader.locator("#quote-new")).to_be_hidden()
             expect(reader.locator("#quote-list")).not_to_contain_text(QUOTE_DRAFT)
+            expect(reader.locator("#quote-list")).not_to_contain_text(QUOTE_WITHDRAW)
             expect(reader.locator("#quote-list")).not_to_contain_text(QUOTE_FOREIGN)
             expect(quote_card(reader, QUOTE_MAIN)).to_have_count(1)
             expect(quote_card(reader, QUOTE_DECLINE)).to_have_count(1)

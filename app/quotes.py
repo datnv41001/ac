@@ -110,9 +110,10 @@ def audit(db, user, event, subject, **details):
 
 
 def visible(membership):
-    """Every quote of the tenant for staff; for a client contact the quotes of the member's own client, once they are sent."""
+    """Every quote of the tenant for staff; for a client contact the quotes of the member's own client that were actually sent
+    (a draft withdrawn before sending keeps sent_at NULL and stays hidden as internal work)."""
     stmt = select(Quote).where(Quote.tenant_id == membership.tenant_id)
-    return stmt if membership.role != "client_viewer" else stmt.where(Quote.client_id == membership.client_id, Quote.state != "draft")
+    return stmt if membership.role != "client_viewer" else stmt.where(Quote.client_id == membership.client_id, Quote.state != "draft", Quote.sent_at.is_not(None))
 
 
 def fetch(db, membership, quote_id, lock=False):

@@ -271,12 +271,13 @@ def test_only_this_tenant_and_this_client_see_change_send_or_order_a_quote(api, 
     assert api.post(root + "/service-items", headers=owner["headers"], json=service(currency="vnd")).status_code == 422
     assert api.post(root + "/quotes", headers=owner["headers"], json=quote_for(client_a, landing, form) | {"currency": "USD"}).status_code == 422
     assert api.post(root + "/quotes", headers=owner["headers"], json=quote_for(client_a, landing, form) | {"lines": [{"service_item_id": landing, "quantity": 0}]}).status_code == 422
-    # A quote of one line cannot be sent; a withdrawn quote and a declined quote take no order.
+    # A quote of one line cannot be sent; a draft withdrawn before sending stays hidden (404), while a declined quote refuses an order (409).
     single = create(api, root + "/quotes", owner, quote_for(client_a, landing, form) | {"lines": [{"service_item_id": landing, "quantity": 1}]})
     one = root + "/quotes/" + single["id"]
     refused(api.post(one + "/send", headers=owner["headers"]), 422, "two lines")
     assert api.post(one + "/withdraw", headers=owner["headers"]).status_code == 200
-    refused(api.post(one + "/orders", headers=alice["headers"], json={"digest": single["digest"]}), 409, "sent")
+    assert api.get(one, headers=alice["headers"]).status_code == 404
+    assert api.post(one + "/orders", headers=alice["headers"], json={"digest": single["digest"]}).status_code == 404
     declined = create(api, root + "/quotes", owner, quote_for(client_b, landing, form, title="Winter campaign"))
     two = root + "/quotes/" + declined["id"]
     assert api.post(two + "/send", headers=owner["headers"]).status_code == 200
@@ -325,8 +326,8 @@ def test_only_this_tenant_and_this_client_see_change_send_or_order_a_quote(api, 
         set_context(db, actor=alice["id"], tenant=owner["tenant"])
         sign_actor(db, alice["id"])
         assert db.execute(text("SELECT count(*) FROM service_items")).scalar() == 0
-        # The first client's contact sees three quotes that are not drafts: the ordered one, the withdrawn one and the ordered one.
-        assert db.execute(text("SELECT count(*) FROM quotes")).scalar() == 3
+        # The first client's contact sees only the two quotes that were sent (the two ordered ones); the never-sent withdrawn draft stays hidden.
+        assert db.execute(text("SELECT count(*) FROM quotes")).scalar() == 2
 
 
 def test_every_staff_write_leaves_one_audit_event_and_a_client_order_leaves_none(api, agency):
@@ -464,6 +465,36 @@ def test_a_value_of_spaces_alone_is_an_invalid_body(api, agency):
     assert scalar("SELECT name FROM service_items WHERE id=:value", landing) == "Landing page design" and count("name", "service_items", "   ") == 0
 
 
+def test_a_draft_withdrawn_before_sending_stays_hidden_from_the_client_while_a_sent_one_stays_visible(api, agency):
+    """A draft quote withdrawn before it was ever sent (sent_at IS NULL) is internal work and must not appear to the client
+    contact in the API or through raw SQL under RLS; a quote that was sent first and later withdrawn stays visible so the
+    client sees it was withdrawn, and still refuses an order (409)."""
+    owner, base, ((alice, a), (_, _)) = agency
+    editor = staff(api, base, owner, "Editor", "editor")
+    root, client_a = base + PATH, next(iter(a["clients"]))
+    landing, form, _ = catalog(api, base, owner)
+    never_sent = create(api, root + "/quotes", editor, quote_for(client_a, landing, form, title="Internal withdrawn draft"))
+    assert api.post(root + "/quotes/" + never_sent["id"] + "/withdraw", headers=editor["headers"]).status_code == 200
+    sent_then_withdrawn = create(api, root + "/quotes", editor, quote_for(client_a, landing, form, title="Sent then withdrawn"))
+    assert api.post(root + "/quotes/" + sent_then_withdrawn["id"] + "/send", headers=editor["headers"]).status_code == 200
+    assert api.post(root + "/quotes/" + sent_then_withdrawn["id"] + "/withdraw", headers=editor["headers"]).status_code == 200
+    # Client contact sees only the quote that was actually sent, never the withdrawn draft.
+    seen = [item["id"] for item in api.get(root + "/quotes", headers=alice["headers"]).json()]
+    assert seen == [sent_then_withdrawn["id"]], seen
+    assert api.get(root + "/quotes/" + never_sent["id"], headers=alice["headers"]).status_code == 404
+    assert api.post(root + "/quotes/" + never_sent["id"] + "/orders", headers=alice["headers"], json={"digest": never_sent["digest"]}).status_code == 404
+    assert api.get(root + "/quotes/" + sent_then_withdrawn["id"], headers=alice["headers"]).status_code == 200
+    refused(api.post(root + "/quotes/" + sent_then_withdrawn["id"] + "/orders", headers=alice["headers"], json={"digest": sent_then_withdrawn["digest"]}), 409, "sent")
+    # Staff still see both withdrawn quotes.
+    assert {item["id"] for item in api.get(root + "/quotes", headers=editor["headers"]).json()} == {never_sent["id"], sent_then_withdrawn["id"]}
+    if bind_of().dialect.name == "postgresql":
+        with Session(bind_of()) as db:
+            set_context(db, actor=alice["id"], tenant=owner["tenant"])
+            sign_actor(db, alice["id"])
+            assert list(db.scalars(text("SELECT id FROM quotes ORDER BY id"))) == [sent_then_withdrawn["id"]]
+            assert db.execute(text("SELECT count(*) FROM quote_lines WHERE quote_id = :q"), {"q": never_sent["id"]}).scalar() == 0
+
+
 class SameConnection:
     """A bind whose only connection is the one the test holds, so startup reads the uncommitted partial state."""
 
@@ -484,7 +515,7 @@ def test_startup_refuses_a_partial_quotes_line():
         with admin.connect() as owner:
             assert owner.scalar(text("SELECT current_database()")).startswith("amc_test")
             assert quotes_installed(owner)
-            for statement in ("DROP TABLE amc_acl.quote_versions", "UPDATE amc_acl.quote_versions SET version = 2", "INSERT INTO amc_acl.quote_versions VALUES (2)"):
+            for statement in ("DROP TABLE amc_acl.quote_versions", "DELETE FROM amc_acl.quote_versions WHERE version = 2", "INSERT INTO amc_acl.quote_versions VALUES (3)"):
                 owner.rollback()
                 owner.begin()
                 owner.execute(text(statement))
