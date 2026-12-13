@@ -179,6 +179,10 @@ def prepare_database(bind, *, verify_identity=True):
         from migrations.commercial_contract import commercial_installed
         if not commercial_installed(conn):
             raise RuntimeError("Run the migration publisher to install the commercial module")
+        # The billing module keeps its own version table; a partial install must not start.
+        from migrations.billing_contract import billing_installed
+        if not billing_installed(conn):
+            raise RuntimeError("Run the migration publisher to install the billing module")
         if not verify_identity:
             return
         from .access import set_context

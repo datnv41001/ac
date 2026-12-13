@@ -214,6 +214,11 @@ def migrate(dsn: str, runtime_password: str | None = None):
             conn.execute((HERE / "commercial" / "001_sow.sql").read_text(encoding="utf-8"))
         if conn.execute("SELECT version FROM amc_acl.commercial_versions ORDER BY version").fetchall() != [(1,)]:
             raise ValueError("Unsupported commercial schema version")
+        # The billing module is an independent line with its own version table, like the commercial module.
+        if not conn.execute("SELECT to_regclass('amc_acl.billing_versions')").fetchone()[0]:
+            conn.execute((HERE / "billing" / "001_subscription.sql").read_text(encoding="utf-8"))
+        if conn.execute("SELECT version FROM amc_acl.billing_versions ORDER BY version").fetchall() != [(1,)]:
+            raise ValueError("Unsupported billing schema version")
 
 
 def install_device_sessions(conn, material):
