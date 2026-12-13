@@ -135,6 +135,9 @@ PINNED = {
     "POST /api/tenants/{tenant_id}/clients/{client_id}/company-objectives": (
         "subject",
     ),
+    "POST /api/tenants/{tenant_id}/commercial/contracts": (
+        "sow_id",
+    ),
     "POST /api/tenants/{tenant_id}/commercial/quotes": (
         "client_id",
         "lines.service_item_id",

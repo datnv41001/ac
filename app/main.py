@@ -29,6 +29,7 @@ from .campaign_operations import router as campaign_operations_router
 from .campaign_role_desk import router as campaign_role_router
 from .commercial import router as commercial_router
 from .quotes import router as quotes_router
+from .contracts import router as contracts_router
 from .billing import router as billing_router
 from .influence import router as influence_router
 from .production_studios import router as production_studios_router
@@ -96,6 +97,7 @@ app.include_router(storyboard_distribution_router)
 app.include_router(support_router)
 app.include_router(commercial_router)
 app.include_router(quotes_router)
+app.include_router(contracts_router)
 app.include_router(billing_router)
 app.include_router(influence_router)
 app.include_router(webhook_manage_router)
