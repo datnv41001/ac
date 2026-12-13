@@ -175,6 +175,10 @@ def prepare_database(bind, *, verify_identity=True):
         from migrations.support_contract import support_installed
         if not support_installed(conn):
             raise RuntimeError("Run the migration publisher to install the support desk")
+        # The commercial module keeps its own version table; a partial install must not start.
+        from migrations.commercial_contract import commercial_installed
+        if not commercial_installed(conn):
+            raise RuntimeError("Run the migration publisher to install the commercial module")
         if not verify_identity:
             return
         from .access import set_context
