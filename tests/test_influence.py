@@ -428,8 +428,8 @@ def test_startup_refuses_a_partial_influence_line():
         with admin.connect() as owner:
             assert owner.scalar(text("SELECT current_database()")).startswith("amc_test")
             assert influence_installed(owner)
-            for statement in ("DROP TABLE amc_acl.influence_versions", "UPDATE amc_acl.influence_versions SET version = 2",
-                              "INSERT INTO amc_acl.influence_versions VALUES (2)"):
+            for statement in ("DROP TABLE amc_acl.influence_versions", "UPDATE amc_acl.influence_versions SET version = 3 WHERE version = 2",
+                              "DELETE FROM amc_acl.influence_versions WHERE version = 2", "INSERT INTO amc_acl.influence_versions VALUES (3)"):
                 owner.rollback()
                 owner.begin()
                 owner.execute(text(statement))

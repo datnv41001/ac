@@ -32,6 +32,7 @@ from .quotes import router as quotes_router
 from .contracts import router as contracts_router
 from .billing import router as billing_router
 from .influence import router as influence_router
+from .influence_execution import router as influence_execution_router
 from .production_studios import router as production_studios_router
 from .storyboard_distribution import router as storyboard_distribution_router
 from .business_workspace import router as workspace_router
@@ -104,6 +105,7 @@ app.include_router(quotes_router)
 app.include_router(contracts_router)
 app.include_router(billing_router)
 app.include_router(influence_router)
+app.include_router(influence_execution_router)
 app.include_router(webhook_manage_router)
 app.include_router(webhook_receive_router)
 app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
