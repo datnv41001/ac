@@ -18,11 +18,12 @@ function createInfluenceDesk(api) {
   const kindsOf={kol:'KOL',koc:'KOC',media:'Báo đài'}, lists={researched:'Danh sách nghiên cứu',shortlisted:'Danh sách chọn'};
   const verdicts={approved:'Chấp thuận',rejected:'Từ chối'}, results={contacted:'Đã liên hệ',agreed:'Đã thỏa thuận',declined:'Đã từ chối'};
   const draftKinds={outreach:'Thư ngỏ',press_release:'Thông cáo báo chí',statement:'Tuyên bố'}, scopes={within_scope:'Trong phạm vi',outside_scope:'Ngoài phạm vi'};
+  const contractStates={drafted:'Đã soạn',sent_outside:'Đã gửi ra ngoài',signed:'Đã ký'}, lineFields=[['consent_form','Mẫu đơn đồng ý',200],['consent_digest','Mã bản đơn đồng ý',64],['fee_amount','Phí',40],['fee_currency','Đơn vị tiền',3],['fee_unit','Đơn vị tính',80]];
   /* The ten fields of a prospect in the order of the form: the field, its label and its longest value (a select names its kind). */
   const prospectFields=[['kind','Loại ứng viên','select'],['name','Tên ứng viên',160],['outlet','Kênh hoặc báo',120],['topic','Chủ đề',160],['region','Khu vực',80],
     ['language','Ngôn ngữ',32],['audience','Khách quan tâm',80],['fee','Phí như đã biết',80],['source_note','Ghi chú nguồn',400],['fit_reason','Lý do phù hợp',400]];
   let tenant='', role='', user='', clients=[], brands=[], rows=[], epoch=0, focus=null, builtFor='';
-  let run=new Map(), papers=new Map(), opened=new Set(), runFocus=null;
+  let run=new Map(), papers=new Map(), deals=new Map(), opened=new Set(), runFocus=null;
   const node=(parent,tag,text,className)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(className)n.className=className;parent.append(n);return n;};
   const root=()=>'/api/tenants/'+encodeURIComponent(tenant)+'/influence/briefs';
   const when=value=>new Date(value).toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'});
@@ -206,8 +207,8 @@ function createInfluenceDesk(api) {
 
   function drawRun(body,brief) {
     body.replaceChildren();
-    const found=run.get(brief.id), written=papers.get(brief.id);
-    if(!found || !written){node(body,'p','Đang đọc pha thực thi…','empty');return;}
+    const found=run.get(brief.id), written=papers.get(brief.id), agreed=deals.get(brief.id);
+    if(!found || !written || !agreed){node(body,'p','Đang đọc pha thực thi…','empty');return;}
     /* One block a part of the execution; each shows only what the signed-in role may do. */
     const prospects=node(body,'section',null,'influence-part');
     node(prospects,'h3','Ứng viên');
@@ -221,19 +222,25 @@ function createInfluenceDesk(api) {
     const shelf=node(drafts,'div',null,'influence-drafts');
     if(!written.length)node(shelf,'p','Chưa có bản thảo nào.','empty');
     for(const d of written)draftCard(shelf,brief,d);
+    const file=node(body,'section',null,'influence-part');
+    node(file,'h3','Hồ sơ thỏa thuận');
+    if(mayWrite())addAgreement(file,brief,found);
+    const book=node(file,'div',null,'influence-agreements');
+    if(!agreed.length)node(book,'p','Chưa có dòng thỏa thuận nào.','empty');
+    for(const a of agreed)agreementCard(book,brief,a,found);
   }
 
   async function loadRun(brief) {
     const generation=epoch;
-    run.set(brief.id,null);papers.set(brief.id,null);
+    run.set(brief.id,null);papers.set(brief.id,null);deals.set(brief.id,null);
     try {
       const base=root()+'/'+encodeURIComponent(brief.id);
-      const found=await api(base+'/prospects'), written=await api(base+'/drafts');
+      const found=await api(base+'/prospects'), written=await api(base+'/drafts'), agreed=await api(base+'/agreements');
       if(generation!==epoch)return;
-      run.set(brief.id,found);papers.set(brief.id,written);
+      run.set(brief.id,found);papers.set(brief.id,written);deals.set(brief.id,agreed);
     } catch(e){
       if(generation!==epoch)return;
-      run.delete(brief.id);papers.delete(brief.id);
+      run.delete(brief.id);papers.delete(brief.id);deals.delete(brief.id);
       notice.textContent=refused(e);
       return;
     }
@@ -450,8 +457,109 @@ function createInfluenceDesk(api) {
     }
   }
 
+  function lineForm(parent, prospects, a) {
+    /* The five fields of an agreement line; given a line, the form starts from its current revision, and a new line also names
+       the prospect of the brief it stands on. */
+    const made={};
+    if(prospects)made.prospect=choose(parent,'Ứng viên',prospects.map(p=>[p.id,p.name+' · '+kindsOf[p.kind]]));
+    for(const [field,label,limit] of lineFields){
+      made[field]=input(parent,label,'text');made[field].maxLength=limit;
+      if(a)made[field].value=a.revisions.find(r=>r.state==='current')[field];
+    }
+    /* The fee is written in digits, and the currency as three capital letters, so both read the same on every market. */
+    made.consent_digest.minLength=64;
+    made.fee_amount.pattern='[0-9]+([.][0-9]{1,2})?';
+    made.fee_currency.pattern='[A-Z]{3}';
+    return ()=>{const body={};for(const [field] of lineFields)body[field]=made[field].value.trim();return body;};
+  }
+
+  function addAgreement(parent,brief,found) {
+    /* A line stands on a prospect of the brief: without one there is nothing to write a line on. */
+    if(!found.length){node(parent,'p','Chưa có ứng viên nào để lập dòng thỏa thuận.','empty');return;}
+    const local=node(parent,'form',null,'influence-agreement-add');
+    const read=lineForm(local,found), mine=local.querySelector('select');
+    const button=node(local,'button','Thêm dòng thỏa thuận');button.type='submit';
+    let request='';
+    local.oninput=()=>{if(!request)request=crypto.randomUUID();};
+    local.onsubmit=async event=>{
+      event.preventDefault();
+      if(!local.reportValidity())return;
+      /* The request key stays until the line is recorded, so sending the same form again does not make a second line. */
+      const nameOf=found.find(p=>p.id===mine.value);
+      const body={prospect_id:mine.value,request_key:request || crypto.randomUUID(),...read()};
+      if(await sendRun(brief,null,button,()=>api(root()+'/'+encodeURIComponent(brief.id)+'/agreements','POST',body),'Đã thêm dòng thỏa thuận với '+(nameOf ? nameOf.name : 'ứng viên'))){
+        request='';local.reset();
+      }
+    };
+  }
+
+  function agreementCard(book,brief,a,found) {
+    const block=node(book,'article',null,'influence-agreement');block.dataset.id=a.id;
+    const place=root()+'/'+encodeURIComponent(brief.id)+'/agreements/'+encodeURIComponent(a.id);
+    const maker=found.find(p=>p.id===a.prospect_id), name=maker ? maker.name : 'mã '+(a.prospect_id || '').slice(0,8);
+    const head=node(block,'h5','Dòng thỏa thuận · '+name);head.tabIndex=-1;
+    /* The digest an approval or a revision names is on the page, in full, next to the revision it belongs to. */
+    node(block,'p','Phiên bản: '+a.current_revision+' · Mã nội dung (digest): '+a.digest,'influence-agreement-digest');
+    const now=a.revisions.find(r=>r.state==='current');
+    if(now){
+      node(block,'p','Mẫu đơn đồng ý: '+now.consent_form);
+      node(block,'p','Mã bản đơn đồng ý (digest): '+now.consent_digest);
+      node(block,'p','Phí: '+now.fee_amount+' '+now.fee_currency+' · Đơn vị tính: '+now.fee_unit);
+    }
+    if(a.revisions.length>1){
+      const versions=node(block,'details',null,'influence-versions');
+      node(versions,'summary','Các phiên bản ('+a.revisions.length+')');
+      const entries=node(versions,'ol');
+      for(const r of a.revisions.slice().reverse())node(entries,'li','Phiên bản '+r.revision+' · '+states[r.state]+' · bởi '+who(r.author_id)+' lúc '+when(r.created_at)
+                                                        +' · '+r.consent_form+' · '+r.fee_amount+' '+r.fee_currency+' '+r.fee_unit);
+    }
+    node(block,'p','Hợp đồng: '+contractStates[a.contract],'influence-agreement-contract');
+    /* The approval that lets the contract be signed is the one for the revision that is current. */
+    node(block,'p','Duyệt của khách: '+(a.approval ? 'Chấp thuận bởi '+who(a.approval.by)+' lúc '+when(a.approval.at)+' (tính cho nội dung hiện tại)' : 'chưa có lần duyệt nào tính cho nội dung hiện tại'));
+    if(a.approvals.length){
+      const history=node(block,'details',null,'influence-agreement-approvals');
+      node(history,'summary','Lịch sử duyệt ('+a.approvals.length+')');
+      const entries=node(history,'ol');
+      a.approvals.slice().reverse().forEach((x,n)=>node(entries,'li','Lần '+(a.approvals.length-n)+' · trên phiên bản '+x.revision+(x.counts ? ' · còn tính' : ' · không còn tính')+' · bởi '+who(x.by)+' lúc '+when(x.at)));
+    }
+    node(block,'p','Lập lúc '+when(a.created_at)+' bởi '+who(a.author_id)+' · sửa lần cuối '+when(a.updated_at),'influence-draft-meta');
+    if(mayWrite() && a.contract!=='signed'){
+      const actions=node(block,'div',null,'influence-actions');
+      /* A new revision is made from the revision the editor read, named by its number and its digest. */
+      const revise=node(actions,'details',null,'influence-agreement-revise');
+      node(revise,'summary','Lập phiên bản mới');
+      const local=node(revise,'form',null,'influence-reline');
+      const read=lineForm(local,null,a);
+      const save=node(local,'button','Lưu phiên bản '+(a.current_revision+1));save.type='submit';
+      local.onsubmit=async event=>{
+        event.preventDefault();
+        if(!local.reportValidity())return;
+        await sendRun(brief,a,save,()=>api(place+'/revisions','POST',{...read(),base_revision:a.current_revision,digest:a.digest}),'Đã lưu phiên bản '+(a.current_revision+1)+' của dòng thỏa thuận với '+name);
+      };
+      /* The contract goes drafted, then sent outside, then signed; signed only after the client approved the current revision. */
+      if(a.contract==='drafted'){
+        const send=node(actions,'button','Ghi đã gửi hợp đồng');send.type='button';
+        send.addEventListener('click',()=>sendRun(brief,a,send,()=>api(place+'/contract','PUT',{contract:'sent_outside',expected_revision:a.current_revision}),'Đã ghi: hợp đồng với '+name+' đã gửi ra ngoài'));
+      } else if(a.approval){
+        const sign=node(actions,'button','Ghi đã ký');sign.type='button';
+        sign.addEventListener('click',()=>sendRun(brief,a,sign,()=>api(place+'/contract','PUT',{contract:'signed',expected_revision:a.current_revision}),'Đã ghi: hợp đồng với '+name+' đã ký'));
+      }
+    } else if(role==='client_viewer' && a.contract!=='signed' && !a.approval){
+      /* The contact approves by the revision and the digest they read, after saying so. */
+      const local=node(block,'form',null,'influence-agreement-approve');
+      const wrapper=node(local,'label',null), box=node(wrapper,'input');box.type='checkbox';box.required=true;
+      node(wrapper,'span','Tôi đã đọc phiên bản '+a.current_revision+' của dòng thỏa thuận với '+name+' như trên');
+      const button=node(local,'button','Ghi duyệt');button.type='submit';
+      local.onsubmit=async event=>{
+        event.preventDefault();
+        if(!local.reportValidity())return;
+        await sendRun(brief,a,button,()=>api(place+'/approvals','POST',{revision:a.current_revision,digest:a.digest}),'Đã ghi duyệt phiên bản '+a.current_revision+' của dòng thỏa thuận với '+name);
+      };
+    }
+  }
+
   function scope(t,r,c,u,b) {
-    if(t!==tenant || r!==role || u!==user){epoch++;rows=[];focus=null;notice.textContent='';list.replaceChildren();builtFor='';run.clear();papers.clear();opened.clear();runFocus=null;}
+    if(t!==tenant || r!==role || u!==user){epoch++;rows=[];focus=null;notice.textContent='';list.replaceChildren();builtFor='';run.clear();papers.clear();deals.clear();opened.clear();runFocus=null;}
     tenant=t;role=r;user=u;clients=c || [];brands=b || [];
     section.hidden=!t;
     fresh.hidden=!mayWrite();

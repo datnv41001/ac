@@ -12,7 +12,14 @@ Second journey, drafts: a staff member adds a draft, the rule-based check names 
 not hold, a new revision made from the digest read makes the earlier check stop counting, the mark «đã kiểm» is offered only when
 the current revision is within scope and stops counting when the revision changes, a revision sent from a digest that moved on is
 refused and the draft read again. The client contact reads the draft and the result of its check and is offered no form.
-The helpers of both journeys are one function."""
+The helpers of both journeys are one function.
+
+Third journey, agreement lines: a staff member adds a line on a prospect from the page and makes new revisions from the digest read; the
+client contact approves by the revision and digest shown next to the line, an approval of a revision that moved on is refused and the line
+read again; staff send the contract out and record it signed only after the client approved the current revision; a signed line takes no
+new revision and offers no button.
+
+The helpers of the journeys are one function."""
 import json
 import os
 import re
@@ -43,6 +50,12 @@ DRAFT_TITLE = "Thư ngỏ tới người tạo nội dung"
 # One draft says a quote and a figure the approved wording does not hold; the other repeats none.
 OUTSIDE = "Chúng tôi muốn cộng tác vì «sản phẩm bán chạy nhất thị trường» và 37% khách hàng quay lại."
 WITHIN = "Chúng tôi muốn cộng tác vì người tạo nội dung có thể cho thấy lọ serum trong ba khung hình."
+LINE_BRIEF = "Autumn serum launch, agreement lines"
+# An agreement line names the consent form and the digest of the copy the client was shown, and a fee written in digits.
+FORM = "Consent to use the creator's video in paid media"
+DIGEST = "ab" * 32
+LINE_FEE, LINE_FEE2, LINE_FEE3 = "20000000", "18000000", "15000000"
+UNIT = "một bài đăng"
 LABELS = {"kind": "Loại ứng viên", "name": "Tên ứng viên", "outlet": "Kênh hoặc báo", "topic": "Chủ đề", "region": "Khu vực", "language": "Ngôn ngữ",
           "audience": "Khách quan tâm", "fee": "Phí như đã biết", "source_note": "Ghi chú nguồn", "fit_reason": "Lý do phù hợp"}
 
@@ -171,7 +184,7 @@ def test_staff_research_prospects_and_the_client_decides_on_what_they_read_throu
             open_panel(worker)
             expect(panel(worker).locator(".influence-prospect")).to_have_count(0)
             expect(panel(worker)).to_contain_text("Chưa có ứng viên nào.")
-            expect(card.locator(".influence-part > h3")).to_have_text(["Ứng viên", "Bản thảo"])
+            expect(card.locator(".influence-part > h3")).to_have_text(["Ứng viên", "Bản thảo", "Hồ sơ thỏa thuận"])
             form = card.locator("form.influence-prospect-add")
             fill(worker, form, PROSPECT)
             started = monotonic()
@@ -395,7 +408,7 @@ def test_staff_write_drafts_and_the_check_stays_with_the_revision_it_read(api, a
             expect(first).to_contain_text("Đã kiểm: chưa đánh dấu ở phiên bản hiện tại")
             expect(first.get_by_role("button", name="Đánh dấu đã kiểm")).to_have_count(0)
             expect(journey.card_of(worker).locator(".influence-run > summary")).to_have_text("Pha thực thi")
-            expect(journey.card_of(worker).locator(".influence-part > h3")).to_have_text(["Ứng viên", "Bản thảo"])
+            expect(journey.card_of(worker).locator(".influence-part > h3")).to_have_text(["Ứng viên", "Bản thảo", "Hồ sơ thỏa thuận"])
             expect(worker.locator("#influence-notice")).to_have_text("Đã thêm bản thảo: " + DRAFT_TITLE)
             expect(form.get_by_role("button", name="Thêm bản thảo")).to_be_focused()
             expect(form.get_by_label("Tiêu đề")).to_have_value("")
@@ -506,3 +519,176 @@ def test_staff_write_drafts_and_the_check_stays_with_the_revision_it_read(api, a
     assert [(r["revision"], r["state"], r["author_id"] == owner["id"]) for r in one["revisions"]] == [(1, "superseded", False), (2, "superseded", False), (3, "current", True)]
     (out / "browser-observations-drafts.json").write_text(json.dumps(timing | {"readings": readings}, indent=2, ensure_ascii=False) + "\n",
                                                           encoding="utf-8", newline="\n")
+
+
+@pytest.mark.parametrize("api", ["sqlite"], indirect=True)
+def test_staff_record_an_agreement_line_and_the_client_approves_the_revision_they_read(api, agency, tmp_path):
+    owner, base, ((alice, a), (bob, b)) = agency
+    editor = account(api, "Editor")
+    invite_member(api, base, owner["headers"], editor["headers"], email=editor["email"], role="editor")
+    # A brief handed over before the page opens, and the prospect its agreement line stands on.
+    brief = create(api, base + PATH, owner, {"request_key": uuid4().hex, "client_id": next(iter(a["clients"])), "title": LINE_BRIEF})
+    place = base + PATH + "/" + brief["id"]
+    create(api, place + "/items", owner, {"kind": "claim", "content": ITEM})
+    item = api.get(place, headers=owner["headers"]).json()["items"][0]
+    current = next(r for r in item["revisions"] if r["state"] == "current")
+    create(api, place + "/items/" + item["id"] + "/approvals", alice, {"revision": current["revision"], "digest": current["digest"]})
+    assert api.post(place + "/handover", headers=owner["headers"]).status_code == 200
+    made = create(api, place + "/prospects", editor, {"request_key": uuid4().hex, **PROSPECT})
+    out = Path(os.getenv("AMC_INFLUENCE_SCREENSHOTS", tmp_path))
+    out.mkdir(parents=True, exist_ok=True)
+    timing = {"synthetic": True, "viewports": [[1440, 900], [820, 1000], [390, 844]], "themes": ["light", "dark"], "steps": {}}
+    readings = []
+    problems = []  # every uncaught error of a page of the journey; none is allowed
+    with local_api() as origin, sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=os.getenv("AMC_BROWSER_EXECUTABLE") or None)
+        try:
+            journey = tools(browser, origin, problems, out, readings, LINE_BRIEF, owner["tenant"])
+            open_desk, audit = journey.open_desk, journey.audit
+
+            def held(page):
+                return journey.card_of(page).locator(".influence-agreement")
+
+            def fill_line(form, fee):
+                form.get_by_label("Mẫu đơn đồng ý").fill(FORM)
+                form.get_by_label("Mã bản đơn đồng ý").fill(DIGEST)
+                form.get_by_label("Phí").fill(fee)
+                form.get_by_label("Đơn vị tiền").fill("VND")
+                form.get_by_label("Đơn vị tính").fill(UNIT)
+
+            def reveal(block, selector):
+                """Open a closed part of a block from the keyboard; one that the audit left open stays open."""
+                if not block.locator(selector).evaluate("el => el.open"):
+                    block.locator(selector + " summary").focus()
+                    block.locator(selector + " summary").press("Enter")
+                expect(block.locator(selector)).to_have_attribute("open", "")
+
+            def confirm(block):
+                """The box that names the revision read is ticked from the keyboard; the button that sends the approval is returned."""
+                box = block.locator("form.influence-agreement-approve").get_by_role("checkbox")
+                box.focus()
+                box.press("Space")
+                expect(box).to_be_checked()
+                return block.get_by_role("button", name="Ghi duyệt")
+
+            def approvals(block):
+                return [text.split(" · bởi ")[0] for text in block.locator(".influence-agreement-approvals ol li").all_text_contents()]
+
+            # 1. A staff member adds an agreement line on a prospect from the page: its first revision, the contract drafted.
+            worker = open_desk(editor)
+            journey.open_panel(worker)
+            expect(held(worker)).to_have_count(0)
+            expect(journey.card_of(worker).locator(".influence-run")).to_contain_text("Chưa có dòng thỏa thuận nào.")
+            expect(journey.card_of(worker).locator(".influence-part > h3")).to_have_text(["Ứng viên", "Bản thảo", "Hồ sơ thỏa thuận"])
+            form = journey.card_of(worker).locator("form.influence-agreement-add")
+            form.get_by_label("Ứng viên").select_option(label=NAME + " · KOL")
+            fill_line(form, LINE_FEE)
+            started = monotonic()
+            form.get_by_role("button", name="Thêm dòng thỏa thuận").press("Enter")
+            first = held(worker)
+            expect(first).to_have_count(1)
+            timing["steps"]["add_line_to_card_ms"] = round((monotonic() - started) * 1000)
+            expect(first.locator("h5")).to_have_text("Dòng thỏa thuận · " + NAME)
+            expect(first).to_contain_text("Phiên bản: 1 · Mã nội dung (digest): ")
+            assert re.search(r"[0-9a-f]{64}", first.inner_text()), first.inner_text()
+            expect(first).to_contain_text("Mẫu đơn đồng ý: " + FORM)
+            expect(first).to_contain_text("Mã bản đơn đồng ý (digest): " + DIGEST)
+            expect(first).to_contain_text("Phí: " + LINE_FEE + " VND · Đơn vị tính: " + UNIT)
+            expect(first).to_contain_text("Hợp đồng: Đã soạn")
+            expect(first).to_contain_text("Duyệt của khách: chưa có lần duyệt nào tính cho nội dung hiện tại")
+            expect(first.get_by_role("button", name="Ghi đã gửi hợp đồng")).to_be_enabled()
+            # A line that is still drafted is not offered as signed.
+            expect(first.get_by_role("button", name="Ghi đã ký")).to_have_count(0)
+            expect(worker.locator("#influence-notice")).to_have_text("Đã thêm dòng thỏa thuận với " + NAME)
+            expect(form.get_by_role("button", name="Thêm dòng thỏa thuận")).to_be_focused()
+            audit(worker, first, "agreement-drafted")
+
+            # 2. A second revision from the revision and digest the editor read.
+            reveal(first, ".influence-agreement-revise")
+            edit = first.locator("form.influence-reline")
+            edit.get_by_label("Phí").fill(LINE_FEE2)
+            edit.get_by_role("button", name="Lưu phiên bản 2").press("Enter")
+            expect(first).to_contain_text("Phiên bản: 2 ·")
+            expect(first).to_contain_text("Phí: " + LINE_FEE2 + " VND")
+            expect(first.locator("h5")).to_be_focused()
+            worker.close()
+
+            # 3. The contact confirms the revision and the digest shown next to the line and holds the form.
+            reader = open_desk(alice)
+            journey.open_panel(reader)
+            seen = held(reader)
+            expect(seen).to_contain_text("Phiên bản: 2 ·")
+            button = confirm(seen)
+            expect(button).to_be_enabled()
+
+            # 4. Meanwhile staff make a third revision: the approval of the second is refused and the line is read again.
+            worker = open_desk(editor)
+            journey.open_panel(worker)
+            mine = held(worker)
+            reveal(mine, ".influence-agreement-revise")
+            mine.locator("form.influence-reline").get_by_label("Phí").fill(LINE_FEE3)
+            mine.locator("form.influence-reline").get_by_role("button", name="Lưu phiên bản 3").press("Enter")
+            expect(mine).to_contain_text("Phiên bản: 3 ·")
+            started = monotonic()
+            button.press("Enter")
+            expect(reader.locator("#influence-notice")).to_contain_text("changed")
+            expect(seen).to_contain_text("Phiên bản: 3 ·")
+            timing["steps"]["stale_approval_to_card_ms"] = round((monotonic() - started) * 1000)
+            expect(seen.locator("form.influence-agreement-approve").get_by_role("checkbox")).not_to_be_checked()
+            expect(seen.get_by_role("button", name="Ghi duyệt")).to_be_focused()
+            worker.close()
+
+            # 5. The contact reads the third revision and approves it; the form goes and the history names the revision.
+            started = monotonic()
+            confirm(seen).press("Enter")
+            expect(seen).to_contain_text("Duyệt của khách: Chấp thuận bởi " + alice["id"][:8] + " lúc ")
+            timing["steps"]["approve_to_card_ms"] = round((monotonic() - started) * 1000)
+            expect(seen.locator("form.influence-agreement-approve")).to_have_count(0)
+            expect(seen.locator(".influence-agreement-approvals summary")).to_have_text("Lịch sử duyệt (1)")
+            assert approvals(seen) == ["Lần 1 · trên phiên bản 3 · còn tính"], approvals(seen)
+            audit(reader, seen, "agreement-approved")
+            reader.close()
+
+            # 6. Staff send the contract out and then record it signed; a signed line takes no new revision and keeps no button.
+            worker = open_desk(editor)
+            journey.open_panel(worker)
+            first = held(worker)
+            first.get_by_role("button", name="Ghi đã gửi hợp đồng").press("Enter")
+            expect(first).to_contain_text("Hợp đồng: Đã gửi ra ngoài")
+            expect(first.get_by_role("button", name="Ghi đã ký")).to_be_enabled()
+            first.get_by_role("button", name="Ghi đã ký").press("Enter")
+            expect(first).to_contain_text("Hợp đồng: Đã ký")
+            expect(first.get_by_role("button")).to_have_count(0)
+            expect(first.locator(".influence-agreement-revise")).to_have_count(0)
+            expect(first.locator("h5")).to_be_focused()
+            audit(worker, first, "agreement-signed")
+            worker.close()
+
+            # 7. The contact reads the signed line after a reload and is offered no form and no button.
+            reader = open_desk(alice)
+            journey.open_panel(reader)
+            seen = held(reader)
+            expect(seen).to_contain_text("Hợp đồng: Đã ký")
+            expect(seen.locator("form")).to_have_count(0)
+            expect(seen.get_by_role("button")).to_have_count(0)
+            reader.close()
+
+            # 8. The contact of the other client reads neither the brief nor its agreement lines.
+            stranger = open_desk(bob)
+            expect(stranger.locator("#influence-list article")).to_have_count(0)
+            expect(stranger.locator("#influence-list")).not_to_contain_text(LINE_BRIEF)
+            timing["browser"] = browser.version
+            stranger.close()
+            assert not problems, problems
+        finally:
+            browser.close()
+    listed = api.get(place + "/agreements", headers=owner["headers"])
+    assert listed.status_code == 200
+    assert len(listed.json()) == 1
+    one = listed.json()[0]
+    assert (one["current_revision"], one["contract"], one["prospect_id"], one["author_id"]) == (3, "signed", made["id"], editor["id"])
+    assert [(r["revision"], r["state"], r["fee_amount"]) for r in one["revisions"]] == [(1, "superseded", LINE_FEE), (2, "superseded", LINE_FEE2), (3, "current", LINE_FEE3)]
+    assert [(x["revision"], x["counts"], x["by"] == alice["id"]) for x in one["approvals"]] == [(3, True, True)]
+    assert one["approval"]["state"] == "approved"
+    (out / "browser-observations-agreements.json").write_text(json.dumps(timing | {"readings": readings}, indent=2, ensure_ascii=False) + "\n",
+                                                             encoding="utf-8", newline="\n")

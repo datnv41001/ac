@@ -57,3 +57,18 @@
 .influence-draft-add button,.influence-redraft button{justify-self:start}
 .influence-draft-revise{flex:1 1 30rem;min-width:0}
 .influence-draft-revise summary{cursor:pointer;margin-bottom:.5rem;font-weight:600}
+/* The third block of the execution panel: agreement lines. A line is a card in the one column of its block. */
+.influence-agreements{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem}
+.influence-agreement{display:grid;grid-template-columns:minmax(0,1fr);gap:.25rem;min-width:0;padding:.75rem;border:1px solid var(--border);border-radius:16px}
+.influence-agreement p{margin:.25rem 0;overflow-wrap:anywhere}
+.influence-agreement h5{margin:0;overflow-wrap:anywhere}
+.influence-agreement li{overflow-wrap:anywhere}
+/* The forms of an agreement line are grids whose tracks never exceed the room there is. */
+.influence-agreement-add,.influence-reline{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr));gap:.5rem;align-items:end;min-width:0;max-width:48rem}
+.influence-agreement-add select,.influence-agreement-add input,.influence-reline input{width:100%;min-width:0}
+.influence-agreement-add button,.influence-reline button{justify-self:start}
+.influence-agreement-revise{flex:1 1 30rem;min-width:0}
+.influence-agreement-revise summary{cursor:pointer;margin-bottom:.5rem;font-weight:600}
+/* The approval form states what is approved next to the box that confirms it. */
+.influence-agreement-approve{display:flex;flex:1 1 20rem;flex-wrap:wrap;gap:.75rem;align-items:center;min-width:0}
+.influence-agreement-approve label{flex:1 1 16rem;font-weight:400}
