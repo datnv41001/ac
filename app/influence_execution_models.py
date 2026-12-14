@@ -3,7 +3,7 @@ and drafts with numbered revisions and the scope checks of the client-approved w
 prospect with the approvals of the client and the contract (part three). Every change of a prospect, of a draft or of an agreement
 line moves its revision by one; the decision, the check or the approval that counts is the newest one for the content that is current, so
 an edit makes every earlier one stop counting. Decisions, revisions and checks take inserts only; the steps of the list, of the
-outcome, of the pointer and of the mark move one at a time."""
+outcome, of the pointer and of the mark move one at a time. Part four: the event tasks of a brief, finished once, overdue only as read."""
 
 from datetime import datetime
 
@@ -246,6 +246,39 @@ class InfluenceAgreementApproval(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
 
+class InfluenceEventTask(Base):
+    """One event task of a brief that was handed over (part four); whether it is overdue is computed when it is read."""
+
+    __tablename__ = "influence_event_tasks"
+    __table_args__ = (
+        UniqueConstraint("tenant_id", "id"),
+        ForeignKeyConstraint(["tenant_id", "brief_id"], ["influence_briefs.tenant_id", "influence_briefs.id"]),
+        UniqueConstraint("tenant_id", "author_id", "request_key"),
+        CheckConstraint("length(trim(title)) > 0", name="influence_event_tasks_title"),
+        CheckConstraint("status IN ('todo','done')", name="influence_event_tasks_status"),
+        CheckConstraint("(status = 'done' AND done_at IS NOT NULL AND done_by IS NOT NULL)"
+                        " OR (status = 'todo' AND done_at IS NULL AND done_by IS NULL)", name="influence_event_tasks_finished"),
+        CheckConstraint("version > 0", name="influence_event_tasks_version"),
+        CheckConstraint("length(request_digest) = 64", name="influence_event_tasks_digest"),
+        Index("ix_influence_event_tasks_brief", "tenant_id", "brief_id", "deadline"),
+    )
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    tenant_id: Mapped[str] = mapped_column(String(36))
+    brief_id: Mapped[str] = mapped_column(String(36))
+    title: Mapped[str] = mapped_column(String(160))
+    assignee_id: Mapped[str] = mapped_column(String(36), ForeignKey("users.id"))
+    deadline: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    status: Mapped[str] = mapped_column(String(8))
+    done_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    done_by: Mapped[str | None] = mapped_column(String(36), ForeignKey("users.id"), nullable=True)
+    author_id: Mapped[str] = mapped_column(String(36), ForeignKey("users.id"))
+    version: Mapped[int] = mapped_column(Integer)
+    request_key: Mapped[str] = mapped_column(String(96))
+    request_digest: Mapped[str] = mapped_column(String(64))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
 CONTENT = ("name", "outlet", "topic", "region", "language", "audience", "fee", "source_note", "fit_reason")
 _CHANGED = " OR ".join(f"NEW.{field} IS NOT OLD.{field}" for field in CONTENT)
 
@@ -433,14 +466,54 @@ AGREEMENT_GUARDS = (
     """CREATE TRIGGER IF NOT EXISTS influence_agreement_approval_kept BEFORE DELETE ON influence_agreement_approvals
        BEGIN SELECT RAISE(ABORT,'The approvals of the client on an agreement line are append-only'); END""",
 )
+# Event tasks (part four). Mirrored: the rules that need no actor; who changes a task (staff) is kept by the application on
+# this branch. A finish is read with `IS NOT NULL` and the born state with `<>` or `IS NOT NULL` on purpose.
+TASK_GUARDS = (
+    """CREATE TRIGGER IF NOT EXISTS influence_event_task_first BEFORE INSERT ON influence_event_tasks
+       WHEN NEW.version <> 1 OR NEW.status <> 'todo' OR NEW.done_at IS NOT NULL OR NEW.done_by IS NOT NULL
+         OR NOT EXISTS (SELECT 1 FROM influence_briefs b WHERE b.tenant_id=NEW.tenant_id AND b.id=NEW.brief_id AND b.status='handed_over')
+         OR NOT EXISTS (SELECT 1 FROM memberships m WHERE m.tenant_id=NEW.tenant_id AND m.user_id=NEW.assignee_id
+                        AND m.role IN ('editor','admin','owner'))
+       BEGIN SELECT RAISE(ABORT,'An event task starts at its first version, still to do, on a brief that was handed over, with a staff member in charge'); END""",
+    """CREATE TRIGGER IF NOT EXISTS influence_event_task_fixed BEFORE UPDATE ON influence_event_tasks
+       WHEN NEW.id IS NOT OLD.id OR NEW.tenant_id IS NOT OLD.tenant_id OR NEW.brief_id IS NOT OLD.brief_id OR NEW.title IS NOT OLD.title
+         OR NEW.deadline IS NOT OLD.deadline OR NEW.author_id IS NOT OLD.author_id OR NEW.request_key IS NOT OLD.request_key
+         OR NEW.request_digest IS NOT OLD.request_digest OR NEW.created_at IS NOT OLD.created_at
+       BEGIN SELECT RAISE(ABORT,'An event task keeps its brief, its title, its deadline, its author and its request'); END""",
+    """CREATE TRIGGER IF NOT EXISTS influence_event_task_changed BEFORE UPDATE ON influence_event_tasks
+       WHEN NEW.assignee_id IS OLD.assignee_id AND NEW.status IS OLD.status AND NEW.done_at IS OLD.done_at AND NEW.done_by IS OLD.done_by
+       BEGIN SELECT RAISE(ABORT,'A change of an event task changes something'); END""",
+    """CREATE TRIGGER IF NOT EXISTS influence_event_task_version BEFORE UPDATE ON influence_event_tasks
+       WHEN NEW.version IS NOT OLD.version + 1
+       BEGIN SELECT RAISE(ABORT,'Every change of an event task moves its version by one'); END""",
+    """CREATE TRIGGER IF NOT EXISTS influence_event_task_open BEFORE UPDATE ON influence_event_tasks
+       WHEN (NEW.assignee_id IS NOT OLD.assignee_id OR NEW.status IS NOT OLD.status OR NEW.done_at IS NOT OLD.done_at OR NEW.done_by IS NOT OLD.done_by)
+         AND OLD.status = 'done'
+       BEGIN SELECT RAISE(ABORT,'A finished event task takes no change'); END""",
+    """CREATE TRIGGER IF NOT EXISTS influence_event_task_assignee BEFORE UPDATE ON influence_event_tasks
+       WHEN NEW.assignee_id IS NOT OLD.assignee_id
+         AND (OLD.status = 'done'
+              OR NOT EXISTS (SELECT 1 FROM memberships m WHERE m.tenant_id=NEW.tenant_id AND m.user_id=NEW.assignee_id
+                             AND m.role IN ('editor','admin','owner')))
+       BEGIN SELECT RAISE(ABORT,'The staff member in charge of an event task is a staff member of the tenant, and changes before the task is finished'); END""",
+    """CREATE TRIGGER IF NOT EXISTS influence_event_task_done BEFORE UPDATE ON influence_event_tasks
+       WHEN NEW.status IS NOT OLD.status
+         AND NOT (OLD.status = 'todo' AND NEW.status = 'done' AND NEW.done_at IS NOT NULL AND NEW.done_by IS NOT NULL)
+       BEGIN SELECT RAISE(ABORT,'An event task is finished once, with the time and the author of the finish; it never goes back'); END""",
+    """CREATE TRIGGER IF NOT EXISTS influence_event_task_done_together BEFORE UPDATE ON influence_event_tasks
+       WHEN NEW.status IS OLD.status AND (NEW.done_at IS NOT OLD.done_at OR NEW.done_by IS NOT OLD.done_by)
+       BEGIN SELECT RAISE(ABORT,'The time and the author of the finish are written with the finish'); END""",
+    """CREATE TRIGGER IF NOT EXISTS influence_event_task_kept BEFORE DELETE ON influence_event_tasks
+       BEGIN SELECT RAISE(ABORT,'An event task is never removed'); END""",
+)
 
 
 @event.listens_for(Base.metadata, "after_create")
 def install_sqlite_guards(metadata, connection, **kwargs):
     if connection.dialect.name == "sqlite":
-        for guard in GUARDS + DRAFT_GUARDS + AGREEMENT_GUARDS:
+        for guard in GUARDS + DRAFT_GUARDS + AGREEMENT_GUARDS + TASK_GUARDS:
             connection.exec_driver_sql(guard)
 
 
 __all__ = ["InfluenceProspect", "InfluenceDecision", "InfluenceDraft", "InfluenceDraftRevision", "InfluenceScopeCheck",
-           "InfluenceAgreement", "InfluenceAgreementRevision", "InfluenceAgreementApproval"]
+           "InfluenceAgreement", "InfluenceAgreementRevision", "InfluenceAgreementApproval", "InfluenceEventTask"]

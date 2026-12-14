@@ -7,17 +7,19 @@ current content. Part two: drafts of the brief with numbered revisions, a check 
 a draft stands verbatim in the wording the client approved, and the mark «đã kiểm», taken only after a check found the
 revision that is current within scope. Part three: the agreement file of a prospect, where each line names the consent
 form and its digest and a fee with its currency and unit, is approved by the contact of the client by revision and digest,
-and takes its contract drafted, sent_outside, signed, the last step only after that approval. The product sends nothing,
-signs nothing and pays nothing."""
+and takes its contract drafted, sent_outside, signed, the last step only after that approval. Part four: the event tasks of
+a brief (a title, a deadline with its UTC offset, a staff member in charge), finished once, overdue only as computed when
+they are read. The product sends nothing, signs nothing and pays nothing."""
 
 import hashlib
 import json
 import re
+from datetime import timezone
 from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException
-from pydantic import BaseModel, ConfigDict, Field
-from sqlalchemy import func, select
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
+from sqlalchemy import func, select, text
 from sqlalchemy.exc import DBAPIError, IntegrityError
 from sqlalchemy.orm import Session
 
@@ -29,12 +31,13 @@ from .influence_execution_models import InfluenceAgreement as Agreement
 from .influence_execution_models import InfluenceAgreementApproval as AgreementApproval
 from .influence_execution_models import InfluenceAgreementRevision as AgreementRevision
 from .influence_execution_models import InfluenceDraft as Draft
+from .influence_execution_models import InfluenceEventTask as EventTask
 from .influence_execution_models import InfluenceDraftRevision as DraftRevision
 from .influence_execution_models import InfluenceProspect as Prospect
 from .influence_execution_models import InfluenceScopeCheck as ScopeCheck
 from .influence_models import InfluenceItem as Item
 from .influence_models import InfluenceRevision as Revision
-from .models import User, new_id
+from .models import Membership, User, new_id
 from .security import current_user, require_tenant
 
 router = APIRouter(prefix="/api/tenants/{tenant_id}/influence/briefs", tags=["PR & Influence"])
@@ -810,5 +813,169 @@ def record_contract(tenant_id: str, brief_id: str, agreement_id: str, body: Step
         raise HTTPException(409, "The agreement line changed between the read and this write; read it again") from None
     audit(db, membership, user, "influence.agreement_contract", brief, agreement_id=row.id, contract=row.contract)
     result = agreement_views(db, [row])[0]
+    db.commit()
+    return result
+
+
+# --- Part four: event tasks ---------------------------------------------------------------------------------------------------------
+STAFF = ("editor", "admin", "owner")
+
+
+class AddTask(BaseModel):
+    """A new event task; in the sandbox its title is synthetic. The deadline carries its UTC offset; the staff member in
+    charge is a staff member of the tenant. The request key makes a request sent twice one task."""
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    title: str = Field(min_length=1, max_length=160)
+    deadline: AwareDatetime
+    assignee_id: str = Field(min_length=36, max_length=36)
+    request_key: str = Field(min_length=8, max_length=96)
+
+
+class ReassignTask(BaseModel):
+    """Another staff member in charge, from the version that was read."""
+    model_config = ConfigDict(extra="forbid")
+    assignee_id: str = Field(min_length=36, max_length=36)
+    expected_version: int = Field(ge=1)
+
+
+class FinishTask(BaseModel):
+    """The finish of a task, from the version that was read."""
+    model_config = ConfigDict(extra="forbid")
+    expected_version: int = Field(ge=1)
+
+
+def instant(value):
+    """The same instant on both arms: SQLite reads a timestamp without its zone, and that zone is UTC."""
+    return value.replace(tzinfo=timezone.utc) if value.tzinfo is None else value.astimezone(timezone.utc)
+
+
+def assignee_of(db, tenant_id, assignee_id):
+    """A staff member of this tenant, or 404 as for an id that exists nowhere. On PostgreSQL the membership of another
+    user is read through a function of the database: the row policy of memberships lets an editor read their own only."""
+    if db.get_bind().dialect.name == "postgresql":
+        found = db.scalar(text("SELECT amc_acl.influence_staff(:t, :u)"), {"t": tenant_id, "u": assignee_id})
+    else:
+        membership = db.get(Membership, {"tenant_id": tenant_id, "user_id": assignee_id})
+        found = membership is not None and membership.role in STAFF
+    if not found:
+        raise HTTPException(404, NOT_FOUND)
+
+
+def task_of(db, brief, task_id):
+    """One event task of the brief, or 404 as for an id that exists nowhere."""
+    row = db.scalar(select(EventTask).where(EventTask.tenant_id == brief.tenant_id, EventTask.brief_id == brief.id, EventTask.id == task_id))
+    if not row:
+        raise HTTPException(404, NOT_FOUND)
+    return row
+
+
+def task_view(db, row, now):
+    """The view of a task; whether it is overdue is computed now and stored nowhere."""
+    return {
+        "id": row.id, "tenant_id": row.tenant_id, "brief_id": row.brief_id, "title": row.title, "assignee_id": row.assignee_id,
+        "deadline": stamp(row.deadline), "status": row.status, "overdue": row.status == "todo" and instant(row.deadline) < instant(now),
+        "done_at": stamp(row.done_at), "done_by": row.done_by, "author_id": row.author_id, "version": row.version,
+        "created_at": stamp(row.created_at), "updated_at": stamp(row.updated_at),
+    }
+
+
+def task_views(db, rows):
+    now = clock(db)
+    return [task_view(db, row, now) for row in rows]
+
+
+@router.get("/{brief_id}/tasks")
+def list_tasks(tenant_id: str, brief_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    membership = require_tenant(db, user, tenant_id)
+    brief = fetch(db, membership, brief_id)
+    rows = db.scalars(select(EventTask).where(EventTask.tenant_id == brief.tenant_id, EventTask.brief_id == brief.id)
+                      .order_by(EventTask.deadline, EventTask.id)).all()
+    return task_views(db, rows)
+
+
+@router.get("/{brief_id}/tasks/{task_id}")
+def read_task(tenant_id: str, brief_id: str, task_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    membership = require_tenant(db, user, tenant_id)
+    return task_views(db, [task_of(db, fetch(db, membership, brief_id), task_id)])[0]
+
+
+@router.post("/{brief_id}/tasks", status_code=201)
+def add_task(tenant_id: str, brief_id: str, body: AddTask, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    membership = require_tenant(db, user, tenant_id, "editor")
+    brief = fetch(db, membership, brief_id)
+    if brief.status != "handed_over":
+        raise HTTPException(409, "The brief is still a draft; event tasks are planned after it is handed over")
+    # The staff member in charge belongs to this tenant; an id of another scope answers 404, as for an id that exists nowhere.
+    assignee_of(db, tenant_id, body.assignee_id)
+    fingerprint = hashlib.sha256(json.dumps([brief.id, body.title, instant(body.deadline).isoformat(), body.assignee_id], ensure_ascii=False).encode()).hexdigest()
+    prior = db.scalar(select(EventTask).where(EventTask.tenant_id == tenant_id, EventTask.author_id == user.id, EventTask.request_key == body.request_key))
+    if prior:
+        if prior.request_digest != fingerprint:
+            raise HTTPException(409, "The request key was already used for a different event task")
+        return task_views(db, [prior])[0]
+    now = clock(db)
+    row = EventTask(id=new_id(), tenant_id=tenant_id, brief_id=brief.id, title=body.title, assignee_id=body.assignee_id, deadline=instant(body.deadline),
+                    status="todo", author_id=user.id, version=1, request_key=body.request_key, request_digest=fingerprint, created_at=now, updated_at=now)
+    db.add(row)
+    try:
+        db.flush()
+    except DBAPIError as error:
+        # The same key arrived twice at once; otherwise the database keeps the brief and the staff member in charge.
+        db.rollback()
+        raise HTTPException(409, "The event task was already recorded" if isinstance(error, IntegrityError)
+                            else "The brief or its staff changed between the read and this write; read it again") from None
+    audit(db, membership, user, "influence.task_added", brief, task_id=row.id, assignee_id=row.assignee_id)
+    # The view is read in the transaction that holds the actor's proof and the row; a fresh transaction would read without them.
+    result = task_view(db, row, now)
+    db.commit()
+    return result
+
+
+@router.put("/{brief_id}/tasks/{task_id}/assignee")
+def reassign_task(tenant_id: str, brief_id: str, task_id: str, body: ReassignTask, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    membership = require_tenant(db, user, tenant_id, "editor")
+    brief = fetch(db, membership, brief_id)
+    row = task_of(db, brief, task_id)
+    if row.status == "done":
+        raise HTTPException(409, "The task is finished; it takes no change")
+    if body.expected_version != row.version:
+        raise HTTPException(409, "The task changed since it was read; read it again")
+    assignee_of(db, tenant_id, body.assignee_id)
+    if body.assignee_id == row.assignee_id:
+        raise HTTPException(422, "The task is already assigned to this staff member")
+    now = clock(db)
+    row.assignee_id, row.version, row.updated_at = body.assignee_id, row.version + 1, now
+    try:
+        db.flush()
+    except DBAPIError:
+        # The database keeps the step of the version and the staff member in charge: the task changed in between.
+        db.rollback()
+        raise HTTPException(409, "The task changed between the read and this write; read it again") from None
+    audit(db, membership, user, "influence.task_reassigned", brief, task_id=row.id, assignee_id=row.assignee_id, version=row.version)
+    result = task_view(db, row, now)
+    db.commit()
+    return result
+
+
+@router.put("/{brief_id}/tasks/{task_id}/done")
+def finish_task(tenant_id: str, brief_id: str, task_id: str, body: FinishTask, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    """A task is finished once, with the time and the author of the finish; it never goes back."""
+    membership = require_tenant(db, user, tenant_id, "editor")
+    brief = fetch(db, membership, brief_id)
+    row = task_of(db, brief, task_id)
+    if row.status == "done":
+        raise HTTPException(409, "The task is already finished; it takes no change")
+    if body.expected_version != row.version:
+        raise HTTPException(409, "The task changed since it was read; read it again")
+    now = clock(db)
+    row.status, row.done_at, row.done_by, row.version, row.updated_at = "done", now, user.id, row.version + 1, now
+    try:
+        db.flush()
+    except DBAPIError:
+        # The database keeps that a task is finished once and by the staff member who finishes it: the task changed in between.
+        db.rollback()
+        raise HTTPException(409, "The task changed between the read and this write; read it again") from None
+    audit(db, membership, user, "influence.task_done", brief, task_id=row.id, version=row.version)
+    result = task_view(db, row, now)
     db.commit()
     return result

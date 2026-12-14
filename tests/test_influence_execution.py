@@ -5,6 +5,7 @@ by naming the version and the digest of the content read, so an edit makes every
 record what happened outside (contacted, agreed, declined), in that order, on a prospect the client approved at its current
 content. The product sends nothing and pays nothing; every name here is synthetic."""
 from contextlib import contextmanager
+from datetime import datetime, timedelta, timezone
 import os
 from uuid import uuid4
 
@@ -1423,6 +1424,307 @@ def test_rival_writes_reach_every_refusal_of_the_agreement_paths_and_the_sqlite_
         assert run(("DELETE FROM influence_agreements WHERE id=:a", {"a": late["id"]}))
 
 
+# --- Part four: event tasks ---------------------------------------------------------------------------------------------------------
+def event_task(**changes):
+    """The body of a new event task: a title, a deadline that carries its UTC offset, and the staff member in charge."""
+    return {"title": "Book the venue", "deadline": "2027-03-01T10:00:00+07:00", "request_key": key("task")} | changes
+
+
+def test_an_event_task_is_overdue_only_as_read_and_the_client_only_reads(api, agency, monkeypatch):
+    """The journey of part four: staff add three tasks, each with a deadline that carries its offset and a staff member in
+    charge; two are finished, one of them after a change of the staff member in charge; the third reads as overdue once its
+    deadline has passed, and that is computed at the read (nothing stores it). The contact of the client reads the list and
+    changes nothing."""
+    import app.influence_execution as execution
+
+    owner, base, ((alice, a), _) = agency
+    editor = staff(api, base, owner, "TaskEditor", "editor")
+    helper = staff(api, base, owner, "TaskHelper", "editor")
+    client = next(iter(a["clients"]))
+    path, brief = handed(api, base, owner, editor, alice, client)
+    mine = path + f"/{brief['id']}/tasks"
+    noon = datetime(2027, 3, 1, 2, 0, tzinfo=timezone.utc)
+    moment = {"now": noon}
+    monkeypatch.setattr(execution, "clock", lambda db: moment["now"])
+    # 1. A task starts as todo, at its first version, not overdue; the deadline comes back as the same instant.
+    body = event_task(assignee_id=editor["id"])
+    venue = create(api, mine, editor, body)
+    url = mine + "/" + venue["id"]
+    assert (venue["title"], venue["assignee_id"], venue["status"], venue["overdue"], venue["version"], venue["author_id"],
+            venue["deadline"], venue["done_at"], venue["done_by"]) == ("Book the venue", editor["id"], "todo", False, 1, editor["id"], "2027-03-01T03:00:00+00:00", None, None)
+    assert create(api, mine, editor, body)["id"] == venue["id"]
+    refused(api.post(mine, headers=editor["headers"], json=body | {"title": "Another task"}), 409, "request key")
+    # A deadline without its offset, a blank title and a short request key are not a task.
+    for broken in ({"deadline": "2027-03-01T10:00:00"}, {"title": "   "}, {"request_key": "short"}):
+        assert api.post(mine, headers=editor["headers"], json=event_task(assignee_id=editor["id"], **broken)).status_code == 422
+    # 2. Three tasks; the list follows the deadlines. At noon nothing is overdue, not even the task due at noon.
+    host = create(api, mine, editor, event_task(title="Confirm the host", deadline="2027-03-01T09:30:00+07:00", assignee_id=editor["id"]))
+    backdrops = create(api, mine, editor, event_task(title="Print the backdrops", deadline="2027-03-01T09:00:00+07:00", assignee_id=editor["id"]))
+    assert [(row["title"], row["deadline"], row["overdue"]) for row in api.get(mine, headers=alice["headers"]).json()] == [
+        ("Print the backdrops", "2027-03-01T02:00:00+00:00", False), ("Confirm the host", "2027-03-01T02:30:00+00:00", False), ("Book the venue", "2027-03-01T03:00:00+00:00", False)]
+    # 3. Two tasks are finished, the venue after a change of the staff member in charge; a finished task is fixed.
+    moved = api.put(url + "/assignee", headers=editor["headers"], json={"assignee_id": helper["id"], "expected_version": 1})
+    assert (moved.status_code, moved.json()["assignee_id"], moved.json()["version"]) == (200, helper["id"], 2)
+    for row in (moved.json(), host):
+        done = api.put(mine + f"/{row['id']}/done", headers=editor["headers"], json={"expected_version": row["version"]})
+        assert (done.status_code, done.json()["status"], done.json()["overdue"], done.json()["done_by"], done.json()["done_at"], done.json()["version"]) == (
+            200, "done", False, editor["id"], "2027-03-01T02:00:00+00:00", row["version"] + 1)
+    refused(api.put(url + "/assignee", headers=editor["headers"], json={"assignee_id": editor["id"], "expected_version": 2}), 409, "finished")
+    refused(api.put(url + "/done", headers=editor["headers"], json={"expected_version": 3}), 409, "finished")
+    # 4. The third task reads as overdue once its deadline has passed: computed at the read; nothing on record says so.
+    late = mine + f"/{backdrops['id']}"
+    assert api.get(late, headers=alice["headers"]).json()["overdue"] is False
+    moment["now"] = noon + timedelta(seconds=1)
+    standing = api.get(late, headers=alice["headers"]).json()
+    assert (standing["status"], standing["overdue"], standing["version"], standing["done_at"], standing["done_by"]) == ("todo", True, 1, None, None)
+    assert [row["overdue"] for row in api.get(mine, headers=editor["headers"]).json()] == [True, False, False]
+    # 5. A change names the version that was read; the same assignee changes nothing; the assignee is a staff member.
+    refused(api.put(late + "/assignee", headers=editor["headers"], json={"assignee_id": helper["id"], "expected_version": 2}), 409, "changed since")
+    refused(api.put(late + "/assignee", headers=editor["headers"], json={"assignee_id": editor["id"], "expected_version": 1}), 422, "already")
+    refused(api.put(late + "/assignee", headers=editor["headers"], json={"assignee_id": alice["id"], "expected_version": 1}), 404, "not found")
+    refused(api.put(late + "/done", headers=editor["headers"], json={"expected_version": 2}), 409, "changed since")
+    # 6. The contact of the client reads and changes nothing, twice over; a draft brief takes no task.
+    for _ in range(2):
+        assert api.post(mine, headers=alice["headers"], json=event_task(assignee_id=editor["id"])).status_code == 404
+        assert api.put(late + "/done", headers=alice["headers"], json={"expected_version": 1}).status_code == 404
+    assert len(api.get(mine, headers=alice["headers"]).json()) == 3
+    sketch = create(api, path, editor, {"client_id": client, "title": "Draft brief", "request_key": key("brief")})
+    refused(api.post(path + f"/{sketch['id']}/tasks", headers=editor["headers"], json=event_task(assignee_id=editor["id"])), 409, "draft")
+    assert api.get(path + f"/{sketch['id']}/tasks", headers=editor["headers"]).json() == []
+    assert api.post(mine, headers=editor["headers"], json=event_task(assignee_id=alice["id"])).status_code == 404
+
+
+def test_only_this_tenant_and_this_client_see_or_change_event_tasks_and_the_database_keeps_the_rules(api, agency):
+    """With real records of another scope: the owner of another tenant, a contact of another client of this tenant, the
+    contact of the client and staff below the role read nothing or write nothing, twice over. Outside the API the same holds
+    on the database itself, with every rule read in raw SQL: who writes, the staff member in charge, the step of the version,
+    the finish and its author, the history."""
+    owner, base, ((alice, a), (bob, b)) = agency
+    editor, viewer = staff(api, base, owner, "TaskIsoEditor", "editor"), staff(api, base, owner, "TaskIsoViewer", "viewer")
+    stranger = account(api, "ElsewhereTasks")
+    client = next(iter(a["clients"]))
+    path, brief = handed(api, base, owner, editor, alice, client)
+    mine = path + f"/{brief['id']}/tasks"
+    row = create(api, mine, editor, event_task(assignee_id=editor["id"]))
+    url = mine + "/" + row["id"]
+
+    def writes(headers):
+        """A task, a change of assignee and a finish, sent one after the other with the headers given."""
+        requests = [lambda: api.post(mine, headers=headers, json=event_task(assignee_id=editor["id"])),
+                    lambda: api.put(url + "/assignee", headers=headers, json={"assignee_id": owner["id"], "expected_version": 1}),
+                    lambda: api.put(url + "/done", headers=headers, json={"expected_version": 1})]
+        return [request() for request in requests]
+
+    # Another tenant and a contact of another client of this tenant: every read and every write is refused twice.
+    for outsider in (stranger, bob):
+        for _ in range(2):
+            for response in (api.get(mine, headers=outsider["headers"]), api.get(url, headers=outsider["headers"]), *writes(outsider["headers"])):
+                assert response.status_code == 404, response.text
+    # The contact of the client reads but writes nothing; staff below the role write nothing.
+    for _ in range(2):
+        for response in (*writes(alice["headers"]), *writes(viewer["headers"])):
+            assert response.status_code == 404, response.text
+    assert [item["id"] for item in api.get(mine, headers=alice["headers"]).json()] == [row["id"]]
+    assert api.get(f"/api/tenants/{stranger['tenant']}{PATH}", headers=stranger["headers"]).json() == []
+
+    bind = bind_of()
+    if bind.dialect.name != "postgresql":
+        return
+    tenant = owner["tenant"]
+    for hidden in (bob, stranger):
+        with Session(bind) as db:
+            set_context(db, actor=hidden["id"], tenant=tenant)
+            sign_actor(db, hidden["id"])
+            assert db.execute(text("SELECT id FROM influence_event_tasks")).all() == []
+    for allowed in (editor, alice):
+        with Session(bind) as db:
+            set_context(db, actor=allowed["id"], tenant=tenant)
+            sign_actor(db, allowed["id"])
+            assert [r[0] for r in db.execute(text("SELECT id FROM influence_event_tasks WHERE id=:id"), {"id": row["id"]}).all()] == [row["id"]]
+
+    ins = """INSERT INTO influence_event_tasks (id, tenant_id, brief_id, title, assignee_id, deadline, status, done_at, done_by, author_id, version, request_key, request_digest, created_at, updated_at)
+             VALUES (:id, :t, :b, 'Raw task', :a, '2027-03-01 03:00:00+00', 'todo', NULL, NULL, :u, 1, :k, :d, clock_timestamp(), clock_timestamp())"""
+    moving = "UPDATE influence_event_tasks SET assignee_id={who}, version=version+{step}, updated_at=clock_timestamp() WHERE id=:id"
+    finishing = "UPDATE influence_event_tasks SET status='done', done_at=clock_timestamp(), done_by={by}, version=version+1, updated_at=clock_timestamp() WHERE id=:id"
+
+    def born(who, assignee=None, brief_id=brief["id"]):
+        return {"id": str(uuid4()), "t": tenant, "b": brief_id, "a": assignee or who["id"], "u": who["id"], "k": f"raw-{uuid4().hex}", "d": uuid4().hex + uuid4().hex}
+
+    other = staff(api, base, owner, "TaskIsoOther", "admin")
+    # Control: an editor writes a task of a handed-over brief in raw SQL, with a staff member in charge. The same is refused
+    # for a client contact, for the owner of another tenant, for an assignee who is not a staff member, for a task born
+    # finished and for a draft brief; a blank title breaks a constraint.
+    assert raw_sqlstate(bind, editor, tenant, ins, born(editor)) is None
+    assert raw_sqlstate(bind, alice, tenant, ins, born(alice)) == "42501"
+    assert raw_sqlstate(bind, stranger, tenant, ins, born(stranger)) == "42501"
+    assert raw_sqlstate(bind, editor, tenant, ins, born(editor, assignee=alice["id"])) == "42501"
+    assert raw_sqlstate(bind, editor, tenant, ins, born(editor, assignee=viewer["id"])) == "42501"
+    assert raw_sqlstate(bind, editor, tenant, ins.replace("'todo', NULL, NULL", "'done', clock_timestamp(), :u"), born(editor)) == "42501"
+    assert raw_sqlstate(bind, editor, tenant, ins.replace("'Raw task', :a", "'   ', :a"), born(editor)) == "23514"
+    sketch = create(api, path, editor, {"client_id": client, "title": "Draft brief", "request_key": key("brief")})
+    assert raw_sqlstate(bind, editor, tenant, ins, born(editor, brief_id=sketch["id"])) == "42501"
+    # A change of assignee moves the version by one, to a staff member, on a task that is not finished; a change changes
+    # something; the fixed columns stay; nothing is removed; a client contact matches no row.
+    assert raw_sqlstate(bind, editor, tenant, moving.format(who=":a2", step=1), {"id": row["id"], "a2": other["id"]}) is None
+    assert raw_sqlstate(bind, editor, tenant, moving.format(who=":a2", step=2), {"id": row["id"], "a2": other["id"]}) == "55000"
+    assert raw_sqlstate(bind, editor, tenant, moving.format(who=":a2", step=1), {"id": row["id"], "a2": alice["id"]}) == "42501"
+    assert raw_update(bind, alice, tenant, moving.format(who=":a2", step=1), {"id": row["id"], "a2": other["id"]}) == (None, 0)
+    assert raw_update(bind, editor, tenant, moving.format(who=":a2", step=1), {"id": row["id"], "a2": other["id"]}) == (None, 1)
+    assert raw_sqlstate(bind, editor, tenant, "UPDATE influence_event_tasks SET updated_at=clock_timestamp() WHERE id=:id", {"id": row["id"]}) == "55000"
+    assert raw_sqlstate(bind, editor, tenant, "UPDATE influence_event_tasks SET title='Another title' WHERE id=:id", {"id": row["id"]}) == "42501"
+    assert raw_sqlstate(bind, editor, tenant, "DELETE FROM influence_event_tasks WHERE id=:id", {"id": row["id"]}) == "42501"
+    # A task is finished with the time and the author of the finish; the author is the staff member who finishes it; a
+    # finished task takes no change and never goes back.
+    fresh = create(api, mine, editor, event_task(assignee_id=editor["id"]))
+    fid = {"id": fresh["id"]}
+    assert raw_sqlstate(bind, editor, tenant, finishing.format(by=":u"), fid | {"u": editor["id"]}) is None
+    assert raw_sqlstate(bind, editor, tenant, finishing.format(by=":u"), fid | {"u": other["id"]}) == "55000"
+    assert raw_sqlstate(bind, editor, tenant, "UPDATE influence_event_tasks SET status='done', version=version+1, updated_at=clock_timestamp() WHERE id=:id", fid) == "42501"
+    sealed = api.put(mine + f"/{fresh['id']}/done", headers=editor["headers"], json={"expected_version": 1}).json()
+    assert (sealed["status"], sealed["version"], sealed["done_by"]) == ("done", 2, editor["id"])
+    assert raw_sqlstate(bind, editor, tenant, moving.format(who=":a2", step=1), fid | {"a2": other["id"]}) == "42501"
+    assert raw_sqlstate(bind, editor, tenant, "UPDATE influence_event_tasks SET status='todo', done_at=NULL, done_by=NULL, version=version+1, updated_at=clock_timestamp() WHERE id=:id", fid) == "42501"
+    assert raw_sqlstate(bind, editor, tenant, "UPDATE influence_event_tasks SET done_at=done_at + interval '1 hour' WHERE id=:id", fid) == "55000"
+
+
+def test_every_staff_write_on_an_event_task_leaves_one_audit_event(api, agency):
+    """Each write by a staff member on an event task leaves one audit event that names the brief and the actor: adding the
+    task, changing the assignee, finishing it. A request sent again and a refused request leave none; the client writes
+    nothing."""
+    owner, base, ((alice, a), _) = agency
+    editor = staff(api, base, owner, "TaskAuditEditor", "editor")
+    path, brief = handed(api, base, owner, editor, alice, next(iter(a["clients"])))
+    before = audit_of(brief["id"])
+    mine = path + f"/{brief['id']}/tasks"
+    body = event_task(assignee_id=editor["id"])
+    row = create(api, mine, editor, body)
+    url = mine + "/" + row["id"]
+    events = [("influence.task_added", editor["id"])]
+    assert audit_of(brief["id"]) == sorted(before + events)
+    # The same request sent again gives the same task and leaves no event; a refused request leaves none.
+    assert create(api, mine, editor, body)["id"] == row["id"]
+    refused(api.post(mine, headers=editor["headers"], json=body | {"title": "Another task"}), 409, "request key")
+    refused(api.put(url + "/assignee", headers=editor["headers"], json={"assignee_id": editor["id"], "expected_version": 1}), 422, "already")
+    assert audit_of(brief["id"]) == sorted(before + events)
+    # A change of assignee leaves one event.
+    events.append(("influence.task_reassigned", owner["id"]))
+    assigned = api.put(url + "/assignee", headers=owner["headers"], json={"assignee_id": owner["id"], "expected_version": 1})
+    assert (assigned.status_code, assigned.json().get("assignee_id"), assigned.json().get("version")) == (200, owner["id"], 2), assigned.text
+    assert audit_of(brief["id"]) == sorted(before + events)
+    # The finish leaves one event; finishing again is refused and leaves none.
+    events.append(("influence.task_done", editor["id"]))
+    finished = api.put(url + "/done", headers=editor["headers"], json={"expected_version": 2})
+    assert (finished.status_code, finished.json().get("status"), finished.json().get("version")) == (200, "done", 3), finished.text
+    assert audit_of(brief["id"]) == sorted(before + events)
+    refused(api.put(url + "/done", headers=editor["headers"], json={"expected_version": 3}), 409, "finished")
+    assert audit_of(brief["id"]) == sorted(before + events)
+
+
+def test_rival_writes_reach_every_refusal_of_the_event_task_paths_and_the_sqlite_guards_hold(api, agency, monkeypatch):
+    """On PostgreSQL a rival write lands between the read and the write of each refusal branch: three branches (adding a
+    task, changing the assignee, finishing), each reached and answering 409 with the text of its branch. On SQLite the same
+    branches are reached by a failure injected at the flush, with the same texts, and the guards of the table are read directly."""
+    owner, base, ((alice, a), _) = agency
+    editor = staff(api, base, owner, "TaskRaceEditor", "editor")
+    helper = staff(api, base, owner, "TaskRaceHelper", "editor")
+    viewer = staff(api, base, owner, "TaskRaceViewer", "viewer")
+    client = next(iter(a["clients"]))
+    path, brief = handed(api, base, owner, editor, alice, client)
+    mine = path + f"/{brief['id']}/tasks"
+    bind, tenant = bind_of(), owner["tenant"]
+
+    ins = """INSERT INTO influence_event_tasks (id, tenant_id, brief_id, title, assignee_id, deadline, status, author_id, version, request_key, request_digest, created_at, updated_at)
+             VALUES (:id, :t, :b, 'Rival task', :a, '2027-03-01 03:00:00+00', 'todo', :u, 1, :k, :d, clock_timestamp(), clock_timestamp())"""
+    moving = "UPDATE influence_event_tasks SET assignee_id=:a, version=version+1, updated_at=clock_timestamp() WHERE id=:id"
+    finishing = "UPDATE influence_event_tasks SET status='done', done_at=clock_timestamp(), done_by=:u, version=version+1, updated_at=clock_timestamp() WHERE id=:id"
+
+    def rival(who, statement, names):
+        return rival_of(bind, who, tenant, statement, names)
+
+    if bind.dialect.name == "postgresql":
+        # 1. The same request key arrives first from a rival: the task is already recorded.
+        body = event_task(assignee_id=editor["id"])
+        same_key = {"id": str(uuid4()), "t": tenant, "b": brief["id"], "a": editor["id"], "u": editor["id"], "k": body["request_key"], "d": uuid4().hex + uuid4().hex}
+        refused(with_rival(monkeypatch, rival(editor, ins, same_key), lambda: api.post(mine, headers=editor["headers"], json=body)), 409, "already recorded")
+        # 2. A rival changes the assignee between the read of the editor and their change: the version moved.
+        row = create(api, mine, editor, event_task(assignee_id=editor["id"]))
+        url = mine + "/" + row["id"]
+        refused(with_rival(monkeypatch, rival(owner, moving, {"id": row["id"], "a": owner["id"]}),
+                           lambda: api.put(url + "/assignee", headers=editor["headers"], json={"assignee_id": helper["id"], "expected_version": 1})), 409, "changed between the read")
+        assert api.get(url, headers=editor["headers"]).json()["assignee_id"] == owner["id"]
+        # 3. A rival finishes the task between the read of the editor and their finish: the task is already finished.
+        row = create(api, mine, editor, event_task(assignee_id=editor["id"]))
+        url = mine + "/" + row["id"]
+        refused(with_rival(monkeypatch, rival(owner, finishing, {"id": row["id"], "u": owner["id"]}),
+                           lambda: api.put(url + "/done", headers=editor["headers"], json={"expected_version": 1})), 409, "changed between the read")
+        standing = api.get(url, headers=editor["headers"]).json()
+        assert (standing["status"], standing["version"], standing["done_by"]) == ("done", 2, owner["id"])
+    else:
+        # The refusal branches, each reached once by a failure injected at the flush.
+        dup, guard = (lambda: IntegrityError("ins", {}, Exception("dup"))), (lambda: DBAPIError("upd", {}, Exception("step")))
+
+        def refused_by(exc_factory, call, word):
+            refused(with_flush_error(exc_factory, call), 409, word)
+
+        refused_by(dup, lambda: api.post(mine, headers=editor["headers"], json=event_task(assignee_id=editor["id"])), "already recorded")
+        row = create(api, mine, editor, event_task(assignee_id=editor["id"]))
+        url = mine + "/" + row["id"]
+        refused_by(guard, lambda: api.put(url + "/assignee", headers=editor["headers"], json={"assignee_id": helper["id"], "expected_version": 1}), "changed between the read")
+        refused_by(guard, lambda: api.put(url + "/done", headers=editor["headers"], json={"expected_version": 1}), "changed between the read")
+        # The refusals wrote nothing: the task added by the editor is the only event about a task.
+        assert [event for event in audit_of(brief["id"]) if event[0].startswith("influence.task_")] == [("influence.task_added", editor["id"])]
+        sketch = create(api, path, editor, {"client_id": client, "title": "Draft brief", "request_key": key("brief")})
+        sealed = create(api, mine, editor, event_task(title="Already finished", assignee_id=editor["id"]))
+        sealed = api.put(mine + f"/{sealed['id']}/done", headers=editor["headers"], json={"expected_version": 1}).json()
+
+        messages = []
+
+        def run(*statements):
+            """One transaction of raw statements; True when the database refused it (the message is kept for the assertion)."""
+            try:
+                with Session(bind) as s, s.begin():
+                    for statement, values in statements:
+                        s.execute(text(statement), values)
+            except DBAPIError as error:
+                messages.append(str(error.orig))
+                return True
+            return False
+
+        def fresh(**changes):
+            return {"id": str(uuid4()), "t": tenant, "b": brief["id"], "a": editor["id"], "u": editor["id"], "k": f"raw-{uuid4().hex}", "d": uuid4().hex + uuid4().hex} | changes
+
+        line = ("INSERT INTO influence_event_tasks (id, tenant_id, brief_id, title, assignee_id, deadline, status, author_id, version, request_key, request_digest, created_at, updated_at) "
+                "VALUES (:id, :t, :b, 'Raw task', :a, '2027-03-01 03:00:00', '{status}', :u, {version}, :k, :d, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)")
+        moving = "UPDATE influence_event_tasks SET assignee_id={who}, version=version+{step}, updated_at=CURRENT_TIMESTAMP WHERE id=:id"
+        # Control: a task is born todo, at its first version, with a staff member in charge, on a brief that was handed over.
+        assert not run((line.format(status="todo", version=1), fresh())), messages[-1:]
+        # The guards of the tasks: how a task is born, the fixed columns, a change changes something, the version moves by one.
+        assert run((line.format(status="done", version=1), fresh()))
+        assert run((line.format(status="todo", version=2), fresh()))
+        assert run((line.format(status="todo", version=1), fresh(a=alice["id"])))
+        assert run((line.format(status="todo", version=1), fresh(a=viewer["id"])))
+        assert run((line.format(status="todo", version=1), fresh(b=sketch["id"])))
+        assert run(("UPDATE influence_event_tasks SET title='Another title', updated_at=CURRENT_TIMESTAMP WHERE id=:id", {"id": row["id"]}))
+        assert run(("UPDATE influence_event_tasks SET updated_at=CURRENT_TIMESTAMP WHERE id=:id", {"id": row["id"]}))
+        assert run((moving.format(who=":a", step=2), {"id": row["id"], "a": helper["id"]}))
+        assert run((moving.format(who=":a", step=1), {"id": row["id"], "a": alice["id"]}))
+        # Control: the assignee changes to a staff member and the version moves by one, on record.
+        assert not run((moving.format(who=":a", step=1), {"id": row["id"], "a": helper["id"]})), messages[-1:]
+        assert api.get(url, headers=editor["headers"]).json()["version"] == 2
+        # The finish: with its time and its author together, once, never back; a finished task takes no change.
+        finishing = "UPDATE influence_event_tasks SET status='done'{time}, version=version+{step}, updated_at=CURRENT_TIMESTAMP WHERE id=:id"
+        assert run((finishing.format(time="", step=1), {"id": row["id"]}))
+        assert run((finishing.format(time=", done_at=CURRENT_TIMESTAMP", step=1), {"id": row["id"]}))
+        assert run((finishing.format(time=", done_at=CURRENT_TIMESTAMP, done_by=:u", step=2), {"id": row["id"], "u": editor["id"]}))
+        assert not run((finishing.format(time=", done_at=CURRENT_TIMESTAMP, done_by=:u", step=1), {"id": row["id"], "u": editor["id"]})), messages[-1:]
+        assert api.get(url, headers=editor["headers"]).json()["status"] == "done"
+        assert run((moving.format(who=":a", step=1), {"id": row["id"], "a": helper["id"]}))
+        assert run(("UPDATE influence_event_tasks SET status='todo', done_at=NULL, done_by=NULL, version=version+1, updated_at=CURRENT_TIMESTAMP WHERE id=:id", {"id": row["id"]}))
+        assert run(("UPDATE influence_event_tasks SET done_at=CURRENT_TIMESTAMP, updated_at=CURRENT_TIMESTAMP WHERE id=:id", {"id": row["id"]}))
+        assert run(("DELETE FROM influence_event_tasks WHERE id=:id", {"id": sealed["id"]}))
+
+
+
 class SameConnection:
     """A bind whose only connection is the one the test holds, so startup reads the uncommitted partial state."""
 
@@ -1435,16 +1737,16 @@ class SameConnection:
 
 
 @pytest.mark.skipif(os.environ.get("AMC_TEST_PG") != "1", reason="Real version table and startup check required")
-def test_startup_refuses_a_partial_influence_line_at_version_4():
-    """With version 4 of the influence line installed the API starts; without the version table, with version 4 missing, with
+def test_startup_refuses_a_partial_influence_line_at_version_5():
+    """With version 5 of the influence line installed the API starts; without the version table, with version 5 missing, with
     another version in its place or with a version beyond it, the same startup check refuses."""
     admin = create_engine("postgresql+psycopg://", creator=lambda: psycopg.connect(os.environ["AMC_MIGRATION_DSN"]), poolclass=NullPool)
     try:
         with admin.connect() as owner:
             assert owner.scalar(text("SELECT current_database()")).startswith("amc_test")
             assert influence_installed(owner)
-            for statement in ("DROP TABLE amc_acl.influence_versions", "UPDATE amc_acl.influence_versions SET version = 5 WHERE version = 4",
-                              "DELETE FROM amc_acl.influence_versions WHERE version = 4", "INSERT INTO amc_acl.influence_versions VALUES (5)"):
+            for statement in ("DROP TABLE amc_acl.influence_versions", "UPDATE amc_acl.influence_versions SET version = 6 WHERE version = 5",
+                              "DELETE FROM amc_acl.influence_versions WHERE version = 5", "INSERT INTO amc_acl.influence_versions VALUES (6)"):
                 owner.rollback()
                 owner.begin()
                 owner.execute(text(statement))
