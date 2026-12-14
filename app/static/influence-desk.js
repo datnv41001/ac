@@ -6,7 +6,9 @@
    anything else is offered. Every text is written with textContent, so nothing a user typed is read as markup.
    A brief that was handed over opens its execution phase in its card: staff research prospects and move them to the shortlist, the
    contact of the client approves or rejects a shortlisted prospect by the version and the digest of the content they read, and staff
-   record what happened outside on a prospect the client approved at its current content. */
+   record what happened outside on a prospect the client approved at its current content.
+   After the hand-over staff also record what a post reached, with the source of the figures and its date, and reconcile a declared
+   outcome once with the digest of its receipt; the totals are the server's, computed when they are read. */
 function createInfluenceDesk(api) {
   const by = id => document.getElementById(id);
   const section = by('influence-desk'), fresh = by('influence-new'), form = by('influence-form'), list = by('influence-list'), notice = by('influence-notice');
@@ -23,7 +25,7 @@ function createInfluenceDesk(api) {
   const prospectFields=[['kind','Loại ứng viên','select'],['name','Tên ứng viên',160],['outlet','Kênh hoặc báo',120],['topic','Chủ đề',160],['region','Khu vực',80],
     ['language','Ngôn ngữ',32],['audience','Khách quan tâm',80],['fee','Phí như đã biết',80],['source_note','Ghi chú nguồn',400],['fit_reason','Lý do phù hợp',400]];
   let tenant='', role='', user='', clients=[], brands=[], rows=[], epoch=0, focus=null, builtFor='';
-  let run=new Map(), papers=new Map(), deals=new Map(), plans=new Map(), opened=new Set(), runFocus=null;
+  let run=new Map(), papers=new Map(), deals=new Map(), plans=new Map(), marks=new Map(), opened=new Set(), runFocus=null;
   const node=(parent,tag,text,className)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(className)n.className=className;parent.append(n);return n;};
   const root=()=>'/api/tenants/'+encodeURIComponent(tenant)+'/influence/briefs';
   const when=value=>new Date(value).toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'});
@@ -207,8 +209,8 @@ function createInfluenceDesk(api) {
 
   function drawRun(body,brief) {
     body.replaceChildren();
-    const found=run.get(brief.id), written=papers.get(brief.id), agreed=deals.get(brief.id), worked=plans.get(brief.id);
-    if(!found || !written || !agreed || !worked){node(body,'p','Đang đọc pha thực thi…','empty');return;}
+    const found=run.get(brief.id), written=papers.get(brief.id), agreed=deals.get(brief.id), worked=plans.get(brief.id), tally=marks.get(brief.id);
+    if(!found || !written || !agreed || !worked || !tally){node(body,'p','Đang đọc pha thực thi…','empty');return;}
     /* One block a part of the execution; each shows only what the signed-in role may do. */
     const prospects=node(body,'section',null,'influence-part');
     node(prospects,'h3','Ứng viên');
@@ -235,19 +237,26 @@ function createInfluenceDesk(api) {
     const board=node(work,'div',null,'influence-tasks');
     if(!worked.length)node(board,'p','Chưa có việc nào.','empty');
     for(const t of worked)taskCard(board,brief,t,crew);
+    const gains=node(body,'section',null,'influence-part');
+    node(gains,'h3','Đo lường kết quả');
+    node(gains,'p','Tính lúc '+when(tally.summary.computed_at)+' · Đã đối soát: '+figures(tally.summary.reconciled)+' · Đã khai, chưa đối soát: '+figures(tally.summary.declared),'influence-outcome-totals');
+    if(mayWrite())addOutcome(gains,brief,found,written);
+    const ledger=node(gains,'div',null,'influence-outcomes');
+    if(!tally.outcomes.length)node(ledger,'p','Chưa có kết quả đo nào.','empty');
+    for(const o of tally.outcomes)outcomeCard(ledger,brief,o,found,written);
   }
 
   async function loadRun(brief) {
     const generation=epoch;
-    run.set(brief.id,null);papers.set(brief.id,null);deals.set(brief.id,null);plans.set(brief.id,null);
+    run.set(brief.id,null);papers.set(brief.id,null);deals.set(brief.id,null);plans.set(brief.id,null);marks.set(brief.id,null);
     try {
       const base=root()+'/'+encodeURIComponent(brief.id);
-      const found=await api(base+'/prospects'), written=await api(base+'/drafts'), agreed=await api(base+'/agreements'), worked=await api(base+'/tasks');
+      const found=await api(base+'/prospects'), written=await api(base+'/drafts'), agreed=await api(base+'/agreements'), worked=await api(base+'/tasks'), measured=await api(base+'/outcomes'), summed=await api(base+'/outcomes/summary');
       if(generation!==epoch)return;
-      run.set(brief.id,found);papers.set(brief.id,written);deals.set(brief.id,agreed);plans.set(brief.id,worked);
+      run.set(brief.id,found);papers.set(brief.id,written);deals.set(brief.id,agreed);plans.set(brief.id,worked);marks.set(brief.id,{outcomes:measured,summary:summed});
     } catch(e){
       if(generation!==epoch)return;
-      run.delete(brief.id);papers.delete(brief.id);deals.delete(brief.id);plans.delete(brief.id);
+      run.delete(brief.id);papers.delete(brief.id);deals.delete(brief.id);plans.delete(brief.id);marks.delete(brief.id);
       notice.textContent=refused(e);
       return;
     }
@@ -631,8 +640,79 @@ function createInfluenceDesk(api) {
     }
   }
 
+  /* Part five (AD-60): the outcomes of the brief. A staff member declares what a post reached, about one prospect or one draft, with
+     the source of the figures and its date; a declared outcome is reconciled once with the digest of its receipt. The digest of a
+     receipt file chosen here is computed by the browser: the file is not sent, only its digest. The totals are the server's, computed
+     when they are read. A declared outcome takes no change on this page yet: withdrawing one comes with the next version of the line. */
+  const subjectName=(id,found,written)=>{const p=found.find(p=>p.id===id);if(p)return 'Ứng viên: '+p.name;const d=written.find(d=>d.id===id);return d ? 'Bản thảo: '+d.title : 'mã '+(id || '').slice(0,8);};
+  const day=value=>{const [y,m,d]=value.split('-');return d+'/'+m+'/'+y;};
+  const amount=value=>new Intl.NumberFormat('vi-VN').format(value);
+  const figures=t=>t.count+' kết quả · tiếp cận '+amount(t.reach)+', lượt xem '+amount(t.views)+', tương tác '+amount(t.interactions)+', chia sẻ lại '+amount(t.reposts);
+
+  function addOutcome(parent,brief,found,written) {
+    const local=node(parent,'form',null,'influence-outcome-add');
+    const about=choose(local,'Về',[...found.map(p=>[p.id,'Ứng viên: '+p.name]),...written.map(d=>[d.id,'Bản thảo: '+d.title])]);
+    const address=input(local,'Địa chỉ bài đăng','text');address.maxLength=240;
+    const posted=input(local,'Ngày đăng','date');
+    const numbers={};
+    for(const [field,label] of [['reach','Tiếp cận'],['views','Lượt xem'],['interactions','Tương tác'],['reposts','Chia sẻ lại']]){
+      const el=input(local,label,'number');el.min='0';el.max='1000000000000';el.step='1';numbers[field]=el;
+    }
+    const origin=input(local,'Nguồn số liệu','text');origin.maxLength=160;
+    const dated=input(local,'Ngày của nguồn','date');
+    const button=node(local,'button','Ghi kết quả đo');button.type='submit';
+    node(parent,'p','Nguồn số liệu không được cũ hơn ngày đăng. Một kết quả đã ghi chưa rút lại được ở phiên bản này của trang.','influence-draft-meta');
+    let request='';
+    local.oninput=()=>{if(!request)request=crypto.randomUUID();};
+    local.onsubmit=async event=>{
+      event.preventDefault();
+      if(!local.reportValidity())return;
+      const id=about.value, prospect=found.some(p=>p.id===id);
+      const body={post_address:address.value.trim(),posted_on:posted.value,reach:Number(numbers.reach.value),views:Number(numbers.views.value),interactions:Number(numbers.interactions.value),
+        reposts:Number(numbers.reposts.value),source:origin.value.trim(),source_date:dated.value,request_key:request || crypto.randomUUID(),[prospect ? 'prospect_id' : 'draft_id']:id};
+      /* The request key stays until the outcome is recorded, so sending the same form again does not make a second outcome. */
+      if(await sendRun(brief,null,button,()=>api(root()+'/'+encodeURIComponent(brief.id)+'/outcomes','POST',body),'Đã ghi kết quả đo: '+about.options[about.selectedIndex].text)){
+        request='';local.reset();
+      }
+    };
+  }
+
+  function outcomeCard(ledger,brief,o,found,written) {
+    const block=node(ledger,'article',null,'influence-outcome');block.dataset.id=o.id;block.dataset.status=o.status;
+    const place=root()+'/'+encodeURIComponent(brief.id)+'/outcomes/'+encodeURIComponent(o.id), about=subjectName(o.prospect_id || o.draft_id,found,written);
+    const head=node(block,'h5',about+' · '+(o.status==='reconciled' ? 'Đã đối soát' : 'Đã khai, chưa đối soát'));head.tabIndex=-1;
+    node(block,'p','Bài đăng: '+o.post_address+' · Ngày đăng: '+day(o.posted_on));
+    node(block,'p','Tiếp cận: '+amount(o.reach)+' · Lượt xem: '+amount(o.views)+' · Tương tác: '+amount(o.interactions)+' · Chia sẻ lại: '+amount(o.reposts));
+    node(block,'p','Nguồn số liệu: '+o.source+' · Ngày của nguồn: '+day(o.source_date));
+    if(o.status==='reconciled')node(block,'p','Đối soát lúc '+when(o.reconciled_at)+' bởi '+who(o.reconciled_by)+' · Mã biên lai: '+o.receipt_digest,'influence-draft-digest');
+    node(block,'p','Phiên bản: '+o.version+' · Ghi lúc '+when(o.created_at)+' bởi '+who(o.author_id)+' · sửa lần cuối '+when(o.updated_at),'influence-draft-meta');
+    if(mayWrite() && o.status==='declared'){
+      const actions=node(block,'div',null,'influence-actions');
+      /* A declared outcome is reconciled once, from the version the page read, with the digest of its receipt. */
+      const proof=node(actions,'details',null,'influence-outcome-reconcile');
+      node(proof,'summary','Đối soát bằng biên lai');
+      const local=node(proof,'form',null,'influence-reconcile');
+      /* The file is read here and gives its digest; where the browser has no such API the digest is written by hand. */
+      if(crypto.subtle){
+        const wrapper=node(local,'label','Tệp biên lai'), file=node(wrapper,'input');file.type='file';file.required=false;
+        file.addEventListener('change',async()=>{
+          const picked=file.files[0];if(!picked)return;
+          try{const hash=await crypto.subtle.digest('SHA-256',await picked.arrayBuffer());code.value=[...new Uint8Array(hash)].map(b=>b.toString(16).padStart(2,'0')).join('');}
+          catch(e){notice.textContent='Không đọc được tệp biên lai: '+e.message;}
+        });
+      }
+      const code=input(local,'Mã biên lai','text');code.maxLength=64;code.pattern='[0-9a-fA-F]{64}';code.spellcheck=false;
+      const save=node(local,'button','Ghi đã đối soát');save.type='submit';
+      local.onsubmit=async event=>{
+        event.preventDefault();
+        if(!local.reportValidity())return;
+        await sendRun(brief,o,save,()=>api(place+'/receipt','PUT',{receipt_digest:code.value.trim().toLowerCase(),expected_version:o.version}),'Đã đối soát kết quả đo: '+about);
+      };
+    }
+  }
+
   function scope(t,r,c,u,b) {
-    if(t!==tenant || r!==role || u!==user){epoch++;rows=[];focus=null;notice.textContent='';list.replaceChildren();builtFor='';run.clear();papers.clear();deals.clear();plans.clear();opened.clear();runFocus=null;}
+    if(t!==tenant || r!==role || u!==user){epoch++;rows=[];focus=null;notice.textContent='';list.replaceChildren();builtFor='';run.clear();papers.clear();deals.clear();plans.clear();marks.clear();opened.clear();runFocus=null;}
     tenant=t;role=r;user=u;clients=c || [];brands=b || [];
     section.hidden=!t;
     fresh.hidden=!mayWrite();

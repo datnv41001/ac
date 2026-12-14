@@ -84,3 +84,13 @@
 .influence-task-add button,.influence-reassign button{justify-self:start}
 .influence-task-reassign{flex:1 1 30rem;min-width:0}
 .influence-task-reassign summary{cursor:pointer;margin-bottom:.5rem;font-weight:600}
+.influence-outcomes{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem}
+.influence-outcome{display:grid;grid-template-columns:minmax(0,1fr);gap:.25rem;min-width:0;padding:.75rem;border:1px solid var(--border);border-radius:16px}
+.influence-outcome p{margin:.25rem 0;overflow-wrap:anywhere}
+.influence-outcome h5{margin:0;overflow-wrap:anywhere}
+.influence-outcome-totals{margin:0;overflow-wrap:anywhere}
+.influence-outcome-add,.influence-reconcile{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr));gap:.5rem;align-items:end;min-width:0;max-width:48rem}
+.influence-outcome-add select,.influence-outcome-add input,.influence-reconcile input{width:100%;min-width:0}
+.influence-outcome-add button,.influence-reconcile button{justify-self:start}
+.influence-outcome-reconcile{flex:1 1 30rem;min-width:0}
+.influence-outcome-reconcile summary{cursor:pointer;margin-bottom:.5rem;font-weight:600}
