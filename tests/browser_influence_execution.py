@@ -6,11 +6,19 @@ the digest shown next to the prospect; when staff edit the prospect after the co
 is refused and the list is read again before the next try. A rejection says why and stops counting once the content is edited. Staff
 record what happened outside only on a shortlisted prospect the client approved at its current content. Every step is reached from
 the keyboard. The contact of another client reads neither the brief nor its prospects; a staff member is offered no decision form and
-the contact no form to add a prospect. A prospect card is checked at 1440 px, 820 px and 390 px, light and dark."""
+the contact no form to add a prospect. A prospect card is checked at 1440 px, 820 px and 390 px, light and dark.
+
+Second journey, drafts: a staff member adds a draft, the rule-based check names the quote and the figure the approved wording does
+not hold, a new revision made from the digest read makes the earlier check stop counting, the mark «đã kiểm» is offered only when
+the current revision is within scope and stops counting when the revision changes, a revision sent from a digest that moved on is
+refused and the draft read again. The client contact reads the draft and the result of its check and is offered no form.
+The helpers of both journeys are one function."""
 import json
 import os
+import re
 from pathlib import Path
 from time import monotonic
+from types import SimpleNamespace
 from uuid import uuid4
 
 import pytest
@@ -30,8 +38,104 @@ PROSPECT = {"kind": "kol", "name": NAME, "outlet": "TikTok @lananh", "topic": "Q
 OTHER = {"kind": "media", "name": SECOND, "outlet": "Beauty Weekly", "topic": "Bộ sưu tập mùa thu", "region": "Toàn quốc", "language": "Tiếng Việt",
          "audience": "Độc giả làm đẹp", "fee": "15 triệu", "source_note": "Báo gửi báo giá qua thư", "fit_reason": "Phù hợp với nhóm đọc mục mỹ phẩm"}
 REASON = "Phí cao hơn ngân sách đã duyệt của khách"
+DRAFT_BRIEF = "Autumn serum launch, outreach to creators"
+DRAFT_TITLE = "Thư ngỏ tới người tạo nội dung"
+# One draft says a quote and a figure the approved wording does not hold; the other repeats none.
+OUTSIDE = "Chúng tôi muốn cộng tác vì «sản phẩm bán chạy nhất thị trường» và 37% khách hàng quay lại."
+WITHIN = "Chúng tôi muốn cộng tác vì người tạo nội dung có thể cho thấy lọ serum trong ba khung hình."
 LABELS = {"kind": "Loại ứng viên", "name": "Tên ứng viên", "outlet": "Kênh hoặc báo", "topic": "Chủ đề", "region": "Khu vực", "language": "Ngôn ngữ",
           "audience": "Khách quan tâm", "fee": "Phí như đã biết", "source_note": "Ghi chú nguồn", "fit_reason": "Lý do phù hợp"}
+
+
+def tools(browser, origin, problems, out, readings, title, tenant):
+    """What both journeys of the execution panel use: a page signed in as one actor, the card of the brief and its panel, the audit of a
+    block at three sizes in light and dark, and the small steps done from the keyboard.
+    """
+    def open_desk(actor):
+        page = browser.new_page(viewport={"width": 1440, "height": 900})
+        page.on("pageerror", lambda error: problems.append(str(error)))
+        page.goto(origin + "/?workspace=" + tenant + "#/influence")
+        login = page.locator("#login-form")
+        login.get_by_label("Email").fill(actor["email"])
+        login.get_by_label("Mật khẩu").fill(actor["password"])
+        login.get_by_role("button").click()
+        expect(page.locator("#influence-title")).to_be_visible()
+        return page
+
+    def card_of(page):
+        return page.locator("#influence-list article").filter(has_text=title)
+
+    def panel(page):
+        return card_of(page).locator(".influence-run")
+
+    def named(page, name):
+        return card_of(page).locator(".influence-prospect").filter(has_text=name)
+
+    def open_panel(page):
+        summary = panel(page).locator("summary")
+        summary.focus()
+        summary.press("Enter")
+        expect(panel(page)).to_have_attribute("open", "")
+
+    def settled(page, stage):
+        # Under reduced motion a style read before a transition ends still shows the theme that was just left.
+        try:
+            page.wait_for_function("() => !document.getAnimations().some(a => a.playState !== 'finished')", timeout=5000)
+        except Error:
+            left = page.evaluate("""() => document.getAnimations().filter(a => a.playState !== 'finished').map(a => ({name: a.animationName || a.transitionProperty,
+                state: a.playState, target: a.effect?.target?.tagName + '#' + a.effect?.target?.id + '.' + a.effect?.target?.className,
+                time: String(a.currentTime)}))""")
+            raise AssertionError(f"{stage} {page.viewport_size}: animations left in the document: {left}") from None
+
+    def sideways(page, selector):
+        """What lies beyond the right edge of the viewport, widest first (named in the failure of the reflow check)."""
+        return page.evaluate("""selector => [...document.querySelectorAll(selector)]
+            .filter(el => el.getBoundingClientRect().right > innerWidth + 1)
+            .sort((a, b) => b.getBoundingClientRect().right - a.getBoundingClientRect().right).slice(0, 5)
+            .map(el => el.tagName + '.' + el.className + ' right=' + Math.round(el.getBoundingClientRect().right))""", selector)
+
+    def audit(page, block, stage):
+        """Every history of the prospect is opened from the keyboard; the card is checked at each size, light and dark."""
+        selector = '#influence-list article[data-id="' + block.get_attribute("data-id") + '"]'
+        summaries = block.locator("summary")
+        for n in range(summaries.count()):
+            if not summaries.nth(n).evaluate("el => el.closest('details').open"):
+                summaries.nth(n).focus()
+                summaries.nth(n).press("Enter")
+        heading = block.locator("h5")
+        for width, height in ((1440, 900), (820, 1000), (390, 844)):
+            page.set_viewport_size({"width": width, "height": height})
+            heading.focus()
+            expect(heading).to_be_focused()
+            block.scroll_into_view_if_needed()
+            for mode in ("light", "dark"):
+                page.emulate_media(color_scheme=mode, reduced_motion="reduce")
+                expect(page.locator("html")).to_have_attribute("data-theme", mode)
+                settled(page, stage)
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"), (stage, width, mode, sideways(page, "#influence-desk *"))
+                for part in (panel(page).locator(".influence-run-body"), block):
+                    assert part.evaluate("el => el.scrollWidth <= el.clientWidth+1"), (stage, width, mode, sideways(page, "#influence-desk *"))
+                report = contrast(page, selector, f"{stage}-{width}-{mode}")
+                assert not report["failed"] and not report["unresolved"], report
+                assert not no_motion(page)
+                readings.append({"stage": stage, "viewport": [width, height], "theme": mode, "text_samples": report["checked"],
+                                 "minimum_ratio": report["minimum_ratio"], "contrast_failures": 0, "unresolved": 0, "running_motion": 0, "reflow": True})
+                block.screenshot(path=out / f"{stage}-{width}-{mode}.png", animations="disabled")
+
+    def confirm(page, block):
+        box = block.locator("form.influence-decide").get_by_role("checkbox")
+        box.focus()
+        box.press("Space")
+        expect(box).to_be_checked()
+        return block.get_by_role("button", name="Ghi quyết định")
+
+    def fill(page, form, values):
+        form.get_by_label("Loại ứng viên").select_option(label={"kol": "KOL", "koc": "KOC", "media": "Báo đài"}[values["kind"]])
+        for field, label in LABELS.items():
+            if field != "kind":
+                form.get_by_label(label).fill(values[field])
+    return SimpleNamespace(open_desk=open_desk, card_of=card_of, panel=panel, named=named, open_panel=open_panel, settled=settled, sideways=sideways,
+                         audit=audit, confirm=confirm, fill=fill)
 
 
 @pytest.mark.parametrize("api", ["sqlite"], indirect=True)
@@ -55,97 +159,19 @@ def test_staff_research_prospects_and_the_client_decides_on_what_they_read_throu
     with local_api() as origin, sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.getenv("AMC_BROWSER_EXECUTABLE") or None)
         try:
-            def open_desk(actor):
-                page = browser.new_page(viewport={"width": 1440, "height": 900})
-                page.on("pageerror", lambda error: problems.append(str(error)))
-                page.goto(origin + "/?workspace=" + owner["tenant"] + "#/influence")
-                login = page.locator("#login-form")
-                login.get_by_label("Email").fill(actor["email"])
-                login.get_by_label("Mật khẩu").fill(actor["password"])
-                login.get_by_role("button").click()
-                expect(page.locator("#influence-title")).to_be_visible()
-                return page
-
-            def card_of(page):
-                return page.locator("#influence-list article").filter(has_text=TITLE)
-
-            def panel(page):
-                return card_of(page).locator(".influence-run")
-
-            def named(page, name):
-                return card_of(page).locator(".influence-prospect").filter(has_text=name)
-
-            def open_panel(page):
-                summary = panel(page).locator("summary")
-                summary.focus()
-                summary.press("Enter")
-                expect(panel(page)).to_have_attribute("open", "")
-
-            def settled(page, stage):
-                # Under reduced motion a style read before a transition ends still shows the theme that was just left.
-                try:
-                    page.wait_for_function("() => !document.getAnimations().some(a => a.playState !== 'finished')", timeout=5000)
-                except Error:
-                    left = page.evaluate("""() => document.getAnimations().filter(a => a.playState !== 'finished').map(a => ({name: a.animationName || a.transitionProperty,
-                        state: a.playState, target: a.effect?.target?.tagName + '#' + a.effect?.target?.id + '.' + a.effect?.target?.className,
-                        time: String(a.currentTime)}))""")
-                    raise AssertionError(f"{stage} {page.viewport_size}: animations left in the document: {left}") from None
-
-            def sideways(page, selector):
-                """What lies beyond the right edge of the viewport, widest first (named in the failure of the reflow check)."""
-                return page.evaluate("""selector => [...document.querySelectorAll(selector)]
-                    .filter(el => el.getBoundingClientRect().right > innerWidth + 1)
-                    .sort((a, b) => b.getBoundingClientRect().right - a.getBoundingClientRect().right).slice(0, 5)
-                    .map(el => el.tagName + '.' + el.className + ' right=' + Math.round(el.getBoundingClientRect().right))""", selector)
-
-            def audit(page, block, stage):
-                """Every history of the prospect is opened from the keyboard; the card is checked at each size, light and dark."""
-                selector = '#influence-list .influence-prospect[data-id="' + block.get_attribute("data-id") + '"]'
-                summaries = block.locator("summary")
-                for n in range(summaries.count()):
-                    if not summaries.nth(n).evaluate("el => el.closest('details').open"):
-                        summaries.nth(n).focus()
-                        summaries.nth(n).press("Enter")
-                heading = block.locator("h5")
-                for width, height in ((1440, 900), (820, 1000), (390, 844)):
-                    page.set_viewport_size({"width": width, "height": height})
-                    heading.focus()
-                    expect(heading).to_be_focused()
-                    block.scroll_into_view_if_needed()
-                    for mode in ("light", "dark"):
-                        page.emulate_media(color_scheme=mode, reduced_motion="reduce")
-                        expect(page.locator("html")).to_have_attribute("data-theme", mode)
-                        settled(page, stage)
-                        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"), (stage, width, mode, sideways(page, "#influence-desk *"))
-                        for part in (panel(page).locator(".influence-run-body"), block):
-                            assert part.evaluate("el => el.scrollWidth <= el.clientWidth+1"), (stage, width, mode, sideways(page, "#influence-desk *"))
-                        report = contrast(page, selector, f"{stage}-{width}-{mode}")
-                        assert not report["failed"] and not report["unresolved"], report
-                        assert not no_motion(page)
-                        readings.append({"stage": stage, "viewport": [width, height], "theme": mode, "text_samples": report["checked"],
-                                         "minimum_ratio": report["minimum_ratio"], "contrast_failures": 0, "unresolved": 0, "running_motion": 0, "reflow": True})
-                        block.screenshot(path=out / f"{stage}-{width}-{mode}.png", animations="disabled")
-
-            def confirm(page, block):
-                box = block.locator("form.influence-decide").get_by_role("checkbox")
-                box.focus()
-                box.press("Space")
-                expect(box).to_be_checked()
-                return block.get_by_role("button", name="Ghi quyết định")
-
-            def fill(page, form, values):
-                form.get_by_label("Loại ứng viên").select_option(label={"kol": "KOL", "koc": "KOC", "media": "Báo đài"}[values["kind"]])
-                for field, label in LABELS.items():
-                    if field != "kind":
-                        form.get_by_label(label).fill(values[field])
+            journey = tools(browser, origin, problems, out, readings, TITLE, owner["tenant"])
+            open_desk, card_of, panel, named, open_panel, audit, confirm, fill = (
+                journey.open_desk, journey.card_of, journey.panel, journey.named, journey.open_panel, journey.audit,
+                journey.confirm, journey.fill)
 
             # 1. A staff member opens the execution panel of the handed-over brief from the keyboard and adds a prospect.
             worker = open_desk(editor)
             card = card_of(worker)
-            expect(card.locator(".influence-run > summary")).to_have_text("Pha thực thi · Ứng viên")
+            expect(card.locator(".influence-run > summary")).to_have_text("Pha thực thi")
             open_panel(worker)
             expect(panel(worker).locator(".influence-prospect")).to_have_count(0)
             expect(panel(worker)).to_contain_text("Chưa có ứng viên nào.")
+            expect(card.locator(".influence-part > h3")).to_have_text(["Ứng viên", "Bản thảo"])
             form = card.locator("form.influence-prospect-add")
             fill(worker, form, PROSPECT)
             started = monotonic()
@@ -307,3 +333,176 @@ def test_staff_research_prospects_and_the_client_decides_on_what_they_read_throu
     assert [(d["decision"], d["version"], d["counts"], d["reason"]) for d in second["decisions"]] == [("rejected", 2, False, REASON)]
     (out / "browser-observations.json").write_text(json.dumps(timing | {"readings": readings}, indent=2, ensure_ascii=False) + "\n",
                                                    encoding="utf-8", newline="\n")
+
+
+@pytest.mark.parametrize("api", ["sqlite"], indirect=True)
+def test_staff_write_drafts_and_the_check_stays_with_the_revision_it_read(api, agency, tmp_path):
+    owner, base, ((alice, a), (bob, b)) = agency
+    editor = account(api, "Editor")
+    invite_member(api, base, owner["headers"], editor["headers"], email=editor["email"], role="editor")
+    # A brief handed over before the page opens: one item, approved by the client at its only revision. Its wording is what every
+    # quote and every figure of a draft is checked against.
+    brief = create(api, base + PATH, owner, {"request_key": uuid4().hex, "client_id": next(iter(a["clients"])), "title": DRAFT_BRIEF})
+    place = base + PATH + "/" + brief["id"]
+    create(api, place + "/items", owner, {"kind": "claim", "content": ITEM})
+    item = api.get(place, headers=owner["headers"]).json()["items"][0]
+    current = next(r for r in item["revisions"] if r["state"] == "current")
+    create(api, place + "/items/" + item["id"] + "/approvals", alice, {"revision": current["revision"], "digest": current["digest"]})
+    assert api.post(place + "/handover", headers=owner["headers"]).status_code == 200
+    out = Path(os.getenv("AMC_INFLUENCE_SCREENSHOTS", tmp_path))
+    out.mkdir(parents=True, exist_ok=True)
+    timing = {"synthetic": True, "viewports": [[1440, 900], [820, 1000], [390, 844]], "themes": ["light", "dark"], "steps": {}}
+    readings = []
+    problems = []  # every uncaught error of a page of the journey; none is allowed
+    with local_api() as origin, sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=os.getenv("AMC_BROWSER_EXECUTABLE") or None)
+        try:
+            journey = tools(browser, origin, problems, out, readings, DRAFT_BRIEF, owner["tenant"])
+            open_desk, audit = journey.open_desk, journey.audit
+
+            def draft(page):
+                return journey.card_of(page).locator(".influence-draft")
+
+            def history(block):
+                return [line.split(" · bởi ")[0] for line in block.locator(".influence-draft-checks ol li").all_text_contents()]
+
+            def reveal(block, selector):
+                """Open a closed part of a block from the keyboard; one that the audit left open stays open."""
+                if not block.locator(selector).evaluate("el => el.open"):
+                    block.locator(selector + " summary").focus()
+                    block.locator(selector + " summary").press("Enter")
+                expect(block.locator(selector)).to_have_attribute("open", "")
+
+            # 1. A staff member adds a draft from the page: its first revision, with the digest that a check will name.
+            worker = open_desk(editor)
+            journey.open_panel(worker)
+            expect(draft(worker)).to_have_count(0)
+            expect(journey.card_of(worker).locator(".influence-run")).to_contain_text("Chưa có bản thảo nào.")
+            form = journey.card_of(worker).locator("form.influence-draft-add")
+            form.get_by_label("Loại bản thảo").select_option(label="Thư ngỏ")
+            form.get_by_label("Tiêu đề").fill(DRAFT_TITLE)
+            form.get_by_label("Nội dung").fill(OUTSIDE)
+            started = monotonic()
+            form.get_by_role("button", name="Thêm bản thảo").press("Enter")
+            first = draft(worker)
+            expect(first).to_have_count(1)
+            timing["steps"]["add_draft_to_card_ms"] = round((monotonic() - started) * 1000)
+            expect(first.locator("h5")).to_have_text(DRAFT_TITLE + " · Thư ngỏ")
+            expect(first).to_contain_text("Phiên bản: 1 · Mã nội dung (digest): ")
+            assert re.search(r"[0-9a-f]{64}", first.inner_text()), first.inner_text()
+            expect(first.locator(".influence-draft-content")).to_have_text(OUTSIDE)
+            expect(first).to_contain_text("Kiểm phạm vi: chưa kiểm ở phiên bản hiện tại")
+            expect(first).to_contain_text("Đã kiểm: chưa đánh dấu ở phiên bản hiện tại")
+            expect(first.get_by_role("button", name="Đánh dấu đã kiểm")).to_have_count(0)
+            expect(journey.card_of(worker).locator(".influence-run > summary")).to_have_text("Pha thực thi")
+            expect(journey.card_of(worker).locator(".influence-part > h3")).to_have_text(["Ứng viên", "Bản thảo"])
+            expect(worker.locator("#influence-notice")).to_have_text("Đã thêm bản thảo: " + DRAFT_TITLE)
+            expect(form.get_by_role("button", name="Thêm bản thảo")).to_be_focused()
+            expect(form.get_by_label("Tiêu đề")).to_have_value("")
+
+            # 2. The rule-based check names the quote and the figure that the approved wording does not hold; a draft outside
+            #    scope cannot be marked as checked.
+            started = monotonic()
+            first.get_by_role("button", name="Kiểm phạm vi").press("Enter")
+            expect(first).to_contain_text("Kiểm phạm vi: Ngoài phạm vi")
+            timing["steps"]["scope_check_to_card_ms"] = round((monotonic() - started) * 1000)
+            assert first.locator(".influence-findings li").all_inner_texts() == [
+                "Trích dẫn «sản phẩm bán chạy nhất thị trường» không có trong nội dung khách đã duyệt",
+                "Số liệu 37% không có trong nội dung khách đã duyệt"], first.inner_text()
+            assert history(first) == ["Lần 1 · trên phiên bản 1 · Ngoài phạm vi · còn tính"], history(first)
+            assert "bởi " + editor["id"][:8] + " lúc " in first.locator(".influence-draft-checks ol li").text_content()
+            expect(first.get_by_role("button", name="Đánh dấu đã kiểm")).to_have_count(0)
+            expect(first.get_by_role("button", name="Kiểm phạm vi")).to_be_focused()
+            audit(worker, first, "draft-outside")
+
+            # 3. A new revision made from the one the editor read: the check of the first revision no longer counts.
+            reveal(first, ".influence-draft-revise")
+            edit = first.locator("form.influence-redraft")
+            edit.get_by_label("Nội dung mới").fill(WITHIN)
+            edit.get_by_role("button", name="Lưu phiên bản 2").press("Enter")
+            expect(first).to_contain_text("Phiên bản: 2 ·")
+            expect(first.locator(".influence-draft-content").first).to_have_text(WITHIN)
+            expect(first).to_contain_text("Kiểm phạm vi: chưa kiểm ở phiên bản hiện tại")
+            assert history(first) == ["Lần 1 · trên phiên bản 1 · Ngoài phạm vi · không còn tính"], history(first)
+            expect(first.locator(".influence-draft-checks summary")).to_have_text("Lịch sử kiểm (1)")
+            expect(first.locator(".influence-versions summary")).to_have_text("Các phiên bản (2)")
+            # The button that saved the revision is gone (the next one names another number), so the focus returns to the heading.
+            expect(first.locator("h5")).to_be_focused()
+            expect(worker.locator("#influence-notice")).to_have_text("Đã lưu phiên bản 2 của bản thảo: " + DRAFT_TITLE)
+            expect(first.locator(".influence-draft-revise")).not_to_have_attribute("open", "")
+
+            # 4. Checked again the revision is within scope, so the mark is offered; once marked, the line names the revision.
+            first.get_by_role("button", name="Kiểm phạm vi").press("Enter")
+            expect(first).to_contain_text("Kiểm phạm vi: Trong phạm vi")
+            expect(first.locator(".influence-findings")).to_have_count(0)
+            mark = first.get_by_role("button", name="Đánh dấu đã kiểm")
+            expect(mark).to_be_enabled()
+            mark.press("Enter")
+            expect(first).to_contain_text("Đã kiểm: phiên bản 2 bởi " + editor["id"][:8] + " lúc ")
+            expect(first.get_by_role("button", name="Đánh dấu đã kiểm")).to_have_count(0)
+            expect(first.locator("h5")).to_be_focused()
+            assert history(first) == ["Lần 2 · trên phiên bản 2 · Trong phạm vi · còn tính", "Lần 1 · trên phiên bản 1 · Ngoài phạm vi · không còn tính"], history(first)
+            audit(worker, first, "draft-checked")
+
+            # 5. A revision that repeats the current wording is refused, and what was typed stays.
+            reveal(first, ".influence-draft-revise")
+            edit = first.locator("form.influence-redraft")
+            edit.get_by_label("Nội dung mới").fill(WITHIN)
+            edit.get_by_role("button", name="Lưu phiên bản 3").press("Enter")
+            expect(worker.locator("#influence-notice")).to_contain_text("changes nothing")
+            expect(edit.get_by_role("button", name="Lưu phiên bản 3")).to_be_enabled()
+            expect(edit.get_by_label("Nội dung mới")).to_have_value(WITHIN)
+            expect(first).to_contain_text("Phiên bản: 2 ·")
+
+            # 6. Another staff member adds the third revision meanwhile: the revision the page still holds is refused and the
+            #    draft is read again; the mark named the second revision, so it no longer counts.
+            digest = re.search(r"[0-9a-f]{64}", first.locator(".influence-draft-digest").inner_text()).group(0)
+            create(api, place + "/drafts/" + first.get_attribute("data-id") + "/revisions", owner, {"base_revision": 2, "digest": digest, "content": OUTSIDE})
+            edit.get_by_label("Nội dung mới").fill("Một lời ngỏ khác hẳn.")
+            started = monotonic()
+            edit.get_by_role("button", name="Lưu phiên bản 3").press("Enter")
+            expect(worker.locator("#influence-notice")).to_contain_text("changed")
+            expect(first).to_contain_text("Phiên bản: 3 ·")
+            timing["steps"]["stale_revise_to_card_ms"] = round((monotonic() - started) * 1000)
+            expect(first).to_contain_text("Đã kiểm: chưa đánh dấu ở phiên bản hiện tại")
+            expect(first.locator("h5")).to_be_focused()
+
+            # 7. The third revision is outside scope again: a check says so, and no mark is offered for it.
+            first.get_by_role("button", name="Kiểm phạm vi").press("Enter")
+            expect(first).to_contain_text("Kiểm phạm vi: Ngoài phạm vi")
+            expect(first.get_by_role("button", name="Đánh dấu đã kiểm")).to_have_count(0)
+            assert history(first) == ["Lần 3 · trên phiên bản 3 · Ngoài phạm vi · còn tính", "Lần 2 · trên phiên bản 2 · Trong phạm vi · không còn tính",
+                                      "Lần 1 · trên phiên bản 1 · Ngoài phạm vi · không còn tính"], history(first)
+            worker.close()
+
+            # 8. The contact reads the draft, its wording and the result of its check; no form and no action is offered.
+            reader = open_desk(alice)
+            journey.open_panel(reader)
+            seen = draft(reader)
+            expect(seen).to_contain_text("Phiên bản: 3 ·")
+            expect(seen.locator(".influence-draft-content").first).to_have_text(OUTSIDE)
+            expect(seen).to_contain_text("Kiểm phạm vi: Ngoài phạm vi")
+            expect(seen).to_contain_text("Đã kiểm: chưa đánh dấu ở phiên bản hiện tại")
+            expect(journey.card_of(reader).locator(".influence-run form")).to_have_count(0)
+            expect(seen.get_by_role("button")).to_have_count(0)
+            audit(reader, seen, "draft-read")
+            reader.close()
+
+            # 9. The contact of the other client reads neither the brief nor its drafts.
+            stranger = open_desk(bob)
+            expect(stranger.locator("#influence-list article")).to_have_count(0)
+            expect(stranger.locator("#influence-list")).not_to_contain_text(DRAFT_BRIEF)
+            timing["browser"] = browser.version
+            stranger.close()
+            assert not problems, problems
+        finally:
+            browser.close()
+    listed = api.get(place + "/drafts", headers=owner["headers"])
+    assert listed.status_code == 200
+    assert len(listed.json()) == 1
+    one = listed.json()[0]
+    assert (one["title"], one["kind"], one["current_revision"], one["scope"], one["checked"]) == (DRAFT_TITLE, "outreach", 3, "outside_scope", False)
+    assert [(c["seq"], c["revision"], c["result"], c["counts"]) for c in one["checks"]] == [(1, 1, "outside_scope", False), (2, 2, "within_scope", False), (3, 3, "outside_scope", True)]
+    assert [(r["revision"], r["state"], r["author_id"] == owner["id"]) for r in one["revisions"]] == [(1, "superseded", False), (2, "superseded", False), (3, "current", True)]
+    (out / "browser-observations-drafts.json").write_text(json.dumps(timing | {"readings": readings}, indent=2, ensure_ascii=False) + "\n",
+                                                          encoding="utf-8", newline="\n")
