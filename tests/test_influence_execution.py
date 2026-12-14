@@ -81,6 +81,23 @@ def raw_sqlstate(bind, who, tenant, statement, names):
     return None
 
 
+def raw_sequence(bind, who, tenant, statements):
+    """The same for raw statements that belong together in one transaction of their own (a revision and the pointer that
+    names it, a check and the mark that needs it): the SQLSTATE of the statement that was refused, or None when all were
+    accepted; the transaction is rolled back either way."""
+    with Session(bind) as db:
+        set_context(db, actor=who["id"], tenant=tenant)
+        sign_actor(db, who["id"])
+        try:
+            for statement, names in statements:
+                db.execute(text(statement), names)
+            db.rollback()
+        except DBAPIError as error:
+            db.rollback()
+            return error.orig.sqlstate
+    return None
+
+
 def prospect(**changes):
     """The body of a new prospect, with synthetic facts about a synthetic person or outlet."""
     body = {"kind": "kol", "name": "Lan Anh", "outlet": "TikTok", "topic": "home care", "region": "Vietnam", "language": "vi",
@@ -474,6 +491,434 @@ def test_rival_writes_reach_every_refusal_and_the_sqlite_guards_hold(api, agency
         assert api.get(url, headers=editor["headers"]).json()["outcome"] == "contacted"
 
 
+# --- AD-60, part two: drafts with the deterministic scope check ---------------------------------------------------------------
+QUOTE_OK = "The spring collection is made for young families"
+LETTER = f"Dear Lan Anh, our client says «{QUOTE_OK}». The new detergent saves 45 minutes of washing a week."
+LETTER_CLEAN = f"Dear Lan Anh, our client says «{QUOTE_OK}». It «Removes 90% of stains in one wash»."
+WORDING = (("claim", "Removes 90% of stains in one wash"), ("statement", QUOTE_OK))
+
+
+def draft(**changes):
+    """The body of a new outreach letter, with synthetic wording."""
+    return {"kind": "outreach", "title": "Letter to Lan Anh", "content": LETTER, "request_key": key("draft")} | changes
+
+
+def current(row):
+    """What a request names: the number of the revision that is current and its digest."""
+    return {"revision": row["current_revision"], "digest": row["digest"]}
+
+
+def handed_with(api, base, owner, editor, contact, client, *items):
+    """A brief with the given (kind, content) items, every one approved at its first revision and handed over: the wording
+    the client approved is what a draft of this brief may say."""
+    path = base + PATH
+    brief = create(api, path, editor, {"client_id": client, "title": "Spring launch", "request_key": key("brief")})
+    mine = path + "/" + brief["id"]
+    for kind, wording in items:
+        added = create(api, mine + "/items", editor, {"kind": kind, "content": wording})
+        item = next(row for row in added["items"] if row["kind"] == kind)
+        create(api, mine + f"/items/{item['id']}/approvals", contact, {"revision": 1, "digest": item["revisions"][0]["digest"]})
+    assert api.post(mine + "/handover", headers=editor["headers"]).status_code == 200
+    return path, brief
+
+
+def revision_of(row, content, **changes):
+    """The body of the next revision, made from the revision that was read."""
+    return {"base_revision": row["current_revision"], "digest": row["digest"], "content": content} | changes
+
+
+def test_a_draft_is_marked_checked_only_after_a_check_finds_its_current_revision_within_scope(api, agency):
+    """The journey of part two: an outreach letter quotes the approved wording and adds a figure no approved text holds; the
+    check is a rule and answers outside_scope, naming that figure, and the draft cannot be marked as checked. The next
+    revision drops the figure: the check answers within_scope for exactly that revision and digest, and the mark is taken.
+    A mark that names the revision before is refused."""
+    owner, base, ((alice, a), _) = agency
+    editor = staff(api, base, owner, "DraftEditor", "editor")
+    client = next(iter(a["clients"]))
+    path, brief = handed_with(api, base, owner, editor, alice, client, *WORDING)
+    mine = path + f"/{brief['id']}/drafts"
+    # 1. A draft starts at its first revision, without a check and without a mark; the same request gives the same draft.
+    body = draft()
+    first = create(api, mine, editor, body)
+    url = mine + "/" + first["id"]
+    assert (first["kind"], first["title"], first["author_id"], first["current_revision"], first["scope"], first["checked"], len(first["revisions"]), first["checks"]) == (
+        "outreach", "Letter to Lan Anh", editor["id"], 1, None, False, 1, [])
+    assert (first["revisions"][0]["revision"], first["revisions"][0]["state"], first["revisions"][0]["digest"] == first["digest"]) == (1, "current", True)
+    assert create(api, mine, editor, body)["id"] == first["id"]
+    refused(api.post(mine, headers=editor["headers"], json=body | {"title": "Another letter"}), 409, "request key")
+    assert api.post(mine, headers=editor["headers"], json=draft(content="   ")).status_code == 422
+    # 2. The check is a rule: every quote in « » and every figure must stand verbatim in the wording the client approved.
+    failed = create(api, url + "/scope-checks", editor, current(first))
+    assert (failed["scope"], failed["checks"][0]["result"], failed["checks"][0]["findings"], failed["checks"][0]["counts"],
+            (failed["checks"][0]["revision"], failed["checks"][0]["by"])) == ("outside_scope", "outside_scope", [{"kind": "figure", "text": "45"}], True, (1, editor["id"]))
+    # A press release that changes one word of the approved wording is named by the quote that is not on record.
+    release = create(api, mine, editor, draft(kind="press_release", title="Press release", content=f"«{QUOTE_OK.replace('families', 'parents')}»"))
+    quoted = create(api, url.replace(first["id"], release["id"]) + "/scope-checks", editor, current(release))
+    assert (quoted["scope"], quoted["checks"][0]["findings"]) == ("outside_scope", [{"kind": "quote", "text": "The spring collection is made for young parents"}])
+    # 3. A draft is marked as checked only when a check found its current revision within scope.
+    refused(api.put(url + "/checked", headers=editor["headers"], json=current(first)), 409, "within scope")
+    assert api.get(url, headers=editor["headers"]).json()["checked"] is False
+    # 4. The next revision drops the figure: it is checked from the revision that was read, and the check names what it read.
+    refused(api.post(url + "/revisions", headers=editor["headers"], json={"base_revision": 1, "digest": first["digest"], "content": LETTER}), 422, "changes nothing")
+    second = create(api, url + "/revisions", editor, revision_of(first, LETTER_CLEAN))
+    assert (second["current_revision"], second["scope"], second["checked"], [(row["revision"], row["state"]) for row in second["revisions"]]) == (
+        2, None, False, [(1, "superseded"), (2, "current")])
+    refused(api.post(url + "/scope-checks", headers=editor["headers"], json=current(first)), 409, "changed")
+    refused(api.post(url + "/scope-checks", headers=editor["headers"], json=current(second) | {"digest": first["digest"]}), 409, "digest")
+    passed = create(api, url + "/scope-checks", editor, current(second))
+    assert (passed["scope"], passed["checks"][-1]["result"], passed["checks"][-1]["findings"], [row["counts"] for row in passed["checks"]]) == (
+        "within_scope", "within_scope", [], [False, True])
+    # The same check sent again gives the records that stand and writes nothing.
+    assert create(api, url + "/scope-checks", editor, current(second))["checks"] == passed["checks"]
+    # 5. The mark is taken for the revision that is current; the revision before, and another digest, are refused.
+    marked = api.put(url + "/checked", headers=editor["headers"], json=current(second))
+    assert (marked.status_code, marked.json()["checked"], marked.json()["checked_by"], marked.json()["scope"]) == (200, True, editor["id"], "within_scope")
+    refused(api.put(url + "/checked", headers=editor["headers"], json=current(second)), 422, "already")
+    refused(api.put(url + "/checked", headers=editor["headers"], json=current(first)), 409, "changed")
+    refused(api.put(url + "/checked", headers=editor["headers"], json=current(second) | {"digest": first["digest"]}), 409, "digest")
+    # 6. A new revision makes the mark stop counting; the mark moves forward only, to a revision a check found within scope.
+    third = create(api, url + "/revisions", editor, revision_of(passed, LETTER))
+    assert (third["current_revision"], third["checked"], api.get(url, headers=alice["headers"]).json()["scope"]) == (3, False, None)
+    create(api, url + "/scope-checks", editor, current(third))
+    refused(api.put(url + "/checked", headers=editor["headers"], json=current(third)), 409, "within scope")
+    fourth = create(api, url + "/revisions", editor, revision_of(third, LETTER_CLEAN))
+    create(api, url + "/scope-checks", editor, current(fourth))
+    moved = api.put(url + "/checked", headers=editor["headers"], json=current(fourth))
+    assert (moved.status_code, moved.json()["checked"], moved.json()["revisions"][-1]["revision"]) == (200, True, 4)
+    refused(api.post(url + "/revisions", headers=editor["headers"], json=revision_of(passed, "Dear Lan Anh, another text")), 409, "changed since")
+    # The list holds the two drafts with their author, in an order that does not depend on the clock.
+    listed = api.get(mine, headers=alice["headers"]).json()
+    assert sorted((row["id"], row["author_id"]) for row in listed) == sorted((row["id"], editor["id"]) for row in (first, release))
+    assert [row["kind"] for row in listed] == ["outreach", "press_release"]
+    # 7. A draft brief takes no draft: 409, and nothing is written.
+    sketch = create(api, path, editor, {"client_id": client, "title": "Draft brief", "request_key": key("brief")})
+    refused(api.post(path + f"/{sketch['id']}/drafts", headers=editor["headers"], json=draft()), 409, "draft")
+    assert api.get(path + f"/{sketch['id']}/drafts", headers=editor["headers"]).json() == []
+    assert len(api.get(mine, headers=editor["headers"]).json()) == 2
+
+
+def test_only_this_tenant_reads_or_writes_drafts_and_the_database_keeps_the_rules(api, agency):
+    """With real records of another scope: the owner of another tenant, a contact of another client of this tenant, the
+    contact of the client and staff below the role read nothing or write nothing, twice over. Outside the API the same holds
+    on the database itself, with every rule read in raw SQL: who writes, the order of the revisions, the mark, the history."""
+    owner, base, ((alice, a), (bob, b)) = agency
+    editor, viewer = staff(api, base, owner, "DraftIsoEditor", "editor"), staff(api, base, owner, "DraftIsoViewer", "viewer")
+    stranger = account(api, "ElsewhereDrafts")
+    client = next(iter(a["clients"]))
+    path, brief = handed_with(api, base, owner, editor, alice, client, *WORDING)
+    mine = path + f"/{brief['id']}/drafts"
+    row = create(api, mine, editor, draft(content=LETTER_CLEAN))
+    create(api, mine + "/" + row["id"] + "/scope-checks", editor, current(row))
+    url = mine + "/" + row["id"]
+
+    def writes(headers):
+        """A draft, a revision, a check and a mark, sent with the headers given."""
+        return (api.post(mine, headers=headers, json=draft()),
+                api.post(url + "/revisions", headers=headers, json=revision_of(row, LETTER)),
+                api.post(url + "/scope-checks", headers=headers, json=current(row)),
+                api.put(url + "/checked", headers=headers, json=current(row)))
+
+    # Another tenant: every read and every write is refused twice, as for an id that exists nowhere.
+    for _ in range(2):
+        for response in (api.get(mine, headers=stranger["headers"]), api.get(url, headers=stranger["headers"]), *writes(stranger["headers"])):
+            assert response.status_code == 404, response.text
+    # A contact of another client of this tenant: the same, twice over.
+    for _ in range(2):
+        for response in (api.get(mine, headers=bob["headers"]), api.get(url, headers=bob["headers"]), *writes(bob["headers"])):
+            assert response.status_code == 404, response.text
+    # The contact of the client reads but writes no draft, no revision, no check and no mark; staff below the role write nothing.
+    for _ in range(2):
+        for response in (*writes(alice["headers"]), *writes(viewer["headers"])):
+            assert response.status_code == 404, response.text
+    assert api.get(url, headers=alice["headers"]).json()["checked"] is False
+    assert [item["id"] for item in api.get(mine, headers=alice["headers"]).json()] == [row["id"]]
+    assert api.get(f"/api/tenants/{stranger['tenant']}{PATH}", headers=stranger["headers"]).json() == []
+
+    bind = bind_of()
+    if bind.dialect.name != "postgresql":
+        return
+    tenant = owner["tenant"]
+    # Reads outside the API: the contact of the other client and the owner of the other tenant see no row; the editor and the
+    # contact of the client do.
+    for hidden in (bob, stranger):
+        with Session(bind) as db:
+            set_context(db, actor=hidden["id"], tenant=tenant)
+            sign_actor(db, hidden["id"])
+            assert db.execute(text("SELECT id FROM influence_drafts")).all() == []
+            assert db.execute(text("SELECT id FROM influence_scope_checks")).all() == []
+    for allowed in (editor, alice):
+        with Session(bind) as db:
+            set_context(db, actor=allowed["id"], tenant=tenant)
+            sign_actor(db, allowed["id"])
+            assert [r[0] for r in db.execute(text("SELECT id FROM influence_drafts WHERE id=:id"), {"id": row["id"]}).all()] == [row["id"]]
+
+    ins = """INSERT INTO influence_drafts (id, tenant_id, brief_id, kind, title, author_id, current_revision, request_key, request_digest, created_at, updated_at)
+             VALUES (:id, :t, :b, 'outreach', 'Raw draft', :u, 1, :k, :d, clock_timestamp(), clock_timestamp())"""
+
+    def names(who, brief_id=brief["id"]):
+        return {"id": str(uuid4()), "t": tenant, "b": brief_id, "u": who["id"], "k": f"raw-{uuid4().hex}", "d": uuid4().hex + uuid4().hex}
+
+    # Control: an editor writes a draft of a handed-over brief in raw SQL; the same is refused for a client contact, for the
+    # owner of another tenant, for a revision other than the first and for a draft brief.
+    assert raw_sqlstate(bind, editor, tenant, ins, names(editor)) is None
+    assert raw_sqlstate(bind, alice, tenant, ins, names(alice)) == "42501"
+    assert raw_sqlstate(bind, stranger, tenant, ins, names(stranger)) == "42501"
+    assert raw_sqlstate(bind, editor, tenant, ins.replace("'Raw draft', :u, 1,", "'Raw draft', :u, 2,"), names(editor)) == "42501"
+    sketch = create(api, path, editor, {"client_id": client, "title": "Draft brief", "request_key": key("brief")})
+    assert raw_sqlstate(bind, editor, tenant, ins, names(editor, sketch["id"])) == "42501"
+    # A revision is written by staff as the next number of the draft; history takes inserts only.
+    own = create(api, mine, editor, draft(title="Raw revisions", content=LETTER_CLEAN))
+    rev = """INSERT INTO influence_draft_revisions (id, tenant_id, draft_id, revision, content, digest, author_id, created_at)
+             VALUES (:id, :t, :d, :r, 'Raw revision', :dg, :u, clock_timestamp())"""
+    second = {"id": str(uuid4()), "t": tenant, "d": own["id"], "r": 2, "dg": uuid4().hex + uuid4().hex, "u": editor["id"]}
+    assert raw_sqlstate(bind, editor, tenant, rev, second) is None
+    assert raw_sqlstate(bind, alice, tenant, rev, second | {"id": str(uuid4()), "u": alice["id"]}) == "42501"
+    assert raw_sqlstate(bind, editor, tenant, rev, second | {"id": str(uuid4()), "r": 5}) == "42501"
+    # Without the UPDATE or DELETE grant the database refuses the statement before any trigger runs.
+    assert raw_sqlstate(bind, editor, tenant, "UPDATE influence_draft_revisions SET content='Tampered' WHERE draft_id=:d", {"d": own["id"]}) == "42501"
+    assert raw_sqlstate(bind, editor, tenant, "DELETE FROM influence_draft_revisions WHERE draft_id=:d", {"d": own["id"]}) == "42501"
+    # The pointer moves one step at a time, to a revision that stands on record and was written by the staff member who moves
+    # it; a change changes something; the fixed columns stay.
+    pointer = "UPDATE influence_drafts SET current_revision=current_revision+{step}, updated_at=clock_timestamp() WHERE id=:d"
+    assert raw_sequence(bind, editor, tenant, [(rev, second), (pointer.format(step=2), {"d": own["id"]})]) == "55000"
+    assert raw_sequence(bind, editor, tenant, [(rev, second), (pointer.format(step=1), {"d": own["id"]})]) is None
+    assert raw_sequence(bind, editor, tenant, [(rev, second), (pointer.format(step=1), {"d": own["id"]}), (pointer.format(step=1), {"d": own["id"]})]) == "42501"
+    assert raw_sqlstate(bind, editor, tenant, "UPDATE influence_drafts SET updated_at=clock_timestamp() WHERE id=:d", {"d": own["id"]}) == "55000"
+    assert raw_sqlstate(bind, editor, tenant, "UPDATE influence_drafts SET title='Another title' WHERE id=:d", {"d": own["id"]}) == "42501"
+    assert raw_sqlstate(bind, editor, tenant, "UPDATE influence_drafts SET checked_by=:u WHERE id=:d", {"d": own["id"], "u": editor["id"]}) == "55000"
+    assert raw_sqlstate(bind, editor, tenant, "DELETE FROM influence_drafts WHERE id=:d", {"d": own["id"]}) == "42501"
+    # A check names the revision that is current with its digest, comes from staff, and agrees with its findings; one pass per revision.
+    chk = """INSERT INTO influence_scope_checks (id, tenant_id, draft_id, seq, revision, digest, result, findings, checked_by, created_at)
+             VALUES (:id, :t, :d, :s, :r, :dg, :result, :f, :u, clock_timestamp())"""
+    # The controls name a draft that has no check yet: the draft above already carries the pass of its revision.
+    probe = create(api, mine, editor, draft(title="Unchecked letter", content=LETTER_CLEAN))
+    good = {"id": str(uuid4()), "t": tenant, "d": probe["id"], "s": 50, "r": 1, "dg": probe["digest"], "result": "within_scope", "f": "[]", "u": editor["id"]}
+    assert raw_sqlstate(bind, editor, tenant, chk, good) is None
+    assert raw_sqlstate(bind, alice, tenant, chk, good | {"id": str(uuid4()), "u": alice["id"]}) == "42501"
+    assert raw_sqlstate(bind, bob, tenant, chk, good | {"id": str(uuid4()), "u": bob["id"]}) == "42501"
+    assert raw_sqlstate(bind, editor, tenant, chk, good | {"id": str(uuid4()), "dg": uuid4().hex + uuid4().hex}) == "42501"
+    # One pass per revision: the draft above already carries the pass of its revision, written through the API.
+    assert raw_sqlstate(bind, editor, tenant, chk, good | {"id": str(uuid4()), "s": 51, "d": row["id"], "dg": row["digest"]}) == "23505"
+    assert raw_sqlstate(bind, editor, tenant, chk, good | {"id": str(uuid4()), "s": 52, "result": "outside_scope"}) == "23514"
+    assert raw_sqlstate(bind, editor, tenant, chk, good | {"id": str(uuid4()), "s": 53, "result": "outside_scope", "f": '[{"kind": "figure", "text": "45"}]'}) is None
+    assert raw_sqlstate(bind, editor, tenant, chk, good | {"id": str(uuid4()), "s": 54, "f": '[{"kind": "figure", "text": "45"}]'}) == "23514"
+    assert raw_sqlstate(bind, editor, tenant, "UPDATE influence_scope_checks SET result='outside_scope' WHERE draft_id=:d", {"d": row["id"]}) == "42501"
+    assert raw_sqlstate(bind, editor, tenant, "DELETE FROM influence_scope_checks WHERE draft_id=:d", {"d": row["id"]}) == "42501"
+    # The mark names the revision that is current with its digest and a check within scope; it only moves forward and is never cleared.
+    mark = """UPDATE influence_drafts SET checked_revision={r}, checked_digest=:dg, checked_at=clock_timestamp(), checked_by=:u, updated_at=clock_timestamp()
+              WHERE id=:d"""
+    step1, who = (pointer.format(step=1), {"d": own["id"]}), {"d": own["id"], "u": editor["id"]}
+    pass2 = (chk, {"id": str(uuid4()), "t": tenant, "d": own["id"], "s": 50, "r": 2, "dg": second["dg"], "result": "within_scope", "f": "[]", "u": editor["id"]})
+    # Without a pass for the revision: refused; for the revision before the pointer: refused; with the pass of the current revision: taken.
+    assert raw_sequence(bind, editor, tenant, [(rev, second), step1, (mark.format(r=2), who | {"dg": second["dg"]})]) == "42501"
+    assert raw_sequence(bind, editor, tenant, [(rev, second), step1, pass2, (mark.format(r=1), who | {"dg": row["digest"]})]) == "42501"
+    assert raw_sequence(bind, editor, tenant, [(rev, second), step1, pass2, (mark.format(r=2), who | {"dg": uuid4().hex + uuid4().hex})]) == "42501"
+    assert raw_sequence(bind, editor, tenant, [(rev, second), step1, pass2, (mark.format(r=2), who | {"dg": second["dg"]})]) is None
+    assert raw_sqlstate(bind, editor, tenant, mark.format(r=1), {"d": row["id"], "dg": uuid4().hex + uuid4().hex, "u": editor["id"]}) == "42501"
+    assert raw_sqlstate(bind, editor, tenant, mark.format(r=1), {"d": row["id"], "dg": row["digest"], "u": editor["id"]}) is None
+    # The mark is set through the API, so that it stands on record; in raw SQL it is never cleared and never names another revision.
+    assert api.put(url + "/checked", headers=editor["headers"], json=current(row)).status_code == 200
+    assert raw_sqlstate(bind, editor, tenant, "UPDATE influence_drafts SET checked_revision=NULL, checked_digest=NULL, checked_at=NULL, checked_by=NULL WHERE id=:d", {"d": row["id"]}) == "42501"
+    assert raw_sqlstate(bind, editor, tenant, mark.format(r=2), {"d": row["id"], "dg": row["digest"], "u": editor["id"]}) == "42501"
+    marked = api.get(url, headers=editor["headers"]).json()
+    assert (marked["checked"], marked["checked_by"]) == (True, editor["id"])
+    api.post(url + "/revisions", headers=editor["headers"], json=revision_of(marked, LETTER_CLEAN + " Kind regards.")).raise_for_status()
+    create(api, url + "/scope-checks", editor, current(api.get(url, headers=editor["headers"]).json()))
+    now = api.get(url, headers=editor["headers"]).json()
+    # The mark moves forward to the new revision, in raw SQL and through the API; in raw SQL it does not go back to the
+    # revision before, even with the digest that was marked then.
+    assert raw_sqlstate(bind, editor, tenant, mark.format(r=2), {"d": row["id"], "dg": now["digest"], "u": editor["id"]}) is None
+    assert api.put(url + "/checked", headers=editor["headers"], json=current(now)).status_code == 200
+    assert raw_sqlstate(bind, editor, tenant, mark.format(r=1), {"d": row["id"], "dg": row["digest"], "u": editor["id"]}) == "42501"
+    assert api.get(url, headers=editor["headers"]).json()["checked"] is True
+
+
+def test_every_staff_write_on_a_draft_leaves_one_audit_event(api, agency):
+    """Each write by a staff member on a draft leaves one audit event that names the brief and the actor: adding, revising,
+    checking and marking. A request sent again and a refused request leave none; the client writes nothing."""
+    owner, base, ((alice, a), _) = agency
+    editor = staff(api, base, owner, "DraftAuditEditor", "editor")
+    path, brief = handed_with(api, base, owner, editor, alice, next(iter(a["clients"])), *WORDING)
+    before = audit_of(brief["id"])
+    mine = path + f"/{brief['id']}/drafts"
+    body = draft(content=LETTER_CLEAN)
+    row = create(api, mine, editor, body)
+    url = mine + "/" + row["id"]
+    events = [("influence.draft_added", editor["id"])]
+    assert audit_of(brief["id"]) == sorted(before + events)
+    # The same request sent again gives the same draft and leaves no event; a refused request leaves none.
+    assert create(api, mine, editor, body)["id"] == row["id"]
+    refused(api.post(mine, headers=editor["headers"], json=body | {"content": LETTER}), 409, "request key")
+    refused(api.put(url + "/checked", headers=editor["headers"], json=current(row)), 409, "within scope")
+    assert audit_of(brief["id"]) == sorted(before + events)
+    # The check is written once; the same check sent again writes nothing.
+    events.append(("influence.draft_checked", editor["id"]))
+    create(api, url + "/scope-checks", editor, current(row))
+    assert audit_of(brief["id"]) == sorted(before + events)
+    create(api, url + "/scope-checks", editor, current(row))
+    assert audit_of(brief["id"]) == sorted(before + events)
+    # The mark leaves one event; marking again is refused and leaves none.
+    events.append(("influence.draft_marked", owner["id"]))
+    assert api.put(url + "/checked", headers=owner["headers"], json=current(row)).status_code == 200
+    assert audit_of(brief["id"]) == sorted(before + events)
+    refused(api.put(url + "/checked", headers=owner["headers"], json=current(row)), 422, "already")
+    assert audit_of(brief["id"]) == sorted(before + events)
+    # A revision leaves one event.
+    events.append(("influence.draft_revised", editor["id"]))
+    assert api.post(url + "/revisions", headers=editor["headers"], json=revision_of(row, LETTER)).status_code == 201
+    assert audit_of(brief["id"]) == sorted(before + events)
+
+
+def test_rival_writes_reach_every_refusal_of_the_draft_paths_and_the_sqlite_guards_hold(api, agency, monkeypatch):
+    """On PostgreSQL a rival write lands between the read and the write of each refusal branch: six branches, each reached
+    and answering 409. On SQLite the same branches are reached by a failure injected at the flush, and the guards of the
+    three tables are read directly."""
+    import app.influence_execution as execution
+
+    owner, base, ((alice, a), _) = agency
+    editor = staff(api, base, owner, "DraftRaceEditor", "editor")
+    path, brief = handed_with(api, base, owner, editor, alice, next(iter(a["clients"])), *WORDING)
+    mine = path + f"/{brief['id']}/drafts"
+    bind = bind_of()
+    real_clock = execution.clock
+
+    def run_with_rival(rival, call):
+        queue = [rival]
+
+        def racing_clock(db):
+            if queue:
+                queue.pop(0)()
+            return real_clock(db)
+
+        monkeypatch.setattr(execution, "clock", racing_clock)
+        try:
+            return call()
+        finally:
+            monkeypatch.setattr(execution, "clock", real_clock)
+
+    def run_with_flush_error(exc_factory, call):
+        fired = [False]
+
+        def fail_once(session, flush_context, instances):
+            if not fired[0]:
+                fired[0] = True
+                raise exc_factory()
+
+        from sqlalchemy import event
+        event.listen(Session, "before_flush", fail_once)
+        try:
+            return call()
+        finally:
+            event.remove(Session, "before_flush", fail_once)
+
+    def rival(who, statement, names):
+        def write():
+            with Session(bind) as s, s.begin():
+                set_context(s, actor=who["id"], tenant=owner["tenant"])
+                sign_actor(s, who["id"])
+                for part in statement.split(";;"):
+                    s.execute(text(part), names() if callable(names) else names)
+        return write
+
+    ins = """INSERT INTO influence_drafts (id, tenant_id, brief_id, kind, title, author_id, current_revision, request_key, request_digest, created_at, updated_at)
+             VALUES (:id, :t, :b, 'outreach', 'Rival', :u, 1, :k, :d, clock_timestamp(), clock_timestamp())"""
+    rev = """INSERT INTO influence_draft_revisions (id, tenant_id, draft_id, revision, content, digest, author_id, created_at)
+             VALUES (:id, :t, :d, :r, 'Rival revision', :dg, :u, clock_timestamp())"""
+    step = rev + ";;UPDATE influence_drafts SET current_revision=current_revision+1, updated_at=clock_timestamp() WHERE id=:d"
+    chk = """INSERT INTO influence_scope_checks (id, tenant_id, draft_id, seq, revision, digest, result, findings, checked_by, created_at)
+             VALUES (:id, :t, :d, 999, :r, :dg, 'within_scope', '[]', :u, clock_timestamp())"""
+
+    def race(row):
+        return {"id": str(uuid4()), "t": owner["tenant"], "b": brief["id"], "d": row["id"], "r": row["current_revision"] + 1, "k": f"race-{uuid4().hex}",
+                "dg": uuid4().hex + uuid4().hex, "u": editor["id"]}
+
+    if bind.dialect.name == "postgresql":
+        # 1. The same request key arrives first from a rival: the draft is already recorded.
+        body = draft()
+        same_key = {"id": str(uuid4()), "t": owner["tenant"], "b": brief["id"], "u": editor["id"], "k": body["request_key"], "d": uuid4().hex + uuid4().hex}
+        assert run_with_rival(rival(editor, ins, same_key), lambda: api.post(mine, headers=editor["headers"], json=body)).status_code == 409
+        # 2. A rival writes the next revision number without moving the pointer: the revision number is taken.
+        row = create(api, mine, editor, draft())
+        url = mine + "/" + row["id"]
+        assert run_with_rival(rival(editor, rev, lambda: race(row)), lambda: api.post(url + "/revisions", headers=editor["headers"], json=revision_of(row, LETTER_CLEAN))).status_code == 409
+        # 3. A rival adds the next revision before the revision of the editor: the pointer moved.
+        fresh = create(api, mine, editor, draft(title="Second letter"))
+        url = mine + "/" + fresh["id"]
+        assert run_with_rival(rival(editor, step, lambda: race(fresh)), lambda: api.post(url + "/revisions", headers=editor["headers"], json=revision_of(fresh, LETTER_CLEAN))).status_code == 409
+        # 4. A rival records the pass of the same revision first: one pass per revision.
+        clean = create(api, mine, editor, draft(title="Clean letter", content=LETTER_CLEAN))
+        url = mine + "/" + clean["id"]
+        assert run_with_rival(rival(editor, chk, lambda: race(clean) | {"r": clean["current_revision"], "dg": clean["digest"]}), lambda: api.post(url + "/scope-checks", headers=editor["headers"], json=current(clean))).status_code == 409
+        # 5. The draft gains a revision between the read of the editor and their check: the revision checked is no longer current.
+        row = create(api, mine, editor, draft(title="Checked twice"))
+        url = mine + "/" + row["id"]
+        assert run_with_rival(rival(editor, step, lambda: race(row)), lambda: api.post(url + "/scope-checks", headers=editor["headers"], json=current(row))).status_code == 409
+        # 6. The draft gains a revision between the read of the editor and their mark: the mark no longer names the current revision.
+        row = create(api, mine, editor, draft(title="Marked once", content=LETTER_CLEAN))
+        url = mine + "/" + row["id"]
+        create(api, url + "/scope-checks", editor, current(row))
+        assert run_with_rival(rival(editor, step, lambda: race(row)), lambda: api.put(url + "/checked", headers=editor["headers"], json=current(row))).status_code == 409
+        assert api.get(url, headers=editor["headers"]).json()["checked"] is False
+    else:
+        # The six refusal branches, each reached once by a failure injected at the flush.
+        assert run_with_flush_error(lambda: IntegrityError("ins", {}, Exception("dup")), lambda: api.post(mine, headers=editor["headers"], json=draft())).status_code == 409
+        row = create(api, mine, editor, draft(content=LETTER_CLEAN))
+        url = mine + "/" + row["id"]
+
+        def refused_by(exc_factory, call):
+            return run_with_flush_error(exc_factory, call).status_code
+
+        dup, step = (lambda: IntegrityError("ins", {}, Exception("dup"))), (lambda: DBAPIError("upd", {}, Exception("step")))
+        assert refused_by(dup, lambda: api.post(url + "/revisions", headers=editor["headers"], json=revision_of(row, LETTER))) == 409
+        assert refused_by(step, lambda: api.post(url + "/revisions", headers=editor["headers"], json=revision_of(row, LETTER))) == 409
+        assert refused_by(dup, lambda: api.post(url + "/scope-checks", headers=editor["headers"], json=current(row))) == 409
+        assert refused_by(step, lambda: api.post(url + "/scope-checks", headers=editor["headers"], json=current(row))) == 409
+        assert refused_by(step, lambda: api.put(url + "/checked", headers=editor["headers"], json=current(row))) == 409
+        # The six refusals wrote nothing: the draft added by the editor is the only event about a draft.
+        assert [event for event in audit_of(brief["id"]) if event[0].startswith("influence.draft_")] == [("influence.draft_added", editor["id"])]
+        # The guards of the three tables, read directly on a draft that passed the check.
+        create(api, url + "/scope-checks", editor, current(row))
+
+        def raw(statement, names):
+            with pytest.raises(DBAPIError):
+                with Session(bind) as s, s.begin():
+                    s.execute(text(statement), names)
+
+        t, u = owner["tenant"], editor["id"]
+        digest = uuid4().hex + uuid4().hex
+        # The guards of the drafts: the first revision, the fixed columns, the pointer, the mark, nothing removed.
+        raw("INSERT INTO influence_drafts (id, tenant_id, brief_id, kind, title, author_id, current_revision, request_key, request_digest, created_at, updated_at) "
+            "VALUES (:id, :t, :b, 'outreach', 'No first revision', :u, 2, 'k', :d, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)", {"id": str(uuid4()), "t": t, "b": brief["id"], "u": u, "d": digest})
+        raw("INSERT INTO influence_drafts (id, tenant_id, brief_id, kind, title, author_id, current_revision, request_key, request_digest, checked_revision, checked_digest, checked_at, checked_by, created_at, updated_at) "
+            "VALUES (:id, :t, :b, 'outreach', 'Marked at birth', :u, 1, 'k', :d, 1, :d, CURRENT_TIMESTAMP, :u, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)", {"id": str(uuid4()), "t": t, "b": brief["id"], "u": u, "d": digest})
+        raw("UPDATE influence_drafts SET title='Another title', updated_at=CURRENT_TIMESTAMP WHERE id=:id", {"id": row["id"]})
+        raw("UPDATE influence_drafts SET current_revision=current_revision+2, updated_at=CURRENT_TIMESTAMP WHERE id=:id", {"id": row["id"]})
+        raw("UPDATE influence_drafts SET current_revision=current_revision+1, updated_at=CURRENT_TIMESTAMP WHERE id=:id", {"id": row["id"]})
+        raw("UPDATE influence_drafts SET updated_at=CURRENT_TIMESTAMP WHERE id=:id", {"id": row["id"]})
+        raw("UPDATE influence_drafts SET checked_by=:u, updated_at=CURRENT_TIMESTAMP WHERE id=:id", {"id": row["id"], "u": u})
+        raw("UPDATE influence_drafts SET checked_revision=1, checked_digest=:d, checked_at=CURRENT_TIMESTAMP, checked_by=:u, updated_at=CURRENT_TIMESTAMP WHERE id=:id", {"id": row["id"], "u": u, "d": digest})
+        raw("DELETE FROM influence_drafts WHERE id=:id", {"id": row["id"]})
+        # Control: the mark is accepted by the guards once a check found the current revision within scope.
+        with Session(bind) as s, s.begin():
+            s.execute(text("UPDATE influence_drafts SET checked_revision=1, checked_digest=:d, checked_at=CURRENT_TIMESTAMP, checked_by=:u, updated_at=CURRENT_TIMESTAMP WHERE id=:id"), {"id": row["id"], "u": u, "d": row["digest"]})
+        assert api.get(url, headers=editor["headers"]).json()["checked"] is True
+        raw("UPDATE influence_drafts SET checked_revision=NULL, checked_digest=NULL, checked_at=NULL, checked_by=NULL WHERE id=:id", {"id": row["id"]})
+        # The guards of the revisions and of the checks: inserts only, in order, one pass per revision, findings that agree with the result.
+        raw("INSERT INTO influence_draft_revisions (id, tenant_id, draft_id, revision, content, digest, author_id, created_at) VALUES (:id, :t, :d, 5, 'Out of order', :dg, :u, CURRENT_TIMESTAMP)",
+            {"id": str(uuid4()), "t": t, "d": row["id"], "dg": digest, "u": u})
+        with Session(bind) as s, s.begin():
+            s.execute(text("INSERT INTO influence_draft_revisions (id, tenant_id, draft_id, revision, content, digest, author_id, created_at) VALUES (:id, :t, :d, 2, 'In order', :dg, :u, CURRENT_TIMESTAMP)"),
+                      {"id": str(uuid4()), "t": t, "d": row["id"], "dg": digest, "u": u})
+        raw("UPDATE influence_draft_revisions SET content='Tampered' WHERE draft_id=:d", {"d": row["id"]})
+        raw("DELETE FROM influence_draft_revisions WHERE draft_id=:d", {"d": row["id"]})
+        raw("INSERT INTO influence_scope_checks (id, tenant_id, draft_id, seq, revision, digest, result, findings, checked_by, created_at) VALUES (:id, :t, :d, 50, 1, :dg, 'within_scope', '[]', :u, CURRENT_TIMESTAMP)",
+            {"id": str(uuid4()), "t": t, "d": row["id"], "dg": digest, "u": u})
+        raw("INSERT INTO influence_scope_checks (id, tenant_id, draft_id, seq, revision, digest, result, findings, checked_by, created_at) VALUES (:id, :t, :d, 51, 1, :d, 'within_scope', '[]', :u, CURRENT_TIMESTAMP)",
+            {"id": str(uuid4()), "t": t, "d": row["id"], "dg": row["digest"], "u": u})
+        raw("UPDATE influence_scope_checks SET result='outside_scope' WHERE draft_id=:d", {"d": row["id"]})
+        raw("DELETE FROM influence_scope_checks WHERE draft_id=:d", {"d": row["id"]})
+
+
 class SameConnection:
     """A bind whose only connection is the one the test holds, so startup reads the uncommitted partial state."""
 
@@ -486,16 +931,16 @@ class SameConnection:
 
 
 @pytest.mark.skipif(os.environ.get("AMC_TEST_PG") != "1", reason="Real version table and startup check required")
-def test_startup_refuses_a_partial_influence_line_at_version_2():
-    """With version 2 of the influence line installed the API starts; without the version table, with version 2 missing, with
+def test_startup_refuses_a_partial_influence_line_at_version_3():
+    """With version 3 of the influence line installed the API starts; without the version table, with version 3 missing, with
     another version in its place or with a version beyond it, the same startup check refuses."""
     admin = create_engine("postgresql+psycopg://", creator=lambda: psycopg.connect(os.environ["AMC_MIGRATION_DSN"]), poolclass=NullPool)
     try:
         with admin.connect() as owner:
             assert owner.scalar(text("SELECT current_database()")).startswith("amc_test")
             assert influence_installed(owner)
-            for statement in ("DROP TABLE amc_acl.influence_versions", "UPDATE amc_acl.influence_versions SET version = 3 WHERE version = 2",
-                              "DELETE FROM amc_acl.influence_versions WHERE version = 2", "INSERT INTO amc_acl.influence_versions VALUES (3)"):
+            for statement in ("DROP TABLE amc_acl.influence_versions", "UPDATE amc_acl.influence_versions SET version = 4 WHERE version = 3",
+                              "DELETE FROM amc_acl.influence_versions WHERE version = 3", "INSERT INTO amc_acl.influence_versions VALUES (4)"):
                 owner.rollback()
                 owner.begin()
                 owner.execute(text(statement))
