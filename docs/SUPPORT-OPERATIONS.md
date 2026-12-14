@@ -20,7 +20,7 @@ Nhân viên viết bài trợ giúp theo chuyên mục, đổi `audience` giữa
 
 ## Lưu trữ và nâng cấp
 
-Dòng migration riêng `migrations/support_desk/` với bảng phiên bản `amc_acl.support_versions`: `001_incidents.sql` của `AD-06` (mức 1), `002_help_tickets.sql` (mức 2), `003_feature_flags.sql` (mức 3); schema lõi không đổi. `migrations/apply.py` áp `002` khi dòng đang ở `[1]` và `003` khi đang ở `[1, 2]`; `migrations/support_contract.py` chỉ cho API khởi động khi dòng đã cài đúng bằng `[1, 2, 3]`.
+Dòng migration riêng `migrations/support_desk/` với bảng phiên bản `amc_acl.support_versions`: `001_incidents.sql` của `AD-06` (mức 1), `002_help_tickets.sql` (mức 2), `003_feature_flags.sql` (mức 3); schema lõi không đổi. `migrations/apply.py` áp `002` khi dòng đang ở `[(1,)]` và `003` khi đang ở `[(1,), (2,)]`; `migrations/support_contract.py` chỉ cho API khởi động khi dòng đã cài đúng bằng `[1, 2, 3]`.
 
 ```mermaid
 erDiagram
@@ -49,7 +49,7 @@ Tiền tố `/api/tenants/{tenant_id}/support`: `GET`, `POST /articles`; `GET`, 
 | `editor`, `admin`, `owner` | Giao, bắt đầu, giải quyết, đóng, leo thang phiếu | 200/201; 409 (`Only an open ticket can be started`, `Only an open or in-progress ticket can be resolved`, `Only a resolved ticket can be closed`, `A closed ticket cannot be escalated`, `A closed ticket is final`) |
 | `editor`, `admin`, `owner` | Trả lời `public` hoặc `staff_only` | 201 |
 | Người liên hệ của khách (`client_viewer`) | Đọc bài `published` và `client_visible`; đọc phiếu của khách mình | 200 |
-| Người liên hệ của khách | Lập phiếu cho khách mình, trả lời `public`, mở lại phiếu `resolved` của khách mình | 201/200; trả lời `staff_only` bị 403 |
+| Người liên hệ của khách | Lập phiếu cho khách mình, trả lời `public`, mở lại phiếu `resolved` của khách mình | 201, 201 và 200; trả lời `staff_only` bị 403 (`Client contacts can only post public replies`) |
 | Người liên hệ của khách | Bài `draft`, `archived`, `staff_only`; ghi chú `staff_only`; phiếu của khách khác; phiếu mở cho «không ai» | Không có trong danh sách; 404 với mã trực tiếp |
 | Người liên hệ của khách | Sửa bài; giao, bắt đầu, giải quyết, đóng, leo thang phiếu | 404 |
 | Người liên hệ của khách | Đọc hoặc đổi cờ tính năng | 404 |
