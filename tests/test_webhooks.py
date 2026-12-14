@@ -57,6 +57,13 @@ def deliver(api, body, *, endpoint, secret, timestamp=None, provider=PROVIDER, h
     return api.post("/api/webhooks/" + provider, content=raw, headers=signed | (headers or {}))
 
 
+def standing_clock(at):
+    """`datetime` for the receiver module whose `now` stands at `at` (epoch seconds). The window check reads a clock with a
+    fractional second while a stamp is whole: unpinned, a stamp one second beyond the window is accepted whenever the check
+    falls after the next whole second."""
+    return type("Standing", (datetime,), {"now": classmethod(lambda cls, tz=None: datetime.fromtimestamp(at, tz))})
+
+
 def bind_of():
     """The database the API of this test arm writes to."""
     if get_db in app.dependency_overrides:
@@ -85,7 +92,7 @@ def audit_of(endpoint_id):
             select(AuditEvent.event, AuditEvent.user_id, AuditEvent.details).where(AuditEvent.subject_id == endpoint_id)))
 
 
-def test_a_signed_webhook_is_recorded_once_and_a_replay_or_a_failure_duplicates_nothing(api, agency):
+def test_a_signed_webhook_is_recorded_once_and_a_replay_or_a_failure_duplicates_nothing(api, agency, monkeypatch):
     """The acceptance journey of the sheet, and mandatory negative test 5: four effects stay four after replays and after
     refusals, and the spend is counted once."""
     owner, base, ((alice, _), (bob, _)) = agency
@@ -115,15 +122,19 @@ def test_a_signed_webhook_is_recorded_once_and_a_replay_or_a_failure_duplicates_
     # 3. Refused with one answer, and nothing recorded: a wrong secret, a timestamp outside the window on either side, an
     #    unknown endpoint, a missing signature, an endpoint of another provider, a delivery of another provider.
     stale = int(time.time())
-    for refused in (deliver(api, event("post"), endpoint=endpoint["id"], secret="0" * 64),
-                    deliver(api, event("post"), endpoint=endpoint["id"], secret=secret, timestamp=stale - 301),
-                    deliver(api, event("post"), endpoint=endpoint["id"], secret=secret, timestamp=stale + 301),
-                    deliver(api, event("post"), endpoint=str(uuid4()), secret=secret),
-                    deliver(api, event("post"), endpoint=endpoint["id"], secret=secret, headers={SIGNATURE: ""}),
-                    deliver(api, event("post"), endpoint=endpoint["id"], secret=secret, provider="sandbox-other")):
-        assert refused.status_code == 401, (refused.status_code, refused.text)
-    inside = deliver(api, event("post"), endpoint=endpoint["id"], secret=secret, timestamp=stale - 240)
-    assert inside.status_code == 201, inside.text
+    with monkeypatch.context() as window:
+        # The receiver's clock is pinned half a second after the truncated time: both stamps stay outside the window whatever
+        # the wall clock does between these lines (run 90 saw 201 instead of 401 when the check crossed the next whole second).
+        window.setattr(webhooks, "datetime", standing_clock(stale + 0.5))
+        for refused in (deliver(api, event("post"), endpoint=endpoint["id"], secret="0" * 64),
+                        deliver(api, event("post"), endpoint=endpoint["id"], secret=secret, timestamp=stale - 301),
+                        deliver(api, event("post"), endpoint=endpoint["id"], secret=secret, timestamp=stale + 301),
+                        deliver(api, event("post"), endpoint=str(uuid4()), secret=secret),
+                        deliver(api, event("post"), endpoint=endpoint["id"], secret=secret, headers={SIGNATURE: ""}),
+                        deliver(api, event("post"), endpoint=endpoint["id"], secret=secret, provider="sandbox-other")):
+            assert refused.status_code == 401, (refused.status_code, refused.text)
+        inside = deliver(api, event("post"), endpoint=endpoint["id"], secret=secret, timestamp=stale - 240)
+        assert inside.status_code == 201, inside.text
     # 4. Signed but not acceptable: an unknown kind, a missing field and the id of an earlier event with another body leave
     #    nothing behind; a failed delivery does not block a later valid one with the same id.
     for bad in ({"id": uuid4().hex, "type": "refund", "amount": 5}, {"id": uuid4().hex, "type": "post"}, {"id": uuid4().hex, "type": "spend", "campaign_ref": "c", "amount": -5, "currency": "VND"},
