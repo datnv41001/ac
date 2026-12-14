@@ -84,6 +84,7 @@
   },(campaign,area)=>screens.context(campaign.brand_id,campaign.id,true,area));
   const campaignDesk = createCampaignRoleDesk(api);
   const supportDesk = createSupportDesk(api);
+  const supportOps = createSupportOps(api);
   const commercialDesk = createCommercialDesk(api);
   const quoteDesk = createQuoteDesk(api, () => {
     commercialDesk.scope(state.tenantId, state.role, state.readOnly ? [] : state.clients, state.userId);
@@ -415,6 +416,7 @@
     if(document.body.dataset.screen==='campaigns')restoreCampaignPlan(screens.params());
     campaignDesk.scope(state.tenantId,state.role,state.campaigns,state.userId);
     supportDesk.scope(state.tenantId,state.role,state.readOnly ? [] : state.clients,state.userId);
+    supportOps.scope(state.tenantId,state.role,state.userId,state.readOnly ? [] : state.clients);
     commercialDesk.scope(state.tenantId,state.role,state.readOnly ? [] : state.clients,state.userId);
     quoteDesk.scope(state.tenantId,state.role,state.readOnly ? [] : state.clients,state.userId);
     contractDesk.scope(state.tenantId,state.role,state.readOnly ? [] : state.clients,state.userId);

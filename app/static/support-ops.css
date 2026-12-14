@@ -1,0 +1,25 @@
+/* Support operations (AD-57, SAA-09 beyond incidents): single-column responsive tracks down to 390 px without horizontal
+   overflow; the tab bar wraps, every card, reply and change reason wraps cleanly inside its container. */
+#support-ops{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
+.support-ops-head{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between}
+.support-ops-head h2{margin:0}
+.support-ops-tabs{display:flex;flex-wrap:wrap;gap:.5rem}
+.support-ops-tabs [role=tab]{min-height:44px}
+.support-ops-tabs [aria-selected=true]{font-weight:700;outline:2px solid var(--signal);outline-offset:2px}
+#support-ops [role=tabpanel]{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem;min-width:0}
+#support-ops [role=tabpanel] h3{margin:0}
+#support-ops-article-form,#support-ops-ticket-form,#support-ops-flag-form,#support-ops .support-edit form,#support-ops .support-reply-new form,#support-ops .support-assign form,#support-ops .support-escalate form,#support-ops .support-toggle{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem;max-width:46rem}
+#support-ops form button{justify-self:start}
+#support-ops-article-list,#support-ops-ticket-list,#support-ops-flag-list{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
+.support-card{display:grid;grid-template-columns:minmax(0,1fr);gap:.4rem;min-width:0}
+.support-card h4,.support-card h5{margin:0;overflow-wrap:anywhere}
+.support-card p{margin:.15rem 0;overflow-wrap:anywhere}
+.support-body{white-space:pre-wrap}
+.support-replies{display:grid;grid-template-columns:minmax(0,1fr);gap:.3rem;margin-top:.4rem;padding:.6rem;border:1px solid var(--border);border-radius:var(--radius);min-width:0}
+.support-reply{margin:0 0 .35rem !important;padding-left:.6rem;border-left:2px solid var(--border)}
+.support-actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:flex-start;margin-top:.3rem}
+.support-actions details{flex:1 1 100%}
+#support-ops summary{cursor:pointer}
+.support-checkbox{display:flex;gap:.5rem;align-items:flex-start;font-weight:400}
+.support-checkbox input[type=checkbox]{width:auto;margin-top:.2rem;flex:0 0 auto}
+#support-ops input:not([type=checkbox]),#support-ops textarea,#support-ops select{max-width:100%;min-width:0}

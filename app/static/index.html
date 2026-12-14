@@ -22,6 +22,8 @@
   <script src="/static/campaign-role-desk.js" defer></script>
   <link rel="stylesheet" href="/static/support-desk.css">
   <script src="/static/support-desk.js" defer></script>
+  <link rel="stylesheet" href="/static/support-ops.css">
+  <script src="/static/support-ops.js" defer></script>
   <link rel="stylesheet" href="/static/commercial-desk.css">
   <script src="/static/commercial-desk.js" defer></script>
   <link rel="stylesheet" href="/static/quote-desk.css">
@@ -66,6 +68,7 @@
         <a href="#/workforce" data-route="workforce" class="nav workforce-nav" aria-label="Đội ngũ AI" title="Đội ngũ AI"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#team"/></svg><span>Đội ngũ AI</span></a>
         <a href="#/reviews" data-route="reviews" class="nav review-nav" aria-label="Phê duyệt" title="Phê duyệt"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#review"/></svg><span>Phê duyệt</span></a>
         <a href="#/support" data-route="support" class="nav support-nav" aria-label="Hỗ trợ và sự cố" title="Hỗ trợ và sự cố"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#support"/></svg><span>Hỗ trợ và sự cố</span></a>
+        <a href="#/support-ops" data-route="support-ops" class="nav support-ops-nav" aria-label="Trung tâm trợ giúp và phiếu hỗ trợ" title="Trung tâm trợ giúp và phiếu hỗ trợ"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#book"/></svg><span>Trung tâm trợ giúp</span></a>
         <a href="#/commercial" data-route="commercial" class="nav commercial-nav" aria-label="Hợp đồng phạm vi công việc" title="Hợp đồng phạm vi công việc"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#contract"/></svg><span>Hợp đồng phạm vi công việc</span></a>
         <a href="#/quotes" data-route="quotes" class="nav quotes-nav" aria-label="Biểu giá và báo giá" title="Biểu giá và báo giá"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#quotes"/></svg><span>Biểu giá và báo giá</span></a>
         <a href="#/contracts" data-route="contracts" class="nav contracts-nav" aria-label="Hợp đồng và phụ lục" title="Hợp đồng và phụ lục"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#contracts"/></svg><span>Hợp đồng và phụ lục</span></a>
@@ -182,6 +185,43 @@
           </details>
           <p id="support-notice" role="status" aria-live="polite"></p>
           <div id="support-list"></div>
+        </section>
+        <section id="support-ops" data-screen="support-ops" class="panel" aria-labelledby="support-ops-title" hidden>
+          <div class="support-ops-head">
+            <h2 id="support-ops-title">Trung tâm trợ giúp và phiếu hỗ trợ</h2>
+            <button type="button" id="support-ops-reload">Đọc lại</button>
+          </div>
+          <p id="support-ops-lead">Đọc hướng dẫn trước khi mở phiếu. Nhân viên lập bài, gán và xử lý phiếu, trả lời công khai hoặc ghi chú nội bộ khách không thấy, và nâng cấp phiếu thành sự cố. Người chỉ đọc xem được mọi phần, kể cả cờ tính năng.</p>
+          <div class="support-ops-tabs" id="support-ops-tabs" role="tablist" aria-label="Phần của trung tâm trợ giúp">
+            <button type="button" role="tab" id="support-ops-tab-articles" data-tab="articles" aria-selected="true" aria-controls="support-ops-articles">Trung tâm trợ giúp</button>
+            <button type="button" role="tab" id="support-ops-tab-tickets" data-tab="tickets" aria-selected="false" aria-controls="support-ops-tickets" tabindex="-1">Phiếu hỗ trợ</button>
+            <button type="button" role="tab" id="support-ops-tab-flags" data-tab="flags" aria-selected="false" aria-controls="support-ops-flags" tabindex="-1">Cờ tính năng</button>
+          </div>
+          <p id="support-ops-notice" role="status" aria-live="polite"></p>
+          <div id="support-ops-articles" role="tabpanel" aria-labelledby="support-ops-tab-articles">
+            <h3>Bài trợ giúp</h3>
+            <details id="support-ops-article-new">
+              <summary>Lập bài mới</summary>
+              <form id="support-ops-article-form"></form>
+            </details>
+            <div id="support-ops-article-list"></div>
+          </div>
+          <div id="support-ops-tickets" role="tabpanel" aria-labelledby="support-ops-tab-tickets" hidden>
+            <h3>Phiếu hỗ trợ</h3>
+            <details id="support-ops-ticket-new">
+              <summary>Mở phiếu hỗ trợ</summary>
+              <form id="support-ops-ticket-form"></form>
+            </details>
+            <div id="support-ops-ticket-list"></div>
+          </div>
+          <div id="support-ops-flags" role="tabpanel" aria-labelledby="support-ops-tab-flags" hidden>
+            <h3>Cờ tính năng</h3>
+            <details id="support-ops-flag-new">
+              <summary>Lập cờ mới</summary>
+              <form id="support-ops-flag-form"></form>
+            </details>
+            <div id="support-ops-flag-list"></div>
+          </div>
         </section>
         <section id="commercial-desk" data-screen="commercial" class="panel" aria-labelledby="commercial-title" hidden>
           <h2 id="commercial-title">Hợp đồng phạm vi công việc</h2>
