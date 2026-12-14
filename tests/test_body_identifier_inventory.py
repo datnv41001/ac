@@ -189,6 +189,9 @@ PINNED = {
         "brand_id",
         "client_id",
     ),
+    "POST /api/tenants/{tenant_id}/influence/briefs/{brief_id}/agreements": (
+        "prospect_id",
+    ),
     "POST /api/tenants/{tenant_id}/invitations": (
         "brand_id",
         "campaign_id",

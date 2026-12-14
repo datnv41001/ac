@@ -1,6 +1,7 @@
 """PR & Influence beyond the acceptance signal (AD-60): prospects, the decisions of the client on them and their outcomes (part one),
-and drafts with numbered revisions and the scope checks of the client-approved wording (part two). Every change of a prospect or
-of a draft moves its revision by one; the decision or the check that counts is the newest one for the content that is current, so
+and drafts with numbered revisions and the scope checks of the client-approved wording (part two), and the agreement file of a
+prospect with the approvals of the client and the contract (part three). Every change of a prospect, of a draft or of an agreement
+line moves its revision by one; the decision, the check or the approval that counts is the newest one for the content that is current, so
 an edit makes every earlier one stop counting. Decisions, revisions and checks take inserts only; the steps of the list, of the
 outcome, of the pointer and of the mark move one at a time."""
 
@@ -170,6 +171,81 @@ class InfluenceScopeCheck(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
 
+class InfluenceAgreement(Base):
+    """One line of the agreement file of a prospect (part three): numbered revisions, the contract, and approvals of the client."""
+
+    __tablename__ = "influence_agreements"
+    __table_args__ = (
+        UniqueConstraint("tenant_id", "id"),
+        ForeignKeyConstraint(["tenant_id", "brief_id"], ["influence_briefs.tenant_id", "influence_briefs.id"]),
+        ForeignKeyConstraint(["tenant_id", "prospect_id"], ["influence_prospects.tenant_id", "influence_prospects.id"]),
+        UniqueConstraint("tenant_id", "author_id", "request_key"),
+        CheckConstraint("current_revision > 0", name="influence_agreements_number"),
+        CheckConstraint("contract IN ('drafted','sent_outside','signed')", name="influence_agreements_contract"),
+        CheckConstraint("length(request_digest) = 64", name="influence_agreements_digest"),
+        Index("ix_influence_agreements_brief", "tenant_id", "brief_id", "prospect_id"),
+    )
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    tenant_id: Mapped[str] = mapped_column(String(36))
+    brief_id: Mapped[str] = mapped_column(String(36))
+    prospect_id: Mapped[str] = mapped_column(String(36))
+    author_id: Mapped[str] = mapped_column(String(36), ForeignKey("users.id"))
+    current_revision: Mapped[int] = mapped_column(Integer)
+    contract: Mapped[str] = mapped_column(String(12))
+    request_key: Mapped[str] = mapped_column(String(96))
+    request_digest: Mapped[str] = mapped_column(String(64))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class InfluenceAgreementRevision(Base):
+    """One revision of an agreement line: the consent form and its digest, the fee with its currency and its unit."""
+
+    __tablename__ = "influence_agreement_revisions"
+    __table_args__ = (
+        UniqueConstraint("tenant_id", "id"),
+        ForeignKeyConstraint(["tenant_id", "agreement_id"], ["influence_agreements.tenant_id", "influence_agreements.id"]),
+        UniqueConstraint("tenant_id", "agreement_id", "revision"),
+        CheckConstraint("revision > 0", name="influence_agreement_revisions_number"),
+        CheckConstraint("length(trim(consent_form)) > 0 AND length(trim(fee_unit)) > 0", name="influence_agreement_revisions_content"),
+        CheckConstraint("length(consent_digest) = 64 AND length(digest) = 64", name="influence_agreement_revisions_digest"),
+        Index("ix_influence_agreement_revisions_agreement", "tenant_id", "agreement_id", "revision"),
+    )
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    tenant_id: Mapped[str] = mapped_column(String(36))
+    agreement_id: Mapped[str] = mapped_column(String(36))
+    revision: Mapped[int] = mapped_column(Integer)
+    consent_form: Mapped[str] = mapped_column(String(200))
+    consent_digest: Mapped[str] = mapped_column(String(64))
+    fee_amount: Mapped[str] = mapped_column(String(40))
+    fee_currency: Mapped[str] = mapped_column(String(3))
+    fee_unit: Mapped[str] = mapped_column(String(80))
+    digest: Mapped[str] = mapped_column(String(64))
+    author_id: Mapped[str] = mapped_column(String(36), ForeignKey("users.id"))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class InfluenceAgreementApproval(Base):
+    """One approval of the contact of the client for one revision of a line; whether it counts is computed when the line is read."""
+
+    __tablename__ = "influence_agreement_approvals"
+    __table_args__ = (
+        UniqueConstraint("tenant_id", "id"),
+        ForeignKeyConstraint(["tenant_id", "agreement_id"], ["influence_agreements.tenant_id", "influence_agreements.id"]),
+        UniqueConstraint("tenant_id", "agreement_id", "revision"),
+        CheckConstraint("revision > 0", name="influence_agreement_approvals_number"),
+        CheckConstraint("length(digest) = 64", name="influence_agreement_approvals_digest"),
+        Index("ix_influence_agreement_approvals_agreement", "tenant_id", "agreement_id", "revision"),
+    )
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    tenant_id: Mapped[str] = mapped_column(String(36))
+    agreement_id: Mapped[str] = mapped_column(String(36))
+    revision: Mapped[int] = mapped_column(Integer)
+    digest: Mapped[str] = mapped_column(String(64))
+    approver_id: Mapped[str] = mapped_column(String(36), ForeignKey("users.id"))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
 CONTENT = ("name", "outlet", "topic", "region", "language", "audience", "fee", "source_note", "fit_reason")
 _CHANGED = " OR ".join(f"NEW.{field} IS NOT OLD.{field}" for field in CONTENT)
 
@@ -296,12 +372,75 @@ DRAFT_GUARDS = (
        BEGIN SELECT RAISE(ABORT,'The scope checks of a draft are append-only'); END""",
 )
 
+# Agreement lines (part three). Mirrored: the rules that need no actor, as for drafts. Who approves (the contact of the
+# client of the brief) and who steps a contract (staff) is kept by the application on this branch.
+AGREEMENT_GUARDS = (
+    """CREATE TRIGGER IF NOT EXISTS influence_agreement_first BEFORE INSERT ON influence_agreements
+       WHEN NEW.current_revision <> 1 OR NEW.contract <> 'drafted'
+         OR NOT EXISTS (SELECT 1 FROM influence_prospects p JOIN influence_briefs b ON b.tenant_id=p.tenant_id AND b.id=p.brief_id
+                        WHERE p.tenant_id=NEW.tenant_id AND p.id=NEW.prospect_id AND p.brief_id=NEW.brief_id AND b.status='handed_over')
+       BEGIN SELECT RAISE(ABORT,'An agreement line starts at its first revision, drafted, on a prospect of a brief that was handed over'); END""",
+    """CREATE TRIGGER IF NOT EXISTS influence_agreement_fixed BEFORE UPDATE ON influence_agreements
+       WHEN NEW.id IS NOT OLD.id OR NEW.tenant_id IS NOT OLD.tenant_id OR NEW.brief_id IS NOT OLD.brief_id
+         OR NEW.prospect_id IS NOT OLD.prospect_id OR NEW.author_id IS NOT OLD.author_id
+         OR NEW.request_key IS NOT OLD.request_key OR NEW.request_digest IS NOT OLD.request_digest
+         OR NEW.created_at IS NOT OLD.created_at
+       BEGIN SELECT RAISE(ABORT,'An agreement line keeps its brief, its prospect, its author and its request'); END""",
+    """CREATE TRIGGER IF NOT EXISTS influence_agreement_changed BEFORE UPDATE ON influence_agreements
+       WHEN NEW.current_revision IS OLD.current_revision AND NEW.contract IS OLD.contract
+       BEGIN SELECT RAISE(ABORT,'A change of an agreement line changes something'); END""",
+    """CREATE TRIGGER IF NOT EXISTS influence_agreement_revision_step BEFORE UPDATE ON influence_agreements
+       WHEN NEW.current_revision IS NOT OLD.current_revision AND NEW.current_revision IS NOT OLD.current_revision + 1
+       BEGIN SELECT RAISE(ABORT,'Every change of an agreement line moves its revision by one'); END""",
+    """CREATE TRIGGER IF NOT EXISTS influence_agreement_pointer BEFORE UPDATE ON influence_agreements
+       WHEN NEW.current_revision IS NOT OLD.current_revision
+         AND (OLD.contract = 'signed'
+              OR NOT EXISTS (SELECT 1 FROM influence_prospects p JOIN influence_briefs b ON b.tenant_id=p.tenant_id AND b.id=p.brief_id
+                             WHERE p.tenant_id=NEW.tenant_id AND p.id=NEW.prospect_id AND p.brief_id=NEW.brief_id AND b.status='handed_over')
+              OR NOT EXISTS (SELECT 1 FROM influence_agreement_revisions r WHERE r.tenant_id=NEW.tenant_id AND r.agreement_id=NEW.id AND r.revision=NEW.current_revision))
+       BEGIN SELECT RAISE(ABORT,'The current revision of an agreement line moves to the next revision, on record, before the contract is signed'); END""",
+    """CREATE TRIGGER IF NOT EXISTS influence_agreement_contract BEFORE UPDATE ON influence_agreements
+       WHEN NEW.contract IS NOT OLD.contract
+         AND NOT ((OLD.contract='drafted' AND NEW.contract='sent_outside') OR (OLD.contract='sent_outside' AND NEW.contract='signed'))
+       BEGIN SELECT RAISE(ABORT,'A contract goes from drafted to sent outside, then to signed; it never goes back'); END""",
+    """CREATE TRIGGER IF NOT EXISTS influence_agreement_signed BEFORE UPDATE ON influence_agreements
+       WHEN NEW.contract IS NOT OLD.contract AND NEW.contract = 'signed'
+         AND NOT EXISTS (SELECT 1 FROM influence_agreement_approvals a
+                         JOIN influence_agreement_revisions r ON r.tenant_id=a.tenant_id AND r.agreement_id=a.agreement_id AND r.revision=a.revision
+                         WHERE a.tenant_id=NEW.tenant_id AND a.agreement_id=NEW.id AND a.revision=NEW.current_revision AND r.digest=a.digest)
+       BEGIN SELECT RAISE(ABORT,'A contract is recorded as signed only on a line the client approved at its current revision'); END""",
+    """CREATE TRIGGER IF NOT EXISTS influence_agreement_kept BEFORE DELETE ON influence_agreements
+       BEGIN SELECT RAISE(ABORT,'An agreement line is never removed'); END""",
+    """CREATE TRIGGER IF NOT EXISTS influence_agreement_revision_first BEFORE INSERT ON influence_agreement_revisions
+       WHEN NOT ((NEW.revision = 1 AND EXISTS (SELECT 1 FROM influence_agreements a WHERE a.tenant_id=NEW.tenant_id AND a.id=NEW.agreement_id AND a.current_revision=1))
+                 OR EXISTS (SELECT 1 FROM influence_agreements a WHERE a.tenant_id=NEW.tenant_id AND a.id=NEW.agreement_id AND a.current_revision + 1 = NEW.revision))
+         OR NOT EXISTS (SELECT 1 FROM influence_agreements a JOIN influence_prospects p ON p.tenant_id=a.tenant_id AND p.id=a.prospect_id
+                        JOIN influence_briefs b ON b.tenant_id=p.tenant_id AND b.id=p.brief_id
+                        WHERE a.tenant_id=NEW.tenant_id AND a.id=NEW.agreement_id AND b.status='handed_over' AND a.contract <> 'signed')
+       BEGIN SELECT RAISE(ABORT,'A revision of an agreement line is its first one or the next number, on a prospect of a handed-over brief, before the contract is signed'); END""",
+    """CREATE TRIGGER IF NOT EXISTS influence_agreement_revision_fixed BEFORE UPDATE ON influence_agreement_revisions
+       BEGIN SELECT RAISE(ABORT,'The revisions of an agreement line are append-only'); END""",
+    """CREATE TRIGGER IF NOT EXISTS influence_agreement_revision_kept BEFORE DELETE ON influence_agreement_revisions
+       BEGIN SELECT RAISE(ABORT,'The revisions of an agreement line are append-only'); END""",
+    """CREATE TRIGGER IF NOT EXISTS influence_agreement_approval_first BEFORE INSERT ON influence_agreement_approvals
+       WHEN NOT EXISTS (SELECT 1 FROM influence_agreements a JOIN influence_briefs b ON b.tenant_id=a.tenant_id AND b.id=a.brief_id
+                        JOIN influence_agreement_revisions r ON r.tenant_id=a.tenant_id AND r.agreement_id=a.id AND r.revision=a.current_revision
+                        WHERE a.tenant_id=NEW.tenant_id AND a.id=NEW.agreement_id AND b.status='handed_over' AND a.contract <> 'signed'
+                          AND NEW.revision=a.current_revision AND NEW.digest=r.digest)
+       BEGIN SELECT RAISE(ABORT,'An approval names the revision that is current, with its digest, on a line of a handed-over brief that is not signed'); END""",
+    """CREATE TRIGGER IF NOT EXISTS influence_agreement_approval_fixed BEFORE UPDATE ON influence_agreement_approvals
+       BEGIN SELECT RAISE(ABORT,'The approvals of the client on an agreement line are append-only'); END""",
+    """CREATE TRIGGER IF NOT EXISTS influence_agreement_approval_kept BEFORE DELETE ON influence_agreement_approvals
+       BEGIN SELECT RAISE(ABORT,'The approvals of the client on an agreement line are append-only'); END""",
+)
+
 
 @event.listens_for(Base.metadata, "after_create")
 def install_sqlite_guards(metadata, connection, **kwargs):
     if connection.dialect.name == "sqlite":
-        for guard in GUARDS + DRAFT_GUARDS:
+        for guard in GUARDS + DRAFT_GUARDS + AGREEMENT_GUARDS:
             connection.exec_driver_sql(guard)
 
 
-__all__ = ["InfluenceProspect", "InfluenceDecision", "InfluenceDraft", "InfluenceDraftRevision", "InfluenceScopeCheck"]
+__all__ = ["InfluenceProspect", "InfluenceDecision", "InfluenceDraft", "InfluenceDraftRevision", "InfluenceScopeCheck",
+           "InfluenceAgreement", "InfluenceAgreementRevision", "InfluenceAgreementApproval"]
