@@ -579,13 +579,15 @@ class SameConnection:
 
 @pytest.mark.skipif(os.environ.get("AMC_TEST_PG") != "1", reason="Real version table and startup check required")
 def test_startup_refuses_a_partial_support_desk_v2_line():
+    """With the support desk line installed whole (versions 1 to 3) the API starts; without its version table, or with a
+    missing version 3 or an unknown version 4, the same startup check refuses."""
     admin = create_engine("postgresql+psycopg://", creator=lambda: psycopg.connect(os.environ["AMC_MIGRATION_DSN"]), poolclass=NullPool)
     try:
         with admin.connect() as owner:
             assert owner.scalar(text("SELECT current_database()")).startswith("amc_test")
             assert support_installed(owner)
-            for statement in ("DROP TABLE amc_acl.support_versions", "DELETE FROM amc_acl.support_versions WHERE version = 2",
-                              "INSERT INTO amc_acl.support_versions VALUES (3)"):
+            for statement in ("DROP TABLE amc_acl.support_versions", "DELETE FROM amc_acl.support_versions WHERE version = 3",
+                              "INSERT INTO amc_acl.support_versions VALUES (4)"):
                 owner.rollback()
                 owner.begin()
                 owner.execute(text(statement))

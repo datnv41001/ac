@@ -209,7 +209,9 @@ def migrate(dsn: str, runtime_password: str | None = None):
             conn.execute((HERE / "support_desk" / "001_incidents.sql").read_text(encoding="utf-8"))
         if conn.execute("SELECT version FROM amc_acl.support_versions ORDER BY version").fetchall() == [(1,)]:
             conn.execute((HERE / "support_desk" / "002_help_tickets.sql").read_text(encoding="utf-8"))
-        if conn.execute("SELECT version FROM amc_acl.support_versions ORDER BY version").fetchall() != [(1,), (2,)]:
+        if conn.execute("SELECT version FROM amc_acl.support_versions ORDER BY version").fetchall() == [(1,), (2,)]:
+            conn.execute((HERE / "support_desk" / "003_feature_flags.sql").read_text(encoding="utf-8"))
+        if conn.execute("SELECT version FROM amc_acl.support_versions ORDER BY version").fetchall() != [(1,), (2,), (3,)]:
             raise ValueError("Unsupported support desk schema version")
         # The commercial module is an independent line with its own version table, like the support desk.
         if not conn.execute("SELECT to_regclass('amc_acl.commercial_versions')").fetchone()[0]:
