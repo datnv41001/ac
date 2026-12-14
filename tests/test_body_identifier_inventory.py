@@ -195,6 +195,10 @@ PINNED = {
     "POST /api/tenants/{tenant_id}/influence/briefs/{brief_id}/tasks": (
         "assignee_id",
     ),
+    "POST /api/tenants/{tenant_id}/influence/briefs/{brief_id}/outcomes": (
+        "draft_id",
+        "prospect_id",
+    ),
     "PUT /api/tenants/{tenant_id}/influence/briefs/{brief_id}/tasks/{task_id}/assignee": (
         "assignee_id",
     ),

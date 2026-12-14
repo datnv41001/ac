@@ -14,11 +14,11 @@ they are read. The product sends nothing, signs nothing and pays nothing."""
 import hashlib
 import json
 import re
-from datetime import timezone
+from datetime import date, timezone
 from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 from sqlalchemy import func, select, text
 from sqlalchemy.exc import DBAPIError, IntegrityError
 from sqlalchemy.orm import Session
@@ -32,6 +32,7 @@ from .influence_execution_models import InfluenceAgreementApproval as AgreementA
 from .influence_execution_models import InfluenceAgreementRevision as AgreementRevision
 from .influence_execution_models import InfluenceDraft as Draft
 from .influence_execution_models import InfluenceEventTask as EventTask
+from .influence_execution_models import InfluenceOutcome as Measure
 from .influence_execution_models import InfluenceDraftRevision as DraftRevision
 from .influence_execution_models import InfluenceProspect as Prospect
 from .influence_execution_models import InfluenceScopeCheck as ScopeCheck
@@ -977,5 +978,170 @@ def finish_task(tenant_id: str, brief_id: str, task_id: str, body: FinishTask, u
         raise HTTPException(409, "The task changed between the read and this write; read it again") from None
     audit(db, membership, user, "influence.task_done", brief, task_id=row.id, version=row.version)
     result = task_view(db, row, now)
+    db.commit()
+    return result
+
+
+# --- Part five: outcomes ------------------------------------------------------------------------------------------------------------
+COUNTS = ("reach", "views", "interactions", "reposts")
+
+
+class OutcomeBody(BaseModel):
+    """A declared outcome of a brief: where and when a post was published, the declared figures, and the source of the figures
+    with its date. The outcome is about one prospect or one draft of the brief. In the sandbox the address and the figures are
+    synthetic; the address is text and is never loaded."""
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    prospect_id: str | None = Field(default=None, min_length=36, max_length=36)
+    draft_id: str | None = Field(default=None, min_length=36, max_length=36)
+    post_address: str = Field(min_length=1, max_length=240)
+    posted_on: date
+    reach: int = Field(ge=0, le=1_000_000_000_000)
+    views: int = Field(ge=0, le=1_000_000_000_000)
+    interactions: int = Field(ge=0, le=1_000_000_000_000)
+    reposts: int = Field(ge=0, le=1_000_000_000_000)
+    source: str = Field(min_length=1, max_length=160)
+    source_date: date
+    request_key: str = Field(min_length=8, max_length=96)
+
+    @model_validator(mode="after")
+    def one_subject(self):
+        if (self.prospect_id is None) == (self.draft_id is None):
+            raise ValueError("An outcome is about one prospect or one draft")
+        return self
+
+
+class ReconcileOutcome(BaseModel):
+    """The digest of the receipt that reconciles a declared outcome, from the version that was read."""
+    model_config = ConfigDict(extra="forbid")
+    receipt_digest: str = Field(pattern=HEX)
+    expected_version: int = Field(ge=1)
+
+
+def subject_of(db, brief, prospect_id, draft_id):
+    """The prospect or the draft an outcome is about: it must belong to this brief, or 404 as for an id that exists nowhere.
+    A filter that names both is the subject of no outcome."""
+    if (prospect_id is None) == (draft_id is None):
+        raise HTTPException(422, "An outcome is about one subject: name a prospect or a draft")
+    model, wanted = (Prospect, prospect_id) if prospect_id is not None else (Draft, draft_id)
+    found = db.scalar(select(model).where(model.tenant_id == brief.tenant_id, model.brief_id == brief.id, model.id == wanted))
+    if not found:
+        raise HTTPException(404, NOT_FOUND)
+    return wanted
+
+
+def outcomes_of(db, brief, prospect_id, draft_id):
+    """The outcomes of a brief, narrowed to one subject when a filter names one."""
+    query = select(Measure).where(Measure.tenant_id == brief.tenant_id, Measure.brief_id == brief.id)
+    if prospect_id is not None or draft_id is not None:
+        column = Measure.prospect_id if prospect_id is not None else Measure.draft_id
+        query = query.where(column == subject_of(db, brief, prospect_id, draft_id))
+    return query
+
+
+def outcome_of(db, brief, outcome_id):
+    """One outcome of the brief, or 404 as for an id that exists nowhere."""
+    row = db.scalar(select(Measure).where(Measure.tenant_id == brief.tenant_id, Measure.brief_id == brief.id, Measure.id == outcome_id))
+    if not row:
+        raise HTTPException(404, NOT_FOUND)
+    return row
+
+
+def outcome_view(row):
+    """The view of one outcome; it holds no total: totals are computed when they are read."""
+    return {
+        "id": row.id, "tenant_id": row.tenant_id, "brief_id": row.brief_id, "prospect_id": row.prospect_id, "draft_id": row.draft_id,
+        "post_address": row.post_address, "posted_on": row.posted_on.isoformat(), "source": row.source, "source_date": row.source_date.isoformat(),
+        **{count: getattr(row, count) for count in COUNTS},
+        "status": row.status, "receipt_digest": row.receipt_digest, "reconciled_at": stamp(row.reconciled_at), "reconciled_by": row.reconciled_by,
+        "author_id": row.author_id, "version": row.version, "created_at": stamp(row.created_at), "updated_at": stamp(row.updated_at),
+    }
+
+
+def totals(rows, status):
+    """The figures of the outcomes in one status, added now; nothing of it is stored."""
+    chosen = [row for row in rows if row.status == status]
+    return {"count": len(chosen)} | {count: sum(getattr(row, count) for row in chosen) for count in COUNTS}
+
+
+@router.get("/{brief_id}/outcomes")
+def list_outcomes(tenant_id: str, brief_id: str, prospect_id: str | None = None, draft_id: str | None = None, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    membership = require_tenant(db, user, tenant_id)
+    brief = fetch(db, membership, brief_id)
+    rows = db.scalars(outcomes_of(db, brief, prospect_id, draft_id).order_by(Measure.posted_on, Measure.id)).all()
+    return [outcome_view(row) for row in rows]
+
+
+@router.get("/{brief_id}/outcomes/summary")
+def summarize_outcomes(tenant_id: str, brief_id: str, prospect_id: str | None = None, draft_id: str | None = None, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    """The totals of the outcomes of a brief, computed at the read and stored nowhere; reconciled figures are told from declared ones."""
+    membership = require_tenant(db, user, tenant_id)
+    brief = fetch(db, membership, brief_id)
+    rows = db.scalars(outcomes_of(db, brief, prospect_id, draft_id)).all()
+    return {"computed_at": stamp(clock(db)), "reconciled": totals(rows, "reconciled"), "declared": totals(rows, "declared")}
+
+
+@router.get("/{brief_id}/outcomes/{outcome_id}")
+def read_outcome(tenant_id: str, brief_id: str, outcome_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    membership = require_tenant(db, user, tenant_id)
+    return outcome_view(outcome_of(db, fetch(db, membership, brief_id), outcome_id))
+
+
+@router.post("/{brief_id}/outcomes", status_code=201)
+def add_outcome(tenant_id: str, brief_id: str, body: OutcomeBody, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    membership = require_tenant(db, user, tenant_id, "editor")
+    brief = fetch(db, membership, brief_id)
+    if brief.status != "handed_over":
+        raise HTTPException(409, "The brief is still a draft; outcomes are measured after it is handed over")
+    # The subject belongs to this brief; an id of another scope answers 404, as for an id that exists nowhere.
+    subject_of(db, brief, body.prospect_id, body.draft_id)
+    if body.source_date < body.posted_on:
+        raise HTTPException(422, "The source of the figures cannot be older than the post it measures")
+    fingerprint = hashlib.sha256(json.dumps([brief.id, body.prospect_id, body.draft_id, body.post_address, body.posted_on.isoformat(), body.reach, body.views,
+                                             body.interactions, body.reposts, body.source, body.source_date.isoformat()], ensure_ascii=False).encode()).hexdigest()
+    prior = db.scalar(select(Measure).where(Measure.tenant_id == tenant_id, Measure.author_id == user.id, Measure.request_key == body.request_key))
+    if prior:
+        if prior.request_digest != fingerprint:
+            raise HTTPException(409, "The request key was already used for a different outcome")
+        return outcome_view(prior)
+    now = clock(db)
+    row = Measure(id=new_id(), tenant_id=tenant_id, brief_id=brief.id, prospect_id=body.prospect_id, draft_id=body.draft_id, post_address=body.post_address,
+                  posted_on=body.posted_on, reach=body.reach, views=body.views, interactions=body.interactions, reposts=body.reposts,
+                  source=body.source, source_date=body.source_date, status="declared", author_id=user.id, version=1,
+                  request_key=body.request_key, request_digest=fingerprint, created_at=now, updated_at=now)
+    db.add(row)
+    try:
+        db.flush()
+    except DBAPIError as error:
+        # The same key arrived twice at once; otherwise the database keeps the brief and the subject of the outcome.
+        db.rollback()
+        raise HTTPException(409, "The outcome was already recorded" if isinstance(error, IntegrityError)
+                            else "The brief or its subject changed between the read and this write; read it again") from None
+    audit(db, membership, user, "influence.outcome_added", brief, outcome_id=row.id, status=row.status)
+    # The view is read in the transaction that holds the actor's proof and the row; a fresh transaction would read without them.
+    result = outcome_view(row)
+    db.commit()
+    return result
+
+
+@router.put("/{brief_id}/outcomes/{outcome_id}/receipt")
+def reconcile_outcome(tenant_id: str, brief_id: str, outcome_id: str, body: ReconcileOutcome, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    """An outcome is reconciled once, with the digest of its receipt; it never goes back to declared."""
+    membership = require_tenant(db, user, tenant_id, "editor")
+    brief = fetch(db, membership, brief_id)
+    row = outcome_of(db, brief, outcome_id)
+    if row.status == "reconciled":
+        raise HTTPException(409, "The outcome is already reconciled; it takes no change")
+    if body.expected_version != row.version:
+        raise HTTPException(409, "The outcome changed since it was read; read it again")
+    now = clock(db)
+    row.status, row.receipt_digest, row.reconciled_at, row.reconciled_by, row.version, row.updated_at = "reconciled", body.receipt_digest, now, user.id, row.version + 1, now
+    try:
+        db.flush()
+    except DBAPIError:
+        # The database keeps that an outcome is reconciled once and by the staff member who reconciles it: the outcome changed in between.
+        db.rollback()
+        raise HTTPException(409, "The outcome changed between the read and this write; read it again") from None
+    audit(db, membership, user, "influence.outcome_reconciled", brief, outcome_id=row.id, version=row.version)
+    result = outcome_view(row)
     db.commit()
     return result

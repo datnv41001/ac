@@ -3,11 +3,12 @@ and drafts with numbered revisions and the scope checks of the client-approved w
 prospect with the approvals of the client and the contract (part three). Every change of a prospect, of a draft or of an agreement
 line moves its revision by one; the decision, the check or the approval that counts is the newest one for the content that is current, so
 an edit makes every earlier one stop counting. Decisions, revisions and checks take inserts only; the steps of the list, of the
-outcome, of the pointer and of the mark move one at a time. Part four: the event tasks of a brief, finished once, overdue only as read."""
+outcome, of the pointer and of the mark move one at a time. Part four: the event tasks of a brief, finished once, overdue only as read; part five: the outcomes of a brief, reconciled once with the
+ digest of a receipt and summed only as read."""
 
-from datetime import datetime
+from datetime import date, datetime
 
-from sqlalchemy import (CheckConstraint, DateTime, ForeignKey, ForeignKeyConstraint, Index, Integer, String, Text, UniqueConstraint, event, text)
+from sqlalchemy import (BigInteger, CheckConstraint, Date, DateTime, ForeignKey, ForeignKeyConstraint, Index, Integer, String, Text, UniqueConstraint, event, text)
 from sqlalchemy.orm import Mapped, mapped_column
 
 from .database import Base
@@ -279,6 +280,54 @@ class InfluenceEventTask(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
 
+class InfluenceOutcome(Base):
+    """One declared outcome of a brief that was handed over (part five): about a prospect or a draft, with the source of its
+    figures; reconciled with the digest of a receipt. Totals are computed when they are read."""
+
+    __tablename__ = "influence_outcomes"
+    __table_args__ = (
+        UniqueConstraint("tenant_id", "id"),
+        ForeignKeyConstraint(["tenant_id", "brief_id"], ["influence_briefs.tenant_id", "influence_briefs.id"]),
+        ForeignKeyConstraint(["tenant_id", "prospect_id"], ["influence_prospects.tenant_id", "influence_prospects.id"]),
+        ForeignKeyConstraint(["tenant_id", "draft_id"], ["influence_drafts.tenant_id", "influence_drafts.id"]),
+        UniqueConstraint("tenant_id", "author_id", "request_key"),
+        CheckConstraint("(prospect_id IS NULL) <> (draft_id IS NULL)", name="influence_outcomes_subject"),
+        CheckConstraint("length(trim(post_address)) > 0 AND length(trim(source)) > 0", name="influence_outcomes_text"),
+        CheckConstraint("reach >= 0 AND views >= 0 AND interactions >= 0 AND reposts >= 0", name="influence_outcomes_figures"),
+        CheckConstraint("source_date >= posted_on", name="influence_outcomes_dates"),
+        CheckConstraint("status IN ('declared','reconciled')", name="influence_outcomes_status"),
+        CheckConstraint("(status = 'reconciled' AND receipt_digest IS NOT NULL AND reconciled_at IS NOT NULL AND reconciled_by IS NOT NULL)"
+                        " OR (status = 'declared' AND receipt_digest IS NULL AND reconciled_at IS NULL AND reconciled_by IS NULL)",
+                        name="influence_outcomes_receipt"),
+        CheckConstraint("version > 0", name="influence_outcomes_version"),
+        CheckConstraint("length(request_digest) = 64", name="influence_outcomes_request"),
+        Index("ix_influence_outcomes_brief", "tenant_id", "brief_id", "posted_on"),
+    )
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    tenant_id: Mapped[str] = mapped_column(String(36))
+    brief_id: Mapped[str] = mapped_column(String(36))
+    prospect_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    draft_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    post_address: Mapped[str] = mapped_column(String(240))
+    posted_on: Mapped[date] = mapped_column(Date)
+    reach: Mapped[int] = mapped_column(BigInteger)
+    views: Mapped[int] = mapped_column(BigInteger)
+    interactions: Mapped[int] = mapped_column(BigInteger)
+    reposts: Mapped[int] = mapped_column(BigInteger)
+    source: Mapped[str] = mapped_column(String(160))
+    source_date: Mapped[date] = mapped_column(Date)
+    status: Mapped[str] = mapped_column(String(10))
+    receipt_digest: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    reconciled_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    reconciled_by: Mapped[str | None] = mapped_column(String(36), ForeignKey("users.id"), nullable=True)
+    author_id: Mapped[str] = mapped_column(String(36), ForeignKey("users.id"))
+    version: Mapped[int] = mapped_column(Integer)
+    request_key: Mapped[str] = mapped_column(String(96))
+    request_digest: Mapped[str] = mapped_column(String(64))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
 CONTENT = ("name", "outlet", "topic", "region", "language", "audience", "fee", "source_note", "fit_reason")
 _CHANGED = " OR ".join(f"NEW.{field} IS NOT OLD.{field}" for field in CONTENT)
 
@@ -507,13 +556,61 @@ TASK_GUARDS = (
        BEGIN SELECT RAISE(ABORT,'An event task is never removed'); END""",
 )
 
+# Outcomes (part five). Mirrored in the order PostgreSQL fires its triggers (by name): the rules that need no actor; who
+# declares or reconciles an outcome (staff) and the author of a reconcile are kept by the application on this branch.
+OUTCOME_GUARDS = (
+    """CREATE TRIGGER IF NOT EXISTS influence_outcome_first BEFORE INSERT ON influence_outcomes
+       WHEN NEW.version <> 1 OR NEW.status <> 'declared' OR NEW.receipt_digest IS NOT NULL OR NEW.reconciled_at IS NOT NULL OR NEW.reconciled_by IS NOT NULL
+         OR NEW.reach < 0 OR NEW.views < 0 OR NEW.interactions < 0 OR NEW.reposts < 0
+         OR NOT EXISTS (SELECT 1 FROM influence_briefs b WHERE b.tenant_id=NEW.tenant_id AND b.id=NEW.brief_id AND b.status='handed_over')
+         OR NOT ((NEW.prospect_id IS NOT NULL AND NEW.draft_id IS NULL
+                  AND EXISTS (SELECT 1 FROM influence_prospects p WHERE p.tenant_id=NEW.tenant_id AND p.id=NEW.prospect_id AND p.brief_id=NEW.brief_id))
+             OR (NEW.draft_id IS NOT NULL AND NEW.prospect_id IS NULL
+                 AND EXISTS (SELECT 1 FROM influence_drafts d WHERE d.tenant_id=NEW.tenant_id AND d.id=NEW.draft_id AND d.brief_id=NEW.brief_id)))
+       BEGIN SELECT RAISE(ABORT,'An outcome starts declared, at its first version, on a brief that was handed over, about a prospect or a draft of that brief'); END""",
+    """CREATE TRIGGER IF NOT EXISTS influence_outcome_fixed BEFORE UPDATE ON influence_outcomes
+       WHEN NEW.id IS NOT OLD.id OR NEW.tenant_id IS NOT OLD.tenant_id OR NEW.brief_id IS NOT OLD.brief_id
+         OR NEW.prospect_id IS NOT OLD.prospect_id OR NEW.draft_id IS NOT OLD.draft_id
+         OR NEW.post_address IS NOT OLD.post_address OR NEW.posted_on IS NOT OLD.posted_on
+         OR NEW.reach IS NOT OLD.reach OR NEW.views IS NOT OLD.views OR NEW.interactions IS NOT OLD.interactions OR NEW.reposts IS NOT OLD.reposts
+         OR NEW.source IS NOT OLD.source OR NEW.source_date IS NOT OLD.source_date OR NEW.author_id IS NOT OLD.author_id
+         OR NEW.request_key IS NOT OLD.request_key OR NEW.request_digest IS NOT OLD.request_digest OR NEW.created_at IS NOT OLD.created_at
+       BEGIN SELECT RAISE(ABORT,'An outcome keeps its post, its figures, its source, its author and its request'); END""",
+    """CREATE TRIGGER IF NOT EXISTS influence_outcome_changed BEFORE UPDATE ON influence_outcomes
+       WHEN NEW.status IS OLD.status AND NEW.receipt_digest IS OLD.receipt_digest AND NEW.reconciled_at IS OLD.reconciled_at AND NEW.reconciled_by IS OLD.reconciled_by
+       BEGIN SELECT RAISE(ABORT,'A change of an outcome changes something'); END""",
+    """CREATE TRIGGER IF NOT EXISTS influence_outcome_version BEFORE UPDATE ON influence_outcomes
+       WHEN NEW.version IS NOT OLD.version + 1
+       BEGIN SELECT RAISE(ABORT,'Every change of an outcome moves its version by one'); END""",
+    """CREATE TRIGGER IF NOT EXISTS influence_outcome_open BEFORE UPDATE ON influence_outcomes
+       WHEN (NEW.status IS NOT OLD.status OR NEW.receipt_digest IS NOT OLD.receipt_digest OR NEW.reconciled_at IS NOT OLD.reconciled_at
+             OR NEW.reconciled_by IS NOT OLD.reconciled_by)
+         AND OLD.status = 'reconciled'
+       BEGIN SELECT RAISE(ABORT,'A reconciled outcome takes no change'); END""",
+    """CREATE TRIGGER IF NOT EXISTS influence_outcome_together BEFORE UPDATE ON influence_outcomes
+       WHEN NEW.status IS OLD.status AND (NEW.receipt_digest IS NOT OLD.receipt_digest OR NEW.reconciled_at IS NOT OLD.reconciled_at
+                                          OR NEW.reconciled_by IS NOT OLD.reconciled_by)
+       BEGIN SELECT RAISE(ABORT,'The receipt of an outcome is written with its reconcile'); END""",
+    """CREATE TRIGGER IF NOT EXISTS influence_outcome_reconcile BEFORE UPDATE ON influence_outcomes
+       WHEN NEW.status IS NOT OLD.status
+         AND NOT (OLD.status = 'declared' AND NEW.status = 'reconciled' AND NEW.receipt_digest IS NOT NULL
+                  AND NEW.reconciled_at IS NOT NULL AND NEW.reconciled_by IS NOT NULL)
+       BEGIN SELECT RAISE(ABORT,'An outcome is reconciled once, with the digest of its receipt; it never goes back to declared'); END""",
+    """CREATE TRIGGER IF NOT EXISTS influence_outcome_digest BEFORE UPDATE ON influence_outcomes
+       WHEN NEW.receipt_digest IS NOT OLD.receipt_digest
+         AND NOT (length(NEW.receipt_digest) = 64 AND NEW.receipt_digest NOT GLOB '*[^0-9a-f]*')
+       BEGIN SELECT RAISE(ABORT,'The digest of a receipt is 64 lowercase hex digits'); END""",
+    """CREATE TRIGGER IF NOT EXISTS influence_outcome_kept BEFORE DELETE ON influence_outcomes
+       BEGIN SELECT RAISE(ABORT,'An outcome is never removed'); END""",
+)
+
 
 @event.listens_for(Base.metadata, "after_create")
 def install_sqlite_guards(metadata, connection, **kwargs):
     if connection.dialect.name == "sqlite":
-        for guard in GUARDS + DRAFT_GUARDS + AGREEMENT_GUARDS + TASK_GUARDS:
+        for guard in GUARDS + DRAFT_GUARDS + AGREEMENT_GUARDS + TASK_GUARDS + OUTCOME_GUARDS:
             connection.exec_driver_sql(guard)
 
 
 __all__ = ["InfluenceProspect", "InfluenceDecision", "InfluenceDraft", "InfluenceDraftRevision", "InfluenceScopeCheck",
-           "InfluenceAgreement", "InfluenceAgreementRevision", "InfluenceAgreementApproval", "InfluenceEventTask"]
+           "InfluenceAgreement", "InfluenceAgreementRevision", "InfluenceAgreementApproval", "InfluenceEventTask", "InfluenceOutcome"]
