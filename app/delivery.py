@@ -1,6 +1,6 @@
 """Client delivery API. Snapshots and their journal are append-only."""
 
-from datetime import timezone
+from datetime import timedelta, timezone
 from typing import Literal
 from uuid import uuid4
 
@@ -256,8 +256,20 @@ def save_working_revision(db, doc, actor, title, preview):
     db.add(AuditEvent(tenant_id=doc.tenant_id, user_id=actor, subject_id=did, event="deliverable.edited", details={}))
 
 
+def next_entry_stamp(db, review):
+    """Later than every entry the review already has. A clock that moves in steps of about 15 ms gives two events of one
+    review the same stamp, and their random ids then put them in any order. On PostgreSQL two writers of one review take its
+    advisory lock first, so the second reads the entry the first wrote."""
+    if db.get_bind().dialect.name == "postgresql":
+        db.execute(text("SELECT pg_advisory_xact_lock(hashtextextended(:review,54054))"), {"review": "review_entries:" + review.id})
+    newest = db.scalar(select(ReviewEntry.created_at).where(ReviewEntry.review_id == review.id).order_by(ReviewEntry.created_at.desc(), ReviewEntry.id).limit(1))
+    now = utcnow()
+    return max(now, as_utc(newest) + timedelta(microseconds=1)) if newest is not None else now
+
+
 def append(db, review, actor, kind, note, key):
-    db.add(ReviewEntry(tenant_id=review.tenant_id, review_id=review.id, digest=review.digest, actor_id=actor, kind=kind, note=note, request_key=key))
+    db.add(ReviewEntry(tenant_id=review.tenant_id, review_id=review.id, digest=review.digest, actor_id=actor, kind=kind, note=note, request_key=key,
+                       created_at=next_entry_stamp(db, review)))
     db.flush()
 
 
