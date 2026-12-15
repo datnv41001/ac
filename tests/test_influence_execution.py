@@ -2055,6 +2055,194 @@ def test_rival_writes_reach_every_refusal_of_the_outcome_paths_and_the_sqlite_gu
         assert run(("DELETE FROM influence_outcomes WHERE id=:id", {"id": sealed["id"]}))
 
 
+def withdrawal(row, **changes):
+    """The body of the withdrawal of a declared outcome: the reason and the version that was read."""
+    return {"reason": "The figures were typed for another post", "expected_version": row["version"]} | changes
+
+
+def test_a_declared_outcome_is_withdrawn_once_with_a_reason_counts_in_no_total_and_is_declared_again(api, agency, monkeypatch):
+    """The journey of the withdrawal path (decided at run 106): a declared outcome that was recorded wrong is withdrawn by staff
+    with a reason, from the version that was read; it stays readable, counts in neither total and takes no change; a reconciled
+    outcome is never withdrawn; the outcome is then declared again with a new request. Each write leaves one audit event, and a
+    refused request leaves none."""
+    import app.influence_execution as execution
+
+    owner, base, ((alice, a), (bob, b)) = agency
+    editor, viewer = staff(api, base, owner, "WithdrawEditor", "editor"), staff(api, base, owner, "WithdrawViewer", "viewer")
+    stranger = account(api, "ElsewhereWithdraw")
+    client = next(iter(a["clients"]))
+    path, brief = handed(api, base, owner, editor, alice, client)
+    root = path + f"/{brief['id']}"
+    mine = root + "/outcomes"
+    kol = create(api, root + "/prospects", editor, prospect())
+    noon = datetime(2027, 3, 10, 9, 0, tzinfo=timezone.utc)
+    moment = {"now": noon}
+    monkeypatch.setattr(execution, "clock", lambda db: moment["now"])
+    before = audit_of(brief["id"])
+    wrong = create(api, mine, editor, outcome(prospect_id=kol["id"]))
+    url = mine + "/" + wrong["id"]
+    assert (wrong["status"], wrong["withdraw_reason"], wrong["withdrawn_at"], wrong["withdrawn_by"]) == ("declared", None, None, None)
+    events = [("influence.outcome_added", editor["id"])]
+    # 1. The reason is part of a withdrawal: blank, too long or missing answers 422, as does a missing version, a version below
+    #    one and an unknown field.
+    for broken in ({"reason": "   "}, {"reason": ""}, {"reason": "x" * 241}, {"reason": None}, {"expected_version": None}, {"expected_version": 0}, {"note": "extra"}):
+        assert api.put(url + "/withdraw", headers=editor["headers"], json=withdrawal(wrong) | broken).status_code == 422, broken
+    # 2. A withdrawal from a version that was not read answers 409; the refusals wrote nothing and left no event.
+    refused(api.put(url + "/withdraw", headers=editor["headers"], json=withdrawal(wrong, expected_version=2)), 409, "changed since")
+    assert audit_of(brief["id"]) == sorted(before + events)
+    # 3. Staff withdraw the outcome: once, with the time and the staff member who withdrew it; the version moves by one; the
+    #    reason is kept trimmed; the receipt stays empty.
+    moment["now"] = noon + timedelta(minutes=5)
+    gone = api.put(url + "/withdraw", headers=editor["headers"], json=withdrawal(wrong, reason="  The figures were typed for another post  "))
+    assert (gone.status_code, gone.json()["status"], gone.json()["withdraw_reason"], gone.json()["withdrawn_at"], gone.json()["withdrawn_by"],
+            gone.json()["version"], gone.json()["receipt_digest"]) == (200, "withdrawn", "The figures were typed for another post", "2027-03-10T09:05:00+00:00",
+                                                                        editor["id"], 2, None), gone.text
+    events.append(("influence.outcome_withdrawn", editor["id"]))
+    assert audit_of(brief["id"]) == sorted(before + events)
+    # 4. The withdrawn outcome stays readable and counts in neither total.
+    standing = api.get(url, headers=alice["headers"]).json()
+    assert (standing["status"], standing["version"], standing["reach"], standing["withdrawn_by"]) == ("withdrawn", 2, 12000, editor["id"])
+    assert [row["id"] for row in api.get(mine, headers=alice["headers"]).json()] == [wrong["id"]]
+    summary = api.get(mine + "/summary", headers=alice["headers"]).json()
+    assert (summary["reconciled"], summary["declared"]) == (totals(), totals())
+    # 5. It takes no change: a second withdrawal (from the version read or the old one), a receipt: each answers 409 and leaves
+    #    no event, and the outcome read again is the same.
+    refused(api.put(url + "/withdraw", headers=editor["headers"], json=withdrawal(gone.json())), 409, "already withdrawn")
+    refused(api.put(url + "/withdraw", headers=editor["headers"], json=withdrawal(wrong)), 409, "already withdrawn")
+    refused(api.put(url + "/receipt", headers=editor["headers"], json=receipt(gone.json())), 409, "withdrawn")
+    assert api.get(url, headers=editor["headers"]).json() == standing
+    assert audit_of(brief["id"]) == sorted(before + events)
+    # 6. The outcome is declared again with a new request: it counts as declared; the withdrawn one stays as it is.
+    again = create(api, mine, editor, outcome(prospect_id=kol["id"], posted_on="2027-03-03", reach=13000))
+    assert (again["id"] != wrong["id"], again["status"], again["version"]) == (True, "declared", 1)
+    summary = api.get(mine + "/summary", headers=alice["headers"]).json()
+    assert (summary["reconciled"], summary["declared"]) == (totals(), totals(count=1, reach=13000, views=5400, interactions=310, reposts=12))
+    # 7. A reconciled outcome is never withdrawn.
+    third = create(api, mine, editor, outcome(prospect_id=kol["id"], posted_on="2027-03-04", reach=7000, source_date="2027-03-10"))
+    sealed = api.put(mine + f"/{third['id']}/receipt", headers=owner["headers"], json=receipt(third))
+    assert (sealed.status_code, sealed.json()["status"]) == (200, "reconciled"), sealed.text
+    refused(api.put(mine + f"/{third['id']}/withdraw", headers=editor["headers"], json=withdrawal(sealed.json())), 409, "reconciled")
+    # 8. The contact of the client, a contact of another client, the owner of another tenant and staff below the role withdraw
+    #    nothing, twice over.
+    fresh = create(api, mine, editor, outcome(prospect_id=kol["id"], posted_on="2027-03-05", reach=500, source_date="2027-03-10"))
+    for _ in range(2):
+        for outsider in (alice, bob, stranger, viewer):
+            assert api.put(mine + f"/{fresh['id']}/withdraw", headers=outsider["headers"], json=withdrawal(fresh)).status_code == 404
+    assert api.get(mine + f"/{fresh['id']}", headers=editor["headers"]).json()["status"] == "declared"
+    # 9. A reason of 240 characters is the longest one kept; the list follows the post dates; the totals hold the rest.
+    longest = api.put(mine + f"/{again['id']}/withdraw", headers=editor["headers"], json=withdrawal(again, reason="x" * 240))
+    assert (longest.status_code, len(longest.json()["withdraw_reason"])) == (200, 240), longest.text
+    assert [row["id"] for row in api.get(mine, headers=alice["headers"]).json()] == [wrong["id"], again["id"], third["id"], fresh["id"]]
+    summary = api.get(mine + "/summary", headers=alice["headers"]).json()
+    assert summary["reconciled"] == totals(count=1, reach=7000, views=5400, interactions=310, reposts=12)
+    assert summary["declared"] == totals(count=1, reach=500, views=5400, interactions=310, reposts=12)
+    events += [("influence.outcome_added", editor["id"]), ("influence.outcome_added", editor["id"]), ("influence.outcome_reconciled", owner["id"]),
+               ("influence.outcome_added", editor["id"]), ("influence.outcome_withdrawn", editor["id"])]
+    assert audit_of(brief["id"]) == sorted(before + events)
+
+
+def test_rival_writes_reach_the_refusal_of_the_withdrawal_and_the_database_keeps_its_rules(api, agency, monkeypatch):
+    """On PostgreSQL a rival withdrawal lands between the read and the write of the editor: the branch answers 409 with its text.
+    Outside the API the same rules hold in raw SQL: who withdraws, from which status, with a reason, the step of the version and
+    the history of a withdrawn outcome. On SQLite the branch is reached by a failure injected at the flush and the guards of the
+    table are read directly."""
+    owner, base, ((alice, a), _) = agency
+    editor = staff(api, base, owner, "WithdrawRaceEditor", "editor")
+    client = next(iter(a["clients"]))
+    path, brief = handed(api, base, owner, editor, alice, client)
+    root = path + f"/{brief['id']}"
+    mine = root + "/outcomes"
+    kol = create(api, root + "/prospects", editor, prospect())
+    bind, tenant = bind_of(), owner["tenant"]
+    stamp = "clock_timestamp()" if bind.dialect.name == "postgresql" else "CURRENT_TIMESTAMP"
+    withdrawing = ("UPDATE influence_outcomes SET status='withdrawn', withdraw_reason=:r, withdrawn_at=" + stamp + ", withdrawn_by=:u, version=version+1, "
+                   "updated_at=" + stamp + " WHERE id=:id")
+    back = ("UPDATE influence_outcomes SET status='declared', withdraw_reason=NULL, withdrawn_at=NULL, withdrawn_by=NULL, version=version+1, "
+            "updated_at=" + stamp + " WHERE id=:id")
+    row = create(api, mine, editor, outcome(prospect_id=kol["id"]))
+    url = mine + "/" + row["id"]
+    mine_editor = {"u": editor["id"], "r": "Typed for another post"}
+    if bind.dialect.name == "postgresql":
+        # 1. A rival withdraws the outcome between the read of the editor and their write.
+        def rival(who, statement, names):
+            return rival_of(bind, who, tenant, statement, names)
+
+        refused(with_rival(monkeypatch, rival(owner, withdrawing, {"id": row["id"], "u": owner["id"], "r": "Rival withdrawal, synthetic"}),
+                           lambda: api.put(url + "/withdraw", headers=editor["headers"], json=withdrawal(row))), 409, "changed between the read")
+        standing = api.get(url, headers=editor["headers"]).json()
+        assert (standing["status"], standing["version"], standing["withdrawn_by"], standing["withdraw_reason"]) == ("withdrawn", 2, owner["id"], "Rival withdrawal, synthetic")
+        # 2. Outside the API. Control: an editor withdraws a declared outcome in raw SQL. The author of the withdrawal must be the
+        #    writer; a client contact changes no row; a withdrawn outcome takes no change; a reason is needed, not blank and not
+        #    longer than 240 characters; the version moves by one; the columns of a withdrawal move with its status; a reconciled
+        #    outcome is not withdrawn; nothing is removed.
+        other = staff(api, base, owner, "WithdrawOther", "admin")
+
+        def declared():
+            return create(api, mine, editor, outcome(prospect_id=kol["id"]))["id"]
+
+        assert raw_sqlstate(bind, editor, tenant, withdrawing, {"id": declared()} | mine_editor) is None
+        assert raw_sqlstate(bind, editor, tenant, withdrawing, {"id": declared(), "u": other["id"], "r": "Typed for another post"}) == "55000"
+        untouched = declared()
+        assert raw_update(bind, alice, tenant, withdrawing, {"id": untouched} | mine_editor) == (None, 0)
+        assert raw_update(bind, editor, tenant, withdrawing, {"id": untouched} | mine_editor) == (None, 1)
+        assert raw_sqlstate(bind, editor, tenant, withdrawing, {"id": standing["id"]} | mine_editor) == "55000"
+        assert raw_sqlstate(bind, editor, tenant, back, {"id": standing["id"]}) == "55000"
+        assert raw_sqlstate(bind, editor, tenant, "UPDATE influence_outcomes SET withdraw_reason='Another reason' WHERE id=:id", {"id": standing["id"]}) == "55000"
+        assert raw_sqlstate(bind, editor, tenant, withdrawing.replace("withdraw_reason=:r", "withdraw_reason=NULL"), {"id": declared(), "u": editor["id"]}) == "42501"
+        assert raw_sqlstate(bind, editor, tenant, withdrawing.replace("withdraw_reason=:r", "withdraw_reason='   '"), {"id": declared(), "u": editor["id"]}) == "23514"
+        assert raw_sqlstate(bind, editor, tenant, withdrawing.replace("withdraw_reason=:r", "withdraw_reason='" + "x" * 241 + "'"), {"id": declared(), "u": editor["id"]}) == "22001"
+        assert raw_sqlstate(bind, editor, tenant, withdrawing.replace("version+1", "version+2"), {"id": declared()} | mine_editor) == "55000"
+        assert raw_sqlstate(bind, editor, tenant, withdrawing.replace("status='withdrawn', ", ""), {"id": declared()} | mine_editor) == "55000"
+        sealed_row = create(api, mine, editor, outcome(prospect_id=kol["id"]))
+        sealed_row = api.put(mine + f"/{sealed_row['id']}/receipt", headers=editor["headers"], json=receipt(sealed_row)).json()
+        assert raw_sqlstate(bind, editor, tenant, withdrawing, {"id": sealed_row["id"]} | mine_editor) == "55000"
+        assert raw_sqlstate(bind, editor, tenant, "DELETE FROM influence_outcomes WHERE id=:id", {"id": standing["id"]}) == "42501"
+    else:
+        # The refusal branch, reached once by a failure injected at the flush; the refusal wrote nothing and left no event.
+        refused(with_flush_error(lambda: DBAPIError("upd", {}, Exception("withdraw")), lambda: api.put(url + "/withdraw", headers=editor["headers"], json=withdrawal(row))),
+                409, "changed between the read")
+        assert api.get(url, headers=editor["headers"]).json()["status"] == "declared"
+        assert [event for event in audit_of(brief["id"]) if event[0].startswith("influence.outcome_")] == [("influence.outcome_added", editor["id"])]
+        gone = create(api, mine, editor, outcome(prospect_id=kol["id"]))
+        gone = api.put(mine + f"/{gone['id']}/withdraw", headers=editor["headers"], json=withdrawal(gone)).json()
+        assert (gone["status"], gone["version"]) == ("withdrawn", 2)
+
+        messages = []
+
+        def run(*statements):
+            """One transaction of raw statements; True when the database refused it (the message is kept for the assertion)."""
+            try:
+                with Session(bind) as s, s.begin():
+                    for statement, values in statements:
+                        s.execute(text(statement), values)
+            except DBAPIError as error:
+                messages.append(str(error.orig))
+                return True
+            return False
+
+        def declared():
+            return create(api, mine, editor, outcome(prospect_id=kol["id"]))["id"]
+
+        # Control: a declared outcome is withdrawn by raw SQL with its reason, its time, its author and the step of its version.
+        assert not run((withdrawing, {"id": declared()} | mine_editor)), messages[-1:]
+        # A withdrawn outcome takes no change: not again, not with the columns of a withdrawal alone, not back to declared, not a
+        # reason changed, not a time changed, not a receipt.
+        assert run((withdrawing, {"id": gone["id"]} | mine_editor))
+        assert run((withdrawing.replace("status='withdrawn', ", ""), {"id": gone["id"]} | mine_editor))
+        assert run((back, {"id": gone["id"]}))
+        assert run(("UPDATE influence_outcomes SET withdraw_reason='Another reason', updated_at=CURRENT_TIMESTAMP WHERE id=:id", {"id": gone["id"]}))
+        assert run(("UPDATE influence_outcomes SET updated_at=CURRENT_TIMESTAMP WHERE id=:id", {"id": gone["id"]}))
+        assert run(("UPDATE influence_outcomes SET status='reconciled', receipt_digest=:dg, reconciled_at=CURRENT_TIMESTAMP, reconciled_by=:u, version=version+1, "
+                    "updated_at=CURRENT_TIMESTAMP WHERE id=:id", {"id": gone["id"], "u": editor["id"], "dg": RECEIPT}))
+        # A withdrawal needs its reason, not blank; the version moves by one; the columns of a withdrawal move with its status.
+        assert run((withdrawing.replace("withdraw_reason=:r", "withdraw_reason=NULL"), {"id": declared(), "u": editor["id"]}))
+        assert run((withdrawing.replace("withdraw_reason=:r", "withdraw_reason='   '"), {"id": declared(), "u": editor["id"]}))
+        assert run((withdrawing.replace("version+1", "version+2"), {"id": declared()} | mine_editor))
+        assert run((withdrawing.replace("status='withdrawn', ", ""), {"id": declared()} | mine_editor))
+        assert run(("DELETE FROM influence_outcomes WHERE id=:id", {"id": gone["id"]}))
+        assert api.get(url, headers=editor["headers"]).json()["status"] == "declared"
+
+
 class SameConnection:
     """A bind whose only connection is the one the test holds, so startup reads the uncommitted partial state."""
 
@@ -2067,16 +2255,16 @@ class SameConnection:
 
 
 @pytest.mark.skipif(os.environ.get("AMC_TEST_PG") != "1", reason="Real version table and startup check required")
-def test_startup_refuses_a_partial_influence_line_at_version_6():
-    """With version 6 of the influence line installed the API starts; without the version table, with version 6 missing, with
+def test_startup_refuses_a_partial_influence_line_at_version_7():
+    """With version 7 of the influence line installed the API starts; without the version table, with version 7 missing, with
     another version in its place or with a version beyond it, the same startup check refuses."""
     admin = create_engine("postgresql+psycopg://", creator=lambda: psycopg.connect(os.environ["AMC_MIGRATION_DSN"]), poolclass=NullPool)
     try:
         with admin.connect() as owner:
             assert owner.scalar(text("SELECT current_database()")).startswith("amc_test")
             assert influence_installed(owner)
-            for statement in ("DROP TABLE amc_acl.influence_versions", "UPDATE amc_acl.influence_versions SET version = 7 WHERE version = 6",
-                              "DELETE FROM amc_acl.influence_versions WHERE version = 6", "INSERT INTO amc_acl.influence_versions VALUES (7)"):
+            for statement in ("DROP TABLE amc_acl.influence_versions", "UPDATE amc_acl.influence_versions SET version = 8 WHERE version = 7",
+                              "DELETE FROM amc_acl.influence_versions WHERE version = 7", "INSERT INTO amc_acl.influence_versions VALUES (8)"):
                 owner.rollback()
                 owner.begin()
                 owner.execute(text(statement))

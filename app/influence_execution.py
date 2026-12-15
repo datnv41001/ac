@@ -1017,6 +1017,14 @@ class ReconcileOutcome(BaseModel):
     expected_version: int = Field(ge=1)
 
 
+class WithdrawOutcome(BaseModel):
+    """The reason of the withdrawal of a declared outcome that was recorded wrong, from the version that was read. The outcome
+    is then declared again; a reason is 1 to 240 characters once trimmed."""
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    reason: str = Field(min_length=1, max_length=240)
+    expected_version: int = Field(ge=1)
+
+
 def subject_of(db, brief, prospect_id, draft_id):
     """The prospect or the draft an outcome is about: it must belong to this brief, or 404 as for an id that exists nowhere.
     A filter that names both is the subject of no outcome."""
@@ -1053,6 +1061,7 @@ def outcome_view(row):
         "post_address": row.post_address, "posted_on": row.posted_on.isoformat(), "source": row.source, "source_date": row.source_date.isoformat(),
         **{count: getattr(row, count) for count in COUNTS},
         "status": row.status, "receipt_digest": row.receipt_digest, "reconciled_at": stamp(row.reconciled_at), "reconciled_by": row.reconciled_by,
+        "withdraw_reason": row.withdraw_reason, "withdrawn_at": stamp(row.withdrawn_at), "withdrawn_by": row.withdrawn_by,
         "author_id": row.author_id, "version": row.version, "created_at": stamp(row.created_at), "updated_at": stamp(row.updated_at),
     }
 
@@ -1131,6 +1140,8 @@ def reconcile_outcome(tenant_id: str, brief_id: str, outcome_id: str, body: Reco
     row = outcome_of(db, brief, outcome_id)
     if row.status == "reconciled":
         raise HTTPException(409, "The outcome is already reconciled; it takes no change")
+    if row.status == "withdrawn":
+        raise HTTPException(409, "A withdrawn outcome takes no change; declare the outcome again")
     if body.expected_version != row.version:
         raise HTTPException(409, "The outcome changed since it was read; read it again")
     now = clock(db)
@@ -1142,6 +1153,33 @@ def reconcile_outcome(tenant_id: str, brief_id: str, outcome_id: str, body: Reco
         db.rollback()
         raise HTTPException(409, "The outcome changed between the read and this write; read it again") from None
     audit(db, membership, user, "influence.outcome_reconciled", brief, outcome_id=row.id, version=row.version)
+    result = outcome_view(row)
+    db.commit()
+    return result
+
+
+@router.put("/{brief_id}/outcomes/{outcome_id}/withdraw")
+def withdraw_outcome(tenant_id: str, brief_id: str, outcome_id: str, body: WithdrawOutcome, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    """A declared outcome is withdrawn once, by staff, with a reason (decision of run 106: a wrong outcome is never edited, it is
+    withdrawn and declared again). It stays readable, counts in no total and takes no change; a reconciled outcome is not withdrawn."""
+    membership = require_tenant(db, user, tenant_id, "editor")
+    brief = fetch(db, membership, brief_id)
+    row = outcome_of(db, brief, outcome_id)
+    if row.status == "withdrawn":
+        raise HTTPException(409, "The outcome is already withdrawn; it takes no change")
+    if row.status == "reconciled":
+        raise HTTPException(409, "A reconciled outcome is not withdrawn; it keeps its receipt")
+    if body.expected_version != row.version:
+        raise HTTPException(409, "The outcome changed since it was read; read it again")
+    now = clock(db)
+    row.status, row.withdraw_reason, row.withdrawn_at, row.withdrawn_by, row.version, row.updated_at = "withdrawn", body.reason, now, user.id, row.version + 1, now
+    try:
+        db.flush()
+    except DBAPIError:
+        # The database keeps that an outcome is withdrawn once and by the staff member who withdraws it: the outcome changed in between.
+        db.rollback()
+        raise HTTPException(409, "The outcome changed between the read and this write; read it again") from None
+    audit(db, membership, user, "influence.outcome_withdrawn", brief, outcome_id=row.id, version=row.version)
     result = outcome_view(row)
     db.commit()
     return result

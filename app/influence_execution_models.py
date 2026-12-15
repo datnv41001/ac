@@ -295,10 +295,15 @@ class InfluenceOutcome(Base):
         CheckConstraint("length(trim(post_address)) > 0 AND length(trim(source)) > 0", name="influence_outcomes_text"),
         CheckConstraint("reach >= 0 AND views >= 0 AND interactions >= 0 AND reposts >= 0", name="influence_outcomes_figures"),
         CheckConstraint("source_date >= posted_on", name="influence_outcomes_dates"),
-        CheckConstraint("status IN ('declared','reconciled')", name="influence_outcomes_status"),
-        CheckConstraint("(status = 'reconciled' AND receipt_digest IS NOT NULL AND reconciled_at IS NOT NULL AND reconciled_by IS NOT NULL)"
-                        " OR (status = 'declared' AND receipt_digest IS NULL AND reconciled_at IS NULL AND reconciled_by IS NULL)",
+        CheckConstraint("status IN ('declared','reconciled','withdrawn')", name="influence_outcomes_status"),
+        CheckConstraint("(status = 'reconciled' AND receipt_digest IS NOT NULL AND reconciled_at IS NOT NULL AND reconciled_by IS NOT NULL"
+                        " AND withdraw_reason IS NULL AND withdrawn_at IS NULL AND withdrawn_by IS NULL)"
+                        " OR (status = 'declared' AND receipt_digest IS NULL AND reconciled_at IS NULL AND reconciled_by IS NULL"
+                        " AND withdraw_reason IS NULL AND withdrawn_at IS NULL AND withdrawn_by IS NULL)"
+                        " OR (status = 'withdrawn' AND receipt_digest IS NULL AND reconciled_at IS NULL AND reconciled_by IS NULL"
+                        " AND withdraw_reason IS NOT NULL AND withdrawn_at IS NOT NULL AND withdrawn_by IS NOT NULL)",
                         name="influence_outcomes_receipt"),
+        CheckConstraint("withdraw_reason IS NULL OR length(trim(withdraw_reason)) BETWEEN 1 AND 240", name="influence_outcomes_withdraw_reason"),
         CheckConstraint("version > 0", name="influence_outcomes_version"),
         CheckConstraint("length(request_digest) = 64", name="influence_outcomes_request"),
         Index("ix_influence_outcomes_brief", "tenant_id", "brief_id", "posted_on"),
@@ -320,6 +325,9 @@ class InfluenceOutcome(Base):
     receipt_digest: Mapped[str | None] = mapped_column(String(64), nullable=True)
     reconciled_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     reconciled_by: Mapped[str | None] = mapped_column(String(36), ForeignKey("users.id"), nullable=True)
+    withdraw_reason: Mapped[str | None] = mapped_column(String(240), nullable=True)
+    withdrawn_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    withdrawn_by: Mapped[str | None] = mapped_column(String(36), ForeignKey("users.id"), nullable=True)
     author_id: Mapped[str] = mapped_column(String(36), ForeignKey("users.id"))
     version: Mapped[int] = mapped_column(Integer)
     request_key: Mapped[str] = mapped_column(String(96))
@@ -561,6 +569,7 @@ TASK_GUARDS = (
 OUTCOME_GUARDS = (
     """CREATE TRIGGER IF NOT EXISTS influence_outcome_first BEFORE INSERT ON influence_outcomes
        WHEN NEW.version <> 1 OR NEW.status <> 'declared' OR NEW.receipt_digest IS NOT NULL OR NEW.reconciled_at IS NOT NULL OR NEW.reconciled_by IS NOT NULL
+         OR NEW.withdraw_reason IS NOT NULL OR NEW.withdrawn_at IS NOT NULL OR NEW.withdrawn_by IS NOT NULL
          OR NEW.reach < 0 OR NEW.views < 0 OR NEW.interactions < 0 OR NEW.reposts < 0
          OR NOT EXISTS (SELECT 1 FROM influence_briefs b WHERE b.tenant_id=NEW.tenant_id AND b.id=NEW.brief_id AND b.status='handed_over')
          OR NOT ((NEW.prospect_id IS NOT NULL AND NEW.draft_id IS NULL
@@ -578,24 +587,38 @@ OUTCOME_GUARDS = (
        BEGIN SELECT RAISE(ABORT,'An outcome keeps its post, its figures, its source, its author and its request'); END""",
     """CREATE TRIGGER IF NOT EXISTS influence_outcome_changed BEFORE UPDATE ON influence_outcomes
        WHEN NEW.status IS OLD.status AND NEW.receipt_digest IS OLD.receipt_digest AND NEW.reconciled_at IS OLD.reconciled_at AND NEW.reconciled_by IS OLD.reconciled_by
+         AND NEW.withdraw_reason IS OLD.withdraw_reason AND NEW.withdrawn_at IS OLD.withdrawn_at AND NEW.withdrawn_by IS OLD.withdrawn_by
        BEGIN SELECT RAISE(ABORT,'A change of an outcome changes something'); END""",
     """CREATE TRIGGER IF NOT EXISTS influence_outcome_version BEFORE UPDATE ON influence_outcomes
        WHEN NEW.version IS NOT OLD.version + 1
        BEGIN SELECT RAISE(ABORT,'Every change of an outcome moves its version by one'); END""",
     """CREATE TRIGGER IF NOT EXISTS influence_outcome_open BEFORE UPDATE ON influence_outcomes
        WHEN (NEW.status IS NOT OLD.status OR NEW.receipt_digest IS NOT OLD.receipt_digest OR NEW.reconciled_at IS NOT OLD.reconciled_at
-             OR NEW.reconciled_by IS NOT OLD.reconciled_by)
+             OR NEW.reconciled_by IS NOT OLD.reconciled_by OR NEW.withdraw_reason IS NOT OLD.withdraw_reason
+             OR NEW.withdrawn_at IS NOT OLD.withdrawn_at OR NEW.withdrawn_by IS NOT OLD.withdrawn_by)
          AND OLD.status = 'reconciled'
        BEGIN SELECT RAISE(ABORT,'A reconciled outcome takes no change'); END""",
+    """CREATE TRIGGER IF NOT EXISTS influence_outcome_closed BEFORE UPDATE ON influence_outcomes
+       WHEN (NEW.status IS NOT OLD.status OR NEW.receipt_digest IS NOT OLD.receipt_digest OR NEW.reconciled_at IS NOT OLD.reconciled_at
+             OR NEW.reconciled_by IS NOT OLD.reconciled_by OR NEW.withdraw_reason IS NOT OLD.withdraw_reason
+             OR NEW.withdrawn_at IS NOT OLD.withdrawn_at OR NEW.withdrawn_by IS NOT OLD.withdrawn_by)
+         AND OLD.status = 'withdrawn'
+       BEGIN SELECT RAISE(ABORT,'A withdrawn outcome takes no change'); END""",
     """CREATE TRIGGER IF NOT EXISTS influence_outcome_together BEFORE UPDATE ON influence_outcomes
        WHEN NEW.status IS OLD.status AND (NEW.receipt_digest IS NOT OLD.receipt_digest OR NEW.reconciled_at IS NOT OLD.reconciled_at
                                           OR NEW.reconciled_by IS NOT OLD.reconciled_by)
        BEGIN SELECT RAISE(ABORT,'The receipt of an outcome is written with its reconcile'); END""",
+    """CREATE TRIGGER IF NOT EXISTS influence_outcome_withdraw_together BEFORE UPDATE ON influence_outcomes
+       WHEN NEW.status IS OLD.status AND (NEW.withdraw_reason IS NOT OLD.withdraw_reason OR NEW.withdrawn_at IS NOT OLD.withdrawn_at
+                                          OR NEW.withdrawn_by IS NOT OLD.withdrawn_by)
+       BEGIN SELECT RAISE(ABORT,'The withdrawal of an outcome is written with its withdraw'); END""",
     """CREATE TRIGGER IF NOT EXISTS influence_outcome_reconcile BEFORE UPDATE ON influence_outcomes
        WHEN NEW.status IS NOT OLD.status
-         AND NOT (OLD.status = 'declared' AND NEW.status = 'reconciled' AND NEW.receipt_digest IS NOT NULL
-                  AND NEW.reconciled_at IS NOT NULL AND NEW.reconciled_by IS NOT NULL)
-       BEGIN SELECT RAISE(ABORT,'An outcome is reconciled once, with the digest of its receipt; it never goes back to declared'); END""",
+         AND NOT ((OLD.status = 'declared' AND NEW.status = 'reconciled' AND NEW.receipt_digest IS NOT NULL
+                   AND NEW.reconciled_at IS NOT NULL AND NEW.reconciled_by IS NOT NULL)
+              OR (OLD.status = 'declared' AND NEW.status = 'withdrawn' AND NEW.withdraw_reason IS NOT NULL
+                  AND NEW.withdrawn_at IS NOT NULL AND NEW.withdrawn_by IS NOT NULL))
+       BEGIN SELECT RAISE(ABORT,'An outcome leaves its status declared once: reconciled with the digest of its receipt, or withdrawn with a reason, the time and the author of the withdrawal; it never goes back'); END""",
     """CREATE TRIGGER IF NOT EXISTS influence_outcome_digest BEFORE UPDATE ON influence_outcomes
        WHEN NEW.receipt_digest IS NOT OLD.receipt_digest
          AND NOT (length(NEW.receipt_digest) = 64 AND NEW.receipt_digest NOT GLOB '*[^0-9a-f]*')
