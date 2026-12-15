@@ -4,7 +4,7 @@ Phát triển nội bộ trong sandbox cho module MKT-14 (PR & Influence) ở `d
 - **AD-09** (`app/influence.py`, `migrations/influence/001_briefs.sql`, mức 1): brief truyền thông với mục ba loại, bản đánh số, lần duyệt của người liên hệ của khách theo số bản và digest, lượt bàn giao; trang `#/influence`. Đóng ở mức L3 trong lab ngày 13/12/2026.
 - **AD-60** (`app/influence_execution.py`, các migration `002_execution.sql` đến `007_withdrawal.sql`, mức 2 đến 7): pha thực thi của một brief đã bàn giao, năm phần và lối rút lại. Mã phần một ở `7f27941`, phần hai ở `08940d2`, phần ba ở `2d4fb97`, phần bốn ở `ecc2f15`, phần năm ở `26253da`, lối rút lại ở `aa8953a`; giao diện phần một ở `152d649`, phần hai ở `1843293`, phần ba ở `68762f4`, phần bốn ở `e7c2ee0`, phần năm ở `0a26104`, nút «Rút lại» ở `4161326`.
 
-Một mô hình, một phiên viết mã, phép thử và tài liệu này; chưa có đánh giá độc lập hay nghiệm thu nghiệp vụ từ người dùng thật. **Mức đạt:** `AD-09` đóng ở mức L3 trong lab. `AD-60` chưa đóng: mỗi phần đã được xác minh trên SQLite, trên nhánh PostgreSQL lab của tệp phép thử và bằng hành trình Chromium cục bộ; lượt đóng sẽ chạy lại toàn bộ hành trình và bộ PostgreSQL đầy đủ rồi mới tuyên bố L3. Chưa có nghiệm thu L4, chưa bật production.
+Một mô hình, một phiên viết mã, phép thử và tài liệu này; chưa có đánh giá độc lập hay nghiệm thu nghiệp vụ từ người dùng thật. **Mức đạt:** `AD-09` đóng ở mức L3 trong lab. `AD-60` đóng ở mức L3 trong lab (ngày 15/12/2026): bộ PostgreSQL đầy đủ chạy lại ở lượt 113 trên cây `ec7f755` với 1229 đạt, 3 lỗi đã biết của AD-44, 0 lỗi mới; sáu hành trình Chromium của hạng mục đạt trên nhánh lab; ba hành trình của module khác đỏ ở kiểm độ tương phản và hành trình thanh toán đỏ không ổn định, đã ghi ở mục 11 của sổ điều hành. Chưa có nghiệm thu L4, chưa bật production.
 
 ## Hành trình và trạng thái
 
@@ -46,7 +46,7 @@ Mười bốn bảng bật RLS. Vai chạy ứng dụng `amc_runtime` chỉ nh�
 
 **Lùi.** Dừng ghi; lịch sử không có đường `UPDATE` hay `DELETE` cho vai ứng dụng. Xóa bảng là migration không đảo ngược: chỉ chủ dự án quyết.
 
-**Sàn PostgreSQL.** Bộ mặc định chạy trọn trên PostgreSQL lab lần cuối ở `3f627c5` (lượt 73), trước dòng thực thi. Sau đó chỉ nhánh lab của hai tệp phép thử chạy ở lượt viết mã từng phần: 18/18, 26/26, 34/34, 42/42, 50/50 và 54/54 đạt (lần cuối là lối rút lại; ở lần chạy đầu của phần đó lab bắt một lỗi của migration — hàm trigger đọc ba cột mới thiếu `NEW.`, trả 500 thay vì 409 — đã sửa trước khi commit). Chạy lại bộ đầy đủ xếp ở lượt đóng `AD-60`.
+**Sàn PostgreSQL.** Bộ mặc định chạy trọn trên PostgreSQL lab lần cuối ở `ec7f755` (lượt 113, cho lần đóng `AD-60`): 1229 đạt, 3 lỗi đã biết của AD-44, 6 bỏ qua, 0 lỗi mới (dòng «Bộ đầy đủ có PostgreSQL» của sổ điều hành). Trước đó bộ chạy trọn ở `3f627c5` (lượt 73), trước dòng thực thi; giữa hai lần đó chỉ nhánh lab của hai tệp phép thử chạy ở lượt viết mã từng phần: 18/18, 26/26, 34/34, 42/42, 50/50 và 54/54 đạt (lần cuối là lối rút lại; ở lần chạy đầu của phần đó lab bắt một lỗi của migration — hàm trigger đọc ba cột mới thiếu `NEW.`, trả 500 thay vì 409 — đã sửa trước khi commit).
 
 ## API, giao diện và ma trận quyền
 
