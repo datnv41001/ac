@@ -447,8 +447,8 @@ def test_startup_refuses_a_partial_billing_line():
         with admin.connect() as owner:
             assert owner.scalar(text("SELECT current_database()")).startswith("amc_test")
             assert billing_installed(owner)
-            for statement in ("DROP TABLE amc_acl.billing_versions", "UPDATE amc_acl.billing_versions SET version = 3 WHERE version = 1",
-                              "DELETE FROM amc_acl.billing_versions WHERE version = 2", "INSERT INTO amc_acl.billing_versions VALUES (3)"):
+            for statement in ("DROP TABLE amc_acl.billing_versions", "UPDATE amc_acl.billing_versions SET version = 4 WHERE version = 1",
+                              "DELETE FROM amc_acl.billing_versions WHERE version = 2", "INSERT INTO amc_acl.billing_versions VALUES (5)"):
                 owner.rollback()
                 owner.begin()
                 owner.execute(text(statement))

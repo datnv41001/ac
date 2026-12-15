@@ -2,7 +2,9 @@
 row per unit of work granted. The plan catalogue carries its assumed sandbox price in minor units and one limit that is
 checked. Periods and work grants take inserts only, apart from the count of work and the closing time of a period; the order
 of the periods is their number, not a timestamp (AD-54). Part one of AD-59 adds the tenant's tax rates and, for every period,
-one draft invoice with one line at the price of the period; issuing and voiding are the only moves an invoice makes."""
+one draft invoice with one line at the price of the period; issuing and voiding are the only moves an invoice makes. Part two
+lets a subscription start with a trial period that gets no invoice, and adds the tenant's credit ledger, which takes inserts
+only and is written through one function on PostgreSQL."""
 
 from datetime import datetime
 
@@ -44,6 +46,7 @@ class Subscription(Base):
         CheckConstraint("version > 0", name="subscriptions_version"),
         CheckConstraint("status <> 'ended' OR ended_at IS NOT NULL", name="subscriptions_running"),
         CheckConstraint("status = 'ended' OR ended_at IS NULL", name="subscriptions_open"),
+        CheckConstraint("trial_end IS NULL OR trial_end > created_at", name="subscriptions_trial"),
         Index("ix_subscriptions_tenant", "tenant_id", "created_at"),
     )
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
@@ -55,6 +58,7 @@ class Subscription(Base):
     author_id: Mapped[str] = mapped_column(String(36), ForeignKey("users.id"))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     ended_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    trial_end: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
 
 class SubscriptionPeriod(Base):
@@ -197,6 +201,37 @@ class BillingInvoiceLine(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
 
+class BillingCredit(Base):
+    """One row of the credit ledger of the tenant, and the table takes inserts only: a grant carries an amount and an
+    optional expiry, a use pays one open invoice of the tenant, an expire writes off part of one grant. The request key is
+    unique in the tenant, like every request key of the billing line: the same key with the same content is the same row
+    and is never written twice; with other content it is a conflict. Money is integer minor units."""
+
+    __tablename__ = "billing_credits"
+    __table_args__ = (
+        UniqueConstraint("tenant_id", "id"),
+        UniqueConstraint("tenant_id", "request_key"),
+        CheckConstraint("kind IN ('grant','use','expire')", name="billing_credits_kind"),
+        CheckConstraint("amount_minor > 0", name="billing_credits_amount"),
+        CheckConstraint("kind <> 'grant' OR (invoice_id IS NULL AND credit_id IS NULL)", name="billing_credits_grant"),
+        CheckConstraint("kind <> 'use' OR (invoice_id IS NOT NULL AND credit_id IS NULL AND expires_at IS NULL)", name="billing_credits_use"),
+        CheckConstraint("kind <> 'expire' OR (invoice_id IS NULL AND credit_id IS NOT NULL AND expires_at IS NULL)", name="billing_credits_expire"),
+        Index("ix_billing_credits_tenant", "tenant_id", "created_at"),
+    )
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    tenant_id: Mapped[str] = mapped_column(String(36), ForeignKey("tenants.id"))
+    kind: Mapped[str] = mapped_column(String(8))
+    amount_minor: Mapped[int] = mapped_column(Integer)
+    invoice_id: Mapped[str | None] = mapped_column(String(36), ForeignKey("billing_invoices.id"), nullable=True)
+    credit_id: Mapped[str | None] = mapped_column(String(36), ForeignKey("billing_credits.id"), nullable=True)
+    note: Mapped[str] = mapped_column(String(160), default="")
+    expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    request_key: Mapped[str] = mapped_column(String(96))
+    request_digest: Mapped[str] = mapped_column(String(64))
+    created_by: Mapped[str] = mapped_column(String(36), ForeignKey("users.id"))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
 @event.listens_for(BillingPlan.__table__, "after_create")
 def seed_sqlite_plans(target, connection, **kwargs):
     """SQLite has no migration: the catalogue is seeded from the constant the application names."""
@@ -220,7 +255,7 @@ GUARDS = (
        BEGIN SELECT RAISE(ABORT,'A subscription starts active, on its plan, at version 1'); END""",
     """CREATE TRIGGER IF NOT EXISTS subscription_step BEFORE UPDATE ON subscriptions
        WHEN NEW.id IS NOT OLD.id OR NEW.tenant_id IS NOT OLD.tenant_id OR NEW.author_id IS NOT OLD.author_id OR NEW.created_at IS NOT OLD.created_at
-         OR NEW.version <> OLD.version + 1
+         OR NEW.trial_end IS NOT OLD.trial_end OR NEW.version <> OLD.version + 1
          OR NOT ((OLD.status = 'active' AND NEW.status = 'active' AND NEW.plan_code = OLD.plan_code AND NEW.ended_at IS NULL)
                  OR (OLD.status = 'active' AND NEW.status = 'active' AND NEW.plan_code IS OLD.pending_plan AND NEW.plan_code IS NOT OLD.plan_code
                      AND NEW.pending_plan IS NULL AND NEW.ended_at IS NULL)
@@ -288,6 +323,20 @@ GUARDS = (
                   AND NEW.tax_rate_per_mille IS OLD.tax_rate_per_mille AND NEW.tax_minor IS OLD.tax_minor
                   AND NEW.total_minor IS OLD.total_minor))
        BEGIN SELECT RAISE(ABORT,'Issuing records the tax in force at the moment of issuing, and nothing else moves'); END""",
+    """CREATE TRIGGER IF NOT EXISTS billing_credit_first BEFORE INSERT ON billing_credits
+       WHEN NEW.kind NOT IN ('grant','use','expire') OR NEW.amount_minor <= 0
+         OR (NEW.kind = 'grant' AND (NEW.invoice_id IS NOT NULL OR NEW.credit_id IS NOT NULL))
+         OR (NEW.kind = 'use' AND (NEW.invoice_id IS NULL OR NEW.credit_id IS NOT NULL OR NEW.expires_at IS NOT NULL))
+         OR (NEW.kind = 'expire' AND (NEW.invoice_id IS NOT NULL OR NEW.credit_id IS NULL OR NEW.expires_at IS NOT NULL))
+         OR (NEW.invoice_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM billing_invoices i
+                                                        WHERE i.tenant_id=NEW.tenant_id AND i.id=NEW.invoice_id))
+         OR (NEW.credit_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM billing_credits c
+                                                       WHERE c.tenant_id=NEW.tenant_id AND c.id=NEW.credit_id))
+       BEGIN SELECT RAISE(ABORT,'A credit carries the shape of its kind, a positive amount and references of its own tenant'); END""",
+    """CREATE TRIGGER IF NOT EXISTS billing_credit_fixed BEFORE UPDATE ON billing_credits
+       BEGIN SELECT RAISE(ABORT,'Credits are append-only'); END""",
+    """CREATE TRIGGER IF NOT EXISTS billing_credit_kept BEFORE DELETE ON billing_credits
+       BEGIN SELECT RAISE(ABORT,'Credits are append-only'); END""",
 )
 
 
@@ -298,4 +347,5 @@ def install_sqlite_guards(metadata, connection, **kwargs):
             connection.exec_driver_sql(guard)
 
 
-__all__ = ["BillingPlan", "Subscription", "SubscriptionPeriod", "WorkGrant", "BillingTaxRate", "BillingInvoice", "BillingInvoiceLine"]
+__all__ = ["BillingPlan", "Subscription", "SubscriptionPeriod", "WorkGrant", "BillingTaxRate", "BillingInvoice", "BillingInvoiceLine",
+           "BillingCredit"]

@@ -1,7 +1,8 @@
 """Billing (module SAA-05, sandbox without a payment provider): one subscription per tenant, divided into numbered periods.
-A plan change waits for the next period; a cancellation keeps the entitlement until the current period ends. Before work is
-granted, the ledger of periods is brought up to the clock and the grant is counted in the period that holds the moment.
-Which period and plan are in force is computed when the subscription is read, never stored."""
+A plan change waits for the next period; a cancellation keeps the entitlement until the current period ends; a subscription
+may start with a trial, whose period grants work under the limit of the plan and gets no invoice. Before work is granted,
+the ledger of periods is brought up to the clock and the grant is counted in the period that holds the moment. Which period
+and plan are in force is computed when the subscription is read, never stored."""
 
 import hashlib
 import json
@@ -27,9 +28,11 @@ CODE = r"^[a-z][a-z0-9-]{1,31}$"
 
 
 class Subscribe(BaseModel):
-    """The plan a tenant starts on; there is no price to pay in the sandbox."""
+    """The plan a tenant starts on; there is no price to pay in the sandbox. A subscription may start with a trial of up to
+    thirty days: period 1 is then the trial, carries no invoice and grants work under the limit of the plan."""
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     plan_code: str = Field(pattern=CODE)
+    trial_days: int = Field(default=0, ge=0, le=30)
 
 
 class Change(BaseModel):
@@ -139,6 +142,7 @@ def view(db, subscription, now, plans):
     return {"id": subscription.id, "tenant_id": subscription.tenant_id, "policy": POLICY, "at": now.isoformat(),
             "status": "ended" if ended else subscription.status, "plan": subscription.plan_code, "pending_plan": subscription.pending_plan,
             "version": subscription.version, "author_id": subscription.author_id, "created_at": stamp(subscription.created_at),
+            "trial_end": stamp(subscription.trial_end),
             "ended_at": (stamp(subscription.ended_at) or zone(last.ends_at).isoformat()) if ended else None,
             "periods": [{"period": p.period, "plan": p.plan_code, "starts_at": stamp(p.starts_at), "ends_at": stamp(p.ends_at), "closed_at": stamp(p.closed_at),
                          "grants": p.granted, "state": "closed" if p.closed_at is not None else "open" if now < zone(p.ends_at) else "past"} for p in periods],
@@ -201,7 +205,7 @@ def subscribe(tenant_id: str, body: Subscribe, user: User = Depends(current_user
             return result
         raise HTTPException(409, "The tenant already has a subscription")
     subscription = Subscription(id=new_id(), tenant_id=tenant_id, plan_code=body.plan_code, pending_plan=None, status="active", version=1, author_id=user.id,
-                                created_at=now)
+                                created_at=now, trial_end=now + timedelta(days=body.trial_days) if body.trial_days else None)
     db.add(subscription)
     try:
         db.flush()
@@ -210,8 +214,10 @@ def subscribe(tenant_id: str, body: Subscribe, user: User = Depends(current_user
         db.rollback()
         raise HTTPException(409, "The tenant already has a subscription") from None
     # The period row stands before the view is read: the database itself checks that period 1 runs on the plan in force.
+    # With trial days, period 1 is the trial and lasts trial_days instead of one period of the plan; nothing is invoiced for it.
     db.add(Period(id=new_id(), tenant_id=tenant_id, subscription_id=subscription.id, period=1, plan_code=body.plan_code, starts_at=now,
-                  ends_at=now + timedelta(days=plans[body.plan_code][0]), closed_at=None, granted=0, created_at=now))
+                  ends_at=now + (timedelta(days=body.trial_days) if body.trial_days else timedelta(days=plans[body.plan_code][0])),
+                  closed_at=None, granted=0, created_at=now))
     db.flush()
     audit(db, user, "billing.subscribed", subscription, plan=body.plan_code)
     # The view is read in the transaction that holds the actor's proof and the row; a fresh transaction would read without them.

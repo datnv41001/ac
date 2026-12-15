@@ -223,7 +223,9 @@ def migrate(dsn: str, runtime_password: str | None = None):
             conn.execute((HERE / "billing" / "001_subscription.sql").read_text(encoding="utf-8"))
         if conn.execute("SELECT version FROM amc_acl.billing_versions ORDER BY version").fetchall() == [(1,)]:
             conn.execute((HERE / "billing" / "002_invoicing.sql").read_text(encoding="utf-8"))
-        if conn.execute("SELECT version FROM amc_acl.billing_versions ORDER BY version").fetchall() != [(1,), (2,)]:
+        if conn.execute("SELECT version FROM amc_acl.billing_versions ORDER BY version").fetchall() == [(1,), (2,)]:
+            conn.execute((HERE / "billing" / "003_balance.sql").read_text(encoding="utf-8"))
+        if conn.execute("SELECT version FROM amc_acl.billing_versions ORDER BY version").fetchall() != [(1,), (2,), (3,)]:
             raise ValueError("Unsupported billing schema version")
         # The influence module is an independent line with its own version table, like the billing module.
         if not conn.execute("SELECT to_regclass('amc_acl.influence_versions')").fetchone()[0]:

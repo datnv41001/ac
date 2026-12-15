@@ -18,6 +18,7 @@ from sqlalchemy.exc import DBAPIError, IntegrityError
 from sqlalchemy.orm import Session
 
 from .billing import audit, clock, fetch, staff, stamp, zone
+from .billing_models import BillingCredit as Credit
 from .billing_models import BillingInvoice as Invoice
 from .billing_models import BillingInvoiceLine as Line
 from .billing_models import BillingPlan
@@ -135,10 +136,14 @@ def open_draft(db, tenant_id, period, now, prices):
 
 def open_missing_drafts(db, tenant_id):
     """Every period of the subscription without a draft gets its draft: a derived write of the read, with no actor and no
-    audit event; the three staff decisions (a rate, an issuing, a void) each leave exactly one event."""
+    audit event; the three staff decisions (a rate, an issuing, a void) each leave exactly one event. The trial period of a
+    subscription is never invoiced: it is the period that ends where the subscription's trial_end is."""
     subscription = fetch(db, tenant_id)
     now, prices = clock(db), {plan.code: plan for plan in db.scalars(select(BillingPlan))}
+    trial_end = zone(subscription.trial_end) if subscription.trial_end is not None else None
     for period in db.scalars(select(Period).where(Period.tenant_id == tenant_id, Period.subscription_id == subscription.id).order_by(Period.period)):
+        if trial_end is not None and zone(period.ends_at) == trial_end:
+            continue
         if not db.scalar(select(Invoice.id).where(Invoice.tenant_id == tenant_id, Invoice.period_id == period.id)):
             open_draft(db, tenant_id, period, now, prices)
 
@@ -259,6 +264,12 @@ def void_invoice(tenant_id: str, invoice_id: str, body: Void, user: User = Depen
         raise HTTPException(409, "Chỉ hóa đơn đã phát hành mới bị vô hiệu")
     if body.expected_version != invoice.version:
         raise HTTPException(409, "Hóa đơn đã thay đổi từ lúc được đọc")
+    # A use of the credit ledger holds on the invoice: voiding it would take that credit away, so the move is refused
+    # before any write and on both arms alike. The check locks no row; a rule at the database level belongs to part three.
+    paid = db.scalar(select(func.sum(Credit.amount_minor)).where(Credit.tenant_id == tenant_id, Credit.kind == "use",
+                                                                 Credit.invoice_id == invoice.id)) or 0
+    if paid > 0:
+        raise HTTPException(409, "Hóa đơn đã dùng tín dụng nên không vô hiệu được")
     if db.get_bind().dialect.name == "postgresql":
         try:
             db.execute(text("SELECT amc_acl.invoice_void(:tenant, :invoice, :version, :reason, :actor)"),

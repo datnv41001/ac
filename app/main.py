@@ -32,6 +32,7 @@ from .quotes import router as quotes_router
 from .contracts import router as contracts_router
 from .billing import router as billing_router
 from .billing_invoicing import router as billing_invoicing_router
+from .billing_balance import router as billing_balance_router
 from .influence import router as influence_router
 from .influence_execution import router as influence_execution_router
 from .production_studios import router as production_studios_router
@@ -106,6 +107,7 @@ app.include_router(quotes_router)
 app.include_router(contracts_router)
 app.include_router(billing_router)
 app.include_router(billing_invoicing_router)
+app.include_router(billing_balance_router)
 app.include_router(influence_router)
 app.include_router(influence_execution_router)
 app.include_router(webhook_manage_router)
