@@ -12,6 +12,7 @@ import psycopg
 import pytest
 from agency_fixtures import account
 from agency_fixtures import invite_member
+from agency_fixtures import postgres_api
 from sqlalchemy import select, text
 from sqlalchemy.exc import DBAPIError
 from sqlalchemy.orm import Session
@@ -61,6 +62,49 @@ def clock(monkeypatch):
     monkeypatch.setattr(billing, "clock", held)
     monkeypatch.setattr(invoicing, "clock", held)
     return held
+
+
+RATE_WRITE, ISSUE_WRITE, VOID_WRITE = ("SELECT amc_acl.billing_tax_rate_add(", "SELECT amc_acl.invoice_issue(", "SELECT amc_acl.invoice_void(")
+
+
+@pytest.fixture
+def lab():
+    """The PostgreSQL arm alone. A race is decided by the database function and a failure of another kind surfaces from it, so
+    a test that takes this fixture has no SQLite variant: it is skipped there like the PostgreSQL variant of `api`."""
+    if os.environ.get("AMC_TEST_PG") != "1":
+        pytest.skip("Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests")
+    with postgres_api() as real:
+        yield real
+
+
+def before_the_write(monkeypatch, call, what):
+    """The next time the API is about to send `call` to the database, `what` happens first: the write of a rival that reached
+    the database between the API's read and the API's write, or a failure of another kind. Hooked where the driver sends the
+    statement: the tax-rate route reads its function through `Session.scalar`, which does not pass through `Session.execute`."""
+    original, done = psycopg.Cursor.execute, []
+
+    def execute(self, query, *args, **kwargs):
+        if not done and str(query).lstrip().startswith(call):
+            done.append(True)
+            what()
+        return original(self, query, *args, **kwargs)
+
+    monkeypatch.setattr(psycopg.Cursor, "execute", execute)
+
+
+def write_first(bind, who, tenant, call, names):
+    """The write of a rival the way the API sends it: the same database function, in a transaction of its own that commits
+    before the API's write is sent."""
+    with Session(bind) as rival:
+        set_context(rival, actor=who["id"], tenant=tenant)
+        sign_actor(rival, who["id"])
+        rival.execute(text(call + ", ".join(f":{name}" for name in names) + ")"), names)
+        rival.commit()
+
+
+class ConnectionLost(psycopg.OperationalError):
+    """A database failure of another kind, one the API does not know and must not dress up as a refusal."""
+    sqlstate = "08006"
 
 
 def bind_of():
@@ -463,3 +507,89 @@ def test_every_staff_write_leaves_one_audit_event_and_a_replay_leaves_none(api, 
     drafts(api, base, owner)
     assert audit_of(first["id"]) == sorted([("billing.invoice_issued", owner["id"]), ("billing.invoice_voided", owner["id"])])
     assert audit_of(rate["id"]) == [("billing.tax_rate_added", owner["id"])]
+
+
+def test_a_write_that_lost_the_race_is_refused_and_the_loser_records_nothing(lab, clock, monkeypatch):
+    """Between the API's read of an invoice and its write, a rival's write reaches the database first. The database function
+    refuses the API's write (SQLSTATE 55000), the API answers 409 instead of failing, the invoice keeps what the rival wrote,
+    and the loser leaves no audit event. Without a rival the same writes are done and leave their events."""
+    owner = account(lab, "Owner")
+    base, tenant = "/api/tenants/" + owner["tenant"], owner["tenant"]
+    path = base + PATH
+    rival = staff(lab, base, owner, "Rival", "admin")
+    assert lab.post(path + "/subscription", headers=owner["headers"], json={"plan_code": "sandbox-starter"}).status_code == 201
+    (first,) = drafts(lab, base, owner)
+    assert (first["number"], first["status"], first["version"]) == (1, "draft", 1)
+
+    def rival_issues():
+        write_first(bind_of(), rival, tenant, ISSUE_WRITE, {"tenant": tenant, "invoice": first["id"], "version": 1, "actor": rival["id"]})
+
+    before_the_write(monkeypatch, ISSUE_WRITE, rival_issues)
+    refused(lab.post(path + f"/invoices/{first['id']}/issue", headers=owner["headers"], json={"expected_version": 1}), 409, "cơ sở dữ liệu")
+    held = lab.get(path + f"/invoices/{first['id']}", headers=owner["headers"]).json()
+    assert (held["status"], held["version"], held["issued_by"]) == ("open", 2, rival["id"])
+    assert audit_of(first["id"]) == []
+
+    def rival_voids():
+        write_first(bind_of(), rival, tenant, VOID_WRITE, {"tenant": tenant, "invoice": first["id"], "version": 2, "reason": "The rival voided first", "actor": rival["id"]})
+
+    before_the_write(monkeypatch, VOID_WRITE, rival_voids)
+    refused(lab.post(path + f"/invoices/{first['id']}/void", headers=owner["headers"], json={"expected_version": 2, "reason": "The owner voids second"}), 409, "cơ sở dữ liệu")
+    held = lab.get(path + f"/invoices/{first['id']}", headers=owner["headers"]).json()
+    assert (held["status"], held["version"], held["void_reason"]) == ("void", 3, "The rival voided first")
+    assert audit_of(first["id"]) == []
+    # The positive side of the control: without a rival the next period's invoice is issued by the owner and leaves its event.
+    editor = staff(lab, base, owner, "Editor", "editor")
+    clock.forward(31)
+    granted = lab.post(path + "/grants", headers=editor["headers"], json={"request_key": key("grant"), "work": "One unit of work"})
+    assert granted.status_code == 201, granted.text
+    (second,) = [invoice for invoice in drafts(lab, base, owner) if invoice["number"] == 2]
+    done = lab.post(path + f"/invoices/{second['id']}/issue", headers=owner["headers"], json={"expected_version": 1})
+    assert done.status_code == 200 and done.json()["status"] == "open", done.text
+    assert audit_of(second["id"]) == [("billing.invoice_issued", owner["id"])]
+
+
+def losing_the_connection(lab, clock, monkeypatch, step):
+    """One writing request meets a database failure of another kind where the API sends its write: the request fails (500), and
+    the invoices, the rates and the audit trail are exactly as before. Sent again without the failure, the same request is done."""
+    owner = account(lab, "Owner")
+    base, path = "/api/tenants/" + owner["tenant"], "/api/tenants/" + owner["tenant"] + PATH
+    assert lab.post(path + "/subscription", headers=owner["headers"], json={"plan_code": "sandbox-starter"}).status_code == 201
+    (first,) = drafts(lab, base, owner)
+    if step == "void":
+        assert lab.post(path + f"/invoices/{first['id']}/issue", headers=owner["headers"], json={"expected_version": 1}).status_code == 200
+    def seen():
+        """Everything a lost request could have changed: the invoices, the rates, the audit trail of the first invoice."""
+        return drafts(lab, base, owner), lab.get(path + "/tax-rates", headers=owner["headers"]).json(), audit_of(first["id"])
+
+    before = seen()
+    call, url, body = {
+        "rate": (RATE_WRITE, path + "/tax-rates", {"name": "VAT sandbox", "rate_per_mille": 100, "effective_from": PAST, "request_key": key("lost")}),
+        "issue": (ISSUE_WRITE, path + f"/invoices/{first['id']}/issue", {"expected_version": 1}),
+        "void": (VOID_WRITE, path + f"/invoices/{first['id']}/void", {"expected_version": 2, "reason": "Never written"}),
+    }[step]
+
+    def lose():
+        raise ConnectionLost("the write the API is about to send")
+
+    before_the_write(monkeypatch, call, lose)
+    # The failed request keeps no connection: the server closes it after the failure, and a later request sent on a closed
+    # connection would fail for that reason alone.
+    failed = lab.post(url, headers={**owner["headers"], "Connection": "close"}, json=body)
+    assert failed.status_code == 500, (failed.status_code, failed.text)
+    assert seen() == before
+    # Sent again without the failure, the same request is done: the failure above was the database's, not the request's.
+    done = lab.post(url, headers=owner["headers"], json=body)
+    assert done.status_code in (200, 201), done.text
+
+
+def test_a_database_failure_of_another_kind_is_not_a_refusal_on_a_rate(lab, clock, monkeypatch):
+    losing_the_connection(lab, clock, monkeypatch, "rate")
+
+
+def test_a_database_failure_of_another_kind_is_not_a_refusal_on_an_issue(lab, clock, monkeypatch):
+    losing_the_connection(lab, clock, monkeypatch, "issue")
+
+
+def test_a_database_failure_of_another_kind_is_not_a_refusal_on_a_void(lab, clock, monkeypatch):
+    losing_the_connection(lab, clock, monkeypatch, "void")
