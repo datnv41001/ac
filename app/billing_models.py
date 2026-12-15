@@ -1,7 +1,8 @@
 """Billing (module SAA-05, sandbox without a payment provider): one subscription per tenant, periods numbered from 1 and one
-row per unit of work granted. The plan catalogue carries no price and one limit that is checked. Periods and work grants take
-inserts only, apart from the count of work and the closing time of a period; the order of the periods is their number, not a
-timestamp (AD-54)."""
+row per unit of work granted. The plan catalogue carries its assumed sandbox price in minor units and one limit that is
+checked. Periods and work grants take inserts only, apart from the count of work and the closing time of a period; the order
+of the periods is their number, not a timestamp (AD-54). Part one of AD-59 adds the tenant's tax rates and, for every period,
+one draft invoice with one line at the price of the period; issuing and voiding are the only moves an invoice makes."""
 
 from datetime import datetime
 
@@ -11,9 +12,11 @@ from sqlalchemy.orm import Mapped, mapped_column
 from .database import Base
 from .models import new_id
 
-# The sandbox catalogue of plans: code -> (name, days per period, units of work granted per period). The PostgreSQL migration
-# seeds the same rows; SQLite gets them when the table is created.
-PLANS = {"sandbox-starter": ("Starter (sandbox)", 30, 20), "sandbox-team": ("Team (sandbox)", 30, 100), "sandbox-scale": ("Scale (sandbox)", 30, 500)}
+# The sandbox catalogue of plans: code -> (name, days per period, units of work granted per period, assumed price in minor
+# units). The PostgreSQL migration seeds the same rows; SQLite gets them when the table is created. The prices are assumed
+# («giá giả định»), never real.
+PLANS = {"sandbox-starter": ("Starter (sandbox)", 30, 20, 199000), "sandbox-team": ("Team (sandbox)", 30, 100, 799000),
+         "sandbox-scale": ("Scale (sandbox)", 30, 500, 2990000)}
 
 
 class BillingPlan(Base):
@@ -21,11 +24,15 @@ class BillingPlan(Base):
     __table_args__ = (
         CheckConstraint("period_days > 0", name="billing_plans_days"),
         CheckConstraint("grants_per_period > 0", name="billing_plans_grants"),
+        CheckConstraint("price_minor >= 0", name="billing_plans_price"),
+        CheckConstraint("price_kind = 'assumed'", name="billing_plans_price_kind"),
     )
     code: Mapped[str] = mapped_column(String(32), primary_key=True)
     name: Mapped[str] = mapped_column(String(80))
     period_days: Mapped[int] = mapped_column(Integer)
     grants_per_period: Mapped[int] = mapped_column(Integer)
+    price_minor: Mapped[int] = mapped_column(Integer, default=0)
+    price_kind: Mapped[str] = mapped_column(String(16), default="assumed")
 
 
 class Subscription(Base):
@@ -98,11 +105,104 @@ class WorkGrant(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
 
+class BillingTaxRate(Base):
+    """A tax rate is tenant data and takes inserts only: named, entered by its administrators, a per mille in force from a
+    moment. The rate in force at a moment is the row with the greatest effective_from <= that moment; no row means rate 0."""
+
+    __tablename__ = "billing_tax_rates"
+    __table_args__ = (
+        UniqueConstraint("tenant_id", "request_key"),
+        UniqueConstraint("tenant_id", "effective_from"),
+        CheckConstraint("length(trim(name)) > 0", name="billing_tax_rates_named"),
+        CheckConstraint("rate_per_mille BETWEEN 0 AND 1000", name="billing_tax_rates_rate"),
+        CheckConstraint("length(request_digest) = 64", name="billing_tax_rates_digest"),
+        Index("ix_billing_tax_rates_tenant", "tenant_id", "effective_from"),
+    )
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    tenant_id: Mapped[str] = mapped_column(String(36), ForeignKey("tenants.id"))
+    name: Mapped[str] = mapped_column(String(80))
+    rate_per_mille: Mapped[int] = mapped_column(Integer)
+    effective_from: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    request_key: Mapped[str] = mapped_column(String(96))
+    request_digest: Mapped[str] = mapped_column(String(64))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    created_by: Mapped[str] = mapped_column(String(36), ForeignKey("users.id"))
+
+
+class BillingInvoice(Base):
+    """One invoice per period of the subscription. The number is given when the draft is created, the greatest number of the
+    tenant plus one. Issuing moves draft -> open and records the tax in force at that moment and the totals; voiding moves
+    open -> void with a reason; nothing else moves on an issued invoice but the version. Money is integer minor units."""
+
+    __tablename__ = "billing_invoices"
+    __table_args__ = (
+        UniqueConstraint("tenant_id", "period_id"),
+        UniqueConstraint("tenant_id", "number"),
+        CheckConstraint("status IN ('draft','open','void')", name="billing_invoices_status"),
+        CheckConstraint("version > 0", name="billing_invoices_version"),
+        CheckConstraint("number > 0", name="billing_invoices_number"),
+        CheckConstraint("subtotal_minor >= 0", name="billing_invoices_subtotal"),
+        CheckConstraint("tax_rate_per_mille IS NULL OR tax_rate_per_mille BETWEEN 0 AND 1000", name="billing_invoices_tax"),
+        CheckConstraint("tax_name IS NULL OR length(trim(tax_name)) > 0", name="billing_invoices_named"),
+        CheckConstraint("total_minor IS NULL OR total_minor = subtotal_minor + tax_minor", name="billing_invoices_total"),
+        CheckConstraint("void_reason IS NULL OR length(trim(void_reason)) > 0", name="billing_invoices_reason"),
+        CheckConstraint("(status = 'draft') = (issued_at IS NULL AND issued_by IS NULL AND tax_name IS NULL "
+                        "AND tax_rate_per_mille IS NULL AND tax_minor IS NULL AND total_minor IS NULL)",
+                        name="billing_invoices_shape"),
+        CheckConstraint("(status = 'void') = (voided_at IS NOT NULL AND void_reason IS NOT NULL)", name="billing_invoices_voided"),
+        Index("ix_billing_invoices_tenant", "tenant_id", "number"),
+    )
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    tenant_id: Mapped[str] = mapped_column(String(36))
+    period_id: Mapped[str] = mapped_column(String(36), ForeignKey("subscription_periods.id"))
+    number: Mapped[int] = mapped_column(Integer)
+    status: Mapped[str] = mapped_column(String(12), default="draft")
+    version: Mapped[int] = mapped_column(Integer, default=1)
+    subtotal_minor: Mapped[int] = mapped_column(Integer, default=0)
+    tax_name: Mapped[str | None] = mapped_column(String(80), nullable=True)
+    tax_rate_per_mille: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    tax_minor: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    total_minor: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    issued_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    issued_by: Mapped[str | None] = mapped_column(String(36), ForeignKey("users.id"), nullable=True)
+    voided_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    void_reason: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class BillingInvoiceLine(Base):
+    """One row per kind of line, written when the draft is opened, and never changed nor deleted: the period runs on its plan,
+    so its line is one unit at the price of that plan."""
+
+    __tablename__ = "billing_invoice_lines"
+    __table_args__ = (
+        UniqueConstraint("invoice_id", "kind"),
+        CheckConstraint("kind = 'period_price'", name="billing_invoice_lines_kind"),
+        CheckConstraint("quantity = 1", name="billing_invoice_lines_count"),
+        CheckConstraint("amount_minor = unit_amount_minor * quantity AND amount_minor >= 0", name="billing_invoice_lines_amount"),
+        CheckConstraint("period_end > period_start", name="billing_invoice_lines_order"),
+        CheckConstraint("length(trim(label)) > 0", name="billing_invoice_lines_label"),
+        Index("ix_billing_invoice_lines_invoice", "tenant_id", "invoice_id"),
+    )
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    tenant_id: Mapped[str] = mapped_column(String(36))
+    invoice_id: Mapped[str] = mapped_column(String(36), ForeignKey("billing_invoices.id"))
+    kind: Mapped[str] = mapped_column(String(20))
+    label: Mapped[str] = mapped_column(String(120))
+    quantity: Mapped[int] = mapped_column(Integer)
+    unit_amount_minor: Mapped[int] = mapped_column(Integer)
+    amount_minor: Mapped[int] = mapped_column(Integer)
+    period_start: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    period_end: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
 @event.listens_for(BillingPlan.__table__, "after_create")
 def seed_sqlite_plans(target, connection, **kwargs):
     """SQLite has no migration: the catalogue is seeded from the constant the application names."""
     if connection.dialect.name == "sqlite":
-        connection.execute(target.insert(), [dict(code=code, name=name, period_days=days, grants_per_period=grants) for code, (name, days, grants) in PLANS.items()])
+        connection.execute(target.insert(), [dict(code=code, name=name, period_days=days, grants_per_period=grants, price_minor=price, price_kind="assumed")
+                                             for code, (name, days, grants, price) in PLANS.items()])
 
 
 # SQLite has no row policies, grants or triggers written in PL/pgSQL: these guards repeat the rules of the PostgreSQL
@@ -149,6 +249,45 @@ GUARDS = (
        BEGIN SELECT RAISE(ABORT,'Work grants are append-only'); END""",
     """CREATE TRIGGER IF NOT EXISTS work_grant_kept BEFORE DELETE ON work_grants
        BEGIN SELECT RAISE(ABORT,'Work grants are append-only'); END""",
+    """CREATE TRIGGER IF NOT EXISTS billing_tax_rate_fixed BEFORE UPDATE ON billing_tax_rates
+       BEGIN SELECT RAISE(ABORT,'Tax rates are append-only'); END""",
+    """CREATE TRIGGER IF NOT EXISTS billing_tax_rate_kept BEFORE DELETE ON billing_tax_rates
+       BEGIN SELECT RAISE(ABORT,'Tax rates are append-only'); END""",
+    """CREATE TRIGGER IF NOT EXISTS billing_invoice_line_fixed BEFORE UPDATE ON billing_invoice_lines
+       BEGIN SELECT RAISE(ABORT,'Invoice lines are append-only'); END""",
+    """CREATE TRIGGER IF NOT EXISTS billing_invoice_line_kept BEFORE DELETE ON billing_invoice_lines
+       BEGIN SELECT RAISE(ABORT,'Invoice lines are append-only'); END""",
+    """CREATE TRIGGER IF NOT EXISTS billing_invoice_line_first BEFORE INSERT ON billing_invoice_lines
+       WHEN NEW.kind <> 'period_price' OR NEW.quantity <> 1 OR NEW.amount_minor <> NEW.unit_amount_minor * NEW.quantity
+         OR NEW.amount_minor < 0 OR NEW.period_end <= NEW.period_start
+         OR NOT EXISTS (SELECT 1 FROM billing_invoices i WHERE i.tenant_id=NEW.tenant_id AND i.id=NEW.invoice_id
+                          AND i.status='draft' AND i.subtotal_minor = NEW.amount_minor)
+       BEGIN SELECT RAISE(ABORT,'The line of a draft is one unit at the subtotal of that draft'); END""",
+    """CREATE TRIGGER IF NOT EXISTS billing_invoice_first BEFORE INSERT ON billing_invoices
+       WHEN NEW.status <> 'draft' OR NEW.version <> 1 OR NEW.number < 1 OR NEW.subtotal_minor < 0
+         OR NEW.issued_at IS NOT NULL OR NEW.issued_by IS NOT NULL OR NEW.voided_at IS NOT NULL OR NEW.void_reason IS NOT NULL
+         OR NEW.tax_name IS NOT NULL OR NEW.tax_rate_per_mille IS NOT NULL OR NEW.tax_minor IS NOT NULL OR NEW.total_minor IS NOT NULL
+         OR NOT EXISTS (SELECT 1 FROM subscription_periods p WHERE p.tenant_id=NEW.tenant_id AND p.id=NEW.period_id)
+       BEGIN SELECT RAISE(ABORT,'An invoice starts as a draft of a period of its own tenant, at version 1, with no totals'); END""",
+    """CREATE TRIGGER IF NOT EXISTS billing_invoice_step BEFORE UPDATE ON billing_invoices
+       WHEN NEW.id IS NOT OLD.id OR NEW.tenant_id IS NOT OLD.tenant_id OR NEW.period_id IS NOT OLD.period_id
+         OR NEW.number IS NOT OLD.number OR NEW.created_at IS NOT OLD.created_at OR NEW.version <> OLD.version + 1
+         OR NOT ((OLD.status = 'draft' AND NEW.status = 'open' AND NEW.issued_at IS NOT NULL AND NEW.issued_by IS NOT NULL
+                  AND NEW.tax_name IS COALESCE((SELECT r.name FROM billing_tax_rates r WHERE r.tenant_id = NEW.tenant_id
+                                                AND r.effective_from <= NEW.issued_at ORDER BY r.effective_from DESC LIMIT 1),
+                                               'Chưa có tỷ lệ thuế')
+                  AND NEW.tax_rate_per_mille IS COALESCE((SELECT r.rate_per_mille FROM billing_tax_rates r WHERE r.tenant_id = NEW.tenant_id
+                                                          AND r.effective_from <= NEW.issued_at ORDER BY r.effective_from DESC LIMIT 1), 0)
+                  AND NEW.tax_rate_per_mille BETWEEN 0 AND 1000
+                  AND NEW.tax_minor = (NEW.subtotal_minor * NEW.tax_rate_per_mille * 2 + 1000) / 2000
+                  AND NEW.total_minor = NEW.subtotal_minor + NEW.tax_minor AND NEW.subtotal_minor = OLD.subtotal_minor
+                  AND NEW.voided_at IS NULL AND NEW.void_reason IS NULL)
+              OR (OLD.status = 'open' AND NEW.status = 'void' AND NEW.voided_at IS NOT NULL
+                  AND length(trim(NEW.void_reason)) > 0 AND NEW.subtotal_minor = OLD.subtotal_minor
+                  AND NEW.issued_at IS OLD.issued_at AND NEW.issued_by IS OLD.issued_by AND NEW.tax_name IS OLD.tax_name
+                  AND NEW.tax_rate_per_mille IS OLD.tax_rate_per_mille AND NEW.tax_minor IS OLD.tax_minor
+                  AND NEW.total_minor IS OLD.total_minor))
+       BEGIN SELECT RAISE(ABORT,'Issuing records the tax in force at the moment of issuing, and nothing else moves'); END""",
 )
 
 
@@ -159,4 +298,4 @@ def install_sqlite_guards(metadata, connection, **kwargs):
             connection.exec_driver_sql(guard)
 
 
-__all__ = ["BillingPlan", "Subscription", "SubscriptionPeriod", "WorkGrant"]
+__all__ = ["BillingPlan", "Subscription", "SubscriptionPeriod", "WorkGrant", "BillingTaxRate", "BillingInvoice", "BillingInvoiceLine"]

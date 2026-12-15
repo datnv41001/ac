@@ -171,7 +171,7 @@ def test_a_plan_change_and_a_cancellation_reconcile_the_entitlement_before_work_
     editor = staff(api, base, owner, "Editor", "editor")
     # The catalogue the database holds is the one the code names.
     assert [(plan["code"], plan["period_days"], plan["grants_per_period"]) for plan in api.get(path + "/plans", headers=owner["headers"]).json()] == [
-        (code, days, grants) for code, (_, days, grants) in sorted(PLANS.items(), key=lambda item: item[1][2])]
+        (code, days, grants) for code, (_, days, grants, _) in sorted(PLANS.items(), key=lambda item: item[1][2])]
     # 1. The tenant subscribes: period 1 runs on the first plan, nothing is granted yet.
     started = create(api, url, owner, {"plan_code": "sandbox-starter"})
     assert (started["status"], started["plan"], started["pending_plan"], started["version"], started["author_id"], started["policy"]) == (
@@ -290,7 +290,7 @@ def test_only_staff_of_this_tenant_read_change_cancel_or_grant_work(api, clock, 
             digest = uuid4().hex + uuid4().hex
             values = {"id": str(uuid4()), "tenant": owner["tenant"], "sub": mine["id"], "key": uuid4().hex, "digest": digest, "actor": editor["id"]}
             for statement, given, message in (("UPDATE billing_plans SET grants_per_period = 999", {}, "catalogue"),
-                                              ("INSERT INTO billing_plans VALUES ('extra','Extra',30,1)", {}, "catalogue"),
+                                              ("INSERT INTO billing_plans VALUES ('extra','Extra',30,1,0,'assumed')", {}, "catalogue"),
                                               ("DELETE FROM billing_plans", {}, "catalogue"),
                                               (RAW_GRANT, values | {"period": 7}, "open period"),
                                               ("UPDATE subscription_periods SET granted = granted + 5 WHERE subscription_id=:sub", names, "one unit"),
@@ -342,7 +342,7 @@ def test_only_staff_of_this_tenant_read_change_cancel_or_grant_work(api, clock, 
         for statement, sqlstate in (("UPDATE subscriptions SET status = 'canceled', pending_plan = NULL, version = version + 1 WHERE id=:sub", "42501"),
                                     ("UPDATE subscriptions SET pending_plan = 'sandbox-team', version = version + 1 WHERE id=:sub", "42501"),
                                     ("UPDATE billing_plans SET grants_per_period = 999 WHERE code = 'sandbox-starter'", "42501"),
-                                    ("INSERT INTO billing_plans VALUES ('extra','Extra',30,1)", "42501"),
+                                    ("INSERT INTO billing_plans VALUES ('extra','Extra',30,1,0,'assumed')", "42501"),
                                     ("DELETE FROM billing_plans WHERE code = 'sandbox-starter'", "42501"),
                                     ("UPDATE subscription_periods SET granted = granted + 5 WHERE subscription_id=:sub", "42501"),
                                     ("UPDATE work_grants SET work = 'Changed' WHERE subscription_id=:sub", "42501")):
@@ -358,13 +358,14 @@ def test_only_staff_of_this_tenant_read_change_cancel_or_grant_work(api, clock, 
         with Session(bind) as db:
             set_context(db, actor=editor["id"], tenant=owner["tenant"])
             sign_actor(db, editor["id"])
-            # Every table of the module has its row policies: four tables, nine policies. Staff read the whole catalogue; the count
-            # of the period still agrees with its one grant, and the period is still open.
+            # Every table of the module has its row policies: four tables, ten policies (the owner read of the periods comes with
+            # the invoicing of version 2). Staff read the whole catalogue; the count of the period still agrees with its one
+            # grant, and the period is still open.
             assert db.execute(text("SELECT relname, relrowsecurity, relforcerowsecurity FROM pg_class WHERE relnamespace='public'::regnamespace "
                                    "AND relname IN ('billing_plans','subscriptions','subscription_periods','work_grants') ORDER BY relname")).all() == [
                 ("billing_plans", True, False), ("subscription_periods", True, True), ("subscriptions", True, True), ("work_grants", True, True)]
             assert db.execute(text("SELECT count(*) FROM pg_policies WHERE schemaname='public' AND tablename IN ('billing_plans','subscriptions',"
-                                   "'subscription_periods','work_grants')")).scalar() == 9
+                                   "'subscription_periods','work_grants')")).scalar() == 10
             assert db.execute(text("SELECT count(*) FROM billing_plans")).scalar() == len(PLANS)
             assert db.execute(text("SELECT granted, closed_at FROM subscription_periods WHERE subscription_id=:sub"), names).one() == (0, None)
         with Session(bind) as db:
@@ -446,8 +447,8 @@ def test_startup_refuses_a_partial_billing_line():
         with admin.connect() as owner:
             assert owner.scalar(text("SELECT current_database()")).startswith("amc_test")
             assert billing_installed(owner)
-            for statement in ("DROP TABLE amc_acl.billing_versions", "UPDATE amc_acl.billing_versions SET version = 2",
-                              "INSERT INTO amc_acl.billing_versions VALUES (2)"):
+            for statement in ("DROP TABLE amc_acl.billing_versions", "UPDATE amc_acl.billing_versions SET version = 3 WHERE version = 1",
+                              "DELETE FROM amc_acl.billing_versions WHERE version = 2", "INSERT INTO amc_acl.billing_versions VALUES (3)"):
                 owner.rollback()
                 owner.begin()
                 owner.execute(text(statement))
