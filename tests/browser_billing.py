@@ -14,7 +14,19 @@ opens with one draft invoice at that price; the owner enters a tax rate from the
 tax in force and the totals; a second page of the owner, opened before the issuing, cannot issue it on what it still sees and is read
 again; the editor is offered no invoice section although the API lets an editor read; the viewer reads and is offered no action; a
 rate that enters into force later is written on the next invoice and leaves the first one as it was issued; an invoice is voided with a
-reason. Every moment is read and typed in UTC, the zone of the clock of the journey."""
+reason. Every moment is read and typed in UTC, the zone of the clock of the journey.
+
+The third journey (AD-59, part two) walks what the balance adds: the owner subscribes with seven trial days, and the card tells until
+when the trial runs and that its period has no invoice; the owner previews a change to Scale in the trial (nothing is written, the
+remaining time of the trial carries none of the difference) and after it, when the remaining time of the priced period carries its
+share of the difference and the cheaper plan gives money back; and the owner keeps the credit ledger of the tenant from the keyboard:
+a grant with a note, uses that pay the open invoices in their number order (a use that skips an earlier open invoice is refused, and
+one above the total of the invoice is refused), an expire that writes off part of a grant while a second page of the owner, opened
+after the grant, still holds the whole grant and is refused and read again, and an invoice paid with credit that offers no void and
+says why. The editor has neither new section, the viewer reads the ledger and is offered no action, and a client contact has no way
+in; every expected amount is written the way the page writes money, from the formula the server computes with, in UTC, the zone of
+the clock of the journey.
+"""
 from datetime import datetime, timedelta, timezone
 import json
 import os
@@ -506,3 +518,408 @@ def test_owner_enters_a_tax_rate_issues_and_voids_invoices_through_the_page(api,
         assert api.get(base + PATH + "/tax-rates", headers=contact["headers"]).status_code == 404
     (out / "browser-observations-invoices.json").write_text(json.dumps(timing | {"readings": readings}, indent=2, ensure_ascii=False) + "\n",
                                                             encoding="utf-8", newline="\n")
+
+
+@pytest.mark.parametrize("api", ["sqlite"], indirect=True)
+def test_owner_previews_a_change_and_writes_the_credit_ledger_through_the_page(api, agency, clock, tmp_path):
+    owner, base, ((alice, a), (bob, b)) = agency
+    editor = account(api, "Editor")
+    invite_member(api, base, owner["headers"], editor["headers"], email=editor["email"], role="editor")
+    viewer = account(api, "Viewer")
+    invite_member(api, base, owner["headers"], viewer["headers"], email=viewer["email"], role="viewer")
+    out = Path(os.getenv("AMC_BILLING_SCREENSHOTS", tmp_path))
+    out.mkdir(parents=True, exist_ok=True)
+    timing = {"synthetic": True, "viewports": [[1440, 900], [820, 1000], [390, 844]], "themes": ["light", "dark"], "steps": {}}
+    readings = []
+    note = "Chỉ là phép tính xem trước: không đổi thuê bao, không ghi gì; theo quy tắc hiện hành gói mới có hiệu lực từ kỳ kế tiếp."
+    with local_api() as origin, sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=os.getenv("AMC_BROWSER_EXECUTABLE") or None)
+        try:
+            def open_desk(actor):
+                # The browser runs in UTC, the zone of the clock of the journey: a moment typed on the page and a moment read
+                # from it mean the same instant whatever the zone of the machine is.
+                page = browser.new_page(viewport={"width": 1440, "height": 900}, timezone_id="UTC")
+                page.goto(origin + "/?workspace=" + owner["tenant"] + "#/billing")
+                login = page.locator("#login-form")
+                login.get_by_label("Email").fill(actor["email"])
+                login.get_by_label("Mật khẩu").fill(actor["password"])
+                login.get_by_role("button").click()
+                return page
+
+            def card(page):
+                return page.locator("#billing-subscription article")
+
+            def bill(page, number):
+                return page.locator(f'#billing-invoices article[data-number="{number}"]')
+
+            def money(minor):
+                """The way the page writes an amount of minor units: «7.990,00», «-5.800,00»."""
+                digits = str(minor).zfill(3)
+                head = digits.lstrip("-")[:-2]
+                return ("-" if minor < 0 else "") + re.sub(r"\B(?=(\d{3})+(?!\d))", ".", head) + "," + digits[-2:]
+
+            def prorated(price_from, price_to, remaining, length):
+                """The formula the page's amounts come from, on the same integers the server computes: the share of the price
+                difference that the remaining time of the period carries, half up, away from zero when money comes back."""
+                microsecond = timedelta(microseconds=1)
+                span = length // microsecond
+                held = max(0, min(remaining // microsecond, span))
+                diff = price_to - price_from
+                whole = (abs(diff) * held * 2 + span) // (2 * span)
+                return whole if diff >= 0 else -whole
+
+            def settled(page, stage):
+                # Reduced motion shortens every transition to a hundredth of a millisecond; a style read before it ends still shows
+                # the theme that was just left, and finished transitions may stay listed while the page draws no frame.
+                try:
+                    page.wait_for_function("() => !document.getAnimations().some(a => a.playState !== 'finished')", timeout=5000)
+                except Error:
+                    left = page.evaluate("""() => document.getAnimations().filter(a => a.playState !== 'finished').map(a => ({name: a.animationName || a.transitionProperty,
+                        state: a.playState, target: a.effect?.target?.tagName + '#' + a.effect?.target?.id + '.' + a.effect?.target?.className,
+                        time: String(a.currentTime)}))""")
+                    raise AssertionError(f"{stage} {page.viewport_size}: animations left in the document: {left}") from None
+
+            def sideways(page):
+                """What lies beyond the right edge of the viewport, widest first (named in the failure of the reflow check)."""
+                return page.evaluate("""() => [...document.querySelectorAll('#billing-desk *')]
+                    .filter(el => el.getBoundingClientRect().right > innerWidth + 1)
+                    .sort((a, b) => b.getBoundingClientRect().right - a.getBoundingClientRect().right).slice(0, 5)
+                    .map(el => el.tagName + '.' + el.className + ' right=' + Math.round(el.getBoundingClientRect().right))""")
+
+            def audit(page, stage):
+                """The whole page as one member has it, the two new sections included: three widths, light and dark."""
+                section = page.locator("#billing-desk")
+                for width, height in ((1440, 900), (820, 1000), (390, 844)):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.evaluate("window.scrollTo(0, 0)")
+                    for mode in ("light", "dark"):
+                        page.emulate_media(color_scheme=mode, reduced_motion="reduce")
+                        expect(page.locator("html")).to_have_attribute("data-theme", mode)
+                        settled(page, stage)
+                        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"), (stage, width, mode, sideways(page))
+                        assert section.evaluate("el => el.scrollWidth <= el.clientWidth+1"), (stage, width, mode, sideways(page))
+                        report = contrast(page, "#billing-desk", f"{stage}-{width}-{mode}")
+                        assert not report["failed"] and not report["unresolved"], report
+                        assert not no_motion(page)
+                        readings.append({"stage": stage, "viewport": [width, height], "theme": mode, "text_samples": report["checked"],
+                                         "minimum_ratio": report["minimum_ratio"], "contrast_failures": 0, "unresolved": 0, "running_motion": 0,
+                                         "reflow": True})
+                        section.screenshot(path=out / f"{stage}-{width}-{mode}.png", animations="disabled")
+
+            def ledger_lines(page):
+                """The lines of the ledger, sorted: the writes of the journey share one clock moment, so the page is read on its
+                content and not on the order the server lists the newest in."""
+                return sorted(page.locator("#billing-credits .billing-ledger li").all_inner_texts())
+
+            # 1. The owner opens the desk: no subscription, the only action offered is to subscribe, and the two new sections
+            #    of the balance are closed.
+            manager = open_desk(owner)
+            desk = manager.locator("#billing-desk")
+            expect(manager.locator("#billing-title")).to_be_visible()
+            expect(desk.get_by_role("button")).to_have_text(["Đăng ký"])
+            expect(desk.locator("#billing-preview")).to_be_hidden()
+            expect(desk.locator("#billing-credits")).to_be_hidden()
+            # The subscribe form with its trial field is audited too: three widths, light and dark.
+            audit(manager, "balance-empty")
+
+            # 2. The owner subscribes to Team with seven trial days from the keyboard: period 1 is the trial, its end is on the
+            #    card, no invoice exists for it, and the ledger of the tenant starts empty.
+            form = desk.locator(".billing-new")
+            form.get_by_label("Gói").focus()
+            form.get_by_label("Gói").press("ArrowDown")
+            assert form.get_by_label("Gói").input_value() == "sandbox-team"
+            assert form.get_by_label("Số ngày dùng thử").input_value() == "0"
+            form.get_by_label("Số ngày dùng thử").fill("7")
+            started = monotonic()
+            form.get_by_role("button", name="Đăng ký").press("Enter")
+            expect(card(manager)).to_have_count(1)
+            timing["steps"]["subscribe_to_card_ms"] = round((monotonic() - started) * 1000)
+            expect(card(manager)).to_contain_text("Thuê bao: Team (sandbox)")
+            expect(card(manager)).to_contain_text("Dùng thử: đến 12/01/2026 09:00")
+            expect(card(manager)).to_contain_text("kỳ dùng thử: không có hóa đơn")
+            expect(card(manager).get_by_role("heading", name="Thuê bao: Team (sandbox)")).to_be_focused()
+            expect(manager.locator("#billing-notice")).to_have_text("Đã đăng ký gói Team (sandbox)")
+            expect(desk.locator("#billing-invoices")).to_contain_text("Chưa có hóa đơn nào.")
+            expect(desk.locator("#billing-credits")).to_contain_text("Số dư tín dụng: " + money(0) + " · Đã hết hạn: " + money(0))
+            expect(desk.locator("#billing-credits")).to_contain_text("Sổ tín dụng (0)")
+            assert api.get(base + PATH + "/invoices", headers=owner["headers"]).json() == []
+            audit(manager, "balance-trial")
+
+            # 3. The preview of Scale during the trial: the remaining time of the trial carries none of the difference, and the
+            #    page is not read again (nothing was written).
+            preview = desk.locator("#billing-preview")
+            assert preview.get_by_label("Gói cần tính").locator("option").all_inner_texts() == ["Starter (sandbox)", "Scale (sandbox)"]
+            preview.get_by_label("Gói cần tính").select_option("sandbox-scale")
+            started = monotonic()
+            preview.get_by_role("button", name="Tính xem trước").press("Enter")
+            expect(preview.locator(".billing-preview-answer p")).to_have_text([
+                "Phần thời gian còn lại của kỳ hiện tại: " + money(0) + " · kỳ dùng thử không tính tiền",
+                "Mỗi kỳ kế: " + money(2191000) + " (trả thêm)",
+                "Tổng của kỳ tới: " + money(2191000) + " (trả thêm)",
+                "Có hiệu lực từ: 12/01/2026 09:00",
+                note,
+            ])
+            timing["steps"]["preview_to_lines_ms"] = round((monotonic() - started) * 1000)
+            assert (money(2191000), prorated(799000, 2990000, timedelta(days=0), timedelta(days=30))) == ("21.910,00", 0)
+            expect(manager.locator("#billing-notice")).to_have_text("Đã tính xem trước: không ghi gì")
+            expect(preview.get_by_role("button", name="Tính xem trước")).to_be_focused()
+            body = api.get(base + PATH + "/subscription", headers=owner["headers"]).json()
+            assert body["pending_plan"] is None
+            audit(manager, "balance-preview-trial")
+
+            # 4. The clock passes the end of the trial; a grant brings the periods to the clock and period 2 opens on Team. The
+            #    trial line stays, but the sentence about the invoice goes.
+            clock.forward(8)
+            card(manager).get_by_label("Việc được cấp").fill("Khởi động kỳ hai của sandbox")
+            card(manager).get_by_role("button", name="Cấp việc").press("Enter")
+            expect(card(manager)).to_contain_text("Kỳ hiện tại: 2 · Team (sandbox)")
+            expect(card(manager)).to_contain_text("Dùng thử: đến 12/01/2026 09:00")
+            expect(card(manager)).not_to_contain_text("kỳ dùng thử: không có hóa đơn")
+            expect(card(manager).get_by_role("button", name="Cấp việc")).to_be_focused()
+
+            # 5. The preview with a priced period: the remaining 29 of 30 days carry their share up to Scale and give money back
+            #    down to Starter (the amounts come from the formula, the hand numbers of the sheet only cross-check them).
+            period_end = datetime(2026, 1, 12, 9, 0, tzinfo=timezone.utc) + timedelta(days=30)
+            remaining, length = period_end - clock.now, timedelta(days=30)
+            up, down = prorated(799000, 2990000, remaining, length), prorated(799000, 199000, remaining, length)
+            assert (up, money(up), up + 2191000, money(up + 2191000)) == (2117967, "21.179,67", 4308967, "43.089,67")
+            assert (down, money(down), down - 600000, money(down - 600000)) == (-580000, "-5.800,00", -1180000, "-11.800,00")
+            preview.get_by_label("Gói cần tính").select_option("sandbox-scale")
+            preview.get_by_role("button", name="Tính xem trước").press("Enter")
+            expect(preview.locator(".billing-preview-answer p")).to_have_text([
+                "Phần thời gian còn lại của kỳ hiện tại: " + money(up) + " (trả thêm)",
+                "Mỗi kỳ kế: " + money(2191000) + " (trả thêm)",
+                "Tổng của kỳ tới: " + money(up + 2191000) + " (trả thêm)",
+                "Có hiệu lực từ: 11/02/2026 09:00",
+                note,
+            ])
+            preview.get_by_label("Gói cần tính").select_option("sandbox-starter")
+            preview.get_by_role("button", name="Tính xem trước").press("Enter")
+            expect(preview.locator(".billing-preview-answer p")).to_have_text([
+                "Phần thời gian còn lại của kỳ hiện tại: " + money(down) + " (tiền trả lại)",
+                "Mỗi kỳ kế: " + money(-600000) + " (tiền trả lại)",
+                "Tổng của kỳ tới: " + money(down - 600000) + " (tiền trả lại)",
+                "Có hiệu lực từ: 11/02/2026 09:00",
+                note,
+            ])
+            expect(preview.get_by_role("button", name="Tính xem trước")).to_be_focused()
+
+            # 6. A page of the owner opened now reads the draft invoice of period 2; the first page still holds what it read
+            #    before the grant and is not read on its own.
+            second = open_desk(owner)
+            expect(bill(second, 1).get_by_role("heading")).to_have_text("Hóa đơn số 1 · nháp")
+            expect(bill(second, 1)).to_contain_text("Dòng: Team (sandbox) — kỳ 2 · 1 × 7.990,00 = 7.990,00 (giá giả định của sandbox)")
+
+            # 7. The second page issues invoice 1 from the keyboard: no rate of the tenant is known, so the tax is 0 and the
+            #    total is the assumed price alone; the ledger lists the invoice as open and untouched.
+            started = monotonic()
+            bill(second, 1).get_by_role("button", name="Phát hành").press("Enter")
+            expect(bill(second, 1).get_by_role("heading")).to_have_text("Hóa đơn số 1 · đã phát hành")
+            expect(bill(second, 1)).to_contain_text("Thuế: Chưa có tỷ lệ thuế · 0 phần nghìn · " + money(0))
+            expect(bill(second, 1)).to_contain_text("Tổng cộng: " + money(799000))
+            expect(bill(second, 1).get_by_role("heading")).to_be_focused()
+            expect(second.locator("#billing-credits")).to_contain_text("Hóa đơn mở (1)")
+            expect(second.locator("#billing-credits")).to_contain_text("Hóa đơn số 1 · tổng cộng " + money(799000)
+                                                                      + " · đã dùng tín dụng " + money(0) + " · còn phải trả " + money(799000))
+
+            # 8. The clock passes the end of period 2; a grant opens period 3 on the first page.
+            clock.forward(31)
+            card(manager).get_by_label("Việc được cấp").fill("Khởi động kỳ ba của sandbox")
+            card(manager).get_by_role("button", name="Cấp việc").press("Enter")
+            expect(card(manager)).to_contain_text("Kỳ hiện tại: 3 · Team (sandbox)")
+            expect(card(manager).get_by_role("button", name="Cấp việc")).to_be_focused()
+
+            # 9. The second page still holds the ledger as it was: a use of one unit is refused for lack of balance, and the
+            #    refusal reads the page again, which brings the draft of period 3 with it.
+            drafts = api.get(base + PATH + "/invoices", headers=owner["headers"]).json()
+            first = next(x for x in drafts if x["number"] == 1)
+            book = second.locator("#billing-credits")
+            sform = second.locator(".billing-credit")
+            sform.get_by_label("Loại").select_option("use")
+            sform.get_by_label("Hóa đơn").select_option(first["id"])
+            sform.get_by_label("Số tiền").fill("1")
+            sform.get_by_label("Ghi chú").fill("Số dư còn 0")
+            sform.get_by_role("button", name="Ghi tín dụng").press("Enter")
+            expect(second.locator("#billing-notice")).to_have_text("Không thực hiện được: Số dư tín dụng không đủ")
+            expect(sform.get_by_label("Số tiền")).to_have_value("")
+            expect(sform.get_by_role("button", name="Ghi tín dụng")).to_be_focused()
+            expect(bill(second, 2).get_by_role("heading")).to_have_text("Hóa đơn số 2 · nháp")
+            assert sform.get_by_label("Hết hạn sau").evaluate("el => el.required") is False
+
+            # 10. The second page issues invoice 2: two open invoices, each at the assumed price with no tax.
+            bill(second, 2).get_by_role("button", name="Phát hành").press("Enter")
+            expect(bill(second, 2).get_by_role("heading")).to_have_text("Hóa đơn số 2 · đã phát hành")
+            expect(bill(second, 2)).to_contain_text("Tổng cộng: " + money(799000))
+            expect(bill(second, 2).get_by_role("heading")).to_be_focused()
+
+            # 11. The owner grants one million of credit with a note from the keyboard: the balance, the ledger and the notice
+            #     say so, and the focus returns to the button of the form.
+            started = monotonic()
+            cform = desk.locator(".billing-credit")
+            cform.get_by_label("Số tiền").fill("1000000")
+            cform.get_by_label("Ghi chú").fill("Quà tặng của sandbox")
+            cform.get_by_role("button", name="Ghi tín dụng").press("Enter")
+            expect(desk.locator("#billing-credits")).to_contain_text("Số dư tín dụng: " + money(1000000) + " · Đã hết hạn: " + money(0))
+            timing["steps"]["credit_to_ledger_ms"] = round((monotonic() - started) * 1000)
+            expect(manager.locator("#billing-notice")).to_have_text("Đã ghi tín dụng: Cấp " + money(1000000))
+            expect(cform.get_by_role("button", name="Ghi tín dụng")).to_be_focused()
+            expect(desk.locator("#billing-credits")).to_contain_text("Hóa đơn mở (2)")
+            assert len(ledger_lines(manager)) == 1
+            assert ledger_lines(manager)[0].startswith("Cấp · " + money(1000000) + " · Quà tặng của sandbox · lúc 13/02/2026 09:00 bởi ")
+            audit(manager, "balance-credited")
+
+            # 12. A third page of the owner, opened after the grant, reads both open invoices and the whole ledger.
+            third = open_desk(owner)
+            tdesk = third.locator("#billing-desk")
+            tbook = tdesk.locator("#billing-credits")
+            tform = tdesk.locator(".billing-credit")
+            bills = api.get(base + PATH + "/invoices", headers=owner["headers"]).json()
+            one, two = next(x for x in bills if x["number"] == 1), next(x for x in bills if x["number"] == 2)
+            expect(tbook).to_contain_text("Số dư tín dụng: " + money(1000000) + " · Đã hết hạn: " + money(0))
+            expect(tbook).to_contain_text("Hóa đơn mở (2)")
+            expect(tbook).to_contain_text("Hóa đơn số 1 · tổng cộng " + money(one["total_minor"]) + " · đã dùng tín dụng " + money(0)
+                                          + " · còn phải trả " + money(one["total_minor"]))
+            expect(tbook).to_contain_text("Hóa đơn số 2 · tổng cộng " + money(two["total_minor"]) + " · đã dùng tín dụng " + money(0)
+                                          + " · còn phải trả " + money(two["total_minor"]))
+
+            # 13. A use pays the open invoices in their number order: skipping invoice 1 for invoice 2 is refused (409, the page
+            #     is read again), a use above what the invoice still owes is refused too, and invoice 1 ends up fully credited.
+            tform.get_by_label("Loại").select_option("use")
+            assert tform.get_by_label("Hóa đơn").locator("option").all_inner_texts() == [
+                "Hóa đơn số 1 (còn phải trả " + money(one["total_minor"]) + ")", "Hóa đơn số 2 (còn phải trả " + money(two["total_minor"]) + ")"]
+            tform.get_by_label("Hóa đơn").select_option(two["id"])
+            tform.get_by_label("Số tiền").fill("600000")
+            tform.get_by_label("Ghi chú").fill("Trả hóa đơn 2 trước")
+            tform.get_by_role("button", name="Ghi tín dụng").press("Enter")
+            expect(third.locator("#billing-notice")).to_have_text("Không thực hiện được: Cấp tín dụng cho các hóa đơn mở trước đó trước")
+            expect(tform.get_by_label("Số tiền")).to_have_value("")
+            expect(tform.get_by_role("button", name="Ghi tín dụng")).to_be_focused()
+            tform.get_by_label("Loại").select_option("use")
+            tform.get_by_label("Hóa đơn").select_option(one["id"])
+            tform.get_by_label("Số tiền").fill("600000")
+            tform.get_by_label("Ghi chú").fill("Trả phần đầu của hóa đơn 1")
+            tform.get_by_role("button", name="Ghi tín dụng").press("Enter")
+            expect(third.locator("#billing-notice")).to_have_text("Đã ghi tín dụng: Dùng " + money(600000))
+            expect(tbook).to_contain_text("Hóa đơn số 1 · tổng cộng " + money(one["total_minor"]) + " · đã dùng tín dụng " + money(600000)
+                                          + " · còn phải trả " + money(one["total_minor"] - 600000))
+            expect(tbook).to_contain_text("Số dư tín dụng: " + money(400000) + " · Đã hết hạn: " + money(0))
+            expect(tform.get_by_role("button", name="Ghi tín dụng")).to_be_focused()
+            tform.get_by_label("Loại").select_option("use")
+            tform.get_by_label("Hóa đơn").select_option(one["id"])
+            tform.get_by_label("Số tiền").fill("500000")
+            tform.get_by_label("Ghi chú").fill("Quá phần còn lại của hóa đơn 1")
+            tform.get_by_role("button", name="Ghi tín dụng").press("Enter")
+            expect(third.locator("#billing-notice")).to_have_text("Không thực hiện được: Tín dụng không vượt số tiền của hóa đơn")
+            expect(tform.get_by_label("Số tiền")).to_have_value("")
+            tform.get_by_label("Loại").select_option("use")
+            tform.get_by_label("Hóa đơn").select_option(one["id"])
+            tform.get_by_label("Số tiền").fill("199000")
+            tform.get_by_label("Ghi chú").fill("Trả nốt hóa đơn 1")
+            tform.get_by_role("button", name="Ghi tín dụng").press("Enter")
+            expect(third.locator("#billing-notice")).to_have_text("Đã ghi tín dụng: Dùng " + money(199000))
+            expect(tbook).to_contain_text("Hóa đơn số 1 · tổng cộng " + money(one["total_minor"]) + " · đã dùng tín dụng " + money(799000)
+                                          + " · còn phải trả " + money(0))
+            expect(tbook).to_contain_text("Số dư tín dụng: " + money(201000) + " · Đã hết hạn: " + money(0))
+            expect(tform.get_by_role("button", name="Ghi tín dụng")).to_be_focused()
+
+            # 14. The third page, opened after the grant, chooses to write the whole grant off; the «Lần cấp» select carries what
+            #     the grant still carries, and the expiry field of the other kinds is out of the way.
+            tform.get_by_label("Loại").select_option("expire")
+            expect(tform.get_by_label("Hết hạn sau")).to_be_hidden()
+            granting = next(x for x in api.get(base + PATH + "/credits", headers=owner["headers"]).json()["entries"] if x["kind"] == "grant")
+            assert tform.get_by_label("Lần cấp").locator("option").all_inner_texts() == [
+                "Lần cấp " + granting["id"][:8] + " (còn " + money(granting["amount_minor"]) + ")"]
+            tform.get_by_label("Lần cấp").select_option(granting["id"])
+            tform.get_by_label("Số tiền").fill("1000000")
+            tform.get_by_label("Ghi chú").fill("Xóa cả lần cấp")
+
+            # 15. The first page expires part of the grant while the third page still holds all of it: the balance and the
+            #     written-off total say so, and the focus returns to the button of the form.
+            started = monotonic()
+            cform.get_by_label("Loại").select_option("expire")
+            cform.get_by_label("Lần cấp").select_option(granting["id"])
+            cform.get_by_label("Số tiền").fill("50000")
+            cform.get_by_label("Ghi chú").fill("Một phần của lần cấp hết hạn")
+            cform.get_by_role("button", name="Ghi tín dụng").press("Enter")
+            expect(desk.locator("#billing-credits")).to_contain_text("Số dư tín dụng: " + money(151000) + " · Đã hết hạn: " + money(50000))
+            timing["steps"]["expire_to_balance_ms"] = round((monotonic() - started) * 1000)
+            expect(manager.locator("#billing-notice")).to_have_text("Đã ghi tín dụng: Hết hạn " + money(50000))
+            expect(cform.get_by_role("button", name="Ghi tín dụng")).to_be_focused()
+
+            # 16. The third page submits on what it still saw: the grant no longer carries that much, the server refuses with
+            #     409 and the page is read again, which brings the expiry and the smaller balance with it.
+            tform.get_by_role("button", name="Ghi tín dụng").press("Enter")
+            expect(third.locator("#billing-notice")).to_have_text("Không thực hiện được: Số hết hạn không vượt phần còn lại của lần cấp")
+            expect(tbook).to_contain_text("Số dư tín dụng: " + money(151000) + " · Đã hết hạn: " + money(50000))
+            expect(tform.get_by_label("Số tiền")).to_have_value("")
+            expect(tform.get_by_role("button", name="Ghi tín dụng")).to_be_focused()
+
+            # 17. The ledger of the first page holds the four rows; the writes share one clock moment, so the lines are read on
+            #     their content, not on the order the server lists them in.
+            actor8 = owner["id"][:8]
+            assert ledger_lines(manager) == sorted([
+                "Cấp · " + money(1000000) + " · Quà tặng của sandbox · lúc 13/02/2026 09:00 bởi " + actor8,
+                "Dùng · " + money(600000) + " · cho hóa đơn số 1 · Trả phần đầu của hóa đơn 1 · lúc 13/02/2026 09:00 bởi " + actor8,
+                "Dùng · " + money(199000) + " · cho hóa đơn số 1 · Trả nốt hóa đơn 1 · lúc 13/02/2026 09:00 bởi " + actor8,
+                "Hết hạn · " + money(50000) + " · của lần cấp " + granting["id"][:8] + " · Một phần của lần cấp hết hạn · lúc 13/02/2026 09:00 bởi " + actor8,
+            ])
+
+            # 18. Invoice 1, paid with credit, offers no void and says why; the server refuses the void as well.
+            expect(bill(manager, 1).get_by_role("button")).to_have_count(0)
+            expect(bill(manager, 1)).to_contain_text("Hóa đơn này đã dùng tín dụng nên không vô hiệu được.")
+            expect(bill(manager, 2).get_by_role("button")).to_have_text(["Vô hiệu"])
+            refused = api.post(base + PATH + "/invoices/" + one["id"] + "/void", headers=owner["headers"],
+                               json={"expected_version": one["version"], "reason": "Hóa đơn đã được tín dụng trả"})
+            assert refused.status_code == 409 and refused.json()["detail"] == "Hóa đơn đã dùng tín dụng nên không vô hiệu được"
+            second.close()
+            third.close()
+
+            # 19. The editor is offered neither new section, although the API lets an editor read the ledger and refuses an
+            #     editor's writing and previewing like an id that exists nowhere.
+            assert api.get(base + PATH + "/credits", headers=editor["headers"]).status_code == 200
+            assert api.post(base + PATH + "/credits", headers=editor["headers"],
+                            json={"kind": "grant", "amount_minor": 1, "request_key": "refused-editor-credit"}).status_code == 404
+            assert api.post(base + PATH + "/subscription/change/preview", headers=editor["headers"],
+                            json={"plan_code": "sandbox-starter", "version": 1}).status_code == 404
+            worker = open_desk(editor)
+            expect(worker.locator("#billing-preview")).to_be_hidden()
+            expect(worker.locator("#billing-credits")).to_be_hidden()
+            worker.close()
+
+            # 20. The viewer reads the balance, both open invoices and the ledger, and is offered no button and no form there.
+            reader = open_desk(viewer)
+            rdesk = reader.locator("#billing-desk")
+            expect(rdesk.locator("#billing-preview")).to_be_hidden()
+            expect(rdesk.locator("#billing-credits")).to_contain_text("Số dư tín dụng: " + money(151000) + " · Đã hết hạn: " + money(50000))
+            expect(rdesk.locator("#billing-credits")).to_contain_text("Hóa đơn mở (2)")
+            assert len(ledger_lines(reader)) == 4
+            expect(rdesk.locator("#billing-credits").get_by_role("button")).to_have_count(0)
+            expect(rdesk.locator("#billing-credits form")).to_have_count(0)
+            audit(reader, "balance-read")
+            reader.close()
+
+            # 21. A client contact has no way in: reading the ledger, writing a row and the preview are refused alike.
+            for contact in (alice, bob):
+                assert api.get(base + PATH + "/credits", headers=contact["headers"]).status_code == 404
+                assert api.post(base + PATH + "/credits", headers=contact["headers"],
+                                json={"kind": "grant", "amount_minor": 1, "request_key": "refused-contact-credit"}).status_code == 404
+                assert api.post(base + PATH + "/subscription/change/preview", headers=contact["headers"],
+                                json={"plan_code": "sandbox-starter", "version": 1}).status_code == 404
+            timing["browser"] = browser.version
+            manager.close()
+        finally:
+            browser.close()
+    # What the server holds after the journey: the trial end on the subscription, three periods, four rows of the ledger and
+    # the balance with what has been written off.
+    held = api.get(base + PATH + "/subscription", headers=owner["headers"])
+    assert held.status_code == 200
+    body = held.json()
+    assert datetime.fromisoformat(body["trial_end"]) == datetime(2026, 1, 12, 9, 0, tzinfo=timezone.utc)
+    assert [(p["period"], p["plan"], p["state"]) for p in body["periods"]] == [
+        (1, "sandbox-team", "closed"), (2, "sandbox-team", "closed"), (3, "sandbox-team", "open")]
+    book = api.get(base + PATH + "/credits", headers=owner["headers"]).json()
+    assert sorted((x["kind"], x["amount_minor"]) for x in book["entries"]) == [
+        ("expire", 50000), ("grant", 1000000), ("use", 199000), ("use", 600000)]
+    assert (book["balance_minor"], book["expired_minor"]) == (151000, 50000)
+    (out / "browser-observations-balance.json").write_text(json.dumps(timing | {"readings": readings}, indent=2, ensure_ascii=False) + "\n",
+                                                           encoding="utf-8", newline="\n")
