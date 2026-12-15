@@ -155,9 +155,11 @@ def test_each_period_gets_exactly_one_draft_invoice_with_one_line_at_the_assumed
     viewer = staff(api, base, owner, "Viewer", "viewer")
     started = api.post(url, headers=owner["headers"], json={"plan_code": "sandbox-starter"})
     assert started.status_code == 201, started.text
-    # The catalogue the database holds carries the assumed prices of the migration.
-    assert [(plan["code"], plan["period_days"], plan["grants_per_period"]) for plan in api.get(path + "/plans", headers=owner["headers"]).json()] == [
-        (code, days, grants) for code, (_, days, grants, _) in sorted(PLANS.items(), key=lambda item: item[1][2])]
+    # The catalogue the database holds carries the assumed prices of the migration, and the page reads them through the catalogue
+    # route (run 117): every price is named assumed, whatever the amount.
+    assert [(plan["code"], plan["period_days"], plan["grants_per_period"], plan["price_minor"], plan["price_kind"])
+            for plan in api.get(path + "/plans", headers=owner["headers"]).json()] == [
+        (code, days, grants, price, "assumed") for code, (_, days, grants, price) in sorted(PLANS.items(), key=lambda item: item[1][2])]
     first = drafts(api, base, owner)
     assert [(invoice["number"], invoice["status"], invoice["version"], invoice["subtotal_minor"]) for invoice in first] == [(1, "draft", 1, 199000)]
     assert first[0]["tax_name"] is None and first[0]["tax_minor"] is None and first[0]["total_minor"] is None

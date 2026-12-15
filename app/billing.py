@@ -177,7 +177,10 @@ def audit(db, user, event, subscription, **details):
 @router.get("/plans")
 def list_plans(tenant_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
     staff(db, user, tenant_id)
-    return [{"code": plan.code, "name": plan.name, "period_days": plan.period_days, "grants_per_period": plan.grants_per_period}
+    # The assumed sandbox price of a plan travels with the plan (integer minor units; the kind says it is assumed) so that the
+    # page can label it; no real currency has been chosen, so nothing here names one.
+    return [{"code": plan.code, "name": plan.name, "period_days": plan.period_days, "grants_per_period": plan.grants_per_period,
+             "price_minor": plan.price_minor, "price_kind": plan.price_kind}
             for plan in db.scalars(select(BillingPlan).order_by(BillingPlan.grants_per_period))]
 
 

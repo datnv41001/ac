@@ -7,7 +7,14 @@ cannot carry either of them on what it still sees (the server answers that the s
 the editor still grants work after the cancellation; once the clock has passed the end of the period a grant is refused and the page
 shows that the subscription has ended. Every step is reached from the keyboard. Each member is offered only what the API accepts from
 their role: the editor is offered no decision on the plan or the cancellation, the viewer no action, and a client contact has nothing
-on this page. The page is checked at 1440 px, 820 px and 390 px, light and dark."""
+on this page. The page is checked at 1440 px, 820 px and 390 px, light and dark.
+
+The second journey (AD-59, part one) walks the «Hóa đơn» section: the catalogue carries the assumed price of every plan; a period
+opens with one draft invoice at that price; the owner enters a tax rate from the keyboard and issues the invoice, which then holds the
+tax in force and the totals; a second page of the owner, opened before the issuing, cannot issue it on what it still sees and is read
+again; the editor is offered no invoice section although the API lets an editor read; the viewer reads and is offered no action; a
+rate that enters into force later is written on the next invoice and leaves the first one as it was issued; an invoice is voided with a
+reason. Every moment is read and typed in UTC, the zone of the clock of the journey."""
 from datetime import datetime, timedelta, timezone
 import json
 import os
@@ -25,6 +32,12 @@ from browser_visual_checks import contrast, no_motion
 PATH = "/billing"
 WORKS = ["Write the launch announcement", "Design two banners", "Prepare the mailing after the cancellation", "Too late: after the period"]
 FIRST = re.compile(r"Kỳ 1 · Team \(sandbox\) · .+ đến .+ · 3 / 100 lượt · đã đóng")
+# The second journey (AD-59): its own names, so that nothing of the journey of AD-08 is reused or replaced.
+BILL_RATES = [("VAT của sandbox", 100, "2026-01-01T00:00", "01/01/2026 00:00"), ("VAT của sandbox (mới)", 80, "2026-02-01T00:00", "01/02/2026 00:00")]
+BILL_REASON = "Lập lại ở kỳ sau: sai mốc đóng kỳ"
+BILL_PLANS = ["Starter (sandbox) (mã sandbox-starter): 30 ngày một kỳ, 20 lượt việc mỗi kỳ · giá giả định của sandbox: 1.990,00",
+              "Team (sandbox) (mã sandbox-team): 30 ngày một kỳ, 100 lượt việc mỗi kỳ · giá giả định của sandbox: 7.990,00",
+              "Scale (sandbox) (mã sandbox-scale): 30 ngày một kỳ, 500 lượt việc mỗi kỳ · giá giả định của sandbox: 29.900,00"]
 
 
 class Clock:
@@ -42,10 +55,12 @@ class Clock:
 
 @pytest.fixture
 def clock(monkeypatch):
-    from app import billing
+    from app import billing, billing_invoicing
 
     held = Clock()
     monkeypatch.setattr(billing, "clock", held)
+    # The invoicing routes import the clock under their own name: a setting on one module does not reach the other.
+    monkeypatch.setattr(billing_invoicing, "clock", held)
     return held
 
 
@@ -266,3 +281,228 @@ def test_staff_subscribe_grant_change_and_cancel_the_subscription_through_the_pa
     assert api.post(base + PATH + "/subscription", headers=owner["headers"], json={"plan_code": "sandbox-starter"}).status_code == 409
     (out / "browser-observations.json").write_text(json.dumps(timing | {"readings": readings}, indent=2, ensure_ascii=False) + "\n",
                                                    encoding="utf-8", newline="\n")
+
+
+@pytest.mark.parametrize("api", ["sqlite"], indirect=True)
+def test_owner_enters_a_tax_rate_issues_and_voids_invoices_through_the_page(api, agency, clock, tmp_path):
+    owner, base, ((alice, a), (bob, b)) = agency
+    editor = account(api, "Editor")
+    invite_member(api, base, owner["headers"], editor["headers"], email=editor["email"], role="editor")
+    viewer = account(api, "Viewer")
+    invite_member(api, base, owner["headers"], viewer["headers"], email=viewer["email"], role="viewer")
+    out = Path(os.getenv("AMC_BILLING_SCREENSHOTS", tmp_path))
+    out.mkdir(parents=True, exist_ok=True)
+    timing = {"synthetic": True, "viewports": [[1440, 900], [820, 1000], [390, 844]], "themes": ["light", "dark"], "steps": {}}
+    readings = []
+    listed = [f"{name} · {per_mille} phần nghìn · hiệu lực từ {shown}" for name, per_mille, _, shown in BILL_RATES]
+    with local_api() as origin, sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=os.getenv("AMC_BROWSER_EXECUTABLE") or None)
+        try:
+            def open_desk(actor):
+                # The browser runs in UTC, the zone of the clock of the journey: a moment typed on the page and a moment read from
+                # it mean the same instant whatever the zone of the machine is.
+                page = browser.new_page(viewport={"width": 1440, "height": 900}, timezone_id="UTC")
+                page.goto(origin + "/?workspace=" + owner["tenant"] + "#/billing")
+                login = page.locator("#login-form")
+                login.get_by_label("Email").fill(actor["email"])
+                login.get_by_label("Mật khẩu").fill(actor["password"])
+                login.get_by_role("button").click()
+                return page
+
+            def card(page):
+                return page.locator("#billing-subscription article")
+
+            def bill(page, number):
+                return page.locator(f'#billing-invoices article[data-number="{number}"]')
+
+            def settled(page, stage):
+                # Reduced motion shortens every transition to a hundredth of a millisecond; a style read before it ends still shows
+                # the theme that was just left, and finished transitions may stay listed while the page draws no frame.
+                try:
+                    page.wait_for_function("() => !document.getAnimations().some(a => a.playState !== 'finished')", timeout=5000)
+                except Error:
+                    left = page.evaluate("""() => document.getAnimations().filter(a => a.playState !== 'finished').map(a => ({name: a.animationName || a.transitionProperty,
+                        state: a.playState, target: a.effect?.target?.tagName + '#' + a.effect?.target?.id + '.' + a.effect?.target?.className,
+                        time: String(a.currentTime)}))""")
+                    raise AssertionError(f"{stage} {page.viewport_size}: animations left in the document: {left}") from None
+
+            def sideways(page):
+                """What lies beyond the right edge of the viewport, widest first (named in the failure of the reflow check)."""
+                return page.evaluate("""() => [...document.querySelectorAll('#billing-desk *')]
+                    .filter(el => el.getBoundingClientRect().right > innerWidth + 1)
+                    .sort((a, b) => b.getBoundingClientRect().right - a.getBoundingClientRect().right).slice(0, 5)
+                    .map(el => el.tagName + '.' + el.className + ' right=' + Math.round(el.getBoundingClientRect().right))""")
+
+            def audit(page, stage):
+                """The whole page as one member has it, the invoice section included: three widths, light and dark."""
+                section = page.locator("#billing-desk")
+                for width, height in ((1440, 900), (820, 1000), (390, 844)):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.evaluate("window.scrollTo(0, 0)")
+                    for mode in ("light", "dark"):
+                        page.emulate_media(color_scheme=mode, reduced_motion="reduce")
+                        expect(page.locator("html")).to_have_attribute("data-theme", mode)
+                        settled(page, stage)
+                        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"), (stage, width, mode, sideways(page))
+                        assert section.evaluate("el => el.scrollWidth <= el.clientWidth+1"), (stage, width, mode, sideways(page))
+                        report = contrast(page, "#billing-desk", f"invoices-{stage}-{width}-{mode}")
+                        assert not report["failed"] and not report["unresolved"], report
+                        assert not no_motion(page)
+                        readings.append({"stage": stage, "viewport": [width, height], "theme": mode, "text_samples": report["checked"],
+                                         "minimum_ratio": report["minimum_ratio"], "contrast_failures": 0, "unresolved": 0, "running_motion": 0,
+                                         "reflow": True})
+                        section.screenshot(path=out / f"invoices-{stage}-{width}-{mode}.png", animations="disabled")
+
+            # 1. The catalogue carries the assumed price of every plan. Without a subscription there is nothing to invoice, and
+            #    the only action offered is to subscribe.
+            manager = open_desk(owner)
+            desk = manager.locator("#billing-desk")
+            expect(manager.locator("#billing-title")).to_be_visible()
+            expect(desk.locator("#billing-plans li")).to_have_text(BILL_PLANS)
+            expect(desk.locator("#billing-invoices")).to_contain_text("Chưa có hóa đơn và tỷ lệ thuế: tenant chưa có thuê bao.")
+            expect(desk.get_by_role("button")).to_have_text(["Đăng ký"])
+
+            # 2. The owner subscribes to Team from the keyboard: period 1 opens with one draft invoice at the assumed price, and
+            #    no rate is known yet.
+            form = desk.locator(".billing-new")
+            form.get_by_label("Gói").focus()
+            form.get_by_label("Gói").press("ArrowDown")
+            assert form.get_by_label("Gói").input_value() == "sandbox-team"
+            form.get_by_role("button", name="Đăng ký").press("Enter")
+            expect(bill(manager, 1).get_by_role("heading")).to_have_text("Hóa đơn số 1 · nháp")
+            expect(bill(manager, 1)).to_contain_text("Dòng: Team (sandbox) — kỳ 1 · 1 × 7.990,00 = 7.990,00 (giá giả định của sandbox)")
+            expect(bill(manager, 1)).to_contain_text("Tạm tính: 7.990,00")
+            expect(bill(manager, 1)).to_contain_text("Thuế: chưa ghi")
+            expect(bill(manager, 1).get_by_role("button")).to_have_text(["Phát hành"])
+            expect(desk.locator(".billing-rates")).to_contain_text("Tỷ lệ thuế của tenant (0)")
+            expect(desk.locator(".billing-rates")).to_contain_text("Chưa có tỷ lệ thuế nào")
+            held = api.get(base + PATH + "/invoices", headers=owner["headers"])
+            assert held.status_code == 200
+            first = held.json()
+            assert [(x["number"], x["status"], x["version"], x["subtotal_minor"], x["tax_minor"], x["total_minor"]) for x in first] == [(1, "draft", 1, 799000, None, None)]
+            assert [(line["label"], line["unit_amount_minor"], line["quantity"]) for x in first for line in x["lines"]] == [("Team (sandbox) — kỳ 1", 799000, 1)]
+
+            # 3. The owner enters a tax rate from the keyboard: it is listed, and the form stands empty again.
+            rate = desk.locator(".billing-rate")
+            rate.get_by_label("Tên tỷ lệ thuế").fill(BILL_RATES[0][0])
+            rate.get_by_label("Tỷ lệ phần nghìn").fill(str(BILL_RATES[0][1]))
+            rate.get_by_label("Hiệu lực từ").fill(BILL_RATES[0][2])
+            started = monotonic()
+            rate.get_by_role("button", name="Thêm tỷ lệ thuế").press("Enter")
+            expect(desk.locator(".billing-rates li")).to_have_text(listed[:1])
+            timing["steps"]["rate_to_list_ms"] = round((monotonic() - started) * 1000)
+            expect(manager.locator("#billing-notice")).to_have_text("Đã thêm tỷ lệ thuế: " + BILL_RATES[0][0] + " (" + str(BILL_RATES[0][1]) + " phần nghìn), hiệu lực từ " + BILL_RATES[0][3])
+            expect(rate.get_by_label("Tên tỷ lệ thuế")).to_have_value("")
+            expect(rate.get_by_role("button", name="Thêm tỷ lệ thuế")).to_be_focused()
+            audit(manager, "rated")
+
+            # 4. A second page of the owner, opened before the issuing, still sees the draft.
+            stale = open_desk(owner)
+            expect(bill(stale, 1).get_by_role("heading")).to_have_text("Hóa đơn số 1 · nháp")
+
+            # 5. The owner issues the invoice from the keyboard: the tax in force and the totals are written on it, and the form
+            #    to void it stands where the button was.
+            started = monotonic()
+            bill(manager, 1).get_by_role("button", name="Phát hành").press("Enter")
+            expect(bill(manager, 1).get_by_role("heading")).to_have_text("Hóa đơn số 1 · đã phát hành")
+            timing["steps"]["issue_to_list_ms"] = round((monotonic() - started) * 1000)
+            expect(bill(manager, 1)).to_contain_text("Thuế: VAT của sandbox · 100 phần nghìn · 799,00")
+            expect(bill(manager, 1)).to_contain_text("Tổng cộng: 8.789,00")
+            expect(bill(manager, 1)).to_contain_text(re.compile(r"Phát hành lúc 05/01/2026 09:00 bởi " + re.escape(owner["id"][:8])))
+            expect(bill(manager, 1).get_by_role("button")).to_have_text(["Vô hiệu"])
+            expect(manager.locator("#billing-notice")).to_have_text("Đã phát hành hóa đơn số 1: tổng cộng 8.789,00 (thuế VAT của sandbox, 100 phần nghìn)")
+            expect(bill(manager, 1).get_by_role("heading")).to_be_focused()
+            audit(manager, "issued")
+
+            # 6. The page opened before cannot issue it on what it still sees: the server refuses, and the page is read again.
+            started = monotonic()
+            bill(stale, 1).get_by_role("button", name="Phát hành").press("Enter")
+            expect(stale.locator("#billing-notice")).to_have_text("Không thực hiện được: Hóa đơn không còn ở dạng nháp")
+            expect(bill(stale, 1).get_by_role("heading")).to_have_text("Hóa đơn số 1 · đã phát hành")
+            timing["steps"]["stale_issue_to_list_ms"] = round((monotonic() - started) * 1000)
+            expect(bill(stale, 1)).to_contain_text("Tổng cộng: 8.789,00")
+            expect(bill(stale, 1).get_by_role("button")).to_have_text(["Vô hiệu"])
+            expect(bill(stale, 1).get_by_role("heading")).to_be_focused()
+            stale.close()
+
+            # 7. The editor grants work and has no invoice section, although the API lets an editor read the invoices as it lets
+            #    one read the subscription, and refuses an editor's issuing like an id that exists nowhere.
+            worker = open_desk(editor)
+            expect(card(worker)).to_contain_text("Mức dùng kỳ này: 0 / 100 lượt việc")
+            expect(worker.locator("#billing-invoices")).to_be_hidden()
+            expect(worker.locator("#billing-plans li")).to_have_text(BILL_PLANS)
+            expect(card(worker).get_by_role("button")).to_have_text(["Cấp việc"])
+            assert api.get(base + PATH + "/invoices", headers=editor["headers"]).status_code == 200
+            assert api.post(base + PATH + "/invoices/" + first[0]["id"] + "/issue", headers=editor["headers"], json={"expected_version": 1}).status_code == 404
+            # The clock passes the end of the period: the grant brings the ledger to the clock, and period 2 opens.
+            clock.forward(31)
+            card(worker).get_by_label("Việc được cấp").fill("Prepare the launch of the next period")
+            card(worker).get_by_role("button", name="Cấp việc").press("Enter")
+            expect(card(worker)).to_contain_text("Kỳ hiện tại: 2 · Team (sandbox)")
+            worker.close()
+
+            # 8. The viewer reads the rates and both invoices and is offered no action; the server refuses a viewer's writing alike.
+            reader = open_desk(viewer)
+            expect(bill(reader, 2).get_by_role("heading")).to_have_text("Hóa đơn số 2 · nháp")
+            expect(bill(reader, 1)).to_contain_text("Tổng cộng: 8.789,00")
+            expect(reader.locator(".billing-rates li")).to_have_text(listed[:1])
+            expect(reader.locator("#billing-invoices").get_by_role("button")).to_have_count(0)
+            expect(reader.locator("#billing-invoices form")).to_have_count(0)
+            audit(reader, "read")
+            reader.close()
+            assert api.post(base + PATH + "/tax-rates", headers=viewer["headers"], json={"name": "Refused", "rate_per_mille": 10, "effective_from": "2026-01-01T00:00:00Z", "request_key": "refused-viewer-rate"}).status_code == 404
+            assert api.post(base + PATH + "/invoices/" + first[0]["id"] + "/void", headers=viewer["headers"], json={"expected_version": 2, "reason": "Refused"}).status_code == 404
+
+            # 9. The owner's page learns period 2 when it next acts: a second rate, in force from February. The invoice issued in
+            #    January keeps the rate it was issued with, and the draft of period 2 has appeared.
+            rate.get_by_label("Tên tỷ lệ thuế").fill(BILL_RATES[1][0])
+            rate.get_by_label("Tỷ lệ phần nghìn").fill(str(BILL_RATES[1][1]))
+            rate.get_by_label("Hiệu lực từ").fill(BILL_RATES[1][2])
+            rate.get_by_role("button", name="Thêm tỷ lệ thuế").press("Enter")
+            expect(desk.locator(".billing-rates li")).to_have_text(listed[::-1])  # the server lists the latest rate first
+            expect(bill(manager, 2).get_by_role("heading")).to_have_text("Hóa đơn số 2 · nháp")
+            expect(bill(manager, 2)).to_contain_text("Dòng: Team (sandbox) — kỳ 2 · 1 × 7.990,00 = 7.990,00 (giá giả định của sandbox)")
+            expect(bill(manager, 1)).to_contain_text("Thuế: VAT của sandbox · 100 phần nghìn · 799,00")
+            expect(manager.locator("#billing-notice")).to_have_text("Đã thêm tỷ lệ thuế: " + BILL_RATES[1][0] + " (" + str(BILL_RATES[1][1]) + " phần nghìn), hiệu lực từ " + BILL_RATES[1][3])
+            expect(rate.get_by_role("button", name="Thêm tỷ lệ thuế")).to_be_focused()
+
+            # 10. Issued in February: the rate that entered into force in February is written on it.
+            bill(manager, 2).get_by_role("button", name="Phát hành").press("Enter")
+            expect(bill(manager, 2).get_by_role("heading")).to_have_text("Hóa đơn số 2 · đã phát hành")
+            expect(bill(manager, 2)).to_contain_text("Thuế: VAT của sandbox (mới) · 80 phần nghìn · 639,20")
+            expect(bill(manager, 2)).to_contain_text("Tổng cộng: 8.629,20")
+            expect(bill(manager, 1)).to_contain_text("Thuế: VAT của sandbox · 100 phần nghìn · 799,00")
+            expect(bill(manager, 2).get_by_role("heading")).to_be_focused()
+
+            # 11. Voided with a reason, from the keyboard: the reason stands on the invoice, which offers nothing more.
+            bill(manager, 2).get_by_label("Lý do vô hiệu").fill(BILL_REASON)
+            started = monotonic()
+            bill(manager, 2).get_by_role("button", name="Vô hiệu").press("Enter")
+            expect(bill(manager, 2).get_by_role("heading")).to_have_text("Hóa đơn số 2 · đã vô hiệu")
+            timing["steps"]["void_to_list_ms"] = round((monotonic() - started) * 1000)
+            expect(bill(manager, 2)).to_contain_text("Vô hiệu lúc 05/02/2026 09:00 · lý do: " + BILL_REASON)
+            expect(bill(manager, 2).get_by_role("button")).to_have_count(0)
+            expect(manager.locator("#billing-notice")).to_have_text("Đã vô hiệu hóa đơn số 2")
+            expect(bill(manager, 2).get_by_role("heading")).to_be_focused()
+            audit(manager, "voided")
+            timing["browser"] = browser.version
+            manager.close()
+        finally:
+            browser.close()
+    # What the server holds after the journey: two invoices, two rates, the prices through the catalogue, and no way in for a
+    # client contact.
+    body = api.get(base + PATH + "/invoices", headers=owner["headers"]).json()
+    assert [(x["number"], x["status"], x["version"], x["subtotal_minor"]) for x in body] == [(2, "void", 3, 799000), (1, "open", 2, 799000)]
+    one, two = body[1], body[0]
+    assert (one["tax_name"], one["tax_rate_per_mille"], one["tax_minor"], one["total_minor"], one["void_reason"]) == (BILL_RATES[0][0], 100, 79900, 878900, None)
+    assert (two["tax_name"], two["tax_rate_per_mille"], two["tax_minor"], two["total_minor"], two["void_reason"]) == (BILL_RATES[1][0], 80, 63920, 862920, BILL_REASON)
+    assert [(line["label"], line["unit_amount_minor"], line["quantity"]) for x in body for line in x["lines"]] == [("Team (sandbox) — kỳ 2", 799000, 1), ("Team (sandbox) — kỳ 1", 799000, 1)]
+    assert [(x["name"], x["rate_per_mille"]) for x in api.get(base + PATH + "/tax-rates", headers=owner["headers"]).json()] == [(name, per_mille) for name, per_mille, _, _ in BILL_RATES][::-1]  # latest first
+    assert [(x["code"], x["price_minor"], x["price_kind"]) for x in api.get(base + PATH + "/plans", headers=owner["headers"]).json()] == [
+        ("sandbox-starter", 199000, "assumed"), ("sandbox-team", 799000, "assumed"), ("sandbox-scale", 2990000, "assumed")]
+    assert api.get(base + PATH + "/invoices", headers=viewer["headers"]).status_code == 200
+    for contact in (alice, bob):
+        assert api.get(base + PATH + "/invoices", headers=contact["headers"]).status_code == 404
+        assert api.get(base + PATH + "/tax-rates", headers=contact["headers"]).status_code == 404
+    (out / "browser-observations-invoices.json").write_text(json.dumps(timing | {"readings": readings}, indent=2, ensure_ascii=False) + "\n",
+                                                            encoding="utf-8", newline="\n")
