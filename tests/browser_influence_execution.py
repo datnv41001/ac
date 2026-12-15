@@ -852,6 +852,8 @@ RECEIPT_FILE = b"synthetic receipt: analytics export of the first post, 12 Novem
 RECEIPT_SHA = hashlib.sha256(RECEIPT_FILE).hexdigest()
 GAIN_FIGURES = {"Tiếp cận": "12500", "Lượt xem": "30400", "Tương tác": "1800", "Chia sẻ lại": "240"}
 OTHER_GAIN = {"Tiếp cận": "8000", "Lượt xem": "15000", "Tương tác": "900", "Chia sẻ lại": "75"}
+AGAIN_GAIN = {"Tiếp cận": "6000", "Lượt xem": "11000", "Tương tác": "700", "Chia sẻ lại": "60"}
+WITHDRAW_REASON = "Số liệu của bài đăng này gõ nhầm từ báo cáo của tháng khác"
 
 
 @pytest.mark.parametrize("api", ["sqlite"], indirect=True)
@@ -859,7 +861,8 @@ def test_staff_declare_outcomes_and_reconcile_one_with_a_receipt_from_the_page(a
     """A staff member declares what two posts reached, about two prospects, with the source of the figures and its date; the totals
     are the server's. A receipt file chosen on the page gives the digest that reconciles one outcome once; a second page that still
     shows the declared outcome is refused and reads it again. The contact of the client reads the figures and the digest of the
-    receipt after a reload, and is offered no form and no button."""
+    receipt after a reload, and is offered no form and no button. An outcome recorded wrong is withdrawn with a reason from the
+    keyboard; a second page that still shows it declared is refused and reads it again; the outcome is declared again."""
     owner, base, ((alice, a), (bob, b)) = agency
     editor = account(api, "Editor")
     invite_member(api, base, owner["headers"], editor["headers"], email=editor["email"], role="editor")
@@ -910,6 +913,13 @@ def test_staff_declare_outcomes_and_reconcile_one_with_a_receipt_from_the_page(a
                 """A receipt file chosen on the block: the page writes the digest of the file into the field of the digest."""
                 block.locator("form.influence-reconcile input[type=file]").set_input_files({"name": "receipt.txt", "mimeType": "text/plain", "buffer": RECEIPT_FILE})
                 expect(block.get_by_label("Mã biên lai")).to_have_value(RECEIPT_SHA)
+
+            def open_undo(block):
+                """Open the withdraw part of a block from the keyboard; one that is already open stays open."""
+                if not block.locator(".influence-outcome-withdraw").evaluate("el => el.open"):
+                    block.locator(".influence-outcome-withdraw summary").focus()
+                    block.locator(".influence-outcome-withdraw summary").press("Enter")
+                expect(block.locator(".influence-outcome-withdraw")).to_have_attribute("open", "")
 
             # 1. A staff member declares what a post reached, about a prospect, with the source of the figures and its date.
             worker = open_desk(editor)
@@ -982,23 +992,75 @@ def test_staff_declare_outcomes_and_reconcile_one_with_a_receipt_from_the_page(a
             expect(journey.card_of(worker).locator(".influence-outcome-totals")).to_contain_text(
                 "Đã khai, chưa đối soát: 1 kết quả · tiếp cận 8.000, lượt xem 15.000, tương tác 900, chia sẻ lại 75")
             audit(worker, lan, "outcome-reconciled")
+            # The reconciled outcome takes no change: it offers no withdraw part.
+            expect(lan.locator(".influence-outcome-withdraw")).to_have_count(0)
+
+            # 7. The second outcome, recorded wrong, is withdrawn with a reason from the keyboard: the card reads «Đã rút lại»
+            #    with the reason, offers no button, and the declared total falls to nothing.
+            expect(quan.locator(".influence-outcome-withdraw")).to_have_count(1)
+            open_undo(quan)
+            quan.get_by_label("Lý do rút lại").fill(WITHDRAW_REASON)
+            started = monotonic()
+            quan.locator("form.influence-withdraw button").press("Enter")
+            expect(quan.locator("h5")).to_have_text("Ứng viên: " + SECOND + " · Đã rút lại")
+            timing["steps"]["withdraw_to_card_ms"] = round((monotonic() - started) * 1000)
+            expect(quan).to_contain_text("Lý do: " + WITHDRAW_REASON)
+            expect(quan).to_contain_text("bởi " + editor["id"][:8])
+            expect(quan).to_contain_text("Phiên bản: 2 ·")
+            expect(quan.get_by_role("button")).to_have_count(0)
+            expect(worker.locator("#influence-notice")).to_have_text("Đã rút lại kết quả đo: Ứng viên: " + SECOND)
+            expect(quan.locator("h5")).to_be_focused()
+            expect(journey.card_of(worker).locator(".influence-outcome-totals")).to_contain_text(
+                "Đã khai, chưa đối soát: 0 kết quả · tiếp cận 0, lượt xem 0, tương tác 0, chia sẻ lại 0")
+            audit(worker, quan, "outcome-withdrawn")
+
+            # 8. The second page still offers the withdrawal of the first version: it is refused and the outcome is read again.
+            old = named(other, "Ứng viên: " + SECOND)
+            open_undo(old)
+            old.get_by_label("Lý do rút lại").fill("Lý do của trang còn giữ phiên bản cũ")
+            started = monotonic()
+            old.locator("form.influence-withdraw button").press("Enter")
+            expect(other.locator("#influence-notice")).to_contain_text("already withdrawn")
+            expect(old.locator("h5")).to_have_text("Ứng viên: " + SECOND + " · Đã rút lại")
+            timing["steps"]["stale_withdraw_to_card_ms"] = round((monotonic() - started) * 1000)
+            expect(old).to_contain_text("Phiên bản: 2 ·")
+            expect(old.get_by_role("button")).to_have_count(0)
+            expect(old.locator("h5")).to_be_focused()
+
+            # 9. The outcome is declared again about the same prospect: three cards — declared, reconciled and withdrawn.
+            declare(form, minh_quan["id"], AGAIN_GAIN)
+            form.get_by_role("button", name="Ghi kết quả đo").press("Enter")
+            expect(held(worker)).to_have_count(3)
+            again = worker.locator('.influence-outcome[data-status="declared"]')
+            expect(again).to_have_count(1)
+            expect(again.locator("h5")).to_have_text("Ứng viên: " + SECOND + " · Đã khai, chưa đối soát")
+            expect(again).to_contain_text("Phiên bản: 1 ·")
+            expect(worker.locator("#influence-notice")).to_have_text("Đã ghi kết quả đo: Ứng viên: " + SECOND)
+            expect(form.get_by_role("button", name="Ghi kết quả đo")).to_be_focused()
+            expect(journey.card_of(worker).locator(".influence-outcome-totals")).to_contain_text(
+                "Đã khai, chưa đối soát: 1 kết quả · tiếp cận 6.000, lượt xem 11.000, tương tác 700, chia sẻ lại 60")
             worker.close()
             other.close()
 
-            # 7. The contact of the client reads the figures, the totals and the digest of the receipt after a reload, and is
-            #    offered neither a form nor a button.
+            # 10. The contact of the client reads the figures, the totals, the digest of the receipt and the withdrawn card after
+            #     a reload, and is offered neither a form nor a button.
             reader = open_desk(alice)
             journey.open_panel(reader)
-            expect(held(reader)).to_have_count(2)
+            expect(held(reader)).to_have_count(3)
             seen = named(reader, "Ứng viên: " + NAME)
             expect(seen.locator("h5")).to_have_text("Ứng viên: " + NAME + " · Đã đối soát")
             expect(seen).to_contain_text("Mã biên lai: " + RECEIPT_SHA)
+            pulled = reader.locator('.influence-outcome[data-status="withdrawn"]')
+            expect(pulled).to_have_count(1)
+            expect(pulled.locator("h5")).to_have_text("Ứng viên: " + SECOND + " · Đã rút lại")
+            expect(pulled).to_contain_text("Lý do: " + WITHDRAW_REASON)
             expect(journey.card_of(reader).locator(".influence-outcome-totals")).to_contain_text("Đã đối soát: 1 kết quả")
+            expect(journey.card_of(reader).locator(".influence-outcome-totals")).to_contain_text("Đã khai, chưa đối soát: 1 kết quả")
             expect(journey.card_of(reader).locator(".influence-outcomes form")).to_have_count(0)
             expect(journey.card_of(reader).locator(".influence-outcomes button")).to_have_count(0)
             reader.close()
 
-            # 8. The contact of the other client reads neither the brief nor its outcomes.
+            # 11. The contact of the other client reads neither the brief nor its outcomes.
             stranger = open_desk(bob)
             expect(stranger.locator("#influence-list article")).to_have_count(0)
             expect(stranger.locator("#influence-list")).not_to_contain_text(GAIN_BRIEF)
@@ -1009,8 +1071,11 @@ def test_staff_declare_outcomes_and_reconcile_one_with_a_receipt_from_the_page(a
             browser.close()
     listed = api.get(place + "/outcomes", headers=owner["headers"])
     assert listed.status_code == 200
-    assert sorted(o["prospect_id"] for o in listed.json()) == sorted([lan_anh["id"], minh_quan["id"]])
-    assert {(o["status"], o["version"], o["reach"], o["receipt_digest"]) for o in listed.json()} == {("reconciled", 2, 12500, RECEIPT_SHA), ("declared", 1, 8000, None)}
+    assert sorted(o["prospect_id"] for o in listed.json()) == sorted([lan_anh["id"], minh_quan["id"], minh_quan["id"]])
+    states = {(o["status"], o["version"], o["reach"], o["receipt_digest"]) for o in listed.json()}
+    assert states == {("reconciled", 2, 12500, RECEIPT_SHA), ("withdrawn", 2, 8000, None), ("declared", 1, 6000, None)}, states
+    withdrawn = next(o for o in listed.json() if o["status"] == "withdrawn")
+    assert (withdrawn["withdraw_reason"], withdrawn["withdrawn_by"]) == (WITHDRAW_REASON, editor["id"])
     summary = api.get(place + "/outcomes/summary", headers=owner["headers"]).json()
-    assert (summary["reconciled"]["count"], summary["reconciled"]["reach"], summary["declared"]["count"], summary["declared"]["reach"]) == (1, 12500, 1, 8000)
+    assert (summary["reconciled"]["count"], summary["reconciled"]["reach"], summary["declared"]["count"], summary["declared"]["reach"]) == (1, 12500, 1, 6000)
     (out / "browser-observations-outcomes.json").write_text(json.dumps(timing | {"readings": readings}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")

@@ -643,7 +643,8 @@ function createInfluenceDesk(api) {
   /* Part five (AD-60): the outcomes of the brief. A staff member declares what a post reached, about one prospect or one draft, with
      the source of the figures and its date; a declared outcome is reconciled once with the digest of its receipt. The digest of a
      receipt file chosen here is computed by the browser: the file is not sent, only its digest. The totals are the server's, computed
-     when they are read. A declared outcome takes no change on this page yet: withdrawing one comes with the next version of the line. */
+     when they are read. A declared outcome that was recorded wrong is withdrawn by staff with a reason (then declared again);
+     a reconciled or a withdrawn outcome takes no change. */
   const subjectName=(id,found,written)=>{const p=found.find(p=>p.id===id);if(p)return 'Ứng viên: '+p.name;const d=written.find(d=>d.id===id);return d ? 'Bản thảo: '+d.title : 'mã '+(id || '').slice(0,8);};
   const day=value=>{const [y,m,d]=value.split('-');return d+'/'+m+'/'+y;};
   const amount=value=>new Intl.NumberFormat('vi-VN').format(value);
@@ -661,7 +662,7 @@ function createInfluenceDesk(api) {
     const origin=input(local,'Nguồn số liệu','text');origin.maxLength=160;
     const dated=input(local,'Ngày của nguồn','date');
     const button=node(local,'button','Ghi kết quả đo');button.type='submit';
-    node(parent,'p','Nguồn số liệu không được cũ hơn ngày đăng. Một kết quả đã ghi chưa rút lại được ở phiên bản này của trang.','influence-draft-meta');
+    node(parent,'p','Nguồn số liệu không được cũ hơn ngày đăng. Một kết quả đã khai sai thì rút lại rồi ghi kết quả mới; kết quả đã đối soát không rút lại được.','influence-draft-meta');
     let request='';
     local.oninput=()=>{if(!request)request=crypto.randomUUID();};
     local.onsubmit=async event=>{
@@ -680,11 +681,12 @@ function createInfluenceDesk(api) {
   function outcomeCard(ledger,brief,o,found,written) {
     const block=node(ledger,'article',null,'influence-outcome');block.dataset.id=o.id;block.dataset.status=o.status;
     const place=root()+'/'+encodeURIComponent(brief.id)+'/outcomes/'+encodeURIComponent(o.id), about=subjectName(o.prospect_id || o.draft_id,found,written);
-    const head=node(block,'h5',about+' · '+(o.status==='reconciled' ? 'Đã đối soát' : 'Đã khai, chưa đối soát'));head.tabIndex=-1;
+    const head=node(block,'h5',about+' · '+(o.status==='reconciled' ? 'Đã đối soát' : o.status==='withdrawn' ? 'Đã rút lại' : 'Đã khai, chưa đối soát'));head.tabIndex=-1;
     node(block,'p','Bài đăng: '+o.post_address+' · Ngày đăng: '+day(o.posted_on));
     node(block,'p','Tiếp cận: '+amount(o.reach)+' · Lượt xem: '+amount(o.views)+' · Tương tác: '+amount(o.interactions)+' · Chia sẻ lại: '+amount(o.reposts));
     node(block,'p','Nguồn số liệu: '+o.source+' · Ngày của nguồn: '+day(o.source_date));
     if(o.status==='reconciled')node(block,'p','Đối soát lúc '+when(o.reconciled_at)+' bởi '+who(o.reconciled_by)+' · Mã biên lai: '+o.receipt_digest,'influence-draft-digest');
+    if(o.status==='withdrawn')node(block,'p','Rút lại lúc '+when(o.withdrawn_at)+' bởi '+who(o.withdrawn_by)+' · Lý do: '+o.withdraw_reason,'influence-outcome-withdrawn');
     node(block,'p','Phiên bản: '+o.version+' · Ghi lúc '+when(o.created_at)+' bởi '+who(o.author_id)+' · sửa lần cuối '+when(o.updated_at),'influence-draft-meta');
     if(mayWrite() && o.status==='declared'){
       const actions=node(block,'div',null,'influence-actions');
@@ -707,6 +709,18 @@ function createInfluenceDesk(api) {
         event.preventDefault();
         if(!local.reportValidity())return;
         await sendRun(brief,o,save,()=>api(place+'/receipt','PUT',{receipt_digest:code.value.trim().toLowerCase(),expected_version:o.version}),'Đã đối soát kết quả đo: '+about);
+      };
+      /* A declared outcome recorded wrong is never edited: staff withdraw it with a reason, from the version the page read, and
+         declare the outcome again. A reconciled or a withdrawn outcome offers nothing here. */
+      const undo=node(actions,'details',null,'influence-outcome-withdraw');
+      node(undo,'summary','Rút lại kết quả đo');
+      const take=node(undo,'form',null,'influence-withdraw');
+      const reason=input(take,'Lý do rút lại','textarea');reason.maxLength=240;
+      const pull=node(take,'button','Rút lại');pull.type='submit';
+      take.onsubmit=async event=>{
+        event.preventDefault();
+        if(!take.reportValidity())return;
+        await sendRun(brief,o,pull,()=>api(place+'/withdraw','PUT',{reason:reason.value.trim(),expected_version:o.version}),'Đã rút lại kết quả đo: '+about);
       };
     }
   }
