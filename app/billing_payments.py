@@ -386,12 +386,6 @@ def write_run(db, tenant_id, answer, user, now):
         if attempt.state != "scheduled":
             # An attempt this run stopped already (its invoice was paid by an earlier attempt) is not run again.
             continue
-        if attempt.state != "scheduled":
-            # An attempt this run stopped already (its invoice was paid by an earlier attempt) is not run again.
-            continue
-        if attempt.state != "scheduled":
-            # An attempt this run stopped already (its invoice was paid by an earlier attempt) is not run again.
-            continue
         invoice = db.scalar(select(BillingInvoice).where(BillingInvoice.tenant_id == tenant_id, BillingInvoice.id == attempt.invoice_id))
         if invoice.status != "open":
             attempt.state, attempt.decided_at = "stopped", now
