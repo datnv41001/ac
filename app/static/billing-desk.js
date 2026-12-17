@@ -15,7 +15,9 @@
    grants work, «Chưa trả» does not until it pays again). The moments of these sections are written in UTC with the zone
    named, and the amounts in minor units without a currency. An administrator and the owner write, a viewer reads, an
    editor is not shown any of them; the invoice card learns the state «đã trả» and the subscription card the states
-   «Đang nợ» and «Chưa trả».
+   «Đang nợ» and «Chưa trả». The row of a request for a refund and its line under the payment carry the note a decider wrote
+   with the decision, as text — in the row after the reference of the recording, in the line at its end; a decision without
+   a note says nothing about one.
    When the server refuses because the page is out of date, the page is read again before
    anything else is offered. Every text is written with textContent. */
 function createBillingDesk(api) {
@@ -41,6 +43,8 @@ function createBillingDesk(api) {
   const moment=value=>{const d=new Date(value),pad=n=>String(n).padStart(2,'0');return pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()+' '+pad(d.getHours())+':'+pad(d.getMinutes());};
   /* A moment of the sections of part three is written in UTC with the zone named: the server holds UTC and the sandbox quotes it as it is. */
   const momentUTC=value=>{const d=new Date(value),pad=n=>String(n).padStart(2,'0');return pad(d.getUTCDate())+'/'+pad(d.getUTCMonth()+1)+'/'+d.getUTCFullYear()+' '+pad(d.getUTCHours())+':'+pad(d.getUTCMinutes())+' UTC';};
+  /* The note a decider wrote with the decision of a request for a refund: as text; nothing when none was written. */
+  const decisionNote=r=>r.decision_note ? ' · ghi chú của quyết định: '+r.decision_note : '';
   const refused=e=>'Không thực hiện được: '+e.message;
   const decides=()=>deciders.includes(role);
   const reads=()=>readers.includes(role);
@@ -583,7 +587,7 @@ function createBillingDesk(api) {
         if(x.status==='succeeded' && x.refunds && x.refunds.length){
           const inner=node(li,'ul');
           for(const r of x.refunds)node(inner,'li','Hoàn tiền '+money(r.amount_minor)+' · '+refundStates[r.status]+' · '+r.reason
-            +(r.record_reference ? ' · mã tham chiếu '+r.record_reference : ''));
+            +(r.record_reference ? ' · mã tham chiếu '+r.record_reference : '')+decisionNote(r));
         }
       }
     }
@@ -645,7 +649,7 @@ function createBillingDesk(api) {
   function refundRow(list,r,payment) {
     const li=node(list,'li','Hoàn tiền '+money(r.amount_minor)+' cho lần thanh toán của hóa đơn '+numberOf(payment.invoice_id)
       +' · '+r.reason+' · '+refundStates[r.status]
-      +(r.record_reference ? ' · mã tham chiếu '+r.record_reference : '')
+      +(r.record_reference ? ' · mã tham chiếu '+r.record_reference : '')+decisionNote(r)
       +(r.decided_at ? ' · xét lúc '+momentUTC(r.decided_at)+' bởi '+who(r.decided_by) : '')
       +(r.recorded_at ? ' · ghi lúc '+momentUTC(r.recorded_at) : ''));
     if(!decides())return;

@@ -34,6 +34,13 @@ records the reference, which opens the invoice again; a payment above what the i
 page is read again before the server's message stands; the viewer reads the three new sections and is offered no action
 there, the editor is offered none of them, and a client contact has no way in; every amount and moment is read from what
 the API returned and from the clock of the journey, in UTC, the zone the browser runs in.
+The fifth journey (AD-59, the note of a decision) walks what the lists of the refunds say about a decision: the owner
+approves one request with a note, rejects another with a note that carries markup and a run of characters no line can
+break by itself, and approves a third without any note; the row of the request and its line under the payment carry the
+note of a decided request exactly as it was written — as text, never as markup — and say nothing about a note when the
+decider wrote none; after each decision from the keyboard the focus stands on the heading of the refunds, where the note
+is read next; the viewer reads the three rows and is offered no action, the editor is offered none of the sections, and a
+client contact has no way in; the page is checked at 1440 px, 820 px and 390 px, light and dark.
 """
 from datetime import datetime, timedelta, timezone
 import json
@@ -1194,3 +1201,232 @@ def test_owner_pays_fails_runs_dunning_and_refunds_through_the_page(api, agency,
     assert dunning_final["policy"] == {"retry_days": days, "version": 0}
     (out / "browser-observations-payments.json").write_text(json.dumps(timing | {"readings": readings}, indent=2, ensure_ascii=False) + "\n",
                                                            encoding="utf-8", newline="\n")
+
+
+@pytest.mark.parametrize("api", ["sqlite"], indirect=True)
+def test_owner_reads_the_note_of_a_refund_decision_through_the_page(api, agency, pay_clock, tmp_path):
+    """The lists of the refunds carry the note a decider wrote with the decision: as text, after the state, and only when one
+    was written."""
+    owner, base, ((alice, a), (bob, b)) = agency
+    editor = account(api, "Editor")
+    invite_member(api, base, owner["headers"], editor["headers"], email=editor["email"], role="editor")
+    viewer = account(api, "Viewer")
+    invite_member(api, base, owner["headers"], viewer["headers"], email=viewer["email"], role="viewer")
+    out = Path(os.getenv("AMC_BILLING_SCREENSHOTS", tmp_path))
+    out.mkdir(parents=True, exist_ok=True)
+    timing = {"synthetic": True, "viewports": [[1440, 900], [820, 1000], [390, 844]], "themes": ["light", "dark"], "steps": {}}
+    readings = []
+    # The names of this journey: a note that reads as a sentence, and one that carries markup and a run no line can break by
+    # itself; the words the page writes before a note; and three reasons that tell the requests apart.
+    sentence = "Đúng quy trình hoàn của sandbox: khách đã báo trước ngày chốt"
+    markup = '<b>ghi chú</b> & "nghiệp vụ" của sandbox · mã-' + "x" * 48
+    lead = " · ghi chú của quyết định: "
+    first_reason, second_reason, third_reason = ("Khách hủy phần việc đã chốt của kỳ này", "Nhầm số tiền trong lần ghi của sandbox",
+                                                 "Sandbox ghi lại lần thứ ba")
+
+    with local_api() as origin, sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=os.getenv("AMC_BROWSER_EXECUTABLE") or None)
+        try:
+            def open_desk(actor):
+                # The browser runs in UTC, the zone of the clock of the journey: a moment read from the page means the same
+                # instant whatever the zone of the machine is.
+                page = browser.new_page(viewport={"width": 1440, "height": 900}, timezone_id="UTC")
+                page.goto(origin + "/?workspace=" + owner["tenant"] + "#/billing")
+                login = page.locator("#login-form")
+                login.get_by_label("Email").fill(actor["email"])
+                login.get_by_label("Mật khẩu").fill(actor["password"])
+                login.get_by_role("button").click()
+                return page
+
+            def bill(page, number):
+                return page.locator(f'#billing-invoices article[data-number="{number}"]')
+
+            def refunds(page):
+                """The requests for a refund as the section lists them."""
+                return page.locator(".billing-refunds-list > ul > li")
+
+            def under(page, reason):
+                """The line of one request under its payment, in the list of the payments."""
+                return page.locator(".billing-payments-list ul ul > li").filter(has_text=reason)
+
+            def money(minor):
+                """The way the page writes an amount of minor units: «1.990,00»."""
+                digits = str(minor).zfill(3)
+                head = digits.lstrip("-")[:-2]
+                return ("-" if minor < 0 else "") + re.sub(r"\B(?=(\d{3})+(?!\d))", ".", head) + "," + digits[-2:]
+
+            def settled(page, stage):
+                # Reduced motion shortens every transition to a hundredth of a millisecond; a style read before it ends still shows
+                # the theme that was just left, and finished transitions may stay listed while the page draws no frame.
+                try:
+                    page.wait_for_function("() => !document.getAnimations().some(a => a.playState !== 'finished')", timeout=5000)
+                except Error:
+                    left = page.evaluate("""() => document.getAnimations().filter(a => a.playState !== 'finished').map(a => ({name: a.animationName || a.transitionProperty,
+                        state: a.playState, target: a.effect?.target?.tagName + '#' + a.effect?.target?.id + '.' + a.effect?.target?.className,
+                        time: String(a.currentTime)}))""")
+                    raise AssertionError(f"{stage} {page.viewport_size}: animations left in the document: {left}") from None
+
+            def sideways(page):
+                """What lies beyond the right edge of the viewport, widest first (named in the failure of the reflow check)."""
+                return page.evaluate("""() => [...document.querySelectorAll('#billing-desk *')]
+                    .filter(el => el.getBoundingClientRect().right > innerWidth + 1)
+                    .sort((a, b) => b.getBoundingClientRect().right - a.getBoundingClientRect().right).slice(0, 5)
+                    .map(el => el.tagName + '.' + el.className + ' right=' + Math.round(el.getBoundingClientRect().right))""")
+
+            def audit(page, stage):
+                """The whole page as one member has it, the notes in their rows included: three widths, light and dark."""
+                section = page.locator("#billing-desk")
+                for width, height in ((1440, 900), (820, 1000), (390, 844)):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.evaluate("window.scrollTo(0, 0)")
+                    for mode in ("light", "dark"):
+                        page.emulate_media(color_scheme=mode, reduced_motion="reduce")
+                        expect(page.locator("html")).to_have_attribute("data-theme", mode)
+                        settled(page, stage)
+                        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"), (stage, width, mode, sideways(page))
+                        assert section.evaluate("el => el.scrollWidth <= el.clientWidth+1"), (stage, width, mode, sideways(page))
+                        report = contrast(page, "#billing-desk", f"note-{stage}-{width}-{mode}")
+                        assert not report["failed"] and not report["unresolved"], report
+                        assert not no_motion(page)
+                        readings.append({"stage": stage, "viewport": [width, height], "theme": mode, "text_samples": report["checked"],
+                                         "minimum_ratio": report["minimum_ratio"], "contrast_failures": 0, "unresolved": 0, "running_motion": 0,
+                                         "reflow": True})
+                        section.screenshot(path=out / f"note-{stage}-{width}-{mode}.png", animations="disabled")
+
+            def held(payment):
+                """The payment as the server holds it now, its requests for a refund included."""
+                (found,) = [x for x in api.get(base + PATH + "/payments", headers=owner["headers"]).json()["payments"] if x["id"] == payment["id"]]
+                return found
+
+            def rest(payment):
+                """What the page still offers to refund of a payment: its success less the refunds approved or recorded."""
+                return payment["amount_minor"] - sum(r["amount_minor"] for r in payment["refunds"] if r["status"] in ("approved", "recorded"))
+
+            def payment(amount, note):
+                """One assumed payment of the open invoice with the outcome «Thành công», from the keyboard; the page then lists it."""
+                count = desk.locator(".billing-payments-list > ul > li").count()
+                form = desk.locator(".billing-payment")
+                form.get_by_label("Hóa đơn").select_option(one["id"])
+                form.get_by_label("Số tiền").fill(str(amount))
+                form.get_by_label("Kết quả giả định").select_option("succeeded")
+                form.get_by_label("Ghi chú").fill(note)
+                form.get_by_role("button", name="Ghi một lần thanh toán giả định").press("Enter")
+                expect(desk.locator(".billing-payments-list > ul > li")).to_have_count(count + 1)
+                (written,) = [x for x in api.get(base + PATH + "/payments", headers=owner["headers"]).json()["payments"] if x["note"] == note]
+                return written
+
+            def ask(payment, amount, reason):
+                """One request for a refund of a payment, from the keyboard; the form is found by what the page says is left of
+                the payment."""
+                count = refunds(manager).count()
+                form = desk.locator(".billing-refund-ask").filter(has_text="còn được hoàn " + money(rest(payment)))
+                expect(form).to_have_count(1)
+                form.get_by_label("Số tiền").fill(str(amount))
+                form.get_by_label("Lý do").fill(reason)
+                form.get_by_role("button", name="Xin hoàn tiền").press("Enter")
+                expect(refunds(manager)).to_have_count(count + 1)
+
+            def decide(reason, button, note, step):
+                """One decision on a request, from the keyboard. The action is gone with the request decided, so the focus stands
+                on the heading of the refunds, where the note is read next; the row carries the note when one was written and
+                says nothing about a note otherwise."""
+                row = refunds(manager).filter(has_text=reason)
+                expect(row).to_have_count(1)
+                row.get_by_label("Ghi chú duyệt").fill(note)
+                started = monotonic()
+                row.get_by_role("button", name=button).press("Enter")
+                expect(manager.locator(":focus")).to_have_attribute("id", "billing-refunds-title")
+                if note:
+                    expect(row).to_contain_text(lead + note)
+                else:
+                    expect(row).not_to_contain_text(lead)
+                timing["steps"][step] = round((monotonic() - started) * 1000)
+
+            # 1. The owner opens the desk, subscribes to Starter and issues the invoice of the first period from the keyboard.
+            manager = open_desk(owner)
+            desk = manager.locator("#billing-desk")
+            desk.locator(".billing-new").get_by_role("button", name="Đăng ký").press("Enter")
+            expect(bill(manager, 1).get_by_role("heading")).to_have_text("Hóa đơn số 1 · nháp")
+            bill(manager, 1).get_by_role("button", name="Phát hành").press("Enter")
+            expect(bill(manager, 1).get_by_role("heading")).to_have_text("Hóa đơn số 1 · đã phát hành")
+            (one,) = [x for x in api.get(base + PATH + "/invoices", headers=owner["headers"]).json() if x["number"] == 1]
+            total = one["total_minor"]  # every expected amount comes from what the API returned
+            third = total // 3
+            expect(desk.locator(".billing-refunds-list")).to_contain_text("Chưa có yêu cầu hoàn tiền nào.")
+
+            # 2. One payment of the whole invoice. The owner asks a third of it back and approves the request with a note: the
+            #    row of the request and its line under the payment carry the note, and the focus stands on the heading of the
+            #    refunds. The owner then records the reference, and the invoice is open again.
+            settled_pay = payment(total, "Đợt thanh toán đầu của sandbox")
+            ask(settled_pay, third, first_reason)
+            decide(first_reason, "Duyệt", sentence, "decide_to_note_ms")
+            # Under the payment the line goes: the state, the reason, then the note.
+            expect(under(manager, first_reason)).to_contain_text("đã duyệt · " + first_reason + lead + sentence)
+            recording = refunds(manager).filter(has_text=first_reason)
+            recording.get_by_label("Mã tham chiếu").fill("refund-" + settled_pay["id"][:8])
+            recording.get_by_role("button", name="Ghi đã hoàn tiền").press("Enter")
+            expect(bill(manager, 1)).to_contain_text("Hóa đơn số 1 · đã phát hành")
+            # In the row the note stands between the reference of the recording and the moment of the decision, so that a state
+            # and its reference stay next to each other; under the payment the note closes the line.
+            expect(recording).to_contain_text("đã ghi · mã tham chiếu refund-" + settled_pay["id"][:8] + lead + sentence)
+            expect(under(manager, first_reason)).to_contain_text("đã ghi · " + first_reason + " · mã tham chiếu refund-" + settled_pay["id"][:8] + lead + sentence)
+
+            # 3. The invoice is open again for what was refunded: what it still owes stands in the credit ledger, the way the page
+            #    reads it; a second payment of that pays it. The owner asks that second payment back and rejects the request with
+            #    a note that carries markup and a run of characters no line can break by itself: the note stands as it was written,
+            #    as text — the row of a rejected request holds no element.
+            (owed,) = [x for x in api.get(base + PATH + "/credits", headers=owner["headers"]).json()["invoices"] if x["number"] == 1]
+            assert owed["due_minor"] == third
+            second_pay = payment(owed["due_minor"], "Đợt thanh toán sau hoàn của sandbox")
+            ask(second_pay, second_pay["amount_minor"], second_reason)
+            decide(second_reason, "Từ chối", markup, "reject_to_note_ms")
+            expect(under(manager, second_reason)).to_contain_text("đã từ chối · " + second_reason + lead + markup)
+            assert refunds(manager).filter(has_text=second_reason).locator("*").count() == 0
+
+            # 4. A third request, on what is left of the first payment, is approved without any note: its row and its line under
+            #    the payment say the state and go on with what comes next, without a word about a note.
+            left = held(settled_pay)
+            ask(left, rest(left), third_reason)
+            decide(third_reason, "Duyệt", "", "decide_to_row_ms")
+            expect(under(manager, third_reason)).to_contain_text("đã duyệt · " + third_reason)
+            expect(under(manager, third_reason)).not_to_contain_text(lead)
+            expect(refunds(manager)).to_have_count(3)
+            audit(manager, "decided")
+
+            # 5. The viewer reads the three rows and the lines under the payments, notes included, and is offered no action; a
+            #    client contact has no way in.
+            reader = open_desk(viewer)
+            rdesk = reader.locator("#billing-desk")
+            for box in ("#billing-payments", "#billing-refunds", "#billing-dunning"):
+                expect(rdesk.locator(box)).to_be_visible()
+                expect(rdesk.locator(box).get_by_role("button")).to_have_count(0)
+                expect(rdesk.locator(box).locator("form")).to_have_count(0)
+            expect(refunds(reader).filter(has_text=first_reason)).to_contain_text("đã ghi · mã tham chiếu refund-" + settled_pay["id"][:8] + lead + sentence)
+            expect(refunds(reader).filter(has_text=second_reason)).to_contain_text("đã từ chối" + lead + markup)
+            expect(refunds(reader).filter(has_text=second_reason).locator("*")).to_have_count(0)
+            expect(refunds(reader).filter(has_text=third_reason)).not_to_contain_text(lead)
+            expect(under(reader, second_reason)).to_contain_text("đã từ chối · " + second_reason + lead + markup)
+            audit(reader, "read")
+            reader.close()
+            for contact in (alice, bob):
+                assert api.get(base + PATH + "/payments", headers=contact["headers"]).status_code == 404
+
+            # 6. The editor reads on the API as a reader may, but is offered none of the three sections on the page.
+            assert api.get(base + PATH + "/payments", headers=editor["headers"]).status_code == 200
+            worker = open_desk(editor)
+            for box in ("#billing-payments", "#billing-refunds", "#billing-dunning"):
+                expect(worker.locator(box)).to_be_hidden()
+            worker.close()
+            timing["browser"] = browser.version
+            manager.close()
+        finally:
+            browser.close()
+    # What the server holds after the journey: the invoice is paid by the second payment, the first request is recorded with
+    # its note, the second is rejected with its note, the third is approved without one.
+    (final,) = [x for x in api.get(base + PATH + "/invoices", headers=owner["headers"]).json() if x["number"] == 1]
+    assert final["status"] == "paid"
+    by_reason = {r["reason"]: (r["status"], r["decision_note"])
+                 for p in api.get(base + PATH + "/payments", headers=owner["headers"]).json()["payments"] for r in p["refunds"]}
+    assert by_reason == {first_reason: ("recorded", sentence), second_reason: ("rejected", markup), third_reason: ("approved", "")}
+    (out / "browser-observations-refund-note.json").write_text(json.dumps(timing | {"readings": readings}, indent=2, ensure_ascii=False) + "\n",
+                                                               encoding="utf-8", newline="\n")
