@@ -45,3 +45,20 @@
 .billing-credit select,.billing-credit input{width:100%}
 .billing-credit button{justify-self:start}
 .billing-open-bills ul,.billing-ledger ul{margin:.25rem 0;padding-left:1.25rem}
+/* The payments, the refunds and the dunning (part three of AD-59): three sections that hold their own forms. Every grid
+   track may shrink to nothing, so at the narrowest width they reflow in one column instead of widening the page, and long
+   words wrap inside the column. */
+#billing-payments,#billing-refunds,#billing-dunning{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
+#billing-payments[hidden],#billing-refunds[hidden],#billing-dunning[hidden]{display:none}
+#billing-payments p,#billing-refunds p,#billing-dunning p,#billing-payments li,#billing-refunds li,#billing-dunning li{margin:.2rem 0;overflow-wrap:anywhere}
+.billing-payment-panel h3,.billing-refund-panel h3,.billing-dunning-panel h3{margin:.25rem 0}
+.billing-open-dues h4,.billing-payments-list h4,.billing-refunds-list h4,.billing-attempts-list h4{margin:.75rem 0 .25rem}
+.billing-open-dues ul,.billing-attempts-list ul,.billing-payments-list>ul,.billing-refunds-list>ul{margin:.25rem 0;padding-left:1.25rem}
+.billing-payment,.billing-refund-ask,.billing-dunning-policy,.billing-dunning-run{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr));gap:.5rem;align-items:end;max-width:40rem;margin:.5rem 0}
+.billing-refund-ask p{grid-column:1/-1}
+.billing-payment select,.billing-payment input,.billing-refund-ask input,.billing-dunning-policy input,.billing-dunning-run select{width:100%}
+.billing-payment button,.billing-refund-ask button,.billing-refund-decide button,.billing-refund-record button,.billing-dunning-policy button,.billing-dunning-run button{justify-self:start}
+.billing-refund-decide,.billing-refund-record{display:flex;flex-wrap:wrap;gap:.5rem;align-items:end;max-width:40rem;margin:.5rem 0}
+.billing-refund-decide label,.billing-refund-record label{flex:1 1 14rem;min-width:0}
+.billing-refund-decide input,.billing-refund-record input{width:100%}
+.billing-payments-list ul ul,.billing-refunds-list ul ul{margin:.1rem 0}
