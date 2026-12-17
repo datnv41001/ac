@@ -21,6 +21,7 @@ from .billing import Change, audit, fetch, last_period, staff, stamp, window, zo
 from .billing_models import BillingCredit as Entry
 from .billing_models import BillingInvoice as Invoice
 from .billing_models import BillingPlan
+from .billing_payments import covered_of
 from .database import get_db
 from .models import User, new_id
 from .security import current_user
@@ -187,7 +188,9 @@ def list_credits(tenant_id: str, user: User = Depends(current_user), db: Session
             "expired_minor": written_off(db, tenant_id),
             "invoices": [{"invoice_id": held.id, "number": held.number, "total_minor": held.total_minor,
                           "credited_minor": credited_of(db, tenant_id, held.id),
-                          "due_minor": held.total_minor - credited_of(db, tenant_id, held.id)} for held in invoices]}
+                          # What is still owed counts the payments of part three too: covered is the uses of the ledger plus
+                          # the succeeded payments less their recorded refunds.
+                          "due_minor": held.total_minor - covered_of(db, tenant_id, held.id)} for held in invoices]}
 
 
 @router.post("/credits", status_code=201)

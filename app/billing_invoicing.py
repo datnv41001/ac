@@ -21,9 +21,11 @@ from .billing import audit, clock, fetch, staff, stamp, zone
 from .billing_models import BillingCredit as Credit
 from .billing_models import BillingInvoice as Invoice
 from .billing_models import BillingInvoiceLine as Line
+from .billing_models import BillingPayment
 from .billing_models import BillingPlan
 from .billing_models import BillingTaxRate as Rate
 from .billing_models import SubscriptionPeriod as Period
+from .billing_payments import REFUSALS, reconcile, stop_attempts
 from .database import get_db
 from .models import User, new_id
 from .security import current_user
@@ -98,8 +100,8 @@ def invoice_view(invoice, lines):
             "status": invoice.status, "version": invoice.version, "subtotal_minor": invoice.subtotal_minor,
             "tax_name": invoice.tax_name, "tax_rate_per_mille": invoice.tax_rate_per_mille, "tax_minor": invoice.tax_minor,
             "total_minor": invoice.total_minor, "issued_at": stamp(invoice.issued_at), "issued_by": invoice.issued_by,
-            "voided_at": stamp(invoice.voided_at), "void_reason": invoice.void_reason, "created_at": stamp(invoice.created_at),
-            "lines": [line_view(line) for line in lines]}
+            "voided_at": stamp(invoice.voided_at), "void_reason": invoice.void_reason, "paid_at": stamp(invoice.paid_at),
+            "created_at": stamp(invoice.created_at), "lines": [line_view(line) for line in lines]}
 
 
 def lines_of(db, invoice):
@@ -264,26 +266,38 @@ def void_invoice(tenant_id: str, invoice_id: str, body: Void, user: User = Depen
         raise HTTPException(409, "Chỉ hóa đơn đã phát hành mới bị vô hiệu")
     if body.expected_version != invoice.version:
         raise HTTPException(409, "Hóa đơn đã thay đổi từ lúc được đọc")
-    # A use of the credit ledger holds on the invoice: voiding it would take that credit away, so the move is refused
-    # before any write and on both arms alike. The check locks no row; a rule at the database level belongs to part three.
+    # A use of the credit ledger or a succeeded payment holds on the invoice: voiding it would take the credit away or
+    # reverse a payment the tenant made, so both are refused before any write and on both arms alike. The checks lock no
+    # row; the same rule lives in the database, where the trigger of the invoice and the advisory lock of invoice_void keep it.
     paid = db.scalar(select(func.sum(Credit.amount_minor)).where(Credit.tenant_id == tenant_id, Credit.kind == "use",
                                                                  Credit.invoice_id == invoice.id)) or 0
     if paid > 0:
         raise HTTPException(409, "Hóa đơn đã dùng tín dụng nên không vô hiệu được")
+    if db.scalar(select(BillingPayment.id).where(BillingPayment.tenant_id == tenant_id, BillingPayment.invoice_id == invoice.id,
+                                                 BillingPayment.status == "succeeded")):
+        raise HTTPException(409, "Hóa đơn đã có lần thanh toán thành công nên không vô hiệu được")
     if db.get_bind().dialect.name == "postgresql":
         try:
             db.execute(text("SELECT amc_acl.invoice_void(:tenant, :invoice, :version, :reason, :actor)"),
                        {"tenant": tenant_id, "invoice": invoice.id, "version": body.expected_version, "reason": body.reason, "actor": user.id})
         except DBAPIError as exc:
             db.rollback()
+            marker = getattr(getattr(exc.orig, "diag", None), "message_primary", "") or ""
+            if getattr(exc.orig, "sqlstate", None) == "55000" and marker.startswith("invoice_void_covered"):
+                raise HTTPException(409, REFUSALS["invoice_void_covered"]) from None
             if getattr(exc.orig, "sqlstate", None) not in ("42501", "55000"):
                 raise
             raise HTTPException(409, "Hóa đơn đã thay đổi khi ghi vào cơ sở dữ liệu") from None
         db.refresh(invoice)
     else:
+        now = clock(db)
         invoice.status, invoice.version = "void", invoice.version + 1
-        invoice.voided_at, invoice.void_reason = clock(db), body.reason
+        invoice.voided_at, invoice.void_reason = now, body.reason
         db.flush()
+        # The schedule of the invoice ends with it: its waiting attempts are stopped and the subscription is reconciled
+        # with the open invoices that are left.
+        stop_attempts(db, tenant_id, invoice.id, now)
+        reconcile(db, tenant_id, now)
     audit(db, user, "billing.invoice_voided", invoice, number=invoice.number, reason=invoice.void_reason)
     # The view is read in the transaction that holds the actor's proof and the row; a fresh transaction would read without them.
     result = invoice_view(invoice, lines_of(db, invoice))

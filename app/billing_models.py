@@ -4,7 +4,10 @@ checked. Periods and work grants take inserts only, apart from the count of work
 of the periods is their number, not a timestamp (AD-54). Part one of AD-59 adds the tenant's tax rates and, for every period,
 one draft invoice with one line at the price of the period; issuing and voiding are the only moves an invoice makes. Part two
 lets a subscription start with a trial period that gets no invoice, and adds the tenant's credit ledger, which takes inserts
-only and is written through one function on PostgreSQL."""
+only and is written through one function on PostgreSQL. Part three adds the assumed payments of an open invoice with their
+refunds and the dunning schedule of a failed one, and with them the paid state of an invoice and the past_due and unpaid
+states of a subscription; the four tables of part three take a write only when a row is made or a move of its state
+machine is made, never a deletion."""
 
 from datetime import datetime
 
@@ -42,7 +45,7 @@ class Subscription(Base):
     __table_args__ = (
         UniqueConstraint("tenant_id", "id"),
         UniqueConstraint("tenant_id"),
-        CheckConstraint("status IN ('active','canceled','ended')", name="subscriptions_status"),
+        CheckConstraint("status IN ('active','canceled','ended','past_due','unpaid')", name="subscriptions_status"),
         CheckConstraint("version > 0", name="subscriptions_version"),
         CheckConstraint("status <> 'ended' OR ended_at IS NOT NULL", name="subscriptions_running"),
         CheckConstraint("status = 'ended' OR ended_at IS NULL", name="subscriptions_open"),
@@ -53,6 +56,9 @@ class Subscription(Base):
     tenant_id: Mapped[str] = mapped_column(String(36), ForeignKey("tenants.id"))
     plan_code: Mapped[str] = mapped_column(String(32), ForeignKey("billing_plans.code"))
     pending_plan: Mapped[str | None] = mapped_column(String(32), ForeignKey("billing_plans.code"), nullable=True)
+    # active runs and pays; past_due is active with a debt: periods, drafts and grants continue; unpaid is frozen until it
+    # pays again or is cancelled; a cancelled subscription ends with its period and an ended one stays ended. Which moves
+    # exist is kept by subscription_step, not here.
     status: Mapped[str] = mapped_column(String(12))
     version: Mapped[int] = mapped_column(Integer)
     author_id: Mapped[str] = mapped_column(String(36), ForeignKey("users.id"))
@@ -136,13 +142,14 @@ class BillingTaxRate(Base):
 class BillingInvoice(Base):
     """One invoice per period of the subscription. The number is given when the draft is created, the greatest number of the
     tenant plus one. Issuing moves draft -> open and records the tax in force at that moment and the totals; voiding moves
-    open -> void with a reason; nothing else moves on an issued invoice but the version. Money is integer minor units."""
+    open -> void with a reason; paying moves open -> paid once what covers it reaches the total, and a recorded refund that
+    leaves it short opens it again. Money is integer minor units."""
 
     __tablename__ = "billing_invoices"
     __table_args__ = (
         UniqueConstraint("tenant_id", "period_id"),
         UniqueConstraint("tenant_id", "number"),
-        CheckConstraint("status IN ('draft','open','void')", name="billing_invoices_status"),
+        CheckConstraint("status IN ('draft','open','void','paid')", name="billing_invoices_status"),
         CheckConstraint("version > 0", name="billing_invoices_version"),
         CheckConstraint("number > 0", name="billing_invoices_number"),
         CheckConstraint("subtotal_minor >= 0", name="billing_invoices_subtotal"),
@@ -154,6 +161,7 @@ class BillingInvoice(Base):
                         "AND tax_rate_per_mille IS NULL AND tax_minor IS NULL AND total_minor IS NULL)",
                         name="billing_invoices_shape"),
         CheckConstraint("(status = 'void') = (voided_at IS NOT NULL AND void_reason IS NOT NULL)", name="billing_invoices_voided"),
+        CheckConstraint("(status = 'paid') = (paid_at IS NOT NULL)", name="billing_invoices_paid"),
         Index("ix_billing_invoices_tenant", "tenant_id", "number"),
     )
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
@@ -171,6 +179,7 @@ class BillingInvoice(Base):
     issued_by: Mapped[str | None] = mapped_column(String(36), ForeignKey("users.id"), nullable=True)
     voided_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     void_reason: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    paid_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
 
@@ -232,6 +241,122 @@ class BillingCredit(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
 
+class BillingPayment(Base):
+    """One assumed payment of one open invoice of the tenant: the row is written pending and decided in the same transaction,
+    so no row rests pending. The reference of a success and the failure word of a refusal travel with the answer of the
+    gateway, which is the one in process and answers from the request alone; the request key is unique in the tenant, like
+    every request key of the billing line, and the digest carries the content of the request. Money is integer minor units."""
+
+    __tablename__ = "billing_payments"
+    __table_args__ = (
+        UniqueConstraint("tenant_id", "id"),
+        UniqueConstraint("tenant_id", "request_key"),
+        CheckConstraint("amount_minor > 0", name="billing_payments_amount"),
+        CheckConstraint("status IN ('pending','succeeded','failed')", name="billing_payments_status"),
+        CheckConstraint("simulated_outcome IN ('succeeded','failed')", name="billing_payments_outcome"),
+        CheckConstraint("gateway = 'assumed'", name="billing_payments_gateway"),
+        CheckConstraint("length(request_digest) = 64", name="billing_payments_digest"),
+        CheckConstraint("(status = 'pending') = (decided_at IS NULL)", name="billing_payment_decided"),
+        Index("ix_billing_payments_tenant", "tenant_id", "created_at"),
+    )
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    tenant_id: Mapped[str] = mapped_column(String(36), ForeignKey("tenants.id"))
+    invoice_id: Mapped[str] = mapped_column(String(36), ForeignKey("billing_invoices.id"))
+    amount_minor: Mapped[int] = mapped_column(Integer)
+    status: Mapped[str] = mapped_column(String(9))
+    simulated_outcome: Mapped[str] = mapped_column(String(9))
+    gateway: Mapped[str] = mapped_column(String(16), default="assumed")
+    reference: Mapped[str] = mapped_column(String(80), default="")
+    failure: Mapped[str] = mapped_column(String(40), default="")
+    note: Mapped[str] = mapped_column(String(160), default="")
+    request_key: Mapped[str] = mapped_column(String(96))
+    request_digest: Mapped[str] = mapped_column(String(64))
+    created_by: Mapped[str] = mapped_column(String(36), ForeignKey("users.id"))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    decided_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class BillingRefund(Base):
+    """One refund of a succeeded payment, asked for by a staff member of the tenant, decided with a version and recorded with
+    a reference; the amount never passes what is still recorded as success of the payment, and a recorded refund that leaves
+    the invoice short opens it again. The request key of the request is unique in the tenant, the version is the one a
+    decide or a record reads."""
+
+    __tablename__ = "billing_refunds"
+    __table_args__ = (
+        UniqueConstraint("tenant_id", "id"),
+        UniqueConstraint("tenant_id", "request_key"),
+        CheckConstraint("amount_minor > 0", name="billing_refunds_amount"),
+        CheckConstraint("status IN ('requested','approved','rejected','recorded')", name="billing_refunds_status"),
+        CheckConstraint("length(trim(reason)) > 0", name="billing_refunds_reason"),
+        CheckConstraint("version > 0", name="billing_refunds_version"),
+        CheckConstraint("length(request_digest) = 64", name="billing_refunds_digest"),
+        CheckConstraint("(status = 'requested') = (decided_at IS NULL)", name="billing_refunds_decided"),
+        CheckConstraint("(status = 'recorded') = (recorded_at IS NOT NULL)", name="billing_refunds_recorded"),
+    )
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    tenant_id: Mapped[str] = mapped_column(String(36), ForeignKey("tenants.id"))
+    payment_id: Mapped[str] = mapped_column(String(36), ForeignKey("billing_payments.id"))
+    amount_minor: Mapped[int] = mapped_column(Integer)
+    status: Mapped[str] = mapped_column(String(9))
+    reason: Mapped[str] = mapped_column(String(200))
+    version: Mapped[int] = mapped_column(Integer)
+    request_key: Mapped[str] = mapped_column(String(96))
+    request_digest: Mapped[str] = mapped_column(String(64))
+    record_reference: Mapped[str] = mapped_column(String(80), default="")
+    created_by: Mapped[str] = mapped_column(String(36), ForeignKey("users.id"))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    decided_by: Mapped[str | None] = mapped_column(String(36), ForeignKey("users.id"), nullable=True)
+    decided_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    recorded_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class BillingDunningAttempt(Base):
+    """One of the tries the failure of a payment opens for one open invoice, spaced by the policy of the tenant: the schedule
+    holds the attempt until a run decides it with an outcome, or the invoice is no longer open and it is stopped without one.
+    The attempt names the failed payment that opened the schedule."""
+
+    __tablename__ = "billing_dunning_attempts"
+    __table_args__ = (
+        UniqueConstraint("tenant_id", "id"),
+        UniqueConstraint("tenant_id", "invoice_id", "attempt_no"),
+        CheckConstraint("attempt_no > 0", name="billing_dunning_attempts_no"),
+        CheckConstraint("state IN ('scheduled','done','stopped')", name="billing_dunning_attempts_state"),
+        CheckConstraint("outcome IS NULL OR outcome IN ('paid','failed')", name="billing_dunning_attempts_outcome"),
+        CheckConstraint("(state = 'scheduled') = (decided_at IS NULL)", name="billing_dunning_attempts_undecided"),
+        CheckConstraint("(state = 'done') = (outcome IS NOT NULL)", name="billing_dunning_attempts_decided"),
+    )
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    tenant_id: Mapped[str] = mapped_column(String(36), ForeignKey("tenants.id"))
+    invoice_id: Mapped[str] = mapped_column(String(36), ForeignKey("billing_invoices.id"))
+    payment_id: Mapped[str] = mapped_column(String(36), ForeignKey("billing_payments.id"))
+    attempt_no: Mapped[int] = mapped_column(Integer)
+    scheduled_for: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    state: Mapped[str] = mapped_column(String(9))
+    outcome: Mapped[str | None] = mapped_column(String(7), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    decided_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class BillingDunningPolicy(Base):
+    """The three spaces of days, growing, each from 1 to 60, that the tenant keeps between the tries of a failing invoice; the
+    schedule of a tenant without a policy is spaced 3, 7 and 14 days. One row per tenant, changed by its next version."""
+
+    __tablename__ = "billing_dunning_policies"
+    __table_args__ = (
+        CheckConstraint("day_1 BETWEEN 1 AND 60 AND day_2 BETWEEN 1 AND 60 AND day_3 BETWEEN 1 AND 60", name="billing_dunning_policies_days"),
+        CheckConstraint("day_1 < day_2 AND day_2 < day_3", name="billing_dunning_policies_order"),
+        CheckConstraint("version > 0", name="billing_dunning_policies_version"),
+    )
+    tenant_id: Mapped[str] = mapped_column(String(36), ForeignKey("tenants.id"), primary_key=True)
+    day_1: Mapped[int] = mapped_column(Integer)
+    day_2: Mapped[int] = mapped_column(Integer)
+    day_3: Mapped[int] = mapped_column(Integer)
+    version: Mapped[int] = mapped_column(Integer)
+    updated_by: Mapped[str] = mapped_column(String(36), ForeignKey("users.id"))
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
 @event.listens_for(BillingPlan.__table__, "after_create")
 def seed_sqlite_plans(target, connection, **kwargs):
     """SQLite has no migration: the catalogue is seeded from the constant the application names."""
@@ -259,12 +384,20 @@ GUARDS = (
          OR NOT ((OLD.status = 'active' AND NEW.status = 'active' AND NEW.plan_code = OLD.plan_code AND NEW.ended_at IS NULL)
                  OR (OLD.status = 'active' AND NEW.status = 'active' AND NEW.plan_code IS OLD.pending_plan AND NEW.plan_code IS NOT OLD.plan_code
                      AND NEW.pending_plan IS NULL AND NEW.ended_at IS NULL)
+                 OR (OLD.status = 'active' AND NEW.status = 'past_due' AND NEW.plan_code = OLD.plan_code AND NEW.pending_plan IS OLD.pending_plan AND NEW.ended_at IS NULL)
                  OR (OLD.status = 'active' AND NEW.status = 'canceled' AND NEW.plan_code = OLD.plan_code AND NEW.pending_plan IS NULL AND NEW.ended_at IS NULL)
+                 OR (OLD.status = 'past_due' AND NEW.status = 'active' AND NEW.plan_code = OLD.plan_code AND NEW.pending_plan IS OLD.pending_plan AND NEW.ended_at IS NULL)
+                 OR (OLD.status = 'past_due' AND NEW.status = 'unpaid' AND NEW.plan_code = OLD.plan_code AND NEW.pending_plan IS OLD.pending_plan AND NEW.ended_at IS NULL)
+                 OR (OLD.status = 'past_due' AND NEW.status = 'past_due' AND NEW.plan_code IS OLD.pending_plan AND NEW.pending_plan IS NULL AND NEW.plan_code IS NOT OLD.plan_code AND NEW.ended_at IS NULL)
+                 OR (OLD.status = 'past_due' AND NEW.status = 'canceled' AND NEW.plan_code = OLD.plan_code AND NEW.pending_plan IS NULL AND NEW.ended_at IS NULL)
+                 OR (OLD.status = 'unpaid' AND NEW.status = 'active' AND NEW.plan_code = OLD.plan_code AND NEW.pending_plan IS OLD.pending_plan AND NEW.ended_at IS NULL)
+                 OR (OLD.status = 'unpaid' AND NEW.status = 'canceled' AND NEW.plan_code = OLD.plan_code AND NEW.pending_plan IS NULL AND NEW.ended_at IS NULL)
                  OR (OLD.status = 'canceled' AND NEW.status = 'ended' AND NEW.plan_code = OLD.plan_code AND NEW.pending_plan IS NULL AND NEW.ended_at IS NOT NULL))
        BEGIN SELECT RAISE(ABORT,'A plan waits for the next period before it takes over; an active subscription is cancelled before it ends'); END""",
     """CREATE TRIGGER IF NOT EXISTS subscription_period_first BEFORE INSERT ON subscription_periods
        WHEN NEW.granted <> 0 OR NEW.closed_at IS NOT NULL OR NEW.ends_at <= NEW.starts_at
-         OR NOT EXISTS (SELECT 1 FROM subscriptions s WHERE s.tenant_id=NEW.tenant_id AND s.id=NEW.subscription_id AND s.status='active' AND s.plan_code=NEW.plan_code)
+         OR NOT EXISTS (SELECT 1 FROM subscriptions s WHERE s.tenant_id=NEW.tenant_id AND s.id=NEW.subscription_id
+                          AND s.status IN ('active','past_due') AND s.plan_code=NEW.plan_code)
          OR EXISTS (SELECT 1 FROM subscription_periods p WHERE p.tenant_id=NEW.tenant_id AND p.subscription_id=NEW.subscription_id AND p.period >= NEW.period)
          OR (NEW.period > 1 AND NOT EXISTS (SELECT 1 FROM subscription_periods p WHERE p.tenant_id=NEW.tenant_id AND p.subscription_id=NEW.subscription_id
                                              AND p.period = NEW.period - 1 AND p.ends_at = NEW.starts_at AND p.closed_at IS NOT NULL))
@@ -278,7 +411,7 @@ GUARDS = (
     """CREATE TRIGGER IF NOT EXISTS work_grant_open BEFORE INSERT ON work_grants
        WHEN NOT EXISTS (SELECT 1 FROM subscription_periods p JOIN subscriptions s ON s.tenant_id=p.tenant_id AND s.id=p.subscription_id
                         WHERE p.tenant_id=NEW.tenant_id AND p.subscription_id=NEW.subscription_id AND p.period=NEW.period
-                          AND p.closed_at IS NULL AND s.status<>'ended' AND s.plan_code=p.plan_code)
+                          AND p.closed_at IS NULL AND s.status NOT IN ('ended','unpaid') AND s.plan_code=p.plan_code)
        BEGIN SELECT RAISE(ABORT,'Work is granted in the open period of a subscription that has not ended'); END""",
     """CREATE TRIGGER IF NOT EXISTS work_grant_fixed BEFORE UPDATE ON work_grants
        BEGIN SELECT RAISE(ABORT,'Work grants are append-only'); END""",
@@ -307,7 +440,7 @@ GUARDS = (
     """CREATE TRIGGER IF NOT EXISTS billing_invoice_step BEFORE UPDATE ON billing_invoices
        WHEN NEW.id IS NOT OLD.id OR NEW.tenant_id IS NOT OLD.tenant_id OR NEW.period_id IS NOT OLD.period_id
          OR NEW.number IS NOT OLD.number OR NEW.created_at IS NOT OLD.created_at OR NEW.version <> OLD.version + 1
-         OR NOT ((OLD.status = 'draft' AND NEW.status = 'open' AND NEW.issued_at IS NOT NULL AND NEW.issued_by IS NOT NULL
+         OR NOT ((OLD.status = 'draft' AND NEW.status = 'open' AND NEW.paid_at IS NULL AND NEW.issued_at IS NOT NULL AND NEW.issued_by IS NOT NULL
                   AND NEW.tax_name IS COALESCE((SELECT r.name FROM billing_tax_rates r WHERE r.tenant_id = NEW.tenant_id
                                                 AND r.effective_from <= NEW.issued_at ORDER BY r.effective_from DESC LIMIT 1),
                                                'Chưa có tỷ lệ thuế')
@@ -317,11 +450,31 @@ GUARDS = (
                   AND NEW.tax_minor = (NEW.subtotal_minor * NEW.tax_rate_per_mille * 2 + 1000) / 2000
                   AND NEW.total_minor = NEW.subtotal_minor + NEW.tax_minor AND NEW.subtotal_minor = OLD.subtotal_minor
                   AND NEW.voided_at IS NULL AND NEW.void_reason IS NULL)
-              OR (OLD.status = 'open' AND NEW.status = 'void' AND NEW.voided_at IS NOT NULL
+              OR (OLD.status = 'open' AND NEW.status = 'void' AND NEW.paid_at IS NULL AND NEW.voided_at IS NOT NULL
                   AND length(trim(NEW.void_reason)) > 0 AND NEW.subtotal_minor = OLD.subtotal_minor
                   AND NEW.issued_at IS OLD.issued_at AND NEW.issued_by IS OLD.issued_by AND NEW.tax_name IS OLD.tax_name
                   AND NEW.tax_rate_per_mille IS OLD.tax_rate_per_mille AND NEW.tax_minor IS OLD.tax_minor
-                  AND NEW.total_minor IS OLD.total_minor))
+                  AND NEW.total_minor IS OLD.total_minor
+                  AND NOT EXISTS (SELECT 1 FROM billing_credits c WHERE c.tenant_id=NEW.tenant_id AND c.kind='use' AND c.invoice_id=NEW.id)
+                  AND NOT EXISTS (SELECT 1 FROM billing_payments p WHERE p.tenant_id=NEW.tenant_id AND p.invoice_id=NEW.id AND p.status='succeeded'))
+              OR (OLD.status = 'open' AND NEW.status = 'paid' AND NEW.paid_at IS NOT NULL
+                  AND NEW.subtotal_minor = OLD.subtotal_minor AND NEW.issued_at IS OLD.issued_at AND NEW.issued_by IS OLD.issued_by
+                  AND NEW.tax_name IS OLD.tax_name AND NEW.tax_rate_per_mille IS OLD.tax_rate_per_mille AND NEW.tax_minor IS OLD.tax_minor
+                  AND NEW.total_minor IS OLD.total_minor AND NEW.total_minor IS NOT NULL AND NEW.voided_at IS NULL AND NEW.void_reason IS NULL
+                  AND (SELECT COALESCE(SUM(c.amount_minor),0) FROM billing_credits c WHERE c.tenant_id=NEW.tenant_id AND c.kind='use' AND c.invoice_id=NEW.id)
+                    + (SELECT COALESCE(SUM(p.amount_minor - (SELECT COALESCE(SUM(r.amount_minor),0) FROM billing_refunds r
+                                                             WHERE r.tenant_id=p.tenant_id AND r.payment_id=p.id AND r.status='recorded')),0)
+                       FROM billing_payments p WHERE p.tenant_id=NEW.tenant_id AND p.invoice_id=NEW.id AND p.status='succeeded')
+                    >= NEW.total_minor)
+              OR (OLD.status = 'paid' AND NEW.status = 'open' AND NEW.paid_at IS NULL
+                  AND NEW.subtotal_minor = OLD.subtotal_minor AND NEW.issued_at IS OLD.issued_at AND NEW.issued_by IS OLD.issued_by
+                  AND NEW.tax_name IS OLD.tax_name AND NEW.tax_rate_per_mille IS OLD.tax_rate_per_mille AND NEW.tax_minor IS OLD.tax_minor
+                  AND NEW.total_minor IS OLD.total_minor AND NEW.total_minor IS NOT NULL AND NEW.voided_at IS NULL AND NEW.void_reason IS NULL
+                  AND (SELECT COALESCE(SUM(c.amount_minor),0) FROM billing_credits c WHERE c.tenant_id=NEW.tenant_id AND c.kind='use' AND c.invoice_id=NEW.id)
+                    + (SELECT COALESCE(SUM(p.amount_minor - (SELECT COALESCE(SUM(r.amount_minor),0) FROM billing_refunds r
+                                                             WHERE r.tenant_id=p.tenant_id AND r.payment_id=p.id AND r.status='recorded')),0)
+                       FROM billing_payments p WHERE p.tenant_id=NEW.tenant_id AND p.invoice_id=NEW.id AND p.status='succeeded')
+                    < NEW.total_minor))
        BEGIN SELECT RAISE(ABORT,'Issuing records the tax in force at the moment of issuing, and nothing else moves'); END""",
     """CREATE TRIGGER IF NOT EXISTS billing_credit_first BEFORE INSERT ON billing_credits
        WHEN NEW.kind NOT IN ('grant','use','expire') OR NEW.amount_minor <= 0
@@ -337,6 +490,55 @@ GUARDS = (
        BEGIN SELECT RAISE(ABORT,'Credits are append-only'); END""",
     """CREATE TRIGGER IF NOT EXISTS billing_credit_kept BEFORE DELETE ON billing_credits
        BEGIN SELECT RAISE(ABORT,'Credits are append-only'); END""",
+    # Part three: the payments of an open invoice, their refunds and the dunning schedule. A payment is written pending and
+    # its row then moves once, to the answer of the gateway; a refund climbs requested -> approved | rejected -> recorded;
+    # an attempt is decided once, with an outcome, or stopped without one; a policy is changed by its next version. Nothing
+    # of the four is ever deleted.
+    """CREATE TRIGGER IF NOT EXISTS billing_payment_first BEFORE INSERT ON billing_payments
+       WHEN NOT EXISTS (SELECT 1 FROM billing_invoices i WHERE i.tenant_id=NEW.tenant_id AND i.id=NEW.invoice_id)
+       BEGIN SELECT RAISE(ABORT,'A payment belongs to an invoice of its own tenant'); END""",
+    """CREATE TRIGGER IF NOT EXISTS billing_payment_step BEFORE UPDATE ON billing_payments
+       WHEN NEW.id IS NOT OLD.id OR NEW.tenant_id IS NOT OLD.tenant_id OR NEW.invoice_id IS NOT OLD.invoice_id
+         OR NEW.amount_minor IS NOT OLD.amount_minor OR NEW.simulated_outcome IS NOT OLD.simulated_outcome OR NEW.gateway IS NOT OLD.gateway
+         OR NEW.note IS NOT OLD.note OR NEW.request_key IS NOT OLD.request_key OR NEW.request_digest IS NOT OLD.request_digest
+         OR NEW.created_by IS NOT OLD.created_by OR NEW.created_at IS NOT OLD.created_at
+         OR NOT ((OLD.status = 'pending' AND NEW.status = 'succeeded' AND NEW.reference <> '' AND NEW.failure = '' AND NEW.decided_at IS NOT NULL)
+                 OR (OLD.status = 'pending' AND NEW.status = 'failed' AND NEW.reference = '' AND NEW.failure <> '' AND NEW.decided_at IS NOT NULL))
+       BEGIN SELECT RAISE(ABORT,'payment_state'); END""",
+    """CREATE TRIGGER IF NOT EXISTS billing_payment_fixed BEFORE DELETE ON billing_payments
+       BEGIN SELECT RAISE(ABORT,'Payments are append-only'); END""",
+    """CREATE TRIGGER IF NOT EXISTS billing_refund_first BEFORE INSERT ON billing_refunds
+       WHEN NOT EXISTS (SELECT 1 FROM billing_payments p WHERE p.tenant_id=NEW.tenant_id AND p.id=NEW.payment_id)
+       BEGIN SELECT RAISE(ABORT,'A refund belongs to a payment of its own tenant'); END""",
+    """CREATE TRIGGER IF NOT EXISTS billing_refund_step BEFORE UPDATE ON billing_refunds
+       WHEN NEW.id IS NOT OLD.id OR NEW.tenant_id IS NOT OLD.tenant_id OR NEW.payment_id IS NOT OLD.payment_id
+         OR NEW.amount_minor IS NOT OLD.amount_minor OR NEW.reason IS NOT OLD.reason OR NEW.request_key IS NOT OLD.request_key
+         OR NEW.request_digest IS NOT OLD.request_digest OR NEW.created_by IS NOT OLD.created_by OR NEW.created_at IS NOT OLD.created_at
+         OR NEW.version <> OLD.version + 1
+         OR NOT ((OLD.status = 'requested' AND (NEW.status = 'approved' OR NEW.status = 'rejected') AND NEW.decided_by IS NOT NULL
+                  AND NEW.decided_at IS NOT NULL AND NEW.recorded_at IS NULL AND NEW.record_reference = '')
+                 OR (OLD.status = 'approved' AND NEW.status = 'recorded' AND NEW.decided_by IS OLD.decided_by AND NEW.decided_at IS OLD.decided_at
+                     AND NEW.recorded_at IS NOT NULL AND NEW.record_reference <> ''))
+       BEGIN SELECT RAISE(ABORT,'refund_state'); END""",
+    """CREATE TRIGGER IF NOT EXISTS billing_refund_fixed BEFORE DELETE ON billing_refunds
+       BEGIN SELECT RAISE(ABORT,'Refunds are append-only'); END""",
+    """CREATE TRIGGER IF NOT EXISTS billing_dunning_attempt_first BEFORE INSERT ON billing_dunning_attempts
+       WHEN NOT EXISTS (SELECT 1 FROM billing_invoices i WHERE i.tenant_id=NEW.tenant_id AND i.id=NEW.invoice_id)
+         OR NOT EXISTS (SELECT 1 FROM billing_payments p WHERE p.tenant_id=NEW.tenant_id AND p.id=NEW.payment_id)
+       BEGIN SELECT RAISE(ABORT,'An attempt belongs to an invoice and a payment of its own tenant'); END""",
+    """CREATE TRIGGER IF NOT EXISTS billing_dunning_attempt_step BEFORE UPDATE ON billing_dunning_attempts
+       WHEN NEW.id IS NOT OLD.id OR NEW.tenant_id IS NOT OLD.tenant_id OR NEW.invoice_id IS NOT OLD.invoice_id OR NEW.payment_id IS NOT OLD.payment_id
+         OR NEW.attempt_no IS NOT OLD.attempt_no OR NEW.scheduled_for IS NOT OLD.scheduled_for OR NEW.created_at IS NOT OLD.created_at
+         OR NOT ((OLD.state = 'scheduled' AND NEW.state = 'done' AND (NEW.outcome = 'paid' OR NEW.outcome = 'failed') AND NEW.decided_at IS NOT NULL)
+                 OR (OLD.state = 'scheduled' AND NEW.state = 'stopped' AND NEW.outcome IS NULL AND NEW.decided_at IS NOT NULL))
+       BEGIN SELECT RAISE(ABORT,'dunning_state'); END""",
+    """CREATE TRIGGER IF NOT EXISTS billing_dunning_attempt_fixed BEFORE DELETE ON billing_dunning_attempts
+       BEGIN SELECT RAISE(ABORT,'Attempts are append-only'); END""",
+    """CREATE TRIGGER IF NOT EXISTS billing_dunning_policy_step BEFORE UPDATE ON billing_dunning_policies
+       WHEN NEW.tenant_id IS NOT OLD.tenant_id OR NEW.version <> OLD.version + 1
+       BEGIN SELECT RAISE(ABORT,'A policy is changed by its next version'); END""",
+    """CREATE TRIGGER IF NOT EXISTS billing_dunning_policy_fixed BEFORE DELETE ON billing_dunning_policies
+       BEGIN SELECT RAISE(ABORT,'Policies are append-only'); END""",
 )
 
 
@@ -348,4 +550,4 @@ def install_sqlite_guards(metadata, connection, **kwargs):
 
 
 __all__ = ["BillingPlan", "Subscription", "SubscriptionPeriod", "WorkGrant", "BillingTaxRate", "BillingInvoice", "BillingInvoiceLine",
-           "BillingCredit"]
+           "BillingCredit", "BillingPayment", "BillingRefund", "BillingDunningAttempt", "BillingDunningPolicy"]

@@ -358,14 +358,22 @@ def test_only_staff_of_this_tenant_read_change_cancel_or_grant_work(api, clock, 
         with Session(bind) as db:
             set_context(db, actor=editor["id"], tenant=owner["tenant"])
             sign_actor(db, editor["id"])
-            # Every table of the module has its row policies: four tables, ten policies (the owner read of the periods comes with
-            # the invoicing of version 2). Staff read the whole catalogue; the count of the period still agrees with its one
-            # grant, and the period is still open.
+            # Every table of the module has its row policies: four tables, twelve policies (the owner read of the periods comes
+            # with the invoicing of version 2; the owner read and change of the subscriptions come with the payments of version 4,
+            # by which its functions move a subscription that owes). The staff policies are the ten of before: the two owner
+            # policies name the migration role alone. Staff read the whole catalogue; the count of the period still agrees
+            # with its one grant, and the period is still open.
             assert db.execute(text("SELECT relname, relrowsecurity, relforcerowsecurity FROM pg_class WHERE relnamespace='public'::regnamespace "
                                    "AND relname IN ('billing_plans','subscriptions','subscription_periods','work_grants') ORDER BY relname")).all() == [
                 ("billing_plans", True, False), ("subscription_periods", True, True), ("subscriptions", True, True), ("work_grants", True, True)]
             assert db.execute(text("SELECT count(*) FROM pg_policies WHERE schemaname='public' AND tablename IN ('billing_plans','subscriptions',"
-                                   "'subscription_periods','work_grants')")).scalar() == 10
+                                   "'subscription_periods','work_grants')")).scalar() == 12
+            table_owner = db.execute(text("SELECT tableowner FROM pg_tables WHERE schemaname='public' AND tablename='subscriptions'")).scalar()
+            assert db.execute(text("SELECT policyname, cmd, roles::text FROM pg_policies WHERE schemaname='public' AND tablename='subscriptions' "
+                                   "ORDER BY 1")).all() == [
+                ("subscription_add", "INSERT", "{amc_runtime}"), ("subscription_change", "UPDATE", "{amc_runtime}"),
+                ("subscription_owner_change", "UPDATE", "{" + table_owner + "}"), ("subscription_owner_read", "SELECT", "{" + table_owner + "}"),
+                ("subscription_read", "SELECT", "{amc_runtime}")]
             assert db.execute(text("SELECT count(*) FROM billing_plans")).scalar() == len(PLANS)
             assert db.execute(text("SELECT granted, closed_at FROM subscription_periods WHERE subscription_id=:sub"), names).one() == (0, None)
         with Session(bind) as db:
@@ -447,8 +455,8 @@ def test_startup_refuses_a_partial_billing_line():
         with admin.connect() as owner:
             assert owner.scalar(text("SELECT current_database()")).startswith("amc_test")
             assert billing_installed(owner)
-            for statement in ("DROP TABLE amc_acl.billing_versions", "UPDATE amc_acl.billing_versions SET version = 4 WHERE version = 1",
-                              "DELETE FROM amc_acl.billing_versions WHERE version = 2", "INSERT INTO amc_acl.billing_versions VALUES (5)"):
+            for statement in ("DROP TABLE amc_acl.billing_versions", "UPDATE amc_acl.billing_versions SET version = 5 WHERE version = 1",
+                              "DELETE FROM amc_acl.billing_versions WHERE version = 2", "INSERT INTO amc_acl.billing_versions VALUES (6)"):
                 owner.rollback()
                 owner.begin()
                 owner.execute(text(statement))

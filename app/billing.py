@@ -2,7 +2,9 @@
 A plan change waits for the next period; a cancellation keeps the entitlement until the current period ends; a subscription
 may start with a trial, whose period grants work under the limit of the plan and gets no invoice. Before work is granted,
 the ledger of periods is brought up to the clock and the grant is counted in the period that holds the moment. Which period
-and plan are in force is computed when the subscription is read, never stored."""
+and plan are in force is computed when the subscription is read, never stored. A failed payment makes an active subscription
+past_due: it runs with a debt, and when its schedule of tries is spent it is unpaid, where nothing moves until it pays again
+or is cancelled."""
 
 import hashlib
 import json
@@ -74,17 +76,19 @@ def catalog(db):
 
 
 def window(subscription, last, now, plans):
-    """The period that holds `now`: its number, its plan and its bounds, or None when nothing is in force. A period past the
-    last one written is derived from the plan in force, so reading needs no write; the plan waiting for the next period is
-    the plan of every period after the last one written."""
-    if subscription.status == "ended":
+    """The period that holds `now`: its number, its plan and its bounds, or None when nothing is in force. An ended or an
+    unpaid subscription has nothing in force; a past_due one runs as an active one with a debt. A period past the last one
+    written is derived from the plan in force, so reading needs no write; the plan waiting for the next period is the plan
+    of every period after the last one written."""
+    if subscription.status in ("ended", "unpaid"):
         return None
     number, plan, start, end = last.period, last.plan_code, zone(last.starts_at), zone(last.ends_at)
     if now < end:
         return number, plan, start, end
-    if subscription.status != "active":
+    if subscription.status not in ("active", "past_due"):
         return None
-    plan, number, start = subscription.pending_plan or plan, number + 1, end
+    plan = subscription.pending_plan or plan
+    number, start = number + 1, end
     days = timedelta(days=plans[plan][0])
     while start + days <= now:
         number, start = number + 1, start + days
@@ -99,7 +103,10 @@ def last_period(db, subscription):
 def settle(db, subscription, now, plans):
     """Bring the ledger of periods up to `now`, one step at a time as the database checks: a period whose end has passed is
     closed, the period the clock entered is opened on the plan in force, and a cancelled subscription ends with its period.
-    Returns the period that holds `now`, or None when nothing is in force."""
+    Nothing moves while the subscription is unpaid: it pays again first. Returns the period that holds `now`, or None when
+    nothing is in force."""
+    if subscription.status == "unpaid":
+        return None
     while True:
         last = last_period(db, subscription)
         if now < zone(last.ends_at):
@@ -109,12 +116,13 @@ def settle(db, subscription, now, plans):
             return None
         last.closed_at = now
         db.flush()
-        if subscription.status != "active":
+        if subscription.status not in ("active", "past_due"):
             subscription.status, subscription.ended_at, subscription.version = "ended", zone(last.ends_at), subscription.version + 1
             db.flush()
             return None
         if subscription.pending_plan:
-            # The plan that waited becomes the plan in force before the period that runs on it is written.
+            # The plan that waited becomes the plan in force before the period that runs on it is written, for a
+            # subscription past due as for an active one: it runs with a debt, and nothing else changes.
             subscription.plan_code, subscription.pending_plan, subscription.version = subscription.pending_plan, None, subscription.version + 1
             db.flush()
         db.add(Period(id=new_id(), tenant_id=subscription.tenant_id, subscription_id=subscription.id, period=last.period + 1, plan_code=subscription.plan_code,
@@ -239,6 +247,8 @@ def change_plan(tenant_id: str, body: Change, user: User = Depends(current_user)
     subscription = fetch(db, tenant_id, lock=True)
     now, plans = clock(db), catalog(db)
     settle(db, subscription, now, plans)
+    if subscription.status in ("past_due", "unpaid"):
+        raise HTTPException(409, "Thuê bao đang nợ hoặc chưa thanh toán nên không đổi gói")
     if body.plan_code not in plans:
         raise HTTPException(404, "Resource not found")
     if subscription.status != "active":
@@ -263,14 +273,15 @@ def cancel(tenant_id: str, body: Cancel, user: User = Depends(current_user), db:
     subscription = fetch(db, tenant_id, lock=True)
     now, plans = clock(db), catalog(db)
     held = settle(db, subscription, now, plans)
-    if subscription.status != "active":
+    if subscription.status not in ("active", "past_due", "unpaid"):
         raise HTTPException(409, "The subscription is already cancelled or ended")
     if body.version != subscription.version:
         raise HTTPException(409, "The subscription changed since it was read")
-    # The entitlement lasts until the current period ends; nothing is deleted.
+    # The entitlement lasts until the current period ends; nothing is deleted. When nothing is in force, the end named is
+    # the end of the last period written.
     subscription.status, subscription.pending_plan, subscription.version = "canceled", None, subscription.version + 1
     db.flush()
-    audit(db, user, "billing.canceled", subscription, ends_at=zone(held.ends_at).isoformat())
+    audit(db, user, "billing.canceled", subscription, ends_at=zone((held or last_period(db, subscription)).ends_at).isoformat())
     # The view is read in the transaction that holds the actor's proof and the row; a fresh transaction would read without them.
     result = view(db, subscription, now, plans)
     db.commit()
@@ -294,6 +305,10 @@ def grant_work(tenant_id: str, body: Work, user: User = Depends(current_user), d
         result = view(db, subscription, now, plans) | {"grant": grant_view(prior)}
         db.commit()
         return result
+    if subscription.status == "unpaid":
+        # A subscription that has not paid is frozen: no work while it owes, though everything stands.
+        db.commit()
+        raise HTTPException(403, "Thuê bao chưa thanh toán nên không cấp việc")
     if held is None:
         # A refusal leaves one trace: the ledger of periods now shows that the subscription has ended.
         db.commit()
