@@ -280,7 +280,7 @@ class BillingRefund(Base):
     """One refund of a succeeded payment, asked for by a staff member of the tenant, decided with a version and recorded with
     a reference; the amount never passes what is still recorded as success of the payment, and a recorded refund that leaves
     the invoice short opens it again. The request key of the request is unique in the tenant, the version is the one a
-    decide or a record reads."""
+    decide or a record reads; the note of the decision is kept on the row since version 5."""
 
     __tablename__ = "billing_refunds"
     __table_args__ = (
@@ -309,6 +309,7 @@ class BillingRefund(Base):
     decided_by: Mapped[str | None] = mapped_column(String(36), ForeignKey("users.id"), nullable=True)
     decided_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     recorded_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    decision_note: Mapped[str] = mapped_column(String(160), default="", server_default="")
 
 
 class BillingDunningAttempt(Base):
@@ -518,7 +519,7 @@ GUARDS = (
          OR NOT ((OLD.status = 'requested' AND (NEW.status = 'approved' OR NEW.status = 'rejected') AND NEW.decided_by IS NOT NULL
                   AND NEW.decided_at IS NOT NULL AND NEW.recorded_at IS NULL AND NEW.record_reference = '')
                  OR (OLD.status = 'approved' AND NEW.status = 'recorded' AND NEW.decided_by IS OLD.decided_by AND NEW.decided_at IS OLD.decided_at
-                     AND NEW.recorded_at IS NOT NULL AND NEW.record_reference <> ''))
+                     AND NEW.decision_note IS OLD.decision_note AND NEW.recorded_at IS NOT NULL AND NEW.record_reference <> ''))
        BEGIN SELECT RAISE(ABORT,'refund_state'); END""",
     """CREATE TRIGGER IF NOT EXISTS billing_refund_fixed BEFORE DELETE ON billing_refunds
        BEGIN SELECT RAISE(ABORT,'Refunds are append-only'); END""",

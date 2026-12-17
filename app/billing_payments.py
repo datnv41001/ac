@@ -334,7 +334,7 @@ def write_refund(db, tenant_id, payment, body, user, now, digest):
 def write_decision(db, tenant_id, refund, body, user, now):
     """The checks the database function makes, made in Python: the version is the one the caller read, the request still
     waits for a decision, and an approval never lets the refunds of the payment pass what was recorded as success of it.
-    Returns True when the decision was written."""
+    Returns True when the decision was written, the note of it kept on the row as the database function keeps it."""
     if body.expected_version != refund.version:
         raise HTTPException(409, REFUSALS["refund_version"])
     if refund.status != "requested":
@@ -348,6 +348,7 @@ def write_decision(db, tenant_id, refund, body, user, now):
             raise HTTPException(409, REFUSALS["refund_amount"])
     refund.status = "approved" if body.decision == "approve" else "rejected"
     refund.decided_by, refund.decided_at, refund.version = user.id, now, refund.version + 1
+    refund.decision_note = body.note
     db.flush()
     return True
 
@@ -420,6 +421,7 @@ def write_run(db, tenant_id, answer, user, now):
 def refund_view(refund):
     return {"id": refund.id, "payment_id": refund.payment_id, "amount_minor": refund.amount_minor, "status": refund.status,
             "reason": refund.reason, "version": refund.version, "record_reference": refund.record_reference,
+            "decision_note": refund.decision_note,
             "created_by": refund.created_by, "created_at": stamp(refund.created_at), "decided_by": refund.decided_by,
             "decided_at": stamp(refund.decided_at), "recorded_at": stamp(refund.recorded_at)}
 
@@ -535,7 +537,8 @@ def add_refund(tenant_id: str, payment_id: str, body: Refund, response: Response
 @router.post("/refunds/{refund_id}/decide")
 def decide_refund(tenant_id: str, refund_id: str, body: Decision, user: User = Depends(current_user), db: Session = Depends(get_db)):
     """A decision on a request for a refund that still waits for one: approve keeps it within what the payment still carries,
-    reject closes it. The version is the one the caller read; the decision leaves one audit event."""
+    reject closes it. The version is the one the caller read; the note of the decision is kept with the refund, and the
+    decision leaves one audit event."""
     admin(db, user, tenant_id)
     now = clock(db)
     refund = fetch_refund(db, tenant_id, refund_id)
@@ -553,8 +556,8 @@ def decide_refund(tenant_id: str, refund_id: str, body: Decision, user: User = D
         db.refresh(refund)
     else:
         write_decision(db, tenant_id, refund, body, user, now)
-    audit(db, user, "billing.refund_decided", refund, decision=body.decision, amount_minor=refund.amount_minor,
-          payment_id=refund.payment_id)
+    audit(db, user, "billing.refund_decided", refund, decision=body.decision, note=refund.decision_note,
+          amount_minor=refund.amount_minor, payment_id=refund.payment_id)
     # The view is read in the transaction that holds the actor's proof and the row; a fresh transaction would read without them.
     result = refund_view(refund)
     db.commit()
