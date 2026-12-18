@@ -43,6 +43,7 @@ APPROVAL = """INSERT INTO influence_approvals (id, tenant_id, item_id, revision,
 HANDOVER = """UPDATE influence_briefs SET status = 'handed_over', handed_over_at = CURRENT_TIMESTAMP, handed_over_by = :actor
               WHERE id = :b"""
 POINTER = "UPDATE influence_items SET current_revision = current_revision + 2 WHERE id = :i"
+ITEM_POINTER = "UPDATE influence_items SET current_revision = :revision WHERE id = :i"
 
 
 def bind_of():
@@ -181,6 +182,54 @@ def test_the_client_approves_rights_claims_and_statements_before_the_brief_is_ha
     assert [view["waiting"] for view in added] == [{"claim": 1, "image": 0, "statement": 0}, {"claim": 1, "image": 1, "statement": 0},
                                                    {"claim": 1, "image": 1, "statement": 1}]
     assert influence.digest_of(type("Brief", (), {"tenant_id": owner["tenant"], "id": brief["id"]})(), "claim", 1, texts["claim"]) == old["digest"]
+
+
+def test_the_item_pointer_moves_only_to_the_next_revision_the_actor_wrote(api, agency):
+    """The author clause of the trigger `influence_item_step` (migrations/influence/001_briefs.sql lines 114-129, threat
+    T-03 of `docs/AMC-THREAT-MODEL-STAGE3.md`, part one of AD-61): a raw SQL move of the revision pointer of a brief item
+    to an EXISTING revision written by ANOTHER actor is refused with sqlstate 42501, and the same move by the actor who
+    wrote that revision is accepted. «A revision written by another actor» is built so that every other condition of the
+    trigger holds and only the author clause can refuse: the owner of this tenant writes the next revision as a raw INSERT
+    (the insert policy of a revision takes any staff author and does not move the pointer), and the move names exactly that
+    revision. The red proof on a copy of the trigger without the author clause confirms the refusal comes from it. A jump to
+    a revision that does not exist is refused in both arms. SQLite has no actor (no roles and no current_setting), so the
+    author clause cannot be checked on this branch: its guard keeps only the rules that need no actor, and what this arm
+    asserts is the guard's own refusal of a jump to a revision that does not exist."""
+    owner, base, ((alice, a), _) = agency
+    path = base + PATH
+    editor = staff(api, base, owner, "Editor", "editor")
+    brief = create(api, path, editor, {"client_id": next(iter(a["clients"])), "title": "Spring launch", "request_key": key("brief")})
+    mine = path + "/" + brief["id"]
+    item = item_of(create(api, mine + "/items", editor, {"kind": "claim", "content": "Removes 90% of stains in one wash"}), "claim")["id"]
+    names = {"t": owner["tenant"], "i": item}
+    if bind_of().dialect.name == "sqlite":
+        # SQLite has no actor: the guard refuses a jump to a revision that does not exist, and nothing else about the move.
+        with Session(bind_of()) as db:
+            with pytest.raises(DBAPIError, match="while the brief is a draft"):
+                db.execute(text("UPDATE influence_items SET current_revision = 9 WHERE id = :i"), names)
+            db.rollback()
+        return
+    bind = bind_of()
+    # The owner writes revision 2 as a raw INSERT and commits it: the database accepts it (any staff author of the next
+    # revision of a draft brief) and it leaves the pointer at revision 1, so the next step of the pointer is 2 and
+    # revision 2 exists.
+    with Session(bind) as db:
+        set_context(db, actor=owner["id"], tenant=owner["tenant"])
+        sign_actor(db, owner["id"])
+        db.execute(text(REVISION), names | {"id": str(uuid4()), "revision": 2, "digest": uuid4().hex + uuid4().hex, "actor": owner["id"]})
+        db.commit()
+    with Session(bind) as db:
+        set_context(db, actor=owner["id"], tenant=owner["tenant"])
+        sign_actor(db, owner["id"])
+        assert db.scalar(text("SELECT current_revision FROM influence_items WHERE id = :i"), names) == 1
+        db.rollback()
+    # The control: the same raw move by the actor who wrote revision 2 is accepted (each raw statement is rolled back).
+    assert raw_sqlstate(bind, owner, owner["tenant"], ITEM_POINTER, names | {"revision": 2}) is None
+    # The guard of the pointer step: a jump to a revision that does not exist is refused.
+    assert raw_sqlstate(bind, editor, owner["tenant"], ITEM_POINTER, names | {"revision": 9}) == "42501"
+    # The author clause: revision 2 exists and follows revision 1, but the owner wrote it, so the move by the editor is refused.
+    assert raw_sqlstate(bind, editor, owner["tenant"], ITEM_POINTER, names | {"revision": 2}) == "42501"
+    assert item_of(api.get(mine, headers=editor["headers"]).json(), "claim")["current_revision"] == 1
 
 
 def test_only_staff_write_and_only_the_contact_of_this_client_reads_and_approves(api, agency):

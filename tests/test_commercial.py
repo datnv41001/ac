@@ -219,6 +219,51 @@ def test_only_this_tenant_and_this_client_see_change_or_sign_a_statement_of_work
         assert db.execute(text("SELECT count(*) FROM sow_revisions WHERE sow_id=:id"), {"id": mine["id"]}).scalar() == 3
         assert db.execute(text("SELECT revision FROM sow_signoffs WHERE sow_id=:id ORDER BY revision"), {"id": mine["id"]}).scalars().all() == [1, 2]
 
+def test_the_pointer_moves_only_to_the_next_revision_the_actor_wrote(api, agency):
+    """The author clause of the trigger `sow_pointer` (migrations/commercial/001_sow.sql lines 59-64, threat T-03 of
+    `docs/AMC-THREAT-MODEL-STAGE3.md`, part one of AD-61): a raw SQL move of the revision pointer of a statement of work to
+    an EXISTING revision written by ANOTHER actor is refused with sqlstate 42501, and the same move by the actor who wrote
+    that revision is accepted. «A revision written by another actor» is built so that every other condition of the trigger
+    holds and only the author clause can refuse: the editor of this tenant writes the next revision as a raw INSERT (the
+    insert policy of a revision takes any staff author and does not move the pointer), and the move names exactly that
+    revision. The red proof on a copy of the trigger without the author clause confirms the refusal comes from it. A jump to
+    a revision that does not exist is refused in both arms. SQLite has no actor (no roles and no current_setting), so the
+    author clause cannot be checked on this branch: its guard keeps only the rule that needs no actor, and what this arm
+    asserts is the guard's own refusal of a jump to a revision that does not exist."""
+    owner, base, ((alice, a), (_, _)) = agency
+    editor = staff(api, base, owner, "Editor", "editor")
+    path, client_a = base + PATH, next(iter(a["clients"]))
+    # The owner writes the statement of work (revision 1 is theirs); the editor writes revision 2 through the API, whose
+    # route moves the pointer together with the revision itself.
+    mine = create(api, path, owner, draft(client_id=client_a))
+    url = path + "/" + mine["id"]
+    second = create(api, url + "/revisions", editor, terms(base_revision=1, price_amount="13500000", reason="The editor rescope"))
+    assert (second["current_revision"], second["revisions"][-1]["author_id"]) == (2, editor["id"])
+    if bind_of().dialect.name == "sqlite":
+        # SQLite has no actor: the guard refuses a jump to a revision that does not exist, and nothing else about the move.
+        with Session(bind_of()) as db:
+            with pytest.raises(DBAPIError, match="which must exist"):
+                db.execute(text("UPDATE sow_documents SET current_revision = 9 WHERE id = :id"), {"id": mine["id"]})
+            db.rollback()
+        return
+    bind = bind_of()
+    # The editor writes revision 3 as a raw INSERT: the database accepts it (any staff author of the next revision) and it
+    # leaves the pointer at revision 2, so the next step of the pointer is 3 and revision 3 exists.
+    assert raw_revision(bind, editor, owner["tenant"], mine["id"], 3, uuid4().hex + uuid4().hex, editor["id"]) is None
+    with Session(bind) as db:
+        set_context(db, actor=editor["id"], tenant=owner["tenant"])
+        sign_actor(db, editor["id"])
+        assert db.scalar(text("SELECT current_revision FROM sow_documents WHERE id = :id"), {"id": mine["id"]}) == 2
+        db.rollback()
+    # The control: the same raw move by the actor who wrote revision 3 is accepted (each raw statement is rolled back).
+    assert raw_pointer(bind, editor, owner["tenant"], mine["id"], 3) is None
+    # The guard of the pointer step: a jump to a revision that does not exist is refused.
+    assert raw_pointer(bind, editor, owner["tenant"], mine["id"], 9) == "42501"
+    # The author clause: revision 3 exists and follows revision 2, but the editor wrote it, so the move by the owner is refused.
+    assert raw_pointer(bind, owner, owner["tenant"], mine["id"], 3) == "42501"
+    assert api.get(url, headers=owner["headers"]).json()["current_revision"] == 2
+
+
 def test_a_client_of_another_tenant_named_in_the_body_cannot_receive_a_statement_of_work(api, agency):
     """Matrix row 3, the create route and its one identifier field: a `client_id` of another tenant in the body is refused as
     a client of nowhere and nothing is recorded, in both directions. `tests/test_body_identifier_inventory.py` pins this
@@ -248,6 +293,23 @@ def test_a_client_of_another_tenant_named_in_the_body_cannot_receive_a_statement
     assert sorted(item["id"] for item in api.get(path, headers=editor["headers"]).json()) == sorted([mine["id"], theirs["id"]])
 
 
+
+
+RAW_POINTER = "UPDATE sow_documents SET current_revision = :revision WHERE id = :id"
+
+
+def raw_pointer(bind, who, tenant, sow, revision):
+    """The SQLSTATE of a raw move of the revision pointer outside the API, or None when the database accepted it."""
+    with Session(bind) as db:
+        set_context(db, actor=who["id"], tenant=tenant)
+        sign_actor(db, who["id"])
+        try:
+            db.execute(text(RAW_POINTER), {"id": sow, "revision": revision})
+            db.rollback()
+        except DBAPIError as error:
+            db.rollback()
+            return error.orig.sqlstate
+    return None
 
 
 def raw_signoff(bind, who, tenant, sow, revision, digest, signer):

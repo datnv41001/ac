@@ -248,6 +248,75 @@ def audit_of(incident_id):
         return sorted((event, actor) for event, actor in db.execute(select(AuditEvent.event, AuditEvent.user_id).where(AuditEvent.subject_id == incident_id)))
 
 
+def raw_transition(bind, who, tenant, incident, column):
+    """One raw UPDATE of the status of one incident and of its time, run as `who` outside the API and committed; the time
+    that was set is 2030-01-01. Returns the clock of the database read just before the statement and read just after it, so
+    the time that was stored can be kept inside that window; both are None when the database refused the statement."""
+    with Session(bind) as db:
+        set_context(db, actor=who["id"], tenant=tenant)
+        sign_actor(db, who["id"])
+        before = db.scalar(text("SELECT clock_timestamp()"))
+        try:
+            db.execute(text(f"UPDATE support_incidents SET status = :status, {column} = '2030-01-01 00:00:00+00' WHERE id = :id"),
+                       {"status": "acknowledged" if column == "acknowledged_at" else "resolved", "id": incident})
+            db.commit()
+        except DBAPIError:
+            db.rollback()
+            return None, None
+    with Session(bind) as db:
+        after = db.scalar(text("SELECT clock_timestamp()"))
+    return before, after
+
+
+def test_the_database_clock_writes_the_acknowledgement_and_resolution_times_not_the_caller(api, agency):
+    """The clock overwrite of the trigger `support_incident_transition` (migrations/support_desk/001_incidents.sql lines 86
+    and 91, threat T-03 of `docs/AMC-THREAT-MODEL-STAGE3.md`, part one of AD-61): with the role of the person in charge, a
+    raw UPDATE that sets `status='acknowledged'`, `acknowledged_at='2030-01-01 00:00:00+00'` — and the same for
+    `status='resolved'` and `resolved_at`, once every recovery condition is confirmed — is ACCEPTED, and the time that is
+    stored is not the one the statement set, because the trigger overwrites it from `clock_timestamp()`. The stored time is
+    proved to be the clock of the database by reading `clock_timestamp()` on both sides of the raw statement and keeping the
+    stored time inside that window. The control: the acknowledgement through the API returns a time derived from the clock.
+    SQLite arm: API level only — no route accepts a time field (the body models have extra="forbid"), and this branch has no
+    trigger, so there is nothing raw to assert: the application itself writes the clock time."""
+    owner, base, ((alice, a), (_, _)) = agency
+    fixer = staff(api, base, owner, "Fixer", "editor")
+    path = base + PATH
+    raw_one = create(api, path, alice, report())
+    through_api = create(api, path, alice, report(title="The acknowledgement through the API"))
+    for incident in (raw_one, through_api):
+        named = api.post(path + "/" + incident["id"] + "/owner", headers=owner["headers"], json={"owner_id": fixer["id"]})
+        assert named.status_code == 200, named.text
+    # The control: the acknowledgement through the API records a time derived from the clock, not one the caller chose.
+    acknowledged = api.post(path + "/" + through_api["id"] + "/acknowledge", headers=fixer["headers"])
+    assert acknowledged.status_code == 200, acknowledged.text
+    read = acknowledged.json()
+    assert read["status"] == "acknowledged" and at(read["acknowledged_at"]) >= at(read["created_at"])
+    assert at(read["acknowledged_at"]) <= at(read["created_at"]) + timedelta(days=1)
+    if bind_of().dialect.name != "postgresql":
+        # No route accepts a time field: a report that carries `acknowledged_at` in its body is not a request.
+        assert api.post(path, headers=alice["headers"], json=report(**{"acknowledged_at": "2030-01-01T00:00:00+00:00"})).status_code == 422
+        return
+    bind = bind_of()
+    # The raw acknowledgement as the person in charge: accepted, and the stored time sits between the two reads of the
+    # clock of the database, not at the 2030 time the statement set.
+    before, after = raw_transition(bind, fixer, owner["tenant"], raw_one["id"], "acknowledged_at")
+    assert before is not None
+    stored = at(api.get(path + "/" + raw_one["id"], headers=owner["headers"]).json()["acknowledged_at"])
+    assert before <= stored <= after, (stored, before, after)
+    # The same for the resolution: the owner of the incident states what recovery means, the reporter confirms it, and the
+    # raw UPDATE of the resolution as the person in charge is accepted with the clock of the database as the stored time.
+    stated = api.post(path + "/" + through_api["id"] + "/conditions", headers=fixer["headers"], json={"requirement": "The landing page shows the approved price"})
+    assert stated.status_code == 201, stated.text
+    condition = stated.json()["conditions"][0]
+    confirmed = api.post(path + "/" + through_api["id"] + "/conditions/" + condition["id"] + "/confirmation", headers=alice["headers"],
+                         json={"note": "Checked the page at ten: the approved price is shown"})
+    assert confirmed.status_code == 200, confirmed.text
+    before, after = raw_transition(bind, fixer, owner["tenant"], through_api["id"], "resolved_at")
+    final = api.get(path + "/" + through_api["id"], headers=owner["headers"]).json()
+    assert final["status"] == "resolved" and before <= at(final["resolved_at"]) <= after, (final["resolved_at"], before, after)
+    assert at(final["acknowledged_at"]) <= at(final["resolved_at"])
+
+
 def test_every_staff_write_leaves_one_audit_event_and_a_client_write_leaves_none(api, agency):
     """Criterion 3 of the sandbox stage: each write by a staff member leaves one audit event that names the incident and the
     actor. A report and a confirmation by a client contact leave none, because the audit trail takes staff roles only. The
