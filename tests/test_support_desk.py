@@ -383,3 +383,90 @@ def test_startup_refuses_a_partial_support_desk_line():
         prepare_database(engine)
     finally:
         admin.dispose()
+
+
+# AD-61 part two (threat T-06 of `docs/AMC-THREAT-MODEL-STAGE3.md`): the audit events of the four modules of stage 3 stay inside
+# their tenant. Two layers keep them apart: the filter of the listing route (`GET /api/tenants/{tenant_id}/audit`, `app/main.py`)
+# and, on PostgreSQL, the row policy `audit_read` of `audit_events` (`migrations/002_client_isolation.sql`), which takes the admins
+# and owners of the tenant of the row. On SQLite there are no roles and no row policies, so the SQLite arm pins the route alone;
+# on PostgreSQL the first test pins the route and the second one the policy, by a raw SELECT under the other tenant's owner. Each
+# refusal stands next to its positive control in the same run: the listing of each owner holds the four events of their own tenant.
+# The tests stand in the file of the first module of the stage because the reader of the negative-test matrix
+# (`tests/test_threat_model_stage3.py`) ties every row of the section of AD-19 to a test in the four module files.
+AUDIT_EVENTS = ("support.incident_reported", "commercial.sow_created", "billing.subscribed", "influence.brief_created")
+
+
+def four_module_events(api, owner, label):
+    """One staff action in each of the four modules of the owner's tenant, over one client: four audit events.
+    Returns the base path of the tenant and the ids of the four subjects the events name."""
+    base = "/api/tenants/" + owner["tenant"]
+    editor = staff(api, base, owner, label + "Editor", "editor")
+    client = create(api, base + "/clients", owner, {"name": "Client " + label})["id"]
+    incident = create(api, base + "/support/incidents", editor, {
+        "request_key": uuid4().hex, "title": "The landing page shows last year's price",
+        "detail": "Since nine the price block shows the old list.", "kind": "quality", "severity": "p2", "client_id": client})
+    sow = create(api, base + "/commercial/sows", editor, {
+        "client_id": client, "title": "Spring launch landing page", "scope": "Landing page and two variants for the spring launch",
+        "price_amount": "12000000", "currency": "VND", "request_key": uuid4().hex})
+    subscription = create(api, base + "/billing/subscription", owner, {"plan_code": "sandbox-starter"})
+    brief = create(api, base + "/influence/briefs", editor, {"client_id": client, "title": "Spring launch", "request_key": label + "-" + uuid4().hex})
+    return base, {"support.incident_reported": incident["id"], "commercial.sow_created": sow["id"],
+                  "billing.subscribed": subscription["id"], "influence.brief_created": brief["id"]}
+
+
+def module_events(rows, subjects):
+    """event: subject of the four module actions, as the listing shows them."""
+    return sorted((row["event"], row["subject_id"]) for row in rows if row["subject_id"] in subjects.values())
+
+
+def audit_listing(api, base, who):
+    response = api.get(base + "/audit", headers=who["headers"])
+    assert response.status_code == 200, response.text
+    return response.json()
+
+
+def test_the_audit_listing_of_a_tenant_holds_the_events_of_that_tenant_only(api):
+    """The route `GET /api/tenants/{tenant_id}/audit` keeps the events of one tenant out of the listing of another: two tenants
+    each perform the four module actions, and the listing of each owner names the four events of their own tenant (the
+    control) and no event of the other — no row of the other tenant and no id shared with the other listing. The proof of the
+    filter on a weakened copy (its WHERE on the tenant removed) is made outside this test, on the SQLite arm, where no row
+    policy could hide the rows instead. On PostgreSQL the row policy would hide the other tenant's rows even without the
+    filter, which is why the second test pins the policy by itself."""
+    mine, theirs = account(api, "Agency"), account(api, "OtherTenant")
+    base_a, subjects_a = four_module_events(api, mine, "A")
+    base_b, subjects_b = four_module_events(api, theirs, "B")
+    own, other = audit_listing(api, base_a, mine), audit_listing(api, base_b, theirs)
+    # The control: each owner's listing holds the four events of the four modules of their own tenant.
+    assert module_events(own, subjects_a) == sorted(subjects_a.items())
+    assert module_events(other, subjects_b) == sorted(subjects_b.items())
+    # Every row of a listing belongs to the tenant it was read from, and the two listings share no event.
+    assert {row["tenant_id"] for row in own} == {mine["tenant"]}, own
+    assert {row["tenant_id"] for row in other} == {theirs["tenant"]}, other
+    assert not {row["id"] for row in own} & {row["id"] for row in other}
+    assert not set(subjects_a.values()) & {row["subject_id"] for row in other}
+    assert not set(subjects_b.values()) & {row["subject_id"] for row in own}
+
+
+def test_at_the_database_the_owner_of_another_tenant_reads_no_audit_event_of_this_tenant(api):
+    """The row policy `audit_read` of `audit_events` (`migrations/002_client_isolation.sql`) keeps the audit events of one
+    tenant from the owner of another at the database: a raw SELECT under the other tenant's owner, in their own scope, counts
+    no row of this tenant, while the same statement under the owner of this tenant counts at least the four events of the four
+    modules (the control). The proofs on weakened copies of the policy (it accepts every row; it is dropped) are made outside
+    this test. SQLite has no roles and no row policies, so nothing can be checked at the database there: that arm states the
+    rule of the route once more and returns."""
+    mine, theirs = account(api, "Agency"), account(api, "OtherTenant")
+    base_a, subjects_a = four_module_events(api, mine, "A")
+    base_b, _ = four_module_events(api, theirs, "B")
+    assert all(row["tenant_id"] != mine["tenant"] for row in audit_listing(api, base_b, theirs))
+    if bind_of().dialect.name == "sqlite":
+        return
+
+    def counted(who, target):
+        """Rows of the audit trail of `target`, read outside the API under `who` in the scope of their own tenant."""
+        with Session(bind_of()) as db:
+            set_context(db, actor=who["id"], tenant=who["tenant"])
+            return db.scalar(text("SELECT count(*) FROM audit_events WHERE tenant_id = :tenant"), {"tenant": target})
+
+    assert counted(theirs, mine["tenant"]) == 0
+    assert counted(mine, mine["tenant"]) >= len(AUDIT_EVENTS)
+    assert counted(theirs, theirs["tenant"]) >= len(AUDIT_EVENTS)
