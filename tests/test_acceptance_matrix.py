@@ -1,5 +1,5 @@
 """AD-10 · Ma trận nghiệm thu: tài liệu `docs/AMC-ACCEPTANCE-MATRIX.md` là khối mà script sinh từ điều lệ, Master Instructions và
-các tệp phép thử (tiền lệ: `tests/test_skip_inventory.py`). Bốn phép thử đồng bộ, chỉ đọc tệp: không cơ sở dữ liệu, không mạng."""
+các tệp phép thử (tiền lệ: `tests/test_skip_inventory.py`). Năm phép thử đồng bộ, chỉ đọc tệp: không cơ sở dữ liệu, không mạng."""
 import re
 
 from scripts import acceptance_matrix as am
@@ -52,3 +52,24 @@ def test_part_f_and_part_h_are_complete():
     assert "### 2. 18 nhóm nghiệp vụ" in text and "15 mục invocation, 16 mục hệ thống" in text
     assert sum(1 for line in text.split("\n") if line.startswith("| invocation | ")) == 15
     assert sum(1 for line in text.split("\n") if line.startswith("| hệ thống | ")) == 16
+
+
+def test_checklist_items_point_at_collected_tests_and_carry_their_level():
+    files = am.collected_tests()
+    items = am.part_h()
+    counts = am.check_item_links(files)  # raises when a link is not a collected file with the named function, or a level stands without a link
+    assert sum(counts.values()) == len(items) == 31 and counts["chưa đọc"] == 0, counts  # every checklist item was read
+    for key, link in am.ITEM_LINKS.items():
+        if link["level"] in am.LEVELS[:2]:
+            assert link["tests"], f"{key}: «{link['level']}» needs a read test"
+    table = document().split("### 3. ")[1]
+    rows = [line for line in table.split("\n") if line.startswith(("| invocation | ", "| hệ thống | "))]
+    assert len(rows) == len(items)
+    for (kind, item), line in zip(items, rows):
+        c = cells_of(line)
+        assert len(c) == 4 and c[0] == kind and c[1] == am.cell(item), line[:80]
+        link = am.ITEM_LINKS[(kind, item)]
+        assert c[3] == link["level"] and c[2] != "—", line[:80]
+        for node in link["tests"]:
+            assert node in c[2], node
+        assert am.cell(link["reason"]) in c[2], line[:80]

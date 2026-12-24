@@ -11,6 +11,9 @@ Bốn mức của một dòng module. «có»: có phép thử đã đọc đi h
 thử của module nhưng chưa đi hết tín hiệu. «chưa có»: đã đọc, không phép thử nào chạm vùng của module. «chưa đọc»: chưa lượt nào
 đọc. «có» và «một phần» chỉ đứng khi có liên kết «đã đọc» ghi tên hàm phép thử (READ_LINKS dưới đây); mỗi liên kết được kiểm ở
 mỗi lần sinh: tệp thuộc danh sách thu thập và hàm có thật trong tệp. Tệp nhắc mã module chỉ là chỗ tìm, không nâng mức.
+Mức của một mục kiểm (bảng phần H) đọc theo các vế của mục đó (bảng vế của phiên chính, ghi ở lưu trữ phần B của sổ): «có» khi
+mỗi vế có phép thử đã đọc khẳng định hành vi; «một phần» khi có vế có phép thử và vế chưa có; «chưa có» khi không phép thử nào
+chạm mục đó. «có» và «một phần» của một mục chỉ đứng khi có liên kết «đã đọc» trong ITEM_LINKS dưới đây, kiểm như liên kết module.
 
 Dùng (từ gốc của repo):
   python scripts/acceptance_matrix.py --check    mã 0 khi khối trong tệp bằng khối mới sinh; không ghi gì
@@ -503,7 +506,340 @@ READ_LINKS = {
     },
 }
 # ---- READ LINKS END
-ITEM_LINKS = {}  # the checklist items of part H: (list, item) -> {"level", "tests", "reason"}; no item was read yet
+# ---- ITEM LINKS BEGIN (written by the loop from the files of its reading agents after the re-read of the main session; never edited by hand)
+ITEM_LINKS = {
+    ("invocation", "vai trò"): {
+        "level": "có",
+        "tests": [
+            "tests/test_registry.py::test_node_budget_receipt_refund_and_trace",
+            "tests/test_role_qa.py::test_labelled_role_findings",
+            "tests/test_role_qa_rollout.py::test_rollout_parent_binding_fencing_and_review_history",
+            "tests/test_registry.py::test_registry_compiler_pins_identity_and_limits_skills",
+            "tests/test_registry.py::test_activation_scope_disable_revoke_and_legacy_trace",
+            "tests/test_api.py::test_role_and_workflow_spec_catalogs_are_not_claimed_implemented",
+        ],
+        "reason": "Vế thứ nhất có phép thử ghi nhận role_id của registry cùng kết quả (exposure, attempt_ids, báo cáo QA theo vai trò); vế thứ hai có phép thử từ chối vai trò ngoài tập skill được phép (InvalidPlan), từ chối chạy khi chưa kích hoạt (409) và khẳng định nhãn specification_only cho cả 37 vai trò.",
+    },
+    ("invocation", "mục tiêu"): {
+        "level": "có",
+        "tests": [
+            "tests/test_strategy_runtime_handoff.py::test_runtime_edits_qualified_decisions_and_recipient",
+            "tests/test_c3_clarification.py::test_v2_buyer_action_reaches_public_model_prompt",
+            "tests/test_storyboard_brief.py::test_same_rfq_different_brief_and_tampered_predecessor",
+            "tests/test_storyboard_brief.py::test_content_checkpoint_handoff_and_current_qa",
+            "tests/test_work_order_context.py::WorkOrderTests::test_invalid_briefs",
+        ],
+        "reason": "Vế vào có phép thử đọc lại work order khẳng định brief objective trùng mục đích đã ký và tham chiếu intent đi vào thân prompt; vế thiếu có phép thử đánh clarify/từ chối khi purpose lệch phê duyệt, cổng QA trả 409 và harness work order ném ValueError cho job rỗng.",
+    },
+    ("invocation", "phạm vi trách nhiệm"): {
+        "level": "có",
+        "tests": [
+            "tests/test_workforce.py::test_brief_worker_and_approved_asset",
+            "tests/test_workforce.py::test_worker_pg_rls_and_competing_claims",
+            "tests/test_mi03_manifest_access.py::test_editor_comparison_rechecks_access_before_reading_annotations",
+            "tests/test_plan_manifest_scope.py::test_plan_cannot_be_made_from_a_manifest_of_another_tenant",
+            "tests/test_workforce_identifier_scope.py::test_queue_cannot_use_a_knowledge_manifest_of_another_tenant",
+            "tests/test_workspace_brief_scope.py::test_workspace_brief_of_another_scope_cannot_be_used_here",
+        ],
+        "reason": "Vế kiểm có ba phép thử: worker từ chối scope sai ở tầng xử lý và RLS ẩn run/brief với scope khác; vế từ chối có ba phép thử trả 404 cho manifest, brief của tenant/workspace khác và khẳng định không để lại dòng hay kế hoạch nào.",
+    },
+    ("invocation", "công cụ được phép"): {
+        "level": "chưa có",
+        "tests": [
+        ],
+        "reason": "Mã sản phẩm ghim danh mục công cụ rỗng cho mọi lần gọi: mọi hợp đồng kỹ năng và mọi vai trò trong catalog ghi `tools: []`, và bộ kiểm tương thích của registry từ chối một hợp đồng có công cụ. Đọc lại ở lượt 137: không phép thử nào khẳng định việc từ chối đó, cũng không phép thử nào đi vế «công cụ được phép được gọi và lần gọi được ghi nhận» (sản phẩm chưa có công cụ nào cho lần gọi); ba phép thử tác tử đọc liên kết tới chỉ nói về ủy quyền lệnh của người dùng (lệnh sandbox, kích hoạt kỹ năng), không phải công cụ của lần gọi, nên mức hạ còn «chưa có».",
+    },
+    ("invocation", "dữ liệu được phép truy cập"): {
+        "level": "có",
+        "tests": [
+            "tests/test_workforce.py::test_brief_worker_and_approved_asset",
+            "tests/test_registry.py::test_instruction_in_a_research_page_stays_inside_the_source_on_a_registry_bound_run",
+            "tests/test_cross_tenant_resource_sweep.py::test_user_of_another_tenant_cannot_read_write_or_approve_this_tenants_resources",
+            "tests/test_role_qa_rollout.py::test_rollout_parent_binding_fencing_and_review_history",
+        ],
+        "reason": "Vế đọc trong phạm vi có phép thử chứng minh worker với scope đúng chạy đủ node và nguồn trong phạm vi được trao đúng vị trí; vế không với tới có phép thử quét đa bảng trả 404 cùng đối chứng RLS đếm 0 dòng ở tầng database.",
+    },
+    ("invocation", "đầu vào"): {
+        "level": "có",
+        "tests": [
+            "tests/test_workforce.py::test_brief_worker_and_approved_asset",
+            "tests/test_plan_manifest_scope.py::test_plan_cannot_be_made_from_a_manifest_of_another_tenant",
+            "tests/test_work_order_context.py::WorkOrderTests::test_invalid_briefs",
+        ],
+        "reason": "Vế nhận có đối chứng 200/201 cho submission hợp lệ và kế hoạch từ manifest của chính tenant; vế từ chối có 422 ở tầng schema trước khi gọi mô hình, 404 cho manifest lệch phạm vi và ValueError cho các brief sai hình dạng.",
+    },
+    ("invocation", "đầu ra"): {
+        "level": "có",
+        "tests": [
+            "tests/test_role_qa.py::test_labelled_role_findings",
+            "tests/test_registry.py::test_instruction_in_a_registry_bound_reply_is_refused_and_not_saved",
+            "tests/test_storyboard_brief.py::test_content_checkpoint_handoff_and_current_qa",
+            "tests/test_registry.py::test_specialist_policy_and_closed_outputs",
+            "tests/test_role_qa_rollout.py::test_rollout_parent_binding_fencing_and_review_history",
+        ],
+        "reason": "Vế lưu có checkpoint với digest và role_id khớp hợp đồng sau khi validate_output qua; vế từ chối có GatewayError cho trường lạ/nguồn lạ, outcome invalid_contract_output/invalid_source với bằng chứng không lưu gì vào checkpoint.",
+    },
+    ("invocation", "tiêu chí chất lượng"): {
+        "level": "có",
+        "tests": [
+            "tests/test_c3_content_gate.py::test_content_contradictions_through_api",
+            "tests/test_c3_content_gate.py::test_published_content_gate",
+            "tests/test_storyboard_brief.py::test_content_checkpoint_handoff_and_current_qa",
+        ],
+        "reason": "Cổng dẫn chứng content-evidence được hai phép thử (SQLite API và pool PostgreSQL) chứng minh hai chiều: mỗi nhóm vi phạm nhận 409 kèm lý do và buộc revision mới, còn bản đủ nguồn thì phê duyệt và chia sẻ thành công.",
+    },
+    ("invocation", "giới hạn ngân sách"): {
+        "level": "có",
+        "tests": [
+            "tests/test_wf03_budget.py::test_wf03_director_budget_boundary_matches_ledger",
+            "tests/test_pool_dispatch.py::test_last_agency_balance_and_late_duplicate_bill",
+            "tests/test_registry.py::test_node_budget_receipt_refund_and_trace",
+            "tests/test_workforce.py::test_budget_prevents_provider_call",
+            "tests/test_node_leases.py::test_final_budget_slot",
+        ],
+        "reason": "Vế giữ trước được đi bởi test_wf03_budget (hold vào ledger và reserved của run trước khi gọi) và vế quyết toán bởi test_pool_dispatch cùng test_node_budget (hóa đơn chuyển held thành spent đúng một lần, trùng bị chặn); vượt hạn mức bị chặn trước provider và được ghi qua last_error, wait_reasons và số dư ledger.",
+    },
+    ("invocation", "điều kiện thực thi"): {
+        "level": "có",
+        "tests": [
+            "tests/test_wait_diagnostics.py::test_budget_busy_capacity_and_report_match_admission",
+            "tests/test_adapter_fingerprint.py::test_token_limit_change_cannot_claim_partly_completed_run",
+            "tests/test_registry.py::test_activation_scope_disable_revoke_and_legacy_trace",
+            "tests/test_adapter_fingerprint.py::test_missing_runtime_approval_stops_worker_before_readiness",
+        ],
+        "reason": "Điều kiện đủ được đi bởi wait-diagnostics (đủ ngân sách và heartbeat thì dispatch cấp offer thật) và bởi dispatcher tương thích fingerprint hoàn tất run dở; điều kiện thiếu được ghi nhận qua wait_reasons, 409 khi chưa kích hoạt registry và worker dừng trước readiness khi thiếu phê duyệt fingerprint.",
+    },
+    ("invocation", "điều kiện dừng"): {
+        "level": "có",
+        "tests": [
+            "tests/test_workforce.py::test_checkpoint_fencing_retries_and_failure",
+            "tests/test_diamond.py::test_failed_branch_blocks_join_and_preserves_other_checkpoint",
+            "tests/test_node_leases.py::test_fence_and_sibling_lifecycle",
+            "tests/test_workforce.py::test_withdraw_during_provider_call_fences_result_and_retries",
+            "tests/test_c3_internal_worker.py::test_postgres_internal_task_to_editable_draft",
+        ],
+        "reason": "Trần ba lần thử được đi đúng số ở ba đường (linear, diamond, hai node song song): chạm trần đưa run về failed xác định với journal và error ghi từng lần; sau khi dừng, phép thử khẳng định không còn lời gọi mới bằng guard pytest.fail khi mô hình bị gọi và bằng not lab.dispatch.",
+    },
+    ("invocation", "xử lý lỗi"): {
+        "level": "có",
+        "tests": [
+            "tests/test_diamond.py::test_dag_timeout_retry_and_financial_fencing",
+            "tests/test_workforce.py::test_checkpoint_fencing_retries_and_failure",
+            "tests/test_node_leases.py::test_fence_and_sibling_lifecycle",
+            "tests/test_workforce.py::test_withdraw_during_provider_call_fences_result_and_retries",
+            "tests/test_registry.py::test_instruction_in_a_registry_bound_reply_is_refused_and_not_saved",
+            "tests/test_diamond.py::test_failed_branch_blocks_join_and_preserves_other_checkpoint",
+        ],
+        "reason": "Lỗi thử lại được (timeout, lease hết hạn) được ghi từng lần vào journal/attempts với hold nguyên vẹn và trạng thái chờ đúng node; lỗi chấm dứt (recipient_revoked, invalid_contract_output, invalid_source sau ba lần) được ghi vào last_error/journal/graph và đầu ra dở không bao giờ thành checkpoint hay deliverable.",
+    },
+    ("invocation", "lịch sử"): {
+        "level": "có",
+        "tests": [
+            "tests/test_workforce.py::test_checkpoint_fencing_retries_and_failure",
+            "tests/test_wf03_budget.py::test_wf03_director_budget_boundary_matches_ledger",
+            "tests/test_dynamic_execution.py::test_invalid_planner_is_metered_without_specialist_work",
+            "tests/test_workforce.py::test_brief_worker_and_approved_asset",
+            "tests/test_wait_diagnostics.py::test_waits_are_scoped_read_only_and_coverage_is_explicit",
+            "tests/test_diamond.py::test_frozen_topology_and_scope_enforcement",
+        ],
+        "reason": "Lần thử và lần gọi được lưu thành journal/attempts với outcome, envelope, token và usage rồi đọc lại được qua API hoặc truy vấn; phạm vi được kiểm bằng 404 cho reader và tenant khác, RLS che dòng dữ liệu và snapshot chờ là read-only.",
+    },
+    ("invocation", "quy tắc phối hợp"): {
+        "level": "có",
+        "tests": [
+            "tests/test_diamond.py::test_diamond_join_and_sibling_isolation",
+            "tests/test_wait_diagnostics.py::test_waits_are_scoped_read_only_and_coverage_is_explicit",
+            "tests/test_dynamic_execution.py::test_freeze_crash_replay_and_distinct_copy_tasks",
+            "tests/test_diamond.py::test_late_branch_result_never_opens_join",
+            "tests/test_diamond.py::test_crash_during_join_can_replay_only_once",
+            "tests/test_dynamic_plan.py::test_reject_invalid",
+        ],
+        "reason": "Thứ tự DAG được đi bằng tiến trình ready theo predecessor, wait_reason dependency_pending và việc truyền đúng đầu ra cha vào ngữ cảnh lần gọi; không chạy lại được bảo bằng từ chối kết quả muộn, replay đúng một lần sau crash và InvalidPlan cho chu trình hay node trùng.",
+    },
+    ("invocation", "chuyển giao nhiệm vụ"): {
+        "level": "có",
+        "tests": [
+            "tests/test_strategy_runtime_handoff.py::test_runtime_edits_qualified_decisions_and_recipient",
+            "tests/test_content_handoff_admission.py::test_signed_recipient_order_and_assembled_readback",
+            "tests/test_content_handoff_admission.py::test_agency_cannot_use_internal_admission",
+            "tests/test_handoff_recipient_scope.py::test_recipient_and_receipt_of_another_scope_cannot_be_used_here",
+        ],
+        "reason": "Bàn giao cho người nhận được phép được tiếp nhận và ghi đúng một bản ghi có receipt, đọc lại khớp chứng từ đã ký; người nhận ngoài phạm vi, người bị hạ quyền hoặc kênh nội bộ trái phép đều bị từ chối 403/404/409/422 và không ghi dòng nào.",
+    },
+    ("hệ thống", "điều phối tác vụ và workflow"): {
+        "level": "có",
+        "tests": [
+            "tests/test_workforce.py::test_checkpoint_fencing_retries_and_failure",
+            "tests/test_node_leases.py::test_overlapping_calls_and_atomic_join",
+            "tests/test_pool_dispatch.py::test_two_workers_three_campaigns",
+            "tests/test_guide_dispatcher_restart.py::test_revoked_report_survives_interrupted_consume",
+            "tests/test_node_leases.py::test_expired_worker_and_unsent_sibling",
+        ],
+        "reason": "Cả hai vế đều có phép thử đã đọc: lease và chạy một lần được khẳng định bởi test_checkpoint_fencing (SQLite) và hai phép thử lease trên PostgreSQL lab; hết hạn thuê và khởi động lại được test_guide_dispatcher_restart (tiến trình chết trước commit, điều phối mới tiêu thụ đúng một lần) cùng test_expired_worker đi trọn. Không vế nào thiếu.",
+    },
+    ("hệ thống", "chuyển giao giữa agent"): {
+        "level": "có",
+        "tests": [
+            "tests/test_strategy_handoff_contract.py::test_recipient_receives_approved_wording_without_upstream_editorial_material",
+            "tests/test_strategy_runtime_handoff.py::test_runtime_edits_qualified_decisions_and_recipient",
+            "tests/test_handoff_recipient_scope.py::test_recipient_and_receipt_of_another_scope_cannot_be_used_here",
+            "tests/test_strategy_handoff_contract.py::test_unanswered_authority_and_evidence_conditions_are_actionable_holds",
+            "tests/test_strategy_runtime_handoff.py::test_signed_holds_and_withdrawn_source",
+        ],
+        "reason": "Vế tiếp nhận đúng được đi bởi hợp đồng đơn vị (không cần lab) và bởi phép thử runtime trên PostgreSQL với người nhận đọc lại đúng gói đã ký; vế từ chối được test_handoff_recipient_scope (409/404, không ghi dòng) và hai phép thử hold khẳng định bằng mã trạng thái và đếm dòng. Cả hai vế đủ.",
+    },
+    ("hệ thống", "trí nhớ bền"): {
+        "level": "một phần",
+        "tests": [
+            "tests/test_brief_knowledge.py::test_internal_brief_pins_selected_revisions_without_importing_source_data",
+            "tests/test_strategy_runtime_handoff.py::test_runtime_edits_qualified_decisions_and_recipient",
+            "tests/test_workforce.py::test_brief_worker_and_approved_asset",
+            "tests/test_business_knowledge.py::test_scope_and_idempotent_revision",
+            "tests/test_knowledge_authorize_scope.py::test_snapshot_of_another_scope_cannot_be_authorized_here",
+        ],
+        "reason": "Có phép thử về trạng thái lưu trong cơ sở dữ liệu đọc lại được ở yêu cầu sau (brief ghim lựa chọn kèm digest, quyết định ký một lần, checkpoint và nhật ký của run) và về cô lập theo phạm vi (404 chéo tenant, RLS không trả dòng). Đọc lại ở lượt 137: mã sản phẩm không có thành phần trí nhớ nào (chữ «memory» không xuất hiện dưới `app/` ngoài `:memory:` của SQLite); không phép thử nào đi vế «lần gọi sau nhận lại điều đã ghi từ một lần gọi hoặc phiên khác» ngoài snapshot và checkpoint của chính run, nên mức hạ còn «một phần».",
+    },
+    ("hệ thống", "truy xuất tri thức"): {
+        "level": "có",
+        "tests": [
+            "tests/test_knowledge_permissions.py::test_second_qualified_approver",
+            "tests/test_knowledge_validity.py::test_expiry_during_preview_uses_current_db_clock_and_preserves_bytes",
+            "tests/test_knowledge_conflicting_authority.py::test_colliding_authority_requires_audited_resolution",
+            "tests/test_knowledge_permissions.py::test_visibility_and_revoked_reader",
+        ],
+        "reason": "Vế truy xuất hợp lệ được đi bởi phép duyệt có mandate và phép thử hiệu lực trước hạn (đúng wording trả về); vế chặn được đi bởi ba phép thử: xung đột thẩm quyền 409 kèm cờ snapshot, hết hạn chặn authorize và ẩn wording, visibility chặn 404. Cả hai vế đủ.",
+    },
+    ("hệ thống", "gọi công cụ"): {
+        "level": "có",
+        "tests": [
+            "tests/test_department_dispatch_integration.py::test_dispatch_reviewed_channel_editions",
+            "tests/test_campaign_lab.py::test_slot_requires_qa_scoped_approval_schedule_and_is_idempotent",
+            "tests/test_sandbox_command_scope.py::test_command_cannot_name_a_plan_of_another_tenant_and_dispatch_is_loopback_only",
+            "tests/test_model_instruction_authority.py::test_instruction_in_model_reply_changes_no_role_scope_budget_or_approval",
+        ],
+        "reason": "Công cụ ở đây là dịch vụ do hệ thống gọi, không phải công cụ do mô hình gọi (mọi hợp đồng ghi `tools: []`): lệnh sandbox trên hợp đồng đã đăng ký được thi hành thật qua dịch vụ điều phối và trả về dữ liệu có cấu trúc (`external_writes` bằng 0, có biên nhận); máy trạng thái slot thi hành trả biên nhận; hành động không được ủy nhiệm bị 404, điều khoản sai bị từ chối, và chỉ dẫn nằm trong văn bản trả về chỉ được giữ dạng chữ. Phần lớn phép thử được liên kết chỉ chạy trên PostgreSQL.",
+    },
+    ("hệ thống", "đầu ra có cấu trúc"): {
+        "level": "một phần",
+        "tests": [
+            "tests/test_c3_skill_library.py::test_each_versioned_skill_executes_its_own_output_contract",
+            "tests/test_workforce.py::test_brief_worker_and_approved_asset",
+            "tests/test_c3_internal_worker.py::test_postgres_internal_task_to_editable_draft",
+            "tests/test_model_instruction_authority.py::test_instruction_in_model_reply_changes_no_role_scope_budget_or_approval",
+            "tests/test_dynamic_execution.py::test_invalid_planner_is_metered_without_specialist_work",
+        ],
+        "reason": "Vế nhận đầu ra đúng schema được đi trọn bởi hợp đồng kỹ năng, đường worker thật và việc cấp việc kèm json_schema; vế từ chối mới đi được nửa: sai schema và chèn lệnh bị từ chối hoặc trung tính hóa rõ ràng, còn JSON hỏng và HTML trong đầu ra mô hình chưa có phép thử nào đưa trực tiếp nên chỉ tính một phần.",
+    },
+    ("hệ thống", "human-in-the-loop"): {
+        "level": "có",
+        "tests": [
+            "tests/test_review_lifecycle.py::test_exact_version_and_independent_rights",
+            "tests/test_workforce.py::test_brief_worker_and_approved_asset",
+            "tests/test_c3_content_gate.py::test_content_contradictions_through_api",
+            "tests/test_client_reviewer_other_approvals.py::test_client_reviewer_cannot_decide_on_the_other_approval_paths",
+            "tests/test_review_lifecycle.py::test_edit_requires_new_independent_qa_and_rejection_is_final",
+            "tests/test_strategy_runtime_handoff.py::test_runtime_edits_qualified_decisions_and_recipient",
+        ],
+        "reason": "Vế mở bước tiếp được đi bởi phê duyệt đúng digest ghi sự kiện approved và mở phiên bản/chia sẻ; vế từ chối được đi bởi reviewer sai phạm vi 404 trên bốn đường, cấm tự phê duyệt 403 và trạng thái chưa duyệt giữ work_order là None. Cả hai vế đủ.",
+    },
+    ("hệ thống", "đánh giá"): {
+        "level": "có",
+        "tests": [
+            "tests/test_c3_content_gate.py::test_content_contradictions_through_api",
+            "tests/test_review_lifecycle.py::test_edit_requires_new_independent_qa_and_rejection_is_final",
+            "tests/test_c3_content_gate.py::test_qualified_resolution_is_scoped_to_a_save_and_rechecked_at_share",
+            "tests/test_role_qa.py::test_labelled_role_findings",
+        ],
+        "reason": "Cổng mở được đi bởi phê duyệt sau khi cổng tri thức ready rồi chia sẻ thành công; cổng đóng được đi bởi năm biến thể vi phạm đều 409 kèm đường revision, và mandate mất hiệu lực đóng cổng 409/412. Cả hai vế đủ, với role_qa bổ sung lớp dán nhãn tiêu chí.",
+    },
+    ("hệ thống", "retry"): {
+        "level": "có",
+        "tests": [
+            "tests/test_workforce.py::test_checkpoint_fencing_retries_and_failure",
+            "tests/test_billing_payments.py::test_a_failed_payment_makes_the_subscription_past_due_and_opens_three_attempts",
+            "tests/test_node_leases.py::test_fence_and_sibling_lifecycle",
+            "tests/test_campaign_lab.py::test_cancelled_retry_exhausted_and_budget_never_execute",
+        ],
+        "reason": "Cả hai vế có phép thử đã đọc: từng lần thử lại được ghi (journal workforce với outcome riêng, attempt_no của dunning, attempt đóng trong pool PostgreSQL), và hết trần thì chấm dứt xác định («failed», «unpaid», «Retry limit») mà không nhân đôi tác dụng (checkpoint chỉ còn director, tổng chi vẫn 0).",
+    },
+    ("hệ thống", "timeout"): {
+        "level": "có",
+        "tests": [
+            "tests/test_node_leases.py::test_expired_worker_and_unsent_sibling",
+            "tests/test_workforce.py::test_checkpoint_fencing_retries_and_failure",
+            "tests/test_node_leases.py::test_fence_and_sibling_lifecycle",
+            "tests/test_pool_dispatch.py::test_last_agency_balance_and_late_duplicate_bill",
+        ],
+        "reason": "Cả hai vế được đi trọn: quá hạn bị cắt và ghi nhận (deadline attempt hết hạn dẫn tới «unsent» trong ledger, journal ghi «lease_expired»/«timeout»), và sau cắt tác vụ về trạng thái xác định («queued» để thử lại hoặc «failed») chứ không treo.",
+    },
+    ("hệ thống", "idempotency"): {
+        "level": "có",
+        "tests": [
+            "tests/test_billing_payments.py::test_the_same_request_key_writes_once_and_other_content_is_a_conflict",
+            "tests/test_campaign_operations.py::test_scoped_rfq_pipeline_idempotency_and_commission_identity",
+            "tests/test_pool_dispatch.py::test_concurrent_receipts_and_dispatch_share_one_balance",
+            "tests/test_influence_execution.py::test_an_event_task_is_overdue_only_as_read_and_the_client_only_reads",
+        ],
+        "reason": "Cả hai vế có phép thử đã đọc với dữ liệu lưu: cùng khóa trả cùng payment/phiếu nhận và chỉ một dòng ledger/audit (kể cả khi trùng song song và restart tiến trình), còn cùng khóa đổi nội dung hoặc khóa không hợp lệ thì 409/422.",
+    },
+    ("hệ thống", "hủy tác vụ"): {
+        "level": "có",
+        "tests": [
+            "tests/test_campaign_operations.py::test_paid_reservation_stale_approval_and_retry_limits",
+            "tests/test_sales_journey_reliability.py::test_scoped_rfq_from_marketing_to_sales_acceptance",
+            "tests/test_workforce.py::test_withdraw_during_provider_call_fences_result_and_retries",
+            "tests/test_campaign_lab.py::test_cancelled_retry_exhausted_and_budget_never_execute",
+            "tests/test_workforce.py::test_queued_withdrawal_and_unrelated_grant_edit",
+        ],
+        "reason": "Hủy được ghi nhận (trạng thái «cancelled» ở slot hành động và hành trình, sự kiện workforce.recipient_revoked trong audit, run failed recipient_revoked) và sau hủy không bước nào chạy thêm (execute bị từ chối, provider không bao giờ được gọi); người không đủ thẩm quyền gửi hủy bị 404.",
+    },
+    ("hệ thống", "audit log"): {
+        "level": "một phần",
+        "tests": [
+            "tests/test_support_desk.py::test_every_staff_write_leaves_one_audit_event_and_a_client_write_leaves_none",
+            "tests/test_billing_payments.py::test_the_note_of_a_refund_decision_is_kept_with_the_refund",
+            "tests/test_support_desk.py::test_the_audit_listing_of_a_tenant_holds_the_events_of_that_tenant_only",
+            "tests/test_support_desk.py::test_at_the_database_the_owner_of_another_tenant_reads_no_audit_event_of_this_tenant",
+            "tests/test_error_response_hygiene.py::test_audit_listing_holds_no_event_or_secret_of_another_tenant",
+        ],
+        "reason": "Ghi thao tác tạo sự kiện với event/user_id/subject_id/details và vế đọc theo tenant được đi trọn ở hai tầng route và dòng (audit_read trên PostgreSQL); nhưng «sửa hoặc xóa sự kiện bị cấm» không có phép thử nào và trường thời điểm của sự kiện chưa được khẳng định, nên chỉ «một phần».",
+    },
+    ("hệ thống", "theo dõi chi phí"): {
+        "level": "có",
+        "tests": [
+            "tests/test_workforce.py::test_brief_worker_and_approved_asset",
+            "tests/test_wf03_budget.py::test_wf03_director_budget_boundary_matches_ledger",
+            "tests/test_pool_dispatch.py::test_receipt_after_revocation_only_changes_finances",
+            "tests/test_billing_payments.py::test_only_an_administrator_or_the_owner_writes_and_only_the_staff_of_this_tenant_reads",
+            "tests/test_wait_diagnostics.py::test_waits_are_scoped_read_only_and_coverage_is_explicit",
+        ],
+        "reason": "Chi phí được ghi theo lần gọi và run (journal token/microusd, ledger «hold» khớp reserved_microusd) và quyền đọc được đi trọn: chủ tenant và nhân viên đọc được, khách liên hệ với tenant khác 404 ở cả tầng route lẫn dòng.",
+    },
+    ("hệ thống", "fallback và định tuyến mô hình"): {
+        "level": "một phần",
+        "tests": [
+            "tests/test_adapter_fingerprint.py::test_changed_runtime_with_same_legacy_digest_yields",
+            "tests/test_adapter_rollout.py::test_mid_run_adapter_rollout",
+            "tests/test_product_guide_runtime.py::test_director_routes_to_one_bound_specialist_without_inference",
+            "tests/test_adapter_fingerprint.py::test_missing_runtime_approval_stops_worker_before_readiness",
+            "tests/test_adapter_fingerprint.py::test_fingerprint_is_approved_per_adapter",
+            "tests/test_adapter_fingerprint.py::test_token_limit_change_cannot_claim_partly_completed_run",
+        ],
+        "reason": "Vế «mô hình hoặc trọng số không được ghim bị từ chối» được đi trọn qua các phép thử fingerprint, khóa duyệt runtime và dispatcher không tương thích, nhưng «qua loopback» chưa có phép thử đường truyền nào và nhánh «dự phòng khi mô hình chính không có» không có mã lẫn phép thử, nên mức «một phần».",
+    },
+    ("hệ thống", "quyền theo workspace"): {
+        "level": "có",
+        "tests": [
+            "tests/test_business_workspace.py::test_staff_roles_tenant_client_and_private_draft",
+            "tests/test_client_isolation.py::test_client_reads_are_exact_and_symmetric",
+            "tests/test_client_isolation.py::test_pg_registration_and_workspace_choices",
+            "tests/test_client_isolation.py::test_scope_changes_and_revocation_apply_to_existing_session",
+            "tests/test_workforce.py::test_brief_worker_and_approved_asset",
+        ],
+        "reason": "Cả hai vế được đi trọn: vai đúng làm được và đọc đúng phạm vi (editor ghi được còn viewer bị chặn, một người hai workspace hai vai khác nhau), người ngoài và người thiếu quyền bị 404, và đổi vai/phạm vi thì quyền đổi ngay trên phiên hiện có kèm thu hồi.",
+    },
+}
+# ---- ITEM LINKS END
 
 
 def text_of(rel):
@@ -599,6 +935,42 @@ def check_links(files=None):
     return counts
 
 
+def item_level(key):
+    return ITEM_LINKS[key]["level"] if key in ITEM_LINKS else "chưa đọc"
+
+
+def check_item_links(files=None):
+    """Every checklist link must name an item of part H, one of the three read levels and, unless «chưa có», a test of a collected
+    file whose function is defined in that file. Returns the count of items per level; raises ValueError listing every problem."""
+    files = collected_tests() if files is None else files
+    known = set(part_h())
+    texts, problems = {}, []
+    for key, link in ITEM_LINKS.items():
+        if key not in known:
+            problems.append(f"{key}: not a checklist item of part H")
+            continue
+        if link["level"] not in LEVELS[:3]:
+            problems.append(f"{key}: the level of a read checklist item must be one of {LEVELS[:3]}")
+        if not link["tests"] and link["level"] in LEVELS[:2]:
+            problems.append(f"{key}: level «{link['level']}» without a read test")
+        for node in link["tests"]:
+            path, _, name = node.partition("::")
+            name = name.rsplit("::", 1)[-1].split("[")[0]  # the function of a method is named after its class
+            if path not in files:
+                problems.append(f"{key}: {path} is not a collected test file")
+                continue
+            if path not in texts:
+                texts[path] = (ROOT / path).read_text(encoding="utf-8")
+            if not re.search(rf"^\s*(?:async\s+)?def {re.escape(name)}\(", texts[path], re.M):
+                problems.append(f"{key}: {name} is not defined in {path}")
+    if problems:
+        raise ValueError("checklist links:\n  " + "\n  ".join(problems))
+    counts = dict.fromkeys(LEVELS, 0)
+    for key in part_h():
+        counts[item_level(key)] += 1
+    return counts
+
+
 def cell(value):
     return " ".join(str(value).split()).replace("|", "¦") or "—"
 
@@ -607,6 +979,7 @@ def render():
     """The lines of the generated block: a source line, then the three tables."""
     mods, groups, items, files = modules(), part_f(), part_h(), collected_tests()
     counts = check_links(files)
+    icounts = check_item_links(files)
     named = {m["id"]: [] for m in mods}
     for path in files:
         body = (ROOT / path).read_text(encoding="utf-8", errors="replace")
@@ -633,10 +1006,13 @@ def render():
         out.append(f"| {cell(g['group'])} | {', '.join(g['codes']) or '—'} | {cell(g['outside'])} | {worst} |")
     kinds = [kind for kind, _ in items]
     out += ["", f"### 3. Danh mục kiểm hệ thống AI (phần H của Master Instructions): {kinds.count('invocation')} mục invocation, {kinds.count('hệ thống')} mục hệ thống", "",
-            "| Danh mục | Mục kiểm | Mức |", "|---|---|---|"]
+            f"Mức của {len(items)} mục kiểm: " + ", ".join(f"{level} {icounts[level]}" for level in LEVELS) + ".", "",
+            "| Danh mục | Mục kiểm | Phép thử đã đọc | Mức |", "|---|---|---|---|"]
     for kind, item in items:
         link = ITEM_LINKS.get((kind, item))
-        out.append(f"| {kind} | {cell(item)} | {link['level'] if link else 'chưa đọc'} |")
+        tests = "<br>".join(cell(node) for node in link["tests"]) if link and link["tests"] else ""
+        reason = f"<em>{cell(link['reason'])}</em>" if link else ""
+        out.append(f"| {kind} | {cell(item)} | {cell('<br>'.join(part for part in (tests, reason) if part)) or '—'} | {item_level((kind, item))} |")
     return out
 
 
