@@ -97,13 +97,13 @@ Những giá trị này không mở được gì ngoài máy gốc. Nếu dựng
 
 - Cách cài và khởi động: `docs/AMC-START-ON-ANOTHER-MACHINE.md`, `HANDOFF.md`, `README.md` ở gốc repo. Quy trình lab (khóa, fingerprint, migrate): mục 5 của sổ.
 - Giá trị trong `lab/auto.env` chỉ để đọc và đối chiếu. Khi dựng lab mới, sinh giá trị mới theo `HANDOFF.md`; đừng dùng lại giá trị đã công bố.
-- Gói này chiếm khoảng 470 MB. Nếu chỉ cần mã, lấy bản clone bỏ thư mục `handover/`:
+- Gói này chiếm khoảng 470 MB. Nếu chỉ cần mã, lấy bản clone bỏ thư mục `handover/` (đã thử: 0 tệp dưới `handover/` trên đĩa, mọi tệp khác có đủ; mẫu `!/handover/**` chọn vậy vì Git Bash trên Windows đổi đối số dạng `!/handover/` thành đường dẫn Windows):
 
 ```bash
 git clone --filter=blob:none --no-checkout https://github.com/datnv41001/ac.git ac
 cd ac
 git sparse-checkout init --no-cone
-git sparse-checkout set '/*' '!/handover/'
+git sparse-checkout set '/*' '!/handover/**'
 git checkout main
 ```
 
