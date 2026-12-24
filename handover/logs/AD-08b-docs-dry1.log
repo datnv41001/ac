@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r69_docs.py", line 127, in <module>
+    status_plan, trace_plan = plan(STATUS, status_change), plan(TRACE, trace_change)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r69_docs.py", line 93, in plan
+    change(rows)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r69_docs.py", line 113, in status_change
+    assert line.count(AGY_DUPLICATE) == 2 and line.count(AGY_DUPLICATE + AGY_DUPLICATE) == 1 and line.count(AGY_SEMI) == 1, (line.count(AGY_DUPLICATE), line.count(AGY_SEMI))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (2, 0)

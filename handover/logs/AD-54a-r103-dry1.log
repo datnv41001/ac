@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r103.py", line 19, in <module>
+    DLOG = f"{PREFIX}-default-provisional.log" if PROV else f"{PREFIX}-default.log"
+              ^^^^^^
+NameError: name 'PREFIX' is not defined

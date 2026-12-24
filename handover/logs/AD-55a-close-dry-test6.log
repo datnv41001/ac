@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r62.py", line 136, in <module>
+    c.replace("| Việc kế |",
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\run_close.py", line 119, in replace
+    assert text.startswith(prefix) and (not prefix.startswith("|") or text.rstrip().endswith("|")), prefix
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: | Việc kế |

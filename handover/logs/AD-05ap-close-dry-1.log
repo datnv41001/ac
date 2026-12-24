@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r61.py", line 107, in <module>
+    assert MX["rows_tested"] == [1, 2, 3, 4, 7, 8, 9], MX
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'matrix_rows': 3, 'matrix_tests': 3, 'matrix_runs': 1, 'lab_only': 0, 'per_row': {'8': 3}, 'rows_tested': [8]}

@@ -1,0 +1,40 @@
+FsFs                                                                     [100%]
+================================== FAILURES ===================================
+_ test_manifest_and_readiness_cannot_select_records_of_another_tenant[sqlite] _
+
+api = <starlette.testclient.TestClient object at 0x0000027552B5FBC0>
+
+    def test_manifest_and_readiness_cannot_select_records_of_another_tenant(api):
+        owner, marketing, own = task_selection(api)
+        _, _, foreign = task_selection(api)
+        for route in ("readiness", "manifests"):
+            for field, value in outside(own, foreign, ("market", "kpi", "claims", "guidelines")):
+                for _ in range(2):
+                    response = api.post(marketing + "/" + route, headers=owner["headers"], json=own | {field: value})
+>                   assert response.status_code == 404 and response.json() == NOT_FOUND, (route, field, response.text)
+E                   AssertionError: ('readiness', 'target', '{"status":"needs_input","guidance":["Select an approved objective and KPI for this exact campaign"]}')
+E                   assert (200 == 404)
+E                    +  where 200 = <Response [200 OK]>.status_code
+
+tests\test_marketing_selection_scope.py:32: AssertionError
+__ test_proposal_selection_cannot_name_records_of_another_workspace[sqlite] ___
+
+api = <starlette.testclient.TestClient object at 0x00000275531E7AA0>
+
+    def test_proposal_selection_cannot_name_records_of_another_workspace(api):
+        owner, s, issue = workspace_with_price_issue(api)
+        _, other, _ = workspace_with_price_issue(api)
+        route, proposals = s["marketing"] + "/clarifications/propose", s["marketing"] + "/clarifications"
+        for field, value in outside(s["params"], other["params"], ("market", "kpi", "claims")):
+            for _ in range(2):
+                response = api.post(route, headers=owner["headers"], json={"selection": s["params"] | {field: value}, "correction": attestation(CASE, issue)})
+>               assert response.status_code == 404 and response.json() == NOT_FOUND, (field, response.text)
+E               AssertionError: ('target', '{"detail":"Select an approved objective and KPI for this exact campaign"}')
+E               assert (409 == 404)
+E                +  where 409 = <Response [409 Conflict]>.status_code
+
+tests\test_marketing_selection_scope.py:50: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_marketing_selection_scope.py::test_manifest_and_readiness_cannot_select_records_of_another_tenant[sqlite]
+FAILED tests/test_marketing_selection_scope.py::test_proposal_selection_cannot_name_records_of_another_workspace[sqlite]
+2 failed, 2 skipped in 4.80s

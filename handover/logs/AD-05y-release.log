@@ -1,0 +1,16 @@
+
+=== Lượt 44 · AD-05: nhóm không gian làm việc của dòng 3 — xếp loại 5 trường mã theo cách tra trong handler (4 trường chọn bản ghi có phép thử, 1 trường là khóa lệnh của chính người gọi ghi lý do); ba phép thử âm mới trong tests/test_workspace_identifier_scope.py cho ba route (brief không ghim được bản của tenant khác: 422; duyệt đơn giá không dùng được đề xuất hoặc bản chứng nhận của tenant khác: 404, kể cả ở route sự kiện tri thức; cấp quyền bàn làm việc không nêu được người không có vai trò nội bộ: 404), không ghi gì, đạt trên SQLite và PostgreSQL lab; trường còn mở của lượt 43 đóng; 9 lần đột biến: 4 đỏ đúng chỗ, 2 còn xanh vì lớp khác giữ, 3 đỏ sai lý do do tệp đặc tả; dòng 3 còn 7 thao tác và 33 trường chưa đối chiếu
+xác nhận lúc 2026-12-12 16:28:52
+git rev-parse HEAD: 51354654e57d3e128a6a40a1aec687211d9e917f
+backup/HEAD.txt:    51354654e57d3e128a6a40a1aec687211d9e917f
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 51354654e57d3e128a6a40a1aec687211d9e917f
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T16:07:20 age=21 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 16:07 đến 16:28: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này). Nhóm không gian làm việc của dòng 3 (3 route): ba route có phép thử âm trong `tests/test_workspace_identifier_scope.py` (`91f8f83`) — 5 trường mã xếp theo cách tra trong handler: 4 trường có phép thử, 1 trường ghi lý do (`key` của route cấp quyền). Trường còn mở của lượt 43 (`qualification_revision` ở route sự kiện tri thức) đóng ở lượt này. Bỏ phạm vi ở tra bản được chọn của brief (`pin` không lọc theo scope) thì đỏ (6,12 s; 201 thay cho 422: brief được tạo cùng bản của tenant khác); bỏ một lớp ở tra đề xuất của route duyệt thì phép thử còn xanh (6,51 s); bỏ ba lớp (đề xuất, nhận định gốc, bốn bản được nêu trong đề xuất) thì vẫn còn xanh (6,02 s), vì bản chào giá của nhận định gốc vẫn được tra có phạm vi; bỏ bốn lớp thì đỏ (5,73 s; 409 thay cho 404: lịch sử sự kiện được tra theo phạm vi nên nhận định của tenant khác coi như chưa duyệt); bỏ phạm vi ở tra bản chứng nhận trong `change_state` thì đỏ (5,64 s; 409 thay cho 404: bản của tenant khác không thuộc người duyệt này); bỏ điều kiện tenant khi tra thành viên ở route cấp quyền thì đỏ (6,49 s; 200 thay cho 404: quyền được cấp cho người của tenant khác). Ba lần chạy đầu của `pin` đỏ sai lý do vì tệp đặc tả của tôi (dư dấu ngoặc, tên `select` chưa được nhập ở module đó, rồi mất dấu ngoặc); bộ sinh đặc tả giờ kiểm biên dịch từng thay đổi trước khi chạy. Không sửa mã sản phẩm. Bộ mặc định trên cây `91f8f83`: 1055 thu thập, 676 đạt, 379 bỏ qua, 0 lỗi, 43 subtest đạt (447,49 s); phép thử mới: SQLite 3 đạt (6,83 s), lab 6 đạt (19,12 s)
+nhả khóa lúc 16:28:54 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

@@ -1,0 +1,30 @@
+tree 0fadd54 uncommitted=7
+started 2026-12-13 10:50:40
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_staff_subscribe_grant_change_and_cancel_the_subscription_through_the_page[sqlite] _
+tests\browser_billing.py:139: in test_staff_subscribe_grant_change_and_cancel_the_subscription_through_the_page
+    form.get_by_label("Gói", exact=True).focus()
+..\..\..\work\review-venv\Lib\site-packages\playwright\sync_api\_generated.py:11768: in focus
+    self._sync(self._impl_obj.focus(timeout=to_milliseconds(timeout)))
+..\..\..\work\review-venv\Lib\site-packages\playwright\_impl\locator.py:601: in focus
+    return await self._frame.focus(self._selector, strict=True, timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\playwright\_impl\frame.py:878: in focus
+    await self._channel.focus(
+..\..\..\work\review-venv\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+..\..\..\work\review-venv\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\playwright\_impl\utils\zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+E   playwright._impl._errors.TimeoutError: Locator.focus: Timeout 30000ms exceeded.
+E   Call log:
+E     - waiting for locator("#billing-desk").locator(".billing-new").get_by_label("Gói", exact=True)
+=========================== short test summary info ===========================
+FAILED tests/browser_billing.py::test_staff_subscribe_grant_change_and_cancel_the_subscription_through_the_page[sqlite]
+1 failed in 39.01s
+pytest exit=1
+ended 2026-12-13 10:51:23

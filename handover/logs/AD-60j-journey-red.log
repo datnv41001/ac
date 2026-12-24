@@ -1,0 +1,45 @@
+tree adc6999 uncommitted=1 | journey red: the drafts journey on the committed page (only the test file changed), 23:17:13
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_staff_write_drafts_and_the_check_stays_with_the_revision_it_read[sqlite] _
+tests\browser_influence_execution.py:380: in test_staff_write_drafts_and_the_check_stays_with_the_revision_it_read
+    expect(journey.card_of(worker).locator(".influence-run")).to_contain_text("Chưa có bản thảo nào.")
+E   AssertionError: Locator expected to contain text 'Chưa có bản thảo nào.'
+E   Actual value: Pha thực thi · Ứng viênLoại ứng viênKOLKOCBáo đàiTên ứng viênKênh hoặc báoChủ đềKhu vựcNgôn ngữKhách quan tâmPhí như đã biếtGhi chú nguồnLý do phù hợpThêm ứng viênChưa có ứng viên nào. 
+E   Call log:
+E     - Expect "to_contain_text" locator("#influence-list article").filter(has_text="Autumn serum launch, outreach to creators").locator(".influence-run") with timeout 5000ms
+E     - waiting for locator("#influence-list article").filter(has_text="Autumn serum launch, outreach to creators").locator(".influence-run")
+E       14 × locator resolved to <details open="" data-id="run" class="influence-run">…</details>
+E          - unexpected value "Pha thực thi · Ứng viênLoại ứng viênKOLKOCBáo đàiTên ứng viênKênh hoặc báoChủ đềKhu vựcNgôn ngữKhách quan tâmPhí như đã biếtGhi chú nguồnLý do phù hợpThêm ứng viênChưa có ứng viên nào."
+E   
+E   Aria snapshot:
+E   - group:
+E     - text: Pha thực thi · Ứng viên Loại ứng viên
+E     - combobox "Loại ứng viên":
+E       - option "KOL" [selected]
+E       - option "KOC"
+E       - option "Báo đài"
+E     - text: Tên ứng viên
+E     - textbox "Tên ứng viên"
+E     - text: Kênh hoặc báo
+E     - textbox "Kênh hoặc báo"
+E     - text: Chủ đề
+E     - textbox "Chủ đề"
+E     - text: Khu vực
+E     - textbox "Khu vực"
+E     - text: Ngôn ngữ
+E     - textbox "Ngôn ngữ"
+E     - text: Khách quan tâm
+E     - textbox "Khách quan tâm"
+E     - text: Phí như đã biết
+E     - textbox "Phí như đã biết"
+E     - text: Ghi chú nguồn
+E     - textbox "Ghi chú nguồn"
+E     - text: Lý do phù hợp
+E     - textbox "Lý do phù hợp"
+E     - button "Thêm ứng viên"
+E     - paragraph: Chưa có ứng viên nào.
+=========================== short test summary info ===========================
+FAILED tests/browser_influence_execution.py::test_staff_write_drafts_and_the_check_stays_with_the_revision_it_read[sqlite]
+1 failed, 1 deselected in 8.84s
+pytest exit=1

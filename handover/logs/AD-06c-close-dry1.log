@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r65.py", line 208, in <module>
+    assert len(REVIEW) == 21 and [line[:3] for line in REVIEW[2::2]] == [f"{n}. " for n in range(1, 11)], [line[:3] for line in REVIEW[2::2]]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['Phạ', '1. ', '2. ', '3. ', '4. ', '5. ', '6. ', '7. ', '8. ', '9. ', '10.']

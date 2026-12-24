@@ -1,0 +1,23 @@
+tree 434c5b9 uncommitted=8
+.Fs.sFss                                                                 [100%]
+================================== FAILURES ===================================
+_ test_a_price_or_scope_change_forces_a_new_signoff_of_the_current_revision[sqlite] _
+tests\test_commercial.py:92: in test_a_price_or_scope_change_forces_a_new_signoff_of_the_current_revision
+    assert first["digest"] == digest_of(type("Row", (), {"tenant_id": owner["tenant"], "client_id": client_a, "title": body["title"]})(), 1, 12000000, "VND", body["scope"])
+E   AssertionError: assert '3825fcbd5b82...74799129ea159' == 'a46af310ea21...51ff77507387e'
+E     
+E     - a46af310ea213c3ab477321050f776a2d5c761f9f863755fc1251ff77507387e
+E     + 3825fcbd5b82839107874c87b972814dac648c44b106e43e80074799129ea159
+_ test_every_staff_write_leaves_one_audit_event_and_a_client_signoff_leaves_none[sqlite] _
+tests\test_commercial.py:268: in test_every_staff_write_leaves_one_audit_event_and_a_client_signoff_leaves_none
+    assert api.post(base + PATH + "/" + second["id"] + "/revisions", headers=owner["headers"], json=terms(base_revision=1, reason="Scope extended")).status_code == 201
+E   AssertionError: assert 422 == 201
+E    +  where 422 = <Response [422 Unprocessable Content]>.status_code
+E    +    where <Response [422 Unprocessable Content]> = post((((('/api/tenants/bdfdb5bc-d286-4b55-96a6-6d0987422770' + '/commercial/sows') + '/') + 'd711db35-1714-4ea4-ac49-445cc7af0ab1') + '/revisions'), headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzYmM3YzE2Mi0zZWUyLTRhNGQtYTE3Mi00NjY0NjNhNTc...NhbCIsImF1ZCI6ImFtYy1hcGkiLCJpYXQiOjE3OTcxMjY0NDYsImV4cCI6MTc5NzEyNjc0Nn0.5CPMdhJIm05vxthcH2C7XMYRIfGsgRAkfljliRKvrgc'}, json={'scope': 'Landing page and two variants for the spring launch', 'price_amount': '12000000', 'currency': 'VND', 'base_revision': 1, ...})
+E    +      where post = <starlette.testclient.TestClient object at 0x0000018771DC3AA0>.post
+E    +      and   {'scope': 'Landing page and two variants for the spring launch', 'price_amount': '12000000', 'currency': 'VND', 'base_revision': 1, ...} = terms(base_revision=1, reason='Scope extended')
+=========================== short test summary info ===========================
+FAILED tests/test_commercial.py::test_a_price_or_scope_change_forces_a_new_signoff_of_the_current_revision[sqlite]
+FAILED tests/test_commercial.py::test_every_staff_write_leaves_one_audit_event_and_a_client_signoff_leaves_none[sqlite]
+2 failed, 2 passed, 4 skipped in 4.38s
+pytest exit=1

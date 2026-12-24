@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r104.py", line 226, in <module>
+    assert ACTIVE, lich[-900:]
+           ^^^^^^
+AssertionError: | Lịch | Lời gọi vẫn trùng khít với bản sao (lần kiểm gần nhất 15/12/2026 lúc 03:04). Ứng dụng báo `enabled` 1, trạng thái `active` ở đầu lượt 101 và lượt 103 (lượt 103 mở lúc 03:04, 20 phút sau khi lượt 102 nhả khóa lúc 02:44:27), lượt thứ mười lăm liên tiếp báo hoạt động trở lại. Một trăm ba lượt định kỳ có khóa tính đến lượt này; trong đó một trăm lẻ một lượt có tiến triển và hai lượt có khóa mà không ra kết quả kiểm chứng (lượt 13:13 ngày 13/12/2026 và lượt 18:51 ngày 14/12/2026); hai mươi bảy lượt không có khóa; review 8 gần nhất ở đầu lượt 22:04 ngày 14/12/2026 (lần thứ 12), lần thứ 13 mở ở đầu lượt 107 (mỗi lượt thất bại hoặc không có khóa dời thêm một lượt); lần rà 32 gần nhất ở đầu lượt 22:04 ngày 14/12/2026 (lần thứ ba), lần kế ở đầu lượt 131 (mỗi lượt thất bại hoặc không có khóa dời thêm một lượt) |

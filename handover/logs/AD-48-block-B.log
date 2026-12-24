@@ -1,0 +1,2 @@
+{"calls": 6, "returned": 6, "failed": 0, "returns": 1, "first_return": "3f302d875e09", "returns_after_the_first": 1, "first_differs_from_the_rest": false, "seconds": [5.25, 5.14, 5.079, 5.484, 5.125, 5.094], "prompt_n": [888, 888, 888, 888, 888, 888], "cached_tokens": [0, 0, 0, 0, 0, 0], "output_tokens": [101, 101, 101, 101, 101, 101]}
+exit=0

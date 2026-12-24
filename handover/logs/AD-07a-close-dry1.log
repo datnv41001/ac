@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r66.py", line 81, in <module>
+    assert (RED["passed"], RED["failed"], RED["skipped"]) == (701, 1, 411) and f"FAILED tests/test_body_identifier_inventory.py::{INVENTORY_TEST}" in c.log(RED_LOG), RED
+            ~~~^^^^^^^^^^
+KeyError: 'passed'

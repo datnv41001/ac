@@ -1,0 +1,27 @@
+ledger lines: 391 | unchanged since the full read: 371 | changed: 20
+   39 40 | ## 0. Trạng thái hiện tại | | Milestone |
+   39 40 | ## 0. Trạng thái hiện tại | | Hạng mục đang làm |
+   39 40 | ## 0. Trạng thái hiện tại | | Việc kế |
+   39 40 | ## 0. Trạng thái hiện tại | | Lượt trước |
+   39 40 | ## 0. Trạng thái hiện tại | | Lịch |
+   39 40 | ## 0. Trạng thái hiện tại | | Sàn test |
+   39    | ## 0. Trạng thái hiện tại | | Lab |
+   39 40 | ## 0. Trạng thái hiện tại | | Lượt đã lấy khóa, tính dồn |
+   39 40 | ## 0. Trạng thái hiện tại | | Trong đó có tiến triển |
+   39 40 | ## 0. Trạng thái hiện tại | | Lượt có tiến triển từ review 8 gần nhấ
+   39 40 | ## 0. Trạng thái hiện tại | | Lượt có tiến triển từ lần rà 32 gần nh
+   39 40 | ## 0. Trạng thái hiện tại | **Checkpoint cho lượt kế (ghi 
+   39 40 | ## 7. Hạng mục | | AD-05 |
+   39 40 | ## 8. Phiếu hạng mục đang  | | 6. Scope |
+   39 40 | ## 8. Phiếu hạng mục đang  | | 10. Acceptance criteria |
+   39 40 | ## 8. Phiếu hạng mục đang  | | 11. Test requirements |
+   39 40 | ## 8. Phiếu hạng mục đang  | | 14. Required evidence |
+   39 40 | ## 8. Phiếu hạng mục đang  | | 15. Stop, rollback, handoff |
+   39 40 | ## 12. Bảng điều khiển và  | | Kiểm thử |
+   39 40 | ## 12. Bảng điều khiển và  | | Kế tiếp |
+archive: lines 886 -> 890 | added 4 | removed 0
+    | 2026-12-12, 14:29 đến 14:43 | AD-05 | `AD-05` giữ IN_PROGRESS. Route đề xuất làm rõ đơn giá của dòng 3 có phép thử ở `tests/test_clarification_propo
+    | 2026-12-12, 14:05 đến 14:22 | AD-05 | `AD-05` giữ IN_PROGRESS. Route quyết định của bàn làm việc nghiệp vụ của dòng 3 có phép thử ở `tests/test_busi
+    | Bộ mặc định, cây `f2efb24`, lượt 14:43 ngày 12/12/2026 | 669 đạt, 372 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (441,03 s); thu thập 1041. `tests/test_
+    | Bộ mặc định, cây `39b2cfb`, lượt 14:22 ngày 12/12/2026 | 668 đạt, 371 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (434,07 s); thu thập 1039. `tests/test_
+files changed since the full read: ['docs/AMC-AUTO-DEV-ARCHIVE.md', 'docs/AMC-AUTO-DEV-LEDGER.md', 'docs/AMC-AUTO-DEV-LESSONS.md', 'docs/AMC-SECURITY-NEGATIVE-TEST-MATRIX.md', 'tests/test_business_desk_identifier_scope.py', 'tests/test_clarification_proposal_scope.py']

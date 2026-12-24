@@ -1,0 +1,10 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_staff_write_and_the_client_approves_each_item_before_the_handover_through_the_page[sqlite] _
+tests\browser_influence.py:212: in test_staff_write_and_the_client_approves_each_item_before_the_handover_through_the_page
+    expect(rights).to_contain_text(FIRST)
+E   AssertionError: Locator expected to contain text 'The KOL may reuse three photos of the collection'
+E   Actual value: None
+=========================== short test summary info ===========================
+FAILED tests/browser_influence.py::test_staff_write_and_the_client_approves_each_item_before_the_handover_through_the_page[sqlite]
+1 failed in 11.31s

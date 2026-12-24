@@ -1,0 +1,104 @@
+=== CHARTER LINES ===
+docs/PRODUCT_SPEC_V1.md:121: | MKT-14 | PR & Influence | media list, PR brief, press release draft, KOL research, outreach draft, rights/contract records, events |
+docs/AMC-WORK-BREAKDOWN.md:72: | MKT-14 | PR & Influence | WF-15 | Đặc tả | Duyệt quyền hình ảnh, claim và phát ngôn KOL trước khi bàn giao. |
+docs/AMC-WORK-BREAKDOWN.md:128: | ai-pr-influencer-event-coordinator | Khối Activation & Growth | Chốt quyền hình ảnh và phát ngôn → brand duyệt brief KOL/sự kiện. |
+docs/AMC-MASTER-INSTRUCTIONS.md:75: Nghiên cứu nghiệp vụ marketing: chiến lược, market intelligence, nghiên cứu khách hàng, quản trị thương hiệu, content marketing, thiết kế sáng tạo, sản xuất video, SEO, AEO và GEO, performance marketing, social media, email, marketing automation, CRM và lead generation, thương mại điện tử, website và landing page, tối ưu chuyển đổi, PR và truyền thông, affiliate và influencer, sự kiện và offline, phân tích, vận hành 
+docs/AMC-MASTER-INSTRUCTIONS.md:101: Marketing có trách nhiệm: không phục vụ spam, gian lận quảng cáo, đánh giá giả, tương tác giả, giả mạo thương hiệu hay việc trái pháp luật. Không tự đưa ra tuyên bố về sản phẩm khi chưa có nguồn xác minh. Hỗ trợ quản lý consent, quyền từ chối, chính sách dữ liệu, bản quyền và phê duyệt nội dung có rủi ro. Quy định pháp luật và chính sách nền tảng phải xác minh theo thị trường và thời điểm áp dụng.
+docs/AMC-MASTER-INSTRUCTIONS.md:122: | PR, đối tác, sự kiện, offline: báo chí, influencer, KOL và KOC, affiliate, partner, hội chợ, webinar, tài liệu bán hàng, QR, điểm bán | MKT-14; WF-15 |
+docs/IMPLEMENTATION_STATUS.md:9: **Brief truyền thông và quyền duyệt (MKT-14) · sandbox, vòng tự động nội bộ ngày 13/12/2026; mục `AD-09` đóng ở mức L3 trong lab.** Một brief truyền thông (PR, KOL, sự kiện) của agency cho một khách gắn ba loại mục: quyền hình ảnh, claim về sản phẩm và phát ngôn KOL; mỗi mục có các bản đánh số. Nhân viên lập brief, thêm mục và sửa mục (mỗi lần sửa lập một bản mới); người liên hệ của khách đọc từng bản và duyệt bản hi
+docs/IMPLEMENTATION_STATUS.md:100: | MKT-14 | Đặc tả; phần trong sandbox ở mức L3 trong lab | Chưa có run đủ điều kiện cho PR/Influencer/Events; mới có phần trong sandbox (brief truyền thông với quyền hình ảnh, claim và phát ngôn KOL được người liên hệ của khách duyệt trước khi bàn giao ở mục `AD-09`), chưa nghiệm thu. [Đối chiếu từng module][mkt] |
+docs/PR9-TRACEABILITY.md:59: | MKT-14 | PR & Influence | in_progress | [API](../app/influence.py) · [phép thử API](../tests/test_influence.py) · [hành trình Chromium](../tests/browser_influence.py); chạy cục bộ trên `main` nội bộ ngày 13/12/2026, chưa có URL CI | Brief truyền thông với mục ba loại, bản đánh số của một mục, lần duyệt của người liên hệ theo số bản và digest, lượt bàn giao được giữ: có trong sandbox ở mức L3 trong lab: mục `AD-09` 
+docs/SECURITY_AND_GA_BLOCKERS.md:29: PR #59 merged for internal development at `4140563a89539acd19f1a7d5a16662c8dec5f6af`. Production and Commercial GA remain **NO-GO**. Connected synthetic events establish traceability only. Practitioner acceptance, customer rights, media authority, measured outcomes and full costs are open. [Scope and technical receipts](evaluation/connected-workforce/README.md)
+docs/SECURITY_AND_GA_BLOCKERS.md:31: PR #58 merged for internal engineering at `1c40ad3185ac49415c3f555bb5b6406e2cdd8cb1`. The WF-08 follow-up uses synthetic material with a scoped job, revision-bound QA and a local deterministic producer. External publishing, model budgets, customer media rights, real outcomes and practitioner release approval remain separate gates. [Run evidence and outstanding gates](evaluation/workforce-video/README.md)
+docs/SECURITY_AND_GA_BLOCKERS.md:44: Schema 3 introduced PostgreSQL row policies for client delivery. At the PR #48 baseline the schema is v26, with Business v3, C3 v5 and sandbox ops/2. The unchecked gates below cover the entire product. An internal control can have passing tests while the broader production gate remains open. [Current scope and evidence](IMPLEMENTATION_STATUS.md) · [Handoff](../HANDOFF.md)
+docs/SECURITY_AND_GA_BLOCKERS.md:74: - SAA-02 verifies addresses through a private synthetic mailbox and requires acceptance for invited members. Production email delivery, abuse protection and account recovery remain open. See the [verified identity handoff](PR15-IDENTITY.md) and [v19 onboarding threat model and backlog](PR16-ONBOARDING.md).
+=== AD-09 BASELINE (influence module) ===
+influence routes: 7 | tables: 4 | policies: 10 | triggers: 4
+influence test functions: 4 | browser: 1
+delivery routes: 6
+files under app/ mentioning the remaining parts: 50 ['app/business_intake.py:1', 'app/business_knowledge.py:2', 'app/c3_assets.py:4', 'app/c3_clarification.py:9', 'app/c3_content_evidence.py:5', 'app/c3_customer_assets.py:7', 'app/c3_evidence_review.py:1', 'app/c3_journey.py:1', 'app/c3_marketing.py:2', 'app/c3_projection.py:11', 'app/c3_releases.py:2', 'app/c3_skill_library.py:1', 'app/c3_strategy_handoff.py:14', 'app/c3_studio.py:9', 'app/c3_studio_routes.py:2', 'app/campaign_channels.py:7', 'app/campaign_content_pack.py:2', 'app/campaign_lab.py:1', 'app/campaign_operations.py:19', 'app/campaign_operations_capabilities.py:3', 'app/campaign_operations_contracts.py:2', 'app/campaign_planner.py:1', 'app/campaign_planner_pack.py:6', 'app/claim_desk.py:5', 'app/commercial_meaning.py:1', 'app/commercial_scope.py:4', 'app/influence.py:1', 'app/influence_models.py:2', 'app/knowledge_authority.py:9', 'app/knowledge_contracts.py:15', 'app/marketing_catalog.py:2', 'app/measurement_integrity.py:11', 'app/product_guide_admission.py:4', 'app/product_guide_runtime.py:3', 'app/product_guide_studio.py:4', 'app/production_studios.py:1', 'app/recipients.py:1', 'app/registry_qa.py:1', 'app/research_strategy.py:9', 'app/services/marketing.py:2']
+files under migrations/ mentioning the remaining parts: 5 ['migrations/017_verified_identity.sql:2', 'migrations/apply.py:1', 'migrations/influence/001_briefs.sql:1', 'migrations/knowledge_commerce.py:3', 'migrations/product_guide.sql:1']
+files under tests/ mentioning the remaining parts: 120 ['tests/browser_c3_clarification.py:3', 'tests/browser_campaign_engine.py:1', 'tests/browser_campaign_lab.py:1', 'tests/browser_catalog.py:3', 'tests/browser_channel_edition.py:3', 'tests/browser_claim_desk.py:1', 'tests/browser_delivery.py:1', 'tests/browser_influence.py:2', 'tests/browser_knowledge_center.py:5', 'tests/browser_premium_ui.py:3', 'tests/browser_product_guide.py:1', 'tests/browser_product_guide_order.py:2', 'tests/browser_rfq_card.py:1', 'tests/browser_service_landing_edit.py:1', 'tests/browser_strategy_benchmark.py:5', 'tests/browser_strategy_handoff.py:1', 'tests/browser_strategy_qa_share.py:2', 'tests/browser_strategy_stability.py:3', 'tests/c3_fixtures.py:12', 'tests/campaign_planner_editor.py:3', 'tests/check_engine_receipts.py:1', 'tests/consultation_fixtures.py:6', 'tests/evaluation/c3/build_practitioner_pilot.py:2', 'tests/evaluation/c3/compare_repeats.py:4', 'tests/evaluation/c3/grounded_composer_study.py:6', 'tests/evaluation/c3/product_qualification_summary.py:1', 'tests/evaluation/c3/run_comparison.py:1', 'tests/evaluation/c3/stronger_role.py:2', 'tests/evaluation/compare_guide_selections.py:3', 'tests/evaluation/department/creative_measurement.py:5', 'tests/evaluation/department/handoff-v1/PROTOCOL.md:1', 'tests/evaluation/department/handoff-v1/inputs.json:7', 'tests/evaluation/department/handoff-v2/blind-read/anonymous.json:4', 'tests/evaluation/department/handoff-v2/blind-read/reader-A.json:1', 'tests/evaluation/department/handoff-v2/blind-read/reader-B.json:2', 'tests/evaluation/department/handoff-v2/gold.json:4', 'tests/evaluation/department/handoff-v2/inputs.json:2', 'tests/evaluation/department/handoff-v2/metrics.json:6', 'tests/evaluation/department/pilot.py:3', 'tests/evaluation/department/run.py:1']
+files under catalog/ mentioning the remaining parts: 8 ['catalog/agent_roles.json:2', 'catalog/marketing-skills/campaign-channel-v1.json:1', 'catalog/marketing-skills/kpi-measurement-v1.json:5', 'catalog/product-use-guide-v1.json:1', 'catalog/research-strategy-v1.json:4', 'catalog/research-strategy-v2.json:4', 'catalog/research-strategy-v3.json:12', 'catalog/workflows.json:4']
+--- sample lines under app/ and migrations/
+   app/business_knowledge.py:31:        conflict("Legacy import owns this subject; create a separately reviewed replacement")
+   app/business_knowledge.py:134:            "placement": assertion["placement"],
+   app/c3_clarification.py:79:                replacement = s.get(m.KnowledgeRevision, receipt.result["claim"])
+   app/c3_clarification.py:82:                    "claim": replacement.id,
+   app/c3_clarification.py:83:                    "unit": replacement.data["assertion"]["price"]["unit"],
+   app/c3_clarification.py:84:                    "state": s.summary(replacement)["state"],
+   app/c3_clarification.py:85:                    "required_qualification": approval_category(replacement.data["assertion"]),
+   app/c3_clarification.py:86:                    "own": replacement.author == s.actor,
+   app/c3_clarification.py:140:        replacement = draft("claim", claim.subject, {**claim.data, "binding": bound, "assertion": assertion}, "public", claim.revision)
+   app/c3_clarification.py:148:                "claim": replacement,
+   app/c3_clarification.py:212:            product = s.get(m.KnowledgeRevision, offer.data["placement"]["product"])
+   app/c3_evidence_review.py:61:            placement=claim.data["assertion"]["placement"],
+   app/c3_projection.py:14:from .commercial_scope import same_placement
+   app/c3_projection.py:105:    placement = dict(product=product.id, variant=item.id if item.kind == "variant" else None, market=market.id,
+   app/c3_projection.py:109:        if not same_placement(placement, entry["placement"]):
+   app/c3_projection.py:207:                    items.append({"id":row.id, "label":published["wording"], "scope":published["placement"],
+   app/c3_strategy_handoff.py:188:            reasons.append("asset_placement_mismatch")
+   app/c3_strategy_handoff.py:192:        reasons.append("strategy_placement_mismatch")
+   app/c3_strategy_handoff.py:202:        "placement": projection["channel"], "option": body.option, "objective": projection["objective"],
+   app/c3_strategy_handoff.py:239:                              permitted_use="internal strategy review within the pinned placement")
+   app/c3_strategy_handoff.py:256:        "audience": projection["audience"], "placement": projection["channel"],
+   app/c3_strategy_handoff.py:259:        "assets": [dict(id=k, option=o, placement=p, label=label, purpose=use)
+   app/c3_strategy_handoff.py:292:            "recipient", "asset_type", "asset", "purpose", "placement", "option", "objective", "audience", "buyer_persona",
+   app/c3_strategy_handoff.py:408:    data = {"version": VERSION, "request": body.model_dump(), "scope": view["scope"], "placement": view["placement"],
+   app/campaign_channels.py:112:            "test": tr("So sánh hai cách mở đầu. Giữ nguyên lời mời hành động, vị trí và điều kiện.", "Compare two opening lines while holding action, placement and terms constant."),
+   app/campaign_operations_capabilities.py:1:"""Fixed local destinations and exact group approvals for sandbox placement."""
+   app/campaign_operations_capabilities.py:12:    ("rehearse_placement","paid_media","sandbox_ad_slot"): {"copy","ad"},
+   app/campaign_operations_contracts.py:23:    action_type: Literal["render_preview", "rehearse_placement"]
+   app/claim_desk.py:67:    place = statement["placement"]
+   app/claim_desk.py:78:        "placement": context,
+   app/claim_desk.py:129:            key: refs[key, value].data["name"] for key, value in entry["assertion"]["placement"].items() if key in ("product", "variant", "market") and value
+   app/claim_desk.py:156:@router.get("/placements", dependencies=[Depends(no_cache)])
+   app/claim_desk.py:157:def placements(term: str = Query("", max_length=100), s=Depends(reader)):
+   app/commercial_meaning.py:57:    """Anchor suggestions to the assessed sentence. Never infer a replacement source."""
+   app/commercial_scope.py:38:def same_placement(first, second):
+   app/commercial_scope.py:39:    def scope(placement):
+   app/commercial_scope.py:40:        label = placement["region"]
+   app/commercial_scope.py:41:        return placement | {"region": TERRITORY_BY_LABEL.get(label, label)}
+   app/influence.py:23:from .influence_models import InfluenceRevision as Revision
+   app/influence_models.py:63:class InfluenceRevision(Base):
+   migrations/017_verified_identity.sql:83:-- Scope transitions operate only on an existing membership. Create its replacement
+   migrations/017_verified_identity.sql:95:CREATE TRIGGER replacement_portal_grant AFTER UPDATE OF role,client_id ON memberships
+   migrations/apply.py:317:            raise ValueError("Drain admission and wait for active windows to expire before quota key replacement")
+   migrations/influence/001_briefs.sql:2:-- sequence stays at 27. A communication brief of one client holds items of three kinds (image rights, a claim, a KOL
+   migrations/knowledge_commerce.py:41:        value = f"({row}.data->'placement'->>'region')"
+   migrations/knowledge_commerce.py:46:        f"(a.data->'placement'->>'{k}') {equal} (b.data->'placement'->>'{k}')" for k in ("product", "market", "variant", "channel", "locale")
+   migrations/knowledge_commerce.py:80:        AND l.relation='product' AND l.target_id=(a.data->'placement'->>'product')
+   migrations/product_guide.sql:52:    OR coalesce(decision#>>'{work_order,placement}','') NOT IN ('web','owned product page')
+   catalog/agent_roles.json:243:    "id": "ai-pr-influencer-event-coordinator",
+   catalog/agent_roles.json:244:    "display_name": "AI PR/Influencer/Event Coordinator",
+   catalog/marketing-skills/campaign-channel-v1.json:13:  "method": "Choose a message placement on the authorized channel; say why it fits the buyer, what changes, and what stays constant.",
+   catalog/product-use-guide-v1.json:98:              "checklist"
+   catalog/research-strategy-v3.json:443:      "method": "Choose a message placement on the authorized channel; say why it fits the buyer, what changes, and what stays constant.",
+   catalog/workflows.json:101:    "id": "WF-15 PR/Influencer/Events",
+   catalog/workflows.json:103:    "steps": "research -> shortlist -> outreach draft -> brief/contract checklist -> logistics -> measurement",
+   catalog/workflows.json:104:    "approval_and_errors": "KOL/giá/thỏa thuận cần người phê duyệt",
+=== LEDGER ANCHORS ===
+| AD-60 | -> [(193, '| AD-60 | 3 · MKT-14, phần ngoài tín hiệu nghiệm thu: nghiên cứu và chọn KOL, media list, thông cáo báo chí, thư liên hệ, mẫu phát ngôn và kiểm «giữ đúng phạm vi», hợp đồ', ' khi bắt đầu; mở ở lượt 15:21 ngày 13/12/2026 khi kết thúc giai đoạn bốn module, theo quy tắc ở mục 9 | OPEN |')]
+| Chờ chủ dự án | -> [(18, '| Chờ chủ dự án | Hai gói quyết định XD-01, XD-02 (mục 10); bốn đề xuất chờ duyệt ở lưu trữ phần G: G-7 (phiên giữ khóa bị gián đoạn rồi tiếp tục), G-8 (một lượt nghiên c', ' mại; phạm vi bảng điều khiển Platform Super Admin xuyên tenant (`/operator/*`) và kênh gửi cảnh báo quá hạn |')]
+| Hạng mục đang làm | -> [(14, '| Hạng mục đang làm | Không còn hạng mục IN_PROGRESS: `AD-57` (phần ngoài tín hiệu nghiệm thu của SAA-09 trong sandbox: trung tâm trợ giúp, phiếu hỗ trợ nối sự cố `AD-06`', 'u 15 trường ở mục 8 trước khi viết mã, theo dòng «Việc kế». `AD-35` chờ chủ dự án (AD-49, cách đọc câu cổng) |')]
+| Việc kế | -> [(15, '| Việc kế | Theo thứ tự bảng mục 7: `AD-07` đóng ở mức L3 trong lab ở lượt 09:45 ngày 13/12/2026 (phiếu ở lưu trữ phần E; phần ngoài tín hiệu nghiệm thu của AGY-03 là AD-', 'i AD-59 theo review 8 lần thứ 11; đề xuất G-10 chờ chủ dự án; `AD-61` xếp sau nhóm đó trừ khi chủ dự án đổi. |')]
+| Hạng mục của vòng tự động | -> [(372, '| Hạng mục của vòng tự động | 62 hạng mục (AD-00 đến AD-61): DONE 23, OPEN 36, IN_PROGRESS 0, BLOCKED 3 (AD-35, AD-49, AD-50; chờ chủ dự án) |', ' hạng mục (AD-00 đến AD-61): DONE 23, OPEN 36, IN_PROGRESS 0, BLOCKED 3 (AD-35, AD-49, AD-50; chờ chủ dự án) |')]
+| Kế tiếp | -> [(390, '| Kế tiếp | Sau M3, chốt lúc 01:00 ngày 13/12/2026: AD-06 đến AD-09 (bốn module trong sandbox), rồi AD-56 (bộ nhận webhook đầu tiên và phép thử dòng 5); AD-55 đóng ở lượt', ': tài liệu `docs/SUPPORT-OPERATIONS.md`, dòng SAA-09 và đóng AD-57 ở mức L3 trong lab (`8e5b88c`, `0bf2a1c`) |')]
+## 8.  -> [(205, '## 8. Phiếu hạng mục đang làm', '## 8. Phiếu hạng mục đang làm')]
+### AD- -> [(209, '### AD-35 · Benchmark WF-03 với model trình diễn trên 10 brief, sau cổng đo của AD-46', '### AD-35 · Benchmark WF-03 với model trình diễn trên 10 brief, sau cổng đo của AD-46')]
+## 9. Milestone hiện tại -> [(231, '## 9. Milestone hiện tại và tiêu chí', '## 9. Milestone hiện tại và tiêu chí')]
+| Sàn test | -> [(20, '| Sàn test | Mặc định (SQLite): chạy lại ở lượt 09:50 ngày 14/12/2026 trên cây `9f537d1` (theo đúng lệnh ở mục 5; sau khi sửa phép thử cửa sổ dấu giờ của bộ nhận webhook ', 'te.log`); năm brief đóng băng `1 passed in 358.95s (0:05:58)` (lượt 23:01, `$W/logs/AD-35c-cold-frozen.log`) |')]
+=== ARCHIVE PARTS ===
+[(14, '## A. Nhật ký'), (487, '## B. Quyết định'), (618, '## C. Nguồn nghiên cứu'), (651, '## D. Số đo nền và fingerprint runtime'), (797, '## E. Phiếu của hạng mục đã đóng'), (1478, '## F. Kiểm chứng lịch tự động'), (1498, '## G. Đề xuất chờ chủ dự án duyệt')]
+  C[618]: '## C. Nguồn nghiên cứu'
+  C[619]: ''
+  C[620]: 'Mỗi nghiên cứu ghi: ngày, chủ đề, nguồn, ngày truy cập hay phiên bản, độ tin cậy, điều rút ra, hạng mục áp dụng. Phân biệt dữ liệu đã xác minh, giả th'
+  C[621]: ''
+  C[622]: '| Ngày | Chủ đề | Nguồn | Độ tin cậy | Điều rút ra | Áp dụng |'
+  C[623]: '|---|---|---|---|---|---|'
+  B[487]: '## B. Quyết định'
+  B[488]: ''
+  B[489]: 'Quyết định quan trọng: việc quyết, lý do, phương án đã loại, rủi ro còn lại, người quyết.'
+  B[490]: ''
+  B[491]: '| Ngày | Việc quyết | Lý do | Phương án đã loại | Rủi ro còn lại | Người quyết |'
+  B[492]: '|---|---|---|---|---|---|'

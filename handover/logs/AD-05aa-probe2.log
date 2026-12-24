@@ -1,0 +1,18 @@
+PROBE readiness foreign market 404 {"detail":"Knowledge resource not found"}
+PROBE readiness own 200 {"status":"ready","guidance":[]}
+PROBE manifests foreign market (key unbound) 404 {"detail":"Knowledge resource not found"}
+PROBE manifests own 201 10886be3-1647-4bba-bac0-6415f6d79789
+PROBE manifests own again 201 same id
+PROBE manifests foreign market (key bound) 409 {"detail":"Command key already used with different inputs"}
+PROBE readiness own after manifest 200 {"status":"ready","guidance":[]}
+PROBE manifests foreign market (other key) 404 {"detail":"Knowledge resource not found"}
+.PROBE readiness foreign market 404 {"detail":"Knowledge resource not found"}
+PROBE readiness own 200 {"status":"ready","guidance":[]}
+PROBE manifests foreign market (key unbound) 404 {"detail":"Knowledge resource not found"}
+PROBE manifests own 201 32022ed2-d9b9-4aee-ac87-d175a25946d4
+PROBE manifests own again 201 same id
+PROBE manifests foreign market (key bound) 409 {"detail":"Command key already used with different inputs"}
+PROBE readiness own after manifest 200 {"status":"ready","guidance":[]}
+PROBE manifests foreign market (other key) 404 {"detail":"Knowledge resource not found"}
+.
+2 passed in 6.96s

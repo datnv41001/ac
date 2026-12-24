@@ -1,0 +1,10 @@
+mutation 1 (def add_outcome(): the rival request key before add_outcome is no longer caught: pytest exit 1 | reverted: True | tree: [] | KILLED
+   E   sqlalchemy.exc.IntegrityError: (builtins.Exception) dup | E   AssertionError: (500, 'Internal Server Error') | E   assert 500 == 409 | E    +  where 500 = <Response [500 Internal Server Error]>.status_code
+mutation 2 (def add_outcome(): the taken request key of add_outcome falls to the other message: pytest exit 1 | reverted: True | tree: [] | KILLED
+   E   AssertionError: The brief or its subject changed between the read and this write; read it again | E   assert 'already recorded' in 'the brief or its subject changed between the read and this write; read it again' | E   AssertionError: The brief or its subject changed between the read and this write; read it again | E   assert 'already recorded' in 'the brief or its subject changed between the read and this write; read it again'
+mutation 3 (def reconcile_outcome(): the rival receipt before reconcile_outcome is no longer caught: pytest exit 1 | reverted: True | tree: [] | KILLED
+   E   sqlalchemy.exc.DBAPIError: (builtins.Exception) receipt | E   AssertionError: (500, 'Internal Server Error') | E   assert 500 == 409 | E    +  where 500 = <Response [500 Internal Server Error]>.status_code
+mutation 4 (def totals(): the summary no longer tells reconciled figures from declared ones: pytest exit 1 | reverted: True | tree: [] | KILLED
+   E   AssertionError: assert {'computed_at...ons': 0, ...}} == {'computed_at...s': 460, ...}} | E   AssertionError: assert {'computed_at...ons': 0, ...}} == {'computed_at...s': 460, ...}}
+tree after the mutations: []
+RESULT: 4 of 4 mutations killed

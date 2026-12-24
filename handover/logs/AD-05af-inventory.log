@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r51_row8_inventory.py", line 66, in <module>
+    deps = sorted(set(dependencies(dependant)))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r51_row8_inventory.py", line 43, in dependencies
+    yield from dependencies(dependency)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r51_row8_inventory.py", line 42, in dependencies
+    yield f"{call.__module__}.{call.__name__}"
+                               ^^^^^^^^^^^^^
+AttributeError: 'HTTPBearer' object has no attribute '__name__'. Did you mean: '__ne__'?

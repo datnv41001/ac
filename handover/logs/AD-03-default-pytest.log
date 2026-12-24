@@ -1,0 +1,17 @@
+default suite start 14:13:07
+.........ssssssssssssss.......................................ss.......s [  7%]
+.s.s.s.ss.ssss....................ssssssssssssssssssss..ss.............. [ 15%]
+....s..ssssssssssssssss................s..............s.s.s..s......s..s [ 22%]
+.s.s.ss...s.s.ss.s.s.ssss.s.s.ss....s.....sss...ss.......ss.s..s........ [ 30%]
+.........s.s.sss.s.s.sssssssssssssss................s....s.s.s..s..s...s [ 37%]
+ssss.s.s.s.s.s.s.s.s...sss.sss.s...sss...sss.ss.s......s.s.s.........ss. [ 45%]
+..........................sssssssss....s.sss.s...sssssssssssssssssssssss [ 53%]
+sssss.ssss..ss.......s...................sss.s............ssssss..s.s.s. [ 60%]
+sssssss....s............ssssssss.ss.s.ss.s.s.s.ss.s.s.ss..........s..s.. [ 68%]
+s........................sssss................ssss..ss.ssss............. [ 75%]
+......s...ssssss.............sssssssssssssss............................ [ 83%]
+........ssssss......................................................ssss [ 91%]
+ss.s.s.ssssssssss.ssssssss...........................................s.s.ss..ss.s..s                  [100%]
+614 passed, 334 skipped, 43 subtests passed in 374.38s (0:06:14)
+pytest exit=0
+suite end 14:19:31

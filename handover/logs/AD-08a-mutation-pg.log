@@ -1,0 +1,38 @@
+tree 80cb8ce uncommitted=9
+started 2026-12-13 10:20:57
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_____________________________ test_probe[sqlite] ______________________________
+<string>:2: in test_probe
+    ???
+..\tmp\probe_mutate.py:93: in _probe
+    _test(**values)
+tests\test_billing.py:402: in test_every_staff_write_leaves_one_audit_event_and_a_replay_leaves_none
+    assert audit_of(started["id"]) == subscribed
+E   AssertionError: assert [] == [('billing.su...b899abe877d')]
+E     
+E     Right contains one more item: ('billing.subscribed', '166cab6f-6e27-4296-9751-7b899abe877d')
+E     Use -v to get more diff
+____________________________ test_probe[postgres] _____________________________
+<string>:2: in test_probe
+    ???
+..\tmp\probe_mutate.py:93: in _probe
+    _test(**values)
+tests\test_billing.py:402: in test_every_staff_write_leaves_one_audit_event_and_a_replay_leaves_none
+    assert audit_of(started["id"]) == subscribed
+E   AssertionError: assert [] == [('billing.su...8d9228b4c60')]
+E     
+E     Right contains one more item: ('billing.subscribed', 'fb2bb1be-1aa4-4c42-9b92-e8d9228b4c60')
+E     Use -v to get more diff
+============================== warnings summary ===============================
+..\..\..\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:915
+  C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:915: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; agency_fixtures
+    self.import_plugin(import_spec, consider_entry_points=True)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED ::test_probe[sqlite] - AssertionError: assert [] == [('billing.su...b8...
+FAILED ::test_probe[postgres] - AssertionError: assert [] == [('billing.su......
+2 failed, 1 warning in 4.53s
+pytest exit=1
+ended 2026-12-13 10:21:02

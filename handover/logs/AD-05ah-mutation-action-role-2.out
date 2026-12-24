@@ -1,0 +1,4 @@
+app/main.py exit 1 | 1 failed, 1 skipped in 3.82s
+E       AssertionError: [('campaign plan', 404), ('knowledge revision', 404), ('company objective', 404), ('action request', 200)]
+E       assert [404, 404, 404, 200] == [404, 404, 404, 404]
+reverted: True | tree: [' M tests/test_cross_tenant_resource_sweep.py', '?? tests/test_client_reviewer_other_approvals.py']

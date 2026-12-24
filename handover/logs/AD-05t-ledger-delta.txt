@@ -1,0 +1,24 @@
+lines read at 14:05: 391 | lines now: 391 | identical lines: 371
+   replace | ## 0. Trạng thái hiện tại | | Milestone | M1 đã chốt ở L3 tron
+   replace | ## 0. Trạng thái hiện tại | | Milestone | M1 đã chốt ở L3 tron
+   replace | ## 0. Trạng thái hiện tại | | Milestone | M1 đã chốt ở L3 tron
+   replace | ## 0. Trạng thái hiện tại | | Milestone | M1 đã chốt ở L3 tron
+   replace | ## 0. Trạng thái hiện tại | | Milestone | M1 đã chốt ở L3 tron
+   replace | ## 0. Trạng thái hiện tại | | Sàn test | Mặc định (SQLite): ch
+   replace | ## 0. Trạng thái hiện tại | | Lab | Đo lúc 14:05 ngày 12/12/20
+   replace | ## 0. Trạng thái hiện tại | | Lượt đã lấy khóa, tính dồn | 39 
+   replace | ## 0. Trạng thái hiện tại | | Lượt đã lấy khóa, tính dồn | 39 
+   replace | ## 0. Trạng thái hiện tại | | Lượt có tiến triển từ review 8 g
+   replace | ## 0. Trạng thái hiện tại | | Lượt có tiến triển từ review 8 g
+   replace | ## 0. Trạng thái hiện tại | **Checkpoint cho lượt kế (ghi lúc 
+   replace | ## 7. Hạng mục | | AD-05 | 2 · Viết phép thử âm còn
+   replace | ## 8. Phiếu hạng mục đang làm | | 6. Scope | Theo thứ tự dòng thiế
+   replace | ## 8. Phiếu hạng mục đang làm | | 10. Acceptance criteria | Mọi dò
+   replace | ## 8. Phiếu hạng mục đang làm | | 10. Acceptance criteria | Mọi dò
+   replace | ## 8. Phiếu hạng mục đang làm | | 14. Required evidence | `$W/evid
+   replace | ## 8. Phiếu hạng mục đang làm | | 14. Required evidence | `$W/evid
+   replace | ## 12. Bảng điều khiển và chi  | | Kiểm thử | Mặc định 1039 phép th
+   replace | ## 12. Bảng điều khiển và chi  | | Kế tiếp | M3: AD-05 tiếp tục (6 
+archive lines added since 14:05: 2 | removed: 0
+   | 2026-12-12, 14:05 đến 14:22 | AD-05 | `AD-05` giữ IN_PROGRESS. Route quyết định của bàn làm việc nghiệp vụ của dòng 3 có phép thử ở `tests/test_business_desk_identifier_scope.py` (`39b2cfb`): 6 trường mã của route `…/campaigns/<
+   | Bộ mặc định, cây `39b2cfb`, lượt 14:22 ngày 12/12/2026 | 668 đạt, 371 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (434,07 s); thu thập 1039. `tests/test_business_desk_identifier_scope.py`: SQLite 1 đạt (5,12 s), lab 2 đạt (16,14 s); 

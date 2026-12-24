@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r61.py", line 145, in <module>
+    assert TOUCH["migrations"] == [] and TOUCH["catalog"] == [] and TOUCH["scripts"] == ["a6c6d2d"], TOUCH
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'app': ['8b83601'], 'migrations': ['8b83601'], 'catalog': [], 'tests': ['a6c6d2d', '10794b3', '11f7bd4', '7b1010d', 'c89ec0e', '749295a', 'b41a1d6', '338f7d8', '3ccffe8', '0b6dd1f', '4821b76', 'c6b89d3', '57c3cd1', 'f88b191', 'fe97488', 'ec90ad1', '19505d4', 'c447bf1', '91f8f83', 'c2f2732', '3aa97b5', 'f2efb24', '39b2cfb', '83bdb35', '294460d', '81f649a', '5ab7aef', '3bace04', 'e431aae', '50adcd8', '1fe1b69', 'a4a752c', 'b2aa972', 'ab74468', '8d5e936', '8b83601', '20ced8e', '2e13d26', '4fccc3f', '4c30f0e', 'ea8612d'], 'scripts': ['a6c6d2d']}

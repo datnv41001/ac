@@ -1,0 +1,58 @@
+Fs.s.s                                                                   [100%]
+================================== FAILURES ===================================
+____ test_workspace_brief_cannot_pin_a_revision_of_another_tenant[sqlite] _____
+
+api = <starlette.testclient.TestClient object at 0x00000261DD1094C0>
+
+    def test_workspace_brief_cannot_pin_a_revision_of_another_tenant(api):
+        owner, mine, _, _, _ = bundle(api)
+        ui = mine.removesuffix("/knowledge") + "/business-workspace"
+        outsider = account(api, "PinOutsider")
+        foreign = revision(api, outsider, scope(api, outsider, "Pin other tenant"), "far-blue", "product", {"name": "Far tile"})["id"]
+        own = revision(api, owner, mine, "own-blue", "product", {"name": "Own tile", "sku": "OT-1"})["id"]
+        fields = dict(title="Planning study", expected_revision=0, expected_company_revision=0)
+        before = read(api, ui, owner)["briefs"]
+        for selections in ({"product": foreign}, {"product": own, "audience": foreign}):
+            body = dict(key=uuid4().hex, **fields, selections=selections)
+            refused = api.post(ui + "/briefs", headers=owner["headers"], json=body)
+>           assert (refused.status_code, api.post(ui + "/briefs", headers=owner["headers"], json=body).status_code) == (422, 422), refused.text
+E           AssertionError: {"id":"32f5ed19-f0ee-4215-9bf0-3b3d30d83a40","revision":1,"created_at":"2026-12-12T09:18:26.535506+00:00","title":"Planning study","state":"internal_draft","fields":{"name":{"mode":"inherit","value":null,"source":"company","source_revision":0,"override_revision":null,"company_source_revision":0},"sells":{"mode":"inherit","value":null,"source":"company","source_revision":0,"override_revision":null,"company_source_revision":0},"audience":{"mode":"inherit","value":null,"source":"company","source_revision":0,"override_revision":null,"company_source_revision":0},"goal":{"mode":"inherit","value":null,"source":"company","source_revision":0,"override_revision":null,"company_source_revision":0}},"company_revision":0,"brand_revision":0,"missing":["name","sells","audience","goal"],"pending_checks":["source_validation","kpi_baseline","kpi_target","kpi_actual"],"selections":{"product":{"available":false}}}
+E           assert (201, 201) == (422, 422)
+E             
+E             At index 0 diff: 201 != 422
+E             Use -v to get more diff
+
+tests\test_workspace_identifier_scope.py:43: AssertionError
+============================== warnings summary ===============================
+tests/test_workspace_identifier_scope.py::test_workspace_brief_cannot_pin_a_revision_of_another_tenant[sqlite]
+  C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\app\brief_knowledge.py:46: SADeprecationWarning: Object <sqlalchemy.orm.query.Query object at 0x00000261DD3E7E60> should not be used directly in a SQL statement context, such as passing to methods such as session.execute().  This usage will be disallowed in a future release.  Please use Core select() / update() / delete() etc. with Session.execute() and other statement execution methods.
+    row = store.db.scalar(store.db.query(KnowledgeRevision).where(KnowledgeRevision.id == key, KnowledgeRevision.kind.in_(KINDS[slot])))
+
+tests/test_workspace_identifier_scope.py::test_unit_approval_cannot_use_a_proposal_or_a_qualification_of_another_tenant[sqlite]
+  C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\app\brief_knowledge.py:46: SADeprecationWarning: Object <sqlalchemy.orm.query.Query object at 0x00000261DE696A80> should not be used directly in a SQL statement context, such as passing to methods such as session.execute().  This usage will be disallowed in a future release.  Please use Core select() / update() / delete() etc. with Session.execute() and other statement execution methods.
+    row = store.db.scalar(store.db.query(KnowledgeRevision).where(KnowledgeRevision.id == key, KnowledgeRevision.kind.in_(KINDS[slot])))
+
+tests/test_workspace_identifier_scope.py::test_unit_approval_cannot_use_a_proposal_or_a_qualification_of_another_tenant[sqlite]
+  C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\app\brief_knowledge.py:46: SADeprecationWarning: Object <sqlalchemy.orm.query.Query object at 0x00000261DE958890> should not be used directly in a SQL statement context, such as passing to methods such as session.execute().  This usage will be disallowed in a future release.  Please use Core select() / update() / delete() etc. with Session.execute() and other statement execution methods.
+    row = store.db.scalar(store.db.query(KnowledgeRevision).where(KnowledgeRevision.id == key, KnowledgeRevision.kind.in_(KINDS[slot])))
+
+tests/test_workspace_identifier_scope.py::test_unit_approval_cannot_use_a_proposal_or_a_qualification_of_another_tenant[sqlite]
+  C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\app\brief_knowledge.py:46: SADeprecationWarning: Object <sqlalchemy.orm.query.Query object at 0x00000261DE95B2C0> should not be used directly in a SQL statement context, such as passing to methods such as session.execute().  This usage will be disallowed in a future release.  Please use Core select() / update() / delete() etc. with Session.execute() and other statement execution methods.
+    row = store.db.scalar(store.db.query(KnowledgeRevision).where(KnowledgeRevision.id == key, KnowledgeRevision.kind.in_(KINDS[slot])))
+
+tests/test_workspace_identifier_scope.py::test_unit_approval_cannot_use_a_proposal_or_a_qualification_of_another_tenant[sqlite]
+  C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\app\brief_knowledge.py:46: SADeprecationWarning: Object <sqlalchemy.orm.query.Query object at 0x00000261DE9F32C0> should not be used directly in a SQL statement context, such as passing to methods such as session.execute().  This usage will be disallowed in a future release.  Please use Core select() / update() / delete() etc. with Session.execute() and other statement execution methods.
+    row = store.db.scalar(store.db.query(KnowledgeRevision).where(KnowledgeRevision.id == key, KnowledgeRevision.kind.in_(KINDS[slot])))
+
+tests/test_workspace_identifier_scope.py::test_unit_approval_cannot_use_a_proposal_or_a_qualification_of_another_tenant[sqlite]
+  C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\app\brief_knowledge.py:46: SADeprecationWarning: Object <sqlalchemy.orm.query.Query object at 0x00000261DE9D8650> should not be used directly in a SQL statement context, such as passing to methods such as session.execute().  This usage will be disallowed in a future release.  Please use Core select() / update() / delete() etc. with Session.execute() and other statement execution methods.
+    row = store.db.scalar(store.db.query(KnowledgeRevision).where(KnowledgeRevision.id == key, KnowledgeRevision.kind.in_(KINDS[slot])))
+
+tests/test_workspace_identifier_scope.py::test_unit_approval_cannot_use_a_proposal_or_a_qualification_of_another_tenant[sqlite]
+  C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\app\brief_knowledge.py:46: SADeprecationWarning: Object <sqlalchemy.orm.query.Query object at 0x00000261DE9DB0E0> should not be used directly in a SQL statement context, such as passing to methods such as session.execute().  This usage will be disallowed in a future release.  Please use Core select() / update() / delete() etc. with Session.execute() and other statement execution methods.
+    row = store.db.scalar(store.db.query(KnowledgeRevision).where(KnowledgeRevision.id == key, KnowledgeRevision.kind.in_(KINDS[slot])))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_workspace_identifier_scope.py::test_workspace_brief_cannot_pin_a_revision_of_another_tenant[sqlite]
+1 failed, 2 passed, 3 skipped, 7 warnings in 6.12s

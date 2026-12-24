@@ -1,0 +1,19 @@
+lines 391 | chars 141163
+  lines   1-  6 |    802 chars | long rows  0 | (head)
+  lines   7- 39 |  17752 chars | long rows  5 | ## 0. Trạng thái hiện tại
+  lines  40- 52 |   2001 chars | long rows  0 | ## 1. Ủy quyền, phạm vi và cách điều hành
+  lines  53- 70 |   1441 chars | long rows  0 | ## 2. Nơi làm việc và môi trường
+  lines  71- 84 |   2539 chars | long rows  0 | ## 3. Giới hạn cứng
+  lines  85- 94 |    956 chars | long rows  0 | ## 4. Cách diễn đạt mức bằng chứng
+  lines  95-119 |   9870 chars | long rows  0 | ## 5. Quy trình mỗi lượt chạy
+  lines 120-125 |    802 chars | long rows  0 | ## 6. Nguồn đóng băng
+  lines 126-197 |  24038 chars | long rows  1 | ## 7. Hạng mục
+  lines 198-246 |  42058 chars | long rows  6 | ## 8. Phiếu hạng mục đang làm
+  lines 247-276 |  11533 chars | long rows  0 | ## 9. Milestone hiện tại và tiêu chí
+  lines 277-312 |   3947 chars | long rows  0 | ## 10. Việc thuộc chủ dự án
+  lines 313-360 |  14590 chars | long rows  0 | ## 11. Rủi ro và blocker
+  lines 361-387 |   7905 chars | long rows  2 | ## 12. Bảng điều khiển và chi phí
+  lines 388-391 |    539 chars | long rows  0 | ## 13. Lưu trữ
+  line 1: # AMC · Sổ điều hành (trạng thái nóng)
+  line 3: Đây là nguồn trạng thái điều phối duy nhất của lịch chạy; đọc trọn mỗi lượt. Nó không thay các tài liệu chuẩn của dự án. Lịch sử, quyết định, nguồn nghiên cứu v
+  line 5: **Trạng thái lịch: ĐANG CHẠY.** Khi cần dừng mà không có công cụ tạm dừng lịch, dòng này được đổi thành `YÊU CẦU DỪNG` kèm lý do và thời điểm. Lượt nào đọc thấy

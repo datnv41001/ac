@@ -1,0 +1,16 @@
+
+=== Lượt định kỳ AD-08b: trang thuê bao của SAA-05 cho nhân viên trong workspace (danh mục gói, thẻ thuê bao, đăng ký, đổi gói, hủy, cấp việc theo vai) với hành trình Chromium ở 1440 px, 820 px và 390 px, sáng và tối, bằng bàn phím; đối chiếu sáu tiêu chí của giai đoạn rồi đóng AD-08 ở mức L3 trong lab
+xác nhận lúc 2026-12-13 11:11:24
+git rev-parse HEAD: 06fe3407419521352bea79446d66d81746026e76
+backup/HEAD.txt:    06fe3407419521352bea79446d66d81746026e76
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 06fe3407419521352bea79446d66d81746026e76
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-08 started=2026-12-13T10:42:35 age=28 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-13, 10:42 đến 11:07: `AD-08` (DONE), không gọi mô hình. Giao diện của module thanh toán trong workspace với hành trình Chromium và hai dòng tài liệu SAA-05 (`10f6481`), rồi đối chiếu sáu tiêu chí của giai đoạn và đóng AD-08 ở mức L3 trong lab: phiếu chuyển sang lưu trữ phần E, mô tả ở bảng lượt. Bộ mặc định trên cây `10f6481`: 1123 thu thập, 707 đạt, 416 bỏ qua, 0 lỗi, 43 subtest đạt (505,56 s); ba hành trình Chromium `tests/browser_billing.py`, `tests/browser_commercial.py` và `tests/browser_support_desk.py` trên cây đã commit: 3 đạt (34,16 s)
+nhả khóa lúc 11:11:25 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

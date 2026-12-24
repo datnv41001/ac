@@ -1,0 +1,14 @@
+=== pre-lock read-only checks of the run after 74 (2026-12-13 21:52:47)
+repo /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/main
+branch main head e306809 dirty=0 ahead=189
+backup e306809
+envfile present: yes
+lock file present: no
+title: AMC — Chủ dự án sản phẩm tự động trên main cục bộ 15 phút 1 lần | enabled: 0 | status: paused
+IDENTICAL
+line 5 | RUNNING | heading: Trạng thái lịch: ĐANG CHẠY.
+model calls after: 0 (the model container amc-auto-model is not running in this 
+amc-auto-pg Up 36 hours
+e306809 Record run 74: management review 9 and the first part of AD-19 (threat model docum
+e001641 Add the threat model of the four sandbox modules of stage 3 and the test that keep
+ac52a63 Record run 73: the four-module sandbox stage is ended with the full PostgreSQL sui

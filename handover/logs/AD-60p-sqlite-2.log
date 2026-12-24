@@ -1,0 +1,13 @@
+Fs.s                                                                     [100%]
+================================== FAILURES ===================================
+_ test_a_declared_outcome_is_withdrawn_once_with_a_reason_counts_in_no_total_and_is_declared_again[sqlite] _
+tests\test_influence_execution.py:2091: in test_a_declared_outcome_is_withdrawn_once_with_a_reason_counts_in_no_total_and_is_declared_again
+    assert audit_of(brief["id"]) == before
+E   AssertionError: assert [('influence....5f099435001')] == [('influence....5f099435001')]
+E     
+E     At index 3 diff: ('influence.outcome_added', '34423c4b-ce62-4bb1-96ed-d5f099435001') != ('influence.prospect_added', '34423c4b-ce62-4bb1-96ed-d5f099435001')
+E     Left contains one more item: ('influence.prospect_added', '34423c4b-ce62-4bb1-96ed-d5f099435001')
+E     Use -v to get more diff
+=========================== short test summary info ===========================
+FAILED tests/test_influence_execution.py::test_a_declared_outcome_is_withdrawn_once_with_a_reason_counts_in_no_total_and_is_declared_again[sqlite]
+1 failed, 1 passed, 2 skipped, 43 deselected in 9.49s

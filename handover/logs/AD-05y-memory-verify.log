@@ -1,0 +1,6 @@
+index chars 5057 -> 5040 | note chars 231095 -> 237278 | cr: False
+other index lines unchanged: 12 | pointer chars 1494
+pointer state: «state» state after run 44 (2026-12-12 16:28, HEAD `5135465`): AD-05 in progress — matrix row 3 has 28 operations with tests, 7 without, 33 identifier fields never compared with a test; next run 45 = workforce group (`workforce/briefs/<bid>/run`, `workforce/runs/<rid>/storyboard-edition`), no review opening (sixth eight-run review opens at run 50, next 32-run review at run 65); counters 44 productive, 10 without lock, 2 since review 8, 11 since review 32
+new bullets: [(2353, '- Next run order written in the ledger after run 43: run 4'), (377, '- SUPERSEDED after run 44 (the workspace group and the ope'), (2833, '- Forty-fourth scheduled run (lock item `AD-05`, token log'), (1667, '- Next run order written in the ledger after run 44: run 4')]
+first differing line: 30 | starts: - Current state after run 44 (consolidated l
+state bullet chars: 28376 | checks passed

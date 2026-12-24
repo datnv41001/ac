@@ -1,0 +1,2 @@
+PostgreSQL ready on 127.0.0.1:51500, database amc_test_auto
+For the test arm:  set -a; . '<env file>'; set +a; export AMC_TEST_PG=1 PYTHONPATH=.

@@ -1,0 +1,75 @@
+task 9192aacc version 1 | staff [('1fca3806', 'editor'), ('414a72b7', 'editor'), ('fc3161db', 'owner')]
+===== influence_event_task_assignee 747 chars
+
+DECLARE staff boolean; wanted text;
+BEGIN
+ IF NEW.assignee_id IS DISTINCT FROM OLD.assignee_id THEN
+   staff := amc_acl.member_role(NEW.tenant_id) IN ('editor','admin','owner');
+   wanted := CASE WHEN OLD.status <> 'done'
+                       AND EXISTS (SELECT 1 FROM public.memberships m
+                                   WHERE (m.tenant_id,m.user_id)=(NEW.tenant_id,NEW.assignee_id) AND m.role IN ('editor','admin','owner'))
+                  THEN 'staff' ELSE 'nobody' END;
+   IF wanted = 'nobody' OR (wanted = 'staff' AND NOT staff) THEN
+     RAISE EXCEPTION 'The staff member in charge of an event task is a staff member of the tenant, and changes before the task is finished' USING ERRCODE='42501';
+   END IF;
+ END IF;
+ RETURN NEW;
+END 
+===== influence_event_task_done 785 chars
+
+DECLARE staff boolean; wanted text;
+BEGIN
+ IF NEW.status IS DISTINCT FROM OLD.status THEN
+   staff := amc_acl.member_role(NEW.tenant_id) IN ('editor','admin','owner');
+   wanted := CASE WHEN OLD.status = 'todo' AND NEW.status = 'done' AND NEW.done_at IS NOT NULL AND NEW.done_by IS NOT NULL
+                  THEN 'staff' ELSE 'nobody' END;
+   IF wanted = 'nobody' OR (wanted = 'staff' AND NOT staff) THEN
+     RAISE EXCEPTION 'An event task is finished once, with the time and the author of the finish; it never goes back' USING ERRCODE='42501';
+   END IF;
+   IF NEW.done_by IS DISTINCT FROM current_setting('amc.user_id',true) THEN
+     RAISE EXCEPTION 'The author of the finish is the staff member who finishes the task' USING ERRCODE='55000';
+   END IF;
+ END IF;
+ RETURN NEW;
+END 
+===== influence_event_task_fixed 1290 chars
+
+BEGIN
+ IF NEW.id IS DISTINCT FROM OLD.id OR NEW.tenant_id IS DISTINCT FROM OLD.tenant_id OR NEW.brief_id IS DISTINCT FROM OLD.brief_id
+    OR NEW.title IS DISTINCT FROM OLD.title OR NEW.deadline IS DISTINCT FROM OLD.deadline OR NEW.author_id IS DISTINCT FROM OLD.author_id
+    OR NEW.request_key IS DISTINCT FROM OLD.request_key OR NEW.request_digest IS DISTINCT FROM OLD.request_digest
+    OR NEW.created_at IS DISTINCT FROM OLD.created_at THEN
+   RAISE EXCEPTION 'An event task keeps its brief, its title, its deadline, its author and its request' USING ERRCODE='55000';
+ END IF;
+ IF NEW.assignee_id IS NOT DISTINCT FROM OLD.assignee_id AND NEW.status IS NOT DISTINCT FROM OLD.status
+    AND NEW.done_at IS NOT DISTINCT FROM OLD.done_at AND NEW.done_by IS NOT DISTINCT FROM OLD.done_by THEN
+   RAISE EXCEPTION 'A change of an event task changes something' USING ERRCODE='55000';
+ END IF;
+ IF OLD.status = 'done' THEN
+   RAISE EXCEPTION 'A finished event task takes no change' USING ERRCODE='55000';
+ END IF;
+ IF NEW.status IS NOT DISTINCT FROM OLD.status AND (NEW.done_at IS DISTINCT FROM OLD.done_at OR NEW.done_by IS DISTINCT FROM OLD.done_by) THEN
+   RAISE EXCEPTION 'The time and the author of the finish are written with the finish' USING ERRCODE='55000';
+ END IF;
+ RETURN NEW;
+END 
+===== influence_event_task_step 172 chars
+
+BEGIN
+ IF NEW.version <> OLD.version + 1 THEN
+   RAISE EXCEPTION 'Every change of an event task moves its version by one' USING ERRCODE='55000';
+ END IF;
+ RETURN NEW;
+END 
+----- policy influence_event_task_add | USING: - | WITH CHECK: (amc_acl.authenticated_actor() AND ((tenant_id)::text = current_setting('amc.tenant_id'::text, true)) AND ((author_id)::text = current_setting('amc.user_id'::text, true)) AND (version = 1) AND ((status)::text = 'todo'::text) AND (done_at IS NULL) AND (done_by IS NULL) AND (amc_acl.member_role((tenan
+----- policy influence_event_task_change | USING: (amc_acl.authenticated_actor() AND ((tenant_id)::text = current_setting('amc.tenant_id'::text, true)) AND (amc_acl.member_role((tenant_id)::text) = ANY (ARRAY['editor'::text, 'admin'::text, 'owner'::text]))) | WITH CHECK: (amc_acl.authenticated_actor() AND ((tenant_id)::text = current_setting('amc.tenant_id'::text, true)) AND (amc_acl.member_role((tenant_id)::text) = ANY (ARRAY['editor'::text, 'admin'::text, 'owner'::text])) AND (EXISTS ( SELECT 1
+   FROM memberships m
+  WHERE ((((m.tenant_id)::text = (influence_even
+----- policy influence_event_task_read | USING: (EXISTS ( SELECT 1
+   FROM influence_briefs b
+  WHERE (((b.tenant_id)::text = (influence_event_tasks.tenant_id)::text) AND ((b.id)::text = (influence_event_tasks.brief_id)::text)))) | WITH CHECK: -
+born todo -> ACCEPTED (rolled back)
+born done -> REFUSED 42601 | INSERT has more target columns than expressions
+reassign -> ACCEPTED (rolled back)
+finish -> ACCEPTED (rolled back)
+nothing changed -> ACCEPTED (rolled back)

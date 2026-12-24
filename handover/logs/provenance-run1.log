@@ -1,0 +1,162 @@
+start 2026-12-11T08:34:35+0700
+FF.                                                                      [100%]
+================================== FAILURES ===================================
+_ test_commissioned_strategy_run_is_bound_to_the_approved_plan[1440-postgres] _
+
+api = <httpx.Client object at 0x00000168A3CAB5C0>, width = 1440
+
+    @pytest.mark.parametrize("api", ["postgres"], indirect=True)
+    @pytest.mark.parametrize("width", [1440, 390])
+    def test_commissioned_strategy_run_is_bound_to_the_approved_plan(api, width):
+        owner, author, recipient = [account(api, name) for name in ("MocStudio", "BienTap", "NguoiGiao")]
+        base = "/api/tenants/" + owner["tenant"]
+        client_row, brand = studio(api, base, owner, author, recipient, "Nội thất Mộc")
+        hanoi, same_campaign = campaign_with_waiting_document(api, base, owner, author, brand, recipient, "Phòng thu Hà Nội")
+        danang, other_campaign = campaign_with_waiting_document(api, base, owner, author, brand, recipient, "Phòng họp Đà Nẵng")
+        engine = base + "/campaigns/" + hanoi["id"] + "/engine"
+        release = json.loads((ROOT / "catalog" / "research-strategy-v3.json").read_text(encoding="utf-8"))
+        pool = accepted(api.put(base + "/operations/budget", headers=owner["headers"], json={"capacity": 2, "ceiling": 100_000, "enabled": True}))
+        accepted(api.put(base + "/workforce/registry/" + hanoi["id"], headers=owner["headers"], json={"action": "activate", "workflow": c3_assets.RESEARCH, "skills": release["required"]}))
+        published = next(row for row in accepted(api.get(base + "/workforce/registry/" + hanoi["id"], headers=owner["headers"])) if row["workflow"] == c3_assets.RESEARCH)
+        active, approval, pending = setup_approved_plan(api, base, owner, recipient, client_row["id"], brand["id"], hanoi)
+        ref = active["manifests"]["strategy"]
+        case = CASES[0]
+        assert (active["revision"], active["duration_days"], active["objective"], active["target_outcome"]) == (1, 14, case["objective"], case["kpi"])
+        assert (pending["revision"], pending["duration_days"]) == (2, 21)
+        assert ref["workflow"] == c3_assets.RESEARCH
+        folder = Path(os.environ["AMC_STRATEGY_PROVENANCE_EVIDENCE"]) / str(width) if os.getenv("AMC_STRATEGY_PROVENANCE_EVIDENCE") else None
+        save(folder, "approved-before-commission.json", {
+            "case": case["id"],
+            "scope": {"tenant_id": owner["tenant"], "client_id": client_row["id"], "brand_id": brand["id"], "campaign_id": hanoi["id"], "campaign_name": hanoi["name"]},
+            "approved_plan": {key: active[key] for key in PLAN},
+            "brief_id": ref["brief_id"],
+            "manifest": ref,
+            "approval": {key: approval[key] for key in ("id", "campaign_id", "revision", "digest", "status")},
+            "pending_plan": {key: pending[key] for key in ("id", "revision", "digest", "status", "duration_days", "target_outcome")},
+            "registry": {"manifest_digest": published["manifest_digest"], "grants": published["grants"]},
+            "pool": {key: pool.get(key) for key in ("enabled", "capacity", "ceiling", "period") if key in pool},
+            "hand_made_same_campaign": same_campaign["id"],
+            "same_title_other_campaign": other_campaign["id"],
+        })
+        origin = str(api.base_url).rstrip("/")
+        reads, errors = {}, []
+        with sync_playwright() as pw:
+>           browser = pw.chromium.launch(executable_path=os.getenv("AMC_BROWSER_EXECUTABLE") or None)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\browser_strategy_provenance.py:94: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\work\review-venv\Lib\site-packages\playwright\sync_api\_generated.py:4113: in launch
+    self._sync(
+..\..\..\work\review-venv\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+..\..\..\work\review-venv\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\playwright\_impl\utils\zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\playwright\_impl\browser_type.py:176: in launch
+    await self._channel.launch(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+awaitable = <Future finished exception=Error("Executable doesn't exist at C:\\Users\\PC\\AppData\\Local\\ms-playwright\\chromium_h...right Team                                         ║\n╚════════════════════════════════════════════════════════════╝")>
+mapper = <function BrowserTypeChannel.launch.<locals>.<lambda> at 0x00000168A4609D00>
+
+    async def _mapped(awaitable: Awaitable[Any], mapper: Callable[[Any], Any]) -> Any:
+        # Python: the result of a channel call, mapped by the generated channel method.
+>       return mapper(await awaitable)
+                      ^^^^^^^^^^^^^^^
+E       playwright._impl._errors.Error: BrowserType.launch: Executable doesn't exist at C:\Users\PC\AppData\Local\ms-playwright\chromium_headless_shell-1255\chrome-headless-shell-win64\chrome-headless-shell.exe
+E       ╔════════════════════════════════════════════════════════════╗
+E       ║ Looks like Playwright was just installed or updated.       ║
+E       ║ Please run the following command to download new browsers: ║
+E       ║                                                            ║
+E       ║     playwright install                                     ║
+E       ║                                                            ║
+E       ║ <3 Playwright Team                                         ║
+E       ╚════════════════════════════════════════════════════════════╝
+
+..\..\..\work\review-venv\Lib\site-packages\playwright\_impl\channel_owner.py:398: Error
+_ test_commissioned_strategy_run_is_bound_to_the_approved_plan[390-postgres] __
+
+api = <httpx.Client object at 0x00000168A45455E0>, width = 390
+
+    @pytest.mark.parametrize("api", ["postgres"], indirect=True)
+    @pytest.mark.parametrize("width", [1440, 390])
+    def test_commissioned_strategy_run_is_bound_to_the_approved_plan(api, width):
+        owner, author, recipient = [account(api, name) for name in ("MocStudio", "BienTap", "NguoiGiao")]
+        base = "/api/tenants/" + owner["tenant"]
+        client_row, brand = studio(api, base, owner, author, recipient, "Nội thất Mộc")
+        hanoi, same_campaign = campaign_with_waiting_document(api, base, owner, author, brand, recipient, "Phòng thu Hà Nội")
+        danang, other_campaign = campaign_with_waiting_document(api, base, owner, author, brand, recipient, "Phòng họp Đà Nẵng")
+        engine = base + "/campaigns/" + hanoi["id"] + "/engine"
+        release = json.loads((ROOT / "catalog" / "research-strategy-v3.json").read_text(encoding="utf-8"))
+        pool = accepted(api.put(base + "/operations/budget", headers=owner["headers"], json={"capacity": 2, "ceiling": 100_000, "enabled": True}))
+        accepted(api.put(base + "/workforce/registry/" + hanoi["id"], headers=owner["headers"], json={"action": "activate", "workflow": c3_assets.RESEARCH, "skills": release["required"]}))
+        published = next(row for row in accepted(api.get(base + "/workforce/registry/" + hanoi["id"], headers=owner["headers"])) if row["workflow"] == c3_assets.RESEARCH)
+        active, approval, pending = setup_approved_plan(api, base, owner, recipient, client_row["id"], brand["id"], hanoi)
+        ref = active["manifests"]["strategy"]
+        case = CASES[0]
+        assert (active["revision"], active["duration_days"], active["objective"], active["target_outcome"]) == (1, 14, case["objective"], case["kpi"])
+        assert (pending["revision"], pending["duration_days"]) == (2, 21)
+        assert ref["workflow"] == c3_assets.RESEARCH
+        folder = Path(os.environ["AMC_STRATEGY_PROVENANCE_EVIDENCE"]) / str(width) if os.getenv("AMC_STRATEGY_PROVENANCE_EVIDENCE") else None
+        save(folder, "approved-before-commission.json", {
+            "case": case["id"],
+            "scope": {"tenant_id": owner["tenant"], "client_id": client_row["id"], "brand_id": brand["id"], "campaign_id": hanoi["id"], "campaign_name": hanoi["name"]},
+            "approved_plan": {key: active[key] for key in PLAN},
+            "brief_id": ref["brief_id"],
+            "manifest": ref,
+            "approval": {key: approval[key] for key in ("id", "campaign_id", "revision", "digest", "status")},
+            "pending_plan": {key: pending[key] for key in ("id", "revision", "digest", "status", "duration_days", "target_outcome")},
+            "registry": {"manifest_digest": published["manifest_digest"], "grants": published["grants"]},
+            "pool": {key: pool.get(key) for key in ("enabled", "capacity", "ceiling", "period") if key in pool},
+            "hand_made_same_campaign": same_campaign["id"],
+            "same_title_other_campaign": other_campaign["id"],
+        })
+        origin = str(api.base_url).rstrip("/")
+        reads, errors = {}, []
+        with sync_playwright() as pw:
+>           browser = pw.chromium.launch(executable_path=os.getenv("AMC_BROWSER_EXECUTABLE") or None)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\browser_strategy_provenance.py:94: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\work\review-venv\Lib\site-packages\playwright\sync_api\_generated.py:4113: in launch
+    self._sync(
+..\..\..\work\review-venv\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+..\..\..\work\review-venv\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\playwright\_impl\utils\zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\playwright\_impl\browser_type.py:176: in launch
+    await self._channel.launch(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+awaitable = <Future finished exception=Error("Executable doesn't exist at C:\\Users\\PC\\AppData\\Local\\ms-playwright\\chromium_h...right Team                                         ║\n╚════════════════════════════════════════════════════════════╝")>
+mapper = <function BrowserTypeChannel.launch.<locals>.<lambda> at 0x00000168A44C2DE0>
+
+    async def _mapped(awaitable: Awaitable[Any], mapper: Callable[[Any], Any]) -> Any:
+        # Python: the result of a channel call, mapped by the generated channel method.
+>       return mapper(await awaitable)
+                      ^^^^^^^^^^^^^^^
+E       playwright._impl._errors.Error: BrowserType.launch: Executable doesn't exist at C:\Users\PC\AppData\Local\ms-playwright\chromium_headless_shell-1255\chrome-headless-shell-win64\chrome-headless-shell.exe
+E       ╔════════════════════════════════════════════════════════════╗
+E       ║ Looks like Playwright was just installed or updated.       ║
+E       ║ Please run the following command to download new browsers: ║
+E       ║                                                            ║
+E       ║     playwright install                                     ║
+E       ║                                                            ║
+E       ║ <3 Playwright Team                                         ║
+E       ╚════════════════════════════════════════════════════════════╝
+
+..\..\..\work\review-venv\Lib\site-packages\playwright\_impl\channel_owner.py:398: Error
+=========================== short test summary info ===========================
+FAILED tests/browser_strategy_provenance.py::test_commissioned_strategy_run_is_bound_to_the_approved_plan[1440-postgres]
+FAILED tests/browser_strategy_provenance.py::test_commissioned_strategy_run_is_bound_to_the_approved_plan[390-postgres]
+2 failed, 1 passed in 20.66s
+end 2026-12-11T08:34:58+0700 exit=1

@@ -1,0 +1,16 @@
+database amc_test_auto | influence_versions [(1,)] | other relations named influence* 0
+table influence_approvals rows 1
+table influence_item_revisions rows 7
+table influence_items rows 6
+table influence_briefs rows 4
+functions ['influence_brief_step()', 'influence_history_fixed()', 'influence_item_step()']
+looked
+--- drop
+database amc_test_auto | influence_versions [(1,)] | other relations named influence* 0
+table influence_approvals rows 1
+table influence_item_revisions rows 7
+table influence_items rows 6
+table influence_briefs rows 4
+functions ['influence_brief_step()', 'influence_history_fixed()', 'influence_item_step()']
+dropped; objects named influence* left: 0
+written

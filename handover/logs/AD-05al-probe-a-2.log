@@ -1,0 +1,19 @@
+Fs                                                                       [100%]
+================================== FAILURES ===================================
+_____________________________ test_probe[sqlite] ______________________________
+..\tmp\r57_probe_mutation_a.py:28: in test_probe
+    exec(compile(source.replace(OLD, NEW), "business_workspace.py (in memory)", "exec"), namespace)  # a mutation must compile
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E     File "business_workspace.py (in memory)", line 1
+E       def __init__(self, request, user, db, *, write):
+E   IndentationError: unexpected indent
+============================== warnings summary ===============================
+..\..\..\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:915
+  C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:915: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; agency_fixtures
+    self.import_plugin(import_spec, consider_entry_points=True)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED ::test_probe[sqlite] -   File "business_workspace.py (in memory)", line 1
+1 failed, 1 skipped, 1 warning in 2.55s
+pytest exit=1

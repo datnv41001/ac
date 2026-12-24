@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r91.py", line 260, in <module>
+    assert CHECKED and OPENED_AT and COUNTS and (OPENED_AT.group(2), OPENED_AT.group(5), OPENED_AT.group(7)) == (str(values[0]), str(values[0] - 1), "hai"), (CHECKED and CHECKED.groups(), OPENED_AT and OPENED_AT.groups())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (('14/12/2026', '08:32'), ('active', '90', '08:32', '3', '89', '08:29:41', 'hai'))

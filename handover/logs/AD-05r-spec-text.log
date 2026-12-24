@@ -1,0 +1,4 @@
+edits applied: 3
+braces left: ['{TEST}', '{at}', '{TEST}', '{sec}', '{at}', '{at}', '{TEST}', '{at}', '{TEST}']
+pipes inside code spans: ['`. | `', '` (phép thử), commit ghi sổ của lượt này | Bộ mặc định trên cây `', '` | Lượt kế: {X[remaining]} thao tác chưa quét của dòng 3 (`', '`, lượt {at} ngày {T[today]} | {D[passed]} đạt, {D[skipped]} bỏ qua, 0 lỗi, 0 xfail, {D[subtests]} subtest đạt ({sec} s); thu thập {D[collected]}. `']
+nothing written

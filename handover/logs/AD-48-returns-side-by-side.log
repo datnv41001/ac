@@ -1,0 +1,48 @@
+same request digest for all: True
+
+== benchmark run 1 | 4.734 s | 888 in / 92 out
+   segment: "Huế"
+   buyer_problem: "Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định."
+   evidence_needed: "Khách cần xác nhận mẫu vải nâu trước khi quyết định."
+   research_question: "Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định?"
+   source_ids: ["F1", "F2"]
+
+== benchmark run 2 | 2.844 s | 888 in / 97 out
+   segment: "Khách mua lẻ"
+   buyer_problem: "Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định"
+   evidence_needed: "Khách cần xác nhận mẫu vải nâu trước khi quyết định"
+   research_question: "Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định?"
+   source_ids: ["F1", "F2"]
+
+== benchmark run 3 | 2.922 s | 888 in / 97 out
+   segment: "Khách mua lẻ"
+   buyer_problem: "Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định"
+   evidence_needed: "Khách cần xác nhận mẫu vải nâu trước khi quyết định"
+   research_question: "Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định?"
+   source_ids: ["F1", "F2"]
+
+== replay warm (887 cached) | 3.328 s | 888 in / 110 out
+   segment: "Khách mua lẻ"
+   buyer_problem: "Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định."
+   evidence_needed: "Túi vải hai quai SEH-101 có lựa chọn mẫu vải nâu."
+   research_question: "Túi vải hai quai SEH-101 có lựa chọn mẫu vải nâu?"
+   source_ids: ["F1", "F2"]
+
+== replay cold (0 cached) | 5.25 s | 888 in / 101 out
+   segment: "Khách mua lẻ"
+   buyer_problem: "Khách không biết mẫu vải nâu trước khi quyết định"
+   evidence_needed: "Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định."
+   research_question: "Túi vải hai quai SEH-101 có lựa chọn mẫu vải nâu?"
+   source_ids: ["F1", "F2"]
+
+fields that differ between pairs of returns:
+   benchmark run 1  vs  benchmark run 2: ['segment', 'buyer_problem', 'evidence_needed']
+   benchmark run 1  vs  benchmark run 3: ['segment', 'buyer_problem', 'evidence_needed']
+   benchmark run 1  vs  replay warm (887 cached): ['segment', 'evidence_needed', 'research_question']
+   benchmark run 1  vs  replay cold (0 cached): ['segment', 'buyer_problem', 'evidence_needed', 'research_question']
+   benchmark run 2  vs  benchmark run 3: identical
+   benchmark run 2  vs  replay warm (887 cached): ['buyer_problem', 'evidence_needed', 'research_question']
+   benchmark run 2  vs  replay cold (0 cached): ['buyer_problem', 'evidence_needed', 'research_question']
+   benchmark run 3  vs  replay warm (887 cached): ['buyer_problem', 'evidence_needed', 'research_question']
+   benchmark run 3  vs  replay cold (0 cached): ['buyer_problem', 'evidence_needed', 'research_question']
+   replay warm (887 cached)  vs  replay cold (0 cached): ['buyer_problem', 'evidence_needed']

@@ -1,0 +1,16 @@
+tree adc6999 uncommitted=3 | both journeys of the execution panel, evidence run with screenshots, 23:19:33
+F.                                                                       [100%]
+================================== FAILURES ===================================
+_ test_staff_research_prospects_and_the_client_decides_on_what_they_read_through_the_page[sqlite] _
+tests\browser_influence_execution.py:171: in test_staff_research_prospects_and_the_client_decides_on_what_they_read_through_the_page
+    expect(card.locator(".influence-part > h3")).to_have_text(["Ứng viên", "Bản thảo"])
+E   AssertionError: Locator expected to have text '['Ứng viên', 'Bản thảo']'
+E   Actual value: [] 
+E   Call log:
+E     - Expect "to_have_text" locator("#influence-list article").filter(has_text="Autumn serum launch with three creators").locator(".influence-part > h3") with timeout 5000ms
+E     - waiting for locator("#influence-list article").filter(has_text="Autumn serum launch with three creators").locator(".influence-part > h3")
+E       14 × locator resolved to 0 elements
+=========================== short test summary info ===========================
+FAILED tests/browser_influence_execution.py::test_staff_research_prospects_and_the_client_decides_on_what_they_read_through_the_page[sqlite]
+1 failed, 1 passed in 20.48s
+pytest exit=1

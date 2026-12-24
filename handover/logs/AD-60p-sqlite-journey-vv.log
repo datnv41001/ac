@@ -1,0 +1,88 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-MAIN-RUNTIME-QUAL\python\python.exe
+rootdir: C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 2 items
+
+tests/test_influence_execution.py::test_a_declared_outcome_is_withdrawn_once_with_a_reason_counts_in_no_total_and_is_declared_again[sqlite] FAILED [ 50%]
+tests/test_influence_execution.py::test_a_declared_outcome_is_withdrawn_once_with_a_reason_counts_in_no_total_and_is_declared_again[postgres] SKIPPED [100%]
+
+================================== FAILURES ===================================
+_ test_a_declared_outcome_is_withdrawn_once_with_a_reason_counts_in_no_total_and_is_declared_again[sqlite] _
+tests\test_influence_execution.py:2100: in test_a_declared_outcome_is_withdrawn_once_with_a_reason_counts_in_no_total_and_is_declared_again
+    assert audit_of(brief["id"]) == sorted(before + events)
+E   AssertionError: assert [('influence.brief_created', '819728de-b15f-40cc-b49f-f078c3761aed'), ('influence.handed_over', '819728de-b15f-40cc-b49f-f078c3761aed'), ('influence.item_added', '819728de-b15f-40cc-b49f-f078c3761aed'), ('influence.outcome_added', '819728de-b15f-40cc-b49f-f078c3761aed'), ('influence.outcome_withdrawn', '819728de-b15f-40cc-b49f-f078c3761aed'), ('influence.prospect_added', '819728de-b15f-40cc-b49f-f078c3761aed')] == [('influence.brief_created', '819728de-b15f-40cc-b49f-f078c3761aed'), ('influence.handed_over', '819728de-b15f-40cc-b49f-f078c3761aed'), ('influence.item_added', '819728de-b15f-40cc-b49f-f078c3761aed'), ('influence.outcome_added', '819728de-b15f-40cc-b49f-f078c3761aed'), ('influence.outcome_added', '819728de-b15f-40cc-b49f-f078c3761aed'), ('influence.outcome_withdrawn', '819728de-b15f-40cc-b49f-f078c3761aed'), ('influence.prospect_added', '819728de-b15f-40cc-b49f-f078c3761aed')]
+E     
+E     At index 4 diff: ('influence.outcome_withdrawn', '819728de-b15f-40cc-b49f-f078c3761aed') != ('influence.outcome_added', '819728de-b15f-40cc-b49f-f078c3761aed')
+E     Right contains one more item: ('influence.prospect_added', '819728de-b15f-40cc-b49f-f078c3761aed')
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       [
+E           (
+E               'influence.brief_created',
+E               '819728de-b15f-40cc-b49f-f078c3761aed',
+E           ),
+E           (
+E               'influence.handed_over',
+E               '819728de-b15f-40cc-b49f-f078c3761aed',
+E           ),
+E           (
+E               'influence.item_added',
+E               '819728de-b15f-40cc-b49f-f078c3761aed',
+E           ),
+E           (
+E               'influence.outcome_added',
+E               '819728de-b15f-40cc-b49f-f078c3761aed',
+E           ),
+E           (
+E     -         'influence.outcome_added',
+E     -         '819728de-b15f-40cc-b49f-f078c3761aed',
+E     -     ),
+E     -     (
+E               'influence.outcome_withdrawn',
+E               '819728de-b15f-40cc-b49f-f078c3761aed',
+E           ),
+E           (
+E               'influence.prospect_added',
+E               '819728de-b15f-40cc-b49f-f078c3761aed',
+E           ),
+E       ]
+=========================== short test summary info ===========================
+FAILED tests/test_influence_execution.py::test_a_declared_outcome_is_withdrawn_once_with_a_reason_counts_in_no_total_and_is_declared_again[sqlite] - AssertionError: assert [('influence.brief_created', '819728de-b15f-40cc-b49f-f078c3761aed'), ('influence.handed_over', '819728de-b15f-40cc-b49f-f078c3761aed'), ('influence.item_added', '819728de-b15f-40cc-b49f-f078c3761aed'), ('influence.outcome_added', '819728de-b15f-40cc-b49f-f078c3761aed'), ('influence.outcome_withdrawn', '819728de-b15f-40cc-b49f-f078c3761aed'), ('influence.prospect_added', '819728de-b15f-40cc-b49f-f078c3761aed')] == [('influence.brief_created', '819728de-b15f-40cc-b49f-f078c3761aed'), ('influence.handed_over', '819728de-b15f-40cc-b49f-f078c3761aed'), ('influence.item_added', '819728de-b15f-40cc-b49f-f078c3761aed'), ('influence.outcome_added', '819728de-b15f-40cc-b49f-f078c3761aed'), ('influence.outcome_added', '819728de-b15f-40cc-b49f-f078c3761aed'), ('influence.outcome_withdrawn', '819728de-b15f-40cc-b49f-f078c3761aed'), ('influence.prospect_added', '819728de-b15f-40cc-b49f-f078c3761aed')]
+  
+  At index 4 diff: ('influence.outcome_withdrawn', '819728de-b15f-40cc-b49f-f078c3761aed') != ('influence.outcome_added', '819728de-b15f-40cc-b49f-f078c3761aed')
+  Right contains one more item: ('influence.prospect_added', '819728de-b15f-40cc-b49f-f078c3761aed')
+  
+  Full diff: (-: missing in left side, +: extra in left side)
+    [
+        (
+            'influence.brief_created',
+            '819728de-b15f-40cc-b49f-f078c3761aed',
+        ),
+        (
+            'influence.handed_over',
+            '819728de-b15f-40cc-b49f-f078c3761aed',
+        ),
+        (
+            'influence.item_added',
+            '819728de-b15f-40cc-b49f-f078c3761aed',
+        ),
+        (
+            'influence.outcome_added',
+            '819728de-b15f-40cc-b49f-f078c3761aed',
+        ),
+        (
+  -         'influence.outcome_added',
+  -         '819728de-b15f-40cc-b49f-f078c3761aed',
+  -     ),
+  -     (
+            'influence.outcome_withdrawn',
+            '819728de-b15f-40cc-b49f-f078c3761aed',
+        ),
+        (
+            'influence.prospect_added',
+            '819728de-b15f-40cc-b49f-f078c3761aed',
+        ),
+    ]
+======================== 1 failed, 1 skipped in 4.75s =========================

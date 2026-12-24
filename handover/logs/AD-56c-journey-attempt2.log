@@ -1,0 +1,37 @@
+F.                                                                       [100%]
+================================== FAILURES ===================================
+_ test_the_owner_reads_the_secret_once_reads_the_events_and_revokes_from_the_keyboard[sqlite] _
+tests\browser_webhooks.py:160: in test_the_owner_reads_the_secret_once_reads_the_events_and_revokes_from_the_keyboard
+    expect(page.locator("#webhook-title")).to_be_visible()
+E   AssertionError: Locator expected to be visible
+E   Actual value: hidden 
+E   Call log:
+E     - Expect "to_be_visible" locator("#webhook-title") with timeout 5000ms
+E     - waiting for locator("#webhook-title")
+E       14 × locator resolved to <h2 id="webhook-title">Điểm nhận webhook và sự kiện</h2>
+E          - unexpected value "hidden"
+E   
+E   Aria snapshot:
+E   - link "Đến nội dung chính":
+E     - /url: "#main-content"
+E   - main:
+E     - button "Mở điều hướng"
+E     - button "Tài khoản và giao diện"
+E     - heading "Tài khoản AMC" [level=3]
+E     - heading "Tạo tài khoản" [level=4]
+E     - text: Email
+E     - textbox "Email":
+E       - /placeholder: name@company.com
+E     - text: Mật khẩu (≥12 ký tự)
+E     - textbox "Mật khẩu (≥12 ký tự)"
+E     - button "Tạo tài khoản"
+E     - heading "Đăng nhập" [level=4]
+E     - text: Email
+E     - textbox "Email"
+E     - text: Mật khẩu
+E     - textbox "Mật khẩu"
+E     - button "Đăng nhập →"
+E     - text: AI Marketing Company · Phiên bản phát triển nội bộ.
+=========================== short test summary info ===========================
+FAILED tests/browser_webhooks.py::test_the_owner_reads_the_secret_once_reads_the_events_and_revokes_from_the_keyboard[sqlite]
+1 failed, 1 passed in 13.46s

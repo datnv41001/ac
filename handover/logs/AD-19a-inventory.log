@@ -1,0 +1,15 @@
+support_desk: tables 3 | policies 7 | triggers 3 | functions 2 | rls 3 force 3 | routes 8 | events 6 | tests 5 | sqlite guards 0
+   routes: GET ; POST ; GET /{incident_id}; POST /{incident_id}/owner; POST /{incident_id}/acknowledge; POST /{incident_id}/conditions; POST /{incident_id}/conditions/{condition_id}/confirmation; POST /{incident_id}/resolution
+   events: support.incident_acknowledged, support.incident_condition_added, support.incident_condition_confirmed, support.incident_owner_assigned, support.incident_reported, support.incident_resolved
+commercial: tables 3 | policies 7 | triggers 3 | functions 2 | rls 3 force 3 | routes 5 | events 2 | tests 6 | sqlite guards 8
+   routes: GET ; POST ; GET /{sow_id}; POST /{sow_id}/revisions; POST /{sow_id}/signoffs
+   events: commercial.sow_created, commercial.sow_revised
+billing: tables 4 | policies 9 | triggers 5 | functions 5 | rls 4 force 3 | routes 6 | events 4 | tests 5 | sqlite guards 10
+   routes: GET /plans; POST /subscription; GET /subscription; POST /subscription/change; POST /subscription/cancel; POST /grants
+   events: billing.canceled, billing.plan_changed, billing.subscribed, billing.work_granted
+influence: tables 4 | policies 10 | triggers 4 | functions 3 | rls 4 force 4 | routes 7 | events 4 | tests 4 | sqlite guards 14
+   routes: GET ; POST ; GET /{brief_id}; POST /{brief_id}/items; POST /{brief_id}/items/{item_id}/revisions; POST /{brief_id}/items/{item_id}/approvals; POST /{brief_id}/handover
+   events: influence.brief_created, influence.handed_over, influence.item_added, influence.item_revised
+schema: 71 tables created in migrations, 28 with RLS; 11 model tables, 5 with RLS; 6 model tables without RLS: action_requests, brands, campaigns, clients, deliverables, work_tasks
+threat model: docs 8 | tests 0 | app files 0
+matrix lines naming the four modules: 0 | mandatory lines: 7

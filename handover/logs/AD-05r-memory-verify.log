@@ -1,0 +1,14 @@
+index entries: 11 | AMC entries: 1
+ok  | 1 | 1 | state after run 38 (2026-12-12 13:57, HEAD `f1d52ce`;
+ok  | 0 | 0 | row 3 now 20 swept
+ok  | 1 | 1 | row 3 after run 38 per the second inventory: 19 swept
+ok  | 1 | 1 | NEXT: run 39 starts directly with AD-05
+ok  | 0 | 0 | NEXT: run 38 starts
+ok  | 0 | 0 | opens at run 34
+ok  | 1 | 1 | «since review 8» is 4
+ok  | 1 | 1 | «since review 32» is 5
+ok  | 1 | 1 | `$W/tmp/r38.json` is the latest model
+ok  | 0 | 0 | no model calls), then the rest of row 8
+BAD | 2 | 1 | body-id-routes-v2.json
+note: new anchor bullet at line(s) [142] | run-38 bullets: 4
+note has CR: False | index has CR: False

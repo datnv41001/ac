@@ -1,0 +1,13 @@
+written | feedback 7022 -> 8431 bytes, 33 -> 37 lines (LF kept) | index 14526 -> 14783 bytes
+NEW LINES OF THE FEEDBACK FILE
+- **Read the answer before the commit on every return path** (run 77, AD-56, 2026-12-13): the create path obeyed the rule of run 63; the replay path read `prior.first_result` after `db.commit()` and answered 500 on the lab while SQLite was green. Before the first lab run, list every `return` of each new route and check that each one reads its rows before the commit.
+- **Without an ORM relationship the insert order of a transaction is the writer's** (run 77): two `db.add` calls followed by one `db.flush()` flushed the effect before its event and the foreign key failed. Flush the parent row before adding the child.
+- **A positive control must name a row that does not yet carry what the refusal guards** (run 77): the control of the raw-SQL test named an event the API had already given an effect, so the key of one effect per event refused the control as designed and the test read that as a failure. Name the row the test inserted itself.
+- **Role expectations come from the sheet** (run 77): a test expected an administrator to be refused a read where the sheet lets all staff read. Read the who-may-do-what part of the sheet before writing the role loop of a test.
+WHY LINE (the added sentence onward)
+its six SQLite runs and two lab runs paid for the three bullets above. Run 77 (AD-56, 2026-12-13) kept the steps as commands and still repeated the first bullet of run 63 on the replay path (500 on the lab, green on SQLite): its five SQLite runs and three lab runs paid for the four bullets above.
+DESCRIPTION LINE
+description: AMC — adding a module with new tables (AD-07, AD-08, AD-09 and AD-56 were opened this way): order of operations around the runtime fingerprint and `auto_lab.py migrate`, the things SQLite does not catch that the PostgreSQL lab does, and the test-writing traps of a raw-SQL negative test
+INDEX LINE (the added clause onward)
+; run 77 (AD-56): the read-before-commit rule repeated on the replay path (500 on the lab, green on SQLite), a child flushed before its parent when no ORM relationship orders them, a positive control that named a row already carrying what the refusal guards
+- [User shell confusion: server command

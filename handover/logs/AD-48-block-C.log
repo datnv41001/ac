@@ -1,0 +1,24 @@
+block C calls 6 | total calls 18
+{"calls": 6, "returned": 6, "failed": 0, "returns": 2, "first_return": "79425d94fc56", "returns_after_the_first": 2, "first_differs_from_the_rest": false, "seconds": [2.578, 3.203, 2.609, 3.203, 2.563, 3.219], "prompt_n": [1, 1, 1, 1, 1, 1], "cached_tokens": [597, 887, 597, 887, 597, 887], "output_tokens": [69, 110, 69, 110, 69, 110]}
+A-verbatim    #1 seller-01-research-1     return 06f7af06e774 | prompt evaluated 1 | cached 887 | 3.328 s | 110 tokens out | equals benchmark run []
+A-verbatim    #2 seller-01-research-1     return 06f7af06e774 | prompt evaluated 1 | cached 887 | 3.25 s | 110 tokens out | equals benchmark run []
+A-verbatim    #3 seller-01-research-1     return 06f7af06e774 | prompt evaluated 1 | cached 887 | 3.265 s | 110 tokens out | equals benchmark run []
+A-verbatim    #4 seller-01-research-1     return 06f7af06e774 | prompt evaluated 1 | cached 887 | 3.266 s | 110 tokens out | equals benchmark run []
+A-verbatim    #5 seller-01-research-1     return 06f7af06e774 | prompt evaluated 1 | cached 887 | 3.219 s | 110 tokens out | equals benchmark run []
+A-verbatim    #6 seller-01-research-1     return 06f7af06e774 | prompt evaluated 1 | cached 887 | 3.406 s | 110 tokens out | equals benchmark run []
+B-no-cache    #1 seller-01-research-1     return 3f302d875e09 | prompt evaluated 888 | cached 0 | 5.25 s | 101 tokens out | equals benchmark run []
+B-no-cache    #2 seller-01-research-1     return 3f302d875e09 | prompt evaluated 888 | cached 0 | 5.14 s | 101 tokens out | equals benchmark run []
+B-no-cache    #3 seller-01-research-1     return 3f302d875e09 | prompt evaluated 888 | cached 0 | 5.079 s | 101 tokens out | equals benchmark run []
+B-no-cache    #4 seller-01-research-1     return 3f302d875e09 | prompt evaluated 888 | cached 0 | 5.484 s | 101 tokens out | equals benchmark run []
+B-no-cache    #5 seller-01-research-1     return 3f302d875e09 | prompt evaluated 888 | cached 0 | 5.125 s | 101 tokens out | equals benchmark run []
+B-no-cache    #6 seller-01-research-1     return 3f302d875e09 | prompt evaluated 888 | cached 0 | 5.094 s | 101 tokens out | equals benchmark run []
+C-interleaved #1 seller-01-director-1     return 79425d94fc56 | prompt evaluated 1 | cached 597 | 2.578 s | 69 tokens out | equals benchmark run [1, 2, 3]
+C-interleaved #1 seller-01-research-1     return 06f7af06e774 | prompt evaluated 1 | cached 887 | 3.203 s | 110 tokens out | equals benchmark run []
+C-interleaved #1 seller-01-director-1     return 79425d94fc56 | prompt evaluated 1 | cached 597 | 2.609 s | 69 tokens out | equals benchmark run [1, 2, 3]
+C-interleaved #1 seller-01-research-1     return 06f7af06e774 | prompt evaluated 1 | cached 887 | 3.203 s | 110 tokens out | equals benchmark run []
+C-interleaved #1 seller-01-director-1     return 79425d94fc56 | prompt evaluated 1 | cached 597 | 2.563 s | 69 tokens out | equals benchmark run [1, 2, 3]
+C-interleaved #1 seller-01-research-1     return 06f7af06e774 | prompt evaluated 1 | cached 887 | 3.219 s | 110 tokens out | equals benchmark run []
+benchmark seller-01 c3_skills_research run 1: return 177950fa56ec | 4.734 s
+benchmark seller-01 c3_skills_research run 2: return a48a33bb7df1 | 2.844 s
+benchmark seller-01 c3_skills_research run 3: return a48a33bb7df1 | 2.922 s
+exit=0

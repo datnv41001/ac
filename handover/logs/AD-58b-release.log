@@ -1,0 +1,16 @@
+
+=== Run 81 AD-58b: part one of AD-58 has its code (service catalog, quotes with versioned lines, the client's order by digest, the statement of work a staff member writes from the order); five test functions green on SQLite and the PostgreSQL lab; new test floor 1153/720/433 and a new runtime fingerprint; one decision, two measurements, lesson 131; lock released
+xác nhận lúc 2026-12-14 02:00:23
+git rev-parse HEAD: 082a2e100eb48b58f5e69f312bcb0d6fc48d8751
+backup/HEAD.txt:    082a2e100eb48b58f5e69f312bcb0d6fc48d8751
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 082a2e100eb48b58f5e69f312bcb0d6fc48d8751
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-58 started=2026-12-14T01:26:13 age=34 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-14, 01:26 đến 01:58: `AD-58` (IN_PROGRESS), không gọi mô hình. Mã phần một của AGY-03 ngoài tín hiệu nghiệm thu (commit `4b4d231`): trước khi viết mã, phiếu bổ sung ở ba trường (SOW của đơn hàng do nhân viên lập bằng một thao tác riêng; dòng báo giá theo phiên bản); bốn bảng trong dòng migration riêng với chính sách dòng và trigger giữ chuyển trạng thái; API của biểu giá dịch vụ, báo giá, đơn hàng của khách và thao tác lập SOW từ đơn hàng; một quyết định mới ở lưu trữ phần B. `tests/test_quotes.py` với 5 hàm: SQLite 4 đạt, 4 bỏ qua; PostgreSQL lab 8 đạt, 0 bỏ qua ở lần chạy thứ ba (hai lần đầu đỏ vì lỗi của phép thử); phép thử của module thương mại chạy lại đạt. Bộ mặc định trên cây `4b4d231`: 1153 thu thập, 720 đạt, 433 bỏ qua, 0 lỗi, 43 subtest đạt (374,54 s); sàn tăng 4 đạt và 4 bỏ qua (lý do ở dòng «Sàn test»). Ruff đạt; fingerprint `b3a7888b6d9c` ghi. Ứng dụng báo lịch `enabled` 0, `paused` ở đầu lượt, lượt thứ tám liên tiếp, trong khi lượt vẫn tới
+nhả khóa lúc 02:00:25 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

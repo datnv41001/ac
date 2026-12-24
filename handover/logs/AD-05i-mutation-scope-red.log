@@ -1,0 +1,33 @@
+Fs                                                                       [100%]
+================================== FAILURES ===================================
+________ test_client_reviewer_cannot_decide_for_another_client[sqlite] ________
+
+api = <starlette.testclient.TestClient object at 0x000001915E8B7680>
+delivery = ({'id': 'deb89924-6146-4f2e-98d1-77733c7aaef9', 'tenant': 'c7518a8f-af19-4a55-83f0-db19460ca9b2', 'email': 'Agency-edb...l': 'ReadOnly-ee557140c8534330ac850f13b7cd95cb@example.com', 'password': '71d75eff5c5545049c1501e37004785c', ...}, ...)
+
+    def test_client_reviewer_cannot_decide_for_another_client(api, delivery):
+        owner, base, ((_, _), (_, second)), editor, reviewer, _, _, share, grant = delivery
+        bind = bind_of()
+        assert grant(reviewer).status_code == 200
+        own = share()
+        # A second client of the same agency tenant gets its own approved document and shared record.
+        campaign = sorted(second["campaigns"])[0]
+        draft = create(api, base + "/deliverables", editor, {"campaign_id": campaign, "title": "Handout for the other client", "content": {"client_preview": "Other copy", "internal_prompt": "private-canary"}})
+        path = base + "/deliverables/" + draft["id"]
+        assert api.post(path + "/submit", headers=editor["headers"]).status_code == 200
+        report = api.get(path, headers=owner["headers"]).json()["qa_evidence"]
+        approved = api.post(path + "/review", headers=owner["headers"], json={"decision": "approved", "note": "private-qa", "expected_content_digest": report["content_digest"], "expected_qa_revision": report["qa_revision"]})
+        assert approved.status_code == 200
+        other = create(api, path + "/share", owner, {"expires_at": (utcnow() + timedelta(hours=3)).isoformat()})
+        # Through the API: reading, commenting on and deciding the other client's record are refused.
+        for kind in ("approved", "rejected", "changes_requested", "comment"):
+>           assert event(api, base, reviewer, other, kind).status_code == 404, kind
+E           AssertionError: approved
+E           assert 200 == 404
+E            +  where 200 = <Response [200 OK]>.status_code
+E            +    where <Response [200 OK]> = event(<starlette.testclient.TestClient object at 0x000001915E8B7680>, '/api/tenants/c7518a8f-af19-4a55-83f0-db19460ca9b2', {'id': '5a2e1b86-79f1-4d69-b3be-d1bcf8f7ea75', 'tenant': 'd86a48ad-04ee-443e-8554-6b65405d4e58', 'email': 'Reviewer-9443080bbd3d46b3a5af428054289438@example.com', 'password': '82f5d33bcae04edda34715ab5ce23f24', ...}, {'id': 'ad889a75-0684-4484-a2bd-b8fd3bf4baa4', 'deliverable_id': '267a484e-ec09-4502-8e60-6bfc9776358b', 'client_id': '98d16279-99ef-472b-8520-06d35b0aa24b', 'brand_id': 'a475f6dc-d178-451e-aac4-357f5019848f', ...}, 'approved')
+
+tests\test_client_decision_scope.py:73: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_client_decision_scope.py::test_client_reviewer_cannot_decide_for_another_client[sqlite]
+1 failed, 1 skipped in 3.81s

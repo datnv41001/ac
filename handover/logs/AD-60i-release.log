@@ -1,0 +1,16 @@
+
+=== AD-60 lượt 100: giao diện phần một của trang influence (ứng viên của brief đã bàn giao, hành trình Chromium đạt, bảng màn hình ↔ route ↔ vai cho 29 route), bộ mặc định không đổi số
+xác nhận lúc 2026-12-14 22:53:52
+git rev-parse HEAD: adc69993223c4c762b905da4543639f66309e8f1
+backup/HEAD.txt:    adc69993223c4c762b905da4543639f66309e8f1
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds adc69993223c4c762b905da4543639f66309e8f1
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-60 started=2026-12-14T22:18:09 age=35 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-14, 22:18 đến 22:52: `AD-60` (IN_PROGRESS), không gọi mô hình. Giao diện phần một của hạng mục ở `152d649`: panel «Pha thực thi» trong thẻ brief đã bàn giao, khối ứng viên (thêm, sửa, chuyển danh sách, khách quyết định theo phiên bản và digest, ghi kết quả ngoài hệ thống). Hành trình Chromium mới 1 đạt sau 7 lần đỏ (2 lỗi của trang, 3 lỗi của phép thử), đỏ trên trang cũ; hành trình brief có sẵn chạy lại 1 đạt. Bộ mặc định trên cây `152d649`: 1232 thu thập, 758 đạt, 474 bỏ qua, sàn không đổi số; ruff đạt. Ứng dụng báo lịch `enabled` 1, `active` ở đầu lượt, lượt thứ mười hai liên tiếp
+nhả khóa lúc 22:53:54 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

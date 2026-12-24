@@ -1,0 +1,7 @@
+NOTE of the main session on AD-59n-product-guide-bisect.txt (written after the release of run 128): the bisect output is INVALID and must not be read as a finding.
+The «good» end of the range (tree ec7f755 of 15/12/2026) was declared good without being tested first; tested afterwards it FAILS at once for a reason unrelated to the
+contrast audit: the journey's live server does not start against today's rebuilt lab («RuntimeError: Run the migration publisher to install the billing module»,
+tests/agency_fixtures.py:50), so every step of the bisect exited 1 and git reported the commit right after the declared-good one (70830ea) as «first bad».
+Logs of the steps: AD-59n-product-guide-bisect-<commit>.log (each «1 failed, 1 warning in about 0.6 s» = the server did not start).
+What IS measured: on the records commit 253e07b the journey alone is red 3 of 3 with the contrast audit of «Đối chiếu nguồn của hướng dẫn»
+(summary, rgb(244, 242, 251), 16 px) — logs AD-59n-product-guide-alone-1..3.log; it passed in the lab arm of run 113 on 15/12. The introducing change is NOT identified.

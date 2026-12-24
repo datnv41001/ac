@@ -1,0 +1,44 @@
+ok   HEAD is the records commit, tree clean
+ok   three commits of the run
+ok   code commit holds the eight files of the page
+ok   docs commit holds the two module docs
+ok   records commit holds ledger, archive and lessons
+ok   closing facts name the code and the records head
+ok   six counters
+ok   item rows and DONE
+ok   item summary row
+ok   item row of AD-09
+ok   no sheet of AD-09 in section 8 (the sheet of AD-35 stays)
+ok   current item row
+ok   previous run row
+ok   checkpoint
+ok   fingerprint row
+ok   floor row
+ok   test row
+ok   full PostgreSQL row got its sentence
+ok   risk row has four cells
+ok   stale phrases gone from the ledger
+ok   one sheet of AD-09 in the archive
+ok   closing line, sheet, result and challenge before part F
+ok   fifteen fields in the moved sheet
+ok   five grown fields carry this run
+ok   challenge has eleven points
+ok   journal row first, six cells
+FAIL two decisions on top of part B and one measurement row on top of part D | 
+ok   three lessons 118 to 120
+ok   module paragraph once, closed level, page and limits
+ok   status row of MKT-14
+ok   trace row of MKT-14
+ok   default log matches the facts
+ok   four journeys on the committed tree
+ok   nine attempt logs and the red-first log
+ok   guard copy passed, token scan clean
+ok   lock released, none left
+ok   backup holds the records commit
+ok   observations of the committed tree
+37 ok | 1 failed | 38 checks | read at 2026-12-13 14:09:21
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r72_spotcheck.py", line 119, in <module>
+    assert all(good for _, good in ok), "spot check failed"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: spot check failed

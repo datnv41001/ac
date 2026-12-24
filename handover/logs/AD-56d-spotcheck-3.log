@@ -1,0 +1,54 @@
+ok | facts file: run 79, counters after, the item commit, no item in progress, no model call, two fingerprints
+ok | HEAD is a records commit on main with a clean tree, above the item commit and the records of run 78
+ok | backup/HEAD.txt equals HEAD
+ok | the records commit touches the ledger and the archive only
+ok | the item commit touches exactly the six files of the item
+ok | numstat of the records commit: the ledger loses the sheet, the archive only gains
+ok | «Lượt trước»: day, start, end, the item closed, the item commit
+ok | counter «Lượt đã lấy khóa, tính dồn» = 79
+ok | counter «Trong đó có tiến triển» = 78
+ok | counter «Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng» = 1
+ok | counter «Lượt BUSY hoặc BLOCKED: không có khóa» = 12
+ok | counter «Lượt có tiến triển từ review 8 gần nhất» = 5
+ok | counter «Lượt có tiến triển từ lần rà 32 gần nhất» = 13
+ok | items row: 62 items, DONE 21, OPEN 38, IN_PROGRESS 0, BLOCKED 3
+ok | no item row is IN_PROGRESS; the row of AD-56 is DONE and names the item commit and the document
+ok | the sheet of AD-56 left section 8
+ok | «Hạng mục đang làm»: nothing in progress, AD-56 closed, the next run opens AD-58
+ok | checkpoint: written in this run, the next run opens AD-58 by its sheet, names r79.py once, keeps its first and last clauses
+ok | «Lịch»: checked at 23:58 on 13/12, the schedule reported paused in runs 74 to 79, seventy-nine runs with the lock and seventy-eight with progress
+ok | «Sàn test»: new head with the tree, the time, the numbers and the reason of the floor
+NOTE | the chain of «Sàn test» names the floor of run 78 (tree 9fa285f): it does not; the closing of run 79 replaced that sentence; the number is in archive part D (row of run 78) and in field 11 of the sheet of AD-56; restore the sentence at the next records write
+ok | the floor of run 78 is still recorded in archive part D
+ok | «Kiểm thử»: the default numbers of this run
+ok | the fingerprint row names the newest fingerprint, the first of this run and the count
+ok | section 10 of the ledger is not changed
+ok | «Việc kế»: AD-56 closed with the item commit, the next item opens by its sheet, the model list names r79.py once
+ok | the run table of the ledger names this run with the item commit
+ok | section 11: the risk row of the matrix and the risk row of the receiver carry this run
+ok | section 9 and 12: M3, the stage, the value and the testing rows speak of the closed item
+ok | the test file has as many functions as the facts say, among them the two regression tests
+ok | the receiver stamps each event after the newest one of its endpoint and names the endpoint by values read before the write
+FAILED | the module document: five parts, nine citations that exist, the level and what is not done
+ok | the matrix: CRLF kept, the original row 5 unchanged, the new row under it with the citations of the facts
+ok | the threat model: one row 5 and it cites the webhook test
+ok | journal row: one, six cells, the first data row of the run table, names the item commit
+ok | one new decision on top of the decision table: closing AD-56 after the two fixes
+ok | three measurement rows on top of the measurement table: the default suite, the journey, the test file
+ok | the closed sheet of AD-56 is in part E once, with its fifteen fields, the closing line, the result and the challenge, right before part F
+FAILED | the archive after part F (schedule proofs, proposals) is not changed
+ok | the lessons file is not changed by this run
+ok | evidence: the facts file, the labels, the preview and the release text exist
+ok | the journey went red once before the fixes and green in three runs after them
+ok | the test file before the fixes (3 and 6 skipped on SQLite, 8 and 1 skipped on the lab) and after them (4 and 9, 11 and 2)
+ok | the two regression tests were red before their fix: the order test on both branches, the race test on the lab with the expired object
+ok | the first run after the first fix met the primary key left in the lab by the pinned ids (a red of the test, recorded)
+ok | ruff, the two runtime locks, the reading tests on both branches
+ok | default suite log: the item tree with the ledger alone uncommitted, the verdict, exit 0
+ok | token scan clean; the token lives in one log only
+ok | release log: HEAD equals the backup, released with run-end, no lock left
+ok | pre-lock checks: prompt identical to its copy, schedule reported paused
+ok | no model call in this run
+ok | guard: protected sections identical to HEAD, counters and items
+ok | shape check: no unterminated row in the three files; the new archive row has six cells
+RESULT: 50 ok, 2 failed

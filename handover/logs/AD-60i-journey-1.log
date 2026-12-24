@@ -1,0 +1,19 @@
+F
+================================== FAILURES ===================================
+_ test_staff_research_prospects_and_the_client_decides_on_what_they_read_through_the_page[sqlite] _
+tests\browser_influence_execution.py:183: in test_staff_research_prospects_and_the_client_decides_on_what_they_read_through_the_page
+    expect(first.get_by_role("button", name="Trả về danh sách nghiên cứu")).to_be_focused()
+E   AssertionError: Locator expected to be focused
+E   Actual value: inactive 
+E   Call log:
+E     - Expect "to_be_focused" locator("#influence-list article").filter(has_text="Autumn serum launch with three creators").locator(".influence-prospect").filter(has_text="Lan Anh").get_by_role("button", name="Trả về danh sách nghiên cứu") with timeout 5000ms
+E     - waiting for locator("#influence-list article").filter(has_text="Autumn serum launch with three creators").locator(".influence-prospect").filter(has_text="Lan Anh").get_by_role("button", name="Trả về danh sách nghiên cứu")
+E       14 × locator resolved to <button type="button">Trả về danh sách nghiên cứu</button>
+E          - unexpected value "inactive"
+E   
+E   Aria snapshot:
+E   - button "Trả về danh sách nghiên cứu"
+=========================== short test summary info ===========================
+FAILED tests/browser_influence_execution.py::test_staff_research_prospects_and_the_client_decides_on_what_they_read_through_the_page[sqlite]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 9.73s

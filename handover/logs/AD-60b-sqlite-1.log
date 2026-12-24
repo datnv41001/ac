@@ -1,0 +1,39 @@
+tree d2ec7d8 uncommitted=8
+SQLite run 1 of the new file and the brief file, AMC_TEST_PG unset
+Fs.sFs.sFss.s.s.ss                                                       [100%]
+================================== FAILURES ===================================
+_ test_the_client_decides_on_the_shortlist_and_staff_record_what_happened[sqlite] _
+tests\test_influence_execution.py:134: in test_the_client_decides_on_the_shortlist_and_staff_record_what_happened
+    assert api.get(url(kol), headers=alice["headers"]).json()["decisions"] == []
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'decisions'
+____ test_only_this_tenant_and_this_client_see_or_change_prospects[sqlite] ____
+tests\test_influence_execution.py:229: in test_only_this_tenant_and_this_client_see_or_change_prospects
+    assert response.status_code == 404, response.text
+E   AssertionError: {"detail":"Method Not Allowed"}
+E   assert 405 == 404
+E    +  where 405 = <Response [405 Method Not Allowed]>.status_code
+__ test_rival_writes_reach_every_refusal_and_the_sqlite_guards_hold[sqlite] ___
+tests\test_influence_execution.py:441: in test_rival_writes_reach_every_refusal_and_the_sqlite_guards_hold
+    assert refused_by(lambda: api.post(url + "/decisions", headers=alice["headers"], json=decision(current, "approved"))) == 409
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_influence_execution.py:437: in <lambda>
+    refused_by = lambda call: run_with_flush_error(lambda: DBAPIError("upd", {}, Exception("step")), call).status_code
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_influence_execution.py:392: in run_with_flush_error
+    return call()
+           ^^^^^^
+tests\test_influence_execution.py:441: in <lambda>
+    assert refused_by(lambda: api.post(url + "/decisions", headers=alice["headers"], json=decision(current, "approved"))) == 409
+                                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_influence_execution.py:97: in decision
+    return {"decision": which, "expected_version": row["version"], "digest": row["digest"]} | changes
+                                                   ^^^^^^^^^^^^^^
+E   KeyError: 'version'
+=========================== short test summary info ===========================
+FAILED tests/test_influence_execution.py::test_the_client_decides_on_the_shortlist_and_staff_record_what_happened[sqlite]
+FAILED tests/test_influence_execution.py::test_only_this_tenant_and_this_client_see_or_change_prospects[sqlite]
+FAILED tests/test_influence_execution.py::test_rival_writes_reach_every_refusal_and_the_sqlite_guards_hold[sqlite]
+3 failed, 5 passed, 10 skipped in 39.10s
+pytest exit=1
+ended 11:46:12

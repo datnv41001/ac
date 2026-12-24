@@ -1,0 +1,21 @@
+webhook_endpoints  id                 varchar( 36)  longest written  36  ok
+webhook_endpoints  tenant_id          varchar( 36)  longest written  36  ok
+webhook_endpoints  provider           varchar( 40)  longest written  40  ok
+webhook_endpoints  secret             varchar( 64)  longest written  64  ok
+webhook_endpoints  created_by         varchar( 36)  longest written  36  ok
+webhook_endpoints  revoked_by         varchar( 36)  longest written  36  ok
+webhook_events     id                 varchar( 36)  longest written  36  ok
+webhook_events     tenant_id          varchar( 36)  longest written  36  ok
+webhook_events     endpoint_id        varchar( 36)  longest written  36  ok
+webhook_events     provider           varchar( 40)  longest written  40  ok
+webhook_events     provider_event_id  varchar(200)  longest written 200  ok
+webhook_events     kind               varchar( 16)  longest written   7  ok
+webhook_events     body_digest        varchar( 64)  longest written  64  ok
+webhook_effects    id                 varchar( 36)  longest written  36  ok
+webhook_effects    tenant_id          varchar( 36)  longest written  36  ok
+webhook_effects    endpoint_id        varchar( 36)  longest written  36  ok
+webhook_effects    event_id           varchar( 36)  longest written  36  ok
+webhook_effects    kind               varchar( 16)  longest written   7  ok
+webhook_effects    subject            varchar(200)  longest written 200  ok
+webhook_effects    currency           varchar(  3)  longest written   3  ok
+RESULT: all character columns hold their longest value

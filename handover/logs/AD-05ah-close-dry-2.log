@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r53.py", line 118, in <module>
+    f"bốn đường duyệt còn lại của dòng 2 và các đường workforce còn lại của dòng 4 và dòng 7: đọc trước phép thử có sẵn của các route này; việc đã đo ở lượt {N['closed_run']}: fixture `commission_lab` của `tests/strategy_runtime_fixtures.py` dựng được một run thật có tài liệu đã duyệt trên PostgreSQL mà không gọi mô hình "
+                                                                                                                                                              ~^^^^^^^^^^^^^^
+KeyError: 'closed_run'

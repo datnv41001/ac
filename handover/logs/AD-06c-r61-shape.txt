@@ -1,0 +1,67 @@
+1: """Run 61: close milestone M3 and item AD-05. The M3 sheet was opened in the ledger before the work (r61_brief.py); this script
+3: part A above the M1 report, (4) moves both sheets to archive part E, (5) marks AD-05 DONE, adds AD-55 and AD-56, rewrites the
+29: def git(*args):
+33: def d1(value):
+37: def words(value):
+48: def trust_text(*lines):
+54: def trust(prefix):
+58: def lines_of(path):
+75: f0, g0, h0, i0 = (next(n for n, line in enumerate(mi) if line.startswith(start)) for start in ("## F. Phạm vi", "## G. Phát triển", "## H. Hệ thống", "## I. Trải nghiệm"))
+83: def mentions(folder):
+115: TEST_DEF = re.compile(r"\bdef (test_[A-Za-z0-9_]+)")
+118: def test_names(ref):
+119:     return set(TEST_DEF.findall(git("grep", "-h", "-E", r"^[[:space:]]*(async )?def test_", ref, "--", "tests")))
+136: assert sum(TOLERANCE in line for line in c.arows) == 1 and "tests/test_error_response_hygiene.py" in git("show", "--format=", "--name-only", "4c30f0e"), "the recorded conditional tolerance of the row 8 test"
+151: def show(ref):
+158: for line in c.arows:
+167: DONE = sum(r.rstrip().endswith("| DONE |") for r in items)
+168: assert (len(items), DONE) == (55, 13), (len(items), DONE)
+190: # --- the two sheets leave section 8 ---------------------------------------------------------------------------------------------------------
+193: sheet05 = list(c.rows[h05:hM3])
+194: while sheet05 and sheet05[-1] == "":
+195:     sheet05.pop()
+196: sheetM3 = list(c.rows[hM3:e])
+197: assert len(sheet05) == 21 and sheet05[6].startswith("| 1. Task ID") and sheet05[-1].startswith("| 15. Stop"), sheet05[:3]
+198: assert len(sheetM3) == 23 and sheetM3[2].startswith("Lập phiếu lúc") and sheetM3[17].startswith("| 10. Acceptance criteria") and sheetM3[-1].startswith("| 15. Stop"), sheetM3[:3]
+199: trust_text(*sheet05, *sheetM3)
+203: # --- section 7: AD-05 DONE, two new items --------------------------------------------------------------------------------------------------
+208:        f"(`a6c6d2d`); đóng ở mức L3 trong lab ở lượt {AT} ngày {DAY['day']}: bảy trong chín dòng thiếu có phép thử, hai dòng còn phần đóng bằng lý do (AD-56, AD-52), chi tiết và thách thức phản biện ở lưu trữ phần E | DONE |")
+218: assert (sum(tally.values()), tally["DONE"], tally["OPEN"], tally["BLOCKED-OWNER"], tally["IN_PROGRESS"]) == (N["items"], N["items_done"], N["items_open"], N["items_blocked"], N["items_active"]), tally
+222: AD05_BULLET = (f"- AD-05: viết phép thử âm còn thiếu, sửa lỗi lộ ra. Đạt ở lượt định kỳ {AT} ngày {DAY['day']}, mức L3 trong lab: bảy trong chín dòng thiếu có phép thử; hai dòng còn phần đóng bằng lý do (dòng 5: AD-56; trường hợp tenant tạm ngưng của dòng 6: AD-52); "
+226:                "Chi tiết và thách thức phản biện ở lưu trữ phần E.")
+227: CLOSING = (f"**M3 chốt lúc {AT} ngày {DAY['day']} ở mức L3 trong phòng lab. Cách đọc: M3 là khối tiêu chí bảo mật ở trên (AD-04, AD-05); bốn module trong sandbox (AD-06 đến AD-09) là giai đoạn kế tiếp, như lần rà 32 đã ghi; cách đọc này ghi ở lưu trữ phần B kèm phương án đã loại.** "
+235:           f"| Hạng mục đang làm | Không còn hạng mục IN_PROGRESS: AD-05 đóng và M3 chốt ở mức L3 trong lab ở lượt {AT} ngày {DAY['day']} (báo cáo tám câu ở lưu trữ phần A). Lượt kế lấy khóa với mã `AD-55`: chạy lại bộ mặc định có nhánh PostgreSQL đầy đủ trên cây sau M3, rồi `AD-06` (bốn module trong sandbox). `AD-35` chờ chủ dự 
+244:           f"| Lượt trước | Lượt định kỳ 2026-12-13, {started} đến {AT}: đóng M3 và AD-05 ở mức L3 trong lab (không gọi mô hình, không đổi mã). Lập phiếu M3 trước khi làm (`{HEAD_CODE}`); đối chiếu điều lệ bằng đếm trong repo ({CH['modules']} module, {CH['roles']} vai trò, {CH['workflows']} workflow; {MI['groups']} nhóm nghiệp vụ
+252:        f"M3 · bảo mật bắt buộc đã chốt ở L3 trong lab lúc {AT} ngày {DAY['day']} (báo cáo tám câu ở lưu trữ phần A; phần còn thiếu có hạng mục AD-56, AD-52):")
+253: c.swap("| Milestone |", "`AD-05` đang làm (mục 9;", f"`AD-05` đóng ở mức L3 trong lab ở lượt {AT} (mục 9;")
+258:        "AD-05 đã đóng ở mức L3 trong lab (dòng 3 hết phần thiếu từ lượt 56, bốn đường duyệt còn lại của dòng 2 và chiều ngược của duyệt đơn giá có phép thử từ lượt 57 và lượt 60, dòng 4 và dòng 7 có phép thử trên đường có registry binding từ lượt 59 và lượt 60)")
+260: c.swap("| Kế tiếp |", LIST_OLD, f"{LIST_OLD}; Lượt {N['run']} ({AT}): đóng M3 và AD-05 ở mức L3 trong lab, thêm AD-55 và AD-56")
+272: c.swap("| Giai đoạn |", "hiện tại M3 bảo mật bắt buộc;", f"M3 bảo mật bắt buộc đã chốt ở L3 trong lab lúc {AT} ngày {DAY['day']}; hiện tại AD-55 rồi bốn module trong sandbox (AD-06 đến AD-09);")
+273: c.replace("| Hạng mục của vòng tự động |",
+274:           f"| Hạng mục của vòng tự động | {N['items']} hạng mục (AD-00 đến AD-56): DONE {N['items_done']}, OPEN {N['items_open']}, IN_PROGRESS {N['items_active']}, BLOCKED {N['items_blocked']} (AD-35, AD-49, AD-50; chờ chủ dự án) |")
+287:     f"**Báo cáo đóng milestone M3 · chốt lúc {AT} ngày {DAY['day']} · mức L3 trong phòng lab, chưa nghiệm thu nghiệp vụ (L4).**",
+308:     f"**Kết luận.** M3 đạt {N['criteria']} tiêu chí đã ghi ở mục 9 của sổ, ở mức L3 trong phòng lab (kiểm tích hợp trong lab trên hai nhánh cơ sở dữ liệu); không phải nghiệm thu nghiệp vụ. Tiêu chí (5) đo bằng Git lúc đóng: {C5['tests_at_base']} hàm phép thử ở `{G['base']}`, {C5['tests_at_head']} ở HEAD, {C5['tests_removed']} hà
+312:     "**Thách thức dành cho người phản biện ở mức milestone.** (1) Một mô hình, một phiên; chưa có reviewer độc lập. (2) Cách đọc M3 do chính phiên làm việc chọn và ghi ở phần B: khối tiêu chí bảo mật ở mục 9 (AD-04, AD-05); bốn module trong sandbox (AD-06 đến AD-09) là giai đoạn kế tiếp, như lần rà 32 đã ghi. Nếu chủ dự án đọc M
+313:     f"(3) Tiêu chí (5) đạt kèm một ngoại lệ: phép thử dòng 8 không kiểm thân phản hồi ở những lần server thật của lab ngắt kết nối (`{EXC['exception_code']}`; {EXC['exception_item']}). (4) Dòng 5 và một trường hợp của dòng 6 chưa có phép thử; bảng thêm của ma trận có {MX['pg_unmeasured']} dòng dựa vào một phép thử có sẵn của bộ 
+316: a = next(n for n, line in enumerate(c.arows) if line.startswith("**Báo cáo đóng milestone M1 ·"))
+317: assert c.arows[a - 1] == "" and c.arows[a - 2].startswith("10. **Đổi cách làm từ lượt này.**"), (c.arows[a - 2][:40], c.arows[a - 1][:20])
+318: c.arows[a:a] = REPORT
+319: c.journal(f"| 2026-12-13, {started} đến {AT} | M3 | Đóng M3 và AD-05 ở mức L3 trong lab. Lập phiếu trước khi làm (`{HEAD_CODE}`). Đối chiếu {N['criteria']} tiêu chí của mục 9 với bằng chứng, tiêu chí (5) đo bằng Git ({C5['tests_at_base']} hàm phép thử ở `{G['base']}`, {C5['tests_at_head']} ở HEAD, {C5['tests_removed']} hàm mất, 
+323: # --- archive part E: the M3 sheet with its result, then the AD-05 sheet moved unchanged -----------------------------------------------------
+324: m3 = list(sheetM3)
+325: m3[2] = f"Đóng ở lượt định kỳ {AT} ngày {DAY['day']}. Mức đạt: L3 trong phòng lab; không phải nghiệm thu nghiệp vụ. AD-05 đóng; thêm AD-55 và AD-56. Phiếu mở ở commit `{HEAD_CODE}`; phần ghi sổ ở commit của dòng lượt cùng tên."
+327:           f"phép thử dòng 8 chấp nhận kết nối bị ngắt ở server thật của lab (`{EXC['exception_code']}`; {EXC['exception_item']}). AD-05: đóng ở mức L3 trong lab, phiếu ở phần E ngay dưới phiếu này. |")
+328: PART_E = m3[:2] + [m3[2], ""] + m3[4:] + ["", "**Thách thức dành cho người phản biện.** Xem khối «Thách thức dành cho người phản biện ở mức milestone» trong báo cáo tám câu của M3 ở phần A.", ""]
+329: AD05 = [sheet05[0], "",
+330:         f"Đóng ở lượt định kỳ {AT} ngày {DAY['day']}. Mức đạt: L3 trong lab (tích hợp đã xác minh trong lab: phép thử chạy bằng pytest trên SQLite và PostgreSQL lab); không phải nghiệm thu nghiệp vụ.",
+331:         "", *sheet05[2:], "", "",
+334:         f"**Thách thức dành cho người phản biện.** (1) Phép thử chủ yếu chứng minh bằng mã trạng thái ({S[0]}, {S[1]}, {S[2]}) kèm một đối chứng dương; chưa phép thử nào cho thấy người dùng thật dùng được đường dương. (2) {MX['lab_only']} dòng của ma trận chỉ có nhánh PostgreSQL lab và chỉ được chạy từng tệp trên lab; bộ Postgre
+338: f = next(n for n, line in enumerate(c.arows) if line.startswith("## F. Kiểm chứng lịch tự động"))
+339: c.arows[f:f] = ([""] if c.arows[f - 1] != "" else []) + PART_E + AD05
+340: assert c.arows[next(n for n, line in enumerate(c.arows) if line.startswith("## F. Kiểm chứng lịch tự động")) - 1] == ""
+344: def plan(path, change):
+357: def matrix_change(rows):
+365: ROAD_ENTRY = (f"**{DAY['day']} · Milestone M3 chốt ở L3 trong lab, chưa PASS_DEV.** Hai hạng mục AD-04, AD-05 đạt tín hiệu: tám dạng tấn công hoặc sự cố bắt buộc có bộ phép thử âm trên mã hiện có, trừ phần còn thiếu của hai dòng đã có hạng mục (webhook: AD-56; tenant tạm ngưng: AD-52); "
+369: def roadmap_change(rows):
+370:     i = next(n for n, line in enumerate(rows) if line.startswith("**11/12/2026 · Milestone M1 chốt ở L3 trong lab, chưa PASS_DEV.**"))
+391:              "matrix_lines": matrix_plan[2], "roadmap_lines": roadmap_plan[2], "items": {"before": [len(items), DONE], "after": [N["items"], N["items_done"]]},

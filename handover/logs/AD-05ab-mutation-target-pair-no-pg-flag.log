@@ -1,0 +1,27 @@
+.sFs                                                                     [100%]
+================================== FAILURES ===================================
+___ test_authorization_cannot_point_at_the_target_of_another_scope[sqlite] ____
+
+api = <starlette.testclient.TestClient object at 0x000001FE88A60680>
+
+    def test_authorization_cannot_point_at_the_target_of_another_scope(api):
+        owner, path, _, claim, _ = bundle(api)
+        own = campaign_target(api, owner, path)
+        preview = accepted(call(api, owner, path, "/previews", claims=[claim["id"]], target=own))
+        outsider = account(api, "TargetTwo")
+        outside = scope(api, outsider, "TargetTwo scope")
+        foreign = campaign_target(api, outsider, outside)
+        key = uuid4().hex
+        # Another tenant's campaign with its brief, its campaign alone, its brief alone: each offered as the target of this tenant's preview.
+        for where in (foreign, own | {"campaign_id": foreign["campaign_id"]}, own | {"brief_id": foreign["brief_id"]}):
+            answers = [send(api, owner, path, key, preview, "queue", target=where) for _ in range(2)]
+>           assert [(r.status_code, r.json()) for r in answers] == [(409, DIFFERS)] * 2
+E           AssertionError: assert [(404, {'deta... not found'})] == [(409, {'deta...paign work'})]
+E             
+E             At index 0 diff: (404, {'detail': 'Knowledge resource not found'}) != (409, {'detail': 'Snapshot target differs; a brand foundation receipt cannot authorize campaign work'})
+E             Use -v to get more diff
+
+tests\test_knowledge_authorize_identifier_scope.py:64: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_knowledge_authorize_identifier_scope.py::test_authorization_cannot_point_at_the_target_of_another_scope[sqlite]
+1 failed, 1 passed, 2 skipped in 3.30s

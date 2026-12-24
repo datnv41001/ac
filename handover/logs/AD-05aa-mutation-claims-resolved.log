@@ -1,0 +1,22 @@
+Fs.s                                                                     [100%]
+================================== FAILURES ===================================
+_ test_manifest_and_readiness_cannot_select_records_of_another_tenant[sqlite] _
+
+api = <starlette.testclient.TestClient object at 0x0000025A51468680>
+
+    def test_manifest_and_readiness_cannot_select_records_of_another_tenant(api):
+        owner, marketing, own = task_selection(api)
+        _, _, foreign = task_selection(api)
+        for route in ("readiness", "manifests"):
+            for field, value in outside(own, foreign, ("market", "kpi", "claims", "guidelines")):
+                for _ in range(2):
+                    response = api.post(marketing + "/" + route, headers=owner["headers"], json=own | {field: value})
+>                   assert response.status_code == 404 and response.json() == NOT_FOUND, (route, field, response.text)
+E                   AssertionError: ('manifests', 'claims', '{"detail":"Revision lacks current approved authority"}')
+E                   assert (409 == 404)
+E                    +  where 409 = <Response [409 Conflict]>.status_code
+
+tests\test_marketing_selection_scope.py:32: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_marketing_selection_scope.py::test_manifest_and_readiness_cannot_select_records_of_another_tenant[sqlite]
+1 failed, 1 passed, 2 skipped in 5.36s

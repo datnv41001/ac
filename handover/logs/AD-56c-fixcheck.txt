@@ -1,0 +1,6 @@
+old 0 | new 1 | hai hàm; chưa chạy trên PostgreSQL lab): chủ agency
+old 0 | new 1 | mẫu `$W/tmp/r61.py` và `$W/tmp/r65.py` cho lượt đóng hạng mục, `$W/tmp/r75.py` c
+old 0 | new 1 | Trang `app/static/webhook-desk.js` cùng phần đăng ký và phép thử hành trình (513
+old 0 | new 1 | 477 dòng của bản đã ngắt dòng
+old 0 | new 1 | hộp thoại xác nhận của trình duyệt (nằm ngoài trang: không theo giao diện sáng t
+PROVED: the five fixes are in the third preview once each; the wording they replaced is gone

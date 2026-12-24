@@ -1,0 +1,5 @@
+--- AD-25 stability journey 2026-12-11T19:13:20 runs 4-5 tree 5f4ccd4 uncommitted=4
+.                                                                        [100%]
+1 passed in 32.66s
+pytest exit=0
+suite end 19:13:55

@@ -1,0 +1,16 @@
+
+=== Lượt 54 (AD-05ai, 21:01): đối chiếu sáu thao tác còn lại của dòng 3 với phép thử có sẵn — ba thao tác đóng bằng lý do, một đã có phép thử, hai còn mở; phát hiện fixture pool không cần mô hình
+xác nhận lúc 2026-12-12 21:26:53
+git rev-parse HEAD: f1e4b7d1bf6bd9a8380effbd96d9d26c11f7761d
+backup/HEAD.txt:    f1e4b7d1bf6bd9a8380effbd96d9d26c11f7761d
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds f1e4b7d1bf6bd9a8380effbd96d9d26c11f7761d
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T21:01:54 age=24 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 21:01 đến 21:25: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này; gọi mô hình trước 0 và sau 0). Đối chiếu sáu thao tác còn lại của dòng 3 với các phép thử có sẵn trong repo bằng script `$W/tmp/r54_reconcile.py` (kết quả ở `$W/evidence/AD-05/row3-studio-reconciliation.json`): 3 thao tác sản xuất studio (tạo gói, duyệt gói, ghi lượt truy cập) không có trường nào trong thân chọn bản ghi ở scope khác, đóng bằng lý do; 1 thao tác (gắn tài liệu storyboard vào gói Landing) đã có phép thử âm có sẵn (`tests/test_storyboard_distribution.py`::test_connected_distribution, fixture `pool`); 2 thao tác thiếu phép thử cho trường mã trong thân (gửi biểu mẫu Landing với `visit_id` của gói Landing khác hoặc của tenant khác; sửa storyboard với ba trường `distribution.*` của Landing hoặc phân phối khác). phát hiện là fixture `pool` không cần mô hình (`call_model` của `tests/test_workforce.py` là mô hình giả), nên hai phép thử còn lại của dòng 3 viết được trên lab mà không cần ngân sách mô hình; chạy lại ba tệp phép thử có sẵn trên cây `05dc4a7`: `tests/test_production_studios.py` trên SQLite 4 đạt, 3 bỏ qua (47,52 s) và trên lab 5 đạt, 2 lỗi thuộc AD-44 (89,29 s); `tests/test_storyboard_distribution.py` trên lab 2 đạt (70,21 s). Không sửa mã sản phẩm, không viết phép thử mới, không chạy lại bộ mặc định vì không đổi mã (sàn giữ của lượt 53: 1086 thu thập, 691 đạt, 395 bỏ qua, 43 subtest đạt trên cây `3ccffe8`)
+nhả khóa lúc 21:26:54 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

@@ -1,0 +1,4 @@
+.s                                                                       [100%]
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_vocabulary_identifier_scope.py:16: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+1 passed, 1 skipped in 6.48s

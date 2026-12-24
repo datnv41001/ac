@@ -1,0 +1,22 @@
+Fs                                                                       [100%]
+================================== FAILURES ===================================
+__________ test_bound_values_stay_out_of_database_error_text[sqlite] __________
+
+api = <starlette.testclient.TestClient object at 0x0000017C68398DD0>
+
+    def test_bound_values_stay_out_of_database_error_text(api):
+        """A failed statement must not carry its bound values in the exception text, which the server writes to its log."""
+        from sqlalchemy import text
+    
+        from app.database import engine
+    
+        if engine.dialect.name != "postgresql":
+            # The default suite must not open the file engine; the setting is what the error text depends on.
+>           assert engine.hide_parameters is True
+E           assert False is True
+E            +  where False = Engine(sqlite:///./amc_local.db).hide_parameters
+
+tests\test_error_response_hygiene.py:147: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_error_response_hygiene.py::test_bound_values_stay_out_of_database_error_text[sqlite]
+1 failed, 1 skipped in 0.19s

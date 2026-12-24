@@ -1,0 +1,37 @@
+ok | facts file: run 75, counters after [75, 74, 1, 12, 1, 9], default 712 / 420 / 43, 10 matrix rows, items 62 / DONE 20
+ok | HEAD is the records commit, branch main, tree clean
+ok | backup/HEAD.txt equals HEAD
+ok | three newest commits: records, the item's files, the records of run 74
+ok | the records commit touches the ledger and the archive only
+ok | the item's commit touches the matrix, the threat model and the reading test only
+ok | «Lượt trước»: day, start, end, the item closed, no model call
+ok | counter «Lượt đã lấy khóa, tính dồn» = 75
+ok | counter «Trong đó có tiến triển» = 74
+ok | counter «Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng» = 1
+ok | counter «Lượt BUSY hoặc BLOCKED: không có khóa» = 12
+ok | counter «Lượt có tiến triển từ review 8 gần nhất» = 1
+ok | counter «Lượt có tiến triển từ lần rà 32 gần nhất» = 9
+ok | items row: 62 items, DONE 20, OPEN 39, IN_PROGRESS 0, BLOCKED 3
+ok | no item row is IN_PROGRESS any more
+ok | section 7: AD-19 DONE, AD-61 OPEN
+ok | the sheet of AD-19 left section 8
+ok | risk row T-03: one row, level «mức trung bình», item AD-61
+ok | risk row T-06: one row, level «mức thấp», item AD-61
+ok | «Hạng mục đang làm»: no item in progress, next is AD-56 with a 15-field sheet
+ok | checkpoint: written in this run, run 76 takes the lock with AD-56, names r75.py once
+ok | the M3 line names AD-14 to AD-18 as what remained
+ok | «Lịch»: the schedule still reported paused in runs 74 and 75; the tenth review at the head of run 82
+ok | «Sàn test»: new head with the tree, the time and the floor
+ok | matrix: CRLF only; every line of the previous version is still in front; the new section sits right before «## Kiểm lại»
+ok | threat model: the two gaps point at AD-61, no gap points at AD-19 any more
+ok | archive part E: one sheet of AD-19, closed in this run, with «Kết quả» and «Thách thức» right before part F
+ok | journal row: one, six cells, the first data row of the run table
+ok | one decision about closing AD-19; two measurement rows, the default suite on top
+ok | default suite log: tree c483d65 clean, the verdict, exit 0
+ok | red first, then green twice; the four files on SQLite and on the lab
+ok | token scan clean; the token lives in one log only
+ok | release log: HEAD equals the backup, released with run-end
+ok | automation check: prompt identical to its copy, schedule reported paused
+ok | no model call in this run
+ok | guard and shape check passed
+RESULT: 36 ok, 0 failed

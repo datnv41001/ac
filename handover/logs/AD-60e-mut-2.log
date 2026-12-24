@@ -1,0 +1,26 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_ test_rival_writes_reach_every_refusal_of_the_event_task_paths_and_the_sqlite_guards_hold[sqlite] _
+tests\test_influence_execution.py:1669: in test_rival_writes_reach_every_refusal_of_the_event_task_paths_and_the_sqlite_guards_hold
+    refused_by(dup, lambda: api.post(mine, headers=editor["headers"], json=event_task(assignee_id=editor["id"])), "already recorded")
+tests\test_influence_execution.py:1667: in refused_by
+    refused(with_flush_error(exc_factory, call), 409, word)
+tests\test_influence_execution.py:55: in refused
+    assert word in response.json()["detail"].lower(), response.json()["detail"]
+E   AssertionError: The brief or its staff changed between the read and this write; read it again
+E   assert 'already recorded' in 'the brief or its staff changed between the read and this write; read it again'
+E    +  where 'the brief or its staff changed between the read and this write; read it again' = <built-in method lower of str object at 0x0000024702D6EBB0>()
+E    +    where <built-in method lower of str object at 0x0000024702D6EBB0> = 'The brief or its staff changed between the read and this write; read it again'.lower
+_ test_rival_writes_reach_every_refusal_of_the_event_task_paths_and_the_sqlite_guards_hold[postgres] _
+tests\test_influence_execution.py:1648: in test_rival_writes_reach_every_refusal_of_the_event_task_paths_and_the_sqlite_guards_hold
+    refused(with_rival(monkeypatch, rival(editor, ins, same_key), lambda: api.post(mine, headers=editor["headers"], json=body)), 409, "already recorded")
+tests\test_influence_execution.py:55: in refused
+    assert word in response.json()["detail"].lower(), response.json()["detail"]
+E   AssertionError: The brief or its staff changed between the read and this write; read it again
+E   assert 'already recorded' in 'the brief or its staff changed between the read and this write; read it again'
+E    +  where 'the brief or its staff changed between the read and this write; read it again' = <built-in method lower of str object at 0x0000024703629330>()
+E    +    where <built-in method lower of str object at 0x0000024703629330> = 'The brief or its staff changed between the read and this write; read it again'.lower
+=========================== short test summary info ===========================
+FAILED tests/test_influence_execution.py::test_rival_writes_reach_every_refusal_of_the_event_task_paths_and_the_sqlite_guards_hold[sqlite]
+FAILED tests/test_influence_execution.py::test_rival_writes_reach_every_refusal_of_the_event_task_paths_and_the_sqlite_guards_hold[postgres]
+2 failed in 9.30s

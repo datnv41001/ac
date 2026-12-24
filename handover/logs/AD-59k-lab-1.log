@@ -1,0 +1,5 @@
+tree e780cb1+code uncommitted=3 | AD-59 part three except tests, targeted tests on the lab branch (env sourced, AMC_TEST_PG=1), started 23:09:11 on 2026-12-17
+........................................................................ [ 80%]
+..................                                                       [100%]
+90 passed in 109.66s (0:01:49)
+pytest exit=0

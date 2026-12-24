@@ -1,0 +1,5 @@
+tree f563d75 uncommitted=7 | SQLite, AMC_TEST_PG unset, requests of the isolation test sent one by one, started 15:43:31
+.s.s.s.s.s.s.s.s.s.s.s.s.ss.s.s.ss                                       [100%]
+16 passed, 18 skipped in 34.22s
+pytest exit=0
+ended 15:44:09

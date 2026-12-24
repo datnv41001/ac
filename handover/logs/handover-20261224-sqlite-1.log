@@ -1,0 +1,6 @@
+tree e66727c uncommitted=0 | SQLite arm of the part-three test for the handover, AMC_TEST_PG unset, started 14:44:45 on 2026-12-24
+........ssssssss                                                         [100%]
+=========================== short test summary info ===========================
+SKIPPED [8] tests\test_error_response_hygiene.py:220: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+8 passed, 8 skipped in 8.88s
+pytest exit=0

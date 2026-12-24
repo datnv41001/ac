@@ -1,0 +1,21 @@
+tree 58ef23b uncommitted=1
+F                                                                        [100%]
+================================== FAILURES ===================================
+____________ test_landing_form_names_only_a_visit_of_this_visitor _____________
+tests\test_storyboard_distribution.py:293: in test_landing_form_names_only_a_visit_of_this_visitor
+    other_base, _, other_buyer, other_prep, other_snapshot, _ = start(other, world["case"], **world["args"])
+                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_video_storyboard.py:90: in start
+    prep = prepared(api, owner, base, client, brand, campaign, bid, release, case=case | dict(channel=intent["channel"], facts=evidence))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\c3_fixtures.py:33: in prepared
+    post(
+tests\test_business_workspace.py:32: in post
+    assert r.status_code == status, (path, r.text)
+E   AssertionError: ('/api/tenants/39330c7d-55e9-4b49-a2fe-ce957f652202/clients/a34cfb5c-6e71-4806-b042-1b79648c731e/business-profile', '{"detail":"The profile changed. Reload the current fields and reconcile your draft."}')
+E   assert 409 == 201
+E    +  where 409 = <Response [409 Conflict]>.status_code
+=========================== short test summary info ===========================
+FAILED tests/test_storyboard_distribution.py::test_landing_form_names_only_a_visit_of_this_visitor
+1 failed in 32.40s
+pytest exit=1

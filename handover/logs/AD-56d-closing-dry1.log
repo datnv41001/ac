@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r79.py", line 101, in <module>
+    FIRST = {branch: verdict(f"{PREFIX}-webhooks-{branch}.log") for branch in ("sqlite", "lab")}
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r79.py", line 63, in verdict
+    assert code and int(code.group(1)) == expect_exit, (name, line, code and code.group(1))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('AD-56d-webhooks-sqlite.log', '3 passed, 6 skipped in 5.56s', '0')

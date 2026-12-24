@@ -1,0 +1,4 @@
+tree b984555 + fix, PostgreSQL lab, schema (lab up)
+......                                                                   [100%]
+6 passed in 15.39s
+pytest exit=0

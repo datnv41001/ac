@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r107.py", line 149, in <module>
+    h12 = next(i for i, r in enumerate(c.arows) if r.startswith(f"**Review quản trị sau tám lượt có tiến triển (lần thứ {N['prev_review_no']}) · viết lúc"))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r107.py", line 149, in <genexpr>
+    h12 = next(i for i, r in enumerate(c.arows) if r.startswith(f"**Review quản trị sau tám lượt có tiến triển (lần thứ {N['prev_review_no']}) · viết lúc"))
+                                                                                                                         ^
+NameError: name 'N' is not defined

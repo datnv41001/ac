@@ -1,0 +1,11 @@
+Proposal claim | annotation: <class 'str'> | metadata: [('MinLen', 36, None, None), ('MaxLen', None, 36, None)]
+Proposal claim_digest | annotation: <class 'str'> | metadata: [('_PydanticGeneralMetadata', None, None, '^[0-9a-f]{64}$')]
+Proposal document | annotation: <class 'str'> | metadata: [('MinLen', 1, None, None), ('MaxLen', None, 160, None)]
+Selection workspace_brief_id | annotation: <class 'str'> | metadata: [('MinLen', 36, None, None), ('MaxLen', None, 36, None)]
+Selection target | annotation: <class 'app.knowledge_contracts.Target'> | metadata: []
+Selection claims | annotation: list[typing.Annotated[str, FieldInfo(annotation=NoneType, required=True, metadata=[MinLen(min_length=36), MaxLen(max_length=36)])]] | metadata: [('MinLen', 1, None, None), ('MaxLen', None, 12, None)]
+Selection locale | annotation: <class 'str'> | metadata: [('MinLen', 1, None, None), ('MaxLen', None, 160, None)]
+Selection currency | annotation: typing.Optional[typing.Literal['VND', 'USD', 'EUR', 'JPY', 'GBP', 'AUD', 'CAD', 'SGD', 'THB']] | metadata: []
+Feedback entity_id | annotation: <class 'str'> | metadata: [('_PydanticGeneralMetadata', None, None, '^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$')]
+Feedback note | annotation: <class 'str'> | metadata: [('MinLen', 1, None, None), ('MaxLen', None, 480, None)]
+Target: <class 'app.knowledge_contracts.Target'> {'campaign_id': (<class 'str'>, [('MinLen', 36, None, None), ('MaxLen', None, 36, None)]), 'brief_id': (<class 'str'>, [('MinLen', 36, None, None), ('MaxLen', None, 36, None)])}

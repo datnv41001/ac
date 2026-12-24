@@ -1,0 +1,3299 @@
+E401 [*] Multiple imports on one line
+ --> engineering\ops-cloud\batch_api.py:2:1
+  |
+1 | """Single synthetic API process for one cold/warm pair. Commands arrive only through stdin."""
+2 | import base64,hashlib,json,os,sys,time,threading
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+3 | from concurrent.futures import ThreadPoolExecutor
+4 | from pathlib import Path
+  |
+help: Split imports
+  |
+1 | """Single synthetic API process for one cold/warm pair. Commands arrive only through stdin."""
+  - import base64,hashlib,json,os,sys,time,threading
+2 + import base64
+3 + import hashlib
+4 + import json
+5 + import os
+6 + import sys
+7 + import time
+8 + import threading
+9 | from concurrent.futures import ThreadPoolExecutor
+  |
+
+E402 Module level import not at top of file
+  --> engineering\ops-cloud\batch_api.py:8:1
+   |
+ 6 | sys.path[:0]=[str(Path.cwd()),str(Path.cwd()/'tests')]
+ 7 |
+ 8 | from app.main import app
+   | ^^^^^^^^^^^^^^^^^^^^^^^^
+ 9 | from app.database import engine
+10 | from app import storyboard_distribution as dist
+   |
+help: Move module level imports to top of file
+
+E402 Module level import not at top of file
+  --> engineering\ops-cloud\batch_api.py:9:1
+   |
+ 8 | from app.main import app
+ 9 | from app.database import engine
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+10 | from app import storyboard_distribution as dist
+11 | from pool_lab import lab_client
+   |
+help: Move module level imports to top of file
+
+E402 Module level import not at top of file
+  --> engineering\ops-cloud\batch_api.py:10:1
+   |
+ 8 | from app.main import app
+ 9 | from app.database import engine
+10 | from app import storyboard_distribution as dist
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+11 | from pool_lab import lab_client
+12 | from sqlalchemy import event
+   |
+help: Move module level imports to top of file
+
+E402 Module level import not at top of file
+  --> engineering\ops-cloud\batch_api.py:11:1
+   |
+ 9 | from app.database import engine
+10 | from app import storyboard_distribution as dist
+11 | from pool_lab import lab_client
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+12 | from sqlalchemy import event
+   |
+help: Move module level imports to top of file
+
+E402 Module level import not at top of file
+  --> engineering\ops-cloud\batch_api.py:12:1
+   |
+10 | from app import storyboard_distribution as dist
+11 | from pool_lab import lab_client
+12 | from sqlalchemy import event
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+13 |
+14 | from contract import Stop,alias
+   |
+help: Move module level imports to top of file
+
+E402 Module level import not at top of file
+  --> engineering\ops-cloud\batch_api.py:14:1
+   |
+12 | from sqlalchemy import event
+13 |
+14 | from contract import Stop,alias
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+15 | from diagnostics import StageStop,failure,progress
+16 | from isolation import deny_model
+   |
+help: Move module level imports to top of file
+
+E402 Module level import not at top of file
+  --> engineering\ops-cloud\batch_api.py:15:1
+   |
+14 | from contract import Stop,alias
+15 | from diagnostics import StageStop,failure,progress
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+16 | from isolation import deny_model
+17 | from probe_schedule import RenderStarts,request_ctx,trace_scope
+   |
+help: Move module level imports to top of file
+
+E402 Module level import not at top of file
+  --> engineering\ops-cloud\batch_api.py:16:1
+   |
+14 | from contract import Stop,alias
+15 | from diagnostics import StageStop,failure,progress
+16 | from isolation import deny_model
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+17 | from probe_schedule import RenderStarts,request_ctx,trace_scope
+18 | deny_model()
+   |
+help: Move module level imports to top of file
+
+E402 Module level import not at top of file
+  --> engineering\ops-cloud\batch_api.py:17:1
+   |
+15 | from diagnostics import StageStop,failure,progress
+16 | from isolation import deny_model
+17 | from probe_schedule import RenderStarts,request_ctx,trace_scope
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+18 | deny_model()
+19 | clock=time.perf_counter
+   |
+help: Move module level imports to top of file
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\batch_api.py:30:17
+   |
+28 | def before(conn,cursor,statement,params,context,many):
+29 |     t=trace()
+30 |     if t is None:return
+   |                 ^
+31 |     st=statement.lower()
+32 |     if any(s in st for s in ('for update','for share','pg_advisory','lock_scope','amc_knowledge.lock')):
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\batch_api.py:37:35
+   |
+35 | @event.listens_for(engine,'after_cursor_execute')
+36 | def after(conn,cursor,statement,params,context,many):
+37 |     if hasattr(context,'lab_lock'):trace()['locks'].append([context.lab_lock,clock()])
+   |                                   ^
+38 | for op in ('do_commit','do_rollback'):
+39 |     def wrap(original,kind):
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\batch_api.py:44:29
+   |
+42 |             result=original(connection)
+43 |             t=trace()
+44 |             if t is not None:t[kind].append([start,clock()])
+   |                             ^
+45 |             return result
+46 |         return measured
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\batch_api.py:54:8
+   |
+52 |     t['render_start']=clock()
+53 |     starts.entered(expected_tenant, request.path_params.get('tenant_id'))
+54 |     try:return renderer(*args,**kw)
+   |        ^
+55 |     finally:t['render_end']=clock()
+56 | dist.render_bytes=timed_render
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\batch_api.py:55:12
+   |
+53 |     starts.entered(expected_tenant, request.path_params.get('tenant_id'))
+54 |     try:return renderer(*args,**kw)
+55 |     finally:t['render_end']=clock()
+   |            ^
+56 | dist.render_bytes=timed_render
+57 | def receive(res):
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\batch_api.py:58:31
+   |
+56 | dist.render_bytes=timed_render
+57 | def receive(res):
+58 |     if res.status_code//100!=2:raise Stop('http_status')
+   |                               ^
+59 |     return res.json()
+60 | def prep_probe(api,actor):
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> engineering\ops-cloud\batch_api.py:71:18
+   |
+69 | def probe(q,actor,op):
+70 |     fn,url,h,body=q
+71 |     begin=clock();resp=fn(url,headers=h,json=body);end=clock()
+   |                  ^
+72 |     receive(resp)
+73 |     return {'start':begin,'end':end,'ms':(end-begin)*1000,'op':op,'tenant':alias(actor['tenant'])}
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> engineering\ops-cloud\batch_api.py:71:51
+   |
+69 | def probe(q,actor,op):
+70 |     fn,url,h,body=q
+71 |     begin=clock();resp=fn(url,headers=h,json=body);end=clock()
+   |                                                   ^
+72 |     receive(resp)
+73 |     return {'start':begin,'end':end,'ms':(end-begin)*1000,'op':op,'tenant':alias(actor['tenant'])}
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> engineering\ops-cloud\batch_api.py:77:20
+   |
+75 |     print(json.dumps(v,separators=(',',':')),flush=True)
+76 | def target(api,actor,body,clip,barrier,other,starts):
+77 |     rid=uuid4().hex;body=body|{'request_id':rid}
+   |                    ^
+78 |     t={'locks':[],'do_commit':[],'do_rollback':[],'id':rid}
+79 |     traces[rid]=(t,actor['scope']['tenant_id'],starts)
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> engineering\ops-cloud\batch_api.py:80:28
+   |
+78 |     t={'locks':[],'do_commit':[],'do_rollback':[],'id':rid}
+79 |     traces[rid]=(t,actor['scope']['tenant_id'],starts)
+80 |     barrier.wait(timeout=5);t['utc_start']=time.time();start=t['start']=clock()
+   |                            ^
+81 |     progress(Path('/out'),'started',rid)
+82 |     response=api.post(actor['url'],headers=actor['headers']|{'x-lab-request':rid},json=body)
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> engineering\ops-cloud\batch_api.py:80:55
+   |
+78 |     t={'locks':[],'do_commit':[],'do_rollback':[],'id':rid}
+79 |     traces[rid]=(t,actor['scope']['tenant_id'],starts)
+80 |     barrier.wait(timeout=5);t['utc_start']=time.time();start=t['start']=clock()
+   |                                                       ^
+81 |     progress(Path('/out'),'started',rid)
+82 |     response=api.post(actor['url'],headers=actor['headers']|{'x-lab-request':rid},json=body)
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> engineering\ops-cloud\batch_api.py:83:25
+   |
+81 |     progress(Path('/out'),'started',rid)
+82 |     response=api.post(actor['url'],headers=actor['headers']|{'x-lab-request':rid},json=body)
+83 |     end=t['end']=clock();t['utc_end']=time.time();t['latency_ms']=(end-start)*1000;t['http']=response.status_code
+   |                         ^
+84 |     progress(Path('/out'),'returned',rid)
+85 |     if t['do_commit'] and response.is_success:progress(Path('/out'),'committed',rid)
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> engineering\ops-cloud\batch_api.py:83:50
+   |
+81 |     progress(Path('/out'),'started',rid)
+82 |     response=api.post(actor['url'],headers=actor['headers']|{'x-lab-request':rid},json=body)
+83 |     end=t['end']=clock();t['utc_end']=time.time();t['latency_ms']=(end-start)*1000;t['http']=response.status_code
+   |                                                  ^
+84 |     progress(Path('/out'),'returned',rid)
+85 |     if t['do_commit'] and response.is_success:progress(Path('/out'),'committed',rid)
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> engineering\ops-cloud\batch_api.py:83:83
+   |
+81 |     progress(Path('/out'),'started',rid)
+82 |     response=api.post(actor['url'],headers=actor['headers']|{'x-lab-request':rid},json=body)
+83 |     end=t['end']=clock();t['utc_end']=time.time();t['latency_ms']=(end-start)*1000;t['http']=response.status_code
+   |                                                                                   ^
+84 |     progress(Path('/out'),'returned',rid)
+85 |     if t['do_commit'] and response.is_success:progress(Path('/out'),'committed',rid)
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\batch_api.py:85:46
+   |
+83 |     end=t['end']=clock();t['utc_end']=time.time();t['latency_ms']=(end-start)*1000;t['http']=response.status_code
+84 |     progress(Path('/out'),'returned',rid)
+85 |     if t['do_commit'] and response.is_success:progress(Path('/out'),'committed',rid)
+   |                                              ^
+86 |     if end-start>30:raise Stop('request_timeout')
+87 |     b=receive(response)
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\batch_api.py:86:20
+   |
+84 |     progress(Path('/out'),'returned',rid)
+85 |     if t['do_commit'] and response.is_success:progress(Path('/out'),'committed',rid)
+86 |     if end-start>30:raise Stop('request_timeout')
+   |                    ^
+87 |     b=receive(response)
+88 |     assert all(b['scope'][k]==v for k,v in actor['scope'].items()),'scope'
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> engineering\ops-cloud\batch_api.py:89:22
+   |
+87 |     b=receive(response)
+88 |     assert all(b['scope'][k]==v for k,v in actor['scope'].items()),'scope'
+89 |     s=b['storyboard'];assert (s['run_id'],s['document_id'],s['revision'],s['content_digest'])==(body['expected_run_id'],body['storyboa…
+   |                      ^
+90 |     assert b['landing']['package_digest']==body['expected_landing_digest'],'landing digest'
+91 |     try:
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> engineering\ops-cloud\batch_api.py:97:35
+   |
+96 | def media_receipt(api,actor,other,clip,b,s,t):
+97 |     media=b['preview']['renderer'];assert media['duration_seconds']==clip and set(media['files'])=={'preview.webm','captions.vtt','pos…
+   |                                   ^
+98 |     sizes={}
+99 |     for name,digest in media['files'].items():
+   |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\batch_api.py:110:23
+    |
+108 |     assert foreign.status_code in (403,404),'foreign media reader'
+109 |     assert t['locks'] and t['do_commit'] and 'render_end' in t and 'backend' in t
+110 |     lock=t['locks'][0];commit=t['do_commit'][-1]
+    |                       ^
+111 |     t.update(receipt=b['id'],scope=b['scope'],board_id=s['document_id'],revision=s['revision'],pin=s['content_digest'],distribution_d…
+112 |     t['media_hashes']=media['files']
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\batch_api.py:123:29
+    |
+121 |         for line in sys.stdin:
+122 |             cmd=json.loads(line)
+123 |             if cmd=='finish':break
+    |                             ^
+124 |             try:
+125 |                 if cmd['op']=='baseline':
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\batch_api.py:126:41
+    |
+124 |             try:
+125 |                 if cmd['op']=='baseline':
+126 |                     assets=cmd['assets'];clip=cmd['clip'];probers=cmd['probers']
+    |                                         ^
+127 |                     baseline=[[probe(q,a,op) for q,op in zip(prep_probe(api,a),('edit','qa'),strict=True)] for a in probers]
+128 |                     qs=[prep_probe(api,a) for a in probers]
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\batch_api.py:126:58
+    |
+124 |             try:
+125 |                 if cmd['op']=='baseline':
+126 |                     assets=cmd['assets'];clip=cmd['clip'];probers=cmd['probers']
+    |                                                          ^
+127 |                     baseline=[[probe(q,a,op) for q,op in zip(prep_probe(api,a),('edit','qa'),strict=True)] for a in probers]
+128 |                     qs=[prep_probe(api,a) for a in probers]
+    |
+
+E401 [*] Multiple imports on one line
+ --> engineering\ops-cloud\contract.py:1:1
+  |
+1 | import itertools, json, math, os, re, shutil, time
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2 | from pathlib import Path
+  |
+help: Split imports
+  |
+  - import itertools, json, math, os, re, shutil, time
+1 + import itertools
+2 + import json
+3 + import math
+4 + import os
+5 + import re
+6 + import shutil
+7 + import time
+8 | from pathlib import Path
+  |
+
+F401 [*] `time` imported but unused
+ --> engineering\ops-cloud\contract.py:1:47
+  |
+1 | import itertools, json, math, os, re, shutil, time
+  |                                               ^^^^
+2 | from pathlib import Path
+  |
+help: Remove unused import: `time`
+  |
+  - import itertools, json, math, os, re, shutil, time
+1 + import itertools, json, math, os, re, shutil
+2 | from pathlib import Path
+  |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\contract.py:11:22
+   |
+ 9 |             for n,d,t,s in itertools.product((1,2),(18,32),('same-board','same-brand','two-tenants'),('cold','warm'))]
+10 |
+11 | class Stop(Exception):pass
+   |                      ^
+12 | def require(ok,reason):
+13 |     if not ok:raise Stop(reason)
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\contract.py:13:14
+   |
+11 | class Stop(Exception):pass
+12 | def require(ok,reason):
+13 |     if not ok:raise Stop(reason)
+   |              ^
+14 |
+15 | def atomic(path,data):
+   |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\contract.py:106:60
+    |
+104 |     group=cgroup_chain(Path('/sys/fs/cgroup'),relative)[0]
+105 |     field=group/name
+106 |     if group==Path('/sys/fs/cgroup') and not field.exists():return default
+    |                                                            ^
+107 |     return field.read_text().strip()
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\contract.py:117:28
+    |
+115 |         if (group/'memory.max').exists():
+116 |             limit=(group/'memory.max').read_text().strip()
+117 |             if limit!='max':mem=min(mem,int(limit)-int((group/'memory.current').read_text()))
+    |                            ^
+118 |         if (group/'cpu.max').exists():
+119 |             quota,period=(group/'cpu.max').read_text().split()
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\contract.py:125:44
+    |
+123 |     counters=list(map(int,Path('/proc/stat').read_text().splitlines()[0].split()[1:9]))
+124 |     events=chain[0]/'memory.events'
+125 |     if not events.exists() and chain[0]==cg:events=Path('/proc/vmstat')
+    |                                            ^
+126 |     return dict(ram=mem,free={str(p):shutil.disk_usage(p).free for p in dirs},total=sum(counters),idle=sum(counters[3:5]),
+127 |                 quotas=quotas,oom=int(dict(x.split() for x in events.read_text().splitlines())['oom_kill']))
+    |
+
+F401 [*] `json` imported but unused
+ --> engineering\ops-cloud\diagnostics.py:2:8
+  |
+1 | """Only enumerated diagnostics cross the process and public artifact boundaries."""
+2 | import json
+  |        ^^^^
+3 | import subprocess
+4 | import time
+  |
+help: Remove unused import: `json`
+  |
+1 | """Only enumerated diagnostics cross the process and public artifact boundaries."""
+  - import json
+2 | import subprocess
+  |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\diagnostics.py:84:47
+   |
+82 |     where=frames[-1] if frames else None
+83 |     code=str(exc) if isinstance(exc,Stop) and str(exc) in CODES else 'internal_error'
+84 |     if stage=='rpc' and code=='internal_error':code='api_exit'
+   |                                               ^
+85 |     if isinstance(exc,subprocess.TimeoutExpired):code='stage_timeout'
+86 |     if isinstance(exc,subprocess.CalledProcessError):code='stage_exit'
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\diagnostics.py:85:49
+   |
+83 |     code=str(exc) if isinstance(exc,Stop) and str(exc) in CODES else 'internal_error'
+84 |     if stage=='rpc' and code=='internal_error':code='api_exit'
+85 |     if isinstance(exc,subprocess.TimeoutExpired):code='stage_timeout'
+   |                                                 ^
+86 |     if isinstance(exc,subprocess.CalledProcessError):code='stage_exit'
+87 |     if stage=='migration' and isinstance(exc,subprocess.CalledProcessError):code='migration'
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\diagnostics.py:86:53
+   |
+84 |     if stage=='rpc' and code=='internal_error':code='api_exit'
+85 |     if isinstance(exc,subprocess.TimeoutExpired):code='stage_timeout'
+86 |     if isinstance(exc,subprocess.CalledProcessError):code='stage_exit'
+   |                                                     ^
+87 |     if stage=='migration' and isinstance(exc,subprocess.CalledProcessError):code='migration'
+88 |     cls=type(exc).__name__
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\diagnostics.py:87:76
+   |
+85 |     if isinstance(exc,subprocess.TimeoutExpired):code='stage_timeout'
+86 |     if isinstance(exc,subprocess.CalledProcessError):code='stage_exit'
+87 |     if stage=='migration' and isinstance(exc,subprocess.CalledProcessError):code='migration'
+   |                                                                            ^
+88 |     cls=type(exc).__name__
+89 |     detail = destination_assertion(exc) if stage == 'fixture' else {}
+   |
+
+E401 [*] Multiple imports on one line
+ --> engineering\ops-cloud\execute.py:2:1
+  |
+1 | """Runs inside an isolated job container. Credentials and fixture headers stay in memory."""
+2 | import json, os, queue, secrets, subprocess, sys, threading, time
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+3 | from pathlib import Path
+4 | import psycopg
+  |
+help: Split imports
+   |
+1  | """Runs inside an isolated job container. Credentials and fixture headers stay in memory."""
+   - import json, os, queue, secrets, subprocess, sys, threading, time
+2  + import json
+3  + import os
+4  + import queue
+5  + import secrets
+6  + import subprocess
+7  + import sys
+8  + import threading
+9  + import time
+10 | from pathlib import Path
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\execute.py:26:42
+   |
+24 |         def read():
+25 |             try:
+26 |                 for line in self.p.stdout:self.q.put(line)
+   |                                          ^
+27 |             except (OSError, UnicodeError) as exc:
+28 |                 self.q.put(StageStop(failure('rpc',exc)))
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\execute.py:42:34
+   |
+40 |         deadline=now()+timeout
+41 |         while True:
+42 |             if health is not None:health()
+   |                                  ^
+43 |             remain=deadline-now()
+44 |             require(remain>0,'rpc_timeout')
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\execute.py:53:37
+   |
+51 |                         if not marker.with_name(marker.name.replace('started-','returned-',1)).exists():
+52 |                             stamp=marker.read_text('ascii')
+53 |                             if stamp:require(now()-float(stamp)<=30,'request_timeout')
+   |                                     ^
+54 |         if isinstance(line,StageStop):raise line
+55 |         require(line is not None,'api_exit')
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\execute.py:54:38
+   |
+52 |                             stamp=marker.read_text('ascii')
+53 |                             if stamp:require(now()-float(stamp)<=30,'request_timeout')
+54 |         if isinstance(line,StageStop):raise line
+   |                                      ^
+55 |         require(line is not None,'api_exit')
+56 |         try:
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\execute.py:60:46
+   |
+58 |         except json.JSONDecodeError as exc:
+59 |             raise StageStop(failure('rpc',exc)) from None
+60 |         if isinstance(reply.get('stop'),dict):raise StageStop(reply['stop'])
+   |                                              ^
+61 |         return reply
+62 |     def close(self):
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\execute.py:65:16
+   |
+63 |         if self.p.poll() is None:
+64 |             self.p.terminate()
+65 |             try:self.p.wait(3)
+   |                ^
+66 |             except subprocess.TimeoutExpired:self.p.kill();self.p.wait(2)
+67 |         self.reader.join(2)
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\execute.py:66:45
+   |
+64 |             self.p.terminate()
+65 |             try:self.p.wait(3)
+66 |             except subprocess.TimeoutExpired:self.p.kill();self.p.wait(2)
+   |                                             ^
+67 |         self.reader.join(2)
+68 |         require(not self.reader.is_alive(),'api_exit')
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> engineering\ops-cloud\execute.py:66:59
+   |
+64 |             self.p.terminate()
+65 |             try:self.p.wait(3)
+66 |             except subprocess.TimeoutExpired:self.p.kill();self.p.wait(2)
+   |                                                           ^
+67 |         self.reader.join(2)
+68 |         require(not self.reader.is_alive(),'api_exit')
+   |
+
+E731 Do not assign a `lambda` expression, use a `def`
+  --> engineering\ops-cloud\execute.py:86:5
+   |
+84 |     deny_model()
+85 |     result=dict(status='BLOCKED',sha=SHA,tree=TREE,batches=matrix(),admitted=False)
+86 |     save=lambda:atomic(ROOT/'matrix.json',result)
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+87 |     import platform
+88 |     from PIL import features, __version__ as pillow_version
+   |
+help: Rewrite `save` as a `def`
+   |
+85 |     result=dict(status='BLOCKED',sha=SHA,tree=TREE,batches=matrix(),admitted=False)
+   -     save=lambda:atomic(ROOT/'matrix.json',result)
+86 +     def save():
+87 +         return atomic(ROOT/'matrix.json',result)
+88 |     import platform
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\execute.py:147:29
+    |
+145 |         def gate(render=False):
+146 |             observation.snapshot(fresh=True)
+147 |             state=snapshot();admission(state['ram'],min(state['free'].values()),0,0,render)
+    |                             ^
+148 |         def spawn():
+149 |             api=API()
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\execute.py:178:19
+    |
+176 |         window=[t for t in observation.snapshot(fresh=True) if t>=start]
+177 |         require(len(window)>=20 and window[-1]-window[0]>=20 and max(b-a for a,b in zip(window,window[1:]))<2,'preflight_window')
+178 |         gate(True);result.update(admitted=True,preflight=[window[0],window[-1]],preflight_span=window[-1]-window[0],schema=26);save()
+    |                   ^
+179 |         retiring,child=child,None
+180 |         close_child(retiring)
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\execute.py:178:127
+    |
+176 |         window=[t for t in observation.snapshot(fresh=True) if t>=start]
+177 |         require(len(window)>=20 and window[-1]-window[0]>=20 and max(b-a for a,b in zip(window,window[1:]))<2,'preflight_window')
+178 |         gate(True);result.update(admitted=True,preflight=[window[0],window[-1]],preflight_span=window[-1]-window[0],schema=26);save()
+    |                                                                                                                               ^
+179 |         retiring,child=child,None
+180 |         close_child(retiring)
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\execute.py:187:60
+    |
+185 |         with lab_client(app) as api:
+186 |             fixtures={d:(prepare(api,dsn,d,True),prepare(api,dsn,d,False)) for d in (18,32)}
+187 |         result['fixture_catalog']=fixture_catalog(fixtures);save()
+    |                                                            ^
+188 |         phase(1200)
+189 |         for b in result['batches']:
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\execute.py:190:24
+    |
+188 |         phase(1200)
+189 |         for b in result['batches']:
+190 |             phase(2965);gate(True)
+    |                        ^
+191 |             a,z=fixtures[b['clip']];pairs=choose(a,z,b)
+192 |             probes=[p for p in (z,a) if any(actor['scope']['tenant_id'] != p['tenant'] for actor,_ in pairs)]
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\execute.py:191:36
+    |
+189 |         for b in result['batches']:
+190 |             phase(2965);gate(True)
+191 |             a,z=fixtures[b['clip']];pairs=choose(a,z,b)
+    |                                    ^
+192 |             probes=[p for p in (z,a) if any(actor['scope']['tenant_id'] != p['tenant'] for actor,_ in pairs)]
+193 |             stage='api_start'
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\execute.py:194:40
+    |
+192 |             probes=[p for p in (z,a) if any(actor['scope']['tenant_id'] != p['tenant'] for actor,_ in pairs)]
+193 |             stage='api_start'
+194 |             if b['temperature']=='cold':child=spawn()
+    |                                        ^
+195 |             stage='fixture'
+196 |             b['generation']=child.generation
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\execute.py:203:23
+    |
+201 |             b['baseline']=[[times(v) for v in pair] for pair in base['baseline']]
+202 |             stage='admission'
+203 |             gate(True);b.update(issued=b['n'],status='IN PROGRESS',utc=time.time(),began=now());save()
+    |                       ^
+204 |             stage='renderer_request'
+205 |             reply=child.rpc(dict(op='execute'),45,lambda:observation.snapshot(fresh=True))
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\execute.py:203:96
+    |
+201 |             b['baseline']=[[times(v) for v in pair] for pair in base['baseline']]
+202 |             stage='admission'
+203 |             gate(True);b.update(issued=b['n'],status='IN PROGRESS',utc=time.time(),began=now());save()
+    |                                                                                                ^
+204 |             stage='renderer_request'
+205 |             reply=child.rpc(dict(op='execute'),45,lambda:observation.snapshot(fresh=True))
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\execute.py:211:19
+    |
+209 |             probe_overlap(b['requests'],b['probe_scopes'],b['probes'])
+210 |             require(len(b['delta_ms'])==len(probes) and all(len(p)==2 and max(p)<=500 for p in b['delta_ms']),'edit_qa')
+211 |             gate();b['throughput']=number(reply['throughput']);b['status']='PASS';save()
+    |                   ^
+212 |             if b['temperature']=='warm':
+213 |                 retiring,child=child,None
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\execute.py:211:63
+    |
+209 |             probe_overlap(b['requests'],b['probe_scopes'],b['probes'])
+210 |             require(len(b['delta_ms'])==len(probes) and all(len(p)==2 and max(p)<=500 for p in b['delta_ms']),'edit_qa')
+211 |             gate();b['throughput']=number(reply['throughput']);b['status']='PASS';save()
+    |                                                               ^
+212 |             if b['temperature']=='warm':
+213 |                 retiring,child=child,None
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\execute.py:211:82
+    |
+209 |             probe_overlap(b['requests'],b['probe_scopes'],b['probes'])
+210 |             require(len(b['delta_ms'])==len(probes) and all(len(p)==2 and max(p)<=500 for p in b['delta_ms']),'edit_qa')
+211 |             gate();b['throughput']=number(reply['throughput']);b['status']='PASS';save()
+    |                                                                                  ^
+212 |             if b['temperature']=='warm':
+213 |                 retiring,child=child,None
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\execute.py:221:21
+    |
+219 |     finally:
+220 |         try:
+221 |             if child:close_child(child)
+    |                     ^
+222 |         except Exception as exc:
+223 |             pending_cleanup.append(failure('cleanup',exc))
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\execute.py:238:42
+    |
+236 |             result['status']='FAIL' if any(b['issued'] for b in result['batches']) else 'BLOCKED'
+237 |         for b in result['batches']:
+238 |             if b['status']=='IN PROGRESS':b['status']='FAIL'
+    |                                          ^
+239 |         try:
+240 |             save()
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\execute.py:248:8
+    |
+247 | if __name__=='__main__':
+248 |     try:sys.exit(run())
+    |        ^
+249 |     except Exception as exc:
+250 |         diag=failure('admission',exc)
+    |
+
+E702 Multiple statements on one line (semicolon)
+  --> engineering\ops-cloud\fixture.py:40:33
+   |
+38 |         base,owner,buyer,prep,snap,queued=start(lab,case)
+39 |         qa=reader(api,owner,'admin')
+40 |         headers=owner['headers']; scope=prep['params']['target']
+   |                                 ^
+41 |         def sign(run):
+42 |             rid=run['id']
+   |
+
+E401 [*] Multiple imports on one line
+ --> engineering\ops-cloud\isolation.py:2:1
+  |
+1 | """The workload shares only PostgreSQL's loopback network namespace."""
+2 | import socket, sys
+  | ^^^^^^^^^^^^^^^^^^
+3 | from pathlib import Path
+  |
+help: Split imports
+  |
+1 | """The workload shares only PostgreSQL's loopback network namespace."""
+  - import socket, sys
+2 + import socket
+3 + import sys
+4 | from pathlib import Path
+  |
+
+F401 [*] `socket` imported but unused
+ --> engineering\ops-cloud\isolation.py:2:8
+  |
+1 | """The workload shares only PostgreSQL's loopback network namespace."""
+2 | import socket, sys
+  |        ^^^^^^
+3 | from pathlib import Path
+  |
+help: Remove unused import: `socket`
+  |
+1 | """The workload shares only PostgreSQL's loopback network namespace."""
+  - import socket, sys
+2 + import sys
+3 | from pathlib import Path
+  |
+
+E401 [*] Multiple imports on one line
+ --> engineering\ops-cloud\launch.py:2:1
+  |
+1 | """Host supervisor. Run only in a separately authorized, single-use Linux lab."""
+2 | import json, os, re, secrets, shutil, signal, subprocess, sys, tempfile, threading, time
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+3 | from pathlib import Path
+4 | from diagnostics import StageStop,check,failure,record_stop
+  |
+help: Split imports
+   |
+1  | """Host supervisor. Run only in a separately authorized, single-use Linux lab."""
+   - import json, os, re, secrets, shutil, signal, subprocess, sys, tempfile, threading, time
+2  + import json
+3  + import os
+4  + import re
+5  + import secrets
+6  + import shutil
+7  + import signal
+8  + import subprocess
+9  + import sys
+10 + import tempfile
+11 + import threading
+12 + import time
+13 | from pathlib import Path
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\launch.py:29:16
+   |
+27 |         if child and child.poll() is None:
+28 |             child.terminate()
+29 |             try:child.wait(3)
+   |                ^
+30 |             except subprocess.TimeoutExpired:child.kill();child.wait(2)
+31 |         checks['child']=child is None or child.poll() is not None
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\launch.py:30:45
+   |
+28 |             child.terminate()
+29 |             try:child.wait(3)
+30 |             except subprocess.TimeoutExpired:child.kill();child.wait(2)
+   |                                             ^
+31 |         checks['child']=child is None or child.poll() is not None
+32 |     except Exception:checks['child']=False
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> engineering\ops-cloud\launch.py:30:58
+   |
+28 |             child.terminate()
+29 |             try:child.wait(3)
+30 |             except subprocess.TimeoutExpired:child.kill();child.wait(2)
+   |                                                          ^
+31 |         checks['child']=child is None or child.poll() is not None
+32 |     except Exception:checks['child']=False
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\launch.py:32:21
+   |
+30 |             except subprocess.TimeoutExpired:child.kill();child.wait(2)
+31 |         checks['child']=child is None or child.poll() is not None
+32 |     except Exception:checks['child']=False
+   |                     ^
+33 |     for key,kind,name in resources:
+34 |         try:
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\launch.py:44:69
+   |
+42 |                 require(labels.get('amc.lab')==label,'cleanup_identity')
+43 |                 names=cfg.get('RepoTags',[]) if kind=='image' else [cfg['Name'].lstrip('/')]
+44 |                 if name not in names and name+':latest' not in names:continue
+   |                                                                     ^
+45 |                 if kind=='container':
+46 |                     query('docker','stop','-t','5',oid,timeout=8)
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\launch.py:50:25
+   |
+48 |                 query('docker',kind,'rm',oid)
+49 |             checks[key]=healthy
+50 |         except Exception:checks[key]=False
+   |                         ^
+51 |     # Re-list even after timeout or a failure at an earlier cleanup step.
+52 |     for kind,listing in [('containers',('ps','-aq')),('volumes',('volume','ls','-q')),('images',('image','ls','-q'))]:
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\launch.py:53:12
+   |
+51 |     # Re-list even after timeout or a failure at an earlier cleanup step.
+52 |     for kind,listing in [('containers',('ps','-aq')),('volumes',('volume','ls','-q')),('images',('image','ls','-q'))]:
+53 |         try:checks[kind]=not query('docker',*listing,'--filter','label=amc.lab='+label)
+   |            ^
+54 |         except Exception:checks[kind]=False
+55 |     try:shutil.rmtree(private);checks['private']=not private.exists()
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\launch.py:54:25
+   |
+52 |     for kind,listing in [('containers',('ps','-aq')),('volumes',('volume','ls','-q')),('images',('image','ls','-q'))]:
+53 |         try:checks[kind]=not query('docker',*listing,'--filter','label=amc.lab='+label)
+54 |         except Exception:checks[kind]=False
+   |                         ^
+55 |     try:shutil.rmtree(private);checks['private']=not private.exists()
+56 |     except OSError:checks['private']=False
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\launch.py:55:8
+   |
+53 |         try:checks[kind]=not query('docker',*listing,'--filter','label=amc.lab='+label)
+54 |         except Exception:checks[kind]=False
+55 |     try:shutil.rmtree(private);checks['private']=not private.exists()
+   |        ^
+56 |     except OSError:checks['private']=False
+57 |     return checks
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> engineering\ops-cloud\launch.py:55:31
+   |
+53 |         try:checks[kind]=not query('docker',*listing,'--filter','label=amc.lab='+label)
+54 |         except Exception:checks[kind]=False
+55 |     try:shutil.rmtree(private);checks['private']=not private.exists()
+   |                               ^
+56 |     except OSError:checks['private']=False
+57 |     return checks
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\launch.py:56:19
+   |
+54 |         except Exception:checks[kind]=False
+55 |     try:shutil.rmtree(private);checks['private']=not private.exists()
+56 |     except OSError:checks['private']=False
+   |                   ^
+57 |     return checks
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> engineering\ops-cloud\launch.py:62:51
+   |
+60 |     require(sys.platform=='linux' and os.getuid()!=0,'runner')
+61 |     require(len(sys.argv)==3,'paths')
+62 |     runtime=Path(sys.argv[1]).resolve(strict=True);out=Path(sys.argv[2]).resolve(strict=True)
+   |                                                   ^
+63 |     require(cmd('git','-C',runtime,'rev-parse','HEAD','HEAD^{tree}').splitlines()==[SHA,TREE] and not cmd('git','-C',runtime,'status',…
+64 |     start=float(os.environ['LAB_MONO'])
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> engineering\ops-cloud\launch.py:67:23
+   |
+65 |     require(0<=time.monotonic()-start<720,'clock')
+66 |     label='amc-cloud-'+secrets.token_hex(9)
+67 |     image=label+'-app';pg=label+'-pg';api=label+'-api';vol=label+'-data'
+   |                       ^
+68 |     private=Path(tempfile.mkdtemp(dir=os.environ['RUNNER_TEMP']))
+69 |     tmp=private/'tmp';tmp.mkdir()
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> engineering\ops-cloud\launch.py:67:38
+   |
+65 |     require(0<=time.monotonic()-start<720,'clock')
+66 |     label='amc-cloud-'+secrets.token_hex(9)
+67 |     image=label+'-app';pg=label+'-pg';api=label+'-api';vol=label+'-data'
+   |                                      ^
+68 |     private=Path(tempfile.mkdtemp(dir=os.environ['RUNNER_TEMP']))
+69 |     tmp=private/'tmp';tmp.mkdir()
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> engineering\ops-cloud\launch.py:67:55
+   |
+65 |     require(0<=time.monotonic()-start<720,'clock')
+66 |     label='amc-cloud-'+secrets.token_hex(9)
+67 |     image=label+'-app';pg=label+'-pg';api=label+'-api';vol=label+'-data'
+   |                                                       ^
+68 |     private=Path(tempfile.mkdtemp(dir=os.environ['RUNNER_TEMP']))
+69 |     tmp=private/'tmp';tmp.mkdir()
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> engineering\ops-cloud\launch.py:69:22
+   |
+67 |     image=label+'-app';pg=label+'-pg';api=label+'-api';vol=label+'-data'
+68 |     private=Path(tempfile.mkdtemp(dir=os.environ['RUNNER_TEMP']))
+69 |     tmp=private/'tmp';tmp.mkdir()
+   |                      ^
+70 |     secretfile=private/'init';password=secrets.token_hex(32)
+71 |     stage='dependency'
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> engineering\ops-cloud\launch.py:70:30
+   |
+68 |     private=Path(tempfile.mkdtemp(dir=os.environ['RUNNER_TEMP']))
+69 |     tmp=private/'tmp';tmp.mkdir()
+70 |     secretfile=private/'init';password=secrets.token_hex(32)
+   |                              ^
+71 |     stage='dependency'
+72 |     child=None
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> engineering\ops-cloud\launch.py:81:21
+   |
+79 |     atomic(out/'host.json',status)
+80 |     paths=[runtime,kit,out,tmp,Path('/tmp')]
+81 |     prev=host(paths);last=time.monotonic();high=0
+   |                     ^
+82 |     volume_lock=threading.Lock()
+83 |     volume_metrics=False
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> engineering\ops-cloud\launch.py:81:43
+   |
+79 |     atomic(out/'host.json',status)
+80 |     paths=[runtime,kit,out,tmp,Path('/tmp')]
+81 |     prev=host(paths);last=time.monotonic();high=0
+   |                                           ^
+82 |     volume_lock=threading.Lock()
+83 |     volume_metrics=False
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> engineering\ops-cloud\launch.py:89:22
+   |
+87 |         t=time.monotonic()
+88 |         require(t-start<(3240 if recovering else 2990),'machine_budget')
+89 |         s=host(paths);dt=t-last
+   |                      ^
+90 |         if dt>=.85:
+91 |             require(dt<2,'host_telemetry_gap')
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> engineering\ops-cloud\launch.py:92:43
+   |
+90 |         if dt>=.85:
+91 |             require(dt<2,'host_telemetry_gap')
+92 |             total=s['total']-prev['total'];require(total>0,'cpu_counter')
+   |                                           ^
+93 |             cpu=100*(1-(s['idle']-prev['idle'])/total)
+94 |             for (new,cores),(old,previous_cores) in zip(s['quotas'],prev['quotas'],strict=True):
+   |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\launch.py:116:19
+    |
+114 |             with (out/'host.jsonl').open('a') as f:
+115 |                 f.write(json.dumps(dict(t=t,utc=time.time(),ram=s['ram'],free=list(s['free'].values()),cpu=cpu,pgdata=pgbytes))+'\n')
+116 |             prev=s;last=t
+    |                   ^
+117 |         admission(s['ram'],min(s['free'].values()),0,high,render)
+118 |     stopped=threading.Event()
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\launch.py:129:18
+    |
+127 |             faults.append(failure('admission',exc))
+128 |     def guard():
+129 |         if faults:raise StageStop(faults[0])
+    |                  ^
+130 |         require(time.monotonic()-start<2990,'machine_budget')
+131 |     watcher=threading.Thread(target=monitor,daemon=True)
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\launch.py:137:37
+    |
+135 |                                stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+136 |         if stdin:
+137 |             child.stdin.write(stdin);child.stdin.close()
+    |                                     ^
+138 |         until=time.monotonic()+limit
+139 |         while child.poll() is None:
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\launch.py:140:20
+    |
+138 |         until=time.monotonic()+limit
+139 |         while child.poll() is None:
+140 |             guard();require(time.monotonic()<until,'stage_timeout');time.sleep(.25)
+    |                    ^
+141 |         code=child.returncode;child=None
+142 |         if code:raise subprocess.CalledProcessError(code,args[0])
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\launch.py:140:68
+    |
+138 |         until=time.monotonic()+limit
+139 |         while child.poll() is None:
+140 |             guard();require(time.monotonic()<until,'stage_timeout');time.sleep(.25)
+    |                                                                    ^
+141 |         code=child.returncode;child=None
+142 |         if code:raise subprocess.CalledProcessError(code,args[0])
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\launch.py:141:30
+    |
+139 |         while child.poll() is None:
+140 |             guard();require(time.monotonic()<until,'stage_timeout');time.sleep(.25)
+141 |         code=child.returncode;child=None
+    |                              ^
+142 |         if code:raise subprocess.CalledProcessError(code,args[0])
+143 |     def interrupt(*unused):raise Stop('cancelled')
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\launch.py:142:16
+    |
+140 |             guard();require(time.monotonic()<until,'stage_timeout');time.sleep(.25)
+141 |         code=child.returncode;child=None
+142 |         if code:raise subprocess.CalledProcessError(code,args[0])
+    |                ^
+143 |     def interrupt(*unused):raise Stop('cancelled')
+144 |     signal.signal(signal.SIGTERM,interrupt)
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\launch.py:147:15
+    |
+145 |     # A read-only probe of the daemon backing filesystem. No bulk cleanup on shared hosts.
+146 |     try:
+147 |         tick();watcher.start()
+    |               ^
+148 |         bounded(['docker','pull',PG],120)
+149 |         bounded(['docker','build','--label','amc.lab='+label,'-t',image,'-f',str(kit/'Dockerfile'),str(kit)],240)
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\launch.py:156:167
+    |
+154 | …G,'-Pk','/measure')
+155 | …
+156 | …free'].values()),volume_kib=int(ds.splitlines()[-1].split()[-3]));atomic(out/'host.json',status)
+    |                                                                   ^
+157 | …
+158 | …','none',
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\launch.py:157:57
+    |
+155 | …     require(int(ds.splitlines()[-1].split()[-3])*1024>=20*1024**3,'pg_disk')
+156 | …     status.update(phase='startup',post_dependency_ram=prev['ram'],post_dependency_disk=min(prev['free'].values()),volume_kib=int(ds…
+157 | …     secretfile.write_text(password,encoding='ascii');secretfile.chmod(0o444)
+    |                                                       ^
+158 | …     cmd('docker','create','--name',pg,'--label','amc.lab='+label,'--network','none','--log-driver','none',
+159 | …         '-v',vol+':/var/lib/postgresql/data','-v',str(secretfile)+':/run/lab-password:ro',
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\launch.py:169:35
+    |
+167 | …         guard()
+168 | …         probe=subprocess.run(['docker','exec',pg,'pg_isready','-h','127.0.0.1','-U','postgres','-d','amc_test_cloud'],capture_outpu…
+169 | …         if probe.returncode==0:break
+    |                                 ^
+170 | …         require(time.monotonic()<until,'pg_start');time.sleep(.5)
+171 | …     ctrl=cmd('docker','exec','-u','postgres',pg,'pg_controldata','/var/lib/postgresql/data')
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\launch.py:170:55
+    |
+168 | …         probe=subprocess.run(['docker','exec',pg,'pg_isready','-h','127.0.0.1','-U','postgres','-d','amc_test_cloud'],capture_outpu…
+169 | …         if probe.returncode==0:break
+170 | …         require(time.monotonic()<until,'pg_start');time.sleep(.5)
+    |                                                     ^
+171 | …     ctrl=cmd('docker','exec','-u','postgres',pg,'pg_controldata','/var/lib/postgresql/data')
+172 | …     sid=re.search(r'^Database system identifier:\s*(\d+)$',ctrl,re.M).group(1)
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\launch.py:178:54
+    |
+176 |             volume_metrics=True
+177 |         guard()
+178 |         status.update(phase='renderer',system_id=sid);atomic(out/'host.json',status)
+    |                                                      ^
+179 |         cmd('docker','create','--name',api,'--label','amc.lab='+label,'--network','container:'+pg,'--pid','container:'+pg,
+180 |             '--read-only','--cap-drop','ALL','--security-opt','no-new-privileges','--user',f'{os.getuid()}:{os.getgid()}',
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\launch.py:192:16
+    |
+190 |         require(cmd('docker','inspect','-f','{{.State.ExitCode}} {{.State.OOMKilled}}',api)=='0 false','api_exit')
+191 |         require(json.loads((out/'matrix.json').read_text())['status']=='PASS','matrix')
+192 |         guard();status.update(status='PASS',phase='complete')
+    |                ^
+193 |     except BaseException as ex:
+194 |         diagnostic=failure(stage,ex)
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\launch.py:210:59
+    |
+208 |                 else:
+209 |                     record_stop(status,source)
+210 |             if any(b['issued'] for b in result['batches']):status['status']='FAIL'
+    |                                                           ^
+211 |         except (OSError,ValueError,Stop,KeyError):pass
+212 |     finally:
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\launch.py:211:50
+    |
+209 |                     record_stop(status,source)
+210 |             if any(b['issued'] for b in result['batches']):status['status']='FAIL'
+211 |         except (OSError,ValueError,Stop,KeyError):pass
+    |                                                  ^
+212 |     finally:
+213 |         recovering=True
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\launch.py:227:30
+    |
+225 |         status['counts']={event:len(ids) for event,ids in status['observed_ids'].items()}
+226 |         stopped.set()
+227 |         if watcher.is_alive():watcher.join(3)
+    |                              ^
+228 |         finished=time.monotonic()
+229 |         cleaned=cleaned and not watcher.is_alive() and finished-start<=3240
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\launch.py:236:40
+    |
+234 |             record_stop(status,failure('cleanup',Stop('cleanup_identity')))
+235 |         if not cleaned or (faults and status['status']=='PASS'):
+236 |             if status['status']!='FAIL':status['status']='BLOCKED'
+    |                                        ^
+237 |         atomic(out/'host.json',status)
+238 |     return int(status['status']!='PASS')
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\launch.py:241:8
+    |
+240 | if __name__=='__main__':
+241 |     try:sys.exit(main())
+    |        ^
+242 |     except Exception as exc:
+243 |         print(json.dumps(failure('admission',exc)))
+    |
+
+E401 [*] Multiple imports on one line
+ --> engineering\ops-cloud\seal.py:2:1
+  |
+1 | """Independent, fail-closed allowlist between private work and the artifact upload directory."""
+2 | import hashlib,json,math,os,re,statistics,sys,time
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+3 | from diagnostics import CODES,check,failure
+4 | from proof import matrix_proof,series_proof
+  |
+help: Split imports
+   |
+1  | """Independent, fail-closed allowlist between private work and the artifact upload directory."""
+   - import hashlib,json,math,os,re,statistics,sys,time
+2  + import hashlib
+3  + import json
+4  + import math
+5  + import os
+6  + import re
+7  + import statistics
+8  + import sys
+9  + import time
+10 | from diagnostics import CODES,check,failure
+   |
+
+F401 [*] `math` imported but unused
+ --> engineering\ops-cloud\seal.py:2:21
+  |
+1 | """Independent, fail-closed allowlist between private work and the artifact upload directory."""
+2 | import hashlib,json,math,os,re,statistics,sys,time
+  |                     ^^^^
+3 | from diagnostics import CODES,check,failure
+4 | from proof import matrix_proof,series_proof
+  |
+help: Remove unused import: `math`
+  |
+1 | """Independent, fail-closed allowlist between private work and the artifact upload directory."""
+  - import hashlib,json,math,os,re,statistics,sys,time
+2 + import hashlib,json,os,re,statistics,sys,time
+3 | from diagnostics import CODES,check,failure
+  |
+
+F401 [*] `contract.Stop` imported but unused
+ --> engineering\ops-cloud\seal.py:6:31
+  |
+4 | from proof import matrix_proof,series_proof
+5 | from pathlib import Path
+6 | from contract import SHA,TREE,Stop,matrix,number,probe_overlap,require
+  |                               ^^^^
+7 |
+8 | def match(value,rx):
+  |
+help: Remove unused import: `contract.Stop`
+  |
+5 | from pathlib import Path
+  - from contract import SHA,TREE,Stop,matrix,number,probe_overlap,require
+6 + from contract import SHA,TREE,matrix,number,probe_overlap,require
+7 |
+  |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\seal.py:12:23
+   |
+10 | def numeric(value):
+11 |     if isinstance(value,list):
+12 |         for v in value:numeric(v)
+   |                       ^
+13 |     else:number(value)
+14 | def keys(obj,allowed,needed=()):
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\seal.py:13:9
+   |
+11 |     if isinstance(value,list):
+12 |         for v in value:numeric(v)
+13 |     else:number(value)
+   |         ^
+14 | def keys(obj,allowed,needed=()):
+15 |     require(type(obj)==dict and set(obj)<=set(allowed.split()) and set(needed)<=set(obj),'unexpected_field')
+   |
+
+E721 Use `is` and `is not` for type comparisons, or `isinstance()` for isinstance checks
+  --> engineering\ops-cloud\seal.py:15:13
+   |
+13 |     else:number(value)
+14 | def keys(obj,allowed,needed=()):
+15 |     require(type(obj)==dict and set(obj)<=set(allowed.split()) and set(needed)<=set(obj),'unexpected_field')
+   |             ^^^^^^^^^^^^^^^
+16 | HEX=r'[0-9a-f]{64}'
+17 | IDENT=r'(?:[0-9]{1,24})'
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\seal.py:22:89
+   |
+20 | REASONS=set('runner paths checkout clock machine_budget host_telemetry_gap cpu_counter oom stage_timeout stage_exit pg_disk pg_start p…
+21 | def clean_reason(obj):
+22 |     if 'reason' in obj and obj['reason'] not in REASONS|CODES|{'probe_overlap','cgroup'}:obj['reason']='internal_error'
+   |                                                                                         ^
+23 |
+24 | def validate_diagnostics(doc):
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\seal.py:30:27
+   |
+28 |         others=doc['secondary_diagnostics']
+29 |         require('diagnostic' in doc and doc['status']!='PASS' and isinstance(others,list) and len(others)<=16,'diagnostic')
+30 |         for item in others:check(item)
+   |                           ^
+31 |
+32 | def validate_matrix(doc):
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> engineering\ops-cloud\seal.py:38:39
+   |
+36 |     clean_reason(doc)
+37 |     if 'fixture_catalog' in doc:
+38 |         catalog=doc['fixture_catalog'];keys(catalog,'18 32',('18','32'))
+   |                                       ^
+39 |         for slots in catalog.values():
+40 |             require(isinstance(slots,list) and len(slots)==len(set(slots))==3,'topology')
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\seal.py:41:30
+   |
+39 |         for slots in catalog.values():
+40 |             require(isinstance(slots,list) and len(slots)==len(set(slots))==3,'topology')
+41 |             for item in slots:match(item,HEX)
+   |                              ^
+42 |     validate_diagnostics(doc)
+43 |     if 'preflight' in doc:numeric(doc['preflight'])
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\seal.py:43:26
+   |
+41 |             for item in slots:match(item,HEX)
+42 |     validate_diagnostics(doc)
+43 |     if 'preflight' in doc:numeric(doc['preflight'])
+   |                          ^
+44 |     if 'system_id' in doc:match(doc['system_id'],IDENT)
+45 |     if 'environment' in doc:
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\seal.py:44:26
+   |
+42 |     validate_diagnostics(doc)
+43 |     if 'preflight' in doc:numeric(doc['preflight'])
+44 |     if 'system_id' in doc:match(doc['system_id'],IDENT)
+   |                          ^
+45 |     if 'environment' in doc:
+46 |         env=doc['environment'];keys(env,'python pillow webp affinity cpu_max memory_max loopback_only')
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> engineering\ops-cloud\seal.py:46:31
+   |
+44 |     if 'system_id' in doc:match(doc['system_id'],IDENT)
+45 |     if 'environment' in doc:
+46 |         env=doc['environment'];keys(env,'python pillow webp affinity cpu_max memory_max loopback_only')
+   |                               ^
+47 |         for k in ('python','pillow','webp'):match(env[k],VER)
+48 |         numeric(env['affinity']);match(env['cpu_max'],r'(?:max|\d+) \d+');match(env['memory_max'],r'max|\d+')
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\seal.py:47:44
+   |
+45 |     if 'environment' in doc:
+46 |         env=doc['environment'];keys(env,'python pillow webp affinity cpu_max memory_max loopback_only')
+47 |         for k in ('python','pillow','webp'):match(env[k],VER)
+   |                                            ^
+48 |         numeric(env['affinity']);match(env['cpu_max'],r'(?:max|\d+) \d+');match(env['memory_max'],r'max|\d+')
+49 |         require(env.get('loopback_only') is True,'isolation')
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> engineering\ops-cloud\seal.py:48:33
+   |
+46 |         env=doc['environment'];keys(env,'python pillow webp affinity cpu_max memory_max loopback_only')
+47 |         for k in ('python','pillow','webp'):match(env[k],VER)
+48 |         numeric(env['affinity']);match(env['cpu_max'],r'(?:max|\d+) \d+');match(env['memory_max'],r'max|\d+')
+   |                                 ^
+49 |         require(env.get('loopback_only') is True,'isolation')
+50 |     for k in ('schema','preflight_span','pg_version_num'):
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> engineering\ops-cloud\seal.py:48:74
+   |
+46 |         env=doc['environment'];keys(env,'python pillow webp affinity cpu_max memory_max loopback_only')
+47 |         for k in ('python','pillow','webp'):match(env[k],VER)
+48 |         numeric(env['affinity']);match(env['cpu_max'],r'(?:max|\d+) \d+');match(env['memory_max'],r'max|\d+')
+   |                                                                          ^
+49 |         require(env.get('loopback_only') is True,'isolation')
+50 |     for k in ('schema','preflight_span','pg_version_num'):
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\seal.py:51:20
+   |
+49 |         require(env.get('loopback_only') is True,'isolation')
+50 |     for k in ('schema','preflight_span','pg_version_num'):
+51 |         if k in doc:numeric(doc[k])
+   |                    ^
+52 |     if 'admitted' in doc:require(type(doc['admitted'])==bool,'admitted')
+53 |     for role,v in doc.get('roles',{}).items():
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\seal.py:52:25
+   |
+50 |     for k in ('schema','preflight_span','pg_version_num'):
+51 |         if k in doc:numeric(doc[k])
+52 |     if 'admitted' in doc:require(type(doc['admitted'])==bool,'admitted')
+   |                         ^
+53 |     for role,v in doc.get('roles',{}).items():
+54 |         require(role in ('lab_observer','amc_runtime','amc_dispatch','amc_pool_worker') and len(v)==3 and all(type(x)==bool for x in v…
+   |
+
+E721 Use `is` and `is not` for type comparisons, or `isinstance()` for isinstance checks
+  --> engineering\ops-cloud\seal.py:52:34
+   |
+50 |     for k in ('schema','preflight_span','pg_version_num'):
+51 |         if k in doc:numeric(doc[k])
+52 |     if 'admitted' in doc:require(type(doc['admitted'])==bool,'admitted')
+   |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+53 |     for role,v in doc.get('roles',{}).items():
+54 |         require(role in ('lab_observer','amc_runtime','amc_dispatch','amc_pool_worker') and len(v)==3 and all(type(x)==bool for x in v…
+   |
+
+E721 Use `is` and `is not` for type comparisons, or `isinstance()` for isinstance checks
+  --> engineering\ops-cloud\seal.py:54:111
+   |
+52 |     if 'admitted' in doc:require(type(doc['admitted'])==bool,'admitted')
+53 |     for role,v in doc.get('roles',{}).items():
+54 |         require(role in ('lab_observer','amc_runtime','amc_dispatch','amc_pool_worker') and len(v)==3 and all(type(x)==bool for x in v…
+   |                                                                                                               ^^^^^^^^^^^^^
+55 |     for expected,b in zip(matrix(),doc['batches'],strict=True):
+56 |         keys(b,'clip topology n temperature status issued utc began pid probe_scopes baseline requests probes delta_ms throughput part…
+   |
+
+E721 Use `is` and `is not` for type comparisons, or `isinstance()` for isinstance checks
+  --> engineering\ops-cloud\seal.py:57:91
+   |
+55 |     for expected,b in zip(matrix(),doc['batches'],strict=True):
+56 |         keys(b,'clip topology n temperature status issued utc began pid probe_scopes baseline requests probes delta_ms throughput part…
+57 |         require(all(b[k]==expected[k] for k in ('clip','topology','temperature','n')) and type(b['issued'])==int and b['issued'] in (0…
+   |                                                                                           ^^^^^^^^^^^^^^^^^^^^^^
+58 |         match(b['status'],LABEL)
+59 |         for k in ('utc','began','pid','delta_ms','throughput'):
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\seal.py:60:22
+   |
+58 |         match(b['status'],LABEL)
+59 |         for k in ('utc','began','pid','delta_ms','throughput'):
+60 |             if k in b:numeric(b[k])
+   |                      ^
+61 |         if 'generation' in b:match(b['generation'],r'[a-f0-9]{32}')
+62 |         for v in b.get('probe_scopes',[]):match(v,HEX)
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\seal.py:61:29
+   |
+59 |         for k in ('utc','began','pid','delta_ms','throughput'):
+60 |             if k in b:numeric(b[k])
+61 |         if 'generation' in b:match(b['generation'],r'[a-f0-9]{32}')
+   |                             ^
+62 |         for v in b.get('probe_scopes',[]):match(v,HEX)
+63 |         for k in ('baseline','probes'):
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\seal.py:62:42
+   |
+60 |             if k in b:numeric(b[k])
+61 |         if 'generation' in b:match(b['generation'],r'[a-f0-9]{32}')
+62 |         for v in b.get('probe_scopes',[]):match(v,HEX)
+   |                                          ^
+63 |         for k in ('baseline','probes'):
+64 |             for pair in b.get(k,[]):
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> engineering\ops-cloud\seal.py:67:47
+   |
+65 |                 for probe in pair:
+66 |                     keys(probe,'ms start end tenant op',('start','end','ms','tenant','op'))
+67 |                     match(probe['tenant'],HEX);match(probe['op'],r'edit|qa')
+   |                                               ^
+68 |                     numeric([probe[v] for v in ('ms','start','end')])
+69 |         for part in b.get('partial',[]):
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\seal.py:71:35
+   |
+69 | …     for part in b.get('partial',[]):
+70 | …         keys(part,'http start end backend latency_ms render_start render_end')
+71 | …         for v in part.values():numeric(v)
+   |                                 ^
+72 | …     for row in b.get('requests',[]):
+73 | …         nums='start end utc_start utc_end backend http latency_ms commit_ms render_ms render_start render_end revision locks do_comm…
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\seal.py:76:34
+   |
+74 |             ids='id receipt board_id run pin landing distribution sources board_digest qa'
+75 |             keys(row,nums+' '+ids+' scope files',(nums+' '+ids+' scope files').split())
+76 |             for k in nums.split():numeric(row[k])
+   |                                  ^
+77 |             for k in ids.split():match(row[k],HEX)
+78 |             keys(row['scope'],'tenant_id client_id brand_id campaign_id')
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\seal.py:77:33
+   |
+75 |             keys(row,nums+' '+ids+' scope files',(nums+' '+ids+' scope files').split())
+76 |             for k in nums.split():numeric(row[k])
+77 |             for k in ids.split():match(row[k],HEX)
+   |                                 ^
+78 |             keys(row['scope'],'tenant_id client_id brand_id campaign_id')
+79 |             for v in row['scope'].values():match(v,HEX)
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\seal.py:79:43
+   |
+77 |             for k in ids.split():match(row[k],HEX)
+78 |             keys(row['scope'],'tenant_id client_id brand_id campaign_id')
+79 |             for v in row['scope'].values():match(v,HEX)
+   |                                           ^
+80 |             keys(row['files'],'preview.webm poster.png captions.vtt',('preview.webm','poster.png','captions.vtt'))
+81 |             for f in row['files'].values():
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> engineering\ops-cloud\seal.py:82:56
+   |
+80 |             keys(row['files'],'preview.webm poster.png captions.vtt',('preview.webm','poster.png','captions.vtt'))
+81 |             for f in row['files'].values():
+82 |                 keys(f,'size digest',('size','digest'));numeric(f['size']);match(f['digest'],HEX)
+   |                                                        ^
+83 |         if b['status']=='IN PROGRESS':b['status']='FAIL'
+84 |         if b['status']=='PASS':
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> engineering\ops-cloud\seal.py:82:75
+   |
+80 |             keys(row['files'],'preview.webm poster.png captions.vtt',('preview.webm','poster.png','captions.vtt'))
+81 |             for f in row['files'].values():
+82 |                 keys(f,'size digest',('size','digest'));numeric(f['size']);match(f['digest'],HEX)
+   |                                                                           ^
+83 |         if b['status']=='IN PROGRESS':b['status']='FAIL'
+84 |         if b['status']=='PASS':
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\seal.py:83:38
+   |
+81 |             for f in row['files'].values():
+82 |                 keys(f,'size digest',('size','digest'));numeric(f['size']);match(f['digest'],HEX)
+83 |         if b['status']=='IN PROGRESS':b['status']='FAIL'
+   |                                      ^
+84 |         if b['status']=='PASS':
+85 |             require(len(b['requests'])==b['n']==b['issued'],'partial_receipt')
+   |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\seal.py:107:29
+    |
+105 |     keys(d,'status phase cleanup runtime tree workflow_sha harness_tree run_id image_version runner_image cpu affinity cgroup quota m…
+106 |     require(d['runtime']==SHA and d['tree']==TREE,'runtime')
+107 |     match(d['status'],LABEL);clean_reason(d)
+    |                             ^
+108 |     validate_diagnostics(d)
+109 |     for key,names in [('postcheck','api postgres volume image containers volumes images child private'),('isolation','namespace priva…
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\seal.py:117:28
+    |
+115 |         for ids in d['observed_ids'].values():
+116 |             require(type(ids) is list and len(ids)<=36,'counts')
+117 |             for item in ids:match(item,HEX)
+    |                            ^
+118 |     if 'counts' in d:
+119 |         keys(d['counts'],'started committed',('started','committed'))
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\seal.py:122:18
+    |
+120 |         require(all(type(v) is int and 0<=v<=36 for v in d['counts'].values()),'counts')
+121 |     for k in ('started','finished'):
+122 |         if k in d:numeric(d[k])
+    |                  ^
+123 |     if 'phase' in d:match(d['phase'],r'dependencies|startup|renderer|complete')
+124 |     if 'system_id' in d:match(d['system_id'],IDENT)
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\seal.py:123:20
+    |
+121 |     for k in ('started','finished'):
+122 |         if k in d:numeric(d[k])
+123 |     if 'phase' in d:match(d['phase'],r'dependencies|startup|renderer|complete')
+    |                    ^
+124 |     if 'system_id' in d:match(d['system_id'],IDENT)
+125 |     if 'workflow_sha' in d:match(d['workflow_sha'],r'[0-9a-f]{40}')
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\seal.py:124:24
+    |
+122 |         if k in d:numeric(d[k])
+123 |     if 'phase' in d:match(d['phase'],r'dependencies|startup|renderer|complete')
+124 |     if 'system_id' in d:match(d['system_id'],IDENT)
+    |                        ^
+125 |     if 'workflow_sha' in d:match(d['workflow_sha'],r'[0-9a-f]{40}')
+126 |     if 'cleanup' in d:require(type(d['cleanup'])==bool,'cleanup')
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\seal.py:125:27
+    |
+123 |     if 'phase' in d:match(d['phase'],r'dependencies|startup|renderer|complete')
+124 |     if 'system_id' in d:match(d['system_id'],IDENT)
+125 |     if 'workflow_sha' in d:match(d['workflow_sha'],r'[0-9a-f]{40}')
+    |                           ^
+126 |     if 'cleanup' in d:require(type(d['cleanup'])==bool,'cleanup')
+127 |     if 'harness_tree' in d:match(d['harness_tree'],r'[0-9a-f]{40}')
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\seal.py:126:22
+    |
+124 |     if 'system_id' in d:match(d['system_id'],IDENT)
+125 |     if 'workflow_sha' in d:match(d['workflow_sha'],r'[0-9a-f]{40}')
+126 |     if 'cleanup' in d:require(type(d['cleanup'])==bool,'cleanup')
+    |                      ^
+127 |     if 'harness_tree' in d:match(d['harness_tree'],r'[0-9a-f]{40}')
+128 |     if 'run_id' in d:match(d['run_id'],IDENT)
+    |
+
+E721 Use `is` and `is not` for type comparisons, or `isinstance()` for isinstance checks
+   --> engineering\ops-cloud\seal.py:126:31
+    |
+124 |     if 'system_id' in d:match(d['system_id'],IDENT)
+125 |     if 'workflow_sha' in d:match(d['workflow_sha'],r'[0-9a-f]{40}')
+126 |     if 'cleanup' in d:require(type(d['cleanup'])==bool,'cleanup')
+    |                               ^^^^^^^^^^^^^^^^^^^^^^^^
+127 |     if 'harness_tree' in d:match(d['harness_tree'],r'[0-9a-f]{40}')
+128 |     if 'run_id' in d:match(d['run_id'],IDENT)
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\seal.py:127:27
+    |
+125 |     if 'workflow_sha' in d:match(d['workflow_sha'],r'[0-9a-f]{40}')
+126 |     if 'cleanup' in d:require(type(d['cleanup'])==bool,'cleanup')
+127 |     if 'harness_tree' in d:match(d['harness_tree'],r'[0-9a-f]{40}')
+    |                           ^
+128 |     if 'run_id' in d:match(d['run_id'],IDENT)
+129 |     for k in ('post_dependency_ram','post_dependency_disk','volume_kib','wall_seconds','recovery_seconds','affinity'):
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\seal.py:128:21
+    |
+126 |     if 'cleanup' in d:require(type(d['cleanup'])==bool,'cleanup')
+127 |     if 'harness_tree' in d:match(d['harness_tree'],r'[0-9a-f]{40}')
+128 |     if 'run_id' in d:match(d['run_id'],IDENT)
+    |                     ^
+129 |     for k in ('post_dependency_ram','post_dependency_disk','volume_kib','wall_seconds','recovery_seconds','affinity'):
+130 |         if k in d:numeric(d[k])
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\seal.py:130:18
+    |
+128 |     if 'run_id' in d:match(d['run_id'],IDENT)
+129 |     for k in ('post_dependency_ram','post_dependency_disk','volume_kib','wall_seconds','recovery_seconds','affinity'):
+130 |         if k in d:numeric(d[k])
+    |                  ^
+131 |     if 'quota' in d:match(d['quota'],r'(?:max|\d+) \d+')
+132 |     if 'memory_max' in d:match(d['memory_max'],r'max|\d+')
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\seal.py:131:20
+    |
+129 |     for k in ('post_dependency_ram','post_dependency_disk','volume_kib','wall_seconds','recovery_seconds','affinity'):
+130 |         if k in d:numeric(d[k])
+131 |     if 'quota' in d:match(d['quota'],r'(?:max|\d+) \d+')
+    |                    ^
+132 |     if 'memory_max' in d:match(d['memory_max'],r'max|\d+')
+133 |     for k in ('image_version','runner_image','cpu'):
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\seal.py:132:25
+    |
+130 |         if k in d:numeric(d[k])
+131 |     if 'quota' in d:match(d['quota'],r'(?:max|\d+) \d+')
+132 |     if 'memory_max' in d:match(d['memory_max'],r'max|\d+')
+    |                         ^
+133 |     for k in ('image_version','runner_image','cpu'):
+134 |         if k in d:match(d[k],r'[a-zA-Z0-9_.,@() +/:-]{1,150}')
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\seal.py:134:18
+    |
+132 |     if 'memory_max' in d:match(d['memory_max'],r'max|\d+')
+133 |     for k in ('image_version','runner_image','cpu'):
+134 |         if k in d:match(d[k],r'[a-zA-Z0-9_.,@() +/:-]{1,150}')
+    |                  ^
+135 |     if 'cgroup' in d:d['cgroup']=hashlib.sha256(d['cgroup'].encode()).hexdigest()
+136 |     return d
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\seal.py:135:21
+    |
+133 |     for k in ('image_version','runner_image','cpu'):
+134 |         if k in d:match(d[k],r'[a-zA-Z0-9_.,@() +/:-]{1,150}')
+135 |     if 'cgroup' in d:d['cgroup']=hashlib.sha256(d['cgroup'].encode()).hexdigest()
+    |                     ^
+136 |     return d
+137 | def safe_series(src,name):
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\seal.py:143:38
+    |
+141 | …     if name=='host.jsonl':
+142 | …         keys(row,'t utc ram free cpu pgdata',('t','utc','ram','free','cpu','pgdata'))
+143 | …         for v in row.values():numeric(v)
+    |                                ^
+144 | …     else:
+145 | …         keys(row,'t utc wal db temp sessions processes retired_backends required_pids',('t','utc','wal','db','temp','sessions','pro…
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\seal.py:146:67
+    |
+144 | …     else:
+145 | …         keys(row,'t utc wal db temp sessions processes retired_backends required_pids',('t','utc','wal','db','temp','sessions','pro…
+146 | …         for k in ('t','utc','wal','db','temp','processes'):numeric(row[k])
+    |                                                             ^
+147 | …         if 'required_pids' in row:
+148 | …             required=row['required_pids']
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\seal.py:160:40
+    |
+158 | …         for pid,wait,state,block,granted,waiting in row['sessions']:
+159 | …             numeric([pid,block,granted,waiting])
+160 | …             if wait is not None:match(wait,r'[A-Za-z0-9_]{1,64}')
+    |                                  ^
+161 | …             if state is not None:match(state,r'active|idle|idle in transaction(?: \(aborted\))?|fastpath function call|disabled|sta…
+162 | …     yield row
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\seal.py:161:41
+    |
+159 |                     numeric([pid,block,granted,waiting])
+160 |                     if wait is not None:match(wait,r'[A-Za-z0-9_]{1,64}')
+161 |                     if state is not None:match(state,r'active|idle|idle in transaction(?: \(aborted\))?|fastpath function call|disabl…
+    |                                         ^
+162 |             yield row
+163 | def seal(src,dst,identity=None):
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\seal.py:165:43
+    |
+163 | def seal(src,dst,identity=None):
+164 |     require(not dst.exists(),'existing_export')
+165 |     tmp=dst.with_name(dst.name+'.pending');tmp.mkdir()
+    |                                           ^
+166 |     def source(name):
+167 |         p=src/name
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\seal.py:172:37
+    |
+170 |     def write(name,data):
+171 |         (tmp/name).write_text(json.dumps(data,indent=2,allow_nan=False),encoding='utf8')
+172 |     matrixpath=source('matrix.json');hostpath=source('host.json')
+    |                                     ^
+173 |     m=validate_matrix(json.loads(matrixpath.read_bytes()) if matrixpath.exists() else dict(status='BLOCKED',sha=SHA,tree=TREE,batches…
+174 |     h=validate_host(json.loads(hostpath.read_bytes()) if hostpath.exists() else dict(status='BLOCKED',runtime=SHA,tree=TREE))
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\seal.py:175:14
+    |
+173 |     m=validate_matrix(json.loads(matrixpath.read_bytes()) if matrixpath.exists() else dict(status='BLOCKED',sha=SHA,tree=TREE,batches…
+174 |     h=validate_host(json.loads(hostpath.read_bytes()) if hostpath.exists() else dict(status='BLOCKED',runtime=SHA,tree=TREE))
+175 |     counts={};series={}
+    |              ^
+176 |     for name in ('host.jsonl','postgres.jsonl'):
+177 |         p=source(name);counts[name]=0;series[name]=[]
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\seal.py:177:23
+    |
+175 |     counts={};series={}
+176 |     for name in ('host.jsonl','postgres.jsonl'):
+177 |         p=source(name);counts[name]=0;series[name]=[]
+    |                       ^
+178 |         if p.exists():
+179 |             require(p.stat().st_size<=24*1024**2,'artifact_size')
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\seal.py:177:38
+    |
+175 |     counts={};series={}
+176 |     for name in ('host.jsonl','postgres.jsonl'):
+177 |         p=source(name);counts[name]=0;series[name]=[]
+    |                                      ^
+178 |         if p.exists():
+179 |             require(p.stat().st_size<=24*1024**2,'artifact_size')
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\seal.py:183:66
+    |
+181 |                 for row in safe_series(p,name):
+182 |                     series[name].append(row)
+183 |                     f.write(json.dumps(row,allow_nan=False)+'\n');counts[name]+=1
+    |                                                                  ^
+184 |     passed=h['status']==m['status']=='PASS'
+185 |     if passed:
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\seal.py:197:27
+    |
+195 |         data=[r['latency_ms'] for r in b.get('requests',[])]
+196 |         summary['by_batch'].append(dict(n=len(data),median_ms=statistics.median(data) if data else None,max_ms=max(data,default=None)…
+197 |     write('matrix.json',m);write('host.json',h);write('summary.json',summary)
+    |                           ^
+198 |     files=sorted(tmp.iterdir())
+199 |     (tmp/'SHA256SUMS.txt').write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.name+'\n' for p in files),encoding='a…
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\seal.py:197:48
+    |
+195 |         data=[r['latency_ms'] for r in b.get('requests',[])]
+196 |         summary['by_batch'].append(dict(n=len(data),median_ms=statistics.median(data) if data else None,max_ms=max(data,default=None)…
+197 |     write('matrix.json',m);write('host.json',h);write('summary.json',summary)
+    |                                                ^
+198 |     files=sorted(tmp.iterdir())
+199 |     (tmp/'SHA256SUMS.txt').write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.name+'\n' for p in files),encoding='a…
+    |
+
+F811 Redefinition of unused `workforce` from line 25
+  --> engineering\ops-cloud\test_fixture_compatibility.py:28:22
+   |
+28 | def destination(api, workforce, case, monkeypatch):
+   |                      ^^^^^^^^^ `workforce` redefined here
+29 |     owner, buyer, _, base, _, scope, engine, brief = workforce
+30 |     qa = reader(api, owner, "admin")
+   |
+  ::: engineering\ops-cloud\test_fixture_compatibility.py:25:28
+   |
+23 | from test_claim_desk import reader
+24 | from test_video_storyboard import CASES
+25 | from test_workforce import workforce  # noqa: F401
+   |                            --------- previous definition of `workforce` here
+help: Remove definition: `workforce`
+
+F811 Redefinition of unused `workforce` from line 25
+  --> engineering\ops-cloud\test_fixture_compatibility.py:89:55
+   |
+88 | @pytest.mark.parametrize("api", ["sqlite"], indirect=True)
+89 | def test_original_rhythm_destination_is_rejected(api, workforce, monkeypatch):
+   |                                                       ^^^^^^^^^ `workforce` redefined here
+90 |     original = next(c for c in CASES if c["id"] == "rhythm-class")
+91 |     assert original["buyer_action"] == "choose_session"
+   |
+  ::: engineering\ops-cloud\test_fixture_compatibility.py:25:28
+   |
+23 | from test_claim_desk import reader
+24 | from test_video_storyboard import CASES
+25 | from test_workforce import workforce  # noqa: F401
+   |                            --------- previous definition of `workforce` here
+help: Remove definition: `workforce`
+
+F811 Redefinition of unused `workforce` from line 25
+   --> engineering\ops-cloud\test_fixture_compatibility.py:104:50
+    |
+103 | @pytest.mark.parametrize("api", ["sqlite"], indirect=True)
+104 | def test_rfq_requires_approved_selling_unit(api, workforce, monkeypatch):
+    |                                                  ^^^^^^^^^ `workforce` redefined here
+105 |     case = renderer_case(18).copy()
+106 |     del case["amount"]
+    |
+   ::: engineering\ops-cloud\test_fixture_compatibility.py:25:28
+    |
+ 23 | from test_claim_desk import reader
+ 24 | from test_video_storyboard import CASES
+ 25 | from test_workforce import workforce  # noqa: F401
+    |                            --------- previous definition of `workforce` here
+help: Remove definition: `workforce`
+
+F811 Redefinition of unused `workforce` from line 25
+   --> engineering\ops-cloud\test_fixture_compatibility.py:115:23
+    |
+113 | @pytest.mark.parametrize("api", ["sqlite"], indirect=True)
+114 | @pytest.mark.parametrize("clip,name", [(18, "rhythm-class"), (32, "index-tray")])
+115 | def test_landing(api, workforce, clip, name, monkeypatch):
+    |                       ^^^^^^^^^ `workforce` redefined here
+116 |     case = renderer_case(clip)
+117 |     assert case["id"] == name
+    |
+   ::: engineering\ops-cloud\test_fixture_compatibility.py:25:28
+    |
+ 23 | from test_claim_desk import reader
+ 24 | from test_video_storyboard import CASES
+ 25 | from test_workforce import workforce  # noqa: F401
+    |                            --------- previous definition of `workforce` here
+help: Remove definition: `workforce`
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\test_observer.py:136:29
+    |
+134 |     row["retired_backends"] = []
+135 |     path.write_text(json.dumps(row))
+136 |     with pytest.raises(Stop):list(safe_series(path, path.name))
+    |                             ^
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\test_observer.py:144:27
+    |
+142 |     state, conn, output = Observation(), Connection(), Mock()
+143 |     error = cls("secret DSN or row text")
+144 |     if where == "counters":conn.fail = error
+    |                           ^
+145 |     if where == "sessions":conn.fetchall = Mock(side_effect=error)
+146 |     if where in ("write", "flush"):getattr(output, where).side_effect = error
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\test_observer.py:145:27
+    |
+143 |     error = cls("secret DSN or row text")
+144 |     if where == "counters":conn.fail = error
+145 |     if where == "sessions":conn.fetchall = Mock(side_effect=error)
+    |                           ^
+146 |     if where in ("write", "flush"):getattr(output, where).side_effect = error
+147 |     def connect():
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\test_observer.py:146:35
+    |
+144 |     if where == "counters":conn.fail = error
+145 |     if where == "sessions":conn.fetchall = Mock(side_effect=error)
+146 |     if where in ("write", "flush"):getattr(output, where).side_effect = error
+    |                                   ^
+147 |     def connect():
+148 |         if where == "connect":raise error
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\test_observer.py:148:30
+    |
+146 |     if where in ("write", "flush"):getattr(output, where).side_effect = error
+147 |     def connect():
+148 |         if where == "connect":raise error
+    |                              ^
+149 |         return conn
+150 |     original = Path.open
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\test_observer.py:152:41
+    |
+150 |     original = Path.open
+151 |     def open_path(path, *args, **kwargs):
+152 |         if path.name == "postgres.jsonl":return output
+    |                                         ^
+153 |         return original(path,*args,**kwargs)
+154 |     with patch.object(Path,"open",open_path), patch("observer.sample",side_effect=lambda *args: sample(*args,reader=metric)):
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\test_observer.py:156:44
+    |
+154 |     with patch.object(Path,"open",open_path), patch("observer.sample",side_effect=lambda *args: sample(*args,reader=metric)):
+155 |         observe(connect, "0/0", tmp_path, resources, Event(), state, ChildSlot())
+156 |     with pytest.raises(StageStop) as caught:state.snapshot(fresh=True)
+    |                                            ^
+157 |     d = caught.value.receipt
+158 |     assert d == json.loads((tmp_path/"observer-stop.json").read_text())
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\test_observer.py:161:29
+    |
+159 |     assert (d["stage"],d["observer_step"],d["exception"]) == ("observer",where,cls.__name__)
+160 |     assert d["file"] == "observer.py" and d["line"] > 0 and "secret" not in json.dumps(d)
+161 |     with pytest.raises(Stop):check(d | {"observer_step":"secret"})
+    |                             ^
+162 |     with pytest.raises(Stop):check(d | {"dsn":"secret"})
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\test_observer.py:162:29
+    |
+160 |     assert d["file"] == "observer.py" and d["line"] > 0 and "secret" not in json.dumps(d)
+161 |     with pytest.raises(Stop):check(d | {"observer_step":"secret"})
+162 |     with pytest.raises(Stop):check(d | {"dsn":"secret"})
+    |                             ^
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\test_observer.py:187:48
+    |
+185 |         assert s.snapshot(fresh=True) == [100]
+186 |     with patch("observer.time.monotonic", return_value=102):
+187 |         with pytest.raises(StageStop) as caught:s.snapshot(fresh=True)
+    |                                                ^
+188 |         assert caught.value.receipt["observer_step"] == "freshness"
+189 |         with pytest.raises(StageStop):s.published(102)
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\test_observer.py:189:38
+    |
+187 |         with pytest.raises(StageStop) as caught:s.snapshot(fresh=True)
+188 |         assert caught.value.receipt["observer_step"] == "freshness"
+189 |         with pytest.raises(StageStop):s.published(102)
+    |                                      ^
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\test_observer.py:198:32
+    |
+196 |     observe(lambda:conn, "0/0", tmp_path, resources, Event(), state, ChildSlot())
+197 |     doc = {"status":"FAIL"}
+198 |     for fault in state.faults():record_stop(doc,fault)
+    |                                ^
+199 |     record_stop(doc,failure("cleanup",Stop("cleanup_identity")))
+200 |     validate_diagnostics(doc)
+    |
+
+E401 [*] Multiple imports on one line
+ --> engineering\ops-cloud\test_offline.py:2:1
+  |
+1 | """Contract tests run without PostgreSQL, renderer, network, Docker or provider."""
+2 | import copy, hashlib, io, json, sys, tempfile, unittest
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+3 | from pathlib import Path
+4 | from contextlib import redirect_stdout
+  |
+help: Split imports
+  |
+1 | """Contract tests run without PostgreSQL, renderer, network, Docker or provider."""
+  - import copy, hashlib, io, json, sys, tempfile, unittest
+2 + import copy
+3 + import hashlib
+4 + import io
+5 + import json
+6 + import sys
+7 + import tempfile
+8 + import unittest
+9 | from pathlib import Path
+  |
+
+F401 [*] `copy` imported but unused
+ --> engineering\ops-cloud\test_offline.py:2:8
+  |
+1 | """Contract tests run without PostgreSQL, renderer, network, Docker or provider."""
+2 | import copy, hashlib, io, json, sys, tempfile, unittest
+  |        ^^^^
+3 | from pathlib import Path
+4 | from contextlib import redirect_stdout
+  |
+help: Remove unused import
+  |
+1 | """Contract tests run without PostgreSQL, renderer, network, Docker or provider."""
+  - import copy, hashlib, io, json, sys, tempfile, unittest
+2 + import hashlib, json, sys, tempfile, unittest
+3 | from pathlib import Path
+  |
+
+F401 [*] `io` imported but unused
+ --> engineering\ops-cloud\test_offline.py:2:23
+  |
+1 | """Contract tests run without PostgreSQL, renderer, network, Docker or provider."""
+2 | import copy, hashlib, io, json, sys, tempfile, unittest
+  |                       ^^
+3 | from pathlib import Path
+4 | from contextlib import redirect_stdout
+  |
+help: Remove unused import
+  |
+1 | """Contract tests run without PostgreSQL, renderer, network, Docker or provider."""
+  - import copy, hashlib, io, json, sys, tempfile, unittest
+2 + import hashlib, json, sys, tempfile, unittest
+3 | from pathlib import Path
+  |
+
+F401 [*] `contextlib.redirect_stdout` imported but unused
+ --> engineering\ops-cloud\test_offline.py:4:24
+  |
+2 | import copy, hashlib, io, json, sys, tempfile, unittest
+3 | from pathlib import Path
+4 | from contextlib import redirect_stdout
+  |                        ^^^^^^^^^^^^^^^
+5 | from unittest.mock import patch
+6 | from contract import GIB,SHA,TREE,Stop,admission,cgroup_chain,choose,matrix,project
+  |
+help: Remove unused import: `contextlib.redirect_stdout`
+  |
+3 | from pathlib import Path
+  - from contextlib import redirect_stdout
+4 | from unittest.mock import patch
+  |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\test_offline.py:25:48
+   |
+23 |     def test_exact_limits(self):admission(4*GIB,20*GIB,2*GIB,14.99,True)
+24 |     def test_general_memory(self):
+25 |         with self.assertRaisesRegex(Stop,'ram'):admission(2*GIB-1,20*GIB,0,0)
+   |                                                ^
+26 |     def test_renderer_memory(self):
+27 |         with self.assertRaisesRegex(Stop,'ram'):admission(4*GIB-1,20*GIB,0,0,True)
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\test_offline.py:27:48
+   |
+25 |         with self.assertRaisesRegex(Stop,'ram'):admission(2*GIB-1,20*GIB,0,0)
+26 |     def test_renderer_memory(self):
+27 |         with self.assertRaisesRegex(Stop,'ram'):admission(4*GIB-1,20*GIB,0,0,True)
+   |                                                ^
+28 |     def test_disk(self):
+29 |         with self.assertRaisesRegex(Stop,'disk'):admission(4*GIB,20*GIB-1,0,0)
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\test_offline.py:29:49
+   |
+27 |         with self.assertRaisesRegex(Stop,'ram'):admission(4*GIB-1,20*GIB,0,0,True)
+28 |     def test_disk(self):
+29 |         with self.assertRaisesRegex(Stop,'disk'):admission(4*GIB,20*GIB-1,0,0)
+   |                                                 ^
+30 |     def test_growth(self):
+31 |         with self.assertRaisesRegex(Stop,'growth'):admission(4*GIB,20*GIB,2*GIB+1,0)
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\test_offline.py:31:51
+   |
+29 |         with self.assertRaisesRegex(Stop,'disk'):admission(4*GIB,20*GIB-1,0,0)
+30 |     def test_growth(self):
+31 |         with self.assertRaisesRegex(Stop,'growth'):admission(4*GIB,20*GIB,2*GIB+1,0)
+   |                                                   ^
+32 |     def test_cpu(self):
+33 |         with self.assertRaisesRegex(Stop,'cpu'):admission(4*GIB,20*GIB,0,15)
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\test_offline.py:33:48
+   |
+31 |         with self.assertRaisesRegex(Stop,'growth'):admission(4*GIB,20*GIB,2*GIB+1,0)
+32 |     def test_cpu(self):
+33 |         with self.assertRaisesRegex(Stop,'cpu'):admission(4*GIB,20*GIB,0,15)
+   |                                                ^
+34 |     def test_cgroup_ancestors(self):
+35 |         with tempfile.TemporaryDirectory() as d:
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> engineering\ops-cloud\test_offline.py:36:35
+   |
+34 |     def test_cgroup_ancestors(self):
+35 |         with tempfile.TemporaryDirectory() as d:
+36 |             root=Path(d).resolve();leaf=root/'s'/'job';leaf.mkdir(parents=True);(leaf/'cgroup.controllers').touch()
+   |                                   ^
+37 |             self.assertEqual(cgroup_chain(root,'/s/job'),[leaf,leaf.parent,root])
+38 |             with self.assertRaises(Stop):cgroup_chain(root,'../outside')
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> engineering\ops-cloud\test_offline.py:36:55
+   |
+34 |     def test_cgroup_ancestors(self):
+35 |         with tempfile.TemporaryDirectory() as d:
+36 |             root=Path(d).resolve();leaf=root/'s'/'job';leaf.mkdir(parents=True);(leaf/'cgroup.controllers').touch()
+   |                                                       ^
+37 |             self.assertEqual(cgroup_chain(root,'/s/job'),[leaf,leaf.parent,root])
+38 |             with self.assertRaises(Stop):cgroup_chain(root,'../outside')
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> engineering\ops-cloud\test_offline.py:36:80
+   |
+34 |     def test_cgroup_ancestors(self):
+35 |         with tempfile.TemporaryDirectory() as d:
+36 |             root=Path(d).resolve();leaf=root/'s'/'job';leaf.mkdir(parents=True);(leaf/'cgroup.controllers').touch()
+   |                                                                                ^
+37 |             self.assertEqual(cgroup_chain(root,'/s/job'),[leaf,leaf.parent,root])
+38 |             with self.assertRaises(Stop):cgroup_chain(root,'../outside')
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\test_offline.py:38:41
+   |
+36 |             root=Path(d).resolve();leaf=root/'s'/'job';leaf.mkdir(parents=True);(leaf/'cgroup.controllers').touch()
+37 |             self.assertEqual(cgroup_chain(root,'/s/job'),[leaf,leaf.parent,root])
+38 |             with self.assertRaises(Stop):cgroup_chain(root,'../outside')
+   |                                         ^
+39 |
+40 | class Measurements(unittest.TestCase):
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> engineering\ops-cloud\test_offline.py:42:26
+   |
+40 | class Measurements(unittest.TestCase):
+41 |     def setUp(self):
+42 |         self.a=actor('A');self.z=actor('Z');self.pair=[(self.a,self.a['boards'][0])]
+   |                          ^
+43 |         self.row=raw(*self.pair[0])
+44 |     def test_all_cells(self):
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> engineering\ops-cloud\test_offline.py:42:44
+   |
+40 | class Measurements(unittest.TestCase):
+41 |     def setUp(self):
+42 |         self.a=actor('A');self.z=actor('Z');self.pair=[(self.a,self.a['boards'][0])]
+   |                                            ^
+43 |         self.row=raw(*self.pair[0])
+44 |     def test_all_cells(self):
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> engineering\ops-cloud\test_offline.py:45:19
+   |
+43 |         self.row=raw(*self.pair[0])
+44 |     def test_all_cells(self):
+45 |         m=matrix();self.assertEqual((len(m),sum(b['n'] for b in m)),(24,36))
+   |                   ^
+46 |         for cold,warm in zip(m[::2],m[1::2]):
+47 |             self.assertEqual((cold['temperature'],warm['temperature']),('cold','warm'))
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> engineering\ops-cloud\test_offline.py:49:41
+   |
+47 |             self.assertEqual((cold['temperature'],warm['temperature']),('cold','warm'))
+48 |             self.assertEqual({k:cold[k] for k in ('n','topology','clip')},{k:warm[k] for k in ('n','topology','clip')})
+49 |             p=choose(self.a,self.z,cold);self.assertEqual(len(p),cold['n'])
+   |                                         ^
+50 |             if len(p)==2:
+51 |                 self.assertEqual(p[0][0]['tenant']==p[1][0]['tenant'],cold['topology']!='two-tenants')
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\test_offline.py:54:37
+   |
+52 |                 self.assertEqual(p[0][1]==p[1][1],cold['topology']=='same-board')
+53 |     def test_same_tenant_refused(self):
+54 |         with self.assertRaises(Stop):choose(self.a,self.a,matrix()[0])
+   |                                     ^
+55 |     def test_valid_projection_strips_payload(self):
+56 |         self.row['headers']={'Authorization':'SYNTHETIC-SENTINEL'}
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\test_offline.py:62:37
+   |
+60 |     def test_scope(self):
+61 |         self.row['scope']=self.z['scope']
+62 |         with self.assertRaises(Stop):project({'requests':[self.row]},self.pair,18)
+   |                                     ^
+63 |     def test_revision(self):
+64 |         self.row['revision']=3
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\test_offline.py:65:37
+   |
+63 |     def test_revision(self):
+64 |         self.row['revision']=3
+65 |         with self.assertRaises(Stop):project({'requests':[self.row]},self.pair,18)
+   |                                     ^
+66 |     def test_timeout(self):
+67 |         self.row['latency_ms']=30001
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\test_offline.py:68:37
+   |
+66 |     def test_timeout(self):
+67 |         self.row['latency_ms']=30001
+68 |         with self.assertRaises(Stop):project({'requests':[self.row]},self.pair,18)
+   |                                     ^
+69 |     def test_cross_tenant_read(self):
+70 |         self.row['foreign_read_http']=200
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\test_offline.py:71:37
+   |
+69 |     def test_cross_tenant_read(self):
+70 |         self.row['foreign_read_http']=200
+71 |         with self.assertRaises(Stop):project({'requests':[self.row]},self.pair,18)
+   |                                     ^
+72 |     def test_partial(self):
+73 |         with self.assertRaises(Stop):project({'requests':[]},self.pair,18)
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\test_offline.py:73:37
+   |
+71 |         with self.assertRaises(Stop):project({'requests':[self.row]},self.pair,18)
+72 |     def test_partial(self):
+73 |         with self.assertRaises(Stop):project({'requests':[]},self.pair,18)
+   |                                     ^
+74 |     def test_duplicate(self):
+75 |         with self.assertRaises(Stop):project({'requests':[self.row]*2},self.pair*2,18)
+   |
+
+E701 Multiple statements on one line (colon)
+  --> engineering\ops-cloud\test_offline.py:75:37
+   |
+73 |         with self.assertRaises(Stop):project({'requests':[]},self.pair,18)
+74 |     def test_duplicate(self):
+75 |         with self.assertRaises(Stop):project({'requests':[self.row]*2},self.pair*2,18)
+   |                                     ^
+76 |
+77 | class Disclosure(unittest.TestCase):
+   |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\test_offline.py:106:35
+    |
+104 |         self.assertEqual(validate_matrix(self.completed_fixture())['status'],'PASS')
+105 |     def test_changed_warm_process(self):
+106 |         v=self.completed_fixture();v['batches'][1]['pid']+=1
+    |                                   ^
+107 |         with self.assertRaisesRegex(Stop,'cold_warm'):validate_matrix(v)
+108 |     def test_probe_after_render_is_not_contention(self):
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\test_offline.py:107:54
+    |
+105 |     def test_changed_warm_process(self):
+106 |         v=self.completed_fixture();v['batches'][1]['pid']+=1
+107 |         with self.assertRaisesRegex(Stop,'cold_warm'):validate_matrix(v)
+    |                                                      ^
+108 |     def test_probe_after_render_is_not_contention(self):
+109 |         v=self.completed_fixture()
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\test_offline.py:111:58
+    |
+109 |         v=self.completed_fixture()
+110 |         v['batches'][0]['probes'][0][0]['start']=127
+111 |         with self.assertRaisesRegex(Stop,'probe_overlap'):validate_matrix(v)
+    |                                                          ^
+112 |     def test_edit_qa_501ms(self):
+113 |         v=self.completed_fixture();v['batches'][0]['delta_ms'][0][1]=501
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\test_offline.py:113:35
+    |
+111 |         with self.assertRaisesRegex(Stop,'probe_overlap'):validate_matrix(v)
+112 |     def test_edit_qa_501ms(self):
+113 |         v=self.completed_fixture();v['batches'][0]['delta_ms'][0][1]=501
+    |                                   ^
+114 |         with self.assertRaisesRegex(Stop,'edit_qa'):validate_matrix(v)
+115 |     def test_provider_fence(self):
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\test_offline.py:114:52
+    |
+112 |     def test_edit_qa_501ms(self):
+113 |         v=self.completed_fixture();v['batches'][0]['delta_ms'][0][1]=501
+114 |         with self.assertRaisesRegex(Stop,'edit_qa'):validate_matrix(v)
+    |                                                    ^
+115 |     def test_provider_fence(self):
+116 |         from isolation import deny_model
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\test_offline.py:120:74
+    |
+118 | …     with patch.dict(sys.modules,{'app':SimpleNamespace(pool_worker=worker)}),patch('isolation.Path.iterdir',return_value=[Path('lo'…
+119 | …         deny_model()
+120 | …         with self.assertRaisesRegex(RuntimeError,'provider_disabled'):worker.bounded_call()
+    |                                                                        ^
+121 | …         guard=hook.call_args.args[0]
+122 | …         guard('socket.connect',(None,('127.0.0.1',5432)))
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\test_offline.py:123:52
+    |
+121 |             guard=hook.call_args.args[0]
+122 |             guard('socket.connect',(None,('127.0.0.1',5432)))
+123 |             with self.assertRaises(PermissionError):guard('socket.connect',(None,('192.0.2.1',443)))
+    |                                                    ^
+124 |     def test_external_interface(self):
+125 |         from isolation import deny_model
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\test_offline.py:127:75
+    |
+125 |         from isolation import deny_model
+126 |         with patch.dict(sys.modules,{'app':SimpleNamespace(pool_worker=SimpleNamespace())}),patch('isolation.Path.iterdir',return_val…
+127 |             with self.assertRaisesRegex(RuntimeError,'unexpected_network'):deny_model()
+    |                                                                           ^
+128 |     def test_uncertain_is_blocked(self):
+129 |         with tempfile.TemporaryDirectory() as d:
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\test_offline.py:130:22
+    |
+128 |     def test_uncertain_is_blocked(self):
+129 |         with tempfile.TemporaryDirectory() as d:
+130 |             p=Path(d);(p/'private.txt').write_text('SYNTHETIC-SENTINEL')
+    |                      ^
+131 |             seal(p,p/'public')
+132 |             self.assertEqual(json.loads((p/'public/summary.json').read_text())['status'],'BLOCKED')
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\test_offline.py:135:33
+    |
+133 |             self.assertFalse((p/'public/private.txt').exists())
+134 |             for line in (p/'public/SHA256SUMS.txt').read_text().splitlines():
+135 |                 h,f=line.split();self.assertEqual(h,hashlib.sha256((p/'public'/f).read_bytes()).hexdigest())
+    |                                 ^
+136 |     def test_unreviewed_field(self):
+137 |         with tempfile.TemporaryDirectory() as d:
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\test_offline.py:138:22
+    |
+136 |     def test_unreviewed_field(self):
+137 |         with tempfile.TemporaryDirectory() as d:
+138 |             p=Path(d);(p/'host.jsonl').write_text(json.dumps({'Authorization':'SYNTHETIC-SENTINEL'}))
+    |                      ^
+139 |             with self.assertRaises(Stop):seal(p,p/'public')
+140 |             self.assertFalse((p/'public').exists())
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\test_offline.py:139:41
+    |
+137 |         with tempfile.TemporaryDirectory() as d:
+138 |             p=Path(d);(p/'host.jsonl').write_text(json.dumps({'Authorization':'SYNTHETIC-SENTINEL'}))
+139 |             with self.assertRaises(Stop):seal(p,p/'public')
+    |                                         ^
+140 |             self.assertFalse((p/'public').exists())
+141 |     def test_false_pass(self):
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\test_offline.py:142:37
+    |
+140 |             self.assertFalse((p/'public').exists())
+141 |     def test_false_pass(self):
+142 |         with self.assertRaises(Stop):validate_matrix(dict(batches=matrix(),sha=SHA,tree=TREE,status='PASS'))
+    |                                     ^
+143 |     def test_interruption(self):
+144 |         m=matrix();m[0].update(status='IN PROGRESS',issued=1)
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\test_offline.py:144:19
+    |
+142 |         with self.assertRaises(Stop):validate_matrix(dict(batches=matrix(),sha=SHA,tree=TREE,status='PASS'))
+143 |     def test_interruption(self):
+144 |         m=matrix();m[0].update(status='IN PROGRESS',issued=1)
+    |                   ^
+145 |         v=validate_matrix(dict(batches=m,sha=SHA,tree=TREE,status='BLOCKED'))
+146 |         self.assertEqual(v['batches'][0]['status'],'FAIL')
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\test_offline.py:148:19
+    |
+146 |         self.assertEqual(v['batches'][0]['status'],'FAIL')
+147 |     def test_nonfinite(self):
+148 |         m=matrix();m[0]['utc']=float('nan')
+    |                   ^
+149 |         with self.assertRaises(Stop):validate_matrix(dict(batches=m,sha=SHA,tree=TREE,status='BLOCKED'))
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\test_offline.py:149:37
+    |
+147 |     def test_nonfinite(self):
+148 |         m=matrix();m[0]['utc']=float('nan')
+149 |         with self.assertRaises(Stop):validate_matrix(dict(batches=m,sha=SHA,tree=TREE,status='BLOCKED'))
+    |                                     ^
+150 |
+151 | class SealEvidence(unittest.TestCase):
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\test_offline.py:179:59
+    |
+177 |         return json.loads((self.root/'public/summary.json').read_text())['status']
+178 |     def rejects(self):
+179 |         with self.assertRaises((Stop,KeyError,ValueError)):self.check()
+    |                                                           ^
+180 |         self.assertFalse((self.root/'public').exists())
+181 |     def test_complete_synthetic_seal(self):self.assertEqual(self.check(),'PASS')
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\test_offline.py:182:64
+    |
+180 |         self.assertFalse((self.root/'public').exists())
+181 |     def test_complete_synthetic_seal(self):self.assertEqual(self.check(),'PASS')
+182 |     def test_missing_system_id(self):del self.host['system_id'];self.rejects()
+    |                                                                ^
+183 |     def test_different_system_ids(self):self.doc['system_id']='321';self.rejects()
+184 |     def test_missing_preflight(self):del self.doc['preflight'];self.rejects()
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\test_offline.py:183:68
+    |
+181 |     def test_complete_synthetic_seal(self):self.assertEqual(self.check(),'PASS')
+182 |     def test_missing_system_id(self):del self.host['system_id'];self.rejects()
+183 |     def test_different_system_ids(self):self.doc['system_id']='321';self.rejects()
+    |                                                                    ^
+184 |     def test_missing_preflight(self):del self.doc['preflight'];self.rejects()
+185 |     def test_short_preflight(self):self.doc.update(preflight=[102,121],preflight_span=19);self.rejects()
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\test_offline.py:184:63
+    |
+182 |     def test_missing_system_id(self):del self.host['system_id'];self.rejects()
+183 |     def test_different_system_ids(self):self.doc['system_id']='321';self.rejects()
+184 |     def test_missing_preflight(self):del self.doc['preflight'];self.rejects()
+    |                                                               ^
+185 |     def test_short_preflight(self):self.doc.update(preflight=[102,121],preflight_span=19);self.rejects()
+186 |     def test_duplicate_sample(self):self.series['postgres'][3]=self.series['postgres'][2];self.rejects()
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\test_offline.py:185:90
+    |
+183 |     def test_different_system_ids(self):self.doc['system_id']='321';self.rejects()
+184 |     def test_missing_preflight(self):del self.doc['preflight'];self.rejects()
+185 |     def test_short_preflight(self):self.doc.update(preflight=[102,121],preflight_span=19);self.rejects()
+    |                                                                                          ^
+186 |     def test_duplicate_sample(self):self.series['postgres'][3]=self.series['postgres'][2];self.rejects()
+187 |     def test_reverse_sample(self):self.series['host'][3],self.series['host'][4]=self.series['host'][4],self.series['host'][3];self.re…
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\test_offline.py:186:90
+    |
+184 |     def test_missing_preflight(self):del self.doc['preflight'];self.rejects()
+185 |     def test_short_preflight(self):self.doc.update(preflight=[102,121],preflight_span=19);self.rejects()
+186 |     def test_duplicate_sample(self):self.series['postgres'][3]=self.series['postgres'][2];self.rejects()
+    |                                                                                          ^
+187 |     def test_reverse_sample(self):self.series['host'][3],self.series['host'][4]=self.series['host'][4],self.series['host'][3];self.re…
+188 |     def test_missing_sample(self):del self.series['postgres'][3];self.rejects()
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\test_offline.py:187:126
+    |
+185 |     def test_short_preflight(self):self.doc.update(preflight=[102,121],preflight_span=19);self.rejects()
+186 |     def test_duplicate_sample(self):self.series['postgres'][3]=self.series['postgres'][2];self.rejects()
+187 |     def test_reverse_sample(self):self.series['host'][3],self.series['host'][4]=self.series['host'][4],self.series['host'][3];self.re…
+    |                                                                                                                              ^
+188 |     def test_missing_sample(self):del self.series['postgres'][3];self.rejects()
+189 |     def test_wrong_workflow(self):self.identity['workflow_sha']='c'*40;self.rejects()
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\test_offline.py:188:65
+    |
+186 |     def test_duplicate_sample(self):self.series['postgres'][3]=self.series['postgres'][2];self.rejects()
+187 |     def test_reverse_sample(self):self.series['host'][3],self.series['host'][4]=self.series['host'][4],self.series['host'][3];self.re…
+188 |     def test_missing_sample(self):del self.series['postgres'][3];self.rejects()
+    |                                                                 ^
+189 |     def test_wrong_workflow(self):self.identity['workflow_sha']='c'*40;self.rejects()
+190 |     def test_wrong_harness(self):self.identity['harness_tree']='c'*40;self.rejects()
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\test_offline.py:189:71
+    |
+187 |     def test_reverse_sample(self):self.series['host'][3],self.series['host'][4]=self.series['host'][4],self.series['host'][3];self.re…
+188 |     def test_missing_sample(self):del self.series['postgres'][3];self.rejects()
+189 |     def test_wrong_workflow(self):self.identity['workflow_sha']='c'*40;self.rejects()
+    |                                                                       ^
+190 |     def test_wrong_harness(self):self.identity['harness_tree']='c'*40;self.rejects()
+191 |     def test_wrong_run(self):self.identity['run_id']='111';self.rejects()
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\test_offline.py:190:70
+    |
+188 |     def test_missing_sample(self):del self.series['postgres'][3];self.rejects()
+189 |     def test_wrong_workflow(self):self.identity['workflow_sha']='c'*40;self.rejects()
+190 |     def test_wrong_harness(self):self.identity['harness_tree']='c'*40;self.rejects()
+    |                                                                      ^
+191 |     def test_wrong_run(self):self.identity['run_id']='111';self.rejects()
+192 |     def test_wrong_topology(self):self.doc['batches'][12]['requests'][1]['board_id']='0'*64;self.rejects()
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\test_offline.py:191:59
+    |
+189 |     def test_wrong_workflow(self):self.identity['workflow_sha']='c'*40;self.rejects()
+190 |     def test_wrong_harness(self):self.identity['harness_tree']='c'*40;self.rejects()
+191 |     def test_wrong_run(self):self.identity['run_id']='111';self.rejects()
+    |                                                           ^
+192 |     def test_wrong_topology(self):self.doc['batches'][12]['requests'][1]['board_id']='0'*64;self.rejects()
+193 |     def test_duplicate_probe(self):self.doc['batches'][16]['probe_scopes'][1]=self.doc['batches'][16]['probe_scopes'][0];self.rejects…
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\test_offline.py:192:92
+    |
+190 |     def test_wrong_harness(self):self.identity['harness_tree']='c'*40;self.rejects()
+191 |     def test_wrong_run(self):self.identity['run_id']='111';self.rejects()
+192 |     def test_wrong_topology(self):self.doc['batches'][12]['requests'][1]['board_id']='0'*64;self.rejects()
+    |                                                                                            ^
+193 |     def test_duplicate_probe(self):self.doc['batches'][16]['probe_scopes'][1]=self.doc['batches'][16]['probe_scopes'][0];self.rejects…
+194 |     def test_wrong_probe_tenant(self):self.doc['batches'][0]['baseline'][0][1]['tenant']='0'*64;self.rejects()
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\test_offline.py:193:121
+    |
+191 |     def test_wrong_run(self):self.identity['run_id']='111';self.rejects()
+192 |     def test_wrong_topology(self):self.doc['batches'][12]['requests'][1]['board_id']='0'*64;self.rejects()
+193 |     def test_duplicate_probe(self):self.doc['batches'][16]['probe_scopes'][1]=self.doc['batches'][16]['probe_scopes'][0];self.rejects…
+    |                                                                                                                         ^
+194 |     def test_wrong_probe_tenant(self):self.doc['batches'][0]['baseline'][0][1]['tenant']='0'*64;self.rejects()
+195 |     def test_swapped_board_pin(self):self.doc['fixture_catalog']['18'].reverse();self.rejects()
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\test_offline.py:194:96
+    |
+192 |     def test_wrong_topology(self):self.doc['batches'][12]['requests'][1]['board_id']='0'*64;self.rejects()
+193 |     def test_duplicate_probe(self):self.doc['batches'][16]['probe_scopes'][1]=self.doc['batches'][16]['probe_scopes'][0];self.rejects…
+194 |     def test_wrong_probe_tenant(self):self.doc['batches'][0]['baseline'][0][1]['tenant']='0'*64;self.rejects()
+    |                                                                                                ^
+195 |     def test_swapped_board_pin(self):self.doc['fixture_catalog']['18'].reverse();self.rejects()
+196 |     def test_missing_role(self):del self.doc['roles']['amc_dispatch'];self.rejects()
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\test_offline.py:195:81
+    |
+193 |     def test_duplicate_probe(self):self.doc['batches'][16]['probe_scopes'][1]=self.doc['batches'][16]['probe_scopes'][0];self.rejects…
+194 |     def test_wrong_probe_tenant(self):self.doc['batches'][0]['baseline'][0][1]['tenant']='0'*64;self.rejects()
+195 |     def test_swapped_board_pin(self):self.doc['fixture_catalog']['18'].reverse();self.rejects()
+    |                                                                                 ^
+196 |     def test_missing_role(self):del self.doc['roles']['amc_dispatch'];self.rejects()
+197 |     def test_duration_units(self):self.doc['batches'][0]['requests'][0]['latency_ms']=1;self.rejects()
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\test_offline.py:196:70
+    |
+194 |     def test_wrong_probe_tenant(self):self.doc['batches'][0]['baseline'][0][1]['tenant']='0'*64;self.rejects()
+195 |     def test_swapped_board_pin(self):self.doc['fixture_catalog']['18'].reverse();self.rejects()
+196 |     def test_missing_role(self):del self.doc['roles']['amc_dispatch'];self.rejects()
+    |                                                                      ^
+197 |     def test_duration_units(self):self.doc['batches'][0]['requests'][0]['latency_ms']=1;self.rejects()
+198 |     def test_cleanup_unverified(self):self.host['postcheck']['containers']=False;self.rejects()
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\test_offline.py:197:88
+    |
+195 |     def test_swapped_board_pin(self):self.doc['fixture_catalog']['18'].reverse();self.rejects()
+196 |     def test_missing_role(self):del self.doc['roles']['amc_dispatch'];self.rejects()
+197 |     def test_duration_units(self):self.doc['batches'][0]['requests'][0]['latency_ms']=1;self.rejects()
+    |                                                                                        ^
+198 |     def test_cleanup_unverified(self):self.host['postcheck']['containers']=False;self.rejects()
+199 |     def test_budget_exceeded(self):self.host.update(finished=3400,wall_seconds=3305);self.rejects()
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\test_offline.py:198:81
+    |
+196 |     def test_missing_role(self):del self.doc['roles']['amc_dispatch'];self.rejects()
+197 |     def test_duration_units(self):self.doc['batches'][0]['requests'][0]['latency_ms']=1;self.rejects()
+198 |     def test_cleanup_unverified(self):self.host['postcheck']['containers']=False;self.rejects()
+    |                                                                                 ^
+199 |     def test_budget_exceeded(self):self.host.update(finished=3400,wall_seconds=3305);self.rejects()
+200 |     def test_every_mandatory_host_field(self):
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\test_offline.py:199:85
+    |
+197 |     def test_duration_units(self):self.doc['batches'][0]['requests'][0]['latency_ms']=1;self.rejects()
+198 |     def test_cleanup_unverified(self):self.host['postcheck']['containers']=False;self.rejects()
+199 |     def test_budget_exceeded(self):self.host.update(finished=3400,wall_seconds=3305);self.rejects()
+    |                                                                                     ^
+200 |     def test_every_mandatory_host_field(self):
+201 |         self.check()
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\test_offline.py:210:67
+    |
+208 |                 self.rejects()
+209 |                 self.host[key]=value
+210 |     def test_missing_environment(self):del self.doc['environment'];self.rejects()
+    |                                                                   ^
+211 |     def test_empty_scope(self):self.doc['batches'][0]['requests'][0]['scope']={};self.rejects()
+212 |     def test_empty_media(self):self.doc['batches'][0]['requests'][0]['files']['poster.png']['size']=0;self.rejects()
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\test_offline.py:211:81
+    |
+209 |                 self.host[key]=value
+210 |     def test_missing_environment(self):del self.doc['environment'];self.rejects()
+211 |     def test_empty_scope(self):self.doc['batches'][0]['requests'][0]['scope']={};self.rejects()
+    |                                                                                 ^
+212 |     def test_empty_media(self):self.doc['batches'][0]['requests'][0]['files']['poster.png']['size']=0;self.rejects()
+213 |     def test_generation_reused(self):
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\test_offline.py:212:102
+    |
+210 |     def test_missing_environment(self):del self.doc['environment'];self.rejects()
+211 |     def test_empty_scope(self):self.doc['batches'][0]['requests'][0]['scope']={};self.rejects()
+212 |     def test_empty_media(self):self.doc['batches'][0]['requests'][0]['files']['poster.png']['size']=0;self.rejects()
+    |                                                                                                      ^
+213 |     def test_generation_reused(self):
+214 |         for b in self.doc['batches'][2:4]:b['generation']=self.doc['batches'][0]['generation']
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\test_offline.py:214:42
+    |
+212 |     def test_empty_media(self):self.doc['batches'][0]['requests'][0]['files']['poster.png']['size']=0;self.rejects()
+213 |     def test_generation_reused(self):
+214 |         for b in self.doc['batches'][2:4]:b['generation']=self.doc['batches'][0]['generation']
+    |                                          ^
+215 |         self.rejects()
+216 |     def test_unverified_commit_count(self):self.host['counts']['committed']=35;self.rejects()
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\test_offline.py:216:79
+    |
+214 |         for b in self.doc['batches'][2:4]:b['generation']=self.doc['batches'][0]['generation']
+215 |         self.rejects()
+216 |     def test_unverified_commit_count(self):self.host['counts']['committed']=35;self.rejects()
+    |                                                                               ^
+217 |     def test_wrong_postgres(self):self.doc['pg_version_num']=160015;self.rejects()
+218 |     def test_wrong_schema(self):self.doc['schema']=25;self.rejects()
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\test_offline.py:217:68
+    |
+215 |         self.rejects()
+216 |     def test_unverified_commit_count(self):self.host['counts']['committed']=35;self.rejects()
+217 |     def test_wrong_postgres(self):self.doc['pg_version_num']=160015;self.rejects()
+    |                                                                    ^
+218 |     def test_wrong_schema(self):self.doc['schema']=25;self.rejects()
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\test_offline.py:218:54
+    |
+216 |     def test_unverified_commit_count(self):self.host['counts']['committed']=35;self.rejects()
+217 |     def test_wrong_postgres(self):self.doc['pg_version_num']=160015;self.rejects()
+218 |     def test_wrong_schema(self):self.doc['schema']=25;self.rejects()
+    |                                                      ^
+219 |
+220 | class RecoveryTests(unittest.TestCase):
+    |
+
+F401 [*] `subprocess` imported but unused
+   --> engineering\ops-cloud\test_offline.py:222:16
+    |
+220 | class RecoveryTests(unittest.TestCase):
+221 |     def test_child_failure_still_collects_labelled_resources(self):
+222 |         import subprocess
+    |                ^^^^^^^^^^
+223 |         from launch import recover
+224 |         from unittest.mock import Mock
+    |
+help: Remove unused import: `subprocess`
+    |
+221 |     def test_child_failure_still_collects_labelled_resources(self):
+    -         import subprocess
+222 |         from launch import recover
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\test_offline.py:232:42
+    |
+230 |         def query(*args,**kw):
+231 |             calls.append(args)
+232 |             if args[1:3]==('volume','ls'):return ' '.join(remaining)
+    |                                          ^
+233 |             if args[1:3]==('volume','inspect'):return json.dumps([dict(Name='volume1',Labels={'amc.lab':'mine'})])
+234 |             if args[1:3]==('volume','rm'):remaining.remove(args[3])
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\test_offline.py:233:47
+    |
+231 |             calls.append(args)
+232 |             if args[1:3]==('volume','ls'):return ' '.join(remaining)
+233 |             if args[1:3]==('volume','inspect'):return json.dumps([dict(Name='volume1',Labels={'amc.lab':'mine'})])
+    |                                               ^
+234 |             if args[1:3]==('volume','rm'):remaining.remove(args[3])
+235 |             return ''
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\test_offline.py:234:42
+    |
+232 |             if args[1:3]==('volume','ls'):return ' '.join(remaining)
+233 |             if args[1:3]==('volume','inspect'):return json.dumps([dict(Name='volume1',Labels={'amc.lab':'mine'})])
+234 |             if args[1:3]==('volume','rm'):remaining.remove(args[3])
+    |                                          ^
+235 |             return ''
+236 |         with tempfile.TemporaryDirectory() as d:
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\test_offline.py:237:38
+    |
+235 |             return ''
+236 |         with tempfile.TemporaryDirectory() as d:
+237 |             private=Path(d)/'private';private.mkdir()
+    |                                      ^
+238 |             checks=recover(child,'mine',[('volume','volume','volume1')],private,query)
+239 |             self.assertFalse(checks['child'])
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\test_offline.py:245:42
+    |
+243 |         from launch import recover
+244 |         def query(*args,**kw):
+245 |             if args[1:3]==('volume','ls'):return 'volume1'
+    |                                          ^
+246 |             if args[1:3]==('volume','inspect'):return json.dumps([dict(Name='volume1',Labels={'amc.lab':'another'})])
+247 |             self.assertNotIn('rm',args)
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\test_offline.py:246:47
+    |
+244 |         def query(*args,**kw):
+245 |             if args[1:3]==('volume','ls'):return 'volume1'
+246 |             if args[1:3]==('volume','inspect'):return json.dumps([dict(Name='volume1',Labels={'amc.lab':'another'})])
+    |                                               ^
+247 |             self.assertNotIn('rm',args)
+248 |             return ''
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> engineering\ops-cloud\test_offline.py:250:32
+    |
+248 |             return ''
+249 |         with tempfile.TemporaryDirectory() as d:
+250 |             p=Path(d)/'private';p.mkdir()
+    |                                ^
+251 |             checks=recover(None,'mine',[('volume','volume','volume1')],p,query)
+252 |             self.assertFalse(checks['volume'] or checks['volumes'])
+    |
+
+E701 Multiple statements on one line (colon)
+   --> engineering\ops-cloud\test_offline.py:279:24
+    |
+277 |         self.assertEqual(failure('docker',StageStop(failure('renderer_request',StageStop(d)))),d)
+278 |
+279 | if __name__=='__main__':unittest.main(verbosity=2)
+    |                        ^
+
+F821 Undefined name `start`
+   --> research\sales_advice\advice.py:900:31
+    |
+898 |             stack.pop()
+899 |             if not stack:
+900 |                 spans.append((start, i + 1))
+    |                               ^^^^^
+901 |         elif char in TITLE_DELIMITERS:
+902 |             if not stack:
+    |
+
+F841 Local variable `start` is assigned to but never used
+   --> research\sales_advice\advice.py:903:17
+    |
+901 |         elif char in TITLE_DELIMITERS:
+902 |             if not stack:
+903 |                 start = i
+    |                 ^^^^^
+904 |             stack.append(TITLE_DELIMITERS[char])
+905 |         elif char in TITLE_DELIMITERS.values():
+    |
+help: Remove assignment to unused variable `start`
+    |
+902 |             if not stack:
+    -                 start = i
+903 +                 pass
+904 |             stack.append(TITLE_DELIMITERS[char])
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+E702 Multiple statements on one line (semicolon)
+   --> research\sales_advice\test_advice.py:118:31
+    |
+116 |         x=engine.advise(a)
+117 |         self.assertEqual(before,json.dumps(a,sort_keys=True))
+118 |         a["records"].reverse();a["case_id"]="new"
+    |                               ^
+119 |         self.assertEqual(engine.advise(a),dict(x,case_id="new"))
+    |
+
+E701 Multiple statements on one line (colon)
+   --> research\sales_advice\test_advice.py:135:43
+    |
+133 |     def test_integrity(self):
+134 |         self.pack["raw_value"]="19"
+135 |         with self.assertRaises(ValueError):run(self.q,self.pack)
+    |                                           ^
+136 |
+137 |     def test_authority_change(self):
+    |
+
+E701 Multiple statements on one line (colon)
+   --> research\sales_advice\test_advice.py:147:43
+    |
+145 |         a=input_for(self.q,[self.pack])
+146 |         a["decision"]="ANSWER"
+147 |         with self.assertRaises(ValueError):engine.advise(a)
+    |                                           ^
+148 |
+149 |     def test_desired_area_qualifier(self):
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> research\sales_advice\test_advice.py:150:68
+    |
+149 |     def test_desired_area_qualifier(self):
+150 |         a=row("L","chiều dài","60","cm",extra="Mặt hình chữ nhật.");b=row("W","chiều rộng","20","cm")
+    |                                                                    ^
+151 |         o=run("Diện tích danh nghĩa một viên T-48 là bao nhiêu m²?",a,b)
+152 |         self.assertEqual(o["decision"],"ANSWER")
+    |
+
+E402 Module level import not at top of file
+  --> research\sales_advice\test_catalog_queue.py:11:1
+   |
+10 | fixtures = runpy.run_path(str(Path(__file__).with_name("test_editor_claim.py")))
+11 | from research.sales_advice.catalog_queue import catalog_followups
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+12 | from research.sales_advice.editor_claim import ReviewDesk, Refused
+   |
+help: Move module level imports to top of file
+
+E402 Module level import not at top of file
+  --> research\sales_advice\test_catalog_queue.py:12:1
+   |
+10 | fixtures = runpy.run_path(str(Path(__file__).with_name("test_editor_claim.py")))
+11 | from research.sales_advice.catalog_queue import catalog_followups
+12 | from research.sales_advice.editor_claim import ReviewDesk, Refused
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+13 |
+14 | scope = fixtures["scope"]
+   |
+help: Move module level imports to top of file
+
+E701 Multiple statements on one line (colon)
+  --> research\sales_advice\test_clause_completion.py:32:40
+   |
+30 |         row.update({k:rename(v) for k,v in row.items()})
+31 |         if row["source_id"]=="BR":
+32 |             if profile=="only_revision": row["locator"]="trang 6 dòng 3"
+   |                                        ^
+33 |             if profile=="only_locator": row["revision"]="P7"
+34 |             if profile=="untraced_reading": row["locator"]="chưa ghi"
+   |
+
+E701 Multiple statements on one line (colon)
+  --> research\sales_advice\test_clause_completion.py:33:39
+   |
+31 |         if row["source_id"]=="BR":
+32 |             if profile=="only_revision": row["locator"]="trang 6 dòng 3"
+33 |             if profile=="only_locator": row["revision"]="P7"
+   |                                       ^
+34 |             if profile=="untraced_reading": row["locator"]="chưa ghi"
+35 |         if row["source_id"]=="NZ":
+   |
+
+E701 Multiple statements on one line (colon)
+  --> research\sales_advice\test_clause_completion.py:34:43
+   |
+32 |             if profile=="only_revision": row["locator"]="trang 6 dòng 3"
+33 |             if profile=="only_locator": row["revision"]="P7"
+34 |             if profile=="untraced_reading": row["locator"]="chưa ghi"
+   |                                           ^
+35 |         if row["source_id"]=="NZ":
+36 |             if profile=="located": row["locator"]="trang 7 khoản 3"
+   |
+
+E701 Multiple statements on one line (colon)
+  --> research\sales_advice\test_clause_completion.py:36:34
+   |
+34 |             if profile=="untraced_reading": row["locator"]="chưa ghi"
+35 |         if row["source_id"]=="NZ":
+36 |             if profile=="located": row["locator"]="trang 7 khoản 3"
+   |                                  ^
+37 |             if profile=="order_swapped":
+38 |                 a="Chưa thống nhất phạm vi phụ lục."
+   |
+
+E701 Multiple statements on one line (colon)
+  --> research\sales_advice\test_clause_completion.py:41:33
+   |
+39 |                 b="Phạm vi riêng chưa xác định theo biên bản khác."
+40 |                 row["excerpt"]=row["excerpt"].replace(a+" "+b,b+" "+a)
+41 |             if profile=="opaque": row["excerpt"]+=" Chưa xác định quyền với hồ sơ còn lại."
+   |                                 ^
+42 |         if row["source_id"]=="GV" and profile=="expired_grant":
+43 |             row["excerpt"]=row["excerpt"].replace("hết ngày 15","hết ngày 14")
+   |
+
+E701 Multiple statements on one line (colon)
+  --> research\sales_advice\test_clause_completion.py:46:29
+   |
+44 |         row["record_sha256"]=common["digest"](row)
+45 |     question=rename(req["question"])
+46 |     if profile=="day_before": question=question.replace("15/5","14/5")
+   |                             ^
+47 |     return dict(req,case_id=f"DEV-PRIMER-{profile}-{int(compound)}",question=question)
+   |
+
+E701 Multiple statements on one line (colon)
+  --> research\sales_advice\test_clause_completion.py:84:29
+   |
+82 |                             self.assertNotIn("UV",t)
+83 |                             self.assertIn("692 mL",t)
+84 |                         if c: self.assertIn("xám bạc",task)
+   |                             ^
+85 |                     else:
+86 |                         for t in (out["customer_reply"],task,end):
+   |
+
+E701 Multiple statements on one line (colon)
+  --> research\sales_advice\test_clause_completion.py:92:49
+   |
+90 |                             self.assertIn("trang 7 khoản 3",task)
+91 |                             self.assertNotIn("Tra vị trí",task)
+92 |                         if p=="untraced_reading": self.assertIn("vị trí dòng",task)
+   |                                                 ^
+93 |                         self.assertIn("15 tháng 5",end)
+94 | if __name__=="__main__":
+   |
+
+E402 Module level import not at top of file
+  --> research\sales_advice\test_editor_claim.py:11:1
+   |
+ 9 | ROOT = Path(__file__).resolve().parents[2]
+10 | sys.path.insert(0, str(ROOT))
+11 | from research.sales_advice.editor_claim import ReviewDesk, Refused, digest, payload_hashes, render_page
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+12 |
+13 | legacy = runpy.run_path(str(Path(__file__).with_name("test_mixed_handoff.py")))
+   |
+help: Move module level imports to top of file
+
+E402 Module level import not at top of file
+  --> research\sales_advice\test_mixed_handoff.py:14:1
+   |
+12 | ROOT = Path(__file__).resolve().parents[2]
+13 | sys.path.insert(0, str(ROOT))
+14 | from research.sales_advice import carton_assets
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+15 |
+16 | fixtures = runpy.run_path(str(Path(__file__).with_name("test_mixed.py")))
+   |
+help: Move module level imports to top of file
+
+E701 Multiple statements on one line (colon)
+  --> research\sales_advice\test_withdrawal_followup.py:96:35
+   |
+94 |                 self.assertEqual(result["decision"],"HOLD")
+95 |                 ticket=result["next_actions"][0]["action"]
+96 |                 if p=="bad_permit": self.assertNotIn("Giữ quyền GF",ticket)
+   |                                   ^
+97 |                 if p=="missing_reading_trace": self.assertNotIn("Giữ dòng đo VB",ticket)
+98 |                 if p=="other_stop_expired": self.assertNotIn("chỉ cần quyền còn hiệu lực",ticket)
+   |
+
+E701 Multiple statements on one line (colon)
+  --> research\sales_advice\test_withdrawal_followup.py:97:46
+   |
+95 |                 ticket=result["next_actions"][0]["action"]
+96 |                 if p=="bad_permit": self.assertNotIn("Giữ quyền GF",ticket)
+97 |                 if p=="missing_reading_trace": self.assertNotIn("Giữ dòng đo VB",ticket)
+   |                                              ^
+98 |                 if p=="other_stop_expired": self.assertNotIn("chỉ cần quyền còn hiệu lực",ticket)
+   |
+
+E701 Multiple statements on one line (colon)
+   --> research\sales_advice\test_withdrawal_followup.py:98:43
+    |
+ 96 |                 if p=="bad_permit": self.assertNotIn("Giữ quyền GF",ticket)
+ 97 |                 if p=="missing_reading_trace": self.assertNotIn("Giữ dòng đo VB",ticket)
+ 98 |                 if p=="other_stop_expired": self.assertNotIn("chỉ cần quyền còn hiệu lực",ticket)
+    |                                           ^
+ 99 |
+100 | if __name__=="__main__":
+    |
+
+F401 [*] `re` imported but unused
+ --> research\sales_advice\test_withdrawal_review.py:3:8
+  |
+1 | """DEV controls for dated permission and qualified measurement recovery."""
+2 | from pathlib import Path
+3 | import re
+  |        ^^
+4 | import runpy
+5 | import unittest
+  |
+help: Remove unused import: `re`
+  |
+2 | from pathlib import Path
+  - import re
+3 | import runpy
+  |
+
+Found 285 errors.
+[*] 17 fixable with `--fix` (2 unsafe fixes available with `--fix --unsafe-fixes`).

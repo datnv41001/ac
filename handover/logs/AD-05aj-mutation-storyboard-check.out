@@ -1,0 +1,3 @@
+app/workforce.py exit 1 | 1 failed in 5.82s
+E               ValueError: Storyboard release differs from the installed capability
+reverted: True | tree: [' M tests/test_storyboard_distribution.py']

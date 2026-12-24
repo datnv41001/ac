@@ -1,0 +1,48 @@
+PROBE params keys ['channel', 'claims', 'guidelines', 'key', 'kpi', 'locale', 'market', 'region', 'target', 'workflow', 'workspace_brief_id']
+PROBE target own {'campaign_id': '65188ea4-4126-4ba8-b5b6-a85b153867da', 'brief_id': 'a529ec2d-1764-5a33-954a-58629f82171a'} | other {'campaign_id': 'd399ef41-ef27-428f-be78-9549a85805e5', 'brief_id': '777014cd-6f2c-5ebd-9d03-09cdf911dbb7'}
+PROBE market own c0158aa8-bbaa-472e-8ce4-52afdcd4c15f | other 65a64a74-0050-44a6-8da1-92b1cfa81e15
+PROBE kpi own e0e138bc-6d35-414f-b9db-45e3c640fe29 | other 7d05b421-851e-444f-a8e7-f6c30a9a2b57
+PROBE claims own ['5dc61c83-3e80-4465-acaa-109ea25f25b4'] | other ['27945ef5-c259-4831-9d03-ac09c67e0d4f']
+PROBE guidelines own 2b2e6780-fda9-4485-9d7c-1689d6418de5 | other fb2cb209-2abc-4927-85ae-68e2e0f21414
+PROBE readiness market 404 {"detail":"Knowledge resource not found"}
+PROBE readiness kpi 404 {"detail":"Knowledge resource not found"}
+PROBE readiness claims 404 {"detail":"Knowledge resource not found"}
+PROBE readiness guidelines 404 {"detail":"Knowledge resource not found"}
+PROBE readiness target 404 {"detail":"Knowledge resource not found"}
+PROBE readiness OWN 200 {"status":"ready","guidance":[]}
+PROBE manifests market 404 {"detail":"Knowledge resource not found"}
+PROBE manifests kpi 404 {"detail":"Knowledge resource not found"}
+PROBE manifests claims 404 {"detail":"Knowledge resource not found"}
+PROBE manifests guidelines 404 {"detail":"Knowledge resource not found"}
+PROBE manifests target 404 {"detail":"Knowledge resource not found"}
+PROBE manifests OWN 201 {"id":"a1d9ce9f-8d6b-4365-8ecf-649a10a9ece1","digest":"aecde534f692113a4e4b67182025dc5c98f5eeefff2335ff2258eaa87a2132a7","workflow":"WF-13/landing-seo-draft@6","version":
+PROBE propose market 404 {"detail":"Knowledge resource not found"}
+PROBE propose kpi 404 {"detail":"Knowledge resource not found"}
+PROBE propose claims 404 {"detail":"Knowledge resource not found"}
+PROBE propose target 404 {"detail":"Knowledge resource not found"}
+PROBE propose OWN 201 {"original_claim":"b80ecbe1-b8e2-413a-a5e9-fdb9bd30bf57","original_offer":"08ecc4e2-8015-4a86-8a83-899fe2e53b24","offer":"1f0b575d-ccb3-40f5-b701-21397ba21293","source":"
+.PROBE params keys ['channel', 'claims', 'guidelines', 'key', 'kpi', 'locale', 'market', 'region', 'target', 'workflow', 'workspace_brief_id']
+PROBE target own {'campaign_id': 'd81db863-cc14-4eb6-ab43-4b83ea63277f', 'brief_id': '458d129d-5093-5eed-9678-19edb01f2052'} | other {'campaign_id': '212f80fb-2d8f-447e-b848-f1729fa66a76', 'brief_id': '700bb105-0834-5a25-ae34-bb30d2fa7c5a'}
+PROBE market own 451b1d00-4014-4c62-8a77-49622c9113b9 | other 774212e9-87a2-40bb-a52a-cac814b9ad6e
+PROBE kpi own 4f2e0197-9485-431e-ada5-82e1d0a293b7 | other e6ffd0de-3b93-44da-b4b9-59a51b32279c
+PROBE claims own ['fc2ac223-ee6f-4b7e-bbc0-2e9e87da269d'] | other ['9780c1d9-974b-4553-bd37-025907235698']
+PROBE guidelines own 572e9e08-3417-45cc-99e9-de0b1158fe8d | other d3ab1626-51c1-46f0-8a75-427ab9308665
+PROBE readiness market 404 {"detail":"Knowledge resource not found"}
+PROBE readiness kpi 404 {"detail":"Knowledge resource not found"}
+PROBE readiness claims 404 {"detail":"Knowledge resource not found"}
+PROBE readiness guidelines 404 {"detail":"Knowledge resource not found"}
+PROBE readiness target 404 {"detail":"Knowledge resource not found"}
+PROBE readiness OWN 200 {"status":"ready","guidance":[]}
+PROBE manifests market 404 {"detail":"Knowledge resource not found"}
+PROBE manifests kpi 404 {"detail":"Knowledge resource not found"}
+PROBE manifests claims 404 {"detail":"Knowledge resource not found"}
+PROBE manifests guidelines 404 {"detail":"Knowledge resource not found"}
+PROBE manifests target 404 {"detail":"Knowledge resource not found"}
+PROBE manifests OWN 201 {"id":"73fef8d2-27bc-4168-b10a-c4358f1a8d73","digest":"7c6e75ed8d8f022669239dca69197d6150afaed67e0028e23c3540fded166434","workflow":"WF-13/landing-seo-draft@6","version":
+PROBE propose market 404 {"detail":"Knowledge resource not found"}
+PROBE propose kpi 404 {"detail":"Knowledge resource not found"}
+PROBE propose claims 404 {"detail":"Knowledge resource not found"}
+PROBE propose target 404 {"detail":"Knowledge resource not found"}
+PROBE propose OWN 201 {"original_claim":"d549c8b4-c5ae-4be7-afd0-c4bcc74e333a","original_offer":"65a4c4a7-cdb5-41a2-9836-96099db8a469","offer":"f5bca89e-dd87-4fba-9db6-9f0d5a7a66a9","source":"
+.
+2 passed in 14.16s

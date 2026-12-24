@@ -1,0 +1,16 @@
+tree d2ec7d8 uncommitted=9
+PostgreSQL lab run 3: the two tests that failed, AMC_TEST_PG=1
+.F..                                                                     [100%]
+================================== FAILURES ===================================
+___ test_only_this_tenant_and_this_client_see_or_change_prospects[postgres] ___
+tests\test_influence_execution.py:299: in test_only_this_tenant_and_this_client_see_or_change_prospects
+    assert raw_sqlstate(bind, alice, tenant, dec.replace("'approved', :v, :d, NULL", "'rejected', :v, :d, NULL"), good | {"id": str(uuid4())}) == "23514"
+E   assert None == '23514'
+E    +  where None = raw_sqlstate(Engine(postgresql+psycopg://amc_runtime:***@127.0.0.1:59454/amc_test_auto), {'id': '0d855b25-4de1-4ef7-99e2-8b7f824ea0cc', 'tenant': '813481dd-4291-45ec-ac42-8c583a715a25', 'email': 'ReaderA-31d57fba951341b8b781b1914549aa6f@example.com', 'password': '349ec607d2de4be79367a9ed3735f40a', ...}, '1e73904d-80a8-4c61-8508-a66ab3d60729', "INSERT INTO influence_prospect_decisions (id, tenant_id, prospect_id, seq, decision, prospect_version, digest, reason, decider_id, created_at)\n             VALUES (:id, :t, :p, 1, 'rejected', :v, :d, NULL, :u, clock_timestamp())", ({'id': '41f5b158-7220-4346-9aad-8e7fa04a4082', 't': '1e73904d-80a8-4c61-8508-a66ab3d60729', 'p': 'c1d71035-d9a2-4707-912f-bfc3cebcc40b', 'v': 2, ...} | {'id': 'dbd5bd0f-97fc-4ad8-a406-b8ef5fe55647'}))
+E    +    where "INSERT INTO influence_prospect_decisions (id, tenant_id, prospect_id, seq, decision, prospect_version, digest, reason, decider_id, created_at)\n             VALUES (:id, :t, :p, 1, 'rejected', :v, :d, NULL, :u, clock_timestamp())" = <built-in method replace of str object at 0x000002065AA0B110>("'approved', :v, :d, NULL", "'rejected', :v, :d, NULL")
+E    +      where <built-in method replace of str object at 0x000002065AA0B110> = "INSERT INTO influence_prospect_decisions (id, tenant_id, prospect_id, seq, decision, prospect_version, digest, reason, decider_id, created_at)\n             VALUES (:id, :t, :p, 1, 'approved', :v, :d, NULL, :u, clock_timestamp())".replace
+=========================== short test summary info ===========================
+FAILED tests/test_influence_execution.py::test_only_this_tenant_and_this_client_see_or_change_prospects[postgres]
+1 failed, 3 passed, 7 deselected in 27.68s
+pytest exit=1
+ended 11:57:45

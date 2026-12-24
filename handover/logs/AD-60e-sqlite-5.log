@@ -1,0 +1,5 @@
+tree 9695402 uncommitted=8 | SQLite, AMC_TEST_PG unset, fifth run (quoted status of the raw insert), started 16:38:24
+.s.s.s.s.s.s.s.s.s.s.s.s.s.s.s.s.ss.s.s.ss.                              [100%]
+21 passed, 22 skipped in 51.74s
+pytest exit=0
+ended 16:39:21

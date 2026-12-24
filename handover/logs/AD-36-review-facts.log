@@ -1,0 +1,8 @@
+eight productive runs since the 18:57 review (newest first): [('AD-35', 15), ('AD-35', 40), ('AD-48', 27), ('AD-35', 44), ('AD-46', 24), ('AD-34', 24), ('AD-47', 14), ('AD-25', 34)]
+minutes: total 222 | mean 27.8 | longest 44 | shortest 14
+changed lines by area since ba98a5c: {'app/': 31, 'docs/': 549, 'migrations/': 19, 'scripts/': 188, 'tests/': 514} | files: {'app/': 3, 'docs/': 4, 'migrations/': 1, 'scripts/': 3, 'tests/': 8}
+app files changed: ['app/business_knowledge.py', 'app/c3_evidence_review.py', 'app/c3_projection.py']
+commits: 29 | docs-only commits: 22
+closing scripts outside the repo (name, lines): []
+--- previous review, characters: 173
+**Review quản trị sau tám lượt có tiến triển · viết lúc 19:04 ngày 11/12/2026 ở đầu lượt AD-25 · do chính phiên làm việc tự viết, tự kiểm, chưa có người phản biện độc lập.**

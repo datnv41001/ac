@@ -1,0 +1,16 @@
+
+=== Lượt 73: kết thúc giai đoạn bốn module trong sandbox (bộ đầy đủ có PostgreSQL chạy lại trên lab, báo cáo giai đoạn ở lưu trữ phần A) và mở AD-19 bằng phiếu
+xác nhận lúc 2026-12-13 15:22:24
+git rev-parse HEAD: ac52a6322700ec1ab7b7f65f5498496fe1ca5ed1
+backup/HEAD.txt:    ac52a6322700ec1ab7b7f65f5498496fe1ca5ed1
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds ac52a6322700ec1ab7b7f65f5498496fe1ca5ed1
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-19 started=2026-12-13T14:25:32 age=56 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-13, 14:25 đến 15:21: `AD-19` (IN_PROGRESS), không gọi mô hình. Kết thúc giai đoạn bốn module trong sandbox: bộ có PostgreSQL đầy đủ trên cây `3f627c5` (14:29 đến 15:20): 1123 đạt, 3 lỗi (3 phép thử đã biết của AD-44, do mã của revision lịch sử không khởi động ở cổng lược đồ 27; 0 lỗi mới), 4 bỏ qua, 43 subtest đạt (3028,87 s theo pytest, 3042 s theo đồng hồ); bộ mặc định trên SQLite không chạy lại trong lượt này (lượt này không đổi mã; sàn ở lượt 14:04 ngày 13/12/2026 trên cây `652e8fa`: 1130 thu thập, 710 đạt, 420 bỏ qua); báo cáo giai đoạn ở lưu trữ phần A; mở AD-19 bằng phiếu ở mục 8 (`0647d0e`)
+nhả khóa lúc 15:22:25 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

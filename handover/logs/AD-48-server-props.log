@@ -1,0 +1,23 @@
+health: {'status': 'ok', 'slots_idle': None, 'slots_processing': None, 'slots': None}
+Traceback (most recent call last):
+  File "<stdin>", line 9, in <module>
+  File "<stdin>", line 5, in get
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-MAIN-RUNTIME-QUAL\python\Lib\urllib\request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-MAIN-RUNTIME-QUAL\python\Lib\urllib\request.py", line 521, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-MAIN-RUNTIME-QUAL\python\Lib\urllib\request.py", line 630, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-MAIN-RUNTIME-QUAL\python\Lib\urllib\request.py", line 559, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-MAIN-RUNTIME-QUAL\python\Lib\urllib\request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-MAIN-RUNTIME-QUAL\python\Lib\urllib\request.py", line 639, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 404: Not Found
+props exit=1

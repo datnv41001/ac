@@ -1,0 +1,7 @@
+code commit: ddc470ae974811dc7fef269a3c2dcdbe62eaf7ce
+document: 29af037c-f818-46c6-8c87-47f7a628e700 | review: 0ae90b35-9034-4e20-a34c-72f7c6a49537 | digest equal: True
+replaced: ['measurement.measurement_method', 'measurement.test_hypothesis', 'research.buyer_problem', 'research.research_question', 'strategy.positioning', 'strategy.rationale']
+edition body chars: 717 | shots: 8
+tokens over three runs: 6924 771
+targeted: 1 passed in 17.43s | 1 passed in 21.49s | 1 failed in 29.85s
+default: 601 passed, 333 skipped, 43 subtests passed in 366.66s (0:06:06) | collected 934

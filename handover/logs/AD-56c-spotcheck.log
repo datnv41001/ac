@@ -1,0 +1,47 @@
+ok | facts file: run 78, counters after [78, 77, 1, 12, 4, 12], the item commit, one item in progress, no model call, the fingerprint unchanged
+ok | HEAD is a records commit on main with a clean tree, above the item commit and the records of run 77
+ok | backup/HEAD.txt equals HEAD
+ok | the records commit touches the ledger, the archive and the lessons only
+ok | the item commit touches exactly the files of the facts list
+ok | numstat of the records commit: ledger adds as many lines as it replaces, archive only gains, the lessons gain exactly the new lesson lines
+ok | «Lượt trước»: day, start, end, the item in progress, the item commit
+ok | counter «Lượt đã lấy khóa, tính dồn» = 78
+ok | counter «Trong đó có tiến triển» = 77
+ok | counter «Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng» = 1
+ok | counter «Lượt BUSY hoặc BLOCKED: không có khóa» = 12
+ok | counter «Lượt có tiến triển từ review 8 gần nhất» = 4
+ok | counter «Lượt có tiến triển từ lần rà 32 gần nhất» = 12
+ok | items row: 62 items, DONE 20, OPEN 38, IN_PROGRESS 1, BLOCKED 3, unchanged
+ok | exactly one item row is IN_PROGRESS (AD-56) and it names the item commit and the page commit
+ok | the sheet of AD-56 keeps its fifteen fields in section 8
+ok | four fields of the sheet carry this run and field 9 does not
+ok | «Hạng mục đang làm»: AD-56 with both commits, the rest named, next run by code
+ok | checkpoint: written in this run, the next run continues AD-56 with the module document, the matrix row and the closing, names r78.py and r77.py once each, keeps its last clause
+ok | «Lịch»: the schedule still reported paused in runs 74 to 78; the tenth review at the head of run 82
+ok | «Sàn test»: new head with the tree, the time and the same numbers
+ok | «Kiểm thử»: the default numbers of this run
+ok | the fingerprint row is unchanged and still names the newest fingerprint
+ok | section 10 of the ledger is not changed
+ok | «Việc kế»: the item has its code and its page, the rest is named, the model list names r78.py
+ok | the run table of the ledger names this run with the page commit
+ok | the journey file has as many test functions as field 11 of the sheet says
+ok | the page is registered once in the shell: stylesheet, script, link, section
+ok | the page is wired once in the app script and its icon exists
+ok | a client contact is not allowed to the page: the whitelist of the screens is unchanged
+ok | the page writes text only as text, asks nothing for a client contact, and drops the secret when its panel closes
+ok | journal row: one, six cells, the first data row of the run table, names the item commit
+ok | one new decision on top of the decision table: the page keeps the secret only in its panel
+ok | two measurement rows on top of the measurement table: the default suite, then the browser journey
+ok | the archive from part E to its end (closed sheets, schedule proofs, proposals) is not changed
+ok | lessons: exactly one new lesson, numbered after the last one, about looking at the pictures
+ok | evidence: 18 pictures (three states, three widths, two themes) and one observation file with 18 readings and three timings
+ok | red without the page, red twice on the test, green at the third attempt, green on the committed tree
+ok | ruff and the runtime lock
+ok | default suite log: the item tree clean, the verdict, exit 0
+ok | token scan clean; the token lives in one log only
+ok | release log: HEAD equals the backup, released with run-end, no lock left
+ok | pre-lock checks: prompt identical to its copy, schedule reported paused
+ok | no model call in this run
+ok | guard: protected sections identical to HEAD, counters and items
+ok | shape check: no unterminated row in the three files; the new archive row has six cells
+RESULT: 46 ok, 0 failed

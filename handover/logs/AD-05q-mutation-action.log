@@ -1,0 +1,172 @@
+Fs                                                                       [100%]
+================================== FAILURES ===================================
+_ test_command_cannot_name_a_plan_of_another_tenant_and_dispatch_is_loopback_only[sqlite] _
+
+api = <starlette.testclient.TestClient object at 0x000001E972B71310>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001E972E187A0>
+
+    def test_command_cannot_name_a_plan_of_another_tenant_and_dispatch_is_loopback_only(api, monkeypatch):
+        owner, base, campaign, client, brand, viewer = lab(api, "SandboxOne")
+        other = lab(api, "SandboxTwo")
+        root, plan = commission(api, owner, base, campaign, client, brand, viewer)
+        _, foreign = commission(api, *other)
+        path = root + "/sandbox"
+    
+        def send(kind, *, code=200, plan_id=plan["id"], key=None, **fields):
+            answer = api.post(path + "/commands", headers=owner["headers"],
+                              json={"kind": kind, "request_id": key or uuid4().hex, "plan_id": plan_id, **fields})
+            assert answer.status_code == code, (kind, answer.status_code, answer.text[:300])
+            return answer.json()
+    
+        now = datetime.now(timezone.utc)
+        lead = {"rfq_id": "machine-quote", "product_id": plan["product_id"], "unit": "machine", "quantity": "2", "location": None,
+                "required_date": (now.date() + timedelta(days=3)).isoformat(), "contact_purpose": "quote_request",
+                "occurred_at": now.isoformat(), "details": {"schema_id": "service_v1", "service_scope": "Inspection", "equipment_type": "Industrial pump"}}
+        # The other tenant's real plan, named under this campaign: refused. Nothing is recorded under that request id, because the same
+        # request id is then accepted here as a new request.
+        send("rfq", plan_id=foreign["id"], key="received-after-retry", **lead, code=409)
+        recorded = send("rfq", key="received-after-retry", **lead)
+        assert recorded["id"]
+        # An action this campaign never commissioned cannot be authorized, executed or cancelled here.
+        for kind in ("authorize", "execute", "cancel"):
+>           send(kind, action_id="service-preview", code=404)
+
+tests\test_sandbox_command_scope.py:61: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_sandbox_command_scope.py:45: in send
+    answer = api.post(path + "/commands", headers=owner["headers"],
+..\..\..\work\review-venv\Lib\site-packages\httpx2\_client.py:1198: in post
+    return self.request(
+..\..\..\work\review-venv\Lib\site-packages\starlette\testclient.py:518: in request
+    return super().request(
+..\..\..\work\review-venv\Lib\site-packages\httpx2\_client.py:791: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\httpx2\_client.py:988: in send
+    raise exc
+..\..\..\work\review-venv\Lib\site-packages\httpx2\_client.py:982: in send
+    response.read()
+..\..\..\work\review-venv\Lib\site-packages\httpx2\_models.py:890: in read
+    self._content = b"".join(self.iter_bytes())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\httpx2\_models.py:906: in iter_bytes
+    for raw_bytes in self.iter_raw():
+                     ^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\httpx2\_models.py:961: in iter_raw
+    for raw_stream_bytes in self.stream:
+                            ^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\httpx2\_client.py:138: in __iter__
+    yield from self._stream
+..\..\..\work\review-venv\Lib\site-packages\starlette\testclient.py:384: in iter_body
+    exit_stack.close()
+..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:618: in close
+    self.__exit__(None, None, None)
+..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:610: in __exit__
+    raise exc_details[1]
+..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:595: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\starlette\testclient.py:399: in close_app
+    raise exception
+..\..\..\work\review-venv\Lib\site-packages\anyio\from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\starlette\testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\applications.py:1224: in __call__
+    await super().__call__(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\starlette\applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\starlette\middleware\errors.py:186: in __call__
+    raise exc
+..\..\..\work\review-venv\Lib\site-packages\starlette\middleware\errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\telemetry\_asgi.py:151: in __call__
+    await self.app(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\_body_limit.py:80: in __call__
+    await self.app(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\starlette\middleware\exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\..\..\work\review-venv\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\starlette\routing.py:683: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:2929: in app
+    await route.handle(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:1916: in handle
+    await self.original_router.handle(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:3015: in handle
+    await included_router._handle_selected(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:1945: in _handle_selected
+    await original_route.handle(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:1373: in handle
+    await effective_context.app(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:175: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\..\..\work\review-venv\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:161: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:762: in app
+    raw_response = await run_endpoint_function(
+..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:383: in run_endpoint_function
+    return await run_in_threadpool(
+..\..\..\work\review-venv\Lib\site-packages\starlette\concurrency.py:34: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\anyio\to_thread.py:65: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+..\..\..\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py:2779: in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py:1124: in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\fastapi\telemetry\_api.py:244: in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+app\campaign_operations.py:421: in command
+    return apply_command(tenant_id,campaign_id,body,user,db)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\campaign_operations.py:462: in apply_command
+    kind, ident, value = action_command(body, state, plan, store, user, campaign_id, dispatched=dispatched)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cmd = DecideAction(request_id='7d507693161642038a2e6a54f4026478', plan_id='927484d1-1bdb-4f49-8858-8a426665a0d2', kind='authorize', action_id='service-preview')
+state = {'actions': {}, 'leads': {'machine-quote': {'id': 'machine-quote', 'revision': 1, 'plan_id': '927484d1-1bdb-4f49-8858-...paign_id': '8f335708-7d86-4ac1-952c-0623df80af72'}, 'plan_id': '927484d1-1bdb-4f49-8858-8a426665a0d2', ...}, ...}, ...}
+plan = {'id': '927484d1-1bdb-4f49-8858-8a426665a0d2', 'scope': {'tenant_id': '3f032a4b-c39d-4e22-825d-fedb55f5b482', 'client_...d': '8f335708-7d86-4ac1-952c-0623df80af72'}, 'campaign_id': '8f335708-7d86-4ac1-952c-0623df80af72', 'revision': 1, ...}
+store = <app.knowledge_store.Store object at 0x000001E9742012E0>
+user = <app.models.User object at 0x000001E97443CF80>
+cid = '8f335708-7d86-4ac1-952c-0623df80af72', dispatched = False
+
+    def action_command(cmd, state, plan, store, user, cid, *, dispatched=False):
+        actions = state["actions"]
+        if isinstance(cmd, Schedule):
+            if cmd.action_id in actions:
+                conflict("Action ID already commissioned")
+            doc = current_asset(store, user, cid, plan, cmd.deliverable_id, cmd.expected_revision, cmd.expected_digest, gate=False)
+            target = capabilities.bind(store, doc, cmd.target) if cmd.target else None
+            return "actions", cmd.action_id, {"id": cmd.action_id, "plan_id": plan["id"], "plan_digest": plan["digest"],
+                    "deliverable_id": cmd.deliverable_id, "asset_revision": cmd.expected_revision, "asset_digest": cmd.expected_digest,
+                    "cost_vnd": cmd.cost_vnd, "due_at": stamp(cmd.due_at), "state": "scheduled", "scheduled_by": user.id,
+                    "authorized_by": None, "attempts": 0, "execution_receipt": None, "executed_at": None,
+                    "target":target, "execution_mode":target["mode"] if target else "manual"}
+        old = actions.get(cmd.action_id)
+        if False:  # mutation: an action id of no action of this campaign is accepted
+            missing()
+>       row = dict(old)
+              ^^^^^^^^^
+E       TypeError: 'NoneType' object is not iterable
+
+app\campaign_operations.py:167: TypeError
+=========================== short test summary info ===========================
+FAILED tests/test_sandbox_command_scope.py::test_command_cannot_name_a_plan_of_another_tenant_and_dispatch_is_loopback_only[sqlite]
+1 failed, 1 skipped in 4.93s

@@ -1,0 +1,5 @@
+tree f338289+note uncommitted=8 | AD-59 refund decision note, targeted tests on the lab branch (env sourced, AMC_TEST_PG=1), started 20:32:59 on 2026-12-17
+........................................................................ [ 85%]
+............                                                             [100%]
+84 passed in 104.47s (0:01:44)
+pytest exit=0

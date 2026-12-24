@@ -1,0 +1,102 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_ test_the_owner_reads_the_secret_once_reads_the_events_and_revokes_from_the_keyboard[sqlite] _
+tests\browser_webhooks.py:158: in test_the_owner_reads_the_secret_once_reads_the_events_and_revokes_from_the_keyboard
+    expect(page.locator("#webhook-title")).to_be_visible()
+E   AssertionError: Locator expected to be visible
+E   Actual value: hidden 
+E   Call log:
+E     - Expect "to_be_visible" locator("#webhook-title") with timeout 5000ms
+E     - waiting for locator("#webhook-title")
+E       14 × locator resolved to <h2 id="webhook-title">Điểm nhận webhook và sự kiện</h2>
+E          - unexpected value "hidden"
+E   
+E   Aria snapshot:
+E   - link "Đến nội dung chính":
+E     - /url: "#main-content"
+E   - main:
+E     - button "Mở điều hướng"
+E     - button "Tài khoản và giao diện"
+E     - heading "Tài khoản AMC" [level=3]
+E     - heading "Tạo tài khoản" [level=4]
+E     - text: Email
+E     - textbox "Email":
+E       - /placeholder: name@company.com
+E     - text: Mật khẩu (≥12 ký tự)
+E     - textbox "Mật khẩu (≥12 ký tự)"
+E     - button "Tạo tài khoản"
+E     - heading "Đăng nhập" [level=4]
+E     - text: Email
+E     - textbox "Email"
+E     - text: Mật khẩu
+E     - textbox "Mật khẩu"
+E     - button "Đăng nhập →"
+E     - text: AI Marketing Company · Phiên bản phát triển nội bộ.
+_ test_staff_read_both_lists_without_any_action_and_a_client_contact_or_another_tenant_reads_nothing[sqlite] _
+tests\browser_webhooks.py:232: in test_staff_read_both_lists_without_any_action_and_a_client_contact_or_another_tenant_reads_nothing
+    expect(card).to_contain_text("Trạng thái: Đang nhận")
+E   AssertionError: Locator expected to contain text 'Trạng thái: Đang nhận'
+E   Actual value: None
+E   Error: element(s) not found 
+E   Call log:
+E     - Expect "to_contain_text" locator("#webhook-desk").locator("#webhook-list article") with timeout 5000ms
+E     - waiting for locator("#webhook-desk").locator("#webhook-list article")
+E   
+E   Aria snapshot:
+E   - link "Đến nội dung chính":
+E     - /url: "#main-content"
+E   - complementary "Thanh điều hướng":
+E     - strong: AMC
+E     - text: AI Marketing Company
+E     - navigation "Điều hướng chính":
+E       - link "Tổng quan":
+E         - /url: "#/overview"
+E       - link "Hồ sơ doanh nghiệp":
+E         - /url: "#/knowledge"
+E       - link "Chiến dịch":
+E         - /url: "#/campaigns"
+E       - link "Đội ngũ AI":
+E         - /url: "#/workforce"
+E       - link "Phê duyệt":
+E         - /url: "#/reviews"
+E       - link "Hỗ trợ và sự cố":
+E         - /url: "#/support"
+E       - link "Hợp đồng phạm vi công việc":
+E         - /url: "#/commercial"
+E       - link "Thuê bao và mức dùng":
+E         - /url: "#/billing"
+E       - link "Brief truyền thông và quyền duyệt":
+E         - /url: "#/influence"
+E       - link "Điểm nhận webhook và sự kiện":
+E         - /url: "#/webhooks"
+E       - link "Bản giao":
+E         - /url: "#/deliverables"
+E       - link "Điều hành agency":
+E         - /url: "#/operations"
+E       - link "Thiết lập nghiệp vụ":
+E         - /url: "#/settings"
+E       - link "Tài khoản":
+E         - /url: "#/account"
+E     - button "Thu gọn thanh điều hướng" [expanded]: Thu gọn
+E   - main:
+E     - button "Editor"
+E     - text: /Điểm nhận webhook và sự kiện
+E     - button "Làm mới workspace"
+E     - button "Tài khoản và giao diện"
+E     - region "Điểm nhận webhook và sự kiện":
+E       - heading "Điểm nhận webhook và sự kiện" [level=2]
+E       - paragraph: Nhà cung cấp báo kết quả về điểm nhận của agency. Mỗi sự kiện có chữ ký được ghi đúng một lần kèm một hiệu ứng; gửi lại hoặc gửi hỏng không làm số tiền, số bài đăng, số thư hay số hóa đơn tăng hai lần.
+E       - group: Lập điểm nhận
+E       - status
+E       - region "Điểm nhận":
+E         - heading "Điểm nhận" [level=3]
+E         - paragraph: Chưa có điểm nhận nào.
+E       - region "Sự kiện đã nhận":
+E         - heading "Sự kiện đã nhận" [level=3]
+E         - button "Đọc lại"
+E         - paragraph: Chưa có sự kiện nào.
+E     - text: AI Marketing Company · Phiên bản phát triển nội bộ.
+=========================== short test summary info ===========================
+FAILED tests/browser_webhooks.py::test_the_owner_reads_the_secret_once_reads_the_events_and_revokes_from_the_keyboard[sqlite]
+FAILED tests/browser_webhooks.py::test_staff_read_both_lists_without_any_action_and_a_client_contact_or_another_tenant_reads_nothing[sqlite]
+2 failed in 17.44s

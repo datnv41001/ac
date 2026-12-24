@@ -1,0 +1,4 @@
+tree 2b99a1a uncommitted=0 | SQLite run of the review lifecycle file, AMC_TEST_PG unset, 04:03:51
+s.s.ss.s.s.s.ss.s                                                        [100%]
+7 passed, 10 skipped in 20.15s
+pytest exit=0

@@ -1,0 +1,1 @@
+model calls after: 0 (the model container amc-auto-model is not running in this run, so no call was made or possible)

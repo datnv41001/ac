@@ -1,0 +1,11 @@
+benchmark briefs 8 | runs 24 | not admitted ['inhouse-01', 'service-01']
+model values found in the customer preview: {"Hải Phòng": 3, "Hộp trà AGH-101 có lựa chọn mẫu nắp gập.": 1, "Hộp trà AGH-101 có lựa chọn mẫu nắp gập": 2, "Hà Nội": 3, "Huế": 1, "Hạ Long": 3, "Pleiku": 3}
+   same input, several outputs: agency-01 c3_skills_research {'e4542222': 2}
+   same input, several outputs: seller-01 c3_skills_research {'f678c7bd': 2}
+   same input, several outputs: seller-01 c3_skills_strategy {'a338490b': 1, '99f2b8d6': 2}
+   same input, several outputs: v2-01 c3_skills_strategy {'8a032a18': 2}
+   same input, several outputs: v2-03 c3_skills_strategy {'c14b8c01': 2}
+   same input, several outputs: v2-05 c3_skills_strategy {'e21a388a': 2}
+   same input, several outputs: v2-07 c3_skills_research {'31531f17': 2}
+   same input, several outputs: v2-07 c3_skills_strategy {'e111d1fd': 1, '9819af0f': 2}
+role x brief pairs with several outputs for one input: 8

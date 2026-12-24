@@ -1,0 +1,34 @@
+Fs                                                                       [100%]
+================================== FAILURES ===================================
+_ test_user_of_another_tenant_cannot_read_write_or_approve_this_tenants_resources[sqlite] _
+
+api = <starlette.testclient.TestClient object at 0x0000024DC7D0F560>
+agency = ({'id': 'a445a481-9200-4ada-8b8a-8c5a6524d5ac', 'tenant': 'e63af460-e7c5-476c-86e5-9b45ed7c786c', 'email': 'Agency-507...-4c6c-afbe-dc6fda26534d', '2d620c69-3d1b-4116-83c3-121a23aef931', '3d8176bf-f9de-4c28-a90d-73db5367a228', ...}, ...})))
+
+    def test_user_of_another_tenant_cannot_read_write_or_approve_this_tenants_resources(api, agency):
+        owner, base, ((_, first), _) = agency
+        campaign = sorted(first["campaigns"])[0]
+        proposal = api.post(base + "/actions", headers=owner["headers"], json={**PROPOSAL, "campaign_id": campaign})
+        assert proposal.status_code == 201, proposal.text
+        action = proposal.json()["id"]
+        ids_before = [item["id"] for item in api.get(base + "/actions", headers=owner["headers"]).json()]
+        audit_before = [e["event"] for e in api.get(base + "/audit", headers=owner["headers"]).json()]
+        outsider = account(api, "OtherTenant")
+        theirs = outsider["headers"]
+        knowledge = base + f"/clients/{next(iter(first['clients']))}/brands/{next(iter(first['brands']))}/knowledge"
+        # Reading knowledge, traces, action requests and receipts of this tenant.
+        for url in (base + "/actions", base + "/audit", knowledge + "/revisions", knowledge + "/claim-desk", knowledge + "/receipts/" + "0" * 36):
+            assert api.get(url, headers=theirs).status_code == 404, url
+        # Writing into it and approving or executing its request.
+        for url, body in ((base + "/actions", {**PROPOSAL, "campaign_id": campaign}), (base + f"/actions/{action}/review", {"decision": "approved"}), (base + f"/actions/{action}/execute", None)):
+>           assert api.post(url, headers=theirs, json=body).status_code == 404, url
+E           AssertionError: /api/tenants/e63af460-e7c5-476c-86e5-9b45ed7c786c/actions/82c4230e-77bc-44ad-9193-d40b3b93dc77/review
+E           assert 200 == 404
+E            +  where 200 = <Response [200 OK]>.status_code
+E            +    where <Response [200 OK]> = post('/api/tenants/e63af460-e7c5-476c-86e5-9b45ed7c786c/actions/82c4230e-77bc-44ad-9193-d40b3b93dc77/review', headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJlZTE3M2E4Yy05MmVlLTQ1MjgtYTdhZC04MjdiZjcyOTg...NhbCIsImF1ZCI6ImFtYy1hcGkiLCJpYXQiOjE3OTcwNDE3MjEsImV4cCI6MTc5NzA0MjAyMX0.DaWveujLfnV18mlv_BnIsbo6r-MiwwI3Gk1a8uES3OE'}, json={'decision': 'approved'})
+E            +      where post = <starlette.testclient.TestClient object at 0x0000024DC7D0F560>.post
+
+tests\test_cross_tenant_resource_sweep.py:41: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_cross_tenant_resource_sweep.py::test_user_of_another_tenant_cannot_read_write_or_approve_this_tenants_resources[sqlite]
+1 failed, 1 skipped in 3.05s

@@ -1,0 +1,26 @@
+tree 2270d7a uncommitted=1 | red run of part two on the code before the change (SQLite)
+.s.s.s.s.sFsFsFsFss                                                      [100%]
+================================== FAILURES ===================================
+E   AssertionError: ('/api/tenants/596d97b9-f1eb-4e09-9e5b-30a4caf1ec37/influence/briefs/d3767df7-2f6c-46f3-938b-ce4f2f39b5fd/drafts', 404, '{"detail":"Not Found"}')
+    assert 404 == 201
+     +  where 404 = <Response [404 Not Found]>.status_code
+C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\tests\agency_fixtures.py:72: AssertionError: ('/api/tenants/596d97b9-f1eb-4e09-9e5b-30a4caf1ec37/influence/briefs/d3767df7-2f6c-46f3-938b-ce4f2f39b5fd/drafts', 404, '{"detail":"Not Found"}')
+E   AssertionError: ('/api/tenants/19d06c8d-d621-4a12-87a3-425ac58053e0/influence/briefs/91fa790c-033b-47df-b665-339aacb51660/drafts', 404, '{"detail":"Not Found"}')
+    assert 404 == 201
+     +  where 404 = <Response [404 Not Found]>.status_code
+C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\tests\agency_fixtures.py:72: AssertionError: ('/api/tenants/19d06c8d-d621-4a12-87a3-425ac58053e0/influence/briefs/91fa790c-033b-47df-b665-339aacb51660/drafts', 404, '{"detail":"Not Found"}')
+E   AssertionError: ('/api/tenants/25f244e1-0007-4e5b-8caa-af3a80fc39b1/influence/briefs/1a5147a4-0d99-4628-a985-29b0b2573339/drafts', 404, '{"detail":"Not Found"}')
+    assert 404 == 201
+     +  where 404 = <Response [404 Not Found]>.status_code
+C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\tests\agency_fixtures.py:72: AssertionError: ('/api/tenants/25f244e1-0007-4e5b-8caa-af3a80fc39b1/influence/briefs/1a5147a4-0d99-4628-a985-29b0b2573339/drafts', 404, '{"detail":"Not Found"}')
+E   assert 404 == 409
+     +  where 404 = <Response [404 Not Found]>.status_code
+     +    where <Response [404 Not Found]> = <function test_rival_writes_reach_every_refusal_of_the_draft_paths_and_the_sqlite_guards_hold.<locals>.run_with_flush_error at 0x0000023158955620>(<function test_rival_writes_reach_every_refusal_of_the_draft_paths_and_the_sqlite_guards_hold.<locals>.<lambda> at 0x0000023158937560>, <function test_rival_writes_reach_every_refusal_of_the_draft_paths_and_the_sqlite_guards_hold.<locals>.<lambda> at 0x0000023158C9F740>)
+C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\tests\test_influence_execution.py:831: assert 404 == 409
+=========================== short test summary info ===========================
+FAILED tests/test_influence_execution.py::test_a_draft_is_marked_checked_only_after_a_check_finds_its_current_revision_within_scope[sqlite]
+FAILED tests/test_influence_execution.py::test_only_this_tenant_reads_or_writes_drafts_and_the_database_keeps_the_rules[sqlite]
+FAILED tests/test_influence_execution.py::test_every_staff_write_on_a_draft_leaves_one_audit_event[sqlite]
+FAILED tests/test_influence_execution.py::test_rival_writes_reach_every_refusal_of_the_draft_paths_and_the_sqlite_guards_hold[sqlite]
+4 failed, 5 passed, 10 skipped in 85.25s (0:01:25)
+pytest exit=1

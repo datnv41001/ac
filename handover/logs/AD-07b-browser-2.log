@@ -1,0 +1,17 @@
+tree 77d87e0 uncommitted=8
+started 2026-12-13 09:32:34
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_staff_write_and_a_client_contact_signs_the_current_revision_through_the_page[sqlite] _
+tests\browser_commercial.py:125: in test_staff_write_and_a_client_contact_signs_the_current_revision_through_the_page
+    audit(worker, card, "written", ["Bản 1 · Bản hiện tại · " + FIRST + " · chưa ký"])
+tests\browser_commercial.py:83: in audit
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+E   AssertionError: assert False
+E    +  where False = evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+E    +    where evaluate = <Page url='http://127.0.0.1:52718/?workspace=cb2802c5-7c01-417a-8f90-eceb183edf4e#/commercial?campaign=fa9fc05c-3f48-4be9-b6a7-ff169d7663b4'>.evaluate
+=========================== short test summary info ===========================
+FAILED tests/browser_commercial.py::test_staff_write_and_a_client_contact_signs_the_current_revision_through_the_page[sqlite]
+1 failed in 4.54s
+pytest exit=1
+ended 2026-12-13 09:32:41

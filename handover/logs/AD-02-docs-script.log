@@ -1,0 +1,6 @@
+code commit: c6a1527fbf41fc97264f60c6872cdafad3aab235
+document: cf2e4c81-7330-49b8-b183-c1b5e6a97659 | digest: c6a3c5500f429cb5177fca7232dd65e36338775df7f4ace77c9c65f9a68ca461 | body chars: 218
+issues: [{'group': 'measurement', 'field': 'test_hypothesis', 'reason': 'repetition'}]
+findings: verified 7 editorial 4 unresolved 6 of 17
+tokens: 2301 273
+targeted: 1 passed in 20.83s | default: 601 passed, 333 skipped, 43 subtests passed in 363.76s (0:06:03) | collected 934

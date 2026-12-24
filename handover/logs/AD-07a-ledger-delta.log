@@ -1,0 +1,24 @@
+ledger lines now 380 | chars 140826 | lines read in full at fba91e6 402
+removed 36 | added 19
+changed lines whose label is the same on both sides: 0 of 19
+  NEW | Hạng mục đang làm | Không còn hạng mục IN_
+  NEW | Việc kế | Theo thứ tự bảng mục 7: `AD-07` 
+  NEW | Lượt trước | Lượt định kỳ 2026-12-13, 08:0
+  NEW | Lịch | Lời gọi vẫn trùng khít với bản sao 
+  NEW | Sàn test | Mặc định (SQLite): chạy lại ở l
+  NEW | Bộ đầy đủ có PostgreSQL | Mặc định có nhán
+  NEW | Lượt đã lấy khóa, tính dồn | 65 | Không |
+  NEW | Trong đó có tiến triển | 65 | Không |
+  NEW | Lượt có tiến triển từ review 8 gần nhất | 
+  NEW | Lượt có tiến triển từ lần rà 32 gần nhất |
+  NEW **Checkpoint cho lượt kế (ghi lúc 08:27 ngày
+  NEW | AD-06 | 3 · SAA-09 Support/Admin (sandbox)
+  NEW **Rà 32 (lần thứ hai; ghi ở lượt 08:27 ngày 
+  NEW **M3 chốt lúc 01:00 ngày 13/12/2026 ở mức L3
+  NEW | SAA-09 ở sandbox (AD-06): mức SLA là giả đ
+  NEW | Giai đoạn | 3 · Sản phẩm marketing lõi (lu
+  NEW | Hạng mục của vòng tự động | 58 hạng mục (A
+  NEW | Kiểm thử | Mặc định 1105 phép thử trên SQL
+  NEW | Kế tiếp | Sau M3, chốt lúc 01:00 ngày 13/1
+section 0 wrapped lines: 47
+journal row wrapped lines: 4

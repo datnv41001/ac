@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r56_matrix.py", line 44, in <module>
+    assert L[after] == "" and L[after + 1].startswith("Kiểm đột biến trên lab ở lượt 55"), (L[after][:40], L[after + 1][:40])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('', 'Phép đối chứng của lượt 26 (đã hoàn nguy')

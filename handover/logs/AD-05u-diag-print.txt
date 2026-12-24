@@ -1,0 +1,6 @@
+pinned routes: 39 | pinned fields: 108 | found now: 39
+baseline: GREEN (the guard did not notice)
+new route: RED: {'new routes with identifier fields in the body: sweep them for matrix row 3 or record why not': ['POST /api/diagnostic-in-memory-route'], 'routes no longer present: update this table': [], 'routes whose identifier fields changed: sweep the new field or record why not': {}}
+new field: RED: {'new routes with identifier fields in the body: sweep them for matrix row 3 or record why not': [], 'routes no longer present: update this table': [], 'routes whose identifier fields changed: sweep the new field or record why not': {'POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/clarifications/propose': ['diagnostic_offer']}}
+restored: GREEN (the guard did not notice)
+v3 routes with fields: 39 | fields: 108

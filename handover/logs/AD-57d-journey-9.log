@@ -1,0 +1,20 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 2 items
+
+tests\browser_support_ops.py F.                                          [100%]
+
+================================== FAILURES ===================================
+_ test_staff_run_help_center_tickets_and_flags_while_client_reads_and_replies_from_keyboard[sqlite] _
+tests\browser_support_ops.py:316: in test_staff_run_help_center_tickets_and_flags_while_client_reads_and_replies_from_keyboard
+    press(toggle.locator('input[type=checkbox]'), "Space")
+tests\browser_support_ops.py:90: in press
+    locator.focus()
+    ^^^^^^^^^^^^^
+E   AttributeError: 'str' object has no attribute 'focus'
+=========================== short test summary info ===========================
+FAILED tests/browser_support_ops.py::test_staff_run_help_center_tickets_and_flags_while_client_reads_and_replies_from_keyboard[sqlite]
+======================== 1 failed, 1 passed in 27.15s =========================

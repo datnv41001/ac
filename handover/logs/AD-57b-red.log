@@ -1,0 +1,63 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 11 items
+
+tests\test_support_ops.py FsFsFsFsFss                                    [100%]
+
+================================== FAILURES ===================================
+____ test_help_center_draft_publish_archive_and_client_visibility[sqlite] _____
+tests\test_support_ops.py:101: in test_help_center_draft_publish_archive_and_client_visibility
+    assert api.post(path, headers=editor["headers"], json=article_body(**bad)).status_code == 422, bad
+E   AssertionError: {'title': '   '}
+E   assert 404 == 422
+E    +  where 404 = <Response [404 Not Found]>.status_code
+E    +    where <Response [404 Not Found]> = post('/api/tenants/ddd64aac-270b-433b-ac42-559577155a9d/support/articles', headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0YjkzZjYyMS1jOTI5LTRkYTMtYTI3MS05YTVhOTAzNjA...NhbCIsImF1ZCI6ImFtYy1hcGkiLCJpYXQiOjE3OTcxOTgyNDIsImV4cCI6MTc5NzE5ODU0Mn0.eIPuVBjN825Epi8eN7eUN95ronlOcto29o4_exGY9DA'}, json={'slug': 'guide-e78b6328', 'category': 'onboarding', 'title': '   ', 'body': 'Open the review tab, check every claim, then confirm or request changes.', ...})
+E    +      where post = <starlette.testclient.TestClient object at 0x000001D4D305D7F0>.post
+E    +      and   {'slug': 'guide-e78b6328', 'category': 'onboarding', 'title': '   ', 'body': 'Open the review tab, check every claim, then confirm or request changes.', ...} = article_body(**{'title': '   '})
+_ test_support_ticket_lifecycle_internal_notes_reopen_close_and_escalation[sqlite] _
+tests\test_support_ops.py:171: in test_support_ticket_lifecycle_internal_notes_reopen_close_and_escalation
+    assert api.post(tpath, headers=alice["headers"], json=ticket_body(**bad)).status_code == 422, bad
+E   AssertionError: {'title': '  '}
+E   assert 404 == 422
+E    +  where 404 = <Response [404 Not Found]>.status_code
+E    +    where <Response [404 Not Found]> = post('/api/tenants/972c25fd-03c5-4a51-836a-3680117c47a9/support/tickets', headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJjM2U0OTlmZi03ZGIyLTQyMWEtYWViZC0wMDBhMzdiNWY...NhbCIsImF1ZCI6ImFtYy1hcGkiLCJpYXQiOjE3OTcxOTgyNDMsImV4cCI6MTc5NzE5ODU0M30.lxv5LKGOqAS-fIVe-_3Duaos9CnHPUiRlH5lB5T7WjY'}, json={'request_key': 'aa41afe9759c4909bdf7c8e03e6542d9', 'title': '  ', 'detail': 'Clicking export returns an empty dialog on my account.', 'priority': 'normal'})
+E    +      where post = <starlette.testclient.TestClient object at 0x000001D4D321B260>.post
+E    +      and   {'request_key': 'aa41afe9759c4909bdf7c8e03e6542d9', 'title': '  ', 'detail': 'Clicking export returns an empty dialog on my account.', 'priority': 'normal'} = ticket_body(**{'title': '  '})
+_ test_cross_tenant_and_cross_client_isolation_and_raw_sql_rls_and_triggers[sqlite] _
+tests\test_support_ops.py:271: in test_cross_tenant_and_cross_client_isolation_and_raw_sql_rls_and_triggers
+    a_pub = create(api, apath, editor, article_body(slug="pub-client", audience="client_visible"))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\agency_fixtures.py:72: in create
+    assert response.status_code == 201, (path, response.status_code, response.text)
+E   AssertionError: ('/api/tenants/25e844be-79cc-4893-8a69-694bc808dcbd/support/articles', 404, '{"detail":"Not Found"}')
+E   assert 404 == 201
+E    +  where 404 = <Response [404 Not Found]>.status_code
+_ test_audit_trail_leaves_one_event_per_staff_write_and_none_for_client_writes[sqlite] _
+tests\test_support_ops.py:393: in test_audit_trail_leaves_one_event_per_staff_write_and_none_for_client_writes
+    art = create(api, apath, editor, article_body(slug="audit-guide"))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\agency_fixtures.py:72: in create
+    assert response.status_code == 201, (path, response.status_code, response.text)
+E   AssertionError: ('/api/tenants/f755dd56-61a6-4adb-a13b-3def33ec3796/support/articles', 404, '{"detail":"Not Found"}')
+E   assert 404 == 201
+E    +  where 404 = <Response [404 Not Found]>.status_code
+___ test_rival_insertions_and_sqlite_guards_on_every_except_branch[sqlite] ____
+tests\test_support_ops.py:440: in test_rival_insertions_and_sqlite_guards_on_every_except_branch
+    import app.support_ops as ops
+E   ModuleNotFoundError: No module named 'app.support_ops'
+=========================== short test summary info ===========================
+FAILED tests/test_support_ops.py::test_help_center_draft_publish_archive_and_client_visibility[sqlite]
+FAILED tests/test_support_ops.py::test_support_ticket_lifecycle_internal_notes_reopen_close_and_escalation[sqlite]
+FAILED tests/test_support_ops.py::test_cross_tenant_and_cross_client_isolation_and_raw_sql_rls_and_triggers[sqlite]
+FAILED tests/test_support_ops.py::test_audit_trail_leaves_one_event_per_staff_write_and_none_for_client_writes[sqlite]
+FAILED tests/test_support_ops.py::test_rival_insertions_and_sqlite_guards_on_every_except_branch[sqlite]
+SKIPPED [1] tests\test_support_ops.py:93: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_support_ops.py:161: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_support_ops.py:262: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_support_ops.py:387: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_support_ops.py:439: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_support_ops.py:579: Real version table and startup check required
+======================== 5 failed, 6 skipped in 7.31s =========================

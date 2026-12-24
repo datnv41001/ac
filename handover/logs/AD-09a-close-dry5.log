@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r70.py", line 178, in <module>
+    assert tails == [[DONE_LINE], [DONE_LINE, "migrate exit=0"]], tails
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [['> migrations/apply.py --publish-registry catalog/video-storyboard-v2.json', 'Migrations and releases are current.'], ['Migrations and releases are current.', 'migrate exit=0']]

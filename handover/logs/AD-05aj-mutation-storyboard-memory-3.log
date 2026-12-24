@@ -1,0 +1,16 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_________________________________ test_probe __________________________________
+..\tmp\r55_probe_mutation.py:47: in test_probe
+    the_test(pool)
+tests\test_storyboard_distribution.py:271: in test_storyboard_edition_names_only_its_own_distribution
+    assert [response.status_code for _, response in refused] == [404] * len(refused), {name: response.text for name, response in refused}
+E   AssertionError: {'other_storyboard': '{"detail":"Distribution does not cite the baseline revision under review"}', 'landing_did': '{"d...pid': '{"detail":"Knowledge resource not found"}', 'distribution_id': '{"detail":"Knowledge resource not found"}', ...}
+E   assert [412, 404, 404, 404, 404, 404] == [404, 404, 404, 404, 404, 404]
+E     
+E     At index 0 diff: 412 != 404
+E     Use -v to get more diff
+=========================== short test summary info ===========================
+FAILED ::test_probe - AssertionError: {'other_storyboard': '{"detail":"Distri...
+1 failed in 32.12s
+pytest exit=1

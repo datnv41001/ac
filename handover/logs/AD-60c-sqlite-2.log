@@ -1,0 +1,13 @@
+tree 2270d7a uncommitted=7 | second SQLite run of part two
+.s.s.sFs                                                                 [100%]
+================================== FAILURES ===================================
+_ test_rival_writes_reach_every_refusal_of_the_draft_paths_and_the_sqlite_guards_hold[sqlite] _
+tests\test_influence_execution.py:845: in test_rival_writes_reach_every_refusal_of_the_draft_paths_and_the_sqlite_guards_hold
+    assert len(audit_of(brief["id"])) == 1
+E   AssertionError: assert 5 == 1
+E    +  where 5 = len([('influence.brief_created', '56a63e2b-8639-47e4-ab7f-55fc84f4642b'), ('influence.draft_added', '56a63e2b-8639-47e4-ab...item_added', '56a63e2b-8639-47e4-ab7f-55fc84f4642b'), ('influence.item_added', '56a63e2b-8639-47e4-ab7f-55fc84f4642b')])
+E    +    where [('influence.brief_created', '56a63e2b-8639-47e4-ab7f-55fc84f4642b'), ('influence.draft_added', '56a63e2b-8639-47e4-ab...item_added', '56a63e2b-8639-47e4-ab7f-55fc84f4642b'), ('influence.item_added', '56a63e2b-8639-47e4-ab7f-55fc84f4642b')] = audit_of('61e5aab3-19bb-4a29-86fa-fdbfe47dd514')
+=========================== short test summary info ===========================
+FAILED tests/test_influence_execution.py::test_rival_writes_reach_every_refusal_of_the_draft_paths_and_the_sqlite_guards_hold[sqlite]
+1 failed, 3 passed, 4 skipped, 11 deselected in 43.06s
+pytest exit=1

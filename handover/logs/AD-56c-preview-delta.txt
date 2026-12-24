@@ -1,0 +1,11 @@
+sentences that differ with the time label masked: 23 new, 23 gone
+[1] fix present: chưa chạy trên PostgreSQL lab
+[1] fix present: r61.py` và `$W/tmp/r65.py` cho lượt đóng hạng mục, `$W/tmp/r75.py` cho
+[1] fix present: cùng phần đăng ký và phép thử hành trình
+[1] fix present: 477 dòng của bản đã ngắt dòng
+[0] fix present: nằm ngoài trang: không theo giao diện sáng tối của trang và không nói 
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r78_delta_check.py", line 25, in <module>
+    assert len(hits) == 1, fix
+           ^^^^^^^^^^^^^^
+AssertionError: nằm ngoài trang: không theo giao diện sáng tối của trang và không nói rõ điểm nhận nào

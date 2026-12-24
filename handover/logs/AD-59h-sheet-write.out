@@ -1,0 +1,5 @@
+WARNING: the design text of field 9 measures 441 characters, over the 330 the design names; the review-12 caps count fields 10 and 11 only, so the cap of the whole run still holds.
+sheet growth in whole-run characters: field 8 +3136, field 9 +442, field 11 +246 (cap 500, note budget left 254); fields 10 and the rest stand at 0
+r122s: ledger lines 3, archive lines 0, lesson lines 0, problems 0
+written
+sheet commit c23662c (2026-12-17 14:52:25 +0700) written to r122-sheet-commit.txt

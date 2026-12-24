@@ -1,0 +1,15 @@
+tree 3a87ae9 uncommitted=1
+F                                                                        [100%]
+================================== FAILURES ===================================
+_____ test_instruction_in_a_registry_bound_reply_is_refused_and_not_saved _____
+tests\test_registry.py:309: in test_instruction_in_a_registry_bound_reply_is_refused_and_not_saved
+    assert final["state"] == "awaiting_qa" and final["approved_assets"] == [], history
+E   AssertionError: [('ok', 'director'), ('invalid_contract_output', 'content')]
+E   assert ('queued' == 'awaiting_qa'
+E     
+E     - awaiting_qa
+E     + queued)
+=========================== short test summary info ===========================
+FAILED tests/test_registry.py::test_instruction_in_a_registry_bound_reply_is_refused_and_not_saved
+1 failed in 6.66s
+pytest exit=1

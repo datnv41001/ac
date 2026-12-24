@@ -1,0 +1,18 @@
+tree a00b0f6 uncommitted=10
+started 2026-12-13 11:45:46
+...F.............................                                        [100%]
+================================== FAILURES ===================================
+_ test_only_staff_write_and_only_the_contact_of_this_client_reads_and_approves[postgres] _
+tests\test_influence.py:330: in test_only_staff_write_and_only_the_contact_of_this_client_reads_and_approves
+    assert db.execute(text(f"SELECT count(*) FROM {table} WHERE tenant_id = :t"), names).scalar() == 0
+E   AssertionError: assert 1 == 0
+E    +  where 1 = scalar()
+E    +    where scalar = <sqlalchemy.engine.cursor.CursorResult object at 0x0000023BF4DAD010>.scalar
+E    +      where <sqlalchemy.engine.cursor.CursorResult object at 0x0000023BF4DAD010> = execute(<sqlalchemy.sql.elements.TextClause object at 0x0000023BF4DC2D20>, {'t': '2eb838f2-d8d6-4f4f-8483-b95daf89d56f', 'b': '2341efb3-1122-4ba4-b613-6e948e31da2b', 'i': 'a5656234-dfac-48ac-838e-6e641023307c'})
+E    +        where execute = <sqlalchemy.orm.session.Session object at 0x0000023BF4D0E120>.execute
+E    +        and   <sqlalchemy.sql.elements.TextClause object at 0x0000023BF4DC2D20> = text('SELECT count(*) FROM influence_briefs WHERE tenant_id = :t')
+=========================== short test summary info ===========================
+FAILED tests/test_influence.py::test_only_staff_write_and_only_the_contact_of_this_client_reads_and_approves[postgres]
+1 failed, 32 passed in 75.57s (0:01:15)
+pytest exit=1
+ended 2026-12-13 11:47:06

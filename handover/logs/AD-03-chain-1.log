@@ -1,0 +1,16 @@
+verified  review_names_document
+verified  review_digest_is_qa_digest
+verified  qa_decision_names_revision
+verified  independent_signoffs_in_qa_decision
+mismatch  document_and_run_name_each_other
+verified  queue_receipt_names_run_and_plan
+verified  run_commission_names_plan_revision
+verified  run_commission_names_plan_manifest
+verified  plan_revision_approved
+verified  review_names_approved_plan
+verified  share_receipt_names_review
+verified  run_called_pinned_model
+missing   delivered_text_traced_to_model
+missing   run_state_reflects_result
+missing   customer_can_open_plan
+counts: {'verified': 11, 'missing': 3, 'mismatch': 1}

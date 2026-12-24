@@ -1,0 +1,22 @@
+....F...F...                                                             [100%]
+================================== FAILURES ===================================
+______ test_isolation_hidden_draft_termination_and_raw_sql_rls[postgres] ______
+tests\test_contracts.py:268: in test_isolation_hidden_draft_termination_and_raw_sql_rls
+    assert raw(bind, "UPDATE commercial_annexes SET state='withdrawn' WHERE id=:id", editor, owner["tenant"], id=annex_a["id"]) == "42501"
+E   assert None == '42501'
+E    +  where None = raw(Engine(postgresql+psycopg://amc_runtime:***@127.0.0.1:59454/amc_test_auto), "UPDATE commercial_annexes SET state='withdrawn' WHERE id=:id", {'id': 'e58670b5-5663-496f-9b7f-be85b06f2058', 'tenant': '1abd2ba4-17de-4c94-9608-de4d9451f43b', 'email': 'Editor-bc652ee6de7548528b00788f6650dbb4@example.com', 'password': '02460854c5854d61af3b445a3fe388a0', ...}, 'e227eb40-3ac7-4c88-8637-f7ea1e9275c0', id='a3110b79-5db8-45bf-8b74-7d90fbb4bcd0')
+_ test_rival_insertion_and_race_branches_answer_409_and_keep_nothing[postgres] _
+tests\test_contracts.py:325: in test_rival_insertion_and_race_branches_answer_409_and_keep_nothing
+    assert rivals == [] and count("request_key", "commercial_contracts", body["request_key"]) == 1
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_contracts.py:85: in count
+    return scalar(f"SELECT count(*) FROM {table} WHERE {column} = :value", value)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_contracts.py:79: in scalar
+    return conn.execute(statement.replace(":value", "%s"), (value,)).scalar()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Cursor' object has no attribute 'scalar'
+=========================== short test summary info ===========================
+FAILED tests/test_contracts.py::test_isolation_hidden_draft_termination_and_raw_sql_rls[postgres]
+FAILED tests/test_contracts.py::test_rival_insertion_and_race_branches_answer_409_and_keep_nothing[postgres]
+2 failed, 10 passed in 22.27s

@@ -1,0 +1,16 @@
+PROBE submit 200 {"submitted":true}
+PROBE queue own target 200 {"operation":"queue","snapshot_id":"9f017c5b-eb51-4e65-9cdc-87e25d602ddd","digest":"bbb511cf1339d4e40747e62c36dcc9310e572187a3995ae2247efaaf3b73e212","target":{"kind":"campaign_brief","campaign_id":"9
+PROBE submit 200 {"submitted":true}
+PROBE queue target foreign [409, 409] {"detail":"Snapshot target differs; a brand foundation receipt cannot authorize campaign work"}
+PROBE queue target campaign [409, 409] {"detail":"Snapshot target differs; a brand foundation receipt cannot authorize campaign work"}
+PROBE queue target brief [409, 409] {"detail":"Snapshot target differs; a brand foundation receipt cannot authorize campaign work"}
+PROBE queue own target (refused key reused) 200 {"operation":"queue","snapshot_id":"9f017c5b-eb51-4e65-9cdc-87e25d602ddd","digest":"bbb511cf1339d4e40747e62c36dcc9310e57
+.PROBE submit 200 {"submitted":true}
+PROBE queue own target 200 {"operation":"queue","snapshot_id":"882bc6ba-e199-4670-ab43-9d38df9ad291","digest":"9126b5f34c44b8354d6411be11966f21140ef5234c1d9ffe798dfd03f09cd069","target":{"kind":"campaign_brief","campaign_id":"a
+PROBE submit 200 {"submitted":true}
+PROBE queue target foreign [409, 409] {"detail":"Snapshot target differs; a brand foundation receipt cannot authorize campaign work"}
+PROBE queue target campaign [409, 409] {"detail":"Snapshot target differs; a brand foundation receipt cannot authorize campaign work"}
+PROBE queue target brief [409, 409] {"detail":"Snapshot target differs; a brand foundation receipt cannot authorize campaign work"}
+PROBE queue own target (refused key reused) 200 {"operation":"queue","snapshot_id":"882bc6ba-e199-4670-ab43-9d38df9ad291","digest":"9126b5f34c44b8354d6411be11966f21140e
+.
+2 passed in 5.61s

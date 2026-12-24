@@ -1,0 +1,16 @@
+
+=== Lượt định kỳ AD-08a: mở AD-08 (SAA-05 Subscription & Billing trong sandbox, không PSP) bằng phiếu 15 trường commit trước khi viết mã; dữ liệu và API của module (thuê bao theo kỳ, đổi gói, hủy, cổng cấp việc có đối chiếu theo kỳ) với phép thử đạt trên SQLite và PostgreSQL lab; fingerprint ghi trước khi migrate; còn giao diện và phần đóng
+xác nhận lúc 2026-12-13 10:36:25
+git rev-parse HEAD: 0fadd5414b476201ca7e8a3221f1ad7a6cb8568a
+backup/HEAD.txt:    0fadd5414b476201ca7e8a3221f1ad7a6cb8568a
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 0fadd5414b476201ca7e8a3221f1ad7a6cb8568a
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-08 started=2026-12-13T09:53:00 age=43 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-13, 09:53 đến 10:32: `AD-08` (IN_PROGRESS), không gọi mô hình. Mở AD-08 bằng phiếu 15 trường (`80cb8ce`) trước khi viết mã; thêm module thanh toán SAA-05 trong sandbox, không PSP (`752e3d6`): 4 bảng có 9 chính sách dòng trong một dòng migration riêng, 6 thao tác API, một sự kiện audit cho mỗi thao tác ghi của nhân viên, cổng khởi động, phép thử. Lần chạy đầu trên SQLite đỏ 2 phép thử; đạt ở lần thứ 6 (4 lỗi của mã và 4 lỗi của phép thử kể cả trên lab). Công cụ migrate của lab dừng ở lần đầu vì chính sách dòng dùng `OLD` và `NEW` trong biểu thức WITH CHECK; dời luật vào trigger, ghi lại fingerprint, đạt. Bộ mặc định trên cây `752e3d6`: 1123 thu thập, 707 đạt, 416 bỏ qua, 0 lỗi, 43 subtest đạt (348,53 s); ba tệp `tests/test_billing.py`, `tests/test_commercial.py` và `tests/test_support_desk.py` trên PostgreSQL lab: 26 đạt (44,13 s); hai hành trình Chromium `tests/browser_commercial.py` và `tests/browser_support_desk.py` trên cây đã commit: 2 đạt (18,53 s); cùng phép thử audit với ghi audit tắt trong bộ nhớ: 1 biến thể lỗi ở SQLite và 2 trên lab (phép thử phát hiện sự kiện bị thiếu)
+nhả khóa lúc 10:36:27 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

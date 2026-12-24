@@ -1,0 +1,198 @@
+tree c0a29bb uncommitted=9 lab branch AMC_TEST_PG=1
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 9 items
+
+tests\test_webhooks.py .F....sF.                                         [100%]
+
+================================== FAILURES ===================================
+_ test_a_signed_webhook_is_recorded_once_and_a_replay_or_a_failure_duplicates_nothing[postgres] _
+tests\test_webhooks.py:112: in test_a_signed_webhook_is_recorded_once_and_a_replay_or_a_failure_duplicates_nothing
+    assert again.status_code == 200 and again.json() == answer, again.text
+E   AssertionError: Internal Server Error
+E   assert (500 == 200)
+E    +  where 500 = <Response [500 Internal Server Error]>.status_code
+---------------------------- Captured stderr call -----------------------------
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 422, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\applications.py", line 1224, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1916, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 3015, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1945, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1373, in handle
+    await effective_context.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 381, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\app\webhooks.py", line 256, in receive
+    status, result = await run_in_threadpool(accept, db, provider, request.headers, raw)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\app\webhooks.py", line 223, in accept
+    return 200, prior.first_result
+                ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\attributes.py", line 569, in __get__
+    return self.impl.get(state, dict_)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\attributes.py", line 1096, in get
+    value = self._fire_loader_callables(state, key, passive)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\attributes.py", line 1126, in _fire_loader_callables
+    return state._load_expired(state, passive)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\state.py", line 828, in _load_expired
+    self.manager.expired_attribute_loader(self, toload, passive)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\loading.py", line 1705, in load_scalar_attributes
+    raise orm_exc.ObjectDeletedError(state)
+sqlalchemy.orm.exc.ObjectDeletedError: Instance '<WebhookEvent at 0x220223d65a0>' has been deleted, or its row is otherwise not present.
+------------------------------ Captured log call ------------------------------
+ERROR    uvicorn.error:httptools_impl.py:427 Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 422, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\applications.py", line 1224, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1916, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 3015, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1945, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1373, in handle
+    await effective_context.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 381, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\app\webhooks.py", line 256, in receive
+    status, result = await run_in_threadpool(accept, db, provider, request.headers, raw)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\app\webhooks.py", line 223, in accept
+    return 200, prior.first_result
+                ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\attributes.py", line 569, in __get__
+    return self.impl.get(state, dict_)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\attributes.py", line 1096, in get
+    value = self._fire_loader_callables(state, key, passive)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\attributes.py", line 1126, in _fire_loader_callables
+    return state._load_expired(state, passive)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\state.py", line 828, in _load_expired
+    self.manager.expired_attribute_loader(self, toload, passive)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\loading.py", line 1705, in load_scalar_attributes
+    raise orm_exc.ObjectDeletedError(state)
+sqlalchemy.orm.exc.ObjectDeletedError: Instance '<WebhookEvent at 0x220223d65a0>' has been deleted, or its row is otherwise not present.
+_ test_raw_sql_records_an_event_only_as_the_signed_receiver_and_one_effect_per_event[postgres] _
+tests\test_webhooks.py:251: in test_raw_sql_records_an_event_only_as_the_signed_receiver_and_one_effect_per_event
+    assert raw(bind, RAW_EFFECT, effect(accepted.json()["id"]), **receiver) is None
+E   assert '23505' is None
+E    +  where '23505' = raw(Engine(postgresql+psycopg://amc_runtime:***@127.0.0.1:59454/amc_test_auto), "INSERT INTO webhook_effects (id, tenant_id, endpoint_id, event_id, kind, subject, amount, currency, detail, created_a...           VALUES (:id, :tenant, :endpoint, :event, :kind, 'campaign-raw', 
+E    +    where {'id': 'eb79f856-2cdf-43cc-9c1b-4969b8faf6a6', 'tenant': 'b3a411d9-d093-4a99-8357-626b5dbc1161', 'endpoint': '02bba154-2feb-4868-8731-ea2b852df4eb', 'event': '4cfffce3-740a-46fd-8359-6b5021fcc706', ...} = <function test_raw_sql_records_an_event_only_as_the_signed_receiver_and_one_eff
+=========================== short test summary info ===========================
+FAILED tests/test_webhooks.py::test_a_signed_webhook_is_recorded_once_and_a_replay_or_a_failure_duplicates_nothing[postgres]
+FAILED tests/test_webhooks.py::test_raw_sql_records_an_event_only_as_the_signed_receiver_and_one_effect_per_event[postgres]
+=================== 2 failed, 6 passed, 1 skipped in 17.51s ===================
+pytest exit=1

@@ -1,0 +1,27 @@
+tree dd78d98 uncommitted=10
+started 2026-12-14 01:38:34
+.FsFs.ss                                                                 [100%]
+================================== FAILURES ===================================
+_ test_a_client_orders_a_sent_quote_and_a_staff_member_writes_the_statement_of_work_from_the_order[sqlite] _
+tests\test_quotes.py:155: in test_a_client_orders_a_sent_quote_and_a_staff_member_writes_the_statement_of_work_from_the_order
+    refused(api.put(url, headers=editor["headers"], json=edit), 409, "digest")
+tests\test_quotes.py:70: in refused
+    assert word in response.json()["detail"].lower(), response.json()["detail"]
+E   AssertionError: The quote changed since it was read
+E   assert 'digest' in 'the quote changed since it was read'
+E    +  where 'the quote changed since it was read' = <built-in method lower of str object at 0x0000019C5A55DAC0>()
+E    +    where <built-in method lower of str object at 0x0000019C5A55DAC0> = 'The quote changed since it was read'.lower
+_ test_only_this_tenant_and_this_client_see_change_send_or_order_a_quote[sqlite] _
+tests\test_quotes.py:225: in test_only_this_tenant_and_this_client_see_change_send_or_order_a_quote
+    assert api.put(root + "/service-items/" + landing, headers=outside, json=service()).status_code == 404
+E   AssertionError: assert 422 == 404
+E    +  where 422 = <Response [422 Unprocessable Content]>.status_code
+E    +    where <Response [422 Unprocessable Content]> = put((('/api/tenants/c93a72b9-1b47-41a0-9737-fdc216919030/commercial' + '/service-items/') + '5bd314a2-bd7d-46aa-91cb-c3f7c702b48c'), headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJmOWMxNTU3NC04YWZkLTQ0ODktYmY2Ni1iODY2NDMxNDM...NhbCIsImF1ZCI6ImFtYy1hcGkiLCJpYXQiOjE3OTcxODcxMTksImV4cCI6MTc5NzE4NzQxOX0.Wz9YdM_Th31asFiLBXsYOYtABudVRBaSnsb5KxeaXO0'}, json={'name': 'Landing page design', 'description': 'One page, two variants', 'unit': 'page', 'unit_price_minor': 5000000, ...})
+E    +      where put = <starlette.testclient.TestClient object at 0x0000019C591FE0F0>.put
+E    +      and   {'name': 'Landing page design', 'description': 'One page, two variants', 'unit': 'page', 'unit_price_minor': 5000000, ...} = service()
+=========================== short test summary info ===========================
+FAILED tests/test_quotes.py::test_a_client_orders_a_sent_quote_and_a_staff_member_writes_the_statement_of_work_from_the_order[sqlite]
+FAILED tests/test_quotes.py::test_only_this_tenant_and_this_client_see_change_send_or_order_a_quote[sqlite]
+2 failed, 2 passed, 4 skipped in 4.52s
+pytest exit=1
+ended 2026-12-14 01:38:41

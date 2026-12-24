@@ -1,0 +1,47 @@
+--- AD-35 benchmark journey 2026-12-11T21:04:58 cases materials-01,service-01 runs 1-3 tree a149a0d uncommitted=0
+F                                                                        [100%]
+================================== FAILURES ===================================
+____ test_strategy_workflow_is_benchmarked_on_evaluation_briefs[postgres] _____
+
+api = <httpx.Client object at 0x000002A0281D7590>
+
+    @pytest.mark.skipif(not os.getenv("AMC_LOCAL_MODEL_URL") or not os.getenv("AMC_BENCHMARK_EVIDENCE"),
+                        reason="needs the pinned local model at AMC_LOCAL_MODEL_URL and a folder at AMC_BENCHMARK_EVIDENCE")
+    @pytest.mark.parametrize("api", ["postgres"], indirect=True)
+    def test_strategy_workflow_is_benchmarked_on_evaluation_briefs(api):
+        url, model = model_facts()
+        folder = Path(os.environ["AMC_BENCHMARK_EVIDENCE"])
+        chosen = os.environ.get("AMC_BENCHMARK_CASES", "").split(",")
+        first, last = (int(part) for part in os.environ.get("AMC_BENCHMARK_RUNS", "1-3").split("-"))
+        for source in briefs():
+            if chosen != [""] and source["id"] not in chosen:
+                continue
+            for number in range(first, last + 1):
+>               one_return(api, url, model, source, number, folder)
+
+tests\browser_strategy_benchmark.py:129: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\browser_strategy_benchmark.py:54: in one_return
+    snapshots, _ = prepare_inputs(api, owner, recipient, client_row["id"], brand["id"], campaign["id"], case, workflows=(c3_assets.RESEARCH,), fact_list=case["facts"])
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\campaign_planner_fixtures.py:97: in prepare_inputs
+    snaps.append(capture(api, owner, current))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\c3_fixtures.py:185: in capture
+    return accepted(api.post(prepared["marketing"] + "/manifests", headers=admin["headers"], json=prepared["params"]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+response = <Response [409 Conflict]>
+
+    def accepted(response):
+>       assert response.status_code in (200, 201), response.text
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: {"detail":"Approve a price or applicability revision with an exact selling unit, such as machine or participant"}
+
+tests\knowledge_fixtures.py:21: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/browser_strategy_benchmark.py::test_strategy_workflow_is_benchmarked_on_evaluation_briefs[postgres]
+1 failed in 61.42s (0:01:01)
+pytest exit=1
+suite end 21:06:02

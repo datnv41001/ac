@@ -1,0 +1,53 @@
+tree d2ec7d8 uncommitted=1
+red run on the old code: the test file alone, SQLite, AMC_TEST_PG unset
+FsFsFsFsFss                                                              [100%]
+================================== FAILURES ===================================
+_ test_the_client_decides_on_the_shortlist_and_staff_record_what_happened[sqlite] _
+tests\test_influence_execution.py:121: in test_the_client_decides_on_the_shortlist_and_staff_record_what_happened
+    rows = [create(api, mine, editor, prospect(kind=kind, name=name)) for kind, name in (("kol", "Lan Anh"), ("koc", "Minh Duc"), ("media", "Home Weekly"))]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\agency_fixtures.py:72: in create
+    assert response.status_code == 201, (path, response.status_code, response.text)
+E   AssertionError: ('/api/tenants/dd20047a-3fc7-4a9c-911a-f9a876b02e34/influence/briefs/01892ace-88e4-4c6d-8a73-d8264cf075fd/prospects', 404, '{"detail":"Not Found"}')
+E   assert 404 == 201
+E    +  where 404 = <Response [404 Not Found]>.status_code
+_ test_an_edited_prospect_needs_a_new_decision_and_only_a_handed_over_brief_takes_prospects[sqlite] _
+tests\test_influence_execution.py:172: in test_an_edited_prospect_needs_a_new_decision_and_only_a_handed_over_brief_takes_prospects
+    first = create(api, mine, editor, body)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\agency_fixtures.py:72: in create
+    assert response.status_code == 201, (path, response.status_code, response.text)
+E   AssertionError: ('/api/tenants/8a91adc8-affe-454b-87b8-2a5e1532e49c/influence/briefs/80fd14d8-a5ac-4343-8350-efdf26c5d060/prospects', 404, '{"detail":"Not Found"}')
+E   assert 404 == 201
+E    +  where 404 = <Response [404 Not Found]>.status_code
+____ test_only_this_tenant_and_this_client_see_or_change_prospects[sqlite] ____
+tests\test_influence_execution.py:213: in test_only_this_tenant_and_this_client_see_or_change_prospects
+    row = create(api, mine, editor, prospect())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\agency_fixtures.py:72: in create
+    assert response.status_code == 201, (path, response.status_code, response.text)
+E   AssertionError: ('/api/tenants/91352ae6-7526-4b1f-afeb-24cfc3498e22/influence/briefs/98749444-f24e-406a-8afd-c755c38fb447/prospects', 404, '{"detail":"Not Found"}')
+E   assert 404 == 201
+E    +  where 404 = <Response [404 Not Found]>.status_code
+_ test_every_staff_write_leaves_one_audit_event_and_a_client_decision_leaves_none[sqlite] _
+tests\test_influence_execution.py:322: in test_every_staff_write_leaves_one_audit_event_and_a_client_decision_leaves_none
+    row = create(api, mine, editor, body)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\agency_fixtures.py:72: in create
+    assert response.status_code == 201, (path, response.status_code, response.text)
+E   AssertionError: ('/api/tenants/218505e9-4b1a-4433-80fd-7344a477cabf/influence/briefs/7024accb-d2c0-4345-9d2b-35e9336bb1f2/prospects', 404, '{"detail":"Not Found"}')
+E   assert 404 == 201
+E    +  where 404 = <Response [404 Not Found]>.status_code
+__ test_rival_writes_reach_every_refusal_and_the_sqlite_guards_hold[sqlite] ___
+tests\test_influence_execution.py:357: in test_rival_writes_reach_every_refusal_and_the_sqlite_guards_hold
+    import app.influence_execution as execution
+E   ModuleNotFoundError: No module named 'app.influence_execution'
+=========================== short test summary info ===========================
+FAILED tests/test_influence_execution.py::test_the_client_decides_on_the_shortlist_and_staff_record_what_happened[sqlite]
+FAILED tests/test_influence_execution.py::test_an_edited_prospect_needs_a_new_decision_and_only_a_handed_over_brief_takes_prospects[sqlite]
+FAILED tests/test_influence_execution.py::test_only_this_tenant_and_this_client_see_or_change_prospects[sqlite]
+FAILED tests/test_influence_execution.py::test_every_staff_write_leaves_one_audit_event_and_a_client_decision_leaves_none[sqlite]
+FAILED tests/test_influence_execution.py::test_rival_writes_reach_every_refusal_and_the_sqlite_guards_hold[sqlite]
+5 failed, 6 skipped in 38.68s
+pytest exit=1
+ended 11:42:10

@@ -1,0 +1,1 @@
+written r41.json | facts {'operations': 80, 'routes': 39, 'fields': 108, 'nested': 23, 'old_routes': 28, 'new_routes': 11, 'new_fields': 25, 'more_routes': 7, 'more_fields': 17, 'unswept': 16, 'swept': 21, 'partial': 1, 'review8_run': 42, 'since8': 7}

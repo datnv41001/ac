@@ -1,0 +1,1 @@
+written | preview lines: 46 | red: 1 error in 0.20s | green: 14 passed in 0.12s | gate: 1 passed in 221.72s (0:03:41) | calls: 30 | floor: 635 passed, 337 skipped, 43 subtests passed in 368.95s (0:06:08) | tokens: 25 788 3 463 | app ('1', 'active')

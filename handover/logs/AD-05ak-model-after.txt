@@ -1,0 +1,1 @@
+model calls after: 0 (no server was called: the pool fixture answers with the fake call_model of tests/test_workforce.py and the model container is not running)

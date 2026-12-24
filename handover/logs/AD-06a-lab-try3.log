@@ -1,0 +1,13 @@
+tree fd33159 uncommitted=9
+started 2026-12-13 02:30:42
+ImportError while loading conftest 'C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\tests\conftest.py'.
+tests\conftest.py:7: in <module>
+    from app.main import app
+app\main.py:35: in <module>
+    from .support_desk import router as support_router
+E     File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\app\support_desk.py", line 154
+E       else:
+E       ^^^^
+E   SyntaxError: invalid syntax
+pytest exit=4
+ended 2026-12-13 02:30:45

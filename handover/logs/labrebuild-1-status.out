@@ -1,0 +1,4 @@
+usage: auto_lab.py [-h]
+                   {up,migrate,model-up,reset,run-begin,run-end,run-status,run-revoke,status,down,model-down}
+                   ...
+auto_lab.py: error: unrecognized arguments: --env-file C:/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/lab/auto.env

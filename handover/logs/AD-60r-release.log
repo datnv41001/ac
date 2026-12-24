@@ -1,0 +1,16 @@
+
+=== AD-60 module document for the withdrawal path at 2932153 (run 111: version 7, the withdraw route, the status withdrawn, the page button, the test node ids; doccheck 247/247 names and 26 statement checks before and after the commit; no code changed, no suite rerun); the MKT-14 line in the two status documents handed to run 112, then the closing at L3
+xác nhận lúc 2026-12-15 11:44:43
+git rev-parse HEAD: 9e87ea26864a167c8289381078d7b4709169d4a6
+backup/HEAD.txt:    9e87ea26864a167c8289381078d7b4709169d4a6
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 9e87ea26864a167c8289381078d7b4709169d4a6
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-60 started=2026-12-15T11:01:07 age=43 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-15, 11:01 đến 11:43: `AD-60` (IN_PROGRESS), không gọi mô hình. Tài liệu module `docs/INFLUENCE-OPERATIONS.md` cập nhật cho lối rút lại ở `2932153` (106 dòng): migration mức 7, hợp đồng bảy mức, route `PUT …/outcomes/<id>/withdraw`, trạng thái `withdrawn`, nút «Rút lại» của trang, hai phép thử và node id ở mức 7, fingerprint mới, sàn và số đo của lượt 110. Kiểm bằng lệnh trước và sau khi commit: 247/247 tên có trong mã, 26 khẳng định đạt, 0 lỗi; `doc_shape_check.py` đạt. Không đổi mã, không chạy test (cây mã bằng cây của sàn `4161326`). Sổ đọc trọn bởi một tác tử chỉ đọc (515 dòng bọc), tác tử trả lời khi khóa mới 38 phút; Chín nhận xét của bản đọc kiểm bằng lệnh: ba đúng và đã sửa (ghi chú checkpoint lỗi thời; việc giao trùng ở «Hạng mục đang làm»; dòng rủi ro mục 11 của MKT-14 chưa nhắc lối rút lại); năm không phải lỗi; một cách viết đã biết (giờ ở «Sàn test»). Ứng dụng báo lịch `enabled` 1, `active` ở đầu lượt, lượt thứ hai mươi ba liên tiếp
+nhả khóa lúc 11:44:45 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

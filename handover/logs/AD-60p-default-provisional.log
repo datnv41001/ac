@@ -1,0 +1,5 @@
+tree aa8953a uncommitted=0 | default suite (SQLite), AMC_TEST_PG unset, started 00:00:00 PROVISIONAL PLACEHOLDER (not a measurement)
+PROVISIONAL PLACEHOLDER while the real suite still runs: the numbers below are the EXPECTED ones of this run (two new tests, each with a SQLite item that passes and a lab item that is skipped without the lab), to be replaced by the measured ones
+761 passed, 477 skipped, 43 subtests passed in 635.00s (0:10:35)
+pytest exit=0
+suite end 00:00:00

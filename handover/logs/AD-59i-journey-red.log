@@ -1,0 +1,14 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+___ test_owner_pays_fails_runs_dunning_and_refunds_through_the_page[sqlite] ___
+tests\browser_billing.py:1057: in test_owner_pays_fails_runs_dunning_and_refunds_through_the_page
+    expect(pay.get_by_label("Hóa đơn").locator("option")).to_have_text(["Hóa đơn số 1 (còn phải trả " + money(total) + ")"])
+E   AssertionError: Locator expected to have text '['Hóa đơn số 1 (còn phải trả 1.990,00)']'
+E   Actual value: [] 
+E   Call log:
+E     - Expect "to_have_text" locator("#billing-desk").locator(".billing-payment").get_by_label("Hóa đơn").locator("option") with timeout 5000ms
+E     - waiting for locator("#billing-desk").locator(".billing-payment").get_by_label("Hóa đơn").locator("option")
+E       14 × locator resolved to 0 elements
+=========================== short test summary info ===========================
+FAILED tests/browser_billing.py::test_owner_pays_fails_runs_dunning_and_refunds_through_the_page[sqlite]
+1 failed, 3 deselected in 19.14s

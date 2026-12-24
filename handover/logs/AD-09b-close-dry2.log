@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r71.py", line 128, in <module>
+    assert line.count(" | ") == 3, ("a risk row must have four cells", line[:90])
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('a risk row must have four cells', '| Quy tắc hai giờ của khóa (ghi ở lượt 13:12 ngày 13/12/2026): một kích hoạt định kỳ tới t')

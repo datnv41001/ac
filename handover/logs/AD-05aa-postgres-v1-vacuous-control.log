@@ -1,0 +1,55 @@
+FF..                                                                     [100%]
+================================== FAILURES ===================================
+_ test_manifest_and_readiness_cannot_select_records_of_another_tenant[sqlite] _
+
+api = <starlette.testclient.TestClient object at 0x0000022CE893E060>
+
+    def test_manifest_and_readiness_cannot_select_records_of_another_tenant(api):
+        owner, marketing, command, own = task_selection(api)
+        _, _, _, foreign = task_selection(api)
+        for route in ("readiness", "manifests"):
+            for field, value in outside(own, foreign, ("market", "kpi", "claims", "guidelines")):
+                for _ in range(2):
+                    response = api.post(marketing + "/" + route, headers=owner["headers"], json=own | {field: value})
+                    assert response.status_code == 404 and response.json() == NOT_FOUND, (route, field, response.text)
+        assert api.get(command, headers=owner["headers"]).status_code == 404
+        ready = api.post(marketing + "/readiness", headers=owner["headers"], json=own)
+        assert ready.status_code == 200 and ready.json() == {"status": "ready", "guidance": []}
+        manifest = accepted(api.post(marketing + "/manifests", headers=owner["headers"], json=own))
+        assert manifest["id"] and manifest["digest"]
+>       assert api.get(command, headers=owner["headers"]).status_code == 200
+E       AssertionError: assert 404 == 200
+E        +  where 404 = <Response [404 Not Found]>.status_code
+E        +    where <Response [404 Not Found]> = get('/api/tenants/b13cc429-2aab-4a52-a2ab-7a43e7bcb741/clients/3693d3b5-26f9-43c8-ba0b-95ac8156ac69/brands/a4408a2c-5f96-4dbe-bc6c-fd5c7da47943/business-workspace/commands/8d88f784ef06487b91c793344a990344', headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5YTcxNTk3Yy0zODk5LTRkMWQtYjE3Yy0wZjRkYTdmODd...NhbCIsImF1ZCI6ImFtYy1hcGkiLCJpYXQiOjE3OTcwNzAyMzIsImV4cCI6MTc5NzA3MDUzMn0.l5YWK10K9K83-_UlzZ8jcgpyZ6y15IUvYbkJxcAgBWY'})
+E        +      where get = <starlette.testclient.TestClient object at 0x0000022CE893E060>.get
+
+tests\test_marketing_selection_scope.py:38: AssertionError
+_ test_manifest_and_readiness_cannot_select_records_of_another_tenant[postgres] _
+
+api = <httpx.Client object at 0x0000022CEA1D9190>
+
+    def test_manifest_and_readiness_cannot_select_records_of_another_tenant(api):
+        owner, marketing, command, own = task_selection(api)
+        _, _, _, foreign = task_selection(api)
+        for route in ("readiness", "manifests"):
+            for field, value in outside(own, foreign, ("market", "kpi", "claims", "guidelines")):
+                for _ in range(2):
+                    response = api.post(marketing + "/" + route, headers=owner["headers"], json=own | {field: value})
+                    assert response.status_code == 404 and response.json() == NOT_FOUND, (route, field, response.text)
+        assert api.get(command, headers=owner["headers"]).status_code == 404
+        ready = api.post(marketing + "/readiness", headers=owner["headers"], json=own)
+        assert ready.status_code == 200 and ready.json() == {"status": "ready", "guidance": []}
+        manifest = accepted(api.post(marketing + "/manifests", headers=owner["headers"], json=own))
+        assert manifest["id"] and manifest["digest"]
+>       assert api.get(command, headers=owner["headers"]).status_code == 200
+E       AssertionError: assert 404 == 200
+E        +  where 404 = <Response [404 Not Found]>.status_code
+E        +    where <Response [404 Not Found]> = get('/api/tenants/031d3592-ede4-4586-a0b8-b95062749f29/clients/0f0c13d2-8e0c-4c40-9235-267b4b08b1df/brands/9fdd55fe-f5e7-437b-be47-a0060d387f4b/business-workspace/commands/3cd185320bab418c85e8acd2ddcc11c5', headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhNjBmZWQ0Yi0zYmM3LTQzNjItODJjNS00YTI4N2ZmMzU...NhbCIsImF1ZCI6ImFtYy1hcGkiLCJpYXQiOjE3OTcwNzAyMzQsImV4cCI6MTc5NzA3MDUzNH0.zAn71SqQusPnf56FfUHL4QwS2y_WTrgBejVn9du0bKI'})
+E        +      where get = <httpx.Client object at 0x0000022CEA1D9190>.get
+
+tests\test_marketing_selection_scope.py:38: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_marketing_selection_scope.py::test_manifest_and_readiness_cannot_select_records_of_another_tenant[sqlite]
+FAILED tests/test_marketing_selection_scope.py::test_manifest_and_readiness_cannot_select_records_of_another_tenant[postgres]
+2 failed, 2 passed in 17.65s
+lab exit=1

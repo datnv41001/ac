@@ -1,0 +1,31 @@
+tree d2ec7d8 uncommitted=9
+PostgreSQL lab run 1 of the new file and the brief file, AMC_TEST_PG=1
+.....F...F........                                                       [100%]
+================================== FAILURES ===================================
+___ test_only_this_tenant_and_this_client_see_or_change_prospects[postgres] ___
+tests\test_influence_execution.py:284: in test_only_this_tenant_and_this_client_see_or_change_prospects
+    assert raw_sqlstate(bind, editor, tenant, step.format(set="brief_id=:other"), {"id": row["id"], "other": draft["id"]}) == "55000"
+E   AssertionError: assert '42501' == '55000'
+E     
+E     - 55000
+E     + 42501
+_ test_rival_writes_reach_every_refusal_and_the_sqlite_guards_hold[postgres] __
+tests\test_influence_execution.py:423: in test_rival_writes_reach_every_refusal_and_the_sqlite_guards_hold
+    assert run_with_rival(rival(editor, edit, names), lambda: api.post(url + "/decisions", headers=alice["headers"], json=decision(listed, "approved"))).status_code == 409
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_influence_execution.py:377: in run_with_rival
+    return call()
+           ^^^^^^
+tests\test_influence_execution.py:423: in <lambda>
+    assert run_with_rival(rival(editor, edit, names), lambda: api.post(url + "/decisions", headers=alice["headers"], json=decision(listed, "approved"))).status_code == 409
+                                                                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_influence_execution.py:97: in decision
+    return {"decision": which, "expected_version": row["version"], "digest": row["digest"]} | changes
+                                                   ^^^^^^^^^^^^^^
+E   KeyError: 'version'
+=========================== short test summary info ===========================
+FAILED tests/test_influence_execution.py::test_only_this_tenant_and_this_client_see_or_change_prospects[postgres]
+FAILED tests/test_influence_execution.py::test_rival_writes_reach_every_refusal_and_the_sqlite_guards_hold[postgres]
+2 failed, 16 passed in 89.40s (0:01:29)
+pytest exit=1
+ended 11:53:50

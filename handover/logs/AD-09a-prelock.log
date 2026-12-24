@@ -1,0 +1,8 @@
+checked 2026-12-13 11:13:50
+branch main head 06fe340 uncommitted=0 staged=0 ahead=178
+RUN.lock absent
+ENVFILE present
+python 3.12.16 \AMC-MAIN-RUNTIME-QUAL\python\python.exe
+backup HEAD == HEAD
+pytest processes: 0
+amc-auto-pg Up 26 hours

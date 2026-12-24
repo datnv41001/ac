@@ -1,0 +1,22 @@
+LEDGER  pipes  3 | | Milestone | M1 đã chốt ở L3 trong lab. M2  | ok
+LEDGER  pipes  3 | | Hạng mục đang làm | `AD-05` đang làm (IN_P | ok
+LEDGER  pipes  3 | | Việc kế | `AD-05` theo thứ tự rủi ro đã gh | ok
+LEDGER  pipes  3 | | Lượt trước | Lượt định kỳ 2026-12-12, 14:0 | ok
+LEDGER  pipes  3 | | Lịch | Lời gọi vẫn trùng khít với bản sao  | ok
+LEDGER  pipes  3 | | Sàn test | Mặc định (SQLite): chạy lại ở l | ok
+LEDGER  pipes  3 | | Lab | Đo lúc 14:05 ngày 12/12/2026: `amc-a | ok
+LEDGER  pipes  4 | | Lượt đã lấy khóa, tính dồn | 39 | Không | | ok
+LEDGER  pipes  4 | | Trong đó có tiến triển | 39 | Không | | ok
+LEDGER  pipes  4 | | Lượt có tiến triển từ review 8 gần nhất |  | ok
+LEDGER  pipes  4 | | Lượt có tiến triển từ lần rà 32 gần nhất | | ok
+LEDGER  pipes  5 | | AD-05 | 2 · Viết phép thử âm còn thiếu the | ok
+LEDGER  pipes  3 | | 6. Scope | Theo thứ tự dòng thiếu trong ma | ok
+LEDGER  pipes  3 | | 10. Acceptance criteria | Mọi dòng thiếu t | ok
+LEDGER  pipes  3 | | 11. Test requirements | ruff; phép thử nhắ | ok
+LEDGER  pipes  3 | | 14. Required evidence | `$W/evidence/AD-05 | ok
+LEDGER  pipes  3 | | 15. Stop, rollback, handoff | Sắp hết thời | ok
+LEDGER  pipes  3 | | Kiểm thử | Mặc định 1039 phép thử trên SQL | ok
+LEDGER  pipes  3 | | Kế tiếp | M3: AD-05 tiếp tục (6 thao tác c | ok
+ARCHIVE pipes  7 | | 2026-12-12, 14:05 đến 14:19 | AD-05 | `AD- | ok
+ARCHIVE pipes  3 | | Bộ mặc định, cây `39b2cfb`, lượt 14:19 ngà | ok
+table rows checked: 21 | problems: 0

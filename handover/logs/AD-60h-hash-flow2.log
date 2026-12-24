@@ -1,0 +1,4 @@
+before: 378 listed | changed: ['summary-lines-99.txt', 'token-scan-99.txt'] | absent: [] | verify file already listed: True
+listed now: 5 names | {'added': 3, 'updated': 2, 'kept': 0}
+final: 381 listed | changed: [] | absent: []
+RESULT: listing holds 381 files, none changed, none absent; 5 names written this run

@@ -1,0 +1,19 @@
+now 2026-12-14 23:44:21
+repo: C:/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/main
+branch: main
+HEAD: 3439891
+dirty: 0
+3439891 Record run 101: AD-60 page part two (drafts in the execution panel of a handed-over brief; staff add, revise by 
+1843293 AD-60 page, part two: drafts in the execution panel of a handed-over brief (add a draft, a new revision from the
+adc6999 Record run 100: AD-60 page part one (prospects of a handed-over brief; the client decides by version and digest;
+152d649 AD-60 page, part one: the execution panel of a handed-over brief (prospects of the research list and the shortli
+dea3af6 Record run 99: review 8 no. 12 and the third 32-run review at the head of the run (both were due at run 98, whic
+Python 3.12.16
+envfile bytes: 816 key lines: 9
+lock: none
+backup HEAD: 3439891 | git HEAD: 3439891
+title: AMC — Chủ dự án sản phẩm tự động trên main cục bộ 15 phút 1 lần | enabled: 1 | status: active
+stored chars: 18942 | copy chars: 18942 | stored lines: 109 | copy lines: 109
+IDENTICAL
+schedule line of the ledger status: ĐANG CHẠY | stop request: False
+python processes: 7 | with pytest on the command line: 0

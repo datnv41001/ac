@@ -1,0 +1,22 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_ test_a_declared_outcome_is_withdrawn_once_with_a_reason_counts_in_no_total_and_is_declared_again[sqlite] _
+tests\test_influence_execution.py:2091: in test_a_declared_outcome_is_withdrawn_once_with_a_reason_counts_in_no_total_and_is_declared_again
+    refused(api.put(url + "/withdraw", headers=editor["headers"], json=withdrawal(wrong, expected_version=2)), 409, "changed since")
+tests\test_influence_execution.py:54: in refused
+    assert response.status_code == status, (response.status_code, response.text)
+E   AssertionError: (200, '{"id":"67d9f531-570d-44f8-9fbb-4fcb5a29263d","tenant_id":"e444b1df-73b9-4afc-a0d5-a1ed284f26f1","brief_id":"aac...d98-8dc7-0ec79721792e","version":2,"created_at":"2027-03-10T09:00:00+00:00","updated_at":"2027-03-10T09:00:00+00:00"}')
+E   assert 200 == 409
+E    +  where 200 = <Response [200 OK]>.status_code
+_ test_a_declared_outcome_is_withdrawn_once_with_a_reason_counts_in_no_total_and_is_declared_again[postgres] _
+tests\test_influence_execution.py:2091: in test_a_declared_outcome_is_withdrawn_once_with_a_reason_counts_in_no_total_and_is_declared_again
+    refused(api.put(url + "/withdraw", headers=editor["headers"], json=withdrawal(wrong, expected_version=2)), 409, "changed since")
+tests\test_influence_execution.py:54: in refused
+    assert response.status_code == status, (response.status_code, response.text)
+E   AssertionError: (200, '{"id":"cde6e668-eb67-44d8-8a96-a747cb7efe7c","tenant_id":"fbb13783-4f1c-4a36-8a9d-02a13de400c9","brief_id":"caa...f68-b4c4-3e49d476a8e9","version":2,"created_at":"2027-03-10T09:00:00+00:00","updated_at":"2027-03-10T09:00:00+00:00"}')
+E   assert 200 == 409
+E    +  where 200 = <Response [200 OK]>.status_code
+=========================== short test summary info ===========================
+FAILED tests/test_influence_execution.py::test_a_declared_outcome_is_withdrawn_once_with_a_reason_counts_in_no_total_and_is_declared_again[sqlite]
+FAILED tests/test_influence_execution.py::test_a_declared_outcome_is_withdrawn_once_with_a_reason_counts_in_no_total_and_is_declared_again[postgres]
+2 failed in 20.63s

@@ -1,0 +1,3 @@
+type dict | count 185
+last key ffe43c93d15ea1b17c0b9512626b98ba9bcca4b75328e1fc1ff85b0c0de91ebb | value keys ['adapters', 'python']
+{'python': 'cpython-3.12.16', 'adapters': "['c64cf3e0e691a1bad191b954b07d06a28c7cd8675bb5fe8328ee0ae0e6"}

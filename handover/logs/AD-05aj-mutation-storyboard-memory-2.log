@@ -1,0 +1,22 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_________________________________ test_probe __________________________________
+..\tmp\r55_probe_mutation.py:47: in test_probe
+    the_test(pool)
+tests\test_storyboard_distribution.py:271: in test_storyboard_edition_names_only_its_own_distribution
+    assert [response.status_code for _, response in refused] == [404] * len(refused), {name: response.text for name, response in refused}
+E   AssertionError: {'other_storyboard': '{"detail":"Distribution does not cite the baseline revision under review"}', 'landing_did': '{"d...pid': '{"detail":"Knowledge resource not found"}', 'distribution_id': '{"detail":"Knowledge resource not found"}', ...}
+E   assert [412, 404, 404, 404, 404, 404] == [404, 404, 404, 404, 404, 404]
+E     
+E     At index 0 diff: 412 != 404
+E     Use -v to get more diff
+
+During handling of the above exception, another exception occurred:
+..\tmp\r55_probe_mutation.py:49: in test_probe
+    Path(os.environ["AMC_PROBE_TRACE"]).write_text(str(exc.value)[:2400], encoding="utf-8")
+                                                       ^^^^^^^^^
+E   AttributeError: 'AssertionError' object has no attribute 'value'
+=========================== short test summary info ===========================
+FAILED ::test_probe - AttributeError: 'AssertionError' object has no attribut...
+1 failed in 34.11s
+pytest exit=1

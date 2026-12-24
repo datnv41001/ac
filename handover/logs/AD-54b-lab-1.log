@@ -1,0 +1,4 @@
+tree 2b99a1a uncommitted=0 | PostgreSQL lab run 1 of the review lifecycle file, AMC_TEST_PG=1, 04:04:16
+.................                                                        [100%]
+17 passed in 68.17s (0:01:08)
+pytest exit=0

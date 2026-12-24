@@ -1,0 +1,16 @@
+tree 0fadd54 uncommitted=7
+started 2026-12-13 10:52:20
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_staff_subscribe_grant_change_and_cancel_the_subscription_through_the_page[sqlite] _
+tests\browser_billing.py:186: in test_staff_subscribe_grant_change_and_cancel_the_subscription_through_the_page
+    assert card(manager).get_by_label("Gói mới (từ kỳ kế)").locator("option").all_inner_texts() == ["Starter (sandbox)", "Team (sandbox)"]
+E   AssertionError: assert ['Starter (sandbox)'] == ['Starter (sa...am (sandbox)']
+E     
+E     Right contains one more item: 'Team (sandbox)'
+E     Use -v to get more diff
+=========================== short test summary info ===========================
+FAILED tests/browser_billing.py::test_staff_subscribe_grant_change_and_cancel_the_subscription_through_the_page[sqlite]
+1 failed in 11.17s
+pytest exit=1
+ended 2026-12-13 10:52:34

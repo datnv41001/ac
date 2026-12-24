@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r91.py", line 261, in <module>
+    assert (COUNTS.group(1), COUNTS.group(2)) == (words(values[0]), words(values[1])), (COUNTS.groups(), words(values[0]), words(values[1]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (('| Lịch | Lời gọi vẫn trùng khít với bản sao (lần kiểm gần nhất 14/12/2026 lúc 08:32). Ứng dụng báo `enabled` 1, trạng thái `active` ở đầu lượt 90 (lượt này mở lúc 08:32, 3 phút sau khi lượt 89 nhả khóa lúc 08:29:41), lượt thứ hai liên tiếp báo hoạt động trở lại. Chín mươi', 'tám mươi chín'), 'chín mươi', 'tám mươi chín')

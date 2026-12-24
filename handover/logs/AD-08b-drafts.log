@@ -1,0 +1,3 @@
+same bytes  drafts/billing-desk.js == app/static/billing-desk.js | cr in committed: 0
+same bytes  drafts/billing-desk.css == app/static/billing-desk.css | cr in committed: 0
+same bytes  drafts/browser_billing.py == tests/browser_billing.py | cr in committed: 0

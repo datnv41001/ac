@@ -1,0 +1,16 @@
+
+=== Đóng AD-19 ở mức L3 trong lab: ma trận phép thử âm có mục riêng của bốn module, mỗi dòng dẫn tới một phép thử có thật; mở AD-61 cho phần phép thử còn thiếu
+xác nhận lúc 2026-12-13 22:09:55
+git rev-parse HEAD: e7d32d0ecc95563ea2de14f7aef50e0bf4cde36d
+backup/HEAD.txt:    e7d32d0ecc95563ea2de14f7aef50e0bf4cde36d
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds e7d32d0ecc95563ea2de14f7aef50e0bf4cde36d
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-19 started=2026-12-13T21:53:00 age=16 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-13, 21:53 đến 22:09: `AD-19` (đóng), không gọi mô hình. Thêm mục «Dòng thêm bởi AD-19» vào `docs/AMC-SECURITY-NEGATIVE-TEST-MATRIX.md` (10 dòng dẫn tới phép thử âm có thật của bốn module: dòng 1 và 2, dòng 3, phần «gửi lại» của dòng 5, dòng 6) kèm hàm phép thử thứ hai của `tests/test_threat_model_stage3.py` đọc mục này (đỏ trước khi thêm, đạt sau khi thêm); bốn tệp phép thử của bốn module chạy lại: SQLite 16 đạt, 17 bỏ qua; PostgreSQL lab 33 đạt; mở hạng mục AD-61 cho phần phép thử còn thiếu (T-03, T-06 ở mục 11); đóng AD-19 ở mức L3 trong lab (phiếu và thách thức phản biện ở lưu trữ phần E). Bộ mặc định trên cây `c483d65`: 1132 thu thập, 712 đạt, 420 bỏ qua, 0 lỗi, 43 subtest đạt (512,15 s); sàn tăng một phép thử (lý do ở dòng «Sàn test»). Ứng dụng báo lịch `enabled` 0, `paused` ở đầu lượt trong khi lượt vẫn tới
+nhả khóa lúc 22:09:57 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

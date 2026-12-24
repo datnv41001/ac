@@ -1,0 +1,4 @@
+tree 2270d7a uncommitted=8 | identifier inventory alone, after the last route
+.                                                                        [100%]
+1 passed in 0.54s
+pytest exit=0

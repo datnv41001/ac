@@ -1,0 +1,38 @@
+tree 2270d7a uncommitted=7 | first SQLite run of part two
+FsFsFsFs                                                                 [100%]
+================================== FAILURES ===================================
+_ test_a_draft_is_marked_checked_only_after_a_check_finds_its_current_revision_within_scope[sqlite] _
+tests\test_influence_execution.py:546: in test_a_draft_is_marked_checked_only_after_a_check_finds_its_current_revision_within_scope
+    second = create(api, url + "/revisions", editor, revision_of(first, LETTER_CLEAN))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\agency_fixtures.py:72: in create
+    assert response.status_code == 201, (path, response.status_code, response.text)
+E   AssertionError: ('/api/tenants/c8a6c361-77ac-4cd4-9e38-5cc70f21ff52/influence/briefs/f79a5cf9-f5c3-44a3-b79d-87935cdf6ab5/drafts/d8a4f..., '{"detail":[{"type":"extra_forbidden","loc":["body","revision"],"msg":"Extra inputs are not permitted","input":1}]}')
+E   assert 422 == 201
+E    +  where 422 = <Response [422 Unprocessable Content]>.status_code
+_ test_only_this_tenant_reads_or_writes_drafts_and_the_database_keeps_the_rules[sqlite] _
+tests\test_influence_execution.py:607: in test_only_this_tenant_reads_or_writes_drafts_and_the_database_keeps_the_rules
+    assert response.status_code == 404, response.text
+E   AssertionError: {"detail":[{"type":"extra_forbidden","loc":["body","revision"],"msg":"Extra inputs are not permitted","input":1}]}
+E   assert 422 == 404
+E    +  where 422 = <Response [422 Unprocessable Content]>.status_code
+______ test_every_staff_write_on_a_draft_leaves_one_audit_event[sqlite] _______
+tests\test_influence_execution.py:737: in test_every_staff_write_on_a_draft_leaves_one_audit_event
+    assert api.post(url + "/revisions", headers=editor["headers"], json=revision_of(row, LETTER)).status_code == 201
+E   AssertionError: assert 422 == 201
+E    +  where 422 = <Response [422 Unprocessable Content]>.status_code
+E    +    where <Response [422 Unprocessable Content]> = post(('/api/tenants/0f9f480f-4c19-4268-b295-810420e7f243/influence/briefs/1eb59c9e-ee2d-43df-9459-d803c08f19de/drafts/c06c0410-08f9-450e-a1a6-a199208b5a3a' + '/revisions'), headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJjNDg3NzJhNS0zZGMwLTRiZGItOGFjOS00ODhkNTczYjB...NhbCIsImF1ZCI6ImFtYy1hcGkiLCJpYXQiOjE3OTcyMzI4MDMsImV4cCI6MTc5NzIzMzEwM30.UW263IbERvlJd7_AMbyjXWPbuHiTnrUC6tFFO4P9dMo'}, json={'revision': 1, 'digest': 'ff505b793097173a72932f6776179cfcf45fa2ad8c3ddea868b384da3153b50e', 'base_revision': 1, 'con...client says «The spring collection is made for young families». The new detergent saves 45 minutes of washing a week.'})
+E    +      where post = <starlette.testclient.TestClient object at 0x000001F0DDBDE960>.post
+E    +      and   {'revision': 1, 'digest': 'ff505b793097173a72932f6776179cfcf45fa2ad8c3ddea868b384da3153b50e', 'base_revision': 1, 'con...client says «The spring collection is made for young families». The new detergent saves 45 minutes of washing a week.'} = revision_of({'id': 'c06c0410-08f9-450e-a1a6-a199208b5a3a', 'tenant_id': '0f9f480f-4c19-4268-b295-810420e7f243', 'brief_id': '1eb59c9e-ee2d-43df-9459-d803c08f19de', 'kind': 'outreach', ...}, 'Dear Lan Anh, our client says «The spring collection is made for young families». The new detergent saves 45 minutes of washing a week.')
+_ test_rival_writes_reach_every_refusal_of_the_draft_paths_and_the_sqlite_guards_hold[sqlite] _
+tests\test_influence_execution.py:840: in test_rival_writes_reach_every_refusal_of_the_draft_paths_and_the_sqlite_guards_hold
+    assert refused_by(dup, lambda: api.post(url + "/revisions", headers=editor["headers"], json=revision_of(row, LETTER))) == 409
+E   assert 422 == 409
+E    +  where 422 = <function test_rival_writes_reach_every_refusal_of_the_draft_paths_and_the_sqlite_guards_hold.<locals>.refused_by at 0x000001F0DDF3FBA0>(<function test_rival_writes_reach_every_refusal_of_the_draft_paths_and_the_sqlite_guards_hold.<locals>.<lambda> at 0x000001F0DEA73380>, <function test_rival_writes_reach_every_refusal_of_the_draft_paths_and_the_sqlite_guards_hold.<locals>.<lambda> at 0x000001F0DEAE6CA0>)
+=========================== short test summary info ===========================
+FAILED tests/test_influence_execution.py::test_a_draft_is_marked_checked_only_after_a_check_finds_its_current_revision_within_scope[sqlite]
+FAILED tests/test_influence_execution.py::test_only_this_tenant_reads_or_writes_drafts_and_the_database_keeps_the_rules[sqlite]
+FAILED tests/test_influence_execution.py::test_every_staff_write_on_a_draft_leaves_one_audit_event[sqlite]
+FAILED tests/test_influence_execution.py::test_rival_writes_reach_every_refusal_of_the_draft_paths_and_the_sqlite_guards_hold[sqlite]
+4 failed, 4 skipped, 11 deselected in 42.75s
+pytest exit=1

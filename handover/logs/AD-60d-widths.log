@@ -1,0 +1,27 @@
+tree f563d75 uncommitted=8 | varchar widths of migrations/influence/004_agreements.sql against the models
+varchar columns: 23 in 3 tables
+ok  | influence_agreements.id               | width  36 | longest written 36   | uuid
+ok  | influence_agreements.tenant_id        | width  36 | longest written 36   | uuid
+ok  | influence_agreements.brief_id         | width  36 | longest written 36   | uuid
+ok  | influence_agreements.prospect_id      | width  36 | longest written 36   | uuid
+ok  | influence_agreements.author_id        | width  36 | longest written 36   | uuid
+ok  | influence_agreements.contract         | width  12 | longest written 12   | contract vocabulary
+ok  | influence_agreements.request_key      | width  96 | longest written 96   | AddLine
+ok  | influence_agreements.request_digest   | width  64 | longest written 64   | sha256 hex
+ok  | influence_agreement_revisions.id               | width  36 | longest written 36   | uuid
+ok  | influence_agreement_revisions.tenant_id        | width  36 | longest written 36   | uuid
+ok  | influence_agreement_revisions.agreement_id     | width  36 | longest written 36   | uuid
+ok  | influence_agreement_revisions.consent_form     | width 200 | longest written 200  | LineBody max_length
+ok  | influence_agreement_revisions.consent_digest   | width  64 | longest written 64   | sha256 hex
+ok  | influence_agreement_revisions.fee_amount       | width  40 | longest written 40   | LineBody max_length
+ok  | influence_agreement_revisions.fee_currency     | width   3 | longest written 3    | pattern ^[A-Z]{3}$
+ok  | influence_agreement_revisions.fee_unit         | width  80 | longest written 80   | LineBody max_length
+ok  | influence_agreement_revisions.digest           | width  64 | longest written 64   | sha256 hex
+ok  | influence_agreement_revisions.author_id        | width  36 | longest written 36   | uuid
+ok  | influence_agreement_approvals.id               | width  36 | longest written 36   | uuid
+ok  | influence_agreement_approvals.tenant_id        | width  36 | longest written 36   | uuid
+ok  | influence_agreement_approvals.agreement_id     | width  36 | longest written 36   | uuid
+ok  | influence_agreement_approvals.digest           | width  64 | longest written 64   | sha256 hex
+ok  | influence_agreement_approvals.approver_id      | width  36 | longest written 36   | uuid
+BAD widths: 0
+exit=0

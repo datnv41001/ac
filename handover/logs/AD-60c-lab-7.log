@@ -1,0 +1,4 @@
+tree 2270d7a uncommitted=8 | PostgreSQL lab run 7 of part two (the raw-SQL test alone)
+..                                                                       [100%]
+2 passed in 23.26s
+pytest exit=0

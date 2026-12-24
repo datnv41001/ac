@@ -1,0 +1,3 @@
+app/campaign_role_desk.py exit 1 | 1 failed, 1 skipped in 5.21s
+E       AssertionError: assert 200 == 404
+reverted: True | tree: ['?? tests/test_business_desk_identifier_scope.py']

@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r62.py", line 179, in <module>
+    c.swap("| Kế tiếp |", "Sau M3, chốt lúc 00:58 ngày 13/12/2026: AD-55 (chạy lại bộ mặc định có nhánh PostgreSQL đầy đủ trên cây sau M3), rồi AD-06 đến AD-09 (bốn module trong sandbox), rồi AD-56 (bộ nhận webhook đầu tiên và phép thử dòng 5);",
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\run_close.py", line 151, in swap
+    assert self.rows[i].count(old) == 1, (prefix, self.rows[i].count(old))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('| Kế tiếp |', 0)

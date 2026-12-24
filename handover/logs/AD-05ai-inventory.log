@@ -1,0 +1,10 @@
+list 80
+post /api/tenants/{tenant_id}/workforce/runs/{rid}/storyboard-edition | None | ['distribution.distribution_id', 'distribution.landing_did', 'distribution.landing_pid']
+post /api/tenants/{tenant_id}/deliverables/{did}/studio/production | None | []
+post /api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/approve | None | []
+post /api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/visits | None | ['request_id']
+post /api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/submissions | None | ['request_id', 'visit_id']
+post /api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/storyboard-distributions | None | ['expected_run_id', 'request_id', 'storyboard_document_id']
+post /api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/storyboard-distributions/{ident}/approve | None | []
+post /api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/storyboard-distributions/{ident}/visits | None | ['request_id']
+post /api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/storyboard-distributions/{ident}/submissions | None | ['request_id', 'visit_id']

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r64.py", line 85, in <module>
+    assert (J["attempts"], len(J["failed"]), J["server_error_runs"], J["final_runs"], J["final_passed"], J["final_first"]) == (27, 19, 9, 4, 4, 24), J
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'attempts': 27, 'passed': [13, 14, 18, 22, 24, 25, 26, 27], 'failed': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 15, 16, 17, 19, 20, 21, 23], 'server_error_runs': 10, 'server_error_last': 12, 'final_runs': 4, 'final_first': 24, 'final_passed': 4, 'tiny': 0.01}

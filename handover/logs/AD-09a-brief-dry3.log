@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r70_brief.py", line 113, in <module>
+    assert max(len(line) for line in SHEET[8:23]) < 1500, [len(line) for line in SHEET[8:23]]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [132, 1511, 573, 650, 151, 828, 630, 1060, 798, 1462, 438, 693, 323, 231, 653]

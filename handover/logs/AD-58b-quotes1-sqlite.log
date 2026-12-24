@@ -1,0 +1,13 @@
+tree dd78d98 uncommitted=10
+started 2026-12-14 01:38:14
+ImportError while loading conftest 'C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\tests\conftest.py'.
+tests\conftest.py:7: in <module>
+    from app.main import app
+app\main.py:31: in <module>
+    from .quotes import router as quotes_router
+app\quotes.py:211: in <module>
+    def list_services(tenant_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+                                                                                                ^^^^^^
+E   NameError: name 'get_db' is not defined
+pytest exit=4
+ended 2026-12-14 01:38:15

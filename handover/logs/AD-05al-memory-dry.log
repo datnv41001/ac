@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r57_memory.py", line 65, in <module>
+    assert DRY56[1] == 0 and DRY[1] == 0 and DRY[0] >= 1, (DRY56, DRY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ((3, 1), (2, 0))

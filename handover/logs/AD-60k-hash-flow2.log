@@ -1,0 +1,7 @@
+before: 551 listed | changed: ['journey-1.log', 'journey-2.log', 'journey-3.log', 'journey-4.log', 'journey-old.log', 'journey-red.log', 'r102_evidence.py', 'summary-lines-102.txt'] | absent: ['journey-2b-unpatched.log'] | verify file already listed: True
+listed now: 22 names | {'added': 14, 'updated': 8, 'kept': 0}
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r102_hash_flow.py", line 42, in <module>
+    assert not changed2 and not absent2, (changed2, absent2)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ([], ['journey-2b-unpatched.log'])

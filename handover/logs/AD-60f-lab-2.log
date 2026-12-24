@@ -1,0 +1,5 @@
+tree fdebf98 uncommitted=9 | influence line v6, second lab run after a test expectation fix, started 17:55:00
+..................................................                       [100%]
+50 passed in 165.56s (0:02:45)
+pytest exit=0
+ended 17:57:51

@@ -1,0 +1,12 @@
+Fs.s.s.s.ss                                                              [100%]
+================================== FAILURES ===================================
+____ test_help_center_draft_publish_archive_and_client_visibility[sqlite] _____
+tests\test_support_ops.py:117: in test_help_center_draft_publish_archive_and_client_visibility
+    assert api.get(url, headers=alice["headers"]).status_code == 404
+E   AssertionError: assert 200 == 404
+E    +  where 200 = <Response [200 OK]>.status_code
+E    +    where <Response [200 OK]> = get('/api/tenants/f871fb93-448a-45ed-acc3-160cf308c28a/support/articles/a983cfac-26a1-436a-80a3-13ee80b01763', headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJlNmI5MmFiYS0yOGYyLTQ5NjMtODJjMS1jNmU2ZTIyYjV...NhbCIsImF1ZCI6ImFtYy1hcGkiLCJpYXQiOjE3OTcxOTg3NzksImV4cCI6MTc5NzE5OTA3OX0.XY4sQzvFfDnwuuGOhlTEs4Z-4QxAwQbbN3f87kagSSQ'})
+E    +      where get = <starlette.testclient.TestClient object at 0x0000016401157D40>.get
+=========================== short test summary info ===========================
+FAILED tests/test_support_ops.py::test_help_center_draft_publish_archive_and_client_visibility[sqlite]
+1 failed, 4 passed, 6 skipped in 8.18s

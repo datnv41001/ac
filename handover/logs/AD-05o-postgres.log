@@ -1,0 +1,4 @@
+.s.                                                                      [100%]
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_evidence_statement_scope.py:24: The content gate lab is SQLite-only: it pins the registry in place of a publisher
+2 passed, 1 skipped in 61.42s (0:01:01)

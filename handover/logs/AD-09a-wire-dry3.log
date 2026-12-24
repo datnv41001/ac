@@ -1,0 +1,18 @@
+--- migrations/apply.py: anchor found once
+        if conn.execute("SELECT version FROM amc_acl.billing_versions ORDER BY version").fetchall() != [(1,)]:
+            raise ValueError("Unsupported billing schema version")
+    crlf=True lines 322 -> 327
+--- app/database.py: anchor found once
+        if not billing_installed(conn):
+            raise RuntimeError("Run the migration publisher to install the billing module")
+    crlf=True lines 202 -> 206
+--- app/main.py: anchor found once
+from .billing import router as billing_router
+--- app/main.py: anchor found once
+app.include_router(billing_router)
+    crlf=True lines 539 -> 541
+previous entry: POST /api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/visits
+--- tests/test_body_identifier_inventory.py: anchor found once
+    "POST /api/tenants/{tenant_id}/invitations": (
+    crlf=False lines 311 -> 315
+DRY

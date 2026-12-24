@@ -1,0 +1,27 @@
+tree 9695402 uncommitted=8 | SQLite, AMC_TEST_PG unset, first run with the code of part four, started 16:32:35
+.s.s.s.s.s.s.s.s.s.s.s.s.sFs.s.sFss.s.s.ssF                              [100%]
+================================== FAILURES ===================================
+_ test_an_event_task_is_overdue_only_as_read_and_the_client_only_reads[sqlite] _
+tests\test_influence_execution.py:1463: in test_an_event_task_is_overdue_only_as_read_and_the_client_only_reads
+    assert [(row["title"], row["deadline"], row["overdue"]) for row in api.get(mine, headers=alice["headers"]).json()] == [
+E   AssertionError: assert [('Confirm th...0:00', False)] == [('Confirm th...0:00', False)]
+E     
+E     At index 0 diff: ('Confirm the host', '2027-03-01T01:00:00+00:00', True) != ('Confirm the host', '2027-03-01T01:00:00+00:00', False)
+E     Use -v to get more diff
+_ test_rival_writes_reach_every_refusal_of_the_event_task_paths_and_the_sqlite_guards_hold[sqlite] _
+tests\test_influence_execution.py:1695: in test_rival_writes_reach_every_refusal_of_the_event_task_paths_and_the_sqlite_guards_hold
+    assert not run((line.format(status="todo", version=1), fresh()))
+E   assert not True
+E    +  where True = <function test_rival_writes_reach_every_refusal_of_the_event_task_paths_and_the_sqlite_guards_hold.<locals>.run at 0x00000201A4C51620>(("INSERT INTO influence_event_tasks (id, tenant_id, brief_id, title, assignee_id, deadline, status, author_id, version...531-9406-0fd3b3f12933', 'b': 'a5f65644-23ca-40f0-8820-151948d36507', 'a': '8313fe9e-be19-4b0e-975f-a8b7d2c05628', ...}))
+__ test_every_identifier_field_of_every_mutating_route_is_on_the_pinned_list __
+tests\test_body_identifier_inventory.py:333: in test_every_identifier_field_of_every_mutating_route_is_on_the_pinned_list
+    assert not added and not gone and not changed, {
+E   AssertionError: {'new routes with identifier fields in the body: sweep them for matrix row 3 or record why not': ['PUT /api/tenants/{t...r present: update this table': [], 'routes whose identifier fields changed: sweep the new field or record why not': {}}
+E   assert (not ['PUT /api/tenants/{tenant_id}/influence/briefs/{brief_id}/tasks/{task_id}/assignee'])
+=========================== short test summary info ===========================
+FAILED tests/test_influence_execution.py::test_an_event_task_is_overdue_only_as_read_and_the_client_only_reads[sqlite]
+FAILED tests/test_influence_execution.py::test_rival_writes_reach_every_refusal_of_the_event_task_paths_and_the_sqlite_guards_hold[sqlite]
+FAILED tests/test_body_identifier_inventory.py::test_every_identifier_field_of_every_mutating_route_is_on_the_pinned_list
+3 failed, 18 passed, 22 skipped in 61.63s (0:01:01)
+pytest exit=1
+ended 16:33:43

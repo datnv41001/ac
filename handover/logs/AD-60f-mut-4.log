@@ -1,0 +1,26 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_ test_outcomes_are_summed_when_read_and_reconciled_only_with_a_receipt_digest[sqlite] _
+tests\test_influence_execution.py:1779: in test_outcomes_are_summed_when_read_and_reconciled_only_with_a_receipt_digest
+    assert summary == {"computed_at": "2027-03-10T09:00:00+00:00", "reconciled": totals(), "declared": totals(count=2, reach=20000, views=8400, interactions=460, reposts=16)}
+E   AssertionError: assert {'computed_at...ons': 0, ...}} == {'computed_at...s': 460, ...}}
+E     
+E     Omitting 1 identical items, use -vv to show
+E     Differing items:
+E     {'declared': {'count': 0, 'reach': 0, 'views': 0, 'interactions': 0, ...}} != {'declared': {'count': 2, 'reach': 20000, 'views': 8400, 'interactions': 460, ...}}
+E     {'reconciled': {'count': 2, 'reach': 20000, 'views': 8400, 'interactions': 460, ...}} != {'reconciled': {'count': 0, 'reach': 0, 'views': 0, 'interactions': 0, ...}}
+E     Use -v to get more diff
+_ test_outcomes_are_summed_when_read_and_reconciled_only_with_a_receipt_digest[postgres] _
+tests\test_influence_execution.py:1779: in test_outcomes_are_summed_when_read_and_reconciled_only_with_a_receipt_digest
+    assert summary == {"computed_at": "2027-03-10T09:00:00+00:00", "reconciled": totals(), "declared": totals(count=2, reach=20000, views=8400, interactions=460, reposts=16)}
+E   AssertionError: assert {'computed_at...ons': 0, ...}} == {'computed_at...s': 460, ...}}
+E     
+E     Omitting 1 identical items, use -vv to show
+E     Differing items:
+E     {'declared': {'count': 0, 'reach': 0, 'views': 0, 'interactions': 0, ...}} != {'declared': {'count': 2, 'reach': 20000, 'views': 8400, 'interactions': 460, ...}}
+E     {'reconciled': {'count': 2, 'reach': 20000, 'views': 8400, 'interactions': 460, ...}} != {'reconciled': {'count': 0, 'reach': 0, 'views': 0, 'interactions': 0, ...}}
+E     Use -v to get more diff
+=========================== short test summary info ===========================
+FAILED tests/test_influence_execution.py::test_outcomes_are_summed_when_read_and_reconciled_only_with_a_receipt_digest[sqlite]
+FAILED tests/test_influence_execution.py::test_outcomes_are_summed_when_read_and_reconciled_only_with_a_receipt_digest[postgres]
+2 failed in 6.58s

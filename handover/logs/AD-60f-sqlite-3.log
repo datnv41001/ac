@@ -1,0 +1,21 @@
+tree fdebf98 uncommitted=8 | SQLite after two test fixes, started 17:47:24
+.s.s.s.s.s.s.s.s.s.s.s.s.s.s.s.s.sFs.s.sFss.s.s.ss.                      [100%]
+================================== FAILURES ===================================
+_ test_outcomes_are_summed_when_read_and_reconciled_only_with_a_receipt_digest[sqlite] _
+tests\test_influence_execution.py:1780: in test_outcomes_are_summed_when_read_and_reconciled_only_with_a_receipt_digest
+    assert [row["id"] for row in api.get(mine, headers=alice["headers"]).json()] == [first["id"], second["id"]]
+E   AssertionError: assert ['8ff76b7b-c8...562d199fe514'] == ['f4fb71b4-01...2a1224ae5bd8']
+E     
+E     At index 0 diff: '8ff76b7b-c8fa-44b6-bda9-2a1224ae5bd8' != 'f4fb71b4-01a3-4a86-8dca-562d199fe514'
+E     Use -v to get more diff
+_ test_rival_writes_reach_every_refusal_of_the_outcome_paths_and_the_sqlite_guards_hold[sqlite] _
+tests\test_influence_execution.py:2052: in test_rival_writes_reach_every_refusal_of_the_outcome_paths_and_the_sqlite_guards_hold
+    assert api.get(url, headers=editor["headers"]).json()["status"] == "reconciled"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'status'
+=========================== short test summary info ===========================
+FAILED tests/test_influence_execution.py::test_outcomes_are_summed_when_read_and_reconciled_only_with_a_receipt_digest[sqlite]
+FAILED tests/test_influence_execution.py::test_rival_writes_reach_every_refusal_of_the_outcome_paths_and_the_sqlite_guards_hold[sqlite]
+2 failed, 23 passed, 26 skipped in 56.77s
+pytest exit=1
+ended 17:48:26

@@ -1,0 +1,72 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_commissioned_strategy_run_produces_its_first_document_on_the_local_model[postgres] _
+
+api = <httpx.Client object at 0x000001AE26FB3E60>
+
+    @pytest.mark.skipif(not os.getenv("AMC_LOCAL_MODEL_URL"), reason="needs the pinned local model at AMC_LOCAL_MODEL_URL")
+    @pytest.mark.parametrize("api", ["postgres"], indirect=True)
+    def test_commissioned_strategy_run_produces_its_first_document_on_the_local_model(api):
+        url, model = model_facts()
+        owner, author, recipient = [account(api, name) for name in ("MocStudio", "BienTap", "NguoiGiao")]
+        base = "/api/tenants/" + owner["tenant"]
+        client_row, brand = studio(api, base, owner, author, recipient, "Nội thất Mộc")
+        hanoi, hand_made = campaign_with_waiting_document(api, base, owner, author, brand, recipient, "Phòng thu Hà Nội")
+        release = json.loads((ROOT / "catalog" / "research-strategy-v3.json").read_text(encoding="utf-8"))
+        accepted(api.put(base + "/operations/budget", headers=owner["headers"], json={"capacity": 2, "ceiling": 100_000, "enabled": True}))
+        accepted(api.put(base + "/workforce/registry/" + hanoi["id"], headers=owner["headers"], json={"action": "activate", "workflow": c3_assets.RESEARCH, "skills": release["required"]}))
+        published = next(row for row in accepted(api.get(base + "/workforce/registry/" + hanoi["id"], headers=owner["headers"])) if row["workflow"] == c3_assets.RESEARCH)
+        active, approval, _ = setup_approved_plan(api, base, owner, recipient, client_row["id"], brand["id"], hanoi)
+        ref = active["manifests"]["strategy"]
+        folder = Path(os.environ["AMC_STRATEGY_MODEL_EVIDENCE"]) if os.getenv("AMC_STRATEGY_MODEL_EVIDENCE") else None
+        save(folder, "approved-before-commission.json", {
+            "model": model, "approved_plan": {key: active[key] for key in PLAN}, "brief_id": ref["brief_id"], "manifest": ref,
+            "approval": {key: approval[key] for key in ("id", "campaign_id", "revision", "digest", "status")},
+            "registry": {"manifest_digest": published["manifest_digest"]}, "hand_made_same_campaign": hand_made["id"],
+        })
+        started = monotonic()
+        attempts = []
+        lab = PlanLab(api, os.environ["AMC_MIGRATION_DSN"], (owner["tenant"], client_row["id"], brand["id"], hanoi["id"], author["id"]))
+        try:
+            lab.config = replace(lab.config, model=os.getenv("AMC_WORKFORCE_MODEL", "amc-local"), url=url)
+            response = api.post(commission_path(base, hanoi, active), headers=owner["headers"])
+            assert response.is_success, response.text()
+            queued = response.json()
+            before = production(api, owner, base, hanoi, active)
+            commissioned = next(run for run in before["runs"] if run["id"] == queued["id"])
+            save(folder, "queue-response.json", {"http": response.status_code, "response": queued, "run": {key: commissioned[key] for key in RUN}})
+            lab.runs = [queued["id"]]
+            drive(lab, queued["id"], attempts)
+            after = production(api, owner, base, hanoi, active)
+            row = lab.owner.execute("select state,deliverable_id,checkpoints from workforce_runs where id=%s", (queued["id"],)).fetchone()
+        finally:
+            lab.close()
+        run = next(item for item in after["runs"] if item["id"] == queued["id"])
+        document = accepted(api.get(base + "/deliverables/" + run["deliverable_id"], headers=owner["headers"])) if run["deliverable_id"] else None
+        save(folder, "first-return.json", {
+            "model": model, "runtime_s": round(monotonic() - started, 3), "run": {key: run[key] for key in RUN},
+            "commission": run["commission"], "queue_receipt": run["queue_receipt"],
+            "registry": {key: run["registry"].get(key) for key in ("workflow", "manifest_digest")},
+            "attempts": attempts, "db_readback": {"state": row[0], "deliverable_id": row[1], "checkpoints": row[2]},
+            "document": None if document is None else {
+                "id": document["id"], "title": document["title"], "status": document["status"], "qa_revision": document["qa_revision"],
+                "digest": document["qa_evidence"]["content_digest"], "body": document["content"]["client_preview"],
+            },
+        })
+        # Save first: a failed run keeps its first return and the reason for the next attempt.
+        assert (run["state"], run["deliverable_id"]) == ("awaiting_qa", row[1]) and run["deliverable_id"], (run["state"], run["last_error"])
+        assert run["checkpoint_count"] >= 1 and len(row[2]) == run["checkpoint_count"]
+        assert any(entry.get("input_tokens") for entry in run["journal"]), run["journal"]
+        assert run["commission"] == commissioned["commission"] and run["manifest"] == commissioned["manifest"] == ref
+        assert (run["commission"]["plan_id"], run["commission"]["revision"], run["commission"]["plan_digest"]) == (active["id"], active["revision"], active["digest"])
+        assert (run["commission"]["manifest_digest"], run["registry"]["manifest_digest"]) == (ref["digest"], published["manifest_digest"])
+>       assert document["status"] == "awaiting_qa"
+E       AssertionError: assert 'submitted' == 'awaiting_qa'
+E         
+E         - awaiting_qa
+E         + submitted
+
+tests\browser_strategy_model_return.py:155: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/browser_strategy_model_return.py::test_commissioned_strategy_run_produces_its_first_document_on_the_local_model[postgres]
+1 failed in 31.81s

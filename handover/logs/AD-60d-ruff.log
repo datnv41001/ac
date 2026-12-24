@@ -1,0 +1,3 @@
+tree f563d75 uncommitted=8 | ruff check
+All checks passed!
+ruff exit=0

@@ -1,0 +1,21 @@
+tree 434c5b9 uncommitted=8
+MUTATION: app.commercial.audit replaced by a no-op in memory
+Fs                                                                       [100%]
+================================== FAILURES ===================================
+_ test_every_staff_write_leaves_one_audit_event_and_a_client_signoff_leaves_none[sqlite] _
+tests\test_commercial.py:271: in test_every_staff_write_leaves_one_audit_event_and_a_client_signoff_leaves_none
+    assert audit_of(first["id"]) == [("commercial.sow_created", owner["id"])]
+E   AssertionError: assert [] == [('commercial...e9e880217c3')]
+E     
+E     Right contains one more item: ('commercial.sow_created', '13ee61c5-2f29-4517-919e-0e9e880217c3')
+E     Use -v to get more diff
+============================== warnings summary ===============================
+..\..\..\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:1507
+  C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:1507: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; anyio
+    self._mark_plugins_for_rewrite(hook, disable_autoload)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_commercial.py::test_every_staff_write_leaves_one_audit_event_and_a_client_signoff_leaves_none[sqlite]
+1 failed, 1 skipped, 6 deselected, 1 warning in 1.50s
+runner exit=1

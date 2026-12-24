@@ -1,0 +1,20 @@
+F811 Redefinition of unused `sqlite_gate_only` from line 8
+  --> tests\test_reviewer_qualification_scope.py:21:76
+   |
+21 | def test_resolution_cannot_stand_on_a_qualification_of_another_tenant(api, sqlite_gate_only, content_lab):
+   |                                                                            ^^^^^^^^^^^^^^^^ `sqlite_gate_only` redefined here
+22 |     owner, viewer, editor, path, data, snap = content_lab
+23 |     qa = reader(api, owner, "admin")
+   |
+  ::: tests\test_reviewer_qualification_scope.py:8:43
+   |
+ 6 | from test_c3_content_gate import content_lab as gate_fixture, submit_copy
+ 7 | from test_claim_desk import reader
+ 8 | from test_evidence_statement_scope import sqlite_gate_only  # noqa: F401
+   |                                           ---------------- previous definition of `sqlite_gate_only` here
+ 9 | from test_research_instruction import EN, api_for_research as research_fixture, pg, request_body, submit
+10 | from test_strategy_runtime_handoff import terms as handoff_terms
+   |
+help: Remove definition: `sqlite_gate_only`
+
+Found 1 error.

@@ -1,0 +1,12 @@
+tree 2270d7a uncommitted=8 | PostgreSQL lab run 2 of part two (the two tests that failed)
+.F..                                                                     [100%]
+================================== FAILURES ===================================
+_ test_only_this_tenant_reads_or_writes_drafts_and_the_database_keeps_the_rules[postgres] _
+tests\test_influence_execution.py:694: in test_only_this_tenant_reads_or_writes_drafts_and_the_database_keeps_the_rules
+    assert raw_sqlstate(bind, editor, tenant, chk, good) is None
+E   AssertionError: assert '23505' is None
+E    +  where '23505' = raw_sqlstate(Engine(postgresql+psycopg://amc_runtime:***@127.0.0.1:59454/amc_test_auto), {'id': '61c26045-cc7c-4829-bb53-9be7b6235cf5', 'tenant': 'e27a23a5-5111-46ae-b02c-4a803ec7f8e1', 'email': 'DraftIsoEditor-d167259400ce412a870ce5eaed82dcf2@example.com', 'password': '02e73bef0fcc49e0ba56ba9598d5174b', ...}, '15fb7b32-57dd-486d-ac8e-4b8a44b1d97b', 'INSERT INTO influence_scope_checks (id, tenant_id, draft_id, seq, revision, digest, result, findings, checked_by, created_at)\n             VALUES (:id, :t, :d, :s, :r, :dg, :result, :f, :u, clock_timestamp())', {'id': 'abcbc4f3-1023-417a-8d1c-5d79213d61b0', 't': '15fb7b32-57dd-486d-ac8e-4b8a44b1d97b', 'd': 'd564e37a-7b55-4f45-bd18-6e00fa5de2c5', 's': 50, ...})
+=========================== short test summary info ===========================
+FAILED tests/test_influence_execution.py::test_only_this_tenant_reads_or_writes_drafts_and_the_database_keeps_the_rules[postgres]
+1 failed, 3 passed in 86.15s (0:01:26)
+pytest exit=1

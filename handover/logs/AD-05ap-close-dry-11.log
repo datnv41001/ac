@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r61.py", line 308, in <module>
+    f"**Kết luận.** M3 đạt {N['criteria']} tiêu chí đã ghi ở mục 9 của sổ, ở mức L3 trong phòng lab (kiểm tích hợp trong lab trên hai nhánh cơ sở dữ liệu); không phải nghiệm thu nghiệp vụ. Tiêu chí (5) đo bằng Git lúc đóng: {C5['tests_at_base']} hàm phép thử ở `{G['base']}`, {C5['tests_at_head']} ở HEAD, {C5['tests_removed']} hàm mất; {C5['files_gone']} tệp phép thử bị xóa hay đổi tên; {C5['pre_files']} tệp có từ trước M3 bị sửa với {C5['pre_removed']} dòng bị thay (chữ ký hàm, import, lời gọi hàm và {C5['pre_blank_removed']} dòng trống), {C5['pre_assert_removed']} dòng khẳng định bị bỏ; sàn của bộ mặc định không giảm. "
+                                                                                                                                                                                                                                                                                                                   ~~^^^^^^^^^^^^^^^^^
+KeyError: 'tests_removed'

@@ -1,0 +1,308 @@
+tree b2528be uncommitted=5
+started 2026-12-14 00:16:14
+...F....s..                                                              [100%]
+================================== FAILURES ===================================
+_ test_two_deliveries_with_the_same_clock_value_keep_their_order_of_arrival[postgres] _
+tests\test_webhooks.py:165: in test_two_deliveries_with_the_same_clock_value_keep_their_order_of_arrival
+    assert deliver(api, event(kind), endpoint=created["id"], secret=created["secret"]).status_code == 201
+E   AssertionError: assert 500 == 201
+E    +  where 500 = <Response [500 Internal Server Error]>.status_code
+E    +    where <Response [500 Internal Server Error]> = deliver(<httpx.Client object at 0x000001B2F16B8B60>, {'id': 'c21325c497e848ed991dddda32444692', 'type': 'spend', 'campaign_ref': 'campaign-spring', 'amount': 1250000, ...}, endpoint='0299275b-b5a6-4494-b56f-e8b2748b7368', secret='74ead661651ed1dd456ef268095b36f1dce64082cfd79520d70712d2aa49559c')
+E    +      where {'id': 'c21325c497e848ed991dddda32444692', 'type': 'spend', 'campaign_ref': 'campaign-spring', 'amount': 1250000, ...} = event('spend')
+---------------------------- Captured stderr call -----------------------------
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2000, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\default.py", line 964, in do_execute
+    cursor.execute(statement, parameters)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\psycopg\cursor.py", line 117, in execute
+    raise ex.with_traceback(None)
+psycopg.errors.UniqueViolation: duplicate key value violates unique constraint "webhook_events_pkey"
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\app\webhooks.py", line 240, in accept
+    db.flush()
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4360, in flush
+    self._flush(objects)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4495, in _flush
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4456, in _flush
+    flush_context.execute()
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 465, in execute
+    rec.execute(self)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 641, in execute
+    util.preloaded.orm_persistence.save_obj(
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 94, in save_obj
+    _emit_insert_statements(
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 1049, in _emit_insert_statements
+    result = connection.execute(
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1464, in execute
+    return meth(
+           ^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 526, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1686, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1891, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2019, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2381, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2000, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\default.py", line 964, in do_execute
+    cursor.execute(statement, parameters)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\psycopg\cursor.py", line 117, in execute
+    raise ex.with_traceback(None)
+sqlalchemy.exc.IntegrityError: (psycopg.errors.UniqueViolation) duplicate key value violates unique constraint "webhook_events_pkey"
+[SQL: INSERT INTO webhook_events (id, tenant_id, endpoint_id, provider, provider_event_id, kind, body_digest, first_result, created_at) VALUES (%(id)s::VARCHAR, %(tenant_id)s::VARCHAR, %(endpoint_id)s::VARCHAR, %(provider)s::VARCHAR, %(provider_event_id)s::VARCHAR, %(kind)s::VARCHAR, %(body_digest)s::VARCHAR, %(first_result)s::JSON, %(created_at)s::TIMESTAMP WITH TIME ZONE)]
+[SQL parameters hidden due to hide_parameters=True]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 422, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\applications.py", line 1224, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1916, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 3015, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1945, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1373, in handle
+    await effective_context.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 381, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\app\webhooks.py", line 263, in receive
+    status, result = await run_in_threadpool(accept, db, provider, request.headers, raw)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\app\webhooks.py", line 244, in accept
+    enter(db, endpoint.id, endpoint.tenant_id)
+              ^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\attributes.py", line 569, in __get__
+    return self.impl.get(state, dict_)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\attributes.py", line 1096, in get
+    value = self._fire_loader_callables(state, key, passive)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\attributes.py", line 1126, in _fire_loader_callables
+    return state._load_expired(state, passive)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\state.py", line 828, in _load_expired
+    self.manager.expired_attribute_loader(self, toload, passive)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\loading.py", line 1705, in load_scalar_attributes
+    raise orm_exc.ObjectDeletedError(state)
+sqlalchemy.orm.exc.ObjectDeletedError: Instance '<WebhookEndpoint at 0x1b2f17832c0>' has been deleted, or its row is otherwise not present.
+------------------------------ Captured log call ------------------------------
+ERROR    uvicorn.error:httptools_impl.py:427 Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2000, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\default.py", line 964, in do_execute
+    cursor.execute(statement, parameters)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\psycopg\cursor.py", line 117, in execute
+    raise ex.with_traceback(None)
+psycopg.errors.UniqueViolation: duplicate key value violates unique constraint "webhook_events_pkey"
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\app\webhooks.py", line 240, in accept
+    db.flush()
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4360, in flush
+    self._flush(objects)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4495, in _flush
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4456, in _flush
+    flush_context.execute()
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 465, in execute
+    rec.execute(self)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 641, in execute
+    util.preloaded.orm_persistence.save_obj(
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 94, in save_obj
+    _emit_insert_statements(
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 1049, in _emit_insert_statements
+    result = connection.execute(
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1464, in execute
+    return meth(
+           ^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 526, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1686, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1891, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2019, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2381, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2000, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\default.py", line 964, in do_execute
+    cursor.execute(statement, parameters)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\psycopg\cursor.py", line 117, in execute
+    raise ex.with_traceback(None)
+sqlalchemy.exc.IntegrityError: (psycopg.errors.UniqueViolation) duplicate key value violates unique constraint "webhook_events_pkey"
+[SQL: INSERT INTO webhook_events (id, tenant_id, endpoint_id, provider, provider_event_id, kind, body_digest, first_result, created_at) VALUES (%(id)s::VARCHAR, %(tenant_id)s::VARCHAR, %(endpoint_id)s::VARCHAR, %(provider)s::VARCHAR, %(provider_event_id)s::VARCHAR, %(kind)s::VARCHAR, %(body_digest)s::VARCHAR, %(first_result)s::JSON, %(created_at)s::TIMESTAMP WITH TIME ZONE)]
+[SQL parameters hidden due to hide_parameters=True]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 422, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\applications.py", line 1224, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1916, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 3015, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1945, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1373, in handle
+    await effective_context.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 381, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\app\webhooks.py", line 263, in receive
+    status, result = await run_in_threadpool(accept, db, provider, request.headers, raw)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\app\webhooks.py", line 244, in accept
+    enter(db, endpoint.id, endpoint.tenant_id)
+              ^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\attributes.py", line 569, in __get__
+    return self.impl.get(state, dict_)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\attributes.py", line 1096, in get
+    value = self._fire_loader_callables(state, key, passive)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\attributes.py", line 1126, in _fire_loader_callables
+    return state._load_expired(state, passive)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\state.py", line 828, in _load_expired
+    self.manager.expired_attribute_loader(self, toload, passive)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\loading.py", line 1705, in load_scalar_attributes
+    raise orm_exc.ObjectDeletedError(state)
+sqlalchemy.orm.exc.ObjectDeletedError: Instance '<WebhookEndpoint at 0x1b2f17832c0>' has been deleted, or its row is otherwise not present.
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_webhooks.py:242: Row policies and the receiver's proof exist on PostgreSQL only
+1 failed, 9 passed, 1 skipped in 19.94s
+pytest exit=1
+ended 2026-12-14 00:16:36

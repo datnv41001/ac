@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r68.py", line 66, in <module>
+    assert len(set(LAST)) == 4 and git("log", "-1", "--format=%s", SHEET_COMMIT).startswith("Open AD-08") and MODULE == git("log", "--format=%h", "-1", "--", "app/billing.py"), LAST
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['752e3d6', '80cb8ce', '502dcec', '5b04d20']

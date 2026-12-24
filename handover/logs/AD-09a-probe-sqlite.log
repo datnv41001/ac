@@ -1,0 +1,5 @@
+two transactions -> accepted; current_revision = 2
+one raw transaction -> accepted; current_revision = 2
+one Session -> accepted; current_revision = 2
+   revision 2 visible to the Session: 1
+Session after a refused statement and a rollback -> accepted; current_revision = 2

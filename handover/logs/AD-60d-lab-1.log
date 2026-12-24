@@ -1,0 +1,15 @@
+tree f563d75 uncommitted=9 | PostgreSQL lab, AMC_TEST_PG=1, first run with the code of part three, started 15:47:24
+.....................F............                                       [100%]
+================================== FAILURES ===================================
+_ test_only_this_tenant_and_this_client_see_or_change_agreements_and_the_database_keeps_the_rules[postgres] _
+tests\test_influence_execution.py:1180: in test_only_this_tenant_and_this_client_see_or_change_agreements_and_the_database_keeps_the_rules
+    assert raw_sqlstate(bind, alice, tenant, moving.format(which="sent_outside"), {"a": plain["id"]}) == "42501"
+E   assert None == '42501'
+E    +  where None = raw_sqlstate(Engine(postgresql+psycopg://amc_runtime:***@127.0.0.1:59454/amc_test_auto), {'id': '6d8eca94-b0b8-4f7f-bd75-0a67682e84a1', 'tenant': 'd6637aed-349b-443a-b4a9-66f617d4163f', 'email': 'ReaderA-3914b894b0c34c53b768a60899504aed@example.com', 'password': '70c18f291e6443eaaa3b7b62f1b56cad', ...}, '6c4a94be-1fe0-4039-94f0-650681eae2cf', "UPDATE influence_agreements SET contract='sent_outside', updated_at=clock_timestamp() WHERE id=:a", {'a': 'faf93e03-1d38-45c4-8b4f-3e78a1a57e34'})
+E    +    where "UPDATE influence_agreements SET contract='sent_outside', updated_at=clock_timestamp() WHERE id=:a" = <built-in method format of str object at 0x000001D9E44A4780>(which='sent_outside')
+E    +      where <built-in method format of str object at 0x000001D9E44A4780> = "UPDATE influence_agreements SET contract='{which}', updated_at=clock_timestamp() WHERE id=:a".format
+=========================== short test summary info ===========================
+FAILED tests/test_influence_execution.py::test_only_this_tenant_and_this_client_see_or_change_agreements_and_the_database_keeps_the_rules[postgres]
+1 failed, 33 passed in 137.10s (0:02:17)
+pytest exit=1
+ended 15:49:47

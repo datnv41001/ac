@@ -1,0 +1,9 @@
+protected ledger sections identical to HEAD: 6
+sections changed: ['## 0. Trạng thái hiện tại', '## 8. Phiếu hạng mục đang làm', '## 11. Rủi ro và blocker', '## 12. Bảng điều khiển và chi phí']
+archive numstat: 0 removed, 1 added
+token and secret scan of the diff: clean
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\run_guard.py", line 70, in <module>
+    assert values == [productive, productive, 0, no_lock, since_8, since_32], (values, [productive, productive, 0, no_lock, since_8, since_32])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ([71, 70, 1, 12, 4, 5], [71, 71, 0, 12, 4, 5])

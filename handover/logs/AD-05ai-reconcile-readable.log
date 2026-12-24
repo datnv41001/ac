@@ -1,0 +1,21 @@
+OP POST /api/tenants/{tenant_id}/deliverables/{did}/studio/production | no_identifier_in_body | fields []
+    other tenant cannot list the productions => test_production_studios.py:56 | assert api.get(url, headers=other["headers"]).status_code == 404
+    other tenant cannot read a file under a path rewritten to its own tenant => test_production_studios.py:76 | assert api.get(foreign_tenant_path + "/files/master.json", headers=other["headers"]).status_code == 404
+OP POST /api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/approve | no_identifier_in_body | fields []
+    the producer cannot approve their own package => test_production_studios.py:78 | assert post(owner, result + "/approve", verdict).status_code == 409
+    a wrong digest is refused with 412 => test_production_studios.py:79 | assert post(decision, result + "/approve", verdict | {"expected_digest": "0" * 64}).status_code == 412
+OP POST /api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/visits | no_identifier_in_body | fields ['request_id']
+    a visit before the independent approval is refused => test_production_studios.py:81 | assert post(owner, result + "/visits", {"request_id": uuid4().hex}).status_code == 409
+OP POST /api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/submissions | open | fields ['request_id', 'visit_id']
+    another customer of the tenant is refused => test_production_studios.py:147 | assert post(buyer, result + "/submissions", form).status_code == 404
+    a second decision-maker is refused with 409 => test_production_studios.py:150 | assert post(decision, result + "/submissions", form).status_code == 409
+OP POST /api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/storyboard-distributions | covered_by_existing_test | fields ['expected_run_id', 'request_id', 'storyboard_document_id']
+    another customer of the tenant is refused => test_storyboard_distribution.py:148 | reject("other_customer", put(root, body, lab.cases[1][2]), 404)
+    a user of another tenant is refused => test_storyboard_distribution.py:149 | reject("foreign_tenant", put(root, body, lab.y), 404)
+    a storyboard run and document of another case named in the body are refused => test_storyboard_distribution.py:160 | "expected_run_id": foreign["id"], "storyboard_document_id": foreign_doc.rsplit("/", 1)[-1],
+OP POST /api/tenants/{tenant_id}/workforce/runs/{rid}/storyboard-edition | open | fields ['distribution.distribution_id', 'distribution.landing_did', 'distribution.landing_pid']
+    a valid edition with the run's own landing and distribution => test_storyboard_distribution.py:216 | "distribution": {"landing_did": current_view["landing"]["document_id"], "landing_pid": landing["id"],
+    a staff account without the role is refused (tests/test_video_storyboard.py) => test_video_storyboard.py:172 | assert api.post(url + "/storyboard-edition", headers=staff["headers"], json=inputs | {"hook_variant": "audience"}).status_code == 404
+INV /api/tenants/{tenant_id}/workforce/runs/{rid}/storyboard-edition | method post | fields {'distribution.distribution_id': ['name'], 'distribution.landing_did': ['name'], 'distribution.landing_pid': ['name']}
+INV /api/tenants/{tenant_id}/deliverables/{did}/studio/production | method post | fields {}
+INV /api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/submissions | method post | fields {'request_id': ['name'], 'visit_id': ['name']}

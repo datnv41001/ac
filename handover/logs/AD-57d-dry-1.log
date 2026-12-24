@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r90.py", line 156, in <module>
+    assert CAPMAX[0] <= T["field10"] and CAPMAX[1] <= T["field11"], CAPS
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'AD-57': [[384, 345], [421, 345]], 'AD-58': [[645, 692], [635, 275], [557, 320], [619, 333]]}

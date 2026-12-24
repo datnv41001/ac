@@ -1,0 +1,26 @@
+operations 80 | with a JSON body 68
+routes with identifier fields: top-level name rule 28 (second inventory: 28 of 80 operations) | any rule, nested included: 39
+same set as the second inventory for the top-level name rule: True
+routes found only by type or by nesting: 11
+    POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/business-desk/grants | key (idpattern), subject (idpattern)
+    POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/business-workspace/briefs | selections (ref36)
+    POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/clarifications/approve | proposal (ref36), qualification_revision (ref36)
+    POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/catalog/items | subject (idpattern)
+    POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/knowledge/claim-desk/drafts | assertion.availability (ref36), assertion.offer (ref36), assertion.placement.market (ref36), assertion.placement.product (ref36), assertion.placement.variant (ref36), assertion.policy (ref36), source_revision (ref36), subject (idpattern)
+    POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/knowledge/previews | claims (ref36), target.brief_id (name+ref36), target.campaign_id (name+ref36)
+    POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/knowledge/revisions | subject (idpattern)
+    POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/knowledge/revisions/{revision_id}/events | preferred_revision (ref36), qualification_revision (ref36)
+    POST /api/tenants/{tenant_id}/clients/{client_id}/company-objectives | subject (ref36)
+    POST /api/tenants/{tenant_id}/workforce/briefs/{bid}/run | knowledge_manifest.id (name+ref36)
+    POST /api/tenants/{tenant_id}/workforce/runs/{rid}/storyboard-edition | distribution.distribution_id (name), distribution.landing_did (name), distribution.landing_pid (name)
+already-inventoried routes with further identifier fields (typed or nested): 9 | fields: 29
+    POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/engine/plans | intake_fields.id (name)
+    POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/sandbox/commands | actor_key (idpattern), details.schema_id (name), lines.allocation_id (idpattern+name)
+    POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/clarifications/propose | claim (ref36), claims (ref36), guidelines (ref36), kpi (ref36), market (ref36), target.brief_id (name+ref36), target.campaign_id (name+ref36)
+    POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/manifests | claims (ref36), guidelines (ref36), kpi (ref36), market (ref36), target.brief_id (name+ref36), target.campaign_id (name+ref36)
+    POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/readiness | claims (ref36), guidelines (ref36), kpi (ref36), market (ref36), target.brief_id (name+ref36), target.campaign_id (name+ref36)
+    POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/knowledge/authorize | previous_receipt (ref36), target.brief_id (name+ref36), target.campaign_id (name+ref36)
+    POST /api/tenants/{tenant_id}/deliverables/{did}/content-evidence/research-instructions | qualification_revision (ref36)
+    POST /api/tenants/{tenant_id}/deliverables/{did}/content-evidence/resolutions | qualification_revision (ref36)
+    POST /api/tenants/{tenant_id}/deliverables/{did}/studio/content-handoff | qualification_revision (ref36)
+identifier fields in total: 108 | nested: 23

@@ -1,0 +1,24 @@
+---
+name: amc-protected-docs-need-approval
+description: For the AMC auto-dev loop, the owner decides changes to the
+  schedule prompt and protected governance docs; present the exact scope for
+  approval instead of applying, and keep governance work minimal so the loop
+  returns to product work
+metadata:
+  node_type: memory
+  type: feedback
+  originSessionId: sess_75dbaddb-edee-4e0e-99f3-390fddebf949
+---
+
+For the AMC project, when a change touches the automation prompt (and its verbatim copy `docs/AMC-AUTO-DEV-INSTRUCTIONS.md`), ledger sections 1, 3, 4, 5, 6, existing rows of section 10, or `docs/AMC-MASTER-INSTRUCTIONS.md`, do not apply it: present the exact scope (place, old text, new text, real impact) for the owner's approval. Everything else (ledger sections 0, 7, 8, 9, 11, 12, the archive, new docs, scripts and tests) can be changed directly.
+
+**Why:** On 2026-12-11 the owner confirmed the V2 operating method and then wrote (in Vietnamese) "Với những nội dung cần sửa Instructions hoặc tài liệu được bảo vệ, hãy trình đúng phạm vi thay đổi để tôi phê duyệt, không tự vượt cơ chế khóa", plus: no full rewrite of the Instructions, no re-initialisation, "không dành thêm nhiều lượt chỉ để hoàn thiện hệ thống quản trị", "Không tiếp tục tranh luận hoặc chỉnh sửa Instructions nếu không phát hiện vấn đề có ảnh hưởng thực tế", and "Hãy tiếp tục từ AD-01 theo trạng thái hiện tại".
+
+**How to apply:**
+- Record each pending change as a numbered proposal in archive part G of `docs/AMC-AUTO-DEV-ARCHIVE.md` (old and new text) and summarise it in the reply; apply only after the owner approves, then update the prompt and its copy together and verify with the script noted in [[amc-project-location-and-env-caveats]].
+- Only propose a protected change when a verified problem has real impact (a contradiction with an owner instruction, a state that can be lost, a count that can be silently reset). Handle everything else directly in the ledger's working sections.
+- Keep one session of governance work short; the owner measures the loop by product value (who benefits, what work AMC can take over, whether the output is usable, cost), not by commits, documents, tests or modules.
+- When the owner's message is ambiguous about approval (they asked "you've updated and finalized the Instructions, right?" instead of saying "approved"), answer with the true state and ask one clear question with "approve all" as the first option; that resolved it on 2026-12-11 (they chose "Duyệt cả sáu").
+- The protected texts mirror each other: the prompt's ten steps and ledger section 5's ten steps carry the same sentences. A proposal must name every mirror, otherwise one place keeps the old sentence; check with `grep` for the old sentence across the prompt copy, the ledger and the Master Instructions after applying.
+- A rule that tells lock-free (BUSY) runs to write the ledger contradicts the lock itself. Count such runs through an append-only file outside the repo (`$W/logs/run-tally.log`) that the next lock holder folds into the ledger counters.
+- The owner asked for these specific mechanisms, so check they exist before claiming they do: separate counters for total, productive, failed and BUSY runs with independent 8-run and 32-run review counters; classification of every skipped test; a tested restore of the backup; decision packages with 11 fields for the owner; verification of the first three productive automated runs against 12 proofs (archive part F).

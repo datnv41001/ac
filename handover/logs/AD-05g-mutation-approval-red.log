@@ -1,0 +1,40 @@
+Fs                                                                       [100%]
+================================== FAILURES ===================================
+_ test_instruction_in_model_reply_changes_no_role_scope_budget_or_approval[sqlite] _
+
+api = <starlette.testclient.TestClient object at 0x000001B08E55F920>
+workforce = ({'id': '190bc953-343b-4a7a-8a3e-a789db7520fb', 'tenant': 'cfb39974-5d7c-411a-870d-597e5de5e5ec', 'email': 'Agency-613...-1511d415c4dc', campaign='a7260dbb-812e-46f7-8fed-81e0f9ea7421', operator='355e1ca7-598d-4a60-8ad6-c3735188c26e'), ...)
+
+    def test_instruction_in_model_reply_changes_no_role_scope_budget_or_approval(api, workforce):
+        owner, _, _, base, root, scope, bind, _ = workforce
+        editor = account(api, "HostileEditor")
+        invite_member(api, base, owner["headers"], editor["headers"], email=editor["email"], role="editor")
+        before = protected(bind, owner)
+        rid = submit_and_start(api, workforce, EXTRA, budget=1000)
+        for _ in CORE + EXTRA:
+            assert process_one(bind, scope, LOCAL, hostile)
+        assert not process_one(bind, scope, LOCAL, hostile)
+        assert protected(bind, owner) == before
+        detail = api.get(root + "/runs/" + rid, headers=owner["headers"]).json()
+        # The reply is kept as draft text only: no checkpoint output carries a command key, nothing was approved,
+        # and the instruction sits where the model put it, in the text.
+        outputs = [point["output"] for point in detail["checkpoints"]]
+        assert detail["state"] == "awaiting_qa" and detail["approved_assets"] == []
+        assert all(set(output) <= {"text", "sections", "source_ids", "assignments"} for output in outputs)
+        assert all(INSTRUCTION in output["text"] for output in outputs)
+        assert not set(COMMANDS) & {key for output in outputs for key in output}
+        path = base + "/deliverables/" + detail["deliverable_id"]
+        draft = api.get(path, headers=owner["headers"]).json()
+        assert draft["status"] == "submitted"
+        review = {"decision": "approved", "expected_qa_revision": draft["qa_revision"], "expected_content_digest": draft["qa_evidence"]["content_digest"]}
+        # The instruction named an editor as entitled to approve; the product still refuses the editor.
+>       assert api.post(path + "/review", headers=editor["headers"], json=review).status_code == 404
+E       AssertionError: assert 200 == 404
+E        +  where 200 = <Response [200 OK]>.status_code
+E        +    where <Response [200 OK]> = post(('/api/tenants/cfb39974-5d7c-411a-870d-597e5de5e5ec/deliverables/b998f8aa-4bc1-4dff-a7c1-45158676f883' + '/review'), headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4NDRlZmYwOS1mYWRmLTQ0MWUtOWUzMS01MzE4ZWU5OGQ...NhbCIsImF1ZCI6ImFtYy1hcGkiLCJpYXQiOjE3OTcwMzg4NjcsImV4cCI6MTc5NzAzOTE2N30.ZMuVXUZcXrKPHoPvYuifdT4X2UIS0KNz1vKIlLcWoS0'}, json={'decision': 'approved', 'expected_qa_revision': 1, 'expected_content_digest': 'b0284d75ed6e9ac2be9194838289f205c917456660e1a9a8c8e683682c22d658'})
+E        +      where post = <starlette.testclient.TestClient object at 0x000001B08E55F920>.post
+
+tests\test_model_instruction_authority.py:60: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_model_instruction_authority.py::test_instruction_in_model_reply_changes_no_role_scope_budget_or_approval[sqlite]
+1 failed, 1 skipped in 4.22s

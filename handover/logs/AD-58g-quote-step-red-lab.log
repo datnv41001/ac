@@ -1,0 +1,7 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+tests\test_quotes.py:322: in test_only_this_tenant_and_this_client_see_change_send_or_order_a_quote
+    assert raw(bind, "UPDATE quotes SET state='draft', updated_at=now() WHERE id=:quote", editor, owner["tenant"], mine["id"], mine["digest"], editor["id"]) == "42501"
+E   assert None == '42501'
+=========================== short test summary info ===========================
+1 failed, 13 deselected in 5.57s

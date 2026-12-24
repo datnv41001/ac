@@ -1,0 +1,16 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_________________________________ test_probe __________________________________
+..\tmp\probe_mutate.py:92: in test_probe
+    _test(**values)
+tests\test_registry.py:351: in test_a_foreign_source_in_a_registry_bound_reply_is_refused
+    assert outcomes[-1] == "invalid_source" and refused["state"] in ("queued", "failed"), (sorted(refused), refused["journal"][-1])
+E   AssertionError: (['approved_assets', 'budget_microusd', 'checkpoints', 'deliverable_id', 'graph', 'id', ...], {'attempt_id': 'ff838793-8cc2-4cda-b6af-3936db2692fb', 'node_id': 'n01', 'plan_revision': 1, 'skill': 'content', ...})
+E   assert ('invalid_output' == 'invalid_source'
+E     
+E     - invalid_source
+E     + invalid_output)
+=========================== short test summary info ===========================
+FAILED ::test_probe - AssertionError: (['approved_assets', 'budget_microusd',...
+1 failed in 8.86s
+pytest exit=1

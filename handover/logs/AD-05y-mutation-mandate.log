@@ -1,0 +1,46 @@
+.sFs.s                                                                   [100%]
+================================== FAILURES ===================================
+_ test_unit_approval_cannot_use_a_proposal_or_a_qualification_of_another_tenant[sqlite] _
+
+api = <starlette.testclient.TestClient object at 0x0000015FD417B8F0>
+
+    def test_unit_approval_cannot_use_a_proposal_or_a_qualification_of_another_tenant(api):
+        owner, s, staged = staged_unit_correction(api)
+        reviewer, path, marketing = s["commercial_reviewer"], s["path"], s["marketing"]
+        _, far_scope, _ = staged_unit_correction(api)
+        far = accepted(api.get(far_scope["marketing"] + "/clarifications", headers=far_scope["commercial_reviewer"]["headers"]))["items"][0]["proposal"]
+        far_mandate = far_scope["mandates"]["unclassified"]
+        assert far_mandate != s["mandates"]["unclassified"]
+    
+        def pending():
+            return accepted(api.get(marketing + "/clarifications", headers=reviewer["headers"]))["items"][0]["proposal"]
+    
+        def states():
+            return [accepted(api.get(path + "/revisions/" + staged[kind], headers=owner["headers"]))["state"] for kind in STAGED]
+    
+        def saved():
+            return accepted(api.get(marketing + "/clarifications", headers=owner["headers"], params={"workspace_brief_id": s["params"]["workspace_brief_id"]}))["items"]
+    
+        def decide(key, **changes):
+            return api.post(marketing + "/clarifications/approve", headers=reviewer["headers"], json=dict(key=key, proposal=current["id"], qualification_revision=current["qualifications"][0], reason="Đối chiếu đơn vị.") | changes)
+    
+        def event(qualification_revision):
+            claim = accepted(api.get(path + "/revisions/" + staged["claim"], headers=owner["headers"]))
+            return call(api, reviewer, path, f"/revisions/{staged['claim']}/events", state="approved", expected_digest=claim["digest"], expected_sequence=0, reason="Đối chiếu đơn vị.", qualification_revision=qualification_revision)
+    
+        current = pending()
+        assert (current["claim"], current["state"], states()) == (staged["claim"], "draft", ["draft"] * 4)
+        assert [item["status"] for item in saved()] == ["draft"]
+        key = uuid4().hex
+        assert (decide(key, proposal=far["id"]).status_code, decide(key, proposal=far["id"]).status_code) == (404, 404)
+        key = uuid4().hex
+>       assert (decide(key, qualification_revision=far_mandate).status_code, decide(key, qualification_revision=far_mandate).status_code) == (404, 404)
+E       assert (409, 409) == (404, 404)
+E         
+E         At index 0 diff: 409 != 404
+E         Use -v to get more diff
+
+tests\test_workspace_identifier_scope.py:81: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_workspace_identifier_scope.py::test_unit_approval_cannot_use_a_proposal_or_a_qualification_of_another_tenant[sqlite]
+1 failed, 2 passed, 3 skipped in 5.64s

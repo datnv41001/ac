@@ -1,0 +1,12 @@
+tree f563d75 uncommitted=7 | SQLite, AMC_TEST_PG unset, fee amount in digits, started 15:42:27
+.s.s.s.s.s.s.s.s.s.sFs.s.ss.s.s.ss                                       [100%]
+================================== FAILURES ===================================
+_ test_only_this_tenant_and_this_client_see_or_change_agreements_and_the_database_keeps_the_rules[sqlite] _
+tests\test_influence_execution.py:1100: in test_only_this_tenant_and_this_client_see_or_change_agreements_and_the_database_keeps_the_rules
+    assert api.get(url, headers=alice["headers"]).json()["approval"] is None
+E   AssertionError: assert {'state': 'approved', 'by': '6ac87388-a91c-488a-a523-b37b32b31a7d', 'at': '2026-12-14T08:43:01.555805+00:00'} is None
+=========================== short test summary info ===========================
+FAILED tests/test_influence_execution.py::test_only_this_tenant_and_this_client_see_or_change_agreements_and_the_database_keeps_the_rules[sqlite]
+1 failed, 15 passed, 18 skipped in 42.63s
+pytest exit=1
+ended 15:43:14

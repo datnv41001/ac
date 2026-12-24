@@ -1,0 +1,320 @@
+tree e001641 uncommitted=0
+started 2026-12-13 21:21:11
+.........ssssssssssssss............................................s.s.s [  6%]
+s.s.s.s.s..s.s.s....ssss..ss.s.......s.s.s.s.ss.ssss.................... [ 12%]
+ssssssssssssssssssss..ss..............s.s.....s...s.s..ssssssssssssssss. [ 19%]
+...............s..............s.s.s..s......s..s.s.s.ss...s.s.ss.s.s.s.s [ 25%]
+.ssss.s..s.s.s.ss.s.s.ss....s.....sss...ss.....s.s...ss.s..s............ [ 31%]
+.....s.s.sss.s.s.sssssssssssssss..................ssssss.s..ss....ssss.s [ 38%]
+..s.ss....s...s....s.s.s..s..s...s.s.s.ssssss.s.s.s.s.s.s.s.s.s.s.s...ss [ 44%]
+s.s.s.s.s.sss.s...sss...sss.ss.s......s.s.s.s.s.........ss.............. [ 50%]
+..............s.......sssssssss....s.sss.s...s.sssssssssssssssssssssssss [ 57%]
+sss.ssss..ss.......s...................sss.s............ssssss..s.s.s.ss [ 63%]
+sssss....ssss............ssssssss.s.sss.s.ss.s.s.s.ss.sss.ss.s.ss....... [ 70%]
+...s..s..s........................sssss................ssss..ss.ssss.s.. [ 76%]
+.................s...sssssssss.............sssssssssssssss.............. [ 82%]
+......................ssssss............................................ [ 89%]
+..............s..s.s.ss.sssss.s.s.ssssssssss.ss.sssssss................. [ 95%]
+..........................s.s [ 98%]
+.ss..ss.s..s.s.s.s.s.s                                                   [100%]
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_adapter_fingerprint.py:102: requires PostgreSQL
+SKIPPED [11] tests\test_adapter_rollout.py:44: requires PostgreSQL
+SKIPPED [1] tests\test_adapter_rollout.py:86: requires PostgreSQL
+SKIPPED [1] tests\test_adapter_rollout.py:116: requires PostgreSQL
+SKIPPED [1] tests\test_billing.py:165: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing.py:248: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing.py:392: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing.py:439: Real version table and startup check required
+SKIPPED [1] tests\test_body_identifier_grants.py:27: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_body_identifier_grants.py:43: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_body_identifier_grants.py:53: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_body_identifier_grants.py:67: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_body_identifier_misc.py:9: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_body_identifier_misc.py:30: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_body_identifier_misc.py:46: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [4] tests\test_body_identifier_scope.py:39: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_brief_knowledge.py:8: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_business_authority_paths.py:25: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_business_desk_identifier_scope.py:29: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_business_knowledge.py:9: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_business_knowledge_legacy.py:7: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_business_knowledge_legacy.py:31: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_business_workspace.py:42: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_business_workspace.py:85: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_business_workspace.py:112: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_c3_authority.py:25: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [3] tests\test_c3_authority.py:117: PostgreSQL registry
+SKIPPED [20] tests\test_c3_clarification.py:29: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [2] tests\test_c3_clarification.py:119: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_c3_clarification.py:176: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_c3_clarification.py:204: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_c3_content_gate.py:258: PostgreSQL registry
+SKIPPED [1] tests\test_c3_fact_order.py:18: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_c3_fact_order.py:30: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [2] tests\test_c3_internal_worker.py:80: PostgreSQL registry
+SKIPPED [1] tests\test_c3_operational_guards.py:21: PostgreSQL registry
+SKIPPED [3] tests\test_c3_operational_guards.py:75: PostgreSQL registry
+SKIPPED [1] tests\test_c3_operational_guards.py:135: PostgreSQL registry
+SKIPPED [3] tests\test_c3_operational_guards.py:169: PostgreSQL registry
+SKIPPED [6] tests\test_c3_races.py:24: PostgreSQL registry
+SKIPPED [1] tests\test_c3_skill_library.py:177: PostgreSQL publisher
+SKIPPED [1] tests\test_c3_task_intent.py:13: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_c3_task_intent.py:57: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_campaign_appointments.py:28: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_campaign_commission.py:9: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_campaign_operations.py:52: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_campaign_operations.py:199: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_campaign_planner.py:8: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_campaign_planner.py:70: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_campaign_role_desk.py:32: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_campaign_unit_ownership.py:20: PostgreSQL registry
+SKIPPED [1] tests\test_channel_editions.py:158: PostgreSQL registry
+SKIPPED [1] tests\test_claim_desk.py:59: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_claim_desk.py:101: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_claim_desk.py:137: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_clarification_proposal_scope.py:25: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_client_decision_scope.py:57: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_client_isolation.py:11: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_client_isolation.py:33: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_client_isolation.py:50: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_client_isolation.py:65: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_client_isolation.py:93: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_client_isolation.py:108: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_client_reviewer_other_approvals.py:19: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_commercial.py:78: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_commercial.py:131: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_commercial.py:222: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_commercial.py:293: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_commercial.py:326: Real version table and startup check required
+SKIPPED [1] tests\test_company_objectives.py:38: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_company_objectives.py:98: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_company_objectives.py:118: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_company_objectives.py:143: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_company_operations.py:28: requires PostgreSQL
+SKIPPED [2] tests\test_content_handoff_admission.py:59: Requires isolated PostgreSQL dispatcher and scoped sessions
+SKIPPED [1] tests\test_content_handoff_admission.py:191: Requires isolated PostgreSQL dispatcher and scoped sessions
+SKIPPED [2] tests\test_content_pack_outputs.py:26: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_cross_tenant_resource_sweep.py:29: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_cross_tenant_resource_sweep.py:77: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [2] tests\test_customer_assets_postgres.py:23: PostgreSQL registry
+SKIPPED [1] tests\test_delivery.py:1: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_department_dispatch_integration.py:24: PostgreSQL registry
+SKIPPED [1] tests\test_device_sessions.py:49: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_device_sessions.py:72: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_device_sessions.py:83: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [2] tests\test_device_sessions.py:101: requires disposable PostgreSQL
+SKIPPED [1] tests\test_device_sessions.py:125: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_device_sessions.py:137: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_device_sessions.py:160: requires disposable PostgreSQL
+SKIPPED [1] tests\test_device_sessions.py:183: requires disposable PostgreSQL
+SKIPPED [2] tests\test_device_sessions.py:223: requires disposable PostgreSQL
+SKIPPED [2] tests\test_diamond.py:65: requires PostgreSQL
+SKIPPED [1] tests\test_diamond.py:100: requires PostgreSQL
+SKIPPED [1] tests\test_diamond.py:117: requires PostgreSQL
+SKIPPED [2] tests\test_diamond.py:139: requires PostgreSQL
+SKIPPED [1] tests\test_diamond.py:162: requires PostgreSQL
+SKIPPED [1] tests\test_diamond.py:197: requires PostgreSQL
+SKIPPED [1] tests\test_diamond.py:214: requires PostgreSQL
+SKIPPED [1] tests\test_dynamic_execution.py:38: requires PostgreSQL
+SKIPPED [1] tests\test_dynamic_execution.py:51: requires PostgreSQL
+SKIPPED [6] tests\test_error_response_hygiene.py:80: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_error_response_hygiene.py:114: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [2] tests\test_error_response_hygiene.py:131: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [4] tests\test_error_response_hygiene.py:144: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_error_response_hygiene.py:160: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_error_response_hygiene.py:180: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_evidence_statement_scope.py:24: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_evidence_statement_scope.py:52: Requires authorized synthetic PostgreSQL roles
+SKIPPED [1] tests\test_guide_dispatcher_restart.py:61: Requires a disposable PostgreSQL database
+SKIPPED [1] tests\test_handoff_recipient_scope.py:14: Requires authorized synthetic PostgreSQL roles
+SKIPPED [1] tests\test_identity_quota.py:34: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_identity_quota.py:65: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_identity_quota.py:81: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_identity_quota.py:117: Requires a disposable PostgreSQL runtime
+SKIPPED [1] tests\test_identity_quota.py:179: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_identity_quota.py:238: Requires disposable PostgreSQL
+SKIPPED [1] tests\test_influence.py:106: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_influence.py:186: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_influence.py:363: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_influence.py:421: Real version table and startup check required
+SKIPPED [4] tests\test_knowledge_authority_race.py:17: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_knowledge_authorize_identifier_scope.py:33: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_knowledge_authorize_identifier_scope.py:53: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_knowledge_authorize_scope.py:19: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_knowledge_commerce_conditions.py:14: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_knowledge_commerce_conditions.py:91: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_knowledge_commerce_conditions.py:105: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_knowledge_commerce_conditions.py:115: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_knowledge_commercial.py:15: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_knowledge_commercial.py:99: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_knowledge_commercial.py:130: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_knowledge_commercial.py:147: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [3] tests\test_knowledge_conflicting_authority.py:38: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_knowledge_identifier_scope.py:34: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_knowledge_identifier_scope.py:67: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_knowledge_identifier_scope.py:93: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_knowledge_identifier_scope.py:121: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_knowledge_permissions.py:19: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_knowledge_permissions.py:54: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_knowledge_permissions.py:82: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_knowledge_permissions.py:113: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [3] tests\test_knowledge_scope_aliases.py:10: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [3] tests\test_knowledge_scope_aliases.py:41: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_knowledge_target.py:18: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_knowledge_validity.py:11: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_knowledge_validity.py:39: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_marketing_catalog.py:35: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_marketing_catalog.py:87: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_marketing_catalog.py:139: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_marketing_selection_scope.py:25: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_marketing_selection_scope.py:43: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [2] tests\test_measurement_integrity.py:123: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_model_instruction_authority.py:37: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [2] tests\test_node_leases.py:48: requires PostgreSQL
+SKIPPED [1] tests\test_node_leases.py:66: requires PostgreSQL
+SKIPPED [3] tests\test_node_leases.py:102: requires PostgreSQL
+SKIPPED [1] tests\test_node_leases.py:136: requires PostgreSQL
+SKIPPED [1] tests\test_node_leases.py:157: requires PostgreSQL
+SKIPPED [1] tests\test_node_leases.py:182: requires PostgreSQL
+SKIPPED [1] tests\test_onboarding.py:39: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_onboarding.py:58: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_onboarding.py:100: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_onboarding.py:119: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_onboarding.py:141: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_optimization_scope.py:117: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_plan_manifest_scope.py:28: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_pool_dispatch.py:11: requires disposable PostgreSQL
+SKIPPED [1] tests\test_pool_dispatch.py:28: requires disposable PostgreSQL
+SKIPPED [1] tests\test_pool_dispatch.py:52: requires disposable PostgreSQL
+SKIPPED [1] tests\test_pool_dispatch.py:86: requires disposable PostgreSQL
+SKIPPED [1] tests\test_pool_dispatch.py:115: requires disposable PostgreSQL
+SKIPPED [1] tests\test_pool_dispatch.py:128: requires disposable PostgreSQL
+SKIPPED [1] tests\test_pool_dispatch.py:144: requires disposable PostgreSQL
+SKIPPED [1] tests\test_pool_dispatch.py:206: requires disposable PostgreSQL
+SKIPPED [1] tests\test_pool_dispatch.py:215: requires disposable PostgreSQL
+SKIPPED [1] tests\test_pool_dispatch.py:227: requires disposable PostgreSQL
+SKIPPED [1] tests\test_pool_dispatch.py:241: requires disposable PostgreSQL
+SKIPPED [1] tests\test_pool_dispatch.py:265: requires disposable PostgreSQL
+SKIPPED [1] tests\test_pool_dispatch.py:278: requires disposable PostgreSQL
+SKIPPED [1] tests\test_product_guide_authority.py:48: Real scoped PostgreSQL dispatcher required
+SKIPPED [4] tests\test_product_guide_fence.py:43: Real pool lease and scope locks required
+SKIPPED [6] tests\test_product_guide_mailbox.py:101: Requires separate real worker and Knowledge transactions
+SKIPPED [2] tests\test_product_guide_order_qa.py:32: PostgreSQL registry
+SKIPPED [1] tests\test_product_guide_order_qa.py:126: PostgreSQL registry
+SKIPPED [1] tests\test_product_guide_production.py:56: PostgreSQL registry
+SKIPPED [1] tests\test_product_guide_production.py:66: PostgreSQL registry
+SKIPPED [1] tests\test_product_guide_rollback.py:27: Real reader edition and row policies required
+SKIPPED [1] tests\test_product_guide_rollback.py:78: Real reader edition and row policies required
+SKIPPED [1] tests\test_product_guide_runtime.py:80: Real campaign registry and PostgreSQL grants required
+SKIPPED [1] tests\test_product_guide_runtime.py:108: Real agency registry and PostgreSQL grants required
+SKIPPED [1] tests\test_product_guide_studio.py:16: PostgreSQL registry
+SKIPPED [2] tests\test_production_studios.py:283: PostgreSQL registry
+SKIPPED [1] tests\test_production_studios.py:323: PostgreSQL registry
+SKIPPED [1] tests\test_projection_approval.py:8: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [4] tests\test_recipient_lifecycle.py:22: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_recipient_lifecycle.py:63: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_recipient_lifecycle.py:97: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_recipient_lifecycle.py:140: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_recipients.py:4: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_recipients.py:59: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_registry.py:31: PostgreSQL registry
+SKIPPED [1] tests\test_registry.py:81: PostgreSQL registry
+SKIPPED [1] tests\test_registry.py:127: PostgreSQL registry
+SKIPPED [4] tests\test_registry.py:151: PostgreSQL registry
+SKIPPED [1] tests\test_registry.py:245: PostgreSQL registry
+SKIPPED [1] tests\test_registry.py:324: PostgreSQL registry
+SKIPPED [1] tests\test_registry.py:345: PostgreSQL registry
+SKIPPED [1] tests\test_registry.py:386: PostgreSQL registry
+SKIPPED [2] tests\test_research_instruction.py:69: Requires authorized synthetic PostgreSQL roles
+SKIPPED [1] tests\test_research_instruction.py:122: Requires authorized synthetic PostgreSQL roles
+SKIPPED [2] tests\test_research_instruction.py:144: Requires authorized synthetic PostgreSQL roles
+SKIPPED [1] tests\test_research_instruction.py:166: Requires authorized synthetic PostgreSQL roles
+SKIPPED [2] tests\test_research_instruction.py:196: Requires authorized synthetic PostgreSQL roles
+SKIPPED [1] tests\test_research_page_injection_authority.py:73: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_research_strategy.py:45: PostgreSQL registry
+SKIPPED [1] tests\test_research_strategy.py:103: PostgreSQL registry
+SKIPPED [1] tests\test_review_lifecycle.py:57: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_review_lifecycle.py:69: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_review_lifecycle.py:105: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_review_lifecycle.py:123: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_review_lifecycle.py:148: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_review_lifecycle.py:159: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_review_lifecycle.py:178: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_review_lifecycle.py:194: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_review_lifecycle.py:247: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_review_plan_context.py:21: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_review_plan_context_policy.py:102: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_review_plan_context_policy.py:127: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_reviewer_qualification_scope.py:22: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_reviewer_qualification_scope.py:46: Requires authorized synthetic PostgreSQL roles
+SKIPPED [1] tests\test_revision_evidence.py:13: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_revision_evidence.py:49: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_revision_evidence.py:95: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_revision_evidence.py:162: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_revision_evidence.py:233: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_rfq_desk_authority.py:195: PostgreSQL registry
+SKIPPED [5] tests\test_rfq_material_units.py:20: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_role_qa_rollout.py:44: requires PostgreSQL
+SKIPPED [3] tests\test_role_qa_rollout.py:142: requires PostgreSQL
+SKIPPED [2] tests\test_rs02_contract_alignment.py:30: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_rs02_contract_alignment.py:67: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_rs02_contract_alignment.py:78: Requires disposable PostgreSQL roles
+SKIPPED [1] tests\test_rs02_contract_alignment.py:106: Requires disposable PostgreSQL roles
+SKIPPED [1] tests\test_sales_journey_reliability.py:428: PostgreSQL registry
+SKIPPED [1] tests\test_sandbox_command_scope.py:37: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_storyboard_brief.py:28: PostgreSQL registry
+SKIPPED [3] tests\test_storyboard_brief.py:111: PostgreSQL registry
+SKIPPED [2] tests\test_storyboard_distribution.py:91: PostgreSQL registry
+SKIPPED [1] tests\test_storyboard_distribution.py:255: PostgreSQL registry
+SKIPPED [1] tests\test_storyboard_distribution.py:289: PostgreSQL registry
+SKIPPED [1] tests\test_storyboard_distribution.py:320: PostgreSQL registry
+SKIPPED [1] tests\test_storyboard_editions.py:26: PostgreSQL registry
+SKIPPED [1] tests\test_storyboard_runtime_compatibility.py:46: PostgreSQL registry
+SKIPPED [12] tests\test_storyboard_semantics.py:51: PostgreSQL registry
+SKIPPED [2] tests\test_storyboard_semantics.py:115: PostgreSQL registry
+SKIPPED [1] tests\test_strategy_runtime_handoff.py:87: Requires disposable authentic PostgreSQL roles
+SKIPPED [1] tests\test_strategy_runtime_handoff.py:202: Requires disposable authentic PostgreSQL roles
+SKIPPED [1] tests\test_strategy_runtime_handoff.py:255: Requires disposable authentic PostgreSQL roles
+SKIPPED [1] tests\test_strategy_runtime_handoff.py:272: Requires disposable authentic PostgreSQL roles
+SKIPPED [1] tests\test_strategy_runtime_handoff.py:309: Requires disposable authentic PostgreSQL roles
+SKIPPED [1] tests\test_strategy_runtime_handoff.py:335: Requires disposable authentic PostgreSQL roles
+SKIPPED [1] tests\test_studio_postgres.py:93: PostgreSQL registry
+SKIPPED [1] tests\test_support_desk.py:94: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_support_desk.py:170: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_support_desk.py:251: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_support_desk.py:293: Real version table and startup check required
+SKIPPED [3] tests\test_verified_identity.py:55: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [2] tests\test_verified_identity.py:86: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_verified_identity.py:125: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_verified_identity.py:146: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_verified_identity.py:154: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_verified_identity.py:168: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_verified_identity.py:181: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [2] tests\test_verified_identity.py:208: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_verified_identity.py:256: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_verified_identity.py:274: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [3] tests\test_video_storyboard.py:131: PostgreSQL registry
+SKIPPED [1] tests\test_video_storyboard.py:254: PostgreSQL registry
+SKIPPED [1] tests\test_video_storyboard.py:272: PostgreSQL registry
+SKIPPED [1] tests\test_vocabulary_identifier_scope.py:16: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_wait_diagnostics.py:10: PostgreSQL registry
+SKIPPED [1] tests\test_wait_diagnostics.py:47: PostgreSQL registry
+SKIPPED [1] tests\test_wait_diagnostics.py:108: PostgreSQL registry
+SKIPPED [1] tests\test_wait_diagnostics.py:144: PostgreSQL registry
+SKIPPED [2] tests\test_wf03_budget.py:22: PostgreSQL registry
+SKIPPED [1] tests\test_workforce.py:67: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_workforce.py:169: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_workforce.py:194: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_workforce.py:203: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [2] tests\test_workforce.py:230: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_workforce.py:261: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_workforce.py:287: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_workforce_identifier_scope.py:16: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_workspace_brief_scope.py:8: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_workspace_identifier_scope.py:32: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_workspace_identifier_scope.py:51: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_workspace_identifier_scope.py:94: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+711 passed, 420 skipped, 43 subtests passed in 489.54s (0:08:09)
+pytest exit=0
+ended 2026-12-13 21:29:36

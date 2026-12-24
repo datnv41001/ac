@@ -1,0 +1,10 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_staff_write_and_the_client_approves_each_item_before_the_handover_through_the_page[sqlite] _
+tests\browser_influence.py:159: in test_staff_write_and_the_client_approves_each_item_before_the_handover_through_the_page
+    assert [block.get_attribute("data-kind") for block in card.locator(".influence-item")] == ["claim", "image", "statement"]
+                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'Locator' object is not iterable
+=========================== short test summary info ===========================
+FAILED tests/browser_influence.py::test_staff_write_and_the_client_approves_each_item_before_the_handover_through_the_page[sqlite]
+1 failed in 5.97s

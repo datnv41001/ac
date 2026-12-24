@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\migrations\apply.py", line 306, in <module>
+    migrate(os.environ["AMC_MIGRATION_DSN"], os.getenv("AMC_RUNTIME_PASSWORD"))
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\migrations\apply.py", line 75, in migrate
+    raise ValueError("Unknown schema version; use its matching application revision")
+ValueError: Unknown schema version; use its matching application revision
+Command failed: C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-MAIN-RUNTIME-QUAL\python\python.exe migrations/apply.py
+None
+> migrations/apply.py

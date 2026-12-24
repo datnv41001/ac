@@ -1,0 +1,36 @@
+POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/clarifications/propose
+    models: Selection, Proposal
+    ids: workspace_brief_id | required: workspace_brief_id
+POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/sandbox/commands
+    models: Schedule, DecideAction, Execute, SessionEvent, RFQ, CompleteRFQ, Sales, Labor, UnitReceipt, CostClose, ReconcileCost, Optimization, Appointment, Appoi
+    ids: action_id, appointment_id, assignee_id, deliverable_id, package_id, plan_id, product_id, proposal_id, request_id, review_id, rfq_id, session_id | required: action_id, appointment_id, deliverable_id, package_id, plan_id, product_id, proposal_id, request_id, review_id, rfq_id, session_id
+POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/business-desk/grants
+    models: Grant
+    ids:  | required: -
+POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/business-desk/{role}/decisions
+    models: Sales, Consultation, AppointmentDecision, Feedback
+    ids: appointment_id, assignee_id, entity_id, plan_id, request_id, rfq_id | required: appointment_id, entity_id, plan_id, request_id, rfq_id
+POST /api/tenants/{tenant_id}/deliverables/{did}/studio/production
+    models: Prepare
+    ids:  | required: -
+POST /api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/approve
+    models: Verdict
+    ids:  | required: -
+POST /api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/visits
+    models: Visit
+    ids: request_id | required: request_id
+POST /api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/submissions
+    models: ContractSubmit, Submit
+    ids: request_id, visit_id | required: request_id, visit_id
+POST /api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/storyboard-distributions
+    models: Commission
+    ids: expected_run_id, request_id, storyboard_document_id | required: expected_run_id, request_id, storyboard_document_id
+POST /api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/storyboard-distributions/{ident}/approve
+    models: Verdict
+    ids:  | required: -
+POST /api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/storyboard-distributions/{ident}/visits
+    models: Visit
+    ids: request_id | required: request_id
+POST /api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/storyboard-distributions/{ident}/submissions
+    models: ContractSubmit
+    ids: request_id, visit_id | required: request_id, visit_id

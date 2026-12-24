@@ -1,0 +1,16 @@
+
+=== Lượt 35 · AD-05: phép thử nhóm hai của dòng 3, hai trong bốn thao tác — mã câu của tài liệu khác trong thân yêu cầu không nhận quyết định ở hai route quyết định theo bằng chứng (resolutions trả 409 với mã không khớp và với mã thật của tenant khác; research-instructions trả 409 với mã thật của tenant khác; không ghi gì ở cả hai tài liệu; đối chứng đạt) — đạt trên SQLite và PostgreSQL lab, đỏ ở đột biến đúng ở dòng từ chối; hai route chuyển giao content của studio chuyển sang lượt kế
+xác nhận lúc 2026-12-12 11:23:57
+git rev-parse HEAD: 53174a5e320a3e8a196c966957cb63f6ca25b206
+backup/HEAD.txt:    53174a5e320a3e8a196c966957cb63f6ca25b206
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 53174a5e320a3e8a196c966957cb63f6ca25b206
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T10:51:36 age=32 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 10:51 đến 11:23: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này). Nhóm hai của dòng 3, hai trong bốn thao tác. Phép thử trong `tests/test_evidence_statement_scope.py`: mã đúng định dạng nhưng không phải câu của tài liệu nào ở tenant này nhận 409 ở route `resolutions` và không ghi quyết định nào; mã câu thật của tenant khác nêu dưới tài liệu của tenant này nhận 409 ở cả `resolutions` và `research-instructions`, không ghi gì ở cả hai tài liệu. Từ chối nằm ở bước tra câu theo mã trong báo cáo của chính tài liệu. Mã hiện tại giữ đúng trên đường đã thử. Phép thử có sẵn của `research-instructions` chạy lại trên lab: 20 đạt. Đột biến «mã không khớp rơi về câu chưa giải quyết bất kỳ» làm đỏ đúng ở dòng từ chối (200 thay cho 409) ở cả hai nhánh; đột biến đổi `==` thành `!=` chỉ làm đỏ ở dòng đối chứng. Đã hoàn nguyên. Hai route chuyển giao content của nhóm chưa làm trong lượt này, chuyển sang lượt kế. Dòng «Kế tiếp» của mục 0 được sửa: còn ghi 11 thao tác của dòng 3 trong khi dòng AD-05 ghi 9. Trường 10 của phiếu có ghi chú sửa: lượt 10:49 ghi «mười ba thao tác» đã đạt, đúng là mười bốn. Bộ mặc định trên cây `5ab7aef`: 1033 thu thập, 665 đạt, 368 bỏ qua, 0 lỗi, 43 subtest đạt (604,97 s); nhánh PostgreSQL lab của tệp mới: 2 đạt (61,42 s)
+nhả khóa lúc 11:23:59 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

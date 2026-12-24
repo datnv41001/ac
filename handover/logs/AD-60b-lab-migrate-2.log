@@ -1,0 +1,15 @@
+AMC schema version 27 ready
+AMC schema version 27 ready
+AMC schema version 27 ready
+AMC schema version 27 ready
+AMC schema version 27 ready
+AMC schema version 27 ready
+AMC schema version 27 ready
+> migrations/apply.py
+> migrations/apply.py --publish-registry catalog/research-strategy-v1.json
+> migrations/apply.py --publish-registry catalog/research-strategy-v2.json
+> migrations/apply.py --publish-registry catalog/landing-seo-v5.json
+> migrations/apply.py --publish-registry catalog/landing-seo-v6.json
+> migrations/apply.py --publish-registry catalog/video-storyboard-v1.json
+> migrations/apply.py --publish-registry catalog/video-storyboard-v2.json
+Migrations and releases are current.

@@ -1,0 +1,13 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_insert_policy_accepts_the_block_of_the_commission_of_a_run_of_this_document[postgres] _
+tests\test_review_plan_context_policy.py:146: in test_insert_policy_accepts_the_block_of_the_commission_of_a_run_of_this_document
+    assert [(name, state) for name, state, _ in refused] == [(name, "42501") for name, _ in near], refused
+E   AssertionError: [('another plan', '42501', '70ed6914-de5d-4e24-b76c-4fd1fc4fe9f3'), ('another revision', '42501', '8d62404f-07d9-4f7c-...'42501', 'b0e22bdc-82cf-4f49-8d8d-36db8dc4e966'), ('another horizon', '42501', 'd9287327-40de-4bad-8c05-f8eed56ca38a')]
+E   assert [('another pl...on', '42501')] == [('another pl...on', '42501')]
+E     
+E     At index 2 diff: ('another digest', None) != ('another digest', '42501')
+E     Use -v to get more diff
+=========================== short test summary info ===========================
+FAILED tests/test_review_plan_context_policy.py::test_insert_policy_accepts_the_block_of_the_commission_of_a_run_of_this_document[postgres]
+1 failed in 4.81s

@@ -1,0 +1,18 @@
+01:00:53
+--- diff lines
+diff-lines exit=0
+removed 54 | added 23
+same multiset of prefixes: False
+--- run guard
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\run_guard.py", line 36, in <module>
+    assert LEDGER in changed and ARCHIVE in changed and set(changed) <= {LEDGER, ARCHIVE, LESSONS, PACKAGES, MATRIX}, changed
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['docs/AMC-AUTO-DEV-ARCHIVE.md', 'docs/AMC-AUTO-DEV-LEDGER.md', 'docs/AMC-ROADMAP.md', 'docs/AMC-SECURITY-NEGATIVE-TEST-MATRIX.md']
+guard exit=1
+--- control characters
+docs/AMC-AUTO-DEV-LEDGER.md: lines 374, CR 373, control or format characters 0
+docs/AMC-AUTO-DEV-ARCHIVE.md: lines 1099, CR 1098, control or format characters 0
+docs/AMC-SECURITY-NEGATIVE-TEST-MATRIX.md: lines 236, CR 235, control or format characters 0
+docs/AMC-ROADMAP.md: lines 147, CR 146, control or format characters 0
+docs/AMC-AUTO-DEV-LESSONS.md: lines 140, CR 139, control or format characters 0

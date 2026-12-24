@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r103.py", line 231, in <module>
+    OLDAT, OLDDAY, OLDTREE = ":".join(KHEAD.group(11, 12)), "/".join(KHEAD.group(13, 14, 15)), KHEAD.group(16)
+                                      ^^^^^^^^^^^^^^^^^^^
+IndexError: no such group

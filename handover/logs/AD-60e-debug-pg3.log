@@ -1,0 +1,6 @@
+memberships readable by the migration owner: [('client_viewer', '4ad81d06'), ('client_viewer', '819fa5fc'), ('editor', '1fca3806'), ('editor', '414a72b7'), ('owner', 'fc3161db')]
+as the owner, to the owner | version on record: 1 | membership of the new assignee read by the actor: owner
+   flush -> ACCEPTED
+as the owner, to the editor | version on record: 1 | membership of the new assignee read by the actor: editor
+   flush -> REFUSED 55000 | A change of an event task changes something
+as another editor, to the owner | version on record: 1 | membership of the new assignee read by the actor: None

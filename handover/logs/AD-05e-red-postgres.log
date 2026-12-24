@@ -1,0 +1,58 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+__________ test_bound_values_stay_out_of_database_error_text[sqlite] __________
+
+api = <starlette.testclient.TestClient object at 0x000001A4665D95E0>
+
+    def test_bound_values_stay_out_of_database_error_text(api):
+        """A failed statement must not carry its bound values in the exception text, which the server writes to its log."""
+        from sqlalchemy import text
+    
+        from app.database import engine
+    
+        if engine.dialect.name != "postgresql":
+            # The default suite must not open the file engine; the setting is what the error text depends on.
+            assert engine.hide_parameters is True
+            return
+        secret, note = "SYNTHETIC-SIGNING-KEY-" + uuid4().hex, "SYNTHETIC-NOTE-" + uuid4().hex
+        with pytest.raises(DBAPIError) as caught:
+            with engine.connect() as connection:
+                connection.execute(text("INSERT INTO synthetic_missing_table (secret, note) VALUES (:secret, :note)"), {"secret": secret, "note": note})
+>       assert secret not in str(caught.value) and note not in str(caught.value)
+E       AssertionError: assert ('SYNTHETIC-S...0654a238c616' not in '(psycopg.er...e/e/20/f405)'
+E         
+E         'SYNTHETIC-SIGNING-...47fbf9e0654a238c616' is contained here:
+E           secret': 'SYNTHETIC-SIGNING-KEY-3965015af382447fbf9e0654a238c616', 'note': 'SYNTHETIC-NOTE-2239afae53be4449ad6c731d11065ac1'}]
+E           (Background on this error at: https://sqlalche.me/e/20/f405))
+
+tests\test_error_response_hygiene.py:153: AssertionError
+_________ test_bound_values_stay_out_of_database_error_text[postgres] _________
+
+api = <httpx.Client object at 0x000001A466838CE0>
+
+    def test_bound_values_stay_out_of_database_error_text(api):
+        """A failed statement must not carry its bound values in the exception text, which the server writes to its log."""
+        from sqlalchemy import text
+    
+        from app.database import engine
+    
+        if engine.dialect.name != "postgresql":
+            # The default suite must not open the file engine; the setting is what the error text depends on.
+            assert engine.hide_parameters is True
+            return
+        secret, note = "SYNTHETIC-SIGNING-KEY-" + uuid4().hex, "SYNTHETIC-NOTE-" + uuid4().hex
+        with pytest.raises(DBAPIError) as caught:
+            with engine.connect() as connection:
+                connection.execute(text("INSERT INTO synthetic_missing_table (secret, note) VALUES (:secret, :note)"), {"secret": secret, "note": note})
+>       assert secret not in str(caught.value) and note not in str(caught.value)
+E       AssertionError: assert ('SYNTHETIC-S...7570be608cb3' not in '(psycopg.er...e/e/20/f405)'
+E         
+E         'SYNTHETIC-SIGNING-...d90b9cd7570be608cb3' is contained here:
+E           secret': 'SYNTHETIC-SIGNING-KEY-580fb18735ec4d90b9cd7570be608cb3', 'note': 'SYNTHETIC-NOTE-1f64a9c1acb54a13b1db2245bc781c69'}]
+E           (Background on this error at: https://sqlalche.me/e/20/f405))
+
+tests\test_error_response_hygiene.py:153: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_error_response_hygiene.py::test_bound_values_stay_out_of_database_error_text[sqlite]
+FAILED tests/test_error_response_hygiene.py::test_bound_values_stay_out_of_database_error_text[postgres]
+2 failed in 0.49s

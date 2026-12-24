@@ -1,0 +1,276 @@
+tree a00b0f6 uncommitted=10
+started 2026-12-13 11:41:31
+.F.F.............................                                        [100%]
+================================== FAILURES ===================================
+_ test_the_client_approves_rights_claims_and_statements_before_the_brief_is_handed_over[postgres] _
+tests\test_influence.py:121: in test_the_client_approves_rights_claims_and_statements_before_the_brief_is_handed_over
+    added = [create(api, mine + "/items", editor, {"kind": kind, "content": content}) for kind, content in sorted(texts.items())]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\agency_fixtures.py:72: in create
+    assert response.status_code == 201, (path, response.status_code, response.text)
+E   AssertionError: ('/api/tenants/ca242f66-9c1d-4db5-92fd-a9ed57490eb0/influence/briefs/c4593336-062c-431f-90f4-9639c77587c9/items', 500, 'Internal Server Error')
+E   assert 500 == 201
+E    +  where 500 = <Response [500 Internal Server Error]>.status_code
+---------------------------- Captured stderr call -----------------------------
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2000, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\default.py", line 964, in do_execute
+    cursor.execute(statement, parameters)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\psycopg\cursor.py", line 117, in execute
+    raise ex.with_traceback(None)
+psycopg.errors.StringDataRightTruncation: value too long for type character varying(8)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 422, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\applications.py", line 1224, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1916, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 3015, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1945, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1373, in handle
+    await effective_context.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 383, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\app\influence.py", line 202, in add_item
+    db.flush()
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4360, in flush
+    self._flush(objects)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4495, in _flush
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4456, in _flush
+    flush_context.execute()
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 465, in execute
+    rec.execute(self)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 641, in execute
+    util.preloaded.orm_persistence.save_obj(
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 94, in save_obj
+    _emit_insert_statements(
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 1049, in _emit_insert_statements
+    result = connection.execute(
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1464, in execute
+    return meth(
+           ^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 526, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1686, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1891, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2019, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2381, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2000, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\default.py", line 964, in do_execute
+    cursor.execute(statement, parameters)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\psycopg\cursor.py", line 117, in execute
+    raise ex.with_traceback(None)
+sqlalchemy.exc.DataError: (psycopg.errors.StringDataRightTruncation) value too long for type character varying(8)
+[SQL: INSERT INTO influence_items (id, tenant_id, brief_id, kind, author_id, current_revision, created_at) VALUES (%(id)s::VARCHAR, %(tenant_id)s::VARCHAR, %(brief_id)s::VARCHAR, %(kind)s::VARCHAR, %(author_id)s::VARCHAR, %(current_revision)s::INTEGER, %(created_at)s::TIMESTAMP WITH TIME ZONE)]
+[SQL parameters hidden due to hide_parameters=True]
+(Background on this error at: https://sqlalche.me/e/20/9h9h)
+------------------------------ Captured log call ------------------------------
+ERROR    uvicorn.error:httptools_impl.py:427 Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2000, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\default.py", line 964, in do_execute
+    cursor.execute(statement, parameters)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\psycopg\cursor.py", line 117, in execute
+    raise ex.with_traceback(None)
+psycopg.errors.StringDataRightTruncation: value too long for type character varying(8)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 422, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\applications.py", line 1224, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1916, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 3015, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1945, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1373, in handle
+    await effective_context.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 383, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\app\influence.py", line 202, in add_item
+    db.flush()
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4360, in flush
+    self._flush(objects)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4495, in _flush
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4456, in _flush
+    flush_context.execute()
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 465, in execute
+    rec.execute(self)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 641, in execute
+    util.preloaded.orm_persistence.save_obj(
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 94, in save_obj
+    _emit_insert_statements(
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 1049, in _emit_insert_statements
+    result = connection.execute(
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1464, in execute
+    return meth(
+           ^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 526, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1686, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1891, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2019, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2381, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2000, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\default.py", line 964, in do_execute
+    cursor.execute(statement, parameters)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\psycopg\cursor.py", line 117, in execute
+    raise ex.with_traceback(None)
+sqlalchemy.exc.DataError: (psycopg.errors.StringDataRightTruncation) value too long for type character varying(8)
+[SQL: INSERT INTO influence_items (id, tenant_id, brief_id, kind, author_id, current_revision, created_at) VALUES (%(id)s::VARCHAR, %(tenant_id)s::VARCHAR, %(brief_id)s::VARCHAR, %(kind)s::VARCHAR, %(author_id)s::VARCHAR, %(current_revision)s::INTEGER, %(created_at)s::TIMESTAMP WITH TIME ZONE)]
+[SQL parameters hidden due to hide_parameters=True]
+(Background on this error at: https://sqlalche.me/e/20/9h9h)
+_ test_only_staff_write_and_only_the_contact_of_this_client_reads_and_approves[postgres] _
+tests\test_influence.py:298: in test_only_staff_write_and_only_the_contact_of_this_client_reads_and_approves
+    assert raw_sqlstate(bind, who, tenant, statement, given) == "42501", (who["id"], statement)
+E   AssertionError: ('8cac9e2c-cca8-4e56-8f73-942a6f52c952', 'INSERT INTO influence_approvals (id, tenant_id, item_id, revision, digest, approver_id, created_at)
+E                   VALUES (:id, :t, :i, :revision, :digest, :actor, CURRENT_TIMESTAMP)')
+E   assert None == '42501'
+E    +  where None = raw_sqlstate(Engine(postgresql+psycopg://amc_runtime:***@127.0.0.1:59454/amc_test_auto), {'id': '8cac9e2c-cca8-4e56-8f73-942a6f52c952', 'tenant': 'd8213e15-aa18-4183-8a92-882e324d1621', 'email': 'ReaderA-6c5dfff41e9d49a7ac2f9756f82d4868@example.com', 'password': '3a6c9f16dfa4431c881a7cfb16010cdb', ...}, '0a5410ca-ff79-4565-9968-a877a1f6804e', 'INSERT INTO influence_approvals (id, tenant_id, item_id, revision, digest, approver_id, created_at)\n              VALUES (:id, :t, :i, :revision, :digest, :actor, CURRENT_TIMESTAMP)', {'t': '0a5410ca-ff79-4565-9968-a877a1f6804e', 'b': 'f19aa49a-cbe6-492b-a280-55476a773067', 'i': '475d361c-5957-4567-95d2-5dfc61732a4b', 'id': '4ccc6441-4b34-4ce6-9c18-af56acc0de9f', ...})
+=========================== short test summary info ===========================
+FAILED tests/test_influence.py::test_the_client_approves_rights_claims_and_statements_before_the_brief_is_handed_over[postgres]
+FAILED tests/test_influence.py::test_only_staff_write_and_only_the_contact_of_this_client_reads_and_approves[postgres]
+2 failed, 31 passed in 82.04s (0:01:22)
+pytest exit=1
+ended 2026-12-13 11:42:57

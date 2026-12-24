@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r62.py", line 117, in <module>
+    c.tail("| AD-55 |", "| OPEN |", f"Đóng ở mức L3 trong lab ở lượt {AT} ngày {DAY}: bộ đầy đủ chạy một lần trên cây `{R['tree']}`, {R['passed']} đạt, {R['failed']} lỗi ({known_text}; {new_text}), {R['skipped']} bỏ qua; số đo ở dòng «Bộ đầy đủ có PostgreSQL»; chi tiết và thách thức phản biện ở lưu trữ phần E | DONE |")
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\run_close.py", line 130, in tail
+    assert core.endswith(old), core[-160:]
+           ^^^^^^^^^^^^^^^^^^
+AssertionError: ộ. Mở ở lượt 61 khi chốt M3: bộ đầy đủ lần cuối chạy lúc 15:53 ngày 11/12/2026 (944 đạt, 3 lỗi đã biết, cây `00813faf`), trước các phép thử lab của AD-05 | OPEN

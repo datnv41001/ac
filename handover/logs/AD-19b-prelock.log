@@ -1,0 +1,16 @@
+time 2026-12-13 21:05:32
+branch main HEAD ac52a63 uncommitted=0 staged=0 ahead=187
+ac52a63 Record run 73: the four-module sandbox stage is ended with the full PostgreSQL suite run again on the lab and a stage report in the archive; three items opened for the parts of three modules o
+0647d0e Open AD-19 (threat model for the four new modules of stage 3) with its sheet in ledger section 8 before any code; the run that opens it also ends the four-module stage
+3f627c5 Record run 72: the communication-brief page of MKT-14 with its Chromium journey, then AD-09 closed at L3 in the lab after the six stage criteria were checked (sheet moved to archive part E wit
+4983d31 State MKT-14 in the two module docs: the part in the sandbox is at L3 in the lab (AD-09 closed), with what is not done and the decisions waiting for the owner
+652e8fa Add the communication-brief page of MKT-14 for staff and for the client contact: items of three kinds with numbered revisions, approval of the current revision by its digest, and a handover of
+ENVFILE present
+Python 3.12.16
+lock file: none
+amc-auto-pg Up 35 hours
+backup HEAD == HEAD
+title: AMC — Chủ dự án sản phẩm tự động trên main cục bộ 15 phút 1 lần | enabled: 0 | status: paused
+IDENTICAL
+line 5 | RUNNING | heading: Trạng thái lịch: ĐANG CHẠY.
+python processes: 0

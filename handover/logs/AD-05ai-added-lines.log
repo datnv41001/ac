@@ -1,0 +1,21 @@
+L15 chars=1398 | | Hạng mục đang làm | `AD-05` đang làm (IN_PROGRESS) từ lượt 00:25 ngày 12/12/2026. Lượt này: dòng 2 có phép thử cho bốn đường duyệt khác trong `tests
+L16 chars=3241 | | Việc kế | `AD-05`, từ lượt 54: dựng một lần đường ống cần run thật cho nhóm còn lại của dòng 3 (5 thao tác sản xuất studio dưới `…/deliverables/<did
+L17 chars=1798 | | Lượt trước | Lượt định kỳ 2026-12-12, 20:40 đến 20:59: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này). Dòng 
+L18 chars=361 | | Lịch | Lời gọi vẫn trùng khít với bản sao (lần kiểm gần nhất 12/12/2026 lúc 20:40). Ứng dụng báo `enabled` 1, trạng thái `active`. Năm mươi ba lượt 
+L21 chars=2123 | | Sàn test | Mặc định (SQLite): chạy lại ở lượt 20:59 ngày 12/12/2026 trên cây `3ccffe8` (thêm 2 phép thử của `tests/test_client_reviewer_other_approv
+L29 chars=43 | | Lượt đã lấy khóa, tính dồn | 53 | Không |
+L30 chars=39 | | Trong đó có tiến triển | 53 | Không |
+L33 chars=129 | | Lượt có tiến triển từ review 8 gần nhất | 3 | Sau review quản trị lần thứ 6; review gần nhất ở đầu lượt 19:40 ngày 12/12/2026 |
+L34 chars=100 | | Lượt có tiến triển từ lần rà 32 gần nhất | 20 | Chỉ sau một lần rà 32; review 8 không đổi số này |
+L38 chars=2542 | **Checkpoint cho lượt kế (ghi lúc 20:59 ngày 12/12/2026).** Việc ưu tiên: `AD-05`, dựng một lần đường ống cần run thật cho nhóm còn lại của dòng 3, bố
+L137 chars=12582 | | AD-05 | 2 · Viết phép thử âm còn thiếu theo AD-04, sửa lỗi lộ ra | Mỗi dòng có test trên SQLite và PostgreSQL. Lượt 00:46 ngày 12/12/2026: dòng 8 có
+L235 chars=18034 | | 6. Scope | Theo thứ tự dòng thiếu trong ma trận, mỗi lượt một nhóm: (a) dòng 8: phản hồi lỗi, vết và nhật ký không chứa bí mật hay dữ liệu của tenan
+L239 chars=8601 | | 10. Acceptance criteria | Mọi dòng thiếu trong ma trận có phép thử đạt trên SQLite và PostgreSQL, hoặc lý do ghi rõ vì sao một nhánh không áp dụng (
+L240 chars=19826 | | 11. Test requirements | ruff; phép thử nhắm tới trên SQLite, rồi trên PostgreSQL lab; bộ mặc định khi có thay đổi mã. Log phép thử đỏ (nếu có) để ở 
+L243 chars=12617 | | 14. Required evidence | `$W/evidence/AD-05/`; `$W/logs/AD-05-*` (không kể tệp chứa token của lượt). Thêm ở lượt 00:46: `$W/logs/AD-05-sqlite.log` (9
+L244 chars=8527 | | 15. Stop, rollback, handoff | Sắp hết thời gian của lượt thì dừng nhóm đang làm ở trạng thái đã commit, hạng mục để `IN_PROGRESS` và ghi việc dang ở
+L324 chars=1056 | | Chính sách chèn `review_plan_context` của PostgreSQL mới có đường dương được kiểm: lần chia sẻ 13:44 đi qua chính sách. Lúc phát hiện chưa có phép t
+L356 chars=1603 | | Chín dòng thiếu của ma trận chưa đóng hết (AD-05, `docs/AMC-SECURITY-NEGATIVE-TEST-MATRIX.md`): dòng 8 hết phần thiếu (ba trường hợp đầu từ lượt 00:
+L369 chars=701 | | Kiểm thử | Mặc định 1086 phép thử trên SQLite: 691 đạt, 395 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (lượt 20:59 ngày 12/12/2026, cây `3ccffe8`; sàn v
+L386 chars=1380 | | Kế tiếp | M3: AD-05 tiếp tục (6 thao tác của dòng 3 chưa có phép thử ghi trong ma trận và 3 trường mã chưa đối chiếu với phép thử bằng một đường ống
+wrapped [137, 324, 356] lines 10

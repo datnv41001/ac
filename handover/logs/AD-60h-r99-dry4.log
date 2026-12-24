@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r99.py", line 170, in <module>
+    assert COM and A32M and A8M and SZ and TF and RT and len(MIG) == 5 and MODEL_RUNS == 40 and "files with a non-zero count: []" in FACTS, (bool(COM), len(MIG), MODEL_RUNS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (True, 5, 39)

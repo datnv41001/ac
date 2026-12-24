@@ -1,0 +1,16 @@
+
+=== Mã của bộ nhận webhook AD-56 (6818319): điểm nhận có bí mật ký hiện một lần, bộ nhận xác minh chữ ký và ghi mỗi sự kiện đúng một lần với một hiệu ứng, sổ ghi có khóa duy nhất theo sự kiện; 5 hàm phép thử đạt trên SQLite và PostgreSQL lab, bộ mặc định 715 đạt, 426 bỏ qua
+xác nhận lúc 2026-12-13 23:09:18
+git rev-parse HEAD: be31773c707d7911ee70ea8caa60e4cf6fc24cd4
+backup/HEAD.txt:    be31773c707d7911ee70ea8caa60e4cf6fc24cd4
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds be31773c707d7911ee70ea8caa60e4cf6fc24cd4
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-56 started=2026-12-13T22:43:06 age=26 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-13, 22:43 đến 23:08: `AD-56` (IN_PROGRESS), không gọi mô hình. Mã của bộ nhận webhook đầu tiên trong sandbox (commit `6818319`): module, dòng migration riêng, cổng khởi động, bộ nhận `POST /api/webhooks/<provider>` và API quản lý; bộ nhận là tên hệ thống `webhook-receiver` có chứng minh giao dịch (một quyết định mới ở lưu trữ phần B). `tests/test_webhooks.py` với 5 hàm: SQLite 3 đạt, 6 bỏ qua; PostgreSQL lab 8 đạt, 1 bỏ qua ở lần chạy thứ ba (lần đầu đỏ vì một lỗi của mã ở nhánh gửi lại); phép thử âm của dòng 5 đạt trên cả hai nhánh. Bộ mặc định trên cây `6818319`: 1141 thu thập, 715 đạt, 426 bỏ qua, 0 lỗi, 43 subtest đạt (367,36 s); sàn tăng 3 đạt và 6 bỏ qua (lý do ở dòng «Sàn test»). Ruff đạt; fingerprint `93486ec4bc28` ghi. Ứng dụng báo lịch `enabled` 0, `paused` ở đầu lượt, lượt thứ tư liên tiếp, trong khi lượt vẫn tới
+nhả khóa lúc 23:09:19 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

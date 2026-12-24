@@ -1,0 +1,22 @@
+alone run 2 started 14:44:22 (PostgreSQL suite running in parallel; no lab env)
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_staff_subscribe_grant_change_and_cancel_the_subscription_through_the_page[sqlite] _
+tests\browser_billing.py:192: in test_staff_subscribe_grant_change_and_cancel_the_subscription_through_the_page
+    expect(stale.locator("#billing-notice")).to_contain_text("changed since it was read")
+E   AssertionError: Locator expected to contain text 'changed since it was read'
+E   Actual value: Đã ghi gói chờ: Starter (sandbox), có hiệu lực từ kỳ kế 
+E   Call log:
+E     - Expect "to_contain_text" locator("#billing-notice") with timeout 5000ms
+E     - waiting for locator("#billing-notice")
+E       - locator resolved to <p role="status" aria-live="polite" id="billing-notice"></p>
+E       - unexpected value ""
+E       13 × locator resolved to <p role="status" aria-live="polite" id="billing-notice">Đã ghi gói chờ: Starter (sandbox), có hiệu lực từ…</p>
+E          - unexpected value "Đã ghi gói chờ: Starter (sandbox), có hiệu lực từ kỳ kế"
+E   
+E   Aria snapshot:
+E   - status: "Đã ghi gói chờ: Starter (sandbox), có hiệu lực từ kỳ kế"
+=========================== short test summary info ===========================
+FAILED tests/browser_billing.py::test_staff_subscribe_grant_change_and_cancel_the_subscription_through_the_page[sqlite]
+1 failed in 17.04s
+alone run 2 ended 14:44:43

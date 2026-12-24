@@ -1,0 +1,16 @@
+
+=== Lượt 41 · AD-05: kiểm kê lần ba của dòng 3 theo kiểu trường và đi vào mô hình lồng — 39 route nhận mã định danh từ thân với 108 trường (hai lần kiểm kê trước ghi 28 route; với tiêu chí cũ phép đọc mới tái lập đúng 28); thêm 11 route chưa từng được kiểm kê và 17 trường ở 7 route đã quét chưa đối chiếu; phép thử ghim được viết lại để ghim cả route lẫn từng trường (route mới hoặc trường mới làm phép thử đỏ, đã kiểm trong bộ nhớ) — không có phép thử âm mới trong lượt này
+xác nhận lúc 2026-12-12 15:05:21
+git rev-parse HEAD: a4e5764d961c47a4cd1efce11e00f34dc2bd7372
+backup/HEAD.txt:    a4e5764d961c47a4cd1efce11e00f34dc2bd7372
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds a4e5764d961c47a4cd1efce11e00f34dc2bd7372
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T14:46:02 age=19 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 14:46 đến 15:00: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này), không có phép thử âm mới. Kiểm kê lần ba của dòng 3 theo kiểu trường và mô hình lồng: 39 route nhận mã định danh từ thân với 108 trường, trong đó 23 trường nằm trong mô hình lồng; với tiêu chí cũ phép đọc này tái lập đúng 28 route của kiểm kê hai (tệp `body-id-routes-v3.json` trong `$W/evidence/AD-05/`). So với kiểm kê hai: thêm 11 route với 25 trường; 7 route đã quét còn 17 trường không bị quy tắc tên bắt. Danh sách 39 route và 108 trường được ghim trong `tests/test_body_identifier_inventory.py` (`3aa97b5`); kiểm bằng thay đổi trong bộ nhớ: route mới → đỏ, trường mới → đỏ. Theo kiểm kê ba: 21 thao tác đã quét theo tiêu chí cũ, 1 không áp dụng, 1 quét một phần (`sandbox/commands`), 16 thao tác chưa có phép thử dòng 3 ghi trong ma trận (năm thao tác sản xuất studio và 11 route mới tìm thấy). Không sửa mã sản phẩm. Bộ mặc định trên cây `3aa97b5`: 1041 thu thập, 669 đạt, 372 bỏ qua, 0 lỗi, 43 subtest đạt (424,63 s); phép thử ghim: SQLite 1 đạt (0,23 s), lab 1 đạt (0,17 s)
+nhả khóa lúc 15:05:22 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

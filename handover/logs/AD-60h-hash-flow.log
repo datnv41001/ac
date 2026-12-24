@@ -1,0 +1,4 @@
+before: 329 listed | changed: ['close-receipt.txt'] | absent: [] | verify file already listed: False
+listed now: 49 names | {'added': 48, 'updated': 1, 'kept': 0}
+final: 378 listed | changed: [] | absent: []
+RESULT: listing holds 378 files, none changed, none absent; 49 names written this run

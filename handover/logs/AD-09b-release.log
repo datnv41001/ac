@@ -1,0 +1,16 @@
+
+=== Lượt định kỳ AD-09b: có khóa, đọc trọn sổ, không đổi mã và không ra kết quả kiểm chứng; sau khi lấy khóa lượt bị đứng gần một giờ trong khi các kích hoạt định kỳ kế tiếp tới, nên dừng theo quy tắc hai giờ trước phần giao diện của AD-09 (MKT-14 PR & Influence trong sandbox); hạng mục vẫn IN_PROGRESS, cây sạch
+xác nhận lúc 2026-12-13 13:14:10
+git rev-parse HEAD: 3164b91794739a571e5518fdc1a0bc235dec4721
+backup/HEAD.txt:    3164b91794739a571e5518fdc1a0bc235dec4721
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 3164b91794739a571e5518fdc1a0bc235dec4721
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-09 started=2026-12-13T12:09:04 age=65 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-13, 12:09 đến 13:13: `AD-09` (IN_PROGRESS), không gọi mô hình, có khóa mà không ra kết quả kiểm chứng. Kiểm tra trước khóa sạch, lời gọi trùng khít với bản sao, đọc trọn sổ (487 dòng bọc) bằng một tác nhân chỉ đọc cùng các dòng lượt này tự đọc; runtime `APPROVED`; cây mã bằng cây `73eebe9` của sàn (chỉ khác ba tệp ghi sổ). Sau đó lượt bị đứng: từ lúc lấy khóa tới dấu mốc tiếp tục là 62 phút, trong khi các kích hoạt định kỳ kế tiếp tới; lượt dừng theo quy tắc hai giờ, không bắt đầu phần giao diện nhiều tệp, không đổi mã, không chạy test. AD-09 vẫn còn giao diện, hai tài liệu và phần đóng
+nhả khóa lúc 13:14:12 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

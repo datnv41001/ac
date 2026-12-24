@@ -1,0 +1,84 @@
+......ssssss.s..ssFFFFssss.s..s                                          [100%]
+================================== FAILURES ===================================
+_ test_secret_of_a_logged_in_route_is_not_echoed_by_an_invalid_body[sqlite-/api/auth/verify-email-token] _
+
+api = <starlette.testclient.TestClient object at 0x0000016307CE7620>
+path = '/api/auth/verify-email', field = 'token'
+
+    @pytest.mark.parametrize("path, field", SECRET_ROUTES)
+    def test_secret_of_a_logged_in_route_is_not_echoed_by_an_invalid_body(api, path, field):
+        """The four routes outside register and login whose body carries a password or a token answer 422 with one generic line per error."""
+        secret = "SYNTHETIC-SECRET-" + uuid4().hex
+        actor = account(api, "AgencyA")
+        refused = api.post(path, headers=actor["headers"], json={field: 123, OTHER_SECRET[field]: secret})
+        assert refused.status_code == 422, refused.text
+        errors = refused.json()["detail"]
+>       assert all(error["loc"] == ["body"] and error["msg"] == "Invalid authentication input" for error in errors), refused.text
+E       AssertionError: {"detail":[{"type":"string_type","loc":["body","token"],"msg":"Input should be a valid string","input":123},{"type":"extra_forbidden","loc":["body","password"],"msg":"Extra inputs are not permitted","input":"SYNTHETIC-SECRET-c251757ec78143d9ad7104d02b3ed5e0"}]}
+E       assert False
+E        +  where False = all(<generator object test_secret_of_a_logged_in_route_is_not_echoed_by_an_invalid_body.<locals>.<genexpr> at 0x0000016307EDC6C0>)
+
+tests\test_error_response_hygiene.py:152: AssertionError
+_ test_secret_of_a_logged_in_route_is_not_echoed_by_an_invalid_body[sqlite-/api/me/invitation-link-token] _
+
+api = <starlette.testclient.TestClient object at 0x0000016307D3F170>
+path = '/api/me/invitation-link', field = 'token'
+
+    @pytest.mark.parametrize("path, field", SECRET_ROUTES)
+    def test_secret_of_a_logged_in_route_is_not_echoed_by_an_invalid_body(api, path, field):
+        """The four routes outside register and login whose body carries a password or a token answer 422 with one generic line per error."""
+        secret = "SYNTHETIC-SECRET-" + uuid4().hex
+        actor = account(api, "AgencyA")
+        refused = api.post(path, headers=actor["headers"], json={field: 123, OTHER_SECRET[field]: secret})
+        assert refused.status_code == 422, refused.text
+        errors = refused.json()["detail"]
+>       assert all(error["loc"] == ["body"] and error["msg"] == "Invalid authentication input" for error in errors), refused.text
+E       AssertionError: {"detail":[{"type":"string_type","loc":["body","token"],"msg":"Input should be a valid string","input":123},{"type":"extra_forbidden","loc":["body","password"],"msg":"Extra inputs are not permitted","input":"SYNTHETIC-SECRET-077b3fed73984febbe505bb82bf224a2"}]}
+E       assert False
+E        +  where False = all(<generator object test_secret_of_a_logged_in_route_is_not_echoed_by_an_invalid_body.<locals>.<genexpr> at 0x0000016307EDECF0>)
+
+tests\test_error_response_hygiene.py:152: AssertionError
+_ test_secret_of_a_logged_in_route_is_not_echoed_by_an_invalid_body[sqlite-/api/me/invitation-link/accept-token] _
+
+api = <starlette.testclient.TestClient object at 0x0000016307E424B0>
+path = '/api/me/invitation-link/accept', field = 'token'
+
+    @pytest.mark.parametrize("path, field", SECRET_ROUTES)
+    def test_secret_of_a_logged_in_route_is_not_echoed_by_an_invalid_body(api, path, field):
+        """The four routes outside register and login whose body carries a password or a token answer 422 with one generic line per error."""
+        secret = "SYNTHETIC-SECRET-" + uuid4().hex
+        actor = account(api, "AgencyA")
+        refused = api.post(path, headers=actor["headers"], json={field: 123, OTHER_SECRET[field]: secret})
+        assert refused.status_code == 422, refused.text
+        errors = refused.json()["detail"]
+>       assert all(error["loc"] == ["body"] and error["msg"] == "Invalid authentication input" for error in errors), refused.text
+E       AssertionError: {"detail":[{"type":"string_type","loc":["body","token"],"msg":"Input should be a valid string","input":123},{"type":"extra_forbidden","loc":["body","password"],"msg":"Extra inputs are not permitted","input":"SYNTHETIC-SECRET-f0f778bf88dd4b88b7e16034372308cd"}]}
+E       assert False
+E        +  where False = all(<generator object test_secret_of_a_logged_in_route_is_not_echoed_by_an_invalid_body.<locals>.<genexpr> at 0x0000016307F824D0>)
+
+tests\test_error_response_hygiene.py:152: AssertionError
+_ test_secret_of_a_logged_in_route_is_not_echoed_by_an_invalid_body[sqlite-/api/auth/reauthenticate-password] _
+
+api = <starlette.testclient.TestClient object at 0x0000016307C8D220>
+path = '/api/auth/reauthenticate', field = 'password'
+
+    @pytest.mark.parametrize("path, field", SECRET_ROUTES)
+    def test_secret_of_a_logged_in_route_is_not_echoed_by_an_invalid_body(api, path, field):
+        """The four routes outside register and login whose body carries a password or a token answer 422 with one generic line per error."""
+        secret = "SYNTHETIC-SECRET-" + uuid4().hex
+        actor = account(api, "AgencyA")
+        refused = api.post(path, headers=actor["headers"], json={field: 123, OTHER_SECRET[field]: secret})
+        assert refused.status_code == 422, refused.text
+        errors = refused.json()["detail"]
+>       assert all(error["loc"] == ["body"] and error["msg"] == "Invalid authentication input" for error in errors), refused.text
+E       AssertionError: {"detail":[{"type":"string_type","loc":["body","password"],"msg":"Input should be a valid string","input":123}]}
+E       assert False
+E        +  where False = all(<generator object test_secret_of_a_logged_in_route_is_not_echoed_by_an_invalid_body.<locals>.<genexpr> at 0x0000016307EDF2A0>)
+
+tests\test_error_response_hygiene.py:152: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_error_response_hygiene.py::test_secret_of_a_logged_in_route_is_not_echoed_by_an_invalid_body[sqlite-/api/auth/verify-email-token]
+FAILED tests/test_error_response_hygiene.py::test_secret_of_a_logged_in_route_is_not_echoed_by_an_invalid_body[sqlite-/api/me/invitation-link-token]
+FAILED tests/test_error_response_hygiene.py::test_secret_of_a_logged_in_route_is_not_echoed_by_an_invalid_body[sqlite-/api/me/invitation-link/accept-token]
+FAILED tests/test_error_response_hygiene.py::test_secret_of_a_logged_in_route_is_not_echoed_by_an_invalid_body[sqlite-/api/auth/reauthenticate-password]
+4 failed, 12 passed, 15 skipped in 7.82s

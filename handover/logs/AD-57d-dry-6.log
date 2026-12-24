@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r90.py", line 260, in <module>
+    assert GROWN["10"] <= T["field10"] and GROWN["11"] <= T["field11"] and max(GROWN.values()) <= T["field10"] + 200, GROWN
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'1': 0, '2': 0, '3': 0, '4': 0, '5': 0, '6': 0, '7': 0, '8': 0, '9': 362, '10': 516, '11': 513, '12': 0, '13': 0, '14': 509, '15': 374}

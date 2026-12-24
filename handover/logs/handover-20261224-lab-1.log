@@ -1,0 +1,4 @@
+tree e66727c uncommitted=0 | lab arm of the part-three test for the handover (env sourced, AMC_TEST_PG=1), started 14:43:07 on 2026-12-24
+................                                                         [100%]
+16 passed in 30.37s
+pytest exit=0

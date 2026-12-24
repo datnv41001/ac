@@ -1,0 +1,4 @@
+before: 494 listed | changed: ['close-receipt.txt', 'journey-1.log', 'journey-2.log', 'journey-3.log', 'journey-old.log', 'journey-red.log'] | absent: [] | verify file already listed: False
+listed now: 62 names | {'added': 56, 'updated': 6, 'kept': 0}
+final: 551 listed | changed: [] | absent: []
+RESULT: listing holds 551 files, none changed, none absent; 62 names written this run

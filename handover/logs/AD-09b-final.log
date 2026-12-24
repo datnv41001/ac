@@ -1,0 +1,9 @@
+run 71 (AD-09b) final check 2026-12-13 13:16:12
+branch main head 3164b91 tree lines 0 ahead 182
+backup 3164b91
+3164b91 Record run 71: the lock was held and the ledger read in full, no code changed (the run stood still whi
+efb1f74 Record run 70: AD-09 opened with its sheet, then the data and API of the influence module (MKT-14) wit
+run lock: none
+amc-auto-pg: running | 127.0.0.1:59454 | image postgres:16-alpine
+amc-auto-model: absent
+evidence files 31 | hash lines 30

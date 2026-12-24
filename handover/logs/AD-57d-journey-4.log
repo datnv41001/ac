@@ -1,0 +1,25 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 2 items
+
+tests\browser_support_ops.py F.                                          [100%]
+
+================================== FAILURES ===================================
+_ test_staff_run_help_center_tickets_and_flags_while_client_reads_and_replies_from_keyboard[sqlite] _
+tests\browser_support_ops.py:255: in test_staff_run_help_center_tickets_and_flags_while_client_reads_and_replies_from_keyboard
+    expect(seen.locator(".support-reply-meta")).to_contain_text("#3 ·")
+E   AssertionError: Locator expected to contain text '#3 ·'
+E   Actual value: None
+E   Error: strict mode violation: locator("#support-ops-ticket-list article.support-card").filter(has_text="Không xuất được báo cáo tháng").locator(".support-reply-meta") resolved to 2 elements:
+E       1) <p class="support-reply-meta">#2 · 08:44 14/12/26 · Công khai · mã 77e41d3d</p> aka get_by_text("#2 · 08:44 14/12/26 · Công")
+E       2) <p class="support-reply-meta">#3 · 08:44 14/12/26 · Công khai · Tôi</p> aka get_by_text("#3 · 08:44 14/12/26 · Công")
+E    
+E   Call log:
+E     - Expect "to_contain_text" locator("#support-ops-ticket-list article.support-card").filter(has_text="Không xuất được báo cáo tháng").locator(".support-reply-meta") with timeout 5000ms
+E     - waiting for locator("#support-ops-ticket-list article.support-card").filter(has_text="Không xuất được báo cáo tháng").locator(".support-reply-meta")
+=========================== short test summary info ===========================
+FAILED tests/browser_support_ops.py::test_staff_run_help_center_tickets_and_flags_while_client_reads_and_replies_from_keyboard[sqlite]
+======================== 1 failed, 1 passed in 16.74s =========================

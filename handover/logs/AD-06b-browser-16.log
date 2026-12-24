@@ -1,0 +1,37 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_____ test_reporter_and_owner_close_an_incident_through_the_page[sqlite] ______
+tests\browser_support_desk.py:62: in settled
+    page.wait_for_function("() => !document.getAnimations().length", timeout=5000)
+..\..\..\work\review-venv\Lib\site-packages\playwright\sync_api\_generated.py:21268: in wait_for_function
+    self._sync(
+..\..\..\work\review-venv\Lib\site-packages\playwright\_impl\page.py:1609: in wait_for_function
+    return await self._main_frame.wait_for_function(
+..\..\..\work\review-venv\Lib\site-packages\playwright\_impl\frame.py:1209: in wait_for_function
+    result = await self._channel.waitForFunction(
+..\..\..\work\review-venv\Lib\site-packages\playwright\_impl\channel_owner.py:398: in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+..\..\..\work\review-venv\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\playwright\_impl\utils\zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+E   playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 5000ms exceeded.
+
+During handling of the above exception, another exception occurred:
+tests\browser_support_desk.py:168: in test_reporter_and_owner_close_an_incident_through_the_page
+    audit(worker, card, "resolved", HISTORY)
+tests\browser_support_desk.py:85: in audit
+    settled(page)
+tests\browser_support_desk.py:67: in settled
+    raise AssertionError(f"{stage} {page.viewport_size}: animations left in the document: {left}") from None
+                            ^^^^^
+E   NameError: name 'stage' is not defined
+=========================== short test summary info ===========================
+FAILED tests/browser_support_desk.py::test_reporter_and_owner_close_an_incident_through_the_page[sqlite]
+1 failed in 16.31s
+exit=1

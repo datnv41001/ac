@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r107.py", line 177, in <module>
+    assert "tác tử chỉ đọc đọc sổ ở nền" in c.rows[c._line("| Quy tắc hai giờ của khóa")] and "Xong thì chuyển sang AD-36" in c.rows[c._line("| 15. Stop, rollback, handoff |")]
+                                                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\run_close.py", line 115, in _line
+    return one(self.rows, prefix)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\run_docs_lib.py", line 38, in one
+    assert len(found) == 1, (prefix, len(found))
+           ^^^^^^^^^^^^^^^
+AssertionError: ('| 15. Stop, rollback, handoff |', 2)

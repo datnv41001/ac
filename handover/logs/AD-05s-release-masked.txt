@@ -1,0 +1,5 @@
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 14:05 đến 14:22: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này). Route quyết định của bàn làm việc 
+nhả khóa lúc 14:22:36 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

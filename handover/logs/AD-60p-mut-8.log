@@ -1,0 +1,20 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_ test_a_declared_outcome_is_withdrawn_once_with_a_reason_counts_in_no_total_and_is_declared_again[sqlite] _
+tests\test_influence_execution.py:2107: in test_a_declared_outcome_is_withdrawn_once_with_a_reason_counts_in_no_total_and_is_declared_again
+    assert (summary["reconciled"], summary["declared"]) == (totals(), totals())
+E   AssertionError: assert ({'count': 1,...s': 310, ...}) == ({'count': 0,...ons': 0, ...})
+E     
+E     At index 0 diff: {'count': 1, 'reach': 12000, 'views': 5400, 'interactions': 310, 'reposts': 12} != {'count': 0, 'reach': 0, 'views': 0, 'interactions': 0, 'reposts': 0}
+E     Use -v to get more diff
+_ test_a_declared_outcome_is_withdrawn_once_with_a_reason_counts_in_no_total_and_is_declared_again[postgres] _
+tests\test_influence_execution.py:2107: in test_a_declared_outcome_is_withdrawn_once_with_a_reason_counts_in_no_total_and_is_declared_again
+    assert (summary["reconciled"], summary["declared"]) == (totals(), totals())
+E   AssertionError: assert ({'count': 1,...s': 310, ...}) == ({'count': 0,...ons': 0, ...})
+E     
+E     At index 0 diff: {'count': 1, 'reach': 12000, 'views': 5400, 'interactions': 310, 'reposts': 12} != {'count': 0, 'reach': 0, 'views': 0, 'interactions': 0, 'reposts': 0}
+E     Use -v to get more diff
+=========================== short test summary info ===========================
+FAILED tests/test_influence_execution.py::test_a_declared_outcome_is_withdrawn_once_with_a_reason_counts_in_no_total_and_is_declared_again[sqlite]
+FAILED tests/test_influence_execution.py::test_a_declared_outcome_is_withdrawn_once_with_a_reason_counts_in_no_total_and_is_declared_again[postgres]
+2 failed in 8.58s

@@ -1,0 +1,5 @@
+RED
+swapped: module app.influence.visible
+{"id":"5d096170-324e-49ea-ae80-544bb28689f2","tenant_id":"87e57dd0-6316-4121-b592-cccb5da5c92a","client_id":"6a5bf205-9035-4a97-afc9-7bcf98c4df83","brand_id":null,"title":"Spring launch","policy":"brief-item-approval/1","status":"draft","author_id":"821ba725-8e44-4a8e-9cc5-ab96c2e9de81","created_at":"2026-12-13T04:49:21.498587+00:00","handed_over_at":null,"handed_over_by":null,"items":[{"id":"27a25b17-b0a3-4139-b377-b61bba17e2c4","kind":"claim","current_revision":1,"author_id":"821ba725-8e44-4a8e-9cc5-ab96c2e9de81","created_at":"2026-12-13T04:49:21.510968+00:00","revisions":[{"revision":1,"content":"Removes 90% of stains in one wash","digest":"43e7e10c7b5b7a69e874ba35ff75ca25a75411b0d91a1fbbda73fc8447d9cd0a","author_id":"821ba725-8e44-4a8e-9cc5-ab96c2e9de81","created_at":"2026-12-13T04:49:21.515252+00:00","state":"current","approved_by":null,"approved_at":null}],"approved":false}],"waiting":{"image":0,"claim":1,"statement":0},"ready":false}
+assert 200 == 404
+ +  where 200 = <Response [200 OK]>.status_code

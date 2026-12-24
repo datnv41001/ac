@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r108.py", line 170, in <module>
+    f"Mức ghi đúng: AD-09 đóng ở mức L3 trong lab, `{ITEM}` chưa đóng (lượt đóng chạy lại toàn bộ hành trình và bộ PostgreSQL đầy đủ). Mọi tên lấy từ mã bằng script rồi đối chiếu lại trước khi commit: {DN['names_ok']}/{DN['names_total']} tên, {DN['statements_ok']} khẳng định kiểm bằng lệnh đạt; hai lỗi của bản nháp bị bắt (đường dẫn phần thực thi khai báo dưới `/{brief_id}` của tiền tố; khoảng thời gian các bước phải lấy của đúng lần chạy được trích). "
+                                                                                                                                                                                                                                                                                                                                                                              ^^^^^^^^
+NameError: name 'brief_id' is not defined

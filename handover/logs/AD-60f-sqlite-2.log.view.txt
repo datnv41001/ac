@@ -1,0 +1,13 @@
+tests\test_influence_execution.py:1939: in test_every_staff_write_on_an_outcome_leaves_one_audit_event
+    assert audit_of(brief["id"]) == sorted(before + events)
+E   AssertionError: assert [('influence....b406e01e102')] == [('influence....b406e01e102')]
+E     
+E     Left contains one more item: ('influence.prospect_added', '7281d673-8d73-4d4a-898b-cb406e01e102')
+E     Use -v to get more diff
+tests\test_influence_execution.py:2051: in test_rival_writes_reach_every_refusal_of_the_outcome_paths_and_the_sqlite_guards_hold
+    assert not run((sealing.format(digest=", receipt_digest=:dg", time=", reconciled_at=CURRENT_TIMESTAMP, reconciled_by=:u", step=1), {"id": row["id"], "u": editor["id"], "dg": RECEIPT}), messages[-1:])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_influence_execution.py:2015: in run
+    for statement, values in statements:
+        ^^^^^^^^^^^^^^^^^
+E   ValueError: not enough values to unpack (expected 2, got 1)

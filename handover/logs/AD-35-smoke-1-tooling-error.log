@@ -1,0 +1,53 @@
+--- AD-35 benchmark journey 2026-12-11T21:03:29 cases seller-01 runs 1-1 tree e885e3f uncommitted=5
+F                                                                        [100%]
+================================== FAILURES ===================================
+____ test_strategy_workflow_is_benchmarked_on_evaluation_briefs[postgres] _____
+
+api = <httpx.Client object at 0x0000017833ACD250>
+
+    @pytest.mark.skipif(not os.getenv("AMC_LOCAL_MODEL_URL") or not os.getenv("AMC_BENCHMARK_EVIDENCE"),
+                        reason="needs the pinned local model at AMC_LOCAL_MODEL_URL and a folder at AMC_BENCHMARK_EVIDENCE")
+    @pytest.mark.parametrize("api", ["postgres"], indirect=True)
+    def test_strategy_workflow_is_benchmarked_on_evaluation_briefs(api):
+        url, model = model_facts()
+        folder = Path(os.environ["AMC_BENCHMARK_EVIDENCE"])
+        chosen = os.environ.get("AMC_BENCHMARK_CASES", "").split(",")
+        first, last = (int(part) for part in os.environ.get("AMC_BENCHMARK_RUNS", "1-3").split("-"))
+        for source in briefs():
+            if chosen != [""] and source["id"] not in chosen:
+                continue
+            for number in range(first, last + 1):
+>               one_return(api, url, model, source, number, folder)
+
+tests\browser_strategy_benchmark.py:129: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\browser_strategy_benchmark.py:54: in one_return
+    snapshots, _ = prepare_inputs(api, owner, recipient, client_row, brand, campaign["id"], case, workflows=(c3_assets.RESEARCH,), fact_list=case["facts"])
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\campaign_planner_fixtures.py:90: in prepare_inputs
+    prep = prepared(api, owner, base, client, brand, campaign, bid, workflow, case=case | {"facts": fact_list or facts(case)})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+api = <httpx.Client object at 0x0000017833ACD250>
+admin = {'id': '9f0492bd-ac46-4d2b-8232-52580f36c720', 'tenant': '20cf3107-d7da-4981-b664-e9e7d7cc6ce6', 'email': 'BenchStudio-3a26ec94591347df9d8a385113a4bd74@example.com', 'password': '9c48b3bbb7a04de5aece50f590fb43d2', ...}
+base = '/api/tenants/20cf3107-d7da-4981-b664-e9e7d7cc6ce6'
+client = {'id': '4e10fa6e-52d4-4f2a-973f-47f36db84dd1', 'tenant_id': '20cf3107-d7da-4981-b664-e9e7d7cc6ce6', 'name': 'Lá Phố', 'sector': ''}
+brand = {'id': 'bb1b9807-0e39-4f0e-890d-9f30510babc4', 'tenant_id': '20cf3107-d7da-4981-b664-e9e7d7cc6ce6', 'client_id': '4e10fa6e-52d4-4f2a-973f-47f36db84dd1', 'name': 'Mộc', ...}
+campaign = '8adc04f8-f1aa-4b54-a16f-54fa8cf5ac6e'
+bid = '85920442-d356-4c74-bb93-a249f1f8e116'
+workflow = 'WF-03/research-strategy-draft@3'
+case = {'id': 'seller-01', 'buyer_action': 'purchase', 'company': 'Lá Phố', 'product': 'Túi vải hai quai SEH-101', ...}
+project = None
+
+    def prepared(api, admin, base, client, brand, campaign, bid, workflow=c3_marketing.LANDING, *, case=None, project=None):
+>       company = base + "/clients/" + client
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: can only concatenate str (not "dict") to str
+
+tests\c3_fixtures.py:14: TypeError
+=========================== short test summary info ===========================
+FAILED tests/browser_strategy_benchmark.py::test_strategy_workflow_is_benchmarked_on_evaluation_briefs[postgres]
+1 failed in 3.20s
+pytest exit=1
+suite end 21:03:34

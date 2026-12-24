@@ -1,0 +1,28 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_staff_write_and_the_client_approves_each_item_before_the_handover_through_the_page[sqlite] _
+tests\browser_influence.py:211: in test_staff_write_and_the_client_approves_each_item_before_the_handover_through_the_page
+    expect(rights).to_contain_text(FIRST)
+E   AssertionError: Locator expected to contain text 'The KOL may reuse three photos of the collection'
+E   Actual value: Quyền hình ảnh · Bản hiện tại: 2 · Chờ duyệtThe KOL may reuse three photos and one backstage clipMã bản (digest): e502da7d5e298e5b0240d36b56e64af25774e3b235f073c5bc2861c0768dd6dbLịch sử các bản (2)Bản 1 · Đã bị thay · chưa duyệtBản 2 · Bản hiện tại · chưa duyệtTôi đã đọc bản 2 của mục Quyền hình ảnh như trênDuyệt bản 2 
+E   Call log:
+E     - Expect "to_contain_text" locator("#influence-list article").filter(has_text="KOL announcement for the summer collection").locator("[data-kind=\"image\"]") with timeout 5000ms
+E     - waiting for locator("#influence-list article").filter(has_text="KOL announcement for the summer collection").locator("[data-kind=\"image\"]")
+E       14 × locator resolved to <div data-kind="image" class="influence-item" data-id="ca6713b9-e955-4bf3-9634-e85820de387f">…</div>
+E          - unexpected value "Quyền hình ảnh · Bản hiện tại: 2 · Chờ duyệtThe KOL may reuse three photos and one backstage clipMã bản (digest): e502da7d5e298e5b0240d36b56e64af25774e3b235f073c5bc2861c0768dd6dbLịch sử các bản (2)Bản 1 · Đã bị thay · chưa duyệtBản 2 · Bản hiện tại · chưa duyệtTôi đã đọc bản 2 của mục Quyền hình ảnh như trênDuyệt bản 2"
+E   
+E   Aria snapshot:
+E   - 'heading "Quyền hình ảnh · Bản hiện tại: 2 · Chờ duyệt" [level=4]'
+E   - paragraph: The KOL may reuse three photos and one backstage clip
+E   - paragraph: "Mã bản (digest): e502da7d5e298e5b0240d36b56e64af25774e3b235f073c5bc2861c0768dd6db"
+E   - group:
+E     - text: Lịch sử các bản (2)
+E     - list:
+E       - listitem: Bản 1 · Đã bị thay · chưa duyệt
+E       - listitem: Bản 2 · Bản hiện tại · chưa duyệt
+E   - checkbox "Tôi đã đọc bản 2 của mục Quyền hình ảnh như trên"
+E   - text: Tôi đã đọc bản 2 của mục Quyền hình ảnh như trên
+E   - button "Duyệt bản 2"
+=========================== short test summary info ===========================
+FAILED tests/browser_influence.py::test_staff_write_and_the_client_approves_each_item_before_the_handover_through_the_page[sqlite]
+1 failed in 15.75s

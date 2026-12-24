@@ -1,0 +1,5 @@
+tree ec7f755 uncommitted=0 | browser journeys shard 1 of 4 (files: 11), AMC_TEST_PG unset, no lab env, started 14:12:12 on 2026-12-15
+......s.sss.....                                                         [100%]
+12 passed, 4 skipped in 307.07s (0:05:07)
+pytest exit=0
+shard end 14:17:30

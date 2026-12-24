@@ -1,0 +1,4 @@
+state bullets 1 | starts: - Current state after run 53 (consolidated line: it  | chars 37392
+run-53 segment: True | NEXT run 54: True | run-50 marker kept: True
+order bullets after run 53: 1 | note lines 217
+pointer: «state» state after run 53 (2026-12-12 20:59, HEAD `05dc4a7`): AD-05 in progress — rows 1, 2, 8 and 9 have tests for everything that needs no real run (row 8 closed in ru

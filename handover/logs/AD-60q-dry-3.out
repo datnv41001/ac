@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r110.py", line 104, in <module>
+    assert PICS == 18 and set(OBS) == {"add_outcome_to_card_ms", "reconcile_to_card_ms", "stale_reconcile_to_card_ms", "withdraw_to_card_ms", "stale_withdraw_to_card_ms"}, (PICS, sorted(OBS))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (90, ['add_outcome_to_card_ms', 'reconcile_to_card_ms', 'stale_reconcile_to_card_ms', 'stale_withdraw_to_card_ms', 'withdraw_to_card_ms'])

@@ -1,0 +1,14 @@
+=== pre-lock read-only checks of the run after 75 (2026-12-13 22:14:08)
+repo /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/main
+branch main head e7d32d0 dirty=0 ahead=191
+backup e7d32d0
+envfile present: yes
+lock file present: no
+title: AMC — Chủ dự án sản phẩm tự động trên main cục bộ 15 phút 1 lần | enabled: 0 | status: paused
+IDENTICAL
+line 5 | RUNNING | heading: Trạng thái lịch: ĐANG CHẠY.
+model calls after: 0 (the model container amc-auto-model is not running in this 
+amc-auto-pg Up 37 hours
+e7d32d0 Record run 75: the negative-test matrix leads the mandatory rows to the tests of t
+c483d65 Add the section of the four sandbox modules to the negative-test matrix and point 
+e306809 Record run 74: management review 9 and the first part of AD-19 (threat model docum

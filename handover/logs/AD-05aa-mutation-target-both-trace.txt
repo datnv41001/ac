@@ -1,0 +1,6 @@
+readiness whole -> 200 {"status":"needs_input","guidance":["Người giao nhiệm vụ nội bộ không còn quyền trong workspace."]}
+manifests whole -> 409 {"detail":"Người giao nhiệm vụ nội bộ không còn quyền trong workspace."}
+readiness campaign -> 404 {"detail":"Knowledge resource not found"}
+manifests campaign -> 404 {"detail":"Knowledge resource not found"}
+readiness brief -> 404 {"detail":"Knowledge resource not found"}
+manifests brief -> 404 {"detail":"Knowledge resource not found"}

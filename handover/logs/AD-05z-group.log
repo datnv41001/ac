@@ -1,0 +1,33 @@
+{
+ "method": "post",
+ "path": "/api/tenants/{tenant_id}/workforce/briefs/{bid}/run",
+ "models": [
+  "Start"
+ ],
+ "fields": {
+  "knowledge_manifest.id": [
+   "name",
+   "ref36"
+  ]
+ },
+ "ids": []
+}
+{
+ "method": "post",
+ "path": "/api/tenants/{tenant_id}/workforce/runs/{rid}/storyboard-edition",
+ "models": [
+  "StoryboardEdit"
+ ],
+ "fields": {
+  "distribution.distribution_id": [
+   "name"
+  ],
+  "distribution.landing_did": [
+   "name"
+  ],
+  "distribution.landing_pid": [
+   "name"
+  ]
+ },
+ "ids": []
+}

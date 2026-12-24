@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r95.py", line 201, in <module>
+    assert INV == {"tables": 3, "policies": 7, "functions": 3, "triggers": 5, "guards": 15, "routes": 6, "excepts": 4, "test_funcs": 14}, INV
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'tables': 3, 'policies': 7, 'functions': 4, 'triggers': 5, 'guards': 14, 'routes': 6, 'excepts': 4, 'test_funcs': 14}

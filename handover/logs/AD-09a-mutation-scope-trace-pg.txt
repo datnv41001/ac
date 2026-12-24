@@ -1,0 +1,15 @@
+stayed green
+swapped: module app.influence.visible
+HTTP errors raised: 48
+404: require_tenant:98 <- list_briefs:159 <- _run_sync_endpoint:244 <- run:1124 <- _bootstrap_inner:1075 <- _bootstrap:1032
+404: require_tenant:98 <- read_brief:191 <- _run_sync_endpoint:244 <- run:1124 <- _bootstrap_inner:1075 <- _bootstrap:1032
+404: require_tenant:98 <- create_brief:165 <- _run_sync_endpoint:244 <- run:1124 <- _bootstrap_inner:1075 <- _bootstrap:1032
+404: require_tenant:98 <- add_item:197 <- _run_sync_endpoint:244 <- run:1124 <- _bootstrap_inner:1075 <- _bootstrap:1032
+404: require_tenant:98 <- revise_item:215 <- _run_sync_endpoint:244 <- run:1124 <- _bootstrap_inner:1075 <- _bootstrap:1032
+404: require_tenant:98 <- hand_over:274 <- _run_sync_endpoint:244 <- run:1124 <- _bootstrap_inner:1075 <- _bootstrap:1032
+404: require_tenant:98 <- approve_item:243 <- _run_sync_endpoint:244 <- run:1124 <- _bootstrap_inner:1075 <- _bootstrap:1032
+404: fetch:92 <- read_brief:192 <- _run_sync_endpoint:244 <- run:1124 <- _bootstrap_inner:1075 <- _bootstrap:1032
+404: fetch:92 <- approve_item:244 <- _run_sync_endpoint:244 <- run:1124 <- _bootstrap_inner:1075 <- _bootstrap:1032
+403: approve_item:246 <- _run_sync_endpoint:244 <- run:1124 <- _bootstrap_inner:1075 <- _bootstrap:1032
+404: scope_of:118 <- create_brief:166 <- _run_sync_endpoint:244 <- run:1124 <- _bootstrap_inner:1075 <- _bootstrap:1032
+404: scope_of:113 <- create_brief:166 <- _run_sync_endpoint:244 <- run:1124 <- _bootstrap_inner:1075 <- _bootstrap:1032

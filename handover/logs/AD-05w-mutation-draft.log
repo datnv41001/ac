@@ -1,0 +1,33 @@
+.s.sFs.s                                                                 [100%]
+================================== FAILURES ===================================
+_______ test_claim_draft_cannot_bind_a_source_of_another_scope[sqlite] ________
+
+api = <starlette.testclient.TestClient object at 0x00000242701B8FE0>
+
+    def test_claim_draft_cannot_bind_a_source_of_another_scope(api):
+        owner, mine, source, _, _ = bundle(api)
+        desk = mine + "/claim-desk"
+        statement = api.get(mine + "/revisions/" + source["id"], headers=owner["headers"]).json()["data"]["entries"][0]["assertion"]
+        outsider = account(api, "DraftOutsider")
+    
+        def draft(source_revision):
+            key = uuid4().hex
+            response = api.post(desk + "/drafts", headers=owner["headers"], json=dict(key=key, expected_revision=0, source_revision=source_revision, locator="row 2", assertion=statement))
+            return key, response
+    
+        def claims():
+            return api.get(mine + "/revisions?kind=claim", headers=owner["headers"]).json()
+    
+        foreign = [bundle(api, actor, path)[2] for actor, path in ((owner, scope(api, owner, "Draft other client")), (outsider, scope(api, outsider, "Draft other tenant")))]
+        before = claims()
+        for row in foreign:
+            key, response = draft(row["id"])
+>           assert response.status_code == 404, response.text
+E           AssertionError: {"detail":"Nội dung, điều kiện và phạm vi phải khớp với mục chứng cứ đã chọn. Hãy đối chiếu hoặc chọn nguồn thay thế."}
+E           assert 409 == 404
+E            +  where 409 = <Response [409 Conflict]>.status_code
+
+tests\test_knowledge_identifier_scope.py:111: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_knowledge_identifier_scope.py::test_claim_draft_cannot_bind_a_source_of_another_scope[sqlite]
+1 failed, 3 passed, 4 skipped in 6.62s

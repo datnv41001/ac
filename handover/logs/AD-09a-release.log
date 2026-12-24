@@ -1,0 +1,16 @@
+
+=== Lượt định kỳ AD-09a: mở AD-09 (MKT-14 PR & Influence trong sandbox) bằng phiếu 15 trường commit trước khi viết mã; dữ liệu và API của module (brief truyền thông; mục ba loại với bản đánh số; lần duyệt của người liên hệ theo số bản và digest; lượt bàn giao được trigger giữ) với phép thử đạt trên SQLite và PostgreSQL lab; còn giao diện và phần đóng
+xác nhận lúc 2026-12-13 12:06:17
+git rev-parse HEAD: efb1f746ed78fa8a88ec20e300c05dd367334ccb
+backup/HEAD.txt:    efb1f746ed78fa8a88ec20e300c05dd367334ccb
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds efb1f746ed78fa8a88ec20e300c05dd367334ccb
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-09 started=2026-12-13T11:14:38 age=51 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-13, 11:14 đến 12:04: `AD-09` (IN_PROGRESS), không gọi mô hình. Mở AD-09 bằng phiếu 15 trường (`a00b0f6`) trước khi viết mã; thêm module PR & Influence MKT-14 trong sandbox (`73eebe9`): 4 bảng có 10 chính sách dòng trong một dòng migration riêng, 7 thao tác API, một sự kiện audit cho mỗi thao tác ghi của nhân viên, cổng khởi động, phép thử. Lần chạy đầu trên SQLite đỏ ở bước thu thập (chưa có module); đạt ở lần thứ 6 (6 lỗi của phép thử kể cả trên lab, 1 lỗi của mã). Trên lab phép thử nghiệm thu nhận lỗi 500: cột `kind` nhận không đủ giá trị `statement`; sửa tệp migration trước khi commit, gỡ dòng đó khỏi lab rồi cài lại bằng công cụ migrate, ghi lại fingerprint trước cả hai lần, đạt. Bộ mặc định trên cây `73eebe9`: 1130 thu thập, 710 đạt, 420 bỏ qua, 0 lỗi, 43 subtest đạt (550,31 s); bốn tệp `tests/test_influence.py`, `tests/test_billing.py`, `tests/test_commercial.py` và `tests/test_support_desk.py` trên PostgreSQL lab: 33 đạt (110,17 s); ba hành trình Chromium `tests/browser_billing.py`, `tests/browser_commercial.py` và `tests/browser_support_desk.py` trên cây đã commit: 3 đạt (39,01 s); ruff trên bốn thư mục đạt
+nhả khóa lúc 12:06:19 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

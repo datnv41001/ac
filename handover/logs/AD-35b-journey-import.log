@@ -1,0 +1,4 @@
+call_server present: True
+The gateway's call to the local provider, made by the journey so the server's account of it is kept.
+gateway payload: {'model': 'm', 'seed': 42, 'cache_prompt': False}
+import exit=0

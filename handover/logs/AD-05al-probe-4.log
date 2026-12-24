@@ -1,0 +1,10 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_________________________________ test_probe __________________________________
+..\tmp\r57_probe_mutation.py:55: in test_probe
+    raise AssertionError("the test stayed green with the role requirement of the group approvals lowered")
+E   AssertionError: the test stayed green with the role requirement of the group approvals lowered
+=========================== short test summary info ===========================
+FAILED ::test_probe - AssertionError: the test stayed green with the role req...
+1 failed in 40.38s
+pytest exit=1

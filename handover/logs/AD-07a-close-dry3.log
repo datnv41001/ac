@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r66.py", line 180, in <module>
+    assert (RUNS["AD-06"], RUNS["AD-05"], RUNS["AD-55"], RUNS["M3"]) == ([1, 2, 3], [4, 5, 6], [7], [8]), RUNS
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'AD-05': [1, 2, 3], 'M3': [4], 'AD-55': [5], 'AD-06': [6, 7, 8]}

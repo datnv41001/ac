@@ -1,0 +1,6 @@
+note lines 245 | state lines [30]
+superseded lines [31, 32, 33, 34, 35]
+order lines [135, 139, 143]
+state head: - Current state after run 64 (2026-12-13 03:39, HEAD `fba91e6`; compact line; read with `grep -m1 "^- Current state after run" <note> > <tmp>` then `$W/tmp/r42_wrap_generic.py <tmp> <out> 1500`; the superseded bullets right below keep the older detail): lock o
+state tail: e/AD-05/`. Standing hazards: never leave `env` alone on a line, release the lock only with the run's own token, no `python3`, derive counters by script, no model calls unless a budget is written first
+index pointer: «state» state after run 64 (2026-12-13 03:39, HEAD `fba91e6`): AD-06 (SAA-09 Support/Admin in the sandbox) IN_PROGRESS with the data and API (run 63), the workspace page and Chromium journey, the startup fence test and the two status lines (`08f04f6`); remaining: the reviewer's check against the six stage criteria (first criterion 3, audit events per staff write), then move the sheet to archive part E, mark DONE and open AD-07; run 65 opens with the 32-run review and closes AD-06 (lock item `AD-06`), then AD-07 to AD-09, then AD-56; the eighth eight-run review opens at run 66; counters 64 productive, 12 without lock, 6 since review 7, 31 since review 32; items 58, DONE 15 

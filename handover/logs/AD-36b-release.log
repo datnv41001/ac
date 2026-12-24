@@ -1,0 +1,16 @@
+
+=== Lượt 18 · AD-36: tra giá có nguồn, điền số vào gói XD-02 (commit b2a1a35)
+xác nhận lúc 2026-12-12 00:02:01
+git rev-parse HEAD: b2a1a35d74cf09016180e068147d35bd83d77548
+backup/HEAD.txt:    b2a1a35d74cf09016180e068147d35bd83d77548
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds b2a1a35d74cf09016180e068147d35bd83d77548
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-36 started=2026-12-11T23:48:28 age=13 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-11, 23:48 đến 00:01: AD-36 tiếp tục ở mức tài liệu, không gọi mô hình (237 trước, 237 sau). Tải sáu trang công khai lúc 23:49 và một danh mục tệp lúc 23:52, lưu nguyên bản kèm mã băm ở `$W/evidence/AD-36/web/`; số chỉ lấy bằng script. Kết quả: giá Anthropic kèm tên model (Haiku 4.5, Sonnet 4.5, Opus 4.5, Sonnet 5.5, Opus 5.5); OpenAI 12 mức giá API nhưng chưa gắn tên model; RunPod 0,27 đến 0,89 USD một giờ cho card 24 GB VRAM; Qwen 7B Q4_K_M ở revision đã ghim 4 683 073 632 byte, giấy phép Apache-2.0; Qwen 14B Q4_K_M 8 988 110 496 byte; Gemini chưa trích được. Cỡ chi phí một lần chạy WF-03 với 2 505 token vào và 336 ra: từ 0,0002 đến 0,0209 USD. Gói XD-02: điền trường «Chi phí», sửa số đĩa ở «Rủi ro», thêm số đo ở «Vấn đề» và «Phương án đề xuất», thêm bảng giá và một dòng đo lại máy; hai trường «Tiêu chí nghiệm thu» và «Điều kiện dừng» giữ nguyên. Sửa ba đường dẫn ở trường 4 của phiếu AD-36 (thiếu `docs/`). Không đổi mã; bộ mặc định không chạy lại
+nhả khóa lúc 00:02:02 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

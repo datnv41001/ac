@@ -1,0 +1,17 @@
+AMC schema version 27 ready
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\migrations\apply.py", line 314, in <module>
+    publish_registry(conn, json.loads(args.publish_registry.read_text(encoding="utf-8")))
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\migrations\apply.py", line 29, in publish_registry
+    _publish_registry(conn, manifest)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\migrations\apply.py", line 33, in _publish_registry
+    validate_manifest(manifest)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\app\registry_compatibility.py", line 43, in validate_manifest
+    check_workflow(manifest)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\app\registry_compatibility.py", line 114, in check_workflow
+    raise ValueError(f"Unsupported adapter, role or skill version for {skill}")
+ValueError: Unsupported adapter, role or skill version for director
+Command failed: C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-MAIN-RUNTIME-QUAL\python\python.exe migrations/apply.py --publish-registry catalog/research-strategy-v1.json
+None
+> migrations/apply.py
+> migrations/apply.py --publish-registry catalog/research-strategy-v1.json

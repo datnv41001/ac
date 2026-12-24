@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r92.py", line 205, in <module>
+    no_stray_script(*SHEET)
+    ^^^^^^^^^^^^^^^
+NameError: name 'no_stray_script' is not defined

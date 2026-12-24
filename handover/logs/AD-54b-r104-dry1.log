@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r104.py", line 219, in <module>
+    c.swap(DASH, DOLD, f"DONE {DONE_AFTER}, OPEN {N['open_after']}, IN_PROGRESS {N['in_progress_after']} (AD-60), BLOCKED 3")
+                                                  ~^^^^^^^^^^^^^^
+KeyError: 'open_after'

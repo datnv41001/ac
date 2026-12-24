@@ -1,0 +1,10 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_threat_model_names_every_operation_layer_test_and_gap_of_the_four_sandbox_modules _
+tests\test_threat_model_stage3.py:79: in test_threat_model_names_every_operation_layer_test_and_gap_of_the_four_sandbox_modules
+    assert gap_rows and all(re.search(r"\bAD-\d+|[Mm]ục 11", row) for row in gap_rows), [row[:120] for row in gap_rows if not re.search(r"\bAD-\d+|[Mm]ục 11", row)]
+E   AssertionError: []
+E   assert ([])
+=========================== short test summary info ===========================
+FAILED tests/test_threat_model_stage3.py::test_threat_model_names_every_operation_layer_test_and_gap_of_the_four_sandbox_modules
+1 failed in 0.18s

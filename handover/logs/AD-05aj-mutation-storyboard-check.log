@@ -1,0 +1,48 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+___________ test_storyboard_edition_names_only_its_own_distribution ___________
+
+pool = <pool_lab.Lab object at 0x00000224174C2420>
+
+    @PG
+    def test_storyboard_edition_names_only_its_own_distribution(pool):
+        """Matrix row 3: the three `distribution.*` fields of the storyboard-edition route name a landing document, a landing package and
+        a distribution. A block of another scope, or one that names nothing, is refused and nothing is recorded; the run's own block is
+        accepted. The `visit_id` of the Landing form of the distribution is refused when it names no visit."""
+        lab, api = pool, pool.api
+        world = {}
+>       run_connected_distribution(lab, 2, handles=world)
+
+tests\test_storyboard_distribution.py:254: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_storyboard_distribution.py:100: in run_connected_distribution
+    base, owner, buyer, prep, snap, queued = start(lab, case, **args)
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_video_storyboard.py:53: in start
+    publish_registry(lab.owner, disk)
+migrations\apply.py:29: in publish_registry
+    _publish_registry(conn, manifest)
+migrations\apply.py:33: in _publish_registry
+    validate_manifest(manifest)
+app\registry_compatibility.py:43: in validate_manifest
+    check_workflow(manifest)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+manifest = {'workflow_id': 'WF-08/video-storyboard', 'workflow_version': 2, 'mode': 'dynamic-v1', 'profile': 'video-storyboard', ...}
+
+    def check_workflow(manifest):
+        from . import product_guide_runtime as guide
+        if manifest.get("workflow_id") == guide.WORKFLOW:
+            if manifest != guide.release_manifest() or not all(resolve(c) for c in manifest["contracts"].values()):
+                raise ValueError("Product guide release differs from the installed capability")
+            return
+        if manifest.get("workflow_id") == "WF-08/video-storyboard":
+            from .storyboard_contract import release_manifest
+            if manifest != release_manifest(manifest['workflow_version']) or not all(resolve(c) for c in manifest["contracts"].values()):
+>               raise ValueError("Storyboard release differs from the installed capability")
+E               ValueError: Storyboard release differs from the installed capability
+
+app\registry_compatibility.py:57: ValueError
+=========================== short test summary info ===========================
+FAILED tests/test_storyboard_distribution.py::test_storyboard_edition_names_only_its_own_distribution
+1 failed in 5.82s

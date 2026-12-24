@@ -1,0 +1,20 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_ test_a_declared_outcome_is_withdrawn_once_with_a_reason_counts_in_no_total_and_is_declared_again[sqlite] _
+tests\test_influence_execution.py:2101: in test_a_declared_outcome_is_withdrawn_once_with_a_reason_counts_in_no_total_and_is_declared_again
+    assert audit_of(brief["id"]) == sorted(before + events)
+E   AssertionError: assert [('influence....e3a024df6c5')] == [('influence....e3a024df6c5')]
+E     
+E     At index 4 diff: ('influence.outcome_withdraw', '8f2280ec-3261-489b-be64-fe3a024df6c5') != ('influence.outcome_withdrawn', '8f2280ec-3261-489b-be64-fe3a024df6c5')
+E     Use -v to get more diff
+_ test_a_declared_outcome_is_withdrawn_once_with_a_reason_counts_in_no_total_and_is_declared_again[postgres] _
+tests\test_influence_execution.py:2101: in test_a_declared_outcome_is_withdrawn_once_with_a_reason_counts_in_no_total_and_is_declared_again
+    assert audit_of(brief["id"]) == sorted(before + events)
+E   AssertionError: assert [('influence....8ac647b1f0a')] == [('influence....8ac647b1f0a')]
+E     
+E     At index 4 diff: ('influence.outcome_withdraw', '7752e08d-16b3-4f46-9b10-b8ac647b1f0a') != ('influence.outcome_withdrawn', '7752e08d-16b3-4f46-9b10-b8ac647b1f0a')
+E     Use -v to get more diff
+=========================== short test summary info ===========================
+FAILED tests/test_influence_execution.py::test_a_declared_outcome_is_withdrawn_once_with_a_reason_counts_in_no_total_and_is_declared_again[sqlite]
+FAILED tests/test_influence_execution.py::test_a_declared_outcome_is_withdrawn_once_with_a_reason_counts_in_no_total_and_is_declared_again[postgres]
+2 failed in 15.88s

@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r70_spotcheck.py", line 42, in <module>
+    check("next row", LEDGER.rstrip().split("\n")[-1].endswith(f"Lượt {F['run']} ({F['at']}): mở AD-09 bằng phiếu (`{F['commits']['sheet']}`), dữ liệu và API của MKT-14 với phép thử đạt trên SQLite và PostgreSQL lab (`{F['commits']['module']}`) |"))
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r70_spotcheck.py", line 21, in check
+    assert condition, name
+           ^^^^^^^^^
+AssertionError: next row

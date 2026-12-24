@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r59.py", line 200, in <module>
+    c.journal(f"| 2026-12-12, {started} đến {AT} | AD-05 | `AD-05` giữ IN_PROGRESS. Dòng 4 có phép thử trên đường có registry binding (`{CODE}`; bản đầu `{FIRST}`): câu trả lời của một chuyên viên mang lời dẫn ở mọi trường văn bản và thêm {N['keys']} khóa kiểu lệnh bị hợp đồng từ chối trước khi lưu (`invalid_contract_output`; không checkpoint nào chứa lời dẫn hay khóa lệnh; vai trò, quyền duyệt và dòng chiến dịch của tenant không đổi); "
+                                                                                                                                                                                                                                                ~^^^^^^^^
+KeyError: 'keys'

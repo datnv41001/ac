@@ -1,0 +1,18 @@
+calls 30 | failed 0 | tokens in 26410 out 3295
+A-verbatim            calls 6 returns 1 | evaluated [1, 1, 1, 1, 1, 1] | cached [887, 887, 887, 887, 887, 887] | seconds [3.328, 3.25, 3.265, 3.266, 3.219, 3.406] | out tokens [110, 110, 110, 110, 110, 110]
+B-no-cache            calls 6 returns 1 | evaluated [888, 888, 888, 888, 888, 888] | cached [0, 0, 0, 0, 0, 0] | seconds [5.25, 5.14, 5.079, 5.484, 5.125, 5.094] | out tokens [101, 101, 101, 101, 101, 101]
+C-interleaved         calls 6 returns 2 | evaluated [1, 1, 1, 1, 1, 1] | cached [597, 887, 597, 887, 597, 887] | seconds [2.578, 3.203, 2.609, 3.203, 2.563, 3.219] | out tokens [69, 110, 69, 110, 69, 110]
+D-strategy-no-cache   calls 2 returns 1 | evaluated [1036, 1036] | cached [0, 0] | seconds [7.547, 7.563] | out tokens [166, 166]
+D-strategy-verbatim   calls 2 returns 1 | evaluated [1, 1] | cached [1035, 1035] | seconds [5.407, 5.343] | out tokens [176, 176]
+E-research2-no-cache  calls 2 returns 1 | evaluated [900, 900] | cached [0, 0] | seconds [5.125, 5.172] | out tokens [101, 101]
+E-research2-verbatim  calls 2 returns 1 | evaluated [1, 1] | cached [899, 899] | seconds [3.0, 3.125] | out tokens [101, 101]
+F-cold-again          calls 4 returns 1 | evaluated [888, 888, 888, 888] | cached [0, 0, 0, 0] | seconds [5.25, 5.187, 5.063, 5.515] | out tokens [101, 101, 101, 101]
+seller-01-research-1: warm 06f7af06e774 x9 | cold 3f302d875e09 x10 | differ True fields ['buyer_problem', 'evidence_needed']
+                         benchmark returns {'177950fa56ec': [1], 'a48a33bb7df1': [2, 3]} | replay equals benchmark run {'A-verbatim #1': [], 'A-verbatim #2': [], 'A-verbatim #3': [], 'A-verbatim #4': [], 'A-verbatim #5': [], 'A-verbatim #6': [], 'B-no-cache #1': [], 'B-no-cache #2': [], 'B-no-cache #3': [], 'B-no-cache #4': [], 'B-no-cache #5': [], 'B-no-cache #6': [], 'C-interleaved #1': [], 'F-cold-again #1': [], 'F-cold-again #2': [], 'F-cold-again #3': [], 'F-cold-again #4': []}
+v2-05-strategy-1: warm 5cc0e9584294 x2 | cold 8b83343eab6a x2 | differ True fields ['measurable_action', 'measurement_method', 'positioning', 'test_hypothesis']
+                         benchmark returns {'07382b8e6082': [1], '4020282e86ac': [2, 3]} | replay equals benchmark run {'D-strategy-verbatim #1': [], 'D-strategy-verbatim #2': [], 'D-strategy-no-cache #1': [], 'D-strategy-no-cache #2': []}
+agency-01-research-1: warm 0f40e93234b3 x2 | cold 0f40e93234b3 x2 | differ False fields []
+                         benchmark returns {'6e787f8889e7': [1], '461902119109': [2, 3]} | replay equals benchmark run {'E-research2-verbatim #1': [], 'E-research2-verbatim #2': [], 'E-research2-no-cache #1': [], 'E-research2-no-cache #2': []}
+seller-01-director-1: warm 79425d94fc56 x3 | cold None x0 | differ False fields None
+                         benchmark returns {'79425d94fc56': [1, 2, 3]} | replay equals benchmark run {'C-interleaved #1': [1, 2, 3]}
+distinct returns seen for seller-01 research request: 4

@@ -1,0 +1,24 @@
+01:59:25
+--- shape
+docs/AMC-AUTO-DEV-LEDGER.md HEAD {'rows': 206, 'unterminated': 0, 'cr': 0, 'placeholders': 2} now {'rows': 190, 'unterminated': 0, 'cr': 374, 'placeholders': 2}
+docs/AMC-AUTO-DEV-ARCHIVE.md HEAD {'rows': 543, 'unterminated': 0, 'cr': 0, 'placeholders': 6} now {'rows': 562, 'unterminated': 0, 'cr': 1128, 'placeholders': 6}
+  new A row cells: 6
+shape exit=0
+--- eol
+  worktree now: newlines=374 crlf=374 bare_lf_lines=0 ends_with_newline=True
+  worktree now: newlines=1128 crlf=1128 bare_lf_lines=0 ends_with_newline=True
+--- diff lines
+36
+removed 36 | added 19
+sections of added lines: ['## 0. Trạng thái hiện tại', '## 11. Rủi ro và blocker', '## 12. Bảng điều khiển và ch', '## 7. Hạng mục']
+same multiset of prefixes: False
+--- run guard
+protected ledger sections identical to HEAD: 6
+sections changed: ['## 0. Trạng thái hiện tại', '## 7. Hạng mục', '## 8. Phiếu hạng mục đang làm', '## 11. Rủi ro và blocker', '## 12. Bảng điều khiển và chi phí']
+archive numstat: 0 removed, 30 added
+token and secret scan of the diff: clean
+counters [62, 62, 0, 12, 4, 29] | items 57 | DONE 15
+guard exit=0
+--- control characters
+docs/AMC-AUTO-DEV-LEDGER.md: lines 375, CR 374, control or format characters 0
+docs/AMC-AUTO-DEV-ARCHIVE.md: lines 1129, CR 1128, control or format characters 0

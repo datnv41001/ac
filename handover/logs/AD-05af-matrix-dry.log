@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r51_matrix.py", line 24, in <module>
+    assert (sqlite["passed"], sqlite["skipped"]) == (16, 15) and (lab["passed"], lab["skipped"]) == (31, 0) and (mutation["failed"], mutation["passed"], mutation["skipped"]) == (4, 12, 15), (sqlite, lab, mutation)
+                                                                                 ~~~^^^^^^^^^^^
+KeyError: 'skipped'

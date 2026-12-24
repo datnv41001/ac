@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r77_spotcheck.py", line 40, in <module>
+    and FACTS["calls"]["used"] == 0 and len(FP) == 12 and FP != FACTS["fingerprints_before"], (FACTS["run"], FACTS["counters_after"]))
+        ~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'used'

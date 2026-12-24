@@ -1,0 +1,34 @@
+Fs                                                                       [100%]
+================================== FAILURES ===================================
+___ test_proposal_cannot_use_a_brief_or_claim_outside_its_selection[sqlite] ___
+
+api = <starlette.testclient.TestClient object at 0x0000024CD9E184A0>
+
+    def test_proposal_cannot_use_a_brief_or_claim_outside_its_selection(api):
+        owner, s, issue = workspace_with_price_issue(api)
+        other_owner, other, other_issue = workspace_with_price_issue(api)
+        selected = s["params"]
+        correction = attestation(CASE, issue)
+        assert other_issue["claim"] not in selected["claims"]
+        assert other["params"]["workspace_brief_id"] != selected["workspace_brief_id"]
+    
+        def propose(body):
+            return api.post(s["marketing"] + "/clarifications/propose", headers=owner["headers"], json=body)
+    
+        def proposals(who, base, brief):
+            return accepted(api.get(base + "/clarifications", headers=who["headers"], params={"workspace_brief_id": brief}))["items"]
+    
+        proposal = {"selection": selected, "correction": correction}
+        # The claim is real, but it is not in this selection: it belongs to another workspace.
+        assert propose(proposal | {"correction": correction | {"claim": other_issue["claim"]}}).status_code == 404
+        # The workspace brief is real but of another workspace, or well-formed and unknown.
+        for brief in (other["params"]["workspace_brief_id"], str(uuid4())):
+>           assert propose(proposal | {"selection": selected | {"workspace_brief_id": brief}}).status_code == 404
+E           AssertionError: assert 409 == 404
+E            +  where 409 = <Response [409 Conflict]>.status_code
+E            +    where <Response [409 Conflict]> = <function test_proposal_cannot_use_a_brief_or_claim_outside_its_selection.<locals>.propose at 0x0000024CDB45C900>(({'selection': {'key': '7b4cc6a3dc5b45f187265d4c7cb40b07', 'workspace_brief_id': 'beedecdb-6ebe-4c26-a60f-657578522f03'...06-8327-1e77654f2274', 'unit': 'visit', 'document': 'Bảng giá tổng hợp service-01', 'locator': 'commercial-card', ...}} | {'selection': {'key': '7b4cc6a3dc5b45f187265d4c7cb40b07', 'workspace_brief_id': '626f91cc-49cb-4c15-857c-5c9d9bf95156'...9adc46f8437', 'brief_id': 'bb3d3133-f1ec-589a-bc29-6b6e4a35788e'}, 'workflow': 'WF-03/research-strategy-draft@3', ...}}))
+
+tests\test_clarification_proposal_scope.py:44: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_clarification_proposal_scope.py::test_proposal_cannot_use_a_brief_or_claim_outside_its_selection[sqlite]
+1 failed, 1 skipped in 2.58s

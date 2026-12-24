@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r110.py", line 95, in <module>
+    assert PAGEF["page_withdraw"] == 1 and PAGEF["page_part"] == 1 and PAGEF["page_withdrawn"] == 1 and PAGEF["test_steps"] == 1 and PAGEF["test_timing_keys"] == 1, PAGEF
+           ~~~~~^^^^^^^^^^^^^^^^^
+TypeError: 'int' object is not subscriptable

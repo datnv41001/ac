@@ -1,0 +1,34 @@
+service_items.id               varchar(36) <- new_id() fixed by the database or the path
+service_items.tenant_id        varchar(36) <- path fixed by the database or the path
+service_items.name             varchar(160) <- Service.name MaxLen=160
+service_items.description      varchar(2000) <- Service.description MaxLen=2000
+service_items.unit             varchar(40) <- Service.unit MaxLen=40
+service_items.currency         varchar(3) <- Service.currency -
+service_items.author_id        varchar(36) <- user id fixed by the database or the path
+service_items.request_key      varchar(96) <- NewService.request_key MaxLen=96
+service_items.request_digest   varchar(64) <- sha256 hex fixed by the database or the path
+quotes.id               varchar(36) <- new_id() fixed by the database or the path
+quotes.tenant_id        varchar(36) <- ? fixed by the database or the path
+quotes.client_id        varchar(36) <- Client.id fixed by the database or the path
+quotes.title            varchar(160) <- Terms.title MaxLen=160
+quotes.cover_note       varchar(2000) <- Terms.cover_note MaxLen=2000
+quotes.currency         varchar(3) <- Terms.currency -
+quotes.state            varchar(16) <- longest value: withdrawn (9) fixed by the database or the path
+quotes.digest           varchar(64) <- sha256 hex fixed by the database or the path
+quotes.author_id        varchar(36) <- user id fixed by the database or the path
+quotes.request_key      varchar(96) <- NewQuote.request_key MaxLen=96
+quotes.request_digest   varchar(64) <- sha256 hex fixed by the database or the path
+quote_lines.id               varchar(36) <- new_id() fixed by the database or the path
+quote_lines.tenant_id        varchar(36) <- ? fixed by the database or the path
+quote_lines.quote_id         varchar(36) <- ? fixed by the database or the path
+quote_lines.service_item_id  varchar(36) <- ServiceItem.id fixed by the database or the path
+quote_lines.name             varchar(160) <- ServiceItem.name fixed by the database or the path
+quote_lines.unit             varchar(40) <- ServiceItem.unit fixed by the database or the path
+orders.id               varchar(36) <- new_id() fixed by the database or the path
+orders.tenant_id        varchar(36) <- ? fixed by the database or the path
+orders.quote_id         varchar(36) <- ? fixed by the database or the path
+orders.digest           varchar(64) <- sha256 hex fixed by the database or the path
+orders.po_reference     varchar(120) <- OrderIn.po_reference MaxLen=120
+orders.currency         varchar(3) <- quotes.currency fixed by the database or the path
+orders.ordered_by       varchar(36) <- user id fixed by the database or the path
+columns too narrow: 0

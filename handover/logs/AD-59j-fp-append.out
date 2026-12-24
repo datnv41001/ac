@@ -1,0 +1,23 @@
+python                     : cpython-3.12.16
+packages equal to pins     : True
+fingerprint                : 2d202fae656d614d6e3189124c26a2fbcfecff7467e1b67177b6ae666665d256
+already recorded           : False
+released manifests         : 10 | contract names: 27
+adapters in this build     : 28 | distinct digests: 14
+recorded digests           : {'cpython-3.12.14': 14, 'cpython-3.12.16': 14}
+reviewed_runtime() now     : False
+frozen paths moved         : []
+RESULT: APPROVABLE
+recorded 2d202fae656d614d6e3189124c26a2fbcfecff7467e1b67177b6ae666665d256 for cpython-3.12.16 with 14 adapter digests
+reason  : AD-59 refund decision note: migrations/billing/005_refund_note.sql (billing_refunds.decision_note; billing_refund_step and refund_decide replaced in place, billing line [1, 2, 3, 4, 5]) registered in migrations/apply.py and migrations/billing_contract.py; app/billing_models.py (the column, the SQLite trigger billing_refund_step); app/billing_payments.py (the decision keeps its note: the SQLite write path, refund_view, the audit event)
+python                     : cpython-3.12.16
+packages equal to pins     : True
+fingerprint                : 2d202fae656d614d6e3189124c26a2fbcfecff7467e1b67177b6ae666665d256
+already recorded           : True
+released manifests         : 10 | contract names: 27
+adapters in this build     : 28 | distinct digests: 14
+recorded digests           : {'cpython-3.12.14': 14, 'cpython-3.12.16': 14}
+reviewed_runtime() now     : True
+frozen paths moved         : []
+RESULT: APPROVED
+Record this fingerprint, the commit and the reason in the development ledger.

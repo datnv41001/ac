@@ -1,0 +1,17 @@
+n_ctx: 8192
+remaining keys: ['n_discard', 'n_keep', 'n_predict', 'n_probs', 'post_sampling_probs', 'presence_penalty', 'reasoning_format', 'reasoning_in_content', 'repeat_last_n', 'repeat_penalty', 'seed', 'speculative.types', 'stream', 'temperature', 'timings_per_token', 'top_k', 'top_n_sigma', 'top_p', 'typical_p', 'xtc_probability', 'xtc_threshold']
+  dry_penalty_last_n: 64
+  frequency_penalty: 0.0
+  generation_prompt: ""
+  n_probs: 0
+  post_sampling_probs: false
+  presence_penalty: 0.0
+  reasoning_format: "none"
+  reasoning_in_content: false
+  repeat_last_n: 64
+  repeat_penalty: 1.0
+  seed: 4294967295
+  speculative.types: "none"
+  timings_per_token: false
+params mentioning cache: {}
+top-level mentions of cache: {}

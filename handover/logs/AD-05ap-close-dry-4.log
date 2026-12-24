@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r61.py", line 111, in <module>
+    assert all(m.group(6).strip() == "đạt" for m in added), [m.group(0)[:80] for m in added if m.group(6).strip() != "đạt"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['| 22 | `4fccc3f` | 3 | `tests/test_body_identifier_scope.py::test_no_request_bod', '| 54 | `05dc4a7` (đọc tại) | 3 | `tests/test_production_studios.py::test_scoped_', '| 54 | `05dc4a7` (đọc tại) | 3 | `tests/test_production_studios.py::test_scoped_', '| 54 | `05dc4a7` (đọc tại) | 3 | chưa có phép thử âm (thân hợp lệ ở `tests/test_']

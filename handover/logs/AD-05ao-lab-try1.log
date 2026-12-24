@@ -1,0 +1,10 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_instruction_in_a_research_page_stays_inside_the_source_on_a_registry_bound_run _
+tests\test_registry.py:396: in test_instruction_in_a_research_page_stays_inside_the_source_on_a_registry_bound_run
+    assert changed and {path for path, _, _ in changed} == {".knowledge.sources.S1.excerpt"}, changed[:3]
+E   AssertionError: []
+E   assert ([])
+=========================== short test summary info ===========================
+FAILED tests/test_registry.py::test_instruction_in_a_research_page_stays_inside_the_source_on_a_registry_bound_run
+1 failed in 9.34s

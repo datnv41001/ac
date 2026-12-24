@@ -1,0 +1,6 @@
+RED
+swapped: module app.influence.audit
+assert [] == [('influence....cef574d85d1')]
+  
+  Right contains one more item: ('influence.brief_created', '2ed314dc-8791-4111-bb67-4cef574d85d1')
+  Use -v to get more diff

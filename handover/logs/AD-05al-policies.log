@@ -1,0 +1,7 @@
+rls enabled, forced: (True, True)
+policies: 4
+guide_reader_edition | SELECT | RESTRICTIVE | {amc_runtime} | ((NOT ((content)::jsonb ? 'product_guide'::text)) OR (current_setting('amc.product_guide_protocol'::text, true) = 'guide/1'::text)) | None
+staff_insert | INSERT | PERMISSIVE | {amc_runtime} | None | (amc_acl.member_role((tenant_id)::text) = ANY (ARRAY['editor'::text, 'admin'::text, 'owner'::text]))
+staff_read | SELECT | PERMISSIVE | {amc_runtime} | (amc_acl.member_role((tenant_id)::text) = ANY (ARRAY['viewer'::text, 'editor'::text, 'admin'::text, 'owner'::text])) | None
+staff_update | UPDATE | PERMISSIVE | {amc_runtime} | (amc_acl.member_role((tenant_id)::text) = ANY (ARRAY['editor'::text, 'admin'::text, 'owner'::text])) | (amc_acl.member_role((tenant_id)::text) = ANY (ARRAY['editor'::text, 'admin'::text, 'owner'::text]))
+exit=0

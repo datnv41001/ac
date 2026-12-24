@@ -1,0 +1,12 @@
+index chars 26447 -> 4781 | note chars 196425 -> 231095 | cr in files: False
+index lines 14 -> 14
+other index lines unchanged: 13
+pointer chars 1511 | longest index line 1511
+state bullet at line 30 after the base caveats at line 28 | chars 27073 | line before it empty: True
+pieces of the old index line found verbatim in the state bullet: 105 of 116 (the others lie inside the six edited spans)
+new bullets after the run-42 order: ['- SUPERSEDED after run 43 (the knowledge group is closed; on', '- Forty-third scheduled run (lock item `AD-05`, token log `A', '- DEFECT OF MINE, corrected in the same turn (`b911835`; loc'] | then: - Next run order written in the ledger after run 43: run 44 
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r43_memory_verify.py", line 38, in <module>
+    assert lines[anchors[0] - 4].startswith("- SUPERSEDED after run 43") and lines[anchors[0] + 1].startswith("- ") and "run 42" in lines[anchors[0] + 1][:80]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

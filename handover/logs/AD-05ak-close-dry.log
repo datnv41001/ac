@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r56.py", line 121, in <module>
+    f"Sau đó: đóng M3: đối chiếu năm tiêu chí ở mục 9, đọc lại đoạn «Khi đóng một milestone» (đối chiếu điều lệ, {N['groups']} nhóm nghiệp vụ, {N['journeys']} hành trình, tiêu chí năng lực AI; ghi việc còn thiếu thành hạng mục mới ở mục 7), "
+                                                                                                                  ~^^^^^^^^^^
+KeyError: 'groups'

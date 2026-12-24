@@ -1,0 +1,26 @@
+Fs.s                                                                     [100%]
+================================== FAILURES ===================================
+___ test_authorization_cannot_stand_on_a_receipt_of_another_tenant[sqlite] ____
+
+api = <starlette.testclient.TestClient object at 0x000001939C88F020>
+
+    def test_authorization_cannot_stand_on_a_receipt_of_another_tenant(api):
+        owner, path, own = lab(api, "ReceiptOne")
+        receipt = accepted(queue(api, owner, path, own))
+        outsider, outside, foreign = lab(api, "ReceiptTwo")
+        foreign_receipt = accepted(queue(api, outsider, outside, foreign))
+        # The queue receipt of another tenant, offered as the authority that moves this tenant's preview on to question answering.
+        key = uuid4().hex
+        answers = [send(api, owner, path, key, own, "qa", previous_receipt=foreign_receipt["id"]) for _ in range(2)]
+        # A receipt that exists nowhere gets the very same answer.
+        nowhere = send(api, owner, path, uuid4().hex, own, "qa", previous_receipt=str(uuid4()))
+>       assert [(r.status_code, r.json()) for r in answers] == [(404, NOT_FOUND)] * 2 and (nowhere.status_code, nowhere.json()) == (404, NOT_FOUND)
+E       AssertionError: assert ([(409, {'deta...r snapshot'})] == [(404, {'deta... not found'})]
+E         
+E         At index 0 diff: (409, {'detail': 'Prior receipt covers a different operation or snapshot'}) != (404, {'detail': 'Knowledge resource not found'})
+E         Use -v to get more diff)
+
+tests\test_knowledge_authorize_identifier_scope.py:43: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_knowledge_authorize_identifier_scope.py::test_authorization_cannot_stand_on_a_receipt_of_another_tenant[sqlite]
+1 failed, 1 passed, 2 skipped in 3.27s

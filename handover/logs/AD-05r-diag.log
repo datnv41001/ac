@@ -1,0 +1,2 @@
+before 28 | after 29 | added [('POST', '/api/diagnostic-in-memory-route')]
+the guard reports the new route with an identifier field: yes

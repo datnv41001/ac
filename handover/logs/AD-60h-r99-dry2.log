@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r99.py", line 133, in <module>
+    assert F1[0] == "26253da" and F1[1:] == [1232, 758, 474, 43], F1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['ecc2f15', 1224, 754, 470, 43]

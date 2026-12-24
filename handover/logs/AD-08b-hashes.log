@@ -1,0 +1,30 @@
+listed 19 | listed but changed: ['close-receipt.txt'] | listed but absent: []
+added   ce575763867a97c7 closing-facts-69.json
+added   136132ed1ff01973 summary-lines-69.txt
+added   199d6210de210a1a r69.py
+added   602f894195d3fc93 r69_patch.py
+added   8ed4ad06f9a19bdd r69_docs.py
+added   47d00761ab21094b r69_lines.py
+added   c5d2fa18c239ffe3 r69_labels.py
+added   c0ea6ea5a13de166 r69_spotcheck.py
+added   d3aeacf8096410c0 r69_memory.py
+added   7b02607919bb754e r69_memcheck.py
+added   696863c557b0f200 r69_docsources.py
+added   1976dcd3388551fd r69_signal.py
+added   faae48178c4e138c r69_debug.py
+added   2a43ae0c732c5b90 r69_fix1.py
+added   f27e8c970bc1ec02 r69_fix2.py
+added   61ee25f5a1052ceb run_close-r69.py
+updated 31a61ce08634a398 -> b8eaa2db6c1c9c48 close-receipt.txt
+written: 35 lines
+--- verify root
+listed 35 | listed but changed: [] | listed but absent: []
+--- browser
+written: 37 lines
+listed 37 | listed but changed: [] | listed but absent: []
+--- browser-committed
+written: 37 lines
+listed 37 | listed but changed: [] | listed but absent: []
+--- drafts
+written: 3 lines
+listed 3 | listed but changed: [] | listed but absent: []

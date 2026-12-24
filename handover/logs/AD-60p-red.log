@@ -1,0 +1,19 @@
+FsFs                                                                     [100%]
+================================== FAILURES ===================================
+_ test_a_declared_outcome_is_withdrawn_once_with_a_reason_counts_in_no_total_and_is_declared_again[sqlite] _
+tests\test_influence_execution.py:2083: in test_a_declared_outcome_is_withdrawn_once_with_a_reason_counts_in_no_total_and_is_declared_again
+    assert (wrong["status"], wrong["withdraw_reason"], wrong["withdrawn_at"], wrong["withdrawn_by"]) == ("declared", None, None, None)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'withdraw_reason'
+_ test_rival_writes_reach_the_refusal_of_the_withdrawal_and_the_database_keeps_its_rules[sqlite] _
+tests\test_influence_execution.py:2201: in test_rival_writes_reach_the_refusal_of_the_withdrawal_and_the_database_keeps_its_rules
+    refused(with_flush_error(lambda: DBAPIError("upd", {}, Exception("withdraw")), lambda: api.put(url + "/withdraw", headers=editor["headers"], json=withdrawal(row))),
+tests\test_influence_execution.py:54: in refused
+    assert response.status_code == status, (response.status_code, response.text)
+E   AssertionError: (404, '{"detail":"Not Found"}')
+E   assert 404 == 409
+E    +  where 404 = <Response [404 Not Found]>.status_code
+=========================== short test summary info ===========================
+FAILED tests/test_influence_execution.py::test_a_declared_outcome_is_withdrawn_once_with_a_reason_counts_in_no_total_and_is_declared_again[sqlite]
+FAILED tests/test_influence_execution.py::test_rival_writes_reach_the_refusal_of_the_withdrawal_and_the_database_keeps_its_rules[sqlite]
+2 failed, 2 skipped, 43 deselected in 10.02s

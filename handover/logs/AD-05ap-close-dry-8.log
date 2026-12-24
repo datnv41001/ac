@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r61.py", line 180, in <module>
+    assert pg, c.rows[c._line("| Kiểm thử |")][:400]
+           ^^
+AssertionError: | Kiểm thử | Mặc định 1097 phép thử trên SQLite: 694 đạt, 403 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (lượt 00:18 ngày 13/12/2026, cây `41a79b9`; sàn và lý do mỗi lần tăng ghi ở dòng «Sàn test» và trường 11 của phiếu AD-05). Số của lượt 15:53 ngày 11/12/2026: 972 phép thử, 635 đạt, 337 bỏ qua. Cùng bộ có nhánh PostgreSQL, lược đồ 27 (lượt 15:53, cây mã `00813faf`): 944 đạt, 3 lỗi thuộc AD-44, 2 bỏ 

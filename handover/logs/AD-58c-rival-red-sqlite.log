@@ -1,0 +1,27 @@
+FsFs                                                                     [100%]
+================================== FAILURES ===================================
+_ test_a_rival_write_between_the_read_and_the_write_is_answered_409_and_keeps_nothing[sqlite] _
+tests\test_quotes.py:384: in test_a_rival_write_between_the_read_and_the_write_is_answered_409_and_keeps_nothing
+    editor = staff(api, base, owner, "Editor", "Editor")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_quotes.py:48: in staff
+    invite_member(api, base, owner["headers"], member["headers"], email=member["email"], role=role)
+tests\identity_fixtures.py:60: in invite_member
+    assert created.status_code == 201, created.status_code
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: 422
+___________ test_a_value_of_spaces_alone_is_an_invalid_body[sqlite] ___________
+tests\test_quotes.py:446: in test_a_value_of_spaces_alone_is_an_invalid_body
+    editor = staff(api, base, owner, "Editor", "Editor")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_quotes.py:48: in staff
+    invite_member(api, base, owner["headers"], member["headers"], email=member["email"], role=role)
+tests\identity_fixtures.py:60: in invite_member
+    assert created.status_code == 201, created.status_code
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: 422
+=========================== short test summary info ===========================
+FAILED tests/test_quotes.py::test_a_rival_write_between_the_read_and_the_write_is_answered_409_and_keeps_nothing[sqlite]
+FAILED tests/test_quotes.py::test_a_value_of_spaces_alone_is_an_invalid_body[sqlite]
+2 failed, 2 skipped, 8 deselected in 2.83s
+pytest exit=1

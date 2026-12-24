@@ -1,0 +1,17 @@
+.........ssssssssssssss.......................................ss.......s [  7%]
+.s.s.s.ss.ssss....................ssssssssssssssssssss..ss.............. [ 15%]
+....s..ssssssssssssssss................s..............s.s.s..s......s..s [ 23%]
+.s.s.ss...s.s.ss.s.s.ssss.s.s.ss....s.....sss...ss.......ss.s..s........ [ 30%]
+.........s.s.sss.s.s.sssssssssssssss................s....s.s.s..s..s...s [ 38%]
+ssss.s.s.s.s.s.s.s.s...sss.sss.s...sss...sss.ss.s......s.s.s.........ss. [ 46%]
+..........................sssssssss....s.sss.s...sssssssssssssssssssssss [ 54%]
+sssss.ssss..ss.......s...................sss.sssssss..s.s.s.sssssss....s [ 61%]
+............ssssssss.ss.s.ss.s.s.s.ss.s.ss..........s..s..s............. [ 69%]
+...........sssss................ssss..ss.ssss................s...ssssss. [ 77%]
+............sssssssssssssss....................................ssssss... [ 85%]
+...................................................ssssss.s.s.ssssssssss [ 92%]
+.ssssssss...........................................s.s.ss..ss.s..s                                   [100%]
+skip inventory: 333 reports written to C:/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/evidence/AD-33/skip-inventory.json
+
+598 passed, 333 skipped, 43 subtests passed in 617.05s (0:10:17)
+pytest exit=0

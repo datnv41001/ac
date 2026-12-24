@@ -1,0 +1,45 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 2 items
+
+tests\browser_support_ops.py F.                                          [100%]
+
+================================== FAILURES ===================================
+_ test_staff_run_help_center_tickets_and_flags_while_client_reads_and_replies_from_keyboard[sqlite] _
+tests\browser_support_ops.py:239: in test_staff_run_help_center_tickets_and_flags_while_client_reads_and_replies_from_keyboard
+    expect(seen).to_contain_text("Trao đổi (2)")
+E   AssertionError: Locator expected to contain text 'Trao đổi (2)'
+E   Actual value: None
+E   Error: element(s) not found 
+E   Call log:
+E     - Expect "to_contain_text" locator("#support-ops-ticket-list article.support-card").filter(has_text="Không xuất được báo cáo tháng") with timeout 5000ms
+E     - waiting for locator("#support-ops-ticket-list article.support-card").filter(has_text="Không xuất được báo cáo tháng")
+E   
+E   Aria snapshot:
+E   - link "Đến nội dung chính":
+E     - /url: "#main-content"
+E   - main:
+E     - button "Mở điều hướng"
+E     - button "Agency"
+E     - button "Làm mới workspace"
+E     - button "Tài khoản và giao diện"
+E     - paragraph: Client A
+E     - region "Trung tâm trợ giúp và phiếu hỗ trợ":
+E       - heading "Trung tâm trợ giúp và phiếu hỗ trợ" [level=2]
+E       - button "Đọc lại"
+E       - paragraph: Đọc hướng dẫn trước khi mở phiếu. Nhân viên lập bài, gán và xử lý phiếu, trả lời công khai hoặc ghi chú nội bộ khách không thấy, và nâng cấp phiếu thành sự cố. Khách chỉ thấy bài đã xuất bản dành cho khách và phiếu của mình.
+E       - tablist "Phần của trung tâm trợ giúp":
+E         - tab "Trung tâm trợ giúp"
+E         - tab "Phiếu hỗ trợ" [selected]
+E       - status
+E       - tabpanel "Phiếu hỗ trợ":
+E         - heading "Phiếu hỗ trợ" [level=3]
+E         - group: Mở phiếu hỗ trợ
+E         - paragraph: Chưa có phiếu hỗ trợ nào.
+E     - text: AI Marketing Company · Phiên bản phát triển nội bộ.
+=========================== short test summary info ===========================
+FAILED tests/browser_support_ops.py::test_staff_run_help_center_tickets_and_flags_while_client_reads_and_replies_from_keyboard[sqlite]
+======================== 1 failed, 1 passed in 25.75s =========================

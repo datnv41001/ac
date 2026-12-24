@@ -1,0 +1,15 @@
+tree a0e589b uncommitted=12
+started 2026-12-13 03:19:19
+.....F                                                                   [100%]
+================================== FAILURES ===================================
+______________ test_startup_refuses_a_partial_support_desk_line _______________
+tests\test_support_desk.py:261: in test_startup_refuses_a_partial_support_desk_line
+    owner.begin()
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:898: in begin
+    raise exc.InvalidRequestError(
+E   sqlalchemy.exc.InvalidRequestError: This connection has already initialized a SQLAlchemy Transaction() object via begin() or autobegin; can't call begin() here unless rollback() or commit() is called first.
+=========================== short test summary info ===========================
+FAILED tests/test_support_desk.py::test_startup_refuses_a_partial_support_desk_line
+1 failed, 5 passed in 12.91s
+pytest exit=1
+ended 2026-12-13 03:19:36

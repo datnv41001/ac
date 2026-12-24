@@ -1,0 +1,35 @@
+Fss                                                                      [100%]
+================================== FAILURES ===================================
+__ test_resolution_cannot_stand_on_a_qualification_of_another_tenant[sqlite] __
+
+api = <starlette.testclient.TestClient object at 0x000001E694C98B30>
+sqlite_gate_only = None
+content_lab = ({'id': '3871f7d8-97b0-4767-ae54-0dc632d4fbe9', 'tenant': '6c230da9-559e-44c8-820d-659cdfcc2249', 'email': 'Agency-b36...f5aabf736cbc1e6f9b875031358e33a', 'workflow': 'WF-13/landing-seo-draft@5', 'version': 'amc.marketing-manifest/1', ...})
+
+    def test_resolution_cannot_stand_on_a_qualification_of_another_tenant(api, sqlite_gate_only, content_lab):
+        owner, viewer, editor, path, data, snap = content_lab
+        qa = reader(api, owner, "admin")
+        mandate = revision(api, owner, data["path"], "content-mandate", "qualification", {"approver_id": qa["id"], **BASIS}, visibility="restricted")
+        outsider = account(api, "MandateOutsider")
+        foreign_qa = reader(api, outsider, "admin")
+        foreign = revision(api, outsider, scope(api, outsider, "Mandate outside"), "content-mandate", "qualification", {"approver_id": foreign_qa["id"], **BASIS}, visibility="restricted")
+        handle = next(f["id"] for f in snap["projection"]["facts"] if f["wording"] == "Matte surface")
+        submitted = submit_copy(api, path, editor, f"[{handle}] A matte finish for this sample — Indoor use only")
+        report = accepted(api.get(path + "/content-evidence", headers=qa["headers"]))
+        row = next(r for r in report["statements"] if r["outcome"] == "unresolved")
+        values = submitted | {"handle": handle, "statement_id": row["id"], "qualification_revision": mandate["id"],
+                              "reason": "Compared the paraphrase with the signed matte finish declaration; the indoor limit remains."}
+        endpoint = path + "/content-evidence/resolutions"
+        # The qualification of another tenant's reviewer, offered as this reviewer's authority: refused, and nothing is recorded.
+        for _ in range(2):
+            refused = api.post(endpoint, headers=qa["headers"], json=values | {"qualification_revision": foreign["id"]})
+>           assert (refused.status_code, refused.json()) == (404, NOT_FOUND)
+E           AssertionError: assert (409, {'detai...im category'}) == (404, {'detai...e not found'})
+E             
+E             At index 0 diff: 409 != 404
+E             Use -v to get more diff
+
+tests\test_reviewer_qualification_scope.py:39: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_reviewer_qualification_scope.py::test_resolution_cannot_stand_on_a_qualification_of_another_tenant[sqlite]
+1 failed, 2 skipped in 5.05s

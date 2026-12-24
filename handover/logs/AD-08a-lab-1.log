@@ -1,0 +1,14 @@
+tree 80cb8ce uncommitted=9
+started 2026-12-13 10:18:15
+....F...                                                                 [100%]
+================================== FAILURES ===================================
+__ test_only_staff_of_this_tenant_read_change_cancel_or_grant_work[postgres] __
+tests\test_billing.py:327: in test_only_staff_of_this_tenant_read_change_cancel_or_grant_work
+    with pytest.raises(DBAPIError) as refused_by:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE DBAPIError
+=========================== short test summary info ===========================
+FAILED tests/test_billing.py::test_only_staff_of_this_tenant_read_change_cancel_or_grant_work[postgres]
+1 failed, 7 passed in 11.36s
+pytest exit=1
+ended 2026-12-13 10:18:29

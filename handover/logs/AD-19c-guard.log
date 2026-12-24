@@ -1,0 +1,5 @@
+protected ledger sections identical to HEAD: 6
+sections changed: ['## 0. Trạng thái hiện tại', '## 7. Hạng mục', '## 8. Phiếu hạng mục đang làm', '## 9. Milestone hiện tại và tiêu c', '## 11. Rủi ro và blocker', '## 12. Bảng điều khiển và chi phí']
+archive numstat: 0 removed, 33 added
+token and secret scan of the diff: clean
+counters [75, 74, 1, 12, 1, 9] | items 62 | DONE 20

@@ -1,0 +1,23 @@
+listed 13 | listed but changed: ['close-receipt.txt'] | listed but absent: []
+added   1f68102efa2d2ce8 r64.py
+added   2fbceb165e2cd50f r64_lines.py
+added   66a568c7b9511e54 r64_ui_manifest.py
+added   e9d3f6e126bfa53a r64_labels.py
+added   8e9c7dbcb30cd8f1 r64_memcheck.py
+added   47d09b9c35aef083 r64_memory.py
+added   8da258fd1608d49e r64_anchorcheck.py
+added   415688b45c1ec169 r64_spotcheck.py
+added   5c419b30abd81364 r64_observations.py
+added   557fdcb70169cd8e r64_contrast_debug.py
+added   662f054ed30ada29 r64_member_debug.py
+added   803eb0b4b7f722d3 r64_pool_check.py
+added   95ba7d7efb1e782e r64_fence.py
+added   d5e4df02418429cf r64_docs.py
+added   a39a3f4dbe815d5b r64_settle_fix2.py
+added   792bd813fd83afaf r64_journey_pages.py
+added   dfa82e5538268b3b closing-facts-64.json
+added   b3405a7951cc5d2d summary-lines-64.txt
+added   af5f4a1e23c76503 support-ui-sha256.txt
+updated 10b8684e149bd0a7 -> ed0b6c278d76d39e close-receipt.txt
+written: 32 lines
+listed 32 | listed but changed: [] | listed but absent: []

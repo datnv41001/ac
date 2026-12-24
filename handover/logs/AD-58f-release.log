@@ -1,0 +1,15 @@
+=== Lượt 85: mã phần hai AD-58 (hợp đồng từ SOW đã ký và phụ lục đánh số) đạt trên SQLite và PostgreSQL lab
+xác nhận lúc 2026-12-14 03:58:05
+git rev-parse HEAD: d341e848b89395ace5ac3e1603694e1c641c5579
+backup/HEAD.txt:    d341e848b89395ace5ac3e1603694e1c641c5579
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds d341e848b89395ace5ac3e1603694e1c641c5579
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-58 started=2026-12-14T03:33:50 age=24 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-14, 03:33 đến 03:56: `AD-58` (IN_PROGRESS), không gọi mô hình. Mã phần hai (`2882088`): mở rộng phiếu trước mã, thêm hợp đồng từ SOW đã ký và phụ lục đánh số (`003_contracts.sql` mức 3, `app/contracts.py`, `app/contract_models.py`, bản in tất định, ghim kiểm kê `POST .../contracts`). Lab bắt và đã sửa 2 lỗi (trigger thiếu `wanted = 'nobody'`; `FOR UPDATE` hàng cha gây chờ khóa FK khi đua phụ lục). `tests/test_contracts.py` (7 hàm): SQLite 6 đạt / 6 bỏ qua, PostgreSQL lab 12 đạt; `test_quotes.py` + `test_commercial.py` lab 24 đạt; 4/4 đột biến bị bắt. Bộ mặc định trên `2882088`: 1171 thu thập, 729 đạt, 442 bỏ qua, 0 lỗi, 43 subtest đạt (380,64 s), sàn tăng 6 đạt và 6 bỏ qua. Ruff đạt; fingerprint `e988ca1723de` ghi. Ứng dụng báo lịch `enabled` 0, `paused` ở đầu lượt, lượt thứ mười hai liên tiếp, trong khi lượt vẫn tới
+nhả khóa lúc 03:58:05 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

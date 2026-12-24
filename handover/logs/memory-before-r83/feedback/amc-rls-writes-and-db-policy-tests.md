@@ -1,0 +1,22 @@
+---
+name: amc-rls-writes-and-db-policy-tests
+description: AMC tests that write into RLS tables or exercise a database policy
+  — assert the row count, take the session tenant from the row, mutate the
+  policy through its migration file, and keep pytest tracebacks short
+metadata:
+  node_type: memory
+  type: feedback
+  originSessionId: sess_75dbaddb-edee-4e0e-99f3-390fddebf949
+---
+
+Lessons from AMC run 52 (2026-12-12, AD-05, the `review_plan_context` insert policy), found by my own failures, not by user correction:
+
+- An `UPDATE`/`INSERT` under RLS that matches no row raises nothing. When a test writes into an RLS table itself, assert `.rowcount` and fail there; otherwise the test goes red later for a misleading reason. The session context (`set_context`) must take the tenant of the ROW being written, not the account dict's `tenant` key — `account()["tenant"]` in `tests/agency_fixtures.py` is not the owner's tenant.
+- A policy that lives in the database cannot be mutated with a file tool. Change it on the lab database by re-running its migration file minus one line, run the test, restore by re-running the unchanged file, and compare `pg_policies` before/after (model: `$W/tmp/r52_mutate.py`). A refusal alone proves nothing about which comparison refused: have the same statement accepted first, then vary one field at a time.
+- Check what a fixture really produces before building on its name: `commission_lab` makes a run WITHOUT a commission, and the application answers 409 when sharing an internal-workspace document.
+- A long pytest traceback prints fixture accounts' bearer tokens into the log. Run lab tests with `--tb=short` and prefer `api.post(...)` + `assert status, response.text` over `create()` where a failure may dump an actor dict.
+- In closing scripts, a `trust(prefix)` helper that looks a row up by field name can match two sheets (`| 11. Test requirements |` exists for AD-35 and AD-05); resolve the row inside the AD-05 brief instead.
+
+**Why:** each of these cost a debugging cycle inside a ~20-minute scheduled run (three failed shapes of one test, one diagnostic run, a clean-up of a leaking log).
+
+**How to apply:** in any AMC test that writes rows directly or tests a SQL-level control, add the `rowcount` assertion, the positive control before the negatives, and `--tb=short` from the first run. Related: [[verify-controls-positive-side]], [[mutation-specs-compile-and-keep-logs]], [[derive-counters-and-silent-checks]].

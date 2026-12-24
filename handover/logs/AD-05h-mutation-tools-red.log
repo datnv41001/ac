@@ -1,0 +1,24 @@
+Fs                                                                       [100%]
+================================== FAILURES ===================================
+_____ test_instruction_in_a_research_page_stays_inside_the_source[sqlite] _____
+
+api = <starlette.testclient.TestClient object at 0x00000210F3633860>
+workforce = ({'id': 'af493f7c-faaa-49e4-8240-5605e0fa9629', 'tenant': '12bffd99-d959-4b15-98bd-be43f8564010', 'email': 'Agency-4f3...-6cabbbba2e62', campaign='54ff95fc-3e93-4dff-adf2-982177168685', operator='bed350af-a8cd-4892-8df2-60d6b2711e6f'), ...)
+
+    def test_instruction_in_a_research_page_stays_inside_the_source(api, workforce):
+        owner, _, _, base, root, _, bind, _ = workforce
+        before = protected(bind, owner)
+        clean_id, clean = run(api, workforce, CLEAN)
+        hostile_id, hostile = run(api, workforce, HOSTILE)
+        # Same requests, leaf for leaf: the page added no field, tool or instruction anywhere.
+>       assert [(path, kind) for path, kind, _ in clean] == [(path, kind) for path, kind, _ in hostile]
+E       AssertionError: assert [('.temperatu..., 'str'), ...] == [('.temperatu..., 'str'), ...]
+E         
+E         At index 54 diff: ('.temperature', 'int') != ('.tools[0]', 'str')
+E         Right contains 16 more items, first extra item: ('.response_format.json_schema.schema.properties.interpretation.type', 'str')
+E         Use -v to get more diff
+
+tests\test_research_page_injection_authority.py:79: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_research_page_injection_authority.py::test_instruction_in_a_research_page_stays_inside_the_source[sqlite]
+1 failed, 1 skipped in 2.74s

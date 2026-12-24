@@ -1,0 +1,40 @@
+ok | facts file: run 79, counters after, the item commit, no item in progress, no model call, two fingerprints
+ok | HEAD is a records commit on main with a clean tree, above the item commit and the records of run 78
+ok | backup/HEAD.txt equals HEAD
+ok | the records commit touches the ledger and the archive only
+ok | the item commit touches exactly the six files of the item
+ok | numstat of the records commit: the ledger loses the sheet, the archive only gains
+ok | «Lượt trước»: day, start, end, the item closed, the item commit
+ok | counter «Lượt đã lấy khóa, tính dồn» = 79
+ok | counter «Trong đó có tiến triển» = 78
+ok | counter «Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng» = 1
+ok | counter «Lượt BUSY hoặc BLOCKED: không có khóa» = 12
+ok | counter «Lượt có tiến triển từ review 8 gần nhất» = 5
+ok | counter «Lượt có tiến triển từ lần rà 32 gần nhất» = 13
+ok | items row: 62 items, DONE 21, OPEN 38, IN_PROGRESS 0, BLOCKED 3
+ok | no item row is IN_PROGRESS; the row of AD-56 is DONE and names the item commit and the document
+ok | the sheet of AD-56 left section 8
+ok | «Hạng mục đang làm»: nothing in progress, AD-56 closed, the next run opens AD-58
+ok | checkpoint: written in this run, the next run opens AD-58 by its sheet, names r79.py once, keeps its first and last clauses
+ok | «Lịch»: checked at 23:58 on 13/12, the schedule reported paused in runs 74 to 79, seventy-nine runs with the lock and seventy-eight with progress
+FAILED | «Sàn test»: new head with the tree, the time, the numbers and the reason of the floor | | Sàn test | Mặc định (SQLite): chạy lại ở lượt 00:36 ngày 14/12/2026 trên cây `00baf8e` (đóng AD-56: hai sửa đổi nhỏ của `app/webhooks.py` và hai hàm phép thử mới trong `tests/test_webhooks.py`; tài 
+ok | «Kiểm thử»: the default numbers of this run
+ok | the fingerprint row names the newest fingerprint, the first of this run and the count
+ok | section 10 of the ledger is not changed
+ok | «Việc kế»: AD-56 closed with the item commit, the next item opens by its sheet, the model list names r79.py once
+ok | the run table of the ledger names this run with the item commit
+ok | section 11: the risk row of the matrix and the risk row of the receiver carry this run
+ok | section 9 and 12: M3, the stage, the value and the testing rows speak of the closed item
+ok | the test file has as many functions as the facts say, among them the two regression tests
+ok | the receiver stamps each event after the newest one of its endpoint and names the endpoint by values read before the write
+FAILED | the module document: five parts, nine citations that exist, the level and what is not done
+ok | the matrix: CRLF kept, the original row 5 unchanged, the new row under it with the citations of the facts
+ok | the threat model: one row 5 and it cites the webhook test
+ok | journal row: one, six cells, the first data row of the run table, names the item commit
+ok | one new decision on top of the decision table: closing AD-56 after the two fixes
+ok | three measurement rows on top of the measurement table: the default suite, the journey, the test file
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r79_spotcheck.py", line 149, in <module>
+    len(sheets) == 1 and sheets[0] > A.index("## E.") and sum(1 for line in block if re.match(r"^\| \d+\. ", line)) == 15
+                                     ^^^^^^^^^^^^^^^^
+ValueError: '## E.' is not in list

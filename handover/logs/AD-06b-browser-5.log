@@ -1,0 +1,22 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+E   AssertionError: Locator expected to be focused
+    Actual value: inactive 
+    Call log:
+      - Expect "to_be_focused" locator("#support-list article").filter(has_text="Landing page shows last year's price").get_by_role("heading", name="Landing page shows last year's price") with timeout 5000ms
+      - waiting for locator("#support-list article").filter(has_text="Landing page shows last year's price").get_by_role("heading", name="Landing page shows last year's price")
+        14 × locator resolved to <h3>Landing page shows last year's price</h3>
+           - unexpected value "inactive"
+    
+    Aria snapshot:
+    - heading "Landing page shows last year's price" [level=3]
+C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\tests\browser_support_desk.py:127: AssertionError: Locator expected to be focused
+============================== warnings summary ===============================
+..\..\..\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:1507
+  C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:1507: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; anyio
+    self._mark_plugins_for_rewrite(hook, disable_autoload)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/browser_support_desk.py::test_reporter_and_owner_close_an_incident_through_the_page[sqlite]
+1 failed, 1 warning in 11.56s

@@ -1,0 +1,17 @@
+fields: 15 | order 1..15: True
+field  1 | cells 1 | body chars  240 | closing pipe True | within cap True
+field  2 | cells 1 | body chars 1722 | closing pipe True | within cap True
+field  3 | cells 1 | body chars 1054 | closing pipe True | within cap True
+field  4 | cells 1 | body chars 1140 | closing pipe True | within cap True
+field  5 | cells 1 | body chars  232 | closing pipe True | within cap True
+field  6 | cells 1 | body chars 2646 | closing pipe True | within cap True
+field  7 | cells 1 | body chars  755 | closing pipe True | within cap True
+field  8 | cells 1 | body chars 1744 | closing pipe True | within cap True
+field  9 | cells 1 | body chars 1102 | closing pipe True | within cap True
+field 10 | cells 1 | body chars  697 (cap 700) | closing pipe True | within cap True
+field 11 | cells 1 | body chars  445 (cap 500) | closing pipe True | within cap True
+field 12 | cells 1 | body chars  822 | closing pipe True | within cap True
+field 13 | cells 1 | body chars  391 | closing pipe True | within cap True
+field 14 | cells 1 | body chars  253 | closing pipe True | within cap True
+field 15 | cells 1 | body chars  827 | closing pipe True | within cap True
+BAD: 0

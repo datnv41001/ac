@@ -1,0 +1,54 @@
+tree b984555 + new tests/test_c3_fact_order.py (code unchanged)
+Fs.sFF                                                                   [100%]
+================================== FAILURES ===================================
+_____________ test_facts_are_numbered_in_the_listed_order[sqlite] _____________
+
+api = <starlette.testclient.TestClient object at 0x000001BCD767DFA0>
+workforce = ({'id': '5d81ece6-55d8-4e82-ace5-333e6d4df921', 'tenant': 'cb8b6b0e-d61f-42dd-b4f3-a34acff5c1af', 'email': 'Agency-7cf...-5f4fc1ae1123', campaign='88fa8aec-b338-4870-af22-1c33ac3e892e', operator='de5781a1-013d-452d-854d-20e287d46e1e'), ...)
+
+    def test_facts_are_numbered_in_the_listed_order(api, workforce):
+        owner, reader, _, base, root, scope, _, brief = workforce
+        api.put(root + "/briefs/" + brief["id"] + "/submission", headers=reader["headers"], json=DATA).raise_for_status()
+        prep = prepared(api, owner, base, scope.client, scope.brand, scope.campaign, brief["id"], case={"facts": FACTS})
+        wording = dict(zip(prep["params"]["claims"], [fact["wording"] for fact in FACTS], strict=True))
+        # The opposite of revision-id order: numbering by revision id cannot pass this by chance.
+        listed = sorted(wording, reverse=True)
+        prep["params"]["claims"] = listed
+        projection = capture(api, owner, prep)["projection"]
+>       assert [(fact["id"], fact["wording"]) for fact in projection["facts"]] == [("F1", wording[listed[0]]), ("F2", wording[listed[1]])]
+E       AssertionError: assert [('F1', 'Chịu...Bề mặt nhám')] == [('F1', 'Bề m...ong 30 phút')]
+E         
+E         At index 0 diff: ('F1', 'Chịu nước trong 30 phút') != ('F1', 'Bề mặt nhám')
+E         Use -v to get more diff
+
+tests\test_c3_fact_order.py:28: AssertionError
+_________ test_a_stored_manifest_is_read_in_the_order_it_was_numbered _________
+
+    def test_a_stored_manifest_is_read_in_the_order_it_was_numbered():
+        listed = ["claim-b", "claim-a"]
+        current = {"options": {"claims": listed, "workflow": "WF-03"}, "claim_order": "listed"}
+        earlier = {"options": {"claims": listed, "workflow": "WF-03"}}  # prepared before listed order applied: numbered by revision id
+>       assert c3_projection.numbered_claims(current) == listed
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'app.c3_projection' has no attribute 'numbered_claims'
+
+tests\test_c3_fact_order.py:49: AttributeError
+_ test_evidence_chain_pairs_each_fact_with_its_own_claim_in_both_manifest_formats _
+
+    def test_evidence_chain_pairs_each_fact_with_its_own_claim_in_both_manifest_formats():
+        store, rows = _rows()
+        current = chain(store, _manifest(rows, ("B", "A"), listed=True))
+        earlier = chain(store, _manifest(rows, ("A", "B"), listed=False))
+>       assert (current["F1"]["claim_revision"], current["F2"]["claim_revision"]) == ("claim-b", "claim-a")
+E       AssertionError: assert ('claim-a', 'claim-b') == ('claim-b', 'claim-a')
+E         
+E         At index 0 diff: 'claim-a' != 'claim-b'
+E         Use -v to get more diff
+
+tests\test_c3_fact_order.py:89: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_c3_fact_order.py::test_facts_are_numbered_in_the_listed_order[sqlite]
+FAILED tests/test_c3_fact_order.py::test_a_stored_manifest_is_read_in_the_order_it_was_numbered
+FAILED tests/test_c3_fact_order.py::test_evidence_chain_pairs_each_fact_with_its_own_claim_in_both_manifest_formats
+3 failed, 1 passed, 2 skipped in 5.27s
+pytest exit=1

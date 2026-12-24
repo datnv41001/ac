@@ -1,0 +1,27 @@
+ok  id: varchar(36) >= 36
+ok  tenant_id: varchar(36) >= 36
+ok  client_id: varchar(36) >= 36
+ok  sow_id: varchar(36) >= 36
+ok  sow_digest: varchar(64) >= 64
+ok  title: varchar(160) >= 160
+ok  currency: varchar(3) >= 3
+ok  effective_from: varchar(10) >= 10
+ok  effective_until: varchar(10) >= 10
+ok  state: varchar(16) >= 10
+ok  digest: varchar(64) >= 64
+ok  author_id: varchar(36) >= 36
+ok  request_key: varchar(96) >= 96
+ok  request_digest: varchar(64) >= 64
+ok  signed_by: varchar(36) >= 36
+ok  id: varchar(36) >= 36
+ok  tenant_id: varchar(36) >= 36
+ok  contract_id: varchar(36) >= 36
+ok  title: varchar(160) >= 160
+ok  currency: varchar(3) >= 3
+ok  state: varchar(16) >= 10
+ok  digest: varchar(64) >= 64
+ok  author_id: varchar(36) >= 36
+ok  request_key: varchar(96) >= 96
+ok  request_digest: varchar(64) >= 64
+ok  signed_by: varchar(36) >= 36
+checked: 26 | columns too narrow: 0

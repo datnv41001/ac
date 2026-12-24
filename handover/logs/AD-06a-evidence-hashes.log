@@ -1,0 +1,15 @@
+listed 0 | listed but changed: [] | listed but absent: []
+added   10b8684e149bd0a7 close-receipt.txt
+added   fde880991e6788ae closing-facts.json
+added   154d0874a8300b0e r63.py
+added   62855b88f642f908 r63_brief.py
+added   a8a1ea046f6f1da9 r63_labels.py
+added   a2513e999a6066b1 r63_lines.py
+added   eaeab43c7ed5b517 r63_lockcount.py
+added   8a7ba8011efa51f7 r63_memcheck.py
+added   9b7696691cc48f08 r63_memory.py
+added   97ff79eebadc76ba r63_policies.py
+added   a40aab757b1184c8 r63_reinstall.py
+added   b88043ff5dff4a86 r63_spotcheck.py
+added   9dad99bc1011df8e summary-lines.txt
+written: 13 lines

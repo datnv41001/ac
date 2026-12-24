@@ -1,0 +1,13 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 13 items
+
+tests\test_webhooks.py ........s.s..                                     [100%]
+
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_webhooks.py:256: Row policies and the receiver's proof exist on PostgreSQL only
+SKIPPED [1] tests\test_webhooks.py:312: The race is decided by the unique key on PostgreSQL; SQLite locks the file instead
+======================= 11 passed, 2 skipped in 36.32s ========================

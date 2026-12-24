@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r99.py", line 132, in <module>
+    F0, F32, F1 = floor_at(rows_at(REC8, "docs/AMC-AUTO-DEV-LEDGER.md")), floor_at(rows_at(REC32, "docs/AMC-AUTO-DEV-LEDGER.md")), floor_at(c.rows)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r99.py", line 125, in floor_at
+    return [m.group(1)] + [int(m.group(n)) for n in (2, 3, 4, 5)]
+            ^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'group'

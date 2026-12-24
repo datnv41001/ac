@@ -1,0 +1,1 @@
+find | lines 7 | chars 7286 | AD-55a-pg-lines.txt

@@ -1,0 +1,23 @@
+Es                                                                       [100%]
+=================================== ERRORS ====================================
+____________________ ERROR at setup of test_probe[sqlite] _____________________
+file C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r57_probe_mutation_a.py, line 24
+  def test_probe(api, monkeypatch):
+file C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\tests\agency_fixtures.py, line 17
+  @pytest.fixture(params=["sqlite", "postgres"])
+  def api(request):
+E       fixture 'client' not found
+>       available fixtures: agency, anyio_backend, anyio_backend_name, anyio_backend_options, api, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\tests\agency_fixtures.py:17
+============================== warnings summary ===============================
+..\..\..\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:915
+  C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:915: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; agency_fixtures
+    self.import_plugin(import_spec, consider_entry_points=True)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+ERROR ::test_probe[sqlite]
+1 skipped, 1 warning, 1 error in 1.82s
+pytest exit=1

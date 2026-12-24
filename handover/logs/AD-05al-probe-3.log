@@ -1,0 +1,13 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_________________________________ test_probe __________________________________
+..\tmp\r57_probe_mutation.py:47: in test_probe
+    assert all(dependant.call is namespace["review_asset"] for dependant in found) and not holders(app.routes)
+E   AssertionError: assert (True and not <generator object holders at 0x00000299BEA8AE40>)
+E    +  where True = all(<generator object test_probe.<locals>.<genexpr> at 0x00000299BEA7EDC0>)
+E    +  and   <generator object holders at 0x00000299BEA8AE40> = holders([Route(path='/openapi.json', name='openapi', methods=['GET', 'HEAD']), Route(path='/docs', name='swagger_ui_html', met... _effective_candidates_version=6, _effective_low_priority_routes=[], _effective_low_priority_routes_version=None), ...])
+E    +    where [Route(path='/openapi.json', name='openapi', methods=['GET', 'HEAD']), Route(path='/docs', name='swagger_ui_html', met... _effective_candidates_version=6, _effective_low_priority_routes=[], _effective_low_priority_routes_version=None), ...] = app.routes
+=========================== short test summary info ===========================
+FAILED ::test_probe - AssertionError: assert (True and not <generator object ...
+1 failed in 7.20s
+pytest exit=1

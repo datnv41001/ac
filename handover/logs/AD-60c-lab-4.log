@@ -1,0 +1,14 @@
+tree 2270d7a uncommitted=8 | PostgreSQL lab run 4 of part two (the raw-SQL test alone)
+.F                                                                       [100%]
+================================== FAILURES ===================================
+_ test_only_this_tenant_reads_or_writes_drafts_and_the_database_keeps_the_rules[postgres] _
+tests\test_influence_execution.py:719: in test_only_this_tenant_reads_or_writes_drafts_and_the_database_keeps_the_rules
+    assert raw_sqlstate(bind, editor, tenant, "UPDATE influence_drafts SET checked_revision=NULL, checked_digest=NULL, checked_at=NULL, checked_by=NULL WHERE id=:d", {"d": row["id"]}) == "42501"
+E   AssertionError: assert '55000' == '42501'
+E     
+E     - 42501
+E     + 55000
+=========================== short test summary info ===========================
+FAILED tests/test_influence_execution.py::test_only_this_tenant_reads_or_writes_drafts_and_the_database_keeps_the_rules[postgres]
+1 failed, 1 passed in 34.23s
+pytest exit=1

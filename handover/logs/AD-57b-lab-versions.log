@@ -1,0 +1,6 @@
+support_versions: [1, 2]
+commercial_versions: [1]
+billing_versions: [1]
+influence_versions: [1]
+webhook_versions: [1]
+quote_versions: [1, 2, 3, 4]

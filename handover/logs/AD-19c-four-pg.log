@@ -1,0 +1,45 @@
+tree e306809 started 21:57:16
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-MAIN-RUNTIME-QUAL\python\python.exe
+rootdir: C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 33 items
+
+tests/test_support_desk.py::test_the_sla_state_follows_the_clock_and_the_severity PASSED [  3%]
+tests/test_support_desk.py::test_an_incident_gets_an_owner_sla_and_confirmed_recovery_before_it_is_resolved[sqlite] PASSED [  6%]
+tests/test_support_desk.py::test_an_incident_gets_an_owner_sla_and_confirmed_recovery_before_it_is_resolved[postgres] PASSED [  9%]
+tests/test_support_desk.py::test_only_this_tenant_and_this_client_see_or_change_an_incident[sqlite] PASSED [ 12%]
+tests/test_support_desk.py::test_only_this_tenant_and_this_client_see_or_change_an_incident[postgres] PASSED [ 15%]
+tests/test_support_desk.py::test_every_staff_write_leaves_one_audit_event_and_a_client_write_leaves_none[sqlite] PASSED [ 18%]
+tests/test_support_desk.py::test_every_staff_write_leaves_one_audit_event_and_a_client_write_leaves_none[postgres] PASSED [ 21%]
+tests/test_support_desk.py::test_startup_refuses_a_partial_support_desk_line PASSED [ 24%]
+tests/test_commercial.py::test_money_and_digest_are_written_the_same_way_every_time PASSED [ 27%]
+tests/test_commercial.py::test_a_price_or_scope_change_forces_a_new_signoff_of_the_current_revision[sqlite] PASSED [ 30%]
+tests/test_commercial.py::test_a_price_or_scope_change_forces_a_new_signoff_of_the_current_revision[postgres] PASSED [ 33%]
+tests/test_commercial.py::test_only_this_tenant_and_this_client_see_change_or_sign_a_statement_of_work[sqlite] PASSED [ 36%]
+tests/test_commercial.py::test_only_this_tenant_and_this_client_see_change_or_sign_a_statement_of_work[postgres] PASSED [ 39%]
+tests/test_commercial.py::test_a_client_of_another_tenant_named_in_the_body_cannot_receive_a_statement_of_work[sqlite] PASSED [ 42%]
+tests/test_commercial.py::test_a_client_of_another_tenant_named_in_the_body_cannot_receive_a_statement_of_work[postgres] PASSED [ 45%]
+tests/test_commercial.py::test_every_staff_write_leaves_one_audit_event_and_a_client_signoff_leaves_none[sqlite] PASSED [ 48%]
+tests/test_commercial.py::test_every_staff_write_leaves_one_audit_event_and_a_client_signoff_leaves_none[postgres] PASSED [ 51%]
+tests/test_commercial.py::test_startup_refuses_a_partial_commercial_line PASSED [ 54%]
+tests/test_billing.py::test_the_period_in_force_is_derived_from_the_plan_and_the_clock PASSED [ 57%]
+tests/test_billing.py::test_a_plan_change_and_a_cancellation_reconcile_the_entitlement_before_work_is_granted[sqlite] PASSED [ 60%]
+tests/test_billing.py::test_a_plan_change_and_a_cancellation_reconcile_the_entitlement_before_work_is_granted[postgres] PASSED [ 63%]
+tests/test_billing.py::test_only_staff_of_this_tenant_read_change_cancel_or_grant_work[sqlite] PASSED [ 66%]
+tests/test_billing.py::test_only_staff_of_this_tenant_read_change_cancel_or_grant_work[postgres] PASSED [ 69%]
+tests/test_billing.py::test_every_staff_write_leaves_one_audit_event_and_a_replay_leaves_none[sqlite] PASSED [ 72%]
+tests/test_billing.py::test_every_staff_write_leaves_one_audit_event_and_a_replay_leaves_none[postgres] PASSED [ 75%]
+tests/test_billing.py::test_startup_refuses_a_partial_billing_line PASSED [ 78%]
+tests/test_influence.py::test_the_client_approves_rights_claims_and_statements_before_the_brief_is_handed_over[sqlite] PASSED [ 81%]
+tests/test_influence.py::test_the_client_approves_rights_claims_and_statements_before_the_brief_is_handed_over[postgres] PASSED [ 84%]
+tests/test_influence.py::test_only_staff_write_and_only_the_contact_of_this_client_reads_and_approves[sqlite] PASSED [ 87%]
+tests/test_influence.py::test_only_staff_write_and_only_the_contact_of_this_client_reads_and_approves[postgres] PASSED [ 90%]
+tests/test_influence.py::test_every_staff_write_leaves_one_audit_event_and_a_client_approval_leaves_none[sqlite] PASSED [ 93%]
+tests/test_influence.py::test_every_staff_write_leaves_one_audit_event_and_a_client_approval_leaves_none[postgres] PASSED [ 96%]
+tests/test_influence.py::test_startup_refuses_a_partial_influence_line PASSED [100%]
+
+======================== 33 passed in 96.82s (0:01:36) ========================
+pytest exit=0
+ended 21:58:57

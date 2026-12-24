@@ -1,0 +1,109 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_______ test_recipient_and_receipt_of_another_scope_cannot_be_used_here _______
+
+api_for_research = <httpx.Client object at 0x000001ED6B9EA690>
+
+    @pg
+    def test_recipient_and_receipt_of_another_scope_cannot_be_used_here(api_for_research):
+        api = api_for_research
+        outsider = account(api, "HandoffOutsider")
+>       with guide_case(api) as other, guide_case(api) as ctx, commission_lab(api) as pending:
+             ^^^^^^^^^^^^^^^
+
+tests\test_handoff_recipient_scope.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+tests\product_guide_fixtures.py:55: in guide_case
+    with commission_lab(api, intent=intent, observation=observation, product_statement=fact["wording"], source_facts=facts) as ctx:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+tests\strategy_runtime_fixtures.py:96: in commission_lab
+    publish_registry(lab.owner, definition)
+migrations\apply.py:29: in publish_registry
+    _publish_registry(conn, manifest)
+migrations\apply.py:33: in _publish_registry
+    validate_manifest(manifest)
+app\registry_compatibility.py:43: in validate_manifest
+    check_workflow(manifest)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+manifest = {'workflow_id': 'WF-03/research-strategy-draft', 'workflow_version': 3, 'mode': 'dynamic-v1', 'profile': 'research-strategy', ...}
+
+    def check_workflow(manifest):
+        from . import product_guide_runtime as guide
+        if manifest.get("workflow_id") == guide.WORKFLOW:
+            if manifest != guide.release_manifest() or not all(resolve(c) for c in manifest["contracts"].values()):
+                raise ValueError("Product guide release differs from the installed capability")
+            return
+        if manifest.get("workflow_id") == "WF-08/video-storyboard":
+            from .storyboard_contract import release_manifest
+            if manifest != release_manifest(manifest['workflow_version']) or not all(resolve(c) for c in manifest["contracts"].values()):
+                raise ValueError("Storyboard release differs from the installed capability")
+            return
+        contracts = manifest["contracts"]
+        required = manifest["required"]
+        profile = manifest.get("profile", "landing-seo")
+        profiles = {"landing-seo": ("WF-13/landing-seo-draft", ["content","seo"], ["content","seo"]),
+                    "research-strategy": ("WF-03/research-strategy-draft", ["research","strategy"], ["strategy"])}
+        workflow = f"{manifest['workflow_id']}@{manifest['workflow_version']}"
+        current = workflow in c3_assets.ROLES
+        backed = current or workflow in c3_marketing.ROLES
+        projection = "amc.marketing-manifest/2" if current else "amc.marketing-manifest/1" if backed else None
+        if manifest.get("knowledge_projection") != projection or profile not in profiles:
+            raise ValueError("Unknown executable workflow profile")
+        identity, stages, outputs = profiles[profile]
+        if (
+            not names(required)
+            or set(required) != {"director", *stages} or required_outputs(manifest) != outputs
+            or not set(required) <= contracts.keys()
+            or manifest["mode"] != "dynamic-v1"
+            or manifest["workflow_id"] != identity
+            or type(manifest["workflow_version"]) is not int
+            or manifest["workflow_version"] < 1
+        ):
+            raise ValueError("Unsupported workflow contract")
+    
+        versions = c3_skill_library.VERSIONS if current else c3_marketing.VERSIONS
+        methods = {ref: c3_skill_library.method(ref) for stage in stages for ref in c3_skill_library.PACKS[stage]} if current else None
+        if manifest.get("marketing_methods") != methods or (not current and "marketing_methods" in manifest):
+            raise ValueError("Unrecognized Marketing skill library release")
+        for skill, contract in contracts.items():
+            if current:
+                if contract.get("marketing_methods") != c3_skill_library.skill_pins(skill):
+                    raise ValueError("Marketing skill pin differs from the reviewed contract")
+            elif "marketing_methods" in contract or contract["adapter"] == f"{skill}@{c3_skill_library.VERSIONS.get(skill)}":
+                raise ValueError("Separated-asset adapter requires the scoped skill release")
+            if not backed and skill in c3_marketing.VERSIONS and contract["adapter"] == f"{skill}@{c3_marketing.VERSIONS[skill]}":
+                raise ValueError("Knowledge-backed adapter requires a scoped projection release")
+            if backed and (skill not in required or contract["adapter"] != f"{skill}@{versions[skill]}"):
+                raise ValueError("Unsupported knowledge projection adapter")
+            if not backed and profile == "research-strategy" and (skill not in required or contract["adapter"] != skill+"@2"):
+                raise ValueError("Unsupported research strategy adapter")
+            if not backed and profile == "landing-seo" and skill in ("director","research","strategy") and contract["adapter"] != skill+"@1":
+                raise ValueError("Unsupported landing adapter")
+            if contract.get("adapter") in {f"{s}@{v}" for s, v in guide.VERSIONS.items()}:
+                raise ValueError("The product guide adapter requires its approved guide workflow")
+            if contract.get("adapter") in {"director@6","storyboard@1"}:
+                raise ValueError("The native storyboard adapter requires its exact scoped workflow")
+            adapter = resolve(contract)
+            if (
+                not adapter
+                or adapter.skill != skill
+                or contract["skill_id"] != skill
+                or contract["role_id"] != ROLES[skill]
+                or any(type(contract[k]) is not int or contract[k] != adapter.version for k in ("skill_version", "contract_version"))
+                or contract["qa_policy"] != ("c3-" + skill + ("@2" if current else "@1") if backed else skill+"-wf03@1" if profile == "research-strategy" else landing_qa.ROLE_POLICY.get(contract["adapter"], skill + "@1"))
+                or not landing_qa.valid_limits(contract)
+            ):
+>               raise ValueError(f"Unsupported adapter, role or skill version for {skill}")
+E               ValueError: Unsupported adapter, role or skill version for director
+
+app\registry_compatibility.py:114: ValueError
+=========================== short test summary info ===========================
+FAILED tests/test_handoff_recipient_scope.py::test_recipient_and_receipt_of_another_scope_cannot_be_used_here
+1 failed in 5.20s

@@ -1,0 +1,33 @@
+{
+  "browser": "159.0.8154.6",
+  "synthetic": true,
+  "cases": [
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 850
+      },
+      "machine_state": "ready",
+      "attested_unit": "visit",
+      "manifest": "0259d683f08f39683145fac61c1d2e58c5babf6dccc10d1dea6e261f587f5c2d"
+    },
+    {
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "machine_state": "ready",
+      "attested_unit": "visit",
+      "manifest": "8c40c70b97716d0035e2d92d3324b3448d3bb62620dd1b7b8ecb0f1d09272672"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "machine_state": "ready",
+      "attested_unit": "visit",
+      "manifest": "1a9133707ccc4ac0290321200bb7e6879ef86b361f28143dbd60445389d0e514"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r95.py", line 111, in <module>
+    assert RED == ("4", "0", "6", "0", "10.99") and (SQ[0], SQ[1], SQ[2]) == (None, "16", "18") and (LAB[0], LAB[1]) == (None, "34"), (RED, SQ, LAB)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (('4', '0', '4', '0', '10.99'), (None, '16', '18', None, '44.26'), [None, '34', None, None, '0.00'])

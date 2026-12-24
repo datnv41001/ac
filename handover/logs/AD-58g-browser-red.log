@@ -1,0 +1,157 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_viewer_reads_only_and_other_client_or_tenant_reads_nothing_of_the_first[sqlite] _
+tests\browser_contracts.py:308: in test_viewer_reads_only_and_other_client_or_tenant_reads_nothing_of_the_first
+    expect(vp.locator("#contract-title")).to_be_visible(timeout=20000)
+E   AssertionError: Locator expected to be visible
+E   Actual value: None
+E   Error: element(s) not found 
+E   Call log:
+E     - Expect "to_be_visible" locator("#contract-title") with timeout 20000ms
+E     - waiting for locator("#contract-title")
+E   
+E   Aria snapshot:
+E   - link "Đến nội dung chính":
+E     - /url: "#main-content"
+E   - complementary "Thanh điều hướng":
+E     - strong: AMC
+E     - text: AI Marketing Company
+E     - navigation "Điều hướng chính":
+E       - link "Tổng quan":
+E         - /url: "#/overview?campaign=6c552b87-0490-4280-bd53-5225e45857dc"
+E       - link "Hồ sơ doanh nghiệp":
+E         - /url: "#/knowledge?campaign=6c552b87-0490-4280-bd53-5225e45857dc"
+E       - link "Chiến dịch":
+E         - /url: "#/campaigns?campaign=6c552b87-0490-4280-bd53-5225e45857dc"
+E       - link "Đội ngũ AI":
+E         - /url: "#/workforce?campaign=6c552b87-0490-4280-bd53-5225e45857dc"
+E       - link "Phê duyệt":
+E         - /url: "#/reviews?campaign=6c552b87-0490-4280-bd53-5225e45857dc"
+E       - link "Hỗ trợ và sự cố":
+E         - /url: "#/support?campaign=6c552b87-0490-4280-bd53-5225e45857dc"
+E       - link "Hợp đồng phạm vi công việc":
+E         - /url: "#/commercial?campaign=6c552b87-0490-4280-bd53-5225e45857dc"
+E       - link "Biểu giá và báo giá":
+E         - /url: "#/quotes?campaign=6c552b87-0490-4280-bd53-5225e45857dc"
+E       - link "Thuê bao và mức dùng":
+E         - /url: "#/billing?campaign=6c552b87-0490-4280-bd53-5225e45857dc"
+E       - link "Brief truyền thông và quyền duyệt":
+E         - /url: "#/influence?campaign=6c552b87-0490-4280-bd53-5225e45857dc"
+E       - link "Điểm nhận webhook và sự kiện":
+E         - /url: "#/webhooks?campaign=6c552b87-0490-4280-bd53-5225e45857dc"
+E       - link "Bản giao":
+E         - /url: "#/deliverables?campaign=6c552b87-0490-4280-bd53-5225e45857dc"
+E       - link "Tài khoản":
+E         - /url: "#/account?campaign=6c552b87-0490-4280-bd53-5225e45857dc"
+E     - button "Thu gọn thanh điều hướng" [expanded]: Thu gọn
+E   - main:
+E     - button "Agency"
+E     - text: /Tổng quan
+E     - button "Làm mới workspace"
+E     - button "Tài khoản và giao diện"
+E     - paragraph: Client A · Client B · Brand A 0 · Brand A 1 · Brand B 0 · Brand B 1
+E     - region "Trung tâm điều hành":
+E       - heading "Trung tâm điều hành" [level=2]
+E       - paragraph: Agency · 2 khách hàng · 4 thương hiệu
+E       - button "Cập nhật"
+E       - region "Campaign A 0":
+E         - heading "Campaign A 0" [level=3]
+E         - paragraph: Client A / Brand A 0
+E         - text: Chiến dịch theo dõi
+E         - combobox "Chiến dịch theo dõi":
+E           - option "Campaign A 0" [selected]
+E           - option "Campaign A 1"
+E           - option "Campaign B 0"
+E           - option "Campaign B 1"
+E         - strong: 0%
+E         - text: 0 / 7 nhiệm vụ hoàn tất
+E         - paragraph: Verify reader scope
+E         - progressbar "Tỷ lệ nhiệm vụ đã hoàn tất"
+E         - list "Các bước trong kế hoạch":
+E           - listitem:
+E             - button "Tiếp nhận · Chờ làm. Xem nhiệm vụ": 01 Tiếp nhận
+E           - listitem:
+E             - button "Nghiên cứu · Chờ làm. Xem nhiệm vụ": 02 Nghiên cứu
+E           - listitem:
+E             - button "Chiến lược · Chờ làm. Xem nhiệm vụ": 03 Chiến lược
+E           - listitem:
+E             - button "Nội dung · Chờ làm. Xem nhiệm vụ": 04 Nội dung
+E           - listitem:
+E             - button "Sáng tạo · Chờ làm. Xem nhiệm vụ": 05 Sáng tạo
+E           - listitem:
+E             - button "Kiểm duyệt · Chờ làm. Xem nhiệm vụ": 06 Kiểm duyệt
+E           - listitem:
+E             - button "Đo lường · Chờ làm. Xem nhiệm vụ": 07 Đo lường
+E       - status
+E       - heading "Trong chiến dịch" [level=3]
+E       - text: Campaign A 0
+E       - heading "Việc cần xem" [level=3]
+E       - list:
+E         - listitem: Chưa có nhiệm vụ vướng hoặc bản giao chờ xử lý.
+E       - heading "Phân bổ nhiệm vụ" [level=3]
+E       - text: Hoàn tất
+E       - progressbar "Hoàn tất"
+E       - strong: "0"
+E       - text: Đang làm
+E       - progressbar "Đang làm"
+E       - strong: "0"
+E       - text: Cần xử lý
+E       - progressbar "Cần xử lý"
+E       - strong: "0"
+E       - text: Còn lại
+E       - progressbar "Còn lại"
+E       - strong: "7"
+E       - heading "Hàng đợi công việc" [level=3]
+E       - list:
+E         - listitem:
+E           - group: Tiếp nhận · Chờ làm
+E         - listitem:
+E           - group: Nghiên cứu · Chờ làm
+E         - listitem:
+E           - group: Chiến lược · Chờ làm
+E         - listitem:
+E           - group: Nội dung · Chờ làm
+E         - listitem:
+E           - group: Sáng tạo · Chờ làm
+E         - listitem:
+E           - group: Kiểm duyệt · Chờ làm
+E         - listitem:
+E           - group: Đo lường · Chờ làm
+E       - heading "Kết quả bàn giao" [level=3]
+E       - list:
+E         - listitem:
+E           - strong: Draft A
+E           - text: Chưa có nguồn để đối chiếu · Bản nội bộ Nháp
+E       - heading "Bộ phận phụ trách" [level=3]
+E       - list:
+E         - listitem:
+E           - group:
+E             - strong: Khối khách hàng và kinh doanh
+E             - text: 1 việc AI Account Director
+E         - listitem:
+E           - group:
+E             - strong: Khối Insights, Strategy & Brand
+E             - text: 2 việc AI Market Researcher
+E         - listitem:
+E           - group:
+E             - strong: Khối Creative & Content
+E             - text: 2 việc AI Copywriter/Content Strategist
+E         - listitem:
+E           - group:
+E             - strong: Khối Data, Governance & Quality
+E             - text: 2 việc AI Content QA
+E       - group: Hoạt động nền của AI
+E       - heading "Toàn workspace" [level=3]
+E       - text: Chiến dịch
+E       - strong: "4"
+E       - text: Bản giao
+E       - strong: "4"
+E       - text: Chờ QA
+E       - strong: "0"
+E       - text: Đã qua QA
+E       - strong: "0"
+E       - group: Kết quả kinh doanh
+E     - text: AI Marketing Company · Phiên bản phát triển nội bộ.
+=========================== short test summary info ===========================
+FAILED tests/browser_contracts.py::test_viewer_reads_only_and_other_client_or_tenant_reads_nothing_of_the_first[sqlite]
+1 failed, 1 deselected in 25.74s

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r70_brief.py", line 40, in <module>
+    signal = SIGNAL_ROW.group(1) + " " + SIGNAL_ROW.group(2)
+             ^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'group'

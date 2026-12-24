@@ -1,0 +1,26 @@
+listed 0 | listed but changed: [] | listed but absent: []
+added   9efa2f961e40fe34 close-receipt.txt
+added   50eafaa0f976b618 closing-facts-70.json
+added   cc69bfedbf5066c6 inventory-counts.json
+added   1d3d1a344bacdd8b lab-facts.json
+added   26095e8ff589936a r70-mutate-audit.json
+added   9ecb972156a5e551 r70-mutate-scope.json
+added   5be68153fcd11caa r70.py
+added   36eb096986bb73f4 r70_brief.py
+added   c46fc6b83654848e r70_inventory.py
+added   3c6bc05b50f30f82 r70_lab_facts.py
+added   d1627b6eebcd25e2 r70_lab_reinstall.py
+added   4fefc6aa8c6f3005 r70_labels.py
+added   329deed846a2de5b r70_lines.py
+added   a034ed180dc5002f r70_memcheck.py
+added   2f01a1f1de003fb8 r70_memory.py
+added   3067ce9ce5f5fc61 r70_model_after.py
+added   f61d1b7e913c708c r70_probe_sqlite.py
+added   e1f7416b74f6222e r70_sources.py
+added   574647003b5a08ec r70_spotcheck.py
+added   76ac120614d141e6 r70_wire.py
+added   ae906cdc8411da45 r70_wire_debug.py
+added   61ee25f5a1052ceb run_close-r70.py
+added   10b389b9c211b141 summary-lines-70.txt
+written: 23 lines
+listed 23 | listed but changed: [] | listed but absent: []

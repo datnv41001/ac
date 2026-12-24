@@ -1,0 +1,16 @@
+tree 5f73371 uncommitted=6 | AD-59 part one page, targeted tests on SQLite, AMC_TEST_PG unset, started 01:30:21 on 2026-12-16
+..s.s.ss..s.s.s.s.s.s.s                                                  [100%]
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_billing.py:165: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing.py:248: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing.py:393: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing.py:440: Real version table and startup check required
+SKIPPED [1] tests\test_billing_invoicing.py:149: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_invoicing.py:191: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_invoicing.py:230: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_invoicing.py:256: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_invoicing.py:283: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_invoicing.py:328: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_invoicing.py:439: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+12 passed, 11 skipped in 9.16s
+pytest exit=0

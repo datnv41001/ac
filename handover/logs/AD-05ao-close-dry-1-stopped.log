@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r60.py", line 85, in <module>
+    collected=collected, passed=passed, skipped=skipped, failed=failed, subtests=D["subtests"], seconds=D["seconds"], first_failed=D1["failed"], first_seconds=D1["seconds"],
+                                                                                                                                   ~~^^^^^^^^^^
+KeyError: 'failed'

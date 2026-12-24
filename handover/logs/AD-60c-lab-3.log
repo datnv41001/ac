@@ -1,0 +1,12 @@
+tree 2270d7a uncommitted=8 | PostgreSQL lab run 3 of part two: both files, whole
+.............F............                                               [100%]
+================================== FAILURES ===================================
+_ test_only_this_tenant_reads_or_writes_drafts_and_the_database_keeps_the_rules[postgres] _
+tests\test_influence_execution.py:700: in test_only_this_tenant_reads_or_writes_drafts_and_the_database_keeps_the_rules
+    assert raw_sqlstate(bind, editor, tenant, chk, good | {"id": str(uuid4()), "s": 51}) == "23505"
+E   AssertionError: assert None == '23505'
+E    +  where None = raw_sqlstate(Engine(postgresql+psycopg://amc_runtime:***@127.0.0.1:59454/amc_test_auto), {'id': '69b6e562-f30f-447d-a04f-4843964f4c25', 'tenant': '007b6adc-8547-4012-8dc3-a683818e92a2', 'email': 'DraftIsoEditor-c8e54ed52799482385327a70fbc8e585@example.com', 'password': '58a7594537bb4e1f9f5b8dd6104f1669', ...}, '45f8fc63-faff-42b1-b3a5-6a6a584a7b50', 'INSERT INTO influence_scope_checks (id, tenant_id, draft_id, seq, revision, digest, result, findings, checked_by, created_at)\n             VALUES (:id, :t, :d, :s, :r, :dg, :result, :f, :u, clock_timestamp())', ({'id': '1e4e5e0a-d9d0-44dc-9be0-1340e77a4562', 't': '45f8fc63-faff-42b1-b3a5-6a6a584a7b50', 'd': '1c0e301c-15bd-4267-907c-08aecde8be9d', 's': 50, ...} | {'id': '1727435f-2644-4663-8886-d83cf36027be', 's': 51}))
+=========================== short test summary info ===========================
+FAILED tests/test_influence_execution.py::test_only_this_tenant_reads_or_writes_drafts_and_the_database_keeps_the_rules[postgres]
+1 failed, 25 passed in 381.69s (0:06:21)
+pytest exit=1

@@ -1,0 +1,219 @@
+MUTATION recipient: RED at line 26: assert 200 == 409
+ +  where 200 = <Response [200 OK]>.status_code
+ +    where <Response [200 OK]> = post('/api/tenants/6
+FMUTATION receipt-one: RED at line 39: assert 409 == 404
+ +  where 409 = <Response [409 Conflict]>.status_code
+ +    where <Response [409 Conflict]> = post('/a
+FF
+================================== FAILURES ===================================
+__________________ test_real_test_under_mutation[recipient] ___________________
+
+kind = 'recipient'
+api_for_research = <httpx.Client object at 0x000001AAB77DFBF0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001AAB793E210>
+
+    @pytest.mark.parametrize("kind", ["recipient", "receipt-one", "receipt-three"])
+    def test_real_test_under_mutation(kind, api_for_research, monkeypatch):
+        if kind == "recipient":
+            monkeypatch.setattr(handoff, "active_approver", lambda *args, **kwargs: True)
+        elif kind == "receipt-one":
+            monkeypatch.setattr(admission, "_parent", mutated_parent([0]))
+        else:
+            monkeypatch.setattr(admission, "_parent", mutated_parent([0, 1, 2]))
+        try:
+>           real(api_for_research)
+
+tests\_diag_handoff.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+api_for_research = <httpx.Client object at 0x000001AAB77DFBF0>
+
+    @pg
+    def test_recipient_and_receipt_of_another_scope_cannot_be_used_here(api_for_research):
+        api = api_for_research
+        outsider = account(api, "HandoffOutsider")
+        with guide_case(api) as other, guide_case(api) as ctx, commission_lab(api) as pending:
+            # No decision exists yet for this document: the reviewer names the Content recipient in the body.
+            prepare_review(api, pending)
+            endpoint = pending["studio"] + "/content-handoff"
+            qa = pending["reviewer"]["headers"]
+            body = terms(accepted(api.get(endpoint, headers=qa)), pending)
+            strangers = (outsider["id"], other["owner"]["id"], other["recipient"]["id"])
+            for stranger in strangers:
+>               assert api.post(endpoint, headers=qa, json=body | {"recipient_id": stranger}).status_code == 409
+E               AssertionError: assert 200 == 409
+E                +  where 200 = <Response [200 OK]>.status_code
+E                +    where <Response [200 OK]> = post('/api/tenants/658d7bbc-2ded-4a2c-a878-b71bdd02592f/deliverables/dbcf2b7a-fe71-4320-bb88-e7eb92d7117a/studio/content-handoff', headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4MzZhNjdiNy0yN2RiLTQ4OGItYTVkZi01MGJiYjRjMDA...NhbCIsImF1ZCI6ImFtYy1hcGkiLCJpYXQiOjE3OTcwNTAwMjEsImV4cCI6MTc5NzA1MDMyMX0.0dfIzDTIbqD-hBJsCzcZ_WeD8JDdCRIKlZrT6ieHEcI'}, json=({'expected_revision': 2, 'expected_content_digest': 'e21aa8aeeea60d5392f5dc80f0784addca1671e1354eef8bb37e1e3000f8ca3d'...ication_revision': 'f524eea8-2235-4bae-946e-a0793b281564', 'recipient_id': 'f3bff295-ef25-43bf-be25-477712ac5f4e', ...} | {'recipient_id': '154b1f33-6c9b-4da7-b278-241c910077c0'}))
+E                +      where post = <httpx.Client object at 0x000001AAB77DFBF0>.post
+
+tests\test_handoff_recipient_scope.py:26: AssertionError
+
+During handling of the above exception, another exception occurred:
+
+kind = 'recipient'
+api_for_research = <httpx.Client object at 0x000001AAB77DFBF0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001AAB793E210>
+
+    @pytest.mark.parametrize("kind", ["recipient", "receipt-one", "receipt-three"])
+    def test_real_test_under_mutation(kind, api_for_research, monkeypatch):
+        if kind == "recipient":
+            monkeypatch.setattr(handoff, "active_approver", lambda *args, **kwargs: True)
+        elif kind == "receipt-one":
+            monkeypatch.setattr(admission, "_parent", mutated_parent([0]))
+        else:
+            monkeypatch.setattr(admission, "_parent", mutated_parent([0, 1, 2]))
+        try:
+            real(api_for_research)
+        except AssertionError as err:
+            line = traceback.extract_tb(err.__traceback__)[-1].lineno
+            print(f"MUTATION {kind}: RED at line {line}: {str(err)[:120]}")
+>           assert line == RED_LINE[kind], (kind, line)
+E           AssertionError: ('recipient', 26)
+E           assert 26 == 22
+
+tests\_diag_handoff.py:49: AssertionError
+_________________ test_real_test_under_mutation[receipt-one] __________________
+
+kind = 'receipt-one'
+api_for_research = <httpx.Client object at 0x000001AAB91D9670>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001AAB92CD670>
+
+    @pytest.mark.parametrize("kind", ["recipient", "receipt-one", "receipt-three"])
+    def test_real_test_under_mutation(kind, api_for_research, monkeypatch):
+        if kind == "recipient":
+            monkeypatch.setattr(handoff, "active_approver", lambda *args, **kwargs: True)
+        elif kind == "receipt-one":
+            monkeypatch.setattr(admission, "_parent", mutated_parent([0]))
+        else:
+            monkeypatch.setattr(admission, "_parent", mutated_parent([0, 1, 2]))
+        try:
+>           real(api_for_research)
+
+tests\_diag_handoff.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+api_for_research = <httpx.Client object at 0x000001AAB91D9670>
+
+    @pg
+    def test_recipient_and_receipt_of_another_scope_cannot_be_used_here(api_for_research):
+        api = api_for_research
+        outsider = account(api, "HandoffOutsider")
+        with guide_case(api) as other, guide_case(api) as ctx, commission_lab(api) as pending:
+            # No decision exists yet for this document: the reviewer names the Content recipient in the body.
+            prepare_review(api, pending)
+            endpoint = pending["studio"] + "/content-handoff"
+            qa = pending["reviewer"]["headers"]
+            body = terms(accepted(api.get(endpoint, headers=qa)), pending)
+            strangers = (outsider["id"], other["owner"]["id"], other["recipient"]["id"])
+            for stranger in strangers:
+                assert api.post(endpoint, headers=qa, json=body | {"recipient_id": stranger}).status_code == 409
+            after = accepted(api.get(endpoint, headers=qa))
+            assert after.get("decision") is None and after["status"] == "needs_decision"
+            assert not set(strangers) & {row["id"] for row in after["recipients"]}
+            # Control: a recipient listed for this document is assigned with the same body.
+            decided = accepted(api.post(endpoint, headers=qa, json=body))
+            assert decided["decision"]["recipient_id"] == pending["recipient"]["id"]
+    
+            # The other tenant's real Strategy receipt, named under this tenant's document: refused, and nothing is recorded.
+            foreign = other["guide_request"]["receipt_id"]
+            assert foreign != ctx["guide_request"]["receipt_id"]
+            before = counts(ctx)
+            for actor in ("recipient", "reviewer", "owner"):
+>               assert api.post(ctx["start_guide"], headers=ctx[actor]["headers"], json={"receipt_id": foreign}).status_code == 404
+E               AssertionError: assert 409 == 404
+E                +  where 409 = <Response [409 Conflict]>.status_code
+E                +    where <Response [409 Conflict]> = post('/api/tenants/01112964-9ac3-4c7e-b892-ff8875824db0/deliverables/e0f2539a-ed17-4366-b420-7ac87f541118/studio/content-handoff/product-guide', headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhMmFlMzM4Ny03NmZhLTQxNDktODcyYi1jY2FhZjJlNWR...NhbCIsImF1ZCI6ImFtYy1hcGkiLCJpYXQiOjE3OTcwNTAwNDIsImV4cCI6MTc5NzA1MDM0Mn0.KEXp8JUHjKrehJpVFn6bVi7RCjZGcnnbY2TVwbF4krs'}, json={'receipt_id': '2ec46929-6dac-4a77-b930-0d2fdf6b962f'})
+E                +      where post = <httpx.Client object at 0x000001AAB91D9670>.post
+
+tests\test_handoff_recipient_scope.py:39: AssertionError
+
+During handling of the above exception, another exception occurred:
+
+kind = 'receipt-one'
+api_for_research = <httpx.Client object at 0x000001AAB91D9670>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001AAB92CD670>
+
+    @pytest.mark.parametrize("kind", ["recipient", "receipt-one", "receipt-three"])
+    def test_real_test_under_mutation(kind, api_for_research, monkeypatch):
+        if kind == "recipient":
+            monkeypatch.setattr(handoff, "active_approver", lambda *args, **kwargs: True)
+        elif kind == "receipt-one":
+            monkeypatch.setattr(admission, "_parent", mutated_parent([0]))
+        else:
+            monkeypatch.setattr(admission, "_parent", mutated_parent([0, 1, 2]))
+        try:
+            real(api_for_research)
+        except AssertionError as err:
+            line = traceback.extract_tb(err.__traceback__)[-1].lineno
+            print(f"MUTATION {kind}: RED at line {line}: {str(err)[:120]}")
+>           assert line == RED_LINE[kind], (kind, line)
+E           AssertionError: ('receipt-one', 39)
+E           assert 39 == None
+
+tests\_diag_handoff.py:49: AssertionError
+________________ test_real_test_under_mutation[receipt-three] _________________
+
+kind = 'receipt-three'
+api_for_research = <httpx.Client object at 0x000001AAB9033200>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001AAB91D0B90>
+
+    @pytest.mark.parametrize("kind", ["recipient", "receipt-one", "receipt-three"])
+    def test_real_test_under_mutation(kind, api_for_research, monkeypatch):
+        if kind == "recipient":
+            monkeypatch.setattr(handoff, "active_approver", lambda *args, **kwargs: True)
+        elif kind == "receipt-one":
+            monkeypatch.setattr(admission, "_parent", mutated_parent([0]))
+        else:
+>           monkeypatch.setattr(admission, "_parent", mutated_parent([0, 1, 2]))
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\_diag_handoff.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\_diag_handoff.py:27: in mutated_parent
+    source = inspect.getsource(admission._parent)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\inspect.py:1285: in getsource
+    lines, lnum = getsourcelines(object)
+                  ^^^^^^^^^^^^^^^^^^^^^^
+..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\inspect.py:1267: in getsourcelines
+    lines, lnum = findsource(object)
+                  ^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+object = <function _parent at 0x000001AAB95B5940>
+
+    def findsource(object):
+        """Return the entire source file and starting line number for an object.
+    
+        The argument may be a module, class, method, function, traceback, frame,
+        or code object.  The source code is returned as a list of all the lines
+        in the file and the line number indexes a line in that list.  An OSError
+        is raised if the source code cannot be retrieved."""
+    
+        file = getsourcefile(object)
+        if file:
+            # Invalidate cache if needed.
+            linecache.checkcache(file)
+        else:
+            file = getfile(object)
+            # Allow filenames in form of "<something>" to pass through.
+            # `doctest` monkeypatches `linecache` module to enable
+            # inspection, so let `linecache.getlines` to be called.
+            if not (file.startswith('<') and file.endswith('>')):
+                raise OSError('source code not available')
+    
+        module = getmodule(object, file)
+        if module:
+            lines = linecache.getlines(file, module.__dict__)
+        else:
+            lines = linecache.getlines(file)
+        if not lines:
+>           raise OSError('could not get source code')
+E           OSError: could not get source code
+
+..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\inspect.py:1096: OSError
+=========================== short test summary info ===========================
+FAILED tests/_diag_handoff.py::test_real_test_under_mutation[recipient] - Ass...
+FAILED tests/_diag_handoff.py::test_real_test_under_mutation[receipt-one] - A...
+FAILED tests/_diag_handoff.py::test_real_test_under_mutation[receipt-three]
+3 failed in 73.65s (0:01:13)

@@ -1,0 +1,32 @@
+939: <blank>
+940: ### AD-05 · Viết phép thử âm còn thiếu theo ma trận của AD-04, sửa lỗi lộ ra
+941: <blank>
+942: Đóng ở lượt định kỳ 01:00 ngày 13/12/2026. Mức đạt: L3 trong lab (tích hợp đã xác minh trong lab: phép thử chạy bằng pytest trên SQLite và PostgreSQL 
+943: <blank>
+944: Ưu tiên bậc 4, milestone M3 «bảo mật bắt buộc». Phụ thuộc AD-04 (đã xong ở mức L2). Rủi ro: phép thử chỉ chứng minh fixture, nghĩa là lỗi giả không đi
+945: <blank>
+946: | Trường | Nội dung |
+963: <blank>
+964: <blank>
+965: **Kết quả.** Ma trận có thêm 43 dòng cho 44 phép thử trong 25 lượt có ghi dòng; 7 dòng chỉ có nhánh PostgreSQL lab (bỏ qua khi `AMC_TEST_PG` không đặt
+966: <blank>
+967: **Thách thức dành cho người phản biện.** (1) Phép thử chủ yếu chứng minh bằng mã trạng thái (404, 409, 422) kèm một đối chứng dương; chưa phép thử nào
+968: <blank>
+969: ### AD-55 · Chạy lại bộ mặc định có nhánh PostgreSQL đầy đủ trên cây sau M3
+970: <blank>
+971: Đóng ở lượt định kỳ 01:59 ngày 13/12/2026. Mức đạt: L3 trong lab (toàn bộ phép thử của bộ mặc định chạy trên PostgreSQL lab ở lượt này); không phải ng
+972: <blank>
+973: Ưu tiên bậc 4: số đo của bộ đầy đủ đã cũ nên ảnh hưởng nhiều hạng mục; mở ở lượt 61 khi chốt M3. Rủi ro: giữ khóa quá hai giờ; vết lỗi dài in giá trị 
+974: <blank>
+975: | Trường | Nội dung |
+976: |---|---|
+991: | 15. Stop, rollback, handoff | Hết thời gian mà bộ còn chạy thì giữ trạng thái nhất quán: ghi «đang chạy» ở mục 0, để IN_PROGRESS và bàn giao lượt kế
+992: <blank>
+993: **Kết quả.** Bộ mặc định có nhánh PostgreSQL đầy đủ (`AMC_TEST_PG=1`), lược đồ 27, cơ sở dữ liệu lab, cây `d70af2d`: dòng tổng kết của pytest «3 faile
+994: <blank>
+995: **Thách thức dành cho người phản biện.** (1) Chạy trên cơ sở dữ liệu lab có sẵn dữ liệu hành trình, không phải cơ sở dữ liệu trống như CI. (2) Một lần
+996: <blank>
+997: ## F. Kiểm chứng lịch tự động
+998: <blank>
+999: Ba lượt định kỳ đầu tiên có tiến triển phải chứng minh 12 điểm dưới đây. Lượt nào điền cột của lượt đó bằng dẫn chứng (lệnh, mã commit, tệp). Lượt thứ
+1000: <blank>

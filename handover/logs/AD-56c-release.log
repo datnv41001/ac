@@ -1,0 +1,16 @@
+
+=== Giao diện của bộ nhận webhook AD-56 (9fa285f): trang điểm nhận và sự kiện cho nhân viên, bí mật ký hiện đúng một lần, thu hồi có xác nhận; hành trình Chromium đạt ở 1440, 820 và 390 px, sáng và tối, bằng bàn phím (18 ảnh); bộ mặc định 715 đạt, 426 bỏ qua, không đổi số; còn tài liệu module, dòng 5 của ma trận và phần đóng
+xác nhận lúc 2026-12-13 23:51:52
+git rev-parse HEAD: b2528bef47b3a6bca253d0d8a0942f20817021b6
+backup/HEAD.txt:    b2528bef47b3a6bca253d0d8a0942f20817021b6
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds b2528bef47b3a6bca253d0d8a0942f20817021b6
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-56 started=2026-12-13T23:22:56 age=28 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-13, 23:22 đến 23:51: `AD-56` (IN_PROGRESS), không gọi mô hình. Giao diện của bộ nhận webhook (commit `9fa285f`): trang điểm nhận và sự kiện cho nhân viên ở `app/static/webhook-desk.js`, đăng ký ở `index.html`, `app.js` và `interface-icons.svg`; chủ agency lập điểm nhận và đọc bí mật ký trong một bảng chỉ giữ tới khi đóng, thu hồi sau khi đánh dấu xác nhận trên thẻ; nhân viên đọc hai danh sách; người liên hệ của khách không có liên kết và trang không gọi API. `tests/browser_webhooks.py` với 2 hàm, đi hết bằng bàn phím ở 1440 px, 820 px và 390 px, sáng và tối: đỏ ở hai lần chạy đầu vì lỗi của phép thử, 2 đạt ở lần thứ ba; trên cây đã commit chạy cùng `tests/browser_influence.py`: 3 đạt. Bộ mặc định trên cây `9fa285f`: 1141 thu thập, 715 đạt, 426 bỏ qua, 0 lỗi, 43 subtest đạt (364,44 s), không đổi số. Ruff đạt; khóa runtime APPROVED, không có fingerprint mới. Ứng dụng báo lịch `enabled` 0, `paused` ở đầu lượt, lượt thứ năm liên tiếp, trong khi lượt vẫn tới
+nhả khóa lúc 23:51:53 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

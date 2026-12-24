@@ -1,0 +1,16 @@
+
+=== Lượt định kỳ AD-06c: lần rà 32 lần thứ hai (lộ trình giữ thứ tự) và đóng AD-06 ở mức L3 trong lab
+xác nhận lúc 2026-12-13 08:30:24
+git rev-parse HEAD: 09ab1a48bfbd87218aad39fcb455cdb9dc5c84d8
+backup/HEAD.txt:    09ab1a48bfbd87218aad39fcb455cdb9dc5c84d8
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 09ab1a48bfbd87218aad39fcb455cdb9dc5c84d8
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-06 started=2026-12-13T08:02:31 age=27 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-13, 08:02 đến 08:27: `AD-06` (DONE), không gọi mô hình. Lần rà 32 lần thứ hai ở đầu lượt (lộ trình giữ thứ tự; chi tiết ở lưu trữ phần A), rồi phép thử audit của module hỗ trợ (`33915f9`) và đóng AD-06 ở mức L3 trong lab: sáu tiêu chí của giai đoạn đối chiếu, phiếu chuyển sang lưu trữ phần E. Bộ mặc định trên cây `33915f9`: 1105 thu thập, 698 đạt, 407 bỏ qua, 0 lỗi, 43 subtest đạt (361,78 s); tệp `tests/test_support_desk.py` trên PostgreSQL lab: 8 đạt, 0 bỏ qua (17,64 s); cùng tệp với ghi audit tắt trong bộ nhớ: 1 lỗi, 1 bỏ qua (phép thử phát hiện sự kiện bị thiếu)
+nhả khóa lúc 08:30:25 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

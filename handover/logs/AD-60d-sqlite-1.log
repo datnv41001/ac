@@ -1,0 +1,48 @@
+tree f563d75 uncommitted=7 | SQLite, AMC_TEST_PG unset, first run with the code of part three, started 15:41:06
+.s.s.s.s.s.s.s.s.sFsFsFsFss.s.s.ss                                       [100%]
+================================== FAILURES ===================================
+_ test_a_contract_is_recorded_as_signed_only_on_a_line_the_client_approved_at_its_current_revision[sqlite] _
+tests\test_influence_execution.py:989: in test_a_contract_is_recorded_as_signed_only_on_a_line_the_client_approved_at_its_current_revision
+    first = create(api, lines, editor, body)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\agency_fixtures.py:72: in create
+    assert response.status_code == 201, (path, response.status_code, response.text)
+E   AssertionError: ('/api/tenants/e5ab252a-eca3-4119-bb6b-eb12d690d590/influence/briefs/e9949733-a5f7-4195-af04-4b58108ba1b4/agreements',...ld match pattern \'^[0-9]+([.,][0-9]{1,4})?$\'","input":"12,000,000","ctx":{"pattern":"^[0-9]+([.,][0-9]{1,4})?$"}}]}')
+E   assert 422 == 201
+E    +  where 422 = <Response [422 Unprocessable Content]>.status_code
+_ test_only_this_tenant_and_this_client_see_or_change_agreements_and_the_database_keeps_the_rules[sqlite] _
+tests\test_influence_execution.py:1076: in test_only_this_tenant_and_this_client_see_or_change_agreements_and_the_database_keeps_the_rules
+    row = create(api, lines, editor, agreement(listed))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\agency_fixtures.py:72: in create
+    assert response.status_code == 201, (path, response.status_code, response.text)
+E   AssertionError: ('/api/tenants/6c570b62-9c4f-41a3-986d-6e2e9e32e64a/influence/briefs/bbfaf9f3-812c-4df4-ac46-d42f87752f8d/agreements',...ld match pattern \'^[0-9]+([.,][0-9]{1,4})?$\'","input":"12,000,000","ctx":{"pattern":"^[0-9]+([.,][0-9]{1,4})?$"}}]}')
+E   assert 422 == 201
+E    +  where 422 = <Response [422 Unprocessable Content]>.status_code
+_ test_every_staff_write_on_an_agreement_leaves_one_audit_event_and_a_client_approval_leaves_none[sqlite] _
+tests\test_influence_execution.py:1215: in test_every_staff_write_on_an_agreement_leaves_one_audit_event_and_a_client_approval_leaves_none
+    row = create(api, mine, editor, body)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\agency_fixtures.py:72: in create
+    assert response.status_code == 201, (path, response.status_code, response.text)
+E   AssertionError: ('/api/tenants/7a697ba5-0c10-4186-8cf3-1495319eb0b8/influence/briefs/8e09c580-49dd-4719-87cb-f2765040883c/agreements',...ld match pattern \'^[0-9]+([.,][0-9]{1,4})?$\'","input":"12,000,000","ctx":{"pattern":"^[0-9]+([.,][0-9]{1,4})?$"}}]}')
+E   assert 422 == 201
+E    +  where 422 = <Response [422 Unprocessable Content]>.status_code
+_ test_rival_writes_reach_every_refusal_of_the_agreement_paths_and_the_sqlite_guards_hold[sqlite] _
+tests\test_influence_execution.py:1307: in test_rival_writes_reach_every_refusal_of_the_agreement_paths_and_the_sqlite_guards_hold
+    refused_by(dup, lambda: api.post(mine, headers=editor["headers"], json=agreement(listed)), "already recorded")
+tests\test_influence_execution.py:1305: in refused_by
+    refused(with_flush_error(exc_factory, call), 409, word)
+tests\test_influence_execution.py:53: in refused
+    assert response.status_code == status, (response.status_code, response.text)
+E   AssertionError: (422, '{"detail":[{"type":"string_pattern_mismatch","loc":["body","fee_amount"],"msg":"String should match pattern \'^[0-9]+([.,][0-9]{1,4})?$\'","input":"12,000,000","ctx":{"pattern":"^[0-9]+([.,][0-9]{1,4})?$"}}]}')
+E   assert 422 == 409
+E    +  where 422 = <Response [422 Unprocessable Content]>.status_code
+=========================== short test summary info ===========================
+FAILED tests/test_influence_execution.py::test_a_contract_is_recorded_as_signed_only_on_a_line_the_client_approved_at_its_current_revision[sqlite]
+FAILED tests/test_influence_execution.py::test_only_this_tenant_and_this_client_see_or_change_agreements_and_the_database_keeps_the_rules[sqlite]
+FAILED tests/test_influence_execution.py::test_every_staff_write_on_an_agreement_leaves_one_audit_event_and_a_client_approval_leaves_none[sqlite]
+FAILED tests/test_influence_execution.py::test_rival_writes_reach_every_refusal_of_the_agreement_paths_and_the_sqlite_guards_hold[sqlite]
+4 failed, 12 passed, 18 skipped in 39.77s
+pytest exit=1
+ended 15:41:49

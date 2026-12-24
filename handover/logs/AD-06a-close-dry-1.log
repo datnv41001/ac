@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r63.py", line 103, in <module>
+    assert (N["old_collected"], N["old_passed"], N["old_skipped"], N["old_subtests"], N["floor_code"], N["floor_day"]) == (1097, 694, 403, 43, "41a79b9"), N
+                                                                                      ~^^^^^^^^^^^^^^
+KeyError: 'floor_code'

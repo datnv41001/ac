@@ -1,0 +1,46 @@
+tree 10794b3 uncommitted=0
+.........ssssssssssssss..................F.......................s.s.s.s [  6%]
+..s.s.s....ssss..ss.s.......s.s.s.s.ss.ssss....................sssssssss [ 13%]
+sssssssssss..ss..............s.s.....s...s.s..ssssssssssssssss.......... [ 19%]
+......s..............s.s.s..s......s..s.s.s.ss...s.s.ss.s.s.s.s.ssss.s.s [ 26%]
+.s.ss....s.....sss...ss.....s.s...ss.s..s.................s.s.sss.s.s.ss [ 32%]
+sssssssssssss..................ssssss.s..ss....ssss.s..s.ss....s...s.... [ 39%]
+s.s.s..s..s...sssss.s.s.s.s.s.s.s.s.s.s.s...sss.s.s.s.s.sss.s...sss...ss [ 45%]
+s.ss.s......s.s.s.s.s.........ss............................s.......ssss [ 52%]
+sssss....s.sss.s...s.ssssssssssssssssssssssssssss.ssss..ss.......s...... [ 59%]
+.............sss.s............ssssss..s.s.s.sssssss....ssss............s [ 65%]
+sssssss.s.sss.s.ss.s.s.s.ss.sss.ss.s.ss..........s..s..s................ [ 72%]
+........sssss................ssss..ss.ssss.s...................s...sssss [ 78%]
+ssss.............sssssssssssssss....................................ssss [ 85%]
+ss..........................................................ssssss.s.s.s [ 91%]
+sssssssss.ss.sssssss...........................................s.s.ss..ss.s..s.s.s.s.s.s              [100%]
+================================== FAILURES ===================================
+__ test_run_status_prints_the_lock_line_even_when_the_listing_cannot_be_read __
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002015D0EE630>
+tmp_path = WindowsPath('C:/Users/PC/AppData/Local/Temp/pytest-of-PC/pytest-97/test_run_status_prints_the_loc0')
+capsys = <_pytest.capture.CaptureFixture object at 0x000002015D648B60>
+
+    def test_run_status_prints_the_lock_line_even_when_the_listing_cannot_be_read(monkeypatch, tmp_path, capsys):
+        folder = tmp_path / "lab"
+        folder.mkdir()
+        (folder / "auto.env").write_text("", encoding="utf-8")
+        (folder / "RUN.lock").write_text("item=AD-47\nstarted=2026-12-11T19:40:41\ntoken=" + "0" * 16 + "\n", encoding="utf-8")
+    
+        def missing(*args, **options):
+            raise FileNotFoundError("powershell")
+    
+        monkeypatch.setattr(auto_lab.subprocess, "run", missing)
+        auto_lab.run_status(folder / "auto.env")
+        # The lock is the fact a run decides on; the listing is only a hint and may be absent.
+>       assert capsys.readouterr().out.splitlines() == ["run lock: item=AD-47 started=2026-12-11T19:40:41 age=0 minutes"]
+E       AssertionError: assert ['run lock: i...e=-1 minutes'] == ['run lock: i...ge=0 minutes']
+E         
+E         At index 0 diff: 'run lock: item=AD-47 started=2026-12-11T19:40:41 age=-1 minutes' != 'run lock: item=AD-47 started=2026-12-11T19:40:41 age=0 minutes'
+E         Use -v to get more diff
+
+tests\test_auto_lab.py:48: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_auto_lab.py::test_run_status_prints_the_lock_line_even_when_the_listing_cannot_be_read
+1 failed, 692 passed, 403 skipped, 43 subtests passed in 508.44s (0:08:28)
+pytest exit=1

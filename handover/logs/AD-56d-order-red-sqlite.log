@@ -1,0 +1,17 @@
+tree b2528be uncommitted=3
+started 2026-12-14 00:15:19
+Fs                                                                       [100%]
+================================== FAILURES ===================================
+_ test_two_deliveries_with_the_same_clock_value_keep_their_order_of_arrival[sqlite] _
+tests\test_webhooks.py:167: in test_two_deliveries_with_the_same_clock_value_keep_their_order_of_arrival
+    assert [item["id"] for item in events] == ["b" * 32, "a" * 32], events
+E   AssertionError: [{'id': 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 'endpoint_id': '8909a6be-ff19-4962-9e52-f069f6466f21', 'provider': 'sandbo...-ff19-4962-9e52-f069f6466f21', 'provider': 'sandbox-ad', 'provider_event_id': '18c6f5cebe1645f3be641e74a719cb59', ...}]
+E   assert ['aaaaaaaaaaa...bbbbbbbbbbbb'] == ['bbbbbbbbbbb...aaaaaaaaaaaa']
+E     
+E     At index 0 diff: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' != 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'
+E     Use -v to get more diff
+=========================== short test summary info ===========================
+FAILED tests/test_webhooks.py::test_two_deliveries_with_the_same_clock_value_keep_their_order_of_arrival[sqlite]
+1 failed, 1 skipped in 1.39s
+pytest exit=1
+ended 2026-12-14 00:15:22

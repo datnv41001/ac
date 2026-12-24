@@ -1,0 +1,1 @@
+model calls after: 0 (the model container amc-auto-model is not running in this run: 0 found and 0 running among the amc-auto containers besides amc-auto-pg (0 other amc-auto containers listed), so no call was made or possible; measured at 09:44:28 at the start of the run)

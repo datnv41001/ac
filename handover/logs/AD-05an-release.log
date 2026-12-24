@@ -1,0 +1,16 @@
+
+=== Lượt 59 (AD-05): dòng 4 có phép thử trên đường có registry binding (hai phép thử trên lab); công cụ thăm dò trong bộ nhớ dùng chung đã viết; lượt 60 làm dòng 7 rồi đóng M3
+xác nhận lúc 2026-12-12 23:39:50
+git rev-parse HEAD: 7601d2acf30c436f6e0245d74f9637851714e8a8
+backup/HEAD.txt:    7601d2acf30c436f6e0245d74f9637851714e8a8
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 7601d2acf30c436f6e0245d74f9637851714e8a8
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T23:11:34 age=28 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 23:11 đến 23:36: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này). Dòng 4 có phép thử trên đường có registry binding (`7b1010d`); mô tả ở bảng lượt của lưu trữ. Không sửa mã sản phẩm. Bộ mặc định trên cây `7b1010d`: 1093 thu thập, 692 đạt, 401 bỏ qua, 0 lỗi, 43 subtest đạt (487,34 s); tệp phép thử: SQLite 5 đạt, 10 bỏ qua (0,29 s), lab 15 đạt (51,04 s)
+nhả khóa lúc 23:39:51 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

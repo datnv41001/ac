@@ -1,0 +1,16 @@
+
+=== Lượt 49 · AD-05: xếp nốt 4 trường mã còn lại của dòng 3 — intake_fields.id và details.schema_id là tên trong từ vựng cố định, có phép thử trong tests/test_vocabulary_identifier_scope.py (mã kế hoạch thật của tenant khác bị 422 trước khi tra, đạt trên SQLite và PostgreSQL lab); actor_key và lines.allocation_id ghi lý do vì không chọn bản ghi; bảng xếp loại 29 trường đóng (26 có phép thử, 3 lý do, 0 còn mở); phần còn lại của dòng 3 cần đường ống worker pool
+xác nhận lúc 2026-12-12 19:06:57
+git rev-parse HEAD: 56bc3e8984fd255b96436598af5dabebf90320dd
+backup/HEAD.txt:    56bc3e8984fd255b96436598af5dabebf90320dd
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 56bc3e8984fd255b96436598af5dabebf90320dd
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T18:49:36 age=17 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 18:49 đến 19:05: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này). Xếp nốt 4 trường mã còn lại của dòng 3 ở 2 route (`engine/plans`, `sandbox/commands`): 2 trường có phép thử đối chiếu trong một phép thử âm mới của `tests/test_vocabulary_identifier_scope.py` (`c6b89d3`) — `intake_fields.id` và `details.schema_id` là tên trong một từ vựng cố định: mã kế hoạch thật của tenant khác đưa vào trường đó thì bị 422 ở khâu kiểm đầu vào, trước mọi câu tra, và không để lại kế hoạch hay lệnh nào; đối chứng: cùng mã yêu cầu với tên hợp lệ được chấp nhận và dựng hợp đồng của chính tenant này; 2 trường ghi lý do vì không chọn được bản ghi của scope khác — `actor_key` là nhãn khách ẩn danh do người gọi đặt, chỉ được chép vào sự kiện của campaign này; `lines.allocation_id` là mã lát cắt hóa đơn, chỉ dùng để kiểm trùng giữa các sự kiện của campaign này (hai trường này mới đọc handler, chưa có phép thử). Route `sandbox/commands` hết trạng thái quét một phần. Kiểm đột biến trên SQLite, đã hoàn nguyên (1 lần chạy: 1 lần đỏ đúng chỗ): nới kiểu của `intake_fields.id` từ bảy tên cố định thành chuỗi tùy ý (`Literal` thành `str`) thì đỏ trên SQLite (5,31 s: mã kế hoạch của tenant khác lượt qua khâu kiểm đầu vào và làm handler sập với `KeyError` ở bảng tra tên trường), nghĩa là lớp duy nhất giữ trường này là kiểu, không có câu tra theo phạm vi phía sau. Trường `details.schema_id` không có đột biến trong lượt này. Không sửa mã sản phẩm. Bộ mặc định trên cây `c6b89d3`: 1070 thu thập, 683 đạt, 387 bỏ qua, 0 lỗi, 43 subtest đạt (474,26 s); phép thử mới: SQLite 1 đạt (6,48 s), lab 2 đạt (20,24 s)
+nhả khóa lúc 19:06:59 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

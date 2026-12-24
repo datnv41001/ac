@@ -1,0 +1,5 @@
+--- AD-35 cold-state gate 2026-12-11T22:20:20 tree b10ce4e uncommitted=0
+.                                                                        [100%]
+1 passed in 221.72s (0:03:41)
+pytest exit=0
+suite end 22:24:04

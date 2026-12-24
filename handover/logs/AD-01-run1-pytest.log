@@ -1,0 +1,36 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_commissioned_strategy_run_produces_its_first_document_on_the_local_model[postgres] _
+
+api = <httpx.Client object at 0x000001D8CEDBBDA0>
+
+    @pytest.mark.skipif(not os.getenv("AMC_LOCAL_MODEL_URL"), reason="needs the pinned local model at AMC_LOCAL_MODEL_URL")
+    @pytest.mark.parametrize("api", ["postgres"], indirect=True)
+    def test_commissioned_strategy_run_produces_its_first_document_on_the_local_model(api):
+        url, model = model_facts()
+        owner, author, recipient = [account(api, name) for name in ("MocStudio", "BienTap", "NguoiGiao")]
+        base = "/api/tenants/" + owner["tenant"]
+        client_row, brand = studio(api, base, owner, author, recipient, "Nội thất Mộc")
+        hanoi, hand_made = campaign_with_waiting_document(api, base, owner, author, brand, recipient, "Phòng thu Hà Nội")
+        release = json.loads((ROOT / "catalog" / "research-strategy-v3.json").read_text(encoding="utf-8"))
+        accepted(api.put(base + "/operations/budget", headers=owner["headers"], json={"capacity": 2, "ceiling": 100_000, "enabled": True}))
+        accepted(api.put(base + "/workforce/registry/" + hanoi["id"], headers=owner["headers"], json={"action": "activate", "workflow": c3_assets.RESEARCH, "skills": release["required"]}))
+        published = next(row for row in accepted(api.get(base + "/workforce/registry/" + hanoi["id"], headers=owner["headers"])) if row["workflow"] == c3_assets.RESEARCH)
+        active, approval, _ = setup_approved_plan(api, base, owner, recipient, client_row["id"], brand["id"], hanoi)
+        ref = active["manifests"]["strategy"]
+        folder = Path(os.environ["AMC_STRATEGY_MODEL_EVIDENCE"]) if os.getenv("AMC_STRATEGY_MODEL_EVIDENCE") else None
+        save(folder, "approved-before-commission.json", {
+            "model": model, "approved_plan": {key: active[key] for key in PLAN}, "brief_id": ref["brief_id"], "manifest": ref,
+            "approval": {key: approval[key] for key in ("id", "campaign_id", "revision", "digest", "status")},
+            "registry": {"manifest_digest": published["manifest_digest"]}, "hand_made_same_campaign": hand_made["id"],
+        })
+        started = monotonic()
+        attempts = []
+>       with PlanLab(api, os.environ["AMC_MIGRATION_DSN"], (owner["tenant"], client_row["id"], brand["id"], hanoi["id"], author["id"])) as lab:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'PlanLab' object does not support the context manager protocol
+
+tests\browser_strategy_model_return.py:121: TypeError
+=========================== short test summary info ===========================
+FAILED tests/browser_strategy_model_return.py::test_commissioned_strategy_run_produces_its_first_document_on_the_local_model[postgres]
+1 failed in 8.93s

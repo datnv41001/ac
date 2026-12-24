@@ -1,0 +1,18 @@
+--- default suite 2026-12-11T19:44:20 tree cc5c23c uncommitted=2
+.........ssssssssssssss..........................................ss..... [  7%]
+..s.s.s.s.ss.ssss....................ssssssssssssssssssss..ss........... [ 15%]
+.......s..ssssssssssssssss................s..............s.s.s..s......s [ 22%]
+..s.s.s.ss...s.s.ss.s.s.ssss.s.s.ss....s.....sss...ss.......ss.s..s..... [ 30%]
+............s.s.sss.s.s.sssssssssssssss................s....s.s.s..s..s. [ 37%]
+..sssss.s.s.s.s.s.s.s.s...sss.sss.s...sss...sss.ss.s......s.s.s......... [ 45%]
+ss...........................sssssssss....s.sss.s...ssssssssssssssssssss [ 52%]
+ssssssss.ssss..ss.......s...................sss.s............ssssss..s.s [ 60%]
+.s.sssssss....s............ssssssss.sss.s.ss.s.s.s.ss.s.s.ss..........s. [ 67%]
+.s..s........................sssss................ssss..ss.ssss......... [ 75%]
+..........s...ssssss.............sssssssssssssss........................ [ 82%]
+............ssssss...................................................... [ 90%]
+....ssssss.s.s.ssssssssss.ssssssss................................... [ 97%]
+........s.s.ss..ss.s..s          [100%]
+621 passed, 335 skipped, 43 subtests passed in 363.17s (0:06:03)
+pytest exit=0
+suite end 19:50:32

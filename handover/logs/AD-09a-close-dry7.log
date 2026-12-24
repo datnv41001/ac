@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r70.py", line 327, in <module>
+    assert len(GROWN) == 5 and max(after.values()) <= C["limit"], (GROWN, after)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ({'6. Scope': 51, '10. Acceptance criteria': 338, '11. Test requirements': 388, '14. Required evidence': 145, '15. Stop, rollback, handoff': 350}, {'6. Scope': 879, '10. Acceptance criteria': 1800, '11. Test requirements': 826, '14. Required evidence': 376, '15. Stop, rollback, handoff': 1003})

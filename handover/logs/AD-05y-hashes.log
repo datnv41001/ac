@@ -1,0 +1,18 @@
+listed 101 | listed but changed: [] | listed but absent: ['doc_eol_check.py', 'doc_shape_check.py', 'run_close.py', 'run_docs_lib.py', 'run_guard.py', 'run_release.py']
+added   248c1ca04f5d4e29 r44_classify.py
+added   eea06242f0fd9007 r44_mutations.py
+added   aad04e0e3aec9a99 r44_spec.py
+added   487a2d37ef27e4b5 r44.json
+added   86823c743d1a894a r44-mutation-approve-four-layers-1.json
+added   a168affb0d9e036d r44-mutation-approve-four-layers-2.json
+added   4c968abd9a294dfc r44-mutation-approve-four-layers-3.json
+added   8f4cf0997892932b r44-mutation-approve-four-layers-4.json
+added   86823c743d1a894a r44-mutation-approve-one-layer.json
+added   86823c743d1a894a r44-mutation-approve-three-layers-1.json
+added   a168affb0d9e036d r44-mutation-approve-three-layers-2.json
+added   8f4cf0997892932b r44-mutation-approve-three-layers-3.json
+added   c1dd62ffaa2cc28f r44-mutation-grant.json
+added   6b57040d8bf3cac7 r44-mutation-mandate.json
+added   3b1ee4c77ab78f52 r44-mutation-pin.json
+added   e13ade1df3930ab8 row3-workspace-group-classification.json
+written: 117 lines

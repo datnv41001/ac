@@ -1,0 +1,22 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_ test_a_declared_outcome_is_withdrawn_once_with_a_reason_counts_in_no_total_and_is_declared_again[sqlite] _
+tests\test_influence_execution.py:2097: in test_a_declared_outcome_is_withdrawn_once_with_a_reason_counts_in_no_total_and_is_declared_again
+    assert (gone.status_code, gone.json()["status"], gone.json()["withdraw_reason"], gone.json()["withdrawn_at"], gone.json()["withdrawn_by"],
+E   AssertionError: {"id":"1cc9dbd6-ccd9-4c08-9514-db5311b7e362","tenant_id":"6fe6585c-4d66-4e0e-ac96-c41a0aabbd2b","brief_id":"5c49bebf-af6e-4a38-b2fe-fea28070f1a2","prospect_id":"98a98ff7-2087-491c-a821-a9e6fbfe6eab","draft_id":null,"post_address":"https://post.example/spring-launch-1","posted_on":"2027-03-02","source":"Analytics export of the platform, synthetic","source_date":"2027-03-09","reach":12000,"views":5400,"interactions":310,"reposts":12,"status":"withdrawn","receipt_digest":null,"reconciled_at":null,"reconciled_by":null,"withdraw_reason":null,"withdrawn_at":"2027-03-10T09:05:00+00:00","withdrawn_by":"2105594c-dbc5-41e6-83a6-5912c53d63dd","author_id":"2105594c-dbc5-41e6-83a6-5912c53d63dd","version":2,"created_at":"2027-03-10T09:00:00+00:00","updated_at":"2027-03-10T09:05:00+00:00"}
+E   assert (200, 'withdr...63dd', 2, ...) == (200, 'withdr...63dd', 2, ...)
+E     
+E     At index 2 diff: None != 'The figures were typed for another post'
+E     Use -v to get more diff
+_ test_a_declared_outcome_is_withdrawn_once_with_a_reason_counts_in_no_total_and_is_declared_again[postgres] _
+tests\test_influence_execution.py:2097: in test_a_declared_outcome_is_withdrawn_once_with_a_reason_counts_in_no_total_and_is_declared_again
+    assert (gone.status_code, gone.json()["status"], gone.json()["withdraw_reason"], gone.json()["withdrawn_at"], gone.json()["withdrawn_by"],
+E   AssertionError: {"id":"8a5a7045-6e10-41e7-b5da-5cfcdb053f87","tenant_id":"f76d99f4-fddb-4b33-afae-a7c31d5f9dd1","brief_id":"84fd6ce4-bcef-4e81-9186-d9b474acad64","prospect_id":"efb4a073-8f72-48e0-9733-259a005d07ec","draft_id":null,"post_address":"https://post.example/spring-launch-1","posted_on":"2027-03-02","source":"Analytics export of the platform, synthetic","source_date":"2027-03-09","reach":12000,"views":5400,"interactions":310,"reposts":12,"status":"withdrawn","receipt_digest":null,"reconciled_at":null,"reconciled_by":null,"withdraw_reason":null,"withdrawn_at":"2027-03-10T09:05:00+00:00","withdrawn_by":"bd98b80e-d2c4-42c5-a796-1ac6a304302c","author_id":"bd98b80e-d2c4-42c5-a796-1ac6a304302c","version":2,"created_at":"2027-03-10T09:00:00+00:00","updated_at":"2027-03-10T09:05:00+00:00"}
+E   assert (200, 'withdr...302c', 2, ...) == (200, 'withdr...302c', 2, ...)
+E     
+E     At index 2 diff: None != 'The figures were typed for another post'
+E     Use -v to get more diff
+=========================== short test summary info ===========================
+FAILED tests/test_influence_execution.py::test_a_declared_outcome_is_withdrawn_once_with_a_reason_counts_in_no_total_and_is_declared_again[sqlite]
+FAILED tests/test_influence_execution.py::test_a_declared_outcome_is_withdrawn_once_with_a_reason_counts_in_no_total_and_is_declared_again[postgres]
+2 failed in 8.06s

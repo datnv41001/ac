@@ -1,0 +1,24 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_ test_rival_writes_reach_every_refusal_of_the_draft_paths_and_the_sqlite_guards_hold[sqlite] _
+tests\test_influence_execution.py:855: in test_rival_writes_reach_every_refusal_of_the_draft_paths_and_the_sqlite_guards_hold
+    refused(run_with_flush_error(dup, lambda: api.post(url + "/revisions", headers=editor["headers"], json=revision_of(row, LETTER))), 409, "already changed")
+tests\test_influence_execution.py:54: in refused
+    assert word in response.json()["detail"].lower(), response.json()["detail"]
+E   AssertionError: The draft changed since it was read; read it again
+E   assert 'already changed' in 'the draft changed since it was read; read it again'
+E    +  where 'the draft changed since it was read; read it again' = <built-in method lower of str object at 0x000001F0B49B2790>()
+E    +    where <built-in method lower of str object at 0x000001F0B49B2790> = 'The draft changed since it was read; read it again'.lower
+_ test_rival_writes_reach_every_refusal_of_the_draft_paths_and_the_sqlite_guards_hold[postgres] _
+tests\test_influence_execution.py:826: in test_rival_writes_reach_every_refusal_of_the_draft_paths_and_the_sqlite_guards_hold
+    refused(run_with_rival(rival(editor, rev, lambda: race(row)), lambda: api.post(url + "/revisions", headers=editor["headers"], json=revision_of(row, LETTER_CLEAN))), 409, "already changed")
+tests\test_influence_execution.py:54: in refused
+    assert word in response.json()["detail"].lower(), response.json()["detail"]
+E   AssertionError: The draft changed since it was read; read it again
+E   assert 'already changed' in 'the draft changed since it was read; read it again'
+E    +  where 'the draft changed since it was read; read it again' = <built-in method lower of str object at 0x000001F0B5144B70>()
+E    +    where <built-in method lower of str object at 0x000001F0B5144B70> = 'The draft changed since it was read; read it again'.lower
+=========================== short test summary info ===========================
+FAILED tests/test_influence_execution.py::test_rival_writes_reach_every_refusal_of_the_draft_paths_and_the_sqlite_guards_hold[sqlite]
+FAILED tests/test_influence_execution.py::test_rival_writes_reach_every_refusal_of_the_draft_paths_and_the_sqlite_guards_hold[postgres]
+2 failed in 7.53s

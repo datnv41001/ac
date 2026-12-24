@@ -1,0 +1,27 @@
+tree d2ec7d8 uncommitted=8
+SQLite run 3 of the new file and the brief file, AMC_TEST_PG unset
+.s.sFs.sFss.s.s.ss                                                       [100%]
+================================== FAILURES ===================================
+____ test_only_this_tenant_and_this_client_see_or_change_prospects[sqlite] ____
+tests\test_influence_execution.py:243: in test_only_this_tenant_and_this_client_see_or_change_prospects
+    assert api.get(url, headers=alice["headers"]).json() == current
+E   AssertionError: assert {'id': 'cd401...': 'kol', ...} == {'id': 'cd401...': 'kol', ...}
+E     
+E     Omitting 22 identical items, use -vv to show
+E     Differing items:
+E     {'approval': {'state': 'approved', 'by': '5d250d2c-049d-4a09-963e-d2d094ff2c84', 'at': '2026-12-14T04:48:20.988967+00:00'}} != {'approval': None}
+E     {'decisions': [{'id': '36d067e6-54e0-4a75-9611-2b311ddcbf33', 'seq': 1, 'decision': 'approved', 'version': 2, ...}]} != {'decisions': []}
+E     Use -v to get more diff
+__ test_rival_writes_reach_every_refusal_and_the_sqlite_guards_hold[sqlite] ___
+tests\test_influence_execution.py:457: in test_rival_writes_reach_every_refusal_and_the_sqlite_guards_hold
+    raw("UPDATE influence_prospects SET outcome='declined', outcome_at=CURRENT_TIMESTAMP, outcome_by='x', version=version+1 WHERE id=:id", {"id": row["id"]})
+tests\test_influence_execution.py:448: in raw
+    with pytest.raises(DBAPIError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE DBAPIError
+=========================== short test summary info ===========================
+FAILED tests/test_influence_execution.py::test_only_this_tenant_and_this_client_see_or_change_prospects[sqlite]
+FAILED tests/test_influence_execution.py::test_rival_writes_reach_every_refusal_and_the_sqlite_guards_hold[sqlite]
+2 failed, 6 passed, 10 skipped in 30.07s
+pytest exit=1
+ended 11:48:41

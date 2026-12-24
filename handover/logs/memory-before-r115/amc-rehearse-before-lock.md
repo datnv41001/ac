@@ -1,0 +1,30 @@
+---
+name: amc-rehearse-before-lock
+description: AMC documentation runs — rehearse the whole lock phase on a
+  temporary clone and temporary W folder before taking the lock (run 112 held
+  the lock 98 seconds); start the ledger reader before the lock; shell/tool
+  hazards met on the way
+metadata:
+  node_type: memory
+  type: feedback
+  originSessionId: sess_75dbaddb-edee-4e0e-99f3-390fddebf949
+---
+
+Run 112 (2026-12-15, item AD-60, a documentation run): the lock was held 98 seconds because everything was rehearsed first.
+
+**How to apply (a run that changes documents or status lines only):**
+- Before `run-begin`: do the previous run's post-release work, start the read-only ledger reader (Explore) in the background, then rehearse on `git clone --shared --no-checkout` of the repo plus a temporary W folder holding a masked lock copy with a fictitious start, copies of the logs the closing script reads, and `backup/HEAD.txt`. Patch, document check, word spans, shape check and the closing script's dry run all run there (eight rehearsal dry runs found six faults of the script; under the lock one dry run).
+- Under the lock use two prepared shell scripts with the reading of the preview between them: A = run-begin, lock copy, model count, automation check, runtime lock check, patch, check, own commit, check again, model count, dry run; B = prewrite, real write, shape, guard, records commit, backup, release.
+- Prove identity of what the reader read by wrapping `git show <previous records commit>:ledger` again and comparing; record prompt time and lock time separately.
+- A reader that answers before the lock: say so in the record ("answered N minutes before the lock").
+
+**Why:** a scheduled prompt arriving mid-turn stalls the turn for an hour or more; nothing is lost when no lock is held, so all slow work belongs before the lock (see [[amc-schedule-arrivals-stall-a-running-turn]]).
+
+**Hazards met (my own observations, one session):**
+- Backticks inside a double-quoted `python -c "..."` in bash are eaten by command substitution: put such checks in a script file.
+- A Read issued in the same tool block as the Bash that writes its file runs in parallel and returns the old content: read in the next block.
+- Never chain `rm -rf` of a temporary folder after a step that can fail on the same command line; a failed composition was followed by the removal anyway and the rehearsal outputs were lost.
+- The lint wants numbers quoted from a reader's remark read back from the ledger (`trust_text` after a command check); a journal row has six cells.
+- Facts files of the closing script may lack a key you assume (`floor_run`): derive such numbers by command instead.
+
+Related: [[amc-closing-library-gotchas]], [[amc-project-location-and-env-caveats]].

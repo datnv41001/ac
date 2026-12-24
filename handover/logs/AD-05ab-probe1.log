@@ -1,0 +1,28 @@
+PROBE queue receipt keys ['digest', 'effective_at', 'id', 'operation', 'previous_receipt', 'queued_at', 'snapshot_id', 'target'] | id b87ffd40 | foreign bc4f36a6
+PROBE qa foreign receipt 404 {"detail":"Knowledge resource not found"}
+PROBE qa foreign receipt 404 {"detail":"Knowledge resource not found"}
+PROBE qa own receipt (same key) 200 {"operation":"qa","snapshot_id":"47b754fc-9101-45ff-b37b-1325308e525c","digest":"fb5a40f46490645ac82fec6175299b295502eaf9991df999aefa2c4b4657c4f7","target":{"kind":"brand_foundation"},"previous_receipt":"b87ffd40-f730-47
+PROBE qa replay same True
+PROBE qa foreign receipt (key now bound) 409 {"detail":"Command key already used with different inputs"}
+PROBE qa random receipt 404 {"detail":"Knowledge resource not found"}
+PROBE foundation queue with target 409 {"detail":"Snapshot target differs; a brand foundation receipt cannot authorize campaign work"}
+PROBE state path /api/tenants/dfafea57-9f05-4bb5-8e40-71a6efa2bc0a/clients/63a3211d-459b-4f01-abd5-80dba9d195e2/brands/5fc0c823-7942-4d1c-95d2-3fda93594448/knowledge | marketing 823-7942-4d1c-95d2-3fda93594448/business-workspace/marketing
+PROBE manifest queue target own 404 {"detail":"Knowledge resource not found"}
+PROBE manifest queue target foreign 409 {"detail":"Snapshot target differs; a brand foundation receipt cannot authorize campaign work"}
+PROBE manifest queue target campaign 409 {"detail":"Snapshot target differs; a brand foundation receipt cannot authorize campaign work"}
+PROBE manifest queue target brief 409 {"detail":"Snapshot target differs; a brand foundation receipt cannot authorize campaign work"}
+.PROBE queue receipt keys ['digest', 'effective_at', 'id', 'operation', 'previous_receipt', 'queued_at', 'snapshot_id', 'target'] | id 80319d1b | foreign c07a8342
+PROBE qa foreign receipt 404 {"detail":"Knowledge resource not found"}
+PROBE qa foreign receipt 404 {"detail":"Knowledge resource not found"}
+PROBE qa own receipt (same key) 200 {"operation":"qa","snapshot_id":"0b048ad7-de9c-4f4a-867c-d983c9cb9597","digest":"f01ca366eba942fa3e5b1b0c4c63df013cc0cc651696afaa97e6eccc4509bc84","target":{"kind":"brand_foundation"},"previous_receipt":"80319d1b-6718-4e
+PROBE qa replay same True
+PROBE qa foreign receipt (key now bound) 409 {"detail":"Command key already used with different inputs"}
+PROBE qa random receipt 404 {"detail":"Knowledge resource not found"}
+PROBE foundation queue with target 409 {"detail":"Snapshot target differs; a brand foundation receipt cannot authorize campaign work"}
+PROBE state path /api/tenants/49326f8b-34df-49f0-95d2-6a050cef6b0e/clients/b4db8dbb-1449-4a2f-932b-b6da1f994ed8/brands/d1be9070-969d-403d-9545-4dcd77664cb8/knowledge | marketing 070-969d-403d-9545-4dcd77664cb8/business-workspace/marketing
+PROBE manifest queue target own 404 {"detail":"Knowledge resource not found"}
+PROBE manifest queue target foreign 409 {"detail":"Snapshot target differs; a brand foundation receipt cannot authorize campaign work"}
+PROBE manifest queue target campaign 409 {"detail":"Snapshot target differs; a brand foundation receipt cannot authorize campaign work"}
+PROBE manifest queue target brief 409 {"detail":"Snapshot target differs; a brand foundation receipt cannot authorize campaign work"}
+.
+2 passed in 8.62s

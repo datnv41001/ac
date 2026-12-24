@@ -1,0 +1,169 @@
+--- AD-44 after the fix 2026-12-11T15:57:46+0700 main@f81be09+tests
+FFF                                                                      [100%]
+================================== FAILURES ===================================
+___ test_compatible_business_writers_share_authority_and_revision[postgres] ___
+
+api = <httpx.Client object at 0x000001C196B3F710>
+agency = ({'id': 'ba011d15-04fe-4592-af50-e4ee48c88b52', 'tenant': '9c8395ae-5fc1-40fc-81a0-2c6c6142dedf', 'email': 'Agency-fc2...-417c-81be-ea185bed112c', '3accfda7-5fe1-434f-a576-75fcec47e15c', '49dd5178-5b0e-425d-872c-3f5539624775', ...}, ...})))
+tmp_path = WindowsPath('C:/Users/PC/AppData/Local/Temp/pytest-of-PC/pytest-45/test_compatible_business_write0')
+
+    @pytest.mark.parametrize("api", ["postgres"], indirect=True)
+    def test_compatible_business_writers_share_authority_and_revision(api, agency, tmp_path):
+        from app.database import engine
+    
+        with engine.connect() as conn:
+            assert conn.execute(text("SELECT current_user, rolsuper, rolbypassrls FROM pg_roles WHERE rolname=current_user")).one() == (
+                "amc_runtime", False, False
+            )
+            assert conn.scalar(text("SELECT relrowsecurity FROM pg_class WHERE oid='public.knowledge_commands'::regclass"))
+        source = bootable_on_today(unpack(PRE_DESK, tmp_path))
+        with host(source, {**os.environ, "PYTHONPATH": str(source)}) as (_, rpc):
+            def previous_plan(path, *, headers, json):
+                result = rpc({"method": "POST", "url": path, "headers": headers, "json": json})
+                return Response(status_code=result["status"], json=result["data"])
+    
+            # On a mixed deployment, the shared positive path is a real plan predating structured intake.
+            owner, root, plan, second_client, other_root = service_campaign(api, agency, plan_post=previous_plan)
+>           assert "intake_contract" not in plan
+E           AssertionError: assert 'intake_contract' not in {'id': 'cb40cc53-2e1e-46ad-9c8e-c6b8518a2e8a', 'scope': {'tenant_id': '9c8395ae-5fc1-40fc-81a0-2c6c6142dedf', 'client_...d': '10f93f47-6576-48c9-83de-a12e6ef07f97'}, 'campaign_id': '10f93f47-6576-48c9-83de-a12e6ef07f97', 'revision': 1, ...}
+
+tests\test_business_authority_paths.py:42: AssertionError
+______________________ test_restricted_production[False] ______________________
+
+pool = <pool_lab.Lab object at 0x000001C196F96690>, legacy_without_unit = False
+
+    @PG
+    @pytest.mark.parametrize("legacy_without_unit", [False, True])
+    def test_restricted_production(pool, legacy_without_unit):  # noqa: F811
+        base, owner, buyer, _, cid = pool.cases[0]
+        plan = {}
+    
+        def before(snap, *_):
+            plan.update(commission(pool.api, base, owner, cid, snap))
+    
+        doc, _, snap = agency_draft(pool, c3_assets.LANDING, rfq=True, before_queue=before,
+                                    approved_facts=None if legacy_without_unit else facts(CASES[0] | {"moq":"5"}))
+        editor = reader(pool.api, owner, "editor")
+        other = pool.cases[1][2]
+    
+        def inspect(*_):
+            if legacy_without_unit:
+                url = doc + "/studio"
+                view = accepted(pool.api.get(url, headers=owner["headers"]))
+                args = {
+                    "kind": "landing",
+                    "expected_revision": view["revision"],
+                    "expected_plan_digest": plan["digest"],
+                    "expected_groups": {g: view["asset_digests"][g] for g in ("copy", "seo")},
+                    "expected_version": 0,
+                }
+                response = pool.api.post(url + "/production", headers=owner["headers"], json=args)
+                assert response.status_code == 409 and "selling unit" in response.json()["detail"]
+                return
+            from intake_previous_api import previous_api
+            with previous_api() as predecessor:
+                packages = qualify(pool.api, base, doc, owner, buyer, other, plan, "rfq", predecessor=predecessor, consult=True)
+            _, foreign_owner, _, _, foreign_campaign = pool.cases[1]
+            assert destination(foreign_owner, foreign_campaign, plan) is None
+            reviewer = packages["landing"]["production_qa"]["reviewer"]
+            pool.owner.execute("update memberships set role='editor' where tenant_id=%s and user_id=%s", (owner["tenant"], reviewer))
+            assert destination(owner, plan["campaign_id"], plan) is None
+    
+>       lifecycle(pool.api, base, owner, buyer, other, doc, snap, plan, editor, inspect)
+
+tests\test_production_studios.py:320: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_channel_editions.py:132: in lifecycle
+    observe(owner, buyer, doc.rsplit("/",1)[1], shared, plan)
+tests\test_production_studios.py:313: in inspect
+    packages = qualify(pool.api, base, doc, owner, buyer, other, plan, "rfq", predecessor=predecessor, consult=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+api = <starlette.testclient.TestClient object at 0x000001C198140410>
+base = '/api/tenants/c8a487a5-06ea-488b-956a-52cea9556198'
+doc = '/api/tenants/c8a487a5-06ea-488b-956a-52cea9556198/deliverables/fc03dedd-d07a-4ac3-b46c-543042991321'
+owner = {'id': '60761403-53fe-439b-8103-f35978058916', 'tenant': 'c8a487a5-06ea-488b-956a-52cea9556198', 'email': 'AgencyX-493aca2011f247fbb7c0bc4532c11a50@example.com', 'password': '8331bef2af154371a771e8544a21b529', ...}
+buyer = {'id': 'dbdc2be4-3793-4baf-be6f-d32141875c8c', 'tenant': '7d8d858f-118f-418c-ac6a-f2ef763b067b', 'email': 'ReaderA-96558c2eaa5043618cff664aeb3e1657@example.com', 'password': 'd232ea045d194c7288e6210d5c1cbbdb', ...}
+other = {'id': '8dc13dc0-4592-4261-bb1a-2cb3494275f9', 'tenant': '493dcfd9-7da7-4bf1-a66d-5911df8c6777', 'email': 'ReaderB-76bcac07fda24e0282f601a4d321686a@example.com', 'password': 'cad23c14630a45938fd1dfae98d587cf', ...}
+plan = {'id': 'a63c7a71-2611-414f-a094-b0aede1f0ac3', 'scope': {'tenant_id': 'c8a487a5-06ea-488b-956a-52cea9556198', 'client_...d': '4f1b5960-fce2-478c-8dea-f554cc97edbc'}, 'campaign_id': '4f1b5960-fce2-478c-8dea-f554cc97edbc', 'revision': 1, ...}
+action = 'rfq', observe = None
+predecessor = <function previous_api.<locals>.call at 0x000001C19859BCE0>
+consult = True
+
+    def qualify(api, base, doc, owner, buyer, other, plan, action, observe=None, predecessor=None, consult=False):
+        studio = doc + "/studio"
+        url = studio + "/production"
+        decision = reader(api, owner, "admin")
+        view = accepted(api.get(studio, headers=owner["headers"]))
+    
+        def post(actor, target, body):
+            return api.post(target, headers=actor["headers"], json=body)
+    
+        assert api.get(url, headers=buyer["headers"]).status_code == 404
+        assert api.get(url, headers=other["headers"]).status_code == 404
+        exports = {}
+        for kind, groups in (("creative", ("copy", "creative_brief")), ("landing", ("copy", "seo"))):
+            body = {
+                "kind": kind,
+                "expected_revision": view["revision"],
+                "expected_plan_digest": plan["digest"],
+                "expected_groups": {g: view["asset_digests"][g] for g in groups},
+                "expected_version": 0,
+            }
+            assert post(owner, url, body | {"expected_revision": 1}).status_code == 412
+            if kind == "landing" and predecessor:
+                denied = predecessor("POST", url, owner, body)
+>               assert denied["sqlstate"] == "55000" and "compatible landing writer" in denied["guard"]
+                       ^^^^^^^^^^^^^^^^^^
+E               KeyError: 'sqlstate'
+
+tests\test_production_studios.py:69: KeyError
+________________ test_predecessor_can_still_serve_approved_v1 _________________
+
+pool = <pool_lab.Lab object at 0x000001C1983D9AF0>
+
+    @PG
+    def test_predecessor_can_still_serve_approved_v1(pool):  # noqa: F811
+        from intake_previous_api import previous_api
+        base, owner, buyer, _, cid = pool.cases[0]
+        old_plan = {}
+        with previous_api() as old:
+            def before(snap, *_):
+                root = base + "/campaigns/" + cid + "/engine/plans"
+                proposed = old("POST", root, owner, {"key": uuid4().hex, "expected_revision": 0,
+                    "manifest_ids": [snap["id"]], "budget_vnd": 500000, "duration_days": 14})
+                assert proposed["status"] == 201
+                old_plan.update(proposed["body"])
+                assert "intake_contract" not in old_plan
+                assert old("POST", root + "/" + old_plan["id"] + "/approve", owner,
+                           {"key": uuid4().hex, "expected_digest": old_plan["digest"]})["status"] == 200
+>           doc, _, snap = agency_draft(pool, c3_assets.LANDING, rfq=True, before_queue=before, approved_facts=facts(CASES[0]))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_production_studios.py:338: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_studio_postgres.py:72: in agency_draft
+    before_queue(snap, prep, intent)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+snap = {'id': 'c7a35ec6-dcf6-455e-a35c-46c3e2198b48', 'digest': 'ddce74b3f105bf0db16117fd8ca9aed92ebdd70d0e44a8c721a6ce95a9fb74a1', 'workflow': 'WF-13/landing-seo-draft@6', 'version': 'amc.marketing-manifest/2', ...}
+_ = ({'marketing': '/api/tenants/0bd50861-4eab-45f9-8f5c-8d6b9689f544/clients/fe05761c-78e5-4a83-80c2-34f5d5fdb42d/brands/... riêng của đội dự án', 'deliverable_type': 'landing_page', 'product': 'Bộ mẫu vải', 'audience': 'Xưởng nội thất', ...})
+
+    def before(snap, *_):
+        root = base + "/campaigns/" + cid + "/engine/plans"
+        proposed = old("POST", root, owner, {"key": uuid4().hex, "expected_revision": 0,
+            "manifest_ids": [snap["id"]], "budget_vnd": 500000, "duration_days": 14})
+        assert proposed["status"] == 201
+        old_plan.update(proposed["body"])
+>       assert "intake_contract" not in old_plan
+E       AssertionError: assert 'intake_contract' not in {'id': '40a017ff-1a3d-4a42-835e-6d979f93d6ef', 'scope': {'tenant_id': '0bd50861-4eab-45f9-8f5c-8d6b9689f544', 'client_...d': 'f2dd9af7-e244-471b-b3cf-93f2838f0882'}, 'campaign_id': 'f2dd9af7-e244-471b-b3cf-93f2838f0882', 'revision': 1, ...}
+
+tests\test_production_studios.py:335: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_business_authority_paths.py::test_compatible_business_writers_share_authority_and_revision[postgres]
+FAILED tests/test_production_studios.py::test_restricted_production[False] - ...
+FAILED tests/test_production_studios.py::test_predecessor_can_still_serve_approved_v1
+3 failed in 50.24s
+pytest exit=1
+suite end 15:58:39

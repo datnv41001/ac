@@ -1,0 +1,16 @@
+mutation 1 (postgresql) rival duplicate slug on create_article is no longer caught: pytest exit 1 | reverted: True | tree: [] | KILLED
+   E   sqlite3.IntegrityError: UNIQUE constraint failed: support_articles.tenant_id, support_articles.slug | E   sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: support_articles.tenant_id, support_articles.slug | E   AssertionError: assert 500 == 409 | E    +  where 500 = <Response [500 Internal Server Error]>.status_code | E    +    where <Response [500 Internal Ser
+mutation 2 (postgresql) rival duplicate request_key on create_ticket is no longer caught: pytest exit 1 | reverted: True | tree: [] | KILLED
+   E   sqlalchemy.exc.IntegrityError: (builtins.Exception) dup | E   assert 500 == 409 | E    +  where 500 = <Response [500 Internal Server Error]>.status_code | E    +    where <Response [500 Internal Server Error]> = <function test_rival_insertions_and_sqlite_guards_on_every_except_branch.<locals>.run_with_ri
+mutation 3 (postgresql) rival concurrent reply seq on add_reply is no longer caught: pytest exit 1 | reverted: True | tree: [] | KILLED
+   E   sqlalchemy.exc.IntegrityError: (builtins.Exception) dup | E   assert 500 == 409 | E    +  where 500 = <Response [500 Internal Server Error]>.status_code | E    +    where <Response [500 Internal Server Error]> = <function test_rival_insertions_and_sqlite_guards_on_every_except_branch.<locals>.run_with_ri
+mutation 4 (postgresql) rival close before client reopen_ticket is no longer caught: pytest exit 1 | reverted: True | tree: [] | KILLED
+   E   sqlalchemy.exc.DBAPIError: (builtins.Exception) closed | E   assert 500 == 409 | E    +  where 500 = <Response [500 Internal Server Error]>.status_code | E    +    where <Response [500 Internal Server Error]> = <function test_rival_insertions_and_sqlite_guards_on_every_except_branch.<locals>.run_with_ri
+mutation 5 (postgresql) rival incident insert on escalate_ticket is no longer caught: pytest exit 1 | reverted: True | tree: [] | KILLED
+   E   sqlalchemy.exc.IntegrityError: (builtins.Exception) dup | E   assert 500 == 409 | E    +  where 500 = <Response [500 Internal Server Error]>.status_code | E    +    where <Response [500 Internal Server Error]> = <function test_rival_insertions_and_sqlite_guards_on_every_except_branch.<locals>.run_with_ri
+mutation 6 (sqlite) client_viewer article filter no longer hides drafts/archived articles: pytest exit 1 | reverted: True | tree: [] | KILLED
+   E   AssertionError: assert 200 == 404
+mutation 7 (sqlite) SQLite guard no longer locks closed tickets: pytest exit 0 | reverted: True | tree: [] | SURVIVED OR NOT REVERTED
+   
+tree after the mutations: []
+RESULT: 6 of 7 mutations killed

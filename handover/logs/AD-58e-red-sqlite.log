@@ -1,0 +1,13 @@
+Fs                                                                       [100%]
+================================== FAILURES ===================================
+_ test_a_draft_withdrawn_before_sending_stays_hidden_from_the_client_while_a_sent_one_stays_visible[sqlite] _
+tests\test_quotes.py:482: in test_a_draft_withdrawn_before_sending_stays_hidden_from_the_client_while_a_sent_one_stays_visible
+    assert seen == [sent_then_withdrawn["id"]], seen
+E   AssertionError: ['bab50e31-68fb-4c75-94fa-002ba4c9f30b', 'aae771f0-7a09-4f1b-821d-0163409a425a']
+E   assert ['bab50e31-68...0163409a425a'] == ['bab50e31-68...002ba4c9f30b']
+E     
+E     Left contains one more item: 'aae771f0-7a09-4f1b-821d-0163409a425a'
+E     Use -v to get more diff
+=========================== short test summary info ===========================
+FAILED tests/test_quotes.py::test_a_draft_withdrawn_before_sending_stays_hidden_from_the_client_while_a_sent_one_stays_visible[sqlite]
+1 failed, 1 skipped, 12 deselected in 1.94s

@@ -1,0 +1,48 @@
+tree fdebf98 uncommitted=3 | red run: new tests of part five on the code of part four (SQLite), AMC_TEST_PG unset, started 17:39:52
+FsFsFsFs                                                                 [100%]
+================================== FAILURES ===================================
+_ test_outcomes_are_summed_when_read_and_reconciled_only_with_a_receipt_digest[sqlite] _
+tests\test_influence_execution.py:1767: in test_outcomes_are_summed_when_read_and_reconciled_only_with_a_receipt_digest
+    first = create(api, mine, editor, first_body)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\agency_fixtures.py:72: in create
+    assert response.status_code == 201, (path, response.status_code, response.text)
+E   AssertionError: ('/api/tenants/4d71fdc2-a2f6-4ddc-800a-c665a97510af/influence/briefs/658507a7-45ef-4849-8f93-5995514668f0/outcomes', 404, '{"detail":"Not Found"}')
+E   assert 404 == 201
+E    +  where 404 = <Response [404 Not Found]>.status_code
+_ test_only_this_tenant_and_this_client_see_or_change_outcomes_and_the_database_keeps_the_rules[sqlite] _
+tests\test_influence_execution.py:1834: in test_only_this_tenant_and_this_client_see_or_change_outcomes_and_the_database_keeps_the_rules
+    row = create(api, mine, editor, outcome(prospect_id=kol["id"]))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\agency_fixtures.py:72: in create
+    assert response.status_code == 201, (path, response.status_code, response.text)
+E   AssertionError: ('/api/tenants/052ecbb2-0aa1-41b3-88ae-2f1c5efeb739/influence/briefs/6a9c19d1-1223-437a-af1d-468b00f6b9e4/outcomes', 404, '{"detail":"Not Found"}')
+E   assert 404 == 201
+E    +  where 404 = <Response [404 Not Found]>.status_code
+_____ test_every_staff_write_on_an_outcome_leaves_one_audit_event[sqlite] _____
+tests\test_influence_execution.py:1936: in test_every_staff_write_on_an_outcome_leaves_one_audit_event
+    row = create(api, mine, editor, body)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\agency_fixtures.py:72: in create
+    assert response.status_code == 201, (path, response.status_code, response.text)
+E   AssertionError: ('/api/tenants/a468b70e-e439-4e4d-8a7e-76713b4a6ef3/influence/briefs/d02b19a9-9eb1-4d1f-beb0-f03408d29f52/outcomes', 404, '{"detail":"Not Found"}')
+E   assert 404 == 201
+E    +  where 404 = <Response [404 Not Found]>.status_code
+_ test_rival_writes_reach_every_refusal_of_the_outcome_paths_and_the_sqlite_guards_hold[sqlite] _
+tests\test_influence_execution.py:1997: in test_rival_writes_reach_every_refusal_of_the_outcome_paths_and_the_sqlite_guards_hold
+    refused_by(dup, lambda: api.post(mine, headers=editor["headers"], json=outcome(prospect_id=kol["id"])), "already recorded")
+tests\test_influence_execution.py:1995: in refused_by
+    refused(with_flush_error(exc_factory, call), 409, word)
+tests\test_influence_execution.py:54: in refused
+    assert response.status_code == status, (response.status_code, response.text)
+E   AssertionError: (404, '{"detail":"Not Found"}')
+E   assert 404 == 409
+E    +  where 404 = <Response [404 Not Found]>.status_code
+=========================== short test summary info ===========================
+FAILED tests/test_influence_execution.py::test_outcomes_are_summed_when_read_and_reconciled_only_with_a_receipt_digest[sqlite]
+FAILED tests/test_influence_execution.py::test_only_this_tenant_and_this_client_see_or_change_outcomes_and_the_database_keeps_the_rules[sqlite]
+FAILED tests/test_influence_execution.py::test_every_staff_write_on_an_outcome_leaves_one_audit_event[sqlite]
+FAILED tests/test_influence_execution.py::test_rival_writes_reach_every_refusal_of_the_outcome_paths_and_the_sqlite_guards_hold[sqlite]
+4 failed, 4 skipped, 35 deselected in 10.12s
+pytest exit=1
+ended 17:40:08

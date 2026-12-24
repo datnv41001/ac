@@ -1,0 +1,12 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 26 items
+
+tests\test_support_flags.py .......                                      [ 26%]
+tests\test_support_ops.py ...........                                    [ 69%]
+tests\test_support_desk.py ........                                      [100%]
+
+======================== 26 passed in 80.27s (0:01:20) ========================

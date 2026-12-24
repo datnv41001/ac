@@ -1,0 +1,4 @@
+tree b984555 + fix in three app files + new tests/test_c3_fact_order.py
+.s.s..                                                                   [100%]
+4 passed, 2 skipped in 4.64s
+pytest exit=0

@@ -1,0 +1,38 @@
+===  C:/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/evidence/AD-01/first-return-2026-12-11T1147/first-return.json
+keys: ['attempts', 'commission', 'db_readback', 'document', 'model', 'queue_receipt', 'registry', 'run', 'runtime_s']
+-- attempt c3_skills_director | raw type: dict | raw chars: 170
+{"primary_assignment": "Compare the approved facts with the buyer hypothesis.", "secondary_assignment": "Design a bounded test of the positioning and define its metric."}
+-- attempt c3_skills_research | raw type: dict | raw chars: 269
+{"segment": "Nhà thầu phòng thu", "source_ids": ["F1", "F2"], "buyer_problem": "Nhân viên cần thực hiện báo giá", "evidence_needed": "Xác minh số liệu nền và kết quả bằng dữ liệu đo thực tế", "research_question": "Compare the approved facts with the buyer hypothesis."}
+-- attempt c3_skills_strategy | raw type: dict | raw chars: 477
+{"rationale": "Tấm gỗ tiêu âm Mộc là một sản phẩm tiêu âm chất lượng cao, phù hợp với các dự án phòng thu. Tuy nhiên, việc tăng yêu cầu báo giá có thể gây ra sự bất tiện cho nhà thầu. Để đảm bảo rằng yêu cầu báo giá", "source_ids": ["F1", "F2"], "positioning": "Tấm gỗ tiêu âm Mộc", "channel_choice": "web", "test_hypothesis": "Tăng yêu cầu báo giá tấm gỗ cho dự án phòng thu", "measurable_action": "tăng yêu cầu báo giá", "measurement_method": "tăng yêu cầu báo giá theo hộp"}
+-- document
+{
+ "id": "14da1ab0-08b3-4d36-ab26-ea086b5a21b8",
+ "title": "Tấm gỗ tiêu âm Mộc",
+ "status": "submitted",
+ "qa_revision": 1,
+ "digest": "c6a3c5500f429cb5177fca7232dd65e36338775df7f4ace77c9c65f9a68ca461",
+ "body": "Tấm gỗ tiêu âm Mộc\n\nPhạm vi: HN\n\nLớp mặt phủ veneer. Dùng trong nhà.\n\nGiá tham khảo: 430.000 VND / 1 hộp, đã gồm thuế. Đơn tối thiểu: 1 hộp. Áp dụng từ 1 hộp. Số lượng đối chiếu: 1 hộp. Xác nhận số lượng trước khi đặt."
+}
+-- queue_receipt
+"c76e59bc-a37a-4042-88d0-2fb551a9ffe8"
+===  C:/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/evidence/AD-01/first-return.json
+keys: ['attempts', 'commission', 'db_readback', 'document', 'model', 'queue_receipt', 'registry', 'run', 'runtime_s']
+-- attempt c3_skills_director | raw type: dict | raw chars: 170
+{"primary_assignment": "Compare the approved facts with the buyer hypothesis.", "secondary_assignment": "Design a bounded test of the positioning and define its metric."}
+-- attempt c3_skills_research | raw type: dict | raw chars: 298
+{"segment": "Nhà thầu phòng thu", "source_ids": ["F1", "F2"], "buyer_problem": "Kiểm chứng nhu cầu với khách hàng trong thị trường đã chọn.", "evidence_needed": "Xác minh số liệu nền và kết quả bằng dữ liệu đo thực tế.", "research_question": "Compare the approved facts with the buyer hypothesis."}
+-- attempt c3_skills_strategy | raw type: dict | raw chars: 349
+{"rationale": "The buyer needs require interviews", "source_ids": ["F1", "F2"], "positioning": "Tăng yêu cầu báo giá tấm gỗ cho dự án phòng thu", "channel_choice": "web", "test_hypothesis": "Tăng yêu cầu báo giá tấm gỗ cho dự án phòng thu", "measurable_action": "Count completed request forms", "measurement_method": "Count completed request forms"}
+-- document
+{
+ "id": "9054a788-c5b9-4e36-8349-00d126ea60e7",
+ "title": "Tấm gỗ tiêu âm Mộc",
+ "status": "submitted",
+ "qa_revision": 1,
+ "digest": "4d80ed4c946c35acf4e79cbf7ee600bbf10a12f0aa896954f51812f4109709e4",
+ "body": "Tấm gỗ tiêu âm Mộc\n\nPhạm vi: HN\n\nGiá tham khảo: 430.000 VND / 1 hộp, đã gồm thuế. Đơn tối thiểu: 1 hộp. Áp dụng từ 1 hộp. Số lượng đối chiếu: 1 hộp. Xác nhận số lượng trước khi đặt.\n\nLớp mặt phủ veneer. Dùng trong nhà."
+}
+-- queue_receipt
+"6c3cc012-4d79-4f8e-896d-46ab6c4cc964"

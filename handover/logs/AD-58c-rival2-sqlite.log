@@ -1,0 +1,14 @@
+..s.s.sFs.ss                                                             [100%]
+================================== FAILURES ===================================
+_ test_a_rival_write_between_the_read_and_the_write_is_answered_409_and_keeps_nothing[sqlite] _
+tests\test_quotes.py:422: in test_a_rival_write_between_the_read_and_the_write_is_answered_409_and_keeps_nothing
+    refused(api.post(root + "/quotes/" + second["id"] + "/decline", headers=alice["headers"]), 409, "read it again")
+tests\test_quotes.py:75: in refused
+    assert response.status_code == status, (response.status_code, response.text)
+E   AssertionError: (200, '{"id":"ee1bc07e-9f11-4ffa-a8c6-0e1817a178e6","tenant_id":"666f3786-e687-4f1e-ae06-c3c9de146073","client_id":"eb..._at":"2026-12-13T19:21:36.905774+00:00","closed_at":"2026-12-13T19:21:36.908973+00:00","order_id":null,"sow_id":null}')
+E   assert 200 == 409
+E    +  where 200 = <Response [200 OK]>.status_code
+=========================== short test summary info ===========================
+FAILED tests/test_quotes.py::test_a_rival_write_between_the_read_and_the_write_is_answered_409_and_keeps_nothing[sqlite]
+1 failed, 5 passed, 6 skipped in 7.46s
+pytest exit=1

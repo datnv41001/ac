@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r79.py", line 176, in <module>
+    f"hai hàm của `{JOURNEY}` đạt ở {len(TRIPS)} lần chạy liên tiếp trên Chromium với SQLite; bộ mặc định trên SQLite trên cây `{ITEM}`: {N['collected']} thu thập, {D['passed']} đạt, {D['skipped']} bỏ qua, 0 lỗi, {D['subtests']} subtest đạt ({d(D['seconds'])} s)")
+                                                                                                                                                                                                                                                   ^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r79.py", line 38, in d
+    return f"{value:.2f}".replace(".", ",")
+             ^^^^^^^^^^^
+ValueError: Unknown format code 'f' for object of type 'str'

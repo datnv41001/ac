@@ -1,0 +1,433 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+________ test_unreviewed_strategy_document_stays_with_staff[postgres] _________
+
+api = <httpx.Client object at 0x000002BA1BA118E0>
+
+    @pytest.mark.skipif(not os.getenv("AMC_LOCAL_MODEL_URL"), reason="needs the pinned local model at AMC_LOCAL_MODEL_URL")
+    @pytest.mark.parametrize("api", ["postgres"], indirect=True)
+    def test_unreviewed_strategy_document_stays_with_staff(api):
+        url, model = model_facts()
+        owner, author, recipient = [account(api, name) for name in ("MocStudio", "BienTap", "NguoiGiao")]
+        base = "/api/tenants/" + owner["tenant"]
+        client_row, brand = studio(api, base, owner, author, recipient, "Nội thất Mộc")
+        hanoi, hand_made = campaign_with_waiting_document(api, base, owner, author, brand, recipient, "Phòng thu Hà Nội")
+        _, same_title = campaign_with_waiting_document(api, base, owner, author, brand, recipient, "Phòng họp Đà Nẵng")
+        release = json.loads((ROOT / "catalog" / "research-strategy-v3.json").read_text(encoding="utf-8"))
+        accepted(api.put(base + "/operations/budget", headers=owner["headers"], json={"capacity": 2, "ceiling": 100_000, "enabled": True}))
+        accepted(api.put(base + "/workforce/registry/" + hanoi["id"], headers=owner["headers"], json={"action": "activate", "workflow": c3_assets.RESEARCH, "skills": release["required"]}))
+        active, approval, pending = setup_approved_plan(api, base, owner, recipient, client_row["id"], brand["id"], hanoi)
+        folder = Path(os.environ["AMC_STRATEGY_QA_EVIDENCE"]) if os.getenv("AMC_STRATEGY_QA_EVIDENCE") else None
+        attempts = []
+        lab = PlanLab(api, os.environ["AMC_MIGRATION_DSN"], (owner["tenant"], client_row["id"], brand["id"], hanoi["id"], author["id"]))
+        try:
+            lab.config = replace(lab.config, model=os.getenv("AMC_WORKFORCE_MODEL", "amc-local"), url=url)
+            response = api.post(commission_path(base, hanoi, active), headers=owner["headers"])
+            assert response.is_success, response.text()
+            queued = response.json()
+            lab.runs = [queued["id"]]
+            drive(lab, queued["id"], attempts)
+        finally:
+            lab.close()
+        run = next(item for item in production(api, owner, base, hanoi, active)["runs"] if item["id"] == queued["id"])
+        assert run["state"] == "awaiting_qa" and run["deliverable_id"], (run["state"], run["last_error"])
+        path = base + "/deliverables/" + run["deliverable_id"]
+        document = accepted(api.get(path, headers=owner["headers"]))
+        view = accepted(api.get(path + "/studio", headers=author["headers"]))
+        digest = document["qa_evidence"]["content_digest"]
+        body = document["content"]["client_preview"]
+        model_values = sorted({value for attempt in attempts for value in (attempt.get("raw_output") or {}).values() if isinstance(value, str) and value})
+    
+        def customer_sees():
+            return accepted(api.get(base + "/reviews", headers=recipient["headers"]))
+    
+        # Save first: the state after the run is what the next step, editing and signoff, is planned from.
+        save(folder, "after-run.json", {
+            "model": model, "run": {key: run[key] for key in ("id", "state", "deliverable_id", "checkpoint_count", "last_error")},
+            "plan": {key: active[key] for key in ("id", "revision", "digest", "status", "objective", "target_outcome", "duration_days")},
+            "pending_plan": {key: pending[key] for key in ("id", "revision", "status", "duration_days")},
+            "document": {"id": document["id"], "title": document["title"], "status": document["status"], "qa_revision": document["qa_revision"],
+                         "content_digest": digest, "content_keys": sorted(document["content"]), "body": body},
+            "studio": {key: view[key] for key in ("mode", "status", "revision", "workflow", "delivery_version", "groups", "asset_digests", "approvals",
+                                                  "quality_issues", "strategy_handoff_available")},
+            "findings": [{key: row.get(key) for key in ("id", "field", "outcome")} for row in view["findings"]],
+            "model_values_in_preview": [value for value in model_values if value in body],
+            "attempts": attempts,
+        })
+    
+        # The specialist text is staff material in a bundle that nobody has signed; no customer edition exists yet.
+        assert (view["mode"], view["status"], view["revision"]) == ("saved", "submitted", document["qa_revision"])
+        assert set(view["groups"]) == GROUPS and view["approvals"] == {} and view["delivery_version"] is None
+        # Before independent QA nothing is shared: the customer's list is empty and sharing is refused.
+        assert customer_sees() == []
+        terms = {"expected_qa_revision": document["qa_revision"], "expected_content_digest": digest}
+        refused = api.post(path + "/share", headers=owner["headers"], json=terms | {"expires_at": (datetime.now(timezone.utc) + timedelta(days=7)).isoformat()})
+        save(folder, "share-before-qa.json", {"http": refused.status_code, "response": refused.json(), **terms})
+        assert refused.status_code == 409, refused.text()
+        assert customer_sees() == [] and accepted(api.get(base + "/reviews", headers=owner["headers"])) == []
+        # The two same-title documents still wait for QA.
+        waiting = {name: accepted(api.get(base + "/deliverables/" + doc["id"], headers=owner["headers"]))["status"]
+                   for name, doc in (("hand_made_same_campaign", hand_made), ("same_title_other_campaign", same_title))}
+        assert set(waiting.values()) == {"submitted"}
+    
+        # The editor keeps this document but replaces the model's failing text with the Studio's own suggestions
+        # for the approved facts, then submits the new revision.
+        groups = {group: view["suggestions"][group] for group in GROUPS}
+        edited = accepted(api.patch(path + "/studio", headers=author["headers"], json={"expected_revision": view["revision"], "groups": groups}))
+        submitted = accepted(api.post(path + "/submit", headers=author["headers"]))
+        terms = {"expected_qa_revision": submitted["qa_revision"], "expected_content_digest": submitted["qa_evidence"]["content_digest"]}
+        owner_view = accepted(api.get(path + "/studio", headers=owner["headers"]))
+        save(folder, "edited.json", {
+            "revision_before": view["revision"], "edited": {key: edited[key] for key in ("revision", "status", "approvals", "quality_issues", "groups")},
+            "submitted": {key: submitted.get(key) for key in ("id", "status", "qa_revision")}, "terms": terms,
+            "asset_digests": owner_view["asset_digests"],
+            "findings": [{key: row.get(key) for key in ("field", "outcome", "reason")} for row in owner_view["findings"]],
+            "replaced": sorted(f"{group}.{field}" for group in GROUPS for field in groups[group] if groups[group][field] != view["groups"][group][field]),
+        })
+        assert (edited["revision"], edited["status"], edited["approvals"]) == (view["revision"] + 1, "draft", {}) and not edited["quality_issues"], edited["quality_issues"]
+        assert (submitted["status"], submitted["qa_revision"]) == ("submitted", edited["revision"])
+    
+        def sign(group, revision, asset_digest, actor=owner):
+            return api.post(path + "/studio/approvals", headers=actor["headers"], json={
+                "group": group, "expected_revision": revision, "expected_asset_digest": asset_digest,
+                "note": "Đối chiếu từng trường với đề xuất của Studio cho dữ kiện đã duyệt.",
+            })
+    
+        # Signoff is bound to one submitted revision and its asset digests: stale, altered or self-review is refused.
+        note = {"group": "research", "expected_revision": edited["revision"], "expected_asset_digest": owner_view["asset_digests"]["research"]}
+        refused = {
+            "stale_revision": sign("research", view["revision"], view["asset_digests"]["research"]).status_code,
+            "other_digest": sign("research", edited["revision"], "0" * 64).status_code,
+            "editor_signs": api.post(path + "/studio/approvals", headers=author["headers"], json=note | {"note": "Bi tập không được tự ký bản của mình."}).status_code,
+        }
+        assert refused["stale_revision"] == refused["other_digest"] == 412 and refused["editor_signs"] in (403, 404), refused
+        signed = {}
+        for group in sorted(GROUPS):
+            signed = accepted(sign(group, edited["revision"], owner_view["asset_digests"][group]))
+        save(folder, "signoffs.json", {"refused": refused, "approvals": signed["approvals"]})
+        assert set(signed["approvals"]) == GROUPS and {row["actor"] for row in signed["approvals"].values()} == {owner["id"]}
+    
+        # QA approval needs every signature and binds the approved revision and digest.
+        approved = api.post(path + "/review", headers=owner["headers"], json=terms | {"decision": "approved", "note": "Đã đối chiếu bản sửa với dữ kiện đã duyệt."})
+        save(folder, "qa-approval.json", {"http": approved.status_code, "response": approved.json(), **terms})
+        assert approved.is_success, approved.text()
+        assert approved.json()["status"] == "approved"
+        expires = (datetime.now(timezone.utc) + timedelta(days=7)).isoformat()
+        stale = api.post(path + "/share", headers=owner["headers"], json={"expires_at": expires, "expected_qa_revision": view["revision"], "expected_content_digest": terms["expected_content_digest"]})
+        gate = api.post(path + "/share", headers=owner["headers"], json=terms | {"expires_at": expires})
+        save(folder, "share-after-qa.json", {"stale_http": stale.status_code, "http": gate.status_code, "response": gate.json(), **terms})
+        assert stale.status_code == 412, stale.text()
+        assert gate.status_code == 409 and "customer asset edition" in gate.json()["detail"], gate.text()
+        assert customer_sees() == []
+    
+        # The customer edition is what may leave the agency: the editor adds the two customer groups and submits again.
+        customer_groups = {"client_strategy", "client_measurement"}
+        edition = {group: view["suggestions"][group] for group in GROUPS | customer_groups}
+        customer = accepted(api.patch(path + "/studio", headers=author["headers"], json={"expected_revision": edited["revision"], "groups": edition, "delivery_version": c3_customer_assets.VERSION}))
+        resubmitted = accepted(api.post(path + "/submit", headers=author["headers"]))
+        final = {"expected_qa_revision": resubmitted["qa_revision"], "expected_content_digest": resubmitted["qa_evidence"]["content_digest"]}
+        owner_view = accepted(api.get(path + "/studio", headers=owner["headers"]))
+        save(folder, "customer-edition.json", {
+            "revision": customer["revision"], "status": customer["status"], "delivery_version": customer["delivery_version"], "preview": customer["preview"],
+            "quality_issues": customer["quality_issues"], "findings": [{key: row.get(key) for key in ("field", "outcome", "reason")} for row in owner_view["findings"]],
+            "terms": final,
+        })
+        assert (customer["revision"], customer["status"], set(customer["groups"])) == (edited["revision"] + 1, "draft", GROUPS | customer_groups)
+        assert not customer["quality_issues"] and not customer["approvals"]
+        approvals = {}
+        for group in sorted(customer["groups"]):
+            approvals = accepted(sign(group, final["expected_qa_revision"], owner_view["asset_digests"][group]))["approvals"]
+        assert set(approvals) == GROUPS | customer_groups
+        approved = api.post(path + "/review", headers=owner["headers"], json=final | {"decision": "approved", "note": "Đã đối chiếu bản cho khách với dữ kiện đã duyệt."})
+        assert approved.is_success and approved.json()["status"] == "approved", approved.text()
+        shared = api.post(path + "/share", headers=owner["headers"], json=final | {"expires_at": expires})
+>       save(folder, "shared.json", {"http": shared.status_code, "response": shared.json(), "approvals": approvals, **final})
+                                                                             ^^^^^^^^^^^^^
+
+tests\browser_strategy_qa_share.py:167: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\work\review-venv\Lib\site-packages\httpx\_models.py:832: in json
+    return jsonlib.loads(self.content, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\json\__init__.py:346: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\json\decoder.py:338: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <json.decoder.JSONDecoder object at 0x000002BA1557F470>
+s = 'Internal Server Error', idx = 0
+
+    def raw_decode(self, s, idx=0):
+        """Decode a JSON document from ``s`` (a ``str`` beginning with
+        a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        try:
+            obj, end = self.scan_once(s, idx)
+        except StopIteration as err:
+>           raise JSONDecodeError("Expecting value", s, err.value) from None
+E           json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\json\decoder.py:356: JSONDecodeError
+---------------------------- Captured stderr call -----------------------------
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2000, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\default.py", line 964, in do_execute
+    cursor.execute(statement, parameters)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\psycopg\cursor.py", line 117, in execute
+    raise ex.with_traceback(None)
+psycopg.errors.InsufficientPrivilege: new row violates row-level security policy "review_plan_context" for table "client_reviews"
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 422, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\applications.py", line 1224, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1916, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 3015, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1945, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1373, in handle
+    await effective_context.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 383, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\app\delivery.py", line 320, in share
+    db.flush()  # The PostgreSQL policy checks the still-approved working copy.
+    ^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4360, in flush
+    self._flush(objects)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4495, in _flush
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4456, in _flush
+    flush_context.execute()
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 465, in execute
+    rec.execute(self)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 641, in execute
+    util.preloaded.orm_persistence.save_obj(
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 94, in save_obj
+    _emit_insert_statements(
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 1234, in _emit_insert_statements
+    result = connection.execute(
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1464, in execute
+    return meth(
+           ^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 526, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1686, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1891, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2019, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2381, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2000, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\default.py", line 964, in do_execute
+    cursor.execute(statement, parameters)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\psycopg\cursor.py", line 117, in execute
+    raise ex.with_traceback(None)
+sqlalchemy.exc.ProgrammingError: (psycopg.errors.InsufficientPrivilege) new row violates row-level security policy "review_plan_context" for table "client_reviews"
+[SQL: INSERT INTO client_reviews (id, tenant_id, client_id, brand_id, campaign_id, deliverable_id, version, title, preview, digest, requested_by, qa_by, created_at, expires_at, plan) VALUES (%(id)s::VARCHAR, %(tenant_id)s::VARCHAR, %(client_id)s::VARCHAR, %(brand_id)s::VARCHAR, %(campaign_id)s::VARCHAR, %(deliverable_id)s::VARCHAR, %(version)s::INTEGER, %(title)s::VARCHAR, %(preview)s::VARCHAR, %(digest)s::VARCHAR, %(requested_by)s::VARCHAR, %(qa_by)s::VARCHAR, %(created_at)s::TIMESTAMP WITH TIME ZONE, %(expires_at)s::TIMESTAMP WITH TIME ZONE, %(plan)s::JSON)]
+[parameters: {'id': 'ed1f7862-cf53-458a-811b-8c7f168baf75', 'tenant_id': 'c26c6a6b-e0d4-483d-8c7c-cfff6f4c9b21', 'client_id': '2624d491-4448-478f-8f23-e89fbea2c9e8', 'brand_id': 'aef8d49a-90db-4364-8d31-1f7b1d141374', 'campaign_id': '382eab4f-84e8-4954-bc13-cbff96418531', 'deliverable_id': '09413583-1415-4790-bbda-4331df5d138e', 'version': 1, 'title': 'Tấm gỗ tiêu âm Mộc', 'preview': 'Chiến lược Marketing\n\nĐối tượng\nNhà thầu phòng thu\n\nLựa chọn chiến lược\nĐề xuất giúp Nhà thầu phòng thu đối chiếu quy cách của Tấm gỗ tiêu âm M ... (442 characters truncated) ... u cầu báo giá\n\nPhương pháp đo\nĐối soát mã yêu cầu duy nhất với yêu cầu Sales đủ thông tin để báo giá. So sánh trên lượt vào trang cùng nhóm khách.', 'digest': 'daf92d387ed10ea420ff5034a6f55b0a451c5b63fd44bd748cf032ea6afa53dc', 'requested_by': 'ecf7e80a-de4e-49d1-9b66-31d4b66d9fd8', 'qa_by': 'ecf7e80a-de4e-49d1-9b66-31d4b66d9fd8', 'created_at': datetime.datetime(2026, 12, 11, 6, 39, 22, 689312, tzinfo=datetime.timezone.utc), 'expires_at': datetime.datetime(2026, 12, 18, 6, 39, 20, 488889, tzinfo=datetime.timezone.utc), 'plan': Json({'id': '1bf03357-1ac4-4913-8a30-225 ... (287 chars))}]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+------------------------------ Captured log call ------------------------------
+ERROR    uvicorn.error:httptools_impl.py:427 Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2000, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\default.py", line 964, in do_execute
+    cursor.execute(statement, parameters)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\psycopg\cursor.py", line 117, in execute
+    raise ex.with_traceback(None)
+psycopg.errors.InsufficientPrivilege: new row violates row-level security policy "review_plan_context" for table "client_reviews"
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 422, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\applications.py", line 1224, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1916, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 3015, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1945, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1373, in handle
+    await effective_context.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 383, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\app\delivery.py", line 320, in share
+    db.flush()  # The PostgreSQL policy checks the still-approved working copy.
+    ^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4360, in flush
+    self._flush(objects)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4495, in _flush
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4456, in _flush
+    flush_context.execute()
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 465, in execute
+    rec.execute(self)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 641, in execute
+    util.preloaded.orm_persistence.save_obj(
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 94, in save_obj
+    _emit_insert_statements(
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 1234, in _emit_insert_statements
+    result = connection.execute(
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1464, in execute
+    return meth(
+           ^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 526, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1686, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1891, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2019, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2381, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2000, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\sqlalchemy\engine\default.py", line 964, in do_execute
+    cursor.execute(statement, parameters)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\psycopg\cursor.py", line 117, in execute
+    raise ex.with_traceback(None)
+sqlalchemy.exc.ProgrammingError: (psycopg.errors.InsufficientPrivilege) new row violates row-level security policy "review_plan_context" for table "client_reviews"
+[SQL: INSERT INTO client_reviews (id, tenant_id, client_id, brand_id, campaign_id, deliverable_id, version, title, preview, digest, requested_by, qa_by, created_at, expires_at, plan) VALUES (%(id)s::VARCHAR, %(tenant_id)s::VARCHAR, %(client_id)s::VARCHAR, %(brand_id)s::VARCHAR, %(campaign_id)s::VARCHAR, %(deliverable_id)s::VARCHAR, %(version)s::INTEGER, %(title)s::VARCHAR, %(preview)s::VARCHAR, %(digest)s::VARCHAR, %(requested_by)s::VARCHAR, %(qa_by)s::VARCHAR, %(created_at)s::TIMESTAMP WITH TIME ZONE, %(expires_at)s::TIMESTAMP WITH TIME ZONE, %(plan)s::JSON)]
+[parameters: {'id': 'ed1f7862-cf53-458a-811b-8c7f168baf75', 'tenant_id': 'c26c6a6b-e0d4-483d-8c7c-cfff6f4c9b21', 'client_id': '2624d491-4448-478f-8f23-e89fbea2c9e8', 'brand_id': 'aef8d49a-90db-4364-8d31-1f7b1d141374', 'campaign_id': '382eab4f-84e8-4954-bc13-cbff96418531', 'deliverable_id': '09413583-1415-4790-bbda-4331df5d138e', 'version': 1, 'title': 'Tấm gỗ tiêu âm Mộc', 'preview': 'Chiến lược Marketing\n\nĐối tượng\nNhà thầu phòng thu\n\nLựa chọn chiến lược\nĐề xuất giúp Nhà thầu phòng thu đối chiếu quy cách của Tấm gỗ tiêu âm M ... (442 characters truncated) ... u cầu báo giá\n\nPhương pháp đo\nĐối soát mã yêu cầu duy nhất với yêu cầu Sales đủ thông tin để báo giá. So sánh trên lượt vào trang cùng nhóm khách.', 'digest': 'daf92d387ed10ea420ff5034a6f55b0a451c5b63fd44bd748cf032ea6afa53dc', 'requested_by': 'ecf7e80a-de4e-49d1-9b66-31d4b66d9fd8', 'qa_by': 'ecf7e80a-de4e-49d1-9b66-31d4b66d9fd8', 'created_at': datetime.datetime(2026, 12, 11, 6, 39, 22, 689312, tzinfo=datetime.timezone.utc), 'expires_at': datetime.datetime(2026, 12, 18, 6, 39, 20, 488889, tzinfo=datetime.timezone.utc), 'plan': Json({'id': '1bf03357-1ac4-4913-8a30-225 ... (287 chars))}]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+=========================== short test summary info ===========================
+FAILED tests/browser_strategy_qa_share.py::test_unreviewed_strategy_document_stays_with_staff[postgres]
+1 failed in 27.59s

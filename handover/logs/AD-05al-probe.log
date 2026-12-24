@@ -1,0 +1,14 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_________________________________ test_probe __________________________________
+..\tmp\r57_probe_mutation.py:37: in test_probe
+    assert source.startswith('@router.post("/approvals")') and source.count(OLD) == 1
+E   assert (True and 0 == 1)
+E    +  where True = <built-in method startswith of str object at 0x000001D557081D30>('@router.post("/approvals")')
+E    +    where <built-in method startswith of str object at 0x000001D557081D30> = '@router.post("/approvals")\ndef review_asset(tenant_id: str, did: str, body: StudioApproval, user: User = Depends(cur...ponse = present(db, doc, run)\n    response["findings"] = report["statements"]\n    db.commit()\n    return response\n'.startswith
+E    +  and   0 = <built-in method count of str object at 0x000001D557081D30>('doc, run = scoped(db, user, tenant, did, "admin")')
+E    +    where <built-in method count of str object at 0x000001D557081D30> = '@router.post("/approvals")\ndef review_asset(tenant_id: str, did: str, body: StudioApproval, user: User = Depends(cur...ponse = present(db, doc, run)\n    response["findings"] = report["statements"]\n    db.commit()\n    return response\n'.count
+=========================== short test summary info ===========================
+FAILED ::test_probe - assert (True and 0 == 1)
+1 failed in 7.47s
+pytest exit=1

@@ -1,0 +1,39 @@
+removed 36 | added 19
+  OLD ## 0. Trạng thái hiện tại | | Hạng mục đang làm | Không còn hạng m
+  OLD ## 0. Trạng thái hiện tại | | Việc kế | Sau M3, theo thứ tự bảng m
+  OLD ## 0. Trạng thái hiện tại | | Lượt trước | Lượt định kỳ 2026-12-13
+  OLD ## 0. Trạng thái hiện tại | | Lịch | Lời gọi vẫn trùng khít với bả
+  OLD ## 0. Trạng thái hiện tại | | Sàn test | Mặc định (SQLite): chạy l
+  OLD ## 0. Trạng thái hiện tại | | Lượt đã lấy khóa, tính dồn | 61 | Kh
+  OLD ## 0. Trạng thái hiện tại | | Trong đó có tiến triển | 61 | Không 
+  OLD ## 0. Trạng thái hiện tại | | Lượt có tiến triển từ review 8 gần n
+  OLD ## 0. Trạng thái hiện tại | | Lượt có tiến triển từ lần rà 32 gần 
+  OLD ## 0. Trạng thái hiện tại | **Checkpoint cho lượt kế (ghi lúc 01:0
+  OLD ## 7. Hạng mục | | AD-55 | 4 · Chạy lại bộ mặc định có 
+  OLD ## 8. Phiếu hạng mục đang là | ### AD-55 · Chạy lại bộ mặc định có nh
+  OLD ## 8. Phiếu hạng mục đang là | Phiếu mở lúc 01:07 ngày 13/12/2026, tr
+  OLD ## 8. Phiếu hạng mục đang là | Ưu tiên bậc 4: số đo của bộ đầy đủ đã 
+  OLD ## 8. Phiếu hạng mục đang là | | 1. Task ID | AD-55. Không mở hạng mụ
+  OLD ## 8. Phiếu hạng mục đang là | | 2. Background | Bộ đầy đủ có nhánh P
+  OLD ## 8. Phiếu hạng mục đang là | | 3. Business objective | Chủ dự án và
+  OLD ## 8. Phiếu hạng mục đang là | | 4. Canonical references | Mục 2 và m
+  OLD ## 8. Phiếu hạng mục đang là | | 5. Current baseline commit | `main` 
+  OLD ## 8. Phiếu hạng mục đang là | | 6. Scope | (1) mở phiếu rồi commit; 
+  OLD ## 8. Phiếu hạng mục đang là | | 7. Non-scope | Không đổi mã dưới `ap
+  OLD ## 8. Phiếu hạng mục đang là | | 8. Functional requirements | Mỗi số 
+  OLD ## 8. Phiếu hạng mục đang là | | 9. Technical constraints | Nạp tệp m
+  OLD ## 8. Phiếu hạng mục đang là | | 10. Acceptance criteria | Số đo của 
+  OLD ## 8. Phiếu hạng mục đang là | | 11. Test requirements | Không có phé
+  OLD ## 8. Phiếu hạng mục đang là | | 12. Security requirements | Dữ liệu 
+  OLD ## 8. Phiếu hạng mục đang là | | 13. Documentation requirements | Mục
+  OLD ## 8. Phiếu hạng mục đang là | | 14. Required evidence | `$W/evidence
+  OLD ## 8. Phiếu hạng mục đang là | | 15. Stop, rollback, handoff | Hết th
+  OLD ## 11. Rủi ro và blocker | | Từ lược đồ 27, cổng khởi động và côn
+  OLD ## 11. Rủi ro và blocker | | Ba phép thử chạy mã của revision lịc
+  OLD ## 11. Rủi ro và blocker | | Bộ test đầy đủ trên PostgreSQL mất k
+  OLD ## 12. Bảng điều khiển và ch | | Giai đoạn | 3 · Sản phẩm marketing l
+  OLD ## 12. Bảng điều khiển và ch | | Hạng mục của vòng tự động | 57 hạng 
+  OLD ## 12. Bảng điều khiển và ch | | Kiểm thử | Mặc định 1097 phép thử tr
+  OLD ## 12. Bảng điều khiển và ch | | Kế tiếp | Sau M3, chốt lúc 01:00 ngà
+sections of added lines: ['## 0. Trạng thái hiện tại', '## 11. Rủi ro và blocker', '## 12. Bảng điều khiển và ch', '## 7. Hạng mục']
+same multiset of prefixes: False

@@ -1,0 +1,33 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 2 items
+
+tests\browser_support_ops.py F.                                          [100%]
+
+================================== FAILURES ===================================
+_ test_staff_run_help_center_tickets_and_flags_while_client_reads_and_replies_from_keyboard[sqlite] _
+tests\browser_support_ops.py:242: in test_staff_run_help_center_tickets_and_flags_while_client_reads_and_replies_from_keyboard
+    expect(seen).to_contain_text("Trao đổi (2)")
+E   AssertionError: Locator expected to contain text 'Trao đổi (2)'
+E   Actual value: Không xuất được báo cáo thángĐang xử lý · Ưu tiên Thường · Mở lúc 08:41 14/12/26Bấm Xuất báo cáo thì hiện ô trống.Trao đổi (1)#2 · 08:41 14/12/26 · Công khai · mã ee547f6cChúng tôi đã làm mới dữ liệu, anh chị thử xuất lại giúp.Trả lờiNội dung trả lờiKiểu trả lờiCông khaiGửi trả lời 
+E   Call log:
+E     - Expect "to_contain_text" locator("#support-ops-ticket-list article.support-card").filter(has_text="Không xuất được báo cáo tháng") with timeout 5000ms
+E     - waiting for locator("#support-ops-ticket-list article.support-card").filter(has_text="Không xuất được báo cáo tháng")
+E       14 × locator resolved to <article class="panel support-card" data-id="46026aa7-f0a2-4878-8181-48d2b2c9d9ad">…</article>
+E          - unexpected value "Không xuất được báo cáo thángĐang xử lý · Ưu tiên Thường · Mở lúc 08:41 14/12/26Bấm Xuất báo cáo thì hiện ô trống.Trao đổi (1)#2 · 08:41 14/12/26 · Công khai · mã ee547f6cChúng tôi đã làm mới dữ liệu, anh chị thử xuất lại giúp.Trả lờiNội dung trả lờiKiểu trả lờiCông khaiGửi trả lời"
+E   
+E   Aria snapshot:
+E   - article:
+E     - heading "Không xuất được báo cáo tháng" [level=4]
+E     - paragraph: Đang xử lý · Ưu tiên Thường · Mở lúc 08:41 14/12/26
+E     - paragraph: Bấm Xuất báo cáo thì hiện ô trống.
+E     - heading "Trao đổi (1)" [level=5]
+E     - paragraph: "#2 · 08:41 14/12/26 · Công khai · mã ee547f6c"
+E     - paragraph: Chúng tôi đã làm mới dữ liệu, anh chị thử xuất lại giúp.
+E     - group: Trả lời
+=========================== short test summary info ===========================
+FAILED tests/browser_support_ops.py::test_staff_run_help_center_tickets_and_flags_while_client_reads_and_replies_from_keyboard[sqlite]
+======================== 1 failed, 1 passed in 25.64s =========================

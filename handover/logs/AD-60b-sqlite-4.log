@@ -1,0 +1,6 @@
+tree d2ec7d8 uncommitted=8
+SQLite run 4 of the new file and the brief file, AMC_TEST_PG unset
+.s.s.s.s.ss.s.s.ss                                                       [100%]
+8 passed, 10 skipped in 29.35s
+pytest exit=0
+ended 11:50:00

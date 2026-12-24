@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r61.py", line 134, in <module>
+    assert (C5["born_files"], C5["born_changes"]) == (4, 6), C5
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'tests_at_base': 555, 'tests_at_head': 613, 'files_gone': 0, 'pre_files': 4, 'pre_added': 354, 'pre_removed': 9, 'pre_blank_removed': 1, 'pre_assert_removed': 0, 'born_files': 6, 'born_changes': 8}

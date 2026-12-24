@@ -1,0 +1,16 @@
+
+=== Lượt 38 · AD-05: kiểm kê lại các route nhận mã định danh từ thân yêu cầu bằng cách đọc trực tiếp route và mô hình pydantic kể cả hợp kiểu — 28 route có mã trong thân (kiểm kê cũ ghi 24; bốn route bị bỏ sót); danh sách 28 route được ghim trong một phép thử của bộ mặc định để route mới không thể xuất hiện mà không ai thấy — không có phép thử âm mới trong lượt này; còn 7 thao tác chưa quét và một thao tác quét một phần
+xác nhận lúc 2026-12-12 13:57:13
+git rev-parse HEAD: f1d52ce93225bb331b9ffb7799eb3e26029028b4
+backup/HEAD.txt:    f1d52ce93225bb331b9ffb7799eb3e26029028b4
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds f1d52ce93225bb331b9ffb7799eb3e26029028b4
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T13:34:50 age=22 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 13:34 đến 13:55: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này), không có phép thử âm mới. Kiểm kê lại các route nhận mã định danh từ thân yêu cầu bằng cách đọc trực tiếp route và mô hình pydantic, kể cả hợp kiểu: 80 thao tác ghi, 68 có thân JSON, 28 có mã trong thân; kiểm kê cũ (schema OpenAPI) ghi 24. Bốn route bị bỏ sót: `sandbox/commands`, `business-desk/<role>/decisions`, `studio/production/<pid>/submissions`, `marketing/clarifications/propose`. Danh sách 28 route được ghim trong `tests/test_body_identifier_inventory.py` (`83bdb35`), một phép thử của bộ mặc định; kiểm bằng cách thêm một route trong bộ nhớ: phép thử báo route mới. Trạng thái dòng 3 theo kiểm kê mới: 19 thao tác đạt trọn, một không áp dụng, một quét một phần (`sandbox/commands`), còn 7 thao tác chưa quét. Không sửa mã sản phẩm. Bộ mặc định trên cây `83bdb35`: 1037 thu thập, 667 đạt, 370 bỏ qua, 0 lỗi, 43 subtest đạt (421,32 s); phép thử mới: SQLite 1 đạt (0,23 s), lab 1 đạt (0,15 s)
+nhả khóa lúc 13:57:15 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

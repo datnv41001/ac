@@ -1,0 +1,26 @@
+tree 80cb8ce uncommitted=9
+started 2026-12-13 10:20:39
+Fs                                                                       [100%]
+================================== FAILURES ===================================
+_____________________________ test_probe[sqlite] ______________________________
+<string>:2: in test_probe
+    ???
+..\tmp\probe_mutate.py:93: in _probe
+    _test(**values)
+tests\test_billing.py:402: in test_every_staff_write_leaves_one_audit_event_and_a_replay_leaves_none
+    assert audit_of(started["id"]) == subscribed
+E   AssertionError: assert [] == [('billing.su...611f8f654c6')]
+E     
+E     Right contains one more item: ('billing.subscribed', 'ad86fbb3-ec59-4ef1-af4b-2611f8f654c6')
+E     Use -v to get more diff
+============================== warnings summary ===============================
+..\..\..\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:915
+  C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:915: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; agency_fixtures
+    self.import_plugin(import_spec, consider_entry_points=True)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED ::test_probe[sqlite] - AssertionError: assert [] == [('billing.su...61...
+1 failed, 1 skipped, 1 warning in 2.23s
+pytest exit=1
+ended 2026-12-13 10:20:43

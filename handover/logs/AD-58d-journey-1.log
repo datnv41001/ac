@@ -1,0 +1,12 @@
+.F                                                                       [100%]
+================================== FAILURES ===================================
+_ test_viewer_reads_only_and_other_client_or_tenant_reads_nothing_of_the_first[sqlite] _
+tests\browser_quotes.py:349: in test_viewer_reads_only_and_other_client_or_tenant_reads_nothing_of_the_first
+    assert api.post(f"{base}{QUOTES}/{qa['id']}/withdraw", headers=viewer["headers"]).status_code == 403
+E   AssertionError: assert 404 == 403
+E    +  where 404 = <Response [404 Not Found]>.status_code
+E    +    where <Response [404 Not Found]> = post('/api/tenants/348ea13e-1d62-49f9-99ee-dc18d66bca81/commercial/quotes/aa837233-ddc2-49b0-b950-05ed11ef5bda/withdraw', headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJlOGUwOWQ1Yy1iNDA1LTQ4MjEtODdlNy01ZDI2MTc4N2Q...NhbCIsImF1ZCI6ImFtYy1hcGkiLCJpYXQiOjE3OTcxOTE3NDEsImV4cCI6MTc5NzE5MjA0MX0.64zydJKTcm5LS5Q-xxtT3Bw6TM3pC_hugl4rkc7VTzs'})
+E    +      where post = <starlette.testclient.TestClient object at 0x00000198A7A61310>.post
+=========================== short test summary info ===========================
+FAILED tests/browser_quotes.py::test_viewer_reads_only_and_other_client_or_tenant_reads_nothing_of_the_first[sqlite]
+1 failed, 1 passed in 12.45s

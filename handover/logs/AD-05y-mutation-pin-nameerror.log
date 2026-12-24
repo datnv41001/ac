@@ -1,0 +1,281 @@
+FsFs.s                                                                   [100%]
+================================== FAILURES ===================================
+____ test_workspace_brief_cannot_pin_a_revision_of_another_tenant[sqlite] _____
+
+api = <starlette.testclient.TestClient object at 0x000001E80108F0E0>
+
+    def test_workspace_brief_cannot_pin_a_revision_of_another_tenant(api):
+        owner, mine, _, _, _ = bundle(api)
+        ui = mine.removesuffix("/knowledge") + "/business-workspace"
+        outsider = account(api, "PinOutsider")
+        foreign = revision(api, outsider, scope(api, outsider, "Pin other tenant"), "far-blue", "product", {"name": "Far tile"})["id"]
+        own = revision(api, owner, mine, "own-blue", "product", {"name": "Own tile", "sku": "OT-1"})["id"]
+        fields = dict(title="Planning study", expected_revision=0, expected_company_revision=0)
+        before = read(api, ui, owner)["briefs"]
+        for selections in ({"product": foreign}, {"product": own, "audience": foreign}):
+            body = dict(key=uuid4().hex, **fields, selections=selections)
+>           refused = api.post(ui + "/briefs", headers=owner["headers"], json=body)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_workspace_identifier_scope.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\work\review-venv\Lib\site-packages\httpx2\_client.py:1198: in post
+    return self.request(
+..\..\..\work\review-venv\Lib\site-packages\starlette\testclient.py:518: in request
+    return super().request(
+..\..\..\work\review-venv\Lib\site-packages\httpx2\_client.py:791: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\httpx2\_client.py:988: in send
+    raise exc
+..\..\..\work\review-venv\Lib\site-packages\httpx2\_client.py:982: in send
+    response.read()
+..\..\..\work\review-venv\Lib\site-packages\httpx2\_models.py:890: in read
+    self._content = b"".join(self.iter_bytes())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\httpx2\_models.py:906: in iter_bytes
+    for raw_bytes in self.iter_raw():
+                     ^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\httpx2\_models.py:961: in iter_raw
+    for raw_stream_bytes in self.stream:
+                            ^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\httpx2\_client.py:138: in __iter__
+    yield from self._stream
+..\..\..\work\review-venv\Lib\site-packages\starlette\testclient.py:384: in iter_body
+    exit_stack.close()
+..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:618: in close
+    self.__exit__(None, None, None)
+..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:610: in __exit__
+    raise exc_details[1]
+..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:595: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\starlette\testclient.py:399: in close_app
+    raise exception
+..\..\..\work\review-venv\Lib\site-packages\anyio\from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\starlette\testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\applications.py:1224: in __call__
+    await super().__call__(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\starlette\applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\starlette\middleware\errors.py:186: in __call__
+    raise exc
+..\..\..\work\review-venv\Lib\site-packages\starlette\middleware\errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\telemetry\_asgi.py:151: in __call__
+    await self.app(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\_body_limit.py:80: in __call__
+    await self.app(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\starlette\middleware\exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\..\..\work\review-venv\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\starlette\routing.py:683: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:2929: in app
+    await route.handle(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:1916: in handle
+    await self.original_router.handle(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:3015: in handle
+    await included_router._handle_selected(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:1945: in _handle_selected
+    await original_route.handle(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:1373: in handle
+    await effective_context.app(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:175: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\..\..\work\review-venv\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:161: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:762: in app
+    raw_response = await run_endpoint_function(
+..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:383: in run_endpoint_function
+    return await run_in_threadpool(
+..\..\..\work\review-venv\Lib\site-packages\starlette\concurrency.py:34: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\anyio\to_thread.py:65: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+..\..\..\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py:2779: in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py:1124: in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\fastapi\telemetry\_api.py:244: in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+app\business_workspace.py:254: in draft
+    return s.save(body, "brief")
+           ^^^^^^^^^^^^^^^^^^^^^
+app\business_workspace.py:132: in save
+    payload["selections"] = brief_knowledge.pin(self, body.selections)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+workspace = <app.business_workspace.Workspace object at 0x000001E80162FD70>
+choices = {'product': '8c5e752e-c491-416e-9a84-9a689fbbd0ac'}
+
+    def pin(workspace, choices):
+        store = scoped(workspace, write=True)
+        selected = {}
+        for slot, key in choices.items():
+>           row = store.db.scalar(select(KnowledgeRevision).where(KnowledgeRevision.id == key, KnowledgeRevision.kind.in_(KINDS[slot])))
+                                  ^^^^^^
+E           NameError: name 'select' is not defined. Did you forget to import 'select'
+
+app\brief_knowledge.py:46: NameError
+_ test_unit_approval_cannot_use_a_proposal_or_a_qualification_of_another_tenant[sqlite] _
+
+api = <starlette.testclient.TestClient object at 0x000001E80147D2B0>
+
+    def test_unit_approval_cannot_use_a_proposal_or_a_qualification_of_another_tenant(api):
+>       owner, s, staged = staged_unit_correction(api)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_workspace_identifier_scope.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_workspace_identifier_scope.py:24: in staged_unit_correction
+    s, _ = start_recovery(api, CASE, owner, base, client, brand, campaign)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\evaluation\c3\recovery_fixture.py:61: in start_recovery
+    s = prepared(api, owner, base, client, brand, campaign, task["id"], workflow, case=inputs, project=project)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\c3_fixtures.py:157: in prepared
+    brief = post(api, ui + "/briefs", admin, title="Internal scoped Marketing brief", expected_revision=1, expected_company_revision=1, selections=selections)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_business_workspace.py:31: in post
+    r = api.post(path, headers=actor["headers"], json={"key": uuid4().hex, **kw})
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\httpx2\_client.py:1198: in post
+    return self.request(
+..\..\..\work\review-venv\Lib\site-packages\starlette\testclient.py:518: in request
+    return super().request(
+..\..\..\work\review-venv\Lib\site-packages\httpx2\_client.py:791: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\httpx2\_client.py:988: in send
+    raise exc
+..\..\..\work\review-venv\Lib\site-packages\httpx2\_client.py:982: in send
+    response.read()
+..\..\..\work\review-venv\Lib\site-packages\httpx2\_models.py:890: in read
+    self._content = b"".join(self.iter_bytes())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\httpx2\_models.py:906: in iter_bytes
+    for raw_bytes in self.iter_raw():
+                     ^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\httpx2\_models.py:961: in iter_raw
+    for raw_stream_bytes in self.stream:
+                            ^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\httpx2\_client.py:138: in __iter__
+    yield from self._stream
+..\..\..\work\review-venv\Lib\site-packages\starlette\testclient.py:384: in iter_body
+    exit_stack.close()
+..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:618: in close
+    self.__exit__(None, None, None)
+..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:610: in __exit__
+    raise exc_details[1]
+..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:595: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\starlette\testclient.py:399: in close_app
+    raise exception
+..\..\..\work\review-venv\Lib\site-packages\anyio\from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\starlette\testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\applications.py:1224: in __call__
+    await super().__call__(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\starlette\applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\starlette\middleware\errors.py:186: in __call__
+    raise exc
+..\..\..\work\review-venv\Lib\site-packages\starlette\middleware\errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\telemetry\_asgi.py:151: in __call__
+    await self.app(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\_body_limit.py:80: in __call__
+    await self.app(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\starlette\middleware\exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\..\..\work\review-venv\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\starlette\routing.py:683: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:2929: in app
+    await route.handle(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:1916: in handle
+    await self.original_router.handle(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:3015: in handle
+    await included_router._handle_selected(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:1945: in _handle_selected
+    await original_route.handle(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:1373: in handle
+    await effective_context.app(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:175: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\..\..\work\review-venv\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:161: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:762: in app
+    raw_response = await run_endpoint_function(
+..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:383: in run_endpoint_function
+    return await run_in_threadpool(
+..\..\..\work\review-venv\Lib\site-packages\starlette\concurrency.py:34: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\anyio\to_thread.py:65: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+..\..\..\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py:2779: in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py:1124: in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\fastapi\telemetry\_api.py:244: in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+app\business_workspace.py:254: in draft
+    return s.save(body, "brief")
+           ^^^^^^^^^^^^^^^^^^^^^
+app\business_workspace.py:132: in save
+    payload["selections"] = brief_knowledge.pin(self, body.selections)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+workspace = <app.business_workspace.Workspace object at 0x000001E801391C10>
+choices = {'product': '99e8e6ac-a495-41b0-990e-8aeb48767c76', 'audience': '48a6423d-6693-45a4-bd92-4a6796640dec', 'objective': '83f75e20-728b-4294-b196-10d739bc8608'}
+
+    def pin(workspace, choices):
+        store = scoped(workspace, write=True)
+        selected = {}
+        for slot, key in choices.items():
+>           row = store.db.scalar(select(KnowledgeRevision).where(KnowledgeRevision.id == key, KnowledgeRevision.kind.in_(KINDS[slot])))
+                                  ^^^^^^
+E           NameError: name 'select' is not defined. Did you forget to import 'select'
+
+app\brief_knowledge.py:46: NameError
+=========================== short test summary info ===========================
+FAILED tests/test_workspace_identifier_scope.py::test_workspace_brief_cannot_pin_a_revision_of_another_tenant[sqlite]
+FAILED tests/test_workspace_identifier_scope.py::test_unit_approval_cannot_use_a_proposal_or_a_qualification_of_another_tenant[sqlite]
+2 failed, 1 passed, 3 skipped in 5.22s

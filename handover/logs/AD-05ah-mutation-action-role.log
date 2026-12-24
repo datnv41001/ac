@@ -1,0 +1,54 @@
+Fs                                                                       [100%]
+================================== FAILURES ===================================
+___ test_client_reviewer_cannot_decide_on_the_other_approval_paths[sqlite] ____
+
+api = <starlette.testclient.TestClient object at 0x0000025E60D4E480>
+agency = ({'id': 'a7021f6e-51e8-4faa-9dca-5646f04f638d', 'tenant': 'eee00db3-4430-4499-b106-a0af4b655fa3', 'email': 'Agency-df1...-44a1-abb0-f7af6485877f', '616aada0-aa5e-46d9-ae05-68e415d18087', '71da478c-a3fa-4690-b785-72fc36f3bfc4', ...}, ...})))
+
+    def test_client_reviewer_cannot_decide_on_the_other_approval_paths(api, agency):
+        owner, base, readers = agency
+        reviewer, second_admin = account(api, "DecisionReviewer"), account(api, "DecisionAdmin")
+        invite_member(api, base, owner["headers"], reviewer["headers"], email=reviewer["email"], role="client_viewer", client_id=next(iter(readers[0][1]["clients"])))
+        invite_member(api, base, owner["headers"], second_admin["headers"], email=second_admin["email"], role="admin")
+        assert api.put(base + f"/members/{reviewer['id']}/review-rights", headers=owner["headers"], json={"can_comment": True, "can_decide": True}).status_code == 200
+        # The second client's objects, each awaiting a decision.
+        customer, scoped = readers[1]
+        campaign = sorted(scoped["campaigns"])[0]
+        client = next(iter(scoped["clients"]))
+        brand = next(c["brand_id"] for c in accepted(api.get(base + "/campaigns", headers=owner["headers"])) if c["id"] == campaign)
+        snaps, _ = prepare_inputs(api, owner, customer, client, brand, campaign, CASES[0], workflows=(c3_assets.RESEARCH,))
+        engine = base + "/campaigns/" + campaign + "/engine"
+        plan = accepted(api.post(engine + "/plans", headers=owner["headers"], json={"key": uuid4().hex, "expected_revision": 0, "manifest_ids": [snaps[0]["id"]], "duration_days": 14, "budget_vnd": 50000, "target_outcome": CASES[0]["kpi"]}))
+        scope = base + f"/clients/{client}/brands/{brand}"
+        knowledge, objectives = scope + "/knowledge", base + f"/clients/{client}/company-objectives"
+        pending = revision(api, owner, knowledge, "ceramic", "product", {"name": "Tile", "sku": "T"}, approve=False)
+        objective = post(api, objectives, owner, name="More inquiries", owner="Sales", expected_revision=0)
+        action = create(api, base + "/actions", second_admin, {**PROPOSAL, "campaign_id": campaign})
+    
+        def decisions():
+            """The four decision requests, each with a fresh command key."""
+            return (
+                ("campaign plan", engine + "/plans/" + plan["id"] + "/approve", {"key": uuid4().hex, "expected_digest": plan["digest"]}),
+                ("knowledge revision", knowledge + f"/revisions/{pending['id']}/events", {"key": uuid4().hex, "expected_digest": pending["digest"], "expected_sequence": 0, "state": "approved", "reason": "Compared with synthetic approved facts"}),
+                ("company objective", objectives + f"/{objective['id']}/events", {"key": uuid4().hex, "expected_sequence": objective["sequence"], "expected_digest": objective["digest"], "state": "approved", "reason": "Synthetic decision"}),
+                ("action request", base + f"/actions/{action['id']}/review", {"decision": "approved", "note": "Synthetic review"}),
+            )
+    
+        def state():
+            """What the four objects show the staff: proposals waiting, no event, the request still proposed."""
+            return (accepted(api.get(engine + "/planner", headers=owner["headers"])),
+                    accepted(api.get(knowledge + f"/revisions/{pending['id']}/events", headers=owner["headers"])),
+                    accepted(api.get(objectives + f"/{objective['id']}/events", headers=owner["headers"])),
+                    next(item["state"] for item in accepted(api.get(base + "/actions", headers=owner["headers"])) if item["id"] == action["id"]))
+    
+        before = state()
+        refused = [(name, api.post(url, headers=reviewer["headers"], json=body).status_code) for name, url, body in decisions()]
+>       assert all(code in (403, 404) for _, code in refused), refused
+E       AssertionError: [('campaign plan', 404), ('knowledge revision', 404), ('company objective', 404), ('action request', 200)]
+E       assert False
+E        +  where False = all(<generator object test_client_reviewer_cannot_decide_on_the_other_approval_paths.<locals>.<genexpr> at 0x0000025E625FEA80>)
+
+tests\test_client_reviewer_other_approvals.py:57: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_client_reviewer_other_approvals.py::test_client_reviewer_cannot_decide_on_the_other_approval_paths[sqlite]
+1 failed, 1 skipped in 3.78s

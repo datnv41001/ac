@@ -1,0 +1,8 @@
+journey-red.log: bytes of run 100 (4855, sha256 09f26a421f7434da, source logs/AD-60i-journey-red.log written 14/12 22:27:01); bytes of run j (2814) in journey-101-red.log
+journey-1.log: bytes of run 100 (1570, sha256 6d370572eb59b128, source logs/AD-60i-journey-1.log written 14/12 22:27:24); bytes of run j (1027) in journey-101-1.log
+journey-2.log: bytes of run 100 (5009, sha256 607b48602dc8ef0d, source logs/AD-60i-journey-2.log written 14/12 22:27:49); bytes of run j (205) in journey-101-2.log
+journey-3.log: bytes of run 100 (798, sha256 48481191d39878fc, source logs/AD-60i-journey-3.log written 14/12 22:28:39); bytes of run j (1360) in journey-101-3.log
+journey-old.log: bytes of run 100 (101, sha256 0d7df1c57162cedc, source logs/AD-60i-journey-old.log written 14/12 22:35:04); bytes of run j (225) in journey-101-old.log
+journey-4.log: bytes of run 100 (798, sha256 3ffa5f5f390b4749, source logs/AD-60i-journey-4.log written 14/12 22:30:11); bytes of run j (222) in journey-101-4.log
+journey-5.log to journey-9.log hold the bytes of run 100 and were never overwritten; journey-red0-refactor.log is the own new name of run 101
+incident paragraph replaced; repaired at 02:54:04

@@ -1,0 +1,4 @@
+docs/AMC-AUTO-DEV-LEDGER.md HEAD {'rows': 204, 'unterminated': 0, 'cr': 0, 'placeholders': 2} now {'rows': 204, 'unterminated': 0, 'cr': 390, 'placeholders': 2}
+  PLACEHOLDER: {uid} in: | AD-42 | 1 · Khách duyệt hoặc từ chối bản bàn giao: admin cấp quyền qua `PUT …/members/{uid}/review-rights`, khách nhận
+  PLACEHOLDER: {uid} in: | Người nhận thử nghiệm mặc định không được bình luận và không được duyệt dù bản ghi là «Chờ khách duyệt» | Khách không 
+docs/AMC-AUTO-DEV-LESSONS.md HEAD {'rows': 0, 'unterminated': 0, 'cr': 0, 'placeholders': 0} now {'rows': 0, 'unterminated': 0, 'cr': 105, 'placeholders': 0}

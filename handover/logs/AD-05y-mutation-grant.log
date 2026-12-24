@@ -1,0 +1,38 @@
+.s.sFs                                                                   [100%]
+================================== FAILURES ===================================
+_ test_campaign_grant_cannot_name_a_subject_without_an_internal_role[sqlite] __
+
+api = <starlette.testclient.TestClient object at 0x0000021C80EF3020>
+
+    def test_campaign_grant_cannot_name_a_subject_without_an_internal_role(api):
+        owner, outsider = account(api, "GrantOwner"), account(api, "GrantOutsider")
+        base = "/api/tenants/" + owner["tenant"]
+        client = create(api, base + "/clients", owner, {"name": "Grant client"})["id"]
+        brand = create(api, base + "/brands", owner, {"client_id": client, "name": "Grant brand"})["id"]
+        campaign = create(api, base + "/campaigns", owner, dict(brand_id=brand, name="Campaign", brief="Synthetic brief", objective="Product enquiries"))["id"]
+        desk = base + "/campaigns/" + campaign + "/business-desk"
+        viewer, editor = account(api, "GrantViewer"), reader(api, owner, "editor")
+        invite_member(api, base, owner["headers"], viewer["headers"], email=viewer["email"], client_id=client, role="client_viewer")
+    
+        def grant(subject, key=None):
+            key = key or uuid4().hex
+            return key, api.post(desk + "/grants", headers=owner["headers"], json=dict(key=key, subject=subject, role="marketing_operator", enabled=True, expected_revision=0))
+    
+        def listed():
+            return accepted(api.get(desk + "/grants", headers=owner["headers"]))
+    
+        before = listed()
+        assert before == []
+        for subject in (outsider["id"], viewer["id"]):
+            key, refused = grant(subject)
+>           assert (refused.status_code, grant(subject, key)[1].status_code) == (404, 404), refused.text
+E           AssertionError: {"id":"9ce1a464-cf2a-4f61-900f-c90a54dafaa8","campaign_id":"be98b35b-de41-49e4-8ad9-9c6106e15012","subject":"fe090d66-4519-4efa-94e6-02d50e52d153","role":"marketing_operator","enabled":true,"membership_epoch":0,"revision":1,"actor":"d0660dba-ba6a-4245-9ebe-57b8fd0baff9","at":"2026-12-12T09:16:27.134934+00:00"}
+E           assert (200, 200) == (404, 404)
+E             
+E             At index 0 diff: 200 != 404
+E             Use -v to get more diff
+
+tests\test_workspace_identifier_scope.py:115: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_workspace_identifier_scope.py::test_campaign_grant_cannot_name_a_subject_without_an_internal_role[sqlite]
+1 failed, 2 passed, 3 skipped in 6.49s

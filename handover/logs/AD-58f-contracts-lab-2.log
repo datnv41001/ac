@@ -1,0 +1,77 @@
+........FE...                                                            [100%]
+=================================== ERRORS ====================================
+_ ERROR at teardown of test_rival_insertion_and_race_branches_answer_409_and_keep_nothing[postgres] _
+tests\agency_fixtures.py:24: in api
+    with postgres_api() as api:
+         ^^^^^^^^^^^^^^
+..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:144: in __exit__
+    next(self.gen)
+tests\agency_fixtures.py:56: in postgres_api
+    assert not thread.is_alive()
+E   assert not True
+E    +  where True = is_alive()
+E    +    where is_alive = <Thread(Thread-8 (run), started 8544)>.is_alive
+================================== FAILURES ===================================
+_ test_rival_insertion_and_race_branches_answer_409_and_keep_nothing[postgres] _
+..\..\..\work\review-venv\Lib\site-packages\httpx\_transports\default.py:101: in map_httpcore_exceptions
+    yield
+..\..\..\work\review-venv\Lib\site-packages\httpx\_transports\default.py:250: in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\httpcore\_sync\connection_pool.py:256: in handle_request
+    raise exc from None
+..\..\..\work\review-venv\Lib\site-packages\httpcore\_sync\connection_pool.py:236: in handle_request
+    response = connection.handle_request(
+..\..\..\work\review-venv\Lib\site-packages\httpcore\_sync\connection.py:103: in handle_request
+    return self._connection.handle_request(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\httpcore\_sync\http11.py:136: in handle_request
+    raise exc
+..\..\..\work\review-venv\Lib\site-packages\httpcore\_sync\http11.py:106: in handle_request
+    ) = self._receive_response_headers(**kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\httpcore\_sync\http11.py:177: in _receive_response_headers
+    event = self._receive_event(timeout=timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\httpcore\_sync\http11.py:217: in _receive_event
+    data = self._network_stream.read(
+..\..\..\work\review-venv\Lib\site-packages\httpcore\_backends\sync.py:126: in read
+    with map_exceptions(exc_map):
+         ^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:158: in __exit__
+    self.gen.throw(value)
+..\..\..\work\review-venv\Lib\site-packages\httpcore\_exceptions.py:14: in map_exceptions
+    raise to_exc(exc) from exc
+E   httpcore.ReadTimeout: timed out
+
+The above exception was the direct cause of the following exception:
+tests\test_contracts.py:336: in test_rival_insertion_and_race_branches_answer_409_and_keep_nothing
+    refused(api.post(f"{root}/{c['id']}/annexes", headers=editor["headers"], json=ab), 409, "already recorded")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\httpx\_client.py:1144: in post
+    return self.request(
+..\..\..\work\review-venv\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+..\..\..\work\review-venv\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+..\..\..\work\review-venv\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\httpx\_transports\default.py:249: in handle_request
+    with map_httpcore_exceptions():
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:158: in __exit__
+    self.gen.throw(value)
+..\..\..\work\review-venv\Lib\site-packages\httpx\_transports\default.py:118: in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+E   httpx.ReadTimeout: timed out
+=========================== short test summary info ===========================
+FAILED tests/test_contracts.py::test_rival_insertion_and_race_branches_answer_409_and_keep_nothing[postgres]
+ERROR tests/test_contracts.py::test_rival_insertion_and_race_branches_answer_409_and_keep_nothing[postgres]
+1 failed, 11 passed, 1 error in 44.29s

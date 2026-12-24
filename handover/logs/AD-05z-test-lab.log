@@ -1,0 +1,5 @@
+s.                                                                       [100%]
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_workforce_identifier_scope.py:19: Registry workflows are planned on the PostgreSQL worker pool only; the route refuses before the manifest lookup
+1 passed, 1 skipped in 5.53s
+lab exit=0

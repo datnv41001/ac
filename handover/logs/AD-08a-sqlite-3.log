@@ -1,0 +1,18 @@
+tree 80cb8ce uncommitted=8
+started 2026-12-13 10:13:58
+.Fs.s.ss.                                                                [100%]
+================================== FAILURES ===================================
+_ test_a_plan_change_and_a_cancellation_reconcile_the_entitlement_before_work_is_granted[sqlite] _
+tests\test_billing.py:218: in test_a_plan_change_and_a_cancellation_reconcile_the_entitlement_before_work_is_granted
+    still = create(api, path + "/grants", editor, {"request_key": key("before-the-end"), "work": "Autumn campaign run"})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\agency_fixtures.py:72: in create
+    assert response.status_code == 201, (path, response.status_code, response.text)
+E   AssertionError: ('/api/tenants/72d6f0ad-5138-457b-aa61-264820164a8f/billing/grants', 409, '{"detail":"The request key was already used; send the request again"}')
+E   assert 409 == 201
+E    +  where 409 = <Response [409 Conflict]>.status_code
+=========================== short test summary info ===========================
+FAILED tests/test_billing.py::test_a_plan_change_and_a_cancellation_reconcile_the_entitlement_before_work_is_granted[sqlite]
+1 failed, 4 passed, 4 skipped in 3.97s
+pytest exit=1
+ended 2026-12-13 10:14:04

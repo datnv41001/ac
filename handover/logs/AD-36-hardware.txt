@@ -1,0 +1,4 @@
+CPU: 13th Gen Intel(R) Core(TM) i5-13400F | cores 10 | logical 16
+RAM GB: 15.8
+GPU: NVIDIA GeForce GTX 1660 SUPER | adapter RAM GB 4 | driver 32.0.16.1088
+disk C: free GB 28.9 of 475.9

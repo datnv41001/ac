@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r70.py", line 324, in <module>
+    c.swap(f"| 10. Acceptance criteria |", OLD_POINTER, f"Tiến độ ghi ở trường 11 và trường 15 (trường này gần hết thước {C['limit']} ký tự).")
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\run_close.py", line 150, in swap
+    i = self._line(prefix)
+        ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\run_close.py", line 115, in _line
+    return one(self.rows, prefix)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\run_docs_lib.py", line 38, in one
+    assert len(found) == 1, (prefix, len(found))
+           ^^^^^^^^^^^^^^^
+AssertionError: ('| 10. Acceptance criteria |', 2)

@@ -1,0 +1,12 @@
+tree e306809 started 21:56:08
+.F                                                                       [100%]
+================================== FAILURES ===================================
+_ test_the_matrix_leads_the_mandatory_rows_to_tests_of_the_four_sandbox_modules _
+tests\test_threat_model_stage3.py:94: in test_the_matrix_leads_the_mandatory_rows_to_tests_of_the_four_sandbox_modules
+    start, end = lines.index("## Dòng thêm bởi AD-19"), lines.index("## Kiểm lại")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: '## Dòng thêm bởi AD-19' is not in list
+=========================== short test summary info ===========================
+FAILED tests/test_threat_model_stage3.py::test_the_matrix_leads_the_mandatory_rows_to_tests_of_the_four_sandbox_modules
+1 failed, 1 passed in 0.21s
+pytest exit=1

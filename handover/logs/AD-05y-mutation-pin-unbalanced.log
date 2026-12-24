@@ -1,0 +1,17 @@
+ImportError while loading conftest 'C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\tests\conftest.py'.
+tests\conftest.py:7: in <module>
+    from app.main import app
+app\main.py:19: in <module>
+    from .business_knowledge import router as knowledge_router
+app\business_knowledge.py:11: in <module>
+    from .knowledge_authority import change_state, check_assertion, eligible, invalid, new_revision, scoped_references
+app\knowledge_authority.py:13: in <module>
+    from .company_objectives import check_company_reference
+app\company_objectives.py:11: in <module>
+    from .business_workspace import BASE, Counter, reader, writer
+app\business_workspace.py:11: in <module>
+    from . import brief_knowledge
+E     File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\app\brief_knowledge.py", line 46
+E       row = store.db.query(KnowledgeRevision).where(KnowledgeRevision.id == key, KnowledgeRevision.kind.in_(KINDS[slot])))
+E                                                                                                                          ^
+E   SyntaxError: unmatched ')'

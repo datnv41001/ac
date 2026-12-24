@@ -1,0 +1,29 @@
+tree d75599b uncommitted=0
+started 2026-12-13 08:56:56
+.........ssssssssssssss...........................................s.s.s. [  6%]
+sF.s.s.s....ssss..ss.s.......s.s.s.s.ss.ssss....................ssssssss [ 12%]
+ssssssssssss..ss..............s.s.....s...s.s..ssssssssssssssss......... [ 19%]
+.......s..............s.s.s..s......s..s.s.s.ss...s.s.ss.s.s.s.s.ssss.s. [ 25%]
+.s.s.ss.s.s.ss....s.....sss...ss.....s.s...ss.s..s.................s.s.s [ 32%]
+ss.s.s.sssssssssssssss..................ssssss.s..ss....ssss.s..s.ss.... [ 38%]
+s...s....s.s.s..s..s...sssss.s.s.s.s.s.s.s.s.s.s.s...sss.s.s.s.s.sss.s.. [ 45%]
+.sss...sss.ss.s......s.s.s.s.s.........ss............................s.. [ 51%]
+.....sssssssss....s.sss.s...s.ssssssssssssssssssssssssssss.ssss..ss..... [ 58%]
+..s...................sss.s............ssssss..s.s.s.sssssss....ssss.... [ 64%]
+........ssssssss.s.sss.s.ss.s.s.s.ss.sss.ss.s.ss..........s..s..s....... [ 71%]
+.................sssss................ssss..ss.ssss.s................... [ 77%]
+s...sssssssss.............sssssssssssssss............................... [ 84%]
+.....ssssss..........................................................s.. [ 90%]
+s.s.sssssss.s.s.ssssssssss.ss.sssssss...........................................s.s.ss..ss.s..s.s.s.s [ 99%]
+.s.s                                                                     [100%]
+================================== FAILURES ===================================
+__ test_every_identifier_field_of_every_mutating_route_is_on_the_pinned_list __
+tests\test_body_identifier_inventory.py:304: in test_every_identifier_field_of_every_mutating_route_is_on_the_pinned_list
+    assert not added and not gone and not changed, {
+E   AssertionError: {'new routes with identifier fields in the body: sweep them for matrix row 3 or record why not': ['POST /api/tenants/{...r present: update this table': [], 'routes whose identifier fields changed: sweep the new field or record why not': {}}
+E   assert (not ['POST /api/tenants/{tenant_id}/commercial/sows'])
+=========================== short test summary info ===========================
+FAILED tests/test_body_identifier_inventory.py::test_every_identifier_field_of_every_mutating_route_is_on_the_pinned_list
+1 failed, 701 passed, 411 skipped, 43 subtests passed in 354.00s (0:05:53)
+pytest exit=1
+ended 2026-12-13 09:02:58

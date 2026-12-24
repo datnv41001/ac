@@ -1,0 +1,37 @@
+{
+  "synthetic": true,
+  "plan_digest": "cc61d57e2b237d3168345908330bfe7138d80e5c1f10c5d56373ff7ee1ce85c6",
+  "package_digests": {
+    "creative": "ea52b75f34265b20602106f3c5ce678cac42f543e2c792e7e4b66257c8cba45d",
+    "landing": "b083271996b8dbe02e282a5ced5e663622bc3fc2561f45b51705e02f1d9f5b93"
+  },
+  "sessions": [
+    {
+      "width": 1280,
+      "height": 850,
+      "video_seconds": 6,
+      "decoder": "VP8",
+      "browser": "159.0.8154.6",
+      "viewport_scroll_width": 1280,
+      "landing_viewport": 1234
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "video_seconds": 6,
+      "decoder": "VP8",
+      "browser": "159.0.8154.6",
+      "viewport_scroll_width": 820,
+      "landing_viewport": 784
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "video_seconds": 6,
+      "decoder": "VP8",
+      "browser": "159.0.8154.6",
+      "viewport_scroll_width": 390,
+      "landing_viewport": 362
+    }
+  ]
+}

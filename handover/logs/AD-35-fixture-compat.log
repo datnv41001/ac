@@ -1,0 +1,8 @@
+--- fixture compatibility after a149a0d (read-only), tree fc94f9b uncommitted=0
+default cases: 2 | cases carrying channel, region or locale: [] | cases missing product, audience or buyer_action: []
+prepare_inputs defaults unchanged: workflows (research, landing); fact_list None
+every default case builds the same brief intent and the same facts as before the change
+check exit=0
+app/ and migrations/ files changed since b2c3d6e: 0
+frozen paths moved         : []
+RESULT: APPROVED

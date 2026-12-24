@@ -1,0 +1,17 @@
+--- default suite (SQLite) with the hardened run lock, started 09:39:08
+.........ssssssssssssss......................................ss.......s. [  7%]
+s.s.s.ss.ssss....................ssssssssssssssssssss..ss............... [ 15%]
+...s..ssssssssssssssss................s..............s.s.s..s......s..s. [ 23%]
+s.s.ss...s.s.ss.s.s.ssss.s.s.ss....s.....sss...ss.......ss.s..s......... [ 30%]
+........s.s.sss.s.s.sssssssssssssss................s....s.s.s..s..s...ss [ 38%]
+sss.s.s.s.s.s.s.s.s...sss.sss.s...sss...sss.ss.s......s.s.s.........ss.. [ 46%]
+.........................sssssssss....s.sss.s...ssssssssssssssssssssssss [ 54%]
+ssss.ssss..ss.......s...................sss.sssssss..s.s.s.sssssss....s. [ 61%]
+...........ssssssss.ss.s.ss.s.s.s.ss.s.ss..........s..s..s.............. [ 69%]
+..........sssss................ssss..ss.ssss................s...ssssss.. [ 77%]
+...........sssssssssssssss....................................ssssss.... [ 85%]
+..................................................ssssss.s.s.ssssssssss. [ 92%]
+ssssssss..................................... [ 97%]
+......s.s.ss..ss.s..s                                    [100%]
+597 passed, 333 skipped, 43 subtests passed in 406.37s (0:06:46)
+exit=0

@@ -1,0 +1,22 @@
+tree 10f6481 uncommitted=0
+started 2026-12-13 10:56:59
+.........ssssssssssssss............................................s.s.s [  6%]
+s.s.s.s.s..s.s.s....ssss..ss.s.......s.s.s.s.ss.ssss.................... [ 12%]
+ssssssssssssssssssss..ss..............s.s.....s...s.s..ssssssssssssssss. [ 19%]
+...............s..............s.s.s..s......s..s.s.s.ss...s.s.ss.s.s.s.s [ 25%]
+.ssss.s..s.s.s.ss.s.s.ss....s.....sss...ss.....s.s...ss.s..s............ [ 32%]
+.....s.s.sss.s.s.sssssssssssssss..................ssssss.s..ss....ssss.s [ 38%]
+..s.ss....s...s....s.s.s..s..s...sssss.s.s.s.s.s.s.s.s.s.s.s...sss.s.s.s [ 44%]
+.s.sss.s...sss...sss.ss.s......s.s.s.s.s.........ss..................... [ 51%]
+.......s.......sssssssss....s.sss.s...s.ssssssssssssssssssssssssssss.sss [ 57%]
+s..ss.......s...................sss.s............ssssss..s.s.s.sssssss.. [ 64%]
+..ssss............ssssssss.s.sss.s.ss.s.s.s.ss.sss.ss.s.ss..........s..s [ 70%]
+..s........................sssss................ssss..ss.ssss.s......... [ 76%]
+..........s...sssssssss.............sssssssssssssss..................... [ 83%]
+...............ssssss................................................... [ 89%]
+.......s..s.s.sssssss.s.s.ssssssssss.ss.sssssss......................... [ 96%]
+..................s.s.ss..ss. [ 98%]
+s..s.s.s.s.s.s                                                           [100%]
+707 passed, 416 skipped, 43 subtests passed in 505.56s (0:08:25)
+pytest exit=0
+ended 2026-12-13 11:05:37

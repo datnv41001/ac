@@ -1,0 +1,16 @@
+
+=== Run 79 (AD-56d): AD-56 closes at L3 in the lab after two fixes of the webhook receiver found on re-run; the module document and the matrix row for mandatory row 5 are in the repository
+xác nhận lúc 2026-12-14 00:37:13
+git rev-parse HEAD: dee49853bcbc97e4f0836f81c2823704e0735d34
+backup/HEAD.txt:    dee49853bcbc97e4f0836f81c2823704e0735d34
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds dee49853bcbc97e4f0836f81c2823704e0735d34
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-56 started=2026-12-13T23:58:51 age=38 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-13, 23:58 đến 00:36: `AD-56` (đóng), không gọi mô hình. Tài liệu module `docs/WEBHOOK-RECEIVER.md`, dòng bổ sung của ma trận cho dòng 5 và dòng 5 của `docs/AMC-THREAT-MODEL-STAGE3.md`; chạy lại hành trình Chromium thì đỏ một hàm: hai lỗi của bộ nhận tìm thấy và sửa, mỗi lỗi một phép thử hồi quy, hai fingerprint mới (`0c931a4d9456`, `d7e34236fe71`); commit `00baf8e`. `tests/test_webhooks.py` với 7 hàm: SQLite 4 đạt, 9 bỏ qua; PostgreSQL lab (`AMC_TEST_PG=1`) 11 đạt, 2 bỏ qua; hai hàm của `tests/browser_webhooks.py` đạt ở 3 lần chạy liên tiếp trên Chromium với SQLite; bộ mặc định trên SQLite trên cây `00baf8e`: 1145 thu thập, 716 đạt, 429 bỏ qua, 0 lỗi, 43 subtest đạt (369,15 s). Ứng dụng báo lịch `enabled` 0, `paused` ở đầu lượt, lượt thứ sáu liên tiếp, trong khi lượt vẫn tới
+nhả khóa lúc 00:37:14 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

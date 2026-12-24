@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r108.py", line 249, in <module>
+    assert cp.count(old) == 1, old[:70]
+           ^^^^^^^^^^^^^^^^^^
+AssertionError: (3) sau tài liệu: mã của lối rút lại một kết quả đã khai (migration v7

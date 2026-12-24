@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r71.py", line 56, in <module>
+    assert WRAP == 487, WRAP
+           ^^^^^^^^^^^
+AssertionError: 410

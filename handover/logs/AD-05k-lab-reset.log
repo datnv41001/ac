@@ -1,0 +1,19 @@
+amc-auto-model is not running
+amc-auto-pg stopped and removed
+PostgreSQL ready on 127.0.0.1:59454, database amc_test_auto
+For the test arm:  set -a; . '<env file>'; set +a; export AMC_TEST_PG=1 PYTHONPATH=.
+AMC schema version 27 ready
+AMC schema version 27 ready
+AMC schema version 27 ready
+AMC schema version 27 ready
+AMC schema version 27 ready
+AMC schema version 27 ready
+AMC schema version 27 ready
+> migrations/apply.py
+> migrations/apply.py --publish-registry catalog/research-strategy-v1.json
+> migrations/apply.py --publish-registry catalog/research-strategy-v2.json
+> migrations/apply.py --publish-registry catalog/landing-seo-v5.json
+> migrations/apply.py --publish-registry catalog/landing-seo-v6.json
+> migrations/apply.py --publish-registry catalog/video-storyboard-v1.json
+> migrations/apply.py --publish-registry catalog/video-storyboard-v2.json
+Migrations and releases are current.

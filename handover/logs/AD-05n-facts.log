@@ -1,0 +1,75 @@
+{
+ "runs": 8,
+ "items": [
+  "AD-05",
+  "AD-05",
+  "AD-05",
+  "AD-05",
+  "AD-05",
+  "AD-05",
+  "AD-05",
+  "AD-05"
+ ],
+ "first": "01:45 ngày 2026-12-12",
+ "last": "10:24 ngày 2026-12-12",
+ "minutes": [
+  16,
+  14,
+  13,
+  14,
+  19,
+  20,
+  10
+ ],
+ "total": 106,
+ "mean": 15.1,
+ "longest": 20,
+ "over20": 0,
+ "excluded": [
+  "01:45 đến 08:18 (393 phút)"
+ ],
+ "suite_runs": 7,
+ "suite_seconds": [
+  416.36,
+  497.9,
+  450.75,
+  496.62,
+  529.25,
+  471.23,
+  871.61
+ ],
+ "suite_total": 3734,
+ "suite_min": 416,
+ "suite_max": 872,
+ "no_model_rows": 1,
+ "not_red_rows": 2,
+ "commits": 15,
+ "kinds": {
+  "documents only": 8,
+  "tests and documents": 7
+ },
+ "by": {
+  "docs": [
+   145,
+   22
+  ],
+  "tests": [
+   468,
+   0
+  ]
+ },
+ "tests": {
+  "tests/test_client_decision_scope.py": 1,
+  "tests/test_cross_tenant_resource_sweep.py": 1,
+  "tests/test_knowledge_authorize_scope.py": 1,
+  "tests/test_model_instruction_authority.py": 1,
+  "tests/test_plan_manifest_scope.py": 1,
+  "tests/test_research_page_injection_authority.py": 1,
+  "tests/test_review_plan_context_policy.py": 1
+ },
+ "test_total": 7,
+ "test_files": 7,
+ "lessons_now": 64,
+ "lessons_then": 44,
+ "previous_total": 112
+}

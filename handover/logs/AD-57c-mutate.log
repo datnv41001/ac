@@ -1,0 +1,10 @@
+mutation 1 (postgresql) rival duplicate flag_key on create_flag is no longer caught: pytest exit 1 | reverted: True | tree: [' M docs/AMC-AUTO-DEV-LEDGER.md'] | KILLED
+   E   sqlite3.IntegrityError: UNIQUE constraint failed: support_feature_flags.tenant_id, support_feature_flags.flag_key | E   sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: support_feature_flags.tenant_id, support_feature_flags.flag_key | E   AssertionError: assert 500 == 409 | E    +  where 500 = <Response [500 Internal Server Error]>.status_code | E    +    where
+mutation 2 (postgresql) rival version update on update_flag is no longer caught: pytest exit 1 | reverted: True | tree: [' M docs/AMC-AUTO-DEV-LEDGER.md'] | KILLED
+   E   sqlalchemy.exc.DBAPIError: (builtins.Exception) ver | E   assert 500 == 409 | E    +  where 500 = <Response [500 Internal Server Error]>.status_code | E    +    where <Response [500 Internal Server Error]> = <function test_feature_flag_rival_writes_and_sqlite_guards.<locals>.run_with_rival at 0x00000
+mutation 3 (sqlite) client_viewer is no longer blocked from reading feature flags on SQLite: pytest exit 1 | reverted: True | tree: [' M docs/AMC-AUTO-DEV-LEDGER.md'] | KILLED
+   E   AssertionError: assert 200 == 404
+mutation 4 (sqlite) SQLite guard no longer enforces version increment by one: pytest exit 1 | reverted: True | tree: [' M docs/AMC-AUTO-DEV-LEDGER.md'] | KILLED
+   E   Failed: DID NOT RAISE DBAPIError
+tree after the mutations: [' M docs/AMC-AUTO-DEV-LEDGER.md'] | only ledger open: True
+RESULT: 4 of 4 mutations killed

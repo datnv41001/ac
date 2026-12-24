@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r68.py", line 119, in <module>
+    plans_code = sorted((code, int(days), int(grants)) for code, (_, days, grants) in re.findall(r'"([a-z-]+)": \("[^"]+", (\d+), (\d+)\)', MODELS))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r68.py", line 119, in <genexpr>
+    plans_code = sorted((code, int(days), int(grants)) for code, (_, days, grants) in re.findall(r'"([a-z-]+)": \("[^"]+", (\d+), (\d+)\)', MODELS))
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: too many values to unpack (expected 2)

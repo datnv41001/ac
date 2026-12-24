@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r107.py", line 192, in <module>
+    assert (V["previous"], V["prev_first"], V["longest_run"], V["shortest_run"], V["journeys"], V["scripts"]) == (513, 90, 102, 104, 35, 176), (
+                           ~^^^^^^^^^^^^^^
+KeyError: 'prev_first'

@@ -1,0 +1,57 @@
+removed 54 | added 23
+  OLD ## 0. Trạng thái hiện tại | | Milestone | M1 đã chốt ở L3 trong la
+  OLD ## 0. Trạng thái hiện tại | | Hạng mục đang làm | `AD-05` đang làm
+  OLD ## 0. Trạng thái hiện tại | | Việc kế | `AD-05`, từ lượt 61: đóng 
+  OLD ## 0. Trạng thái hiện tại | | Lượt trước | Lượt định kỳ 2026-12-12
+  OLD ## 0. Trạng thái hiện tại | | Lịch | Lời gọi vẫn trùng khít với bả
+  OLD ## 0. Trạng thái hiện tại | | Lượt đã lấy khóa, tính dồn | 60 | Kh
+  OLD ## 0. Trạng thái hiện tại | | Trong đó có tiến triển | 60 | Không 
+  OLD ## 0. Trạng thái hiện tại | | Lượt có tiến triển từ review 8 gần n
+  OLD ## 0. Trạng thái hiện tại | | Lượt có tiến triển từ lần rà 32 gần 
+  OLD ## 0. Trạng thái hiện tại | **Checkpoint cho lượt kế (ghi lúc 00:1
+  OLD ## 7. Hạng mục | | AD-05 | 2 · Viết phép thử âm còn thi
+  OLD ## 8. Phiếu hạng mục đang là | ### AD-05 · Viết phép thử âm còn thiếu
+  OLD ## 8. Phiếu hạng mục đang là | Ưu tiên bậc 4, milestone M3 «bảo mật b
+  OLD ## 8. Phiếu hạng mục đang là | | 1. Task ID | AD-05. Khóa lượt lấy vớ
+  OLD ## 8. Phiếu hạng mục đang là | | 2. Background | AD-04 lập `docs/AMC-
+  OLD ## 8. Phiếu hạng mục đang là | | 3. Business objective | Chủ dự án bi
+  OLD ## 8. Phiếu hạng mục đang là | | 4. Canonical references | `docs/SECU
+  OLD ## 8. Phiếu hạng mục đang là | | 5. Current baseline commit | `main` 
+  OLD ## 8. Phiếu hạng mục đang là | | 6. Scope | Theo thứ tự dòng thiếu tr
+  OLD ## 8. Phiếu hạng mục đang là | | 7. Non-scope | Không thêm chức năng 
+  OLD ## 8. Phiếu hạng mục đang là | | 8. Functional requirements | Mỗi phé
+  OLD ## 8. Phiếu hạng mục đang là | | 9. Technical constraints | ruff; khi
+  OLD ## 8. Phiếu hạng mục đang là | | 10. Acceptance criteria | Mọi dòng t
+  OLD ## 8. Phiếu hạng mục đang là | | 11. Test requirements | ruff; phép t
+  OLD ## 8. Phiếu hạng mục đang là | | 12. Security requirements | Dữ liệu 
+  OLD ## 8. Phiếu hạng mục đang là | | 13. Documentation requirements | Mục
+  OLD ## 8. Phiếu hạng mục đang là | | 14. Required evidence | `$W/evidence
+  OLD ## 8. Phiếu hạng mục đang là | | 15. Stop, rollback, handoff | Sắp hế
+  OLD ## 8. Phiếu hạng mục đang là | ### M3 · Chốt milestone M3: báo cáo tá
+  OLD ## 8. Phiếu hạng mục đang là | Lập phiếu lúc 00:30 ngày 13/12/2026, t
+  OLD ## 8. Phiếu hạng mục đang là | Ưu tiên bậc 4, đóng milestone theo mục
+  OLD ## 8. Phiếu hạng mục đang là | | 1. Task ID | M3 (đóng milestone) và 
+  OLD ## 8. Phiếu hạng mục đang là | | 2. Background | AD-04 đóng ở mức L2 
+  OLD ## 8. Phiếu hạng mục đang là | | 3. Business objective | Chủ dự án đọ
+  OLD ## 8. Phiếu hạng mục đang là | | 4. Canonical references | Mục 4 và m
+  OLD ## 8. Phiếu hạng mục đang là | | 5. Current baseline commit | `main` 
+  OLD ## 8. Phiếu hạng mục đang là | | 6. Scope | (1) đối chiếu năm tiêu ch
+  OLD ## 8. Phiếu hạng mục đang là | | 7. Non-scope | Không đổi mã dưới `ap
+  OLD ## 8. Phiếu hạng mục đang là | | 8. Functional requirements | Mỗi câu
+  OLD ## 8. Phiếu hạng mục đang là | | 9. Technical constraints | Chỉ đọc v
+  OLD ## 8. Phiếu hạng mục đang là | | 10. Acceptance criteria | M3: đạt th
+  OLD ## 8. Phiếu hạng mục đang là | | 11. Test requirements | Không có phé
+  OLD ## 8. Phiếu hạng mục đang là | | 12. Security requirements | Không in
+  OLD ## 8. Phiếu hạng mục đang là | | 13. Documentation requirements | Lưu
+  OLD ## 8. Phiếu hạng mục đang là | | 14. Required evidence | `$W/evidence
+  OLD ## 8. Phiếu hạng mục đang là | | 15. Stop, rollback, handoff | Dừng k
+  OLD ## 11. Rủi ro và blocker | | Bộ test đầy đủ trên PostgreSQL mất k
+  OLD ## 11. Rủi ro và blocker | | Chín dòng thiếu của ma trận chưa đón
+  OLD ## 11. Rủi ro và blocker | | Server thật của lab đóng một số kết 
+  OLD ## 12. Bảng điều khiển và ch | | Giai đoạn | 3 · Sản phẩm marketing l
+  OLD ## 12. Bảng điều khiển và ch | | Hạng mục của vòng tự động | 55 hạng 
+  OLD ## 12. Bảng điều khiển và ch | | Kiểm thử | Mặc định 1097 phép thử tr
+  OLD ## 12. Bảng điều khiển và ch | | Giá trị đang tạo | Kiểm chứng được, 
+  OLD ## 12. Bảng điều khiển và ch | | Kế tiếp | M3: AD-05 tiếp tục (dòng 3
+sections of added lines: ['## 0. Trạng thái hiện tại', '## 11. Rủi ro và blocker', '## 12. Bảng điều khiển và ch', '## 7. Hạng mục', '## 9. Milestone hiện tại và ']
+same multiset of prefixes: False

@@ -1,0 +1,32 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_staff_write_and_the_client_approves_each_item_before_the_handover_through_the_page[sqlite] _
+tests\browser_influence.py:258: in test_staff_write_and_the_client_approves_each_item_before_the_handover_through_the_page
+    expect(card).to_contain_text(FIRST)
+E   AssertionError: Locator expected to contain text 'The KOL may reuse three photos of the collection'
+E   Actual value: KOL announcement for the summer collectionTrạng thái: Đã bàn giao lúc 13:48 13/12/26 bởi d51ad46bClaim · Bản hiện tại: 1 · Đã duyệt bởi 786d4f22 lúc 13:48 13/12/26Cleans for twelve hours, measured on twenty usersMã bản (digest): cca6b5cd5130d8acfc5463260a7d9ab70f2a884de3e9131fe275e75e7a2b3fb7Lịch sử các bản (1)Bản 1 · Bản hiện tại · đã duyệt bởi 786d4f22Quyền hình ảnh · Bản hiện tại: 2 · Đã duyệt bởi 786d4f22 lúc 13:48 13/12/26The KOL may reuse three photos and one backstage clipMã bản (digest): 553531657db46e6664ca84306abde7f5836bb1396de070a0f0517078784ad419Lịch sử các bản (2)Bản 1 · Đã bị thay · chưa duyệtBản 2 · Bản hiện tại · đã duyệt bởi 786d4f22Phát ngôn · Bản hiện tại: 1 · Đã duyệt bởi 786d4f22 lúc 13:48 13/12/26I have used the serum every morning for a monthMã bản (digest): 93b6ee77933c87fed4ddc4c7d726a125b45f3a1fc4c240714f7808f71364cc06Lịch sử các bản (1)Bản 1 · Bản hiện tại · đã duyệt bởi 786d4f22 
+E   Call log:
+E     - Expect "to_contain_text" locator("#influence-list article").filter(has_text="KOL announcement for the summer collection") with timeout 5000ms
+E     - waiting for locator("#influence-list article").filter(has_text="KOL announcement for the summer collection")
+E       14 × locator resolved to <article class="panel influence-card" data-id="ed46b21d-44e0-45bc-8aec-3cabf5b87067">…</article>
+E          - unexpected value "KOL announcement for the summer collectionTrạng thái: Đã bàn giao lúc 13:48 13/12/26 bởi d51ad46bClaim · Bản hiện tại: 1 · Đã duyệt bởi 786d4f22 lúc 13:48 13/12/26Cleans for twelve hours, measured on twenty usersMã bản (digest): cca6b5cd5130d8acfc5463260a7d9ab70f2a884de3e9131fe275e75e7a2b3fb7Lịch sử các bản (1)Bản 1 · Bản hiện tại · đã duyệt bởi 786d4f22Quyền hình ảnh · Bản hiện tại: 2 · Đã duyệt bởi 786d4f22 lúc 13:48 13/12/26The KOL may reuse three photos and one backstage clipMã bản (digest): 553531657db46e6664ca84306abde7f5836bb1396de070a0f0517078784ad419Lịch sử các bản (2)Bản 1 · Đã bị thay · chưa duyệtBản 2 · Bản hiện tại · đã duyệt bởi 786d4f22Phát ngôn · Bản hiện tại: 1 · Đã duyệt bởi 786d4f22 lúc 13:48 13/12/26I have used the serum every morning for a monthMã bản (digest): 93b6ee77933c87fed4ddc4c7d726a125b45f3a1fc4c240714f7808f71364cc06Lịch sử các bản (1)Bản 1 · Bản hiện tại · đã duyệt bởi 786d4f22"
+E   
+E   Aria snapshot:
+E   - article:
+E     - heading "KOL announcement for the summer collection" [level=3]
+E     - paragraph: "Trạng thái: Đã bàn giao lúc 13:48 13/12/26 bởi d51ad46b"
+E     - 'heading "Claim · Bản hiện tại: 1 · Đã duyệt bởi 786d4f22 lúc 13:48 13/12/26" [level=4]'
+E     - paragraph: Cleans for twelve hours, measured on twenty users
+E     - paragraph: "Mã bản (digest): cca6b5cd5130d8acfc5463260a7d9ab70f2a884de3e9131fe275e75e7a2b3fb7"
+E     - group: Lịch sử các bản (1)
+E     - 'heading "Quyền hình ảnh · Bản hiện tại: 2 · Đã duyệt bởi 786d4f22 lúc 13:48 13/12/26" [level=4]'
+E     - paragraph: The KOL may reuse three photos and one backstage clip
+E     - paragraph: "Mã bản (digest): 553531657db46e6664ca84306abde7f5836bb1396de070a0f0517078784ad419"
+E     - group: Lịch sử các bản (2)
+E     - 'heading "Phát ngôn · Bản hiện tại: 1 · Đã duyệt bởi 786d4f22 lúc 13:48 13/12/26" [level=4]'
+E     - paragraph: I have used the serum every morning for a month
+E     - paragraph: "Mã bản (digest): 93b6ee77933c87fed4ddc4c7d726a125b45f3a1fc4c240714f7808f71364cc06"
+E     - group: Lịch sử các bản (1)
+=========================== short test summary info ===========================
+FAILED tests/browser_influence.py::test_staff_write_and_the_client_approves_each_item_before_the_handover_through_the_page[sqlite]
+1 failed in 18.73s

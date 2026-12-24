@@ -1,0 +1,12 @@
+Fs.s.ss                                                                  [100%]
+================================== FAILURES ===================================
+_______ test_feature_flag_lifecycle_roles_versioning_and_audit[sqlite] ________
+tests\test_support_flags.py:105: in test_feature_flag_lifecycle_roles_versioning_and_audit
+    assert api.get(path, headers=alice["headers"]).status_code == 404
+E   AssertionError: assert 200 == 404
+E    +  where 200 = <Response [200 OK]>.status_code
+E    +    where <Response [200 OK]> = get('/api/tenants/a8f04ca4-48e6-4ccc-9678-4f7b3ba74090/support/feature-flags', headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhMjcxYWJlNC1jYjc0LTRmMDgtOTUwMy0wZDNlNzhjNWQ...NhbCIsImF1ZCI6ImFtYy1hcGkiLCJpYXQiOjE3OTcyMTA4NDgsImV4cCI6MTc5NzIxMTE0OH0.cKUkn1ZxuKH_SB2tDlgQIIG9cBzCDjWEN3d5Q3pxYL8'})
+E    +      where get = <starlette.testclient.TestClient object at 0x000002C39B8668A0>.get
+=========================== short test summary info ===========================
+FAILED tests/test_support_flags.py::test_feature_flag_lifecycle_roles_versioning_and_audit[sqlite]
+1 failed, 2 passed, 4 skipped in 8.03s

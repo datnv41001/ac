@@ -1,0 +1,17 @@
+checked 2026-12-13 12:08:51
+branch main head efb1f74 uncommitted=0 staged=0 ahead=181
+RUN.lock absent
+ENVFILE present
+python 3.12.16 C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-MAIN-RUNTIME-QUAL\python\python.exe
+backup HEAD == HEAD
+pytest processes: 0
+amc-auto-pg Up 27 hours
+== automation copy
+title: AMC — Chủ dự án sản phẩm tự động trên main cục bộ 15 phút 1 lần | enabled: 1 | status: active
+stored chars: 18942 | copy chars: 18942 | stored lines: 109 | copy lines: 109
+IDENTICAL
+== schedule line
+line 5 | RUNNING | heading: Trạng thái lịch: ĐANG CHẠY.
+
+== run-status
+run lock: none

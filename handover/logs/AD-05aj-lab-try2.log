@@ -1,0 +1,15 @@
+tree f1e4b7d uncommitted=1
+F                                                                        [100%]
+================================== FAILURES ===================================
+___________ test_storyboard_edition_names_only_its_own_distribution ___________
+tests\test_storyboard_distribution.py:271: in test_storyboard_edition_names_only_its_own_distribution
+    assert [response.status_code for _, response in refused] == [404] * len(refused), {name: response.text for name, response in refused}
+E   AssertionError: {'other_storyboard': '{"detail":"Distribution unavailable for this storyboard"}', 'landing_did': '{"detail":"Knowledge...h pattern \'^[a-f0-9-]{36}$\'","input":"d42671232b774b02ad8b1b8776c7638d","ctx":{"pattern":"^[a-f0-9-]{36}$"}}]}', ...}
+E   assert [404, 404, 422, 422, 404, 404] == [404, 404, 404, 404, 404, 404]
+E     
+E     At index 2 diff: 422 != 404
+E     Use -v to get more diff
+=========================== short test summary info ===========================
+FAILED tests/test_storyboard_distribution.py::test_storyboard_edition_names_only_its_own_distribution
+1 failed in 32.05s
+pytest exit=1

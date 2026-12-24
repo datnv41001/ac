@@ -1,0 +1,14 @@
+'òn lại của dòng 3, rồi phần dở của dòng 8. Bàn giao từ lượt 01:29: AD-05 giữ IN_PROGRESS; lượt kế mở đầu bằng review quản trị rồi làm 13 thao tác còn lại của dòng 3, rồi phần d'
+'hông chạy; review quản trị 8 mở ở lượt 34. Bàn giao từ lượt 10:24: AD-05 giữ IN_PROGRESS; lượt kế mở đầu bằng review quản trị tám lượt rồi làm nhóm một của dòng 3 (không gian l'
+--- 2 lượt kế mở đầu bằng review
+'`$W/tmp/r34.py`); chạy `--dry` và đọc bản xem trước rồi mới ghi. Review quản trị tám lượt mở ở lượt 42: lượt đó mở đầu bằng review, số liệu lấy bằng script (mẫu `'
+'sản xuất studio; khóa lượt kế lấy bằng mã `AD-05`. Review quản trị tám lượt (lần thứ năm) mở ở lượt 42, không phải lượt kế: lượt đó mở đầu bằng review, số liệu lấ'
+' lượt 09:46 với tệp env mới, lược đồ 27), container mô hình không chạy; review quản trị 8 mở ở lượt 42. Bàn giao từ lượt 11:59: AD-05 giữ IN_PROGRESS; lượt kế làm'
+' lượt 09:46 với tệp env mới, lược đồ 27), container mô hình không chạy; review quản trị 8 mở ở lượt 42. Bàn giao từ lượt 13:32: AD-05 giữ IN_PROGRESS; lượt kế bắt'
+' lượt 09:46 với tệp env mới, lược đồ 27), container mô hình không chạy; review quản trị 8 mở ở lượt 42. Bàn giao từ lượt 13:55: AD-05 giữ IN_PROGRESS; lượt kế làm'
+' lượt 09:46 với tệp env mới, lược đồ 27), container mô hình không chạy; review quản trị 8 mở ở lượt 42. Bàn giao từ lượt 14:22: AD-05 giữ IN_PROGRESS; lượt kế làm'
+'ẵn của route; lab đang chạy (lược đồ 27), container mô hình không chạy; review quản trị 8 mở ở lượt 42. Bàn giao từ lượt 14:43: AD-05 giữ IN_PROGRESS; lượt kế làm'
+'andbox/commands`; trước khi viết, đọc phép thử có sẵn của route; review quản trị tám lượt mở ở lượt 42, lượt đó mở đầu bằng review; lab đang chạy (lược đồ 27), co'
+'tudio; rồi phần dư của `sandbox/commands` và phần dở của dòng 8; review quản trị tám lượt mở ở lượt 42 |\n| Bộ mặc định, cây `f2efb24`, lượt 14:43 ngày 12/12/2026 '
+--- 9 mở ở lượt 42
+--- 0 mở đầu lượt bằng review

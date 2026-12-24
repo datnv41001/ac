@@ -1,0 +1,4 @@
+tree 3e48298+tests uncommitted=1 | AD-59 part one, targeted tests on the lab branch (env sourced, AMC_TEST_PG=1), started 03:02:37 on 2026-12-16
+...........................                                              [100%]
+27 passed in 34.11s
+pytest exit=0

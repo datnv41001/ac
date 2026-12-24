@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r64.py", line 203, in <module>
+    assert GROWN["growth"] <= 1500, GROWN
+           ^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'growth': 1507}

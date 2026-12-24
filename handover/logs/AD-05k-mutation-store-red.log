@@ -1,0 +1,40 @@
+Fs                                                                       [100%]
+================================== FAILURES ===================================
+_____ test_plan_cannot_be_made_from_a_manifest_of_another_tenant[sqlite] ______
+
+api = <starlette.testclient.TestClient object at 0x0000016267420560>
+
+    def test_plan_cannot_be_made_from_a_manifest_of_another_tenant(api):
+>       first, second = lab(api, "AgencyOne"), lab(api, "AgencyTwo")
+                                               ^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_plan_manifest_scope.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_plan_manifest_scope.py:20: in lab
+    snaps, _ = prepare_inputs(api, owner, reader, next(iter(data["clients"])), brand, campaign, CASES[0], workflows=(c3_assets.RESEARCH,))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\campaign_planner_fixtures.py:90: in prepare_inputs
+    prep = prepared(api, owner, base, client, brand, campaign, bid, workflow, case=case | {"facts": fact_list or facts(case)})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\c3_fixtures.py:47: in prepared
+    parent = make("brand-goal", "objective", {"level": "brand", "name": "Request samples", "owner": "Planner", "company_parent": shared["id"]})
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\c3_fixtures.py:45: in make
+    return revision(api, admin, path, subject, kind, data, **opts)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\knowledge_fixtures.py:26: in revision
+    row = accepted(call(api, actor, path, "/revisions", subject=subject, kind=kind, expected_revision=0, visibility=visibility, data=data))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+response = <Response [409 Conflict]>
+
+    def accepted(response):
+>       assert response.status_code in (200, 201), response.text
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: {"detail":"Revision changed or subject has another type"}
+
+tests\knowledge_fixtures.py:21: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_plan_manifest_scope.py::test_plan_cannot_be_made_from_a_manifest_of_another_tenant[sqlite]
+1 failed, 1 skipped in 2.97s

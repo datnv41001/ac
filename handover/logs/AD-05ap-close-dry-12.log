@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r61.py", line 375, in <module>
+    matrix_plan, roadmap_plan = plan(MATRIX, matrix_change), plan(ROAD, roadmap_change)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r61.py", line 348, in plan
+    change(rows)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r61.py", line 360, in matrix_change
+    assert sum("Phát hiện kèm theo" in line for line in rows) == 1, "the matrix paragraph that records AD-53"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: the matrix paragraph that records AD-53

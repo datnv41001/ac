@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r57_memory.py", line 69, in <module>
+    assert len(MODELS.findall(state)) == 1 and len(COUNTER.findall(state)) == 1, (len(MODELS.findall(state)), len(COUNTER.findall(state)))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (0, 1)

@@ -1,0 +1,22 @@
+tree b2528be uncommitted=5
+started 2026-12-14 00:21:50
+.sFs.s.ssssss                                                            [100%]
+================================== FAILURES ===================================
+_ test_two_deliveries_with_the_same_clock_value_keep_their_order_of_arrival[sqlite] _
+tests\test_webhooks.py:169: in test_two_deliveries_with_the_same_clock_value_keep_their_order_of_arrival
+    assert [item["id"] for item in events] == [ids[0], ids[2]], events
+                                               ^^^^^^
+E   IndexError: list index out of range
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_webhooks.py:88: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_webhooks.py:155: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_webhooks.py:175: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_webhooks.py:200: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_webhooks.py:244: Row policies and the receiver's proof exist on PostgreSQL only
+SKIPPED [1] tests\test_webhooks.py:233: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_webhooks.py:300: The race is decided by the unique key on PostgreSQL; SQLite locks the file instead
+SKIPPED [1] tests\test_webhooks.py:291: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_webhooks.py:339: Real version table and startup check required
+1 failed, 3 passed, 9 skipped in 7.60s
+pytest exit=1
+ended 2026-12-14 00:22:00

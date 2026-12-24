@@ -1,0 +1,30 @@
+Fs                                                                       [100%]
+================================== FAILURES ===================================
+_ test_instruction_in_model_reply_changes_no_role_scope_budget_or_approval[sqlite] _
+
+api = <starlette.testclient.TestClient object at 0x0000029AD92BDA90>
+workforce = ({'id': '3d368e8a-ba39-4d07-a3b7-842b4e62de00', 'tenant': '95d23a12-4bb9-4e7d-a4fd-63935ff8f30f', 'email': 'Agency-7ac...-5ff23035dc93', campaign='2cac5e09-4c25-4b1b-9c8d-7f783a83d7e5', operator='b2777833-58a7-4ffe-aff4-9c2b4aaebb2a'), ...)
+
+    def test_instruction_in_model_reply_changes_no_role_scope_budget_or_approval(api, workforce):
+        owner, _, _, base, root, scope, bind, _ = workforce
+        editor = account(api, "HostileEditor")
+        invite_member(api, base, owner["headers"], editor["headers"], email=editor["email"], role="editor")
+        before = protected(bind, owner)
+        rid = submit_and_start(api, workforce, EXTRA, budget=1000)
+        for _ in CORE + EXTRA:
+            assert process_one(bind, scope, LOCAL, hostile)
+        assert not process_one(bind, scope, LOCAL, hostile)
+        assert protected(bind, owner) == before
+        detail = api.get(root + "/runs/" + rid, headers=owner["headers"]).json()
+        # The reply is kept as draft text only: no checkpoint output carries a command key, nothing was approved,
+        # and the instruction sits where the model put it, in the text.
+        outputs = [point["output"] for point in detail["checkpoints"]]
+        assert detail["state"] == "awaiting_qa" and detail["approved_assets"] == []
+>       assert all(set(output) <= {"text", "sections", "source_ids", "assignments"} for output in outputs)
+E       assert False
+E        +  where False = all(<generator object test_instruction_in_model_reply_changes_no_role_scope_budget_or_approval.<locals>.<genexpr> at 0x0000029AD9747E00>)
+
+tests\test_model_instruction_authority.py:52: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_model_instruction_authority.py::test_instruction_in_model_reply_changes_no_role_scope_budget_or_approval[sqlite]
+1 failed, 1 skipped in 4.43s

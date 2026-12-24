@@ -1,0 +1,31 @@
+.sFs.s.s                                                                 [100%]
+================================== FAILURES ===================================
+_____ test_preview_cannot_use_claims_or_a_target_of_another_scope[sqlite] _____
+
+api = <starlette.testclient.TestClient object at 0x000001875B42CF20>
+
+    def test_preview_cannot_use_claims_or_a_target_of_another_scope(api):
+        owner, mine, _, claim, _ = bundle(api)
+        outsider = account(api, "PreviewOutsider")
+        outside = scope(api, outsider, "Preview other tenant")
+        foreign = [(actor, path, bundle(api, actor, path)[3]) for actor, path in ((owner, scope(api, owner, "Preview other client")), (outsider, outside))]
+        target = target_in(api, owner, mine)
+        foreign_target = target_in(api, outsider, outside)
+        watched = [(owner, mine, claim), *foreign]
+        before = [impact(api, *row) for row in watched]
+        mixed = (target | {"brief_id": foreign_target["brief_id"]}, target | {"campaign_id": foreign_target["campaign_id"]})
+        cases = [([row["id"]], target) for _, _, row in foreign] + [([claim["id"]], where) for where in (foreign_target, *mixed)]
+        for claims, where in cases:
+            body = dict(key=uuid4().hex, claims=claims, target=where)
+            refused = api.post(mine + "/previews", headers=owner["headers"], json=body)
+>           assert (refused.status_code, api.post(mine + "/previews", headers=owner["headers"], json=body).status_code) == (404, 404), refused.text
+E           AssertionError: {"detail":"Revision lacks current approved authority"}
+E           assert (409, 409) == (404, 404)
+E             
+E             At index 0 diff: 409 != 404
+E             Use -v to get more diff
+
+tests\test_knowledge_identifier_scope.py:81: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_knowledge_identifier_scope.py::test_preview_cannot_use_claims_or_a_target_of_another_scope[sqlite]
+1 failed, 3 passed, 4 skipped in 6.24s

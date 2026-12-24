@@ -1,0 +1,15 @@
+tree 3a87ae9 uncommitted=1
+F                                                                        [100%]
+================================== FAILURES ===================================
+_____ test_instruction_in_a_registry_bound_reply_is_refused_and_not_saved _____
+tests\test_registry.py:308: in test_instruction_in_a_registry_bound_reply_is_refused_and_not_saved
+    assert final["state"] == "awaiting_qa" and final["approved_assets"] == [], final
+E   AssertionError: {'id': 'fa6ef114-5a2b-4c92-94bf-5de0795581db', 'state': 'queued', 'plan': ['director', 'content', 'seo'], 'journal': [...empt_id': '68e765d7-2e66-403f-ad34-ebc4c50ffc4a', 'node_id': 'n01', 'plan_revision': 1, 'skill': 'content', ...}], ...}
+E   assert ('queued' == 'awaiting_qa'
+E     
+E     - awaiting_qa
+E     + queued)
+=========================== short test summary info ===========================
+FAILED tests/test_registry.py::test_instruction_in_a_registry_bound_reply_is_refused_and_not_saved
+1 failed in 6.91s
+pytest exit=1

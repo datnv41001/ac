@@ -1,0 +1,5 @@
+--- M1 journey re-run 2026-12-11T19:22:56 tree 5f4ccd4 uncommitted=5 evidence run9-2026-12-11T1922
+.                                                                        [100%]
+1 passed in 27.36s
+pytest exit=0
+suite end 19:23:26

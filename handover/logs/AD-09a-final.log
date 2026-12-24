@@ -1,0 +1,11 @@
+run 70 (AD-09a) final check 2026-12-13 12:07:43
+branch main head efb1f74 tree lines 0 ahead 181
+backup efb1f74
+efb1f74 Record run 70: AD-09 opened with its sheet, then the data and API of the influence module (MKT-14) with tests gr
+73eebe9 Add the influence module of MKT-14 in the sandbox: a communication brief with numbered item revisions, client ap
+a00b0f6 Open AD-09 (MKT-14 PR & Influence in the sandbox) with its sheet in ledger section 8 before any code
+run lock: none
+python process: 14800 C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-MAIN-RUNTIME-QUAL\python\python.exe scripts/auto_lab.py run-status --env-file C:/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/lab/auto.env
+amc-auto-pg: running | 127.0.0.1:59454 | image postgres:16-alpine
+amc-auto-model: absent
+evidence files 24 | hash lines 23

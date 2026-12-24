@@ -1,0 +1,5 @@
+tree f563d75 uncommitted=9 | PostgreSQL lab, AMC_TEST_PG=1, second run (test fix: row count of a silent policy), started 15:50:22
+..................................                                       [100%]
+34 passed in 141.00s (0:02:21)
+pytest exit=0
+ended 15:52:49

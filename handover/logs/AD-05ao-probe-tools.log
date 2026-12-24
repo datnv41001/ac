@@ -1,0 +1,15 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_________________________________ test_probe __________________________________
+..\tmp\probe_mutate.py:92: in test_probe
+    _test(**values)
+tests\test_registry.py:397: in test_instruction_in_a_research_page_stays_inside_the_source_on_a_registry_bound_run
+    assert [(path, kind) for path, kind, _ in clean] == [(path, kind) for path, kind, _ in hostile]
+E   AssertionError: assert [('.model', '..., 'int'), ...] == [('.model', '..., 'int'), ...]
+E     
+E     At index 49 diff: ('.messages[0].role', 'str') != ('.tools[0].type', 'str')
+E     Right contains 4 more items, first extra item: ('.response_format.json_schema.schema.properties.meta_description.maxLength', 'int')
+E     Use -v to get more diff
+=========================== short test summary info ===========================
+FAILED ::test_probe - AssertionError: assert [('.model', '..., 'int'), ...] =...
+1 failed in 9.80s

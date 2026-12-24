@@ -1,0 +1,40 @@
+tree 9695402 uncommitted=9 | PostgreSQL lab, AMC_TEST_PG=1, first run with the code of part four, started 16:40:46
+...........................F.F.F.F........                               [100%]
+================================== FAILURES ===================================
+_ test_an_event_task_is_overdue_only_as_read_and_the_client_only_reads[postgres] _
+tests\test_influence_execution.py:1467: in test_an_event_task_is_overdue_only_as_read_and_the_client_only_reads
+    assert (moved.status_code, moved.json()["assignee_id"], moved.json()["version"]) == (200, helper["id"], 2)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'assignee_id'
+_ test_only_this_tenant_and_this_client_see_or_change_event_tasks_and_the_database_keeps_the_rules[postgres] _
+tests\test_influence_execution.py:1562: in test_only_this_tenant_and_this_client_see_or_change_event_tasks_and_the_database_keeps_the_rules
+    assert raw_sqlstate(bind, editor, tenant, ins.replace("'todo', NULL, NULL, :u, 1", "'done', clock_timestamp(), :u, 1"), born(editor)) == "42501"
+E   AssertionError: assert '42601' == '42501'
+E     
+E     - 42501
+E     ?   ^
+E     + 42601
+E     ?   ^
+__ test_every_staff_write_on_an_event_task_leaves_one_audit_event[postgres] ___
+tests\test_influence_execution.py:1615: in test_every_staff_write_on_an_event_task_leaves_one_audit_event
+    assert api.put(url + "/done", headers=editor["headers"], json={"expected_version": 2}).status_code == 200
+E   AssertionError: assert 409 == 200
+E    +  where 409 = <Response [409 Conflict]>.status_code
+E    +    where <Response [409 Conflict]> = put(('/api/tenants/1d32045b-b946-4b24-bd7f-2cc9b4c4eace/influence/briefs/f5e697d7-3662-4f0f-a63a-22641cbf93a7/tasks/f62e6c11-ae0d-44ca-bb29-760505ea92ea' + '/done'), headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwMTJlMzM0Zi0zNjQ2LTQ4YjQtOTI2Yi1lZWM4MDM3OWY...NhbCIsImF1ZCI6ImFtYy1hcGkiLCJpYXQiOjE3OTcyNDEzNjYsImV4cCI6MTc5NzI0MTY2Nn0.xy2SBkc-f99bpeQGvoi1g6_XcuatGeu5HMXMdKoiJ1E'}, json={'expected_version': 2})
+E    +      where put = <httpx.Client object at 0x0000022588181B20>.put
+_ test_rival_writes_reach_every_refusal_of_the_event_task_paths_and_the_sqlite_guards_hold[postgres] _
+tests\test_influence_execution.py:1650: in test_rival_writes_reach_every_refusal_of_the_event_task_paths_and_the_sqlite_guards_hold
+    refused(with_rival(monkeypatch, rival(owner, moving, {"id": row["id"], "a": owner["id"]}),
+tests\test_influence_execution.py:54: in refused
+    assert response.status_code == status, (response.status_code, response.text)
+E   AssertionError: (404, '{"detail":"Resource not found"}')
+E   assert 404 == 409
+E    +  where 404 = <Response [404 Not Found]>.status_code
+=========================== short test summary info ===========================
+FAILED tests/test_influence_execution.py::test_an_event_task_is_overdue_only_as_read_and_the_client_only_reads[postgres]
+FAILED tests/test_influence_execution.py::test_only_this_tenant_and_this_client_see_or_change_event_tasks_and_the_database_keeps_the_rules[postgres]
+FAILED tests/test_influence_execution.py::test_every_staff_write_on_an_event_task_leaves_one_audit_event[postgres]
+FAILED tests/test_influence_execution.py::test_rival_writes_reach_every_refusal_of_the_event_task_paths_and_the_sqlite_guards_hold[postgres]
+4 failed, 38 passed in 149.31s (0:02:29)
+pytest exit=1
+ended 16:43:20

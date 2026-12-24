@@ -1,0 +1,23 @@
+listed 21 | listed but changed: ['r87_spotcheck.py', 'spotcheck-87.txt'] | listed but absent: []
+kept    0c8289e117046090 anchors-87.txt
+kept    07eec776412d6466 check-87.txt
+kept    1e8f480a7dd403c0 close-receipt-87.txt
+kept    5901af154cb8ed0e close-receipt.txt
+kept    403426db0a2bf308 closing-facts-87.json
+kept    f0b50c58e84f1c6e guard-87.log
+kept    26e143b27c39e4b3 labels-87.txt
+kept    e44dca3d54205c4c lock-87.txt
+kept    557554b3369a7cca prelock-87.log
+kept    6bdd51f0580bfcee preview-87.txt
+kept    52b1b86d1a13ca1b r87.py
+kept    214439ec8bff5ed7 r87_check.py
+kept    2d0921b81629da60 r87_evidence.py
+kept    0a01d238a7bbb3de r87_inventory.py
+kept    79b2f45a7352f880 r87_labels.py
+kept    5b4a43c3f5d9caaf r87_memory.py
+kept    ab35a45f03783d03 r87_seed.py
+updated 2e8aa454cf9377c2 -> 1aad9f8cb0c6f94c r87_spotcheck.py
+kept    84cf71b0123119ef release-87.txt
+updated 8e1af4a3cde301f0 -> 46af51ac0af031ef spotcheck-87.txt
+kept    98bfbffc133ce6f8 summary-lines-87.txt
+written: 21 lines

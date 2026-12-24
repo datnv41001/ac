@@ -1,0 +1,16 @@
+
+=== Lượt 15 · AD-35: cổng của AD-46 đạt ở trạng thái tắt bộ nhớ đệm prompt (3/3 brief), không đạt ở trạng thái mặc định (1/3 brief)
+xác nhận lúc 2026-12-11 22:57:31
+git rev-parse HEAD: 0a714f672fa269fbcdbdc2c4c8b85d41add9cafd
+backup/HEAD.txt:    0a714f672fa269fbcdbdc2c4c8b85d41add9cafd
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 0a714f672fa269fbcdbdc2c4c8b85d41add9cafd
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-35 started=2026-12-11T22:15:55 age=41 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+30 lượt gọi, đúng hạn mức 30 ghi ở phiếu (27 cho cổng ở trạng thái tắt bộ nhớ đệm; 2 phép kiểm thứ tự khóa; 1 lượt gọi mất đầu ra vì lỗi công cụ sau khi máy chủ trả lời). Phát hiện nguyên nhân thứ hai của việc cùng một đầu vào cho nhiều đầu ra: máy chủ buộc đầu ra theo thứ tự thuộc tính của schema trong yêu cầu, mà ứng dụng nhận thứ tự đó từ cách PostgreSQL sắp khóa. Sửa sai của lượt 21:45 về /props. Thêm AD-51. Phiếu 08cf0ee, công cụ b10ce4e, báo cáo d9aff73, ghi sổ 0a714f6. Bộ mặc định: 972 thu thập, 635 đạt, 337 bỏ qua, 43 subtest. Việc kế: đo năm brief đóng băng ở trạng thái tắt bộ nhớ đệm (ngân sách 48 lượt đã ghi ở trường 9 của phiếu).
+nhả khóa lúc 22:57:32 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

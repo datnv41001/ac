@@ -1,0 +1,57 @@
+tree 0fadd54 uncommitted=7
+started 2026-12-13 10:51:39
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_staff_subscribe_grant_change_and_cancel_the_subscription_through_the_page[sqlite] _
+tests\browser_billing.py:152: in test_staff_subscribe_grant_change_and_cancel_the_subscription_through_the_page
+    expect(manager.locator("#billing-notice")).to_have_text("Đã đăng ký gói Team (sandbox)")
+E   AssertionError: Locator expected to have text 'Đã đăng ký gói Team (sandbox)'
+E   Actual value:  
+E   Call log:
+E     - Expect "to_have_text" locator("#billing-notice") with timeout 5000ms
+E     - waiting for locator("#billing-notice")
+E       14 × locator resolved to <p role="status" aria-live="polite" id="billing-notice"></p>
+E          - unexpected value ""
+E   
+E   Aria snapshot:
+E   - link "Đến nội dung chính":
+E     - /url: "#main-content"
+E   - main:
+E     - button "Mở điều hướng"
+E     - button "Agency"
+E     - button "Làm mới workspace"
+E     - button "Tài khoản và giao diện"
+E     - region "Thuê bao và mức dùng":
+E       - heading "Thuê bao và mức dùng" [level=2]
+E       - paragraph: Mỗi agency có một thuê bao chia thành các kỳ đánh số. Đổi gói có hiệu lực từ kỳ kế; hủy giữ quyền dùng đến hết kỳ hiện tại. Trước khi cấp việc, các kỳ được đối chiếu với đồng hồ.
+E       - status
+E       - heading "Gói trong sandbox" [level=3]
+E       - list:
+E         - listitem: "Starter (sandbox) (mã sandbox-starter): 30 ngày một kỳ, 20 lượt việc mỗi kỳ"
+E         - listitem: "Team (sandbox) (mã sandbox-team): 30 ngày một kỳ, 100 lượt việc mỗi kỳ"
+E         - listitem: "Scale (sandbox) (mã sandbox-scale): 30 ngày một kỳ, 500 lượt việc mỗi kỳ"
+E       - article:
+E         - 'heading "Thuê bao: Team (sandbox)" [level=3]'
+E         - paragraph: "Trạng thái: Đang dùng"
+E         - paragraph: "Kỳ hiện tại: 1 · Team (sandbox) · 16:00 5/1/26 đến 16:00 4/2/26"
+E         - paragraph: "Mức dùng kỳ này: 0 / 100 lượt việc"
+E         - paragraph: "Tổng số lượt đã cấp: 0 · Lập lúc 16:00 5/1/26 bởi 9b8c0bbf"
+E         - group: Lịch sử các kỳ (1)
+E         - text: Việc được cấp
+E         - textbox "Việc được cấp":
+E           - /placeholder: Một đơn vị việc của kỳ hiện tại
+E         - button "Cấp việc"
+E         - text: Gói mới (từ kỳ kế)
+E         - combobox "Gói mới (từ kỳ kế)":
+E           - option "Starter (sandbox)" [selected]
+E           - option "Scale (sandbox)"
+E         - button "Đổi gói"
+E         - 'checkbox "Tôi hiểu: thuê bao hết hiệu lực khi kỳ hiện tại kết thúc (16:00 4/2/26); không xóa gì"'
+E         - text: "Tôi hiểu: thuê bao hết hiệu lực khi kỳ hiện tại kết thúc (16:00 4/2/26); không xóa gì"
+E         - button "Hủy thuê bao"
+E     - text: AI Marketing Company · Phiên bản phát triển nội bộ.
+=========================== short test summary info ===========================
+FAILED tests/browser_billing.py::test_staff_subscribe_grant_change_and_cancel_the_subscription_through_the_page[sqlite]
+1 failed in 11.05s
+pytest exit=1
+ended 2026-12-13 10:51:54

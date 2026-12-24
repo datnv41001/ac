@@ -1,0 +1,23 @@
+python                     : cpython-3.12.16
+packages equal to pins     : True
+fingerprint                : 0601b901cf6a905417bfe7e3bbc6915457b571eb2779b2d9f5a4926616c3b261
+already recorded           : False
+released manifests         : 10 | contract names: 27
+adapters in this build     : 28 | distinct digests: 14
+recorded digests           : {'cpython-3.12.14': 14, 'cpython-3.12.16': 14}
+reviewed_runtime() now     : False
+frozen paths moved         : []
+RESULT: APPROVABLE
+recorded 0601b901cf6a905417bfe7e3bbc6915457b571eb2779b2d9f5a4926616c3b261 for cpython-3.12.16 with 14 adapter digests
+reason  : Add the influence module of MKT-14 in the sandbox (AD-09)
+python                     : cpython-3.12.16
+packages equal to pins     : True
+fingerprint                : 0601b901cf6a905417bfe7e3bbc6915457b571eb2779b2d9f5a4926616c3b261
+already recorded           : True
+released manifests         : 10 | contract names: 27
+adapters in this build     : 28 | distinct digests: 14
+recorded digests           : {'cpython-3.12.14': 14, 'cpython-3.12.16': 14}
+reviewed_runtime() now     : True
+frozen paths moved         : []
+RESULT: APPROVED
+Record this fingerprint, the commit and the reason in the development ledger.

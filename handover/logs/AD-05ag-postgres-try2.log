@@ -1,0 +1,10 @@
+.F                                                                       [100%]
+================================== FAILURES ===================================
+_ test_insert_policy_accepts_the_block_of_the_commission_of_the_run_that_produced_the_document _
+tests\test_review_plan_context_policy.py:131: in test_insert_policy_accepts_the_block_of_the_commission_of_the_run_that_produced_the_document
+    assert block and set(block) == set(BLOCK), block
+E   AssertionError: None
+E   assert (None)
+=========================== short test summary info ===========================
+FAILED tests/test_review_plan_context_policy.py::test_insert_policy_accepts_the_block_of_the_commission_of_the_run_that_produced_the_document
+1 failed, 1 passed in 12.21s

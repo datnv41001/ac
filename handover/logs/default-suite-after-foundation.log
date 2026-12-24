@@ -1,0 +1,16 @@
+--- default suite (SQLite) on auto-dev@c9dfe8a, started 09:19:59
+.........ssssssssssssss...................................ss.......s.s.s [  7%]
+.s.ss.ssss....................ssssssssssssssssssss..ss.................. [ 15%]
+s..ssssssssssssssss................s..............s.s.s..s......s..s.s.s [ 23%]
+.ss...s.s.ss.s.s.ssss.s.s.ss....s.....sss...ss.......ss.s..s............ [ 31%]
+.....s.s.sss.s.s.sssssssssssssss................s....s.s.s..s..s...sssss [ 38%]
+.s.s.s.s.s.s.s.s...sss.sss.s...sss...sss.ss.s......s.s.s.........ss..... [ 46%]
+......................sssssssss....s.sss.s...sssssssssssssssssssssssssss [ 54%]
+s.ssss..ss.......s...................sss.sssssss..s.s.s.sssssss....s.... [ 62%]
+........ssssssss.ss.s.ss.s.s.s.ss.s.ss..........s..s..s................. [ 69%]
+.......sssss................ssss..ss.ssss................s...ssssss..... [ 77%]
+........sssssssssssssss....................................ssssss....... [ 85%]
+...............................................ssssss.s.s.ssssssssss.sss [ 93%]
+sssss...........................................s.s.ss..ss.s..s                                       [100%]
+594 passed, 333 skipped, 43 subtests passed in 382.49s (0:06:22)
+exit=0

@@ -1,0 +1,5 @@
+headers at [602]
+1a True | | Bộ mặc định trên SQLite, cây `9fa285f`, lượt 23:51 ngày 13/12/2026 | 1141 thu thập, 715 đạt, 426 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (364,44 s); 
+1b False | 93486ec4bc28
+2a True | | `tests/browser_webhooks.py` trên Chromium 159.0.8154.6, máy chủ cục bộ với cơ sở dữ liệu SQLite dùng một lần, cây `9fa
+2b True | pictures 18 | True | [' độ rộng và hai giao diện, 18 tấm; 240 mẫu']

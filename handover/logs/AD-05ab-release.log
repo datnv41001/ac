@@ -1,0 +1,16 @@
+
+=== Lượt 47 · AD-05: nhóm trường của route ủy quyền tri thức thuộc dòng 3 — `previous_receipt`, `target.campaign_id`, `target.brief_id` có phép thử đối chiếu trong hai phép thử âm mới của tests/test_knowledge_authorize_identifier_scope.py; biên nhận của tenant khác trả 404, target của scope khác trả 409 trước mọi câu tra, đạt trên SQLite và PostgreSQL lab; 7 trường mã của dòng 3 còn chưa đối chiếu
+xác nhận lúc 2026-12-12 17:54:31
+git rev-parse HEAD: c5565f39aca8dbf057946cd54be07b157139dd5f
+backup/HEAD.txt:    c5565f39aca8dbf057946cd54be07b157139dd5f
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds c5565f39aca8dbf057946cd54be07b157139dd5f
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T17:30:05 age=24 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 17:30 đến 17:53: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này). Quét nốt nhóm trường của route ủy quyền tri thức (3 trường ở 1 route): 3 trường có phép thử đối chiếu trong hai phép thử âm mới của `tests/test_knowledge_authorize_identifier_scope.py` (`f88b191`) — `previous_receipt`: biên nhận hàng đợi thật của tenant khác đưa làm giấy trước cho manifest của tenant này thì 404, cùng câu trả lời với một mã không tồn tại ở đâu; `target.campaign_id`, `target.brief_id`: campaign hoặc brief của scope khác đưa làm mục tiêu của manifest gắn campaign thì 409 ngay ở phép so cặp của handler, trước mọi câu tra; ở cả hai phép thử hai lần gửi cùng một mã lệnh đều bị từ chối và mã đó vẫn nhận đúng thân của mình sau đó (200). Kiểm đột biến trên `app/business_knowledge.py`, đã hoàn nguyên sau mỗi lần (7 lần chạy: 3 lần đỏ đúng chỗ, 1 lần còn xanh trên nhánh PostgreSQL, 1 lần đặc tả hỏng, 2 lần lặp nhánh SQLite): gỡ phạm vi ở câu tra `previous_receipt` (`s.get` thành câu tra thẳng theo `id`) thì đỏ trên SQLite (3,27 s; 409 «Prior receipt covers a different operation or snapshot» thay cho 404) và còn xanh trên PostgreSQL (8,95 s: trong cùng một lần chạy chỉ nhánh SQLite đỏ; bảng `knowledge_commands` bật và buộc RLS với chính sách `knowledge_read`, nên câu tra không còn bộ lọc phạm vi vẫn không thấy biên nhận của tenant khác — đọc từ catalog `pg_class` và `pg_policies` của lab, chưa ghi vết ngay câu tra trong lượt này); gỡ phép so cặp `target` (`if expected != supplied` thành `if False`) thì đỏ trên cả hai nhánh (3,39 s trên SQLite, 9,38 s trên lab; 404 thay cho 409: lớp tra `describe` của `app/knowledge_target.py` giữ tiếp). 1 lần chạy với đặc tả hỏng cho đỏ sai chỗ (`s.db.get` thay cho `s.get`: câu gửi mã ngẫu nhiên thành 500 trước khi phép thử tới phép so; đặc tả sửa thành câu tra thẳng kèm `or missing()` rồi chạy lại) và 2 lần lặp nhánh SQLite dưới tên log có đuôi `-pg` vì chưa đặt cờ `AMC_TEST_PG`; các log này giữ lại, không tính là bằng chứng riêng. Không sửa mã sản phẩm. Bộ mặc định trên cây `f88b191`: 1065 thu thập, 681 đạt, 384 bỏ qua, 0 lỗi, 43 subtest đạt (455,56 s); phép thử mới: SQLite 2 đạt (3,27 s), lab 4 đạt (8,95 s)
+nhả khóa lúc 17:54:33 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

@@ -1,0 +1,62 @@
+{
+  "source_sha": "ec7f755467a8da0f54fa2cbe66d3b701762d3c39",
+  "test_sha256": "efdfb42460ed9fa9173472aabee0e4b02e9ed12bcc1cfcac0198a0f803d057d4",
+  "synthetic": true,
+  "browser": "159.0.8154.6",
+  "sessions": [
+    {
+      "width": 1280,
+      "plan_digest": "fe595a02a0d0e11a41e41ca9147809e67b9eede9be6d929f48de13805fab2dbe",
+      "destination": {
+        "kind": "sandbox_landing",
+        "status": "approved",
+        "deliverable_id": "c8e56f97-febe-4ba0-90fd-e5a0e5d882c0",
+        "package_id": "8452c304-31aa-41b6-ba23-9ba9b0fe49fc",
+        "package_digest": "7edcd05e978215c0bcdd6f2f8fb25dbe0d9d8c885ed2dc1d037fe9c060881945",
+        "studio_revision": 4,
+        "file_digest": "63f1152fa328a4e7e637238d2e4a69e8f224d6e3c97e6efca6ea7d3a057f44a9",
+        "download_url": "/api/tenants/5f93d45c-32a3-4070-91f5-b19f2a8df518/deliverables/c8e56f97-febe-4ba0-90fd-e5a0e5d882c0/studio/production/8452c304-31aa-41b6-ba23-9ba9b0fe49fc/files/landing.html"
+      },
+      "file_bytes": 4768,
+      "iframe_html_sha256": "63f1152fa328a4e7e637238d2e4a69e8f224d6e3c97e6efca6ea7d3a057f44a9",
+      "headline": "Tấm gỗ tiêu âm Mộc",
+      "sandbox_event_writes": 0
+    },
+    {
+      "width": 820,
+      "plan_digest": "fe595a02a0d0e11a41e41ca9147809e67b9eede9be6d929f48de13805fab2dbe",
+      "destination": {
+        "kind": "sandbox_landing",
+        "status": "approved",
+        "deliverable_id": "c8e56f97-febe-4ba0-90fd-e5a0e5d882c0",
+        "package_id": "8452c304-31aa-41b6-ba23-9ba9b0fe49fc",
+        "package_digest": "7edcd05e978215c0bcdd6f2f8fb25dbe0d9d8c885ed2dc1d037fe9c060881945",
+        "studio_revision": 4,
+        "file_digest": "63f1152fa328a4e7e637238d2e4a69e8f224d6e3c97e6efca6ea7d3a057f44a9",
+        "download_url": "/api/tenants/5f93d45c-32a3-4070-91f5-b19f2a8df518/deliverables/c8e56f97-febe-4ba0-90fd-e5a0e5d882c0/studio/production/8452c304-31aa-41b6-ba23-9ba9b0fe49fc/files/landing.html"
+      },
+      "file_bytes": 4768,
+      "iframe_html_sha256": "63f1152fa328a4e7e637238d2e4a69e8f224d6e3c97e6efca6ea7d3a057f44a9",
+      "headline": "Tấm gỗ tiêu âm Mộc",
+      "sandbox_event_writes": 0
+    },
+    {
+      "width": 390,
+      "plan_digest": "fe595a02a0d0e11a41e41ca9147809e67b9eede9be6d929f48de13805fab2dbe",
+      "destination": {
+        "kind": "sandbox_landing",
+        "status": "approved",
+        "deliverable_id": "c8e56f97-febe-4ba0-90fd-e5a0e5d882c0",
+        "package_id": "8452c304-31aa-41b6-ba23-9ba9b0fe49fc",
+        "package_digest": "7edcd05e978215c0bcdd6f2f8fb25dbe0d9d8c885ed2dc1d037fe9c060881945",
+        "studio_revision": 4,
+        "file_digest": "63f1152fa328a4e7e637238d2e4a69e8f224d6e3c97e6efca6ea7d3a057f44a9",
+        "download_url": "/api/tenants/5f93d45c-32a3-4070-91f5-b19f2a8df518/deliverables/c8e56f97-febe-4ba0-90fd-e5a0e5d882c0/studio/production/8452c304-31aa-41b6-ba23-9ba9b0fe49fc/files/landing.html"
+      },
+      "file_bytes": 4768,
+      "iframe_html_sha256": "63f1152fa328a4e7e637238d2e4a69e8f224d6e3c97e6efca6ea7d3a057f44a9",
+      "headline": "Tấm gỗ tiêu âm Mộc",
+      "sandbox_event_writes": 0
+    }
+  ]
+}

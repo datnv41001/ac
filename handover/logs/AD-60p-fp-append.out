@@ -1,0 +1,23 @@
+python                     : cpython-3.12.16
+packages equal to pins     : True
+fingerprint                : df7b2b9ccd17f220ee962f665cf6b9a82976999748e9e22904fd68b37c456180
+already recorded           : False
+released manifests         : 10 | contract names: 27
+adapters in this build     : 28 | distinct digests: 14
+recorded digests           : {'cpython-3.12.14': 14, 'cpython-3.12.16': 14}
+reviewed_runtime() now     : False
+frozen paths moved         : []
+RESULT: APPROVABLE
+recorded df7b2b9ccd17f220ee962f665cf6b9a82976999748e9e22904fd68b37c456180 for cpython-3.12.16 with 14 adapter digests
+reason  : Influence line version 7 (AD-60, withdrawal path): a declared outcome is withdrawn by staff with a reason (migrations/influence/007_withdrawal.sql, contract [1..7], route PUT .../outcomes/<id>/withdraw, tests); no released adapter or manifest changed
+python                     : cpython-3.12.16
+packages equal to pins     : True
+fingerprint                : df7b2b9ccd17f220ee962f665cf6b9a82976999748e9e22904fd68b37c456180
+already recorded           : True
+released manifests         : 10 | contract names: 27
+adapters in this build     : 28 | distinct digests: 14
+recorded digests           : {'cpython-3.12.14': 14, 'cpython-3.12.16': 14}
+reviewed_runtime() now     : True
+frozen paths moved         : []
+RESULT: APPROVED
+Record this fingerprint, the commit and the reason in the development ledger.

@@ -1,0 +1,15 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-MAIN-RUNTIME-QUAL\python\python.exe
+rootdir: C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 3 items
+
+tests/test_evidence_statement_scope.py::test_statement_of_no_document_here_cannot_be_resolved[sqlite] PASSED [ 33%]
+tests/test_evidence_statement_scope.py::test_statement_of_no_document_here_cannot_be_resolved[postgres] SKIPPED [ 66%]
+tests/test_evidence_statement_scope.py::test_statement_of_another_tenant_document_cannot_be_resolved_here PASSED [100%]
+
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_evidence_statement_scope.py:24: The content gate lab is SQLite-only: it pins the registry in place of a publisher
+======================== 2 passed, 1 skipped in 17.17s ========================
+pytest exit=0

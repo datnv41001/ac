@@ -1,0 +1,232 @@
+{
+ "runs": 8,
+ "items": [
+  "AD-05",
+  "AD-05",
+  "AD-05",
+  "AD-05",
+  "AD-05",
+  "AD-05",
+  "AD-05",
+  "AD-05"
+ ],
+ "first": "10:27 ngày 2026-12-12",
+ "last": "15:00 ngày 2026-12-12",
+ "minutes": [
+  22,
+  32,
+  33,
+  90,
+  21,
+  17,
+  14,
+  14
+ ],
+ "total": 243,
+ "mean": 30.4,
+ "longest": 90,
+ "over20": 5,
+ "excluded": [],
+ "longest_runs": [
+  90
+ ],
+ "steady_total": 153,
+ "steady_runs": 7,
+ "steady_mean": 21.9,
+ "suite_runs": 7,
+ "suite_seconds": [
+  773.83,
+  604.97,
+  428.44,
+  421.32,
+  434.07,
+  441.03,
+  424.63
+ ],
+ "suite_total": 3528,
+ "suite_min": 421,
+ "suite_max": 774,
+ "not_red_rows": 2,
+ "inventory_rows": 2,
+ "model_zero_runs": 8,
+ "commits": 16,
+ "kinds": {
+  "documents only": 8,
+  "tests and documents": 8
+ },
+ "by": {
+  "docs": [
+   103,
+   21
+  ],
+  "tests": [
+   664,
+   0
+  ]
+ },
+ "tests": {
+  "tests/test_body_identifier_inventory.py": 1,
+  "tests/test_business_desk_identifier_scope.py": 1,
+  "tests/test_clarification_proposal_scope.py": 1,
+  "tests/test_evidence_statement_scope.py": 2,
+  "tests/test_handoff_recipient_scope.py": 1,
+  "tests/test_sandbox_command_scope.py": 1,
+  "tests/test_workspace_brief_scope.py": 1
+ },
+ "test_total": 8,
+ "test_files": 7,
+ "lessons_now": 74,
+ "lessons_then": 64,
+ "previous_total": 106,
+ "ad05_rows": 21,
+ "growth": {
+  "ledger": [
+   125823,
+   152449
+  ],
+  "6": [
+   3962,
+   9117
+  ],
+  "10": [
+   2881,
+   5513
+  ],
+  "11": [
+   4253,
+   9445
+  ],
+  "14": [
+   3916,
+   7541
+  ],
+  "15": [
+   2706,
+   5218
+  ]
+ },
+ "row3": {
+  "routes": 39,
+  "fields": 108,
+  "nested": 23,
+  "old_routes": 28,
+  "old_fields": 54,
+  "new": {
+   "routes": 11,
+   "fields": 25
+  },
+  "studio": {
+   "routes": 5,
+   "fields": 9
+  },
+  "not_applied": {
+   "routes": 1,
+   "fields": 1
+  },
+  "partial": {
+   "routes": 1,
+   "fields": 15
+  },
+  "swept": {
+   "routes": 21,
+   "fields": 58
+  },
+  "swept_known_fields": 32,
+  "unchecked_swept_routes": 8,
+  "unchecked_swept_fields": 26,
+  "unchecked_by_type": 17,
+  "unchecked_by_name_nested": 9,
+  "unchecked_partial_fields": 3,
+  "extra": {
+   "POST …/campaigns/{campaign_id}/engine/plans": [
+    "intake_fields.id"
+   ],
+   "POST …/campaigns/{campaign_id}/sandbox/commands": [
+    "actor_key",
+    "details.schema_id",
+    "lines.allocation_id"
+   ],
+   "POST …/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/clarifications/propose": [
+    "claim",
+    "claims",
+    "guidelines",
+    "kpi",
+    "market",
+    "target.brief_id",
+    "target.campaign_id"
+   ],
+   "POST …/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/manifests": [
+    "claims",
+    "guidelines",
+    "kpi",
+    "market",
+    "target.brief_id",
+    "target.campaign_id"
+   ],
+   "POST …/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/readiness": [
+    "claims",
+    "guidelines",
+    "kpi",
+    "market",
+    "target.brief_id",
+    "target.campaign_id"
+   ],
+   "POST …/clients/{client_id}/brands/{brand_id}/knowledge/authorize": [
+    "previous_receipt",
+    "target.brief_id",
+    "target.campaign_id"
+   ],
+   "POST …/deliverables/{did}/content-evidence/research-instructions": [
+    "qualification_revision"
+   ],
+   "POST …/deliverables/{did}/content-evidence/resolutions": [
+    "qualification_revision"
+   ],
+   "POST …/deliverables/{did}/studio/content-handoff": [
+    "qualification_revision"
+   ]
+  },
+  "unchecked_old_route_fields": 29,
+  "unchecked_total": 54,
+  "unswept": 16
+ },
+ "new_routes": 11,
+ "called_routes": 5,
+ "called_in_tests": 4,
+ "uncalled_routes": [
+  "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/business-workspace/briefs",
+  "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/catalog/items",
+  "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/knowledge/previews",
+  "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/knowledge/revisions",
+  "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/knowledge/revisions/{revision_id}/events",
+  "POST /api/tenants/{tenant_id}/workforce/briefs/{bid}/run"
+ ],
+ "called_tests": 6,
+ "swept_routes": 21,
+ "swept_found_by_search": 16,
+ "swept_missed_by_search": [
+  "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/manifests",
+  "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/readiness",
+  "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/knowledge/authorize",
+  "POST /api/tenants/{tenant_id}/deliverables/{did}/studio/content-handoff",
+  "POST /api/tenants/{tenant_id}/deliverables/{did}/studio/content-handoff/product-guide"
+ ]
+}
+--- cross-read
+POST …/campaigns/{campaign_id}/business-desk/grants | POST calls: 1
+      tests/browser_role_desk.py::test_service_employee_inbox_and_switch | codes [] | lines 1
+POST …/clients/{client_id}/brands/{brand_id}/business-workspace/briefs | POST calls: 0
+POST …/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/clarifications/approve | POST calls: 3
+      tests/test_c3_clarification.py::test_guided_unit_recovery | codes ['404', '409', '422'] | lines 3
+POST …/clients/{client_id}/brands/{brand_id}/catalog/items | POST calls: 0
+POST …/clients/{client_id}/brands/{brand_id}/knowledge/claim-desk/drafts | POST calls: 4
+      tests/test_claim_desk.py::test_exact_source_draft_retry_comparison_transition_and_impact | codes ['404', '409'] | lines 4
+POST …/clients/{client_id}/brands/{brand_id}/knowledge/previews | POST calls: 0
+POST …/clients/{client_id}/brands/{brand_id}/knowledge/revisions | POST calls: 0
+POST …/clients/{client_id}/brands/{brand_id}/knowledge/revisions/{revision_id}/events | POST calls: 0
+POST …/clients/{client_id}/company-objectives | POST calls: 2
+      tests/c3_fixtures.py::<outside a test function> | codes [] | lines 2
+POST …/workforce/briefs/{bid}/run | POST calls: 0
+POST …/workforce/runs/{rid}/storyboard-edition | POST calls: 4
+      tests/test_storyboard_distribution.py::<outside a test function> | codes [] | lines 1
+      tests/test_video_storyboard.py::test_queued_storyboard_and_revised_qa | codes ['404', '409', '412'] | lines 3

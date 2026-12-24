@@ -1,0 +1,5 @@
+--- AD-35 benchmark journey 2026-12-11T21:11:52 cases v2-01,v2-03,v2-05,v2-07,v2-09 runs 1-3 tree 1fee24d uncommitted=0
+.                                                                        [100%]
+1 passed in 300.14s (0:05:00)
+pytest exit=0
+suite end 21:16:55

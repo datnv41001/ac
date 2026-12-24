@@ -1,0 +1,12 @@
+tree c89ec0e uncommitted=1
+.F                                                                       [100%]
+================================== FAILURES ===================================
+_________ test_a_foreign_source_in_a_registry_bound_reply_is_refused __________
+tests\test_registry.py:356: in test_a_foreign_source_in_a_registry_bound_reply_is_refused
+    assert all(point["output"].get("source_ids", ["S1"]) == ["S1"] for point in final["checkpoints"])
+E   assert False
+E    +  where False = all(<generator object test_a_foreign_source_in_a_registry_bound_reply_is_refused.<locals>.<genexpr> at 0x000001ADC849F5A0>)
+=========================== short test summary info ===========================
+FAILED tests/test_registry.py::test_a_foreign_source_in_a_registry_bound_reply_is_refused
+1 failed, 1 passed in 13.68s
+pytest exit=1

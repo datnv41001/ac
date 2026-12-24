@@ -1,0 +1,7 @@
+tree 3f627c5 uncommitted=0
+started 2026-12-13 14:29:54
+SKIPPED [1] tests/test_evidence_statement_scope.py:45: provisional placeholder of a dry run
+SKIPPED [2] tests/test_other_file.py:10: provisional placeholder of a dry run
+SKIPPED [1] tests/test_third_file.py:7: provisional placeholder of a dry run
+pytest exit=1
+ended 2026-12-13 15:17:00

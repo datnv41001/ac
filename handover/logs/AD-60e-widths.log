@@ -1,0 +1,14 @@
+tree 9695402 uncommitted=8 | varchar widths of migrations/influence/005_event_tasks.sql against the models
+varchar columns: 10 in 1 tables
+ok  | influence_event_tasks.id               | width  36 | longest written 36   | uuid
+ok  | influence_event_tasks.tenant_id        | width  36 | longest written 36   | uuid
+ok  | influence_event_tasks.brief_id         | width  36 | longest written 36   | uuid
+ok  | influence_event_tasks.title            | width 160 | longest written 160  | AddTask max_length
+ok  | influence_event_tasks.assignee_id      | width  36 | longest written 36   | uuid
+ok  | influence_event_tasks.status           | width   8 | longest written 4    | status vocabulary
+ok  | influence_event_tasks.done_by          | width  36 | longest written 36   | uuid
+ok  | influence_event_tasks.author_id        | width  36 | longest written 36   | uuid
+ok  | influence_event_tasks.request_key      | width  96 | longest written 96   | AddLine/Reassign/Finish share the key rule of AddTask
+ok  | influence_event_tasks.request_digest   | width  64 | longest written 64   | sha256 hex
+BAD widths: 0
+exit=0

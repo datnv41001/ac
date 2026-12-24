@@ -1,0 +1,22 @@
+tree dd78d98 uncommitted=11
+started 2026-12-14 01:41:02
+..F.F...                                                                 [100%]
+================================== FAILURES ===================================
+_ test_a_client_orders_a_sent_quote_and_a_staff_member_writes_the_statement_of_work_from_the_order[postgres] _
+tests\test_quotes.py:194: in test_a_client_orders_a_sent_quote_and_a_staff_member_writes_the_statement_of_work_from_the_order
+    assert count("request_key", "sow_documents", "order:" + first["id"]) == 1
+E   AssertionError: assert 0 == 1
+E    +  where 0 = count('request_key', 'sow_documents', ('order:' + '7179918c-3d78-4a7c-930e-eb0c19ebd1df'))
+_ test_only_this_tenant_and_this_client_see_change_send_or_order_a_quote[postgres] _
+tests\test_quotes.py:277: in test_only_this_tenant_and_this_client_see_change_send_or_order_a_quote
+    assert (state_of(mine["id"]), count("quote_id", "orders", mine["id"]), count("quote_id", "quote_lines", mine["id"])) == ("sent", 0, 2)
+E   AssertionError: assert (None, 0, 0) == ('sent', 0, 2)
+E     
+E     At index 0 diff: None != 'sent'
+E     Use -v to get more diff
+=========================== short test summary info ===========================
+FAILED tests/test_quotes.py::test_a_client_orders_a_sent_quote_and_a_staff_member_writes_the_statement_of_work_from_the_order[postgres]
+FAILED tests/test_quotes.py::test_only_this_tenant_and_this_client_see_change_send_or_order_a_quote[postgres]
+2 failed, 6 passed in 15.66s
+pytest exit=1
+ended 2026-12-14 01:41:20

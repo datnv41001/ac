@@ -1,0 +1,2 @@
+resolution with a foreign mandate, scope filter and approver check removed -> 409 {"detail":"Revision lacks current approved authority"}
+decisions recorded afterwards -> 0

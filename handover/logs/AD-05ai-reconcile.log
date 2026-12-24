@@ -1,0 +1,6 @@
+operations 6 | by status {'no_identifier_in_body': 3, 'covered_by_existing_test': 1, 'open': 2}
+open fields ['visit_id', 'distribution.distribution_id', 'distribution.landing_did', 'distribution.landing_pid']
+fake model: tests/test_workforce.py line 50 | calls a server: False
+run AD-05ai-existing-sqlite.log | 4 passed, 3 skipped in 47.52s
+run AD-05ai-existing-lab.log | 2 passed in 70.21s (0:01:10)
+run AD-05ai-existing-production-lab.log | 2 failed, 5 passed in 89.29s (0:01:29)

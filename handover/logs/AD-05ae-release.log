@@ -1,0 +1,16 @@
+
+=== Lượt 50 · AD-05: review quản trị tám lượt lần thứ sáu (các lượt 42–49: 197,5 phút theo giờ khóa thật, 15 phép thử âm mới trong 7 tệp, 38 trường mã của dòng 3 được đối chiếu thêm, 13 lý do, 3 còn mở, không lỗi nào lộ ra); từ lượt 51 làm trước ba phần nhẹ của ma trận, mỗi phép thử một đột biến hẹp, ghi chép ngắn lại; không có phép thử mới
+xác nhận lúc 2026-12-12 19:41:25
+git rev-parse HEAD: bef2fe5183a1a79013d593102cbab1489844ec51
+backup/HEAD.txt:    bef2fe5183a1a79013d593102cbab1489844ec51
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds bef2fe5183a1a79013d593102cbab1489844ec51
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T19:20:03 age=21 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 19:20 đến 19:40: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này). Review quản trị tám lượt (lần thứ 6) ở đầu lượt: tám lượt 42 đến 49 dùng 197,5 phút theo giờ khóa thật; 15 phép thử âm mới trong 7 tệp; 38 trường mã của dòng 3 được đối chiếu thêm, 13 trường có lý do, 3 trường còn mở; không lỗi nào lộ ra; không commit nào chạm mã sản phẩm. Kết luận và cách làm mới ở lưu trữ phần A (review lần thứ 6) và phần B. Sửa bằng chứng: `kind` của 4 trường trong bảng xếp loại 29 trường. Không có phép thử mới, không chạy bộ mặc định vì không đổi tệp dưới `tests/` hay `app/`. Bộ mặc định giữ số của lượt 19:05 ngày 12/12/2026: 1070 thu thập, 683 đạt, 387 bỏ qua, 0 lỗi, 43 subtest đạt (474,26 s) trên cây `c6b89d3`
+nhả khóa lúc 19:41:27 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

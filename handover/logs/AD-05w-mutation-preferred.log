@@ -1,0 +1,41 @@
+Fs.s.s.s                                                                 [100%]
+================================== FAILURES ===================================
+________ test_event_cannot_prefer_a_revision_of_another_scope[sqlite] _________
+
+api = <starlette.testclient.TestClient object at 0x00000217A517F380>
+
+    def test_event_cannot_prefer_a_revision_of_another_scope(api):
+        owner = account(api, "PreferenceOwner")
+        mine, other_client = scope(api, owner, "Preference own client"), scope(api, owner, "Preference other client")
+        outsider = account(api, "PreferenceOutsider")
+        other_tenant = scope(api, outsider, "Preference other tenant")
+    
+        def policies(path, actor):
+            product = revision(api, actor, path, "ceramic", "product", {"name": "Tile", "sku": "T"})
+            market = revision(api, actor, path, "vn", "market", {"name": "Vietnam", "locales": ["vi-VN"]})
+            place = dict(product=product["id"], market=market["id"], locale="vi-VN", channel="web", region="HN")
+            return [revision(api, actor, path, name, "policy", {"placement": place, "warranty": "12 months"}) for name in ("standard", "extended")]
+    
+        def retire(**changes):
+            return call(api, owner, mine, f"/revisions/{first['id']}/events", state="superseded", expected_digest=first["digest"], expected_sequence=1, reason="Replaced by the extended terms", **changes)
+    
+        def history():
+            return api.get(mine + "/revisions/" + first["id"] + "/events", headers=owner["headers"]).json()
+    
+        first, second = policies(mine, owner)
+        foreign = [policies(other_client, owner)[0], policies(other_tenant, outsider)[0]]
+        before = history()
+        for preferred in foreign:
+            key = uuid4().hex
+            refused = retire(key=key, preferred_revision=preferred["id"])
+>           assert (refused.status_code, retire(key=key, preferred_revision=preferred["id"]).status_code) == (404, 404), refused.text
+E           AssertionError: {"detail":"Preferred authority must cover the same placement and order conditions"}
+E           assert (409, 409) == (404, 404)
+E             
+E             At index 0 diff: 409 != 404
+E             Use -v to get more diff
+
+tests\test_knowledge_identifier_scope.py:58: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_knowledge_identifier_scope.py::test_event_cannot_prefer_a_revision_of_another_scope[sqlite]
+1 failed, 3 passed, 4 skipped in 6.68s

@@ -1,0 +1,42 @@
+tree c0a29bb uncommitted=8 (module draft, uncommitted)
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\util\langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\orm\session.py:4456: in _flush
+    flush_context.execute()
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py:465: in execute
+    rec.execute(self)
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py:641: in execute
+    util.preloaded.orm_persistence.save_obj(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\orm\persistence.py:86: in save_obj
+    _emit_update_statements(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\orm\persistence.py:913: in _emit_update_statements
+    c = connection.execute(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:1464: in execute
+    return meth(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\sql\elements.py:526: in _execute_on_connection
+    return connection._execute_clauseelement(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:1686: in _execute_clauseelement
+    ret = self._execute_context(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:1891: in _execute_context
+    return self._exec_single_context(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:2019: in _exec_single_context
+    self._handle_dbapi_exception(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:2381: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:2000: in _exec_single_context
+    self.dialect.do_execute(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\default.py:964: in do_execute
+    cursor.execute(statement, parameters)
+E   sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) An endpoint is fixed once created; revoke it and create another
+E   [SQL: UPDATE webhook_endpoints SET revoked_at=?, revoked_by=? WHERE webhook_endpoints.id = ?]
+E   [parameters: ('2026-12-13 15:56:30.238459', 'a9d0b574-01a1-43c5-b32a-df87469c55f5', '429b7cc1-9b9d-45ce-a583-40b6c9251517')]
+E   (Background on this error at: https://sqlalche.me/e/20/gkpj)
+=========================== short test summary info ===========================
+FAILED tests/test_webhooks.py::test_a_signed_webhook_is_recorded_once_and_a_replay_or_a_failure_duplicates_nothing[sqlite]
+FAILED tests/test_webhooks.py::test_only_the_owner_of_the_tenant_manages_endpoints_and_only_staff_read_them[sqlite]
+FAILED tests/test_webhooks.py::test_every_staff_write_leaves_one_audit_event_without_the_secret[sqlite]
+FAILED tests/test_webhooks.py::test_raw_sql_records_an_event_only_as_the_signed_receiver_and_one_effect_per_event[sqlite]
+4 failed, 5 skipped in 7.06s
+pytest exit=1

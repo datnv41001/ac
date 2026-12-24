@@ -1,0 +1,14 @@
+tree 9695402 uncommitted=8 | SQLite, AMC_TEST_PG unset, third run (name of the message list), started 16:35:41
+.s.s.s.s.s.s.s.s.s.s.s.s.s.s.s.sFss.s.s.ss.                              [100%]
+================================== FAILURES ===================================
+_ test_rival_writes_reach_every_refusal_of_the_event_task_paths_and_the_sqlite_guards_hold[sqlite] _
+tests\test_influence_execution.py:1698: in test_rival_writes_reach_every_refusal_of_the_event_task_paths_and_the_sqlite_guards_hold
+    assert not run((line.format(status="todo", version=1), fresh())), messages[-1:]
+E   AssertionError: ['no such column: todo']
+E   assert not True
+E    +  where True = <function test_rival_writes_reach_every_refusal_of_the_event_task_paths_and_the_sqlite_guards_hold.<locals>.run at 0x0000020077273560>(("INSERT INTO influence_event_tasks (id, tenant_id, brief_id, title, assignee_id, deadline, status, author_id, version...db8-a498-a6d8e670397b', 'b': '18116199-b5e4-4740-9cda-aecbba3153c5', 'a': 'a53609a0-79e6-4daf-8df0-bda7c8bf7f4a', ...}))
+=========================== short test summary info ===========================
+FAILED tests/test_influence_execution.py::test_rival_writes_reach_every_refusal_of_the_event_task_paths_and_the_sqlite_guards_hold[sqlite]
+1 failed, 20 passed, 22 skipped in 58.14s
+pytest exit=1
+ended 16:36:46

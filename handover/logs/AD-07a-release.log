@@ -1,0 +1,16 @@
+
+=== Lượt định kỳ AD-07a: review quản trị tám lượt lần thứ 8 và mở AD-07 (AGY-03 Commercial trong sandbox): dữ liệu và API của module có phép thử đạt trên SQLite và PostgreSQL lab, route lập SOW ghim vào bảng kiểm kê mã định danh; AD-07 giữ IN_PROGRESS, lượt 67 làm giao diện rồi rà sáu tiêu chí và đóng
+xác nhận lúc 2026-12-13 09:22:09
+git rev-parse HEAD: 77d87e056027149ec42f2637eb44b6cd99ac552b
+backup/HEAD.txt:    77d87e056027149ec42f2637eb44b6cd99ac552b
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 77d87e056027149ec42f2637eb44b6cd99ac552b
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-07 started=2026-12-13T08:35:05 age=47 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-13, 08:35 đến 09:19: `AD-07` (IN_PROGRESS), không gọi mô hình. Review 8 lần thứ 8 ở đầu lượt (mười câu ở lưu trữ phần A; cách làm mới cho ba module còn lại), rồi mở AD-07 bằng phiếu 15 trường (`434c5b9`) trước khi viết mã; thêm module thương mại AGY-03 trong sandbox (`d75599b`): 3 bảng có 7 chính sách dòng trong một dòng migration riêng, 5 thao tác API, một sự kiện audit cho mỗi thao tác ghi của nhân viên, cổng khởi động, phép thử. Bộ mặc định lần đầu trên cây `d75599b` đỏ một phép thử: bảng kiểm kê mã định danh trong thân yêu cầu chưa có route lập SOW; ghim route và thêm phép quét hai chiều (`060b128`), chạy lại đạt. Công cụ migrate của lab đạt sau khi fingerprint runtime được ghi. Bộ mặc định trên cây `060b128`: 1115 thu thập, 703 đạt, 412 bỏ qua, 0 lỗi, 43 subtest đạt (363,37 s); lần chạy đầu trên cây `d75599b` đỏ 1 phép thử (701 đạt, 411 bỏ qua): bảng kiểm kê mã định danh trong thân yêu cầu chưa có route lập SOW, ghim ở `060b128`; hai tệp `tests/test_commercial.py` và `tests/test_support_desk.py` trên PostgreSQL lab: 18 đạt (32,34 s); cùng phép thử audit với ghi audit tắt trong bộ nhớ: 1 lỗi, 1 bỏ qua (phép thử phát hiện sự kiện bị thiếu)
+nhả khóa lúc 09:22:10 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

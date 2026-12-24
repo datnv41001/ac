@@ -1,0 +1,16 @@
+tree b2528be uncommitted=1
+started 2026-12-14 00:09:51
+F.                                                                       [100%]
+================================== FAILURES ===================================
+_ test_the_owner_reads_the_secret_once_reads_the_events_and_revokes_from_the_keyboard[sqlite] _
+tests\browser_webhooks.py:183: in test_the_owner_reads_the_secret_once_reads_the_events_and_revokes_from_the_keyboard
+    assert events.locator("h4").all_inner_texts() == KINDS
+E   AssertionError: assert ['Hóa đơn · s...· sandbox-ad'] == ['Hóa đơn · s...· sandbox-ad']
+E     
+E     At index 1 diff: 'Đăng bài · sandbox-ad' != 'Thư · sandbox-ad'
+E     Use -v to get more diff
+=========================== short test summary info ===========================
+FAILED tests/browser_webhooks.py::test_the_owner_reads_the_secret_once_reads_the_events_and_revokes_from_the_keyboard[sqlite]
+1 failed, 1 passed in 8.97s
+pytest exit=1
+ended 2026-12-14 00:10:03

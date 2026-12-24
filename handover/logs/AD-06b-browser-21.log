@@ -1,0 +1,13 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_____ test_reporter_and_owner_close_an_incident_through_the_page[sqlite] ______
+tests\browser_support_desk.py:168: in test_reporter_and_owner_close_an_incident_through_the_page
+    audit(worker, card, "resolved", HISTORY)
+tests\browser_support_desk.py:85: in audit
+    settled(page, stage)
+tests\browser_support_desk.py:67: in settled
+    raise AssertionError(f"{stage} {page.viewport_size}: animations left in the document: {left}") from None
+E   AssertionError: resolved {'width': 820, 'height': 1000}: animations left in the document: [{'name': 'color', 'state': 'finished', 'target': 'FORM#support-form.', 'time': '0.01'}, {'name': 'color', 'state': 'finished', 'target': 'LABEL#.', 'time': '0.01'}, {'name': 'color', 'state': 'finished', 'target': 'LABEL#.', 'time': '0.01'}, {'name': 'color', 'state': 'finished', 'target': 'LABEL#.', 'time': '0.01'}, {'name': 'color', 'state': 'finished', 'target': 'OPTION#.', 'time': '0.01'}, {'name': 'color', 'state': 'finished', 'target': 'OPTION#.', 'time': '0.01'}, {'name': 'color', 'state': 'finished', 'target': 'OPTION#.', 'time': '0.01'}, {'name': 'color', 'state': 'finished', 'target': 'OPTION#.', 'time': '0.01'}, {'name': 'color', 'state': 'finished', 'target': 'OPTION#.', 'time': '0.01'}, {'name': 'color', 'state': 'finished', 'target': 'OPTION#.', 'time': '0.01'}, {'name': 'color', 'state': 'finished', 'target': 'OPTION#.', 'time': '0.01'}, {'name': 'color', 'state': 'finished', 'target': 'LABEL#.', 'time': '0.01'}, {'name': 'color', 'state': 'finished', 'target': 'OPTION#.', 'time': '0.01'}, {'name': 'color', 'state': 'finished', 'target': 'OPTION#.', 'time': '0.01'}, {'name': 'color', 'state': 'finished', 'target': 'OPTION#.', 'time': '0.01'}, {'name': 'color', 'state': 'finished', 'target': 'LABEL#.', 'time': '0.01'}, {'name': 'color', 'state': 'finished', 'target': 'OPTION#.', 'time': '0.01'}, {'name': 'color', 'state': 'finished', 'target': 'OPTION#.', 'time': '0.01'}, {'name': 'color', 'state': 'finished', 'target': 'OPTION#.', 'time': '0.01'}, {'name': 'color', 'state': 'finished', 'target': 'OL#.', 'time': '0.01'}, {'name': 'color', 'state': 'finished', 'target': 'LI#.', 'time': '0.01'}]
+=========================== short test summary info ===========================
+FAILED tests/browser_support_desk.py::test_reporter_and_owner_close_an_incident_through_the_page[sqlite]
+1 failed in 15.28s

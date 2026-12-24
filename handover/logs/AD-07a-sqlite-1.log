@@ -1,0 +1,234 @@
+tree 434c5b9 uncommitted=8
+FEsEsEss                                                                 [100%]
+=================================== ERRORS ====================================
+_ ERROR at setup of test_a_price_or_scope_change_forces_a_new_signoff_of_the_current_revision[sqlite] _
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:2000: in _exec_single_context
+    self.dialect.do_execute(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\default.py:964: in do_execute
+    cursor.execute(statement, parameters)
+E   sqlite3.OperationalError: no such function: btrim
+
+The above exception was the direct cause of the following exception:
+tests\agency_fixtures.py:20: in api
+    yield request.getfixturevalue("client")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\conftest.py:19: in client
+    Base.metadata.create_all(engine)
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\sql\schema.py:5931: in create_all
+    bind._run_ddl_visitor(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:3286: in _run_ddl_visitor
+    conn._run_ddl_visitor(visitorcallable, element, **kwargs)
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:2485: in _run_ddl_visitor
+    ).traverse_single(element)
+      ^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\sql\visitors.py:661: in traverse_single
+    return meth(obj, **kw)
+           ^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\sql\ddl.py:985: in visit_metadata
+    self.traverse_single(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\sql\visitors.py:661: in traverse_single
+    return meth(obj, **kw)
+           ^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\sql\ddl.py:1023: in visit_table
+    )._invoke_with(self.connection)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\sql\ddl.py:322: in _invoke_with
+    return bind.execute(self)
+           ^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:1464: in execute
+    return meth(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\sql\ddl.py:188: in _execute_on_connection
+    return connection._execute_ddl(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:1575: in _execute_ddl
+    ret = self._execute_context(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:1891: in _execute_context
+    return self._exec_single_context(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:2019: in _exec_single_context
+    self._handle_dbapi_exception(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:2381: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:2000: in _exec_single_context
+    self.dialect.do_execute(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\default.py:964: in do_execute
+    cursor.execute(statement, parameters)
+E   sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such function: btrim
+E   [SQL: 
+E   CREATE TABLE sow_documents (
+E   	id VARCHAR(36) NOT NULL, 
+E   	tenant_id VARCHAR(36) NOT NULL, 
+E   	client_id VARCHAR(36) NOT NULL, 
+E   	title VARCHAR(160) NOT NULL, 
+E   	current_revision INTEGER NOT NULL, 
+E   	author_id VARCHAR(36) NOT NULL, 
+E   	request_key VARCHAR(96) NOT NULL, 
+E   	request_digest VARCHAR(64) NOT NULL, 
+E   	created_at DATETIME NOT NULL, 
+E   	PRIMARY KEY (id), 
+E   	UNIQUE (tenant_id, id), 
+E   	FOREIGN KEY(tenant_id, client_id) REFERENCES clients (tenant_id, id), 
+E   	UNIQUE (tenant_id, author_id, request_key), 
+E   	CONSTRAINT sow_documents_revision CHECK (current_revision > 0), 
+E   	CONSTRAINT sow_documents_title CHECK (length(btrim(title)) > 0)
+E   )
+E   
+E   ]
+E   (Background on this error at: https://sqlalche.me/e/20/e3q8)
+_ ERROR at setup of test_only_this_tenant_and_this_client_see_change_or_sign_a_statement_of_work[sqlite] _
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:2000: in _exec_single_context
+    self.dialect.do_execute(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\default.py:964: in do_execute
+    cursor.execute(statement, parameters)
+E   sqlite3.OperationalError: no such function: btrim
+
+The above exception was the direct cause of the following exception:
+tests\agency_fixtures.py:20: in api
+    yield request.getfixturevalue("client")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\conftest.py:19: in client
+    Base.metadata.create_all(engine)
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\sql\schema.py:5931: in create_all
+    bind._run_ddl_visitor(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:3286: in _run_ddl_visitor
+    conn._run_ddl_visitor(visitorcallable, element, **kwargs)
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:2485: in _run_ddl_visitor
+    ).traverse_single(element)
+      ^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\sql\visitors.py:661: in traverse_single
+    return meth(obj, **kw)
+           ^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\sql\ddl.py:985: in visit_metadata
+    self.traverse_single(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\sql\visitors.py:661: in traverse_single
+    return meth(obj, **kw)
+           ^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\sql\ddl.py:1023: in visit_table
+    )._invoke_with(self.connection)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\sql\ddl.py:322: in _invoke_with
+    return bind.execute(self)
+           ^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:1464: in execute
+    return meth(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\sql\ddl.py:188: in _execute_on_connection
+    return connection._execute_ddl(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:1575: in _execute_ddl
+    ret = self._execute_context(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:1891: in _execute_context
+    return self._exec_single_context(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:2019: in _exec_single_context
+    self._handle_dbapi_exception(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:2381: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:2000: in _exec_single_context
+    self.dialect.do_execute(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\default.py:964: in do_execute
+    cursor.execute(statement, parameters)
+E   sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such function: btrim
+E   [SQL: 
+E   CREATE TABLE sow_documents (
+E   	id VARCHAR(36) NOT NULL, 
+E   	tenant_id VARCHAR(36) NOT NULL, 
+E   	client_id VARCHAR(36) NOT NULL, 
+E   	title VARCHAR(160) NOT NULL, 
+E   	current_revision INTEGER NOT NULL, 
+E   	author_id VARCHAR(36) NOT NULL, 
+E   	request_key VARCHAR(96) NOT NULL, 
+E   	request_digest VARCHAR(64) NOT NULL, 
+E   	created_at DATETIME NOT NULL, 
+E   	PRIMARY KEY (id), 
+E   	UNIQUE (tenant_id, id), 
+E   	FOREIGN KEY(tenant_id, client_id) REFERENCES clients (tenant_id, id), 
+E   	UNIQUE (tenant_id, author_id, request_key), 
+E   	CONSTRAINT sow_documents_revision CHECK (current_revision > 0), 
+E   	CONSTRAINT sow_documents_title CHECK (length(btrim(title)) > 0)
+E   )
+E   
+E   ]
+E   (Background on this error at: https://sqlalche.me/e/20/e3q8)
+_ ERROR at setup of test_every_staff_write_leaves_one_audit_event_and_a_client_signoff_leaves_none[sqlite] _
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:2000: in _exec_single_context
+    self.dialect.do_execute(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\default.py:964: in do_execute
+    cursor.execute(statement, parameters)
+E   sqlite3.OperationalError: no such function: btrim
+
+The above exception was the direct cause of the following exception:
+tests\agency_fixtures.py:20: in api
+    yield request.getfixturevalue("client")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\conftest.py:19: in client
+    Base.metadata.create_all(engine)
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\sql\schema.py:5931: in create_all
+    bind._run_ddl_visitor(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:3286: in _run_ddl_visitor
+    conn._run_ddl_visitor(visitorcallable, element, **kwargs)
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:2485: in _run_ddl_visitor
+    ).traverse_single(element)
+      ^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\sql\visitors.py:661: in traverse_single
+    return meth(obj, **kw)
+           ^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\sql\ddl.py:985: in visit_metadata
+    self.traverse_single(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\sql\visitors.py:661: in traverse_single
+    return meth(obj, **kw)
+           ^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\sql\ddl.py:1023: in visit_table
+    )._invoke_with(self.connection)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\sql\ddl.py:322: in _invoke_with
+    return bind.execute(self)
+           ^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:1464: in execute
+    return meth(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\sql\ddl.py:188: in _execute_on_connection
+    return connection._execute_ddl(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:1575: in _execute_ddl
+    ret = self._execute_context(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:1891: in _execute_context
+    return self._exec_single_context(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:2019: in _exec_single_context
+    self._handle_dbapi_exception(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:2381: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:2000: in _exec_single_context
+    self.dialect.do_execute(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\default.py:964: in do_execute
+    cursor.execute(statement, parameters)
+E   sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such function: btrim
+E   [SQL: 
+E   CREATE TABLE sow_documents (
+E   	id VARCHAR(36) NOT NULL, 
+E   	tenant_id VARCHAR(36) NOT NULL, 
+E   	client_id VARCHAR(36) NOT NULL, 
+E   	title VARCHAR(160) NOT NULL, 
+E   	current_revision INTEGER NOT NULL, 
+E   	author_id VARCHAR(36) NOT NULL, 
+E   	request_key VARCHAR(96) NOT NULL, 
+E   	request_digest VARCHAR(64) NOT NULL, 
+E   	created_at DATETIME NOT NULL, 
+E   	PRIMARY KEY (id), 
+E   	UNIQUE (tenant_id, id), 
+E   	FOREIGN KEY(tenant_id, client_id) REFERENCES clients (tenant_id, id), 
+E   	UNIQUE (tenant_id, author_id, request_key), 
+E   	CONSTRAINT sow_documents_revision CHECK (current_revision > 0), 
+E   	CONSTRAINT sow_documents_title CHECK (length(btrim(title)) > 0)
+E   )
+E   
+E   ]
+E   (Background on this error at: https://sqlalche.me/e/20/e3q8)
+================================== FAILURES ===================================
+__________ test_money_and_digest_are_written_the_same_way_every_time __________
+tests\test_commercial.py:65: in test_money_and_digest_are_written_the_same_way_every_time
+    assert (minor_units(Decimal("12000000")), minor_units(Decimal("0.03")), minor_units(Decimal("999.99")), shown(12000000), shown(3), shown(0)) == (
+E   AssertionError: assert (1200000000, ...0.03', '0.00') == (1200000000, ...0.03', '0.00')
+E     
+E     At index 3 diff: '120000.00' != '12000000.00'
+E     Use -v to get more diff
+=========================== short test summary info ===========================
+FAILED tests/test_commercial.py::test_money_and_digest_are_written_the_same_way_every_time
+ERROR tests/test_commercial.py::test_a_price_or_scope_change_forces_a_new_signoff_of_the_current_revision[sqlite]
+ERROR tests/test_commercial.py::test_only_this_tenant_and_this_client_see_change_or_sign_a_statement_of_work[sqlite]
+ERROR tests/test_commercial.py::test_every_staff_write_leaves_one_audit_event_and_a_client_signoff_leaves_none[sqlite]
+1 failed, 4 skipped, 3 errors in 0.68s
+pytest exit=1

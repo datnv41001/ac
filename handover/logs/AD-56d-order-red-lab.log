@@ -1,0 +1,26 @@
+tree b2528be uncommitted=3
+started 2026-12-14 00:15:22
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_ test_two_deliveries_with_the_same_clock_value_keep_their_order_of_arrival[sqlite] _
+tests\test_webhooks.py:167: in test_two_deliveries_with_the_same_clock_value_keep_their_order_of_arrival
+    assert [item["id"] for item in events] == ["b" * 32, "a" * 32], events
+E   AssertionError: [{'id': 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 'endpoint_id': '5f0eb31c-8000-4f79-9a87-e4b7ceb30056', 'provider': 'sandbo...-8000-4f79-9a87-e4b7ceb30056', 'provider': 'sandbox-ad', 'provider_event_id': '1765cd36fd7d463b990710fa646e31df', ...}]
+E   assert ['aaaaaaaaaaa...bbbbbbbbbbbb'] == ['bbbbbbbbbbb...aaaaaaaaaaaa']
+E     
+E     At index 0 diff: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' != 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'
+E     Use -v to get more diff
+_ test_two_deliveries_with_the_same_clock_value_keep_their_order_of_arrival[postgres] _
+tests\test_webhooks.py:167: in test_two_deliveries_with_the_same_clock_value_keep_their_order_of_arrival
+    assert [item["id"] for item in events] == ["b" * 32, "a" * 32], events
+E   AssertionError: [{'id': 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 'endpoint_id': 'ac56ab2c-78d4-4a27-b0f0-a96e26c7d773', 'provider': 'sandbo...-78d4-4a27-b0f0-a96e26c7d773', 'provider': 'sandbox-ad', 'provider_event_id': 'c29709c40131483d8d2a11941f8f1dca', ...}]
+E   assert ['aaaaaaaaaaa...bbbbbbbbbbbb'] == ['bbbbbbbbbbb...aaaaaaaaaaaa']
+E     
+E     At index 0 diff: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' != 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'
+E     Use -v to get more diff
+=========================== short test summary info ===========================
+FAILED tests/test_webhooks.py::test_two_deliveries_with_the_same_clock_value_keep_their_order_of_arrival[sqlite]
+FAILED tests/test_webhooks.py::test_two_deliveries_with_the_same_clock_value_keep_their_order_of_arrival[postgres]
+2 failed in 3.95s
+pytest exit=1
+ended 2026-12-14 00:15:29

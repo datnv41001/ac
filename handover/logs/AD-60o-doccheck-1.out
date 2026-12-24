@@ -1,0 +1,50 @@
+NAMES: RESULT: 196 of 226 names found
+  MISSING | influence_briefs.status | MISSING
+  MISSING | influence_prospects.status | MISSING
+  MISSING | influence_agreements.contract | MISSING
+  MISSING | influence_event_tasks.status | MISSING
+  MISSING | influence_outcomes.status | MISSING
+  MISSING | POST /{brief_id}/items | MISSING
+  MISSING | POST /{brief_id}/items/{item_id}/revisions | MISSING
+  MISSING | POST /{brief_id}/items/{item_id}/approvals | MISSING
+  MISSING | POST /prospects | MISSING
+  MISSING | PUT /prospects/{prospect_id} | MISSING
+  MISSING | PUT /prospects/{prospect_id}/status | MISSING
+  MISSING | POST /prospects/{prospect_id}/decisions | MISSING
+  MISSING | PUT /prospects/{prospect_id}/outcome | MISSING
+  MISSING | POST /drafts | MISSING
+  MISSING | GET /drafts/{draft_id} | MISSING
+  MISSING | POST /drafts/{draft_id}/revisions | MISSING
+  MISSING | POST /drafts/{draft_id}/scope-checks | MISSING
+  MISSING | PUT /drafts/{draft_id}/checked | MISSING
+  MISSING | POST /agreements | MISSING
+  MISSING | GET /agreements/{agreement_id} | MISSING
+  MISSING | POST /agreements/{agreement_id}/revisions | MISSING
+  MISSING | POST /agreements/{agreement_id}/approvals | MISSING
+  MISSING | PUT /agreements/{agreement_id}/contract | MISSING
+  MISSING | GET /tasks/{task_id} | MISSING
+  MISSING | PUT /tasks/{task_id}/assignee | MISSING
+  MISSING | PUT /tasks/{task_id}/done | MISSING
+  MISSING | POST /outcomes | MISSING
+  MISSING | GET /outcomes/summary | MISSING
+  MISSING | GET /outcomes/{outcome_id} | MISSING
+  MISSING | PUT /outcomes/{outcome_id}/receipt | MISSING
+FAIL | 14 tables, all with ROW LEVEL SECURITY and FORCE | tables 15 rls 14 force 14
+ok   | 35 policies, 23 triggers in the six migrations | policies 35 triggers 23
+ok   | no DELETE grant in the line | delete grants 0
+ok   | 7 + 29 routes | routes 36
+ok   | 26 API test functions and 6 Chromium journeys | tests 26 journeys 6
+ok   | wanted = 'nobody' appears in the line's triggers | 
+ok   | migrations/apply.py names the influence line | 
+ok   | the page computes a digest with crypto.subtle and names the panel «Pha thực thi» | 
+ok   | five block headings of the execution panel are asserted by the journey file | 
+ok   | 84 pictures and 5 observation files of the last run | 84 png
+ok   | last run: min ratio 6.923, steps 94 to 218 ms | min ratio 6.923 steps [94, 109, 109, 109, 109, 109, 110, 110, 125, 125, 125, 125, 125, 140, 141, 156, 218]
+ok   | floor at the head of the floor row: 0a26104 1234/759/475/43 | trên cây sạch `0a26104` (giao diện phần năm của AD-60: `app/static/influence-desk.js`, `ap
+ok   | the fingerprint of the registry lock is in the document | 
+ok   | cited in the document: 1234 collected, 759 passed, 475 skipped, 43 subtests
+ok   | cited in the document: 18/18, 26/26, 34/34, 42/42 và 50/50
+ok   | cited in the document: phần một 5/5, phần hai 6/6, phần ba 6/6, phần bốn 5/5, phần năm 4/4
+ok   | cited in the document: 27, 21, 23, 10 và 13 cột
+doc lines: 103 | headings: ['## Hành trình và trạng thái', '## Lưu trữ và nâng cấp', '## API, giao diện và ma trận quyền', '## Mô hình đe dọa và ranh giới vận hành', '## Nghiệm thu và bằng chứng']
+RESULT: names 196/226; statement checks 16 ok, 1 failed

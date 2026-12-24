@@ -1,0 +1,8 @@
+criteria rows: 21 | cells per row: [5] | table rows without closing pipe: 0
+backticked paths checked: 90 | missing: []
+AD-34 design document: OK
+{'có': 4, 'có một phần': 14, 'chưa có': 3}
+OK   «có» 4 tiêu chí (5, 19, 20, 21)
+OK   «có một phần» 14 tiêu chí (1, 2, 3, 4, 6, 7, 8, 10, 12, 13, 15, 16, 17, 18)
+OK   «chưa có» 3 tiêu chí (9, 11, 14)
+status summary matches the table

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r107.py", line 340, in <module>
+    assert LASTSEG.startswith(f"Lượt {values[0]} ("), LASTSEG
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: lưu trữ phần B, yêu cầu ở trường 8 trước mã), giao diện phần năm (đo lường) của AD-60 (`0a26104`): hành trình đỏ trên trang cũ rồi năm hành trình 5 đạt, hành trình brief 1 đạt, bộ mặc định 1234 thu thập (759 đạt, 475 bỏ qua), sàn không đổi số

@@ -1,0 +1,52 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+________ test_unreviewed_strategy_document_stays_with_staff[postgres] _________
+
+api = <httpx.Client object at 0x0000026412AC6030>
+
+    @pytest.mark.skipif(not os.getenv("AMC_LOCAL_MODEL_URL"), reason="needs the pinned local model at AMC_LOCAL_MODEL_URL")
+    @pytest.mark.parametrize("api", ["postgres"], indirect=True)
+    def test_unreviewed_strategy_document_stays_with_staff(api):
+        url, model = model_facts()
+        owner, author, recipient = [account(api, name) for name in ("MocStudio", "BienTap", "NguoiGiao")]
+        base = "/api/tenants/" + owner["tenant"]
+        client_row, brand = studio(api, base, owner, author, recipient, "Nội thất Mộc")
+        hanoi, hand_made = campaign_with_waiting_document(api, base, owner, author, brand, recipient, "Phòng thu Hà Nội")
+        _, same_title = campaign_with_waiting_document(api, base, owner, author, brand, recipient, "Phòng họp Đà Nẵng")
+        release = json.loads((ROOT / "catalog" / "research-strategy-v3.json").read_text(encoding="utf-8"))
+        accepted(api.put(base + "/operations/budget", headers=owner["headers"], json={"capacity": 2, "ceiling": 100_000, "enabled": True}))
+        accepted(api.put(base + "/workforce/registry/" + hanoi["id"], headers=owner["headers"], json={"action": "activate", "workflow": c3_assets.RESEARCH, "skills": release["required"]}))
+        active, approval, pending = setup_approved_plan(api, base, owner, recipient, client_row["id"], brand["id"], hanoi)
+        folder = Path(os.environ["AMC_STRATEGY_QA_EVIDENCE"]) if os.getenv("AMC_STRATEGY_QA_EVIDENCE") else None
+        attempts = []
+        lab = PlanLab(api, os.environ["AMC_MIGRATION_DSN"], (owner["tenant"], client_row["id"], brand["id"], hanoi["id"], author["id"]))
+        try:
+            lab.config = replace(lab.config, model=os.getenv("AMC_WORKFORCE_MODEL", "amc-local"), url=url)
+            response = api.post(commission_path(base, hanoi, active), headers=owner["headers"])
+            assert response.is_success, response.text()
+            queued = response.json()
+            lab.runs = [queued["id"]]
+            drive(lab, queued["id"], attempts)
+        finally:
+            lab.close()
+>       run = next(item for item in production(api, owner, base, hanoi, active)["runs"] if item["id"] == queued["id"])
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\browser_strategy_qa_share.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\browser_strategy_provenance.py:55: in production
+    return accepted(api.get(base + "/campaigns/" + campaign["id"] + "/engine/plans/" + plan["id"] + "/production", headers=owner["headers"]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+response = <Response [401 Unauthorized]>
+
+    def accepted(response):
+>       assert response.status_code in (200, 201), response.text
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: {"detail":"Invalid or expired token"}
+
+tests\knowledge_fixtures.py:21: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/browser_strategy_qa_share.py::test_unreviewed_strategy_document_stays_with_staff[postgres]
+1 failed in 307.97s (0:05:07)

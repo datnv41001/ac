@@ -1,0 +1,25 @@
+ledger lines now 390 | chars 158329 | lines read in full at b911835 390
+removed 20 | added 20
+changed lines whose label is the same on both sides: 20 of 20
+  NEW | Milestone | M1 đã chốt ở L3 trong lab. M2 
+  NEW | Hạng mục đang làm | `AD-05` đang làm (IN_P
+  NEW | Việc kế | `AD-05`, một nhóm tài nguyên một
+  NEW | Lượt trước | Lượt định kỳ 2026-12-12, 16:0
+  NEW | Lịch | Lời gọi vẫn trùng khít với bản sao 
+  NEW | Sàn test | Mặc định (SQLite): chạy lại ở l
+  NEW | Lượt đã lấy khóa, tính dồn | 44 | Không |
+  NEW | Trong đó có tiến triển | 44 | Không |
+  NEW | Lượt có tiến triển từ review 8 gần nhất | 
+  NEW | Lượt có tiến triển từ lần rà 32 gần nhất |
+  NEW **Checkpoint cho lượt kế (ghi lúc 16:28 ngày
+  NEW | AD-05 | 2 · Viết phép thử âm còn thiếu the
+  NEW | 6. Scope | Theo thứ tự dòng thiếu trong ma
+  NEW | 10. Acceptance criteria | Mọi dòng thiếu t
+  NEW | 11. Test requirements | ruff; phép thử nhắ
+  NEW | 14. Required evidence | `$W/evidence/AD-05
+  NEW | 15. Stop, rollback, handoff | Sắp hết thời
+  NEW | Chín dòng thiếu của ma trận chưa đóng hết 
+  NEW | Kiểm thử | Mặc định 1055 phép thử trên SQL
+  NEW | Kế tiếp | M3: AD-05 tiếp tục (7 thao tác c
+section 0 wrapped lines: 45
+journal row wrapped lines: 3

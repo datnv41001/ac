@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r60_matrix.py", line 41, in <module>
+    assert "(''," in (W / "tmp" / f"{PREFIX}-probe-trace-system.txt").read_text(encoding="utf-8"), "the system mutation changed a text leaf outside the knowledge"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: the system mutation changed a text leaf outside the knowledge

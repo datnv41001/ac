@@ -1,0 +1,6 @@
+RED
+swapped: module app.billing.audit
+assert [] == [('billing.su...611f8f654c6')]
+  
+  Right contains one more item: ('billing.subscribed', 'ad86fbb3-ec59-4ef1-af4b-2611f8f654c6')
+  Use -v to get more diff

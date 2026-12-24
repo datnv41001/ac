@@ -1,0 +1,14 @@
+tree a00b0f6 uncommitted=9
+started 2026-12-13 11:40:02
+.sFs.ss.                                                                 [100%]
+================================== FAILURES ===================================
+_ test_only_staff_write_and_only_the_contact_of_this_client_reads_and_approves[sqlite] _
+tests\test_influence.py:281: in test_only_staff_write_and_only_the_contact_of_this_client_reads_and_approves
+    with pytest.raises(DBAPIError, match=message):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE DBAPIError
+=========================== short test summary info ===========================
+FAILED tests/test_influence.py::test_only_staff_write_and_only_the_contact_of_this_client_reads_and_approves[sqlite]
+1 failed, 3 passed, 4 skipped in 7.05s
+pytest exit=1
+ended 2026-12-13 11:40:12

@@ -1,0 +1,10 @@
+--- alone
+C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\tests\test_commercial.py:99: AssertionError: {"detail":"Resource not found"}
+=========================== short test summary info ===========================
+FAILED tests/test_commercial.py::test_a_price_or_scope_change_forces_a_new_signoff_of_the_current_revision[postgres]
+1 failed, 7 deselected in 2.19s
+--- whole file again
+    assert 404 == 201
+    assert 404 == 403
+    assert 404 == 201
+3 failed, 5 passed in 12.76s

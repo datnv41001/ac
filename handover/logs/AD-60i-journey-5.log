@@ -1,0 +1,27 @@
+F
+================================== FAILURES ===================================
+_ test_staff_research_prospects_and_the_client_decides_on_what_they_read_through_the_page[sqlite] _
+tests\browser_influence_execution.py:223: in test_staff_research_prospects_and_the_client_decides_on_what_they_read_through_the_page
+    raise AssertionError(f"panel: {panel(reader).inner_text()[:600]} | api as the contact: {seen.status_code} {seen.text[:300]}") from None
+E   AssertionError: panel: Pha thực thi · Ứng viên
+E   Lan Anh · KOL · Danh sách chọn
+E   
+E   Kênh hoặc báo: TikTok @lananh · Chủ đề: Quy trình chăm sóc da · Khu vực: Hồ Chí Minh · Ngôn ngữ: Tiếng Việt
+E   
+E   Khách quan tâm: Nữ từ 18 đến 30 tuổi · Phí như đã biết: 25 triệu
+E   
+E   Ghi chú nguồn: Danh sách KOL của phòng mua truyền thông
+E   
+E   Lý do phù hợp: Đã làm việc với ngành mỹ phẩm hai lần
+E   
+E   Phiên bản: 3 · Mã nội dung (digest): 7569f2c8e8d5130c1640b49949e4e6a376bfa837e0d2ef2af0eaa4847ed596a1
+E   
+E   Quyết định của khách: chưa có quyết định nào tính cho nội dung hiện tại
+E   
+E   Kết quả ngoài hệ thống: chưa ghi
+E   
+E   Ghi nhận lúc 22:30 14/12/26 bởi f64bd0fe · sửa l | api as the contact: 200 [{"id":"00ccfe14-da8b-4984-b0d7-28734fa0508b","tenant_id":"b08200e4-69c7-47ef-8a89-04b12a2c26f5","brief_id":"5afca668-4376-44b1-a003-687c18367c0c","kind":"kol","name":"Lan Anh","outlet":"TikTok @lananh","topic":"Quy trình chăm sóc da","region":"Hồ Chí Minh","language":"Tiếng Việt","audience":"Nữ từ
+=========================== short test summary info ===========================
+FAILED tests/browser_influence_execution.py::test_staff_research_prospects_and_the_client_decides_on_what_they_read_through_the_page[sqlite]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 8.22s

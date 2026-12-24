@@ -1,0 +1,70 @@
+API as the editor: 200 [{"id":"d6d8ef68-16d9-45d8-b03d-4f9546851b02","tenant_id":"5763ac4e-545f-49db-a96a-41c34783f506","provider":"sandbox-ad","created_by":"b28fe3de-0a68-4884-b330-0
+RESP 200 api/auth/login
+RESP 200 api/tenants/5763ac4e-545f-49db-a96a-41c34783f506/support/incidents
+RESP 200 api/tenants/5763ac4e-545f-49db-a96a-41c34783f506/webhooks/events
+RESP 200 api/me
+RESP 200 api/tenants/5763ac4e-545f-49db-a96a-41c34783f506/clients
+RESP 200 api/tenants/5763ac4e-545f-49db-a96a-41c34783f506/brands
+RESP 200 api/tenants/5763ac4e-545f-49db-a96a-41c34783f506/billing/plans
+RESP 200 api/tenants/5763ac4e-545f-49db-a96a-41c34783f506/influence/briefs
+RESP 200 api/tenants/5763ac4e-545f-49db-a96a-41c34783f506/commercial/sows
+RESP 200 api/tenants/5763ac4e-545f-49db-a96a-41c34783f506/webhooks/endpoints
+RESP 404 api/tenants/5763ac4e-545f-49db-a96a-41c34783f506/billing/subscription
+CONSOLE error Failed to load resource: the server responded with a status of 404 (Not Found)
+RESP 200 api/tenants/5763ac4e-545f-49db-a96a-41c34783f506/campaigns
+RESP 200 api/tenants/5763ac4e-545f-49db-a96a-41c34783f506/actions
+RESP 200 api/tenants/5763ac4e-545f-49db-a96a-41c34783f506/deliverables
+RESP 200 api/tenants/5763ac4e-545f-49db-a96a-41c34783f506/support/incidents
+RESP 200 api/tenants/5763ac4e-545f-49db-a96a-41c34783f506/influence/briefs
+RESP 200 api/tenants/5763ac4e-545f-49db-a96a-41c34783f506/webhooks/endpoints
+RESP 200 api/tenants/5763ac4e-545f-49db-a96a-41c34783f506/commercial/sows
+RESP 404 api/tenants/5763ac4e-545f-49db-a96a-41c34783f506/billing/subscription
+CONSOLE error Failed to load resource: the server responded with a status of 404 (Not Found)
+RESP 200 api/tenants/5763ac4e-545f-49db-a96a-41c34783f506/billing/plans
+RESP 200 api/tenants/5763ac4e-545f-49db-a96a-41c34783f506/operations
+RESP 200 api/catalog/roles
+RESP 200 api/tenants/5763ac4e-545f-49db-a96a-41c34783f506/workforce/registry/a64ad446-affa-4d58-b05
+RESP 200 api/tenants/5763ac4e-545f-49db-a96a-41c34783f506/webhooks/events
+RESP 200 api/tenants/5763ac4e-545f-49db-a96a-41c34783f506/campaigns/a64ad446-affa-4d58-b058-d15d738
+RESP 200 api/tenants/5763ac4e-545f-49db-a96a-41c34783f506/workforce/briefs
+RESP 200 api/tenants/5763ac4e-545f-49db-a96a-41c34783f506/workforce/runs
+RESP 200 api/tenants/5763ac4e-545f-49db-a96a-41c34783f506/reviews
+RESP 200 api/tenants/5763ac4e-545f-49db-a96a-41c34783f506/invitations
+RESP 200 api/tenants/5763ac4e-545f-49db-a96a-41c34783f506/recipients
+RESP 200 api/me/invitations
+RESP 200 api/tenants/5763ac4e-545f-49db-a96a-41c34783f506/recipients
+ACTOR 0 Agency-545 | access=staff role=owner screen=webhooks | list='sandbox-ad\n\nTrạng thái: Đang nhận\n\nLập lúc 23:38 13/12/26 bởi b28fe3de · Mã điểm nhận: d6d' | notice='' | global='' | hidden=False off=False
+RESP 200 api/auth/login
+RESP 200 api/tenants/98933601-d3c8-4e73-92f0-384adfd30c5c/webhooks/endpoints
+RESP 200 api/tenants/98933601-d3c8-4e73-92f0-384adfd30c5c/commercial/sows
+RESP 404 api/tenants/98933601-d3c8-4e73-92f0-384adfd30c5c/billing/subscription
+CONSOLE error Failed to load resource: the server responded with a status of 404 (Not Found)
+RESP 200 api/tenants/98933601-d3c8-4e73-92f0-384adfd30c5c/support/incidents
+RESP 200 api/tenants/98933601-d3c8-4e73-92f0-384adfd30c5c/billing/plans
+RESP 200 api/tenants/98933601-d3c8-4e73-92f0-384adfd30c5c/influence/briefs
+RESP 200 api/me
+RESP 200 api/tenants/98933601-d3c8-4e73-92f0-384adfd30c5c/webhooks/events
+RESP 200 api/tenants/98933601-d3c8-4e73-92f0-384adfd30c5c/clients
+RESP 200 api/tenants/98933601-d3c8-4e73-92f0-384adfd30c5c/actions
+RESP 200 api/tenants/98933601-d3c8-4e73-92f0-384adfd30c5c/deliverables
+RESP 200 api/tenants/98933601-d3c8-4e73-92f0-384adfd30c5c/campaigns
+RESP 200 api/tenants/98933601-d3c8-4e73-92f0-384adfd30c5c/brands
+RESP 200 api/tenants/98933601-d3c8-4e73-92f0-384adfd30c5c/support/incidents
+RESP 200 api/tenants/98933601-d3c8-4e73-92f0-384adfd30c5c/influence/briefs
+RESP 200 api/tenants/98933601-d3c8-4e73-92f0-384adfd30c5c/commercial/sows
+RESP 200 api/tenants/98933601-d3c8-4e73-92f0-384adfd30c5c/webhooks/endpoints
+RESP 404 api/tenants/98933601-d3c8-4e73-92f0-384adfd30c5c/billing/subscription
+CONSOLE error Failed to load resource: the server responded with a status of 404 (Not Found)
+RESP 200 api/tenants/98933601-d3c8-4e73-92f0-384adfd30c5c/billing/plans
+RESP 200 api/tenants/98933601-d3c8-4e73-92f0-384adfd30c5c/operations
+RESP 200 api/tenants/98933601-d3c8-4e73-92f0-384adfd30c5c/workforce/briefs
+RESP 200 api/tenants/98933601-d3c8-4e73-92f0-384adfd30c5c/webhooks/events
+RESP 200 api/tenants/98933601-d3c8-4e73-92f0-384adfd30c5c/workforce/runs
+RESP 200 api/tenants/98933601-d3c8-4e73-92f0-384adfd30c5c/recipients
+RESP 200 api/tenants/98933601-d3c8-4e73-92f0-384adfd30c5c/reviews
+RESP 200 api/me/invitations
+RESP 200 api/tenants/98933601-d3c8-4e73-92f0-384adfd30c5c/invitations
+RESP 200 api/tenants/98933601-d3c8-4e73-92f0-384adfd30c5c/recipients
+ACTOR 1 Editor-b15 | access=staff role=owner screen=webhooks | list='Chưa có điểm nhận nào.' | notice='' | global='' | hidden=False off=False
+.
+1 passed in 17.31s

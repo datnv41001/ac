@@ -1,0 +1,28 @@
+ok   head is the records commit
+ok   tree clean
+ok   records commit touches the three documents
+ok   commits since the previous records
+ok   item row
+ok   one item in progress
+ok   counter Lượt đã lấy khóa, tính dồn
+ok   counter Trong đó có tiến triển
+ok   counter Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng
+ok   counter Lượt BUSY hoặc BLOCKED: không có khóa
+ok   counter Lượt có tiến triển từ review 8 gần nhất
+ok   counter Lượt có tiến triển từ lần rà 32 gần nhất
+ok   items row
+ok   previous run row
+ok   floor row
+ok   test row
+ok   checkpoint
+ok   fingerprint
+ok   next row
+ok   sheet has fifteen fields
+ok   the progress of this run is in four fields and field 10 points to them
+ok   field lengths
+ok   journal row
+ok   five decision rows of six cells
+ok   measure row
+ok   lessons
+ok   risk row
+27 ok, 0 failed, of 27

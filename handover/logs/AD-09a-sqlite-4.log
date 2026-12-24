@@ -1,0 +1,43 @@
+tree a00b0f6 uncommitted=9
+started 2026-12-13 11:36:50
+.sFs.ss.                                                                 [100%]
+================================== FAILURES ===================================
+_ test_only_staff_write_and_only_the_contact_of_this_client_reads_and_approves[sqlite] _
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:2000: in _exec_single_context
+    self.dialect.do_execute(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\default.py:964: in do_execute
+    cursor.execute(statement, parameters)
+E   sqlite3.IntegrityError: The current revision moves to the next revision while the brief is a draft
+
+The above exception was the direct cause of the following exception:
+tests\test_influence.py:272: in test_only_staff_write_and_only_the_contact_of_this_client_reads_and_approves
+    db.execute(text("UPDATE influence_items SET current_revision = current_revision + 1 WHERE id = :i"), raw)
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\orm\session.py:2373: in execute
+    return self._execute_internal(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\orm\session.py:2280: in _execute_internal
+    result = conn.execute(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:1464: in execute
+    return meth(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\sql\elements.py:526: in _execute_on_connection
+    return connection._execute_clauseelement(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:1686: in _execute_clauseelement
+    ret = self._execute_context(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:1891: in _execute_context
+    return self._exec_single_context(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:2019: in _exec_single_context
+    self._handle_dbapi_exception(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:2381: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:2000: in _exec_single_context
+    self.dialect.do_execute(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\default.py:964: in do_execute
+    cursor.execute(statement, parameters)
+E   sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) The current revision moves to the next revision while the brief is a draft
+E   [SQL: UPDATE influence_items SET current_revision = current_revision + 1 WHERE id = ?]
+E   [parameters: ('2d67d461-3ccf-486a-9c58-571d9f8eba9e',)]
+E   (Background on this error at: https://sqlalche.me/e/20/gkpj)
+=========================== short test summary info ===========================
+FAILED tests/test_influence.py::test_only_staff_write_and_only_the_contact_of_this_client_reads_and_approves[sqlite]
+1 failed, 3 passed, 4 skipped in 7.90s
+pytest exit=1
+ended 2026-12-13 11:37:01

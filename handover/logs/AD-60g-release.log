@@ -1,0 +1,16 @@
+
+=== AD-60 lượt 98 có khóa mà không ra kết quả (phiên đứng quá hạn hai giờ, hai lần review dời sang lượt 99)
+xác nhận lúc 2026-12-14 21:28:16
+git rev-parse HEAD: 774c4d227a0ef0bda62f570fc48e20e4af17a6bb
+backup/HEAD.txt:    774c4d227a0ef0bda62f570fc48e20e4af17a6bb
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 774c4d227a0ef0bda62f570fc48e20e4af17a6bb
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-60 started=2026-12-14T18:51:51 age=156 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-14, 18:51 đến 21:27: `AD-60` (IN_PROGRESS), không gọi mô hình. Lượt có khóa mà không ra kết quả kiểm chứng, không đổi mã, không viết được hai lần review: phiên làm việc đứng khoảng 145 phút trong lúc chờ một tác tử chỉ đọc đọc trọn sổ ở nền (490 dòng bọc); khi tiếp tục thì khóa đã 156 phút, quá hạn hai giờ, nên chốt ngay. Đã làm được và giữ lại cho lượt 99: đọc trọn sổ (không có yêu cầu dừng), đọc mục 9, gom số liệu của hai lần review bằng script (`$W/tmp/r98_review_facts.py`, kết quả `$W/tmp/r98-review-facts.txt`). Gộp 7 lượt kích hoạt tới trong lúc giữ khóa (tổng 27). Ứng dụng báo lịch `enabled` 1, `active` ở đầu lượt
+nhả khóa lúc 21:28:17 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

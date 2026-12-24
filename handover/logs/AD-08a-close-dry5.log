@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r68.py", line 263, in <module>
+    assert REST.count(OLD_LAB_REST) == 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

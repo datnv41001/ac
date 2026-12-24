@@ -1,0 +1,17 @@
+run: 73 | item: AD-19 | label: AD-19a
+lock taken 2026-12-13 14:25:32 | records written 15:21 | released 15:22:25 | held 57 minutes
+suite: tree 3f627c5 | 14:29:54 to 15:20:36 | 1123 passed, 3 failed, 4 skipped, 0 xfailed, 43 subtests | 3028.87 s by pytest | 3042 s by the clock (51 min) | exit 1
+summary line: 3 failed, 1123 passed, 4 skipped, 43 subtests passed in 3028.87s (0:50:28)
+failed (3): tests/test_business_authority_paths.py::test_compatible_business_writers_share_authority_and_revision[postgres] ; tests/test_production_studios.py::test_restricted_production[False] ; tests/test_production_studios.py::test_predecessor_can_still_serve_approved_v1
+new failures: [] | gone: []
+skipped (4 lines): tests/test_device_sessions.py:104 (1), tests/test_device_sessions.py:226 (1), tests/test_evidence_statement_scope.py:24 (1), tests/test_reviewer_qualification_scope.py:22 (1)
+previous (AD-55): 1090 passed, 3 failed, 4 skipped, 43 subtests | 2830 s by the clock | delta passed +33, failed +0, skipped +0
+counters [73, 72, 1, 12, 6, 7] (lock, progressed, failed, no lock, since review 8, since review 32) | items {'total': 61, 'done': 19, 'added': ['AD-58', 'AD-59', 'AD-60']} | stage {'stage_commits': 28, 'stage_app': 8, 'stage_tests': 10, 'stage_other': 18, 'fields': 15, 'widths': [1440, 820, 390]}
+modules {'tables': 14, 'policies': 33, 'triggers': 15, 'routes': 26, 'events': 16, 'tests': 20, 'matrix_lines': 0}
+floor 710 passed, 420 skipped, 43 subtests | journeys 4 passed in 49.32 s
+model calls used: 0 | automation {'enabled': 1, 'status': 'active', 'checked': '15:21'}
+HEAD ac52a63 == records commit ac52a63: True | backup ac52a63 | ahead of origin/main 187 | tree clean: True
+last 3 commits:
+  ac52a63 Record run 73: the four-module sandbox stage is ended with the full PostgreSQL suite run again on the lab and a stage report in the archive; three items opened for the parts of three modules outside their acceptance signal
+  0647d0e Open AD-19 (threat model for the four new modules of stage 3) with its sheet in ledger section 8 before any code; the run that opens it also ends the four-module stage
+  3f627c5 Record run 72: the communication-brief page of MKT-14 with its Chromium journey, then AD-09 closed at L3 in the lab after the six stage criteria were checked (sheet moved to archive part E with its result and reviewer chal

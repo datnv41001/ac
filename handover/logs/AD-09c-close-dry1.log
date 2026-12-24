@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r72.py", line 146, in <module>
+    assert "UPDATE influence_items SET current_revision = 9" in TEST and "client_viewer" in APP, "the pointer guard and the client contact rule are tested"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: the pointer guard and the client contact rule are tested

@@ -1,0 +1,14 @@
+tree 2270d7a uncommitted=8 | PostgreSQL lab run 5 of part two (the raw-SQL test alone)
+.F                                                                       [100%]
+================================== FAILURES ===================================
+_ test_only_this_tenant_reads_or_writes_drafts_and_the_database_keeps_the_rules[postgres] _
+tests\test_influence_execution.py:728: in test_only_this_tenant_reads_or_writes_drafts_and_the_database_keeps_the_rules
+    assert raw_sqlstate(bind, editor, tenant, mark.format(r=2), {"d": row["id"], "dg": now["digest"], "u": editor["id"]}) is None
+E   AssertionError: assert '42501' is None
+E    +  where '42501' = raw_sqlstate(Engine(postgresql+psycopg://amc_runtime:***@127.0.0.1:59454/amc_test_auto), {'id': '3fd2da14-e1d8-4af7-89cb-8ce45e31159a', 'tenant': '8b3f3c21-0a11-47ae-980f-bc22057a02a5', 'email': 'DraftIsoEditor-ad8eec1725c149a484fc39b2992b89b2@example.com', 'password': '9ec10793cb8243d896731818f7da5171', ...}, 'a7de7041-584b-409b-a34b-699f8994aa51', 'UPDATE influence_drafts SET checked_revision=2, checked_digest=:dg, checked_at=clock_timestamp(), checked_by=:u, updated_at=clock_timestamp()\n              WHERE id=:d', {'d': '4aa91177-3793-4984-9616-0ccfde967182', 'dg': 'b5079ebc814d375b7d63af0144fcb3f892eaea6939b37aa959b040e5c7248f15', 'u': '3fd2da14-e1d8-4af7-89cb-8ce45e31159a'})
+E    +    where 'UPDATE influence_drafts SET checked_revision=2, checked_digest=:dg, checked_at=clock_timestamp(), checked_by=:u, updated_at=clock_timestamp()\n              WHERE id=:d' = <built-in method format of str object at 0x0000029D82B18B90>(r=2)
+E    +      where <built-in method format of str object at 0x0000029D82B18B90> = 'UPDATE influence_drafts SET checked_revision={r}, checked_digest=:dg, checked_at=clock_timestamp(), checked_by=:u, updated_at=clock_timestamp()\n              WHERE id=:d'.format
+=========================== short test summary info ===========================
+FAILED tests/test_influence_execution.py::test_only_this_tenant_reads_or_writes_drafts_and_the_database_keeps_the_rules[postgres]
+1 failed, 1 passed in 36.13s
+pytest exit=1

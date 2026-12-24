@@ -1,0 +1,8 @@
+HANDOFF rows for this interpreter: 1
+python                  : cpython-3.12.16
+packages equal to pins  : True (33 pins)
+computed fingerprint    : 115f715fc9661aa2ba4bfaec279dcd326634e34b8d238eb73e541dbe229c174c
+present in lock file    : True | lock python: cpython-3.12.16 | approved adapters: 14
+reviewed_runtime()      : True | approved adapter digests: 14
+HANDOFF.md row          : cpython-3.12.16 -> 115f715fc9661aa2ba4bfaec279dcd326634e34b8d238eb73e541dbe229c174c
+HANDOFF row matches     : True

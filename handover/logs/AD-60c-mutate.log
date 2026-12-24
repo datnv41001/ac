@@ -1,0 +1,14 @@
+mutation 1 (def add_draft(): rival request key on add_draft is no longer caught: pytest exit 1 | reverted: True | tree: [] | KILLED
+   E   sqlalchemy.exc.IntegrityError: (builtins.Exception) dup | E   assert 500 == 409 | E    +  where 500 = <Response [500 Internal Server Error]>.status_code | E    +    where <Response [500 Internal Server Error]> = <function test_rival_writes_reach_every_refusal_of_the_draft_paths_and_the_sqlite_g
+mutation 2 (def revise_draft(): rival revision number before revise_draft is no longer caught: pytest exit 0 | reverted: True | tree: [] | SURVIVED OR NOT REVERTED
+   
+mutation 3 (def revise_draft(): rival revision step before revise_draft is no longer caught: pytest exit 1 | reverted: True | tree: [] | KILLED
+   E   sqlalchemy.exc.DBAPIError: (builtins.Exception) step | E   AssertionError: assert 500 == 409 | E    +  where 500 = <Response [500 Internal Server Error]>.status_code | E    +    where <Response [500 Internal Server Error]> = <function test_rival_writes_reach_every_refusal_of_the_draft_paths_and_the_sqlite_g
+mutation 4 (def check_draft(): rival pass before check_draft is no longer caught: pytest exit 0 | reverted: True | tree: [] | SURVIVED OR NOT REVERTED
+   
+mutation 5 (def check_draft(): rival revision step before check_draft is no longer caught: pytest exit 1 | reverted: True | tree: [] | KILLED
+   E   sqlalchemy.exc.DBAPIError: (builtins.Exception) step | E   AssertionError: assert 500 == 409 | E    +  where 500 = <Response [500 Internal Server Error]>.status_code | E    +    where <Response [500 Internal Server Error]> = <function test_rival_writes_reach_every_refusal_of_the_draft_paths_and_the_sqlite_g
+mutation 6 (def mark_draft(): rival revision step before mark_draft is no longer caught: pytest exit 1 | reverted: True | tree: [] | KILLED
+   E   AssertionError: assert 500 == 409 | E    +  where 500 = <Response [500 Internal Server Error]>.status_code | E    +    where <Response [500 Internal Server Error]> = <function test_rival_writes_reach_every_refusal_of_the_draft_paths_and_the_sqlite_g
+tree after the mutations: []
+RESULT: 4 of 6 mutations killed

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r54_matrix.py", line 38, in <module>
+    sqlite, lab, prod_lab = summary(PROD_LOG), summary(BOARD_LOG), summary(PROD_LAB_LOG)
+                                               ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r54_matrix.py", line 29, in summary
+    assert line.strip() == data["runs_of_this_run"][name] and f"tree {code} uncommitted=0" == text.split("\n")[0], (name, line.strip())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('AD-05ai-existing-lab.log', '2 passed in 70.21s (0:01:10)')

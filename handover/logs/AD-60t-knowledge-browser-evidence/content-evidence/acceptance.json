@@ -1,0 +1,27 @@
+{
+  "browser": "159.0.8154.6",
+  "database": "disposable SQLite",
+  "runs": [
+    {
+      "width": 1280,
+      "height": 850,
+      "revision": 2,
+      "semantic": "reviewed",
+      "contradiction": "approval_refused"
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "revision": 3,
+      "semantic": "reviewed",
+      "contradiction": "approval_refused"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "revision": 4,
+      "semantic": "reviewed",
+      "contradiction": "approval_refused"
+    }
+  ]
+}

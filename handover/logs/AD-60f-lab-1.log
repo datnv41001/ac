@@ -1,0 +1,15 @@
+tree fdebf98 uncommitted=9 | influence line v6 installed, started 17:51:45
+.....................................F............                       [100%]
+================================== FAILURES ===================================
+_ test_only_this_tenant_and_this_client_see_or_change_outcomes_and_the_database_keeps_the_rules[postgres] _
+tests\test_influence_execution.py:1899: in test_only_this_tenant_and_this_client_see_or_change_outcomes_and_the_database_keeps_the_rules
+    assert raw_sqlstate(bind, editor, tenant, ins.replace(":p, NULL", "NULL, NULL"), born(editor)) == "23514"
+E   AssertionError: assert '42501' == '23514'
+E     
+E     - 23514
+E     + 42501
+=========================== short test summary info ===========================
+FAILED tests/test_influence_execution.py::test_only_this_tenant_and_this_client_see_or_change_outcomes_and_the_database_keeps_the_rules[postgres]
+1 failed, 49 passed in 167.58s (0:02:47)
+pytest exit=1
+ended 17:54:37

@@ -1,0 +1,17 @@
+tree 2d4fb97 uncommitted=0 | six mutations on the PostgreSQL lab (AMC_TEST_PG=1), each compile-checked and reverted, started 15:53:50
+mutation 1 (def add_agreement(): rival request key before add_agreement is no longer caught: pytest exit 1 | reverted: True | tree: [] | KILLED
+   E   sqlalchemy.exc.IntegrityError: (builtins.Exception) dup | E   AssertionError: (500, 'Internal Server Error') | E   assert 500 == 409 | E    +  where 500 = <Response [500 Internal Server Error]>.status_code
+mutation 2 (def revise_agreement(): rival revision number before revise_agreement is no longer caught: pytest exit 1 | reverted: True | tree: [] | KILLED
+   E   sqlalchemy.exc.IntegrityError: (builtins.Exception) dup | E   AssertionError: (500, 'Internal Server Error') | E   assert 500 == 409 | E    +  where 500 = <Response [500 Internal Server Error]>.status_code
+mutation 3 (def approve_agreement(): rival approval before approve_agreement is no longer caught: pytest exit 1 | reverted: True | tree: [] | KILLED
+   E   sqlalchemy.exc.IntegrityError: (builtins.Exception) dup | E   AssertionError: (500, 'Internal Server Error') | E   assert 500 == 409 | E    +  where 500 = <Response [500 Internal Server Error]>.status_code
+mutation 4 (def record_contract(): rival revision before the signing step is no longer caught: pytest exit 1 | reverted: True | tree: [] | KILLED
+   E   sqlalchemy.exc.DBAPIError: (builtins.Exception) step | E   AssertionError: (500, 'Internal Server Error') | E   assert 500 == 409 | E    +  where 500 = <Response [500 Internal Server Error]>.status_code
+mutation 5 (def revise_draft(): the taken revision number of revise_draft falls to the sibling clause, whose text differs: pytest exit 1 | reverted: True | tree: [] | KILLED
+   E   AssertionError: The draft changed since it was read; read it again | E   assert 'already changed' in 'the draft changed since it was read; read it again' | E   AssertionError: The draft changed since it was read; read it again | E   assert 'already changed' in 'the draft changed since it was read; read it again'
+mutation 6 (def check_draft(): the taken pass of check_draft falls to the sibling clause, whose text differs: pytest exit 1 | reverted: True | tree: [] | KILLED
+   E   AssertionError: The draft changed between the read and this write; read it again | E   assert 'already found within scope' in 'the draft changed between the read and this write; read it again' | E   AssertionError: The draft changed between the read and this write; read it again | E   assert 'already found within scope' in 'the draft changed between the read and this write; read it again'
+tree after the mutations: []
+RESULT: 6 of 6 mutations killed
+mutate exit=0
+ended 15:55:04

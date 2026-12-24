@@ -1,0 +1,5 @@
+run 1: facts=[('F1', 'description', 'Lớp mặt phủ veneer.'), ('F2', 'price', 'VND 430000 / 1 box (tax incl')] hypotheses=['Buyer needs require interviews'] gaps=2 keys=16
+run 2: facts=[('F1', 'price', 'VND 430000 / 1 box (tax incl'), ('F2', 'description', 'Lớp mặt phủ veneer.')] hypotheses=['Buyer needs require interviews'] gaps=2 keys=16
+run 3: facts=[('F1', 'description', 'Lớp mặt phủ veneer.'), ('F2', 'price', 'VND 430000 / 1 box (tax incl')] hypotheses=['Buyer needs require interviews'] gaps=2 keys=16
+run 4: facts=[('F1', 'price', 'VND 430000 / 1 box (tax incl'), ('F2', 'description', 'Lớp mặt phủ veneer.')] hypotheses=['Buyer needs require interviews'] gaps=2 keys=16
+run 5: facts=[('F1', 'price', 'VND 430000 / 1 box (tax incl'), ('F2', 'description', 'Lớp mặt phủ veneer.')] hypotheses=['Buyer needs require interviews'] gaps=2 keys=16

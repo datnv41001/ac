@@ -1,0 +1,22 @@
+tree 7601d2a uncommitted=2
+F                                                                        [100%]
+================================== FAILURES ===================================
+_________________________________ test_probe __________________________________
+The requested fixture has no parameter defined for test:
+    ::test_probe
+
+Requested fixture 'api' defined in:
+tests\agency_fixtures.py:17
+
+Requested here:
+C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\probe_mutate.py:90
+============================== warnings summary ===============================
+..\..\..\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:915
+  C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:915: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; agency_fixtures
+    self.import_plugin(import_spec, consider_entry_points=True)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED ::test_probe - Failed: The requested fixture has no parameter defined ...
+1 failed, 1 warning in 2.56s
+pytest exit=1

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r53.py", line 56, in <module>
+    assert (N["collected"], N["passed"], N["skipped"], N["added_passed"], N["added_skipped"], N["added_collected"]) == (1084, 691, 395, 2, 2, 4), N
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'run': 53, 'next_run': 54, 'review7_run': 58, 'next_review_no': 7, 'review_no': 6, 'refused': 404, 'accepted': 200, 'paths': 4, 'writes': 4, 'mutation_runs': 3, 'collected': 1086, 'passed': 691, 'skipped': 395, 'failed': 0, 'subtests': 43, 'seconds': '475.79', 'old_collected': 1082, 'old_passed': 689, 'old_skipped': 393, 'old_subtests': 43, 'added_passed': 2, 'added_skipped': 2, 'added_collected': 4, 'added_functions': 2, 'prefix': 'AD-05ah', 'code': '3ccffe8', 'tools': [53]}

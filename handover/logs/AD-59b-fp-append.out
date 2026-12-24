@@ -1,0 +1,23 @@
+python                     : cpython-3.12.16
+packages equal to pins     : True
+fingerprint                : ca75c9b93a41af0a71f4a8347db82d163670d539144a876bed3429e8ab64f22f
+already recorded           : False
+released manifests         : 10 | contract names: 27
+adapters in this build     : 28 | distinct digests: 14
+recorded digests           : {'cpython-3.12.14': 14, 'cpython-3.12.16': 14}
+reviewed_runtime() now     : False
+frozen paths moved         : []
+RESULT: APPROVABLE
+recorded ca75c9b93a41af0a71f4a8347db82d163670d539144a876bed3429e8ab64f22f for cpython-3.12.16 with 14 adapter digests
+reason  : Billing line version 2 (AD-59 part one): migration migrations/billing/002_invoicing.sql adds the assumed prices of the three sandbox plans, invoices with lines and tax rates as tenant data (RLS enabled and forced, SECURITY DEFINER functions, triggers; contract [1, 2]); routes under /api/tenants/<tenant_id>/billing (tax-rates, invoices, issue, void) in app/billing_invoicing.py; SQLite guards in app/billing_models.py; migrations/apply.py and migrations/billing_contract.py; tests. Second record of this run: the lab arm found an ambiguous column reference in invoice_open_draft (a local variable carried the name of a column), the draft objects of version 2 were removed from the lab and the corrected file is recorded here
+python                     : cpython-3.12.16
+packages equal to pins     : True
+fingerprint                : ca75c9b93a41af0a71f4a8347db82d163670d539144a876bed3429e8ab64f22f
+already recorded           : True
+released manifests         : 10 | contract names: 27
+adapters in this build     : 28 | distinct digests: 14
+recorded digests           : {'cpython-3.12.14': 14, 'cpython-3.12.16': 14}
+reviewed_runtime() now     : True
+frozen paths moved         : []
+RESULT: APPROVED
+Record this fingerprint, the commit and the reason in the development ledger.

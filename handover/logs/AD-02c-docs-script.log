@@ -1,0 +1,6 @@
+code commit: 2b3f54b5108ee3d4e31c0c57e222e0b1bbcc9411
+RED expected plan: {'revision': 1, 'duration_days': 14, 'objective': 'Tăng yêu cầu báo giá tấm gỗ cho dự án phòng thu'}
+shots: 8 | page errors: []
+tokens (RED run): 2308 257
+journey: 1 passed in 25.13s | RED: 1 failed in 20.31s
+default: 601 passed, 333 skipped, 43 subtests passed in 312.04s (0:05:12) | collected 934

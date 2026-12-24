@@ -1,0 +1,37 @@
+tree a00b0f6 uncommitted=10
+started 2026-12-13 11:49:50
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_____________________________ test_probe[sqlite] ______________________________
+<string>:2: in test_probe
+    ???
+..\tmp\probe_mutate.py:93: in _probe
+    _test(**values)
+tests\test_influence.py:374: in test_every_staff_write_leaves_one_audit_event_and_a_client_approval_leaves_none
+    assert audit_of(brief["id"]) == written
+E   AssertionError: assert [] == [('influence....f030ba0b806')]
+E     
+E     Right contains one more item: ('influence.brief_created', '3b8fdf26-04ee-4aed-a821-ef030ba0b806')
+E     Use -v to get more diff
+____________________________ test_probe[postgres] _____________________________
+<string>:2: in test_probe
+    ???
+..\tmp\probe_mutate.py:93: in _probe
+    _test(**values)
+tests\test_influence.py:374: in test_every_staff_write_leaves_one_audit_event_and_a_client_approval_leaves_none
+    assert audit_of(brief["id"]) == written
+E   AssertionError: assert [] == [('influence....cef574d85d1')]
+E     
+E     Right contains one more item: ('influence.brief_created', '2ed314dc-8791-4111-bb67-4cef574d85d1')
+E     Use -v to get more diff
+============================== warnings summary ===============================
+..\..\..\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:915
+  C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:915: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; agency_fixtures
+    self.import_plugin(import_spec, consider_entry_points=True)
+
+=========================== short test summary info ===========================
+FAILED ::test_probe[sqlite] - AssertionError: assert [] == [('influence....f0...
+FAILED ::test_probe[postgres] - AssertionError: assert [] == [('influence.......
+2 failed, 1 warning in 8.13s
+pytest exit=1
+ended 2026-12-13 11:50:00

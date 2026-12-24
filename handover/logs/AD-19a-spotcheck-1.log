@@ -1,0 +1,40 @@
+ok | 1 | HEAD is the records commit
+ok | 2 | the tree is clean
+ok | 3 | the backup holds HEAD
+ok | 4 | the full-suite row starts with this run's measurement
+ok | 5 | the full-suite row names this run's evidence and the skipped tests
+ok | 6 | the full-suite row keeps the previous measurement and marks its own history
+ok | 7 | no ledger line says the suite takes «khoảng 43 phút»
+ok | 8 | no ledger line calls the 01:08 run the latest
+ok | 9 | section 11: the schema-27 row
+ok | 10 | section 11: the duration row
+ok | 11 | section 11: the row of the known failures
+ok | 12 | section 12: the test row
+ok | 13 | section 0: the floor row
+ok | 14 | section 12: the stage row
+ok | 15 | the six counters
+ok | 16 | the item table
+ok | 17 | AD-19 is the only item in progress
+ok | 18 | the three new items are open and named in the facts
+ok | 19 | the item summary row
+ok | 20 | the checkpoint is for run 74 with review 9, then AD-19
+ok | 21 | the model list is not doubled in the checkpoint or in «Việc kế»
+ok | 22 | no stale wording in the ledger
+FAIL | 23 | the previous-run row | 
+ok | 24 | the stage report sits above the M3 report and below the review blocks
+ok | 25 | the report's heading
+ok | 26 | the report's eight questions, conclusion and challenges
+FAIL | 27 | the report's suite numbers and the count of its lines | 24
+ok | 28 | one journal row with six cells
+ok | 29 | two decisions of this run, six cells each
+ok | 30 | one measurement row with two cells
+ok | 31 | the last lesson is 121 and is this run's
+ok | 32 | the sheet of AD-19: fields 14 and 15 grew
+ok | 33 | the evidence folder holds this run's files
+ok | 34 | the evidence lists the tools of this run
+ok | 35 | the suite's JSON equals the ledger numbers and names the three known failures only
+ok | 36 | the provisional files are not in the evidence folder
+ok | 37 | the token scan is clean
+ok | 38 | the ledger and the archive keep CRLF only
+ok | 39 | the token is in none of the three committed documents
+RESULT: 37 ok, 2 failed | the previous-run row; the report's suite numbers and the count of its lines

@@ -1,0 +1,16 @@
+
+=== Lượt 53 — AD-05: bốn đường duyệt khác của dòng 2 và ghi tri thức giữa hai tenant có phép thử
+xác nhận lúc 2026-12-12 20:59:35
+git rev-parse HEAD: 05dc4a75c2051be5b2cd664512c97baaef54d6f2
+backup/HEAD.txt:    05dc4a75c2051be5b2cd664512c97baaef54d6f2
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 05dc4a75c2051be5b2cd664512c97baaef54d6f2
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T20:40:35 age=18 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 20:40 đến 20:59: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này). Dòng 2 có phép thử cho bốn đường duyệt khác trong `tests/test_client_reviewer_other_approvals.py` (`3ccffe8`): người duyệt của khách thứ nhất trong một tenant agency (có quyền bình luận và quyết định) gửi quyết định lên đối tượng của khách thứ hai (duyệt kế hoạch chiến dịch, quyết định phiên bản tri thức, quyết định mục tiêu công ty, duyệt yêu cầu hành động), cả bốn trả 404 và không gì được ghi; đối chứng: chủ tenant quyết định cả bốn đối tượng bằng chính bốn thân yêu cầu đó; dòng 1 có phép thử cho ghi tri thức giữa hai tenant với thân hợp lệ trong `tests/test_cross_tenant_resource_sweep.py`: chủ của tenant khác gửi bốn lệnh ghi (hai bản sửa đổi mới, quyết định một phiên bản tri thức, quyết định một mục tiêu công ty) dưới đường dẫn của tenant này, cả bốn trả 404 và không gì được ghi; đối chứng: chủ của tenant này gửi đúng bốn thân đó thì cả bốn được chấp nhận. Kiểm đột biến trên SQLite (3 lần chạy, đã hoàn nguyên sau mỗi lần: hạ vai trò yêu cầu của route duyệt yêu cầu hành động từ admin xuống viewer (`app/main.py`) thì phép thử của dòng 2 đỏ đúng ở cặp «yêu cầu hành động» (3,82 s: người duyệt của khách duyệt được yêu cầu của khách kia, trả 200 thay cho 404; ba đường kia vẫn 404); bỏ phép yêu cầu thành viên của kho tri thức (`require_tenant` trong hàm dựng `Store` của `app/knowledge_store.py`) thì phép thử của dòng 1 vẫn xanh (2,35 s): lớp khác giữ, là phép kiểm vai trò thành viên ngay sau đó trong cùng hàm dựng; không bỏ thêm lớp). Không sửa mã sản phẩm. Bộ mặc định trên cây `3ccffe8`: 1086 thu thập, 691 đạt, 395 bỏ qua, 0 lỗi, 43 subtest đạt (475,79 s); hai tệp phép thử: SQLite 3 đạt, 3 bỏ qua (7,74 s), lab 6 đạt (24,91 s)
+nhả khóa lúc 20:59:36 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

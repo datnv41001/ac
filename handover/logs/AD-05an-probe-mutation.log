@@ -1,0 +1,16 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_________________________________ test_probe __________________________________
+..\tmp\probe_mutate.py:92: in test_probe
+    _test(**values)
+tests\test_registry.py:332: in test_instruction_in_a_registry_bound_reply_is_refused_and_not_saved
+    assert outcomes[-1] == "invalid_contract_output" and refused["state"] in ("queued", "failed"), (sorted(refused), refused["journal"][-1])
+E   AssertionError: (['approved_assets', 'budget_microusd', 'checkpoints', 'deliverable_id', 'graph', 'id', ...], {'attempt_id': '9c600ed4-5e03-4981-9d91-72ce22464234', 'node_id': 'n01', 'plan_revision': 1, 'skill': 'content', ...})
+E   assert ('ok' == 'invalid_contract_output'
+E     
+E     - invalid_contract_output
+E     + ok)
+=========================== short test summary info ===========================
+FAILED ::test_probe - AssertionError: (['approved_assets', 'budget_microusd',...
+1 failed in 8.53s
+pytest exit=1

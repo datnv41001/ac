@@ -1,0 +1,46 @@
+{
+ "method": "post",
+ "path": "/api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/clarifications/approve",
+ "models": [
+  "Decision"
+ ],
+ "fields": {
+  "proposal": [
+   "ref36"
+  ],
+  "qualification_revision": [
+   "ref36"
+  ]
+ },
+ "ids": []
+}
+{
+ "method": "post",
+ "path": "/api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/business-workspace/briefs",
+ "models": [
+  "DraftBrief"
+ ],
+ "fields": {
+  "selections": [
+   "ref36"
+  ]
+ },
+ "ids": []
+}
+{
+ "method": "post",
+ "path": "/api/tenants/{tenant_id}/campaigns/{campaign_id}/business-desk/grants",
+ "models": [
+  "Grant"
+ ],
+ "fields": {
+  "key": [
+   "idpattern"
+  ],
+  "subject": [
+   "idpattern"
+  ]
+ },
+ "ids": []
+}
+keys of a row: ['fields', 'ids', 'method', 'models', 'path']

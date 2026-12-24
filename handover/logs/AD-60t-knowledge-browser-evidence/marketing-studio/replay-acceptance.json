@@ -1,0 +1,101 @@
+{
+  "provenance": "Saved real local-Qwen replies replayed into disposable SQLite; live HTTP/browser edits; no new inference in this job.",
+  "cases": [
+    {
+      "workflow": "WF-03/research-strategy-draft@3",
+      "source_checkout": "08cc65b4de4ae637d3a3bbd70b7e1e0eb6128f32",
+      "source_run": "fe8a7b40-4f5d-4e50-a4be-7accd31b9832",
+      "source_document": "c828e364-ebaa-4412-8d74-e90135d3a293",
+      "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+      "sessions": [
+        {
+          "viewport": [
+            1280,
+            850
+          ],
+          "browser": "159.0.8154.6",
+          "themes": [
+            "light",
+            "dark"
+          ],
+          "scroll_width": 1280,
+          "keyboard_open_to_fields_ms": 281
+        },
+        {
+          "viewport": [
+            820,
+            1180
+          ],
+          "browser": "159.0.8154.6",
+          "themes": [
+            "light",
+            "dark"
+          ],
+          "scroll_width": 820,
+          "keyboard_open_to_fields_ms": 234
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "browser": "159.0.8154.6",
+          "themes": [
+            "light",
+            "dark"
+          ],
+          "scroll_width": 390,
+          "keyboard_open_to_fields_ms": 172
+        }
+      ]
+    },
+    {
+      "workflow": "WF-13/landing-seo-draft@6",
+      "source_checkout": "08cc65b4de4ae637d3a3bbd70b7e1e0eb6128f32",
+      "source_run": "48b287ca-7341-4c0f-ba3f-e1da57e20e21",
+      "source_document": "8570fe9f-4e72-4e5c-9778-d4f152c4d323",
+      "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+      "sessions": [
+        {
+          "viewport": [
+            1280,
+            850
+          ],
+          "browser": "159.0.8154.6",
+          "themes": [
+            "light",
+            "dark"
+          ],
+          "scroll_width": 1280,
+          "keyboard_open_to_fields_ms": 140
+        },
+        {
+          "viewport": [
+            820,
+            1180
+          ],
+          "browser": "159.0.8154.6",
+          "themes": [
+            "light",
+            "dark"
+          ],
+          "scroll_width": 820,
+          "keyboard_open_to_fields_ms": 172
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "browser": "159.0.8154.6",
+          "themes": [
+            "light",
+            "dark"
+          ],
+          "scroll_width": 390,
+          "keyboard_open_to_fields_ms": 250
+        }
+      ]
+    }
+  ]
+}

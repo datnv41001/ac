@@ -1,0 +1,62 @@
+{
+  "source_sha": "ec7f755467a8da0f54fa2cbe66d3b701762d3c39",
+  "test_sha256": "efdfb42460ed9fa9173472aabee0e4b02e9ed12bcc1cfcac0198a0f803d057d4",
+  "synthetic": true,
+  "browser": "159.0.8154.6",
+  "sessions": [
+    {
+      "width": 1280,
+      "plan_digest": "9cac2584b29dd98133f0f661a657b7b4c198bf1dd54696ee8f384d566d3698f7",
+      "destination": {
+        "kind": "sandbox_landing",
+        "status": "approved",
+        "deliverable_id": "eb97e19c-2e29-4472-b9a5-625fa828a86d",
+        "package_id": "8524dd23-990b-4ce8-8c5e-e7f82daee966",
+        "package_digest": "d26f7886277c47d98ca33d7888ec38478ff06aad4b8de6bf33f508d18fd37ebe",
+        "studio_revision": 4,
+        "file_digest": "52837543ae216e6c2d65c64bbcbba1ff86c450642c0eee9637e55b130a1635fc",
+        "download_url": "/api/tenants/bd35247e-6856-4342-ac2b-efc8c8d8c2ea/deliverables/eb97e19c-2e29-4472-b9a5-625fa828a86d/studio/production/8524dd23-990b-4ce8-8c5e-e7f82daee966/files/landing.html"
+      },
+      "file_bytes": 5006,
+      "iframe_html_sha256": "52837543ae216e6c2d65c64bbcbba1ff86c450642c0eee9637e55b130a1635fc",
+      "headline": "Khay chia linh kiện Khe Gọn",
+      "sandbox_event_writes": 0
+    },
+    {
+      "width": 820,
+      "plan_digest": "9cac2584b29dd98133f0f661a657b7b4c198bf1dd54696ee8f384d566d3698f7",
+      "destination": {
+        "kind": "sandbox_landing",
+        "status": "approved",
+        "deliverable_id": "eb97e19c-2e29-4472-b9a5-625fa828a86d",
+        "package_id": "8524dd23-990b-4ce8-8c5e-e7f82daee966",
+        "package_digest": "d26f7886277c47d98ca33d7888ec38478ff06aad4b8de6bf33f508d18fd37ebe",
+        "studio_revision": 4,
+        "file_digest": "52837543ae216e6c2d65c64bbcbba1ff86c450642c0eee9637e55b130a1635fc",
+        "download_url": "/api/tenants/bd35247e-6856-4342-ac2b-efc8c8d8c2ea/deliverables/eb97e19c-2e29-4472-b9a5-625fa828a86d/studio/production/8524dd23-990b-4ce8-8c5e-e7f82daee966/files/landing.html"
+      },
+      "file_bytes": 5006,
+      "iframe_html_sha256": "52837543ae216e6c2d65c64bbcbba1ff86c450642c0eee9637e55b130a1635fc",
+      "headline": "Khay chia linh kiện Khe Gọn",
+      "sandbox_event_writes": 0
+    },
+    {
+      "width": 390,
+      "plan_digest": "9cac2584b29dd98133f0f661a657b7b4c198bf1dd54696ee8f384d566d3698f7",
+      "destination": {
+        "kind": "sandbox_landing",
+        "status": "approved",
+        "deliverable_id": "eb97e19c-2e29-4472-b9a5-625fa828a86d",
+        "package_id": "8524dd23-990b-4ce8-8c5e-e7f82daee966",
+        "package_digest": "d26f7886277c47d98ca33d7888ec38478ff06aad4b8de6bf33f508d18fd37ebe",
+        "studio_revision": 4,
+        "file_digest": "52837543ae216e6c2d65c64bbcbba1ff86c450642c0eee9637e55b130a1635fc",
+        "download_url": "/api/tenants/bd35247e-6856-4342-ac2b-efc8c8d8c2ea/deliverables/eb97e19c-2e29-4472-b9a5-625fa828a86d/studio/production/8524dd23-990b-4ce8-8c5e-e7f82daee966/files/landing.html"
+      },
+      "file_bytes": 5006,
+      "iframe_html_sha256": "52837543ae216e6c2d65c64bbcbba1ff86c450642c0eee9637e55b130a1635fc",
+      "headline": "Khay chia linh kiện Khe Gọn",
+      "sandbox_event_writes": 0
+    }
+  ]
+}

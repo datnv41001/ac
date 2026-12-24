@@ -1,0 +1,16 @@
+
+=== Lượt 61 (AD-05): đóng M3 và AD-05 ở mức L3 trong lab; tiêu chí (5) đạt kèm một ngoại lệ đã ghi (AD-53); thêm AD-55 và AD-56; lượt 62 chạy lại bộ PostgreSQL đầy đủ
+xác nhận lúc 2026-12-13 01:02:27
+git rev-parse HEAD: 8de27a6697c9efe3c531925e1255663da920f85b
+backup/HEAD.txt:    8de27a6697c9efe3c531925e1255663da920f85b
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 8de27a6697c9efe3c531925e1255663da920f85b
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-13T00:21:50 age=40 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-13, 00:21 đến 01:00: đóng M3 và AD-05 ở mức L3 trong lab (không gọi mô hình, không đổi mã). Lập phiếu M3 trước khi làm (`8b1e962`); đối chiếu điều lệ bằng đếm trong repo (49 module, 37 vai trò, 24 workflow; 18 nhóm nghiệp vụ, 10 hành trình, 21 tiêu chí năng lực AI) và đọc chính sách dòng của bảng `clients` trên lab; báo cáo tám câu ở lưu trữ phần A; hai phiếu chuyển sang phần E; thêm AD-55 và AD-56. Bộ mặc định không chạy lại vì không đổi mã (sàn gần nhất: cây `41a79b9`, 1097 thu thập, 694 đạt, 403 bỏ qua, 0 lỗi)
+nhả khóa lúc 01:02:29 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

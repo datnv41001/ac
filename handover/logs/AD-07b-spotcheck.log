@@ -1,0 +1,36 @@
+LEDGER: lines 382, bare LF 0, ends with CRLF True
+ARCHIVE: lines 1258, bare LF 0, ends with CRLF True
+LESSONS: lines 110, bare LF 0, ends with CRLF True
+ok   schedule line intact
+ok   counter «Lượt đã lấy khóa, tính dồn»
+ok   counter «Trong đó có tiến triển»
+ok   counter «Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng»
+ok   counter «Lượt BUSY hoặc BLOCKED: không có khóa»
+ok   counter «Lượt có tiến triển từ review 8 gần nhất»
+ok   counter «Lượt có tiến triển từ lần rà 32 gần nhất»
+ok   AD-07 row DONE with the closing
+ok   item totals row
+ok   status of every item row
+ok   Lịch
+ok   floor row
+ok   PG full row
+ok   fingerprint row unchanged
+ok   lab row unchanged
+ok   checkpoint
+ok   việc kế
+ok   no sheet of AD-07 left in section 8
+ok   milestone unchanged
+ok   M3 paragraph
+ok   AGY-03 risk row
+ok   Giai đoạn
+ok   Kiểm thử
+ok   Kế tiếp
+ok   no stale phrase left in the ledger
+ok   one AD-07 sheet in archive part E, right before part F
+ok   one journal row, six cells, first in the table
+ok   two decision rows of this run with six cells
+ok   one measurement row, two cells
+ok   lessons 105 and 106
+ok   module docs state the level
+closing facts file: True
+checks failed: 0

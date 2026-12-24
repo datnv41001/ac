@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r70.py", line 119, in <module>
+    assert HELD["held_http"] == 48 and HELD["held_codes"] == ["404"], HELD
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'held_http': 48, 'held_codes': ['403', '404']}

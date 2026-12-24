@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r62.py", line 184, in <module>
+    c.swap("| Kế tiếp |", "Lượt 61 (00:58): đóng M3 và AD-05 ở mức L3 trong lab, thêm AD-55 và AD-56",
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\run_close.py", line 151, in swap
+    assert self.rows[i].count(old) == 1, (prefix, self.rows[i].count(old))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('| Kế tiếp |', 0)

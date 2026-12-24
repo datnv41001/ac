@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r50.py", line 118, in <module>
+    f"năm trường 6, 10, 11, 14 và 15 của phiếu AD-05 từ {n(N['fields_then'])} lên {n(N['fields_now'])} ký tự (thêm {n(N['fields_added'])}, {n(N['fields_pct'])}%), trong đó trường 11 thêm {n(N['f11_added'])} và trường 14 thêm "
+                                                                                                                                              ~^^^^^^^^^^^^^^
+KeyError: 'fields_pct'

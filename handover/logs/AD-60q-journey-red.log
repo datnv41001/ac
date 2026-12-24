@@ -1,0 +1,18 @@
+tree 3831068 uncommitted=1 | measurement journey with the withdrawal step on the page of today (no button yet), started 09:49:48
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_staff_declare_outcomes_and_reconcile_one_with_a_receipt_from_the_page[sqlite] _
+tests\browser_influence_execution.py:1000: in test_staff_declare_outcomes_and_reconcile_one_with_a_receipt_from_the_page
+    expect(quan.locator(".influence-outcome-withdraw")).to_have_count(1)
+E   AssertionError: Locator expected to have count '1'
+E   Actual value: 0 
+E   Call log:
+E     - Expect "to_have_count" locator("#influence-list article").filter(has_text="Autumn serum launch, measured outcomes").locator(".influence-outcome").filter(has_text="Ứng viên: Minh Quân").locator(".influence-outcome-withdraw") with timeout 5000ms
+E     - waiting for locator("#influence-list article").filter(has_text="Autumn serum launch, measured outcomes").locator(".influence-outcome").filter(has_text="Ứng viên: Minh Quân").locator(".influence-outcome-withdraw")
+E       14 × locator resolved to 0 elements
+E          - unexpected value "0"
+=========================== short test summary info ===========================
+FAILED tests/browser_influence_execution.py::test_staff_declare_outcomes_and_reconcile_one_with_a_receipt_from_the_page[sqlite]
+1 failed in 48.22s
+pytest exit=1
+ended 09:50:50

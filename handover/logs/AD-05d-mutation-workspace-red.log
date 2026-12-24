@@ -1,0 +1,23 @@
+.sFs.s                                                                   [100%]
+================================== FAILURES ===================================
+_ test_workspace_request_key_of_another_user_opens_only_the_callers_own_workspace[sqlite] _
+
+api = <starlette.testclient.TestClient object at 0x0000022736507E90>
+
+    def test_workspace_request_key_of_another_user_opens_only_the_callers_own_workspace(api):
+        first, second = account(api, "AgencyA"), account(api, "WorkspaceB")
+        body = {"request_id": str(uuid4()), "organization_name": "Studio shared key", "mode": "agency"}
+        opened = api.post("/api/me/workspaces", headers=first["headers"], json=body)
+        assert opened.status_code == 201, opened.text
+        again = api.post("/api/me/workspaces", headers=first["headers"], json=body)
+        assert again.status_code == 201 and again.json() == opened.json()
+        assert api.post("/api/me/workspaces", headers=first["headers"], json=body | {"organization_name": "Another name"}).status_code == 409
+        copied = api.post("/api/me/workspaces", headers=second["headers"], json=body)
+>       assert copied.status_code == 201 and copied.json()["tenant_id"] != opened.json()["tenant_id"]
+E       assert (409 == 201)
+E        +  where 409 = <Response [409 Conflict]>.status_code
+
+tests\test_body_identifier_misc.py:39: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_body_identifier_misc.py::test_workspace_request_key_of_another_user_opens_only_the_callers_own_workspace[sqlite]
+1 failed, 2 passed, 3 skipped in 1.94s

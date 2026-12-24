@@ -1,0 +1,11 @@
+five lines from the run-42 order bullet to the run-43 order bullet:
+   2000 - Next run order written in the ledger after run 42: run 43 (lock item `AD-05`) starts directly
+   562 - SUPERSEDED after run 43 (the knowledge group is closed; one counter had to be corrected): the
+   3601 - Forty-third scheduled run (lock item `AD-05`, token log `AD-05w-run-begin.out`, 15:31:06 to 1
+   914 - DEFECT OF MINE, corrected in the same turn (`b911835`; lock taken again 16:00:23 and released
+   2353 - Next run order written in the ledger after run 43: run 44 (lock item `AD-05`) starts directly
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r43_memory_verify2.py", line 15, in <module>
+    assert [r[:22] for r in block[1:4]] == ["- SUPERSEDED after run", "- Forty-third schedul", "- DEFECT OF MINE, corr"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

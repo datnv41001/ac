@@ -1,0 +1,16 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_threat_model_names_every_operation_layer_test_and_gap_of_the_four_sandbox_modules _
+tests\test_threat_model_stage3.py:41: in test_threat_model_names_every_operation_layer_test_and_gap_of_the_four_sandbox_modules
+    document = DOCUMENT.read_text(encoding="utf-8")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\PC\\Documents\\Codex\\2026-11-23\\o\\outputs\\AMC-STRATEGY-PROVENANCE-01\\main\\docs\\AMC-THREAT-MODEL-STAGE3.md'
+=========================== short test summary info ===========================
+FAILED tests/test_threat_model_stage3.py::test_threat_model_names_every_operation_layer_test_and_gap_of_the_four_sandbox_modules
+1 failed in 0.26s

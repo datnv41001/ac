@@ -1,0 +1,5 @@
+tree 3831068 uncommitted=2 | the brief journey tests/browser_influence.py run again on the page with the withdraw part, started 10:00:08
+.                                                                        [100%]
+1 passed in 199.31s (0:03:19)
+pytest exit=0
+ended 10:03:36

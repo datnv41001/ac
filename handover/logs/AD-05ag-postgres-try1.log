@@ -1,0 +1,38 @@
+.F                                                                       [100%]
+================================== FAILURES ===================================
+_ test_insert_policy_accepts_the_block_of_the_commission_of_the_run_that_produced_the_document _
+
+api_for_research = <httpx.Client object at 0x000001BEAE759EB0>
+
+    @pg
+    def test_insert_policy_accepts_the_block_of_the_commission_of_the_run_that_produced_the_document(api_for_research):
+        api = api_for_research
+        with commission_lab(api) as ctx:
+            owner, base, doc, headers = ctx["owner"], ctx["base"], ctx["doc"], ctx["owner"]["headers"]
+            prepare_review(api, ctx)
+            report = api.get(doc, headers=headers).json()["qa_evidence"]
+            # The share of a document that a commissioned run produced writes its block through the policy: the six public
+            # fields of the approved plan revision the run was commissioned from.
+>           shared = create(api, doc + "/share", owner, {
+                "expires_at": (utcnow() + timedelta(hours=3)).isoformat(),
+                "expected_qa_revision": report["qa_revision"], "expected_content_digest": report["content_digest"]})
+
+tests\test_review_plan_context_policy.py:108: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+api = <httpx.Client object at 0x000001BEAE759EB0>
+path = '/api/tenants/86e9b6df-6c63-4387-918a-f4e7c7a03652/deliverables/eae9fef2-401e-4997-b44a-efa44df1e9ae/share'
+actor = {'access_token': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1NDE3NWE2Yy02M2M5LTQ4ZDItOGY4Yy04ZDBhY2NkMjRmZDEiLCJ...'user_id': '54175a6c-63c9-48d2-8f8c-8d0accd24fd1', 'pending_workspace_id': '86e9b6df-6c63-4387-918a-f4e7c7a03652', ...}
+payload = {'expires_at': '2026-12-12T16:19:42.655797+00:00', 'expected_qa_revision': 2, 'expected_content_digest': 'e21aa8aeeea60d5392f5dc80f0784addca1671e1354eef8bb37e1e3000f8ca3d'}
+
+    def create(api, path, actor, payload):
+        response = api.post(path, headers=actor["headers"], json=payload)
+>       assert response.status_code == 201, (path, response.status_code, response.text)
+E       AssertionError: ('/api/tenants/86e9b6df-6c63-4387-918a-f4e7c7a03652/deliverables/eae9fef2-401e-4997-b44a-efa44df1e9ae/share', 409, '{"detail":"Internal Marketing drafts require independent QA and cannot be shared through the client portal"}')
+E       assert 409 == 201
+E        +  where 409 = <Response [409 Conflict]>.status_code
+
+tests\agency_fixtures.py:72: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_review_plan_context_policy.py::test_insert_policy_accepts_the_block_of_the_commission_of_the_run_that_produced_the_document
+1 failed, 1 passed in 12.64s

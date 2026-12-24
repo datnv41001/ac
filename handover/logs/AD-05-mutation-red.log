@@ -1,0 +1,226 @@
+FFFFFFssssss.s..ss                                                       [100%]
+================================== FAILURES ===================================
+_ test_failed_request_returns_one_generic_body_and_leaves_no_row[sqlite-service-clients] _
+
+quiet = <starlette.testclient.TestClient object at 0x000002C4E3716900>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002C4E3C2DD00>
+route = 'clients', kind = 'service'
+
+    @pytest.mark.parametrize("route", ROUTES)
+    @pytest.mark.parametrize("kind", ["service", "database"])
+    def test_failed_request_returns_one_generic_body_and_leaves_no_row(quiet, monkeypatch, route, kind):
+        marks = markers()
+        owner, other = account(quiet, "AgencyA"), account(quiet, "WorkspaceB")
+        bases = {}
+        for actor, label in ((owner, "A"), (other, "B")):
+            base = bases[actor["id"]] = f"/api/tenants/{actor['tenant']}"
+            actor["client"] = create(quiet, base + "/clients", actor, {"name": f"Client {label}"})["id"]
+            actor["brand"] = create(quiet, base + "/brands", actor, {"client_id": actor["client"], "name": f"Brand {label}"})["id"]
+        name = "Refused " + uuid4().hex
+    
+        def payload(actor):
+            return {"clients": lambda: {"name": name},
+                    "brands": lambda: {"client_id": actor["client"], "name": name},
+                    "campaigns": lambda: {"brand_id": actor["brand"], "name": name, "brief": "Synthetic marketing brief",
+                                          "objective": "Verify error hygiene"}}[route]()
+    
+        bodies = []
+        with monkeypatch.context() as patch:
+            patch.setattr(*failing(marks, kind))
+            for actor in (owner, other):
+                response = quiet.post(bases[actor["id"]] + "/" + route, headers=actor["headers"], json=payload(actor))
+                assert response.status_code == 500, response.text
+>               assert not any(value in response.text for value in marks.values()), response.text
+E               AssertionError: {"detail":"synthetic service failure SYNTHETIC-SIGNING-KEY-796d4a2b501c461d86711e79a8dcef69 SYNTHETIC-NOTE-OF-ANOTHER-TENANT-796d4a2b501c461d86711e79a8dcef69"}
+E               assert not True
+E                +  where True = any(<generator object test_failed_request_returns_one_generic_body_and_leaves_no_row.<locals>.<genexpr> at 0x000002C4E3FADCB0>)
+
+tests\test_error_response_hygiene.py:92: AssertionError
+_ test_failed_request_returns_one_generic_body_and_leaves_no_row[sqlite-service-brands] _
+
+quiet = <starlette.testclient.TestClient object at 0x000002C4E3EC8230>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002C4E3F77770>
+route = 'brands', kind = 'service'
+
+    @pytest.mark.parametrize("route", ROUTES)
+    @pytest.mark.parametrize("kind", ["service", "database"])
+    def test_failed_request_returns_one_generic_body_and_leaves_no_row(quiet, monkeypatch, route, kind):
+        marks = markers()
+        owner, other = account(quiet, "AgencyA"), account(quiet, "WorkspaceB")
+        bases = {}
+        for actor, label in ((owner, "A"), (other, "B")):
+            base = bases[actor["id"]] = f"/api/tenants/{actor['tenant']}"
+            actor["client"] = create(quiet, base + "/clients", actor, {"name": f"Client {label}"})["id"]
+            actor["brand"] = create(quiet, base + "/brands", actor, {"client_id": actor["client"], "name": f"Brand {label}"})["id"]
+        name = "Refused " + uuid4().hex
+    
+        def payload(actor):
+            return {"clients": lambda: {"name": name},
+                    "brands": lambda: {"client_id": actor["client"], "name": name},
+                    "campaigns": lambda: {"brand_id": actor["brand"], "name": name, "brief": "Synthetic marketing brief",
+                                          "objective": "Verify error hygiene"}}[route]()
+    
+        bodies = []
+        with monkeypatch.context() as patch:
+            patch.setattr(*failing(marks, kind))
+            for actor in (owner, other):
+                response = quiet.post(bases[actor["id"]] + "/" + route, headers=actor["headers"], json=payload(actor))
+                assert response.status_code == 500, response.text
+>               assert not any(value in response.text for value in marks.values()), response.text
+E               AssertionError: {"detail":"synthetic service failure SYNTHETIC-SIGNING-KEY-e3729e4573f948cc8d9eef7444aea059 SYNTHETIC-NOTE-OF-ANOTHER-TENANT-e3729e4573f948cc8d9eef7444aea059"}
+E               assert not True
+E                +  where True = any(<generator object test_failed_request_returns_one_generic_body_and_leaves_no_row.<locals>.<genexpr> at 0x000002C4E40976B0>)
+
+tests\test_error_response_hygiene.py:92: AssertionError
+_ test_failed_request_returns_one_generic_body_and_leaves_no_row[sqlite-service-campaigns] _
+
+quiet = <starlette.testclient.TestClient object at 0x000002C4E3F77530>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002C4E3FE4590>
+route = 'campaigns', kind = 'service'
+
+    @pytest.mark.parametrize("route", ROUTES)
+    @pytest.mark.parametrize("kind", ["service", "database"])
+    def test_failed_request_returns_one_generic_body_and_leaves_no_row(quiet, monkeypatch, route, kind):
+        marks = markers()
+        owner, other = account(quiet, "AgencyA"), account(quiet, "WorkspaceB")
+        bases = {}
+        for actor, label in ((owner, "A"), (other, "B")):
+            base = bases[actor["id"]] = f"/api/tenants/{actor['tenant']}"
+            actor["client"] = create(quiet, base + "/clients", actor, {"name": f"Client {label}"})["id"]
+            actor["brand"] = create(quiet, base + "/brands", actor, {"client_id": actor["client"], "name": f"Brand {label}"})["id"]
+        name = "Refused " + uuid4().hex
+    
+        def payload(actor):
+            return {"clients": lambda: {"name": name},
+                    "brands": lambda: {"client_id": actor["client"], "name": name},
+                    "campaigns": lambda: {"brand_id": actor["brand"], "name": name, "brief": "Synthetic marketing brief",
+                                          "objective": "Verify error hygiene"}}[route]()
+    
+        bodies = []
+        with monkeypatch.context() as patch:
+            patch.setattr(*failing(marks, kind))
+            for actor in (owner, other):
+                response = quiet.post(bases[actor["id"]] + "/" + route, headers=actor["headers"], json=payload(actor))
+                assert response.status_code == 500, response.text
+>               assert not any(value in response.text for value in marks.values()), response.text
+E               AssertionError: {"detail":"synthetic service failure SYNTHETIC-SIGNING-KEY-412807c94dfd4d868a79cbaef829ce10 SYNTHETIC-NOTE-OF-ANOTHER-TENANT-412807c94dfd4d868a79cbaef829ce10"}
+E               assert not True
+E                +  where True = any(<generator object test_failed_request_returns_one_generic_body_and_leaves_no_row.<locals>.<genexpr> at 0x000002C4E4097780>)
+
+tests\test_error_response_hygiene.py:92: AssertionError
+_ test_failed_request_returns_one_generic_body_and_leaves_no_row[sqlite-database-clients] _
+
+quiet = <starlette.testclient.TestClient object at 0x000002C4E40666C0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002C4E40DED80>
+route = 'clients', kind = 'database'
+
+    @pytest.mark.parametrize("route", ROUTES)
+    @pytest.mark.parametrize("kind", ["service", "database"])
+    def test_failed_request_returns_one_generic_body_and_leaves_no_row(quiet, monkeypatch, route, kind):
+        marks = markers()
+        owner, other = account(quiet, "AgencyA"), account(quiet, "WorkspaceB")
+        bases = {}
+        for actor, label in ((owner, "A"), (other, "B")):
+            base = bases[actor["id"]] = f"/api/tenants/{actor['tenant']}"
+            actor["client"] = create(quiet, base + "/clients", actor, {"name": f"Client {label}"})["id"]
+            actor["brand"] = create(quiet, base + "/brands", actor, {"client_id": actor["client"], "name": f"Brand {label}"})["id"]
+        name = "Refused " + uuid4().hex
+    
+        def payload(actor):
+            return {"clients": lambda: {"name": name},
+                    "brands": lambda: {"client_id": actor["client"], "name": name},
+                    "campaigns": lambda: {"brand_id": actor["brand"], "name": name, "brief": "Synthetic marketing brief",
+                                          "objective": "Verify error hygiene"}}[route]()
+    
+        bodies = []
+        with monkeypatch.context() as patch:
+            patch.setattr(*failing(marks, kind))
+            for actor in (owner, other):
+                response = quiet.post(bases[actor["id"]] + "/" + route, headers=actor["headers"], json=payload(actor))
+                assert response.status_code == 500, response.text
+>               assert not any(value in response.text for value in marks.values()), response.text
+E               AssertionError: {"detail":"synthetic database failure postgresql://app:SYNTHETIC-PASSWORD-f91676c61ce9428cac5de8690f1fc5eb@db.invalid/amc\n[SQL: INSERT INTO synthetic (note, key) VALUES (%(note)s, %(key)s)]\n[parameters: {'note': 'SYNTHETIC-NOTE-OF-ANOTHER-TENANT-f91676c61ce9428cac5de8690f1fc5eb', 'key': 'SYNTHETIC-SIGNING-KEY-f91676c61ce9428cac5de8690f1fc5eb'}]"}
+E               assert not True
+E                +  where True = any(<generator object test_failed_request_returns_one_generic_body_and_leaves_no_row.<locals>.<genexpr> at 0x000002C4E4102A80>)
+
+tests\test_error_response_hygiene.py:92: AssertionError
+_ test_failed_request_returns_one_generic_body_and_leaves_no_row[sqlite-database-brands] _
+
+quiet = <starlette.testclient.TestClient object at 0x000002C4E3FD3BC0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002C4E416D700>
+route = 'brands', kind = 'database'
+
+    @pytest.mark.parametrize("route", ROUTES)
+    @pytest.mark.parametrize("kind", ["service", "database"])
+    def test_failed_request_returns_one_generic_body_and_leaves_no_row(quiet, monkeypatch, route, kind):
+        marks = markers()
+        owner, other = account(quiet, "AgencyA"), account(quiet, "WorkspaceB")
+        bases = {}
+        for actor, label in ((owner, "A"), (other, "B")):
+            base = bases[actor["id"]] = f"/api/tenants/{actor['tenant']}"
+            actor["client"] = create(quiet, base + "/clients", actor, {"name": f"Client {label}"})["id"]
+            actor["brand"] = create(quiet, base + "/brands", actor, {"client_id": actor["client"], "name": f"Brand {label}"})["id"]
+        name = "Refused " + uuid4().hex
+    
+        def payload(actor):
+            return {"clients": lambda: {"name": name},
+                    "brands": lambda: {"client_id": actor["client"], "name": name},
+                    "campaigns": lambda: {"brand_id": actor["brand"], "name": name, "brief": "Synthetic marketing brief",
+                                          "objective": "Verify error hygiene"}}[route]()
+    
+        bodies = []
+        with monkeypatch.context() as patch:
+            patch.setattr(*failing(marks, kind))
+            for actor in (owner, other):
+                response = quiet.post(bases[actor["id"]] + "/" + route, headers=actor["headers"], json=payload(actor))
+                assert response.status_code == 500, response.text
+>               assert not any(value in response.text for value in marks.values()), response.text
+E               AssertionError: {"detail":"synthetic database failure postgresql://app:SYNTHETIC-PASSWORD-f14b1d9c32164b15986a39c9ca18c1c2@db.invalid/amc\n[SQL: INSERT INTO synthetic (note, key) VALUES (%(note)s, %(key)s)]\n[parameters: {'note': 'SYNTHETIC-NOTE-OF-ANOTHER-TENANT-f14b1d9c32164b15986a39c9ca18c1c2', 'key': 'SYNTHETIC-SIGNING-KEY-f14b1d9c32164b15986a39c9ca18c1c2'}]"}
+E               assert not True
+E                +  where True = any(<generator object test_failed_request_returns_one_generic_body_and_leaves_no_row.<locals>.<genexpr> at 0x000002C4E418E9B0>)
+
+tests\test_error_response_hygiene.py:92: AssertionError
+_ test_failed_request_returns_one_generic_body_and_leaves_no_row[sqlite-database-campaigns] _
+
+quiet = <starlette.testclient.TestClient object at 0x000002C4E3FE5940>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002C4E412D310>
+route = 'campaigns', kind = 'database'
+
+    @pytest.mark.parametrize("route", ROUTES)
+    @pytest.mark.parametrize("kind", ["service", "database"])
+    def test_failed_request_returns_one_generic_body_and_leaves_no_row(quiet, monkeypatch, route, kind):
+        marks = markers()
+        owner, other = account(quiet, "AgencyA"), account(quiet, "WorkspaceB")
+        bases = {}
+        for actor, label in ((owner, "A"), (other, "B")):
+            base = bases[actor["id"]] = f"/api/tenants/{actor['tenant']}"
+            actor["client"] = create(quiet, base + "/clients", actor, {"name": f"Client {label}"})["id"]
+            actor["brand"] = create(quiet, base + "/brands", actor, {"client_id": actor["client"], "name": f"Brand {label}"})["id"]
+        name = "Refused " + uuid4().hex
+    
+        def payload(actor):
+            return {"clients": lambda: {"name": name},
+                    "brands": lambda: {"client_id": actor["client"], "name": name},
+                    "campaigns": lambda: {"brand_id": actor["brand"], "name": name, "brief": "Synthetic marketing brief",
+                                          "objective": "Verify error hygiene"}}[route]()
+    
+        bodies = []
+        with monkeypatch.context() as patch:
+            patch.setattr(*failing(marks, kind))
+            for actor in (owner, other):
+                response = quiet.post(bases[actor["id"]] + "/" + route, headers=actor["headers"], json=payload(actor))
+                assert response.status_code == 500, response.text
+>               assert not any(value in response.text for value in marks.values()), response.text
+E               AssertionError: {"detail":"synthetic database failure postgresql://app:SYNTHETIC-PASSWORD-007c20e0d3fe493d8d8dc083b061af49@db.invalid/amc\n[SQL: INSERT INTO synthetic (note, key) VALUES (%(note)s, %(key)s)]\n[parameters: {'note': 'SYNTHETIC-NOTE-OF-ANOTHER-TENANT-007c20e0d3fe493d8d8dc083b061af49', 'key': 'SYNTHETIC-SIGNING-KEY-007c20e0d3fe493d8d8dc083b061af49'}]"}
+E               assert not True
+E                +  where True = any(<generator object test_failed_request_returns_one_generic_body_and_leaves_no_row.<locals>.<genexpr> at 0x000002C4E4102B50>)
+
+tests\test_error_response_hygiene.py:92: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_error_response_hygiene.py::test_failed_request_returns_one_generic_body_and_leaves_no_row[sqlite-service-clients]
+FAILED tests/test_error_response_hygiene.py::test_failed_request_returns_one_generic_body_and_leaves_no_row[sqlite-service-brands]
+FAILED tests/test_error_response_hygiene.py::test_failed_request_returns_one_generic_body_and_leaves_no_row[sqlite-service-campaigns]
+FAILED tests/test_error_response_hygiene.py::test_failed_request_returns_one_generic_body_and_leaves_no_row[sqlite-database-clients]
+FAILED tests/test_error_response_hygiene.py::test_failed_request_returns_one_generic_body_and_leaves_no_row[sqlite-database-brands]
+FAILED tests/test_error_response_hygiene.py::test_failed_request_returns_one_generic_body_and_leaves_no_row[sqlite-database-campaigns]
+6 failed, 3 passed, 9 skipped in 4.86s

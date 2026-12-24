@@ -1,0 +1,7 @@
+lock item: AD-60 | started: 2026-12-14T15:23:58 | token lines: 1
+masked copy of run-begin holds the same item and start: True | lock token line is in the run-begin record: True
+lock mtime: 15:23:58 | now: 16:14:16
+HEAD: 2d4fb97 == expected: True | branch: main
+backup HEAD.txt starts with prev HEAD: True
+dirty files: 0 | tally lines: 20 == 20 | folded: 20 == 20
+PRE-WRITE OK: True

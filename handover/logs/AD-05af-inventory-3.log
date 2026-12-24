@@ -1,0 +1,36 @@
+{
+ "read_at_commit": "4821b76",
+ "routes_with_body": 69,
+ "routes_with_a_secret_field": 6,
+ "secret_routes_sanitized": 6,
+ "secret_routes_tested": 6,
+ "sanitized_endpoints": [
+  "register",
+  "login",
+  "verify_email",
+  "preview_link",
+  "accept_link",
+  "reauthenticate"
+ ],
+ "routers_included_outside_main": [
+  "app/c3_studio_routes.py:25"
+ ],
+ "routers_included_in_main": 22,
+ "mounts": [
+  "app/main.py:89"
+ ],
+ "exception_handlers_and_middleware": [
+  "app/main.py:524",
+  "app/main.py:527"
+ ],
+ "body_routes_without_session": [
+  "POST /api/auth/register",
+  "POST /api/auth/login"
+ ]
+}
+  POST /api/auth/verify-email | secret ['token'] | session True | sanitized True | tested True
+  POST /api/auth/reauthenticate | secret ['password'] | session True | sanitized True | tested True
+  POST /api/me/invitation-link | secret ['token'] | session True | sanitized True | tested True
+  POST /api/me/invitation-link/accept | secret ['token'] | session True | sanitized True | tested True
+  POST /api/auth/register | secret ['password'] | session False | sanitized True | tested True
+  POST /api/auth/login | secret ['password'] | session False | sanitized True | tested True

@@ -1,0 +1,151 @@
+Fs                                                                       [100%]
+================================== FAILURES ===================================
+_ test_a_record_of_another_scope_is_not_a_vocabulary_value_and_is_refused_before_any_lookup[sqlite] _
+
+api = <starlette.testclient.TestClient object at 0x0000026AACFFF560>
+
+    def test_a_record_of_another_scope_is_not_a_vocabulary_value_and_is_refused_before_any_lookup(api):
+        _, foreign = commission(api, *lab(api, "VocabOther"))
+        owner, base, campaign, client, brand, viewer = lab(api, "VocabPlan")
+        engine = base + "/campaigns/" + campaign + "/engine"
+        snaps, _ = prepare_inputs(api, owner, viewer, client, brand, campaign, CASES[1], workflows=(c3_assets.LANDING,))
+        # The other tenant's real plan id, named as an intake field of this tenant's plan: refused before any lookup; no plan is left behind.
+        key = uuid4().hex
+>       refused = api.post(engine + "/plans", headers=owner["headers"], json=proposal(snaps) | {"key": key, "intake_fields": [{"id": foreign["id"]}]})
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_vocabulary_identifier_scope.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\work\review-venv\Lib\site-packages\httpx2\_client.py:1198: in post
+    return self.request(
+..\..\..\work\review-venv\Lib\site-packages\starlette\testclient.py:518: in request
+    return super().request(
+..\..\..\work\review-venv\Lib\site-packages\httpx2\_client.py:791: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\httpx2\_client.py:988: in send
+    raise exc
+..\..\..\work\review-venv\Lib\site-packages\httpx2\_client.py:982: in send
+    response.read()
+..\..\..\work\review-venv\Lib\site-packages\httpx2\_models.py:890: in read
+    self._content = b"".join(self.iter_bytes())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\httpx2\_models.py:906: in iter_bytes
+    for raw_bytes in self.iter_raw():
+                     ^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\httpx2\_models.py:961: in iter_raw
+    for raw_stream_bytes in self.stream:
+                            ^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\httpx2\_client.py:138: in __iter__
+    yield from self._stream
+..\..\..\work\review-venv\Lib\site-packages\starlette\testclient.py:384: in iter_body
+    exit_stack.close()
+..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:618: in close
+    self.__exit__(None, None, None)
+..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:610: in __exit__
+    raise exc_details[1]
+..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:595: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\starlette\testclient.py:399: in close_app
+    raise exception
+..\..\..\work\review-venv\Lib\site-packages\anyio\from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\starlette\testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\applications.py:1224: in __call__
+    await super().__call__(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\starlette\applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\starlette\middleware\errors.py:186: in __call__
+    raise exc
+..\..\..\work\review-venv\Lib\site-packages\starlette\middleware\errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\telemetry\_asgi.py:151: in __call__
+    await self.app(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\_body_limit.py:80: in __call__
+    await self.app(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\starlette\middleware\exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\..\..\work\review-venv\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\starlette\routing.py:683: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:2929: in app
+    await route.handle(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:1916: in handle
+    await self.original_router.handle(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:3015: in handle
+    await included_router._handle_selected(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:1945: in _handle_selected
+    await original_route.handle(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:1373: in handle
+    await effective_context.app(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:175: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\..\..\work\review-venv\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:161: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:762: in app
+    raw_response = await run_endpoint_function(
+..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:383: in run_endpoint_function
+    return await run_in_threadpool(
+..\..\..\work\review-venv\Lib\site-packages\starlette\concurrency.py:34: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\anyio\to_thread.py:65: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+..\..\..\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py:2779: in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py:1124: in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\fastapi\telemetry\_api.py:244: in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+app\campaign_planner.py:231: in propose
+    return s.command("campaign_plan", body, make, target=campaign_id, fingerprint_input=inputs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\knowledge_store.py:170: in command
+    result, visibility, snapshot = action(at)
+                                   ^^^^^^^^^^
+app\campaign_planner.py:221: in make
+    return compose_plan(s, campaign_id, selected, body, new_id()), "restricted", None
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\campaign_planner_pack.py:111: in compose_plan
+    plan["intake_contract"] = business_intake.issue(plan, intake_source, body.intake_fields, plan["manifests"][source_kind])
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+plan = {'id': '48aea945-c9cb-4ba5-a58e-ffb6f83d4758', 'scope': {'tenant_id': 'b7c53f6e-0f5e-4fc6-afff-017de32f055b', 'client_...d': '4defdd0b-a1c4-40d9-a96e-8ea0b02035fc'}, 'campaign_id': '4defdd0b-a1c4-40d9-a96e-8ea0b02035fc', 'revision': 1, ...}
+projection = {'company': 'Kỹ thuật Sông Lam', 'brand': 'Xưởng bơm Lam', 'product': 'Dịch vụ kiểm tra bơm Lam', 'sku': 'BOM-KT', ...}
+selection = [IntakeField(id='8e18dba6-1de2-4b7e-aa8f-aad0580bbfd3', required=True)]
+source = {'id': '14eb2976-acf6-460c-9ca5-c1d734d468bb', 'digest': '058a926a95d7b315c303a3ea4a01afe67b00a6dd8c84ba8ddde3cc61bbd810e7', 'brief_id': '91a62c3c-6e44-4158-946c-f2171d892637', 'workflow': 'WF-13/landing-seo-draft@6'}
+
+    def issue(plan, projection, selection, source):
+        action, unit = plan["buyer_action"], plan["selling_unit"]
+        vi = plan["locale"] == "vi-VN"
+        brief_fields = submitted_fields(projection["task_intent"], strict=True)
+        defaults = (["box_count" if unit == "box" else "quantity", "destination", "need_date"] if action == "rfq"
+                    else ["quantity", "site", "preferred_time"])
+        allowed = set(defaults) | ({"quantity"} if action == "rfq" else {"receiving_shift"})
+        chosen = selection or [IntakeField(id=k) for k in (brief_fields or defaults)]
+        ids = [f.id for f in chosen]
+>       mappings = [FIELDS[k][0] for k in ids]
+                    ^^^^^^^^^
+E       KeyError: '8e18dba6-1de2-4b7e-aa8f-aad0580bbfd3'
+
+app\business_intake.py:69: KeyError
+=========================== short test summary info ===========================
+FAILED tests/test_vocabulary_identifier_scope.py::test_a_record_of_another_scope_is_not_a_vocabulary_value_and_is_refused_before_any_lookup[sqlite]
+1 failed, 1 skipped in 5.31s

@@ -1,0 +1,5 @@
+tree e7c2ee0 uncommitted=0 | default suite (SQLite), AMC_TEST_PG unset, started 04:41:43 on the clean tree of the item commit (page part fou
+PROVISIONAL PLACEHOLDER while the real suite still runs (numbers copied from the run-103 suite log, to be replaced by the real ones)
+759 passed, 475 skipped, 43 subtests passed in 637.70s (0:10:37)
+pytest exit=0
+suite end 00:00:00

@@ -1,0 +1,22 @@
+removed 19 | added 19
+  OLD ## 0. Trạng thái hiện tại | | Hạng mục đang làm | `AD-05` đang làm
+  OLD ## 0. Trạng thái hiện tại | | Việc kế | `AD-05`, từ lượt 55: viết 
+  OLD ## 0. Trạng thái hiện tại | | Lượt trước | Lượt định kỳ 2026-12-12
+  OLD ## 0. Trạng thái hiện tại | | Lịch | Lời gọi vẫn trùng khít với bả
+  OLD ## 0. Trạng thái hiện tại | | Sàn test | Mặc định (SQLite): chạy l
+  OLD ## 0. Trạng thái hiện tại | | Lượt đã lấy khóa, tính dồn | 54 | Kh
+  OLD ## 0. Trạng thái hiện tại | | Trong đó có tiến triển | 54 | Không 
+  OLD ## 0. Trạng thái hiện tại | | Lượt có tiến triển từ review 8 gần n
+  OLD ## 0. Trạng thái hiện tại | | Lượt có tiến triển từ lần rà 32 gần 
+  OLD ## 0. Trạng thái hiện tại | **Checkpoint cho lượt kế (ghi lúc 21:2
+  OLD ## 7. Hạng mục | | AD-05 | 2 · Viết phép thử âm còn thi
+  OLD ## 8. Phiếu hạng mục đang là | | 6. Scope | Theo thứ tự dòng thiếu tr
+  OLD ## 8. Phiếu hạng mục đang là | | 10. Acceptance criteria | Mọi dòng t
+  OLD ## 8. Phiếu hạng mục đang là | | 11. Test requirements | ruff; phép t
+  OLD ## 8. Phiếu hạng mục đang là | | 14. Required evidence | `$W/evidence
+  OLD ## 8. Phiếu hạng mục đang là | | 15. Stop, rollback, handoff | Sắp hế
+  OLD ## 11. Rủi ro và blocker | | Chín dòng thiếu của ma trận chưa đón
+  OLD ## 12. Bảng điều khiển và ch | | Kiểm thử | Mặc định 1086 phép thử tr
+  OLD ## 12. Bảng điều khiển và ch | | Kế tiếp | M3: AD-05 tiếp tục (2 thao
+sections of added lines: ['## 0. Trạng thái hiện tại', '## 11. Rủi ro và blocker', '## 12. Bảng điều khiển và ch', '## 7. Hạng mục', '## 8. Phiếu hạng mục đang là']
+same multiset of prefixes: False

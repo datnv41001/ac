@@ -1,0 +1,16 @@
+
+=== Lượt 42 · AD-05: review quản trị lần thứ năm (tám lượt 34 đến 41: 243 phút, trong đó một lượt 90 phút vì gián đoạn; 16 commit; không commit nào chạm mã sản phẩm; không lỗi bảo mật nào lộ ra); sửa số trường chưa đối chiếu của dòng 3: 26 ở 8 route đã quét và 54 kể cả route mới (lượt 41 ghi 17 ở 7 route); đọc đối chiếu phép thử có sẵn của 11 route mới (5 route có chỗ gọi POST; phép tìm theo chữ có bỏ sót); quyết định xếp trường mã theo loại tham chiếu trước khi viết phép thử; đề xuất G-9 gửi chủ dự án; dòng blocker ở mục 11 viết lại theo trạng thái hiện tại — không có phép thử mới, không chạy bộ mặc định vì không đổi mã
+xác nhận lúc 2026-12-12 15:27:49
+git rev-parse HEAD: 7cebea5741b0129da107739342f19f0921c557e3
+backup/HEAD.txt:    7cebea5741b0129da107739342f19f0921c557e3
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 7cebea5741b0129da107739342f19f0921c557e3
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T15:10:00 age=17 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 15:10 đến 15:27: `AD-05` (IN_PROGRESS), review quản trị tám lượt (lần thứ 5) ở đầu lượt: tám lượt dùng 243 phút (153 phút nếu không tính một lượt gián đoạn 90 phút), 16 commit, không commit nào chạm mã sản phẩm, bộ mặc định chiếm 38% thời gian của bảy lượt không gián đoạn; không lỗi bảo mật nào lộ ra; các phát hiện và đổi cách làm ghi ở lưu trữ phần A. Đọc đối chiếu phép thử có sẵn của 11 route mới: 5 route có chỗ gọi POST; 6 route không thấy nhưng phép tìm có bỏ sót. Sửa số của lượt 15:00: trường chưa đối chiếu ở route đã quét là 26 ở 8 route (không phải 17 ở 7), kể cả route mới là 54 trường. Không gọi mô hình. Không chạy bộ mặc định trong lượt này vì không đổi mã; sàn giữ số của lượt 15:00 trên cây `3aa97b5`
+nhả khóa lúc 15:27:51 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

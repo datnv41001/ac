@@ -1,0 +1,29 @@
+NAMES: RESULT: 247 of 247 names found
+ok   | the document decodes as UTF-8 without a replacement character | 
+ok   | no doubled word in the document | []
+ok   | 14 business tables with ROW LEVEL SECURITY and FORCE (and the version table of the line) | tables with a schema 15 rls 14 force 14
+ok   | 35 policies, 23 triggers in the seven migrations; migration 7 adds no table, policy or trigger and replaces two functions | policies 35 triggers 23 replaced ['influence_outcome_fixed', 'influence_outcome_reconcile']
+ok   | no DELETE grant in the line | delete grants 0
+ok   | 7 + 30 routes; withdraw_outcome among them | routes 7 + 30
+ok   | 28 API test functions (4 + 24) and 6 Chromium journeys | tests {'tests/test_influence.py': 4, 'tests/test_influence_execution.py': 24} journeys 6
+ok   | every node id of the document names a test function: 29 | 29 of 29
+ok   | the contract admits versions 1 to 7 only | 
+ok   | migration 7 adds three columns, resets two constraints, adds one, grants the three columns | 
+ok   | wanted = 'nobody' appears in the line's triggers | 
+ok   | migrations/apply.py names migration 7 | 
+ok   | the page computes a digest with crypto.subtle, names the panel «Pha thực thi» and the button «Rút lại kết quả đo» and the label «Đã rút lại» | 
+ok   | the audit event of the withdrawal is in the code and in the document | 
+ok   | five block headings of the execution panel are asserted by the journey file | 
+ok   | 90 pictures and 5 observation files of the last run | 90 png 5 json
+ok   | last run: min ratio 6.923, steps 125 to 515 ms | 6.923 125 515
+ok   | floor at the head of the floor row: 4161326 1238/761/477/43 | trên cây sạch `4161326` (nút «Rút lại» của trang `#/influence`: `app/static/influence-desk
+ok   | the fingerprint in the document is the one the runtime check reported, a key of the registry lock | doc eb3b1a83c3c1 reported eb3b1a83c3c1 entries 216
+ok   | 54/54 on the lab and 8 of 8 mutations and 15 widths are in the logs of run 109 | 
+ok   | cited in the document: 1238 collected, 761 passed, 477 skipped, 43 subtests
+ok   | cited in the document: 18/18, 26/26, 34/34, 42/42, 50/50 và 54/54
+ok   | cited in the document: phần một 5/5, phần hai 6/6, phần ba 6/6, phần bốn 5/5, phần năm 4/4, lối rút lại 8/8
+ok   | cited in the document: 27, 21, 23, 10 và 13 cột; 15 cột của bảng kết quả đo
+ok   | no longer in the document: (29 route
+ok   | no longer in the document: 29 route
+doc lines: 106 | headings: ['## Hành trình và trạng thái', '## Lưu trữ và nâng cấp', '## API, giao diện và ma trận quyền', '## Mô hình đe dọa và ranh giới vận hành', '## Nghiệm thu và bằng chứng']
+RESULT: names 247/247; statement checks 26 ok, 0 failed

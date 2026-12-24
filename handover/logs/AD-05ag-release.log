@@ -1,0 +1,16 @@
+
+=== Lượt 52 — AD-05: nhánh «khối đúng được chấp nhận» của chính sách review_plan_context có phép thử ở cấp SQL
+xác nhận lúc 2026-12-12 20:38:47
+git rev-parse HEAD: 082a2214d53245437961b0e7dfacebe4f64bf37a
+backup/HEAD.txt:    082a2214d53245437961b0e7dfacebe4f64bf37a
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 082a2214d53245437961b0e7dfacebe4f64bf37a
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T20:13:24 age=25 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 20:13 đến 20:37: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này). Nhánh «khối đúng được chấp nhận» của chính sách `review_plan_context` có phép thử ở cấp SQL trong `tests/test_review_plan_context_policy.py` (`0b6dd1f`): bản chép qua SQL thô của một bản chia sẻ lên tài liệu có run được tạo từ kế hoạch đã duyệt được chấp nhận khi khối kế hoạch đúng là commission của run, và bị từ chối 42501 khi lệch một trong 5 trường bị ràng buộc (mã kế hoạch, phiên bản, digest, kết quả mục tiêu, thời hạn); cùng khối đó bị từ chối khi tài liệu chưa có run như vậy; hàng run do phép thử ghi theo cách ghi của đường xếp việc và của worker, không phải bằng đường xếp việc thật. Kiểm đột biến trên cơ sở dữ liệu lab, đã hoàn nguyên (1 lần chạy): bỏ phép so digest khỏi chính sách `review_plan_context` trên cơ sở dữ liệu lab thì phép thử mới đỏ đúng ở cặp «digest khác» (5,23 s: khối đó được chấp nhận thay cho 42501), sau khi hoàn nguyên bằng tệp migration 027 thì định nghĩa giống hệt và phép thử xanh lại (4,67 s). Không sửa mã sản phẩm. Bộ mặc định trên cây `0b6dd1f`: 1082 thu thập, 689 đạt, 393 bỏ qua, 0 lỗi, 43 subtest đạt (471,51 s); phép thử của tệp: SQLite 2 bỏ qua (0,05 s), lab 2 đạt (12,82 s)
+nhả khóa lúc 20:38:49 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

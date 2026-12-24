@@ -1,0 +1,8 @@
+checked 2026-12-13 10:38:30
+branch main head 0fadd54 uncommitted=0 ahead=175
+RUN.lock absent
+backup HEAD == HEAD
+0fadd54 Record run 68: the opening of AD-08 (SAA-05 Subscription & Billing in the sandbox): data, API and test
+752e3d6 Add the billing module of SAA-05 in the sandbox: one subscription per tenant with numbered periods, pl
+80cb8ce Open AD-08 (SAA-05 Subscription & Billing in the sandbox, no payment provider) with its sheet in ledge
+amc-auto-pg running;

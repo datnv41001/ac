@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r54_matrix.py", line 55, in <module>
+    texts = [check["text"] for check in operation["checks"]]
+             ~~~~~^^^^^^^^
+TypeError: list indices must be integers or slices, not str

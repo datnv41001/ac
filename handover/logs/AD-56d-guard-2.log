@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r72_guard.py", line 41, in <module>
+    assert LEDGER in changed and ARCHIVE in changed and set(changed) <= {LEDGER, ARCHIVE, LESSONS, PACKAGES, MATRIX, ROADMAP}, changed
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['docs/AMC-AUTO-DEV-LESSONS.md']

@@ -1,0 +1,25 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 2 items
+
+tests\browser_support_ops.py F.                                          [100%]
+
+================================== FAILURES ===================================
+_ test_staff_run_help_center_tickets_and_flags_while_client_reads_and_replies_from_keyboard[sqlite] _
+tests\browser_support_ops.py:216: in test_staff_run_help_center_tickets_and_flags_while_client_reads_and_replies_from_keyboard
+    open_ticket(worker, TICKET_ESCALATE, "Trang đích trả lỗi 502 từ sáng sớm.", "high")
+tests\browser_support_ops.py:120: in open_ticket
+    expect(card(page, "ticket", title)).to_have_count(1)
+E   AssertionError: Locator expected to have count '1'
+E   Actual value: 0 
+E   Call log:
+E     - Expect "to_have_count" locator("#support-ops-ticket-list article.support-card").filter(has_text="Toàn bộ trang đích không mở được") with timeout 5000ms
+E     - waiting for locator("#support-ops-ticket-list article.support-card").filter(has_text="Toàn bộ trang đích không mở được")
+E       14 × locator resolved to 0 elements
+E          - unexpected value "0"
+=========================== short test summary info ===========================
+FAILED tests/browser_support_ops.py::test_staff_run_help_center_tickets_and_flags_while_client_reads_and_replies_from_keyboard[sqlite]
+======================== 1 failed, 1 passed in 21.73s =========================

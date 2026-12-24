@@ -1,0 +1,13 @@
+index entries: 11 | AMC entries: 1
+ok  | 1 | 1 | state after run 39 (2026-12-12 14:22, HEAD `a89e30f`;
+ok  | 1 | 1 | row 3 after run 39: 20 swept
+ok  | 0 | 0 | row 3 after run 38 per the second inventory: 19 swept
+ok  | 1 | 1 | NEXT: run 40 starts directly with AD-05
+ok  | 0 | 0 | NEXT: run 39 starts
+ok  | 1 | 1 | `$W/tmp/r39.json` is the latest model
+ok  | 1 | 1 | «since review 8» is 5
+ok  | 1 | 1 | «since review 32» is 6
+ok  | 0 | 0 | opens at run 34
+ok  | 0 | 0 | 7 unswept (five Studio
+ok  | 0 | 0 | 19 swept, 1 not applicable, 1 partial (`sandbox/commands`), 7 unswept
+note: run-39 anchor bullets: 1 | CR in note: False | CR in index: False | note lines: 167 | index lines: 14

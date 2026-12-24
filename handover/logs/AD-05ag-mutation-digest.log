@@ -1,0 +1,12 @@
+mutated exit 1 | 1 failed in 4.81s
+    E   AssertionError: [('another plan', '42501', '70ed6914-de5d-4e24-b76c-4fd1fc4fe9f3'), ('another revision', '42501', '8d62404f-07d9-4f7c-...'42501', 'b0e22bdc-82cf-4f49-8d8d-36db8dc4e966'), ('another horizon', '42501', 'd9287327-40de-4bad-8c05-f8eed56ca38a')]
+definition restored equal: True
+restored exit 0 | 1 passed in 4.84s
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r52_mutate.py", line 52, in <module>
+    green = run("restored")
+            ^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r52_mutate.py", line 31, in run
+    print("   ", [line for line in lines if "AssertionError" in line][-1][:400])
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^
+IndexError: list index out of range

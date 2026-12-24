@@ -1,0 +1,28 @@
+ledger lines now 373 | chars 131364 | lines read in full at 8b1e962 413
+removed 54 | added 23
+changed lines whose label is the same on both sides: 0 of 23
+  NEW | Milestone | M1 đã chốt ở L3 trong lab. M2 
+  NEW | Hạng mục đang làm | Không còn hạng mục IN_
+  NEW | Việc kế | Sau M3, theo thứ tự bảng mục 7: 
+  NEW | Lượt trước | Lượt định kỳ 2026-12-13, 00:2
+  NEW | Lịch | Lời gọi vẫn trùng khít với bản sao 
+  NEW | Lượt đã lấy khóa, tính dồn | 61 | Không |
+  NEW | Trong đó có tiến triển | 61 | Không |
+  NEW | Lượt có tiến triển từ review 8 gần nhất | 
+  NEW | Lượt có tiến triển từ lần rà 32 gần nhất |
+  NEW **Checkpoint cho lượt kế (ghi lúc 01:00 ngày
+  NEW | AD-05 | 2 · Viết phép thử âm còn thiếu the
+  NEW | AD-55 | 4 · Chạy lại bộ mặc định có nhánh 
+  NEW | AD-56 | 4 · Bộ nhận webhook đầu tiên theo 
+  NEW - AD-05: viết phép thử âm còn thiếu, sửa lỗi
+  NEW **M3 chốt lúc 01:00 ngày 13/12/2026 ở mức L3
+  NEW | Bộ test đầy đủ trên PostgreSQL mất khoảng 
+  NEW | Hai dòng của ma trận còn phần chưa có phép
+  NEW | Server thật của lab đóng một số kết nối th
+  NEW | Giai đoạn | 3 · Sản phẩm marketing lõi (lu
+  NEW | Hạng mục của vòng tự động | 57 hạng mục (A
+  NEW | Kiểm thử | Mặc định 1097 phép thử trên SQL
+  NEW | Giá trị đang tạo | Kiểm chứng được, trong 
+  NEW | Kế tiếp | Sau M3, chốt lúc 01:00 ngày 13/1
+section 0 wrapped lines: 45
+journal row wrapped lines: 3

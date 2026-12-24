@@ -1,0 +1,83 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 2 items
+
+tests\browser_support_ops.py F.                                          [100%]
+
+================================== FAILURES ===================================
+_ test_staff_run_help_center_tickets_and_flags_while_client_reads_and_replies_from_keyboard[sqlite] _
+tests\browser_support_ops.py:292: in test_staff_run_help_center_tickets_and_flags_while_client_reads_and_replies_from_keyboard
+    expect(item).to_contain_text("Đã giải quyết")
+E   AssertionError: Locator expected to contain text 'Đã giải quyết'
+E   Actual value: Không xuất được báo cáo thángĐang xử lý · Ưu tiên Thường · Mở lúc 08:52 14/12/26Khách hàng: Client A · Người mở: Tôi · Người phụ trách: TôiBấm Xuất báo cáo thì hiện ô trống.Trao đổi (3)#1 · 08:52 14/12/26 · Ghi chú nội bộ · TôiGhi chú nội bộ: cache của khách này bị cũ.#2 · 08:52 14/12/26 · Công khai · TôiChúng tôi đã làm mới dữ liệu, anh chị thử xuất lại giúp.#3 · 08:52 14/12/26 · Công khai · mã 3bd4fca2Vẫn lỗi khi xuất file PDF.Trả lờiNội dung trả lờiKiểu trả lờiCông khai (khách thấy)Ghi chú nội bộ (khách không thấy)Gửi trả lờiĐánh dấu đã giải quyếtGán người phụ tráchNhân viên phụ tráchmã 3bd4fca2Tôi (mã 8efd8c33)GánNâng cấp thành sự cốLoại sự cốMất kết nốiBảo mậtMất dữ liệuTruy cậpChất lượngThanh toánKhácMức độP1P2P3Tạo sự cố 
+E   Call log:
+E     - Expect "to_contain_text" locator("#support-ops-ticket-list article.support-card").filter(has_text="Không xuất được báo cáo tháng") with timeout 5000ms
+E     - waiting for locator("#support-ops-ticket-list article.support-card").filter(has_text="Không xuất được báo cáo tháng")
+E       13 × locator resolved to <article class="panel support-card" data-id="d6acde17-5ee7-4923-88f6-20b7a2889cdc">…</article>
+E          - unexpected value "Không xuất được báo cáo thángĐang xử lý · Ưu tiên Thường · Mở lúc 08:52 14/12/26Khách hàng: Client A · Người mở: Tôi · Người phụ trách: TôiBấm Xuất báo cáo thì hiện ô trống.Trao đổi (3)#1 · 08:52 14/12/26 · Ghi chú nội bộ · TôiGhi chú nội bộ: cache của khách này bị cũ.#2 · 08:52 14/12/26 · Công khai · TôiChúng tôi đã làm mới dữ liệu, anh chị thử xuất lại giúp.#3 · 08:52 14/12/26 · Công khai · mã 3bd4fca2Vẫn lỗi khi xuất file PDF.Trả lờiNội dung trả lờiKiểu trả lờiCông khai (khách thấy)Ghi chú nội bộ (khách không thấy)Gửi trả lờiĐánh dấu đã giải quyếtGán người phụ tráchNhân viên phụ tráchmã 3bd4fca2Tôi (mã 8efd8c33)GánNâng cấp thành sự cốLoại sự cốMất kết nốiBảo mậtMất dữ liệuTruy cậpChất lượngThanh toánKhácMức độP1P2P3Tạo sự cố"
+E   
+E   Aria snapshot:
+E   - link "Đến nội dung chính":
+E     - /url: "#main-content"
+E   - complementary "Thanh điều hướng":
+E     - strong: AMC
+E     - text: AI Marketing Company
+E     - navigation "Điều hướng chính":
+E       - link "Tổng quan":
+E         - /url: "#/overview?campaign=3eeb844e-578d-448c-88ac-a97330e0e0b7"
+E       - link "Hồ sơ doanh nghiệp":
+E         - /url: "#/knowledge?campaign=3eeb844e-578d-448c-88ac-a97330e0e0b7"
+E       - link "Chiến dịch":
+E         - /url: "#/campaigns?campaign=3eeb844e-578d-448c-88ac-a97330e0e0b7"
+E       - link "Đội ngũ AI":
+E         - /url: "#/workforce?campaign=3eeb844e-578d-448c-88ac-a97330e0e0b7"
+E       - link "Phê duyệt":
+E         - /url: "#/reviews?campaign=3eeb844e-578d-448c-88ac-a97330e0e0b7"
+E       - link "Hỗ trợ và sự cố":
+E         - /url: "#/support?campaign=3eeb844e-578d-448c-88ac-a97330e0e0b7"
+E       - link "Trung tâm trợ giúp và phiếu hỗ trợ":
+E         - /url: "#/support-ops?campaign=3eeb844e-578d-448c-88ac-a97330e0e0b7"
+E         - text: Trung tâm trợ giúp
+E       - link "Hợp đồng phạm vi công việc":
+E         - /url: "#/commercial?campaign=3eeb844e-578d-448c-88ac-a97330e0e0b7"
+E       - link "Biểu giá và báo giá":
+E         - /url: "#/quotes?campaign=3eeb844e-578d-448c-88ac-a97330e0e0b7"
+E       - link "Hợp đồng và phụ lục":
+E         - /url: "#/contracts?campaign=3eeb844e-578d-448c-88ac-a97330e0e0b7"
+E       - link "Thuê bao và mức dùng":
+E         - /url: "#/billing?campaign=3eeb844e-578d-448c-88ac-a97330e0e0b7"
+E       - link "Brief truyền thông và quyền duyệt":
+E         - /url: "#/influence?campaign=3eeb844e-578d-448c-88ac-a97330e0e0b7"
+E       - link "Điểm nhận webhook và sự kiện":
+E         - /url: "#/webhooks?campaign=3eeb844e-578d-448c-88ac-a97330e0e0b7"
+E       - link "Bản giao":
+E         - /url: "#/deliverables?campaign=3eeb844e-578d-448c-88ac-a97330e0e0b7"
+E       - link "Thiết lập nghiệp vụ":
+E         - /url: "#/settings?campaign=3eeb844e-578d-448c-88ac-a97330e0e0b7"
+E       - link "Tài khoản":
+E         - /url: "#/account?campaign=3eeb844e-578d-448c-88ac-a97330e0e0b7"
+E     - button "Thu gọn thanh điều hướng" [expanded]: Thu gọn
+E   - main:
+E     - button "Agency"
+E     - text: /Trung tâm trợ giúp và phiếu hỗ trợ
+E     - button "Làm mới workspace"
+E     - button "Tài khoản và giao diện"
+E     - region "Trung tâm trợ giúp và phiếu hỗ trợ":
+E       - heading "Trung tâm trợ giúp và phiếu hỗ trợ" [level=2]
+E       - button "Đọc lại"
+E       - paragraph: Đọc hướng dẫn trước khi mở phiếu. Nhân viên lập bài, gán và xử lý phiếu, trả lời công khai hoặc ghi chú nội bộ khách không thấy, và nâng cấp phiếu thành sự cố. Khách chỉ thấy bài đã xuất bản dành cho khách và phiếu của mình.
+E       - tablist "Phần của trung tâm trợ giúp":
+E         - tab "Trung tâm trợ giúp"
+E         - tab "Phiếu hỗ trợ"
+E         - tab "Cờ tính năng" [selected]
+E       - status
+E       - tabpanel "Cờ tính năng":
+E         - heading "Cờ tính năng" [level=3]
+E         - paragraph: Chưa có cờ tính năng nào.
+E     - text: AI Marketing Company · Phiên bản phát triển nội bộ.
+=========================== short test summary info ===========================
+FAILED tests/browser_support_ops.py::test_staff_run_help_center_tickets_and_flags_while_client_reads_and_replies_from_keyboard[sqlite]
+======================== 1 failed, 1 passed in 32.06s =========================

@@ -1,0 +1,38 @@
+Fss                                                                      [100%]
+================================== FAILURES ===================================
+________ test_statement_of_no_document_here_cannot_be_resolved[sqlite] ________
+
+api = <starlette.testclient.TestClient object at 0x00000226A5074680>
+sqlite_gate_only = None
+content_lab = ({'id': 'fe321a9a-3e3e-4a32-b65c-f77b7b7d1422', 'tenant': '92215eef-c47c-4c07-ba21-919cfa86b6ae', 'email': 'Agency-794...5f505ccefdd383587461ac355b5b7be', 'workflow': 'WF-13/landing-seo-draft@5', 'version': 'amc.marketing-manifest/1', ...})
+
+    def test_statement_of_no_document_here_cannot_be_resolved(api, sqlite_gate_only, content_lab):
+        owner, viewer, editor, path, data, snap = content_lab
+        qa = reader(api, owner, "admin")
+        mandate = revision(
+            api,
+            owner,
+            data["path"],
+            "content-mandate",
+            "qualification",
+            {"approver_id": qa["id"], "category": "unclassified", "basis": "Synthetic product materials reviewer", "valid_until": "2099-01-01T00:00:00Z"},
+            visibility="restricted",
+        )
+        handle = next(f["id"] for f in snap["projection"]["facts"] if f["wording"] == "Matte surface")
+        terms = submit_copy(api, path, editor, f"[{handle}] A matte finish for this sample — Indoor use only")
+        report = accepted(api.get(path + "/content-evidence", headers=qa["headers"]))
+        row = next(r for r in report["statements"] if r["outcome"] == "unresolved")
+        values = terms | {"handle": handle, "statement_id": row["id"], "qualification_revision": mandate["id"],
+                          "reason": "Compared the paraphrase with the signed matte finish declaration; the indoor limit remains."}
+        endpoint = path + "/content-evidence/resolutions"
+        # A well-formed id that is the statement of no document of this tenant: refused, and nothing is recorded.
+        refused = api.post(endpoint, headers=qa["headers"], json=values | {"statement_id": "f" * 64})
+>       assert refused.status_code == 409, refused.text
+E       AssertionError: {"document_id":"ed7fc521-34e7-4a44-a194-65cbf64e39a1","qa_revision":2,"content_digest":"b77f8e04c42b2a355e51f6126daa437c20bdf225cae7a65f1bce1ea0b198517d","version":"amc.content-evidence/1","statement_id":"7cc871d73b4c850a4c07ce1d459362f9697adf3fc0b67c79d3d91244969b197b","handle":"F1","source_revision":"40ac015e-523f-4069-8385-686e2c28497f","source_digest":"612d76718a6670d64a9adbb4ff249a9fbd69e5fb587cc88c649280750cd72009","reason":"Compared the paraphrase with the signed matte finish declaration; the indoor limit remains.","qualification_revision":"772d0978-716f-4cfb-97cf-4c9595af1e38"}
+E       assert 200 == 409
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests\test_evidence_statement_scope.py:45: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_evidence_statement_scope.py::test_statement_of_no_document_here_cannot_be_resolved[sqlite]
+1 failed, 2 skipped in 11.04s

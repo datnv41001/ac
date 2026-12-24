@@ -1,0 +1,12 @@
+/props 404 {"error":{"message":"File Not Found","type":"not_found_error","code":404}}
+/api/v1/props 404 {"error":{"message":"File Not Found","type":"not_found_error","code":404}}
+/v1/props 404 {"error":{"message":"File Not Found","type":"not_found_error","code":404}}
+/models 200 {"models": [{"name": "amc-local", "model": "amc-local", "modified_at": "", "size": "", "digest": "", "type": "model", "description": "", "tags": [""], "capabilities": ["completion"], "parameters": "", "details": {"parent_model": "", "format": "gguf", "family":
+/api/v1/models 404 {"error":{"message":"File Not Found","type":"not_found_error","code":404}}
+/v1/models 404 {"error":{"message":"File Not Found","type":"not_found_error","code":404}}
+/health 200 {"status": "ok"}
+/slots 404 {"error":{"message":"File Not Found","type":"not_found_error","code":404}}
+/metrics 404 {"error":{"message":"File Not Found","type":"not_found_error","code":404}}
+/slot0 404 {"error":{"message":"File Not Found","type":"not_found_error","code":404}}
+/api/v1/models/amc-local 404 {"error":{"message":"File Not Found","type":"not_found_error","code":404}}
+exit=0

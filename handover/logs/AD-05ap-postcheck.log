@@ -1,0 +1,77 @@
+01:00:45
+--- shape
+docs/AMC-AUTO-DEV-LEDGER.md HEAD {'rows': 221, 'unterminated': 0, 'cr': 0, 'placeholders': 2} now {'rows': 189, 'unterminated': 0, 'cr': 373, 'placeholders': 2}
+  PLACEHOLDER: {uid} in: | AD-42 | 1 · Khách duyệt hoặc từ chối bản bàn giao: admin cấp quyền qua `PUT …/members/{uid}/review-rights`, khách nhận
+  PLACEHOLDER: {uid} in: | Người nhận thử nghiệm mặc định không được bình luận và không được duyệt dù bản ghi là «Chờ khách duyệt» | Khách không 
+docs/AMC-AUTO-DEV-ARCHIVE.md HEAD {'rows': 507, 'unterminated': 0, 'cr': 0, 'placeholders': 6} now {'rows': 543, 'unterminated': 0, 'cr': 1098, 'placeholders': 6}
+  PLACEHOLDER: {id} in: | 2026-12-11 | AD-03 đóng bằng một công cụ kiểm chuỗi chỉ đọc và một tài liệu bằng chứng, không thêm endpoint mới | Tiêu
+  PLACEHOLDER: {id} in: Ghi chú sau khi đọc mã (lượt 2026-12-11 12:19): run tạo tài liệu với `status="submitted"`, `content` gồm `client_preview
+  new A row cells: 6
+docs/AMC-SECURITY-NEGATIVE-TEST-MATRIX.md HEAD {'rows': 55, 'unterminated': 0, 'cr': 0, 'placeholders': 0} now {'rows': 55, 'unterminated': 0, 'cr': 235, 'placeholders': 0}
+docs/AMC-ROADMAP.md HEAD {'rows': 65, 'unterminated': 0, 'cr': 0, 'placeholders': 0} now {'rows': 65, 'unterminated': 0, 'cr': 146, 'placeholders': 0}
+shape exit=0
+--- eol
+docs/AMC-AUTO-DEV-LEDGER.md
+  HEAD blob: newlines=413 crlf=0 bare_lf_lines=413 ends_with_newline=True
+    bare LF at line 1: '# AMC · Sổ điều hành (trạng thái nóng)'
+    bare LF at line 2: ''
+    bare LF at line 3: 'phát hành](SECURITY_AND_GA_BLOCKERS.md), [trạng thái hiện thực](IMPLEMENTATION_STATUS.md).'
+    bare LF at line 4: ''
+    bare LF at line 5: 'i điểm. Lượt nào đọc thấy thì không phát triển nữa, chỉ báo "CẦN CHỦ DỰ ÁN TẠM DỪNG LỊCH".'
+    bare LF at line 6: ''
+  worktree now: newlines=373 crlf=373 bare_lf_lines=0 ends_with_newline=True
+  placeholders HEAD: [(174, '{uid}'), (346, '{uid}')]
+  placeholders now : [(174, '{uid}'), (306, '{uid}')]
+    line 174 {uid}: …ấp quyền qua `PUT …/members/{uid}/review-rights`, khách…
+    line 306 {uid}: …ấp quyền qua `PUT …/members/{uid}/review-rights` | Vòng…
+docs/AMC-AUTO-DEV-ARCHIVE.md
+  HEAD blob: newlines=1017 crlf=0 bare_lf_lines=1017 ends_with_newline=True
+    bare LF at line 1: '# AMC · Lưu trữ phát triển tự động'
+    bare LF at line 2: ''
+    bare LF at line 3: 'ch lũy ở đây. Không xóa dòng đã ghi. Muốn sửa một dòng, thêm dòng mới ghi đè và nêu lý do.'
+    bare LF at line 4: ''
+    bare LF at line 5: '| Phần | Nội dung | Ghi khi nào |'
+    bare LF at line 6: '|---|---|---|'
+  worktree now: newlines=1098 crlf=1098 bare_lf_lines=0 ends_with_newline=True
+  placeholders HEAD: [(353, '{id}'), (590, '{id}'), (590, '{id}'), (590, '{rid}'), (590, '{revision}'), (590, '{duration_days}')]
+  placeholders now : [(379, '{id}'), (616, '{id}'), (616, '{id}'), (616, '{rid}'), (616, '{revision}'), (616, '{duration_days}')]
+    line 379 {id}: … | Thêm `GET …/deliverables/{id}/trace` ngay trong lượ…
+    line 616 {id}: …ewed`. `POST …/deliverables/{id}/review` đòi revision,…
+    line 616 {id}: … nhóm. `POST …/deliverables/{id}/share` đòi revision v…
+    line 616 {rid}: …/reviews` và `GET …/reviews/{rid}` (`digest`, `title`, …
+    line 616 {revision}: …trạng thái và trước `pre` (v{revision} · {duration_days} ngà…
+    line 616 {duration_days}: … trước `pre` (v{revision} · {duration_days} ngày, mục tiêu, kết q…
+docs/AMC-SECURITY-NEGATIVE-TEST-MATRIX.md
+  HEAD blob: newlines=233 crlf=0 bare_lf_lines=233 ends_with_newline=True
+    bare LF at line 1: '# AMC · Ma trận phép thử âm bắt buộc ↔ phép thử hiện có'
+    bare LF at line 2: ''
+    bare LF at line 3: ' đó). Đây là đối chiếu tài liệu, không phải đánh giá bảo mật độc lập và không thay thế nó.'
+    bare LF at line 4: ''
+    bare LF at line 5: 't này. Bộ phép thử không được chạy lại ở lượt này; sàn của bộ mặc định ghi ở sổ điều hành.'
+    bare LF at line 6: ''
+  worktree now: newlines=235 crlf=235 bare_lf_lines=0 ends_with_newline=True
+  placeholders HEAD: []
+  placeholders now : []
+docs/AMC-ROADMAP.md
+  HEAD blob: newlines=144 crlf=0 bare_lf_lines=144 ends_with_newline=True
+    bare LF at line 1: '# AMC · Lộ trình phát triển và điểm tiếp quản'
+    bare LF at line 2: ''
+    bare LF at line 3: ' nghiệp thực sự sử dụng và người có thẩm quyền tiếp nhận**. Số đã xác minh hiện tại **0**.'
+    bare LF at line 4: ''
+    bare LF at line 5: '## Nhánh làm việc và các mốc đã gộp'
+    bare LF at line 6: ''
+  worktree now: newlines=146 crlf=146 bare_lf_lines=0 ends_with_newline=True
+  placeholders HEAD: []
+  placeholders now : []
+docs/AMC-AUTO-DEV-LESSONS.md
+  HEAD blob: newlines=139 crlf=0 bare_lf_lines=139 ends_with_newline=True
+    bare LF at line 1: '# AMC · Bài học của vòng tự động'
+    bare LF at line 2: ''
+    bare LF at line 3: 'a 28 bài), chưa rà lại lời; bài kế tiếp ghi thẳng vào đây. Sổ giữ một con trỏ tới tệp này.'
+    bare LF at line 4: ''
+    bare LF at line 5: '1. Bộ mặc định không thấy chính sách PostgreSQL'
+    bare LF at line 6: '2. Cột JSON của ORM nhận `None` thành JSON null'
+  worktree now: newlines=139 crlf=139 bare_lf_lines=0 ends_with_newline=True
+  placeholders HEAD: []
+  placeholders now : []
+eol exit=0

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r69_memory.py", line 36, in <module>
+    assert last == [HEAD, DOCS, MODULE, SHEET, PREV] and HEAD == backup and len(set(last)) == 5, (last, HEAD, backup)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (['06fe340', '838de7e', '10f6481', '0fadd54', '752e3d6'], '06fe340', '06fe340')

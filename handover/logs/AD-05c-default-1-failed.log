@@ -1,0 +1,52 @@
+.........ssssssssssssss..........................................s.s.s.s [  7%]
+....ssss..ss.......s.s.s.s.ss.ssss....................ssssssssssssssssss [ 14%]
+ss..ss..................s...s.s..ssssssssssssssss................s...... [ 21%]
+........s.s.s..s......s..s.s.s.ss...s.s.ss.s.s.ssss.s.s.ss....s.....sss. [ 28%]
+..ss.......ss.s..s.................s.s.sss.s.s.sssssssssssssss.......... [ 35%]
+........ssssss.s..ss....s.......s.s.s..s..s...sssss.s.s.s.s.s.s.s.s...ss [ 42%]
+s.sss.s...sss...sss.ss.s......s.s.s.........ss.......................... [ 50%]
+........sssssssss....s.sss.s...ssssssssssssssssssssssssssss.ssss..ss.... [ 57%]
+...s...................sss.s............ssssss..s.s.s.sssssss....s...... [ 64%]
+......ssssssss.sssFs.ss.s.s.s.ss.s.s.ss..........s..s..s................ [ 71%]
+........sssss................ssss..ss.ssss...................s...ssssss. [ 78%]
+............sssssssssssssss....................................ssssss... [ 85%]
+.......................................................ssssss.s.s.ssssss [ 92%]
+ssss.ssssssss...........................................s.s.ss..ss.s..s                               [100%]
+================================== FAILURES ===================================
+______________ test_exact_version_and_independent_rights[sqlite] ______________
+
+api = <starlette.testclient.TestClient object at 0x000002D334272810>
+delivery = ({'id': '35aecbce-7db4-4e4b-b1fb-51512775da78', 'tenant': '919368f0-37b9-40cf-b979-806dc4660966', 'email': 'Agency-8a4...l': 'ReadOnly-e8ad3c58ced64e87970d948617e4ede9@example.com', 'password': '957f0e52b4c84bb6a1b701b131e3c14a', ...}, ...)
+
+    def test_exact_version_and_independent_rights(api, delivery):
+        owner, base, ((alice, _), (bob, _)), editor, reviewer, viewer, path, share, grant = delivery
+        assert api.get(base + "/reviews", headers=alice["headers"]).json() == []
+        assert api.post(path + "/share", headers=owner["headers"], json={"expires_at": (utcnow() + timedelta(days=2)).isoformat()}).status_code == 409
+        v1 = share()
+        url = base + "/reviews/" + v1["id"]
+        assert api.get(url, headers=bob["headers"]).status_code == 404
+        assert api.get(base + "/reviews", headers=bob["headers"]).json() == []
+        r = api.get(url, headers=viewer["headers"])
+        assert r.json()["preview"] == "Public copy" and "private-" not in r.text and r.json()["version"] == 1
+        canonical = json.dumps({"title": "Handout", "preview": "Public copy"}, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
+        assert sha256(canonical).hexdigest() == v1["digest"]
+        for who in (owner, viewer, bob):
+            assert event(api, base, who, v1, "approved").status_code == 404
+        assert event(api, base, reviewer, v1, "approved", digest="0" * 64).status_code == 409
+        assert grant(viewer, can_decide=False).status_code == 200
+        assert event(api, base, viewer, v1, "comment", note="Please confirm").status_code == 200
+        key = uuid4().hex
+        for _ in range(2):
+            result = event(api, base, alice, v1, "approved", request_key=key)
+            assert result.status_code == 200
+>           assert [e["kind"] for e in result.json()["history"]] == ["comment", "approved"]
+E           AssertionError: assert ['approved', 'comment'] == ['comment', 'approved']
+E             
+E             At index 0 diff: 'approved' != 'comment'
+E             Use -v to get more diff
+
+tests\test_review_lifecycle.py:90: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_review_lifecycle.py::test_exact_version_and_independent_rights[sqlite]
+1 failed, 652 passed, 354 skipped, 43 subtests passed in 377.23s (0:06:17)
+default suite exit=1

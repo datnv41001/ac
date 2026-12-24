@@ -1,0 +1,10 @@
+default        | exit 0 | stdout b'IBM437\r\n\xfa lu?t d? ki?n th? t?\r\n'
+   decodes as utf-8: NO ('utf-8' codec can't decode byte 0xfa in position 8: invalid start byte)
+   decodes as cp1252: 'IBM437\r\nú lu?t d? ki?n th? t?\r\n'
+   decodes as cp437: 'IBM437\r\n· lu?t d? ki?n th? t?\r\n'
+   stderr b''
+utf8 console   | exit 0 | stdout b'utf-8\r\n\xc2\xb7 l\xc6\xb0\xe1\xbb\xa3t d\xe1\xbb\xaf ki\xe1\xbb\x87n th\xe1\xbb\xa9 t\xe1\xbb\xb1\r\n'
+   decodes as utf-8: 'utf-8\r\n· lượt dữ kiện thứ tự\r\n'
+   decodes as cp1252: 'utf-8\r\nÂ· lÆ°á»£t dá»¯ kiá»‡n thá»© tá»±\r\n'
+   decodes as cp437: 'utf-8\r\n┬╖ l╞░ß╗út dß╗» kiß╗çn thß╗⌐ tß╗▒\r\n'
+   stderr b''

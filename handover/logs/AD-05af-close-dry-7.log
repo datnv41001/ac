@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r51.py", line 144, in <module>
+    assert floor_row[old.start():second].count("So với sàn trước đó") == 2, floor_row[old.start():second]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: chạy lại ở lượt 19:05 ngày 12/12/2026 trên cây `c6b89d3` (thêm 1 phép thử của `tests/test_vocabulary_identifier_scope.py`, không đổi tệp dưới `app/`): 1070 phép thử thu thập, 683 đạt, 387 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (474,26 s). So với sàn trước đó (682 đạt, 386 bỏ qua): thêm 1 phép thử đạt và 1 phép thử bỏ qua của tệp mới; phép thử bỏ qua là nhánh PostgreSQL, bỏ qua khi `AMC_TEST_PG` không đặt như các phép thử khác của bộ, và đo riêng trên lab (2 đạt). Lý do ghi ở trường 11 của phiếu AD-05.

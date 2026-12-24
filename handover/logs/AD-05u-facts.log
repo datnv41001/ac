@@ -1,0 +1,22 @@
+v3 routes 39 | fields 108 | nested 23
+routes of the second inventory 28 | routes new in the third 11 | new-route fields 25
+swept routes (old rule) with further fields: 7 | their further fields: 17
+partial route further fields: [['actor_key']]
+   NEW POST …/campaigns/{campaign_id}/business-desk/grants | key, subject
+   NEW POST …/clients/{client_id}/brands/{brand_id}/business-workspace/briefs | selections
+   NEW POST …/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/clarifications/approve | proposal, qualification_revision
+   NEW POST …/clients/{client_id}/brands/{brand_id}/catalog/items | subject
+   NEW POST …/clients/{client_id}/brands/{brand_id}/knowledge/claim-desk/drafts | assertion.availability, assertion.offer, assertion.placement.market, assertion.placement.product, assertion.placement.variant, assertion.policy, source_revision, subject
+   NEW POST …/clients/{client_id}/brands/{brand_id}/knowledge/previews | claims, target.brief_id, target.campaign_id
+   NEW POST …/clients/{client_id}/brands/{brand_id}/knowledge/revisions | subject
+   NEW POST …/clients/{client_id}/brands/{brand_id}/knowledge/revisions/{revision_id}/events | preferred_revision, qualification_revision
+   NEW POST …/clients/{client_id}/company-objectives | subject
+   NEW POST …/workforce/briefs/{bid}/run | knowledge_manifest.id
+   NEW POST …/workforce/runs/{rid}/storyboard-edition | distribution.distribution_id, distribution.landing_did, distribution.landing_pid
+   MORE POST …/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/clarifications/propose | claim, claims, guidelines, kpi, market
+   MORE POST …/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/manifests | claims, guidelines, kpi, market
+   MORE POST …/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/readiness | claims, guidelines, kpi, market
+   MORE POST …/clients/{client_id}/brands/{brand_id}/knowledge/authorize | previous_receipt
+   MORE POST …/deliverables/{did}/content-evidence/research-instructions | qualification_revision
+   MORE POST …/deliverables/{did}/content-evidence/resolutions | qualification_revision
+   MORE POST …/deliverables/{did}/studio/content-handoff | qualification_revision

@@ -1,0 +1,5 @@
+tree 4161326 uncommitted=0 | default suite (SQLite), AMC_TEST_PG unset, started 00:00:00 PROVISIONAL PLACEHOLDER (not a measurement)
+PROVISIONAL PLACEHOLDER while the real suite still runs: the numbers below are the ones expected when it ends (the journey file is outside the default suite)
+761 passed, 477 skipped, 43 subtests passed in 635.00s (0:10:35)
+pytest exit=0
+suite end 00:00:00

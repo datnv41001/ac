@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r70.py", line 297, in <module>
+    assert REST.count(PAIR) == 1, "the model pair is named once in the checkpoint"
+           ^^^^^^^^^^^^^^^^^^^^^
+AssertionError: the model pair is named once in the checkpoint

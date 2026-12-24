@@ -1,0 +1,14 @@
+index entries: 11 | AMC entries: 1
+ok  | 1 | 1 | state after run 40 (2026-12-12 14:44, HEAD `cd08d28`;
+ok  | 1 | 1 | row 3 after run 40: 21 swept
+ok  | 0 | 0 | row 3 after run 39: 20 swept
+ok  | 1 | 1 | NEXT: run 41 starts directly with AD-05
+ok  | 0 | 0 | NEXT: run 40 starts
+ok  | 1 | 1 | `$W/tmp/r40.json` is the latest model
+ok  | 1 | 1 | «since review 8» is 6
+ok  | 1 | 1 | «since review 32» is 7
+ok  | 0 | 0 | 6 unswept (five Studio
+ok  | 0 | 0 | opens at run 34
+ok  | 1 | 1 | r40_mutate_multi.py
+ok  | 1 | 1 | INVENTORY LIMITATION
+note: run-40 anchor bullets: 1 | CR in note: False | CR in index: False | note lines: 171

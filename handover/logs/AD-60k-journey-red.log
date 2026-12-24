@@ -1,0 +1,72 @@
+tree 3439891 uncommitted=1 | journey red: the agreement-line journey on the committed page (only the test file changed), 23:47:51
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_staff_record_an_agreement_line_and_the_client_approves_the_revision_they_read[sqlite] _
+tests\browser_influence_execution.py:581: in test_staff_record_an_agreement_line_and_the_client_approves_the_revision_they_read
+    expect(journey.card_of(worker).locator(".influence-run")).to_contain_text("Chưa có dòng thỏa thuận nào.")
+E   AssertionError: Locator expected to contain text 'Chưa có dòng thỏa thuận nào.'
+E   Actual value: Pha thực thiỨng viênLoại ứng viênKOLKOCBáo đàiTên ứng viênKênh hoặc báoChủ đềKhu vựcNgôn ngữKhách quan tâmPhí như đã biếtGhi chú nguồnLý do phù hợpThêm ứng viênLan Anh · KOL · Danh sách nghiên cứuKênh hoặc báo: TikTok @lananh · Chủ đề: Quy trình chăm sóc da · Khu vực: Hồ Chí Minh · Ngôn ngữ: Tiếng ViệtKhách quan tâm: Nữ từ 18 đến 30 tuổi · Phí như đã biết: 20 triệuGhi chú nguồn: Danh sách KOL của phòng mua truyền thôngLý do phù hợp: Đã làm việc với ngành mỹ phẩm hai lầnPhiên bản: 1 · Mã nội dung (digest): 46fa7e973b1da36791bf03d54bfb3622e49d69c11c381e1b0b05588a132aba08Quyết định của khách: chưa có quyết định nào tính cho nội dung hiện tạiKết quả ngoài hệ thống: chưa ghiGhi nhận lúc 23:48 14/12/26 bởi c0e9ffbd · sửa lần cuối 23:48 14/12/26Sửa nội dungLoại ứng viênKOLKOCBáo đàiTên ứng viênKênh hoặc báoChủ đềKhu vựcNgôn ngữKhách quan tâmPhí như đã biếtGhi chú nguồnLý do phù hợpLưu nội dung đã sửaThêm vào danh sách chọnBản thảoLoại bản thảoThư ngỏThông cáo báo chíTuyên bốTiêu đềNội dungThêm bản thảoChưa có bản thảo nào. 
+E   Call log:
+E     - Expect "to_contain_text" locator("#influence-list article").filter(has_text="Autumn serum launch, agreement lines").locator(".influence-run") with timeout 5000ms
+E     - waiting for locator("#influence-list article").filter(has_text="Autumn serum launch, agreement lines").locator(".influence-run")
+E       - locator resolved to <details open="" data-id="run" class="influence-run">…</details>
+E       - unexpected value "Pha thực thiĐang đọc pha thực thi…"
+E       12 × locator resolved to <details open="" data-id="run" class="influence-run">…</details>
+E          - unexpected value "Pha thực thiỨng viênLoại ứng viênKOLKOCBáo đàiTên ứng viênKênh hoặc báoChủ đềKhu vựcNgôn ngữKhách quan tâmPhí như đã biếtGhi chú nguồnLý do phù hợpThêm ứng viênLan Anh · KOL · Danh sách nghiên cứuKênh hoặc báo: TikTok @lananh · Chủ đề: Quy trình chăm sóc da · Khu vực: Hồ Chí Minh · Ngôn ngữ: Tiếng ViệtKhách quan tâm: Nữ từ 18 đến 30 tuổi · Phí như đã biết: 20 triệuGhi chú nguồn: Danh sách KOL của phòng mua truyền thôngLý do phù hợp: Đã làm việc với ngành mỹ phẩm hai lầnPhiên bản: 1 · Mã nội dung (digest): 46fa7e973b1da36791bf03d54bfb3622e49d69c11c381e1b0b05588a132aba08Quyết định của khách: chưa có quyết định nào tính cho nội dung hiện tạiKết quả ngoài hệ thống: chưa ghiGhi nhận lúc 23:48 14/12/26 bởi c0e9ffbd · sửa lần cuối 23:48 14/12/26Sửa nội dungLoại ứng viênKOLKOCBáo đàiTên ứng viênKênh hoặc báoChủ đềKhu vựcNgôn ngữKhách quan tâmPhí như đã biếtGhi chú nguồnLý do phù hợpLưu nội dung đã sửaThêm vào danh sách chọnBản thảoLoại bản thảoThư ngỏThông cáo báo chíTuyên bốTiêu đềNội dungThêm bản thảoChưa có bản thảo nào."
+E   
+E   Aria snapshot:
+E   - group:
+E     - text: Pha thực thi
+E     - heading "Ứng viên" [level=3]
+E     - text: Loại ứng viên
+E     - combobox "Loại ứng viên":
+E       - option "KOL" [selected]
+E       - option "KOC"
+E       - option "Báo đài"
+E     - text: Tên ứng viên
+E     - textbox "Tên ứng viên"
+E     - text: Kênh hoặc báo
+E     - textbox "Kênh hoặc báo"
+E     - text: Chủ đề
+E     - textbox "Chủ đề"
+E     - text: Khu vực
+E     - textbox "Khu vực"
+E     - text: Ngôn ngữ
+E     - textbox "Ngôn ngữ"
+E     - text: Khách quan tâm
+E     - textbox "Khách quan tâm"
+E     - text: Phí như đã biết
+E     - textbox "Phí như đã biết"
+E     - text: Ghi chú nguồn
+E     - textbox "Ghi chú nguồn"
+E     - text: Lý do phù hợp
+E     - textbox "Lý do phù hợp"
+E     - button "Thêm ứng viên"
+E     - article:
+E       - heading "Lan Anh · KOL · Danh sách nghiên cứu" [level=5]
+E       - paragraph: "Kênh hoặc báo: TikTok @lananh · Chủ đề: Quy trình chăm sóc da · Khu vực: Hồ Chí Minh · Ngôn ngữ: Tiếng Việt"
+E       - paragraph: "Khách quan tâm: Nữ từ 18 đến 30 tuổi · Phí như đã biết: 20 triệu"
+E       - paragraph: "Ghi chú nguồn: Danh sách KOL của phòng mua truyền thông"
+E       - paragraph: "Lý do phù hợp: Đã làm việc với ngành mỹ phẩm hai lần"
+E       - paragraph: "Phiên bản: 1 · Mã nội dung (digest): 46fa7e973b1da36791bf03d54bfb3622e49d69c11c381e1b0b05588a132aba08"
+E       - paragraph: "Quyết định của khách: chưa có quyết định nào tính cho nội dung hiện tại"
+E       - paragraph: "Kết quả ngoài hệ thống: chưa ghi"
+E       - paragraph: Ghi nhận lúc 23:48 14/12/26 bởi c0e9ffbd · sửa lần cuối 23:48 14/12/26
+E       - group: Sửa nội dung
+E       - button "Thêm vào danh sách chọn"
+E     - heading "Bản thảo" [level=3]
+E     - text: Loại bản thảo
+E     - combobox "Loại bản thảo":
+E       - option "Thư ngỏ" [selected]
+E       - option "Thông cáo báo chí"
+E       - option "Tuyên bố"
+E     - text: Tiêu đề
+E     - textbox "Tiêu đề"
+E     - text: Nội dung
+E     - textbox "Nội dung"
+E     - button "Thêm bản thảo"
+E     - paragraph: Chưa có bản thảo nào.
+=========================== short test summary info ===========================
+FAILED tests/browser_influence_execution.py::test_staff_record_an_agreement_line_and_the_client_approves_the_revision_they_read[sqlite]
+1 failed, 2 deselected in 19.97s
+pytest exit=1

@@ -1,0 +1,18 @@
+tree dd78d98 uncommitted=10
+started 2026-12-14 01:38:58
+.Fs.s.ss                                                                 [100%]
+================================== FAILURES ===================================
+_ test_a_client_orders_a_sent_quote_and_a_staff_member_writes_the_statement_of_work_from_the_order[sqlite] _
+tests\test_quotes.py:184: in test_a_client_orders_a_sent_quote_and_a_staff_member_writes_the_statement_of_work_from_the_order
+    refused(api.post(url + "/orders", headers=alice["headers"], json=order | {"digest": uuid4().hex + uuid4().hex}), 409, "digest")
+tests\test_quotes.py:75: in refused
+    assert word in response.json()["detail"].lower(), response.json()["detail"]
+E   AssertionError: This quote already carries its order
+E   assert 'digest' in 'this quote already carries its order'
+E    +  where 'this quote already carries its order' = <built-in method lower of str object at 0x0000015765BD32D0>()
+E    +    where <built-in method lower of str object at 0x0000015765BD32D0> = 'This quote already carries its order'.lower
+=========================== short test summary info ===========================
+FAILED tests/test_quotes.py::test_a_client_orders_a_sent_quote_and_a_staff_member_writes_the_statement_of_work_from_the_order[sqlite]
+1 failed, 3 passed, 4 skipped in 5.42s
+pytest exit=1
+ended 2026-12-14 01:39:06

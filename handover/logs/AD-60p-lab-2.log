@@ -1,0 +1,5 @@
+tree e7340ee uncommitted=8 | influence line v7, second lab run after the trigger fix of the migration (reinstall, fingerprint eb3b1a83c3c1, migrate again), started 08:25:28
+......................................................                   [100%]
+54 passed in 315.77s (0:05:15)
+pytest exit=0
+ended 08:30:51

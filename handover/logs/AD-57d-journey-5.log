@@ -1,0 +1,38 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 2 items
+
+tests\browser_support_ops.py F.                                          [100%]
+
+================================== FAILURES ===================================
+_ test_staff_run_help_center_tickets_and_flags_while_client_reads_and_replies_from_keyboard[sqlite] _
+tests\browser_support_ops.py:259: in test_staff_run_help_center_tickets_and_flags_while_client_reads_and_replies_from_keyboard
+    act(reader, seen, "Vẫn còn lỗi, mở lại")
+tests\browser_support_ops.py:134: in act
+    press(page, ticket.locator(".support-actions button").filter(has_text=label))
+tests\browser_support_ops.py:90: in press
+    locator.focus()
+..\..\..\work\review-venv\Lib\site-packages\playwright\sync_api\_generated.py:11768: in focus
+    self._sync(self._impl_obj.focus(timeout=to_milliseconds(timeout)))
+..\..\..\work\review-venv\Lib\site-packages\playwright\_impl\locator.py:601: in focus
+    return await self._frame.focus(self._selector, strict=True, timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\playwright\_impl\frame.py:878: in focus
+    await self._channel.focus(
+..\..\..\work\review-venv\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+..\..\..\work\review-venv\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\playwright\_impl\utils\zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+E   playwright._impl._errors.TimeoutError: Locator.focus: Timeout 30000ms exceeded.
+E   Call log:
+E     - waiting for locator("#support-ops-ticket-list article.support-card").filter(has_text="Không xuất được báo cáo tháng").locator(".support-actions button").filter(has_text="Vẫn còn lỗi, mở lại")
+=========================== short test summary info ===========================
+FAILED tests/browser_support_ops.py::test_staff_run_help_center_tickets_and_flags_while_client_reads_and_replies_from_keyboard[sqlite]
+======================== 1 failed, 1 passed in 45.12s =========================

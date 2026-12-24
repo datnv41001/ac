@@ -1,0 +1,6 @@
+mutated exit 1 | 1 failed in 5.23s
+    pairs: [('another digest', 'None'), ('another digest', "'42501'")]
+definition restored equal: True
+restored exit 0 | 1 passed in 4.67s
+    pairs: []
+MUTATION red as expected | restored run green

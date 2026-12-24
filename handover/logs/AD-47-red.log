@@ -1,0 +1,57 @@
+F.F                                                                      [100%]
+================================== FAILURES ===================================
+_ test_listing_decodes_powershell_bytes_as_utf8_after_asking_powershell_for_utf8 _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000012934F463F0>
+
+    def test_listing_decodes_powershell_bytes_as_utf8_after_asking_powershell_for_utf8(monkeypatch):
+        # Windows PowerShell writes IBM437 unless told otherwise; a byte such as 0xFA for "·" is not UTF-8, and under
+        # Python's UTF-8 mode a text pipe turns that into a failed read and no stdout at all.
+        text, calls = listing(monkeypatch, b"4242 C:\\tools python.exe -c \xfa l?t\r\n")
+>       assert text.startswith("4242 C:\\tools python.exe -c ") and "l?t" in text
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: startswith first arg must be bytes or a tuple of bytes, not str
+
+tests\test_auto_lab.py:25: TypeError
+__ test_run_status_prints_the_lock_line_even_when_the_listing_cannot_be_read __
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000012934FAF350>
+tmp_path = WindowsPath('C:/Users/PC/AppData/Local/Temp/pytest-of-PC/pytest-49/test_run_status_prints_the_loc0')
+capsys = <_pytest.capture.CaptureFixture object at 0x00000129350490D0>
+
+    def test_run_status_prints_the_lock_line_even_when_the_listing_cannot_be_read(monkeypatch, tmp_path, capsys):
+        folder = tmp_path / "lab"
+        folder.mkdir()
+        (folder / "auto.env").write_text("", encoding="utf-8")
+        (folder / "RUN.lock").write_text("item=AD-47\nstarted=2026-12-11T19:40:41\ntoken=" + "0" * 16 + "\n", encoding="utf-8")
+    
+        def missing(*args, **options):
+            raise FileNotFoundError("powershell")
+    
+        monkeypatch.setattr(auto_lab.subprocess, "run", missing)
+>       auto_lab.run_status(folder / "auto.env")
+
+tests\test_auto_lab.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\auto_lab.py:299: in run_status
+    for line in processes().splitlines():
+                ^^^^^^^^^^^
+scripts\auto_lab.py:288: in processes
+    found = subprocess.run(["powershell", "-NoProfile", "-Command", query], capture_output=True, text=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = (['powershell', '-NoProfile', '-Command', 'Get-CimInstance Win32_Process -Filter "Name=\'python.exe\'" | Where-Object ...tch \'pytest|uvicorn|migrations[\\\\/]apply.py\' } | ForEach-Object { \'{0} {1}\' -f $_.ProcessId, $_.CommandLine }'],)
+options = {'capture_output': True, 'text': True}
+
+    def missing(*args, **options):
+>       raise FileNotFoundError("powershell")
+E       FileNotFoundError: powershell
+
+tests\test_auto_lab.py:43: FileNotFoundError
+---------------------------- Captured stdout call -----------------------------
+run lock: item=AD-47 started=2026-12-11T19:40:41 age=-1 minutes
+=========================== short test summary info ===========================
+FAILED tests/test_auto_lab.py::test_listing_decodes_powershell_bytes_as_utf8_after_asking_powershell_for_utf8
+FAILED tests/test_auto_lab.py::test_run_status_prints_the_lock_line_even_when_the_listing_cannot_be_read
+2 failed, 1 passed in 1.11s

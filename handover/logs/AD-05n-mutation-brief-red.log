@@ -1,0 +1,25 @@
+Fs                                                                       [100%]
+================================== FAILURES ===================================
+______ test_workspace_brief_of_another_scope_cannot_be_used_here[sqlite] ______
+
+api = <starlette.testclient.TestClient object at 0x00000211D321F8F0>
+
+    def test_workspace_brief_of_another_scope_cannot_be_used_here(api):
+        actor, base, client, brand, _, _, _, s, _ = fixture(api)
+        _, _, _, _, _, _, _, other_s, _ = fixture(api)
+        routes = ("/readiness", "/manifests")
+        # Another tenant's workspace brief, named under this tenant's brand: refused on both routes.
+        foreign = s["params"] | {"workspace_brief_id": other_s["params"]["workspace_brief_id"]}
+        for route in routes:
+            assert api.post(s["marketing"] + route, headers=actor["headers"], json=foreign).status_code == 404
+        # Doubled claims would otherwise be refused with 409; with the foreign brief the answer is still 404, so the scope check runs first.
+>       assert api.post(s["marketing"] + "/manifests", headers=actor["headers"], json=foreign | {"claims": foreign["claims"] * 2}).status_code == 404
+E       AssertionError: assert 409 == 404
+E        +  where 409 = <Response [409 Conflict]>.status_code
+E        +    where <Response [409 Conflict]> = post(('/api/tenants/ab6923ea-daa0-4491-8175-801bc5e82ca1/clients/35e03a64-4dbc-4f30-b031-7b054fae5a71/brands/4580b613-824a-46ee-8ff6-016fe8572331/business-workspace/marketing' + '/manifests'), headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJlNmVmNTAzYy0zYmU5LTQwYmQtOTkxYS00MDgxM2M3OTl...NhbCIsImF1ZCI6ImFtYy1hcGkiLCJpYXQiOjE3OTcwNDY0NTYsImV4cCI6MTc5NzA0Njc1Nn0.aISGYI9QQQT6hvKHZFJGqO9tycl-MOnMLKQ6tBgSmzE'}, json=({'key': '22ab439b0af943229dd0292d753cb2a6', 'workspace_brief_id': '5845bfd6-418d-4b3c-8715-905449e307fe', 'target': {'...-a682-810f9594609c', 'brief_id': '539c0201-f8ce-55a8-adb6-dd32f155d838'}, 'workflow': 'WF-13/landing-seo-draft@6', ...} | {'claims': ['14530352-7259-44d0-bb74-363388e379b5', '14530352-7259-44d0-bb74-363388e379b5']}))
+E        +      where post = <starlette.testclient.TestClient object at 0x00000211D321F8F0>.post
+
+tests\test_workspace_brief_scope.py:17: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_workspace_brief_scope.py::test_workspace_brief_of_another_scope_cannot_be_used_here[sqlite]
+1 failed, 1 skipped in 2.54s

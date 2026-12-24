@@ -1,0 +1,21 @@
+tree c0a29bb uncommitted=9 lab branch AMC_TEST_PG=1
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 9 items
+
+tests\test_webhooks.py ......sF.                                         [100%]
+
+================================== FAILURES ===================================
+_ test_raw_sql_records_an_event_only_as_the_signed_receiver_and_one_effect_per_event[postgres] _
+tests\test_webhooks.py:251: in test_raw_sql_records_an_event_only_as_the_signed_receiver_and_one_effect_per_event
+    assert raw(bind, RAW_EFFECT, effect(accepted.json()["id"]), **receiver) is None
+E   assert '23505' is None
+E    +  where '23505' = raw(Engine(postgresql+psycopg://amc_runtime:***@127.0.0.1:59454/amc_test_auto), "INSERT INTO webhook_effects (id, tenant_id, endpoint_id, event_id, kind, subject, amount, currency, detail, created_a...           VALUES (:id, :tenant, :endpoint, :event, :kind, 'campaign-raw', 
+E    +    where {'id': 'aad0a1e1-0ae7-4c38-ae24-283109c692b0', 'tenant': 'bb8a43dc-4105-4908-8802-18d300272259', 'endpoint': 'eb08e827-f21f-4955-a766-3de3e3bd45f9', 'event': '37e20970-b806-485c-a4a5-6beb14094116', ...} = <function test_raw_sql_records_an_event_only_as_the_signed_receiver_and_one_eff
+=========================== short test summary info ===========================
+FAILED tests/test_webhooks.py::test_raw_sql_records_an_event_only_as_the_signed_receiver_and_one_effect_per_event[postgres]
+=================== 1 failed, 7 passed, 1 skipped in 17.41s ===================
+pytest exit=1

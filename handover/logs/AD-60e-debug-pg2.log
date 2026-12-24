@@ -1,0 +1,10 @@
+triggers: [('RI_ConstraintTrigger_c_33531', 'O'), ('RI_ConstraintTrigger_c_33532', 'O'), ('RI_ConstraintTrigger_c_33536', 'O'), ('RI_ConstraintTrigger_c_33537', 'O'), ('RI_ConstraintTrigger_c_33541', 'O'), ('RI_ConstraintTrigger_c_33542', 'O'), ('RI_ConstraintTrigger_c_33546', 'O'), ('RI_ConstraintTrigger_c_33547', 'O'), ('influence_event_task_assignee', 'O'), ('influence_event_task_done', 'O'), ('influence_event_task_fixed', 'O'), ('influence_event_task_step', 'O')]
+task 9192aacc version 1 | memberships of its tenant: [('client_viewer', 'readera-b4139b'), ('client_viewer', 'readerb-8a8300'), ('editor', 'taskhelper-b0b'), ('editor', 'taskeditor-de4'), ('owner', 'agency-c655b4c')]
+actor is the assignee: True | role: editor
+as assignee: nothing changed -> REFUSED 55000 | A change of an event task changes something
+as assignee: reassign to another staff member -> REFUSED 42501 | The staff member in charge of an event task is a staff member of the tenant, and changes before the task is finished
+as assignee: reassign to the owner -> REFUSED 42501 | The staff member in charge of an event task is a staff member of the tenant, and changes before the task is finished
+as owner: reassign to the owner -> ACCEPTED, rows changed: 1
+as owner: reassign to the assignee -> REFUSED 55000 | A change of an event task changes something
+as assignee: born done (three expressions) -> REFUSED 42501 | new row violates row-level security policy for table "influence_event_tasks"
+as assignee: born done without author -> REFUSED 42501 | new row violates row-level security policy for table "influence_event_tasks"

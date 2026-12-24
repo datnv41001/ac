@@ -1,0 +1,23 @@
+=== PRELOCK 2026-12-14 10:02:55 ===
+/c/App Flutter
+/c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/main
+main
+## main...origin/main [ahead 219]
+b2abd67 Record run 90 (review 11 at the head of the run and the #/support-ops screen of AD-57 on e13a8cf; the webhook window test pinned at 9f537d1: d
+9f537d1 Pin the receiver clock in the webhook window test: a stamp one second beyond the window was accepted whenever the check fell after the next wh
+e13a8cf Add AD-57 part three (#/support-ops screen: help center, support tickets with public replies and staff-only notes, AD-06 escalation, tenant fe
+a9edac8 Record run 89 (AD-57 part-two feature flags on 5058d5b: migration v3, 26/26 PG lab, 4/4 mutations killed, floor 1189/737/452/43, schedule back
+5058d5b Add AD-57 part two (tenant-scoped sandbox feature flags with mandatory reason, optimistic versioning and append-only history): forward migrati
+BACKUP MATCHES HEAD
+Python 3.12.16
+ENVFILE present (816 bytes)
+RUN.lock ABSENT
+run lock: none
+python process: 2792 C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-MAIN-RUNTIME-QUAL\python\python.exe -X utf8 scripts/auto_lab.py run-status --env-file C:/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/lab/auto.env
+3:fingerprint                : 9e5565ce9e6bb84c83b7cfd60f461befdcee4d4669ea2b45af378ebca9312915
+9:frozen paths moved         : []
+10:RESULT: APPROVED
+tally lines: 17, folded: 17
+title: AMC — Chủ dự án sản phẩm tự động trên main cục bộ 15 phút 1 lần | enabled: 1 | status: active
+stored chars: 18942 | copy chars: 18942 | stored lines: 109 | copy lines: 109
+IDENTICAL

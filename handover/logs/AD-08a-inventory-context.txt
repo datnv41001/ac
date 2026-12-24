@@ -1,0 +1,33 @@
+--- entitlement
+migrations/022_business_knowledge.sql:159:-- Lock current recipient entitlement before campaign/brief facts, to order
+catalog/workflows.json:166:    "steps": "subscription -> entitlement -> proration -> invoice/refund -> renewal/dunning -> graceful limit",
+--- subscription in app (first line each)
+app/c3_assets.py:16:                  "kg": "kg", "tonne": "tấn", "subscription_month": "tháng thuê bao", "subscription_year": "năm thuê bao"},
+app/c3_assets.py:26:                  "kg": "kg", "tonne": "tonne", "subscription_month": "subscription month", "subscription_year": "subscription year"},
+app/campaign_operations_crm.py:9:DISCRETE_UNITS = {"piece", "box", "machine", "visit", "participant", "subscription_month", "subscription_year", "service"}
+app/campaign_operations_crm.py:13:    "seats_v1": {"participant", "subscription_month", "subscription_year"},
+app/knowledge_contracts.py:21:Unit = Literal["piece", "box", "m²", "tonne", "kg", "service", "machine", "visit", "participant", "subscription_month", "subscription_year"]
+app/c3_marketing.py:114:         "subscription_month": "tháng thuê bao", "subscription_year": "năm thuê bao"}
+app/static/catalog.js:91:    unit: ['piece', 'box', 'm²', 'tonne', 'kg', 'service', 'machine', 'participant', 'subscription_month', 'subscription_year'],
+app/static/claim-desk.js:5:  const units = {piece:'Cái',box:'Hộp','m²':'m²',tonne:'Tấn',kg:'kg',service:'Dịch vụ',visit:'Lượt',machine:'Máy',participant:'Người',subscription_month:'Tháng',subscription_year:
+app/static/campaign-engine.js:472:      [['participant','subscription_month','subscription_year'],'seats_v1','program','Chương trình đăng ký']
+--- billing
+app/support_desk.py:38:    kind: Literal["outage", "security", "data_loss", "access", "quality", "billing", "other"]
+migrations/support_desk/001_incidents.sql:31: CONSTRAINT support_kind CHECK (kind IN ('outage','security','data_loss','access','quality','billing','other')),
+app/support_models.py:12:KINDS = "('outage','security','data_loss','access','quality','billing','other')"
+app/workforce_gateway.py:126:    # UTF-8 length plus a margin is a reservation heuristic. Provider overhead and billing can differ.
+catalog/workflows.json:159:    "steps": "client update -> deadlines -> spent vs plan -> QA failures -> billing status -> exec report",
+catalog/workflows.json:165:    "trigger": "billing event",
+catalog/workflows.json:167:    "approval_and_errors": "billing idempotency, ngừng agent theo policy",
+--- payment in identity_quota / marketing_catalog / c3_assets
+app/c3_assets.py:19:        "quantity": "Số lượng đối chiếu", "option": "Phương án", "buyer": "Nhóm mua", "payment_type": "Thanh toán",
+app/c3_assets.py:29:        "quantity": "Quoted quantity", "option": "Option", "buyer": "Buyer", "payment_type": "Payment",
+app/marketing_catalog.py:98:        or d.get("payment")
+--- quota_policy
+migrations/021_identity_quotas.sql:3:CREATE TABLE amc_acl.quota_policy (
+migrations/021_identity_quotas.sql:22: SELECT count(*) INTO cap_count FROM amc_acl.quota_policy WHERE action=operation;
+migrations/021_identity_quotas.sql:25:     SELECT FROM amc_acl.quota_policy WHERE action=operation AND
+migrations/021_identity_quotas.sql:35: FROM amc_acl.quota_policy p JOIN amc_acl.identity_windows w ON w.digest=subjects->>p.dimension
+migrations/021_identity_quotas.sql:38:   UPDATE amc_acl.identity_windows w SET denied=w.denied+1 FROM amc_acl.quota_policy p
+migrations/021_identity_quotas.sql:42:   SELECT subjects->>dimension,action,dimension,stamp+seconds,1,0 FROM amc_acl.quota_policy WHERE action=operation
+app/identity_quota.py:20:POLICY = json.loads((Path(__file__).resolve().parents[1] / "migrations/021_quota_policy.json").read_text(encoding="utf-8"))

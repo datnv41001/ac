@@ -1,0 +1,39 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_insert_policy_refuses_a_plan_block_that_is_not_the_commissioned_plan[postgres] _
+
+api = <httpx.Client object at 0x000001A54E365310>
+delivery = ({'id': '76b3cd4e-8c29-43c1-9a41-d9ffb83d1e0e', 'tenant': '06a3a491-2fcd-42f1-9c57-21ffad554744', 'email': 'Agency-eed...l': 'ReadOnly-a7acd777da184aa89f582a4c72a74afa@example.com', 'password': '77117ac2bf594c3283e508b151b7f693', ...}, ...)
+
+    @pytest.mark.parametrize("api", ["postgres"], indirect=True)
+    def test_insert_policy_refuses_a_plan_block_that_is_not_the_commissioned_plan(api, delivery):
+        owner, base, _, editor, _, _, _, share, _ = delivery
+        shared = share()
+        # A shared record cannot be inserted again: the share turns its working copy to "shared", and the permissive
+        # share policy asks for an approved one. The twin has the same title, preview and reviewer and is approved
+        # but not shared, so a copy of the shared record onto it is refused by the plan policy alone.
+        twin = create(api, base + "/deliverables", editor, {"campaign_id": shared["campaign_id"], "title": "Handout", "content": {"client_preview": "Public copy", "internal_prompt": "private-canary"}})
+        path = base + "/deliverables/" + twin["id"]
+        assert api.post(path + "/submit", headers=editor["headers"]).status_code == 200
+        report = api.get(path, headers=owner["headers"]).json()["qa_evidence"]
+        assert api.post(path + "/review", headers=owner["headers"], json={"decision": "approved", "note": "private-qa", "expected_content_digest": report["content_digest"], "expected_qa_revision": report["qa_revision"]}).status_code == 200
+        with engine.connect() as conn:
+            columns = [row[0] for row in conn.execute(text(COLUMNS))]
+        assert set(REPLACED) <= set(columns), columns
+        statement = insert_of(columns)
+        # Controls: with no block, as SQL NULL and as JSON null (the way the ORM binds None), the copy is accepted.
+        accepted = [attempt(owner, statement, shared["id"], twin["id"], version, plan) for version, plan in ((1, None), (2, "null"))]
+        assert [state for state, _ in accepted] == [None, None], accepted
+        refused = [(name, *attempt(owner, statement, shared["id"], twin["id"], version, wrong))
+                   for version, (name, wrong) in enumerate(WRONG_BLOCKS, start=3)]
+>       assert [(name, state) for name, state, _ in refused] == [(name, "42501") for name, _ in WRONG_BLOCKS], refused
+E       AssertionError: [('extra key', None, '297fd5a5-2faa-47ae-84f2-ffe94d8014a2'), ('missing field', None, '091affe6-a459-414a-ad6c-e337cc9...ced from', None, '89b1573c-a25a-4a96-a919-81cf33f85acc'), ('wrong type', None, '8337442d-7513-486c-9a33-ccdf987cef93')]
+E       assert [('extra key'... type', None)] == [('extra key'...pe', '42501')]
+E         
+E         At index 0 diff: ('extra key', None) != ('extra key', '42501')
+E         Use -v to get more diff
+
+tests\test_review_plan_context_policy.py:75: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_review_plan_context_policy.py::test_insert_policy_refuses_a_plan_block_that_is_not_the_commissioned_plan[postgres]
+1 failed in 4.77s

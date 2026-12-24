@@ -1,0 +1,16 @@
+
+=== Lượt 40 · AD-05: phép thử âm của dòng 3 cho route đề xuất làm rõ đơn giá — dữ kiện ngoài lựa chọn và brief làm việc của workspace khác trong đề xuất đều bị từ chối 404, không ghi gì ở cả hai workspace; đạt trên SQLite và PostgreSQL lab; bốn đột biến từng lớp để phép thử xanh (còn lớp khác giữ), bỏ hai lớp hoặc ba lớp cùng lúc thì đỏ ở đúng dòng từ chối; phát hiện kiểm kê dòng 3 bỏ sót trường kiểu claim và trường trong mô hình lồng — còn năm thao tác chưa quét và một thao tác quét một phần
+xác nhận lúc 2026-12-12 14:44:27
+git rev-parse HEAD: cd08d28a36f762f70c42d84cca8568c729534697
+backup/HEAD.txt:    cd08d28a36f762f70c42d84cca8568c729534697
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds cd08d28a36f762f70c42d84cca8568c729534697
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T14:29:32 age=14 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 14:29 đến 14:43: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này). Route đề xuất làm rõ đơn giá của dòng 3 có phép thử ở `tests/test_clarification_proposal_scope.py` (`f2efb24`): dữ kiện ngoài lựa chọn và brief làm việc của workspace khác trong đề xuất → 404, không ghi gì ở cả hai workspace; đối chứng dương đạt. 4 đột biến từng lớp để phép thử xanh; bỏ hai lớp của dữ kiện hoặc ba lớp của brief cùng lúc thì đỏ ở đúng dòng từ chối. Ghi chú: kiểm kê của dòng 3 chưa bắt trường kiểu `claim` và trường trong mô hình lồng. Không sửa mã sản phẩm. Bộ mặc định trên cây `f2efb24`: 1041 thu thập, 669 đạt, 372 bỏ qua, 0 lỗi, 43 subtest đạt (441,03 s); phép thử mới: SQLite 1 đạt (5,08 s), lab 2 đạt (17,29 s)
+nhả khóa lúc 14:44:29 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

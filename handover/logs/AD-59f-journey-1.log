@@ -1,0 +1,4 @@
+tree 0bef152 uncommitted=0 | browser journey tests/browser_billing.py (three journeys), AMC_TEST_PG unset, started 06:30:51 on 2026-12-16
+...                                                                      [100%]
+3 passed in 34.15s
+pytest exit=0

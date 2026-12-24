@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r64.py", line 208, in <module>
+    c.tail("| Kệ tiếp |", "thêm AD-57", f"thêm AD-57; Lượt {N['run']} ({AT}): giao diện của module hỗ trợ với hành trình Chromium, phép thử cổng khởi động và hai dòng tài liệu SAA-09 (`{CODE}`)")
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\run_close.py", line 124, in tail
+    i = self._line(prefix)
+        ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\run_close.py", line 115, in _line
+    return one(self.rows, prefix)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\run_docs_lib.py", line 38, in one
+    assert len(found) == 1, (prefix, len(found))
+           ^^^^^^^^^^^^^^^
+AssertionError: ('| Kệ tiếp |', 0)

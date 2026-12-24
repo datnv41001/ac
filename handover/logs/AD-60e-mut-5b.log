@@ -1,0 +1,13 @@
+.F                                                                       [100%]
+================================== FAILURES ===================================
+_ test_an_event_task_is_overdue_only_as_read_and_the_client_only_reads[postgres] _
+tests\test_influence_execution.py:1484: in test_an_event_task_is_overdue_only_as_read_and_the_client_only_reads
+    refused(api.put(late + "/assignee", headers=editor["headers"], json={"assignee_id": alice["id"], "expected_version": 1}), 404, "not found")
+tests\test_influence_execution.py:54: in refused
+    assert response.status_code == status, (response.status_code, response.text)
+E   AssertionError: (409, '{"detail":"The task changed between the read and this write; read it again"}')
+E   assert 409 == 404
+E    +  where 409 = <Response [409 Conflict]>.status_code
+=========================== short test summary info ===========================
+FAILED tests/test_influence_execution.py::test_an_event_task_is_overdue_only_as_read_and_the_client_only_reads[postgres]
+1 failed, 1 passed in 8.18s

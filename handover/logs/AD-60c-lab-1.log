@@ -1,0 +1,23 @@
+tree 2270d7a uncommitted=8 | PostgreSQL lab run 1 of part two
+.............F...F........                                               [100%]
+================================== FAILURES ===================================
+_ test_only_this_tenant_reads_or_writes_drafts_and_the_database_keeps_the_rules[postgres] _
+tests\test_influence_execution.py:666: in test_only_this_tenant_reads_or_writes_drafts_and_the_database_keeps_the_rules
+    assert raw_sqlstate(bind, editor, tenant, pointer.format(step=1), {"d": own["id"]}) is None
+E   AssertionError: assert '42501' is None
+E    +  where '42501' = raw_sqlstate(Engine(postgresql+psycopg://amc_runtime:***@127.0.0.1:59454/amc_test_auto), {'id': 'd3552030-96ba-4361-8647-7b38d588d641', 'tenant': 'c0a1ab06-fbdd-43dd-bb47-fb5e3cd60d53', 'email': 'DraftIsoEditor-012b1b5e321c44edac48b246a6c49242@example.com', 'password': 'a7def6dddf6a4f8b9787b1373d179d5a', ...}, 'dd57717d-fa6f-4bda-b74b-16d665cb6be8', 'UPDATE influence_drafts SET current_revision=current_revision+1, updated_at=clock_timestamp() WHERE id=:d', {'d': 'f62d17cc-6ddb-401f-b01e-cf177c1ad23b'})
+E    +    where 'UPDATE influence_drafts SET current_revision=current_revision+1, updated_at=clock_timestamp() WHERE id=:d' = <built-in method format of str object at 0x0000021336791CF0>(step=1)
+E    +      where <built-in method format of str object at 0x0000021336791CF0> = 'UPDATE influence_drafts SET current_revision=current_revision+{step}, updated_at=clock_timestamp() WHERE id=:d'.format
+_ test_rival_writes_reach_every_refusal_of_the_draft_paths_and_the_sqlite_guards_hold[postgres] _
+tests\test_influence_execution.py:807: in test_rival_writes_reach_every_refusal_of_the_draft_paths_and_the_sqlite_guards_hold
+    assert run_with_rival(rival(editor, ins, race(body) | {"k": body["request_key"]}), lambda: api.post(mine, headers=editor["headers"], json=body)).status_code == 409
+                                             ^^^^^^^^^^
+tests\test_influence_execution.py:801: in race
+    return {"id": str(uuid4()), "t": owner["tenant"], "b": brief["id"], "d": row["id"], "r": row["current_revision"] + 1, "k": f"race-{uuid4().hex}",
+                                                                             ^^^^^^^^^
+E   KeyError: 'id'
+=========================== short test summary info ===========================
+FAILED tests/test_influence_execution.py::test_only_this_tenant_reads_or_writes_drafts_and_the_database_keeps_the_rules[postgres]
+FAILED tests/test_influence_execution.py::test_rival_writes_reach_every_refusal_of_the_draft_paths_and_the_sqlite_guards_hold[postgres]
+2 failed, 24 passed in 397.86s (0:06:37)
+pytest exit=1

@@ -1,0 +1,1 @@
+model calls after: 0 (the model container amc-auto-model is neither present nor running in this run; docker ps -a lists only amc-auto-pg, so no call was made or possible)

@@ -1,0 +1,16 @@
+tree b2528be uncommitted=5
+started 2026-12-14 00:22:50
+.s.s.s.ssssss                                                            [100%]
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_webhooks.py:88: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_webhooks.py:155: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_webhooks.py:176: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_webhooks.py:201: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_webhooks.py:245: Row policies and the receiver's proof exist on PostgreSQL only
+SKIPPED [1] tests\test_webhooks.py:234: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_webhooks.py:301: The race is decided by the unique key on PostgreSQL; SQLite locks the file instead
+SKIPPED [1] tests\test_webhooks.py:292: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_webhooks.py:340: Real version table and startup check required
+4 passed, 9 skipped in 7.66s
+pytest exit=0
+ended 2026-12-14 00:23:00

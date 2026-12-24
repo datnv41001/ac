@@ -1,0 +1,14 @@
+tree b2528be uncommitted=5
+started 2026-12-14 00:16:05
+.s.s.s.ssss                                                              [100%]
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_webhooks.py:87: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_webhooks.py:154: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_webhooks.py:173: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_webhooks.py:198: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_webhooks.py:242: Row policies and the receiver's proof exist on PostgreSQL only
+SKIPPED [1] tests\test_webhooks.py:231: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_webhooks.py:300: Real version table and startup check required
+4 passed, 7 skipped in 6.49s
+pytest exit=0
+ended 2026-12-14 00:16:14

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r67.py", line 258, in <module>
+    assert sched and (sched.group(1), sched.group(3), sched.group(4), sched.group(5), sched.group(9)) == (old.group(1), "8", "9", "74", "97"), (sched and sched.groups())
+                                                                                      ^^^^^^^^^^^^^^
+IndexError: no such group

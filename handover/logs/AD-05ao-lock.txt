@@ -1,0 +1,2 @@
+token=<masked>
+run lock: item=AD-05 started=2026-12-12T23:42:10 age=0 minutes

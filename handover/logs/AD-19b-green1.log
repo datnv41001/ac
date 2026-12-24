@@ -1,0 +1,15 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_threat_model_names_every_operation_layer_test_and_gap_of_the_four_sandbox_modules _
+tests\test_threat_model_stage3.py:75: in test_threat_model_names_every_operation_layer_test_and_gap_of_the_four_sandbox_modules
+    assert len(own) == 1 and (CITATION.search(own[0]) or re.search(r"\bAD-\d+", own[0])), f"mandatory row {number} is not mapped to a test or to an open item"
+E   AssertionError: mandatory row 2 is not mapped to a test or to an open item
+E   assert (1 == 1 and (None or None))
+E    +  where 1 = len(['| 2 | Agency A client reviewer cannot access another client/brand inside the same tenant. | Bộ lọc `visible()` lấy k...h khác trong cùng tenant); riêng «duyệt thay khách khác» được giữ bởi `sow_signoff_add` và `influence_approval_add` |'])
+E    +  and   None = <built-in method search of re.Pattern object at 0x0000026242E9DD40>('| 2 | Agency A client reviewer cannot access another client/brand inside the same tenant. | Bộ lọc `visible()` lấy kh...ch khác trong cùng tenant); riêng «duyệt thay khách khác» được giữ bởi `sow_signoff_add` và `influence_approval_add` |')
+E    +    where <built-in method search of re.Pattern object at 0x0000026242E9DD40> = re.compile('`(tests/[\\w/]+\\.py)::(test_\\w+)`').search
+E    +  and   None = <function search at 0x000002623C658360>('\\bAD-\\d+', '| 2 | Agency A client reviewer cannot access another client/brand inside the same tenant. | Bộ lọc `visible()` lấy kh...ch khác trong cùng tenant); riêng «duyệt thay khách khác» được giữ bởi `sow_signoff_add` và `influence_approval_add` |')
+E    +    where <function search at 0x000002623C658360> = re.search
+=========================== short test summary info ===========================
+FAILED tests/test_threat_model_stage3.py::test_threat_model_names_every_operation_layer_test_and_gap_of_the_four_sandbox_modules
+1 failed in 0.19s

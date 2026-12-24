@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r55.py", line 110, in <module>
+    assert (words(N["run"]), words(values[3])) == ("năm mươi lăm", "mười hai"), (words(N["run"]), words(values[3]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('năm mươi năm', 'mười hai')

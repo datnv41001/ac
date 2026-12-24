@@ -1,0 +1,18 @@
+--- migrations/apply.py: anchor found once
+        if conn.execute("SELECT version FROM amc_acl.billing_versions ORDER BY version").fetchall() != [(1,)]:
+            raise ValueError("Unsupported billing schema version")
+    crlf=True lines 322 -> 327
+--- app/database.py: anchor found once
+        if not billing_installed(conn):
+            raise RuntimeError("Run the migration publisher to install the billing module")
+    crlf=True lines 202 -> 206
+--- app/main.py: anchor found once
+from .billing import router as billing_router
+--- app/main.py: anchor found once
+app.include_router(billing_router)
+    crlf=True lines 539 -> 541
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r70_wire.py", line 74, in <module>
+    assert before[before.index(NEW) - 1] == "POST /api/tenants/{tenant_id}/deliverables", before[before.index(NEW) - 1]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: POST /api/tenants/{tenant_id}/influence/briefs

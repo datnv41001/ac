@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r74_spotcheck.py", line 39, in <module>
+    and (N["next_review_no"], N["next_review_run"], N["next_r32"]) == (10, 82, 97) and N["gap"] == 344 and N["attempts_red"] == 3, (FACTS["run"], FACTS["counters_after"]))
+                                                                                                           ~^^^^^^^^^^^^^^^^
+KeyError: 'attempts_red'

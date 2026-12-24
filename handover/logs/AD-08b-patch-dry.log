@@ -1,0 +1,5 @@
+dry | app.js | eol '\r\n' | 32709 -> 32820 bytes
+dry | design-system.css | eol '\r\n' | 27831 -> 27857 bytes
+dry | index.html | eol '\r\n' | 23071 -> 24117 bytes
+dry | interface-icons.svg | eol '\r\n' | 2421 -> 2556 bytes
+dry | new: ['billing-desk.css', 'billing-desk.js'] and tests/browser_billing.py

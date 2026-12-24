@@ -1,0 +1,10 @@
+   - Next run order written in the ledger after run 42
+   - SUPERSEDED after run 43 (the knowledge group is closed; on
+   - Forty-third scheduled run (lock item `AD-05`, token log `A
+   - DEFECT OF MINE, corrected in the same turn (`b911835`; loc
+   - Next run order written in the ledger after run 43
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r43_memory_verify3.py", line 14, in <module>
+    assert len(lines) == 179 + 6, len(lines)
+           ^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 187

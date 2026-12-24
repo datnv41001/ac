@@ -1,0 +1,95 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 2 items
+
+tests\browser_support_ops.py F.                                          [100%]
+
+================================== FAILURES ===================================
+_ test_staff_run_help_center_tickets_and_flags_while_client_reads_and_replies_from_keyboard[sqlite] _
+tests\browser_support_ops.py:338: in test_staff_run_help_center_tickets_and_flags_while_client_reads_and_replies_from_keyboard
+    expect(observer.locator("#support-ops-flags")).to_be_visible()
+E   AssertionError: Locator expected to be visible
+E   Actual value: hidden 
+E   Call log:
+E     - Expect "to_be_visible" locator("#support-ops-flags") with timeout 5000ms
+E     - waiting for locator("#support-ops-flags")
+E       13 × locator resolved to <div hidden="" role="tabpanel" id="support-ops-flags" aria-labelledby="support-ops-tab-flags">…</div>
+E          - unexpected value "hidden"
+E   
+E   Aria snapshot:
+E   - link "Đến nội dung chính":
+E     - /url: "#main-content"
+E   - complementary "Thanh điều hướng":
+E     - strong: AMC
+E     - text: AI Marketing Company
+E     - navigation "Điều hướng chính":
+E       - link "Tổng quan":
+E         - /url: "#/overview?campaign=fc73453d-5be0-41c3-bfe0-3ba2665017fe"
+E       - link "Hồ sơ doanh nghiệp":
+E         - /url: "#/knowledge?campaign=fc73453d-5be0-41c3-bfe0-3ba2665017fe"
+E       - link "Chiến dịch":
+E         - /url: "#/campaigns?campaign=fc73453d-5be0-41c3-bfe0-3ba2665017fe"
+E       - link "Đội ngũ AI":
+E         - /url: "#/workforce?campaign=fc73453d-5be0-41c3-bfe0-3ba2665017fe"
+E       - link "Phê duyệt":
+E         - /url: "#/reviews?campaign=fc73453d-5be0-41c3-bfe0-3ba2665017fe"
+E       - link "Hỗ trợ và sự cố":
+E         - /url: "#/support?campaign=fc73453d-5be0-41c3-bfe0-3ba2665017fe"
+E       - link "Trung tâm trợ giúp và phiếu hỗ trợ":
+E         - /url: "#/support-ops?campaign=fc73453d-5be0-41c3-bfe0-3ba2665017fe"
+E         - text: Trung tâm trợ giúp
+E       - link "Hợp đồng phạm vi công việc":
+E         - /url: "#/commercial?campaign=fc73453d-5be0-41c3-bfe0-3ba2665017fe"
+E       - link "Biểu giá và báo giá":
+E         - /url: "#/quotes?campaign=fc73453d-5be0-41c3-bfe0-3ba2665017fe"
+E       - link "Hợp đồng và phụ lục":
+E         - /url: "#/contracts?campaign=fc73453d-5be0-41c3-bfe0-3ba2665017fe"
+E       - link "Thuê bao và mức dùng":
+E         - /url: "#/billing?campaign=fc73453d-5be0-41c3-bfe0-3ba2665017fe"
+E       - link "Brief truyền thông và quyền duyệt":
+E         - /url: "#/influence?campaign=fc73453d-5be0-41c3-bfe0-3ba2665017fe"
+E       - link "Điểm nhận webhook và sự kiện":
+E         - /url: "#/webhooks?campaign=fc73453d-5be0-41c3-bfe0-3ba2665017fe"
+E       - link "Bản giao":
+E         - /url: "#/deliverables?campaign=fc73453d-5be0-41c3-bfe0-3ba2665017fe"
+E       - link "Tài khoản":
+E         - /url: "#/account?campaign=fc73453d-5be0-41c3-bfe0-3ba2665017fe"
+E     - button "Thu gọn thanh điều hướng" [expanded]: Thu gọn
+E   - main:
+E     - button "Agency"
+E     - text: /Trung tâm trợ giúp và phiếu hỗ trợ
+E     - button "Làm mới workspace"
+E     - button "Tài khoản và giao diện"
+E     - paragraph: Client A · Client B · Brand A 0 · Brand A 1 · Brand B 0 · Brand B 1
+E     - region "Trung tâm trợ giúp và phiếu hỗ trợ":
+E       - heading "Trung tâm trợ giúp và phiếu hỗ trợ" [level=2]
+E       - button "Đọc lại"
+E       - paragraph: Đọc hướng dẫn trước khi mở phiếu. Nhân viên lập bài, gán và xử lý phiếu, trả lời công khai hoặc ghi chú nội bộ khách không thấy, và nâng cấp phiếu thành sự cố. Khách chỉ thấy bài đã xuất bản dành cho khách và phiếu của mình.
+E       - tablist "Phần của trung tâm trợ giúp":
+E         - tab "Trung tâm trợ giúp" [selected]
+E         - tab "Phiếu hỗ trợ"
+E       - status
+E       - tabpanel "Trung tâm trợ giúp":
+E         - heading "Bài trợ giúp" [level=3]
+E         - article:
+E           - heading "Bài nháp chưa xuất bản" [level=4]
+E           - paragraph: Đã lưu trữ · nháp · Khách hàng và nhân viên · Bản 2
+E           - paragraph: Nội dung chưa rà soát.
+E           - paragraph: Lưu trữ lúc 08:50 14/12/26
+E         - article:
+E           - heading "Quy trình nội bộ khi khách khiếu nại" [level=4]
+E           - paragraph: Đã xuất bản · nội bộ · Chỉ nhân viên · Bản 2
+E           - paragraph: Khiếu nại tiền tố SAA phải chuyển cho trưởng nhóm trong một giờ.
+E           - paragraph: Xuất bản lúc 08:50 14/12/26
+E         - article:
+E           - heading "Cách duyệt một bản giao" [level=4]
+E           - paragraph: Đã xuất bản · bắt đầu · Khách hàng và nhân viên · Bản 2
+E           - paragraph: Mở «Phê duyệt», chọn bản giao, đọc từng dòng rồi chọn Duyệt hoặc Yêu cầu sửa.
+E           - paragraph: Xuất bản lúc 08:50 14/12/26
+E     - text: AI Marketing Company · Phiên bản phát triển nội bộ.
+=========================== short test summary info ===========================
+FAILED tests/browser_support_ops.py::test_staff_run_help_center_tickets_and_flags_while_client_reads_and_replies_from_keyboard[sqlite]
+======================== 1 failed, 1 passed in 33.55s =========================

@@ -1,0 +1,31 @@
+tree 434c5b9 uncommitted=8
+started 2026-12-13 08:48:54
+..F.F.F.                                                                 [100%]
+================================== FAILURES ===================================
+_ test_a_price_or_scope_change_forces_a_new_signoff_of_the_current_revision[postgres] _
+tests\test_commercial.py:99: in test_a_price_or_scope_change_forces_a_new_signoff_of_the_current_revision
+    assert signed.status_code == 201, signed.text
+E   AssertionError: {"detail":"Resource not found"}
+E   assert 404 == 201
+E    +  where 404 = <Response [404 Not Found]>.status_code
+_ test_only_this_tenant_and_this_client_see_change_or_sign_a_statement_of_work[postgres] _
+tests\test_commercial.py:156: in test_only_this_tenant_and_this_client_see_change_or_sign_a_statement_of_work
+    refused(api.post(url + "/signoffs", headers=member["headers"], json=sign), 403, "contact")
+tests\test_commercial.py:58: in refused
+    assert response.status_code == status, (response.status_code, response.text)
+E   AssertionError: (404, '{"detail":"Resource not found"}')
+E   assert 404 == 403
+E    +  where 404 = <Response [404 Not Found]>.status_code
+_ test_every_staff_write_leaves_one_audit_event_and_a_client_signoff_leaves_none[postgres] _
+tests\test_commercial.py:263: in test_every_staff_write_leaves_one_audit_event_and_a_client_signoff_leaves_none
+    assert signed.status_code == 201, signed.text
+E   AssertionError: {"detail":"Resource not found"}
+E   assert 404 == 201
+E    +  where 404 = <Response [404 Not Found]>.status_code
+=========================== short test summary info ===========================
+FAILED tests/test_commercial.py::test_a_price_or_scope_change_forces_a_new_signoff_of_the_current_revision[postgres]
+FAILED tests/test_commercial.py::test_only_this_tenant_and_this_client_see_change_or_sign_a_statement_of_work[postgres]
+FAILED tests/test_commercial.py::test_every_staff_write_leaves_one_audit_event_and_a_client_signoff_leaves_none[postgres]
+3 failed, 5 passed in 12.36s
+pytest exit=1
+ended 2026-12-13 08:49:09

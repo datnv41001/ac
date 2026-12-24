@@ -1,0 +1,33 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_________________________________ test_probe __________________________________
+..\tmp\probe_mutate.py:92: in test_probe
+    _test(**values)
+tests\test_registry.py:349: in test_a_foreign_source_in_a_registry_bound_reply_is_refused
+    refused, rid = registry_reply(pool, monkeypatch, with_foreign_source)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_registry.py:294: in registry_reply
+    assert worker.complete(job) and pool.consume()
+                                    ^^^^^^^^^^^^^^
+tests\pool_lab.py:136: in consume
+    return consume(self.bind, self.config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\pool_dispatch.py:174: in consume
+    entry = node_attempts.finish(db, scope, priced, row, node, result, error)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\node_attempts.py:93: in finish
+    save_checkpoint(db, scope, run, node.skill, output, node)
+app\workforce_worker.py:171: in save_checkpoint
+    record = {"skill": stage, "output": output, "quality": quality(output, run.knowledge["sources"])}
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\workforce_gateway.py:202: in quality
+    evidence = " ".join(sources[key]["excerpt"] for key in output["source_ids"])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\workforce_gateway.py:202: in <genexpr>
+    evidence = " ".join(sources[key]["excerpt"] for key in output["source_ids"])
+                        ^^^^^^^^^^^^
+E   KeyError: 'other-client'
+=========================== short test summary info ===========================
+FAILED ::test_probe - KeyError: 'other-client'
+1 failed in 7.88s
+pytest exit=1

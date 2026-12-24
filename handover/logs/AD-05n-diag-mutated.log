@@ -1,0 +1,5 @@
+DIAG /readiness 404 {"detail":"Knowledge resource not found"}
+DIAG /manifests 404 {"detail":"Knowledge resource not found"}
+DIAG brief param: 75e90a71 | foreign: 22edbc83
+.s                                                                       [100%]
+1 passed, 1 skipped in 2.24s

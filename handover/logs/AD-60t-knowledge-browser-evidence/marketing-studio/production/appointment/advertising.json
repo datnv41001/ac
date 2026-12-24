@@ -1,0 +1,62 @@
+{
+  "source_sha": "ec7f755467a8da0f54fa2cbe66d3b701762d3c39",
+  "test_sha256": "efdfb42460ed9fa9173472aabee0e4b02e9ed12bcc1cfcac0198a0f803d057d4",
+  "synthetic": true,
+  "browser": "159.0.8154.6",
+  "sessions": [
+    {
+      "width": 1280,
+      "plan_digest": "23bcd61e0398263cfd5bca80582f82585d97ed56f14aa8d864b227f457a65ba2",
+      "destination": {
+        "kind": "sandbox_landing",
+        "status": "approved",
+        "deliverable_id": "211e312d-c261-4583-a53c-8848ee9675e6",
+        "package_id": "d8c8f488-1a67-44ba-aceb-45afc458dbb9",
+        "package_digest": "5322e2704ddc71e0338963e2bfab86dcc2243a7771262463ba0d71c1bdba7324",
+        "studio_revision": 4,
+        "file_digest": "5cacb79ba407a3b99f1bcf23ac4bda9ca2de102a0b596e6fb1c8a3334074c8c7",
+        "download_url": "/api/tenants/c3383ec2-86df-4d4c-ba5a-891da9f86516/deliverables/211e312d-c261-4583-a53c-8848ee9675e6/studio/production/d8c8f488-1a67-44ba-aceb-45afc458dbb9/files/landing.html"
+      },
+      "file_bytes": 4963,
+      "iframe_html_sha256": "5cacb79ba407a3b99f1bcf23ac4bda9ca2de102a0b596e6fb1c8a3334074c8c7",
+      "headline": "Dịch vụ kiểm tra bơm Lam",
+      "sandbox_event_writes": 0
+    },
+    {
+      "width": 820,
+      "plan_digest": "23bcd61e0398263cfd5bca80582f82585d97ed56f14aa8d864b227f457a65ba2",
+      "destination": {
+        "kind": "sandbox_landing",
+        "status": "approved",
+        "deliverable_id": "211e312d-c261-4583-a53c-8848ee9675e6",
+        "package_id": "d8c8f488-1a67-44ba-aceb-45afc458dbb9",
+        "package_digest": "5322e2704ddc71e0338963e2bfab86dcc2243a7771262463ba0d71c1bdba7324",
+        "studio_revision": 4,
+        "file_digest": "5cacb79ba407a3b99f1bcf23ac4bda9ca2de102a0b596e6fb1c8a3334074c8c7",
+        "download_url": "/api/tenants/c3383ec2-86df-4d4c-ba5a-891da9f86516/deliverables/211e312d-c261-4583-a53c-8848ee9675e6/studio/production/d8c8f488-1a67-44ba-aceb-45afc458dbb9/files/landing.html"
+      },
+      "file_bytes": 4963,
+      "iframe_html_sha256": "5cacb79ba407a3b99f1bcf23ac4bda9ca2de102a0b596e6fb1c8a3334074c8c7",
+      "headline": "Dịch vụ kiểm tra bơm Lam",
+      "sandbox_event_writes": 0
+    },
+    {
+      "width": 390,
+      "plan_digest": "23bcd61e0398263cfd5bca80582f82585d97ed56f14aa8d864b227f457a65ba2",
+      "destination": {
+        "kind": "sandbox_landing",
+        "status": "approved",
+        "deliverable_id": "211e312d-c261-4583-a53c-8848ee9675e6",
+        "package_id": "d8c8f488-1a67-44ba-aceb-45afc458dbb9",
+        "package_digest": "5322e2704ddc71e0338963e2bfab86dcc2243a7771262463ba0d71c1bdba7324",
+        "studio_revision": 4,
+        "file_digest": "5cacb79ba407a3b99f1bcf23ac4bda9ca2de102a0b596e6fb1c8a3334074c8c7",
+        "download_url": "/api/tenants/c3383ec2-86df-4d4c-ba5a-891da9f86516/deliverables/211e312d-c261-4583-a53c-8848ee9675e6/studio/production/d8c8f488-1a67-44ba-aceb-45afc458dbb9/files/landing.html"
+      },
+      "file_bytes": 4963,
+      "iframe_html_sha256": "5cacb79ba407a3b99f1bcf23ac4bda9ca2de102a0b596e6fb1c8a3334074c8c7",
+      "headline": "Dịch vụ kiểm tra bơm Lam",
+      "sandbox_event_writes": 0
+    }
+  ]
+}

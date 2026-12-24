@@ -1,0 +1,28 @@
+=== PRELOCK 2026-12-14 08:04:22 ===
+/c/App Flutter
+C:/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/main
+main
+## main...origin/main [ahead 214]
+38f7ff7 Record run 88 (AD-57 part-one code on 7ec5e98: help center, support tickets with AD-06 escalation, migration v2, 19/19 PG lab, 6/7 mutations killed + 1 held by transition clause, floor 1182/734/448)
+7ec5e98 Add AD-57 part one (help center articles, support tickets with sequential replies and AD-06 escalation): forward migration 002_help_tickets.sql with RLS and triggers (amc_acl.support_versions v2, published_at/visibility filtering and wanted='nobody' rejection), app/support_ops_models.py with SQLite guards, app/support_ops.py API, inventory pin, runtime fingerprint 96f3d6353682, and SQLite/PostgreSQL lab tests including rival-insertion races
+d7cc59b Record run 87: open AD-57 (SAA-09 beyond acceptance signal in sandbox) by 15-field sheet before code with 5 design decisions and 3 sources
+BACKUP MATCHES HEAD
+Python 3.12.16
+ENVFILE present (816 bytes)
+RUN.lock ABSENT
+run lock: none
+python process: 29652 C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-MAIN-RUNTIME-QUAL\python\python.exe scripts/auto_lab.py run-status --env-file C:/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/lab/auto.env
+python                     : cpython-3.12.16
+packages equal to pins     : True
+fingerprint                : 96f3d6353682f0858c1b3e48eaba92d590d6fc19b13670ad95e2b675a05b9518
+already recorded           : True
+released manifests         : 10 | contract names: 27
+adapters in this build     : 28 | distinct digests: 14
+recorded digests           : {'cpython-3.12.14': 14, 'cpython-3.12.16': 14}
+reviewed_runtime() now     : True
+frozen paths moved         : []
+RESULT: APPROVED
+title: AMC — Chủ dự án sản phẩm tự động trên main cục bộ 15 phút 1 lần | enabled: 1 | status: active
+stored chars: 18942 | copy chars: 18942 | stored lines: 109 | copy lines: 109
+IDENTICAL
+1343 /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r89-ledger-wrap.txt

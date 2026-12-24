@@ -1,0 +1,62 @@
+{
+  "source_sha": "ec7f755467a8da0f54fa2cbe66d3b701762d3c39",
+  "test_sha256": "efdfb42460ed9fa9173472aabee0e4b02e9ed12bcc1cfcac0198a0f803d057d4",
+  "synthetic": true,
+  "browser": "159.0.8154.6",
+  "sessions": [
+    {
+      "width": 1280,
+      "plan_digest": "c2823208f5e9873ffdc807e670e0ad8994d59a8f8581f56ff653b85aa356db7e",
+      "destination": {
+        "kind": "sandbox_landing",
+        "status": "approved",
+        "deliverable_id": "a3f64538-c1e6-4e25-aff2-bb77937aa9fb",
+        "package_id": "1aa89f37-3583-464f-87d6-8f046771ae55",
+        "package_digest": "914c6a43712a5053669d8113970327e54ef656f57232afec6cc1aba204863804",
+        "studio_revision": 4,
+        "file_digest": "1c78aaccca9ea4fd081b399afbd52329e661aa2ce7459078cf69136e09777e85",
+        "download_url": "/api/tenants/651aafea-f74b-4e33-b6bf-40acdc13e8a5/deliverables/a3f64538-c1e6-4e25-aff2-bb77937aa9fb/studio/production/1aa89f37-3583-464f-87d6-8f046771ae55/files/landing.html"
+      },
+      "file_bytes": 5004,
+      "iframe_html_sha256": "1c78aaccca9ea4fd081b399afbd52329e661aa2ce7459078cf69136e09777e85",
+      "headline": "Buổi khảo sát luồng nhận hàng Luồng Rõ",
+      "sandbox_event_writes": 0
+    },
+    {
+      "width": 820,
+      "plan_digest": "c2823208f5e9873ffdc807e670e0ad8994d59a8f8581f56ff653b85aa356db7e",
+      "destination": {
+        "kind": "sandbox_landing",
+        "status": "approved",
+        "deliverable_id": "a3f64538-c1e6-4e25-aff2-bb77937aa9fb",
+        "package_id": "1aa89f37-3583-464f-87d6-8f046771ae55",
+        "package_digest": "914c6a43712a5053669d8113970327e54ef656f57232afec6cc1aba204863804",
+        "studio_revision": 4,
+        "file_digest": "1c78aaccca9ea4fd081b399afbd52329e661aa2ce7459078cf69136e09777e85",
+        "download_url": "/api/tenants/651aafea-f74b-4e33-b6bf-40acdc13e8a5/deliverables/a3f64538-c1e6-4e25-aff2-bb77937aa9fb/studio/production/1aa89f37-3583-464f-87d6-8f046771ae55/files/landing.html"
+      },
+      "file_bytes": 5004,
+      "iframe_html_sha256": "1c78aaccca9ea4fd081b399afbd52329e661aa2ce7459078cf69136e09777e85",
+      "headline": "Buổi khảo sát luồng nhận hàng Luồng Rõ",
+      "sandbox_event_writes": 0
+    },
+    {
+      "width": 390,
+      "plan_digest": "c2823208f5e9873ffdc807e670e0ad8994d59a8f8581f56ff653b85aa356db7e",
+      "destination": {
+        "kind": "sandbox_landing",
+        "status": "approved",
+        "deliverable_id": "a3f64538-c1e6-4e25-aff2-bb77937aa9fb",
+        "package_id": "1aa89f37-3583-464f-87d6-8f046771ae55",
+        "package_digest": "914c6a43712a5053669d8113970327e54ef656f57232afec6cc1aba204863804",
+        "studio_revision": 4,
+        "file_digest": "1c78aaccca9ea4fd081b399afbd52329e661aa2ce7459078cf69136e09777e85",
+        "download_url": "/api/tenants/651aafea-f74b-4e33-b6bf-40acdc13e8a5/deliverables/a3f64538-c1e6-4e25-aff2-bb77937aa9fb/studio/production/1aa89f37-3583-464f-87d6-8f046771ae55/files/landing.html"
+      },
+      "file_bytes": 5004,
+      "iframe_html_sha256": "1c78aaccca9ea4fd081b399afbd52329e661aa2ce7459078cf69136e09777e85",
+      "headline": "Buổi khảo sát luồng nhận hàng Luồng Rõ",
+      "sandbox_event_writes": 0
+    }
+  ]
+}

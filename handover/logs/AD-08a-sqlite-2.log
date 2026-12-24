@@ -1,0 +1,16 @@
+tree 80cb8ce uncommitted=8
+started 2026-12-13 10:13:20
+.Fs.s.ss.                                                                [100%]
+================================== FAILURES ===================================
+_ test_a_plan_change_and_a_cancellation_reconcile_the_entitlement_before_work_is_granted[sqlite] _
+tests\test_billing.py:214: in test_a_plan_change_and_a_cancellation_reconcile_the_entitlement_before_work_is_granted
+    assert (cancelled.json()["status"], cancelled.json()["plan"], cancelled.json()["pending_plan"], cancelled.json()["version"], cancelled.json()["ended_at"]) == (
+E   AssertionError: assert ('canceled', ...None, 4, None) == ('canceled', ...:00:00+00:00')
+E     
+E     At index 4 diff: None != '2026-03-06T09:00:00+00:00'
+E     Use -v to get more diff
+=========================== short test summary info ===========================
+FAILED tests/test_billing.py::test_a_plan_change_and_a_cancellation_reconcile_the_entitlement_before_work_is_granted[sqlite]
+1 failed, 4 passed, 4 skipped in 3.85s
+pytest exit=1
+ended 2026-12-13 10:13:26

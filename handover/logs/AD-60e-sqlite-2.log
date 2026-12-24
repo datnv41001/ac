@@ -1,0 +1,15 @@
+tree 9695402 uncommitted=8 | SQLite, AMC_TEST_PG unset, second run (test data, raw helper message, inventory pin), started 16:34:24
+.s.s.s.s.s.s.s.s.s.s.s.s.s.s.s.sFss.s.s.ss.                              [100%]
+================================== FAILURES ===================================
+_ test_rival_writes_reach_every_refusal_of_the_event_task_paths_and_the_sqlite_guards_hold[sqlite] _
+tests\test_influence_execution.py:1667: in test_rival_writes_reach_every_refusal_of_the_event_task_paths_and_the_sqlite_guards_hold
+    refused_by(dup, lambda: api.post(mine, headers=editor["headers"], json=event_task(assignee_id=editor["id"])), "already recorded")
+tests\test_influence_execution.py:1665: in refused_by
+    refused(with_flush_error(exc_factory, call), 409, word)
+    ^^^^^^^
+E   NameError: cannot access free variable 'refused' where it is not associated with a value in enclosing scope
+=========================== short test summary info ===========================
+FAILED tests/test_influence_execution.py::test_rival_writes_reach_every_refusal_of_the_event_task_paths_and_the_sqlite_guards_hold[sqlite]
+1 failed, 20 passed, 22 skipped in 50.84s
+pytest exit=1
+ended 16:35:20

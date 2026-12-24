@@ -1,0 +1,37 @@
+ok | facts file: run 76, counters after [76, 75, 1, 12, 2, 10], items 62 / DONE 20 with one in progress, six decisions, three sources, 23 sheet lines, no model call, no code commit
+ok | HEAD is the records commit, branch main, tree clean
+ok | backup/HEAD.txt equals HEAD
+ok | two newest commits: the records of run 76, then the records of run 75
+ok | the records commit touches the ledger, the archive and the lessons only
+ok | numstat: ledger +37 / -12, archive +10 / -0, lessons +1 / -0
+ok | «Lượt trước»: day, start, end, the item in progress, no model call
+ok | counter «Lượt đã lấy khóa, tính dồn» = 76
+ok | counter «Trong đó có tiến triển» = 75
+ok | counter «Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng» = 1
+ok | counter «Lượt BUSY hoặc BLOCKED: không có khóa» = 12
+ok | counter «Lượt có tiến triển từ review 8 gần nhất» = 2
+ok | counter «Lượt có tiến triển từ lần rà 32 gần nhất» = 10
+ok | items row: 62 items, DONE 20, OPEN 38, IN_PROGRESS 1, BLOCKED 3
+ok | exactly one item row is IN_PROGRESS and it is AD-56
+ok | section 7: the AD-56 row tells where the sheet is and when it was opened
+ok | the sheet of AD-56 is in section 8, after the sheet of AD-35, with fifteen numbered fields and the opening time of this run
+ok | every sheet row keeps its two cells and its closing pipe
+ok | one new risk row right after T-06, four cells, pointing at the owner's row of section 10
+ok | section 10 still holds the production KMS row and was not changed
+ok | «Hạng mục đang làm»: AD-56 in progress since this run, next run writes the code
+ok | checkpoint: written in this run, run 77 takes the lock with AD-56 and writes the code, names r76.py once, keeps its last clause
+ok | «Lịch»: the schedule still reported paused in runs 74, 75 and 76; the tenth review at the head of run 82
+ok | «Sàn test» and «Kiểm thử» are the rows of run 75 (no code, so no new measurement)
+ok | no file under app, migrations, tests or scripts names webhook after this run
+ok | journal row: one, six cells, the first data row of the run table
+ok | six decision rows of this day on top of the decision table, newest first, six cells each
+ok | three source rows of this day on top of the source table
+ok | archive part G is not changed: G-10 is the last proposal
+ok | lessons: 125 numbered lessons, the new one is 125 and says what to read before a proposal
+ok | token scan clean; the token lives in one log only
+ok | release log: HEAD equals the backup, released with run-end, no lock left
+ok | pre-lock checks: prompt identical to its copy, schedule reported paused
+ok | no model call in this run
+ok | guard: protected sections identical to HEAD, counters and items
+ok | shape check: no unterminated row in the three files; the new archive row has six cells
+RESULT: 36 ok, 0 failed

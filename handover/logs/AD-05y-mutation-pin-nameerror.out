@@ -1,0 +1,4 @@
+app/brief_knowledge.py exit 1 | 2 failed, 1 passed, 3 skipped in 5.22s
+E           NameError: name 'select' is not defined. Did you forget to import 'select'
+E           NameError: name 'select' is not defined. Did you forget to import 'select'
+reverted: True | tree: ['?? tests/test_workspace_identifier_scope.py']

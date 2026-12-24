@@ -1,0 +1,25 @@
+FsFs                                                                     [100%]
+================================== FAILURES ===================================
+___ test_client_reviewer_cannot_decide_on_the_other_approval_paths[sqlite] ____
+tests\test_client_reviewer_other_approvals.py:36: in test_client_reviewer_cannot_decide_on_the_other_approval_paths
+    objective = post(api, objectives, owner, name="More inquiries", owner="Sales", expected_revision=0)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_business_workspace.py:32: in post
+    assert r.status_code == status, (path, r.text)
+E   AssertionError: ('/api/tenants/542a575f-8cdc-46fb-abce-47dcba5edf9d/clients/f9ac83f2-0669-459d-8787-5f2a01ee048e/brands/177a98fe-5d69-46e6-9050-c8495a8be74f/company-objectives', '{"detail":"Not Found"}')
+E   assert 404 == 201
+E    +  where 404 = <Response [404 Not Found]>.status_code
+_ test_user_of_another_tenant_cannot_write_this_tenants_knowledge_with_a_valid_body[sqlite] _
+tests\test_cross_tenant_resource_sweep.py:83: in test_user_of_another_tenant_cannot_write_this_tenants_knowledge_with_a_valid_body
+    objective = post(api, objectives, owner, name="More inquiries", owner="Sales", expected_revision=0)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_business_workspace.py:32: in post
+    assert r.status_code == status, (path, r.text)
+E   AssertionError: ('/api/tenants/c8d82f41-220c-4df6-a21d-35498eb90636/clients/985637fe-035a-402f-95b5-924e66117a7a/brands/69cbfeab-551f-4537-aede-e85ef4e7f385/company-objectives', '{"detail":"Not Found"}')
+E   assert 404 == 201
+E    +  where 404 = <Response [404 Not Found]>.status_code
+=========================== short test summary info ===========================
+FAILED tests/test_client_reviewer_other_approvals.py::test_client_reviewer_cannot_decide_on_the_other_approval_paths[sqlite]
+FAILED tests/test_cross_tenant_resource_sweep.py::test_user_of_another_tenant_cannot_write_this_tenants_knowledge_with_a_valid_body[sqlite]
+2 failed, 2 skipped in 5.87s
+pytest exit=1

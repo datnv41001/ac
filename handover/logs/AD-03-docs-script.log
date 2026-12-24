@@ -1,0 +1,2 @@
+ledger and archive written | code 44fd29a27a0151d6bcb7a9ff8cee786bf55b2987 | previous 38787e8ca2358d191056b5b50cfb16140b5c09fe
+chain {'verified': 13, 'missing': 3, 'mismatch': 0} | default 614 334 43 374.38 | collected 948 | unit: 12 passed in 0.55s | busy folded now: 3 | total busy: 4

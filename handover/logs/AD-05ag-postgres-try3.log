@@ -1,0 +1,10 @@
+.F                                                                       [100%]
+================================== FAILURES ===================================
+_ test_insert_policy_accepts_the_block_of_the_commission_of_a_run_of_this_document[postgres] _
+tests\test_review_plan_context_policy.py:139: in test_insert_policy_accepts_the_block_of_the_commission_of_a_run_of_this_document
+    assert state is None, state
+E   AssertionError: 42501
+E   assert '42501' is None
+=========================== short test summary info ===========================
+FAILED tests/test_review_plan_context_policy.py::test_insert_policy_accepts_the_block_of_the_commission_of_a_run_of_this_document[postgres]
+1 failed, 1 passed in 9.54s

@@ -1,0 +1,152 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+E   AssertionError: Locator expected to be visible
+    Actual value: None
+    Error: element(s) not found 
+    Call log:
+      - Expect "to_be_visible" locator("#influence-title") with timeout 5000ms
+      - waiting for locator("#influence-title")
+    
+    Aria snapshot:
+    - link "Đến nội dung chính":
+      - /url: "#main-content"
+    - complementary "Thanh điều hướng":
+      - strong: AMC
+      - text: AI Marketing Company
+      - navigation "Điều hướng chính":
+        - link "Tổng quan":
+          - /url: "#/overview?campaign=84e61336-cbde-4e17-8aff-1d1e8124a8b0"
+        - link "Hồ sơ doanh nghiệp":
+          - /url: "#/knowledge?campaign=84e61336-cbde-4e17-8aff-1d1e8124a8b0"
+        - link "Chiến dịch":
+          - /url: "#/campaigns?campaign=84e61336-cbde-4e17-8aff-1d1e8124a8b0"
+        - link "Đội ngũ AI":
+          - /url: "#/workforce?campaign=84e61336-cbde-4e17-8aff-1d1e8124a8b0"
+        - link "Phê duyệt":
+          - /url: "#/reviews?campaign=84e61336-cbde-4e17-8aff-1d1e8124a8b0"
+        - link "Hỗ trợ và sự cố":
+          - /url: "#/support?campaign=84e61336-cbde-4e17-8aff-1d1e8124a8b0"
+        - link "Hợp đồng phạm vi công việc":
+          - /url: "#/commercial?campaign=84e61336-cbde-4e17-8aff-1d1e8124a8b0"
+        - link "Thuê bao và mức dùng":
+          - /url: "#/billing?campaign=84e61336-cbde-4e17-8aff-1d1e8124a8b0"
+        - link "Bản giao":
+          - /url: "#/deliverables?campaign=84e61336-cbde-4e17-8aff-1d1e8124a8b0"
+        - link "Thiết lập nghiệp vụ":
+          - /url: "#/settings?campaign=84e61336-cbde-4e17-8aff-1d1e8124a8b0"
+        - link "Tài khoản":
+          - /url: "#/account?campaign=84e61336-cbde-4e17-8aff-1d1e8124a8b0"
+      - button "Thu gọn thanh điều hướng" [expanded]: Thu gọn
+    - main:
+      - button "Agency"
+      - text: /Tổng quan
+      - button "Làm mới workspace"
+      - button "Tài khoản và giao diện"
+      - region "Trung tâm điều hành":
+        - heading "Trung tâm điều hành" [level=2]
+        - paragraph: Agency · 2 khách hàng · 4 thương hiệu
+        - button "Cập nhật"
+        - region "Campaign A 0":
+          - heading "Campaign A 0" [level=3]
+          - paragraph: Client A / Brand A 0
+          - text: Chiến dịch theo dõi
+          - combobox "Chiến dịch theo dõi":
+            - option "Campaign A 0" [selected]
+            - option "Campaign A 1"
+            - option "Campaign B 0"
+            - option "Campaign B 1"
+          - strong: 0%
+          - text: 0 / 7 nhiệm vụ hoàn tất
+          - paragraph: Verify reader scope
+          - progressbar "Tỷ lệ nhiệm vụ đã hoàn tất"
+          - list "Các bước trong kế hoạch":
+            - listitem:
+              - button "Tiếp nhận · Chờ làm. Xem nhiệm vụ": 01 Tiếp nhận
+            - listitem:
+              - button "Nghiên cứu · Chờ làm. Xem nhiệm vụ": 02 Nghiên cứu
+            - listitem:
+              - button "Chiến lược · Chờ làm. Xem nhiệm vụ": 03 Chiến lược
+            - listitem:
+              - button "Nội dung · Chờ làm. Xem nhiệm vụ": 04 Nội dung
+            - listitem:
+              - button "Sáng tạo · Chờ làm. Xem nhiệm vụ": 05 Sáng tạo
+            - listitem:
+              - button "Kiểm duyệt · Chờ làm. Xem nhiệm vụ": 06 Kiểm duyệt
+            - listitem:
+              - button "Đo lường · Chờ làm. Xem nhiệm vụ": 07 Đo lường
+          - link "Mở kế hoạch chiến dịch":
+            - /url: "#campaigns-list"
+        - status
+        - heading "Trong chiến dịch" [level=3]
+        - text: Campaign A 0
+        - heading "Việc cần xem" [level=3]
+        - list:
+          - listitem: Chưa có nhiệm vụ vướng hoặc bản giao chờ xử lý.
+        - heading "Phân bổ nhiệm vụ" [level=3]
+        - text: Hoàn tất
+        - progressbar "Hoàn tất"
+        - strong: "0"
+        - text: Đang làm
+        - progressbar "Đang làm"
+        - strong: "0"
+        - text: Cần xử lý
+        - progressbar "Cần xử lý"
+        - strong: "0"
+        - text: Còn lại
+        - progressbar "Còn lại"
+        - strong: "7"
+        - heading "Hàng đợi công việc" [level=3]
+        - list:
+          - listitem:
+            - group: Tiếp nhận · Chờ làm
+          - listitem:
+            - group: Nghiên cứu · Chờ làm
+          - listitem:
+            - group: Chiến lược · Chờ làm
+          - listitem:
+            - group: Nội dung · Chờ làm
+          - listitem:
+            - group: Sáng tạo · Chờ làm
+          - listitem:
+            - group: Kiểm duyệt · Chờ làm
+          - listitem:
+            - group: Đo lường · Chờ làm
+        - heading "Kết quả bàn giao" [level=3]
+        - list:
+          - listitem:
+            - strong: Draft A
+            - text: Chưa có nguồn để đối chiếu · Bản nội bộ Nháp
+        - heading "Bộ phận phụ trách" [level=3]
+        - list:
+          - listitem:
+            - group:
+              - strong: Khối khách hàng và kinh doanh
+              - text: 1 việc AI Account Director
+          - listitem:
+            - group:
+              - strong: Khối Insights, Strategy & Brand
+              - text: 2 việc AI Market Researcher
+          - listitem:
+            - group:
+              - strong: Khối Creative & Content
+              - text: 2 việc AI Copywriter/Content Strategist
+          - listitem:
+            - group:
+              - strong: Khối Data, Governance & Quality
+              - text: 2 việc AI Content QA
+        - group: Hoạt động nền của AI
+        - heading "Toàn workspace" [level=3]
+        - text: Chiến dịch
+        - strong: "4"
+        - text: Bản giao
+        - strong: "4"
+        - text: Chờ QA
+        - strong: "0"
+        - text: Đã qua QA
+        - strong: "0"
+        - group: Kết quả kinh doanh
+      - text: AI Marketing Company · Phiên bản phát triển nội bộ.
+C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\tests\browser_influence.py:52: AssertionError: Locator expected to be visible
+=========================== short test summary info ===========================
+FAILED tests/browser_influence.py::test_staff_write_and_the_client_approves_each_item_before_the_handover_through_the_page[sqlite]
+1 failed in 12.03s

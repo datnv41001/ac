@@ -1,0 +1,10 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_insert_policy_accepts_the_block_of_the_commission_of_a_run_of_this_document[postgres] _
+tests\test_review_plan_context_policy.py:141: in test_insert_policy_accepts_the_block_of_the_commission_of_a_run_of_this_document
+    assert state is None, (state, stored, twin)
+E   AssertionError: ('42501', (None, 'queued', 'legacy', {'campaign_commission': {'plan_id': 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx', 'revi...fffffffffffffffffffffff', 'target_outcome': 'Sign-ups', 'duration_days': 14}}), 'd901f835-a955-4871-9c69-00c0f8d57cbe')
+E   assert '42501' is None
+=========================== short test summary info ===========================
+FAILED tests/test_review_plan_context_policy.py::test_insert_policy_accepts_the_block_of_the_commission_of_a_run_of_this_document[postgres]
+1 failed in 5.31s

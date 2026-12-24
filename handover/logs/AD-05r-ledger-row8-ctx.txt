@@ -1,0 +1,4 @@
+| Việc kế | … ần dở của dòng 8: các router ngoài `app/main.py`, phản hồi 422 của route ngoài xác thực; (3) bổ sung của phép thử ở cấp SQL: nhánh «khối đúng được chấp nhận» của chính sách `review_plan_context`, cần một run đã lưu có commission; (4) các đường wo
+
+| Hạng mục đang làm | … ần dở của dòng 8 (a), (c); nhánh «khối đúng được chấp nhận» của chính sách; các đường workforce còn lại của dòng 4 và dòng 7; các đường duyệt khác của dòng 2; phần ghi tri thức giữa hai tenant. `AD-35` chờ chủ dự án (AD-49, cách đọc câu cổng) |
+

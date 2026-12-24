@@ -1,0 +1,41 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 7 items
+
+tests\test_support_flags.py FsFsFss                                      [100%]
+
+================================== FAILURES ===================================
+_______ test_feature_flag_lifecycle_roles_versioning_and_audit[sqlite] ________
+tests\test_support_flags.py:83: in test_feature_flag_lifecycle_roles_versioning_and_audit
+    assert api.post(path, headers=admin["headers"], json=flag_body(**bad)).status_code == 422, bad
+E   AssertionError: {'flag_key': '  '}
+E   assert 404 == 422
+E    +  where 404 = <Response [404 Not Found]>.status_code
+E    +    where <Response [404 Not Found]> = post('/api/tenants/397fe8a8-0063-43fb-9163-24c467426220/support/feature-flags', headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3YTVhYmEyMC1mNTAyLTQzZjAtODcxNC1hNDhkMzg4YzQ...NhbCIsImF1ZCI6ImFtYy1hcGkiLCJpYXQiOjE3OTcyMTAzNzcsImV4cCI6MTc5NzIxMDY3N30.vQnEJEWAfzO7EccQ-MtFUrzllRnKTH-28YcICubqw0s'}, json={'flag_key': '  ', 'description': 'Enable sandbox preview banner for internal QA', 'enabled': False, 'reason': 'Initialize flag off before rollout'})
+E    +      where post = <starlette.testclient.TestClient object at 0x00000270E87ED7F0>.post
+E    +      and   {'flag_key': '  ', 'description': 'Enable sandbox preview banner for internal QA', 'enabled': False, 'reason': 'Initialize flag off before rollout'} = flag_body(**{'flag_key': '  '})
+_ test_feature_flag_cross_tenant_and_client_isolation_and_raw_sql_rls[sqlite] _
+tests\test_support_flags.py:142: in test_feature_flag_cross_tenant_and_client_isolation_and_raw_sql_rls
+    mine = create(api, path, owner, flag_body(flag_key="ops.strict_preview"))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\agency_fixtures.py:72: in create
+    assert response.status_code == 201, (path, response.status_code, response.text)
+E   AssertionError: ('/api/tenants/8db29a97-a1ee-4025-ba06-7ca7b666c8ce/support/feature-flags', 404, '{"detail":"Not Found"}')
+E   assert 404 == 201
+E    +  where 404 = <Response [404 Not Found]>.status_code
+__________ test_feature_flag_rival_writes_and_sqlite_guards[sqlite] ___________
+tests\test_support_flags.py:200: in test_feature_flag_rival_writes_and_sqlite_guards
+    import app.support_flags as flags
+E   ModuleNotFoundError: No module named 'app.support_flags'
+=========================== short test summary info ===========================
+FAILED tests/test_support_flags.py::test_feature_flag_lifecycle_roles_versioning_and_audit[sqlite]
+FAILED tests/test_support_flags.py::test_feature_flag_cross_tenant_and_client_isolation_and_raw_sql_rls[sqlite]
+FAILED tests/test_support_flags.py::test_feature_flag_rival_writes_and_sqlite_guards[sqlite]
+SKIPPED [1] tests\test_support_flags.py:74: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_support_flags.py:135: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_support_flags.py:199: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_support_flags.py:304: Real version table and startup check required
+======================== 3 failed, 4 skipped in 5.73s =========================

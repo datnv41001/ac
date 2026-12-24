@@ -1,0 +1,16 @@
+
+=== Lượt 16 · AD-35: đo đủ tám brief ở cả hai trạng thái máy chủ; hạng mục chuyển sang chờ chủ dự án
+xác nhận lúc 2026-12-11 23:16:35
+git rev-parse HEAD: ad498d2acde8e9cbf525f526ec4cf0df8cc6a098
+backup/HEAD.txt:    ad498d2acde8e9cbf525f526ec4cf0df8cc6a098
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds ad498d2acde8e9cbf525f526ec4cf0df8cc6a098
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-35 started=2026-12-11T23:01:13 age=15 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+45 lượt gọi trong hạn mức 48, 0 lỗi, máy chủ báo dùng lại 0 token ở mọi lượt. Ở trạng thái tắt bộ nhớ đệm prompt cả 8/8 brief cho mỗi vai một phiên bản đầu vào và mô hình trả về y hệt (trạng thái mặc định: 5/8 và 2/8); 24/24 bản đầu phải sửa ở cả hai trạng thái. Không đổi mã. Phiếu 45667ad, báo cáo f1b2fbd, ghi sổ ở commit của lượt này. AD-35 chờ chủ dự án: AD-49 (hai brief) và xác nhận cách đọc câu cổng. Lượt kế bắt đầu bằng review quản trị 8 lượt, rồi AD-36.
+nhả khóa lúc 23:16:36 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

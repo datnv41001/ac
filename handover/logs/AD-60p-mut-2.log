@@ -1,0 +1,24 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_ test_a_declared_outcome_is_withdrawn_once_with_a_reason_counts_in_no_total_and_is_declared_again[sqlite] _
+tests\test_influence_execution.py:2110: in test_a_declared_outcome_is_withdrawn_once_with_a_reason_counts_in_no_total_and_is_declared_again
+    refused(api.put(url + "/withdraw", headers=editor["headers"], json=withdrawal(gone.json())), 409, "already withdrawn")
+tests\test_influence_execution.py:55: in refused
+    assert word in response.json()["detail"].lower(), response.json()["detail"]
+E   AssertionError: The outcome takes no change
+E   assert 'already withdrawn' in 'the outcome takes no change'
+E    +  where 'the outcome takes no change' = <built-in method lower of str object at 0x0000018F16D87AA0>()
+E    +    where <built-in method lower of str object at 0x0000018F16D87AA0> = 'The outcome takes no change'.lower
+_ test_a_declared_outcome_is_withdrawn_once_with_a_reason_counts_in_no_total_and_is_declared_again[postgres] _
+tests\test_influence_execution.py:2110: in test_a_declared_outcome_is_withdrawn_once_with_a_reason_counts_in_no_total_and_is_declared_again
+    refused(api.put(url + "/withdraw", headers=editor["headers"], json=withdrawal(gone.json())), 409, "already withdrawn")
+tests\test_influence_execution.py:55: in refused
+    assert word in response.json()["detail"].lower(), response.json()["detail"]
+E   AssertionError: The outcome takes no change
+E   assert 'already withdrawn' in 'the outcome takes no change'
+E    +  where 'the outcome takes no change' = <built-in method lower of str object at 0x0000018F187A0B20>()
+E    +    where <built-in method lower of str object at 0x0000018F187A0B20> = 'The outcome takes no change'.lower
+=========================== short test summary info ===========================
+FAILED tests/test_influence_execution.py::test_a_declared_outcome_is_withdrawn_once_with_a_reason_counts_in_no_total_and_is_declared_again[sqlite]
+FAILED tests/test_influence_execution.py::test_a_declared_outcome_is_withdrawn_once_with_a_reason_counts_in_no_total_and_is_declared_again[postgres]
+2 failed in 12.03s

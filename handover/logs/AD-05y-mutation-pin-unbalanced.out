@@ -1,0 +1,3 @@
+app/brief_knowledge.py exit 4 | E   SyntaxError: unmatched ')'
+E   SyntaxError: unmatched ')'
+reverted: True | tree: ['?? tests/test_workspace_identifier_scope.py']

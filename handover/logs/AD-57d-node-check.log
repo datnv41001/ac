@@ -1,0 +1,4 @@
+syntax OK app/static/support-ops.js
+syntax OK app/static/app.js
+syntax OK app/static/screens.js
+node exit=0

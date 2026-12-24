@@ -1,0 +1,52 @@
+docs/AMC-AUTO-DEV-LEDGER.md
+  HEAD blob: newlines=390 crlf=0 bare_lf_lines=390 ends_with_newline=True
+    bare LF at line 1: '# AMC · Sổ điều hành (trạng thái nóng)'
+    bare LF at line 2: ''
+    bare LF at line 3: 'phát hành](SECURITY_AND_GA_BLOCKERS.md), [trạng thái hiện thực](IMPLEMENTATION_STATUS.md).'
+    bare LF at line 4: ''
+    bare LF at line 5: 'i điểm. Lượt nào đọc thấy thì không phát triển nữa, chỉ báo "CẦN CHỦ DỰ ÁN TẠM DỪNG LỊCH".'
+    bare LF at line 6: ''
+  worktree now: newlines=390 crlf=390 bare_lf_lines=0 ends_with_newline=True
+  placeholders HEAD: [(174, '{uid}'), (323, '{uid}')]
+  placeholders now : [(174, '{uid}'), (323, '{uid}')]
+    line 174 {uid}: …ấp quyền qua `PUT …/members/{uid}/review-rights`, khách…
+    line 323 {uid}: …ấp quyền qua `PUT …/members/{uid}/review-rights` | Vòng…
+docs/AMC-AUTO-DEV-ARCHIVE.md
+  HEAD blob: newlines=877 crlf=0 bare_lf_lines=877 ends_with_newline=True
+    bare LF at line 1: '# AMC · Lưu trữ phát triển tự động'
+    bare LF at line 2: ''
+    bare LF at line 3: 'ch lũy ở đây. Không xóa dòng đã ghi. Muốn sửa một dòng, thêm dòng mới ghi đè và nêu lý do.'
+    bare LF at line 4: ''
+    bare LF at line 5: '| Phần | Nội dung | Ghi khi nào |'
+    bare LF at line 6: '|---|---|---|'
+  worktree now: newlines=879 crlf=879 bare_lf_lines=0 ends_with_newline=True
+  placeholders HEAD: [(250, '{id}'), (464, '{id}'), (464, '{id}'), (464, '{rid}'), (464, '{revision}'), (464, '{duration_days}')]
+  placeholders now : [(251, '{id}'), (466, '{id}'), (466, '{id}'), (466, '{rid}'), (466, '{revision}'), (466, '{duration_days}')]
+    line 251 {id}: … | Thêm `GET …/deliverables/{id}/trace` ngay trong lượ…
+    line 466 {id}: …ewed`. `POST …/deliverables/{id}/review` đòi revision,…
+    line 466 {id}: … nhóm. `POST …/deliverables/{id}/share` đòi revision v…
+    line 466 {rid}: …/reviews` và `GET …/reviews/{rid}` (`digest`, `title`, …
+    line 466 {revision}: …trạng thái và trước `pre` (v{revision} · {duration_days} ngà…
+    line 466 {duration_days}: … trước `pre` (v{revision} · {duration_days} ngày, mục tiêu, kết q…
+docs/AMC-AUTO-DEV-LESSONS.md
+  HEAD blob: newlines=84 crlf=0 bare_lf_lines=84 ends_with_newline=True
+    bare LF at line 1: '# AMC · Bài học của vòng tự động'
+    bare LF at line 2: ''
+    bare LF at line 3: 'a 28 bài), chưa rà lại lời; bài kế tiếp ghi thẳng vào đây. Sổ giữ một con trỏ tới tệp này.'
+    bare LF at line 4: ''
+    bare LF at line 5: '1. Bộ mặc định không thấy chính sách PostgreSQL'
+    bare LF at line 6: '2. Cột JSON của ORM nhận `None` thành JSON null'
+  worktree now: newlines=86 crlf=86 bare_lf_lines=0 ends_with_newline=True
+  placeholders HEAD: []
+  placeholders now : []
+docs/AMC-SECURITY-NEGATIVE-TEST-MATRIX.md
+  HEAD blob: newlines=105 crlf=0 bare_lf_lines=105 ends_with_newline=True
+    bare LF at line 1: '# AMC · Ma trận phép thử âm bắt buộc ↔ phép thử hiện có'
+    bare LF at line 2: ''
+    bare LF at line 3: ' đó). Đây là đối chiếu tài liệu, không phải đánh giá bảo mật độc lập và không thay thế nó.'
+    bare LF at line 4: ''
+    bare LF at line 5: 't này. Bộ phép thử không được chạy lại ở lượt này; sàn của bộ mặc định ghi ở sổ điều hành.'
+    bare LF at line 6: ''
+  worktree now: newlines=109 crlf=109 bare_lf_lines=0 ends_with_newline=True
+  placeholders HEAD: []
+  placeholders now : []

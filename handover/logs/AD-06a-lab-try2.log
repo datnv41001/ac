@@ -1,0 +1,13 @@
+tree fd33159 uncommitted=9
+started 2026-12-13 02:29:00
+..F..                                                                    [100%]
+================================== FAILURES ===================================
+E   AssertionError: {"detail":"Resource not found"}
+    assert 404 == 201
+     +  where 404 = <Response [404 Not Found]>.status_code
+C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\tests\test_support_desk.py:97: AssertionError: {"detail":"Resource not found"}
+=========================== short test summary info ===========================
+FAILED tests/test_support_desk.py::test_an_incident_gets_an_owner_sla_and_confirmed_recovery_before_it_is_resolved[postgres]
+1 failed, 4 passed in 12.68s
+pytest exit=1
+ended 2026-12-13 02:29:16

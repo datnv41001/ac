@@ -1,0 +1,16 @@
+tree 80cb8ce uncommitted=8
+started 2026-12-13 10:14:42
+.Fs.s.ss.                                                                [100%]
+================================== FAILURES ===================================
+_ test_a_plan_change_and_a_cancellation_reconcile_the_entitlement_before_work_is_granted[sqlite] _
+tests\test_billing.py:223: in test_a_plan_change_and_a_cancellation_reconcile_the_entitlement_before_work_is_granted
+    assert (over["status"], over["entitlement"]["state"], [period["state"] for period in over["periods"]]) == ("ended", "none", ["past", "past"])
+E   AssertionError: assert ('ended', 'no...sed', 'past']) == ('ended', 'no...ast', 'past'])
+E     
+E     At index 2 diff: ['closed', 'past'] != ['past', 'past']
+E     Use -v to get more diff
+=========================== short test summary info ===========================
+FAILED tests/test_billing.py::test_a_plan_change_and_a_cancellation_reconcile_the_entitlement_before_work_is_granted[sqlite]
+1 failed, 4 passed, 4 skipped in 4.00s
+pytest exit=1
+ended 2026-12-13 10:14:48

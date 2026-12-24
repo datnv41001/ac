@@ -1,0 +1,25 @@
+--- status of test files per commit (5e29ead..HEAD), M/D/R only
+a6c6d2d M	tests/test_auto_lab.py
+10794b3 M	tests/test_c3_clarification.py
+11f7bd4 M	tests/test_registry.py
+7b1010d M	tests/test_registry.py
+c89ec0e M	tests/test_registry.py
+749295a M	tests/test_c3_clarification.py
+749295a M	tests/test_storyboard_distribution.py
+b41a1d6 M	tests/test_storyboard_distribution.py
+338f7d8 M	tests/test_storyboard_distribution.py
+3ccffe8 M	tests/test_cross_tenant_resource_sweep.py
+0b6dd1f M	tests/test_review_plan_context_policy.py
+4821b76 M	tests/test_error_response_hygiene.py
+fe97488 M	tests/test_marketing_selection_scope.py
+19505d4 M	tests/test_workforce_identifier_scope.py
+3aa97b5 M	tests/test_body_identifier_inventory.py
+8b83601 M	tests/test_error_response_hygiene.py
+4c30f0e M	tests/test_error_response_hygiene.py
+--- test files deleted or renamed since base
+(end)
+--- webhook in app/ and tests/
+0
+0
+--- files under app mentioning webhook, case-insensitive count of lines
+0

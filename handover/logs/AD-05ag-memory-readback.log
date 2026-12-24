@@ -1,0 +1,4 @@
+state bullets 1 | starts: - Current state after run 52 (consolidated line: it was the  | chars 36455
+run-52 segment present: True | NEXT run 53: True
+order bullets after run 52: 1 | note lines 214
+pointer: «state» state after run 52 (2026-12-12 20:37, HEAD `082a221`): AD-05 in progress — row 8 of the matrix closed in run 51; row 9 (the SQL plan policy) h

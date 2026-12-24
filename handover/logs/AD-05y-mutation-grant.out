@@ -1,0 +1,4 @@
+app/campaign_role_desk.py exit 1 | 1 failed, 2 passed, 3 skipped in 6.49s
+E           AssertionError: {"id":"9ce1a464-cf2a-4f61-900f-c90a54dafaa8","campaign_id":"be98b35b-de41-49e4-8ad9-9c6106e15012","subject":"fe090d66-4519-4efa-94e6-02d50e52d153","role":"marketing_operator","enabled":true,"membership_
+E           assert (200, 200) == (404, 404)
+reverted: True | tree: ['?? tests/test_workspace_identifier_scope.py']

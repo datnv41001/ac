@@ -1,0 +1,16 @@
+
+=== AD-58 (IN_PROGRESS; trang phần một #/quotes và hành trình Chromium ở 46a3240)
+xác nhận lúc 2026-12-14 03:06:44
+git rev-parse HEAD: 60301a99be6e3ba18371de433523de3f4a3b0cac
+backup/HEAD.txt:    60301a99be6e3ba18371de433523de3f4a3b0cac
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 60301a99be6e3ba18371de433523de3f4a3b0cac
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-58 started=2026-12-14T02:49:28 age=17 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-14, 02:49 đến 03:06: `AD-58` (IN_PROGRESS), không gọi mô hình. Trang phần một `#/quotes` (`46a3240`): biểu giá dịch vụ và báo giá cho nhân viên (từ vai editor: lập/sửa/gửi/rút, lập SOW từ đơn hàng và mở `#/commercial`; viewer chỉ đọc); người liên hệ khách ẩn biểu giá, từ chối hoặc đặt hàng theo digest kèm PO. Hành trình Chromium (`tests/browser_quotes.py` + `tests/browser_commercial.py`): 3 đạt (20,17 s), 18 ảnh ở 1440/820/390 px sáng/tối, 276 mẫu chữ, tương phản thấp nhất 6.923, không tràn ngang; xem ảnh 390 px phát hiện báo giá nháp bị rút trước khi gửi vẫn hiện với khách (ghi lại để sửa trước khi đóng). Bộ mặc định trên `46a3240`: 1157 thu thập, 722 đạt, 435 bỏ qua, 0 lỗi, 43 subtest đạt (363,64 s), không đổi số. Ruff đạt; khóa runtime APPROVED. Ứng dụng báo lịch `enabled` 0, `paused` ở đầu lượt, lượt thứ mười liên tiếp, trong khi lượt vẫn tới
+nhả khóa lúc 03:06:45 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

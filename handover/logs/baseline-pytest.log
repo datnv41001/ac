@@ -1,0 +1,17 @@
+start 2026-12-11T08:27:10+0700
+.........ssssssssssssss.................ss.......s.s.s.s.ss.ssss........ [  7%]
+............ssssssssssssssssssss..ss..................s..sssssssssssssss [ 15%]
+s................s..............s.s.s..s......s..s.s.s.ss...s.s.ss.s.s.s [ 23%]
+sss.s.s.ss....s.....sss...ss.......ss.s..s.................s.s.sss.s.s.s [ 31%]
+ssssssssssssss................s....s.s.s..s..s...sssss.s.s.s.s.s.s.s.s.. [ 39%]
+.sss.sss.s...sss...sss.ss.s......s.s.s.........ss....................... [ 47%]
+....sssssssss....s.sss.s...ssssssssssssssssssssssssssss.ssss..ss.......s [ 55%]
+...................sss.sssssss..s.s.s.sssssss....s............ssssssss.s [ 63%]
+s.s.ss.s.s.s.ss.s.ss..........s..s..s........................sssss...... [ 71%]
+..........ssss..ss.ssss................s...ssssss.............ssssssssss [ 79%]
+sssss....................................ssssss......................... [ 87%]
+.............................ssssss.s.s.ssssssssss.ssssssss............. [ 95%]
+............................. [ 98%]
+.s.s.ss..ss.s..s                                                         [100%]
+576 passed, 333 skipped, 43 subtests passed in 322.34s (0:05:22)
+end 2026-12-11T08:32:44+0700 exit=0

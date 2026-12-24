@@ -1,0 +1,27 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 26 items
+
+tests\test_support_flags.py .s.s.ss                                      [ 26%]
+tests\test_support_ops.py .s.s.s.s.ss                                    [ 69%]
+tests\test_support_desk.py ..s.s.ss                                      [100%]
+
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_support_flags.py:74: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_support_flags.py:135: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_support_flags.py:199: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_support_flags.py:304: Real version table and startup check required
+SKIPPED [1] tests\test_support_ops.py:93: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_support_ops.py:161: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_support_ops.py:262: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_support_ops.py:387: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_support_ops.py:439: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_support_ops.py:580: Real version table and startup check required
+SKIPPED [1] tests\test_support_desk.py:94: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_support_desk.py:170: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_support_desk.py:251: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_support_desk.py:293: Real version table and startup check required
+======================= 12 passed, 14 skipped in 19.70s =======================

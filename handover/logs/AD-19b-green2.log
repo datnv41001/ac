@@ -1,0 +1,15 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_threat_model_names_every_operation_layer_test_and_gap_of_the_four_sandbox_modules _
+tests\test_threat_model_stage3.py:75: in test_threat_model_names_every_operation_layer_test_and_gap_of_the_four_sandbox_modules
+    assert len(own) == 1 and (CITATION.search(own[0]) or re.search(r"\bAD-\d+", own[0])), f"mandatory row {number} is not mapped to a test or to an open item"
+E   AssertionError: mandatory row 4 is not mapped to a test or to an open item
+E   assert (1 == 1 and (None or None))
+E    +  where 1 = len(['| 4 | Agent tool calls cannot change policies, roles, OAuth scopes, budget or approvals by text instructions. | Bốn ...đưa một lệnh dạng văn bản rồi khẳng định không gì đổi (mục 7); các phép thử của phần sản phẩm khác ở ma trận dòng 4 |'])
+E    +  and   None = <built-in method search of re.Pattern object at 0x000001A9C84FDD40>('| 4 | Agent tool calls cannot change policies, roles, OAuth scopes, budget or approvals by text instructions. | Bốn m... đưa một lệnh dạng văn bản rồi khẳng định không gì đổi (mục 7); các phép thử của phần sản phẩm khác ở ma trận dòng 4 |')
+E    +    where <built-in method search of re.Pattern object at 0x000001A9C84FDD40> = re.compile('`(tests/[\\w/]+\\.py)::(test_\\w+)`').search
+E    +  and   None = <function search at 0x000001A9C1CC8360>('\\bAD-\\d+', '| 4 | Agent tool calls cannot change policies, roles, OAuth scopes, budget or approvals by text instructions. | Bốn m... đưa một lệnh dạng văn bản rồi khẳng định không gì đổi (mục 7); các phép thử của phần sản phẩm khác ở ma trận dòng 4 |')
+E    +    where <function search at 0x000001A9C1CC8360> = re.search
+=========================== short test summary info ===========================
+FAILED tests/test_threat_model_stage3.py::test_threat_model_names_every_operation_layer_test_and_gap_of_the_four_sandbox_modules
+1 failed in 0.21s

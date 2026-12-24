@@ -1,0 +1,4 @@
+table knowledge_commands rowsecurity True forcerowsecurity True
+table knowledge_snapshots rowsecurity True forcerowsecurity True
+policy knowledge_commands knowledge_read SELECT {amc_runtime}
+policy knowledge_commands signed_append INSERT {postgres}

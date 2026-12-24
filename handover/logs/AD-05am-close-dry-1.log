@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r58.py", line 87, in <module>
+    f"Số lấy bằng script từ bảng lượt, từ giờ khóa thật của từng lượt (bản sao đã che token của tệp khóa và nhật ký nhả khóa), từ Git (`{N['base']}` đến `{N['code']}`), từ {n(N['logs'])} tệp nhật ký đột biến và thăm dò "
+                                                                                                                                         ~^^^^^^^^
+KeyError: 'base'

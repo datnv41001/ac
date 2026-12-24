@@ -1,0 +1,10 @@
+clients | scoped_read | {amc_runtime} | SELECT | ((amc_acl.member_role((tenant_id)::text) = ANY (ARRAY['viewer'::text, 'editor'::text, 'admin'::text, 'owner'::
+clients | staff_insert | {amc_runtime} | INSERT | 
+clients | staff_update | {amc_runtime} | UPDATE | (amc_acl.member_role((tenant_id)::text) = ANY (ARRAY['editor'::text, 'admin'::text, 'owner'::text]))
+memberships | membership_read | {amc_runtime} | SELECT | (((user_id)::text = current_setting('amc.user_id'::text, true)) OR (amc_acl.member_role((tenant_id)::text) = A
+memberships | membership_rescope | {amc_runtime} | UPDATE | (((role)::text = ANY ((ARRAY['viewer'::character varying, 'client_viewer'::character varying])::text[])) AND (
+memberships | membership_revoke | {amc_runtime} | DELETE | (((role)::text = 'client_viewer'::text) AND (amc_acl.member_role((tenant_id)::text) = ANY (ARRAY['admin'::text
+memberships | pool_owner_members | {postgres} | SELECT | true
+memberships | signed_rescope | {amc_runtime} | UPDATE | amc_acl.authenticated_actor()
+memberships | signed_revoke | {amc_runtime} | DELETE | amc_acl.authenticated_actor()
+rowsecurity [['clients', True], ['memberships', True]]

@@ -1,0 +1,247 @@
+COLUMNS ['id', 'tenant_id', 'client_id', 'brand_id', 'campaign_id', 'deliverable_id', 'version', 'title', 'preview', 'digest', 'requested_by', 'qa_by', 'created_at', 'expires_at', 'plan']
+SETTINGS [('02d48b12-5819-4e6b-8b2f-1f504c015e2a', '5bfa70f9-4864-419f-a0d9-95674ccb2ecf', 'c3/5', 'amc_runtime', 'amc_runtime')]
+MEMBER [('owner', True)]
+SHARE_CHECK [(True, 'null', False)]
+DELIVERABLE [('Handout', 'Public copy', '02d48b12-5819-4e6b-8b2f-1f504c015e2a', 'shared', '02d48b12-5819-4e6b-8b2f-1f504c015e2a', 'Handout', 'Public copy', 1, 1)]
+POLICIES [('review_read', 'PERMISSIVE', ['amc_runtime'], 'SELECT', None), ('review_share', 'PERMISSIVE', ['amc_runtime'], 'INSERT', "((amc_acl.member_role((tenant_id)::text) = ANY (ARRAY['owner'::text, 'admin'::text])) AND ((requested_by)::text = current_setting('amc.user_id'::text ... (199 characters truncated) ... _reviews.qa_by)::text) AND ((d.title)::text = (client_reviews.title)::text) AND ((d.content ->> 'client_preview'::text) = client_reviews.preview)))))"), ('review_plan_context', 'RESTRICTIVE', ['amc_runtime'], 'INSERT', "((plan IS NULL) OR (jsonb_typeof(plan) = 'null'::text) OR (((plan - ARRAY['id'::text, 'revision'::text, 'digest'::text, 'objective'::text, 'target_ou ... (1152 characters truncated) ... )) AND ((((r.knowledge)::jsonb -> 'campaign_commission'::text) ->> 'duration_days'::text) = (client_reviews.plan ->> 'duration_days'::text)))) = 1)))")]
+TRIGGERS [('c3_writer_protocol', 'CREATE TRIGGER c3_writer_protocol BEFORE INSERT OR DELETE OR UPDATE ON public.client_reviews FOR EACH STATEMENT EXECUTE FUNCTION amc_acl.require_channel_writer()')]
+CONTROL refused 42501 new row violates row-level security policy for table "client_reviews"
+F
+================================== FAILURES ===================================
+_____________________________ test_diag[postgres] _____________________________
+
+self = <sqlalchemy.engine.base.Connection object at 0x0000027CF3DC0E90>
+dialect = <sqlalchemy.dialects.postgresql.psycopg.PGDialect_psycopg object at 0x0000027CF217AA20>
+context = <sqlalchemy.dialects.postgresql.psycopg.PGExecutionContext_psycopg object at 0x0000027CF3DE2360>
+statement = <sqlalchemy.dialects.postgresql.psycopg.PGCompiler_psycopg object at 0x0000027CF3DE1FD0>
+parameters = [{'new_id': '80ff6944-d503-46c8-b7b9-246941d4babd', 'plan': None, 'source': '274d252e-70bd-4b28-adec-dc1705a5518d'}]
+
+    def _exec_single_context(
+        self,
+        dialect: Dialect,
+        context: ExecutionContext,
+        statement: Union[str, Compiled],
+        parameters: Optional[_AnyMultiExecuteParams],
+    ) -> CursorResult[Any]:
+        """continue the _execute_context() method for a single DBAPI
+        cursor.execute() or cursor.executemany() call.
+    
+        """
+        if dialect.bind_typing is BindTyping.SETINPUTSIZES:
+            generic_setinputsizes = context._prepare_set_input_sizes()
+    
+            if generic_setinputsizes:
+                try:
+                    dialect.do_set_input_sizes(
+                        context.cursor, generic_setinputsizes, context
+                    )
+                except BaseException as e:
+                    self._handle_dbapi_exception(
+                        e, str(statement), parameters, None, context
+                    )
+    
+        cursor, str_statement, parameters = (
+            context.cursor,
+            context.statement,
+            context.parameters,
+        )
+    
+        effective_parameters: Optional[_AnyExecuteParams]
+    
+        if not context.executemany:
+            effective_parameters = parameters[0]
+        else:
+            effective_parameters = parameters
+    
+        if self._has_events or self.engine._has_events:
+            for fn in self.dispatch.before_cursor_execute:
+                str_statement, effective_parameters = fn(
+                    self,
+                    cursor,
+                    str_statement,
+                    effective_parameters,
+                    context,
+                    context.executemany,
+                )
+    
+        if self._echo:
+            self._log_info(str_statement)
+    
+            stats = context._get_cache_stats()
+    
+            self._log_parameters(
+                effective_parameters, stats, ismulti=context.executemany
+            )
+    
+        evt_handled: bool = False
+        try:
+            if context.execute_style is ExecuteStyle.EXECUTEMANY:
+                effective_parameters = cast(
+                    "_CoreMultiExecuteParams", effective_parameters
+                )
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_executemany:
+                        if fn(
+                            cursor,
+                            str_statement,
+                            effective_parameters,
+                            context,
+                        ):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+                    self.dialect.do_executemany(
+                        cursor,
+                        str_statement,
+                        effective_parameters,
+                        context,
+                    )
+            elif not effective_parameters and context.no_parameters:
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_execute_no_params:
+                        if fn(cursor, str_statement, context):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+                    self.dialect.do_execute_no_params(
+                        cursor, str_statement, context
+                    )
+            else:
+                effective_parameters = cast(
+                    "_CoreSingleExecuteParams", effective_parameters
+                )
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_execute:
+                        if fn(
+                            cursor,
+                            str_statement,
+                            effective_parameters,
+                            context,
+                        ):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+>                   self.dialect.do_execute(
+                        cursor, str_statement, effective_parameters, context
+                    )
+
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:2000: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\default.py:964: in do_execute
+    cursor.execute(statement, parameters)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <psycopg.Cursor [closed] [IDLE] (host=127.0.0.1 port=64933 user=amc_runtime database=amc_test_auto) at 0x27cf3bdb290>
+query = 'INSERT INTO public.client_reviews SELECT %(new_id)s, "tenant_id", "client_id", "brand_id", "campaign_id", "deliverabl...ted_by", "qa_by", "created_at", "expires_at", CAST(%(plan)s AS jsonb) FROM public.client_reviews WHERE id = %(source)s'
+params = {'new_id': '80ff6944-d503-46c8-b7b9-246941d4babd', 'plan': None, 'source': '274d252e-70bd-4b28-adec-dc1705a5518d'}
+prepare = None, binary = None
+
+    def execute(
+        self,
+        query: Query,
+        params: Params | None = None,
+        *,
+        prepare: bool | None = None,
+        binary: bool | None = None,
+    ) -> Self:
+        """
+        Execute a query or command to the database.
+        """
+        try:
+            with self._conn.lock:
+                self._conn.wait(
+                    self._execute_gen(query, params, prepare=prepare, binary=binary)
+                )
+        except e._NO_TRACEBACK as ex:
+>           raise ex.with_traceback(None)
+E           psycopg.errors.InsufficientPrivilege: new row violates row-level security policy for table "client_reviews"
+
+..\..\..\work\review-venv\Lib\site-packages\psycopg\cursor.py:117: InsufficientPrivilege
+
+The above exception was the direct cause of the following exception:
+
+api = <httpx.Client object at 0x0000027CF35BBC20>
+delivery = ({'id': '02d48b12-5819-4e6b-8b2f-1f504c015e2a', 'tenant': '5bfa70f9-4864-419f-a0d9-95674ccb2ecf', 'email': 'Agency-328...l': 'ReadOnly-2952b31e8636425eabfeffb07333d06f@example.com', 'password': 'ff03bb93682c41bbb26ce45dc5dc4905', ...}, ...)
+
+    @pytest.mark.parametrize("api", ["postgres"], indirect=True)
+    def test_diag(api, delivery):
+        owner, base, _, _, _, _, _, share, _ = delivery
+        review = share()
+        with engine.connect() as conn:
+            columns = [row[0] for row in conn.execute(text(COLUMNS))]
+        print("COLUMNS", columns)
+        selected = ", ".join(":new_id" if name == "id" else "CAST(:plan AS jsonb)" if name == "plan" else f'"{name}"' for name in columns)
+        statement = text(f"INSERT INTO public.client_reviews SELECT {selected} FROM public.client_reviews WHERE id = :source")
+        with Session(engine) as db:
+            set_context(db, actor=owner["id"], tenant=owner["tenant"])
+            sign_actor(db, owner["id"])
+            print("SETTINGS", db.execute(text("SELECT current_setting('amc.user_id',true), current_setting('amc.tenant_id',true), current_setting('amc.delivery_protocol',true), session_user, current_user")).all())
+            print("MEMBER", db.execute(text("SELECT amc_acl.member_role(:t), (SELECT amc_acl.authenticated_actor())"), {"t": owner["tenant"]}).all())
+            print("SHARE_CHECK", db.execute(text("""SELECT requested_by = current_setting('amc.user_id',true), jsonb_typeof(plan),
+                EXISTS (SELECT 1 FROM deliverables d WHERE d.id=deliverable_id AND d.status='approved' AND d.reviewed_by=qa_by AND d.title=client_reviews.title AND d.content->>'client_preview'=preview)
+                FROM client_reviews WHERE id=:i"""), {"i": review["id"]}).all())
+            print("DELIVERABLE", db.execute(text("""SELECT r.title, r.preview, r.qa_by, d.status, d.reviewed_by, d.title, d.content->>'client_preview', d.qa_approved_revision, d.qa_revision
+                FROM client_reviews r JOIN deliverables d ON d.id=r.deliverable_id WHERE r.id=:i"""), {"i": review["id"]}).all())
+            print("POLICIES", db.execute(text("SELECT policyname, permissive, roles, cmd, with_check FROM pg_policies WHERE schemaname='public' AND tablename='client_reviews'")).all())
+            print("TRIGGERS", db.execute(text("SELECT tgname, pg_get_triggerdef(oid) FROM pg_trigger WHERE tgrelid='public.client_reviews'::regclass AND NOT tgisinternal")).all())
+            db.rollback()
+        with db.begin_nested() if False else db.begin():
+            try:
+>               db.execute(statement, {"new_id": str(uuid4()), "source": review["id"], "plan": None})
+
+tests\test_zz_diag_tmp.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\orm\session.py:2373: in execute
+    return self._execute_internal(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\orm\session.py:2280: in _execute_internal
+    result = conn.execute(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:1464: in execute
+    return meth(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\sql\elements.py:526: in _execute_on_connection
+    return connection._execute_clauseelement(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:1686: in _execute_clauseelement
+    ret = self._execute_context(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:1891: in _execute_context
+    return self._exec_single_context(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:2019: in _exec_single_context
+    self._handle_dbapi_exception(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:2381: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:2000: in _exec_single_context
+    self.dialect.do_execute(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\default.py:964: in do_execute
+    cursor.execute(statement, parameters)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <psycopg.Cursor [closed] [IDLE] (host=127.0.0.1 port=64933 user=amc_runtime database=amc_test_auto) at 0x27cf3bdb290>
+query = 'INSERT INTO public.client_reviews SELECT %(new_id)s, "tenant_id", "client_id", "brand_id", "campaign_id", "deliverabl...ted_by", "qa_by", "created_at", "expires_at", CAST(%(plan)s AS jsonb) FROM public.client_reviews WHERE id = %(source)s'
+params = {'new_id': '80ff6944-d503-46c8-b7b9-246941d4babd', 'plan': None, 'source': '274d252e-70bd-4b28-adec-dc1705a5518d'}
+prepare = None, binary = None
+
+    def execute(
+        self,
+        query: Query,
+        params: Params | None = None,
+        *,
+        prepare: bool | None = None,
+        binary: bool | None = None,
+    ) -> Self:
+        """
+        Execute a query or command to the database.
+        """
+        try:
+            with self._conn.lock:
+                self._conn.wait(
+                    self._execute_gen(query, params, prepare=prepare, binary=binary)
+                )
+        except e._NO_TRACEBACK as ex:
+>           raise ex.with_traceback(None)
+E           sqlalchemy.exc.ProgrammingError: (psycopg.errors.InsufficientPrivilege) new row violates row-level security policy for table "client_reviews"
+E           [SQL: INSERT INTO public.client_reviews SELECT %(new_id)s, "tenant_id", "client_id", "brand_id", "campaign_id", "deliverable_id", "version", "title", "preview", "digest", "requested_by", "qa_by", "created_at", "expires_at", CAST(%(plan)s AS jsonb) FROM public.client_reviews WHERE id = %(source)s]
+E           [SQL parameters hidden due to hide_parameters=True]
+E           (Background on this error at: https://sqlalche.me/e/20/f405)
+
+..\..\..\work\review-venv\Lib\site-packages\psycopg\cursor.py:117: ProgrammingError
+=========================== short test summary info ===========================
+FAILED tests/test_zz_diag_tmp.py::test_diag[postgres] - sqlalchemy.exc.Progra...
+1 failed in 4.76s

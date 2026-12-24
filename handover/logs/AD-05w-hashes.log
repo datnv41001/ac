@@ -1,0 +1,15 @@
+listed 85 | listed but changed: [] | listed but absent: ['doc_eol_check.py', 'doc_shape_check.py', 'run_close.py', 'run_docs_lib.py', 'run_guard.py', 'run_release.py']
+added   71a333fea92fd85a r43_classify.py
+added   2569d26d6a8f2ce7 r43_mutations.py
+added   f16c7324ec074586 r43_mutation_target_campaign.py
+added   6b810c550d68020b r43_spec.py
+added   5708ae7eb7b74a0b r43.json
+added   a43f09bf5a7d3907 r43-mutation-claims-resolved.json
+added   f01eee9bdb509f19 r43-mutation-claims-walker.json
+added   6c6341f6ad395c84 r43-mutation-draft.json
+added   ede21043a62656f7 r43-mutation-objective.json
+added   f73370f2fcc440bc r43-mutation-preferred.json
+added   733e83fb8ac69648 r43-mutation-target-campaign.json
+added   4d086bc3e1f71396 r43-mutation-target.json
+added   4837c93552749a30 row3-knowledge-group-classification.json
+written: 98 lines

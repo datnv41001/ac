@@ -1,0 +1,14 @@
+tree 58ef23b uncommitted=1
+F                                                                        [100%]
+================================== FAILURES ===================================
+____________ test_landing_form_names_only_a_visit_of_this_visitor _____________
+tests\test_storyboard_distribution.py:311: in test_landing_form_names_only_a_visit_of_this_visitor
+    accepted(api.post(world["dist"] + "/submissions", headers=owner["headers"], json=form(world["visit"]["entity_id"])))
+tests\knowledge_fixtures.py:21: in accepted
+    assert response.status_code in (200, 201), response.text
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"detail":"RFQ identifier already exists; use the original request or correct the existing lead"}
+=========================== short test summary info ===========================
+FAILED tests/test_storyboard_distribution.py::test_landing_form_names_only_a_visit_of_this_visitor
+1 failed in 41.97s
+pytest exit=1

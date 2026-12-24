@@ -1,0 +1,11 @@
+--- D-strategy-verbatim (v2-05-strategy-1 x2 )
+{"calls": 2, "returned": 2, "failed": 0, "returns": 1, "first_return": "5cc0e9584294", "returns_after_the_first": 1, "first_differs_from_the_rest": false, "seconds": [5.407, 5.343], "prompt_n": [1, 1], "cached_tokens": [1035, 1035], "output_tokens": [176, 176]}
+--- D-strategy-no-cache (v2-05-strategy-1 x2 --no-cache)
+{"calls": 2, "returned": 2, "failed": 0, "returns": 1, "first_return": "8b83343eab6a", "returns_after_the_first": 1, "first_differs_from_the_rest": false, "seconds": [7.547, 7.563], "prompt_n": [1036, 1036], "cached_tokens": [0, 0], "output_tokens": [166, 166]}
+--- E-research2-verbatim (agency-01-research-1 x2 )
+{"calls": 2, "returned": 2, "failed": 0, "returns": 1, "first_return": "0f40e93234b3", "returns_after_the_first": 1, "first_differs_from_the_rest": false, "seconds": [3.0, 3.125], "prompt_n": [1, 1], "cached_tokens": [899, 899], "output_tokens": [101, 101]}
+--- E-research2-no-cache (agency-01-research-1 x2 --no-cache)
+{"calls": 2, "returned": 2, "failed": 0, "returns": 1, "first_return": "0f40e93234b3", "returns_after_the_first": 1, "first_differs_from_the_rest": false, "seconds": [5.125, 5.172], "prompt_n": [900, 900], "cached_tokens": [0, 0], "output_tokens": [101, 101]}
+--- F-cold-again (seller-01-research-1 x4 --no-cache)
+{"calls": 4, "returned": 4, "failed": 0, "returns": 1, "first_return": "3f302d875e09", "returns_after_the_first": 1, "first_differs_from_the_rest": false, "seconds": [5.25, 5.187, 5.063, 5.515], "prompt_n": [888, 888, 888, 888], "cached_tokens": [0, 0, 0, 0], "output_tokens": [101, 101, 101, 101]}
+exit=0

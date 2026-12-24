@@ -1,0 +1,13 @@
+TRACE lookup eee64b none
+TRACE lookup eee64b none
+TRACE lookup 86375b none
+TRACE lookup 86375b none
+TRACE lookup 86375b found qualification
+TRACE lookup 86375b found qualification
+TRACE lookup eee64b found qualification
+TRACE lookup 86375b none
+TRACE lookup 86375b none
+TRACE lookup eee64b found qualification
+TRACE lookup eee64b found qualification
+.
+1 passed in 14.43s

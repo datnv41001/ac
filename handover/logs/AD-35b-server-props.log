@@ -1,0 +1,54 @@
+root /props: 200 | under /v1: 404
+top-level keys: ['bos_token', 'build_info', 'chat_template', 'chat_template_caps', 'cors_proxy_enabled', 'default_generation_settings', 'endpoint_metrics', 'endpoint_props', 'endpoint_slots', 'eos_token', 'is_sleeping', 'media_marker', 'modalities', 'model_alias', 'model_ftype', 'model_path', 'total_slots', 'ui', 'ui_settings']
+  model_alias: "amc-local"
+  model_path: "/models/workforce.gguf"
+  total_slots: 1
+  build_info: "b12648-44d50873b"
+  modalities: {"vision": false, "video": false, "audio": false}
+  endpoint_slots: true
+  endpoint_props: false
+default_generation_settings keys: ['n_ctx', 'params']
+sampler params keys: ['adaptive_decay', 'adaptive_target', 'backend_sampling', 'chat_format', 'dry_allowed_length', 'dry_base', 'dry_multiplier', 'dry_penalty_last_n', 'dynatemp_exponent', 'dynatemp_range', 'frequency_penalty', 'generation_prompt', 'ignore_eos', 'lora', 'max_tokens', 'min_keep', 'min_p', 'mirostat', 'mirostat_eta', 'mirostat_tau', 'n_discard', 'n_keep', 'n_predict', 'n_probs', 'post_sampling_probs', 'presence_penalty', 'reasoning_format', 'reasoning_in_content', 'repeat_last_n', 'repeat_penalty', 'samplers', 'seed', 'speculative.types', 'stream', 'temperature', 'timings_per_token', 'top_k', 'top_n_sigma', 'top_p', 'typical_p', 'xtc_probability', 'xtc_threshold']
+    adaptive_decay: 0.8999999761581421
+    adaptive_target: -1.0
+    backend_sampling: false
+    chat_format: "Content-only"
+    dry_allowed_length: 2
+    dry_base: 1.75
+    dry_multiplier: 0.0
+    dry_penalty_last_n: 64
+    dynatemp_exponent: 1.0
+    dynatemp_range: 0.0
+    frequency_penalty: 0.0
+    generation_prompt: ""
+    ignore_eos: false
+    lora: []
+    max_tokens: -1
+    min_keep: 0
+    min_p: 0.05000000074505806
+    mirostat: 0
+    mirostat_eta: 0.10000000149011612
+    mirostat_tau: 5.0
+    n_discard: 0
+    n_keep: 0
+    n_predict: -1
+    n_probs: 0
+    post_sampling_probs: false
+    presence_penalty: 0.0
+    reasoning_format: "none"
+    reasoning_in_content: false
+    repeat_last_n: 64
+    repeat_penalty: 1.0
+    seed: 4294967295
+    speculative.types: "none"
+    stream: false
+    temperature: 0.800000011920929
+    timings_per_token: false
+    top_k: 40
+    top_n_sigma: -1.0
+    top_p: 0.949999988079071
+    typical_p: 1.0
+    xtc_probability: 0.0
+    xtc_threshold: 0.10000000149011612
+  chat_template: 2508 chars
+props exit=0

@@ -1,0 +1,8 @@
+lock item: AD-60 | started: 2026-12-15T06:02:50 | token lines: 1
+masked copy of run-begin holds the same item and start: True | lock token line is in the run-begin record: True
+lock mtime: 06:02:50 | now: 06:25:58
+HEAD: df777db == expected: True | branch: main
+backup HEAD.txt starts with the HEAD of the tree: True
+dirty files: 0 | tally lines: 27 == 27 | folded: 27 == 27
+review facts and the reader's report are on disk: True
+PRE-WRITE OK: True

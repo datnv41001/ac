@@ -1,0 +1,12 @@
+tree 3a87ae9 uncommitted=1
+F                                                                        [100%]
+================================== FAILURES ===================================
+_____ test_instruction_in_a_registry_bound_reply_is_refused_and_not_saved _____
+tests\test_registry.py:301: in test_instruction_in_a_registry_bound_reply_is_refused_and_not_saved
+    assert refused["last_error"] == "invalid_contract_output" and refused["state"] in ("queued", "failed"), refused
+E   AssertionError: {'id': '283b27a9-30d4-4ae6-a4c4-62ea96ad5d11', 'state': 'queued', 'plan': ['director', 'content', 'seo'], 'journal': [...empt_id': '30c43d5e-acaf-46a3-8fc9-6f0570b9b7fa', 'node_id': 'n01', 'plan_revision': 1, 'skill': 'content', ...}], ...}
+E   assert (None == 'invalid_contract_output')
+=========================== short test summary info ===========================
+FAILED tests/test_registry.py::test_instruction_in_a_registry_bound_reply_is_refused_and_not_saved
+1 failed in 6.92s
+pytest exit=1

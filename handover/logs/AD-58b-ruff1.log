@@ -1,0 +1,124 @@
+F821 Undefined name `get_db`
+   --> app\quotes.py:211:93
+    |
+209 | # --- the service catalog ---------------------------------------------------------------------------------------------------
+210 | @router.get("/service-items")
+211 | def list_services(tenant_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    |                                                                                             ^^^^^^
+212 |     membership = require_tenant(db, user, tenant_id)
+213 |     if membership.role == "client_viewer":
+    |
+
+F821 Undefined name `get_db`
+   --> app\quotes.py:220:112
+    |
+219 | @router.post("/service-items", status_code=201)
+220 | def create_service(tenant_id: str, body: NewService, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    |                                                                                                                ^^^^^^
+221 |     require_tenant(db, user, tenant_id, "editor")
+222 |     fingerprint = hashlib.sha256(json.dumps([body.name, body.description, body.unit, body.unit_price_minor, body.currency], ensure_as…
+    |
+
+F821 Undefined name `get_db`
+   --> app\quotes.py:246:129
+    |
+245 | …
+246 | …ice, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    |                                                                 ^^^^^^
+247 | …
+248 | …_id == tenant_id, ServiceItem.id == item_id))
+    |
+
+F821 Undefined name `get_db`
+   --> app\quotes.py:270:91
+    |
+268 | # --- quotes -------------------------------------------------------------------------------------------------------------------
+269 | @router.get("/quotes")
+270 | def list_quotes(tenant_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    |                                                                                           ^^^^^^
+271 |     membership = require_tenant(db, user, tenant_id)
+272 |     return [view(db, quote) for quote in db.scalars(visible(membership).order_by(Quote.created_at.desc(), Quote.id))]
+    |
+
+F821 Undefined name `get_db`
+   --> app\quotes.py:276:108
+    |
+275 | @router.post("/quotes", status_code=201)
+276 | def create_quote(tenant_id: str, body: NewQuote, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    |                                                                                                            ^^^^^^
+277 |     require_tenant(db, user, tenant_id, "editor")
+278 |     client = db.get(Client, body.client_id)
+    |
+
+F821 Undefined name `get_db`
+   --> app\quotes.py:311:105
+    |
+310 | @router.get("/quotes/{quote_id}")
+311 | def read_quote(tenant_id: str, quote_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    |                                                                                                         ^^^^^^
+312 |     membership = require_tenant(db, user, tenant_id)
+313 |     return view(db, fetch(db, membership, quote_id))
+    |
+
+F821 Undefined name `get_db`
+   --> app\quotes.py:317:126
+    |
+316 | @router.put("/quotes/{quote_id}")
+317 | def change_quote(tenant_id: str, quote_id: str, body: ChangeQuote, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    |                                                                                                                              ^^^^^^
+318 |     membership = require_tenant(db, user, tenant_id, "editor")
+319 |     quote = fetch(db, membership, quote_id, lock=True)
+    |
+
+F821 Undefined name `get_db`
+   --> app\quotes.py:342:105
+    |
+341 | @router.post("/quotes/{quote_id}/send")
+342 | def send_quote(tenant_id: str, quote_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    |                                                                                                         ^^^^^^
+343 |     membership = require_tenant(db, user, tenant_id, "editor")
+344 |     quote = fetch(db, membership, quote_id, lock=True)
+    |
+
+F821 Undefined name `get_db`
+   --> app\quotes.py:359:109
+    |
+358 | @router.post("/quotes/{quote_id}/withdraw")
+359 | def withdraw_quote(tenant_id: str, quote_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    |                                                                                                             ^^^^^^
+360 |     membership = require_tenant(db, user, tenant_id, "editor")
+361 |     quote = fetch(db, membership, quote_id, lock=True)
+    |
+
+F821 Undefined name `get_db`
+   --> app\quotes.py:375:108
+    |
+373 | # --- the client's order and the statement of work ---------------------------------------------------------------------------
+374 | @router.post("/quotes/{quote_id}/decline")
+375 | def decline_quote(tenant_id: str, quote_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    |                                                                                                            ^^^^^^
+376 |     membership = require_tenant(db, user, tenant_id)
+377 |     if membership.role != "client_viewer":
+    |
+
+F821 Undefined name `get_db`
+   --> app\quotes.py:396:121
+    |
+395 | @router.post("/quotes/{quote_id}/orders")
+396 | def place_order(tenant_id: str, quote_id: str, body: OrderIn, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    |                                                                                                                         ^^^^^^
+397 |     membership = require_tenant(db, user, tenant_id)
+398 |     if membership.role != "client_viewer":
+    |
+
+F821 Undefined name `get_db`
+   --> app\quotes.py:432:110
+    |
+431 | @router.post("/orders/{order_id}/statement")
+432 | def write_statement(tenant_id: str, order_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    |                                                                                                              ^^^^^^
+433 |     """The statement of work of an order, written by a staff member on the closed commercial line: price and scope come from the
+434 |     quote as it was ordered. Sending it again gives the same statement of work; the quote is held while it is written, so one
+    |
+
+Found 12 errors.

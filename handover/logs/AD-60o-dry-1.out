@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r108.py", line 99, in <module>
+    assert REPORT.startswith(f"LINES READ: {len(WRAPPED)}") and "## H. NOTES FOR THE NEXT WRITER" in REPORT, (REPORT[:60], len(WRAPPED))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('LINES READ: 509\n(The file has 509 lines; all were read in fu', 509)

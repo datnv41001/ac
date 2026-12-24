@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r50.py", line 22, in <module>
+    assert F["status_effective"] == {"tested": 38, "reason": 13, "open": 3} and F["kind_total"]["a name from a fixed vocabulary, not a record selector"] == 2, F["status_effective"]
+                                                                                ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'a name from a fixed vocabulary, not a record selector'

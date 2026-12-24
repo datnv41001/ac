@@ -1,0 +1,10 @@
+ok | facts file: run 76, counters after [76, 75, 1, 12, 2, 10], items 62 / DONE 20 with one in progress, six decisions, three sources, 23 sheet lines, no model call, no code commit
+ok | HEAD is the records commit, branch main, tree clean
+ok | backup/HEAD.txt equals HEAD
+ok | two newest commits: the records of run 76, then the records of run 75
+ok | the records commit touches the ledger, the archive and the lessons only
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r76_spotcheck.py", line 47, in <module>
+    num = dict(line.split("\t")[::-1] for line in git("diff", "--numstat", "HEAD~1", "HEAD").strip().split("\n"))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: dictionary update sequence element #0 has length 3; 2 is required

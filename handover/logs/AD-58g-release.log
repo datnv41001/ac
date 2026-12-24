@@ -1,0 +1,16 @@
+
+=== Lượt 86: đóng AD-58 ở mức L3 trong lab (trang #/contracts, hành trình Chromium 5/5, vá trigger quote_step v4, tài liệu AGY-03)
+xác nhận lúc 2026-12-14 04:25:36
+git rev-parse HEAD: b54fc515becf7a47fe5611a06e4439a35ba185dd
+backup/HEAD.txt:    b54fc515becf7a47fe5611a06e4439a35ba185dd
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds b54fc515becf7a47fe5611a06e4439a35ba185dd
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-58 started=2026-12-14T04:05:48 age=19 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-14, 04:05 đến 04:25: `AD-58` (đóng ở mức L3 trong lab), không gọi mô hình. Hoàn tất phần hai và đóng (`424b4f4`): vá lỗ hổng SQL thô `wanted = 'nobody'` của `quote_step()` bằng migration tiến `004_quote_step_nobody.sql` mức 4 (đỏ trước khi sửa), thêm trang `#/contracts` với hành trình Chromium (`browser_contracts.py`, 5/5 cùng `browser_quotes.py` và `browser_commercial.py`, 18 ảnh 1440/820/390 px sáng/tối, đã mở ảnh 390 px từng vai), cập nhật `docs/COMMERCIAL-QUOTES.md` và dòng AGY-03. `test_quotes.py` + `test_contracts.py`: SQLite 13/13, PostgreSQL lab 26/26. Bộ mặc định trên cây sạch `424b4f4`: 1171 thu thập, 729 đạt, 442 bỏ qua, 0 lỗi, 43 subtest đạt (375,09 s, không đổi sàn). Ruff đạt; fingerprint `1855f6266233` (204 khóa) ghi trước lab migrate. Ứng dụng báo lịch `enabled` 0, `paused` ở đầu lượt, lượt thứ mười ba liên tiếp, trong khi lượt vẫn tới
+nhả khóa lúc 04:25:37 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

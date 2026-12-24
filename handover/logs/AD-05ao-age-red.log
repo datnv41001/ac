@@ -1,0 +1,14 @@
+tree 10794b3 uncommitted=2
+F                                                                        [100%]
+================================== FAILURES ===================================
+___________ test_a_fresh_lock_never_reads_as_written_in_the_future ____________
+tests\test_auto_lab.py:69: in test_a_fresh_lock_never_reads_as_written_in_the_future
+    assert capsys.readouterr().out.splitlines() == ["run lock: item=AD-47 started=2026-12-11T19:40:41 age=0 minutes"]
+E   AssertionError: assert ['run lock: i...e=-1 minutes'] == ['run lock: i...ge=0 minutes']
+E     
+E     At index 0 diff: 'run lock: item=AD-47 started=2026-12-11T19:40:41 age=-1 minutes' != 'run lock: item=AD-47 started=2026-12-11T19:40:41 age=0 minutes'
+E     Use -v to get more diff
+=========================== short test summary info ===========================
+FAILED tests/test_auto_lab.py::test_a_fresh_lock_never_reads_as_written_in_the_future
+1 failed in 1.18s
+pytest exit=1

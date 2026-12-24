@@ -1,0 +1,21 @@
+Fs                                                                       [100%]
+================================== FAILURES ===================================
+_____ test_plan_cannot_be_made_from_a_manifest_of_another_tenant[sqlite] ______
+
+api = <starlette.testclient.TestClient object at 0x00000267D83314F0>
+
+    def test_plan_cannot_be_made_from_a_manifest_of_another_tenant(api):
+        first, second = lab(api, "AgencyOne"), lab(api, "AgencyTwo")
+        # Each tenant names the manifest of the other one: refused, and no plan is left behind.
+        for mine, theirs in ((first, second), (second, first)):
+            owner, engine, _ = mine
+            refused = api.post(engine + "/plans", headers=owner["headers"], json=proposal(theirs[2]))
+>           assert refused.status_code == 404, refused.text
+E           AssertionError: {"detail":"Manifest integrity differs"}
+E           assert 409 == 404
+E            +  where 409 = <Response [409 Conflict]>.status_code
+
+tests\test_plan_manifest_scope.py:34: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_plan_manifest_scope.py::test_plan_cannot_be_made_from_a_manifest_of_another_tenant[sqlite]
+1 failed, 1 skipped in 4.73s

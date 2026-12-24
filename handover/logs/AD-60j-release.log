@@ -1,0 +1,16 @@
+
+=== AD-60 lượt 101: giao diện phần hai của trang influence (khối bản thảo trong panel thực thi: thêm bản thảo, lập phiên bản theo digest, kiểm phạm vi, đánh dấu đã kiểm; hai hành trình Chromium đạt), bộ mặc định không đổi số
+xác nhận lúc 2026-12-14 23:32:14
+git rev-parse HEAD: 3439891202264fa6724302a537a7096b0e74df97
+backup/HEAD.txt:    3439891202264fa6724302a537a7096b0e74df97
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 3439891202264fa6724302a537a7096b0e74df97
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-60 started=2026-12-14T23:10:13 age=22 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-14, 23:10 đến 23:31: `AD-60` (IN_PROGRESS), không gọi mô hình. Giao diện phần hai của hạng mục ở `1843293`: khối bản thảo trong panel «Pha thực thi» của thẻ brief đã bàn giao (thêm bản thảo, lập phiên bản từ digest đã đọc, kiểm phạm vi nêu đúng trích dẫn và số liệu, đánh dấu đã kiểm chỉ khi bản hiện tại trong phạm vi; người liên hệ của khách chỉ đọc). Hành trình Chromium của phần hai đỏ trên trang cũ; trên trang mới 4 lần chạy, 2 đỏ (0 lỗi của trang, 2 lỗi của phép thử), rồi hai hành trình của tệp 2 đạt; hành trình brief có sẵn chạy lại 1 đạt. Bộ mặc định trên cây `1843293`: 1232 thu thập, 758 đạt, 474 bỏ qua, sàn không đổi số; ruff đạt trên tệp đã đổi. Ứng dụng báo lịch `enabled` 1, `active` ở đầu lượt, lượt thứ mười ba liên tiếp
+nhả khóa lúc 23:32:16 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

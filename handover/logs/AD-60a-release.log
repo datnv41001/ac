@@ -1,0 +1,16 @@
+
+=== Lượt 92: mở AD-60 (MKT-14 ngoài tín hiệu nghiệm thu trong sandbox) bằng phiếu 15 trường trước khi viết mã
+xác nhận lúc 2026-12-14 11:15:33
+git rev-parse HEAD: d2ec7d871631201b8a6436239b81b8758272df7a
+backup/HEAD.txt:    d2ec7d871631201b8a6436239b81b8758272df7a
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds d2ec7d871631201b8a6436239b81b8758272df7a
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-60 started=2026-12-14T10:47:49 age=27 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-14, 10:47 đến 11:12: `AD-60` (IN_PROGRESS), không gọi mô hình. Mở hạng mục bằng phiếu 15 trường ở mục 8 trước khi viết mã (phần ngoài tín hiệu nghiệm thu của MKT-14 trong sandbox: năm phần theo các bước của WF-15 — nghiên cứu và danh sách chọn, bản thảo với kiểm «giữ đúng phạm vi» bằng quy tắc, hồ sơ quyền/hợp đồng/giá và thù lao, hậu cần sự kiện, đo lường; lượt bàn giao của brief mở pha thực thi; gửi thư thật, chi trả, hợp đồng điện tử và bản thảo bằng mô hình chờ chủ dự án), sáu quyết định thiết kế ở lưu trữ phần B và ba nguồn ở phần C. Kiểm kê trên cây `b7aa6ab`: `AD-09` có 7 thao tác, 4 bảng, 10 chính sách dòng, 4 trigger, 4 hàm phép thử API, 1 hành trình Chromium; hiện có 0 route và 0 bảng cho phần mới. Không viết mã, không chạy lại bộ thử (sàn giữ nguyên 1189 thu thập, 737 đạt, 452 bỏ qua, 43 subtest trên `9f537d1`). Ứng dụng báo lịch `enabled` 1, `active` ở đầu lượt
+nhả khóa lúc 11:15:40 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

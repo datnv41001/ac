@@ -1,0 +1,3 @@
+FOUND | `$W/evidence/AD-05/`): (1) 7 thao tác chưa quét của dòng 3, hai route đứng riêng trước rồi nhóm sản xuất studio: (a) `…/business-workspace/marketing/clarifications/propose`
+FOUND | c ưu tiên: `AD-05`, 7 thao tác chưa quét của dòng 3 theo kiểm kê mới, bắt đầu bằng `marketing/clarifications/propose` và `business-desk/<role>/decisions`, rồi nhóm sản xuất studio; khóa lượt kế lấy bằng mã `AD-05`. Bắt đầu bằng: dòng «Việc 
+FOUND | ệc dang, làm tiếp theo thứ tự rủi ro: 7 thao tác chưa quét của dòng 3 (`clarifications/propose` và `business-desk/<role>/decisions` trước, rồi năm thao tác sản xuất studio), phần dư của `sandbox/commands` (chín trường mã chưa thử, m

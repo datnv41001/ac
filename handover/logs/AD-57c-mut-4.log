@@ -1,0 +1,10 @@
+.s.sFss                                                                  [100%]
+================================== FAILURES ===================================
+__________ test_feature_flag_rival_writes_and_sqlite_guards[sqlite] ___________
+tests\test_support_flags.py:281: in test_feature_flag_rival_writes_and_sqlite_guards
+    with pytest.raises(DBAPIError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE DBAPIError
+=========================== short test summary info ===========================
+FAILED tests/test_support_flags.py::test_feature_flag_rival_writes_and_sqlite_guards[sqlite]
+1 failed, 2 passed, 4 skipped in 7.62s

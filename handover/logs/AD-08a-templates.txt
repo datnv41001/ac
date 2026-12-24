@@ -1,0 +1,189 @@
+=== security.require_tenant
+93:def require_tenant(db: Session, user: User, tenant_id: str, min_role: str = "viewer") -> Membership:
+94-    set_context(db, actor=user.id, tenant=tenant_id)
+95-    membership = db.get(Membership, {"tenant_id": tenant_id, "user_id": user.id})
+96-    if not membership or (membership.role == "client_viewer" and not membership.client_id) or ROLE_RANK.get(membership.role, -1) < ROLE_RANK[min_role]:
+97-        # 404 is intentional: do not leak whether a tenant exists.
+98-        raise HTTPException(status_code=404, detail="Resource not found")
+99-    return membership
+=== commercial_contract.py
+"""The commercial line is installed whole when its own version table exists and holds version 1 alone."""
+
+from sqlalchemy import text
+
+
+def commercial_installed(conn):
+    """Startup and its test read the same two facts. A missing table reads as not installed, never as an error."""
+    if not conn.scalar(text("SELECT to_regclass('amc_acl.commercial_versions') IS NOT NULL")):
+        return False
+    return list(conn.scalars(text("SELECT version FROM amc_acl.commercial_versions ORDER BY version"))) == [1]
+=== apply.py 200-220
+        if not conn.execute(ROLE_DESK).fetchone()[0]:
+            raise ValueError("Incomplete scoped campaign handoff capability")
+        if not conn.execute("SELECT to_regprocedure('amc_c3.guide_authorized(public.workforce_runs,boolean)')").fetchone()[0]:
+            conn.execute((HERE / "product_guide.sql").read_text(encoding="utf-8"))
+        from migrations.product_guide_contract import GUIDE_FENCE
+        if not conn.execute(GUIDE_FENCE).fetchone()[0]:
+            raise ValueError("Incomplete PostgreSQL product guide authority fence")
+        # The support desk is an independent module line with its own version table, like the business workspace.
+        if not conn.execute("SELECT to_regclass('amc_acl.support_versions')").fetchone()[0]:
+            conn.execute((HERE / "support_desk" / "001_incidents.sql").read_text(encoding="utf-8"))
+        if conn.execute("SELECT version FROM amc_acl.support_versions ORDER BY version").fetchall() != [(1,)]:
+            raise ValueError("Unsupported support desk schema version")
+        # The commercial module is an independent line with its own version table, like the support desk.
+        if not conn.execute("SELECT to_regclass('amc_acl.commercial_versions')").fetchone()[0]:
+            conn.execute((HERE / "commercial" / "001_sow.sql").read_text(encoding="utf-8"))
+        if conn.execute("SELECT version FROM amc_acl.commercial_versions ORDER BY version").fetchall() != [(1,)]:
+            raise ValueError("Unsupported commercial schema version")
+
+
+def install_device_sessions(conn, material):
+    quota, proof, generation = material
+=== database.py 120-199
+                conn.exec_driver_sql("""INSERT INTO portal_grants(tenant_id,user_id,client_id,can_comment,can_decide)
+                    SELECT tenant_id,user_id,client_id,0,0 FROM memberships WHERE role='client_viewer'""")
+        return
+    if bind.dialect.name != "postgresql":
+        raise RuntimeError("Unsupported database")
+    with bind.connect() as conn:
+        safe = conn.scalar(text("""SELECT current_user='amc_runtime' AND NOT (
+            rolsuper OR rolbypassrls OR rolcreaterole OR rolcreatedb OR rolreplication
+            OR EXISTS (SELECT 1 FROM pg_auth_members WHERE member=r.oid)
+            OR EXISTS (SELECT 1 FROM pg_class WHERE relnamespace='public'::regnamespace AND relowner=r.oid)
+        ) FROM pg_roles r WHERE rolname=current_user"""))
+        if not safe:
+            raise RuntimeError("PostgreSQL API requires the unprivileged amc_runtime login")
+        # Detect a historical marker gap before comparing the current ORM's RLS
+        # inventory. Which models were imported must not mask the recovery path.
+        if not conn.scalar(text("SELECT to_regclass('public.amc_schema_versions') IS NOT NULL")):
+            raise RuntimeError("Apply the PostgreSQL schema migrations before starting the API")
+        versions = set(conn.scalars(text("SELECT version FROM public.amc_schema_versions")))
+        if 16 in versions and 15 not in versions:
+            raise RuntimeError("Isolated schema v16 is missing migration 015; restore a pre-016 backup before upgrading")
+        # The shared record's plan column is mapped by the ORM, so schema 27 is required, not optional.
+        if versions != set(range(2, 28)):
+            raise RuntimeError("Apply the PostgreSQL schema migrations before starting the API")
+        enabled = set(conn.scalars(text("""SELECT relname FROM pg_class
+            WHERE relnamespace='public'::regnamespace AND relrowsecurity""")))
+        if not set(Base.metadata.tables).issubset(enabled):
+            raise RuntimeError("Apply the PostgreSQL schema migrations before starting the API")
+        from migrations.combined_contract import COMMERCIAL_CURRENT, DESK_CURRENT
+        if not conn.scalar(text(COMMERCIAL_CURRENT)):
+            raise RuntimeError("Rerun the combined migration publisher to install the commercial authority rule")
+        if not conn.scalar(text("SELECT to_regclass('amc_business.versions') IS NOT NULL")) or list(conn.scalars(text("SELECT version FROM amc_business.versions ORDER BY version"))) != [1, 2, 3]:
+            raise RuntimeError("Apply the compatible business workspace migration")
+        if not conn.scalar(text(DESK_CURRENT)):
+            raise RuntimeError("Apply the current claim desk read capability")
+        from migrations.c3_writer_contract import WRITER_FENCE
+        if not conn.scalar(text(WRITER_FENCE)):
+            raise RuntimeError("Apply the compatible C3 delivery writer fence")
+        from migrations.sandbox_contract import BUSINESS_INTAKE, ROLE_DESK, SANDBOX_FENCE
+        if not conn.scalar(text(BUSINESS_INTAKE)):
+            raise RuntimeError("Run the migration publisher to install the business intake writer fence")
+        if 26 not in versions or not conn.scalar(text(SANDBOX_FENCE)):
+            raise RuntimeError("Apply the compatible campaign sandbox journal writer fence")
+        if not conn.scalar(text(ROLE_DESK)):
+            raise RuntimeError("Run the migration publisher to install the scoped campaign handoff desk")
+        if not conn.scalar(text("""
+            SELECT EXISTS (SELECT FROM pg_attribute WHERE attrelid='public.workforce_briefs'::regclass
+                            AND attname='origin' AND NOT attisdropped)
+               AND COALESCE(has_function_privilege(current_user,
+                     to_regprocedure('amc_acl.lock_c3_internal_target(text,text,text,text,text)'), 'EXECUTE'), false)
+        """)):
+            raise RuntimeError("Run the C3 task migration publisher before starting this API")
+        from migrations.product_guide_contract import GUIDE_FENCE
+        if not conn.scalar(text(GUIDE_FENCE)):
+            raise RuntimeError("Apply the PostgreSQL schema migrations for the product guide authority fence")
+        # The support desk keeps its own version table; a partial install must not start.
+        from migrations.support_contract import support_installed
+        if not support_installed(conn):
+            raise RuntimeError("Run the migration publisher to install the support desk")
+        # The commercial module keeps its own version table; a partial install must not start.
+        from migrations.commercial_contract import commercial_installed
+        if not commercial_installed(conn):
+            raise RuntimeError("Run the migration publisher to install the commercial module")
+        if not verify_identity:
+            return
+        from .access import set_context
+        from .security import access_key, sign_actor
+        access_key()
+        from .session_keys import verify_config
+        verify_config(conn)
+        with Session(conn) as session:
+            set_context(session, actor="startup")
+            sign_actor(session, "startup")
+            if not session.scalar(text("SELECT amc_acl.authenticated_actor()")):
+                raise RuntimeError("Identity signing configuration differs between migration publisher and API")
+
+
+def get_db() -> Generator[Session, None, None]:
+    with Session(engine) as db:
+        yield db
+=== models AuditEvent
+    proposed_by: Mapped[str] = mapped_column(String(36))
+    reviewed_by: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    review_note: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
+class AuditEvent(Base):
+    __tablename__ = "audit_events"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    tenant_id: Mapped[str] = mapped_column(ForeignKey("tenants.id"), index=True)
+    user_id: Mapped[str] = mapped_column(String(36))
+    event: Mapped[str] = mapped_column(String(90))
+    subject_id: Mapped[str] = mapped_column(String(36))
+    details: Mapped[dict] = mapped_column(JSON, default=dict)
+    occurred_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+=== models utcnow/new_id
+9:def new_id() -> str:
+10-    return str(uuid.uuid4())
+11-
+12-
+13:def utcnow() -> datetime:
+14-    return datetime.now(timezone.utc)
+15-
+16-
+=== inventory commercial entries
+137-    ),
+138:    "POST /api/tenants/{tenant_id}/commercial/sows": (
+139-        "client_id",
+140-    ),
+141-    "POST /api/tenants/{tenant_id}/deliverables": (
+142-        "campaign_id",
+143-    ),
+144-    "POST /api/tenants/{tenant_id}/deliverables/{did}/content-evidence/research-instructions": (
+145-        "qualification_revision",
+146-        "statement_id",
+=== inventory detection
+3:A field counts when its name ends with `id` or `_ids`, or when its type says identifier whatever its name (a 36-character reference,
+17:ID_PATTERN = r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"
+218:def leaves(annotation):
+238:def models_in(annotation):
+245:def identifier_rules(annotation, field):
+256:        if lengths.get("MinLen") == 36 and lengths.get("MaxLen") == 36:
+257:            rules.add("ref36")
+258:        if any(getattr(item, "pattern", None) == ID_PATTERN for item in constraints):
+263:def identifier_fields(model, prefix="", seen=()):
+276:def api_routes(rows, prefix=""):
+287:def inventory():
+302:def test_every_identifier_field_of_every_mutating_route_is_on_the_pinned_list():
+=== access.set_context / sign_actor
+33:def set_context(db, *, actor="", tenant="", email=""):
+34-    if db.get_bind().dialect.name != "postgresql":
+35-        return
+36-    values = dict(actor=actor, tenant=tenant, email=email)
+37-    if db.info.get("amc_context") != values:
+38-        connection = db.connection()
+39-        db.info["amc_context"] = values
+40-        connection.execute(_CONTEXT, values)
+41-
+42-
+43-def visible(model, membership: Membership):
+44-    tenant = membership.tenant_id
+45-    stmt = select(model).where(model.tenant_id == tenant)
+=== member_role / client_scope / authenticated_actor definitions
+migrations\002_client_isolation.sql:24:CREATE FUNCTION amc_acl.member_role(t text) RETURNS text
+migrations\002_client_isolation.sql:30:CREATE FUNCTION amc_acl.client_scope(t text) RETURNS text
+migrations\017_verified_identity.sql:21:   CREATE FUNCTION amc_acl.authenticated_actor() RETURNS boolean
+migrations\017_verified_identity.sql:31:REVOKE ALL ON FUNCTION amc_acl.authenticated_actor() FROM PUBLIC;
+migrations\017_verified_identity.sql:32:GRANT EXECUTE ON FUNCTION amc_acl.authenticated_actor() TO amc_runtime;

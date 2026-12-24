@@ -1,0 +1,16 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_________________________________ test_probe __________________________________
+..\tmp\r56_probe_mutation.py:30: in test_probe
+    the_test(pool)
+tests\test_storyboard_distribution.py:306: in test_landing_form_names_only_a_visit_of_this_visitor
+    assert list(answers.values()) == [409] * len(cases), answers
+E   AssertionError: {'other_customers_landing': 409, 'another_users_visit': 200, 'no_such_visit': 409}
+E   assert [409, 200, 409] == [409, 409, 409]
+E     
+E     At index 1 diff: 200 != 409
+E     Use -v to get more diff
+=========================== short test summary info ===========================
+FAILED ::test_probe - AssertionError: {'other_customers_landing': 409, 'anoth...
+1 failed in 42.22s
+pytest exit=1

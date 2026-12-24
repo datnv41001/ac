@@ -1,0 +1,12 @@
+.F                                                                       [100%]
+================================== FAILURES ===================================
+_________________________________ test_probe __________________________________
+..\tmp\r55_probe_mutation.py:29: in test_probe
+    assert len(routes) == 1 and routes[0].dependant.call is workforce.edit_storyboard, [getattr(r, "path", None) for r in routes]
+E   AssertionError: []
+E   assert (0 == 1)
+E    +  where 0 = len([])
+=========================== short test summary info ===========================
+FAILED ::test_probe - AssertionError: []
+1 failed, 1 passed in 39.84s
+pytest exit=1

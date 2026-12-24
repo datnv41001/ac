@@ -1,0 +1,27 @@
+listed 30 | listed but changed: ['close-receipt.txt'] | listed but absent: []
+added   fb511bd840d2738e closing-facts-72.json
+added   5300c6c418125818 summary-lines-72.txt
+updated 963e87e6617e72d5 -> d60374530d761dae close-receipt.txt
+added   43c82d4cc8e48aae r72.py
+added   d05de86c11fedcfa r72_docs.py
+added   14361d2ca3368364 r72_patch.py
+added   ecc1f930a334e1d7 r72_reorder.py
+added   643d1ed886ab6953 r72_history.py
+added   08c13c106b949d98 r72_rows.py
+added   4948c9ffc034bd2c r72_rows2.py
+added   ef31745d64bbbeca r72_rows3.py
+added   1e40de5ce1e1a443 r72_rows4.py
+added   8286534f78f1df0d r72_preview.py
+added   2cef2b489fb149bb r72_peek.py
+added   907760ded6e77c46 r72_debug.py
+added   22e8bd93a880558f r72_guard.py
+added   614cd28a4d2963c1 r72_guardnote.py
+added   90216add87dbc73a r72_labels.py
+added   90f58dfb57ba5b0d r72_lines.py
+added   19d28c8098ef9fb0 r72_spotcheck.py
+added   61ee25f5a1052ceb run_close-r72.py
+added   28a05f46eecc92d3 AD-09c-release.txt
+added   25b4eabc5b6c10a3 drafts-r72/influence-desk.js
+added   14631176208b2676 drafts-r72/influence-desk.css
+added   54c36c6e7a4a2d8e drafts-r72/browser_influence.py
+written: 54 lines

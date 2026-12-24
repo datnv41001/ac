@@ -1,0 +1,15 @@
+tree a00b0f6 uncommitted=9
+started 2026-12-13 11:35:56
+.sFs.ss.                                                                 [100%]
+================================== FAILURES ===================================
+_ test_only_staff_write_and_only_the_contact_of_this_client_reads_and_approves[sqlite] _
+tests\test_influence.py:216: in test_only_staff_write_and_only_the_contact_of_this_client_reads_and_approves
+    assert response.status_code == 404, response.text
+E   AssertionError: []
+E   assert 200 == 404
+E    +  where 200 = <Response [200 OK]>.status_code
+=========================== short test summary info ===========================
+FAILED tests/test_influence.py::test_only_staff_write_and_only_the_contact_of_this_client_reads_and_approves[sqlite]
+1 failed, 3 passed, 4 skipped in 7.12s
+pytest exit=1
+ended 2026-12-13 11:36:06

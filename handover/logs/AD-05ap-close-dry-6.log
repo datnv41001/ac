@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r61.py", line 136, in <module>
+    assert sum(TOLERANCE in line for line in c.arows) == 1 and "tests/test_error_response_hygiene.py" in show("4c30f0e"), "the recorded conditional tolerance of the row 8 test"
+                                                                                                         ^^^^
+NameError: name 'show' is not defined

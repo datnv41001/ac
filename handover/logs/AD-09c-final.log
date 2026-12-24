@@ -1,0 +1,10 @@
+ended 2026-12-13 14:13:29
+branch main HEAD 3f627c5 uncommitted=0 ahead=185
+3f627c5 14:06 Record run 72: the communication-brief page of MKT-14 with its Chromium journey, then AD-09 closed at L3 in the lab after the six stage 
+4983d31 14:04 State MKT-14 in the two module docs: the part in the sandbox is at L3 in the lab (AD-09 closed), with what is not done and the decisions
+652e8fa 13:51 Add the communication-brief page of MKT-14 for staff and for the client contact: items of three kinds with numbered revisions, approval 
+backup HEAD == HEAD
+amc-auto-pg Up 29 hours
+56
+38 ok | 0 failed | 38 checks | read at 2026-12-13 14:10:09
+SCAN clean

@@ -1,0 +1,48 @@
+Fss                                                                      [100%]
+================================== FAILURES ===================================
+________ test_statement_of_no_document_here_cannot_be_resolved[sqlite] ________
+
+api = <starlette.testclient.TestClient object at 0x000001FA0121FC20>
+sqlite_gate_only = None
+content_lab = ({'id': 'a5809536-a3db-4de9-8568-06f3ca61aa2c', 'tenant': '64f30240-e51c-4d65-9456-a88bcba36753', 'email': 'Agency-3de...6d70e37c8ad30f0bf4cfaead9d4923c', 'workflow': 'WF-13/landing-seo-draft@5', 'version': 'amc.marketing-manifest/1', ...})
+
+    def test_statement_of_no_document_here_cannot_be_resolved(api, sqlite_gate_only, content_lab):
+        owner, viewer, editor, path, data, snap = content_lab
+        qa = reader(api, owner, "admin")
+        mandate = revision(
+            api,
+            owner,
+            data["path"],
+            "content-mandate",
+            "qualification",
+            {"approver_id": qa["id"], "category": "unclassified", "basis": "Synthetic product materials reviewer", "valid_until": "2099-01-01T00:00:00Z"},
+            visibility="restricted",
+        )
+        handle = next(f["id"] for f in snap["projection"]["facts"] if f["wording"] == "Matte surface")
+        terms = submit_copy(api, path, editor, f"[{handle}] A matte finish for this sample — Indoor use only")
+        report = accepted(api.get(path + "/content-evidence", headers=qa["headers"]))
+        row = next(r for r in report["statements"] if r["outcome"] == "unresolved")
+        values = terms | {"handle": handle, "statement_id": row["id"], "qualification_revision": mandate["id"],
+                          "reason": "Compared the paraphrase with the signed matte finish declaration; the indoor limit remains."}
+        endpoint = path + "/content-evidence/resolutions"
+        # A well-formed id that is the statement of no document of this tenant: refused, and nothing is recorded.
+        refused = api.post(endpoint, headers=qa["headers"], json=values | {"statement_id": "f" * 64})
+        assert refused.status_code == 409, refused.text
+        assert accepted(api.get(path + "/content-evidence", headers=qa["headers"]))["decisions"] == []
+        # Control: the document's own unresolved statement is resolved by the same reviewer with the same body.
+>       accepted(api.post(endpoint, headers=qa["headers"], json=values))
+
+tests\test_evidence_statement_scope.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+response = <Response [409 Conflict]>
+
+    def accepted(response):
+>       assert response.status_code in (200, 201), response.text
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: {"detail":"Only an unresolved semantic statement may receive a domain decision"}
+
+tests\knowledge_fixtures.py:21: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_evidence_statement_scope.py::test_statement_of_no_document_here_cannot_be_resolved[sqlite]
+1 failed, 2 skipped in 10.01s

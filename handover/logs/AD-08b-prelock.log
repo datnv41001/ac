@@ -1,0 +1,13 @@
+checked 2026-12-13 10:39:20
+branch main head 0fadd54 uncommitted=0 staged=0 ahead=175
+python 3.12.16
+ENVFILE present
+RUN.lock absent
+backup HEAD == HEAD
+0fadd54 Record run 68: the opening of AD-08 (SAA-05 Subscription & Billing in the sandbox): data, AP
+752e3d6 Add the billing module of SAA-05 in the sandbox: one subscription per tenant with numbered p
+80cb8ce Open AD-08 (SAA-05 Subscription & Billing in the sandbox, no payment provider) with its shee
+502dcec Record run 67: the statement-of-work page of AD-07 and the closing of AD-07 at L3 in the lab
+5b04d20 State the level reached by AGY-03 in the sandbox in the two module documents: AD-07 closed a
+diff-stat lines: 0
+pytest processes: 0

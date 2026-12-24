@@ -1,0 +1,23 @@
+tree 7601d2a uncommitted=2
+F                                                                        [100%]
+================================== FAILURES ===================================
+_________________________________ test_probe __________________________________
+..\tmp\probe_mutate.py:74: in test_probe
+    replacement = mutated(target, original)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+..\tmp\probe_mutate.py:40: in mutated
+    assert source.count(target["old"]) == 1, source.count(target["old"])
+E   AssertionError: 0
+E   assert 0 == 1
+E    +  where 0 = <built-in method count of str object at 0x000001B96C06A610>('        self.role = require_tenant(db, user, tenant, "editor" if write else "viewer").role\n        if self.role not in ("owner", "admin", "editor", "viewer") or db.info.get("amc_worker_scope"):')
+E    +    where <built-in method count of str object at 0x000001B96C06A610> = 'def __init__(self, request, user, db, *, write):\n    tenant = request.path_params["tenant_id"]\n    client = request...          missing()\n            raise\n    self.rows = select(Record).filter_by(tenant_id=tenant, client_id=client)\n'.count
+============================== warnings summary ===============================
+..\..\..\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:915
+  C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:915: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; agency_fixtures
+    self.import_plugin(import_spec, consider_entry_points=True)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED ::test_probe - AssertionError: 0
+1 failed, 1 warning in 1.81s
+pytest exit=1

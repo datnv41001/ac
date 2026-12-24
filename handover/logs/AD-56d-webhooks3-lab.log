@@ -1,0 +1,20 @@
+tree b2528be uncommitted=5
+started 2026-12-14 00:22:00
+..FF....s.s..                                                            [100%]
+================================== FAILURES ===================================
+_ test_two_deliveries_with_the_same_clock_value_keep_their_order_of_arrival[sqlite] _
+tests\test_webhooks.py:169: in test_two_deliveries_with_the_same_clock_value_keep_their_order_of_arrival
+    assert [item["id"] for item in events] == [ids[0], ids[2]], events
+                                               ^^^^^^
+E   IndexError: list index out of range
+_ test_two_deliveries_with_the_same_clock_value_keep_their_order_of_arrival[postgres] _
+tests\test_webhooks.py:169: in test_two_deliveries_with_the_same_clock_value_keep_their_order_of_arrival
+    assert [item["id"] for item in events] == [ids[0], ids[2]], events
+                                               ^^^^^^
+E   IndexError: list index out of range
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_webhooks.py:244: Row policies and the receiver's proof exist on PostgreSQL only
+SKIPPED [1] tests\test_webhooks.py:300: The race is decided by the unique key on PostgreSQL; SQLite locks the file instead
+2 failed, 9 passed, 2 skipped in 24.33s
+pytest exit=1
+ended 2026-12-14 00:22:27

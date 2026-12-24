@@ -1,0 +1,13 @@
+listed 23 | listed but changed: ['close-receipt.txt'] | listed but absent: []
+added   6f170ebf17037dab r71.py
+added   91d507056fd87578 r71_guard_failed.py
+added   04e7234a1a658b7e r71_labels.py
+added   9513f9962392610e r71_lines.py
+added   e38af6c9f9f9b6e2 closing-facts-71.json
+added   5f9943af5b142575 summary-lines-71.txt
+written: 29 lines
+listed 29 | listed but changed: ['close-receipt.txt'] | listed but absent: []
+listed 29 | listed but changed: ['close-receipt.txt'] | listed but absent: []
+updated 9efa2f961e40fe34 -> 963e87e6617e72d5 close-receipt.txt
+written: 29 lines
+listed 29 | listed but changed: [] | listed but absent: []

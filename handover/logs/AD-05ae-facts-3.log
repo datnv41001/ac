@@ -1,0 +1,783 @@
+{
+ "runs": [
+  {
+   "run": 42,
+   "date": "2026-12-12",
+   "start": "15:10",
+   "end": "15:27",
+   "item": "AD-05",
+   "label_minutes": 17,
+   "suite_seconds": null,
+   "new_tests": null
+  },
+  {
+   "run": 43,
+   "date": "2026-12-12",
+   "start": "15:31",
+   "end": "15:56",
+   "item": "AD-05",
+   "label_minutes": 25,
+   "suite_seconds": 445.36,
+   "new_tests": "4"
+  },
+  {
+   "run": 44,
+   "date": "2026-12-12",
+   "start": "16:07",
+   "end": "16:28",
+   "item": "AD-05",
+   "label_minutes": 21,
+   "suite_seconds": 447.49,
+   "new_tests": "3"
+  },
+  {
+   "run": 45,
+   "date": "2026-12-12",
+   "start": "16:30",
+   "end": "17:01",
+   "item": "AD-05",
+   "label_minutes": 31,
+   "suite_seconds": 518.5,
+   "new_tests": "1"
+  },
+  {
+   "run": 46,
+   "date": "2026-12-12",
+   "start": "17:06",
+   "end": "17:26",
+   "item": "AD-05",
+   "label_minutes": 20,
+   "suite_seconds": 454.19,
+   "new_tests": "2"
+  },
+  {
+   "run": 47,
+   "date": "2026-12-12",
+   "start": "17:30",
+   "end": "17:53",
+   "item": "AD-05",
+   "label_minutes": 23,
+   "suite_seconds": 455.56,
+   "new_tests": "2"
+  },
+  {
+   "run": 48,
+   "date": "2026-12-12",
+   "start": "17:59",
+   "end": "18:35",
+   "item": "AD-05",
+   "label_minutes": 36,
+   "suite_seconds": 455.38,
+   "new_tests": "1"
+  },
+  {
+   "run": 49,
+   "date": "2026-12-12",
+   "start": "18:49",
+   "end": "19:05",
+   "item": "AD-05",
+   "label_minutes": 16,
+   "suite_seconds": 474.26,
+   "new_tests": "1"
+  }
+ ],
+ "suite_runs": 7,
+ "suite_seconds": [
+  445.36,
+  447.49,
+  518.5,
+  454.19,
+  455.56,
+  455.38,
+  474.26
+ ],
+ "suite_total": 3251,
+ "suite_min": 445,
+ "suite_max": 518,
+ "clock": [
+  {
+   "run": 42,
+   "prefix": "AD-05v",
+   "began": "15:10:00",
+   "released": "15:27:51",
+   "minutes": 17.9
+  },
+  {
+   "run": 43,
+   "prefix": "AD-05w",
+   "began": "15:31:06",
+   "released": "15:57:25",
+   "minutes": 26.3
+  },
+  {
+   "run": 44,
+   "prefix": "AD-05y",
+   "began": "16:07:20",
+   "released": "16:28:54",
+   "minutes": 21.6
+  },
+  {
+   "run": 45,
+   "prefix": "AD-05z",
+   "began": "16:30:34",
+   "released": "17:02:53",
+   "minutes": 32.3
+  },
+  {
+   "run": 46,
+   "prefix": "AD-05aa",
+   "began": "17:06:02",
+   "released": "17:26:53",
+   "minutes": 20.9
+  },
+  {
+   "run": 47,
+   "prefix": "AD-05ab",
+   "began": "17:30:05",
+   "released": "17:54:33",
+   "minutes": 24.5
+  },
+  {
+   "run": 48,
+   "prefix": "AD-05ac",
+   "began": "17:59:46",
+   "released": "18:36:21",
+   "minutes": 36.6
+  },
+  {
+   "run": 49,
+   "prefix": "AD-05ad",
+   "began": "18:49:36",
+   "released": "19:06:59",
+   "minutes": 17.4
+  }
+ ],
+ "real_minutes": [
+  17.9,
+  26.3,
+  21.6,
+  32.3,
+  20.9,
+  24.5,
+  36.6,
+  17.4
+ ],
+ "real_total": 197.5,
+ "real_mean": 24.7,
+ "real_longest": 36.6,
+ "real_over30": 2,
+ "suite_share_of_real": 0.274,
+ "model_zero_runs": 8,
+ "busy_in_cycle": 2,
+ "busy_lines": [
+  "2026-12-12T18:34:00 BUSY AD-05",
+  "2026-12-12T18:34:00 BUSY AD-05"
+ ],
+ "commits": 18,
+ "kinds": {
+  "documents only": 9,
+  "tests and documents": 9
+ },
+ "by": {
+  "docs": [
+   139,
+   22
+  ],
+  "tests": [
+   546,
+   0
+  ]
+ },
+ "tests": {
+  "tests/test_knowledge_authorize_identifier_scope.py": 2,
+  "tests/test_knowledge_identifier_scope.py": 4,
+  "tests/test_marketing_selection_scope.py": 2,
+  "tests/test_reviewer_qualification_scope.py": 2,
+  "tests/test_vocabulary_identifier_scope.py": 1,
+  "tests/test_workforce_identifier_scope.py": 1,
+  "tests/test_workspace_identifier_scope.py": 3
+ },
+ "test_total": 15,
+ "test_files": 7,
+ "lessons_now": 85,
+ "lessons_then": 74,
+ "ad05_rows": 29,
+ "ad05_streak": 29,
+ "growth": {
+  "ledger": [
+   152449,
+   181637
+  ],
+  "6": [
+   9117,
+   14449
+  ],
+  "10": [
+   5513,
+   7415
+  ],
+  "11": [
+   9445,
+   17983
+  ],
+  "14": [
+   7541,
+   11701
+  ],
+  "15": [
+   5218,
+   7411
+  ]
+ },
+ "counters": {
+  "labels": [
+   "Lượt đã lấy khóa, tính dồn",
+   "Trong đó có tiến triển",
+   "Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng",
+   "Lượt BUSY hoặc BLOCKED: không có khóa",
+   "Lượt có tiến triển từ review 8 gần nhất",
+   "Lượt có tiến triển từ lần rà 32 gần nhất"
+  ],
+  "then": [
+   41,
+   41,
+   0,
+   10,
+   7,
+   8
+  ],
+  "now": [
+   49,
+   49,
+   0,
+   12,
+   7,
+   16
+  ]
+ },
+ "suite_numbers": {
+  "then": {
+   "collected": 1041,
+   "passed": 669,
+   "skipped": 372,
+   "failed": 0
+  },
+  "now": {
+   "collected": 1070,
+   "passed": 683,
+   "skipped": 387,
+   "failed": 0
+  }
+ },
+ "mutations": [
+  {
+   "run": 43,
+   "log": "AD-05w-mutation-claims-one-layer.log",
+   "outcome": "red",
+   "seconds": 6.24,
+   "trace": false
+  },
+  {
+   "run": 43,
+   "log": "AD-05w-mutation-claims-two-layers.log",
+   "outcome": "red",
+   "seconds": 6.83,
+   "trace": false
+  },
+  {
+   "run": 43,
+   "log": "AD-05w-mutation-draft.log",
+   "outcome": "red",
+   "seconds": 6.62,
+   "trace": false
+  },
+  {
+   "run": 43,
+   "log": "AD-05w-mutation-objective.log",
+   "outcome": "red",
+   "seconds": 7.16,
+   "trace": false
+  },
+  {
+   "run": 43,
+   "log": "AD-05w-mutation-preferred.log",
+   "outcome": "red",
+   "seconds": 6.68,
+   "trace": false
+  },
+  {
+   "run": 43,
+   "log": "AD-05w-mutation-target-two-layers.log",
+   "outcome": "red",
+   "seconds": 6.63,
+   "trace": false
+  },
+  {
+   "run": 43,
+   "log": "AD-05w-mutation-target.log",
+   "outcome": "green",
+   "seconds": 6.64,
+   "trace": false
+  },
+  {
+   "run": 44,
+   "log": "AD-05y-mutation-approve-four-layers.log",
+   "outcome": "red",
+   "seconds": 5.73,
+   "trace": false
+  },
+  {
+   "run": 44,
+   "log": "AD-05y-mutation-approve-one-layer.log",
+   "outcome": "green",
+   "seconds": 6.51,
+   "trace": false
+  },
+  {
+   "run": 44,
+   "log": "AD-05y-mutation-approve-three-layers.log",
+   "outcome": "green",
+   "seconds": 6.02,
+   "trace": false
+  },
+  {
+   "run": 44,
+   "log": "AD-05y-mutation-grant.log",
+   "outcome": "red",
+   "seconds": 6.49,
+   "trace": false
+  },
+  {
+   "run": 44,
+   "log": "AD-05y-mutation-mandate.log",
+   "outcome": "red",
+   "seconds": 5.64,
+   "trace": false
+  },
+  {
+   "run": 44,
+   "log": "AD-05y-mutation-pin-nameerror.log",
+   "outcome": "red",
+   "seconds": 5.22,
+   "trace": false
+  },
+  {
+   "run": 44,
+   "log": "AD-05y-mutation-pin-unbalanced.log",
+   "outcome": "no summary line",
+   "seconds": null,
+   "trace": false
+  },
+  {
+   "run": 44,
+   "log": "AD-05y-mutation-pin.log",
+   "outcome": "red",
+   "seconds": 6.12,
+   "trace": false
+  },
+  {
+   "run": 44,
+   "log": "AD-05y-mutations.log",
+   "outcome": "no summary line",
+   "seconds": null,
+   "trace": false
+  },
+  {
+   "run": 45,
+   "log": "AD-05z-mutation-snapshot-final.log",
+   "outcome": "green",
+   "seconds": 9.57,
+   "trace": false
+  },
+  {
+   "run": 45,
+   "log": "AD-05z-mutation-snapshot-trace-500.log",
+   "outcome": "red",
+   "seconds": 4.33,
+   "trace": true
+  },
+  {
+   "run": 45,
+   "log": "AD-05z-mutation-snapshot-trace-final.log",
+   "outcome": "green",
+   "seconds": 8.45,
+   "trace": true
+  },
+  {
+   "run": 45,
+   "log": "AD-05z-mutation-snapshot-trace-v2.log",
+   "outcome": "green",
+   "seconds": 4.57,
+   "trace": true
+  },
+  {
+   "run": 45,
+   "log": "AD-05z-mutation-snapshot-trace.txt",
+   "outcome": "trace",
+   "seconds": null,
+   "trace": true
+  },
+  {
+   "run": 45,
+   "log": "AD-05z-mutation-snapshot.log",
+   "outcome": "green",
+   "seconds": 4.47,
+   "trace": false
+  },
+  {
+   "run": 46,
+   "log": "AD-05aa-mutation-claims-resolved-final.log",
+   "outcome": "red",
+   "seconds": 4.99,
+   "trace": false
+  },
+  {
+   "run": 46,
+   "log": "AD-05aa-mutation-claims-resolved.log",
+   "outcome": "red",
+   "seconds": 5.36,
+   "trace": false
+  },
+  {
+   "run": 46,
+   "log": "AD-05aa-mutation-select-row-final.log",
+   "outcome": "red",
+   "seconds": 4.49,
+   "trace": false
+  },
+  {
+   "run": 46,
+   "log": "AD-05aa-mutation-select-row.log",
+   "outcome": "red",
+   "seconds": 4.68,
+   "trace": false
+  },
+  {
+   "run": 46,
+   "log": "AD-05aa-mutation-target-both-final.log",
+   "outcome": "red",
+   "seconds": 4.97,
+   "trace": false
+  },
+  {
+   "run": 46,
+   "log": "AD-05aa-mutation-target-both-probe.log",
+   "outcome": "green",
+   "seconds": 1.99,
+   "trace": false
+  },
+  {
+   "run": 46,
+   "log": "AD-05aa-mutation-target-both-trace.txt",
+   "outcome": "trace",
+   "seconds": null,
+   "trace": true
+  },
+  {
+   "run": 46,
+   "log": "AD-05aa-mutation-target-both.log",
+   "outcome": "green",
+   "seconds": 5.19,
+   "trace": false
+  },
+  {
+   "run": 46,
+   "log": "AD-05aa-mutation-target-brief-final.log",
+   "outcome": "green",
+   "seconds": 5.6,
+   "trace": false
+  },
+  {
+   "run": 46,
+   "log": "AD-05aa-mutation-target-brief.log",
+   "outcome": "green",
+   "seconds": 4.85,
+   "trace": false
+  },
+  {
+   "run": 46,
+   "log": "AD-05aa-mutation-target-four-layers.log",
+   "outcome": "red",
+   "seconds": 4.8,
+   "trace": false
+  },
+  {
+   "run": 47,
+   "log": "AD-05ab-mutation-receipt-lookup-broken-spec.log",
+   "outcome": "red",
+   "seconds": 4.07,
+   "trace": false
+  },
+  {
+   "run": 47,
+   "log": "AD-05ab-mutation-receipt-unscoped-no-pg-flag.log",
+   "outcome": "red",
+   "seconds": 4.0,
+   "trace": false
+  },
+  {
+   "run": 47,
+   "log": "AD-05ab-mutation-receipt-unscoped-pg.log",
+   "outcome": "red",
+   "seconds": 8.95,
+   "trace": false
+  },
+  {
+   "run": 47,
+   "log": "AD-05ab-mutation-receipt-unscoped.log",
+   "outcome": "red",
+   "seconds": 3.27,
+   "trace": false
+  },
+  {
+   "run": 47,
+   "log": "AD-05ab-mutation-target-pair-no-pg-flag.log",
+   "outcome": "red",
+   "seconds": 3.3,
+   "trace": false
+  },
+  {
+   "run": 47,
+   "log": "AD-05ab-mutation-target-pair-pg.log",
+   "outcome": "red",
+   "seconds": 9.38,
+   "trace": false
+  },
+  {
+   "run": 47,
+   "log": "AD-05ab-mutation-target-pair.log",
+   "outcome": "red",
+   "seconds": 3.39,
+   "trace": false
+  },
+  {
+   "run": 48,
+   "log": "AD-05ac-mutation-mandate-two-layers-trace-v1-no-output.log",
+   "outcome": "green",
+   "seconds": 4.49,
+   "trace": true
+  },
+  {
+   "run": 48,
+   "log": "AD-05ac-mutation-mandate-two-layers-trace.log",
+   "outcome": "green",
+   "seconds": 4.61,
+   "trace": true
+  },
+  {
+   "run": 48,
+   "log": "AD-05ac-mutation-mandate-two-layers-trace.txt",
+   "outcome": "trace",
+   "seconds": null,
+   "trace": true
+  },
+  {
+   "run": 48,
+   "log": "AD-05ac-mutation-mandate-two-layers.log",
+   "outcome": "red",
+   "seconds": 4.85,
+   "trace": false
+  },
+  {
+   "run": 48,
+   "log": "AD-05ac-mutation-mandate-unscoped-pg-file-wrong-reason.log",
+   "outcome": "red",
+   "seconds": 7.12,
+   "trace": false
+  },
+  {
+   "run": 48,
+   "log": "AD-05ac-mutation-mandate-unscoped-pg-memory-v1-no-fixture.log",
+   "outcome": "error",
+   "seconds": 0.1,
+   "trace": false
+  },
+  {
+   "run": 48,
+   "log": "AD-05ac-mutation-mandate-unscoped-pg-memory.log",
+   "outcome": "green",
+   "seconds": 14.43,
+   "trace": false
+  },
+  {
+   "run": 48,
+   "log": "AD-05ac-mutation-mandate-unscoped.log",
+   "outcome": "red",
+   "seconds": 5.05,
+   "trace": false
+  },
+  {
+   "run": 49,
+   "log": "AD-05ad-mutation-intake-id-str.log",
+   "outcome": "red",
+   "seconds": 5.31,
+   "trace": false
+  }
+ ],
+ "mutation_outcomes": {
+  "red": 29,
+  "green": 14,
+  "no summary line": 2,
+  "trace": 3,
+  "error": 1
+ },
+ "mutation_logs": 49,
+ "mutation_seconds": 249,
+ "mutation_by_run": {
+  "43": 7,
+  "44": 9,
+  "45": 6,
+  "46": 11,
+  "47": 7,
+  "48": 8,
+  "49": 1
+ },
+ "diag_logs": [
+  "AD-05aa-mutation-target-both-probe.log",
+  "AD-05aa-probe.log",
+  "AD-05aa-probe2.log",
+  "AD-05ab-probe1.log",
+  "AD-05ab-probe2.log"
+ ],
+ "mutation_traces": 3,
+ "groups": {
+  "row3-knowledge-group-classification.json": {
+   "fields": 16,
+   "routes": 6,
+   "status": {
+    "reason": 9,
+    "tested": 6,
+    "open": 1
+   },
+   "kind": {
+    "a name inside the scope": 3,
+    "selects a record": 7,
+    "a copy of a stored entry": 6
+   },
+   "open": [
+    "POST …/clients/{client_id}/brands/{brand_id}/knowledge/revisions/{revision_id}/events qualification_revision"
+   ]
+  },
+  "row3-workspace-group-classification.json": {
+   "fields": 5,
+   "routes": 3,
+   "status": {
+    "tested": 4,
+    "reason": 1
+   },
+   "kind": {
+    "selects a record": 4,
+    "the caller's own command key": 1
+   },
+   "open": []
+  },
+  "row3-workforce-group-classification.json": {
+   "fields": 4,
+   "routes": 2,
+   "status": {
+    "tested": 1,
+    "open": 3
+   },
+   "kind": {
+    "selects a record": 4
+   },
+   "open": [
+    "POST …/workforce/runs/{rid}/storyboard-edition distribution.distribution_id",
+    "POST …/workforce/runs/{rid}/storyboard-edition distribution.landing_did",
+    "POST …/workforce/runs/{rid}/storyboard-edition distribution.landing_pid"
+   ]
+  },
+  "row3-unchecked-fields-classification.json": {
+   "fields": 29,
+   "routes": 9,
+   "status": {
+    "tested": 26,
+    "reason": 3
+   },
+   "kind": {
+    "a name from a fixed vocabulary, not a record selector": 2,
+    "a label inside one campaign, not a record selector": 2,
+    "selects a record": 22,
+    "read only for a task release": 1,
+    "compared with the manifest's own target before any lookup, not a record selector": 2
+   },
+   "open": []
+  }
+ },
+ "status_total": {
+  "reason": 13,
+  "tested": 37,
+  "open": 4
+ },
+ "status_effective": {
+  "tested": 38,
+  "reason": 13,
+  "open": 3
+ },
+ "kind_total": {
+  "a name inside the scope": 3,
+  "selects a record": 37,
+  "a copy of a stored entry": 6,
+  "the caller's own command key": 1,
+  "a name from a fixed vocabulary, not a record selector": 2,
+  "a label inside one campaign, not a record selector": 2,
+  "read only for a task release": 1,
+  "compared with the manifest's own target before any lookup, not a record selector": 2
+ },
+ "row3": {
+  "routes": 39,
+  "fields": 108,
+  "new": {
+   "routes": 11,
+   "fields": 25
+  },
+  "studio": {
+   "routes": 5,
+   "fields": 9
+  },
+  "not_applied": {
+   "routes": 1,
+   "fields": 1
+  },
+  "partial": {
+   "routes": 1,
+   "fields": 15
+  },
+  "swept": {
+   "routes": 21,
+   "fields": 58
+  },
+  "studio_routes": [
+   "POST …/deliverables/{did}/studio/production/{pid}/storyboard-distributions",
+   "POST …/deliverables/{did}/studio/production/{pid}/storyboard-distributions/{ident}/submissions",
+   "POST …/deliverables/{did}/studio/production/{pid}/storyboard-distributions/{ident}/visits",
+   "POST …/deliverables/{did}/studio/production/{pid}/submissions",
+   "POST …/deliverables/{did}/studio/production/{pid}/visits"
+  ],
+  "studio_fields": {
+   "POST …/deliverables/{did}/studio/production/{pid}/storyboard-distributions": [
+    "expected_run_id",
+    "request_id",
+    "storyboard_document_id"
+   ],
+   "POST …/deliverables/{did}/studio/production/{pid}/storyboard-distributions/{ident}/submissions": [
+    "request_id",
+    "visit_id"
+   ],
+   "POST …/deliverables/{did}/studio/production/{pid}/storyboard-distributions/{ident}/visits": [
+    "request_id"
+   ],
+   "POST …/deliverables/{did}/studio/production/{pid}/submissions": [
+    "request_id",
+    "visit_id"
+   ],
+   "POST …/deliverables/{did}/studio/production/{pid}/visits": [
+    "request_id"
+   ]
+  },
+  "new_open_routes": [
+   "POST …/workforce/runs/{rid}/storyboard-edition"
+  ],
+  "new_closed_routes": 10
+ }
+}

@@ -1,0 +1,16 @@
+
+=== Lượt 43 · AD-05: nhóm tri thức của dòng 3 — xếp loại 16 trường mã theo cách tra trong handler (6 trường chọn bản ghi, 9 trường chỉ là tên trong phạm vi hoặc bản sao của mục đã lưu, 1 trường còn mở); bốn phép thử âm mới trong tests/test_knowledge_identifier_scope.py cho bốn route (sự kiện tri thức, preview, bản nháp nhận định, mục tiêu công ty): mã của khách khác hoặc tenant khác nhận 404 và không ghi gì, đạt trên SQLite và PostgreSQL lab; bảy lần đột biến: sáu lần đỏ (bốn lần sau một lớp, hai lần sau hai lớp), một lần còn xanh sau một lớp; hai route đóng bằng lý do ở ma trận; dòng 3 còn 10 thao tác và 39 trường chưa đối chiếu
+xác nhận lúc 2026-12-12 15:57:24
+git rev-parse HEAD: de7f522722d2d22cdd25333d691591bf14a03df1
+backup/HEAD.txt:    de7f522722d2d22cdd25333d691591bf14a03df1
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds de7f522722d2d22cdd25333d691591bf14a03df1
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T15:31:06 age=26 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 15:31 đến 15:56: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này). Nhóm tri thức của dòng 3 (6 route): bốn route có phép thử âm trong `tests/test_knowledge_identifier_scope.py` (`c2f2732`), hai route đóng bằng lý do ở ma trận (`knowledge/revisions`, `…/catalog/items`): 16 trường mã xếp theo cách tra trong handler — 6 trường có phép thử, 9 trường ghi lý do, một trường còn mở. Bỏ phạm vi ở tra `preferred_revision` thì đỏ (6,68 s; 409 thay cho 404); bỏ phạm vi ở `resolved` của `claims` thì đỏ ngay sau một lớp (6,24 s; 409: lịch sử sự kiện được tra theo phạm vi nên bản của scope khác coi như chưa duyệt); bỏ thêm lớp tra tham chiếu có phạm vi của `claims` thì vẫn đỏ với cùng thông báo 409 (6,83 s); bỏ một lớp của `target` (tra brief không lọc tenant, khách, nhãn hiệu) thì phép thử còn xanh (6,64 s), vì brief phải thuộc campaign nêu trong target và campaign được tra theo tenant và nhãn hiệu; bỏ cả hai lớp thì đỏ (6,63 s; 409: người nhận brief không còn quyền trong scope); bỏ phạm vi ở tra `source_revision` thì đỏ (6,62 s; 409); bỏ phạm vi tenant và khách ở tra chủ đề mục tiêu công ty thì đỏ (7,16 s; 201: bản ghi được tạo). Không sửa mã sản phẩm. Bộ mặc định trên cây `c2f2732`: 1049 thu thập, 673 đạt, 376 bỏ qua, 0 lỗi, 43 subtest đạt (445,36 s); phép thử mới: SQLite 4 đạt (6,51 s), lab 8 đạt (21,32 s)
+nhả khóa lúc 15:57:25 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

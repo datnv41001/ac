@@ -1,0 +1,16 @@
+tree a0e589b uncommitted=8
+started 2026-12-13 03:02:22
+F                                                                        [100%]
+================================== FAILURES ===================================
+_____ test_reporter_and_owner_close_an_incident_through_the_page[sqlite] ______
+tests\browser_support_desk.py:106: in test_reporter_and_owner_close_an_incident_through_the_page
+    audit(reporter, card, "reported", HISTORY[:1])
+tests\browser_support_desk.py:75: in audit
+    assert not report["failed"] and not report["unresolved"], report
+E   AssertionError: {'surface': '#support-list article', 'view': 'reported-390-dark', 'checked': 4, 'minimum_ratio': 1.109, ...}
+E   assert (not [{'label': 'Lịch sử (1)', 'tag': 'summary', 'color': 'rgb(244, 242, 251)', 'px': 16, ...}])
+=========================== short test summary info ===========================
+FAILED tests/browser_support_desk.py::test_reporter_and_owner_close_an_incident_through_the_page[sqlite]
+1 failed in 8.65s
+pytest exit=1
+ended 2026-12-13 03:02:34

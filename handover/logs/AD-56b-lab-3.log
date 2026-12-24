@@ -1,0 +1,12 @@
+tree c0a29bb uncommitted=9 lab branch AMC_TEST_PG=1
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 9 items
+
+tests\test_webhooks.py ......s..                                         [100%]
+
+======================== 8 passed, 1 skipped in 17.18s ========================
+pytest exit=0

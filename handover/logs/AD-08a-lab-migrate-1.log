@@ -1,0 +1,14 @@
+started 2026-12-13 10:16:41 tree 80cb8ce uncommitted=9
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\migrations\apply.py", line 321, in <module>
+    migrate(os.environ["AMC_MIGRATION_DSN"], os.getenv("AMC_RUNTIME_PASSWORD"))
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\migrations\apply.py", line 219, in migrate
+    conn.execute((HERE / "billing" / "001_subscription.sql").read_text(encoding="utf-8"))
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\psycopg\connection.py", line 304, in execute
+    raise ex.with_traceback(None)
+psycopg.errors.UndefinedTable: missing FROM-clause entry for table "old"
+Command failed: C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-MAIN-RUNTIME-QUAL\python\python.exe migrations/apply.py
+None
+> migrations/apply.py
+migrate exit=1
+ended 2026-12-13 10:16:43
