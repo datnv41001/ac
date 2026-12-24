@@ -1,0 +1,5 @@
+date: extra operand ‘3e48298’
+Try 'date --help' for more information.
+lab arm pytest exit=1
+/c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r118_lab_rehearse.sh: line 28: p: command not found
+lab rehearsal end 02:11:54

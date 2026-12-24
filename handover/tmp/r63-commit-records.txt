@@ -1,0 +1,6 @@
+Record run 63: open AD-06 (SAA-09 Support/Admin in the sandbox) with its data and API (ledger, archive, lessons)
+
+- AD-06 stays IN_PROGRESS: the data and API part is tested on SQLite and on the PostgreSQL lab; the UI, the startup-fence test and the module docs remain.
+- Default suite on 3740781: 697 passed, 405 skipped, 0 failed, 43 subtests; the skips grew by the PostgreSQL lab variants of two new tests.
+- Counters: 63 productive runs, 5 since review 7, 30 since the 32-run review; 58 items, 15 DONE.
+- Archive: the journal row, two decisions (an independent module migration line; the sandbox SLA levels), the measurement row with the runtime fingerprint; one lesson.

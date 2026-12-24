@@ -1,0 +1,491 @@
+===== app/commercial_models.py (117 lines)
+1	"""Commercial (module AGY-03): statements of work with numbered revisions and one sign-off per revision.
+2	The price is kept in minor units of the currency, so no floating point takes part in a digest or a comparison. A revision and
+3	a sign-off take inserts only; the order of the revisions is their number, not a timestamp (AD-54)."""
+4	
+5	from datetime import datetime
+6	
+7	from sqlalchemy import (CheckConstraint, DateTime, ForeignKeyConstraint, Index, Integer, String, Text, UniqueConstraint, BigInteger, event)
+8	from sqlalchemy.orm import Mapped, mapped_column
+9	
+10	from .database import Base
+11	from .models import new_id
+12	
+13	
+14	class SowDocument(Base):
+15	    __tablename__ = "sow_documents"
+16	    __table_args__ = (
+17	        UniqueConstraint("tenant_id", "id"),
+18	        ForeignKeyConstraint(["tenant_id", "client_id"], ["clients.tenant_id", "clients.id"]),
+19	        UniqueConstraint("tenant_id", "author_id", "request_key"),
+20	        CheckConstraint("current_revision > 0", name="sow_documents_revision"),
+21	        CheckConstraint("length(trim(title)) > 0", name="sow_documents_title"),
+22	        Index("ix_sow_documents_client", "tenant_id", "client_id", "created_at"),
+23	    )
+24	    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+25	    tenant_id: Mapped[str] = mapped_column(String(36))
+26	    client_id: Mapped[str] = mapped_column(String(36))
+27	    title: Mapped[str] = mapped_column(String(160))
+28	    current_revision: Mapped[int] = mapped_column(Integer)
+29	    author_id: Mapped[str] = mapped_column(String(36))
+30	    request_key: Mapped[str] = mapped_column(String(96))
+31	    request_digest: Mapped[str] = mapped_column(String(64))
+32	    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+33	
+34	
+35	class SowRevision(Base):
+36	    __tablename__ = "sow_revisions"
+37	    __table_args__ = (
+38	        ForeignKeyConstraint(["tenant_id", "sow_id"], ["sow_documents.tenant_id", "sow_documents.id"]),
+39	        UniqueConstraint("tenant_id", "sow_id", "revision"),
+40	        CheckConstraint("price_minor >= 0", name="sow_revisions_price"),
+41	        CheckConstraint("length(currency) = 3", name="sow_revisions_currency"),
+42	        CheckConstraint("length(trim(scope)) > 0", name="sow_revisions_scope"),
+43	        CheckConstraint("length(digest) = 64", name="sow_revisions_digest"),
+44	        CheckConstraint("revision = 1 OR reason IS NOT NULL", name="sow_revisions_reason"),
+45	        Index("ix_sow_revisions_sow", "tenant_id", "sow_id"),
+46	    )
+47	    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+48	    tenant_id: Mapped[str] = mapped_column(String(36))
+49	    sow_id: Mapped[str] = mapped_column(String(36))
+50	    revision: Mapped[int] = mapped_column(Integer)
+51	    price_minor: Mapped[int] = mapped_column(BigInteger)
+52	    currency: Mapped[str] = mapped_column(String(3))
+53	    scope: Mapped[str] = mapped_column(Text)
+54	    reason: Mapped[str | None] = mapped_column(String(400), nullable=True)
+55	    digest: Mapped[str] = mapped_column(String(64))
+56	    author_id: Mapped[str] = mapped_column(String(36))
+57	    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+58	
+59	
+60	class SowSignoff(Base):
+61	    __tablename__ = "sow_signoffs"
+62	    __table_args__ = (
+63	        ForeignKeyConstraint(["tenant_id", "sow_id"], ["sow_documents.tenant_id", "sow_documents.id"]),
+64	        UniqueConstraint("tenant_id", "sow_id", "revision"),
+65	        Index("ix_sow_signoffs_sow", "tenant_id", "sow_id"),
+66	    )
+67	    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+68	    tenant_id: Mapped[str] = mapped_column(String(36))
+69	    sow_id: Mapped[str] = mapped_column(String(36))
+70	    revision: Mapped[int] = mapped_column(Integer)
+71	    digest: Mapped[str] = mapped_column(String(64))
+72	    signer_id: Mapped[str] = mapped_column(String(36))
+73	    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+74	
+75	
+76	# SQLite has no row policies, grants or triggers written in PL/pgSQL: these guards repeat the rules of the PostgreSQL
+77	# migration that need no actor (the actor is checked by the application on this branch). They read other tables, so they are
+78	# installed once every table of the metadata exists.
+79	GUARDS = (
+80	    """CREATE TRIGGER IF NOT EXISTS sow_document_fixed BEFORE UPDATE ON sow_documents
+81	       WHEN NEW.id IS NOT OLD.id OR NEW.tenant_id IS NOT OLD.tenant_id OR NEW.client_id IS NOT OLD.client_id OR NEW.title IS NOT OLD.title
+82	        OR NEW.author_id IS NOT OLD.author_id OR NEW.request_key IS NOT OLD.request_key OR NEW.request_digest IS NOT OLD.request_digest
+83	        OR NEW.created_at IS NOT OLD.created_at
+84	       BEGIN SELECT RAISE(ABORT,'A statement of work is fixed; a change is a new revision'); END""",
+85	    """CREATE TRIGGER IF NOT EXISTS sow_pointer_step BEFORE UPDATE OF current_revision ON sow_documents
+86	       WHEN NEW.current_revision IS NOT OLD.current_revision
+87	        AND (NEW.current_revision <> OLD.current_revision + 1
+88	             OR NOT EXISTS (SELECT 1 FROM sow_revisions r WHERE r.tenant_id=NEW.tenant_id AND r.sow_id=NEW.id AND r.revision=NEW.current_revision))
+89	       BEGIN SELECT RAISE(ABORT,'The current revision moves to the next revision, which must exist'); END""",
+90	    """CREATE TRIGGER IF NOT EXISTS sow_revision_next BEFORE INSERT ON sow_revisions
+91	       WHEN NOT EXISTS (SELECT 1 FROM sow_documents d WHERE d.tenant_id=NEW.tenant_id AND d.id=NEW.sow_id
+92	                        AND (NEW.revision = d.current_revision + 1 OR (NEW.revision = 1 AND d.current_revision = 1)))
+93	       BEGIN SELECT RAISE(ABORT,'A revision is the first one or follows the current one'); END""",
+94	    """CREATE TRIGGER IF NOT EXISTS sow_signoff_current BEFORE INSERT ON sow_signoffs
+95	       WHEN NOT EXISTS (SELECT 1 FROM sow_documents d JOIN sow_revisions r ON r.tenant_id=d.tenant_id AND r.sow_id=d.id AND r.revision=d.current_revision
+96	                        WHERE d.tenant_id=NEW.tenant_id AND d.id=NEW.sow_id AND r.revision=NEW.revision AND r.digest=NEW.digest)
+97	       BEGIN SELECT RAISE(ABORT,'Sign the current revision as it stands'); END""",
+98	    """CREATE TRIGGER IF NOT EXISTS sow_revision_fixed BEFORE UPDATE ON sow_revisions
+99	       BEGIN SELECT RAISE(ABORT,'The revisions of a statement of work are append-only'); END""",
+100	    """CREATE TRIGGER IF NOT EXISTS sow_revision_kept BEFORE DELETE ON sow_revisions
+101	       BEGIN SELECT RAISE(ABORT,'The revisions of a statement of work are append-only'); END""",
+102	    """CREATE TRIGGER IF NOT EXISTS sow_signoff_fixed BEFORE UPDATE ON sow_signoffs
+103	       BEGIN SELECT RAISE(ABORT,'The sign-offs of a statement of work are append-only'); END""",
+104	    """CREATE TRIGGER IF NOT EXISTS sow_signoff_kept BEFORE DELETE ON sow_signoffs
+105	       BEGIN SELECT RAISE(ABORT,'The sign-offs of a statement of work are append-only'); END""",
+106	)
+107	
+108	
+109	@event.listens_for(Base.metadata, "after_create")
+110	def install_sqlite_guards(metadata, connection, **kwargs):
+111	    if connection.dialect.name == "sqlite":
+112	        for guard in GUARDS:
+113	            connection.exec_driver_sql(guard)
+114	
+115	
+116	__all__ = ["SowDocument", "SowRevision", "SowSignoff"]
+117	
+===== migrations/commercial_contract.py (11 lines)
+1	"""The commercial line is installed whole when its own version table exists and holds version 1 alone."""
+2	
+3	from sqlalchemy import text
+4	
+5	
+6	def commercial_installed(conn):
+7	    """Startup and its test read the same two facts. A missing table reads as not installed, never as an error."""
+8	    if not conn.scalar(text("SELECT to_regclass('amc_acl.commercial_versions') IS NOT NULL")):
+9	        return False
+10	    return list(conn.scalars(text("SELECT version FROM amc_acl.commercial_versions ORDER BY version"))) == [1]
+11	
+===== migrations/webhooks_contract.py (11 lines)
+1	"""The webhook line is installed whole when its own version table exists and holds version 1 alone."""
+2	
+3	from sqlalchemy import text
+4	
+5	
+6	def webhooks_installed(conn):
+7	    """Startup and its test read the same two facts. A missing table reads as not installed, never as an error."""
+8	    if not conn.scalar(text("SELECT to_regclass('amc_acl.webhook_versions') IS NOT NULL")):
+9	        return False
+10	    return list(conn.scalars(text("SELECT version FROM amc_acl.webhook_versions ORDER BY version"))) == [1]
+11	
+===== migrations/apply.py lines 200-262 of 333
+200	        if not conn.execute(ROLE_DESK).fetchone()[0]:
+201	            raise ValueError("Incomplete scoped campaign handoff capability")
+202	        if not conn.execute("SELECT to_regprocedure('amc_c3.guide_authorized(public.workforce_runs,boolean)')").fetchone()[0]:
+203	            conn.execute((HERE / "product_guide.sql").read_text(encoding="utf-8"))
+204	        from migrations.product_guide_contract import GUIDE_FENCE
+205	        if not conn.execute(GUIDE_FENCE).fetchone()[0]:
+206	            raise ValueError("Incomplete PostgreSQL product guide authority fence")
+207	        # The support desk is an independent module line with its own version table, like the business workspace.
+208	        if not conn.execute("SELECT to_regclass('amc_acl.support_versions')").fetchone()[0]:
+209	            conn.execute((HERE / "support_desk" / "001_incidents.sql").read_text(encoding="utf-8"))
+210	        if conn.execute("SELECT version FROM amc_acl.support_versions ORDER BY version").fetchall() != [(1,)]:
+211	            raise ValueError("Unsupported support desk schema version")
+212	        # The commercial module is an independent line with its own version table, like the support desk.
+213	        if not conn.execute("SELECT to_regclass('amc_acl.commercial_versions')").fetchone()[0]:
+214	            conn.execute((HERE / "commercial" / "001_sow.sql").read_text(encoding="utf-8"))
+215	        if conn.execute("SELECT version FROM amc_acl.commercial_versions ORDER BY version").fetchall() != [(1,)]:
+216	            raise ValueError("Unsupported commercial schema version")
+217	        # The billing module is an independent line with its own version table, like the commercial module.
+218	        if not conn.execute("SELECT to_regclass('amc_acl.billing_versions')").fetchone()[0]:
+219	            conn.execute((HERE / "billing" / "001_subscription.sql").read_text(encoding="utf-8"))
+220	        if conn.execute("SELECT version FROM amc_acl.billing_versions ORDER BY version").fetchall() != [(1,)]:
+221	            raise ValueError("Unsupported billing schema version")
+222	        # The influence module is an independent line with its own version table, like the billing module.
+223	        if not conn.execute("SELECT to_regclass('amc_acl.influence_versions')").fetchone()[0]:
+224	            conn.execute((HERE / "influence" / "001_briefs.sql").read_text(encoding="utf-8"))
+225	        if conn.execute("SELECT version FROM amc_acl.influence_versions ORDER BY version").fetchall() != [(1,)]:
+226	            raise ValueError("Unsupported influence schema version")
+227	        # The webhook receiver is an independent line with its own version table, like the influence module.
+228	        if not conn.execute("SELECT to_regclass('amc_acl.webhook_versions')").fetchone()[0]:
+229	            conn.execute((HERE / "webhooks" / "001_receiver.sql").read_text(encoding="utf-8"))
+230	        if conn.execute("SELECT version FROM amc_acl.webhook_versions ORDER BY version").fetchall() != [(1,)]:
+231	            raise ValueError("Unsupported webhook receiver schema version")
+232	
+233	
+234	def install_device_sessions(conn, material):
+235	    quota, proof, generation = material
+236	    # Bind the supplied legacy issuer to the stored C2 proof before deriving a
+237	    # quota key from it. Two consistently wrong environment keys cannot prove continuity.
+238	    prior_proof = hmac.digest(os.environ["JWT_SECRET"].encode(), b"amc-identity-v17", "sha256")
+239	    stored = conn.execute("SELECT secret FROM amc_acl.identity_key WHERE singleton FOR UPDATE").fetchone()
+240	    if not stored or not hmac.compare_digest(bytes(stored[0]), prior_proof):
+241	        raise ValueError("Legacy issuer differs from the stored identity proof")
+242	    if conn.execute("SELECT EXISTS(SELECT FROM amc_acl.identity_windows WHERE until_epoch>extract(epoch FROM clock_timestamp()))").fetchone()[0]:
+243	        prior = hmac.digest(os.environ["JWT_SECRET"].encode(),b"amc/identity-quota/v1","sha256")
+244	        if not hmac.compare_digest(quota,prior):
+245	            raise ValueError("Preserve the v21 quota key while old quota windows remain active")
+246	    conn.execute((HERE / "023_device_sessions.sql").read_text(encoding="utf-8"))
+247	    conn.execute("UPDATE amc_acl.identity_key SET secret=%s WHERE singleton",(proof,))
+248	    conn.execute("INSERT INTO amc_acl.session_keys VALUES(true,%s,%s)",(hashlib.sha256(quota).hexdigest(),hashlib.sha256(generation).hexdigest()))
+249	    conn.execute("INSERT INTO amc_schema_versions VALUES (23)")
+250	
+251	
+252	def install_business_workspace(conn):
+253	    from migrations.claim_display import install as install_claim_display
+254	    from migrations.business_workspace.catalog import install_catalog
+255	    if not conn.execute("SELECT to_regclass('amc_business.versions')").fetchone()[0]:
+256	        conn.execute((HERE / "business_workspace" / "001_workspace.sql").read_text(encoding="utf-8"))
+257	    versions = conn.execute("SELECT version FROM amc_business.versions ORDER BY version").fetchall()
+258	    if versions == [(1,)]:
+259	        install_catalog(conn)
+260	        versions = [(1,), (2,)]
+261	    if versions == [(1,), (2,)]:
+262	        conn.execute((HERE / "business_workspace" / "003_objectives.sql").read_text(encoding="utf-8"))
+===== app/database.py lines 165-210 of 211
+165	            SELECT EXISTS (SELECT FROM pg_attribute WHERE attrelid='public.workforce_briefs'::regclass
+166	                            AND attname='origin' AND NOT attisdropped)
+167	               AND COALESCE(has_function_privilege(current_user,
+168	                     to_regprocedure('amc_acl.lock_c3_internal_target(text,text,text,text,text)'), 'EXECUTE'), false)
+169	        """)):
+170	            raise RuntimeError("Run the C3 task migration publisher before starting this API")
+171	        from migrations.product_guide_contract import GUIDE_FENCE
+172	        if not conn.scalar(text(GUIDE_FENCE)):
+173	            raise RuntimeError("Apply the PostgreSQL schema migrations for the product guide authority fence")
+174	        # The support desk keeps its own version table; a partial install must not start.
+175	        from migrations.support_contract import support_installed
+176	        if not support_installed(conn):
+177	            raise RuntimeError("Run the migration publisher to install the support desk")
+178	        # The commercial module keeps its own version table; a partial install must not start.
+179	        from migrations.commercial_contract import commercial_installed
+180	        if not commercial_installed(conn):
+181	            raise RuntimeError("Run the migration publisher to install the commercial module")
+182	        # The billing module keeps its own version table; a partial install must not start.
+183	        from migrations.billing_contract import billing_installed
+184	        if not billing_installed(conn):
+185	            raise RuntimeError("Run the migration publisher to install the billing module")
+186	        # The influence module keeps its own version table; a partial install must not start.
+187	        from migrations.influence_contract import influence_installed
+188	        if not influence_installed(conn):
+189	            raise RuntimeError("Run the migration publisher to install the influence module")
+190	        # The webhook receiver keeps its own version table; a partial install must not start.
+191	        from migrations.webhooks_contract import webhooks_installed
+192	        if not webhooks_installed(conn):
+193	            raise RuntimeError("Run the migration publisher to install the webhook receiver")
+194	        if not verify_identity:
+195	            return
+196	        from .access import set_context
+197	        from .security import access_key, sign_actor
+198	        access_key()
+199	        from .session_keys import verify_config
+200	        verify_config(conn)
+201	        with Session(conn) as session:
+202	            set_context(session, actor="startup")
+203	            sign_actor(session, "startup")
+204	            if not session.scalar(text("SELECT amc_acl.authenticated_actor()")):
+205	                raise RuntimeError("Identity signing configuration differs between migration publisher and API")
+206	
+207	
+208	def get_db() -> Generator[Session, None, None]:
+209	    with Session(engine) as db:
+210	        yield db
+===== app/main.py routers: 3 line(s) in app/main.py
+30	from .commercial import router as commercial_router
+96	app.include_router(commercial_router)
+97	app.include_router(billing_router)
+===== tests/test_commercial.py lines 1-118 of 350
+1	"""Commercial (module AGY-03): the acceptance signal, isolation between tenants and clients, the audit trail and the startup
+2	check. On PostgreSQL the tests run against the lab database of the migration publisher (AMC_TEST_PG=1)."""
+3	from contextlib import closing, contextmanager
+4	from decimal import Decimal
+5	import os
+6	from uuid import uuid4
+7	
+8	import psycopg
+9	import pytest
+10	from agency_fixtures import account, create
+11	from agency_fixtures import invite_member
+12	from sqlalchemy import create_engine, select, text
+13	from sqlalchemy.exc import DBAPIError
+14	from sqlalchemy.orm import Session
+15	from sqlalchemy.pool import NullPool
+16	
+17	from app.access import set_context
+18	from app.commercial import POLICY, digest_of, minor_units, shown
+19	from app.database import engine, get_db, prepare_database
+20	from app.main import app
+21	from app.models import AuditEvent
+22	from app.security import sign_actor
+23	from migrations.commercial_contract import commercial_installed
+24	
+25	PATH = "/commercial/sows"
+26	RAW_SIGNOFF = """INSERT INTO sow_signoffs (id, tenant_id, sow_id, revision, digest, signer_id, created_at)
+27	            VALUES (:id, :tenant, :sow, :revision, :digest, :signer, CURRENT_TIMESTAMP)"""
+28	RAW_REVISION = """INSERT INTO sow_revisions (id, tenant_id, sow_id, revision, price_minor, currency, scope, reason, digest, author_id, created_at)
+29	            VALUES (:id, :tenant, :sow, :revision, 9900, 'USD', 'Written outside the API', 'Raw revision', :digest, :author, CURRENT_TIMESTAMP)"""
+30	
+31	
+32	def bind_of():
+33	    """The database the API of this test arm writes to."""
+34	    if get_db in app.dependency_overrides:
+35	        with closing(app.dependency_overrides[get_db]()) as sessions:
+36	            return next(sessions).get_bind()
+37	    from app.database import engine
+38	    return engine
+39	
+40	
+41	def staff(api, base, owner, label, role):
+42	    """An account that accepted an invitation of the owner's tenant with an internal role."""
+43	    member = account(api, label)
+44	    invite_member(api, base, owner["headers"], member["headers"], email=member["email"], role=role)
+45	    return member
+46	
+47	
+48	def terms(**changes):
+49	    return {"scope": "Landing page and two variants for the spring launch", "price_amount": "12000000", "currency": "VND"} | changes
+50	
+51	
+52	def draft(**changes):
+53	    """The body that writes a statement of work with its first revision."""
+54	    return terms(client_id=None, title="Spring launch landing page", request_key=uuid4().hex) | changes
+55	
+56	
+57	def refused(response, status, word):
+58	    assert response.status_code == status, (response.status_code, response.text)
+59	    assert word in response.json()["detail"].lower(), response.json()["detail"]
+60	
+61	
+62	def test_money_and_digest_are_written_the_same_way_every_time():
+63	    """Pure functions: the price becomes minor units without a float, it is shown with two decimals, and a digest depends on
+64	    every term it is made of and on nothing else."""
+65	    assert (minor_units(Decimal("12000000")), minor_units(Decimal("0.03")), minor_units(Decimal("999.99")), shown(1200000000), shown(3), shown(0)) == (
+66	        1200000000, 3, 99999, "12000000.00", "0.03", "0.00")
+67	    document = type("Row", (), {"tenant_id": "t", "client_id": "c", "title": "Spring launch"})()
+68	    digest = digest_of(document, 2, 12000000, "VND", "Landing page")
+69	    assert len(digest) == 64 and digest == digest_of(document, 2, 12000000, "VND", "Landing page")
+70	    # The number of the revision, the price, the scope, the currency, the tenant, the client and the title each change the digest.
+71	    assert len({digest, digest_of(document, 3, 12000000, "VND", "Landing page"), digest_of(document, 2, 12000001, "VND", "Landing page"),
+72	                digest_of(document, 2, 12000000, "VND", "Landing page and a variant"), digest_of(document, 2, 12000000, "USD", "Landing page"),
+73	                digest_of(type("Row", (), {"tenant_id": "other", "client_id": "c", "title": "Spring launch"})(), 2, 12000000, "VND", "Landing page"),
+74	                digest_of(type("Row", (), {"tenant_id": "t", "client_id": "d", "title": "Spring launch"})(), 2, 12000000, "VND", "Landing page"),
+75	                digest_of(type("Row", (), {"tenant_id": "t", "client_id": "c", "title": "Summer launch"})(), 2, 12000000, "VND", "Landing page")}) == 8
+76	
+77	
+78	def test_a_price_or_scope_change_forces_a_new_signoff_of_the_current_revision(api, agency):
+79	    """The acceptance signal of AGY-03: a change of price or scope makes a new revision, and the sign-off must name the
+80	    revision that is current."""
+81	    owner, base, ((alice, a), (_, _)) = agency
+82	    path, client_a = base + PATH, next(iter(a["clients"]))
+83	    # 1. A staff member writes a statement of work for one client; its first revision is revision 1, and it is not in force.
+84	    body = draft(client_id=client_a)
+85	    created = api.post(path, headers=owner["headers"], json=body)
+86	    assert created.status_code == 201, created.text
+87	    sow, url = created.json(), base + PATH
+88	    first = sow["revisions"][0]
+89	    assert (sow["current_revision"], sow["effective"], sow["client_id"], sow["author_id"], sow["policy"]) == (1, False, client_a, owner["id"], POLICY)
+90	    assert (first["revision"], first["state"], first["valid"], first["price_amount"], first["currency"], first["signed_by"], first["reason"]) == (
+91	        1, "current", False, "12000000.00", "VND", None, None)
+92	    assert first["digest"] == digest_of(type("Row", (), {"tenant_id": owner["tenant"], "client_id": client_a, "title": body["title"]})(), 1, minor_units(Decimal(body["price_amount"])), body["currency"], body["scope"])
+93	    # The same request sent again gives the same statement of work; the same key with other terms is a conflict.
+94	    again = api.post(path, headers=owner["headers"], json=body)
+95	    assert again.status_code == 201 and again.json()["id"] == sow["id"]
+96	    refused(api.post(path, headers=owner["headers"], json=body | {"price_amount": "13000000"}), 409, "request key")
+97	    # 2. The client contact signs the revision they read, by its number and its digest: the statement of work is in force.
+98	    signed = api.post(url + "/" + sow["id"] + "/signoffs", headers=alice["headers"], json={"revision": 1, "digest": first["digest"]})
+99	    assert signed.status_code == 201, signed.text
+100	    assert (signed.json()["effective"], signed.json()["revisions"][0]["signed_by"], signed.json()["revisions"][0]["valid"]) == (True, alice["id"], True)
+101	    # 3. The price changes: revision 2 is current, the sign-off of revision 1 is superseded, nothing is in force.
+102	    repriced = api.post(url + "/" + sow["id"] + "/revisions", headers=owner["headers"],
+103	                        json=terms(base_revision=1, price_amount="13500000", reason="The client asked for a third variant"))
+104	    assert repriced.status_code == 201, repriced.text
+105	    changed = repriced.json()
+106	    assert (changed["current_revision"], changed["effective"], [row["state"] for row in changed["revisions"]]) == (2, False, ["superseded", "current"])
+107	    assert (changed["revisions"][0]["signed_by"], changed["revisions"][0]["valid"], changed["revisions"][1]["signed_by"], changed["revisions"][1]["reason"]) == (
+108	        alice["id"], False, None, "The client asked for a third variant")
+109	    assert [row["price_amount"] for row in changed["revisions"]] == ["12000000.00", "13500000.00"]
+110	    # 4. A sign-off of the old number, or with the digest of the revision the contact read before the change, is refused.
+111	    url = url + "/" + sow["id"]
+112	    for stale in ({"revision": 1, "digest": first["digest"]}, {"revision": 2, "digest": first["digest"]}):
+113	        refused(api.post(url + "/signoffs", headers=alice["headers"], json=stale), 409, "revision")
+114	    read = api.get(url, headers=alice["headers"]).json()
+115	    assert read["effective"] is False and read["revisions"][1]["digest"] != first["digest"]
+116	    second = api.post(url + "/signoffs", headers=alice["headers"], json={"revision": 2, "digest": read["revisions"][1]["digest"]})
+117	    assert second.status_code == 201 and second.json()["effective"] is True
+118	    # 5. The scope changes: revision 3 is current and the statement of work is out of force again until it is signed.
+===== test_commercial.py: 6 line(s)
+23	from migrations.commercial_contract import commercial_installed
+335	            assert commercial_installed(owner)
+336	            for statement in ("DROP TABLE amc_acl.commercial_versions", "UPDATE amc_acl.commercial_versions SET version = 2",
+337	                              "INSERT INTO amc_acl.commercial_versions VALUES (2)"):
+341	                assert not commercial_installed(owner)
+346	                assert commercial_installed(owner)
+===== test_webhooks.py: 4 line(s)
+345	    from migrations.webhooks_contract import webhooks_installed
+351	            assert webhooks_installed(owner)
+356	                assert not webhooks_installed(owner)
+361	                assert webhooks_installed(owner)
+===== tests/test_body_identifier_inventory.py lines 1-70 of 316
+1	"""Row 3 of the negative test matrix is defined by an inventory: every mutating route whose request body carries identifier fields.
+2	
+3	A field counts when its name ends with `id` or `_ids`, or when its type says identifier whatever its name (a 36-character reference,
+4	or the `Id` pattern); nested body models are walked. Routes and their identifier fields are pinned here, so a new one cannot appear
+5	unnoticed: a new entry needs a sweep or a written reason, a removed one needs an update of this table.
+6	"""
+7	
+8	import types
+9	import typing
+10	
+11	import fastapi.routing
+12	from fastapi.routing import APIRoute, Mount
+13	from pydantic import BaseModel
+14	
+15	from app.main import app
+16	
+17	ID_PATTERN = r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"
+18	PINNED = {
+19	    "POST /api/me/workspaces": (
+20	        "request_id",
+21	    ),
+22	    "POST /api/tenants/{tenant_id}/actions": (
+23	        "campaign_id",
+24	    ),
+25	    "POST /api/tenants/{tenant_id}/brands": (
+26	        "client_id",
+27	    ),
+28	    "POST /api/tenants/{tenant_id}/campaigns": (
+29	        "brand_id",
+30	    ),
+31	    "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/business-desk/grants": (
+32	        "key",
+33	        "subject",
+34	    ),
+35	    "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/business-desk/{role}/decisions": (
+36	        "appointment_id",
+37	        "assignee_id",
+38	        "entity_id",
+39	        "plan_id",
+40	        "request_id",
+41	        "rfq_id",
+42	    ),
+43	    "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/engine/plans": (
+44	        "intake_fields.id",
+45	        "manifest_ids",
+46	    ),
+47	    "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/sandbox/commands": (
+48	        "action_id",
+49	        "actor_key",
+50	        "appointment_id",
+51	        "assignee_id",
+52	        "deliverable_id",
+53	        "details.schema_id",
+54	        "lines.allocation_id",
+55	        "package_id",
+56	        "plan_id",
+57	        "product_id",
+58	        "proposal_id",
+59	        "request_id",
+60	        "review_id",
+61	        "rfq_id",
+62	        "session_id",
+63	    ),
+64	    "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/sandbox/dispatch": (
+65	        "action_id",
+66	        "plan_id",
+67	        "request_id",
+68	    ),
+69	    "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/business-workspace/briefs": (
+70	        "selections",
+===== PINNED entries of the inventory: 1 line(s) in tests/test_body_identifier_inventory.py
+138	    "POST /api/tenants/{tenant_id}/commercial/sows": (
+===== tests/conftest.py (29 lines)
+1	import pytest
+2	from fastapi.testclient import TestClient
+3	from sqlalchemy import create_engine, event
+4	from sqlalchemy.orm import Session
+5	from sqlalchemy.pool import StaticPool
+6	from app.database import Base, get_db
+7	from app.main import app
+8	
+9	
+10	pytest_plugins = ["agency_fixtures"]
+11	
+12	
+13	@pytest.fixture()
+14	def client():
+15	    engine = create_engine("sqlite+pysqlite:///:memory:", connect_args={"check_same_thread": False}, poolclass=StaticPool)
+16	    @event.listens_for(engine, "connect")
+17	    def _fk(dbapi_conn, _):
+18	        dbapi_conn.execute("PRAGMA foreign_keys=ON")
+19	    Base.metadata.create_all(engine)
+20	    def override_db():
+21	        with Session(engine) as session:
+22	            yield session
+23	    app.dependency_overrides[get_db] = override_db
+24	    with TestClient(app) as c:
+25	        yield c
+26	    app.dependency_overrides.clear()
+27	    Base.metadata.drop_all(engine)
+28	    engine.dispose()
+29	

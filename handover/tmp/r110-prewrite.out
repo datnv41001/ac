@@ -1,0 +1,11 @@
+lock item: AD-60 | started: 2026-12-15T09:42:08 | token lines: 1 | copy lines: 3
+masked copy holds the same item and start: True | lock token line is in the run-begin record: True
+lock mtime: 09:42:08 | now: 10:30:55
+HEAD: 4161326 == expected: True | branch: main
+backup HEAD.txt starts with the HEAD of the tree before this run: True
+dirty files: 0 | tally lines: 27 == 27 | folded: 27 == 27
+commits since the previous records: 2 | first: 3831068 | sheet files: 1 | files of the item commit: 2
+sheet commit subject starts 'AD-60 run 110 sheet': True
+mode done: default suite log as expected: True | journeys green after the red run: True | ruff: True
+reader's report names the wrapped lines of the ledger: True | 513
+PRE-WRITE OK: True

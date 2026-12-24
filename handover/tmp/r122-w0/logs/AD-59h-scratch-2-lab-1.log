@@ -1,0 +1,11 @@
+tree 52416d8+item uncommitted=12 | AD-59 part three, targeted tests on the SCRATCH copy of the lab database (env sourced, AMC_TEST_PG=1), started 14:00:00 on 2026-12-17
+....F................................................................... [ 88%]
+.........                                                                [100%]
+================================== FAILURES ===================================
+__ test_only_staff_of_this_tenant_read_change_cancel_or_grant_work[postgres] __
+tests\test_billing.py:380: in test_only_staff_of_this_tenant_read_change_cancel_or_grant_work
+    set_context(db, actor=alice["id"], tenant=owner["tenant"])
+                                              ^^^^^^^^^^^^^^^
+E   TypeError: string indices must be integers, not 'str'
+1 failed, 80 passed in 119.83s (0:01:59)
+pytest exit=1

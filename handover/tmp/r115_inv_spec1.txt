@@ -1,0 +1,15 @@
+@@ C:/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/main/docs/AMC-AUTO-DEV-LEDGER.md
+^## 
+^\| (AD-59|AD-61|AD-35) 
+AD-08
+SAA-05
+billing
+thanh toán
+hóa đơn
+thuế
+browser_billing
+Giai đoạn
+AD-60
+Kiểm thử
+Sàn test
+M3

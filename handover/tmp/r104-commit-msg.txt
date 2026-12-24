@@ -1,0 +1,7 @@
+AD-54b (lượt 104): đóng AD-54 ở mức L3 trong lab bằng kiểm chứng — ghi sổ
+
+Chỉ ghi sổ: mã không đổi kể từ 6dac3ab nên bộ mặc định không chạy lại (sàn giữ 1234/759/475/43, đo ở lượt 103).
+Đối chiếu trường 10 của phiếu bằng lệnh: 15/15 kiểm đạt. Chạy lại tests/test_review_lifecycle.py trên cây sạch 2b99a1a: SQLite 7 đạt, 10 bỏ qua; PostgreSQL lab 17 đạt.
+Phiếu 15 trường của AD-54 (sáu trường bổ sung lúc đóng) chuyển từ mục 8 sang lưu trữ phần E kèm «Kết quả» và «Thách thức dành cho người phản biện»; dòng mục 7 sang DONE; dòng rủi ro mục 11 ghi đã đóng.
+Lưu trữ: dòng nhật ký, một quyết định, hai dòng số đo. Bài học 152.
+Sổ đọc trọn bởi một tác tử chỉ đọc (526 dòng bọc). Bộ đếm: 104 lượt có khóa, 102 có tiến triển, 2 thất bại, 27 không có khóa.

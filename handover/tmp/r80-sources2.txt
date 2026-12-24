@@ -1,0 +1,93 @@
+===== WORK BREAKDOWN: AGY-03: 6 lines in docs/AMC-WORK-BREAKDOWN.md (137 lines)
+11	| WF-01 Lead-to-Client | lead/form/API | qualify → discovery → proposal/SOW → commercial signoff → onboarding | SOW đúng client. Hai form cùng lead và sửa giá sau signoff. |
+15	| WF-05 Product Launch/GTM | launch brief | customer/problem → proposition → campaign → content → asset → tracking → review | Battlecard ra mắt. Đổi đơn vị báo giá đối thủ buộc chuẩn hóa lại. |
+25	| WF-15 PR/Influencer/Events | communications brief | research → shortlist → outreach draft → brief/contract checklist → logistics → measurement | Brief sự kiện/KOL. Phát ngôn từ một mẫu giữ đúng phạm vi. |
+31	| WF-21 Client Feedback & Change | edit request | record → SOW/scope check → impact and price/time → change approval → tasks → deliver | Phiếu sửa theo revision. Feedback khách A không đổi bản khách B. |
+53	| AGY-03 | Commercial | WF-01 | Đặc tả | Thay đổi giá hoặc phạm vi SOW. Yêu cầu signoff đúng revision. |
+106	| ai-commercial-proposal-specialist | Khối khách hàng và kinh doanh | Soạn SOW và điều kiện → người có thẩm quyền ký. |
+===== PRODUCT SPEC: AGY-03: 11 lines in docs/PRODUCT_SPEC_V1.md (442 lines)
+14	3. Kinh doanh **B2B SaaS multi-tenant**; có thể có Private Deployment/Enterprise và white-label sau đánh giá hợp đồng.
+38	| Agency Owner/Managing Director | quản lý nhiều khách, dịch vụ, chi phí, đội Marketing | Company Dashboard, Accounts, Projects, SOW, Finance |
+97	| AGY-03 | Commercial | proposal, service catalog, báo giá, SOW, order, hợp đồng, phụ lục, điều chỉnh phạm vi, client signoff |
+139	| AIO-07 | Human-in-the-loop | thông báo, approval queue, diff, preview, vai trò, SOW/side-effect gates |
+154	| WF-01 Lead-to-Client | lead/form/API | qualify -> discovery -> proposal/SOW -> commercial signoff -> onboarding | hợp đồng giá/điều khoản do người duyệt, chống trùng lead |
+164	| WF-11 SEO/GEO | website access | crawl authorized -> technical/content audit -> recommendations -> change proposal -> approved commit/CMS update | không tự đăng hàng loạt nội dung kém giá trị |
+174	| WF-21 Client Feedback & Change | edit request | record -> SOW/scope check -> impact and price/time -> change approval -> tasks -> deliver | không làm tăng phạm vi không kiểm soát |
+247	`/app/home` Dashboard; `/app/ai-director` Company chat; `/app/company` company builder; `/app/departments`; `/app/agents`; `/app/agent-skills`; `/app/clients`; `/app/brands`; `/app/brand-kit`; `/app/services`; `/app/proposals`; `/app/contracts`; `/app/projects`; `/app/tasks`; `/app/calendar`; `/app/campaigns`; `/app/research`; `/app/strategy`; `/app/content-studio`; `/app/creative-studio`; `/app/assets`; `/app/social`; `/app/ads`; `/app/seo`; `/app/website-cro`; `/app/crm`; `/app/lifecycle`; `/app/pr-influencer`; `/app/analytics`; `/app/reports`; `/app/approvals`; `/app/knowledge`; `/app/connections`; `/app/budgets`; `/app/usage`; `/app/billing`; `/app/team`; `/app/audit`; `/app/settings`.
+257	## 9. Thiết kế API & events — khung hợp đồng (không phải API đã hiện thực)
+329	**Functional traceability:** tất cả module SAA/AGY/MKT/AIO và WF-01..WF-24 có PRD ID, UI map, API contract, integration acceptance, testcase, owner, proof, release status `not_started/in_progress/in_review/verified`; mọi hạng mục trong phạm vi V1.0 phải đạt `verified` trước GA hoặc được xử lý bằng quyết định thay đổi phạm vi công khai (không lặng lẽ ẩn lỗi).
+370	| P01 | 37 hợp đồng vai trò | [Catalog](../catalog/agent_roles.json); mỗi vai trò cần receipt và nghiệm thu riêng. |
+===== IMPLEMENTATION STATUS: AGY-03: 2 lines in docs/IMPLEMENTATION_STATUS.md (186 lines)
+3	**Thương mại (AGY-03) · sandbox, vòng tự động nội bộ ngày 13/12/2026; mục `AD-07` đóng ở mức L3 trong lab.** Một bản phạm vi công việc (SOW) có các bản đánh số: đổi giá hoặc phạm vi tạo ra bản mới; người liên hệ của khách ký bằng số bản và digest của bản đó, và chỉ ký được bản hiện tại, nên khi có thay đổi thì chữ ký của bản cũ hết hiệu lực. Đã có dữ liệu (3 bảng, 7 chính sách dòng), API (5 thao tác) và trang trong workspace (nhân viên lập hợp đồng và lập bản mới; người liên hệ của khách đọc bản hiện tại và ký; hành trình Chromium ở 1440 px, 820 px và 390 px, sáng và tối, bằng bàn phím). Bằng chứng ở mức L3 trong lab (tích hợp đã xác minh trong lab, chưa nghiệm thu nghiệp vụ): phép thử đi hết tín hiệu nghiệm thu «Thay đổi giá hoặc phạm vi SOW. Yêu cầu signoff đúng revision» và phép thử âm liên tenant, liên khách đạt trên SQLite và trên PostgreSQL lab trong máy phát triển; một sự kiện audit cho mỗi thao tác ghi của nhân viên, không có cho thao tác ký của người liên hệ của khách (có phép thử, đỏ khi tắt ghi audit); hành trình Chromium ở 1440 px, 820 px và 390 px, sáng và tối, bằng bàn phím: nhân viên lập hợp đồng và lập bản mới, người liên hệ của khách không ký được bản cũ sau khi agency đổi giá, ký bản hiện tại, hợp đồng có hiệu lực. Chưa chạy trên CI. Phần chưa làm, cần hạng mục riêng: proposal, service catalog, báo giá, order, hợp đồng, phụ lục, hóa đơn, thuế, chữ ký số, thông báo khi có bản mới. Chờ chủ dự án: ai là người có thẩm quyền ký phía agency; một SOW cần những trường nào để có giá trị pháp lý; thuế và tiền tệ. [API](../app/commercial.py) · [Phép thử API](../tests/test_commercial.py) · [Hành trình duyệt](../tests/browser_commercial.py)
+89	| AGY-03 | Đặc tả | SOW, hợp đồng, thay đổi giá/phạm vi dịch vụ agency và ký thương mại còn mở. [Đặc tả][prd] |
+===== TRACEABILITY: AGY-03: 1 lines in docs/PR9-TRACEABILITY.md (167 lines)
+40	| AGY-03 | Commercial | in_progress | [API](../app/commercial.py) · [phép thử API](../tests/test_commercial.py) · [hành trình duyệt](../tests/browser_commercial.py); chạy cục bộ trên `main` nội bộ ngày 13/12/2026, chưa có URL CI | SOW có các bản đánh số, ký đúng bản hiện tại: đã có dữ liệu, API và giao diện trong sandbox (trang SOW cho nhân viên và cho người liên hệ của khách, hành trình Chromium ở 1440 px, 820 px và 390 px, sáng và tối, bằng bàn phím); mục `AD-07` đóng ngày 13/12/2026 ở mức L3 trong lab; proposal, báo giá, hợp đồng, hóa đơn còn mở; chưa nghiệm thu | mở |
+===== MASTER INSTRUCTIONS: AGY-03 and commercial: 2 lines in docs/AMC-MASTER-INSTRUCTIONS.md (242 lines)
+124	| Vận hành phòng marketing và agency: tiếp nhận, brief, kế hoạch, campaign, nhiệm vụ, phân công, timeline, SLA, duyệt, nguồn lực, ngân sách, hợp đồng, deliverable, báo cáo khách, chất lượng | AGY-04, AGY-05, AGY-06, AGY-07, AGY-08; WF-06, WF-21, WF-23 |
+126	| Tài chính và thương mại: gói, subscription, billing, usage, quota, credit, chi phí AI theo agent và nhiệm vụ, chi phí hạ tầng, báo giá, unit economics | SAA-05, SAA-06; AGY-03, AGY-07; AIO-04, AIO-12; WF-24 |
+===== WORK ORDER: AGY-03: 0 lines in docs/AMC-WORK-ORDER.md (102 lines)
+===== ROADMAP: AGY-03: 0 lines in docs/AMC-ROADMAP.md (147 lines)
+===== app/marketing_catalog.py: 216 lines; docstring and routes
+1	"""Human-facing catalog over C1 append-only revisions, authority events and command receipts."""
+2	
+3	import re
+4	from decimal import Decimal
+5	from typing import Annotated, Literal
+6	
+7	from fastapi import APIRouter, Depends, Query
+8	from pydantic import Field
+9	from sqlalchemy import func, or_
+10	
+11	from .business_knowledge import reader, writer
+12	from .catalog_identity import MASTERS, master_subject
+13	from .company_objectives import check_company_reference, current_state, latest_decision
+14	from .commercial_scope import CONDITION_LABELS, CONDITION_BY_LABEL, TERRITORIES
+23	router = APIRouter(prefix="/api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/catalog", tags=["marketing catalog"])
+27	class CatalogSave(Command):
+63	@router.post("/items", status_code=201)
+116	@router.get("/items")
+148	@router.get("/items/{revision_id}")
+205	@router.get("/dictionary")
+210	@router.get("/commands/{key}")
+===== app/models.py: classes (11): User, IdentityChallenge, Tenant, Membership, Client, Brand, Campaign, WorkTask, Deliverable, ActionRequest, AuditEvent
+===== app/models.py: the client and membership classes (first lines)
+59	class Client(Base):
+60	    __tablename__ = "clients"
+61	    __table_args__ = (
+62	        UniqueConstraint("tenant_id", "id", name="uq_clients_tenant_id"),
+63	    )
+64	    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+65	    tenant_id: Mapped[str] = mapped_column(ForeignKey("tenants.id"), index=True)
+66	    name: Mapped[str] = mapped_column(String(160))
+67	    sector: Mapped[str] = mapped_column(String(160), default="")
+68	
+69	
+70	class Brand(Base):
+71	    __tablename__ = "brands"
+72	    __table_args__ = (
+73	        UniqueConstraint("tenant_id","client_id","id"),
+74	        UniqueConstraint("tenant_id", "id", name="uq_brands_tenant_id"),
+75	        ForeignKeyConstraint(["tenant_id", "client_id"], ["clients.tenant_id", "clients.id"]),
+76	    )
+77	    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+78	    tenant_id: Mapped[str] = mapped_column(ForeignKey("tenants.id"), index=True)
+79	    client_id: Mapped[str] = mapped_column(ForeignKey("clients.id"), index=True)
+80	    name: Mapped[str] = mapped_column(String(160))
+81	    brand_guidelines: Mapped[str] = mapped_column(Text, default="")
+82	    product_truth: Mapped[str] = mapped_column(Text, default="")
+83	
+84	
+85	class Campaign(Base):
+86	    __tablename__ = "campaigns"
+87	    __table_args__ = (
+88	        UniqueConstraint("tenant_id","brand_id","id"),
+89	        UniqueConstraint("tenant_id", "id", name="uq_campaigns_tenant_id"),
+90	        ForeignKeyConstraint(["tenant_id", "brand_id"], ["brands.tenant_id", "brands.id"]),
+91	    )
+92	    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+93	    tenant_id: Mapped[str] = mapped_column(ForeignKey("tenants.id"), index=True)
+94	    brand_id: Mapped[str] = mapped_column(ForeignKey("brands.id"), index=True)
+95	    name: Mapped[str] = mapped_column(String(160))
+96	    brief: Mapped[str] = mapped_column(Text)
+97	    objective: Mapped[str] = mapped_column(Text)
+98	    status: Mapped[str] = mapped_column(String(30), default="draft")

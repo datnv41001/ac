@@ -1,0 +1,1 @@
+Mã của bộ nhận webhook AD-56 (6818319): điểm nhận có bí mật ký hiện một lần, bộ nhận xác minh chữ ký và ghi mỗi sự kiện đúng một lần với một hiệu ứng, sổ ghi có khóa duy nhất theo sự kiện; 5 hàm phép thử đạt trên SQLite và PostgreSQL lab, bộ mặc định 715 đạt, 426 bỏ qua

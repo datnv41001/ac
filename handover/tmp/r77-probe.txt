@@ -1,0 +1,148 @@
+##### migrations/017_verified_identity.sql:21
+  21 |    CREATE FUNCTION amc_acl.authenticated_actor() RETURNS boolean
+  22 |    LANGUAGE sql STABLE SECURITY DEFINER SET search_path=pg_catalog
+  23 |    BEGIN ATOMIC
+  24 |      SELECT coalesce(current_setting('amc.identity_proof',true)=encode(%I.hmac(
+  25 |        convert_to(current_setting('amc.user_id',true)||':'||txid_current()::text,'UTF8'),
+  26 |        secret,'sha256'::text),'hex'),false)
+  27 |      FROM amc_acl.identity_key WHERE singleton;
+  28 |    END
+  29 |  $definition$,crypto_schema);
+  30 | END $install$;
+  31 | REVOKE ALL ON FUNCTION amc_acl.authenticated_actor() FROM PUBLIC;
+  32 | GRANT EXECUTE ON FUNCTION amc_acl.authenticated_actor() TO amc_runtime;
+  33 | 
+  34 | ALTER TABLE users ADD COLUMN verified_at timestamptz;
+  35 | REVOKE INSERT ON users FROM amc_runtime;
+  36 | GRANT INSERT(id,email,password_hash,created_at) ON users TO amc_runtime;
+  37 | CREATE POLICY signed_registration ON users AS RESTRICTIVE FOR INSERT TO amc_runtime
+##### migrations/017_verified_identity.sql:31
+  31 | REVOKE ALL ON FUNCTION amc_acl.authenticated_actor() FROM PUBLIC;
+  32 | GRANT EXECUTE ON FUNCTION amc_acl.authenticated_actor() TO amc_runtime;
+  33 | 
+  34 | ALTER TABLE users ADD COLUMN verified_at timestamptz;
+  35 | REVOKE INSERT ON users FROM amc_runtime;
+  36 | GRANT INSERT(id,email,password_hash,created_at) ON users TO amc_runtime;
+  37 | CREATE POLICY signed_registration ON users AS RESTRICTIVE FOR INSERT TO amc_runtime
+  38 |  WITH CHECK (amc_acl.authenticated_actor());
+  39 | 
+  40 | CREATE TABLE identity_challenges (
+  41 |  user_id varchar(36) PRIMARY KEY REFERENCES users(id),
+  42 |  digest varchar(64) NOT NULL CHECK(length(digest)=64),
+  43 |  expires_at timestamptz NOT NULL,
+  44 |  workspace_id varchar(36) UNIQUE, organization_name varchar(150), mode varchar(12),
+  45 |  CHECK ((workspace_id IS NULL AND organization_name IS NULL AND mode IS NULL)
+  46 |      OR (workspace_id IS NOT NULL AND organization_name IS NOT NULL AND mode IS NOT NULL AND mode IN ('agency','inhouse')))
+  47 | );
+##### migrations/017_verified_identity.sql:32
+  32 | GRANT EXECUTE ON FUNCTION amc_acl.authenticated_actor() TO amc_runtime;
+  33 | 
+  34 | ALTER TABLE users ADD COLUMN verified_at timestamptz;
+  35 | REVOKE INSERT ON users FROM amc_runtime;
+  36 | GRANT INSERT(id,email,password_hash,created_at) ON users TO amc_runtime;
+  37 | CREATE POLICY signed_registration ON users AS RESTRICTIVE FOR INSERT TO amc_runtime
+  38 |  WITH CHECK (amc_acl.authenticated_actor());
+  39 | 
+  40 | CREATE TABLE identity_challenges (
+  41 |  user_id varchar(36) PRIMARY KEY REFERENCES users(id),
+  42 |  digest varchar(64) NOT NULL CHECK(length(digest)=64),
+  43 |  expires_at timestamptz NOT NULL,
+  44 |  workspace_id varchar(36) UNIQUE, organization_name varchar(150), mode varchar(12),
+  45 |  CHECK ((workspace_id IS NULL AND organization_name IS NULL AND mode IS NULL)
+  46 |      OR (workspace_id IS NOT NULL AND organization_name IS NOT NULL AND mode IS NOT NULL AND mode IN ('agency','inhouse')))
+  47 | );
+  48 | ALTER TABLE identity_challenges ENABLE ROW LEVEL SECURITY;
+##### migrations/002_client_isolation.sql:24
+  24 | CREATE FUNCTION amc_acl.member_role(t text) RETURNS text
+  25 | LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog AS $$
+  26 |     SELECT m.role FROM public.memberships m
+  27 |     WHERE m.tenant_id=t AND t=current_setting('amc.tenant_id',true)
+  28 |       AND m.user_id=current_setting('amc.user_id',true)
+  29 | $$;
+  30 | CREATE FUNCTION amc_acl.client_scope(t text) RETURNS text
+  31 | LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog AS $$
+  32 |     SELECT m.client_id FROM public.memberships m
+  33 |     WHERE m.tenant_id=t AND t=current_setting('amc.tenant_id',true)
+  34 |       AND m.role='client_viewer' AND m.user_id=current_setting('amc.user_id',true)
+  35 | $$;
+  36 | -- New tenant + first owner are inseparable. An existing tenant ID fails the PK.
+  37 | CREATE FUNCTION amc_acl.create_workspace(t text, org text, org_mode text) RETURNS void
+  38 | LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog AS $$
+  39 | DECLARE actor text := nullif(current_setting('amc.user_id',true),'');
+  40 | BEGIN
+##### migrations/002_client_isolation.sql:30
+  30 | CREATE FUNCTION amc_acl.client_scope(t text) RETURNS text
+  31 | LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog AS $$
+  32 |     SELECT m.client_id FROM public.memberships m
+  33 |     WHERE m.tenant_id=t AND t=current_setting('amc.tenant_id',true)
+  34 |       AND m.role='client_viewer' AND m.user_id=current_setting('amc.user_id',true)
+  35 | $$;
+  36 | -- New tenant + first owner are inseparable. An existing tenant ID fails the PK.
+  37 | CREATE FUNCTION amc_acl.create_workspace(t text, org text, org_mode text) RETURNS void
+  38 | LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog AS $$
+  39 | DECLARE actor text := nullif(current_setting('amc.user_id',true),'');
+  40 | BEGIN
+  41 |     IF actor IS NULL OR t IS DISTINCT FROM current_setting('amc.tenant_id',true)
+  42 |        OR org_mode NOT IN ('inhouse','agency') THEN
+  43 |         RAISE EXCEPTION 'Invalid workspace context' USING ERRCODE='42501';
+  44 |     END IF;
+  45 |     INSERT INTO public.tenants(id,name,mode,created_at) VALUES(t,org,org_mode,now());
+  46 |     INSERT INTO public.memberships(tenant_id,user_id,role) VALUES(t,actor,'owner');
+##### app/security.py 1-57
+   1 | import os
+   2 | import hmac
+   3 | import jwt
+   4 | from argon2 import PasswordHasher
+   5 | from argon2.exceptions import VerifyMismatchError, VerificationError
+   6 | from fastapi import Depends, HTTPException
+   7 | from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+   8 | from sqlalchemy import text
+   9 | from sqlalchemy.orm import Session
+  10 | from .access import set_context
+  11 | from .database import APP_ENV, DATABASE_URL, get_db
+  12 | from .models import Membership, User
+  13 | from .session_state import access_claims, verify_access
+  14 | from .session_keys import key
+  15 | from sqlalchemy.exc import SQLAlchemyError
+  16 | 
+  17 | SECRET = os.getenv("JWT_SECRET", "LOCAL_ONLY_INSECURE_DEVELOPMENT_SECRET")
+  18 | ISSUER = os.getenv("JWT_ISSUER", "amc-local")
+  19 | 
+  20 | 
+  21 | def access_key():
+  22 |     # Workers import domain helpers but never issue or accept end-user access.
+  23 |     if (APP_ENV == "production" or DATABASE_URL.startswith("postgresql")) and (
+  24 |         len(SECRET) < 32 or SECRET == "LOCAL_ONLY_INSECURE_DEVELOPMENT_SECRET" or SECRET.startswith("REPLACE-")
+  25 |     ):
+  26 |         raise RuntimeError("A unique strong JWT_SECRET is required with PostgreSQL or in production.")
+  27 |     return SECRET
+  28 | 
+  29 | hasher = PasswordHasher()
+  30 | # A nonexistent account follows the same password verification work as a wrong password.
+  31 | DUMMY_HASH = hasher.hash("dummy-password-timing-input")
+  32 | security = HTTPBearer(auto_error=False)
+  33 | 
+  34 | 
+  35 | def hash_password(password: str) -> str:
+  36 |     return hasher.hash(password)
+  37 | 
+  38 | 
+  39 | def check_password(password: str, encoded: str) -> bool:
+  40 |     if encoded == "!amc-worker":
+  41 |         return False
+  42 |     try:
+  43 |         return hasher.verify(encoded, password)
+  44 |     except (VerifyMismatchError, VerificationError):
+  45 |         return False
+  46 | 
+  47 | 
+  48 | def make_token(device) -> str:
+  49 |     return jwt.encode(access_claims(device, ISSUER), access_key(), algorithm="HS256")
+  50 | 
+  51 | 
+  52 | def sign_actor(db, uid):
+  53 |     if db.get_bind().dialect.name == "postgresql":
+  54 |         tx = db.scalar(text("SELECT txid_current()"))
+  55 |         proof = hmac.new(key("AMC_DB_PROOF_KEY"), f"{uid}:{tx}".encode(), "sha256").hexdigest()
+  56 |         db.execute(text("SELECT set_config('amc.identity_proof',:proof,true)"), {"proof":proof})
+  57 | 

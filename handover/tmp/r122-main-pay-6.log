@@ -1,0 +1,28 @@
+..s.s.s.s.s.s.s.s.s.s.s.ssss.s.sFss                                      [100%]
+================================== FAILURES ===================================
+E   AssertionError: assert ['draft', 'open'] == ['open', 'draft']
+      
+      At index 0 diff: 'draft' != 'open'
+      Use -v to get more diff
+C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r122-clone\tests\test_billing_payments.py:776: AssertionError: assert ['draft', 'open'] == ['open', 'draft']
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_billing_payments.py:158: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:176: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:196: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:220: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:243: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:279: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:304: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:329: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:356: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:390: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:415: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:465: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:536: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:592: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:648: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:685: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:707: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:756: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:783: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+1 failed, 15 passed, 19 skipped in 12.59s

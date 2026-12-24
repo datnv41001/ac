@@ -1,0 +1,194 @@
+lines real 43 | rehearsal 43
+##### line 5: real 1920 chars | rehearsal 1920 chars | same 0.991 | head | Hạng mục đang làm | `AD-59` đang làm (IN_PROGRESS): phần m
+  replace:
+    REHEARSAL [phần B), phần ba có mã ở ⟦`49a17b3`⟧ từ lượt 15:23 ngày 17/12/2026 (migration `004_payments.sql`]
+    REAL      [phần B), phần ba có mã ở ⟦`6af39f8`⟧ từ lượt 15:23 ngày 17/12/2026 (migration `004_payments.sql`]
+  replace:
+    REHEARSAL [ba có mã ở `6af39f8` từ lượt ⟦14:49⟧ ngày 17/12/2026 (migration `004_payments.sql` nâng dòng thanh]
+    REAL      [ba có mã ở `6af39f8` từ lượt ⟦15:23⟧ ngày 17/12/2026 (migration `004_payments.sql` nâng dòng thanh]
+  replace:
+    REHEARSAL [8, trường 9, trường 11 ở lượt ⟦14:48⟧ ngày 17/12/2026 (phần ba; commit phiếu `11e098e`).]
+    REAL      [8, trường 9, trường 11 ở lượt ⟦15:22⟧ ngày 17/12/2026 (phần ba; commit phiếu `11e098e`).]
+  replace:
+    REHEARSAL [15:22 ngày 17/12/2026 (phần ba; commit phiếu ⟦`46300dc`).⟧ Việc kế: lượt 123 vẽ trang phần]
+    REAL      [15:22 ngày 17/12/2026 (phần ba; commit phiếu ⟦`11e098e`).⟧ Việc kế: lượt 123 vẽ trang phần]
+##### line 6: real 10466 chars | rehearsal 10466 chars | same 0.999 | head | Việc kế | Theo thứ tự bảng mục 7: `AD-07` đóng ở mức L3 tr
+  replace:
+    REHEARSAL [16/12/2026, bổ sung phần ba ở lượt ⟦14:48⟧ ngày 17/12/2026; hành trình nghiệm thu cố]
+    REAL      [16/12/2026, bổ sung phần ba ở lượt ⟦15:22⟧ ngày 17/12/2026; hành trình nghiệm thu cố]
+  replace:
+    REHEARSAL [nhắc nợ; phần ba có mã ở ⟦`49a17b3`⟧ từ lượt 15:23 ngày 17/12/2026: migration `004_payments.sql`]
+    REAL      [nhắc nợ; phần ba có mã ở ⟦`6af39f8`⟧ từ lượt 15:23 ngày 17/12/2026: migration `004_payments.sql`]
+  replace:
+    REHEARSAL [ba có mã ở `6af39f8` từ lượt ⟦14:49⟧ ngày 17/12/2026: migration `004_payments.sql` `[1, 2, 3,]
+    REAL      [ba có mã ở `6af39f8` từ lượt ⟦15:23⟧ ngày 17/12/2026: migration `004_payments.sql` `[1, 2, 3,]
+##### line 7: real 7137 chars | rehearsal 7137 chars | same 0.997 | head | Lượt trước | Lượt định kỳ 2026-12-17, 15:20 đến 15:23: `AD
+  replace:
+    REHEARSAL [Lượt trước | Lượt định kỳ 2026-12-17, ⟦14:46⟧ đến 15:23: `AD-59` (IN_PROGRESS), không gọi mô]
+    REAL      [Lượt trước | Lượt định kỳ 2026-12-17, ⟦15:20⟧ đến 15:23: `AD-59` (IN_PROGRESS), không gọi mô]
+  replace:
+    REHEARSAL [| Lượt định kỳ 2026-12-17, 15:20 đến ⟦14:49:⟧ `AD-59` (IN_PROGRESS), không gọi mô hình. Mã]
+    REAL      [| Lượt định kỳ 2026-12-17, 15:20 đến ⟦15:23:⟧ `AD-59` (IN_PROGRESS), không gọi mô hình. Mã]
+  replace:
+    REHEARSAL [mô hình. Mã phần ba của AD-59 ⟦(`49a17b3`):⟧ phiếu bổ sung trường 8, trường 9,]
+    REAL      [mô hình. Mã phần ba của AD-59 ⟦(`6af39f8`):⟧ phiếu bổ sung trường 8, trường 9,]
+  replace:
+    REHEARSAL [8, trường 9, trường 11 trước mã ⟦(14:48⟧ ngày 17/12/2026); migration `004_payments.sql` nâng dòng thanh]
+    REAL      [8, trường 9, trường 11 trước mã ⟦(15:22⟧ ngày 17/12/2026); migration `004_payments.sql` nâng dòng thanh]
+  replace:
+    REHEARSAL [câu chữ). Bộ mặc định trên cây ⟦`49a17b3`:⟧ 1310 thu thập (794 đạt, 516 bỏ]
+    REAL      [câu chữ). Bộ mặc định trên cây ⟦`6af39f8`:⟧ 1310 thu thập (794 đạt, 516 bỏ]
+##### line 8: real 1059 chars | rehearsal 1059 chars | same 0.991 | head | Lịch | Lời gọi vẫn trùng khít với bản sao (lần kiểm gần nh
+  replace:
+    REHEARSAL [sao (lần kiểm gần nhất 17/12/2026 lúc ⟦14:48).⟧ Khoảng cách 1783 phút từ lúc lượt]
+    REAL      [sao (lần kiểm gần nhất 17/12/2026 lúc ⟦15:22).⟧ Khoảng cách 1783 phút từ lúc lượt]
+  replace:
+    REHEARSAL [gần nhất 17/12/2026 lúc 15:22). Khoảng cách ⟦1749⟧ phút từ lúc lượt 121 nhả khóa]
+    REAL      [gần nhất 17/12/2026 lúc 15:22). Khoảng cách ⟦1783⟧ phút từ lúc lượt 121 nhả khóa]
+  replace:
+    REHEARSAL [đầu lượt 122 (lượt 122 mở lúc ⟦14:46,⟧ 1783 phút sau khi lượt 121 nhả]
+    REAL      [đầu lượt 122 (lượt 122 mở lúc ⟦15:20,⟧ 1783 phút sau khi lượt 121 nhả]
+  replace:
+    REHEARSAL [lượt 122 (lượt 122 mở lúc 15:20, ⟦1749⟧ phút sau khi lượt 121 nhả khóa]
+    REAL      [lượt 122 (lượt 122 mở lúc 15:20, ⟦1783⟧ phút sau khi lượt 121 nhả khóa]
+##### line 9: real 20312 chars | rehearsal 20312 chars | same 1.0 | head | Sàn test | Mặc định (SQLite): chạy lại ở lượt 15:23 ngày 1
+  replace:
+    REHEARSAL [Mặc định (SQLite): chạy lại ở lượt ⟦14:49⟧ ngày 17/12/2026 trên cây sạch `6af39f8` (mã]
+    REAL      [Mặc định (SQLite): chạy lại ở lượt ⟦15:23⟧ ngày 17/12/2026 trên cây sạch `6af39f8` (mã]
+  replace:
+    REHEARSAL [lượt 15:23 ngày 17/12/2026 trên cây sạch ⟦`49a17b3`⟧ (mã phần ba của AD-59: `app/billing_payments.py`, `app/billing.py`,]
+    REAL      [lượt 15:23 ngày 17/12/2026 trên cây sạch ⟦`6af39f8`⟧ (mã phần ba của AD-59: `app/billing_payments.py`, `app/billing.py`,]
+##### line 10: real 8213 chars | rehearsal 8213 chars | same 1.0 | head | Fingerprint runtime | Đang `APPROVED`; fingerprint mới nhấ
+  replace:
+    REHEARSAL [fingerprint mới nhất `e7000ae9da77` ghi ở lượt ⟦14:45⟧ ngày 17/12/2026 sau khi thêm mã phần]
+    REAL      [fingerprint mới nhất `e7000ae9da77` ghi ở lượt ⟦15:19⟧ ngày 17/12/2026 sau khi thêm mã phần]
+##### line 17: real 12002 chars | rehearsal 11961 chars | same 0.997 | head **Checkpoint cho lượt kế (ghi lúc 15:23 ngày 17/12/2026).** 
+  replace:
+    REHEARSAL [**Checkpoint cho lượt kế (ghi lúc ⟦14:49⟧ ngày 17/12/2026).** Việc ưu tiên: lượt 123]
+    REAL      [**Checkpoint cho lượt kế (ghi lúc ⟦15:23⟧ ngày 17/12/2026).** Việc ưu tiên: lượt 123]
+  replace:
+    REHEARSAL [ở `9e40027`; phần ba có mã ở ⟦`49a17b3`⟧ từ lượt 15:23 ngày 17/12/2026: migration `004_payments.sql`]
+    REAL      [ở `9e40027`; phần ba có mã ở ⟦`6af39f8`⟧ từ lượt 15:23 ngày 17/12/2026: migration `004_payments.sql`]
+  replace:
+    REHEARSAL [ba có mã ở `6af39f8` từ lượt ⟦14:49⟧ ngày 17/12/2026: migration `004_payments.sql` `[1, 2, 3,]
+    REAL      [ba có mã ở `6af39f8` từ lượt ⟦15:23⟧ ngày 17/12/2026: migration `004_payments.sql` `[1, 2, 3,]
+  replace:
+    REHEARSAL [mã, và viết mã phần ba ở ⟦`49a17b3`⟧ (cổng giả định `AssumedGateway` trong tiến trình,]
+    REAL      [mã, và viết mã phần ba ở ⟦`6af39f8`⟧ (cổng giả định `AssumedGateway` trong tiến trình,]
+  replace:
+    REHEARSAL [đột biến), phần ba có mã ở ⟦`49a17b3`:⟧ `app/static/` (trang phần ba), `tests/browser_billing.py`, `tests/test_billing_payments.py`, với]
+    REAL      [đột biến), phần ba có mã ở ⟦`6af39f8`:⟧ `app/static/` (trang phần ba), `tests/browser_billing.py`, `tests/test_billing_payments.py`, với]
+  replace:
+    REHEARSAL [(sau chuỗi 15 lượt 74..88 báo tạm ⟦dừng);⟧ tiếp tục kiểm bằng `automation_check.py` ở đầu]
+    REAL      [(sau chuỗi 15 lượt 74..88 báo tạm ⟦dừng, rồi `active` ở đầu lượt 119 và lượt 120);⟧ tiếp tục kiểm bằng `automation_check.py` ở đầu]
+##### line 18: real 2773 chars | rehearsal 2773 chars | same 0.997 | head | AD-59 | 3 · SAA-05, phần ngoài tín hiệu nghiệm thu: nhà cu
+  replace:
+    REHEARSAL [phần B); phần ba có mã ở ⟦`49a17b3`⟧ (lượt 15:23 ngày 17/12/2026: migration `004_payments.sql` nâng]
+    REAL      [phần B); phần ba có mã ở ⟦`6af39f8`⟧ (lượt 15:23 ngày 17/12/2026: migration `004_payments.sql` nâng]
+  replace:
+    REHEARSAL [phần ba có mã ở `6af39f8` (lượt ⟦14:49⟧ ngày 17/12/2026: migration `004_payments.sql` nâng dòng thanh]
+    REAL      [phần ba có mã ở `6af39f8` (lượt ⟦15:23⟧ ngày 17/12/2026: migration `004_payments.sql` nâng dòng thanh]
+##### line 19: real 3615 chars | rehearsal 3615 chars | same 0.986 | head | 5. Current baseline commit | `main` tại `33e1031b90f031bd0
+  replace:
+    REHEARSAL [cây `9e40027`. Cập nhật ở lượt 122 ⟦(14:49⟧ ngày 17/12/2026): `main` tại `6af39f862e360977d85eef3826f52a27724b14a8` (commit mã]
+    REAL      [cây `9e40027`. Cập nhật ở lượt 122 ⟦(15:23⟧ ngày 17/12/2026): `main` tại `6af39f862e360977d85eef3826f52a27724b14a8` (commit mã]
+  replace:
+    REHEARSAL [lượt 122 (15:23 ngày 17/12/2026): `main` tại ⟦`49a17b3e42e6c617914145711632c414764e2bf2`⟧ (commit mã phần ba; cha là commit]
+    REAL      [lượt 122 (15:23 ngày 17/12/2026): `main` tại ⟦`6af39f862e360977d85eef3826f52a27724b14a8`⟧ (commit mã phần ba; cha là commit]
+  replace:
+    REHEARSAL [ba; cha là commit bổ sung phiếu ⟦`46300dc`,⟧ ông là `52416d8` ghi sổ của lượt]
+    REAL      [ba; cha là commit bổ sung phiếu ⟦`11e098e`,⟧ ông là `52416d8` ghi sổ của lượt]
+  replace:
+    REHEARSAL [121; fingerprint runtime `e7000ae9da77` ghi ở lượt ⟦14:45⟧ ngày 17/12/2026, 221 trong tệp khóa), lab]
+    REAL      [121; fingerprint runtime `e7000ae9da77` ghi ở lượt ⟦15:19⟧ ngày 17/12/2026, 221 trong tệp khóa), lab]
+  replace:
+    REHEARSAL [mặc định mới nhất đo trên cây ⟦`49a17b3`:⟧ 1310 thu thập (794 đạt, 516 bỏ]
+    REAL      [mặc định mới nhất đo trên cây ⟦`6af39f8`:⟧ 1310 thu thập (794 đạt, 516 bỏ]
+##### line 20: real 4917 chars | rehearsal 4917 chars | same 0.998 | head | 10. Acceptance criteria | Phần một: mỗi kỳ có một hóa đơn 
+  replace:
+    REHEARSAL [làm: phần ba. Tiến độ lượt 122 ⟦(14:49⟧ ngày 17/12/2026, mã phần ba ở `6af39f8`):]
+    REAL      [làm: phần ba. Tiến độ lượt 122 ⟦(15:23⟧ ngày 17/12/2026, mã phần ba ở `6af39f8`):]
+  replace:
+    REHEARSAL [(15:23 ngày 17/12/2026, mã phần ba ở ⟦`49a17b3`):⟧ cổng giả định trong tiến trình trả]
+    REAL      [(15:23 ngày 17/12/2026, mã phần ba ở ⟦`6af39f8`):⟧ cổng giả định trong tiến trình trả]
+##### line 23: real 4340 chars | rehearsal 4340 chars | same 0.998 | head | 15. Stop, rollback, handoff | Dừng khi sắp quá hai giờ giữ
+  replace:
+    REHEARSAL [mã, và viết mã phần ba ở ⟦`49a17b3`⟧ (cổng giả định, thanh toán, hoàn tiền,]
+    REAL      [mã, và viết mã phần ba ở ⟦`6af39f8`⟧ (cổng giả định, thanh toán, hoàn tiền,]
+  replace:
+    REHEARSAL [từ lượt 122: mã phần ba ở ⟦`49a17b3`⟧ (cổng giả định không mạng, không bí]
+    REAL      [từ lượt 122: mã phần ba ở ⟦`6af39f8`⟧ (cổng giả định không mạng, không bí]
+##### line 26: real 2126 chars | rehearsal 2126 chars | same 0.996 | head | Kiểm thử | Mặc định 1310 phép thử trên SQLite: 794 đạt, 51
+  replace:
+    REHEARSAL [đạt (lần đạt sàn gần nhất: lượt ⟦14:49⟧ ngày 17/12/2026, cây `6af39f8`, sàn mới sau]
+    REAL      [đạt (lần đạt sàn gần nhất: lượt ⟦15:23⟧ ngày 17/12/2026, cây `6af39f8`, sàn mới sau]
+  replace:
+    REHEARSAL [gần nhất: lượt 15:23 ngày 17/12/2026, cây ⟦`49a17b3`,⟧ sàn mới sau khi thêm tệp `tests/test_billing_payments.py`]
+    REAL      [gần nhất: lượt 15:23 ngày 17/12/2026, cây ⟦`6af39f8`,⟧ sàn mới sau khi thêm tệp `tests/test_billing_payments.py`]
+##### line 27: real 16104 chars | rehearsal 16104 chars | same 1.0 | head | Kế tiếp | Sau M3, chốt lúc 01:00 ngày 13/12/2026: AD-06 đế
+  replace:
+    REHEARSAL [(778 đạt, 497 bỏ qua); Lượt 122 ⟦(14:49):⟧ mã phần ba của AD-59 (`6af39f8`): migration]
+    REAL      [(778 đạt, 497 bỏ qua); Lượt 122 ⟦(15:23):⟧ mã phần ba của AD-59 (`6af39f8`): migration]
+  replace:
+    REHEARSAL [122 (15:23): mã phần ba của AD-59 ⟦(`49a17b3`):⟧ migration `004_payments.sql` `[1, 2, 3, 4]`, cổng]
+    REAL      [122 (15:23): mã phần ba của AD-59 ⟦(`6af39f8`):⟧ migration `004_payments.sql` `[1, 2, 3, 4]`, cổng]
+##### line 31: real 5320 chars | rehearsal 5320 chars | same 0.993 | head | 2026-12-17, 15:20 đến 15:23 | AD-59 | Mã phần ba của AD-59
+  replace:
+    REHEARSAL [| 2026-12-17, ⟦14:46⟧ đến 15:23 | AD-59 | Mã phần]
+    REAL      [| 2026-12-17, ⟦15:20⟧ đến 15:23 | AD-59 | Mã phần]
+  replace:
+    REHEARSAL [| 2026-12-17, 15:20 đến ⟦14:49⟧ | AD-59 | Mã phần ba của]
+    REAL      [| 2026-12-17, 15:20 đến ⟦15:23⟧ | AD-59 | Mã phần ba của]
+  replace:
+    REHEARSAL [AD-59 | Mã phần ba của AD-59 ⟦(`49a17b3`;⟧ phiếu bổ sung trường 8, trường 9,]
+    REAL      [AD-59 | Mã phần ba của AD-59 ⟦(`6af39f8`;⟧ phiếu bổ sung trường 8, trường 9,]
+  replace:
+    REHEARSAL [trường 9, trường 11 trước mã ở ⟦`46300dc`):⟧ migration `004_payments.sql` của dòng thanh toán lên]
+    REAL      [trường 9, trường 11 trước mã ở ⟦`11e098e`):⟧ migration `004_payments.sql` của dòng thanh toán lên]
+  replace:
+    REHEARSAL [tiêu SQLite 38 đạt 43 bỏ qua ⟦(43,13⟧ s), PostgreSQL lab 81 đạt (40,00 s);]
+    REAL      [tiêu SQLite 38 đạt 43 bỏ qua ⟦(36,11⟧ s), PostgreSQL lab 81 đạt (40,00 s);]
+  replace:
+    REHEARSAL [lại. Bộ mặc định trên cây sạch ⟦`49a17b3`:⟧ 1310 thu thập (794 đạt, 516 bỏ]
+    REAL      [lại. Bộ mặc định trên cây sạch ⟦`6af39f8`:⟧ 1310 thu thập (794 đạt, 516 bỏ]
+  replace:
+    REHEARSAL [phiếu AD-59. Không gọi mô hình. | ⟦`46300dc`⟧ (bổ sung phiếu trước mã) và `6af39f8`]
+    REAL      [phiếu AD-59. Không gọi mô hình. | ⟦`11e098e`⟧ (bổ sung phiếu trước mã) và `6af39f8`]
+  replace:
+    REHEARSAL [`11e098e` (bổ sung phiếu trước mã) và ⟦`49a17b3`⟧ (12 tệp: ba tệp mới (migration `004`,]
+    REAL      [`11e098e` (bổ sung phiếu trước mã) và ⟦`6af39f8`⟧ (12 tệp: ba tệp mới (migration `004`,]
+##### line 32: real 1886 chars | rehearsal 1886 chars | same 0.994 | head | 17/12/2026 | Thiết kế của phần ba AD-59, chốt khi phiếu đư
+  replace:
+    REHEARSAL [phiếu được bổ sung trước mã ở ⟦`46300dc`⟧ và mã phần ba vào ở `6af39f8`:]
+    REAL      [phiếu được bổ sung trước mã ở ⟦`11e098e`⟧ và mã phần ba vào ở `6af39f8`:]
+  replace:
+    REHEARSAL [`11e098e` và mã phần ba vào ở ⟦`49a17b3`:⟧ một lần thanh toán giả định được]
+    REAL      [`11e098e` và mã phần ba vào ở ⟦`6af39f8`:⟧ một lần thanh toán giả định được]
+##### line 34: real 596 chars | rehearsal 596 chars | same 0.983 | head | 221 | trước `6af39f8` (cây chưa commit lúc ghi fingerprint
+  replace:
+    REHEARSAL [| 221 | trước ⟦`49a17b3`⟧ (cây chưa commit lúc ghi fingerprint, được]
+    REAL      [| 221 | trước ⟦`6af39f8`⟧ (cây chưa commit lúc ghi fingerprint, được]
+  replace:
+    REHEARSAL [được kiểm bởi bộ mặc định tại ⟦`49a17b3`)⟧ | cpython-3.12.16 | `e7000ae9da77b0bbb9b1b9d0fe8515797105782ac5a8d20bc7857c11efd9cdff` | AD-59: mã]
+    REAL      [được kiểm bởi bộ mặc định tại ⟦`6af39f8`)⟧ | cpython-3.12.16 | `e7000ae9da77b0bbb9b1b9d0fe8515797105782ac5a8d20bc7857c11efd9cdff` | AD-59: mã]
+##### line 35: real 379 chars | rehearsal 379 chars | same 0.979 | head | Bộ mặc định trên SQLite, cây sạch `6af39f8` (commit của 11
+  replace:
+    REHEARSAL [Bộ mặc định trên SQLite, cây sạch ⟦`49a17b3`⟧ (commit của 11 tệp hạng mục và]
+    REAL      [Bộ mặc định trên SQLite, cây sạch ⟦`6af39f8`⟧ (commit của 11 tệp hạng mục và]
+  replace:
+    REHEARSAL [và bản ghi khóa runtime), xong lúc ⟦14:49⟧ ngày 17/12/2026 | 1310 phép thử thu]
+    REAL      [và bản ghi khóa runtime), xong lúc ⟦15:23⟧ ngày 17/12/2026 | 1310 phép thử thu]
+##### line 36: real 896 chars | rehearsal 896 chars | same 0.985 | head | Mục tiêu AD-59 phần ba (`tests/test_billing_payments.py` m
+  replace:
+    REHEARSAL [chưa commit lúc chạy được commit ở ⟦`49a17b3`,⟧ lượt 15:23 ngày 17/12/2026 | SQLite: 38]
+    REAL      [chưa commit lúc chạy được commit ở ⟦`6af39f8`,⟧ lượt 15:23 ngày 17/12/2026 | SQLite: 38]
+  replace:
+    REHEARSAL [lúc chạy được commit ở `6af39f8`, lượt ⟦14:49⟧ ngày 17/12/2026 | SQLite: 38 đạt, 43]
+    REAL      [lúc chạy được commit ở `6af39f8`, lượt ⟦15:23⟧ ngày 17/12/2026 | SQLite: 38 đạt, 43]
+  replace:
+    REHEARSAL [| SQLite: 38 đạt, 43 bỏ qua ⟦(43,13⟧ s); PostgreSQL lab (`AMC_TEST_PG=1`, env nạp trong]
+    REAL      [| SQLite: 38 đạt, 43 bỏ qua ⟦(36,11⟧ s); PostgreSQL lab (`AMC_TEST_PG=1`, env nạp trong]
+  replace:
+    REHEARSAL [ruff đạt; fingerprint runtime `e7000ae9da77` ghi lúc ⟦14:45⟧ trước khi migrate lab; migrate kết thúc]
+    REAL      [ruff đạt; fingerprint runtime `e7000ae9da77` ghi lúc ⟦15:19⟧ trước khi migrate lab; migrate kết thúc]
+changed lines 18

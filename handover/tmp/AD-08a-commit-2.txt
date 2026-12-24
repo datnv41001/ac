@@ -1,0 +1,14 @@
+Add the billing module of SAA-05 in the sandbox: one subscription per tenant with numbered periods, plan change and cancellation, and a work gate reconciled per period (AD-08)
+
+The sandbox stops at the entitlement (ledger section 10: no payment provider, invoice or tax).
+- Data: an independent migration line with its own version table and startup fence. Four tables with row policies on
+  PostgreSQL: a plan catalogue common to every tenant and read-only for the runtime role; the subscription of a tenant;
+  its ledger of periods; one row per unit of work granted. Triggers keep the moves of a subscription, the steps of the
+  count of a period and the append-only grants, on PostgreSQL and on SQLite.
+- API: read the catalogue; subscribe; read the subscription with the period and plan in force; change the plan (it takes
+  effect from the next period); cancel (the entitlement lasts until the current period ends); grant one unit of work
+  after the ledger of periods is brought up to the clock, with a request key so that a replay is not counted twice.
+- Tests: the acceptance signal of the work breakdown, isolation between tenants and client contacts at the API and in
+  raw SQL, one audit event per staff write, the period arithmetic, the startup fence.
+- Runtime fingerprint recorded twice before the lab migration (the second after moving the rule that keeps an editor to
+  the moves the clock makes from a row policy into the trigger: a row policy sees neither the old nor the new row).

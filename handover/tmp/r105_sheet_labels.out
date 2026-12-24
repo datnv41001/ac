@@ -1,0 +1,25 @@
+238 21 | Trường | Nội dung |
+240 256 | 1. Task ID | AD-60. Mỗi lượt của hạng mục lấ
+241 1741 | 2. Background | Module MKT-14 (PR & Influenc
+242 1081 | 3. Business objective | Sau khi thương hiệu 
+243 1169 | 4. Canonical references | `docs/PRODUCT_SPEC
+244 264 | 5. Current baseline commit | `main` tại `b7a
+245 2660 | 6. Scope | Phần một (làm trước), nghiên cứu 
+246 773 | 7. Non-scope | Gửi thư liên hệ, thông cáo ha
+247 1776 | 8. Functional requirements | Tiền tố tuyến p
+248 3900 | 9. Technical constraints | Dùng tiếp dòng mi
+249 4955 | 10. Acceptance criteria | Phần một: chuỗi đó
+250 3593 | 11. Test requirements | `tests/test_influenc
+251 853 | 12. Security requirements | Cô lập tenant và
+252 427 | 13. Documentation requirements | Mục 0, 7, 8
+253 2756 | 14. Required evidence | `$W/evidence/AD-60/`
+254 4688 | 15. Stop, rollback, handoff | Dừng khi sắp q
+RISK HEAD: '| MKT-14 ở sandbox (AD-09, lượt 12:04): «bàn giao» của brief'
+rows sharing the first 24 chars: 1
+OBS KEYS: ['synthetic', 'viewports', 'themes', 'steps', 'browser', 'readings']
+STEP KEYS: ['add_task_to_card_ms', 'stale_finish_to_card_ms', 'finish_to_card_ms']
+READING KEYS: ['stage', 'viewport', 'theme', 'text_samples', 'minimum_ratio', 'contrast_failures', 'unresolved', 'running_motion', 'reflow']
+WIDTHS: [None]
+THEMES: ['dark', 'light']
+STAGES: ['task-todo', 'task-todo', 'task-todo', 'task-todo', 'task-todo', 'task-todo', 'task-done', 'task-done', 'task-done', 'task-done', 'task-done', 'task-done']
+BROWSER: 159.0.8154.6

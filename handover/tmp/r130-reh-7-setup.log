@@ -1,0 +1,23 @@
+tool copy run_close.py: sha256[:16] f2695c47b0c787ce
+tool copy run_docs_lib.py: sha256[:16] 2ac6b65291a47179
+tool copy r130.py: sha256[:16] f1a06574e34abd79
+tool copy r130_sheet.py: sha256[:16] afbb0d103c2bac98
+tool copy r130_messages.py: sha256[:16] d21287c1f770182f
+tool copy r130_spotcheck.py: sha256[:16] b9235ce3909f4046
+tool copy r130_evidence.py: sha256[:16] d777938c8068947a
+tool copy r130_previewdiff.py: sha256[:16] 3ae7d503fbc41d50
+tool copy r130_a.sh: sha256[:16] 6e37dfc31a441cc7
+tool copy r130_c.sh: sha256[:16] 32a9ed55607dce8a
+tool copy r72_guard.py: sha256[:16] 22e8bd93a880558f
+tool copy r117_dupecheck.py: sha256[:16] 1fe8b755066611b3
+tool copy doc_shape_check.py: sha256[:16] 49331ac77b84c903
+tool copy release_text.py: sha256[:16] 0232ce7829473484
+input copy agent-130-read.txt: sha256[:16] c66857d77604f7e3
+input copy agent-130-facts.txt: sha256[:16] 4dd3f579dc009392
+input copy r130m-usage-agents.json: sha256[:16] 1392b0409e784864
+evidence copy AD-59/labels-129.txt
+log copy run-tally.log
+log copy run-tally.folded
+automation log of this run: COPIED from the REAL logs/AD-59o-automation.log of run 129 as the rehearsal stand-in (part A skips the automation check)
+fictitious lock 2026-12-18T10:36:56 (release of run 129 at 08:28:52: gap 128 minutes); backup/HEAD.txt = 7dbd3be
+r130-w ready under C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r130-w

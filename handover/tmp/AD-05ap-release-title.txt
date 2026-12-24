@@ -1,0 +1,1 @@
+Lượt 61 (AD-05): đóng M3 và AD-05 ở mức L3 trong lab; tiêu chí (5) đạt kèm một ngoại lệ đã ghi (AD-53); thêm AD-55 và AD-56; lượt 62 chạy lại bộ PostgreSQL đầy đủ

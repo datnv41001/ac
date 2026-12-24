@@ -1,0 +1,14 @@
+r132.py:224: [No owner request] assert "No owner request to stop, pause or not do something was found anywhere" in READTXT, "the reader does not state the stop-request state"
+r132.py:252: [yêu cầu dừng] READ_TEXT = f"Sổ đọc trọn bởi một tác tử chỉ đọc trước khi lấy khóa ({READ_LINES} dòng; {use_text('reader')}); không có yêu cầu dừng nào của chủ dự án trong sổ"
+r132_evidence.py:214: [không có chỗ nào cần sửa, không có báo cáo mới, bản đọc] STORY = "sửa trong lượt nhờ bản đọc: không có chỗ nào cần sửa; không có báo cáo mới chưa sửa" if "không có chỗ nào cần sửa" in (W / "tmp" / "r132-texts-filled.json").read_text(encoding="utf-8") \
+r132_evidence.py:215: [bản đọc] else "sửa trong lượt nhờ bản đọc: xem câu «Sửa trong lượt này» của dòng «Lượt trước» và báo cáo agent-132-read.txt"
+r132_evidence.py:229: [yêu cầu dừng, trọn sổ] f"Bản đọc trọn sổ của lượt {RUN}: {facts['reader']['lines']} dòng (báo cáo agent-132-read.txt; {used('reader')}, {UKV['READER_TOOL_USES']} lần dùng công cụ); {STORY}; không có yêu cầu dừng nào của chủ dự án trong sổ.",
+r132_rehearse_setup.py:108: [No owner request] "No owner request to stop, pause or not do something was found anywhere\n", encoding="utf-8", newline="")
+r132_spotcheck.py:269: [trọn sổ, bản đọc] "Chỉ báo, chưa sửa (số đếm lại bằng lệnh ở lượt này):" in prev_row and "Sửa trong lượt này nhờ bản đọc trọn sổ" in prev_row and "Mới báo ở lượt này, chưa sửa" in prev_row
+r132_spotcheck.py:271: [yêu cầu dừng] and "không có yêu cầu dừng nào của chủ dự án trong sổ" in prev_row)
+r132m_check_r132.py:150: [No owner request] p(f"  reader LINES READ: {m.groups() if m else 'NO MATCH'}; ledger lines at {PREV} (rstripped, split): {n_prev}; stop sentence present: {'No owner request to stop, pause or not do something was found anywhere' in rd}")
+r132m_grep_reader.py:4: [yêu cầu dừng, không có chỗ nào cần sửa, không có báo cáo mới, No owner request, trọn sổ, bản đọc] pats = ["yêu cầu dừng", "không có chỗ nào cần sửa", "không có báo cáo mới", "No owner request", "trọn sổ", "bản đọc"]
+r132m_texts_make.py:74: [không có chỗ nào cần sửa, trọn sổ, bản đọc] "Sửa trong lượt này nhờ bản đọc trọn sổ (mỗi chỗ một lệnh, dòng cũ in trước khi thay): không có chỗ nào cần sửa. "
+r132m_texts_make.py:75: [không có báo cáo mới, bản đọc] "Mới báo ở lượt này, chưa sửa: không có báo cáo mới nào của bản đọc."),
+r132m_texts_make.py:77: [không có chỗ nào cần sửa, trọn sổ, bản đọc] "Sửa trong lượt này nhờ bản đọc trọn sổ (mỗi chỗ một lệnh, dòng cũ in trước khi thay): không có chỗ nào cần sửa. "
+r132m_texts_make.py:78: [không có báo cáo mới, bản đọc] "Mới báo ở lượt này, chưa sửa: không có báo cáo mới nào của bản đọc."),

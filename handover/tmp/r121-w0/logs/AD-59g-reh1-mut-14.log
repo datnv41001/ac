@@ -1,0 +1,33 @@
+tree e10d011 | probe_mutate.py test_a_credit_pays_the_open_invoices_in_order_and_within_the_balance {"name": "record", "old": "REFUSALS[\"credit_invoice\"]", "new": "REFUSALS[\"credit_balance\"]"} | started 07:47:28
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_____________________________ test_probe[sqlite] ______________________________
+<string>:2: in test_probe
+    ???
+..\probe_mutate.py:93: in _probe
+    _test(**values)
+tests\test_billing_balance.py:270: in test_a_credit_pays_the_open_invoices_in_order_and_within_the_balance
+    refused(api.post(path + "/credits", headers=owner["headers"], json=use_body | {"amount_minor": 100000, "request_key": key("over-invoice")}),
+tests\test_billing_balance.py:80: in refused
+    assert word in response.json()["detail"].lower(), response.json()["detail"]
+E   AssertionError: Số dư tín dụng không đủ
+E   assert 'tín dụng không vượt số tiền của hóa đơn' in 'số dư tín dụng không đủ'
+E    +  where 'số dư tín dụng không đủ' = <built-in method lower of str object at 0x000001D7266E7A60>()
+E    +    where <built-in method lower of str object at 0x000001D7266E7A60> = 'Số dư tín dụng không đủ'.lower
+____________________________ test_probe[postgres] _____________________________
+<string>:2: in test_probe
+    ???
+..\probe_mutate.py:98: in _probe
+    raise AssertionError("the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)")
+E   AssertionError: the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)
+============================== warnings summary ===============================
+..\..\..\..\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:915
+  C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:915: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; agency_fixtures
+    self.import_plugin(import_spec, consider_entry_points=True)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED ::test_probe[sqlite] - AssertionError: Số dư tín dụng không đủ
+FAILED ::test_probe[postgres] - AssertionError: the test stayed green with th...
+2 failed, 1 warning in 3.45s
+pytest exit=1

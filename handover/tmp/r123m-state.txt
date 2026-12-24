@@ -1,0 +1,111 @@
+RUN 123 (AD-59i, item AD-59) IS CLOSED — LOCK RELEASED 17:46:22 on 17/12/2026. Do NOT take a lock for run 123 again; do not re-run its lock-phase scripts.
+Result: HEAD `cc8bc9c` (records 17:46:15) <- `c4b02db` (page of part three, 17:33:35) <- `bcc207a` (sheet, 17:31:51) <- `5e78f8f` (run 122). Counters 123/121/2/45/0/24, 62 items, 25 DONE.
+Review 8 no. 15 at the head of the run (written by this session from facts JSON); next review 8 (no. 16) and ra 32 no. 4 at the head of run 131. Erratum row for the run-122 journal row written.
+Lock held 14 min 42 s. Default suite on c4b02db: 794 passed, 516 skipped, 43 subtests in 618.41 s (floor 1310/794/516/43 unchanged). Four journeys 68.50 s; screenshots of the UNDER-LOCK run in evidence/AD-59/screens-123 (108 png, 18 of part three).
+Post-release DONE 18:04:37: token scan clean (232993 files), spot check 53 ok 0 red, seeds 1-9 red, labels, evidence 35 files; agent reports copied with sha256 list; memory updated 17:50 and 18:05.
+Follow-ups for run 124: except mutations of part three; fixed acceptance journeys of parts two and three; docs/BILLING-OPERATIONS.md; P1 = the refund decision note is accepted then dropped (write fields 8 and 15 first); full PostgreSQL suite still not re-run on the rebuilt lab; open reports carried in «Lượt trước».
+The notes below are the preparation log (kept for the record).
+
+- 16:03 read-only checks; 16:07 clone tmp/r123-clone created.
+- 16:08 agents started in the background: ledger reader (Explore, read-only; save its final message verbatim to
+  tmp/agent-123-read.txt) and page agent (general-purpose; clone tmp/r123-clone; workspace tmp/r123-w; report
+  tmp/r123-page-report.txt; sheet texts tmp/r123-page/field8-page.txt + field11-page.txt). Neither has the lock.
+- 16:19 review 15 prepared by the main session: tmp/r123_review_facts.py -> tmp/r123-review-facts.json (window 115..122:
+  lock 126 min, avg 15,8, max 33 (122), min 1 (115); gaps 58, 60, 80, 102, 85, 144, 1756; 20 commits; floors 1238 -> 1310;
+  ledger 222646 -> 284815 chars; archive 966363 -> 1022897; lessons 162 -> 170; lockless +18; 163 rehearsal files; 52 clone
+  dirs; scan 180194 files in 19 min; items 25 DONE / 33 OPEN / 3 BLOCKED-OWNER / 1 IN_PROGRESS). tmp/r123_review_text.py
+  <repo> <W> <AT> writes tmp/r123-review.txt (header + Phạm vi + 10 paragraphs), tmp/r123-review-window-row.txt (part D row)
+  and tmp/r123-review-numbers.json (112 named numbers: the closing registers each with c.fact; never the whole text).
+  The closing must regenerate the texts with the REAL AT before the dry run and copy the facts JSON to
+  evidence/AD-59/review15-facts.json.
+- 16:22 records agent started in the background (general-purpose): closing tools of run 123 directly in $W/tmp with names
+  r123_* / r123rec_*; rehearsal clones tmp/r123-records-clone-<n>, rehearsal workspace tmp/r123-recw; report
+  tmp/r123-records-report.txt. Models: r120.py (page run), r115.py (review), r122_* (latest forms). It must not read
+  tmp/r123-clone, tmp/r123-w, tmp/r123-page before tmp/r123-page-report.txt exists.
+- IF A NEW SCHEDULE PROMPT ARRIVES WHILE THE AGENTS RUN: this is STILL run 123 in preparation (no lock taken). Do only
+  read-only checks (repo main 5e78f8f clean, no lock, lab up), do NOT start another preparation, do not take the lock before
+  the page report and the records report exist and were reviewed; then continue from the section «LOCK PHASE PLAN» below.
+  Usage files of the agents: "$PY" -X utf8 tmp/r123m_agentmeta.py <agents dir> tmp  (agents dir =
+  /c/Users/PC/.zcode/cli/agents/sess_75dbaddb-edee-4e0e-99f3-390fddebf949); the reader's final message must be saved verbatim
+  to tmp/agent-123-read.txt.
+LOCK PHASE PLAN (after both reports are reviewed; one step per command, `date` before each write, never print run-begin output):
+  r123_a.sh -> r123_sheet.sh (fields 8 and 11 from tmp/r123-page/*.txt; sheet commit) -> r123_copy.sh (page files from the
+  clone, sha256 compared) -> r123_journey.sh (ruff + 4 journeys on SQLite) -> r123_commit.sh (item commit) -> r123_default.sh
+  (default suite in the background, wait by a foreground loop; floor expected unchanged 1310/794/516/43) -> r123_c.sh (dry;
+  the closing regenerates the review texts with the real AT) -> read the REAL preview's changed passages
+  (tmp/r122m_realdiff2.py <repo> 5e78f8f <preview> <out>; compare with the rehearsal preview by tmp/r122m_realdiff.py) ->
+  WRITE=1 r123_c.sh -> run-status -> r123_post.py -> agent reports to evidence/AD-59 -> memory -> Vietnamese report.
+- 16:24:47 a schedule prompt arrived during the preparation: same run 123, no lock taken, read-only checks only (main 5e78f8f
+  clean, no lock, lab up). Page agent in progress on the clone (4 files changed: css +17, js +262/-10, index.html +3,
+  browser_billing.py +271/0; logs red, green1, green2 in tmp/r123-w/logs); reports not yet written. A background waiter for
+  tmp/r123-page-report.txt was started (exits at the latest after 40 minutes).
+- 16:26 READER DONE: report saved verbatim tmp/agent-123-read.txt (47 lines, 13336 bytes, sha256 defddb09…, equal to the
+  agent's output file); usage tmp/r123-reader-agent-meta.json (1274916 tokens, 31 tool uses, 16.5 min); 427 of 427 lines read.
+  Findings VERIFIED BY COMMAND (tmp/r123m_verifyreader.py):
+   V1 blocker table of section 11 (header line 383, 5 columns): rows 386..395 = TEN rows with 4 cells (the ledger's indicator
+      says «dòng thứ hai» only);
+   V2 «Lab» row: label «Đo ở lượt 13:58 ngày 15/12/2026:» carries version content updated on 17/12 (stale label);
+   V3 «Sàn test» row: the c054c7b entry lists 11 item files without `migrations/registry-runtime.lock.json`; the b9b207c entry
+      names it (inconsistent);
+   V4 checkpoint (line 39): the English word «foreground» («chờ bằng vòng lặp foreground»);
+   V5 «Hạng mục đang làm» row: its «Việc kế» clause does not say that run 123 opens with review 8 #15 (it is in «Việc kế»,
+      «Lịch» and the checkpoint only).
+  Findings NOT standing (explained, nothing to change): 1.2 «paused ở đầu lượt 121» is what the app reported while prompts came
+  from an unknown sender; 1.5 «sửa ở hai tệp phép thử» in «Lượt trước» of run 122 is true (one existing file + the new file);
+  1.6 the three lockless arrivals are run 122's own arrivals. Known defect confirmed: archive line 424 «hai tệp phép thử đã có».
+  PLANNED CHECKED SWAPS for the closing of run 123 (main session, non-protected sections; apply after the records agent
+  reports, as a patch script with anchors printed first):
+   S1 «Lab»: «Đo ở lượt 13:58 ngày 15/12/2026: `amc-auto-pg` đang chạy» -> «Phiên bản các dòng cập nhật ở lượt {AT} ngày
+      17/12/2026 (bản đo đầy đủ lần cuối ở lượt 13:58 ngày 15/12/2026): `amc-auto-pg` đang chạy»;
+   S2 checkpoint: «dòng thứ hai của bảng blocker ở mục 11 có 4 ô cho 5 cột (không rõ ô nào thiếu; bản đọc trọn sổ của lượt 108)»
+      -> «mười dòng của bảng blocker ở mục 11, kể từ dòng thứ hai, có 4 ô cho 5 cột (không rõ ô nào thiếu; bản đọc trọn sổ của
+      lượt 108, đếm lại bằng lệnh ở lượt 123)»;
+   S3 checkpoint: «chờ bằng vòng lặp foreground» -> «chờ bằng vòng lặp chạy phía trước»;
+   S4 «Sàn test» c054c7b entry: insert «`migrations/registry-runtime.lock.json`, » before «fingerprint runtime `e7000ae9da77`):
+      1310» (count == 1);
+   S5 «Lượt trước» of run 123 names the reader (427 lines; 1274916 token và 31 lần dùng công cụ) and lists V1..V5 as fixed or
+      reported, and the three findings that do not stand;
+   S6 «Hạng mục đang làm»: its new «Việc kế» clause for run 124 names the next review 8 (No. 16 at the head of run 131) and the
+      32-run review No. 4 (same run) in a few words.
+- 16:29:47 PAGE AGENT DONE (6553246 tokens, 61 tool uses, 21 min; usage tmp/r123-page-agent-meta.json; report
+  tmp/r123-page-report.txt, verbatim copy tmp/agent-123-page-report-verbatim.txt). On tmp/r123-clone, uncommitted:
+  app/static/billing-desk.css +17/0, billing-desk.js +262/-10, index.html +3/0, tests/browser_billing.py +271/0 (CRLF kept).
+  Fourth journey test_owner_pays_fails_runs_dunning_and_refunds_through_the_page: red on the old page (kept), green twice
+  (67.96 s, 72.96 s); targeted API suites 38 passed 43 skipped (unchanged); ruff clean; 18 audit readings (3 stages x 3
+  widths x 2 themes), reflow true, contrast min 6.923; observations tmp/r123-w/evidence/browser-observations-payments.json
+  (steps: failed_pay_to_card_ms 125, run_to_card_ms 203, ask_to_list_ms 109, decide_to_list_ms 109, record_to_invoice_ms 109).
+- 16:30-16:32 MAIN SESSION READ the whole diff (JS, CSS, HTML) and the whole journey: bodies match the contract (payment:
+  amount_minor, simulated_outcome, note, request_key; refund ask: amount_minor, reason, request_key; decide: decision, note,
+  expected_version; record: reference, expected_version; policy: retry_days, expected_version; run: simulated_outcome);
+  roles: reads() shows the three sections, decides() offers the forms; UTC moments with the zone; no currency name; the
+  card learns past_due / unpaid, cancel offered for unpaid; invoice state «đã trả» added. Findings to carry:
+   P1 the reviewer's note of a refund decision is not readable through the API (refund_view has no note field; on SQLite
+      write_decision does not persist it) -> follow-up for the back end (tests/mutations run of part three or later);
+   P2 one intermediate red log (a page bug, 422 on an extra field) was overwritten by the passing re-run under the same name:
+      say so in the records as a limit;
+   P3 tmp/r123-page/field8-page.txt: the three containers are now «khối `#billing-…`» (were «ô `billing-…`», the word of
+      table cells) — tmp/r123m_field8fix.py; 2711 chars; field11-page.txt 441 chars (cap 450).
+- 16:31 main session's own verification started in the background on the clone (ruff + 4 journeys): log
+  tmp/r123-w/logs/AD-59i-page-main-verify.log.
+- 16:33 MAIN SESSION'S OWN VERIFICATION on the clone (tmp/r123-w/logs/AD-59i-page-main-verify.log): ruff clean; 4 journeys
+  passed in 73.90 s; observations JSON: 18 readings, 3 stages, min contrast ratio 6.923, reflow true; 18 screenshots; two
+  screenshots looked at (390 dark, 1440 light): the page is laid out, no sideways scroll.
+- 16:32 first look at the records agent's early scripts: r123_a.sh needs tmp/r123-item-files.txt (4 files) and prints the
+  newest fingerprint of the lock record by taking the LAST 64-hex string of migrations/registry-runtime.lock.json — after
+  delivery ADD an assert in real mode that it equals e7000ae9da77 (no fingerprint is recorded in run 123).
+- 16:35-16:36 BUDGET OF FIELD 11 (cap 500 chars per run, sheet + closing; run 120 split 281 + 195): the page agent's
+  field11-page.txt (441 chars) was replaced by the main session with a 283-char requirements text in the style of run 120
+  (tmp/r123m_field11d.py): 216 chars stay for the closing's progress note. field8-page.txt (2711 chars) keeps the literal
+  placeholder «HH:MM» (letters) — the sheet tool must replace that literal.
+- 16:36 the records agent was told these facts (SendMessage) and that the clone now holds the REAL item files.
+- 16:34 the default suite on the clone with the page files started in the background (pre-lock, SQLite):
+  tmp/r123-w/logs/AD-59i-page-default-clone.log (+ .done). Expected unchanged floor 1310/794/516/43. It is NOT a run log.
+- 16:46 default suite on the clone with the page files: 794 passed, 516 skipped, 43 subtests, 677.28 s, exit 0 (floor unchanged).
+- 16:47 review of the records agent's shell scripts (early): r123_journey.sh refused the dirty tree it runs on (told the
+  agent, SendMessage); r123_c.sh regenerates the review texts with AT before the dry run and stops if they fail (real mode);
+  run_close._schedule_problems needs the review header in the form «(lần thứ 15) · viết lúc HH:MM ngày 17/12/2026» — the
+  generator's header was put back into that form at 16:48 (the run's start time stands in brackets after «ở đầu lượt 123»).
+- 17:17 RECORDS AGENT DONE 16:56 (25472356 tokens, 147 tool uses; report tmp/r123-records-report.txt; 13 attempts, 12 finished + 13 running both green with the REAL page). Main session read r123.py in full (599 lines) and PATCHED it (originals tmp/r123m-original-1712/, patch r123m_patch1.py + block, marker r123m-patch1.marker): (1) agents' usage read from tmp/r123-*-agent-meta.json (all three finished; FACTS["agents"]); (2) repairs of the full read: «Lab» label (two swaps), «Sàn test» list + registry-runtime.lock.json (before FLOOR_ROW_BEFORE), blocker rows counted by command (BAD), checkpoint: blocker note, English word, lab clause of the run-122 sentence dropped (doubled pair), «Bắt đầu bằng» names only the first step (the agent's version repeated the plan of «Việc ưu tiên»), template list names the page commit, app report at 121 clarified; «Hạng mục đang làm» Việc kế names review 16 / ra 32 #4 at 131; (3) «Lượt trước» rewritten after the checkpoint: agents' numbers, five repaired places (FIXEDN by list), P1 (refund note dropped -> fields 8 and 15), P2 (overwritten red log), the carried «Chỉ báo, chưa sửa» list with counts by command (DUP), run 122's report about r116.py/r109.py NOT reproduced (r123m_tocmp.py -> tmp/r123m-tocmp.out) so dropped, 3+15 wording of the 18 lockless runs; (4) erratum wording fixed (found after the records commit of 122, confirmed by this run's read); (5) «Việc kế» amendment list: the page supplement goes inside the bracket (the agent's version hung it on «12 quyết định»); (6) real mode asserts: logs/AD-59i-journey-red.log byte-equal to tmp/r123-w/logs/AD-59i-page-red-journey4.log, journey file not modified after the red run, page files younger. r123_a.sh asserts FP12 == e7000ae9da77; r123_rehearse_setup.py copies the reader meta and r116.py/r109.py.
+- PENDING before the lock: rehearse finished + running (r123rec_rehrun.sh <mode> 14/15 1), read the preview passages; copy the red log to logs/AD-59i-journey-red.log (byte-identical) right before the lock; docker ps check; then the lock phase. No lock held at 17:17; main at 5e78f8f clean.
+- 17:28 REHEARSALS: 14 red (my KeyError blocker_cols, fixed), quick dry green; 15 finished + 16 running green through the records commit (GUARD 123 121 2 45 0 24 62 25), spot check 1 red = its own «Sàn test» unchanged check refused the repair -> patch 3 (spot check 53 checks); 17 finished + 18 running launched 17:28 with the final tools. Patch 2 (17:23): journey script writes screenshots/observations under the lock via AMC_BILLING_SCREENSHOTS (precedent run 120) into evidence/AD-59/screens-123; closing counts payments-*.png as part three; review text: clone dirs of the window only (the 52nd was r123-clone). Patch 3 also: r123_a.sh takes the model before-measure (the agent's script never did). Then: re-run r123_review_facts.py (final numbers), copy red log, docker ps, lock.
+- 17:31 ALL REHEARSALS GREEN with the final tools (19 finished, 20 running: dry problems 0, GUARD 123 121 2 45 0 24 62 25, protected sections identical 6, spot check 53 ok 0 red, seeds all red, labels + evidence). Last fix (real mode only): find_observations() names browser-observations-payments*.json (sorted() would pick journey 1's file). Pre-lock done 17:30-17:31: review facts re-measured (clone dirs 72, window 51) and the text regenerated for reading; logs/AD-59i-journey-red.log = byte copy of tmp/r123-w/logs/AD-59i-page-red-journey4.log (sha 27115a59ff9de65b); repo main 5e78f8f clean, backup HEAD 5e78f8f, no lock, amc-auto-pg up, screens-123 absent, tally 45/45. TAKING THE LOCK NOW (~17:32): r123_a.sh -> r123_sheet.sh -> r123_copy.sh -> r123_journey.sh -> r123_commit.sh -> r123_default.sh (background) -> r123_c.sh dry -> read preview -> WRITE=1 -> run-status. If a summary finds the lock taken: continue from the log names under $W/logs/AD-59i-*; never take the lock twice.

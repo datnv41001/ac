@@ -1,0 +1,23 @@
+=== setup (finished, commit) ===
+lab placeholder: AD-59g-mut-lab-1.log with 17 mutants KILLED, 3 controls SURVIVED, tree unchanged, exit=0
+fictitious run-begin token (32 hex, not a token of any run) 71f2735bf030ca41224a7b0015a06715
+agent usage: r121-agent-meta.json (byte copy of the real usage file, sha256[:16] 1335fc157ff922c9)
+agent usage: r121-tests-agent-meta.json (byte copy of the real usage file, sha256[:16] 65f36779018b61ac)
+agent usage: r121-records-agent-meta.json absent on purpose (the closing names the records agent in words)
+lock of this run: item=AD-59 started 2026-12-16T07:37:04 (release of run 120 at 06:42:04: gap 55 minutes); shape commit, mode finished
+logs: mutation placeholders (lab + sqlite arm), lab and default-suite placeholders in the exact shapes; default complete with the floor 1270/776/494/43 (moved by the four placeholder lab-only functions) (finished mode); 
+r121-w ready under C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r121-w
+=== part A (rehearsal: the REAL fingerprint check at the head + the copy + the real targeted tests on SQLite) ===
+RESULT: APPROVED
+ M tests/test_billing_balance.py
+sqlite targeted exit 0
+SKIPPED [1] tests\test_billing_balance.py:515: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_balance.py:573: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+9 passed, 9 skipped in 7.27s
+pytest exit=0
+A end 07:48:57
+=== COMMIT (commit shape: real ruff + real fingerprint check + real item commit; nocommit shape: the «none» path) ===
+COMMIT start 07:48:57
+All checks passed!
+/c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r121_commit.sh: line 38: RM: unbound variable
+PART COMMIT FAILED

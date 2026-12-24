@@ -1,0 +1,16 @@
+LICH .{60}ở đầu lượt \d+.{40}: ['6 lúc 10:47). Ứng dụng báo `enabled` 1, trạng thái `active` ở đầu lượt 92 (lượt này mở lúc 10:47, 8 phút sau khi ', '13/12/2026); mười bảy lượt không có khóa; review 8 gần nhất ở đầu lượt 09:50 ngày 14/12/2026 (lần thứ 11), lần th', 'i hoặc không có khóa dời thêm một lượt); lần rà 32 gần nhất ở đầu lượt 08:27 ngày 13/12/2026 (lần thứ hai), lần k']
+LICH .{30}lượt thứ \w+ liên tiếp.: ['ợt 91 nhả khóa lúc 10:39:44), lượt thứ bốn liên tiếp báo hoạt động trở lại. Chín m']
+LICH .{20}lượt định kỳ có khóa tí: [' lại. Chín mươi hai lượt định kỳ có khóa tính đến lượt này; trong đó chín mươi mốt lượt có tiến triển và một lượt có kh']
+LICH .{20}lượt không có khóa.{10}: ['/12/2026); mười bảy lượt không có khóa; review 8']
+LICH \(lần kiểm gần nhất [^)]*\): ['(lần kiểm gần nhất 14/12/2026 lúc 10:47)']
+LICH review 8 gần nhất ở đầu lượt: ['review 8 gần nhất ở đầu lượt 09:50 ngày 14/12/2026 (lần thứ 11), lần thứ 12 mở ở đầu lượt 98 (mỗi lượt thất bại hoặc k']
+LICH lần kế ở đầu lượt \d+ \|: ['lần kế ở đầu lượt 97 |']
+A[494]: start='| 14/12/2026 | Chia `AD-60` (phần ngoài tín hiệu nghiệm thu của MKT-14' | pipes 5 | end='nh kỹ thuật trong sandbox; phần bị chặn giữ cho chủ dự án) |'
+A[495]: start='| 14/12/2026 | Lượt «bàn giao» của brief (`AD-09`) mở pha thực thi: cá' | pipes 5 | end='t giao của khách; việc nối đó chờ chủ dự án | Vòng tự động |'
+A[496]: start='| 14/12/2026 | Điều kiện «KOL/giá/thỏa thuận cần người phê duyệt» của ' | pipes 5 | end='| Vòng tự động; chủ dự án quyết ai duyệt ở tenant in-house |'
+A[497]: start='| 14/12/2026 | Kiểm «giữ đúng phạm vi» của bản thảo là một quy tắc tất' | pipes 5 | end='n; khi đó quy tắc này vẫn là tầng kiểm cuối | Vòng tự động |'
+A[498]: start='| 14/12/2026 | Số đo của `AD-60` là số do người khai: mỗi kết quả phải' | pipes 5 | end='n lai thật, phép thử chỉ chứng minh quy tắc | Vòng tự động |'
+A[499]: start='| 14/12/2026 | Mỗi phần của `AD-60` đóng bằng một hành trình nghiệm th' | pipes 5 | end='rong hành trình là dữ liệu tổng hợp của lab | Vòng tự động |'
+A[500]: start='| 14/12/2026 | Đóng `AD-57` ở mức L3 trong lab sau năm lượt: tài liệu ' | pipes 5 | end=' một phiên, chưa có người phản biện độc lập | Vòng tự động |'
+A[501]: start='| 14/12/2026 | Chia AD-57 (phần ngoài tín hiệu nghiệm thu của SAA-09) ' | pipes 5 | end='nh kỹ thuật trong sandbox; phần bị chặn giữ cho chủ dự án) |'
+check log: lines 61 | starts with ok 60 | BAD lines ['BAD checks: 0']

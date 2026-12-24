@@ -1,0 +1,30 @@
+C start 23:27:18 | lock started 2026-12-17T23:08:00
+model after-measure already taken this run: /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/logs/AD-59k-model-after.txt
+'hành trình ở `tests/browser_billing.py`)': parent 1 -> commit 1
+--- head of «Việc ưu tiên» in the checkpoint:
+Việc ưu tiên: lượt 125 lấy khóa bằng mã `AD-59` (đang IN_PROGRESS; phần một đủ: mã ở `b9b207c`, trang `802bb3b`, phép thử và đột biến ở `84c635d`; phần hai đủ: 
+closing-facts written
+r125: ledger lines 19, archive lines 9, lesson lines 1, problems 0
+written
+record documents with 0 unterminated rows: 3
+guard counters from the closing: GUARD 125 123 2 45 2 26 62 25
+protected ledger sections identical to HEAD: 6
+sections changed: ['## 0. Trạng thái hiện tại', '## 7. Hạng mục', '## 8. Phiếu hạng mục đang làm', '## 12. Bảng điều khiển và chi phí']
+archive numstat: 0 removed, 9 added
+token and secret scan of the diff: clean
+counters [125, 123, 2, 45, 2, 26] | items 62 | DONE 25
+records subject: 724 chars | body 3363 chars | head 13eddc9 | message at C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r125-commit-msg-records.txt
+44506d8 2026-12-17 23:27:21 +0700 AD-59 run 125 records: the refusals and `except` branches of part three measured at 13eddc9 (the
+13eddc9 2026-12-17 23:11:14 +0700 AD-59 part three except tests: the refusals and `except` branches of part three measured — app
+e780cb1 2026-12-17 23:08:17 +0700 AD-59 run 125 sheet: the refusals and `except` branches of part three written into fields 8 and 
+3ac49c4 2026-12-17 20:47:05 +0700 AD-59 run 124 records: the note of a refund decision kept at 2fb45c4 (column decision_note of bi
+backup == HEAD
+release text written: r125-release-text.txt | run 125 | head 44506d8 | cell chars 4358
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-17, 23:08 đến 23:27: `AD-59` (IN_PROGRESS), không gọi mô hình. Phép thử và đột biến của phần ba của AD-59 (`13eddc9`): phiếu bổ sung trường 8
+nhả khóa lúc 23:27:29 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+lock: none
+C end 23:27:29

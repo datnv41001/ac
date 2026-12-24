@@ -1,0 +1,6 @@
+{
+  "file": "app/delivery.py",
+  "after": "def find_review(db, member, rid):",
+  "old": "    review = db.scalar(scope_query(db, member).where(ClientReview.id == rid))",
+  "new": "    review = db.scalar(select(ClientReview).where(ClientReview.tenant_id == member.tenant_id, ClientReview.id == rid))"
+}

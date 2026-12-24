@@ -1,0 +1,1 @@
+Lượt định kỳ AD-09a: mở AD-09 (MKT-14 PR & Influence trong sandbox) bằng phiếu 15 trường commit trước khi viết mã; dữ liệu và API của module (brief truyền thông; mục ba loại với bản đánh số; lần duyệt của người liên hệ theo số bản và digest; lượt bàn giao được trigger giữ) với phép thử đạt trên SQLite và PostgreSQL lab; còn giao diện và phần đóng

@@ -1,0 +1,61 @@
+--- line 11: old 726 -> new 726 chars | head: ', 5/5 đột biến) ở `ecc2f15` từ lượt 17:10 ngày 14/12/2026; còn giao diện phần một đến bốn, phần năm,'
+    OLD: 0
+    NEW: 5
+--- line 15: old 110 -> new 110 chars | head: " Lượt định kỳ 2026-12-' old 945 -> new 948 (+3); same prefix 41, same suffix 62"
+    OLD: 48 (+3
+    NEW: 50 (+5
+--- line 17: old 961 -> new 963 chars | head: ' Lượt định kỳ 2026-12-14, 16:22 đến 17:10: `AD-60` (IN_PROGRESS), không gọi mô hình. Mã phần bốn (`e'
+    OLD: 0: `AD-60` (IN_PROGRESS), không gọi mô hình. Mã phần bốn (`ecc2f15`): việc của sự kiện trên brief đã bàn giao (`influence_event_tasks`: tiêu đề, hạn mang múi giờ, người phụ trách là nhân viên của tenant, `todo` → `done` kèm giờ và người hoàn thành, phiên bản tăng một mỗi lần đổi, «quá hạn» tính lúc đọc), `005_event_tasks.sql` mức 5 với `amc_acl.influence_staff`, thêm vào `app/influence_execution.py` và `app/influence_execution_models.py`. 10 cột varchar khớp, kiểm kê 1 đạt (ghim `assignee_id`), `test_influence_execution.py` + `test_influence.py`: SQLite 21 đạt / 22 bỏ qua, PostgreSQL lab 42 đạt; 5/5 đột biến bị bắt (`r96_mutate.py`, `r96_mutate_b.py`). Bộ mặc định trên cây sạch `ecc2f15`: 12
+    NEW: 5: `AD-60` (IN_PROGRESS), không gọi mô hình. Mã phần bốn (`ecc2f15`): việc của sự kiện trên brief đã bàn giao (`influence_event_tasks`: tiêu đề, hạn mang múi giờ, người phụ trách là nhân viên của tenant, `todo` → `done` kèm giờ và người hoàn thành, phiên bản tăng một mỗi lần đổi, «quá hạn» tính lúc đọc), `005_event_tasks.sql` mức 5 với `amc_acl.influence_staff`, thêm vào `app/influence_execution.py` và `app/influence_execution_models.py`. 10 cột varchar khớp, kiểm kê 1 đạt (ghim `assignee_id`), `test_influence_execution.py` + `test_influence.py`: SQLite 21 đạt / 22 bỏ qua, PostgreSQL lab 42 đạt; 5/5 đột biến bị bắt (`r96_mutate.py`, `r96_mutate_b.py`). Bộ mặc định trên cây sạch `ecc2f15`: 12
+--- line 21: old 119 -> new 119 chars | head: "nh (SQLite): chạy' old 10692 -> new 11214 (+522); same prefix 49, same suffix 10609"
+    OLD: 4 (+522
+    NEW: 6 (+524
+--- line 23: old 680 -> new 682 chars | head: ' Mặc định (SQLite): chạy lại ở lượt 17:10 ngày 14/12/2026 trên cây sạch `ecc2f15` (mã phần bốn của A'
+    OLD: 0 ngày 14/12/2026 trên cây sạch `ecc2f15` (mã phần bốn của AD-60: `tests/test_influence_execution.py` 18 hàm, 35 thu thập; sổ điều hành của lượt chưa commit khi đo, không ảnh hưởng bộ thử): 1224 phép thử thu thập, 754 đạt, 470 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (0,00
+    NEW: 5 ngày 14/12/2026 trên cây sạch `ecc2f15` (mã phần bốn của AD-60: `tests/test_influence_execution.py` 18 hàm, 35 thu thập; sổ điều hành của lượt chưa commit khi đo, không ảnh hưởng bộ thử): 1224 phép thử thu thập, 754 đạt, 470 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (745,82
+--- line 28: old 1000 -> new 1000 chars | head: '| Lab | Đo ở lượt 17:10 ngày 14/12/2026: `amc-auto-pg` đang chạy trên loopback (lư'
+    OLD: 0
+    NEW: 5
+--- line 44: old 8411 -> new 8411 chars | head: ': **Checkpoint cho lượt kế (ghi lúc 17:10 ngày 14/12/2026).** Việc ưu tiên: lượt 97 lấy khóa bằng mã'
+    OLD: 0
+    NEW: 5
+--- line 53: old 657 -> new 657 chars | head: 'iệu module và đóng L3. Tiến độ lượt 17:10 ngày 14/12/2026 (`ecc2f15`): phần bốn đạt trọn trên SQLite'
+    OLD: 0
+    NEW: 5
+--- line 65: old 256 -> new 256 chars | head: '» tính lúc đọc, ở `ecc2f15` từ lượt 17:10 ngày 14/12/2026; quyết định của khách gắn với digest của n'
+    OLD: 0
+    NEW: 5
+--- line 67: old 689 -> new 689 chars | head: '| Lượt 96 (AD-60, ghi lúc 17:10 ngày 14/12/2026): route gán người phụ trách của module hỗ '
+    OLD: 0
+    NEW: 5
+--- line 69: old 1000 -> new 1000 chars | head: ' lỗi, 0 xfail, 43 subtest đạt (lượt 17:10 ngày 14/12/2026, cây `ecc2f15`; sàn và lý do mỗi lần tăng '
+    OLD: 0
+    NEW: 5
+--- line 73: old 233 -> new 233 chars | head: ' 6/6 đột biến, `2d4fb97`); Lượt 96 (17:10): mã phần bốn của AD-60 (việc của sự kiện, hạn mang múi gi'
+    OLD: 0
+    NEW: 5
+--- line 77: old 29 -> new 29 chars | head: '### ARCHIVE LINE (2231 chars)'
+    OLD: 1
+    NEW: 3
+--- line 78: old 1000 -> new 1000 chars | head: '| 2026-12-14, 16:22 đến 17:10 | AD-60 | Mã phần bốn của AD-60 (hậu cần sự kiện: `influen'
+    OLD: 0
+    NEW: 5
+--- line 79: old 1000 -> new 1000 chars | head: '4 thu thập (754 đạt, 470 bỏ qua, 0 lỗi, 0,00 s, xong lúc 00:00), sàn tăng 4 đạt và 4 bỏ qua. Ứng dụn'
+    OLD: 0,00 s, xong lúc 00:00), sàn tăng 4 đạt và 4 bỏ qua. Ứng dụng báo lịch `enabled` 1, `active` ở đầu lượt (7 phút sau lượt trước). Sổ do một tác tử chỉ đọc đọc thay phiên chính, trọn 484 dòng bọc (407 dòng không trống). | `ecc2f15` (mã phần bốn, migration v5, phép thử, khóa runtime) và commit sổ của lượt này | `test_influence_execution.py`
+    NEW: 745,82 s, xong lúc 17:12), sàn tăng 4 đạt và 4 bỏ qua. Ứng dụng báo lịch `enabled` 1, `active` ở đầu lượt (7 phút sau lượt trước). Sổ do một tác tử chỉ đọc đọc thay phiên chính, trọn 484 dòng bọc (407 dòng không trống). | `ecc2f15` (mã phần bốn, migration v5, phép thử, khóa runtime) và commit sổ của lượt này | `test_influence_execution.p
+--- line 80: old 231 -> new 233 chars | head: ' + `test_influence.py` SQLite 21/22 bỏ qua, lab 42/42; 5/5 đ'
+    OLD: 
+    NEW: y`
+--- line 84: old 28 -> new 28 chars | head: '### ARCHIVE LINE (660 chars)'
+    OLD: 0
+    NEW: 2
+--- line 85: old 660 -> new 662 chars | head: 'ên SQLite, cây sạch `ecc2f15`, lượt 17:10 ngày 14/12/2026 | 1224 thu thập, 754 đạt, 470 bỏ qua, 0 lỗ'
+    OLD: 0 ngày 14/12/2026 | 1224 thu thập, 754 đạt, 470 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (0,00
+    NEW: 5 ngày 14/12/2026 | 1224 thu thập, 754 đạt, 470 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (745,82
+--- line 86: old 28 -> new 28 chars | head: '### ARCHIVE LINE (895 chars)'
+    OLD: 5
+    NEW: 7
+--- line 87: old 895 -> new 897 chars | head: 'MC_TEST_PG=1`), cây `ecc2f15`, lượt 17:10 ngày 14/12/2026; kiểm kê, bề rộng và đột biến | PostgreSQL'
+    OLD: 0 ngày 14/12/2026; kiểm kê, bề rộng và đột biến | PostgreSQL lab: 42 đạt, 0 bỏ qua, 0 lỗi (0.00
+    NEW: 5 ngày 14/12/2026; kiểm kê, bề rộng và đột biến | PostgreSQL lab: 42 đạt, 0 bỏ qua, 0 lỗi (159.71
+lines 96; identical 76; differing 20

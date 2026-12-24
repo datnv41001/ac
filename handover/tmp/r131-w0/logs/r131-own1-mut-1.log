@@ -1,0 +1,10 @@
+tree fe8e5f6 uncommitted=0 | mutation 1 (sow_pointer without its author clause: the move of the pointer to an existing revision written by another actor is accepted) against amc_test_r131_mut, started 12:49:54 on 2026-12-18
+.F                                                                       [100%]
+================================== FAILURES ===================================
+_ test_the_pointer_moves_only_to_the_next_revision_the_actor_wrote[postgres] __
+tests\test_commercial.py:263: in test_the_pointer_moves_only_to_the_next_revision_the_actor_wrote
+    assert raw_pointer(bind, owner, owner["tenant"], mine["id"], 3) == "42501"
+E   AssertionError: assert None == '42501'
+E    +  where None = raw_pointer(Engine(postgresql+psycopg://amc_runtime:***@127.0.0.1:51500/amc_test_r131_mut), {'id': '66e015fd-07b2-4a54-8a04-9b347828e0b5', 'tenant': 'c913a925-c9f9-4962-af19-51b4e06eb319', 'email': 'Agency-99a0a473e4d44171b319ba93ce44df28@example.com', 'password': '5ba96d55f2ba41bc9bac2d74eacac16e', ...}, 'c913a925-c9f9-4962-af19-51b4e06eb319', 'ad40078c-0461-4260-a1c8-289173850778', 3)
+1 failed, 1 passed in 7.18s
+exit=1

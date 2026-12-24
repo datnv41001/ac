@@ -1,0 +1,331 @@
+--- a/app/static/billing-desk.js
++++ b/app/static/billing-desk.js
+@@ -7,16 +7,29 @@
+    client contact has nothing on this page. Part two of AD-59 adds the trial on the subscribe form and on the card, the proration
+    preview of a plan change (a pure calculation of the server, offered to a decider while the subscription runs) and the credit
+    ledger of the tenant, which a viewer reads, an administrator and the owner write and an editor is not shown; an invoice paid with
+-   credit offers no void. When the server refuses because the page is out of date, the page is read again before
++   credit offers no void.
++   Part three of AD-59 adds the three sections under «Tín dụng»: the assumed payments of an open invoice (the outcome of
++   each is the answer of the one gateway in the server, chosen on the form), the refunds of a succeeded payment (asked,
++   decided and recorded here, never above what is still recorded as its success) and the dunning schedule of a failed one
++   (the policy of the tenant spaces three tries; running the due tries answers for all of them at once; «Đang nợ» still
++   grants work, «Chưa trả» does not until it pays again). The moments of these sections are written in UTC with the zone
++   named, and the amounts in minor units without a currency. An administrator and the owner write, a viewer reads, an
++   editor is not shown any of them; the invoice card learns the state «đã trả» and the subscription card the states
++   «Đang nợ» and «Chưa trả».
++   When the server refuses because the page is out of date, the page is read again before
+    anything else is offered. Every text is written with textContent. */
+ function createBillingDesk(api) {
+   const by = id => document.getElementById(id);
+   const section = by('billing-desk'), catalogue = by('billing-plans'), card = by('billing-subscription'), notice = by('billing-notice'),
+-        block = by('billing-invoices'), previewBox = by('billing-preview'), creditBox = by('billing-credits');
+-  const periodStates = {open:'đang mở',past:'đã qua',closed:'đã đóng'}, invoiceStates = {draft:'nháp',open:'đã phát hành',void:'đã vô hiệu'};
++        block = by('billing-invoices'), previewBox = by('billing-preview'), creditBox = by('billing-credits'),
++        payBox = by('billing-payments'), refundBox = by('billing-refunds'), dunBox = by('billing-dunning');
++  const periodStates = {open:'đang mở',past:'đã qua',closed:'đã đóng'}, invoiceStates = {draft:'nháp',open:'đã phát hành',paid:'đã trả',void:'đã vô hiệu'};
+   const creditKinds = {grant:'Cấp',use:'Dùng',expire:'Hết hạn'};
++  const paymentStates = {succeeded:'Thành công',failed:'Thất bại',pending:'Đang chờ'};
++  const refundStates = {requested:'đã yêu cầu',approved:'đã duyệt',rejected:'đã từ chối',recorded:'đã ghi'};
+   const deciders = ['admin','owner'], granters = ['editor','admin','owner'], readers = ['viewer','admin','owner'];
+-  let tenant='', role='', user='', plans=[], row=null, papers=null, ledger=null, epoch=0, focus=null, draft=null, rateDraft=null, creditDraft=null;
++  let tenant='', role='', user='', plans=[], row=null, papers=null, ledger=null, pays=null, schedule=null, epoch=0, focus=null,
++        draft=null, rateDraft=null, creditDraft=null, payDraft=null, refundDraft=null;
+   const node=(parent,tag,text,className)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(className)n.className=className;parent.append(n);return n;};
+   const root=()=>'/api/tenants/'+encodeURIComponent(tenant)+'/billing';
+   const when=value=>new Date(value).toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'});
+@@ -26,13 +39,22 @@ function createBillingDesk(api) {
+   const money=minor=>{const digits=String(minor).padStart(3,'0');return digits.slice(0,-2).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+','+digits.slice(-2);};
+   /* A moment of the invoice section is written with the day first. */
+   const moment=value=>{const d=new Date(value),pad=n=>String(n).padStart(2,'0');return pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()+' '+pad(d.getHours())+':'+pad(d.getMinutes());};
++  /* A moment of the sections of part three is written in UTC with the zone named: the server holds UTC and the sandbox quotes it as it is. */
++  const momentUTC=value=>{const d=new Date(value),pad=n=>String(n).padStart(2,'0');return pad(d.getUTCDate())+'/'+pad(d.getUTCMonth()+1)+'/'+d.getUTCFullYear()+' '+pad(d.getUTCHours())+':'+pad(d.getUTCMinutes())+' UTC';};
+   const refused=e=>'Không thực hiện được: '+e.message;
+   const decides=()=>deciders.includes(role);
+   const reads=()=>readers.includes(role);
+   const planOf=code=>plans.find(p=>p.code===code);
+   const name=code=>{const found=planOf(code);return found ? found.name : 'mã '+(code || '').slice(0,8);};
++  /* The number of one invoice as the section of the invoices holds it, or its id when that list is not at hand. */
++  const numberOf=id=>{const found=papers && papers.invoices ? papers.invoices.find(x=>x.id===id) : null;return found ? 'số '+found.number : 'mã '+(id || '').slice(0,8);};
++  /* The tries of the dunning schedule that still wait, and the earliest of them: the words of the state «Đang nợ». */
++  const waiting=()=>((schedule && !schedule.error && schedule.attempts) || []).filter(a=>a.state==='scheduled');
++  const nextDue=()=>waiting().reduce((held,a)=>!held || a.scheduled_for<held.scheduled_for ? a : held,null);
+   const state=x=>x.status==='canceled' ? 'Đã hủy; còn dùng đến '+when(x.entitlement.ends_at)+', sau đó kết thúc'
+-    : x.status==='ended' ? 'Đã kết thúc lúc '+when(x.ended_at) : 'Đang dùng';
++    : x.status==='ended' ? 'Đã kết thúc lúc '+when(x.ended_at)
++    : x.status==='past_due' ? 'Đang nợ'+(nextDue() ? ' · còn '+waiting().length+' lần thử, lần kế đến hạn lúc '+momentUTC(nextDue().scheduled_for) : '')
++    : x.status==='unpaid' ? 'Chưa trả: không cấp việc, không mở kỳ mới; thanh toán để dùng lại; hủy được' : 'Đang dùng';
+ 
+   function input(parent,label,kind,extra) {
+     const wrapper=node(parent,'label',label), el=node(wrapper,kind==='textarea'?'textarea':'input');
+@@ -79,6 +101,20 @@ function createBillingDesk(api) {
+         if(generation!==epoch)return;
+         ledger.error=e.message;
+       }
++      /* The payments and the schedule of part three are read the same way: their own refusal is told inside their own
++         sections, and the rest of the page is drawn all the same. */
++      pays={payments:[],error:''};
++      schedule={attempts:[],policy:null,error:''};
++      try {
++        const [paid, planned]=await Promise.all([api(root()+'/payments'), api(root()+'/dunning')]);
++        if(generation!==epoch)return;
++        pays={payments:paid.payments,error:''};
++        schedule={attempts:planned.attempts,policy:planned.policy,error:''};
++      } catch(e) {
++        if(generation!==epoch)return;
++        pays.error=e.message;
++        schedule.error=e.message;
++      }
+     }
+     show(held);
+   }
+@@ -124,9 +160,14 @@ function createBillingDesk(api) {
+     invoices();
+     previewOf(view);
+     creditsOf();
++    paymentsOf();
++    refundsOf();
++    dunningOf();
+     if(!focus)return;
+     const home=focus.number ? block.querySelector('article[data-number="'+focus.number+'"]') : focus.rates ? block.querySelector('.billing-rates')
+-      : focus.credits ? creditBox.querySelector('.billing-credit-panel') : focus.id ? card.querySelector('[data-id="'+focus.id+'"]') : card;
++      : focus.credits ? creditBox.querySelector('.billing-credit-panel') : focus.payments ? payBox.querySelector('.billing-payment-panel')
++      : focus.refunds ? refundBox.querySelector('.billing-refund-panel') : focus.dunning ? dunBox.querySelector('.billing-dunning-panel')
++      : focus.id ? card.querySelector('[data-id="'+focus.id+'"]') : card;
+     const held=home && focus.label ? [...home.querySelectorAll('button')].find(b=>b.textContent===focus.label) : null;
+     const again=held || (home && home.querySelector('h3,h4')) || by('billing-title');
+     if(!held)again.tabIndex=-1;
+@@ -173,9 +214,10 @@ function createBillingDesk(api) {
+     const actions=node(article,'div',null,'billing-actions');
+     /* Nothing can be granted once the subscription is over, so the form is not offered then. */
+     if(granters.includes(role) && held.state!=='none')grant(actions,x);
+-    if(decides() && x.status==='active'){
+-      change(actions,x);
+-      cancel(actions,x,held);
++    /* An unpaid subscription still ends by cancelling; the entitlement it would keep ran out with its last period. */
++    if(decides() && (x.status==='active' || x.status==='unpaid')){
++      if(x.status==='active')change(actions,x);
++      cancel(actions,x,x.status==='active' ? held : {ends_at:x.periods.length ? x.periods[x.periods.length-1].ends_at : null});
+     }
+   }
+ 
+@@ -479,8 +521,218 @@ function createBillingDesk(api) {
+     };
+   }
+ 
++  /* The sections of part three, under «Tín dụng»: the assumed payments of an open invoice, the refunds of a succeeded one and
++     the dunning schedule of a failed one. Each writes through the same path as the invoice section — success and a 409 read the
++     page again, any other refusal keeps what was typed and repeats the server's words alone — and names its moments in UTC. */
++  function paymentsOf() {
++    payBox.replaceChildren();
++    if(!reads() || !row){payBox.hidden=true;return;}
++    payBox.hidden=false;
++    const panel=node(payBox,'section',null,'panel billing-payment-panel');
++    panel.setAttribute('aria-labelledby','billing-payments-title');
++    node(panel,'h3','Thanh toán giả định').id='billing-payments-title';
++    node(panel,'p','Một lần thanh toán giả định trả một hóa đơn đã phát hành; kết quả là câu trả lời của cổng giả định trong máy chủ theo lựa chọn của bạn, không mở kết nối nào và không có tiền thật. Hóa đơn đủ số được ghi là thành công thì thành «đã trả». Tiền tính bằng đơn vị tiền tệ nhỏ (hai chữ số thập phân); tên tiền tệ chưa chọn.');
++    if(pays && pays.error)node(panel,'p','Không đọc được các lần thanh toán: '+pays.error);
++    const open=ledger && !ledger.error ? ledger.invoices.filter(x=>x.due_minor>0) : [];
++    const dues=node(panel,'section',null,'billing-open-dues');
++    node(dues,'h4','Hóa đơn mở còn phải trả ('+open.length+')');
++    if(ledger && ledger.error)node(dues,'p','Không đọc được hóa đơn mở.','empty');
++    else if(!open.length)node(dues,'p','Chưa có hóa đơn mở nào còn phải trả.','empty');
++    else{
++      const list=node(dues,'ul');
++      for(const x of open)node(list,'li','Hóa đơn số '+x.number+' · tổng cộng '+money(x.total_minor)+' · còn phải trả '+money(x.due_minor));
++    }
++    if(decides() && open.length){
++      const local=node(panel,'form',null,'billing-payment');
++      const target=choose(local,'Hóa đơn',open.map(x=>[x.invoice_id,'Hóa đơn số '+x.number+' (còn phải trả '+money(x.due_minor)+')']));
++      const amount=input(local,'Số tiền (đơn vị tiền nhỏ)','number',{min:'1',step:'1'});
++      const outcome=choose(local,'Kết quả giả định',[['succeeded','Thành công'],['failed','Thất bại']]);
++      const note=input(local,'Ghi chú','text',{maxlength:'160',placeholder:'Ví dụ: đợt thanh toán đầu của sandbox',autocomplete:'off'});
++      note.required=false;
++      const button=node(local,'button','Ghi một lần thanh toán giả định');button.type='submit';
++      local.onsubmit=async event=>{
++        event.preventDefault();
++        if(!local.reportValidity())return;
++        const content={invoice_id:target.value,amount_minor:Number(amount.value),simulated_outcome:outcome.value,note:note.value.trim()};
++        /* The key stays while the content is the same, so a request sent again is not a second payment; other content gets a new key. */
++        const seen=JSON.stringify(content);
++        const key=payDraft && payDraft.content===seen ? payDraft.key : crypto.randomUUID();
++        payDraft={key,content:seen};
++        await decide(button,async()=>{
++          const answer=await api(root()+'/invoices/'+encodeURIComponent(content.invoice_id)+'/payments','POST',
++            {amount_minor:content.amount_minor,simulated_outcome:content.simulated_outcome,note:content.note,request_key:key});
++          if(payDraft && payDraft.key===key)payDraft=null;
++          return answer;
++        },answer=>'Đã ghi lần thanh toán giả định cho hóa đơn '+numberOf(answer.payment.invoice_id)+': '+paymentStates[answer.payment.status]
++          +(answer.payment.status==='succeeded' ? ' · mã tham chiếu '+answer.payment.reference : ''),
++          {payments:true,label:'Ghi một lần thanh toán giả định'});
++      };
++    }
++    const listing=node(panel,'section',null,'billing-payments-list');
++    const book=pays && !pays.error ? pays.payments : [];
++    node(listing,'h4','Các lần thanh toán ('+book.length+')');
++    if(!book.length)node(listing,'p','Chưa có lần thanh toán nào.','empty');
++    else{
++      const list=node(listing,'ul');
++      for(const x of book){
++        const line='Hóa đơn '+numberOf(x.invoice_id)+' · '+money(x.amount_minor)+' · '+paymentStates[x.simulated_outcome]
++          +(x.status==='succeeded' ? ' · mã tham chiếu '+x.reference : '')
++          +(x.note ? ' · '+x.note : '')+' · lúc '+momentUTC(x.created_at)+' bởi '+who(x.created_by);
++        const li=node(list,'li',line);
++        /* Under each succeeded payment, the requests for a refund of it. */
++        if(x.status==='succeeded' && x.refunds && x.refunds.length){
++          const inner=node(li,'ul');
++          for(const r of x.refunds)node(inner,'li','Hoàn tiền '+money(r.amount_minor)+' · '+refundStates[r.status]+' · '+r.reason
++            +(r.record_reference ? ' · mã tham chiếu '+r.record_reference : ''));
++        }
++      }
++    }
++  }
++
++  /* The refunds: one form of asking per succeeded payment that still carries something, and every request of the tenant with
++     its decision and its recording. The version sent is the one this page read. */
++  function refundsOf() {
++    refundBox.replaceChildren();
++    if(!reads() || !row){refundBox.hidden=true;return;}
++    refundBox.hidden=false;
++    const panel=node(refundBox,'section',null,'panel billing-refund-panel');
++    panel.setAttribute('aria-labelledby','billing-refunds-title');
++    node(panel,'h3','Hoàn tiền').id='billing-refunds-title';
++    node(panel,'p','Một yêu cầu hoàn tiền hỏi lại một phần của lần thanh toán đã thành công: xin rồi duyệt (hoặc từ chối) rồi ghi mã tham chiếu của tiền đã trả lại; số xin và số duyệt không vượt số đã ghi là thành công của lần thanh toán đó còn lại. Một lần hoàn tiền được ghi làm hóa đơn thiếu thì hóa đơn mở lại.');
++    const done=pays && !pays.error ? pays.payments.filter(x=>x.status==='succeeded') : [];
++    const restOf=x=>x.amount_minor-x.refunds.reduce((sum,r)=>sum+(r.status==='approved' || r.status==='recorded' ? r.amount_minor : 0),0);
++    if(decides()){
++      const rests=done.map(x=>({payment:x,rest:restOf(x)})).filter(held=>held.rest>0);
++      if(!rests.length)node(panel,'p','Không có lần thanh toán nào còn được hoàn.','empty');
++      for(const held of rests){
++        const local=node(panel,'form',null,'billing-refund-ask');
++        node(local,'p','Lần thanh toán của hóa đơn '+numberOf(held.payment.invoice_id)+' · đã thành công '+money(held.payment.amount_minor)
++          +' · còn được hoàn '+money(held.rest));
++        const amount=input(local,'Số tiền (đơn vị tiền nhỏ)','number',{min:'1',step:'1'});
++        const reason=input(local,'Lý do','text',{maxlength:'200',placeholder:'Ví dụ: khách hủy phần việc',autocomplete:'off'});
++        const button=node(local,'button','Xin hoàn tiền');button.type='submit';
++        local.onsubmit=async event=>{
++          event.preventDefault();
++          if(!local.reportValidity())return;
++          const content={payment_id:held.payment.id,amount_minor:Number(amount.value),reason:reason.value.trim()};
++          /* The key stays while the content is the same, so a request sent again is not a second request; other content gets a new key. */
++          const seen=JSON.stringify(content);
++          const key=refundDraft && refundDraft.content===seen ? refundDraft.key : crypto.randomUUID();
++          refundDraft={key,content:seen};
++          await decide(button,async()=>{
++            const answer=await api(root()+'/payments/'+encodeURIComponent(held.payment.id)+'/refunds','POST',
++                                   {amount_minor:content.amount_minor,reason:content.reason,request_key:key});
++            if(refundDraft && refundDraft.key===key)refundDraft=null;
++            return answer;
++          },answer=>'Đã yêu cầu hoàn tiền '+money(answer.amount_minor)+' cho lần thanh toán của hóa đơn '+numberOf(held.payment.invoice_id),
++            {refunds:true,label:'Xin hoàn tiền'});
++        };
++      }
++    }
++    const listing=node(panel,'section',null,'billing-refunds-list');
++    const all=done.flatMap(x=>x.refunds.map(r=>({refund:r,payment:x})));
++    node(listing,'h4','Các yêu cầu hoàn tiền ('+all.length+')');
++    if(!all.length)node(listing,'p','Chưa có yêu cầu hoàn tiền nào.','empty');
++    else{
++      const list=node(listing,'ul');
++      for(const held of all)refundRow(list,held.refund,held.payment);
++    }
++  }
++
++  /* One request for a refund as the server sent it, with the decisions of a decider: a requested one is approved or rejected
++     with a note, an approved one is recorded with the reference of the money returned. The version sent is the one this page
++     read; a refusal keeps what was typed, a 409 reads the page again first. */
++  function refundRow(list,r,payment) {
++    const li=node(list,'li','Hoàn tiền '+money(r.amount_minor)+' cho lần thanh toán của hóa đơn '+numberOf(payment.invoice_id)
++      +' · '+r.reason+' · '+refundStates[r.status]
++      +(r.record_reference ? ' · mã tham chiếu '+r.record_reference : '')
++      +(r.decided_at ? ' · xét lúc '+momentUTC(r.decided_at)+' bởi '+who(r.decided_by) : '')
++      +(r.recorded_at ? ' · ghi lúc '+momentUTC(r.recorded_at) : ''));
++    if(!decides())return;
++    if(r.status==='requested'){
++      const local=node(li,'form',null,'billing-refund-decide');
++      const note=input(local,'Ghi chú duyệt','text',{maxlength:'160',autocomplete:'off'});
++      note.required=false;
++      const yes=node(local,'button','Duyệt');yes.type='submit';
++      const no=node(local,'button','Từ chối');no.type='submit';
++      local.addEventListener('submit',async event=>{
++        event.preventDefault();
++        if(!local.reportValidity())return;
++        const approve=event.submitter!==no;
++        await decide(approve ? yes : no,()=>api(root()+'/refunds/'+encodeURIComponent(r.id)+'/decide','POST',
++          {decision:approve ? 'approve' : 'reject',note:note.value.trim(),expected_version:r.version}),
++          answer=>answer.status==='approved' ? 'Đã duyệt hoàn tiền '+money(answer.amount_minor) : 'Đã từ chối hoàn tiền '+money(answer.amount_minor),
++          {refunds:true,label:approve ? 'Duyệt' : 'Từ chối'});
++      });
++    }
++    if(r.status==='approved'){
++      const local=node(li,'form',null,'billing-refund-record');
++      const reference=input(local,'Mã tham chiếu','text',{maxlength:'80',placeholder:'Ví dụ: refund-001 của sandbox',autocomplete:'off'});
++      const button=node(local,'button','Ghi đã hoàn tiền');button.type='submit';
++      local.onsubmit=async event=>{
++        event.preventDefault();
++        if(!local.reportValidity())return;
++        await decide(button,()=>api(root()+'/refunds/'+encodeURIComponent(r.id)+'/record','POST',
++          {reference:reference.value.trim(),expected_version:r.version}),
++          answer=>'Đã ghi hoàn tiền '+money(answer.amount_minor)+' · mã tham chiếu '+answer.record_reference
++            +(answer.invoice_status==='open' ? ' · hóa đơn mở lại' : ''),
++          {refunds:true,label:'Ghi đã hoàn tiền'});
++      };
++    }
++  }
++
++  /* The dunning schedule: the three tries of a failed invoice, spaced by the policy of the tenant, and the run that answers
++     every attempt that has come due with one answer of the gateway. The card carries the two new states; this section carries
++     the tries and the policy, which a decider changes by its version. */
++  function dunningOf() {
++    dunBox.replaceChildren();
++    if(!reads() || !row){dunBox.hidden=true;return;}
++    dunBox.hidden=false;
++    const panel=node(dunBox,'section',null,'panel billing-dunning-panel');
++    panel.setAttribute('aria-labelledby','billing-dunning-title');
++    node(panel,'h3','Nhắc nợ').id='billing-dunning-title';
++    node(panel,'p','Một lần thanh toán thất bại mở lịch ba lần thử cho hóa đơn còn mở, cách nhau theo chính sách của tenant; trong lúc thuê bao «Đang nợ» việc vẫn được cấp. Hết lịch mà hóa đơn vẫn mở thì thuê bao «Chưa trả»: không cấp việc, không mở kỳ mới; thanh toán để dùng lại; hủy được.');
++    const policy=schedule && !schedule.error ? schedule.policy : null;
++    if(schedule && schedule.error)node(panel,'p','Không đọc được lịch nhắc nợ: '+schedule.error);
++    else if(policy)node(panel,'p','Khoảng ngày giữa các lần thử: '+policy.retry_days.join(' · ')+(policy.version===0 ? ' (mặc định của sandbox)' : ''));
++    if(decides() && policy){
++      const local=node(panel,'form',null,'billing-dunning-policy');
++      const first=input(local,'Khoảng ngày thứ nhất (1 đến 60)','number',{min:'1',max:'60',step:'1',value:String(policy.retry_days[0])});
++      const second=input(local,'Khoảng ngày thứ hai (1 đến 60)','number',{min:'1',max:'60',step:'1',value:String(policy.retry_days[1])});
++      const third=input(local,'Khoảng ngày thứ ba (1 đến 60)','number',{min:'1',max:'60',step:'1',value:String(policy.retry_days[2])});
++      const button=node(local,'button','Đổi lịch nhắc nợ');button.type='submit';
++      local.onsubmit=async event=>{
++        event.preventDefault();
++        if(!local.reportValidity())return;
++        await decide(button,()=>api(root()+'/dunning/policy','POST',
++          {retry_days:[Number(first.value),Number(second.value),Number(third.value)],expected_version:policy.version}),
++          answer=>'Đã đổi lịch nhắc nợ: '+answer.retry_days.join(' · ')+' ngày',{dunning:true,label:'Đổi lịch nhắc nợ'});
++      };
++    }
++    const tries=schedule && !schedule.error ? schedule.attempts : [];
++    const word=a=>a.state==='scheduled' ? 'chờ đến hạn' : a.state==='stopped' ? 'đã dừng' : a.outcome==='paid' ? 'thành công' : a.outcome==='failed' ? 'thất bại' : a.state;
++    const listing=node(panel,'section',null,'billing-attempts-list');
++    node(listing,'h4','Các lần thử ('+tries.length+')');
++    if(!tries.length)node(listing,'p','Chưa có lần thử nào.','empty');
++    else{
++      const list=node(listing,'ul');
++      for(const a of tries)node(list,'li','Lần thứ '+a.attempt_no+' · đến hạn lúc '+momentUTC(a.scheduled_for)+' · '+word(a));
++    }
++    if(!decides())return;
++    const run=node(panel,'form',null,'billing-dunning-run');
++    const outcome=choose(run,'Kết quả giả định',[['succeeded','Thành công'],['failed','Thất bại']]);
++    const go=node(run,'button','Chạy các lần đến hạn');go.type='submit';
++    run.onsubmit=async event=>{
++      event.preventDefault();
++      if(!run.reportValidity())return;
++      await decide(go,()=>api(root()+'/dunning/run','POST',{simulated_outcome:outcome.value}),
++        answer=>answer.ran ? 'Đã chạy '+answer.ran+' lần đến hạn' : 'Không có lần đến hạn nào được chạy',
++        {dunning:true,label:'Chạy các lần đến hạn'});
++    };
++  }
++
+   function scope(t,r,u) {
+-    if(t!==tenant || r!==role || u!==user){epoch++;row=null;focus=null;draft=null;rateDraft=null;creditDraft=null;plans=[];papers=null;ledger=null;notice.textContent='';card.replaceChildren();catalogue.replaceChildren();block.replaceChildren();block.hidden=true;previewBox.replaceChildren();previewBox.hidden=true;creditBox.replaceChildren();creditBox.hidden=true;}
++    if(t!==tenant || r!==role || u!==user){epoch++;row=null;focus=null;draft=null;rateDraft=null;creditDraft=null;payDraft=null;refundDraft=null;plans=[];papers=null;ledger=null;pays=null;schedule=null;notice.textContent='';card.replaceChildren();catalogue.replaceChildren();block.replaceChildren();block.hidden=true;previewBox.replaceChildren();previewBox.hidden=true;creditBox.replaceChildren();creditBox.hidden=true;payBox.replaceChildren();payBox.hidden=true;refundBox.replaceChildren();refundBox.hidden=true;dunBox.replaceChildren();dunBox.hidden=true;}
+     tenant=t;role=r;user=u;
+     /* The subscription of the agency is staff business: a client contact has nothing on this page. */
+     section.hidden=!t || r==='client_viewer';

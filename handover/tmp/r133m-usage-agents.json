@@ -1,0 +1,16 @@
+{
+ "reader": {
+  "rollout": "C:\\Users\\PC\\.zcode\\cli\\rollout\\model-io-sess_subagent_agent_902f1f4c-c89e-4839-9bf1-1c4abf665bf3.jsonl",
+  "meta": "C:\\Users\\PC\\.zcode\\cli\\agents\\sess_75dbaddb-edee-4e0e-99f3-390fddebf949\\agent_902f1f4c-c89e-4839-9bf1-1c4abf665bf3\\metadata.json",
+  "per_request": {
+   "requests": 31,
+   "input": 2172644,
+   "output": 52030,
+   "cache_read": 2006656,
+   "tokens": 2224674
+  },
+  "rollout_sha256": "f3318843faeb1099284f452f0e88e7c0a39d90d5fa7e6f7eafbf1554ff0ef5e9",
+  "tool_uses": 33,
+  "meta_total_tokens": 2224674
+ }
+}

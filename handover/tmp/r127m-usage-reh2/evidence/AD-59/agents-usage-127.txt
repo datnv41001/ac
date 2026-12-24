@@ -1,0 +1,58 @@
+TURN_STARTED_UTC=2026-12-17T18:26:40.976Z
+MAIN_TURNS=2
+MAIN_TOKENS=31994995
+MAIN_AS_OF_UTC=2026-12-17T19:11:43.045Z
+MAIN_REQUESTS=114
+MAIN_TOOL_CALLS=171
+MAIN_COMPACTIONS=1
+MAIN_SUBAGENTS_STARTED=3
+MAIN_TURN_1_STARTED_UTC=2026-12-17T18:26:40.976Z
+MAIN_TURN_1_LAST_UTC=2026-12-17T18:29:42.540Z
+MAIN_TURN_1_TOKENS=3178783
+MAIN_TURN_2_STARTED_UTC=2026-12-17T18:32:28.341Z
+MAIN_TURN_2_LAST_UTC=2026-12-17T19:11:43.045Z
+MAIN_TURN_2_TOKENS=28816212
+READER_TOKENS=6720313
+READER_TOOL_USES=54
+READER_MS=582357
+READER_FIRST_UTC=2026-12-17T18:35:47.356Z
+READER_LAST_UTC=2026-12-17T18:45:27.035Z
+READER_INPUT=6661883
+READER_CACHE_READ=6362112
+READER_OUTPUT=58430
+READER_REQUESTS=40
+FACTS_TOKENS=8232903
+FACTS_TOOL_USES=91
+FACTS_MS=571112
+FACTS_FIRST_UTC=2026-12-17T18:35:44.826Z
+FACTS_LAST_UTC=2026-12-17T18:45:16.564Z
+FACTS_INPUT=8182226
+FACTS_CACHE_READ=7969664
+FACTS_OUTPUT=50677
+FACTS_REQUESTS=70
+SUBAGENT_TOKENS=14953216
+SUBAGENT_REQUESTS=110
+SUBAGENT_TOOL_USES=145
+
+Usage of the agents of AMC run 127, measured after the release from the application's own records (tool tmp/r127m_usage_evidence.py).
+No id is written here. «tokens» is the application's totalTokens of a model request (input + output; the input counts the cached
+input tokens too). The sums per request of the model-io rollout files equal the numbers of the application's completion events
+and of the agent folders' metadata (asserted by the tool): cross-checked, not copied from a notification.
+
+Main session (the application log: the cumulative token counter of its model requests; the counter RESTARTS AT EVERY TURN, so the
+run is the sum of the last counter value of each of its 2 turn(s); the first turn is the arrival of the prompt at
+The turns of a run are counted from the first turn.started after the release of the run before; when the post-release work of the
+run before spilled into a turn of its own, that turn is counted HERE (the rule is stated, never corrected per run):
+2026-12-17 18:26:40.976 Z, the later turns were opened by later prompts and notifications delivered to the session while the run went on):
+  31994995 tokens as of 2026-12-17 19:11:43.045 Z (the last turn goes on while this file is written and reported),
+  turn 1: 3178783 tokens (started 2026-12-17 18:26:40.976 Z, last request 2026-12-17 18:29:42.540 Z)
+  turn 2: 28816212 tokens (started 2026-12-17 18:32:28.341 Z, last request 2026-12-17 19:11:43.045 Z)
+  114 model requests, 171 tool calls (3 of them launched the subagents),
+  1 automatic context compactions.
+
+reader agent, one session (2026-12-17 18:35:47.356 Z to 2026-12-17 18:45:27.035 Z): 6720313 tokens = input 6661883 (cache read 6362112) + output 58430; 40 model requests; 54 tool uses; 582357 ms.
+
+facts agent, one session (2026-12-17 18:35:44.826 Z to 2026-12-17 18:45:16.564 Z): 8232903 tokens = input 8182226 (cache read 7969664) + output 50677; 70 model requests; 91 tool uses; 571112 ms.
+
+Subagents together: 14953216 tokens, 110 model requests, 145 tool uses.
+Model calls of the PRODUCT (amc-auto-model): none in this run (closing-facts-127.json).

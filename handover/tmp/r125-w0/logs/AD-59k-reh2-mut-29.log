@@ -1,0 +1,33 @@
+tree 3ac49c4 | probe_mutate.py test_the_note_of_a_refund_decision_is_kept_with_the_refund {"name": "write_decision", "old": "REFUSALS[\"refund_state\"]", "new": "REFUSALS[\"refund_version\"]"} | started 21:59:19
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_____________________________ test_probe[sqlite] ______________________________
+<string>:2: in test_probe
+    ???
+..\probe_mutate.py:93: in _probe
+    _test(**values)
+tests\test_billing_payments.py:331: in test_the_note_of_a_refund_decision_is_kept_with_the_refund
+    refused(api.post(path + f"/refunds/{with_note['id']}/decide", headers=owner["headers"],
+tests\test_billing_payments.py:81: in refused
+    assert word in response.json()["detail"].lower(), response.json()["detail"]
+E   AssertionError: Yêu cầu hoàn tiền đã thay đổi từ lúc được đọc
+E   assert 'không còn ở trạng thái này' in 'yêu cầu hoàn tiền đã thay đổi từ lúc được đọc'
+E    +  where 'yêu cầu hoàn tiền đã thay đổi từ lúc được đọc' = <built-in method lower of str object at 0x000002820C030710>()
+E    +    where <built-in method lower of str object at 0x000002820C030710> = 'Yêu cầu hoàn tiền đã thay đổi từ lúc được đọc'.lower
+____________________________ test_probe[postgres] _____________________________
+<string>:2: in test_probe
+    ???
+..\probe_mutate.py:98: in _probe
+    raise AssertionError("the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)")
+E   AssertionError: the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)
+============================== warnings summary ===============================
+..\..\..\..\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:915
+  C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:915: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; agency_fixtures
+    self.import_plugin(import_spec, consider_entry_points=True)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED ::test_probe[sqlite] - AssertionError: Yêu cầu hoàn tiền đã thay đổi t...
+FAILED ::test_probe[postgres] - AssertionError: the test stayed green with th...
+2 failed, 1 warning in 4.75s
+pytest exit=1

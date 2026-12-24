@@ -1,0 +1,56 @@
+..s.s.ss..s.s.s.s.s.s.sssss..s.s.s.s.s.s.s.ss..s.s.s.s.s.sFs.s.sFs.s.sss [ 97%]
+s.                                                                       [100%]
+================================== FAILURES ===================================
+_____ test_an_unpaid_subscription_pays_again_and_can_be_cancelled[sqlite] _____
+tests\test_billing_payments.py:325: in test_an_unpaid_subscription_pays_again_and_can_be_cancelled
+    assert dunning["attempts"] and all(attempt["state"] == "stopped" for attempt in dunning["attempts"])
+E   AssertionError: assert ([{'id': 'fcf52bdc-7e9d-4f96-bbf3-ff11d8a0784b', 'invoice_id': '719a14c2-eb70-47f2-9bbd-1c3463ef5da8', 'payment_id': 'd...': '719a14c2-eb70-47f2-9bbd-1c3463ef5da8', 'payment_id': 'df3818e9-5790-443b-b23d-af3e57e9b1f4', 'attempt_no': 3, ...}] and False)
+E    +  where False = all(<generator object test_an_unpaid_subscription_pays_again_and_can_be_cancelled.<locals>.<genexpr> at 0x0000021D789C7C60>)
+_____ test_a_recorded_refund_reopens_the_invoice_it_leaves_short[sqlite] ______
+tests\test_billing_payments.py:410: in test_a_recorded_refund_reopens_the_invoice_it_leaves_short
+    assert credits["invoices"] == [{"invoice_id": invoice["id"], "number": invoice["number"], "total_minor": 199000,
+E   AssertionError: assert [{'invoice_id...nor': 0, ...}] == [{'invoice_id...nor': 0, ...}]
+E     
+E     At index 0 diff: {'invoice_id': 'a3197919-2abf-48f6-9a74-b3abef2f4ac7', 'number': 1, 'total_minor': 199000, 'credited_minor': 0, 'due_minor': 50000} != {'invoice_id': 'a3197919-2abf-48f6-9a74-b3abef2f4ac7', 'number': 1, 'total_minor': 199000, 'credited_minor': 0, 'due_minor': 149000}
+E     Use -v to get more diff
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_billing.py:165: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing.py:248: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing.py:393: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing.py:440: Real version table and startup check required
+SKIPPED [1] tests\test_billing_invoicing.py:193: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_invoicing.py:235: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_invoicing.py:274: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_invoicing.py:300: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_invoicing.py:327: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_invoicing.py:372: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_invoicing.py:483: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_invoicing.py:512: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_invoicing.py:586: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_invoicing.py:590: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_invoicing.py:594: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_balance.py:148: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_balance.py:201: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_balance.py:243: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_balance.py:293: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_balance.py:340: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_balance.py:366: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_balance.py:436: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_balance.py:515: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_balance.py:573: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:158: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:176: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:196: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:220: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:243: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:279: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:304: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:328: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:355: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:389: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:414: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:463: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:534: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:590: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:646: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+2 failed, 33 passed, 39 skipped in 39.04s

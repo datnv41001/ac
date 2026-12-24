@@ -1,0 +1,1 @@
+{"file": "app/support_ops_models.py", "after": "-", "old": "WHEN (OLD.status = 'closed')", "new": "WHEN (OLD.status = 'never_closed')"}

@@ -1,0 +1,62 @@
+AD-59, run 123 — page of part three on #/billing (scratch clone only, uncommitted)
+Clone: $W/tmp/r123-clone (branch main at 5e78f8f, clean before work). Workspaces: logs in $W/tmp/r123-w/logs/, screenshots and observations in $W/tmp/r123-w/evidence/, sheet texts in $W/tmp/r123-page/. The real repo, lab, docs/ and every other directory were not touched; no API, migration or fingerprint change; SQLite only.
+
+(1) STATUS, NUMSTAT, FILE — verbatim
+$ git status --short
+ M app/static/billing-desk.css
+ M app/static/billing-desk.js
+ M app/static/index.html
+ M tests/browser_billing.py
+$ git diff --numstat
+17	0	app/static/billing-desk.css
+262	10	app/static/billing-desk.js
+3	0	app/static/index.html
+271	0	tests/browser_billing.py
+(no deletions in tests/browser_billing.py; the three existing journeys are untouched and green)
+$ file app/static/billing-desk.js app/static/billing-desk.css app/static/index.html tests/browser_billing.py
+app/static/billing-desk.js:  Unicode text, UTF-8 text, with very long lines (558), with CRLF line terminators
+app/static/billing-desk.css: ASCII text, with CRLF line terminators
+app/static/index.html:       HTML document, Unicode text, UTF-8 text, with very long lines (547), with CRLF line terminators
+tests/browser_billing.py:    Python script, Unicode text, UTF-8 text executable, with CRLF line terminators
+(line endings verified pure CRLF in all four files: 0 lone LF, 0 lone CR)
+
+Checks run (all from the clone, SQLite only): pytest tests/browser_billing.py -q --tb=short → 4 passed twice (67.96 s, 72.96 s); pytest tests/test_billing_payments.py tests/test_billing.py tests/test_billing_invoicing.py tests/test_billing_balance.py tests/test_body_identifier_inventory.py -q --tb=short → 38 passed, 43 skipped (same as before the change); ruff check app tests → All checks passed!. No AMC_TEST_PG was set; no token or password printed.
+
+(2) RED RUN AND FINAL GREEN RUN — last three log lines, verbatim
+Red (new journey against the unmodified page; kept in logs/AD-59i-page-red-journey4.log):
+=========================== short test summary info ===========================
+FAILED tests/browser_billing.py::test_owner_pays_fails_runs_dunning_and_refunds_through_the_page[sqlite]
+1 failed, 3 deselected in 19.14s
+(the failure is the missing control: locator("#billing-desk").locator(".billing-payment").get_by_label("Hóa đơn").locator("option") resolved to 0 elements)
+Final green (full browser suite, second run; logs/AD-59i-page-green2-full.log):
+....                                                                     [100%]
+4 passed in 72.96s (0:01:12)
+(kept logs: AD-59i-page-red-journey4.log, AD-59i-page-green1-journey4.log, AD-59i-page-green1-full.log, AD-59i-page-green2-full.log, AD-59i-page-green3-journey4-evidence.log, AD-59i-page-api-suites.log)
+
+(3) FOURTH JOURNEY — steps timings and audit readings
+steps (ms, from browser-observations-payments.json): failed_pay_to_card_ms 125, run_to_card_ms 203, ask_to_list_ms 109, decide_to_list_ms 109, record_to_invoice_ms 109.
+Audit readings: 18 — stages payments-empty, payments-due (owner, card «Đang nợ») and payments-read (viewer), each at 1440x900, 820x1000, 390x844 in light and dark with reduced motion; reflow true everywhere (no horizontal scroll at 390 px), contrast minimum ratio 6.923, 0 contrast failures, 0 unresolved, 0 running motion. Screenshots payments-<stage>-<width>-<mode>.png in $W/tmp/r123-w/evidence/.
+
+(4) EXACT NAMES AS BUILT
+Containers (after #billing-credits inside #billing-desk): #billing-payments, #billing-refunds, #billing-dunning.
+Headings: «Thanh toán giả định» (billing-payments-title), «Hoàn tiền» (billing-refunds-title), «Nhắc nợ» (billing-dunning-title); sub-headings «Hóa đơn mở còn phải trả (N)», «Các lần thanh toán (N)», «Các yêu cầu hoàn tiền (N)», «Các lần thử (N)».
+Forms (classes): .billing-payment, .billing-refund-ask, .billing-refund-decide, .billing-refund-record, .billing-dunning-policy, .billing-dunning-run (panels .billing-payment-panel, .billing-refund-panel, .billing-dunning-panel).
+Labels: «Hóa đơn», «Số tiền (đơn vị tiền nhỏ)», «Kết quả giả định» (choices «Thành công», «Thất bại»), «Ghi chú» (optional), «Lý do», «Ghi chú duyệt» (optional), «Mã tham chiếu», «Khoảng ngày thứ nhất/hai/ba (1 đến 60)».
+Buttons: «Ghi một lần thanh toán giả định», «Xin hoàn tiền», «Duyệt», «Từ chối», «Ghi đã hoàn tiền», «Đổi lịch nhắc nợ», «Chạy các lần đến hạn».
+Status words: payments «Thành công», «Thất bại», «Đang chờ»; refunds «đã yêu cầu», «đã duyệt», «đã từ chối», «đã ghi»; attempts «chờ đến hạn», «thành công», «thất bại», «đã dừng»; invoice state «đã trả»; card «Đang nợ · còn N lần thử, lần kế đến hạn lúc … UTC» and «Chưa trả: không cấp việc, không mở kỳ mới; thanh toán để dùng lại; hủy được». All new moments are rendered in UTC with the zone named; amounts keep the page's minor-unit wording with no currency name.
+Observations file: browser-observations-payments.json.
+
+(5) SHEET TEXTS — verbatim
+field8-page.txt:
+Bổ sung ở lượt 123 (HH:MM ngày 17/12/2026), trước khi vẽ trang, cho trang của phần ba: ba mục mới đứng dưới mục «Tín dụng» trên trang `#/billing` — «Thanh toán giả định» (ô `billing-payments`), «Hoàn tiền» (ô `billing-refunds`) và «Nhắc nợ» (ô `billing-dunning`); `viewer` đọc cả ba, `admin` và `owner` ghi, `editor` không có mục nào, người liên hệ của khách không có lối vào. Mục «Thanh toán giả định» liệt kê các hóa đơn mở với số còn phải trả, có mẫu «Ghi một lần thanh toán giả định» (chọn «Hóa đơn», «Số tiền (đơn vị tiền nhỏ)», «Kết quả giả định» với hai lựa chọn «Thành công» và «Thất bại», «Ghi chú» không bắt buộc) gửi `amount_minor`, `simulated_outcome`, `request_key` và `note` tới `POST /invoices/<invoice_id>/payments`, rồi liệt kê các lần thanh toán mới nhất trước với số hóa đơn, số tiền, kết quả tiếng Việt («Thành công», «Thất bại»), mã tham chiếu khi thành công, ghi chú và lúc chạy theo UTC có ghi múi giờ; dưới mỗi lần thành công là các yêu cầu hoàn tiền của lần đó. Mục «Hoàn tiền» có mẫu «Xin hoàn tiền» (số tiền, «Lý do») cho mỗi lần thanh toán thành công còn được hoàn, gửi `amount_minor`, `reason`, `request_key`, và sổ các yêu cầu mới nhất trước với số tiền, lý do, trạng thái tiếng Việt («đã yêu cầu», «đã duyệt», «đã từ chối», «đã ghi»), người và lúc xét, mã tham chiếu; yêu cầu «đã yêu cầu» có ô «Ghi chú duyệt» với hai lệnh «Duyệt» và «Từ chối» gửi `decision`, `note`, `expected_version` tới `POST /refunds/<refund_id>/decide`; yêu cầu «đã duyệt» có ô «Mã tham chiếu» với lệnh «Ghi đã hoàn tiền» gửi `reference`, `expected_version` tới `POST /refunds/<refund_id>/record`. Mục «Nhắc nợ» đi với hai trạng thái mới của thẻ thuê bao — «Đang nợ» với số lần thử còn lại và lần kế đến hạn lúc nào, «Chưa trả: không cấp việc, không mở kỳ mới; thanh toán để dùng lại; hủy được» (lệnh hủy vẫn được chào khi chưa trả) — và ghi chính sách của tenant, mẫu «Đổi lịch nhắc nợ» (ba khoảng ngày 1 đến 60 tăng dần, gửi `retry_days` và `expected_version` tới `POST /dunning/policy`), các lần thử với lần thứ, đến hạn lúc và kết quả («chờ đến hạn», «thành công», «thất bại», «đã dừng»), và mẫu «Chạy các lần đến hạn» với một lựa chọn «Kết quả giả định» chung cho mọi lần đến hạn, gửi `simulated_outcome` tới `POST /dunning/run`; thẻ hóa đơn học thêm trạng thái «đã trả». Sau một lần ghi thành công trang đọc lại mọi thứ qua đường đọc sẵn của trang và ghi câu xác nhận của máy chủ; từ chối 409 thì trang đọc lại trước rồi hiển thị đúng lời từ chối của máy chủ, từ chối khác giữ nội dung đã gõ và chỉ nói lời của máy chủ, trang không tự đặt lời từ chối nào. Không đổi API nào nên không có fingerprint mới (tệp dưới `app/static` và phép thử nằm ngoài fingerprint); không ghi tên tiền tệ nào.
+field11-page.txt (441 characters):
+Lượt 123: hành trình thứ tư `test_owner_pays_fails_runs_dunning_and_refunds_through_the_page` trong `tests/browser_billing.py`: thanh toán «Thất bại» đưa thẻ sang «Đang nợ», chạy lần đến hạn với «Thành công» trả nốt hóa đơn, hoàn tiền xin–duyệt–ghi mở lại hóa đơn, một 409 được đọc lại trước; `viewer` đọc, `editor` không có mục; số đo và ảnh 1440/820/390 px sáng–tối, giảm chuyển động, 18 lần đọc trong `browser-observations-payments.json`.
+
+(6) DEVIATIONS, NOTES, UNVERIFIED
+- The invoice state map gained one word, paid: 'đã trả' (billing-desk.js invoiceStates), so a paid invoice is not drawn with an undefined state; existing states render exactly as before and no existing journey asserts that heading.
+- The refunds list shows the decider's id and the decision moment instead of the reviewer's note: the API's refund view (app/billing_payments.py, refund_view) carries no note field, so the page cannot display it. The note typed at «Duyệt»/«Từ chối» is sent as `note` per the contract; on SQLite write_decision does not persist it (only the PostgreSQL function receives it). Sheet text says «người và lúc xét», not the note.
+- The card's «Hủy thuê bao» is now offered also for unpaid (the brief's «hủy được»); «Đổi gói» stays offered only while active. When nothing is in force the cancel label names the last period's end.
+- The refusal the journey exercises is 409 «Số tiền không vượt số còn phải trả của hóa đơn» (a payment above what the open invoice still owes). The same-request-key-with-other-content case cannot be produced from the page: a changed form carries a new request key, as the sheet's idempotency design intends.
+- One intermediate run of journey 4 failed on a page bug (the first build sent `invoice_id` inside the payment body; the route forbids extra fields, 422) and was fixed by sending only the fields the route accepts; its log was overwritten by the passing re-run under the same name (AD-59i-page-green1-journey4.log), so that failed log is not kept. The red run and both full green runs are kept.
+- audit() in journey 4 follows journeys 2 and 3 (no focus anchor, screenshots of the whole #billing-desk).
+- Not run / not verified: the PostgreSQL arm of the API routes (skipped; AMC_TEST_PG deliberately unset), the lab, mutations, the full test floor, and the other browser suites. Keyboard-only operation is exercised by the journey through native controls; no separate screen-reader audit was run.

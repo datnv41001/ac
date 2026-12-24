@@ -1,0 +1,40 @@
+NOTE: /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r128-records-clone exists from an earlier attempt; this attempt clones into /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r128-records-clone-16
+=== setup (attempt 15, clone /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r128-records-clone-16) ===
+input copy r128-server-files-collect.txt: sha256[:16] ba93be27f42c551f
+input copy agent-128-read.txt: sha256[:16] 78ec8043f698b9f7
+input copy agent-128-facts.txt: sha256[:16] 1909ea664f1ef3d2
+input copy r128m-usage-agents.json: sha256[:16] 5d8fbac0267e8abe
+input copy r128-ledger-wrapped.txt: sha256[:16] bcc8c8f070fa2417
+input copy evidence/AD-19/full-run.json: sha256[:16] 1ef06043218a9f2e
+public logs copied; release of run 127 at 03:01:20 (asserted)
+runtime check and automation placeholders copied from run 127 (part A of the real run overwrites both with the REAL checks)
+fictitious run-begin token (32 hex, not a token of any run) 740bda117121fe841d46bd8f4fbb163b
+lock of this run: item=AD-59 started 2026-12-18T04:06:23 (release of run 127 at 03:01:20: gap 65 minutes)
+model logs: placeholders `before: 0` / `after: 0`; lab versions placeholder with the billing first line
+PG placeholder log: 1319 progress places, F at [181, 828, 830], s at [464, 473, 530, 935, 1245, 1247], summary «3 failed, 1310 passed, 6 skipped, 43 subtests passed», exit=1, .times wall 90 s
+journeys placeholder log: 60 progress places (green, exit 0, files:37); moved-folder listing with the three folders
+r128-agent-w ready under C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r128-agent-w
+tool in workspace identical: run_close.py
+tool in workspace identical: run_docs_lib.py
+tool in workspace identical: r128.py
+tool in workspace identical: r128_messages.py
+tool in workspace identical: r128_spotcheck.py
+tool in workspace identical: r128_evidence.py
+tool in workspace identical: r128_redacted.py
+tool in workspace identical: r128_title.py
+tool in workspace identical: r128_previewdiff.py
+=== part A (rehearsal: the REAL runtime check at the head of the clone) ===
+A start 04:16:24
+REHEARSAL: no lock taken (run-begin is the main session's step), no model measure, no automation check, no lab versions
+RESULT: APPROVED
+A end 04:16:27
+=== dry run of r128.py — part C without WRITE=1 stops here for the preview reading ===
+dry run exit 1 (log /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r128-agent-w/logs/AD-59n-dry-1.out)
+Việc kế: lượt 128 là lượt đóng hạng mục AD-59 (chạy lại toàn bộ hành trình Chromium và bộ PostgreSQL đầy đủ trên nhánh lab, đối chiếu trường 10 bằng lệnh, phiếu sang lưu trữ phần E)
+the demoted head of «Bộ đầy đủ có PostgreSQL» keeps the words «trên cây sạch `ec7f755`»: 13:58 đến 15:02 ngày 15/12/2026 trên cây sạch `ec7f755` (lượ
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r128-agent-w\tmp\r128.py", line 566, in <module>
+    if len(STILL) == 3:
+       ^^^^^^^^^^
+TypeError: object of type 're.Match' has no len()
+DRY RUN FAILED (1)
+PART C (DRY) FAILED

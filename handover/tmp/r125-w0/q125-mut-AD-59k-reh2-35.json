@@ -1,0 +1,1 @@
+{"test": "tests/test_billing_payments.py::test_the_policy_of_the_tenant_decides_the_schedule", "fixtures": {"test_billing_payments": ["clock", "lab"]}, "plugins": ["agency_fixtures", "conftest"], "arguments": ["api"], "target": {"module": "app.billing_payments", "name": "set_policy", "old": "if body.expected_version != 0:", "new": "if body.expected_version != -1:"}}

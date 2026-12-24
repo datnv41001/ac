@@ -1,0 +1,13 @@
+NOTE: /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r128-records-clone exists from an earlier attempt; this attempt clones into /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r128-records-clone-33
+=== setup (attempt 32, clone /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r128-records-clone-33) ===
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r128_rehearse_setup.py", line 211, in <module>
+    f"_________________ {bill_id.split('::')[1]} _{_ * 10}",
+                                                   ^
+NameError: name '_' is not defined. Did you mean: 'm_'?
+SETUP FAILED
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r128_rehearse_setup.py", line 211, in <module>
+    f"_________________ {bill_id.split('::')[1]} _{_ * 10}",
+                                                   ^
+NameError: name '_' is not defined. Did you mean: 'm_'?

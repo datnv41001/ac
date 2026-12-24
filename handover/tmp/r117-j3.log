@@ -1,0 +1,15 @@
+tree a41a73b+page files (clone, uncommitted) | journey tests/browser_billing.py -k invoices with the new page, AMC_TEST_PG unset, started 00:59:06 on 2026-12-16
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_owner_enters_a_tax_rate_issues_and_voids_invoices_through_the_page[sqlite] _
+tests\browser_billing.py:392: in test_owner_enters_a_tax_rate_issues_and_voids_invoices_through_the_page
+    expect(desk.locator(".billing-rates li")).to_have_text(listed[:1])
+E   AssertionError: Locator expected to have text '['VAT của sandbox · 100 phần nghìn · hiệu lực từ 01/01/2026 00:00']'
+E   Actual value: ['VAT của sandbox · 100 phần nghìn · hiệu lực từ 00:00 1/1/26'] 
+E   Call log:
+E     - Expect "to_have_text" locator("#billing-desk").locator(".billing-rates li") with timeout 5000ms
+E     - waiting for locator("#billing-desk").locator(".billing-rates li")
+E       2 × locator resolved to 0 elements
+E       12 × locator resolved to 1 element
+1 failed in 9.20s
+pytest exit=1

@@ -1,0 +1,1282 @@
+{
+ "read_at_commit": "4821b76",
+ "routes_with_body": 69,
+ "routes_with_a_secret_field": 6,
+ "secret_routes_sanitized": 6,
+ "secret_routes_tested": 6,
+ "sanitized_endpoints": [
+  "register",
+  "login",
+  "verify_email",
+  "preview_link",
+  "accept_link",
+  "reauthenticate"
+ ],
+ "routers_included_outside_main": [
+  "app/c3_studio_routes.py:25"
+ ],
+ "routers_included_in_main": 22,
+ "mounts": [
+  "app/main.py:89"
+ ],
+ "exception_handlers_and_middleware": [
+  "app/main.py:524",
+  "app/main.py:527"
+ ],
+ "body_routes_without_session": [
+  "POST /api/auth/register",
+  "POST /api/auth/login"
+ ],
+ "secret_routes": [
+  {
+   "method": "POST",
+   "path": "/api/auth/verify-email",
+   "endpoint": "app.identity.verify_email",
+   "fields": {
+    "token": "SecretStr"
+   },
+   "secret_fields": [
+    "token"
+   ],
+   "session_required": true,
+   "sanitized_by_validation_handler": true,
+   "invalid_body_tested": true
+  },
+  {
+   "method": "POST",
+   "path": "/api/auth/reauthenticate",
+   "endpoint": "app.device_api.reauthenticate",
+   "fields": {
+    "password": "SecretStr"
+   },
+   "secret_fields": [
+    "password"
+   ],
+   "session_required": true,
+   "sanitized_by_validation_handler": true,
+   "invalid_body_tested": true
+  },
+  {
+   "method": "POST",
+   "path": "/api/me/invitation-link",
+   "endpoint": "app.recipients.preview_link",
+   "fields": {
+    "token": "SecretStr"
+   },
+   "secret_fields": [
+    "token"
+   ],
+   "session_required": true,
+   "sanitized_by_validation_handler": true,
+   "invalid_body_tested": true
+  },
+  {
+   "method": "POST",
+   "path": "/api/me/invitation-link/accept",
+   "endpoint": "app.recipients.accept_link",
+   "fields": {
+    "token": "SecretStr"
+   },
+   "secret_fields": [
+    "token"
+   ],
+   "session_required": true,
+   "sanitized_by_validation_handler": true,
+   "invalid_body_tested": true
+  },
+  {
+   "method": "POST",
+   "path": "/api/auth/register",
+   "endpoint": "app.main.register",
+   "fields": {
+    "email": "EmailStr",
+    "password": "str",
+    "organization_name": "str | None",
+    "mode": "Literal"
+   },
+   "secret_fields": [
+    "password"
+   ],
+   "session_required": false,
+   "sanitized_by_validation_handler": true,
+   "invalid_body_tested": true
+  },
+  {
+   "method": "POST",
+   "path": "/api/auth/login",
+   "endpoint": "app.main.login",
+   "fields": {
+    "email": "EmailStr",
+    "password": "str"
+   },
+   "secret_fields": [
+    "password"
+   ],
+   "session_required": false,
+   "sanitized_by_validation_handler": true,
+   "invalid_body_tested": true
+  }
+ ],
+ "body_routes": [
+  {
+   "method": "POST",
+   "path": "/api/auth/verify-email",
+   "endpoint": "app.identity.verify_email",
+   "fields": {
+    "token": "SecretStr"
+   },
+   "secret_fields": [
+    "token"
+   ],
+   "session_required": true,
+   "sanitized_by_validation_handler": true,
+   "invalid_body_tested": true
+  },
+  {
+   "method": "POST",
+   "path": "/api/me/workspaces",
+   "endpoint": "app.identity.create_workspace",
+   "fields": {
+    "request_id": "UUID",
+    "organization_name": "str",
+    "mode": "Literal"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/auth/reauthenticate",
+   "endpoint": "app.device_api.reauthenticate",
+   "fields": {
+    "password": "SecretStr"
+   },
+   "secret_fields": [
+    "password"
+   ],
+   "session_required": true,
+   "sanitized_by_validation_handler": true,
+   "invalid_body_tested": true
+  },
+  {
+   "method": "PUT",
+   "path": "/api/tenants/{tenant_id}/members/{uid}/review-rights",
+   "endpoint": "app.delivery.rights",
+   "fields": {
+    "can_comment": "bool",
+    "can_decide": "bool",
+    "brand_id": "str | None",
+    "campaign_id": "str | None"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/tenants/{tenant_id}/deliverables/{did}/draft",
+   "endpoint": "app.delivery.edit_draft",
+   "fields": {
+    "title": "str",
+    "client_preview": "str"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/deliverables/{did}/share",
+   "endpoint": "app.delivery.share",
+   "fields": {
+    "expires_at": "AwareDatetime",
+    "expected_qa_revision": "int | None",
+    "expected_content_digest": "str | None"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/reviews/{rid}/events",
+   "endpoint": "app.delivery.record",
+   "fields": {
+    "digest": "str",
+    "request_key": "str",
+    "kind": "Literal",
+    "note": "str"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/invitations",
+   "endpoint": "app.recipients.invite",
+   "fields": {
+    "can_comment": "bool",
+    "can_decide": "bool",
+    "brand_id": "str | None",
+    "campaign_id": "str | None",
+    "email": "EmailStr",
+    "client_id": "str | None",
+    "role": "Literal"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/me/invitations/{iid}/accept",
+   "endpoint": "app.recipients.accept",
+   "fields": {},
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/me/invitation-link",
+   "endpoint": "app.recipients.preview_link",
+   "fields": {
+    "token": "SecretStr"
+   },
+   "secret_fields": [
+    "token"
+   ],
+   "session_required": true,
+   "sanitized_by_validation_handler": true,
+   "invalid_body_tested": true
+  },
+  {
+   "method": "POST",
+   "path": "/api/me/invitation-link/accept",
+   "endpoint": "app.recipients.accept_link",
+   "fields": {
+    "token": "SecretStr"
+   },
+   "secret_fields": [
+    "token"
+   ],
+   "session_required": true,
+   "sanitized_by_validation_handler": true,
+   "invalid_body_tested": true
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/workforce/briefs",
+   "endpoint": "app.workforce.open_brief",
+   "fields": {
+    "campaign_id": "str",
+    "recipient_id": "str",
+    "title": "str"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "PUT",
+   "path": "/api/tenants/{tenant_id}/workforce/briefs/{bid}/submission",
+   "endpoint": "app.workforce.submit",
+   "fields": {
+    "objective": "str",
+    "audience": "str",
+    "offer": "str",
+    "sources": "list",
+    "task_intent": "app.c3_tasks.StoryboardIntent | app.c3_tasks.CommissionIntent | app.c3_tasks.ActionIntent | app.c3_tasks.TaskIntent | None"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "PUT",
+   "path": "/api/tenants/{tenant_id}/workforce/briefs/{bid}/task-submission",
+   "endpoint": "app.workforce.submit_task",
+   "fields": {
+    "purpose": "str",
+    "deliverable_type": "Literal",
+    "audience": "str",
+    "product": "str",
+    "channel": "str",
+    "region": "str",
+    "locale": "str",
+    "requirements": "list",
+    "exclusions": "list",
+    "acceptance_criteria": "list",
+    "buyer_action": "Literal",
+    "buyer_input": "Optional",
+    "editorial_style": "Literal",
+    "duration_seconds": "int",
+    "aspect_ratio": "Literal",
+    "rights": "Literal",
+    "campaign_limits": "CampaignLimits"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/workforce/briefs/{bid}/run",
+   "endpoint": "app.workforce.start",
+   "fields": {
+    "knowledge_manifest": "app.workforce.ManifestID | None",
+    "registry_workflow": "str | None",
+    "max_parallel_nodes": "Literal",
+    "workflow": "Literal",
+    "extra_skills": "list",
+    "budget_microusd": "int"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/workforce/runs/{rid}/storyboard-edition",
+   "endpoint": "app.workforce.edit_storyboard",
+   "fields": {
+    "expected_qa_revision": "int",
+    "expected_content_digest": "str",
+    "mode": "Literal",
+    "hook_variant": "Optional",
+    "shot_edits": "list",
+    "shot_order": "list[typing.Annotated[int, FieldInfo(annotation=NoneType, required=True, metadata=[Strict(strict=True), Ge(ge=1), Le(le=32)])]] | None",
+    "durations": "list[typing.Annotated[int, FieldInfo(annotation=NoneType, required=True, metadata=[Strict(strict=True), Ge(ge=2), Le(le=59)])]] | None",
+    "editor_note": "Optional",
+    "distribution": "app.storyboard_editions.DistributionRef | None"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/workforce/internal-tasks",
+   "endpoint": "app.c3_tasks.open_task",
+   "fields": {
+    "key": "UUID",
+    "campaign_id": "UUID",
+    "intent": "app.c3_tasks.StoryboardIntent | app.c3_tasks.CommissionIntent | app.c3_tasks.ActionIntent | app.c3_tasks.TaskIntent"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "PUT",
+   "path": "/api/tenants/{tenant_id}/workforce/registry/{campaign}",
+   "endpoint": "app.registry.activate",
+   "fields": {
+    "workflow": "str",
+    "action": "Literal",
+    "skills": "list"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "PUT",
+   "path": "/api/tenants/{tenant_id}/operations/budget",
+   "endpoint": "app.operations.configure",
+   "fields": {
+    "ceiling": "int",
+    "capacity": "int",
+    "enabled": "bool"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/operations/attempts/{attempt}/receipts",
+   "endpoint": "app.operations.reconcile",
+   "fields": {
+    "amount": "int",
+    "receipt": "str"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/knowledge/revisions",
+   "endpoint": "app.business_knowledge.revise",
+   "fields": {
+    "key": "str",
+    "subject": "str",
+    "kind": "Literal",
+    "expected_revision": "int",
+    "visibility": "Literal",
+    "data": "dict"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/knowledge/revisions/{revision_id}/events",
+   "endpoint": "app.business_knowledge.transition",
+   "fields": {
+    "key": "str",
+    "preferred_revision": "Optional",
+    "expected_sequence": "int",
+    "expected_digest": "str",
+    "state": "Literal",
+    "reason": "str",
+    "qualification_revision": "Optional"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/knowledge/import-legacy",
+   "endpoint": "app.business_knowledge.legacy",
+   "fields": {
+    "key": "str"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/knowledge/previews",
+   "endpoint": "app.business_knowledge.preview",
+   "fields": {
+    "key": "str",
+    "target": "app.knowledge_contracts.Target | None",
+    "claims": "list",
+    "ttl_seconds": "int"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/knowledge/authorize",
+   "endpoint": "app.business_knowledge.authorize",
+   "fields": {
+    "key": "str",
+    "target": "app.knowledge_contracts.Target | None",
+    "operation": "Literal",
+    "snapshot_id": "str",
+    "digest": "str",
+    "previous_receipt": "Optional"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/readiness",
+   "endpoint": "app.c3_projection.readiness",
+   "fields": {
+    "key": "str",
+    "workspace_brief_id": "str",
+    "target": "Target",
+    "workflow": "Literal",
+    "market": "str",
+    "kpi": "str",
+    "claims": "list",
+    "locale": "str",
+    "region": "str",
+    "channel": "str",
+    "currency": "Optional",
+    "quantity": "Optional",
+    "guidelines": "Optional",
+    "ttl_seconds": "int"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/clarifications/propose",
+   "endpoint": "app.c3_projection.propose_unit",
+   "fields": {
+    "key": "str",
+    "workspace_brief_id": "str",
+    "target": "Target",
+    "workflow": "Literal",
+    "market": "str",
+    "kpi": "str",
+    "claims": "list",
+    "locale": "str",
+    "region": "str",
+    "channel": "str",
+    "currency": "Optional",
+    "quantity": "Optional",
+    "guidelines": "Optional",
+    "ttl_seconds": "int",
+    "claim": "str",
+    "claim_digest": "str",
+    "offer_digest": "str",
+    "unit": "Literal",
+    "document": "str",
+    "locator": "str",
+    "excerpt": "str",
+    "confirm_same_terms": "Literal"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/clarifications/approve",
+   "endpoint": "app.c3_projection.approve_unit",
+   "fields": {
+    "key": "str",
+    "proposal": "str",
+    "qualification_revision": "Optional",
+    "reason": "str"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/manifests",
+   "endpoint": "app.c3_projection.create",
+   "fields": {
+    "key": "str",
+    "workspace_brief_id": "str",
+    "target": "Target",
+    "workflow": "Literal",
+    "market": "str",
+    "kpi": "str",
+    "claims": "list",
+    "locale": "str",
+    "region": "str",
+    "channel": "str",
+    "currency": "Optional",
+    "quantity": "Optional",
+    "guidelines": "Optional",
+    "ttl_seconds": "int"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/deliverables/{did}/content-evidence/resolutions",
+   "endpoint": "app.c3_evidence_review.resolve",
+   "fields": {
+    "expected_qa_revision": "int",
+    "expected_content_digest": "str",
+    "statement_id": "str",
+    "qualification_revision": "str",
+    "reason": "str",
+    "handle": "str"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/deliverables/{did}/content-evidence/research-instructions",
+   "endpoint": "app.c3_evidence_review.classify_instruction",
+   "fields": {
+    "expected_qa_revision": "int",
+    "expected_content_digest": "str",
+    "statement_id": "str",
+    "qualification_revision": "str",
+    "reason": "str"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/deliverables/{did}/studio/content-handoff",
+   "endpoint": "app.c3_strategy_handoff.decide",
+   "fields": {
+    "expected_revision": "int",
+    "expected_content_digest": "str",
+    "qualification_revision": "str",
+    "option": "Literal",
+    "asset_type": "Optional",
+    "evidence_state": "Literal",
+    "support_handle": "Optional",
+    "contrary_handle": "Optional",
+    "product_handle": "Optional",
+    "recipient_id": "Optional",
+    "observation_kind": "Literal",
+    "observation_excerpt": "Optional",
+    "interpretation": "str",
+    "buyer_persona": "str",
+    "buying_situation": "str",
+    "sample_limit": "str",
+    "release": "app.c3_strategy_handoff.ContentRelease | None"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": true
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/deliverables/{did}/studio/content-handoff/product-guide",
+   "endpoint": "app.product_guide_admission.start_guide",
+   "fields": {
+    "receipt_id": "UUID"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/tenants/{tenant_id}/deliverables/{did}/studio",
+   "endpoint": "app.c3_studio_routes.save",
+   "fields": {
+    "expected_revision": "int",
+    "groups": "dict",
+    "delivery_version": "Optional",
+    "expected_plan_digest": "Optional"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/deliverables/{did}/studio/approvals",
+   "endpoint": "app.c3_studio_routes.review_asset",
+   "fields": {
+    "expected_revision": "int",
+    "expected_asset_digest": "str",
+    "group": "str",
+    "note": "str"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/tenants/{tenant_id}/deliverables/{did}/studio/product-guide",
+   "endpoint": "app.product_guide_studio.edit",
+   "fields": {
+    "expected_qa_revision": "int",
+    "expected_content_digest": "str",
+    "heading": "Literal",
+    "layout": "Literal",
+    "custom_title": "Optional"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/knowledge/claim-desk/drafts",
+   "endpoint": "app.claim_desk.save_draft",
+   "fields": {
+    "valid_from": "datetime.datetime | None",
+    "valid_until": "datetime.datetime | None",
+    "key": "str",
+    "subject": "Optional",
+    "expected_revision": "int",
+    "source_revision": "str",
+    "locator": "str",
+    "assertion": "Assertion"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/clients/{client_id}/business-profile",
+   "endpoint": "app.business_workspace.update_company",
+   "fields": {
+    "key": "str",
+    "expected_revision": "int",
+    "fields": "dict"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/business-workspace/overrides",
+   "endpoint": "app.business_workspace.update_brand",
+   "fields": {
+    "key": "str",
+    "expected_revision": "int",
+    "expected_company_revision": "int",
+    "fields": "dict"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/business-workspace/briefs",
+   "endpoint": "app.business_workspace.draft",
+   "fields": {
+    "key": "str",
+    "expected_revision": "int",
+    "expected_company_revision": "int",
+    "title": "str",
+    "selections": "dict"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/catalog/items",
+   "endpoint": "app.marketing_catalog.save",
+   "fields": {
+    "key": "str",
+    "kind": "Literal",
+    "code": "Optional",
+    "subject": "Optional",
+    "expected_revision": "int",
+    "visibility": "Literal",
+    "data": "dict"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/clients/{client_id}/company-objectives",
+   "endpoint": "app.company_objectives.revise",
+   "fields": {
+    "key": "str",
+    "expected_revision": "int",
+    "subject": "Optional",
+    "name": "str",
+    "owner": "str"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/clients/{client_id}/company-objectives/{revision_id}/events",
+   "endpoint": "app.company_objectives.decide",
+   "fields": {
+    "key": "str",
+    "expected_sequence": "int",
+    "expected_digest": "str",
+    "state": "Literal",
+    "reason": "str"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/campaigns/{campaign_id}/engine/plans",
+   "endpoint": "app.campaign_planner.propose",
+   "fields": {
+    "intake_fields": "Optional",
+    "key": "str",
+    "expected_revision": "int",
+    "manifest_ids": "list",
+    "budget_vnd": "int",
+    "ai_budget_microusd_per_run": "int",
+    "duration_days": "int",
+    "channels": "Optional",
+    "target_outcome": "Optional",
+    "secondary_rfq": "bool",
+    "optimization_basis": "Optional"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/campaigns/{campaign_id}/engine/plans/{plan_id}/approve",
+   "endpoint": "app.campaign_planner.approve",
+   "fields": {
+    "key": "str",
+    "expected_digest": "str"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/campaigns/{campaign_id}/sandbox/commands",
+   "endpoint": "app.campaign_operations.command",
+   "fields": {
+    "request_id": "str",
+    "plan_id": "str",
+    "kind": "Literal",
+    "action_id": "Optional",
+    "deliverable_id": "str",
+    "expected_revision": "int",
+    "expected_digest": "str",
+    "cost_vnd": "int",
+    "due_at": "AwareDatetime",
+    "target": "app.campaign_operations_contracts.ActionTarget | None",
+    "outcome": "Literal",
+    "occurred_at": "AwareDatetime",
+    "session_id": "Optional",
+    "actor_key": "str",
+    "rfq_id": "str",
+    "product_id": "str",
+    "unit": "Literal",
+    "quantity": "Decimal",
+    "location": "str",
+    "required_date": "date",
+    "contact_purpose": "Literal",
+    "details": "Optional",
+    "step": "Literal",
+    "assignee_id": "Optional",
+    "amount_vnd": "Optional",
+    "reason": "Optional",
+    "package_id": "str",
+    "phase": "Literal",
+    "seconds": "int",
+    "allocated_cost_vnd": "Optional",
+    "observation": "str",
+    "review_id": "str",
+    "nonlabor_vnd": "int",
+    "manual_baseline_seconds": "Optional",
+    "basis": "str",
+    "inventory_digest": "str",
+    "lines": "list",
+    "signature": "str",
+    "proposal_id": "str",
+    "contract": "Literal",
+    "appointment_id": "str",
+    "requested_for": "AwareDatetime",
+    "service_scope": "str",
+    "confirmed_for": "pydantic.types.AwareDatetime | None",
+    "feedback": "Optional"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/campaigns/{campaign_id}/sandbox/dispatch",
+   "endpoint": "app.campaign_operations.dispatch",
+   "fields": {
+    "request_id": "str",
+    "plan_id": "str",
+    "kind": "Literal",
+    "action_id": "str",
+    "outcome": "Literal"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/campaigns/{campaign_id}/business-desk/grants",
+   "endpoint": "app.campaign_role_desk.set_grant",
+   "fields": {
+    "key": "str",
+    "subject": "str",
+    "role": "Literal",
+    "enabled": "bool",
+    "expected_revision": "int"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/campaigns/{campaign_id}/business-desk/{role}/decisions",
+   "endpoint": "app.campaign_role_desk.decide",
+   "fields": {
+    "request_id": "str",
+    "plan_id": "str",
+    "occurred_at": "AwareDatetime",
+    "kind": "Literal",
+    "rfq_id": "str",
+    "expected_revision": "int",
+    "step": "Literal",
+    "assignee_id": "Optional",
+    "amount_vnd": "Optional",
+    "reason": "Optional",
+    "note": "str",
+    "quantity": "Optional",
+    "location": "Optional",
+    "required_date": "datetime.date | None",
+    "appointment_id": "str",
+    "confirmed_for": "pydantic.types.AwareDatetime | None",
+    "feedback": "Optional",
+    "entity": "Literal",
+    "entity_id": "str"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/deliverables/{did}/studio/production",
+   "endpoint": "app.production_studios.prepare",
+   "fields": {
+    "kind": "Literal",
+    "landing_layout": "Optional",
+    "expected_revision": "int",
+    "expected_plan_digest": "str",
+    "expected_groups": "dict",
+    "expected_version": "int",
+    "palette": "Literal",
+    "colors": "tuple[typing.Annotated[str, FieldInfo(annotation=NoneType, required=True, metadata=[_PydanticGeneralMetadata(pattern='^#[A-Fa-f0-9]{6}$')])], typing.Annotated[str, FieldInfo(annotation=NoneType, required=True, metadata=[_PydanticGeneralMetadata(pattern='^#[A-Fa-f0-9]{6}$')])], typing.Annotated[str, FieldInfo(annotation=NoneType, required=True, metadata=[_PydanticGeneralMetadata(pattern='^#[A-Fa-f0-9]{6}$')])]] | None",
+    "motif": "Literal",
+    "layout": "Literal"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/approve",
+   "endpoint": "app.production_studios.approve",
+   "fields": {
+    "expected_digest": "str",
+    "note": "str"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/visits",
+   "endpoint": "app.production_studios.visit",
+   "fields": {
+    "request_id": "UUID"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/submissions",
+   "endpoint": "app.production_studios.submit",
+   "fields": {
+    "request_id": "UUID",
+    "visit_id": "str",
+    "contract_digest": "str",
+    "consent": "bool",
+    "answers": "dict",
+    "quantity": "int",
+    "place": "Literal",
+    "days": "Literal"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/storyboard-distributions",
+   "endpoint": "app.storyboard_distribution.create",
+   "fields": {
+    "request_id": "UUID",
+    "storyboard_document_id": "str",
+    "expected_run_id": "str",
+    "expected_revision": "int",
+    "expected_content_digest": "str",
+    "expected_landing_digest": "str",
+    "style": "Literal"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/storyboard-distributions/{ident}/approve",
+   "endpoint": "app.storyboard_distribution.approve",
+   "fields": {
+    "expected_digest": "str",
+    "note": "str"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/storyboard-distributions/{ident}/visits",
+   "endpoint": "app.storyboard_distribution.visit",
+   "fields": {
+    "request_id": "UUID"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/storyboard-distributions/{ident}/submissions",
+   "endpoint": "app.storyboard_distribution.submit",
+   "fields": {
+    "request_id": "UUID",
+    "visit_id": "str",
+    "contract_digest": "str",
+    "consent": "bool",
+    "answers": "dict"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/auth/register",
+   "endpoint": "app.main.register",
+   "fields": {
+    "email": "EmailStr",
+    "password": "str",
+    "organization_name": "str | None",
+    "mode": "Literal"
+   },
+   "secret_fields": [
+    "password"
+   ],
+   "session_required": false,
+   "sanitized_by_validation_handler": true,
+   "invalid_body_tested": true
+  },
+  {
+   "method": "POST",
+   "path": "/api/auth/login",
+   "endpoint": "app.main.login",
+   "fields": {
+    "email": "EmailStr",
+    "password": "str"
+   },
+   "secret_fields": [
+    "password"
+   ],
+   "session_required": false,
+   "sanitized_by_validation_handler": true,
+   "invalid_body_tested": true
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/members",
+   "endpoint": "app.main.add_member",
+   "fields": {
+    "email": "EmailStr",
+    "role": "Literal",
+    "client_id": "str | None"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "PUT",
+   "path": "/api/tenants/{tenant_id}/members/{member_id}/client-scope",
+   "endpoint": "app.main.change_client_scope",
+   "fields": {
+    "client_id": "str"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/clients",
+   "endpoint": "app.main.create_client",
+   "fields": {
+    "name": "str",
+    "sector": "str"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/brands",
+   "endpoint": "app.main.create_brand",
+   "fields": {
+    "client_id": "str",
+    "name": "str",
+    "brand_guidelines": "str",
+    "product_truth": "str"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/campaigns",
+   "endpoint": "app.main.create_campaign",
+   "fields": {
+    "brand_id": "str",
+    "name": "str",
+    "brief": "str",
+    "objective": "str"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/deliverables",
+   "endpoint": "app.main.create_deliverable",
+   "fields": {
+    "campaign_id": "str",
+    "title": "str",
+    "content": "dict"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/deliverables/{deliverable_id}/submit",
+   "endpoint": "app.main.submit_deliverable",
+   "fields": {},
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/deliverables/{deliverable_id}/review",
+   "endpoint": "app.main.review_deliverable",
+   "fields": {
+    "decision": "Literal",
+    "note": "str",
+    "guide_review": "app.schemas.GuideOrderAssessment | None",
+    "expected_qa_revision": "int",
+    "expected_content_digest": "str"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/actions",
+   "endpoint": "app.main.propose_action",
+   "fields": {
+    "campaign_id": "str",
+    "action_kind": "Literal",
+    "payload": "dict"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tenants/{tenant_id}/actions/{action_id}/review",
+   "endpoint": "app.main.review_action",
+   "fields": {
+    "decision": "Literal",
+    "note": "str"
+   },
+   "secret_fields": [],
+   "session_required": true,
+   "sanitized_by_validation_handler": false,
+   "invalid_body_tested": false
+  }
+ ]
+}

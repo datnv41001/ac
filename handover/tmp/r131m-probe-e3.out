@@ -1,0 +1,25 @@
+1. «1755» in the ledger: 3 occurrence(s); «1394»: 0
+   ledger L17: …ng lệnh và CẢ HAI đúng (phần D nói cả hai nhánh 04:56 đến 05:59, dòng nhật ký và 8 chỗ khác của sổ nói riêng nhánh PostgreSQL 04:56 đến 05:47); câu khoảng cách 1755 phút ở «Lịch» giờ nói rõ rằng ngoặc đơn nêu bản thân lần dừng, không phải hai đầu mút của khoảng; câu «bộ PostgreSQL đầy đủ chưa chạy lại trên lab dựng lại» của checkpoint sửa theo lần chạy lại ở lượt 128. Mới báo ở lượt này, chưa sửa: hai quy ước đếm khác nhau của cửa sổ review (bộ đếm «từ review 8» không kể lượt viết revi…
+   ledger L17: …ý của lượt 123 nói «4 hành trình đạt dưới khóa (4 đạt, …)», cùng một số hai lần trong một cụm (dòng đã commit của lưu trữ); khoảng giữa lượt 121 và lượt 122 là 1755 phút ở «Lịch» nhưng 1756 phút ở review 15 và dòng số đo của phần D; thông điệp commit `cc8bc9c` nói «archive +17» mà `git show --numstat` cho 18 dòng thêm ở lưu trữ; phép đo PostgreSQL đầy đủ của lượt 113 mang ba nhãn giờ kết thúc (15:02 ở sổ, 15:10 ở dòng số đo của phần D, 15:15 là giờ ghi của lượt ở dòng nhật ký) — có thể…
+   ledger L18: … nói rõ. Ứng dụng báo lịch `enabled` 1, `active` ở đầu lượt | | Lịch | Lời gọi vẫn trùng khít với bản sao (lần kiểm gần nhất 18/12/2026 lúc 16:27). Khoảng cách 1755 phút từ lúc lượt 121 nhả khóa ngày 16/12/2026 đến lúc lượt 122 lấy khóa đi qua lần dừng của vòng lặp (bản thân lần dừng: từ 14:27 ngày 16/12/2026 đến 13:41 ngày 17/12/2026; ghi ở «Lượt trước»). Ứng dụng báo `enabled` 1, trạng thái `active` ở đầu lượt 130 và lượt 131 (lượt 131 mở lúc 16:27, 307 phút sau khi lượt 130 nhả khóa…
+2. «chưa chạy lại trên lab dựng lại» in the ledger: 1; in the archive: 4
+   ledger L17: …D nói cả hai nhánh 04:56 đến 05:59, dòng nhật ký và 8 chỗ khác của sổ nói riêng nhánh PostgreSQL 04:56 đến 05:47); câu khoảng cách 1755 phút ở «Lịch» giờ nói rõ rằng ngoặc đơn nêu bản thân lần dừng, không phải hai đầu mút của khoảng; câu «bộ PostgreSQL đầy đủ chưa chạy lại trên lab dựng lại» của checkpoint sửa theo lần chạy lại ở lượt 128. Mới báo ở lượt này, chưa sửa: hai quy …
+3. the run-128 end labels in part D and in the ledger:
+   archive L450: (lưu trữ phần D: 05:59 cho cả hai nhánh; sổ: 05:47 cho nhánh bộ PostgreSQL đầy đủ)
+   archive L837: (04:56 đến 05:59 ngày 18/12/2026)
+   archive L1788: (`b17a914`)
+   ledger L17: 04:56 đến 05:59, dòng nhật ký và 8 chỗ khác của sổ nói riêng nhánh PostgreSQL 04:56 đ
+   ledger L21: 04:56 ngày 18/12/2026
+   ledger L21: 04:56 đến 05:47 ngày 18/12/2026 trên cây sạch `b17a914` (1310 đạt, 3 lỗi, 6 bỏ qua
+   ledger L22: 04:56 đến 05:47 ngày 18/12/2026 trên cây sạch `b17a914` (lượt đo của lần đóng `AD-59`
+   ledger L24: 04:56 đến 05:47 ngày 18/12/2026 trên lab dựng lại (1310 đạt, 3 lỗi, 6 bỏ qua
+   ledger L39: 04:56 đến 05:47 ngày 18/12/2026 trên cây `b17a914`: 1310 đạt, 3 lỗi đã biết của AD-44
+   ledger L244: 04:56 đến 05:47 ngày 18/12/2026 trên cây `b17a914` (1310 đạt, 3 lỗi đã biết của AD-44
+   ledger L346: 04:56 đến 05:47 ngày 18/12/2026 (dòng «Bộ đầy đủ có PostgreSQL»)
+   ledger L346: 04:56 đến 05:47 ngày 18/12/2026 trên cây `b17a914`: 1310 đạt, 3 lỗi, 6 bỏ qua, 43 sub
+   ledger L355: 04:56 đến 05:47 ngày 18/12/2026 (3 phép thử), và ở lần trước, lượt 13:58 ngày 15/12/2
+   ledger L407: 04:56 đến 05:47 ngày 18/12/2026 trên cây sạch `b17a914` (1310 đạt, 3 lỗi (3 phép thử 
+4. the «Lịch» row of the ledger (first 900 chars):
+   | Lịch | Lời gọi vẫn trùng khít với bản sao (lần kiểm gần nhất 18/12/2026 lúc 16:27). Khoảng cách 1755 phút từ lúc lượt 121 nhả khóa ngày 16/12/2026 đến lúc lượt 122 lấy khóa đi qua lần dừng của vòng lặp (bản thân lần dừng: từ 14:27 ngày 16/12/2026 đến 13:41 ngày 17/12/2026; ghi ở «Lượt trước»). Ứng dụng báo `enabled` 1, trạng thái `active` ở đầu lượt 130 và lượt 131 (lượt 131 mở lúc 16:27, 307 phút sau khi lượt 130 nhả khóa lúc 11:20:34), lượt thứ mười liên tiếp báo hoạt động trở lại; trước đó `enabled` 0, trạng thái `paused` ở đầu lượt 121, sau một lượt liên tiếp báo tạm dừng. Một trăm ba mươi mốt lượt định kỳ có khóa tính đến lượt này; trong đó một trăm hai mươi chín lượt có tiến triển và hai lượt có khóa mà không ra kết quả kiểm chứng (lượt 13:13 ngày 13/12/2026 và lượt 21:27 ngày 14/12/2026); bốn mươi lăm lượt không có khóa; review 8 gần nhất ở đầu lượt 16:46 ngày 18/12/2026 (lần th
+   … row length 1140 chars
+5. «Chỉ báo, chưa sửa» count in the ledger: 1; does it name 1755 or 1394? True / False

@@ -1,0 +1,28 @@
+C start 11:20:23 | lock started 2026-12-18T11:20:14
+model after-measure already taken this run: /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/logs/AD-61a-model-after.txt
+--- head of «Việc ưu tiên» in the checkpoint:
+Việc ưu tiên: lượt 130 mở `AD-61` (Phép thử âm còn thiếu của bốn module giai đoạn 3: SQL thô cho con trỏ bản và cho giờ do cơ sở dữ liệu đặt; thân phản hồ
+STANDS TWICE: phiếu, kết quả và thách thức phản biện ở lưu trữ phần E)
+closing-facts written
+r130: ledger lines 31, archive lines 5, lesson lines 0, problems 0
+written
+record documents with 0 unterminated rows: 3
+guard counters from the closing: GUARD 130 128 2 45 7 31 62 26
+protected ledger sections identical to HEAD: 6
+sections changed: ['## 0. Trạng thái hiện tại', '## 7. Hạng mục', '## 8. Phiếu hạng mục đang làm', '## 12. Bảng điều khiển và chi phí']
+archive numstat: 0 removed, 5 added
+token and secret scan of the diff: clean
+counters [130, 128, 2, 45, 7, 31] | items 62 | DONE 26
+records subject: 279 chars | body 2999 chars | title 242 chars | cell 3148 chars | head 7dbd3be | numstat ledger (37, 13) archive (5, 0) | preview 31/5
+88b5a33 2026-12-18 11:20:26 +0700 AD-61 run 130 records: AD-61 opened by its 15-field sheet in section 8 before any code (first de
+7dbd3be 2026-12-18 08:28:43 +0700 AD-59 run 129 records: AD-59 closed at L3 in lab on the measurements of run 128 (full PostgreSQL
+07d6810 2026-12-18 08:28:30 +0700 AD-59 closed at L3 in lab: Thanh toán giả định, hóa đơn, hoàn tiền và nhắc nợ t
+backup == HEAD
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-18, 11:20 đến 11:20: `AD-61` (mở, IN_PROGRESS), không gọi mô hình. Lượt mở một hạng mục bằng phiếu 15 trường ở mục 8 trước khi viết m�
+nhả khóa lúc 11:20:34 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+lock: none
+C end 11:20:34

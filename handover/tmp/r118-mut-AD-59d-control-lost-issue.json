@@ -1,0 +1,1 @@
+{"test": "tests/test_billing_invoicing.py::test_a_database_failure_of_another_kind_is_not_a_refusal_on_an_issue", "fixtures": {"test_billing_invoicing": ["clock", "lab"]}, "plugins": ["agency_fixtures", "conftest"], "arguments": [], "target": {"module": "app.billing_invoicing", "name": "add_tax_rate", "old": "created = True", "new": "created = True"}}

@@ -1,0 +1,6 @@
+# AMC · Sổ điều hành (trạng thái nóng)
+
+Đây là nguồn trạng thái điều phối duy nhất của lịch chạy; đọc trọn mỗi lượt. Nó không thay các tài liệu chuẩn của dự 
+
+**Trạng thái lịch: ĐANG CHẠY.** Khi cần dừng mà không có công cụ tạm dừng lịch, dòng này được đổi thành `YÊU CẦU DỪNG` k�
+

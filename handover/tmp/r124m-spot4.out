@@ -1,0 +1,44 @@
+ok  three commits after cc8bc9c in the order sheet, item, records (3)
+ok  item commit is ed9a6f4 and records commit is 9b1ef9e
+ok  sheet commit carries only the ledger (['docs/AMC-AUTO-DEV-LEDGER.md'])
+ok  item commit carries exactly the seven item files plus the lock record (8)
+ok  records commit touches the three record documents ['docs/AMC-AUTO-DEV-ARCHIVE.md', 'docs/AMC-AUTO-DEV-LEDGER.md', 'docs/AMC-AUTO-DEV-LESSONS.md']
+ok  archive of the records commit only gains lines ([['6', '0']])
+ok  branch main, tree clean, no lock, backup == HEAD (9b1ef9e)
+ok  counters [124, 122, 2, 45, 1, 25] (a run with progress since review 15: the counter reads 1)
+ok  the note of the review counter keeps review 15 of run 123 (no reset this run)
+ok  «Lịch»: the review clause keeps review 15 with review 16 at run 131, the totals in words read 124 and 122, the two latest runs are 123 and 124
+ok  «Lượt trước» names this run with its times, the item commit, migration 005 and the new fingerprint, and the migrate that applied it
+ok  «Lượt trước» carries the open «Chỉ báo, chưa sửa» list with counts re-read, names the two dead agents without token totals and the second reader that finished before the lock
+ok  «Hạng mục đang làm»: AD-59 IN_PROGRESS, the note code at the item commit, seven sheet amendments named, next run 125 mutates the changed route
+ok  «Việc kế»: the plan of run 125 (the except mutations on the changed route, the fixed journeys, docs/BILLING-OPERATIONS.md), review 16 at run 131, the amendment list carries the note
+ok  «Fingerprint runtime»: 2d202fae656d no. 222 on top, the record of run 123 moved behind (seed 5 breaks the table row, not this row)
+ok  «Sàn test»: new floor head at ed9a6f4 (1313/795/518/43), the run-123 head stands behind «Trước đó, lượt» unchanged (seed 4 touches it)
+ok  «Lab»: the billing line answers level 5 with the migrate of this run said once, the rest of the row stands
+ok  section 7: AD-59 still IN_PROGRESS with the note code and the owed pieces
+ok  sheet: field 5 names the item commit on the sheet commit with the new fingerprint, field 10 the progress and the not-made list, field 15 the order change and the handoff to run 125
+ok  the not-made list of field 10 stands once in the ledger (seed 3 doubles it)
+ok  the amendment of field 11 and the progress note fit the cap of 500 whole-run characters (amendment measured 280)
+ok  sheet fields 8, 9 and 11 carry the amendment of this run
+ok  checkpoint: written at 20:25 on 17/12/2026, priority of run 125 (mutations on the changed route, fixed journeys, docs), review 16 at run 131, the run-124 sentence before the run-123 sentence
+ok  repairs of the ledger read: the risk row of section 11 names the three lockless arrivals as before run 122, «Kiểm thử» closes its parentheses, «Lịch» keeps `enabled` 0
+ok  «Lượt trước» ends with a complete sentence that names run 124 as the third active run; the checkpoint keeps the page of part three and the pointers of «Bắt đầu bằng»
+ok  «Lab» keeps the story of 004 under the level 5 of this run
+ok  items 62: {'BLOCKED-OWNER': 3, 'DONE': 25, 'IN_PROGRESS': 1, 'OPEN': 33}
+ok  «Hạng mục của vòng tự động» agrees with the tally
+ok  journal: the row of run 124 on top (6 cells), the row of run 123 under it
+ok  part B: the decision row of the order change on top, the design row of part three under it
+ok  fingerprint table: 222 on top with the full digest, run 123's row under it (seed 5 drops the new row)
+ok  measurements of this run: the target row, the default suite row (new floor) and the scratch-rehearsal row on top of the table
+ok  last lesson 172. M (numbered 172, one more than before)
+ok  default log: tree ed9a6f4 uncommitted=0, exit 0, 795 passed, 518 skipped, 43 subtests
+ok  sqlite targeted log: 39 passed, 45 skipped, exit 0
+ok  lab targeted log: 84 passed, exit 0
+ok  lab version read after the migrate answers [1, 2, 3, 4, 5]
+ok  runtime lock file carries 222 fingerprints, newest 2d202fae656d…, the append recorded it, the migrate follows the append
+ok  ruff clean and sheet log written
+ok  lock copy and release log: item AD-59, own token masked, run-end
+ok  facts file agrees with the ledger: counters, item commit, sheet commit, floor or running state, fingerprint no. 222 equals the clone's record
+ok  model calls before and after: 0
+ok  the preparation logs sit in the workspace tools of this run (rehearsal facts only)
+RESULT: spot check 43 ok, 0 red

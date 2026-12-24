@@ -1,0 +1,1 @@
+AD-59 part two code: migrations/billing/003_balance.sql (trial_end on subscriptions, table billing_credits) registered in migrations/apply.py, billing line [1, 2, 3], app/billing_balance.py (preview, credits), trial in app/billing.py

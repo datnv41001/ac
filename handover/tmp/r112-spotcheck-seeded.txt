@@ -1,0 +1,44 @@
+FAIL records commit subject starts 'AD-60 run 112 records'
+FAIL records commit changes exactly the three record documents
+FAIL two commits since the records of run 111: the two status documents, then the records
+ok   item commit holds the two status documents only, subject 'AD-60 status line:'
+FAIL numstat of the records commit: archive 2/0, lessons 1/0, ledger 15/15
+ok   the code tree equals the tree of the floor: only documents changed since 4161326
+ok   IMPLEMENTATION_STATUS.md: same number of lines (186), only lines 9 and 100 differ
+ok   PR9-TRACEABILITY.md: same number of lines (167), only line 59 differ
+ok   IMPLEMENTATION_STATUS.md: the 4 key statements are each there once
+ok   PR9-TRACEABILITY.md: the 3 key statements are each there once
+ok   the sentences that listed the five parts as not done are gone
+ok   document check before the commit equals the check on the committed tree: 28/28 names, 17 statement checks, 0 failed, no FAIL or MISSING line
+ok   the patch wrote once with 6 counted edits
+ok   model calls: none before, none after
+ok   automation check IDENTICAL at the lock minute
+ok   runtime lock check APPROVED
+ok   the differences read span by span: 3 hunks, 29 spans, equal to the rehearsal copy
+FAIL counters 112 / 110 / 2 / 27 / 5 / 13
+ok   62 item rows, 24 DONE
+FAIL item row records the status line and what is left (closing at L3), IN_PROGRESS
+ok   item row: the mutation counts of parts two and three follow the logs
+ok   «Lượt trước»: the documentation run with its checks, the reader and the remarks
+ok   «Lịch»: check at 13:39, active at runs 111 and 112, opened 115 minutes after run 111 released
+ok   floor row, «Kiểm thử» and «Lab» row unchanged (no suite and no lab run)
+ok   «Hạng mục đang làm»: the status line recorded, run 113 closes at L3, mutation counts made exact
+ok   «Việc kế»: run 113 closes AD-60 at L3, then AD-59; the closing model noted
+ok   «Kế tiếp» ends with run 112
+ok   checkpoint: run 113 closes AD-60 at L3, the status line recorded as done, the schedule rows moved
+ok   field 10 is the field of run 111 with the text of run 112 appended
+ok   field 11 is the field of run 111 with the text of run 112 appended
+ok   field 14 is the field of run 111 with the text of run 112 appended
+FAIL field 15 is the field of run 111 with the text of run 112 appended
+ok   caps: field 10 grew 535 (<= 700), field 11 grew 304 (<= 500), as in the facts
+ok   the other eleven fields of the sheet are unchanged
+ok   guard of run 112: six protected sections identical, token scan of the diff clean
+ok   journal: one row of run 112 with the change, the method, the checks, the reader and the schedule
+ok   journal: ends with the next run; six cells as its header (Lượt, Hạng mục, Kết quả, Commit, Test, Việc kế); the floor quoted as measured by run 110
+ok   archive: the measurement row of the status line, once (28/28 names, 17 checks, 77 and 124 table rows)
+ok   archive without the two new rows is the archive of run 111
+ok   lessons: one new lesson 160, no 161, the rest as before
+ok   reader report starts with the 516 wrapped lines, tokens and tool uses as in the facts
+ok   release: own token, lock none, backup equal to HEAD
+ok   token scan clean: one holder, the run-begin record
+RESULT: spotcheck-112: 36 ok, 7 failed

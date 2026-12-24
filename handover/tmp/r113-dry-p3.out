@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r113.py", line 152, in <module>
+    assert f'os.environ["AMC_BROWSER_TEST_URL"]' in (tests_dir / name).read_text(encoding="utf-8").split("def ")[0], name
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: browser_c3.py
+exit 1

@@ -1,0 +1,3 @@
+tests/test_commercial.py
+tests/test_influence.py
+tests/test_support_desk.py

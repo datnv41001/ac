@@ -1,0 +1,33 @@
+tree e10d011 | probe_mutate.py test_a_credit_pays_the_open_invoices_in_order_and_within_the_balance {"name": "record", "old": "REFUSALS[\"credit_balance\"]", "new": "REFUSALS[\"credit_invoice\"]"} | started 07:47:41
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_____________________________ test_probe[sqlite] ______________________________
+<string>:2: in test_probe
+    ???
+..\probe_mutate.py:93: in _probe
+    _test(**values)
+tests\test_billing_balance.py:268: in test_a_credit_pays_the_open_invoices_in_order_and_within_the_balance
+    refused(api.post(path + "/credits", headers=owner["headers"], json=use_body | {"amount_minor": 99000, "request_key": key("over-balance")}),
+tests\test_billing_balance.py:80: in refused
+    assert word in response.json()["detail"].lower(), response.json()["detail"]
+E   AssertionError: Tín dụng không vượt số tiền của hóa đơn
+E   assert 'số dư tín dụng không đủ' in 'tín dụng không vượt số tiền của hóa đơn'
+E    +  where 'tín dụng không vượt số tiền của hóa đơn' = <built-in method lower of str object at 0x000001B34FC71E90>()
+E    +    where <built-in method lower of str object at 0x000001B34FC71E90> = 'Tín dụng không vượt số tiền của hóa đơn'.lower
+____________________________ test_probe[postgres] _____________________________
+<string>:2: in test_probe
+    ???
+..\probe_mutate.py:98: in _probe
+    raise AssertionError("the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)")
+E   AssertionError: the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)
+============================== warnings summary ===============================
+..\..\..\..\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:915
+  C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:915: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; agency_fixtures
+    self.import_plugin(import_spec, consider_entry_points=True)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED ::test_probe[sqlite] - AssertionError: Tín dụng không vượt số tiền của...
+FAILED ::test_probe[postgres] - AssertionError: the test stayed green with th...
+2 failed, 1 warning in 3.19s
+pytest exit=1

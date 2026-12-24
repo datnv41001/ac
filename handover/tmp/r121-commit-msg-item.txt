@@ -1,0 +1,12 @@
+AD-59 part two tests and mutations: 4 new test functions (2 of them lab-only) in tests/test_billing_balance.py
+
+One commit of the item files of run 121 — tests/test_billing_balance.py; 175 lines added, 0 removed, read from the
+diff. Nothing under app/ or migrations/ changes, so the runtime fingerprint stays (no. 220,
+abed244c30bd); the check answered APPROVED on the tree that this commit records (logs/AD-59g-fp-check-committed.out).
+
+Targeted tests on SQLite 22 passed 24 skipped (43.72 s), AMC_TEST_PG unset, on the tree
+with the item files uncommitted (against run 120's 20 passed 21 skipped on the same four files: +5 collected); ruff clean. 4 new test functions, read from the diff: `test_a_credit_row_carries_the_shape_of_its_kind_and_a_grant_expires_after_now`, `test_two_arrivals_with_one_request_key_collide_in_the_record`, `test_a_credit_that_lost_the_race_for_its_request_key_is_refused_and_records_nothing`, `test_a_database_failure_of_another_kind_is_not_a_refusal_on_a_credit`; on SQLite the targeted run collects 46 of them passed-or-skipped (the default suite on the clean tree of this commit collects the same new tests: the lab-only ones skip, the dual-arm ones run).
+
+The lab arm of the same four test files, the mutation measurement of part two on the lab (the driver
+q121_mutate.py of the tests agent, in memory through probe_mutate.py, with null-mutation controls) and the
+default suite follow under the lock on the clean tree of this commit; run 121 records their numbers.

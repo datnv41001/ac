@@ -1,0 +1,4 @@
+FAILED: archive: the two fingerprint rows sit under the separator of the fingerprint table, newest first, above the row of 214 | (True, '| Lần | Commit | Interpreter | Fingerpri', '| 216 | trước `aa8953a` (cây', True, '| 215 | bản nháp của lối rút lại trước khi vào lab (`df7b2b9ccd17`; cá', '| 214 | trước `6dac3', True)
+FAILED: archive: measure row under the measure table (| Hai phép thử mới của lối rút lại, mã cũ rồ…) | '| Bộ mặc định trên SQLite, cây sạch `aa8' | '| Migration `007_withdrawal.sql`, hai lầ'
+FAILED: lessons: one lesson added, numbered 157, the others unchanged | (157, 156, '157.', True, True, True, True)
+RESULT: spotcheck-109: 53 ok, 3 failed

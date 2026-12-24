@@ -1,0 +1,231 @@
+{
+ "read_at_commit": "c6b89d3",
+ "source": "review8-5-facts.json, key row3.extra; statuses updated from the classification of run 48",
+ "group": "field-level sweep of the routes swept earlier",
+ "fields": [
+  {
+   "route": "POST …/campaigns/{campaign_id}/engine/plans",
+   "field": "intake_fields.id",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/business_intake.py IntakeField.id is a Literal of seven form-field names (box_count, quantity, destination, need_date, site, receiving_shift, preferred_time); business_intake.issue uses them as keys of the static tables FIELDS and LABELS, never as records. The other tenant's real plan id named there is refused at validation (422) and leaves no plan; the same request id with valid names builds this tenant's own contract. Test: tests/test_vocabulary_identifier_scope.py"
+  },
+  {
+   "route": "POST …/campaigns/{campaign_id}/sandbox/commands",
+   "field": "actor_key",
+   "kind": "a label inside one campaign, not a record selector",
+   "status": "reason",
+   "lookup": "app/campaign_operations_contracts.py SessionEvent.actor_key: a synthetic anonymous visitor key supplied by the caller; app/campaign_operations_crm.py copies it into the session event of this campaign (\"visitor\"), nothing looks a record up by it. Not a selector of a record of another scope, so no test; not exercised by a test"
+  },
+  {
+   "route": "POST …/campaigns/{campaign_id}/sandbox/commands",
+   "field": "details.schema_id",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/campaign_operations_contracts.py: CommercialDetails is a union discriminated by schema_id, a Literal of three fixed schemas (materials_v1, service_v1, seats_v1); app/campaign_operations_crm.py uses it as a key of the static table DETAIL_UNITS. The other tenant's real plan id named there is refused at validation (422) and leaves nothing under the request id. Test: tests/test_vocabulary_identifier_scope.py"
+  },
+  {
+   "route": "POST …/campaigns/{campaign_id}/sandbox/commands",
+   "field": "lines.allocation_id",
+   "kind": "a label inside one campaign, not a record selector",
+   "status": "reason",
+   "lookup": "app/campaign_operations_contracts.py MeterLine.allocation_id: the id of a slice of a real invoice or timesheet supplied by the cost meter; app/campaign_operations_cost.py verify() requires four distinct ids and refuses one already used by another commissioned unit among this campaign's events. A label compared inside one campaign, not a selector of a record of another scope, so no test; not exercised by a test"
+  },
+  {
+   "route": "POST …/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/clarifications/propose",
+   "field": "claim",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/c3_clarification.py: the corrected claim must be one of the claims of the selection (404). Test: tests/test_clarification_proposal_scope.py (a real claim of another workspace)"
+  },
+  {
+   "route": "POST …/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/clarifications/propose",
+   "field": "claims",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/c3_projection.py materialize → resolved(s, claims, at) of app/business_knowledge.py, read in the scope of the knowledge store (404). Test: tests/test_marketing_selection_scope.py"
+  },
+  {
+   "route": "POST …/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/clarifications/propose",
+   "field": "guidelines",
+   "kind": "read only for a task release",
+   "status": "reason",
+   "lookup": "not read for a Marketing release: build refuses any `guidelines` of a non-task workflow with 409 before looking it up, and the proposal fixture has no issue for a task release; for a task release the field goes through the same select_row line that tests/test_marketing_selection_scope.py exercises on the other two routes"
+  },
+  {
+   "route": "POST …/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/clarifications/propose",
+   "field": "kpi",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/c3_projection.py materialize → select_row: s.get(KnowledgeRevision, id), a Store.get scoped by tenant, client and brand (404 «Knowledge resource not found»). Test: tests/test_marketing_selection_scope.py"
+  },
+  {
+   "route": "POST …/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/clarifications/propose",
+   "field": "market",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/c3_projection.py materialize → select_row: s.get(KnowledgeRevision, id), a Store.get scoped by tenant, client and brand (404 «Knowledge resource not found»). Test: tests/test_marketing_selection_scope.py"
+  },
+  {
+   "route": "POST …/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/clarifications/propose",
+   "field": "target.brief_id",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/knowledge_target.py describe: the brief is looked up by tenant, client, brand, campaign and id (404), the campaign by tenant and brand (404), and the recipient of the brief must hold a role of this tenant (409; the readiness route answers needs_input); then in materialize the objective and the KPI must belong to the campaign of the target (409). Test: tests/test_marketing_selection_scope.py"
+  },
+  {
+   "route": "POST …/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/clarifications/propose",
+   "field": "target.campaign_id",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/knowledge_target.py describe: the brief is looked up by tenant, client, brand, campaign and id (404), the campaign by tenant and brand (404), and the recipient of the brief must hold a role of this tenant (409; the readiness route answers needs_input); then in materialize the objective and the KPI must belong to the campaign of the target (409). Test: tests/test_marketing_selection_scope.py"
+  },
+  {
+   "route": "POST …/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/manifests",
+   "field": "claims",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/c3_projection.py materialize → resolved(s, claims, at) of app/business_knowledge.py, read in the scope of the knowledge store (404). Test: tests/test_marketing_selection_scope.py"
+  },
+  {
+   "route": "POST …/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/manifests",
+   "field": "guidelines",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/c3_projection.py materialize → select_row: s.get(KnowledgeRevision, id), a Store.get scoped by tenant, client and brand (404 «Knowledge resource not found»). Test: tests/test_marketing_selection_scope.py"
+  },
+  {
+   "route": "POST …/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/manifests",
+   "field": "kpi",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/c3_projection.py materialize → select_row: s.get(KnowledgeRevision, id), a Store.get scoped by tenant, client and brand (404 «Knowledge resource not found»). Test: tests/test_marketing_selection_scope.py"
+  },
+  {
+   "route": "POST …/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/manifests",
+   "field": "market",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/c3_projection.py materialize → select_row: s.get(KnowledgeRevision, id), a Store.get scoped by tenant, client and brand (404 «Knowledge resource not found»). Test: tests/test_marketing_selection_scope.py"
+  },
+  {
+   "route": "POST …/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/manifests",
+   "field": "target.brief_id",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/knowledge_target.py describe: the brief is looked up by tenant, client, brand, campaign and id (404), the campaign by tenant and brand (404), and the recipient of the brief must hold a role of this tenant (409; the readiness route answers needs_input); then in materialize the objective and the KPI must belong to the campaign of the target (409). Test: tests/test_marketing_selection_scope.py"
+  },
+  {
+   "route": "POST …/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/manifests",
+   "field": "target.campaign_id",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/knowledge_target.py describe: the brief is looked up by tenant, client, brand, campaign and id (404), the campaign by tenant and brand (404), and the recipient of the brief must hold a role of this tenant (409; the readiness route answers needs_input); then in materialize the objective and the KPI must belong to the campaign of the target (409). Test: tests/test_marketing_selection_scope.py"
+  },
+  {
+   "route": "POST …/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/readiness",
+   "field": "claims",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/c3_projection.py materialize → resolved(s, claims, at) of app/business_knowledge.py, read in the scope of the knowledge store (404). Test: tests/test_marketing_selection_scope.py"
+  },
+  {
+   "route": "POST …/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/readiness",
+   "field": "guidelines",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/c3_projection.py materialize → select_row: s.get(KnowledgeRevision, id), a Store.get scoped by tenant, client and brand (404 «Knowledge resource not found»). Test: tests/test_marketing_selection_scope.py"
+  },
+  {
+   "route": "POST …/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/readiness",
+   "field": "kpi",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/c3_projection.py materialize → select_row: s.get(KnowledgeRevision, id), a Store.get scoped by tenant, client and brand (404 «Knowledge resource not found»). Test: tests/test_marketing_selection_scope.py"
+  },
+  {
+   "route": "POST …/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/readiness",
+   "field": "market",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/c3_projection.py materialize → select_row: s.get(KnowledgeRevision, id), a Store.get scoped by tenant, client and brand (404 «Knowledge resource not found»). Test: tests/test_marketing_selection_scope.py"
+  },
+  {
+   "route": "POST …/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/readiness",
+   "field": "target.brief_id",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/knowledge_target.py describe: the brief is looked up by tenant, client, brand, campaign and id (404), the campaign by tenant and brand (404), and the recipient of the brief must hold a role of this tenant (409; the readiness route answers needs_input); then in materialize the objective and the KPI must belong to the campaign of the target (409). Test: tests/test_marketing_selection_scope.py"
+  },
+  {
+   "route": "POST …/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/readiness",
+   "field": "target.campaign_id",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/knowledge_target.py describe: the brief is looked up by tenant, client, brand, campaign and id (404), the campaign by tenant and brand (404), and the recipient of the brief must hold a role of this tenant (409; the readiness route answers needs_input); then in materialize the objective and the KPI must belong to the campaign of the target (409). Test: tests/test_marketing_selection_scope.py"
+  },
+  {
+   "route": "POST …/clients/{client_id}/brands/{brand_id}/knowledge/authorize",
+   "field": "previous_receipt",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/business_knowledge.py authorize: receipt = s.get(m.KnowledgeCommand, body.previous_receipt), a Store.get scoped by tenant, client and brand (404 «Knowledge resource not found», the answer a receipt that exists nowhere gets as well); the checks that follow refuse with 409. On PostgreSQL the table knowledge_commands also has row-level security enabled and forced (policies knowledge_read, signed_append; catalog pg_class and pg_policies read in run 47), so a lookup without the scope filter still does not see the receipt of another tenant there. Test: tests/test_knowledge_authorize_identifier_scope.py"
+  },
+  {
+   "route": "POST …/clients/{client_id}/brands/{brand_id}/knowledge/authorize",
+   "field": "target.brief_id",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/business_knowledge.py authorize: the pair (campaign, brief) of the snapshot is compared with the pair named in the body before any lookup (409 «Snapshot target differs; a brand foundation receipt cannot authorize campaign work»); without that comparison describe of app/knowledge_target.py looks the campaign and the brief up in this scope (404). Test: tests/test_knowledge_authorize_identifier_scope.py"
+  },
+  {
+   "route": "POST …/clients/{client_id}/brands/{brand_id}/knowledge/authorize",
+   "field": "target.campaign_id",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/business_knowledge.py authorize: the pair (campaign, brief) of the snapshot is compared with the pair named in the body before any lookup (409 «Snapshot target differs; a brand foundation receipt cannot authorize campaign work»); without that comparison describe of app/knowledge_target.py looks the campaign and the brief up in this scope (404). Test: tests/test_knowledge_authorize_identifier_scope.py"
+  },
+  {
+   "route": "POST …/deliverables/{did}/content-evidence/research-instructions",
+   "field": "qualification_revision",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/c3_evidence_review.py approved_mandate(store, id_, actor, category): store.get(KnowledgeRevision, id_), a Store.get scoped by tenant, client and brand (404 «Knowledge resource not found»); then the kind, the approver, the category and an active approver are checked (409 «The reviewer needs an active qualification for this claim category»); when the decision is recorded the knowledge store checks the authority again (409 «Revision lacks current approved authority»). On PostgreSQL an unfiltered query still returns nothing for a qualification of another tenant (in-memory probe of run 48 with a trace at the lookup). Test: tests/test_reviewer_qualification_scope.py"
+  },
+  {
+   "route": "POST …/deliverables/{did}/content-evidence/resolutions",
+   "field": "qualification_revision",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/c3_evidence_review.py approved_mandate(store, id_, actor, category): store.get(KnowledgeRevision, id_), a Store.get scoped by tenant, client and brand (404 «Knowledge resource not found»); then the kind, the approver, the category and an active approver are checked (409 «The reviewer needs an active qualification for this claim category»); when the decision is recorded the knowledge store checks the authority again (409 «Revision lacks current approved authority»). On PostgreSQL an unfiltered query still returns nothing for a qualification of another tenant (in-memory probe of run 48 with a trace at the lookup). Test: tests/test_reviewer_qualification_scope.py"
+  },
+  {
+   "route": "POST …/deliverables/{did}/studio/content-handoff",
+   "field": "qualification_revision",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/c3_evidence_review.py approved_mandate(store, id_, actor, category): store.get(KnowledgeRevision, id_), a Store.get scoped by tenant, client and brand (404 «Knowledge resource not found»); then the kind, the approver, the category and an active approver are checked (409 «The reviewer needs an active qualification for this claim category»); when the decision is recorded the knowledge store checks the authority again (409 «Revision lacks current approved authority»). On PostgreSQL an unfiltered query still returns nothing for a qualification of another tenant (in-memory probe of run 48 with a trace at the lookup). Test: tests/test_reviewer_qualification_scope.py"
+  }
+ ],
+ "counts": {
+  "fields": 29,
+  "tested": 26,
+  "tested_run_46": 17,
+  "tested_run_47": 3,
+  "tested_run_48": 3,
+  "tested_run_49": 2,
+  "tested_existing": 1,
+  "reason": 3,
+  "open": 0,
+  "open_in_swept_routes": 0,
+  "open_in_partial_route": 0,
+  "open_routes": 0
+ },
+ "tests": [
+  "tests/test_marketing_selection_scope.py",
+  "tests/test_clarification_proposal_scope.py",
+  "tests/test_knowledge_authorize_identifier_scope.py",
+  "tests/test_reviewer_qualification_scope.py",
+  "tests/test_vocabulary_identifier_scope.py"
+ ]
+}

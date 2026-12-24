@@ -1,0 +1,1 @@
+{"file": "app/contracts.py", "after": "def create_contract(", "old": "    except IntegrityError:", "new": "    except ValueError:"}

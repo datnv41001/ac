@@ -1,0 +1,12 @@
+ok   BILLING-OPERATIONS.md: D1 the level sentence (502 -> 1032 chars)
+ok   BILLING-OPERATIONS.md: D2 end of the paragraph «Sàn PostgreSQL» (119 -> 375 chars)
+ok   BILLING-OPERATIONS.md: D3 last sentence of «Nghiệm thu và bằng chứng» (184 -> 604 chars)
+ok   IMPLEMENTATION_STATUS.md: D4 bold head of the SAA-05 paragraph (71 -> 93 chars)
+ok   IMPLEMENTATION_STATUS.md: D5 start of the passage on AD-59 (70 -> 71 chars)
+ok   IMPLEMENTATION_STATUS.md: D6 the sentence «Chưa làm» (79 -> 317 chars)
+ok   IMPLEMENTATION_STATUS.md: D7 the row SAA-05, SAA-09 of the gap table (53 -> 73 chars)
+ok   PR9-TRACEABILITY.md: D8 the SAA-05 row (277 -> 417 chars)
+     written BILLING-OPERATIONS.md | eol CRLF | lines 107
+     written IMPLEMENTATION_STATUS.md | eol CRLF | lines 185
+     written PR9-TRACEABILITY.md | eol CRLF | lines 166
+RESULT: 8 edits written

@@ -1,0 +1,690 @@
+=== r131-review-facts.json: 75 top-level keys, 62642 bytes
+window: list(8) [123, 124, 125, 126, 127, 128, 129, 130]
+labels_of_runs: dict(8)
+   .123: "AD-59i"
+   .124: "AD-59j"
+   .125: "AD-59k"
+   .126: "AD-59l"
+   .127: "AD-59m"
+   .128: "AD-59n"
+   .129: "AD-59o"
+   .130: "AD-61a"
+review_before: dict(3)
+   .no: 15
+   .at: "17:46 ngày 17/12/2026"
+   .run: 123
+review_next: dict(2)
+   .no: 16
+   .run: 131
+review_before_written_at: list(3) ["17:46", "17/12/2026", "123"]
+journal_rows: list(8) [{"run": 123, "line": 445, "date": "2026-12-17", "start": "17:31", "end": "17:46"}, {"run": 124, "line": 444, "date": "2026-12-17", "start": "20:31", "end": "20:47"}, {"run": 125, "line": 442, "date": "2026-12-17", "start": "23:08", "end": "23:27"}, {"run": 12…
+   [0] keys: ['run', 'line', 'date', 'start', 'end']
+runs: list(8) [{"run": 123, "label": "AD-59i", "archive_line": 445, "start": "17:31", "end": "17:46", "journal_minutes": 15, "hold_minutes_labels": 15, "hold_seconds": "882", "lock_started": "2026-12-17T17:31:40", "release": "17:46:22", "gap_before_min": null, "floor_labels…
+   [0] keys: ['run', 'label', 'archive_line', 'start', 'end', 'journal_minutes', 'hold_minutes_labels', 'hold_seconds', 'lock_started', 'release', 'gap_before_min', 'floor_labels', 'floor_delta_labels', 'fingerprint_fields', 'source']
+lock_total_min: 131
+lock_total_min_journal: 130
+lock_mean_min: 16.4
+lock_longest_min: 65
+lock_longest_runs: list(1) [128]
+lock_shortest_min: 0
+lock_shortest_runs: list(1) [130]
+runs_over_30_min: list(1) [128]
+runs_over_60_min: list(1) [128]
+gaps_min: list(7) [165, 140, 96, 102, 115, 146, 171]
+gap_smallest_min: 96
+gap_largest_min: 171
+tally_lines_in_window: list(0) []
+arrivals_without_lock_in_window: 0
+base_commit: "5e78f8f"
+base_commit_subject: "AD-59 run 122 records: code of part three at c054c7b (assumed gateway in process, payments with a request key, refunds, dunning with past_due and unpa"
+head_commit: "88b5a33"
+commits_in_window: 18
+commit_subjects: list(18) ["88b5a33|AD-61 run 130 records: AD-61 opened by its 15-field sheet in section 8 before any code (first design decision in archive part B, third sources in part C), item IN_PROGRESS (1 of 62); no code, no test, no model call, no fingerprint append (tests/ is o…
+commits_records: 8
+commits_item: 10
+commits_per_run: dict(8)
+   .123: ["cc8bc9c", "c4b02db", "bcc207a"]
+   .124: ["3ac49c4", "2fb45c4", "f338289"]
+   .125: ["44506d8", "13eddc9", "e780cb1"]
+   .126: ["38ab5ce", "2d778ea"]
+   .127: ["b17a914", "b850d68", "b9db4e5"]
+   .128: ["253e07b"]
+   .129: ["7dbd3be", "07d6810"]
+   .130: ["88b5a33"]
+diff_by_area: dict(4)
+   .code: {"files": 9, "insertions": 416, "deletions": 26}
+   .tests: {"files": 3, "insertions": 787, "deletions": 3}
+   .docs: {"files": 6, "insertions": 235, "deletions": 51}
+   .other_files: 0
+diff_all: dict(3)
+   .files: 18
+   .insertions: 1438
+   .deletions: 80
+fingerprint_append_commits: list(2) ["13eddc9 AD-59 part three except tests: the refusals and `except` branches of part three measured — app/billing_payments.py loses the two copies of the guard of write_run (six lines, behaviour unchanged), tests/test_billing_payments.py gains the tests", "2fb4…
+fingerprint_append_logs: list(2) ["AD-59j-fp-append.out", "AD-59k-fp-append.out"]
+fingerprint_runs: list(2) [124, 125]
+migrations_added: list(1) ["migrations/billing/005_refund_note.sql"]
+floor_base: dict(5)
+   .tree: "c054c7b"
+   .collected: 1310
+   .passed: 794
+   .skipped: 516
+   .subtests: 43
+floor_head: dict(5)
+   .tree: "b850d68"
+   .collected: 1319
+   .passed: 798
+   .skipped: 521
+   .subtests: 43
+floor_chain_san_test_row: list(34) [{"at": "02:49 ngày 18/12", "tree": "b850d68", "collected": 1319, "passed": 798, "skipped": 521}, {"at": "23:26 ngày 17/12", "tree": "13eddc9", "collected": 1319, "passed": 798, "skipped": 521}, {"at": "20:45 ngày 17/12", "tree": "2fb45c4", "collected": 1313, …
+   [0] keys: ['at', 'tree', 'collected', 'passed', 'skipped']
+floors_measured_in_window: list(4) [{"at": "02:49 ngày 18/12", "tree": "b850d68", "collected": 1319, "passed": 798, "skipped": 521, "source": "Sàn test chain"}, {"at": "23:26 ngày 17/12", "tree": "13eddc9", "collected": 1319, "passed": 798, "skipped": 521, "source": "Sàn test chain"}, {"at": "2…
+   [0] keys: ['at', 'tree', 'collected', 'passed', 'skipped', 'source']
+floors_in_window_count: 4
+pg_full_rows_partD: list(4) [{"line": 822, "head": "| Bộ PostgreSQL đầy đủ (`$W/logs/AD-59n-pg-full-1.log`) và hành trình trên nhánh lab (`$W/logs/AD-59n-journeys-lab-1.log`), cây `b17a914`, đo ở lượt 128 (04:56 đến 05:59 ngày 18/12/2026), dùng để đóng"}, {"line": 823, "head": "| Bộ Post…
+   [0] keys: ['line', 'head']
+pg_full_named_in_window_rows: dict(1)
+   .128: 1
+journey_mentions_in_window_rows: dict(2)
+   .127: 1
+   .128: 1
+items_base: dict(5)
+   .total: 62
+   .DONE: 25
+   .OPEN: 33
+   .IN_PROGRESS: 1
+   .BLOCKED-OWNER: 3
+items_head: dict(5)
+   .total: 62
+   .DONE: 26
+   .OPEN: 32
+   .IN_PROGRESS: 1
+   .BLOCKED-OWNER: 3
+items_closed_in_window: list(1) ["AD-59"]
+items_opened_in_window: list(1) ["AD-61"]
+closed_items_level: dict(1)
+   .AD-59: "L3"
+highest_L_of_closed: "L3"
+agents_usage: dict(6)
+   .125: {"MAIN_TOKENS": 46012757, "MAIN_REQUESTS": 187, "SUBAGENT_TOKENS": 43548144, "SUBAGENT_REQUESTS": 192, "SUBAGENT_TOOL_USES": 323}
+   .126: {"MAIN_TOKENS": 29470236, "MAIN_REQUESTS": 115, "SUBAGENT_TOKENS": 29806953, "SUBAGENT_REQUESTS": 142, "SUBAGENT_TOOL_USES": 220}
+   .127: {"MAIN_TOKENS": 43189479, "MAIN_REQUESTS": 168, "SUBAGENT_TOKENS": 30769483, "SUBAGENT_REQUESTS": 194, "SUBAGENT_TOOL_USES": 268}
+   .128: {"MAIN_TOKENS": 42294674, "MAIN_REQUESTS": 161, "SUBAGENT_TOKENS": 63088184, "SUBAGENT_REQUESTS": 276, "SUBAGENT_TOOL_USES": 399}
+   .129: {"MAIN_TOKENS": 54968331, "MAIN_REQUESTS": 216, "SUBAGENT_TOKENS": 69180753, "SUBAGENT_REQUESTS": 229, "SUBAGENT_TOOL_USES": 481}
+   .130: {"MAIN_TOKENS": 52927719, "MAIN_REQUESTS": 206, "SUBAGENT_TOKENS": 83643337, "SUBAGENT_REQUESTS": 322, "SUBAGENT_TOOL_USES": 353}
+agents_usage_sums: dict(5)
+   .MAIN_TOKENS: 268863196
+   .MAIN_REQUESTS: 1053
+   .SUBAGENT_TOKENS: 320036854
+   .SUBAGENT_REQUESTS: 1355
+   .SUBAGENT_TOOL_USES: 2044
+runs_without_usage_file: list(2) [123, 124]
+model_calls_product: dict(8)
+   .123: {"before": 0, "after": 0, "used": 0}
+   .124: {"before": 0, "after": 0, "used": 0}
+   .125: {"before": 0, "after": 0, "used": 0}
+   .126: {"before": 0, "after": 0, "used": 0}
+   .127: {"before": 0, "after": 0, "used": 0}
+   .128: {"before": 0, "after": 0, "used": 0}
+   .129: {"before": 0, "after": 0, "used": 0}
+   .130: {"before": 0, "after": 0, "used": 0}
+model_calls_product_total: 0
+process_per_run: dict(8)
+   .123: {"label": "AD-59i", "dry_logs": 1, "dry_names": ["AD-59i-dry-1.out"], "rehearsal_names": 27, "rehearsal_list": ["r123_rehearse.sh", "r123_rehearse_setup.py", "r123m-real-vs-reh.out", "r123m-reh-previe…
+   .124: {"label": "AD-59j", "dry_logs": 1, "dry_names": ["AD-59j-dry-1.out"], "rehearsal_names": 13, "rehearsal_list": ["r124_rehearse_setup.py", "r124m-real-vs-reh.out", "r124m-reh2.console", "r124m-reh3.con…
+   .125: {"label": "AD-59k", "dry_logs": 1, "dry_names": ["AD-59k-dry-1.out"], "rehearsal_names": 15, "rehearsal_list": ["r125_rehearse_setup.py", "r125m-real-vs-reh.out", "r125m_realvsreh.py", "r125rec-reh-fi…
+   .126: {"label": "AD-59l", "dry_logs": 1, "dry_names": ["AD-59l-dry-1.out"], "rehearsal_names": 19, "rehearsal_list": ["r126-docreh-clone", "r126-docreh-w", "r126_rehearse_setup.py", "r126m-memreh", "r126m-u…
+   .127: {"label": "AD-59m", "dry_logs": 3, "dry_names": ["AD-59m-dry-1-stderr.txt", "AD-59m-dry-1.out", "AD-59m-dry-2.out"], "rehearsal_names": 20, "rehearsal_list": ["r127-docreh-clone", "r127-docreh-w", "r1…
+   .128: {"label": "AD-59n", "dry_logs": 1, "dry_names": ["AD-59n-dry-1.out"], "rehearsal_names": 44, "rehearsal_list": ["r128_rehearse_setup.py", "r128m-memreh.out", "r128m-reh-preview-pick.txt", "r128m-reh-p…
+   .129: {"label": "AD-59o", "dry_logs": 1, "dry_names": ["AD-59o-dry-1.out"], "rehearsal_names": 50, "rehearsal_list": ["r129-doc-reh-clone-1", "r129-doc-reh-clone-2", "r129-doc-reh-clone-3", "r129-doc-reh1-b…
+   .130: {"label": "AD-61a", "dry_logs": 1, "dry_names": ["AD-61a-dry-1.out"], "rehearsal_names": 63, "rehearsal_list": ["r130-reh-1-real.log", "r130-reh-1-setup.log", "r130-reh-10-preview.txt", "r130-reh-10-p…
+totals_process: dict(4)
+   .dry_logs: 10
+   .rehearsal_names: 251
+   .clone_dirs: 174
+   .evidence_files: 479
+erratum_rows_in_window: list(2) [{"line": 443, "cell": "2026-12-17, 23:27 (dòng đính chính ghi kèm sổ của lượt 125)"}, {"line": 446, "cell": "2026-12-17, 17:46 (dòng đính chính ghi kèm sổ của lượt 123)"}]
+   [0] keys: ['line', 'cell']
+repairs_from_full_reading: list(3) ["126", "125", "129"]
+ledger_base_lines: 426
+ledger_base_chars: 284815
+ledger_head_lines: 426
+ledger_head_chars: 269559
+archive_base_lines: 1856
+archive_base_chars: 1022897
+archive_head_lines: 1930
+archive_head_chars: 1135064
+lessons_base_lines: 174
+lessons_base_chars: 59297
+lessons_head_lines: 177
+lessons_head_chars: 60384
+lessons_numbered_base: 170
+lessons_numbered_head: 173
+counters_base: dict(6)
+   .Lượt đã lấy khóa, tính dồn: 122
+   .Trong đó có tiến triển: 120
+   .Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng: 2
+   .Lượt BUSY hoặc BLOCKED: không có khóa: 45
+   .Lượt có tiến triển từ review 8 gần nhất: 7
+   .Lượt có tiến triển từ lần rà 32 gần nhất: 23
+counters_head: dict(6)
+   .Lượt đã lấy khóa, tính dồn: 130
+   .Trong đó có tiến triển: 128
+   .Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng: 2
+   .Lượt BUSY hoặc BLOCKED: không có khóa: 45
+   .Lượt có tiến triển từ review 8 gần nhất: 7
+   .Lượt có tiến triển từ lần rà 32 gần nhất: 31
+_sources: dict(74)
+   .window: "constant per the brief (review 15 written at the head of run 123, eight progressed runs follow)"
+   .labels_of_runs: "brief; matches the journal rows and the labels-<run>.txt files below"
+   .review_before: "git show HEAD:docs/AMC-AUTO-DEV-LEDGER.md (row «Lịch»)"
+   .review_next: "git show HEAD:docs/AMC-AUTO-DEV-LEDGER.md (row «Lịch»)"
+   .review_before_written_at: "git show HEAD:docs/AMC-AUTO-DEV-ARCHIVE.md (review 15 heading)"
+   .journal_rows: "git show HEAD:docs/AMC-AUTO-DEV-ARCHIVE.md part A, lines [445, 444, 442, 441, 440, 439, 438, 437]"
+   .runs: "labels-<run>.txt in W\\evidence\\<item>\\ and journal rows of part A"
+   .lock_total_min: "sum of HOLD_SECONDS/60 (rounded) of the eight labels files"
+   .lock_total_min_journal: "sum of the journal row spans (cross-check)"
+   .lock_mean_min: "sum/8"
+   .lock_longest_min: "max of the per-run list"
+   .lock_longest_runs: "runs at the max"
+   .lock_shortest_min: "min of the per-run list"
+   .lock_shortest_runs: "runs at the min"
+   .runs_over_30_min: "per-run list"
+   .runs_over_60_min: "per-run list"
+   .gaps_min: "labels-<run>.txt: LOCK_STARTED of run n minus RELEASE of run n-1, for runs 124..130 (7 gaps between the 8 runs of the window)"
+   .gap_smallest_min: "min of gaps"
+   .gap_largest_min: "max of gaps"
+   .tally_lines_in_window: "W\\logs\\run-tally.log (45 lines total, window 2026-12-17 17:31:40 .. 2026-12-18 11:20:34)"
+   .arrivals_without_lock_in_window: "count of tally lines in the window period"
+   .base_commit: "git rev-parse bcc207a^ (parent of the first commit of the window, bcc207a)"
+   .base_commit_subject: "git log -1 5e78f8f"
+   .head_commit: "git rev-parse --short HEAD (must be 88b5a33)"
+   .commits_in_window: "git log --format=%h|%s 5e78f8f..HEAD"
+   .commit_subjects: "git log 5e78f8f..HEAD"
+   .commits_records: "subjects starting «<item> run <n> records»"
+   .commits_item: "all other subjects (sheet, page, code, docs, closing)"
+   .commits_per_run: "git log --format=%h %ct assigned to the run whose labels lock window contains the commit time"
+   .diff_by_area: "git diff --numstat 5e78f8f..HEAD, files classified by top directory (code=app/migrations/catalog/scripts, tests=tests, docs=docs)"
+   .diff_all: "git diff --numstat 5e78f8f..HEAD"
+   .fingerprint_append_commits: "git log 5e78f8f..HEAD -- migrations/registry-runtime.lock.json"
+   .fingerprint_append_logs: "W\\logs names matching <label of the window>-*fp-append*"
+   .fingerprint_runs: "runs of the window whose label has an fp-append log (agrees with the lock-record commits above)"
+   .migrations_added: "git diff --name-only --diff-filter=A 5e78f8f..HEAD -- migrations/"
+   .floor_base: "git show 5e78f8f:docs/AMC-AUTO-DEV-LEDGER.md row «Sàn test» (first measurement of the row)"
+   .floor_head: "git show HEAD:docs/AMC-AUTO-DEV-LEDGER.md row «Sàn test» (first measurement of the row)"
+   .floor_chain_san_test_row: "git show HEAD:docs/AMC-AUTO-DEV-LEDGER.md row «Sàn test»: every «(chạy lại ở lượt|Trước đó, lượt) HH:MM … : N phép thử thu thập» entry"
+   .floors_measured_in_window: "part D rows «Bộ mặc định» + the «Sàn test» chain entries with time inside the window (2026-12-17 17:31:00 .. 2026-12-18 11:20:00); dedup by (time, tree)"
+   .floors_in_window_count: "count of the measurements above"
+   .pg_full_rows_partD: "git show HEAD:docs/AMC-AUTO-DEV-ARCHIVE.md part D rows «Bộ PostgreSQL đầy đủ»"
+   .pg_full_named_in_window_rows: "journal rows of the window naming «Bộ PostgreSQL đầy đủ» (run 128 measured it; run 129 names the measurement of 128)"
+   .journey_mentions_in_window_rows: "journal rows of the window naming «Hành trình Chromium»"
+   .items_base: "git show 5e78f8f:docs/AMC-AUTO-DEV-LEDGER.md section 7"
+   .items_head: "git show HEAD:docs/AMC-AUTO-DEV-LEDGER.md section 7"
+   .items_closed_in_window: "section 7 diff base -> HEAD (DONE now, not DONE at the base)"
+   .items_opened_in_window: "section 7 diff base -> HEAD (IN_PROGRESS now, not IN_PROGRESS at the base)"
+   .closed_items_level: "git show HEAD:docs/AMC-AUTO-DEV-LEDGER.md rows of the closed items (regex «đóng ở mức L<n>»)"
+   .highest_L_of_closed: "max of the levels above (L2 < L3)"
+   .agents_usage: "W\\evidence\\<item>\\agents-usage-<run>.txt (key=value lines)"
+   .agents_usage_sums: "sums over the six usage files above"
+   .runs_without_usage_file: "runs of the window with no agents-usage-<run>.txt in their evidence folder"
+   .model_calls_product: "W\\evidence\\<item>\\closing-facts-<run>.json key «calls»"
+   .model_calls_product_total: "sum of calls.used over the eight closing-facts files"
+   .process_per_run: "W\\logs (glob <label>-dry-*), top-level names of W\\tmp (r<run>*reh* names; clone DIRECTORIES starting r<run>), W\\evidence\\<item>\\ files carrying the run number, spotcheck-<run>.txt, token-scan-<r…
+   .totals_process: "sums over the eight runs"
+   .erratum_rows_in_window: "git show HEAD:docs/AMC-AUTO-DEV-ARCHIVE.md part A rows with «đính chính» written in the window (lines [443, 446])"
+   .repairs_from_full_reading: "git show HEAD:docs/AMC-AUTO-DEV-LEDGER.md row «Lượt trước» (pattern «Sửa trong lượt <n> nhờ bản đọc trọn sổ»)"
+   .ledger_base_lines: "git show 5e78f8f:docs/AMC-AUTO-DEV-LEDGER.md"
+   .ledger_base_chars: "git show 5e78f8f:docs/AMC-AUTO-DEV-LEDGER.md"
+   .ledger_head_lines: "git show HEAD:docs/AMC-AUTO-DEV-LEDGER.md"
+   .ledger_head_chars: "git show HEAD:docs/AMC-AUTO-DEV-LEDGER.md"
+   .archive_base_lines: "git show 5e78f8f:docs/AMC-AUTO-DEV-ARCHIVE.md"
+   .archive_base_chars: "git show 5e78f8f:docs/AMC-AUTO-DEV-ARCHIVE.md"
+   .archive_head_lines: "git show HEAD:docs/AMC-AUTO-DEV-ARCHIVE.md"
+   .archive_head_chars: "git show HEAD:docs/AMC-AUTO-DEV-ARCHIVE.md"
+   .lessons_base_lines: "git show 5e78f8f:docs/AMC-AUTO-DEV-LESSONS.md"
+   .lessons_base_chars: "git show 5e78f8f:docs/AMC-AUTO-DEV-LESSONS.md"
+   .lessons_head_lines: "git show HEAD:docs/AMC-AUTO-DEV-LESSONS.md"
+   .lessons_head_chars: "git show HEAD:docs/AMC-AUTO-DEV-LESSONS.md"
+   .lessons_numbered_base: "git show 5e78f8f:docs/AMC-AUTO-DEV-LESSONS.md (lines starting «<n>. »)"
+   .lessons_numbered_head: "git show HEAD:docs/AMC-AUTO-DEV-LESSONS.md"
+   .counters_base: "git show 5e78f8f:docs/AMC-AUTO-DEV-LEDGER.md counter rows"
+   .counters_head: "git show HEAD:docs/AMC-AUTO-DEV-LEDGER.md counter rows"
+=== r131-ra32-facts.json: 98 top-level keys, 71851 bytes
+window_runs_completed: list(31) [100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130]
+window_run_writing_the_review: 131
+labels_of_runs: dict(31)
+   .100: "AD-60i"
+   .101: "AD-60j"
+   .102: "AD-60k"
+   .103: "AD-54a"
+   .104: "AD-54b"
+   .105: "AD-60l"
+   .106: "AD-60m"
+   .107: "AD-60n"
+   .108: "AD-60o"
+   .109: "AD-60p"
+   .110: "AD-60q"
+   .111: "AD-60r"
+   .112: "AD-60s"
+   .113: "AD-60t"
+   .114: "AD-60u"
+   .115: "AD-59a"
+   .116: "AD-59b"
+   .117: "AD-59c"
+   .118: "AD-59d"
+   .119: "AD-59e"
+   .120: "AD-59f"
+   .121: "AD-59g"
+   .122: "AD-59h"
+   .123: "AD-59i"
+   .124: "AD-59j"
+   .125: "AD-59k"
+   .126: "AD-59l"
+   .127: "AD-59m"
+   .128: "AD-59n"
+   .129: "AD-59o"
+   .130: "AD-61a"
+ra32_before: dict(3)
+   .no: 3
+   .at: "22:04 ngày 14/12/2026"
+   .run: 99
+ra32_next: dict(2)
+   .no: 4
+   .run: 131
+ra32_counter_value_at_head: 31
+ra32_counter_reset_note: "Chỉ sau một lần rà 32; review 8 không đổi số này"
+ra32_counter_at_records_commits: dict(32)
+   .99: {"commit": "dea3af6", "value": 0}
+   .100: {"commit": "adc6999", "value": 1}
+   .101: {"commit": "3439891", "value": 2}
+   .102: {"commit": "3697ec6", "value": 3}
+   .103: {"commit": "2b99a1a", "value": 4}
+   .104: {"commit": "37be710", "value": 5}
+   .105: {"commit": "fbe74e9", "value": 6}
+   .106: {"commit": "df777db", "value": 7}
+   .107: {"commit": "76d8a81", "value": 8}
+   .108: {"commit": "e7340ee", "value": 9}
+   .109: {"commit": "4c389db", "value": 10}
+   .110: {"commit": "e3856c0", "value": 11}
+   .111: {"commit": "9e87ea2", "value": 12}
+   .112: {"commit": "ec7f755", "value": 13}
+   .113: {"commit": "70830ea", "value": 14}
+   .114: {"commit": "33e1031", "value": 15}
+   .115: {"commit": "462654e", "value": 16}
+   .116: {"commit": "a41a73b", "value": 17}
+   .117: {"commit": "3e48298", "value": 18}
+   .118: {"commit": "046bb7a", "value": 19}
+   .119: {"commit": "24b7299", "value": 20}
+   .120: {"commit": "e10d011", "value": 21}
+   .121: {"commit": "52416d8", "value": 22}
+   .122: {"commit": "5e78f8f", "value": 23}
+   .123: {"commit": "cc8bc9c", "value": 24}
+   .124: {"commit": "3ac49c4", "value": 25}
+   .125: {"commit": "44506d8", "value": 26}
+   .126: {"commit": "38ab5ce", "value": 27}
+   .127: {"commit": "b17a914", "value": 28}
+   .128: {"commit": "253e07b", "value": 29}
+   .129: {"commit": "7dbd3be", "value": 30}
+   .130: {"commit": "88b5a33", "value": 31}
+ra32_counter_increment_per_run: dict(31)
+   .100: 1
+   .101: 1
+   .102: 1
+   .103: 1
+   .104: 1
+   .105: 1
+   .106: 1
+   .107: 1
+   .108: 1
+   .109: 1
+   .110: 1
+   .111: 1
+   .112: 1
+   .113: 1
+   .114: 1
+   .115: 1
+   .116: 1
+   .117: 1
+   .118: 1
+   .119: 1
+   .120: 1
+   .121: 1
+   .122: 1
+   .123: 1
+   .124: 1
+   .125: 1
+   .126: 1
+   .127: 1
+   .128: 1
+   .129: 1
+   .130: 1
+ra32_counter_rule: "every run recorded as «có tiến triển» adds 1 (all increments are 1, the review-only run 107 included: 7 -> 8); the counter resets only after a ra 32; the note «Chỉ sau một lần rà 32; review 8 không đổi số này» says revi…
+journal_rows: list(31) [{"run": 100, "line": 471, "date": "2026-12-14", "start": "22:18", "end": "22:52", "item_cell": "AD-60"}, {"run": 101, "line": 470, "date": "2026-12-14", "start": "23:10", "end": "23:31", "item_cell": "AD-60"}, {"run": 102, "line": 469, "date": "2026-12-14", "…
+   [0] keys: ['run', 'line', 'date', 'start', 'end', 'item_cell']
+erratum_rows_in_window: list(4) [{"line": 443, "cell": "2026-12-17, 23:27 (dòng đính chính ghi kèm sổ của lượt 125) | AD-59 (đính chính giờ dừng c"}, {"line": 446, "cell": "2026-12-17, 17:46 (dòng đính chính ghi kèm sổ của lượt 123) | AD-59 (đính chính ô «Commit»"}, {"line": 453, "cell": "20…
+   [0] keys: ['line', 'cell']
+runs: list(31) [{"run": 100, "label": "AD-60i", "archive_line": 471, "start": "22:18", "end": "22:52", "journal_minutes": 34, "hold_minutes_labels": 36, "lock_started": "2026-12-14T22:18:00", "release": "2026-12-14T22:53:54", "kind_closing_facts": "page part one (no Python c…
+   [0] keys: ['run', 'label', 'archive_line', 'start', 'end', 'journal_minutes', 'hold_minutes_labels', 'lock_started', 'release', 'kind_closing_facts', 'model_calls_used', 'source_labels', 'source_facts']
+lock_total_min: 907
+lock_total_min_journal: 880
+lock_mean_min: 29.3
+lock_longest_min: 180
+lock_longest_runs: list(1) [102]
+lock_shortest_min: 0
+runs_over_30_min: list(9) [100, 102, 109, 110, 111, 113, 121, 122, 128]
+runs_over_60_min: list(4) [102, 109, 113, 128]
+gaps_min: list(30) [16, 11, 19, 28, 12, 36, 5, 36, 27, 24, 26, 114, 16, 423, 52, 57, 59, 79, 102, 84, 143, 1755, 126, 165, 140, 96, 102, 115, 146, 171]
+gap_smallest_min: 5
+gap_largest_min: 1755
+lockless_runs_recorded_in_window_note: "18 lượt không có khóa between runs 121 and 122 (Docker Desktop failure and reset, then the paused loop) per review 15 and the counter «Lượt BUSY hoặc BLOCKED» 27 -> 45; a run without the lock writes no journal row"
+tally_lines_in_window: 18
+arrivals_without_lock_in_window: 18
+review_only_runs_since_ra32_3: list(1) [107]
+window_runs_per_counter_rule: list(32) [100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131]
+runs_excluded_from_window: list(0) []
+base_commit: "dea3af6"
+base_commit_subject: "Record run 99: review 8 no. 12 and the third 32-run review at the head of the run (both were due at run 98, which failed by the clock; roadmap order k"
+head_commit: "88b5a33"
+commits_in_window: 66
+commits_records: 29
+commits_item: 37
+commits_per_run: dict(31)
+   .100: ["adc6999", "152d649"]
+   .101: ["3439891", "1843293"]
+   .102: ["3697ec6", "68762f4"]
+   .103: ["2b99a1a", "6dac3ab"]
+   .104: ["37be710"]
+   .105: ["fbe74e9", "e7c2ee0"]
+   .106: ["df777db", "0a26104"]
+   .107: ["76d8a81"]
+   .108: ["e7340ee", "6af8fca"]
+   .109: ["4c389db", "aa8953a"]
+   .110: ["e3856c0", "4161326", "3831068"]
+   .111: ["9e87ea2", "2932153"]
+   .112: ["ec7f755", "e781faa"]
+   .113: ["70830ea"]
+   .114: ["33e1031", "e432c6a"]
+   .115: ["462654e"]
+   .116: ["a41a73b", "b9b207c", "c42ed19"]
+   .117: ["3e48298", "802bb3b", "5f73371"]
+   .118: ["046bb7a", "84c635d"]
+   .119: ["24b7299", "39e913e", "4a01c99"]
+   .120: ["e10d011", "0bef152", "e6ab58f"]
+   .121: ["52416d8", "9e40027"]
+   .122: ["5e78f8f", "c054c7b", "c23662c"]
+   .123: ["cc8bc9c", "c4b02db", "bcc207a"]
+   .124: ["3ac49c4", "2fb45c4", "f338289"]
+   .125: ["44506d8", "13eddc9", "e780cb1"]
+   .126: ["38ab5ce", "2d778ea"]
+   .127: ["b17a914", "b850d68", "b9db4e5"]
+   .128: ["253e07b"]
+   .129: ["7dbd3be", "07d6810"]
+   .130: ["88b5a33"]
+commit_subjects: list(66) ["88b5a33|AD-61 run 130 records: AD-61 opened by its 15-field sheet in section 8 before any code (first design decision in archive part B, third sources in part C", "7dbd3be|AD-59 run 129 records: AD-59 closed at L3 in lab on the measurements of run 128 (full …
+code_size_base: dict(3)
+   .app: {"files": 178, "lines": 33548, "binary_files_skipped_in_line_count": 1}
+   .migrations: {"files": 74, "lines": 9995, "binary_files_skipped_in_line_count": 0}
+   .tests: {"files": 368, "lines": 63691, "binary_files_skipped_in_line_count": 1}
+code_size_head: dict(3)
+   .app: {"files": 181, "lines": 36513, "binary_files_skipped_in_line_count": 1}
+   .migrations: {"files": 79, "lines": 11874, "binary_files_skipped_in_line_count": 0}
+   .tests: {"files": 372, "lines": 68456, "binary_files_skipped_in_line_count": 1}
+diff_by_area: dict(3)
+   .code: {"files": 23, "insertions": 4921, "deletions": 77}
+   .tests: {"files": 10, "insertions": 4781, "deletions": 16}
+   .docs: {"files": 7, "insertions": 566, "deletions": 60}
+diff_all: dict(3)
+   .files: 40
+   .insertions: 10268
+   .deletions: 153
+fingerprint_append_commits: list(8) ["13eddc9 AD-59 part three except tests: the refusals and `except` branches of part three measured — app/billing_payments.py loses the two copies of the guard of write_run (six lines, behaviour unchanged), tests/test_billing_payments.py gains the tests", "2fb4…
+fingerprint_append_logs: list(10) ["AD-54a-fp-append.log", "AD-59b-fp-append-1.out", "AD-59b-fp-append.out", "AD-59c-fp-append.out", "AD-59e-fp-append.out", "AD-59h-fp-append.out", "AD-59j-fp-append.out", "AD-59k-fp-append.out", "AD-60p-fp-append-2.out", "AD-60p-fp-append.out"]
+fingerprint_runs: list(8) [103, 109, 116, 117, 119, 122, 124, 125]
+migrations_added: list(5) ["migrations/billing/002_invoicing.sql", "migrations/billing/003_balance.sql", "migrations/billing/004_payments.sql", "migrations/billing/005_refund_note.sql", "migrations/influence/007_withdrawal.sql"]
+floor_base: dict(5)
+   .tree: "26253da"
+   .collected: 1232
+   .passed: 758
+   .skipped: 474
+   .subtests: 43
+floor_head: dict(5)
+   .tree: "b850d68"
+   .collected: 1319
+   .passed: 798
+   .skipped: 521
+   .subtests: 43
+floors_measured_in_window: list(20) [{"at": "02:49 ngày 18/12", "tree": "b850d68", "collected": 1319, "passed": 798, "skipped": 521, "source": "Sàn test chain"}, {"at": "23:26 ngày 17/12", "tree": "13eddc9", "collected": 1319, "passed": 798, "skipped": 521, "source": "Sàn test chain"}, {"at": "2…
+   [0] keys: ['at', 'tree', 'collected', 'passed', 'skipped', 'source']
+floors_in_window_count: 20
+pg_full_runs_partD_in_window: list(2) [{"line": 822, "head": "| Bộ PostgreSQL đầy đủ (`$W/logs/AD-59n-pg-full-1.log`) và hành trình trên nhánh lab (`$W/logs/AD-59n-journeys-lab-1.log`), cây `b17a914`, đo ở lượt 128 (04:56 đến 05:59 "}, {"line": 854, "head": "| Bộ PostgreSQL đầy đủ (`$W/logs/AD-60t…
+   [0] keys: ['line', 'head']
+journey_rows_partD_in_window: list(7) [{"line": 831, "head": "| Hành trình Chromium của trang phần ba (`tests/browser_billing.py`, 4 hành trình; mã trang ở `c4b02db`, đỏ lúc còn trên trang cũ) | đỏ trên trang cũ "}, {"line": 839, "head": "| Hành trình Chromium «Tín dụng» của trang phần hai (`tests…
+   [0] keys: ['line', 'head']
+journey_mentions_in_window_rows: dict(10)
+   .100: 1
+   .101: 1
+   .102: 1
+   .105: 1
+   .106: 1
+   .113: 1
+   .117: 1
+   .120: 1
+   .127: 1
+   .128: 1
+items_base: dict(5)
+   .total: 62
+   .DONE: 23
+   .OPEN: 35
+   .IN_PROGRESS: 1
+   .BLOCKED-OWNER: 3
+items_head: dict(5)
+   .total: 62
+   .DONE: 26
+   .OPEN: 32
+   .IN_PROGRESS: 1
+   .BLOCKED-OWNER: 3
+items_closed_in_window: list(3) ["AD-54", "AD-59", "AD-60"]
+items_opened_in_window: list(3) ["AD-54", "AD-59", "AD-61"]
+closed_items_level: dict(3)
+   .AD-54: "L3"
+   .AD-59: "L3"
+   .AD-60: "L3"
+highest_L_of_closed: "L3"
+agents_usage_files: dict(6)
+   .125: {"MAIN_TOKENS": 46012757, "MAIN_REQUESTS": 187, "SUBAGENT_TOKENS": 43548144, "SUBAGENT_REQUESTS": 192, "SUBAGENT_TOOL_USES": 323}
+   .126: {"MAIN_TOKENS": 29470236, "MAIN_REQUESTS": 115, "SUBAGENT_TOKENS": 29806953, "SUBAGENT_REQUESTS": 142, "SUBAGENT_TOOL_USES": 220}
+   .127: {"MAIN_TOKENS": 43189479, "MAIN_REQUESTS": 168, "SUBAGENT_TOKENS": 30769483, "SUBAGENT_REQUESTS": 194, "SUBAGENT_TOOL_USES": 268}
+   .128: {"MAIN_TOKENS": 42294674, "MAIN_REQUESTS": 161, "SUBAGENT_TOKENS": 63088184, "SUBAGENT_REQUESTS": 276, "SUBAGENT_TOOL_USES": 399}
+   .129: {"MAIN_TOKENS": 54968331, "MAIN_REQUESTS": 216, "SUBAGENT_TOKENS": 69180753, "SUBAGENT_REQUESTS": 229, "SUBAGENT_TOOL_USES": 481}
+   .130: {"MAIN_TOKENS": 52927719, "MAIN_REQUESTS": 206, "SUBAGENT_TOKENS": 83643337, "SUBAGENT_REQUESTS": 322, "SUBAGENT_TOOL_USES": 353}
+agents_usage_sums: dict(5)
+   .MAIN_TOKENS: 268863196
+   .MAIN_REQUESTS: 1053
+   .SUBAGENT_TOKENS: 320036854
+   .SUBAGENT_REQUESTS: 1355
+   .SUBAGENT_TOOL_USES: 2044
+runs_without_usage_file: list(25) [100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124]
+model_calls_product_total: 0
+model_calls_product_nonzero_runs: list(0) []
+process_per_run: dict(31)
+   .100: {"label": "AD-60i", "dry_logs": 0, "rehearsal_names": 0, "clone_dirs": 0, "evidence_files": 25, "spotcheck": "no RESULT line", "token_scan_files": 8992, "token_scan_start_end": null}
+   .101: {"label": "AD-60j", "dry_logs": 0, "rehearsal_names": 0, "clone_dirs": 0, "evidence_files": 32, "spotcheck": "no RESULT line", "token_scan_files": 9235, "token_scan_start_end": null}
+   .102: {"label": "AD-60k", "dry_logs": 0, "rehearsal_names": 0, "clone_dirs": 0, "evidence_files": 32, "spotcheck": "no RESULT line", "token_scan_files": 9613, "token_scan_start_end": null}
+   .103: {"label": "AD-54a", "dry_logs": 0, "rehearsal_names": 0, "clone_dirs": 0, "evidence_files": 38, "spotcheck": "no RESULT line", "token_scan_files": 9761, "token_scan_start_end": null}
+   .104: {"label": "AD-54b", "dry_logs": 0, "rehearsal_names": 0, "clone_dirs": 0, "evidence_files": 30, "spotcheck": "no RESULT line", "token_scan_files": 9851, "token_scan_start_end": null}
+   .105: {"label": "AD-60l", "dry_logs": 0, "rehearsal_names": 0, "clone_dirs": 0, "evidence_files": 36, "spotcheck": "no RESULT line", "token_scan_files": 10054, "token_scan_start_end": null}
+   .106: {"label": "AD-60m", "dry_logs": 0, "rehearsal_names": 0, "clone_dirs": 0, "evidence_files": 35, "spotcheck": "no RESULT line", "token_scan_files": 10255, "token_scan_start_end": null}
+   .107: {"label": "AD-60n", "dry_logs": 13, "rehearsal_names": 0, "clone_dirs": 0, "evidence_files": 33, "spotcheck": "no RESULT line", "token_scan_files": 10371, "token_scan_start_end": null}
+   .108: {"label": "AD-60o", "dry_logs": 14, "rehearsal_names": 0, "clone_dirs": 0, "evidence_files": 47, "spotcheck": "no RESULT line", "token_scan_files": 10545, "token_scan_start_end": null}
+   .109: {"label": "AD-60p", "dry_logs": 12, "rehearsal_names": 0, "clone_dirs": 0, "evidence_files": 50, "spotcheck": "no RESULT line", "token_scan_files": 10805, "token_scan_start_end": null}
+   .110: {"label": "AD-60q", "dry_logs": 8, "rehearsal_names": 0, "clone_dirs": 0, "evidence_files": 41, "spotcheck": "no RESULT line", "token_scan_files": 11041, "token_scan_start_end": null}
+   .111: {"label": "AD-60r", "dry_logs": 14, "rehearsal_names": 0, "clone_dirs": 0, "evidence_files": 42, "spotcheck": "no RESULT line", "token_scan_files": 11287, "token_scan_start_end": null}
+   .112: {"label": "AD-60s", "dry_logs": 1, "rehearsal_names": 14, "clone_dirs": 0, "evidence_files": 51, "spotcheck": "no RESULT line", "token_scan_files": 13673, "token_scan_start_end": null}
+   .113: {"label": "AD-60t", "dry_logs": 0, "rehearsal_names": 0, "clone_dirs": 0, "evidence_files": 75, "spotcheck": "no RESULT line", "token_scan_files": null, "token_scan_start_end": null}
+   .114: {"label": "AD-60u", "dry_logs": 1, "rehearsal_names": 23, "clone_dirs": 0, "evidence_files": 174, "spotcheck": "no RESULT line", "token_scan_files": null, "token_scan_start_end": null}
+   .115: {"label": "AD-59a", "dry_logs": 3, "rehearsal_names": 25, "clone_dirs": 1, "evidence_files": 11, "spotcheck": "no RESULT line", "token_scan_files": null, "token_scan_start_end": null}
+   .116: {"label": "AD-59b", "dry_logs": 3, "rehearsal_names": 6, "clone_dirs": 2, "evidence_files": 49, "spotcheck": "33 ok, 0 red", "token_scan_files": null, "token_scan_start_end": null}
+   .117: {"label": "AD-59c", "dry_logs": 3, "rehearsal_names": 17, "clone_dirs": 2, "evidence_files": 53, "spotcheck": "34 ok, 0 red", "token_scan_files": 40429, "token_scan_start_end": null}
+   .118: {"label": "AD-59d", "dry_logs": 2, "rehearsal_names": 13, "clone_dirs": 2, "evidence_files": 64, "spotcheck": "37 ok, 0 red", "token_scan_files": 57167, "token_scan_start_end": null}
+   .119: {"label": "AD-59e", "dry_logs": 1, "rehearsal_names": 24, "clone_dirs": 2, "evidence_files": 57, "spotcheck": "39 ok, 0 red", "token_scan_files": 67307, "token_scan_start_end": null}
+   .120: {"label": "AD-59f", "dry_logs": 1, "rehearsal_names": 23, "clone_dirs": 2, "evidence_files": 44, "spotcheck": "42 ok, 0 red", "token_scan_files": 74928, "token_scan_start_end": null}
+   .121: {"label": "AD-59g", "dry_logs": 2, "rehearsal_names": 48, "clone_dirs": 2, "evidence_files": 44, "spotcheck": "44 ok, 0 red", "token_scan_files": 82648, "token_scan_start_end": null}
+   .122: {"label": "AD-59h", "dry_logs": 2, "rehearsal_names": 78, "clone_dirs": 38, "evidence_files": 64, "spotcheck": "44 ok, 0 red", "token_scan_files": 180194, "token_scan_start_end": null}
+   .123: {"label": "AD-59i", "dry_logs": 1, "rehearsal_names": 27, "clone_dirs": 22, "evidence_files": 43, "spotcheck": "53 ok, 0 red", "token_scan_files": 232993, "token_scan_start_end": null}
+   .124: {"label": "AD-59j", "dry_logs": 1, "rehearsal_names": 13, "clone_dirs": 7, "evidence_files": 67, "spotcheck": "43 ok, 0 red", "token_scan_files": 256457, "token_scan_start_end": null}
+   .125: {"label": "AD-59k", "dry_logs": 1, "rehearsal_names": 15, "clone_dirs": 14, "evidence_files": 173, "spotcheck": "44 ok, 0 red", "token_scan_files": 295794, "token_scan_start_end": null}
+   .126: {"label": "AD-59l", "dry_logs": 1, "rehearsal_names": 19, "clone_dirs": 14, "evidence_files": 37, "spotcheck": "39 ok, 0 red", "token_scan_files": 329312, "token_scan_start_end": null}
+   .127: {"label": "AD-59m", "dry_logs": 3, "rehearsal_names": 20, "clone_dirs": 8, "evidence_files": 44, "spotcheck": "40 ok, 0 red", "token_scan_files": 352636, "token_scan_start_end": null}
+   .128: {"label": "AD-59n", "dry_logs": 1, "rehearsal_names": 44, "clone_dirs": 43, "evidence_files": 37, "spotcheck": "40 ok, 0 red", "token_scan_files": 450441, "token_scan_start_end": null}
+   .129: {"label": "AD-59o", "dry_logs": 1, "rehearsal_names": 50, "clone_dirs": 43, "evidence_files": 52, "spotcheck": "no RESULT line", "token_scan_files": 580524, "token_scan_start_end": null}
+   .130: {"label": "AD-61a", "dry_logs": 1, "rehearsal_names": 63, "clone_dirs": 28, "evidence_files": 26, "spotcheck": "no RESULT line", "token_scan_files": 642517, "token_scan_start_end": null}
+totals_process: dict(4)
+   .dry_logs: 90
+   .rehearsal_names: 522
+   .clone_dirs: 230
+   .evidence_files: 1606
+token_scan_duration_note: "no token-scan-<run>.txt of the window carries start and end times, so no duration is measurable from them; only the files-scanned counts above"
+repairs_from_full_reading: list(3) ["126", "125", "129"]
+ledger_base_lines: 422
+ledger_base_chars: 229980
+ledger_head_lines: 426
+ledger_head_chars: 269559
+archive_base_lines: 1667
+archive_base_chars: 837764
+archive_head_lines: 1930
+archive_head_chars: 1135064
+lessons_base_lines: 151
+lessons_base_chars: 45708
+lessons_head_lines: 177
+lessons_head_chars: 60384
+lessons_numbered_base: 147
+lessons_numbered_head: 173
+counters_base: dict(6)
+   .Lượt đã lấy khóa, tính dồn: 99
+   .Trong đó có tiến triển: 97
+   .Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng: 2
+   .Lượt BUSY hoặc BLOCKED: không có khóa: 27
+   .Lượt có tiến triển từ review 8 gần nhất: 0
+   .Lượt có tiến triển từ lần rà 32 gần nhất: 0
+counters_head: dict(6)
+   .Lượt đã lấy khóa, tính dồn: 130
+   .Trong đó có tiến triển: 128
+   .Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng: 2
+   .Lượt BUSY hoặc BLOCKED: không có khóa: 45
+   .Lượt có tiến triển từ review 8 gần nhất: 7
+   .Lượt có tiến triển từ lần rà 32 gần nhất: 31
+m3_criteria_listed: list(5) ["1", "2", "3", "4", "5"]
+m3_criteria_state_sentence: "**M3 chốt lúc 01:00 ngày 13/12/2026 ở mức L3 trong phòng lab. Cách đọc: M3 là khối tiêu chí bảo mật ở trên (AD-04, AD-05); bốn module trong sandbox (AD-06 đến AD-09) là giai đoạn kế tiếp, như lần rà 32 đã ghi; cách đọc …
+ra32_blocks_in_section9: list(3) ["**Rà 32 (", "**Rà 32 (", "**Rà 32 ("]
+milestone_rows_section9: list(7) ["**M1 · Luồng Mộc, bước truy nguồn và bàn giao tài liệu Strategy Hà Nội (đã chốt ở L3 lúc 18:50 ngày 11/12/2026", "**M2 · Năng lực AI: đo thật và quyết định model.** `AD-25` → `AD-34` → `AD-46` → `AD-35` (đã đo đủ tám brief ở", "**Tiêu chí của M3 (ghi ở lượt …
+module_rows_impl_status: dict(2)
+   .rows: 30
+   .statuses_as_written: {"Thành phần": 27, "Đặc tả": 3}
+module_legend_doc: "Quy đổi L0–L6 vào tám trạng thái dưới đây theo từng năng lực. Ý tưởng đứng trước L0. Đặc tả = L0, hiện thực = L1, kiểm kỹ thuật = L2, tích hợp đã xác minh = L3, nghiệm thu nghiệp vụ = L4, đủ điều kiện"
+roles_sentence: "Tất cả **37/37 ID** trong [catalog][roles] mang `specification_only` ở cấp vai trò đầy đủ. Main sau #58 có 5 ID đã chạy. Trên nhánh WF-08 có **6 ID riêng biệt** với binding cho từng nhiệm vụ. Ba lượt commission có biên …
+workflows_sentence: "Tất cả **24/24 workflow mẹ** giữ nhãn catalog `specification_only`. Nhánh WF-08 bổ sung `WF-08/video-storyboard@1`, nâng số họ tiểu quy trình có manifest chạy từ hai lên ba. Hai họ có trước gồm `WF-03/research-strategy-…
+charter_scope_row_ledger: "| Phạm vi điều lệ | 49 module, 37 vai trò, 24 workflow. Tại mốc #48: 45 module có mã, 4 module đặc tả; 37 vai trò `specification_only`; 24 workflow `specification_only` |"
+catalog_top_level: list(15) ["catalog/agent_roles.json", "catalog/labs", "catalog/landing-seo-v1.json", "catalog/landing-seo-v4.json", "catalog/landing-seo-v5.json", "catalog/landing-seo-v6.json", "catalog/marketing-skills", "catalog/product-use-guide-v1.json", "catalog/research-strategy…
+part_G_proposals: list(10) [{"code": "G-1", "status": "Đã duyệt", "issue": "Lời gọi cấm \"dành trọn lượt để nghiên cứu\", trái với chỉ dẫn của chủ dự án về hạng mục nghiên cứu có phiếu"}, {"code": "G-2", "status": "Đã duyệt", "issue": "Sao lưu chạy trước khi ghi sổ cuối lượt; bước 9 và …
+   [0] keys: ['code', 'status', 'issue']
+owner_decisions_open_count: 7
+owner_decisions_open_list: list(7) [{"code": "G-7", "issue": "Không có quy tắc cho khi chính phiên đang giữ khóa bị gián đoạn (máy khởi động lại) rồi tiếp tục: lượt kích hoạt kế tiếp thấy khóa quá hai giờ, trong khi chủ khóa vẫn còn và có thể chốt lượt"}, {"code": "G-8", "issue": "Chưa có bằng …
+   [0] keys: ['code', 'issue']
+_sources: dict(97)
+   .window_runs_completed: "runs 100..130: the 31 progressed runs after the third ra 32 per the counter «Lượt có tiến triển từ lần rà 32 gần nhất» = 31 at HEAD"
+   .window_run_writing_the_review: "run 131 is the 32nd progressed run of the window; its own facts do not exist yet (no labels-131.txt, no closing-facts-131.json)"
+   .labels_of_runs: "journal rows of part A and the labels-<run>.txt files"
+   .ra32_before: "git show HEAD:docs/AMC-AUTO-DEV-LEDGER.md (row «Lịch»)"
+   .ra32_next: "git show HEAD:docs/AMC-AUTO-DEV-LEDGER.md (row «Lịch»)"
+   .ra32_counter_value_at_head: "git show HEAD:docs/AMC-AUTO-DEV-LEDGER.md counter row «Lượt có tiến triển từ lần rà 32 gần nhất»"
+   .ra32_counter_reset_note: "same row, column «Đặt lại khi»"
+   .ra32_counter_at_records_commits: "git show <records commit of each run 99..130>:docs/AMC-AUTO-DEV-LEDGER.md counter row"
+   .ra32_counter_increment_per_run: "difference of the counter values between consecutive records commits"
+   .ra32_counter_rule: "counter values at the records commits above + journal row of run 110 in part A"
+   .journal_rows: "git show HEAD:docs/AMC-AUTO-DEV-ARCHIVE.md part A, lines 437..471"
+   .erratum_rows_in_window: "part A rows with «đính chính» written inside the window region (lines [443, 446, 453, 457])"
+   .runs: "labels-<run>.txt, closing-facts-<run>.json, journal rows"
+   .lock_total_min: "sum over the 31 labels files (HOLD_SECONDS/60 rounded, or STARTED->RELEASE)"
+   .lock_total_min_journal: "sum of the journal row spans (cross-check)"
+   .lock_mean_min: "sum/31"
+   .lock_longest_min: "max of the per-run list"
+   .lock_longest_runs: "runs at the max"
+   .lock_shortest_min: "min of the per-run list"
+   .runs_over_30_min: "per-run list"
+   .runs_over_60_min: "per-run list"
+   .gaps_min: "labels: lock of run n minus release of run n-1, for runs 101..130 (30 gaps between the 31 runs)"
+   .gap_smallest_min: "min of gaps"
+   .gap_largest_min: "max of gaps"
+   .lockless_runs_recorded_in_window_note: "review 15 scope line in docs/AMC-AUTO-DEV-ARCHIVE.md part A and the counter rows of the ledger"
+   .tally_lines_in_window: "W\\logs\\run-tally.log lines inside (2026-12-14 22:04:00 .. 2026-12-18 11:20:34); total lines in the file: 45"
+   .arrivals_without_lock_in_window: "count of tally lines in the window period"
+   .review_only_runs_since_ra32_3: "closing-facts-<run>.json key «kind» starting «review8 only» (run 107: review 13, no code, no test, no item work)"
+   .window_runs_per_counter_rule: "the 32 progressed runs: 100..130 (all counted, run 107 included per the verified rule) plus run 131 the writing run"
+   .runs_excluded_from_window: "none: the counter increments for every progressed run (see ra32_counter_increment_per_run); the two failed runs 71 and 98 are before this window"
+   .base_commit: "records commit of run 99 (the commit that wrote the third ra 32) = parent of 152d649, the first commit of run 100"
+   .base_commit_subject: "git log -1 dea3af6"
+   .head_commit: "git rev-parse --short HEAD"
+   .commits_in_window: "git log --format=%h|%s dea3af6..HEAD"
+   .commits_records: "subjects starting «Record run <n>:» or «<item> run <n> records:»"
+   .commits_item: "all other subjects (sheet, page, code, docs, closing)"
+   .commits_per_run: "commit times inside the labels lock window of each run"
+   .commit_subjects: "git log dea3af6..HEAD (truncated to 160 chars)"
+   .code_size_base: "git ls-tree -r --name-only + git show per file at dea3af6"
+   .code_size_head: "same at HEAD"
+   .diff_by_area: "git diff --numstat dea3af6..HEAD by area"
+   .diff_all: "git diff --numstat dea3af6..HEAD"
+   .fingerprint_append_commits: "git log dea3af6..HEAD -- migrations/registry-runtime.lock.json"
+   .fingerprint_append_logs: "W\\logs names matching a window label + *fp-append*"
+   .fingerprint_runs: "runs whose label has an fp-append log"
+   .migrations_added: "git diff --name-only --diff-filter=A dea3af6..HEAD -- migrations/"
+   .floor_base: "git show dea3af6:docs/AMC-AUTO-DEV-LEDGER.md row «Sàn test»"
+   .floor_head: "git show HEAD:docs/AMC-AUTO-DEV-LEDGER.md row «Sàn test»"
+   .floors_measured_in_window: "part D «Bộ mặc định» rows + «Sàn test» chain entries with time inside the window (2026-12-14 22:18:00 .. 2026-12-18 11:20:34)"
+   .floors_in_window_count: "count of the measurements above"
+   .pg_full_runs_partD_in_window: "part D rows «Bộ PostgreSQL đầy đủ» naming the window runs (128 and 113)"
+   .journey_rows_partD_in_window: "part D rows «Hành trình …» naming a commit of the window runs"
+   .journey_mentions_in_window_rows: "journal rows of the window naming «Hành trình Chromium»"
+   .items_base: "git show dea3af6:docs/AMC-AUTO-DEV-LEDGER.md section 7"
+   .items_head: "git show HEAD:docs/AMC-AUTO-DEV-LEDGER.md section 7"
+   .items_closed_in_window: "section 7 diff base -> HEAD"
+   .items_opened_in_window: "section 7 diff base -> HEAD"
+   .closed_items_level: "git show HEAD:docs/AMC-AUTO-DEV-LEDGER.md rows of the closed items"
+   .highest_L_of_closed: "max of the levels above"
+   .agents_usage_files: "W\\evidence\\<item>\\agents-usage-<run>.txt"
+   .agents_usage_sums: "sums over the usage files above"
+   .runs_without_usage_file: "runs of the window with no usage file (25 of 31)"
+   .model_calls_product_total: "sum of closing-facts «calls.used» over the 31 runs (files listed in runs)"
+   .model_calls_product_nonzero_runs: "runs with a non-zero model call count in closing-facts"
+   .process_per_run: "W\\logs dry logs, top-level W\\tmp names (reh / clone patterns), evidence files carrying the run number, spotcheck-<run>.txt, token-scan-<run>.txt"
+   .totals_process: "sums over the 31 runs"
+   .token_scan_duration_note: "token-scan files of runs 100..130"
+   .repairs_from_full_reading: "git show HEAD:docs/AMC-AUTO-DEV-LEDGER.md row «Lượt trước»"
+   .ledger_base_lines: "git show dea3af6:docs/AMC-AUTO-DEV-LEDGER.md"
+   .ledger_base_chars: "git show dea3af6:docs/AMC-AUTO-DEV-LEDGER.md"
+   .ledger_head_lines: "git show HEAD:docs/AMC-AUTO-DEV-LEDGER.md"
+   .ledger_head_chars: "git show HEAD:docs/AMC-AUTO-DEV-LEDGER.md"
+   .archive_base_lines: "git show dea3af6:docs/AMC-AUTO-DEV-ARCHIVE.md"
+   .archive_base_chars: "git show dea3af6:docs/AMC-AUTO-DEV-ARCHIVE.md"
+   .archive_head_lines: "git show HEAD:docs/AMC-AUTO-DEV-ARCHIVE.md"
+   .archive_head_chars: "git show HEAD:docs/AMC-AUTO-DEV-ARCHIVE.md"
+   .lessons_base_lines: "git show dea3af6:docs/AMC-AUTO-DEV-LESSONS.md"
+   .lessons_base_chars: "git show dea3af6:docs/AMC-AUTO-DEV-LESSONS.md"
+   .lessons_head_lines: "git show HEAD:docs/AMC-AUTO-DEV-LESSONS.md"
+   .lessons_head_chars: "git show HEAD:docs/AMC-AUTO-DEV-LESSONS.md"
+   .lessons_numbered_base: "git show dea3af6:docs/AMC-AUTO-DEV-LESSONS.md"
+   .lessons_numbered_head: "git show HEAD:docs/AMC-AUTO-DEV-LESSONS.md"
+   .counters_base: "git show dea3af6:docs/AMC-AUTO-DEV-LEDGER.md"
+   .counters_head: "git show HEAD:docs/AMC-AUTO-DEV-LEDGER.md"
+   .m3_criteria_listed: "git show HEAD:docs/AMC-AUTO-DEV-LEDGER.md section 9 block «Tiêu chí của M3» (numbered criteria found: ['1', '2', '3', '4', '5'])"
+   .m3_criteria_state_sentence: "git show HEAD:docs/AMC-AUTO-DEV-LEDGER.md section 9, paragraph «M3 chốt …»"
+   .ra32_blocks_in_section9: "section 9 headings of the ra 32 blocks (the first block carries no ordinal in its heading)"
+   .milestone_rows_section9: "section 9 milestone and criteria paragraph headings"
+   .module_rows_impl_status: "git show HEAD:docs/IMPLEMENTATION_STATUS.md table «49 module» (status cell, first clause, as the document writes it)"
+   .module_legend_doc: "git show HEAD:docs/IMPLEMENTATION_STATUS.md section «Cách đọc trạng thái»"
+   .roles_sentence: "git show HEAD:docs/IMPLEMENTATION_STATUS.md section «37 vai trò AI»"
+   .workflows_sentence: "git show HEAD:docs/IMPLEMENTATION_STATUS.md section «24 workflow nghiệp vụ»"
+   .charter_scope_row_ledger: "git show HEAD:docs/AMC-AUTO-DEV-LEDGER.md section 12 row «Phạm vi điều lệ»"
+   .catalog_top_level: "git ls-tree --name-only HEAD -- catalog/"
+   .part_G_proposals: "git show HEAD:docs/AMC-AUTO-DEV-ARCHIVE.md part G table (Mã | Chỗ sửa | Vấn đề | Trạng thái)"
+   .owner_decisions_open_count: "pending part G proposals + the three XD rows of section 10 (XD-01, XD-02, XD-03 đến XD-05)"
+   .owner_decisions_open_list: "part G pending rows + section 10 second table rows"

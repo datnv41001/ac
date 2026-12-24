@@ -1,0 +1,42 @@
+=== 16:18:35 case red-protected attempt 2
+texts of the main session (both shapes in one file): REAL copy of r131-texts.json (sha256[:16] c2d27af429f10157)
+fictitious run lock: item=AD-61 started 2026-12-18T16:16:39 (release of run 130 at 11:20:34: gap 296 minutes); token fictitious
+item inputs: the REAL r131-item-files.txt, r131-doc-ready.txt and r131-matrix-row.txt of the tests agent
+=== 16:18:40 part A (rehearsal)
+A start 16:18:40
+REHEARSAL: no lock taken (run-begin is the main session's step), no model measure, no automation check, no facts scripts (the placeholder facts stand)
+RESULT: APPROVED
+A end 16:18:44
+=== 16:18:44 part ITEM (real)
+ tests/test_support_desk.py | 69 ++++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 180 insertions(+)
+tree of the item commit == tree of the clone commit: daa749535fc3177a309614e96da784303cf17699
+RESULT: APPROVED
+9587cac 2026-12-18 16:19:24 +0700 AD-61 part one tests: the author clause of the two pointer triggers and the clock overwrite of the incident trigger 
+88b5a33 2026-12-18 11:20:26 +0700 AD-61 run 130 records: AD-61 opened by its 15-field sheet in section 8 before any code (first design decision in arc
+ITEM end 16:19:27
+real logs seeded: lab 31 passed in 83.68s (0:01:23), mutations 6 lines KILLED, default 801 passed, 524 skipped, 43 subtests passed in 741.24s (0:12:21) (lock 16:16:39, tree 9587cac)
+fault armed: the workspace copy of r131.py appends a sentence to the first table row of protected section 3
+=== 16:19:27 part C dry (real)
+dry run complete
+dry run: 3 rows after the section row of line 250; nothing written
+| 131 | `9587cac` | 3 (T-03, phần một) | `tests/test_commercial.py::test_the_pointer_moves_only_to_the_next_revision_the_actor_wrote` | đạt | đạt | Ngoài API, S
+| 131 | `9587cac` | 3 (T-03, phần một) | `tests/test_influence.py::test_the_item_pointer_moves_only_to_the_next_revision_the_actor_wrote` | đạt | đạt | Ngoài AP
+| 131 | `9587cac` | 3 (T-03, phần một) | `tests/test_support_desk.py::test_the_database_clock_writes_the_acknowledgement_and_resolution_times_not_the_caller` | 
+STOP HERE: the main session reads /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r131-rec-w-red/tmp/r131_preview.txt span by span, then re-runs with WRITE=1
+C end 16:19:30
+preview saved: tmp/r131m-preview-red-protected-2.txt (48 lines)
+=== 16:19:30 part C WRITE=1 (real on the clone)
+matrix written: 3 rows appended after the line 250 of the section «Dòng thêm bởi AD-19», commit 9587cac, CRLF kept
+'hành trình ở `tests/browser_billing.py`)': parent 0 -> commit 0
+--- head of «Việc ưu tiên» in the checkpoint:
+Việc ưu tiên: lượt 131 mở bằng review quản trị lần thứ 16 và lần rà 32 lần thứ tư (mẫu `$W/tmp/r99.py` và `$W/tmp/r107.py`: số lấy bằng script trong chính lượt
+record documents (+matrix) with 0 unterminated rows: 4 of 4
+guard counters from the closing: GUARD 131 129 2 45 0 0 62 26
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r72_guard.py", line 48, in <module>
+    assert before[name] == after[name], f"protected section changed: {name}"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: protected section changed: ## 3. Giới hạn cứng
+GUARD FAILED (1)
+RED FAILED: exit 1, commits after 88b5a33: 1

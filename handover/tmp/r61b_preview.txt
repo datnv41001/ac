@@ -1,0 +1,30 @@
+r61b: ledger lines 18, archive lines 0, lesson lines 0, problems 0
+
+LEDGER
+
+### M3 · Chốt milestone M3: báo cáo tám câu, đối chiếu điều lệ
+Lập phiếu lúc 00:30 ngày 13/12/2026, trước khi làm. Khóa lượt lấy với mã `AD-05` (AD-05 đóng trong cùng lượt).
+Ưu tiên bậc 4, đóng milestone theo mục 9 và theo quyết định của review quản trị lần thứ 7. Rủi ro: trả lời câu hỏi bằng nhận xét thay vì bằng chứng; đọc «đóng» thành «đã nghiệm thu»; ghi việc còn thiếu chung chung thay vì thành hạng mục có mã.
+| 1. Task ID | M3 (đóng milestone) và AD-05 (đóng hạng mục). Không mở hạng mục AD mới cho việc đóng. |
+| 2. Background | AD-04 đóng ở mức L2 ở lượt 00:22 ngày 12/12/2026. Sau lượt 60 mọi dòng thiếu của ma trận có phép thử hoặc lý do; review lần thứ 7 quyết định AD-05 chấm dứt trong tối đa 3 lượt kể cả báo cáo đóng M3 (lượt 59 đến lượt 61). |
+| 3. Business objective | Chủ dự án đọc được một báo cáo chỉ bằng bằng chứng: tám dạng tấn công hoặc sự cố bắt buộc nào đã được bộ phép thử giữ chân, dòng nào chưa và vì sao; backlog phản ánh đúng khoảng trống so với điều lệ. |
+| 4. Canonical references | Mục 4 và mục 9 của sổ (hai đoạn «Khi đóng một milestone» và «Báo cáo khi đóng milestone»); `docs/SECURITY_AND_GA_BLOCKERS.md`; `docs/AMC-SECURITY-NEGATIVE-TEST-MATRIX.md`; `docs/AMC-MASTER-INSTRUCTIONS.md`; `docs/PRODUCT_SPEC_V1.md`; `docs/AMC-WORK-BREAKDOWN.md`; `catalog/agent_roles.json`; `catalog/workflows.json`; lưu trữ phần A và phần E. |
+| 5. Current baseline commit | `main` tại `e0f0b61` (commit ghi sổ của lượt 60; sàn gần nhất đo trên cây `41a79b9`). |
+| 6. Scope | (1) đối chiếu năm tiêu chí của M3 với bằng chứng; (2) đối chiếu điều lệ bằng cách đếm trong repo và đọc các phần liên quan, ghi việc còn thiếu thành hạng mục mới ở mục 7; (3) báo cáo tám câu ở lưu trữ phần A; (4) chuyển phiếu AD-05 sang lưu trữ phần E, đánh DONE kèm thách thức phản biện và mức L; (5) ghi dòng chốt M3 ở mục 9 và cập nhật mục 0, 7, 11, 12 và `docs/AMC-ROADMAP.md`. |
+| 7. Non-scope | Không đổi mã dưới `app/`, `migrations/`, `catalog/`; không chạy lại bộ mặc định vì không đổi mã; không gọi mô hình; không tự nghiệm thu; không đổi bộ đếm nghiệm thu; không mở bốn module của giai đoạn kế tiếp (AD-06 đến AD-09); không sửa tiêu chí nghiệm thu. |
+| 8. Functional requirements | Mỗi câu trả lời nêu nguồn (tệp, log, commit, script) hoặc ghi «chưa đo»; mọi số lấy bằng script; hạng mục mới có mã, người nhận, tín hiệu xong, lý do. |
+| 9. Technical constraints | Chỉ đọc và ghi tài liệu. Token của khóa không ghi vào sổ. Ngân sách mô hình: 0 lượt gọi. Chính sách dòng của lab đọc bằng một truy vấn chỉ đọc. |
+| 10. Acceptance criteria | M3: đạt theo năm tiêu chí ở mục 9, báo cáo tám câu ở lưu trữ phần A, việc còn thiếu có hạng mục. AD-05: DONE ở mức L3 trong lab, phiếu ở lưu trữ phần E. |
+| 11. Test requirements | Không có phép thử mới. Bộ mặc định không chạy lại vì không đổi mã; số đo gần nhất là sàn ở mục 0 (lượt 00:18 ngày 13/12/2026, cây `41a79b9`: 1097 thu thập, 694 đạt, 403 bỏ qua, 0 lỗi, 43 subtest đạt). |
+| 12. Security requirements | Không in ENVFILE, DSN, token; chứng cứ trong repo chỉ có tên chính sách, số đếm và mã commit. |
+| 13. Documentation requirements | Lưu trữ phần A (báo cáo và dòng lượt), phần B (quyết định cách đọc M3 và hạng mục mới), phần E (phiếu M3 và phiếu AD-05); mục 0, 7, 8, 9, 11, 12 của sổ; một dòng mốc ở `docs/AMC-ROADMAP.md`. |
+| 14. Required evidence | `$W/evidence/M3/` (`charter-count.json`, `clients-policies.json`, `closing-facts.json`); `$W/logs/AD-05ap-*`; script `$W/tmp/r61.py`. |
+| 15. Stop, rollback, handoff | Dừng khi thiếu bằng chứng cho một tiêu chí: không đóng, ghi lý do ở mục 9 và mục 11. Hoàn nguyên bằng `git checkout`. Bàn giao cho AD-55, rồi AD-06. |
+
+ARCHIVE
+
+
+LESSONS
+
+
+PROBLEMS

@@ -1,0 +1,120 @@
+RUN 116 REPORT — CODE OF AD-59, PART ONE (assumed prices, invoices, tax as tenant data)
+Clone: W/tmp/r116-clone at 462654e. Working tree left modified, nothing committed. AMC_TEST_PG never set — SQLite arm
+only. W/main, W/lab, docker, network, models untouched; no docs/, no app/static/. Reviewer round A-F applied (below).
+PY = C:/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-MAIN-RUNTIME-QUAL/python/python.exe
+
+FILES
+Added
+- migrations/billing/002_invoicing.sql — 382 lines. Assumed prices (price_minor/price_kind, 199000/799000/2990000) on
+  billing_plans; billing_tax_rates, billing_invoices, billing_invoice_lines (RLS ENABLE+FORCE; policies shaped like 001's
+  subscription_read/add/change with the same helpers; the four tenant-scoped UNIQUEs of the brief); five triggers —
+  append-only rates and lines, line shape, invoice draft shape, and billing_invoice_step, which re-derives the tax in
+  force at NEW.issued_at and demands the session's user in issued_by, so the law holds for raw SQL; SECURITY DEFINER
+  functions with SET search_path=pg_catalog: billing_tax_rate_add (replay by stored fields, epoch digest),
+  invoice_open_draft, invoice_issue (one clock reading), invoice_void; last line inserts billing version 2.
+- app/billing_invoicing.py — 280 lines. Same router prefix/tag; tax_half_up; GET/POST /tax-rates; GET /invoices (opens
+  missing drafts); GET /invoices/<id>; POST /invoices/<id>/issue and /void; staff() from app/billing.py; audit via
+  billing.audit; Vietnamese refusals; PG writes through the migration's functions, SQLite through ORM+guards.
+- tests/test_billing_invoicing.py — 462 lines. Fixture api (sqlite+postgres; lab branch skips without AMC_TEST_PG), long
+  descriptive names, raw-SQL negatives like tests/test_billing.py; covers brief points 1-10 and reviewer A/D/F.
+
+Changed (git diff --numstat)
+- app/billing_models.py +147/-8: PLANS gains the price; BillingPlan.price_minor/price_kind with CHECKs; seed writes them;
+  BillingTaxRate, BillingInvoice, BillingInvoiceLine (__all__ extended); GUARDS gains nine triggers — append-only rates
+  and lines, line shape, invoice draft shape, and the state machine mirroring the tax law.
+- app/main.py +2: router included right after the billing router.
+- migrations/apply.py +3/-1: applies billing/002 when billing_versions == [(1,)]; requires [(1,),(2,)].
+- migrations/billing_contract.py +3/-2: billing_installed requires [1, 2].
+- tests/test_billing.py +8/-7: PLANS unpack to four elements; two raw INSERT INTO billing_plans carry six values;
+  pg_policies count 9 -> 10; startup gate accepts only [1, 2].
+
+COMMANDS (in the clone, AMC_TEST_PG unset)
+1. "$PY" -X utf8 -m pytest -q tests/test_billing_invoicing.py -> 8 passed, 7 skipped in 5.99s   (green, final state)
+2. "$PY" -X utf8 -m pytest -q tests/test_billing_invoicing.py tests/test_billing.py tests/test_body_identifier_inventory.py
+   -> 13 passed, 11 skipped in 9.65s                                                            (green, final state)
+3. "$PY" -X utf8 -m ruff check (all seven touched files) -> All checks passed!
+4. Red on the old code (tracked changes stashed; new module, migration and scratch copies removed, so ONLY the new test
+   file stood on the old tree; taken before the reviewer round, still valid): command 1 ->
+   ImportError: cannot import name 'billing_invoicing' from 'app' ... 1 error in 0.36s
+Work restored afterwards (stash popped, files copied back). Sanity: test_cross_tenant_resource_sweep.py passed (2/2).
+
+REVIEWER ROUND A-F (all applied)
+A. billing_invoice_step re-reads the rate in force at NEW.issued_at (no row: «Chưa có tỷ lệ thuế», rate 0), refuses other
+   tax_name/rate, requires the session's user in issued_by on draft->open; the SQLite guard mirrors the tax law; raw
+   negatives FORGED_ISSUE and OTHER_ISSUER (another user's id) refuse, draft stays draft.
+B. invoice_issue reads the clock once (t_now) for the lookup and issued_at.
+C. billing_tax_rate_add replays by comparing stored fields; digest from extract(epoch).
+D. Same-moment other-key collision -> 409 «Đã có tỷ lệ thuế khác hiệu lực từ đúng lúc đó»; 201-character void reason ->
+   422 (column varchar(200)); both pinned by tests.
+E. except DBAPIError maps only expected SQLSTATEs (23505 / 42501 / 55000 -> 409, else re-raised); on PG the /tax-rates
+   409 message is chosen by diag.constraint_name, on SQLite by the IntegrityError text.
+F. effective_from must carry a zone: naive -> 422 «effective_from phải mang múi giờ rõ»; aware -> normalized to UTC;
+   +07:00 test reads back the same UTC instant.
+
+ASSUMPTIONS (brief text vs code conventions: conventions followed)
+1. Item (i) «pin the three new POST routes»: the inventory counts only body fields that are identifiers by name/type.
+   request_key keeps the module convention (min 8 / max 96, like POST /grants, unpinned too); expected_version and reason
+   are no identifiers; invoice_id is a path parameter the file never pins. PINNED gains no rows; empty rows would fail
+   its own test.
+2. Opening a draft (invoice_open_draft, called by GET /invoices and GET /invoices/<id> for every period without one) is
+   a derived write: no actor, no audit event. The three staff writes — a rate, an issuing, a void — each leave exactly
+   one event; a replay leaves none.
+3. GET/POST /tax-rates need no subscription (rates are tenant data); the invoice routes do (billing.fetch -> 404).
+4. The SQLite guard cannot mirror the issued_by law (no actor in its session), so OTHER_ISSUER is asserted on the PG
+   branch alone; the tax law is mirrored and tested on both.
+5. The draft's subtotal is written at draft creation (= the period's plan price); the trigger re-checks it at issuing.
+6. Deterministic refusals are checked in Python first (001's pattern: fetch, check, write).
+7. New-row ids on PostgreSQL come from pg_catalog.gen_random_uuid() (lab runs postgres:16.6); the brief's signatures
+   carry no id.
+8. Concurrency of the invoice number: per-tenant advisory transaction lock in invoice_open_draft
+   (pg_advisory_xact_lock(hashtextextended(tenant,42))), the pattern apply.py itself uses.
+
+DEPARTURES, each with the reason
+- SECURITY DEFINER functions under FORCE RLS need their own policies: 002 adds TO CURRENT_USER policies (pattern of
+  017's owner_rescope_grant) — owner read of the three new tables and of subscription_periods, owner INSERT on the three
+  new tables, owner UPDATE on billing_invoices. amc_runtime gains: SELECT on the three tables, UPDATE(state columns) on
+  billing_invoices, INSERT nowhere. The catalogue keeps its 001 grants; its prices are set by this migration as the
+  owner — PostgreSQL holds no trigger on the catalogue (the SQLite-only guard billing_plan_fixed still forbids runtime
+  changes), so nothing had to be disabled.
+- The runtime role holds no INSERT on the new tables, so «cannot write a tax rate or a line by raw SQL» asserts 42501
+  (privilege) and «cannot change an issued invoice by raw SQL» asserts billing_invoice_step's refusal behind the granted
+  UPDATE.
+- tests/test_billing.py needed four mechanical updates beyond the startup gate (PLANS unpack, two INSERT column lists,
+  policy count); forced by the schema change the brief itself specifies.
+- The two invoice ORM FKs are single-column, not 001's composite style: SQLite needs a UNIQUE index on the parent pair
+  and subscription_periods has none for (tenant_id, id); the tenant match is kept by billing_invoice_first and
+  billing_invoice_line_first.
+
+
+POSTGRESQL RISKS (only the lab arm can show; none of these statements ran here)
+- The whole of 002_invoicing.sql ran nowhere: ALTER TABLE ADD COLUMN with inline CHECKs; the price UPDATEs; CREATE TABLE
+  x3; every policy, including TO CURRENT_USER resolving to the lab's migration role (precedent 017 line 93) and nested
+  owner reads inside policies; the five trigger functions, including the re-read of the rates and
+  current_setting('amc.user_id') inside the definer's UPDATE; the four functions — pg_catalog.sha256, gen_random_uuid,
+  hashtextextended, extract(epoch), integer division for half-up, SELECT FOR UPDATE as owner under FORCE.
+- The PG arm of the tests (raw_sqlstate codes incl. FORGED_ISSUE/OTHER_ISSUER, cross-tenant counts, audit via
+  AMC_MIGRATION_DSN, the startup-gate statements with SET LOCAL ROLE, the constraint_name choice) and the PG branch of
+  the routes run only under AMC_TEST_PG=1.
+- Whether amc_acl.member_role returns NULL (not 'client_viewer') for a contact inside the new policies' IN-lists.
+
+DID NOT WORK AS INTENDED
+- First SQLite run failed «foreign key mismatch - billing_invoices referencing subscription_periods»: 001-style composite
+  FKs in the ORM, but SQLite requires a UNIQUE index on the parent pair and subscription_periods has none for
+  (tenant_id, id). Fixed with single-column FKs plus the guards.
+- The first replay test sent a fresh random request key and hit UNIQUE (tenant_id, effective_from) instead of the replay
+  path; rate_of now returns the original body so the replay sends the same key.
+- In test_issuing the stale-version refusal was asserted against an open invoice, but the route answers the not-a-draft
+  refusal («nháp») first; now asserted through the void route on the same invoice.
+- In the snapshot test I computed the second invoice's totals for the starter price (tax 9950 at 50 per mille) while its
+  period runs on sandbox-team (799000, tax 39950); hand computation corrected.
+- In the roles test I expected 404 from POST /invoices (no such route; FastAPI answers 405) and from the stranger reading
+  their own rates (200 [] is correct); both rewritten.
+- A raw open->void UPDATE with a proper reason on SQLite succeeded instead of raising: no actor there, and the machine
+  permits open->void; replaced by two moves that genuinely refuse (a totals change; a void without a reason). A raw
+  INSERT also lacked the :tenant bind name once (StatementError); the names dict now carries both :t and :tenant.
+- The brief's worked example (199000 at 100 per mille -> 19900/218900) never exercises a half remainder (plan prices are
+  multiples of 1000), so the half-up proof lives in the pure test (tax_half_up(1500, 123) == 185; cutting off would give
+  184); the database tests pin the exact totals.
+- Remaining guesses: TO CURRENT_USER resolves to the lab's migration role at CREATE time — proven only by 017's
+  precedent; the trigger's re-read of the rates inside the definer's UPDATE relies on the owner read policy — the lab
+  arm must confirm both.

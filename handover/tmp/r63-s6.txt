@@ -1,0 +1,6 @@
+## 6. Nguồn đóng băng
+
+Sửa các tệp này là quyết định phát hành, không phải việc định kỳ. Danh sách đúng nằm ở `FROZEN` trong `scripts/auto_runtime_lock.py`; `append` từ chối khi một tệp khác với commit ghi fingerprint lần gần nhất.
+
+`app/dynamic_plan.py`, `app/workforce_gateway.py`, `app/workforce_evidence.py`, `app/registry_qa.py`, `app/registry_seo_v2.py`, `app/landing_qa.py`, `app/research_strategy.py`, `app/c3_marketing.py`, `app/c3_skill_library.py`, `app/c3_assets.py`, `app/video_storyboard.py`, `app/storyboard_brief.py`, `app/storyboard_editions.py`, `app/storyboard_runtime.py`, `app/product_guide_runtime.py`, `app/knowledge_store.py`, `app/registry_adapters.py`, `app/registry_compatibility.py`, `migrations/registry_release.py`, `migrations/runtime_bundle.py`, `catalog/marketing-skills/`.
+

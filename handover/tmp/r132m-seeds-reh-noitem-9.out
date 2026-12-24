@@ -1,0 +1,13 @@
+seed 1: exit 0 | RED seed 1: 2 of 60 checks went red
+seed 2: exit 0 | RED seed 2: 2 of 60 checks went red
+seed 3: exit 0 | RED seed 3: 1 of 60 checks went red
+seed 4: exit 0 | RED seed 4: 1 of 60 checks went red
+seed 5: exit 1 | AssertionError: the seed-5 fault is not plantable on this ledger
+seed 6: exit 1 | AssertionError: the seed-6 fault is not plantable on this ledger
+seed 7: exit 1 | AssertionError: the seed-7 fault is not plantable on this ledger
+seed 8: exit 0 | RED seed 8: 1 of 60 checks went red
+seed 9: exit 0 | RED seed 9: 1 of 60 checks went red
+seed 10: exit 0 | RED seed 10: 1 of 60 checks went red
+seed 11: exit 0 | RED seed 11: 1 of 60 checks went red
+seed 12: exit 1 | AssertionError: the seed-12 fault is not plantable on this ledger
+seed 13: exit 0 | RED seed 13: 2 of 60 checks went red

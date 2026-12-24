@@ -1,0 +1,28 @@
+seeds read from r131_spotcheck.py: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+token scan already done this run (its file on disk): REHEARSAL: synthetic stand-ipost driver exit 1
+seeds read from r131_spotcheck.py: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+token scan already done this run (its file on disk): REHEARSAL: synthetic stand-ipost driver exit 1
+n of the real W (still running) || 0 files scanned || SCAN clean
+spot check exit 0 | RESULT: spot check 66 ok, 0 red
+
+seeds bound to one shape: {5: 'HI', 6: 'HI', 7: 'HI', 9: 'not HI', 12: 'HI'} | the real run has an item commit: True
+seed 1: exit 0 | RED seed 1: 2 of 66 checks went red
+seed 2: exit 0 | RED seed 2: 1 of 47 checks went red
+seed 3: exit 0 | RED seed 3: 1 of 66 checks went red
+seed 4: exit 0 | RED seed 4: 1 of 66 checks went red
+seed 5: exit 0 | RED seed 5: 1 of 66 checks went red
+seed 6: exit 0 | RED seed 6: 1 of 47 checks went red
+seed 7: exit 0 | RED seed 7: 1 of 66 checks went red
+seed 8: exit 0 | RED seed 8: 1 of 66 checks went red
+seed 9: exit 1 | AssertionError: the seed-9 fault is not plantable on this ledger
+seed 10: exit 0 | RED seed 10: 1 of 66 checks went red
+seed 11: exit 0 | RED seed 11: 1 of 66 checks went red
+seed 12: exit 0 | RED seed 12: 1 of 66 checks went red
+evidence exit 1 | Traceback (most recent call last): ||   File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r131m-post-w-6\tmp\r131_evidence.py", line 94, in <module> ||     assert not hits, f"secret-like text in a file OF T
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r131m_post.py", line 62, in <module>
+    assert code == 0
+           ^^^^^^^^^
+AssertionError
+^^^^
+AssertionError

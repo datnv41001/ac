@@ -1,0 +1,7 @@
+State the level reached by AGY-03 in the sandbox in the two module documents: AD-07 closed at L3 in the lab (AD-07)
+
+- docs/IMPLEMENTATION_STATUS.md: the paragraph of the commercial module names the evidence at L3 in the lab (the acceptance-signal
+  test and the negative tests on SQLite and on the PostgreSQL lab, one audit event per staff write, the Chromium journey at three
+  widths, light and dark, by keyboard), what is not done and needs its own item, and the decisions waiting for the owner.
+- docs/PR9-TRACEABILITY.md: the AGY-03 row says that item AD-07 is closed at L3 in the lab; the module stays in progress
+  because the parts outside its acceptance signal are not built; nothing is accepted and nothing ran on CI.

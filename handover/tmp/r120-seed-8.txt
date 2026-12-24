@@ -1,0 +1,1 @@
+seed 8: 1 of 42 checks RED: «Lab» and «Kiểm thử» differ from the previous commit's rows by the

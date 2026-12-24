@@ -1,0 +1,10 @@
+Record run 67: the statement-of-work page of AD-07 and the closing of AD-07 at L3 in the lab
+
+- Ledger: AD-07 is DONE after the six stage criteria were checked one by one; its sheet left section 8 for archive part E.
+  Section 0 has the progress of the page and its Chromium journey, the default suite (floor unchanged), the counters and the
+  checkpoint for run 68, which opens AD-08 (SAA-05 Subscription & Billing in the sandbox). Two phrases of the «Việc kế» row
+  that named a run only as «this run» now name it.
+- Archive: the journal row, two decisions in part B (closing in the run that built the page; the page reads the list again
+  after a 409), one measurement row in part D, and the sheet of AD-07 in part E with «Kết quả» and «Thách thức dành cho
+  người phản biện».
+- Lessons 105 and 106: a grid form can widen the page at 390 px; a browser journey must measure every screen a user acts from.

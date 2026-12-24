@@ -1,0 +1,13 @@
+NOTE: /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r122-records-clone exists from an earlier attempt; this attempt clones into /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r122-records-clone-5
+=== setup (finished, attempt 5, clone /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r122-records-clone-5) ===
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r122_rehearse_setup.py", line 114, in <module>
+    assert RV.exists(), RV
+           ^^^^^^^^^^^
+AssertionError: C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\evidence\AD-60\review14-facts.json
+SETUP FAILED
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r122_rehearse_setup.py", line 114, in <module>
+    assert RV.exists(), RV
+           ^^^^^^^^^^^
+AssertionError: C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\evidence\AD-60\review14-facts.json

@@ -1,0 +1,4 @@
+tree 40b689d uncommitted=0 | control (both new tests against the original policy) (lab arm) against amc_test_r132_ctl, started 20:46:34 on 2026-12-18
+....                                                                     [100%]
+4 passed in 8.85s
+exit=0

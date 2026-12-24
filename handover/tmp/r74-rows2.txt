@@ -1,0 +1,213 @@
+##### ARCHIVE part G from line 1246 to the end (1367 lines)
+archive line 1246 | 33 chars
+## G. Đề xuất chờ chủ dự án duyệt
+archive line 1248 | 290 chars
+Các thay đổi dưới đây chạm vào văn bản vòng tự động không được sửa: lời gọi của lịch và bản sao, mục 1, 3, 5 của sổ, Master Instructions. Mỗi đề xuất nêu vấn đề có ảnh hưởng thực tế, chỗ sửa, văn bản cũ và văn bản mới. Lượt chạy không áp dụng đề xuất nào khi chưa ghi "Đã duyệt" ở bảng này.
+archive line 1250 | 38 chars
+| Mã | Chỗ sửa | Vấn đề | Trạng thái |
+archive line 1251 | 17 chars
+|---|---|---|---|
+archive line 1252 | 209 chars
+| G-1 | Lời gọi bước 4 và mục "Nghiên cứu"; sổ mục 5 bước 4; Master Instructions phần D | Lời gọi cấm "dành trọn lượt để nghiên cứu", trái với chỉ dẫn của chủ dự án về hạng mục nghiên cứu có phiếu | Đã duyệt |
+archive line 1253 | 159 chars
+| G-2 | Lời gọi bước 8 và bước 10; sổ mục 5 bước 8 và bước 10 | Sao lưu chạy trước khi ghi sổ cuối lượt; bước 9 và 10 không bắt commit phần ghi sổ | Đã duyệt |
+archive line 1254 | 193 chars
+| G-3 | Lời gọi bước 9; sổ mục 5 đoạn "Review quản trị" | Hai bộ đếm review chung một câu đặt lại; không đếm lượt thất bại và BUSY; không có quy tắc khi nhiều lượt không tiến triển | Đã duyệt |
+archive line 1255 | 197 chars
+| G-4 | Lời gọi bước 7; sổ mục 3 quy tắc 8; sổ mục 5 bước 7 | Sàn test chỉ xét số đạt; thiếu máy tính bảng, bàn phím và hiệu năng theo `AGENTS.md`; thiếu lệnh chạy sàn trước khi sửa mã | Đã duyệt |
+archive line 1256 | 135 chars
+| G-5 | Master Instructions phần H, câu tiêu chí | Danh sách 16 tiêu chí lệch với 18 tiêu chí chủ dự án giao cho benchmark | Đã duyệt |
+archive line 1257 | 83 chars
+| G-6 | Sổ mục 1 | Chưa có câu nêu mục tiêu cuối cùng của vòng tự động | Đã duyệt |
+archive line 1258 | 265 chars
+| G-7 | Lời gọi đoạn «KHÓA LƯỢT» mục c và mục 10; sổ mục 5 | Không có quy tắc cho khi chính phiên đang giữ khóa bị gián đoạn (máy khởi động lại) rồi tiếp tục: lượt kích hoạt kế tiếp thấy khóa quá hai giờ, trong khi chủ khóa vẫn còn và có thể chốt lượt | Chờ duyệt |
+archive line 1259 | 290 chars
+| G-8 | Lời gọi, phần «THỨ TỰ ƯU TIÊN», đoạn «Trong cùng một bậc»; sổ mục 7 (AD-20) và mục 8 | Chưa có bằng chứng nào về nhu cầu người dùng và sản phẩm cùng loại, trong khi năng lực AI đang chờ XD-02; AD-20 nằm ở giai đoạn 6 nên không được chọn trong lúc AD-05 còn IN_PROGRESS | Chờ duyệt |
+archive line 1260 | 495 chars
+| G-9 | Sổ mục 9, tiêu chí (2) của M3; `docs/SECURITY_AND_GA_BLOCKERS.md` (danh sách phép thử âm bắt buộc) | Độ rộng của phép quét dòng 3 chưa ghi rõ: mỗi route và mỗi trường mã trong thân, hay chỉ trường chọn được bản ghi của scope khác; theo kiểm kê ba còn 16 thao tác và 54 trường chưa đối chiếu, ước của vòng tự động là hơn mười lượt ở nhịp hiện tại; tiêu chí (2) nhận «lý do ghi rõ vì sao một nhánh không áp dụng» nhưng chưa có định nghĩa nào cho một trường không chọn bản ghi | Chờ duyệt |
+archive line 1262 | 588 chars
+**Ghi chú áp dụng, ngày 11/12/2026 lúc 11:37.** Chủ dự án duyệt cả sáu đề xuất. Đã áp dụng đúng văn bản "Mới" vào lời gọi của lịch, bản sao trong repo, sổ mục 1, 3, 5 và Master Instructions phần D, H; lời gọi và bản sao trùng khít, 18 942 ký tự, 109 dòng. Lượt không có khóa không sửa sổ nên không tự cộng được bộ đếm: nó ghi một dòng vào `$W/logs/run-tally.log`, và lượt kế tiếp có khóa mới cộng vào mục 0; cơ chế ghi ở mục 0 của sổ. Câu "Tăng bộ đếm review ở mục 0 khi lượt có tiến triển" ở bước 9 của sổ được thay bằng đúng câu mới của bước 9 trong lời gọi, để hai nơi không lệch nhau.
+archive line 1264 | 58 chars
+### G-1 · Hạng mục nghiên cứu có phiếu được dành trọn lượt
+archive line 1266 | 20 chars
+**Lời gọi, bước 4.**
+archive line 1267 | 233 chars
+- Cũ: "4. Nghiên cứu khi cần: tài liệu chính thức, mã nguồn, nghiệp vụ thật, sản phẩm tham chiếu. Ưu tiên nguồn xác minh được; không coi bài quảng cáo là bằng chứng năng lực. Đủ cơ sở rồi thì làm; không dành trọn lượt để nghiên cứu."
+archive line 1268 | 494 chars
+- Mới: "4. Nghiên cứu: tài liệu chính thức, mã nguồn, nghiệp vụ thật, sản phẩm tham chiếu. Ưu tiên nguồn xác minh được; không coi bài quảng cáo là bằng chứng năng lực. Nghiên cứu phục vụ việc đang làm thì đủ cơ sở rồi phải làm. Hạng mục nghiên cứu có phiếu ở mục 8, nêu mục tiêu, thời gian, nguồn lực, tiêu chí đánh giá và đầu ra, thì được dành trọn lượt và phải cho kết quả kiểm chứng, quyết định kỹ thuật, benchmark hoặc phương án có giá trị; không áp dụng công nghệ chưa chứng minh giá trị."
+archive line 1270 | 75 chars
+**Lời gọi, mục "Nghiên cứu và phát triển từ nhu cầu người dùng", câu đầu.**
+archive line 1271 | 143 chars
+- Cũ: "Chủ động nghiên cứu nghiệp vụ marketing, sản phẩm trên thị trường và công nghệ, phục vụ việc đang làm (phần D của Master Instructions)."
+archive line 1272 | 210 chars
+- Mới: "Chủ động nghiên cứu nghiệp vụ marketing, nhu cầu thực tế của con người, sản phẩm và công nghệ cạnh tranh, phục vụ việc đang làm hoặc trong hạng mục nghiên cứu có phiếu (phần D của Master Instructions)."
+archive line 1274 | 21 chars
+**Sổ mục 5, bước 4.**
+archive line 1275 | 141 chars
+- Cũ: bắt đầu "4. **Nghiên cứu khi cần.** Thiếu thông tin thì tự tìm" và kết thúc "Đủ cơ sở rồi thì làm; không dành trọn lượt để nghiên cứu."
+archive line 1276 | 531 chars
+- Mới: "4. **Nghiên cứu.** Thiếu thông tin thì tự tìm: tài liệu chính thức, mã nguồn, nghiệp vụ thật, sản phẩm tham chiếu, mã nguồn mở. Ưu tiên nguồn xác minh được; không coi bài quảng cáo là bằng chứng năng lực. Nghiên cứu phục vụ việc đang làm thì đủ cơ sở rồi phải làm. Hạng mục nghiên cứu có phiếu 15 trường ở mục 8, thêm mục tiêu, thời gian, nguồn lực, tiêu chí đánh giá và đầu ra, thì được dành trọn lượt và phải cho kết quả kiểm chứng, quyết định kỹ thuật, benchmark hoặc phương án có giá trị; ghi nguồn vào lưu trữ phần C."
+archive line 1278 | 32 chars
+**Master Instructions, phần D.**
+archive line 1279 | 82 chars
+- Câu cũ: "Chỉ nghiên cứu khi phục vụ việc đang làm; đủ cơ sở rồi thì triển khai."
+archive line 1280 | 343 chars
+- Câu mới: "Nghiên cứu phục vụ việc đang làm thì đủ cơ sở rồi phải triển khai. Ngoài ra được tổ chức hạng mục nghiên cứu độc lập có phiếu: mục tiêu, thời gian, nguồn lực, tiêu chí đánh giá, đầu ra. Một lượt có thể dành trọn cho một hạng mục như vậy khi nó tạo được kết quả kiểm chứng, quyết định kỹ thuật, benchmark hoặc phương án có giá trị."
+archive line 1281 | 130 chars
+- Thêm vào danh sách công nghệ cần nghiên cứu, trước "đánh giá và độ tin cậy của AI": "phương pháp suy luận và giải quyết vấn đề".
+archive line 1283 | 47 chars
+### G-2 · Ghi sổ trước, commit, rồi mới sao lưu
+archive line 1285 | 20 chars
+**Lời gọi, bước 8.**
+archive line 1286 | 420 chars
+- Cũ: "8. Lưu kết quả: commit cục bộ trên main, chỉ đúng các tệp của hạng mục; rồi "$PY" scripts/auto_backup.py --folder "$W/backup". Cập nhật mục 0, 7, 8 và 11, 12 khi áp dụng; thêm một dòng vào lưu trữ phần A với mã commit thật, câu lệnh, số đạt/lỗi/bỏ qua, vị trí bằng chứng, chi phí đo được, giới hạn. Hạng mục DONE cần "Thách thức dành cho người phản biện" và mức L đã đạt; chuyển phiếu của nó sang lưu trữ phần E."
+archive line 1287 | 317 chars
+- Mới: "8. Lưu kết quả: cập nhật mục 0, 7, 8 và 11, 12 khi áp dụng; thêm một dòng vào lưu trữ phần A với mã commit của phần mã, câu lệnh, số đạt/lỗi/bỏ qua, vị trí bằng chứng, chi phí đo được, giới hạn. Hạng mục DONE cần "Thách thức dành cho người phản biện" và mức L đã đạt; chuyển phiếu của nó sang lưu trữ phần E."
+archive line 1289 | 21 chars
+**Lời gọi, bước 10.**
+archive line 1290 | 64 chars
+- Cũ: bắt đầu "10. Kết thúc: bảo đảm không còn thao tác ghi dở;"
+archive line 1291 | 269 chars
+- Mới: "10. Kết thúc: commit cục bộ trên main phần ghi sổ cùng phần mã còn lại, chỉ đúng các tệp của hạng mục; rồi "$PY" scripts/auto_backup.py --folder "$W/backup" và đối chiếu HEAD.txt với git rev-parse HEAD. Bảo đảm không còn thao tác ghi dở;" (phần sau giữ nguyên).
+archive line 1293 | 21 chars
+**Sổ mục 5, bước 8.**
+archive line 1294 | 171 chars
+- Cũ: "8. **Lưu kết quả.** Commit cục bộ trên `main`, chỉ đúng các tệp của hạng mục, thông điệp ngắn nêu hành vi. Rồi `"$PY" scripts/auto_backup.py --folder "$W/backup"`."
+archive line 1295 | 173 chars
+- Mới: "8. **Lưu kết quả.** Commit cục bộ trên `main` phần mã của hạng mục, chỉ đúng các tệp của hạng mục, thông điệp ngắn nêu hành vi." (các câu sau của bước 8 giữ nguyên).
+archive line 1297 | 22 chars
+**Sổ mục 5, bước 10.**
+archive line 1298 | 68 chars
+- Cũ: bắt đầu "10. **Kết thúc.** Bảo đảm không còn thao tác ghi dở."
+archive line 1299 | 229 chars
+- Mới: "10. **Kết thúc.** Commit phần ghi sổ của bước 9 nếu còn; rồi `"$PY" scripts/auto_backup.py --folder "$W/backup"` và đối chiếu `HEAD.txt` với `git rev-parse HEAD`. Bảo đảm không còn thao tác ghi dở." (phần sau giữ nguyên).
+archive line 1301 | 29 chars
+### G-3 · Bộ đếm lượt độc lập
+archive line 1303 | 20 chars
+**Lời gọi, bước 9.**
+archive line 1304 | 58 chars
+- Cũ: "Tăng bộ đếm review ở mục 0 khi lượt có tiến triển."
+archive line 1305 | 177 chars
+- Mới: "Cập nhật bộ đếm lượt ở mục 0 đúng loại: có tiến triển, thất bại, BUSY hoặc BLOCKED. Chỉ đặt lại bộ đếm review 8 sau một lần review 8, và bộ đếm rà 32 sau một lần rà 32."
+archive line 1307 | 37 chars
+**Sổ mục 5, đoạn "Review quản trị".**
+archive line 1308 | 57 chars
+- Cũ: "Ghi kết quả vào lưu trữ phần A và đặt lại bộ đếm."
+archive line 1309 | 485 chars
+- Mới: "Ghi kết quả vào lưu trữ phần A và chỉ đặt lại bộ đếm 'lượt có tiến triển từ review 8'; bộ đếm 'từ lần rà 32' chỉ đặt lại sau một lần rà 32. Mỗi lượt cập nhật bộ đếm ở mục 0 theo đúng loại: có tiến triển; thất bại, tức đã lấy khóa mà không ra kết quả kiểm chứng; BUSY hoặc BLOCKED, tức không có khóa. Ba lượt liên tiếp đã lấy khóa mà không có tiến triển thì lượt kế dành cho phân tích nguyên nhân gốc và đề xuất đổi phương pháp, ghi ở lưu trữ phần A; không lặp lại cách làm cũ."
+archive line 1311 | 80 chars
+### G-4 · Kiểm soát pass, fail, skip, xfail và kiểm thử giao diện theo AGENTS.md
+archive line 1313 | 20 chars
+**Lời gọi, bước 7.**
+archive line 1314 | 158 chars
+- Cũ: "bộ mặc định với AMC_TEST_PG không được đặt, số đạt không dưới sàn ở mục 0; đổi giao diện thì thao tác thật ở 1440 px và 390 px, giao diện sáng và tối;"
+archive line 1315 | 391 chars
+- Mới: "trước khi sửa mã, nếu HEAD hoặc cây sạch khác với commit của sàn ở mục 0 thì chạy bộ mặc định trước; khi có thay đổi mã chạy bộ mặc định với AMC_TEST_PG không được đặt: 0 lỗi, số đạt không dưới sàn, số bỏ qua và xfail không tăng trừ khi phiếu ghi lý do; đổi giao diện thì thao tác thật ở 1440 px, 820 px và 390 px, giao diện sáng và tối, đi hết bằng bàn phím, báo hiệu năng đo được;"
+archive line 1317 | 24 chars
+**Sổ mục 3, quy tắc 8.**
+archive line 1318 | 117 chars
+- Cũ: "8. Không xóa bằng chứng nghiệm thu hay các lượt chạy thất bại đã ghi trong repo. Không xóa test để được xanh."
+archive line 1319 | 215 chars
+- Mới: "8. Không xóa bằng chứng nghiệm thu hay các lượt chạy thất bại đã ghi trong repo. Không xóa test để được xanh. Không vô hiệu hóa, xóa hay chuyển test quan trọng thành skip hoặc xfail chỉ để đạt kết quả xanh."
+archive line 1321 | 21 chars
+**Sổ mục 5, bước 7.**
+archive line 1322 | 277 chars
+- Dòng "Toàn bộ bộ mặc định khi có thay đổi mã": thêm sau "Không thất bại, số đạt không ít hơn sàn ở mục 0." câu "Số bỏ qua và xfail không cao hơn mức ở mục 0 trừ khi phiếu nêu lý do. Trước khi sửa mã, nếu HEAD hoặc cây sạch khác với commit của sàn thì chạy bộ mặc định trước."
+archive line 1323 | 321 chars
+- Dòng "Thay đổi giao diện": cũ "chụp ảnh 1440 px (chuột) và 390 px (cảm ứng mô phỏng) vào `$W/evidence/<mã>/`, giao diện sáng và tối."; mới "chụp ảnh 1440 px (chuột), 820 px (máy tính bảng) và 390 px (cảm ứng mô phỏng) vào `$W/evidence/<mã>/`, giao diện sáng và tối; duyệt được bằng bàn phím; báo cáo hiệu năng đo được."
+archive line 1325 | 60 chars
+### G-5 · Hai mươi mốt tiêu chí đánh giá năng lực vai trò AI
+archive line 1327 | 32 chars
+**Master Instructions, phần H.**
+archive line 1328 | 380 chars
+- Câu cũ: "Mỗi vai trò được đánh giá theo: hiểu nghiệp vụ; hiểu người dùng; hiểu bối cảnh doanh nghiệp; dùng đúng tri thức; phân tích dữ liệu; tìm kiếm và kiểm chứng thông tin; suy luận; lựa chọn phương án; dùng công cụ; phối hợp với vai trò khác; tạo đầu ra dùng được; phản biện kết quả; nhận biết giới hạn; xử lý tình huống thiếu dữ liệu; tuân thủ quyền hạn; chi phí và độ trễ."
+archive line 1329 | 591 chars
+- Câu mới: "Mỗi vai trò được đánh giá theo 21 tiêu chí của AMC AI Capability Benchmark: hiểu mục tiêu; hiểu nghiệp vụ marketing; hiểu doanh nghiệp; hiểu khách hàng; nghiên cứu thông tin; sử dụng tri thức; phân tích dữ liệu; suy luận; lựa chọn phương án; giải quyết vấn đề; sáng tạo; thực thi công việc bằng công cụ; phối hợp với các vai trò khác; tự phản biện; nhận biết giới hạn; xử lý tình huống thiếu dữ liệu; tuân thủ quyền hạn; tổng quát hóa qua nhiều ngành; chất lượng đầu ra; tỷ lệ hoàn thành công việc; chi phí và độ trễ. Kiểm kê dụng cụ đo đã có trong repository trước khi tạo mới."
+archive line 1331 | 28 chars
+### G-6 · Mục tiêu cuối cùng
+archive line 1333 | 42 chars
+**Sổ mục 1**, thêm một dòng đầu danh sách.
+archive line 1334 | 413 chars
+- Dòng mới: "- Mục tiêu là hoàn thiện toàn bộ AMC theo điều lệ hiện tại, phục vụ nhiều ngành nghề, doanh nghiệp, tổ chức, agency, hộ kinh doanh và cá nhân. Các hạng mục AD chỉ là backlog đã xác định. Đóng xong một milestone thì đối chiếu lại điều lệ để tìm việc còn thiếu (mục 9). Không tạo việc vô ích để kéo dài lịch, và không dừng vì hết danh sách trong khi còn việc hợp lệ có giá trị thuộc phạm vi được giao."
+archive line 1337 | 56 chars
+### G-7 · Chính phiên giữ khóa bị gián đoạn rồi tiếp tục
+archive line 1339 | 82 chars
+**Lời gọi, đoạn «KHÓA LƯỢT», sau mục c** (và một câu tương ứng ở mục 10, bước 10).
+archive line 1341 | 445 chars
+- Vấn đề: quy tắc chỉ có hai trường hợp, khóa dưới hai giờ và khóa quá hai giờ của lượt cũ không còn hoạt động. Ngày 12/12/2026 máy khởi động lại lúc 03:45 khi lượt 26 đang làm (khóa lấy lúc 01:45); phiên tiếp tục lúc 08:04 trong cùng hội thoại, vẫn còn token. Lượt kích hoạt lúc 08:04 ghi `BLOCKED AD-05` vào tally; phiên giữ khóa kiểm lại Git, khóa và tiến trình, chốt lượt dang dở và nhả bằng token của mình (lưu trữ phần B, ngày 12/12/2026).
+archive line 1342 | 419 chars
+- Dòng mới: "Khóa quá hai giờ mà trong phiên vẫn còn token của khóa đó (đã ghi lúc nhận khóa): ghi một dòng `BLOCKED` vào `$W/logs/run-tally.log` cho lượt kích hoạt này, rồi với tư cách chủ khóa kiểm lại `git status`, `run-status`, tiến trình và lab; chốt lượt dang dở ở trạng thái đã commit, ghi rõ khoảng gián đoạn vào lưu trữ phần A, và nhả bằng token của mình. Phiên không còn token thì giữ nguyên quy tắc ở mục c."
+archive line 1345 | 67 chars
+### G-8 · Một lượt nghiên cứu của AD-20 xen giữa các nhóm của AD-05
+archive line 1347 | 96 chars
+**Lời gọi, phần «THỨ TỰ ƯU TIÊN», sau đoạn «Trong cùng một bậc»** (và một dòng ở mục 10 của sổ).
+archive line 1349 | 209 chars
+- Vấn đề: giả định về nhu cầu chưa được kiểm và không phụ thuộc quyết định chọn model; theo quy tắc hiện hành, hạng mục IN_PROGRESS được tiếp tục trước nên AD-20 (giai đoạn 6) chỉ được chọn sau khi AD-05 xong.
+archive line 1350 | 254 chars
+- Dòng mới: "Khi có hạng mục chờ chủ dự án và hạng mục IN_PROGRESS không phụ thuộc quyết định đó: giữa hai nhóm việc của hạng mục IN_PROGRESS, được dành trọn một lượt cho một đề tài nghiên cứu đã có phiếu ở mục 8, nguồn kiểm chứng được, không gọi model."
+archive line 1352 | 188 chars
+- Nếu duyệt, vòng tự động làm ngay: soạn phiếu cho đề tài đầu tiên của AD-20 (nhu cầu người dùng và sản phẩm cùng loại), mỗi đề tài một lượt, nguồn ghi ở lưu trữ phần C, kết luận ở phần A.
+archive line 1353 | 68 chars
+- Nếu không duyệt: AD-20 giữ ở giai đoạn 6, AD-05 giữ nhịp hiện tại.
+archive line 1355 | 62 chars
+### G-9 · Độ rộng của phép quét dòng 3 của ma trận phép thử âm
+archive line 1357 | 116 chars
+**Sổ mục 9, tiêu chí (2) của M3** (và cách đọc danh sách phép thử âm bắt buộc ở `docs/SECURITY_AND_GA_BLOCKERS.md`).
+archive line 1359 | 452 chars
+- Vấn đề: dòng 3 của ma trận là «điểm cuối nhận mã định danh từ thân yêu cầu». Kiểm kê ba đếm 39 route với 108 trường; 54 trường chưa từng đối chiếu với một phép thử. Không phải trường mã nào cũng chọn được bản ghi của người khác: có trường chỉ là khóa quyền, tên người dùng, mã đối chiếu hoặc mã của chính người gọi. Tiêu chí (2) nhận «lý do ghi rõ vì sao một nhánh không áp dụng», nhưng chưa ghi một trường như vậy có tính là không áp dụng hay không.
+archive line 1360 | 247 chars
+- Phương án A: mọi route, mọi trường, mỗi trường một phép thử âm. Phải viết fixture cho 6 route mới không thấy phép thử có sẵn; ước của vòng tự động là hơn mười lượt. Trong 21 dòng lượt của AD-05 tính tới đây có một lỗi lộ ra, đã sửa ở lượt 01:43.
+archive line 1361 | 292 chars
+- Phương án B (đề xuất): mọi route nhận mã từ thân đều được đọc; trường chọn được bản ghi trong scope thì phải có phép thử với mã của scope khác; trường không chọn bản ghi được xếp loại khi đọc handler và ghi lý do vào ma trận; báo cáo đóng M3 nêu số trường có phép thử và số trường có lý do.
+archive line 1362 | 210 chars
+- Phương án C (không đề xuất): đại diện theo lớp kiểm tra, mỗi lớp một phép thử, các route còn lại ghi «chưa quét» trong báo cáo đóng M3. Nhanh nhất, nhưng một route quên kiểm tra phạm vi sẽ không bị phát hiện.
+archive line 1363 | 119 chars
+- Vòng tự động làm ngay, không chờ: phương án B, ghi rõ đây là cách đọc của vòng tự động (quyết định ở lưu trữ phần B).
+archive line 1364 | 73 chars
+- Nếu chủ dự án xác nhận: giữ cách làm; báo cáo đóng M3 theo phương án B.
+archive line 1365 | 147 chars
+- Nếu chủ dự án bác và chọn A: các trường đã ghi lý do được làm phép thử sau; chọn C thì ghi «chưa quét» kèm danh sách route trong báo cáo đóng M3.
+archive line 1366 | 93 chars
+- Không thuộc đề xuất này: vòng tự động không tự đổi tiêu chí nghiệm thu và không tự đóng M3.
+##### SECTION 10 lines 293 to 328: head and last rows
+ledger line 293 | 27 chars
+## 10. Việc thuộc chủ dự án
+ledger line 295 | 187 chars
+Không tự làm; chỉ chuẩn bị tài liệu và phép thử để chủ dự án quyết. Khi cần quyền mới, ghi ở đây nội dung cần duyệt, bằng chứng hiện có, phương án đề xuất và việc có thể tiếp tục độc lập.
+ledger line 297 | 51 chars
+| Việc | Vì sao thuộc chủ dự án | AMC đã chuẩn bị |
+ledger line 298 | 13 chars
+|---|---|---|
+ledger line 299 | 252 chars
+| Cho phép tải và ghim một mô hình địa phương mạnh hơn để đánh giá năng lực AI trong lab | Tải trọng số ngoài phạm vi đã duyệt; chi phí phần cứng và điện | Đo của model trình diễn ở AD-01, AD-25; nghiên cứu vai mạnh hơn đã có trong `docs/evaluation/` |
+ledger line 300 | 217 chars
+| Đẩy `main` lên GitHub hoặc sao lưu từ xa | `AGENTS.md`: người bảo trì được ủy quyền mới cập nhật `main`; cần kiểm định lại fingerprint của đúng cây đó | Lịch sử tuyến tính trên `main`; bundle cục bộ sau mỗi commit |
+ledger line 301 | 116 chars
+| Chọn mô hình, phần cứng, ngân sách mô hình cho production | Chi tiêu và chất lượng đầu ra | Kết quả đo của AD-25 |
+ledger line 325 | 159 chars
+| Duyệt sáu đề xuất G-1 đến G-6 | Lời gọi, mục 1, 3, 5 của sổ và Master Instructions không do vòng tự động sửa | Nội dung cũ và mới từng chỗ ở lưu trữ phần G |
+ledger line 327 | 124 chars
+Dòng "Duyệt sáu đề xuất G-1 đến G-6" đã xong: chủ dự án duyệt cả sáu lúc 11:37 ngày 11/12/2026; các đề xuất đã được áp dụng.
+##### SECTION 11 lines 329 to 382: head and last rows
+ledger line 329 | 24 chars
+## 11. Rủi ro và blocker
+ledger line 331 | 77 chars
+Rủi ro: điều chưa xảy ra nhưng có thể làm hỏng kết quả hoặc làm chậm tiến độ.
+ledger line 333 | 52 chars
+| Rủi ro | Ảnh hưởng | Chủ quyết định | Trạng thái |
+ledger line 334 | 17 chars
+|---|---|---|---|
+ledger line 335 | 294 chars
+| Model trình diễn Qwen2.5-0.5B cho đầu ra chưa đủ chất lượng nghề nghiệp | Người nhận không dùng được tài liệu do WF-03 tạo; năng lực AI không thể nâng chỉ bằng hướng dẫn | Chủ dự án (chọn model, chi phí) | Mở. Đo ở AD-25: 5/5 bản trả về đầu phải sửa; 0 chữ của mô hình lọt vào bản cho khách |
+ledger line 336 | 766 chars
+| Quan sát ở AD-01: `test_hypothesis` của Strategy lặp nguyên văn mục tiêu của kế hoạch, `research_question` lặp nguyên văn `primary_assignment` của Director, `rationale` cụt câu; `client_preview` (218 ký tự) gồm tiêu đề, phạm vi và số liệu sản phẩm, các trường của mô hình không xuất hiện trong đó (riêng `positioning` trùng đúng tên sản phẩm nên không phân biệt được bằng chữ) | Tài liệu đến tay người nhận có thể không chứa phần việc của mô hình | Vòng tự động (AD-02 kiểm các khóa còn lại của `document.content`); chủ dự án (chọn model) | Mở. Đo lại ở AD-25, năm lần chạy, 19:10 đến 19:14 ngày 11/12/2026: `test_hypothesis` lặp mục tiêu 5/5; `research_question` lặp `primary_assignment` của Director 5/5; cả sáu trường do mô hình viết khác đề xuất tất định 5/5 |
+ledger line 337 | 588 chars
+| Quan sát ở AD-02 (12:19): lần chạy thứ ba của model trình diễn để lại một lỗi chất lượng, `measurement.test_hypothesis` lặp nguyên văn `strategy.positioning`; 6 trong 17 câu bằng chứng của tài liệu chờ chuyên gia trả lời; `research_question` vẫn lặp câu của Director | Không có bi tập sửa và chuyên gia trả lời thì không ký, không QA, không chia sẻ được | Vòng tự động (các bước 1 và 2 của AD-02) | Đã xử lý trong phép thử: bi tập thay cả sáu trường do mô hình viết bằng đề xuất của Studio thì tài liệu qua review bằng chứng; hệ quả là bản giao cho khách không còn chữ nào của mô hình |
+ledger line 338 | 726 chars
+| Trang nhận của khách không có mục tiêu và thời hạn của kế hoạch đã duyệt (đo 12:44: chỉ có tên, phiên bản, hạn duyệt và nội dung bản cho khách) | Tiêu chí M1 «người nhận thấy đúng mục tiêu và thời hạn 14 ngày của v1» và «từ bản người nhận lần về v1» chưa đạt với sản phẩm cũ: kế hoạch do agency duyệt, bản chia sẻ chỉ mang nội dung bản cho khách, luật `private_context` cấm đưa mục tiêu và KPI vào bản chữ cho khách | Vòng tự động (thay đổi sản phẩm nhỏ trong AD-02; chủ dự án có thể bác) | Đã xử lý ở lượt 13:13: bản chia sẻ lưu khối «Kế hoạch đã duyệt» ở cột riêng `client_reviews.plan` (ngoài `preview` và digest), trang nhận hiển thị khối đó; `tests/browser_strategy_qa_share.py` và `tests/test_review_plan_context.py` |
+ledger line 379 | 461 chars
+| Server thật của lab đóng một số kết nối thay vì trả 500 khi một yêu cầu có thân gặp lỗi bất ngờ (6 trên 24 lần gửi, Windows) | Người dùng có thể thấy lỗi mạng thay vì thông báo lỗi; môi trường triển khai chưa đo | Vòng tự động (AD-53) | Mở từ lượt 00:46 ngày 12/12/2026; khi chốt M3 (lượt 01:00 ngày 13/12/2026) ghi chỗ chấp nhận kết nối bị ngắt của phép thử dòng 8 (`4c30f0e`) là ngoại lệ của tiêu chí (5): đóng AD-53 thì phép thử đó phải hết chỗ chấp nhận |
+ledger line 380 | 485 chars
+| Văn bản exception khi lỗi cơ sở dữ liệu mang tham số của câu lệnh, vì trước lượt 01:43 engine chưa đặt `hide_parameters` (`app/database.py`), và server ghi traceback vào nhật ký «theo mã» | Một lỗi cơ sở dữ liệu bất ngờ có thể đưa giá trị của dòng, kể cả bí mật lưu trong bảng, vào tệp nhật ký của server | Vòng tự động (AD-05) | Đóng ở lượt 01:43 ngày 12/12/2026: `hide_parameters=True` ở `app/database.py` (`8b83601`), phép thử `test_bound_values_stay_out_of_database_error_text` |
+ledger line 381 | 359 chars
+| Trên máy có đồng hồ thô (15,6 ms một bước) hai sự kiện duyệt liên tiếp có thể cùng thời điểm, và lịch sử duyệt sắp phần còn lại theo `id` ngẫu nhiên nên thứ tự có thể đảo | Người duyệt thấy trình tự sai trong lịch sử; bộ mặc định thỉnh thoảng đỏ vì phép thử thời điểm (đã gặp một lần ở lượt 01:19) | Vòng tự động (AD-54) | Mở từ lượt 01:19 ngày 12/12/2026 |

@@ -1,0 +1,40 @@
+lab rehearsal start 2026-12-17 14:09:04
+rehearsal AD-59h-rehearsal-1 start 14:09:04 tree 52416d8 uncommitted=12
+RESULT: APPROVED
+RESULT: APPROVED
+ M app/billing.py
+ M app/billing_balance.py
+ M app/billing_invoicing.py
+ M app/billing_models.py
+ M app/main.py
+ M migrations/apply.py
+ M migrations/billing_contract.py
+ M migrations/registry-runtime.lock.json
+ M tests/test_billing.py
+?? app/billing_payments.py
+?? migrations/billing/004_payments.sql
+?? tests/test_billing_payments.py
+sqlite targeted exit 0
+38 passed, 43 skipped in 37.43s
+lab up exit 0
+lab migrate exit 0
+> migrations/apply.py --publish-registry catalog/landing-seo-v6.json
+> migrations/apply.py --publish-registry catalog/video-storyboard-v1.json
+> migrations/apply.py --publish-registry catalog/video-storyboard-v2.json
+Migrations and releases are current.
+ M app/billing.py
+ M app/billing_balance.py
+ M app/billing_invoicing.py
+ M app/billing_models.py
+ M app/main.py
+ M migrations/apply.py
+ M migrations/billing_contract.py
+ M migrations/registry-runtime.lock.json
+ M tests/test_billing.py
+?? app/billing_payments.py
+?? migrations/billing/004_payments.sql
+?? tests/test_billing_payments.py
+lab arm: pytest exit=0
+81 passed in 134.96s (0:02:14)
+rehearsal AD-59h-rehearsal-1 end 14:12:33
+script exit 0 at 14:12:33

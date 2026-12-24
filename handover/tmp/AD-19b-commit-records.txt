@@ -1,0 +1,7 @@
+Record run 74: management review 9 and the first part of AD-19 (threat model document and its reading test)
+
+The ledger carries review 9 at the head of the run, written after six productive runs and one run without a result as the ledger fixed after review 8: value, the time of seven runs with the lock (278 minutes), recurring problems, what is too complex, neglected functions, tests that only prove a fixture, simplifications, the order after AD-56 (AD-58, AD-57, AD-60, AD-59) and the changes from this run. The counter of productive runs since review 8 is reset; the tenth review opens at the head of run 82.
+
+The ledger also records that at the head of the run the application reported the schedule paused (enabled 0) while the run was still activated, and that no run arrived between 15:21 and 21:05. Three gaps of the threat model that have no item are in the risk table (T-01 medium, T-07 and T-09 low). The question whether an item on the output quality of the AI roles should come before AD-58, AD-57, AD-60 and AD-59 is proposal G-10 in archive part G, awaiting the project owner: section 10 of the ledger is protected as a whole and the guard refused a new row there.
+
+Default suite on tree e001641: 1131 collected, 711 passed, 420 skipped, 43 subtests, 0 failed (489.54 s); the floor grows by one test that reads the document. Nothing under app/, migrations/ or catalog/ is changed by this commit; no model call; one model and one session, no independent review.

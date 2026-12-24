@@ -1,0 +1,57 @@
+1 MILESTONE
+   @1 … 10 ở lượt 02:40 ngày 14/12/2026, lần thứ 9 ở lượt 21:42 ngày 13/12/2026, lần thứ 8 ở lượt 09:19 ngày 13/12/2026 (lưu trữ phần A). `AD-36` đóng ở mức L2 ở lượt 00:11 ngày 12/12/2026 (gói XD-02 có số đo nền và giá). M3 · bảo mật bắt buộc đã chốt ở L3 trong lab lúc 01:00 ngày 13/12/2026 (báo cáo tám câu ở lưu trữ phần A; phần…
+   (count of «00:11»: 1)
+2 AGY-03 row
+| AGY-03 ở sandbox (AD-07, lượt 09:19): chữ ký là một bản ghi trong sandbox (người liên hệ của khách nêu số bản và digest), không phải chữ ký có giá trị pháp lý; một bản chỉ một người ký; chưa có thuế; tiền tệ nào cũng nhân 100; giao diện có từ lượt 09:45; hạng mục AD-07 đóng ở mức L3 trong lab, phần ngoài tín hiệu nghiệm thu của module cần hạng mục riêng | Khách hoặc nhân viên đọc bản ghi chữ ký của sandbox thành cam kết có hiệu lực | Vòng tự động; chủ dự án quyết ai có thẩm quyền ký phía agency, một SOW cần những trường nào, thuế và tiền tệ | Mở từ lượt 08:41 ngày 13/12/2026. AD-58 mở ở lượt 01:12 ngày 14/12/2026 cho phần ngoài tín hiệu nghiệm thu: biểu giá dịch vụ, báo giá, đơn hàng thành SOW trước; hợp đồng và phụ lục sau; hóa đơn, thuế, chữ ký số chờ chủ dự án |
+3 SAA-05 row
+| SAA-05 ở sandbox (AD-08, lượt 10:32): cổng cấp việc là một đơn vị của module, chưa nối vào đường điều phối thật; đổi gói chỉ có hiệu lực từ kỳ kế tiếp và không tính tiền theo tỷ lệ vì không có PSP; hủy giữ quyền tới hết kỳ hiện tại; gói chỉ mang một hạn mức (số lần cấp việc mỗi kỳ) và không có giá; giao diện có từ lượt 11:07; hạng mục AD-08 đóng ở mức L3 trong lab, phần ngoài tín hiệu nghiệm thu của module cần hạng mục riêng | Người đọc «cấp việc» của sandbox thành cổng thật của đường điều phối, hoặc đọc hạn mức của sandbox thành giá gói | Vòng tự động; chủ dự án quyết đổi gói có hiệu lực khi nào, đường điều phối nào phải qua cổng và tenant chưa có thuê bao hiểu thế nào, hạn mức và giá của các gói thật | Mở từ lượt 10:02 ngày 13/12/2026 |
+4 SAN TEST references
+   @1 …a); không phép thử nào khác đổi trạng thái. Lý do ghi ở trường 11 của phiếu AD-57 ở mục 8. Trước đó, lượt 05:04 ngày 14/12/2026 trên cây sạch `7ec5e98` (mã phầ…
+   @2 …a); không phép thử nào khác đổi trạng thái. Lý do ghi ở trường 11 của phiếu AD-57 ở mục 8. Trước đó, lượt 04:25 ngày 14/12/2026 trên cây sạch `424b4f4` (hoàn t…
+   (count of «phiếu AD-57 ở mục 8»: 2)
+   @1 …a); không phép thử nào khác đổi trạng thái. Lý do ghi ở trường 11 của phiếu AD-58 ở mục 8. Trước đó, lượt 03:26 ngày 14/12/2026 trên cây `b6b84ef` (sửa lọc `se…
+   @2 …i`; không phép thử nào khác đổi trạng thái. Lý do ghi ở trường 11 của phiếu AD-58 ở mục 8. Trước đó, lượt 03:06 ngày 14/12/2026 trên cây `46a3240` (trang phần …
+   @3 …a); không phép thử nào khác đổi trạng thái. Lý do ghi ở trường 11 của phiếu AD-58 ở mục 8. Trước đó, lượt 01:58 ngày 14/12/2026 trên cây `4b4d231` (thêm tệp ph…
+   @4 …a); không phép thử nào khác đổi trạng thái. Lý do ghi ở trường 11 của phiếu AD-58 ở mục 8. Trước đó, lượt 00:36 ngày 14/12/2026 trên cây `00baf8e` (đóng AD-56:…
+   (count of «phiếu AD-58 ở mục 8»: 4)
+   @1 …a); không phép thử nào khác đổi trạng thái. Lý do ghi ở trường 11 của phiếu AD-60 ở mục 8. Trước đó, lượt 17:17 ngày 14/12/2026 trên cây `ecc2f15` (mã phần bốn…
+   @2 …a); không phép thử nào khác đổi trạng thái. Lý do ghi ở trường 11 của phiếu AD-60 ở mục 8. Trước đó, lượt 16:14 ngày 14/12/2026 trên cây `2d4fb97` (mã phần ba …
+   @3 …a); không phép thử nào khác đổi trạng thái. Lý do ghi ở trường 11 của phiếu AD-60 ở mục 8. Trước đó, lượt 15:16 ngày 14/12/2026 trên cây `08940d2` (mã phần hai…
+   @4 …a); không phép thử nào khác đổi trạng thái. Lý do ghi ở trường 11 của phiếu AD-60 ở mục 8. Trước đó, lượt 13:42 ngày 14/12/2026 trên cây `7f27941` (mã phần một…
+   @5 …a); không phép thử nào khác đổi trạng thái. Lý do ghi ở trường 11 của phiếu AD-60 ở mục 8. Trước đó, lượt 09:50 ngày 14/12/2026 trên cây `9f537d1` (theo đúng l…
+   (count of «phiếu AD-60 ở mục 8»: 5)
+5 M3 block
+   @1 …a AD-53. Phần còn thiếu có hạng mục: trường hợp tenant tạm ngưng của dòng 6 chờ AD-52; dòng 5 có phép thử từ lượt 79 ngày 14/12/2026 (AD-56 đóng ở mức L3 trong lab). Báo cáo tám câu ở lưu trữ phần A. Việc còn lại: AD-55 (chạy lại bộ mặc định có nhánh PostgreSQL đầy đủ trên cây sau M3), AD-14 đến AD-18 (AD-19 đóng ở mức L3 trong lab ở lượt 22:09 ngày 13/12/2026). Từ lúc chốt, AD-55, AD-06, AD-07, AD-08 và AD-09 đã đó…
+   (count of «Việc còn lại: AD-55»: 1)
+6 VIEC KE tail
+   …rồi AD-59 theo review 8 lần thứ 11; đề xuất G-10 chờ chủ dự án; `AD-61` xếp sau nhóm đó trừ khi chủ dự án đổi. |
+7 AD-60 row part two
+   @1 …thử, 5/5 đột biến, `7f27941`); lượt 94: mã phần hai (bản thảo `influence_drafts`, `influence_draft_revisions`, `influence_scope_checks`, kiểm «giữ đúng phạm vi» bằng quy tắc, dấu «đã kiểm», migration v3, 4 hàm phép thử, 4/6 đột biến, `08940d2`); lượt 95: mã phần ba (hồ sơ thỏa thuận `influence_agreements`, `influence_agreement_revisions`, `influence_agreement_approvals`, hợp đồng `drafted` → `sent_outside` → `signed`, migration v4, 4 hàm phép thử, …
+   (count of «4/6 đột biến»: 1)
+8 AD-52 row
+| AD-52 | 2 · Trạng thái tenant tạm ngưng: mọi thao tác bị từ chối, kèm phép thử fail closed. Yêu cầu 6 của danh sách phép thử âm bắt buộc giả định có trạng thái này, mà mã chưa có (mô hình `Tenant` chỉ có `id`, `name`, `mode`, `created_at`) | Ghi ở lượt 00:22 ngày 12/12/2026. Cần chủ dự án quyết: có thêm trạng thái này không, ai được đặt, thao tác nào bị từ chối. Phương án thay thế: ghi yêu cầu là «chưa áp dụng» cho tới khi có vận hành thuê | OPEN |
+9 SECTION 12 items row
+| Hạng mục của vòng tự động | 62 hạng mục (AD-00 đến AD-61): DONE 23, OPEN 35, IN_PROGRESS 1, BLOCKED 3 (AD-35, AD-49, AD-50; chờ chủ dự án) |
+10 RA 32 second block and the line after
+   line 277: **Rà 32 (lần thứ hai; ghi ở lượt 08:27 ngày 13/12/2026; chi tiết ở lưu trữ phần A).** Lộ trình giữ thứ tự đã có: ba module còn lại trong sandbox (AD-07 đến AD-09), rồi AD-56, rồi các giai đoạn sau. Khoảng cách tới mục tiêu, theo thứ tự trọng yếu: năng lực AI vẫn chờ quyết định XD-02 (không lượt gọi mô hình nào trong 31 lượt vừa qua); người dùng thật chưa có; nhu cầu thị trường vẫn chưa có bằng chứng nào, đề xuất G-8 chờ chủ dự án. Nhận xét về nhịp độ: 28 trong 31 lượt đi vào phép thử âm của M3; từ lượt 62 công việc đã quay về sản phẩm và giữ nhịp đó: mỗi module trong sandbox ít lượt, phần ngoài tín hiệu nghiệm thu lập hạng mục riêng ngay.
+   next line 278: 
+   previous line 276: 
+11 LICH
+| Lịch | Lời gọi vẫn trùng khít với bản sao (lần kiểm gần nhất 14/12/2026 lúc 18:51). Ứng dụng báo `enabled` 1, trạng thái `active` ở đầu lượt 97 và lượt 98 (lượt 98 mở lúc 18:51, 12 phút sau khi lượt 97 nhả khóa lúc 18:38:56), lượt thứ mười liên tiếp báo hoạt động trở lại. Chín mươi tám lượt định kỳ có khóa tính đến lượt này; trong đó chín mươi sáu lượt có tiến triển và hai lượt có khóa mà không ra kết quả kiểm chứng (lượt 13:13 ngày 13/12/2026 và lượt 18:51 ngày 14/12/2026); hai mươi bảy lượt không có khóa; review 8 gần nhất ở đầu lượt 09:50 ngày 14/12/2026 (lần thứ 11), lần thứ 12 mở ở đầu lượt 99 (mỗi lượt thất bại hoặc không có khóa dời thêm một lượt); lần rà 32 gần nhất ở đầu lượt 08:27 ngày 13/12/2026 (lần thứ hai), lần kế ở đầu lượt 99 (lượt 71 và lượt 98 thất bại dời thêm hai lượt; sửa ở lượt 98) |
+12 | Lượt đã lấy khóa, tính dồn | 98 | Không |
+12 | Trong đó có tiến triển | 96 | Không |
+12 | Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng | 2 | Không |
+12 | Lượt BUSY hoặc BLOCKED: không có khóa | 27 | Không |
+12 | Lượt có tiến triển từ review 8 gần nhất | 7 | Sau review quản trị lần thứ 11; review gần nhất ở đầu lượt 09:50 ngày 14/12/2026 |
+12 | Lượt có tiến triển từ lần rà 32 gần nhất | 31 | Chỉ sau một lần rà 32; review 8 không đổi số này |
+12 | Blocker | Không (mục 11) |
+12 | Giai đoạn | 3 · Sản phẩm marketing lõi (luồng Mộc; M1 đã chốt ở L3; M3 bảo mật bắt buộc đã chốt ở L3 trong lab lúc 01:00 ngày 13/12/2026; AD-55 đóng ở lượt 01:59 ngày 13/12/2026; AD-06 đóng ở mức L3 trong lab ở lượt 08:27 ngày 13/12/2026; AD-07 đóng ở mức L3 trong lab ở lượt 09:45 ngày 13/12/2026; AD-08 đóng ở mức L3 trong lab ở lượt 11:07 ngày 13/12/2026; AD-09 đóng ở mức L3 trong lab ở lượt 14:04 ngày 13/12/2026; giai đoạn bốn module đã kết thúc ở lượt 15:21 ngày 13/12/2026 (bộ có PostgreSQL đầy đủ chạy lại ở lượt 14:29 đến 15:20 trên cây `3f627c5`: 1123 đạt, 3 lỗi, 4 bỏ qua; báo cáo ở lưu trữ phần A); AD-19 đóng ở mức L3 trong lab ở lượt 22:09 ngày 13/12/2026; AD-56 (bộ nhận webhook đầu tiên trong sandbox) đóng ở mức L3 trong lab ở lượt 00:36 ngày 14/12/2026; AD-58 (biểu giá, báo giá, đơn hàng, hợp đồng và phụ lục trong sandbox của AGY-03) đóng ở mức L3 trong lab ở lượt 04:25 ngày 1
+12 | Giá trị đang tạo | Kiểm chứng được, trong lab, chuỗi truy nguồn và bàn giao của một tài liệu Strategy tới người nhận thử nghiệm, kiểm lại được bằng một câu lệnh; năng lực AI và giá trị cho doanh nghiệp ngoài lab chưa chứng minh. Tám dạng tấn công hoặc sự cố bắt buộc có bộ phép thử giữ chân trên mã hiện có, trừ phần còn thiếu của một dòng đã có hạng mục (trường hợp tenant tạm ngưng của dòng 6, AD-52) |
+13 SECTION 7 tally
+   62 {'DONE': 23, 'OPEN': 35, 'BLOCKED-OWNER': 3, 'IN_PROGRESS': 1}
+14 KETIEP tail
+   …0d2`); Lượt 95 (16:14): mã phần ba của AD-60 (hồ sơ thỏa thuận, lần duyệt của khách theo số bản và digest, hợp đồng đến `signed`, migration v4, 4 hàm phép thử, 6/6 đột biến, `2d4fb97`); Lượt 96 (17:17): mã phần bốn của AD-60 (việc của sự kiện, hạn mang múi giờ, «quá hạn» tính lúc đọc, migration v5, 4 hàm phép thử, 5/5 đột biến, `ecc2f15`); Lượt 97 (18:37): mã phần năm của AD-60 (đo lường với nguồn và ngày, đối soát bằng digest biên lai, tổng hợp tính lúc đọc, migration v6, 4 hàm phép thử, 4/4 đột biến, `26253da`) |
+15 CHECKPOINT head
+   **Checkpoint cho lượt kế (ghi lúc 21:27 ngày 14/12/2026).** Việc ưu tiên: lượt 99 lấy khóa bằng mã `AD-60` (đang IN_PROGRESS; mã phần một ở `7f27941`, phần hai ở `08940d2`, phần ba ở `2d4fb97`, phần bốn ở `ecc2f15`, phần năm ở `26253da`, `influence_versions=[1, 2, 3, 4, 5, 6]`) và MỞ BẰNG HAI LẦN REVIEW theo dòng «Lịch»: review 8 lần thứ 12 (mẫu `$W/tmp/r82.py`: review viết theo số của script, kiểm lại lưu trữ, sửa dòng lỗi thời của mục 0, kèm việc của hạng mục) và lần rà 32 lần thứ ba (rà toàn bộ lộ trình theo mục 9, cập nhật mục 9 nếu cần; mẫu `$W/tmp/r65.py`); đặt lại đúng bộ đếm sau mỗi lần review, chỉ sau lần review ấy. Thứ tự: (0) Bài học lượt 98: có khóa lúc 18:51 nhưng phiên đứng kho
+16 DANGLAM viec ke
+   …Việc kế: lượt 99 lấy khóa bằng mã `AD-60`, mở bằng review 8 lần thứ 12 và lần rà 32 lần thứ ba (dòng «Lịch»; lượt 98 có khóa mà không viết được review), rồi trang `#/influence`, tài liệu `docs/INFLUENCE-OPERATIONS.md` và đóng ở mức L3 trong lab. `AD-35` chờ chủ dự án (AD-49, cách đọc câu cổng) |

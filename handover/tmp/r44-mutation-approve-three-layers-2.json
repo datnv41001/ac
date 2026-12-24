@@ -1,0 +1,6 @@
+{
+ "file": "app/c3_clarification.py",
+ "after": "def commercial_rows(",
+ "old": "claim = s.get(m.KnowledgeRevision, claim_id)",
+ "new": "claim = s.db.get(m.KnowledgeRevision, claim_id)"
+}

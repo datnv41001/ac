@@ -1,0 +1,1 @@
+Lượt định kỳ AD-08b: trang thuê bao của SAA-05 cho nhân viên trong workspace (danh mục gói, thẻ thuê bao, đăng ký, đổi gói, hủy, cấp việc theo vai) với hành trình Chromium ở 1440 px, 820 px và 390 px, sáng và tối, bằng bàn phím; đối chiếu sáu tiêu chí của giai đoạn rồi đóng AD-08 ở mức L3 trong lab

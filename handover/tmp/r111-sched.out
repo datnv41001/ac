@@ -1,0 +1,3 @@
+3:Đây là nguồn trạng thái điều phối duy nhất của lịch chạy; đọc trọn mỗi lượt. Nó không thay các tài liệu chuẩn của dự án. Lịch sử, quyết định, ngu
+5:**Trạng thái lịch: ĐANG CHẠY.** Khi cần dừng mà không có công cụ tạm dừng lịch, dòng này được đổi thành `YÊU CẦU DỪNG` kèm lý do và thời điểm. Lượt 
+15:| Hạng mục đang làm | `AD-60` (IN_PROGRESS; phiếu 15 trường ở mục 8 lập trước khi viết mã ở lượt 11:12 ngày 14/12/2026): năm phần theo các bước của WF-15 — n

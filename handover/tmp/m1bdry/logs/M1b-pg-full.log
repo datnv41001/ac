@@ -1,0 +1,5 @@
+--- full suite with PostgreSQL arm 2026-12-11T16:01:00+0700 main@f81be09 (code of 00813faf) uncommitted=1
+...
+=== 944 passed, 3 failed, 2 skipped, 43 subtests passed in 2700.00s (0:45:00) ===
+pytest exit=1
+suite end 16:46:00

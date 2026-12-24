@@ -1,0 +1,8 @@
+release log lines: 16 | receipt chars: 3329 | receipt lines: 32
+release starts: '\n=== AD-60 mã phần một (nghiên cứu và danh sách chọn, migration v2, 7f27941)\nxác nhận lúc '
+receipt starts: '\n=== Lượt 92: mở AD-60 (MKT-14 ngoài tín hiệu nghiệm thu trong sandbox) bằng phiếu 15 trườ'
+release in receipt: True
+all === lines in receipt: 2
+   === Lượt 92: mở AD-60 (MKT-14 ngoài tín hiệu nghiệm thu trong sandbox) bằng phiếu 15 trường trước khi viết mã
+   === AD-60 mã phần một (nghiên cứu và danh sách chọn, migration v2, 7f27941)
+next heading after 92 at 1725 '=== AD-60 mã phần một (nghiên cứu và danh sách chọn, migration v2, 7f27941)\nxác nhận lúc 2026-12-14 13:43:53\ngit rev-par'

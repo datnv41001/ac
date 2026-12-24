@@ -1,0 +1,1 @@
+AD-59 run 117 page of part one: GET /plans returns the assumed price of each plan (price_minor, price_kind) for the section Hoa don of #/billing; no migration

@@ -1,0 +1,1 @@
+Add the rival-insertion tests of AD-58 for every except branch of a write path and fix what the red run showed: the first write of a quote joins the block that answers 409 when the same request key arrives twice, and SQLite gains the guard that keeps a closed quote as the PostgreSQL trigger does; a value of spaces alone is pinned as an invalid body

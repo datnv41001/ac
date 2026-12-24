@@ -1,0 +1,34 @@
+RECORDS agent, run 121 (AD-59g) — final report. Last rehearsal = r121-rehearse-finished-17.log (item-commit shape, finished mode). No further edits or rehearsals made after your stop.
+[Saved by the main session from the agent's final message delivered with the task notification on 2026-12-16 at 08:27 (the agent was parked at the main session's request; its usage block of the notification: subagent_tokens 64611254, tool_uses 245, duration 4759326 ms).]
+
+(1) THE 16 TOOLS (all in $W/tmp; line counts from wc -l)
+- r121.py — 676 — closing script; done. Last real run (attempt 17): dry run "problems 0", write "written", "r121: ledger lines 18, archive lines 5, lesson lines 1, problems 0", "sheet growth measured from the ledger of e10d011: field 10 +561, field 11 +401 characters (caps 700 and 500)".
+- r121_a.sh — 70 — done; real run under the lock, rehearsal ran fully (fingerprint APPROVED, copy, real targeted SQLite tests "9 passed, 9 skipped in 7.27s").
+- r121_commit.sh — 51 — done; both shapes; rehearsal: ruff "All checks passed!", fp check APPROVED, item commit made, subject check passed.
+- r121_mutate.sh — 36 — done as written but NEVER EXECUTED (real-mode only; the rehearsal stands on the placeholder mutation log).
+- r121_lab.sh — 32 — done as written, NEVER EXECUTED (real-mode only; the lab log is a placeholder rewritten to 18 passed).
+- r121_default.sh — 28 — done as written, NEVER EXECUTED (default-suite log is a placeholder; numbers rewritten with measured deltas 1275/778/497/43).
+- r121_c.sh — 94 — done; dry path and WRITE=1 path both ran green through the records commit (guard: "counters [121, 119, 2, 27, 6, 22] | items 62 | DONE 25"; token scan "clean").
+- r121_item_message.py — 76 — done; ran green ("1 item files (+175/-0), 4 new functions, SQLite 9/9, fingerprint abed244c30bd no. 220 unchanged").
+- r121_messages.py — 119 — done; ran green ("records subject: 481 chars | body 2692 chars").
+- r121_title.py — 35 — written, compiles, NEVER RAN (title step is post-release; not simulated).
+- r121_labels.py — 21 — copied from r120_labels.py (docstring updated), NEVER RAN (runs after the release).
+- r121_evidence.py — 182 — written, compiles, NEVER RAN (post-release step; the rehearse script reaches it only after all seeds pass).
+- r121_spotcheck.py — 303 — done for the unseeded path (attempt 17: "RESULT: spot check 41 ok, 0 red"); seed 5 has one bug (below); seeds 6–8 coded but not reached.
+- r121_rehearse.sh — 119 — done; runs setup, A, COMMIT, restamp, placeholder rewrite, dry, write, simulated release, spotcheck, seeds, labels, evidence.
+- r121_rehearse_setup.py — 232 — done; commit shape uses the REAL tests-agent file from $W/tmp/r121-clone and byte-copies the REAL pre-lock SQLite arm (AD-59g-mut-sqlite-2.log).
+- r121_restamp.py — 42 — done; ran green ("re-stamped 10 logs … fictitious lock at 07:37:04").
+
+(2) REMAINING RED OF THE LAST REHEARSAL (exactly one defect)
+- Seed 5 crash — r121_spotcheck.py line 114 — "AttributeError: 'NoneType' object has no attribute 'group'". Cause: seed 5's lambda returns the tuple swapped: the mutated ARCHIVE lands in the led slot. Intended fix (NOT applied): seed 5 becomes (led, arc.replace(MUTCOUNT, …, 1)).
+
+(3) CHANGES IN THE LAST THREE ATTEMPTS
+- Attempt 15 prep: r121.py — FACTS gained "fixes_numbers" (r118_before, r119_before, r117_cp, r78_before, close_twice, stage4, desc_twice, lock78, lab_repair, kt_repair, decisions_before) and FACTS default gained "floor_dpass"/"floor_dskip".
+- Attempt 16 prep: r121_spotcheck.py — the new-function extraction matches "def (test_\w+)" on the "+"-stripped diff lines.
+- Attempt 17 prep: r121.py — removed a doubled "+tests" in the targeted-tests measure row; r121_spotcheck.py — six check fixes (anchors and wordings of «Lượt trước», «Sàn test», «Kiểm thử», the sheet, the targeted-measure prefix, facts-vs-ledger ints).
+
+(4) SPOT-CHECK SEEDS (8; each asserts plantability first): 1 counter (121→122) RED; 2 item hash RED; 3 doubled "Chưa làm: phần ba." RED; 4 floor head's collected count +1 RED; 5 journey row's killed count CRASHES (tuple bug); 6 journey row removed from part B NOT REACHED; 7 "220 fingerprint trong tệp khóa"→221 NOT REACHED; 8 "Trước đó, " marker removed NOT REACHED.
+
+(5) WHAT THE CLOSING READS: logs with prefix AD-59g (lock copy, run 120's release log AD-59f-release.log, model before/after, automation, fpcheck-head, fp-check-committed, sqlite-1 (first line "tree e10d011+tests uncommitted=1 | AD-59 part two tests, targeted tests on SQLite, AMC_TEST_PG unset, started …"), lab-1, mut-lab-N, the pre-lock SQLite mutation logs under $W/tmp/r121-w0/logs/AD-59g-mut-sqlite-*.log, default-1); the files r121-item-files.txt, r121-item-tests.txt, r121-journey.txt (6 cells, day cell = lock day, placeholders replaced), r121-journey-field10.txt, r121-ledger-w.txt and the three agent-meta files.
+
+(6) NOT DONE: no running-mode rehearsal; no full no-item-commit rehearsal; seeds 6–8 never seen red; labels/evidence/title never ran; r121_mutate.sh, r121_lab.sh, r121_default.sh never executed.

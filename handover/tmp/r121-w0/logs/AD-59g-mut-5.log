@@ -1,0 +1,40 @@
+tree 9e40027 | probe_mutate.py test_a_credit_row_carries_the_shape_of_its_kind_and_a_grant_expires_after_now {"name": "add_credit", "old": "\"Một dòng tín dụng mang đúng hình dạng của loại của nó\"", "new": "\"Một dòng tín dụng không khớp loại của nó\""} | started 09:09:41
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_____________________________ test_probe[sqlite] ______________________________
+<string>:2: in test_probe
+    ???
+..\tmp\probe_mutate.py:93: in _probe
+    _test(**values)
+tests\test_billing_balance.py:444: in test_a_credit_row_carries_the_shape_of_its_kind_and_a_grant_expires_after_now
+    refused(api.post(path + "/credits", headers=owner["headers"], json=grant_body | {"invoice_id": "x"}), 422, "hình dạng")
+tests\test_billing_balance.py:80: in refused
+    assert word in response.json()["detail"].lower(), response.json()["detail"]
+E   AssertionError: Một dòng tín dụng không khớp loại của nó
+E   assert 'hình dạng' in 'một dòng tín dụng không khớp loại của nó'
+E    +  where 'một dòng tín dụng không khớp loại của nó' = <built-in method lower of str object at 0x000001C087ED69D0>()
+E    +    where <built-in method lower of str object at 0x000001C087ED69D0> = 'Một dòng tín dụng không khớp loại của nó'.lower
+____________________________ test_probe[postgres] _____________________________
+<string>:2: in test_probe
+    ???
+..\tmp\probe_mutate.py:93: in _probe
+    _test(**values)
+tests\test_billing_balance.py:444: in test_a_credit_row_carries_the_shape_of_its_kind_and_a_grant_expires_after_now
+    refused(api.post(path + "/credits", headers=owner["headers"], json=grant_body | {"invoice_id": "x"}), 422, "hình dạng")
+tests\test_billing_balance.py:80: in refused
+    assert word in response.json()["detail"].lower(), response.json()["detail"]
+E   AssertionError: Một dòng tín dụng không khớp loại của nó
+E   assert 'hình dạng' in 'một dòng tín dụng không khớp loại của nó'
+E    +  where 'một dòng tín dụng không khớp loại của nó' = <built-in method lower of str object at 0x000001C08808D2C0>()
+E    +    where <built-in method lower of str object at 0x000001C08808D2C0> = 'Một dòng tín dụng không khớp loại của nó'.lower
+============================== warnings summary ===============================
+..\..\..\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:915
+  C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:915: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; agency_fixtures
+    self.import_plugin(import_spec, consider_entry_points=True)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED ::test_probe[sqlite] - AssertionError: Một dòng tín dụng không khớp lo...
+FAILED ::test_probe[postgres] - AssertionError: Một dòng tín dụng không khớp ...
+2 failed, 1 warning in 6.75s
+pytest exit=1

@@ -1,0 +1,1 @@
+Lượt 32 · AD-05: phép thử cho dòng 3 của ma trận — snapshot của scope khác nằm trong thân yêu cầu không được ủy quyền tri thức ở đây (API 404 ở cả hai chiều và trong cùng tenant khác nhãn hiệu; cùng 404 dù digest sai; đối chứng đạt) — đạt trên SQLite và PostgreSQL lab, đỏ ở đột biến; mục 12 của sổ được cập nhật

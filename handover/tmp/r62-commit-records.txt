@@ -1,0 +1,6 @@
+Record run 62: the full PostgreSQL suite on the tree after M3 (AD-55 closed; ledger, archive)
+
+- 1090 passed, 3 failed, 4 skipped, 43 subtests in 2817.01 s on tree d70af2d; the three failures are the known tests of AD-44, there is no new failure.
+- New section-0 row «Bộ đầy đủ có PostgreSQL»; the rows «Kiểm thử», «Sàn test» and two rows of section 11 carry the new measurement; AD-55 is marked DONE and its sheet is moved to archive part E.
+- One of the four skipped tests is named by a targeted run with -rs; three are not named because the full run used -q without -rs.
+- No code change and no model call; the SQLite suite was not re-run (floor on tree 41a79b9: 694 passed).

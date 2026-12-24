@@ -1,0 +1,105 @@
+=== setup (finished) ===
+agent placeholder r118-records-agent-meta.json (copy of r116-records-agent-meta.json)
+lock of this run: item=AD-59 started 2026-12-16T02:37:39 (release of run 117 at 01:42:39: gap 55 minutes)
+default-suite log: complete, 1257/769/488/43, mtime lock + 39 minutes (finished mode)
+placeholder lab/mutate logs and per-mutant logs+traces written; sqlite-1.log, ruff.log, fp checks, write, guard, docshape, dry logs come from the REAL rehearsal steps
+backup/HEAD.txt: 3e48298557f2222547c965d58f6ccd87c84abbc0
+r118-w ready under C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r118-w
+=== part A (rehearsal) ===
+A start 03:01:18
+REHEARSAL: no lock taken, no model measure, no automation check
+RESULT: APPROVED
+ M tests/test_billing_invoicing.py
+sqlite targeted exit 0
+SKIPPED [1] tests\test_billing_invoicing.py:590: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_invoicing.py:594: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+12 passed, 15 skipped in 10.18s
+pytest exit=0
+A end 03:01:33
+=== mutation driver smoke run on the clone (no lab env: mutant 3 killed on SQLite, race/lost-issue controls skip) ===
+smoke exit 1 (1 expected: the lab-only controls skip without the lab)
+mutation 3 (add_tax_rate, the two refusals of a unique violation are swapped on SQLite): KILLED | pytest exit 1 | test_probe[sqlite] red
+control replay (test_the_tax_rate_request_key_replays_without_a_second_write, no change at all): SURVIVED | pytest exit 1 | test_probe[sqlite] stayed green
+control race (test_a_write_that_lost_the_race_is_refused_and_the_loser_records_nothing, no change at all): SKIPPED | pytest exit 0 | 
+control lost-issue (test_a_database_failure_of_another_kind_is_not_a_refusal_on_an_issue, no change at all): SKIPPED | pytest exit 0 | 
+RESULT: 1 of 1 mutations killed
+=== part LAB (rehearsal: the real fingerprint check on the clone) ===
+LAB start 03:01:46
+RESULT: APPROVED
+REHEARSAL END (no lab arm, no mutation driver; placeholders stand in /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r118-w/logs)
+LAB end 03:01:47
+=== part COMMIT (rehearsal) ===
+All checks passed!
+ tests/test_billing_invoicing.py | 130 ++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 130 insertions(+)
+ca719db 2026-12-16 03:01:48 +0700 AD-59 part one tests: a lost race and a failure of another kind on the three writing routes (lab only)
+3e48298 2026-12-16 01:42:33 +0700 AD-59 run 117 records: page of part one at 802bb3b (Hoa don on #/billing with assumed prices, tax rates and invoices
+COMMIT end 03:01:48
+tool in workspace identical: run_close.py
+tool in workspace identical: run_docs_lib.py
+tool in workspace identical: r118.py
+tool in workspace identical: r118_messages.py
+tool in workspace identical: r118_mutate.py
+tree ca719db uncommitted=0 | default suite (SQLite), AMC_TEST_PG unset, started 02:37:30 on 2026-12-16
+=== dry run of r118.py (finished) ===
+dry run exit 0
+r118: ledger lines 18, archive lines 5, lesson lines 1, problems 0
+dry run complete
+reading lines: 148 | doubled words in new rows: ['| Việc kế | Theo thứ tự bảng mục 7: `AD-07` đó: …thủ `32daaa7`, trang `#/quotes` `46a3240`, và từ lượt 03:26 ngà…']
+=== part C (rehearsal: real write on the clone, no backup, no release) ===
+REHEARSAL: the model after-measure is NOT taken (its tool lists Docker containers; off limits in the records rehearsal); the placeholder of the setup stands
+closing-facts written
+r118: ledger lines 18, archive lines 5, lesson lines 1, problems 0
+written
+record documents with 0 unterminated rows: 3
+protected ledger sections identical to HEAD: 6
+sections changed: ['## 0. Trạng thái hiện tại', '## 7. Hạng mục', '## 8. Phiếu hạng mục đang làm', '## 12. Bảng điều khiển và chi phí']
+archive numstat: 0 removed, 5 added
+token and secret scan of the diff: clean
+counters [118, 116, 2, 27, 3, 19] | items 62 | DONE 25
+records subject: 516 chars | body 2369 chars | head ca719db | message at C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r118-w\tmp\r118-commit-msg-records.txt
+8a32265 2026-12-16 03:01:55 +0700 AD-59 run 118 records: mutations of the except branches measured (10 of 10 killed) and the accep
+ca719db 2026-12-16 03:01:48 +0700 AD-59 part one tests: a lost race and a failure of another kind on the three writing routes (lab
+3e48298 2026-12-16 01:42:33 +0700 AD-59 run 117 records: page of part one at 802bb3b (Hoa don on #/billing with assumed prices, ta
+REHEARSAL END (no backup, no release)
+C end 03:01:55
+=== release simulated (backup/HEAD updated, fictitious lock removed, fictitious release log) ===
+=== spot check (finished) ===
+ok  «Lịch»: runs 117 and 118, totals in words, next review 123, next rà 32 at 131
+ok  «Lượt trước» names this run with its times, item commit, the ten mutations and the fixed journey
+ok  «Hạng mục đang làm»: AD-59 IN_PROGRESS, part one complete (code, page, tests, mutations), next run 119 opens part two
+ok  «Việc kế»: the plan of run 119 (fields 8, 9, 11 before code, migration 003_balance.sql, fingerprint, lab arm, then its page), the opening sentence unchanged (eight decisions, no sheet amendment of this run named)
+ok  «Fingerprint runtime» is UNTOUCHED (still the head run 117 wrote: e63a9293b3a9, 219 in the lock file)
+ok  «Sàn test»: NEW floor head on the item commit with the higher skips and their reason, the old head kept behind «Trước đó»
+ok  «Kiểm thử» starts with the new floor head naming the item commit and the lab-only reason
+ok  section 7: AD-59 still IN_PROGRESS with part one complete (code, page, tests, mutations)
+ok  sheet: field 5 names the item commit, no new fingerprint claimed, field 10 the race and the fixed journey, field 11 the four lab-only functions with the skip reason, field 15 the part-two handoff
+ok  the skip clause of field 11 stands once in the ledger (seed 5 doubles it)
+ok  repairs of the read of run 118: «bốn đường ghi» gone (3 rows of the previous ledger held it), field 15 names 3 POST routes counted here again, 10 four-cell risk rows after the blocker row flagged, 504 wrapped lines read
+ok  checkpoint: written at 03:01 on 16/12/2026, priority of run 119 (fields 8, 9, 11 before code, 003_balance.sql to [1, 2, 3]), each standing clause once
+ok  section 9: the M3 sentence repaired earlier stays
+ok  the repairs of run 117 stay repaired: «Chưa có người chấm.» once, «không tự tạo lịch mới» once, the risk row still open
+ok  items 62: {'BLOCKED-OWNER': 3, 'DONE': 25, 'IN_PROGRESS': 1, 'OPEN': 33}
+ok  journal: the row of run 118 on top (6 cells), the row of run 117 under it
+ok  ONE decision row for the fixed journey on top of part B (6 cells, decided 15/12/2026, item commit inside)
+ok  fingerprint table untouched: 219 (run 117) still on top
+ok  measurements of this run: the targeted tests, the ten mutations with their verdicts, the default suite (run 117's rows stay)
+ok  last lesson 166. M
+ok  default log: tree ca719db uncommitted=0, exit 0, 769 passed, 488 skipped, 43 subtests
+ok  targeted logs: SQLite 12 passed 15 skipped, lab 27 passed, both on tree 3e48298+tests uncommitted=1
+ok  mutation log: 10 mutants all KILLED, 3 controls SURVIVED, RESULT line, tree unchanged, exit 0
+ok  runtime lock file untouched: 219 fingerprints, newest still run 117's e63a9293b3a9
+ok  ruff and migrate logs: ruff clean, no migrate log of this run exists
+ok  lock copy and release log: item AD-59, own token masked, run-end
+ok  facts file agrees with the ledger: counters, item commit, floor or running state
+note token scan absent (post-release step; the guard already checked the token of the lock against the changed files)
+ok  model calls before and after: 0
+RESULT: spot check 37 ok, 0 red
+=== labels and evidence (post-release tools on the simulated release) ===
+DAY=2026-12-16
+STARTED=02:37
+AT=03:01
+RELEASE=03:01:55
+evidence of run 118: 47 files incl. summary-lines-118.txt; tools hashed: 43; evidence files hashed: 50; dry logs: 1 (1 ran through, 0 stopped); hold 1456 s
+skipped: ['skip backup-118.log (AD-59d-backup.log absent)', 'skip commit-message-item-118.txt (r118-commit-msg-item.txt absent)', 'skip release-title-118.txt (r118-release-title.txt absent)', 'skip release-text-118.txt (r118-release-text.txt absent)']
+rehearsal (finished) end 03:01:56

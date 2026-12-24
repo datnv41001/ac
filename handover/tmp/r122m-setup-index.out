@@ -1,0 +1,69 @@
+8:`--suite-running` mode; the rehearse script rewrites their tree lines with the real hashes and the lab numbers from the real
+20:  --lab-recheck <SHEET7>    rewrite the lab placeholder's tree line and its passed count from the real SQLite log
+21:  --default-tree <CODE7>    rewrite the default placeholder's tree line with the item commit
+22:  --restamp                 re-stamp the REAL logs of the rehearsal in the order of the lock phase
+23:Usage: r122_rehearse_setup.py <W> <clone> [--suite-running | --lab-recheck H | --default-tree H | --restamp]"""
+34:W, CLONE = Path(sys.argv[1]), Path(sys.argv[2])
+35:REST = sys.argv[3:]
+36:RUNNING = "--suite-running" in REST
+38:WS = W / "tmp" / "r122-w"
+39:PREV = "52416d8"
+40:LB = "AD-59h"
+43:COLL = PASS + SKIP
+46:def git(*args):
+50:def sha(path):
+54:def sec(t):
+59:if "--restamp" in REST:
+64:    if A + LAST > time.time():
+65:        A = time.time() - LAST - 5
+73:            os.utime(path, (A + offset, A + offset))
+76:    print(f"re-stamped {len(moved)} logs of the rehearsal workspace: append at {time.strftime('%H:%M:%S', time.localtime(A))}, "
+77:          f"default suite last at {time.strftime('%H:%M:%S', time.localtime(A + LAST))}")
+80:if "--lab-recheck" in REST:
+81:    SHEET7 = REST[REST.index("--lab-recheck") + 1]
+96:if "--default-tree" in REST:
+97:    CODE7 = REST[REST.index("--default-tree") + 1]
+113:RV = SRC.parent / "evidence" / "AD-60" / "review14-facts.json"  # the real file of the workspace W, read by the repairs block
+119:TOOLS = ["run_close.py", "run_docs_lib.py"] + sorted(p.name for p in SRC.iterdir() if p.is_file() and re.match(r"^r122[a-z0-9_]*\.(py|sh)$", p.name))
+139:RELEASE = found.group(1)
+141:# 4. the fictitious logs of this run (the lock starts after run 121 released at RELEASE and within the six-hour window)
+142:TODAY = datetime.now().strftime("%Y-%m-%d")
+143:NOW = datetime.now()
+144:LOCK_S = max(sec(RELEASE) + 3 * 60, min(sec(NOW.strftime("%H:%M:%S")) - 120, sec(RELEASE) + 55 * 60))
+146:    LOCK_S = sec(RELEASE) + 8 * 60
+147:LOCK_AT = f"{LOCK_S // 3600:02d}:{LOCK_S % 3600 // 60:02d}:{LOCK_S % 60:02d}"
+148:gap = (LOCK_S - sec(RELEASE)) // 60
+150:TOKEN = hashlib.sha256(b"r122 rehearsal: fictitious lock token, not a token of any run").hexdigest()[:32]
+151:(WS / "logs" / f"{LB}-lock.txt").write_text(f"item=AD-59\nstarted={TODAY}T{LOCK_AT}\ntoken=<masked {len(TOKEN)} chars>\n", encoding="utf-8", newline="\n")
+152:(WS / "logs" / f"{LB}-run-begin.out").write_text(f"run lock: item=AD-59\nstarted={TODAY}T{LOCK_AT}\ntoken={TOKEN}\n", encoding="utf-8", newline="\n")
+153:(WS / "lab" / "RUN.lock").write_text(f"run lock: item=AD-59 started={TODAY}T{LOCK_AT} age=0 minutes\ntoken={TOKEN}\n", encoding="utf-8", newline="\n")
+174:# 5. the placeholder lab log (the numbers are rewritten by --lab-recheck from the real SQLite run on the clone; the tree
+177:    f"tree 0000000+part3 uncommitted=12 | AD-59 part three, targeted tests on the lab branch (env sourced, AMC_TEST_PG=1), started {LOCK_AT[:5]}:40 on {TODAY}\n"
+186:DEFLOG = WS / "logs" / f"{LB}-default-1.log"
+189:        f"tree 000000000000 uncommitted=0 | default suite (SQLite), AMC_TEST_PG unset, started {LOCK_AT[:5]}:30 on {TODAY}\n"
+199:        f"tree 000000000000 uncommitted=0 | default suite (SQLite), AMC_TEST_PG unset, started {LOCK_AT[:5]}:30 on {TODAY}\n"
+202:        f"(rehearsal placeholder log, --suite-running mode: the real suite appends its own output and its final exit line)\n", encoding="utf-8", newline="\n")
+205:    stamp = base + sec(LOCK_AT) + minutes * 60
+206:    os.utime(WS / "logs" / name, (stamp, stamp))
+223:REHSRC = SRC / "r122-w0" / "logs"
+235:PH = WS / "tmp" / "r122-placehold"
+238:ITEMFILES = [line.strip() for line in (SRC / "r122-item-files.txt").read_text(encoding="utf-8").splitlines() if line.strip()]
+240:NEW = {"migrations/billing/004_payments.sql", "app/billing_payments.py", "tests/test_billing_payments.py"}
+241:PATCHED = {"migrations/billing_contract.py": lambda t: t.replace('return list(conn.scalars(text("SELECT version FROM amc_acl.billing_versions ORDER BY version"))) == [1, 2, 3]',
+264:NEW_MIGRATION = """-- PLACEHOLDER of the records rehearsal (r122): the shape of migrations/billing/004_payments.sql, never applied here.
+305:NEW_GATEWAY = '''"""PLACEHOLDER of the records rehearsal (r122): the shape of app/billing_payments.py — the Gateway interface, the ONE
+345:GATEWAY = AssumedGateway()
+347:REFUSALS = {
+432:NEW_TESTS = '''"""PLACEHOLDER of the records rehearsal (r122): the shape of tests/test_billing_payments.py — pure tests of the assumed
+442:def test_the_assumed_gateway_answers_from_the_request_alone():
+448:def test_another_key_carries_another_reference():
+454:def test_the_reference_names_the_assumed_gateway():
+459:def test_the_seed_is_a_hash_of_tenant_invoice_and_key():
+466:def test_the_answer_is_a_frozen_dataclass():
+477:def test_the_gateway_protocol_names_charge():
+481:def test_the_module_defines_one_gateway_constant():
+485:def test_refusals_map_the_markers_to_vietnamese_texts():
+491:def test_the_gateway_module_imports_nothing_that_opens_a_connection():
+497:def test_the_module_defines_exactly_the_eight_routes():
+520:out.append(f"lock of this run: item=AD-59 started {TODAY}T{LOCK_AT} (release of run 121 at {RELEASE}: gap {gap} minutes)")
+521:out.append("default-suite log: " + (f"complete, {COLL}/{PASS}/{SKIP}/{SUB}, mtime lock + 39 minutes (finished mode)" if not RUNNING else "started only (--suite-running mode)"))

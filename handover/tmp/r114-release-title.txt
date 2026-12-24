@@ -1,0 +1,1 @@
+AD-60 closed at L3 in lab in run 114 (documents at e432c6a; on the measurements of run 113: full PostgreSQL suite 1229 passed, 3 failed with 0 new, 6 skipped; lab journeys 49 passed, 4 skipped, 3 failed; no test rerun, no model call); 25 of 62 items DONE, none in progress; run 115 opens with review 8 no. 14, then AD-59

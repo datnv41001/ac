@@ -1,0 +1,1 @@
+{"file": "app/business_knowledge.py", "after": "def resolved(", "old": "record = s.get(m.KnowledgeRevision, rid)", "new": "record = s.db.get(m.KnowledgeRevision, rid)"}

@@ -1,0 +1,10 @@
+=== setup (finished) ===
+agent usage: r119-agent-meta.json (the real file of the reader agent, status completed)
+agent usage: r119-code-agent-meta.json and r119-records-agent-meta.json are ABSENT on purpose (the closing script names them in words)
+lock of this run: item=AD-59 started 2026-12-16T03:43:32 (release of run 118 at 03:13:16: gap 30 minutes)
+default-suite log: complete, 1269/775/494/43, mtime lock + 39 minutes (finished mode)
+placeholder lab/model/automation logs written; sqlite-1.log, ruff.log, fp checks, sheet-write, write, guard, docshape, dupecheck, dry logs come from the REAL rehearsal steps
+r119-w ready under C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r119-w
+=== part A (rehearsal: the REAL fingerprint check at the head) ===
+NOT IN /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r119-clone: tests/test_billing_balance.py
+PART A FAILED

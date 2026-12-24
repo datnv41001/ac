@@ -1,0 +1,8 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+___ test_owner_reads_the_note_of_a_refund_decision_through_the_page[sqlite] ___
+tests\browser_billing.py:1377: in test_owner_reads_the_note_of_a_refund_decision_through_the_page
+    second_pay = payment(open_again["due_minor"], "Đợt thanh toán sau hoàn của sandbox")
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'due_minor'
+1 failed in 8.35s

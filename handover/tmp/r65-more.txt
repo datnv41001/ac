@@ -1,0 +1,20 @@
+[section 7 AD-07] | AD-07 | 3 · AGY-03 Commercial (sandbox) | Đổi giá/phạm vi SOW buộc signoff đúng revision | OPEN |
+[section 7 AD-08] | AD-08 | 3 · SAA-05 Subscription & Billing (sandbox, không PSP) | Đổi gói, hủy; đối chiếu entitlement theo kỳ trước khi cấp việc | OPEN |
+[section 7 AD-09] | AD-09 | 3 · MKT-14 PR & Influence (sandbox) | Duyệt quyền hình ảnh, claim, phát ngôn KOL trước khi bàn giao | OPEN |
+[section 7 AD-57] | AD-57 | 3 · SAA-09, phần ngoài tín hiệu nghiệm thu: help center, feature flag, cấu hình model, connector, giá nội bộ (sandbox) | Mỗi phần có phiếu và phép thử riêng khi bắt đầu; phạm vi thương mại và vận hành do chủ dự án quyết. Mở ở lượt 63 khi lập phiếu AD-06: tín hiệu nghiệm thu của SAA-09 ở danh mục công việc chỉ gom chuỗi sự cố, mà đặc tả V1 liệt kê chín phần | OPEN |
+lessons: 145 lines, numbered rows 99
+[lesson line 41] 36. Trước khi tin một phép thử âm mới xanh, gắn tạm một cơ chế vi phạm rồi chạy lại: phép thử phải đỏ, và hoàn nguyên tạm thời đó trước khi đi tiếp (lượt 21: bộ xử lý 500 echo văn bản exception làm 6/6 biến thể của phép thử đó đỏ).
+[lesson line 43] 37. Mỗi đột biến cho phép đối chứng nên chạy riêng: gộp hai đột biến làm bốn biến thể đỏ vì tác dụng phụ của đột biến thứ hai (trường `tenant_id` trong mô hình làm yêu cầu tạo nhãn hiệu lỗi 500), che mất việc biến thể nào đỏ vì lý do gì.
+[lesson line 69] 56. Một phép thử có phần chỉ áp dụng cho PostgreSQL (chính sách theo dòng) thì đặt phần đó trong cùng hàm, sau một điều kiện theo kiểu cơ sở dữ liệu của fixture, thay vì thêm một biến thể riêng: số phép thử bỏ qua của bộ mặc định chỉ tăng một, và lý do ghi ở trường 11 của phiếu.
+[lesson line 111] 81. Một đối chứng phải được kiểm cả chiều dương trước khi dùng nó để chứng minh «không ghi gì»: ở lượt 46 lệnh tra `…/business-workspace/commands/<key>` trả 404 cả sau khi manifest đã được tạo, nên nó không thấy lệnh của route marketing; đối chứng đúng là chính khóa lệnh (thân của mình còn được chấp
+[lesson line 143] 98. Trong phép thử duyệt của repo này, dòng `from browser_c3_content_gate import client` không chỉ tránh cảnh báo nhập khẩu: nó làm fixture `api` nhận cơ sở dữ liệu tệp, mỗi yêu cầu một kết nối. Thiếu dòng đó, fixture `client` cùng tên của `tests/conftest.py` chia sẻ một kết nối SQLite cho mọi luồng
+routes: ['@router.get(""', '
+route-ish lines: ['from fastapi import APIRouter, Depends, HTTPException', 'router = APIRouter(prefix="/api/tenants/{tenant_id}/support/incidents", tags=["Support desk"])', '        brand = db.get(Brand, body.brand_id)', '        client = db.get(Client, client_id)', '@router.get("")', '@router.post("", status_code=201)', '@router.get("/{incident_id}")', '@router.post("/{incident_id}/owner")', '    owner = db.get(Membership, {"tenant_id": tenant_id, "user_id": body.owner_id})', '@router.post("/{incident_id}/acknowledge")', '@router.post("/{incident_id}/conditions", status_code=201)', '@router.post("/{incident_id}/conditions/{condition_id}/confirmation")', '@router.post("/{incident_id}/resolution")']
+migration files: ['001_incidents.sql']
+001_incidents.sql: CREATE TABLE 4, CREATE POLICY 7
+catalog/agent_roles.json: type list keys 37
+   n 37 first keys ['id', 'display_name', 'group', 'status', 'tools', 'approval_default']
+   status: Counter({'specification_only': 37})
+catalog/workflows.json: type list keys 24
+   n 24 first keys ['id', 'trigger', 'steps', 'approval_and_errors', 'status']
+   status: Counter({'specification_only': 24})

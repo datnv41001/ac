@@ -1,0 +1,8 @@
+{
+ "status": "completed",
+ "createdAt": "2026-12-17T12:44:10.543Z",
+ "completedAt": "2026-12-17T13:02:46.283Z",
+ "totalDurationMs": 1115696,
+ "totalTokens": 14674385,
+ "totalToolUseCount": 90
+}

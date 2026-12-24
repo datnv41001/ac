@@ -1,0 +1,8 @@
+section 7 rows 53 | header: | Mã | Giai đoạn · việc | Người nhận và tín hiệu xong | Trạng thái |
+| Kế tiếp | -> | Kế tiếp | M3: AD-05 (viết phép thử âm còn thiếu theo ma trận, mỗi dòng trên SQLite và PostgreSQL). Chờ chủ dự án: XD-02, AD-49, AD-50, AD-51 và AD-35 (hai brief, cách đọc câu cổng). Kế thừa: AD-39 đến AD-45 theo thứ tự ưu tiên ở mục 5 | … [238 chars]
+| Blocker | -> | Blocker | Không (mục 11) | … [28 chars]
+| Trạng thái lịch -> (none)
+**Checkpoint cho lượt kế -> **Checkpoint cho lượt kế (ghi lúc 00:22 ngày 12/12/2026).** Việc ưu tiên: `AD-05` theo dòng «Việc kế»; khóa lượt kế lấy bằng mã `AD-05`. Bắt đầu bằng: dòng «Việc kế», tài liệu `docs/AMC-SECURITY-NEGATIVE-TEST-MATRIX.md` (cột «Còn thiếu» và danh sách dòng thiếu … [1013 chars]
+last row of section 11: | Sáu trong tám dòng yêu cầu phép thử âm bắt buộc chưa được phủ (`docs/AMC-SECURITY-NEGATIVE-TEST-MATRIX.md`): dòng 5 (webhook) và dòng 8 (bí mật hoặc dữ liệu tenant khác trong phản hồi lỗi, vết, nhật
+section 11 header: | Rủi ro | Ảnh hưởng | Chủ quyết định | Trạng thái |
+heading 8: ## 8. Phiếu hạng mục đang làm | heading 9: ## 9. Milestone hiện tại và tiêu chí

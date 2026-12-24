@@ -1,0 +1,9 @@
+Close AD-36 at L2: the XD-02 package names the OpenAI models and carries the Gemini table
+
+Read by script from the two pages saved on 2026-12-11 (no new download):
+- OpenAI: the twelve prices belong to four text models (three price groups each, unlabelled on the page).
+- Gemini: the tables sit in a noscript text block; four models are quoted, some prices change on 2027-01-01.
+- Every number of the package from XD-02 on is checked against the evidence or quoted from the owner's draft.
+The level is L2 (technical check), not L3: nothing was integrated. The brief of AD-36 moves to archive
+part E with its result and the reviewer challenges. M3 (AD-04, AD-05) opens next while M2 waits for the owner.
+No code changed; no model call; the default suite is not re-run (floor unchanged on b10ce4e).

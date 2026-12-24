@@ -1,0 +1,1 @@
+note written: C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r122-lockless.json | 18 note(s) | 2026-12-16T14:47:04 BLOCKED AD-59 | 14:47 ngày 16/12/2026 `BLOCKED`: trạng thái dừng từ 14:27 vì ba lượt liên tiếp cùng lỗi môi trường, Docker Desktop vẫn chưa chạy nên không lấy khóa, không sửa sổ, không commit, chờ chủ dự án khắc phục và báo tiếp tục

@@ -1,0 +1,40 @@
+tree 9e40027 | probe_mutate.py test_the_preview_of_a_plan_change_calculates_and_writes_nothing {"name": "preview_change", "old": "\"Resource not found\"", "new": "\"Nowhere in sight\""} | started 09:08:25
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_____________________________ test_probe[sqlite] ______________________________
+<string>:2: in test_probe
+    ???
+..\tmp\probe_mutate.py:93: in _probe
+    _test(**values)
+tests\test_billing_balance.py:182: in test_the_preview_of_a_plan_change_calculates_and_writes_nothing
+    refused(api.post(preview_path, headers=owner["headers"], json={"plan_code": "nowhere", "version": started["version"]}), 404, "not found")
+tests\test_billing_balance.py:80: in refused
+    assert word in response.json()["detail"].lower(), response.json()["detail"]
+E   AssertionError: Nowhere in sight
+E   assert 'not found' in 'nowhere in sight'
+E    +  where 'nowhere in sight' = <built-in method lower of str object at 0x000002C788D05570>()
+E    +    where <built-in method lower of str object at 0x000002C788D05570> = 'Nowhere in sight'.lower
+____________________________ test_probe[postgres] _____________________________
+<string>:2: in test_probe
+    ???
+..\tmp\probe_mutate.py:93: in _probe
+    _test(**values)
+tests\test_billing_balance.py:182: in test_the_preview_of_a_plan_change_calculates_and_writes_nothing
+    refused(api.post(preview_path, headers=owner["headers"], json={"plan_code": "nowhere", "version": started["version"]}), 404, "not found")
+tests\test_billing_balance.py:80: in refused
+    assert word in response.json()["detail"].lower(), response.json()["detail"]
+E   AssertionError: Nowhere in sight
+E   assert 'not found' in 'nowhere in sight'
+E    +  where 'nowhere in sight' = <built-in method lower of str object at 0x000002C788CA99F0>()
+E    +    where <built-in method lower of str object at 0x000002C788CA99F0> = 'Nowhere in sight'.lower
+============================== warnings summary ===============================
+..\..\..\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:915
+  C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:915: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; agency_fixtures
+    self.import_plugin(import_spec, consider_entry_points=True)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED ::test_probe[sqlite] - AssertionError: Nowhere in sight
+FAILED ::test_probe[postgres] - AssertionError: Nowhere in sight
+2 failed, 1 warning in 17.30s
+pytest exit=1

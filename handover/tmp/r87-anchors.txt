@@ -1,0 +1,26 @@
+=== CHARTER LINES ===
+docs/PRODUCT_SPEC_V1.md -> [(37, '| Platform Super Admin | quản trị SaaS, thuê bao, biên lợi nhuận, bảo mật | Tenant, Billing, Incident, Support, Models, Feature Controls |'), (89, '| SAA-09 | Support/Admin | help center, ticket, SLA, incident, audit, feature flag, cấu hình model, connector, giá nội bộ |'), (253, '`/operator/tenants, /operator/plans, /operator/billing, /operator/providers, /operator/connectors, /operator/security, /operator/incidents, ')]
+docs/AMC-WORK-BREAKDOWN.md -> [(43, '| SAA-02 | Identity/Access | WF-22 | Thành phần | Thu hồi phiên đang dùng. Lần truy cập sau phải bị chặn. |'), (50, '| SAA-09 | Support/Admin | WF-10, WF-22 | Đặc tả | Báo sự cố → owner → SLA → xác nhận điều kiện khôi phục. |'), (88, '| AIO-10 | Security & Audit | WF-22 | Thành phần | Tách scope ở dữ liệu và audit. Nhật ký chỉ chứa thông tin được phép. |'), (89, '| AIO-11 | Scheduling & Incident | WF-22 | Thành phần | Kiểm lease, deadline và phục hồi khi một việc tổng hợp dừng giữa chừng. |')]
+docs/IMPLEMENTATION_STATUS.md -> [(5, '**Hỗ trợ và sự cố (SAA-09) · sandbox, vòng tự động nội bộ ngày 13/12/2026; mục `AD-06` đóng ở mức L3 trong lab.** Một sự cố được báo có owne')]
+docs/PR9-TRACEABILITY.md -> [(37, '| SAA-09 | Support/Admin | in_progress | [API](../app/support_desk.py) · [phép thử API](../tests/test_support_desk.py) · [hành trình Chromiu')]
+=== AD-06 BASELINE ===
+support_desk routes: 8
+support_desk tables: 3
+support_desk policies: 7
+existing help/ticket/flag routes: 0 | tables: 0
+=== LEDGER ANCHORS ===
+| AD-57 | -> [(189, '| AD-57 | 3 · SAA-09, phần ngoài tín hiệu nghiệm thu: help center, feature flag, cấu hình model, connector, giá nội bộ (sandbox) | Mỗi phần có phiếu v', ' AD-06: tín hiệu nghiệm thu của SAA-09 ở danh mục công việc chỉ gom chuỗi sự cố, mà đặc tả V1 liệt kê chín phần | OPEN |')]
+| Chờ chủ dự án | -> [(18, '| Chờ chủ dự án | Hai gói quyết định XD-01, XD-02 (mục 10); bốn đề xuất chờ duyệt ở lưu trữ phần G: G-7 (phiên giữ khóa bị gián đoạn rồi tiếp tục), G-', 'hấu tính thế nào; chữ ký số dùng nhà cung cấp nào (mục 11, dòng AGY-03; mục 10, dòng «Thanh toán: PSP, hóa đơn, thuế») |')]
+| Hạng mục đang làm | -> [(14, '| Hạng mục đang làm | Không còn hạng mục IN_PROGRESS: `AD-58` (phần ngoài tín hiệu nghiệm thu của AGY-03 trong sandbox: biểu giá, báo giá, đơn hàng lậ', ' bằng phiếu 15 trường ở mục 8 trước khi viết mã, theo dòng «Việc kế». `AD-35` chờ chủ dự án (AD-49, cách đọc câu cổng) |')]
+| Việc kế | -> [(15, '| Việc kế | Theo thứ tự bảng mục 7: `AD-07` đóng ở mức L3 trong lab ở lượt 09:45 ngày 13/12/2026 (phiếu ở lưu trữ phần E; phần ngoài tín hiệu nghiệm t', ' rồi AD-60, AD-59 theo review 8 lần thứ 10; đề xuất G-10 chờ chủ dự án; `AD-61` xếp sau nhóm đó trừ khi chủ dự án đổi. |')]
+| Hạng mục của vòng tự động | -> [(372, '| Hạng mục của vòng tự động | 62 hạng mục (AD-00 đến AD-61): DONE 22, OPEN 37, IN_PROGRESS 0, BLOCKED 3 (AD-35, AD-49, AD-50; chờ chủ dự án) |', ' động | 62 hạng mục (AD-00 đến AD-61): DONE 22, OPEN 37, IN_PROGRESS 0, BLOCKED 3 (AD-35, AD-49, AD-50; chờ chủ dự án) |')]
+| Kế tiếp | -> [(390, '| Kế tiếp | Sau M3, chốt lúc 01:00 ngày 13/12/2026: AD-06 đến AD-09 (bốn module trong sandbox), rồi AD-56 (bộ nhận webhook đầu tiên và phép thử dòng 5', 'ontracts`, hành trình Chromium 5/5, vá `quote_step()` v4, tài liệu AGY-03 và đóng AD-58 ở mức L3 trong lab (`424b4f4`) |')]
+## 9. Milestone hiện tại -> [(231, '## 9. Milestone hiện tại và tiêu chí', '## 9. Milestone hiện tại và tiêu chí')]
+=== ARCHIVE PART C TOP ===
+  A[594]: '## C. Nguồn nghiên cứu'
+  A[595]: ''
+  A[596]: 'Mỗi nghiên cứu ghi: ngày, chủ đề, nguồn, ngày truy cập hay phiên bản, độ tin cậy, điều rút ra, hạng mục áp dụng. Phân bi'
+  A[597]: ''
+  A[598]: '| Ngày | Chủ đề | Nguồn | Độ tin cậy | Điều rút ra | Áp dụng |'
+  A[599]: '|---|---|---|---|---|---|'
+  A[600]: '| 14/12/2026 | Chín phần của AGY-03 và các bước thương mại của workflow | `docs/PRODUCT_SPEC_V1.md` dòng 97, 38, 139, 15'

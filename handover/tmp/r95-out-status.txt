@@ -1,0 +1,11 @@
+STATUS=BLOCKED-OWNER
+FIRST120=| AD-35 | 4 · Chạy benchmark với model trình diễn trên bộ holdout có sẵn; phân tích giới hạn của model; so với baseline 
+
+STATUS=BLOCKED-OWNER
+FIRST120=| AD-49 | 5 · 10/25 brief WF-03 của bộ holdout `tests/evaluation/c3/holdout-v1.json` (hai nhóm người `service` và `inhou
+
+STATUS=BLOCKED-OWNER
+FIRST120=| AD-50 | 5 · Đề xuất từ AD-48: cổng nối yêu cầu máy chủ mô hình không dùng bộ nhớ đệm prompt (`cache_prompt: false`) ở 
+
+STATUS=IN_PROGRESS
+FIRST120=| AD-60 | 3 · MKT-14, phần ngoài tín hiệu nghiệm thu: nghiên cứu và chọn KOL, media list, thông cáo báo chí, thư liên hệ

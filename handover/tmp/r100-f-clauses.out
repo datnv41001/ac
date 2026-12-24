@@ -1,0 +1,67 @@
+1 # AMC · Lưu trữ phát triển tự động
+15 ## A. Nhật ký
+19 **Review quản trị sau tám lượt có tiến triển (lần thứ 12) · viết lúc 22:04 ngày 14/12/2026 ở đầu lượt 99 · do 
+32 **Review quản trị sau tám lượt có tiến triển (lần thứ 11) · viết lúc 09:50 ngày 14/12/2026 ở đầu lượt 90 · do 
+45 **Review quản trị sau tám lượt có tiến triển (lần thứ 10) · viết lúc 02:40 ngày 14/12/2026 ở đầu lượt 82 · do 
+58 **Review quản trị sau tám lượt có tiến triển (lần thứ 9) · viết lúc 21:42 ngày 13/12/2026 ở đầu lượt 74 · do c
+82 **Review quản trị sau tám lượt có tiến triển (lần thứ 8) · viết lúc 09:19 ngày 13/12/2026 ở đầu lượt 66 · do c
+106 **Review quản trị sau ba mươi hai lượt có tiến triển (rà 32, lần thứ hai) · viết lúc 08:27 ngày 13/12/2026 ở đ
+130 **Review quản trị sau tám lượt có tiến triển (lần thứ 7) · viết lúc 23:07 ngày 12/12/2026 ở đầu lượt AD-05 · d
+155 **Review quản trị sau tám lượt có tiến triển (lần thứ 6) · viết lúc 19:40 ngày 12/12/2026 ở đầu lượt AD-05 · d
+180 **Review quản trị sau tám lượt có tiến triển (lần thứ 5) · viết lúc 15:27 ngày 12/12/2026 ở đầu lượt AD-05 · d
+204 **Review quản trị sau tám lượt có tiến triển (lần thứ 4) · viết lúc 10:49 ngày 12/12/2026 ở đầu lượt AD-05 · d
+228 **Review quản trị sau ba mươi hai lượt có tiến triển (rà 32, lần thứ nhất) · viết lúc 10:24 ngày 12/12/2026 ở 
+252 **Review quản trị sau tám lượt có tiến triển (lần thứ 3) · viết lúc 01:43 ngày 12/12/2026 ở đầu lượt AD-05 · d
+277 **Review quản trị sau tám lượt có tiến triển (lần thứ hai) · viết lúc 23:42 ngày 11/12/2026 ở đầu lượt AD-36 ·
+302 **Review quản trị sau tám lượt có tiến triển · viết lúc 19:04 ngày 11/12/2026 ở đầu lượt AD-25 · do chính phiê
+509 ## B. Quyết định
+653 ## C. Nguồn nghiên cứu
+689 ## D. Số đo nền và fingerprint runtime
+845 ## E. Phiếu của hạng mục đã đóng
+847 ### AD-33 · Kiểm chứng cơ chế vận hành
+871 ### AD-01 · Lượt chạy mô hình địa phương đầu tiên
+899 ### AD-02 · QA, chia sẻ đúng tài liệu của lượt chạy
+929 ### AD-03 · Ghi bằng chứng truy nguồn vào tài liệu
+959 ### M1 · Chốt milestone M1: báo cáo tám câu hỏi, đối chiếu điều lệ, bộ PostgreSQL đầy đủ với lược đồ 27
+990 ### M1 · Chốt milestone M1 (lần hai): chạy lại bộ PostgreSQL đầy đủ, AD-44, báo cáo tám câu
+1018 ### AD-25 · Đo độ ổn định của WF-03 trên cùng một nội dung brief
+1046 ### AD-47 · `auto_lab.py run-status` không sập khi đầu ra PowerShell không phải ASCII
+1071 ### AD-34 · Kiểm kê tài sản đánh giá AI có sẵn và thiết kế AMC AI Capability Benchmark theo 21 tiêu chí
+1098 ### AD-46 · Thứ tự dữ kiện trong snapshot đã duyệt: theo thứ tự liệt kê hay theo mã hiệu revision
+1126 ### AD-48 · Mô hình ghim không tất định: cùng một đầu vào cho nhiều đầu ra
+1156 ### AD-36 · Gói XD-02 «model mạnh hơn và phần cứng» với số đo của AD-25 và AD-35
+1183 ### AD-04 · Đối chiếu tám phép thử âm bắt buộc với phép thử hiện có
+1211 ### M3 · Chốt milestone M3: báo cáo tám câu, đối chiếu điều lệ
+1237 ### AD-05 · Viết phép thử âm còn thiếu theo ma trận của AD-04, sửa lỗi lộ ra
+1266 ### AD-55 · Chạy lại bộ mặc định có nhánh PostgreSQL đầy đủ trên cây sau M3
+1293 ### AD-06 · SAA-09 Support/Admin trong sandbox: sự cố có owner, SLA và điều kiện khôi phục đã xác nhận
+1322 ### AD-07 · AGY-03 Commercial trong sandbox: SOW có các bản đánh số, ký đúng bản hiện tại
+1351 ### AD-08 · SAA-05 Subscription & Billing trong sandbox: thuê bao theo kỳ, đổi gói, hủy và cổng cấp việc
+1380 ### AD-09 · MKT-14 PR & Influence trong sandbox: brief truyền thông, duyệt quyền hình ảnh, claim và phát ngôn 
+1409 ### AD-19 · Threat model cho bốn module mới của giai đoạn 3: hỗ trợ sự cố, thương mại, thanh toán, PR & Influe
+1438 ### AD-56 · Bộ nhận webhook đầu tiên trong sandbox, cùng phép thử âm của dòng 5
+1467 ### AD-58 · AGY-03 ngoài tín hiệu nghiệm thu trong sandbox: biểu giá dịch vụ, báo giá, đơn hàng của khách thàn
+1496 ### AD-57 · SAA-09 ngoài tín hiệu nghiệm thu trong sandbox: trung tâm trợ giúp, phiếu hỗ trợ (ticket) nối sự c
+1526 ## F. Kiểm chứng lịch tự động
+1546 ## G. Đề xuất chờ chủ dự án duyệt
+1565 ### G-1 · Hạng mục nghiên cứu có phiếu được dành trọn lượt
+1584 ### G-2 · Ghi sổ trước, commit, rồi mới sao lưu
+1602 ### G-3 · Bộ đếm lượt độc lập
+1612 ### G-4 · Kiểm soát pass, fail, skip, xfail và kiểm thử giao diện theo AGENTS.md
+1626 ### G-5 · Hai mươi mốt tiêu chí đánh giá năng lực vai trò AI
+1632 ### G-6 · Mục tiêu cuối cùng
+1638 ### G-7 · Chính phiên giữ khóa bị gián đoạn rồi tiếp tục
+1646 ### G-8 · Một lượt nghiên cứu của AD-20 xen giữa các nhóm của AD-05
+1656 ### G-9 · Độ rộng của phép quét dòng 3 của ma trận phép thử âm
+26 head: 6. **Chức năng quan trọng đang bị bỏ.** (a) Năng lực AI: 0 l
+26 (f) …(f) Giao diện của năm phần của AD-60 chưa có. (g) Bộ PostgreSQL đầy đủ chưa chạy lại từ lượt 73 (14:29 đến 15:20 ngày 13/12/2026 trên cây `3f627c5`: 1123 đạt, 3 lỗi đã biết của AD-44, 4 bỏ qua), trong khi sau đó có bốn họ migration mới hoặc bổ sung (webhooks, quotes, support desk, PR & Influence): xếp chạy lại ở lượt đóng AD-60. (h) Ghi để chủ dự án hoặc lần rà 32 sau quyết, chưa sửa ở lượt này: AD-52 ghi `OPEN` trong khi cả hạng mục chờ chủ dự án quyết; AD-29 đòi «Xác minh ở GitHub main trước» trong khi sổ ghi chư
+36 head: 3. **Vấn đề lặp lại.** (a) Phép thử mới cần nhiều lần chạy v
+36 (f) …(f) Phép thử có điều kiện biên theo đồng hồ lại lộ ra một lần nữa (lượt 60: tuổi khóa âm một phút; lượt 79: thứ tự dưới đồng hồ thô): bộ mặc định của lượt này đỏ ở `tests/test_webhooks.py`, tệp lượt không chạm — dấu giờ nguyên ngoài cửa sổ một giây được nhận khi lần kiểm rơi sang giây kế tiếp; sửa gốc ở `9f537d1` kèm phép thăm dò ghim đồng hồ, chạy lại toàn bộ.
+39 head: 6. **Chức năng quan trọng đang bị bỏ.** Không đổi so với rev
+39 (f) …(f) Mới: cờ tính năng của AD-57 mới là cấu hình lưu theo tenant, chưa có mã sản phẩm nào đọc một cờ; ô chọn người phụ trách của trang chỉ lấy những người đã xuất hiện trong danh sách phiếu vì chưa có API danh sách thành viên.
+41 head: 8. **Đơn giản hóa.** (a) Giữ: mô tả một lần mỗi lượt ở bảng 
+41 (f) …(f) Mới từ lượt này: trước khi viết hành trình duyệt của một màn hình mới, lập bảng nút ↔ route ↔ vai được phép theo mã server, rồi vẽ trang và viết kỳ vọng theo bảng ấy; 5 lần lỗi của trang ở lượt này là những chỗ bảng ấy đã bắt.
+49 head: 3. **Vấn đề lặp lại.** (a) Phép thử mới cần nhiều lần chạy v
+49 (f) …(f) Cũng mới: một nhận định của phiên làm việc rút lại ngay trong lượt (xem bài học của lượt này).
+52 head: 6. **Chức năng quan trọng đang bị bỏ.** Không đổi so với rev
+52 (f) …(f) Ba dòng lỗi thời của mục 0 do tác tử đọc sổ tìm ra trong lượt này: dòng «Milestone» còn dừng ở review lần thứ 8, dòng «Lab» thiếu hai dòng migration đã cài (bộ nhận webhook, báo giá), dòng «Chờ chủ dự án» thiếu đề xuất G-10; ba dòng sửa trong commit sổ của lượt này, số của lab đọc bằng lệnh từ các bảng phiên bản (6 dòng, mỗi dòng ở mức 1).

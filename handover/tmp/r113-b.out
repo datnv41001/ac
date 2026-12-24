@@ -1,0 +1,17 @@
+B start 15:15:56
+final dry run complete with zero problems, not provisional, facts from HEAD: True | pg ended: 15:02 | lab journeys ended: 15:10
+preview read after the final dry run: True | reading lines: 149
+reader's report names the wrapped lines of the ledger (520): True
+PRE-WRITE OK: True | lock age minutes at this check: 77
+r113: ledger lines 24, archive lines 2, lesson lines 1, problems 0
+written
+record documents with 0 unterminated rows: 3
+sections changed: ['## 0. Trạng thái hiện tại', '## 7. Hạng mục', '## 8. Phiếu hạng mục đang làm', '## 11. Rủi ro và blocker', '## 12. Bảng điều khiển và chi phí']
+archive numstat: 0 removed, 2 added
+token and secret scan of the diff: clean
+counters [113, 111, 2, 27, 6, 14] | items 62 | DONE 24
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r113_messages.py", line 28, in <module>
+    assert len(F["pg"]["new"]) == P["pg_new"] and P["pg_passed"] + P["pg_failed"] + P["pg_skipped"] == P["collected"], P
+                                  ~^^^^^^^^^^
+KeyError: 'pg_new'

@@ -1,0 +1,15 @@
+MUTATE start 16:31:22
+mutate lab exit 0 (log /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/logs/AD-61b-mut-lab-1.log)
+mutation 1: sow_pointer without its author clause ... KILLED | pytest exit 1 | the move of the pointer to an existing revision written by another actor is accepted
+mutation 2: influence_item_step without its author clause ... KILLED | pytest exit 1 | the move of the pointer to an existing revision written by another actor is accepted
+mutation 3: support_incident_transition without the overwrite of acknowledged_at ... KILLED | pytest exit 1 | the caller keeps the acknowledgement time it set
+mutation 4: support_incident_transition without the overwrite of resolved_at ... KILLED | pytest exit 1 | the caller keeps the resolution time it set
+mutation 5: sow_pointer without the guard of the pointer step ... KILLED | pytest exit 1 | a jump to a revision that does not exist is accepted
+mutation 6: influence_item_step without the guard of the pointer step ... KILLED | pytest exit 1 | a jump to a revision that does not exist is accepted
+control commercial: GREEN | pytest exit 0
+control influence: GREEN | pytest exit 0
+control support: GREEN | pytest exit 0
+scratch copies left under amc_test_r131%: 0
+tree before the mutations: [] | after: []
+RESULT: 6 of 6 mutations killed; controls that stayed green: 3 of 3
+MUTATE end 16:33:03

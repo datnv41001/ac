@@ -1,0 +1,32 @@
+FP start 14:52:35
+ M app/billing.py
+ M app/billing_balance.py
+ M app/billing_invoicing.py
+ M app/billing_models.py
+ M app/main.py
+ M migrations/apply.py
+ M migrations/billing_contract.py
+ M tests/test_billing.py
+?? app/billing_payments.py
+?? migrations/billing/004_payments.sql
+?? tests/test_billing_payments.py
+RESULT: APPROVABLE
+RESULT: APPROVED
+Record this fingerprint, the commit and the reason in the development ledger.
+RESULT: APPROVED
+sqlite targeted exit 0
+SKIPPED [1] tests\test_billing_payments.py:795: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+38 passed, 43 skipped in 43.28s
+pytest exit=0
+lab migrate exit 0
+> migrations/apply.py --publish-registry catalog/video-storyboard-v1.json
+> migrations/apply.py --publish-registry catalog/video-storyboard-v2.json
+Migrations and releases are current.
+read at 14:53:52 on 2026-12-17 | one SELECT on amc_acl.billing_versions (lab, env sourced; no DSN printed)
+billing_versions [1, 2, 3, 4]
+lab targeted exit 0
+........................................................................ [ 88%]
+.........                                                                [100%]
+81 passed in 111.96s (0:01:51)
+pytest exit=0
+FP end 14:55:49

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r115.py", line 340, in <module>
+    assert ACTIVE and (ACTIVE.group(2), ACTIVE.group(3), ACTIVE.group(7)) == (str(values[0] - 1), str(values[0]), words(values[0])), ACTIVE and ACTIVE.groups()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('active', '113', '114', '22:20', '423', '15:16:41', 'hai mươi sáu')

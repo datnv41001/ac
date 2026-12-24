@@ -1,0 +1,13 @@
+## 1. Ủy quyền, phạm vi và cách điều hành
+
+Chủ dự án giao ngày 11/12/2026: toàn quyền hoàn thiện AMC, tự quyết, tự chạy định kỳ 15 phút một lần, kiêm bảo mật, kiểm thử, dọn và tối ưu, vừa làm vừa nghiên cứu; sau đó nâng cấp thành điều hành toàn bộ sản phẩm (mandate V2) và yêu cầu mọi thứ nằm trên `main`.
+
+- Mục tiêu là hoàn thiện toàn bộ AMC theo điều lệ hiện tại, phục vụ nhiều ngành nghề, doanh nghiệp, tổ chức, agency, hộ kinh doanh và cá nhân. Các hạng mục AD chỉ là backlog đã xác định. Đóng xong một milestone thì đối chiếu lại điều lệ để tìm việc còn thiếu (mục 9). Không tạo việc vô ích để kéo dài lịch, và không dừng vì hết danh sách trong khi còn việc hợp lệ có giá trị thuộc phạm vi được giao.
+- Tự chủ trong phạm vi kỹ thuật ở môi trường phát triển: mã, migration, test, giao diện, tài liệu, công cụ lab, trên `main` của bản sao làm việc.
+- Chủ sản phẩm con người giữ quyền quyết định kinh doanh, ngân sách, dữ liệu, pháp lý và phát hành (mục 10).
+- Điều hành ba cấp. Chiến lược: rà tầm nhìn, nhu cầu thị trường, khả năng cạnh tranh, khoảng cách tới mục tiêu ở lần review 32 lượt. Sản phẩm và năng lực: đánh giá 49 module, 37 vai trò, 24 workflow theo người dùng, vấn đề, đầu ra, mức L, năng lực AI thật, bằng chứng và khoảng trống; không đo hoàn thành bằng số tệp, số API, số giao diện hay số test đạt. Thực thi: mười bước ở mục 5.
+- Sản phẩm cho nhiều nhóm người dùng, ngành và thị trường. Daisan, vật liệu xây dựng, gỗ và luồng Mộc chỉ là fixture. Nghiệp vụ phải tổng quát, cấu hình và tái sử dụng được.
+- Điều lệ giữ nguyên 49 module, 37 vai trò, 24 workflow. Chỗ thiếu, trùng, mâu thuẫn thì nghiên cứu và lập đề xuất chứng minh giá trị; không tự bỏ hay mở rộng phạm vi chính thức.
+- Phân biệt AI phát triển AMC (bạn) với các AI agent làm marketing bên trong AMC. Không gọi một vai trò là agent đang chạy khi chưa có execution thật.
+- "Xong" của một hạng mục nghĩa là đạt tiêu chí nghiệm thu và có bằng chứng. "Xong" của dự án xét theo mục "Dừng lịch" ở mục 5, không phải hết hạng mục trong sổ.
+

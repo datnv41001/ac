@@ -1,0 +1,12 @@
+LINE 454 [[373/1] | MKT-14 ở sandb] found=True: /2026; mã phần năm, đo lường với nguồn và ngày, đối soát bằng digest biên lai, tổng hợp tính lúc đọc, ở `26253da` từ lượt 18:37 ngày 14/12/2026; giao diện phần một đến phần năm của trang `#/influence` ở `152d649`, `1843293`, `68762f4`, `e7c2ee0` và `0a26104` (trang đọc cả năm phần đã có mã); quyết định của khách gắn với digest của nội dung, gửi lại một quyết định không ghi gì, quyết định ở lưu trữ phần B) | Người đọc «đã bàn giao» của brief thành
+LINE 430 [| Bộ mặc định chỉ thu th] found=True: r_strategy_model_return.py` chưa có trong `ci.yml`. CI GitHub chưa chạy trên commit nào của vòng tự động vì chưa push | Hành trình trình duyệt hỏng mà bộ mặc định vẫn xanh; chỉ phát hiện khi có người chạy đích danh | Vòng tự động (AD-38); chủ dự án (push để CI chạy) 
+LINE 456 [| Quy tắc hai giờ của kh] found=True: ự án xác nhận thu hồi | Mở từ lượt 13:13 ngày 13/12/2026. Lặp lại ở lượt 98 (AD-60, khóa từ 18:51 ngày 14/12/2026, 156 phút khi chốt): phiên đứng trong lúc chờ tác tử chỉ đọc đọc sổ ở nền; từ lượt 99 đọc sổ trong phiên chính theo từng phần, hoặc đóng lượt ngay khi kh
+LINE 343 [- AD-34: bảng 21 tiêu ch] found=True: - AD-34: bảng 21 tiêu chí; mỗi tiêu chí ghi dụng cụ đo đã có trong repo hoặc "chưa có"; nêu bộ holdout và công cụ nào dùng lại; đề xuất phần phải xây. Repo đã có bộ holdout 50 brief, rubric pilot và sổ năng lực; kiểm kê trước khi tạo mới. Đạt ở lượt định kỳ 19:58 ngày 11/12/2026, mức L3 trong lab: `docs/AMC-AI-CAPABILITY-BENCHMARK-DESIGN.m
+LINE 233 [| AD-49 | 5 · 10/25 brie] found=True: | AD-49 | 5 · 10/25 brief WF-03 của bộ holdout `tests/evaluation/c3/holdout-v1.json` (hai nhóm người `service` và `inhouse`) không vào được quy trình: 
+LINE 438 [| 10/25 brief WF-03 của ] found=True: | 10/25 brief WF-03 của bộ holdout không vào được quy trình vì đơn giá dùng đơn vị bán «service»; benchmark chỉ có số của 8/10 brief chọn, 
+HOLDOUT type dict keys ['version', 'synthetic', 'cases']
+HOLDOUT items 50 | sample keys ['audience', 'brand', 'channel', 'company', 'cta', 'evaluation_notes', 'facts', 'gaps']
+HOLDOUT WF-03 briefs 25
+df777db: | Lượt có tiến triển từ lần rà 32 gần nhất | 7 | Chỉ sau một lần rà 32; review 8 không đổi số này |
+76d8a81: | Lượt có tiến triển từ lần rà 32 gần nhất | 8 | Chỉ sau một lần rà 32; review 8 không đổi số này |
+e7340ee: | Lượt có tiến triển từ lần rà 32 gần nhất | 9 | Chỉ sau một lần rà 32; review 8 không đổi số này |

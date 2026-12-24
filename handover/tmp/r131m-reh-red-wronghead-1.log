@@ -1,0 +1,6 @@
+=== 16:12:43 case red-wronghead attempt 1
+texts of the main session (both shapes in one file): REAL copy of r131-texts.json (sha256[:16] c2d27af429f10157)
+fictitious run lock: item=AD-61 started 2026-12-18T16:10:48 (release of run 130 at 11:20:34: gap 290 minutes); token fictitious
+=== 16:12:49 part C dry (real)
+REHEARSAL HEAD IS NEITHER THE ITEM COMMIT NOR 88b5a33
+RED OK: part C refused the wrong head (exit 1)

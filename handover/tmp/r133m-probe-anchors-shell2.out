@@ -1,0 +1,11 @@
+===== r133m_lock.sh: 6 lines to look at
+10: # HEAD0=88b5a33, FLOOR=b850d68 and a docstring about a review): run 133 = part two of AD-61, tests only, NO review at the head:
+11: # an item commit of ONE existing test file (tests/test_support_desk.py gains two test functions), copied byte for byte from
+12: # the scratch clone of the main session (tmp/r133-clone, commit named in the freeze marker tmp/r133-doc-ready.txt); no file
+19: T="$W/tmp"; L="$W/logs"; LB=AD-61d; HEAD0=cef150e; FLOOR=45abeb3
+32: # everything outside docs/ must still equal the tree of the floor (measured on 45abeb3; since then only documents changed —
+33: # verified by command at the head of run 133: `git diff --name-only 45abeb3 cef150e` lists docs only)
+===== r133m_marker.sh: 0 lines to look at
+===== r133m_release.sh: 0 lines to look at
+===== r133m_wait.sh: 1 lines to look at
+3: # the mutations on scratch copies, the default suite). The step writes an exit file when it ends (argument 2; its content is

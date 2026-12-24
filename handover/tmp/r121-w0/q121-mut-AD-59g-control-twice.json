@@ -1,0 +1,1 @@
+{"test": "tests/test_billing_balance.py::test_two_arrivals_with_one_request_key_collide_in_the_record", "fixtures": {"test_billing_balance": ["clock", "lab"]}, "plugins": ["agency_fixtures", "conftest"], "arguments": [], "target": {"module": "app.billing_balance", "name": "preview_change", "old": "\"written\": False", "new": "\"written\": False"}}

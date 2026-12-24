@@ -1,0 +1,45 @@
+{
+  "agentId": "agent_0ff29e43-bb52-4174-94f5-d208303c80d7",
+  "childSessionId": "sess_subagent_agent_0ff29e43-bb52-4174-94f5-d208303c80d7",
+  "createdAt": "2026-12-15T16:27:18.929Z",
+  "cwd": "C:\\App Flutter",
+  "description": "Read AMC ledger run 116",
+  "metadataFile": "C:\\Users\\PC\\.zcode\\cli\\agents\\sess_75dbaddb-edee-4e0e-99f3-390fddebf949\\agent_0ff29e43-bb52-4174-94f5-d208303c80d7\\metadata.json",
+  "outputFile": "C:\\Users\\PC\\.zcode\\cli\\agents\\sess_75dbaddb-edee-4e0e-99f3-390fddebf949\\agent_0ff29e43-bb52-4174-94f5-d208303c80d7\\output.txt",
+  "parentSessionId": "sess_75dbaddb-edee-4e0e-99f3-390fddebf949",
+  "parentToolUseId": "call_3a36ab77a90946468f9f397a",
+  "profileId": "Explore",
+  "profileSnapshot": {
+    "name": "Explore",
+    "description": "Read-only search agent for broad fan-out searches — when answering means sweeping many files, directories, or naming conventions and you only need the conclusion, not the file dumps. It reads excerpts rather than whole files, so it locates code; it doesn't review or audit it. Specify search breadth: \"medium\" for moderate exploration, \"very thorough\" for multiple locations and naming conventions.",
+    "color": "cyan",
+    "injectAgentsMd": false,
+    "source": "built-in",
+    "systemPrompt": "",
+    "tools": [
+      "Bash",
+      "Glob",
+      "Grep",
+      "Read",
+      "WebFetch",
+      "WebSearch",
+      "TodoWrite"
+    ]
+  },
+  "prompt": "Follow the instructions in this file exactly: C:/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r116-reader-prompt.txt — read it first with the Read tool, then do what it says. Your final message is the four-section report it asks for (plain text, under 900 words). Read-only: do not write or modify any file.",
+  "status": "completed",
+  "taskOutputFile": "C:\\Users\\PC\\.zcode\\cli\\agents\\sess_75dbaddb-edee-4e0e-99f3-390fddebf949\\agent_0ff29e43-bb52-4174-94f5-d208303c80d7\\task.output",
+  "updatedAt": "2026-12-15T16:43:00.418Z",
+  "workspaceRoot": "C:\\App Flutter",
+  "completedAt": "2026-12-15T16:43:00.418Z",
+  "totalDurationMs": 941258,
+  "totalTokens": 438131,
+  "totalToolUseCount": 10,
+  "usage": {
+    "inputTokens": 371080,
+    "outputTokens": 67051,
+    "totalTokens": 438131,
+    "cacheReadTokens": 231936,
+    "cacheWriteTokens": 0
+  }
+}

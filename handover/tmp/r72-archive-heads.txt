@@ -1,0 +1,41 @@
+15: ## A. Nhật ký
+394: ## B. Quyết định
+490: ## C. Nguồn nghiên cứu
+514: ## D. Số đo nền và fingerprint runtime
+629: ## E. Phiếu của hạng mục đã đóng
+631: ### AD-33 · Kiểm chứng cơ chế vận hành
+655: ### AD-01 · Lượt chạy mô hình địa phương đầu tiên
+683: ### AD-02 · QA, chia sẻ đúng tài liệu của lượt chạy
+713: ### AD-03 · Ghi bằng chứng truy nguồn vào tài liệu
+802: ### AD-25 · Đo độ ổn định của WF-03 trên cùng một nội dung b
+830: ### AD-47 · `auto_lab.py run-status` không sập khi đầu ra Po
+855: ### AD-34 · Kiểm kê tài sản đánh giá AI có sẵn và thiết kế A
+882: ### AD-46 · Thứ tự dữ kiện trong snapshot đã duyệt: theo thứ
+910: ### AD-48 · Mô hình ghim không tất định: cùng một đầu vào ch
+940: ### AD-36 · Gói XD-02 «model mạnh hơn và phần cứng» với số đ
+967: ### AD-04 · Đối chiếu tám phép thử âm bắt buộc với phép thử 
+1021: ### AD-05 · Viết phép thử âm còn thiếu theo ma trận của AD-0
+1050: ### AD-55 · Chạy lại bộ mặc định có nhánh PostgreSQL đầy đủ 
+1077: ### AD-06 · SAA-09 Support/Admin trong sandbox: sự cố có own
+1106: ### AD-07 · AGY-03 Commercial trong sandbox: SOW có các bản 
+1135: ### AD-08 · SAA-05 Subscription & Billing trong sandbox: thu
+1165: ## F. Kiểm chứng lịch tự động
+--- part E head
+629: ## E. Phiếu của hạng mục đã đóng
+630: 
+631: ### AD-33 · Kiểm chứng cơ chế vận hành
+632: 
+633: Ưu tiên bậc 3: cơ chế vận hành sai thì mọi lượt sau ghi sai trạng thái. Không phụ thuộc hạng mục khác. Rủi ro: dành quá nhiều thời gian cho quản trị thay vì sản phẩm.
+634: 
+635: | Trường | Nội dung |
+636: |---|---|
+637: | 1. Task ID | AD-33. |
+638: | 2. Background | Chủ dự án chốt Instructions V2 và yêu cầu kiểm chứng chín điểm trước khi chạy ổn định. Đọc lại quy trình thấy: hai bộ đếm review chung một dòng và một câu đặt lại; không đếm lượt thấ
+639: | 3. Business objective | Các lượt tự động sau ghi trạng thái đúng, mất ít dữ liệu nhất, và người tiếp quản phục hồi được từ bản sao. |
+640: | 4. Canonical references | Thư chủ dự án ngày 11/12/2026; mục 5 và mục 10 của sổ; `AGENTS.md` (chạy bộ test trước khi sửa mã; frontend acceptance); [`AMC-AUTO-DEV-BACKUP.md`](AMC-AUTO-DEV-BACKUP.md).
+--- before part F
+1161: **Kết quả.** Đóng ở mức L3 trong lab trong lượt có giao diện (lượt thứ hai của hạng mục). Sáu tiêu chí của giai đoạn bốn
+1162: 
+1163: **Thách thức dành cho người phản biện.** (1) Một mô hình, một phiên; mọi lượt của hạng mục do cùng một phiên làm việc vi
+1164: 
+1165: ## F. Kiểm chứng lịch tự động

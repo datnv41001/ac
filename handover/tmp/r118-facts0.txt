@@ -1,0 +1,21 @@
+ledger lines: 425 | «bốn đường ghi» at lines: [15, 39, 254]
+«ba đường ghi» at lines: []
+part B: lines 556 .. 713 | table rows: 154 | rows naming AD-59: 5 | rows naming `AD-59`: 3 | rows with 'hành trình nghiệm thu': 2
+    | 15/12/2026 | Chia `AD-59` thành ba phần làm được trong sandbox và hai phần chờ chủ dự án: giá giả định và hó
+    | 15/12/2026 | Mỗi phần của `AD-59` đóng bằng một hành trình nghiệm thu cố định, chép vào trường 10 của phiếu 
+    | 14/12/2026 | Lộ trình giữ thứ tự sau lần rà 32 lần thứ ba: hoàn tất `AD-60` (trang, tài liệu, đóng ở mức L3 
+    | 13/12/2026 | Thứ tự sau AD-56: AD-58, rồi AD-57, rồi AD-60, rồi AD-59; AD-19 và AD-56 đứng trước | Sổ giao v
+    | 13/12/2026 | Lập ba hạng mục AD-58, AD-59 và AD-60 cho phần ngoài tín hiệu nghiệm thu của AGY-03, SAA-05 và 
+   blocker row line 383 cells 5 | | — | Chưa có | — | — | — |
+   blocker row line 384 cells 4 | | Một dòng của ma trận còn phần chưa có phép thử, đóng bằng lý do khi 
+   blocker row line 385 cells 4 | | Server thật của lab đóng một số kết nối thay vì trả 500 khi một yêu 
+   blocker row line 386 cells 4 | | Văn bản exception khi lỗi cơ sở dữ liệu mang tham số của câu lệnh, v
+   blocker row line 387 cells 4 | | Trên máy có đồng hồ thô (15,6 ms một bước) hai sự kiện duyệt liên ti
+   blocker row line 388 cells 4 | | T-01 · Lớp cơ sở dữ liệu của module hỗ trợ không bắt người phụ trách
+   blocker row line 389 cells 4 | | T-07 · Thao tác của người liên hệ của khách (báo sự cố, xác nhận điề
+   blocker row line 390 cells 4 | | T-09 · Trên lab, đột biến bỏ bộ lọc theo khách của ứng dụng ở module
+   blocker row line 391 cells 4 | | T-03 · Chưa có phép thử SQL thô cho con trỏ bản, cho giờ do cơ sở dữ
+   blocker row line 392 cells 4 | | T-06 · Trong bốn module chưa có phép thử cho thân phản hồi lỗi, cho 
+   blocker row line 393 cells 4 | | Bộ nhận webhook ở sandbox (AD-56, mở ở lượt 22:33 ngày 13/12/2026): 
+blocker table: header cells 5 | rows with another cell count: 10 [384, 385, 386, 387, 388, 389, 390, 391, 392, 393]
+app/billing_invoicing.py POST routes: ['/tax-rates', '/invoices/{invoice_id}/issue', '/invoices/{invoice_id}/void']

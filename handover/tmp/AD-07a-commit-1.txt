@@ -1,0 +1,5 @@
+Open AD-07: sheet of AGY-03 Commercial in the sandbox (SOW revisions and sign-off of the current revision)
+
+The 15-field sheet in ledger section 8, written before any code of the module: a statement of work carries numbered
+revisions, a price or scope change makes a new revision, and the client contact signs by naming the revision number and
+digest; only the current revision can be signed. The item row and section 0 follow.

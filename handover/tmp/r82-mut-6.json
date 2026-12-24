@@ -1,0 +1,1 @@
+{"file": "app/quote_models.py", "after": "-", "old": "CREATE TRIGGER IF NOT EXISTS quote_closed_kept BEFORE UPDATE OF closed_at, sent_at ON quotes", "new": "CREATE TRIGGER IF NOT EXISTS quote_closed_kept BEFORE UPDATE OF sent_at ON quotes"}

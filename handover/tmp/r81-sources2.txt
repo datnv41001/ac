@@ -1,0 +1,364 @@
+===== tests/agency_fixtures.py lines 1-111 of 111
+1	"""Acceptance contract on SQLite and on an explicitly selected local PostgreSQL test database."""
+2	import os
+3	import socket
+4	import threading
+5	import time
+6	from contextlib import contextmanager
+7	from uuid import uuid4
+8	
+9	import pytest
+10	import httpx
+11	import uvicorn
+12	
+13	from identity_fixtures import start_registration, verify_registration
+14	from identity_fixtures import invite_member
+15	
+16	
+17	@pytest.fixture(params=["sqlite", "postgres"])
+18	def api(request):
+19	    if request.param == "sqlite":
+20	        yield request.getfixturevalue("client")
+21	        return
+22	    if os.environ.get("AMC_TEST_PG") != "1":
+23	        pytest.skip("Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests")
+24	    with postgres_api() as api:
+25	        yield api
+26	
+27	
+28	@contextmanager
+29	def postgres_api():
+30	    # Browser clients reuse the HTTP fixture helpers without importing a local API.
+31	    from app.database import engine
+32	    from app.main import app
+33	
+34	    assert engine.dialect.name == "postgresql"
+35	    assert engine.url.host in ("localhost", "127.0.0.1", "::1")
+36	    assert engine.url.database.startswith("amc_test")
+37	    # Normal get_db dependency and app lifespan; nothing replaces the PostgreSQL session.
+38	    assert not app.dependency_overrides
+39	    with socket.socket() as sock:
+40	        sock.bind(("127.0.0.1", 0))
+41	        url = f"http://127.0.0.1:{sock.getsockname()[1]}"
+42	        server = uvicorn.Server(uvicorn.Config(app, log_level="error", access_log=False, proxy_headers=False))
+43	        thread = threading.Thread(target=server.run, kwargs={"sockets": [sock]})
+44	        thread.start()
+45	        try:
+46	            for _ in range(200):
+47	                if server.started or not thread.is_alive():
+48	                    break
+49	                time.sleep(0.025)
+50	            assert server.started
+51	            with httpx.Client(base_url=url, timeout=10, trust_env=False) as real:
+52	                yield real
+53	        finally:
+54	            server.should_exit = True
+55	            thread.join(10)
+56	            assert not thread.is_alive()
+57	
+58	
+59	def account(api, label, project=None):
+60	    email = f"{label}-{uuid4().hex}@example.com"
+61	    body = dict(email=email, password=uuid4().hex, organization_name=label, mode="agency")
+62	    info = start_registration(api, **body)
+63	    verify_registration(api,email,info,project)
+64	    login = api.post("/api/auth/login", json={"email": email, "password": body["password"]})
+65	    assert login.status_code == 200
+66	    return dict(id=info["user_id"], tenant=info["tenant_id"], email=email, password=body["password"],
+67	                headers={"Authorization": "Bearer " + login.json()["access_token"]})
+68	
+69	
+70	def create(api, path, actor, payload):
+71	    response = api.post(path, headers=actor["headers"], json=payload)
+72	    assert response.status_code == 201, (path, response.status_code, response.text)
+73	    return response.json()
+74	
+75	
+76	def make_client_data(api, base, owner, label):
+77	    client = create(api, base + "/clients", owner, {"name": "Client " + label})
+78	    brands = []
+79	    campaigns = []
+80	    tasks = set()
+81	    deliverables = set()
+82	    actions = set()
+83	    for n in range(2):
+84	        brand = create(api, base + "/brands", owner, {"client_id": client["id"], "name": f"Brand {label} {n}"})
+85	        campaign = create(api, base + "/campaigns", owner, {"brand_id": brand["id"], "name": f"Campaign {label} {n}",
+86	                          "brief": "Synthetic marketing brief", "objective": "Verify reader scope"})
+87	        plan = api.post(base + f"/campaigns/{campaign['id']}/plan", headers=owner["headers"])
+88	        assert plan.status_code == 200
+89	        task_ids = {t["id"] for t in plan.json()["tasks"]}
+90	        assert len(task_ids) == 7
+91	        tasks.update(task_ids)
+92	        artifact = create(api, base + "/deliverables", owner, {"campaign_id": campaign["id"], "title": "Draft " + label, "content": {"brief": label}})
+93	        action = create(api, base + "/actions", owner, {"campaign_id": campaign["id"], "action_kind": "publish_social", "payload": {"draft": label}})
+94	        brands.append(brand["id"])
+95	        campaigns.append(campaign["id"])
+96	        deliverables.add(artifact["id"])
+97	        actions.add(action["id"])
+98	    return {"clients": {client["id"]}, "brands": set(brands), "campaigns": set(campaigns),
+99	            "work_tasks": tasks, "deliverables": deliverables, "actions": actions}
+100	
+101	
+102	@pytest.fixture
+103	def agency(api):
+104	    owner, alice, bob = [account(api, name) for name in ("Agency", "ReaderA", "ReaderB")]
+105	    base = "/api/tenants/" + owner["tenant"]
+106	    a = make_client_data(api, base, owner, "A")
+107	    b = make_client_data(api, base, owner, "B")
+108	    for actor, data in ((alice, a), (bob, b)):
+109	        invite_member(api, base, owner["headers"], actor["headers"], email=actor["email"], role="client_viewer", client_id=next(iter(data["clients"])))
+110	    return owner, base, ((alice, a), (bob, b))
+111	
+===== app/security.py /^def require_tenant/: hits at [93]
+93	def require_tenant(db: Session, user: User, tenant_id: str, min_role: str = "viewer") -> Membership:
+94	    set_context(db, actor=user.id, tenant=tenant_id)
+95	    membership = db.get(Membership, {"tenant_id": tenant_id, "user_id": user.id})
+96	    if not membership or (membership.role == "client_viewer" and not membership.client_id) or ROLE_RANK.get(membership.role, -1) < ROLE_RANK[min_role]:
+97	        # 404 is intentional: do not leak whether a tenant exists.
+98	        raise HTTPException(status_code=404, detail="Resource not found")
+99	    return membership
+100	
+===== migrations/002_client_isolation.sql line 24
+24	CREATE FUNCTION amc_acl.member_role(t text) RETURNS text
+25	LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog AS $$
+26	    SELECT m.role FROM public.memberships m
+27	    WHERE m.tenant_id=t AND t=current_setting('amc.tenant_id',true)
+28	      AND m.user_id=current_setting('amc.user_id',true)
+29	$$;
+30	CREATE FUNCTION amc_acl.client_scope(t text) RETURNS text
+31	LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog AS $$
+32	    SELECT m.client_id FROM public.memberships m
+33	    WHERE m.tenant_id=t AND t=current_setting('amc.tenant_id',true)
+34	      AND m.role='client_viewer' AND m.user_id=current_setting('amc.user_id',true)
+35	$$;
+36	-- New tenant + first owner are inseparable. An existing tenant ID fails the PK.
+37	CREATE FUNCTION amc_acl.create_workspace(t text, org text, org_mode text) RETURNS void
+38	LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog AS $$
+39	DECLARE actor text := nullif(current_setting('amc.user_id',true),'');
+40	BEGIN
+41	    IF actor IS NULL OR t IS DISTINCT FROM current_setting('amc.tenant_id',true)
+42	       OR org_mode NOT IN ('inhouse','agency') THEN
+43	        RAISE EXCEPTION 'Invalid workspace context' USING ERRCODE='42501';
+44	    END IF;
+45	    INSERT INTO public.tenants(id,name,mode,created_at) VALUES(t,org,org_mode,now());
+===== migrations/002_client_isolation.sql line 30
+30	CREATE FUNCTION amc_acl.client_scope(t text) RETURNS text
+31	LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog AS $$
+32	    SELECT m.client_id FROM public.memberships m
+33	    WHERE m.tenant_id=t AND t=current_setting('amc.tenant_id',true)
+34	      AND m.role='client_viewer' AND m.user_id=current_setting('amc.user_id',true)
+35	$$;
+36	-- New tenant + first owner are inseparable. An existing tenant ID fails the PK.
+37	CREATE FUNCTION amc_acl.create_workspace(t text, org text, org_mode text) RETURNS void
+38	LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog AS $$
+39	DECLARE actor text := nullif(current_setting('amc.user_id',true),'');
+40	BEGIN
+41	    IF actor IS NULL OR t IS DISTINCT FROM current_setting('amc.tenant_id',true)
+42	       OR org_mode NOT IN ('inhouse','agency') THEN
+43	        RAISE EXCEPTION 'Invalid workspace context' USING ERRCODE='42501';
+44	    END IF;
+45	    INSERT INTO public.tenants(id,name,mode,created_at) VALUES(t,org,org_mode,now());
+46	    INSERT INTO public.memberships(tenant_id,user_id,role) VALUES(t,actor,'owner');
+47	END $$;
+48	REVOKE ALL ON ALL FUNCTIONS IN SCHEMA amc_acl FROM PUBLIC;
+49	GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA amc_acl TO amc_runtime;
+50	
+51	ALTER TABLE users ENABLE ROW LEVEL SECURITY;
+===== app/models.py /^class AuditEvent/: hits at [155]
+155	class AuditEvent(Base):
+156	    __tablename__ = "audit_events"
+157	    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+158	    tenant_id: Mapped[str] = mapped_column(ForeignKey("tenants.id"), index=True)
+159	    user_id: Mapped[str] = mapped_column(String(36))
+160	    event: Mapped[str] = mapped_column(String(90))
+161	    subject_id: Mapped[str] = mapped_column(String(36))
+162	    details: Mapped[dict] = mapped_column(JSON, default=dict)
+163	    occurred_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+164	
+===== tests/test_body_identifier_inventory.py lines 132-316 of 316
+132	        "preferred_revision",
+133	        "qualification_revision",
+134	    ),
+135	    "POST /api/tenants/{tenant_id}/clients/{client_id}/company-objectives": (
+136	        "subject",
+137	    ),
+138	    "POST /api/tenants/{tenant_id}/commercial/sows": (
+139	        "client_id",
+140	    ),
+141	    "POST /api/tenants/{tenant_id}/deliverables": (
+142	        "campaign_id",
+143	    ),
+144	    "POST /api/tenants/{tenant_id}/deliverables/{did}/content-evidence/research-instructions": (
+145	        "qualification_revision",
+146	        "statement_id",
+147	    ),
+148	    "POST /api/tenants/{tenant_id}/deliverables/{did}/content-evidence/resolutions": (
+149	        "qualification_revision",
+150	        "statement_id",
+151	    ),
+152	    "POST /api/tenants/{tenant_id}/deliverables/{did}/studio/content-handoff": (
+153	        "qualification_revision",
+154	        "recipient_id",
+155	    ),
+156	    "POST /api/tenants/{tenant_id}/deliverables/{did}/studio/content-handoff/product-guide": (
+157	        "receipt_id",
+158	    ),
+159	    "POST /api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/storyboard-distributions": (
+160	        "expected_run_id",
+161	        "request_id",
+162	        "storyboard_document_id",
+163	    ),
+164	    "POST /api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/storyboard-distributions/{ident}/submissions": (
+165	        "request_id",
+166	        "visit_id",
+167	    ),
+168	    "POST /api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/storyboard-distributions/{ident}/visits": (
+169	        "request_id",
+170	    ),
+171	    "POST /api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/submissions": (
+172	        "request_id",
+173	        "visit_id",
+174	    ),
+175	    "POST /api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/visits": (
+176	        "request_id",
+177	    ),
+178	    "POST /api/tenants/{tenant_id}/influence/briefs": (
+179	        "brand_id",
+180	        "client_id",
+181	    ),
+182	    "POST /api/tenants/{tenant_id}/invitations": (
+183	        "brand_id",
+184	        "campaign_id",
+185	        "client_id",
+186	    ),
+187	    "POST /api/tenants/{tenant_id}/members": (
+188	        "client_id",
+189	    ),
+190	    "POST /api/tenants/{tenant_id}/support/incidents": (
+191	        "brand_id",
+192	        "client_id",
+193	    ),
+194	    "POST /api/tenants/{tenant_id}/support/incidents/{incident_id}/owner": (
+195	        "owner_id",
+196	    ),
+197	    "POST /api/tenants/{tenant_id}/workforce/briefs": (
+198	        "campaign_id",
+199	        "recipient_id",
+200	    ),
+201	    "POST /api/tenants/{tenant_id}/workforce/briefs/{bid}/run": (
+202	        "knowledge_manifest.id",
+203	    ),
+204	    "POST /api/tenants/{tenant_id}/workforce/internal-tasks": (
+205	        "campaign_id",
+206	    ),
+207	    "POST /api/tenants/{tenant_id}/workforce/runs/{rid}/storyboard-edition": (
+208	        "distribution.distribution_id",
+209	        "distribution.landing_did",
+210	        "distribution.landing_pid",
+211	    ),
+212	    "PUT /api/tenants/{tenant_id}/members/{member_id}/client-scope": (
+213	        "client_id",
+214	    ),
+215	    "PUT /api/tenants/{tenant_id}/members/{uid}/review-rights": (
+216	        "brand_id",
+217	        "campaign_id",
+218	    ),
+219	}
+220	
+221	
+222	def leaves(annotation):
+223	    """Every (type, constraints) leaf of an annotation: unions, optional, annotated, lists, tuples, sets, dictionary values."""
+224	    origin = typing.get_origin(annotation)
+225	    if origin is typing.Annotated:
+226	        base, *extra = typing.get_args(annotation)
+227	        for kind, constraints in leaves(base):
+228	            yield kind, constraints + list(extra)
+229	    elif origin is typing.Union or isinstance(annotation, types.UnionType):
+230	        for argument in typing.get_args(annotation):
+231	            yield from leaves(argument)
+232	    elif origin in (list, set, frozenset, tuple):
+233	        for argument in typing.get_args(annotation):
+234	            yield from leaves(argument)
+235	    elif origin is dict:
+236	        for argument in typing.get_args(annotation)[1:]:
+237	            yield from leaves(argument)
+238	    else:
+239	        yield annotation, []
+240	
+241	
+242	def models_in(annotation):
+243	    """Every pydantic model the annotation may carry (unions and annotated types are unwrapped)."""
+244	    for kind, _ in leaves(annotation):
+245	        if isinstance(kind, type) and issubclass(kind, BaseModel):
+246	            yield kind
+247	
+248	
+249	def identifier_rules(annotation, field):
+250	    """The type rules that make a field an identifier."""
+251	    rules = set()
+252	    for kind, extra in leaves(annotation):
+253	        if kind is not str:
+254	            continue
+255	        constraints = [*field.metadata, *extra]
+256	        for item in extra:
+257	            constraints += list(getattr(item, "metadata", []))
+258	        lengths = {type(item).__name__: getattr(item, "min_length", None) or getattr(item, "max_length", None)
+259	                   for item in constraints if type(item).__name__ in ("MinLen", "MaxLen")}
+260	        if lengths.get("MinLen") == 36 and lengths.get("MaxLen") == 36:
+261	            rules.add("ref36")
+262	        if any(getattr(item, "pattern", None) == ID_PATTERN for item in constraints):
+263	            rules.add("idpattern")
+264	    return rules
+265	
+266	
+267	def identifier_fields(model, prefix="", seen=()):
+268	    """Path of every identifier field of a model and of the models nested in it."""
+269	    for name, field in model.model_fields.items():
+270	        rules = identifier_rules(field.annotation, field)
+271	        if name.endswith("id") or name.endswith("_ids"):
+272	            rules.add("name")
+273	        if rules:
+274	            yield prefix + name
+275	        if model not in seen:
+276	            for nested in models_in(field.annotation):
+277	                yield from identifier_fields(nested, prefix + name + ".", (*seen, model))
+278	
+279	
+280	def api_routes(rows, prefix=""):
+281	    """Every API route with its full path; included routers are kept as groups in FastAPI 0.165, so the app's own helper is used."""
+282	    iterate = getattr(fastapi.routing, "_iter_routes_with_context", None) or (lambda items: ((route, None) for route in items))
+283	    for route, context in iterate(rows):
+284	        if isinstance(route, Mount) and hasattr(route.app, "routes"):
+285	            yield from api_routes(route.app.routes, prefix + route.path)
+286	        elif isinstance(route, APIRoute):
+287	            path = (getattr(context, "path", None) or route.path) if context is not None else route.path
+288	            yield route, prefix + path, context.dependant if context is not None else route.dependant
+289	
+290	
+291	def inventory():
+292	    """{method and path: sorted identifier fields} of every POST, PUT or PATCH route whose body carries any."""
+293	    found = {}
+294	    for route, path, dependant in api_routes(app.routes):
+295	        fields = set()
+296	        for parameter in dependant.body_params:
+297	            annotation = getattr(parameter, "annotation", None) or getattr(getattr(parameter, "field_info", None), "annotation", None)
+298	            for model in models_in(annotation):
+299	                fields.update(identifier_fields(model))
+300	        for method in sorted(route.methods & {"POST", "PUT", "PATCH"}):
+301	            if fields:
+302	                found[f"{method} {path}"] = tuple(sorted(fields))
+303	    return found
+304	
+305	
+306	def test_every_identifier_field_of_every_mutating_route_is_on_the_pinned_list():
+307	    found = inventory()
+308	    added = sorted(set(found) - set(PINNED))
+309	    gone = sorted(set(PINNED) - set(found))
+310	    changed = {name: sorted(set(found[name]) ^ set(PINNED[name])) for name in sorted(set(found) & set(PINNED)) if found[name] != PINNED[name]}
+311	    assert not added and not gone and not changed, {
+312	        "new routes with identifier fields in the body: sweep them for matrix row 3 or record why not": added,
+313	        "routes no longer present: update this table": gone,
+314	        "routes whose identifier fields changed: sweep the new field or record why not": changed,
+315	    }
+316	

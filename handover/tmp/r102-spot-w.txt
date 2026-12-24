@@ -1,0 +1,31 @@
+ok   backup HEAD.txt equals HEAD
+FAIL commits: records on the item commit on the previous records | {}
+ok   tree clean on main
+ok   records commit touches the three documents only
+ok   counters
+ok   floor row: the broken link is gone and the repaired one is there once
+ok   floor row: the demoted head is there once, before the repaired link
+ok   floor row WHOLE: new text = new head + «Trước đó, lượt » + (old row minus its head, link repaired)
+ok   floor row head states the run below the floor
+ok   test row keeps the floor and names the run below it
+ok   journal row of the ledger: start cell, below the floor, the stall
+FAIL risk row counts the second meeting | {"tail": " | Vòng tự động (AD-54) | Mở từ lượt 01:19 ngày 12/12/2026 |"}
+ok   next work in «Hạng mục đang làm»: AD-54 first, part four the run after
+ok   next work in «Việc kế»: AD-54 first, part four the run after
+ok   next work in «Checkpoint cho lượt kế»: AD-54 first, part four the run after
+ok   checkpoint time
+ok   AD-60 row: part three at the item commit, still IN_PROGRESS
+ok   sheet field 10 grows and still names what is missing
+ok   sheet field 11 names the run below the floor
+ok   archive gained lines only
+ok   archive gained five lines: journal, decision, three measurements
+ok   archive journal row: six cells, below the floor, lock minutes, next work
+ok   archive measurements: the suite, the old journey, the three journeys
+ok   lessons gained one line, number 150
+ok   facts: the run, the code, the suite below the floor
+ok   facts: the three single runs pass
+ok   default log: first line names the clean tree, last verdict and exit match the facts
+ok   labels: lock day and start from the lock, release in the release log
+ok   screens: 60 pictures and three observation files
+ok   lock gone, token scan clean
+RESULT: 28 ok, 2 failed | ['commits: records on the item commit on the previous records', 'risk row counts the second meeting']

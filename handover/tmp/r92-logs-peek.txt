@@ -1,0 +1,36 @@
+== AD-60a-prelock.log 18 lines, 18 safe
+    date 2026-12-14T10:47:19
+    branch main head b7aa6ab
+    status: ## main...origin/main [ahead 222];
+    b7aa6ab Record run 91 (AD-57 closed at L3 in lab on 8e5b88c and 0bf2a1c: module document docs/SUPPORT-OPERATIO
+    0bf2a1c docs(SAA-09): exact version-list forms and the client row of the AD-57 module document
+    8e5b88c AD-57 close: module document docs/SUPPORT-OPERATIONS.md and the SAA-09 rows of the status and traceabi
+    b2abd67 Record run 90 (review 11 at the head of the run and the #/support-ops screen of AD-57 on e13a8cf; the 
+    9f537d1 Pin the receiver clock in the webhook window test: a stamp one second beyond the window was accepted w
+    staged lines: 0
+    python 3.12.16
+    ENVFILE present (816 bytes)
+    backup b7aa6ab rev-parse b7aa6ab
+    lock: none
+    fingerprint: RESULT: APPROVED
+   … title: AMC — Chủ dự án sản phẩm tự động trên main cục bộ 15 phút 1 lần | enabled: 1 | status: active
+   … stored chars: 18942 | copy chars: 18942 | stored lines: 109 | copy lines: 109
+   … IDENTICAL
+== AD-60a-inventory.log 104 lines, 104 safe
+    === CHARTER LINES ===
+    docs/PRODUCT_SPEC_V1.md:121: | MKT-14 | PR & Influence | media list, PR brief, press release draft, KOL research, outreach draft, rights/contract records, events |
+    docs/AMC-WORK-BREAKDOWN.md:72: | MKT-14 | PR & Influence | WF-15 | Đặc tả | Duyệt quyền hình ảnh, claim và phát ngôn KOL trước khi bàn giao. |
+    docs/AMC-WORK-BREAKDOWN.md:128: | ai-pr-influencer-event-coordinator | Khối Activation & Growth | Chốt quyền hình ảnh và phát ngôn → brand duyệt brief KOL/sự kiện. |
+    docs/AMC-MASTER-INSTRUCTIONS.md:75: Nghiên cứu nghiệp vụ marketing: chiến lược, market intelligence, nghiên cứu khách hàng, quản trị thương hiệu, content marketing, thiết
+    docs/AMC-MASTER-INSTRUCTIONS.md:101: Marketing có trách nhiệm: không phục vụ spam, gian lận quảng cáo, đánh giá giả, tương tác giả, giả mạo thương hiệu hay việc trái pháp
+    docs/AMC-MASTER-INSTRUCTIONS.md:122: | PR, đối tác, sự kiện, offline: báo chí, influencer, KOL và KOC, affiliate, partner, hội chợ, webinar, tài liệu bán hàng, QR, điểm b
+    docs/IMPLEMENTATION_STATUS.md:9: **Brief truyền thông và quyền duyệt (MKT-14) · sandbox, vòng tự động nội bộ ngày 13/12/2026; mục `AD-09` đóng ở mức L3 trong lab.** Một b
+    docs/IMPLEMENTATION_STATUS.md:100: | MKT-14 | Đặc tả; phần trong sandbox ở mức L3 trong lab | Chưa có run đủ điều kiện cho PR/Influencer/Events; mới có phần trong sandbox
+    docs/PR9-TRACEABILITY.md:59: | MKT-14 | PR & Influence | in_progress | [API](../app/influence.py) · [phép thử API](../tests/test_influence.py) · [hành trình Chromium](../
+    docs/SECURITY_AND_GA_BLOCKERS.md:29: PR #59 merged for internal development at `4140563a89539acd19f1a7d5a16662c8dec5f6af`. Production and Commercial GA remain **NO-GO**. 
+    docs/SECURITY_AND_GA_BLOCKERS.md:31: PR #58 merged for internal engineering at `1c40ad3185ac49415c3f555bb5b6406e2cdd8cb1`. The WF-08 follow-up uses synthetic material wit
+    docs/SECURITY_AND_GA_BLOCKERS.md:44: Schema 3 introduced PostgreSQL row policies for client delivery. At the PR #48 baseline the schema is v26, with Business v3, C3 v5 an
+    docs/SECURITY_AND_GA_BLOCKERS.md:74: - SAA-02 verifies addresses through a private synthetic mailbox and requires acceptance for invited members. Production email deliver
+   …   B[490]: ''
+   …   B[491]: '| Ngày | Việc quyết | Lý do | Phương án đã loại | Rủi ro còn lại | Người quyết |'
+   …   B[492]: '|---|---|---|---|---|---|'

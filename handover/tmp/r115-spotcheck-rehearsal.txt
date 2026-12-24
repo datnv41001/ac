@@ -1,0 +1,26 @@
+ok  commit on top of the records commit of run 114
+ok  three record documents changed, nothing else
+ok  six counters equal the facts file
+ok  note of the review counter
+ok  schedule: review 14 at the head of run 115, review 15 at run 123, ra 32 at run 131
+ok  schedule: 115 locked runs and 113 with progress in words
+ok  item row AD-59 is IN_PROGRESS
+ok  item summary: 62, DONE 25, OPEN 33, IN_PROGRESS 1, BLOCKED 3
+ok  sheet heading of AD-59 exactly once
+ok  sheet has 15 numbered fields before section 9
+ok  sheet: field 10 within 700 characters, field 11 within 500
+ok  sheet: no brace placeholder left
+ok  section 9: the ra-32 sentence names 32 lock-holding runs and 1148 minutes for the 31 runs with progress
+ok  review 14 is the newest review block of archive part A
+ok  review 14 has its ten numbered points and the scope line
+ok  journal: first row is run 115 with six cells
+ok  journal: run 114, then the erratum row, then the unchanged malformed row of run 113
+ok  decisions: eight rows of this run at the top of part B, six cells each
+ok  sources: three rows of this run at the top of part C, six cells each
+ok  measurement row of the review window at the top of its table
+ok  archive only gained lines since the records commit of run 114
+ok  next-work row ends with the segment of run 115
+ok  checkpoint: written by this run, names run 116 with code AD-59 and the repaired sentence
+ok  lessons: the last lesson is number 163 of run 115
+ok  no token line and no secret-like text in the commit
+RESULT: spotcheck-115 25 ok, 0 red

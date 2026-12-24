@@ -1,0 +1,12 @@
+tree 88b5a33 uncommitted=3 | the weakened-copy proofs of part one (q131_mutate.py, rehearsal, third attempt), started 12:35:19 on 2026-12-18
+scratch copy "amc_test_r131_mut" created from the lab database "amc_test_auto"
+scratch copy "amc_test_r131_mut" dropped
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\q131_mutate.py", line 163, in <module>
+    verdict, code, lines = run(f"mut-{number}", f"mutation {number} ({name}: {meaning})", test, MUT)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\q131_mutate.py", line 144, in run
+    counts = {kind: int(value) for kind, value in re.findall(r"(\d+) (failed|passed|error)", summaries[-1])} if summaries else {}
+                    ^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'failed'
+exit=1

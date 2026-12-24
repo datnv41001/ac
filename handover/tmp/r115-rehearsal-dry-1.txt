@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r115.py", line 64, in <module>
+    assert words(115) == "một trăm mười lăm" and words(27) == "hai mươi bảy" and words(26) == "hai mươi sáu", (words(115), words(27))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('một trăm mười năm', 'hai mươi bảy')

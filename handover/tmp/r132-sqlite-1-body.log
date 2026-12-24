@@ -1,0 +1,5 @@
+.s.s                                                                     [100%]
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_support_desk.py:428: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_support_desk.py:450: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+2 passed, 2 skipped in 3.57s

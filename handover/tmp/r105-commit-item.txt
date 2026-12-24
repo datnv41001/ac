@@ -1,0 +1,5 @@
+AD-60 page, part four: event tasks in the execution panel of a handed-over brief
+
+The fourth block of the execution panel of a handed-over brief on #/influence: staff from the editor role add a task with its title, its deadline (written in the time zone of the browser, sent with its offset) and the staff member in charge, change the staff member in charge from the version the page read, and finish a task once; a task whose deadline passed says so at the time of reading; the contact of the client reads only. The page has no list of the staff of a tenant, so the staff member in charge is chosen among the people the brief already names or named by their code (recorded as a limit).
+Journey tests/browser_influence_execution.py::test_staff_plan_event_tasks_and_finish_them_from_the_page (Chromium, keyboard, 1440, 820 and 390 px, light and dark): red on the old page (no block of tasks), then green; a finish sent from a page that still shows an older version is refused and the task is read again. The three earlier journeys name the fourth block among the headings.
+No Python change, no fingerprint (files under app/static and tests/browser_*).

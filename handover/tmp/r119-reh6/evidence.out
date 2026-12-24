@@ -1,0 +1,2 @@
+evidence of run 119: 46 files incl. summary-lines-119.txt; tools hashed: 30; evidence files hashed: 48; dry logs: 1 (1 ran through, 0 stopped); hold 2751 s
+skipped: ['skip lab-up-119.log (AD-59e-lab-up.log absent)', 'skip backup-119.log (AD-59e-backup.log absent)', 'skip release-title-119.txt (r119-release-title.txt absent)', 'skip release-text-119.txt (r119-release-text.txt absent)', 'skip item-commit-119.txt (r119-item-commit.txt absent)', 'skip readdelta-119.txt (no r119-readdelta*.txt in tmp)']

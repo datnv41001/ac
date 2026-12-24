@@ -1,0 +1,129 @@
+##### wrapped 22 | 561 chars
+| Hạng mục đang làm | `AD-09` đang làm (IN_PROGRESS) từ lượt 11:22 ngày 13/12/2026 (phiếu ở mục 8, lập trước khi viết mã): sau lượt 12:04 đã có dữ liệu và API của MKT-14 (brief truyền thông với mục ba loại, bản đánh số của một mục, lần duyệt của người liên hệ theo số bản và digest, lượt bàn giao được giữ) với phép thử đạt trên SQLite và PostgreSQL lab; còn giao diện và phần đóng ở lượt sau. Lượt này không mở đầu bằng review (lần thứ 9 mở ở lượt 74). Mô tả ở bảng lượt của lưu trữ; việc kế ở dòng «Việc kế». `AD-35` chờ chủ dự án (AD-49, cách đọc câu cổng) |
+
+##### wrapped 28 | 631 chars
+| Lượt trước | Lượt định kỳ 2026-12-13, 12:09 đến 13:13: `AD-09` (IN_PROGRESS), không gọi mô hình, có khóa mà không ra kết quả kiểm chứng. Kiểm tra trước khóa sạch, lời gọi trùng khít với bản sao, đọc trọn sổ (487 dòng bọc) bằng một tác nhân chỉ đọc cùng các dòng lượt này tự đọc; runtime `APPROVED`; cây mã bằng cây `73eebe9` của sàn (chỉ khác ba tệp ghi sổ). Sau đó lượt bị đứng: từ lúc lấy khóa tới dấu mốc tiếp tục là 62 phút, trong khi các kích hoạt định kỳ kế tiếp tới; lượt dừng theo quy tắc hai giờ, không bắt đầu phần giao diện nhiều tệp, không đổi mã, không chạy test. AD-09 vẫn còn giao diện, hai tài liệu và phần đóng |
+
+##### wrapped 29 | 510 chars
+| Lịch | Lời gọi vẫn trùng khít với bản sao (lần kiểm gần nhất 13/12/2026 lúc 12:08). Ứng dụng báo `enabled` 1, trạng thái `active`. Bảy mươi mốt lượt định kỳ có khóa tính đến lượt này, trong đó bảy mươi lượt có tiến triển và một lượt có khóa mà không ra kết quả kiểm chứng (lượt 13:13 ngày 13/12/2026); mười hai lượt không có khóa; review 8 gần nhất ở đầu lượt 09:19 ngày 13/12/2026 (lần thứ 8), lần thứ 9 mở ở lượt 74; lần rà 32 gần nhất ở đầu lượt 08:27 ngày 13/12/2026 (lần thứ hai), lần kế ở đầu lượt 97 |
+
+##### wrapped 34 | 28 chars
+| Blocker | Không (mục 11) |
+
+##### wrapped 42 | 718 chars
+| Fingerprint runtime | Đang `APPROVED`; fingerprint mới nhất `17de091a4f70` ghi ở lượt 11:44 ngày 13/12/2026 sau khi nới độ rộng cột `kind` của một mục brief (cột `varchar(8)` nhận không đủ giá trị `statement`), sau một fingerprint khác ở lượt 11:40 khi thêm module PR & Influence của MKT-14 (`app/influence.py`, `app/influence_models.py`, `app/database.py`, `app/main.py`, `migrations/apply.py`, `migrations/influence/`, `migrations/influence_contract.py`), 193 fingerprint trong tệp khóa; phép thử và tài liệu của lượt không đổi fingerprint. Trong lượt này fingerprint được ghi trước mỗi lần chạy migrate của lab, đúng thứ tự của quy tắc; công cụ này chỉ phát hành được registry sau khi fingerprint của cây đã ghi |
+
+##### wrapped 186 | 542 chars
+| AD-08 | 3 · SAA-05 Subscription & Billing (sandbox, không PSP) | Đổi gói, hủy; đối chiếu entitlement theo kỳ trước khi cấp việc; mở ở lượt 10:02 ngày 13/12/2026 (phiếu ở mục 8, khóa lượt lấy bằng mã `AD-08`); lượt 10:32 ngày 13/12/2026: dữ liệu và API của SAA-05 với phép thử đạt trên SQLite và PostgreSQL lab (`752e3d6`); giao diện trong workspace với hành trình Chromium ở ba độ rộng, sáng và tối, bằng bàn phím; đóng ở mức L3 trong lab sau khi đối chiếu sáu tiêu chí của giai đoạn, phiếu và thách thức phản biện ở lưu trữ phần E | DONE |
+
+##### wrapped 187 | 347 chars
+| AD-09 | 3 · MKT-14 PR & Influence (sandbox) | Duyệt quyền hình ảnh, claim, phát ngôn KOL trước khi bàn giao; mở ở lượt 11:22 ngày 13/12/2026 (phiếu ở mục 8, khóa lượt lấy bằng mã `AD-09`); lượt 12:04 ngày 13/12/2026: dữ liệu và API của MKT-14 với phép thử đạt trên SQLite và PostgreSQL lab (`73eebe9`); còn giao diện và phần đóng | IN_PROGRESS |
+
+##### wrapped 188 | 212 chars
+| AD-10 | 4 · Ma trận 49 module × tín hiệu nghiệm thu × test; đối chiếu thêm 18 nhóm nghiệp vụ (phần F) và danh mục kiểm hệ thống AI (phần H) của Master Instructions | Mỗi dòng có test hoặc ghi "chưa có" | OPEN |
+
+##### wrapped 197 | 111 chars
+| AD-19 | 5 · Threat model cho bốn module mới của giai đoạn 3 | Tài liệu có trust boundary và phép thử | OPEN |
+
+##### wrapped 237 | 659 chars
+| AD-56 | 4 · Bộ nhận webhook đầu tiên theo điều lệ (`docs/PRODUCT_SPEC_V1.md`: tuyến `POST /v1/webhooks/` có xác minh chữ ký, idempotency nghiêm ngặt) trong sandbox, cùng phép thử âm của dòng 5: webhook lỗi hoặc phát lại không nhân đôi chi tiêu quảng cáo, đăng bài, thư hay hóa đơn | Một bộ nhận cho một provider thử, không kết nối nền tảng thật; phép thử âm của dòng 5 đạt trên SQLite và PostgreSQL lab và ghi trong ma trận; thiết kế ghi ở lưu trữ phần B. Làm cùng module tích hợp có webhook, sau AD-09. Mở ở lượt 61 khi chốt M3: dòng 5 của ma trận chưa có phép thử và mã dưới `app/` cũng như phép thử chưa nhắc webhook (0 và 0 tệp, đọc ở lượt này) | OPEN |
+
+##### wrapped 282 | 132 chars
+### AD-09 · MKT-14 PR & Influence trong sandbox: brief truyền thông, duyệt quyền hình ảnh, claim và phát ngôn KOL trước khi bàn giao
+
+##### wrapped 311 | 36 chars
+## 9. Milestone hiện tại và tiêu chí
+
+##### wrapped 455 | 551 chars
+| Giai đoạn | 3 · Sản phẩm marketing lõi (luồng Mộc; M1 đã chốt ở L3; M3 bảo mật bắt buộc đã chốt ở L3 trong lab lúc 01:00 ngày 13/12/2026; AD-55 đóng ở lượt 01:59 ngày 13/12/2026; AD-06 đóng ở mức L3 trong lab ở lượt 08:27 ngày 13/12/2026; AD-07 đóng ở mức L3 trong lab ở lượt 09:45 ngày 13/12/2026; AD-08 đóng ở mức L3 trong lab ở lượt 11:07 ngày 13/12/2026; AD-09 mở ở lượt 11:22 ngày 13/12/2026 và đã có dữ liệu, API với phép thử (còn giao diện và phần đóng); hiện tại một module còn lại trong sandbox (AD-09); phần còn lại của M2 chờ chủ dự án) |
+
+##### wrapped 456 | 142 chars
+| Hạng mục của vòng tự động | 58 hạng mục (AD-00 đến AD-57): DONE 18, OPEN 36, IN_PROGRESS 1, BLOCKED 3 (AD-35, AD-49, AD-50; chờ chủ dự án) |
+
+##### wrapped 473 | 19 chars
+| Blocker | Không |
+
+===== SHEET AD-09 (wrapped line, chars, text) =====
+----- wrapped 282 | 132 chars
+### AD-09 · MKT-14 PR & Influence trong sandbox: brief truyền thông, duyệt quyền hình ảnh, claim và phát ngôn KOL trước khi bàn giao
+----- wrapped 284 | 84 chars
+Phiếu mở lúc 11:22 ngày 13/12/2026, trước khi viết mã. Khóa lượt lấy với mã `AD-09`.
+----- wrapped 286 | 596 chars
+Ưu tiên bậc 4, giai đoạn bốn module trong sandbox (sau M3), module cuối cùng của giai đoạn. Phụ thuộc: không; dùng khách, thương hiệu, thành viên với vai nội bộ và vai khách, sự kiện audit, chính sách dòng với `member_role` và `client_scope`, và mẫu một module có người liên hệ của khách ký theo bản (thương mại). Rủi ro: «bàn giao» của brief bị đọc thành đường bàn giao bản giao thật của sản phẩm trong khi nó mới là một lượt chuyển trạng thái của module; khách duyệt một bản rồi nhân viên sửa nội dung mà lần duyệt cũ vẫn còn tính; giữ khóa quá hai giờ khi vừa viết migration vừa viết phép thử.
+----- wrapped 288 | 21 chars
+| Trường | Nội dung |
+----- wrapped 289 | 9 chars
+|---|---|
+----- wrapped 290 | 132 chars
+| 1. Task ID | AD-09. Mỗi lượt của hạng mục lấy khóa với mã `AD-09`; nhãn `AD-09a`, `AD-09b` chỉ dùng trong tên log và bằng chứng. |
+----- wrapped 291 | 908 chars
+[237/1] | 2. Background | Module MKT-14 ở `docs/AMC-WORK-BREAKDOWN.md` còn «Đặc tả» với tín hiệu nghiệm thu «Duyệt quyền hình ảnh, claim và phát ngôn KOL trước khi bàn giao.»; WF-15 PR/Influencer/Events có điểm khởi phát «communications brief», các bước «research → shortlist → outreach draft → brief/contract checklist → logistics → measurement», ghi chú «Brief sự kiện/KOL. Phát ngôn từ một mẫu giữ đúng phạm vi.» và điều kiện «KOL/giá/thỏa thuận cần người phê duyệt»; vai `ai-pr-influencer-event-coordinator` ghi «Chốt quyền hình ảnh và phát ngôn → brand duyệt brief KOL/sự kiện.»; `docs/PRODUCT_SPEC_V1.md` liệt kê phần của module (media list, PR brief, press release draft, KOL research, outreach draft, rights/contract records, events); `docs/IMPLEMENTATION_STATUS.md` ghi «Chưa có run đủ điều kiện cho PR/Influencer/Events». Kiểm kê lúc mở phiếu, đếm bằng script trên 150 tệp dưới `app/`, 58 tệp dưới 
+----- wrapped 292 | 570 chars
+[237/2] `migrations/` và 340 tệp dưới `tests/`: không tệp nào dưới `app/` và `migrations/` nói về KOL, influencer hay PR (dưới `tests/` chỉ có một số pull request); không bảng nào về quyền hình ảnh, phát ngôn hay brief truyền thông; chữ «statement» chỉ có ở module thương mại (bản phạm vi công việc) và ở khối tri thức, dữ kiện. Đã có để dùng lại: khách, thương hiệu, thành viên với vai nội bộ và vai khách, sự kiện audit, các hàm của chính sách dòng (`member_role`, `client_scope`), khóa chống gửi trùng và mẫu một module của giai đoạn này (thương mại, hỗ trợ sự cố). |
+----- wrapped 293 | 573 chars
+| 3. Business objective | Một brief truyền thông (PR, KOL, sự kiện) của agency cho một khách gắn ba loại mục: quyền hình ảnh, claim về sản phẩm và phát ngôn KOL. Nhân viên viết brief và các mục; mỗi mục có các bản đánh số. Người liên hệ của khách (phía thương hiệu) duyệt từng mục theo số bản và digest của bản đó; chỉ bản hiện tại được duyệt, nên một thay đổi làm mọi lần duyệt trước đó hết hiệu lực. Agency chỉ bàn giao brief khi mọi mục đều đã được duyệt ở bản hiện tại; sau khi bàn giao brief không đổi nữa. Người liên hệ của khách khác không đọc và không duyệt được. |
+----- wrapped 294 | 650 chars
+| 4. Canonical references | `docs/AMC-WORK-BREAKDOWN.md` (dòng MKT-14, WF-15, vai AI PR/Influencer/Event Coordinator); `docs/PRODUCT_SPEC_V1.md` (dòng MKT-14, WF-15); Master Instructions phần E (cô lập tenant, RBAC, dấu vết audit; đoạn «Marketing có trách nhiệm»: bản quyền và phê duyệt nội dung có rủi ro) và phần F (dòng «PR, đối tác, sự kiện, offline»); mục 3, mục 4 và mục 5 của sổ; mục 10 của sổ (giới hạn của hạng mục); `migrations/commercial/001_sow.sql` và `app/commercial.py` (mẫu một module có người liên hệ của khách ký theo bản); `migrations/support_desk/001_incidents.sql` và `app/support_desk.py` (mẫu mục thuộc khách và thương hiệu). |
+----- wrapped 295 | 151 chars
+| 5. Current baseline commit | `main` tại `06fe340` (đầu lượt); sàn bộ mặc định đo trên cây `10f6481`, bộ đầy đủ có PostgreSQL đo trên cây `d70af2d`. |
+----- wrapped 296 | 879 chars
+| 6. Scope | (1) Dữ liệu: 4 bảng (`influence_briefs`, `influence_items`, `influence_item_revisions`, `influence_approvals`, đều thuộc tenant) trong một dòng migration riêng của module (`migrations/influence/`), có RLS trên PostgreSQL; bản của mục và lần duyệt chỉ nhận thêm, bước của con trỏ bản và lượt bàn giao được trigger giữ ở cả hai nhánh. (2) API dưới `/api/tenants/<tenant_id>/influence/briefs`, 7 thao tác: đọc danh sách; lập brief; đọc một brief; thêm một mục (kèm bản 1); sửa một mục (bản kế tiếp); duyệt một mục (người liên hệ của khách, theo số bản và digest); bàn giao. (3) Phép thử: chuỗi nghiệm thu, cô lập tenant, khách và thương hiệu ở API và ở SQL thô, sự kiện audit, cổng khởi động. (4) Giao diện cho đúng người nhận (lượt sau). (5) Tài liệu của module. Phần làm của từng lượt ghi ở trường 10 và trường 15. Có từ lượt 12:04: (1), (2) và (3) trong `73eebe9`. |
+----- wrapped 297 | 630 chars
+| 7. Non-scope | Nghiên cứu và chọn KOL, media list, thông cáo báo chí, thư liên hệ, mẫu phát ngôn và kiểm «giữ đúng phạm vi», hợp đồng, giá và thù lao KOL, hậu cần sự kiện, đo lường: các bước còn lại của WF-15, cần hạng mục riêng; mẫu phát ngôn bằng mô hình cần ngân sách mô hình. Nối lượt «bàn giao» của brief vào đường bàn giao bản giao (`app/delivery.py`) hay đường điều phối thật: thuộc hạng mục riêng. Kiểm pháp lý về quyền hình ảnh theo thị trường. Một bước duyệt nội bộ của agency trước khi thương hiệu duyệt. Không gửi thư, không liên hệ KOL, không gọi mô hình, không đổi số lược đồ, không đụng nguồn đóng băng ở mục 6. |
+----- wrapped 298 | 908 chars
+[243/1] | 8. Functional requirements | Một brief thuộc một tenant, một khách và (tuỳ chọn) một thương hiệu của khách đó; nhân viên từ vai editor lập brief, thêm mục và sửa mục; người liên hệ của khách của brief đọc và duyệt; người liên hệ của khách khác nhận 404 như một mã không tồn tại. Mỗi mục có một loại (`image` là quyền hình ảnh, `claim`, `statement` là phát ngôn KOL) và các bản đánh số từ 1; sửa một mục ghi bản kế tiếp với digest của nội dung bản đó và chỉ nhận khi mang số bản đã đọc; nội dung không đổi thì trả 422. Duyệt: người liên hệ của khách gửi số bản và digest; chỉ bản hiện tại được duyệt, lệch thì trả 409; một bản nhiều nhất một lần duyệt; gửi lại cùng nội dung trả lại cùng bản ghi; nhân viên không tự duyệt được (403). Bàn giao: chỉ khi brief còn nháp, có ít nhất một mục và mọi mục đều được duyệt ở bản hiện tại; nếu không, trả 409 và không ghi gì; bàn giao ghi giờ và người bàn giao
+----- wrapped 299 | 168 chars
+[243/2] ; sau đó không thêm, không sửa, không duyệt bản mới (409). Trạng thái «đã duyệt» và «sẵn sàng bàn giao» tính lúc đọc, không lưu. Giờ theo đồng hồ của máy chủ. |
+----- wrapped 300 | 798 chars
+| 9. Technical constraints | Dòng migration riêng có bảng phiên bản `amc_acl.influence_versions` (hiện 1 mức), cài bởi `migrations/apply.py` và kiểm ở cổng khởi động (`migrations/influence_contract.py`); số lược đồ 27 giữ nguyên. 10 chính sách dòng và 4 trigger trên PostgreSQL; nhánh SQLite nhận các trigger tương ứng lúc dựng bảng. Route lập brief nhận `client_id` và `brand_id` trong thân nên được ghim ở bảng kiểm kê mã định danh (`tests/test_body_identifier_inventory.py`) kèm phép quét. Đổi tệp dưới `app/` hay `migrations/` thì chạy `auto_runtime_lock.py check` rồi `append --reason` và ghi fingerprint trước khi chạy migrate của lab. Chỉ dùng dữ liệu thử tổng hợp; không in ENVFILE. Chạy nhánh PostgreSQL lab của tệp phép thử mới; bộ PostgreSQL đầy đủ chỉ chạy lại khi kết thúc giai đoạn. |
+----- wrapped 301 | 908 chars
+[245/1] | 10. Acceptance criteria | Một phép thử đi hết tín hiệu nghiệm thu, đạt trên SQLite và PostgreSQL lab: lập brief với 3 mục (quyền hình ảnh, claim, phát ngôn KOL) → bàn giao bị từ chối, không ghi gì → khách duyệt quyền hình ảnh → bàn giao vẫn bị từ chối → nhân viên sửa claim (bản kế tiếp) → khách duyệt claim bằng bản cũ bị từ chối, bằng digest sai bị từ chối, bằng bản hiện tại được nhận → khách duyệt phát ngôn → nhân viên sửa quyền hình ảnh nên lần duyệt trước hết hiệu lực, bàn giao bị từ chối → khách duyệt quyền hình ảnh bản hiện tại → bàn giao được nhận → sau đó thêm mục, sửa mục, duyệt bản mới đều bị từ chối; khách đọc lại thấy 3 mục đều được duyệt ở bản hiện tại. Phép thử âm: người của tenant khác, người liên hệ của khách khác trong cùng tenant, thương hiệu của khách khác trong thân yêu cầu: không đọc, lập, thêm, sửa, duyệt hay bàn giao được (gửi hai lần, không ghi gì, có đối chứng),
+----- wrapped 302 | 595 chars
+[245/2]  ở API và ở SQL thô trên PostgreSQL; nhân viên không tự duyệt được. Mỗi thao tác ghi của nhân viên có một sự kiện audit, lần duyệt của khách không để lại sự kiện (có phép thử). Cổng khởi động từ chối dòng migration cài dở (có phép thử). Giao diện cho đúng người nhận đạt ở 1440 px, 820 px và 390 px, sáng và tối, đi hết bằng bàn phím (lượt sau). Ruff đạt; bộ mặc định không dưới sàn; fingerprint mới được ghi. Tài liệu ghi mức L đã đạt và phần chưa làm. Đóng khi đủ các tiêu chí trên; mức tối đa L3 trong lab. Tiến độ ghi ở trường 11 và trường 15 (trường này gần hết thước 1500 ký tự). |
+----- wrapped 303 | 908 chars
+[246/1] | 11. Test requirements | `tests/test_influence.py`: phép thử dùng fixture `api` có hai nhánh, nhánh PostgreSQL lab bỏ qua khi `AMC_TEST_PG` không đặt như các phép thử khác của bộ, nên số bỏ qua của bộ mặc định tăng thêm một cho mỗi hàm phép thử dùng fixture này; đo riêng trên lab. Phép thử kiểm kê mã định danh trong thân yêu cầu chạy riêng sau khi thêm route. Ruff trên bốn thư mục. Tiến độ theo từng lượt ghi thêm ở cuối trường này. Tiến độ lượt 12:04: tiêu chí (1), (2), (3) đạt trên SQLite và PostgreSQL lab (đột biến audit đỏ ở cả hai nơi; đột biến bỏ bộ lọc theo khách của ứng dụng đỏ ở SQLite, trên lab được chính sách dòng giữ); cổng khởi động và ruff đạt; sàn mới (1130 thu thập, 710 đạt); fingerprint `17de091a4f70` ghi. Chưa làm: giao diện, tài liệu, phần đóng. `4` hàm phép thử (3 dùng fixture `api`), nhánh PostgreSQL lab của tệp này cùng ba tệp của module hỗ trợ, thương mại và thanh 
+----- wrapped 304 | 252 chars
+[246/2] toán: 33 đạt (110,17 s). Tám lần chạy trên SQLite và ba lần trên lab mới đạt: 1 lỗi của mã và 6 lỗi của phép thử (ghi ở bảng lượt của lưu trữ). Phép thử kiểm kê mã định danh chạy riêng: đạt; route lập brief ghim với `brand_id` và `client_id`. |
+----- wrapped 305 | 693 chars
+| 12. Security requirements | Cô lập tenant ở cả ứng dụng và chính sách dòng; người của tenant khác và người liên hệ của khách khác nhận 404 như một mã không tồn tại; thương hiệu trong thân lập brief phải thuộc tenant và thuộc khách đó, không thì trả 404 và không ghi gì; nhân viên từ vai editor ghi brief và mục, người liên hệ của khách chỉ ghi lần duyệt của mình; lần duyệt và bản của mục chỉ nhận thêm, con trỏ bản đi từng bước một và lượt bàn giao do trigger giữ (42501 khi vi phạm ở PostgreSQL); người viết không tự duyệt được vì chỉ người liên hệ của khách ghi được lần duyệt; mỗi thao tác ghi của nhân viên có một sự kiện audit; không trường nào nhận bí mật; không ghi bí mật vào log. |
+----- wrapped 306 | 323 chars
+| 13. Documentation requirements | mục 0, mục 7, mục 8 (phiếu này), mục 11, mục 12 khi áp dụng; lưu trữ phần A (dòng lượt), phần B (quyết định về người duyệt, về bản đánh số của mục và về lượt bàn giao), phần D (số đo và fingerprint); khi đóng: dòng MKT-14 ở `docs/IMPLEMENTATION_STATUS.md` và `docs/PR9-TRACEABILITY.md`. |
+----- wrapped 307 | 376 chars
+| 14. Required evidence | `$W/evidence/AD-09/`; `$W/logs/AD-09a-*` (không kể tệp chứa token); script `$W/tmp/r70_sources.py` (nguồn), `$W/tmp/r70_inventory.py` (kiểm kê), `$W/tmp/r70_brief.py` (phiếu) và `$W/tmp/r70.py` (ghi sổ). Thêm ở lượt 12:04: `lab-facts.json`, `closing-facts-70.json`, `summary-lines-70.txt`, công cụ của lượt trong danh sách hash; `$W/logs/AD-09a-*`. |
+----- wrapped 308 | 908 chars
+[250/1] | 15. Stop, rollback, handoff | Dừng phần đang làm khi sắp quá 2 giờ giữ khóa: commit phần đã xanh, ghi phần dở ở trường này, để IN_PROGRESS. Hoàn nguyên bằng `git checkout`. Quyết định chờ chủ dự án, không chặn phần sandbox: ai duyệt ở tenant không có người liên hệ của khách (in-house) và agency có cần một bước duyệt nội bộ trước khi thương hiệu duyệt không; mẫu phát ngôn và «giữ đúng phạm vi» do ai duyệt, kiểm bằng người hay bằng mô hình; biểu mẫu đồng ý quyền hình ảnh theo thị trường. Việc ngoài tín hiệu nghiệm thu của module (ghi ở trường 7) lập hạng mục riêng khi bắt đầu. Lab cần cài dòng migration này trước khi chạy nhánh PostgreSQL lab. Bàn giao từ lượt 12:04: lượt 71 làm giao diện (trang brief cho nhân viên và cho người liên hệ của khách, hành trình Chromium ở 1440 px, 820 px và 390 px, sáng và tối, bằng bàn phím), cập nhật hai tài liệu của module, rồi rà sáu tiêu chí và đóng (có
+----- wrapped 309 | 353 chars
+[250/2]  thể trong cùng lượt). Lab đã cài dòng migration này (mức 1), cài lại sau khi sửa độ rộng cột `kind`. Lượt 13:13 ngày 13/12/2026: có khóa, không đổi mã, không ra kết quả kiểm chứng (lượt bị đứng khoảng một giờ sau khi đọc sổ; dừng theo quy tắc hai giờ trước phần giao diện); không có việc dang, cây sạch. Lượt 72 làm y như lời bàn giao ở trên. |
+
+(part E and part F are in the archive, not in this file)
+
+===== IMPLEMENTATION_STATUS.md: 183 lines | crlf 0 =====
+----- line 3 | 1673 chars
+**Thương mại (AGY-03) · sandbox, vòng tự động nội bộ ngày 13/12/2026; mục `AD-07` đóng ở mức L3 trong lab.** Một bản phạm vi công việc (SOW) có các bản đánh số: đổi giá hoặc phạm vi tạo ra bản mới; người liên hệ của khách ký bằng số bản và digest của bản đó, và chỉ ký được bản hiện tại, nên khi có thay đổi thì chữ ký của bản cũ hết hiệu lực. Đã có dữ liệu (3 bảng, 7 chính sách dòng), API (5 thao tác) và trang trong workspace (nhân viên lập hợp đồng và lập bản mới; người liên hệ của khách đọc bản hiện tại và ký; hành trình Chromium ở 1440 px, 820 px và 390 px, sáng và tối, bằng bàn phím). Bằng chứng ở mức L3 trong lab (tích hợp đã xác minh trong lab, chưa nghiệm thu nghiệp vụ): phép thử đi hết tín hiệu nghiệm thu «Thay đổi giá hoặc phạm vi SOW. Yêu cầu signoff đúng revision» và phép thử âm liên tenant, liên khách đạt trên SQLite và trên PostgreSQL lab trong máy phát triển; một sự kiện audit cho mỗi thao tác ghi của nhân viên, không có cho thao tác ký của người liên hệ của khách (có phép thử, đỏ khi tắt ghi audit); hành trình Chromium ở 1440 px, 820 px và 390 px, sáng và tối, bằng bàn phím: nhân viên lập hợp đồng và lập bản mới, người liên hệ của khách không ký được bản cũ sau khi agency đổi giá, ký bản hiện tại, hợp đồng có hiệu lực. Chưa chạy trên CI. Phần chưa làm, cần hạng mục riêng: proposal, service catalog, báo giá, order, hợp đồng, phụ lục, hóa đơn, thuế, chữ ký số, thông báo khi có bản mới. Chờ chủ dự án: ai là người có thẩm quyền ký phía agency; một SOW cần những trường nào để có giá trị pháp lý; thuế và tiền tệ. [API](../app/commercial.py) · [Phép thử API](../tests/test_commercial.py) · [Hành trình duyệt](../tests/browser_commercial.py)
+----- line 7 | 2105 chars
+**Thanh toán và thuê bao (SAA-05) · sandbox, vòng tự động nội bộ ngày 13/12/2026; mục `AD-08` đóng ở mức L3 trong lab.** Một agency có một thuê bao chia thành các kỳ đánh số; đổi gói có hiệu lực từ kỳ kế (không tính tiền theo tỷ lệ vì chưa có nhà cung cấp thanh toán); hủy giữ quyền dùng đến hết kỳ hiện tại; trước khi cấp việc, sổ các kỳ được đối chiếu với đồng hồ (đóng kỳ đã hết hạn, mở kỳ mới theo gói đang có hiệu lực, kết thúc thuê bao đã hủy) và lượt cấp được tính vào kỳ hiện tại; gửi lại một yêu cầu không tính hai lần. Đã có dữ liệu (4 bảng, 9 chính sách dòng), API (6 thao tác) và trang trong workspace cho nhân viên (chủ tenant và admin đăng ký, đổi gói, hủy; nhân viên từ vai editor cấp việc; người liên hệ của khách không có gì ở trang này; hành trình Chromium ở 1440 px, 820 px và 390 px, sáng và tối, bằng bàn phím). Bằng chứng ở mức L3 trong lab (tích hợp đã xác minh trong lab, chưa nghiệm thu nghiệp vụ): phép thử đi hết tín hiệu nghiệm thu «Đổi gói và hủy. Đối chiếu entitlement theo kỳ trước khi cấp việc.» và phép thử âm liên tenant, liên khách đạt trên SQLite và trên PostgreSQL lab trong máy phát triển; một sự kiện audit cho mỗi thao tác ghi của nhân viên (có phép thử, đỏ khi tắt ghi audit); hành trình Chromium ở ba độ rộng, sáng và tối, bằng bàn phím: chủ tenant đăng ký và đổi gói, nhân viên cấp việc trước và sau khi hủy, trang từ chối thao tác trên bản đã cũ và hiện thuê bao đã kết thúc khi kỳ hết hạn; người liên hệ của khách không có gì ở trang này. Chưa chạy trên CI. Phần chưa làm, cần hạng mục riêng: nhà cung cấp thanh toán, hóa đơn, thuế, hoàn tiền, tính tiền theo tỷ lệ, nhắc nợ, dùng thử và tín dụng, bảng điều khiển gói của người vận hành; cổng cấp việc mới là một đơn vị của module, chưa nối vào đường điều phối thật. Chờ chủ dự án: đổi gói có hiệu lực khi 
+nào và tính tiền theo tỷ lệ thế nào khi có nhà cung cấp thanh toán; đường điều phối nào phải qua cổng cấp việc và tenant chưa có thuê bao hiểu thế nào; hạn mức và giá của các gói thật. [API](../app/billing.py) · [Phép thử API](../tests/test_billing.py) · [Hành trình Chromium](../tests/browser_billing.py)
+----- line 83 | 368 chars
+| SAA-05, SAA-09 | Đặc tả; phần trong sandbox ở mức L3 trong lab | Chưa có hồ sơ nghiệm thu hệ thuê bao/PSP cho SAA-05 hoặc dịch vụ help desk/ticket/SLA cho SAA-09; mới có phần trong sandbox (thuê bao theo kỳ và cổng cấp việc của SAA-05 ở mục `AD-08`, sự cố và điều kiện khôi phục của SAA-09 ở mục `AD-06`), chưa nghiệm thu. [Đặc tả][prd] · [Truy vết lịch sử][trace] |
+----- line 98 | 101 chars
+| MKT-14 | Đặc tả | Chưa có run đủ điều kiện cho PR/Influencer/Events. [Đối chiếu từng module][mkt] |
+===== PR9-TRACEABILITY.md: 166 lines | crlf 0 =====
+----- line 33 | 915 chars
+| SAA-05 | Subscription & Billing | in_progress | [API](../app/billing.py) · [phép thử API](../tests/test_billing.py) · [hành trình Chromium](../tests/browser_billing.py); chạy cục bộ trên `main` nội bộ ngày 13/12/2026, chưa có URL CI | Thuê bao theo kỳ, đổi gói từ kỳ kế, hủy giữ quyền đến hết kỳ, cổng cấp việc có đối chiếu theo kỳ: có trong sandbox ở mức L3 trong lab: mục `AD-08` đóng ngày 13/12/2026 (phép thử đi hết tín hiệu nghiệm thu, phép thử âm liên tenant và liên khách, một sự kiện audit cho mỗi thao tác ghi của nhân viên, giao diện kiểm ở 1440 px, 820 px và 390 px, sáng và tối, bằng bàn phím); chưa nghiệm thu; PSP, hóa đơn, thuế, hoàn tiền, tính tiền theo tỷ lệ, nhắc nợ và nối cổng cấp việc vào đường điều phối thật còn mở ở hạng mục riêng; chờ chủ dự án: đổi gói có hiệu lực khi nào, đường điều phối nào phải qua cổng và tenant chưa có thuê bao hiểu thế nào, hạn mức và giá của các gói thật | mở |
+----- line 59 | 87 chars
+| MKT-14 | PR & Influence | not_started | — | Hợp đồng, quyền và kết quả sự kiện | mở |
+===== AMC-WORK-BREAKDOWN.md: 136 lines | crlf 0 =====
+----- line 46 | 120 chars
+| SAA-05 | Subscription & Billing | WF-24 | Đặc tả | Đổi gói và hủy. Đối chiếu entitlement theo kỳ trước khi cấp việc. |
+----- line 72 | 111 chars
+| MKT-14 | PR & Influence | WF-15 | Đặc tả | Duyệt quyền hình ảnh, claim và phát ngôn KOL trước khi bàn giao. |
+===== IMPLEMENTATION_STATUS.md around the SAA-05 paragraph =====
+4: 
+5: **Hỗ trợ và sự cố (SAA-09) · sandbox, vòng tự động nội bộ ngày 13/12/2026; mục `AD-06` đóng ở mức L3 trong lab.** Một sự cố được báo có owner, hai hạn theo mức 
+6: 
+7: **Thanh toán và thuê bao (SAA-05) · sandbox, vòng tự động nội bộ ngày 13/12/2026; mục `AD-08` đóng ở mức L3 trong lab.** Một agency có một thuê bao chia thành c
+8: 
+9: **Sau #73 · ACCEPTED cho hồ sơ preflight, AMC-OPS-QUAL-01A BLOCKED.** Tổng hợp Sales sandbox của #72 kết thúc tại receipt tiếp nhận, 0 báo giá, đơn hàng và doan
+10: 
+11: **#72 đã merge nội bộ; vòng vận hành dừng trước khi cấp request.** Sales acceptance chỉ đạt trên sandbox. 838 đạt, 2 skip là kết quả candidate Windows. Merge kh
+12: 

@@ -1,0 +1,28 @@
+### AD-04 · Đối chiếu tám phép thử âm bắt buộc với phép thử hiện có
+
+Đóng ở lượt định kỳ 00:22 ngày 12/12/2026. Mức đạt: L2 (kiểm kỹ thuật): tài liệu đối chiếu do script lập, mọi phép thử dẫn đến đều có trong mã nguồn lúc lập; không có tích hợp mới nên không ghi L3.
+
+Ưu tiên bậc 2, milestone M3 «bảo mật bắt buộc» (mở ở lượt này). Kết quả là đầu vào của AD-05.
+
+| Trường | Nội dung |
+|---|---|
+| 1. Task ID | AD-04. Khóa lượt lấy với mã `AD-04`. |
+| 2. Background | Tám phép thử âm bắt buộc ở `docs/SECURITY_AND_GA_BLOCKERS.md`. Repo có 167 tệp có hàm phép thử với 555 hàm `test_*`; chưa có phép thử hoặc tài liệu nào đối chiếu danh sách với thực tế. |
+| 3. Business objective | Chủ dự án và người tiếp quản biết dòng nào đã có phép thử, dòng nào chưa, để không tưởng bảo mật đã được kiểm trong khi chưa. |
+| 4. Canonical references | `docs/SECURITY_AND_GA_BLOCKERS.md`; `AGENTS.md`; `docs/AMC-MASTER-INSTRUCTIONS.md`; mục 3 và ghi chú khi rà điều lệ ở mục 12 của sổ; `tests/`. |
+| 5. Current baseline commit | `main` tại `5e29ead` (đầu lượt 00:12 ngày 12/12/2026). |
+| 6. Scope | Liệt kê mọi hàm `test_*` dưới `tests/`; với mỗi dòng yêu cầu tìm ứng viên theo tên hàm và tên tệp, đọc phần đầu và các câu khẳng định của phép thử then chốt, xếp mức phủ ba giá trị; nêu dòng thiếu. |
+| 7. Non-scope | Không viết phép thử mới (AD-05); không đổi mã; không chạy lại bộ test; không thay đánh giá bảo mật độc lập. |
+| 8. Functional requirements | Ma trận tám dòng: yêu cầu nguyên văn, phép thử dẫn đến được, mức phủ, dòng thiếu; mọi `tệp::hàm` liệt kê phải tồn tại. |
+| 9. Technical constraints | Chỉ đọc; số đếm lấy bằng script; không gọi mô hình. |
+| 10. Acceptance criteria | Ma trận phép thử → test, dòng thiếu được nêu. Đạt: `docs/AMC-SECURITY-NEGATIVE-TEST-MATRIX.md`, «có» 2 dòng, «một phần» 4 dòng, «chưa có» 2 dòng, 9 dòng thiếu. |
+| 11. Test requirements | Không có phép thử mới; script của lượt tự kiểm các tên hàm dẫn đến. |
+| 12. Security requirements | Không in ENVFILE; không dữ liệu cá nhân; tài liệu chỉ chứa tên tệp, tên hàm và mã trạng thái đọc được trong mã phép thử. |
+| 13. Documentation requirements | Mục 0, 7, 9, 11, 12 của sổ; lưu trữ A, B, C, E; tài liệu ma trận. |
+| 14. Required evidence | `$W/evidence/AD-04/inventory.json`; `$W/tmp/r20_inventory.py`, `$W/tmp/r20.py`. |
+| 15. Stop, rollback, handoff | Dừng khi hết thời gian ở trạng thái nhất quán; hoàn nguyên bằng `git checkout` hoặc xóa tệp mới. Bàn giao danh sách dòng thiếu cho AD-05. |
+
+**Kết quả.** Hai dòng đã có phép thử trực tiếp (cô lập khách trong cùng tenant; token thu hồi, ngân sách bằng không, duyệt hết hạn), bốn dòng chỉ phủ một phần, hai dòng chưa có phép thử nào; thiếu thêm trường hợp tenant bị tạm ngưng và việc khách này duyệt thay khách khác. 23 phép thử được dẫn đến. 9 dòng thiếu xếp cho AD-05.
+
+**Thách thức dành cho người phản biện.** (1) Hầu hết phép thử được xếp theo tên hàm; một tên có thể hứa nhiều hơn cái phép thử khẳng định. (2) «Chưa có» nghĩa là không thấy qua từ khóa và tên tệp; có thể có phép thử nằm ở tên không gợi ý. (3) Mức phủ do cùng một phiên tự xếp, chưa có người đọc độc lập. (4) Bộ phép thử không được chạy lại ở lượt này, nên «có» nghĩa là «có trong mã nguồn», không phải «đang xanh» ở cây hiện tại. (5) Dòng 5 không thể có phép thử khi sản phẩm chưa có bộ nhận webhook; việc hoãn nó là chấp nhận rủi ro đã ghi ở mục 11.
+

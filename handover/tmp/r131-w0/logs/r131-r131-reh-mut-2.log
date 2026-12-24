@@ -1,0 +1,10 @@
+tree 88b5a33 uncommitted=3 | mutation 2 (influence_item_step without its author clause: the move of the pointer to an existing revision written by another actor is accepted) against amc_test_r131_mut, started 12:36:24 on 2026-12-18
+.F                                                                       [100%]
+================================== FAILURES ===================================
+_ test_the_item_pointer_moves_only_to_the_next_revision_the_actor_wrote[postgres] _
+tests\test_influence.py:231: in test_the_item_pointer_moves_only_to_the_next_revision_the_actor_wrote
+    assert raw_sqlstate(bind, editor, owner["tenant"], ITEM_POINTER, names | {"revision": 2}) == "42501"
+E   AssertionError: assert None == '42501'
+E    +  where None = raw_sqlstate(Engine(postgresql+psycopg://amc_runtime:***@127.0.0.1:51500/amc_test_r131_mut), {'id': 'cd50e8a5-abd7-41d1-8777-333f40f5f065', 'tenant': '82fa4c65-5853-42d6-8386-1fc9b657ed1d', 'email': 'Editor-b6ca68fcd15247139b09556cb9d0ac7b@example.com', 'password': 'e9bdab9940474edbadae6a01e0b19c03', ...}, '618decbd-d301-4c5f-9794-b482533e74a1', 'UPDATE influence_items SET current_revision = :revision WHERE id = :i', ({'t': '618decbd-d301-4c5f-9794-b482533e74a1', 'i': '3c01a56e-922c-42eb-8c27-6c3fb831b8cb'} | {'revision': 2}))
+1 failed, 1 passed in 6.50s
+exit=1

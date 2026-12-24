@@ -1,0 +1,21 @@
+=== frozen section (6) mentions of the two status documents
+ugrep: error: error at position 652
+8f][\x80-\xbf][\x80-\xbf]){0,80}
+   exceeds complexity limits___/
+
+
+(end frozen)
+=== IMPLEMENTATION_STATUS.md: lines with MKT-14
+185 docs/IMPLEMENTATION_STATUS
+9:**Brief truyền thông và quyền duyệt (MKT-14) · sandbox, vòng tự động nội bộ ngày 13/12/2026; mục `AD-09` đóng ở mức L3 trong lab.** Một brief truyền thông (PR, KOL, sự kiện) của agency cho một khách gắn ba loại mục: quyền hình ảnh, claim về sản phẩm và phát ngôn KOL; mỗi mục có các bản đánh số. Nhân viên lập brief, thêm mục và sửa mục (mỗi lần sửa lập một bản mới); người liên hệ của khách đọc từng bản và duyệt bản hiện tại bằng số bản và digest của bản đó, nên một lần sửa làm lần duyệt trước hết hiệu lực; agency bàn giao brief khi m
+100:| MKT-14 | Đặc tả; phần trong sandbox ở mức L3 trong lab | Chưa có run đủ điều kiện cho PR/Influencer/Events; mới có phần trong sandbox (brief truyền thông với quyền hình ảnh, claim và phát ngôn KOL được người liên hệ của khách duyệt trước khi bàn giao ở mục `AD-09`), chưa nghiệm thu. [Đối chiếu từng module][mkt] |
+=== PR9-TRACEABILITY.md: lines with MKT-14
+166 docs/PR9-TRACEABILITY.md
+59:| MKT-14 | PR & Influence | in_progress | [API](../app/influence.py) · [phép thử API](../tests/test_influence.py) · [hành trình Chromium](../tests/browser_influence.py); chạy cục bộ trên `main` nội bộ ngày 13/12/2026, chưa có URL CI | Brief truyền thông với mục ba loại, bản đánh số của một mục, lần duyệt của người liên hệ theo số bản và digest, lượt bàn giao được giữ: có trong sandbox ở mức L3 trong lab: mục `AD-09` đóng ngày 13/12/2026 (phép thử đi hết tín hiệu nghiệm thu, phép thử âm liên tenant, liên khách và thương hiệu của khách khác, một sự kiện audit cho mỗi thao tác g
+=== last commits touching the two documents
+8e5b88c 2026-12-14 10:21:45 +0700 AD-57 close: module document docs/SUPPORT-OPERATIONS.md and the SAA-09 rows of the sta
+424b4f4 2026-12-14 04:16:31 +0700 Complete AD-58 (part-two contracts & annexes UI #/contracts, Chromium journeys, quote_
+4983d31 2026-12-13 14:04:54 +0700 State MKT-14 in the two module docs: the part in the sandbox is at L3 in the lab (AD-0
+8e5b88c 2026-12-14 10:21:45 +0700 AD-57 close: module document docs/SUPPORT-OPERATIONS.md and the SAA-09 rows of the sta
+424b4f4 2026-12-14 04:16:31 +0700 Complete AD-58 (part-two contracts & annexes UI #/contracts, Chromium journeys, quote_
+4983d31 2026-12-13 14:04:54 +0700 State MKT-14 in the two module docs: the part in the sandbox is at L3 in the lab (AD-0

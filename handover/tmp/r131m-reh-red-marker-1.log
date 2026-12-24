@@ -1,0 +1,14 @@
+=== 16:12:49 case red-marker attempt 1
+texts of the main session (both shapes in one file): REAL copy of r131-texts.json (sha256[:16] c2d27af429f10157)
+fictitious run lock: item=AD-61 started 2026-12-18T16:10:53 (release of run 130 at 11:20:34: gap 290 minutes); token fictitious
+item inputs: the REAL r131-item-files.txt, r131-doc-ready.txt and r131-matrix-row.txt of the tests agent
+=== 16:12:53 part A (rehearsal)
+A start 16:12:54
+REHEARSAL: no lock taken (run-begin is the main session's step), no model measure, no automation check, no facts scripts (the placeholder facts stand)
+RESULT: APPROVED
+A end 16:12:58
+fault written: one hex digit of the support-desk hash flipped in the marker
+=== 16:12:58 part ITEM (real)
+ITEM start 16:12:59
+SHA256 DIFFERS FROM THE MARKER FOR tests/test_support_desk.py: 253a0e660e664eb7fe00555cebf096c9c3ca1ab08e4983f2a618573b0e5ac07b vs 203a0e660e664eb7fe00555cebf096c9c3ca1ab08e4983f2a618573b0e5ac07b
+RED OK: part ITEM refused at the sha256 check (exit 1), HEAD still 88b5a33, the three copied files stand uncommitted (the case of the run book addendum)

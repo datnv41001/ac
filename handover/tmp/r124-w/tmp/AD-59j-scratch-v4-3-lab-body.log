@@ -1,0 +1,307 @@
+EEE                                                                      [100%]
+=================================== ERRORS ====================================
+_ ERROR at setup of test_the_note_of_a_refund_decision_is_kept_with_the_refund[sqlite] _
+tests\agency_fixtures.py:20: in api
+    yield request.getfixturevalue("client")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\conftest.py:24: in client
+    with TestClient(app) as c:
+         ^^^^^^^^^^^^^^^
+..\..\..\..\work\review-venv\Lib\site-packages\starlette\testclient.py:572: in __enter__
+    portal.call(self.wait_startup)
+..\..\..\..\work\review-venv\Lib\site-packages\anyio\from_thread.py:347: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\concurrent\futures\_base.py:456: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+..\..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\concurrent\futures\_base.py:401: in __get_result
+    raise self._exception
+..\..\..\..\work\review-venv\Lib\site-packages\anyio\from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\work\review-venv\Lib\site-packages\starlette\testclient.py:608: in wait_startup
+    await receive()
+..\..\..\..\work\review-venv\Lib\site-packages\starlette\testclient.py:599: in receive
+    self.task.result()
+..\..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\concurrent\futures\_base.py:449: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+..\..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\concurrent\futures\_base.py:401: in __get_result
+    raise self._exception
+..\..\..\..\work\review-venv\Lib\site-packages\anyio\from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\work\review-venv\Lib\site-packages\starlette\testclient.py:589: in lifespan
+    await self.app(scope, self.stream_receive.receive, self.stream_send.send)
+..\..\..\..\work\review-venv\Lib\site-packages\fastapi\applications.py:1211: in __call__
+    await lifespan(
+..\..\..\..\work\review-venv\Lib\site-packages\fastapi\telemetry\_runtime.py:238: in lifespan
+    await app(scope, wrapped_receive, wrapped_send)
+..\..\..\..\work\review-venv\Lib\site-packages\starlette\applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\..\..\work\review-venv\Lib\site-packages\starlette\middleware\errors.py:151: in __call__
+    await self.app(scope, receive, send)
+..\..\..\..\work\review-venv\Lib\site-packages\fastapi\telemetry\_asgi.py:151: in __call__
+    await self.app(scope, receive, send)
+..\..\..\..\work\review-venv\Lib\site-packages\fastapi\_body_limit.py:80: in __call__
+    await self.app(scope, receive, send)
+..\..\..\..\work\review-venv\Lib\site-packages\starlette\middleware\exceptions.py:49: in __call__
+    await self.app(scope, receive, send)
+..\..\..\..\work\review-venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+..\..\..\..\work\review-venv\Lib\site-packages\starlette\routing.py:683: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:2916: in app
+    await self.lifespan(scope, receive, send)
+..\..\..\..\work\review-venv\Lib\site-packages\starlette\routing.py:661: in lifespan
+    async with self.lifespan_context(app) as maybe_state:
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:257: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:257: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:257: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:257: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:257: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:257: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:257: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:257: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:257: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:257: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:257: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:257: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:257: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:257: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:257: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:257: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:257: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:257: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:257: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:257: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:257: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:257: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:257: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:257: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:257: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:257: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:257: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:257: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:257: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:257: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:257: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:257: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:257: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:257: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:257: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:257: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+app\main.py:76: in lifespan
+    prepare_database(engine)
+app\database.py:185: in prepare_database
+    raise RuntimeError("Run the migration publisher to install the billing module")
+E   RuntimeError: Run the migration publisher to install the billing module
+_ ERROR at setup of test_the_note_of_a_refund_decision_is_kept_with_the_refund[postgres] _
+tests\agency_fixtures.py:24: in api
+    with postgres_api() as api:
+         ^^^^^^^^^^^^^^
+..\..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+tests\agency_fixtures.py:38: in postgres_api
+    assert not app.dependency_overrides
+E   assert not {<function get_db at 0x000002A7A3801800>: <function client.<locals>.override_db at 0x000002A7A5DB6B60>}
+E    +  where {<function get_db at 0x000002A7A3801800>: <function client.<locals>.override_db at 0x000002A7A5DB6B60>} = <fastapi.applications.FastAPI object at 0x000002A7A4B50D40>.dependency_overrides
+_ ERROR at setup of test_the_note_of_a_refund_decision_is_kept_by_the_database _
+tests\test_billing_payments.py:563: in lab
+    with postgres_api() as real:
+         ^^^^^^^^^^^^^^
+..\..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+tests\agency_fixtures.py:38: in postgres_api
+    assert not app.dependency_overrides
+E   assert not {<function get_db at 0x000002A7A3801800>: <function client.<locals>.override_db at 0x000002A7A5DB6B60>}
+E    +  where {<function get_db at 0x000002A7A3801800>: <function client.<locals>.override_db at 0x000002A7A5DB6B60>} = <fastapi.applications.FastAPI object at 0x000002A7A4B50D40>.dependency_overrides
+35 deselected, 3 errors in 1.27s
+pytest exit=1

@@ -1,0 +1,7 @@
+written amc-run-128-closed.md 10349 chars
+MEMORY.md: 45 lines, 12625 bytes
+project location: OPEN-RUN bullet replaced by the state bullet of run 128 at line 31
+clauses appended: feedback/amc-closing-with-two-long-suites.md 1
+clauses appended: feedback/amc-run-preparation-pitfalls.md 1
+clauses appended: derive-counters-and-silent-checks.md 1
+clauses appended: feedback/amc-rehearse-before-lock.md 1

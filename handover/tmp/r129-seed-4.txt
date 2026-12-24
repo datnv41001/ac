@@ -1,0 +1,2 @@
+run 129 spot check on Git HEAD 7dbd3be: 40 ok, 1 red
+RED   journal row of this run: first row, six cells, both ends | 5 separators

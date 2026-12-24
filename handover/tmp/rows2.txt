@@ -1,0 +1,6 @@
+14:| Milestone | M1 đã chốt ở L3 trong lab. M2 · năng lực AI đang làm: `AD-25` đóng ở L3 ở lượt 18:
+18:| Lịch | Lời gọi vẫn trùng khít với bản sao (lần kiểm gần nhất 12/12/2026 lúc 10:26). Ứng d�
+137:| AD-05 | 2 · Viết phép thử âm còn thiếu theo AD-04, sửa lỗi lộ ra | Mỗi dòng có test trên SQLi
+367:| Giai đoạn | 3 · Sản phẩm marketing lõi (luồng Mộc; M1 đã chốt ở L3; hiện tại M3 bảo mật
+369:| Kiểm thử | Mặc định 1030 phép thử trên SQLite: 664 đạt, 366 bỏ qua, 0 lỗi, 0 xfail, 43 subtest
+386:| Kế tiếp | M3: AD-05 tiếp tục (11 thao tác còn lại của dòng 3, rồi phần dở của dòng 8, rồ

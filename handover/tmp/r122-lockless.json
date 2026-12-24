@@ -1,0 +1,110 @@
+[
+ {
+  "tally": "2026-12-16T13:49:10 BLOCKED AD-59",
+  "at": "13:49 ngày 16/12/2026",
+  "kind": "`BLOCKED`",
+  "cause": "động cơ Docker Desktop hỏng từ 10:45 và bị đặt lại về mặc định lúc 13:18 nên lab mất dữ liệu, không chạy được nhánh PostgreSQL lab, không lấy khóa, không sửa sổ, không commit"
+ },
+ {
+  "tally": "2026-12-16T14:16:36 BLOCKED AD-59",
+  "at": "14:16 ngày 16/12/2026",
+  "kind": "`BLOCKED`",
+  "cause": "Docker Desktop vẫn chưa được mở lại từ 13:20 nên lab chưa dựng lại được, không chạy được nhánh PostgreSQL lab, không lấy khóa, không sửa sổ, không commit"
+ },
+ {
+  "tally": "2026-12-16T14:23:54 BLOCKED AD-59",
+  "at": "14:23 ngày 16/12/2026",
+  "kind": "`BLOCKED`",
+  "cause": "Docker Desktop vẫn chưa chạy ở lượt đến thứ ba liên tiếp nên lab chưa dựng lại được, không chạy được nhánh PostgreSQL lab, không lấy khóa, không sửa sổ, không commit; điều kiện tạm dừng lịch đã thoả nhưng công cụ tạm dừng báo lịch đã tạm dừng từ trước nên không có gì thay đổi, đã báo chủ dự án"
+ },
+ {
+  "tally": "2026-12-16T14:31:32 BLOCKED AD-59",
+  "at": "14:31 ngày 16/12/2026",
+  "kind": "`BLOCKED`",
+  "cause": "trạng thái dừng từ 14:27 vì ba lượt liên tiếp cùng lỗi môi trường, Docker Desktop vẫn chưa chạy nên không lấy khóa, không sửa sổ, không commit, chờ chủ dự án khắc phục và báo tiếp tục"
+ },
+ {
+  "tally": "2026-12-16T14:35:00 BLOCKED AD-59",
+  "at": "14:35 ngày 16/12/2026",
+  "kind": "`BLOCKED`",
+  "cause": "trạng thái dừng từ 14:27 vì ba lượt liên tiếp cùng lỗi môi trường, Docker Desktop vẫn chưa chạy nên không lấy khóa, không sửa sổ, không commit, chờ chủ dự án khắc phục và báo tiếp tục"
+ },
+ {
+  "tally": "2026-12-16T14:36:08 BLOCKED AD-59",
+  "at": "14:36 ngày 16/12/2026",
+  "kind": "`BLOCKED`",
+  "cause": "trạng thái dừng từ 14:27 vì ba lượt liên tiếp cùng lỗi môi trường, Docker Desktop vẫn chưa chạy nên không lấy khóa, không sửa sổ, không commit, chờ chủ dự án khắc phục và báo tiếp tục"
+ },
+ {
+  "tally": "2026-12-16T14:36:45 BLOCKED AD-59",
+  "at": "14:36 ngày 16/12/2026",
+  "kind": "`BLOCKED`",
+  "cause": "trạng thái dừng từ 14:27 vì ba lượt liên tiếp cùng lỗi môi trường, Docker Desktop vẫn chưa chạy nên không lấy khóa, không sửa sổ, không commit, chờ chủ dự án khắc phục và báo tiếp tục"
+ },
+ {
+  "tally": "2026-12-16T14:37:33 BLOCKED AD-59",
+  "at": "14:37 ngày 16/12/2026",
+  "kind": "`BLOCKED`",
+  "cause": "trạng thái dừng từ 14:27 vì ba lượt liên tiếp cùng lỗi môi trường, Docker Desktop vẫn chưa chạy nên không lấy khóa, không sửa sổ, không commit, chờ chủ dự án khắc phục và báo tiếp tục"
+ },
+ {
+  "tally": "2026-12-16T14:38:20 BLOCKED AD-59",
+  "at": "14:38 ngày 16/12/2026",
+  "kind": "`BLOCKED`",
+  "cause": "trạng thái dừng từ 14:27 vì ba lượt liên tiếp cùng lỗi môi trường, Docker Desktop vẫn chưa chạy nên không lấy khóa, không sửa sổ, không commit, chờ chủ dự án khắc phục và báo tiếp tục"
+ },
+ {
+  "tally": "2026-12-16T14:39:20 BLOCKED AD-59",
+  "at": "14:39 ngày 16/12/2026",
+  "kind": "`BLOCKED`",
+  "cause": "trạng thái dừng từ 14:27 vì ba lượt liên tiếp cùng lỗi môi trường, Docker Desktop vẫn chưa chạy nên không lấy khóa, không sửa sổ, không commit, chờ chủ dự án khắc phục và báo tiếp tục"
+ },
+ {
+  "tally": "2026-12-16T14:40:01 BLOCKED AD-59",
+  "at": "14:40 ngày 16/12/2026",
+  "kind": "`BLOCKED`",
+  "cause": "trạng thái dừng từ 14:27 vì ba lượt liên tiếp cùng lỗi môi trường, Docker Desktop vẫn chưa chạy nên không lấy khóa, không sửa sổ, không commit, chờ chủ dự án khắc phục và báo tiếp tục"
+ },
+ {
+  "tally": "2026-12-16T14:40:43 BLOCKED AD-59",
+  "at": "14:40 ngày 16/12/2026",
+  "kind": "`BLOCKED`",
+  "cause": "trạng thái dừng từ 14:27 vì ba lượt liên tiếp cùng lỗi môi trường, Docker Desktop vẫn chưa chạy nên không lấy khóa, không sửa sổ, không commit, chờ chủ dự án khắc phục và báo tiếp tục"
+ },
+ {
+  "tally": "2026-12-16T14:41:24 BLOCKED AD-59",
+  "at": "14:41 ngày 16/12/2026",
+  "kind": "`BLOCKED`",
+  "cause": "trạng thái dừng từ 14:27 vì ba lượt liên tiếp cùng lỗi môi trường, Docker Desktop vẫn chưa chạy nên không lấy khóa, không sửa sổ, không commit, chờ chủ dự án khắc phục và báo tiếp tục"
+ },
+ {
+  "tally": "2026-12-16T14:42:01 BLOCKED AD-59",
+  "at": "14:42 ngày 16/12/2026",
+  "kind": "`BLOCKED`",
+  "cause": "trạng thái dừng từ 14:27 vì ba lượt liên tiếp cùng lỗi môi trường, Docker Desktop vẫn chưa chạy nên không lấy khóa, không sửa sổ, không commit, chờ chủ dự án khắc phục và báo tiếp tục"
+ },
+ {
+  "tally": "2026-12-16T14:42:53 BLOCKED AD-59",
+  "at": "14:42 ngày 16/12/2026",
+  "kind": "`BLOCKED`",
+  "cause": "trạng thái dừng từ 14:27 vì ba lượt liên tiếp cùng lỗi môi trường, Docker Desktop vẫn chưa chạy nên không lấy khóa, không sửa sổ, không commit, chờ chủ dự án khắc phục và báo tiếp tục"
+ },
+ {
+  "tally": "2026-12-16T14:45:24 BLOCKED AD-59",
+  "at": "14:45 ngày 16/12/2026",
+  "kind": "`BLOCKED`",
+  "cause": "trạng thái dừng từ 14:27 vì ba lượt liên tiếp cùng lỗi môi trường, Docker Desktop vẫn chưa chạy nên không lấy khóa, không sửa sổ, không commit, chờ chủ dự án khắc phục và báo tiếp tục"
+ },
+ {
+  "tally": "2026-12-16T14:46:12 BLOCKED AD-59",
+  "at": "14:46 ngày 16/12/2026",
+  "kind": "`BLOCKED`",
+  "cause": "trạng thái dừng từ 14:27 vì ba lượt liên tiếp cùng lỗi môi trường, Docker Desktop vẫn chưa chạy nên không lấy khóa, không sửa sổ, không commit, chờ chủ dự án khắc phục và báo tiếp tục"
+ },
+ {
+  "tally": "2026-12-16T14:47:04 BLOCKED AD-59",
+  "at": "14:47 ngày 16/12/2026",
+  "kind": "`BLOCKED`",
+  "cause": "trạng thái dừng từ 14:27 vì ba lượt liên tiếp cùng lỗi môi trường, Docker Desktop vẫn chưa chạy nên không lấy khóa, không sửa sổ, không commit, chờ chủ dự án khắc phục và báo tiếp tục"
+ }
+]

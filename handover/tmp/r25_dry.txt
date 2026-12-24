@@ -1,0 +1,6 @@
+r25: ledger lines 19, archive lines 16, lesson lines 2, problems 0
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r25.py", line 174, in <module>
+    assert c.write() == "written"
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

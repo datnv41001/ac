@@ -1,0 +1,98 @@
+NOTE: /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r129-records-clone exists from an earlier attempt; this attempt clones into /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r129-records-clone-25
+=== setup (attempt 25, PLACEHOLDER documents, clone /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r129-records-clone-25) ===
+placeholder probe r129m-probe-A.log: 3 verdict lines
+placeholder probe r129m-probe-B.log: 3 verdict lines
+placeholder mutation log AD-59d-mutate.log: RESULT: 10 of 10 mutations killed; controls that stayed gree…
+placeholder mutation log AD-59g-mut-lab-1.log: RESULT: 17 of 17 mutations killed; controls that stayed gree…
+placeholder mutation log AD-59k-mut-lab-1.log: RESULT: 36 of 36 mutations killed; controls that stayed gree…
+fictitious run-begin token never written (no *run-begin* file is created or read); lock 2026-12-18T08:04:45 (release of run 128 at 06:02:01: gap 122 minutes)
+doccheck stub written to the workspace (DOCCHECK override for the rehearsal)
+document clone docs/BILLING-OPERATIONS.md: 3 anchor(s) replaced by the placeholder sentence
+document clone docs/IMPLEMENTATION_STATUS.md: 4 anchor(s) replaced by the placeholder sentence
+document clone docs/PR9-TRACEABILITY.md: 1 anchor(s) replaced by the placeholder sentence
+document clone ready: three documents modified, placeholders applied (8 anchors); no commit
+r129-agent-w ready under C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r129-agent-w; document clone (SRC for part DOC) under C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY
+documents taken from: C:/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r129-clone (uncommitted; REAL documents of tmp/r129-clone, the REAL document check runs)
+=== part A (rehearsal: the REAL fingerprint check at the head of the clone) ===
+A start 08:14:48
+REHEARSAL: no lock taken (run-begin is the main session's step), no model measure, no automation check
+RESULT: APPROVED
+A end 08:14:52
+=== DOC (copy the three documents, field 10 by command, the document check, the item commit) ===
+NAMES: RESULT: names 313 of 313 names found
+RESULT: names 313 of 313 names found; statement checks 52 ok, 0 failed
+AD-59 closed at L3 in lab: Thanh toán giả định, hóa đơn, hoàn tiền và nhắc nợ trong sandbox (AD-08, AD-59; module SAA-05) — the writing run of the closing on the two measurements of run 128 (no code ch
+item commit message -> r129-commit-msg-item.txt (1856 chars)
+AD-59 closed at L3 in lab: Thanh toán giả định, hóa đơn, hoàn tiền và nhắc nợ trong sandbox (AD-08, AD-59; module SAA-05) �
+ docs/BILLING-OPERATIONS.md    | 6 +++---
+ docs/IMPLEMENTATION_STATUS.md | 4 ++--
+ docs/PR9-TRACEABILITY.md      | 2 +-
+ 3 files changed, 6 insertions(+), 6 deletions(-)
+64d6558 2026-12-18 08:14:59 +0700 AD-59 closed at L3 in lab: Thanh toán giả định, hóa đơn, hoàn tiền và nhắc nợ trong sandbox (AD-08,
+253e07b 2026-12-18 06:01:53 +0700 AD-59 run 128 records: measurement of the closing arms on tree b17a914: full PostgreSQL suite 1310 passed, 3 failed 
+document check (committed tree) exit 0
+the two document checks are identical from line 2 on
+RESULT: APPROVED
+item commit 64d6558 recorded in /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r129-agent-w/tmp/r129-item-commit-rehearsal.txt
+DOC end 08:15:03
+item commit 64d6558
+tool in workspace identical: run_close.py
+tool in workspace identical: run_docs_lib.py
+tool in workspace identical: r129.py
+tool in workspace identical: r129_field10.py
+tool in workspace identical: r129_messages.py
+tool in workspace identical: r129_title.py
+tool in workspace identical: r129_item_message.py
+tool in workspace identical: r129_spotcheck.py
+tool in workspace identical: r129_evidence.py
+tool in workspace identical: r129_previewdiff.py
+=== dry run of r129.py — part C without WRITE=1 stops here for the preview reading ===
+REHEARSAL: the model after-measure is NOT taken (its tool lists Docker containers; off limits in the records rehearsal); the placeholder of the setup stands
+dry run exit 0 (log /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r129-agent-w/logs/AD-59o-dry-1.out)
+r129: ledger lines 17, archive lines 24, lesson lines 0, problems 0
+dry run complete
+STOP HERE: the main session reads /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r129-agent-w/tmp/r129_preview.txt span by span, then re-runs with WRITE=1
+C end 08:15:07
+preview lines: 53
+=== preview diff against the records of run 128 (read by the main session in the real run) ===
+273 lines (345 wrapped), 134399 chars -> r129-previewdiff.txt
+=== part C (WRITE=1: real write on the clone, dupecheck, shape check, guard, messages, records commit) ===
+written
+record documents with 0 unterminated rows: 3
+guard counters from the closing: GUARD 129 127 2 45 6 30 62 26
+protected ledger sections identical to HEAD: 6
+sections changed: ['## 0. Trạng thái hiện tại', '## 7. Hạng mục', '## 8. Phiếu hạng mục đang làm', '## 9. Milestone hiện tại và tiêu c', '## 11. Rủi ro và blocker', '## 12. Bảng điều khiển và chi phí']
+archive numstat: 0 removed, 32 added
+token and secret scan of the diff: clean
+counters [129, 127, 2, 45, 6, 30] | items 62 | DONE 26
+records subject: 740 chars | body 3033 chars | head 64d6558 | message at C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r129-agent-w\tmp\r129-commit-msg-records.txt
+c300c39 2026-12-18 08:15:31 +0700 AD-59 run 129 records: AD-59 closed at L3 in lab on the measurements of run 128 (full PostgreSQL
+64d6558 2026-12-18 08:14:59 +0700 AD-59 closed at L3 in lab: Thanh toán giả định, hóa đơn, hoàn tiền và nhắc nợ t
+253e07b 2026-12-18 06:01:53 +0700 AD-59 run 128 records: measurement of the closing arms on tree b17a914: full PostgreSQL suite 13
+REHEARSAL END (no backup, no release)
+C end 08:15:32
+=== release simulated (backup/HEAD updated, fictitious lock removed, fictitious release log) ===
+=== spot check ===
+ok    the journeys arm log summary equals the facts
+ok    the three documents at HEAD say closed and carry none of the stale phrases
+ok    the in_progress and «mở» cells of the PR9 SAA-05 row stay
+ok    records commit touches the two record documents that changed (no lesson this run: the unchanged lessons file stages nothing)
+ok    parent is the item commit: the three documents, subject of the closing
+ok    the code of HEAD equals the measured tree and the floor tree (only docs/ differ)
+ok    the backup equals HEAD; nothing uncommitted
+ok    the records commit sits directly on the rehearsal item commit, which sits directly on 253e07b
+=== spot check with the seeds (each must go red) ===
+RED   item row is DONE with the closing | số đo của lượt 128 (cây mã không đổi, không chạy lại test), ba tài liệu của hạng mục ở `64d6558`, phiếu và thách thức ph�
+RED   counter Trong đó có tiến triển | 126
+RED   item row is DONE with the closing | ên hai số đo của lượt 113 (cây mã không đổi, không chạy lại test), ba tài liệu của hạng mục ở `64d6558`, phiếu và thách th�
+RED   journal row of this run: first row, six cells, both ends | 5 separators
+RED   «Lượt trước» describes this run | | Lượt trước | Lượt định kỳ 2026-12-18, 08:04 đến 08:15: `AD-59` (đóng ở mức L3 trong lab), không gọi mô hình. Lượt ghi c
+RED   the archived sheet keeps its 15 fields with the closing texts | 15
+RED   checkpoint head names run 130 | 1
+RED   section-11 contrast row carries the repair and the classification | 
+RED   measurement row of this run | 0
+RED   «Lượt trước» describes this run | | Lượt trước | Lượt định kỳ 2026-12-18, 08:04 đến 08:15: `AD-59` (đóng ở mức L3 trong lab), không gọi mô hình. Lượt ghi c
+=== evidence (post-release tool on the simulated release) ===
+evidence of run 129: 32 files incl. summary-lines-129.txt and labels-129.txt; tools hashed: 11; evidence files hashed: 49; dry logs: 1
+skipped: ['skip backup-129.log (AD-59o-backup.log absent)', 'skip release-title-129.txt (r129-release-title.txt absent)', 'skip release-text-129.txt (r129-release-text.txt absent)', 'skip item-commit-129.txt (r129-item-commit.txt absent)']
+rehearsal REAL (attempt 25) end 08:15:37

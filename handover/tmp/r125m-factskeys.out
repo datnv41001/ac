@@ -1,0 +1,178 @@
+run = 125
+label = "AD-59k"
+at = "23:27"
+day = "17/12/2026"
+write_day = "17/12/2026"
+item = "AD-59"
+kind = "the refusals and `except` branches of part three measured (the two copies of the guard of write_run removed FIRST, app/billing_payments.py -6 lines, behaviour unchanged; fingerprint no. 223 with NO migrate; the floor moves to the
+mode = "finished"
+head = "13eddc9"
+head_full = "13eddc926e2225fbd24bb568f797f957743b159f"
+sheet_commit = "e780cb1"
+prev = "3ac49c4"
+files = ["app/billing_payments.py", "migrations/registry-runtime.lock.json", "tests/test_billing_payments.py"]
+files_count = 3
+sheet: {at, day, amend11, note_budget, amend8}
+  at = "23:08"
+  day = "17/12/2026"
+  amend11 = 296
+  note_budget = 203
+  amend8 = 2079
+lock = "item=AD-59\nstarted=2026-12-17T23:08:00"
+lock_day = "2026-12-17"
+gap = 140
+prev_release = "20:47:13"
+calls: {before, after, used}
+  before = 0
+  after = 0
+  used = 0
+app: {enabled, status, checked}
+  enabled = 1
+  status = "active"
+  checked = "23:08"
+counters_before = [124, 122, 2, 45, 1, 25]
+counters_after = [125, 123, 2, 45, 2, 26]
+tally_delta = 0
+items: {total, done, tally}
+  total = 62
+  done = 25
+  tally: {DONE, OPEN, BLOCKED-OWNER, IN_PROGRESS}
+    DONE = 25
+    OPEN = 33
+    BLOCKED-OWNER = 3
+    IN_PROGRESS = 1
+code: {versions, app_removed, tests_added, guards_left, funcs_payments}
+  versions = [1, 2, 3, 4, 5]
+  app_removed = 6
+  tests_added = 171
+  guards_left = 1
+  funcs_payments = 26
+tests: {sqlite, lab, sqlite_seconds, lab_seconds}
+  sqlite = [42, 48]
+  lab = [90]
+  sqlite_seconds = "35.35"
+  lab_seconds = "109.66"
+mutations: {killed, total, controls_green, controls_total, log, funcs, rehearsals}
+  killed = 36
+  total = 36
+  controls_green = 3
+  controls_total = 3
+  log = "AD-59k-mut-lab-1.log"
+  funcs = ["add_payment", "add_refund", "conflict_of", "decide_refund", "record_refund", "run_schedule", "set_policy", "write_decision", "write_payment", "write_record", "write_refund", "write_run"]
+  rehearsals: {before_word_repair, after, masked, unfixed36, mut25}
+    before_word_repair = [35, 36]
+    after = [36, 36]
+    masked = "SURVIVED on both arms on the unfixed clone"
+    unfixed36 = "BROKEN, occurs 3 times"
+    mut25 = "KILLED after the word repair"
+fingerprint: {fp, full, count, old_count, old_fp, python, appended, append_day, draft, no_migrate, clone_fp}
+  fp = "8102935b98cf"
+  full = "8102935b98cf291594f87c1b2c8437bcc67313bcdefd05031749ab8f764d6287"
+  count = 223
+  old_count = 222
+  old_fp = "2d202fae656d"
+  python = "cpython-3.12.16"
+  appended = "23:08"
+  append_day = "17/12/2026"
+  draft = false
+  no_migrate = true
+  clone_fp = "8102935b98cf291594f87c1b2c8437bcc67313bcdefd05031749ab8f764d6287"
+next_run = 126
+next_r32 = 131
+ordinal_after = 4
+grown: {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15}
+  1 = 0
+  2 = 0
+  3 = 0
+  4 = 0
+  5 = 475
+  6 = 0
+  7 = 0
+  8 = 0
+  9 = 0
+  10 = 690
+  11 = 178
+  12 = 0
+  13 = 0
+  14 = 217
+  15 = 949
+total_growth: {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15}
+  1 = 0
+  2 = 0
+  3 = 0
+  4 = 0
+  5 = 475
+  6 = 0
+  7 = 0
+  8 = 2079
+  9 = 0
+  10 = 690
+  11 = 474
+  12 = 0
+  13 = 0
+  14 = 217
+  15 = 949
+field10_len = 689
+field11_len = 177
+default: {collected, passed, skipped, subtests, seconds, exit, suite_at, suite_day, old_floor, old_head, old_head_files, delta_collected, delta_passed, delta_skipped}
+  collected = 1319
+  passed = 798
+  skipped = 521
+  subtests = 43
+  seconds = "604.83"
+  exit = 0
+  suite_at = "23:26"
+  suite_day = "17/12/2026"
+  old_floor = [1313, 795, 518, 43]
+  old_head = "2fb45c4"
+  old_head_files = 8
+  delta_collected = 6
+  delta_passed = 3
+  delta_skipped = 3
+reader: {lines, chars, tokens, tools, seconds}
+  lines = 426
+  chars = 295846
+  tokens = 4396942
+  tools = 113
+  seconds = 1548
+dead_agents_of_124: {wrong, correct, utc, reset_at, totalTokens, erratum}
+  wrong = "19:11"
+  correct = "18:11"
+  utc = "11:11:27 và 11:11:47 UTC"
+  reset_at = "19:43:33"
+  totalTokens = null
+  erratum = "archive part A, above the run-124 journal row"
+repairs: {part_two_journey, checkpoint_part_F, floor_head_files, cc_message}
+  part_two_journey = "named not done by runs 123 and 124 wrongly; fixed in run 121 (part B row 16/12/2026)"
+  checkpoint_part_F = "the run-113 journal row stands in part A"
+  floor_head_files = "2fb45c4 changed 8 files; the demoted entry now names eight"
+  cc_message = "cc8bc9c says archive +17, numstat gives 18"
+carried_reports: {dup_ad070809, dup_ad575860, dup_stage, dup_sqlite, pg_sentence, pg_rerun_run, f6_pages}
+  dup_ad070809 = [2, 2, 2]
+  dup_ad575860 = [2, 2, 2]
+  dup_stage = 2
+  dup_sqlite = 1
+  pg_sentence = 1
+  pg_rerun_run = "113"
+  f6_pages = 2
+blocker: {blocker_bad, blocker_cells, blocker_head_pos}
+  blocker_bad = 10
+  blocker_cells = 4
+  blocker_head_pos = 2
+decisions: {before, after, row_carried, mismatch}
+  before = 11
+  after = 13
+  row_carried = 12
+  mismatch = true
+prep: {sql_reh, sql_reh_seconds, lab_reh, lab_reh_seconds, reh1, reh2, opt_tails}
+  sql_reh = [42, 48]
+  sql_reh_seconds = "37.35"
+  lab_reh = 90
+  lab_reh_seconds = "111.57"
+  reh1 = [35, 36, 3, 3]
+  reh2 = [36, 36, 3, 3]
+  opt_tails: {reh_default, sqlite_reh2, lab_reh2}
+    reh_default = "pytest exit=0"
+    sqlite_reh2 = "pytest exit=0"
+    lab_reh2 = "pytest exit=0"
+lesson = "Một khối lệnh đứng ba lần không đổi hành vi nhưng che đột biến của chính nó: trước khi đo đột biến, đếm bằng lệnh các khối lặp trong hàm được đo (lượt 125: `write_run`); và hai lời từ chối dùng chung một từ («thành công») thì phé

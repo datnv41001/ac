@@ -1,0 +1,241 @@
+===== test_support_desk.py::test_only_this_tenant_and_this_client_see_or_change_an_incident | lines 170-225 | 56 lines
+   assert api.get(url, headers=stranger["headers"]).status_code == 404
+   assert api.post(url + "/owner", headers=stranger["headers"], json={"owner_id": stranger["id"]}).status_code == 404
+   assert api.post(url + "/acknowledge", headers=stranger["headers"]).status_code == 404
+   assert api.post(url + "/resolution", headers=stranger["headers"]).status_code == 404
+   assert api.post(url + "/conditions", headers=stranger["headers"], json={"requirement": "Anything"}).status_code == 404
+   assert api.post(other, headers=stranger["headers"], json=report(client_id=client_a, brand_id=brand_a)).status_code == 404
+   assert api.get(other, headers=stranger["headers"]).json() == []
+   assert api.get(url, headers=bob["headers"]).status_code == 404
+   assert api.get(path, headers=bob["headers"]).json() == []
+   assert api.post(path, headers=bob["headers"], json=report(**body)).status_code == 404, body
+   assert api.post(url + "/conditions/" + str(uuid4()) + "/confirmation", headers=bob["headers"], json={"note": "Not mine"}).status_code == 404
+   assert [item["id"] for item in api.get(path, headers=owner["headers"]).json()] == [mine["id"]]
+   assert (api.get(url, headers=owner["headers"]).json()["owner_id"], api.get(url, headers=alice["headers"]).status_code) == (None, 200)
+   assert (by_brand["client_id"], by_brand["brand_id"]) == (client_a, brand_a)
+   assert api.post(path, headers=owner["headers"], json=report(client_id=client_b, brand_id=brand_a)).status_code == 404
+   assert raw_report(bind, stranger, owner["tenant"], client_a) == "42501"
+   assert raw_report(bind, bob, owner["tenant"], client_a) == "42501"
+   assert raw_report(bind, alice, owner["tenant"], client_a) is None
+   assert raw_report(bind, stranger, stranger["tenant"], None) is None
+   assert sorted(rows) == sorted([(client_a, owner["id"]), (client_a, owner["id"]), (client_a, alice["id"])])
+   assert db.scalar(text("SELECT count(*) FROM support_incident_events WHERE incident_id=:id"), {"id": mine["id"]}) == 1
+   with pytest.raises(DBAPIError) as refused:
+   assert refused.value.orig.sqlstate == "42501"
+   assert api.get(url, headers=owner["headers"]).json()["status"] == "open"
+===== test_support_desk.py::test_every_staff_write_leaves_one_audit_event_and_a_client_write_leaves_none | lines 251-292 | 42 lines
+DOC: """Criterion 3 of the sandbox stage: each write by a staff member leaves one audit event that names the incident and the actor. A report and a confirmation by a client contact leave none, because the audit trail takes staff roles only. The report made by a staff member is the control that shows the lookup reads what was written.""" owner, base, ((alice, a), (bob, _)) = agency fixer, admin = staff(api, base, owner, "Fixer", "editor"), staff(api, base, owner, "Admin", "admin") note = {"note": "Checked the page at ten: the approved price is shown"} first = create(api, base + PATH, alice, report()) assert audit_of(first["id"]) == [] url = base + PATH + "/" + first["id"] assert api.post(url + "/owner", headers=owner["headers"], json={"owner_id": fixer["id"]}).status_code == 200
+   assert audit_of(first["id"]) == []
+   assert api.post(url + "/owner", headers=owner["headers"], json={"owner_id": fixer["id"]}).status_code == 200
+   assert api.post(url + "/acknowledge", headers=fixer["headers"]).status_code == 200
+   assert stated.status_code == 201, stated.text
+   assert confirmed.status_code == 200, confirmed.text
+   assert api.post(url + "/resolution", headers=fixer["headers"]).status_code == 200
+   assert audit_of(first["id"]) == sorted([("support.incident_owner_assigned", owner["id"]), ("support.incident_acknowledged", fixer["id"]),
+   assert audit_of(second["id"]) == [("support.incident_reported", fixer["id"])]
+   assert api.post(url + "/owner", headers=owner["headers"], json={"owner_id": fixer["id"]}).status_code == 200
+   assert stated.status_code == 201, stated.text
+   assert confirmed.status_code == 200, confirmed.text
+   assert audit_of(second["id"]) == sorted([("support.incident_reported", fixer["id"]), ("support.incident_owner_assigned", owner["id"]),
+===== test_commercial.py::test_only_this_tenant_and_this_client_see_change_or_sign_a_statement_of_work | lines 131-221 | 91 lines
+   assert api.get(url, headers=stranger["headers"]).status_code == 404
+   assert api.post(url + "/revisions", headers=stranger["headers"], json=terms(base_revision=1, reason="From outside")).status_code == 404
+   assert api.post(url + "/signoffs", headers=stranger["headers"], json=sign).status_code == 404
+   assert api.post(other, headers=stranger["headers"], json=draft(client_id=client_a)).status_code == 404
+   assert api.get(other, headers=stranger["headers"]).json() == []
+   assert api.get(url, headers=bob["headers"]).status_code == 404
+   assert api.get(path, headers=bob["headers"]).json() == []
+   assert api.post(path, headers=bob["headers"], json=draft(client_id=client_b)).status_code == 404
+   assert api.post(url + "/signoffs", headers=bob["headers"], json=change).status_code == 404
+   assert api.post(url + "/revisions", headers=viewer["headers"], json=terms(base_revision=1, reason="Read only")).status_code == 404
+   assert api.post(path, headers=viewer["headers"], json=draft(client_id=client_a)).status_code == 404
+   assert api.post(path, headers=alice["headers"], json=draft(client_id=client_a)).status_code == 404
+   assert api.post(path, headers=owner["headers"], json=draft(client_id=str(uuid4()))).status_code == 404
+   assert api.post(path, headers=owner["headers"], json=draft(price_amount="-5")).status_code == 422
+   assert api.post(path, headers=owner["headers"], json=draft(currency="vnd")).status_code == 422
+   assert seen.status_code == 200 and (seen.json()["current_revision"], seen.json()["effective"]) == (1, False)
+   assert [item["id"] for item in api.get(path, headers=alice["headers"]).json()] == [mine["id"]]
+   assert signed.status_code == 201 and signed.json()["effective"] is True
+   assert twice.status_code == 201 and twice.json()["revisions"][0]["signed_at"] == signed.json()["revisions"][0]["signed_at"]
+   assert changed.status_code == 201 and changed.json()["revisions"][0]["valid"] is False
+   assert api.post(url + "/signoffs", headers=alice["headers"], json=sign).status_code == 409
+   with pytest.raises(DBAPIError, match=message):
+   assert db.execute(text("SELECT count(*) FROM sow_revisions WHERE sow_id=:id"), {"id": mine["id"]}).scalar() == 2
+   assert db.execute(text("SELECT count(*) FROM sow_signoffs WHERE sow_id=:id"), {"id": mine["id"]}).scalar() == 1
+   assert raw_signoff(bind, stranger, owner["tenant"], mine["id"], 2, current, stranger["id"]) == "42501"
+   assert raw_signoff(bind, bob, owner["tenant"], mine["id"], 2, current, bob["id"]) == "42501"
+===== test_commercial.py::test_a_client_of_another_tenant_named_in_the_body_cannot_receive_a_statement_of_work | lines 222-252 | 31 lines
+DOC: """Matrix row 3, the create route and its one identifier field: a `client_id` of another tenant in the body is refused as a client of nowhere and nothing is recorded, in both directions. `tests/test_body_identifier_inventory.py` pins this route for this sweep. The composite foreign key (tenant, client) repeats the rule in the database.""" owner, base, ((alice, a), (bob, b)) = agency editor = staff(api, base, owner, "Editor", "editor") stranger = account(api, "Elsewhere") other = "/api/tenants/" + stranger["tenant"] + PATH foreign = create(api, "/api/tenants/" + stranger["tenant"] + "/clients", stranger, {"name": "Client Elsewhere"}) path, client_a, client_b = base + PATH, next(iter(a["clients"])), next(iter(b["clients"])) # A staff member of this tenant names the client of the other tenant: refused twice, nothing is recorded.
+   assert api.post(path, headers=owner["headers"], json=draft(client_id=foreign["id"])).status_code == 404
+   assert api.post(path, headers=editor["headers"], json=draft(client_id=foreign["id"])).status_code == 404
+   assert api.get(path, headers=owner["headers"]).json() == []
+   assert api.post(other, headers=stranger["headers"], json=draft(client_id=client)).status_code == 404
+   assert api.get(other, headers=stranger["headers"]).json() == []
+   assert (mine["client_id"], theirs["client_id"], theirs["author_id"]) == (client_a, client_b, editor["id"])
+   assert [item["id"] for item in api.get(path, headers=alice["headers"]).json()] == [mine["id"]]
+   assert [item["id"] for item in api.get(path, headers=bob["headers"]).json()] == [theirs["id"]]
+   assert sorted(item["id"] for item in api.get(path, headers=editor["headers"]).json()) == sorted([mine["id"], theirs["id"]])
+===== test_commercial.py::test_a_price_or_scope_change_forces_a_new_signoff_of_the_current_revision | lines 78-130 | 53 lines
+DOC: """The acceptance signal of AGY-03: a change of price or scope makes a new revision, and the sign-off must name the revision that is current.""" owner, base, ((alice, a), (_, _)) = agency path, client_a = base + PATH, next(iter(a["clients"])) # 1. A staff member writes a statement of work for one client; its first revision is revision 1, and it is not in force. body = draft(client_id=client_a) created = api.post(path, headers=owner["headers"], json=body) assert created.status_code == 201, created.text sow, url = created.json(), base + PATH first = sow["revisions"][0]
+   assert created.status_code == 201, created.text
+   assert (sow["current_revision"], sow["effective"], sow["client_id"], sow["author_id"], sow["policy"]) == (1, False, client_a, owner["id"], POLICY)
+   assert (first["revision"], first["state"], first["valid"], first["price_amount"], first["currency"], first["signed_by"], first["reason"]) == (
+   assert first["digest"] == digest_of(type("Row", (), {"tenant_id": owner["tenant"], "client_id": client_a, "title": body["title"]})(), 1, minor_units(Decimal(body["price_a
+   assert again.status_code == 201 and again.json()["id"] == sow["id"]
+   assert signed.status_code == 201, signed.text
+   assert (signed.json()["effective"], signed.json()["revisions"][0]["signed_by"], signed.json()["revisions"][0]["valid"]) == (True, alice["id"], True)
+   assert repriced.status_code == 201, repriced.text
+   assert (changed["current_revision"], changed["effective"], [row["state"] for row in changed["revisions"]]) == (2, False, ["superseded", "current"])
+   assert (changed["revisions"][0]["signed_by"], changed["revisions"][0]["valid"], changed["revisions"][1]["signed_by"], changed["revisions"][1]["reason"]) == (
+   assert [row["price_amount"] for row in changed["revisions"]] == ["12000000.00", "13500000.00"]
+   assert read["effective"] is False and read["revisions"][1]["digest"] != first["digest"]
+   assert second.status_code == 201 and second.json()["effective"] is True
+   assert rescoped.status_code == 201, rescoped.text
+   assert (rescoped.json()["current_revision"], rescoped.json()["effective"], [(row["revision"], row["state"], row["valid"]) for row in rescoped.json()["revisions"]]) == (
+   assert api.get(url, headers=alice["headers"]).json()["current_revision"] == 3
+===== test_commercial.py::test_every_staff_write_leaves_one_audit_event_and_a_client_signoff_leaves_none | lines 293-325 | 33 lines
+DOC: """Criterion 3 of the sandbox stage: each write by a staff member leaves one audit event that names the statement of work and the actor. A sign-off by a client contact leaves none, because the audit trail takes staff roles only; it stands in the table of sign-offs instead. The statement of work written by an editor is the control that shows the lookup reads what was written.""" owner, base, ((alice, a), (_, _)) = agency editor = staff(api, base, owner, "Editor", "editor") first = create(api, base + PATH, owner, draft(client_id=next(iter(a["clients"])))) assert audit_of(first["id"]) == [("commercial.sow_created", owner["id"])] url = base + PATH + "/" + first["id"] signed = api.post(url + "/signoffs", headers=alice["headers"], json={"revision": 1, "digest": first["revisions"][0]["digest"]})
+   assert audit_of(first["id"]) == [("commercial.sow_created", owner["id"])]
+   assert signed.status_code == 201, signed.text
+   assert changed.status_code == 201, changed.text
+   assert audit_of(first["id"]) == [("commercial.sow_created", owner["id"]), ("commercial.sow_revised", owner["id"])]
+   assert audit_of(second["id"]) == [("commercial.sow_created", editor["id"])]
+   assert api.post(base + PATH + "/" + second["id"] + "/revisions", headers=owner["headers"],
+   assert audit_of(second["id"]) == [("commercial.sow_created", editor["id"]), ("commercial.sow_revised", owner["id"])]
+===== test_billing.py::test_only_staff_of_this_tenant_read_change_cancel_or_grant_work | lines 248-391 | 144 lines
+DOC: """Criterion 2 of the sandbox stage, with real records of another scope: the owner of another tenant and a client contact of this tenant (of either client) read nothing, change nothing, cancel nothing and grant nothing, twice over; a reader grants nothing and an editor does not decide the plan. The same requests by staff who may are accepted.""" owner, base, ((alice, _), (bob, _)) = agency editor, viewer = staff(api, base, owner, "Editor", "editor"), staff(api, base, owner, "Viewer", "viewer") stranger = account(api, "Elsewhere") other = "/api/tenants/" + stranger["tenant"] + PATH path, url = base + PATH, base + PATH + "/subscription" mine = create(api, url, owner, {"plan_code": "sandbox-starter"}) work = {"request_key": key("work"), "work": "A campaign run"}
+   assert response.status_code == 404, response.text
+   assert response.status_code == 404, response.text
+   assert api.post(path + "/grants", headers=viewer["headers"], json=work).status_code == 404
+   assert response.status_code == 404, response.text
+   assert api.post(url, headers=owner["headers"], json={"plan_code": "nowhere"}).status_code == 404
+   assert api.post(url + "/change", headers=owner["headers"], json={"plan_code": "nowhere", "version": 1}).status_code == 404
+   assert api.post(path + "/grants", headers=owner["headers"], json=work | {"work": "  "}).status_code == 422
+   assert (read["status"], read["plan"], read["pending_plan"], read["version"], read["granted"]) == ("active", "sandbox-starter", None, 1, 0)
+   assert audit_of(mine["id"]) == [("billing.subscribed", owner["id"])]
+   with pytest.raises(DBAPIError, match=message):
+   with pytest.raises(DBAPIError, match=message):
+   assert db.execute(text("SELECT count(*) FROM billing_plans")).scalar() == len(PLANS)
+   assert db.execute(text("SELECT count(*) FROM work_grants WHERE subscription_id=:sub"), names).scalar() == 1
+   assert raw_grant(bind, stranger, owner["tenant"], mine["id"], 1, digest, stranger["id"]) == "42501"
+   assert raw_grant(bind, alice, owner["tenant"], mine["id"], 1, digest, alice["id"]) == "42501"
+   assert raw_grant(bind, bob, owner["tenant"], mine["id"], 1, digest, bob["id"]) == "42501"
+   assert raw_grant(bind, viewer, owner["tenant"], mine["id"], 1, digest, viewer["id"]) == "42501"
+   assert raw_grant(bind, editor, owner["tenant"], mine["id"], 4, digest, editor["id"]) == "42501"
+   assert raw_grant(bind, editor, owner["tenant"], mine["id"], 1, digest, editor["id"]) is None
+   assert raw_grant(bind, stranger, stranger["tenant"], mine["id"], 1, digest, stranger["id"]) == "42501"
+   assert db.execute(text("SELECT count(*) FROM subscriptions WHERE tenant_id=:t"), names).scalar() == 0
+   assert db.execute(text("SELECT count(*) FROM subscription_periods WHERE tenant_id=:t"), names).scalar() == 0
+   assert db.execute(text("SELECT count(*) FROM work_grants WHERE tenant_id=:t"), names).scalar() == 0
+   assert db.execute(text("UPDATE subscription_periods SET granted = granted + 1 WHERE tenant_id=:t"), names).rowcount == 0
+   assert db.execute(text("UPDATE subscriptions SET pending_plan = 'sandbox-scale' WHERE tenant_id=:t"), names).rowcount == 0
+   assert raw_sqlstate(bind, editor, owner["tenant"], statement, names) == sqlstate, statement
+===== test_billing.py::test_every_staff_write_leaves_one_audit_event_and_a_replay_leaves_none | lines 392-438 | 47 lines
+DOC: """Criterion 3 of the sandbox stage: each write by a staff member leaves one audit event that names the subscription and the actor. A request sent again, and a refused request, leave none. The grant written by an editor is the control that shows the lookup reads what was written.""" owner = account(api, "Agency") base = "/api/tenants/" + owner["tenant"] path, url = base + PATH, base + PATH + "/subscription" editor, viewer = staff(api, base, owner, "Editor", "editor"), staff(api, base, owner, "Viewer", "viewer") started = create(api, url, owner, {"plan_code": "sandbox-starter"}) subscribed = [("billing.subscribed", owner["id"])] assert audit_of(started["id"]) == subscribed
+   assert audit_of(started["id"]) == subscribed
+   assert create(api, url, owner, {"plan_code": "sandbox-starter"})["id"] == started["id"]
+   assert audit_of(started["id"]) == subscribed
+   assert (granted["granted"], granted["grant"]["actor_id"], audit_of(started["id"])) == (1, editor["id"], sorted(twice))
+   assert create(api, path + "/grants", editor, work)["grant"] == granted["grant"]
+   assert api.post(path + "/grants", headers=viewer["headers"], json=work | {"request_key": key("other")}).status_code == 404
+   assert api.post(path + "/grants", headers=editor["headers"], json=work | {"work": "Autumn campaign run"}).status_code == 409
+   assert audit_of(started["id"]) == sorted(twice)
+   assert changed.status_code == 200, changed.text
+   assert audit_of(started["id"]) == sorted(three)
+   assert (cancelled.status_code, cancelled.json()["status"]) == (200, "canceled")
+   assert audit_of(started["id"]) == sorted(four)
+   assert api.post(path + "/grants", headers=editor["headers"], json={"request_key": key("late"), "work": "Winter campaign run"}).status_code == 403
+   assert audit_of(started["id"]) == sorted(four)
+   assert api.get(url, headers=viewer["headers"]).json()["status"] == "ended"
+===== test_billing.py::test_a_plan_change_and_a_cancellation_reconcile_the_entitlement_before_work_is_granted | lines 165-247 | 83 lines
+DOC: """The acceptance signal of SAA-05: the plan changes and the subscription is cancelled; before work is granted, the entitlement is reconciled with the period that holds the moment.""" owner = account(api, "Agency") base = "/api/tenants/" + owner["tenant"] path, url = base + PATH, base + PATH + "/subscription" editor = staff(api, base, owner, "Editor", "editor") # The catalogue the database holds is the one the code names. assert [(plan["code"], plan["period_days"], plan["grants_per_period"]) for plan in api.get(path + "/plans", headers=owner["headers"]).json()] == [ (code, days, grants) for code, (_, days, grants) in sorted(PLANS.items(), key=lambda item: item[1][2])] # 1. The tenant subscribes: period 1 runs on the first plan, nothing is granted yet.
+   assert [(plan["code"], plan["period_days"], plan["grants_per_period"]) for plan in api.get(path + "/plans", headers=owner["headers"]).json()] == [
+   assert (started["status"], started["plan"], started["pending_plan"], started["version"], started["author_id"], started["policy"]) == (
+   assert (started["entitlement"]["state"], started["entitlement"]["period"], started["entitlement"]["plan"]) == ("active", 1, "sandbox-starter")
+   assert started["periods"] == [{"period": 1, "plan": "sandbox-starter", "starts_at": START.isoformat(), "ends_at": (START + 30 * DAY).isoformat(),
+   assert create(api, url, owner, {"plan_code": "sandbox-starter"})["id"] == started["id"]
+   assert [view["entitlement"]["grants_used"] for view in granted] == list(range(1, 21))
+   assert (last["entitlement"]["state"], last["entitlement"]["grants_limit"], last["granted"], last["grant"]["period"], last["grant"]["actor_id"]) == (
+   assert api.get(url, headers=owner["headers"]).json()["granted"] == 20
+   assert (replay["grant"], replay["granted"], replay["entitlement"]["grants_used"]) == (granted[0]["grant"], 20, 20)
+   assert changed.status_code == 200, changed.text
+   assert (changed.json()["plan"], changed.json()["pending_plan"], changed.json()["version"], changed.json()["entitlement"]["grants_limit"]) == (
+   assert (read["status"], read["plan"], read["pending_plan"], read["version"]) == ("active", "sandbox-starter", "sandbox-team", 2)
+   assert (read["entitlement"]["state"], read["entitlement"]["period"], read["entitlement"]["plan"], read["entitlement"]["grants_limit"]) == (
+   assert (read["entitlement"]["grants_used"], [period["state"] for period in read["periods"]]) == (0, ["past"])
+   assert ledger(owner, owner["tenant"], started["id"]) == (20, 20)
+   assert (after["status"], after["plan"], after["pending_plan"], after["version"]) == ("active", "sandbox-team", None, 3)
+   assert (after["entitlement"]["state"], after["entitlement"]["period"], after["entitlement"]["grants_used"], after["entitlement"]["grants_limit"]) == (
+   assert (after["granted"], after["grant"]["period"], ledger(owner, owner["tenant"], started["id"])) == (21, 2, (21, 21))
+   assert [(period["period"], period["plan"], period["state"], period["grants"]) for period in after["periods"]] == [
+   assert (after["periods"][1]["starts_at"], after["periods"][0]["closed_at"]) == (started["periods"][0]["ends_at"], clock.now.isoformat())
+   assert cancelled.status_code == 200, cancelled.text
+   assert (cancelled.json()["status"], cancelled.json()["plan"], cancelled.json()["pending_plan"], cancelled.json()["version"], cancelled.json()["ended_at"]) == (
+   assert ending == after["periods"][1]["ends_at"]
+   assert (still["status"], still["granted"], still["entitlement"]["state"], still["entitlement"]["grants_used"]) == ("canceled", 22, "active", 2)
+   assert (over["status"], over["entitlement"]["state"], [period["state"] for period in over["periods"]]) == ("ended", "none", ["closed", "past"])
+   assert (ended["status"], ended["ended_at"], ended["granted"], ledger(owner, owner["tenant"], started["id"])) == ("ended", ending, 22, (22, 22))
+===== test_influence.py::test_only_staff_write_and_only_the_contact_of_this_client_reads_and_approves | lines 186-362 | 177 lines
+DOC: """Criterion 2 of the sandbox stage, with real records of another scope: the owner of another tenant and a contact of another client of this tenant read nothing, write nothing and approve nothing, twice over; a brand of another client in the body reads as not found; staff below the role write nothing and no staff member approves. Outside the API the same holds on the database itself. The same requests by the people who may are accepted.""" owner, base, ((alice, a), (bob, b)) = agency editor, viewer = staff(api, base, owner, "Editor", "editor"), staff(api, base, owner, "Viewer", "viewer") stranger = account(api, "Elsewhere") path, client = base + PATH, next(iter(a["clients"])) body = {"client_id": client, "title": "Spring launch", "request_key": key("brief")} brief = create(api, path, editor, body)
+   assert response.status_code == 404, response.text
+   assert response.status_code == 404, response.text
+   assert response.status_code == 404, response.text
+   assert api.post(path, headers=viewer["headers"], json=body | {"request_key": key("reader")}).status_code == 404
+   assert api.post(mine + "/items", headers=viewer["headers"], json=piece).status_code == 404
+   assert api.post(revise, headers=viewer["headers"], json={"base_revision": 1, "content": "Removes 80% of stains in one wash"}).status_code == 404
+   assert api.post(mine + "/handover", headers=viewer["headers"]).status_code == 404
+   assert api.post(path, headers=editor["headers"], json=body | {"client_id": str(uuid4())} | {"request_key": key("client")}).status_code == 404
+   assert api.post(mine + "/items", headers=editor["headers"], json={"kind": "video", "content": "A video"}).status_code == 422
+   assert api.post(mine + "/items", headers=editor["headers"], json=piece | {"content": "  "}).status_code == 422
+   assert len(listed) == 1
+   assert [(row["kind"], row["current_revision"], row["approved"]) for row in listed[0]["items"]] == [("claim", 1, False)]
+   assert audit_of(brief["id"]) == created
+   with pytest.raises(DBAPIError, match=message):
+   with pytest.raises(DBAPIError, match=message):
+   assert [db.execute(text(f"SELECT count(*) FROM {table} WHERE tenant_id = :t"), raw).scalar() for table in TABLES] == [2, 2, 3, 1]
+   assert db.execute(text("SELECT status, handed_over_by FROM influence_briefs WHERE id = :b"), raw).one() == ("handed_over", editor["id"])
+   assert raw_sqlstate(bind, who, tenant, statement, given) == "42501", (who["id"], statement)
+   assert raw_sqlstate(bind, editor, owner["tenant"], statement, given) is None, statement
+   assert raw_sqlstate(bind, who, owner["tenant"], statement, given) == "42501", (who["id"], statement)
+   assert raw_sqlstate(bind, alice, owner["tenant"], APPROVAL, values(alice, revision=1)) is None
+   assert raw_sqlstate(bind, editor, owner["tenant"], statement, values(editor)) == "42501", statement
+   assert db.execute(text(f"SELECT count(*) FROM {table} WHERE tenant_id = :t"), names).scalar() == 0
+   assert db.execute(text("UPDATE influence_items SET current_revision = current_revision + 1 WHERE tenant_id = :t"), names).rowcount == 0
+   assert db.execute(text(HANDOVER.replace("WHERE id = :b", "WHERE tenant_id = :t")), names | {"actor": who["id"]}).rowcount == 0
+   assert db.execute(text("SELECT relname, relrowsecurity, relforcerowsecurity FROM pg_class WHERE relnamespace='public'::regnamespace "
+===== test_influence.py::test_the_client_approves_rights_claims_and_statements_before_the_brief_is_handed_over | lines 106-185 | 80 lines
+DOC: """The acceptance signal of MKT-14: image rights, a claim and a KOL statement are approved by the contact of the client, each by the revision and the digest that are current, before the brief is handed over. A new revision makes the earlier approval stop counting; after the handover the brief does not change.""" owner, base, ((alice, a), _) = agency path = base + PATH editor = staff(api, base, owner, "Editor", "editor") # 1. A brief with three items, each at its first revision, none approved: there is nothing to hand over yet. brief = create(api, path, editor, {"client_id": next(iter(a["clients"])), "title": "Spring launch", "request_key": key("brief")}) mine = path + "/" + brief["id"] assert (brief["status"], brief["ready"], brief["items"], brief["waiting"], brief["policy"], brief["author_id"]) == (
+   assert (brief["status"], brief["ready"], brief["items"], brief["waiting"], brief["policy"], brief["author_id"]) == (
+   assert [(row["kind"], row["current_revision"], row["approved"], row["revisions"][0]["content"]) for row in read["items"]] == [
+   assert (read["waiting"], read["ready"]) == ({"claim": 1, "image": 1, "statement": 1}, False)
+   assert (item_of(approved, "image")["approved"], [(row["revision"], row["approved_by"]) for row in item_of(approved, "image")["revisions"]],
+   assert api.get(mine, headers=editor["headers"]).json()["status"] == "draft"
+   assert (claim["current_revision"], claim["approved"], [(row["revision"], row["state"], row["author_id"]) for row in claim["revisions"]]) == (
+   assert [(row["revision"], row["approved_by"]) for row in item_of(approved, "claim")["revisions"]] == [(1, None), (2, alice["id"])]
+   assert (approved["waiting"], approved["ready"], approved["status"], approved["handed_over_at"]) == (NOTHING, True, "draft", None)
+   assert (image["current_revision"], image["approved"], [(row["revision"], row["approved_by"]) for row in image["revisions"]], changed["waiting"], changed["ready"]) == (
+   assert (approved["waiting"], approved["ready"], approved["status"]) == (NOTHING, True, "draft")
+   assert handed.status_code == 200, handed.text
+   assert (final["status"], final["handed_over_by"], final["ready"], final["waiting"]) == ("handed_over", editor["id"], False, NOTHING)
+   assert final["handed_over_at"].endswith("+00:00") and final["handed_over_at"] >= final["created_at"]
+   assert item_of(create(api, approvals("claim"), alice, {"revision": now["revision"], "digest": now["digest"]}), "claim") == item_of(final, "claim")
+   assert api.get(mine, headers=alice["headers"]).json() == final
+   assert [(row["kind"], row["current_revision"], row["approved"], row["revisions"][-1]["approved_by"]) for row in final["items"]] == [
+   assert len(digests) == 5 and all(len(value) == 64 for value in digests)
+   assert [view["waiting"] for view in added] == [{"claim": 1, "image": 0, "statement": 0}, {"claim": 1, "image": 1, "statement": 0},
+   assert influence.digest_of(type("Brief", (), {"tenant_id": owner["tenant"], "id": brief["id"]})(), "claim", 1, texts["claim"]) == old["digest"]
+===== test_influence.py::test_every_staff_write_leaves_one_audit_event_and_a_client_approval_leaves_none | lines 363-420 | 58 lines
+DOC: """Criterion 3 of the sandbox stage: each write by a staff member leaves one audit event that names the brief and the actor. A request sent again, a refused request and the approval of the client leave none. The item added by the editor is the control that shows the lookup reads what was written.""" owner, base, ((alice, a), _) = agency path = base + PATH editor, viewer = staff(api, base, owner, "Editor", "editor"), staff(api, base, owner, "Viewer", "viewer") body = {"client_id": next(iter(a["clients"])), "title": "Spring launch", "request_key": key("brief")} brief = create(api, path, editor, body) mine = path + "/" + brief["id"] written = [("influence.brief_created", editor["id"])]
+   assert audit_of(brief["id"]) == written
+   assert create(api, path, editor, body)["id"] == brief["id"]
+   assert audit_of(brief["id"]) == written
+   assert audit_of(brief["id"]) == written
+   assert audit_of(brief["id"]) == sorted(written)
+   assert create(api, approved, alice, given)["items"] == first["items"]
+   assert [(row["revision"], row["approved_by"], row["approved_at"] is not None) for row in item_of(first, "claim")["revisions"]] == [(1, None, False), (2, alice["id"], True
+   assert audit_of(brief["id"]) == sorted(written)
+   assert api.post(path, headers=viewer["headers"], json=body | {"request_key": key("other")}).status_code == 404
+   assert audit_of(brief["id"]) == sorted(written)
+   assert (handed.status_code, handed.json()["status"], handed.json()["handed_over_by"]) == (200, "handed_over", editor["id"])
+   assert audit_of(brief["id"]) == sorted(written)
+   assert audit_of(brief["id"]) == sorted(written)

@@ -1,0 +1,1 @@
+{"file": "app/support_ops.py", "after": "def visible_articles(", "old": "stmt = stmt.where(Article.state == \"published\", Article.audience == \"client_visible\", Article.published_at.is_not(None))", "new": "stmt = stmt.where(Article.audience == \"client_visible\")"}

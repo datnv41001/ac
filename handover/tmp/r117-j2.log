@@ -1,0 +1,25 @@
+tree a41a73b+page files (clone, uncommitted) | journey tests/browser_billing.py -k invoices with the new page, AMC_TEST_PG unset, started 00:57:58 on 2026-12-16
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_owner_enters_a_tax_rate_issues_and_voids_invoices_through_the_page[sqlite] _
+tests\browser_billing.py:388: in test_owner_enters_a_tax_rate_issues_and_voids_invoices_through_the_page
+    rate.get_by_label("Tỷ lệ (phần nghìn)").fill(str(BILL_RATES[0][1]))
+..\..\..\..\work\review-venv\Lib\site-packages\playwright\sync_api\_generated.py:11664: in fill
+    self._sync(
+..\..\..\..\work\review-venv\Lib\site-packages\playwright\_impl\locator.py:352: in fill
+    return await self._frame.fill(
+..\..\..\..\work\review-venv\Lib\site-packages\playwright\_impl\frame.py:736: in fill
+    return await self._channel.fill(
+..\..\..\..\work\review-venv\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+..\..\..\..\work\review-venv\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\work\review-venv\Lib\site-packages\playwright\_impl\utils\zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+E   playwright._impl._errors.TimeoutError: Locator.fill: Timeout 30000ms exceeded.
+E   Call log:
+E     - waiting for locator("#billing-desk").locator(".billing-rate").get_by_label("Tỷ lệ (phần nghìn)")
+1 failed in 35.09s
+pytest exit=1

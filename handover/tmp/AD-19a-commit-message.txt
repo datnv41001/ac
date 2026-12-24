@@ -1,0 +1,5 @@
+Record run 73: the four-module sandbox stage is ended with the full PostgreSQL suite run again on the lab and a stage report in the archive; three items opened for the parts of three modules outside their acceptance signals
+
+The default suite with the PostgreSQL branch ran on the lab on the tree after AD-06 to AD-09, with -rs so that every skipped test is named; its measurement replaces the previous one in the row «Bộ đầy đủ có PostgreSQL» (the previous run is kept as history), in three rows of section 11 and in the rows of sections 0 and 12. The stage report in archive part A states the six criteria with their evidence, what each module still lacks and why, the cost and the challenges for a reviewer, at L3 in the lab only.
+
+Three items, AD-58, AD-59 and AD-60, take the parts of AGY-03, SAA-05 and MKT-14 that lie outside their acceptance signals, as the rule of section 9 says (SAA-09 already has AD-57). AD-19 keeps its sheet and stays in progress: its own work has not started. Nothing under app/, migrations/ or catalog/ is changed.

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites><testsuite name="pytest" errors="0" failures="3" skipped="2" tests="949" time="2700">
+<testcase classname="tests.test_business_authority_paths" name="test_compatible_business_writers_share_authority_and_revision[postgres]" time="1"><failure message="x">trace</failure></testcase>
+<testcase classname="tests.test_production_studios" name="test_predecessor_can_still_serve_approved_v1" time="1"><failure message="y">trace</failure></testcase>
+<testcase classname="tests.test_production_studios" name="test_restricted_production[False]" time="1"><failure message="z">trace</failure></testcase>
+</testsuite></testsuites>

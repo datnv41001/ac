@@ -1,0 +1,10 @@
+lần chạy đột biến trên SQLite: ->  trên lab: 6 đạt (24,91 s); 3 lần chạy đột biến trên SQLite: 2 lần đỏ đúng chỗ (một lần trong đó trên bản trước của phép thử), 1 lần còn xanh |
+
+LESSONS
+
+
+PROBLEMS
+
+
+mất ba lần chạy: -> ờng dẫn và dạng thân: lượt 53 mất ba lần chạy: đường dẫn mục tiêu công ty không có đoạn nhãn hiệu, trường `subject` của mục tiêu là một mã 36 ký tự, và một đối chứng tạo bản mới làm hỏng số thứ tự của một quyết định đang chờ); đột
+

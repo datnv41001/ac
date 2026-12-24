@@ -1,0 +1,20 @@
+tree 52416d8+item uncommitted=12 | AD-59 part three, targeted tests on the SCRATCH copy of the lab database (env sourced, AMC_TEST_PG=1), started 13:52:57 on 2026-12-17
+....F.................................................................F. [ 88%]
+.........                                                                [100%]
+================================== FAILURES ===================================
+__ test_only_staff_of_this_tenant_read_change_cancel_or_grant_work[postgres] __
+tests\test_billing.py:367: in test_only_staff_of_this_tenant_read_change_cancel_or_grant_work
+    assert db.execute(text("SELECT count(*) FROM pg_policies WHERE schemaname='public' AND tablename IN ('billing_plans','subscriptions',"
+E   assert 12 == 10
+E    +  where 12 = scalar()
+E    +    where scalar = <sqlalchemy.engine.cursor.CursorResult object at 0x000002B06F495F60>.scalar
+E    +      where <sqlalchemy.engine.cursor.CursorResult object at 0x000002B06F495F60> = execute(<sqlalchemy.sql.elements.TextClause object at 0x000002B06F131FD0>)
+E    +        where execute = <sqlalchemy.orm.session.Session object at 0x000002B06F43E7E0>.execute
+E    +        and   <sqlalchemy.sql.elements.TextClause object at 0x000002B06F131FD0> = text("SELECT count(*) FROM pg_policies WHERE schemaname='public' AND tablename IN ('billing_plans','subscriptions','subscription_periods','work_grants')")
+__________________ test_the_moved_rules_live_in_the_database __________________
+tests\test_billing_payments.py:581: in test_the_moved_rules_live_in_the_database
+    assert raw_sqlstate(bind, owner, tenant, "UPDATE subscriptions SET status='unpaid', version=version+1 WHERE tenant_id=:t", names) == "42501"
+E   assert None == '42501'
+E    +  where None = raw_sqlstate(Engine(postgresql+psycopg://amc_runtime:***@127.0.0.1:51500/amc_test_r122_scratch), {'id': '008079ac-04c9-4556-aa66-a6ef1f5c0111', 'tenant': '844d7967-2bc8-4107-b4b0-6185d641c1b6', 'email': 'Agency-3cfcdc6df47a454da54ac1d2d4810f35@example.com', 'password': '5f78e1f76ca34a1fa54c172662157a67', ...}, '844d7967-2bc8-4107-b4b0-6185d641c1b6', "UPDATE subscriptions SET status='unpaid', version=version+1 WHERE tenant_id=:t", {'t': '844d7967-2bc8-4107-b4b0-6185d641c1b6', 'tenant': '844d7967-2bc8-4107-b4b0-6185d641c1b6', 'id': 'fcb00405-2b64-493e-9f11-8dc5c0e000ef', 'key': '2182250647db4c57ab74e46a31c08745', ...})
+2 failed, 79 passed in 112.04s (0:01:52)
+pytest exit=1

@@ -1,0 +1,64 @@
+=== defs
+27:SHAPES = [r"\b(?:AD|XD)-\d+[A-Z]?\b", r"\bv2-\d\d\b", r"\b\d\d:\d\d\b", r"\b\d{1,2}/\d{1,2}/\d{4}\b", r"\b\d{4}-\d\d-\d\d\b", r"\b[0-9a-f]{7,40}\b", r"\bL\d\b",
+31:NUMBER = re.compile(r"(?<!\d)(?:\d{1,3}(?: \d{3})+(?:[.,]\d+)*|\d+(?:[.,]\d+)*)(?!\d)")  # a number, or one written with thousands separators
+34:class Closing:
+35:    def __init__(self, repo, W, dry, tag):
+48:    def fact(self, **named):
+52:    def _facts(self, **named):
+53:        def add(value):
+70:    def log(self, name):
+73:    def pytest_log(self, name, tree=None):
+84:    def model_calls(self, before, after):
+89:    def automation(self, name):
+95:    def commits(self, since, expected):
+102:    def tally_folded(self):
+107:    def clock(self):
+110:    def head(self):
+114:    def _line(self, prefix):
+117:    def replace(self, prefix, text):
+122:    def tail(self, prefix, old, new):
+133:    def pipe(self, prefix, text):
+144:    def after(self, prefix, lines):
+148:    def swap(self, prefix, old, new):
+155:    def note(self, prefix, text):
+162:    def before(self, prefix, lines):
+166:    def brief(self, heading, field, text):
+176:    def add_brief(self, lines):
+180:    def counters(self, productive, progressed, failed, nolock, since8, since32, review_note):
+187:    def items(self, total, done):
+191:    def _table(self, header, check):
+196:    def journal(self, row):
+200:    def _simple(self, header, row):
+204:    def decision(self, row):
+207:    def source(self, row):
+210:    def measure(self, row):
+213:    def review(self, lines):
+220:    def lesson(self, text):
+224:    def _check(self, line):
+240:    def _finish(self, rows, old, name):
+245:    def write(self):
+=== r50 uses
+17:c = Closing(repo, W, DRY, "r50")
+20:F = c.fact(**json.loads((W / "tmp" / "review8-6-facts.json").read_text(encoding="utf-8")))
+21:PREV = c.fact(**json.loads((W / "evidence" / "AD-05" / "review8-5-facts.json").read_text(encoding="utf-8")))
+27:N = c.fact(
+49:N.update(c.fact(fields_added=N["fields_added"], fields_pct=round(N["fields_added"] / N["fields_then"] * 100)))
+53:LOCK = c.fact(first=CLOCK[42]["began"][:5], last=CLOCK[49]["released"][:5])
+57:APP = c.automation("AD-05ae-automation-check.log")
+58:c.tally_folded()
+59:H = c.head()
+62:FL = c.fact(floor_seconds=474.26, floor=[1070, 683, 387, 43])
+65:ROW3 = c.fact(**dict(zip(("tested_routes", "row3_routes", "reason_routes"), map(int, re.search(
+68:c.fact(rows=[1, 2, 3, 4, 5, 6, 7, 8, 9], review8=8, g=[1, 6, 7, 8, 9], m=[1, 2, 3], tools=[38, 43, 48, 49], prefix="AD-05ae", brief_fields=[6, 9, 10, 11, 14, 15], code=[200, 201, 500])
+87:def trust(prefix):
+89:    c.trusted.update(m.group(0).replace(" ", "") for m in NUMBER.finditer(c.rows[c._line(prefix)]))
+155:trust("| Hạng mục đang làm |")
+163:trust("| Việc kế |")
+179:trust("| Lượt trước |")
+186:trust("| Lịch |")
+191:c.items(55, 13)
+207:    c.trusted.update(m.group(0).replace(" ", "") for m in NUMBER.finditer(c.rows[at_row]))
+219:trust("**Checkpoint cho lượt kế (ghi lúc")
+231:c.journal(f"| 2026-12-12, {started} đến {AT} | AD-05 | Review quản trị tám lượt (lần thứ {N['review_no']}) ở đầu lượt: tám lượt {N['first_run']} đến {N['last_run']} d
+241:c.lesson(f"Đo thời gian theo phần việc trước khi cắt: ở review lần thứ {N['review_no']}, {n(N['runs_with_result'])} lần chạy đột biến của tám lượt chỉ tốn {n(N
+246:print(c.write())

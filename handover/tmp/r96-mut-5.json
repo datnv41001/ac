@@ -1,0 +1,1 @@
+{"file": "app/influence_execution.py", "after": "def assignee_of(", "old": "found = db.scalar(text(\"SELECT amc_acl.influence_staff(:t, :u)\"), {\"t\": tenant_id, \"u\": assignee_id})", "new": "found = True"}

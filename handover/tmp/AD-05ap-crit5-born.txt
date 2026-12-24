@@ -1,0 +1,37 @@
+=== 0b6dd1f tests/test_review_plan_context_policy.py
+6:-from app.access import set_context
+61:-    # share policy asks for an approved one. The twin has the same title, preview and reviewer and is approved
+62:-    # but not shared, so a copy of the shared record onto it is refused by the plan policy alone.
+63:-    twin = create(api, base + "/deliverables", editor, {"campaign_id": shared["campaign_id"], "title": "Handout", "content": {"client_preview": "Public copy", "internal_prompt": "private-canary"}})
+64:-    path = base + "/deliverables/" + twin["id"]
+65:-    assert api.post(path + "/submit", headers=editor["headers"]).status_code == 200
+66:-    report = api.get(path, headers=owner["headers"]).json()["qa_evidence"]
+67:-    assert api.post(path + "/review", headers=owner["headers"], json={"decision": "approved", "note": "private-qa", "expected_content_digest": report["content_digest"], "expected_qa_revision": report["qa_revision"]}).status_co
+71:-    accepted = [attempt(owner, statement, shared["id"], twin["id"], version, plan) for version, plan in ((1, None), (2, "null"))]
+72:-    assert [state for state, _ in accepted] == [None, None], accepted
+73:-    refused = [(name, *attempt(owner, statement, shared["id"], twin["id"], version, wrong))
+78:-    for _, kept in accepted:
+=== 4821b76 tests/test_error_response_hygiene.py
+=== 8b83601 tests/test_error_response_hygiene.py
+6:-from sqlalchemy.exc import StatementError
+=== 4c30f0e tests/test_error_response_hygiene.py
+20:-            response = quiet.post(bases[actor["id"]] + "/" + route, headers=actor["headers"], json=payload(actor))
+21:-            assert response.status_code == 500, response.text
+22:-            assert not any(value in response.text for value in marks.values()), response.text
+23:-            assert "Traceback" not in response.text and 'File "' not in response.text
+24:-            bodies.append(response.content)
+25:-    assert bodies[0] == bodies[1]
+26:-    listing = quiet.get(bases[owner["id"]] + "/" + route, headers=owner["headers"])
+27:-    assert listing.status_code == 200 and name not in listing.text
+=== fe97488 tests/test_marketing_selection_scope.py
+6:-    """Each listed field replaced by the real record of the other tenant, then each half of the target on its own."""
+9:-    return changes + [("target", own["target"] | {"campaign_id": foreign["target"]["campaign_id"]}), ("target", own["target"] | {"brief_id": foreign["target"]["brief_id"]})]
+=== 19505d4 tests/test_workforce_identifier_scope.py
+6:-A registry workflow is planned on the PostgreSQL worker pool only; on SQLite the route refuses before the manifest lookup."""
+7:-import pytest
+12:-    if request.node.callspec.params["api"] != "postgres":
+13:-        pytest.skip("Registry workflows are planned on the PostgreSQL worker pool only; the route refuses before the manifest lookup")
+15:-    body = {"knowledge_manifest": {"id": foreign["id"], "digest": foreign["digest"]}, "registry_workflow": workflow, "workflow": "dynamic-v1", "budget_microusd": 0}
+29:-        response = api.post(route, headers=owner["headers"], json=body)
+32:-    body["knowledge_manifest"] = {"id": own["id"], "digest": own["digest"]}
+33:-    response = api.post(route, headers=owner["headers"], json=body)

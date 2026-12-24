@@ -1,0 +1,73 @@
+=== setup (finished, commit) ===
+lab placeholder: AD-59g-mut-lab-1.log with 17 mutants KILLED, 3 controls SURVIVED, tree unchanged, exit=0
+fictitious run-begin token (32 hex, not a token of any run) 71f2735bf030ca41224a7b0015a06715
+agent usage: r121-agent-meta.json (byte copy of the real usage file, sha256[:16] 1335fc157ff922c9)
+agent usage: r121-tests-agent-meta.json (byte copy of the real usage file, sha256[:16] 65f36779018b61ac)
+agent usage: r121-records-agent-meta.json absent on purpose (the closing names the records agent in words)
+lock of this run: item=AD-59 started 2026-12-16T07:37:04 (release of run 120 at 06:42:04: gap 55 minutes); shape commit, mode finished
+logs: mutation placeholders (lab + sqlite arm), lab and default-suite placeholders in the exact shapes; default complete with the floor 1270/776/494/43 (moved by the four placeholder lab-only functions) (finished mode); 
+r121-w ready under C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r121-w
+=== part A (rehearsal: the REAL fingerprint check at the head + the copy + the real targeted tests on SQLite) ===
+RESULT: APPROVED
+ M tests/test_billing_balance.py
+sqlite targeted exit 0
+SKIPPED [1] tests\test_billing_balance.py:515: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_balance.py:573: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+9 passed, 9 skipped in 12.23s
+pytest exit=0
+A end 08:14:14
+=== COMMIT (commit shape: real ruff + real fingerprint check + real item commit; nocommit shape: the «none» path) ===
+All checks passed!
+item message written: 1 item files (+175/-0), 4 new functions, SQLite 9/9, fingerprint abed244c30bd no. 220 unchanged
+ tests/test_billing_balance.py | 175 ++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 175 insertions(+)
+454cd1c 2026-12-16 08:14:17 +0700 AD-59 part two tests and mutations: 4 new lab-only test functions in tests/test_billing_balance.py
+e10d011 2026-12-16 06:41:57 +0700 AD-59 run 120 records: page of part two at 0bef152 (trial input, proration preview and credits ledger on #/billing, 
+0bef152 2026-12-16 06:30:44 +0700 AD-59 part two page: trial input, proration preview and credits ledger on #/billing — third Chromium journey
+COMMIT end 08:14:18
+re-stamped 10 logs of the rehearsal workspace: head check at 08:07:33, default suite last at 08:14:13, fictitious lock at 07:37:04
+tool in workspace identical: run_close.py
+tool in workspace identical: run_docs_lib.py
+tool in workspace identical: r121.py
+tool in workspace identical: r121_messages.py
+tool in workspace identical: r121_spotcheck.py
+AD-59g-mut-lab-1.log: tree 454cd1c uncommitted=0
+AD-59g-lab-1.log: tree 454cd1c uncommitted=0
+AD-59g-default-1.log: tree 454cd1c uncommitted=0
+lab placeholder rewritten: 18 passed (SQLite 9 9)
+default placeholder rewritten with the MEASURED deltas: 1275 collected (778 passed, 497 skipped, 43 subtests) — new functions 2 passed, 3 skipped on SQLite
+lab placeholder rewritten: 18 passed (SQLite 9 9); shape: item commit 454cd1c
+tree 454cd1c uncommitted=0 | mutations of part two on the lab (probe_mutate.py, in memory), started 07:37:10 on 2026-12-16
+tree 454cd1c uncommitted=0 | AD-59 part two tests, targeted tests on the lab branch (env sourced, AMC_TEST_PG=1), started 07:37:30 on 2026-12-16
+tree 454cd1c uncommitted=0 | default suite (SQLite), AMC_TEST_PG unset, started 07:37:40 on 2026-12-16
+=== dry run of r121.py (finished, commit) — part C without WRITE=1 stops here for the preview reading ===
+REHEARSAL: the model after-measure is NOT taken (its tool lists Docker containers; off limits in the records rehearsal); the placeholder of the setup stands
+dry run exit 0 (log /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r121-w/logs/AD-59g-dry-1.out)
+r121: ledger lines 18, archive lines 5, lesson lines 1, problems 0
+dry run complete
+STOP HERE: the main session reads /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r121-w/tmp/r121_preview.txt span by span, then re-runs with WRITE=1
+C end 08:14:26
+preview lines: 36
+=== part C (WRITE=1: real write on the clone, dupecheck, shape check, guard, messages, records commit) ===
+written
+record documents with 0 unterminated rows: 3
+protected ledger sections identical to HEAD: 6
+sections changed: ['## 0. Trạng thái hiện tại', '## 7. Hạng mục', '## 8. Phiếu hạng mục đang làm', '## 12. Bảng điều khiển và chi phí']
+archive numstat: 0 removed, 5 added
+token and secret scan of the diff: clean
+counters [121, 119, 2, 27, 6, 22] | items 62 | DONE 25
+records subject: 481 chars | body 2692 chars | head 454cd1c | item 454cd1c | message at C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r121-w\tmp\r121-commit-msg-records.txt
+f89a575 2026-12-16 08:14:29 +0700 AD-59 run 121 records: tests and mutations of part two at 454cd1c (17 of 17 except/refusal mutat
+454cd1c 2026-12-16 08:14:17 +0700 AD-59 part two tests and mutations: 4 new lab-only test functions in tests/test_billing_balance.
+e10d011 2026-12-16 06:41:57 +0700 AD-59 run 120 records: page of part two at 0bef152 (trial input, proration preview and credits l
+0bef152 2026-12-16 06:30:44 +0700 AD-59 part two page: trial input, proration preview and credits ledger on #/billing — third Ch
+REHEARSAL END (no backup, no release)
+C end 08:14:29
+=== release simulated (backup/HEAD updated, fictitious lock removed, fictitious release log) ===
+=== spot check (finished, commit) ===
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r121-w\tmp\r121_spotcheck.py", line 47, in <module>
+    FX = facts["fixes_numbers"]  # the counts of the counting block (the repairs of runs 119 and 120 stand; the main session's repairs are empty here)
+         ~~~~~^^^^^^^^^^^^^^^^^
+KeyError: 'fixes_numbers'
+SPOTCHECK RED

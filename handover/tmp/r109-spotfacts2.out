@@ -1,0 +1,7 @@
+facts keys sample: fingerprint_count=216 full='eb3b1a83c3c1f8fd61b2952e5c83f0aa43ba17bf4ec0d1afaefc45bd1b5056c4' draft='df7b2b9ccd17'
+a sep above: True ('|---|---|---|---|---|')
+b header: True ('| Lần | Commit | Interpreter | Fingerprint | Lý do |')
+c row 216 starts: True ('| 216 | trước `aa8953a` (cây chưa commit')
+d full fingerprint in row: True
+e row 215 starts: False ('| 215 | bản nháp của lối rút lại trước khi vào lab (`df7b2b9ccd17`; các đối tượn')
+f row below in prev: True ('| 214 | trước `6dac3ab` (cây c')

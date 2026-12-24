@@ -1,0 +1,18 @@
+package lines 16 problems 0
+  [0] | XD-02 | Model mạnh hơn và phần cứng | Đủ số đo nền và giá tra ngày 11/12/2026 (AD-36); chờ chủ dự án quyết đ …  đo nền và giá tra ngày 11/12/2026 (AD-36); chờ chủ dự án quyết định |
+  [1] | Vấn đề | Model đang ghim là Qwen2.5-0.5B, chỉ để trình diễn. Repo đã đo: hai agent chuyên môn chấm mù cho 0/ …  chuyên môn của các vai trò AI không thể đạt chất lượng nghề nghiệp. |
+  [2] | Phương án đề xuất | Bước đầu là B, vì không mất phí và dữ liệu không rời máy; quyết định sau khi có số đo củ … không khả thi trên máy này. D, E, F chỉ cân nhắc khi B vẫn không đủ. |
+  [3] | Chi phí | Tra ngày 11/12/2026 ở trang chính thức, giá công bố chưa kể thuế. Cỡ chi phí tính từ token đo của  … i đây và ở lưu trữ phần C; bản lưu trang ở `$W/evidence/AD-36/web/`. |
+  [4] | Rủi ro | B: máy còn khoảng 24,2 GB đĩa trống sau khi tải trọng số 4,68 GB (đo lại ngày 11/12/2026 lúc 23:22: … ẳng định thiếu căn cứ. D: dữ liệu rời máy, phát sinh phí theo token. |
+  [5] | Phạm vi quyền cần bổ sung | B: cho phép tải trọng số Qwen2.5-7B-Instruct Q4_K_M theo revision và digest đã g … h theo token (cỡ chi phí ở trường «Chi phí»). E: ngân sách thuê máy. |
+  [6] **Bảng giá đã tra · ngày 11/12/2026, trang tải về lúc 23:49 giờ địa phương; bản lưu ở `$W/evidence/AD-36/web/` … evidence/AD-36/web/`, mã băm của sáu trang đầu trong `extract.json`.**
+  [7] | Nguồn | Nội dung | Giá đọc được | Ghi chú | … | Nguồn | Nội dung | Giá đọc được | Ghi chú |
+  [8] |---|---|---|---| … |---|---|---|---|
+  [9] | [anthropic.com/pricing](https://www.anthropic.com/pricing) | Anthropic API, USD mỗi 1M token (đọc cache, ghi … lấy từ repo); Haiku 5.5 có bảng theo kích thước prompt nên không dẫn |
+  [10] | [openai.com/api/pricing](https://openai.com/api/pricing/) | OpenAI API, USD mỗi 1M token (vào, vào từ cache, … del bằng script; tiêu đề trang khi tải: «Business Pricing \| OpenAI» |
+  [11] | [runpod.io/pricing](https://www.runpod.io/pricing) | Thuê GPU theo giờ, USD | RTX A5000 0.27; RTX 3090 0.5;  …  Loại máy (cộng đồng hay riêng) không phân biệt được trong bản trích |
+  [12] | [Danh mục tệp Qwen2.5-7B-Instruct-GGUF ở revision đã ghim](https://huggingface.co/api/models/Qwen/Qwen2.5-7B … ệp Q4_K_M | 4 683 073 632 byte | Giấy phép Apache-2.0 theo thẻ model |
+  [13] | [Danh mục tệp Qwen2.5-14B-Instruct-GGUF](https://huggingface.co/api/models/Qwen/Qwen2.5-14B-Instruct-GGUF/tr … h lúc 23:52, chưa ghim revision; chưa có trong `C3_STRONGER_ROLE.md` |
+  [14] | [ai.google.dev/gemini-api/docs/pricing](https://ai.google.dev/gemini-api/docs/pricing) | Gemini API | Chưa t …  677 byte nhưng phần chữ sau khi bỏ thẻ chỉ còn 62 ký tự; để lượt kế |
+  [15] | Đo lại ngày 11/12/2026 lúc 23:22 | Còn 28,9 GB đĩa trống trên 475,9 GB; RAM 15,8 GB; cùng CPU và GPU (`$W/lo … 75,9 GB; RAM 15,8 GB; cùng CPU và GPU (`$W/logs/AD-36-hardware.txt`) |
+r18: ledger lines 15, archive lines 7, lesson lines 0, problems 0

@@ -1,0 +1,15 @@
+Add a negative test for the three distribution.* fields of the storyboard-edition route (matrix row 3)
+
+Another customer's storyboard cannot name this landing and this distribution (404); the run's own
+storyboard cannot name a landing document of another scope, or a landing package or a distribution
+that exists nowhere (404, identifiers shaped like real ones); a user of another tenant or of the
+other customer cannot edit with the run's own block (404); the Landing form of the distribution
+refuses a visit that exists nowhere (409). Positive control: the run's own block is still accepted
+with the terms that were current before every refusal, so no refused request changed the storyboard.
+
+PostgreSQL lab only (the journey needs the lab): tests/test_storyboard_distribution.py;
+run_connected_distribution hands its world over with `handles=` while the connected distribution
+still cites the current revision. Nothing under app/ changed.
+
+In-memory mutation check: with the handler's cross-scope check removed, the test is red at its
+refusal assertion ([412, 404, 404, 404, 404, 404] instead of six 404: the next layer still refuses).

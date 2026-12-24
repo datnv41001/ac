@@ -1,0 +1,5 @@
+MILESTONE: Review quản trị sau tám lượt có tiến triển: lần thứ 13 viết ở lượt 06:26 ngày 15/12/2026, lần thứ 12 ở lượt 22:04 ngày 14/12/2026, lần thứ 11 ở lượt 09:50 ngày 14/12/2026, lần thứ 10 ở lượt 02:40 ngày 14/12/2026 (lưu trữ phần A).
+count of «lần thứ 9 ở lượt 21:42 ngày 13/12/2026» in the row: 0
+LICH: …`active` ở đầu lượt 105 và lượt 107 (lượt 107 mở lúc 06:02, 5 phút sau khi lượt 106 nhả khóa lúc 05:56:53), lượt thứ mười chín liên tiếp báo hoạt động trở lại. Một trăm bảy lượt định kỳ có khóa tính đến lượt nà
+TABLE: ['| 2026-12-15, 06:02 đến 06:26 | AD', '| 2026-12-15, 05:32 đến 05:56 | AD', '| 2026-12-15, 04:32 đến 04:54 | AD', '| 2026-12-15, 04:02 đến 04:19 | AD', '| 2026-12-15, 03:04 đến 03:32 | AD', '| 2026-12-14, 23:44 đến 02:43 | AD', '| 2026-12-14, 23:10 đến 23:31 | AD', '| 2026-12-14, 22:18 đến 22:52 | AD', '| 2026-12-14, 21:37 đến 22:04 | AD', '| 2026-12-14, 18:51 đến 21:27 | AD']
+CP: …ch: ứng dụng báo `enabled` 1, `active` ở đầu lượt 106 và lượt 107 (sau chuỗi 15 lượt 74..88 báo tạm dừng); tiếp tục kiểm

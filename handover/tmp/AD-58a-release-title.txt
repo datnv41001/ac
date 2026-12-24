@@ -1,0 +1,1 @@
+Run 80 AD-58a: AD-58 (the part of AGY-03 beyond its acceptance signal) opens by a fifteen-field sheet before any code, with seven design decisions; three lessons; the closing tool now lints the archive rows too; lock released

@@ -1,0 +1,12 @@
+token scan already done this run (its file on disk): files scanned 256457 | files holding the token 1 ['logs/AD-59j-run-begin.out'] || SCAN clean
+spot check exit 0 | RESULT: spot check 43 ok, 0 red
+
+seed 1: exit 0 | seed 1: 2 of 43 checks RED: counters [125, 122, 2, 45, 1, 25] (a run with progress since revie | facts file agrees with the ledger: counters, item com
+seed 2: exit 0 | seed 2: 1 of 43 checks RED: «Hạng mục đang làm»: AD-59 IN_PROGRESS, the note code at the item
+seed 3: exit 0 | seed 3: 1 of 43 checks RED: the not-made list of field 10 stands once in the ledger (seed 3 do
+seed 4: exit 0 | seed 4: 1 of 43 checks RED: «Sàn test»: new floor head at 2fb45c4 (1313/795/518/43), the run-1
+seed 5: exit 0 | seed 5: 1 of 43 checks RED: fingerprint table: 222 on top with the full digest, run 123's row
+seed 6: exit 0 | seed 6: 1 of 43 checks RED: journal: the row of run 124 on top (6 cells), the row of run 123 u
+labels exit 0 | DAY=2026-12-17 | STARTED=20:31 | AT=20:47 | RELEASE=20:47:13
+evidence exit 0 | evidence of run 124: 58 files incl. summary-lines-124.txt; tools hashed: 37; evidence files hashed: 525; dry logs: 1 (1 ran through, 0 stopped); hold 943 s || skipped: []
+post-release steps done

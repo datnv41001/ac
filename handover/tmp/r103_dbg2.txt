@@ -1,0 +1,8 @@
+'`: (\\d+) đạt': 0
+'`: \\d+ đạt': 1
+'trên cây `[0-9a-f]{7}`': 1
+'KHEAD.group(': 2
+SCRIPT: KHEAD = re.search(r"M\u1eb7c \u0111\u1ecbnh \\d+ ph\xe9p th\u1eed tr\xean SQLite: \\d+ \u0111\u1ea1t, \\d+ b\u1ecf qua, 0 l\u1ed7i, 0 xfail, \\d+ subtest \u0111\u1ea1t \\(l\u1ea7n \u0111\u1ea1t s\xe0n g\u1ea7n nh\u1ea5t: l\u01b0\u1ee3t \\d\\d:\\d\\d ng\xe0y \\d\\d/\\d\\d/\\d{4}, c\xe2y `[0-9a-f]{7}`; l\u01b0\u1ee3t \\d\\d:\\d\\d ng\xe0y \\d\\d/\\d\\d/\\d{4} tr\xean c\xe2y `[0-9a-f]{7}`: \\d+ \u0111\u1ea1t, \\d+ l\u1ed7i, \\d+ b\u1ecf qua, \\d+ subtest \u0111\u1ea1t, d\u01b0\u1edbi s\xe0n \\d+ \u0111\u1ea1t \\([^()]+\\); s\xe0n v\xe0 l\xfd do", kt)
+PATCH LINE: sub("tr\xean c\xe2y `[0-9a-f]{7}`: (\\\\d+) \u0111\u1ea1t, (\\\\d+) l\u1ed7i, (\\\\d+) b\u1ecf qua, (\\\\d+) subtest \u0111\u1ea1t, d\u01b0\u1edbi s\xe0n (\\\\d+) \u0111\u1ea1t \\\\([^()]+\\\\); s\xe0n v\xe0 l\xfd do\\", kt)",
+OLD (145): tr\xc3\xaan c\xc3\xa2y `[0-9a-f]{7}`: (\\d+) \xc4\x91\xe1\xba\xa1t, (\\d+) l\xe1\xbb\x97i, (\\d+) b\xe1\xbb\x8f qua, (\\d+) subtest \xc4\x91\xe1\xba\xa1t, d\xc6\xb0\xe1\xbb\x9bi s\xc3\xa0n (\\d+) \xc4\x91\xe1\xba\xa1t \\([^()]+\\); s\xc3\xa0n v\xc3\xa0 l\xc3\xbd do"
+count in script: 0

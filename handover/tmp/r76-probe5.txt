@@ -1,0 +1,6 @@
+LEDGER 394 | Nhật ký lượt (A), quyết định (B), nguồn nghiên cứu (C), số đo nền và fingerprint (D), phiếu đã đóng (E), kiểm chứng lịch tự động (F), đề xuất chờ duyệt (G) nằm ở [`AMC-AUTO-DEV-ARCHIVE.md`](AMC-AUTO-DEV-ARCHIVE.md). Sao lưu và phục hồi ở [`AMC-AUTO-DEV-BACKUP.md`](AMC-AUTO-DEV-BACKUP.md); gói quyết định ở [`AMC-DECISION-PACKAGES.md`](AMC-DECISION-PACKAGES.md); kiểm kê test bỏ qua ở [`AMC-TEST-SKIP-INVENTORY.md`](AMC-TEST-SKIP-INVENTORY.md). Bài học của vòng tự động ở [`AMC-AUTO-DEV-LESSONS.md`](AMC-AUTO-DEV-LESSONS.md).
+LESSONS last lines:
+  122. Phép thử đọc một tài liệu nên viết trước tài liệu: với threat model của bốn module (AD-19), phép thử chạy đỏ vì thiếu tệp, rồi sau khi tài liệu có mặt vẫn đỏ ba lần vì nội dung (hai dòng bắt buộc chưa dẫn phép thử nào; phép thử tự tìm dòng chỗ thiếu sai cách viết); mỗi lần sửa một chỗ, tài liệu và phép thử cùng rõ hơn. Lượt 74.
+  123. `ruff check .` trên toàn cây báo lỗi ở thư mục ngoài phạm vi của dự án (`engineering/ops-cloud`); phạm vi của CI là bốn thư mục `app`, `tests`, `migrations`, `scripts`, và đó là lệnh cần chạy trước khi ghi «Ruff đạt». Lượt 74.
+  124. Mục 10 của sổ được bảo vệ trọn phần: guard từ chối cả một dòng mới, không chỉ sửa dòng có sẵn. Một câu hỏi cần chủ dự án quyết ghi ở đề xuất G-n ở lưu trữ phần G và ở báo cáo cuối lượt, không thêm dòng vào mục 10. Lượt 74.
+  

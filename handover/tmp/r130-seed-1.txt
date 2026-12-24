@@ -1,0 +1,3 @@
+run 130 spot check on Git HEAD 88b5a33: 51 ok, 2 red
+RED   the AD-61 row is IN_PROGRESS with the opening clause | ết định ở lưu trữ phần B; mở bằng phiếu 15 trường ở mục 8 ở lượt 130 (11:20 ngày 18/12/2026), trước khi viết mã | OPEN |
+RED   section-7 tally equals the section-12 row | (62, 33, 0)

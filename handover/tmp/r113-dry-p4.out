@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r113.py", line 225, in <module>
+    assert 0 <= AGENT_BEFORE <= 240, AGENT_BEFORE
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: -8
+exit 1

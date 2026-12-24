@@ -1,0 +1,68 @@
+input taken from the real W's tmp (not in the rehearsal workspace): r132m-roles.json
+item commit file taken from the rehearsal name (r132-item-commit-rehearsal.txt)
+===== usage tool (the application's records, measured now; written to the temporary W only)
+usage tool exit 0 | written agents-usage-132.txt 4182 chars
+planted: OLD synthetic hit
+temp W: r132m-post-w-14 | source: /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r132-rec-w | evidence from: evidence-pre/AD-61 | repo: C:/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r132-rec-clone-15 | logs copied: 31 | run-begin files copied: 0 | evidence files at the start: 6
+===== post driver (after-scan)
+post driver exit 0
+seeds read from r132_spotcheck.py: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+token scan already done this run (its file on disk): REHEARSAL: synthetic stand-in for the token scan (the real one runs separately) || 0 files scanned || SCAN clean
+spot check exit 0 | RESULT: spot check 70 ok, 0 red
+
+seeds bound to one shape: {5: 'HI', 6: 'HI', 7: 'HI', 9: 'not HI', 12: 'HI'} | the real run has an item commit: True
+seed 1: exit 0 | RED seed 1: 2 of 70 checks went red
+seed 2: exit 0 | RED seed 2: 2 of 70 checks went red
+seed 3: exit 0 | RED seed 3: 1 of 70 checks went red
+seed 4: exit 0 | RED seed 4: 1 of 70 checks went red
+seed 5: exit 0 | RED seed 5: 1 of 70 checks went red
+seed 6: exit 0 | RED seed 6: 2 of 70 checks went red
+seed 7: exit 0 | RED seed 7: 1 of 70 checks went red
+seed 8: exit 0 | RED seed 8: 1 of 70 checks went red
+seed 9: exit 1 | AssertionError: the seed-9 fault is not plantable on this ledger
+seed 10: exit 0 | RED seed 10: 1 of 70 checks went red
+seed 11: exit 0 | RED seed 11: 1 of 70 checks went red
+seed 12: exit 0 | RED seed 12: 1 of 70 checks went red
+seed 13: exit 0 | RED seed 13: 2 of 70 checks went red
+evidence exit 0 | evidence of run 132: 33 files incl. summary-lines-132.txt and labels-132.txt; tools hashed: 4; evidence files hashed: 38; dry logs: 1; secret scan of this tool: 83 files read, 0 hits in files of this run, 1 old finding(s) listed for the owner
+post-release steps done
+r132m_post_rehearse.sh: line 84: 132
+33: syntax error in expression (error token is "33")
+evidence files: 6 at the start + the seeded file + 132
+33 written by the evidence tool = 39 in the folder
+the OLD hit is listed for the owner and the tool went on (as designed)
+===== spotcheck-132-seeded.txt
+RED seed 1: 2 of 70 checks went red
+seed 1 exit 0
+RED seed 2: 2 of 70 checks went red
+seed 2 exit 0
+RED seed 3: 1 of 70 checks went red
+seed 3 exit 0
+RED seed 4: 1 of 70 checks went red
+seed 4 exit 0
+RED seed 5: 1 of 70 checks went red
+seed 5 exit 0
+RED seed 6: 2 of 70 checks went red
+seed 6 exit 0
+RED seed 7: 1 of 70 checks went red
+seed 7 exit 0
+RED seed 8: 1 of 70 checks went red
+seed 8 exit 0
+AssertionError: the seed-9 fault is not plantable on this ledger
+seed 9 exit 1 — bound to the other shape: the spot check refuses to plant it
+RED seed 10: 1 of 70 checks went red
+seed 10 exit 0
+RED seed 11: 1 of 70 checks went red
+seed 11 exit 0
+RED seed 12: 1 of 70 checks went red
+seed 12 exit 0
+RED seed 13: 2 of 70 checks went red
+seed 13 exit 0
+===== agent evidence tool
+agent evidence exit 0
+a file marked NOTE is the main session's factual note about an agent that stopped before returning a report — not an agent report
+66db55d6fbd8809e4c098eebbe4d573050f76f91bdc1830100394ac558402492  evidence/AD-61/agent-132-read.txt  <-  $W/tmp/agent-132-read.txt  (7012 bytes; the reader agent)
+13bdae0b95477a036c870989cd172655573423ec9b1d87b97efabf96f032dc79  evidence/AD-61/agents-usage-132.txt  <-  written by $W/tmp/r132m_usage_evidence.py (sha256 f9f9c66376011bb02e703435237f3bc6ccaec73aedad0d601330a32128860886); numbers summed from the application's records, cross-checked by assertions
+agent reports of run 132 in the evidence: 1 report(s) + 0 note(s) + 1 usage file(s) + agent-132-reports-sha256.txt
+===== evidence folder of the temp W: 41 files | agent-132-*: 2
+REHEARSAL 14 DONE

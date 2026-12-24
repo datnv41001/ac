@@ -1,0 +1,5 @@
+ok   feedback/amc-read-the-preview-not-only-the-lint.md | 22429 -> 23389 bytes; appended 960 bytes, needle once in the file
+ok   feedback/amc-schedule-arrivals-stall-a-running-turn.md | 12745 -> 13581 bytes; appended 836 bytes, needle once in the file
+ok   MEMORY.md | 12070 bytes; one clause count moved by one
+ok   state note | lines 167; changed lines 1; state bullet 21952 -> 21093 chars (head 6552, tail kept 14516); anchor count 1
+RESULT: memcheck-111: ok

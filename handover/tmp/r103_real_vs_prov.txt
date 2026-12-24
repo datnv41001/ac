@@ -1,0 +1,22 @@
+L7 [insert] was '' now '3' | …| Lượt định kỳ 2026-12-15, 03:04 đến 03:
+L7 [delete] was '9' now '' | … Lượt định kỳ 2026-12-15, 03:04 đến 03:2
+L9 [replace] was '0' now '3' | …t | Mặc định (SQLite): chạy lại ở lượt 0
+L9 [replace] was '00' now '31' | …| Mặc định (SQLite): chạy lại ở lượt 00:
+L9 [replace] was '66' now '37' | …ỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (6
+L9 [replace] was '94' now '70' | …ua, 0 lỗi, 0 xfail, 43 subtest đạt (666,
+L15 [insert] was '' now '3' | …**Checkpoint cho lượt kế (ghi lúc 03:
+L15 [delete] was '9' now '' | …**Checkpoint cho lượt kế (ghi lúc 03:2
+L18 [insert] was '' now '3' | …Phiếu mở lúc 03:
+L18 [delete] was '9' now '' | …Phiếu mở lúc 03:2
+L37 [replace] was '0' now '3' | …, 0 lỗi, 0 xfail, 43 subtest đạt (lượt 0
+L37 [replace] was '00' now '31' | …0 lỗi, 0 xfail, 43 subtest đạt (lượt 00:
+L38 [insert] was '' now '3' | … tới 02:32 rồi chốt ngắn); Lượt 103 (03:
+L38 [delete] was '9' now '' | …tới 02:32 rồi chốt ngắn); Lượt 103 (03:2
+L42 [insert] was '' now '3' | …| 2026-12-15, 03:04 đến 03:
+L42 [delete] was '9' now '' | …| 2026-12-15, 03:04 đến 03:2
+L42 [replace] was '66' now '37' | …ạt, 475 bỏ qua, 0 lỗi, 43 subtest đạt (6
+L42 [replace] was '94' now '70' | … 475 bỏ qua, 0 lỗi, 43 subtest đạt (666,
+L45 [replace] was '0' now '3' | …(commit của ba tệp hạng mục), xong lúc 0
+L45 [replace] was '00' now '31' | …ommit của ba tệp hạng mục), xong lúc 00:
+L45 [replace] was '66' now '37' | …ỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (6
+L45 [replace] was '94' now '70' | …ua, 0 lỗi, 0 xfail, 43 subtest đạt (666,

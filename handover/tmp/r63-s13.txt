@@ -1,0 +1,4 @@
+## 13. Lưu trữ
+
+Nhật ký lượt (A), quyết định (B), nguồn nghiên cứu (C), số đo nền và fingerprint (D), phiếu đã đóng (E), kiểm chứng lịch tự động (F), đề xuất chờ duyệt (G) nằm ở [`AMC-AUTO-DEV-ARCHIVE.md`](AMC-AUTO-DEV-ARCHIVE.md). Sao lưu và phục hồi ở [`AMC-AUTO-DEV-BACKUP.md`](AMC-AUTO-DEV-BACKUP.md); gói quyết định ở [`AMC-DECISION-PACKAGES.md`](AMC-DECISION-PACKAGES.md); kiểm kê test bỏ qua ở [`AMC-TEST-SKIP-INVENTORY.md`](AMC-TEST-SKIP-INVENTORY.md). Bài học của vòng tự động ở [`AMC-AUTO-DEV-LESSONS.md`](AMC-AUTO-DEV-LESSONS.md).
+

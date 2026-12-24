@@ -1,0 +1,91 @@
+CP = "**Checkpoint cho lượt kế"
+cp = c.rows[c._line(CP)]
+trust_text(cp)
+PRIO = re.search(r"Việc ưu tiên: lượt 123 lấy khóa bằng mã `AD-59` \(đang IN_PROGRESS; .*?rồi đột biến nhánh `except` của các đường mới và hành trình nghiệm thu cố định của phần ba ở một lượt sau;", cp)
+RUN122ROW = re.search(r"Lượt 122 bổ sung trường 8, trường 9, trường 11 của phiếu trước khi viết mã, và viết mã phần ba ở `c054c7b` \(cổng giả định `AssumedGateway` trong tiến trình, thanh toán có khóa yêu cầu, hoàn tiền theo số đã ghi là thành công, nhắc nợ `past_due` rồi `unpaid`; migration `004_payments\.sql` `\[1, 2, 3, 4\]`; [^)]*\)\. ", cp)
+LICHCP = re.search(r"Lịch: ứng dụng báo `enabled` (\d), `active` ở đầu lượt 122, trước đó `paused` ở đầu lượt 121 \(sau chuỗi", cp)
+AUTOCHECK = f"tiếp tục kiểm bằng `automation_check.py` ở đầu lượt {RUN}, không tự tạo lịch mới."
+BEGINHEAD = "Bắt đầu bằng: phiếu `AD-59` ở mục 8 (bổ sung trường 8 cho trang phần ba trước khi vẽ trang: các mục thanh toán giả định, hoàn tiền và nhắc nợ), quyết định thiết kế ở lưu trữ phần B, "
+# (D) sentences of the full read: the blocker note (ten malformed rows, not one), the English word, the doubled lab clause of the run-122 sentence
+BLOCKOLD = "dòng thứ hai của bảng blocker ở mục 11 có 4 ô cho 5 cột (không rõ ô nào thiếu; bản đọc trọn sổ của lượt 108)"
+ENGOLD = "chờ bằng vòng lặp foreground"
+LABCLAUSE = "; lab dựng lại từ rỗng lúc 13:47 ngày 17/12/2026 sau lần reset Docker Desktop ngày 16/12/2026, các dòng ở đúng phiên bản cuối, đọc bằng lệnh trước khi dùng"
+TPLOLD = "phần ba có mã ở `c054c7b`: `app/static/` (trang phần ba)"
+assert PRIO and RUN122ROW and LICHCP and cp.count(AUTOCHECK) == 1 and cp.count(BEGINHEAD) == 1, (bool(PRIO), bool(RUN122ROW), bool(LICHCP), cp.count(AUTOCHECK), cp.count(BEGINHEAD))
+assert cp.count(BLOCKOLD) == 1 and cp.count(ENGOLD) == 1 and RUN122ROW.group(0).count(LABCLAUSE) == 1 and cp.count(TPLOLD) == 1, "an anchor of the checkpoint repairs moved"
+assert cp.count("13:47 ngày 17/12/2026") == 2, cp.count("13:47 ngày 17/12/2026")  # the reader's doubled pair: the run-122 sentence and the lab instruction
+RUNNING_NOTE = f"; bộ mặc định của lượt {RUN} vẫn đang chạy lúc ghi sổ: lượt {NEXT} ghi số đo của nó vào «Sàn test» và trường 11 của phiếu trước khi viết mã khác"
+RUN122NEW = (f"Lượt {RUN} bổ sung trường 8 và trường 11 của phiếu trước khi vẽ trang, và vẽ trang phần ba ở `{CODE}` ({SECLIST}; hành trình Chromium thứ tư; không fingerprint mới). "
+             + RUN122ROW.group(0).replace(LABCLAUSE, ""))  # the lab rebuild is said once, by the lab instruction (the other half of the doubled pair)
+for old, new in (
+        (re.match(r"^\*\*Checkpoint cho lượt kế \(ghi lúc \d\d:\d\d ngày \d\d/\d\d/\d{4}\)\.\*\* ", cp).group(0), f"**Checkpoint cho lượt kế (ghi lúc {AT} ngày {WDAY}).** "),
+        (PRIO.group(0), f"Việc ưu tiên: lượt {NEXT} lấy khóa bằng mã `AD-59` (đang IN_PROGRESS; phần một đủ: mã ở `b9b207c`, trang `802bb3b`, phép thử và đột biến ở `84c635d`; phần hai đủ: mã ở `39e913e`, trang ở `0bef152`, phép thử và đột biến ở `9e40027`; "
+                        f"phần ba có mã ở `c054c7b` và trang phần ba ở `{CODE}` từ lượt {AT} ngày {WDAY}: {SECLIST}, hành trình Chromium thứ tư; không fingerprint mới vì tệp tĩnh và phép thử nằm ngoài fingerprint) "
+                        f"và đo đột biến nhánh `except` của các đường của phần ba rồi chốt hành trình nghiệm thu cố định của phần ba vào trường 10 và lưu trữ phần B (cùng hành trình còn thiếu của phần hai), "
+                        f"quyết định về ghi chú duyệt hoàn tiền (xem trường 15), rồi tài liệu `docs/BILLING-OPERATIONS.md` (đọc trường 6 và trường 13 của phiếu cho câu chữ)"
+                        + (RUNNING_NOTE if RUNNING else "") + ";"),
+        (RUN122ROW.group(0), RUN122NEW),
+        (LICHCP.group(0), f"Lịch: ứng dụng báo `enabled` {LICHCP.group(1)}, `active` ở đầu lượt {values[0]} và lượt {RUN} (lượt thứ {words(ORD_AFTER)} liên tiếp), trước đó `paused` ở đầu lượt 121 theo báo cáo của ứng dụng trong lúc lời gọi vẫn đến (sau chuỗi"),
+        (f"Lần review 8 kế (lần thứ 15) ở đầu lượt {RUN}, lần rà 32 kế (lần thứ tư) ở đầu lượt {NEXT_R32}",
+         f"Lần review 8 kế (lần thứ 16) ở đầu lượt {NEXT_R32}, lần rà 32 kế (lần thứ tư) ở đầu lượt {NEXT_R32}"),
+        (AUTOCHECK, f"tiếp tục kiểm bằng `automation_check.py` ở đầu lượt {NEXT}, không tự tạo lịch mới."),
+        # the plan stands once, in «Việc ưu tiên» above; the start-with clause names the first step and the fields that carry it
+        (BEGINHEAD, f"Bắt đầu bằng: phiếu `AD-59` ở mục 8 (trường 8: các đường của phần ba; trường 10 và trường 15: việc của lượt {NEXT}), quyết định thiết kế ở lưu trữ phần B, "),
+        (BLOCKOLD, f"{words(BAD['blocker_bad'])} dòng của bảng blocker ở mục 11, kể từ dòng thứ {words(BAD['blocker_head_pos'])}, có {BAD['blocker_cells']} ô cho {BAD['blocker_cols']} cột (không rõ ô nào thiếu; bản đọc trọn sổ của lượt 108, đếm lại bằng lệnh ở lượt {RUN})"),
+        (ENGOLD, "chờ bằng vòng lặp chạy phía trước"),
+        (TPLOLD, f"phần ba có mã ở `c054c7b`, trang phần ba ở `{CODE}`: `app/static/` (trang phần ba)")):
+    assert cp.count(old) == 1, old[:70]
+    c.swap(CP, old, new)
+CPNEW = c.rows[c._line(CP)]
+assert CPNEW.count("r78.py") == 1, "r78.py stands once in the whole checkpoint row"
+assert f"Lượt {RUN} bổ sung trường 8 và trường 11" in CPNEW and f"Lần review 8 kế (lần thứ 16) ở đầu lượt {NEXT_R32}" in CPNEW
+assert CPNEW.count("13:47 ngày 17/12/2026") == 1 and "foreground" not in CPNEW, (CPNEW.count("13:47 ngày 17/12/2026"), "foreground" in CPNEW)
+# --- the ledger: «Lượt trước» (after the rows whose open reports it counts) ----------------------------------------------------------------------
+NEW_VK, NEW_HD, NEW_CP = c.rows[c._line(VK)], c.rows[c._line(HD)], CPNEW
+OLDLP = c.rows[c._line("| Lượt trước |")]
+trust_text(OLDLP)  # the numbers of the row being replaced (the report it carries is quoted below)
+TOCRUNS = c.fact(tocmp_runs=[int(Path(name).stem[1:]) for name in ("r116.py", "r109.py") if (TT / name).exists()])["tocmp_runs"]
+assert len(TOCRUNS) == 2, TOCRUNS  # the two tool files the report of run 122 named; the comparison itself ran before the lock (r123m-tocmp.out)
+PGRUNM = re.search(r"chưa nói đến lần chạy lại ở lượt (\d+) khi đóng AD-60", OLDLP)
+assert PGRUNM, "the report of run 122 about the full PostgreSQL suite is not where it was"
+PGTEXT = "bộ PostgreSQL đầy đủ chỉ chạy lại khi kết thúc giai đoạn"
+ROW6 = next(r for r in c.rows[start:end] if r.startswith("| 6. "))
+REPAIRED = {"lab": LAB_FIXED, "sant": SANT_AFTER == SANT_BEFORE + 1,
+            "blocker": BLOCKOLD not in NEW_CP and words(BAD["blocker_bad"]) + " dòng của bảng blocker" in NEW_CP, "english": ENGOLD not in NEW_CP,
+            "plan": "review quản trị lần thứ 16 và lần rà 32 lần thứ tư mở ở đầu lượt" in NEW_HD and "review quản trị lần thứ 16" not in hd}
+assert all(REPAIRED.values()), REPAIRED  # every place the read found is repaired before «Lượt trước» says so
+FIXEDN = c.fact(repair_places=len(REPAIRED))["repair_places"]
+DUP = c.fact(dup_ad070809=[NEW_VK.count("đóng ở mức L3 trong lab ở lượt " + t) for t in ("09:45 ngày 13/12/2026", "11:07 ngày 13/12/2026", "14:04 ngày 13/12/2026")],
+             dup_ad575860=[NEW_VK.count("đóng ở mức L3 trong lab ở lượt " + t) for t in ("10:37 ngày 14/12/2026", "04:25", "114")],
+             dup_stage=NEW_VK.count("15:21 ngày 13/12/2026"), dup_sqlite=NEW_HD.count("mục tiêu SQLite"),
+             pg_sentence=sum(r.count(PGTEXT) for r in c.rows if not r.startswith("| Lượt trước |")), pg_rerun_run=PGRUNM.group(1),
+             f6_pages=ROW6.count("Trang `#/billing`"), cp_code_mentions=NEW_CP.count(ITEM122), ledger_lines_prev=len(PREV_LED) - 1)
+assert all(n == 2 for n in DUP["dup_ad070809"] + DUP["dup_ad575860"]) and DUP["dup_stage"] == 2, DUP  # the wording «hai lần» holds only while every count is 2
+assert DUP["dup_sqlite"] == 1 and DUP["pg_sentence"] == 1 and DUP["f6_pages"] == 2, DUP
+c.replace("| Lượt trước |",
+          f"| Lượt trước | Lượt định kỳ {LOCKDAY}, {LOCK} đến {AT}: `{ITEM}` (IN_PROGRESS), không gọi mô hình. Review quản trị lần thứ 15 viết ở đầu lượt (sau tám lượt có khóa kể từ review lần thứ 14; "
+          f"không lượt nào thất bại ở giữa, giữa lượt 121 và lượt 122 có {LOCKLESS} lượt không có khóa: {ERR3} lượt cùng một lỗi môi trường, rồi {FLOOD} lượt trong trạng thái dừng của vòng lặp): "
+          f"bộ đếm «từ review 8» đặt lại, lần thứ 16 mở ở đầu lượt {NEXT_R32}. "
+          f"Trang phần ba `#/billing` của AD-59 (`{CODE}`): phiếu được bổ sung ở trường 8 và trường 11 trước khi vẽ trang ({SHEET_AT} ngày {SHEET_DAY}; trường 8 có ba mục của phần ba, trường 11 có hành trình thứ tư); "
+          f"{SECLIST} đúng người nhận; hành trình Chromium thứ tư ở `tests/browser_billing.py`: đỏ trên trang cũ ({RED[0]} lỗi, chạy trên bản sao của tác tử trang với đúng tệp hành trình được commit) rồi xanh ({JOURNEYS} hành trình đạt dưới khóa), số đo bước ở lưu trữ; "
+          f"ruff đạt; không fingerprint mới — các tệp dưới `app/static` và phép thử nằm ngoài fingerprint, fingerprint runtime giữ `{FP}` ({FPCOUNT} trong tệp khóa); không có migrate. "
+          + (f"Bộ mặc định trên cây `{CODE}`: {FLOOR[0]} thu thập ({FLOOR[1]} đạt, {FLOOR[2]} bỏ qua, 0 lỗi), sàn không đổi số, head của «Sàn test» giữ cây `{OLDHEAD7}`. " if not RUNNING else
+             f"Bộ mặc định trên cây `{CODE}` khởi động lúc {STARTED} vẫn đang chạy lúc ghi sổ: lượt {NEXT} ghi số đo của nó trước khi viết mã khác. ")
+          + f"Ba tác tử con của cùng một phiên làm việc (không phải người phản biện độc lập), đều chạy xong trước khi lấy khóa: tác tử chỉ đọc đọc trọn sổ ({DUP['ledger_lines_prev']} dòng; {AG['reader']['ag_reader_tokens']} token và {AG['reader']['ag_reader_tools']} lần dùng công cụ); "
+          f"tác tử trang: một tác tử viết trên bản sao trang phần ba, không phải trong repo thật ({AG['page']['ag_page_tokens']} token và {AG['page']['ag_page_tools']} lần dùng công cụ); "
+          f"tác tử công cụ: một tác tử viết trên bản sao script chốt của lượt ({AG['records']['ag_records_tokens']} token và {AG['records']['ag_records_tools']} lần dùng công cụ); "
+          f"phiên chính đọc lại diff và hành trình, đọc script chốt từng dòng theo đúng thứ tự pha khóa, vá và tập dượt trên bản sao tạm với tệp hạng mục thật trước khi lấy khóa. "
+          f"Bản đọc trọn sổ của lượt này tìm ra {words(FIXEDN)} chỗ lệch, đã sửa ở lượt này sau khi kiểm bằng lệnh: nhãn giờ đo của dòng «Lab» (giờ đo 13:58 ngày 15/12/2026 đứng trước các dòng có việc của ngày 17/12/2026); "
+          f"danh sách tệp của `{ITEM122}` ở dòng «Sàn test» thiếu `migrations/registry-runtime.lock.json` (danh sách có {SANT_BEFORE} tệp, commit có {SANT_AFTER}); "
+          f"câu về bảng blocker ở mục 11 của checkpoint (thực ra {words(BAD['blocker_bad'])} dòng có {BAD['blocker_cells']} ô cho {BAD['blocker_cols']} cột, không chỉ dòng thứ hai) và một từ tiếng Anh ở câu chờ bộ mặc định của checkpoint; "
+          f"câu «Việc kế» của dòng «Hạng mục đang làm» không nhắc review 8 lần thứ 16 và lần rà 32 lần thứ tư ở đầu lượt {NEXT_R32}. "
+          f"Ba ý của bản đọc không đứng: «paused» ở đầu lượt 121 là điều ứng dụng báo trong lúc lời gọi vẫn đến; «sửa ở hai tệp phép thử» của dòng này ở lượt {values[0]} nói hai sửa ở hai tệp khác nhau (một tệp đã có, một tệp mới của phần ba) nên đúng với Git, "
+          f"còn dòng nhật ký của lượt đó ở lưu trữ ghi «hai tệp phép thử đã có» mới sai số và đã đính chính; {ERR3} lượt cùng lỗi môi trường ngày 16/12/2026 là những lượt không có khóa gộp vào bộ đếm ở lượt {values[0]}, không phải lượt của {values[0]}. "
+          "Phát hiện chưa sửa, chuyển cho lượt sau: ghi chú của quyết định hoàn tiền (`note` của `POST /refunds/<refund_id>/decide`, ô «Ghi chú duyệt» của trang) được nhận và kiểm độ dài rồi không lưu ở đâu (bảng `billing_refunds` không có cột, sự kiện audit `billing.refund_decided` không mang, câu trả lời không trả), cả hai nhánh như nhau; ghi ở trường 8 và trường 15 của phiếu. "
+          "Giới hạn bằng chứng: một bản ghi đỏ trung gian của hành trình thứ tư (lỗi của trang lúc mới dựng: máy chủ từ chối vì một trường thừa trong thân yêu cầu) bị lần chạy xanh ghi đè dưới cùng một tên tệp ở thư mục của tác tử trang; bản đỏ trên trang cũ và hai bản xanh của cả bốn hành trình còn. "
+          f"Chỉ báo, chưa sửa (số đếm lại bằng lệnh ở lượt này): câu đóng của AD-07, AD-08 và AD-09 ({', '.join(str(n) for n in DUP['dup_ad070809'])} chỗ), của AD-57, AD-58 và AD-60 ({', '.join(str(n) for n in DUP['dup_ad575860'])} chỗ) và việc kết thúc giai đoạn bốn module ({DUP['dup_stage']} chỗ) đều đứng trong «Việc kế» hai lần; "
+          f"câu «{PGTEXT}» ({DUP['pg_sentence']} chỗ) chưa nói đến lần chạy lại ở lượt {DUP['pg_rerun_run']} khi đóng AD-60; trường 6 của phiếu AD-59 có câu trang cho phần một và phần ba ({DUP['f6_pages']} chỗ) nhưng chưa có cho phần hai; "
+          f"{words(BAD['blocker_bad'])} dòng của bảng blocker ở mục 11 có {BAD['blocker_cells']} ô cho {BAD['blocker_cols']} cột; cụm «mục tiêu SQLite» ở dòng «Hạng mục đang làm» ({DUP['dup_sqlite']} chỗ, câu chữ). "
+          f"Một báo cáo của lượt {values[0]} bỏ khỏi danh sách vì không tái lập được bằng lệnh ở lượt này (`$W/tmp/r123m_tocmp.py`): hai tệp công cụ `r116.py` và `r109.py` «mang cùng một câu mô tả» — các dòng giống nhau của hai tệp đều là câu lệnh. "
+          f"Mới báo ở lượt này, chưa sửa: trong khối checkpoint mà lượt này viết lại, hai cặp câu trùng của bản đọc mất (câu vẽ trang, câu lab dựng lại) nhưng `{ITEM122}` vẫn được nêu {DUP['cp_code_mentions']} lần (câu của lượt {values[0]}, câu «Việc ưu tiên», danh sách tệp mẫu). "
+          f"ứng dụng báo lịch `enabled` {EN}, `{STATUS}` ở đầu lượt |")

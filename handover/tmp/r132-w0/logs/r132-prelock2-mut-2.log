@@ -1,0 +1,11 @@
+tree cef150e uncommitted=1 | mutation 2 (audit_read is dropped: the owner of this tenant no longer counts their own events (the control goes red)) (lab arm) against amc_test_r132_mut, started 19:12:29 on 2026-12-18
+.F                                                                       [100%]
+================================== FAILURES ===================================
+_ test_at_the_database_the_owner_of_another_tenant_reads_no_audit_event_of_this_tenant[postgres] _
+tests\test_audit_tenant_isolation.py:110: in test_at_the_database_the_owner_of_another_tenant_reads_no_audit_event_of_this_tenant
+    assert counted(mine, mine["tenant"]) >= len(EVENTS)
+E   AssertionError: assert 0 >= 4
+E    +  where 0 = <function test_at_the_database_the_owner_of_another_tenant_reads_no_audit_event_of_this_tenant.<locals>.counted at 0x00000245A2EC2FC0>({'id': '1432fd0c-d57a-4376-8054-9dfd336d5518', 'tenant': '40deb31e-398c-4e3b-95b7-f324e77b1972', 'email': 'Agency-5359db6b8b2840c090a4badde42f0d1e@example.com', 'password': '7be34f7ee31d4270b0ff66da4e3ef61d', ...}, '40deb31e-398c-4e3b-95b7-f324e77b1972')
+E    +  and   4 = len(('support.incident_reported', 'commercial.sow_created', 'billing.subscribed', 'influence.brief_created'))
+1 failed, 1 passed in 5.22s
+exit=1

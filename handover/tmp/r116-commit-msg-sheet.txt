@@ -1,0 +1,3 @@
+AD-59 run 116 sheet: the two tax-rate routes of part one added to field 8 before the code
+
+Field 8 of the AD-59 sheet (ledger section 8) gains what part one needs and the opening sheet did not name: GET /tax-rates (every staff reader) and POST /tax-rates (owner and admin; request key; the same key with the same content writes nothing twice, the same key with other content 409; an empty name, a rate outside 0 to 1000 per mille or an unparsable effective date 422). Field 15 records the handoff made before the code. Ledger 2 lines, archive and lessons unchanged; no counter moves (the records of the run follow the code). No code, no test, no model call.

@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r132_spotcheck.py", line 449, in <module>
+    checks()
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r132_spotcheck.py", line 274, in checks
+    and f"({facts['hold']['hold_total']} trừ {facts['hold']['hold_progressive']}) lệch {facts['hold']['hold_gap']} phút" in prev_row
+            ~~~~~^^^^^^^^
+KeyError: 'hold'

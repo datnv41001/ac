@@ -1,0 +1,11 @@
+amc-run-131-closed.md: the post-release paragraph replaced (DONE)
+amc-run-131-in-progress.md already gone
+kept feedback/amc-usage-limit-stall-and-takeover.md (the application's memory writer may have added to it)
+MEMORY.md: closed index line of run 131 kept as it stands
+MEMORY.md: feedback index line kept as it stands
+MEMORY.md: kept the location line
+location: the run-131 state bullet is already there (kept as it stands)
+feedback/amc-review-records-tools-in-parallel.md: kept (paragraph already there)
+feedback/amc-schedule-arrivals-stall-a-running-turn.md: kept (paragraph already there)
+feedback/amc-rehearse-before-lock.md: kept (paragraph already there)
+memory patch of run 131 applied to C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r131m-memcopy-171900 | post-release DONE | hold 1138 s | floor 1325/801/524/43 | commits 45abeb3 + cef150e

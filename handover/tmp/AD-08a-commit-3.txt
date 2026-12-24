@@ -1,0 +1,9 @@
+Record run 68: the opening of AD-08 (SAA-05 Subscription & Billing in the sandbox): data, API and tests of the module
+
+The ledger, the archive and the lessons of one run: the sheet keeps its progress, the item row stays IN_PROGRESS with the
+module commit, the counters move to 68 productive runs, the floor is the new default suite, the fingerprint and lab rows
+name the second record and the second migrate attempt, the checkpoint orders the page of the module for the next run.
+The archive holds the journal row, four decisions (plan change from the next period and cancellation at the end of the
+period; the work gate as a unit of the module; the rule that keeps an editor to the moves the clock makes, in the trigger;
+`plan_code` outside the inventory of body identifier fields) and one measurement. Three lessons: a row policy sees neither
+the old nor the new row; a proof of identity lasts one transaction; run the acceptance test on SQLite before the lab.

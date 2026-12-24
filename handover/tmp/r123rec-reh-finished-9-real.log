@@ -1,0 +1,114 @@
+NOTE: /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r123-records-clone exists from an earlier attempt; this attempt clones into /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r123-records-clone-9
+=== setup (finished, attempt 9, REAL item files, clone /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r123-records-clone-9) ===
+agent usage: r123-records-agent-meta.json (the real file)
+agent usage: r123-page-agent-meta.json (the real file)
+item file app/static/billing-desk.js: REAL from r123-clone (sha256[:16] 48cd3d68e864c8b2)
+item file app/static/billing-desk.css: REAL from r123-clone (sha256[:16] 61ca36cf8df24885)
+item file app/static/index.html: REAL from r123-clone (sha256[:16] 87ac5a2adcaab58f)
+item file tests/browser_billing.py: REAL from r123-clone (sha256[:16] 6b37902988c51b7d)
+lock of this run: item=AD-59 started 2026-12-17T16:45:32 (release of run 122 at 15:25:19: gap 80 minutes)
+default-suite log: complete, 1310/794/516/43 (the real floor), mtime lock + 39 minutes (finished mode)
+placeholder journey/model/automation logs written; fp checks, sheet-write, copy, ruff, write, guard, docshape, dupecheck, dry logs come from the REAL rehearsal steps
+r123-recw ready under C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r123-recw (item files: REAL from r123-clone)
+item files taken from: /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r123-clone (REAL)
+=== part A (rehearsal: the REAL fingerprint check at the head) ===
+A start 16:47:33
+REHEARSAL: no lock taken, no automation check
+RESULT: APPROVED
+không fingerprint mới — fingerprint runtime giữ `e7000ae9da77`
+A end 16:47:36
+=== SHEET (real amendment + commit on the clone, real page texts) ===
+sheet growth in whole-run characters: field 8 +2711, field 11 +284 (cap 500, note budget left 216); field 10 and the rest stand at 0
+r123s: ledger lines 2, archive lines 0, lesson lines 0, problems 0
+written
+sheet commit 4aef0ed (2026-12-17 16:47:37 +0700) written to r123-sheet-commit.txt
+4aef0ed AD-59 run 123 sheet: the page of part three written into fields 8 and 11 before the page (payments, refunds and dunning sections, the fourth journey)
+SHEET end 16:47:38
+=== COPY (the four REAL item files, sha256 compared, fp check APPROVED) ===
+sha256 of all 4 copied files equal to the clone's
+ M app/static/billing-desk.css
+ M app/static/billing-desk.js
+ M app/static/index.html
+ M tests/browser_billing.py
+RESULT: APPROVED
+không fingerprint mới — fingerprint runtime giữ `e7000ae9da77`
+COPY end 16:47:42
+=== the journey placeholder takes the REAL sheet commit ===
+journey placeholder rewritten: tree 4aef0ed+page uncommitted=4
+=== ruff for real on the clone (the real run runs it inside r123_journey.sh; this rehearsal has no browser step) ===
+All checks passed!
+=== COMMIT (real item commit + the committed-tree check) ===
+ tests/browser_billing.py    | 271 +++++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 553 insertions(+), 10 deletions(-)
+0553b4b 2026-12-17 16:47:46 +0700 AD-59 part three page: the sections Thanh toán giả định, Hoàn tiền and Nhắc nợ of #/billing — the fou
+4aef0ed 2026-12-17 16:47:37 +0700 AD-59 run 123 sheet: the page of part three written into fields 8 and 11 before the page (payments, refunds and dunn
+5e78f8f 2026-12-17 15:25:10 +0700 AD-59 run 122 records: code of part three at c054c7b (assumed gateway in process, payments with a request key, refun
+COMMIT end 16:47:46
+default placeholder rewritten: tree 0553b4b uncommitted=0
+tool in workspace identical: run_close.py
+tool in workspace identical: run_docs_lib.py
+tool in workspace identical: r123.py
+tool in workspace identical: r123_messages.py
+tool in workspace identical: r123_sheet.py
+tool in workspace identical: r123_spotcheck.py
+journey tree 4aef0ed+page; item commit 0553b4b; default tree 0553b4b
+=== DIAGNOSTIC (rehearsal only): the review header gains the clause the library's schedule check reads ===
+DIAGNOSTIC header fix applied (rehearsal only): «viết lúc 16:25 ngày 17/12/2026 ở đầu lượt 123» inserted; the real run needs the same clause in r123_review_text.py
+=== dry run of r123.py (finished, REAL page) — part C without WRITE=1 stops here for the preview reading ===
+           ^^^^^^^^^^^^^
+AssertionError: [('6', 'ước khi tin kết quả đỏ.\n6. **Chức năn')]
+REVIEW TEXT FAILED (1) — REHEARSAL CONTINUES ON THE STANDING COPIES of tmp/r123-review.txt (the closing stamps from the text itself); FIX THE TOOL BEFORE THE REAL LOCK PHASE
+dry run exit 0 (log /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r123-recw/logs/AD-59i-dry-1.out)
+r123: ledger lines 17, archive lines 17, lesson lines 1, problems 0
+dry run complete
+STOP HERE: the main session reads /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r123-recw/tmp/r123_preview.txt span by span, then re-runs with WRITE=1
+C end 16:47:50
+preview lines: 47
+=== part C (WRITE=1: real write on the clone, dupecheck, shape check, guard, messages, records commit) ===
+record documents with 0 unterminated rows: 3
+guard counters from the closing: GUARD 123 121 2 45 0 24 62 25
+protected ledger sections identical to HEAD: 6
+sections changed: ['## 0. Trạng thái hiện tại', '## 7. Hạng mục', '## 8. Phiếu hạng mục đang làm', '## 12. Bảng điều khiển và chi phí']
+archive numstat: 0 removed, 18 added
+token and secret scan of the diff: clean
+counters [123, 121, 2, 45, 0, 24] | items 62 | DONE 25
+records subject: 636 chars | body 2199 chars | head 0553b4b | message at C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r123-recw\tmp\r123-commit-msg-records.txt
+2d02b72 2026-12-17 16:47:53 +0700 AD-59 run 123 records: review 8 no. 15 at the head of the run (counter «từ review 8» reset, 
+0553b4b 2026-12-17 16:47:46 +0700 AD-59 part three page: the sections Thanh toán giả định, Hoàn tiền and Nhắc nợ of #
+4aef0ed 2026-12-17 16:47:37 +0700 AD-59 run 123 sheet: the page of part three written into fields 8 and 11 before the page (paymen
+5e78f8f 2026-12-17 15:25:10 +0700 AD-59 run 122 records: code of part three at c054c7b (assumed gateway in process, payments with 
+REHEARSAL END (no backup, no release)
+C end 16:47:54
+=== release simulated ===
+=== spot check (finished, REAL page) ===
+ok  «Milestone» lists review 15 first and keeps three earlier reviews
+ok  section 9: the M3 sentence repaired earlier stays
+ok  the repairs of runs 117, 118 and 120 stay repaired: «Chưa có người chấm.» once, «không tự tạo lịch mới» once, the risk row still open
+ok  items 62: {'BLOCKED-OWNER': 3, 'DONE': 25, 'IN_PROGRESS': 1, 'OPEN': 33}
+ok  «Hạng mục của vòng tự động» agrees with the tally
+ok  the review of the head of the run stands on top of part A: header No. 15 naming run 123, «Phạm vi», ten numbered paragraphs
+ok  review 15 at archive line 19, above review 14, twelve lines and a blank line between the blocks
+ok  the ten paragraphs of review 15 carry their bold labels in order
+ok  the review numbers file registered every value: no unregistered number in the review block (spot re-check of five named numbers)
+ok  the window row of review 15 stands directly above review 14's window row (archive line 825)
+RED journal: the row of run 123 on top (6 cells), the erratum row under it (6 cells), the row of run 122 under that
+ok  the erratum's counts match `git show --name-status c054c7b` (read again here)
+RED the run-122 row keeps its wrong phrase: the archive only gains lines
+ok  the erratum precedent of run 116 stays
+RED part B keeps the design row of part three and the run-116 erratum row on top
+ok  fingerprint table: 221 on top, unchanged (no new row)
+ok  measurements of this run: the default suite row (sàn không đổi số) and the journey row on top of the table
+ok  last lesson 171. Đ (numbered 171, one more than before)
+ok  default log: tree 0553b4b uncommitted=0, exit 0, 794 passed, 516 skipped, 43 subtests
+ok  journey log: tree 4aef0ed+page uncommitted=4, 4 passed, exit 0
+ok  the red-on-the-old-page log exists and failed
+ok  runtime lock file unchanged: 221 fingerprints, newest e7000ae9da77…, no append log anywhere
+ok  ruff clean and sheet log written
+ok  lock copy and release log: item AD-59, own token masked, run-end
+ok  facts file agrees with the ledger: counters, item commit, sheet commit, floor or running state, erratum
+note token scan absent (post-release step; the guard already checked the token of the lock against the changed files)
+ok  model calls before and after: 0
+RED the review text and the numbers file sit in the workspace tools of this run and the review's evidence copy exists
+ok  the agents named in «Lượt trước» agree with the facts (no invented numbers)
+RESULT: spot check 46 ok, 5 red
+SPOTCHECK RED

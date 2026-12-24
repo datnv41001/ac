@@ -1,0 +1,54 @@
+run 130 spot check on Git HEAD 7d4c61f: 53 ok, 0 red
+ok    records commit on 7dbd3be with its subject
+ok    records commit touches exactly the two record documents
+ok    nothing uncommitted
+ok    counter Lượt đã lấy khóa, tính dồn
+ok    counter Trong đó có tiến triển
+ok    counter Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng
+ok    counter Lượt BUSY hoặc BLOCKED: không có khóa
+ok    counter Lượt có tiến triển từ review 8 gần nhất
+ok    counter Lượt có tiến triển từ lần rà 32 gần nhất
+ok    «Lịch» names runs 129 and 130 active, the ninth consecutive
+ok    «Lịch» totals in words: 130 locked, 128 with progress
+ok    «Lịch» keeps the review and scan clauses at run 131
+ok    the AD-61 row is IN_PROGRESS with the opening clause
+ok    section-7 tally equals the section-12 row
+ok    the sheet of AD-61 stands in section 8, after the sheet of AD-35
+ok    the caps of fields 10 and 11 hold and equal the facts
+ok    «Việc kế» carries the new plan sentence and the kept clauses
+ok    the carried closing counts of «Việc kế» hold after the swap
+ok    the carried decision item still reads 14 rows naming AD-59
+ok    the PostgreSQL sentence keeps one live place outside «Lượt trước»
+ok    the blocker table keeps its carried 10 rows of 4 cells
+ok    «Lượt trước» describes run 130 and carries the blocks
+ok    «Hạng mục đang làm» names AD-61 in progress and run 131 next
+ok    «Chờ chủ dự án» carries the caller-set times question (handed_over_at, closed_at, p_now)
+ok    the sheet counts no «hai giờ do người gọi đặt» and names p_now in fields 7 and 15
+ok    «Kế tiếp» ends with the segment of run 130
+ok    checkpoint: written by this run, run 131 opens with review 16 and the fourth scan
+ok    checkpoint: the tools and documents of run 131, the automation check moved to 131
+ok    the stale ordinals are gone ledger-wide
+ok    journal row of run 130: first row, six cells, both ends
+ok    journal row of run 129 directly below
+ok    decision row of run 130: first row, six cells, five parts and the G-9 waiting rule
+ok    three source rows of run 130 at the top of part C, six cells each
+ok    the archive only gained lines
+ok    the lessons file is untouched by this run
+ok    citation docs/PRODUCT_SPEC_V1.md:85 still holds
+ok    citation docs/PRODUCT_SPEC_V1.md:89 still holds
+ok    citation docs/PRODUCT_SPEC_V1.md:97 still holds
+ok    citation docs/PRODUCT_SPEC_V1.md:121 still holds
+ok    citation docs/AMC-THREAT-MODEL-STAGE3.md:139 still holds
+ok    citation docs/AMC-THREAT-MODEL-STAGE3.md:142 still holds
+ok    citation docs/AMC-THREAT-MODEL-STAGE3.md:124 still holds
+ok    citation docs/AMC-THREAT-MODEL-STAGE3.md:126 still holds
+ok    citation AGENTS.md:24 still holds
+ok    citation AGENTS.md:42 still holds
+ok    citation AGENTS.md:60 still holds
+ok    citation AGENTS.md:69 still holds
+ok    citation AGENTS.md:71 still holds
+ok    matrix rows 13 and 19 and the upkeep rule still hold
+ok    no token shape in a record document
+ok    no token shape in a record document
+ok    the evidence files of this run exist
+ok    the protected ledger sections are identical to the parent

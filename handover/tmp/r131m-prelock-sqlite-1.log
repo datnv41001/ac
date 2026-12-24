@@ -1,0 +1,4 @@
+tree fe8e5f6 uncommitted=0 | three files of AD-61 part one on SQLite (AMC_TEST_PG unset), main session pre-lock reading, started 12:46:56 on 2026-12-18
+..s.s.s.s.ss.s.s.s.ss..s.s.s.ss                                          [100%]
+15 passed, 16 skipped in 31.17s
+exit=0

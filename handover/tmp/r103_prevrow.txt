@@ -1,0 +1,2 @@
+| Lượt trước | Lượt định kỳ 2026-12-15, 03:04 đến 03:32: `AD-54` (IN_PROGRESS), không gọi mô hình. Sửa gốc thứ tự lịch sử duyệt khi đồng hồ thô: mỗi sự kiện mới của một bản duyệt nhận dấu thời gian sau sự kiện mới nhất của bản đó, khóa tư vấn theo bản duyệt tr
+'| Lượt trước | Lượt định kỳ 2026-12-15, 03:04 đến 03:32: `AD-54` (IN_PROGRESS), không gọi mô hì'

@@ -1,0 +1,11 @@
+FAILED: head subject | 
+FAILED: HEAD~1 is the item commit, HEAD~2 the records of run 108 | 
+FAILED: records commit touches the three record files only | docs/AMC-AUTO-DEV-LEDGER.md
+
+FAILED: backup HEAD.txt equals HEAD | 
+FAILED: counters equal the previous ones plus 1, 1, 0, 0, 1, 1 | ([108, 106, 2, 27, 1, 9], [109, 107, 2, 27, 2, 9])
+FAILED: closing facts agree with the counters, the item and the code | 
+FAILED: floor head names the real end time of the suite, the item commit, the measured seconds and the new floor | ('09:14', '15/12/2026', 'aa8953a', 'lối rút lại của AD-60: `app/influence_execution.py`, `app/influence_execution_models.py`, `migrations/influence/007_withdrawal.sql`, `migrations/apply.py`, `migrations/influence_contract.py`, hai phép thử mới trong `tests/test_influence_execution.py`, fingerprint runtime `eb3b1a83c3c1`', '1238', '761', '477', '43', '2298,86', '2', '2', '1238', '760', '477', '43')
+FAILED: «Lịch»: the label of run 98 is its write time (21:27) and the lock time (18:51) is gone | 
+FAILED: sheet field 15: hands over the withdrawal code and asks run 110 for the button, the journey step and the module document; the carried limits are right | ó cập nhật dòng MKT-14 ở hai tệp trạng thái và đóng ở mức L3 trong lab. Giới hạn mang theo không đổi: trang chưa có nút «Rút lại» (mới có route); chưa có API liệt kê nhân viên của tenant cho editor. |
+RESULT: spotcheck-109: 47 ok, 9 failed

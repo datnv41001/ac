@@ -1,0 +1,68 @@
+NOTE: /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r125-records-clone exists from an earlier attempt; this attempt clones into /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r125-records-clone-3
+=== setup (finished, attempt 2, REAL item files, clone /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r125-records-clone-3) ===
+input copy r125_sheet.sh (the main session's sheet/default tool; the rehearsal runs the sheet tool in REHEARSAL mode)
+input copy r125_default.sh (the main session's sheet/default tool; the rehearsal runs the sheet tool in REHEARSAL mode)
+input copy r125-page/texts.json: sha256[:16] 248dca8dde334fd5
+preparation logs copied into the workspace: 178 (REHEARSAL facts only)
+agent-124-metadata.json copied (the corrected death time is read from it)
+automation log: placeholder with `enabled: 1 | status: active`
+default-suite log: body from the main session's REAL rehearsal on the fixed clone tree (798/521/43)
+mutation log: body from the main session's REAL rehearsal reh2 on the fixed clone (36 of 36, 3 of 3), tree line replaced
+fictitious run-begin token (32 hex, not a token of any run) 81e15ed30ddca583d75b0e2a53cb1f3d
+lock of this run: item=AD-59 started 2026-12-17T22:26:42 (release of run 124 at 20:47:13: gap 99 minutes)
+placeholder lab/model/automation logs written (NO migrate log: this run must not migrate); fp checks, sheet-write, sqlite, ruff, write, guard, dupecheck, dry logs come from the REAL rehearsal steps
+r125-agent-w ready under C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r125-agent-w (item files: REAL from r125-clone)
+item files taken from: /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r125-clone (REAL)
+=== part A (rehearsal: the REAL fingerprint check at the head) ===
+A start 22:28:42
+REHEARSAL: no lock taken (run-begin is the main session's step), no model measure, no automation check
+RESULT: APPROVED
+A end 22:28:46
+=== SHEET (real amendment + commit on the clone, the main session's tool in REHEARSAL mode) ===
+SHEET start 22:28:46
+sheet growth in whole-run characters: field 8 +2079, field 11 +296 (cap 500, note budget left 204); fields 10 and the rest stand at 0
+r125s: ledger lines 2, archive lines 0, lesson lines 0, problems 0
+written
+sheet commit da713e1 (2026-12-17 22:28:47 +0700) written to r125-sheet-commit.txt
+da713e1 AD-59 run 125 sheet: the refusals and `except` branches of part three written into fields 8 and 11 before the tests
+SHEET end 22:28:47
+=== FP (real check APPROVABLE + real append no. 223 + real targeted tests on SQLite; no migrate in any mode) ===
+ M app/billing_payments.py
+ M tests/test_billing_payments.py
+RESULT: APPROVABLE
+RESULT: APPROVED
+Record this fingerprint, the commit and the reason in the development ledger.
+RESULT: APPROVED
+sqlite targeted exit 0
+SKIPPED [1] tests\test_billing_payments.py:1035: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+42 passed, 48 skipped in 37.16s
+pytest exit=0
+REHEARSAL END (no lab arm; the placeholder lab log stands; no up, no migrate, no version read in any mode)
+FP end 22:29:38
+=== the lab placeholder takes the REAL numbers of the SQLite run and the sheet commit ===
+lab placeholder rewritten: tree da713e1+code, 90 passed on the lab arm (SQLite 42 passed 48 skipped)
+=== COMMIT (real ruff + real item commit + the committed-tree check) ===
+ tests/test_billing_payments.py        | 172 +++++++++++++++++++++++++++++++++-
+ 3 files changed, 190 insertions(+), 7 deletions(-)
+6d026fc 2026-12-17 22:29:42 +0700 AD-59 part three except tests: the refusals and `except` branches of part three measured — app/billing_payments.py
+da713e1 2026-12-17 22:28:47 +0700 AD-59 run 125 sheet: the refusals and `except` branches of part three written into fields 8 and 11 before the tests
+3ac49c4 2026-12-17 20:47:05 +0700 AD-59 run 124 records: the note of a refund decision kept at 2fb45c4 (column decision_note of billing_refunds; migra
+COMMIT end 22:29:42
+default and mutation placeholders rewritten: tree 6d026fc uncommitted=0
+re-stamped 8 logs of the rehearsal workspace: append at 22:17:57, default suite last at 22:29:37
+tool in workspace identical: run_close.py
+tool in workspace identical: run_docs_lib.py
+tool in workspace identical: r125.py
+tool in workspace identical: r125_messages.py
+tool in workspace identical: r125_spotcheck.py
+lab tree da713e1+code; item commit 6d026fc; default tree 6d026fc
+tree da713e1+code uncommitted=3 | AD-59 part three except tests, targeted tests on the lab branch (env sourced, AMC_TEST_PG=1), started 22:26:40 on 2026-12-17
+tree 6d026fc uncommitted=0 | default suite (SQLite), AMC_TEST_PG unset, started 00:00:00 on 2000-01-01
+=== dry run of r125.py (finished) — part C without WRITE=1 stops here for the preview reading ===
+dry run exit 1 (log /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r125-agent-w/logs/AD-59k-dry-1.out)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r125-agent-w\tmp\r125.py", line 340, in <module>
+    assert ORD_BEFORE == 2, ORD_BEFORE
+           ^^^^^^^^^^^^^^^
+AssertionError: 3
+DRY RUN FAILED (1)
+PART C (DRY) FAILED

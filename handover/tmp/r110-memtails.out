@@ -1,0 +1,31 @@
+=== derive-counters-and-silent-checks.md: 5985 bytes, 33 lines, LF, ends with newline: True, 'Run 110' already: False
+   
+   Run 109: the expected default-suite numbers typed from head arithmetic were wrong twice (27 passed / 27 skipped for the two files, then 1236 collected); the real numbers are 26 / 28 and 1238: each test function of the two influence files collects two items (SQLite and lab), so two new functions add four items — derive the growth from the function count and the parametrization by command (`-rs` for the skipped items), never from a guess, and let the closing script compute the floor from the measured log.
+   
+=== feedback/amc-closing-library-gotchas.md: 70538 bytes, 132 lines, LF, ends with newline: True, 'Run 110' already: False
+   run 105: `c.pytest_log` cannot read a red `-q` journey log (use `summary_of`), the «Lượt trước» row writes HH:MM, the viewports of the observations JSON keep the file's order, the recent models sit in the «mẫu:» list of «Việc ưu tiên», hash LAST (a late token scan had staled the listing of run 102), a seeded error in a temporary `--shared` clone proves a spot check;
+   run 106: a provisional dry run needs the placeholder AND the model-after file, patch tools with the Edit tool (a heredoc mangles escapes), keep the usage keys of a reader's metadata only, a greedy `(.*)` reads an older head of the floor row (use `.*?`), register a number typed into a text as a fact
+   
+=== feedback/amc-browser-journey-import-file-client-fixture.md: 11281 bytes, 46 lines, LF, ends with newline: True, 'Run 110' already: False
+   run 100: a button inside a closed `<details>` keeps `offsetParent` (ask `closest('details:not([open])')` before returning focus), the form helper sets `required` on every field (`required=false` for a conditional one), the POST of a brief item returns the brief view (read the item from `GET place`), do not reassign the page variable that helper closures use;
+   run 101: text of a closed `<details>` is read with `text_content()` (`inner_text()` is empty), an assertion about a panel's blocks goes after `open_panel` and after the expectation that waits for its load, shared helpers live in one function `tools(browser, origin, problems, out, readings, title, tenant)` of `tests/browser_influence_execution.py`
+   
+=== feedback/amc-browser-journey-reduced-motion-measurement.md: 1925 bytes, 20 lines, LF, ends with newline: True, 'Run 110' already: False
+   
+   Related: [[amc-browser-journey-import-file-client-fixture]], [[amc-project-location-and-env-caveats]], [[amc-closing-library-gotchas]].
+   
+=== feedback/amc-schedule-arrivals-stall-a-running-turn.md: 12745 bytes, 46 lines, LF, ends with newline: True, 'Run 110' already: False
+   
+   **Run 109 (2026-12-15): a slow machine, not a stall.** Another session on the same machine was rendering a video (several Python processes with minutes of CPU); the default suite took 2299 s instead of the 635 s of run 106 (46 % after 22 minutes), and the lock was held 79 minutes (07:58:15 to 09:17:03). Nothing stalled: every wait was a foreground poll loop of 3-second sleeps and the post-release tools (spot check, evidence, memory, feedback scripts) were all written while the suite ran. Rules: (1) after `run_in_ba…
+   
+=== feedback/amc-read-the-preview-not-only-the-lint.md: 21879 bytes, 73 lines, LF, ends with newline: True, 'Run 110' already: False
+   run 106: a cut made with `between()` already opens with its opening words (prefixing it again doubles it: assert each opening once;
+   caught in the dry run of the memory script), read word-level spans of long rows, never a character diff
+   
+=== MEMORY.md: 12070 bytes
+   [464] - [Derive counters; silent check ≠ run](derive-counters-and- …  dry runs, a typed collected count), store helper results, copy anchors, run `date` instead of estimating time
+   [249] - [Read the preview, not only the lint](feedback/amc-read-th … f. (per-run detail: 14 further clauses live in the topic file; 14 of them moved from the index on 2026-12-15).
+   [315] - [AMC browser journeys: import the file client fixture](fee … ase. (per-run detail: 7 further clauses live in the topic file; 7 of them moved from the index on 2026-12-15).
+   [367] - [AMC browser journeys: measure after transitions](feedback … n needs `minmax(0,1fr)` columns or it scrolls sideways at 390 px; audit every screen a user acts from (run 67)
+   [364] - [AMC closing library gotchas](feedback/amc-closing-library … s. (per-run detail: 36 further clauses live in the topic file; 36 of them moved from the index on 2026-12-15).
+   [849] - [AMC schedule arrivals stall a running turn](feedback/amc- … from the suite's pace, write post-release tools before the release; the token scan can take minutes under load

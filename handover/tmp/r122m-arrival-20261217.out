@@ -1,0 +1,19 @@
+now 2026-12-17 13:43:10
+--- state file
+16709 2026-12-16 14:34:11.718925500
+150 /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r122m-state.txt
+--- ledger status line
+5:**Trạng thái lịch: ĐANG CHẠY.** Khi cần dừng mà không có công cụ tạm dừng lịch, dòng này được đổi thành `YÊU CẦU DỪNG` kèm lý do và thời điểm. Lượt nào đọc thấy thì không phát triển nữa, chỉ báo "CẦN CHỦ DỰ ÁN TẠM DỪNG L�
+--- docker (read-only listing)
+client 28.0.4 server 28.0.4
+amc containers:
+postgres images:
+amc volumes:
+containers total: 0 | running: 0
+--- tally
+45 /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/logs/run-tally.log
+27
+lastRunAt local: 2026-12-17 13:41:16 +0700
+nextRunAt local: 2026-12-17 14:01:52 +0700
+anchorAt local: 2026-12-14 08:31:52 +0700
+now: 2026-12-17 13:43:25 +0700

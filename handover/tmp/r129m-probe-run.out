@@ -1,0 +1,16 @@
+probe A end 07:11:16: 1 failed in 22.34s | pytest exit=1
+--- probe B: uncommitted files of the clone (the three static files put back to ec7f755)
+M  app/static/billing-desk.css
+M  app/static/billing-desk.js
+M  app/static/index.html
+the three static files are byte-identical to their versions of ec7f755
+probe B end 07:11:36: 1 failed in 14.27s | pytest exit=1
+--- verdict lines
+/c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r129m-probe-A.log:FAILED tests/browser_product_guide.py::test_guide_in_live_studio - AssertionE...
+/c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r129m-probe-A.log:1 failed in 22.34s
+/c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r129m-probe-A.log:pytest exit=1
+/c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r129m-probe-B.log:FAILED tests/browser_product_guide.py::test_guide_in_live_studio - AssertionE...
+/c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r129m-probe-B.log:1 failed in 14.27s
+/c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r129m-probe-B.log:pytest exit=1
+clone restored: uncommitted lines 3
+probe end 07:11:37

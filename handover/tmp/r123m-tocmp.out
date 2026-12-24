@@ -1,0 +1,3 @@
+description sentences of r116.py: 7 | identical in r109.py: 0
+identical long lines (over 25 characters): 58 | prose-like among them: 0
+RESULT: NOT REPRODUCED — no identical description sentence, the identical lines are code

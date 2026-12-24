@@ -1,0 +1,8 @@
+1 (len 38): # AMC · Sổ điều hành (trạng thái nóng)
+2 (len 0): 
+3 (len 539): Đây là nguồn trạng thái điều phối duy nhất của lịch chạy; đọc trọn mỗi lượt. Nó không thay các tài liệu chuẩn của dự án. Lịch sử, quyết định, nguồn nghiên cứu và số đo nằm ở [lưu trữ](AMC-AUTO-DEV-ARCHIVE.md); nguyên tắc và danh mục kiểm nằm ở [Master Instructions](AMC-MASTER-INSTRUCTIONS.md). Các nguồn chuẩn: [Luật dự án](../AGENTS.md), [đầu HANDOFF](../HANDOFF.md), [lộ trình](AMC-ROADMAP.md), [danh mục 49 module](A
+4 (len 0): 
+5 (len 225): **Trạng thái lịch: ĐANG CHẠY.** Khi cần dừng mà không có công cụ tạm dừng lịch, dòng này được đổi thành `YÊU CẦU DỪNG` kèm lý do và thời điểm. Lượt nào đọc thấy thì không phát triển nữa, chỉ báo "CẦN CHỦ DỰ ÁN TẠM DỪNG LỊCH".
+6 (len 0): 
+7 (len 25): ## 0. Trạng thái hiện tại
+8 (len 0): 

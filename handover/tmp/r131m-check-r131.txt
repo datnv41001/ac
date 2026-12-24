@@ -1,0 +1,215 @@
+ledger 427 lines, archive 1931 lines, matrix 256 lines at 88b5a33
+
+=== A. constant regex patterns of r131.py (line: pattern | ledger rows matching [matches in first row] first row head | archive rows | matrix lines)
+  L119: ledger 0 row(s) | archive 0 row(s) | matrix 0 line(s)  ::  item=(\S+)\nstarted=(\d{4}-\d\d-\d\d)T(\d\d:\d\d:\d\d)
+  L219: ledger 0 row(s) | archive 0 row(s) | matrix 0 line(s)  ::  LINES READ: (\d+) of (\d+)
+  L271: ledger 2 row(s) [1 match(es) in row 16: '| Lượt trước | Lượt định kỳ 2026-12-18, 11:20 '] | archive 5 row(s) [1 in row 436: '| 2026-12-18, 11:20 đến 11:20 | AD-61 | Mở hạn'] | matrix 0 line(s)  ::  lượt thứ ([\w ]+?) liên tiếp báo hoạt động trở lại
+  L327: ledger 0 row(s) | archive 8 row(s) [1 in row 18: '**Review quản trị sau tám lượt có tiến triển ('] | matrix 0 line(s)  ::  \(lần thứ (\d+)\) · viết lúc (\d\d:\d\d) ngày (\d\d)/(\d\d)/(\d{4}) ở đầu lượt (\d+)
+  L457: ledger 1 row(s) [1 match(es) in row 17: '| Lịch | Lời gọi vẫn trùng khít với bản sao (l'] | archive 0 row(s) | matrix 0 line(s)  ::  (Một trăm [\w ]*?) lượt định kỳ có khóa tính đến lượt này; trong đó ([\w ]*?) lượt có tiến triển
+  L459: ledger 1 row(s) [1 match(es) in row 17: '| Lịch | Lời gọi vẫn trùng khít với bản sao (l'] | archive 0 row(s) | matrix 0 line(s)  ::  trạng thái `(\w+)` ở đầu lượt (\d+) và lượt (\d+) \(lượt \3 mở lúc (\d\d:\d\d), (\d+) phút sau khi lượt \2 nhả
+  L462: ledger 1 row(s) [1 match(es) in row 17: '| Lịch | Lời gọi vẫn trùng khít với bản sao (l'] | archive 0 row(s) | matrix 0 line(s)  ::  \(lần kiểm gần nhất (\d\d/\d\d/\d{4}) lúc (\d\d:\d\d)\)
+  L464: ledger 1 row(s) [1 match(es) in row 17: '| Lịch | Lời gọi vẫn trùng khít với bản sao (l'] | archive 0 row(s) | matrix 0 line(s)  ::  review 8 gần nhất ở đầu lượt (\d\d:\d\d) ngày (\d\d/\d\d/\d{4}) \(lần thứ (\d+)\), lần thứ (\d+) mở ở đầu lượt
+  L467: ledger 1 row(s) [1 match(es) in row 17: '| Lịch | Lời gọi vẫn trùng khít với bản sao (l'] | archive 0 row(s) | matrix 0 line(s)  ::  đi qua lần dừng của vòng lặp \(từ 14:27 ngày 16/12/2026 đến 13:41 ngày 17/12/2026; ghi ở «Lượt trước»\)
+  L487: ledger 1 row(s) [1 match(es) in row 13: '| Milestone | M1 đã chốt ở L3 trong lab. M2 · '] | archive 0 row(s) | matrix 0 line(s)  ::  Review quản trị sau tám lượt có tiến triển: lần thứ (\d+) viết ở lượt (\d\d:\d\d) ngày (\d\d/\d\d/\d{4}), lần 
+  L498: ledger 1 row(s) [1 match(es) in row 15: '| Việc kế | Theo thứ tự bảng mục 7: `AD-07` đó'] | archive 0 row(s) | matrix 0 line(s)  ::  Review quản trị lần thứ 15 viết ở đầu lượt 123 \(sau tám lượt có khóa kể từ review lần thứ 14; không lượt nào 
+  L516: ledger 1 row(s) [1 match(es) in row 15: '| Việc kế | Theo thứ tự bảng mục 7: `AD-07` đó'] | archive 0 row(s) | matrix 0 line(s)  ::  Việc kế: lượt 131 mở bằng review quản trị lần thứ 16 và lần rà 32 lần thứ tư, rồi viết phần một của `AD-61` đa
+  L547: ledger 1 row(s) [1 match(es) in row 38: '**Checkpoint cho lượt kế (ghi lúc 11:20 ngày 1'] | archive 0 row(s) | matrix 0 line(s)  ::  Việc ưu tiên: lượt 131 mở bằng review quản trị lần thứ 16 và lần rà 32 lần thứ tư \(mẫu `\$W/tmp/r99\.py` và `
+  L551: ledger 1 row(s) [1 match(es) in row 38: '**Checkpoint cho lượt kế (ghi lúc 11:20 ngày 1'] | archive 0 row(s) | matrix 0 line(s)  ::  Lịch: ứng dụng báo `enabled` (\d), `active` ở đầu lượt 129 và lượt 130 \(lượt thứ chín liên tiếp\), trước đó `
+  L555: ledger 1 row(s) [2 match(es) in row 21: '| Bộ đầy đủ có PostgreSQL | Mặc định có nhánh '] | archive 0 row(s) | matrix 0 line(s)  ::  chạy ở lượt (\d\d:\d\d) đến (\d\d:\d\d) ngày (\d\d/\d\d/\d{4}) trên cây sạch `([0-9a-f]{7})` (?:\((?:[^()]|\([
+  L559: ledger 1 row(s) [1 match(es) in row 38: '**Checkpoint cho lượt kế (ghi lúc 11:20 ngày 1'] | archive 0 row(s) | matrix 0 line(s)  ::  Lần review 8 kế \(lần thứ 16\) ở đầu lượt 131, lần rà 32 kế \(lần thứ tư\) ở đầu lượt 131 \(mỗi lượt thất bại 
+  L590: ledger 1 row(s) [1 match(es) in row 14: '| Hạng mục đang làm | `AD-61` đang làm (IN_PRO'] | archive 0 row(s) | matrix 0 line(s)  ::  Việc kế: lượt 131 mở bằng review quản trị lần thứ 16 và lần rà 32 lần thứ tư, rồi viết phần một theo các trườn
+  L605: ledger 1 row(s) [1 match(es) in row 16: '| Lượt trước | Lượt định kỳ 2026-12-18, 11:20 '] | archive 0 row(s) | matrix 0 line(s)  ::  chưa nói đến lần chạy lại ở lượt (\d+) khi đóng AD-60
+  L155: ledger 0 row(s) | archive 0 row(s) | matrix 0 line(s)  ::  ^(\d+) passed, (\d+) skipped
+  L176: ledger 0 row(s) | archive 3 row(s) [1 in row 825: '| Đột biến nhánh `except` và nhánh từ chối của'] | matrix 0 line(s)  ::  RESULT: (\d+) of (\d+) mutations killed; controls that stayed green: (\d+) of (\d+)
+  L186: ledger 0 row(s) | archive 0 row(s) | matrix 0 line(s)  ::  ^tree before the mutations: \[\] \| after: \[\]$
+  L187: ledger 0 row(s) | archive 0 row(s) | matrix 0 line(s)  ::  ^exit=0$
+  L188: ledger 0 row(s) | archive 0 row(s) | matrix 0 line(s)  ::  (?:databases? left|left under amc_test_r131%?): (\d+)
+  L436: ledger 1 row(s) [1 match(es) in row 20: '| Sàn test | Mặc định (SQLite): chạy lại ở lượ'] | archive 0 row(s) | matrix 0 line(s)  ::  Mặc định \(SQLite\): chạy lại ở lượt (\d\d:\d\d) ngày (\d\d/\d\d/\d{4}) trên cây sạch `([0-9a-f]{7})` \((.*?)\
+  L446: ledger 1 row(s) [1 match(es) in row 404: '| Kiểm thử | Mặc định 1319 phép thử trên SQLit'] | archive 0 row(s) | matrix 0 line(s)  ::  Mặc định (\d+) phép thử trên SQLite: (\d+) đạt, (\d+) bỏ qua, 0 lỗi, 0 xfail, (\d+) subtest đạt \(lần đạt sàn 
+  L262: NOT A CONSTANT PATTERN (Name)
+  L368: ledger 30 row(s) [1 match(es) in row 215: '| 1. Task ID | AD-35. Khóa lượt lấy với mã `AD'] | archive 417 row(s) [1 in row 1028: '| 1. Task ID | AD-33. |'] | matrix 0 line(s)  ::  ^\| \d+\. 
+  L373: ledger 30 row(s) [1 match(es) in row 215: '| 1. Task ID | AD-35. Khóa lượt lấy với mã `AD'] | archive 417 row(s) [1 in row 1028: '| 1. Task ID | AD-33. |'] | matrix 0 line(s)  ::  ^\| \d+\. 
+  L410: ledger 30 row(s) [1 match(es) in row 215: '| 1. Task ID | AD-35. Khóa lượt lấy với mã `AD'] | archive 417 row(s) [1 in row 1028: '| 1. Task ID | AD-33. |'] | matrix 0 line(s)  ::  ^\| \d+\. 
+  L91: ledger 68 row(s) [6 match(es) in row 13: '| Milestone | M1 đã chốt ở L3 trong lab. M2 · '] | archive 333 row(s) [1 in row 18: '**Review quản trị sau tám lượt có tiến triển ('] | matrix 1 line(s)  ::  (?:SAA|AGY|MKT|WF|XD|SOW)-\d+|G-\d+|lần thứ \d+
+  L154: ledger 3 row(s) [2 match(es) in row 20: '| Sàn test | Mặc định (SQLite): chạy lại ở lượ'] | archive 41 row(s) [1 in row 496: '| 2026-12-13, 21:05 đến 21:42 | AD-19 | Review'] | matrix 0 line(s)  ::  in ([\d.]+)s
+  L167: ledger 3 row(s) [2 match(es) in row 20: '| Sàn test | Mặc định (SQLite): chạy lại ở lượ'] | archive 41 row(s) [1 in row 496: '| 2026-12-13, 21:05 đến 21:42 | AD-19 | Review'] | matrix 0 line(s)  ::  in ([\d.]+)s
+  L368: ledger 30 row(s) [1 match(es) in row 215: '| 1. Task ID | AD-35. Khóa lượt lấy với mã `AD'] | archive 417 row(s) [1 in row 1028: '| 1. Task ID | AD-33. |'] | matrix 0 line(s)  ::  ^\| (\d+)\. 
+  L373: ledger 30 row(s) [1 match(es) in row 215: '| 1. Task ID | AD-35. Khóa lượt lấy với mã `AD'] | archive 417 row(s) [1 in row 1028: '| 1. Task ID | AD-33. |'] | matrix 0 line(s)  ::  ^\| (\d+)\. 
+  L410: ledger 30 row(s) [1 match(es) in row 215: '| 1. Task ID | AD-35. Khóa lượt lấy với mã `AD'] | archive 417 row(s) [1 in row 1028: '| 1. Task ID | AD-33. |'] | matrix 0 line(s)  ::  ^\| (\d+)\. 
+  L623: ledger 1 row(s) [1 match(es) in row 16: '| Lượt trước | Lượt định kỳ 2026-12-18, 11:20 '] | archive 0 row(s) | matrix 0 line(s)  ::  số «(\d+) quyết định ở lưu trữ phần B»
+  L153: ledger 3 row(s) [2 match(es) in row 20: '| Sàn test | Mặc định (SQLite): chạy lại ở lượ'] | archive 40 row(s) [1 in row 496: '| 2026-12-13, 21:05 đến 21:42 | AD-19 | Review'] | matrix 0 line(s)  ::  \d+ passed
+  L165: ledger 3 row(s) [2 match(es) in row 20: '| Sàn test | Mặc định (SQLite): chạy lại ở lượ'] | archive 40 row(s) [1 in row 496: '| 2026-12-13, 21:05 đến 21:42 | AD-19 | Review'] | matrix 0 line(s)  ::  \d+ passed
+  L166: ledger 0 row(s) | archive 0 row(s) | matrix 0 line(s)  ::  ^(\d+) passed
+  L180: ledger 0 row(s) | archive 2 row(s) [17 in row 835: '| Đột biến nhánh `except` và nhánh từ chối của'] | matrix 0 line(s)  ::  \bKILLED\b
+  L184: ledger 3 row(s) [1 match(es) in row 22: '| Fingerprint runtime | Đang `APPROVED`; finge'] | archive 26 row(s) [1 in row 79: '8. **Đơn giản hóa.** (a) Giữ: mô tả một lần mỗ'] | matrix 0 line(s)  ::  \bguard\b
+  L570: ledger 1 row(s) [1 match(es) in row 38: '**Checkpoint cho lượt kế (ghi lúc 11:20 ngày 1'] | archive 0 row(s) | matrix 0 line(s)  ::  ^\*\*Checkpoint cho lượt kế \(ghi lúc \d\d:\d\d ngày \d\d/\d\d/\d{4}\)\.\*\* 
+  L123: ledger 1 row(s) [1 match(es) in row 17: '| Lịch | Lời gọi vẫn trùng khít với bản sao (l'] | archive 3 row(s) [1 in row 436: '| 2026-12-18, 11:20 đến 11:20 | AD-61 | Mở hạn'] | matrix 0 line(s)  ::  nhả khóa lúc (\d\d:\d\d:\d\d)
+  L210: ledger 0 row(s) | archive 0 row(s) | matrix 0 line(s)  ::  ^\+\s*(?:async )?def test_
+
+=== B. constant strings given to .count / .index / .rindex (line: ledger rows containing [max in one row] :: string)
+  L584 count: ledger 2 row(s) [max 1] archive 2 row(s) :: 'r78.py'
+  L418 rindex: ledger 3 row(s) [max 3] archive 5 row(s) :: 'mở bằng phiếu'
+  L602 index: ledger 1 row(s) [max 1] archive 0 row(s) :: 'Chỉ báo, chưa sửa'
+  L609 count: ledger 7 row(s) [max 2] archive 3 row(s) :: '15:21 ngày 13/12/2026'
+  L609 count: ledger 3 row(s) [max 2] archive 1 row(s) :: 'mục tiêu SQLite'
+  L611 count: ledger 2 row(s) [max 1] archive 0 row(s) :: 'sau một lượt liên tiếp báo tạm dừng'
+  L603 index: ledger 1 row(s) [max 1] archive 37 row(s) :: 'Ứng dụng báo lịch `enabled`'
+
+=== C. the log patterns of lines 118 and 122 against the run-130 files (content never printed)
+  lock pattern on AD-61a-lock.txt: MATCH AD-61 2026-12-18 11:20:14; token line present: True
+  release pattern on AD-61a-release.log: MATCH 11:20:34
+
+=== D. ra-32 blocks in the ledger (index: head), then the rows after the third one
+  row 275: '**Rà 32 (ghi ở lượt 10:24 ngày 12/12/2026; chi tiết ở lưu trữ phần A).** Lộ trình giữ thứ tự đã có: M3, rồi bốn module t'
+  row 277: '**Rà 32 (lần thứ hai; ghi ở lượt 08:27 ngày 13/12/2026; chi tiết ở lưu trữ phần A).** Lộ trình giữ thứ tự đã có: ba modu'
+  row 279: '**Rà 32 (lần thứ ba; ghi ở lượt 22:04 ngày 14/12/2026; chi tiết ở review 8 lần thứ 12 của lưu trữ phần A).** Lộ trình gi'
+    277   len 646: '**Rà 32 (lần thứ hai; ghi ở lượt 08:27 ngày 13/12/2026; chi tiết ở lưu trữ phần A).** Lộ trình giữ thứ tự đã c'
+    278   len 0: ''
+    279>> len 1714: '**Rà 32 (lần thứ ba; ghi ở lượt 22:04 ngày 14/12/2026; chi tiết ở review 8 lần thứ 12 của lưu trữ phần A).** L'
+    280   len 0: ''
+    281   len 346: '- AD-04: đối chiếu tám phép thử âm bắt buộc với phép thử hiện có; ma trận phép thử → test, dòng thiếu được nêu'
+    282   len 0: ''
+    283   len 1094: '- AD-05: viết phép thử âm còn thiếu, sửa lỗi lộ ra. Đạt ở lượt định kỳ 01:00 ngày 13/12/2026, mức L3 trong lab'
+  next non-empty row after the third block: 281: '- AD-04: đối chiếu tám phép thử âm bắt buộc với phép thử hiện có; ma trận phép thử → test, dòng thiếu được nêu. Đạt ở lượt định kỳ 00:22 ngà'
+
+=== E. the AD-61 sheet at HEAD: field number, length; fields 10 and 11 in full (cut 900)
+  sheet rows 231..254
+  field 1: len 254
+  field 2: len 761
+  field 3: len 404
+  field 4: len 769
+  field 5: len 466
+  field 6: len 2126
+  field 7: len 528
+  field 8: len 1925
+  field 9: len 1048
+  field 10: len 725
+     TEXT: | 10. Acceptance criteria | Mỗi phần: phép thử đỏ trên bản sao giảm nhẹ cố ý, xanh trên SQLite và PostgreSQL lab, dòng ma trận kèm lượt và commit, ruff đạt, sàn không giảm. Phần một: nhánh tác giả của hai trigger con trỏ và giờ ghi đè của trigger sự cố có phép thử kèm đối chứng. Phần hai: liệt kê của tenant B không có sự kiện nào của tenant A (route và SELECT thô trên lab); đối chứng: liệt kê của tenant A đủ sự kiện. Phần ba: một thân lỗi chung cho hai tenant trên route bốn module, không traceback, không giá trị gắn, không dòng mới. Phần bốn: văn bản lệnh và thẻ HTML về nguyên văn như chữ, không tăng quyền; ghim `textContent` của bốn script. Phần năm: chờ chủ dự án (G-9). Đóng khi đủ năm phần; tối đa L3 trong lab. |
+  field 11: len 477
+     TEXT: | 11. Test requirements | Fixture `api`, `agency`, `account`, `create` đã có (`tests/agency_fixtures.py`); mẫu hai nhánh: SQLite và PostgreSQL lab, nhánh lab bỏ qua khi `AMC_TEST_PG` không đặt. SQL thô mỗi câu một lần đọc mã trạng thái (`raw_sqlstate`), một `UPDATE` sai vai đọc số dòng (`raw_update`). Chạy nhắm tới từng tệp với `AMC_TEST_PG=1` trên lab. Đột biến trên lab trước bộ mặc định ở phần khẳng định lớp cơ sở dữ liệu. Số đo, log và đột biến ở `$W/evidence/AD-61/`. |
+     TAIL: | 11. Test requirements | Fixture `api`, `agency`, `account`, `create` đã có (`tests/agency_fixtures.py`); mẫu hai nhánh: SQLite và PostgreSQL lab, nhánh lab bỏ qua khi `AMC_TEST_PG` không đặt. SQL thô mỗi câu một lần đọc mã trạng thái (`raw_sqlstate`), một `UPDATE` sai vai đọc số dòng (`raw_update`). Chạy nhắm tới từng tệp với `AMC_TEST_PG=1` trên lab. Đột biến trên lab trước bộ mặc định ở phần khẳng định lớp cơ sở dữ liệu. Số đo, log và đột biến ở `$W/evidence/AD-61/`. |
+  field 12: len 561
+  field 13: len 355
+  field 14: len 217
+  field 15: len 606
+
+=== F. c.brief and c.swap in tmp/run_close.py
+  --- def brief (lines 190..199)
+        def brief(self, heading, field, text):
+            """Append to one field of one brief in section 8, found by its heading."""
+            start = self._line(heading)
+            end = next(i for i in range(start + 1, len(self.rows)) if self.rows[i].startswith(("### ", "## ")))
+            found = [i for i in range(start, end) if self.rows[i].startswith(f"| {field} |")]
+            assert len(found) == 1, (field, len(found))
+            body = self.rows[found[0]].rstrip()
+            assert body.endswith(" |"), field
+            self.rows[found[0]] = body[:-1].rstrip() + " " + text + " |"
+    
+  --- def swap (lines 172..178)
+        def swap(self, prefix, old, new):
+            """Replace one occurrence inside a line."""
+            i = self._line(prefix)
+            assert self.rows[i].count(old) == 1, (prefix, self.rows[i].count(old))
+            self.trusted.update(m.group(0).replace(" ", "") for m in NUMBER.finditer(self.rows[i]))
+            self.rows[i] = self.rows[i].replace(old, new)
+    
+  --- def after (lines 168..171)
+        def after(self, prefix, lines):
+            i = self._line(prefix)
+            self.rows[i + 1:i + 1] = lines
+    
+  --- def review (lines 239..245)
+        def review(self, lines):
+            """The eight-run review goes above the earlier reviews, right under the run table."""
+            i = next((n for n, line in enumerate(self.arows) if line.startswith("**Review quản trị")), None)
+            if i is None:
+                i = self._table("| Ngày | Việc quyết |", lambda s: s.startswith("|---"))
+            self.arows[i:i] = lines + [""]
+    
+  --- def tail (lines 146..156)
+        def tail(self, prefix, old, new):
+            """Replace the end of a line (of a table row: the end before its closing pipe)."""
+            i = self._line(prefix)
+            self.trusted.update(m.group(0).replace(" ", "") for m in NUMBER.finditer(self.rows[i]))
+            body = self.rows[i].rstrip()
+            closing = " |" if prefix.startswith("|") else ""
+            assert closing == "" or body.endswith(closing), prefix
+            core = body[:-len(closing)].rstrip() if closing else body
+            assert core.endswith(old), core[-160:]
+            self.rows[i] = core[:-len(old)] + new + closing
+    
+
+=== G. the mutation-log regexes of r131.py on the own log tmp/r131m-mutate-own1.log
+  RESULT: ('6', '6', '3', '3')
+  MUTLINES: 0 entries: []
+  author clause 0, overwrite 0, guard 0
+  tree line: True; exit=0 line: True
+  LEFT: left under amc_test_r131%: 0
+    LOG: mutation 1: sow_pointer without its author clause ... KILLED | pytest exit 1 | the move of the pointer to an existing revision written by another actor is accepted
+    LOG: mutation 2: influence_item_step without its author clause ... KILLED | pytest exit 1 | the move of the pointer to an existing revision written by another actor is accepted
+    LOG: mutation 3: support_incident_transition without the overwrite of acknowledged_at ... KILLED | pytest exit 1 | the caller keeps the acknowledgement time it set
+    LOG: mutation 4: support_incident_transition without the overwrite of resolved_at ... KILLED | pytest exit 1 | the caller keeps the resolution time it set
+    LOG: mutation 5: sow_pointer without the guard of the pointer step ... KILLED | pytest exit 1 | a jump to a revision that does not exist is accepted
+    LOG: mutation 6: influence_item_step without the guard of the pointer step ... KILLED | pytest exit 1 | a jump to a revision that does not exist is accepted
+    LOG: control commercial: GREEN | pytest exit 0
+    LOG: control influence: GREEN | pytest exit 0
+    LOG: control support: GREEN | pytest exit 0
+    LOG: scratch copies left under amc_test_r131%: 0
+    LOG: tree before the mutations: [] | after: []
+    LOG: RESULT: 6 of 6 mutations killed; controls that stayed green: 3 of 3
+
+=== H. first-line templates of the lab and default scripts (what r131.py asserts)
+  r131_lab.sh: # (env sourced, AMC_TEST_PG=1), started HH:MM:SS on YYYY-MM-DD», last line «pytest exit=N». Refuses when the tree is
+  r131_lab.sh: FIRST="tree $(git rev-parse --short HEAD) uncommitted=0 | AD-61 part one tests, targeted tests on the lab branch (env sourced, AMC_TEST_PG=1), started $T1 on $D1"
+  r131_default.sh: echo "tree $CODE uncommitted=0 | default suite (SQLite), AMC_TEST_PG unset, started $(date '+%H:%M:%S') on $(date '+%Y-%m-%d')"
+  r131_a.sh: # facts agent: r131_review_facts.py -> evidence/AD-61/review16-facts.json, r131_ra32_facts.py -> ra32-4-facts.json,
+  r131_a.sh: # r131_verify.py -> review16-verify.log (exit 1 on a mismatch; this script appends the final «exit=0» line).
+  r131_a.sh: L="$WS/logs"; LB=AD-61b; E="$WS/evidence/AD-61"
+  r131_a.sh: # ---- the three review scripts of the facts agent, under the lock, into evidence/AD-61/
+  r131_a.sh: [ -f "$T/r131_verify.py" ] || { echo "VERIFY SCRIPT MISSING (the facts agent's r131_verify.py)"; exit 1; }
+  r131_a.sh: "$PY" -X utf8 "$T/r131_review_facts.py" "$RM" "$WM" "$WM/evidence/AD-61/review16-facts.json" > "$L/$LB-review-facts.out" 2>&1 || { echo "REVIEW FACTS FAILED"; tail -6 "$L/$LB-review-facts.out" | cut -c1-300; exit 1; }
+  r131_a.sh: "$PY" -X utf8 "$T/r131_ra32_facts.py" "$RM" "$WM" "$WM/evidence/AD-61/ra32-4-facts.json" > "$L/$LB-ra32-facts.out" 2>&1 || { echo "RA32 FACTS FAILED"; tail -6 "$L/$LB-ra32-facts.out" | cut -c1-300; exit 1; }
+  r131_a.sh: "$PY" -X utf8 "$T/r131_verify.py" "$RM" "$WM" "$WM/evidence/AD-61/review16-facts.json" "$WM/evidence/AD-61/ra32-4-facts.json" > "$E/review16-verify.log" 2>&1
+  r131_a.sh: echo "exit=$VX" >> "$E/review16-verify.log"
+  r131_a.sh: [ "$VX" -eq 0 ] || { echo "VERIFY FAILED ($VX) — the review numbers do not re-check"; tail -6 "$E/review16-verify.log" | cut -c1-300; exit 1; }
+  r131_a.sh: tail -3 "$E/review16-verify.log" | cut -c1-200
+  r131_a.sh: "$PY" -X utf8 scripts/auto_runtime_lock.py check > "$L/$LB-fpcheck-head.out" 2>&1 || echo "runtime lock check exit $?"
+  r131_a.sh: grep "RESULT" "$L/$LB-fpcheck-head.out"
+  r131_a.sh: grep -q "RESULT: APPROVED" "$L/$LB-fpcheck-head.out" || { echo "FINGERPRINT NOT APPROVED AT THE HEAD OF THE RUN — STOP"; exit 1; }
+  r131_a.sh: grep -q "8102935b98cf" "$L/$LB-fpcheck-head.out" || { echo "THE HEAD FINGERPRINT IS NOT THE RECORD OF RUN 125 (223) — STOP"; exit 1; }
+
+=== I. the reader report and the usage file
+  reader LINES READ: ('426', '426'); ledger lines at 88b5a33 (rstripped, split): 426; stop sentence present: True
+  usage roles: ['reader', 'records', 'review', 'tests']
+    reader: per_request no; tokens 1663043; tool_uses 46; requests None
+    records: per_request yes; tokens 55705637; tool_uses None; requests 140
+    review: per_request yes; tokens 25751326; tool_uses 193; requests 80
+    tests: per_request yes; tokens 3842073; tool_uses 81; requests 32
+
+=== J. the texts file tmp/r131-texts.json
+  keys: ['checkpoint_notes', 'checkpoint_notes_noitem', 'journal', 'journal_noitem', 'ra32_4', 'review16']
+  checkpoint_notes: 672 chars; head 'Lượt {r.this_run} viết review quản trị lần thứ {r.review_next.no} và lần rà 32 lần thứ tư ở đầu lượt (hai bộ đếm đặt lại; lần thứ {r.review_later.no} '
+  checkpoint_notes_noitem: 371 chars; head 'Lượt {r.this_run} viết review quản trị lần thứ {r.review_next.no} và lần rà 32 lần thứ tư ở đầu lượt (hai bộ đếm đặt lại; lần thứ {r.review_later.no} '
+  journal: 3077 chars; head 'Review quản trị lần thứ {r.review_next.no} và lần rà 32 lần thứ tư viết ở đầu lượt (sau tám lượt có khóa kể từ review lần thứ {r.review_before.no}, từ'
+  journal_noitem: 1364 chars; head 'Review quản trị lần thứ {r.review_next.no} và lần rà 32 lần thứ tư viết ở đầu lượt (sau tám lượt có khóa kể từ review lần thứ {r.review_before.no}, từ'
+  ra32_4: 2729 chars; head '**Rà 32 (lần thứ tư; ghi lúc {AT} ngày {DAY}; chi tiết ở review 8 lần thứ {r.review_next.no} của lưu trữ phần A).** Lộ trình giữ thứ tự đã có: `AD-59`'
+  review16: dict with keys ['heading', 'points', 'scope']
+     heading: 375 chars; head '**Review quản trị sau tám lượt có tiến triển (lần thứ {r.review_next.no}) · viết lúc {AT} ngày {DAY} ở đầu lượt {r.this_run} (lượt bắt đầu lúc {START}) · do chính phiên l'
+     scope: 1288 chars; head 'Phạm vi: tám lượt định kỳ có khóa, từ lượt {r.window[0]} (lượt viết review lần thứ {r.review_before.no}, giữ khóa {r.runs[0].start} đến {r.runs[0].end} ngày 17/12/2026) đ'
+     points: list of 10; heads ['1. **Giá trị đã tạo.** (a) `AD-59` (phần ngoài tín hiệu nghi', '2. **Thời gian.** Tám lượt giữ khóa {r.lock_total_min} phút ', '3. **Vấn đề lặp lại.** (a) Lỗi câu chữ đứng sau `problems 0`', '4. **Quá phức tạp.** Có, ở phần ghi chép. Sổ từ {r.ledger_ba', '5. **Đào sâu một trường hợp.** Có, hai trường hợp. (1) Việc ', '6. **Chức năng quan trọng đang bị bỏ.** (a) Năng lực AI: {r.', '7. **Test chỉ chứng minh fixture.** Mọi bằng chứng dùng tài ', '8. **Đơn giản hóa.** (a) Giữ: mỗi lượt một việc; phiếu trước', '9. **Chuyển trọng tâm.** Không. `AD-61` đi tiếp theo phiếu {', '10. **Đổi cách làm từ lượt này.** (1) Lượt này viết review 8']
+
+=== J2. the real rows behind the three anchors that match nothing (verbatim)
+  «Việc kế» (row 15) from «Việc kế: lượt 131»: 'Việc kế: lượt 131 mở bằng review quản trị lần thứ 16 và lần rà 32 lần thứ tư, rồi viết phần một của `AD-61` đang làm (SQL thô cho con trỏ bản và cho giờ do cơ sở dữ liệu đặt; T-03, mức trung bình) theo các trường 8, 10 và 11 của phiếu ở mục 8; phần nào phụ thuộc đề xuất G-9 hoặc G-10 thì ghi rõ là chờ chủ dự án, không tự quyết; `AD-60` đóng ở mức L3 trong lab ở lượt 114 (22:21 ngày 15/12/2026; phiếu, kết quả và thách thức phản biện ở lưu trữ phần E); đề xuất G-10 chờ chủ dự án; `AD-61` xếp sau nhóm đó trừ khi chủ dự án đổi. |'
+  rows starting «| Bộ đầy đủ có PostgreSQL |»: 1; heads of rows containing «PostgreSQL»: ['| Milestone | M1 đã chốt ở L3 trong lab. M2 ', '| Việc kế | Theo thứ tự bảng mục 7: `AD-07` ', '| Lượt trước | Lượt định kỳ 2026-12-18, 11:2', '| Chờ chủ dự án | Hai gói quyết định XD-01, ', '| Sàn test | Mặc định (SQLite): chạy lại ở l', '| Bộ đầy đủ có PostgreSQL | Mặc định có nhán', '| Fingerprint runtime | Đang `APPROVED`; fin', '| Lab | Lab dựng lại từ rỗng lúc 13:47 ngày ', '**Checkpoint cho lượt kế (ghi lúc 11:20 ngày', 'set -a; . "$W/lab/auto.env"; set +a; export ', '   - Test nhắm tới trên SQLite, rồi trên Pos', '| AD-05 | 2 · Viết phép thử âm còn thiếu the']
+  ROW: '| Bộ đầy đủ có PostgreSQL | Mặc định có nhánh PostgreSQL đầy đủ (`AMC_TEST_PG=1`), lược đồ 27, cơ sở dữ liệu lab; chạy ở lượt 04:56 đến 05:47 ngày 18/12/2026 trên cây sạch `b17a914` (lượt đo của lần đóng `AD-59`, dòng thanh toán ở mức 5 theo `$W/logs/AD-59n-lab-versions.log`, lab dựng lại từ rỗng ngày 17/12/2026): 1310 đạt, 3 lỗi, 6 bỏ qua, 0 xfail, 43 subtest đạt (3006,11 s theo pytest, 3022 s theo đồng hồ, từ tệp .times; mã thoát 1). Lỗi: 3 phép thử đã biết của AD-44, do mã của revision lịch sử không khởi động ở cổng lược đồ 27; 0 lỗi mới. Bỏ qua: 6 phép thử, gọi tên bằng cách ánh xạ ký tự tiến độ sang danh sách thu thập và đọc lý do ở khối `-rfs --no-fold-skipped`: `tests/test_device_sessions.py::test_wrong_tab_leaves_postgres_family_and_history_unchanged[sqlite]` (PostgreSQL storage assertions); `tests/test_device_sessions.py::test_two_workers_commit_orders_and_credential_change[sqli'
+  AD-61 row (len 728) from its LAST «mở bằng phiếu»: 'ạt trên SQLite và PostgreSQL lab, ghi ở ma trận; mỗi phần gọn trong một lượt. Mở ở lượt 22:09 ngày 13/12/2026 khi đóng AD-19, theo quyết định ở lưu trữ phần B; mở bằng phiếu 15 trường ở mục 8 ở lượt 130 (11:20 ngày 18/12/2026), trước khi viết mã | IN_PROGRESS |'
+  driver L164: verdict, code, lines = run(f"mut-{number}", f"mutation {number} ({name}: {meaning})", test, MUT)
+  driver L168: print(f"mutation {number}: {name} ... {verdict} | pytest exit {code} | {meaning}")
+  driver L187: print("tree before the mutations:", before, "| after:", tree())
+  driver L188: print(f"RESULT: {sum(results)} of {len(results)} mutations killed; controls that stayed green: {sum(controls)} of {len(controls)}")
+  driver L186: print(f"scratch copies left under amc_test_r131%: {left}")
+  driver L187: print("tree before the mutations:", before, "| after:", tree())
+  'phần một' in journal: True; '132' in journal_noitem: False
+
+=== K. tally
+  tally lines 45, folded 45, delta 0

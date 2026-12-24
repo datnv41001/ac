@@ -1,0 +1,53 @@
+=== tests/test_support_ops.py /SET ROLE|42501|nobody|range\(2\)|count\(|== \[\]$/
+265: stranger = account(api, "OtherTenant")
+286: for _ in range(2):
+301: assert api.get(s_base + TICKETS, headers=stranger["headers"]).json() == []
+304: for _ in range(2):
+306: assert api.get(tpath, headers=bob["headers"]).json() == []
+347: {"id": str(uuid4()), "tenant": owner["tenant"], "client": client_a, "reporter": stranger["id"], "rk": uuid4().hex, "rd": "a" * 64}) == "42501"
+349: {"id": str(uuid4()), "tenant": owner["tenant"], "client": client_a, "reporter": bob["id"], "rk": uuid4().hex, "rd": "a" * 64}) == "42501"
+351: {"id": str(uuid4()), "tenant": owner["tenant"], "tid": t_a["id"], "seq": 9, "author": alice["id"], "vis": "staff_only", "rk": uuid4().hex, "rd": "a" * 64}) == "42501"
+353: {"id": str(uuid4()), "tenant": owner["tenant"], "tid": t_a["id"], "seq": 10, "author": bob["id"], "vis": "public", "rk": uuid4().hex, "rd": "a" * 64}) == "42501"
+360: # 3) Raw-SQL BEFORE UPDATE triggers: wanted='nobody' transitions MUST raise 42501.
+363: {"u": editor["id"], "id": a_pub["id"]}) == "42501"
+366: {"u": editor["id"], "id": a_arch["id"]}) == "42501"
+369: {"id": t_a["id"]}) == "42501"
+373: {"id": t_a["id"]}) == "42501"
+377: {"id": t_a["id"]}) == "42501"
+381: {"id": t_a["id"]}) == "42501"
+383: assert raw_exec(bind, editor, owner["tenant"], "UPDATE support_ticket_replies SET body='Tampered' WHERE ticket_id=:id", {"id": t_a["id"]}) == "42501"
+384: assert raw_exec(bind, editor, owner["tenant"], "DELETE FROM support_ticket_replies WHERE ticket_id=:id", {"id": t_a["id"]}) == "42501"
+410: assert audit_of(t1["id"]) == []
+=== tests/test_support_ops.py /assert .*== 1\b|== 0\b|audit/
+387: def test_audit_trail_leaves_one_event_per_staff_write_and_none_for_client_writes(api, agency):
+392: # Articles: 4 staff writes -> 4 audit events.
+393: art = create(api, apath, editor, article_body(slug="audit-guide"))
+396: "category": "ops", "title": "Updated audit guide", "body": "Body v2", "audience": "client_visible", "expected_version": 1}).status_code == 200
+399: assert audit_of(art["id"]) == sorted([
+406: # Client ticket writes leave 0 audit events; staff writes leave 1 each.
+410: assert audit_of(t1["id"]) == []
+419: assert audit_of(t1["id"]) == sorted([
+432: assert audit_of(t2["id"]) == sorted([
+436: assert audit_of(esc.json()["incident"]["id"]) == [("support.incident_reported", owner["id"])]
+=== tests/test_support_ops.py /except|GUARDS|mutation|_guard|raw/
+439: def test_rival_insertions_and_sqlite_guards_on_every_except_branch(api, agency, monkeypatch):
+537: # SQLite arm: verify every except branch via before_flush IntegrityError/DBAPIError injection + direct SQLite GUARDS.
+551: # Direct SQLite GUARDS check: disallowed transitions and append-only replies abort.
+=== tests/test_support_flags.py /SET ROLE|range\(2\)|append|count\(|== 0\b|42501/
+138: stranger = account(api, "OtherFlagTenant")
+146: for _ in range(2):
+178: {"id": str(uuid4()), "t": owner["tenant"], "k": f"raw.{uuid4().hex[:6]}", "u": bad_who["id"]}) == "42501"
+183: # Trigger refusals: editor cannot update; owner cannot skip version (version=3 from 1); owner cannot change flag_key; events are append-only.
+193: {"u": owner["id"], "id": mine["id"]}) == "42501"
+194: assert raw_exec(bind, owner, owner["tenant"], "DELETE FROM support_feature_flags WHERE id=:id", {"id": mine["id"]}) == "42501"
+195: assert raw_exec(bind, owner, owner["tenant"], "UPDATE support_feature_flag_events SET reason='Tampered' WHERE flag_id=:id", {"id": mine["id"]}) == "42501"
+196: assert raw_exec(bind, owner, owner["tenant"], "DELETE FROM support_feature_flag_events WHERE flag_id=:id", {"id": mine["id"]}) == "42501"
+=== app/security.py require_tenant
+93: def require_tenant(db: Session, user: User, tenant_id: str, min_role: str = "viewer") -> Membership:
+94:     set_context(db, actor=user.id, tenant=tenant_id)
+95:     membership = db.get(Membership, {"tenant_id": tenant_id, "user_id": user.id})
+96:     if not membership or (membership.role == "client_viewer" and not membership.client_id) or ROLE_RANK.get(membership.role, -1) < ROLE_RANK[min_role]:
+97:         # 404 is intentional: do not leak whether a tenant exists.
+98:         raise HTTPException(status_code=404, detail="Resource not found")
+99:     return membership
+100: 

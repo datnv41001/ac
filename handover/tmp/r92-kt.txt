@@ -1,0 +1,16 @@
+'| Kiểm thử |': rows 1/1 | changed by d7cc59b: False
+'| Sàn test |': rows 1/1 | changed by d7cc59b: False
+'**M3 chốt lúc 01:00 ngày': rows 1/1 | changed by d7cc59b: False
+'| Hạng mục đang làm |': rows 1/1 | changed by d7cc59b: True
+   old middle: 'Không còn hạng mục IN_PROGRESS: `AD-58` (phần ngoài tín hiệu nghiệm thu của AGY-03 trong sandbox: biểu giá, báo giá, đơn hàng lập SOW, hợp đồng từ SOW đã ký, phụ lục đánh số và bản in tất định) đóng ở mức L3 trong lab ở lượt 04:25 ngày 14/12/2026 (`424b4f4`; phiếu, kết quả và thách thức phản biện ở lưu trữ phần E). Việc kế: lượt 87 lấy khóa bằng mã `AD-57` và mở hạng mục bằng phiếu 15 trường ở mục'
+   new middle: '`AD-57` đang làm (IN_PROGRESS) từ lượt 04:35 ngày 14/12/2026: phiếu 15 trường ở mục 8 lập trước khi viết mã (phần một: trung tâm trợ giúp và phiếu hỗ trợ nối sự cố AD-06; phần hai: cờ tính năng theo tenant; chưa viết mã). Quyết định thiết kế ở lưu trữ phần B. Việc kế: lượt 88 lấy khóa bằng mã `AD-57` và viết mã phần một theo phiếu'
+section 9 changed by d7cc59b: False
+section 11 changed by d7cc59b: False
+'| Kiểm thử |': rows 1/1 | changed by d2ec7d8: False
+'| Sàn test |': rows 1/1 | changed by d2ec7d8: False
+'**M3 chốt lúc 01:00 ngày': rows 1/1 | changed by d2ec7d8: False
+'| Hạng mục đang làm |': rows 1/1 | changed by d2ec7d8: True
+   old middle: 'Không còn hạng mục IN_PROGRESS: `AD-57` (phần ngoài tín hiệu nghiệm thu của SAA-09 trong sandbox: trung tâm trợ giúp, phiếu hỗ trợ nối sự cố `AD-06`, cờ tính năng theo tenant, trang `#/support-ops`) đóng ở mức L3 trong lab ở lượt 10:37 ngày 14/12/2026 (`8e5b88c`, `0bf2a1c`; phiếu, kết quả và thách thức phản biện ở lưu trữ phần E). Việc kế: lượt 92 lấy khóa bằng mã `AD-60` và mở hạng mục bằng phiếu'
+   new middle: '`AD-60` đang làm (IN_PROGRESS) từ lượt 11:12 ngày 14/12/2026: phiếu 15 trường ở mục 8 lập trước khi viết mã (năm phần: nghiên cứu và danh sách chọn; bản thảo với kiểm «giữ đúng phạm vi»; hồ sơ quyền, hợp đồng, giá và thù lao; hậu cần sự kiện; đo lường; lượt bàn giao của brief mở pha thực thi; chưa viết mã). Quyết định thiết kế ở lưu trữ phần B. Việc kế: lượt 93 lấy khóa bằng mã `AD-60` và viết mã '
+section 9 changed by d2ec7d8: False
+section 11 changed by d2ec7d8: False

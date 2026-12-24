@@ -1,0 +1,1 @@
+Lượt định kỳ AD-08a: mở AD-08 (SAA-05 Subscription & Billing trong sandbox, không PSP) bằng phiếu 15 trường commit trước khi viết mã; dữ liệu và API của module (thuê bao theo kỳ, đổi gói, hủy, cổng cấp việc có đối chiếu theo kỳ) với phép thử đạt trên SQLite và PostgreSQL lab; fingerprint ghi trước khi migrate; còn giao diện và phần đóng

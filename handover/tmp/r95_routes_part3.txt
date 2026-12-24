@@ -1,0 +1,250 @@
+
+
+# --- Part three: the agreement file (rights, contract, price and fee) ------------------------------------------------------------
+AGREEMENT_POLICY = "agreement-line/1"
+LINE_FIELDS = ("consent_form", "consent_digest", "fee_amount", "fee_currency", "fee_unit")
+CONTRACT_STEPS = {("drafted", "sent_outside"), ("sent_outside", "signed")}
+SIGNED = "The agreement line is signed; it takes no new revision and no new approval"
+
+
+class LineBody(BaseModel):
+    """What a revision of an agreement line says; in the sandbox the consent form and the fee are synthetic. The form itself
+    is not stored here: a revision names it and the digest of the copy the client was shown."""
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    consent_form: str = Field(min_length=1, max_length=200)
+    consent_digest: str = Field(pattern=HEX)
+    fee_amount: str = Field(max_length=40, pattern=r"^[0-9]+([.,][0-9]{1,4})?$")
+    fee_currency: str = Field(pattern=r"^[A-Z]{3}$")
+    fee_unit: str = Field(min_length=1, max_length=80)
+
+
+class AddLine(LineBody):
+    """A new agreement line on a prospect, with its first revision; the request key makes a request sent twice one line."""
+    prospect_id: str = Field(min_length=36, max_length=36)
+    request_key: str = Field(min_length=8, max_length=96)
+
+
+class ReviseLine(LineBody):
+    """A new revision, made from the revision the editor read."""
+    base_revision: int = Field(ge=1)
+    digest: str = Field(pattern=HEX)
+
+
+class StepContract(BaseModel):
+    """A step of the contract, made from the revision that was read."""
+    model_config = ConfigDict(extra="forbid")
+    contract: Literal["sent_outside", "signed"]
+    expected_revision: int = Field(ge=1)
+
+
+def line_digest(row, revision, content):
+    """The same content gives the same digest on every run: the line, the revision and what it says, in a fixed order."""
+    fields = [content[field] for field in LINE_FIELDS]
+    return hashlib.sha256(json.dumps([AGREEMENT_POLICY, row.tenant_id, row.id, revision, *fields], ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
+
+
+def agreement_of(db, brief, agreement_id):
+    """One agreement line of the brief, or 404 as for an id that exists nowhere."""
+    row = db.scalar(select(Agreement).where(Agreement.tenant_id == brief.tenant_id, Agreement.brief_id == brief.id, Agreement.id == agreement_id))
+    if not row:
+        raise HTTPException(404, NOT_FOUND)
+    return row
+
+
+def line_revision(db, row):
+    return db.scalar(select(AgreementRevision).where(AgreementRevision.tenant_id == row.tenant_id, AgreementRevision.agreement_id == row.id,
+                                                     AgreementRevision.revision == row.current_revision))
+
+
+def approval_counting(db, row, revision):
+    """The approval that lets the contract be signed: the one for the revision that is current, with its digest."""
+    return db.scalar(select(AgreementApproval).where(AgreementApproval.tenant_id == row.tenant_id, AgreementApproval.agreement_id == row.id,
+                                                     AgreementApproval.revision == row.current_revision, AgreementApproval.digest == revision.digest))
+
+
+def agreement_views(db, rows):
+    """The views of agreement lines with what counts computed now: the approval for the revision and digest that are current."""
+    if not rows:
+        return []
+    tenant_id, ids = rows[0].tenant_id, [row.id for row in rows]
+    history, given = {}, {}
+    for revision in db.scalars(select(AgreementRevision).where(AgreementRevision.tenant_id == tenant_id, AgreementRevision.agreement_id.in_(ids))
+                               .order_by(AgreementRevision.agreement_id, AgreementRevision.revision)):
+        history.setdefault(revision.agreement_id, []).append(revision)
+    for approval in db.scalars(select(AgreementApproval).where(AgreementApproval.tenant_id == tenant_id, AgreementApproval.agreement_id.in_(ids))
+                               .order_by(AgreementApproval.agreement_id, AgreementApproval.revision)):
+        given.setdefault(approval.agreement_id, []).append(approval)
+    result = []
+    for row in rows:
+        revisions, approvals = history.get(row.id, []), given.get(row.id, [])
+        digest = next((revision.digest for revision in revisions if revision.revision == row.current_revision), None)
+        counting = [approval for approval in approvals if approval.revision == row.current_revision and approval.digest == digest]
+        result.append({
+            "id": row.id, "tenant_id": row.tenant_id, "brief_id": row.brief_id, "prospect_id": row.prospect_id, "author_id": row.author_id,
+            "current_revision": row.current_revision, "digest": digest, "contract": row.contract,
+            "created_at": stamp(row.created_at), "updated_at": stamp(row.updated_at),
+            "revisions": [{"revision": revision.revision, **{field: getattr(revision, field) for field in LINE_FIELDS}, "digest": revision.digest,
+                           "author_id": revision.author_id, "created_at": stamp(revision.created_at),
+                           "state": "current" if revision.revision == row.current_revision else "superseded"} for revision in revisions],
+            "approvals": [{"id": approval.id, "revision": approval.revision, "digest": approval.digest, "by": approval.approver_id,
+                           "at": stamp(approval.created_at), "counts": bool(counting) and approval.id == counting[-1].id} for approval in approvals],
+            "approval": None if not counting else {"state": "approved", "by": counting[-1].approver_id, "at": stamp(counting[-1].created_at)},
+        })
+    return result
+
+
+@router.get("/{brief_id}/agreements")
+def list_agreements(tenant_id: str, brief_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    membership = require_tenant(db, user, tenant_id)
+    brief = fetch(db, membership, brief_id)
+    rows = db.scalars(select(Agreement).where(Agreement.tenant_id == brief.tenant_id, Agreement.brief_id == brief.id)
+                      .order_by(Agreement.prospect_id, Agreement.id)).all()
+    return agreement_views(db, rows)
+
+
+@router.get("/{brief_id}/agreements/{agreement_id}")
+def read_agreement(tenant_id: str, brief_id: str, agreement_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    membership = require_tenant(db, user, tenant_id)
+    return agreement_views(db, [agreement_of(db, fetch(db, membership, brief_id), agreement_id)])[0]
+
+
+@router.post("/{brief_id}/agreements", status_code=201)
+def add_agreement(tenant_id: str, brief_id: str, body: AddLine, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    membership = require_tenant(db, user, tenant_id, "editor")
+    brief = fetch(db, membership, brief_id)
+    if brief.status != "handed_over":
+        raise HTTPException(409, "The brief is still a draft; an agreement line is written after it is handed over")
+    # A line stands on a prospect of this brief; a prospect of another brief answers 404, as for an id that exists nowhere.
+    prospect = prospect_of(db, brief, body.prospect_id)
+    content = body.model_dump(include=set(LINE_FIELDS))
+    fingerprint = hashlib.sha256(json.dumps([brief.id, prospect.id, *content.values()], ensure_ascii=False).encode()).hexdigest()
+    prior = db.scalar(select(Agreement).where(Agreement.tenant_id == tenant_id, Agreement.author_id == user.id, Agreement.request_key == body.request_key))
+    if prior:
+        if prior.request_digest != fingerprint:
+            raise HTTPException(409, "The request key was already used for a different agreement line")
+        return agreement_views(db, [prior])[0]
+    now = clock(db)
+    row = Agreement(id=new_id(), tenant_id=tenant_id, brief_id=brief.id, prospect_id=prospect.id, author_id=user.id, current_revision=1,
+                    contract="drafted", request_key=body.request_key, request_digest=fingerprint, created_at=now, updated_at=now)
+    db.add(row)
+    try:
+        # The line stands first; its first revision follows it, as the database checks.
+        db.flush()
+        db.add(AgreementRevision(id=new_id(), tenant_id=tenant_id, agreement_id=row.id, revision=1, **content,
+                                 digest=line_digest(row, 1, content), author_id=user.id, created_at=now))
+        db.flush()
+    except DBAPIError as error:
+        # The same key arrived twice at once; otherwise the database keeps the prospect of a brief that was handed over.
+        db.rollback()
+        raise HTTPException(409, "The agreement line was already recorded" if isinstance(error, IntegrityError)
+                            else "The brief or the prospect changed between the read and this write; read it again") from None
+    audit(db, membership, user, "influence.agreement_added", brief, agreement_id=row.id, prospect_id=row.prospect_id)
+    # The view is read in the transaction that holds the actor's proof and the row; a fresh transaction would read without them.
+    result = agreement_views(db, [row])[0]
+    db.commit()
+    return result
+
+
+@router.post("/{brief_id}/agreements/{agreement_id}/revisions", status_code=201)
+def revise_agreement(tenant_id: str, brief_id: str, agreement_id: str, body: ReviseLine, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    membership = require_tenant(db, user, tenant_id, "editor")
+    brief = fetch(db, membership, brief_id)
+    row = agreement_of(db, brief, agreement_id)
+    revision = line_revision(db, row)
+    if row.contract == "signed":
+        raise HTTPException(409, SIGNED)
+    if body.base_revision != row.current_revision:
+        raise HTTPException(409, "The agreement line changed since it was read; read it again")
+    if body.digest != revision.digest:
+        raise HTTPException(409, "The digest sent is not the one of the revision read; read it again and revise from its digest")
+    content = body.model_dump(include=set(LINE_FIELDS))
+    if content == {field: getattr(revision, field) for field in LINE_FIELDS}:
+        raise HTTPException(422, "The revision changes nothing")
+    now = clock(db)
+    number = row.current_revision + 1
+    db.add(AgreementRevision(id=new_id(), tenant_id=tenant_id, agreement_id=row.id, revision=number, **content,
+                             digest=line_digest(row, number, content), author_id=user.id, created_at=now))
+    try:
+        # The revision is written first; the pointer follows it, one step at a time, as the database checks.
+        db.flush()
+        row.current_revision, row.updated_at = number, now
+        db.flush()
+    except DBAPIError as error:
+        # Another editor added the same revision number first; otherwise the database itself requires the next number of a
+        # line that is not signed: the line changed in between.
+        db.rollback()
+        raise HTTPException(409, "The agreement line was already changed" if isinstance(error, IntegrityError)
+                            else "The agreement line changed since it was read; read it again") from None
+    audit(db, membership, user, "influence.agreement_revised", brief, agreement_id=row.id, revision=number, base_revision=body.base_revision)
+    result = agreement_views(db, [row])[0]
+    db.commit()
+    return result
+
+
+@router.post("/{brief_id}/agreements/{agreement_id}/approvals", status_code=201)
+def approve_agreement(tenant_id: str, brief_id: str, agreement_id: str, body: ReadDraft, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    """The contact of the client approves a line by the number and the digest of its current revision. The same approval sent
+    again gives the record that stands and writes nothing; an approval leaves no audit event."""
+    membership = require_tenant(db, user, tenant_id)
+    if membership.role != "client_viewer":
+        # A route outside a role answers 404 here, as for an id that exists nowhere.
+        raise HTTPException(404, NOT_FOUND)
+    brief = fetch(db, membership, brief_id)
+    row = agreement_of(db, brief, agreement_id)
+    revision = line_revision(db, row)
+    if row.contract == "signed":
+        raise HTTPException(409, SIGNED)
+    if body.revision != row.current_revision:
+        raise HTTPException(409, "The agreement line changed; read it again and approve the revision that is current")
+    if body.digest != revision.digest:
+        raise HTTPException(409, "The digest sent is not the one of the revision read; read it again and name its digest")
+    standing = db.scalar(select(AgreementApproval).where(AgreementApproval.tenant_id == tenant_id, AgreementApproval.agreement_id == row.id,
+                                                         AgreementApproval.revision == body.revision))
+    if standing:
+        if standing.approver_id != user.id:
+            raise HTTPException(409, "Another contact of the client already approved this revision")
+        return agreement_views(db, [row])[0]
+    now = clock(db)
+    db.add(AgreementApproval(id=new_id(), tenant_id=tenant_id, agreement_id=row.id, revision=body.revision, digest=body.digest,
+                             approver_id=user.id, created_at=now))
+    try:
+        db.flush()
+    except DBAPIError as error:
+        # Another session of the same contact approved this revision first; otherwise the database itself requires the revision
+        # that is current, with its digest, on a line that is not signed: the line changed between the read and this write.
+        db.rollback()
+        raise HTTPException(409, "This revision was already approved; read it again" if isinstance(error, IntegrityError)
+                            else "The agreement line changed between the read and this write; read it again") from None
+    result = agreement_views(db, [row])[0]
+    db.commit()
+    return result
+
+
+@router.put("/{brief_id}/agreements/{agreement_id}/contract")
+def record_contract(tenant_id: str, brief_id: str, agreement_id: str, body: StepContract, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    """The contract of a line goes drafted, then sent_outside, then signed. Signed is recorded only on a line the client approved
+    at its current revision; a signed line takes no step back."""
+    membership = require_tenant(db, user, tenant_id, "editor")
+    brief = fetch(db, membership, brief_id)
+    row = agreement_of(db, brief, agreement_id)
+    revision = line_revision(db, row)
+    if body.expected_revision != row.current_revision:
+        raise HTTPException(409, "The agreement line changed since it was read; read it again")
+    if body.contract == row.contract:
+        raise HTTPException(422, f"The contract of the line is already recorded as {body.contract}")
+    if (row.contract, body.contract) not in CONTRACT_STEPS:
+        raise HTTPException(409, "A contract goes from drafted to sent outside, then to signed; it never goes back")
+    if body.contract == "signed" and not approval_counting(db, row, revision):
+        raise HTTPException(409, "A contract is recorded as signed only on a line the client approved at its current revision")
+    now = clock(db)
+    row.contract, row.updated_at = body.contract, now
+    try:
+        db.flush()
+    except DBAPIError:
+        # The database itself requires the step and the approval of the revision that is current: the line changed in between.
+        db.rollback()
+        raise HTTPException(409, "The agreement line changed between the read and this write; read it again") from None
+    audit(db, membership, user, "influence.agreement_contract", brief, agreement_id=row.id, contract=row.contract)
+    result = agreement_views(db, [row])[0]
+    db.commit()
+    return result

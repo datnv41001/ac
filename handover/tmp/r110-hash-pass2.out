@@ -1,0 +1,4 @@
+before: 810 listed | changed: [] | absent: [] | verify file already listed: True
+listed now: 1 names | {'added': 1, 'updated': 0, 'kept': 0}
+final: 811 listed | changed: [] | absent: []
+RESULT: listing holds 811 files, none changed, none absent; 1 names written this run

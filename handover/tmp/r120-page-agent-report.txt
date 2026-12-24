@@ -1,0 +1,51 @@
+AD-59f done on the scratch clone `/c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r120-clone`. RED proven, then green 3/3 twice; SQLite units 20 passed 21 skipped; ruff clean; changes left uncommitted.
+
+**(1) Verbatim git status --short and git diff --stat of the clone**
+
+```
+ M app/static/billing-desk.css
+ M app/static/billing-desk.js
+ M app/static/index.html
+ M tests/browser_billing.py
+```
+
+```
+ app/static/billing-desk.css |  16 ++
+ app/static/billing-desk.js  | 193 +++++++++++++++++++--
+ app/static/index.html       |   2 +
+ tests/browser_billing.py    | 414 ++++++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 610 insertions(+), 15 deletions(-)
+```
+
+`file` says "with CRLF line terminators" for all four files; tests/browser_billing.py is 414 insertions, 0 deletions (both existing journeys byte-identical, verified by numstat).
+
+**(2) Last three log lines, verbatim**
+
+Red (`AD-59f-journey-red.log`):
+```
+E   Call log:
+E     - waiting for locator("#billing-desk").locator(".billing-new").get_by_label("Số ngày dùng thử")
+1 failed, 2 deselected in 37.22s
+```
+
+Final green (`AD-59f-journey-green-final.log`):
+```
+...                                                                      [100%]
+
+3 passed in 41.48s
+```
+
+**(3) Third-journey timings and screenshots** — `steps` of browser-observations-balance.json: `{"subscribe_to_card_ms": 250, "preview_to_lines_ms": 47, "credit_to_ledger_ms": 219, "expire_to_balance_ms": 157}`; 24 readings, 24 `balance-*` screenshots (4 stages × 3 widths × light/dark), Chromium 159.0.8154.6, in `tmp/r120-shots-green-final/`.
+
+**(4) Exact names on the page** — containers/ids: `#billing-preview` after `#billing-subscription` (section «Xem trước khi đổi gói», `h3#billing-preview-title`, form `.billing-preview`, answer `.billing-preview-answer`); `#billing-credits` after `#billing-invoices` (section «Tín dụng», `h3#billing-credits-title`, panel `.billing-credit-panel`, subsections `.billing-open-bills` / `.billing-ledger`, form `.billing-credit`). New labels: «Số ngày dùng thử (0 đến 30)»; select «Gói cần tính»; «Loại», «Số tiền (đơn vị tiền nhỏ)», «Hết hạn sau (giờ máy của bạn)», «Hóa đơn», «Lần cấp», «Ghi chú». New buttons only «Tính xem trước» and «Ghi tín dụng». Text lines: card «Dùng thử: đến … · kỳ dùng thử: không có hóa đơn»; preview «Phần thời gian còn lại của kỳ hiện tại: …», «Mỗi kỳ kế: …», «Tổng của kỳ tới: …», «Có hiệu lực từ: …» + server note, negatives «(tiền trả lại)», positives «(trả thêm)», trial zero «· kỳ dùng thử không tính tiền»; notices «Đã tính xem trước: không ghi gì», «Đã ghi tín dụng: Cấp|Dùng|Hết hạn <money>»; credits «Số dư tín dụng: … · Đã hết hạn: …», «Hóa đơn mở (n)» rows «Hóa đơn số N · tổng cộng … · đã dùng tín dụng … · còn phải trả …», ledger rows «Cấp · …», «Dùng · … · cho hóa đơn số N», «Hết hạn · … · của lần cấp xxxxxxxx», each with note and «lúc … bởi …»; credited invoice says «Hóa đơn này đã dùng tín dụng nên không vô hiệu được.» and offers no «Vô hiệu».
+
+**(5) Brief deviations**
+- Docstring: appending the third paragraph after the second journey's paragraph would rewrite the docstring's closing `"""` line (1 deletion). To keep the required 0-deletion diff, the paragraph is inserted as a pure insertion between the first and second journey's paragraphs (paragraph order in the docstring is intro/J1, J3, J2; content is as the brief describes).
+- Journey mechanics, not brief text: the page only learns a new draft invoice on a read-again (`decide()`/`load()`), and the preview deliberately does not reload. So after `clock.forward(8)` + the work grant, a second owner page is opened (its first load sees draft invoice 1) and it issues invoice 1; after `clock.forward(31)` + the second grant, that second page submits a use of 1 minor refused with 409 «Số dư tín dụng không đủ» (nothing written) purely to be read again and receive draft invoice 2 before issuing it. All other steps of brief section 4 run in the brief's order.
+- Ledger rows draw the note on every kind (before «lúc … bởi …», the position the grant pattern in the brief fixes); the brief names «+ the note» only in the grant pattern, and the journey asserts the notes accordingly.
+
+**(6) Did not work as intended**
+- First docstring edit produced `415 insertions, 1 deletion` (the closing `"""` line moved). Fixed by restoring that line and re-inserting the paragraph between existing paragraphs → `414 insertions, 0 deletions`.
+- GREEN attempt 1 (`AD-59f-journey-green-1.log`): `1 failed, 2 passed` — my step-17 expected ledger strings omitted the row notes the page draws (`'Dùng · 1.990,00 · cho hóa đơn số 1 · Trả nốt hóa đơn 1 · lúc …' != 'Dùng · 1.990,00 · … · lúc …'`). Fixed the journey's expected strings (amounts still via `money()`); attempt 2 passed `3 passed in 36.31s`, and the `-final` rerun passed `3 passed in 41.48s`.
+
+All logs in `/c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r120-w0/logs/` (AD-59f-journey-red.log, -green-1.log, -green-2.log, -green-final.log, -sqlite-clone.log); screenshot folders `tmp/r120-shots-red`, `tmp/r120-shots-green-1`, `tmp/r120-shots-green-2`, `tmp/r120-shots-green-final`.

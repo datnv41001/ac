@@ -1,0 +1,45 @@
+{
+  "agentId": "agent_2d7c8e1b-5560-4855-8d27-3bbd7bfa8eb5",
+  "childSessionId": "sess_subagent_agent_2d7c8e1b-5560-4855-8d27-3bbd7bfa8eb5",
+  "createdAt": "2026-12-15T20:20:09.109Z",
+  "cwd": "C:\\App Flutter",
+  "description": "Read AMC ledger in full (run 119)",
+  "metadataFile": "C:\\Users\\PC\\.zcode\\cli\\agents\\sess_75dbaddb-edee-4e0e-99f3-390fddebf949\\agent_2d7c8e1b-5560-4855-8d27-3bbd7bfa8eb5\\metadata.json",
+  "outputFile": "C:\\Users\\PC\\.zcode\\cli\\agents\\sess_75dbaddb-edee-4e0e-99f3-390fddebf949\\agent_2d7c8e1b-5560-4855-8d27-3bbd7bfa8eb5\\output.txt",
+  "parentSessionId": "sess_75dbaddb-edee-4e0e-99f3-390fddebf949",
+  "parentToolUseId": "call_4a72329c26b54a3d85789da8",
+  "profileId": "Explore",
+  "profileSnapshot": {
+    "name": "Explore",
+    "description": "Read-only search agent for broad fan-out searches — when answering means sweeping many files, directories, or naming conventions and you only need the conclusion, not the file dumps. It reads excerpts rather than whole files, so it locates code; it doesn't review or audit it. Specify search breadth: \"medium\" for moderate exploration, \"very thorough\" for multiple locations and naming conventions.",
+    "color": "cyan",
+    "injectAgentsMd": false,
+    "source": "built-in",
+    "systemPrompt": "",
+    "tools": [
+      "Bash",
+      "Glob",
+      "Grep",
+      "Read",
+      "WebFetch",
+      "WebSearch",
+      "TodoWrite"
+    ]
+  },
+  "prompt": "You are a READ-ONLY reviewer for the AMC project's operations ledger. Read the WHOLE file below in chunks (use the Read tool with offset/limit, about 45 lines per call, until the last line; none may be skipped or truncated), then report.\n\nFILE (UTF-8 Vietnamese, long lines wrapped at about 1500 characters with continuation labels like [3/2] at the start of a line; the file has 509 lines):\nC:\\Users\\PC\\Documents\\Codex\\2026-11-23\\o\\outputs\\AMC-STRATEGY-PROVENANCE-01\\tmp\\r119-ledger-w.txt\n\nHARD RESTRICTIONS: read-only. Do not run tests, do not start or touch Docker, do not read or print any .env or env file, do not take or release any lock, do not modify any file anywhere, no network. You may only use Read and read-only searches (grep) on THIS ONE file.\n\nThe next scheduled run is run 119 of an automation loop. Item AD-59 (billing sandbox, three parts) is IN_PROGRESS: part one (assumed prices, invoices, tax rates) has code (commit b9b207c), a page (802bb3b) and tests + mutation measurement (84c635d); run 118 just wrote its records (HEAD 046bb7a). Run 119 is supposed to OPEN PART TWO of AD-59 (pure proration math, POST /subscription/change/preview that computes only, trial, credits; migration 003_balance.sql; the billing line goes to [1, 2, 3]): first amend sheet fields 8, 9 and 11 in section 8 BEFORE any code, then tests first, migration, fingerprint, lab arm, then its page.\n\nREPORT (plain text, be exact, quote Vietnamese passages VERBATIM, never paraphrase a passage you are asked to quote):\nA. PROOF OF COVERAGE: list every Read call (offset, limit) and state whether any chunk was truncated or could not be read. Quote the first 40 characters of lines 1, 60, 120, 180, 240, 300, 360, 420, 480 and of the last line (509).\nB. FOR RUN 119 — VERBATIM PASSAGES that govern a run that opens part two of AD-59: (B1) the whole row «Hạng mục đang làm»; (B2) the whole row «Việc kế»; (B3) the whole checkpoint block («**Checkpoint cho lượt kế» … up to and including the paragraph with «Lab:» and the schedule sentence); (B4) the six counter rows of section 0 and the «Lịch» row; (B5) the «Lượt trước» row in full; (B6) the sheet of AD-59 in section 8 in full: all 15 fields, each one quoted completely (fields 8, 9, 10, 11 and 15 are long: quote them entirely); (B7) the row of AD-59 in the table of section 7; (B8) the «Sàn test» row and the «Kiểm thử» row of section 12; (B9) the «Fingerprint runtime» row.\nC. THE HANDOFF TEXT for run 119: quote every sentence that says what run 119 must do (there are several: in «Hạng mục đang làm», «Việc kế», the checkpoint, field 15 of the sheet, the journal row of run 118 in the archive is NOT in this file). Also quote the sentences that name the tools/models to use (r116.py, r117.py, r118.py, probe_mutate.py, r96_reinstall.py) and the sentences about the order «sheet before code», «tests first», «auto_runtime_lock.py check then append --reason BEFORE auto_lab.py migrate», «mutations on the lab before the default suite», the caps of review 12 for fields 10 and 11, and the eight numbers the guard takes for a run that changes no item status.\nD. STALE OR CONTRADICTORY STATEMENTS: anything in the file that contradicts the current true state — HEAD is 046bb7a (records of run 118) on 84c635d (tests of part one); counters after run 118: 118 locked, 116 with progress, 2 failed, 27 without lock, 3 since review 14, 19 since ra 32 #3; items 62: DONE 25, OPEN 33, IN_PROGRESS 1 (AD-59), BLOCKED-OWNER 3; floor 1257 collected / 769 passed / 488 skipped / 43 subtests on tree 84c635d; fingerprint no. 219 e63a9293b3a9. In particular check: does any sentence still say «bốn đường ghi» (there must be exactly ONE occurrence, the one in the «Lượt trước» row that quotes the repaired phrase)? Does any sentence still say the part-one mutations are «chưa đo» or «việc kế»? Does any sentence still point run 118 (not 119) at work? Does field 10 of the AD-59 sheet end with the run-118 progress and the journey, and does field 15 end with the run-118 handoff?\nE. WORDING FAULTS: a passage that stands twice inside one row; a sentence that is hard to parse; a wrong author; a number that does not match another place in the file; mixed time formats. Quote each and say where it is. Do not list legitimate Vietnamese juxtapositions («Toàn bộ bộ mặc định», «bằng bằng chứng», «song song», «Hành trình trình duyệt»).\nF. RECORD DEFECTS THAT NEED THE OWNER (verbatim), so run 119 does not touch them: the list in the checkpoint («Còn ghi để chủ dự án hoặc lần rà 32 sau quyết, chưa sửa: …») and the list in «Chờ chủ dự án».\nG. ANYTHING ELSE a careful successor must know for run 119: which parts of the ledger are protected (section 3 item 11), which sections are updated each run, the order of commits (item files before the guard), the rule about `env` never alone on a line, the two-hour lock rule, the sixty-minute rule, and the rule about reading `date` after taking the lock.\n\nREAD n LINES: yes/no. Line numbers I could not read: …",
+  "status": "completed",
+  "taskOutputFile": "C:\\Users\\PC\\.zcode\\cli\\agents\\sess_75dbaddb-edee-4e0e-99f3-390fddebf949\\agent_2d7c8e1b-5560-4855-8d27-3bbd7bfa8eb5\\task.output",
+  "updatedAt": "2026-12-15T20:26:36.596Z",
+  "workspaceRoot": "C:\\App Flutter",
+  "completedAt": "2026-12-15T20:26:36.596Z",
+  "totalDurationMs": 386540,
+  "totalTokens": 308858,
+  "totalToolUseCount": 12,
+  "usage": {
+    "inputTokens": 253148,
+    "outputTokens": 55710,
+    "totalTokens": 308858,
+    "cacheReadTokens": 125824,
+    "cacheWriteTokens": 0
+  }
+}

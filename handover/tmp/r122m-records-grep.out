@@ -1,0 +1,50 @@
+===== r122.py (753 lines)
+174:EN, STATUS = APPF["app"]["enabled"], APPF["app"]["status"]
+270:LABOLD = "dòng thanh toán ở mức 3 theo lần đọc lúc 05:48 ngày 16/12/2026"
+363:LICH_A = re.search(r"trạng thái `(\w+)` ở đầu lượt (\d+) và lượt (\d+) \(lượt \3 mở lúc (\d\d:\d\d), (\d+) phút sau khi lượt \2 nhả khóa lúc (\d\d:\d\d:\d\d)\), lượt thứ ([\w ]+?) liên tiếp báo (?:hoạt động trở 
+364:LICH_B = re.search(r"Ứng dụng báo `enabled` (\d+), trạng thái `(\w+)` ở đầu lượt (\d+) \(lượt \3 mở lúc (\d\d:\d\d), (\d+) phút sau khi lượt (\d+) nhả khóa lúc (\d\d:\d\d:\d\d)\); trước đó `enabled` (\d+), trạng thái `
+369:    ENOLD = re.search(r"Ứng dụng báo `enabled` (\d+), " + re.escape(LICH_A.group(0)), lich)  # the enabled flag stands right before the status sentence
+374:    SENT_OLD, SENT_PREFIX = LICH_A.group(0), f"Ứng dụng báo `enabled` {ENOLD.group(1)}, "
+380:    OLDB = {"enabled": EN_BEFORE, "status": ST_BEFORE, "first": int(g.group(10)), "last": int(g.group(11)), "streak": words_to_number(g.group(12))}
+384:    SENT_PREFIX = f"Ứng dụng báo `enabled` {g.group(1)}, "
+386:SAME = (PREV_STATUS == STATUS and EN_STATE == EN)  # the state itself must be the same, with its own enabled flag
+387:STREAK_OF = {"active": "hoạt động trở lại", "paused": "tạm dừng"}  # what a streak of runs reports: active again, or paused
+391:c.fact(app_enabled_before=EN_BEFORE, app_status_before=PREV_STATUS, app_enabled=EN, app_status=STATUS, app_state_same=int(SAME), app_state_first=STATE_FIRST, ordinal_before=ORD_BEFORE, ordinal_after=ORD_AFTER, ordinal_after_streak=ORD_AFTER)
+396:            f"trước đó `enabled` {EN_BEFORE}, trạng thái `{PREV_STATUS}` {PAIR_BEFORE}, sau {words(ORD_BEFORE)} lượt liên tiếp báo {STREAK_OF[PREV_STATUS]}")
+407:            f"Ứng dụng báo `enabled` {EN}, trạng thái `{STATUS}` ở đầu lượt {RUN} (lượt {RUN} mở lúc {LOCK}")
+599:                    "không có số token vì bị dừng giữa chừng); phiên chính kiểm mã từng tệp và chạy phép thử trên SQLite và tập dượt nhánh lab trên bản sao trước khi lấy khóa; ")
+618:    + AGENTS_TEXT + f"ứng dụng báo lịch `enabled` {EN}, `{STATUS}` ở đầu lượt |"))
+623:    f"| Hạng mục đang làm | `{ITEM}` đang làm (IN_PROGRESS): phần một đủ (mã ở `b9b207c` từ lượt 00:30 ngày 16/12/2026, trang `#/billing` ở `802bb3b` từ lượt 01:42 ngày 16/12/2026, phép thử và đột biến ở `84c635d`
+624:    f"phần hai đủ (mã ở `39e913e` từ lượt 05:05 ngày 16/12/2026, trang ở `0bef152` từ lượt 06:41 ngày 16/12/2026, phép thử và đột biến ở `9e40027` từ lượt 09:36 ngày 16/12/2026: 17 trong 17 đột biến bị bắt tr
+627:    f"Phiếu bổ sung trước mã và trước trang: trường 8 ở lượt 00:13 ngày 16/12/2026 (hai đường tỷ lệ thuế; commit phiếu `c42ed19`), trường 8, trường 11 ở lượt 01:30 ngày 16/12/2026 (trang phần một; commit phi
+628:    f"trường 8, trường 9, trường 11 ở lượt 04:55 ngày 16/12/2026 (phần hai; commit phiếu `4a01c99`), trường 8, trường 11 ở lượt 06:30 ngày 16/12/2026 (trang phần hai; commit phiếu `e6ab58f`) "
+636:OPEN59 = ("bổ sung trang phần hai ở lượt 06:30 ngày 16/12/2026; hành trình nghiệm thu cố định của phần hai chốt ở lượt 09:36 ngày 16/12/2026), 9 quyết định ở lưu trữ phần B;")
+639:                 r"một fingerprint mới, nhánh lab, rồi trang phần ba; phần hai đủ: mã ở `39e913e`, trang ở `0bef152`, phép thử và đột biến ở `9e40027` từ lượt 09:36 ngày 16/12/2026, phần một đủ: mã ở `b9b207c`,
+644:c.swap(VK, OPEN59, f"bổ sung trang phần hai ở lượt 06:30 ngày 16/12/2026, bổ sung phần ba ở lượt {SHEET_AT} ngày {SHEET_DAY}; hành trình nghiệm thu cố định của phần hai chốt ở lượt 09:36 ngày 16/12/2026), {NDEC} quy
+667:PRIO = re.search(r"Việc ưu tiên: lượt 122 lấy khóa bằng mã `AD-59` \(đang IN_PROGRESS; phần một đủ: mã ở `b9b207c`, trang `802bb3b`, phép thử và đột biến ở `84c635d`; phần hai đủ: mã ở `39e913e`, trang ở `0bef15
+671:CP_B = re.search(r"Lịch: ứng dụng báo `enabled` (\d+), `(\w+)` ở đầu lượt (\d+), trước đó `(\w+)` (ở đầu lượt \d+(?: và lượt \d+)?) \(sau chuỗi", cp)
+680:              (f"Lịch: ứng dụng báo `enabled` {EN}, `{STATUS}` ở đầu lượt {RUN}, trước đó `{PREV_STATUS}` {PAIR_BEFORE} (sau chuỗi" if CP_B else
+681:               f"Lịch: ứng dụng báo `enabled` {EN}, `{STATUS}` ở đầu lượt {RUN}, trước đó `{PREV_STATUS}` ở đầu lượt {values[0] - 1} và lượt {values[0]} (sau chuỗi"))
+727:         "app_before": {"enabled": EN_BEFORE, "status": PREV_STATUS, "state_same": int(SAME), "state_first": STATE_FIRST},
+===== r122_sheet.py (107 lines)
+===== r122_item_message.py (73 lines)
+66:scratch clone whose own lock record carried the same runtime tree;
+===== r122_messages.py (90 lines)
+36:    agents_body = (f"Agents on scratch copies (tokens, tool uses): reader {A['reader']['agent_tokens']}/{A['reader']['agent_tools']}"
+42:    agents_body = "The ledger was read in full by a reader agent on a scratch copy; its usage file was not there when the records were written. "
+46:    agents_body += (f"The code of part three was written by agents on a scratch copy that stopped before its report (usage file: status {A['failed']['code']['status']}; "
+49:    agents_body += ("The code of part three was written by agents on a scratch copy (the migration SQL, the gateway module and the test file among them) whose usage "
+52:    agents_body += ("The closing script was written by an agent on a scratch copy whose usage file was not there when the records were written; "
+73:        f"billing line level 4 because the pre-lock rehearsal on the scratch clone had applied 004_payments.sql first (said in the ledger and in the «Lab» row). "
+===== r122_title.py (27 lines)
+===== r122_evidence.py (180 lines)
+163:    f"migrate kết thúc «Migrations and releases are current.» và không áp gì thêm: `004_payments.sql` đã áp lên lab ở lượt tập dượt trước khóa trên bản sao ({facts['lab']['rehearsal_migrate_at'] or 'chưa đọc được gi�
+166:    f"Hai dòng mới ở lưu trữ phần B: dòng quyết định thiết kế của phần ba (một dòng) và dòng đính chính ngày của dòng hành trình nghiệm thu của phần một (15/12/2026 → chốt ở lượt 118 ngày 16/12/2026, 
+===== r122_labels.py (21 lines)
+===== r122_spotcheck.py (281 lines)
+120:       (f"trạng thái `{app_now['status']}` ở đầu lượt 122 (lượt 122 mở lúc " in lich and f"trước đó `enabled` {app_before['enabled']}, trạng thái `{app_before['status']}`" in lich))
+149:      and f"{F_['count']} fingerprint trong tệp khóa" in fp and "trước đó fingerprint `abed244c30bd` ghi ở lượt 04:55 ngày 16/12/2026" in fp
+211:      and rows[ji + 3].startswith("| 2026-12-16, 09:05 đến 09:36 | AD-59 |"))
+216:      and rows[di + 3].startswith(ERRATUM_ANCHOR) and cells(rows[di + 3]) == 6 and "b9b207c" in rows[di + 3] and "15/12/2026" in rows[di + 3] and "16/12/2026" in rows[di + 3]
+217:      and rows[di + 4].startswith("| 16/12/2026 | Hành trình nghiệm thu cố định của phần hai AD-59"))
+===== r122m_post.py (42 lines)

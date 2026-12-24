@@ -1,0 +1,134 @@
+=== docs/AMC-WORK-BREAKDOWN.md: 137 lines, CRLF, 4 lines hold a needle ===
+25:
+  | WF-15 PR/Influencer/Events | communications brief | research → shortlist → outreach draft → brief/contract checklist → logistics → measurement | Brief sự kiện/KOL. Phát ngôn từ một mẫu giữ đúng phạm vi. |
+61:
+  | MKT-03 | Brand Management | WF-02, WF-15 | Thành phần | Duyệt claim theo brand/locale. Thử tái dùng claim của brand khác. |
+72:
+  | MKT-14 | PR & Influence | WF-15 | Đặc tả | Duyệt quyền hình ảnh, claim và phát ngôn KOL trước khi bàn giao. |
+128:
+  | ai-pr-influencer-event-coordinator | Khối Activation & Growth | Chốt quyền hình ảnh và phát ngôn → brand duyệt brief KOL/sự kiện. |
+=== docs/PRODUCT_SPEC_V1.md: 442 lines, CRLF, 3 lines hold a needle ===
+121:
+  | MKT-14 | PR & Influence | media list, PR brief, press release draft, KOL research, outreach draft, rights/contract records, events |
+168:
+  | WF-15 PR/Influencer/Events | communications brief | research -> shortlist -> outreach draft -> brief/contract checklist -> logistics -> measurement | KOL/giá/thỏa thuận cần người phê duyệt |
+247:
+  `/app/home` Dashboard; `/app/ai-director` Company chat; `/app/company` company builder; `/app/departments`; `/app/agents`; `/app/agent-skills`; `/app/clients`; `/app/brands`; `/app/brand-kit`; `/app/services`; `/app/proposals`; `/app/contracts`; `/app/projects`; `/app/tasks`; `/app/calendar`; `/app/campaigns`; `/app/research`; `/app/strategy`; `/app/content-studio`; `/app/creative-studio`; `/app/assets`; `/app/social`; `/app/ads`; `/app/seo`; `/app/website-cro`; `/app/crm`; `/app/lifecycle`; `/app/pr-influencer`; `/app/analytics`; `/app/reports`; `/app/approvals`; `/app/knowledge`; `/app/connections`; `/app/budgets`; `/app/usage`; `/app/billing`; `/app/team`; `/app/audit`; `/app/settings`.
+=== docs/PR9-TRACEABILITY.md: 167 lines, CRLF, 3 lines hold a needle ===
+59:
+  | MKT-14 | PR & Influence | not_started | — | Hợp đồng, quyền và kết quả sự kiện | mở |
+115:
+  | ai-pr-influencer-event-coordinator | AI PR/Influencer/Event Coordinator | specification_only | — | mở |
+143:
+  | WF-15 | PR/Influencer/Events | specification_only | — | KOL/giá/thỏa thuận cần người phê duyệt | mở |
+=== docs/IMPLEMENTATION_STATUS.md: 184 lines, CRLF, 3 lines hold a needle ===
+98:
+  | MKT-14 | Đặc tả | Chưa có run đủ điều kiện cho PR/Influencer/Events. [Đối chiếu từng module][mkt] |
+128:
+  | Media, web, CRM, PR | `ai-performance-media-planner`, `ai-google-ads-specialist`, `ai-meta-ads-specialist`, `ai-tiktok-linkedin-channel-specialist`, `ai-website-cro-specialist`, `ai-crm-lifecycle-specialist`, `ai-pr-influencer-event-coordinator` |
+139:
+  | WF-05, WF-10, WF-15, WF-23, WF-24 | Chưa xác nhận một run từ trigger đến kết quả cuối cho GTM, community/crisis, PR/influencer, vận hành định kỳ hoặc vòng đời thuê bao. Điều kiện từng ID ở [catalog][flows] và [ma trận gốc][trace]. |
+=== docs/AMC-MASTER-INSTRUCTIONS.md: 242 lines, LF, 3 lines hold a needle ===
+75:
+  Nghiên cứu nghiệp vụ marketing: chiến lược, market intelligence, nghiên cứu khách hàng, quản trị thương hiệu, content marketing, thiết kế sáng tạo, sản xuất video, SEO, AEO và GEO, performance marketing, social media, email, marketing automation, CRM và lead generation, thương mại điện tử, website và landing page, tối ưu chuyển đổi, PR và truyền thông, affiliate và influencer, sự kiện và offline, phân tích, vận hành agency, tài chính marketing, và nghiệp vụ cần thiết khác. Đối chiếu với điều lệ hiện có; không mặc định mỗi mục phải tạo thêm một module.
+113:
+  | Quản trị thương hiệu: nhận diện, guidelines, giọng điệu, thông điệp, định vị, USP, kho tài sản, kiểm tra nhất quán, quyền sử dụng | MKT-03; WF-02 |
+122:
+  | PR, đối tác, sự kiện, offline: báo chí, influencer, KOL và KOC, affiliate, partner, hội chợ, webinar, tài liệu bán hàng, QR, điểm bán | MKT-14; WF-15 |
+=== docs/AMC-ROADMAP.md: 147 lines, CRLF, 0 lines hold a needle ===
+=== AGENTS.md: 82 lines, CRLF, 0 lines hold a needle ===
+=== catalog/workflows.json: type list, 24 entries ===
+entry:
+  {"id": "WF-15 PR/Influencer/Events", "trigger": "communications brief", "steps": "research -> shortlist -> outreach draft -> brief/contract checklist -> logistics -> measurement", "approval_and_errors": "KOL/giá/thỏa thuận cần người phê duyệt", "status": "specification_only"}
+=== catalog/agent_roles.json: type list, 37 entries ===
+entry:
+  {"id": "ai-managing-director", "display_name": "AI Managing Director", "group": "Ban điều hành", "status": "specification_only", "tools": [], "approval_default": "required_for_external_actions"}
+entry:
+  {"id": "ai-marketing-operations-director", "display_name": "AI Marketing Operations Director", "group": "Ban điều hành", "status": "specification_only", "tools": [], "approval_default": "required_for_external_actions"}
+entry:
+  {"id": "ai-resource-project-manager", "display_name": "AI Resource/Project Manager", "group": "Ban điều hành", "status": "specification_only", "tools": [], "approval_default": "required_for_external_actions"}
+entry:
+  {"id": "ai-executive-assistant", "display_name": "AI Executive Assistant", "group": "Ban điều hành", "status": "specification_only", "tools": [], "approval_default": "required_for_external_actions"}
+entry:
+  {"id": "ai-business-development", "display_name": "AI Business Development", "group": "Khối khách hàng và kinh doanh", "status": "specification_only", "tools": [], "approval_default": "required_for_external_actions"}
+entry:
+  {"id": "ai-solutions-consultant", "display_name": "AI Solutions Consultant", "group": "Khối khách hàng và kinh doanh", "status": "specification_only", "tools": [], "approval_default": "required_for_external_actions"}
+entry:
+  {"id": "ai-account-director", "display_name": "AI Account Director", "group": "Khối khách hàng và kinh doanh", "status": "specification_only", "tools": [], "approval_default": "required_for_external_actions"}
+entry:
+  {"id": "ai-client-success", "display_name": "AI Client Success", "group": "Khối khách hàng và kinh doanh", "status": "specification_only", "tools": [], "approval_default": "required_for_external_actions"}
+entry:
+  {"id": "ai-commercial-proposal-specialist", "display_name": "AI Commercial/Proposal Specialist", "group": "Khối khách hàng và kinh doanh", "status": "specification_only", "tools": [], "approval_default": "required_for_external_actions"}
+entry:
+  {"id": "ai-market-researcher", "display_name": "AI Market Researcher", "group": "Khối Insights, Strategy & Brand", "status": "specification_only", "tools": [], "approval_default": "required_for_external_actions"}
+entry:
+  {"id": "ai-consumer-insights-analyst", "display_name": "AI Consumer Insights Analyst", "group": "Khối Insights, Strategy & Brand", "status": "specification_only", "tools": [], "approval_default": "required_for_external_actions"}
+entry:
+  {"id": "ai-competitor-intelligence", "display_name": "AI Competitor Intelligence", "group": "Khối Insights, Strategy & Brand", "status": "specification_only", "tools": [], "approval_default": "required_for_external_actions"}
+entry:
+  {"id": "ai-marketing-strategist", "display_name": "AI Marketing Strategist", "group": "Khối Insights, Strategy & Brand", "status": "specification_only", "tools": [], "approval_default": "required_for_external_actions"}
+entry:
+  {"id": "ai-brand-strategist", "display_name": "AI Brand Strategist", "group": "Khối Insights, Strategy & Brand", "status": "specification_only", "tools": [], "approval_default": "required_for_external_actions"}
+entry:
+  {"id": "ai-product-marketing-gtm", "display_name": "AI Product Marketing/GTM", "group": "Khối Insights, Strategy & Brand", "status": "specification_only", "tools": [], "approval_default": "required_for_external_actions"}
+entry:
+  {"id": "ai-customer-journey-planner", "display_name": "AI Customer Journey Planner", "group": "Khối Insights, Strategy & Brand", "status": "specification_only", "tools": [], "approval_default": "required_for_external_actions"}
+entry:
+  {"id": "ai-creative-director", "display_name": "AI Creative Director", "group": "Khối Creative & Content", "status": "specification_only", "tools": [], "approval_default": "required_for_external_actions"}
+entry:
+  {"id": "ai-copywriter-content-strategist", "display_name": "AI Copywriter/Content Strategist", "group": "Khối Creative & Content", "status": "specification_only", "tools": [], "approval_default": "required_for_external_actions"}
+entry:
+  {"id": "ai-social-content-specialist", "display_name": "AI Social Content Specialist", "group": "Khối Creative & Content", "status": "specification_only", "tools": [], "approval_default": "required_for_external_actions"}
+entry:
+  {"id": "ai-visual-design", "display_name": "AI Visual Design", "group": "Khối Creative & Content", "status": "specification_only", "tools": [], "approval_default": "required_for_external_actions"}
+entry:
+  {"id": "ai-video-storyboard", "display_name": "AI Video/Storyboard", "group": "Khối Creative & Content", "status": "specification_only", "tools": [], "approval_default": "required_for_external_actions"}
+entry:
+  {"id": "ai-editorial-localization", "display_name": "AI Editorial/Localization", "group": "Khối Creative & Content", "status": "specification_only", "tools": [], "approval_default": "required_for_external_actions"}
+entry:
+  {"id": "ai-digital-asset-librarian", "display_name": "AI Digital Asset Librarian", "group": "Khối Creative & Content", "status": "specification_only", "tools": [], "approval_default": "required_for_external_actions"}
+entry:
+  {"id": "ai-performance-media-planner", "display_name": "AI Performance Media Planner", "group": "Khối Activation & Growth", "status": "specification_only", "tools": [], "approval_default": "required_for_external_actions"}
+entry:
+  {"id": "ai-google-ads-specialist", "display_name": "AI Google Ads Specialist", "group": "Khối Activation & Growth", "status": "specification_only", "tools": [], "approval_default": "required_for_external_actions"}
+entry:
+  {"id": "ai-meta-ads-specialist", "display_name": "AI Meta Ads Specialist", "group": "Khối Activation & Growth", "status": "specification_only", "tools": [], "approval_default": "required_for_external_actions"}
+entry:
+  {"id": "ai-tiktok-linkedin-channel-specialist", "display_name": "AI TikTok/LinkedIn Channel Specialist", "group": "Khối Activation & Growth", "status": "specification_only", "tools": [], "approval_default": "required_for_external_actions"}
+entry:
+  {"id": "ai-seo-geo-specialist", "display_name": "AI SEO/GEO Specialist", "group": "Khối Activation & Growth", "status": "specification_only", "tools": [], "approval_default": "required_for_external_actions"}
+entry:
+  {"id": "ai-website-cro-specialist", "display_name": "AI Website/CRO Specialist", "group": "Khối Activation & Growth", "status": "specification_only", "tools": [], "approval_default": "required_for_external_actions"}
+entry:
+  {"id": "ai-crm-lifecycle-specialist", "display_name": "AI CRM/Lifecycle Specialist", "group": "Khối Activation & Growth", "status": "specification_only", "tools": [], "approval_default": "required_for_external_actions"}
+entry:
+  {"id": "ai-pr-influencer-event-coordinator", "display_name": "AI PR/Influencer/Event Coordinator", "group": "Khối Activation & Growth", "status": "specification_only", "tools": [], "approval_default": "required_for_external_actions"}
+entry:
+  {"id": "ai-marketing-data-analyst", "display_name": "AI Marketing Data Analyst", "group": "Khối Data, Governance & Quality", "status": "specification_only", "tools": [], "approval_default": "required_for_external_actions"}
+entry:
+  {"id": "ai-attribution-experiment-analyst", "display_name": "AI Attribution/Experiment Analyst", "group": "Khối Data, Governance & Quality", "status": "specification_only", "tools": [], "approval_default": "required_for_external_actions"}
+entry:
+  {"id": "ai-martech-tracking-specialist", "display_name": "AI MarTech/Tracking Specialist", "group": "Khối Data, Governance & Quality", "status": "specification_only", "tools": [], "approval_default": "required_for_external_actions"}
+entry:
+  {"id": "ai-content-qa", "display_name": "AI Content QA", "group": "Khối Data, Governance & Quality", "status": "specification_only", "tools": [], "approval_default": "required_for_external_actions"}
+entry:
+  {"id": "ai-policy-brand-compliance", "display_name": "AI Policy/Brand Compliance", "group": "Khối Data, Governance & Quality", "status": "specification_only", "tools": [], "approval_default": "required_for_external_actions"}
+entry:
+  {"id": "ai-cost-capacity-analyst", "display_name": "AI Cost & Capacity Analyst", "group": "Khối Data, Governance & Quality", "status": "specification_only", "tools": [], "approval_default": "required_for_external_actions"}
+=== headings of AMC-MASTER-INSTRUCTIONS.md ===
+1: # AMC · Master Instructions cho phát triển tự động (bản gộp V2)
+12: ## 0. Bốn tầng trí nhớ
+23: ## A. Vai trò và điều hành
+43: ## B. Sản phẩm cuối cùng và thước đo
+55: ## C. Cách làm việc, chọn việc và chống sa đà
+73: ## D. Nghiên cứu và chuyển thành sản phẩm
+91: ## E. Kiến trúc, dữ liệu và bảo mật
+103: ## F. Phạm vi nghiệp vụ và chỗ của nó trong điều lệ
+130: ## G. Phát triển từ nhu cầu người dùng
+149: ## H. Hệ thống AI và năng lực thật
+165: ## I. Trải nghiệm người dùng
+177: ## J. Bộ nhớ dài hạn và lộ trình
+201: ## K. Kiểm thử, đánh giá AI và nghiệm thu
+217: ## L. Báo cáo và bảng điều khiển
+223: ## M. Bàn giao và điều kiện kết thúc
+235: ## N. Lệnh cuối

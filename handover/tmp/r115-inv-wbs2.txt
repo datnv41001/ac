@@ -1,0 +1,5 @@
+=== C:/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/main/docs/AMC-WORK-BREAKDOWN.md ===
+L46: | SAA-05 | Subscription & Billing | WF-24 | Đặc tả | Đổi gói và hủy. Đối chiếu entitlement theo kỳ trước khi cấp việc. |
+
+=== C:/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/main/AGENTS.md ===
+

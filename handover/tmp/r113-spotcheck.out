@@ -1,0 +1,48 @@
+run 113 spot check on Git HEAD 70830ea: 45 ok, 1 red
+RED   journal row of this run: one row, six cells, both ends | [4] separators of five for six cells: «Commit» and «Test» are merged into one cell (repair in run 114)
+ok    counter Lượt đã lấy khóa, tính dồn
+ok    counter Trong đó có tiến triển
+ok    counter Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng
+ok    counter Lượt BUSY hoặc BLOCKED: không có khóa
+ok    counter Lượt có tiến triển từ review 8 gần nhất
+ok    counter Lượt có tiến triển từ lần rà 32 gần nhất
+ok    «Lịch» holds (lần kiểm gần nhất 15/12/2026 lúc 13:58)
+ok    «Lịch» holds ở đầu lượt 112 và lượt 113 (lượt 113 mở lúc 13:5
+ok    «Lịch» holds lượt thứ hai mươi lăm liên tiếp
+ok    «Lịch» holds Một trăm mười ba lượt định kỳ có khóa tính đến l
+ok    PostgreSQL row holds chạy ở lượt 13:58 đến 15:02 ngày 15/12/2026 trên
+ok    PostgreSQL row holds 1229 đạt, 3 lỗi, 6 bỏ qua, 0 xfail, 43 subtest đ
+ok    PostgreSQL row holds mã thoát 1)
+ok    PostgreSQL row holds 0 lỗi mới
+ok    PostgreSQL row holds Trước đó, chạy ở lượt 14:29 đến 15:20 ngày 13/12
+ok    PostgreSQL row holds $W/logs/AD-60t-pg-full-1.log
+ok    «Sàn test» holds (chạy lại ở lượt 13:58 ngày 15/12/2026; trước đó
+ok    «Sàn test» holds Đo ở lượt 113 trên nhánh lab: 37 tệp thu thập 56
+ok    «Sàn test» holds Bộ PostgreSQL đầy đủ chạy lần gần nhất ở lượt 13
+ok    «Kiểm thử» holds the new measurement
+ok    «Lab» starts with the measurement of this run at the measured level
+ok    risk row for the billing journey exists with four cells
+ok    row of AD-38 holds the new count
+ok    item row still IN_PROGRESS with the measurement
+ok    «Lượt trước» describes this run
+ok    «Hạng mục đang làm» names run 114
+ok    «Việc kế» names run 114
+ok    «Kế tiếp» ends with this run
+ok    checkpoint head names run 114
+ok    checkpoint cites the tool of this run
+ok    sheet stays in section 8 with its 15 fields
+ok    field 10 ends with the remaining work
+ok    field 11 names the two logs
+ok    field 14 lists the evidence of this run
+ok    field 15 hands over to run 114
+ok    journal row carries both measurements
+ok    measurement row of this run
+ok    lesson 161 added once
+ok    PostgreSQL log summary equals the facts
+ok    PostgreSQL exit file equals the facts
+ok    the failed tests of the log are the known three and nothing else
+ok    lab journeys log summary equals the facts
+ok    records commit touches the three record documents only
+ok    parent is the tree the suites ran on; the backup equals HEAD
+ok    HEAD unchanged since the records commit (nothing committed after it)
+spot exit 1

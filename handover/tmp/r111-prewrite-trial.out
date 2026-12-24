@@ -1,0 +1,19 @@
+lock item: AD-60 | started: 2026-12-15T11:01:07 | token lines: 1 | copy lines: 3
+masked copy holds the same item and start: True | lock token line is in the run-begin record: True
+lock mtime: 11:01:07 | now: 11:19:42
+HEAD: 2932153 == expected: True | branch: main
+backup HEAD.txt starts with the HEAD of the tree before this run: True
+dirty files: 0 | tally lines: 27 == 27 | folded: 27 == 27
+commits since the previous records: 1 | first: 2932153 | files of the item commit: ['docs/INFLUENCE-OPERATIONS.md']
+item commit holds the module document only: True | document check 247/247 names, 26 checks, same output before and after the commit: True | shape check on the committed document: True
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r111_prewrite.py", line 50, in <module>
+    report = (W / "tmp" / "r111-ledger-read.txt").read_text(encoding="utf-8")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-MAIN-RUNTIME-QUAL\python\Lib\pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-MAIN-RUNTIME-QUAL\python\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\PC\\Documents\\Codex\\2026-11-23\\o\\outputs\\AMC-STRATEGY-PROVENANCE-01\\tmp\\r111-ledger-read.txt'

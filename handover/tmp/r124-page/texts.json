@@ -1,0 +1,18 @@
+{
+  "note": "Run 124 (AD-59j), main session: the texts of the sheet supplements (written BEFORE the code, by the sheet commit) and the cells of the decision row (archive part B). {SHEET_TIME} is replaced by the sheet tool with the time of the sheet commit (HH:MM ngày 17/12/2026). Every number in these texts is a fact of the preparation logs named in tmp/r124m-state.txt.",
+  "field8": "Bổ sung ở lượt 124 ({SHEET_TIME}), trước khi viết mã, cho ghi chú của quyết định hoàn tiền — lỗi của lượt 123, quyết ở trường 15: giữ ghi chú, không bỏ trường. `note` của `POST /refunds/<refund_id>/decide` được lưu cùng yêu cầu hoàn tiền (cột `decision_note`, tối đa 160 ký tự, không bắt buộc; không gõ thì rỗng), trả về trong câu trả lời của lệnh quyết định và trong sổ hoàn tiền của `GET /payments` với khoá `decision_note`, và đi cùng sự kiện audit `billing.refund_decided` với khoá `note`. Ghi chú chỉ được ghi ở bước quyết định; sau đó không đổi nữa, kể cả ở bước ghi hoàn tiền (trigger của bảng trên PostgreSQL và ảnh SQLite giữ luật đó). Quyền và chính sách dòng không đổi: `amc_runtime` vẫn chỉ đọc bảng, ghi qua hàm `refund_decide`. Trang chưa hiện ghi chú của quyết định; «từ chối phải có ghi chú» vẫn là câu hỏi mở.",
+  "field9": "Bổ sung ở lượt 124: `005_refund_note.sql` thêm cột `decision_note` (varchar 160, không rỗng, mặc định rỗng) vào `billing_refunds` và thay tại chỗ hai hàm bằng `CREATE OR REPLACE`: `billing_refund_step` (thêm một dòng: ghi chú cố định khi yêu cầu không còn «đã yêu cầu») và `refund_decide` (lệnh cập nhật ghi `decision_note=p_note`); không đổi chính sách, quyền, kích hoạt; dòng thanh toán lên `[1, 2, 3, 4, 5]`; dòng đó có ảnh trong trigger SQLite `billing_refund_step` của `GUARDS`. Mã và migration phải đi cùng nhau: cổng khởi động từ chối mã phiên bản 5 trên lab còn ở `[1, 2, 3, 4]`.",
+  "field11": "Bổ sung ở lượt 124: thêm trong `tests/test_billing_payments.py` một phép thử hai nhánh và một phép thử chỉ trên lab cho ghi chú quyết định hoàn tiền (giữ cùng quyết định, sự kiện audit, ảnh SQLite của trigger; trigger của bảng qua chủ bảng); cổng khởi động đòi `[1, 2, 3, 4, 5]`.",
+  "decision": {
+    "thing": "AD-59: giữ ghi chú của quyết định hoàn tiền bằng một cột trên bảng (`005_refund_note.sql`, dòng thanh toán `[1, 2, 3, 4, 5]`, trả trong `refund_view`, đi cùng sự kiện audit), và lượt 124 sửa lỗi này trước khi đo đột biến nhánh `except` của phần ba.",
+    "why": "`note` của `POST /refunds/<refund_id>/decide` được nhận, kiểm độ dài, rồi không lưu ở đâu (phát hiện của lượt 123): người xin, người ghi hoàn tiền và kiểm toán không đọc được lý do duyệt hay từ chối; bản sửa đổi chính hàm `decide_refund` mà đột biến sẽ đo, nên đo trước khi sửa là phải đo lại.",
+    "dropped": "chỉ cho ghi chú đi cùng sự kiện audit, không migration (sổ hoàn tiền vẫn không có lý do, trang không hiện được); bỏ trường `note` (mất chữ người dùng đã gõ); bắt buộc ghi chú khi từ chối ngay lượt này (chưa có quyết định của chủ dự án); sửa `004_payments.sql` (migration đã ghi fingerprint, chỉ thêm được).",
+    "risk": "`CREATE OR REPLACE` hai hàm đã ghi fingerprint: tập dượt trên bản sao nháp của lab xanh, lần đầu bị từ chối vì thiếu `RETURNS trigger` (sửa trước khóa); trang chưa hiện ghi chú (lượt trang kế); mã không chạy trên lab còn ở `[1, 2, 3, 4]` nên migrate phải đi cùng mã; «từ chối phải có ghi chú» vẫn mở.",
+    "who": "Vòng tự động (quyết định kỹ thuật, đảo ngược được)"
+  },
+  "subjects": {
+    "sheet": "AD-59 run 124 sheet:",
+    "item": "AD-59 decision note code:",
+    "records": "AD-59 run 124 records:"
+  }
+}

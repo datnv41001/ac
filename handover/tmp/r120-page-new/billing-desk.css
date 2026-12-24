@@ -1,0 +1,47 @@
+/* Billing (module SAA-05): one column holding the plan catalogue, the subscription card and the actions of the signed-in role. */
+/* The one column may shrink below the widest form; a card then reflows inside it instead of widening the page. */
+#billing-desk{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
+#billing-plans h3,#billing-plans p{margin:.25rem 0}
+#billing-plans ul{margin:.25rem 0;padding-left:1.25rem;overflow-wrap:anywhere}
+.billing-card p{margin:.25rem 0;overflow-wrap:anywhere}
+.billing-card summary{cursor:pointer}
+.billing-card ol{margin:0;padding-left:1.25rem;overflow-wrap:anywhere}
+.billing-actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:end;margin-top:.5rem}
+.billing-actions form{margin:0;min-width:0}
+/* The forms of the card are grids whose tracks never exceed the room there is. */
+.billing-new,.billing-grant,.billing-change{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr));gap:.5rem;align-items:end;max-width:40rem}
+.billing-grant,.billing-change{flex:1 1 20rem}
+.billing-new button,.billing-grant button,.billing-change button{justify-self:start}
+.billing-new select,.billing-grant input,.billing-change select{width:100%}
+/* The cancel form states what ends, next to the box that confirms it. */
+.billing-cancel{display:flex;flex:1 1 20rem;flex-wrap:wrap;gap:.75rem;align-items:center}
+.billing-cancel label{flex:1 1 16rem;font-weight:400}
+/* The invoice section (part one of AD-59): the rates with the form of a rate, then one card per invoice. Every grid track may
+   shrink to nothing, so at the narrowest width the cards reflow in one column instead of widening the page. */
+#billing-invoices{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
+#billing-invoices[hidden]{display:none}
+#billing-invoices p,#billing-invoices li{margin:.2rem 0;overflow-wrap:anywhere}
+#billing-invoices h4{margin:.75rem 0 .25rem}
+.billing-rates ul{margin:.25rem 0;padding-left:1.25rem}
+.billing-invoice{display:grid;grid-template-columns:minmax(0,1fr);gap:.15rem;margin:.75rem 0;padding:.75rem 1rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--paper)}
+.billing-invoice h4{margin:0}
+.billing-rate,.billing-void{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr));gap:.5rem;align-items:end;max-width:40rem;margin:.5rem 0}
+.billing-rate input{width:100%}
+.billing-rate button,.billing-void button,.billing-issue button{justify-self:start}
+.billing-issue{margin:.5rem 0 0}
+/* The preview of a change and the credit ledger (part two of AD-59): two sections that hold their own forms. Every grid track
+   may shrink to nothing, so at the narrowest width they reflow in one column instead of widening the page, and long words wrap
+   inside the column. */
+#billing-preview,#billing-credits{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
+#billing-preview[hidden],#billing-credits[hidden]{display:none}
+#billing-preview p,#billing-credits p,#billing-credits li{margin:.2rem 0;overflow-wrap:anywhere}
+.billing-preview-panel h3,.billing-credit-panel h3{margin:.25rem 0}
+.billing-open-bills h4,.billing-ledger h4{margin:.75rem 0 .25rem}
+.billing-preview{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr));gap:.5rem;align-items:end;max-width:40rem;margin:.5rem 0}
+.billing-preview select{width:100%}
+.billing-preview button{justify-self:start}
+.billing-preview-answer{border:1px solid var(--border);border-radius:var(--radius);background:var(--paper);padding:.5rem 1rem;margin:.5rem 0}
+.billing-credit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr));gap:.5rem;align-items:end;max-width:40rem;margin:.5rem 0}
+.billing-credit select,.billing-credit input{width:100%}
+.billing-credit button{justify-self:start}
+.billing-open-bills ul,.billing-ledger ul{margin:.25rem 0;padding-left:1.25rem}

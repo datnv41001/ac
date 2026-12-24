@@ -1,0 +1,1 @@
+{"test": "tests/test_billing_invoicing.py::test_a_write_that_lost_the_race_is_refused_and_the_loser_records_nothing", "fixtures": {"test_billing_invoicing": ["clock", "lab"]}, "plugins": ["agency_fixtures", "conftest"], "arguments": [], "target": {"module": "app.billing_invoicing", "name": "issue_invoice", "old": "not in (\"42501\", \"55000\")", "new": "not in (\"42501\",)"}}

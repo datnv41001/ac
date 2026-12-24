@@ -1,0 +1,4 @@
+tree 253e07b | timing probe of the guide contrast audit (immediate vs after 1.5 s vs after 3 s), lab env sourced, AMC_TEST_PG=1, started 07:32:15 on 2026-12-18
+.                                                                        [100%]
+1 passed in 39.92s
+pytest exit=0

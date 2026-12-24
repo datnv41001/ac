@@ -1,0 +1,7 @@
+Open AD-08 (SAA-05 Subscription & Billing in the sandbox, no payment provider) with its sheet in ledger section 8 before any code
+
+The item row becomes IN_PROGRESS and the item totals follow. The sheet names the acceptance signal of the work
+breakdown («Đổi gói và hủy. Đối chiếu entitlement theo kỳ trước khi cấp việc»), the inventory of the code already
+present (no table of plan, subscription or entitlement; counted by script), the six stage criteria, the sandbox
+limits of the module (entitlement only; PSP, invoices and tax stay with the project owner) and the owner decisions
+that remain open.

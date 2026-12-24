@@ -1,0 +1,39 @@
+=== app/influence.py (294 lines)
+  doc: PR & Influence in the sandbox (module MKT-14): a communication brief with items of three kinds. Staff write the brief and its items; each item carries numbered revisions. The contact of the client approves an item by naming the revision number and its digest, and only the current revision can be approved, so a change makes every earlier approval stop counting. A brief is handed over only when every item is approved at its current revision; afterwards it does not change. Whether an item is approved, and whether the brief is ready, is computed when it is read, never stored.
+  route: GET )
+  route: POST , status_code=201)
+  route: GET /{brief_id})
+  route: POST /{brief_id}/items, status_code=201)
+  route: POST /{brief_id}/items/{item_id}/revisions, status_code=201)
+  route: POST /{brief_id}/items/{item_id}/approvals, status_code=201)
+  route: POST /{brief_id}/handover)
+=== app/delivery.py (370 lines)
+  doc: Client delivery API. Snapshots and their journal are append-only.
+  route: GET /reviews)
+  route: GET /reviews/{rid})
+  route: PUT /members/{uid}/review-rights)
+  route: PATCH /deliverables/{did}/draft)
+  route: POST /deliverables/{did}/share, status_code=201)
+  route: POST /reviews/{rid}/events)
+=== app/c3_strategy_handoff.py (440 lines)
+  doc: Commission a new internal Content draft from an independently approved WF-03 Studio revision.
+  route: GET /content-handoff)
+  route: POST /content-handoff)
+=== app/measurement_integrity.py (204 lines)
+  doc: Approved service KPI definitions and their reconciliation against sandbox receipts.
+=== app/campaign_operations.py (507 lines)
+  doc: Durable sandbox operations. A campaign uses the existing brand lock and signed append journal.
+  route: GET )
+  route: POST /commands)
+  route: GET /dispatch-ready)
+  route: POST /dispatch)
+=== app/campaign_operations_contracts.py (216 lines)
+  doc: Closed command vocabulary for the local campaign sandbox. Times carry explicit offsets.
+=== app/campaign_channels.py (140 lines)
+  doc: Customer-facing, editorial campaign assets commissioned on a real Studio run.
+=== measurement_integrity public names: terms, bind, legacy_statement, expected_statement, secondary_statement, editorial_method, statement, quality_issues, matched_landing, evaluate
+=== c3_strategy_handoff public names: available, brief_release, _public_guidance, evaluate, _source_entry, _references, _base, _hold, _limited, _recipient_decision, _decide, _present_decision, inspect, decide
+=== catalog/workflows.json WF-15: _only" }, { "id": "WF-15 PR/Influencer/Events", "trigger": "communications brief", "steps": "research -> shortlist -> outreach draft -> brief/contract checklist -> logistics -> measurement", "approval_and_errors": "KOL/giá/thỏa thuận cần người phê duyệt", "status": "specification_only" }, { "id": "WF-16 Ecommerce/Trade", "trigger": "catalog update/promo", "steps": "product truth -> channel content -> promotion plan -> availability/price check -> approved publish", "approval_and_errors": "giá/tồn từ source of truth", "status": "specification_only" }, { "id": "WF-17 Analytics Ingestion", "trigger": "schedule/API sync/CSV", "steps": "fetch -> validati
+=== catalog/agent_roles.json role: "id": "ai-pr-influencer-event-coordinator", "display_name": "AI PR/Influencer/Event Coordinator", "group": "Khối Activation & Growth", "status": "specification_only", "tools": [], "approval_default": "required_for_external_actions" }, { "id": "ai-marketing-data-analyst", "display_name": "AI Marketing Data Analyst", "group": "Khối Data, Governance & Quality", "status": "specification_only", "tools": [], "approval_default": "required_for_external_actions" }, { "id": "ai-attribution-experiment-analyst", "display_name": "AI Attribution/Experiment Analyst", "group": "Khối Data, Governance & Quality", "status": "specification_only", "tools": [], "approval_default": "required_for_external_actions" }, { "id": "ai-martech-tracking-specialist", "display_name": "AI MarTech/Tracking Specialist", "group": "Khố
+=== work-breakdown L25 WF-15: | WF-15 PR/Influencer/Events | communications brief | research → shortlist → outreach draft → brief/contract checklist → logistics → measurement | Brief sự kiện/KOL. Phát ngôn từ một mẫu giữ đúng phạm vi. |
+=== spec L168 WF-15: | WF-15 PR/Influencer/Events | communications brief | research -> shortlist -> outreach draft -> brief/contract checklist -> logistics -> measurement | KOL/giá/thỏa thuận cần người phê duyệt |

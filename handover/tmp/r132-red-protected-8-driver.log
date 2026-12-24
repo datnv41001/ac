@@ -1,0 +1,4 @@
+=== red path protected (clone /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r132-rec-clone-red-10) ===
+the fault of this red path is written by the closing tool itself (R132_RED_GUARD=1 on the WRITE=1 call)
+RED OK: the guard refused the protected-section change (exit 1) BEFORE the records commit; commits after cef150e: 1 (the item commit alone expected)
+9b13ad4 AD-61 part two tests: the audit events of one tenant stay out of the listing and out of the database r

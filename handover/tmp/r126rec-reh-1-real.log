@@ -1,0 +1,47 @@
+=== setup (attempt 1, CURRENT documents, clone /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r126-records-clone) ===
+tool copy r126_c.sh: sha256[:16] db7b6d39fa345738
+input copy r126-texts.json: sha256[:16] f7e9bccbb6a2ba42
+input copy agent-126-read.txt: sha256[:16] 5a71bf070fdc7b8e
+input copy r126m-usage-agents.json: sha256[:16] 43bfc68befc863a4
+automation log: COPIED from the REAL logs/AD-59k-automation.log of run 125
+fpcheck-committed placeholder: the brief's AD-59k-fpcheck-committed.out does not exist; copied AD-59k-fp-check-committed.out (same fingerprint)
+runtime check placeholders copied (part A and the item-commit step overwrite them with the REAL checks of the clone)
+fictitious run-begin token (32 hex, not a token of any run) 9f18e7ae4f9fca2e1fe709548202afc6
+lock of this run: item=AD-59 started 2026-12-18T00:36:01 (release of run 125 at 23:27:29: gap 68 minutes)
+model logs: placeholders `before: 0` / `after: 0`; no suite/mutation/migrate placeholder: a documentation run runs no suite
+doccheck logs, dry logs, write log, dupecheck, shape, guard come from the REAL rehearsal steps
+r126-agent-w ready under C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r126-agent-w (documents: CURRENT from tmp/r126-clone via the main session's r126_doc.sh)
+documents taken from: /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r126-clone (CURRENT, commit 12b6307)
+=== part A (rehearsal: the REAL fingerprint check at the head of the clone) ===
+A start 00:46:01
+REHEARSAL: no lock taken (run-begin is the main session's step), no model measure, no automation check
+RESULT: APPROVED
+A end 00:46:08
+=== DOC (the main session's item-commit tool in REHEARSAL mode: current documents, two document checks, item commit) ===
+ docs/IMPLEMENTATION_STATUS.md |   4 +-
+ docs/PR9-TRACEABILITY.md      |   2 +-
+ 3 files changed, 109 insertions(+), 3 deletions(-)
+5d032c5 2026-12-18 00:46:16 +0700 AD-59 billing operations document: Thanh toán giả định, hóa đơn, hoàn tiền và nhắc nợ trong sandbox
+44506d8 2026-12-17 23:27:21 +0700 AD-59 run 125 records: the refusals and `except` branches of part three measured at 13eddc9 (the two copies of the g
+document check (committed tree) exit 0
+the two document checks are identical from line 2 on
+RESULT: APPROVED
+item commit 5d032c5 recorded in /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r126-agent-w/tmp/r126-item-commit-rehearsal.txt
+DOC end 00:46:21
+item commit 5d032c5
+tool in workspace identical: run_close.py
+tool in workspace identical: run_docs_lib.py
+tool in workspace identical: r126.py
+tool in workspace identical: r126_messages.py
+tool in workspace identical: r126_spotcheck.py
+tool in workspace identical: r126_evidence.py
+tool in workspace identical: r126_title.py
+tool in workspace identical: r126_previewdiff.py
+=== dry run of r126.py — part C without WRITE=1 stops here for the preview reading ===
+dry run exit 1 (log /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r126-agent-w/logs/AD-59l-dry-1.out)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-MAIN-RUNTIME-QUAL\python\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\PC\\Documents\\Codex\\2026-11-23\\o\\outputs\\AMC-STRATEGY-PROVENANCE-01\\tmp\\r126-agent-w\\tmp\\r126-item-files.txt'
+DRY RUN FAILED (1)
+PART C (DRY) FAILED

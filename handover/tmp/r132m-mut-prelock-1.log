@@ -1,0 +1,7 @@
+scratch copy "amc_test_r132_mut" created from the lab database "amc_test_auto"
+scratch copy "amc_test_r132_mut" dropped
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\q132_mutate.py", line 141, in <module>
+    assert policy_state(MUT) == (1, POLICY_USING), f"the scratch copy {MUT} does not hold the original policy: {policy_state(MUT)}"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: the scratch copy amc_test_r132_mut does not hold the original policy: (1, "(amc_acl.member_role((tenant_id)::text) = ANY (ARRAY['admin'::text, 'owner'::text]))")

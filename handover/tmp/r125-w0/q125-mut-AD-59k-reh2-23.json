@@ -1,0 +1,1 @@
+{"test": "tests/test_billing_payments.py::test_a_draft_invoice_is_not_paid_until_it_is_issued", "fixtures": {"test_billing_payments": ["clock", "lab"]}, "plugins": ["agency_fixtures", "conftest"], "arguments": ["api"], "target": {"module": "app.billing_payments", "name": "write_payment", "old": "REFUSALS[\"payment_invoice_open\"]", "new": "REFUSALS[\"payment_paid\"]"}}

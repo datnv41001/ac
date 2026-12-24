@@ -1,0 +1,29 @@
+tables parsed: 4 | columns of the new tables: 30
+function                          IF END LOOP END BEG END  ()   " definer path names_like_columns
+subscription_period_first          4   4    0   0   1   1    0   0    0     path 
+work_grant_open                    1   1    0   0   1   1    0   0    0     path 
+subscription_step                  7   7    0   0   1   1    0   0    0     path 
+billing_payment_first              1   1    0   0   1   1    0   0    0     path 
+billing_payment_step               1   1    0   0   1   1    0   0    0     path 
+billing_payment_fixed              0   0    0   0   1   1    0   0    0     path 
+billing_refund_first               1   1    0   0   1   1    0   0    0     path 
+billing_refund_step                1   1    0   0   1   1    0   0    0     path 
+billing_refund_fixed               0   0    0   0   1   1    0   0    0     path 
+billing_dunning_attempt_first      1   1    0   0   1   1    0   0    0     path 
+billing_dunning_attempt_step       1   1    0   0   1   1    0   0    0     path 
+billing_dunning_attempt_fixed      0   0    0   0   1   1    0   0    0     path 
+billing_dunning_policy_step        1   1    0   0   1   1    0   0    0     path 
+billing_dunning_policy_fixed       0   0    0   0   1   1    0   0    0     path 
+billing_covered                    0   0    0   0   1   1    0   0    0     path 
+billing_reconcile                  0   0    0   0   1   1    0   0    0 DEF path 
+payment_add                       12  12    0   0   1   1    0   0    0 DEF path 
+refund_add                         7   7    0   0   1   1    0   0    0 DEF path 
+refund_decide                      6   6    0   0   1   1    0   0    1 DEF path 
+refund_record                      6   6    0   0   1   1    0   0    0 DEF path 
+dunning_policy_set                 5   5    0   0   1   1    0   0    0 DEF path 
+dunning_run                        5   5    1   1   1   1    0   0    0 DEF path 
+billing_invoice_step              12  12    0   0   1   1    0   0    0 DEF path 
+invoice_void                       6   6    0   0   1   1    0   0    0 DEF path 
+functions parsed: 24 | problems: 0 []
+calls inside the SQL: {'billing_covered': 9, 'billing_reconcile': 6}
+RLS enable/force: 4 4 | policies: 20 | triggers: 11 | dollar quotes: 48 (even)

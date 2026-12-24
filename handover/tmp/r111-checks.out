@@ -1,0 +1,57 @@
+=== tests that read the module document
+(end)
+=== 422 in the withdrawal tests
+1:def test_a_declared_outcome_is_withdrawn_once_with_a_reason_counts_in_no_total_and_is_declared_again(api, agency, monkeypatch):
+3:    with a reason, from the version that was read; it stays readable, counts in neither total and takes no change; a reconciled
+22:    assert (wrong["status"], wrong["withdraw_reason"], wrong["withdrawn_at"], wrong["withdrawn_by"]) == ("declared", None, None, None)
+24:    # 1. The reason is part of a withdrawal: blank, too long or missing answers 422, as does a missing version, a version below
+26:    for broken in ({"reason": "   "}, {"reason": ""}, {"reason": "x" * 241}, {"reason": None}, {"expected_version": None}, {"expected_version": 0}, {"note": "extra"}):
+27:        assert api.put(url + "/withdraw", headers=editor["headers"], json=withdrawal(wrong) | broken).status_code == 422, broken
+32:    #    reason is kept trimmed; the receipt stays empty.
+34:    gone = api.put(url + "/withdraw", headers=editor["headers"], json=withdrawal(wrong, reason="  The figures were typed for another post  "))
+35:    assert (gone.status_code, gone.json()["status"], gone.json()["withdraw_reason"], gone.json()["withdrawn_at"], gone.json()["withdrawn_by"],
+70:    # 9. A reason of 240 characters is the longest one kept; the list follows the post dates; the totals hold the rest.
+71:    longest = api.put(mine + f"/{again['id']}/withdraw", headers=editor["headers"], json=withdrawal(again, reason="x" * 240))
+72:    assert (longest.status_code, len(longest.json()["withdraw_reason"])) == (200, 240), longest.text
+84:    Outside the API the same rules hold in raw SQL: who withdraws, from which status, with a reason, the step of the version and
+96:    withdrawing = ("UPDATE influence_outcomes SET status='withdrawn', withdraw_reason=:r, withdrawn_at=" + stamp + ", withdrawn_by=:u, version=version+1, "
+98:    back = ("UPDATE influence_outcomes SET status='declared', withdraw_reason=NULL, withdrawn_at=NULL, withdrawn_by=NULL, version=version+1, "
+111:        assert (standing["status"], standing["version"], standing["withdrawn_by"], standing["withdraw_reason"]) == ("withdrawn", 2, owner["id"], "Rival withdrawal, synthetic")
+113:        #    writer; a client contact changes no row; a withdrawn outcome takes no change; a reason is needed, not blank and not
+114:        #    longer than 240 characters; the version moves by one; the columns of a withdrawal move with its status; a reconciled
+128:        assert raw_sqlstate(bind, editor, tenant, "UPDATE influence_outcomes SET withdraw_reason='Another reason' WHERE id=:id", {"id": standing["id"]}) == "55000"
+129:        assert raw_sqlstate(bind, editor, tenant, withdrawing.replace("withdraw_reason=:r", "withdraw_reason=NULL"), {"id": declared(), "u": editor["id"]}) == "42501"
+130:        assert raw_sqlstate(bind, editor, tenant, withdrawing.replace("withdraw_reason=:r", "withdraw_reason='   '"), {"id": declared(), "u": editor["id"]}) == "23514"
+131:        assert raw_sqlstate(bind, editor, tenant, withdrawing.replace("withdraw_reason=:r", "withdraw_reason='" + "x" * 241 + "'"), {"id": declared(), "u": editor["id"]}) == "22001"
+164:        # Control: a declared outcome is withdrawn by raw SQL with its reason, its time, its author and the step of its version.
+167:        # reason changed, not a time changed, not a receipt.
+171:        assert run(("UPDATE influence_outcomes SET withdraw_reason='Another reason', updated_at=CURRENT_TIMESTAMP WHERE id=:id", {"id": gone["id"]}))
+175:        # A withdrawal needs its reason, not blank; the version moves by one; the columns of a withdrawal move with its status.
+176:        assert run((withdrawing.replace("withdraw_reason=:r", "withdraw_reason=NULL"), {"id": declared(), "u": editor["id"]}))
+177:        assert run((withdrawing.replace("withdraw_reason=:r", "withdraw_reason='   '"), {"id": declared(), "u": editor["id"]}))
+195:@pytest.mark.skipif(os.environ.get("AMC_TEST_PG") != "1", reason="Real version table and startup check required")
+=== client contact / lower role in withdrawal tests
+9:    editor, viewer = staff(api, base, owner, "WithdrawEditor", "editor"), staff(api, base, owner, "WithdrawViewer", "viewer")
+11:    client = next(iter(a["clients"]))
+12:    path, brief = handed(api, base, owner, editor, alice, client)
+63:    # 8. The contact of the client, a contact of another client, the owner of another tenant and staff below the role withdraw
+67:        for outsider in (alice, bob, stranger, viewer):
+68:            assert api.put(mine + f"/{fresh['id']}/withdraw", headers=outsider["headers"], json=withdrawal(fresh)).status_code == 404
+89:    client = next(iter(a["clients"]))
+90:    path, brief = handed(api, base, owner, editor, alice, client)
+113:        #    writer; a client contact changes no row; a withdrawn outcome takes no change; a reason is needed, not blank and not
+=== trigger names on influence_outcomes (SQL)
+52:CREATE INDEX ix_influence_outcomes_brief ON public.influence_outcomes (tenant_id, brief_id, posted_on);
+55:REVOKE ALL ON public.influence_outcomes FROM PUBLIC,amc_runtime;
+56:GRANT SELECT, INSERT ON public.influence_outcomes TO amc_runtime;
+58:GRANT UPDATE (status, receipt_digest, reconciled_at, reconciled_by, version, updated_at) ON public.influence_outcomes TO amc_runtime;
+60:CREATE POLICY influence_outcome_read ON public.influence_outcomes FOR SELECT TO amc_runtime USING (
+64:CREATE POLICY influence_outcome_add ON public.influence_outcomes FOR INSERT TO amc_runtime WITH CHECK (
+77:CREATE POLICY influence_outcome_change ON public.influence_outcomes FOR UPDATE TO amc_runtime
+110:CREATE TRIGGER influence_outcome_fixed BEFORE UPDATE ON public.influence_outcomes
+133:CREATE TRIGGER influence_outcome_reconcile BEFORE UPDATE ON public.influence_outcomes
+146:CREATE TRIGGER influence_outcome_step BEFORE UPDATE ON public.influence_outcomes
+=== counts over seven migrations
+35
+23
+2

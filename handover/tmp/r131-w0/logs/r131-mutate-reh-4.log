@@ -1,0 +1,30 @@
+tree 88b5a33 uncommitted=3 | the weakened-copy proofs of part one (q131_mutate.py, rehearsal, fourth attempt), started 12:36:13 on 2026-12-18
+scratch copy "amc_test_r131_mut" created from the lab database "amc_test_auto"
+mutation 1: sow_pointer without its author clause ... KILLED | pytest exit 1 | the move of the pointer to an existing revision written by another actor is accepted
+   E   AssertionError: assert None == '42501'
+   E    +  where None = raw_pointer(Engine(postgresql+psycopg://amc_runtime:***@127.0.0.1:51500/amc_test_r131_mut), {'id': '81db776b-67c0-4123-ab7f-75473e1d0093', 'tenant': '102d4fee-d050-4b33-aa4f-03b565e3f710', 'email': '
+mutation 2: influence_item_step without its author clause ... KILLED | pytest exit 1 | the move of the pointer to an existing revision written by another actor is accepted
+   E   AssertionError: assert None == '42501'
+   E    +  where None = raw_sqlstate(Engine(postgresql+psycopg://amc_runtime:***@127.0.0.1:51500/amc_test_r131_mut), {'id': 'cd50e8a5-abd7-41d1-8777-333f40f5f065', 'tenant': '82fa4c65-5853-42d6-8386-1fc9b657ed1d', 'email': 
+mutation 3: support_incident_transition without the overwrite of acknowledged_at ... KILLED | pytest exit 1 | the caller keeps the acknowledgement time it set
+   E   AssertionError: (datetime.datetime(2030, 1, 1, 0, 0, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 12, 18, 5, 36, 44, 717557, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 12, 18, 5, 36, 44, 722313,
+   E   assert datetime.datetime(2030, 1, 1, 0, 0, tzinfo=datetime.timezone.utc) <= datetime.datetime(2026, 12, 18, 5, 36, 44, 722313, tzinfo=datetime.timezone.utc)
+mutation 4: support_incident_transition without the overwrite of resolved_at ... KILLED | pytest exit 1 | the caller keeps the resolution time it set
+   E   AssertionError: ('2030-01-01T00:00:00+00:00', datetime.datetime(2026, 12, 18, 5, 36, 55, 280263, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 12, 18, 5, 36, 55, 291042, tzinfo=datetime.timezone.utc))
+   E   assert ('resolved' == 'resolved'
+mutation 5: sow_pointer without the guard of the pointer step ... KILLED | pytest exit 1 | a jump to a revision that does not exist is accepted
+   E   AssertionError: assert None == '42501'
+   E    +  where None = raw_pointer(Engine(postgresql+psycopg://amc_runtime:***@127.0.0.1:51500/amc_test_r131_mut), {'id': '728404ae-1a99-4c91-9fdf-02edb8fe1e9a', 'tenant': '7c8aa7de-b770-432d-8bae-1c5c735b6eed', 'email': '
+mutation 6: influence_item_step without the guard of the pointer step ... KILLED | pytest exit 1 | a jump to a revision that does not exist is accepted
+   E   AssertionError: assert None == '42501'
+   E    +  where None = raw_sqlstate(Engine(postgresql+psycopg://amc_runtime:***@127.0.0.1:51500/amc_test_r131_mut), {'id': '2523c57a-5830-4c7c-9996-9a611cc6fa74', 'tenant': '70a8860a-af73-4999-a0b5-f808419886b0', 'email': 
+scratch copy "amc_test_r131_mut" dropped
+scratch copy "amc_test_r131_ctl" created from the lab database "amc_test_auto"
+control commercial: SURVIVED | pytest exit 0
+control influence: SURVIVED | pytest exit 0
+control support: SURVIVED | pytest exit 0
+scratch copy "amc_test_r131_ctl" dropped
+scratch copies left under amc_test_r131%: 0
+tree before the mutations: [' M tests/test_commercial.py', ' M tests/test_influence.py', ' M tests/test_support_desk.py'] | after: [' M tests/test_commercial.py', ' M tests/test_influence.py', ' M tests/test_support_desk.py']
+RESULT: 6 of 6 mutations killed; controls that stayed green: 3 of 3
+exit=0

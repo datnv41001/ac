@@ -1,0 +1,62 @@
+NOTE: /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r123-records-clone exists from an earlier attempt; this attempt clones into /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r123-records-clone-6
+=== setup (finished, attempt 6, REAL item files, clone /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r123-records-clone-6) ===
+agent usage: r123-records-agent-meta.json (the real file)
+agent usage: r123-page-agent-meta.json (the real file)
+item file app/static/billing-desk.js: REAL from r123-clone (sha256[:16] 48cd3d68e864c8b2)
+item file app/static/billing-desk.css: REAL from r123-clone (sha256[:16] 61ca36cf8df24885)
+item file app/static/index.html: REAL from r123-clone (sha256[:16] 87ac5a2adcaab58f)
+item file tests/browser_billing.py: REAL from r123-clone (sha256[:16] 6b37902988c51b7d)
+lock of this run: item=AD-59 started 2026-12-17T16:43:11 (release of run 122 at 15:25:19: gap 77 minutes)
+default-suite log: complete, 1310/794/516/43 (the real floor), mtime lock + 39 minutes (finished mode)
+placeholder journey/model/automation logs written; fp checks, sheet-write, copy, ruff, write, guard, docshape, dupecheck, dry logs come from the REAL rehearsal steps
+r123-recw ready under C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r123-recw (item files: REAL from r123-clone)
+item files taken from: /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r123-clone (REAL)
+=== part A (rehearsal: the REAL fingerprint check at the head) ===
+A start 16:45:12
+REHEARSAL: no lock taken, no automation check
+RESULT: APPROVED
+không fingerprint mới — fingerprint runtime giữ `e7000ae9da77`
+A end 16:45:18
+=== SHEET (real amendment + commit on the clone, real page texts) ===
+sheet growth in whole-run characters: field 8 +2711, field 11 +284 (cap 500, note budget left 216); field 10 and the rest stand at 0
+r123s: ledger lines 2, archive lines 0, lesson lines 0, problems 0
+written
+sheet commit 831a45a (2026-12-17 16:45:19 +0700) written to r123-sheet-commit.txt
+831a45a AD-59 run 123 sheet: the page of part three written into fields 8 and 11 before the page (payments, refunds and dunning sections, the fourth journey)
+SHEET end 16:45:20
+=== COPY (the four REAL item files, sha256 compared, fp check APPROVED) ===
+sha256 of all 4 copied files equal to the clone's
+ M app/static/billing-desk.css
+ M app/static/billing-desk.js
+ M app/static/index.html
+ M tests/browser_billing.py
+RESULT: APPROVED
+không fingerprint mới — fingerprint runtime giữ `e7000ae9da77`
+COPY end 16:45:23
+=== the journey placeholder takes the REAL sheet commit ===
+journey placeholder rewritten: tree 831a45a+page uncommitted=4
+=== COMMIT (ruff + real item commit + the committed-tree check) ===
+ tests/browser_billing.py    | 271 +++++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 553 insertions(+), 10 deletions(-)
+85cf790 2026-12-17 16:45:26 +0700 AD-59 part three page: the sections Thanh toán giả định, Hoàn tiền and Nhắc nợ of #/billing — the fou
+831a45a 2026-12-17 16:45:19 +0700 AD-59 run 123 sheet: the page of part three written into fields 8 and 11 before the page (payments, refunds and dunn
+5e78f8f 2026-12-17 15:25:10 +0700 AD-59 run 122 records: code of part three at c054c7b (assumed gateway in process, payments with a request key, refun
+COMMIT end 16:45:26
+default placeholder rewritten: tree 85cf790 uncommitted=0
+tool in workspace identical: run_close.py
+tool in workspace identical: run_docs_lib.py
+tool in workspace identical: r123.py
+tool in workspace identical: r123_messages.py
+tool in workspace identical: r123_sheet.py
+tool in workspace identical: r123_spotcheck.py
+journey tree 831a45a+page; item commit 85cf790; default tree 85cf790
+=== dry run of r123.py (finished, REAL page) — part C without WRITE=1 stops here for the preview reading ===
+dry run exit 1 (log /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r123-recw/logs/AD-59i-dry-1.out)
+WARNING: the standing review text was written at 16:25, not at this run's AT 16:45 (r123_review_text.py did not run or failed); the closing uses the text's own stamp 16:25 everywhere
+review header form: new shape (viết ở đầu lượt …, ghi vào lưu trữ lúc AT cùng ngày) — the agreement lần thứ 15 / lượt 123 / 16:25 / 17/12/2026 is asserted here; the library's block regex does not read this form
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r123-recw\tmp\r123.py", line 239, in <module>
+    assert c.log(f"{PREFIX}-journey-1.log").split("\n")[0].startswith(f"tree {SHEET}+page uncommitted=4 | browser journey tests/browser_billing.py ({words(JOURNEYS)} journeys), AMC_TEST_PG unset, started "), c.log(f"{PREFIX}-journey-1.log")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: tree 831a45a+page uncommitted=4 | browser journey tests/browser_billing.py (four journeys), AMC_TEST_PG unset, started 00:00:00 on 2000-01-01
+DRY RUN FAILED (1)
+PART C (DRY) FAILED

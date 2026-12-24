@@ -1,0 +1,6 @@
+24	0	tests/test_auto_lab.py
+301	0	tests/test_body_identifier_inventory.py
+60	1	tests/test_c3_clarification.py
+110	0	tests/test_cross_tenant_resource_sweep.py
+147	4	tests/test_registry.py
+123	4	tests/test_storyboard_distribution.py

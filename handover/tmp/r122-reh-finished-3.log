@@ -1,0 +1,21 @@
+NOTE: /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r122-records-clone exists from an earlier attempt; this attempt clones into /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r122-records-clone-3
+=== setup (finished, attempt 3, clone /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r122-records-clone-3) ===
+agent usage: r122-records-agent-meta.json absent (the closing script names the agent in words)
+placeholder item files under tmp/r122-placehold: migrations/billing/004_payments.sql (new placeholder, 1904 chars); migrations/billing_contract.py (52416d8 copy patched); migrations/apply.py (52416d8 copy patched); app/b
+lock of this run: item=AD-59 started 2026-12-16T10:31:46 (release of run 121 at 09:36:46: gap 55 minutes)
+default-suite log: complete, 1281/782/499/43, mtime lock + 39 minutes (finished mode)
+placeholder lab/model/automation logs written; sqlite-1.log, ruff.log, fp checks, sheet-write, write, guard, docshape, dupecheck, dry logs come from the REAL rehearsal steps
+r122-w ready under C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r122-w
+=== part A (rehearsal: the REAL fingerprint check at the head) ===
+A start 12:00:50
+REHEARSAL: no lock taken, no model measure, no automation check
+RESULT: APPROVED
+A end 12:00:56
+=== SHEET (real amendment + commit on the clone) ===
+SHEET FAILED (1)
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r122-w\tmp\r122_sheet.py", line 40, in <module>
+    assert len(AMEND9) <= 330, len(AMEND9)  # the bound the design names for field 9
+           ^^^^^^^^^^^^^^^^^^
+AssertionError: 441
+SHEET FAILED

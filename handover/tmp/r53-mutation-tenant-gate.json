@@ -1,0 +1,1 @@
+{"file": "app/knowledge_store.py", "after": "def __init__(self, db, user, tenant_id, client_id, brand_id, *, write):", "old": "role = require_tenant(db, user, tenant_id, \"editor\" if write else \"viewer\").role", "new": "role = \"editor\""}

@@ -1,0 +1,1 @@
+Add AD-58 part two (commercial contracts from signed SOWs and numbered annexes): forward migration 003_contracts.sql with RLS and triggers (amc_acl.quote_versions v3), app/contract_models.py with SQLite guards, app/contracts.py API (including deterministic printable view and sent_at visibility), inventory pin, and full SQLite/PostgreSQL lab tests including rival-insertion races

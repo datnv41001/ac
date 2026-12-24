@@ -1,0 +1,10 @@
+tools copied: 65 (run_close, run_docs_lib, every r132 tool, byte-identical)
+reader report: NOT THERE YET (no real file)
+reader report: PLACEHOLDER (428 lines, counted by command from the ledger at cef150e)
+usage JSON: NOT THERE YET (no real file)
+usage JSON: PLACEHOLDER (reader 0 token)
+texts of the main session (both shapes in one file): REAL copy of r132-texts.json (sha256[:16] b9af0f7f9e83e9e4)
+labels-131.txt copied from the real evidence (public)
+automation log: the REAL log of run 131 (same document, same check)
+fictitious run lock: item=AD-61 started 2026-12-18T19:53:09 (release of run 131 at 16:46:43: gap 186 minutes); token fictitious
+r132-rec-w ready under C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r132-rec-w (clone C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r132-rec-clone-4, shape no-item)

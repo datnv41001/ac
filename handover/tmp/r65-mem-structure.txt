@@ -1,0 +1,246 @@
+lines 245 | chars 315706
+  1      3 ---
+  2     42 name: amc-project-location-and-env-caveats
+  3     90 description: AMC (AI Marketing Company) lives outside the workspace; reference checkout is
+  4     87   read-only, my work is on main (only branch) in a separate clone driven by a 15-minute
+  5     92   automation that continues this same conversation (four memory layers: prompt snapshot, hot
+  6     82   ledger, archive, Master Instructions); push to GitHub still unasked; env caveats
+  7     76   (safe.directory, CRLF, pinned Python, no python3); user writes Vietnamese;
+  8    106   the bullet «Current state after run …» right after the base caveats holds the consolidated st
+  9     52   counters and open decisions of the automation loop
+ 10      9 metadata:
+ 11     19   node_type: memory
+ 12     15   type: project
+ 13     60   originSessionId: sess_75dbaddb-edee-4e0e-99f3-390fddebf949
+ 14      3 ---
+ 15      0 
+ 16    215 The AMC project ("AI Marketing Company", FastAPI + SQLAlchemy + PostgreSQL/RLS, GitHub `datnv41
+ 17     71 `C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-MAIN-INTEGRATION`
+ 18    111 (main at `86e2d924` — the consolidation of five research branches merged on 2026-12-10). Treat 
+ 19      0 
+ 20    320 **Why:** On 2026-12-10 the user asked for a deep read-through and later assigned work. On 2026-
+ 21      0 
+ 22     17 **How to apply:**
+ 23     23 - Answer in Vietnamese.
+ 24    257 - Reference checkout is owned by `CodexSandboxOffline`; plain git fails with "dubious ownership
+ 25     88 - `.dev-mailbox/` holds ~1,070 unreadable subdirectories; prune it and `.git` in `find`.
+ 26     94 - `python3` is not on PATH in Git Bash; console is cp1252, so print Vietnamese with `-X utf8`.
+ 27    197 - Before citing what main can do, re-read the top of `HANDOFF.md`, `docs/AMC-ROADMAP.md`, `docs
+ 28     91 - Quote SHAs and counts from tool output, never by hand ([[never-hand-transcribe-hashes]]).
+ 29      0 
+ 30   3342 - Current state after run 64 (2026-12-13 03:39, HEAD `fba91e6`; compact line; read with `grep -
+ 31   3895 - Superseded detail kept from the state after run 63 (2026-12-13 02:47, HEAD `a0e589b`; compact
+ 32   3474 - Superseded detail kept from the state after run 62 (2026-12-13 01:59, HEAD `7cbfb24`; compact
+ 33   3763 - Superseded detail kept from the state after run 61 (2026-12-13 01:00, HEAD `8de27a6`; compact
+ 34   4070 - Superseded detail kept from the state after run 60 (2026-12-13 00:18, HEAD `e0f0b61`; compact
+ 35  43799 - Superseded detail kept from the state after run 59 (consolidated line: it was the AMC line of
+ 36      0 
+ 37     46 **Autonomous development setup (2026-12-11).**
+ 38    390 - Working copy: `C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\ma
+ 39   1415 - Shared memory of the loop has four layers. (1) The automation prompt: fixed rules only, no pi
+ 40    627 - Governance rules the owner set in mandate V2: three levels (execution each run; product and A
+ 41    323 - Ledger rule 11 (my wording, told to the user): the loop may not edit the prompt and its copy,
+ 42    874 - Automation: id `automation-f9c20095-e65b-4316-b0b4-5ddb11318ba1`, every 15 minutes, title "AM
+ 43    303 - Keeping prompt and copy identical: after a `CronUpdate` I retype the prompt, so I verify by s
+ 44    285 - `CronUpdate` cannot change the enabled state, and after the owner interrupted a scheduled run
+ 45    685 - Local backup: `scripts/auto_backup.py --folder ..\backup` writes a verified git bundle of `ma
+ 46   1008 - Skipped tests: `scripts/skip_inventory.py` is a pytest plugin (`-p scripts.skip_inventory`, o
+ 47   1221 - After the owner's ten-point confirmation (2026-12-11): ledger section 0 holds a run-counter t
+ 48    294 - The app's own run record (`automation_runs` in `tasks-index.sqlite`) does not reflect what a 
+ 49    178 - Pinned interpreter: `C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-MAIN-RUNTIME-QUAL\p
+ 50    303 - Lab: `scripts/auto_lab.py up|migrate|model-up|down` with env file `..\lab\auto.env` (outside 
+ 51    360 - Runtime lock: `scripts/auto_runtime_lock.py check|append --reason`. It refuses to record a fi
+ 52    365 - Timings measured on this machine: default suite 6 to 10 minutes (601 passed, 333 skipped, 43 
+ 53    245 - When the owner hands me a document and asks to "add it to the Instructions", they also want m
+ 54    350 - The automation's prompt arrives as the next message in THIS conversation, so a scheduled run 
+ 55   1381 - Closing a scheduled run, the sequence that worked on 2026-12-11 for AD-01 (first productive s
+ 56    758 - Model-return journey facts (2026-12-11, read from code and measured): a WF-03 run writes the 
+ 57   1209 - Third scheduled run (AD-02, 12:35 to about 13:00 on 2026-12-11), measured: the whole chain fr
+ 58    875 - Product gaps found on 2026-12-11 (recorded as ledger risks): the customer's review page shows
+ 59    570 - A browser part for the recipient page (keyboard open at 1440 and 390, light and dark, after r
+ 60   1032 - Fourth scheduled run (AD-02, 12:57 on 2026-12-11): the recipient browser part was verified an
+ 61    214 - Lesson from that run: give each journey-test run its own evidence folder (`AMC_STRATEGY_QA_EV
+ 62   1100 - Fifth scheduled run (AD-02, 13:13 to 14:06 on 2026-12-11, closed at L3): the plan-context blo
+ 63   1644 - Lessons from that run, each paid for in time: (1) after editing `app/` or `migrations/`, run 
+ 64   1131 - Sixth scheduled run (AD-03, 14:07 to 14:37 on 2026-12-11, closed at L3): code `44fd29a2` (rea
+ 65    957 - Lessons from that run: (1) scheduled fires queue while my turn is open and are processed only
+ 66   1385 - Seventh scheduled run (lock item `M1`, 14:39 to 15:50 on 2026-12-11): the first full default 
+ 67   1581 - Lessons from that run, each paid for in time: (1) the default suite is SQLite and cannot see 
+ 68    780 - Tooling notes from that run: (1) the pinned Windows Python cannot open Git Bash paths like `/
+ 69   1310 - Eighth scheduled run (lock item `M1`, 15:53 to 18:54 on 2026-12-11, ledger commit `2400eae`, 
+ 70    854 - How that run went wrong: my turn ENDED at 16:34:45 while the 43-minute suite ran in the backg
+ 71   2063 - Lessons from that run, each paid for in time: (1) a test that boots a historical revision can
+ 72   1626 - Ninth scheduled run (lock item `AD-25`, 18:57 to 19:38 on 2026-12-11): the eight-run manageme
+ 73    426 - Schedule flag history: the app showed `enabled: false` / `paused` from 19:25 through 21:45 on
+ 74    900 - Thirteenth scheduled run (lock item `AD-35`, 20:56 to 21:41 on 2026-12-11, ledger commit `fed
+ 75   1911 - Lessons from that run, each paid for in time: (1) a measuring journey must record a product r
+ 76   1328 - Fourteenth scheduled run (lock item `AD-48`, 21:45 to 22:13 on 2026-12-11, ledger `fcc7170`):
+ 77   2232 - Fifteenth scheduled run (lock item `AD-35`, 22:15 to 22:57 on 2026-12-11, ledger `0a714f6`): 
+ 78   1892 - Lessons from that run: (1) write each model answer to the evidence file the moment it arrives
+ 79   1613 - Model server facts (runs 14 and 15): `/props` is served at the ROOT of the model server (`url
+ 80    996 - Lessons from that run: (1) before spending model calls, order the saved calls by time and com
+ 81   1524 - Sixteenth scheduled run (lock item `AD-35`, 23:01 to 23:16 on 2026-12-11, ledger `ad498d2`): 
+ 82    846 - Lessons from that run: (1) scan the dry-run preview for braces of ANY case — the library's `s
+ 83    141 - SUPERSEDED after run 18 (done except two lookups): the order written after run 17 (prices wit
+ 84   2518 - Eighteenth scheduled run (lock item `AD-36`, 23:48 on 2026-12-11 to 00:02 on 2026-12-12, four
+ 85   1764 - Lessons from that run: (1) `load(folder, name)` in `run_docs_lib.py` takes the FOLDER that ho
+ 86    131 - SUPERSEDED after run 19 (done): the order written after run 18 was to finish AD-36 (OpenAI na
+ 87   1695 - Nineteenth scheduled run (lock item `AD-36`, 00:03 to 00:11 on 2026-12-12, seven minutes; one
+ 88   1673 - Lessons from that run: (1) OpenAI's page names a model in the `h2` that stands before its pri
+ 89    175 - SUPERSEDED after run 20 (done): the order written after run 19 was to open M3 with AD-04 (M3 
+ 90   1799 - Twentieth scheduled run (lock item `AD-04`, 00:12 to 00:22 on 2026-12-12, ten minutes; one co
+ 91   1582 - Lessons from that run: (1) before scheduling a missing negative test, check the model and mig
+ 92    152 - SUPERSEDED after run 21 (row 8 done in part, AD-05 continues): the order written after run 20
+ 93   2737 - Twenty-first scheduled run (lock item `AD-05`, 00:25:45 to 00:46:19 on 2026-12-12, twenty-one
+ 94   2202 - Lessons from that run: (1) `monkeypatch.setattr(*tuple)` needs `(object, name, value)` — I pa
+ 95    173 - SUPERSEDED after run 22 (row 3 done for the four core routes and the schema rule; AD-05 conti
+ 96   2241 - Twenty-second scheduled run (lock item `AD-05` again, token log `AD-05b-run-begin.out`, 00:48
+ 97   1238 - Lessons from that run: (1) in FastAPI 0.165 `route.dependant.body_params` no longer exposes t
+ 98    176 - SUPERSEDED after run 23 (row 3 done for 8 of 24 operations; AD-05 continues): the order writt
+ 99   2275 - Twenty-third scheduled run (lock item `AD-05`, token log `AD-05c-run-begin.out`, 01:00:55 to 
+100    999 - Lessons from that run: (1) a lone red test outside the change is not dismissed and not silent
+101    182 - SUPERSEDED after run 24 (row 3 addressed for 11 of 24 operations; AD-05 continues): the order
+102   1773 - Twenty-fourth scheduled run (lock item `AD-05`, token log `AD-05d-run-begin.out`, 01:21:04 to
+103    800 - Lessons from that run: (1) read the product's status code from its code before asserting it —
+104    137 - SUPERSEDED after run 25 (the review is written; AD-05 continues in the risk order of the thir
+105   2557 - Twenty-fifth scheduled run (lock item `AD-05`, token log `AD-05e-run-begin.out`, 01:31:38 to 
+106   1144 - Lessons from that run: (1) `migrations/registry-runtime.lock.json` is tracked: after `auto_ru
+107   1270 - SUPERSEDED after run 26 (the SQL-level test and the shared closing script exist; AD-05 contin
+108   3222 - Twenty-sixth scheduled run (lock item `AD-05`, token log `AD-05f-run-begin.out`, taken 01:45:
+109   1617 - Lessons from that run: (1) after a machine restart nothing from before can be trusted: both l
+110    949 - SUPERSEDED after run 27 (the lab is rebuilt; row 4 has its test; AD-05 continues with row 7):
+111   2569 - Twenty-seventh scheduled run (lock item `AD-05`, token log `AD-05g-run-begin.out`, 08:22:19 t
+112   1141 - Lessons from that run: (1) the second use of `test_run_close.py` worked with only a spec file
+113   1275 - SUPERSEDED after run 28 (row 7 has its test; AD-05 continues with row 2): the order written a
+114   2200 - Twenty-eighth scheduled run (lock item `AD-05`, token log `AD-05h-run-begin.out`, 08:40:41 to
+115   1079 - Lessons from that run: (1) a test that compares a clean run with a hostile run under the same
+116   1157 - SUPERSEDED after run 29 (row 2 has its test; AD-05 continues with row 1): the order written a
+117   2215 - Twenty-ninth scheduled run (lock item `AD-05`, token log `AD-05i-run-begin.out`, 08:57:04 to 
+118    840 - Lessons from that run: (1) a read-scope test must assert the exact visible set, not an empty 
+119   1268 - SUPERSEDED after run 30 (row 1 has its sweep; AD-05 continues with the 13 row-3 operations; t
+120   2351 - Thirtieth scheduled run (lock item `AD-05`, token log `AD-05j-run-begin.out`, 09:11:57 to 09:
+121    720 - Lessons from that run: (1) check the review countdown against the counter row before writing 
+122   1543 - SUPERSEDED after run 31 (the engine plan route of row 3 has its test; 12 row-3 operations rem
+123   1769 - Thirty-first scheduled run (lock item `AD-05`, token log `AD-05k-run-begin.out`, 09:27:06 to 
+124    864 - INCIDENT of run 31 (mine): I left `env -u AMC_TEST_PG` alone on a line, so `env` printed the 
+125    826 - Lessons from that run: (1) never put `env -u VAR` on a line without a command — `env` alone p
+126   1710 - SUPERSEDED after run 32 (the knowledge authorize route of row 3 has its test; 11 row-3 operat
+127   2123 - Thirty-second scheduled run (lock item `AD-05`, token log `AD-05l-run-begin.out`, 09:51:17 to
+128    755 - Lessons from that run: (1) when two checks return the same code, a negative test cannot see o
+129   2143 - SUPERSEDED after run 33 (the 32-review is written; run 34 opens with the eight-run review; th
+130   2092 - Thirty-third scheduled run (lock item `AD-05`, token log `AD-05m-run-begin.out`, 10:14:40 to 
+131    707 - Lessons from that run: (1) `run_guard.py <repo> <lock> <productive> <no-lock> <since8> <since
+132   2098 - SUPERSEDED after run 34 (the fourth eight-run review is written; group one of row 3 has its t
+133   2880 - Thirty-fourth scheduled run (lock item `AD-05`, token log `AD-05n-run-begin.out`, 10:27:06 to
+134    928 - Lessons from that run: (1) for a route with two scoped layers, a one-edit mutation cannot iso
+135   1738 - Next run order written in the ledger after run 34: run 35 (lock item `AD-05`) starts directly
+136    629 - SUPERSEDED after run 35 (group two of row 3 is two of four operations done; 7 row-3 operation
+137   2616 - Thirty-fifth scheduled run (lock item `AD-05`, token log `AD-05o-run-begin.out`, 10:51:36 to 
+138   1331 - Lessons from that run: (1) read which line a mutation turned red before writing «red under mu
+139   2332 - Next run order written in the ledger after run 35: run 36 (lock item `AD-05`) starts directly
+140    498 - SUPERSEDED after run 36 (the two Studio content handoff routes of row 3 have their test; 5 ro
+141   2744 - Thirty-sixth scheduled run (lock item `AD-05`, token log `AD-05p-run-begin.out`, 11:26:49 to 
+142   1535 - Lessons from that run: (1) a file mutation under `app/` changes the runtime fingerprint, so a
+143   1929 - Next run order written in the ledger after run 36: run 37 (lock item `AD-05`) starts directly
+144    462 - SUPERSEDED after run 37 (the sandbox commands and the dispatch service of row 3 have their te
+145   3077 - Thirty-seventh scheduled run (lock item `AD-05`, token log `AD-05q-run-begin.out`, 12:02:36 t
+146   1559 - Lessons from that run: (1) the closing tool swaps the «Sàn test» block between «Mặc định (SQL
+147   2173 - Next run order written in the ledger after run 37: run 38 (lock item `AD-05`) starts directly
+148    463 - SUPERSEDED after run 38 (step 0 is done: the second inventory exists and its list is pinned; 
+149   3021 - Thirty-eighth scheduled run (lock item `AD-05`, token log `AD-05r-run-begin.out`, 13:34:50 to
+150   2032 - Lessons from that run: (1) an inventory built from a structure meant for another purpose (the
+151   2548 - Next run order written in the ledger after run 38: run 39 (lock item `AD-05`) starts directly
+152    409 - SUPERSEDED after run 39 (`business-desk/<role>/decisions` is swept; run 40 starts directly wi
+153   2683 - Thirty-ninth scheduled run (lock item `AD-05`, token log `AD-05s-run-begin.out`, 14:05:36 to 
+154   1179 - Lessons from that run: (1) read a route's existing tests before calling it unswept — the inve
+155   2951 - Next run order written in the ledger after run 39: run 40 (lock item `AD-05`) starts directly
+156    442 - SUPERSEDED after run 40 (`clarifications/propose` is swept; run 41 starts directly with AD-05
+157   2844 - Fortieth scheduled run (lock item `AD-05`, token log `AD-05t-run-begin.out`, 14:29:32 to 14:4
+158   1242 - Lessons from that run: (1) a negative test that stays green after a single-layer mutation is 
+159   2458 - Next run order written in the ledger after run 40: run 41 (lock item `AD-05`) starts directly
+160    375 - SUPERSEDED after run 41 (the third inventory found work ahead of the Studio group): the order
+161   3774 - Forty-first scheduled run (lock item `AD-05`, token log `AD-05u-run-begin.out`, 14:46:02 to 1
+162   1887 - Lessons from that run: (1) an inventory by name is a lower bound: re-read the same routes by 
+163   1973 - Next run order written in the ledger after run 41: run 42 (lock item `AD-05`) opens with the 
+164    552 - SUPERSEDED after run 42 (the fifth eight-run review changed the method): the order written af
+165   3234 - Forty-second scheduled run (lock item `AD-05`, token log `AD-05v-run-begin.out`, 15:10:00 to 
+166   1155 - Lessons from that run: (1) count «remaining» as the set difference of two inventory files and
+167   2000 - Next run order written in the ledger after run 42: run 43 (lock item `AD-05`) starts directly
+168    562 - SUPERSEDED after run 43 (the knowledge group is closed; one counter had to be corrected): the
+169   3601 - Forty-third scheduled run (lock item `AD-05`, token log `AD-05w-run-begin.out`, 15:31:06 to 1
+170    914 - DEFECT OF MINE, corrected in the same turn (`b911835`; lock taken again 16:00:23 and released
+171   2353 - Next run order written in the ledger after run 43: run 44 (lock item `AD-05`) starts directly
+172    377 - SUPERSEDED after run 44 (the workspace group and the open field are closed): the order writte
+173   2832 - Forty-fourth scheduled run (lock item `AD-05`, token log `AD-05y-run-begin.out`, 16:07:20 to 
+174   1667 - Next run order written in the ledger after run 44: run 45 (lock item `AD-05`) starts directly
+175    463 - SUPERSEDED after run 45 (one of the two workforce routes is closed): the order written after 
+176   4066 - Forty-fifth scheduled run (lock item `AD-05`, token log `AD-05z-run-begin.out`, 16:30:34 to 1
+177   1485 - Next run order written in the ledger after run 45: run 46 (lock item `AD-05`) starts directly
+178    471 - SUPERSEDED after run 46 (the 19 fields of the three Marketing workspace routes are classified
+179   2268 - Forty-sixth scheduled run (lock item `AD-05`, token log `AD-05aa-run-begin.out`, 17:06:02 to 
+180   1632 - Next run order written in the ledger after run 46: run 47 (lock item `AD-05`) starts directly
+181    442 - SUPERSEDED after run 47 (the three fields of `knowledge/authorize` have tests): the order wri
+182   2247 - Forty-seventh scheduled run (lock item `AD-05`, token log `AD-05ab-run-begin.out`, 17:30:05 t
+183   1592 - Next run order written in the ledger after run 47: run 48 (lock item `AD-05`) starts directly
+184    519 - SUPERSEDED after run 48 (the three `qualification_revision` fields have tests): the order wri
+185   3025 - Forty-eighth scheduled run (lock item `AD-05`, token log `AD-05ac-run-begin.out`, 17:59:46 to
+186   1522 - Next run order written in the ledger after run 48: run 49 (lock item `AD-05`) starts directly
+187    403 - SUPERSEDED after run 49 (the 29-field classification is closed: 26 tested, 3 reason, 0 open):
+188   1850 - Forty-ninth scheduled run (lock item `AD-05`, token log `AD-05ad-run-begin.out`, 18:49:36 to 
+189   1004 - Next run order written in the ledger after run 49: run 50 (lock item `AD-05`) opens with the 
+190    354 - SUPERSEDED after run 50 (the sixth eight-run review changed the order of what is left of AD-0
+191   1834 - Fiftieth scheduled run (lock item `AD-05`, token log `AD-05ae-run-begin.out`, 19:20:03 to 19:
+192    806 - Next run order written in the ledger after run 50: run 51 (lock item `AD-05`) starts directly
+193    241 - DONE in run 51 (the first item of the order written after run 50): the rest of row 8. What is
+194   1398 - Fifty-first scheduled run (lock item `AD-05`, token log `AD-05af-run-begin.out`, 19:49:43 to 
+195    616 - Next run order written in the ledger after run 51: run 52 (lock item `AD-05`) starts directly
+196    295 - DONE in run 52 (the first item of the order written after run 51): the «correct block accepte
+197   1021 - Fifty-second scheduled run (lock item `AD-05`, token log `AD-05ag-run-begin.out`, 20:13:24 to
+198    550 - Next run order written in the ledger after run 52: run 53 (lock item `AD-05`) starts directly
+199    330 - DONE in run 53 (the first item of the order written after run 52): row 2 on four other approv
+200    915 - Fifty-third scheduled run (lock item `AD-05`, token log `AD-05ah-run-begin.out`, 20:40:35 to 
+201    524 - Next run order written in the ledger after run 53: run 54 (lock item `AD-05`) starts directly
+202    424 - DONE in run 54 (the first item of the order written after run 53): the reconciliation of the 
+203    981 - Fifty-fourth scheduled run (lock item `AD-05`, token log `AD-05ai-run-begin.out`, 21:01:54 to
+204    613 - Next run order written in the ledger after run 54: run 55 (lock item `AD-05`) starts directly
+205    367 - DONE in run 55 (the first item of the order written after run 54): the three `distribution.*`
+206    951 - Fifty-fifth scheduled run (lock item `AD-05`, token log `AD-05aj-run-begin.out`, 21:31:40 to 
+207    568 - Next run order written in the ledger after run 55: run 56 (lock item `AD-05`) starts directly
+208    338 - DONE in run 56 (the first item of the order written after run 55): the last row-3 operation h
+209    882 - Fifty-sixth scheduled run (lock item `AD-05`, token log `AD-05ak-run-begin.out`, 22:00:16 to 
+210    544 - Next run order written in the ledger after run 56: run 57 (lock item `AD-05`) starts directly
+211    569 - DONE in run 57: the four approval paths of row 2 that needed a run have tests with a client r
+212    899 - Fifty-seventh scheduled run (lock item `AD-05`, token log `AD-05al-run-begin.out`, 22:21:02 t
+213    464 - Next run order written in the ledger after run 57: run 58 (lock item `AD-05`) opens with the 
+214    308 - DONE in run 58: the seventh eight-run review (runs 50 to 57) in archive part A with a decisio
+215    607 - Fifty-eighth scheduled run (lock item `AD-05`, token log `AD-05am-run-begin.out`, 22:58:03 to
+216    502 - Next run order written in the ledger after run 58: run 59 (lock item `AD-05`) starts directly
+217    378 - DONE in run 59: matrix row 4 on the registry-bound path (two lab-only tests in `tests/test_re
+218    661 - Fifty-ninth scheduled run (lock item `AD-05`, token log `AD-05an-run-begin.out`, 23:11:34 to 
+219    640 - Next run order written in the ledger after run 64: run 65 (lock item `AD-06`) opens with the 
+220    486 - Next run order written in the ledger after run 63: run 64 (lock item `AD-06`) continues SAA-0
+221    458 - Next run order written in the ledger after run 62: run 63 (lock item `AD-06`) starts SAA-09 S
+222    438 - Next run order written in the ledger after run 61: run 62 (lock item `AD-55`) re-runs the ful
+223    282 - Next run order written in the ledger after run 60: run 61 (lock item `AD-05`) closes M3 (eigh
+224    418 - Next run order written in the ledger after run 59: run 60 (lock item `AD-05`) starts directly
+225    147 - SUPERSEDED after run 17 (done): the order written after run 16 was «run 17 opens with the man
+226   1604 - Seventeenth scheduled run (lock item `AD-36`, 23:19 to 23:45 on 2026-12-11, one commit `2cd79
+227   2415 - Lessons from that run: (1) closing is now `$W/tmp/run_close.py` (`class Closing`), and the pe
+228    168 - SUPERSEDED after run 16, the order written after run 15 (done): measure the five frozen brief
+229    232 - SUPERSEDED after run 15, the order written after run 14 (done): add a cold variant of the ben
+230   1211 - SUPERSEDED after run 14 (kept for history), the order written after run 13: AD-48 (model non-
+231    961 - How a WF-03 model request is built (read from code on 2026-12-11): `app/c3_projection.materia
+232   1790 - Lessons from that run: (1) `auto_lab.py run-status` must not be called with `-X utf8` from a 
+233   1135 - Twelfth scheduled run (lock item `AD-46`, 20:26 to 20:51 on 2026-12-11): facts of a manifest 
+234    820 - Lessons from that run: (1) a test about ordering must not assume anything about random UUIDs:
+235   1209 - Eleventh scheduled run (lock item `AD-34`, 19:58 to 20:23 on 2026-12-11, docs only, no model 
+236   1008 - Lessons from that run: (1) two numbers in the subagent's inventory were wrong (register 19+24
+237    793 - Tenth scheduled run (lock item `AD-47`, 19:40 to 19:55 on 2026-12-11, fourteen minutes): `scr
+238    350 - 19:40 and 19:45 on 2026-12-11: `CronList` and the prompt-copy check still said `paused` / `en
+239   1164 - Lessons from that run: (1) shared closing helpers live in `..\tmp\run_docs_lib.py` (`replace_
+240    326 - Pushing `main` to GitHub: I asked on 2026-12-11; the owner's draft prompt the same day says l
+241    177 - My interpretation, told to the user so they can veto: the mandate covers running the pinned l
+242    185 - Earlier provenance evidence (plan v1 → brief → manifest → queue receipt → run, before any mod
+243      0 
+244    661 **Coverage of the 2026-12-10 read-through** (re-verify SHA before citing): read README, AGENTS,
+245      0 

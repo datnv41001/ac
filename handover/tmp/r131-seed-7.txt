@@ -1,0 +1,2 @@
+seed 7: 1 of 66 checks RED: mutation log: the RESULT line 6 of 6 with 3 of 3 controls, the tre
+RED seed 7: 1 of 66 checks went red

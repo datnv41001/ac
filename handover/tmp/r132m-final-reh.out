@@ -1,0 +1,29 @@
+noitem 9 exit 0 | item 9 exit 0
+counters [132, 130, 2, 45, 1, 1] | items 62 | DONE 26
+RESULT: spot check 70 ok, 0 red
+seed 1: exit 0 | RED seed 1: 2 of 70 checks went red
+seed 2: exit 0 | RED seed 2: 2 of 70 checks went red
+seed 3: exit 0 | RED seed 3: 1 of 70 checks went red
+seed 4: exit 0 | RED seed 4: 1 of 70 checks went red
+seed 5: exit 0 | RED seed 5: 1 of 70 checks went red
+seed 6: exit 0 | RED seed 6: 2 of 70 checks went red
+seed 7: exit 0 | RED seed 7: 1 of 70 checks went red
+seed 8: exit 0 | RED seed 8: 1 of 70 checks went red
+seed 9: exit 1 | AssertionError: the seed-9 fault is not plantable on this ledger
+seed 10: exit 0 | RED seed 10: 1 of 70 checks went red
+seed 11: exit 0 | RED seed 11: 1 of 70 checks went red
+seed 12: exit 0 | RED seed 12: 1 of 70 checks went red
+seed 13: exit 0 | RED seed 13: 2 of 70 checks went red
+=== evidence snapshot before the evidence tool: 4 files
+evidence of run 132: 31 files incl. summary-lines-132.txt and labels-132.txt; tools hashed: 76; evidence files hashed: 35; dry logs: 1; secret scan of this tool: 81 files read, 0 hits in files of this run, 0 old finding(s) listed for the owner
+second evidence run refused as designed (exit 1)
+SPOT REHEARSAL item-9 DONE
+post rehearsal 1 (none): exit 1 | INPUT MISSING IN THE SOURCE W: tmp/r132-release-title.txt
+post rehearsal 2 (old): exit 1 | INPUT MISSING IN THE SOURCE W: tmp/r132-release-title.txt
+post rehearsal 3 (new): exit 1 | INPUT MISSING IN THE SOURCE W: tmp/r132-release-title.txt
+red path dirty: exit 0 | RED OK: part C refused the dirty tree (exit 1), nothing written
+red path wronghead: exit 0 | RED OK: part C refused the wrong head (exit 1)
+red path marker: exit 0 | RED OK: part ITEM refused at the sha256 check (exit 1), no item commit
+red path mutresult: exit 0 | RED OK: the facts step refused the altered mutation log (exit 1), no dry run, no write
+red path protected: exit 0 | RED OK: the guard refused the protected-section change (exit 1) BEFORE the records commit; commits after cef150e: 1 (the item commit alone expected)
+now 20:37:56

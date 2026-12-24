@@ -1,0 +1,24 @@
+| Lượt | Hạng mục | Kết quả | Commit | T: rows 122 | rows with another cell count: 1
+   line 411: 4 separators | | 2026-12-15, 13:58 đến 15:15 | AD-60 | Lượt đo hai nhánh củ
+| Ngày | Việc quyết | Lý do | Phương án : rows 144 | rows with another cell count: 0
+| Bộ test | Kết quả |: rows 166 | rows with another cell count: 0
+##### (2) names for AD-59
+app/billing.py: exists True
+app/billing_models.py: exists True
+app/static/billing-desk.js: exists True
+app/static/billing-desk.css: exists True
+migrations/billing: exists True
+migrations/billing_contract.py: exists True
+tests/test_billing.py: exists True
+tests/browser_billing.py: exists True
+docs/PRODUCT_SPEC_V1.md: exists True
+docs/ADR-001-OWN-SaaS-CORE.md: exists True
+app/commercial.py: exists True
+tests/test_commercial.py: exists True
+migrations/billing: ['001_subscription.sql']
+PRODUCT_SPEC_V1.md line 85: | SAA-05 | Subscription & Billing | gói cước, entitlements, chu kỳ, invoice, thanh toán qua PSP hỗ trợ, công nợ, refund, trial/credit |
+##### (3) billing route
+app/static/app.js: []
+app/static/screens.js: []
+app/static/billing-desk.js: []
+tests/browser_billing.py: []

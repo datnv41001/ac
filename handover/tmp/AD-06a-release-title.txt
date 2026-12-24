@@ -1,0 +1,1 @@
+Lượt 63 (AD-06): mở module SAA-09 Support/Admin trong sandbox: phần dữ liệu và API có phép thử đạt trên SQLite và PostgreSQL lab; còn giao diện, phép thử cổng khởi động và tài liệu; lượt 64 tiếp AD-06

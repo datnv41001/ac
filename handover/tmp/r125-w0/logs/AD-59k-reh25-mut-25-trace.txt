@@ -1,0 +1,6 @@
+stayed green
+swapped: module app.billing_payments.write_refund
+HTTP errors raised: 6
+409: add_refund:513 <- _run_sync_endpoint:244 <- run:1124 <- _bootstrap_inner:1075 <- _bootstrap:1032
+409: record_refund:579 <- _run_sync_endpoint:244 <- run:1124 <- _bootstrap_inner:1075 <- _bootstrap:1032
+409: decide_refund:549 <- _run_sync_endpoint:244 <- run:1124 <- _bootstrap_inner:1075 <- _bootstrap:1032

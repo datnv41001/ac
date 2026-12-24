@@ -1,0 +1,6 @@
+{
+  "file": "app/c3_projection.py",
+  "after": "def unpack(s, id_):",
+  "old": "    snap = s.get(m.KnowledgeSnapshot, id_)",
+  "new": "    snap = s.db.get(m.KnowledgeSnapshot, id_)  # mutation: the manifest named in the body is read by primary key, outside the caller's scope"
+}

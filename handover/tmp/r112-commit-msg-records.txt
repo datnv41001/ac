@@ -1,0 +1,7 @@
+AD-60 run 112 records: MKT-14 line of the two status documents at its true level at e781faa, doccheck 28/28 names and 17 checks, mutation counts of parts two and three made exact
+
+Ledger 15 rows, archive +2, lessons +1. The item row, «Hạng mục đang làm», «Việc kế», «Kế tiếp», «Lượt trước», the checkpoint,
+the counters (112 locked, 110 with progress, 2 failed, 27 without the lock, 5 since review 13, 13 since ra 32 no. 3), the schedule row and its totals
+are updated. The mutation counts of parts two and three of AD-60 now follow the logs by mutated function: 4/6 at run 94 then 6/6 at run 95 for part two,
+4/4 of its own for part three (the run of run 95 held six: four of part three, two of part two run again). Next run: close AD-60 at L3 in lab
+(rerun every journey and the full PostgreSQL suite; the module document and the MKT-14 line change in that run).

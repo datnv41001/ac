@@ -1,0 +1,14 @@
+seeds read from r125_spotcheck.py: [1, 2, 3, 4, 5, 6]
+token scan exit 0 | files scanned 295794 | files holding the token 1 ['logs/AD-59k-run-begin.out'] || SCAN clean
+spot check exit 0 | RESULT: spot check 44 ok, 0 red
+
+seed 1: exit 0 | seed 1: 2 of 44 checks RED: counters [126, 123, 2, 45, 2, 26] (a run with progress since revie | facts file agrees with the ledger: counters, item com
+seed 2: exit 0 | seed 2: 1 of 44 checks RED: «Hạng mục đang làm»: AD-59 IN_PROGRESS, part three's tests and mut
+seed 3: exit 0 | seed 3: 1 of 44 checks RED: the not-made list of field 10 stands once in the ledger and never
+seed 4: exit 0 | seed 4: 1 of 44 checks RED: «Sàn test»: new floor head at 13eddc9 (1319/798/521/43), the demot
+seed 5: exit 0 | seed 5: 1 of 44 checks RED: fingerprint table: 223 on top with the full digest, run 124's row
+seed 6: exit 0 | seed 6: 1 of 44 checks RED: journal: the row of run 125 on top (6 cells), the erratum row unde
+labels exit 0 | DAY=2026-12-17 | STARTED=23:08 | AT=23:27 | RELEASE=23:27:29
+evidence exit 0 | evidence of run 125: 164 files incl. summary-lines-125.txt and labels-125.txt; tools hashed: 43; evidence files hashed: 699; dry logs: 1 (1 ran through, 0 stopped); hold 1169 s || skipped: []
+post-release steps done
+exit 0

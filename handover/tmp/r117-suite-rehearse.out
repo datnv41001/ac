@@ -1,0 +1,24 @@
+rehearsal start 01:02:24
+fingerprint                : e63a9293b3a9ee37e0d3e6366b0189f595dc537043acce795c29e74ac9c7a2e8
+RESULT: APPROVABLE
+recorded digests           : {'cpython-3.12.14': 14, 'cpython-3.12.16': 14}
+RESULT: APPROVABLE
+recorded e63a9293b3a9ee37e0d3e6366b0189f595dc537043acce795c29e74ac9c7a2e8 for cpython-3.12.16 with 14 adapter digests
+recorded digests           : {'cpython-3.12.14': 14, 'cpython-3.12.16': 14}
+RESULT: APPROVED
+RESULT: APPROVED
+ M app/billing.py
+ M app/static/billing-desk.css
+ M app/static/billing-desk.js
+ M app/static/index.html
+ M migrations/registry-runtime.lock.json
+ M tests/browser_billing.py
+ M tests/test_billing_invoicing.py
+ssssss.............sssssssssss [ 80%]
+ssss....................................ssssss.......................... [ 86%]
+................................s..s.s.ss.s.s.ss.s.s.s.s.ss..sssss.s.s.s [ 91%]
+sssssssss.ss.sssss.s.s.s.ssssssss.................................... [ 97%]
+.......s.s.ss..ss.s..s.s.s.s.s.s [100%]
+769 passed, 484 skipped, 43 subtests passed in 452.57s (0:07:32)
+pytest exit=0
+rehearsal end 01:10:29

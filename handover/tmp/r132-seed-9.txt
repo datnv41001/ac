@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r132_spotcheck.py", line 122, in <module>
+    assert planted, f"the seed-{SEED} fault is not plantable on this ledger"
+           ^^^^^^^
+AssertionError: the seed-9 fault is not plantable on this ledger

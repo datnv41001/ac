@@ -1,0 +1,3 @@
+line 216: 'and fp_rows[1].startswith(f"| {facts[\'fingerprint_count\'] - 1} | bản nháp của lối rút lại trước khi vào lab (`{facts[\'fingerprint_draft\']}`;") and head_arc[fi + 2] in prev_arc, [r[:70] for r in head_arc[fi - 2:fi + 3]])'
+   evaluates to '| 215 | bản nháp của lối rút lại trước khi vào lab (`df7b2b9ccd17`;'
+   row startswith it: True

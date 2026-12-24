@@ -1,0 +1,47 @@
+ok   | IMPLEMENTATION_STATUS.md L9: `AD-09` | item or module code of the ledger or the archive
+ok   | IMPLEMENTATION_STATUS.md L9: `AD-60` | item or module code of the ledger or the archive
+ok   | IMPLEMENTATION_STATUS.md L9: `AD-60` | item or module code of the ledger or the archive
+ok   | IMPLEMENTATION_STATUS.md L9: `drafted` | word of the influence code or its migrations
+ok   | IMPLEMENTATION_STATUS.md L9: `sent_outside` | word of the influence code or its migrations
+ok   | IMPLEMENTATION_STATUS.md L9: `signed` | word of the influence code or its migrations
+ok   | IMPLEMENTATION_STATUS.md L9: `#/influence` | route of the page in the journey test
+ok   | IMPLEMENTATION_STATUS.md L9: `link:INFLUENCE-OPERATIONS.md` | link target from docs/
+ok   | IMPLEMENTATION_STATUS.md L9: `link:../app/influence.py` | link target from docs/
+ok   | IMPLEMENTATION_STATUS.md L9: `link:../tests/test_influence.py` | link target from docs/
+ok   | IMPLEMENTATION_STATUS.md L9: `link:../tests/browser_influence.py` | link target from docs/
+ok   | IMPLEMENTATION_STATUS.md L9: `link:../app/influence_execution.py` | link target from docs/
+ok   | IMPLEMENTATION_STATUS.md L9: `link:../tests/test_influence_execution.py` | link target from docs/
+ok   | IMPLEMENTATION_STATUS.md L9: `link:../tests/browser_influence_execution.py` | link target from docs/
+ok   | IMPLEMENTATION_STATUS.md L100: `AD-60` | item or module code of the ledger or the archive
+ok   | IMPLEMENTATION_STATUS.md L100: `AD-09` | item or module code of the ledger or the archive
+ok   | IMPLEMENTATION_STATUS.md L100: `AD-60` | item or module code of the ledger or the archive
+ok   | PR9-TRACEABILITY.md L59: `AD-60` | item or module code of the ledger or the archive
+ok   | PR9-TRACEABILITY.md L59: `main` | branch of the repository
+ok   | PR9-TRACEABILITY.md L59: `AD-09` | item or module code of the ledger or the archive
+ok   | PR9-TRACEABILITY.md L59: `AD-60` | item or module code of the ledger or the archive
+ok   | PR9-TRACEABILITY.md L59: `link:../app/influence.py` | link target from docs/
+ok   | PR9-TRACEABILITY.md L59: `link:../tests/test_influence.py` | link target from docs/
+ok   | PR9-TRACEABILITY.md L59: `link:../tests/browser_influence.py` | link target from docs/
+ok   | PR9-TRACEABILITY.md L59: `link:../app/influence_execution.py` | link target from docs/
+ok   | PR9-TRACEABILITY.md L59: `link:../tests/test_influence_execution.py` | link target from docs/
+ok   | PR9-TRACEABILITY.md L59: `link:../tests/browser_influence_execution.py` | link target from docs/
+ok   | PR9-TRACEABILITY.md L59: `link:INFLUENCE-OPERATIONS.md` | link target from docs/
+NAMES: RESULT: names 28 of 28 names found
+ok   | 7 routes of the brief and 30 of the execution phase
+ok   | 14 tables with ROW LEVEL SECURITY, 35 policies, 23 triggers in the seven migrations
+ok   | 24 API test functions of the execution phase and 5 journeys
+ok   | lab counts per part 18, 26, 34, 42, 50, 54 are the last lines of the lab logs
+ok   | last mutation run of each part kills all: prospect 5/5, draft 6/6 (first run 4/6), agreement 4/4, task 5/5 (mutant 5 in the second run), outcome 4/4, withdrawal 8/8
+ok   | journeys: one loop over three sizes and two colour schemes in the shared helper, every journey calls its audit, 5 passed in the last run of 2026-12-15
+ok   | the sentences that listed the five parts as not done are gone from the MKT-14 lines of both documents
+ok   | IMPLEMENTATION_STATUS.md: the 9 new statements are each there once
+ok   | PR9-TRACEABILITY.md: the 4 new statements are each there once
+ok   | MKT-14 on lines 9 and 100 of IMPLEMENTATION_STATUS.md and on line 59 of PR9-TRACEABILITY.md, as before
+ok   | table rows keep their shape: 3 cells and 6 cells, no empty cell, the ID, the catalog status and the last cell unchanged
+ok   | AD-60 is IN_PROGRESS in the ledger (no closing run has happened)
+ok   | IMPLEMENTATION_STATUS.md: same number of lines as at 9e87ea2 (186), only lines [9, 100] differ
+ok   | PR9-TRACEABILITY.md: same number of lines as at 9e87ea2 (167), only lines [59] differ
+ok   | only the two status documents differ from 9e87ea2
+ok   | no test reads the content of the two documents (the work-order tool only names IMPLEMENTATION_STATUS.md as a source; its test does not copy it)
+ok   | the module document says the same: AD-60 not closed, the closing run reruns every journey and the full PostgreSQL suite
+RESULT: names 28 of 28 names found; statement checks 17 ok, 0 failed

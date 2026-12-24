@@ -1,0 +1,1 @@
+{"file": "app/support_flags_models.py", "after": "-", "old": "WHEN NEW.version <> OLD.version + 1", "new": "WHEN NEW.version < 0"}

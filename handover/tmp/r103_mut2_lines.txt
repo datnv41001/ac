@@ -1,0 +1,7 @@
+5: len=129 '    assert [(e["kind"], e["note"]) for e in history] == [("comment", "first"), ("comment", "second"), ("approved", "")], history\r'
+6: len=261 "E   AssertionError: [{'id': '00000000-0000-0000-0000-000000999998', 'actor_id': '99c5e15a-5dee-420c-b960-34e03c5f6dfc', 'kind': 'approved'...-0000-0000-000001000000', 'actor_id': '47ad3b7f-c06c-4a9a-8699-fe126c818ce1', 'kind': 'co"
+7: len=76 "E   assert [('approved',...nt', 'first')] == [('comment', ...pproved', '')]\r"
+9: len=64 "E     At index 0 diff: ('approved', '') != ('comment', 'first')\r"
+13: len=193 '  C:\\Users\\PC\\Documents\\Codex\\2026-11-23\\o\\work\\review-venv\\Lib\\site-packages\\_pytest\\config\\__init__.py:1507: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; anyio\r'
+18: len=112 'FAILED tests/test_review_lifecycle.py::test_history_keeps_the_order_of_events_that_share_one_clock_tick[sqlite]\r'
+19: len=40 '1 failed, 1 skipped, 1 warning in 3.49s\r'

@@ -1,0 +1,85 @@
+diff --git a/tests/check_c3_cutover.py b/tests/check_c3_cutover.py
+index 0d4555b..7945fdf 100644
+--- a/tests/check_c3_cutover.py
++++ b/tests/check_c3_cutover.py
+@@ -4,6 +4,7 @@ from contextlib import contextmanager
+ import io
+ import os
+ from pathlib import Path
++import re
+ import subprocess
+ import sys
+ import tarfile
+@@ -86,6 +87,28 @@ def unpack(pin, root):
+     return folder
+ 
+ 
++def bootable_on_today(folder):
++    """Let an unpacked revision boot against today's database.
++
++    Its schema guard knows only the versions of its time, so it refuses a newer schema before any of its own
++    code runs. Widen that one line in the unpacked copy: the predecessor's code then meets today's schema and
++    policies, which is what a cutover test is for. Nothing else of the predecessor is touched.
++    """
++    def guard_of(text):
++        line = re.search(r"^(?P<indent>[ \t]*)if versions (?P<test>.+?):[ \t]*(?P<note>#.*)?$", text, flags=re.M)
++        bounds = [int(bound) for bound in re.findall(r"set\(range\(2, (\d+)\)\)", line.group("test"))]
++        return line, bounds
++
++    guard = folder / "app" / "database.py"
++    text = guard.read_text(encoding="utf-8")
++    line, bounds = guard_of(text)
++    today = max(guard_of((ROOT / "app" / "database.py").read_text(encoding="utf-8"))[1])
++    widened = line.group("indent") + "if versions not in (" + ", ".join("set(range(2, %d))" % bound for bound in sorted(set(bounds) | {today})) + "):"
++    if line.group("note"):
++        widened += "  " + line.group("note")
++    guard.write_text(text[:line.start()] + widened + text[line.end():], encoding="utf-8")
++
++
+ @contextmanager
+ def running_api(old, env):
+     with subprocess.Popen([sys.executable, "-u", "-c", LIVE], cwd=old, env=env, text=True,
+diff --git a/tests/intake_previous_api.py b/tests/intake_previous_api.py
+index 3f54747..51e5824 100644
+--- a/tests/intake_previous_api.py
++++ b/tests/intake_previous_api.py
+@@ -7,7 +7,7 @@ import subprocess
+ import sys
+ from tempfile import TemporaryDirectory
+ 
+-from check_c3_cutover import unpack
++from check_c3_cutover import bootable_on_today, unpack
+ 
+ 
+ PIN = "eff86cda2f99dd10244dc8127451e941bb546a3c"
+@@ -36,7 +36,7 @@ with TestClient(app) as client:
+ @contextmanager
+ def previous_api(pin=PIN):
+     with TemporaryDirectory() as tmp:
+-        old = unpack(pin, Path(tmp))
++        old = bootable_on_today(unpack(pin, Path(tmp)))
+         paths = [s for s in os.getenv("PYTHONPATH", "").split(os.pathsep) if s and Path(s).resolve() != Path.cwd()]
+         env = {**os.environ, "PYTHONPATH": os.pathsep.join([str(old), *paths])}
+         with subprocess.Popen([sys.executable, "-u", "-c", CLIENT], env=env, cwd=old, text=True,
+diff --git a/tests/test_business_authority_paths.py b/tests/test_business_authority_paths.py
+index 7652753..a36edb0 100644
+--- a/tests/test_business_authority_paths.py
++++ b/tests/test_business_authority_paths.py
+@@ -11,7 +11,7 @@ from httpx import Response
+ from sqlalchemy import text
+ 
+ from agency_fixtures import account
+-from check_c3_cutover import unpack
++from check_c3_cutover import bootable_on_today, unpack
+ from check_sandbox_journal import host
+ from knowledge_fixtures import accepted
+ from test_campaign_appointments import service_campaign
+@@ -31,7 +31,7 @@ def test_compatible_business_writers_share_authority_and_revision(api, agency, t
+             "amc_runtime", False, False
+         )
+         assert conn.scalar(text("SELECT relrowsecurity FROM pg_class WHERE oid='public.knowledge_commands'::regclass"))
+-    source = unpack(PRE_DESK, tmp_path)
++    source = bootable_on_today(unpack(PRE_DESK, tmp_path))
+     with host(source, {**os.environ, "PYTHONPATH": str(source)}) as (_, rpc):
+         def previous_plan(path, *, headers, json):
+             result = rpc({"method": "POST", "url": path, "headers": headers, "json": json})

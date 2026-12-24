@@ -1,0 +1,74 @@
+LINE ONLY IN THE NEW PREVIEW (67 chars): r104: ledger lines 16, archive lines 25, lesson lines 1, problems 0
+'| Hạng mục đang làm | `A' [insert] was '' / now ' từ lượt 22:52 ngày 14/12/2026' | … lượt 18:37 ngày 14/12/2026; giao diện phần một (ứng viên) ở `152d649`
+'| Hạng mục đang làm | `A' [insert] was '' / now ' từ lượt 23:31 ngày 14/12/2026' | … diện phần một (ứng viên) ở `152d649`, phần hai (bản thảo) ở `1843293`
+'| 15. Stop, rollback, ha' [replace] was 'H' / now 'Dừng khi sắp quá hai giờ giữ khóa: commit phần xanh, ghi phần dở ở trường này, giữ IN_PROGRESS; h' | …| 15. Stop, rollback, handoff | 
+'| 15. Stop, rollback, ha' [delete] was 'revert` commit `6dac3ab` rồi `auto_runtime_lock.py ' / now '' | …| 15. Stop, rollback, handoff | Hoàn nguyên bằng `git 
+'| 15. Stop, rollback, ha' [insert] was '' / now 'out' | …yên bằng `git revert` commit `6dac3ab` rồi `auto_runtime_lock.py check
+'| 15. Stop, rollback, ha' [replace] was 'ò' / now 'hờ chủ dự á' | …bằng `git revert` commit `6dac3ab` rồi `auto_runtime_lock.py check`. C
+'| 15. Stop, rollback, ha' [replace] was 'nợ: đó' / now '(khô' | …g `git revert` commit `6dac3ab` rồi `auto_runtime_lock.py check`. Còn 
+'| 15. Stop, rollback, ha' [replace] was 'A' / now 'chặn phần sandbox): bản thảo và phép kiểm phạm vi bằng mô hình (ngân sách mô hình, X' | …vert` commit `6dac3ab` rồi `auto_runtime_lock.py check`. Còn nợ: đóng 
+'| 15. Stop, rollback, ha' [replace] was '54' / now '02); gửi thư liên hệ và thông cáo qua kênh thật; hợp đồng điện tử, chi trả, thù lao thật và chính sách giá; biểu mẫu đồng ý quyền hình ảnh theo thị trường; brief có gắn với đơn hàng, đợt giao bản giao hay lệnh chiến dịch không; ai duyệt' | …t` commit `6dac3ab` rồi `auto_runtime_lock.py check`. Còn nợ: đóng AD-
+'| 15. Stop, rollback, ha' [replace] was 'mứ' / now 'tenant không ' | …mmit `6dac3ab` rồi `auto_runtime_lock.py check`. Còn nợ: đóng AD-54 ở 
+'| 15. Stop, rollback, ha' [insert] was '' / now 'ó' | …t `6dac3ab` rồi `auto_runtime_lock.py check`. Còn nợ: đóng AD-54 ở mức
+'| 15. Stop, rollback, ha' [replace] was 'L3' / now 'người' | … `6dac3ab` rồi `auto_runtime_lock.py check`. Còn nợ: đóng AD-54 ở mức 
+'| 15. Stop, rollback, ha' [replace] was 'ở' / now 'liên hệ của khách. Bàn giao từ' | …dac3ab` rồi `auto_runtime_lock.py check`. Còn nợ: đóng AD-54 ở mức L3 
+'| 15. Stop, rollback, ha' [replace] was '1' / now 'mở 92: lượt 93 lấy khóa bằng mã `AD-6' | … rồi `auto_runtime_lock.py check`. Còn nợ: đóng AD-54 ở mức L3 ở lượt 
+'| 15. Stop, rollback, ha' [replace] was '4;' / now '` và viết mã phần một (nghiên cứu và' | …ồi `auto_runtime_lock.py check`. Còn nợ: đóng AD-54 ở mức L3 ở lượt 10
+'| 15. Stop, rollback, ha' [replace] was 'bả' / now 'chọ' | …ime_lock.py check`. Còn nợ: đóng AD-54 ở mức L3 ở lượt 104; danh sách 
+'| 15. Stop, rollback, ha' [replace] was 'd' / now '`infl' | …lock.py check`. Còn nợ: đóng AD-54 ở mức L3 ở lượt 104; danh sách bản 
+'| 15. Stop, rollback, ha' [replace] was 'yệ' / now 'ence_prospec' | …ck.py check`. Còn nợ: đóng AD-54 ở mức L3 ở lượt 104; danh sách bản du
+'| 15. Stop, rollback, ha' [insert] was '' / now 's` trên brief đã bàn giao: phép thử' | …py check`. Còn nợ: đóng AD-54 ở mức L3 ở lượt 104; danh sách bản duyệt
+'| 15. Stop, rollback, ha' [replace] was 'ũ' / now 'háy trước, migration `002_execution.sql` với `influence_versions` mức 2, API, kiểm kê, bề rộ' | … check`. Còn nợ: đóng AD-54 ở mức L3 ở lượt 104; danh sách bản duyệt c
+'| 15. Stop, rollback, ha' [replace] was 'sắp' / now 'cột, đột biến)' | …ck`. Còn nợ: đóng AD-54 ở mức L3 ở lượt 104; danh sách bản duyệt cũng 
+'| 15. Stop, rollback, ha' [insert] was '' / now 'sáu quyết định ở lưu trữ phần B. Bàn giao từ lượt 93: mã phần một ở ' | …nợ: đóng AD-54 ở mức L3 ở lượt 104; danh sách bản duyệt cũng sắp theo 
+'| 15. Stop, rollback, ha' [insert] was '' / now '7f27941` (`influen' | …ợ: đóng AD-54 ở mức L3 ở lượt 104; danh sách bản duyệt cũng sắp theo `
+'| 15. Stop, rollback, ha' [insert] was '' / now 'e_ve' | …: đóng AD-54 ở mức L3 ở lượt 104; danh sách bản duyệt cũng sắp theo `c
+'| 15. Stop, rollback, ha' [replace] was 'e' / now 'sions=[1, 2]`); lượt 94 lấy khó' | … đóng AD-54 ở mức L3 ở lượt 104; danh sách bản duyệt cũng sắp theo `cr
+'| 15. Stop, rollback, ha' [insert] was '' / now ' bằng mã `AD-60` viết mã phần hai (bản thảo và kiểm «giữ đúng phạm vi»: `003_drafts.sql` mức 3, phép thử cháy trước, API, SQLi' | …óng AD-54 ở mức L3 ở lượt 104; danh sách bản duyệt cũng sắp theo `crea
+'| 15. Stop, rollback, ha' [replace] was 'd_' / now '/l' | …g AD-54 ở mức L3 ở lượt 104; danh sách bản duyệt cũng sắp theo `create
+'| 15. Stop, rollback, ha' [insert] was '' / now 'b, độ' | …D-54 ở mức L3 ở lượt 104; danh sách bản duyệt cũng sắp theo `created_a
+'| 15. Stop, rollback, ha' [replace] was '`' / now ' biến),' | …-54 ở mức L3 ở lượt 104; danh sách bản duyệt cũng sắp theo `created_at
+'| 15. Stop, rollback, ha' [insert] was '' / now 'các phần ba đến năm, giao diện ' | …mức L3 ở lượt 104; danh sách bản duyệt cũng sắp theo `created_at` rồi 
+'| 15. Stop, rollback, ha' [insert] was '' / now '#/' | …ức L3 ở lượt 104; danh sách bản duyệt cũng sắp theo `created_at` rồi `
+'| 15. Stop, rollback, ha' [insert] was '' / now 'nfluence`, tài liệu `docs/INFLUENCE-OPERATIONS.m' | …c L3 ở lượt 104; danh sách bản duyệt cũng sắp theo `created_at` rồi `i
+'| 15. Stop, rollback, ha' [insert] was '' / now 'và đóng `AD-60` ở mức L3 trong lab. Bàn giao từ lượt 94: mã phần hai ở `08940d2` ' | …3 ở lượt 104; danh sách bản duyệt cũng sắp theo `created_at` rồi `id` 
+'| 15. Stop, rollback, ha' [insert] was '' / now '`influence_versions=[1, 2, 3]`); lượt 95 lấy ' | … ở lượt 104; danh sách bản duyệt cũng sắp theo `created_at` rồi `id` (
+'| 15. Stop, rollback, ha' [replace] was 'ô' / now 'óa bằng mã `AD-60` viết mã phần ba (hồ sơ quyền, hợp đồng, giá và thù lao: `influence_agreements`, `004_agreements.sql` mức 4, phép thử cháy trước, API, SQLite/lab, đột biến), rồi các phần bốn và năm, giao diện `#/influence`, tài liệu `docs/INFLUENCE-OPERATIONS.md` và đóng `AD-60` ở mức L3 trong lab. Bàn giao từ lượt 95: mã phần ba ở `2d4fb97` (`influence_versions=[1, 2, 3, 4]`); lượt 96 lấy khóa bằng mã `AD-60` viết mã phần bốn (hậu cần sự kiện: `influence_event_tasks`, migration mức 5, phép thử cháy trước, API, SQLite/lab, đột biến), rồi phần năm, giao diện `#/influence`, tài liệu `docs/INFLUENCE-OPERATIONS.md` và đóng `AD-60` ở mức L3 trong lab. Bàn giao từ lượt 96: mã phần bốn ở `ecc2f15` (`influence_versions=[1, 2, 3, 4, 5]`); lượt 97 lấy khóa bằng mã `AD-60` viết mã phần năm (đo lường kết quả: `influence_outcomes`, migration mức 6, phép thử cháy trước, API, SQLite/lab, đột biến), rồi giao diện `#/influence`, tài liệu `docs/INFLUENCE-OPERATIONS.md` và đóng `AD-60` ở mức L3 trong lab. Bàn giao từ lượt 97: mã phần năm ở `26253da` (`influence_versions=[1, 2, 3, 4, 5, 6]`); lượt 98 lấy khóa bằng mã `AD-60`, mở bằng review 8 lần thứ 12 và lần rà 32 lần thứ ba (ngày đã sửa ở dòng «Lịch»), rồi trang `#/influence` của cả năm phần, tài liệu `docs/INFLUENCE-OPERATIONS.md` và đóng `AD-60` ở mức L3 trong lab. Câu hỏi thiết kế còn nợ: chưa có đườ' | … lượt 104; danh sách bản duyệt cũng sắp theo `created_at` rồi `id` (kh
+'| 15. Stop, rollback, ha' [replace] was 'ở' / now 'một số khai' | …4; danh sách bản duyệt cũng sắp theo `created_at` rồi `id` (không sửa 
+'| 15. Stop, rollback, ha' [replace] was 'ây);' / now 'ã' | …danh sách bản duyệt cũng sắp theo `created_at` rồi `id` (không sửa ở đ
+'| 15. Stop, rollback, ha' [replace] was 'p' / now 'g' | …sách bản duyệt cũng sắp theo `created_at` rồi `id` (không sửa ở đây); 
+'| 15. Stop, rollback, ha' [delete] was 'ếu' / now '' | …h bản duyệt cũng sắp theo `created_at` rồi `id` (không sửa ở đây); phi
+'| 15. Stop, rollback, ha' [replace] was 'của ' / now 'n' | …ản duyệt cũng sắp theo `created_at` rồi `id` (không sửa ở đây); phiếu 
+'| 15. Stop, rollback, ha' [replace] was 'ạ' / now 'ư' | …yệt cũng sắp theo `created_at` rồi `id` (không sửa ở đây); phiếu của h
+'| 15. Stop, rollback, ha' [delete] was 'mụ' / now '' | …cũng sắp theo `created_at` rồi `id` (không sửa ở đây); phiếu của hạng 
+'| 15. Stop, rollback, ha' [insert] was '' / now 'hưa' | …g sắp theo `created_at` rồi `id` (không sửa ở đây); phiếu của hạng mục
+'| 15. Stop, rollback, ha' [replace] was 'này v' / now 'đố' | … sắp theo `created_at` rồi `id` (không sửa ở đây); phiếu của hạng mục 
+'| 15. Stop, rollback, ha' [delete] was 'ết' / now '' | …heo `created_at` rồi `id` (không sửa ở đây); phiếu của hạng mục này vi
+'| 15. Stop, rollback, ha' [delete] was 'au c' / now '' | …`created_at` rồi `id` (không sửa ở đây); phiếu của hạng mục này viết s
+'| 15. Stop, rollback, ha' [replace] was 'mmi' / now 'á' | …ted_at` rồi `id` (không sửa ở đây); phiếu của hạng mục này viết sau co
+'| 15. Stop, rollback, ha' [delete] was ' mã (xem dòng mở phiếu)' / now '' | …at` rồi `id` (không sửa ở đây); phiếu của hạng mục này viết sau commit
+'| 15. Stop, rollback, ha' [insert] was '' / now ' lượt 101 lấy khóa bằng mã' | … mục này viết sau commit mã (xem dòng mở phiếu). Bàn giao từ lượt 104:
+'| 15. Stop, rollback, ha' [insert] was '' / now ' và dựng giao diện phần hai (bản thảo) của trang `#/influence` theo bảng màn hình ↔ route ↔ vai ở lưu trữ phần B (quyết định của lượt 100), rồi giao diện phần ba đến năm, mỗi lượt một phần nếu gọn; sau đó tài liệu `docs/INFLUENCE-OPERATIONS.md` và' | … viết sau commit mã (xem dòng mở phiếu). Bàn giao từ lượt 104: `AD-54`
+'| 15. Stop, rollback, ha' [insert] was '' / now '.' | … dòng mở phiếu). Bàn giao từ lượt 104: `AD-54` đóng ở mức L3 trong lab
+'| 15. Stop, rollback, ha' [replace] was '(p' / now 'Câu hỏi t' | …dòng mở phiếu). Bàn giao từ lượt 104: `AD-54` đóng ở mức L3 trong lab 
+'| 15. Stop, rollback, ha' [replace] was 'u,' / now 't' | …mở phiếu). Bàn giao từ lượt 104: `AD-54` đóng ở mức L3 trong lab (phiế
+'| 15. Stop, rollback, ha' [insert] was '' / now ' còn nợ giữ nguyên: chưa có đường sửa mộ' | …iếu). Bàn giao từ lượt 104: `AD-54` đóng ở mức L3 trong lab (phiếu, kế
+'| 15. Stop, rollback, ha' [replace] was 'quả' / now 'số khai đã ghi nhưng chưa đối soát. Bàn giao từ lượt 101: lượt 102 lấy khóa bằng mã `AD-60`' | …u). Bàn giao từ lượt 104: `AD-54` đóng ở mức L3 trong lab (phiếu, kết 
+'| 15. Stop, rollback, ha' [replace] was 't' / now 'dựng giao diện p' | … giao từ lượt 104: `AD-54` đóng ở mức L3 trong lab (phiếu, kết quả và 
+'| 15. Stop, rollback, ha' [replace] was 'ác' / now 'ần ba (' | …iao từ lượt 104: `AD-54` đóng ở mức L3 trong lab (phiếu, kết quả và th
+'| 15. Stop, rollback, ha' [insert] was '' / now 'ồ sơ' | … từ lượt 104: `AD-54` đóng ở mức L3 trong lab (phiếu, kết quả và thách
+'| 15. Stop, rollback, ha' [replace] was 'ứ' / now 'ỏa thuận) ' | … lượt 104: `AD-54` đóng ở mức L3 trong lab (phiếu, kết quả và thách th
+'| 15. Stop, rollback, ha' [insert] was '' / now 'ủa' | …ượt 104: `AD-54` đóng ở mức L3 trong lab (phiếu, kết quả và thách thức
+'| 15. Stop, rollback, ha' [replace] was 'p' / now 'trang `#/influence` t' | …ợt 104: `AD-54` đóng ở mức L3 trong lab (phiếu, kết quả và thách thức 
+'| 15. Stop, rollback, ha' [insert] was '' / now 'eo b' | … 104: `AD-54` đóng ở mức L3 trong lab (phiếu, kết quả và thách thức ph
+'| 15. Stop, rollback, ha' [insert] was '' / now 'g' | …04: `AD-54` đóng ở mức L3 trong lab (phiếu, kết quả và thách thức phản
+'| 15. Stop, rollback, ha' [replace] was 'b' / now 'màn hình ↔ route ↔ va' | …4: `AD-54` đóng ở mức L3 trong lab (phiếu, kết quả và thách thức phản 
+'| 15. Stop, rollback, ha' [delete] was 'ện' / now '' | … `AD-54` đóng ở mức L3 trong lab (phiếu, kết quả và thách thức phản bi
+'| 15. Stop, rollback, ha' [insert] was '' / now 'B (quyết định của lượt 100), thêm hành trình vào `tests/browser_influence_execution.py` bằng hàm `tools` của tệp ấy, rồi giao diện phần bốn, năm; sau đó tài liệu `docs/INFLU' | …c L3 trong lab (phiếu, kết quả và thách thức phản biện ở lưu trữ phần 
+'| 15. Stop, rollback, ha' [insert] was '' / now 'NCE-OPERATIONS.md` và đóng ở mức L3 trong lab. Câu hỏi thiết kế còn nợ giữ nguyên: chưa có đường sửa một số khai đã ghi nhưng chưa đối soát; ngày giờ, địa chỉ và số điện thoại trong thư vẫn bị luật kiểm đếm là số liệu (trang nêu đúng chuỗi tìm thấy' | … L3 trong lab (phiếu, kết quả và thách thức phản biện ở lưu trữ phần E
+'| 15. Stop, rollback, ha' [insert] was '' / now '. Bàn giao từ lượt 102: lượt 103 lấy khóa bằng mã `AD-54` để sửa gốc rủi ro đồng hồ thô của lịch sử duyệt (phép thử `tests/test_review_lifecycle.py::test_exact_version_and_independent_rights[sqlite]` đỏ ở lượt 102: hai sự kiện cùng dấu thời gian quay lại đảo thứ tự' | …L3 trong lab (phiếu, kết quả và thách thức phản biện ở lưu trữ phần E)
+'| 15. Stop, rollback, ha' [insert] was '' / now ' viết phép thử hồi quy tất định, sửa gốc, commit, chạy lại cả bộ mặc định, ghi cả hai lần), rồi' | …3 trong lab (phiếu, kết quả và thách thức phản biện ở lưu trữ phần E);
+'| 15. Stop, rollback, ha' [insert] was '' / now '(việc của sự kiện) ' | …phần E); lượt 105 lấy khóa bằng mã `AD-60` và dựng giao diện phần bốn 
+'| 15. Stop, rollback, ha' [insert] was '' / now ' theo bảng màn hình ↔ route ↔ vai ở lưu trữ phần B (quyết định của lượt 100), thêm hành trình vào `tests/browser_influence_execution.py` bằng hàm `tools` của tệp ấy (hằng số mới không trùng tên hằng số sẵn có), rồi giao diện phần năm; sau đó tài liệu `docs/INFLUENCE-OPERATIONS.md` và đóng ở mức L3 trong lab. Câu hỏi thiết kế còn nợ giữ nguyên: chưa có đường sửa một số khai đã ghi nhưng chưa đối soát; ngày giờ, địa chỉ và số điện thoại trong thư vẫn bị luật kiểm đếm là số liệu' | …hóa bằng mã `AD-60` và dựng giao diện phần bốn của trang `#/influence`
+lines only in the old preview: 1
+  OLD-ONLY: r104: ledger lines 15, archive lines 25, lesson lines 1, problems 0

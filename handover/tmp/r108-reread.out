@@ -1,0 +1,73 @@
+== lines of the reading file that differ (number, tag, first 150 characters)
+[replace] old 2-2 -> new 2-2
+   old: [insert] before: «(đo lường) ở `0a26104` từ lượt 05:56 ngày 15/12/2026;» | OLD: «» | NEW: «tài liệu module `docs/INFLUENCE-OPERATIONS.md` ở `6af8fca` 
+   new: [insert] before: «(đo lường) ở `0a26104` từ lượt 05:56 ngày 15/12/2026;» | OLD: «» | NEW: «tài liệu module `docs/INFLUENCE-OPERATIONS.md` ở `6af8fca` 
+[replace] old 18-21 -> new 18-21
+   old: ##### CHANGED ROW | Lượt trước | Lượt định kỳ 2026-12-15, 07:03  (734 -> 973 chars; 11 word spans; OLD first)
+   old: [replace] before: «| Lượt trước | Lượt định kỳ 2026-12-15,» | OLD: «06:02» | NEW: «07:03» | after: «đến 07:24: `AD-60` (IN_PROGRESS), không gọi mô hìn
+   old: [replace] before: «Lượt trước | Lượt định kỳ 2026-12-15, 07:03 đến» | OLD: «06:26:» | NEW: «07:24:» | after: «`AD-60` (IN_PROGRESS), không gọi mô hình
+   old: [replace] before: «07:03 đến 07:24: `AD-60` (IN_PROGRESS), không gọi mô hình.» | OLD: «Review quản trị lần thứ 13 viết» | NEW: «Tài liệu module `docs/
+   new: ##### CHANGED ROW | Lượt trước | Lượt định kỳ 2026-12-15, 07:03  (734 -> 1027 chars; 11 word spans; OLD first)
+   new: [replace] before: «| Lượt trước | Lượt định kỳ 2026-12-15,» | OLD: «06:02» | NEW: «07:03» | after: «đến 07:27: `AD-60` (IN_PROGRESS), không gọi mô hìn
+   new: [replace] before: «Lượt trước | Lượt định kỳ 2026-12-15, 07:03 đến» | OLD: «06:26:» | NEW: «07:27:» | after: «`AD-60` (IN_PROGRESS), không gọi mô hình
+   new: [replace] before: «07:03 đến 07:27: `AD-60` (IN_PROGRESS), không gọi mô hình.» | OLD: «Review quản trị lần thứ 13 viết» | NEW: «Tài liệu module `docs/
+[replace] old 28-28 -> new 28-28
+   old: [replace] before: «dòng bọc), tác tử trả lời khi khóa mới» | OLD: «7 phút.» | NEW: «5 phút; ba nhận xét của bản đọc kiểm bằng lệnh: một đúng («Lịch»: 
+   new: [replace] before: «dòng bọc), tác tử trả lời khi khóa mới» | OLD: «7 phút.» | NEW: «5 phút; ba nhận xét của bản đọc kiểm bằng lệnh: một đúng («Lịch»: 
+[delete] old 41-43 -> new 41-40
+   old: ##### CHANGED ROW | Fingerprint runtime | Đang `APPROVED`; finge (5823 -> 5837 chars; 2 word spans; OLD first)
+   old: [replace] before: «runtime | Đang `APPROVED`; fingerprint mới nhất `259476d9cfb0` ghi» | OLD: «ở lượt» | NEW: «lúc» | after: «03:10 ngày 15/12/2026 (t
+   old: [insert] before: «fingerprint mới nhất `259476d9cfb0` ghi lúc 03:10 ngày 15/12/2026» | OLD: «» | NEW: «(trong lượt 103)» | after: «sau khi sửa gốc thứ
+[replace] old 56-59 -> new 53-56
+   old: ##### CHANGED SPANS of the checkpoint row (11450 -> 11295 chars; 45 characters of context on each side)
+   old: [replace] …**Checkpoint cho lượt kế (ghi lúc 0»7«:24 ngày 15/12/2026).** Việc ưu tiên: lượt 10…
+   old: [replace] …**Checkpoint cho lượt kế (ghi lúc 07:2»4« ngày 15/12/2026).** Việc ưu tiên: lượt 109 l…
+   old: [replace] …:24 ngày 15/12/2026).** Việc ưu tiên: lượt 10»9« lấy khóa bằng mã `AD-60` (đang IN_PROGRESS; …
+   new: ##### CHANGED SPANS of the checkpoint row (11450 -> 11581 chars; 45 characters of context on each side)
+   new: [replace] …**Checkpoint cho lượt kế (ghi lúc 0»7«:27 ngày 15/12/2026).** Việc ưu tiên: lượt 10…
+   new: [replace] …**Checkpoint cho lượt kế (ghi lúc 07:2»7« ngày 15/12/2026).** Việc ưu tiên: lượt 109 l…
+   new: [replace] …:27 ngày 15/12/2026).** Việc ưu tiên: lượt 10»9« lấy khóa bằng mã `AD-60` (đang IN_PROGRESS; …
+[insert] old 77-76 -> new 74-74
+   new: [insert] … đẩy lên GitHub cho tới khi chủ dự án yêu cầu»; dòng thứ hai của bảng blocker ở mục 11 có 4 ô cho 5 cột (không rõ ô nào thiếu; bản đọc trọn 
+[replace] old 89-89 -> new 87-87
+   old: [insert] before: «panel thực thi, năm hành trình Chromium 5 đạt);» | OLD: «» | NEW: «tài liệu module `docs/INFLUENCE-OPERATIONS.md` ở `6af8fca` (lượt 
+   new: [insert] before: «panel thực thi, năm hành trình Chromium 5 đạt);» | OLD: «» | NEW: «tài liệu module `docs/INFLUENCE-OPERATIONS.md` ở `6af8fca` (lượt 
+[replace] old 92-92 -> new 90-90
+   old: | 10. Acceptance criteria | Phần một: chuỗi đóng trên SQLite và PostgreSQL lab (brief đã bàn giao → thêm ứng viên → danh sách chọn → khách duyệt một, 
+   new: | 10. Acceptance criteria | Phần một: chuỗi đóng trên SQLite và PostgreSQL lab (brief đã bàn giao → thêm ứng viên → danh sách chọn → khách duyệt một, 
+[replace] old 99-99 -> new 97-97
+   old: ##### CHANGED ROW | Kế tiếp | Sau M3, chốt lúc 01:00 ngày 13/12/ (12039 -> 12322 chars; one span; 50 characters before and after)
+   new: ##### CHANGED ROW | Kế tiếp | Sau M3, chốt lúc 01:00 ngày 13/12/ (12039 -> 12254 chars; one span; 50 characters before and after)
+[replace] old 101-101 -> new 99-99
+   old: NEW SPAN: ; Lượt 108 (07:24): tài liệu module `docs/INFLUENCE-OPERATIONS.md` của `AD-09` và `AD-60` (`6af8fca`; 228/228 tên đối chiếu với mã bằng scri
+   new: NEW SPAN: ; Lượt 108 (07:27): tài liệu module `docs/INFLUENCE-OPERATIONS.md` của `AD-09` và `AD-60` (`6af8fca`; 228/228 tên đối chiếu với mã bằng scri
+[replace] old 105-106 -> new 103-104
+   old: | 2026-12-15, 07:03 đến 07:24 | AD-60 | Tài liệu module `docs/INFLUENCE-OPERATIONS.md` cho `AD-09` và `AD-60` (`6af8fca`, 104 dòng, 5 mục của `docs/PR
+   old: | Tài liệu module `docs/INFLUENCE-OPERATIONS.md`, cây `6af8fca`, lượt 07:24 ngày 15/12/2026; kiểm bằng `$W/tmp/r108_doccheck.py` | 104 dòng, 5 mục; 22
+   new: | 2026-12-15, 07:03 đến 07:27 | AD-60 | Tài liệu module `docs/INFLUENCE-OPERATIONS.md` cho `AD-09` và `AD-60` (`6af8fca`, 104 dòng, 5 mục của `docs/PR
+   new: | Tài liệu module `docs/INFLUENCE-OPERATIONS.md`, cây `6af8fca`, lượt 07:27 ngày 15/12/2026; kiểm bằng `$W/tmp/r108_doccheck.py` | 104 dòng, 5 mục; 22
+[replace] old 108-108 -> new 106-106
+   old: 156. Khi viết tài liệu module, lấy mọi tên từ mã bằng script rồi đối chiếu lại từng tên và từng con số trước khi commit: lượt 108 bắt hai lỗi của bản 
+   new: 156. Khi viết tài liệu module, lấy mọi tên từ mã bằng script rồi đối chiếu lại từng tên và từng con số trước khi commit: lượt 108 bắt hai lỗi của bản 
+== whole rows of the preview
+--- | Fingerprint runtime | not among the changed rows
+--- | Lượt trước | (1027 chars)
+| Lượt trước | Lượt định kỳ 2026-12-15, 07:03 đến 07:27: `AD-60` (IN_PROGRESS), không gọi mô hình. Tài liệu module `docs/INFLUENCE-OPERATIONS.md` cho `AD-09` và `AD-60` ở `6af8fca` (104 dòng, 5 mục của `docs/PR16-ONBOARDING.md`): mức ghi đúng (`AD-09` đóng ở mức L3 trong lab, `AD-60` chưa đóng), ranh giới còn mở và câu hỏi chờ chủ dự án. Mọi tên đối chiếu với mã bằng script trước khi commit (228/228 tên, 17 khẳng định đạt); hai lỗi của bản nháp bị bắt. Sửa lỗi ghi sổ của lượt 107 ở dòng «Lịch» (105 thành 106). Không đổi mã, không chạy test (cây mã bằng cây của sàn `0a26104`). Sổ đọc trọn bởi một tác tử chỉ đọc (509 dòng bọc), tác tử trả lời khi khóa mới 5 phút; ba nhận xét của bản đọc kiểm bằng lệnh: một đúng («Lịch»: đã sửa), một không giữ (giờ ghi fingerprint đúng là giờ sửa của tệp registry, trong lượt 103; cách ghi «ghi ở lượt» dễ đọc lẫn, ghi ở checkpoint), một ghi lại chưa sửa (một dòng của bảng blocker ở mục 11 thiếu một ô). Ứng dụng báo lịch `enabled` 1, `active` ở đầu lượt, lượt thứ hai mươi liên tiếp |
+--- | Lịch | (819 chars)
+| Lịch | Lời gọi vẫn trùng khít với bản sao (lần kiểm gần nhất 15/12/2026 lúc 07:02). Ứng dụng báo `enabled` 1, trạng thái `active` ở đầu lượt 107 và lượt 108 (lượt 108 mở lúc 07:03, 36 phút sau khi lượt 107 nhả khóa lúc 06:26:49), lượt thứ hai mươi liên tiếp báo hoạt động trở lại. Một trăm tám lượt định kỳ có khóa tính đến lượt này; trong đó một trăm sáu lượt có tiến triển và hai lượt có khóa mà không ra kết quả kiểm chứng (lượt 13:13 ngày 13/12/2026 và lượt 18:51 ngày 14/12/2026); hai mươi bảy lượt không có khóa; review 8 gần nhất ở đầu lượt 06:26 ngày 15/12/2026 (lần thứ 13), lần thứ 14 mở ở đầu lượt 115 (mỗi lượt thất bại hoặc không có khóa dời thêm một lượt); lần rà 32 gần nhất ở đầu lượt 22:04 ngày 14/12/2026 (lần thứ ba), lần kế ở đầu lượt 131 (mỗi lượt thất bại hoặc không có khóa dời thêm một lượt) |
+--- checkpoint from «Còn ghi để chủ dự án hoặ» (11581 chars; marker at 5347, count 1; 430 characters)
+Còn ghi để chủ dự án hoặc lần rà 32 sau quyết, chưa sửa: AD-52 ghi `OPEN` trong khi cả hạng mục chờ chủ dự án quyết; AD-29 đòi «Xác minh ở GitHub main trước» trong khi chưa đẩy lên GitHub cho tới khi chủ dự án yêu cầu; dòng thứ hai của bảng blocker ở mục 11 có 4 ô cho 5 cột (không rõ ô nào thiếu; bản đọc trọn sổ của lượt 108); cách ghi «ghi ở lượt» kèm giờ nghĩa là giờ ghi trong lượt, không phải nhãn của một lượt (bản đọc trọn
+--- checkpoint from «Lịch: ứng dụng báo» (11581 chars; marker at 11393, count 1; 430 characters)
+Lịch: ứng dụng báo `enabled` 1, `active` ở đầu lượt 107 và lượt 108 (sau chuỗi 15 lượt 74..88 báo tạm dừng); tiếp tục kiểm bằng `automation_check.py` ở đầu lượt 109, không tự tạo lịch mới.
+--- tail of | 10. Acceptance crite (6621 chars; last 900 characters)
+n số, nguồn số liệu và ngày của nguồn; tổng «đã đối soát» và «đã khai» do máy chủ tính lúc đọc; chọn tệp biên lai thì trang điền mã SHA-256 của tệp rồi đối soát một lần theo phiên bản đã đọc; đối soát từ trang còn giữ phiên bản cũ bị từ chối rồi kết quả được đọc lại; người liên hệ của khách chỉ đọc. Chưa làm: mã của lối rút lại một kết quả đã khai và nút «Rút lại» của trang, tài liệu module và đóng L3. Tiến độ lượt 07:27 ngày 15/12/2026 (`6af8fca`): tài liệu module `docs/INFLUENCE-OPERATIONS.md` cho `AD-09` và `AD-60` theo 5 mục của `docs/PR16-ONBOARDING.md` (hành trình và trạng thái; lưu trữ và nâng cấp; API, giao diện và ma trận quyền; mô hình đe dọa và ranh giới vận hành; nghiệm thu và bằng chứng), nêu đúng mức: `AD-09` đóng ở mức L3 trong lab, `AD-60` chưa đóng. Chưa làm: mã của lối rút lại một kết quả đã khai và nút «Rút lại» của trang, dòng MKT-14 ở hai tệp trạng thái và đóng L3. |
+--- tail of | AD-60 | (2409 chars; last 520 characters)
+ba hành trình Chromium 3 đạt), phần bốn ở `e7c2ee0` (lượt 04:54 ngày 15/12/2026: khối việc của sự kiện trong panel thực thi, bốn hành trình Chromium 4 đạt), phần năm ở `0a26104` (lượt 05:56 ngày 15/12/2026: khối đo lường kết quả trong panel thực thi, năm hành trình Chromium 5 đạt); tài liệu module `docs/INFLUENCE-OPERATIONS.md` ở `6af8fca` (lượt 07:27 ngày 15/12/2026: 228/228 tên đối chiếu với mã bằng script, ghi cho cả `AD-09` và `AD-60`); còn mã lối rút lại và nút «Rút lại», dòng MKT-14 và đóng L3 | IN_PROGRESS |
+--- tail of | Kế tiếp | (12254 chars; last 520 characters)
+phần năm (đo lường) của AD-60 (`0a26104`): hành trình đỏ trên trang cũ rồi năm hành trình 5 đạt, hành trình brief 1 đạt, bộ mặc định 1234 thu thập (759 đạt, 475 bỏ qua), sàn không đổi số; Lượt 107 (06:26): review quản trị lần thứ 13 (tám lượt 99 đến 106 giữ khóa 352 phút), không đổi mã, không chạy test; Lượt 108 (07:27): tài liệu module `docs/INFLUENCE-OPERATIONS.md` của `AD-09` và `AD-60` (`6af8fca`; 228/228 tên đối chiếu với mã bằng script), sửa «Lịch» của lượt 107 (105 thành 106), không đổi mã, không chạy test |
+--- whole: | 2026-12-15, 07:03 đến (2323 chars)
+| 2026-12-15, 07:03 đến 07:27 | AD-60 | Tài liệu module `docs/INFLUENCE-OPERATIONS.md` cho `AD-09` và `AD-60` (`6af8fca`, 104 dòng, 5 mục của `docs/PR16-ONBOARDING.md`): hành trình và trạng thái của brief, ứng viên, bản thảo, dòng thỏa thuận, việc của sự kiện và kết quả đo; dòng migration, quyền của vai ứng dụng, 35 chính sách dòng và 23 trigger; 7 route của brief và 29 route của pha thực thi với ma trận quyền; mô hình đe dọa, ranh giới còn mở và câu hỏi chờ chủ dự án; bằng chứng (26 hàm phép thử API, 6 hành trình Chromium). Mức ghi đúng: `AD-09` đóng ở mức L3 trong lab, `AD-60` chưa đóng (lượt đóng chạy lại toàn bộ hành trình và bộ PostgreSQL đầy đủ). Mọi tên lấy từ mã bằng script rồi đối chiếu lại trước khi commit: 228/228 tên, 17 khẳng định kiểm bằng lệnh đạt; hai lỗi của bản nháp bị bắt (đường dẫn phần thực thi được khai báo tương đối với tiền tố và mở bằng đoạn tham số của brief; khoảng thời gian các bước phải lấy của đúng lần chạy được trích). Sửa lỗi ghi sổ của lượt 107 ở dòng «Lịch» (105 thành 106: spot check của lượt đó đã báo). Không đổi mã, không chạy test, không gọi mô hình; bộ mặc định không chạy lại (cây mã bằng cây của sàn `0a26104`). Sổ đọc trọn bởi một tác tử chỉ đọc (509 dòng bọc), tác tử trả lời khi khóa mới 5 phút; phiên đối chiếu bằng khác biệt với commit ghi sổ của lượt 107 và đọc từng dòng mình sửa; ba nhận xét của bản đọc kiểm bằng lệnh: một đúng (dòng «Lịch»), một không giữ (bản đọc cho rằng phút ghi fingerprint sai: giờ sửa của tệp registry của khóa runtime là 03:10:25, trong lượt 103 giữ khóa 03:04 đến 03:32; «ghi ở lượt» kèm giờ ở dòng «Fingerprint runtime» và 7 dòng sổ khác nghĩa là giờ ghi trong lượt, không phải nhãn lượt: cách ghi chưa đổi, ghi ở checkpoint để chủ dự án hoặc lần rà 32 quyết), một ghi lại chưa sửa (dòng thứ hai của bảng blocker ở mục 11 có 4 ô cho 5 cột: không rõ ô nào thiếu, để chủ dự án hoặc lần rà 32 quyết). Ứng dụng báo lịch `enabled` 1, `active` ở đầu lượt, lượt thứ hai mươi liên tiếp, mở 36 phút sau khi lượt 107 nhả khóa. | `6af8fca` (tài liệu) và commit sổ của lượt này | không chạy test (cây mã bằng cây của sàn `0a26104`: 1234 thu thập, 759 đạt, 475 bỏ qua, 43 subtest, đo ở lượt 106); `$W/evidence/AD-60/doccheck-108.txt`; `$W/logs/AD-60o-*` (không kể tệp chứa token) | Lượt 109: mã của lối rút lại (migration v7) và nút «Rút lại» |
+--- whole: | Tài liệu module `docs/INFLUENCE-OPERATIONS.md`, cây (497 chars)
+| Tài liệu module `docs/INFLUENCE-OPERATIONS.md`, cây `6af8fca`, lượt 07:27 ngày 15/12/2026; kiểm bằng `$W/tmp/r108_doccheck.py` | 104 dòng, 5 mục; 228/228 tên trong tài liệu có trong mã (đường dẫn đọc từ decorator, bảng, chính sách, trigger từ migration, hàm phép thử từ tệp); 17 khẳng định kiểm bằng lệnh đạt, 0 lỗi: 7 route của brief, 29 route của pha thực thi, 14 bảng bật RLS, 35 chính sách dòng, 23 trigger, 26 hàm phép thử API, 6 hành trình Chromium; `doc_shape_check.py` đạt trên tệp mới |
+--- whole: 156.  (808 chars)
+156. Khi viết tài liệu module, lấy mọi tên từ mã bằng script rồi đối chiếu lại từng tên và từng con số trước khi commit: lượt 108 bắt hai lỗi của bản nháp (đường dẫn phần thực thi được khai báo tương đối với tiền tố và mở bằng đoạn tham số của brief, không phải đường dẫn tuyệt đối; khoảng thời gian các bước phải lấy của đúng lần chạy được trích). Một nhận xét của bản đọc sổ cũng là một khẳng định cần kiểm bằng lệnh: bản đọc cho rằng phút ghi fingerprint của dòng «Fingerprint runtime» sai; giờ sửa của tệp registry của khóa runtime là 03:10:25, nằm trong lượt 103 (giữ khóa 03:04 đến 03:32 trên dòng lượt của lưu trữ), nên số giữ nguyên. «Ghi ở lượt» kèm giờ nghĩa là giờ ghi trong lượt (cách ghi của 8 dòng sổ), dễ đọc lẫn thành nhãn của một lượt khác: ghi lại ở checkpoint, chưa đổi cách ghi. Lượt 108.

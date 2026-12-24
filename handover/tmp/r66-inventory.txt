@@ -1,0 +1,374 @@
+=== files and keyword hits (number of files with at least one hit; lines in all files) ===
+sow          app: 0 files, 0 lines of 142 | migrations: 0 files, 0 lines of 54 | catalog: 1 files, 2 lines of 22 | tests: 0 files, 0 lines of 336
+signoff      app: 3 files, 11 lines of 142 | migrations: 1 files, 2 lines of 54 | catalog: 1 files, 1 lines of 22 | tests: 5 files, 9 lines of 336
+proposal     app: 24 files, 129 lines of 142 | migrations: 1 files, 1 lines of 54 | catalog: 2 files, 4 lines of 22 | tests: 49 files, 185 lines of 336
+quote        app: 33 files, 132 lines of 142 | migrations: 3 files, 7 lines of 54 | catalog: 10 files, 55 lines of 22 | tests: 84 files, 322 lines of 336
+price        app: 28 files, 209 lines of 142 | migrations: 0 files, 0 lines of 54 | catalog: 5 files, 6 lines of 22 | tests: 60 files, 403 lines of 336
+scope        app: 73 files, 382 lines of 142 | migrations: 11 files, 19 lines of 54 | catalog: 3 files, 8 lines of 22 | tests: 139 files, 623 lines of 336
+revision     app: 72 files, 370 lines of 142 | migrations: 15 files, 75 lines of 54 | catalog: 2 files, 4 lines of 22 | tests: 142 files, 678 lines of 336
+digest       app: 69 files, 440 lines of 142 | migrations: 21 files, 75 lines of 54 | catalog: 10 files, 26 lines of 22 | tests: 173 files, 755 lines of 336
+change_order app: 0 files, 0 lines of 142 | migrations: 0 files, 0 lines of 54 | catalog: 0 files, 0 lines of 22 | tests: 0 files, 0 lines of 336
+contract     app: 40 files, 219 lines of 142 | migrations: 6 files, 28 lines of 54 | catalog: 1 files, 2 lines of 22 | tests: 63 files, 203 lines of 336
+commercial   app: 32 files, 107 lines of 142 | migrations: 3 files, 13 lines of 54 | catalog: 3 files, 4 lines of 22 | tests: 55 files, 201 lines of 336
+
+=== app/ files by keyword (file: hits) ===
+sow: 
+signoff: app/c3_studio_routes.py (7), app/campaign_planner.py (2), app/campaign_operations_capabilities.py (2)
+proposal: app/static/campaign-engine.js (33), app/static/marketing-brief.js (16), app/campaign_operations.py (14), app/c3_clarification.py (14), app/campaign_planner.py (8), app/workforce_worker.py (6), app/static/marketing-studio.js (6), app/dynamic_plan.py (5), app/research_strategy.py (3), app/c3_studio_routes.py (3), app/static/strategy-handoff.js (2), app/static/claim-desk.js (2), app/product_guide_runtime.py (2), app/campaign_lab.py (2)
+quote: app/campaign_operations_crm.py (18), app/static/campaign-engine.js (13), app/storyboard_brief.py (11), app/campaign_lab.py (7), app/campaign_channels.py (7), app/business_intake.py (7), app/campaign_content_pack.py (6), app/production_studios.py (5), app/production_landing.py (5), app/campaign_role_desk.py (5), app/campaign_operations.py (5), app/campaign_operations_contracts.py (4), app/campaign_lab_measurement.py (4), app/c3_customer_assets.py (4)
+price: app/marketing_catalog.py (26), app/knowledge_contracts.py (22), app/c3_assets.py (19), app/c3_order_units.py (18), app/static/claim-desk.js (16), app/c3_marketing.py (15), app/c3_clarification.py (14), app/commercial_meaning.py (13), app/video_storyboard.py (11), app/knowledge_authority.py (7), app/c3_content_evidence.py (7), app/storyboard_brief.py (6), app/c3_projection.py (5), app/static/catalog.js (4)
+change_order: 
+contract: app/registry_compatibility.py (34), app/production_landing.py (21), app/production_studios.py (18), app/measurement_integrity.py (13), app/static/workforce.js (12), app/scheduler_telemetry.py (12), app/workforce_worker.py (11), app/landing_qa.py (10), app/business_intake.py (10), app/pool_dispatch.py (7), app/dynamic_plan.py (7), app/campaign_content_pack.py (7), app/knowledge_contracts.py (5), app/workflow_dag.py (4)
+commercial: app/knowledge_authority.py (14), app/c3_content_evidence.py (12), app/knowledge_contracts.py (11), app/c3_studio.py (8), app/c3_clarification.py (6), app/storyboard_brief.py (5), app/campaign_planner_pack.py (5), app/landing_layouts.py (4), app/video_storyboard.py (3), app/static/marketing-studio.js (3), app/static/campaign-engine.js (3), app/database.py (3), app/commercial_scope.py (3), app/campaign_operations_crm.py (3)
+
+=== routes of the app that mention price, quote, revision approval, package or SOW-like objects ===
+app/business_knowledge.py:28: @router.post("/revisions", status_code=201)
+app/business_knowledge.py:35: @router.get("/revisions/{revision_id}")
+app/business_knowledge.py:45: @router.get("/revisions")
+app/business_knowledge.py:51: @router.post("/revisions/{revision_id}/events")
+app/business_knowledge.py:59: @router.get("/revisions/{revision_id}/events")
+app/business_knowledge.py:77: @router.get("/revisions/{revision_id}/impact")
+app/business_workspace.py:232: @router.get("/business-profile/revisions/{revision}")
+app/business_workspace.py:233: @router.get(BRAND + "/overrides/revisions/{revision}")
+app/c3_projection.py:282: @router.post("/clarifications/approve")
+app/c3_studio_routes.py:237: @router.post("/approvals")
+app/campaign_planner.py:234: @router.post("/plans/{plan_id}/approve")
+app/company_objectives.py:177: @router.get("/{revision_id}")
+app/company_objectives.py:184: @router.get("/{revision_id}/events")
+app/company_objectives.py:190: @router.post("/{revision_id}/events")
+app/marketing_catalog.py:148: @router.get("/items/{revision_id}")
+app/production_studios.py:297: @router.post("/{pid}/approve")
+app/storyboard_distribution.py:184: @router.post("/{ident}/approve")
+
+=== catalog roles and workflows that speak of commercial work ===
+catalog/agent_roles.json:67: "id": "ai-commercial-proposal-specialist",
+catalog/agent_roles.json:68: "display_name": "AI Commercial/Proposal Specialist",
+catalog/agent_roles.json:155: "id": "ai-visual-design",
+catalog/agent_roles.json:156: "display_name": "AI Visual Design",
+catalog/labs/b2b-rfq-v1.json:84: "consent_to_quote": true
+catalog/labs/b2b-rfq-v1.json:95: "consent_to_quote": true
+catalog/labs/b2b-rfq-v1.json:106: "consent_to_quote": true
+catalog/labs/b2b-rfq-v1.json:117: "consent_to_quote": true
+catalog/labs/b2b-rfq-v1.json:128: "consent_to_quote": false
+catalog/labs/b2b-rfq-v1.json:228: "consent_to_quote": true
+catalog/landing-seo-v1.json:10: "contracts": {
+catalog/landing-seo-v1.json:13: "contract_version": 1,
+catalog/landing-seo-v1.json:48: "contract_version": 1,
+catalog/landing-seo-v1.json:89: "contract_version": 1,
+catalog/landing-seo-v1.json:132: "contract_version": 1,
+catalog/landing-seo-v1.json:176: "contract_version": 1,
+catalog/landing-seo-v4.json:10: "contracts": {
+catalog/landing-seo-v4.json:13: "contract_version": 1,
+catalog/landing-seo-v4.json:48: "contract_version": 1,
+catalog/landing-seo-v4.json:89: "contract_version": 1,
+catalog/landing-seo-v4.json:132: "contract_version": 2,
+catalog/landing-seo-v4.json:176: "contract_version": 3,
+catalog/landing-seo-v5.json:16: "contracts": {
+catalog/landing-seo-v5.json:21: "contract_version": 3,
+catalog/landing-seo-v5.json:32: "primary_assignment",
+catalog/landing-seo-v5.json:33: "secondary_assignment"
+catalog/landing-seo-v5.json:38: "primary_assignment",
+catalog/landing-seo-v5.json:39: "secondary_assignment"
+catalog/landing-seo-v5.json:43: "primary_assignment": {
+catalog/landing-seo-v5.json:46: "secondary_assignment": {
+catalog/landing-seo-v5.json:52: "primary_assignment",
+catalog/landing-seo-v5.json:53: "secondary_assignment"
+catalog/landing-seo-v5.json:74: "contract_version": 3,
+catalog/landing-seo-v5.json:148: "contract_version": 4,
+catalog/landing-seo-v6.json:16: "contracts": {
+catalog/landing-seo-v6.json:21: "contract_version": 4,
+catalog/landing-seo-v6.json:32: "primary_assignment",
+catalog/landing-seo-v6.json:33: "secondary_assignment"
+catalog/landing-seo-v6.json:38: "primary_assignment",
+catalog/landing-seo-v6.json:39: "secondary_assignment"
+catalog/landing-seo-v6.json:43: "primary_assignment": {
+catalog/landing-seo-v6.json:46: "secondary_assignment": {
+catalog/landing-seo-v6.json:52: "primary_assignment",
+catalog/landing-seo-v6.json:53: "secondary_assignment"
+catalog/landing-seo-v6.json:75: "contract_version": 4,
+catalog/landing-seo-v6.json:152: "contract_version": 5,
+catalog/landing-seo-v6.json:236: "method": "Lead with the buyer's job. Turn a documented attribute into a decision and end with one executable next step on the selected channel. Leave prices to the structured offer block.",
+catalog/landing-seo-v6.json:237: "applicability": "Retail, service booking and trade quote pages",
+catalog/landing-seo-v6.json:245: "value_proposition": "Plan a quote using the area of your project.",
+catalog/landing-seo-v6.json:247: "call_to_action": "Send your area and project location for a quote."
+catalog/landing-seo-v6.json:249: "bad": "Increase campaign conversions by promising the lowest price."
+catalog/landing-seo-v6.json:321: "page_title": "Tile pack coverage for local project quotes",
+catalog/landing-seo-v6.json:322: "meta_description": "Check pack coverage and supply your required area to request a project quote.",
+catalog/landing-seo-v6.json:323: "search_intent": "Compare tile pack coverage before asking for a quote."
+catalog/marketing-skills/campaign-channel-v1.json:5: "task": "Select the authorized channel and design a controlled message test.",
+catalog/marketing-skills/campaign-channel-v1.json:14: "applicability": "B2B quote flows and B2C booking or purchase flows",
+catalog/marketing-skills/campaign-channel-v1.json:21: "channel_choice": "Test pack coverage before the quote form on the selected product page.",
+catalog/marketing-skills/icp-segmentation-v1.json:20: "segment": "Trade buyers planning quantities before a quote.",
+catalog/marketing-skills/kpi-measurement-v1.json:13: "applicability": "Qualified-quote, confirmed-appointment and paid-order funnels",
+catalog/marketing-skills/kpi-measurement-v1.json:23: "bad": "Count views as confirmed appointments or put the price in the denominator."
+catalog/marketing-skills/landing-conversion-v1.json:14: "method": "Lead with the buyer's job. Turn a documented attribute into a decision and end with one executable next step on the selected channel. Leave prices to the structured offer block.",
+catalog/marketing-skills/landing-conversion-v1.json:15: "applicability": "Retail, service booking and trade quote pages",
+catalog/marketing-skills/landing-conversion-v1.json:23: "value_proposition": "Plan a quote using the area of your project.",
+catalog/marketing-skills/landing-conversion-v1.json:25: "call_to_action": "Send your area and project location for a quote."
+catalog/marketing-skills/landing-conversion-v1.json:27: "bad": "Increase campaign conversions by promising the lowest price."
+catalog/marketing-skills/market-research-v1.json:5: "task": "Design a short inquiry for a buyer decision.",
+catalog/marketing-skills/market-research-v1.json:22: "research_question": "Ask which part of the most recent quote the buyer needed clarified.",
+catalog/marketing-skills/market-research-v1.json:23: "evidence_needed": "Compare the questions on the last quote with the approved conditions."
+catalog/marketing-skills/positioning-value-v1.json:21: "rationale": "It supports a packing calculation before requesting the quote."
+catalog/marketing-skills/search-intent-seo-v1.json:21: "page_title": "Tile pack coverage for local project quotes",
+catalog/marketing-skills/search-intent-seo-v1.json:22: "meta_description": "Check pack coverage and supply your required area to request a project quote.",
+catalog/marketing-skills/search-intent-seo-v1.json:23: "search_intent": "Compare tile pack coverage before asking for a quote."
+catalog/product-use-guide-v1.json:14: "contracts": {
+catalog/product-use-guide-v1.json:19: "contract_version": 8,
+catalog/product-use-guide-v1.json:30: "assignment"
+catalog/product-use-guide-v1.json:35: "assignment": {
+catalog/product-use-guide-v1.json:43: "assignment"
+catalog/product-use-guide-v1.json:70: "contract_version": 6,
+catalog/research-strategy-v1.json:10: "contracts": {
+catalog/research-strategy-v1.json:13: "contract_version": 2,
+catalog/research-strategy-v1.json:25: "research_assignment",
+catalog/research-strategy-v1.json:26: "strategy_assignment"
+catalog/research-strategy-v1.json:38: "research_assignment",
+catalog/research-strategy-v1.json:39: "strategy_assignment"
+catalog/research-strategy-v1.json:50: "contract_version": 2,
+catalog/research-strategy-v1.json:91: "contract_version": 2,
+catalog/research-strategy-v2.json:15: "contracts": {
+catalog/research-strategy-v2.json:20: "contract_version": 3,
+catalog/research-strategy-v2.json:31: "primary_assignment",
+catalog/research-strategy-v2.json:32: "secondary_assignment"
+catalog/research-strategy-v2.json:37: "primary_assignment",
+catalog/research-strategy-v2.json:38: "secondary_assignment"
+catalog/research-strategy-v2.json:42: "primary_assignment": {
+catalog/research-strategy-v2.json:45: "secondary_assignment": {
+catalog/research-strategy-v2.json:51: "primary_assignment",
+catalog/research-strategy-v2.json:52: "secondary_assignment"
+catalog/research-strategy-v2.json:73: "contract_version": 3,
+catalog/research-strategy-v2.json:147: "contract_version": 3,
+catalog/research-strategy-v3.json:15: "contracts": {
+catalog/research-strategy-v3.json:20: "contract_version": 4,
+catalog/research-strategy-v3.json:31: "primary_assignment",
+catalog/research-strategy-v3.json:32: "secondary_assignment"
+catalog/research-strategy-v3.json:37: "primary_assignment",
+catalog/research-strategy-v3.json:38: "secondary_assignment"
+catalog/research-strategy-v3.json:42: "primary_assignment": {
+catalog/research-strategy-v3.json:45: "secondary_assignment": {
+catalog/research-strategy-v3.json:51: "primary_assignment",
+catalog/research-strategy-v3.json:52: "secondary_assignment"
+catalog/research-strategy-v3.json:74: "contract_version": 4,
+catalog/research-strategy-v3.json:152: "contract_version": 4,
+catalog/research-strategy-v3.json:247: "task": "Design a short inquiry for a buyer decision.",
+catalog/research-strategy-v3.json:264: "research_question": "Ask which part of the most recent quote the buyer needed clarified.",
+catalog/research-strategy-v3.json:265: "evidence_needed": "Compare the questions on the last quote with the approved conditions."
+catalog/research-strategy-v3.json:326: "segment": "Trade buyers planning quantities before a quote.",
+catalog/research-strategy-v3.json:389: "rationale": "It supports a packing calculation before requesting the quote."
+catalog/research-strategy-v3.json:435: "task": "Select the authorized channel and design a controlled message test.",
+catalog/research-strategy-v3.json:444: "applicability": "B2B quote flows and B2C booking or purchase flows",
+catalog/research-strategy-v3.json:451: "channel_choice": "Test pack coverage before the quote form on the selected product page.",
+catalog/research-strategy-v3.json:506: "applicability": "Qualified-quote, confirmed-appointment and paid-order funnels",
+catalog/research-strategy-v3.json:516: "bad": "Count views as confirmed appointments or put the price in the denominator."
+catalog/video-storyboard-sop-v1.json:8: "Show commercial terms in the same sequence, including tax and minimum when available.",
+catalog/video-storyboard-v1.json:14: "contracts": {
+catalog/video-storyboard-v1.json:19: "contract_version": 6,
+catalog/video-storyboard-v1.json:30: "assignment"
+catalog/video-storyboard-v1.json:35: "assignment": {
+catalog/video-storyboard-v1.json:40: "assignment"
+catalog/video-storyboard-v1.json:67: "contract_version": 1,
+catalog/video-storyboard-v2.json:15: "contracts": {
+catalog/video-storyboard-v2.json:20: "contract_version": 7,
+catalog/video-storyboard-v2.json:31: "assignment"
+catalog/video-storyboard-v2.json:36: "assignment": {
+catalog/video-storyboard-v2.json:41: "assignment"
+catalog/video-storyboard-v2.json:56: "objective": "Assign the signed brief to Content, then pass its verified handoff to Storyboard.",
+catalog/video-storyboard-v2.json:68: "contract_version": 2,
+catalog/video-storyboard-v2.json:118: "contract_version": 5,
+catalog/workflows.json:5: "steps": "qualify -> discovery -> proposal/SOW -> commercial signoff -> onboarding",
+catalog/workflows.json:75: "steps": "crawl authorized -> technical/content audit -> recommendations -> change proposal -> approved commit/CMS update",
+catalog/workflows.json:103: "steps": "research -> shortlist -> outreach draft -> brief/contract checklist -> logistics -> measurement",
+catalog/workflows.json:110: "steps": "product truth -> channel content -> promotion plan -> availability/price check -> approved publish",
+catalog/workflows.json:145: "steps": "record -> SOW/scope check -> impact and price/time -> change approval -> tasks -> deliver",
+
+=== shape of the support desk module (the pattern of this stage) ===
+app/support_desk.py: 313 lines
+7: import hashlib
+8: import json
+9: from datetime import timedelta, timezone
+10: from typing import Literal
+12: from fastapi import APIRouter, Depends, HTTPException
+13: from pydantic import BaseModel, ConfigDict, Field
+14: from sqlalchemy import func, select, text
+15: from sqlalchemy.exc import IntegrityError
+16: from sqlalchemy.orm import Session
+18: from .database import get_db
+19: from .models import AuditEvent, Brand, Client, Membership, User, new_id, utcnow
+20: from .security import current_user, require_tenant
+21: from .support_models import SupportCondition as Condition
+22: from .support_models import SupportEvent as Event
+23: from .support_models import SupportIncident as Incident
+25: router = APIRouter(prefix="/api/tenants/{tenant_id}/support/incidents", tags=["Support desk"])
+27: POLICY = "sandbox-sla/1"
+29: SLA = {"p1": (30, 240), "p2": (240, 1440), "p3": (1440, 4320)}
+33: class Report(BaseModel):
+44: class Owner(BaseModel):
+49: class Requirement(BaseModel):
+54: class Note(BaseModel):
+59: def policy_for(severity):
+65: def utc(value):
+70: def stamp(value):
+74: def sla_view(incident, now):
+89: def clock(db):
+93: def visible(membership):
+99: def fetch(db, membership, incident_id):
+109: def record(db, incident, actor, kind, *, note=None, ref=None):
+116: def audit(db, membership, user, event, incident, **details):
+122: def view(db, incident):
+144: def scope_of(db, membership, body):
+167: def list_incidents(tenant_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+174: def report_incident(tenant_id: str, body: Report, user: User = Depends(current_user), db: Session = Depends(get_db)):
+203: def read_incident(tenant_id: str, incident_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+209: def name_owner(tenant_id: str, incident_id: str, body: Owner, user: User = Depends(current_user), db: Session = Depends(get_db)):
+228: def acknowledge(tenant_id: str, incident_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+246: def add_condition(tenant_id: str, incident_id: str, body: Requirement, user: User = Depends(current_user), db: Session = Depends(get_db)):
+266: def confirm_condition(tenant_id: str, incident_id: str, condition_id: str, body: Note, user: User = Depends(current_user), db: Session = Depends(get_db)):
+290: def resolve(tenant_id: str, incident_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+
+migrations/support_desk/001_incidents.sql: 180 lines
+4: CREATE TABLE amc_acl.support_versions (version integer PRIMARY KEY);
+5: REVOKE ALL ON amc_acl.support_versions FROM PUBLIC,amc_runtime;
+6: GRANT SELECT ON amc_acl.support_versions TO amc_runtime;
+8: CREATE TABLE public.support_incidents (
+36: CREATE INDEX ix_support_incidents_open ON public.support_incidents (tenant_id, status, created_at);
+38: ALTER TABLE public.support_incidents ENABLE ROW LEVEL SECURITY;
+39: ALTER TABLE public.support_incidents FORCE ROW LEVEL SECURITY;
+40: REVOKE ALL ON public.support_incidents FROM PUBLIC,amc_runtime;
+41: GRANT SELECT, INSERT ON public.support_incidents TO amc_runtime;
+43: GRANT UPDATE (owner_id, status, acknowledged_at, resolved_at) ON public.support_incidents TO amc_runtime;
+46: CREATE POLICY incident_read ON public.support_incidents FOR SELECT TO amc_runtime USING (
+51: CREATE POLICY incident_report ON public.support_incidents FOR INSERT TO amc_runtime WITH CHECK (
+56: CREATE POLICY incident_update ON public.support_incidents FOR UPDATE TO amc_runtime
+67: CREATE FUNCTION amc_acl.support_incident_transition() RETURNS trigger
+99: CREATE TRIGGER support_incident_transition BEFORE UPDATE ON public.support_incidents
+102: CREATE TABLE public.support_recovery_conditions (
+114: ALTER TABLE public.support_recovery_conditions ENABLE ROW LEVEL SECURITY;
+115: ALTER TABLE public.support_recovery_conditions FORCE ROW LEVEL SECURITY;
+116: REVOKE ALL ON public.support_recovery_conditions FROM PUBLIC,amc_runtime;
+117: GRANT SELECT, INSERT ON public.support_recovery_conditions TO amc_runtime;
+118: CREATE POLICY condition_read ON public.support_recovery_conditions FOR SELECT TO amc_runtime USING (
+122: CREATE POLICY condition_add ON public.support_recovery_conditions FOR INSERT TO amc_runtime WITH CHECK (
+129: CREATE TABLE public.support_incident_events (
+144: CREATE INDEX ix_support_incident_events_incident ON public.support_incident_events (tenant_id, incident_id);
+145: CREATE UNIQUE INDEX uq_support_confirmation ON public.support_incident_events (tenant_id, incident_id, ref) WHERE kind='condition_confirmed';
+146: ALTER TABLE public.support_incident_events ENABLE ROW LEVEL SECURITY;
+147: ALTER TABLE public.support_incident_events FORCE ROW LEVEL SECURITY;
+148: REVOKE ALL ON public.support_incident_events FROM PUBLIC,amc_runtime;
+149: GRANT SELECT, INSERT ON public.support_incident_events TO amc_runtime;
+150: CREATE POLICY event_read ON public.support_incident_events FOR SELECT TO amc_runtime USING (
+154: CREATE POLICY event_add ON public.support_incident_events FOR INSERT TO amc_runtime WITH CHECK (
+170: CREATE FUNCTION amc_acl.support_history_fixed() RETURNS trigger
+173: REVOKE ALL ON FUNCTION amc_acl.support_history_fixed() FROM PUBLIC,amc_runtime;
+174: CREATE TRIGGER support_condition_fixed BEFORE UPDATE OR DELETE ON public.support_recovery_conditions
+176: CREATE TRIGGER support_event_fixed BEFORE UPDATE OR DELETE ON public.support_incident_events
+179: INSERT INTO amc_acl.support_versions VALUES (1);
+
+--- migrations/apply.py: 313 lines
+14: # Also support the Docker entry point: python migrations/apply.py.
+19: from migrations.combined_contract import check_capabilities, check_commercial_input, material_from_environment, verify_stored_keys  # noqa: E402
+167: # Only the reviewed C2 commercial rule may become active in v24.
+207: # The support desk is an independent module line with its own version table, like the business workspace.
+208: if not conn.execute("SELECT to_regclass('amc_acl.support_versions')").fetchone()[0]:
+209: conn.execute((HERE / "support_desk" / "001_incidents.sql").read_text(encoding="utf-8"))
+210: if conn.execute("SELECT version FROM amc_acl.support_versions ORDER BY version").fetchall() != [(1,)]:
+211: raise ValueError("Unsupported support desk schema version")
+232: def install_business_workspace(conn):
+234: from migrations.business_workspace.catalog import install_catalog
+236: conn.execute((HERE / "business_workspace" / "001_workspace.sql").read_text(encoding="utf-8"))
+242: conn.execute((HERE / "business_workspace" / "003_objectives.sql").read_text(encoding="utf-8"))
+244: raise ValueError("Unsupported business workspace schema version")
+249: raise ValueError("Unsupported C3 task schema version")
+255: check_commercial_input(conn)
+258: install_business_workspace(conn)
+--- app/main.py: 536 lines
+32: from .business_workspace import router as workspace_router
+35: from .support_desk import router as support_router
+68: app.include_router(identity_router)
+69: app.include_router(devices_router)
+70: app.include_router(delivery_router)
+71: app.include_router(recipients_router)
+72: app.include_router(workforce_router)
+73: app.include_router(marketing_task_router)
+74: app.include_router(registry_router)
+75: app.include_router(operations_router)
+76: app.include_router(knowledge_router)
+77: app.include_router(marketing_projection_router)
+78: app.include_router(content_evidence_router)
+79: app.include_router(studio_router)
+80: app.include_router(product_guide_studio.router)
+81: app.include_router(claim_desk_router)
+82: app.include_router(workspace_router)
+83: app.include_router(catalog_router)
+84: app.include_router(objective_router)
+85: app.include_router(campaign_planner_router)
+86: app.include_router(campaign_operations_router)
+87: app.include_router(campaign_role_router)
+88: app.include_router(production_studios_router)
+89: app.include_router(storyboard_distribution_router)
+90: app.include_router(support_router)
+98: def audit(db: Session, tenant_id: str, user_id: str, event: str, subject_id: str, details: dict | None = None) -> None:
+510: def audit_events(tenant_id: str, subject_id: str | None = None, offset: int = Query(0, ge=0),
+--- app/database.py: 195 lines
+124: raise RuntimeError("Unsupported database")
+149: raise RuntimeError("Rerun the combined migration publisher to install the commercial authority rule")
+174: # The support desk keeps its own version table; a partial install must not start.
+175: from migrations.support_contract import support_installed
+176: if not support_installed(conn):
+177: raise RuntimeError("Run the migration publisher to install the support desk")
+--- migrations/support_contract.py: 11 lines
+1: """The support desk line is installed whole when its own version table exists and holds version 1 alone."""
+6: def support_installed(conn):
+8: if not conn.scalar(text("SELECT to_regclass('amc_acl.support_versions') IS NOT NULL")):
+10: return list(conn.scalars(text("SELECT version FROM amc_acl.support_versions ORDER BY version"))) == [1]
+app/audit.py: ABSENT
+--- app/models.py: 164 lines
+155: class AuditEvent(Base):
+
+--- tests/agency_fixtures.py: 111 lines
+17: @pytest.fixture(params=["sqlite", "postgres"])
+18: def api(request):
+29: def postgres_api():
+59: def account(api, label, project=None):
+70: def create(api, path, actor, payload):
+76: def make_client_data(api, base, owner, label):
+92: artifact = create(api, base + "/deliverables", owner, {"campaign_id": campaign["id"], "title": "Draft " + label, "content": {"brief": label}})
+102: @pytest.fixture
+103: def agency(api):
+
+--- tests/test_support_desk.py: 317 lines
+9: from contextlib import closing, contextmanager
+10: from datetime import datetime, timedelta, timezone
+11: import os
+12: from uuid import uuid4
+14: import psycopg
+15: import pytest
+16: from agency_fixtures import account, create
+17: from agency_fixtures import invite_member
+18: from sqlalchemy import create_engine, select, text
+19: from sqlalchemy.exc import DBAPIError
+20: from sqlalchemy.orm import Session
+21: from sqlalchemy.pool import NullPool
+23: from app.access import set_context
+24: from app.database import engine, get_db, prepare_database
+25: from app.main import app
+26: from app.models import AuditEvent
+27: from app.security import sign_actor
+28: from app.support_desk import POLICY, SLA, policy_for, sla_view
+29: from app.support_models import SupportIncident
+30: from migrations.support_contract import support_installed
+32: PATH = "/support/incidents"
+33: RAW = """INSERT INTO support_incidents (id, tenant_id, client_id, reporter_id, request_key, request_digest, kind, severity, status,
+39: def bind_of():
+48: def staff(api, base, owner, label, role):
+55: def report(**changes):
+61: def at(value):
+65: def test_the_sla_state_follows_the_clock_and_the_severity():
+94: def test_an_incident_gets_an_owner_sla_and_confirmed_recovery_before_it_is_resolved(api, agency):
+101: assert api.post(path, headers=alice["headers"], json=report(brand_id=brand_a)).status_code == 404
+103: created = api.post(path, headers=alice["headers"], json=body)
+112: again = api.post(path, headers=alice["headers"], json=body)
+114: assert api.post(path, headers=alice["headers"], json=body | {"title": "A different report"}).status_code == 409
+115: assert [item["id"] for item in api.get(path, headers=owner["headers"]).json()] == [incident["id"]]
+119: assert api.post(url + "/owner", headers=owner["headers"], json={"owner_id": refused}).status_code == 404, refused
+120: assert api.post(url + "/owner", headers=alice["headers"], json={"owner_id": fixer["id"]}).status_code == 404

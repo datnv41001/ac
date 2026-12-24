@@ -1,0 +1,15 @@
+Record the fifty-fifth run: matrix row 3 has a test for the three distribution.* fields of the storyboard-edition route
+
+Another customer's storyboard cannot name this landing and distribution (404); the run's own storyboard cannot
+name a landing document of another scope, or a landing package or a distribution that exists nowhere (404);
+a user of another tenant or of the other customer cannot edit with the run's own block (404); the run's own
+block is accepted. The Landing form of the distribution refuses a visit that exists nowhere (409). Still
+open: the visit_id of a real landing package of another customer or tenant.
+
+A file mutation of app/workforce.py could not be used: any change under app/ changes the runtime fingerprint
+and the pool fixture breaks before the first request. The in-memory probe (r55_probe_mutation.py) removes the
+handler's cross-scope check, and the test is red at its refusal assertion: [412, 404, 404, 404, 404, 404]
+instead of six 404 (the next layer still refuses).
+
+Default suite on 338f7d8: 1087 collected, 691 passed, 396 skipped (one lab-only test), 43 subtests.
+Records only: matrix, ledger, archive, lesson 90.

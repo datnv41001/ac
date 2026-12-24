@@ -1,0 +1,16 @@
+Record run 78: the webhook page of AD-56 with its Chromium journey
+
+The staff page of the webhook receiver (AD-56) is committed in 9fa285f:
+the owner creates an endpoint and reads its signing secret once, staff
+read the endpoints and the events each with its effect, only the owner
+revokes after a confirmation on the card, and a client contact has no link.
+
+The sheet grows in four fields (progress, tests, evidence, handoff); one
+decision records how the page keeps the secret; two measurement rows hold
+the journey (18 pictures at three widths in both themes) and the default
+suite, whose numbers do not change; lesson 127 says that the automatic
+checks of a screen do not replace looking at its pictures.
+
+AD-56 stays IN_PROGRESS: the module document, the matrix row and the
+closing come next. The app still reports the schedule paused at the head
+of a fifth run while runs keep arriving.

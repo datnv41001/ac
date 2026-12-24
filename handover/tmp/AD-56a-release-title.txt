@@ -1,0 +1,1 @@
+Mở AD-56 bằng phiếu 15 trường ở mục 8 trước khi viết mã: bộ nhận webhook đầu tiên trong sandbox và phép thử âm của dòng 5; sáu quyết định thiết kế ở lưu trữ phần B, chưa viết mã

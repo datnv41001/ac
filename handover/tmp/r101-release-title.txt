@@ -1,0 +1,1 @@
+AD-60 lượt 101: giao diện phần hai của trang influence (khối bản thảo trong panel thực thi: thêm bản thảo, lập phiên bản theo digest, kiểm phạm vi, đánh dấu đã kiểm; hai hành trình Chromium đạt), bộ mặc định không đổi số

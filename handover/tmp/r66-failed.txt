@@ -1,0 +1,13 @@
+1: tree d75599b uncommitted=0
+2: started 2026-12-13 08:56:56
+3: ================================== FAILURES ===================================
+4: __ test_every_identifier_field_of_every_mutating_route_is_on_the_pinned_list __
+5: tests\test_body_identifier_inventory.py:304: in test_every_identifier_field_of_every_mutating_route_is_on_the_pinned_list
+6:     assert not added and not gone and not changed, {
+7: E   AssertionError: {'new routes with identifier fields in the body: sweep them for matrix row 3 or record why not': ['POST /api/tenants/{...r present: update this table': [], 'routes whose identifier fields changed: sweep the new field or record why not': {}}
+8: E   assert (not ['POST /api/tenants/{tenant_id}/commercial/sows'])
+9: =========================== short test summary info ===========================
+10: FAILED tests/test_body_identifier_inventory.py::test_every_identifier_field_of_every_mutating_route_is_on_the_pinned_list
+11: 1 failed, 701 passed, 411 skipped, 43 subtests passed in 354.00s (0:05:53)
+12: pytest exit=1
+13: ended 2026-12-13 09:02:58

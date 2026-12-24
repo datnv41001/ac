@@ -1,0 +1,1 @@
+{"file": "app/influence_execution.py", "after": "def outcome_view(", "old": "\"withdraw_reason\": row.withdraw_reason,", "new": "\"withdraw_reason\": None,"}

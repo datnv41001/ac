@@ -1,0 +1,58 @@
+=== setup (finished) ===
+agent usage: r119-agent-meta.json (the real file of the reader agent, status completed)
+agent usage: r119-code-agent-meta.json and r119-records-agent-meta.json are ABSENT on purpose (the closing script names them in words)
+lock of this run: item=AD-59 started 2026-12-16T03:46:08 (release of run 118 at 03:13:16: gap 32 minutes)
+default-suite log: complete, 1269/775/494/43, mtime lock + 39 minutes (finished mode)
+placeholder lab/model/automation logs written; sqlite-1.log, ruff.log, fp checks, sheet-write, write, guard, docshape, dupecheck, dry logs come from the REAL rehearsal steps
+r119-w ready under C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r119-w
+=== part A (rehearsal: the REAL fingerprint check at the head) ===
+A start 03:48:08
+REHEARSAL: no lock taken, no model measure, no automation check
+RESULT: APPROVED
+A end 03:48:10
+=== SHEET (real amendment + commit on the clone) ===
+sheet growth in whole-run characters: field 8 +1847, field 9 +303, field 11 +352 (cap 500, note budget left 148); fields 10 and the rest stand at 0
+r119s: ledger lines 3, archive lines 0, lesson lines 0, problems 0
+written
+sheet commit b4709b7 (2026-12-16 03:48:10 +0700) written to r119-sheet-commit.txt
+b4709b7 AD-59 run 119 sheet: part two written into fields 8, 9 and 11 before the code (proration preview, trial, credits, 003_balance.sql, tests)
+SHEET end 03:48:10
+=== FP (real check APPROVABLE + real append + real targeted tests on SQLite) ===
+?? migrations/billing/003_balance.sql
+?? tests/test_billing_balance.py
+RESULT: APPROVABLE
+RESULT: APPROVED
+Record this fingerprint, the commit and the reason in the development ledger.
+RESULT: APPROVED
+sqlite targeted exit 0
+SKIPPED [1] tests\test_billing_invoicing.py:594: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+20 passed, 15 skipped in 11.20s
+pytest exit=0
+REHEARSAL END (no lab up/migrate, no lab arm; the placeholder lab log stands)
+FP end 03:48:32
+=== the lab placeholder takes the REAL numbers of the SQLite run and the sheet commit (before COMMIT reads them) ===
+lab placeholder rewritten: tree b4709b7+part2, 35 passed on the lab arm
+=== COMMIT (real ruff + real item commit + the committed-tree check) ===
+ tests/test_body_identifier_inventory.py |  6 +++
+ 11 files changed, 230 insertions(+), 7 deletions(-)
+5747013 2026-12-16 03:48:35 +0700 AD-59 part two code: proration preview, trial and credits — 003_balance.sql raises the billing line to [1, 2, 3]
+b4709b7 2026-12-16 03:48:10 +0700 AD-59 run 119 sheet: part two written into fields 8, 9 and 11 before the code (proration preview, trial, credits, 00
+046bb7a 2026-12-16 03:13:10 +0700 AD-59 run 118 records: mutations of the except branches measured (10 of 10 killed) and the acceptance journey of par
+COMMIT end 03:48:35
+tool in workspace identical: run_close.py
+tool in workspace identical: run_docs_lib.py
+tool in workspace identical: r119.py
+tool in workspace identical: r119_messages.py
+tool in workspace identical: r119_sheet.py
+default placeholder rewritten: tree 5747013 uncommitted=0
+lab placeholder rewritten: 35 passed (SQLite 20 15); sheet b4709b7, item 5747013
+tree b4709b7+part2 uncommitted=11 | AD-59 part two, targeted tests on the lab branch (env sourced, AMC_TEST_PG=1), started 03:46:40 on 2026-12-16
+tree 5747013 uncommitted=0 | default suite (SQLite), AMC_TEST_PG unset, started 03:46:30 on 2026-12-16
+=== dry run of r119.py (finished) — part C without WRITE=1 stops here for the preview reading ===
+dry run exit 1 (log /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r119-w/logs/AD-59e-dry-1.out)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r119.py", line 150, in <module>
+    assert FPOLDHEAD and FPOLDHEAD.group(1) != FP and FPOLDHEAD.group(1) == "e63a9293b3a9" and FPOLDHEAD.group(5) == str(OLDFPCOUNT), FPOLDHEAD and FPOLDHEAD.groups()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None
+DRY RUN FAILED (1)
+PART C (DRY) FAILED

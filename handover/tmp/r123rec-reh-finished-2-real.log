@@ -1,0 +1,27 @@
+NOTE: /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r123-records-clone exists from an earlier attempt; this attempt clones into /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r123-records-clone-2
+=== setup (finished, attempt 2, REAL item files, clone /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r123-records-clone-2) ===
+agent usage: r123-records-agent-meta.json (the real file)
+agent usage: r123-page-agent-meta.json (the real file)
+item file app/static/billing-desk.js: REAL from r123-clone (sha256[:16] 48cd3d68e864c8b2)
+item file app/static/billing-desk.css: REAL from r123-clone (sha256[:16] 61ca36cf8df24885)
+item file app/static/index.html: REAL from r123-clone (sha256[:16] 87ac5a2adcaab58f)
+item file tests/browser_billing.py: REAL from r123-clone (sha256[:16] 6b37902988c51b7d)
+lock of this run: item=AD-59 started 2026-12-17T16:39:28 (release of run 122 at 15:25:19: gap 74 minutes)
+default-suite log: complete, 1310/794/516/43 (the real floor), mtime lock + 39 minutes (finished mode)
+placeholder journey/model/automation logs written; fp checks, sheet-write, copy, ruff, write, guard, docshape, dupecheck, dry logs come from the REAL rehearsal steps
+r123-recw ready under C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r123-recw (item files: REAL from r123-clone)
+item files taken from: /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r123-clone (REAL)
+=== part A (rehearsal: the REAL fingerprint check at the head) ===
+A start 16:41:28
+REHEARSAL: no lock taken, no automation check
+RESULT: APPROVED
+không fingerprint mới — fingerprint runtime giữ `fcea91e89e88`
+A end 16:41:34
+=== SHEET (real amendment + commit on the clone, real page texts) ===
+SHEET FAILED (1)
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r123-recw\tmp\r123_sheet.py", line 37, in <module>
+    assert len(SECTIONS) == 3, SECTIONS  # «Thanh toán giả định», «Hoàn tiền», «Nhắc nợ»
+           ^^^^^^^^^^^^^^^^^^
+AssertionError: ['Tín dụng', 'Thanh toán giả định', 'Hoàn tiền', 'Nhắc nợ', 'Thanh toán giả định', 'Ghi một lần thanh toán giả định', 'Hóa đơn', 'Số tiền (đơn vị tiền nhỏ)',
+SHEET FAILED

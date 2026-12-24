@@ -1,0 +1,22 @@
+===== r133_a.sh: 1 lines to look at
+19: [ "$(git rev-parse --short HEAD)" = "cef150e" ] || { echo "HEAD MOVED (the item commit is not made yet in part A)"; exit 1; }
+===== r133_item.sh: 8 lines to look at
+3: # (tmp/r133-item-files.txt: tests/test_support_desk.py, a file that exists — part two adds two test functions to it) is
+4: # copied byte for byte from the scratch clone, checked against the marker's sha256 line, ruff runs on the file, the two new
+10: # Rehearsal on a clone: R=<clone> WS=<temp W> SRC=<the scratch clone> REHEARSAL=1 bash r133_item.sh
+23: [ "$(git rev-parse --short HEAD)" = "cef150e" ] || { echo "HEAD IS NOT cef150e"; exit 1; }
+29: [ "${#TESTS[@]}" -eq 2 ] || { echo "THE TEST LIST MUST HOLD THE TWO NEW TESTS (${#TESTS[@]})"; exit 1; }
+44: [ -f "$R/$f" ] || { echo "THE ITEM FILE MUST ALREADY EXIST IN THE REPO (part two adds tests to an existing file): $f"; exit 1; }
+56: # ---- ruff on the file, then the two new tests on SQLite
+62: FIRST="tree $(git rev-parse --short HEAD)+items uncommitted=$(git status --porcelain | wc -l | tr -d ' ') | AD-61 part two tests, targeted tests on SQLite, AMC_TEST_PG unset, started $T0 on $D0"
+===== r133_lab.sh: 4 lines to look at
+3: # lab arm of the two new tests (tmp/r133-item-tests.txt) with the lab environment sourced in a subshell exactly as r125 does
+5: # the next free number), first line «tree <item short hash> uncommitted=0 | AD-61 part two tests, targeted tests on the lab
+23: [ "${#TESTS[@]}" -eq 2 ] || { echo "THE TEST LIST MUST HOLD THE TWO NEW TESTS (${#TESTS[@]})"; exit 1; }
+29: FIRST="tree $(git rev-parse --short HEAD) uncommitted=0 | AD-61 part two tests, targeted tests on the lab branch (env sourced, AMC_TEST_PG=1), started $T1 on $D1"
+===== r133_mutate.sh: 5 lines to look at
+3: # database while another connection holds it): the mutation driver $W/tmp/q133_mutate.py (3 mutants + 2 controls, part two
+4: # of AD-61: two mutants of the row policy audit_read on scratch copies of the lab database, one mutant of the listing route
+9: # hash> uncommitted=0 | mutations of part two of AD-61 (q133_mutate.py, scratch copies only), started HH:MM:SS on
+12: # never mutated: the weakened policy lives in scratch copies named amc_test_r133_*, dropped by the driver (the log must end
+34: MFIRST="tree $(git rev-parse --short HEAD) uncommitted=0 | mutations of part two of AD-61 (q133_mutate.py, scratch copies only), started $(date '+%H:%M:%S') on $(date '+%Y-%m-%d')"

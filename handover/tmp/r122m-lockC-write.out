@@ -1,0 +1,30 @@
+C start 15:25:07 | lock started 2026-12-17T14:52:09
+model after-measure already taken this run: /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/logs/AD-59h-model-after.txt
+'hành trình ở `tests/browser_billing.py`)': parent 1 -> commit 1
+--- head of «Việc ưu tiên» in the checkpoint:
+Việc ưu tiên: lượt 122 lấy khóa bằng mã `AD-59` (đang IN_PROGRESS; phần một đủ: mã ở `b9b207c`, trang `802bb3b`, phép thử và đột biến ở `84c635d`; phần hai đủ: 
+tally lines not folded before this closing: 18
+r122: ledger lines 23, archive lines 6, lesson lines 1, problems 0
+written
+tally folded: 45
+record documents with 0 unterminated rows: 3
+protected ledger sections identical to HEAD: 6
+sections changed: ['## 0. Trạng thái hiện tại', '## 7. Hạng mục', '## 8. Phiếu hạng mục đang làm', '## 11. Rủi ro và blocker', '## 12. Bảng điều khiển và chi phí']
+archive numstat: 0 removed, 6 added
+token and secret scan of the diff: clean
+counters [122, 120, 2, 45, 7, 23] | items 62 | DONE 25
+records subject: 561 chars | body 2888 chars | head c054c7b | message at C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r122-commit-msg-records.txt
+5e78f8f 2026-12-17 15:25:10 +0700 AD-59 run 122 records: code of part three at c054c7b (assumed gateway in process, payments with 
+c054c7b 2026-12-17 14:56:02 +0700 AD-59 part three code: assumed gateway, payments, refunds and dunning — 004_payments.sql raise
+c23662c 2026-12-17 14:52:25 +0700 AD-59 run 122 sheet: part three written into fields 8, 9 and 11 before the code (payments gatewa
+52416d8 2026-12-16 09:36:36 +0700 AD-59 run 121 records: tests and mutations of part two at 9e40027 (17 of 17 except/refusal mutat
+backup == HEAD
+release text written: r122-release-text.txt | run 122 | head 5e78f8f | cell chars 7120
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-17, 14:52 đến 15:25: `AD-59` (IN_PROGRESS), không gọi mô hình. Mã phần ba của AD-59 (`c054c7b`): phiếu bổ sung trường 8, trường 9, trường 11 trư
+nhả khóa lúc 15:25:19 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+lock: none
+C end 15:25:19

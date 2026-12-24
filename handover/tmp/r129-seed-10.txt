@@ -1,0 +1,3 @@
+run 129 spot check on Git HEAD 7dbd3be: 39 ok, 2 red
+RED   section-11 contrast row carries the repair and the classification | | Bốn hành trình từng đỏ ở nhánh lab vì kiểm độ tương phản trong audit tiếp cận:
+RED   «Lượt trước» describes this run | | Lượt trước | Lượt định kỳ 2026-12-18, 08:28 đến 08:28: `AD-59` (đóng ở mức L3 trong lab), không gọi mô hình. Lượt ghi của lần đóng, không chạy lại test (cây mã bằng cây đã đo ở lượt 128: chỉ ba tài 

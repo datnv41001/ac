@@ -1,0 +1,76 @@
+ok  ledger has 17 new lines: 17
+ok  one new line starting '| Hạng mục đang làm |': 1
+ok  Hạng mục đang làm carries once 'mã phần một ở `4b4d231`, phép thử chèn đối thủ và hai sửa đổi ở `32daa': 1
+ok  Hạng mục đang làm carries once 'trang `#/quotes` với hành trình Chromium đã có': 1
+ok  Hạng mục đang làm carries once 'lượt 84 lấy khóa bằng mã `AD-58` viết tài liệu phần một và sửa lọc báo': 1
+ok  Hạng mục đang làm carries once '`AD-35` chờ chủ dự án (AD-49, cách đọc câu cổng) |': 1
+ok  one new line starting '| Việc kế |': 1
+ok  Việc kế carries once 'đã có mã phần một ở `4b4d231`, phép thử chèn đối thủ và hai sửa đổi ở ': 1
+ok  Việc kế carries once 'trang phần một `#/quotes` ở `46a3240` với hành trình Chromium đạt ở ba': 1
+ok  Việc kế carries once 'Việc kế: tài liệu phần một của `AD-58` và sửa lọc báo giá nháp rút chư': 1
+ok  one new line starting '| Lượt trước |': 1
+ok  Lượt trước carries once '2026-12-14, 02:49 đến ': 1
+ok  Lượt trước carries once '`AD-58` (IN_PROGRESS), không gọi mô hình. Trang phần một `#/quotes` (`': 1
+ok  Lượt trước carries once 'Hành trình Chromium (`tests/browser_quotes.py` + `tests/browser_commer': 1
+ok  Lượt trước carries once 'Bộ mặc định trên `46a3240`: 1157 thu thập, 722 đạt, 435 bỏ qua, 0 lỗi,': 1
+ok  Lượt trước carries once 'lượt thứ mười liên tiếp, trong khi lượt vẫn tới |': 1
+ok  one new line starting '| Lịch |': 1
+ok  Lịch carries once '(lần kiểm gần nhất 14/12/2026 lúc 02:46)': 1
+ok  Lịch carries once 'ở đầu mười lượt 74, 75, 76, 77, 78, 79, 80, 81, 82 và 83 liên tiếp': 1
+ok  Lịch carries once '(lượt này mở lúc 02:49, 8 phút sau khi lượt 82 nhả khóa lúc 02:41:09)': 1
+ok  Lịch carries once 'Tám mươi ba lượt định kỳ có khóa tính đến lượt này; trong đó tám mươi ': 1
+ok  Lịch carries once 'trong khi cả mười lượt vẫn được kích hoạt và tới': 1
+ok  Lịch carries once 'lần thứ 11 mở ở đầu lượt 90': 1
+ok  Lịch carries once 'lần kế ở đầu lượt 97 |': 1
+ok  one new line starting '| Sàn test |': 1
+ok  Sàn test carries once 'Mặc định (SQLite): chạy lại ở lượt ': 1
+ok  Sàn test carries once ' ngày 14/12/2026 trên cây `46a3240` (trang phần một của AD-58: bảy tệp': 1
+ok  Sàn test carries once '1157 phép thử thu thập, 722 đạt, 435 bỏ qua, 0 lỗi, 0 xfail, 43 subtes': 1
+ok  Sàn test carries once 'So với sàn trước đó (722 đạt, 435 bỏ qua): không đổi số.': 1
+ok  Sàn test carries once 'Trước đó, lượt 02:40 ngày 14/12/2026 trên cây `32daaa7` (': 1
+ok  counter row 'Lượt đã lấy khóa, tính dồn' == 83
+ok  counter row 'Trong đó có tiến triển' == 82
+ok  counter row 'Lượt có tiến triển từ review 8 gần nhất' == 1
+ok  counter row 'Lượt có tiến triển từ lần rà 32 gần nhất' == 17
+ok  one new checkpoint line
+ok  checkpoint carries once 'Việc ưu tiên: lượt 84 lấy khóa bằng mã `AD-58` (đang IN_PROGRESS; mã `': 1
+ok  checkpoint carries once '(1) sửa lọc hiển thị cho `client_viewer` để báo giá nháp bị rút trước ': 1
+ok  checkpoint carries once '(2) tài liệu phần một (ví dụ `docs/COMMERCIAL-QUOTES.md`) theo cấu trú': 1
+ok  checkpoint carries once 'Giữ quy định review lần thứ 10: tối đa 700 ký tự ở trường 10 và 500 ký': 1
+ok  checkpoint carries once 'Lịch: ở đầu mười lượt 74, 75, 76, 77, 78, 79, 80, 81, 82 và 83 liên ti': 1
+ok  checkpoint carries once 'Đầu lượt 84 nếu vẫn báo như vậy thì ghi lại và báo, không tự tạo lịch ': 1
+ok  section 7 row of AD-58 names run 83
+ok  the grown sheet fields are 10, 11, 14, 15: ['10', '11', '14', '15']
+ok  field 10 carries once 'trang phần một (`#/quotes`, `46a3240`) đạt ở 1440 px, 820 px và 390 px': 1
+ok  field 10 carries once 'Phát hiện khi xem ảnh 390 px: báo giá nháp bị rút trước khi gửi (`sent': 1
+ok  field 10 carries once 'Chưa làm: tài liệu phần một, hợp đồng và phụ lục, sửa lọc báo giá rút ': 1
+ok  field 11 carries once 'Kết quả lượt 83: `tests/browser_quotes.py` (2 hàm) + `tests/browser_co': 1
+ok  field 11 carries once 'khóa runtime `APPROVED` (không fingerprint mới). |': 1
+ok  field 14 carries once 'Thêm lượt 83: `$W/evidence/AD-58/browser-committed/` (18 ảnh và `brows': 1
+ok  field 14 carries once '`AD-58d-journeys-committed.log`': 1
+ok  field 14 carries once 'công cụ `$W/tmp/r83.py`. |': 1
+ok  field 15 carries once 'Bàn giao từ lượt 83: trang phần một ở `46a3240`; lượt 84 lấy khóa bằng': 1
+ok  field 15 carries once 'đóng ở mức L3 trong lab. |': 1
+ok  one new line starting '| Kiểm thử |': 1
+ok  Kiểm thử carries once 'Mặc định 1157 phép thử trên SQLite: 722 đạt, 435 bỏ qua, 0 lỗi, 0 xfai': 1
+ok  Kiểm thử carries once ', cây `46a3240`; sàn và lý do mỗi lần tăng ghi ở dòng «Sàn test»': 1
+ok  one new line starting '| Kế tiếp |': 1
+ok  Kế tiếp ends with run 83
+ok  archive: 4 lines = 1 journal + 1 decision + 2 measures (4)
+ok  row has 6 cells: | 2026-12-14, 02:49 đến 03:06 | AD-58 | Trang phần một của A
+ok  row has 6 cells: | 14/12/2026 | Trang biểu giá và báo giá phần một đặt ở màn 
+ok  row has 2 cells: | Bộ mặc định trên SQLite, cây `46a3240`, lượt 03:06 ngày 14
+ok  row has 2 cells: | `tests/browser_quotes.py` trên Chromium 159.0.8154.6, máy 
+ok  one lesson line 134: ['134. Mở ảnh ']
+ok  browser observations match preview
+ok  gone: 'ở đầu chín lượt 74' (0)
+ok  gone: 'trong khi cả chín lượt vẫn được kích hoạt' (0)
+ok  gone: 'Tám mươi hai lượt định kỳ' (0)
+ok  gone: 'tám mươi mốt lượt có tiến triển' (0)
+ok  gone: 'Đầu lượt 83 nếu vẫn báo như vậy' (0)
+ok  gone: 'Việc kế: trang của phần một của `AD-58` (hành trình Chromium)' (0)
+ok  gone: '| Lượt đã lấy khóa, tính dồn | 82 |' (0)
+ok  gone: '| Trong đó có tiến triển | 81 |' (0)
+ok  gone: '| Lượt có tiến triển từ review 8 gần nhất | 0 |' (0)
+ok  gone: '| Lượt có tiến triển từ lần rà 32 gần nhất | 16 |' (0)
+BAD checks: 0

@@ -1,0 +1,28 @@
+== reader report: 03:10
+ugrep: error: error at position 83
+bf][\x80-\xbf]*){0,200}
+                       \___exceeds complexity limits
+
+
+== ledger: 03:10
+ugrep: error: error at position 98
+10(?:[^\n\x80-\xbf][\x80-\xbf]*){0,80}
+         exceeds complexity limits___/
+
+
+== archive: 03:10
+1
+== lessons tail
+�� đâu cũng được: ở lượt 107 script lấy số liệu của review bắt nhầm commit của lượt trước vì chủ đề của nó nhắc lượt này; và cửa sổ của một lần review lấy từ dòng lượt viết lần review trước trong lưu trữ, không từ nhãn giờ ở dòng «Lịch» (nhãn là giờ ghi sổ, không phải giờ mở khóa). Lượt 107.
+
+== field 8 of AD-60
+2:247:| 8. Functional requirements | Ti�
+== changed files floor tree..HEAD
+docs/AMC-AUTO-DEV-ARCHIVE.md
+docs/AMC-AUTO-DEV-LEDGER.md
+docs/AMC-AUTO-DEV-LESSONS.md
+docs/INFLUENCE-OPERATIONS.md
+== last lessons numbers
+153. 
+154. 
+155. 

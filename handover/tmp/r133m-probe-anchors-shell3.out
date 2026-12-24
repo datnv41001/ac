@@ -1,0 +1,18 @@
+===== r133_c.sh: 5 lines to look at
+12: # and $W/tmp/run_release.py. NO review at the head of this run. Refuses a dirty tree, a wrong HEAD (cef150e or the item
+28: "AD-61 part two tests:"*) HAS_ITEM=1 ;;
+29: *) HAS_ITEM=0; [ "$(git rev-parse --short HEAD)" = "cef150e" ] || { echo "REHEARSAL HEAD IS NEITHER THE ITEM COMMIT NOR cef150e"; exit 1; } ;;
+39: [ "$(git rev-parse --short HEAD)" = "cef150e" ] || { echo "HEAD MOVED WITHOUT AN ITEM COMMIT"; exit 1; }
+122: git log -3 --format='%h %ci %s' | cut -c1-132
+===== r133m_locktest.sh: 11 lines to look at
+3: # run-begin) and of tmp/r133m_marker.sh in a SANDBOX under tmp — a fake W (main = a shared clone at cef150e, a fake lab/auto.env,
+16: git clone -q --shared "$REAL/main" "$S/main" && git -C "$S/main" reset -q --hard cef150e
+23: [ "$(git -C "$S/main" rev-parse --short HEAD)" = "cef150e" ] || { echo "THE SANDBOX CLONE IS NOT AT cef150e"; exit 1; }
+40: echo "=== 2. marker again (must refuse)"
+71: echo "=== 13. HEAD moved (must refuse)"; git -C "$S/main" reset -q --hard cef150e~1
+72: check REFUSE "HEAD MOVED" env R133_W="$SB" R133_CHECK_ONLY=1 R133_TOOLS="$TOOLS" bash "$L"; git -C "$S/main" reset -q --hard cef150e
+81: echo "=== 18. the floor check with a copy of the lock script whose floor differs OUTSIDE docs/ (13eddc9: before the page change of run 127 and the tests of part one — must refuse)"
+82: sed 's/FLOOR=45abeb3/FLOOR=13eddc9/' "$L" > "$S/r133m_lock_floor.sh"; cmp -s "$L" "$S/r133m_lock_floor.sh" && { echo "NOT OK the sed changed nothing"; FAIL=$((FAIL + 1)); }
+85: echo "=== 19. the floor check with a copy whose floor differs in docs/ only (cef150e itself: the records commit of run 132 on the floor tree — must pass)"
+86: sed 's/FLOOR=45abeb3/FLOOR=cef150e/' "$L" > "$S/r133m_lock_floordocs.sh"
+87: check PASS "the code tree outside docs/ equals the tree of cef150e" env R133_W="$SB" R133_CHECK_ONLY=1 R133_TOOLS="$TOOLS" bash "$S/r133m_lock_floordocs.sh"

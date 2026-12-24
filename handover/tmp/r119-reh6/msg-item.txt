@@ -1,0 +1,27 @@
+AD-59 part two code: proration preview, trial and credits — 003_balance.sql raises the billing line to [1, 2, 3]
+
+The sheet of part two was amended and committed BEFORE this code (89b65df: fields 8, 9 and 11). One commit of
+11 item files plus the runtime lock record:
+
+- migrations/billing/003_balance.sql (new): billing line version 3 — the trial_end column of subscriptions, written
+  once at subscribe time, and the append-only table billing_credits of one tenant; the fixed-column trigger of the
+  subscription gains trial_end; the ledger ends with the version row.
+- migrations/apply.py: the publisher registers 003_balance.sql (the design brief had omitted it; the main session
+  added the registration on the clone before the lab rehearsal).
+- migrations/billing_contract.py: the startup gate demands [1, 2, 3]; tests/test_billing.py keeps its gate test true.
+- app/billing_models.py: Subscription.trial_end and the BillingCredit mirror; app/billing.py: the trial
+  (Subscribe.trial_days, GET /subscription answers trial_end); app/billing_invoicing.py: the trial period opens no
+  invoice; app/billing_balance.py (new): the proration preview that writes nothing and the credits routes
+  (3 routes in the new module); app/main.py includes the new router. Rule added in review: an invoice that
+  carries credit is not voided (409 in void_invoice, before any write).
+  Known limit: this check sits in the route and locks no row; on PostgreSQL a use and a void of the same invoice at the
+  same instant could both pass it. A rule at the database level belongs to part three.
+- tests/test_billing_balance.py (new, 7 test functions, the pure arithmetic with the hand numbers of the design);
+  tests/test_body_identifier_inventory.py pins POST /credits (invoice_id, credit_id).
+
+The fingerprint of the uncommitted tree was recorded before the migrate command of the lock phase (no. 220, 944ffb4d9f53);
+that command found the lab already at version 3: 003_balance.sql had first been applied during the pre-lock rehearsal on a
+scratch clone whose own lock record carried the same runtime tree;
+targeted tests on SQLite 20 passed 15 skipped (9.18 s), 35 passed on the lab branch (40.00 s);
+ruff clean. The default suite follows on the clean tree of this commit; run 119 records its numbers
+(a new floor: the new test file adds tests to the default suite).

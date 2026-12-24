@@ -1,0 +1,1 @@
+Lượt 103 (AD-54a): sửa gốc thứ tự lịch sử duyệt khi đồng hồ thô ở 6dac3ab; bộ mặc định sau khi sửa 759 đạt, 475 bỏ qua, 0 lỗi, sàn mới; phiếu AD-54 ở mục 8, hạng mục còn IN_PROGRESS, đóng ở mức L3 ở lượt 104

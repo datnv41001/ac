@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r115.py", line 177, in <module>
+    assert SUBJ[DOC1].startswith("AD-60 module documentation: docs/INFLUENCE-OPERATIONS.md") and SUBJ[CODE1].startswith("AD-60 withdrawal path") and SUBJ[SHEET110].startswith("AD-60 run 110 sheet")
+                                                                                                                                                     ~~~~^^^^^^^^^^
+KeyError: '3831068'

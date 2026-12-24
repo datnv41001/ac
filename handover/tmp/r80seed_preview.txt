@@ -1,0 +1,19 @@
+r80seed: ledger lines 1, archive lines 1, lesson lines 1, problems 3
+
+LEDGER
+
+| Gieo lỗi | 987654 |
+
+ARCHIVE
+
+| x | Gieo lỗi đủ dài để ra khỏi cửa sổ | 987654 | x | y | Vòng tự động |
+
+LESSONS
+
+131. Gieo lỗi đủ dài để ra khỏi cửa sổ của số đánh dấu bài học rồi mới tới số gieo 987654.
+
+PROBLEMS
+
+0: NUMBER NOT A FACT: 987654 in …| Gieo lỗi | 987654 |…
+1: NUMBER NOT A FACT: 987654 in …học rồi mới tới số gieo 987654.…
+2: NUMBER NOT A FACT: 987654 in …dài để ra khỏi cửa sổ | 987654 | x | y | V…

@@ -1,0 +1,33 @@
+=== seed 1 (exit 0)
+seed 1: 2 of 66 checks RED: counters [132, 129, 2, 45, 0, 0] (both since-counters reset by the | the facts file agrees with the ledger: counters, head, shape, guar
+RED seed 1: 2 of 66 checks went red
+=== seed 2 (exit 0)
+seed 2: 1 of 47 checks RED:  the seed-2 fault broke a check: StopIteration: 
+RED seed 2: 1 of 47 checks went red
+=== seed 3 (exit 0)
+seed 3: 1 of 66 checks RED: section 9: the fourth ra-32 paragraph stands DIRECTLY after the th
+RED seed 3: 1 of 66 checks went red
+=== seed 4 (exit 0)
+seed 4: 1 of 66 checks RED: «Việc kế»: the review clause says 16 written at run 131, 17 opens 
+RED seed 4: 1 of 66 checks went red
+=== seed 5 (exit 0)
+seed 5: 1 of 66 checks RED: «Sàn test»: the new floor head at 45abeb3 (1325/801/524/43), the d
+RED seed 5: 1 of 66 checks went red
+=== seed 6 (exit 0)
+seed 6: 1 of 47 checks RED:  the seed-6 fault broke a check: StopIteration: 
+RED seed 6: 1 of 47 checks went red
+=== seed 7 (exit 0)
+seed 7: 1 of 66 checks RED: mutation log: the RESULT line 6 of 6 with 3 of 3 controls, the tre
+RED seed 7: 1 of 66 checks went red
+=== seed 8 (exit 0)
+seed 8: 1 of 66 checks RED: the note of the ra-32 counter stays byte for byte
+RED seed 8: 1 of 66 checks went red
+=== seed 10 (exit 0)
+seed 10: 1 of 66 checks RED: the journal: the row of run 131 on top (5 cells), then run 130, no
+RED seed 10: 1 of 66 checks went red
+=== seed 11 (exit 0)
+seed 11: 1 of 66 checks RED: the review block: the «Phạm vi» says the strategy is in the fourth
+RED seed 11: 1 of 66 checks went red
+=== seed 12 (exit 0)
+seed 12: 1 of 66 checks RED: «Kế tiếp»: the segment of run 131 names the item commit, the two a
+RED seed 12: 1 of 66 checks went red

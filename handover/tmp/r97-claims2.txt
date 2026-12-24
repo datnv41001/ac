@@ -1,0 +1,116 @@
+row @13 ('| Milestone | M1 đã chốt ở L3 trong lab. M2 · năng') is in section @6 ## 0. Trạng thái hiện tại
+row @19 ('| Blocker | Không (mục 11) |') is in section @6 ## 0. Trạng thái hiện tại
+row @184 ('| AD-52 | 2 · Trạng thái tenant tạm ngưng: mọi tha') is in section @126 ## 7. Hạng mục
+row @263 ('**M2 · Năng lực AI: đo thật và quyết định model.**') is in section @255 ## 9. Milestone hiện tại và tiêu chí
+row @368 ('| AGY-03 ở sandbox (AD-07, lượt 09:19): chữ ký là ') is in section @329 ## 11. Rủi ro và blocker
+row @369 ('| SAA-05 ở sandbox (AD-08, lượt 10:32): cổng cấp v') is in section @329 ## 11. Rủi ro và blocker
+row @370 ('| MKT-14 ở sandbox (AD-09, lượt 12:04): «bàn giao»') is in section @329 ## 11. Rủi ro và blocker
+row @409 ('| Blocker | Không |') is in section @390 ## 12. Bảng điều khiển và chi phí
+raw helper definitions: def raw_sqlstate(@70, def raw_sequence(@85, def raw_update(@102
+names used in the part-five tests: raw_sqlstate, raw_update
+== test_outcomes_are_summed_when_read_and_reconciled_only_with_a_receipt_digest (6985 chars)
+   assert (first["prospect_id"], first["draft_id"], first["post_address"], first["posted_on"], first["source"], first["source_date"], first["status"],
+   assert [first[count] for count in COUNTS] == [12000, 5400, 310, 12]
+   assert create(api, mine, editor, first_body)["id"] == first["id"]
+   assert summary == {"computed_at": "2027-03-10T09:00:00+00:00", "reconciled": totals(), "declared": totals(count=2, reach=20000, views=8400, interactions=460, reposts=16)}
+   assert [row["id"] for row in api.get(mine, headers=alice["headers"]).json()] == [first["id"], second["id"]]
+   for broken in ({"source": "   "}, {"source": None}, {"source_date": None}, {"source_date": "2027-03-01"}, {"reach": -1}, {"posted_on": "not a date"}):
+   assert api.post(mine, headers=editor["headers"], json=outcome(prospect_id=kol["id"]) | broken).status_code == 422, broken
+   assert api.post(mine, headers=editor["headers"], json=outcome(prospect_id=kol["id"], draft_id=letter["id"])).status_code == 422
+   assert api.post(mine, headers=editor["headers"], json=outcome()).status_code == 422
+   assert api.put(url + "/receipt", headers=editor["headers"], json={"expected_version": 1}).status_code == 422
+   assert api.put(url + "/receipt", headers=editor["headers"], json=receipt(first, digest=RECEIPT.upper())).status_code == 422
+   assert api.put(url + "/receipt", headers=editor["headers"], json=receipt(first, digest=RECEIPT[:63])).status_code == 422
+   assert (sealed.status_code, sealed.json()["status"], sealed.json()["receipt_digest"], sealed.json()["reconciled_at"], sealed.json()["reconciled_by"],
+   assert summary == {"computed_at": "2027-03-10T09:05:00+00:00",
+   assert api.get(mine + "/summary", headers=alice["headers"], params={"prospect_id": kol["id"]}).json()["declared"] == totals()
+   assert api.get(mine + "/summary", headers=alice["headers"], params={"draft_id": letter["id"]}).json()["declared"] == totals(count=1, reach=8000, views=3000, interactions=150, reposts=4)
+   assert [row["id"] for row in api.get(mine, headers=alice["headers"], params={"draft_id": letter["id"]}).json()] == [second["id"]]
+   assert api.get(mine + "/summary", headers=editor["headers"], params={"prospect_id": alice["id"]}).status_code == 404
+   for _ in range(2):
+   assert api.post(mine, headers=alice["headers"], json=outcome(prospect_id=kol["id"])).status_code == 404
+   assert api.put(mine + f"/{second['id']}/receipt", headers=alice["headers"], json=receipt(second)).status_code == 404
+   assert (empty["reconciled"], empty["declared"]) == (totals(), totals())
+== test_only_this_tenant_and_this_client_see_or_change_outcomes_and_the_database_keeps_the_rules (8628 chars)
+   def writes(headers):
+   for outsider in (stranger, bob):
+   for _ in range(2):
+   for response in (api.get(mine, headers=outsider["headers"]), api.get(url, headers=outsider["headers"]),
+   assert response.status_code == 404, response.text
+   for _ in range(2):
+   for response in (*writes(alice["headers"]), *writes(viewer["headers"])):
+   assert response.status_code == 404, response.text
+   assert [item["id"] for item in api.get(mine, headers=alice["headers"]).json()] == [row["id"]]
+   assert api.get(mine + "/summary", headers=alice["headers"]).json()["declared"]["count"] == 1
+   for hidden in (bob, stranger):
+   with Session(bind) as db:
+   assert db.execute(text("SELECT id FROM influence_outcomes")).all() == []
+   for allowed in (editor, alice):
+   with Session(bind) as db:
+   assert [r[0] for r in db.execute(text("SELECT id FROM influence_outcomes WHERE id=:id"), {"id": row["id"]}).all()] == [row["id"]]
+   def born(who, prospect=None, brief_id=brief["id"]):
+   assert raw_sqlstate(bind, editor, tenant, ins, born(editor)) is None
+   assert raw_sqlstate(bind, editor, tenant, ins.replace(":p, NULL", "NULL, :p"), born(editor, prospect=letter["id"])) is None
+   assert raw_sqlstate(bind, alice, tenant, ins, born(alice)) == "42501"
+   assert raw_sqlstate(bind, stranger, tenant, ins, born(stranger)) == "42501"
+   assert raw_sqlstate(bind, editor, tenant, ins, born(editor, prospect=alice["id"])) == "42501"
+   assert raw_sqlstate(bind, editor, tenant, ins.replace("'declared', NULL, NULL, NULL", "'reconciled', :dg, clock_timestamp(), :u"), born(editor) | {"dg": RECEIPT}) == "42501"
+   assert raw_sqlstate(bind, editor, tenant, ins, born(editor, prospect=other_kol["id"])) == "42501"
+   assert raw_sqlstate(bind, editor, tenant, ins, born(editor, brief_id=sketch["id"])) == "42501"
+   assert raw_sqlstate(bind, editor, tenant, ins.replace("'Raw source, synthetic'", "'   '"), born(editor)) == "23514"
+   assert raw_sqlstate(bind, editor, tenant, ins.replace(":p, NULL", "NULL, NULL"), born(editor)) == "42501"
+   assert raw_sqlstate(bind, editor, tenant, ins.replace(":p, NULL", ":p, :p"), born(editor)) == "42501"
+   assert raw_sqlstate(bind, editor, tenant, ins.replace("1000, 400", "-1, 400"), born(editor)) == "23514"
+   assert raw_sqlstate(bind, editor, tenant, ins.replace("'2027-03-09'", "NULL"), born(editor)) == "23502"
+   assert raw_sqlstate(bind, editor, tenant, sealed_receipt, fid | {"u": editor["id"], "dg": dg}) is None
+   assert raw_sqlstate(bind, editor, tenant, sealed_receipt, fid | {"u": other["id"], "dg": dg}) == "55000"
+   assert raw_sqlstate(bind, editor, tenant, reconciling.format(digest=""), fid | {"u": editor["id"]}) == "42501"
+   assert raw_sqlstate(bind, editor, tenant, sealed_receipt.replace("version+1", "version+2"), fid | {"u": editor["id"], "dg": dg}) == "55000"
+   assert raw_update(bind, alice, tenant, sealed_receipt, {"id": fresh["id"], "u": alice["id"], "dg": dg}) == (None, 0)
+   assert raw_update(bind, editor, tenant, sealed_receipt, {"id": fresh["id"], "u": editor["id"], "dg": dg}) == (None, 1)
+   assert raw_sqlstate(bind, editor, tenant, "UPDATE influence_outcomes SET source='Another source' WHERE id=:id", fid) == "42501"
+   assert raw_sqlstate(bind, editor, tenant, "UPDATE influence_outcomes SET updated_at=clock_timestamp() WHERE id=:id", fid) == "55000"
+   assert raw_sqlstate(bind, editor, tenant, "DELETE FROM influence_outcomes WHERE id=:id", fid) == "42501"
+   assert (sealed["status"], sealed["version"], sealed["reconciled_by"]) == ("reconciled", 2, editor["id"])
+   assert raw_sqlstate(bind, editor, tenant, sealed_receipt, fid | {"u": editor["id"], "dg": dg}) == "55000"
+   assert raw_sqlstate(bind, editor, tenant, "UPDATE influence_outcomes SET status='declared', receipt_digest=NULL, reconciled_at=NULL, reconciled_by=NULL, version=version+1, updated_at=clock_t
+   assert raw_sqlstate(bind, editor, tenant, "UPDATE influence_outcomes SET reconciled_at=reconciled_at + interval '1 hour' WHERE id=:id", fid) == "55000"
+== test_every_staff_write_on_an_outcome_leaves_one_audit_event (1961 chars)
+   assert audit_of(brief["id"]) == sorted(before + events)
+   assert create(api, mine, editor, body)["id"] == row["id"]
+   assert audit_of(brief["id"]) == sorted(before + events)
+   assert (sealed.status_code, sealed.json().get("status"), sealed.json().get("version")) == (200, "reconciled", 2), sealed.text
+   assert audit_of(brief["id"]) == sorted(before + events)
+   assert api.get(mine + "/summary", headers=alice["headers"]).status_code == 200
+   assert api.get(mine, headers=alice["headers"]).status_code == 200
+   assert audit_of(brief["id"]) == sorted(before + events)
+== test_rival_writes_reach_every_refusal_of_the_outcome_paths_and_the_sqlite_guards_hold (9005 chars)
+   def rival(who, statement, names):
+   assert (standing["status"], standing["version"], standing["reconciled_by"], standing["receipt_digest"]) == ("reconciled", 2, owner["id"], RECEIPT)
+   def refused_by(exc_factory, call, word):
+   assert [event for event in audit_of(brief["id"]) if event[0].startswith("influence.outcome_")] == [("influence.outcome_added", editor["id"])]
+   def run(*statements):
+   with Session(bind) as s, s.begin():
+   for statement, values in statements:
+   def fresh(**changes):
+   assert not run((plain, fresh())), messages[-1:]
+   assert not run((line.format(prospect="NULL", draft=":l", status="declared", time="NULL", version=1), fresh())), messages[-1:]
+   assert run((plain, fresh(b=sketch["id"])))
+   assert run((line.format(prospect=":p", draft="NULL", status="declared", time="NULL", version=2), fresh()))
+   assert run((line.format(prospect=":p", draft="NULL", status="declared", time="CURRENT_TIMESTAMP", version=1), fresh()))
+   assert run((line.format(prospect=":p", draft=":l", status="declared", time="NULL", version=1), fresh()))
+   assert run((line.format(prospect="NULL", draft="NULL", status="declared", time="NULL", version=1), fresh()))
+   assert run((plain, fresh(p=alice["id"])))
+   assert run((plain, fresh(p=other_kol["id"])))
+   assert run(("UPDATE influence_outcomes SET source='Another source', updated_at=CURRENT_TIMESTAMP WHERE id=:id", {"id": row["id"]}))
+   assert run(("UPDATE influence_outcomes SET updated_at=CURRENT_TIMESTAMP WHERE id=:id", {"id": row["id"]}))
+   assert run((sealing.format(digest="", time="", step=1), {"id": row["id"]}))
+   assert run((sealing.format(digest=", receipt_digest=:dg", time=", reconciled_at=CURRENT_TIMESTAMP", step=2), {"id": row["id"], "dg": RECEIPT}))
+   assert run((sealing.format(digest=", receipt_digest='abc'", time=", reconciled_at=CURRENT_TIMESTAMP, reconciled_by=:u", step=1), {"id": row["id"], "u": editor["id"]}))
+   assert run((sealing.format(digest=", receipt_digest=:dg", time=", reconciled_at=CURRENT_TIMESTAMP, reconciled_by=:u", step=1), {"id": row["id"], "u": editor["id"], "dg": RECEIPT.upper()}))
+   assert not run((sealing.format(digest=", receipt_digest=:dg", time=", reconciled_at=CURRENT_TIMESTAMP, reconciled_by=:u", step=1), {"id": row["id"], "u": editor["id"], "dg": RECEIPT})), mess
+   assert api.get(url, headers=editor["headers"]).json()["status"] == "reconciled"
+   assert run((sealing.format(digest=", receipt_digest=:dg", time=", reconciled_at=CURRENT_TIMESTAMP, reconciled_by=:u", step=1), {"id": row["id"], "u": editor["id"], "dg": RECEIPT}))
+   assert run(("UPDATE influence_outcomes SET status='declared', receipt_digest=NULL, reconciled_at=NULL, reconciled_by=NULL, version=version+1, updated_at=CURRENT_TIMESTAMP WHERE id=:id", {"id
+   assert run(("UPDATE influence_outcomes SET reconciled_at=CURRENT_TIMESTAMP, updated_at=CURRENT_TIMESTAMP WHERE id=:id", {"id": row["id"]}))
+   assert run(("DELETE FROM influence_outcomes WHERE id=:id", {"id": sealed["id"]}))

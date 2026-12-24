@@ -1,0 +1,18 @@
+rehearsal: r130: ledger lines 31, archive lines 5, lesson lines 0, problems 0
+real     : r130: ledger lines 31, archive lines 5, lesson lines 0, problems 0
+normalised tokens (HASH, CLOCK, ISO, GAP): rehearsal [108, 174, 3, 2] | real [108, 174, 3, 2]
+DIFFERENT after normalisation: 49 vs 49 lines
+--- rehearsal
++++ real
+@@ -9 +9 @@
+-| Chờ chủ dự án | Hai gói quyết định XD-01, XD-02 (mục 10); bốn đề xuất chờ duyệt ở lưu trữ phần G: G-7 (phiên giữ khóa bị gián đoạn rồi tiếp tục), G-8 (một lượt nghiên cứu của AD-20 xen giữa các nhóm của AD-05), G-9 (độ rộng của phép quét dòng 3) và G-10 (một hạng mục về chất lượng đầu ra của các vai AI trước AD-58, AD-57, AD-60, AD-59; đề xuất ở lượt 74, ghi vào dòng này ở lượt 82). Một câu hỏi
++| Chờ chủ dự án | Hai gói quyết định XD-01, XD-02 (mục 10); bốn đề xuất chờ duyệt ở lưu trữ phần G: G-7 (phiên giữ khóa bị gián đoạn rồi tiếp tục), G-8 (một lượt nghiên cứu của AD-20 xen giữa các nhóm của AD-05), G-9 (độ rộng của phép quét dòng 3) và G-10 (một hạng mục về chất lượng đầu ra của các vai AI trước AD-58, AD-57, AD-60, AD-59; đề xuất ở lượt 74, ghi vào dòng này ở lượt 82). Một câu hỏi
+@@ -26 +26 @@
+-| 8. Functional requirements | Phần một (T-03): (a) commercial và (b) influence — tính chất cần phép thử: một lệnh SQL thô dời con trỏ bản tới một bản tồn tại do người khác viết thì bị từ chối với sqlstate 42501 (mệnh đề tác giả: `sow_pointer` ở `migrations/commercial/001_sow.sql` dòng 59-64; `influence_item_step` ở `migrations/influence/001_briefs.sql` dòng 114-129); đối chứng: dời tới bản do ch
++| 8. Functional requirements | Phần một (T-03): (a) commercial và (b) influence — tính chất cần phép thử: một lệnh SQL thô dời con trỏ bản tới một bản tồn tại do người khác viết thì bị từ chối với sqlstate 42501 (mệnh đề tác giả: `sow_pointer` ở `migrations/commercial/001_sow.sql` dòng 59-64; `influence_item_step` ở `migrations/influence/001_briefs.sql` dòng 114-129); đối chứng: dời tới bản do ch
+@@ -39 +39 @@
+-| <ISO>, <CLOCK> đến <CLOCK> | AD-61 | Mở hạng mục bằng phiếu 15 trường ở mục 8 trước khi viết mã, dòng hạng mục sang IN_PROGRESS; không đổi mã, không chạy test (không tệp nào dưới `app/`, `migrations/`, `tests/` thay đổi, nên bộ mặc định không có gì để chạy lại theo mục 5: «Toàn bộ bộ mặc định khi có thay đổi mã»); sàn giữ số đo trên cây `<HASH>` (1319 thu thập, 798 đạt, 521 bỏ qua, 43 subtest).
++| <ISO>, <CLOCK> đến <CLOCK> | AD-61 | Mở hạng mục bằng phiếu 15 trường ở mục 8 trước khi viết mã, dòng hạng mục sang IN_PROGRESS; không đổi mã, không chạy test (không tệp nào dưới `app/`, `migrations/`, `tests/` thay đổi, nên bộ mặc định không có gì để chạy lại theo mục 5: «Toàn bộ bộ mặc định khi có thay đổi mã»); sàn giữ số đo trên cây `<HASH>` (1319 thu thập, 798 đạt, 521 bỏ qua, 43 subtest).
+@@ -43 +43 @@
+-| 18/12/2026 | Mã và phép thử đọc bằng lệnh | `migrations/commercial/001_sow.sql` (dòng 59-64), `migrations/influence/001_briefs.sql` (dòng 114-129 và 68-75), `migrations/support_desk/001_incidents.sql` (dòng 64-100), `app/influence.py` (dòng 283), `tests/test_billing.py` (dòng 351-357), `tests/test_error_response_hygiene.py` (ROUTES dòng 18), bốn tệp `app/static/*-desk.js`, quét `tests/` | Mã hi
++| 18/12/2026 | Mã và phép thử đọc bằng lệnh | `migrations/commercial/001_sow.sql` (dòng 59-64), `migrations/influence/001_briefs.sql` (dòng 114-129 và 68-75), `migrations/support_desk/001_incidents.sql` (dòng 64-100), `app/influence.py` (dòng 283), `tests/test_billing.py` (dòng 351-357), `tests/test_error_response_hygiene.py` (ROUTES dòng 18), bốn tệp `app/static/*-desk.js`, quét `tests/` | Mã hi

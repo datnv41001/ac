@@ -1,0 +1,45 @@
+MUTATE(rehearsal) start 21:56:28
+driver exit 0 (log /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r125-w0/logs/AD-59k-mut-reh2.log)
+mutation 1 (conflict_of, the refusal of the database function (55000) is no longer a 409): KILLED | pytest exit 1 | test_probe[sqlite] stayed green; test_probe[postgres] red
+mutation 2 (conflict_of, the two refusals of a unique violation are swapped): KILLED | pytest exit 1 | test_probe red
+mutation 3 (conflict_of, the refusal of a key that arrived twice at once carries another text): KILLED | pytest exit 1 | test_probe red
+mutation 4 (conflict_of, the conflict of a key used for other content carries another text (PostgreSQL arm)): KILLED | pytest exit 1 | test_probe[sqlite] stayed green; test_probe[postgres] red
+mutation 5 (conflict_of, the refusal payment_paid is no longer a 409): KILLED | pytest exit 1 | test_probe[sqlite] stayed green; test_probe[postgres] red
+mutation 6 (conflict_of, the refusal refund_amount is no longer a 409): KILLED | pytest exit 1 | test_probe[sqlite] stayed green; test_probe[postgres] red
+mutation 7 (conflict_of, the refusal policy_version is no longer a 409): KILLED | pytest exit 1 | test_probe[sqlite] stayed green; test_probe[postgres] red
+mutation 8 (add_payment, a failure of another kind becomes a refusal on the payment route): KILLED | pytest exit 1 | test_probe red
+mutation 9 (add_refund, a failure of another kind becomes a refusal on the refund route): KILLED | pytest exit 1 | test_probe red
+mutation 10 (decide_refund, a failure of another kind becomes a refusal on the decision route): KILLED | pytest exit 1 | test_probe red
+mutation 11 (record_refund, a failure of another kind becomes a refusal on the record route): KILLED | pytest exit 1 | test_probe red
+mutation 12 (run_schedule, a failure of another kind becomes a refusal on the dunning run): KILLED | pytest exit 1 | test_probe red
+mutation 13 (set_policy, a failure of another kind becomes a refusal on the policy route): KILLED | pytest exit 1 | test_probe red
+mutation 14 (add_payment, a refusal of the database function becomes a 500 on the payment route): KILLED | pytest exit 1 | test_probe[sqlite] stayed green; test_probe[postgres] red
+mutation 15 (add_refund, a refusal of the database function becomes a 500 on the refund route): KILLED | pytest exit 1 | test_probe[sqlite] stayed green; test_probe[postgres] red
+mutation 16 (decide_refund, a refusal of the database function becomes a 500 on the decision route): KILLED | pytest exit 1 | test_probe[sqlite] stayed green; test_probe[postgres] red
+mutation 17 (record_refund, a refusal of the database function becomes a 500 on the record route): KILLED | pytest exit 1 | test_probe[sqlite] stayed green; test_probe[postgres] red
+mutation 18 (set_policy, a refusal of the database function becomes a 500 on the policy route): KILLED | pytest exit 1 | test_probe[sqlite] stayed green; test_probe[postgres] red
+mutation 19 (add_payment, the conflict of a used key carries another text on SQLite (payment)): KILLED | pytest exit 1 | test_probe[sqlite] red; test_probe[postgres] stayed green
+mutation 20 (add_refund, the conflict of a used key carries another text on SQLite (refund)): KILLED | pytest exit 1 | test_probe[sqlite] red; test_probe[postgres] stayed green
+mutation 21 (write_payment, the refusal of a paid invoice carries the text of another refusal): KILLED | pytest exit 1 | test_probe[sqlite] red; test_probe[postgres] stayed green
+mutation 22 (write_payment, the refusal above what the invoice owes carries the text of another refusal): KILLED | pytest exit 1 | test_probe[sqlite] red; test_probe[postgres] stayed green
+mutation 23 (write_payment, the refusal of an invoice that is not open carries the text of another refusal): KILLED | pytest exit 1 | test_probe[sqlite] red; test_probe[postgres] stayed green
+mutation 24 (write_payment, the replay refusal of a payment that collided carries another text): KILLED | pytest exit 1 | test_probe red
+mutation 25 (write_refund, the refusal of a refund on a failed payment carries the text of another refusal): KILLED | pytest exit 1 | test_probe[sqlite] red; test_probe[postgres] stayed green
+mutation 26 (write_refund, the refusal above what was recorded as success carries the text of another refusal): KILLED | pytest exit 1 | test_probe[sqlite] red; test_probe[postgres] stayed green
+mutation 27 (write_refund, the replay refusal of a refund that collided carries another text): KILLED | pytest exit 1 | test_probe red
+mutation 28 (write_decision, the refusal of a stale version carries the text of another refusal at the decision): KILLED | pytest exit 1 | test_probe[sqlite] red; test_probe[postgres] stayed green
+mutation 29 (write_decision, the refusal of a request no longer waiting carries the text of another refusal at the decision): KILLED | pytest exit 1 | test_probe[sqlite] red; test_probe[postgres] stayed green
+mutation 30 (write_decision, the refusal of an approval above what was recorded carries the text of another refusal): KILLED | pytest exit 1 | test_probe[sqlite] red; test_probe[postgres] stayed green
+mutation 31 (write_record, the refusal of a stale version carries the text of another refusal at the record): KILLED | pytest exit 1 | test_probe[sqlite] red; test_probe[postgres] stayed green
+mutation 32 (write_record, the refusal of a request not approved carries the text of another refusal at the record): KILLED | pytest exit 1 | test_probe[sqlite] red; test_probe[postgres] stayed green
+mutation 33 (set_policy, a triple of days that does not grow is accepted): KILLED | pytest exit 1 | test_probe[sqlite] red; test_probe[postgres] red
+mutation 34 (set_policy, the refusal of a stale policy version carries the text of another refusal): KILLED | pytest exit 1 | test_probe[sqlite] red; test_probe[postgres] stayed green
+mutation 35 (set_policy, a first policy is accepted with a version other than 0): KILLED | pytest exit 1 | test_probe[sqlite] red; test_probe[postgres] stayed green
+mutation 36 (write_run, an attempt stopped already is run and counted again): KILLED | pytest exit 1 | test_probe[sqlite] red; test_probe[postgres] stayed green
+control payment (test_two_payments_reach_the_total_and_a_third_is_refused, no change at all): SURVIVED | pytest exit 1 | test_probe[sqlite] stayed green; test_probe[postgres] stayed green
+control collide (test_two_arrivals_with_one_request_key_collide_in_the_write_of_a_payment_and_of_a_refund, no change at all): SURVIVED | pytest exit 1 | test_probe stayed green
+control late (test_a_late_run_that_succeeds_pays_once_and_stops_the_rest, no change at all): SURVIVED | pytest exit 1 | test_probe[sqlite] stayed green; test_probe[postgres] stayed green
+tree before the mutations: [' M app/billing_payments.py', ' M tests/test_billing_payments.py'] | after: [' M app/billing_payments.py', ' M tests/test_billing_payments.py']
+RESULT: 36 of 36 mutations killed; controls that stayed green: 3 of 3
+MUTATE(rehearsal) end 22:00:27
+exit 0

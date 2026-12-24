@@ -1,0 +1,8 @@
+rows holding the needle: 1 | ledger row index [372]
+row start [0:90]: | MKT-14 ở sandbox (AD-09, lượt 12:04): «bàn giao» của brief chỉ là một lượt chuyển trạng 
+cells: 4
+  cell 0 [1415]: | MKT-14 ở sandbox (AD-09, lượt 12:04): «bàn giao» của brief chỉ là một lượt chuyển trạng thái của module, chưa nối vào đường bàn giao bản giao hay đường điều phối thật; người duyệt là người liên hệ của khách trong tenant, tenant 
+  cell 1 [105]: Người đọc «đã bàn giao» của brief thành bản giao thật đã đi; tenant in-house đọc module là dùng được ngay
+  cell 2 [88]: Vòng tự động; chủ dự án quyết ai duyệt ở tenant in-house, có cần bước duyệt nội bộ không
+  cell 3 [34]: Mở từ lượt 11:22 ngày 13/12/2026 |
+section of the row: 11

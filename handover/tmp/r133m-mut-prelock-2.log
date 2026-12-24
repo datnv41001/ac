@@ -1,0 +1,14 @@
+mutation 1: echo ... KILLED | pytest exit 1 | judged on the SQLite arm: 8 of 8 variants red (sqlite-database-billing, sqlite-database-commercial, sqlite-database-influence, sqlite-database-support, sqlite-service-billing, sqlite-service-commercial, sqlite-service-influence, sqlite-service-support) | the same mutant on the lab arm (for the record): 16 of 16 variants red, pytest exit 1
+   E   AssertionError: {"detail":"RuntimeError: synthetic service failure SYNTHETIC-SIGNING-KEY-a4162e6efc7e47868f444e619bfa61f9 SYNTHETIC-NOTE-OF-ANOTHER-TENANT-a4162e6efc7e47868f444e619bfa61f9"}
+   E   assert not True
+mutation 2: trace ... KILLED | pytest exit 1 | judged on the SQLite arm: 8 of 8 variants red (sqlite-database-billing, sqlite-database-commercial, sqlite-database-influence, sqlite-database-support, sqlite-service-billing, sqlite-service-commercial, sqlite-service-influence, sqlite-service-support) | the same mutant on the lab arm (for the record): 16 of 16 variants red, pytest exit 1
+   E   AssertionError: {"detail":"Traceback (most recent call last):\n  File \"C:\\Users\\PC\\Documents\\Codex\\2026-11-23\\o\\work\\review-venv\\Lib\\site-packages\\starlette\\middleware\\errors.py\", line 164, in __call__
+   E   assert not True
+mutation 3: params ... KILLED | pytest exit 1 | judged on the SQLite arm: 4 of 8 variants red (sqlite-database-billing, sqlite-database-commercial, sqlite-database-influence, sqlite-database-support) | the same mutant on the lab arm (for the record): 8 of 16 variants red, pytest exit 1
+   E   AssertionError: {"detail":{"sql":"INSERT INTO synthetic (note, key) VALUES (%(note)s, %(key)s)","params":"{'note': 'SYNTHETIC-NOTE-OF-ANOTHER-TENANT-0ee47d4feba6416782dfe74bf01de41b', 'key': 'SYNTHETIC-SIGNING-KEY-0e
+   E   assert not True
+control sqlite: GREEN | pytest exit 0
+control lab: GREEN | pytest exit 0
+scratch copies left under amc_test_r133%: 0
+tree before the mutations: [' M tests/test_error_response_hygiene.py'] | after: [' M tests/test_error_response_hygiene.py']
+RESULT: 3 of 3 mutations killed; controls that stayed green: 2 of 2

@@ -1,0 +1,5 @@
+SCAN start 16:47:22
+files scanned 718523 | files holding the token 1 ['logs/AD-61b-run-begin.out']
+SCAN clean
+SCAN end 17:40:49
+scan exit=0

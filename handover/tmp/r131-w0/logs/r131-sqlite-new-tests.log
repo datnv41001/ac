@@ -1,0 +1,17 @@
+tree 88b5a33 uncommitted=3 | the three new tests on SQLite (default env), started 12:24:44 on 2026-12-18
+        # The owner writes the statement of work (revision 1 is theirs); the editor writes revision 2 through the API, whose
+        # route moves the pointer together with the revision itself.
+        mine = create(api, path, owner, draft(client_id=client_a))
+        url = path + "/" + mine["id"]
+        second = create(api, url + "/revisions", editor, terms(base_revision=1, price_amount="13500000", reason="The editor rescope"))
+>       assert (second["current_revision"], second["author_id"], second["revisions"][-1]["author_id"]) == (2, editor["id"], editor["id"])
+E       AssertionError: assert (2, 'a0e66f6f...1d2d95377546') == (2, '75d212ed...1d2d95377546')
+E         
+E         At index 1 diff: 'a0e66f6f-6db6-4fe6-96c5-5831577460a1' != '75d212ed-f8d5-4005-a29b-1d2d95377546'
+E         Use -v to get more diff
+
+tests\test_commercial.py:241: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_commercial.py::test_the_pointer_moves_only_to_the_next_revision_the_actor_wrote[sqlite]
+1 failed, 2 passed, 3 skipped in 8.00s
+exit=1

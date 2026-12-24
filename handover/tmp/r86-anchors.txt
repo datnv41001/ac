@@ -1,0 +1,42 @@
+AD-58 sheet: lines 231..255 (len=24), L[h-1]='', L[e-1]='', L[e]='## 9. Milestone hiện tại và tiêu chí'
+  [ 0] len= 140 '### AD-58 · AGY-03 ngoài tín hiệu nghiệm thu trong sandbox: biểu giá dịch vụ, báo giá, đơn'
+  [ 1] len=   0 ''
+  [ 2] len=  84 'Phiếu mở lúc 01:12 ngày 14/12/2026, trước khi viết mã. Khóa lượt lấy với mã `AD-58`.'
+  [ 3] len=   0 ''
+  [ 4] len= 589 'Ưu tiên bậc 3, phần ngoài tín hiệu nghiệm thu của AGY-03; thứ tự của review 8 lần thứ 9 (s'
+  [ 5] len=   0 ''
+  [ 6] len=  21 '| Trường | Nội dung |'
+  [ 7] len=   9 '|---|---|'
+  [ 8] len= 237 '| 1. Task ID | AD-58. Mỗi lượt của hạng mục lấy khóa với mã `AD-58`; nhãn `AD-58a`, `AD-58'
+  [ 9] len=1233 '| 2. Background | Module AGY-03 ở `docs/PRODUCT_SPEC_V1.md` dòng 97 liệt kê chín phần: pro'
+  [10] len= 720 '| 3. Business objective | Chủ agency giữ một biểu giá dịch vụ (tên, mô tả, đơn vị tính, đơ'
+  [11] len= 705 '| 4. Canonical references | `docs/PRODUCT_SPEC_V1.md`: dòng 97 (chín phần của AGY-03), dòn'
+  [12] len= 238 '| 5. Current baseline commit | `main` tại `dee49853bcbc97e4f0836f81c2823704e0735d34` (đầu '
+  [13] len=2561 '| 6. Scope | Phần một (làm trước). (1) Biểu giá dịch vụ: mỗi tenant một danh sách dịch vụ '
+  [14] len= 774 '| 7. Non-scope | Hóa đơn, thuế, chiết khấu và giảm giá, số tiền bằng chữ, chữ ký số, ký ha'
+  [15] len=2296 '| 8. Functional requirements | Một dịch vụ thuộc một tenant: tên dài tối đa 160 ký tự, mô '
+  [16] len=3095 '| 9. Technical constraints | Bảng mới của phần một nằm trong một dòng migration riêng của '
+  [17] len=5284 '| 10. Acceptance criteria | Một phép thử đi hết chuỗi nghiệm thu của phần một, đạt trên SQ'
+  [18] len=2800 '| 11. Test requirements | `tests/test_quotes.py` (tên tệp chốt ở lượt viết mã): phép thử d'
+  [19] len= 745 '| 12. Security requirements | Cô lập tenant và khách ở cả ứng dụng và chính sách dòng; ngư'
+  [20] len= 410 '| 13. Documentation requirements | mục 0, mục 7, mục 8 (phiếu này), mục 11, mục 12 khi áp '
+  [21] len=2511 '| 14. Required evidence | `$W/evidence/AD-58/`; `$W/logs/AD-58a-*` (không kể tệp chứa toke'
+  [22] len=3010 '| 15. Stop, rollback, handoff | Dừng phần đang làm khi sắp quá hai giờ giữ khóa: commit ph'
+  [23] len=   0 ''
+--- section 7/9/12 rows ---
+| AD-58 | -> [(191, '| AD-58 | 3 · AGY-03, phần ngoài tín hiệu nghiệm thu: proposal, service catalog, báo giá, order, hợp đồng, phụ lục, hóa đơn, thuế, chữ ký số, thông báo khi có bản mới (sandbox) | M')]
+| AD-57 | -> [(189, '| AD-57 | 3 · SAA-09, phần ngoài tín hiệu nghiệm thu: help center, feature flag, cấu hình model, connector, giá nội bộ (sandbox) | Mỗi phần có phiếu và phép thử riêng khi bắt đầu; ')]
+| Hạng mục của vòng tự động | -> [(396, '| Hạng mục của vòng tự động | 62 hạng mục (AD-00 đến AD-61): DONE 21, OPEN 37, IN_PROGRESS 1, BLOCKED 3 (AD-35, AD-49, AD-50; chờ chủ dự án) |')]
+| Giai đoạn | -> [(395, '| Giai đoạn | 3 · Sản phẩm marketing lõi (luồng Mộc; M1 đã chốt ở L3; M3 bảo mật bắt buộc đã chốt ở L3 trong lab lúc 01:00 ngày 13/12/2026; AD-55 đóng ở lượt 01:59 ngày 13/12/2026;')]
+| Kiểm thử | -> [(397, '| Kiểm thử | Mặc định 1171 phép thử trên SQLite: 729 đạt, 442 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (lượt 03:56 ngày 14/12/2026, cây `2882088`; sàn và lý do mỗi lần tăng ghi ở dòn')]
+| Kế tiếp | -> [(414, '| Kế tiếp | Sau M3, chốt lúc 01:00 ngày 13/12/2026: AD-06 đến AD-09 (bốn module trong sandbox), rồi AD-56 (bộ nhận webhook đầu tiên và phép thử dòng 5); AD-55 đóng ở lượt 01:59 ngà')]
+**M3 chốt -> [(283, '**M3 chốt lúc 01:00 ngày 13/12/2026 ở mức L3 trong phòng lab. Cách đọc: M3 là khối tiêu chí bảo mật ở trên (AD-04, AD-05); bốn module trong sandbox (AD-06 đến AD-09) là giai đoạn k')]
+--- archive before ## F ---
+  A[1376]: '| 15. Stop, rollback, handoff | Dừng phần đang làm khi sắp quá hai giờ giữ khóa: commit phần đã xanh'
+  A[1377]: ''
+  A[1378]: '**Kết quả.** Đóng ở mức L3 trong lab sau bốn lượt có kết quả của hạng mục (lượt mở bằng phiếu, lượt '
+  A[1379]: ''
+  A[1380]: '**Thách thức dành cho người phản biện.** (1) Một mô hình, một phiên viết mã, phép thử, hành trình và'
+  A[1381]: ''
+  A[1382]: '## F. Kiểm chứng lịch tự động'
+  A[1383]: ''

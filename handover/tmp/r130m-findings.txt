@@ -1,0 +1,32 @@
+RUN 130 — findings of the main session (tmp/r130m-findings.txt). F = in the records agent's tools, sent into its loop; P = in the PREVIEW of the main session's own rehearsal.
+Message 1 (10:26) to the records agent, after reading tmp/r130.py (583 lines), tmp/r130_sheet.py, tmp/r130_a.sh in full:
+F1 r130_sheet.py: AD-56 named as an extension of the four modules (it is the webhook receiver).
+F2 r130_sheet.py field 6: «cách đọc đứng» -> «cách đọc hiện hành».
+F3 r130_sheet.py field 8 (a): the raw-SQL pointer scenario was ambiguous/wrong (the same other actor moving the pointer is NOT refused by the author clause); state the property.
+F4 r130_sheet.py field 11: an inventory-pin sentence for «new routes» (the item adds no route); dead .replace in field 15.
+F5 r130_sheet.py field 15: the handoff sentence read as if the lock came «after» the review.
+F6 r130.py L113: the «Sàn test» regex did not match the real row (verified by tmp/r130m_regexprobe.py: NO MATCH) — `[^:]*` cannot cross the colons of the head parenthesis.
+F7 r130.py: NDEC=1 / NSRC=3 and «một quyết định», «ba nguồn» typed — derive from the rows.
+F8 r130.py «Chờ chủ dự án» sentence: «cơ sở dữ liệu chỉ tự ghi giờ ở sự cố hỗ trợ» over-broad (billing functions read the clock too).
+F9 r130.py: «không có tham số giờ do người gọi đặt» of the billing functions had no command behind it.
+F10 r130.py PRIO_NEW: «số liệu gom bằng script ở lượt trước» does not fit run 131.
+F11 r130.py L485: a vacuous assert («việc hiện tại là AD-59»); «việc hiện tại là AD-61» (M3 paragraph, «Giai đoạn» row) stays on purpose.
+F12 r130.py L528: trusting every number of the NEW journal row switches the lint off for it.
+Clarification sent: the «after» model measure is the first step of r130_c.sh in both modes, once per run (r129_c.sh 31-36).
+Message 2 (10:29) after reading r130_c.sh, r130_evidence.py, r130_messages.py, r130_spotcheck.py, r130_previewdiff.py, r130_rehearse_setup.py, r130_rehearse.sh in full:
+F13 r130_rehearse.sh: seed loop hard-coded 1..10 and only the exit code checked — read the seeds from the tool, require a RED last line at column 0.
+F14 r130_evidence.py: ledger-read-130.txt duplicated the reader report the main session files; guard a missing per_request key.
+F15 r130_messages.py L37 (blocking): «preview ledger lines == numstat added + removed» is wrong (run 129: preview 17, numstat +17 −41; blank lines of the new sheet are added but not «new»).
+F16 r130_messages.py: typed numbers/words in the commit message and the title (run no., «one», «three», «ninth», 2/2/14, 131, 16, 700/500).
+F17 «innerHTML only in app.js and knowledge.js» was not what the command checked.
+F18 r130_spotcheck.py seed 3 (80 chars may not break the cap); seed 2 typed 128/127.
+(«F19» was not used.)
+F21 (main session, second full reading, 11:06; verified by command: git grep at 7dbd3be): tests/agency_fixtures.py holds no raw_sqlstate or raw_update. Both are defined per test FILE: raw_sqlstate in six test files of the influence and billing families, raw_update only in tests/test_influence_execution.py. Field 4 of the sheet now says where they are; r130.py pins it by command (HELP_S / HELP_U, facts raw_sqlstate_files = 6, raw_update_files = 1). Applied by tmp/r130m_fix2.py.
+F22 (main session, second full reading, 11:06): «dòng 3, dòng 8» of the matrix meant the matrix ROWS numbered 3 and 8 = file lines 13 and 19 (file line 3 is the intro paragraph, file line 8 is blank). Field 4 already said «dòng 13 (dòng 3) và 19 (dòng 8)»; the archive source row 2 and the journal row now say «các dòng ma trận 3 và 8 — dòng 13 và 19 của tệp —». Applied by tmp/r130m_fix2.py.
+Also verified by command after the reading: ROUTES stands at tests/test_error_response_hygiene.py line 18; migrations/runtime_bundle.py lines 19-37 hold the fingerprint scope; the AD-61 row's done signal is «mỗi phần gọn trong một lượt»; AD-19 «đóng ở mức L3 trong lab» with work at 21:42 and 22:09 on 13/12/2026; ledger section 11 holds the T-03 row (line 369) and the T-06 row (line 370); the archive part E holds the sheets of AD-60 (line 1725) and AD-59 (line 1754); the commercial jump test refuses 42501 (test_commercial.py lines 209-212) and test_influence.py line 308 names the refused jump.
+P1 (main session, reading the preview of own rehearsal 1, 11:10): the journal row had no full stop between the reader sentence and the app sentence («…lần dùng công cụ) Ứng dụng báo lịch») -> «…lần dùng công cụ). Ứng dụng báo lịch». Applied by tmp/r130m_fix3.py.
+P2 (same reading): «chưa phép thử nào gửi văn bản lệnh hay thẻ HTML qua route bốn module» (source row 3) and «quét văn bản lệnh và innerHTML trên tests/ cho 0 tệp» (journal row) were wider than the scan behind them. The scan of r130.py looks for FOUR patterns in tests/*.py (ignore previous, bỏ qua người vận hành, <script, innerHTML) and finds 0 files. Both archive rows now name the scan and its four patterns.
+P3 (same reading; verified by command): «closed_at … sau khi hết kỳ» repeated the comment of tests/test_billing.py line 350. The trigger (migrations/billing/001_subscription.sql line 194) refuses when OLD.closed_at IS NOT NULL, when NEW.closed_at IS NULL or when NEW.closed_at < NEW.ends_at: the VALUE is compared with ends_at and no clock is read. Sheet field 8 and the «Chờ chủ dự án» row now read «chỉ một lần và không sớm hơn giờ hết kỳ»; r130.py asserts the rule line and the test comment by command (fact closed_at_rule_line).
+P4 (same reading): the clock scan of r130.py (clock_timestamp|now()|CURRENT_TIMESTAMP, case-sensitive) was widened to the case-insensitive clock_timestamp|now(|current_timestamp|statement_timestamp|transaction_timestamp|localtimestamp|timeofday|'now' — tmp/r130m_anchorprobe4.py showed the same four files and the same counts (incidents 2; billing 002 = 5, 003 = 2, 004 = 2) under both scans, so every assertion keeps its meaning and the text does not change.
+Checked and left as is: «AD-61 xếp sau nhóm đó trừ khi chủ dự án đổi» (carried clause of «Việc kế», still true: the group is closed); fields 1 and 13 print the counts of the decision and the sources as digits while the ledger rows spell them (no error).
+Verified by command for the sheet: T-03 «trung bình» and T-06 «thấp» (threat model lines 139 and 142, last cell); options A and C of G-9 as the sheet describes them (archive lines 1919, 1921, 1924); four body models of the support desk, all extra="forbid", no time field (app/support_desk.py lines 33-56); lines 911 and 913 of 004_payments.sql sit in amc_acl.invoice_void (line 882).

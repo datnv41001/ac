@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r113.py", line 393, in <module>
+    NEW_LAB = (f"Đo ở lượt {LOCK} ngày {DAY}: `amc-auto-pg` đang chạy trên loopback (lược đồ 27; ba dòng migration của thương mại, thanh toán và bộ nhận webhook ở mức 1, dòng PR & Influence ở mức {J['influence_level']}, dòng support desk ở mức 3, "
+                                                                                                                                                                                                     ~^^^^^^^^^^^^^^^^^^^
+KeyError: 'influence_level'
+exit 1

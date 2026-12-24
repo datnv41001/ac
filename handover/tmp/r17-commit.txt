@@ -1,0 +1,10 @@
+Record the seventeenth run: the second eight-run review, its three actions, and AD-36 opened with its brief
+
+The review of the eight productive runs since 18:57 found that the previous review's commitment
+(8b: stop writing a new closing script per run) was not met. Three actions in the same run:
+- the lessons leave the ledger's Checkpoint line for docs/AMC-AUTO-DEV-LESSONS.md (29 moved, 5 added);
+- no further benchmark runs on the 0.5B demo model;
+- the closing is done with one shared tool that refuses numbers without a source (outside the repo).
+
+AD-36 (XD-02 package) gets its fifteen-field brief with the measured baseline; IN_PROGRESS.
+No code changed; no model calls; the default suite is not re-run (floor unchanged on b10ce4e).

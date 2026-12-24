@@ -1,0 +1,31 @@
+##### «Lịch»
+| Lịch | Lời gọi vẫn trùng khít với bản sao (lần kiểm gần nhất 16/12/2026 lúc 14:19). Ứng dụng báo `enabled` 0, trạng thái `paused` ở đầu lượt 121 và lượt 122 (lượt 122 mở lúc 10:31, 55 phút sau khi lượt 121 nhả khóa lúc 09:36:46), lượt thứ hai liên tiếp báo tạm dừng. Một trăm hai mươi hai lượt định kỳ có khóa tính đến lượt này; trong đó một trăm hai mươi lượt có tiến triển và hai lượt có khóa mà không ra kết quả kiểm chứng (lượt 13:13 ngày 13/12/2026 và lượt 21:27 ngày 14/12/2026); hai mươi chín lượt không có khóa; review 8 gần nhất ở đầu lượt 23:15 ngày 15/12/2026 (lần thứ 14), lần thứ 15 mở ở đầu lượt 123 (mỗi lượt thất bại hoặc không có khóa dời thêm một lượt); lần rà 32 gần nhất ở đầu lượt 22:04 ngày 14/12/2026 (lần thứ ba), lần kế ở đầu lượt 131 (mỗi lượt thất bại hoặc không có khóa dời thêm một lượt) |
+
+##### journal row (archive)
+| 2026-12-16, 10:31 đến 14:20 | AD-59 | Mã phần ba của AD-59 (`1d46ead`; phiếu bổ sung trường 8, trường 9, trường 11 trước mã ở `2415797`): migration `004_payments.sql` của dòng thanh toán lên phiên bản 4 (bốn bảng `billing_payments`, `billing_refunds`, `billing_dunning_attempts`, `billing_dunning_policies` không bao giờ xóa dòng, ghi qua hàm `SECURITY DEFINER` giữ khóa tư vấn của tenant, hợp đồng `[1, 2, 3, 4]`), cổng giả định `AssumedGateway` trong tiến trình trả lời tất định theo `simulated_outcome`, thanh toán ghi `pending` rồi quyết trong cùng một giao dịch với khóa yêu cầu, hóa đơn `open` thành `paid` khi đủ số và mở lại khi một lần hoàn tiền ghi làm thiếu, nhắc nợ `past_due` rồi `unpaid` theo lịch ba lần thử của tenant. Mục tiêu SQLite 38 đạt 43 bỏ qua (48,80 s), PostgreSQL lab 81 đạt (40,00 s); ruff đạt; fingerprint runtime `e7000ae9da77` ghi trước khi migrate lab (221 trong tệp khóa); migration `004_payments.sql` đã áp lên lab ở lượt tập dượt trước khóa trên bản sao, nên lệnh migrate dưới khóa thấy hiện hành. Giữa lượt 121 và lượt này có hai lượt không có khóa (13:49 ngày 16/12/2026, `BLOCKED`: động cơ Docker Desktop hỏng từ 10:45 và bị đặt lại về mặc định lúc 13:18 nên lab mất dữ liệu, không chạy được nhánh PostgreSQL lab, không lấy khóa, không sửa sổ, không commit; 14:16 ngày 16/12/2026, `BLOCKED`: Docker Desktop vẫn chưa được mở lại từ 13:20 nên lab chưa dựng lại được, không chạy được nhánh PostgreSQL lab, không lấy khóa, không sửa sổ, không commit). Bộ mặc định trên cây sạch `1d46ead`: 1310 thu thập (794 đạt, 516 bỏ qua, 0 lỗi, 43 subtest), sàn mới — tệp mới `tests/test_billing_payments.py` thêm 35 phép thử; lý do ghi ở trường 11 của phiếu AD-59. Không gọi mô hình. | `2415797` (bổ sung phiếu trước mã) và `1d46ead` (12 tệp: ba tệp mới (migration `004`, module cổng, tệp phép thử của phần ba), mã và hợp đồng của dòng thanh toán, bộ áp migration, bản ghi khóa runtime, hai tệp phép thử đã có) và commit sổ của lượt này | `$W/logs/AD-59h-*` (không kể tệp chứa token) | Lượt 123: trang phần ba (trường 8 trước trang, hành trình Chromium), rồi đột biến nhánh `except` và hành trình nghiệm thu cố định của phần ba ở một lượt sau |
+
+##### «Lượt trước»: the sentence on the runs without a lock
+ tệp khóa) rồi lệnh migrate lab: migration `004_payments.sql` đã áp lên lab ở lượt tập dượt trước khóa trên bản sao, nên lệnh migrate dưới khóa thấy hiện hành. Giữa lượt 121 và lượt này có hai lượt không có khóa (13:49 ngày 16/12/2026, `BLOCKED`: động cơ Docker Desktop hỏng từ 10:45 và bị đặt lại về mặc định lúc 13:18 nên lab mất dữ liệu, không chạy được nhánh PostgreSQL lab, không lấy khóa, không sửa sổ, không commi
+
+##### AD-59 row (section 7): passage
+phép đối chứng xanh; SQLite 22 đạt 24 bỏ qua, PostgreSQL lab 46 đạt, ruff đạt; hành trình nghiệm thu cố định của phần hai chốt ở lưu trữ phần B); phần ba có mã ở `1d46ead` (lượt 14:20 ngày 16/12/2026: migration `004_payments.sql` nâng dòng thanh toán lên `[1, 2, 3, 4]`, cổng giả định `AssumedGateway` trong tiến trình, thanh toán có khóa yêu cầu, hoàn tiền theo số đã ghi là thành công, nhắc nợ `past_due` và `unpaid`; cả nhóm tệp phép thử: SQLite 38 đạt 43 bỏ qua, PostgreSQL lab 81 đạt, ruff đạt); còn trang phần ba, đột biến nhánh `except` của phần ba, hành trình nghiệm thu cố định của phần ba | IN_PROGRESS |
+
+##### «Kế tiếp»: tail
+, không fingerprint mới (giữ `abed244c30bd`), bộ mặc định sàn không đổi số; Lượt 121 (09:36): phép thử và đột biến của phần hai AD-59 (`9e40027`): 17 trong 17 đột biến bị bắt, 3 đối chứng xanh, hành trình nghiệm thu của phần hai chốt ở lưu trữ phần B (SQLite 22 đạt 24 bỏ qua, PostgreSQL lab 46 đạt), bộ mặc định sàn mới 1275 thu thập (778 đạt, 497 bỏ qua); Lượt 122 (14:20): mã phần ba của AD-59 (`1d46ead`): migration `004_payments.sql` `[1, 2, 3, 4]`, cổng giả định trong tiến trình, thanh toán có khóa yêu cầu, hoàn tiền không vượt số đã ghi là thành công, nhắc nợ `past_due` rồi `unpaid` (cả nhóm tệp phép thử: SQLite 38 đạt 43 bỏ qua, PostgreSQL lab 81 đạt), ruff đạt, fingerprint `e7000ae9da77`, bộ mặc định sàn mới 1310 thu thập (794 đạt, 516 bỏ qua) |
+
+##### field 11: tail
+Bổ sung ở lượt 122: tệp mới `tests/test_billing_payments.py` (cổng giả định, thanh toán, hoàn tiền, nhắc nợ, vai trò; SQLite và nhánh lab), chạy kèm ba tệp phép thử thanh toán đã có và tệp kiểm kê mã định danh; cổng khởi động đòi `[1, 2, 3, 4]`. Lượt 122: `tests/test_billing_payments.py` mới chạy kèm bốn tệp đã có: SQLite 38 đạt 43 bỏ qua, lab 81 đạt; sàn mới 1310 (794 đạt, 516 bỏ qua) vì tệp mới +35. |
+
+##### counters
+| Lượt đã lấy khóa, tính dồn | 122 | Không |
+| Trong đó có tiến triển | 120 | Không |
+| Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng | 2 | Không |
+| Lượt BUSY hoặc BLOCKED: không có khóa | 29 | Không |
+| Lượt có tiến triển từ review 8 gần nhất | 7 | Sau review quản trị lần thứ 14; review gần nhất ở đầu lượt 23:15 ngày 15/12/2026 |
+| Lượt có tiến triển từ lần rà 32 gần nhất | 23 | Chỉ sau một lần rà 32; review 8 không đổi số này |
+
+targets in Lịch: review ['123'] rà 32 ['131']  (as before the run: 123 and 131)
+
+targets in Việc kế: review ['123'] rà 32 ['131']  (as before the run: 123 and 131)
+
+targets in checkpoint: review [] rà 32 ['131']  (CHANGED)

@@ -1,0 +1,4 @@
+whole package from XD-02: lines 46 problems 0
+package lines 4 problems 0
+r19: ledger lines 16, archive lines 8, lesson lines 0, problems 0
+package written

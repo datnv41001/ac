@@ -1,0 +1,6 @@
+default suite start 2026-12-17 14:56:22
+DEFAULT start 14:56:22
+794 passed, 516 skipped, 43 subtests passed in 718.11s (0:11:58)
+pytest exit=0
+DEFAULT end 15:08:37
+default script exit 0 at 15:08:37

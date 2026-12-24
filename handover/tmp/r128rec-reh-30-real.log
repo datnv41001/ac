@@ -1,0 +1,40 @@
+NOTE: /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r128-records-clone exists from an earlier attempt; this attempt clones into /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r128-records-clone-31
+=== setup (attempt 30, clone /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r128-records-clone-31) ===
+input copy r128-server-files-collect.txt: sha256[:16] ba93be27f42c551f
+input copy agent-128-read.txt: sha256[:16] 78ec8043f698b9f7
+input copy agent-128-facts.txt: sha256[:16] 1909ea664f1ef3d2
+input copy r128m-usage-agents.json: sha256[:16] 0b1062c73f19546f
+input copy r128-ledger-wrapped.txt: sha256[:16] bcc8c8f070fa2417
+input copy evidence/AD-19/full-run.json: sha256[:16] 1ef06043218a9f2e
+public logs copied; release of run 127 at 03:01:20 (asserted)
+runtime check and automation placeholders copied from run 127 (part A of the real run overwrites both with the REAL checks)
+fictitious run-begin token (32 hex, not a token of any run) 740bda117121fe841d46bd8f4fbb163b
+lock of this run: item=AD-59 started 2026-12-18T04:24:22 (release of run 127 at 03:01:20: gap 83 minutes)
+model logs: placeholders `before: 0` / `after: 0`; lab versions placeholder with the billing first line
+PG placeholder log: 1319 progress places, F at [181, 828, 830], s at [464, 473, 530, 935, 1245, 1247], summary «3 failed, 1310 passed, 6 skipped, 43 subtests passed», exit=1, .times wall 90 s
+journeys placeholder log: 60 progress places (RED mode red113: F at [41, 43, 55], s at [42, 44, 48, 49], summary «3 failed, 53 passed, 4 skipped», exit=1); moved-folder listing with the three folders
+r128-agent-w ready under C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r128-agent-w
+tool in workspace identical: run_close.py
+tool in workspace identical: run_docs_lib.py
+tool in workspace identical: r128.py
+tool in workspace identical: r128_messages.py
+tool in workspace identical: r128_spotcheck.py
+tool in workspace identical: r128_evidence.py
+tool in workspace identical: r128_redacted.py
+tool in workspace identical: r128_title.py
+tool in workspace identical: r128_previewdiff.py
+=== part A (rehearsal: the REAL runtime check at the head of the clone) ===
+A start 04:34:23
+REHEARSAL: no lock taken (run-begin is the main session's step), no model measure, no automation check, no lab versions
+RESULT: APPROVED
+A end 04:34:27
+=== dry run of r128.py — part C without WRITE=1 stops here for the preview reading ===
+C start 04:34:27 | lock started 2026-12-18T04:24:22
+REHEARSAL: the model after-measure is NOT taken (its tool lists Docker containers; off limits in the records rehearsal); the placeholder of the setup stands
+dry run exit 1 (log /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r128-agent-w/logs/AD-59n-dry-1.out)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r128-agent-w\tmp\r128.py", line 113, in <module>
+    assert PG["started"] >= LOCK and PG["ended"] <= AT, (PG["started"], PG["ended"], AT, LOCK)
+                            ^^^^
+NameError: name 'LOCK' is not defined
+DRY RUN FAILED (1)
+PART C (DRY) FAILED

@@ -1,0 +1,154 @@
+=== test_support_ops.py L93-260: asserts and key calls
+101: assert api.post(path, headers=editor["headers"], json=article_body(**bad)).status_code == 422, bad
+104: assert api.post(path, headers=viewer["headers"], json=article_body()).status_code == 404
+105: assert api.post(path, headers=alice["headers"], json=article_body()).status_code == 404
+110: assert created.status_code == 201, created.text
+112: assert (art["state"], art["version"], art["published_at"], art["archived_at"]) == ("draft", 1, None, None)
+115: assert api.post(path, headers=editor["headers"], json=body).status_code == 409
+116: assert api.get(url, headers=viewer["headers"]).status_code == 200
+117: assert api.get(url, headers=alice["headers"]).status_code == 404
+118: assert api.get(path, headers=alice["headers"]).json() == []
+120: # 2. Optimistic version check on update; viewer cannot update/publish/archive.
+122: assert api.put(url, headers=editor["headers"], json=upd).status_code == 409
+123: assert api.put(url, headers=viewer["headers"], json=upd | {"expected_version": 1}).status_code == 404
+125: assert changed.status_code == 200 and changed.json()["version"] == 2 and changed.json()["category"] == "reviews"
+128: assert api.post(url + "/publish", headers=viewer["headers"]).status_code == 404
+129: pub = api.post(url + "/publish", headers=editor["headers"])
+130: assert pub.status_code == 200 and pub.json()["state"] == "published" and pub.json()["published_at"] is not None and pub.json()["version"] == 3
+131: assert api.post(url + "/publish", headers=editor["headers"]).status_code == 409
+132: assert [row["id"] for row in api.get(path, headers=alice["headers"]).json()] == [art["id"]]
+133: assert [row["id"] for row in api.get(path + "?category=reviews&q=Updated", headers=alice["headers"]).json()] == [art["id"]]
+134: assert api.get(path + "?q=nonexistent-term", headers=alice["headers"]).json() == []
+135: assert api.get(url, headers=alice["headers"]).status_code == 200
+139: assert api.post(f"{path}/{internal['id']}/publish", headers=editor["headers"]).status_code == 200
+140: assert api.get(f"{path}/{internal['id']}", headers=alice["headers"]).status_code == 404
+141: assert [row["id"] for row in api.get(path, headers=alice["headers"]).json()] == [art["id"]]
+145: arch_unpub = api.post(f"{path}/{unpub['id']}/archive", headers=editor["headers"])
+146: assert arch_unpub.status_code == 200 and arch_unpub.json()["state"] == "archived" and arch_unpub.json()["published_at"] is None
+147: assert api.get(f"{path}/{unpub['id']}", headers=alice["headers"]).status_code == 404
+148: assert [row["id"] for row in api.get(path, headers=alice["headers"]).json()] == [art["id"]]
+149: assert api.post(f"{path}/{unpub['id']}/publish", headers=editor["headers"]).status_code == 409
+150: assert api.put(f"{path}/{unpub['id']}", headers=editor["headers"], json=upd | {"expected_version": 2}).status_code == 409
+153: arch_pub = api.post(url + "/archive", headers=editor["headers"])
+154: assert arch_pub.status_code == 200 and arch_pub.json()["state"] == "archived" and arch_pub.json()["published_at"] is not None
+155: assert api.get(url, headers=alice["headers"]).status_code == 404
+156: assert api.get(path, headers=alice["headers"]).json() == []
+157: assert api.post(url + "/archive", headers=editor["headers"]).status_code == 409
+158: assert len(api.get(path, headers=viewer["headers"]).json()) == 3
+171: assert api.post(tpath, headers=alice["headers"], json=ticket_body(**bad)).status_code == 422, bad
+172: assert api.post(tpath, headers=viewer["headers"], json=ticket_body()).status_code == 403
+177: assert created.status_code == 201, created.text
+179: assert (ticket["status"], ticket["client_id"], ticket["reporter_id"], ticket["assignee_id"], ticket["escalated_incident_id"]) == (
+182: assert again.status_code == 201 and again.json()["id"] == ticket["id"]
+183: assert api.post(tpath, headers=alice["headers"], json=tb | {"title": "Different issue"}).status_code == 409
+188: assert api.post(turl + "/assign", headers=editor["headers"], json={"assignee_id": refused}).status_code == 404, refused
+189: assert api.post(turl + "/assign", headers=alice["headers"], json={"assignee_id": editor["id"]}).status_code == 404
+191: assert assigned.status_code == 200 and assigned.json()["assignee_id"] == editor["id"]
+194: assert api.post(turl + "/close", headers=editor["headers"]).status_code == 409
+196: assert started.status_code == 200 and started.json()["status"] == "in_progress"
+197: assert api.post(turl + "/start", headers=editor["headers"]).status_code == 409
+200: assert api.post(turl + "/replies", headers=editor["headers"], json=reply_body(body="   ")).status_code == 422
+201: assert api.post(turl + "/replies", headers=viewer["headers"], json=reply_body()).status_code == 403
+202: assert api.post(turl + "/replies", headers=alice["headers"], json=reply_body(visibility="staff_only")).status_code == 403
+204: r1 = api.post(turl + "/replies", headers=editor["headers"], json=reply_body(body="Internal check: cache stale", visibility="staff_only"))
+205: assert r1.status_code == 201 and r1.json()["seq"] == 1 and r1.json()["visibility"] == "staff_only"
+206: assert api.get(turl, headers=alice["headers"]).json()["replies"] == []
+207: assert [r["seq"] for r in api.get(turl, headers=viewer["headers"]).json()["replies"]] == [1]
+209: r2 = api.post(turl + "/replies", headers=editor["headers"], json=reply_body(body="We refreshed your export cache.", visibility="public"))
+210: assert r2.status_code == 201 and r2.json()["seq"] == 2
+211: assert [r["seq"] for r in api.get(turl, headers=alice["headers"]).json()["replies"]] == [2]
+214: r3 = api.post(turl + "/replies", headers=alice["headers"], json=rb)
+215: assert r3.status_code == 201 and r3.json()["seq"] == 3
+216: assert api.post(turl + "/replies", headers=alice["headers"], json=rb).json()["id"] == r3.json()["id"]
+217: assert api.post(turl + "/replies", headers=alice["headers"], json=rb | {"body": "Changed reply"}).status_code == 409
+218: assert [r["seq"] for r in api.get(turl, headers=alice["headers"]).json()["replies"]] == [2, 3]
+219: assert [r["seq"] for r in api.get(turl, headers=editor["headers"]).json()["replies"]] == [1, 2, 3]
+222: assert api.post(turl + "/resolve", headers=alice["headers"]).status_code == 404
+223: resolved = api.post(turl + "/resolve", headers=editor["headers"])
+224: assert resolved.status_code == 200 and resolved.json()["status"] == "resolved" and resolved.json()["resolved_at"] is not None
+226: assert api.post(turl + "/reopen", headers=viewer["headers"]).status_code == 403
+227: reopened = api.post(turl + "/reopen", headers=alice["headers"])
+228: assert reopened.status_code == 200 and reopened.json()["status"] == "in_progress" and reopened.json()["resolved_at"] is None
+230: assert api.post(turl + "/resolve", headers=editor["headers"]).status_code == 200
+231: assert api.post(turl + "/close", headers=alice["headers"]).status_code == 404
+232: closed = api.post(turl + "/close", headers=editor["headers"])
+233: assert closed.status_code == 200 and closed.json()["status"] == "closed" and closed.json()["closed_at"] is not None
+236: assert api.post(turl + "/assign", headers=editor["headers"], json={"assignee_id": owner["id"]}).status_code == 409
+237: assert api.post(turl + "/replies", headers=editor["headers"], json=reply_body()).status_code == 409
+238: assert api.post(turl + "/replies", headers=alice["headers"], json=reply_body()).status_code == 409
+239: assert api.post(turl + "/reopen", headers=alice["headers"]).status_code == 409
+240: assert api.post(turl + "/reopen", headers=editor["headers"]).status_code == 409
+241: assert api.post(turl + "/close", headers=editor["headers"]).status_code == 409
+242: assert api.post(turl + "/escalate", headers=editor["headers"], json={"kind": "outage", "severity": "p1"}).status_code == 409
+247: assert api.post(t2url + "/escalate", headers=alice["headers"], json={"kind": "outage", "severity": "p1"}).status_code == 404
+248: esc = api.post(t2url + "/escalate", headers=editor["headers"], json={"kind": "outage", "severity": "p1"})
+249: assert esc.status_code == 201, esc.text
+251: assert esc.json()["ticket"]["escalated_incident_id"] == inc["id"]
+252: assert (inc["client_id"], inc["kind"], inc["severity"], inc["status"]) == (client_a, "outage", "p1", "open")
+254: esc_again = api.post(t2url + "/escalate", headers=owner["headers"], json={"kind": "outage", "severity": "p1"})
+255: assert esc_again.status_code == 200 and esc_again.json()["incident"]["id"] == inc["id"]
+256: assert api.post(t2url + "/escalate", headers=owner["headers"], json={"kind": "security", "severity": "p1"}).status_code == 409
+258: assert api.get(f"{ipath}/{inc['id']}", headers=owner["headers"]).status_code == 200
+259: assert api.get(f"{ipath}/{inc['id']}", headers=alice["headers"]).status_code == 200
+=== test_support_flags.py L74-135: asserts and key calls
+83: assert api.post(path, headers=admin["headers"], json=flag_body(**bad)).status_code == 422, bad
+87: assert api.post(path, headers=refused["headers"], json=flag_body()).status_code == 404
+92: assert created.status_code == 201, created.text
+94: assert (flag["flag_key"], flag["enabled"], flag["version"], flag["created_by"], flag["updated_by"]) == (
+96: assert len(flag["events"]) == 1 and (flag["events"][0]["seq"], flag["events"][0]["enabled"], flag["events"][0]["reason"]) == (
+98: assert api.post(path, headers=owner["headers"], json=body).status_code == 409
+103: assert [r["id"] for r in api.get(path, headers=reader["headers"]).json()] == [flag["id"]]
+104: assert api.get(url, headers=reader["headers"]).status_code == 200
+105: assert api.get(path, headers=alice["headers"]).status_code == 404
+106: assert api.get(url, headers=alice["headers"]).status_code == 404
+111: assert api.put(url, headers=refused["headers"], json=upd).status_code == 404
+112: assert api.put(url, headers=owner["headers"], json=upd | {"reason": "   "}).status_code == 422
+113: assert api.put(url, headers=owner["headers"], json=upd | {"expected_version": 9}).status_code == 409
+116: assert toggled.status_code == 200, toggled.text
+118: assert (f2["enabled"], f2["version"], f2["updated_by"]) == (True, 2, owner["id"])
+119: assert [(e["seq"], e["enabled"], e["actor_id"]) for e in f2["events"]] == [(1, False, admin["id"]), (2, True, owner["id"])]
+122: assert api.put(url, headers=admin["headers"], json=upd).status_code == 409
+124: assert off.status_code == 200 and off.json()["version"] == 3 and off.json()["enabled"] is False
+125: assert [e["seq"] for e in off.json()["events"]] == [1, 2, 3]
+128: assert audit_of(flag["id"]) == sorted([
+=== browser_support_ops.py: widths, themes, keyboard, roles
+8: it on with a reason. Audited at 1440 px, 820 px and 390 px, light and dark, all from the keyboard."""
+20: from browser_visual_checks import contrast, no_motion
+33: VIEWPORTS = ((1440, 900), (820, 1000), (390, 844))
+41: password.press("Enter")
+70: for mode in ("light", "dark"):
+71: page.emulate_media(color_scheme=mode, reduced_motion="reduce")
+76: report = contrast(page, "#support-ops", f"{stage}-{width}-{mode}")
+80: "minimum_ratio": report["minimum_ratio"], "contrast_failures": 0, "unresolved": 0, "running_motion": 0,
+82: desk.screenshot(path=out / f"{stage}-{width}-{mode}.png", animations="disabled")
+89: def press(page, locator, key="Enter"):
+91: locator.press(key)
+97: press(page, desk.locator("#support-ops-article-new summary"))
+105: press(page, form.locator('button[type=submit]'))
+111: press(page, desk.locator("#support-ops-ticket-new summary"))
+119: press(page, form.locator('button[type=submit]'))
+125: press(page, ticket.locator(".support-reply-new summary"))
+130: press(page, form.locator('button[type=submit]'))
+134: press(page, ticket.locator(".support-actions button").filter(has_text=label))
+138: press(page, page.locator(selector), "ArrowRight")
+142: def test_staff_run_help_center_tickets_and_flags_while_client_reads_and_replies_from_keyboard(api, agency, tmp_path):
+152: timing = {"synthetic": True, "viewports": [list(size) for size in VIEWPORTS], "themes": ["light", "dark"], "steps": {}}
+158: worker = browser.new_page(viewport={"width": 1440, "height": 900})
+199: press(worker, main.locator(".support-assign summary"))
+202: press(worker, main.locator(".support-assign button"))
+221: press(worker, other.locator(".support-escalate summary"))
+225: press(worker, other.locator(".support-escalate button"))
+232: reader = browser.new_page(viewport={"width": 1440, "height": 900})
+282: closer = browser.new_page(viewport={"width": 1440, "height": 900})
+300: manager = browser.new_page(viewport={"width": 1440, "height": 900})
+307: press(manager, manager.locator("#support-ops-flag-new summary"))
+313: press(manager, flag_form.locator('button[type=submit]'))
+320: press(manager, toggle.locator('input[type=checkbox]'), "Space")
+323: press(manager, toggle.locator('button[type=submit]'))
+326: press(manager, flag.locator(".support-history summary"))
+332: observer = browser.new_page(viewport={"width": 1440, "height": 900})
+357: def test_other_client_and_other_tenant_read_nothing_of_the_first(api, agency):
+372: other = browser.new_page(viewport={"width": 1440, "height": 900})
+377: other.locator("#support-ops-tab-tickets").press("Enter")
+384: outside = browser.new_page(viewport={"width": 1440, "height": 900})
+389: outside.locator("#support-ops-tab-tickets").press("Enter")

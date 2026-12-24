@@ -1,0 +1,20 @@
+Record run 77: the webhook receiver of AD-56 has its code, its ledger and its tests
+
+The first webhook receiver of the sandbox (AD-56) is committed in 6818319:
+endpoints with a signing secret shown once, a receiver that verifies an
+HMAC-SHA256 over "timestamp.raw body" and records a signed event once with one
+effect, and an effect ledger whose key of one effect per event keeps a replayed
+or failed delivery from doubling a spend, a posting, a mail or an invoice
+(mandatory negative test 5).
+
+The sheet of AD-56 grows in five fields (the transaction setting and the system
+actor of the receiver, the progress against the acceptance criteria, the test
+results, the evidence, the handoff); one decision records why the receiver signs
+its transaction as a system actor instead of relying on a transaction setting
+alone; two measurement rows hold the lab runs and the new default floor
+(715 passed, 426 skipped, 43 subtests on tree 6818319); lesson 126 repeats, for
+a new return path of a route, the rule of reading the answer before the commit.
+
+AD-56 stays IN_PROGRESS: the UI, the module document, the new row of the
+negative test matrix and the closing come next. The app still reports the
+schedule paused at the head of a fourth run while runs keep arriving.

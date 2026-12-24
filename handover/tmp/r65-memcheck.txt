@@ -1,0 +1,9 @@
+note bytes 193099 | lines 165 | state lines [30]
+history lines [31]
+order lines [32]
+lines that should be gone: 1
+per-run lines kept (run notes and lessons): 97
+state head: - Current state after run 65 (2026-12-13 08:27, HEAD `09ab1a4`; compact line; read with `grep -m1 "^- Current state after run" <note> > <tmp>` then `$W/tmp/r42_wrap_generic.py <tmp> <out> 1500`): lock of run 65 (`AD-06c`, item `AD-06`) taken 2026-12-13 08:02:31 and released 08:30:25; commits `33915f
+state tail: nding hazards: never leave `env` alone on a line, release the lock only with the run's own token and never end a turn with it held, no `python3`, derive counters by script, no model calls unless a budget is written first
+index lines 27 | AMC line 1565 chars
+index pointer: «state» state after run 65 (2026-12-13 08:27, HEAD `09ab1a4`): AD-06 (SAA-09 Support/Admin in the sandbox) DONE at L3 in the lab (sheet in archive part E); the second 32-run review kept the roadmap order; run 66 (lock item `AD-07`) opens with the eighth eight-run review, then opens AD-07 (AGY-03 Commercial in the sandbox) with a 15-field sheet before any code, then AD-08, AD-09, then AD-56; the next 32-run review opens at run 97; counters 65 productive, 12 without lock, 7 since review 7, 0 since review 32; items 58, DONE 16 

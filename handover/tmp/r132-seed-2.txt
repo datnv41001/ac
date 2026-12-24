@@ -1,0 +1,2 @@
+seed 2: 2 of 70 checks RED: counters [132, 130, 2, 45, 0, 1] (no review at the head: both sinc | the facts file agrees with the ledger: counters, head, shape, the 
+RED seed 2: 2 of 70 checks went red

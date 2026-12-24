@@ -1,0 +1,23 @@
+--- snapshot 13:18:57
+74c1f16ff406222149e223556acb5d34978ab824be084b61c6b1cd7b18b553db  r131_a.sh  (mtime 2026-12-18 13:09:57; read in full 13:18)
+1ee8ac434daf2118c009d1d2bbfffae85c1777924bc1a70d36e9e89819935fe6  r131_item.sh  (mtime 2026-12-18 13:10:25; read in full 13:18)
+58edcf02584d62fd260dfcdd7c37a34c4d74cad8d5caa4272888ab09e94eab41  r131_lab.sh  (mtime 2026-12-18 13:10:40; read in full 13:18)
+74804bd2b0f044c9f75e7b889bad08c784e2238cf670f6a2f5d6aed4b0f587aa  r131_mutate.sh  (mtime 2026-12-18 13:11:00; read in full 13:18)
+9ac3eea4fa5db5186ffa8f74ed432e5037eaf367700b3a873de2e9be216a6dae  r131_default.sh  (mtime 2026-12-18 13:11:19; read in full 13:18)
+81e52ae9c847ded2a39f4a2cfda213da16de5710edff07259726e4d02beda97f  q131_mutate.py  (mtime 2026-12-18 12:49:46; read in full 12:50)
+--- snapshot 13:20:43
+9cabfcd81a99400f81c3adb79915bd7901dd7d8d1ff83104c22e9c9e491378ce  r131_item.sh  (mtime 2026-12-18 13:19:09; read in full 13:21)
+note 13:20:58: the second r131_item.sh line above was read between 13:20:14 and 13:20:58; its «read in full 13:21» minute was typed by hand (the true minute is 13:20; the mtime 13:19:09 is before the reading either way)
+--- snapshot 13:22:05
+0a5d6e4910cae171b521e962e9d4f4c6e723d31b9d9de9f55c48dcfc1093bce1  r131_mutate.sh  (mtime 2026-12-18 13:19:09; read in full 13:21)
+--- snapshot 13:24:08
+0b7e24d0a7b71c77316d75209d5acbb5966f7ad5ef27f60da6d57a86b222b3c1  r131_matrix.py  (mtime 2026-12-18 13:11:45; read in full 13:24)
+24db6d79cd9376ec05833cb0306714b731b278bbbe73dcd7cfd6162b98911f13  r131_item_message.py  (mtime 2026-12-18 13:12:06; read in full 13:24)
+34130c7ad3598cfff1ea21030ad9f7c8a8c7b762bd18223e03a69a7b232644bb  r131_messages.py  (mtime 2026-12-18 13:12:48; read in full 13:24)
+--- snapshot 13:25:26
+167c73f76d6c9e406d7a385174916ea699be3207466c57fd2e44e0853d710826  r131_c.sh  (mtime 2026-12-18 13:13:28; read in full 13:25)
+--- snapshot 15:44:23
+49e52f20991b34847ec4500441bda5829cc65dd31c04f3328bf8daf214cc2277  r131.py  (mtime 2026-12-18 15:43:15; read in full 15:44)
+aeefcd4d04a4883aeabcb6c3686c4e70d459ff36dd20f1a0081ccd09a702a06e  r131_item_message.py  (mtime 2026-12-18 13:36:36; read in full 15:44)
+f011fcae0557a3096f6106a50528004825cd98a8ec45b2ca010d249d3601c7cf  r131_review_text.py  (mtime 2026-12-18 13:18:04; read in full 15:44)
+0d10d83852c5202c00da1732b291d8d05515a6345e16e7459302658a3b2644d9  r131_rec_probe.py  (mtime 2026-12-18 12:36:16; read in full 15:44)

@@ -1,0 +1,78 @@
+===== run_close.py lines 236-300
+    def measure(self, row):
+        self._simple("| Bộ test | Kết quả |", row)
+
+    def review(self, lines):
+        """The eight-run review goes above the earlier reviews, right under the run table."""
+        i = next((n for n, line in enumerate(self.arows) if line.startswith("**Review quản trị")), None)
+        if i is None:
+            i = self._table("| Ngày | Việc quyết |", lambda s: s.startswith("|---"))
+        self.arows[i:i] = lines + [""]
+
+    def lesson(self, text):
+        self.lessons.append(text)
+
+    def _schedule_problems(self):
+        """«Lịch» must agree with the counters of section 0 and with the newest review block (review 14, point 8c): the totals in
+        words, the two latest runs, the review clause, its note, the next review run (run + 8 - runs since the review: a failed run
+        takes a run number and shifts the review by one, so it cancels out). Returns the sentences that do not hold."""
+        found = []
+        text = "\n".join(self.rows)
+        counters = {label: re.search(rf"\| {re.escape(label)}[^|]*\| (\d+) \|", text) for label in (
+            "Lượt đã lấy khóa, tính dồn", "Trong đó có tiến triển", "Lượt có tiến triển từ review 8 gần nhất")}
+        if not all(counters.values()):
+            return ["SCHEDULE: a counter of section 0 is missing"]
+        run, progress, since8 = (int(m.group(1)) for m in counters.values())
+        lich = self.rows[self._line("| Lịch |")]
+        totals = re.search(r"([A-Za-zÀ-Ỹà-ỹ ]+?) lượt định kỳ có khóa tính đến lượt này; trong đó ([A-Za-zÀ-Ỹà-ỹ ]+?) lượt có tiến triển", lich)
+        if not totals or words_to_number(totals.group(1).strip()) != run or words_to_number(totals.group(2).strip()) != progress:
+            found.append(f"SCHEDULE: the totals in words of «Lịch» ({totals.group(1).strip() if totals else '?'}, {totals.group(2).strip() if totals else '?'}) do not read {run} and {progress}")
+        latest = re.search(r"ở đầu lượt (\d+) và lượt (\d+) \(lượt \2 mở lúc \d\d:\d\d, \d+ phút sau khi lượt \1 nhả khóa", lich)
+        if latest and (int(latest.group(1)), int(latest.group(2))) != (run - 1, run):
+            found.append(f"SCHEDULE: «Lịch» names runs {latest.group(1)} and {latest.group(2)} as the two latest; the counter reads {run}")
+        review = re.search(r"review 8 gần nhất ở đầu lượt (\d\d:\d\d) ngày (\d\d)/(\d\d)/(\d{4}) \(lần thứ (\d+)\), lần thứ (\d+) mở ở đầu lượt (\d+) ", lich)
+        note = re.search(r"Sau review quản trị lần thứ (\d+); review gần nhất ở đầu lượt (\d\d:\d\d) ngày (\d\d)/(\d\d)/(\d{4})", self.rows[self._line("| Lượt có tiến triển từ review 8 gần nhất |")])
+        newest = next((line for line in self.arows if line.startswith("**Review quản trị")), "")
+        block = re.search(r"\(lần thứ (\d+)\) · viết lúc (\d\d:\d\d) ngày (\d\d)/\d\d/(\d{4})", newest)
+        if not review or not note or not block:
+            return found + ["SCHEDULE: the review clause of «Lịch», the note of the review counter or the newest review block is not in the known form"]
+        time_, day_, month_, year_ = review.group(1), review.group(2), review.group(3), review.group(4)
+        if (note.group(1), note.group(2), note.group(3), note.group(4)) != (review.group(5), time_, day_, month_):
+            found.append("SCHEDULE: the note of the review counter names another review or another day or month than «Lịch»")
+        if (block.group(1), block.group(2), block.group(3), block.group(4)) != (review.group(5), time_, day_, year_):
+            found.append("SCHEDULE: the newest review block of the archive is not the review that «Lịch» names")
+        if int(review.group(7)) != run + 8 - since8:
+            found.append(f"SCHEDULE: «Lịch» opens the next review at run {review.group(7)}; run {run} with {since8} counted since the review gives {run + 8 - since8}")
+        return found
+
+    # --- checks, preview, write -------------------------------------------------------------------------------------------------
+    def _check(self, line):
+        found = []
+        if line.startswith("|") and not line.endswith("|"):
+            found.append("ROW WITHOUT ITS CLOSING PIPE")
+        if line.rstrip().endswith("| |"):
+            found.append("EMPTY LAST CELL")
+        found += [f"BRACES {m.group(0)}" for m in BRACES.finditer(line)]
+        found += ["DOUBLE SPACE"] if DOUBLE.search(line) else []
+        found += [f"GLUED …{line[max(0, m.start() - 20):m.end() + 20]}…" for m in GLUED.finditer(line)]
+        for m in NUMBER.finditer(line):
+            value = m.group(0).replace(" ", "")
+            around = line[max(0, m.start() - 24):m.end() + 12]
+            if value not in self.values and value not in self.trusted and not any(re.search(shape, around) for shape in SHAPES):
+                found.append(f"NUMBER NOT A FACT: {m.group(0)} in …{around}…")
+        return found
+
+    def _finish(self, rows, old, name):
+        new = [line for line in rows if line not in old]
+===== wc
+   336 /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/run_close.py
+   524 /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r122_rehearse_setup.py
+   281 /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r122_spotcheck.py
+    90 /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r122_messages.py
+   180 /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r122_evidence.py
+    73 /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r122_item_message.py
+    27 /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r122_title.py
+   107 /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r122_sheet.py
+   102 /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r122m_rehrun.sh
+    83 /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r122_rehearse.sh
+  1803 total

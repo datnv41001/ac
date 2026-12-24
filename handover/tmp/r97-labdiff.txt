@@ -1,0 +1,5 @@
+tail equal: False | lens 1733 1733
+first difference at: 3
+NEW: Về lượt 96 (AD-60): `auto_lab.py migrate` đạt hai lần (`$W/logs/AD-60e-lab-migrate.log` cài bản nháp mức 5; `$W/logs/AD-60e-lab-migrate-2.log` cài lại bản đã sửa s
+OLD: Về Lượt 96 (AD-60): `auto_lab.py migrate` đạt hai lần (`$W/logs/AD-60e-lab-migrate.log` cài bản nháp mức 5; `$W/logs/AD-60e-lab-migrate-2.log` cài lại bản đã sửa s
+middle equal: True | lens 101 101

@@ -1,0 +1,9 @@
+CHANGED '| Hạng mục đang làm | `AD-60` đang làm (' (1410 -> 1598 chars, 8 passages)
+CHANGED '| Việc kế | Theo thứ tự bảng mục 7: `AD-' (8384 -> 8513 chars, 8 passages)
+   [replace] …ng mục 7: `AD-07` đóng ở mức L3 trong lab ở lượt 09:45 ngày >>>1<<<  (was: '0')
+   [replace] …u trữ phần B. Việc kế: lượt 101 lấy khóa bằng mã `AD-60` và >>>dựng giao diện phần hai (bản thảo) của<<<  (was: 'làm')
+   [replace] … dựng giao diện phần hai (bản thảo) của trang `#/influence` >>>theo bảng màn hình ↔ route ↔ v<<<  (was: 'củ')
+   [insert] …| V>>>i<<<
+   [replace] …| Việc kế | Theo thứ tự bảng mục 7: `AD-07` đóng >>>ở<<<  (was: 'cả')
+   [replace] …ng ở mức L3 trong lab ở lượt 09:45 ngày 13/12/2026 (phiếu ở >>>lưu trữ<<<  (was: 'năm')
+   [insert] …#/influence` theo bảng màn hình ↔ route ↔ vai ở lưu trữ phần>>> B (giao diện phần một ở `152d649`), rồi giao diện phần ba đến năm<<<

@@ -1,0 +1,58 @@
+=== production test structure
+3:from base64 import b64decode
+4:from contextlib import closing
+5:from hashlib import sha256
+6:from io import BytesIO
+7:import json
+8:import os
+9:from pathlib import Path
+10:from uuid import uuid4
+12:import pytest
+13:from PIL import Image
+14:from sqlalchemy import text
+16:from app import c3_assets
+17:from app.access import set_context
+18:from app.campaign_planner import campaign_store
+19:from app.database import get_db
+20:from app.main import app
+21:from app.models import User
+22:from app.production_studios import approved_landing_destination
+23:from app.measurement_integrity import matched_landing
+24:from app.security import sign_actor
+25:from campaign_planner_fixtures import CASES, facts
+26:from knowledge_fixtures import accepted
+27:from test_channel_editions import commission, lifecycle, pool, sqlite_channel, workforce  # noqa: F401
+28:from test_claim_desk import reader
+29:from test_registry import PG
+30:from test_studio_postgres import agency_draft
+277:@pytest.mark.parametrize("api", ["sqlite"], indirect=True)
+278:@pytest.mark.parametrize("case", CASES + json.loads((Path(__file__).parent / "evaluation/department/briefs-v1.json").read_text(encoding="utf8"))["cases"], ids=lambda c: c["id"])
+279:def test_scoped_production(api, workforce, monkeypatch, case):  # noqa: F811
+284:@pytest.mark.parametrize("legacy_without_unit", [False, True])
+285:def test_restricted_production(pool, legacy_without_unit):  # noqa: F811
+324:def test_predecessor_can_still_serve_approved_v1(pool):  # noqa: F811
+=== storyboard test structure
+86:@pytest.mark.parametrize("release", [1, 2], ids=["legacy", "content-handoff"])
+87:def test_connected_distribution(pool, release):
+=== registry PG marker
+14:PG = pytest.mark.skipif(os.getenv("AMC_TEST_PG") != "1", reason="PostgreSQL registry")
+46:def pool():
+=== lab production log: FAILED lines + short summary
+1:tree 05dc4a7 uncommitted=0
+15:tests\intake_previous_api.py:45: in previous_api
+198:    raise RuntimeError("Apply the PostgreSQL schema migrations before starting the API")
+199:RuntimeError: Apply the PostgreSQL schema migrations before starting the API
+207:tests\intake_previous_api.py:45: in previous_api
+390:    raise RuntimeError("Apply the PostgreSQL schema migrations before starting the API")
+391:RuntimeError: Apply the PostgreSQL schema migrations before starting the API
+392:2 failed, 5 passed in 89.29s (0:01:29)
+=== model files
+model calls before: 0 (the model container amc-auto-model is not running in this run, so no call was made or possible)
+model calls after: 0 (no server was called: the pool fixture answers with the fake call_model of tests/test_workforce.py and the model container is not running)
+=== first lines of logs
+tree 05dc4a7 uncommitted=0
+pytest exit=0
+..                                                                       [100%]
+pytest exit=0
+tree 05dc4a7 uncommitted=0
+pytest exit=1

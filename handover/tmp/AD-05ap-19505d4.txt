@@ -1,0 +1,42 @@
+diff --git a/tests/test_workforce_identifier_scope.py b/tests/test_workforce_identifier_scope.py
+index 28c785c..160695e 100644
+--- a/tests/test_workforce_identifier_scope.py
++++ b/tests/test_workforce_identifier_scope.py
+@@ -3,5 +3,4 @@ queueing a brief reads `knowledge_manifest.id` in the knowledge store of the bri
+ `c3_projection.unpack`), so a manifest captured for another tenant is not found on either send and no run is recorded.
+-A registry workflow is planned on the PostgreSQL worker pool only; on SQLite the route refuses before the manifest lookup."""
+-import pytest
+-
++A registry workflow is planned on the PostgreSQL worker pool only; on SQLite the route refuses before the manifest lookup,
++alike for a manifest of another tenant and for the brief's own."""
+ from c3_fixtures import capture
+@@ -17,4 +16,2 @@ def scoped(api):
+ def test_queue_cannot_use_a_knowledge_manifest_of_another_tenant(api, request):
+-    if request.node.callspec.params["api"] != "postgres":
+-        pytest.skip("Registry workflows are planned on the PostgreSQL worker pool only; the route refuses before the manifest lookup")
+     owner, base, brief, workflow, own = scoped(api)
+@@ -22,6 +19,16 @@ def test_queue_cannot_use_a_knowledge_manifest_of_another_tenant(api, request):
+     runs, route = base + "/workforce/runs", base + "/workforce/briefs/" + brief["id"] + "/run"
+-    body = {"knowledge_manifest": {"id": foreign["id"], "digest": foreign["digest"]}, "registry_workflow": workflow, "workflow": "dynamic-v1", "budget_microusd": 0}
++
++    def send(manifest):
++        body = {"knowledge_manifest": {"id": manifest["id"], "digest": manifest["digest"]}, "registry_workflow": workflow, "workflow": "dynamic-v1", "budget_microusd": 0}
++        return api.post(route, headers=owner["headers"], json=body)
++
+     assert api.get(runs, headers=owner["headers"]).json() == []
++    if request.node.callspec.params["api"] == "sqlite":
++        for manifest in (foreign, own):
++            response = send(manifest)
++            assert response.status_code == 409 and response.json() == {"detail": "Dynamic planning requires the PostgreSQL worker pool"}
++        assert api.get(runs, headers=owner["headers"]).json() == []
++        return
+     for _ in range(2):
+-        response = api.post(route, headers=owner["headers"], json=body)
++        response = send(foreign)
+         assert response.status_code == 404 and response.json() == {"detail": "Knowledge resource not found"}
+@@ -29,4 +36,3 @@ def test_queue_cannot_use_a_knowledge_manifest_of_another_tenant(api, request):
+     # Control: the manifest captured for this brief passes the lookup and stops at the registry pin, which a tenant outside the worker pool does not hold.
+-    body["knowledge_manifest"] = {"id": own["id"], "digest": own["digest"]}
+-    response = api.post(route, headers=owner["headers"], json=body)
++    response = send(own)
+     assert response.status_code == 409 and response.json() == {"detail": "Required workflow skills are unavailable"}

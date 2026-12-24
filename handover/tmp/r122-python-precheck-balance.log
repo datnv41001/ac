@@ -1,0 +1,12 @@
+..s.s.s.s.s.s.s.ss                                                       [100%]
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_billing_balance.py:148: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_balance.py:201: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_balance.py:243: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_balance.py:293: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_balance.py:340: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_balance.py:366: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_balance.py:436: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_balance.py:515: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_balance.py:573: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+9 passed, 9 skipped in 11.85s

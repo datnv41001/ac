@@ -1,0 +1,1 @@
+{"file": "app/contracts.py", "after": "def sign_contract(", "old": "    except DBAPIError:", "new": "    except ValueError:"}

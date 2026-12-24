@@ -1,0 +1,1 @@
+Lượt 30 · AD-05: phép thử quét cho dòng 1 của ma trận — người dùng của tenant khác không đọc, ghi hay duyệt được tri thức, vết, yêu cầu hành động và biên nhận của tenant này (API 404; ở cấp SQL trên PostgreSQL không thấy dòng nào, lệnh ghi để lại nguyên vẹn) — đạt trên SQLite và PostgreSQL lab, đỏ ở đột biến

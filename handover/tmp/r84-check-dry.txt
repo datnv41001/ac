@@ -1,0 +1,77 @@
+ok  ledger has 19 new lines: 19
+ok  one new line starting '| Hạng mục đang làm |': 1
+ok  Hạng mục đang làm carries once 'phần một hoàn chỉnh ở `4b4d231` (mã), `32daaa7` (phép thử chèn đối thủ': 1
+ok  Hạng mục đang làm carries once 'lượt 85 lấy khóa bằng mã `AD-58` mở rộng phiếu cho hợp đồng và phụ lục': 1
+ok  Hạng mục đang làm carries once '`AD-35` chờ chủ dự án (AD-49, cách đọc câu cổng) |': 1
+ok  one new line starting '| Việc kế |': 1
+ok  Việc kế carries once 'phần một đã hoàn chỉnh: mã `4b4d231`, phép thử chèn đối thủ `32daaa7`,': 1
+ok  Việc kế carries once 'bản sửa lọc `sent_at` (migration v2) cùng tài liệu `docs/COMMERCIAL-QU': 1
+ok  Việc kế carries once 'Việc kế: hợp đồng và phụ lục của `AD-58` (mở rộng phiếu trước mã), rồi': 1
+ok  one new line starting '| Lượt trước |': 1
+ok  Lượt trước carries once '2026-12-14, 03:13 đến ': 1
+ok  Lượt trước carries once '`AD-58` (IN_PROGRESS), không gọi mô hình. Hoàn tất phần một (`b6b84ef`': 1
+ok  Lượt trước carries once 'SQLite 7 đạt / 7 bỏ qua, PostgreSQL lab 14 đạt; hành trình Chromium 3 ': 1
+ok  Lượt trước carries once 'Bộ mặc định trên `b6b84ef`: 1159 thu thập, 723 đạt, 436 bỏ qua, 0 lỗi,': 1
+ok  Lượt trước carries once 'fingerprint `0716ec16012b` ghi trước lab migrate.': 1
+ok  Lượt trước carries once 'lượt thứ mười một liên tiếp, trong khi lượt vẫn tới |': 1
+ok  one new line starting '| Lịch |': 1
+ok  Lịch carries once '(lần kiểm gần nhất 14/12/2026 lúc 03:10)': 1
+ok  Lịch carries once 'ở đầu mười một lượt 74, 75, 76, 77, 78, 79, 80, 81, 82, 83 và 84 liên ': 1
+ok  Lịch carries once '(lượt này mở lúc 03:13, 6 phút sau khi lượt 83 nhả khóa lúc 03:06:45)': 1
+ok  Lịch carries once 'Tám mươi bốn lượt định kỳ có khóa tính đến lượt này; trong đó tám mươi': 1
+ok  Lịch carries once 'trong khi cả mười một lượt vẫn được kích hoạt và tới': 1
+ok  one new line starting '| Lab |': 1
+ok  Lab carries once 'năm dòng migration của support desk, thương mại, thanh toán, PR & Infl': 1
+ok  one new line starting '| Sàn test |': 1
+ok  Sàn test carries once 'trên cây `b6b84ef` (sửa lọc `sent_at` của AD-58': 1
+ok  Sàn test carries once '1159 phép thử thu thập, 723 đạt, 436 bỏ qua, 0 lỗi, 0 xfail, 43 subtes': 1
+ok  Sàn test carries once 'So với sàn trước đó (722 đạt, 435 bỏ qua): thêm 1 đạt và 1 bỏ qua': 1
+ok  Sàn test carries once 'Trước đó, lượt 03:06 ngày 14/12/2026 trên cây `46a3240` (': 1
+ok  one new line starting '| Fingerprint runtime |': 1
+ok  Fingerprint runtime carries once 'fingerprint mới nhất `0716ec16012b` ghi ở lượt 03:16 ngày 14/12/2026': 1
+ok  Fingerprint runtime carries once '200 fingerprint trong tệp khóa; trước đó fingerprint `2c5a2fe24b9a`': 1
+ok  Fingerprint runtime carries once '199 fingerprint trong tệp khóa lúc đó;': 1
+ok  counter row 'Lượt đã lấy khóa, tính dồn' == 84
+ok  counter row 'Trong đó có tiến triển' == 83
+ok  counter row 'Lượt có tiến triển từ review 8 gần nhất' == 2
+ok  counter row 'Lượt có tiến triển từ lần rà 32 gần nhất' == 18
+ok  checkpoint carries once 'Việc ưu tiên: lượt 85 lấy khóa bằng mã `AD-58` (đang IN_PROGRESS; phần': 1
+ok  checkpoint carries once 'và của báo giá ở mức 2; ghi fingerprint runtime': 1
+ok  checkpoint carries once 'Lịch: ở đầu mười một lượt 74, 75, 76, 77, 78, 79, 80, 81, 82, 83 và 84': 1
+ok  checkpoint carries once 'Đầu lượt 85 nếu vẫn báo như vậy': 1
+ok  section 7 row of AD-58 names run 84
+ok  grown fields are 10, 11, 14, 15: ['10', '11', '14', '15']
+ok  field 10 carries once 'sửa lọc `sent_at IS NOT NULL` ở `app/quotes.py` và migration `002_with': 1
+ok  field 10 carries once 'Viết tài liệu phần một `docs/COMMERCIAL-QUOTES.md`': 1
+ok  field 10 carries once 'Chưa làm: hợp đồng và phụ lục (mở rộng phiếu trước mã), phần đóng ở mứ': 1
+ok  field 11 carries once 'Kết quả lượt 84: `tests/test_quotes.py` (8 hàm, 14 thu thập) đạt SQLit': 1
+ok  field 11 carries once 'bộ mặc định 1159 thu thập (723 đạt, 436 bỏ qua, +1/+1)': 1
+ok  field 11 carries once 'fingerprint `0716ec16012b` ghi trước lab migrate. |': 1
+ok  field 14 carries once 'Thêm lượt 84: `docs/COMMERCIAL-QUOTES.md`, `$W/evidence/AD-58/client-s': 1
+ok  field 14 carries once '`AD-58e-default.log`; công cụ `$W/tmp/r84.py`. |': 1
+ok  field 15 carries once 'Bàn giao từ lượt 84: phần một đã hoàn chỉnh mã, trang, tài liệu (`docs': 1
+ok  field 15 carries once 'lượt 85 lấy khóa bằng mã `AD-58`': 1
+ok  one new line starting '| Kiểm thử |': 1
+ok  Kiểm thử carries once 'Mặc định 1159 phép thử trên SQLite: 723 đạt, 436 bỏ qua, 0 lỗi, 0 xfai': 1
+ok  one new line starting '| Kế tiếp |': 1
+ok  Kế tiếp ends with run 84
+ok  archive: 4 lines (4)
+ok  row has 6 cells: | 2026-12-14, 03:13 đến 03:26 | AD-58 | Hoàn tất phần một củ
+ok  row has 6 cells: | 14/12/2026 | Siết lọc hiển thị `sent_at IS NOT NULL` cho `
+ok  row has 2 cells: | Bộ mặc định trên SQLite, cây `b6b84ef`, lượt 03:26 ngày 14
+ok  row has 2 cells: | `tests/test_quotes.py` trên SQLite và PostgreSQL lab (`AMC
+ok  one lesson line 135: ['135. Khi siế']
+ok  fingerprint matches lock file
+ok  gone: 'ở đầu mười lượt 74' (0)
+ok  gone: 'trong khi cả mười lượt vẫn được kích hoạt' (0)
+ok  gone: 'Tám mươi ba lượt định kỳ' (0)
+ok  gone: 'tám mươi hai lượt có tiến triển' (0)
+ok  gone: 'Đầu lượt 84 nếu vẫn báo như vậy' (0)
+ok  gone: '199 fingerprint trong tệp khóa;' (0)
+ok  gone: 'và của báo giá ở mức 1;' (0)
+ok  gone: 'Việc kế: tài liệu phần một của `AD-58` và sửa lọc báo giá nháp rút chưa gửi' (0)
+ok  gone: '| Lượt đã lấy khóa, tính dồn | 83 |' (0)
+ok  gone: '| Trong đó có tiến triển | 82 |' (0)
+ok  gone: '| Lượt có tiến triển từ review 8 gần nhất | 1 |' (0)
+ok  gone: '| Lượt có tiến triển từ lần rà 32 gần nhất | 17 |' (0)
+BAD checks: 0

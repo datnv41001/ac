@@ -1,0 +1,21 @@
+| Sàn test | Mặc định (SQLite): chạy lại ở lượt 18:37 ngày 14/12/2026 trên cây sạch `26253da` (mã phần năm của AD-60: `tests/test_influence_execution.py` 22 hàm, 43 thu thập; sổ điều hành của lượt chưa commit khi đo, không ảnh hưởng bộ thử): 1232 phép thử thu thập, 758 đạt, 474 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (632,42 s). So với sàn trước đó (754 đạt, 470 bỏ qua): thêm 4 đạt và 4 bỏ qua, đều do tệp phép thử mới (4 hàm mới dùng fixture `api` cho 4 đạt và 4 bỏ qua); không phép thử nào khác đổi trạng thái. Lý do ghi ở trường 11 của phiếu AD-60 ở mục 8. Trước đó, lượt 17:17 ngày 14/12/2026 trên cây `ecc2f15` (mã phần bốn của AD-60: `tests/test_influence_execution.py` 18 hàm, 35 thu thập; sổ điều hành của lượt chưa commit khi đo, không ảnh hưởng bộ thử): 1224 phép thử thu thập, 754 đạt, 470 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (745,82 s). So với sàn trước đó (750 đạt, 466 bỏ qua): thê
+---
+trên cây `ecc2f15`
+trên cây `2d4fb97`
+trên cây `08940d2`
+trên cây `7f27941`
+trên cây `9f537d1`
+trên cây `e13a8cf`
+trên cây `5058d5b`
+trên cây `2882088`
+trên cây `b6b84ef`
+trên cây `46a3240`
+trên cây `32daaa7`
+trên cây `4b4d231`
+trên cây `00baf8e`
+trên cây `9fa285f`
+trên cây `6818319`
+trên cây `c483d65`
+trên cây `e001641`
+trên cây `3f627c5`
+trên cây `d70af2d`

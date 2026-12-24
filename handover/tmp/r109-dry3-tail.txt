@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r109.py", line 194, in <module>
+    assert LEFT == {"route_in_module": 1, "tests_in_file": 2, "page_withdraw": 0, "journey_withdraw": 0, "module_doc_withdraw": 0, "mkt14_lines": 2, "mkt14_withdraw": 0}, LEFT
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'route_in_module': 1, 'tests_in_file': 2, 'page_withdraw': 22, 'journey_withdraw': 0, 'module_doc_withdraw': 0, 'mkt14_lines': 3, 'mkt14_withdraw': 0}

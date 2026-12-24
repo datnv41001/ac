@@ -1,0 +1,50 @@
+=== setup (finished, commit) ===
+lab placeholder: AD-59g-mut-lab-1.log with 17 mutants KILLED, 3 controls SURVIVED, tree unchanged, exit=0
+fictitious run-begin token (32 hex, not a token of any run) 71f2735bf030ca41224a7b0015a06715
+agent usage: r121-agent-meta.json (byte copy of the real usage file, sha256[:16] 1335fc157ff922c9)
+agent usage: r121-tests-agent-meta.json (byte copy of the real usage file, sha256[:16] 65f36779018b61ac)
+agent usage: r121-records-agent-meta.json (byte copy of the real usage file, sha256[:16] 31e086cd5b3b032c)
+lock of this run: item=AD-59 started 2026-12-16T07:37:04 (release of run 120 at 06:42:04: gap 55 minutes); shape commit, mode finished
+logs: mutation placeholders (lab + sqlite arm), lab and default-suite placeholders in the exact shapes; default complete with the floor 1270/776/494/43 (moved by the four placeholder lab-only functions) (finished mode); 
+r121-w ready under C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r121-w
+=== part A (rehearsal: the REAL fingerprint check at the head + the copy + the real targeted tests on SQLite) ===
+RESULT: APPROVED
+ M tests/test_billing_balance.py
+sqlite targeted exit 0
+SKIPPED [1] tests\test_billing.py:393: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing.py:440: Real version table and startup check required
+22 passed, 24 skipped in 37.81s
+pytest exit=0
+A end 08:33:35
+=== COMMIT (commit shape: real ruff + real fingerprint check + real item commit; nocommit shape: the «none» path) ===
+All checks passed!
+item message written: 1 item files (+175/-0), 4 new functions, SQLite 22/24, fingerprint abed244c30bd no. 220 unchanged
+ tests/test_billing_balance.py | 175 ++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 175 insertions(+)
+54ea1fd 2026-12-16 08:33:40 +0700 AD-59 part two tests and mutations: 4 new lab-only test functions in tests/test_billing_balance.py
+e10d011 2026-12-16 06:41:57 +0700 AD-59 run 120 records: page of part two at 0bef152 (trial input, proration preview and credits ledger on #/billing, 
+0bef152 2026-12-16 06:30:44 +0700 AD-59 part two page: trial input, proration preview and credits ledger on #/billing — third Chromium journey
+COMMIT end 08:33:43
+re-stamped 10 logs of the rehearsal workspace: head check at 08:26:58, default suite last at 08:33:38, fictitious lock at 07:37:04
+tool in workspace identical: run_close.py
+tool in workspace identical: run_docs_lib.py
+tool in workspace identical: r121.py
+tool in workspace identical: r121_messages.py
+tool in workspace identical: r121_spotcheck.py
+AD-59g-mut-lab-1.log: tree 54ea1fd uncommitted=0
+AD-59g-lab-1.log: tree 54ea1fd uncommitted=0
+AD-59g-default-1.log: tree 54ea1fd uncommitted=0
+lab placeholder rewritten: 46 passed (SQLite 22 24)
+default placeholder rewritten with the MEASURED deltas: 1275 collected (778 passed, 497 skipped, 43 subtests) — new functions 2 passed, 3 skipped on SQLite
+lab placeholder rewritten: 46 passed (SQLite 22 24); shape: item commit 54ea1fd
+tree 54ea1fd uncommitted=0 | mutations of part two on the lab (probe_mutate.py, in memory), started 07:37:10 on 2026-12-16
+tree 54ea1fd uncommitted=0 | AD-59 part two tests, targeted tests on the lab branch (env sourced, AMC_TEST_PG=1), started 07:37:30 on 2026-12-16
+tree 54ea1fd uncommitted=0 | default suite (SQLite), AMC_TEST_PG unset, started 07:37:40 on 2026-12-16
+=== dry run of r121.py (finished, commit) — part C without WRITE=1 stops here for the preview reading ===
+dry run exit 1 (log /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r121-w/logs/AD-59g-dry-1.out)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r121-w\tmp\r121.py", line 383, in <module>
+    FULLPG_RUN = c.fact(fullpg_run=int(re.search(r"chạy lại ở lượt (\d+) ngày 15/12/2026 cho lần đóng `AD-60`", ROWFULL).group(1)))["fullpg_run"]
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'group'
+DRY RUN FAILED (1)
+PART C (DRY) FAILED

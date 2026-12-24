@@ -1,0 +1,14 @@
+Add the webhook page for staff: endpoints with the secret shown once, the events received, revoke by the owner
+
+The page of AD-56 (app/static/webhook-desk.js, registered in index.html,
+app.js and interface-icons.svg): the owner of a tenant creates an endpoint
+and reads its signing secret in a panel that holds it until it is closed and
+never again; staff of the tenant read the endpoints and the events, each
+with its one effect; only the owner revokes, after a confirmation on the
+card; a client contact has no link and the page asks the server for nothing.
+
+tests/browser_webhooks.py walks the page in Chromium from the keyboard at
+1440 px, 820 px and 390 px in both themes: the journey of the owner (create,
+secret once, copy to the clipboard, sign in anew after a reload, four events,
+revoke) and who reads what (a staff member, a client contact, the owner of
+another tenant).

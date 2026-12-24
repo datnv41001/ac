@@ -1,0 +1,12 @@
+=== setup (finished, commit) ===
+mutation placeholders: lab (AD-59g-mut-lab-1.log, 9 mutants KILLED, 3 controls SURVIVED, tree unchanged, exit=0) and SQLite arm (r121-w0/logs/AD-59g-mut-sqlite-1.log)
+fictitious run-begin token (32 hex, not a token of any run) 71f2735bf030ca41224a7b0015a06715
+agent usage: r121-agent-meta.json (byte copy of the real usage file, sha256[:16] 1335fc157ff922c9)
+agent usage: r121-tests-agent-meta.json (byte copy of the real usage file, sha256[:16] 65f36779018b61ac)
+agent usage: r121-records-agent-meta.json absent on purpose (the closing names the records agent in words)
+lock of this run: item=AD-59 started 2026-12-16T07:36:57 (release of run 120 at 06:42:04: gap 54 minutes); shape commit, mode finished
+logs: mutation placeholders (lab + sqlite arm), lab and default-suite placeholders in the exact shapes; default complete with the floor 1274/776/498/43 (moved by the four placeholder lab-only functions) (finished mode); 
+r121-w ready under C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r121-w
+=== part A (rehearsal: the REAL fingerprint check at the head + the copy + the real targeted tests on SQLite) ===
+TEST LIST WRONG: 1 files (want 4)
+PART A FAILED

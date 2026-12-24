@@ -1,0 +1,1 @@
+Lượt 43 (bổ sung) · AD-05: sửa bộ đếm «lượt có tiến triển từ lần rà 32 gần nhất» ở mục 0 của sổ — lượt 43 ghi 9 (trùng số sau lượt 42), đúng là 10; lý do ghi ngay trong dòng; thêm bài học 78 (lấy số đếm bằng script từ dòng của lượt trước rồi cộng một); không đổi gì khác, không chạy test

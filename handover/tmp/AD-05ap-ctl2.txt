@@ -1,0 +1,9 @@
+docs/AMC-AUTO-DEV-LEDGER.md: lines 414, CR 413, control or format characters 0
+docs/AMC-AUTO-DEV-ARCHIVE.md: lines 1018, CR 1017, control or format characters 0
+docs/AMC-SECURITY-NEGATIVE-TEST-MATRIX.md: lines 234, CR 233, control or format characters 0
+docs/AMC-ROADMAP.md: lines 145, CR 144, control or format characters 0
+docs/AMC-AUTO-DEV-LESSONS.md: lines 140, CR 139, control or format characters 0
+rows starting with the prefix: 1
+chars 3041
+TAIL: với người duyệt của khách trong tests/test_c3_clarification.py::test_client_reviewer_cannot_approve_the_unit_correction và tests/test_storyboard_distribution.py::test_client_reviewer_cannot_approve_studio_work (`749295a`); chiều ngược của duyệt đơn giá chưa đo; Lượt 60 (00:18): dòng 7 có phép thử trên đường có registry binding trong `tests/test_registry.py`::test_instruction_in_a_research_page_stays_inside_the_source_on_a_registry_bound_run (`11f7bd4`), chiều ngược của duyệt đơn giá có phép thử trong `tests/test_c3_clarification.py`::test_the_other_clients_reviewer_cannot_approve_the_unit_correction (`10794b3`) |
+AROUND `10794b3`: t_approve_studio_work (`749295a`); chiều ngược của duyệt đơn giá chưa đo; Lượt 60 (00:18): dòng 7 có phép thử trên đường có registry binding trong `tests/test_registry.py`::test_instruction_in_a_research_page_stays_inside_the_source_on_a_registry_bound_run (`11f7bd4`), chiều ngược của duyệt đơn giá có phép thử trong `tests/test_c3_clarification.py`::test_the_other_clients_reviewer_cannot_approve_the_unit_correction (`10794b3`) |

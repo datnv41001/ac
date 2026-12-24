@@ -1,0 +1,1 @@
+{"file": "app/knowledge_authority.py", "after": "def scoped_references(", "old": "target = store.get(m.KnowledgeRevision, value)", "new": "target = store.db.get(m.KnowledgeRevision, value)"}

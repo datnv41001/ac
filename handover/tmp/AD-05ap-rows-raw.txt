@@ -1,0 +1,77 @@
+186 | 553 | | AD-54 | 2 · Lịch sử duyệt sắp theo `created_at` rồi theo `id` (UUID ngẫu nhiên): hai sự kiện trong cùng một bước đồng hồ bị sắp ngẫu nhiên | Đo ở lượt 01:19 ngày 12/12/2026: lần chạy thứ nhất của bộ mặc định đỏ ở `tests/test_review_lifecycle.py::test_exact_version_and_independent_rights` (lịch sử ra `['approved', 'comment']` thay vì `['comment', 'approved']`); chạy lẻ 10/10 đạt; chạy lại toàn bộ lần hai: 0 lỗi, 653 đạt. Đồng hồ của máy có độ phân giải 15,6 ms. Sửa cần khóa phụ tăng dần (kèm migration) hoặc sắp theo thứ tự chèn; chưa sửa | OPEN |
+
+187 | 0 | 
+
+188 | 247 | 21 tiêu chí của benchmark gồm 18 tiêu chí chủ dự án liệt kê ngày 11/12/2026 và ba tiêu chí có sẵn ở phần H của Master Instructions (phân tích dữ liệu, xử lý tình huống thiếu dữ liệu, tuân thủ quyền hạn); danh sách ở phần H của Master Instructions.
+
+189 | 0 | 
+
+190 | 210 | Module ở giai đoạn 3 làm theo đúng tín hiệu nghiệm thu ở [danh mục công việc](AMC-WORK-BREAKDOWN.md), trong sandbox: migration có RLS, API, test âm liên tenant và brand, giao diện cho đúng người nhận, tài liệu.
+
+191 | 0 | 
+
+192 | 1058 | **Phụ thuộc.** AD-02 cần AD-01; AD-03 cần AD-02; AD-05 cần AD-04; AD-11 cần AD-10; AD-13 cần AD-12; AD-19 cần AD-06 đến AD-09; AD-25 cần AD-01; AD-27 cần AD-26; AD-30 và AD-31 dùng kết quả AD-10, AD-12; AD-21 cần AD-20; AD-35 cần AD-34; AD-36 cần AD-25 và AD-35; AD-37 cần AD-33. Lỗi bảo mật nghiêm trọng hoặc mất dữ liệu phát hiện ra thì xử lý trước mọi hạng mục. AD-41 cần một cơ sở dữ liệu tạm trong container lab, không dùng cơ sở dữ liệu chứa bằng chứng. AD-44 còn mở sau khi M1 chốt ở L3 (vốn định xong trước hoặc cùng lượt chốt); nên xong trước khi chuẩn bị phát hành. AD-45 nên được quyết trước khi chuẩn bị phát hành (AD-24). AD-46 nên quyết trước AD-35, vì benchmark cần đầu vào tái lập được. AD-48 dùng số đo của AD-35; đóng AD-35 cần AD-48 và quyết định của chủ dự án ở AD-49. AD-50 là quyết định của chủ dự án về tệp đóng băng; AD-35 đo lại cổng ở trạng thái tắt bộ nhớ đệm không phụ thuộc AD-50. AD-51 dùng số đo của AD-35; AD-35 không phụ thuộc AD-51. AD-36 dùng số đo của AD-35 đã có (tám brief, hai trạng thái máy chủ), không chờ AD-35 đóng.
+
+193 | 0 | 
+
+194 | 495 | **Ghi chú khi rà điều lệ và khi chốt M1 (11/12/2026; hai đoạn ghi cách nhau một lượt được gộp ở review 8).** AD-04 đưa chính sách chèn `review_plan_context` của PostgreSQL vào ma trận phép thử âm ở cấp SQL (khối sai digest, thiếu trường, thừa khóa); AD-05 viết phép thử đó. AD-39, AD-40, AD-42 là việc còn thiếu của luồng truy nguồn và bàn giao; AD-41 là nợ kiểm tra nâng cấp; AD-43 và AD-44 sinh ra từ lần chạy bộ PostgreSQL đầy đủ đầu tiên sau lược đồ 27; AD-45 sinh ra khi tìm cách sửa AD-44.
+
+195 | 0 | 
+
+196 | 120 | **Backlog động.** Hạng mục mới ghi thêm dòng vào bảng trên với mã kế tiếp, người nhận, tín hiệu xong và lý do nguồn gốc.
+
+197 | 0 | 
+
+368 | 112 | | Fixture hiện có thiên về một ngành (gỗ, Mộc) | Hệ thống bị tối ưu riêng cho một ngành | Vòng tự động | AD-31 |
+
+369 | 86 | | Lịch 15 phút tiêu hao hạn mức gói | Hết hạn giữa chừng | Chủ dự án (tạm dừng) | Mở |
+
+371 | 175 | | Bộ test đầy đủ trên PostgreSQL mất khoảng 43 phút, chỉ chạy lúc kết thúc giai đoạn | Lỗi chỉ hiện trên PostgreSQL có thể nằm vài lượt | Vòng tự động | Chấp nhận có ghi chú |
+
+372 | 222 | | Nhiều văn bản điều hành (lời gọi, sổ, Master Instructions) có thể lệch nhau khi sửa một nơi | Lượt chạy theo quy tắc cũ | Vòng tự động | Bản lời gọi cố định lưu ở `docs/AMC-AUTO-DEV-INSTRUCTIONS.md`; sửa thì sửa cả hai |
+
+373 | 0 | 
+
+374 | 35 | Blocker: việc đang không tiến được.
+
+375 | 0 | 
+
+378 | 27 | | — | Chưa có | — | — | — |
+
+379 | 2496 | | Chín dòng thiếu của ma trận chưa đóng hết (AD-05, `docs/AMC-SECURITY-NEGATIVE-TEST-MATRIX.md`): dòng 8 hết phần thiếu (ba trường hợp đầu từ lượt 00:46 ngày 12/12/2026, bốn route nhận bí mật có đăng nhập, router xếp ngoài `app/main.py` và điểm gắn `/static` từ lượt 20:06 ngày 12/12/2026, lượt 51); dòng 3 có phép thử cho 33 trên 39 thao tác nhận mã từ thân, 5 thao tác đóng bằng lý do (`knowledge/revisions`, `…/catalog/items` và 3 thao tác sản xuất studio không có trường chọn bản ghi ở scope khác trong thân), một không áp dụng, không thao tác nào còn thiếu phép thử âm cho trường mã trong thân, và 0 trường chưa từng đối chiếu với phép thử; dòng 1 và dòng 2 có phép thử cho đường chính và cho phần ghi và duyệt còn thiếu không cần run thật (lượt 20:59 ngày 12/12/2026, lượt 53) và cho bốn đường duyệt còn lại (lượt 22:53 ngày 12/12/2026, lượt 57); dòng 4 và dòng 7 mỗi dòng có phép thử cho đường chính và cho đường có registry binding (lượt 59 và lượt 60), chiều ngược của duyệt đơn giá có phép thử (lượt 00:18 ngày 13/12/2026, lượt 60); phép thử ở cấp SQL cho chính sách chèn `review_plan_context` đã có cho cả hai nhánh (khối sai bị từ chối từ lượt 01:53 ngày 12/12/2026, khối đúng được chấp nhận từ lượt 20:37 ngày 12/12/2026); trường hợp tenant tạm ngưng của dòng 6 chờ AD-52; dòng 5 chờ bộ nhận webhook. Dòng này viết lại ở review lần thứ 5 (lượt 15:27), số của dòng 3 cập nhật ở lượt 49 (lượt 19:05), dòng 8 đóng phần còn thiếu ở lượt 51 (lượt 20:06), nhánh «khối đúng được chấp nhận» của 
+
+380 | 273 | | Server thật của lab đóng một số kết nối thay vì trả 500 khi một yêu cầu có thân gặp lỗi bất ngờ (6 trên 24 lần gửi, Windows) | Người dùng có thể thấy lỗi mạng thay vì thông báo lỗi; môi trường triển khai chưa đo | Vòng tự động (AD-53) | Mở từ lượt 00:46 ngày 12/12/2026 |
+
+381 | 485 | | Văn bản exception khi lỗi cơ sở dữ liệu mang tham số của câu lệnh, vì trước lượt 01:43 engine chưa đặt `hide_parameters` (`app/database.py`), và server ghi traceback vào nhật ký «theo mã» | Một lỗi cơ sở dữ liệu bất ngờ có thể đưa giá trị của dòng, kể cả bí mật lưu trong bảng, vào tệp nhật ký của server | Vòng tự động (AD-05) | Đóng ở lượt 01:43 ngày 12/12/2026: `hide_parameters=True` ở `app/database.py` (`8b83601`), phép thử `test_bound_values_stay_out_of_database_error_text` |
+
+382 | 359 | | Trên máy có đồng hồ thô (15,6 ms một bước) hai sự kiện duyệt liên tiếp có thể cùng thời điểm, và lịch sử duyệt sắp phần còn lại theo `id` ngẫu nhiên nên thứ tự có thể đảo | Người duyệt thấy trình tự sai trong lịch sử; bộ mặc định thỉnh thoảng đỏ vì phép thử thời điểm (đã gặp một lần ở lượt 01:19) | Vòng tự động (AD-54) | Mở từ lượt 01:19 ngày 12/12/2026 |
+
+383 | 0 | 
+
+384 | 33 | ## 12. Bảng điều khiển và chi phí
+
+385 | 0 | 
+
+386 | 117 | Cập nhật từ trạng thái hạng mục và các ma trận đã có; không tính phần trăm khi chưa xác định được mẫu số và tiêu chí.
+
+313 | 99 | | MFA/SSO, khôi phục tài khoản, email thật | Chọn nhà cung cấp danh tính | Bảng gap khi làm AD-10 |
+
+314 | 155 | | Nghiệm thu nghiệp vụ, pilot, người dùng thật; H801 | Người có thẩm quyền nghiệp vụ; H801 giữ `WORK_ORDER_PENDING` | Bộ chuẩn bị pilot đối chiếu ở AD-32 |
+
+315 | 84 | | Đánh giá bảo mật độc lập, tải, phục hồi | Reviewer độc lập | AD-04, AD-05, AD-19 |
+
+316 | 234 | | Phát hành adapter hay manifest mới; sửa nguồn đóng băng; lớp tích hợp nhiều nhà cung cấp mô hình | Làm hết hiệu lực manifest đã ghim; chi phí và dữ liệu gửi cho nhà cung cấp | Đề xuất trong ADR khi có hạng mục cần; không kích hoạt |
+
+317 | 141 | | Thay đổi điều lệ 49 module, 37 vai trò, 24 workflow | Phạm vi chính thức | Đề xuất kèm bằng chứng ở AD-10, AD-12, AD-31; không tự áp dụng |
+
+318 | 134 | | Duyệt quyền cho lệnh của lịch nếu ứng dụng hỏi | Quyền của máy và tài khoản | Chưa quan sát được lượt định kỳ nào làm việc tới nơi |
+
+319 | 270 | | Bật lại lịch tự động trên trang Automations | Trạng thái bật hay tắt của lịch không đổi được bằng công cụ của phiên; lần kiểm tra 11/12/2026 lúc 10:33 cho thấy đang tạm dừng | Lời gọi mới đã lưu và trùng khít với bản trong repo; sổ và lưu trữ đã sẵn sàng cho lượt kế |
+
+320 | 0 | 
+
+376 | 72 | | Hạng mục | Blocker | Quyết định cần có | Ai quyết | Điều kiện mở lại |
+
+379 | 2496 | | Chín dòng thiếu của ma trận chưa đóng hết (AD-05, `docs/AMC-SECURITY-NEGATIVE-TEST-MATRIX.md`): dòng 8 hết phần thiếu (ba trường hợp đầu từ lượt 00:46 ngày 12/12/2026, bốn route nhận bí mật có đăng nhập, router xếp ngoài `app/main.py` và điểm gắn `/static` từ lượt 20:06 ngày 12/12/2026, lượt 51); dòng 3 có phép thử cho 33 trên 39 thao tác nhận mã từ thân, 5 thao tác đóng bằng lý do (`knowledge/revisions`, `…/catalog/items` và 3 thao tác sản xuất studio không có trường chọn bản ghi ở scope khác trong thân), một không áp dụng, không thao tác nào còn thiếu phép thử âm cho trường mã trong thân, và 0 trường chưa từng đối chiếu với phép thử; dòng 1 và dòng 2 có phép thử cho đường chính và cho phần ghi và duyệt còn thiếu không cần run thật (lượt 20:59 ngày 12/12/2026, lượt 53) và cho bốn đường duyệt còn lại (lượt 22:53 ngày 12/12/2026, lượt 57); dòng 4 và dòng 7 mỗi dòng có phép thử cho đường chính và cho đường có registry binding (lượt 59 và lượt 60), chiều ngược của duyệt đơn giá có phép thử (lượt 00:18 ngày 13/12/2026, lượt 60); phép thử ở cấp SQL cho chính sách chèn `review_plan_context` đã có cho cả hai nhánh (khối sai bị từ chối từ lượt 01:53 ngày 12/12/2026, khối đúng được chấp nhận từ lượt 20:37 ngày 12/12/2026); trường hợp tenant tạm ngưng của dòng 6 chờ AD-52; dòng 5 chờ bộ nhận webhook. Dòng này viết lại ở review lần thứ 5 (lượt 15:27), số của dòng 3 cập nhật ở lượt 49 (lượt 19:05), dòng 8 đóng phần còn thiếu ở lượt 51 (lượt 20:06), nhánh «khối đúng được chấp nhận» của dòng 9 đóng ở lượt 52 (lượt 20:37), ghi tri thức giữa hai tenant và bốn đường duyệt khác của dòng 2 có phép thử ở lượt 53 (lượt 20:59), số của dòng 3 và phát hiện fixture `pool` không cần mô hình ở lượt 54 (lượt 21:25), 3 trường `distribution.*` của route sửa storyboard có phép thử ở lượt 55 (lượt 21:54), trường `visit_id` của route gửi biểu mẫu Landing có phép thử với bản ghi thật của khách kia ở lượt 56 (lượt 22:18), bốn đường duyệt còn lại của dòng 2 có phép thử với người duyệt của khách ở lượt 57 (lượt 22:53), hai phép thử của dòng 4 trên đường có registry binding ở lượt 59 (lượt 23:36), phép thử của dòng 7 trên đường có registry binding và phép thử chiều ngược của duyệt đơn giá ở lượt 60 (lượt 00:18); trước đó nó mô tả trạng thái từ lượt 00:22 ngày 12/12/2026 | Một lỗi cô lập hoặc rò bí mật thuộc các dạng này sẽ không bị bộ phép thử bắt; một tenant cần dừng hoạt động thì không có công cụ để dừng | Vòng tự động (AD-05); chủ dự án quyết AD-52 | Mở từ lượt 00:22 ngày 12/12/2026 |
+
+MILESTONE | 6317 | | Milestone | M1 đã chốt ở L3 trong lab. M2 · năng lực AI đang làm: `AD-25` đóng ở L3 ở lượt 18:57 (năm lần chạy WF-03 trên cùng một nội dung brief). `AD-34` đóng ở L3 ở lượt 19:58 (bảng 21 tiêu chí ↔ dụng cụ có sẵn ↔ phần phải xây). `AD-46` đóng ở lượt 20:56 (đánh số theo thứ tự liệt kê; đo lại trên ba brief holdout). `AD-48` đóng ở lượt 21:45 (đầu ra của mô hình đổi theo trạng thái bộ nhớ đệm prompt của máy chủ). `AD-35` đã đo đủ tám brief khả dụng ở cả hai trạng thái máy chủ (trạng thái tắt bộ nhớ đệm 8/8 brief một phiên bản đầu vào ở cả ba vai và 8/8 brief mô hình trả về y hệt; trạng thái mặc định 5/8 và 2/8) và chờ chủ dự án (AD-49, cách đọc câu cổng). Review quản trị sau tám lượt có tiến triển: lần thứ 7 viết ở lượt 23:07 ngày 12/12/2026, lần thứ 6 ở lượt 19:40 (lưu trữ phần A). `AD-36` đóng ở mức L2 ở lượt 00:11 ngày 12/12/2026 (gói XD-02 có số đo nền và giá). M3 · bảo mật bắt buộc đang làm: `AD-04` đóng ở mức L2 ở lượt 00:22 (ma trận tám phép thử âm bắt buộc), `AD-05` đang làm (mục 9; dòng 8 có phép thử từ lượt 00:46, dòng 3 có phép thử cho bốn route lõi, cho quy tắc không nhận tenant từ thân yêu cầu và cho bốn route cấp quyền từ lượt 01:19, và cho ba thao tác đơn giản còn lại từ lượt 01:29; sửa đầu tiên của M3: engine ẩn tham số trong văn bản lỗi, lượt 01:43; phép thử âm ở cấp SQL cho chính sách chèn `review_plan_context` có mặt từ lượt 01:53, đạt trên PostgreSQL lab; dòng 4 có phép thử từ lượt 08:38: lời dẫn trong đầu ra mô hình không đổi vai trò, phạm vi, ngân sách hay quyết định duyệt, đạt trên SQLite và PostgreSQL lab; thêm từ lượt 23:36 ngày 12/12/2026 trên đường có registry binding: câu trả lời có lời dẫn và khóa lệnh bị từ chối trước khi lưu, câu trả lời nêu nguồn không được cung cấp cũng vậy, chỉ trên PostgreSQL lab; dòng 7 có phép thử từ lượt 08:54: trang nghiên cứu có chèn lời dẫn chỉ đổi đúng đoạn trích nguồn trong yêu cầu, không thêm trường nào, đạt trên SQLite và PostgreSQL lab; thêm từ lượt 00:18 ngày 13/12/2026 trên đường có registry binding: ba yêu cầu của run có nguồn chèn lời dẫn giống run sạch trừ đoạn trích nguồn, chỉ trên PostgreSQL lab; chiều ngược của duyệt đơn giá có phép thử từ lượt 00:18 ngày 13/12/2026: người duyệt của khách kia nhận 404, đạt trên SQLite và PostgreSQL lab; dòng 2 có phép thử từ lượt 09:10: người duyệt của khách này không quyết định được bản ghi của khách khác trong cùng tenant, đạt trên SQLite và PostgreSQL lab; dòng 1 có phép thử quét từ lượt 09:25: người của tenant khác không đọc, ghi hay duyệt được tri thức, vết, yêu cầu hành động và biên nhận của tenant này, đạt trên SQLite và PostgreSQL lab; dòng 

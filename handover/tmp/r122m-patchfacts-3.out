@@ -1,0 +1,47 @@
+===== r72_guard.py: what it checks (grep)
+4:Checks, without printing the token: only the ledger and the archive changed; protected ledger sections are
+6:the counters and the item summary equal the given values.
+18:repo, lock = Path(sys.argv[1]), Path(sys.argv[2])
+19:lock_runs, progressed, failed, no_lock, since_8, since_32, items, done = [int(value) for value in sys.argv[3:11]]
+29:def sections(text):
+42:before = sections(git("show", f"HEAD:{LEDGER}"))
+43:after = sections((repo / LEDGER).read_text(encoding="utf-8"))
+44:assert list(before) == list(after), "section headings changed"
+45:protected = [name for name in before if re.match(r"## (1|3|4|5|6|10)\. ", name)]
+46:assert len(protected) == 6, protected
+47:for name in protected:
+48:    assert before[name] == after[name], f"protected section changed: {name}"
+49:print("protected ledger sections identical to HEAD:", len(protected))
+50:print("sections changed:", [name[:34] for name in before if before[name] != after[name]])
+67:def section(prefix):
+73:values = [int(re.search(rf"\| {re.escape(label)}[^|]*\| (\d+) \|", section("## 0.")).group(1)) for label in labels]
+76:rows = re.findall(r"^\| (AD-[0-9A-Z]+) \|.*\| (DONE|OPEN|IN_PROGRESS|BLOCKED-\w+|DROPPED) \|$", section("## 7."), flags=re.M)
+78:summary = re.search(r"\| Hạng mục của vòng tự động \| (\d+) hạng mục[^|]*DONE (\d+), OPEN (\d+)", section("## 12."))
+80:print("counters", values, "| items", len(rows), "| DONE", done)
+===== run_docs_lib.summary_of
+76:def summary_of(text):
+77-    """The last pytest summary line of a log, and its seconds without the unit."""
+78-    line = next(candidate.strip().strip("= ").strip() for candidate in reversed(text.split("\n"))
+79-                if re.search(r"\d+ passed|\d+ failed", candidate) and re.search(r" in [\d.]+s", candidate))
+80-    return line, re.search(r" in ([\d.]+)s", line).group(1)
+81-
+82-
+83-def num(value):
+84-    return f"{int(value):,}".replace(",", " ")
+===== CR check of the tools to patch
+r122.py CR=753 lines=753
+r122_sheet.py CR=107 lines=107
+r122_spotcheck.py CR=281 lines=281
+r122_messages.py CR=90 lines=90
+r122_evidence.py CR=180 lines=180
+r122_item_message.py CR=73 lines=73
+r122_title.py CR=27 lines=27
+r122_rehearse_setup.py CR=524 lines=524
+r122_fp.sh CR=86 lines=86
+r122m_post.py CR=42 lines=42
+r122m_rehrun.sh CR=102 lines=102
+r122-design.md CR=333 lines=333
+===== last lesson number in the lessons file
+171:167. Một phép tính tiền theo tỷ lệ chỉ đúng về luật khi phần nguy�
+172:168. Trang đã có hành trình khẳng định đúng danh sách nút và tra nhãn 
+173:169. Một phép thử chỉ chạy trên môi trường đích phải được chạy

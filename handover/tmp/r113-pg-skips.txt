@@ -1,0 +1,11 @@
+collected ids 1238; progress characters 1238; equal: True
+pass 1229 skip 6 fail 3 error 0 xfail 0
+skip at 383: tests/test_device_sessions.py::test_wrong_tab_leaves_postgres_family_and_history_unchanged[sqlite]
+skip at 392: tests/test_device_sessions.py::test_two_workers_commit_orders_and_credential_change[sqlite]
+skip at 449: tests/test_evidence_statement_scope.py::test_statement_of_no_document_here_cannot_be_resolved[postgres]
+skip at 854: tests/test_reviewer_qualification_scope.py::test_resolution_cannot_stand_on_a_qualification_of_another_tenant[postgres]
+skip at 1164: tests/test_webhooks.py::test_raw_sql_records_an_event_only_as_the_signed_receiver_and_one_effect_per_event[sqlite]
+skip at 1166: tests/test_webhooks.py::test_a_delivery_that_loses_the_race_to_its_own_twin_gets_the_twin_s_answer_and_records_nothing_more[sqlite]
+fail at 100: tests/test_business_authority_paths.py::test_compatible_business_writers_share_authority_and_revision[postgres]
+fail at 747: tests/test_production_studios.py::test_restricted_production[False]
+fail at 749: tests/test_production_studios.py::test_predecessor_can_still_serve_approved_v1

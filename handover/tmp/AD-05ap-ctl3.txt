@@ -1,0 +1,9 @@
+docs/AMC-AUTO-DEV-LEDGER.md: lines 374, CR 373, control or format characters 0
+docs/AMC-AUTO-DEV-ARCHIVE.md: lines 1099, CR 1098, control or format characters 0
+docs/AMC-SECURITY-NEGATIVE-TEST-MATRIX.md: lines 236, CR 235, control or format characters 0
+docs/AMC-ROADMAP.md: lines 147, CR 146, control or format characters 0
+docs/AMC-AUTO-DEV-LESSONS.md: lines 140, CR 139, control or format characters 0
+rows starting with the prefix: 1
+chars 556
+TAIL: | Lượt trước | Lượt định kỳ 2026-12-13, 00:21 đến 01:00: đóng M3 và AD-05 ở mức L3 trong lab (không gọi mô hình, không đổi mã). Lập phiếu M3 trước khi làm (`8b1e962`); đối chiếu điều lệ bằng đếm trong repo (49 module, 37 vai trò, 24 workflow; 18 nhóm nghiệp vụ, 10 hành trình, 21 tiêu chí năng lực AI) và đọc chính sách dòng của bảng `clients` trên lab; báo cáo tám câu ở lưu trữ phần A; hai phiếu chuyển sang phần E; thêm AD-55 và AD-56. Bộ mặc định không chạy lại vì không đổi mã (sàn gần nhất: cây `41a79b9`, 1097 thu thập, 694 đạt, 403 bỏ qua, 0 lỗi) |
+AROUND `10794b3`: | Lượt trước | Lượt định kỳ 2026-12-13, 00:21 đến 01:00: đó

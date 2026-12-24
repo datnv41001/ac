@@ -1,0 +1,33 @@
+tree 13eddc9 | probe_mutate.py test_the_same_request_key_writes_once_and_other_content_is_a_conflict {"name": "add_payment", "old": "raise HTTPException(409, \"Khoá yêu cầu đã được dùng cho nội dung khác\")", "new": "raise HTTPException(409, \"Khoá yêu cầu đã được dùng, hãy gửi yêu cầu lần nữa\")"} | started 23:13:23
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_____________________________ test_probe[sqlite] ______________________________
+<string>:2: in test_probe
+    ???
+..\tmp\probe_mutate.py:93: in _probe
+    _test(**values)
+tests\test_billing_payments.py:267: in test_the_same_request_key_writes_once_and_other_content_is_a_conflict
+    refused(api.post(path + f"/invoices/{invoice['id']}/payments", headers=owner["headers"], json=pay_body | {"amount_minor": 1}),
+tests\test_billing_payments.py:81: in refused
+    assert word in response.json()["detail"].lower(), response.json()["detail"]
+E   AssertionError: Khoá yêu cầu đã được dùng, hãy gửi yêu cầu lần nữa
+E   assert 'nội dung khác' in 'khoá yêu cầu đã được dùng, hãy gửi yêu cầu lần nữa'
+E    +  where 'khoá yêu cầu đã được dùng, hãy gửi yêu cầu lần nữa' = <built-in method lower of str object at 0x000001ECA3E41070>()
+E    +    where <built-in method lower of str object at 0x000001ECA3E41070> = 'Khoá yêu cầu đã được dùng, hãy gửi yêu cầu lần nữa'.lower
+____________________________ test_probe[postgres] _____________________________
+<string>:2: in test_probe
+    ???
+..\tmp\probe_mutate.py:98: in _probe
+    raise AssertionError("the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)")
+E   AssertionError: the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)
+============================== warnings summary ===============================
+..\..\..\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:915
+  C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:915: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; agency_fixtures
+    self.import_plugin(import_spec, consider_entry_points=True)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED ::test_probe[sqlite] - AssertionError: Khoá yêu cầu đã được dùng, hãy ...
+FAILED ::test_probe[postgres] - AssertionError: the test stayed green with th...
+2 failed, 1 warning in 5.21s
+pytest exit=1

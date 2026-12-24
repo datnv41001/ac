@@ -1,0 +1,173 @@
+
+
+@pytest.mark.parametrize("api", ["sqlite"], indirect=True)
+def test_staff_write_drafts_and_the_check_stays_with_the_revision_it_read(api, agency, tmp_path):
+    owner, base, ((alice, a), (bob, b)) = agency
+    editor = account(api, "Editor")
+    invite_member(api, base, owner["headers"], editor["headers"], email=editor["email"], role="editor")
+    # A brief handed over before the page opens: one item, approved by the client at its only revision. Its wording is what every
+    # quote and every figure of a draft is checked against.
+    brief = create(api, base + PATH, owner, {"request_key": uuid4().hex, "client_id": next(iter(a["clients"])), "title": DRAFT_BRIEF})
+    place = base + PATH + "/" + brief["id"]
+    create(api, place + "/items", owner, {"kind": "claim", "content": ITEM})
+    item = api.get(place, headers=owner["headers"]).json()["items"][0]
+    current = next(r for r in item["revisions"] if r["state"] == "current")
+    create(api, place + "/items/" + item["id"] + "/approvals", alice, {"revision": current["revision"], "digest": current["digest"]})
+    assert api.post(place + "/handover", headers=owner["headers"]).status_code == 200
+    out = Path(os.getenv("AMC_INFLUENCE_SCREENSHOTS", tmp_path))
+    out.mkdir(parents=True, exist_ok=True)
+    timing = {"synthetic": True, "viewports": [[1440, 900], [820, 1000], [390, 844]], "themes": ["light", "dark"], "steps": {}}
+    readings = []
+    problems = []  # every uncaught error of a page of the journey; none is allowed
+    with local_api() as origin, sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=os.getenv("AMC_BROWSER_EXECUTABLE") or None)
+        try:
+            journey = tools(browser, problems, out, readings, DRAFT_BRIEF, owner["tenant"])
+            open_desk, audit = journey.open_desk, journey.audit
+
+            def draft(page):
+                return journey.card_of(page).locator(".influence-draft")
+
+            def history(block):
+                return [line.split(" · bởi ")[0] for line in block.locator(".influence-draft-checks ol li").all_inner_texts()]
+
+            def reveal(block, selector):
+                """Open a closed part of a block from the keyboard; one that the audit left open stays open."""
+                if not block.locator(selector).evaluate("el => el.open"):
+                    block.locator(selector + " summary").focus()
+                    block.locator(selector + " summary").press("Enter")
+                expect(block.locator(selector)).to_have_attribute("open", "")
+
+            # 1. A staff member adds a draft from the page: its first revision, with the digest that a check will name.
+            worker = open_desk(editor)
+            journey.open_panel(worker)
+            expect(draft(worker)).to_have_count(0)
+            expect(journey.card_of(worker).locator(".influence-run")).to_contain_text("Chưa có bản thảo nào.")
+            form = journey.card_of(worker).locator("form.influence-draft-add")
+            form.get_by_label("Loại bản thảo").select_option(label="Thư ngỏ")
+            form.get_by_label("Tiêu đề").fill(DRAFT_TITLE)
+            form.get_by_label("Nội dung").fill(OUTSIDE)
+            started = monotonic()
+            form.get_by_role("button", name="Thêm bản thảo").press("Enter")
+            first = draft(worker)
+            expect(first).to_have_count(1)
+            timing["steps"]["add_draft_to_card_ms"] = round((monotonic() - started) * 1000)
+            expect(first.locator("h5")).to_have_text(DRAFT_TITLE + " · Thư ngỏ")
+            expect(first).to_contain_text("Phiên bản: 1 · Mã nội dung (digest): ")
+            assert re.search(r"[0-9a-f]{64}", first.inner_text()), first.inner_text()
+            expect(first.locator(".influence-draft-content")).to_have_text(OUTSIDE)
+            expect(first).to_contain_text("Kiểm phạm vi: chưa kiểm ở phiên bản hiện tại")
+            expect(first).to_contain_text("Đã kiểm: chưa đánh dấu ở phiên bản hiện tại")
+            expect(first.get_by_role("button", name="Đánh dấu đã kiểm")).to_have_count(0)
+            expect(journey.card_of(worker).locator(".influence-run > summary")).to_have_text("Pha thực thi")
+            expect(journey.card_of(worker).locator(".influence-part > h3")).to_have_text(["Ứng viên", "Bản thảo"])
+            expect(worker.locator("#influence-notice")).to_have_text("Đã thêm bản thảo: " + DRAFT_TITLE)
+            expect(form.get_by_role("button", name="Thêm bản thảo")).to_be_focused()
+            expect(form.get_by_label("Tiêu đề")).to_have_value("")
+
+            # 2. The rule-based check names the quote and the figure that the approved wording does not hold; a draft outside
+            #    scope cannot be marked as checked.
+            started = monotonic()
+            first.get_by_role("button", name="Kiểm phạm vi").press("Enter")
+            expect(first).to_contain_text("Kiểm phạm vi: Ngoài phạm vi")
+            timing["steps"]["scope_check_to_card_ms"] = round((monotonic() - started) * 1000)
+            assert first.locator(".influence-findings li").all_inner_texts() == [
+                "Trích dẫn «sản phẩm bán chạy nhất thị trường» không có trong nội dung khách đã duyệt",
+                "Số liệu 37% không có trong nội dung khách đã duyệt"], first.inner_text()
+            assert history(first) == ["Lần 1 · trên phiên bản 1 · Ngoài phạm vi · còn tính"], history(first)
+            assert "bởi " + editor["id"][:8] + " lúc " in first.locator(".influence-draft-checks ol li").inner_text()
+            expect(first.get_by_role("button", name="Đánh dấu đã kiểm")).to_have_count(0)
+            expect(first.get_by_role("button", name="Kiểm phạm vi")).to_be_focused()
+            audit(worker, first, "draft-outside")
+
+            # 3. A new revision made from the one the editor read: the check of the first revision no longer counts.
+            reveal(first, ".influence-draft-revise")
+            edit = first.locator("form.influence-revise")
+            edit.get_by_label("Nội dung mới").fill(WITHIN)
+            edit.get_by_role("button", name="Lưu phiên bản 2").press("Enter")
+            expect(first).to_contain_text("Phiên bản: 2 ·")
+            expect(first.locator(".influence-draft-content").first).to_have_text(WITHIN)
+            expect(first).to_contain_text("Kiểm phạm vi: chưa kiểm ở phiên bản hiện tại")
+            assert history(first) == ["Lần 1 · trên phiên bản 1 · Ngoài phạm vi · không còn tính"], history(first)
+            expect(first.locator(".influence-draft-checks summary")).to_have_text("Lịch sử kiểm (1)")
+            expect(first.locator(".influence-versions summary")).to_have_text("Các phiên bản (2)")
+            # The button that saved the revision is gone (the next one names another number), so the focus returns to the heading.
+            expect(first.locator("h5")).to_be_focused()
+            expect(worker.locator("#influence-notice")).to_have_text("Đã lưu phiên bản 2 của bản thảo: " + DRAFT_TITLE)
+            expect(first.locator(".influence-draft-revise")).not_to_have_attribute("open", "")
+
+            # 4. Checked again the revision is within scope, so the mark is offered; once marked, the line names the revision.
+            first.get_by_role("button", name="Kiểm phạm vi").press("Enter")
+            expect(first).to_contain_text("Kiểm phạm vi: Trong phạm vi")
+            expect(first.locator(".influence-findings")).to_have_count(0)
+            mark = first.get_by_role("button", name="Đánh dấu đã kiểm")
+            expect(mark).to_be_enabled()
+            mark.press("Enter")
+            expect(first).to_contain_text("Đã kiểm: phiên bản 2 bởi " + editor["id"][:8] + " lúc ")
+            expect(first.get_by_role("button", name="Đánh dấu đã kiểm")).to_have_count(0)
+            expect(first.locator("h5")).to_be_focused()
+            assert history(first) == ["Lần 2 · trên phiên bản 2 · Trong phạm vi · còn tính", "Lần 1 · trên phiên bản 1 · Ngoài phạm vi · không còn tính"], history(first)
+            audit(worker, first, "draft-checked")
+
+            # 5. A revision that repeats the current wording is refused, and what was typed stays.
+            reveal(first, ".influence-draft-revise")
+            edit = first.locator("form.influence-revise")
+            edit.get_by_label("Nội dung mới").fill(WITHIN)
+            edit.get_by_role("button", name="Lưu phiên bản 3").press("Enter")
+            expect(worker.locator("#influence-notice")).to_contain_text("changes nothing")
+            expect(edit.get_by_role("button", name="Lưu phiên bản 3")).to_be_enabled()
+            expect(edit.get_by_label("Nội dung mới")).to_have_value(WITHIN)
+            expect(first).to_contain_text("Phiên bản: 2 ·")
+
+            # 6. Another staff member adds the third revision meanwhile: the revision the page still holds is refused and the
+            #    draft is read again; the mark named the second revision, so it no longer counts.
+            digest = re.search(r"[0-9a-f]{64}", first.locator(".influence-draft-digest").inner_text()).group(0)
+            create(api, place + "/drafts/" + first.get_attribute("data-id") + "/revisions", owner, {"base_revision": 2, "digest": digest, "content": OUTSIDE})
+            edit.get_by_label("Nội dung mới").fill("Một lời ngỏ khác hẳn.")
+            started = monotonic()
+            edit.get_by_role("button", name="Lưu phiên bản 3").press("Enter")
+            expect(worker.locator("#influence-notice")).to_contain_text("changed")
+            expect(first).to_contain_text("Phiên bản: 3 ·")
+            timing["steps"]["stale_revise_to_card_ms"] = round((monotonic() - started) * 1000)
+            expect(first).to_contain_text("Đã kiểm: chưa đánh dấu ở phiên bản hiện tại")
+            expect(first.locator("h5")).to_be_focused()
+
+            # 7. The third revision is outside scope again: a check says so, and no mark is offered for it.
+            first.get_by_role("button", name="Kiểm phạm vi").press("Enter")
+            expect(first).to_contain_text("Kiểm phạm vi: Ngoài phạm vi")
+            expect(first.get_by_role("button", name="Đánh dấu đã kiểm")).to_have_count(0)
+            assert history(first) == ["Lần 3 · trên phiên bản 3 · Ngoài phạm vi · còn tính", "Lần 2 · trên phiên bản 2 · Trong phạm vi · không còn tính",
+                                      "Lần 1 · trên phiên bản 1 · Ngoài phạm vi · không còn tính"], history(first)
+            worker.close()
+
+            # 8. The contact reads the draft, its wording and the result of its check; no form and no action is offered.
+            reader = open_desk(alice)
+            journey.open_panel(reader)
+            seen = draft(reader)
+            expect(seen).to_contain_text("Phiên bản: 3 ·")
+            expect(seen.locator(".influence-draft-content").first).to_have_text(OUTSIDE)
+            expect(seen).to_contain_text("Kiểm phạm vi: Ngoài phạm vi")
+            expect(seen).to_contain_text("Đã kiểm: chưa đánh dấu ở phiên bản hiện tại")
+            expect(journey.card_of(reader).locator(".influence-run form")).to_have_count(0)
+            expect(seen.get_by_role("button")).to_have_count(0)
+            audit(reader, seen, "draft-read")
+            reader.close()
+
+            # 9. The contact of the other client reads neither the brief nor its drafts.
+            stranger = open_desk(bob)
+            expect(stranger.locator("#influence-list article")).to_have_count(0)
+            expect(stranger.locator("#influence-list")).not_to_contain_text(DRAFT_BRIEF)
+            timing["browser"] = browser.version
+            stranger.close()
+            assert not problems, problems
+        finally:
+            browser.close()
+    listed = api.get(place + "/drafts", headers=owner["headers"])
+    assert listed.status_code == 200
+    assert len(listed.json()) == 1
+    one = listed.json()[0]
+    assert (one["title"], one["kind"], one["current_revision"], one["scope"], one["checked"]) == (DRAFT_TITLE, "outreach", 3, "outside_scope", False)
+    assert [(c["seq"], c["revision"], c["result"], c["counts"]) for c in one["checks"]] == [(1, 1, "outside_scope", False), (2, 2, "within_scope", False), (3, 3, "outside_scope", True)]
+    assert [(r["revision"], r["state"], r["author_id"] == owner["id"]) for r in one["revisions"]] == [(1, "superseded", False), (2, "superseded", False), (3, "current", True)]
+    (out / "browser-observations-drafts.json").write_text(json.dumps(timing | {"readings": readings}, indent=2, ensure_ascii=False) + "\n",
+                                                          encoding="utf-8", newline="\n")

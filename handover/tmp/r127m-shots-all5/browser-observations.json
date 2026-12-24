@@ -1,0 +1,536 @@
+{
+  "synthetic": true,
+  "viewports": [
+    [
+      1440,
+      900
+    ],
+    [
+      820,
+      1000
+    ],
+    [
+      390,
+      844
+    ]
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "steps": {
+    "subscribe_to_card_ms": 203,
+    "grant_to_card_ms": 62,
+    "change_to_card_ms": 47,
+    "stale_change_to_card_ms": 157,
+    "cancel_to_card_ms": 62,
+    "ended_to_card_ms": 63
+  },
+  "browser": "159.0.8154.6",
+  "readings": [
+    {
+      "stage": "empty",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "light",
+      "text_samples": 8,
+      "minimum_ratio": 6.923,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "empty",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "dark",
+      "text_samples": 8,
+      "minimum_ratio": 8.849,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "empty",
+      "viewport": [
+        820,
+        1000
+      ],
+      "theme": "light",
+      "text_samples": 8,
+      "minimum_ratio": 6.923,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "empty",
+      "viewport": [
+        820,
+        1000
+      ],
+      "theme": "dark",
+      "text_samples": 8,
+      "minimum_ratio": 8.849,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "empty",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "text_samples": 8,
+      "minimum_ratio": 6.923,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "empty",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "text_samples": 8,
+      "minimum_ratio": 8.849,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "subscribed",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "light",
+      "text_samples": 24,
+      "minimum_ratio": 6.923,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "subscribed",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "dark",
+      "text_samples": 24,
+      "minimum_ratio": 8.849,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "subscribed",
+      "viewport": [
+        820,
+        1000
+      ],
+      "theme": "light",
+      "text_samples": 24,
+      "minimum_ratio": 6.923,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "subscribed",
+      "viewport": [
+        820,
+        1000
+      ],
+      "theme": "dark",
+      "text_samples": 24,
+      "minimum_ratio": 8.849,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "subscribed",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "text_samples": 24,
+      "minimum_ratio": 6.923,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "subscribed",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "text_samples": 24,
+      "minimum_ratio": 8.849,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "granted",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "light",
+      "text_samples": 11,
+      "minimum_ratio": 6.923,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "granted",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "dark",
+      "text_samples": 11,
+      "minimum_ratio": 8.849,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "granted",
+      "viewport": [
+        820,
+        1000
+      ],
+      "theme": "light",
+      "text_samples": 11,
+      "minimum_ratio": 6.923,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "granted",
+      "viewport": [
+        820,
+        1000
+      ],
+      "theme": "dark",
+      "text_samples": 11,
+      "minimum_ratio": 8.849,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "granted",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "text_samples": 11,
+      "minimum_ratio": 6.923,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "granted",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "text_samples": 11,
+      "minimum_ratio": 8.849,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "changed",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "light",
+      "text_samples": 24,
+      "minimum_ratio": 6.923,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "changed",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "dark",
+      "text_samples": 24,
+      "minimum_ratio": 8.849,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "changed",
+      "viewport": [
+        820,
+        1000
+      ],
+      "theme": "light",
+      "text_samples": 24,
+      "minimum_ratio": 6.923,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "changed",
+      "viewport": [
+        820,
+        1000
+      ],
+      "theme": "dark",
+      "text_samples": 24,
+      "minimum_ratio": 8.849,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "changed",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "text_samples": 24,
+      "minimum_ratio": 6.923,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "changed",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "text_samples": 24,
+      "minimum_ratio": 8.849,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "canceled",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "light",
+      "text_samples": 21,
+      "minimum_ratio": 6.923,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "canceled",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "dark",
+      "text_samples": 21,
+      "minimum_ratio": 8.849,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "canceled",
+      "viewport": [
+        820,
+        1000
+      ],
+      "theme": "light",
+      "text_samples": 21,
+      "minimum_ratio": 6.923,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "canceled",
+      "viewport": [
+        820,
+        1000
+      ],
+      "theme": "dark",
+      "text_samples": 21,
+      "minimum_ratio": 8.849,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "canceled",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "text_samples": 21,
+      "minimum_ratio": 6.923,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "canceled",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "text_samples": 21,
+      "minimum_ratio": 8.849,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "ended",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "light",
+      "text_samples": 8,
+      "minimum_ratio": 6.923,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "ended",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "dark",
+      "text_samples": 8,
+      "minimum_ratio": 8.989,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "ended",
+      "viewport": [
+        820,
+        1000
+      ],
+      "theme": "light",
+      "text_samples": 8,
+      "minimum_ratio": 6.923,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "ended",
+      "viewport": [
+        820,
+        1000
+      ],
+      "theme": "dark",
+      "text_samples": 8,
+      "minimum_ratio": 8.989,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "ended",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "text_samples": 8,
+      "minimum_ratio": 6.923,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "ended",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "text_samples": 8,
+      "minimum_ratio": 8.989,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    }
+  ]
+}

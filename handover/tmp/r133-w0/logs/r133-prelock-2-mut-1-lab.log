@@ -1,0 +1,1302 @@
+tree a8eaa79 uncommitted=1 | mutation 1 (echo: the app answers an unhandled exception with the exception's own text), for the record (lab arm, changed in memory only), started 22:14:50 on 2026-12-18
+FFFFFFFFFFFFFFFF                                                         [100%]
+================================== FAILURES ===================================
+_ test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[sqlite-service-billing] _
+tests\test_error_response_hygiene.py:255: in test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row
+    assert not any(value in response.text for value in marks.values()), response.text
+E   AssertionError: {"detail":"RuntimeError: synthetic service failure SYNTHETIC-SIGNING-KEY-40d51b2574f3411b814de3b4c7f7e766 SYNTHETIC-NOTE-OF-ANOTHER-TENANT-40d51b2574f3411b814de3b4c7f7e766"}
+E   assert not True
+E    +  where True = any(<generator object test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row.<locals>.<genexpr> at 0x000002109FC20A00>)
+_ test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[sqlite-service-commercial] _
+tests\test_error_response_hygiene.py:255: in test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row
+    assert not any(value in response.text for value in marks.values()), response.text
+E   AssertionError: {"detail":"RuntimeError: synthetic service failure SYNTHETIC-SIGNING-KEY-eb50591cc45b48a98b2451187437c036 SYNTHETIC-NOTE-OF-ANOTHER-TENANT-eb50591cc45b48a98b2451187437c036"}
+E   assert not True
+E    +  where True = any(<generator object test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row.<locals>.<genexpr> at 0x000002109FCE4C70>)
+_ test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[sqlite-service-influence] _
+tests\test_error_response_hygiene.py:255: in test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row
+    assert not any(value in response.text for value in marks.values()), response.text
+E   AssertionError: {"detail":"RuntimeError: synthetic service failure SYNTHETIC-SIGNING-KEY-f5c1185aef934a2ba1ec3c8143fe9f09 SYNTHETIC-NOTE-OF-ANOTHER-TENANT-f5c1185aef934a2ba1ec3c8143fe9f09"}
+E   assert not True
+E    +  where True = any(<generator object test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row.<locals>.<genexpr> at 0x000002109FD30860>)
+_ test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[sqlite-service-support] _
+tests\test_error_response_hygiene.py:255: in test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row
+    assert not any(value in response.text for value in marks.values()), response.text
+E   AssertionError: {"detail":"RuntimeError: synthetic service failure SYNTHETIC-SIGNING-KEY-cbc047596d034cbfba1fd13cecb52e01 SYNTHETIC-NOTE-OF-ANOTHER-TENANT-cbc047596d034cbfba1fd13cecb52e01"}
+E   assert not True
+E    +  where True = any(<generator object test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row.<locals>.<genexpr> at 0x000002109FD91B10>)
+_ test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[sqlite-database-billing] _
+tests\test_error_response_hygiene.py:255: in test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row
+    assert not any(value in response.text for value in marks.values()), response.text
+E   AssertionError: {"detail":"StatementError: synthetic database failure postgresql://app:SYNTHETIC-PASSWORD-2e3a88b63043478997039e0e53823856@db.invalid/amc\n[SQL: INSERT INTO synthetic (note, key) VALUES (%(note)s, %(key)s)]\n[parameters: {'note': 'SYNTHETIC-NOTE-OF-ANOTHER-TENANT-2e3a88b63043478997039e0e53823856', 'key': 'SYNTHETIC-SIGNING-KEY-2e3a88b63043478997039e0e53823856'}]"}
+E   assert not True
+E    +  where True = any(<generator object test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row.<locals>.<genexpr> at 0x000002109FE12740>)
+_ test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[sqlite-database-commercial] _
+tests\test_error_response_hygiene.py:255: in test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row
+    assert not any(value in response.text for value in marks.values()), response.text
+E   AssertionError: {"detail":"StatementError: synthetic database failure postgresql://app:SYNTHETIC-PASSWORD-a7e68489061c409a8db5e7f39733b71e@db.invalid/amc\n[SQL: INSERT INTO synthetic (note, key) VALUES (%(note)s, %(key)s)]\n[parameters: {'note': 'SYNTHETIC-NOTE-OF-ANOTHER-TENANT-a7e68489061c409a8db5e7f39733b71e', 'key': 'SYNTHETIC-SIGNING-KEY-a7e68489061c409a8db5e7f39733b71e'}]"}
+E   assert not True
+E    +  where True = any(<generator object test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row.<locals>.<genexpr> at 0x000002109FEAA400>)
+_ test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[sqlite-database-influence] _
+tests\test_error_response_hygiene.py:255: in test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row
+    assert not any(value in response.text for value in marks.values()), response.text
+E   AssertionError: {"detail":"StatementError: synthetic database failure postgresql://app:SYNTHETIC-PASSWORD-2c8d706c266942b483b4ad38d0ab6f62@db.invalid/amc\n[SQL: INSERT INTO synthetic (note, key) VALUES (%(note)s, %(key)s)]\n[parameters: {'note': 'SYNTHETIC-NOTE-OF-ANOTHER-TENANT-2c8d706c266942b483b4ad38d0ab6f62', 'key': 'SYNTHETIC-SIGNING-KEY-2c8d706c266942b483b4ad38d0ab6f62'}]"}
+E   assert not True
+E    +  where True = any(<generator object test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row.<locals>.<genexpr> at 0x000002109FEFB510>)
+_ test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[sqlite-database-support] _
+tests\test_error_response_hygiene.py:255: in test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row
+    assert not any(value in response.text for value in marks.values()), response.text
+E   AssertionError: {"detail":"StatementError: synthetic database failure postgresql://app:SYNTHETIC-PASSWORD-bdde492d9610407d861fadcd477acb27@db.invalid/amc\n[SQL: INSERT INTO synthetic (note, key) VALUES (%(note)s, %(key)s)]\n[parameters: {'note': 'SYNTHETIC-NOTE-OF-ANOTHER-TENANT-bdde492d9610407d861fadcd477acb27', 'key': 'SYNTHETIC-SIGNING-KEY-bdde492d9610407d861fadcd477acb27'}]"}
+E   assert not True
+E    +  where True = any(<generator object test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row.<locals>.<genexpr> at 0x000002109FF6BD30>)
+_ test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[postgres-service-billing] _
+tests\test_error_response_hygiene.py:255: in test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row
+    assert not any(value in response.text for value in marks.values()), response.text
+E   AssertionError: {"detail":"RuntimeError: synthetic service failure SYNTHETIC-SIGNING-KEY-475064bfcd2549b79fd5f7e6113a51e3 SYNTHETIC-NOTE-OF-ANOTHER-TENANT-475064bfcd2549b79fd5f7e6113a51e3"}
+E   assert not True
+E    +  where True = any(<generator object test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row.<locals>.<genexpr> at 0x000002109FC21970>)
+---------------------------- Captured stderr call -----------------------------
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 422, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\applications.py", line 1224, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1916, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 3015, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1945, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1373, in handle
+    await effective_context.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 383, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r133-clone\app\billing.py", line 230, in subscribe
+    audit(db, user, "billing.subscribed", subscription, plan=body.plan_code)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r133-clone\tests\test_error_response_hygiene.py", line 62, in audit
+    raise RuntimeError(f"synthetic service failure {marks['secret']} {marks['other']}")
+RuntimeError: synthetic service failure SYNTHETIC-SIGNING-KEY-475064bfcd2549b79fd5f7e6113a51e3 SYNTHETIC-NOTE-OF-ANOTHER-TENANT-475064bfcd2549b79fd5f7e6113a51e3
+------------------------------ Captured log call ------------------------------
+ERROR    uvicorn.error:httptools_impl.py:427 Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 422, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\applications.py", line 1224, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1916, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 3015, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1945, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1373, in handle
+    await effective_context.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 383, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r133-clone\app\billing.py", line 230, in subscribe
+    audit(db, user, "billing.subscribed", subscription, plan=body.plan_code)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r133-clone\tests\test_error_response_hygiene.py", line 62, in audit
+    raise RuntimeError(f"synthetic service failure {marks['secret']} {marks['other']}")
+RuntimeError: synthetic service failure SYNTHETIC-SIGNING-KEY-475064bfcd2549b79fd5f7e6113a51e3 SYNTHETIC-NOTE-OF-ANOTHER-TENANT-475064bfcd2549b79fd5f7e6113a51e3
+_ test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[postgres-service-commercial] _
+tests\test_error_response_hygiene.py:255: in test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row
+    assert not any(value in response.text for value in marks.values()), response.text
+E   AssertionError: {"detail":"RuntimeError: synthetic service failure SYNTHETIC-SIGNING-KEY-aef822cac2db493384735805fa6522d6 SYNTHETIC-NOTE-OF-ANOTHER-TENANT-aef822cac2db493384735805fa6522d6"}
+E   assert not True
+E    +  where True = any(<generator object test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row.<locals>.<genexpr> at 0x00000210A01A0A00>)
+---------------------------- Captured stderr call -----------------------------
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 422, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\applications.py", line 1224, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1916, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 3015, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1945, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1373, in handle
+    await effective_context.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 383, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r133-clone\app\commercial.py", line 162, in create_sow
+    audit(db, membership, user, "commercial.sow_created", document, revision=1)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r133-clone\tests\test_error_response_hygiene.py", line 62, in audit
+    raise RuntimeError(f"synthetic service failure {marks['secret']} {marks['other']}")
+RuntimeError: synthetic service failure SYNTHETIC-SIGNING-KEY-aef822cac2db493384735805fa6522d6 SYNTHETIC-NOTE-OF-ANOTHER-TENANT-aef822cac2db493384735805fa6522d6
+------------------------------ Captured log call ------------------------------
+ERROR    uvicorn.error:httptools_impl.py:427 Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 422, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\applications.py", line 1224, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1916, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 3015, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1945, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1373, in handle
+    await effective_context.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 383, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r133-clone\app\commercial.py", line 162, in create_sow
+    audit(db, membership, user, "commercial.sow_created", document, revision=1)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r133-clone\tests\test_error_response_hygiene.py", line 62, in audit
+    raise RuntimeError(f"synthetic service failure {marks['secret']} {marks['other']}")
+RuntimeError: synthetic service failure SYNTHETIC-SIGNING-KEY-aef822cac2db493384735805fa6522d6 SYNTHETIC-NOTE-OF-ANOTHER-TENANT-aef822cac2db493384735805fa6522d6
+_ test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[postgres-service-influence] _
+tests\test_error_response_hygiene.py:255: in test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row
+    assert not any(value in response.text for value in marks.values()), response.text
+E   AssertionError: {"detail":"RuntimeError: synthetic service failure SYNTHETIC-SIGNING-KEY-5342143ee4824ad39ae53b084e606702 SYNTHETIC-NOTE-OF-ANOTHER-TENANT-5342143ee4824ad39ae53b084e606702"}
+E   assert not True
+E    +  where True = any(<generator object test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row.<locals>.<genexpr> at 0x00000210A03F9150>)
+---------------------------- Captured stderr call -----------------------------
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 422, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\applications.py", line 1224, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1916, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 3015, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1945, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1373, in handle
+    await effective_context.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 383, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r133-clone\app\influence.py", line 182, in create_brief
+    audit(db, membership, user, "influence.brief_created", brief, client_id=client.id, brand_id=brief.brand_id, title=brief.title)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r133-clone\tests\test_error_response_hygiene.py", line 62, in audit
+    raise RuntimeError(f"synthetic service failure {marks['secret']} {marks['other']}")
+RuntimeError: synthetic service failure SYNTHETIC-SIGNING-KEY-5342143ee4824ad39ae53b084e606702 SYNTHETIC-NOTE-OF-ANOTHER-TENANT-5342143ee4824ad39ae53b084e606702
+------------------------------ Captured log call ------------------------------
+ERROR    uvicorn.error:httptools_impl.py:427 Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 422, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\applications.py", line 1224, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1916, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 3015, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1945, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1373, in handle
+    await effective_context.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 383, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r133-clone\app\influence.py", line 182, in create_brief
+    audit(db, membership, user, "influence.brief_created", brief, client_id=client.id, brand_id=brief.brand_id, title=brief.title)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r133-clone\tests\test_error_response_hygiene.py", line 62, in audit
+    raise RuntimeError(f"synthetic service failure {marks['secret']} {marks['other']}")
+RuntimeError: synthetic service failure SYNTHETIC-SIGNING-KEY-5342143ee4824ad39ae53b084e606702 SYNTHETIC-NOTE-OF-ANOTHER-TENANT-5342143ee4824ad39ae53b084e606702
+_ test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[postgres-service-support] _
+tests\test_error_response_hygiene.py:255: in test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row
+    assert not any(value in response.text for value in marks.values()), response.text
+E   AssertionError: {"detail":"RuntimeError: synthetic service failure SYNTHETIC-SIGNING-KEY-4dd1eabf7ed64012b7882540d2fa2c2c SYNTHETIC-NOTE-OF-ANOTHER-TENANT-4dd1eabf7ed64012b7882540d2fa2c2c"}
+E   assert not True
+E    +  where True = any(<generator object test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row.<locals>.<genexpr> at 0x00000210A02D7100>)
+---------------------------- Captured stderr call -----------------------------
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 422, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\applications.py", line 1224, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1916, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 3015, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1945, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1373, in handle
+    await effective_context.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 383, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r133-clone\app\support_desk.py", line 195, in report_incident
+    audit(db, membership, user, "support.incident_reported", incident, kind=incident.kind, severity=incident.severity)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r133-clone\tests\test_error_response_hygiene.py", line 62, in audit
+    raise RuntimeError(f"synthetic service failure {marks['secret']} {marks['other']}")
+RuntimeError: synthetic service failure SYNTHETIC-SIGNING-KEY-4dd1eabf7ed64012b7882540d2fa2c2c SYNTHETIC-NOTE-OF-ANOTHER-TENANT-4dd1eabf7ed64012b7882540d2fa2c2c
+------------------------------ Captured log call ------------------------------
+ERROR    uvicorn.error:httptools_impl.py:427 Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 422, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\applications.py", line 1224, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1916, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 3015, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1945, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1373, in handle
+    await effective_context.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 383, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r133-clone\app\support_desk.py", line 195, in report_incident
+    audit(db, membership, user, "support.incident_reported", incident, kind=incident.kind, severity=incident.severity)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r133-clone\tests\test_error_response_hygiene.py", line 62, in audit
+    raise RuntimeError(f"synthetic service failure {marks['secret']} {marks['other']}")
+RuntimeError: synthetic service failure SYNTHETIC-SIGNING-KEY-4dd1eabf7ed64012b7882540d2fa2c2c SYNTHETIC-NOTE-OF-ANOTHER-TENANT-4dd1eabf7ed64012b7882540d2fa2c2c
+_ test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[postgres-database-billing] _
+tests\test_error_response_hygiene.py:255: in test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row
+    assert not any(value in response.text for value in marks.values()), response.text
+E   AssertionError: {"detail":"StatementError: synthetic database failure postgresql://app:SYNTHETIC-PASSWORD-8d7d40407eed4da78f782fce8c0e4834@db.invalid/amc\n[SQL: INSERT INTO synthetic (note, key) VALUES (%(note)s, %(key)s)]\n[parameters: {'note': 'SYNTHETIC-NOTE-OF-ANOTHER-TENANT-8d7d40407eed4da78f782fce8c0e4834', 'key': 'SYNTHETIC-SIGNING-KEY-8d7d40407eed4da78f782fce8c0e4834'}]"}
+E   assert not True
+E    +  where True = any(<generator object test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row.<locals>.<genexpr> at 0x00000210A02D5D80>)
+---------------------------- Captured stderr call -----------------------------
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 422, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\applications.py", line 1224, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1916, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 3015, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1945, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1373, in handle
+    await effective_context.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 383, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r133-clone\app\billing.py", line 233, in subscribe
+    db.commit()
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r133-clone\tests\test_error_response_hygiene.py", line 65, in commit
+    raise StatementError("synthetic database failure " + marks["dsn"], "INSERT INTO synthetic (note, key) VALUES (%(note)s, %(key)s)",
+sqlalchemy.exc.StatementError: synthetic database failure postgresql://app:SYNTHETIC-PASSWORD-8d7d40407eed4da78f782fce8c0e4834@db.invalid/amc
+[SQL: INSERT INTO synthetic (note, key) VALUES (%(note)s, %(key)s)]
+[parameters: {'note': 'SYNTHETIC-NOTE-OF-ANOTHER-TENANT-8d7d40407eed4da78f782fce8c0e4834', 'key': 'SYNTHETIC-SIGNING-KEY-8d7d40407eed4da78f782fce8c0e4834'}]
+------------------------------ Captured log call ------------------------------
+ERROR    uvicorn.error:httptools_impl.py:427 Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 422, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\applications.py", line 1224, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1916, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 3015, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1945, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1373, in handle
+    await effective_context.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 383, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r133-clone\app\billing.py", line 233, in subscribe
+    db.commit()
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r133-clone\tests\test_error_response_hygiene.py", line 65, in commit
+    raise StatementError("synthetic database failure " + marks["dsn"], "INSERT INTO synthetic (note, key) VALUES (%(note)s, %(key)s)",
+sqlalchemy.exc.StatementError: synthetic database failure postgresql://app:SYNTHETIC-PASSWORD-8d7d40407eed4da78f782fce8c0e4834@db.invalid/amc
+[SQL: INSERT INTO synthetic (note, key) VALUES (%(note)s, %(key)s)]
+[parameters: {'note': 'SYNTHETIC-NOTE-OF-ANOTHER-TENANT-8d7d40407eed4da78f782fce8c0e4834', 'key': 'SYNTHETIC-SIGNING-KEY-8d7d40407eed4da78f782fce8c0e4834'}]
+_ test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[postgres-database-commercial] _
+tests\test_error_response_hygiene.py:255: in test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row
+    assert not any(value in response.text for value in marks.values()), response.text
+E   AssertionError: {"detail":"StatementError: synthetic database failure postgresql://app:SYNTHETIC-PASSWORD-d9757d44c3fa4301974b06134b5c4267@db.invalid/amc\n[SQL: INSERT INTO synthetic (note, key) VALUES (%(note)s, %(key)s)]\n[parameters: {'note': 'SYNTHETIC-NOTE-OF-ANOTHER-TENANT-d9757d44c3fa4301974b06134b5c4267', 'key': 'SYNTHETIC-SIGNING-KEY-d9757d44c3fa4301974b06134b5c4267'}]"}
+E   assert not True
+E    +  where True = any(<generator object test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row.<locals>.<genexpr> at 0x00000210A01A02B0>)
+---------------------------- Captured stderr call -----------------------------
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 422, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\applications.py", line 1224, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1916, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 3015, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1945, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1373, in handle
+    await effective_context.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 383, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r133-clone\app\commercial.py", line 165, in create_sow
+    db.commit()
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r133-clone\tests\test_error_response_hygiene.py", line 65, in commit
+    raise StatementError("synthetic database failure " + marks["dsn"], "INSERT INTO synthetic (note, key) VALUES (%(note)s, %(key)s)",
+sqlalchemy.exc.StatementError: synthetic database failure postgresql://app:SYNTHETIC-PASSWORD-d9757d44c3fa4301974b06134b5c4267@db.invalid/amc
+[SQL: INSERT INTO synthetic (note, key) VALUES (%(note)s, %(key)s)]
+[parameters: {'note': 'SYNTHETIC-NOTE-OF-ANOTHER-TENANT-d9757d44c3fa4301974b06134b5c4267', 'key': 'SYNTHETIC-SIGNING-KEY-d9757d44c3fa4301974b06134b5c4267'}]
+------------------------------ Captured log call ------------------------------
+ERROR    uvicorn.error:httptools_impl.py:427 Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 422, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\applications.py", line 1224, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1916, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 3015, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1945, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1373, in handle
+    await effective_context.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 383, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r133-clone\app\commercial.py", line 165, in create_sow
+    db.commit()
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r133-clone\tests\test_error_response_hygiene.py", line 65, in commit
+    raise StatementError("synthetic database failure " + marks["dsn"], "INSERT INTO synthetic (note, key) VALUES (%(note)s, %(key)s)",
+sqlalchemy.exc.StatementError: synthetic database failure postgresql://app:SYNTHETIC-PASSWORD-d9757d44c3fa4301974b06134b5c4267@db.invalid/amc
+[SQL: INSERT INTO synthetic (note, key) VALUES (%(note)s, %(key)s)]
+[parameters: {'note': 'SYNTHETIC-NOTE-OF-ANOTHER-TENANT-d9757d44c3fa4301974b06134b5c4267', 'key': 'SYNTHETIC-SIGNING-KEY-d9757d44c3fa4301974b06134b5c4267'}]
+_ test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[postgres-database-influence] _
+tests\test_error_response_hygiene.py:255: in test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row
+    assert not any(value in response.text for value in marks.values()), response.text
+E   AssertionError: {"detail":"StatementError: synthetic database failure postgresql://app:SYNTHETIC-PASSWORD-ff8b65b692934a2992389bdd03b20db5@db.invalid/amc\n[SQL: INSERT INTO synthetic (note, key) VALUES (%(note)s, %(key)s)]\n[parameters: {'note': 'SYNTHETIC-NOTE-OF-ANOTHER-TENANT-ff8b65b692934a2992389bdd03b20db5', 'key': 'SYNTHETIC-SIGNING-KEY-ff8b65b692934a2992389bdd03b20db5'}]"}
+E   assert not True
+E    +  where True = any(<generator object test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row.<locals>.<genexpr> at 0x00000210A0458FB0>)
+---------------------------- Captured stderr call -----------------------------
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 422, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\applications.py", line 1224, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1916, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 3015, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1945, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1373, in handle
+    await effective_context.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 383, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r133-clone\app\influence.py", line 185, in create_brief
+    db.commit()
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r133-clone\tests\test_error_response_hygiene.py", line 65, in commit
+    raise StatementError("synthetic database failure " + marks["dsn"], "INSERT INTO synthetic (note, key) VALUES (%(note)s, %(key)s)",
+sqlalchemy.exc.StatementError: synthetic database failure postgresql://app:SYNTHETIC-PASSWORD-ff8b65b692934a2992389bdd03b20db5@db.invalid/amc
+[SQL: INSERT INTO synthetic (note, key) VALUES (%(note)s, %(key)s)]
+[parameters: {'note': 'SYNTHETIC-NOTE-OF-ANOTHER-TENANT-ff8b65b692934a2992389bdd03b20db5', 'key': 'SYNTHETIC-SIGNING-KEY-ff8b65b692934a2992389bdd03b20db5'}]
+------------------------------ Captured log call ------------------------------
+ERROR    uvicorn.error:httptools_impl.py:427 Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 422, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\applications.py", line 1224, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1916, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 3015, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1945, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1373, in handle
+    await effective_context.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 383, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r133-clone\app\influence.py", line 185, in create_brief
+    db.commit()
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r133-clone\tests\test_error_response_hygiene.py", line 65, in commit
+    raise StatementError("synthetic database failure " + marks["dsn"], "INSERT INTO synthetic (note, key) VALUES (%(note)s, %(key)s)",
+sqlalchemy.exc.StatementError: synthetic database failure postgresql://app:SYNTHETIC-PASSWORD-ff8b65b692934a2992389bdd03b20db5@db.invalid/amc
+[SQL: INSERT INTO synthetic (note, key) VALUES (%(note)s, %(key)s)]
+[parameters: {'note': 'SYNTHETIC-NOTE-OF-ANOTHER-TENANT-ff8b65b692934a2992389bdd03b20db5', 'key': 'SYNTHETIC-SIGNING-KEY-ff8b65b692934a2992389bdd03b20db5'}]
+_ test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[postgres-database-support] _
+tests\test_error_response_hygiene.py:255: in test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row
+    assert not any(value in response.text for value in marks.values()), response.text
+E   AssertionError: {"detail":"StatementError: synthetic database failure postgresql://app:SYNTHETIC-PASSWORD-ad086c4a59fa48b1b9733bb055023c5f@db.invalid/amc\n[SQL: INSERT INTO synthetic (note, key) VALUES (%(note)s, %(key)s)]\n[parameters: {'note': 'SYNTHETIC-NOTE-OF-ANOTHER-TENANT-ad086c4a59fa48b1b9733bb055023c5f', 'key': 'SYNTHETIC-SIGNING-KEY-ad086c4a59fa48b1b9733bb055023c5f'}]"}
+E   assert not True
+E    +  where True = any(<generator object test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row.<locals>.<genexpr> at 0x00000210A0425B10>)
+---------------------------- Captured stderr call -----------------------------
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 422, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\applications.py", line 1224, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1916, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 3015, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1945, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1373, in handle
+    await effective_context.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 383, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r133-clone\app\support_desk.py", line 198, in report_incident
+    db.commit()
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r133-clone\tests\test_error_response_hygiene.py", line 65, in commit
+    raise StatementError("synthetic database failure " + marks["dsn"], "INSERT INTO synthetic (note, key) VALUES (%(note)s, %(key)s)",
+sqlalchemy.exc.StatementError: synthetic database failure postgresql://app:SYNTHETIC-PASSWORD-ad086c4a59fa48b1b9733bb055023c5f@db.invalid/amc
+[SQL: INSERT INTO synthetic (note, key) VALUES (%(note)s, %(key)s)]
+[parameters: {'note': 'SYNTHETIC-NOTE-OF-ANOTHER-TENANT-ad086c4a59fa48b1b9733bb055023c5f', 'key': 'SYNTHETIC-SIGNING-KEY-ad086c4a59fa48b1b9733bb055023c5f'}]
+------------------------------ Captured log call ------------------------------
+ERROR    uvicorn.error:httptools_impl.py:427 Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 422, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\applications.py", line 1224, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1916, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 3015, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1945, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 1373, in handle
+    await effective_context.app(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\routing.py", line 383, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r133-clone\app\support_desk.py", line 198, in report_incident
+    db.commit()
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r133-clone\tests\test_error_response_hygiene.py", line 65, in commit
+    raise StatementError("synthetic database failure " + marks["dsn"], "INSERT INTO synthetic (note, key) VALUES (%(note)s, %(key)s)",
+sqlalchemy.exc.StatementError: synthetic database failure postgresql://app:SYNTHETIC-PASSWORD-ad086c4a59fa48b1b9733bb055023c5f@db.invalid/amc
+[SQL: INSERT INTO synthetic (note, key) VALUES (%(note)s, %(key)s)]
+[parameters: {'note': 'SYNTHETIC-NOTE-OF-ANOTHER-TENANT-ad086c4a59fa48b1b9733bb055023c5f', 'key': 'SYNTHETIC-SIGNING-KEY-ad086c4a59fa48b1b9733bb055023c5f'}]
+=========================== short test summary info ===========================
+FAILED tests/test_error_response_hygiene.py::test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[sqlite-service-billing]
+FAILED tests/test_error_response_hygiene.py::test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[sqlite-service-commercial]
+FAILED tests/test_error_response_hygiene.py::test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[sqlite-service-influence]
+FAILED tests/test_error_response_hygiene.py::test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[sqlite-service-support]
+FAILED tests/test_error_response_hygiene.py::test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[sqlite-database-billing]
+FAILED tests/test_error_response_hygiene.py::test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[sqlite-database-commercial]
+FAILED tests/test_error_response_hygiene.py::test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[sqlite-database-influence]
+FAILED tests/test_error_response_hygiene.py::test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[sqlite-database-support]
+FAILED tests/test_error_response_hygiene.py::test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[postgres-service-billing]
+FAILED tests/test_error_response_hygiene.py::test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[postgres-service-commercial]
+FAILED tests/test_error_response_hygiene.py::test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[postgres-service-influence]
+FAILED tests/test_error_response_hygiene.py::test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[postgres-service-support]
+FAILED tests/test_error_response_hygiene.py::test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[postgres-database-billing]
+FAILED tests/test_error_response_hygiene.py::test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[postgres-database-commercial]
+FAILED tests/test_error_response_hygiene.py::test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[postgres-database-influence]
+FAILED tests/test_error_response_hygiene.py::test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[postgres-database-support]
+16 failed in 17.07s
+exit=1

@@ -1,0 +1,58 @@
+=== setup (running) ===
+agent usage: r119-agent-meta.json (the real file of the reader agent, status completed)
+agent usage: r119-code-agent-meta.json and r119-records-agent-meta.json are ABSENT on purpose (the closing script names them in words)
+lock of this run: item=AD-59 started 2026-12-16T03:51:03 (release of run 118 at 03:13:16: gap 37 minutes)
+default-suite log: started only (--suite-running mode)
+placeholder lab/model/automation logs written; sqlite-1.log, ruff.log, fp checks, sheet-write, write, guard, docshape, dupecheck, dry logs come from the REAL rehearsal steps
+r119-w ready under C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r119-w
+=== part A (rehearsal: the REAL fingerprint check at the head) ===
+A start 03:53:03
+REHEARSAL: no lock taken, no model measure, no automation check
+RESULT: APPROVED
+A end 03:53:05
+=== SHEET (real amendment + commit on the clone) ===
+sheet growth in whole-run characters: field 8 +1847, field 9 +303, field 11 +352 (cap 500, note budget left 148); fields 10 and the rest stand at 0
+r119s: ledger lines 3, archive lines 0, lesson lines 0, problems 0
+written
+sheet commit ca08939 (2026-12-16 03:53:06 +0700) written to r119-sheet-commit.txt
+ca08939 AD-59 run 119 sheet: part two written into fields 8, 9 and 11 before the code (proration preview, trial, credits, 003_balance.sql, tests)
+SHEET end 03:53:06
+=== FP (real check APPROVABLE + real append + real targeted tests on SQLite) ===
+?? migrations/billing/003_balance.sql
+?? tests/test_billing_balance.py
+RESULT: APPROVABLE
+RESULT: APPROVED
+Record this fingerprint, the commit and the reason in the development ledger.
+RESULT: APPROVED
+sqlite targeted exit 0
+SKIPPED [1] tests\test_billing_invoicing.py:594: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+20 passed, 15 skipped in 13.64s
+pytest exit=0
+REHEARSAL END (no lab up/migrate, no lab arm; the placeholder lab log stands)
+FP end 03:53:34
+=== the lab placeholder takes the REAL numbers of the SQLite run and the sheet commit (before COMMIT reads them) ===
+lab placeholder rewritten: tree ca08939+part2, 35 passed on the lab arm
+=== COMMIT (real ruff + real item commit + the committed-tree check) ===
+ tests/test_body_identifier_inventory.py |  6 +++
+ 11 files changed, 230 insertions(+), 7 deletions(-)
+a889cd1 2026-12-16 03:53:38 +0700 AD-59 part two code: proration preview, trial and credits — 003_balance.sql raises the billing line to [1, 2, 3]
+ca08939 2026-12-16 03:53:06 +0700 AD-59 run 119 sheet: part two written into fields 8, 9 and 11 before the code (proration preview, trial, credits, 00
+046bb7a 2026-12-16 03:13:10 +0700 AD-59 run 118 records: mutations of the except branches measured (10 of 10 killed) and the acceptance journey of par
+COMMIT end 03:53:38
+tool in workspace identical: run_close.py
+tool in workspace identical: run_docs_lib.py
+tool in workspace identical: r119.py
+tool in workspace identical: r119_messages.py
+tool in workspace identical: r119_sheet.py
+default placeholder rewritten: tree a889cd1 uncommitted=0
+lab placeholder rewritten: 35 passed (SQLite 20 15); sheet ca08939, item a889cd1
+tree ca08939+part2 uncommitted=11 | AD-59 part two, targeted tests on the lab branch (env sourced, AMC_TEST_PG=1), started 03:51:40 on 2026-12-16
+tree a889cd1 uncommitted=0 | default suite (SQLite), AMC_TEST_PG unset, started 03:51:30 on 2026-12-16
+=== dry run of r119.py (running) — part C without WRITE=1 stops here for the preview reading ===
+dry run exit 1 (log /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r119-w/logs/AD-59e-dry-1.out)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r119.py", line 316, in <module>
+    assert len(FIELD11_REC) <= NOTE_BUDGET, (len(FIELD11_REC), NOTE_BUDGET)  # the progress note must fit what the amendment left of 500
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (155, 147)
+DRY RUN FAILED (1)
+PART C (DRY) FAILED

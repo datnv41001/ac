@@ -1,0 +1,2 @@
+evidence of run 120: 48 files incl. summary-lines-120.txt; tools hashed: 21; evidence files hashed: 307; dry logs: 1 (1 ran through, 0 stopped); screens-120: 30 balance pictures of 90; hold 706 s
+skipped: ['skip item-commit-rehearsal-120.txt (r120-item-commit-rehearsal.txt absent)']

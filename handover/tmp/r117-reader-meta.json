@@ -1,0 +1,45 @@
+{
+  "agentId": "agent_d4b84baa-5be6-4c00-82ec-e098c1d5a30f",
+  "childSessionId": "sess_subagent_agent_d4b84baa-5be6-4c00-82ec-e098c1d5a30f",
+  "createdAt": "2026-12-15T17:42:25.162Z",
+  "cwd": "C:\\App Flutter",
+  "description": "Read AMC ledger in full",
+  "metadataFile": "C:\\Users\\PC\\.zcode\\cli\\agents\\sess_75dbaddb-edee-4e0e-99f3-390fddebf949\\agent_d4b84baa-5be6-4c00-82ec-e098c1d5a30f\\metadata.json",
+  "outputFile": "C:\\Users\\PC\\.zcode\\cli\\agents\\sess_75dbaddb-edee-4e0e-99f3-390fddebf949\\agent_d4b84baa-5be6-4c00-82ec-e098c1d5a30f\\output.txt",
+  "parentSessionId": "sess_75dbaddb-edee-4e0e-99f3-390fddebf949",
+  "parentToolUseId": "call_d814642ec72a46a0a0cd5ac2",
+  "profileId": "Explore",
+  "profileSnapshot": {
+    "name": "Explore",
+    "description": "Read-only search agent for broad fan-out searches — when answering means sweeping many files, directories, or naming conventions and you only need the conclusion, not the file dumps. It reads excerpts rather than whole files, so it locates code; it doesn't review or audit it. Specify search breadth: \"medium\" for moderate exploration, \"very thorough\" for multiple locations and naming conventions.",
+    "color": "cyan",
+    "injectAgentsMd": false,
+    "source": "built-in",
+    "systemPrompt": "",
+    "tools": [
+      "Bash",
+      "Glob",
+      "Grep",
+      "Read",
+      "WebFetch",
+      "WebSearch",
+      "TodoWrite"
+    ]
+  },
+  "prompt": "You are a strictly READ-ONLY reviewer of one large Vietnamese document for an automated development loop. Do not modify, create, move or delete any file. Do not run tests, do not run git commands that write, do not use the network, do not touch Docker, do not read any file named like `*run-begin*`, `RUN.lock`, `*.env` or `auto.env`, and never print environment variables. Use the Read tool on exactly ONE file (plus read-only `grep`-like reads of that same file through Bash if you need to locate a string; nothing else).\n\nFILE TO READ IN FULL: `C:\\Users\\PC\\Documents\\Codex\\2026-11-23\\o\\outputs\\AMC-STRATEGY-PROVENANCE-01\\tmp\\r117-ledger-w.txt`\nIt has 503 lines, each up to 1500 characters (a long markdown ledger wrapped for reading; line numbers `[k/n]` may appear at the start of each line only in your reading copy — treat them as wrap labels). Read it in chunks with `offset`/`limit` (about 45 lines per Read call, e.g. offset 1 limit 45, offset 46 limit 45, …) until you have seen line 503. A chunk that comes back truncated or smaller than requested must be re-read in smaller pieces. Do not skip lines. As proof of coverage, your report must quote verbatim the first 40 characters of lines 1, 60, 120, 180, 240, 300, 360, 420, 480 and 503, and state how many Read calls you made.\n\nCURRENT TRUE STATE (established by command, newer than parts of the document): today is 2026-12-16; branch `main`, HEAD `a41a73b`; run 116 (code `AD-59b`, item `AD-59`) wrote the CODE OF PART ONE of item AD-59 (migration `migrations/billing/002_invoicing.sql`, router `app/billing_invoicing.py` with six routes under `/api/tenants/{tenant_id}/billing`: GET and POST `/tax-rates`, GET `/invoices`, GET `/invoices/{invoice_id}`, POST `/invoices/{invoice_id}/issue`, POST `/invoices/{invoice_id}/void`; tests `tests/test_billing_invoicing.py`). AD-59 stays IN_PROGRESS. NOT made yet: the page of part one on `#/billing` (a «Hóa đơn» section), the mutations of the `except` branches of the three writing routes, part two (`003_balance.sql`), part three (`004_payments.sql`). Counters after run 116: [116 with lock, 114 with progress, 2 failed (runs 71, 98), 27 without lock, 1 since review 14, 17 since ra 32 #3]; items 62: DONE 25, OPEN 33, IN_PROGRESS 1 (AD-59), BLOCKED-OWNER 3. The next run (117) plans to draw the PAGE OF PART ONE on `#/billing` with a new journey step in `tests/browser_billing.py`.\n\nWHAT TO REPORT (plain text, numbered, in English or Vietnamese; quote the document VERBATIM where asked — never paraphrase a quotation, never retype a hash or a number from memory: copy it):\n\nA. PROOF OF COVERAGE (the ten 40-character quotes and the number of Read calls).\n\nB. FOR RUN 117 — quote VERBATIM (whole sentences) every passage that tells what a run must do or must not do when it draws the page of part one of AD-59: in section 0 («Trạng thái hiện tại»: «Hạng mục đang làm», «Việc kế», «Kế tiếp», «Chờ chủ dự án», counters rows), in the sheet of AD-59 in section 8 (all 15 fields: quote fields 8, 10, 11, 12, 14, 15 in full and summarise the others in one line each, with their exact field labels), in section 9 (milestone criteria that mention billing / AD-59 / pages), in section 11 (risk rows about billing, the billing page, journeys, static files) and in section 12 (cost rows of the latest runs). Include the exact wording of any cap on how many characters a run may add to sheet fields 10 and 11.\n\nC. THE HANDOFF TEXT — the exact sentences (verbatim) that name: the next task, the files and modules to continue, the conditions to check, the safe next steps, and the closing models (names of `rNNN.py` scripts) that section 0 gives for the next run.\n\nD. STALE OR CONTRADICTORY STATEMENTS — anything the document says that is no longer true or contradicts another passage, given the current state above and the document's own later statements. For each: the wrapped line number, the verbatim sentence, and why it is stale (cite the contradicting passage verbatim with its line number). Include: counters that do not agree between rows, item status tables that disagree with the sheets, «Blocker | Không» against open risk rows, sentences that describe work as pending although it is done or as done although it is pending, dates or run numbers that disagree, and any table row whose number of `|` cells differs from its header (count the cells and give both numbers).\n\nE. WORDING FAULTS — doubled words or doubled phrases inside one sentence (for example «dựng giao diện phần bốn dựng giao diện phần bốn»), orphan list markers such as «(4) » without a list, unclosed brackets or quotes, a sentence that stops mid-way, mixed dd/mm and ISO dates inside one row. Give the wrapped line number and the verbatim text around the fault (about 120 characters each side). To find doubled words, scan each chunk mentally for adjacent repeated words of 4 or more letters; also look for a sentence that appears twice inside one row.\n\nF. RECORD DEFECTS THAT NEED THE OWNER — list verbatim what the document itself says are open owner questions or protected-text defects (so that run 117 does not touch them).\n\nG. ANYTHING ELSE a careful successor must know before editing section 0, section 8 (sheet of AD-59), section 11 or section 12 of this document — for example rules stated in sections 3, 4, 5 about how rows may be written, what «evidence levels» mean (section 4), how the test floor («Sàn test») row must be written (quote the «Trước đó» chain rule if stated), how counters are defined («có tiến triển», «thất bại», «BUSY», «BLOCKED»).\n\nReport length: as long as needed for verbatim quotations (several thousand words are fine); do not summarise away the verbatim parts. End with a line «READ 503 LINES: yes/no» and the list of any line numbers you could not read.",
+  "status": "completed",
+  "taskOutputFile": "C:\\Users\\PC\\.zcode\\cli\\agents\\sess_75dbaddb-edee-4e0e-99f3-390fddebf949\\agent_d4b84baa-5be6-4c00-82ec-e098c1d5a30f\\task.output",
+  "updatedAt": "2026-12-15T17:52:17.250Z",
+  "workspaceRoot": "C:\\App Flutter",
+  "completedAt": "2026-12-15T17:52:17.250Z",
+  "totalDurationMs": 591631,
+  "totalTokens": 653963,
+  "totalToolUseCount": 13,
+  "usage": {
+    "inputTokens": 577292,
+    "outputTokens": 76671,
+    "totalTokens": 653963,
+    "cacheReadTokens": 408832,
+    "cacheWriteTokens": 0
+  }
+}

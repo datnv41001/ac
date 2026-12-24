@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r108_memory.py", line 45, in <module>
+    f"«`active` ở đầu lượt 107 và lượt 108 (lượt 108 mở lúc {LOCK_AT}, {F['gap']} phút sau khi lượt 107 nhả khóa lúc {F['prev_release']}), lượt thứ hai mươi liên tiếp» (the whole clause is compared after the swap). "
+                                                             ^^^^^^^
+NameError: name 'LOCK_AT' is not defined

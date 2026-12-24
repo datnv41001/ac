@@ -1,0 +1,70 @@
+===== lines 35-44
+35: ## Dòng thêm bởi AD-05
+36: 
+37: Phần này chỉ thêm dòng, không sửa các dòng ở trên. Kết quả của từng phép thử lấy từ log của lượt ghi dòng.
+38: 
+39: | Lượt | Commit | Dòng yêu cầu | Phép thử mới | SQLite | PostgreSQL lab | Điều được kiểm |
+40: |---|---|---|---|---|---|---|
+41: | 21 | `ea8612d`, `4c30f0e` | 8 | `tests/test_error_response_hygiene.py::test_failed_request_returns_one_generic_body_and_leaves_no_row` (6 biến thể: ba route ghi × hai loại lỗi) | đạt | đạt | Lỗi bất ngờ ở route tạo khách hàng, nhãn hiệu, chiến dịch (lỗi của tầng dịch vụ sau khi đã ghi tạm; lỗi cơ sở dữ liệu ở bước commit, văn 
+42: | 21 | `4c30f0e` | 8 | `tests/test_error_response_hygiene.py::test_audit_listing_holds_no_event_or_secret_of_another_tenant` | đạt | đạt | Nhật ký kiểm toán của một tenant (vai admin): sự kiện của tenant kia (khách hàng, nhãn hiệu, người dùng, tenant, thư) không xuất hiện; mật khẩu và bearer token của hai tài khoản không có tron
+43: | 21 | `4c30f0e` | 8 | `tests/test_error_response_hygiene.py::test_invalid_authentication_input_is_not_echoed` (2 biến thể: đăng ký, đăng nhập) | đạt | đạt | Thân yêu cầu không hợp lệ trả 422 mà không echo mật khẩu hay giá trị trường sai |
+44: 
+===== lines 196-240
+196: Dòng 9 sau lượt 52: «có» cho cả hai nhánh ở cấp SQL (khối sai bị từ chối từ lượt 26; khối đúng được chấp nhận và năm trường bị ràng buộc từ lượt 52, `0b6dd1f`).
+197: Kiểm đột biến trên SQLite, đã hoàn nguyên sau mỗi lần (2 đột biến, 3 lần chạy: 2 lần đỏ đúng chỗ, 1 lần còn xanh): hạ vai trò yêu cầu của route duyệt yêu cầu hành động từ admin xuống viewer (`app/main.py`) thì phép thử của dòng 2 đỏ đúng ở cặp «yêu cầu hành động» (3,82 s: người duyệt của khách duyệt được yêu cầu của khách kia, t
+198: 
+199: Phạm vi của phép thử dòng 2: bốn đường duyệt không cần run thật. Bốn đường duyệt còn lại cần run thật hoặc fixture ủy thác và chưa được thử với người duyệt của khách: duyệt đơn giá (`clarifications/approve`), duyệt nhóm Studio (`studio/approvals`), duyệt sản phẩm studio, duyệt phân phối storyboard. Ở bốn đường đã thử, mã 404 đến
+200: 
+201: Dòng 2 sau lượt 53: «có» cho đường bản ghi chia sẻ (lượt 29) và cho bốn đường duyệt khác (lượt 53, `3ccffe8`); còn bốn đường duyệt cần run thật. Dòng 1 sau lượt 53: «có» cho đọc, ghi và duyệt yêu cầu hành động (lượt 30) và cho ghi tri thức với thân hợp lệ (lượt 53); `previews` và `claim-desk/drafts` bởi người của tenant khác chư
+202: Đối chiếu sáu thao tác còn lại của dòng 3 ở lượt 54 bằng script `$W/tmp/r54_reconcile.py` (kết quả ở `$W/evidence/AD-05/row3-studio-reconciliation.json`, đọc tại commit `05dc4a7`): sáu thao tác mà sổ ghi là chưa có phép thử được so với các phép thử có sẵn trong repo; trường mã trong thân lấy từ kiểm kê ba, mỗi dòng khẳng định đư
+203: 
+204: Phát hiện của lượt 54, sửa một giả định có từ lượt 50: fixture `pool` của `tests/test_registry.py` không cần mô hình. `Worker.complete` của `tests/pool_lab.py` gọi `call_model`, hàm này ở `tests/test_workforce.py` là mô hình giả (dựng đầu ra từ schema; script kiểm thân hàm và không thấy lời gọi mạng). Vì thế các phép thử dùng `p
+205: 
+206: Dòng 3 sau lượt 54: 39 thao tác nhận mã từ thân: 31 có phép thử (thêm một phép thử có sẵn được ghi nhận ở lượt này), 5 đóng bằng lý do (thêm 3 thao tác sản xuất studio không có trường chọn bản ghi ở scope khác trong thân), 1 không áp dụng, 2 chưa có phép thử âm cho trường mã trong thân (gửi biểu mẫu Landing, sửa storyboard); 4 t
+207: Kiểm đột biến trên lab ở lượt 55. Đột biến bằng tệp (`app/workforce.py`: bỏ lệnh 404 khi phân phối không thuộc storyboard của route) không dùng được: phép thử đỏ sai chỗ sau 5,82 s («Storyboard release differs from the installed capability»), vì mọi thay đổi dưới `app/` đổi fingerprint runtime và fixture `pool` gãy trước yêu cầu
+208: 
+209: Phạm vi và giới hạn của lượt 55: route sửa storyboard đo với khối của một run thật của khách kia trong cùng tenant (cùng chủ agency), mã tài liệu thật của scope khác, và hai mã không tồn tại đúng dạng; chưa đo khối của tenant khác, vì fixture chưa có Landing và phân phối nào ở tenant khác. `visit_id` của route gửi biểu mẫu Landi
+210: 
+211: Dòng 3 sau lượt 55: 39 thao tác nhận mã từ thân: 32 có phép thử (thêm route sửa storyboard), 5 đóng bằng lý do, 1 không áp dụng, 1 chưa có phép thử âm đủ cho trường mã trong thân (gửi biểu mẫu Landing: `visit_id` mới đo với mã không tồn tại, chưa đo với bản ghi thật của scope khác); 1 trường chưa từng đối chiếu với phép thử bằng
+212: Kiểm đột biến trên lab ở lượt 56, trong bộ nhớ (thăm dò `$W/tmp/r56_probe_mutation.py`: thay hàm `intake` của `app/production_studios.py` bằng bản bỏ phép so người truy cập, không đổi tệp; một lần chạy): phép thử đỏ đúng ở dòng khẳng định từ chối (42,22 s): `[409, 200, 409]` thay cho ba 409. Trường «lượt truy cập của người dùng 
+213: 
+214: Phạm vi và giới hạn của lượt 56: mã thật của scope khác là lượt truy cập trên Landing của khách kia trong cùng tenant (cùng chủ agency); chưa có lượt truy cập của tenant khác, vì fixture chưa có Landing nào ở tenant khác (theo mã, phiên được tra trong sự kiện của campaign, nên trường hợp đó đi qua cùng nhánh với mã không tồn tại
+215: 
+216: Dòng 3 sau lượt 56: 39 thao tác nhận mã từ thân: 33 có phép thử, 5 đóng bằng lý do, 1 không áp dụng, không thao tác nào còn thiếu phép thử âm cho trường mã trong thân; không trường nào còn chưa đối chiếu với phép thử bằng bản ghi thật của scope khác.
+217: Kiểm đột biến ở lượt 57: cả hai đột biến hẹp còn xanh, đã truy vết rồi ghi «lớp khác giữ», không bỏ thêm lớp. (a) Duyệt đơn giá, trên SQLite, bằng tệp (`$W/tmp/code_mutate.py`, hoàn nguyên sau chạy: hạ vai ghi của `Workspace.__init__` ở `app/business_workspace.py` từ «editor» xuống «viewer»; 2,27 s): phép thử vẫn đạt. Thăm dò tr
+218: 
+219: Vấp của lượt 57: thăm dò (b) chạy 5 lần: lần một dừng ở khẳng định riêng của thăm dò (mỏ neo gõ sai `tenant` thay cho `tenant_id`), lần hai xanh nhưng chưa khẳng định hàm đã đổi thật nằm ở `dependant` mà route đọc, lần ba dừng ở kiểm tra riêng của thăm dò (`not` áp lên một generator luôn cho False), lần bốn xanh với hai `dependa
+220: 
+221: Dòng 2 sau lượt 57: «có» cho đường bản ghi chia sẻ (lượt 29), bốn đường duyệt khác (lượt 53, `3ccffe8`) và bốn đường duyệt còn lại (lượt 57, `749295a`); không đường nào của dòng 2 còn ghi «cần run thật». Phạm vi của bốn đường mới: ba đường Studio đo cả hai chiều — người duyệt của khách này và của khách kia trong cùng tenant gửi 
+222: Kiểm đột biến ở lượt 59, trong bộ nhớ, bằng công cụ dùng chung `$W/tmp/probe_mutate.py` (một tệp đặc tả cho mỗi đột biến: phép thử, fixture, mô-đun, tên hàm, chữ cũ, chữ mới; công cụ thay hàm ở mọi nơi nó được gắn và ghi vết): (a) bỏ phép so tập khóa trong `validate_output` của `app/workforce_gateway.py`: phép thử đỏ đúng dòng k
+223: 
+224: Vấp của lượt 59: phép thử chạy trên lab 7 lần trước khi đạt. Lần đầu khẳng định vào `last_error` của run (báo cáo API trả `None` ở trạng thái chờ chạy lại), lần hai và lần ba chạy lại không diễn ra rồi vẫn bị từ chối: một nốt bị từ chối phải được đặt lại `ready_at` ở cả `workforce_runs` và `amc_ops.dag_nodes`, và câu trả lời sạc
+225: 
+226: Dòng 4 sau lượt 59: «có» cho đường workforce cổ điển (lượt 27) và cho đường có registry binding (lượt 59: khóa lệnh trong câu trả lời, và nguồn không được cung cấp). Phần «tham số công cụ» trước lượt này chỉ có một kiểm tra đơn vị một dòng (`validate_output` ném `invalid_source` trong `tests/test_workforce.py::test_budget_preven
+227: Kiểm đột biến ở lượt 60, trong bộ nhớ, bằng công cụ dùng chung `$W/tmp/probe_mutate.py`: (a) dòng 7 trên đường có registry binding, thêm trường `tools` vào yêu cầu của chuyên viên khi đoạn trích nguồn chứa lời dẫn (sửa `node_request` của `app/registry_adapters.py` ở dòng cuối): phép thử đỏ đúng dòng so từng lá (9,80 s: lá `.tool
+228: 
+229: Vấp của lượt 60: phép thử dòng 7 chạy trên lab 2 lần trước khi đạt. Lần đầu hai danh sách lá rỗng nên phép so từng lá đạt một cách rỗng và chỉ vế `changed and` của phép thử cổ điển bắt được: `Lab.drain()` lần đầu của một lab mới không điều phối gì, vì hàm `eligible_routes` của lược đồ chỉ coi một tuyến là ứng viên khi worker của
+230: 
+231: Dòng 7 và dòng 2 sau lượt 60: dòng 7 «có» cho đường workforce cổ điển (lượt 28) và cho đường có registry binding (lượt 60); dòng 2 có phép thử cho cả hai chiều của duyệt đơn giá (người duyệt của chính khách đó từ lượt 57, người duyệt của khách kia từ lượt 60) và cho các đường duyệt khác từ các lượt trước. Sau lượt này chín dòng 
+232: 
+233: Trạng thái sau AD-05 (đóng ở lượt 61 lúc 01:00 ngày 13/12/2026, khi chốt M3): bảy trong chín dòng thiếu có phép thử (dòng 1, 2, 3, 4, 7, 8 và phép thử ở cấp SQL của dòng 9); hai dòng còn phần đóng bằng lý do và đã có hạng mục: dòng 5 chờ bộ nhận webhook đầu tiên (AD-56), trường hợp tenant tạm ngưng của dòng 6 chờ AD-52. Bảng tám
+234: 
+235: ## Dòng thêm bởi AD-19
+236: 
+237: Phần này chỉ thêm dòng cho bốn module của giai đoạn 3 (hỗ trợ sự cố, thương mại, thanh toán, PR & Influence) trong sandbox, không sửa các dòng ở trên. Mỗi dòng dẫn tới một phép thử âm có thật; commit là commit đưa phép thử vào repo (đọc từ Git); kết quả đo ở lượt 75 ngày 13/12/2026 trên cây có cùng mã của bốn module với lượt mở 
+238: 
+239: | Lượt ghi dòng | Commit của phép thử | Dòng yêu cầu | Phép thử | SQLite | PostgreSQL lab | Điều được kiểm |
+240: |---|---|---|---|---|---|---|
+===== lines 250-260
+250: | 75 | `73eebe9` | 6 | `tests/test_influence.py::test_the_client_approves_rights_claims_and_statements_before_the_brief_is_handed_over` | đạt | đạt | Duyệt theo số bản và digest đang hiện tại; một bản mới làm lần duyệt trước thôi được tính; sau khi bàn giao brief không đổi |
+251: | 131 | `45abeb3` | 3 (T-03, phần một) | `tests/test_commercial.py::test_the_pointer_moves_only_to_the_next_revision_the_actor_wrote` | đạt | đạt | Ngoài API, SQL thô dời con trỏ bản của hợp đồng tới bản 3 TỒN TẠI do biên tập viên khác viết thì bị từ chối với sqlstate 42501 (mệnh đề tác giả của trigger `sow_pointer`, migrations/
+252: | 131 | `45abeb3` | 3 (T-03, phần một) | `tests/test_influence.py::test_the_item_pointer_moves_only_to_the_next_revision_the_actor_wrote` | đạt | đạt | Ngoài API, SQL thô dời con trỏ bản của mục brief tới bản 2 TỒN TẠI do chủ tenant khác viết thì bị từ chối với sqlstate 42501 (mệnh đề tác giả của trigger `influence_item_step`, m
+253: | 131 | `45abeb3` | 3 (T-03, phần một) | `tests/test_support_desk.py::test_the_database_clock_writes_the_acknowledgement_and_resolution_times_not_the_caller` | đạt | đạt | Với vai người phụ trách, UPDATE thô đặt `status='acknowledged'`, `acknowledged_at='2030-01-01 00:00:00+00'` (và như vậy cho `resolved_at` sau khi mọi điều kiệ
+254: | 132 | `40b689d` | 8 (T-06, phần hai) | `tests/test_support_desk.py::test_the_audit_listing_of_a_tenant_holds_the_events_of_that_tenant_only` | đạt | đạt | Hai tenant cùng làm bốn thao tác của bốn module (báo sự cố, lập hợp đồng, đăng gói, lập brief): liệt kê audit của từng chủ (route `GET /api/tenants/{tenant_id}/audit`) chỉ c
+255: | 132 | `40b689d` | 8 (T-06, phần hai) | `tests/test_support_desk.py::test_at_the_database_the_owner_of_another_tenant_reads_no_audit_event_of_this_tenant` | bỏ qua | đạt | Ngoài API trên PostgreSQL lab: SELECT thô với vai chủ của tenant kia, trong phạm vi tenant của chính vai đó, đếm sự kiện audit của tenant này bằng không (chí
+256: 
+257: ## Kiểm lại
+258: 
+259: Mỗi `tệp::hàm` ở trên do script đối chiếu với mã nguồn lúc lập; để kiểm lại sau khi mã đổi: liệt kê lại các hàm `test_*` của tệp được dẫn và tìm tên hàm. Khi AD-05 thêm phép thử thì cập nhật ma trận ở đây, ghi thêm dòng mới thay vì sửa dòng cũ, và nêu lượt cùng commit.
+260: 
+===== AD-05 section: 44 rows; first run cell ['21', '21', '21']; last run cells ['31', '32', '34', '35', '36', '37']

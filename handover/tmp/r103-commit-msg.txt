@@ -1,0 +1,6 @@
+AD-54a (lượt 103): sửa gốc thứ tự lịch sử duyệt khi đồng hồ thô — ghi sổ
+
+Phiếu AD-54 (15 trường) mở ở mục 8 sau khi mã đã commit trong cùng lượt (sai trình tự «phiếu trước mã», ghi ở phiếu); dòng mục 7 của AD-54 sang IN_PROGRESS; dòng rủi ro mục 11 ghi «đã xử lý».
+Hai lần chạy bộ mặc định trong lượt: trước khi sửa trên cây 3697ec6 (1232 thu thập, 758 đạt, 0 lỗi, 474 bỏ qua) và sau khi sửa trên cây 6dac3ab (1234 thu thập, 759 đạt, 475 bỏ qua, 43 subtest, 0 lỗi); sàn mới 1234/759/475/43.
+Fingerprint runtime 259476d9cfb0 (214 trong tệp khóa) ghi ở lưu trữ phần D; nhật ký và ba dòng số đo ở phần A; quyết định ở phần B; bài học 151.
+Sổ đọc trọn bởi một tác tử chỉ đọc (501 dòng bọc). Bộ đếm: 103 lượt có khóa, 101 có tiến triển, 2 không có khóa, 27 thất bại.

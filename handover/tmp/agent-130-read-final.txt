@@ -1,0 +1,12 @@
+Report written and verified. Final summary:
+
+1. Report at C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\agent-130-read.txt — 212 lines, 145,858 bytes; last line: «LINES READ: 402 of 402 (ledger lines L1–L402, none skipped)».
+2. HEAD verified 7dbd3be; every ledger line read in 7 numbered chunks with the pinned interpreter; 256,542 chars without CR/LF. The brief says 403 lines but the file has 402 (402 LF, no trailing empty line) — noted in the report.
+3. Stop requests: NONE. Line 5 reads «Trạng thái lịch: ĐANG CHẠY»; «YÊU CẦU DỪNG» appears only as mechanism/procedure/history (lines 5, 119, 355); «Lịch» reports enabled 1, active, 8th consecutive run.
+4. Places calling AD-61 open/next (stale after the opening): lines 15, 16 (two spots plus «xếp sau nhóm đó»), 39 (three spots), 191 (the OPEN row itself), 262 («việc hiện tại là AD-61»), 379, and 380 (counts OPEN 33 → 32, IN_PROGRESS → 1). Historical mentions that stay: 152, 256, 369, 370, 398.
+5. G-9 named at lines 16, 19, 39, 191, 398; G-10 at 16, 19, 39, 256, 398 — all printed in full in the report; the sheet must mark the G-9 scan-breadth part as waiting for the owner.
+6. All fifteen carried indicators re-counted by command and all still hold (close sentences ×2 in «Việc kế»; PG-rerun sentence 1 live spot; 10 blocker rows with 4 cells; «12 quyết định» vs 14 AD-59 rows in part B; run-123 «4 hành trình…(4 đạt»; 1755 vs 1756; cc8bc9c «archive +17» vs numstat 18; run-113 end labels 15:02/15:10/15:15).
+7. New findings: 700/500 caps attributed to «review 12» in the checkpoint but to «review 10» in archive blocks AL63/AL76/AL1687; AD-61 row sits out of ID order between AD-57 (L190) and AD-58 (L192) in section 7.
+8. Sheet rule: AGENTS.md L22–L42 (15 fields, «Before implementation»); ledger L103/L105 («lập phiếu trước khi sửa mã»); caps and 700/500 rule at L39; new sheet appends after the AD-35 sheet (verified in 07d6810^), closed sheets append oldest-first to part E (AD-60 AL1725, AD-59 AL1754 last).
+9. Run-129 shapes printed in full: journal row AL437 (part A, newest first) and decision row AL588 (part B, newest first); last three decision rows AL746–748 are the oldest (2026-12-11).
+10. Counters 129/127/2/45/6/30 (L30–35) consistent with «Lịch» and with review 16 + rà 32 no. 4 both opening at the head of run 131.

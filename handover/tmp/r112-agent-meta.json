@@ -1,0 +1,9 @@
+{
+ "agentId": "agent_48e466f3-34cd-4778-a02a-115ae231fc12",
+ "status": "completed",
+ "createdAt": "2026-12-15T05:59:39.968Z",
+ "completedAt": "2026-12-15T06:07:49.560Z",
+ "totalDurationMs": 489095,
+ "totalTokens": 615515,
+ "totalToolUseCount": 8
+}

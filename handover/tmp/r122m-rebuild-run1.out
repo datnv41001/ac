@@ -1,0 +1,30 @@
+containers before the rebuild: 0
+tree 52416d8 clean | rebuild start 2026-12-17 13:47:21
+up exit 0
+PostgreSQL ready on 127.0.0.1:51500, database amc_test_auto
+For the test arm:  set -a; . '<env file>'; set +a; export AMC_TEST_PG=1 PYTHONPATH=.
+fingerprint check exit 0: RESULT: APPROVED
+migrate exit 0: Migrations and releases are current.
+read at 13:47:57 on 2026-12-17 | SELECTs on the version tables (env sourced; no DSN printed)
+amc_schema_versions [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27] (26 rows)
+public tables 71 | amc roles ['amc_dispatch', 'amc_pool_worker', 'amc_runtime']
+billing_versions [1, 2, 3]
+commercial_versions [1]
+influence_versions [1, 2, 3, 4, 5, 6, 7]
+quote_versions [1, 2, 3, 4]
+support_versions [1, 2, 3]
+webhook_versions [1]
+read at 13:47:57 on 2026-12-17 | SELECTs on the version tables (env sourced; no DSN printed)
+amc_schema_versions [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27] (26 rows)
+public tables 71 | amc roles ['amc_dispatch', 'amc_pool_worker', 'amc_runtime']
+billing_versions [1, 2, 3]
+commercial_versions [1]
+influence_versions [1, 2, 3, 4, 5, 6, 7]
+quote_versions [1, 2, 3, 4]
+support_versions [1, 2, 3]
+webhook_versions [1]
+usage: auto_lab.py [-h]
+                   {up,migrate,model-up,reset,run-begin,run-end,run-status,run-revoke,status,down,model-down}
+                   ...
+auto_lab.py: error: unrecognized arguments: --env-file C:/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/lab/auto.env
+rebuild end 2026-12-17 13:47:58

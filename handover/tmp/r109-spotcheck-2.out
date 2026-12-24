@@ -1,0 +1,7 @@
+FAILED: archive: the journal row sits under the run table | ('| Lượt | Hạng mục | Kết quả | Commit | Test | Việc kế |', '|---|---|---|---|---|---|')
+FAILED: archive: the two fingerprint rows sit under the separator of the fingerprint table, newest first, above the row of 214 | ['| Lần | Commit | Interpreter | Fingerprint | Lý do |', '|---|---|---|---|---|', '| 216 | trước `aa8953a` (cây chưa commit lúc ghi fingerprint, được kiể', '| 215 | bản nháp của lối rút lại trước khi vào lab (`df7b2b9ccd17`; cá', '| 214 | trước `6dac3ab` (cây chưa commit lúc ghi fingerprint, được kiể']
+FAILED: archive: measure row under the measure table (| Migration `007_withdrawal.sql`, hai lần gh…) | |---|---|
+FAILED: archive: measure row under the measure table (| Bộ mặc định trên SQLite, cây sạch `aa8953a…) | | Migration `007_withdrawal.sql`, hai lần ghi fingerprint (`
+FAILED: archive: measure row under the measure table (| Hai phép thử mới của lối rút lại, mã cũ rồ…) | | Bộ mặc định trên SQLite, cây sạch `aa8953a` (commit của tá
+FAILED: lessons: one lesson added, numbered 157, the others unchanged | 
+RESULT: spotcheck-109: 50 ok, 6 failed

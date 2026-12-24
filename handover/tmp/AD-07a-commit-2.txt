@@ -1,0 +1,15 @@
+Add the commercial module of AGY-03 in the sandbox: statements of work with numbered revisions and a sign-off of the current revision (AD-07)
+
+A statement of work belongs to one client; staff write it and change its price or scope, which adds a revision; the
+client contact signs by naming the revision number and its digest, and only the current revision can be signed, so a
+change makes every earlier sign-off superseded. Whether a statement of work is in force is computed when it is read.
+
+- migrations/commercial/001_sow.sql: three tables with seven row policies; revisions and sign-offs take inserts only; the
+  sign-off policy itself requires a contact of the client, the current revision and its digest.
+- app/commercial.py, app/commercial_models.py: five operations, audit event for each staff write, SQLite triggers that
+  repeat the two rules that need no actor.
+- migrations/commercial_contract.py, migrations/apply.py, app/database.py, app/main.py: the module line installs through
+  the migration publisher and a partial install refuses to start.
+- tests/test_commercial.py: the acceptance signal on SQLite and the PostgreSQL lab, isolation between tenants and clients
+  at the API and in raw SQL, the audit trail, the startup check.
+- migrations/registry-runtime.lock.json: the fingerprint of this tree; the two module docs state what exists and what not.

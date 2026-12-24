@@ -1,0 +1,3 @@
+Open AD-55 with its sheet: re-run the full default suite with the PostgreSQL branch on the tree after M3
+
+The sheet of AD-55 goes into section 8 of the ledger before the run starts, so that the suite runs on a clean committed tree.

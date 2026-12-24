@@ -1,0 +1,44 @@
+=== setup (running) ===
+agent usage: r119-agent-meta.json (the real file of the reader agent, status completed)
+agent usage: r119-code-agent-meta.json and r119-records-agent-meta.json are ABSENT on purpose (the closing script names them in words)
+lock of this run: item=AD-59 started 2026-12-16T03:53:08 (release of run 118 at 03:13:16: gap 39 minutes)
+default-suite log: started only (--suite-running mode)
+placeholder lab/model/automation logs written; sqlite-1.log, ruff.log, fp checks, sheet-write, write, guard, docshape, dupecheck, dry logs come from the REAL rehearsal steps
+r119-w ready under C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r119-w
+=== part A (rehearsal: the REAL fingerprint check at the head) ===
+A start 03:55:09
+REHEARSAL: no lock taken, no model measure, no automation check
+RESULT: APPROVED
+A end 03:55:12
+=== SHEET (real amendment + commit on the clone) ===
+sheet growth in whole-run characters: field 8 +1847, field 9 +303, field 11 +352 (cap 500, note budget left 148); fields 10 and the rest stand at 0
+r119s: ledger lines 3, archive lines 0, lesson lines 0, problems 0
+written
+sheet commit ec243b0 (2026-12-16 03:55:13 +0700) written to r119-sheet-commit.txt
+ec243b0 AD-59 run 119 sheet: part two written into fields 8, 9 and 11 before the code (proration preview, trial, credits, 003_balance.sql, tests)
+SHEET end 03:55:13
+=== FP (real check APPROVABLE + real append + real targeted tests on SQLite) ===
+?? migrations/billing/003_balance.sql
+?? tests/test_billing_balance.py
+RESULT: APPROVABLE
+RESULT: APPROVED
+Record this fingerprint, the commit and the reason in the development ledger.
+RESULT: APPROVED
+sqlite targeted exit 0
+SKIPPED [1] tests\test_billing_invoicing.py:594: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+20 passed, 15 skipped in 13.93s
+pytest exit=0
+REHEARSAL END (no lab up/migrate, no lab arm; the placeholder lab log stands)
+FP end 03:55:45
+=== the lab placeholder takes the REAL numbers of the SQLite run and the sheet commit (before COMMIT reads them) ===
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+AssertionError: tree ec243b0+part2 uncommitted=11 | AD-59 part two, targeted tests on the lab branch (env sourced, AMC_TEST_PG=1), started 03:53:40 on 2026-12-16
+=== COMMIT (real ruff + real item commit + the committed-tree check) ===
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r119-w\tmp\r119_item_message.py", line 23, in <module>
+    assert CHANGED == sorted(FILES + [LOCKREC]), CHANGED  # the tree holds exactly the item files plus the lock record (new files included)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: []
+ITEM MESSAGE FAILED
+PART COMMIT FAILED

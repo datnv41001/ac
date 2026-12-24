@@ -1,0 +1,7 @@
+##### '| Lịch |': 1 hit(s)
+@15681: …| Lịch | Lời gọi vẫn trùng khít với bản sao (lần kiểm gần nhất 16/12/2026 lúc 09:05). Ứng dụng báo `enabled` 0, trạng thái `paused` ở đầu lượt 121 (lượt 121 mở lúc 09:05, 143 phút sau khi lượt 120 nhả khóa lúc 06:42:04); trước đó `enabled` 1, trạng thái `active` ở đầu lượt 119 và lượt 120, sau ba mươi hai lượt liên tiếp báo hoạt động trở lại. Một trăm hai mươi mốt lượt định kỳ có khóa tính đến lượt này; trong đó một trăm mười chín lượt có tiến triển và hai lượt có khóa mà không ra kết quả kiểm chứng (lượt 13:13 ngày 13/12/2026 và lượt 21:27 ngày 14/12/2026); hai mươi bảy lượt không có khóa; review 8 gần nhất ở đầu lượt 23:15 ngày 15/12/2026 (lần thứ 14), lần thứ 15 mở ở đầu lượt 123 (mỗi lượt thất b…
+
+##### 'Lịch: ứng dụng báo': 1 hit(s)
+@47373: …Lịch: ứng dụng báo `enabled` 0, `paused` ở đầu lượt 121, trước đó `active` ở đầu lượt 119 và lượt 120 (sau chuỗi 15 lượt 74..88 báo tạm dừng); tiếp tục kiểm bằng `automation_check.py` ở đầu lượt 122, không tự tạo lịch mới.
+| AD-59 | 3 · SAA-05, phần ngoài tín hiệu nghiệm thu: nhà cung cấp thanh toán, hóa đơn, thuế, hoàn tiền, tính tiền theo tỷ lệ, nhắc nợ, dùng thử và tín dụng, bảng điều khiển gói của người vận hành; nối cổng cấp việc vào đường điều phối thật | Mỗi phần có phép thử và trang cho đúng người nhận khi bắt đầu; mở ở lượt 15:21 ngày 13/12/2026 khi kết thúc giai đoạn bốn module, theo quy tắc ở mục 9. Mở bằng phiếu 15 trường ở mục 8 ở lượt 115 (23:15 ngày 15/12/2026), trước khi viết mã; ba phần sandb…
+

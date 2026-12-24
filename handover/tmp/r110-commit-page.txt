@@ -1,0 +1,11 @@
+AD-60 page part: the button «Rút lại» on a declared outcome of #/influence, with its journey step
+
+A staff member who recorded an outcome wrong never edits it: the card of a declared outcome now opens «Rút lại kết quả đo»
+from the keyboard, takes a reason of 1 to 240 characters and sends it with the version the page shows
+(PUT .../outcomes/<id>/withdraw, commit aa8953a); the page reads the brief again. A withdrawn card reads «Đã rút lại» with the
+reason, the time and the author and offers no button; a reconciled card offers no withdraw part; the note under the form of
+declaration says that a wrong outcome is withdrawn and declared again. The measurement journey of
+tests/browser_influence_execution.py withdraws the second outcome from the keyboard, meets the refusal of a second page that
+still held version 1, declares the outcome again and lets the client read the withdrawn card without any button; it was red on
+the page of before this commit at the missing withdraw part, then green; the five journeys of the file and the brief journey
+pass again. The withdrawal route and its tests are at aa8953a; this commit touches the page script and the journey only.

@@ -1,0 +1,10 @@
+tree 0b228a1+item uncommitted=1 | AD-59 refund decision note, targeted tests on the scratch copy amc_test_r124_ctrl of the lab database (env sourced, AMC_TEST_PG=1), trigger, started 19:23:08 on 2026-12-17
+F                                                                        [100%]
+================================== FAILURES ===================================
+_________ test_the_note_of_a_refund_decision_is_kept_by_the_database __________
+tests\test_billing_payments.py:904: in test_the_note_of_a_refund_decision_is_kept_by_the_database
+    assert owner_writes(record + ", decision_note = 'Changed' WHERE id = %s", approved["id"]) == "55000"
+E   assert 1 == '55000'
+E    +  where 1 = <function test_the_note_of_a_refund_decision_is_kept_by_the_database.<locals>.owner_writes at 0x00000266AE6432E0>(("UPDATE public.billing_refunds SET status = 'recorded', version = version + 1, record_reference = 'raw', recorded_at = now()" + ", decision_note = 'Changed' WHERE id = %s"), 'fe4cf57a-36f1-4943-85e7-034dcd522a74')
+1 failed in 2.50s
+pytest exit=1

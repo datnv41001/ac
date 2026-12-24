@@ -1,0 +1,1 @@
+Add a negative test for matrix row 7 on the registry-bound path

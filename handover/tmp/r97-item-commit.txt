@@ -1,0 +1,4 @@
+AD-60 part five: the outcomes of a handed-over brief (influence v6)
+
+Outcomes about one prospect or one draft of a brief: where and when a post was published (the address is text and is never loaded), the declared figures (reach, views, interactions, reposts), the source of the figures and its date. An outcome is declared until the digest of a receipt is recorded; then it is reconciled and takes no change. Totals are computed when they are read, reconciled apart from declared, and stored nowhere. The contact of the client reads. The database keeps the rules (1 table, RLS, 3 policies, 3 trigger functions, 9 SQLite guards). 5 routes (list, summary, read, add, receipt), 4 test functions, the gate at version 6, the pinned subject ids of the new route.
+

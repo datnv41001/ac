@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r109.py", line 97, in <module>
+    assert PREV_LINES == 509, PREV_LINES  # the reader of this run notes that the ledger says 509 where its own file has 510 lines: 509 is the measurement of run 108
+           ^^^^^^^^^^^^^^^^^
+AssertionError: 431

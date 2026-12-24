@@ -1,0 +1,18 @@
+...F.                                                                    [100%]
+================================== FAILURES ===================================
+___ test_owner_pays_fails_runs_dunning_and_refunds_through_the_page[sqlite] ___
+tests\browser_billing.py:1141: in test_owner_pays_fails_runs_dunning_and_refunds_through_the_page
+    expect(desk.locator(".billing-refunds-list")).to_contain_text("đã ghi · mã tham chiếu refund-" + run_payment["id"][:8])
+E   AssertionError: Locator expected to contain text 'đã ghi · mã tham chiếu refund-d37e21b5'
+E   Actual value: Các yêu cầu hoàn tiền (1)Hoàn tiền 1.990,00 cho lần thanh toán của hóa đơn số 1 · Khách hủy phần việc của kỳ này · đã ghi · ghi chú của quyết định: Đúng quy trình hoàn của sandbox · mã tham chiếu refund-d37e21b5 · xét lúc 08/01/2026 09:00 UTC bởi 171fb28f · ghi lúc 08/01/2026 09:00 UTC 
+E   Call log:
+E     - Expect "to_contain_text" locator("#billing-desk").locator(".billing-refunds-list") with timeout 5000ms
+E     - waiting for locator("#billing-desk").locator(".billing-refunds-list")
+E       14 × locator resolved to <section class="billing-refunds-list">…</section>
+E          - unexpected value "Các yêu cầu hoàn tiền (1)Hoàn tiền 1.990,00 cho lần thanh toán của hóa đơn số 1 · Khách hủy phần việc của kỳ này · đã ghi · ghi chú của quyết định: Đúng quy trình hoàn của sandbox · mã tham chiếu refund-d37e21b5 · xét lúc 08/01/2026 09:00 UTC bởi 171fb28f · ghi lúc 08/01/2026 09:00 UTC"
+E   
+E   Aria snapshot:
+E   - heading "Các yêu cầu hoàn tiền (1)" [level=4]
+E   - list:
+E     - listitem: "Hoàn tiền 1.990,00 cho lần thanh toán của hóa đơn số 1 · Khách hủy phần việc của kỳ này · đã ghi · ghi chú của quyết định: Đúng quy trình hoàn của sandbox · mã tham chiếu refund-d37e21b5 · xét lúc 08/01/2026 09:00 UTC bởi 171fb28f · ghi lúc 08/01/2026 09:00 UTC"
+1 failed, 4 passed in 78.74s (0:01:18)

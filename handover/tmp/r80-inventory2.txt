@@ -1,0 +1,29 @@
+routes naming quote/proposal/invoice/order under app/:
+count: 0 files
+tables naming quote/proposal/invoice/order/contract under migrations/:
+migrations/021_identity_quotas.sql:3:CREATE TABLE amc_acl.quota_policy (
+--- app/business_intake.py outline:
+151 app/business_int
+"""Plan-approved synthetic buyer intake. The issued schema travels with the page and CRM receipt."""
+from decimal import Decimal
+import re
+import unicodedata
+from typing import Annotated, Literal
+
+15:class IntakeField(Input):
+45:def submitted_fields(intent, *, strict=False):
+60:def issue(plan, projection, selection, source):
+102:def funnel(plan, state):
+133:def validate_answers(contract, expected, answers, consent):
+--- business_workspace outline (routes):
+26:router = APIRouter(prefix=BASE, tags=["business workspace"])
+211:@router.get(BRAND)
+227:@router.post("/business-profile", status_code=201)
+232:@router.get("/business-profile/revisions/{revision}")
+233:@router.get(BRAND + "/overrides/revisions/{revision}")
+242:@router.post(BRAND + "/overrides", status_code=201)
+247:@router.get(BRAND + "/brief-options")
+252:@router.post(BRAND + "/briefs", status_code=201)
+257:@router.get(BRAND + "/briefs/{brief_id}")
+265:@router.get(BRAND + "/commands/{key}")
+266:@router.get("/business-profile/commands/{key}")

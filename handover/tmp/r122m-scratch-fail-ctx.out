@@ -1,0 +1,61 @@
+===== diff of tests/test_billing.py on the clone
+ tests/test_billing.py | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+diff --git a/tests/test_billing.py b/tests/test_billing.py
+index 2b25522..2eb0fda 100644
+--- a/tests/test_billing.py
++++ b/tests/test_billing.py
+@@ -448,6 +448,6 @@ def test_startup_refuses_a_partial_billing_line():
+             assert owner.scalar(text("SELECT current_database()")).startswith("amc_test")
+             assert billing_installed(owner)
+-            for statement in ("DROP TABLE amc_acl.billing_versions", "UPDATE amc_acl.billing_versions SET version = 4 WHERE version = 1",
+-                              "DELETE FROM amc_acl.billing_versions WHERE version = 2", "INSERT INTO amc_acl.billing_versions VALUES (5)"):
++            for statement in ("DROP TABLE amc_acl.billing_versions", "UPDATE amc_acl.billing_versions SET version = 5 WHERE version = 1",
++                              "DELETE FROM amc_acl.billing_versions WHERE version = 2", "INSERT INTO amc_acl.billing_versions VALUES (6)"):
+                 owner.rollback()
+                 owner.begin()
+===== raw_sqlstate / raw_error / bind_of helpers in test_billing_payments.py
+59:def bind_of():
+68:def staff(api, base, owner, label, role):
+75:def key(label):
+84:def drafts(api, base, actor):
+91:def issued_invoice(api, base, owner):
+112:def raw_sqlstate(bind, who, tenant, statement, names):
+127:def raw_error(bind, who, tenant, statement, names):
+===== design: who writes past_due / unpaid
+13:FIELD 8 (append): « Bổ sung ở lượt 122 ({TIME} ngày 16/12/2026), trước khi viết mã, cho phần ba. Cổng thanh toán: một giao diện `Gateway` trong `app/billing_payments.py` và đúng một cổng giả định `AssumedGateway` chạy t
+15:FIELD 9 (append, at most 330 characters so that the progress note of the records fits the cap of 500 of review 12): « Bổ sung ở lượt 122: `004_payments.sql` tạo `billing_payments`, `billing_refunds`, `billing_dunning_attempts`, `billing_dunning_po
+21:- Subscription: `active`, `canceled`, `ended` (001) plus `past_due`, `unpaid` (004). Moves kept by `subscription_step()`:
+22:  `active` -> `active` (same plan, or the waiting plan takes over), `canceled`, `past_due`;
+23:  `past_due` -> `active`, `unpaid`, `canceled`; `unpaid` -> `active`, `canceled`; `canceled` -> `ended` (as today).
+24:  Every other move is refused (42501); an ended subscription stays ended (55000). On a move to `past_due`, `active` or
+25:  `unpaid` the plan in force and the waiting plan do not change (NEW.plan_code = OLD.plan_code AND NEW.pending_plan IS NOT
+28:  `past_due` = active with a debt: periods, draft invoices and grants continue. `unpaid` = frozen: no grant (403), no new
+91:   subscriptions_status CHECK (status IN ('active','canceled','ended','past_due','unpaid'));` and owner policies for the
+107:  (1) `past_due` -> `unpaid` when an OPEN invoice of the tenant carries attempts and none of them is `scheduled`;
+108:  (2) `past_due` or `unpaid` -> `active` when NO open invoice of the tenant carries an attempt.
+122:  subscription `active` -> `past_due` (version + 1). RETURN true.
+146:  'failed'; counts + 1. After the loop `billing_reconcile` (the exhausted schedule makes the subscription 'unpaid').
+170:- `app/billing.py`: `window()` returns None for `ended` and `unpaid` at its very top (before the in-force check, so
+171:  `entitlement()` reads `none` for an unpaid subscription even inside its last period), and derives new periods for
+172:  `active` and `past_due`;
+173:  `settle()` returns None for `unpaid` before closing anything (nothing moves while unpaid); `grant_work` refuses with
+174:  403 «Th thuê bao chưa thanh toán nên không cấp việc» when the status is `unpaid` (after the replay check, before
+175:  `held is None`); `change_plan` refuses `past_due` / `unpaid` with 409 «Th thuê bao đang nợ hoặc chưa thanh toán nên không
+176:  đổi gói» (before the existing checks); `cancel` accepts `active`, `past_due` and `unpaid` (the audit detail `ends_at` is
+229:5. a failed payment makes the subscription `past_due` at once, work is still granted, three attempts at +3, +7, +14 days
+231:6. the run does nothing before the first due time; `failed` at +3 and +7 keeps `past_due`; `failed` at +14 makes the
+232:   subscription `unpaid`: grant 403, no new period after the period ends, `change_plan` 409, one audit event per run
+236:8. an `unpaid` subscription pays again through `POST /invoices/{id}/payments` (-> `active`) and can be cancelled.
+249:    55000 'invoice_uncovered'; a direct UPDATE of an active subscription to `unpaid` -> 42501; `amc_acl.invoice_void` on
+267:- Việc quyết: «Thiết kế của phần ba AD-59, chốt khi phiếu được bổ sung trước mã ở `{SHEET}` và mã phần ba vào ở `{ITEM}`: một lần thanh toán giả định được ghi `pending` rồi quyết định trong cùng m�
+269:- Phương án đã loại: «để luật vô hiệu ở đường như phần hai; `past_due` chỉ khi hết lịch (cách đọc thứ hai của trường 6 và của quyết định 15/12/2026); `unpaid` kết thúc thuê bao luôn; tiến trình nề
+270:- Rủi ro còn lại: «trường 6 và quyết định của lượt mở ghi «hết lịch thì `past_due` rồi `unpaid`» trong khi trường 10 ghi thất bại làm `past_due` ngay: thiết kế theo trường 10, đổi cách đọc thì phải ch
+297:- Fields 6 and the design row of the opening say «hết lịch thì `past_due` rồi `unpaid`»; field 10 says a failed payment
+298:  makes the subscription `past_due` and the end of the schedule makes it `unpaid`. This design follows field 10.
+313:- Every failed payment moves an active subscription to `past_due`, whether or not it opened a schedule.
+317:- A plan that waits takes over at the next period of a subscription `past_due` exactly as of an active one (the reading
+318:  «`past_due` is active with a debt»; the first version of the Python layer deferred the take-over, the test of the period
+321:  001 for `active` or `past_due`; the policy and the trigger of a grant refuse an `unpaid` subscription where 001 refused
+328:  schedule ran out, and after a recorded refund opened the invoice again); a subscription `past_due` runs through the end
+329:  of its period and the plan that waits takes over; (lab) the database refuses a grant to an `unpaid` subscription, its

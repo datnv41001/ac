@@ -1,0 +1,1 @@
+LINE 385: | Trên máy có đồng hồ thô (15,6 ms một bước) hai sự kiện duyệt liên tiếp có thể cùng thời điểm, và lịch sử duyệt sắp phần còn lại theo `id` ngẫu nhiên nên thứ tự có thể đảo | Người duyệt thấy trình tự sai trong lịch sử; bộ mặc định thỉnh thoảng đỏ vì phép thử thời điểm (đã gặp một lần ở lượt 01:19) | Vòng tự động (AD-54) | Mở từ lượt 01:19 ngày 12/12/2026 |

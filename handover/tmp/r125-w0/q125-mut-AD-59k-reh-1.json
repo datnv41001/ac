@@ -1,0 +1,1 @@
+{"test": "tests/test_billing_payments.py::test_two_payments_reach_the_total_and_a_third_is_refused", "fixtures": {"test_billing_payments": ["clock", "lab"]}, "plugins": ["agency_fixtures", "conftest"], "arguments": ["api"], "target": {"module": "app.billing_payments", "name": "conflict_of", "old": "if sqlstate == \"55000\":", "new": "if sqlstate == \"56000\":"}}

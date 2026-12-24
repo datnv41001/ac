@@ -1,0 +1,512 @@
+CHANGED '| Hạng mục đang làm | `AD-60` đang làm (' (1598 -> 1613 chars, 13 passages)
+   [delete] …>>><<<  (was: ' của brief đã bàn giao')
+   [insert] …7 ngày 14/12/2026; giao diện phần một (ứng viên) ở `152d649`>>>, phần hai (bản thảo) ở `1843293`<<<
+   [insert] …n cứu và danh sách chọn, migration v2) ở `7f27941` từ lượt 1>>>3:<<<
+   [replace] …| Hạng mục đang làm | `AD->>>6<<<  (was: ':52')
+   [replace] …hi viết mã ở lượt 11:12 ngày 14/12/2026): năm phần theo các >>>b<<<  (was: 'h')
+   [delete] …>>><<<  (was: 'i')
+   [replace] …S; phiếu 15 trường ở mục 8 lập trước khi viết mã ở lượt 11:1>>>2<<<  (was: '1')
+   [replace] …hi viết mã ở lượt 11:12 ngày 14/12/2026): năm phần theo các >>>b<<<  (was: 'h')
+   [delete] …>>><<<  (was: 'i')
+   [replace] …ứu và danh sách chọn; bản thảo với kiểm «giữ đúng phạm vi»; >>>hồ sơ<<<  (was: 'bản')
+   [replace] …08940d2` từ lượt 15:16 ngày 14/12/2026; mã phần ba (hồ sơ th>>>ỏa thuận<<<  (was: 'ảo')
+   [replace] … migration v3, 4 hàm phép thử, 6/6 đột biến; phép thử chèn đ>>>ố<<<  (was: 'a đế')
+   [insert] …sách chọn; bản thảo với kiểm «giữ đúng phạm vi»; hồ sơ quyền>>>,<<<
+CHANGED '| Việc kế | Theo thứ tự bảng mục 7: `AD-' (8513 -> 8540 chars, 8 passages)
+   [replace] …ục 7: `AD-07` đóng ở mức L3 trong lab ở lượt 09:45 ngày 13/1>>>2<<<  (was: '1')
+   [replace] …| Việc kế | Theo thứ tự >>>b<<<  (was: 'h')
+   [delete] …>>><<<  (was: 'i')
+   [replace] …chọn KOL/phương tiện, bản thảo với kiểm «giữ đúng phạm vi», >>>hồ sơ<<<  (was: 'bản')
+   [replace] …/phương tiện, bản thảo với kiểm «giữ đúng phạm vi», hồ sơ th>>>ỏa thuận<<<  (was: 'ảo')
+   [insert] …route ↔ vai ở lưu trữ phần B (giao diện phần một ở `152d649`>>>, phần hai ở `1843293`<<<
+   [replace] …n hiệu nghiệm thu của MKT-14 là AD-60); kết thúc giai đoạn b>>>ố<<<  (was: 'a đế')
+   [insert] … phần E; phần ngoài tín hiệu nghiệm thu của AGY-03 là AD-58)>>>,<<<
+CHANGED '| Lượt trước | Lượt định kỳ 2026-12-14, ' (627 -> 778 chars, 43 passages)
+   [replace] …| Lượt trước | Lượt định kỳ 2026-12-14, 2>>>3<<<  (was: '2')
+   [replace] …| Lượt trước | Lượt định kỳ 2>>>0<<<  (was: '8')
+   [insert] …| Lượt trước | Lượt định kỳ 2026-12-14, 2>>>3:<<<
+   [replace] …| Lượt trước | Lượt định kỳ 202>>>6<<<  (was: ':52')
+   [replace] …6: `AD-60` (IN_PROGRESS), không gọi mô hình. Giao diện phần >>>hai<<<  (was: 'một')
+   [replace] …SS), không gọi mô hình. Giao diện phần hai của hạng mục ở `1>>>843<<<  (was: '5')
+   [delete] …>>><<<  (was: 'd64')
+   [insert] …| Lượt trước | Lượt định kỳ 2026-12-14, 2>>>3<<<
+   [insert] …ng gọi mô hình. Giao diện phần hai của hạng mục ở `1843293`:>>> khối bản thảo trong<<<
+   [replace] …AD-60` (IN_PROGRESS), không gọi mô hình. Giao diện phần hai >>>của<<<  (was: 'trong')
+   [delete] …>>><<<  (was: ', khối ứng viên')
+   [delete] …>>><<<  (was: ',')
+   [replace] … mô hình. Giao diện phần hai của hạng mục ở `1843293`: khối >>>bả<<<  (was: 'sửa, chuyể')
+   [delete] …>>><<<  (was: ' danh sách, khách quyết định')
+   [replace] …mô hình. Giao diện phần hai của hạng mục ở `1843293`: khối b>>>ả<<<  (was: 'e')
+   [insert] …anel «Pha thực thi» của thẻ brief đã bàn giao (thêm bản thảo>>>, lập<<<
+   [replace] …hi» của thẻ brief đã bàn giao (thêm bản thảo, lập phiên bản >>>từ<<<  (was: 'và')
+   [insert] …hẻ brief đã bàn giao (thêm bản thảo, lập phiên bản từ digest>>> đã đọc<<<
+   [insert] …đã bàn giao (thêm bản thảo, lập phiên bản từ digest đã đọc, >>>kiểm phạm vi nêu đún<<<
+   [insert] … thảo, lập phiên bản từ digest đã đọc, kiểm phạm vi nêu đúng>>> trích dẫn và số liệu, đánh dấu đã kiểm chỉ k<<<
+   [replace] … vi nêu đúng trích dẫn và số liệu, đánh dấu đã kiểm chỉ khi >>>bản hiện <<<  (was: 'kế')
+   [insert] …ng trích dẫn và số liệu, đánh dấu đã kiểm chỉ khi bản hiện t>>>ại<<<
+   [replace] …trích dẫn và số liệu, đánh dấu đã kiểm chỉ khi bản hiện tại >>>trong phạm vi;<<<  (was: 'quả')
+   [replace] …iệu, đánh dấu đã kiểm chỉ khi bản hiện tại trong phạm vi; ng>>>ườ<<<  (was: 'oà')
+   [insert] …, đánh dấu đã kiểm chỉ khi bản hiện tại trong phạm vi; người>>> liên<<<
+   [replace] …u đã kiểm chỉ khi bản hiện tại trong phạm vi; người liên hệ >>>của k<<<  (was: 't')
+   [replace] …iểm chỉ khi bản hiện tại trong phạm vi; người liên hệ của kh>>>ách chỉ đọc<<<  (was: 'ống')
+   [insert] …m vi; người liên hệ của khách chỉ đọc). Hành trình Chromium >>>của phần hai đỏ trên trang cũ; trên trang <<<
+   [replace] …| Lượt trước | Lượt định kỳ 2026-12-1>>>4<<<  (was: '1 đạt sau 7')
+   [insert] …hromium của phần hai đỏ trên trang cũ; trên trang mới 4 lần >>>chạy, 2 <<<
+   [replace] …| Lượt trước | Lượt định kỳ 2>>>0<<<  (was: '2')
+   [replace] …| Lượt trước | Lượt định kỳ >>>2<<<  (was: '3')
+   [replace] …mới 4 lần chạy, 2 đỏ (0 lỗi của trang, 2 lỗi của phép thử), >>>rồi hai hành<<<  (was: 'đỏ')
+   [replace] …2-14, 23:10 đến 23:26: `AD-60` (IN_PROGRESS), không gọi mô h>>>ì<<<  (was: 'ê')
+   [insert] … đỏ (0 lỗi của trang, 2 lỗi của phép thử), rồi hai hành trìn>>>h của<<<
+   [replace] …lỗi của trang, 2 lỗi của phép thử), rồi hai hành trình của t>>>ệp<<<  (was: 'rang')
+   [replace] … của trang, 2 lỗi của phép thử), rồi hai hành trình của tệp >>>2 đạt<<<  (was: 'cũ')
+   [replace] …SS), không gọi mô hình. Giao diện phần hai của hạng mục ở `1>>>843<<<  (was: '5')
+   [delete] …>>><<<  (was: 'd64')
+   [insert] …| Lượt trước | Lượt định kỳ 2026-12-14, 2>>>3<<<
+   [insert] …32 thu thập, 758 đạt, 474 bỏ qua, sàn không đổi số; ruff đạt>>> trên tệp đã đổi<<<
+   [replace] … mô hình. Giao diện phần hai của hạng mục ở `1843293`: khối >>>b<<<  (was: 'h')
+   [delete] …>>><<<  (was: 'i')
+CHANGED '| Lịch | Lời gọi vẫn trùng khít với bản ' (814 -> 820 chars, 15 passages)
+   [replace] …n trùng khít với bản sao (lần kiểm gần nhất 14/12/2026 lúc 2>>>3<<<  (was: '2')
+   [replace] …ời gọi vẫn trùng khít với bản sao (lần kiểm gần nhất 14/12/2>>>0<<<  (was: '7')
+   [replace] …). Ứng dụng báo `enabled` 1, trạng thái `active` ở đầu lượt >>>100<<<  (was: '99')
+   [replace] …ịch | Lời gọi vẫn trùng khít với bản sao (lần kiểm gần nhất >>>1<<<  (was: '0')
+   [replace] …ịch | Lời gọi vẫn trùng khít với bản sao (lần kiểm gần nhất >>>1<<<  (was: '0')
+   [replace] …n trùng khít với bản sao (lần kiểm gần nhất 14/12/2026 lúc 2>>>3<<<  (was: '2')
+   [replace] …ời gọi vẫn trùng khít với bản sao (lần kiểm gần nhất 14/12/2>>>0<<<  (was: '8')
+   [replace] … gọi vẫn trùng khít với bản sao (lần kiểm gần nhất 14/12/202>>>6<<<  (was: '1')
+   [replace] …). Ứng dụng báo `enabled` 1, trạng thái `active` ở đầu lượt >>>100<<<  (was: '99')
+   [replace] … 101 mở lúc 23:10, 16 phút sau khi lượt 100 nhả khóa lúc 22:>>>53<<<  (was: '06')
+   [replace] …1 mở lúc 23:10, 16 phút sau khi lượt 100 nhả khóa lúc 22:53:>>>54<<<  (was: '12')
+   [replace] …| Lịch | Lời gọi vẫn trùng khít với >>>b<<<  (was: 'h')
+   [delete] …>>><<<  (was: 'i')
+   [insert] …, lượt thứ mười ba liên tiếp báo hoạt động trở lại. Một trăm>>> một<<<
+   [replace] …t trăm một lượt định kỳ có khóa tính đến lượt này; trong đó >>>chín<<<  (was: 'tám')
+CHANGED '| Sàn test | Mặc định (SQLite): chạy lại' (12286 -> 12701 chars, 6 passages)
+   [insert] …| Sàn test | Mặc định (SQLite): chạy lại ở lượt 2>>>3:<<<
+   [replace] …| Sàn test | Mặc định (SQLite): chạy lại ở lượt 23:2>>>6<<<  (was: ':52')
+   [replace] …ite): chạy lại ở lượt 23:26 ngày 14/12/2026 trên cây sạch `1>>>843<<<  (was: '5')
+   [delete] …>>><<<  (was: 'd64')
+   [insert] …| Sàn test | Mặc định (SQLite): chạy lại ở lượt 2>>>3<<<
+   [insert] …y lại ở lượt 23:26 ngày 14/12/2026 trên cây sạch `1843293` (>>>giao diện phần hai của AD-60: `app/static/influence-desk.js`, `app/static/influence-desk.css` và tệp hành trình `tests/browser_influence_execution.py` mà bộ mặc định không thu thập (AD-38); lượt này không đổi tệp mã Python dưới `app/` hay `migrations/`): 1232 phép thử thu thập, 758 đạt, 474 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (660,87 s). So với sàn trước đó (758 đạt, 474 bỏ qua): không đổi số. Trước đó, lượt <<<
+CHANGED '| Lượt đã lấy khóa, tính dồn | 101 | Khô' (44 -> 44 chars, 1 passages)
+   [replace] …| Lượt đã lấy khóa, tính dồn | >>>1<<<  (was: '0')
+CHANGED '| Trong đó có tiến triển | 99 | Không |' (39 -> 39 chars, 1 passages)
+   [replace] …| Trong đó có tiến triển | >>>9<<<  (was: '8')
+CHANGED '| Lượt có tiến triển từ review 8 gần nhấ' (130 -> 130 chars, 1 passages)
+   [replace] …| Lượt có tiến triển từ review 8 gần nhất | >>>2<<<  (was: '1')
+CHANGED '| Lượt có tiến triển từ lần rà 32 gần nh' (130 -> 99 chars, 13 passages)
+   [insert] …| Lượt có tiến triển từ >>>lần <<<
+   [replace] …| Lượt có tiến triển từ lần r>>>à<<<  (was: 'eview')
+   [replace] …| Lượt có tiến triển từ lần rà >>>32<<<  (was: '8')
+   [replace] …| Lượt có tiến triển từ lần rà 3>>>2<<<  (was: '1')
+   [replace] …| Lượt có tiến triển từ lần rà 32 gần nhất | 2 | >>>Chỉ s<<<  (was: 'S')
+   [replace] …| Lượt có tiến triển từ lần rà 32 gần nhất | 2 | Chỉ sau >>>mộ<<<  (was: 'review quản ')
+   [delete] …>>><<<  (was: 'rị')
+   [replace] …| Lượt có tiến triển từ lần >>>rà<<<  (was: 'thứ')
+   [replace] …| Lượt có tiến triển từ lần rà >>>3<<<  (was: '1')
+   [insert] …n từ lần rà 32 gần nhất | 2 | Chỉ sau một lần rà 32; review >>>8 khôn<<<
+   [replace] …n rà 32 gần nhất | 2 | Chỉ sau một lần rà 32; review 8 không>>> đổi số<<<  (was: 'ần')
+   [delete] …>>><<<  (was: 'hất ở đầu lượt 22:04 ng')
+   [delete] …>>><<<  (was: '14/12/2026 ')
+CHANGED '**Checkpoint cho lượt kế (ghi lúc 23:26 ' (8868 -> 9153 chars, 30 passages)
+   [insert] …**Checkpoint cho lượt kế (ghi lúc 2>>>3:<<<
+   [replace] …**Checkpoint cho lượt kế (ghi lúc 23:2>>>6<<<  (was: ':52')
+   [replace] …**Checkpoint cho lượt kế (ghi lúc >>>2<<<  (was: '1')
+   [insert] …versions=[1, 2, 3, 4, 5, 6]`; giao diện phần một ở `152d649`>>>, phần hai ở `1843293`<<<
+   [replace] …c 23:26 ngày 14/12/2026).** Việc ưu tiên: lượt 102 lấy khóa >>>b<<<  (was: 'h')
+   [delete] …>>><<<  (was: 'i')
+   [replace] …`152d649`, phần hai ở `1843293`) và dựng giao diện phần ba (>>>hồ sơ<<<  (was: 'bản')
+   [replace] …`, phần hai ở `1843293`) và dựng giao diện phần ba (hồ sơ th>>>ỏa thuận<<<  (was: 'ảo')
+   [replace] …**Checkpoint cho lượt kế (ghi lúc 23:26 ngày >>>1<<<  (was: '0')
+   [replace] …**Checkpoin>>>t<<<  (was: 'c')
+   [replace] … (quyết định của lượt 100; mẫu: `$W/tmp/r101.py` cho lượt th>>>êm<<<  (was: 'ỉ')
+   [replace] …ượt 102 lấy khóa bằng mã `AD-60` (đang IN_PROGRESS; mã phần >>>một<<<  (was: 'có')
+   [insert] … định của lượt 100; mẫu: `$W/tmp/r101.py` cho lượt thêm một >>>phần tran<<<
+   [delete] …>>><<<  (was: 'iao diện')
+   [insert] …r101.py` cho lượt thêm một phần trang của một hạng mục đã mở>>>, `$W/tmp/r100.py` cho phần đầu của trang<<<
+   [insert] … B (quyết định của lượt 100; mẫu: `$W/tmp/r101.py` cho lượt >>>thê<<<
+   [replace] …app/influence_execution.py` (bảng đủ ở lưu trữ phần B), thêm>>> hành trình vào<<<  (was: 'ở')
+   [insert] … thêm hành trình vào `tests/browser_influence_execution.py` >>>bằng hàm `tools` của tệp ấy <<<
+   [replace] …mã `AD-60` (đang IN_PROGRESS; mã phần một ở `7f27941`, phần >>>hai<<<  (was: 'một')
+   [replace] …ecution.py` bằng hàm `tools` của tệp ấy (mẫu của phần hai: `>>>reve<<<  (was: 'n')
+   [delete] …>>><<<  (was: 'med`, `open_pane')
+   [insert] …` bằng hàm `tools` của tệp ấy (mẫu của phần hai: `reveal`, `>>>history`; biến củ<<<
+   [replace] … của tệp ấy (mẫu của phần hai: `reveal`, `history`; biến của>>> `w<<<  (was: 'ud')
+   [insert] …**C>>>h<<<
+   [insert] …p ấy (mẫu của phần hai: `reveal`, `history`; biến của `with`>>> như `origin` truyền vào hàm<<<
+   [delete] …>>><<<  (was: ' vào đúng tệp ấy')
+   [insert] …truyền vào hàm), viết bước mới, chạy đỏ trên trang cũ rồi vẽ>>>; khẳng định về khối trong panel đặt sau khi panel mở và sau phép thử chờ nạp; chữ trong `<details>` đóng đọc bằng `text_content` (lỗi của lượt 101)<<<
+   [replace] …àn hình ↔ route ↔ vai ở lưu trữ phần B (quyết định của lượt >>>100<<<  (was: '99')
+   [replace] …**Checkpoint cho lượt kế (ghi lúc 23:26 ngày >>>1<<<  (was: '0')
+   [replace] …**Checkpoint cho lượt kế (ghi lúc >>>2<<<  (was: '1')
+CHANGED '| AD-60 | 3 · MKT-14, phần ngoài tín hiệ' (1928 -> 1958 chars, 10 passages)
+   [insert] …hử, 4/4 đột biến, `26253da`); giao diện phần một ở `152d649`>>>, phần hai ở `1843293`<<<
+   [insert] …ở pha thực thi; quyết định thiết kế ở lưu trữ phần B; lượt 9>>>3:<<<
+   [replace] …| AD->>>6<<<  (was: ':52')
+   [insert] …152d649`, phần hai ở `1843293` (lượt 23:26 ngày 14/12/2026: >>>khối bản thảo trong <<<
+   [delete] …>>><<<  (was: 'k')
+   [replace] …phần ngoài tín hiệu nghiệm thu: nghiên cứu và chọn KOL, medi>>>a<<<  (was: 'ố')
+   [delete] …>>><<<  (was: ' ứng viên,')
+   [replace] … thử và trang cho đúng người nhận khi bắt đầu; mở ở lượt 15:>>>2<<<  (was: '1')
+   [replace] …u nghiệm thu: nghiên cứu và chọn KOL, media list, thông cáo >>>b<<<  (was: 'h')
+   [delete] …>>><<<  (was: 'i')
+CHANGED '| 10. Acceptance criteria | Phần một: ch' (1542 -> 4463 chars, 152 passages)
+   [replace] …| 10. Acceptance criteria | >>>Phần một: chuỗi đó<<<  (was: 'Cổ')
+   [replace] …| 10. Acceptance criteria | Phần một: chuỗi đóng >>>trên SQLite và PostgreSQL lab (brief<<<  (was: 'AD-46')
+   [replace] … Phần một: chuỗi đóng trên SQLite và PostgreSQL lab (brief đ>>>ã bàn giao → <<<  (was: 'ạ')
+   [insert] …ỗi đóng trên SQLite và PostgreSQL lab (brief đã bàn giao → t>>>hêm ứng viên → danh sách chọn → khách duyệt một, từ chối một → `contacted`, `agreed`)<<<
+   [delete] …>>><<<  (was: ' 10')
+   [insert] …hách duyệt một, từ chối một → `contacted`, `agreed`); brief >>>còn nháp, sai thứ tự trả 409, không ghi gì; âm: chéo tenant, chéo khách, SQL thô, audit, <<<
+   [replace] …không ghi gì; âm: chéo tenant, chéo khách, SQL thô, audit, đ>>>ột biến từng nhánh `except`; giao diện<<<  (was: 'ủ')
+   [replace] … SQL thô, audit, đột biến từng nhánh `except`; giao diện ba >>>bề rộng, sáng và tối, bằng bàn phím. Ph<<<  (was: 'l')
+   [delete] …>>><<<  (was: 'c')
+   [replace] …một, từ chối một → `contacted`, `agreed`); brief còn nháp, s>>>ai<<<  (was: 'ạy')
+   [replace] …giao diện ba bề rộng, sáng và tối, bằng bàn phím. Phần hai đ>>>ến năm: bản thảo có số ngoài phát ngôn đã duyệt → kiểm trả `outside_scope`, không đánh dấ<<<  (was: 'ầ')
+   [replace] …ôn đã duyệt → kiểm trả `outside_scope`, không đánh dấu được >>>«đã kiểm»<<<  (was: 'lưu')
+   [insert] … → kiểm trả `outside_scope`, không đánh dấu được «đã kiểm»; >>>dòng thỏa thuận <<<
+   [replace] …ide_scope`, không đánh dấu được «đã kiểm»; dòng thỏa thuận `>>>sign<<<  (was: 'b')
+   [replace] …cope`, không đánh dấu được «đã kiểm»; dòng thỏa thuận `signe>>>d` <<<  (was: 'n')
+   [replace] …, không đánh dấu được «đã kiểm»; dòng thỏa thuận `signed` ch>>>ỉ nhận s<<<  (was: 'm')
+   [replace] …ánh dấu được «đã kiểm»; dòng thỏa thuận `signed` chỉ nhận sa>>>u lần duyệt của <<<  (was: 'r')
+   [replace] …kiểm»; dòng thỏa thuận `signed` chỉ nhận sau lần duyệt của k>>>hách; việc quá hạ<<<  (was: '.jso')
+   [replace] …huận `signed` chỉ nhận sau lần duyệt của khách; việc quá hạn>>> hiện đúng ở lần đọc;<<<  (was: '`')
+   [replace] …u lần duyệt của khách; việc quá hạn hiện đúng ở lần đọc; có >>>dige<<<  (was: 'đủ các ')
+   [replace] …| 10. Accep>>>t<<<  (was: 'ố;')
+   [replace] …rên SQLite và PostgreSQL lab (brief đã bàn giao → thêm ứng v>>>iê<<<  (was: 'áo cáo có trích dẫ')
+   [replace] …| 10. Accept>>>a<<<  (was: 'ỗ')
+   [replace] …| 10. Accep>>>t<<<  (was: 'điển ')
+   [insert] …ch; việc quá hạn hiện đúng ở lần đọc; có digest biên lai thì>>> `reco<<<
+   [insert] …c quá hạn hiện đúng ở lần đọc; có digest biên lai thì `recon>>>ciled`. C<<<
+   [insert] …hiện đúng ở lần đọc; có digest biên lai thì `reconciled`. Ch>>>ung:<<<
+   [replace] …đúng ở lần đọc; có digest biên lai thì `reconciled`. Chung: >>>ruff<<<  (was: 'và so với baseline tất')
+   [replace] … lần đọc; có digest biên lai thì `reconciled`. Chung: ruff đ>>>ạt,<<<  (was: 'ịnh;')
+   [delete] …>>><<<  (was: 'k')
+   [replace] …`reconciled`. Chung: ruff đạt, bộ mặc định không dưới sàn; h>>>ành trình đầy đủ ở lưu trữ phần B. Đó<<<  (was: 'ô')
+   [replace] …L lab (brief đã bàn giao → thêm ứng viên → danh sách chọn → >>>kh<<<  (was: 'gọ')
+   [replace] …hông dưới sàn; hành trình đầy đủ ở lưu trữ phần B. Đóng khi >>>đủ, <<<  (was: 'vượ')
+   [insert] …ao → thêm ứng viên → danh sách chọn → khách duyệt một, từ ch>>>ối<<<
+   [insert] …i sàn; hành trình đầy đủ ở lưu trữ phần B. Đóng khi đủ, tối >>>đa L3 tro<<<
+   [delete] …>>><<<  (was: 'ân')
+   [replace] …e criteria | Phần một: chuỗi đóng trên SQLite và PostgreSQL >>>lab<<<  (was: 'sách')
+   [insert] …ở lưu trữ phần B. Đóng khi đủ, tối đa L3 trong lab. Tiến độ >>>lượt 13:42 ngày 14/12/2026 (`7f27941`): phần một đạt trọn trên SQLite và PostgreSQL lab (chuỗi đóng, brief còn nháp trả 409, sai thứ tự kết quả trả 409, chéo tenant và chéo khách trả 404 gửi hai lần, SQL thô gồm bước không ai được làm trả 42501, audit nhân viên một và khách không, chèn đối thủ và 5/5 đột biến bị bắt, chuỗi trống 422, cổng mức 2). Chưa làm: giao diện phần một, các phần hai đến năm, tài liệu module và đóng L3. Tiến độ lượt 15:16 ngày 14/12/2026 (`08940d2`): phần hai đạt trọn trên SQLite và PostgreSQL lab (thư trích phát ngôn đã duyệt kèm một số liệu ngoài claim → kiểm trả `outside_scope` nêu đúng số liệu; trích sai một chữ → nêu đúng đoạn trích; đánh dấu «đã kiểm» bị từ chối; bản kế tiếp bỏ số liệu → `within_scope` của đúng digest → đánh dấu được nhận; digest của bản cũ trả 409; chéo tenant và chéo khách trả 404 gửi hai lần; SQL thô; audit nhân viên một; chèn đối thủ và 4/6 đột biến bị bắt; cổng mức 3). Chưa làm: giao diện phần một và hai, các phần ba đến năm, tài liệu module và đóng L3. Tiến độ lượt 16:14 ngày 14/12/2026 (`2d4fb97`): phần ba đạt trọn trên SQLite và PostgreSQL lab (ghi dòng thỏa thuận có mức phí; `signed` khi chưa có lần duyệt trả 409, không ghi gì; khách duyệt theo số bản và digest; `sent_outside`, rồi `signed` được nhận; bản mới làm lần duyệt cũ hết đếm; dòng đã `signed` cố định; chéo tenant và chéo khách trả 404 hai lần; SQL thô có đối chứng dương; audit nhân viên một, khách không; chèn đối thủ 6 kịch bản và 6/6 đột biến bị bắt, gồm hai nhánh còn nợ của phần hai; cổng mức 4). Chưa làm: giao diện phần một đến ba, các phần bốn và năm, tài liệu module và đóng L3. Tiến độ lượt 17:17 ngày 14/12/2026 (`ecc2f15`): phần bốn đạt trọn trên SQLite và PostgreSQL lab (ba việc có hạn kèm múi giờ và người phụ trách, hoàn thành hai việc, việc quá hạn hiện đúng <<<
+   [insert] …ười phụ trách, hoàn thành hai việc, việc quá hạn hiện đúng ở>>> lần đọc; khách sửa nhận 404; chéo tenant và chéo khách trả 404 hai lần; SQL thô có đối chứng dương; audit nhân viên một, khách không; 5/5 đột biến bị bắt; cổng mức 5). Lab bắt một lỗi sản phẩm: hỏi vai trò của người phụ trách khác trong phiên của người viết trả rỗng với editor, sửa bằng `amc_acl.influence_staff`. Chưa làm: giao diện phần một đến bốn, phần năm, tài liệu module và đóng L3. Tiến độ lượt 18:37 ngày 14/12/2026 (`26253da`): phần năm đạt trọn trên SQLite và PostgreSQL lab (hai kết quả có nguồn và ngày, bản tóm tắt tính lúc đọc đúng tổng, tách số đã đối soát khỏi số mới khai; thiếu nguồn hoặc ngày trả 422; có digest biên lai thì `reconciled`, đã đối soát thì không đổi; khách chỉ đọc; chéo tenant và chéo khách trả 404 hai lần; SQL thô có đối chứng dương; audit nhân viên một, khách không; 4/4 đột biến bị bắt; cổng mức 6). Chưa làm: giao diện phần một đến năm, tài liệu module và đóng L3. Tiến độ<<<
+   [replace] … phần B. Đóng khi đủ, tối đa L3 trong lab. Tiến độ lượt 13:4>>>2<<<  (was: '0')
+   [insert] … phần B. Đóng khi đủ, tối đa L3 trong lab. Tiến độ lượt 13:4>>>2 ngày 14/12/202<<<
+   [insert] …i liệu module và đóng L3. Tiến độ lượt 22:52 ngày 14/12/2026>>> (`152d649`)<<<
+   [insert] … và đóng L3. Tiến độ lượt 22:52 ngày 14/12/2026 (`152d649`):>>> giao diện phần một (ứng viên của brief đã bàn giao) có hành trình Chromium<<<
+   [insert] …| 10. Acceptance criteria | Phần một>>>:<<<
+   [replace] …ai lần, SQL thô gồm bước không ai được làm trả 42501, audit >>>nhân viê<<<  (was: 'bố')
+   [replace] …| 10. Acceptance criteria | P>>>h<<<  (was: 'i')
+   [replace] …brief đã bàn giao) có hành trình Chromium đạt: nhân viên thê>>>m, sửa,<<<  (was: 'u')
+   [replace] …àn giao) có hành trình Chromium đạt: nhân viên thêm, sửa, ch>>>uyển<<<  (was: 'í')
+   [replace] …Lite và PostgreSQL lab (brief đã bàn giao → thêm ứng viên → >>>da<<<  (was: '(`be')
+   [insert] …e và PostgreSQL lab (brief đã bàn giao → thêm ứng viên → dan>>>h sá<<<
+   [delete] …>>><<<  (was: 'mark.json` đủ số')
+   [replace] … trình Chromium đạt: nhân viên thêm, sửa, chuyển danh sách; >>>người liên hệ<<<  (was: 'báo')
+   [insert] …«đã kiểm»; dòng thỏa thuận `signed` chỉ nhận sau lần duyệt c>>>ủa kh<<<
+   [delete] …>>><<<  (was: 'o có trí')
+   [replace] …n viên thêm, sửa, chuyển danh sách; người liên hệ của khách >>>quyế<<<  (was: 'dẫn lỗi điển hình và so với baseline tấ')
+   [insert] …m, sửa, chuyển danh sách; người liên hệ của khách quyết định>>> theo phiên bản và digest<<<
+   [replace] …n viên thêm, sửa, chuyển danh sách; người liên hệ của khách >>>quyết<<<  (was: 'bộ mặc')
+   [delete] …>>><<<  (was: 'sàn mới 628 đạt; không vượt ngân sách). Chưa đạt hai tiêu chí: cổng AD-46 theo c')
+   [delete] …>>><<<  (was: 'đầu vào ở ')
+   [replace] …cope` của đúng digest → đánh dấu được nhận; digest của bản c>>>ũ<<<  (was: 'ả ba vai»: strategy có hai phiên bản ở 2/3 brief, do mô hình không tất định, khô')
+   [replace] … ghi gì; khách duyệt theo số bản và digest; `sent_outside`, >>>rồi<<<  (was: 'ở')
+   [replace] … phiên bản và digest; quyết định trên bản cũ bị từ chối rồi >>>trang đọ<<<  (was: 'bướ')
+   [insert] … và digest; quyết định trên bản cũ bị từ chối rồi trang đọc >>>lại; từ chối có lý do và không còn tí<<<
+   [delete] …>>><<<  (was: 'ập,')
+   [replace] …Acceptance criteria | Phần một: chuỗi đóng trên SQLite và Po>>>s<<<  (was: 'AD-49). S')
+   [replace] …nh không dưới sàn; hành trình đầy đủ ở lưu trữ phần B. Đóng >>>khi<<<  (was: 'AD-48')
+   [replace] …i trang đọc lại; từ chối có lý do và không còn tính sau khi >>>sửa;<<<  (was: '(lượt')
+   [replace] …cted`, `agreed`); brief còn nháp, sai thứ tự trả 409, không >>>ghi<<<  (was: '21:45):')
+   [replace] …L lab (brief đã bàn giao → thêm ứng viên → danh sách chọn → >>>k<<<  (was: 'đã bi')
+   [replace] …SQL lab (chuỗi đóng, brief còn nháp trả 409, sai thứ tự kết >>>quả<<<  (was: 'vì')
+   [replace] …| 10. Acceptance criteria | Phần một: chuỗi đó>>>ng<<<  (was: 'sa')
+   [insert] … và tối, bằng bàn phím. Phần hai đến năm: bản thảo có số ngo>>>ài<<<
+   [replace] …mium đạt: nhân viên thêm, sửa, chuyển danh sách; người liên >>>hệ<<<  (was: 'câu')
+   [replace] …ó lý do và không còn tính sau khi sửa; ghi kết quả ngoài hệ >>>thố<<<  (was: 'cổ')
+   [replace] …và không còn tính sau khi sửa; ghi kết quả ngoài hệ thống ch>>>ỉ trên ứng viên<<<  (was: 'ưa')
+   [replace] … sau khi sửa; ghi kết quả ngoài hệ thống chỉ trên ứng viên đ>>>ược chấp <<<  (was: 'ạ')
+   [insert] … `outside_scope`, không đánh dấu được «đã kiểm»; dòng thỏa t>>>huận<<<
+   [replace] … kết quả ngoài hệ thống chỉ trên ứng viên được chấp thuận ở >>>nội du<<<  (was: 'trạ')
+   [delete] …>>><<<  (was: 't')
+   [delete] …>>><<<  (was: 'á')
+   [replace] …ief đã bàn giao → thêm ứng viên → danh sách chọn → khách duy>>>ệ<<<  (was: ' mặc đị')
+   [delete] …>>><<<  (was: 'h (đầu ra đổi')
+   [replace] …và digest; quyết định trên bản cũ bị từ chối rồi trang đọc l>>>ại;<<<  (was: 'heo')
+   [replace] …hống chỉ trên ứng viên được chấp thuận ở nội dung hiện tại; >>>1440 px, 820 px và 390 px, sá<<<  (was: 'trạ')
+   [insert] … 10. Acceptance criteria | Phần một: chuỗi đóng trên SQLite >>>và <<<
+   [replace] …ao → thêm ứng viên → danh sách chọn → khách duyệt một, từ ch>>>ố<<<  (was: 'há')
+   [insert] … bàn giao → thêm ứng viên → danh sách chọn → khách duyệt một>>>,<<<
+   [replace] …ến từng nhánh `except`; giao diện ba bề rộng, sáng và tối, b>>>ằng<<<  (was: 'ộ')
+   [insert] …hần một: chuỗi đóng trên SQLite và PostgreSQL lab (brief đã >>>bà<<<
+   [insert] … nhánh `except`; giao diện ba bề rộng, sáng và tối, bằng bàn>>> p<<<
+   [replace] …ánh `except`; giao diện ba bề rộng, sáng và tối, bằng bàn ph>>>í<<<  (was: 'ớ đệ')
+   [delete] …>>><<<  (was: ' của máy chủ)')
+   [replace] … và 5/5 đột biến bị bắt, chuỗi trống 422, cổng mức 2). Chưa >>>làm:<<<  (was: 'đạt,')
+   [replace] …/5 đột biến bị bắt, chuỗi trống 422, cổng mức 2). Chưa làm: >>>giao diện p<<<  (was: 'c')
+   [replace] …| 10. Acceptance criteria | Ph>>>ần<<<  (was: 'ưa đổi:')
+   [insert] …22, cổng mức 2). Chưa làm: giao diện phần một, các phần hai >>>đến năm, <<<
+   [insert] …10. Acceptance criteria | Phần một: chuỗi đóng trên SQLite v>>>à<<<
+   [replace] … 2). Chưa làm: giao diện phần một, các phần hai đến năm, tài>>> liệ<<<  (was: 'ê')
+   [replace] …| 10. Acceptance criteria | Phần >>>m<<<  (was: 'chí kể trên. Bước kế: đ')
+   [replace] …(brief đã bàn giao → thêm ứng viên → danh sách chọn → khách >>>du<<<  (was: ' ')
+   [replace] …| 10. Acc>>>e<<<  (was: 'ại cổng ở trạng thái tắt bộ nhớ đệm')
+   [replace] …m. Chưa làm: giao diện phần hai đến năm, tài liệu module và >>>đóng L3. Tiến độ lượt 23:26 ngày 14/12/2026 (`1843293`): gia<<<  (was: 'bá')
+   [replace] …t biến bị bắt, chuỗi trống 422, cổng mức 2). Chưa làm: giao >>>diện phần<<<  (was: 'cả')
+   [replace] … lượt 23:26 ngày 14/12/2026 (`1843293`): giao diện phần hai >>>(bả<<<  (was: 'trạ')
+   [delete] …>>><<<  (was: 'g')
+   [replace] …ề rộng, sáng và tối, bằng bàn phím. Phần hai đến năm: bản th>>>ảo<<<  (was: 'ái. Lượt 22:15:')
+   [replace] …«đã kiểm»; dòng thỏa thuận `signed` chỉ nhận sau lần duyệt c>>>ủa<<<  (was: 'ổng đo ở trạng thái tắt bộ nhớ đệm prompt đạt ở 3/3')
+   [replace] …12/2026 (`152d649`): giao diện phần một (ứng viên của brief >>>đã bàn giao) có hành trình Chro<<<  (was: '(')
+   [delete] …>>><<<  (was: 'ỗ')
+   [insert] …ần một (ứng viên của brief đã bàn giao) có hành trình Chromi>>>um đạt: nhân<<<
+   [delete] …>>><<<  (was: 'a')
+   [insert] …| 10. Acceptance criteria | Phần một: chuỗi đóng tr>>>ên<<<
+   [insert] …uỗi đóng trên SQLite và PostgreSQL lab (brief đã bàn giao → >>>thê<<<
+   [replace] …ện ba bề rộng, sáng và tối, bằng bàn phím. Phần hai đến năm:>>> bản <<<  (was: 'ộ')
+   [insert] …ã bàn giao) có hành trình Chromium đạt: nhân viên thêm bản t>>>hảo, lập<<<
+   [insert] … trình Chromium đạt: nhân viên thêm bản thảo, lập phiên bản >>>mới từ digest <<<
+   [replace] … đạt: nhân viên thêm bản thảo, lập phiên bản mới từ digest đ>>>ã đọc, kiểm phạm vi nê<<<  (was: 'ầ')
+   [replace] …signed` chỉ nhận sau lần duyệt của khách; việc quá hạn hiện >>>đú<<<  (was: 'vào, mô hình trả về y hệt, nhãn F theo thứ tự brief); ở trạ')
+   [insert] …d2`): phần hai đạt trọn trên SQLite và PostgreSQL lab (thư t>>>ríc<<<
+   [replace] … phiên bản mới từ digest đã đọc, kiểm phạm vi nêu đúng trích>>> dẫn và số l<<<  (was: 'á')
+   [replace] …. Chưa làm: giao diện phần một, các phần hai đến năm, tài li>>>ệu<<<  (was: ' mặc định')
+   [replace] …ộng, sáng và tối, bằng bàn phím. Phần hai đến năm: bản thảo >>>có <<<  (was: 'đạ')
+   [replace] …hành trình đầy đủ ở lưu trữ phần B. Đóng khi đủ, tối đa L3 t>>>ro<<<  (was: ' (1/3). Câu cổ')
+   [replace] … kết quả ngoài hệ thống chỉ trên ứng viên được chấp thuận ở >>>nộ<<<  (was: 'g')
+   [delete] …>>><<<  (was: 'ữ')
+   [insert] …(brief đã bàn giao → thêm ứng viên → danh sách chọn → khách >>>du<<<
+   [insert] …hạm vi nêu đúng trích dẫn và số liệu không có trong nội dung>>> khách đã d<<<
+   [replace] …ief đã bàn giao → thêm ứng viên → danh sách chọn → khách duy>>>ệt<<<  (was: 'ên')
+   [replace] …| 10. Acceptance criteria | Phần một: chuỗi >>>đ<<<  (was: 'b')
+   [replace] …ch dẫn và số liệu không có trong nội dung khách đã duyệt, đá>>>nh dấu đã kiểm<<<  (was: 'o')
+   [replace] …`, không đánh dấu được «đã kiểm»; dòng thỏa thuận `signed` c>>>hỉ<<<  (was: 'áo')
+   [insert] …hông có trong nội dung khách đã duyệt, đánh dấu đã kiểm chỉ >>>khi bả<<<
+   [delete] …>>><<<  (was: 'êu cả')
+   [replace] …goài hệ thống chỉ trên ứng viên được chấp thuận ở nội dung h>>>iện tạ<<<  (was: 'a')
+   [replace] … Acceptance criteria | Phần một: chuỗi đóng trên SQLite và P>>>o<<<  (was: 'ạ')
+   [insert] …khách đã duyệt, đánh dấu đã kiểm chỉ khi bản hiện tại trong >>>phạm vi; sửa bản <<<
+   [replace] …, `agreed`); brief còn nháp, sai thứ tự trả 409, không ghi g>>>ì<<<  (was: 'ái. Còn chờ: 10 brief đủ ba')
+   [replace] …Phần hai đến năm: bản thảo có số ngoài phát ngôn đã duyệt → >>>kiểm<<<  (was: 'chạy (AD-49)')
+   [replace] …i phát ngôn đã duyệt → kiểm trả `outside_scope`, không đánh >>>dấu<<<  (was: 'xác')
+   [replace] …n đã duyệt → kiểm trả `outside_scope`, không đánh dấu được «>>>đã kiểm<<<  (was: 'nhận')
+   [replace] …cope` của đúng digest → đánh dấu được nhận; digest của bản c>>>ũ<<<  (was: 'ủa chủ dự án về cách đọc câu cổng. Lượt 23:01: cả tám brief đo được ở trạng thái')
+   [delete] …>>><<<  (was: 'phụ thuộc chủ dự án đã xong; ')
+   [insert] …g phạm vi; sửa bản thì lần kiểm và dấu đã kiểm cũ không còn >>>tính; người liên hệ của khá<<<
+   [delete] …>>><<<  (was: 'ờ')
+   [replace] …e`, không đánh dấu được «đã kiểm»; dòng thỏa thuận `signed` >>>chỉ<<<  (was: 'AD-49 (10 brief')
+   [replace] …dấu đã kiểm cũ không còn tính; người liên hệ của khách chỉ đ>>>ọc. Chưa làm: giao diện phần<<<  (was: 'ủ')
+   [replace] … giao diện ba bề rộng, sáng và tối, bằng bàn phím. Phần hai >>>đế<<<  (was: 'lầ')
+   [replace] …cổng mức 2). Chưa làm: giao diện phần một, các phần hai đến >>>năm, tài liệu module<<<  (was: 'chạy)')
+   [delete] …>>><<<  (was: 'xác nhận cách ')
+   [replace] …| 10. Acceptance criteria | Phần một: chuỗi đ>>>ó<<<  (was: 'ọc câu cổng, nên hạ')
+   [delete] …>>><<<  (was: 'mục chuyển sang `B')
+   [replace] …n; hành trình đầy đủ ở lưu trữ phần B. Đóng khi đủ, tối đa L>>>3<<<  (was: 'OCKED-OWNER`')
+CHANGED '| 11. Test requirements | `tests/test_in' (358 -> 3117 chars, 64 passages)
+   [insert] …| 11. Test requirements | >>>`tests/test_influence_execution.py` (tên chốt ở lượt viết mã): fixtu<<<
+   [replace] …st_influence_execution.py` (tên chốt ở lượt viết mã): fixtur>>>e `api` hai nhánh (SQLite + PostgreSQL lab<<<  (was: 'uff')
+   [insert] …viết mã): fixture `api` hai nhánh (SQLite + PostgreSQL lab; >>>nhánh lab bỏ qua khi thiếu `AMC_TEST_PG`); chạy kèm `tests/test_influence.<<<
+   [insert] …a khi thiếu `AMC_TEST_PG`); chạy kèm `tests/test_influence.p>>>y`; kiểm kê mã địn<<<
+   [replace] …ST_PG`); chạy kèm `tests/test_influence.py`; kiểm kê mã định>>> danh chạy riêng; bề rộng varchar và đột biến từng nhánh `exce<<<  (was: 'é')
+   [insert] …nh chạy riêng; bề rộng varchar và đột biến từng nhánh `excep>>>t` đo trên lab. Giao diện `tests/browser_influence_execution.py` (import `client` từ `tests/browser_c3_content_gate.py`, ngoài bộ mặc định). Dữ liệu<<<
+   [insert] …rowser_c3_content_gate.py`, ngoài bộ mặc định). Dữ liệu thử >>>gồ<<<
+   [replace] …ser_c3_content_gate.py`, ngoài bộ mặc định). Dữ liệu thử gồm>>> ít nhất ba ngành. Kết quả lượt 93: `tests/test_<<<  (was: 'ớ')
+   [insert] …iệu thử gồm ít nhất ba ngành. Kết quả lượt 93: `tests/test_i>>>nfluence_execution.py` (6 hàm, 11<<<
+   [replace] …uả lượt 93: `tests/test_influence_execution.py` (6 hàm, 11 t>>>hu thập) + `test_i<<<  (was: 'rê')
+   [insert] …test_influence_execution.py` (6 hàm, 11 thu thập) + `test_in>>>fluence.py` đạt<<<
+   [insert] …on.py` (6 hàm, 11 thu thập) + `test_influence.py` đạt SQLite>>> 8/10 bỏ qua<<<
+   [insert] …`test_influence.py` đạt SQLite 8/10 bỏ qua và PostgreSQL lab>>> 18/18; 5/5 đột biến bị bắt (`r93_mutate.py`); nhánh SQLite bơm lỗi ở 4/5 nhánh (nhánh quyết định chỉ đo trên lab); kiểm kê 1 đạt, không route nào phải ghim; 27 cột varchar đạt<<<
+   [insert] … không route nào phải ghim; 27 cột varchar đạt; bộ mặc định >>>1200 thu thập <<<
+   [replace] …o phải ghim; 27 cột varchar đạt; bộ mặc định 1200 thu thập (>>>742<<<  (was: 'có')
+   [replace] …i ghim; 27 cột varchar đạt; bộ mặc định 1200 thu thập (742 đ>>>ạt, 458 bỏ qua, +5/+6); ruff đạt; f<<<  (was: 'ổ')
+   [delete] …>>><<<  (was: ' mã cô')
+   [insert] …h 1200 thu thập (742 đạt, 458 bỏ qua, +5/+6); ruff đạt; fing>>>erprint<<<
+   [insert] …hu thập (742 đạt, 458 bỏ qua, +5/+6); ruff đạt; fingerprint >>>`a6e3d0530902`. Kết quả lượt 94: `tests/test_influen<<<
+   [replace] …rprint `a6e3d0530902`. Kết quả lượt 94: `tests/test_influenc>>>e_execution.py` (10 hàm, 19 thu thập) + `test_influence.py`<<<  (was: 'ụ')
+   [replace] …_execution.py` (10 hàm, 19 thu thập) + `test_influence.py` đ>>>ạt SQLite 12/14 bỏ qua<<<  (was: 'o')
+   [replace] …tên chốt ở lượt viết mã): fixture `api` hai nhánh (SQLite + >>>Pos<<<  (was: 'fix')
+   [replace] …chốt ở lượt viết mã): fixture `api` hai nhánh (SQLite + Post>>>g<<<  (was: 'u')
+   [replace] …ion.py` (tên chốt ở lượt viết mã): fixture `api` hai nhánh (>>>SQL<<<  (was: ').')
+   [replace] …lượt viết mã): fixture `api` hai nhánh (SQLite + PostgreSQL >>>lab<<<  (was: 'Phép')
+   [insert] …est_influence.py` đạt SQLite 12/14 bỏ qua và PostgreSQL lab >>>26/26; 4/6 độ<<<
+   [delete] …>>><<<  (was: 'hử')
+   [replace] …y`; kiểm kê mã định danh chạy riêng; bề rộng varchar và đột >>>biế<<<  (was: 'thuầ')
+   [replace] …ạt SQLite 8/10 bỏ qua và PostgreSQL lab 18/18; 5/5 đột biến >>>bị<<<  (was: 'cho')
+   [insert] …SQLite 8/10 bỏ qua và PostgreSQL lab 18/18; 5/5 đột biến bị >>>bắt (<<<
+   [delete] …>>><<<  (was: 'se')
+   [replace] … +5/+6); ruff đạt; fingerprint `a6e3d0530902`. Kết quả lượt >>>94<<<  (was: 'ver')
+   [replace] …0 bỏ qua và PostgreSQL lab 18/18; 5/5 đột biến bị bắt (`r93_>>>mu<<<  (was: 's')
+   [insert] …| 11. Test requirements | `tests/test_influence_execution>>>.py<<<
+   [insert] …n.py` (import `client` từ `tests/browser_c3_content_gate.py`>>>,<<<
+   [replace] …PostgreSQL lab 26/26; 4/6 đột biến bị bắt (`r94_mutate.py`, >>>6 nhánh<<<  (was: 'và')
+   [replace] …L lab 26/26; 4/6 đột biến bị bắt (`r94_mutate.py`, 6 nhánh `>>>except`; h<<<  (was: 'g')
+   [insert] …; 4/6 đột biến bị bắt (`r94_mutate.py`, 6 nhánh `except`; ha>>>i nhánh `except In<<<
+   [replace] …t (`r94_mutate.py`, 6 nhánh `except`; hai nhánh `except Inte>>>grit<<<  (was: 'wa')
+   [replace] …94_mutate.py`, 6 nhánh `except`; hai nhánh `except Integrity>>>Err<<<  (was: '_payl')
+   [replace] …| 11. Test >>>r<<<  (was: 'ad')
+   [insert] …y`, 6 nhánh `except`; hai nhánh `except IntegrityError` của >>>sửa bản và kiểm do nhánh <<<
+   [replace] …| 11. Test requirements | `tests/test_influence_>>>ex<<<  (was: 's')
+   [replace] …| 11. T>>>e<<<  (was: 'ri')
+   [insert] …`except IntegrityError` của sửa bản và kiểm do nhánh `except>>> DBAPIError` kề cạnh giữ, cùng mã 409, khác câu chữ; còn nợ a<<<
+   [replace] …BAPIError` kề cạnh giữ, cùng mã 409, khác câu chữ; còn nợ as>>>sert câu chữ); kiể<<<  (was: '/')
+   [replace] …giữ, cùng mã 409, khác câu chữ; còn nợ assert câu chữ); kiểm>>> kê 1 đạt; 21 cột varchar đạt (`r94_wi<<<  (was: 'o')
+   [replace] …assert câu chữ); kiểm kê 1 đạt; 21 cột varchar đạt (`r94_wid>>>ths<<<  (was: 'el_replay')
+   [replace] …e + PostgreSQL lab; nhánh lab bỏ qua khi thiếu `AMC_TEST_PG`>>>);<<<  (was: ' thuộc')
+   [insert] … kê 1 đạt; 21 cột varchar đạt (`r94_widths.py`); bộ mặc định>>> 1208 thu thập (746 đạt, 462 bỏ qua, +4/+4); ruff đạt; fingerprint `549535bc7415`<<<
+   [replace] …, 462 bỏ qua, +4/+4); ruff đạt; fingerprint `549535bc7415`. >>>Lượt 95: thêm 4 hàm p<<<  (was: 'P')
+   [insert] …ạt; fingerprint `549535bc7415`. Lượt 95: thêm 4 hàm phép thử>>> (27 thu thập): SQLite 16/18 bỏ qua, lab 34/34; đột biến 6/6 (4 nhánh `except` phần ba, 2 nhánh `IntegrityError` phần hai nay assert câu chữ); kiểm kê 1 đạt (ghim `prospect_id`); 23 cột varchar đạt; bộ mặc định 1216 thu thập (750 đạt, 466 bỏ qua, +4/+4); fingerprint `84cea00c2f91`. Lượt 96: thêm 4 hàm phép thử (35 thu thập): SQLite 21/22 bỏ qua, lab 42/42; 1 trong 2 lần chạy lab đỏ (một lỗi sản phẩm do lab bắt và một lỗi câu lệnh SQL thô của phép thử); đột biến 5/5 (một đột biến bị bắt ở phép thử quá hạn khi chạy lại); kiểm kê 1 đạt (ghim `assignee_id` của hai route ghi); 10 cột varchar đạt; bộ mặc định 1224 thu thập (754 đạt, 470 bỏ qua, +4/+4); fingerprint `5d17b08a3020`. Lượt 97: thêm 4 hàm phép thử (43 thu thập): SQLite 25/26 bỏ qua (ba tệp, gồm kiểm kê), lab 50/50; 1 trong 2 lần chạy lab đỏ vì phép thử (kỳ vọng 23514 ở nơi chính sách dòng trả 42501 trước); đột biến 4/4; kiểm kê 1 đạt (ghim `prospect_id`, `draft_id` của route mới); 13 cột varchar đạt; bộ mặc định 1232 thu thập (758 đạt, 474 bỏ qua, +4/+4); fingerprint `f10c9a788240`. Lượt 100: `tests/browser_influence_execution.py` (ngoài bộ mặc định) 1 đạt ở lần chạy cuối, đỏ trên trang cũ; `tests/browser_influence.py` chạy lại 1 đạt; bộ mặc định trên cây `152d649`: 1232 thu thập (758 đạt, 474 bỏ qua), sàn không đổi số; ruff đạt; không có fingerprint mới (tệp dưới `app/static`). Lượt 101: `tests/browser_influence_execution.py` (ngoài bộ mặc định) hai hành trình, 2 đạt ở lần chạy lấy ảnh,<<<
+   [insert] … định) hai hành trình, 2 đạt ở lần chạy lấy ảnh, hành trình >>>bản thảo đỏ trên trang cũ; <<<
+   [insert] …| 11. Test requirements | `>>>tests/<<<
+   [replace] …| 11. Test requirements | `tests/test_>>>influ<<<  (was: 'strategy_b')
+   [replace] …| 11. T>>>e<<<  (was: 'hmark')
+   [insert] …y cuối, đỏ trên trang cũ; `tests/browser_influence.py` chạy >>>lại 1 <<<
+   [replace] …; kiểm kê 1 đạt, không route nào phải ghim; 27 cột varchar đ>>>ạt; bộ mặ<<<  (was: 'í')
+   [delete] …>>><<<  (was: 'h')
+   [replace] …C_TEST_PG`); chạy kèm `tests/test_influence.py`; kiểm kê mã >>>đị<<<  (was: 'da')
+   [replace] …ũ; `tests/browser_influence.py` chạy lại 1 đạt; bộ mặc định >>>trên cây `1843293`: 1232 thu thập (758 đạt, 474 bỏ qua), sàn không đổi số; ruff đạt trên tệp đã đổi; không có fingerprint mới (tệp dư<<<  (was: 'v')
+   [replace] …không đổi số; ruff đạt; không có fingerprint mới (tệp dưới `>>>app/static<<<  (was: 'AMC_BENCHMARK_CACHE=off')
+   [replace] …`tests/test_influence_execution.py` (tên chốt ở lượt viết mã>>>)<<<  (was: ': `1 passed in 221')
+   [delete] …>>><<<  (was: '72s (0:03:41)`')
+CHANGED '| 14. Required evidence | `$W/evidence/A' (1117 -> 2437 chars, 42 passages)
+   [replace] …| 14. Required evidence | `$W/evidence/AD->>>60<<<  (was: '35')
+   [delete] …>>><<<  (was: '` (`run-*.json`, `summary-*.json`, `benchmark.json`); `$W/logs/AD-35-*`. Thêm: `')
+   [replace] …| 14. Required evidence | `$W/evidence/AD->>>60<<<  (was: '35-red.log`, `AD-35-green.log`, `AD-35-ruff.log`, `AD-35-smoke-1-tooling-error.l')
+   [delete] …>>><<<  (was: 'te-1.log`, `AD-35-gate-2.log`, `AD-35-gate-3.log`, `AD-35-frozen.log`, `AD-35-de')
+   [insert] …vidence/AD-60/`; `$W/logs/AD-60a-*` (không kể tệp chứa token>>>); `$W/tmp/r92_inventory.py`, `$W/tmp/r92.py`, `$W/tmp/r92_check.py`, `$W/tmp/r92_seed.py`, `$W/tmp/r92_spotcheck.py`; số đo, đột biến và ảnh<<<
+   [replace] …eed.py`, `$W/tmp/r92_spotcheck.py`; số đo, đột biến và ảnh c>>>hụp các<<<  (was: 'ủa')
+   [replace] …/tmp/r92_spotcheck.py`; số đo, đột biến và ảnh chụp các lượt>>> sau ghi thêm ở cuối trường này<<<  (was: ')')
+   [replace] …n và ảnh chụp các lượt sau ghi thêm ở cuối trường này. Thêm >>>lượt 93: `$W/logs/AD-60b-red.log`, `AD-60b-sqlite-5.log`, `AD-60b-lab-4.log`, `AD-60b-mutate.log`, `AD-60b-widths.log`, `AD-60b-inventory.log`, `AD-60b-lab-reinstall.log`, `AD-60b-fingerprint-append.log`, `AD-60b-fingerprint-append-2.log`, `AD-60b-default.log`, `AD-60b-crosscheck.log`; công cụ `$W/tmp/r93_widths.py`, `r93_mutate.py`, `r93_reinstall.py`, `r93_crosscheck.py`, `r93.py`. Thêm<<<  (was: 'ở')
+   [replace] …r93_reinstall.py`, `r93_crosscheck.py`, `r93.py`. Thêm lượt >>>94<<<  (was: '22')
+   [replace] …_reinstall.py`, `r93_crosscheck.py`, `r93.py`. Thêm lượt 94:>>> `$W/logs/AD-60c-red.log`, `AD-60c-sqlite-3.log`, `AD-60c-lab-final.log`, `AD-60c-mutate.log`, `AD-60c-widths.log`, `AD-60c-inventory.log`, `AD-60c-lab-versions.log`, `AD-60c-fingerprint-append.log`, `AD-60c-default.log`; công cụ `$W/tmp/r94_widths.py`, `r94_mutate.py`, `r94.py`. Thêm lượt 9<<<  (was: '1')
+   [insert] …tmp/r94_widths.py`, `r94_mutate.py`, `r94.py`. Thêm lượt 95:>>> `$W/logs/AD-60d-red.log`, `AD-60d-sqlite-4.log`, `AD-60d-lab-final.log`, `AD-60d-mutate.log`, `AD-60d-widths.log`, `AD-60d-inventory.log`, `AD-60d-lab-versions.log`, `AD-60d-fp-append.out`, `AD-60d-default.log`; công cụ `$W/tmp/r95_widths.py`, `r95_mutate.py`, `r95.py`. Thêm lượt 96: `$W/logs/AD-60e-red.log`, `AD-60e-sqlite-6.log`, `AD-60e-lab-2.log`, `AD-60e-lab-final.log`, `AD-60e-mutations.log`, `AD-60e-mutations-b.log`, `AD-60e-widths-2.log`, `AD-60e-inventory.log`, `AD-60e-lab-versions-2.log`, `AD-60e-fp-append-2.out`, `AD-60e-default.log`; công cụ `$W/tmp/r96_widths.py`, `r96_mutate.py`, `r96_mutate_b.py`, `r96_reinstall.py`, `r96.py`. Thêm lượt 97: `$W/logs/AD-60f-red.log`, `AD-60f-sqlite-4.log`, `AD-60f-lab-2.log`, `AD-60f-lab-final.log`, `AD-60f-mutations.log`, `AD-60f-widths.log`, `AD-60f-inventory.log`, `AD-60f-lab-versions.log`, `AD-60f-fp-append.out`, `AD-60f-default.log`; công cụ `$W/tmp/r97_widths.py`, `r97_mutate.py`, `r97.py`. Thêm lượt 100: `$W/logs/AD-60i-journey-red.log`, `AD-60i-journey-1.log` đến `AD-60i-journey-9.log`, `AD-60i-journey-old.log`, `AD-60i-default.log`; ảnh và số đo ở<<<
+   [replace] …| 14. Required evidence | `$W/evidence/AD->>>60<<<  (was: '35')
+   [insert] …| 14. Required evidence | `$W/evidence/AD-60/`; `$W/log>>>s<<<
+   [insert] …, `AD-60i-default.log`; ảnh và số đo ở `$W/evidence/AD-60/sc>>>reens-100/`; bảng r<<<
+   [replace] …g`; ảnh và số đo ở `$W/evidence/AD-60/screens-100/`; bảng ro>>>ute đọc bằng `$W<<<  (was: 'ld')
+   [replace] …idence | `$W/evidence/AD-60/`; `$W/logs/AD-60a-*` (không kể >>>t<<<  (was: 'co')
+   [replace] …| 14. Required evidence | `$W>>>/<<<  (was: 'a')
+   [replace] …/evidence/AD-60/screens-100/`; bảng route đọc bằng `$W/tmp/r>>>100_r<<<  (was: 'is')
+   [replace] …| 14. Req>>>u<<<  (was: 'n.json`, `key-order-')
+   [delete] …>>><<<  (was: 't')
+   [replace] …D-60/screens-100/`; bảng route đọc bằng `$W/tmp/r100_routes.>>>py`; cô<<<  (was: 'jso')
+   [replace] …d-2.log`, `AD-60b-default.log`, `AD-60b-crosscheck.log`; côn>>>g cụ<<<  (was: '`,')
+   [replace] …nce/AD-60/`; `$W/logs/AD-60a-*` (không kể tệp chứa token); `>>>$W/tmp/<<<  (was: 'call-28-se')
+   [replace] …$W/tmp/r97_widths.py`, `r97_mutate.py`, `r97.py`. Thêm lượt >>>100<<<  (was: 'ver-log')
+   [replace] …/AD-60a-*` (không kể tệp chứa token); `$W/tmp/r92_inventory.>>>py<<<  (was: 'txt')
+   [delete] …>>><<<  (was: 'ở ')
+   [replace] …| >>>1<<<  (was: '23:')
+   [insert] …p/r100_routes.py`; công cụ `$W/tmp/r100.py`. Thêm lượt 101: >>>`$W/logs/AD-60j-journey-red.log`, `AD-60j-journey-<<<
+   [replace] …ượt 101: `$W/logs/AD-60j-journey-red.log`, `AD-60j-journey-1>>>.log` đến `AD-60j-journey-4.log`, `AD-60j-journey-old.log`, `AD-60j-default.log`; ảnh và hai<<<  (was: '5')
+   [delete] …>>><<<  (was: '`run-v2-*.j')
+   [insert] …heck.py`, `$W/tmp/r92_seed.py`, `$W/tmp/r92_spotcheck.py`; s>>>ố đ<<<
+   [delete] …>>><<<  (was: 'n`')
+   [replace] …heck.py`; số đo, đột biến và ảnh chụp các lượt sau ghi thêm >>>ở<<<  (was: 'và 5 tệp `summary-v2-*.json` trong')
+   [replace] …| 14. Required evidence | `$W/evidence/AD->>>60<<<  (was: '35')
+   [insert] …| 14. Required evidence | `$W/evidence/AD-60/`; `$W/log>>>s<<<
+   [replace] …j-default.log`; ảnh và hai tệp số đo ở `$W/evidence/AD-60/sc>>>reens-101<<<  (was: 'old')
+   [replace] …pend-2.log`, `AD-60b-default.log`, `AD-60b-crosscheck.log`; >>>cô<<<  (was: '`be')
+   [replace] …| 14. Required evidence | `$W/evidence/AD-60/`; `$W/lo>>>g<<<  (was: 'chmark.json`')
+   [delete] …>>><<<  (was: 'ủa thư m')
+   [delete] …>>><<<  (was: 'c này gộp tám brief (bản gộp ba brief giữ ở `benchmark-gate-three-briefs.json`);')
+   [replace] …/AD-60/`; `$W/logs/AD-60a-*` (không kể tệp chứa token); `$W/>>>tmp<<<  (was: 'logs')
+   [replace] …p số đo ở `$W/evidence/AD-60/screens-101/`; công cụ `$W/tmp/>>>r101.py<<<  (was: 'AD-35c-*')
+CHANGED '| 15. Stop, rollback, handoff | Dừng khi' (843 -> 3743 chars, 81 passages)
+   [replace] …| 15. Stop, rollback, handoff | Dừng khi sắp >>>qu<<<  (was: 'vượt ngân s')
+   [delete] …>>><<<  (was: 'ch')
+   [insert] …| 15. Stop, rollback, handoff | Dừng khi sắp quá h>>>ai giờ giữ khóa: c<<<
+   [replace] …p, rollback, handoff | Dừng khi sắp quá hai giờ giữ khóa: co>>>mmit<<<  (was: 'ặc')
+   [replace] …back, handoff | Dừng khi sắp quá hai giờ giữ khóa: commit ph>>>ần xanh, ghi <<<  (was: 'é')
+   [insert] …lback, handoff | Dừng khi sắp quá hai giờ giữ khóa: commit p>>>hần<<<
+   [replace] …ng khi sắp quá hai giờ giữ khóa: commit phần xanh, ghi phần >>>dở<<<  (was: 'đo')
+   [replace] …khi sắp quá hai giờ giữ khóa: commit phần xanh, ghi phần dở >>>ở trường này, g<<<  (was: 'lỗ')
+   [insert] …giờ giữ khóa: commit phần xanh, ghi phần dở ở trường này, gi>>>ữ IN_PROGRESS<<<
+   [replace] …ường này, giữ IN_PROGRESS; hoàn nguyên bằng `git checkout`. >>>C<<<  (was: 'Nếu cổng không đạt thì AD-46 giữ `IN_PROGRESS` và ghi nguyên nhân. Xong thì chuy')
+   [insert] …IN_PROGRESS; hoàn nguyên bằng `git checkout`. Chờ chủ dự án >>>(không chặn phần sandbox): bản thảo và phép kiểm phạm vi bằng mô hình (ngân sách mô hình, XD-02); gửi thư liên hệ và thông cáo qua kênh thật; hợp đồng điện tử, chi trả, thù lao thật và chính sách giá; biểu mẫu đồng ý <<<
+   [replace] …chi trả, thù lao thật và chính sách giá; biểu mẫu đồng ý quy>>>ền hình ảnh <<<  (was: 'ế')
+   [insert] …lao thật và chính sách giá; biểu mẫu đồng ý quyền hình ảnh t>>>heo<<<
+   [replace] …thật và chính sách giá; biểu mẫu đồng ý quyền hình ảnh theo >>>thị<<<  (was: 'về')
+   [replace] … và chính sách giá; biểu mẫu đồng ý quyền hình ảnh theo thị >>>trường;<<<  (was: '10')
+   [replace] … giá; biểu mẫu đồng ý quyền hình ảnh theo thị trường; brief >>>có<<<  (was: 'bị')
+   [delete] …>>><<<  (was: 'từ chối. Câu cổn')
+   [replace] …| 15. Stop, rollback, handoff | Dừng khi s>>>ắ<<<  (was: ' ở trường 8 cầ')
+   [insert] …ểu mẫu đồng ý quyền hình ảnh theo thị trường; brief có gắn v>>>ớ<<<
+   [replace] … mẫu đồng ý quyền hình ảnh theo thị trường; brief có gắn với>>> đơn hàng, đợ<<<  (was: 'ế')
+   [replace] …| 15. Stop, rollback, handoff | Dừn>>>g<<<  (was: 'lạ')
+   [replace] …| 15. Stop, rollb>>>a<<<  (was: ' the')
+   [replace] …ng `git checkout`. Chờ chủ dự án (không chặn phần sandbox): >>>bả<<<  (was: 'kết luận của AD-48 hoặc được chủ dự án xác nhận. Bà')
+   [delete] …>>><<<  (was: 'từ AD-48 (lượt 21:45): đo cổng ở trạng thái tắt bộ nhớ đệm; ')
+   [replace] … hai giờ giữ khóa: commit phần xanh, ghi phần dở ở trường nà>>>y<<<  (was: 'i')
+   [replace] …hị trường; brief có gắn với đơn hàng, đợt giao bản giao hay >>>lệ<<<  (was: 'quyết đị')
+   [replace] …ng; brief có gắn với đơn hàng, đợt giao bản giao hay lệnh ch>>>iến dịch không; ai duyệt ở tenant không<<<  (was: 'ờ')
+   [replace] …5. Stop, rollback, handoff | Dừng khi sắp quá hai giờ giữ kh>>>ó<<<  (was: 'hủ')
+   [replace] … giao hay lệnh chiến dịch không; ai duyệt ở tenant không có >>>người<<<  (was: 'dự')
+   [replace] …ểm phạm vi bằng mô hình (ngân sách mô hình, XD-02); gửi thư >>>liê<<<  (was: 'á')
+   [replace] …ạm vi bằng mô hình (ngân sách mô hình, XD-02); gửi thư liên >>>hệ<<<  (was: 'là')
+   [replace] … chiến dịch không; ai duyệt ở tenant không có người liên hệ >>>của<<<  (was: 'AD-49')
+   [replace] …ến dịch không; ai duyệt ở tenant không có người liên hệ của >>>khách<<<  (was: 'và AD-50')
+   [replace] …ở tenant không có người liên hệ của khách. Bàn giao từ lượt >>>mở 9<<<  (was: '2')
+   [delete] …>>><<<  (was: '15:')
+   [replace] …t không có người liên hệ của khách. Bàn giao từ lượt mở 92: >>>lượt 93 lấy khóa bằng mã `AD-60` và viết mã phần một (nghiên cứu và danh sách chọn `influence_pr<<<  (was: 'đ')
+   [insert] …iết mã phần một (nghiên cứu và danh sách chọn `influence_pro>>>spects`<<<
+   [insert] …hần một (nghiên cứu và danh sách chọn `influence_prospects` >>>trê<<<
+   [delete] …>>><<<  (was: 'ăm')
+   [replace] …ệ của khách. Bàn giao từ lượt mở 92: lượt 93 lấy khóa bằng m>>>ã<<<  (was: 'óng')
+   [replace] …á hai giờ giữ khóa: commit phần xanh, ghi phần dở ở trường n>>>à<<<  (was: 'ă')
+   [insert] …|>>> <<<
+   [insert] … và danh sách chọn `influence_prospects` trên brief đã bàn g>>>iao:<<<
+   [replace] …kout`. Chờ chủ dự án (không chặn phần sandbox): bản thảo và >>>phép<<<  (was: 'ở trạng')
+   [replace] …phép kiểm phạm vi bằng mô hình (ngân sách mô hình, XD-02); g>>>ử<<<  (was: 'ái')
+   [delete] …>>><<<  (was: 'tắt bộ nhớ đệm (ngân sá')
+   [replace] …ọn `influence_prospects` trên brief đã bàn giao: phép thử ch>>>áy<<<  (was: ' 48 lượt gọi đã ghi ở')
+   [replace] …fluence_prospects` trên brief đã bàn giao: phép thử cháy trư>>>ớc, migration `002_execution.sql` với `influence_versions` mức 2, API, kiểm kê, bề rộ<<<  (was: 'ờ')
+   [delete] …>>><<<  (was: '9); ')
+   [replace] …ợt mở 92: lượt 93 lấy khóa bằng mã `AD-60` và viết mã phần m>>>ột<<<  (was: 'hờ chủ dự án: AD-49')
+   [replace] … với `influence_versions` mức 2, API, kiểm kê, bề rộng cột, >>>đột<<<  (was: 'AD-50,')
+   [replace] … `influence_versions` mức 2, API, kiểm kê, bề rộng cột, đột >>>biến)<<<  (was: 'AD-51')
+   [replace] … lao thật và chính sách giá; biểu mẫu đồng ý quyền hình ảnh >>>theo<<<  (was: 'và')
+   [replace] …| 15. Stop, rollback, handoff | Dừng khi >>>s<<<  (was: 'x')
+   [replace] …| 15. Stop, rollback, handoff | Dừng khi sắp q>>>u<<<  (was: 'c')
+   [insert] …sions` mức 2, API, kiểm kê, bề rộng cột, đột biến) theo sáu >>>quyết đị<<<
+   [replace] … 2, API, kiểm kê, bề rộng cột, đột biến) theo sáu quyết định>>> ở lưu trữ phầ<<<  (was: 'ậ')
+   [replace] … không; ai duyệt ở tenant không có người liên hệ của khách. >>>B<<<  (was: 'cách đọc câu cổng')
+   [replace] …enant không có người liên hệ của khách. Bàn giao từ lượt mở >>>9<<<  (was: '2')
+   [delete] …>>><<<  (was: '01: hạng')
+   [replace] …ệ của khách. Bàn giao từ lượt mở 92: lượt 93 lấy khóa bằng m>>>ã<<<  (was: 'ục')
+   [replace] …| 15. Sto>>>p<<<  (was: 'c')
+   [replace] …back, handoff | Dừng khi sắp quá hai giờ giữ khóa: commit ph>>>ầ<<<  (was: 'ờ chủ dự á')
+   [insert] …u quyết định ở lưu trữ phần B. Bàn giao từ lượt 93: mã phần >>>một ở `7f27941` <<<
+   [replace] …u trữ phần B. Bàn giao từ lượt 93: mã phần một ở `7f27941` (>>>`influence_versions=[1<<<  (was: 'AD-49')
+   [replace] …ừ lượt 93: mã phần một ở `7f27941` (`influence_versions=[1, >>>2]`<<<  (was: 'cách đọc câu cổng')
+   [insert] …mã phần một ở `7f27941` (`influence_versions=[1, 2]`); lượt >>>94 lấy khóa bằng mã `AD-60` viết mã phần hai (bản thảo và kiểm «giữ đúng phạm vi»: `003_drafts.sql` mức 3, phép thử cháy trước, API, SQLite/lab, đột biến), rồi các phần ba đến năm, giao diện `#/influence`, tài liệu `docs/INFLUENCE-OPERATIONS.md` và đóng `AD-60` ở mức L3 trong lab. Bàn giao từ lượt 94: mã phần hai ở `08940d2` (`influence_versions=[1, 2, 3]`); lượt 95 lấy khóa bằng mã `AD-60` viết mã phần ba (hồ sơ quyền, hợp đồng, giá và thù lao: `influence_agreements`, `004_agreements.sql` mức 4, phép thử cháy trước, API, SQLite/lab, đột biến), rồi các phần bốn và năm, giao diện `#/influence`, tài liệu `docs/INFLUENCE-OPERATIONS.md` và đóng `AD-60` ở mức L3 trong lab. Bàn giao từ lượt 95: mã phần ba ở `2d4fb97` (`influence_versions=[1, 2, 3, 4]`); lượt 96 lấy khóa bằng mã `AD-60` viết mã phần bốn (hậu cần sự kiện: `influence_event_tasks`, migration mức 5, phép thử cháy trước, API, SQLite/lab, đột biến), rồi phần năm, giao diện `#/influence`, tài liệu `docs/INFLUENCE-OPERATIONS.md` và đóng `AD-60` ở mức L3 trong lab. Bàn giao từ lượt 96: mã phần bốn ở `ecc2f15` (`influence_versions=[1, 2, 3, 4, 5]`); lượt 97 lấy khóa bằng mã `AD-60` viết mã phần năm (đo lường <<<
+   [insert] …ợt 97 lấy khóa bằng mã `AD-60` viết mã phần năm (đo lường kế>>>t quả: `influence_outcomes`, migration mức 6, phép thử cháy trước, API, SQLite/lab, đột<<<
+   [replace] …migration mức 6, phép thử cháy trước, API, SQLite/lab, đột b>>>iến), rồi giao diện `#/influence`, tài liệu `docs/INFLUENCE-OPERATIONS.md` và đóng `AD-60` ở mức L3 trong lab. Bàn giao từ lượ<<<  (was: 'ắ')
+   [replace] …NS.md` và đóng `AD-60` ở mức L3 trong lab. Bàn giao từ lượt >>>97: mã ph<<<  (was: 'đ')
+   [insert] …đóng `AD-60` ở mức L3 trong lab. Bàn giao từ lượt 97: mã phầ>>>n năm ở `26253da` (`infl<<<
+   [insert] …ng lab. Bàn giao từ lượt 97: mã phần năm ở `26253da` (`influ>>>ence_versions=[1, 2, 3, 4, 5, 6]`); lượt 98 lấy khóa bằng mã `AD-60`, mở<<<
+   [replace] …, 5, 6]`); lượt 98 lấy khóa bằng mã `AD-60`, mở bằng review >>>8 lầ<<<  (was: 'quả')
+   [insert] …`); lượt 98 lấy khóa bằng mã `AD-60`, mở bằng review 8 lần t>>>hứ 12 và lần <<<
+   [insert] …y khóa bằng mã `AD-60`, mở bằng review 8 lần thứ 12 và lần r>>>à 32 lần thứ ba (ngày đã sửa ở dòng «L<<<
+   [insert] …8 lần thứ 12 và lần rà 32 lần thứ ba (ngày đã sửa ở dòng «Lị>>>ch»),<<<
+   [replace] …thứ 12 và lần rà 32 lần thứ ba (ngày đã sửa ở dòng «Lịch»), >>>rồi trang `#/influence` của cả năm phần, tài liệu `docs/INFLUENCE-OPERATIONS.md` và đóng `AD-60` ở mức L3 trong lab. Câu hỏi thiết kế còn nợ: chưa có đường sửa một số khai đã ghi nhưng chưa đối soát. Bàn giao từ<<<  (was: '8')
+   [insert] …ửa một số khai đã ghi nhưng chưa đối soát. Bàn giao từ lượt >>>100: lượt 101 lấy khóa bằng mã `AD-60` và dựng giao diện phần hai (bản thảo) của trang `#/influence` theo bảng màn hình ↔ route ↔ vai ở lưu trữ phần B (quyết định của lượt 100), <<<
+   [insert] …route ↔ vai ở lưu trữ phần B (quyết định của lượt 100), rồi >>>giao diện phần ba đến năm, mỗi lượt một phần nếu gọn; sau đó tài liệu `docs/INFLUENCE-OPERATIONS.md` và đóng ở mức L3 trong lab. Câu hỏi thiết kế còn nợ giữ nguyên: chưa có đường sửa một số khai đã ghi nhưng chưa đối soát. Bàn giao từ lượt 101: lượt 102 lấy khóa bằng mã `<<<
+   [insert] …i soát. Bàn giao từ lượt 101: lượt 102 lấy khóa bằng mã `AD->>>60` và dựng giao diện phần ba (hồ sơ thỏa thuận) của trang `#/influence` theo bảng màn hình ↔ route ↔ vai ở lưu trữ phần B (quyết định của lượt 100), thêm hành trình vào `tests/browser_influence_execution.py` bằng hàm `tools` của tệp ấy, rồi giao diện phần bốn, năm; sau đó tài liệu `docs/INFLUENCE-OPERATIONS.md` và đóng ở mức L<<<
+   [replace] … đó tài liệu `docs/INFLUENCE-OPERATIONS.md` và đóng ở mức L3>>> trong lab. Câu hỏi thiết kế còn nợ giữ nguyên: chưa có đường sửa một số khai đã ghi nhưng chưa đối soát; ngày giờ, địa chỉ và số điện thoại trong thư vẫn bị luật kiểm đếm là số liệu (trang nêu đúng chuỗi tìm thấy)<<<  (was: '6')
+CHANGED '| Kiểm thử | Mặc định 1232 phép thử trên' (1060 -> 1060 chars, 5 passages)
+   [insert] … 758 đạt, 474 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (lượt 2>>>3:<<<
+   [replace] …8 đạt, 474 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (lượt 23:2>>>6<<<  (was: ':52')
+   [replace] … 0 xfail, 43 subtest đạt (lượt 23:26 ngày 14/12/2026, cây `1>>>843<<<  (was: '5')
+   [delete] …>>><<<  (was: 'd64')
+   [insert] …| Kiểm thử | Mặc định 12>>>3<<<
+CHANGED '| Kế tiếp | Sau M3, chốt lúc 01:00 ngày ' (10290 -> 10456 chars, 1 passages)
+   [insert] … 1 đạt, bảng màn hình ↔ route ↔ vai cho 29 route, `152d649`)>>>; Lượt 101 (23:26): giao diện phần hai của AD-60 (bản thảo: thêm, lập phiên bản theo digest, kiểm phạm vi, đánh dấu đã kiểm; hai hành trình Chromium 2 đạt, `1843293`)<<<
+===== ARCHIVE (new lines, whole)
+| 2026-12-14, 23:10 đến 23:26 | AD-60 | Giao diện phần hai của AD-60 (`1843293`): khối bản thảo trong panel «Pha thực thi» của thẻ brief đã bàn giao. Nhân viên thêm bản thảo (loại, tiêu đề, nội dung), lập phiên bản mới từ số phiên bản và digest đang thấy, kiểm phạm vi, đánh dấu đã kiểm chỉ khi bản hiện tại trong phạm vi; người liên hệ của khách chỉ đọc nguyên văn và kết quả kiểm. Hành trình Chromium của phần hai trong `tests/browser_influence_execution.py`: đỏ trên trang cũ (panel chưa có khối bản thảo); trên trang mới 4 lần chạy, 2 đỏ (0 lỗi của trang, 2 lỗi của phép thử: đọc chữ trong ô đóng bằng `inner_text`, khẳng định khối đặt trước khi mở panel), lần thứ 4 đạt với cả hai hành trình (2 đạt, 20.05 s); 7 màn × ba độ rộng × sáng tối, 42 lần đọc tương phản đạt; hành trình brief có sẵn chạy lại 1 đạt. Bộ mặc định trên cây sạch `1843293`: 1232 thu thập, 758 đạt, 474 bỏ qua, 0 lỗi, 43 subtest đạt (660,87 s), sàn không đổi số; ruff đạt trên tệp đã đổi (cả cây còn 285 cảnh báo ruff ở thư mục lượt này không chạm); không đổi tệp Python dưới `app/` hay `migrations/`, không fingerprint mới. Sổ đọc trọn bởi một tác tử chỉ đọc (496 dòng bọc). Ứng dụng báo lịch `enabled` 1, `active` ở đầu lượt, lượt thứ mười ba liên tiếp, trong khi lượt tới (16 phút sau khi lượt 100 nhả khóa). | `1843293` (trang `app/static/influence-desk.js`, `app/static/influence-desk.css`, hành trình) và commit sổ của lượt này | hai hành trình 2 đạt, 42 ảnh và hai tệp số đo ở `$W/evidence/AD-60/screens-101/`; bộ mặc định 1232 thu thập (758 đạt, 474 bỏ qua, 0 lỗi, 43 subtest) trên cây `1843293`; `$W/logs/AD-60j-*` (không kể tệp chứa token) | Lượt 102: giao diện phần ba (hồ sơ thỏa thuận) của trang `#/influence` |
+| 2026-12-14 | Khối bản thảo trong panel thực thi của trang `#/influence` (6 route phần hai: 4 ghi của nhân viên từ vai editor và hai lần đọc), đọc từ mã server của `app/influence_execution.py`: thẻ bản thảo nêu số phiên bản và digest, nguyên văn hiện tại, lịch sử phiên bản và lịch sử kiểm (mới nhất trước); dòng kiểm phạm vi lấy lần kiểm mới nhất của bản hiện tại; ngoài phạm vi thì liệt kê đúng từng trích dẫn và số liệu tìm thấy; nút «Đánh dấu đã kiểm» chỉ hiện khi bản hiện tại trong phạm vi và chưa được đánh dấu; «Lập phiên bản mới» gửi số phiên bản và digest đang thấy; hai danh sách (ứng viên, bản thảo) đọc lần lượt; mỗi phần một khối, tiêu đề panel chỉ còn «Pha thực thi» | Người dùng cần thấy vì sao một bản chưa thể đánh dấu đã kiểm và cần sửa từ đúng bản đã đọc; cơ sở dữ liệu tệp của hành trình nhận một yêu cầu mỗi lần | Đọc hai danh sách song song (nhanh hơn một chút nhưng đưa vào trang một kiểu gọi song song chưa đo trên cơ sở dữ liệu tệp); một trang riêng cho bản thảo (mất ngữ cảnh của brief) | Trang tin máy chủ: nếu luật kiểm đổi, tên «Trích dẫn» và «Số liệu» vẫn theo loại mà máy chủ trả; chuỗi ngày giờ, địa chỉ, số điện thoại hiện dưới nhãn «Số liệu» (câu hỏi thiết kế của lượt 94 còn nợ) | Vòng tự động (quyết định kỹ thuật, đảo ngược được; chủ dự án có thể bác) |
+| Bộ mặc định trên SQLite, cây sạch `1843293` (commit của ba tệp hạng mục), lượt 23:26 ngày 14/12/2026 | 1232 phép thử thu thập, 758 đạt, 474 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (660,87 s). So với sàn trước đó: không đổi số; tệp hành trình mới không thuộc bộ mặc định (AD-38) |
+| `tests/browser_influence.py` (hành trình brief có sẵn) chạy lại trên cây `1843293`, lượt 23:26 ngày 14/12/2026 | 1 đạt (15.47 s): thẻ brief đã bàn giao vẫn không đưa nút nào cho tới khi panel thực thi được mở |
+| Hai hành trình của `tests/browser_influence_execution.py` (Chromium 159.0.8154.6, ngoài bộ mặc định), cây `1843293`, lượt 23:26 ngày 14/12/2026 | 2 đạt, 0 lỗi (20.05 s theo pytest) ở lần chạy lấy ảnh; hành trình phần hai trên trang đã commit: 1 lỗi ở bước một (panel chưa có khối bản thảo); trên trang mới 4 lần chạy (1 lỗi và 1 lỗi ở hai lần đỏ, rồi 1 đạt ở lần hai và 2 đạt ở lần bốn). 7 màn (bốn của phần một, ba của phần hai: ngoài phạm vi, đã kiểm, người liên hệ đọc) × 1440 px, 820 px, 390 px × sáng và tối: 42 lần đọc tương phản, 0 lỗi, tràn ngang 0, animation đang chạy 0; 42 ảnh. Thời gian từ bấm tới thẻ đổi (ms, dữ liệu tổng hợp, phần hai): thêm bản thảo 94, kiểm phạm vi 32, lập bản từ digest đã cũ tới lúc đọc lại 110 |
+===== LESSONS
+149. Chữ nằm trong `<details>` đóng đọc bằng `text_content()`: `inner_text()` trả chuỗi rỗng vì phần tử chưa được dựng ra (lượt 101 đỏ một lần vì thế). Khẳng định về khối trong panel đặt sau khi panel mở và sau phép thử chờ nạp: đặt trước `open_panel` thì khối chưa tồn tại (lượt 101 đỏ thêm một lần ở hành trình phần một). Khi gom helper của nhiều hành trình về một hàm, biến lấy từ `with` (`origin`) phải thành tham số; chạy đỏ trước khi vẽ thì lỗi đó lộ ra ngay và lần chạy ấy không tính là bằng chứng đỏ của trang. Lượt 101.
+===== PROBLEMS: []

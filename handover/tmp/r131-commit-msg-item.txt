@@ -1,0 +1,14 @@
+AD-61 part one tests: the author clause of the two pointer triggers and the clock overwrite of the incident trigger have tests
+
+Phần một của AD-61 (T-03): một commit gồm đúng 3 tệp phép thử của phần một, không tệp nào dưới
+`app/`, `migrations/` hay `catalog/` đổi, nên fingerprint runtime giữ `8102935b98cf` số 223 (kiểm APPROVED trước ở đầu lượt
+và sau commit), KHÔNG append, KHÔNG migrate. Các tệp được chép byte cho byte từ bản sao mã ở commit `fe8e5f6a2f85` và
+đối chiếu sha256 với tệp đóng băng `r131-doc-ready.txt`.
+
+- tests/test_commercial.py (+62/-0, 7 hàm, 1 hàm mới), tests/test_influence.py (+49/-0, 5 hàm, 1 hàm mới), tests/test_support_desk.py (+69/-0, 6 hàm, 1 hàm mới).
+
+Các phép thử cháy trước đỏ trên các bản sao nháp của lab bỏ mệnh đề tác giả hoặc bỏ lần ghi đè giờ
+(`q131_mutate.py`, bản sao `amc_test_r131_*`, cơ sở dữ liệu lab không bị đột biến); phép đo đột biến và nhánh lab
+chạy trên cây sạch của commit này, theo sau trong lượt. Mục tiêu SQLite: 15 đạt, 16 bỏ qua
+(26,95 s), ruff đạt. Sàn mới sẽ được ghi bởi phần chốt của lượt vì các phép thử mới làm đổi số
+của bộ mặc định.

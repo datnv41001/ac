@@ -1,0 +1,3 @@
+run 129 spot check on Git HEAD 7dbd3be: 39 ok, 2 red
+RED   items: 62 rows, 26 DONE, none IN_PROGRESS, 3 BLOCKED-OWNER | (62, 25, 3)
+RED   item row is DONE with the closing | số đo của lượt 128 (cây mã không đổi, không chạy lại test), ba tài liệu của hạng mục ở `07d6810`, phiếu và thách thức phản biện ở lưu trữ phần E | IN_PROGRESS |

@@ -1,0 +1,2 @@
+seed 3: 1 of 70 checks RED: «Lịch»: the review clause is unchanged (16 at the head of run 131,
+RED seed 3: 1 of 70 checks went red

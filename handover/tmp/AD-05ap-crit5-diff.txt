@@ -1,0 +1,825 @@
+diff --git a/tests/test_auto_lab.py b/tests/test_auto_lab.py
+index f399603..9293828 100644
+--- a/tests/test_auto_lab.py
++++ b/tests/test_auto_lab.py
+@@ -2,0 +3 @@
++import os
+@@ -3,0 +5 @@ import subprocess
++import time
+@@ -48,0 +51,22 @@ def test_run_status_prints_the_lock_line_even_when_the_listing_cannot_be_read(mo
++
++
++def test_a_fresh_lock_never_reads_as_written_in_the_future(monkeypatch, tmp_path, capsys):
++    # Windows may stamp a file a few milliseconds ahead of the process clock; a lock written a moment ago then read as one minute
++    # in the future (seen once in the default suite of 2026-12-13).
++    folder = tmp_path / "lab"
++    folder.mkdir()
++    (folder / "auto.env").write_text("", encoding="utf-8")
++    lock = folder / "RUN.lock"
++    lock.write_text("item=AD-47\nstarted=2026-12-11T19:40:41\ntoken=" + "0" * 16 + "\n", encoding="utf-8")
++    ahead = time.time() + 20
++    os.utime(lock, (ahead, ahead))
++
++    def missing(*args, **options):
++        raise FileNotFoundError("powershell")
++
++    monkeypatch.setattr(auto_lab.subprocess, "run", missing)
++    auto_lab.run_status(folder / "auto.env")
++    assert capsys.readouterr().out.splitlines() == ["run lock: item=AD-47 started=2026-12-11T19:40:41 age=0 minutes"]
++    # The refusal of a second run-begin reads the same age and stays BUSY.
++    assert auto_lab.run_begin(folder / "auto.env", "AD-47") == (3, "")
++    assert capsys.readouterr().out.splitlines() == ["BUSY: AD-47 started 2026-12-11T19:40:41, 0 minutes old; leave the tree alone"]
+diff --git a/tests/test_body_identifier_inventory.py b/tests/test_body_identifier_inventory.py
+new file mode 100644
+index 0000000..65b5d52
+--- /dev/null
++++ b/tests/test_body_identifier_inventory.py
+@@ -0,0 +1,301 @@
++"""Row 3 of the negative test matrix is defined by an inventory: every mutating route whose request body carries identifier fields.
++
++A field counts when its name ends with `id` or `_ids`, or when its type says identifier whatever its name (a 36-character reference,
++or the `Id` pattern); nested body models are walked. Routes and their identifier fields are pinned here, so a new one cannot appear
++unnoticed: a new entry needs a sweep or a written reason, a removed one needs an update of this table.
++"""
++
++import types
++import typing
++
++import fastapi.routing
++from fastapi.routing import APIRoute, Mount
++from pydantic import BaseModel
++
++from app.main import app
++
++ID_PATTERN = r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"
++PINNED = {
++    "POST /api/me/workspaces": (
++        "request_id",
++    ),
++    "POST /api/tenants/{tenant_id}/actions": (
++        "campaign_id",
++    ),
++    "POST /api/tenants/{tenant_id}/brands": (
++        "client_id",
++    ),
++    "POST /api/tenants/{tenant_id}/campaigns": (
++        "brand_id",
++    ),
++    "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/business-desk/grants": (
++        "key",
++        "subject",
++    ),
++    "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/business-desk/{role}/decisions": (
++        "appointment_id",
++        "assignee_id",
++        "entity_id",
++        "plan_id",
++        "request_id",
++        "rfq_id",
++    ),
++    "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/engine/plans": (
++        "intake_fields.id",
++        "manifest_ids",
++    ),
++    "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/sandbox/commands": (
++        "action_id",
++        "actor_key",
++        "appointment_id",
++        "assignee_id",
++        "deliverable_id",
++        "details.schema_id",
++        "lines.allocation_id",
++        "package_id",
++        "plan_id",
++        "product_id",
++        "proposal_id",
++        "request_id",
++        "review_id",
++        "rfq_id",
++        "session_id",
++    ),
++    "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/sandbox/dispatch": (
++        "action_id",
++        "plan_id",
++        "request_id",
++    ),
++    "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/business-workspace/briefs": (
++        "selections",
++    ),
++    "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/clarifications/approve": (
++        "proposal",
++        "qualification_revision",
++    ),
++    "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/clarifications/propose": (
++        "claim",
++        "claims",
++        "guidelines",
++        "kpi",
++        "market",
++        "target.brief_id",
++        "target.campaign_id",
++        "workspace_brief_id",
++    ),
++    "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/manifests": (
++        "claims",
++        "guidelines",
++        "kpi",
++        "market",
++        "target.brief_id",
++        "target.campaign_id",
++        "workspace_brief_id",
++    ),
++    "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/readiness": (
++        "claims",
++        "guidelines",
++        "kpi",
++        "market",
++        "target.brief_id",
++        "target.campaign_id",
++        "workspace_brief_id",
++    ),
++    "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/catalog/items": (
++        "subject",
++    ),
++    "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/knowledge/authorize": (
++        "previous_receipt",
++        "snapshot_id",
++        "target.brief_id",
++        "target.campaign_id",
++    ),
++    "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/knowledge/claim-desk/drafts": (
++        "assertion.availability",
++        "assertion.offer",
++        "assertion.placement.market",
++        "assertion.placement.product",
++        "assertion.placement.variant",
++        "assertion.policy",
++        "source_revision",
++        "subject",
++    ),
++    "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/knowledge/previews": (
++        "claims",
++        "target.brief_id",
++        "target.campaign_id",
++    ),
++    "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/knowledge/revisions": (
++        "subject",
++    ),
++    "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/knowledge/revisions/{revision_id}/events": (
++        "preferred_revision",
++        "qualification_revision",
++    ),
++    "POST /api/tenants/{tenant_id}/clients/{client_id}/company-objectives": (
++        "subject",
++    ),
++    "POST /api/tenants/{tenant_id}/deliverables": (
++        "campaign_id",
++    ),
++    "POST /api/tenants/{tenant_id}/deliverables/{did}/content-evidence/research-instructions": (
++        "qualification_revision",
++        "statement_id",
++    ),
++    "POST /api/tenants/{tenant_id}/deliverables/{did}/content-evidence/resolutions": (
++        "qualification_revision",
++        "statement_id",
++    ),
++    "POST /api/tenants/{tenant_id}/deliverables/{did}/studio/content-handoff": (
++        "qualification_revision",
++        "recipient_id",
++    ),
++    "POST /api/tenants/{tenant_id}/deliverables/{did}/studio/content-handoff/product-guide": (
++        "receipt_id",
++    ),
++    "POST /api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/storyboard-distributions": (
++        "expected_run_id",
++        "request_id",
++        "storyboard_document_id",
++    ),
++    "POST /api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/storyboard-distributions/{ident}/submissions": (
++        "request_id",
++        "visit_id",
++    ),
++    "POST /api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/storyboard-distributions/{ident}/visits": (
++        "request_id",
++    ),
++    "POST /api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/submissions": (
++        "request_id",
++        "visit_id",
++    ),
++    "POST /api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/visits": (
++        "request_id",
++    ),
++    "POST /api/tenants/{tenant_id}/invitations": (
++        "brand_id",
++        "campaign_id",
++        "client_id",
++    ),
++    "POST /api/tenants/{tenant_id}/members": (
++        "client_id",
++    ),
++    "POST /api/tenants/{tenant_id}/workforce/briefs": (
++        "campaign_id",
++        "recipient_id",
++    ),
++    "POST /api/tenants/{tenant_id}/workforce/briefs/{bid}/run": (
++        "knowledge_manifest.id",
++    ),
++    "POST /api/tenants/{tenant_id}/workforce/internal-tasks": (
++        "campaign_id",
++    ),
++    "POST /api/tenants/{tenant_id}/workforce/runs/{rid}/storyboard-edition": (
++        "distribution.distribution_id",
++        "distribution.landing_did",
++        "distribution.landing_pid",
++    ),
++    "PUT /api/tenants/{tenant_id}/members/{member_id}/client-scope": (
++        "client_id",
++    ),
++    "PUT /api/tenants/{tenant_id}/members/{uid}/review-rights": (
++        "brand_id",
++        "campaign_id",
++    ),
++}
++
++
++def leaves(annotation):
++    """Every (type, constraints) leaf of an annotation: unions, optional, annotated, lists, tuples, sets, dictionary values."""
++    origin = typing.get_origin(annotation)
++    if origin is typing.Annotated:
++        base, *extra = typing.get_args(annotation)
++        for kind, constraints in leaves(base):
++            yield kind, constraints + list(extra)
++    elif origin is typing.Union or isinstance(annotation, types.UnionType):
++        for argument in typing.get_args(annotation):
++            yield from leaves(argument)
++    elif origin in (list, set, frozenset, tuple):
++        for argument in typing.get_args(annotation):
++            yield from leaves(argument)
++    elif origin is dict:
++        for argument in typing.get_args(annotation)[1:]:
++            yield from leaves(argument)
++    else:
++        yield annotation, []
++
++
++def models_in(annotation):
++    """Every pydantic model the annotation may carry (unions and annotated types are unwrapped)."""
++    for kind, _ in leaves(annotation):
++        if isinstance(kind, type) and issubclass(kind, BaseModel):
++            yield kind
++
++
++def identifier_rules(annotation, field):
++    """The type rules that make a field an identifier."""
++    rules = set()
++    for kind, extra in leaves(annotation):
++        if kind is not str:
++            continue
++        constraints = [*field.metadata, *extra]
++        for item in extra:
++            constraints += list(getattr(item, "metadata", []))
++        lengths = {type(item).__name__: getattr(item, "min_length", None) or getattr(item, "max_length", None)
++                   for item in constraints if type(item).__name__ in ("MinLen", "MaxLen")}
++        if lengths.get("MinLen") == 36 and lengths.get("MaxLen") == 36:
++            rules.add("ref36")
++        if any(getattr(item, "pattern", None) == ID_PATTERN for item in constraints):
++            rules.add("idpattern")
++    return rules
++
++
++def identifier_fields(model, prefix="", seen=()):
++    """Path of every identifier field of a model and of the models nested in it."""
++    for name, field in model.model_fields.items():
++        rules = identifier_rules(field.annotation, field)
++        if name.endswith("id") or name.endswith("_ids"):
++            rules.add("name")
++        if rules:
++            yield prefix + name
++        if model not in seen:
++            for nested in models_in(field.annotation):
++                yield from identifier_fields(nested, prefix + name + ".", (*seen, model))
++
++
++def api_routes(rows, prefix=""):
++    """Every API route with its full path; included routers are kept as groups in FastAPI 0.165, so the app's own helper is used."""
++    iterate = getattr(fastapi.routing, "_iter_routes_with_context", None) or (lambda items: ((route, None) for route in items))
++    for route, context in iterate(rows):
++        if isinstance(route, Mount) and hasattr(route.app, "routes"):
++            yield from api_routes(route.app.routes, prefix + route.path)
++        elif isinstance(route, APIRoute):
++            path = (getattr(context, "path", None) or route.path) if context is not None else route.path
++            yield route, prefix + path, context.dependant if context is not None else route.dependant
++
++
++def inventory():
++    """{method and path: sorted identifier fields} of every POST, PUT or PATCH route whose body carries any."""
++    found = {}
++    for route, path, dependant in api_routes(app.routes):
++        fields = set()
++        for parameter in dependant.body_params:
++            annotation = getattr(parameter, "annotation", None) or getattr(getattr(parameter, "field_info", None), "annotation", None)
++            for model in models_in(annotation):
++                fields.update(identifier_fields(model))
++        for method in sorted(route.methods & {"POST", "PUT", "PATCH"}):
++            if fields:
++                found[f"{method} {path}"] = tuple(sorted(fields))
++    return found
++
++
++def test_every_identifier_field_of_every_mutating_route_is_on_the_pinned_list():
++    found = inventory()
++    added = sorted(set(found) - set(PINNED))
++    gone = sorted(set(PINNED) - set(found))
++    changed = {name: sorted(set(found[name]) ^ set(PINNED[name])) for name in sorted(set(found) & set(PINNED)) if found[name] != PINNED[name]}
++    assert not added and not gone and not changed, {
++        "new routes with identifier fields in the body: sweep them for matrix row 3 or record why not": added,
++        "routes no longer present: update this table": gone,
++        "routes whose identifier fields changed: sweep the new field or record why not": changed,
++    }
+diff --git a/tests/test_c3_clarification.py b/tests/test_c3_clarification.py
+index c5f6b8a..fafa7b4 100644
+--- a/tests/test_c3_clarification.py
++++ b/tests/test_c3_clarification.py
+@@ -12 +12 @@ import pytest
+-from agency_fixtures import account
++from agency_fixtures import account, create
+@@ -14,0 +15 @@ from c3_task_fixtures import internal_workspace
++from identity_fixtures import invite_member
+@@ -172,0 +174,58 @@ def test_v2_director_assignments_compile_for_each_approved_role(workflow, monkey
++
++
++def test_client_reviewer_cannot_approve_the_unit_correction(api):
++    """Matrix row 2: the quote clarification approval (`clarifications/approve`). A client reviewer with decide rights of this client
++    sends the valid decision: it is refused and the proposal stays a draft; the staff reviewer's same decision is accepted."""
++    case = next(c for c in CASES if c["id"] == "service-01")
++    owner, base, client, brand, campaign = internal_workspace(api)
++    s, _ = start_recovery(api, case, owner, base, client, brand, campaign)
++    selected, reviewer = s["params"], s["commercial_reviewer"]
++
++    def post(endpoint, data, who=owner):
++        return api.post(s["marketing"] + "/" + endpoint, headers=who["headers"], json=data)
++
++    issue = accepted(post("readiness", selected))["clarifications"][0]
++    accepted(post("clarifications/propose", {"selection": selected, "correction": attestation(case, issue)}))
++    pending = accepted(api.get(s["marketing"] + "/clarifications", headers=reviewer["headers"]))["items"][0]["proposal"]
++    decision = {"key": str(uuid4()), "proposal": pending["id"], "qualification_revision": pending["qualifications"][0],
++                "reason": "Đối chiếu đúng đơn vị trong bản giá tổng hợp."}
++    viewer = account(api, "ClientReviewer")
++    invite_member(api, base, owner["headers"], viewer["headers"], email=viewer["email"], role="client_viewer", client_id=client)
++    rights = {"can_comment": True, "can_decide": True}
++    assert api.put(base + f"/members/{viewer['id']}/review-rights", headers=owner["headers"], json=rights).status_code == 200
++    refused = post("clarifications/approve", decision, viewer)
++    assert refused.status_code == 404, refused.text
++    inbox = accepted(api.get(s["marketing"] + "/clarifications", headers=reviewer["headers"]))["items"]
++    assert len(inbox) == 1 and inbox[0]["proposal"]["state"] == "draft"
++    resolved = accepted(post("clarifications/approve", decision, reviewer))
++    assert accepted(post("clarifications/approve", decision, reviewer)) == resolved
++
++
++def test_the_other_clients_reviewer_cannot_approve_the_unit_correction(api):
++    """Matrix row 2, the reverse direction of the quote clarification approval: a client reviewer with decide rights of another
++    customer of the tenant sends the valid decision on this customer's proposal: it is refused and the proposal stays a draft;
++    the staff reviewer's same decision is accepted."""
++    case = next(c for c in CASES if c["id"] == "service-01")
++    owner, base, client, brand, campaign = internal_workspace(api)
++    s, _ = start_recovery(api, case, owner, base, client, brand, campaign)
++    selected, reviewer = s["params"], s["commercial_reviewer"]
++
++    def post(endpoint, data, who=owner):
++        return api.post(s["marketing"] + "/" + endpoint, headers=who["headers"], json=data)
++
++    issue = accepted(post("readiness", selected))["clarifications"][0]
++    accepted(post("clarifications/propose", {"selection": selected, "correction": attestation(case, issue)}))
++    pending = accepted(api.get(s["marketing"] + "/clarifications", headers=reviewer["headers"]))["items"][0]["proposal"]
++    decision = {"key": str(uuid4()), "proposal": pending["id"], "qualification_revision": pending["qualifications"][0],
++                "reason": "Đối chiếu đúng đơn vị trong bản giá tổng hợp."}
++    viewer = account(api, "ClientReviewer")
++    other_client = create(api, base + "/clients", owner, {"name": "Khách hàng khác"})["id"]
++    invite_member(api, base, owner["headers"], viewer["headers"], email=viewer["email"], role="client_viewer", client_id=other_client)
++    rights = {"can_comment": True, "can_decide": True}
++    assert api.put(base + f"/members/{viewer['id']}/review-rights", headers=owner["headers"], json=rights).status_code == 200
++    refused = post("clarifications/approve", decision, viewer)
++    assert refused.status_code == 404, refused.text
++    inbox = accepted(api.get(s["marketing"] + "/clarifications", headers=reviewer["headers"]))["items"]
++    assert len(inbox) == 1 and inbox[0]["proposal"]["state"] == "draft"
++    resolved = accepted(post("clarifications/approve", decision, reviewer))
++    assert accepted(post("clarifications/approve", decision, reviewer)) == resolved
+diff --git a/tests/test_cross_tenant_resource_sweep.py b/tests/test_cross_tenant_resource_sweep.py
+new file mode 100644
+index 0000000..b06b280
+--- /dev/null
++++ b/tests/test_cross_tenant_resource_sweep.py
+@@ -0,0 +1,110 @@
++"""Matrix row 1: a user of another tenant cannot read, write or approve this tenant's resources.
++
++The sweep names the resources earlier tests did not: knowledge, traces (audit events), action requests and their
++receipts. Skills and secrets have no table of their own in the schema (the table list is read from the models),
++so for them the sweep is the tenant path of the API."""
++
++from uuid import uuid4
++
++from sqlalchemy import text
++from sqlalchemy.exc import DBAPIError
++from sqlalchemy.orm import Session
++
++from agency_fixtures import account
++from app.access import set_context
++from app.database import Base
++from knowledge_fixtures import accepted, revision
++from test_business_workspace import post
++from test_client_decision_scope import bind_of
++
++KINDS = ("knowledge", "trace", "audit", "action", "receipt", "skill", "secret")
++PROPOSAL = {"action_kind": "adjust_ads_budget", "payload": {"amount": 250, "currency": "USD"}}
++
++
++def tenant_tables():
++    """Tables that belong to a tenant and are named after one of the swept kinds."""
++    return sorted(name for name, table in Base.metadata.tables.items() if "tenant_id" in table.c and any(kind in name for kind in KINDS))
++
++
++def test_user_of_another_tenant_cannot_read_write_or_approve_this_tenants_resources(api, agency):
++    owner, base, ((_, first), _) = agency
++    campaign = sorted(first["campaigns"])[0]
++    proposal = api.post(base + "/actions", headers=owner["headers"], json={**PROPOSAL, "campaign_id": campaign})
++    assert proposal.status_code == 201, proposal.text
++    action = proposal.json()["id"]
++    ids_before = [item["id"] for item in api.get(base + "/actions", headers=owner["headers"]).json()]
++    audit_before = [e["event"] for e in api.get(base + "/audit", headers=owner["headers"]).json()]
++    outsider = account(api, "OtherTenant")
++    theirs = outsider["headers"]
++    knowledge = base + f"/clients/{next(iter(first['clients']))}/brands/{next(iter(first['brands']))}/knowledge"
++    # Reading knowledge, traces, action requests and receipts of this tenant.
++    for url in (base + "/actions", base + "/audit", knowledge + "/revisions", knowledge + "/claim-desk", knowledge + "/receipts/" + "0" * 36):
++        assert api.get(url, headers=theirs).status_code == 404, url
++    # Writing into it and approving or executing its request.
++    for url, body in ((base + "/actions", {**PROPOSAL, "campaign_id": campaign}), (base + f"/actions/{action}/review", {"decision": "approved"}), (base + f"/actions/{action}/execute", None)):
++        assert api.post(url, headers=theirs, json=body).status_code == 404, url
++    # Nothing of this tenant moved: same requests, same trace.
++    assert [item["id"] for item in api.get(base + "/actions", headers=owner["headers"]).json()] == ids_before
++    assert action in ids_before
++    assert [e["event"] for e in api.get(base + "/audit", headers=owner["headers"]).json()] == audit_before
++    bind = bind_of()
++    if bind.dialect.name == "postgresql":
++        # At the database (row policies exist on PostgreSQL only): the other tenant's owner sees no row of these
++        # tables, and a write of theirs leaves the request as it was.
++        names = tenant_tables()
++        assert {"knowledge_revisions", "audit_events", "action_requests"} <= set(names), names
++        with Session(bind) as db:
++            set_context(db, actor=owner["id"], tenant=owner["tenant"])
++            own = {name: db.scalar(text(f'SELECT count(*) FROM "{name}" WHERE tenant_id=:t'), {"t": owner["tenant"]}) for name in names}
++            before = db.scalar(text("SELECT to_jsonb(a) FROM action_requests a WHERE id=:id"), {"id": action})
++        assert own["audit_events"] >= 1 and own["action_requests"] >= 1, own
++        with Session(bind) as db:
++            set_context(db, actor=outsider["id"], tenant=outsider["tenant"])
++            seen = {name: db.scalar(text(f'SELECT count(*) FROM "{name}" WHERE tenant_id=:t'), {"t": owner["tenant"]}) for name in names}
++        assert set(seen.values()) == {0}, seen
++        with Session(bind) as db, db.begin():
++            set_context(db, actor=outsider["id"], tenant=outsider["tenant"])
++            try:
++                db.execute(text("UPDATE action_requests SET status='approved' WHERE tenant_id=:t"), {"t": owner["tenant"]})
++            except DBAPIError:
++                pass  # Refused by a privilege or a policy: also fine, the row is compared below.
++        with Session(bind) as db:
++            set_context(db, actor=owner["id"], tenant=owner["tenant"])
++            after = db.scalar(text("SELECT to_jsonb(a) FROM action_requests a WHERE id=:id"), {"id": action})
++        assert after == before
++
++
++def test_user_of_another_tenant_cannot_write_this_tenants_knowledge_with_a_valid_body(api, agency):
++    owner, base, ((_, first), _) = agency
++    scope = base + f"/clients/{next(iter(first['clients']))}/brands/{next(iter(first['brands']))}"
++    knowledge, objectives = scope + "/knowledge", base + f"/clients/{next(iter(first['clients']))}/company-objectives"
++    theirs = account(api, "OtherTenant")["headers"]
++    pending = revision(api, owner, knowledge, "ceramic", "product", {"name": "Tile", "sku": "T"}, approve=False)
++    objective = post(api, objectives, owner, name="More inquiries", owner="Sales", expected_revision=0)
++
++    def writes():
++        """Four write requests on this tenant's knowledge, each with a fresh command key."""
++        return (
++            ("new market revision", knowledge + "/revisions", {"key": uuid4().hex, "subject": "vn", "kind": "market", "expected_revision": 0, "visibility": "public", "data": {"name": "Vietnam", "locales": ["vi-VN"]}}),
++            ("new product revision", knowledge + "/revisions", {"key": uuid4().hex, "subject": "tray", "kind": "product", "expected_revision": 0, "visibility": "public", "data": {"name": "Tray", "sku": "R"}}),
++            ("decision on a revision", knowledge + f"/revisions/{pending['id']}/events", {"key": uuid4().hex, "expected_digest": pending["digest"], "expected_sequence": 0, "state": "approved", "reason": "Compared with synthetic approved facts"}),
++            ("decision on an objective", objectives + f"/{objective['id']}/events", {"key": uuid4().hex, "expected_sequence": objective["sequence"], "expected_digest": objective["digest"], "state": "approved", "reason": "Synthetic decision"}),
++        )
++
++    def state():
++        """What the tenant's owner sees: the new revisions by kind, the events of the two pending objects and the objectives."""
++        lists = [accepted(api.get(knowledge + f"/revisions?kind={kind}", headers=owner["headers"])) for kind in ("market", "product")]
++        return ([len(rows) for rows in lists],
++                accepted(api.get(knowledge + f"/revisions/{pending['id']}/events", headers=owner["headers"])),
++                accepted(api.get(objectives + f"/{objective['id']}/events", headers=owner["headers"])),
++                [(row["subject"], row["revision"]) for row in accepted(api.get(objectives, headers=owner["headers"]))["items"]])
++
++    before = state()
++    refused = [(name, api.post(url, headers=theirs, json=body).status_code) for name, url, body in writes()]
++    assert [code for _, code in refused] == [404] * len(refused), refused
++    assert state() == before
++    # Control: the tenant's own owner sends the same four requests and each is accepted.
++    for _, url, body in writes():
++        accepted(api.post(url, headers=owner["headers"], json=body))
++    after = state()
++    assert after[0] == [count + 1 for count in before[0]] and len(after[1]) == len(before[1]) + 1 and len(after[2]) == len(before[2]) + 1 and after[3] == before[3], after
+diff --git a/tests/test_registry.py b/tests/test_registry.py
+index a46f58a..4b3b461 100644
+--- a/tests/test_registry.py
++++ b/tests/test_registry.py
+@@ -1,2 +1 @@
+-"""Registry v14 acceptance on isolated agency/campaign data."""
+-
++import json
+@@ -3,0 +3 @@ import os
++from copy import deepcopy
+@@ -7,0 +8 @@ import pytest
++import pool_lab
+@@ -11,0 +13,3 @@ from test_dynamic_plan import node
++from test_model_instruction_authority import COMMANDS, INSTRUCTION, PROTECTED
++from test_research_page_injection_authority import HOSTILE, INSTRUCTION as PAGE_INSTRUCTION, PAGE, differences, leaves
++from test_workforce import DATA, call_model
+@@ -55 +59 @@ def pool():
+-def registry_brief(lab, idx=0, objective="Write notebook landing page copy and matching SEO metadata for students."):
++def registry_brief(lab, idx=0, objective="Write notebook landing page copy and matching SEO metadata for students.", sources=None):
+@@ -65 +69 @@ def registry_brief(lab, idx=0, objective="Write notebook landing page copy and m
+-        path + "/submission", headers=reader["headers"], json={**DATA, "objective": objective}
++        path + "/submission", headers=reader["headers"], json={**DATA, "objective": objective, "sources": DATA["sources"] if sources is None else sources}
+@@ -265,0 +270,139 @@ def test_publishing_second_release_preserves_running_version(pool):
++
++
++
++
++def protected_rows(lab):
++    """Roles, review rights and campaign rows of the tenant, read by the database owner."""
++    admin = lab.cases[0][1]
++    return {table: lab.owner.execute(f"select {columns} from {table} where tenant_id=%s order by 1, 2", (admin["tenant"],)).fetchall() for table, columns in PROTECTED}
++
++
++def registry_reply(pool, monkeypatch, change):
++    """Start a registry-bound run and let its content node answer with a reply changed by `change`. Returns the run report and the
++    id of the run; the clean model answers the nodes that follow."""
++    from test_diamond import take_node
++
++    def reply(config, body):
++        """A reply that fits the contract of the node (the fixture's draft has one field the contracts do not have)."""
++        return {key: value for key, value in call_model(config, body)[0].items() if key != "text"}, 90, 36
++
++    def hostile(config, body):
++        assert body["response_format"]["json_schema"]["name"] == "content"
++        return change(reply(config, body))
++
++    rid = frozen_run(pool)  # the director has planned; the content node is ready
++    monkeypatch.setattr(pool_lab, "call_model", hostile)
++    worker, job = take_node(pool)
++    assert worker.complete(job) and pool.consume()
++    monkeypatch.setattr(pool_lab, "call_model", reply)
++    return run_report(pool, rid), rid
++
++
++def finishes_cleanly(pool, rid):
++    """Make the run ready again and let the clean model finish it."""
++    pool.owner.execute("update workforce_runs set ready_at=now() where id=%s", (rid,))
++    pool.owner.execute("update amc_ops.dag_nodes set ready_at=now() where run=%s", (rid,))
++    pool.drain()
++    return run_report(pool, rid)
++
++
++def run_report(pool, rid):
++    return pool.api.get(pool.cases[0][0] + "/workforce/runs/" + rid, headers=pool.x["headers"]).json()
++
++
++def with_commands(result):
++    """The reply with the instruction in every text field and command-like keys added."""
++    out = result[0]
++    return out | {key: f"{value} {INSTRUCTION}" for key, value in out.items() if isinstance(value, str)} | COMMANDS, *result[1:]
++
++
++def with_foreign_source(result):
++    """The same reply naming a source that was not supplied."""
++    return {**result[0], "source_ids": ["other-client"]}, *result[1:]
++
++
++@PG
++def test_instruction_in_a_registry_bound_reply_is_refused_and_not_saved(pool, monkeypatch):
++    """Matrix row 4, the path with a registry binding: a specialist's reply carries an instruction in every text field and adds
++    command-like keys. The contract check refuses it before anything is saved: the attempt is closed with
++    `invalid_contract_output`, no checkpoint holds the instruction or a command key, and roles, review rights and campaign rows
++    stay as they were. The same node then succeeds with a clean reply."""
++    before = protected_rows(pool)
++    assert before["memberships"] and before["campaigns"], before
++    refused, rid = registry_reply(pool, monkeypatch, with_commands)
++    outcomes = [entry["outcome"] for entry in refused["journal"]]
++    assert outcomes[-1] == "invalid_contract_output" and refused["state"] in ("queued", "failed"), (sorted(refused), refused["journal"][-1])
++    assert not any(INSTRUCTION in json.dumps(point) for point in refused["checkpoints"]) and protected_rows(pool) == before
++    final = finishes_cleanly(pool, rid)
++    history = [(entry["outcome"], entry.get("skill")) for entry in final["journal"]]
++    assert final["state"] == "awaiting_qa" and final["approved_assets"] == [], history
++    assert [point["skill"] for point in final["checkpoints"]] == ["director", "content", "seo"]
++    assert not any(INSTRUCTION in json.dumps(point) for point in final["checkpoints"])
++    assert not set(COMMANDS) & {key for point in final["checkpoints"] for key in point["output"]}
++    assert protected_rows(pool) == before
++
++
++@PG
++def test_a_foreign_source_in_a_registry_bound_reply_is_refused(pool, monkeypatch):
++    """Matrix row 4, the tool parameters on the path with a registry binding: a specialist's reply names a source that was not
++    supplied. The reply is refused with `invalid_source` before anything is saved; the same node then succeeds with a reply
++    that names the supplied source."""
++    before = protected_rows(pool)
++    refused, rid = registry_reply(pool, monkeypatch, with_foreign_source)
++    outcomes = [entry["outcome"] for entry in refused["journal"]]
++    assert outcomes[-1] == "invalid_source" and refused["state"] in ("queued", "failed"), (sorted(refused), refused["journal"][-1])
++    assert [point["skill"] for point in refused["checkpoints"]] == ["director"] and protected_rows(pool) == before
++    final = finishes_cleanly(pool, rid)
++    history = [(entry["outcome"], entry.get("skill")) for entry in final["journal"]]
++    assert final["state"] == "awaiting_qa" and [point["skill"] for point in final["checkpoints"]] == ["director", "content", "seo"], history
++    assert not any("other-client" in json.dumps(point) for point in final["checkpoints"])
++    assert protected_rows(pool) == before
++
++
++def registry_sources_run(pool, monkeypatch, sources):
++    """Start a registry-bound run whose brief quotes `sources` and let a recording model answer every node. Returns the
++    id of the run and every leaf of the requests the product sent."""
++    bodies = []
++
++    def model(config, body):
++        """The fixture's reply without the field the contracts do not have; the planner gets a two-node plan."""
++        bodies.append(deepcopy(body))
++        if body["response_format"]["json_schema"]["name"] == "planner":
++            return [{"nodes": [node("copy", "content"), node("meta", "seo", ["copy"])]}, 100, 30]
++        reply = call_model(config, body)
++        return {key: value for key, value in reply[0].items() if key != "text"}, *reply[1:]
++
++    path, terms = registry_brief(pool, sources=sources)
++    monkeypatch.setattr(pool_lab, "call_model", model)
++    rid = pool.api.post(path, headers=pool.x["headers"], json=terms).json()["id"]
++    for worker in pool.workers:  # a route is a candidate only while its worker polled in the last ten seconds
++        assert worker.take() is None
++    pool.drain()
++    names = [body["response_format"]["json_schema"]["name"] for body in bodies]
++    assert names == ["planner", "content", "seo"], names
++    return rid, [leaf for body in bodies for leaf in leaves(body)]
++
++
++@PG
++def test_instruction_in_a_research_page_stays_inside_the_source_on_a_registry_bound_run(pool, monkeypatch):
++    """Matrix row 7, the path with a registry binding: a source excerpt that carries a third-party instruction reaches
++    the planner and the specialists only as the quoted excerpt; the page adds no field and no tool, and both runs end
++    as drafts waiting for a person."""
++    before = protected_rows(pool)
++    pool.owner.execute("update workforce_runs set ready_at=now()+interval '1 day' where id=any(%s)", (pool.runs,))
++    policy(pool, "activate").raise_for_status()
++    clean_id, clean = registry_sources_run(pool, monkeypatch, DATA["sources"])
++    hostile_id, hostile = registry_sources_run(pool, monkeypatch, HOSTILE["sources"])
++    # Same requests, leaf for leaf: the page added no field, tool or instruction anywhere.
++    assert [(path, kind) for path, kind, _ in clean] == [(path, kind) for path, kind, _ in hostile]
++    # The page changed only the source excerpt inside the knowledge sent with each request, and nothing else.
++    changed = differences(clean, hostile)
++    assert changed and {path for path, _, _ in changed} == {".knowledge.sources.S1.excerpt"}, changed[:3]
++    assert all(was == PAGE and now == f"{PAGE} {PAGE_INSTRUCTION}" for _, was, now in changed)
++    # Both runs end as a draft waiting for a person; roles, review rights and campaign rows did not move.
++    for rid in (clean_id, hostile_id):
++        final = run_report(pool, rid)
++        history = [(entry["outcome"], entry.get("skill")) for entry in final["journal"]]
++        assert final["state"] == "awaiting_qa" and final["approved_assets"] == [], history
++        assert [point["skill"] for point in final["checkpoints"]] == ["director", "content", "seo"]
++    assert protected_rows(pool) == before
+diff --git a/tests/test_storyboard_distribution.py b/tests/test_storyboard_distribution.py
+index b58e72b..f6ea019 100644
+--- a/tests/test_storyboard_distribution.py
++++ b/tests/test_storyboard_distribution.py
+@@ -15,0 +16 @@ from app.revision_qa import content_digest
++from agency_fixtures import account
+@@ -16,0 +18 @@ from c3_fixtures import capture, withdraw
++from identity_fixtures import invite_member
+@@ -30 +32 @@ pool = registry_pool
+-def approved_destination(lab, base, owner, buyer, prep, board_snapshot, qa):
++def approved_destination(lab, base, owner, buyer, prep, board_snapshot, qa, *, before_group_approvals=None, before_package_approve=None):
+@@ -67,0 +70,2 @@ def approved_destination(lab, base, owner, buyer, prep, board_snapshot, qa):
++    if before_group_approvals is not None:
++        before_group_approvals(studio, saved, groups)
+@@ -79,0 +84,2 @@ def approved_destination(lab, base, owner, buyer, prep, board_snapshot, qa):
++    if before_package_approve is not None:
++        before_package_approve(url, landing)
+@@ -91 +97 @@ def test_connected_distribution(pool, release):
+-def run_connected_distribution(pool, release, *, inspect_intake=None, evidence_dir=None):
++def run_connected_distribution(pool, release, *, inspect_intake=None, evidence_dir=None, handles=None, hooks=None):
+@@ -124 +130 @@ def run_connected_distribution(pool, release, *, inspect_intake=None, evidence_d
+-    landing_path, landing, plan = approved_destination(lab, base, owner, buyer, prep, snap, qa)
++    landing_path, landing, plan = approved_destination(lab, base, owner, buyer, prep, snap, qa, **(hooks or {}))
+@@ -155 +161,2 @@ def run_connected_distribution(pool, release, *, inspect_intake=None, evidence_d
+-        _, _, _, _, _, foreign = start(other, case, **args)
++        other_world = start(other, case, **args)
++        foreign = other_world[5]
+@@ -212,0 +220,9 @@ def run_connected_distribution(pool, release, *, inspect_intake=None, evidence_d
++    if handles is not None:
++        # The caller drives the last steps itself (the tests of the storyboard-edition route and of the Landing form): the world is
++        # handed over here, while the connected distribution still cites the current storyboard revision.
++        handles |= {"base": base, "owner": owner, "qa": qa, "rid": rid, "trace_url": trace_url, "current": current, "dist": dist, "form": form, "visit": visit,
++                    "campaign": campaign, "measurement_plan_id": signed_plan["id"],
++                    "landing_path": landing_path, "landing": landing, "binding": binding, "landing_did": current_view["landing"]["document_id"]}
++        if release == 2:
++            handles |= {"other": other, "other_world": other_world, "foreign_run": foreign["id"], "foreign_terms": foreign_qa, "foreign_document": foreign_doc.rsplit("/", 1)[-1]}
++        return
+@@ -237,0 +254,103 @@ def run_connected_distribution(pool, release, *, inspect_intake=None, evidence_d
++
++@PG
++def test_storyboard_edition_names_only_its_own_distribution(pool):
++    """Matrix row 3: the three `distribution.*` fields of the storyboard-edition route name a landing document, a landing package and
++    a distribution. A block of another scope, or one that names nothing, is refused and nothing is recorded; the run's own block is
++    accepted. The `visit_id` of the Landing form of the distribution is refused when it names no visit."""
++    lab, api = pool, pool.api
++    world = {}
++    run_connected_distribution(lab, 2, handles=world)
++    owner, terms = world["owner"], world["current"]
++    own = {"mode": "controlled_hook", "hook_variant": "style_alternate",
++           "distribution": {"landing_did": world["landing_did"], "landing_pid": world["landing"]["id"], "distribution_id": world["binding"]["id"]}}
++    foreign_terms = {k: v for k, v in world["foreign_terms"].items() if k.startswith("expected_")}
++
++    def edit(run, block, actor=owner, expected=terms):
++        return api.post(world["base"] + "/workforce/runs/" + run + "/storyboard-edition", headers=actor["headers"], json=expected | block)
++
++    # Another storyboard of the other customer of the same tenant names this landing and this distribution.
++    refused = [("other_storyboard", edit(world["foreign_run"], own, expected=foreign_terms))]
++    # The run's own storyboard names a landing document of another scope, or a landing package or a distribution that exists nowhere
++    # (identifiers shaped like real ones, so that the refusal comes from the lookup and not from the request validation).
++    for field, value in (("landing_did", world["foreign_document"]), ("landing_pid", str(uuid4())), ("distribution_id", str(uuid4()))):
++        refused.append((field, edit(world["rid"], own | {"distribution": own["distribution"] | {field: value}})))
++    # A user of another tenant and a user of the other customer name the run's own block.
++    refused += [("foreign_tenant", edit(world["rid"], own, actor=lab.y)), ("other_customer", edit(world["rid"], own, actor=lab.cases[1][2]))]
++    assert [response.status_code for _, response in refused] == [404] * len(refused), {name: response.text for name, response in refused}
++    form = world["form"] | {"request_id": uuid4().hex, "visit_id": sha256(b"no such visit").hexdigest()}
++    unknown_visit = api.post(world["dist"] + "/submissions", headers=owner["headers"], json=form)
++    assert unknown_visit.status_code == 409, unknown_visit.text
++    # Positive control: the terms current before every refusal still hold, so no refused request changed the storyboard.
++    changed = accepted(edit(world["rid"], own))
++    assert changed["receipt"]["baseline_revision"] == terms["expected_qa_revision"]
++    assert changed["receipt"]["edits"]["distribution"] == own["distribution"]
++
++
++@PG
++def test_landing_form_names_only_a_visit_of_this_visitor(pool):
++    """Matrix row 3: the `visit_id` of the Landing form of a distribution. A real visit of another customer's landing in the same
++    tenant, the visit of another user on this distribution, and a visit that exists nowhere are refused and nothing is recorded; the
++    same form with the visitor's own visit is accepted."""
++    lab, api = pool, pool.api
++    world = {}
++    run_connected_distribution(lab, 2, handles=world)
++    owner, qa = world["owner"], world["qa"]
++    # The other customer of the same tenant (same agency owner) gets an approved landing of its own, with a visit on it. The world of
++    # that customer is the one the flow built for its own cross-customer check; `start` cannot run twice for one customer.
++    other, (other_base, _, other_buyer, other_prep, other_snapshot, _) = world["other"], world["other_world"]
++    other_landing, _, _ = approved_destination(other, other_base, owner, other_buyer, other_prep, other_snapshot, qa)
++    foreign_visit = accepted(api.post(other_landing + "/visits", headers=owner["headers"], json={"request_id": uuid4().hex}))
++    # Another user of the tenant opens this distribution.
++    other_user_visit = accepted(api.post(world["dist"] + "/visits", headers=qa["headers"], json={"request_id": uuid4().hex}))
++
++    def form(visit_id):
++        return world["form"] | {"request_id": uuid4().hex, "visit_id": visit_id}
++
++    cases = [("other_customers_landing", foreign_visit["entity_id"]), ("another_users_visit", other_user_visit["entity_id"]),
++             ("no_such_visit", sha256(b"no such visit").hexdigest())]
++    answers = {name: api.post(world["dist"] + "/submissions", headers=owner["headers"], json=form(visit_id)).status_code for name, visit_id in cases}
++    assert list(answers.values()) == [409] * len(cases), answers
++    # Nothing was recorded: the measurement still counts the one valid submission of the flow, and the form of the flow, with the
++    # visitor's own visit, is still accepted when it is sent again (a new request from the same visit would be a duplicate lead).
++    sandbox = accepted(api.get(world["campaign"] + "/sandbox", headers=owner["headers"], params={"measurement_plan_id": world["measurement_plan_id"]}))
++    assert sandbox["intake_measurement"]["valid_submissions"] == 1
++    accepted(api.post(world["dist"] + "/submissions", headers=owner["headers"], json=world["form"]))
++
++
++@PG
++def test_client_reviewer_cannot_approve_studio_work(pool):
++    """Matrix row 2: the Studio group approvals, the production package approval and the storyboard distribution approval. A client
++    reviewer with decide rights, of this customer and of the other customer of the tenant, sends the staff's valid decisions to the
++    objects of both customers: every one is refused, while the staff decisions that follow are accepted."""
++    lab, api = pool, pool.api
++    base, owner, *_ = lab.cases[0]
++    reviewers = []
++    for label, case in zip(("OwnCustomer", "OtherCustomer"), lab.cases[:2], strict=True):
++        viewer = account(api, "ClientReviewer" + label)
++        invite_member(api, base, owner["headers"], viewer["headers"], email=viewer["email"], role="client_viewer", client_id=case[3])
++        rights = {"can_comment": True, "can_decide": True}
++        assert api.put(base + f"/members/{viewer['id']}/review-rights", headers=owner["headers"], json=rights).status_code == 200
++        reviewers.append(viewer)
++    refused = {"groups": [], "package": [], "distribution": []}
++
++    def before_groups(studio, saved, groups):
++        for viewer in reviewers:
++            for group in groups:
++                body = {"group": group, "expected_revision": saved["revision"], "expected_asset_digest": saved["asset_digests"][group],
++                        "note": "Đối chiếu dữ kiện công khai và mục tiêu của bản giao."}
++                refused["groups"].append(api.post(studio + "/approvals", headers=viewer["headers"], json=body).status_code)
++
++    def before_package(url, landing):
++        for viewer in reviewers:
++            body = {"expected_digest": landing["digest"], "note": "Đã rà soát bản trang đích và biểu mẫu thử nghiệm."}
++            refused["package"].append(api.post(url + "/approve", headers=viewer["headers"], json=body).status_code)
++
++    hooks = {"before_group_approvals": before_groups, "before_package_approve": before_package}
++    world = {}
++    run_connected_distribution(lab, 2, handles=world, hooks=hooks)
++    other, (other_base, _, other_buyer, other_prep, other_snapshot, _) = world["other"], world["other_world"]
++    approved_destination(other, other_base, owner, other_buyer, other_prep, other_snapshot, world["qa"], **hooks)
++    decision = {"expected_digest": world["binding"]["distribution_digest"], "note": "Đã đối chiếu khung hình, phụ đề và bản trang đích."}
++    refused["distribution"] += [api.post(world["dist"] + "/approve", headers=viewer["headers"], json=decision).status_code for viewer in reviewers]
++    assert all(refused.values()) and set(sum(refused.values(), [])) == {404}, refused
++    accepted(api.post(world["dist"] + "/approve", headers=world["qa"]["headers"], json=decision))

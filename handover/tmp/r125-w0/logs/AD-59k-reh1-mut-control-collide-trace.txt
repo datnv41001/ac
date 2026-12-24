@@ -1,0 +1,5 @@
+stayed green
+swapped: module app.billing_payments.write_payment
+HTTP errors raised: 2
+409: write_payment:23 <- test_two_arrivals_with_one_request_key_collide_in_the_write_of_a_payment_and_of_a_refund:1010 <- _probe:93 <- test_probe:2 <- pytest_pyfunc_call:187 <- _multicall:147
+409: write_refund:330 <- test_two_arrivals_with_one_request_key_collide_in_the_write_of_a_payment_and_of_a_refund:1028 <- _probe:93 <- test_probe:2 <- pytest_pyfunc_call:187 <- _multicall:147

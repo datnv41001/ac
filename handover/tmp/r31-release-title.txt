@@ -1,0 +1,1 @@
+Lượt 31 · AD-05: phép thử cho dòng 3 của ma trận — manifest của tenant khác nằm trong thân yêu cầu không tạo được kế hoạch engine của tenant này (API 404 ở cả hai chiều; đối chứng 201) — đạt trên SQLite và PostgreSQL lab, đỏ ở đột biến; sự cố in nhầm giá trị mật lab ra đầu ra công cụ đã được xoay vòng trong lượt

@@ -1,0 +1,1 @@
+{"test": "tests/test_billing_payments.py::test_a_refund_never_passes_what_was_recorded_as_success", "fixtures": {"test_billing_payments": ["clock", "lab"]}, "plugins": ["agency_fixtures", "conftest"], "arguments": ["api"], "target": {"module": "app.billing_payments", "name": "write_record", "old": "REFUSALS[\"refund_state\"]", "new": "REFUSALS[\"refund_version\"]"}}

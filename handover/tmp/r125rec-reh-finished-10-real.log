@@ -1,0 +1,116 @@
+NOTE: /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r125-records-clone exists from an earlier attempt; this attempt clones into /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r125-records-clone-12
+=== setup (finished, attempt 10, REAL item files, clone /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r125-records-clone-12) ===
+input copy r125_default.sh (the main session's sheet/default tool; the rehearsal runs the sheet tool in REHEARSAL mode)
+input copy r125-page/texts.json: sha256[:16] cb96a8803e095ca2
+input copy r125-clone lock record: sha256[:16] 70180d560ee9208f
+preparation logs copied into the workspace: 178 (REHEARSAL facts only)
+agent-124-metadata.json copied (the corrected death time is read from it)
+automation log: placeholder with `enabled: 1 | status: active`
+default-suite log: body from the main session's REAL rehearsal on the fixed clone tree (798/521/43)
+mutation log: body from the main session's REAL rehearsal reh2 on the fixed clone (36 of 36, 3 of 3), tree line replaced
+fictitious run-begin token (32 hex, not a token of any run) 81e15ed30ddca583d75b0e2a53cb1f3d
+lock of this run: item=AD-59 started 2026-12-17T22:57:32 (release of run 124 at 20:47:13: gap 130 minutes)
+placeholder lab/model/automation logs written (NO migrate log: this run must not migrate); fp checks, sheet-write, sqlite, ruff, write, guard, dupecheck, dry logs come from the REAL rehearsal steps
+r125-agent-w ready under C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r125-agent-w (item files: REAL from r125-clone)
+item files taken from: /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r125-clone (REAL)
+=== part A (rehearsal: the REAL fingerprint check at the head) ===
+A start 22:59:32
+REHEARSAL: no lock taken (run-begin is the main session's step), no model measure, no automation check
+RESULT: APPROVED
+A end 22:59:36
+=== SHEET (real amendment + commit on the clone, the main session's tool in REHEARSAL mode) ===
+SHEET start 22:59:36
+sheet growth in whole-run characters: field 8 +2079, field 11 +296 (cap 500, note budget left 204); fields 10 and the rest stand at 0
+r125s: ledger lines 2, archive lines 0, lesson lines 0, problems 0
+written
+sheet commit 156ed01 (2026-12-17 22:59:37 +0700) written to r125-sheet-commit.txt
+156ed01 AD-59 run 125 sheet: the refusals and `except` branches of part three written into fields 8 and 11 before the tests
+SHEET end 22:59:37
+=== FP (real check APPROVABLE + real append no. 223 + real targeted tests on SQLite; no migrate in any mode) ===
+ M app/billing_payments.py
+ M tests/test_billing_payments.py
+RESULT: APPROVABLE
+RESULT: APPROVED
+Record this fingerprint, the commit and the reason in the development ledger.
+RESULT: APPROVED
+sqlite targeted exit 0
+SKIPPED [1] tests\test_billing_payments.py:1035: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+42 passed, 48 skipped in 36.45s
+pytest exit=0
+REHEARSAL END (no lab arm; the placeholder lab log stands; no up, no migrate, no version read in any mode)
+FP end 23:00:27
+=== the lab placeholder takes the REAL numbers of the SQLite run and the sheet commit ===
+lab placeholder rewritten: tree 156ed01+code, 90 passed on the lab arm (SQLite 42 passed 48 skipped)
+=== COMMIT (real ruff + real item commit + the committed-tree check) ===
+ tests/test_billing_payments.py        | 172 +++++++++++++++++++++++++++++++++-
+ 3 files changed, 190 insertions(+), 7 deletions(-)
+b28963a 2026-12-17 23:00:31 +0700 AD-59 part three except tests: the refusals and `except` branches of part three measured — app/billing_payments.py
+156ed01 2026-12-17 22:59:37 +0700 AD-59 run 125 sheet: the refusals and `except` branches of part three written into fields 8 and 11 before the tests
+3ac49c4 2026-12-17 20:47:05 +0700 AD-59 run 124 records: the note of a refund decision kept at 2fb45c4 (column decision_note of billing_refunds; migra
+COMMIT end 23:00:31
+default and mutation placeholders rewritten: tree b28963a uncommitted=0
+re-stamped 8 logs of the rehearsal workspace: append at 22:48:47, default suite last at 23:00:27
+tool in workspace identical: run_close.py
+tool in workspace identical: run_docs_lib.py
+tool in workspace identical: r125.py
+tool in workspace identical: r125_messages.py
+tool in workspace identical: r125_spotcheck.py
+lab tree 156ed01+code; item commit b28963a; default tree b28963a
+tree 156ed01+code uncommitted=3 | AD-59 part three except tests, targeted tests on the lab branch (env sourced, AMC_TEST_PG=1), started 22:57:40 on 2026-12-17
+tree b28963a uncommitted=0 | default suite (SQLite), AMC_TEST_PG unset, started 00:00:00 on 2000-01-01
+=== dry run of r125.py (finished) — part C without WRITE=1 stops here for the preview reading ===
+REHEARSAL: the model after-measure is NOT taken (its tool lists Docker containers; off limits in the records rehearsal); the placeholder of the setup stands
+dry run exit 0 (log /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r125-agent-w/logs/AD-59k-dry-1.out)
+r125: ledger lines 19, archive lines 9, lesson lines 1, problems 0
+dry run complete
+STOP HERE: the main session reads /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r125-agent-w/tmp/r125_preview.txt span by span, then re-runs with WRITE=1
+C end 23:00:34
+preview lines: 41
+=== part C (WRITE=1: real write on the clone, dupecheck, shape check, guard, messages, records commit) ===
+record documents with 0 unterminated rows: 3
+guard counters from the closing: GUARD 125 123 2 45 2 26 62 25
+protected ledger sections identical to HEAD: 6
+sections changed: ['## 0. Trạng thái hiện tại', '## 7. Hạng mục', '## 8. Phiếu hạng mục đang làm', '## 12. Bảng điều khiển và chi phí']
+archive numstat: 0 removed, 9 added
+token and secret scan of the diff: clean
+counters [125, 123, 2, 45, 2, 26] | items 62 | DONE 25
+records subject: 724 chars | body 3362 chars | head b28963a | message at C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r125-agent-w\tmp\r125-commit-msg-records.txt
+e0ca38e 2026-12-17 23:00:37 +0700 AD-59 run 125 records: the refusals and `except` branches of part three measured at b28963a (the
+b28963a 2026-12-17 23:00:31 +0700 AD-59 part three except tests: the refusals and `except` branches of part three measured — app
+156ed01 2026-12-17 22:59:37 +0700 AD-59 run 125 sheet: the refusals and `except` branches of part three written into fields 8 and 
+3ac49c4 2026-12-17 20:47:05 +0700 AD-59 run 124 records: the note of a refund decision kept at 2fb45c4 (column decision_note of bi
+REHEARSAL END (no backup, no release)
+C end 23:00:37
+=== release simulated (backup/HEAD updated, fictitious lock removed, fictitious release log) ===
+=== spot check (finished, REAL item files) ===
+ok  «Fingerprint runtime»: 8102935b98cf no. 223 on top with NO migrate said, the record of run 124 moved behind (seed 5 breaks the table row, not this row)
+RED «Sàn test»: new floor head at b28963a (1319/798/521/43), the demoted run-124 head stands behind «Trước đó, lượt» with the lock record named (seed 4 touches it)
+ok  «Lab» unchanged by this run (no migrate, the billing line keeps level 5)
+ok  section 7: AD-59 still IN_PROGRESS with part three's tests and mutations and the fixed journey, the part-two mislabel gone from the tail
+ok  sheet: field 5 names the item commit on the sheet commit with the new fingerprint, field 10 the progress, the journey and the not-made list, field 15 the guard repair and the handoff to run 126
+ok  the not-made list of field 10 stands once in the ledger and never names part two's journey (seed 3 doubles it)
+ok  the amendment of field 11 and the progress note fit the cap of 500 whole-run characters (amendment measured 296)
+ok  sheet fields 8 and 11 carry the amendment of this run
+ok  checkpoint: written at 23:00 on 17/12/2026, priority of run 126 (docs, the page that shows the note), review 16 at run 131, the run-125 sentence before the run-124 sentence, part F -> part A repaired
+ok  «Kiểm thử»: the new floor head at the item commit, parentheses balanced
+ok  «Lượt trước» ends with a complete sentence that names run 125 as the fourth consecutive active run; the checkpoint keeps the page of part three and the pointers of «Bắt đầu bằng»
+ok  items 62: {'BLOCKED-OWNER': 3, 'DONE': 25, 'IN_PROGRESS': 1, 'OPEN': 33}
+ok  «Hạng mục của vòng tự động» agrees with the tally
+ok  journal: the row of run 125 on top (6 cells), the erratum row under it, then run 124 and run 123
+RED part B: TWO decision rows of run 125 on top (the fixed journey of part three, then the de-duplication), the design row of run 124 under them
+ok  the journey of part two (fixed in run 121) keeps its committed decision row
+ok  fingerprint table: 223 on top with the full digest, run 124's row under it (seed 5 drops the new row)
+ok  measurements of this run: the target row, the mutation row, the default suite row (new floor) and the clone-rehearsal row on top of the table
+ok  last lesson 173. M (numbered 173, one more than before)
+ok  default log: tree b28963a uncommitted=0, exit 0, 798 passed, 521 skipped, 43 subtests
+ok  sqlite targeted log: 42 passed, 48 skipped, exit 0
+ok  lab targeted log: 90 passed, exit 0
+ok  runtime lock file carries 223 fingerprints, newest 8102935b98cf…, the append recorded it, NO migrate ran
+ok  mutation log: every mutant killed, 3 of 3 controls green, the tree unchanged, exit 0
+ok  ruff clean and sheet log written
+ok  lock copy and release logs: item AD-59, run-end of this run and of the run before
+ok  facts file agrees with the ledger: counters, item commit, sheet commit, floor or running state, fingerprint no. 223 equals the clone's record, no migrate
+ok  model calls before and after: 0
+ok  the preparation logs sit in the workspace tools of this run (rehearsal facts only)
+RESULT: spot check 42 ok, 2 red
+SPOTCHECK RED

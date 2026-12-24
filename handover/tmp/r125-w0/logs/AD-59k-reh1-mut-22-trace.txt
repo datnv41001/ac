@@ -1,0 +1,4 @@
+stayed green
+swapped: module app.billing_payments.write_payment
+HTTP errors raised: 3
+409: add_payment:462 <- _run_sync_endpoint:244 <- run:1124 <- _bootstrap_inner:1075 <- _bootstrap:1032

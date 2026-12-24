@@ -1,0 +1,7 @@
+RED
+swapped: module app.registry_adapters.node_request, module app.workforce_worker.node_request, module app.node_attempts.node_request, module app.scheduler_telemetry.node_request
+assert [('.model', '..., 'int'), ...] == [('.model', '..., 'int'), ...]
+  
+  At index 49 diff: ('.messages[0].role', 'str') != ('.tools[0].type', 'str')
+  Right contains 4 more items, first extra item: ('.response_format.json_schema.schema.properties.meta_description.maxLength', 'int')
+  Use -v to get more diff

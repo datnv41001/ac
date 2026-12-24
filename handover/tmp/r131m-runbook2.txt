@@ -1,0 +1,38 @@
+RUN 131 (label AD-61b, item AD-61) — LOCK-PHASE RUN BOOK v2 OF THE MAIN SESSION (written 16:28 on 18/12/2026; supersedes tmp/r131m-runbook.txt)
+Done before the lock: both shapes and six red paths rehearsed on scratch clones with the REAL logs of the own pre-lock run
+(tmp/r131m-reh-*.log; guard GUARD 131 129 2 45 0 0 62 26; records commits on the clones); the real preview of the item shape
+read span by span; marker tmp/r131m-tools-read.txt = 38 tools and inputs (list tmp/r131m-tool-list.txt); lock test with the
+real tools 20/20 (tmp/r131m-locktest-3.out); real-mode head test of the five scripts without a lock = «LOCK MISSING».
+Rules: each step its own Bash call; never end a turn while the lock is held; NO subagent during the lock; times from `date`;
+never print logs/AD-61b-lock.txt or any run-begin file.
+ 0. before the lock: "$PY" -X utf8 tmp/r131m_usage_agents.py /c/Users/PC/.zcode/cli tmp/r131m-usage-agents.json
+ 1. LIST="$(tr '\n' ' ' < tmp/r131m-tool-list.txt)"; R131_TOOLS="$LIST" bash tmp/r131m_lock.sh
+    pre-lock checks -> run-begin --item AD-61 -> masked lock copy logs/AD-61b-lock.txt. Exit 1 before «lock taken» = nothing held.
+ 2. `date`; bash tmp/r131_a.sh         model before, automation check, fingerprint APPROVED 8102935b98cf, facts scripts + verify
+                                         -> evidence/AD-61/ (review16-facts.json, ra32-4-facts.json, review16-verify.log)
+ 3. bash tmp/r131_item.sh               copy the three files from tmp/r131-clone, sha256 vs tmp/r131-doc-ready.txt, ruff, SQLite
+                                         targeted (expect 15 passed, 16 skipped), ITEM COMMIT, tree == fe8e5f6^{tree}, check APPROVED
+ 4. bash tmp/r131_lab.sh                lab arm (expect 31 passed, about 85 s) -> logs/AD-61b-lab-1.log
+ 5. bash tmp/r131_mutate.sh             driver --label=lock (expect «RESULT: 6 of 6 mutations killed; controls that stayed green: 3 of 3»,
+                                         leftover 0) -> logs/AD-61b-mut-lab-1.log
+ 6. bash tmp/r131_default.sh in the BACKGROUND; foreground: bash tmp/r131m_wait.sh <n> <logs/AD-61b-default-1.done> <logs/AD-61b-default-1.log>
+    (exit 2 = still running, call again; exit 1 = the lock is gone: stop). Expect 1325 collected = 801 passed + 524 skipped, 43 subtests.
+ 7. "$PY" -X utf8 tmp/r131m_texts_make.py "$(cygpath -m "$W/tmp")" placeholders evidence/AD-61/review16-facts.json evidence/AD-61/ra32-4-facts.json
+    (0 unresolved; BEFORE the dry run)
+ 8. WRITE= bash tmp/r131_c.sh          model after, facts, fill, TRUE dry run -> logs/AD-61b-dry-1.out «problems 0»; matrix rows --dry; STOPS.
+    Read: "$PY" -X utf8 tmp/r131m_readpreview.py "$(cygpath -m "$W/main")" "$(cygpath -m "$W")" > tmp/r131m-readpreview-real.txt
+          "$PY" -X utf8 tmp/r131m_spandiff.py tmp/r131m-readpreview-green-item.txt tmp/r131m-readpreview-real.txt 12 > tmp/r131m-spandiff-real.txt
+    Expected differences only: times/dates of this run, the real seconds of SQLite / lab / default, the real item hash, the automation
+    check time, the gap, the release time, the usage numbers, the gap of the lock. Anything else = STOP and read.
+ 9. WRITE=1 bash tmp/r131_c.sh         closing write (clean tree) -> matrix rows -> dupe check -> doc shape of four documents ->
+                                         guard -> messages -> RECORDS COMMIT -> backup == HEAD -> release text -> run_release.py -> lock released
+10. post-release (no lock): lock gone, HEAD, porcelain 0; then: repair + run r131_spotcheck.py (prefix lookup with list.index; seeds 3, 4, 7),
+    token scan in the background, usage, post tools, agent evidence (records = failed), memory, state close, report.
+ON ANY STOP (read the log of the step first; never reset or stash):
+ - step 3 stopped AFTER the copy and BEFORE its commit: the three test files stand uncommitted ->
+       git -C "$W/main" checkout -- tests/test_commercial.py tests/test_influence.py tests/test_support_desk.py
+ - step 9 stopped after the closing write or the matrix (record documents modified, uncommitted) ->
+       git -C "$W/main" checkout HEAD -- docs/AMC-AUTO-DEV-LEDGER.md docs/AMC-AUTO-DEV-ARCHIVE.md docs/AMC-AUTO-DEV-LESSONS.md docs/AMC-SECURITY-NEGATIVE-TEST-MATRIX.md
+ - then check `git status --porcelain` is empty and release: bash tmp/r131m_release.sh "<what stopped, one line>"
+   (AFTER_ITEM_COMMIT=1 from the item commit on; also when the records commit exists but the release did not happen).
+ - the no-item closing is NOT used after a failed item step (its texts say the files were not ready, which would be false).

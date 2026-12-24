@@ -1,0 +1,1 @@
+Lượt 51 · AD-05: phần dở của dòng 8 đóng — ba phép thử trong tests/test_error_response_hygiene.py (4821b76): bốn route có đăng nhập nhận bí mật ở thân không lặp lại bí mật khi thân sai, router xếp ngoài app/main.py và điểm gắn /static trả lời qua bộ xử lý của ứng dụng; kiểm kê bằng script 69 route nhận thân, 6 route có trường bí mật, cả 6 có phép thử; một đột biến đỏ đúng chỗ

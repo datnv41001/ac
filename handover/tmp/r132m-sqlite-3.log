@@ -1,0 +1,7 @@
+tree 86e4a90 uncommitted=0 | AD-61 part two tests, targeted tests on SQLite, AMC_TEST_PG unset, started 19:36:13 on 2026-12-18
+.s.s                                                                     [100%]
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_support_desk.py:428: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_support_desk.py:450: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+2 passed, 2 skipped in 4.13s
+pytest exit=0

@@ -1,0 +1,5 @@
+RED
+swapped: module app.billing_payments.record_refund, Dependant .call, Dependant .call
+('SELECT amc_acl.refund_record(', 409, '{"detail":"Khoá yêu cầu đã được dùng cho nội dung khác"}')
+assert 409 == 500
+ +  where 409 = <Response [409 Conflict]>.status_code

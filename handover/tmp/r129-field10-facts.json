@@ -1,0 +1,185 @@
+{
+ "run": 129,
+ "item": "AD-59",
+ "criteria": [
+  {
+   "n": 1,
+   "name": "mỗi kỳ có một hóa đơn nháp",
+   "ids": [
+    "tests/test_billing_invoicing.py::test_each_period_gets_exactly_one_draft_invoice_with_one_line_at_the_assumed_price[sqlite]",
+    "tests/test_billing_invoicing.py::test_each_period_gets_exactly_one_draft_invoice_with_one_line_at_the_assumed_price[postgres]"
+   ],
+   "chars": "..",
+   "met": true
+  },
+  {
+   "n": 2,
+   "name": "phát hành thì số tăng dần, tên và tỷ lệ thuế hiệu lực ghi vào hóa đơn",
+   "ids": [
+    "tests/test_billing_invoicing.py::test_issuing_records_the_tax_in_force_and_the_totals_by_hand[sqlite]",
+    "tests/test_billing_invoicing.py::test_issuing_records_the_tax_in_force_and_the_totals_by_hand[postgres]"
+   ],
+   "chars": "..",
+   "met": true
+  },
+  {
+   "n": 3,
+   "name": "đổi tỷ lệ về sau không sửa hóa đơn đã phát hành",
+   "ids": [
+    "tests/test_billing_invoicing.py::test_a_tax_rate_added_after_issuing_does_not_alter_an_issued_invoice[sqlite]",
+    "tests/test_billing_invoicing.py::test_a_tax_rate_added_after_issuing_does_not_alter_an_issued_invoice[postgres]"
+   ],
+   "chars": "..",
+   "met": true
+  },
+  {
+   "n": 4,
+   "name": "vô hiệu có lý do",
+   "ids": [
+    "tests/test_billing_invoicing.py::test_void_names_a_reason_and_only_an_open_invoice_is_voided[sqlite]",
+    "tests/test_billing_invoicing.py::test_void_names_a_reason_and_only_an_open_invoice_is_voided[postgres]"
+   ],
+   "chars": "..",
+   "met": true
+  },
+  {
+   "n": 5,
+   "name": "xem trước trả dòng âm và dòng dương đúng số tay, không đổi thuê bao",
+   "ids": [
+    "tests/test_billing_balance.py::test_prorated_rounds_half_up_and_away_from_zero_and_clamps_the_remaining_time",
+    "tests/test_billing_balance.py::test_the_preview_of_a_plan_change_calculates_and_writes_nothing[sqlite]",
+    "tests/test_billing_balance.py::test_the_preview_of_a_plan_change_calculates_and_writes_nothing[postgres]"
+   ],
+   "chars": "...",
+   "met": true
+  },
+  {
+   "n": 6,
+   "name": "dùng thử thì cấp việc được, không có hóa đơn",
+   "ids": [
+    "tests/test_billing_balance.py::test_a_trial_period_runs_on_the_plan_without_an_invoice[sqlite]",
+    "tests/test_billing_balance.py::test_a_trial_period_runs_on_the_plan_without_an_invoice[postgres]"
+   ],
+   "chars": "..",
+   "met": true
+  },
+  {
+   "n": 7,
+   "name": "tín dụng trừ theo thứ tự hóa đơn mở, không âm",
+   "ids": [
+    "tests/test_billing_balance.py::test_a_credit_pays_the_open_invoices_in_order_and_within_the_balance[sqlite]",
+    "tests/test_billing_balance.py::test_a_credit_pays_the_open_invoices_in_order_and_within_the_balance[postgres]",
+    "tests/test_billing_balance.py::test_an_expire_writes_off_part_of_a_grant_and_the_request_key_replays_once[sqlite]",
+    "tests/test_billing_balance.py::test_an_expire_writes_off_part_of_a_grant_and_the_request_key_replays_once[postgres]"
+   ],
+   "chars": "....",
+   "met": true
+  },
+  {
+   "n": 8,
+   "name": "thanh toán giả định thất bại làm thuê bao `past_due`, hết lịch thử thì `unpaid`, cấp việc bị từ chối",
+   "ids": [
+    "tests/test_billing_payments.py::test_a_failed_payment_makes_the_subscription_past_due_and_opens_three_attempts[sqlite]",
+    "tests/test_billing_payments.py::test_a_failed_payment_makes_the_subscription_past_due_and_opens_three_attempts[postgres]",
+    "tests/test_billing_payments.py::test_the_run_spends_the_schedule_and_an_unpaid_subscription_is_frozen[sqlite]",
+    "tests/test_billing_payments.py::test_the_run_spends_the_schedule_and_an_unpaid_subscription_is_frozen[postgres]",
+    "tests/test_billing_payments.py::test_the_database_refuses_work_for_an_unpaid_subscription_as_well"
+   ],
+   "chars": ".....",
+   "met": true
+  },
+  {
+   "n": 9,
+   "name": "gửi lại cùng khóa không ghi hai lần",
+   "ids": [
+    "tests/test_billing_payments.py::test_the_same_request_key_writes_once_and_other_content_is_a_conflict[sqlite]",
+    "tests/test_billing_payments.py::test_the_same_request_key_writes_once_and_other_content_is_a_conflict[postgres]",
+    "tests/test_billing_payments.py::test_two_arrivals_with_one_request_key_collide_in_the_write_of_a_payment_and_of_a_refund",
+    "tests/test_billing_payments.py::test_a_payment_that_lost_the_race_for_its_request_key_is_refused_and_records_nothing"
+   ],
+   "chars": "....",
+   "met": true
+  },
+  {
+   "n": 10,
+   "name": "hoàn tiền không vượt số đã ghi là thành công",
+   "ids": [
+    "tests/test_billing_payments.py::test_a_refund_never_passes_what_was_recorded_as_success[sqlite]",
+    "tests/test_billing_payments.py::test_a_refund_never_passes_what_was_recorded_as_success[postgres]",
+    "tests/test_billing_payments.py::test_the_note_of_a_refund_decision_is_kept_with_the_refund[sqlite]",
+    "tests/test_billing_payments.py::test_the_note_of_a_refund_decision_is_kept_with_the_refund[postgres]"
+   ],
+   "chars": "....",
+   "met": true
+  },
+  {
+   "n": 11,
+   "name": "người của tenant khác và người liên hệ của khách nhận 404 ở API và SQL thô",
+   "ids": [
+    "tests/test_billing.py::test_only_staff_of_this_tenant_read_change_cancel_or_grant_work[sqlite]",
+    "tests/test_billing.py::test_only_staff_of_this_tenant_read_change_cancel_or_grant_work[postgres]",
+    "tests/test_billing_invoicing.py::test_only_staff_of_this_tenant_read_or_write_the_invoices[sqlite]",
+    "tests/test_billing_invoicing.py::test_only_staff_of_this_tenant_read_or_write_the_invoices[postgres]",
+    "tests/test_billing_balance.py::test_only_staff_of_this_tenant_read_or_write_the_credits[sqlite]",
+    "tests/test_billing_balance.py::test_only_staff_of_this_tenant_read_or_write_the_credits[postgres]",
+    "tests/test_billing_payments.py::test_only_an_administrator_or_the_owner_writes_and_only_the_staff_of_this_tenant_reads[sqlite]",
+    "tests/test_billing_payments.py::test_only_an_administrator_or_the_owner_writes_and_only_the_staff_of_this_tenant_reads[postgres]"
+   ],
+   "chars": "........",
+   "met": true
+  },
+  {
+   "n": 12,
+   "name": "ruff đạt",
+   "met": true
+  },
+  {
+   "n": 13,
+   "name": "bộ mặc định không dưới sàn",
+   "met": true
+  },
+  {
+   "n": 14,
+   "name": "đóng khi đủ, tối đa L3 trong lab",
+   "met": true
+  }
+ ],
+ "arms": {
+  "pg_ids": 1319,
+  "pg_progress": 1319,
+  "journey_ids": 60,
+  "journey_progress": 60
+ },
+ "mutations": {
+  "AD-59d-mutate.log": "10 of 10 mutations killed; controls that stayed green: 3 of 3",
+  "AD-59g-mut-lab-1.log": "17 of 17 mutations killed; controls that stayed green: 3 of 3",
+  "AD-59k-mut-lab-1.log": "36 of 36 mutations killed; controls that stayed green: 3 of 3"
+ },
+ "ruff": {
+  "AD-59d-ruff.log": "All checks passed!",
+  "AD-59g-ruff.log": "All checks passed!",
+  "AD-59k-ruff.log": "All checks passed!"
+ },
+ "floor": {
+  "header": "tree 13eddc9 uncommitted=0 | default suite (SQLite), AMC_TEST_PG unset, started 23:15:52 on 2026-12-17",
+  "summary_ok": true,
+  "since_floor": [
+   "docs/AMC-AUTO-DEV-ARCHIVE.md",
+   "docs/AMC-AUTO-DEV-LEDGER.md",
+   "docs/BILLING-OPERATIONS.md",
+   "docs/IMPLEMENTATION_STATUS.md",
+   "docs/PR9-TRACEABILITY.md"
+  ],
+  "tree_ok": true
+ },
+ "journeys_of_item": {
+  "tests/browser_billing.py::test_staff_subscribe_grant_change_and_cancel_the_subscription_through_the_page[sqlite]": ".",
+  "tests/browser_billing.py::test_owner_enters_a_tax_rate_issues_and_voids_invoices_through_the_page[sqlite]": ".",
+  "tests/browser_billing.py::test_owner_previews_a_change_and_writes_the_credit_ledger_through_the_page[sqlite]": ".",
+  "tests/browser_billing.py::test_owner_pays_fails_runs_dunning_and_refunds_through_the_page[sqlite]": ".",
+  "tests/browser_billing.py::test_owner_reads_the_note_of_a_refund_decision_through_the_page[sqlite]": "."
+ },
+ "met": 14,
+ "not_met": [],
+ "api_ids_named": 38
+}

@@ -1,0 +1,10 @@
+tree 45abeb3 uncommitted=0 | mutation 5 (sow_pointer without the guard of the pointer step: a jump to a revision that does not exist is accepted) against amc_test_r131_mut, started 16:32:04 on 2026-12-18
+.F                                                                       [100%]
+================================== FAILURES ===================================
+_ test_the_pointer_moves_only_to_the_next_revision_the_actor_wrote[postgres] __
+tests\test_commercial.py:261: in test_the_pointer_moves_only_to_the_next_revision_the_actor_wrote
+    assert raw_pointer(bind, editor, owner["tenant"], mine["id"], 9) == "42501"
+E   AssertionError: assert None == '42501'
+E    +  where None = raw_pointer(Engine(postgresql+psycopg://amc_runtime:***@127.0.0.1:51500/amc_test_r131_mut), {'id': 'f6fa4c7f-a057-497d-8816-392ba926f242', 'tenant': '9022c438-866d-4270-bc17-3d99e258ea06', 'email': 'Editor-c0d41e33672c4ed78242ada489dd4c9f@example.com', 'password': '6ce09ddf606140e0a35f6a649bc008e8', ...}, '9df153a3-fce1-400d-aff3-4cd75f925a70', '6234d5e6-1bce-4155-b504-91fe484f1ad5', 9)
+1 failed, 1 passed in 7.66s
+exit=1

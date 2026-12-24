@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r115.py", line 384, in <module>
+    (OPEN59.group(0), f"`AD-59` (phần ngoài tín hiệu nghiệm thu của SAA-05) đã mở bằng phiếu ở mục 8 ở lượt {AT} ngày {DAY}, {V['ndec']} quyết định ở lưu trữ phần B; `AD-60` đóng ở mức L3 trong lab ở lượt 114 ({OPEN59.group(1)} ngày {OPEN59.group(2)});"),
+                                                                                                                                                                                                                   ^^^^^^^^^^^^^^^
+IndexError: no such group

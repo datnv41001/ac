@@ -1,0 +1,2 @@
+seed 1: 2 of 66 checks RED: counters [132, 129, 2, 45, 0, 0] (both since-counters reset by the | the facts file agrees with the ledger: counters, head, shape, guar
+RED seed 1: 2 of 66 checks went red

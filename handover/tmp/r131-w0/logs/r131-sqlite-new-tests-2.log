@@ -1,0 +1,4 @@
+tree 88b5a33 uncommitted=3 | the three new tests on SQLite (default env), second attempt, started 12:25:10 on 2026-12-18
+.s.s.s                                                                   [100%]
+3 passed, 3 skipped in 8.02s
+exit=0

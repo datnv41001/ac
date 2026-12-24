@@ -1,0 +1,14 @@
+C start 20:01:19 | lock started 2026-12-18T19:58:59 | shape 1
+REHEARSAL: the model after-measure is NOT taken (its tool lists Docker containers; off limits in the records rehearsal); the placeholder of the setup stands
+writing stamp of the dry run kept: 20:01
+facts of run 132 measured (item shape): closing facts at C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r132-rec-w-red\tmp\r132-closing-facts.json, selected texts at C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r132-rec-w-red\tmp\r1
+r132_texts_fill: filled 36 placeholders from 40 closing facts and the clock; journal 2747 chars, checkpoint_notes 420 chars, story_tail 179 chars -> r132-texts-filled.json
+old span of the checkpoint: Bắt đầu bằng: phiếu `AD-61` ở mục 8 (trường 8, 10 và 11 của phần hai), `$W/tmp/r131.py` (lượt có review 8 kèm lần rà 32 ở đầu lượt kèm phần một của hạng mục), 
+old span of the checkpoint (files; parts): `docs/AMC-SECURITY-NEGATIVE-TEST-MATRIX.md`, bốn tệp phép thử `tests/test_support_desk.py`, `tests/test_commercial.py`,  … | phép thử của phần một có từ lượt 16:46 ngày 18/12/2026; quyết định thiết kế ở lưu trữ phần 
+old span of «Hạng mục đang làm»: Review quản trị lần thứ 16 và lần rà 32 lần thứ tư viết ở đầu lượt 131; phần một có phép thử ở `45abeb3` từ lượt 16:46 ngày 18/12/2026. Việc kế: lượt 132 viết phần hai của `AD-61` (sự kiện audit gi�
+WRITE FAILED (1)
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r132-rec-w-red\tmp\r132.py", line 627, in <module>
+    k3 = next(i for i in range(h3 + 1, end3) if "|" in c.rows[i])  # a line INSIDE the protected section (it holds no table row)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration

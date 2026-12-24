@@ -1,0 +1,3 @@
+run 130 spot check on Git HEAD 88b5a33: 51 ok, 2 red
+RED   «Lượt trước» describes run 130 and carries the blocks | 
+RED   the stale ordinals are gone ledger-wide | 2

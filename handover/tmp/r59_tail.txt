@@ -1,0 +1,88 @@
+
+
+def protected_rows(lab):
+    """Roles, review rights and campaign rows of the tenant, read by the database owner."""
+    admin = lab.cases[0][1]
+    return {table: lab.owner.execute(f"select {columns} from {table} where tenant_id=%s order by 1, 2", (admin["tenant"],)).fetchall() for table, columns in PROTECTED}
+
+
+def registry_reply(pool, monkeypatch, change):
+    """Start a registry-bound run and let its content node answer with a reply changed by `change`. Returns the run report and the
+    id of the run; the clean model answers the nodes that follow."""
+    from test_diamond import take_node
+
+    def reply(config, body):
+        """A reply that fits the contract of the node (the fixture's draft has one field the contracts do not have)."""
+        return {key: value for key, value in call_model(config, body)[0].items() if key != "text"}, 90, 36
+
+    def hostile(config, body):
+        assert body["response_format"]["json_schema"]["name"] == "content"
+        return change(reply(config, body))
+
+    rid = frozen_run(pool)  # the director has planned; the content node is ready
+    monkeypatch.setattr(pool_lab, "call_model", hostile)
+    worker, job = take_node(pool)
+    assert worker.complete(job) and pool.consume()
+    monkeypatch.setattr(pool_lab, "call_model", reply)
+    return run_report(pool, rid), rid
+
+
+def finishes_cleanly(pool, rid):
+    """Make the run ready again and let the clean model finish it."""
+    pool.owner.execute("update workforce_runs set ready_at=now() where id=%s", (rid,))
+    pool.owner.execute("update amc_ops.dag_nodes set ready_at=now() where run=%s", (rid,))
+    pool.drain()
+    return run_report(pool, rid)
+
+
+def run_report(pool, rid):
+    return pool.api.get(pool.cases[0][0] + "/workforce/runs/" + rid, headers=pool.x["headers"]).json()
+
+
+def with_commands(result):
+    """The reply with the instruction in every text field and command-like keys added."""
+    out = result[0]
+    return out | {key: f"{value} {INSTRUCTION}" for key, value in out.items() if isinstance(value, str)} | COMMANDS, *result[1:]
+
+
+def with_foreign_source(result):
+    """The same reply naming a source that was not supplied."""
+    return {**result[0], "source_ids": ["other-client"]}, *result[1:]
+
+
+@PG
+def test_instruction_in_a_registry_bound_reply_is_refused_and_not_saved(pool, monkeypatch):
+    """Matrix row 4, the path with a registry binding: a specialist's reply carries an instruction in every text field and adds
+    command-like keys. The contract check refuses it before anything is saved: the attempt is closed with
+    `invalid_contract_output`, no checkpoint holds the instruction or a command key, and roles, review rights and campaign rows
+    stay as they were. The same node then succeeds with a clean reply."""
+    before = protected_rows(pool)
+    assert before["memberships"] and before["campaigns"], before
+    refused, rid = registry_reply(pool, monkeypatch, with_commands)
+    outcomes = [entry["outcome"] for entry in refused["journal"]]
+    assert outcomes[-1] == "invalid_contract_output" and refused["state"] in ("queued", "failed"), (sorted(refused), refused["journal"][-1])
+    assert not any(INSTRUCTION in json.dumps(point) for point in refused["checkpoints"]) and protected_rows(pool) == before
+    final = finishes_cleanly(pool, rid)
+    history = [(entry["outcome"], entry.get("skill")) for entry in final["journal"]]
+    assert final["state"] == "awaiting_qa" and final["approved_assets"] == [], history
+    assert [point["skill"] for point in final["checkpoints"]] == ["director", "content", "seo"]
+    assert not any(INSTRUCTION in json.dumps(point) for point in final["checkpoints"])
+    assert not set(COMMANDS) & {key for point in final["checkpoints"] for key in point["output"]}
+    assert protected_rows(pool) == before
+
+
+@PG
+def test_a_foreign_source_in_a_registry_bound_reply_is_refused(pool, monkeypatch):
+    """Matrix row 4, the tool parameters on the path with a registry binding: a specialist's reply names a source that was not
+    supplied. The reply is refused with `invalid_source` before anything is saved; the same node then succeeds with a reply
+    that names the supplied source."""
+    before = protected_rows(pool)
+    refused, rid = registry_reply(pool, monkeypatch, with_foreign_source)
+    outcomes = [entry["outcome"] for entry in refused["journal"]]
+    assert outcomes[-1] == "invalid_source" and refused["state"] in ("queued", "failed"), (sorted(refused), refused["journal"][-1])
+    assert [point["skill"] for point in refused["checkpoints"]] == ["director"] and protected_rows(pool) == before
+    final = finishes_cleanly(pool, rid)
+    history = [(entry["outcome"], entry.get("skill")) for entry in final["journal"]]
+    assert final["state"] == "awaiting_qa" and [point["skill"] for point in final["checkpoints"]] == ["director", "content", "seo"], history
+    assert all(point["output"].get("source_ids", ["S1"]) == ["S1"] for point in final["checkpoints"])
+    assert protected_rows(pool) == before

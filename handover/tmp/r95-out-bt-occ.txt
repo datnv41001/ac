@@ -1,0 +1,2 @@
+orig-line 119: **Dừng lịch.** Không coi dự án hoàn thành chỉ vì hết hạng mục trong sổ. Trước khi đề nghị dừng, đối 
+orig-line 129: Trạng thái: `OPEN` chưa làm · `IN_PROGRESS` đang làm · `DONE` · `BLOCKED-OWNER` cần chủ dự án · `BLO

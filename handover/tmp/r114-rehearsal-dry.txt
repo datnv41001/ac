@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r114.py", line 80, in <module>
+    assert git(repo, "log", "-1", "--format=%s", CODE).startswith("AD-60 closed at L3 in lab"), git(repo, "log", "-1", "--format=%s", CODE)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: rehearsal: AD-60 closing documents (ten edits)
+

@@ -1,0 +1,6 @@
+tree a8eaa79 uncommitted=1 | control (the new test without a mutant, sqlite arm) (sqlite arm, changed in memory only), started 22:16:15 on 2026-12-18
+........ssssssss                                                         [100%]
+=========================== short test summary info ===========================
+SKIPPED [8] tests\test_error_response_hygiene.py:220: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+8 passed, 8 skipped in 7.62s
+exit=0

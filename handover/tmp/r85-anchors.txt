@@ -1,0 +1,38 @@
+field 6: old=2167 now=2561 delta=394
+field 8: old=1717 now=2296 delta=579
+field 10: old=4665 now=4962 delta=297
+field 11: old=2467 now=2467 delta=0
+=== | Hạng mục đang làm | len=584
+  HEAD: | Hạng mục đang làm | `AD-58` đang làm (IN_PROGRESS), phần một hoàn chỉnh ở `4b4d231` (mã), `32daaa7` (phép thử chèn đối thủ), `46a3240` (trang `#/quotes`), `b6b84ef` (sửa lọc `sent_at` + migration v2 + tài liệu `docs/CO
+  TAIL: c, phần đóng ở mức L3 trong lab. Quyết định thiết kế ở lưu trữ phần B. Việc kế: lượt 85 lấy khóa bằng mã `AD-58` mở rộng phiếu cho hợp đồng và phụ lục trước khi viết mã. `AD-35` chờ chủ dự án (AD-49, cách đọc câu cổng) |
+=== | Việc kế | len=6348
+  HEAD: | Việc kế | Theo thứ tự bảng mục 7: `AD-07` đóng ở mức L3 trong lab ở lượt 09:45 ngày 13/12/2026 (phiếu ở lưu trữ phần E; phần ngoài tín hiệu nghiệm thu của AGY-03 là AD-58), `AD-08` đóng ở mức L3 trong lab ở lượt 11:07 
+  TAIL: ệc kế: hợp đồng và phụ lục của `AD-58` (mở rộng phiếu trước mã), rồi đóng ở mức L3 trong lab, rồi AD-57, AD-60, AD-59 theo review 8 lần thứ 10; đề xuất G-10 chờ chủ dự án; `AD-61` xếp sau nhóm đó trừ khi chủ dự án đổi. |
+=== | Lượt trước | len=949
+  HEAD: | Lượt trước | Lượt định kỳ 2026-12-14, 03:13 đến 03:26: `AD-58` (IN_PROGRESS), không gọi mô hình. Hoàn tất phần một (`b6b84ef`): sửa lọc `sent_at IS NOT NULL` ở `app/quotes.py` và migration tiến `002_withdrawn_draft_hid
+  TAIL: 43 subtest đạt (371,09 s), sàn tăng 1 đạt và 1 bỏ qua. Ruff đạt; fingerprint `0716ec16012b` ghi trước lab migrate. Ứng dụng báo lịch `enabled` 0, `paused` ở đầu lượt, lượt thứ mười một liên tiếp, trong khi lượt vẫn tới |
+=== | Lịch | len=943
+  HEAD: | Lịch | Lời gọi vẫn trùng khít với bản sao (lần kiểm gần nhất 14/12/2026 lúc 03:10). Ứng dụng báo `enabled` 0, trạng thái `paused`: lịch của ứng dụng báo tạm dừng ở đầu mười một lượt 74, 75, 76, 77, 78, 79, 80, 81, 82, 
+  TAIL: đầu lượt 02:40 ngày 14/12/2026 (lần thứ 10), lần thứ 11 mở ở đầu lượt 90 (mỗi lượt thất bại hoặc không có khóa dời thêm một lượt); lần rà 32 gần nhất ở đầu lượt 08:27 ngày 13/12/2026 (lần thứ hai), lần kế ở đầu lượt 97 |
+=== | Lab | len=999
+  HEAD: | Lab | Đo ở lượt 03:26 ngày 14/12/2026: `amc-auto-pg` đang chạy trên loopback (lược đồ 27; năm dòng migration của support desk, thương mại, thanh toán, PR & Influence và bộ nhận webhook ở mức 1, dòng báo giá ở mức 2, đọ
+  TAIL: đúng (`$W/logs/AD-09a-lab-migrate-2.log`); fingerprint được ghi trước cả hai lần (`$W/logs/AD-09a-lab-migrate-1.log`). Nếu máy khởi động lại thì đầu lượt phải `up` rồi `migrate`, sau khi kiểm và ghi fingerprint của cây |
+=== | Sàn test | len=5937
+  HEAD: | Sàn test | Mặc định (SQLite): chạy lại ở lượt 03:26 ngày 14/12/2026 trên cây `b6b84ef` (sửa lọc `sent_at` của AD-58 và thêm một hàm phép thử dùng fixture `api` trong `tests/test_quotes.py`: 8 hàm, 14 thu thập, 7 đạt, 7
+  TAIL: ng thái tắt bộ nhớ đệm: ba brief của cổng `1 passed in 221.72s (0:03:41)` (lượt 22:15, `$W/logs/AD-35b-cold-gate.log`); năm brief đóng băng `1 passed in 358.95s (0:05:58)` (lượt 23:01, `$W/logs/AD-35c-cold-frozen.log`) |
+=== | Fingerprint runtime | len=2461
+  HEAD: | Fingerprint runtime | Đang `APPROVED`; fingerprint mới nhất `0716ec16012b` ghi ở lượt 03:16 ngày 14/12/2026 sau khi siết lọc `sent_at` cho báo giá nháp rút trước khi gửi (`app/quotes.py`, `migrations/quotes/002_withdra
+  TAIL: thử và tài liệu của lượt không đổi fingerprint. Trong lượt 70 fingerprint được ghi trước mỗi lần chạy migrate của lab, đúng thứ tự của quy tắc; công cụ này chỉ phát hành được registry sau khi fingerprint của cây đã ghi |
+=== | Kiểm thử | len=1041
+  HEAD: | Kiểm thử | Mặc định 1159 phép thử trên SQLite: 723 đạt, 436 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (lượt 03:26 ngày 14/12/2026, cây `b6b84ef`; sàn và lý do mỗi lần tăng ghi ở dòng «Sàn test» và trường 11 của phiếu AD-5
+  TAIL: reSQL; phép thử bỏ qua của bộ SQLite hiện nay phân loại ở tệp kiểm kê bên dưới. Phân loại ở [`AMC-TEST-SKIP-INVENTORY.md`](AMC-TEST-SKIP-INVENTORY.md). Phép thử hành trình `browser_*.py` không thuộc bộ mặc định (AD-38) |
+=== | Kế tiếp | len=7869
+  HEAD: | Kế tiếp | Sau M3, chốt lúc 01:00 ngày 13/12/2026: AD-06 đến AD-09 (bốn module trong sandbox), rồi AD-56 (bộ nhận webhook đầu tiên và phép thử dòng 5); AD-55 đóng ở lượt 01:59 ngày 13/12/2026; AD-06 đóng ở mức L3 trong 
+  TAIL: trình Chromium 3 đạt ở ba độ rộng, sáng và tối, bằng bàn phím; Lượt 84 (03:26): sửa lọc `sent_at` cho báo giá nháp rút trước khi gửi (migration v2) và tài liệu phần một `docs/COMMERCIAL-QUOTES.md` của AD-58 (`b6b84ef`) |
+=== **Checkpoint cho lượt kế len=5776
+  HEAD: **Checkpoint cho lượt kế (ghi lúc 03:26 ngày 14/12/2026).** Việc ưu tiên: lượt 85 lấy khóa bằng mã `AD-58` (đang IN_PROGRESS; phần một đã hoàn chỉnh ở `4b4d231`, `32daaa7`, `46a3240`, `b6b84ef`) và làm phần hai (hợp đồng
+  TAIL: ượt vẫn được kích hoạt và tới; đã ghi ở dòng «Lịch» và báo chủ dự án ở mỗi lượt. Đầu lượt 85 nếu vẫn báo như vậy thì ghi lại và báo, không tự tạo lịch mới; nếu không có lượt nào tới thì vòng tự động không tự làm gì thêm.
+=== | AD-58 | len=1033
+  HEAD: | AD-58 | 3 · AGY-03, phần ngoài tín hiệu nghiệm thu: proposal, service catalog, báo giá, order, hợp đồng, phụ lục, hóa đơn, thuế, chữ ký số, thông báo khi có bản mới (sandbox) | Mỗi phần có phép thử và trang cho đúng ng
+  TAIL: nh trình Chromium (`46a3240`); lượt 84: sửa lọc `sent_at` cho báo giá nháp rút trước khi gửi (migration v2) và tài liệu phần một `docs/COMMERCIAL-QUOTES.md` (`b6b84ef`); còn hợp đồng và phụ lục, phần đóng | IN_PROGRESS |
+quote_versions in lab: [(1,), (2,), (3,)]

@@ -1,0 +1,41 @@
+=== 16:03:34 case green-item attempt 4
+texts of the main session (both shapes in one file): REAL copy of r131-texts.json (sha256[:16] c2d27af429f10157)
+fictitious run lock: item=AD-61 started 2026-12-18T16:01:39 (release of run 130 at 11:20:34: gap 281 minutes); token fictitious
+item inputs: the REAL r131-item-files.txt, r131-doc-ready.txt and r131-matrix-row.txt of the tests agent
+=== 16:03:39 part A (rehearsal)
+A start 16:03:39
+REHEARSAL: no lock taken (run-begin is the main session's step), no model measure, no automation check, no facts scripts (the placeholder facts stand)
+RESULT: APPROVED
+A end 16:03:43
+=== 16:03:43 part ITEM (real)
+ tests/test_support_desk.py | 69 ++++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 180 insertions(+)
+tree of the item commit == tree of the clone commit: daa749535fc3177a309614e96da784303cf17699
+RESULT: APPROVED
+3247553 2026-12-18 16:04:26 +0700 AD-61 part one tests: the author clause of the two pointer triggers and the clock overwrite of the incident trigger 
+88b5a33 2026-12-18 11:20:26 +0700 AD-61 run 130 records: AD-61 opened by its 15-field sheet in section 8 before any code (first design decision in arc
+ITEM end 16:04:29
+real logs seeded: lab 31 passed in 83.68s (0:01:23), mutations 6 lines KILLED, default 801 passed, 524 skipped, 43 subtests passed in 741.24s (0:12:21) (lock 16:01:39, tree 3247553)
+=== 16:04:29 part C dry (real)
+dry run complete
+dry run: 3 rows after the section row of line 250; nothing written
+| 131 | `3247553` | 3 (T-03, phần một) | `tests/test_commercial.py::test_the_pointer_moves_only_to_the_next_revision_the_actor_wrote` | đạt | đạt | Ngoài API, S
+| 131 | `3247553` | 3 (T-03, phần một) | `tests/test_influence.py::test_the_item_pointer_moves_only_to_the_next_revision_the_actor_wrote` | đạt | đạt | Ngoài AP
+| 131 | `3247553` | 3 (T-03, phần một) | `tests/test_support_desk.py::test_the_database_clock_writes_the_acknowledgement_and_resolution_times_not_the_caller` | 
+STOP HERE: the main session reads /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r131-rec-w/tmp/r131_preview.txt span by span, then re-runs with WRITE=1
+C end 16:04:32
+preview saved: tmp/r131m-preview-green-item-4.txt (47 lines)
+=== 16:04:32 part C WRITE=1 (real on the clone)
+guard counters from the closing: GUARD 131 129 2 45 0 0 62 26
+protected ledger sections identical to HEAD: 6
+sections changed: ['## 0. Trạng thái hiện tại', '## 7. Hạng mục', '## 8. Phiếu hạng mục đang làm', '## 9. Milestone hiện tại và tiêu c', '## 11. Rủi ro và blocker', '## 12. Bảng điều khiển và chi phí']
+archive numstat: 0 removed, 15 added
+token and secret scan of the diff: clean
+counters [131, 129, 2, 45, 0, 0] | items 62 | DONE 26
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r131-rec-w\tmp\r131_messages.py", line 17, in <module>
+    assert F["run"] == 131 and F["item"] == "AD-61", (F["run"], F["item"])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (131, {'sqlite': [15, 16], 'sqlite_seconds': '32.88', 'lab': [31], 'mutations': {'killed': 6, 'total': 6, 'controls_green': 3, 'classes': {'author': 2, 'clock': 2, 'guard': 2}, 'log': 'AD-61b-mut-lab-1.log'}, 'floor': {'collected': 1325, 'passed': 801, 'skipped': 524, 'subtests': 43,
+MESSAGES FAILED
+WRITE FAILED (1)

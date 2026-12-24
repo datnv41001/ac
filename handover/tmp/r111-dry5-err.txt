@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r111.py", line 197, in <module>
+    f"| `{CODE}` (tài liệu) và commit sổ của lượt này | không chạy test (cây mã bằng cây của sàn `{FLOOR_TREE}`: {FLOOR[0]} thu thập, {FLOOR[1]} đạt, {FLOOR[2]} bỏ qua, {FLOOR[3]} subtest, đo ở lượt {N['floor_run']}); `$W/evidence/AD-60/doccheck-111.txt`; `$W/logs/AD-60r-*` (không kể tệp chứa token) "
+                                                                                                                                                                                                        ~^^^^^^^^^^^^^
+KeyError: 'floor_run'

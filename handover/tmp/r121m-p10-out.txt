@@ -1,0 +1,13 @@
+##### 'sau chuỗi': 1 hit(s)
+@76090: …EAD`. Điều kiện vận hành: đối chiếu dòng «Lịch» với thực tế; nếu ứng dụng báo tạm dừng mà không có lượt nào tới thì báo chủ dự án. Lịch: ứng dụng báo `enabled` 1, `active` ở đầu lượt 119 và lượt 120 (sau chuỗi 15 lượt 74..88 báo tạm dừng); tiếp tục kiểm bằng `automation_check.py` ở đầu lượt 121, không tự tạo lịch mới.
+
+## 1. Ủy quyền, phạm vi và cách điều hành
+
+Chủ dự án giao ngày 11/12/2026: toàn quyền hoàn thiện AMC, tự quyết, tự chạy định kỳ 15 phút một lần, kiêm bảo mật, kiểm thử, dọn và tối ưu, vừa làm vừa nghiên cứu; sau đó nâng cấp thành điều hành toàn bộ sản phẩm (mandate V2) và yêu cầu mọi thứ nằm trên `main`.
+
+-…
+
+##### '| Lịch |': 1 hit(s)
+@22300: …g repo thật (5333125 token và 47 lần dùng công cụ); script chốt của lượt do một tác tử viết trên bản sao (29462330 token và 165 lần dùng công cụ); ứng dụng báo lịch `enabled` 1, `active` ở đầu lượt |
+| Lịch | Lời gọi vẫn trùng khít với bản sao (lần kiểm gần nhất 16/12/2026 lúc 06:30). Ứng dụng báo `enabled` 1, trạng thái `active` ở đầu lượt 119 và lượt 120 (lượt 120 mở lúc 06:30, 84 phút sau khi lượt 119 nhả khóa lúc 05:05:58), lượt thứ ba mươi hai liên tiếp báo hoạt động trở lại. Một trăm hai mươi lượt định kỳ có khóa tính đến lượt này; trong đó một trăm mười tám lượt có tiến triển và hai lượt có khóa mà không ra kết qu…
+

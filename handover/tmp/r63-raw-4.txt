@@ -1,0 +1,10 @@
+## 4. Cách diễn đạt mức bằng chứng
+
+Thang L0 đặc tả → L1 có mã → L2 kiểm kỹ thuật → L3 tích hợp đã xác minh → L4 nghiệm thu nghiệp vụ → L5 cho phép production → L6 giá trị thương mại. Vòng tự động chỉ tạo được bằng chứng tới L3.
+
+- Việc làm trong vòng này đạt tối đa "kiểm kỹ thuật trong môi trường phát triển". Không gọi là nghiệm thu nghiệp vụ, không gọi là đã thay được nhân viên Marketing.
+- Hai bộ đếm "AI-qualified runtime" và "Business-accepted Marketing Work Units" không đổi vì hoạt động của vòng tự động. "AI-qualified static editorial" giữ con số đã ghi ở lộ trình.
+- Ghi số từ output thật của lệnh, không chép tay SHA hay số đếm. Ghi commit, câu lệnh, số test, giới hạn.
+- Model mẫu Qwen2.5-0.5B là model trình diễn; đầu ra của nó chưa phải chất lượng nghề nghiệp. Ghi đúng như vậy bên cạnh mọi kết quả dùng nó.
+- Tự phản biện của cùng một AI khác với review độc lập. Không nói có nhiều agent độc lập tham gia khi thực tế chỉ có một mô hình, một phiên.
+

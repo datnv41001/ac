@@ -1,0 +1,77 @@
+NOTE: /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r130-clone exists from an earlier attempt; this attempt clones into /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r130-clone-15
+=== setup (attempt 8, clone /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r130-clone-15) ===
+input copy agent-130-facts.txt: sha256[:16] 4dd3f579dc009392
+input copy r130m-usage-agents.json: sha256[:16] f371f3ae92df3cfb
+evidence copy AD-59/labels-129.txt
+log copy run-tally.log
+log copy run-tally.folded
+automation log of this run: COPIED from the REAL logs/AD-59o-automation.log of run 129 as the rehearsal stand-in (part A skips the automation check)
+fictitious lock 2026-12-18T10:41:59 (release of run 129 at 08:28:52: gap 133 minutes); backup/HEAD.txt = 7dbd3be
+r130-w ready under C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r130-w
+tool in workspace identical: run_close.py
+tool in workspace identical: run_docs_lib.py
+tool in workspace identical: r130.py
+tool in workspace identical: r130_sheet.py
+tool in workspace identical: r130_messages.py
+tool in workspace identical: r130_spotcheck.py
+tool in workspace identical: r130_evidence.py
+tool in workspace identical: r130_previewdiff.py
+tool in workspace identical: r72_guard.py
+tool in workspace identical: r117_dupecheck.py
+tool in workspace identical: doc_shape_check.py
+=== part A (rehearsal: the REAL runtime fingerprint check at the head of the clone) ===
+A start 10:52:01
+REHEARSAL: no lock taken (run-begin is the main session's step), no model measure, no automation check
+RESULT: APPROVED
+A end 10:52:08
+=== dry run of r130.py — part C without WRITE=1 stops here for the preview reading ===
+REHEARSAL: the model after-measure is NOT taken (its tool lists Docker containers; off limits in the records rehearsal); the placeholder of the setup stands
+dry run exit 0 (log /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r130-w/logs/AD-61a-dry-1.out)
+r130: ledger lines 31, archive lines 5, lesson lines 0, problems 0
+dry run complete
+STOP HERE: the main session reads /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r130-w/tmp/r130_preview.txt span by span, then re-runs with WRITE=1
+C end 10:52:13
+preview lines: 48
+=== preview diff against the records of run 129 (the main session reads it in the real run) ===
+205 lines (214 wrapped), 58623 chars -> r130-reh-8-previewdiff.txt
+=== part C (WRITE=1: dupe check, real write on the clone, shape check, guard, messages, records commit) ===
+written
+record documents with 0 unterminated rows: 3
+guard counters from the closing: GUARD 130 128 2 45 7 31 62 26
+protected ledger sections identical to HEAD: 6
+sections changed: ['## 0. Trạng thái hiện tại', '## 7. Hạng mục', '## 8. Phiếu hạng mục đang làm', '## 12. Bảng điều khiển và chi phí']
+archive numstat: 0 removed, 5 added
+token and secret scan of the diff: clean
+counters [130, 128, 2, 45, 7, 31] | items 62 | DONE 26
+records subject: 279 chars | body 2999 chars | title 242 chars | cell 3148 chars | head 7dbd3be | numstat ledger (37, 13) archive (5, 0) | preview 31/5
+7d4c61f 2026-12-18 10:52:31 +0700 AD-61 run 130 records: AD-61 opened by its 15-field sheet in section 8 before any code (first de
+7dbd3be 2026-12-18 08:28:43 +0700 AD-59 run 129 records: AD-59 closed at L3 in lab on the measurements of run 128 (full PostgreSQL
+07d6810 2026-12-18 08:28:30 +0700 AD-59 closed at L3 in lab: Thanh toán giả định, hóa đơn, hoàn tiền và nhắc nợ t
+REHEARSAL END (no backup, no release)
+C end 10:52:31
+=== release simulated (backup/HEAD updated, fictitious lock removed, fictitious release log) ===
+=== spot check ===
+ok    citation AGENTS.md:60 still holds
+ok    citation AGENTS.md:69 still holds
+ok    citation AGENTS.md:71 still holds
+ok    matrix rows 13 and 19 and the upkeep rule still hold
+ok    no token shape in a record document
+ok    no token shape in a record document
+ok    the evidence files of this run exist
+ok    the protected ledger sections are identical to the parent
+=== spot check with the seeds (each must end with a RED line at column 0 and exit 0; a crash is a faulty seed) ===
+seeds found in the tool: 1 2 3 4 5 6 7 8 9 10 
+seed 1: red as intended | RED   section-7 tally equals the section-12 row | (62, 33, 0)
+seed 2: red as intended | RED   counter Trong đó có tiến triển | 127
+seed 3: red as intended | RED   the caps of fields 10 and 11 hold and equal the facts | (720, 450)
+seed 4: red as intended | RED   journal row of run 130: first row, six cells, both ends | 5 separators
+seed 5: red as intended | RED   the carried decision item still reads 14 rows naming AD-59 | 
+seed 6: red as intended | RED   decision row of run 130: first row, six cells, five parts and the G-9 waiting rule | 6
+seed 7: red as intended | RED   checkpoint: the tools and documents of run 131, the automation check moved to 131 | 
+seed 8: red as intended | RED   the sheet of AD-61 stands in section 8, after the sheet of AD-35 | (209, 231, 15)
+seed 9: red as intended | RED   section-7 tally equals the section-12 row | (62, 32, 1)
+seed 10: red as intended | RED   the stale ordinals are gone ledger-wide | 2
+=== evidence (post-release tool on the simulated release) ===
+evidence of run 130: 12 files incl. labels-130.txt; tools hashed: 8; evidence files hashed: 16; dry logs: 1
+skipped: []
+rehearsal REAL (attempt 8) end 10:52:45

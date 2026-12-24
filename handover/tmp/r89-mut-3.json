@@ -1,0 +1,1 @@
+{"file": "app/support_flags.py", "after": "def require_staff_reader(", "old": "    if membership.role == \"client_viewer\":", "new": "    if membership.role == \"never_role\":"}

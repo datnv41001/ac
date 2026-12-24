@@ -1,0 +1,36 @@
+## 10. Việc thuộc chủ dự án
+
+Không tự làm; chỉ chuẩn bị tài liệu và phép thử để chủ dự án quyết. Khi cần quyền mới, ghi ở đây nội dung cần duyệt, bằng chứng hiện có, phương án đề xuất và việc có thể tiếp tục độc lập.
+
+| Việc | Vì sao thuộc chủ dự án | AMC đã chuẩn bị |
+|---|---|---|
+| Cho phép tải và ghim một mô hình địa phương mạnh hơn để đánh giá năng lực AI trong lab | Tải trọng số ngoài phạm vi đã duyệt; chi phí phần cứng và điện | Đo của model trình diễn ở AD-01, AD-25; nghiên cứu vai mạnh hơn đã có trong `docs/evaluation/` |
+| Đẩy `main` lên GitHub hoặc sao lưu từ xa | `AGENTS.md`: người bảo trì được ủy quyền mới cập nhật `main`; cần kiểm định lại fingerprint của đúng cây đó | Lịch sử tuyến tính trên `main`; bundle cục bộ sau mỗi commit |
+| Chọn mô hình, phần cứng, ngân sách mô hình cho production | Chi tiêu và chất lượng đầu ra | Kết quả đo của AD-25 |
+| Đầu nối thật: OAuth, đăng bài, quảng cáo, email, CRM | Quyền nền tảng, chi tiêu, tác động bên ngoài | Thiết kế và phép thử ở sandbox; ghi ngoài vẫn bị từ chối |
+| Thanh toán: PSP, hóa đơn, thuế | Tài chính, pháp lý | AD-08 chỉ làm entitlement trong sandbox |
+| Pháp lý: DPA, quyền riêng tư, quyền sử dụng nội dung, consent | Pháp lý và dữ liệu khách | AD-15, AD-19 |
+| Triển khai production: KMS, TLS, sao lưu, giám sát | Hạ tầng và vận hành | AD-16, AD-17, AD-18 |
+| MFA/SSO, khôi phục tài khoản, email thật | Chọn nhà cung cấp danh tính | Bảng gap khi làm AD-10 |
+| Nghiệm thu nghiệp vụ, pilot, người dùng thật; H801 | Người có thẩm quyền nghiệp vụ; H801 giữ `WORK_ORDER_PENDING` | Bộ chuẩn bị pilot đối chiếu ở AD-32 |
+| Đánh giá bảo mật độc lập, tải, phục hồi | Reviewer độc lập | AD-04, AD-05, AD-19 |
+| Phát hành adapter hay manifest mới; sửa nguồn đóng băng; lớp tích hợp nhiều nhà cung cấp mô hình | Làm hết hiệu lực manifest đã ghim; chi phí và dữ liệu gửi cho nhà cung cấp | Đề xuất trong ADR khi có hạng mục cần; không kích hoạt |
+| Thay đổi điều lệ 49 module, 37 vai trò, 24 workflow | Phạm vi chính thức | Đề xuất kèm bằng chứng ở AD-10, AD-12, AD-31; không tự áp dụng |
+| Duyệt quyền cho lệnh của lịch nếu ứng dụng hỏi | Quyền của máy và tài khoản | Chưa quan sát được lượt định kỳ nào làm việc tới nơi |
+| Bật lại lịch tự động trên trang Automations | Trạng thái bật hay tắt của lịch không đổi được bằng công cụ của phiên; lần kiểm tra 11/12/2026 lúc 10:33 cho thấy đang tạm dừng | Lời gọi mới đã lưu và trùng khít với bản trong repo; sổ và lưu trữ đã sẵn sàng cho lượt kế |
+
+Dòng "Bật lại lịch tự động" đã xong: lịch đang bật từ trước lần kiểm tra 11/12/2026 lúc 10:48.
+
+Dòng "Duyệt quyền cho lệnh của lịch nếu ứng dụng hỏi": đã quan sát ở lượt định kỳ 11:43 ngày 11/12/2026, không lệnh nào bị hỏi phê duyệt; tiếp tục ghi ở lưu trữ phần F.
+
+**Gói quyết định.** Khi cần quyền mới, không chỉ báo bị chặn. Lập một gói 11 trường trong [`AMC-DECISION-PACKAGES.md`](AMC-DECISION-PACKAGES.md) rồi thêm một dòng vào bảng: vấn đề; vì sao quyền hiện tại không đủ; các phương án; phương án đề xuất; chi phí; rủi ro; phạm vi quyền cần bổ sung; tiêu chí nghiệm thu; điều kiện dừng; phương án rollback; việc tiếp tục được khi chưa duyệt. Vòng tự động không tự cấp thêm quyền.
+
+| Việc | Vì sao thuộc chủ dự án | AMC đã chuẩn bị |
+|---|---|---|
+| XD-01 · Sao lưu ngoài ổ đĩa | Thiết bị ngoài, tài khoản lưu trữ và quyền đẩy `main` | Gói XD-01; phép thử phục hồi ở [`AMC-AUTO-DEV-BACKUP.md`](AMC-AUTO-DEV-BACKUP.md) |
+| XD-02 · Model mạnh hơn và phần cứng | Tải trọng số khác, image khác, chi tiêu | Gói XD-02 bản nháp; số đo từ AD-25, AD-35, AD-36 |
+| XD-03 đến XD-05 · Pilot nghiệp vụ, tích hợp marketing, production | Người dùng thật, quyền nền tảng, hạ tầng | Chưa đủ dữ liệu; AD-32, AD-06 đến AD-09, AD-16 đến AD-18 |
+| Duyệt sáu đề xuất G-1 đến G-6 | Lời gọi, mục 1, 3, 5 của sổ và Master Instructions không do vòng tự động sửa | Nội dung cũ và mới từng chỗ ở lưu trữ phần G |
+
+Dòng "Duyệt sáu đề xuất G-1 đến G-6" đã xong: chủ dự án duyệt cả sáu lúc 11:37 ngày 11/12/2026; các đề xuất đã được áp dụng.
+

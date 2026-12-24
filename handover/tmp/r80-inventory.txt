@@ -1,0 +1,28 @@
+app | quote | 34
+app | proposal | 24
+app | service_catalog\|service catalog | 0
+app | báo giá | 21
+app | sales_order\|sales order | 0
+app | annex\|phụ lục | 0
+app | hóa đơn\|hoá đơn\|invoice | 5
+migrations | quote | 4
+migrations | proposal | 1
+migrations | service_catalog\|service catalog | 0
+migrations | báo giá | 0
+migrations | sales_order\|sales order | 0
+migrations | annex\|phụ lục | 0
+migrations | hóa đơn\|hoá đơn\|invoice | 2
+tests | quote | 61
+tests | proposal | 50
+tests | service_catalog\|service catalog | 0
+tests | báo giá | 36
+tests | sales_order\|sales order | 0
+tests | annex\|phụ lục | 3
+tests | hóa đơn\|hoá đơn\|invoice | 7
+scripts | quote | 7
+scripts | proposal | 2
+scripts | service_catalog\|service catalog | 0
+scripts | báo giá | 4
+scripts | sales_order\|sales order | 0
+scripts | annex\|phụ lục | 0
+scripts | hóa đơn\|hoá đơn\|invoice | 0

@@ -1,0 +1,14 @@
+logs/AD-60b-mutate.log [2189 chars, 12 lines] | result: RESULT: 5 of 5 mutations killed | KILLED 5 SURVIVED 0 | functions: ['add_prospect', 'decide', 'edit_prospect', 'record_outcome', 'set_status']
+evidence/AD-60/mutate-93.log [2189 chars, 12 lines] | result: RESULT: 5 of 5 mutations killed | KILLED 5 SURVIVED 0 | functions: ['add_prospect', 'decide', 'edit_prospect', 'record_outcome', 'set_status']
+logs/AD-60c-mutate.log [2148 chars, 14 lines] | result: RESULT: 4 of 6 mutations killed | KILLED 4 SURVIVED 2 | functions: ['add_draft', 'check_draft', 'mark_draft', 'revise_draft']
+evidence/AD-60/mutate-94.log [2148 chars, 14 lines] | result: RESULT: 4 of 6 mutations killed | KILLED 4 SURVIVED 2 | functions: ['add_draft', 'check_draft', 'mark_draft', 'revise_draft']
+logs/AD-60d-mutate.log [2735 chars, 17 lines] | result: RESULT: 6 of 6 mutations killed | KILLED 6 SURVIVED 0 | functions: ['add_agreement', 'approve_agreement', 'check_draft', 'record_contract', 'revise_agreement', 'revise_draft']
+evidence/AD-60/mutate-95.log [2735 chars, 17 lines] | result: RESULT: 6 of 6 mutations killed | KILLED 6 SURVIVED 0 | functions: ['add_agreement', 'approve_agreement', 'check_draft', 'record_contract', 'revise_agreement', 'revise_draft']
+logs/AD-60e-mutations.log [1884 chars, 12 lines] | result: RESULT: 4 of 5 mutations killed | KILLED 4 SURVIVED 1 | functions: ['add_task', 'assignee_of', 'finish_task', 'reassign_task']
+logs/AD-60e-mutations-b.log [268 chars, 4 lines] | result: RESULT: 1 of 1 | KILLED 1 SURVIVED 0 | functions: []
+evidence/AD-60/mutate-96.log [1884 chars, 12 lines] | result: RESULT: 4 of 5 mutations killed | KILLED 4 SURVIVED 1 | functions: ['add_task', 'assignee_of', 'finish_task', 'reassign_task']
+evidence/AD-60/mutate-b-96.log [268 chars, 4 lines] | result: RESULT: 1 of 1 | KILLED 1 SURVIVED 0 | functions: []
+logs/AD-60f-mutations.log [1712 chars, 10 lines] | result: RESULT: 4 of 4 mutations killed | KILLED 4 SURVIVED 0 | functions: ['add_outcome', 'reconcile_outcome', 'totals']
+evidence/AD-60/mutate-97.log [1712 chars, 10 lines] | result: RESULT: 4 of 4 mutations killed | KILLED 4 SURVIVED 0 | functions: ['add_outcome', 'reconcile_outcome', 'totals']
+logs/AD-60p-mutations.log [3847 chars, 21 lines] | result: RESULT: 8 of 8 mutations killed | KILLED 8 SURVIVED 0 | functions: ['outcome_view', 'reconcile_outcome', 'totals', 'withdraw_outcome']
+evidence/AD-60/mutations-109.log [3847 chars, 21 lines] | result: RESULT: 8 of 8 mutations killed | KILLED 8 SURVIVED 0 | functions: ['outcome_view', 'reconcile_outcome', 'totals', 'withdraw_outcome']

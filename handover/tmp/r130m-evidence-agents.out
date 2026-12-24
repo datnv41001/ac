@@ -1,0 +1,7 @@
+c66857d77604f7e31033b0c3990a32a491d1a48aa5b3ff28053cd8305762c20f  evidence/AD-61/agent-130-read.txt  <-  $W/tmp/agent-130-read.txt  (145858 bytes; the reader agent)
+4dd3f579dc00939213299f8f931024c418e35dc1091dd48b6bb37c79743c784c  evidence/AD-61/agent-130-facts.txt  <-  $W/tmp/agent-130-facts.txt  (46289 bytes; the facts agent)
+8ea269d3e430ca632becb25d0ccb8cb3422bfbeef804ffbf3fae4f58784042b4  evidence/AD-61/agent-130-records.txt  <-  $W/tmp/agent-130-records.txt  (22740 bytes; the records agent)
+3aa11d6fd59230b4392cce3dca2856627ac8f37678e382ec9b8ff086cd35105b  evidence/AD-61/agent-130-facts-final.txt  <-  $W/tmp/agent-130-facts-final.txt  (2364 bytes; the facts agent)
+c4961919f5d0c1a9bfd078ee7d5a7fd939e8386ad1ff1f5adb7da39796eeda9d  evidence/AD-61/agent-130-records-final.txt  <-  $W/tmp/agent-130-records-final.txt  (3125 bytes; the records agent)
+b801bc1243d77f6f7d4a477614372b54fc8a68c323e3b7b6d87510ee54bd0b19  evidence/AD-61/agents-usage-130.txt  <-  written by $W/tmp/r130m_usage_evidence.py (sha256 6d45694f9146efa181f8db95660f8152465177bc8a75b45b17386ac2bcaeb1a3); numbers summed from the application's records, cross-checked by assertions
+agent reports of run 130 in the evidence: 5 files + 1 usage file(s) + agent-130-reports-sha256.txt

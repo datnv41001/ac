@@ -1,0 +1,12 @@
+C start 20:00:02 | lock started 2026-12-18T19:57:45 | shape 1
+REHEARSAL: the model after-measure is NOT taken (its tool lists Docker containers; off limits in the records rehearsal); the placeholder of the setup stands
+facts of run 132 measured (item shape): closing facts at C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r132-rec-w-red\tmp\r132-closing-facts.json, selected texts at C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r132-rec-w-red\tmp\r1
+r132_texts_fill: filled 36 placeholders from 40 closing facts and the clock; journal 2747 chars, checkpoint_notes 420 chars, story_tail 179 chars -> r132-texts-filled.json
+dry run exit 0 (log /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r132-rec-w-red/logs/AD-61c-dry-1.out)
+r132: ledger lines 19, archive lines 2, lesson lines 0, problems 0
+dry run complete
+dry run: 2 rows after the section row of line 253; nothing written
+| 132 | `fb9b069` | 8 (T-06, phần hai) | `tests/test_support_desk.py::test_the_audit_listing_of_a_tenant_holds_the_events_of_that_tenant_only` | đạt | đạt | Hai
+| 132 | `fb9b069` | 8 (T-06, phần hai) | `tests/test_support_desk.py::test_at_the_database_the_owner_of_another_tenant_reads_no_audit_event_of_this_tenant` | bỏ
+STOP HERE: the main session reads /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r132-rec-w-red/tmp/r132_preview.txt span by span, then re-runs with WRITE=1
+C end 20:00:04

@@ -1,0 +1,59 @@
+=== REAL-MODE-SHAPE check of the five lock-phase scripts (REHEARSAL unset, R = the scratch clone, W = the real W without a lock: each must stop at «LOCK MISSING», its first check after the tree check, never «unbound variable»; nothing is written before it) ===
+REAL-MODE-SHAPE ok: r132_a.sh stopped at «LOCK MISSING (run-begin must have been taken by the main ses» (exit 1)
+REAL-MODE-SHAPE ok: r132_item.sh stopped at «LOCK MISSING» (exit 1)
+REAL-MODE-SHAPE ok: r132_lab.sh stopped at «LOCK MISSING» (exit 1)
+REAL-MODE-SHAPE ok: r132_mutate.sh stopped at «LOCK MISSING» (exit 1)
+REAL-MODE-SHAPE ok: r132_c.sh stopped at «LOCK MISSING» (exit 1)
+=== setup (item, attempt 2, clone /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r132-rec-clone) ===
+tools copied: 65 (run_close, run_docs_lib, every r132 tool, byte-identical)
+reader report: NOT THERE YET (no real file)
+reader report: PLACEHOLDER (428 lines, counted by command from the ledger at cef150e)
+usage JSON: NOT THERE YET (no real file)
+usage JSON: PLACEHOLDER (reader 0 token)
+texts of the main session (both shapes in one file): REAL copy of r132-texts.json (sha256[:16] 4e4a8c114fc4cbcf)
+labels-131.txt copied from the real evidence (public)
+automation log: the REAL log of run 131 (same document, same check)
+fictitious run lock: item=AD-61 started 2026-12-18T19:50:15 (release of run 131 at 16:46:43: gap 183 minutes); token fictitious
+item inputs: the REAL r132-item-files.txt, r132-item-tests.txt, r132-doc-ready.txt and r132-matrix-row.txt
+phase placeholders written (lab, mutations, default suite): REAL pre-lock bodies, first lines to rewrite with --default-tree
+r132-rec-w ready under C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r132-rec-w (clone C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r132-rec-clone, shape item)
+=== part A (rehearsal: the REAL fingerprint check at the head) ===
+A start 19:52:16
+REHEARSAL: no lock taken (run-begin is the main session's step), no model measure, no automation check (the placeholder logs of the rehearsal workspace stand)
+RESULT: APPROVED
+A end 19:52:20
+=== part ITEM (real copy + sha256 vs marker + ruff + targeted SQLite + item commit + tree equality + committed check) ===
+item files taken from: /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r132-clone
+pytest exit=0
+item message written: 1 item file, staged numstat {'tests/test_support_desk.py': (87, 0)}, new test functions 2, SQLite 2/2 (3.83 s), fingerprint 8102935b98cf no. 223 kept (no append, no migrate)
+ tests/test_support_desk.py | 87 ++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 87 insertions(+)
+tree of the item commit == tree of the clone commit: 156640262a10567337d3d48b0879e9bfadd68aaa
+RESULT: APPROVED
+5a0481a 2026-12-18 19:52:31 +0700 AD-61 part two tests: the audit events of one tenant stay out of the listing and out of the database read of another
+cef150e 2026-12-18 16:46:34 +0700 AD-61 run 131 records: review 8 lần thứ 16 và lần rà 32 lần thứ tư ở đầu lượt (hai bộ đếm 
+ITEM end 19:52:33
+phase placeholders rewritten: tree 5a0481a uncommitted=0 (lab, mutations, default)
+phase placeholders now name the item commit 5a0481a
+tool in workspace identical: run_close.py
+tool in workspace identical: run_docs_lib.py
+tool in workspace identical: r132.py
+tool in workspace identical: r132_texts_fill.py
+tool in workspace identical: r132_messages.py
+tool in workspace identical: r132_matrix.py
+tool in workspace identical: r132_item_message.py
+=== part C dry (facts -> fill -> --dry, stops here for the preview reading) ===
+r132_texts_fill: filled 34 placeholders from 40 closing facts and the clock; journal 2746 chars, checkpoint_notes 420 chars, story_tail 179 chars -> r132-texts-filled.json
+dry run exit 1 (log /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r132-rec-w/logs/AD-61c-dry-1.out)
+facts of run 132 measured (item shape): closing facts at C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r132-rec-w\tmp\r132-closing-facts.json, selected texts at C:\Users\PC\Documents\Codex\2026-11-23\o\outp
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r132-rec-w\tmp\r132.py", line 316, in <module>
+    AT = FILLED["numbers"]["at"]  # the stamp the texts carry (the clock of the filler): the rows and the texts name the same minute
+         ~~~~~~~~~~~~~~~~~^^^^^^
+KeyError: 'at'
+DRY RUN FAILED (1)
+PART C (DRY) FAILED (exit 1)
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r132-rec-w\tmp\r132.py", line 316, in <module>
+    AT = FILLED["numbers"]["at"]  # the stamp the texts carry (the clock of the filler): the rows and the texts name the same minute
+         ~~~~~~~~~~~~~~~~~^^^^^^
+KeyError: 'at'

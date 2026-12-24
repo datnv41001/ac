@@ -1,0 +1,23 @@
+=== headings
+1:# Brief truyền thông và pha thực thi PR & Influence trong sandbox (AD-09, AD-60; module MKT-14)
+9:## Hành trình và trạng thái
+23:## Lưu trữ và nâng cấp
+51:## API, giao diện và ma trận quyền
+72:## Mô hình đe dọa và ranh giới vận hành
+83:## Nghiệm thu và bằng chứng
+=== counts
+29: 2 lines
+route: 1 lines
+migration: 8 lines
+withdraw: 0 lines
+rút lại: 2 lines
+declared: 1 lines
+reconciled: 4 lines
+at_version_6: 1 lines
+influence_versions: 2 lines
+test_influence: 12 lines
+node: 0 lines
+007: 0 lines
+007_withdrawal: 0 lines
+L3: 3 lines
+L2: 0 lines

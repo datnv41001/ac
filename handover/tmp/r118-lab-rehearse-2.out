@@ -1,0 +1,19 @@
+lab rehearsal start 02:14:33 tree 3e48298 uncommitted=1
+lab arm pytest exit=0
+mutation 1 (add_tax_rate, a unique violation of the rate table is no longer caught on PostgreSQL): KILLED | pytest exit 1 | swapped: module app.billing_invoicing.add_tax_rate, Dependant .call, Dependant .call <- (500, 'Internal Se
+mutation 2 (add_tax_rate, the two refusals of a unique violation are swapped on PostgreSQL): KILLED | pytest exit 1 | swapped: module app.billing_invoicing.add_tax_rate, Dependant .call, Dependant .call <- Khoá yêu cầu đã đ
+mutation 3 (add_tax_rate, the two refusals of a unique violation are swapped on SQLite): SURVIVED | pytest exit 1 | swapped: module app.billing_invoicing.add_tax_rate, Dependant .call, Dependant .call <- HTTP errors raised: 4
+mutation 4 (add_tax_rate, a failure of another kind becomes a refusal on the rate route): KILLED | pytest exit 1 | swapped: module app.billing_invoicing.add_tax_rate, Dependant .call, Dependant .call <- (409, '{"detail":"Khoá yê
+mutation 5 (issue_invoice, the refusal of the database function (55000) is no longer a 409 on issuing): KILLED | pytest exit 1 | swapped: module app.billing_invoicing.issue_invoice, Dependant .call, Dependant .call <- (500, 'Inter
+mutation 6 (issue_invoice, the 409 of a lost race carries another text on issuing): KILLED | pytest exit 1 | swapped: module app.billing_invoicing.issue_invoice, Dependant .call, Dependant .call <- Đã đổi
+mutation 7 (issue_invoice, a failure of another kind becomes a refusal on issuing): KILLED | pytest exit 1 | swapped: module app.billing_invoicing.issue_invoice, Dependant .call, Dependant .call <- (409, '{"detail":"Hóa đơn đ�
+mutation 8 (void_invoice, the refusal of the database function (55000) is no longer a 409 on voiding): KILLED | pytest exit 1 | swapped: module app.billing_invoicing.void_invoice, Dependant .call, Dependant .call <- (500, 'Interna
+mutation 9 (void_invoice, the 409 of a lost race carries another text on voiding): KILLED | pytest exit 1 | swapped: module app.billing_invoicing.void_invoice, Dependant .call, Dependant .call <- Đã đổi
+mutation 10 (void_invoice, a failure of another kind becomes a refusal on voiding): KILLED | pytest exit 1 | swapped: module app.billing_invoicing.void_invoice, Dependant .call, Dependant .call <- (409, '{"detail":"Hóa đơn đã
+control replay (test_the_tax_rate_request_key_replays_without_a_second_write, no change at all): SURVIVED | pytest exit 1
+control race (test_a_write_that_lost_the_race_is_refused_and_the_loser_records_nothing, no change at all): SURVIVED | pytest exit 1
+control lost-issue (test_a_database_failure_of_another_kind_is_not_a_refusal_on_an_issue, no change at all): SURVIVED | pytest exit 1
+tree before the mutations: [' M tests/test_billing_invoicing.py'] | after: [' M tests/test_billing_invoicing.py']
+RESULT: 9 of 10 mutations killed; controls that stayed green: 3 of 3
+mutation driver exit=1
+lab rehearsal end 02:16:13

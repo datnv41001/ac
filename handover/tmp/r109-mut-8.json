@@ -1,0 +1,1 @@
+{"file": "app/influence_execution.py", "after": "def totals(", "old": "chosen = [row for row in rows if row.status == status]", "new": "chosen = [row for row in rows if row.status != status]"}

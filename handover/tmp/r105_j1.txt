@@ -1,0 +1,19 @@
+tests\browser_influence_execution.py:762: in test_staff_plan_event_tasks_and_finish_them_from_the_page
+    assert re.search(r"Hạn: 20/12/2026,? 09:30", first.inner_text()), first.inner_text()
+E   AssertionError: Đặt lịch chụp hình sản phẩm · Cần làm
+E     
+E     Người phụ trách: Tôi · Hạn: 09:30 20/12/26
+E     
+E     Phiên bản: 1 · Lập lúc 04:37 15/12/26 bởi 0fc2d638 · sửa lần cuối 04:37 15/12/26
+E     
+E     Đổi người phụ trách
+E     Ghi đã hoàn thành
+E   assert None
+E    +  where None = <function search at 0x000001A82C858360>('Hạn: 20/12/2026,? 09:30', 'Đặt lịch chụp hình sản phẩm · Cần làm\n\nNgười phụ trách: Tôi · Hạn: 09:30 20/12/26\n\nPhiên bản: 1 · Lập lúc 04:37 15/12/26 bởi 0fc2d638 · sửa lần cuối 04:37 15/12/26\n\nĐổi người phụ trách\nGhi đã hoàn thành')
+E    +    where <function search at 0x000001A82C858360> = re.search
+E    +    and   'Đặt lịch chụp hình sản phẩm · Cần làm\n\nNgười phụ trách: Tôi · Hạn: 09:30 20/12/26\n\nPhiên bản: 1 · Lập lúc 04:37 15/12/26 bởi 0fc2d638 · sửa lần cuối 04:37 15/12/26\n\nĐổi người phụ trách\nGhi đã hoàn thành' = inner_text()
+E    +      where inner_text = <Locator frame=<Frame name= url='http://127.0.0.1:55415/?workspace=1148871a-99f6-4b3f-a875-14aa3269134a#/influence?cam...l:has-text="Autumn serum launch, event tasks"i >> .influence-task >> internal:has-text="Đặt lịch chụp hình sản phẩm"i'>.inner_text
+=========================== short test summary info ===========================
+FAILED tests/browser_influence_execution.py::test_staff_plan_event_tasks_and_finish_them_from_the_page[sqlite]
+1 failed in 7.16s
+pytest exit=1

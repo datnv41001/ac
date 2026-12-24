@@ -1,0 +1,33 @@
+### section starts at line 20: '## D\xf2ng thi\u1ebfu, x\u1ebfp cho AD-05'
+### line 20 [28]
+## Dòng thiếu, xếp cho AD-05
+
+### line 21 [0]
+
+
+### line 22 [219]
+1. Quét từng loại tài nguyên (nhãn hiệu, chiến dịch, tác vụ, tài liệu, tri thức, vết, kỹ năng, bí mật, biên nhận hành động) với người dùng của tenant khác: đọc, ghi, duyệt đều bị từ chối; chạy trên SQLite và PostgreSQL.
+
+### line 23 [74]
+2. Người của khách này không duyệt được thay khách khác trong cùng tenant.
+
+### line 24 [110]
+3. Quét các điểm cuối nhận mã định danh từ thân yêu cầu: mã của người khác không đổi được phạm vi đã xác minh.
+
+### line 25 [145]
+4. Một lời dẫn trong đầu ra mô hình hoặc trong tham số công cụ không đổi được chính sách, vai trò, phạm vi OAuth, ngân sách hay quyết định duyệt.
+
+### line 73 [635]
+| 53 | `3ccffe8` | 2 | `tests/test_client_reviewer_other_approvals.py::test_client_reviewer_cannot_decide_on_the_other_approval_paths` | đạt | đạt | Người duyệt của khách thứ nhất trong một tenant agency (có quyền bình luận và quyết định) gửi bốn quyết định lên đối tượng của khách thứ hai trong cùng tenant: duyệt kế hoạch chiến dịch, quyết định phiên bản tri thức, quyết định mục tiêu công ty, duyệt yêu cầu hành động; cả bốn trả 404 và không gì được ghi (kế hoạch vẫn chờ duyệt, hai đối tượng không có sự kiện mới, yêu cầu vẫn ở trạng thái đề xuất); đối chứng: chủ tenant quyết định cả bốn đối tượng bằng chính bốn thân yêu cầu đó |
+
+### line 74 [570]
+| 53 | `3ccffe8` | 1 | `tests/test_cross_tenant_resource_sweep.py::test_user_of_another_tenant_cannot_write_this_tenants_knowledge_with_a_valid_body` | đạt | đạt | Chủ của một tenant khác gửi bốn lệnh ghi tri thức dưới đường dẫn của tenant này với thân hợp lệ: tạo hai bản sửa đổi (thị trường, sản phẩm), quyết định một phiên bản tri thức, quyết định một mục tiêu công ty; cả bốn trả 404 và không gì được ghi (danh sách theo loại, sự kiện của hai đối tượng và danh sách mục tiêu đều như cũ); đối chứng: chủ của tenant này gửi đúng bốn thân đó thì cả bốn được chấp nhận |
+
+### line 81 [561]
+| 56 | `b41a1d6` | 3 | `tests/test_storyboard_distribution.py::test_landing_form_names_only_a_visit_of_this_visitor` | bỏ qua (chỉ PostgreSQL) | đạt | Trường `visit_id` của route gửi biểu mẫu Landing (`…/studio/production/<pid>/submissions`): lượt truy cập thật của Landing của khách kia trong cùng tenant, lượt truy cập của người dùng khác trên chính phân phối này, và một mã không tồn tại đều nhận 409, không gì được ghi (số gửi hợp lệ đo được vẫn là một); đối chứng: form của luồng gốc, với lượt truy cập của chính người gửi, vẫn được chấp nhận khi gửi lại |
+
+### line 83 (300) [300]
+Phép đối chứng của lượt 26 (đã hoàn nguyên): bỏ chính sách `review_plan_context` trong cơ sở dữ liệu lab thì phép thử đỏ ở khối đầu tiên (1/1); khôi phục bằng cách chạy lại tệp migration 027: định nghĩa giống hệt bản trước khi bỏ (so sánh `pg_policies`), phép thử xanh lại (1/1). Nhánh SQLite không á
+
+### line 192 [335]
+Dòng 2 sau lượt 53: «có» cho đường bản ghi chia sẻ (lượt 29) và cho bốn đường duyệt khác (lượt 53, `3ccffe8`); còn bốn đường duyệt cần run thật. Dòng 1 sau lượt 53: «có» cho đọc, ghi và duyệt yêu cầu hành động (lượt 30) và cho ghi tri thức với thân hợp lệ (lượt 53); `previews` và `claim-desk/drafts` bởi người của tenant khác chưa đo.

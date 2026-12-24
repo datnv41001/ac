@@ -1,0 +1,284 @@
+--- a/tests/browser_billing.py
++++ b/tests/browser_billing.py
+@@ -26,6 +26,14 @@ after the grant, still holds the whole grant and is refused and read again, and
+ says why. The editor has neither new section, the viewer reads the ledger and is offered no action, and a client contact has no way
+ in; every expected amount is written the way the page writes money, from the formula the server computes with, in UTC, the zone of
+ the clock of the journey.
++The fourth journey (AD-59, part three) walks what the payments add: the owner issues the invoice of the first period and
++records one assumed payment with the outcome «Thất bại», which moves the card to «Đang nợ» with the tries left and the
++moment of the next one, and «Nhắc nợ» lists the three tries; running the due tries with «Thành công» pays the invoice and
++brings the card back to «Đang dùng»; the owner then asks for the refund of that payment, approves it with a note and
++records the reference, which opens the invoice again; a payment above what the invoice still owes is refused (409) and the
++page is read again before the server's message stands; the viewer reads the three new sections and is offered no action
++there, the editor is offered none of them, and a client contact has no way in; every amount and moment is read from what
++the API returned and from the clock of the journey, in UTC, the zone the browser runs in.
+ """
+ from datetime import datetime, timedelta, timezone
+ import json
+@@ -923,3 +931,266 @@ def test_owner_previews_a_change_and_writes_the_credit_ledger_through_the_page(a
+     assert (book["balance_minor"], book["expired_minor"]) == (151000, 50000)
+     (out / "browser-observations-balance.json").write_text(json.dumps(timing | {"readings": readings}, indent=2, ensure_ascii=False) + "\n",
+                                                            encoding="utf-8", newline="\n")
++
++@pytest.fixture
++def pay_clock(monkeypatch):
++    """The journey clock of this file, set on the module of part three too: its routes read the clock under their own name,
++    the way the tests of the routes do."""
++    from app import billing, billing_invoicing, billing_payments
++
++    held = Clock()
++    monkeypatch.setattr(billing, "clock", held)
++    monkeypatch.setattr(billing_invoicing, "clock", held)
++    monkeypatch.setattr(billing_payments, "clock", held)
++    return held
++
++
++@pytest.mark.parametrize("api", ["sqlite"], indirect=True)
++def test_owner_pays_fails_runs_dunning_and_refunds_through_the_page(api, agency, pay_clock, tmp_path):
++    owner, base, ((alice, a), (bob, b)) = agency
++    editor = account(api, "Editor")
++    invite_member(api, base, owner["headers"], editor["headers"], email=editor["email"], role="editor")
++    viewer = account(api, "Viewer")
++    invite_member(api, base, owner["headers"], viewer["headers"], email=viewer["email"], role="viewer")
++    out = Path(os.getenv("AMC_BILLING_SCREENSHOTS", tmp_path))
++    out.mkdir(parents=True, exist_ok=True)
++    timing = {"synthetic": True, "viewports": [[1440, 900], [820, 1000], [390, 844]], "themes": ["light", "dark"], "steps": {}}
++    readings = []
++
++    def utc_moment(held):
++        """The way the page writes a moment of part three: the day first, in UTC, with the zone named."""
++        return f"{held:%d/%m/%Y %H:%M} UTC"
++
++    with local_api() as origin, sync_playwright() as pw:
++        browser = pw.chromium.launch(executable_path=os.getenv("AMC_BROWSER_EXECUTABLE") or None)
++        try:
++            def open_desk(actor):
++                # The browser runs in UTC, the zone of the clock of the journey: a moment read from the page means the same
++                # instant whatever the zone of the machine is.
++                page = browser.new_page(viewport={"width": 1440, "height": 900}, timezone_id="UTC")
++                page.goto(origin + "/?workspace=" + owner["tenant"] + "#/billing")
++                login = page.locator("#login-form")
++                login.get_by_label("Email").fill(actor["email"])
++                login.get_by_label("Mật khẩu").fill(actor["password"])
++                login.get_by_role("button").click()
++                return page
++
++            def card(page):
++                return page.locator("#billing-subscription article")
++
++            def bill(page, number):
++                return page.locator(f'#billing-invoices article[data-number="{number}"]')
++
++            def money(minor):
++                """The way the page writes an amount of minor units: «1.990,00»."""
++                digits = str(minor).zfill(3)
++                head = digits.lstrip("-")[:-2]
++                return ("-" if minor < 0 else "") + re.sub(r"\B(?=(\d{3})+(?!\d))", ".", head) + "," + digits[-2:]
++
++            def settled(page, stage):
++                # Reduced motion shortens every transition to a hundredth of a millisecond; a style read before it ends still shows
++                # the theme that was just left, and finished transitions may stay listed while the page draws no frame.
++                try:
++                    page.wait_for_function("() => !document.getAnimations().some(a => a.playState !== 'finished')", timeout=5000)
++                except Error:
++                    left = page.evaluate("""() => document.getAnimations().filter(a => a.playState !== 'finished').map(a => ({name: a.animationName || a.transitionProperty,
++                        state: a.playState, target: a.effect?.target?.tagName + '#' + a.effect?.target?.id + '.' + a.effect?.target?.className,
++                        time: String(a.currentTime)}))""")
++                    raise AssertionError(f"{stage} {page.viewport_size}: animations left in the document: {left}") from None
++
++            def sideways(page):
++                """What lies beyond the right edge of the viewport, widest first (named in the failure of the reflow check)."""
++                return page.evaluate("""() => [...document.querySelectorAll('#billing-desk *')]
++                    .filter(el => el.getBoundingClientRect().right > innerWidth + 1)
++                    .sort((a, b) => b.getBoundingClientRect().right - a.getBoundingClientRect().right).slice(0, 5)
++                    .map(el => el.tagName + '.' + el.className + ' right=' + Math.round(el.getBoundingClientRect().right))""")
++
++            def audit(page, stage):
++                """The whole page as one member has it, the three sections of part three included: three widths, light and dark."""
++                section = page.locator("#billing-desk")
++                for width, height in ((1440, 900), (820, 1000), (390, 844)):
++                    page.set_viewport_size({"width": width, "height": height})
++                    page.evaluate("window.scrollTo(0, 0)")
++                    for mode in ("light", "dark"):
++                        page.emulate_media(color_scheme=mode, reduced_motion="reduce")
++                        expect(page.locator("html")).to_have_attribute("data-theme", mode)
++                        settled(page, stage)
++                        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"), (stage, width, mode, sideways(page))
++                        assert section.evaluate("el => el.scrollWidth <= el.clientWidth+1"), (stage, width, mode, sideways(page))
++                        report = contrast(page, "#billing-desk", f"payments-{stage}-{width}-{mode}")
++                        assert not report["failed"] and not report["unresolved"], report
++                        assert not no_motion(page)
++                        readings.append({"stage": stage, "viewport": [width, height], "theme": mode, "text_samples": report["checked"],
++                                         "minimum_ratio": report["minimum_ratio"], "contrast_failures": 0, "unresolved": 0, "running_motion": 0,
++                                         "reflow": True})
++                        section.screenshot(path=out / f"payments-{stage}-{width}-{mode}.png", animations="disabled")
++
++            # 1. The owner opens the desk: no subscription, the three sections of part three are closed with the other new
++            #    sections, and the only action offered is to subscribe.
++            manager = open_desk(owner)
++            desk = manager.locator("#billing-desk")
++            expect(manager.locator("#billing-title")).to_be_visible()
++            expect(desk.get_by_role("button")).to_have_text(["Đăng ký"])
++            expect(desk.locator("#billing-payments")).to_be_hidden()
++            expect(desk.locator("#billing-refunds")).to_be_hidden()
++            expect(desk.locator("#billing-dunning")).to_be_hidden()
++            audit(manager, "payments-empty")
++
++            # 2. The owner subscribes to Starter: period 1 opens with one draft invoice, which the owner issues from the
++            #    keyboard; with no rate of the tenant the total is the assumed price alone.
++            form = desk.locator(".billing-new")
++            assert form.get_by_label("Gói").input_value() == "sandbox-starter"
++            form.get_by_role("button", name="Đăng ký").press("Enter")
++            expect(card(manager)).to_contain_text("Thuê bao: Starter (sandbox)")
++            expect(bill(manager, 1).get_by_role("heading")).to_have_text("Hóa đơn số 1 · nháp")
++            bill(manager, 1).get_by_role("button", name="Phát hành").press("Enter")
++            expect(bill(manager, 1).get_by_role("heading")).to_have_text("Hóa đơn số 1 · đã phát hành")
++            bills = api.get(base + PATH + "/invoices", headers=owner["headers"]).json()
++            (one,) = [x for x in bills if x["number"] == 1]
++            total = one["total_minor"]  # every expected amount comes from what the API returned
++            expect(bill(manager, 1)).to_contain_text("Tổng cộng: " + money(total))
++
++            # 3. The owner records one assumed payment of the open invoice with the outcome «Thất bại»: the page reads
++            #    everything again, the card says «Đang nợ» with the tries left and the moment of the next one, and «Nhắc nợ»
++            #    lists the three tries with their due moments.
++            pay = desk.locator(".billing-payment")
++            expect(pay.get_by_label("Hóa đơn").locator("option")).to_have_text(["Hóa đơn số 1 (còn phải trả " + money(total) + ")"])
++            pay.get_by_label("Hóa đơn").select_option(one["id"])
++            pay.get_by_label("Số tiền").fill(str(total))
++            pay.get_by_label("Kết quả giả định").select_option("failed")
++            pay.get_by_label("Ghi chú").fill("Đợt thanh toán bị từ chối của sandbox")
++            started = monotonic()
++            pay.get_by_role("button", name="Ghi một lần thanh toán giả định").press("Enter")
++            expect(card(manager)).to_contain_text("Trạng thái: Đang nợ")
++            timing["steps"]["failed_pay_to_card_ms"] = round((monotonic() - started) * 1000)
++            expect(manager.locator("#billing-notice")).to_have_text("Đã ghi lần thanh toán giả định cho hóa đơn số 1: Thất bại")
++            expect(desk.locator(".billing-payments-list")).to_contain_text("Hóa đơn số 1 · " + money(total) + " · Thất bại")
++            schedule_read = api.get(base + PATH + "/dunning", headers=owner["headers"]).json()
++            days = schedule_read["policy"]["retry_days"]  # the spaces of the tries, as the server holds them
++            due_times = [pay_clock.now + timedelta(days=held) for held in days]
++            expect(card(manager)).to_contain_text(
++                "Trạng thái: Đang nợ · còn " + str(len(days)) + " lần thử, lần kế đến hạn lúc " + utc_moment(due_times[0]))
++            expect(desk.locator(".billing-attempts-list li")).to_have_text(
++                ["Lần thứ " + str(no + 1) + " · đến hạn lúc " + utc_moment(due_times[no]) + " · chờ đến hạn" for no in range(len(days))])
++            expect(desk.locator(".billing-dunning-panel")).to_contain_text(
++                "Khoảng ngày giữa các lần thử: " + " · ".join(str(held) for held in days))
++            audit(manager, "payments-due")
++
++            # 4. The clock brings the first try due; the owner runs the due tries with «Thành công»: one payment of what the
++            #    invoice still owes is recorded, the invoice is paid, the card is back to «Đang dùng», and the tries that
++            #    waited are stopped.
++            pay_clock.forward(days[0])
++            run = desk.locator(".billing-dunning-run")
++            run.get_by_label("Kết quả giả định").select_option("succeeded")
++            started = monotonic()
++            run.get_by_role("button", name="Chạy các lần đến hạn").press("Enter")
++            expect(card(manager)).to_contain_text("Trạng thái: Đang dùng")
++            timing["steps"]["run_to_card_ms"] = round((monotonic() - started) * 1000)
++            expect(manager.locator("#billing-notice")).to_have_text("Đã chạy 1 lần đến hạn")
++            expect(bill(manager, 1)).to_contain_text("Hóa đơn số 1 · đã trả")
++            expect(desk.locator(".billing-attempts-list li")).to_have_text([
++                "Lần thứ 1 · đến hạn lúc " + utc_moment(due_times[0]) + " · thành công",
++                "Lần thứ 2 · đến hạn lúc " + utc_moment(due_times[1]) + " · đã dừng",
++                "Lần thứ 3 · đến hạn lúc " + utc_moment(due_times[2]) + " · đã dừng"])
++            expect(desk.locator(".billing-open-dues")).to_contain_text("Chưa có hóa đơn mở nào còn phải trả.")
++
++            # 5. The payment of the run stands in the list of payments; the owner asks for its refund from the keyboard.
++            payments_read = api.get(base + PATH + "/payments", headers=owner["headers"]).json()["payments"]
++            (run_payment,) = [x for x in payments_read if x["note"] == "dunning"]
++            expect(desk.locator(".billing-payments-list")).to_contain_text(
++                "Hóa đơn số 1 · " + money(run_payment["amount_minor"]) + " · Thành công · mã tham chiếu " + run_payment["reference"]
++                + " · dunning · lúc " + utc_moment(datetime.fromisoformat(run_payment["created_at"])))
++            ask = desk.locator(".billing-refund-ask")
++            expect(ask).to_contain_text("Lần thanh toán của hóa đơn số 1 · đã thành công " + money(run_payment["amount_minor"])
++                                        + " · còn được hoàn " + money(run_payment["amount_minor"]))
++            ask.get_by_label("Số tiền").fill(str(run_payment["amount_minor"]))
++            ask.get_by_label("Lý do").fill("Khách hủy phần việc của kỳ này")
++            started = monotonic()
++            ask.get_by_role("button", name="Xin hoàn tiền").press("Enter")
++            expect(desk.locator(".billing-refunds-list")).to_contain_text("đã yêu cầu")
++            timing["steps"]["ask_to_list_ms"] = round((monotonic() - started) * 1000)
++            expect(manager.locator("#billing-notice")).to_have_text(
++                "Đã yêu cầu hoàn tiền " + money(run_payment["amount_minor"]) + " cho lần thanh toán của hóa đơn số 1")
++
++            # 6. The owner approves the request with a note, then records the reference: the invoice is open again.
++            (asked,) = api.get(base + PATH + "/payments", headers=owner["headers"]).json()["payments"][0]["refunds"]
++            decided = desk.locator(".billing-refund-decide")
++            decided.get_by_label("Ghi chú duyệt").fill("Đúng quy trình hoàn của sandbox")
++            started = monotonic()
++            decided.get_by_role("button", name="Duyệt").press("Enter")
++            expect(desk.locator(".billing-refunds-list")).to_contain_text("đã duyệt")
++            timing["steps"]["decide_to_list_ms"] = round((monotonic() - started) * 1000)
++            expect(manager.locator("#billing-notice")).to_have_text("Đã duyệt hoàn tiền " + money(asked["amount_minor"]))
++            recording = desk.locator(".billing-refund-record")
++            recording.get_by_label("Mã tham chiếu").fill("refund-" + run_payment["id"][:8])
++            started = monotonic()
++            recording.get_by_role("button", name="Ghi đã hoàn tiền").press("Enter")
++            expect(bill(manager, 1)).to_contain_text("Hóa đơn số 1 · đã phát hành")
++            timing["steps"]["record_to_invoice_ms"] = round((monotonic() - started) * 1000)
++            expect(manager.locator("#billing-notice")).to_have_text("Đã ghi hoàn tiền " + money(asked["amount_minor"])
++                                                                    + " · mã tham chiếu refund-" + run_payment["id"][:8] + " · hóa đơn mở lại")
++            expect(card(manager)).to_contain_text("Trạng thái: Đang dùng")
++            expect(desk.locator(".billing-refunds-list")).to_contain_text("đã ghi · mã tham chiếu refund-" + run_payment["id"][:8])
++            expect(desk.locator("#billing-refunds")).to_contain_text("Không có lần thanh toán nào còn được hoàn.")
++
++            # 7. A payment above what the invoice still owes is refused (409): the page reads everything again and then shows
++            #    the server's message. One request key with two contents is not a case the page can produce (a changed form
++            #    carries a new key), so this conflict of the API stands in for it.
++            pay.get_by_label("Số tiền").fill(str(total * 2))
++            pay.get_by_label("Kết quả giả định").select_option("succeeded")
++            pay.get_by_role("button", name="Ghi một lần thanh toán giả định").press("Enter")
++            expect(manager.locator("#billing-notice")).to_have_text("Không thực hiện được: Số tiền không vượt số còn phải trả của hóa đơn")
++            expect(pay.get_by_label("Số tiền")).to_have_value("")  # the read again drew the form anew
++            expect(bill(manager, 1)).to_contain_text("Hóa đơn số 1 · đã phát hành")
++
++            # 8. The viewer reads the three sections and is offered no action there; a client contact has no way in.
++            reader = open_desk(viewer)
++            rdesk = reader.locator("#billing-desk")
++            for held in ("#billing-payments", "#billing-refunds", "#billing-dunning"):
++                expect(rdesk.locator(held)).to_be_visible()
++                expect(rdesk.locator(held).get_by_role("button")).to_have_count(0)
++                expect(rdesk.locator(held).locator("form")).to_have_count(0)
++            expect(rdesk.locator(".billing-payments-list")).to_contain_text(
++                "Hóa đơn số 1 · " + money(run_payment["amount_minor"]) + " · Thành công · mã tham chiếu " + run_payment["reference"])
++            expect(rdesk.locator(".billing-refunds-list")).to_contain_text("đã ghi · mã tham chiếu refund-" + run_payment["id"][:8])
++            expect(rdesk.locator(".billing-attempts-list li")).to_have_text([
++                "Lần thứ 1 · đến hạn lúc " + utc_moment(due_times[0]) + " · thành công",
++                "Lần thứ 2 · đến hạn lúc " + utc_moment(due_times[1]) + " · đã dừng",
++                "Lần thứ 3 · đến hạn lúc " + utc_moment(due_times[2]) + " · đã dừng"])
++            audit(reader, "payments-read")
++            reader.close()
++            for contact in (alice, bob):
++                assert api.get(base + PATH + "/payments", headers=contact["headers"]).status_code == 404
++                assert api.get(base + PATH + "/dunning", headers=contact["headers"]).status_code == 404
++
++            # 9. The editor reads on the API as a reader may, but is offered none of the three sections on the page, and the
++            #    API refuses an editor's writing like an id that exists nowhere.
++            assert api.get(base + PATH + "/payments", headers=editor["headers"]).status_code == 200
++            assert api.get(base + PATH + "/dunning", headers=editor["headers"]).status_code == 200
++            worker = open_desk(editor)
++            for held in ("#billing-payments", "#billing-refunds", "#billing-dunning"):
++                expect(worker.locator(held)).to_be_hidden()
++            worker.close()
++            assert api.post(base + PATH + "/invoices/" + one["id"] + "/payments", headers=editor["headers"],
++                            json={"amount_minor": 1, "simulated_outcome": "failed", "request_key": "refused-editor-payment"}).status_code == 404
++            timing["browser"] = browser.version
++            manager.close()
++        finally:
++            browser.close()
++    # What the server holds after the journey: the subscription is active again, the invoice is open again after the
++    # recorded refund, one succeeded and one failed payment stand, the refund is recorded, and the schedule of three tries
++    # has run once and stopped twice.
++    held = api.get(base + PATH + "/subscription", headers=owner["headers"])
++    assert held.status_code == 200 and held.json()["status"] == "active"
++    (final,) = [x for x in api.get(base + PATH + "/invoices", headers=owner["headers"]).json() if x["number"] == 1]
++    assert final["status"] == "open" and final["total_minor"] == total
++    payments_final = api.get(base + PATH + "/payments", headers=owner["headers"]).json()["payments"]
++    assert [(x["amount_minor"], x["status"]) for x in payments_final] == [(total, "succeeded"), (total, "failed")]
++    (refund_final,) = payments_final[0]["refunds"]
++    assert (refund_final["status"], refund_final["record_reference"]) == ("recorded", "refund-" + run_payment["id"][:8])
++    dunning_final = api.get(base + PATH + "/dunning", headers=owner["headers"]).json()
++    assert [(x["attempt_no"], x["state"], x["outcome"]) for x in dunning_final["attempts"]] == [
++        (1, "done", "paid"), (2, "stopped", None), (3, "stopped", None)]
++    assert dunning_final["policy"] == {"retry_days": days, "version": 0}
++    (out / "browser-observations-payments.json").write_text(json.dumps(timing | {"readings": readings}, indent=2, ensure_ascii=False) + "\n",
++                                                           encoding="utf-8", newline="\n")

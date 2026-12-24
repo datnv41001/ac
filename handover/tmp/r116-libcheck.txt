@@ -1,0 +1,12 @@
+ok  words_to_number on 13 forms
+ok  committed state after run 115: no schedule problem
+ok  a six-cell journal row is accepted and sits on top
+ok  a five-cell journal row is refused
+ok  a five-cell journal row with a trailing space is refused
+ok  a five-cell decision row is refused
+ok  a two-cell measurement row is accepted
+ok  fault: next review at 122 is reported
+ok  fault: totals in words off by one are reported
+ok  fault: the two latest runs off by one are reported
+ok  fault: the note of the review counter naming another time is reported
+RESULT: library check 11 ok, 0 red

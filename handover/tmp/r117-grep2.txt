@@ -1,0 +1,4 @@
+82:prev = re.search(r"^\| Lượt trước \| .*$", led, re.M).group(0)
+83:check("«Lượt trước» names this run with its times, item commit, the new fingerprint, the journey red then green",
+84:      prev.startswith(f"| Lượt trước | Lượt định kỳ {facts['lock_day']}, {LOCK_AT} đến {facts['at']}: `AD-59`") and f"`{ITEM}`" in prev
+85:      and f"`{facts['fingerprint']['fp']}`" in prev and "đỏ trên trang cũ" in prev)

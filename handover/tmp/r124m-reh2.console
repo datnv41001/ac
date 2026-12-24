@@ -1,0 +1,69 @@
+NOTE: /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r124-records-clone exists from an earlier attempt; this attempt clones into /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r124-records-clone-3
+=== setup (finished, attempt 2, REAL item files, clone /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r124-records-clone-3) ===
+input copy r124-records-agent-meta.json: sha256[:16] b3d0cfcbfe25ac4f
+input copy r124_sheet.py (the main session's sheet/default tool; the rehearsal runs the sheet tool in REHEARSAL mode)
+input copy r124_sheet.sh (the main session's sheet/default tool; the rehearsal runs the sheet tool in REHEARSAL mode)
+input copy r124_default.sh (the main session's sheet/default tool; the rehearsal runs the sheet tool in REHEARSAL mode)
+input copy r124-page/texts.json: sha256[:16] fb67d3bcd4523ba3
+preparation logs copied into the workspace: 27 (REHEARSAL facts only)
+automation log: placeholder with `enabled: 1 | status: active`
+default-suite log: body from the main session's REAL rehearsal on the final clone tree (795/518/43)
+fictitious run-begin token (32 hex, not a token of any run) b357d75c0a7f1573eb5887b6e6e53395
+lock of this run: item=AD-59 started 2026-12-17T20:13:30 (release of run 123 at 17:46:22: gap 147 minutes)
+placeholder lab/model/automation logs written; fp checks, sheet-write, sqlite, ruff, write, guard, dupecheck, dry logs come from the REAL rehearsal steps
+r124-agent-w ready under C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r124-agent-w (item files: REAL from r124-clone)
+item files taken from: /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r124-clone (REAL)
+=== part A (rehearsal: the REAL fingerprint check at the head) ===
+A start 20:15:31
+REHEARSAL: no lock taken (run-begin is the main session's step), no model measure, no automation check
+RESULT: APPROVED
+A end 20:15:35
+=== SHEET (real amendment + commit on the clone, the main session's tool in REHEARSAL mode) ===
+SHEET start 20:15:35
+sheet growth in whole-run characters: field 8 +836, field 9 +588, field 11 +280 (cap 500, note budget left 220); fields 10 and the rest stand at 0
+r124s: ledger lines 3, archive lines 0, lesson lines 0, problems 0
+written
+sheet commit 3b07d41 (2026-12-17 20:15:36 +0700) written to r124-sheet-commit.txt
+3b07d41 AD-59 run 124 sheet: the note of a refund decision written into fields 8, 9 and 11 before the code (decision_note, 005_refund_note.sql, tests)
+SHEET end 20:15:36
+=== FP (real check APPROVABLE + real append no. 222 + real targeted tests on SQLite) ===
+ M tests/test_billing_payments.py
+?? migrations/billing/005_refund_note.sql
+RESULT: APPROVABLE
+RESULT: APPROVED
+Record this fingerprint, the commit and the reason in the development ledger.
+RESULT: APPROVED
+sqlite targeted exit 0
+SKIPPED [1] tests\test_billing_payments.py:874: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+39 passed, 45 skipped in 33.75s
+pytest exit=0
+REHEARSAL END (no lab up/migrate, no lab arm; the placeholder lab log stands)
+FP end 20:16:25
+=== the lab placeholder takes the REAL numbers of the SQLite run and the sheet commit ===
+lab placeholder rewritten: tree 3b07d41+note, 84 passed on the lab arm (SQLite 39 passed 45 skipped)
+=== COMMIT (real ruff + real item commit + the committed-tree check) ===
+ tests/test_billing_payments.py         | 106 +++++++++++++++++++++++++++++++++
+ 8 files changed, 220 insertions(+), 12 deletions(-)
+361dc73 2026-12-17 20:16:28 +0700 AD-59 decision note code: the note of a refund decision is kept with the refund — 005_refund_note.sql raises the b
+3b07d41 2026-12-17 20:15:36 +0700 AD-59 run 124 sheet: the note of a refund decision written into fields 8, 9 and 11 before the code (decision_note, 0
+cc8bc9c 2026-12-17 17:46:15 +0700 AD-59 run 123 records: review 8 no. 15 at the head of the run (counter «từ review 8» reset, review 16 opens at r
+COMMIT end 20:16:29
+default placeholder rewritten: tree 361dc73 uncommitted=0
+re-stamped 10 logs of the rehearsal workspace: append at 20:04:44, default suite last at 20:16:24
+tool in workspace identical: run_close.py
+tool in workspace identical: run_docs_lib.py
+tool in workspace identical: r124.py
+tool in workspace identical: r124_messages.py
+tool in workspace identical: r124_sheet.py
+tool in workspace identical: r124_spotcheck.py
+lab tree 3b07d41+note; item commit 361dc73; default tree 361dc73
+tree 3b07d41+note uncommitted=8 | AD-59 refund decision note, targeted tests on the lab branch (env sourced, AMC_TEST_PG=1), started 20:13:40 on 2026-12-17
+tree 361dc73 uncommitted=0 | default suite (SQLite), AMC_TEST_PG unset, started 00:00:00 on 2000-01-01
+=== dry run of r124.py (finished) — part C without WRITE=1 stops here for the preview reading ===
+C start 20:16:30 | lock started 2026-12-17T20:13:30
+REHEARSAL: the model after-measure is NOT taken (its tool lists Docker containers; off limits in the records rehearsal); the placeholder of the setup stands
+dry run exit 0 (log /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r124-agent-w/logs/AD-59j-dry-1.out)
+  line 25: NUMBER NOT A FACT: 140,17 in …ủa bản sao mã `84 đạt` (140,17 s); phép đố…
+dry run complete
+THE DRY RUN HAS PROBLEMS: read /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r124-agent-w/logs/AD-59j-dry-1.out
+PART C (DRY) FAILED

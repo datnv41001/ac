@@ -1,0 +1,30 @@
+##### '| Việc kế |': 8693 -> 8751 chars; common prefix 7954, common suffix 574
+OLD MIDDLE, WHOLE: 3 lấy khóa bằng mã `AD-54` để sửa gốc rủi ro đồng hồ thô (phép thử `tests/test_review_lifecycle.py::test_exact_version_and_independent_rights[sqlite]`), rồi lượt 104
+NEW MIDDLE, WHOLE: 4 lấy khóa bằng mã `AD-54` và đóng hạng mục (chạy lại phép thử hồi quy trên SQLite và PostgreSQL lab, rà từng tiêu chí ở trường 10, viết «Thách thức dành cho người phản biện», chuyển phiếu sang lưu trữ phần E), rồi lượt 105
+##### '| Lịch |': 815 -> 821 chars; common prefix 64, common suffix 462
+OLD MIDDLE, WHOLE: 4/12/2026 lúc 23:44). Ứng dụng báo `enabled` 1, trạng thái `active` ở đầu lượt 101 và lượt 102 (lượt 102 mở lúc 23:44, 12 phút sau khi lượt 101 nhả khóa lúc 23:32:16), lượt thứ mười bốn liên tiếp báo hoạt động trở lại. Một trăm hai lượt định kỳ có khóa tính đến lượt này; trong đó một trăm
+NEW MIDDLE, WHOLE: 5/12/2026 lúc 03:04). Ứng dụng báo `enabled` 1, trạng thái `active` ở đầu lượt 101 và lượt 103 (lượt 103 mở lúc 03:04, 20 phút sau khi lượt 102 nhả khóa lúc 02:44:27), lượt thứ mười lăm liên tiếp báo hoạt động trở lại. Một trăm ba lượt định kỳ có khóa tính đến lượt này; trong đó một trăm lẻ một
+##### '| Lượt đã lấy khóa, tính dồn |': 44 -> 44 chars; common prefix 33, common suffix 10
+OLD MIDDLE, WHOLE: 2
+NEW MIDDLE, WHOLE: 3
+##### '| Trong đó có tiến triển |': 40 -> 40 chars; common prefix 29, common suffix 10
+OLD MIDDLE, WHOLE: 0
+NEW MIDDLE, WHOLE: 1
+##### '| Lượt có tiến triển từ review 8 gần nhất |': 130 -> 130 chars; common prefix 44, common suffix 85
+OLD MIDDLE, WHOLE: 3
+NEW MIDDLE, WHOLE: 4
+##### '| Lượt có tiến triển từ lần rà 32 gần nhất |': 99 -> 99 chars; common prefix 45, common suffix 53
+OLD MIDDLE, WHOLE: 3
+NEW MIDDLE, WHOLE: 4
+##### '| AD-54 | 2 ·': 553 -> 748 chars; common prefix 471, common suffix 2
+OLD MIDDLE, WHOLE: cần khóa phụ tăng dần (kèm migration) hoặc sắp theo thứ tự chèn; chưa sửa | OPEN
+NEW MIDDLE, WHOLE: gốc ở lượt 103 (`6dac3ab`): mỗi sự kiện mới nhận dấu thời gian sau sự kiện mới nhất của bản duyệt, khóa tư vấn theo bản duyệt trên PostgreSQL; phép thử hồi quy tất định đỏ trên mã cũ, xanh trên SQLite và PostgreSQL lab; phiếu ở mục 8; còn đóng hạng mục ở mức L3 | IN_PROGRESS
+##### '| Trên máy có đồng hồ thô (15,6 ms một bước': 497 -> 665 chars; common prefix 418, common suffix 2
+OLD MIDDLE, WHOLE: sửa gốc ở lượt 103) | Vòng tự động (AD-54) | Mở từ lượt 01:19 ngày 12/12/2026
+NEW MIDDLE, WHOLE: gốc sửa ở lượt 103 (`6dac3ab`), phép thử hồi quy tất định) | Vòng tự động (AD-54) | Đã xử lý ở lượt 103 (`6dac3ab`): sự kiện mới nhận dấu sau sự kiện mới nhất của bản duyệt; mở từ lượt 01:19 ngày 12/12/2026; dữ liệu cũ có dấu trùng giữ thứ tự cũ
+##### '| Hạng mục của vòng tự động |': 142 -> 157 chars; common prefix 76, common suffix 50
+OLD MIDDLE, WHOLE: 5, IN_PROGRESS 1
+NEW MIDDLE, WHOLE: 4, IN_PROGRESS 2 (AD-54, AD-60)
+##### '| Kế tiếp |': 10877 -> 11162 chars; common prefix 10875, common suffix 2
+OLD MIDDLE, WHOLE: 
+NEW MIDDLE, WHOLE: ; Lượt 103 (03:29): sửa gốc thứ tự lịch sử duyệt của AD-54 (`6dac3ab`): phép thử hồi quy đỏ trên mã cũ, xanh trên SQLite và PostgreSQL lab, bộ mặc định 1234 thu thập (759 đạt, 475 bỏ qua), sàn mới, fingerprint `259476d9cfb0`; phiếu AD-54 mở ở mục 8 sau commit mã (sai trình tự, đã ghi)

@@ -1,0 +1,10 @@
+##### line 27 differs (masked): rehearsal then real
+first difference at character 953 of 1400 / 1400
+REH:  …hai hành trình đạt dưới khóa (<n> đạt, <n> s); bước thêm tỷ lệ đến danh sách <n> ms, phát hành <n> ms, trang cũ bị từ chối <n> ms, vô hiệu <n> ms; <n> lần đọc (issued, rated, read, voided); Chromium <n>.<n>; <n> ảnh ở `$W/evidence/AD-<n>/screens-<n>/` (<n> của hành trình mới); hành trình cũ của AD-<n> chạy lại (<n> bước). Mục tiêu SQLite <n> đạt <n> bỏ qua (
+REAL: …hai hành trình đạt dưới khóa (<n> đạt, <n> s); bước thêm tỷ lệ đến danh sách <n> ms, phát hành <n> ms, trang cũ bị từ chối <n> ms, vô hiệu <n> ms; <n> lần đọc (kiểm tiếp cận); Chromium <n>.<n>; <n> ảnh ở `$W/evidence/AD-<n>/screens-<n>/` (<n> của hành trình mới); hành trình cũ của AD-<n> chạy lại (<n> bước). Mục tiêu SQLite <n> đạt <n> bỏ qua (<n> s), Postgr
+
+##### line 30 differs (masked): rehearsal then real
+first difference at character 478 of 642 / 628
+REH:  … (<n> s); bước thêm tỷ lệ đến danh sách <n> ms, phát hành đến danh sách <n> ms, trang mở từ trước bị từ chối <n> ms, vô hiệu đến danh sách <n> ms; <n> lần đọc (issued, rated, read, voided); Chromium <n>.<n>; <n> ảnh ở `$W/evidence/AD-<n>/screens-<n>/` (<n> của hành trình mới); hành trình cũ của AD-<n> chạy lại (<n> bước) |
+REAL: … (<n> s); bước thêm tỷ lệ đến danh sách <n> ms, phát hành đến danh sách <n> ms, trang mở từ trước bị từ chối <n> ms, vô hiệu đến danh sách <n> ms; <n> lần đọc (kiểm tiếp cận); Chromium <n>.<n>; <n> ảnh ở `$W/evidence/AD-<n>/screens-<n>/` (<n> của hành trình mới); hành trình cũ của AD-<n> chạy lại (<n> bước) |
+

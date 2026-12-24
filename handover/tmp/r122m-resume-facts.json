@@ -1,0 +1,15 @@
+{
+  "source": "CronList tool of the main session at the head of the arrival of 2026-12-17 (answer read at 13:43 local), and a read-only Docker listing at the same moment (tmp/r122m-arrival-20261217.out). Before the stop state CronList had answered enabled:false, lifecycleStatus:paused, runCount 221, lastRunAt 08:02 local on 2026-12-16 (recorded in tmp/r122m-state.txt). The local times were converted by command: date -d @<epoch seconds>.",
+  "automation_id": "automation-f9c20095-e65b-4316-b0b4-5ddb11318ba1",
+  "cron": "*/30 * * * *",
+  "enabled": true,
+  "lifecycle_status": "active",
+  "run_count": 222,
+  "last_run_at_epoch_ms": 1797489676494,
+  "last_run_at_local": "2026-12-17 13:41:16 +0700",
+  "next_run_at_epoch_ms": 1797490912508,
+  "next_run_at_local": "2026-12-17 14:01:52 +0700",
+  "docker_server_version": "28.0.4",
+  "containers_before_the_rebuild": 0,
+  "amc_containers_before_the_rebuild": 0
+}

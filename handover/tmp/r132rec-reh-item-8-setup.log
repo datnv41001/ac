@@ -1,0 +1,10 @@
+tools copied: 78 (run_close, run_docs_lib, every r132 tool, byte-identical)
+reader report: REAL copy of agent-132-read.txt (sha256[:16] 66db55d6fbd8809e)
+usage JSON: REAL copy of r132m-usage-agents.json (sha256[:16] 412a7fd5437ed5df)
+texts of the main session (both shapes in one file): REAL copy of r132-texts.json (sha256[:16] 5075dcc1887f2440)
+labels-131.txt copied from the real evidence (public)
+automation log: the REAL log of run 131 (same document, same check)
+fictitious run lock: item=AD-61 started 2026-12-18T20:27:13 (release of run 131 at 16:46:43: gap 220 minutes); token fictitious
+item inputs: the REAL r132-item-files.txt, r132-item-tests.txt, r132-doc-ready.txt and r132-matrix-row.txt
+phase placeholders written (lab, mutations, default suite): REAL pre-lock bodies, first lines to rewrite with --default-tree
+r132-rec-w ready under C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r132-rec-w (clone C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r132-rec-clone-13, shape item)

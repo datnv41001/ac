@@ -1,0 +1,18 @@
+tree 40b689d uncommitted=0 | mutation 3 (the listing route without its filter on the tenant) (sqlite arm) against in-memory SQLite, started 20:46:12 on 2026-12-18
+Fs                                                                       [100%]
+================================== FAILURES ===================================
+_ test_the_audit_listing_of_a_tenant_holds_the_events_of_that_tenant_only[sqlite] _
+tests\test_support_desk.py:443: in test_the_audit_listing_of_a_tenant_holds_the_events_of_that_tenant_only
+    assert {row["tenant_id"] for row in own} == {mine["tenant"]}, own
+E   AssertionError: [{'id': '62f7a624-7941-41ad-a4f3-23e61c887612', 'tenant_id': '9c49cddc-c981-4ace-8af3-9bdbb7295502', 'user_id': '1d857...af3-9bdbb7295502', 'user_id': '1d8577f3-6234-4da9-a577-a03072c90c2c', 'event': 'portal.invitation_accepted', ...}, ...]
+E   assert {'05f05c7f-f9...9bdbb7295502'} == {'05f05c7f-f9...eed1ae656bbf'}
+E     
+E     Extra items in the left set:
+E     '2cc843e2-eb1f-4d31-bc4f-8c542213c45b'
+E     '9c49cddc-c981-4ace-8af3-9bdbb7295502'
+E     '135ea344-eb1d-4e09-97ed-02d9b0b89d99'
+E     Use -v to get more diff
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_support_desk.py:428: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+1 failed, 1 skipped in 2.19s
+exit=1

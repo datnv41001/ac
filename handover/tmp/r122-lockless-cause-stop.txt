@@ -1,0 +1,1 @@
+trạng thái dừng từ 14:27 vì ba lượt liên tiếp cùng lỗi môi trường, Docker Desktop vẫn chưa chạy nên không lấy khóa, không sửa sổ, không commit, chờ chủ dự án khắc phục và báo tiếp tục

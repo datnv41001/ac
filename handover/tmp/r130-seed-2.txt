@@ -1,0 +1,2 @@
+run 130 spot check on Git HEAD 88b5a33: 52 ok, 1 red
+RED   counter Trong đó có tiến triển | 127

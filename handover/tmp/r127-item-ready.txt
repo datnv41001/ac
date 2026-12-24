@@ -1,0 +1,7 @@
+clone r127-clone at 38ab5ce463c0f39ea60d97ff2f05d357fe7214f5 (branch main of the clone) — the five item files of run 127 (label AD-59m) as rehearsed: RED on the old page, five journeys GREEN, document check names 311 of 311 and 32 statements ok, ruff clean
+e43e73242a02a361d6dbe57cb4447fda61c9901f37010982a69487b1fc15301d  app/static/billing-desk.js
+18d51b3ff12bbeb4b28a3bd47d60cd82849b54afda2ce3b85e06e692421da36b  tests/browser_billing.py
+3d54c226656cb25ad59b05156c1f7fbbf7435775c40eb4ce867f42e2c0f3d6f3  docs/BILLING-OPERATIONS.md
+bf8858e8558d5beb5763f218c6419fc3c97b8ebb5abc831370f1b59e948a7f6a  docs/IMPLEMENTATION_STATUS.md
+61331ab4dd2cea559e1ebddd6b7a469e7e8d4c38771751cd45aa945f5d855eda  docs/PR9-TRACEABILITY.md
+06cd5d0d27143d4fcb0d10a02bbdeef1800b9e477a4f9d8cc2a9f8d5ee31383a  tmp/r127-journey-red.log

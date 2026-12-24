@@ -1,0 +1,32 @@
+=== widths
+ok  | influence_outcomes.author_id        | width  36 | longest written 36   | uuid
+ok  | influence_outcomes.request_key      | width  96 | longest written 96   | OutcomeBody max_length of request_key
+ok  | influence_outcomes.request_digest   | width  64 | longest written 64   | sha256 hex
+ok  | influence_outcomes.withdraw_reason  | width 240 | longest written 240  | WithdrawOutcome max_length of reason (trimmed first)
+ok  | influence_outcomes.withdrawn_by     | width  36 | longest written 36   | uuid
+BAD widths: 0
+=== lab 2
+......................................................                   [100%]
+54 passed in 315.77s (0:05:15)
+pytest exit=0
+ended 08:30:51
+=== sqlite final
+.s.s.s.s.s.s.s.s.s.s.s.s.s.s.s.s.s.s.s.s.s.s.ss.s.s.ss                   [100%]
+26 passed, 28 skipped in 74.08s (0:01:14)
+pytest exit=0
+ended 08:35:27
+=== mutations
+RESULT: 8 of 8 mutations killed
+=== versions
+influence_outcome_fixed: mentions of the three new columns without NEW.: [] | has 'NEW.withdraw_reason IS NULL': False
+influence_outcome_reconcile: mentions of the three new columns without NEW.: [] | has 'NEW.withdraw_reason IS NULL': True
+influence_outcome_step: mentions of the three new columns without NEW.: [] | has 'NEW.withdraw_reason IS NULL': False
+column privileges of amc_runtime: [('INSERT', 'author_id'), ('INSERT', 'brief_id'), ('INSERT', 'created_at'), ('INSERT', 'draft_id'), ('INSERT', 'id'), ('INSERT', 'interactions'), ('INSERT', 'post_add
+=== inventory
+.                                                                        [100%]
+1 passed in 0.50s
+=== fp check committed
+recorded digests           : {'cpython-3.12.14': 14, 'cpython-3.12.16': 14}
+reviewed_runtime() now     : True
+frozen paths moved         : []
+RESULT: APPROVED

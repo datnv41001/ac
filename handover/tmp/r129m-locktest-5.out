@@ -1,0 +1,30 @@
+=== 1. marker
+marker written: C:/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r129m-locktest-5/tmp/r129m-tools-read.txt (5 lines: 2 tools and inputs + 3 documents) at 07:28:42
+4843fffb7d13…  r129_a.sh
+acba62ebef74…  r129-item-files.txt
+=== 2. marker again (must refuse)
+MARKER EXISTS: C:/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r129m-locktest-5/tmp/r129m-tools-read.txt (remove it by hand only after re-reading what changed)
+exit 1
+=== 3. check-only lock path (must pass and stop before run-begin)
+exit 0
+fatal: not a git repository (or any of the parent directories): .git
+pre-lock checks ok at 07:28:45 (main at 253e07b clean, no lock, env file present, lab container up, no log of AD-59o yet, 2 tools and inputs present and equal to the marker of 2 lines, the three documents match the marker, the cod
+CHECK ONLY: stopping before run-begin
+=== 4. a tool changed after the marker (must refuse)
+A TOOL CHANGED AFTER THE MAIN SESSION READ IT: r129_a.sh
+exit 1
+=== 5. a document of the clone changed (must refuse)
+THE DOCUMENT CLONE FILE CHANGED SINCE THE MARKER: docs/PR9-TRACEABILITY.md
+exit 1
+=== 6. a tool not in the marker (must refuse)
+TOOL OR INPUT MISSING: tmp/r129_c.sh
+exit 1
+=== 7. a lock present (must refuse)
+LOCK PRESENT — read it with run-status only, never touch it
+exit 1
+=== 8. logs of the label already there (must refuse)
+LOGS OF THIS LABEL ALREADY EXIST (run 129 started before?)
+AD-59o-x.out
+exit 1
+the real lab has no lock (untouched)
+lock-check test end 07:28:53

@@ -1,0 +1,24 @@
+ADDENDUM TO THE BRIEF OF THE RECORDS AGENT — RUN 126 — written by the main session at 00:28 on 2026-12-18, AFTER the full ledger read of run 126 came back
+==================================================================================================================
+
+The ledger reader finished (515 of 515 wrapped lines, no owner stop request). Its verified findings change the brief in four places. The brief stays valid everywhere else.
+
+1. ONE MORE EDIT OF r126.py — a counted repair of the «Sàn test» row (L21), verified by the reader and to be re-verified by your script:
+   The HEAD entry of «Sàn test» begins «Mặc định (SQLite): chạy lại ở lượt 23:26 ngày 17/12/2026 trên cây sạch `13eddc9` (phép thử và đột biến của phần ba của AD-59: `app/billing_payments.py`, `tests/test_billing_payments.py`, fingerprint runtime `8102935b98cf`, không migrate): 1319 phép thử thu thập, …». It names two files, but `git show --name-only --format= 13eddc9` names THREE (the third is `migrations/registry-runtime.lock.json`). Repair: `c.swap("| Sàn test |", "`tests/test_billing_payments.py`, fingerprint runtime `8102935b98cf`", "`tests/test_billing_payments.py`, `migrations/registry-runtime.lock.json`, fingerprint runtime `8102935b98cf`")` — assert first that the old span occurs exactly once in the row and that the commit changed exactly those three files. Nothing else of «Sàn test» changes (the numbers, the time and the tree stay: no suite ran in run 126). The numbers of the row are trusted as before (`trust_text`).
+   The same row of «Fingerprint runtime» (L23) is NOT changed: its sentence names the cause of the record, not the files of the commit.
+
+2. THE «LUỢT TRƯỚC» ROW GETS THE REPAIR SENTENCE. texts["luottruoc_repairs_intro"] of $W/tmp/r126-texts.json is no longer empty: the main session fills it with
+   «Sửa trong lượt này nhờ bản đọc trọn sổ (mỗi chỗ một lệnh): đầu hiện tại của «Sàn test» liệt kê hai tệp — commit `13eddc9` đổi ba tệp, danh sách thêm tệp `migrations/registry-runtime.lock.json`. »
+   Your script places it right after texts["luottruoc_head"] and before texts["luottruoc_limits"] (read the value from the texts file; assert it starts with «Sửa trong lượt này»).
+
+3. THE CARRIED BLOCK «Chỉ báo, chưa sửa (…): …» IS CARRIED WITH ONE NUMBER REWRITTEN BY COMMAND. Its last item reads today «… số «12 quyết định ở lưu trữ phần B» ở «Việc kế»: đếm bằng lệnh các dòng có tên AD-59 ở bảng quyết định của phần B cho ra 11 dòng trước hai dòng của lượt này — số ở dòng giữ nguyên, cách đếm theo tên chưa chặt (câu chữ, số đếm).» In run 126 «lượt này» would be wrong and the count moved: by command the part B rows whose item cell names AD-59 are now 13 (the 11 before run 125 plus its two). Carry the block verbatim EXCEPT that item, which your script rewrites to
+   «… cho ra 13 dòng (11 dòng trước hai dòng của lượt 125) — số ở dòng giữ nguyên, cách đếm theo tên chưa chặt (câu chữ, số đếm). »
+   with 13 and 11 read by command (count the rows; assert the old text says 11 and «lượt này»), and the number «12» still the one the «Việc kế» row carries (assert). Every other count of the block is re-verified by command exactly as the brief says.
+
+4. ONE MORE SENTENCE OF «Bản đọc vẫn báo, chưa sửa: …» (after the three items the brief names, all of which the reader re-verified): the run-113 measurement carries three end labels — «13:58 đến 15:02» in the ledger (the row «Sàn test», the row «Bộ đầy đủ có PostgreSQL», field 5), «13:58 đến 15:10» in the two measurement rows of archive part D, and «2026-12-15, 13:58 đến 15:15» in the journal row of run 113 of part A (the window of the run to its write); they may be three moments (the default suite done, the full PostgreSQL suite done, the records written) but no row says so — a wording item, not repaired. Your script re-verifies the three strings by command (count them; assert at least one occurrence of each in the named document) before it writes the sentence:
+   «; phép đo PostgreSQL đầy đủ của lượt 113 mang ba nhãn giờ kết thúc (15:02 ở sổ, 15:10 ở dòng số đo của phần D, 15:15 là giờ ghi của lượt ở dòng nhật ký) — có thể là ba mốc khác nhau, chưa dòng nào nói rõ»
+   Insert it after «… cho 18 dòng thêm ở lưu trữ» and before the final «. » of that sentence.
+
+5. MODELS OF A DOCUMENTATION RUN the ledger names (L16): `$W/tmp/r108.py` (viết tài liệu module của một hạng mục đã mở kèm sửa một dòng sổ), `$W/tmp/r111.py`, `$W/tmp/r112.py` (cập nhật dòng trạng thái của một hạng mục đang làm: chỉ tài liệu, không chạy test), `$W/tmp/r91.py`. Read r108.py and r112.py after r125.py: they show how a documentation run states its floor (no suite ran; the floor and its tree stay) and its item commit (documents only).
+
+6. The main session's document tools are frozen since the marker $W/tmp/r126-doc-ready.txt (commit eb994b6 of the document clone; 308 names, 29 statements).

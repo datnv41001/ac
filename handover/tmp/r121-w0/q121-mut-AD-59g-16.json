@@ -1,0 +1,1 @@
+{"test": "tests/test_billing_balance.py::test_a_credit_pays_the_open_invoices_in_order_and_within_the_balance", "fixtures": {"test_billing_balance": ["clock", "lab"]}, "plugins": ["agency_fixtures", "conftest"], "arguments": ["api"], "target": {"module": "app.billing_balance", "name": "record", "old": "REFUSALS[\"credit_balance\"]", "new": "REFUSALS[\"credit_invoice\"]"}}

@@ -1,0 +1,27 @@
+own rehearsal 3 (red-field10) start 08:25:20
+=== setup (own workspace /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r129m-own-w; the generated copy of the final setup tool) ===
+generated r129m_own_setup.py: 189 lines from r129_rehearse_setup.py; other occurrences replaced: r129-agent-w x2, r129-rec-docclone x1
+document clone ready: three documents modified, placeholders applied (8 anchors); no commit
+r129m-own-w ready under C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r129m-own-w; document clone (SRC for part DOC) under C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-P
+tampered the workspace arm log: progress char 0 (id tests/browser_billing.py::test_staff_subscribe_grant_change_and_cancel_the_subscription_through_the_page[sqlite]) turned from «.» to «F»
+=== part A (rehearsal: the real fingerprint check at the head of the clone) ===
+A start 08:25:27
+REHEARSAL: no lock taken (run-begin is the main session's step), no model measure, no automation check
+RESULT: APPROVED
+A end 08:25:31
+=== part DOC (documents from /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r129-clone; the REAL document check tmp/r129_doccheck.py) ===
+DOC start 08:25:32
+ M docs/BILLING-OPERATIONS.md
+ M docs/IMPLEMENTATION_STATUS.md
+ M docs/PR9-TRACEABILITY.md
+tail: cannot open '/c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r129m-own-w/logs/AD-59o-field10.txt' for reading: No such file or directory
+FIELD 10 BY COMMAND IS RED — STOP (nothing is committed; restore with: git checkout -- docs/BILLING-OPERATIONS.md docs/IMPLEMENTATION_STATUS.md docs/PR9-TRACEABILITY.md)
+grep: /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r129m-own-w/logs/AD-59o-field10.txt: No such file or directory
+=== red mode: part DOC exit 1 (must be non-zero) | HEAD 253e07b (must be 253e07b) | commits since 253e07b: 0 (must be 0)
+STOP lines in the part DOC output: 1 (must be at least 1)
+ M docs/BILLING-OPERATIONS.md
+ M docs/IMPLEMENTATION_STATUS.md
+ M docs/PR9-TRACEABILITY.md
+the restore hint works: the tree is clean again at 253e07b
+RED PATH OK
+own rehearsal 3 (red-field10) end 08:25:34

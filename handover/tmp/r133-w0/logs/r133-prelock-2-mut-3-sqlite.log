@@ -1,0 +1,35 @@
+tree a8eaa79 uncommitted=1 | mutation 3 (params: the app answers an unhandled exception with the SQL statement and its bound values) (sqlite arm, changed in memory only), started 22:15:43 on 2026-12-18
+....FFFFssssssss                                                         [100%]
+================================== FAILURES ===================================
+_ test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[sqlite-database-billing] _
+tests\test_error_response_hygiene.py:255: in test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row
+    assert not any(value in response.text for value in marks.values()), response.text
+E   AssertionError: {"detail":{"sql":"INSERT INTO synthetic (note, key) VALUES (%(note)s, %(key)s)","params":"{'note': 'SYNTHETIC-NOTE-OF-ANOTHER-TENANT-0ee47d4feba6416782dfe74bf01de41b', 'key': 'SYNTHETIC-SIGNING-KEY-0ee47d4feba6416782dfe74bf01de41b'}"}}
+E   assert not True
+E    +  where True = any(<generator object test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row.<locals>.<genexpr> at 0x00000292DA3D3030>)
+_ test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[sqlite-database-commercial] _
+tests\test_error_response_hygiene.py:255: in test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row
+    assert not any(value in response.text for value in marks.values()), response.text
+E   AssertionError: {"detail":{"sql":"INSERT INTO synthetic (note, key) VALUES (%(note)s, %(key)s)","params":"{'note': 'SYNTHETIC-NOTE-OF-ANOTHER-TENANT-04d85159f71a4d33bb06d0a960e86111', 'key': 'SYNTHETIC-SIGNING-KEY-04d85159f71a4d33bb06d0a960e86111'}"}}
+E   assert not True
+E    +  where True = any(<generator object test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row.<locals>.<genexpr> at 0x00000292DA44FE00>)
+_ test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[sqlite-database-influence] _
+tests\test_error_response_hygiene.py:255: in test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row
+    assert not any(value in response.text for value in marks.values()), response.text
+E   AssertionError: {"detail":{"sql":"INSERT INTO synthetic (note, key) VALUES (%(note)s, %(key)s)","params":"{'note': 'SYNTHETIC-NOTE-OF-ANOTHER-TENANT-626f89c1e3a24caeb649dfbddbbfb778', 'key': 'SYNTHETIC-SIGNING-KEY-626f89c1e3a24caeb649dfbddbbfb778'}"}}
+E   assert not True
+E    +  where True = any(<generator object test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row.<locals>.<genexpr> at 0x00000292DA505B10>)
+_ test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[sqlite-database-support] _
+tests\test_error_response_hygiene.py:255: in test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row
+    assert not any(value in response.text for value in marks.values()), response.text
+E   AssertionError: {"detail":{"sql":"INSERT INTO synthetic (note, key) VALUES (%(note)s, %(key)s)","params":"{'note': 'SYNTHETIC-NOTE-OF-ANOTHER-TENANT-fbdfd4cc12254f249de6f7aa6fed2348', 'key': 'SYNTHETIC-SIGNING-KEY-fbdfd4cc12254f249de6f7aa6fed2348'}"}}
+E   assert not True
+E    +  where True = any(<generator object test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row.<locals>.<genexpr> at 0x00000292DA56E5A0>)
+=========================== short test summary info ===========================
+FAILED tests/test_error_response_hygiene.py::test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[sqlite-database-billing]
+FAILED tests/test_error_response_hygiene.py::test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[sqlite-database-commercial]
+FAILED tests/test_error_response_hygiene.py::test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[sqlite-database-influence]
+FAILED tests/test_error_response_hygiene.py::test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[sqlite-database-support]
+SKIPPED [8] tests\test_error_response_hygiene.py:220: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+4 failed, 4 passed, 8 skipped in 7.20s
+exit=1

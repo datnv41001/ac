@@ -1,0 +1,28 @@
+date 2026-12-14T11:30:41
+branch main head d2ec7d8
+## main...origin/main [ahead 223]
+d2ec7d8 Record run 92: open AD-60 (MKT-14 beyond acceptance signal in sandbox) by 15-field sheet bef
+b7aa6ab Record run 91 (AD-57 closed at L3 in lab on 8e5b88c and 0bf2a1c: module document docs/SUPPOR
+0bf2a1c docs(SAA-09): exact version-list forms and the client row of the AD-57 module document
+8e5b88c AD-57 close: module document docs/SUPPORT-OPERATIONS.md and the SAA-09 rows of the status an
+b2abd67 Record run 90 (review 11 at the head of the run and the #/support-ops screen of AD-57 on e13
+staged lines: 0 | dirty: 0
+Python 3.12.16
+ENVFILE present (816 bytes)
+backup d2ec7d8 rev-parse d2ec7d8
+lock: none
+tally lines 17 folded 17
+title: AMC — Chủ dự án sản phẩm tự động trên main cục bộ 15 phút 1 lần | enabled: 1 | status: active
+stored chars: 18942 | copy chars: 18942 | stored lines: 109 | copy lines: 109
+IDENTICAL
+ledger head:
+  1: # AMC · Sổ điều hành (trạng thái nóng)
+  3: Đây là nguồn trạng thái điều phối duy nhất của lịch chạy; đọc trọn mỗi lượt. Nó không thay các tài liệu chuẩn của dự án. Lịch sử, quyết định, nguồn nghiên cứu v
+  5: **Trạng thái lịch: ĐANG CHẠY.** Khi cần dừng mà không có công cụ tạm dừng lịch, dòng này được đổi thành `YÊU CẦU DỪNG` kèm lý do và thời điểm. Lượt nào đọc thấy
+  7: ## 0. Trạng thái hiện tại
+  9: Khôi phục nhanh từ bảng này; mỗi lượt có tiến triển cập nhật lại.
+  11: | Mục | Giá trị |
+  12: |---|---|
+  13: | HEAD của `main` | Đối chiếu bằng `git log -5 --oneline`; commit gần nhất ghi ở dòng mới nhất của lưu trữ phần A |
+  14: | Milestone | M1 đã chốt ở L3 trong lab. M2 · năng lực AI đang làm: `AD-25` đóng ở L3 ở lượt 18:57 (năm lần chạy WF-03 trên cùng một nội dung brief). `AD-34` đó
+

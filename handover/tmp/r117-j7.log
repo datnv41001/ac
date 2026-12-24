@@ -1,0 +1,12 @@
+tree a41a73b+page files (clone, uncommitted) | journey tests/browser_billing.py -k invoices with the new page, AMC_TEST_PG unset, started 01:00:52 on 2026-12-16
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_owner_enters_a_tax_rate_issues_and_voids_invoices_through_the_page[sqlite] _
+tests\browser_billing.py:500: in test_owner_enters_a_tax_rate_issues_and_voids_invoices_through_the_page
+    assert [(x["name"], x["rate_per_mille"]) for x in api.get(base + PATH + "/tax-rates", headers=owner["headers"]).json()] == [(name, per_mille) for name, per_mille, _, _ in BILL_RATES]
+E   AssertionError: assert [('VAT của sa...andbox', 100)] == [('VAT của sa...x (mới)', 80)]
+E     
+E     At index 0 diff: ('VAT của sandbox (mới)', 80) != ('VAT của sandbox', 100)
+E     Use -v to get more diff
+1 failed in 11.00s
+pytest exit=1

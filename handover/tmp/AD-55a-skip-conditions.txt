@@ -1,0 +1,5 @@
+tests\test_company_operations.py:28:        pytest.skip("requires PostgreSQL")
+tests\test_device_sessions.py:104:        pytest.skip("PostgreSQL storage assertions")
+tests\test_device_sessions.py:226:        pytest.skip("real HTTP and PostgreSQL case")
+tests\test_identity_quota.py:117:            pytest.skip("Requires a disposable PostgreSQL runtime")
+tests\test_identity_quota.py:238:            pytest.skip("Requires disposable PostgreSQL")

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r131m_state_close.py", line 25, in <module>
+    assert lines[0].startswith("RUN 131 (label AD-61b, item AD-61) IN PREPARATION"), lines[0][:70]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: RUN 131 (label AD-61b, item AD-61) IS CLOSED (17:25:47 on 18/12/2026):

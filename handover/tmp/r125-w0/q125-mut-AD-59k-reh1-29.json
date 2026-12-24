@@ -1,0 +1,1 @@
+{"test": "tests/test_billing_payments.py::test_the_note_of_a_refund_decision_is_kept_with_the_refund", "fixtures": {"test_billing_payments": ["clock", "lab"]}, "plugins": ["agency_fixtures", "conftest"], "arguments": ["api"], "target": {"module": "app.billing_payments", "name": "write_decision", "old": "REFUSALS[\"refund_state\"]", "new": "REFUSALS[\"refund_version\"]"}}

@@ -1,0 +1,7 @@
+6 L count 1 prefix '| Việc kế | Theo thứ tự bảng mục 7: `AD-07` đóng'
+7 L count 1 prefix '| Lượt trước | Lượt định kỳ 2026-12-14, 10:47 đế'
+14 L count 1 prefix '**Checkpoint cho lượt kế (ghi lúc 11:08 ngày 14/'
+19 L count 1 prefix '| 1. Task ID | AD-60. Mỗi lượt của hạng mục lấy '
+33 L count 1 prefix '| 15. Stop, rollback, handoff | Dừng khi sắp quá'
+35 L count 2 prefix '| Kế tiếp | Sau M3, chốt lúc 01:00 ngày 13/12/20'
+39 A count 2 prefix '| 2026-12-14, 10:47 đến 11:08 | AD-60 | Mở hạng '

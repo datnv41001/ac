@@ -1,0 +1,11 @@
+AD-59 billing operations document: Thanh toán giả định, hóa đơn, hoàn tiền và nhắc nợ trong sandbox (AD-08, AD-59; module SAA-05) — and the SAA-05 lines of the two status documents at their true level
+
+Thanh toán giả định, hóa đơn, hoàn tiền và nhắc nợ trong sandbox (AD-08, AD-59; module SAA-05).
+Sections (the order of docs/PR16-ONBOARDING.md): Hành trình và trạng thái; Lưu trữ và nâng cấp; API, giao diện và ma trận quyền; Mô hình đe dọa và ranh giới vận hành; Nghiệm thu và bằng chứng.
+Files:
+- docs/BILLING-OPERATIONS.md: +106 -0
+- docs/IMPLEMENTATION_STATUS.md: +2 -2
+- docs/PR9-TRACEABILITY.md: +1 -1
+The handbook says that the page does not show the note of a refund decision yet (true at this tree: `decision_note` is absent from app/static/billing-desk.js); the page run repairs that sentence in the same run.
+Document check (tmp/r126m_doccheck.py, names against the repository and statements measured again): RESULT: names 310 of 310 names found; statement checks 29 ok, 0 failed.
+No code change: docs/ is outside the fingerprint scope, so no fingerprint record and no migrate; no test run in this run (the floor stays 1319/798/521/43 measured on tree 13eddc9 by run 125).

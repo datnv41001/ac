@@ -1,0 +1,120 @@
+CODE BRIEF — RUN 116, ITEM AD-59, PART ONE (assumed prices, invoices, tax as tenant data)
+
+You write product code for ONE part of one item. A reviewer reads your diff before it is applied to the real repository, so make it
+small, conventional and fully tested on SQLite. Everything you do happens inside ONE scratch clone; nothing else may change.
+
+PATHS (Windows; the shell is Git Bash)
+- W = C:/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01
+- CLONE (your working directory, a scratch clone of the project at commit 462654e) = W/tmp/r116-clone
+- Python = C:/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-MAIN-RUNTIME-QUAL/python/python.exe — always run it with `-X utf8`
+  when output may hold Vietnamese; run pytest from the clone: cd into it, `"<python>" -X utf8 -m pytest -q <files>`
+- Your report file = W/tmp/r116-code-report.txt (the only file you write outside the clone)
+
+HARD RULES
+- Never touch W/main (the real repository), W/lab (the lab, its lock or auto.env), any `docker` command, any network, any model.
+- Never set AMC_TEST_PG: the PostgreSQL arm of the tests is run later by the reviewer on the lab. You run SQLite only.
+- Do not commit in the clone (leave the working tree modified; `git stash` / `git checkout -- .` in the CLONE are allowed when you
+  need to prove that the new tests are red on the old code; restore your work afterwards and say so in the report).
+- Do not change any file under docs/ (the development records are written by the reviewer). Do not touch UI files (app/static/*):
+  the page of this part is a later run.
+- Write code with the Write/Edit tools, never through shell heredocs or `python -c` (this shell mangles backticks and backslashes).
+- Third-party code: none. Everything is written for this project.
+
+READ FIRST (in the clone)
+1. The sheet of AD-59 in docs/AMC-AUTO-DEV-LEDGER.md, section 8: the block whose heading starts with `### AD-59 · `; read fields
+   6 (the paragraph «Phần một»), 7, 8, 9, 10 (the «Phần một» sentence and «Chung»), 11 and 12. Field 8 will gain two tax-rate routes
+   (`GET /tax-rates`, `POST /tax-rates`) — the reviewer adds them to the sheet before your code is applied; implement them.
+2. The existing module, in full: app/billing.py, app/billing_models.py, migrations/billing/001_subscription.sql,
+   migrations/billing_contract.py, tests/test_billing.py, and the way migrations are applied (read migrations/apply.py and find
+   how `billing/001_subscription.sql` is registered), app/database.py lines 175-190 (the startup gate), tests/agency_fixtures.py
+   (fixture `api`, params sqlite/postgres), tests/test_body_identifier_inventory.py (how POST routes with an `_id` path field are
+   pinned), and one example of a raw-SQL negative test in tests/test_billing.py (`raw_sqlstate`, `raw_update`).
+3. docs/AMC-MASTER-INSTRUCTIONS.md part E line 99 (tenant isolation is mandatory) — nothing else of the documents is needed.
+
+WHAT PART ONE MUST DO (binding design; where this text and the code's conventions disagree on a detail, follow the code's
+conventions and list the difference under ASSUMPTIONS in your report)
+(a) migrations/billing/002_invoicing.sql, structured like 001 (header comment, `SECURITY DEFINER` functions of the migration owner
+    with the same `SET search_path` line, RLS ENABLE + FORCE on every new tenant table, policies that use the SAME helper functions
+    as 001's policies `subscription_read`, `subscription_add`, `subscription_change`; triggers that keep the invariants; last line
+    `INSERT INTO amc_acl.billing_versions VALUES (2);`). migrations/billing_contract.py then requires `== [1, 2]`.
+(b) Prices: `public.billing_plans` gains `price_minor integer NOT NULL DEFAULT 0 CHECK (price_minor >= 0)` and
+    `price_kind varchar(16) NOT NULL DEFAULT 'assumed' CHECK (price_kind = 'assumed')`; the migration sets the three sandbox plans:
+    sandbox-starter 199000, sandbox-team 799000, sandbox-scale 2990000 (assumed prices in minor units; the label «giá giả định»
+    is shown by the page later). The existing rule that the runtime role cannot change the catalogue stays true (find in 001 how the
+    owner may update the seeded rows; if the existing trigger blocks the owner too, disable it for the statement inside the
+    migration only, and say so). app/billing_models.py: `BillingPlan` gets the two columns; `PLANS` gains the price as a fourth
+    element; `seed_sqlite_plans` writes it; the SQLite guard `billing_plan_fixed` still forbids changes at runtime.
+(c) `public.billing_tax_rates` (tenant data, append-only): id (same id style as 001), tenant_id, name varchar(80), rate_per_mille
+    integer CHECK (rate_per_mille BETWEEN 0 AND 1000), effective_from timestamptz NOT NULL, request_key (same request-key pattern
+    as `work_grants` in 001, unique per tenant), created_at, created_by. UNIQUE (tenant_id, effective_from). The rate in force at
+    time t is the row with the greatest effective_from <= t; no row means rate 0 and name «Chưa có tỷ lệ thuế».
+(d) `public.billing_invoices` (tenant): id, tenant_id, period_id referencing subscription_periods(id), UNIQUE (tenant_id, period_id)
+    — one invoice per period; number integer, UNIQUE (tenant_id, number), assigned when the draft is created (greatest number of
+    the tenant + 1, computed inside the function that creates the draft, safe under concurrency the way 001 makes its writes safe);
+    status varchar(12) CHECK IN ('draft','open','void') starting at 'draft'; version integer NOT NULL DEFAULT 1;
+    subtotal_minor integer NOT NULL DEFAULT 0; tax_name varchar(80) NULL; tax_rate_per_mille integer NULL; tax_minor integer NULL;
+    total_minor integer NULL; issued_at, issued_by, voided_at NULL; void_reason varchar(200) NULL; created_at.
+    `public.billing_invoice_lines` (append-only): id, tenant_id, invoice_id referencing billing_invoices(id), kind varchar(20)
+    CHECK IN ('period_price'), label varchar(120), quantity integer CHECK (quantity = 1), unit_amount_minor integer, amount_minor
+    integer, period_start, period_end, created_at; UNIQUE (invoice_id, kind).
+    Triggers keep the invariants: a line is never updated or deleted; an invoice goes draft -> open (sets issued_at, issued_by, the
+    tax snapshot and the three totals) or open -> void (sets voided_at, void_reason) and nothing else may change on it except
+    version (+1 at each transition); a tax rate is never updated or deleted.
+(e) SECURITY DEFINER functions (names as 001 names its): `billing_tax_rate_add(tenant_id, name, rate_per_mille, effective_from,
+    request_key, actor)`, `invoice_open_draft(tenant_id, period_id)` (idempotent: a period never gets a second invoice; returns the id),
+    `invoice_issue(tenant_id, invoice_id, expected_version, actor)`, `invoice_void(tenant_id, invoice_id, expected_version, reason, actor)`.
+    Refusals raise the way 001's functions raise (the route maps them to 409): version mismatch, wrong status, reason empty.
+    Tax arithmetic in integers, half up at the invoice: tax = (subtotal * rate * 2 + 1000) // 2000; total = subtotal + tax.
+    The draft's line is the period's plan price (read the plan recorded on the period row, as 001 stores it).
+(f) Routes in a NEW file app/billing_invoicing.py with `router = APIRouter(prefix="/api/tenants/{tenant_id}/billing",
+    tags=["Billing"])`, included in app/main.py right after the billing router; role guard through the SAME `staff()` logic as
+    app/billing.py (import it or copy it without changing its behaviour): `GET /tax-rates` and `GET /invoices` and
+    `GET /invoices/<invoice_id>` for every staff reader (viewer and up); `POST /tax-rates`, `POST /invoices/<invoice_id>/issue`,
+    `POST /invoices/<invoice_id>/void` for admin and owner only; editor gets the same refusal the module gives an editor elsewhere;
+    a client contact (client_viewer) and a user of another tenant get 404, at the API and through raw SQL.
+    - `GET /invoices` first makes sure every period of the tenant's subscription has its draft invoice (idempotent), then lists
+      invoices newest first with their lines; `GET /invoices/<invoice_id>` returns one with its lines.
+    - `POST /tax-rates` body {name, rate_per_mille, effective_from, request_key}: 201; the same key with the same content again
+      returns 200 with the same row and writes nothing; the same key with different content returns 409; name empty, rate outside
+      0..1000 or an unparsable effective_from returns 422.
+    - `POST /invoices/<invoice_id>/issue` body {expected_version}: 200; stale version 409 and nothing written; not a draft 409.
+    - `POST /invoices/<invoice_id>/void` body {expected_version, reason}: 200; empty or blank reason 422; not open 409; stale 409.
+    Every staff write leaves exactly ONE audit event through the same audit helper AD-08's routes use; a replay leaves none.
+    Refusal messages of these new routes are Vietnamese (e.g. «Hóa đơn không còn ở dạng nháp»).
+(g) SQLite branch: SQLAlchemy models for the three tables in app/billing_models.py (`__all__` extended) and triggers in
+    `install_sqlite_guards()` (the GUARDS tuple) that keep the same invariants; writes follow exactly the pattern AD-08 uses for
+    SQLite versus PostgreSQL (read `grant_work` and `change_plan`).
+(h) tests/test_billing_invoicing.py — fixture `api` (sqlite + postgres params; the postgres branch skips without AMC_TEST_PG=1), the
+    module's long descriptive test names, raw-SQL negative tests written like those of tests/test_billing.py so that they run on the
+    lab later. Cover, at least:
+    1. each period of a subscription gets exactly one draft invoice with one period-price line at the assumed price (calling the list
+       route twice creates nothing new);
+    2. issue: draft -> open, numbers increase per tenant, the tax name and rate in force are recorded, totals by hand (for example
+       subtotal 199000 with rate 100 per mille gives tax 19900 and total 218900; and a case that proves half-up rounding);
+    3. a tax rate added or changed AFTER issuing does not alter an issued invoice;
+    4. void with a reason; voiding a draft or issuing a void invoice is refused with 409 and writes nothing; blank reason 422;
+    5. stale expected_version: 409, nothing written;
+    6. tax-rate request key: replay returns the same row and leaves no second audit event; same key with other content 409;
+       invalid input 422;
+    7. roles: viewer reads, editor cannot write, admin and owner write; client_viewer 404; another tenant's user 404 at the API and
+       by raw SQL on every new table (the runtime role cannot write a tax rate, a line, or change an issued invoice by raw SQL);
+    8. audit: every staff write leaves exactly one event, a replay none; with the audit switch off (the way test_billing.py does it)
+       the test fails;
+    9. the startup gate: `billing_installed` is true for [1, 2] and false for [1] alone (update the existing test in
+       tests/test_billing.py if it encodes `[1]`);
+    10. money is integer everywhere (no float column, no float arithmetic in the routes).
+(i) Pin the three new POST routes in tests/test_body_identifier_inventory.py the way the file pins the others.
+(j) ruff clean on every Python file you touch: `"<python>" -X utf8 -m ruff check <files>`.
+
+VERIFY AND REPORT
+- Run in the clone, with AMC_TEST_PG unset: `tests/test_billing_invoicing.py`, then `tests/test_billing_invoicing.py
+  tests/test_billing.py tests/test_body_identifier_inventory.py` together; keep the exact command lines and the last line of each
+  output (counts). All must pass on SQLite.
+- Prove «red on the old code»: with your work stashed in the clone, put ONLY the new test file in place and run it: it must fail
+  (the routes do not exist). Restore your work afterwards and run the green command again.
+- Write W/tmp/r116-code-report.txt with: files added/changed with line counts; the exact commands and their summary lines (green and
+  red); the list of ASSUMPTIONS and every place where you departed from this brief and why; the PostgreSQL risks that only the lab
+  arm can show (say exactly which statements you could not execute); a section «Did not work as intended» (every deviation, every
+  guess). Under 1500 words.
+Your final message: the path of the report, the list of files, the green and red summary lines, and the «Did not work as intended»
+section repeated verbatim.

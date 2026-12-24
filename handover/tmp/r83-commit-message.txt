@@ -1,0 +1,1 @@
+Add the part-one quotes page of AD-58 and its Chromium journey: staff manage the service catalog, draft/edit/send/withdraw quotes and write the SOW from an order; a client contact sees no catalog and only their client's non-draft quotes to decline or order by digest with an optional PO reference; audited at 1440, 820 and 390 px, light and dark, from the keyboard

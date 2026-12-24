@@ -1,0 +1,13 @@
+NOTE: /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r122-records-clone exists from an earlier attempt; this attempt clones into /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r122-records-clone-2
+=== setup (finished, attempt 2, clone /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r122-records-clone-2) ===
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r122_rehearse_setup.py", line 514, in <module>
+    assert sorted(p.as_posix() for p in PH.rglob("*") if p.is_file()) == sorted(ITEMFILES), "the placeholder folder holds exactly the item files"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: the placeholder folder holds exactly the item files
+SETUP FAILED
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r122_rehearse_setup.py", line 514, in <module>
+    assert sorted(p.as_posix() for p in PH.rglob("*") if p.is_file()) == sorted(ITEMFILES), "the placeholder folder holds exactly the item files"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: the placeholder folder holds exactly the item files

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites><testsuite name="pytest" errors="0" failures="2" skipped="2" tests="950" time="2500.1">
+<testcase classname="tests.test_a" name="test_one[postgres]" time="1"><failure message="x">trace</failure></testcase>
+<testcase classname="tests.test_b" name="test_two[sqlite]" time="1"><failure message="y">trace</failure></testcase>
+<testcase classname="tests.test_c" name="test_three" time="1"/>
+</testsuite></testsuites>

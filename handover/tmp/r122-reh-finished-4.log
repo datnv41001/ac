@@ -1,0 +1,61 @@
+NOTE: /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r122-records-clone exists from an earlier attempt; this attempt clones into /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r122-records-clone-4
+=== setup (finished, attempt 4, clone /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r122-records-clone-4) ===
+agent usage: r122-records-agent-meta.json absent (the closing script names the agent in words)
+placeholder item files under tmp/r122-placehold: migrations/billing/004_payments.sql (new placeholder, 1904 chars); migrations/billing_contract.py (52416d8 copy patched); migrations/apply.py (52416d8 copy patched); app/b
+lock of this run: item=AD-59 started 2026-12-16T10:31:46 (release of run 121 at 09:36:46: gap 55 minutes)
+default-suite log: complete, 1281/782/499/43, mtime lock + 39 minutes (finished mode)
+placeholder lab/model/automation logs written; sqlite-1.log, ruff.log, fp checks, sheet-write, write, guard, docshape, dupecheck, dry logs come from the REAL rehearsal steps
+r122-w ready under C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r122-w
+=== part A (rehearsal: the REAL fingerprint check at the head) ===
+A start 12:01:28
+REHEARSAL: no lock taken, no model measure, no automation check
+RESULT: APPROVED
+A end 12:01:32
+=== SHEET (real amendment + commit on the clone) ===
+sheet growth in whole-run characters: field 8 +3136, field 9 +442, field 11 +246 (cap 500, note budget left 254); fields 10 and the rest stand at 0
+r122s: ledger lines 3, archive lines 0, lesson lines 0, problems 0
+written
+sheet commit c0254be (2026-12-16 12:01:33 +0700) written to r122-sheet-commit.txt
+c0254be AD-59 run 122 sheet: part three written into fields 8, 9 and 11 before the code (payments gateway, refunds, dunning, 004_payments.sql, tests)
+SHEET end 12:01:34
+=== FP (real check APPROVABLE + real append + real targeted tests on SQLite) ===
+?? migrations/billing/004_payments.sql
+?? tests/test_billing_payments.py
+RESULT: APPROVABLE
+RESULT: APPROVED
+Record this fingerprint, the commit and the reason in the development ledger.
+RESULT: APPROVED
+sqlite targeted exit 0
+SKIPPED [1] tests\test_billing_balance.py:573: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+32 passed, 24 skipped in 30.84s
+pytest exit=0
+REHEARSAL END (no lab up/migrate, no lab arm; the placeholder lab log stands)
+FP end 12:02:27
+=== the lab placeholder takes the REAL numbers of the SQLite run and the sheet commit (before COMMIT reads them) ===
+lab placeholder rewritten: tree c0254be+part3, 56 passed on the lab arm (SQLite 32 passed 24 skipped)
+=== COMMIT (real ruff + real item commit + the committed-tree check) ===
+ tests/test_billing_payments.py        |  68 ++++++++++++++++++
+ 12 files changed, 300 insertions(+), 9 deletions(-)
+7556909 2026-12-16 12:02:32 +0700 AD-59 part three code: assumed gateway, payments, refunds and dunning — 004_payments.sql raises the billing line t
+c0254be 2026-12-16 12:01:33 +0700 AD-59 run 122 sheet: part three written into fields 8, 9 and 11 before the code (payments gateway, refunds, dunning,
+52416d8 2026-12-16 09:36:36 +0700 AD-59 run 121 records: tests and mutations of part two at 9e40027 (17 of 17 except/refusal mutations killed on the l
+COMMIT end 12:02:32
+default placeholder rewritten: tree 7556909 uncommitted=0
+re-stamped 9 logs of the rehearsal workspace: append at 11:58:47, default suite last at 12:02:27
+tool in workspace identical: run_close.py
+tool in workspace identical: run_docs_lib.py
+tool in workspace identical: r122.py
+tool in workspace identical: r122_messages.py
+tool in workspace identical: r122_sheet.py
+tool in workspace identical: r122_spotcheck.py
+lab placeholder rewritten: tree c0254be+part3; item commit 7556909; default tree 7556909
+tree c0254be+part3 uncommitted=12 | AD-59 part three, targeted tests on the lab branch (env sourced, AMC_TEST_PG=1), started 10:31:40 on 2026-12-16
+tree 7556909 uncommitted=0 | default suite (SQLite), AMC_TEST_PG unset, started 10:31:30 on 2026-12-16
+=== dry run of r122.py (finished) — part C without WRITE=1 stops here for the preview reading ===
+dry run exit 1 (log /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r122-w/logs/AD-59h-dry-1.out)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-MAIN-RUNTIME-QUAL\python\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\PC\\Documents\\Codex\\2026-11-23\\o\\outputs\\AMC-STRATEGY-PROVENANCE-01\\tmp\\r122-w\\evidence\\AD-60\\review14-facts.json'
+DRY RUN FAILED (1)
+PART C (DRY) FAILED

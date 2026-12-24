@@ -1,0 +1,12 @@
+=== setup (finished, attempt 1, REAL item files, clone /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r123-records-clone) ===
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r123_rehearse_setup.py", line 60, in <module>
+    assert headm and (int(headm.group(2)), int(headm.group(3)), int(headm.group(4)), int(headm.group(5))) == (COLL, PASS, SKIP, SUB), headm and headm.groups()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None
+SETUP FAILED
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r123_rehearse_setup.py", line 60, in <module>
+    assert headm and (int(headm.group(2)), int(headm.group(3)), int(headm.group(4)), int(headm.group(5))) == (COLL, PASS, SKIP, SUB), headm and headm.groups()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None

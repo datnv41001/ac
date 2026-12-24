@@ -1,0 +1,9 @@
+RED
+swapped: module app.billing_balance.record
+Khoá yêu cầu đã được dùng cho nội dung đã khác
+assert (409 == 409 and 'lần nữa' in 'Khoá yêu cầu đã được dùng cho nội dung đã khác')
+ +  where 409 = HTTPException(status_code=409, detail='Khoá yêu cầu đã được dùng cho nội dung đã khác').status_code
+ +    where HTTPException(status_code=409, detail='Khoá yêu cầu đã được dùng cho nội dung đã khác') = <ExceptionInfo HTTPException(status_code=409, detail='Khoá yêu cầu đã được dùng cho nội dung đã khác') tblen=2>.value
+ +  and   'Khoá yêu cầu đã được dùng cho nội dung đã khác' = str('Khoá yêu cầu đã được dùng cho nội dung đã khác')
+ +    where 'Khoá yêu cầu đã được dùng cho nội dung đã khác' = HTTPException(status_code=409, detail='Khoá yêu cầu đã được dùng cho nội dung đã khác').detail
+ +      where HTTPException(status_code=409, detail='Khoá yêu cầu đã được dùng cho nội dung đã khác') = <ExceptionInfo HTTPException(status_code=409, detail='Khoá yêu cầu đã được dùng cho nội dung đã khác') tblen=2>.value

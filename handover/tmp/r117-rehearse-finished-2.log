@@ -1,0 +1,74 @@
+=== setup (finished) ===
+stub tests/test_billing_invoicing.py: copy of the committed file + a marked rehearsal block
+fictitious run-begin token (32 hex, not a token of any run) 137b5d1c2a17217af3e25594cf18adce
+lock of this run: item=AD-59 started 2026-12-16T01:10:38 (release of run 116 at 00:30:49: gap 39 minutes)
+default-suite log: complete, mtime set to the lock + 39 minutes (finished mode)
+backup/HEAD.txt: a41a73b226b0fb4ee22d260c6aeed81203457953
+r117-w ready under C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r117-w
+=== part A (rehearsal) ===
+sheet commit 34eafdd AD-59 run 117 sheet: GET /plans returns the assumed prices and the Hoa don section of #/billing is specified in fields 8 and 11 before the 
+ M app/billing.py
+ M app/static/billing-desk.css
+ M app/static/billing-desk.js
+ M app/static/index.html
+ M tests/browser_billing.py
+ M tests/test_billing_invoicing.py
+sqlite targeted exit 0
+SKIPPED [1] tests\test_billing_invoicing.py:326: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_invoicing.py:437: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+12 passed, 11 skipped in 9.75s
+pytest exit=0
+journey red log copied: E   expected locator('[data-section="hoa-don"]') to be visible (the catalogue of the old page names no price)
+A end 01:13:52
+=== part LAB (rehearsal: the real fingerprint check/append on the clone) ===
+RESULT: APPROVED
+Record this fingerprint, the commit and the reason in the development ledger.
+RESULT: APPROVED
+REHEARSAL END (no migrate, no lab arm)
+ M app/billing.py
+ M app/static/billing-desk.css
+ M app/static/billing-desk.js
+ M app/static/index.html
+ M migrations/registry-runtime.lock.json
+ M tests/browser_billing.py
+ M tests/test_billing_invoicing.py
+LAB end 01:13:57
+=== part COMMIT (rehearsal) ===
+ app/static/index.html                 |  2 ++
+ migrations/registry-runtime.lock.json | 19 +++++++++++++++++++
+ tests/browser_billing.py              | 15 +++++++++++++++
+ tests/test_billing_invoicing.py       |  4 ++++
+ 7 files changed, 54 insertions(+), 1 deletion(-)
+f89eb95 2026-12-16 01:13:58 +0700 AD-59 part one page: Hoa don on #/billing — assumed prices, tax rates and invoices with issue and void, with its C
+34eafdd 2026-12-16 01:13:39 +0700 AD-59 run 117 sheet: GET /plans returns the assumed prices and the Hoa don section of #/billing is specified in fiel
+COMMIT end 01:13:58
+AD-59c-default-1.log first line now: tree f89eb95 uncommitted=0 | default suite (SQLite), AMC_TEST_PG unset, started 01:10:30 on 2026-12-16
+AD-59c-journey-1.log first line now: tree f89eb95 uncommitted=0 | browser journey tests/browser_billing.py (two journeys), AMC_TEST_PG unset, started 01:10:55 o
+tool in workspace identical: run_close.py
+tool in workspace identical: run_docs_lib.py
+tool in workspace identical: r117.py
+tool in workspace identical: r117_sheet.py
+tool in workspace identical: r117_messages.py
+=== dry run of r117.py (finished) ===
+dry run exit 0
+r117: ledger lines 21, archive lines 5, lesson lines 1, problems 0
+dry run complete
+reading lines: 168 | doubled words in new rows: ['| Việc kế | Theo thứ tự bảng mục 7: `AD-07` đó: …thủ `32daaa7`, trang `#/quotes` `46a3240`, và từ lượt 03:26 ngà…', '| Hàn
+=== part C (rehearsal: real write on the clone, no backup, no release) ===
+REHEARSAL: the model after-measure is NOT taken (its tool lists Docker containers; off limits in the records rehearsal); the placeholder of the setup stands
+closing-facts written
+r117: ledger lines 21, archive lines 5, lesson lines 1, problems 0
+written
+record documents with 0 unterminated rows: 3
+protected ledger sections identical to HEAD: 6
+sections changed: ['## 0. Trạng thái hiện tại', '## 7. Hạng mục', '## 8. Phiếu hạng mục đang làm', '## 11. Rủi ro và blocker', '## 12. Bảng điều khiển và chi phí']
+archive numstat: 0 removed, 5 added
+token and secret scan of the diff: clean
+counters [117, 115, 2, 27, 2, 18] | items 62 | DONE 25
+records subject: 427 chars | body 2002 chars | head f89eb95 | message at C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r117-w\tmp\r117-commit-msg-records.txt
+9f276f0 2026-12-16 01:14:04 +0700 AD-59 run 117 records: page of part one at f89eb95 (Hoa don on #/billing with assumed prices, ta
+f89eb95 2026-12-16 01:13:58 +0700 AD-59 part one page: Hoa don on #/billing — assumed prices, tax rates and invoices with issue 
+34eafdd 2026-12-16 01:13:39 +0700 AD-59 run 117 sheet: GET /plans returns the assumed prices and the Hoa don section of #/billing 
+REHEARSAL END (no backup, no release)
+C end 01:14:05
+rehearsal (finished) end 01:14:05

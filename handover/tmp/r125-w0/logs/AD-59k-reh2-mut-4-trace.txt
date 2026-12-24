@@ -1,0 +1,6 @@
+RED
+swapped: module app.billing_payments.conflict_of
+Khoá yêu cầu đã được dùng, hãy gửi yêu cầu lần nữa
+assert 'nội dung khác' in 'khoá yêu cầu đã được dùng, hãy gửi yêu cầu lần nữa'
+ +  where 'khoá yêu cầu đã được dùng, hãy gửi yêu cầu lần nữa' = <built-in method lower of str object at 0x0000021F11D2F870>()
+ +    where <built-in method lower of str object at 0x0000021F11D2F870> = 'Khoá yêu cầu đã được dùng, hãy gửi yêu cầu lần nữa'.lower

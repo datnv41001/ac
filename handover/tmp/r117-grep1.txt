@@ -1,0 +1,6 @@
+168:OLDSTEPS = c.fact(old_steps=len(OBS_OLD["steps"]), **{f"old_{k}": v for k, v in OBS_OLD["steps"].items()})["old_steps"]
+172:    READS = sorted(RD)
+173:    READN = sum(RD.values()) if all(isinstance(v, int) for v in RD.values()) else len(RD)
+176:    READS, READN = [], len(RD)
+179:PICS = c.fact(pictures=len(list(SCREENS.glob("*.png"))))["pictures"]
+466:c.lesson(f"Gán lại một hàm theo tên riêng của module thì vá đồng hồ của module kia không đủ: `app/billing_invoicing.py` nhập `clock` của `.billing` thành tên riêng của mình, nên vá `app.billing.clock` không đổi được đồng hồ mà các đường đọc — "

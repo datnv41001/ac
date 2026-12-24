@@ -1,0 +1,148 @@
+##### CHANGED ROW | Hạng mục đang làm | `AD-60` (IN_PROGRESS; ph (2489 -> 2800 chars; 5 word spans; OLD first)
+[insert] before: «và `docs/PR9-TRACEABILITY.md` ở `e781faa` từ lượt 13:41 ngày 15/12/2026;» | OLD: «» | NEW: «lượt 113 đo hai nhánh của lần đóng (không đổi mã), 1229 đạt và 3 lỗi đã biết trong bộ PostgreSQL đầy đủ;» | after: «còn đóng ở mức L3 trong lab. Quyết định»
+[replace] before: «biện ở lưu trữ phần E). Việc kế: lượt» | OLD: «113» | NEW: «114» | after: «lấy khóa bằng mã `AD-60` và đóng `AD-60` ở»
+[replace] before: «mã `AD-60` và đóng `AD-60` ở mức L3 trong» | OLD: «lab,» | NEW: «lab bằng hai số đo của lượt 113 (bộ PostgreSQL đầy đủ: 1229 đạt, 3 lỗi, 6 bỏ qua; hành trình trên nhánh lab: 49 đạt, 4 bỏ qua, 3 lỗi (cả 3 là kiểm độ tương phản trong audit tiếp cận; tên ở dòng «Sàn test» và ở mục 11)), không» | after: «chạy lại hai bộ nếu cây mã không đổi;»
+[replace] before: ««Sàn test» và ở mục 11)), không chạy lại» | OLD: «toàn» | NEW: «hai» | after: «bộ nếu cây mã không đổi; câu hỏi số»
+[replace] before: «và ở mục 11)), không chạy lại hai bộ» | OLD: «hành trình và bộ PostgreSQL đầy đủ;» | NEW: «nếu cây mã không đổi;» | after: «câu hỏi số khai sai đã quyết ở lượt»
+##### CHANGED ROW | Việc kế | Theo thứ tự bảng mục 7: `AD-07` đó (9371 -> 9526 chars; 3 word spans; OLD first)
+[replace] before: «định ở lưu trữ phần B. Việc kế: lượt» | OLD: «113» | NEW: «114» | after: «lấy khóa bằng mã `AD-60` và đóng `AD-60` ở»
+[replace] before: «`AD-60` và đóng `AD-60` ở mức L3 trong lab» | OLD: «(chạy lại toàn bộ hành trình và» | NEW: «(lượt 113 đã đo:» | after: «bộ PostgreSQL đầy đủ 1229 đạt, 3 lỗi đã»
+[replace] before: «trong lab (lượt 113 đã đo: bộ PostgreSQL đầy» | OLD: «đủ;» | NEW: «đủ 1229 đạt, 3 lỗi đã biết, 6 bỏ qua; hành trình trên nhánh lab 49 đạt, 4 bỏ qua, 3 lỗi (cả 3 là kiểm độ tương phản trong audit tiếp cận; tên ở dòng «Sàn test» và ở mục 11);» | after: «tài liệu module ở `2932153`, đã nói lối rút»
+##### CHANGED ROW | Lượt trước | Lượt định kỳ 2026-12-15, 13:58  (1098 -> 1296 chars; 17 word spans; OLD first)
+[replace] before: «| Lượt trước | Lượt định kỳ 2026-12-15,» | OLD: «13:39» | NEW: «13:58» | after: «đến 15:14: `AD-60` (IN_PROGRESS), không gọi mô hình. Lượt»
+[replace] before: «Lượt trước | Lượt định kỳ 2026-12-15, 13:58 đến» | OLD: «13:41:» | NEW: «15:14:» | after: «`AD-60` (IN_PROGRESS), không gọi mô hình. Lượt đo hai»
+[replace] before: «13:58 đến 15:14: `AD-60` (IN_PROGRESS), không gọi mô hình.» | OLD: «Dòng MKT-14» | NEW: «Lượt đo hai nhánh» | after: «của lần đóng, không đổi mã, không đổi tài»
+[replace] before: «không gọi mô hình. Lượt đo hai nhánh của» | OLD: «`docs/IMPLEMENTATION_STATUS.md` và `docs/PR9-TRACEABILITY.md` cập nhật ở `e781faa` theo mã đã có: brief truyền thông đóng ở mức L3 trong lab; pha thực thi đã có mã của năm phần và lối rút lại, đang làm, chưa đóng ở mức L3 (số liệu lấy bằng lệnh từ mã và từ log: 30 thao tác API, 24 hàm phép thử API, 5 hành trình, lab 18, 26, 34, 42, 50 rồi 54). Kiểm bằng lệnh trước và sau khi commit: 28/28 tên có trong mã, 17 khẳng định đạt, 0 lỗi; `doc_shape_check.py` đạt. Không» | NEW: «lần đóng, không» | after: «đổi mã, không đổi tài liệu: bộ PostgreSQL đầy»
+[insert] before: «hai nhánh của lần đóng, không đổi mã, không» | OLD: «» | NEW: «đổi tài liệu: bộ PostgreSQL đầy đủ trên nhánh lab 1229 đạt, 3 lỗi (3 phép thử đã biết của AD-44, do mã của revision lịch sử không khởi động ở cổng lược đồ 27; 0 lỗi mới), 6 bỏ qua, 43 subtest đạt (3843,49 s theo pytest, 3857 s theo đồng hồ), so với lần trước (lượt 14:29 đến 15:20 ngày 13/12/2026, cây `3f627c5`: 1123 đạt, 3 lỗi, 4 bỏ qua): đạt +106, lỗi 0, bỏ qua +2; hành trình Chromium trên nhánh lab (37 tệp, 56 phép thử): 49 đạt, 4 bỏ qua, 3 lỗi (cả 3 là kiểm độ tương phản trong audit tiếp cận; tên ở dòng «Sàn test» và ở mục 11); 8 tệp cần máy chủ đang» | after: «chạy nên chưa đo; lần sơ bộ không nạp»
+[replace] before: «mục 11); 8 tệp cần máy chủ đang chạy» | OLD: «test (cây mã bằng cây của sàn `4161326`).» | NEW: «nên chưa đo; lần sơ bộ không nạp env, bốn nhóm song song: 44 đạt, 10 bỏ qua, 2 lỗi (ghi ở mục 11 và ở mục 0).» | after: «Sổ đọc trọn bởi một tác tử chỉ đọc»
+[replace] before: «Sổ đọc trọn bởi một tác tử chỉ đọc» | OLD: «(516» | NEW: «(520» | after: «dòng bọc), tác tử trả lời 7 phút sau»
+[replace] before: «chỉ đọc (520 dòng bọc), tác tử trả lời» | OLD: «trước» | NEW: «7 phút sau» | after: «khi lấy khóa và trước mọi lần ghi sổ;»
+[replace] before: «tử trả lời 7 phút sau khi lấy khóa» | OLD: «32 phút; Mười» | NEW: «và trước mọi lần ghi sổ; Sáu» | after: «nhận xét của bản đọc kiểm bằng lệnh: một»
+[replace] before: «đọc kiểm bằng lệnh: một đúng và đã sửa» | OLD: «(số đột biến» | NEW: «(câu đầu» | after: «của dòng «Lab» ghi mức 6, nay mức 7»
+[replace] before: «lệnh: một đúng và đã sửa (câu đầu của» | OLD: «phần hai và phần ba đọc» | NEW: «dòng «Lab» ghi mức 6, nay mức 7» | after: «theo số đo của lượt này), ba không phải»
+[replace] before: «dòng «Lab» ghi mức 6, nay mức 7 theo» | OLD: «dòng kết quả của lần chạy chung» | NEW: «số đo» | after: «của lượt này), ba không phải lỗi, hai đã»
+[replace] before: «6, nay mức 7 theo số đo của lượt» | OLD: «95); sáu» | NEW: «này), ba» | after: «không phải lỗi, hai đã biết (nhãn giờ của»
+[replace] before: «theo số đo của lượt này), ba không phải» | OLD: «lỗi; ba» | NEW: «lỗi, hai» | after: «đã biết (nhãn giờ của dòng «Sàn test» theo»
+[replace] before: «lượt này), ba không phải lỗi, hai đã biết» | OLD: «(trung» | NEW: «(nhãn giờ của dòng «Sàn test» theo quy ước là giờ ghi trong lượt; trung» | after: «bình 38 phút của lần rà 32 thứ ba).»
+[replace] before: «trung bình 38 phút của lần rà 32 thứ» | OLD: «ba; AD-52 ghi OPEN; AD-29 đòi kiểm trên GitHub main).» | NEW: «ba).» | after: «Ứng dụng báo lịch `enabled` 1, `active` ở đầu»
+[replace] before: «1, `active` ở đầu lượt, lượt thứ hai mươi» | OLD: «bốn» | NEW: «lăm» | after: «liên tiếp |»
+##### CHANGED ROW | Lịch | Lời gọi vẫn trùng khít với bản sao (l (830 -> 832 chars; 10 word spans; OLD first)
+[replace] before: «với bản sao (lần kiểm gần nhất 15/12/2026 lúc» | OLD: «13:39).» | NEW: «13:58).» | after: «Ứng dụng báo `enabled` 1, trạng thái `active` ở»
+[replace] before: «báo `enabled` 1, trạng thái `active` ở đầu lượt» | OLD: «111» | NEW: «112» | after: «và lượt 113 (lượt 113 mở lúc 13:58, 16»
+[replace] before: «trạng thái `active` ở đầu lượt 112 và lượt» | OLD: «112» | NEW: «113» | after: «(lượt 113 mở lúc 13:58, 16 phút sau khi»
+[replace] before: «`active` ở đầu lượt 112 và lượt 113 (lượt» | OLD: «112» | NEW: «113» | after: «mở lúc 13:58, 16 phút sau khi lượt 112»
+[replace] before: «lượt 112 và lượt 113 (lượt 113 mở lúc» | OLD: «13:39, 115» | NEW: «13:58, 16» | after: «phút sau khi lượt 112 nhả khóa lúc 13:41:33),»
+[replace] before: «113 mở lúc 13:58, 16 phút sau khi lượt» | OLD: «111» | NEW: «112» | after: «nhả khóa lúc 13:41:33), lượt thứ hai mươi lăm»
+[replace] before: «16 phút sau khi lượt 112 nhả khóa lúc» | OLD: «11:44:45),» | NEW: «13:41:33),» | after: «lượt thứ hai mươi lăm liên tiếp báo hoạt»
+[replace] before: «112 nhả khóa lúc 13:41:33), lượt thứ hai mươi» | OLD: «bốn» | NEW: «lăm» | after: «liên tiếp báo hoạt động trở lại. Một trăm»
+[replace] before: «tiếp báo hoạt động trở lại. Một trăm mười» | OLD: «hai» | NEW: «ba» | after: «lượt định kỳ có khóa tính đến lượt này;»
+[insert] before: «tính đến lượt này; trong đó một trăm mười» | OLD: «» | NEW: «một» | after: «lượt có tiến triển và hai lượt có khóa»
+##### CHANGED ROW | Sàn test | Mặc định (SQLite): chạy lại ở lượ (16009 -> 16592 chars; 3 word spans; OLD first)
+[insert] before: ««Bộ đầy đủ có PostgreSQL» (chạy lại ở lượt» | OLD: «» | NEW: «13:58 ngày 15/12/2026; trước đó ở lượt» | after: «14:29 ngày 13/12/2026); trước đó là lượt 15:53 ngày»
+[insert] before: «hành trình `browser_*.py` không thuộc bộ mặc định (AD-38).» | OLD: «» | NEW: «Đo ở lượt 113 trên nhánh lab: 37 tệp thu thập 56 phép thử, 49 đạt, 4 bỏ qua, 3 lỗi (`browser_storyboard_workforce.py::test_staff_read_checked_content_handoff`; `browser_strategy_handoff.py::test_content_handoff_in_staff_studio`; `browser_workspace_focus.py::test_campaign_focus_and_navigation`: kiểm độ tương phản trong audit tiếp cận); 8 tệp khác cần máy chủ đang chạy (`AMC_BROWSER_TEST_URL`) nên chưa chạy.» | after: «Phân loại phép thử bỏ qua ở [`AMC-TEST-SKIP-INVENTORY.md`](AMC-TEST-SKIP-INVENTORY.md). Bộ»
+[insert] before: «[`AMC-TEST-SKIP-INVENTORY.md`](AMC-TEST-SKIP-INVENTORY.md). Bộ PostgreSQL đầy đủ chạy lần gần nhất» | OLD: «» | NEW: «ở lượt 13:58 đến 15:02 ngày 15/12/2026 trên cây sạch `ec7f755` (1229 đạt, 3 lỗi, 6 bỏ qua; dòng «Bộ đầy đủ có PostgreSQL»). Trước đó,» | after: «ở lượt 14:29 đến 15:20 ngày 13/12/2026 trên cây»
+##### CHANGED ROW | Bộ đầy đủ có PostgreSQL | Mặc định có nhánh  (4831 -> 6561 chars; one span; 50 characters before and after)
+BEFORE: … (`AMC_TEST_PG=1`), lược đồ 27, cơ sở dữ liệu lab;
+[…1220 characters cut; the last 520:] _own_twin_gets_the_twin_s_answer_and_records_nothing_more[sqlite]`; bốn phép như lần trước, hai phép thêm là hai biến thể `[sqlite]` của phép thử SQL thô và của phép thử đua của bộ nhận webhook (`AD-56`). So với lần trước (lượt 14:29 đến 15:20 ngày 13/12/2026, cây `3f627c5`: 1123 đạt, 3 lỗi, 4 bỏ qua): đạt +106, lỗi 0, bỏ qua +2. Chạy trên cơ sở dữ liệu lab có sẵn dữ liệu hành trình, không phải cơ sở dữ liệu trống như CI. Bằng chứng `$W/evidence/AD-60/` (nhãn lượt 113), log `$W/logs/AD-60t-pg-full-1.log`. Trước đó,
+AFTER:  chạy ở lượt 14:29 đến 15:20 ngày 13/12/2026 trên …
+##### NEW ROW (no committed row with the same first 24 characters): | Lab | Đo ở lượt 13:58 ngày 15/12/2026: `amc-
+[…2266 characters cut; the last 520:]  nghiệm thu trên lab nhận lỗi 500 vì giá trị `statement` dài hơn cột, điều SQLite không bắt. Tệp migration được sửa trước khi commit, dòng đó được gỡ khỏi lab chỉ gồm bốn bảng, ba hàm và bảng phiên bản của chính dòng (`$W/logs/AD-09a-lab-reinstall.log`), fingerprint được ghi lại rồi lần hai cài lại đúng (`$W/logs/AD-09a-lab-migrate-2.log`); fingerprint được ghi trước cả hai lần (`$W/logs/AD-09a-lab-migrate-1.log`). Nếu máy khởi động lại thì đầu lượt phải `up` rồi `migrate`, sau khi kiểm và ghi fingerprint của cây |
+##### CHANGED ROW | Lượt đã lấy khóa, tính dồn | 113 | Không | (44 -> 44 chars; one span; 50 characters before and after)
+BEFORE: …| Lượt đã lấy khóa, tính dồn | 11
+NEW SPAN: 3
+AFTER:  | Không |…
+##### CHANGED ROW | Trong đó có tiến triển | 111 | Không | (40 -> 40 chars; one span; 50 characters before and after)
+BEFORE: …| Trong đó có tiến triển | 11
+NEW SPAN: 1
+AFTER:  | Không |…
+##### NEW ROW (no committed row with the same first 24 characters): | Lượt có tiến triển từ review 8 gần nhất | 6 
+| Lượt có tiến triển từ review 8 gần nhất | 6 | Sau review quản trị lần thứ 13; review gần nhất ở đầu lượt 06:26 ngày 15/12/2026 |
+##### NEW ROW (no committed row with the same first 24 characters): | Lượt có tiến triển từ lần rà 32 gần nhất | 1
+| Lượt có tiến triển từ lần rà 32 gần nhất | 14 | Chỉ sau một lần rà 32; review 8 không đổi số này |
+##### CHANGED SPANS of the checkpoint row (12736 -> 13048 chars; 45 characters of context on each side)
+[replace] …**Checkpoint cho lượt kế (ghi lúc 1»5«:14 ngày 15/12/2026).** Việc ưu tiên: lượt 11…
+[insert] …**Checkpoint cho lượt kế (ghi lúc 15:»1«4 ngày 15/12/2026).** Việc ưu tiên: lượt 114 …
+[delete] …**Checkpoint cho lượt kế (ghi lúc 15:14»« ngày 15/12/2026).** Việc ưu tiên: lượt 114 l…
+[replace] …:14 ngày 15/12/2026).** Việc ưu tiên: lượt 11»4« lấy khóa bằng mã `AD-60` (đang IN_PROGRESS; …
+[delete] …`4161326`) và đóng `AD-60` ở mức L3 trong lab»« (hai nhánh đã đo ở lượt 113 trên cây `ec7f75…
+[replace] …4161326`) và đóng `AD-60` ở mức L3 trong lab »(«hai nhánh đã đo ở lượt 113 trên cây `ec7f755`…
+[replace] …61326`) và đóng `AD-60` ở mức L3 trong lab (h»a«i nhánh đã đo ở lượt 113 trên cây `ec7f755`: …
+[delete] …26`) và đóng `AD-60` ở mức L3 trong lab (hai »«nhánh đã đo ở lượt 113 trên cây `ec7f755`: bộ…
+[delete] …6`) và đóng `AD-60` ở mức L3 trong lab (hai n»«hánh đã đo ở lượt 113 trên cây `ec7f755`: bộ …
+[replace] …`) và đóng `AD-60` ở mức L3 trong lab (hai nh»á«nh đã đo ở lượt 113 trên cây `ec7f755`: bộ Po…
+[insert] …à đóng `AD-60` ở mức L3 trong lab (hai nhánh »đã đo ở lượt 113 «trên cây `ec7f755`: bộ PostgreSQL đầy đủ 1229…
+[replace] …c L3 trong lab (hai nhánh đã đo ở lượt 113 tr»ê«n cây `ec7f755`: bộ PostgreSQL đầy đủ 1229 đạ…
+[delete] …L3 trong lab (hai nhánh đã đo ở lượt 113 trên»« cây `ec7f755`: bộ PostgreSQL đầy đủ 1229 đạt…
+[replace] …3 trong lab (hai nhánh đã đo ở lượt 113 trên »cây« `ec7f755`: bộ PostgreSQL đầy đủ 1229 đạt, 3 …
+[replace] …ong lab (hai nhánh đã đo ở lượt 113 trên cây »`ec7f755`:« bộ PostgreSQL đầy đủ 1229 đạt, 3 lỗi, 6 bỏ q…
+[insert] …113 trên cây `ec7f755`: bộ PostgreSQL đầy đủ »1229 đạt, 3 lỗi, 6 bỏ qua; hành trình «trên nhánh lab 49 đạt, 4 bỏ qua, 3 lỗi (cả 3 …
+[insert] …, 3 lỗi, 6 bỏ qua; hành trình trên nhánh lab »49 đạt, 4 bỏ qua, 3 lỗi «(cả 3 là kiểm độ tương phản trong audit tiếp …
+[insert] …rình trên nhánh lab 49 đạt, 4 bỏ qua, 3 lỗi (»cả 3 là kiểm độ tương phản trong audit tiếp cận; tên ở dòng «Sàn test» và ở mục 11); cây mã không đổi thì không chạy lại; «quyết định của lượt 100 và của lượt 106 ở lưu…
+[insert] …ối rút lại ở lượt 111, dòng MKT-14 ở lượt 112», số đo hai nhánh ở lượt 113«: mẫu `$W/tmp/r112.py` cho lượt cập nhật dòng…
+[insert] …g mục đang làm (chỉ tài liệu, không chạy test»), `$W/tmp/r113.py` cho lượt đo hai nhánh của một lần đóng (không đổi mã«), `$W/tmp/r111.py` cho lượt cập nhật tài liệ…
+[insert] …n (ghi ở trường 15 và ở checkpoint). (3) sau »số đo hai nhánh của lượt 113 («dòng MKT-14 ở `e781faa` từ lượt 112, mã lối r…
+[insert] …lượt 113 (dòng MKT-14 ở `e781faa` từ lượt 112»,« mã lối rút lại ở `aa8953a` từ lượt 109, nút …
+[delete] …ợt 113 (dòng MKT-14 ở `e781faa` từ lượt 112, »«mã lối rút lại ở `aa8953a` từ lượt 109, nút «…
+[delete] …b (mẫu lượt đóng: `$W/tmp/r79.py`, `r86.py`; »«lượt 113 đã chạy bộ PostgreSQL đầy đủ và 37 t…
+[insert] …u lượt đóng: `$W/tmp/r79.py`, `r86.py`; lượt »113 «đã chạy bộ PostgreSQL đầy đủ và 37 tệp hành t…
+[replace] …t đóng: `$W/tmp/r79.py`, `r86.py`; lượt 113 đ»ã« chạy bộ PostgreSQL đầy đủ và 37 tệp hành trì…
+[delete] …: `$W/tmp/r79.py`, `r86.py`; lượt 113 đã chạy»« bộ PostgreSQL đầy đủ và 37 tệp hành trình tr…
+[insert] …6.py`; lượt 113 đã chạy bộ PostgreSQL đầy đủ »và 37 tệp hành trình «trên nhánh lab, cây mã không đổi thì lượt đón…
+[replace] … đầy đủ và 37 tệp hành trình trên nhánh lab, »cây mã không« đổi thì lượt đóng không chạy lại). Câu hỏi t…
+[replace] …tệp hành trình trên nhánh lab, cây mã không đ»ổi thì lượt« đóng không chạy lại). Câu hỏi thiết kế đã qu…
+[replace] …h trên nhánh lab, cây mã không đổi thì lượt đ»óng không« chạy lại). Câu hỏi thiết kế đã quyết ở lượt …
+[replace] …, cây mã không đổi thì lượt đóng không chạy l»ạ«i). Câu hỏi thiết kế đã quyết ở lượt 106 (lưu…
+[delete] …cây mã không đổi thì lượt đóng không chạy lại»«). Câu hỏi thiết kế đã quyết ở lượt 106 (lưu …
+[replace] …c L3 trong lab (mẫu `$W/tmp/r79.py`, `r86.py`», số đo của lượt 113 ở dòng «Bộ đầy đủ có PostgreSQL» và trong nhật ký;« `auto_lab.py up` rồi `migrate` nếu lab chưa …
+[delete] …to_lab.py up` rồi `migrate` nếu lab chưa chạy»«; đối chiếu trường 10 với tệp phép thử bằng l…
+[replace] … dụng báo `enabled` 1, `active` ở đầu lượt 11»2« và lượt 113 (sau chuỗi 15 lượt 74..88 báo tạ…
+[replace] …nabled` 1, `active` ở đầu lượt 112 và lượt 11»3« (sau chuỗi 15 lượt 74..88 báo tạm dừng); tiế…
+[replace] …kiểm bằng `automation_check.py` ở đầu lượt 11»4«, không tự tạo lịch mới.…
+##### CHANGED ROW | AD-60 | 3 · MKT-14, phần ngoài tín hiệu nghi (3069 -> 3289 chars; one span; 50 characters before and after)
+BEFORE: …đối chiếu với mã bằng script, 17 khẳng định đạt); 
+NEW SPAN: lượt 15:14 ngày 15/12/2026: bộ PostgreSQL đầy đủ 1229 đạt, 3 lỗi đã biết, 6 bỏ qua; hành trình trên nhánh lab 49 đạt, 4 bỏ qua, 3 lỗi (cả 3 là kiểm độ tương phản trong audit tiếp cận; tên ở dòng «Sàn test» và ở mục 11); 
+AFTER: còn đóng L3 | IN_PROGRESS |…
+##### NEW ROW (no committed row with the same first 24 characters): | 10. Acceptance criteria | Phần một: chuỗi đó
+[…8974 characters cut; the last 520:] .py` đạt. Chưa làm: đóng L3. Tiến độ lượt 15:14 ngày 15/12/2026 (lượt đo, không đổi mã): bộ PostgreSQL đầy đủ trên nhánh lab: 1229 đạt, 3 lỗi (3 phép thử đã biết của AD-44, do mã của revision lịch sử không khởi động ở cổng lược đồ 27; 0 lỗi mới), 6 bỏ qua, 43 subtest đạt; hành trình Chromium trên nhánh lab: 37 tệp thu thập 56 phép thử, 49 đạt, 4 bỏ qua, 3 lỗi (cả 3 là kiểm độ tương phản trong audit tiếp cận; tên ở dòng «Sàn test» và ở mục 11); 8 tệp cần máy chủ đang chạy nên chưa đo. Chưa làm: đóng L3 (lượt 114). |
+##### NEW ROW (no committed row with the same first 24 characters): | 11. Test requirements | `tests/test_influenc
+[…5791 characters cut; the last 520:] ạy test (không đổi mã, không đổi phép thử; không phép thử nào đọc nội dung hai tệp trạng thái, cây mã bằng cây của sàn `4161326`). Kiểm tài liệu bằng script (`$W/tmp/r112_doccheck.py`): 28/28 tên đối chiếu với mã, 17 khẳng định đạt, 0 lỗi; `doc_shape_check.py` đạt trên hai tệp đã sửa. Lượt 113: bộ PostgreSQL đầy đủ (`AMC_TEST_PG=1`, nạp env lab; `$W/logs/AD-60t-pg-full-1.log`) và 37 tệp hành trình trên nhánh lab (`$W/logs/AD-60t-journeys-lab-1.log`); bộ mặc định không chạy lại (cây mã bằng cây của sàn `4161326`). |
+##### NEW ROW (no committed row with the same first 24 characters): | 14. Required evidence | `$W/evidence/AD-60/`
+[…4916 characters cut; the last 520:] không kể tệp chứa token); công cụ `$W/tmp/r112.py`, `r112_patch_status.py` (6 điểm sửa, mỗi mỏ neo khớp đúng một lần), `r112_doccheck.py`. Thêm lượt 113: `$W/logs/AD-60t-pg-full-1.log`, `AD-60t-journeys-lab-1.log`, `AD-60t-journeys-shard-1` đến `-4` (bốn nhóm không nạp env), `AD-60t-journey-billing-probe.log`, `AD-60t-lab-versions.log`, `$W/logs/AD-60t-knowledge-browser-evidence/` (thư mục do hành trình ghi vào gốc repo, đã chuyển ra); `$W/tmp/r113.py`, `r113_progress.py` (ánh xạ ký tự tiến độ sang tên phép thử). |
+##### NEW ROW (no committed row with the same first 24 characters): | 15. Stop, rollback, handoff | Dừng khi sắp q
+[…9161 characters cut; the last 520:] i ở dòng «Bộ đầy đủ có PostgreSQL», ở dòng «Kiểm thử» và trong nhật ký; AD-60 vẫn IN_PROGRESS. Lượt 114 lấy khóa bằng mã `AD-60` và đóng `AD-60` ở mức L3 trong lab (mẫu `$W/tmp/r79.py`, `r86.py`; cây mã không đổi thì không chạy lại hai bộ; sửa câu «chưa đóng» của `docs/INFLUENCE-OPERATIONS.md` và dòng MKT-14 của hai tệp trạng thái trong cùng lượt đóng; ghi «Thách thức dành cho người phản biện» rồi chuyển phiếu sang lưu trữ phần E). Giới hạn mang theo không đổi: chưa có API liệt kê nhân viên của tenant cho editor. |
+##### CHANGED ROW | Từ lược đồ 27, cổng khởi động và công cụ mig (1231 -> 1444 chars; 6 word spans; OLD first)
+[replace] before: «đồ 27. Bộ test đầy đủ trên PostgreSQL (khoảng» | OLD: «51» | NEW: «64» | after: «phút theo đồng hồ ở lần gần nhất) đã»
+[replace] before: «đầy đủ trên PostgreSQL (khoảng 64 phút theo đồng» | OLD: «hồ)» | NEW: «hồ ở lần gần nhất)» | after: «đã chạy lại với lược đồ 27, lần gần»
+[replace] before: «với lược đồ 27, lần gần nhất ở lượt» | OLD: «14:29» | NEW: «13:58» | after: «đến 15:02 ngày 15/12/2026 (dòng «Bộ đầy đủ có»
+[replace] before: «đồ 27, lần gần nhất ở lượt 13:58 đến» | OLD: «15:20» | NEW: «15:02» | after: «ngày 15/12/2026 (dòng «Bộ đầy đủ có PostgreSQL»); các»
+[replace] before: «lần gần nhất ở lượt 13:58 đến 15:02 ngày» | OLD: «13/12/2026 khi kết thúc giai đoạn bốn module» | NEW: «15/12/2026» | after: «(dòng «Bộ đầy đủ có PostgreSQL»); các kiểm tra»
+[insert] before: «giai đoạn) | Bộ PostgreSQL đầy đủ chạy lại» | OLD: «» | NEW: «ở lượt 13:58 đến 15:02 ngày 15/12/2026 trên cây `ec7f755`: 1229 đạt, 3 lỗi, 6 bỏ qua, 43 subtest đạt (3843,49 s); lỗi: 3 phép thử đã biết của AD-44, do mã của revision lịch sử không khởi động ở cổng lược đồ 27; 0 lỗi mới. Trước đó,» | after: «ở lượt 14:29 đến 15:20 ngày 13/12/2026 trên cây»
+##### CHANGED ROW | Bộ mặc định chỉ thu thập tệp theo mẫu `test_ (456 -> 648 chars; one span; 50 characters before and after)
+BEFORE: …strategy_model_return.py` chưa có trong `ci.yml`. 
+NEW SPAN: Đo lại ở lượt 113: 45 tệp `tests/browser_*.py`, trong đó 37 tệp thu thập được 56 phép thử và 8 tệp cần máy chủ đang chạy (`AMC_BROWSER_TEST_URL` lúc import); 4 phép thử bỏ qua trên nhánh lab. 
+AFTER: CI GitHub chưa chạy trên commit nào của vòng tự độ…
+##### NEW ROW (no committed row with the same first 24 characters): | Hành trình `tests/browser_billing.py` bước 4
+| Hành trình `tests/browser_billing.py` bước 4: trang đọc trước khi đổi gói bị máy chủ chấp nhận thay vì trả 409: một lần trong lần chạy sơ bộ bốn nhóm song song không nạp env (lượt 113, `$W/logs/AD-60t-journeys-shard-2-1.log`) và 1 lần trong 3 lần chạy riêng một mình sau đó (`$W/logs/AD-60t-journey-billing-alone-2.log`) | Nếu là lỗi của máy chủ thì hai người đổi gói cùng lúc có thể mất cập nhật; nếu do trang nạp lại giữa chừng thì phép thử không ổn định dưới tải. Đã đọc mã: máy chủ so `body.version` với phiên bản của thuê bao (`app/billing.py`), trang gửi phiên bản của lần `load()` gần nhất (`app/static/billing-desk.js`), vỏ ứng dụng không có bộ đếm thời gian nạp lại route; gốc chưa rõ | Vòng tự động (AD-08) | Mở từ lượt 15:14 ngày 15/12/2026; chạy riêng 4 lần: 3 đạt, 1 lỗi (lần đầu 40,79 s), dưới tải của bộ PostgreSQL; trên nhánh lab của lượt này (một tiến trình tuần tự) phép thử của tệp này đạt; chưa sửa |
+##### NEW ROW (no committed row with the same first 24 characters): | Ba hành trình đỏ ở nhánh lab vì kiểm độ tươn
+| Ba hành trình đỏ ở nhánh lab vì kiểm độ tương phản trong audit tiếp cận: `browser_storyboard_workforce.py::test_staff_read_checked_content_handoff`; `browser_strategy_handoff.py::test_content_handoff_in_staff_studio`; `browser_workspace_focus.py::test_campaign_focus_and_navigation` | Văn bản có độ tương phản thấp ở chế độ tối làm người dùng đọc khó; nếu phép kiểm đọc màu trước khi giao diện chuyển xong thì phép thử không ổn định | Vòng tự động (chưa xếp hạng mục) | Mở từ lượt 15:14 ngày 15/12/2026; các phép này đạt ở lần chạy sơ bộ không nạp env (bốn nhóm song song), đỏ ở lần chạy tuần tự trên nhánh lab của lượt 113; chưa phân loại được lỗi giao diện hay thời điểm đo |
+##### CHANGED ROW | Ba phép thử chạy mã của revision lịch sử khô (661 -> 659 chars; 2 word spans; OLD first)
+[insert] before: «Mở. Vẫn đỏ ở lần chạy gần nhất, lượt» | OLD: «» | NEW: «13:58 đến 15:02 ngày 15/12/2026 (3 phép thử), và ở lần trước, lượt» | after: «14:29 ngày 13/12/2026 khi kết thúc giai đoạn bốn»
+[replace] before: «khi kết thúc giai đoạn bốn module (3 phép» | OLD: «thử), và ở lần trước, lượt 01:08 ngày 13/12/2026 (3 phép thử, đo ở AD-55).» | NEW: «thử).» | after: «Lượt 15:53 thử nới cổng lược đồ trong bản»
+##### CHANGED ROW | Kiểm thử | Mặc định 1238 phép thử trên SQLit (1444 -> 1518 chars; 6 word spans; OLD first)
+[replace] before: «PostgreSQL, lược đồ 27: lần gần nhất ở lượt» | OLD: «14:29» | NEW: «13:58» | after: «đến 15:02 ngày 15/12/2026 trên cây sạch `ec7f755` (1229»
+[replace] before: «đồ 27: lần gần nhất ở lượt 13:58 đến» | OLD: «15:20» | NEW: «15:02» | after: «ngày 15/12/2026 trên cây sạch `ec7f755` (1229 đạt, 3»
+[replace] before: «lần gần nhất ở lượt 13:58 đến 15:02 ngày» | OLD: «13/12/2026» | NEW: «15/12/2026» | after: «trên cây sạch `ec7f755` (1229 đạt, 3 lỗi (3»
+[replace] before: «ở lượt 13:58 đến 15:02 ngày 15/12/2026 trên cây» | OLD: «`3f627c5` khi kết thúc giai đoạn bốn module (1123» | NEW: «sạch `ec7f755` (1229» | after: «đạt, 3 lỗi (3 phép thử đã biết của»
+[replace] before: «động ở cổng lược đồ 27; 0 lỗi mới),» | OLD: «4» | NEW: «6» | after: «bỏ qua); lần trước: lượt 14:29 đến 15:20 ngày»
+[insert] before: «27; 0 lỗi mới), 6 bỏ qua); lần trước:» | OLD: «» | NEW: «lượt 14:29 đến 15:20 ngày 13/12/2026, cây `3f627c5` (1123 đạt, 3 lỗi thuộc AD-44, 4 bỏ qua); trước đó:» | after: «lượt 01:08 ngày 13/12/2026, cây `d70af2d` (1090 đạt, 3»
+##### CHANGED ROW | Kế tiếp | Sau M3, chốt lúc 01:00 ngày 13/12/ (13104 -> 13376 chars; one span; 50 characters before and after)
+BEFORE: … 17 khẳng định đạt), không đổi mã, không chạy test
+NEW SPAN: ; Lượt 113 (15:14): đo hai nhánh của lần đóng `AD-60` (bộ PostgreSQL đầy đủ 1229 đạt, 3 lỗi, 6 bỏ qua; hành trình trên nhánh lab 49 đạt, 4 bỏ qua, 3 lỗi (cả 3 là kiểm độ tương phản trong audit tiếp cận; tên ở dòng «Sàn test» và ở mục 11)), không đổi mã, không đổi tài liệu
+AFTER:  |…
+
+===== ARCHIVE AND LESSONS (new lines, whole)
+[…3240 characters cut; the last 520:]  32 lượt có khóa kể cả lượt 71, 1212 chia 32 bằng 37,9, chưa đo lại bằng lệnh). Ứng dụng báo lịch `enabled` 1, `active` ở đầu lượt, lượt thứ hai mươi lăm liên tiếp; lời gọi định kỳ đến trước 13:55 (tác tử đọc sổ khởi động lúc 13:55:48), lấy khóa lúc 13:58 (16 phút sau khi lượt 112 nhả khóa). | không có commit của hạng mục; `$W/logs/AD-60t-pg-full-1.log`, `AD-60t-journeys-lab-1.log`, `AD-60t-journeys-shard-1` đến `-4` (không kể tệp chứa token) | Lượt 114: đóng `AD-60` ở mức L3 trong lab bằng hai số đo của lượt này |
+| Bộ PostgreSQL đầy đủ (`$W/logs/AD-60t-pg-full-1.log`) và hành trình trên nhánh lab (`$W/logs/AD-60t-journeys-lab-1.log`), cây `ec7f755`, lượt 13:58 đến 15:10 ngày 15/12/2026 | PostgreSQL: 1238 thu thập, 1229 đạt, 3 lỗi (3 phép thử đã biết của AD-44, do mã của revision lịch sử không khởi động ở cổng lược đồ 27; 0 lỗi mới), 6 bỏ qua, 43 subtest đạt (3843,49 s theo pytest, 3857 s theo đồng hồ); hành trình: 37 tệp, 56 thu thập, 49 đạt, 4 bỏ qua, 3 lỗi (`browser_storyboard_workforce.py::test_staff_read_checked_content_handoff`; `browser_strategy_handoff.py::test_content_handoff_in_staff_studio`; `browser_workspace_focus.py::test_campaign_focus_and_navigation`: kiểm độ tương phản trong audit tiếp cận) (477,59 s); sơ bộ không nạp env, bốn nhóm song song: 44 đạt, 10 bỏ qua, 2 lỗi |
+LESSONS
+161. Trước khi chạy lại toàn bộ hành trình cho một lần đóng: đọc cách mỗi tệp hành trình lấy môi trường (tệp cần máy chủ đang chạy, tệp cần env lab; thiếu env thì đỏ chứ không bỏ qua), chạy trên nhánh lab sau khi bộ PostgreSQL xong và bằng một tiến trình tuần tự; phép thử hành trình có thể ghi thư mục vào gốc repo nên phải kiểm `git status` sau khi chạy. Một lượt đóng có hai bộ test dài thì tách thành lượt đo và lượt ghi như lượt 113, lấy khóa khi không còn bộ nào chạy. Lượt 113.
+

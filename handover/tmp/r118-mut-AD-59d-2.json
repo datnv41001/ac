@@ -1,0 +1,1 @@
+{"test": "tests/test_billing_invoicing.py::test_the_tax_rate_request_key_replays_without_a_second_write", "fixtures": {"test_billing_invoicing": ["clock", "lab"]}, "plugins": ["agency_fixtures", "conftest"], "arguments": ["api"], "target": {"module": "app.billing_invoicing", "name": "add_tax_rate", "old": "if \"effective\" in constraint:", "new": "if \"request\" in constraint:"}}

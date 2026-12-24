@@ -1,0 +1,10 @@
+tree 88b5a33 uncommitted=3 | mutation 6 (influence_item_step without the guard of the pointer step: a jump to a revision that does not exist is accepted) against amc_test_r131_mut, started 12:37:08 on 2026-12-18
+.F                                                                       [100%]
+================================== FAILURES ===================================
+_ test_the_item_pointer_moves_only_to_the_next_revision_the_actor_wrote[postgres] _
+tests\test_influence.py:229: in test_the_item_pointer_moves_only_to_the_next_revision_the_actor_wrote
+    assert raw_sqlstate(bind, editor, owner["tenant"], ITEM_POINTER, names | {"revision": 9}) == "42501"
+E   AssertionError: assert None == '42501'
+E    +  where None = raw_sqlstate(Engine(postgresql+psycopg://amc_runtime:***@127.0.0.1:51500/amc_test_r131_mut), {'id': '2523c57a-5830-4c7c-9996-9a611cc6fa74', 'tenant': '70a8860a-af73-4999-a0b5-f808419886b0', 'email': 'Editor-050525f0ec274a4e8a35f71ecb8f1e9b@example.com', 'password': '3b40fa464e94477ba77839296d029222', ...}, '62b18493-c32c-4f2e-b31e-3cd213922615', 'UPDATE influence_items SET current_revision = :revision WHERE id = :i', ({'t': '62b18493-c32c-4f2e-b31e-3cd213922615', 'i': '6f39da17-4d7f-40db-a418-5459d07e53a6'} | {'revision': 9}))
+1 failed, 1 passed in 6.68s
+exit=1

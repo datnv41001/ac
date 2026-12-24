@@ -1,0 +1,35 @@
+NOTE: /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r131-rec-clone exists from an earlier attempt; this attempt clones into /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r131-rec-clone-4
+=== REAL-MODE-SHAPE check of r131_item.sh (REHEARSAL unset, WS unset, a sandbox W; the script must reach a legitimate check failure, never «unbound variable») ===
+LOCK MISSING
+shape-check exit 1
+REAL-MODE-SHAPE ok (exit 1 without any unbound variable: LOCK MISSING)
+=== setup (item, attempt 3, clone /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r131-rec-clone-4) ===
+tools copied: 52 (run_close, run_docs_lib, every r131 tool of the records agent, byte-identical)
+reader report: REAL copy of agent-131-read.txt (sha256[:16] 391db31fddead477)
+usage JSON: REAL copy of r131m-usage-agents.json (sha256[:16] e0ad51ea2214ae84)
+texts of the main session (both shapes in one file): REAL copy of r131-texts.json (sha256[:16] d4079581188958b9)
+review facts: REAL copy of r131-review-facts.json (sha256[:16] 5f6a876e476f8d7d)
+ra32 facts: REAL copy of r131-ra32-facts.json (sha256[:16] 60f36f1d7db84fcc)
+labels-130.txt copied from the real evidence (public)
+automation log: the REAL log of run 130 (same document, same check)
+fictitious run lock: item=AD-61 started 2026-12-18T13:29:32 (release of run 130 at 11:20:34: gap 128 minutes); token fictitious
+item inputs: the REAL r131-item-files.txt, r131-doc-ready.txt and r131-matrix-row.txt of the tests agent
+item files copied by r131_item.sh from the REAL tests clone (SRC=r131-clone, a git repo: the marker's clone-commit check runs)
+placeholder logs of the item phases written (lab, mutations); the fp checks, ruff, the SQLite targeted tests, the default suite, the item commit, the facts step, the fill, the dry run, the write, the guard run REAL on the clone
+r131-rec-w ready under C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r131-rec-w (clone C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r131-rec-clone-4, shape item)
+=== part A (rehearsal: the REAL fingerprint check at the head) ===
+A start 13:31:33
+REHEARSAL: no lock taken (run-begin is the main session's step), no model measure, no automation check, no facts scripts (the placeholder facts stand)
+RESULT: APPROVED
+A end 13:31:38
+=== part ITEM (real copy + sha256 vs marker + ruff + targeted SQLite + item commit + tree equality + committed check) ===
+item files taken from: /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r131-clone
+15 passed, 16 skipped in 39.26s
+pytest exit=0
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r131-rec-w\tmp\r131_item_message.py", line 38, in <module>
+    NUM = {line.split("\t")[2]: (int(line.split("\t")[0]), int(line.split("\t")[1]))
+           ~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+ITEM MESSAGE FAILED
+PART ITEM FAILED

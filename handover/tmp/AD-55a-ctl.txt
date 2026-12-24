@@ -1,0 +1,9 @@
+docs/AMC-AUTO-DEV-LEDGER.md: lines 375, CR 374, control or format characters 0
+docs/AMC-AUTO-DEV-ARCHIVE.md: lines 1129, CR 1128, control or format characters 0
+docs/AMC-SECURITY-NEGATIVE-TEST-MATRIX.md: lines 236, CR 235, control or format characters 0
+docs/AMC-ROADMAP.md: lines 147, CR 146, control or format characters 0
+docs/AMC-AUTO-DEV-LESSONS.md: lines 140, CR 139, control or format characters 0
+rows starting with the prefix: 1
+chars 115
+TAIL: | HEAD của `main` | Đối chiếu bằng `git log -5 --oneline`; commit gần nhất ghi ở dòng mới nhất của lưu trữ phần A |
+AROUND `10794b3`: | HEAD của `main` | Đối chiếu bằng `git log -5 --oneline`; 

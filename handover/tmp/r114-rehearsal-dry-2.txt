@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r114.py", line 270, in <module>
+    assert GROWN["10"] <= 700 and GROWN["11"] <= 500 and max(GROWN.values()) <= 900, GROWN
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'1': 0, '2': 0, '3': 0, '4': 0, '5': 194, '6': 0, '7': 0, '8': 0, '9': 0, '10': 858, '11': 234, '12': 0, '13': 0, '14': 240, '15': 314}

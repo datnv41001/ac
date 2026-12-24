@@ -1,0 +1,6 @@
+RED
+swapped: module app.billing_balance.add_credit, Dependant .call, Dependant .call
+Một lần cấp hết hạn sau thời điểm đã chỉ
+assert 'hiện tại' in 'một lần cấp hết hạn sau thời điểm đã chỉ'
+ +  where 'một lần cấp hết hạn sau thời điểm đã chỉ' = <built-in method lower of str object at 0x00000127557CD470>()
+ +    where <built-in method lower of str object at 0x00000127557CD470> = 'Một lần cấp hết hạn sau thời điểm đã chỉ'.lower

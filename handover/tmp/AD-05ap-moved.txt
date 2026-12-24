@@ -1,0 +1,35 @@
+archive new lines: 53; table or heading lines among them: 34
+  1153 | NEITHER        | | 2026-12-13, 00:21 đến 00:58 | M3 | Đóng M3 và AD-05 ở mức L3 trong lab. Lập phiếu trước khi làm (`
+   922 | NEITHER        | | 2026-12-13 | Đóng M3 sau AD-05 theo cách đọc: M3 là khối tiêu chí bảo mật ở mục 9 (AD-04, AD-05), 
+    62 | ledger         | ### M3 · Chốt milestone M3: báo cáo tám câu, đối chiếu điều lệ
+   102 | ledger         | | 1. Task ID | M3 (đóng milestone) và AD-05 (đóng hạng mục). Không mở hạng mục AD mới cho việc đóng.
+   240 | ledger         | | 2. Background | AD-04 đóng ở mức L2 ở lượt 00:22 ngày 12/12/2026. Sau lượt 60 mọi dòng thiếu của m
+   227 | ledger         | | 3. Business objective | Chủ dự án đọc được một báo cáo chỉ bằng bằng chứng: tám dạng tấn công hoặc
+   373 | ledger         | | 4. Canonical references | Mục 4 và mục 9 của sổ (hai đoạn «Khi đóng một milestone» và «Báo cáo khi
+   118 | ledger         | | 5. Current baseline commit | `main` tại `e0f0b61` (commit ghi sổ của lượt 60; sàn gần nhất đo trên
+   396 | ledger         | | 6. Scope | (1) đối chiếu năm tiêu chí của M3 với bằng chứng; (2) đối chiếu điều lệ bằng cách đếm t
+   276 | ledger         | | 7. Non-scope | Không đổi mã dưới `app/`, `migrations/`, `catalog/`; không chạy lại bộ mặc định vì 
+   183 | ledger         | | 8. Functional requirements | Mỗi câu trả lời nêu nguồn (tệp, log, commit, script) hoặc ghi «chưa đ
+   174 | ledger         | | 9. Technical constraints | Chỉ đọc và ghi tài liệu. Token của khóa không ghi vào sổ. Ngân sách mô 
+   353 | NEITHER        | | 10. Acceptance criteria | Đạt: M3 theo 5 tiêu chí ở mục 9, báo cáo tám câu ở phần A, việc còn thiế
+   228 | ledger         | | 11. Test requirements | Không có phép thử mới. Bộ mặc định không chạy lại vì không đổi mã; số đo g
+   125 | ledger         | | 12. Security requirements | Không in ENVFILE, DSN, token; chứng cứ trong repo chỉ có tên chính sác
+   227 | ledger         | | 13. Documentation requirements | Lưu trữ phần A (báo cáo và dòng lượt), phần B (quyết định cách đọ
+   161 | ledger         | | 14. Required evidence | `$W/evidence/M3/` (`charter-count.json`, `clients-policies.json`, `closing
+   182 | ledger         | | 15. Stop, rollback, handoff | Dừng khi thiếu bằng chứng cho một tiêu chí: không đóng, ghi lý do ở 
+    76 | ledger         | ### AD-05 · Viết phép thử âm còn thiếu theo ma trận của AD-04, sửa lỗi lộ ra
+    53 | ledger         | | 1. Task ID | AD-05. Khóa lượt lấy với mã `AD-05`. |
+   271 | ledger         | | 2. Background | AD-04 lập `docs/AMC-SECURITY-NEGATIVE-TEST-MATRIX.md`: trong 8 yêu cầu phép thử âm
+   248 | ledger         | | 3. Business objective | Chủ dự án biết rằng tám dạng tấn công hoặc sự cố mà cổng phát hành bắt buộ
+   337 | ledger         | | 4. Canonical references | `docs/SECURITY_AND_GA_BLOCKERS.md` (danh sách tám phép thử âm bắt buộc);
+    87 | ledger         | | 5. Current baseline commit | `main` tại `078a5fd` (đầu lượt 00:25 ngày 12/12/2026). |
+ 23933 | ledger         | | 6. Scope | Theo thứ tự dòng thiếu trong ma trận, mỗi lượt một nhóm: (a) dòng 8: phản hồi lỗi, vết 
+   207 | ledger         | | 7. Non-scope | Không thêm chức năng mới: trạng thái tenant tạm ngưng là AD-52, bộ nhận webhook là 
+   305 | ledger         | | 8. Functional requirements | Mỗi phép thử mới chạy trên SQLite và PostgreSQL lab qua fixture `api`
+   285 | ledger         | | 9. Technical constraints | ruff; khi có thay đổi mã chạy bộ mặc định với `AMC_TEST_PG` không được 
+ 10636 | ledger         | | 10. Acceptance criteria | Mọi dòng thiếu trong ma trận có phép thử đạt trên SQLite và PostgreSQL, 
+ 24378 | ledger         | | 11. Test requirements | ruff; phép thử nhắm tới trên SQLite, rồi trên PostgreSQL lab; bộ mặc định 
+   714 | ledger         | | 12. Security requirements | Dữ liệu thử là dữ liệu tổng hợp; bí mật thử là chuỗi tổng hợp có đánh 
+   175 | ledger         | | 13. Documentation requirements | Mục 0, 7, 8, 11, 12 của sổ; dòng mới trong `docs/AMC-SECURITY-NEG
+ 14022 | ledger         | | 14. Required evidence | `$W/evidence/AD-05/`; `$W/logs/AD-05-*` (không kể tệp chứa token của lượt)
+ 10336 | ledger         | | 15. Stop, rollback, handoff | Sắp hết thời gian của lượt thì dừng nhóm đang làm ở trạng thái đã co

@@ -1,0 +1,6 @@
+red path dirty: exit 1 | RED FAILED: exit 1
+red path wronghead: exit 1 | RED FAILED: exit 1
+red path marker: exit 1 | 
+red path mutresult: exit 1 | 
+red path protected: exit 1 | 
+red paths end 19:56:14

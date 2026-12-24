@@ -1,0 +1,4 @@
+tree fe8e5f6 uncommitted=0 | control (tests/test_commercial.py::test_the_pointer_moves_only_to_the_next_revision_the_actor_wrote against the original functions) against amc_test_r131_ctl, started 12:51:05 on 2026-12-18
+..                                                                       [100%]
+2 passed in 5.45s
+exit=0

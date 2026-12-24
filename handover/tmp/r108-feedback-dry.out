@@ -1,0 +1,5 @@
+dry: feedback/amc-closing-library-gotchas.md: 59784 -> 60921 bytes
+dry: feedback/amc-read-the-preview-not-only-the-lint.md: 17901 -> 18461 bytes
+dry: feedback/amc-ledger-full-read-in-heavy-context.md: 6128 -> 6878 bytes
+dry: derive-counters-and-silent-checks.md: 4988 -> 5473 bytes
+MEMORY.md left unchanged at 25334 bytes (limit 24.4 KB): over the limit before this run

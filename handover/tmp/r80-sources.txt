@@ -1,0 +1,392 @@
+===== docs/ files: ADR-001-OWN-SaaS-CORE.md, ADR-003-CLIENT-DELIVERY.md, ADR-004-REVIEW-OPERATIONS.md, ADR-005-AI-WORKFORCE.md, ADR-006-WORKFORCE-CONTROLS.md, ADR-007-QA-EVIDENCE-REVISION.md, ADR-008-COMPANY-OPERATIONS.md, ADR-009-DIRECTOR-DAG.md, ADR-010-DYNAMIC-PLANNER.md, ADR-011-NODE-ATTEMPTS.md, ADR-C3-INTERNAL-TASKS.md, AMC-AI-CAPABILITY-BENCHMARK-DESIGN.md, AMC-AI-CAPABILITY-BENCHMARK-RESULTS.md, AMC-AUTO-DEV-ARCHIVE.md, AMC-AUTO-DEV-BACKUP.md, AMC-AUTO-DEV-INSTRUCTIONS.md, AMC-AUTO-DEV-LEDGER.md, AMC-AUTO-DEV-LESSONS.md, AMC-DECISION-PACKAGES.md, AMC-DESIGN-SYSTEM.md, AMC-MASTER-INSTRUCTIONS.md, AMC-ROADMAP.md, AMC-SECURITY-NEGATIVE-TEST-MATRIX.md, AMC-START-ON-ANOTHER-MACHINE.md, AMC-STRATEGY-PROVENANCE-EVIDENCE.md, AMC-TEST-SKIP-INVENTORY.md, AMC-THREAT-MODEL-STAGE3.md, AMC-WORK-BREAKDOWN.md, AMC-WORK-ORDER.md, C3-MARKETING-SKILLS.md, CODEX_LOCAL_HANDOFF.md, COMBINED-C2-A1.md, DEVICE-SESSIONS-A1.md, GITHUB_RESEARCH_AND_REUSE.md, IDENTITY-ADMISSION.md, IDENTITY-SESSION-RECOVERY.md, IMPLEMENTATION_STATUS.md, KNOWLEDGE_MAP.md, POOL-RUNBOOK.md, POST-PR11-WORKFLOWS.md, PR15-IDENTITY.md, PR16-ONBOARDING.md, PR5-AI-COMPANY-OPERATIONS.md, PR6-DIRECTOR-WORKFLOW-DAG.md, PR7-DYNAMIC-DAG.md, PR9-AGENT-CONTRACTS-WORKFLOW-REGISTRY.md, PR9-TRACEABILITY.md, PRODUCT_MISSION.md, PRODUCT_SPEC_V1.md, SECURITY_AND_GA_BLOCKERS.md, STARTER_SOURCE_MANIFEST.json, WEBHOOK-RECEIVER.md, WF08-CONTENT-HANDOFF.md
+===== WORK BREAKDOWN: AGY-03 occurs at lines [53] of 137; headings:
+[(1, '# AMC · Danh mục công việc cho từng workflow, module và vai trò'), (5, '## 24 workflow từ trigger tới người nhận'), (36, '## 49 module trong charter'), (92, '## 37 vai trò của phòng Marketing')]
+===== ARCHIVE part E, the closed sheet of AD-07 (whole) (29 lines)
+1193	### AD-07 · AGY-03 Commercial trong sandbox: SOW có các bản đánh số, ký đúng bản hiện tại
+1194	
+1195	Đóng ở lượt định kỳ 09:45 ngày 13/12/2026. Mức đạt: L3 trong lab (tích hợp đã xác minh trong lab: phép thử chạy bằng pytest trên SQLite và PostgreSQL lab; một hành trình Chromium trên máy phát triển); không phải nghiệm thu nghiệp vụ. Phiếu mở ở commit `434c5b9`; phần ghi sổ ở commit của dòng lượt cùng tên.
+1196	
+1197	Phiếu mở lúc 08:41 ngày 13/12/2026, trước khi viết mã. Khóa lượt lấy với mã `AD-07`.
+1198	
+1199	Ưu tiên bậc 4, giai đoạn bốn module trong sandbox (sau M3). Phụ thuộc: không; dùng thành viên với vai nội bộ và vai khách, khách, sự kiện audit và các hàm của chính sách dòng (`member_role`, `client_scope`) có sẵn. Rủi ro: chữ ký sai bản vì người ký nhìn bản cũ; quyền ở ứng dụng và ở chính sách dòng lệch nhau; giữ khóa quá hai giờ khi vừa viết migration vừa viết phép thử.
+1200	
+1201	| Trường | Nội dung |
+1202	|---|---|
+1203	| 1. Task ID | AD-07. Mỗi lượt của hạng mục lấy khóa với mã `AD-07`; nhãn `AD-07a`, `AD-07b` chỉ dùng trong tên log và bằng chứng. |
+1204	| 2. Background | Module AGY-03 ở `docs/AMC-WORK-BREAKDOWN.md` còn «Đặc tả» với tín hiệu nghiệm thu «Thay đổi giá hoặc phạm vi SOW. Yêu cầu signoff đúng revision.»; `docs/PRODUCT_SPEC_V1.md` liệt kê 9 phần của module (proposal, service catalog, báo giá, SOW, order, hợp đồng, phụ lục, điều chỉnh phạm vi, client signoff). WF-01 có bước «commercial signoff» và tình huống «sửa giá sau signoff»; WF-21 có bước «change approval»; vai `ai-commercial-proposal-specialist` «Soạn SOW và điều kiện → người có thẩm quyền ký». Kiểm kê lúc mở phiếu, đếm bằng script trên 142 tệp dưới `app/`, 54 tệp dưới `migrations/` và 336 tệp dưới `tests/`: không tệp nào nói về SOW (0 tệp) hay change order (0 tệp); đã có chữ «sign-off» ở 3 tệp dưới `app/` nhưng của Studio và của vận hành chiến dịch, không phải của SOW. Đã có để dùng lại: thành viên với vai nội bộ và vai khách, khách, sự kiện audit (`audit_events`), chính sách dòng với `member_role` và `client_scope`, khóa chống gửi trùng và cách ghi lịch sử đánh số của module hỗ trợ. |
+1205	| 3. Business objective | Agency soạn một bản phạm vi công việc (SOW) có giá cho một khách; người liên hệ của khách ký đúng bản họ nhìn thấy; khi agency đổi giá hoặc phạm vi, chữ ký cũ không còn hiệu lực và khách phải ký lại bản mới; hai bên đều thấy bản nào đang có hiệu lực và bản nào đã bị thay. WF-01 có bước ký thương mại; WF-21 có bước duyệt thay đổi. |
+1206	| 4. Canonical references | `docs/AMC-WORK-BREAKDOWN.md` (dòng AGY-03, WF-01, WF-21, vai commercial); `docs/PRODUCT_SPEC_V1.md` (dòng AGY-03, vai Agency Owner, WF-01, WF-21, AIO-07); Master Instructions phần E (cô lập tenant và khách, dấu vết audit) và thước đo «một đầu ra đúng revision mà người thực sự sử dụng và người có thẩm quyền tiếp nhận»; mục 3, mục 4 và mục 5 của sổ; `migrations/support_desk/001_incidents.sql` và `app/support_desk.py` (mẫu một module của giai đoạn này). |
+1207	| 5. Current baseline commit | `main` tại `09ab1a4` (đầu lượt); sàn bộ mặc định đo trên cây `33915f9`, bộ đầy đủ có PostgreSQL đo trên cây `d70af2d`. |
+1208	| 6. Scope | (1) Dữ liệu: 3 bảng (`sow_documents`, `sow_revisions`, `sow_signoffs`) trong một dòng migration riêng của module (`migrations/commercial/`), có RLS trên PostgreSQL; hai bảng lịch sử chỉ nhận thêm, luật lặp lại ở SQLite bằng trigger. (2) API dưới `/api/tenants/<tenant_id>/commercial/sows`, 5 thao tác: lập SOW (kèm bản đầu tiên); đọc danh sách; đọc một SOW; đổi giá hoặc phạm vi (tạo bản mới); ký (nêu số bản và digest). (3) Phép thử: chuỗi nghiệm thu, cô lập tenant và khách ở API và ở SQL thô, sự kiện audit, cổng khởi động. (4) Giao diện cho đúng người nhận (lượt sau). (5) Tài liệu của module. Phần làm của từng lượt ghi ở trường 10 và trường 15. Thêm ở lượt 09:19: phép quét dòng 3 của trường `client_id` ở route lập SOW (route ghim vào bảng kiểm kê mã định danh trong thân yêu cầu), `060b128`. Tiến độ lượt 09:45: giao diện và tài liệu của module có mã (`5e66d86`): mục điều hướng và màn `commercial` trong workspace, trang hợp đồng phạm vi công việc với thao tác theo vai. |
+1209	| 7. Non-scope | Proposal, service catalog, báo giá, order, hợp đồng, phụ lục, hóa đơn, thuế, số tiền bằng chữ, chữ ký số, mẫu văn bản, lưu trữ hồ sơ pháp lý, ký hai phía, nhiều người ký cho một khách, phê duyệt đơn giá nội bộ: cần phạm vi thương mại và pháp lý nên thuộc hạng mục riêng (ghi ở trường 15). Không gửi thư hay thông báo. Không sửa hay xóa một bản đã lập: sửa là lập bản mới. Mức sandbox: chữ ký là một bản ghi của người liên hệ của khách, không phải chữ ký thật. Không đổi số lược đồ, không gọi mô hình, không đụng nguồn đóng băng ở mục 6. |
+1210	| 8. Functional requirements | Một SOW thuộc đúng một khách của tenant; chỉ nhân viên (từ vai editor) lập và đổi; người liên hệ của khách chỉ đọc SOW của khách mình. Các bản của một SOW đánh số tăng dần từ 1; bản mới phải khác bản hiện tại về giá hoặc phạm vi và nêu lý do; đổi dựa trên số bản đã đọc (`base_revision`), lệch thì trả 409. Digest của một bản là SHA-256 của (số bản, khách, tiêu đề, giá, tiền tệ, phạm vi). Người liên hệ của khách đó ký bằng cách nêu số bản và digest; chỉ ký được bản hiện tại, lệch số bản hoặc digest thì trả 409; một bản được một người ký một lần, gửi lại thì trả lại cùng bản ghi. Hiệu lực tính lúc đọc: SOW có hiệu lực khi bản hiện tại có chữ ký; đổi giá hoặc phạm vi làm chữ ký của các bản trước sang trạng thái «bị thay». Người của tenant khác và người liên hệ của khách khác không đọc, lập, đổi hay ký được (như một mã không tồn tại, không ghi gì). Giờ theo đồng hồ của máy chủ. |
+1211	| 9. Technical constraints | Dòng migration riêng có bảng phiên bản `amc_acl.commercial_versions` (hiện 1 mức), cài bởi `migrations/apply.py` và kiểm ở cổng khởi động (`migrations/commercial_contract.py`); số lược đồ 27 giữ nguyên. Nhánh SQLite nhận các trigger tương ứng lúc dựng bảng. Đổi tệp dưới `app/` hay `migrations/` thì chạy `auto_runtime_lock.py check` rồi `append --reason` và ghi fingerprint. Chỉ dùng dữ liệu thử tổng hợp; không in ENVFILE. Chạy nhánh PostgreSQL lab của tệp phép thử mới; bộ PostgreSQL đầy đủ chỉ chạy lại khi kết thúc giai đoạn. |
+1212	| 10. Acceptance criteria | Một phép thử đi hết tín hiệu nghiệm thu, đạt trên SQLite và PostgreSQL lab: lập SOW bản 1 → người liên hệ của khách ký bản đó → SOW có hiệu lực → agency đổi giá (bản 2) → chữ ký bản đầu hết hiệu lực → ký với số bản cũ hoặc digest sai bị từ chối (409) → ký bản 2 → có hiệu lực → đổi phạm vi (bản 3) → lại hết hiệu lực. Phép thử âm: người của tenant khác và người liên hệ của khách khác trong cùng tenant không đọc, lập, đổi, ký được SOW ngoài scope của mình, ở API (gửi hai lần, không ghi gì, có đối chứng) và ở SQL thô trên PostgreSQL. Mỗi thao tác ghi của nhân viên có một sự kiện audit (có phép thử). Giao diện cho đúng người nhận đạt ở 1440 px, 820 px và 390 px, sáng và tối, đi hết bằng bàn phím (lượt sau). Ruff đạt; bộ mặc định không dưới sàn; fingerprint mới được ghi. Tài liệu ghi mức L đã đạt và phần chưa làm. Đóng khi đủ các tiêu chí trên; mức tối đa L3 trong lab. Tiến độ theo từng lượt ghi thêm ở cuối trường này. Tiến độ lượt 09:19: chuỗi nghiệm thu và phép thử âm đạt trên SQLite và PostgreSQL lab; mỗi thao tác ghi của nhân viên có một sự kiện audit (phép thử đỏ khi tắt ghi audit trong bộ nhớ); cổng khởi động đạt trên PostgreSQL lab; ruff đạt; bộ mặc định trên sàn mới (1115 thu thập, 703 đạt); fingerprint `2dccd09d4328` ghi. Chưa làm: giao diện với hành trình duyệt, tài liệu ghi mức L, phần đóng. Tiến độ lượt 09:45: giao diện đạt ở 1440 px, 820 px và 390 px, sáng và tối, đi hết bằng bàn phím (24 phép đọc tương phản, tỷ lệ nhỏ nhất 6,923; không cuộn ngang; giảm chuyển động); bộ mặc định trên sàn; sáu tiêu chí của giai đoạn đối chiếu ở «Kết quả» dưới đây; đóng ở mức L3 trong lab. |
+1213	| 11. Test requirements | `tests/test_commercial.py`: phép thử dùng fixture `api` có hai nhánh, nhánh PostgreSQL lab bỏ qua khi `AMC_TEST_PG` không đặt như các phép thử khác của bộ, nên số bỏ qua của bộ mặc định tăng thêm một cho mỗi hàm phép thử dùng fixture này; đo riêng trên lab. Ruff trên bốn thư mục. Tiến độ theo từng lượt ghi thêm ở cuối trường này. Tiến độ lượt 09:19: `6` hàm phép thử (4 dùng fixture `api`), nhánh PostgreSQL lab của tệp này cùng tệp của module hỗ trợ: 18 đạt (32,34 s). Lần chạy đầu của bộ mặc định trên cây `d75599b` đỏ 1 phép thử ở tệp khác: bảng kiểm kê mã định danh yêu cầu ghim route mới; ghim rồi chạy lại, đạt. Tiến độ lượt 09:45: thêm `tests/browser_commercial.py` (không thuộc bộ mặc định, chạy riêng bằng tên; 4 màn đo: nhân viên lập, chủ tenant đổi giá, người liên hệ trước và sau khi ký), 6 lần chạy thử trước commit, trong đó 2 lần lỗi vì trang cuộn ngang ở 390 px sau khi đổi bố cục biểu mẫu. |
+1214	| 12. Security requirements | Cô lập tenant và khách ở cả ứng dụng và chính sách dòng; người của tenant khác nhận 404 như một mã không tồn tại; chỉ người liên hệ của khách của SOW ký; chính sách dòng của bảng chữ ký tự kiểm số bản và digest khớp bản hiện tại; bảng lịch sử chỉ nhận thêm (trigger); chính sách chèn của bảng chữ ký chỉ nhận từ vai khách; sự kiện audit chỉ ghi cho thao tác của nhân viên; không trường nào của SOW nhận bí mật; không ghi bí mật vào log. |
+1215	| 13. Documentation requirements | mục 0, mục 7, mục 8 (phiếu này), mục 12 khi áp dụng; lưu trữ phần A (dòng lượt), phần B (quyết định về người ký và về digest), phần D (số đo và fingerprint); khi đóng: dòng AGY-03 ở `docs/IMPLEMENTATION_STATUS.md` và `docs/PR9-TRACEABILITY.md`. |
+1216	| 14. Required evidence | `$W/evidence/AD-07/`; `$W/logs/AD-07a-*` (không kể tệp chứa token); script `$W/tmp/r66_brief.py` (phiếu) và `$W/tmp/r66.py` (ghi sổ). Thêm ở lượt 09:19: `review8-8-facts.json`, `review8-8-facts2.json`, `lab-facts.json`, `closing-facts-66.json`, `summary-lines-66.txt`, công cụ của lượt trong danh sách hash; `$W/logs/AD-07a-*`. Thêm ở lượt 09:45: `$W/evidence/AD-07/browser/` (24 ảnh chụp thẻ và `browser-observations.json`), `closing-facts-67.json`, `summary-lines-67.txt`, công cụ của lượt trong danh sách hash; `$W/logs/AD-07b-*` (không kể tệp chứa token). |
+1217	| 15. Stop, rollback, handoff | Dừng phần đang làm khi sắp quá 2 giờ giữ khóa: commit phần đã xanh, ghi phần dở ở trường này, để IN_PROGRESS. Hoàn nguyên bằng `git checkout`. Quyết định chờ chủ dự án, không chặn phần sandbox: ai là người có thẩm quyền ký phía agency; một SOW cần những trường nào để thành văn bản có giá trị pháp lý; thuế và tiền tệ tính thế nào. Việc ngoài tín hiệu nghiệm thu của module (9 phần nêu ở trường 2) lập hạng mục riêng khi bắt đầu. Lab cần cài dòng migration này trước khi chạy nhánh PostgreSQL lab. Bàn giao từ lượt 09:19: lượt 67 làm giao diện (trang SOW cho nhân viên và cho người liên hệ của khách, hành trình Chromium ở 1440 px, 820 px và 390 px, sáng và tối, bằng bàn phím; mẫu trang hỗ trợ sự cố), cập nhật hai tài liệu của module; lượt kế nữa rà sáu tiêu chí rồi đóng. Lab đã cài dòng migration này (mức 1). Bàn giao từ lượt 09:45: AD-07 đóng; lượt 68 mở `AD-08` (SAA-05 Subscription & Billing trong sandbox, không PSP) với phiếu ở mục 8 trước khi làm; phần ngoài tín hiệu nghiệm thu của AGY-03 lập hạng mục riêng khi bắt đầu. |
+1218	
+1219	**Kết quả.** Đóng ở mức L3 trong lab trong lượt có giao diện. Sáu tiêu chí của giai đoạn bốn module (mục 9 của sổ lúc đóng), đối chiếu cho module này: (1) phép thử `test_a_price_or_scope_change_forces_a_new_signoff_of_the_current_revision` đi hết tín hiệu nghiệm thu «Thay đổi giá hoặc phạm vi SOW. Yêu cầu signoff đúng revision» (lập bản 1, khách ký, có hiệu lực; đổi giá thành bản 2, chữ ký bản đầu hết hiệu lực; ký bản cũ bị từ chối 409; ký bản 2, có hiệu lực; đổi phạm vi thành bản 3, lại hết hiệu lực), đạt trên SQLite và trên PostgreSQL lab (tệp `tests/test_commercial.py`: 6 hàm phép thử); (2) 3 bảng của module có 7 chính sách dòng trên PostgreSQL và phép thử âm `test_only_this_tenant_and_this_client_see_change_or_sign_a_statement_of_work` cùng phép quét dòng 3 của trường `client_id`, với bản ghi thật của tenant khác và của khách khác trong cùng tenant, gửi hai lần, không ghi gì, có đối chứng, ở API và ở SQL thô; (3) phép thử `test_every_staff_write_leaves_one_audit_event_and_a_client_signoff_leaves_none`: 2 thao tác ghi của nhân viên (lập hợp đồng, lập bản mới), mỗi thao tác đúng một sự kiện audit; thao tác ký của người liên hệ của khách không để lại sự kiện nào; tắt ghi audit trong bộ nhớ thì phép thử đỏ; (4) giao diện trong workspace, hành trình Chromium ở 1440 px, 820 px và 390 px, sáng và tối, đi hết bằng bàn phím (24 phép đọc tương phản, tỷ lệ nhỏ nhất 6,923): nhân viên lập hợp đồng, chủ tenant đổi giá, người liên hệ của khách không ký được bản cũ sau khi giá đổi và trang hiện bản hiện tại, ký bản hiện tại, hợp đồng có hiệu lực; người liên hệ của khách khác chỉ thấy hợp đồng của khách mình; (5) ruff đạt; bộ mặc định 1115 thu thập, 703 đạt, 412 bỏ qua, 0 lỗi (không đổi sàn: phép thử mới của hạng mục nằm ở lượt trước); fingerprint `2dccd09d4328` ghi ở lượt 66, không đổi trong lượt này vì chỉ có tệp tĩnh của giao diện đổi; (6) hai tài liệu của module (`docs/IMPLEMENTATION_STATUS.md`, `docs/PR9-TRACEABILITY.md`) ghi mức L3 trong lab, phần chưa làm và quyết định chờ chủ dự án. Hạn chế còn mở: ở phần «Thách thức» ngay dưới.
+1220	
+1221	**Thách thức dành cho người phản biện.** (1) Một mô hình, một phiên; mọi lượt của hạng mục do cùng một phiên làm việc viết và tự đối chiếu sáu tiêu chí; chưa có người phản biện độc lập. (2) Mức L3 trong lab: chưa có người dùng thật, chưa có khách thật, chưa có nghiệm thu nghiệp vụ. (3) Chữ ký là một bản ghi trong sandbox của người liên hệ của khách (nêu số bản và digest), không phải chữ ký có giá trị pháp lý; một bản chỉ một người ký; chưa có ký hai phía, chữ ký số hay văn bản hợp đồng; chủ dự án chưa quyết ai có thẩm quyền ký phía agency và một SOW cần những trường nào. (4) Hạng mục đóng, nhưng module AGY-03 mới có tín hiệu nghiệm thu: proposal, service catalog, báo giá, order, hợp đồng, phụ lục, hóa đơn, thuế còn mở, cần hạng mục riêng; đọc «AGY-03 đã làm xong» là đọc quá mức. (5) Phép thử âm chứng minh bằng mã trạng thái kèm đối chứng dương; đường dương cho người dùng chỉ được cho thấy bởi một hành trình Chromium với tài khoản tổng hợp, chạy trên máy phát triển, không thuộc bộ mặc định và không có CI. (6) Khi agency lập bản mới, người liên hệ của khách không được báo trước: họ chỉ biết khi tải lại trang hoặc khi phép ký bản cũ bị từ chối và trang tải lại. (7) Thông báo lỗi trên trang là thông điệp tiếng Anh của máy chủ đặt sau một cụm tiếng Việt. (8) Tiền tệ nào cũng nhân 100 để lưu thành đơn vị nhỏ nhất; giá tối đa 14 chữ số; chưa có thuế. (9) Bộ PostgreSQL đầy đủ chưa chạy lại sau các thay đổi của AD-07 (chạy lại khi kết thúc giai đoạn); trong lượt đóng chỉ hai tệp phép thử của module hỗ trợ và của module thương mại chạy trên lab, ở lượt trước. (10) Hành trình duyệt đo ở chế độ giảm chuyển động; chưa đo ở chế độ chuyển động đầy đủ.
+===== ARCHIVE part B, decision rows naming AGY-03 or thương mại or AD-07 (0 lines)
+===== ARCHIVE part A, the latest run row (1 lines)
+359	| 2026-12-13, 23:58 đến 00:36 | AD-56 | Tài liệu module `docs/WEBHOOK-RECEIVER.md` (năm phần theo mẫu của `docs/PR16-ONBOARDING.md`, mức L3 trong lab và phần chưa làm); ma trận `docs/AMC-SECURITY-NEGATIVE-TEST-MATRIX.md`: dòng bổ sung cho dòng 5 ngay dưới dòng gốc trong bảng các dòng bắt buộc (6 phép thử dẫn tới), viết bằng script giữ CRLF; dòng 5 của `docs/AMC-THREAT-MODEL-STAGE3.md` dẫn tới phép thử webhook. Chạy lại hành trình Chromium ở đầu lượt thì đỏ một hàm (hai sự kiện kề nhau đổi chỗ): gốc là đồng hồ `utcnow()` của máy chạy nhích từng bước vài miligiây (57 giá trị khác nhau trong 834429 lần gọi trong 0,20 s), nên hai lần gửi liên tiếp có thể cùng dấu giờ và thứ tự khi đó do `id` ngẫu nhiên quyết định; phép thử hồi quy ghim đồng hồ và mã, đỏ trên SQLite và lab, rồi sửa bộ nhận (dấu giờ tăng dần theo điểm nhận), xanh. Lần chạy đầu sau sửa gặp trùng khóa chính trên lab (mã ghim cố định còn sót) và lộ lỗi thứ hai: nhánh «cùng một sự kiện tới hai lần đồng thời» trả lỗi máy chủ trên PostgreSQL (đọc lại điểm nhận của đối tượng đã hết hạn sau khi rollback, rồi đọc câu trả lời sau commit); phép thử chỉ cho PostgreSQL với đối thủ chèn qua kết nối khác đúng lúc tra trước khi chèn, đỏ, rồi sửa, xanh. Hai fingerprint ghi (`0c931a4d9456`, `d7e34236fe71`). `tests/test_webhooks.py` với 7 hàm: SQLite 4 đạt, 9 bỏ qua; PostgreSQL lab (`AMC_TEST_PG=1`) 11 đạt, 2 bỏ qua; hai hàm của `tests/browser_webhooks.py` đạt ở 3 lần chạy liên tiếp trên Chromium với SQLite; bộ mặc định trên SQLite trên cây `00baf8e`: 1145 thu thập, 716 đạt, 429 bỏ qua, 0 lỗi, 43 subtest đạt (369,15 s). Đóng AD-56 ở mức L3 trong lab sau khi đối chiếu bảy điểm của trường 10 (phiếu, «Kết quả» và «Thách thức dành cho người phản biện» ở lưu trữ phần E). Ứng dụng vẫn báo lịch `enabled` 0, `paused` ở đầu lượt trong khi lượt tới (6 phút sau khi lượt trước nhả khóa). Sổ của lượt này do một tác tử chỉ đọc đọc trọn (481 dòng có nội dung), phiên làm việc đối chiếu bằng khác biệt với commit ghi sổ của lượt trước và đọc lại từng dòng mình sửa. | `00baf8e` (bộ nhận, phép thử, tài liệu, ma trận, mô hình đe dọa, tệp khóa runtime), commit sổ, lưu trữ của lượt này | `tests/test_webhooks.py` với 7 hàm: SQLite 4 đạt, 9 bỏ qua; PostgreSQL lab (`AMC_TEST_PG=1`) 11 đạt, 2 bỏ qua; hai hàm của `tests/browser_webhooks.py` đạt ở 3 lần chạy liên tiếp trên Chromium với SQLite; bộ mặc định trên SQLite trên cây `00baf8e`: 1145 thu thập, 716 đạt, 429 bỏ qua, 0 lỗi, 43 subtest đạt (369,15 s); `$W/logs/AD-56d-*` (không kể tệp chứa token) | Lượt 80: mở `AD-58` bằng phiếu 15 trường ở mục 8 trước khi viết mã |
+===== app/commercial.py: 231 lines; headings, routes, classes, tables, policies, tests (25 lines)
+24	router = APIRouter(prefix="/api/tenants/{tenant_id}/commercial/sows", tags=["Commercial"])
+30	class Terms(BaseModel):
+38	class Create(Terms):
+44	class Change(BaseModel):
+54	class Sign(BaseModel):
+61	def minor_units(amount):
+65	def shown(minor):
+69	def digest_of(document, revision, minor, currency, scope):
+75	def clock(db):
+79	def stamp(value):
+85	def visible(membership):
+91	def fetch(db, membership, sow_id, lock=False):
+103	def revision_of(db, document, number):
+107	def audit(db, membership, user, event, document, **details):
+114	def view(db, document):
+129	@router.get("")
+130	def list_sows(tenant_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+135	@router.post("", status_code=201)
+136	def create_sow(tenant_id: str, body: Create, user: User = Depends(current_user), db: Session = Depends(get_db)):
+169	@router.get("/{sow_id}")
+170	def read_sow(tenant_id: str, sow_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+175	@router.post("/{sow_id}/revisions", status_code=201)
+176	def revise_sow(tenant_id: str, sow_id: str, body: Change, user: User = Depends(current_user), db: Session = Depends(get_db)):
+204	@router.post("/{sow_id}/signoffs", status_code=201)
+205	def sign_sow(tenant_id: str, sow_id: str, body: Sign, user: User = Depends(current_user), db: Session = Depends(get_db)):
+===== app/commercial_models.py: 117 lines; headings, routes, classes, tables, policies, tests (4 lines)
+14	class SowDocument(Base):
+35	class SowRevision(Base):
+60	class SowSignoff(Base):
+110	def install_sqlite_guards(metadata, connection, **kwargs):
+===== migrations/commercial/001_sow.sql: 148 lines; headings, routes, classes, tables, policies, tests (35 lines)
+5	CREATE TABLE amc_acl.commercial_versions (version integer PRIMARY KEY);
+6	REVOKE ALL ON amc_acl.commercial_versions FROM PUBLIC,amc_runtime;
+7	GRANT SELECT ON amc_acl.commercial_versions TO amc_runtime;
+9	CREATE TABLE public.sow_documents (
+25	CREATE INDEX ix_sow_documents_client ON public.sow_documents (tenant_id, client_id, created_at);
+27	ALTER TABLE public.sow_documents ENABLE ROW LEVEL SECURITY;
+28	ALTER TABLE public.sow_documents FORCE ROW LEVEL SECURITY;
+29	REVOKE ALL ON public.sow_documents FROM PUBLIC,amc_runtime;
+30	GRANT SELECT, INSERT ON public.sow_documents TO amc_runtime;
+32	GRANT UPDATE (current_revision) ON public.sow_documents TO amc_runtime;
+35	CREATE POLICY sow_read ON public.sow_documents FOR SELECT TO amc_runtime USING (
+41	CREATE POLICY sow_add ON public.sow_documents FOR INSERT TO amc_runtime WITH CHECK (
+45	CREATE POLICY sow_point ON public.sow_documents FOR UPDATE TO amc_runtime
+50	CREATE FUNCTION amc_acl.sow_pointer() RETURNS trigger
+67	CREATE TRIGGER sow_pointer BEFORE UPDATE ON public.sow_documents
+71	CREATE TABLE public.sow_revisions (
+91	CREATE INDEX ix_sow_revisions_sow ON public.sow_revisions (tenant_id, sow_id);
+92	ALTER TABLE public.sow_revisions ENABLE ROW LEVEL SECURITY;
+93	ALTER TABLE public.sow_revisions FORCE ROW LEVEL SECURITY;
+94	REVOKE ALL ON public.sow_revisions FROM PUBLIC,amc_runtime;
+95	GRANT SELECT, INSERT ON public.sow_revisions TO amc_runtime;
+96	CREATE POLICY sow_revision_read ON public.sow_revisions FOR SELECT TO amc_runtime USING (
+99	CREATE POLICY sow_revision_add ON public.sow_revisions FOR INSERT TO amc_runtime WITH CHECK (
+109	CREATE TABLE public.sow_signoffs (
+120	CREATE INDEX ix_sow_signoffs_sow ON public.sow_signoffs (tenant_id, sow_id);
+121	ALTER TABLE public.sow_signoffs ENABLE ROW LEVEL SECURITY;
+122	ALTER TABLE public.sow_signoffs FORCE ROW LEVEL SECURITY;
+123	REVOKE ALL ON public.sow_signoffs FROM PUBLIC,amc_runtime;
+124	GRANT SELECT, INSERT ON public.sow_signoffs TO amc_runtime;
+125	CREATE POLICY sow_signoff_read ON public.sow_signoffs FOR SELECT TO amc_runtime USING (
+128	CREATE POLICY sow_signoff_add ON public.sow_signoffs FOR INSERT TO amc_runtime WITH CHECK (
+138	CREATE FUNCTION amc_acl.sow_history_fixed() RETURNS trigger
+141	REVOKE ALL ON FUNCTION amc_acl.sow_history_fixed() FROM PUBLIC,amc_runtime;
+142	CREATE TRIGGER sow_revision_fixed BEFORE UPDATE OR DELETE ON public.sow_revisions
+144	CREATE TRIGGER sow_signoff_fixed BEFORE UPDATE OR DELETE ON public.sow_signoffs
+===== tests/test_commercial.py: 350 lines; headings, routes, classes, tables, policies, tests (15 lines)
+32	def bind_of():
+41	def staff(api, base, owner, label, role):
+48	def terms(**changes):
+52	def draft(**changes):
+57	def refused(response, status, word):
+62	def test_money_and_digest_are_written_the_same_way_every_time():
+78	def test_a_price_or_scope_change_forces_a_new_signoff_of_the_current_revision(api, agency):
+131	def test_only_this_tenant_and_this_client_see_change_or_sign_a_statement_of_work(api, agency):
+222	def test_a_client_of_another_tenant_named_in_the_body_cannot_receive_a_statement_of_work(api, agency):
+253	def raw_signoff(bind, who, tenant, sow, revision, digest, signer):
+267	def raw_revision(bind, who, tenant, sow, revision, digest, author):
+281	def audit_of(sow_id):
+293	def test_every_staff_write_leaves_one_audit_event_and_a_client_signoff_leaves_none(api, agency):
+315	class SameConnection:
+327	def test_startup_refuses_a_partial_commercial_line():
+===== tests/browser_commercial.py: 207 lines; headings, routes, classes, tables, policies, tests (1 lines)
+31	def test_staff_write_and_a_client_contact_signs_the_current_revision_through_the_page(api, agency, tmp_path):
+===== app/static/commercial-desk.js: 167 lines; headings, routes, classes, tables, policies, tests (1 lines)
+6	function createCommercialDesk(api) {
+===== app/static files: app.js, billing-desk.css, billing-desk.js, campaign-engine.css, campaign-engine.js, campaign-lab.css, campaign-lab.js, campaign-operations.js, campaign-role-desk.js, catalog.css, catalog.js, claim-desk.js, command-center.js, commercial-desk.css, commercial-desk.js, design-system.css, index.html, influence-desk.css, influence-desk.js, interface-icons.svg, knowledge.css, knowledge.js, landing-layouts.css, marketing-brief.js, marketing-studio.css, marketing-studio.js, product-guide.css, product-guide.js, production-studios.js, recipients.js, review-evidence.css, reviews.js, screens.js, storyboard-editor.css, storyboard-editor.js, strategy-handoff.js, style.css, support-desk.css, support-desk.js, theme.js, webhook-desk.css, webhook-desk.js, workforce.js, workspace-focus.css, workspace-status.js
+===== $W/tmp/r76.py (whole file) (267 lines)
+1	"""Run 76: open AD-56 (the first webhook receiver in the sandbox) with its sheet of fifteen fields in ledger section 8 BEFORE any code,
+2	write the design decisions to archive part B, the sources to part C, and record the run.
+3	No file under app/, migrations/ or tests/ is touched, so the default suite is not run again (its floor stays the one of tree c483d65).
+4	Usage: r76.py <repo> <W> [--dry]"""
+5	import json
+6	import re
+7	import subprocess
+8	import sys
+9	from collections import Counter
+10	from datetime import datetime
+11	from pathlib import Path
+12	
+13	repo, W = Path(sys.argv[1]), Path(sys.argv[2])
+14	DRY = "--dry" in sys.argv[3:]
+15	sys.path.insert(0, str(W / "tmp"))
+16	from run_close import Closing, NUMBER, one  # noqa: E402
+17	
+18	PREFIX, PREV, CODE = "AD-56a", "e7d32d0", "AD-56"
+19	EVIDENCE = W / "evidence" / "AD-56"
+20	c = Closing(repo, W, DRY, "r76")
+21	AT = c.clock()["at"]
+22	DAY = c.fact(day=datetime.now().strftime("%d/%m/%Y"))["day"]
+23	FLOOR_CODE = c.fact(floor_code="c483d65", full_pg_tree="3f627c5", code=CODE, fields=15, hmac="HMAC-SHA256")["floor_code"]
+24	NAMES = c.fact(migration_names=["migrations/webhooks/001_receiver.sql", "migrations/025_c3_writer_protocol.sql", "migrations/026_campaign_sandbox_writer.sql"],
+25	               items_named=["AD-06", "AD-09", "AD-19", "AD-58", "AD-57", "AD-60", "AD-59", "AD-61"], modules=["AIO-11"])["migration_names"]
+26	for name in NAMES[1:]:
+27	    assert (repo / name).exists(), name
+28	
+29	
+30	def git(*args, check=True):
+31	    return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True, encoding="utf-8", check=check).stdout.strip()
+32	
+33	
+34	def words(value):
+35	    units = ["không", "một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín"]
+36	    if value < 10:
+37	        return units[value]
+38	    if value < 20:
+39	        return "mười" + ("" if value == 10 else " " + units[value % 10])
+40	    unit = "mốt" if value % 10 == 1 else ("lăm" if value % 10 == 5 else units[value % 10])
+41	    return units[value // 10] + " mươi" + ("" if value % 10 == 0 else " " + unit)
+42	
+43	
+44	def trust_text(*lines):
+45	    c.trusted.update(m.group(0).replace(" ", "") for line in lines for m in NUMBER.finditer(line))
+46	
+47	
+48	def seconds(hhmmss):
+49	    hour, minute, second = (int(x) for x in hhmmss.split(":"))
+50	    return hour * 3600 + minute * 60 + second
+51	
+52	
+53	# --- facts: Git, the lock, the model, the automation, the inventory of the repository ------------------------------------------------
+54	H = c.head()
+55	assert H["head"] == PREV and H["backup"] == PREV, H
+56	c.commits(PREV, {})
+57	HEADFULL = c.fact(head_full=git("rev-parse", "HEAD"))["head_full"]
+58	assert len(HEADFULL) == 40 and HEADFULL.startswith(PREV)
+59	CALLS = c.model_calls(f"{PREFIX}-model-before.txt", f"{PREFIX}-model-after.txt")
+60	APPF = c.automation(f"{PREFIX}-prelock.log")
+61	LOCKFULL = re.search(r"started=(\d{4}-\d\d-\d\d)T(\d\d:\d\d:\d\d)", c.log(f"{PREFIX}-lock.txt")).group(2)
+62	LOCK = c.fact(lock_at=LOCKFULL[:5], lock_full=LOCKFULL)["lock_at"]
+63	PREV_RELEASE = c.fact(prev_release=re.search(r"nhả khóa lúc (\d\d:\d\d:\d\d)", c.log("AD-19c-release.log")).group(1))["prev_release"]
+64	GAP = c.fact(gap=(seconds(LOCKFULL) - seconds(PREV_RELEASE)) // 60)["gap"]
+65	assert 0 <= GAP <= 30, GAP
+66	counted = {}
+67	for folder in ("app", "migrations", "tests", "scripts", "docs"):
+68	    found = git("grep", "-l", "-i", "webhook", "--", folder, check=False).split("\n")  # git grep exits with 1 when nothing matches
+69	    counted[folder] = len([name for name in found if name])
+70	v1 = git("grep", "-n", "-E", '"/v1/', "--", "app", check=False)
+71	INV = c.fact(webhook_files=counted, v1_routes=len(v1.split("\n")) if v1 else 0)
+72	assert counted == {"app": 0, "migrations": 0, "tests": 0, "scripts": 0, "docs": 10} and INV["v1_routes"] == 0, (counted, INV)
+73	spec = (repo / "docs" / "PRODUCT_SPEC_V1.md").read_text(encoding="utf-8").replace("\r\n", "\n").split("\n")
+74	DOCS = c.fact(spec_lines=[143, 207, 265, 299, 335], schema=27, widths=[1440, 820, 390], window=5, hours=2, http=404, signal=4, mi_lines=[95, 99],
+75	              ga_lines=[65, 91])
+76	GA, LINES, MI = DOCS["ga_lines"], DOCS["spec_lines"], DOCS["mi_lines"]
+77	assert "webhook" in spec[142].lower() and "webhook_signature" in spec[206] and "POST /v1/webhooks/{provider}" in spec[264] and "webhook signatures" in spec[298] and "do not duplicate posts" in spec[334], "the charter moved"
+78	ga = (repo / "docs" / "SECURITY_AND_GA_BLOCKERS.md").read_text(encoding="utf-8").replace("\r\n", "\n").split("\n")
+79	assert "webhook signature checks" in ga[64] and "Failed/replayed webhooks cannot duplicate ad spend, postings, emails or invoices" in ga[90], "the gate document moved"
+80	mi = (repo / "docs" / "AMC-MASTER-INSTRUCTIONS.md").read_text(encoding="utf-8").replace("\r\n", "\n").split("\n")
+81	assert "Chỉ triển khai một thành phần hạ tầng khi có nhu cầu thật" in mi[94] and "quản lý secret an toàn" in mi[98] and "xác minh webhook" in mi[98], "the Master Instructions moved"
+82	access = (repo / "app" / "access.py").read_text(encoding="utf-8")
+83	assert all(name in access for name in ("amc.sandbox_protocol", "amc.delivery_protocol", "amc.product_guide_protocol"))
+84	frozen = (repo / "scripts" / "auto_runtime_lock.py").read_text(encoding="utf-8")
+85	for name in ("app/main.py", "app/database.py", "migrations/apply.py", "app/access.py", "tests/test_body_identifier_inventory.py"):
+86	    assert f'"{name}"' not in frozen, f"{name} must not be frozen"
+87	# --- counters, schedule, items -----------------------------------------------------------------------------------------------------------
+88	values = [int(c.rows[c._line(f"| {label} |")].split("|")[2].strip()) for label in (
+89	    "Lượt đã lấy khóa, tính dồn", "Trong đó có tiến triển", "Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng",
+90	    "Lượt BUSY hoặc BLOCKED: không có khóa", "Lượt có tiến triển từ review 8 gần nhất", "Lượt có tiến triển từ lần rà 32 gần nhất")]
+91	assert values == [75, 74, 1, 12, 1, 9], values
+92	lich = c.rows[c._line("| Lịch |")]
+93	sched = re.search(r"review 8 gần nhất ở đầu lượt (\d\d:\d\d) ngày (\d\d/\d\d/\d{4}) \(lần thứ (\d+)\), lần thứ (\d+) mở ở đầu lượt (\d+) \(mỗi lượt thất bại hoặc không có khóa dời thêm một lượt\); lần rà 32 gần nhất ở đầu lượt (\d\d:\d\d) ngày (\d\d/\d\d/\d{4}) \(lần thứ hai\), lần kế ở đầu lượt (\d+)", lich)
+94	assert sched and (sched.group(3), sched.group(4), sched.group(8)) == ("9", "10", "97"), (sched and sched.groups())
+95	review_note = c.rows[c._line("| Lượt có tiến triển từ review 8 gần nhất |")].split("|")[3].strip()
+96	assert review_note == f"Sau review quản trị lần thứ {sched.group(3)}; review gần nhất ở đầu lượt {sched.group(1)} ngày {sched.group(2)}", review_note
+97	RUN = values[0] + 1
+98	N = c.fact(run=RUN, prev=values[0], next_run=RUN + 1, review_no=int(sched.group(3)), next_review_no=int(sched.group(4)), next_review_run=int(sched.group(5)),
+99	           next_r32=int(sched.group(8)), r32_at=sched.group(6), r32_day=sched.group(7), since8=values[4], counters=values)
+100	assert (N["next_review_run"], N["next_r32"]) == (82, 97), N
+101	items = [r for r in c.rows if re.match(r"^\| (?:AD|XD)-\d+[a-z]? \| ", r)]
+102	tally = Counter(r.rstrip().split("|")[-2].strip() for r in items)
+103	blocked = [r.split("|")[1].strip() for r in items if r.rstrip().endswith("| BLOCKED-OWNER |")]
+104	assert (len(items), tally["DONE"], tally["OPEN"], tally["IN_PROGRESS"], tally["BLOCKED-OWNER"]) == (62, 20, 39, 0, 3), (len(items), tally)
+105	WRAPPED = c.fact(wrapped_lines=len((W / "tmp" / "r76-ledger-wrapped.txt").read_text(encoding="utf-8").rstrip("\n").split("\n")))["wrapped_lines"]
+106	c.tally_folded()
+107	EN, ST = APPF["app"]["enabled"], APPF["app"]["status"]
+108	c.fact(enabled=EN, paused_runs=[RUN - 2, RUN - 1, RUN])
+109	assert any(line.startswith("| Bật lại lịch tự động trên trang Automations |") for line in c.rows), "section 10 must still hold the owner's row about the schedule"
+110	NEW_COUNTERS = [values[0] + 1, values[1] + 1, values[2], values[3], values[4] + 1, values[5] + 1]
+111	MODEL_OLD = "`$W/tmp/r75.py` cho lượt đóng hạng mục tài liệu (phiếu sang lưu trữ phần E),"
+112	MODEL_NEW = f"`$W/tmp/r76.py` cho lượt mở một hạng mục bằng phiếu và quyết định thiết kế mà chưa viết mã, {MODEL_OLD}"
+113	
+114	# --- the sheet of AD-56 (ledger section 8), written before any code ---------------------------------------------------------------------
+115	assert not any(line.startswith(f"### {CODE} ") for line in c.rows), "AD-56 already has a sheet"
+116	assert any(line.startswith("### AD-35 ") for line in c.rows), "the sheet of AD-35 must still be in section 8"
+117	SHEET = [
+118	    f"### {CODE} · Bộ nhận webhook đầu tiên trong sandbox, cùng phép thử âm của dòng 5",
+119	    "",
+120	    f"Phiếu mở lúc {AT} ngày {DAY}, trước khi viết mã. Khóa lượt lấy với mã `{CODE}`.",
+121	    "",
+122	    "Ưu tiên bậc 4, phần còn thiếu của M3 sau giai đoạn bốn module trong sandbox. Phụ thuộc: khách, thành viên với vai nội bộ, sự kiện audit, chính sách dòng; mẫu một module có mã là bốn module vừa đóng "
+123	    "(route có mã định danh trong thân được ghim ở bảng kiểm kê, cổng khởi động kiểm bảng phiên bản). Rủi ro: chưa có nhà tích hợp thật nên bộ nhận chỉ được chứng minh với một provider thử; bí mật ký nằm trong bảng của lab nên chưa đạt yêu cầu kho bí mật của production; giữ khóa quá hai giờ khi vừa viết migration vừa viết phép thử.",
+124	    "",
+125	    "| Trường | Nội dung |",
+126	    "|---|---|",
+127	    f"| 1. Task ID | {CODE}. Mỗi lượt của hạng mục lấy khóa với mã `{CODE}`; nhãn `AD-56a`, `AD-56b` chỉ dùng trong tên log và bằng chứng. Lượt {RUN} (`AD-56a`) mở hạng mục bằng phiếu này và ghi quyết định thiết kế ở lưu trữ phần B; chưa viết mã. |",
+128	    f"| 2. Background | Điều lệ `docs/PRODUCT_SPEC_V1.md` ghi tuyến `POST /v1/webhooks/<provider>` (signature verified) ở dòng {LINES[2]}, mỗi kết nối phải khai báo `webhook_signature` và `idempotency_strategy` (dòng {LINES[1]}), và «repeated webhooks and retries do not duplicate posts, payments or budget mutations» (dòng {LINES[4]}). "
+129	    f"`docs/SECURITY_AND_GA_BLOCKERS.md` dòng {GA[0]} và {GA[1]}: «webhook signature checks and strict event idempotency» và «Failed/replayed webhooks cannot duplicate ad spend, postings, emails or invoices». Master Instructions dòng {MI[0]} chỉ cho triển khai một thành phần hạ tầng khi có nhu cầu thật: nhu cầu ở đây là phép thử âm bắt buộc đó, còn thiếu trong ma trận. "
+130	    f"Kiểm kê ở lượt này trên cây `{PREV}`: 0 tệp dưới `app/`, `migrations/`, `tests/`, `scripts/` nhắc webhook; 0 route dưới `/v1/` (mọi route đã làm nằm dưới `/api/tenants/<tenant_id>/`). Dòng 5 của ma trận ghi «chưa có» và chờ hạng mục này. |",
+131	    "| 3. Business objective | Khi sản phẩm sau này đăng bài, gửi thư, chi ngân sách quảng cáo hay thu tiền qua một nhà cung cấp, nhà cung cấp báo kết quả về bằng webhook. Người vận hành agency cần biết mỗi sự kiện từ bên ngoài được ghi đúng một lần, sự kiện giả mạo bị từ chối, và sự kiện bị gửi lại không làm số tiền, số bài đăng, số thư hay số hóa đơn tăng lên hai lần. "
+132	    "Người tiếp quản cần đọc được sự kiện nào đã nhận, của nhà cung cấp nào, lúc nào, với kết quả gì. Ở sandbox điều này được chứng minh bằng một provider thử; chưa có nhà cung cấp thật, chưa có giá trị cho người dùng thật. |",
+133	    f"| 4. Canonical references | `docs/PRODUCT_SPEC_V1.md`: dòng {LINES[0]} (AIO-11: cron/webhook triggers), dòng {LINES[1]} (khai báo `webhook_signature`, `idempotency_strategy` của từng kết nối), dòng {LINES[2]} (tuyến `POST /v1/webhooks/<provider>`), dòng {LINES[3]} (Integration: token vault (KMS), webhook signatures, reconciliation), dòng {LINES[4]} (độ tin cậy của quy trình); "
+134	    f"`docs/SECURITY_AND_GA_BLOCKERS.md` dòng {GA[0]} và {GA[1]}; `docs/AMC-MASTER-INSTRUCTIONS.md` dòng {MI[0]} và {MI[1]} (phần E: hạ tầng chỉ khi có nhu cầu thật; quản lý secret an toàn; xác minh webhook); `docs/AMC-SECURITY-NEGATIVE-TEST-MATRIX.md` dòng 5; mục 9 của sổ; bốn phiếu đã đóng ở lưu trữ phần E (AD-06 đến AD-09) kèm «Kết quả» và «Thách thức dành cho người phản biện»; `docs/PR16-ONBOARDING.md` (mẫu cấu trúc tài liệu của một module). |",
+135	    f"| 5. Current baseline commit | `main` tại `{HEADFULL}` (đầu lượt {LOCK} ngày {DAY}); sàn bộ mặc định đo trên cây `{FLOOR_CODE}`, bộ đầy đủ có PostgreSQL đo lần cuối trên cây `3f627c5` (số đo ở dòng «Bộ đầy đủ có PostgreSQL»). |",
+136	    "| 6. Scope | (1) Dữ liệu: dòng migration riêng của module (`migrations/webhooks/`) có bảng phiên bản riêng, cài bởi `migrations/apply.py` và kiểm ở cổng khởi động: bảng điểm nhận của tenant (nhà cung cấp, dấu của bí mật ký, người lập, giờ thu hồi); bảng sự kiện nhận (chỉ nhận thêm: mã sự kiện của nhà cung cấp, loại, digest của thân, kết quả xử lý lần đầu); và một bảng sổ ghi hiệu ứng (chi tiêu quảng cáo, đăng bài, thư, hóa đơn) có khóa duy nhất theo sự kiện, để cùng một sự kiện không thể có hai dòng ở cấp cơ sở dữ liệu; RLS trên PostgreSQL. "
+137	    "(2) Bộ nhận: một route nhận sự kiện có chữ ký của một provider thử (không nối nền tảng thật, không gọi mạng): xác minh chữ ký, từ chối chữ ký sai và dấu giờ quá hạn, gửi lại cùng sự kiện trả về kết quả của lần đầu. (3) API quản lý cho nhân viên: lập điểm nhận (bí mật ký hiện đúng một lần), đọc danh sách điểm nhận và sự kiện, thu hồi điểm nhận; mỗi thao tác ghi có một sự kiện audit. "
+138	    "(4) Phép thử: chuỗi nghiệm thu, phép thử âm của dòng 5, cô lập tenant ở API và ở SQL thô, audit, cổng khởi động, kiểm kê mã định danh. (5) Giao diện cho đúng người nhận (lượt sau). (6) Tài liệu của module và dòng mới của ma trận. Phần làm của từng lượt ghi ở trường 10 và trường 15. |",
+139	    "| 7. Non-scope | Không nối nhà cung cấp thật, không gọi mạng, không gọi mô hình. Không làm hàng đợi, thử lại, backoff hay DLQ của AIO-11; không phát hành adapter hay manifest mới (nguồn đóng băng ở mục 6); không làm kho bí mật hay KMS (production: chủ dự án quyết; mục 10 đã có dòng «Triển khai production: KMS, TLS, sao lưu, giám sát»). "
+140	    "Không xử lý sự kiện thành việc của sản phẩm (ví dụ đổi trạng thái một chiến dịch hay một thuê bao): sổ ghi hiệu ứng chỉ chứng minh «không nhân đôi»; nối vào module khác lập hạng mục riêng khi có nhà cung cấp thật. Không sửa mã của bốn module đã đóng; không đổi nguồn đóng băng ở mục 6. |",
+141	    "| 8. Functional requirements | Một điểm nhận thuộc một tenant và một nhà cung cấp; chỉ chủ agency (`owner`) lập và thu hồi; bí mật ký chỉ hiện ở lần lập, không có trong phản hồi, nhật ký hay diff. Sự kiện gửi tới route của nhà cung cấp gồm thân JSON và ba đầu đề: mã điểm nhận, dấu giờ, chữ ký HMAC-SHA256 tính trên «dấu giờ.chân JSON thô» bằng bí mật của điểm nhận. "
+142	    "Yêu cầu thiếu đầu đề, có dấu giờ lệch quá năm phút, có chữ ký sai, gửi tới điểm nhận đã thu hồi hay điểm nhận không thuộc nhà cung cấp đó đều bị từ chối và không ghi gì, với cùng một mã trả về để không hé lộ điểm nhận nào đang tồn tại. Yêu cầu hợp lệ ghi đúng một dòng sự kiện và đúng một dòng sổ ghi cho loại của sự kiện (`spend` là chi tiêu quảng cáo, `post` là đăng bài, `mail` là thư, `invoice` là hóa đơn). "
+143	    "Cùng mã sự kiện của nhà cung cấp gửi lại với cùng digest trả về kết quả của lần đầu và không thêm dòng; cùng mã sự kiện mà digest khác bị từ chối và không ghi gì. Thân phải có mã sự kiện, loại và các trường của loại; thiếu hoặc sai kiểu thì từ chối. Nhân viên của tenant đọc được điểm nhận và sự kiện của tenant mình; người của tenant khác và người liên hệ của khách nhận 404 như một mã không tồn tại. |",
+144	    "| 9. Technical constraints | Dòng migration riêng có bảng phiên bản `amc_acl.webhook_versions` (mức 1), cài bởi `migrations/apply.py` và kiểm ở cổng khởi động (`migrations/webhooks_contract.py`); số lược đồ 27 giữ nguyên. Route nhận sự kiện không có phiên người dùng: quyền ghi vào bảng của module đi qua một cài đặt giao dịch riêng của module (cách đã có: `amc.sandbox_protocol`, `amc.delivery_protocol`, `amc.product_guide_protocol` trong `app/access.py`), không mượn danh một thành viên; chính sách dòng của bảng sự kiện chỉ nhận dòng đúng tenant và đúng điểm nhận của cài đặt đó. "
+145	    "Tên cài đặt, số hiệu và số chính sách chốt ở lượt viết migration, sau khi đọc chính sách của các bảng dùng cài đặt giao dịch. Route lập điểm nhận nhận mã định danh trong thân (nếu có) thì được ghim ở bảng kiểm kê (`tests/test_body_identifier_inventory.py`). Đổi tệp dưới `app/` hay `migrations/`: chạy `auto_runtime_lock.py check` rồi `append --reason`, ghi fingerprint trước khi chạy migrate của lab; mở ghi chú vận hành về bảng mới trước khi viết mã; chạy phép thử kiểm kê riêng. Chỉ dùng dữ liệu thử tổng hợp; không in ENVFILE; không ghi bí mật vào log. |",
+146	    "| 10. Acceptance criteria | Một phép thử đi hết tín hiệu nghiệm thu, đạt trên SQLite và PostgreSQL lab: chủ agency lập điểm nhận cho provider thử → nhà cung cấp gửi bốn sự kiện có chữ ký đúng (chi tiêu quảng cáo, đăng bài, thư, hóa đơn) → sổ ghi có đúng bốn dòng → cùng bốn sự kiện được gửi lại ba lần → vẫn đúng bốn dòng và mỗi lần trả về kết quả của lần đầu → sự kiện mới gửi với chữ ký sai, với dấu giờ quá hạn, tới điểm nhận đã thu hồi, và mã sự kiện cũ với digest khác → đều bị từ chối, sổ ghi và bảng sự kiện không đổi → sự kiện ký đúng bí mật của điểm nhận tenant này nhưng nêu mã điểm nhận của tenant khác → bị từ chối. "
+147	    "Phép thử âm: ở cấp SQL thô, một phiên không có cài đặt giao dịch của bộ nhận không chèn được dòng sự kiện hay dòng sổ ghi; dòng sổ ghi có khóa duy nhất theo sự kiện nên chèn lần hai thất bại. Mỗi thao tác ghi của nhân viên có một sự kiện audit (có phép thử; tắt ghi audit trong bộ nhớ thì đỏ). Cổng khởi động từ chối dòng migration cài dở (có phép thử). "
+148	    "Giao diện cho đúng người nhận đạt ở 1440 px, 820 px và 390 px, sáng và tối, đi hết bằng bàn phím (lượt sau). Dòng 5 của ma trận có phép thử mới, ghi ở ma trận. Ruff đạt; bộ mặc định không dưới sàn; fingerprint mới được ghi. Tài liệu của module ghi mức L đã đạt và phần chưa làm. Đóng khi đủ các tiêu chí trên; mức tối đa L3 trong lab. Phần làm của từng lượt ghi thêm ở cuối trường này. |",
+149	    "| 11. Test requirements | `tests/test_webhooks.py`: phép thử dùng fixture có hai nhánh; nhánh PostgreSQL lab bỏ qua khi `AMC_TEST_PG` không đặt như các phép thử khác của bộ, nên số bỏ qua của bộ mặc định tăng thêm một cho mỗi hàm dùng fixture này; đo riêng trên lab với `AMC_TEST_PG=1`. Phép thử kiểm kê mã định danh chạy riêng sau khi thêm route. "
+150	    "Trước khi sửa mã ở lượt mở: nếu HEAD hay cây sạch khác commit của sàn thì chạy bộ mặc định trước. Ruff trên bốn thư mục `app`, `tests`, `migrations`, `scripts`. Tiến độ theo từng lượt ghi thêm ở cuối trường này. |",
+151	    "| 12. Security requirements | So sánh chữ ký bằng hàm so sánh thời gian không đổi; digest của thân tính trên byte thô. Bí mật ký không ra khỏi lần lập: không có trong phản hồi, nhật ký, ảnh hay diff; có phép thử soi phản hồi và nhật ký. Thân sự kiện là dữ liệu từ bên ngoài: không được điều khiển công cụ, không được đổi chính sách, role hay ngân sách; chỉ được đọc thành dữ liệu có kiểu. "
+152	    "Yêu cầu không hợp lệ không tiết lộ điểm nhận nào đang tồn tại. Không vì viết module mà nới hay xóa phép thử âm. Lỗi bảo mật nghiêm trọng phát hiện thì ghi ngay ở mục 11, lập hạng mục và ưu tiên trước phần còn lại của hạng mục. |",
+153	    "| 13. Documentation requirements | mục 0, mục 7, mục 8 (phiếu này), mục 11, mục 12 khi áp dụng; lưu trữ phần A (dòng lượt), phần B (quyết định thiết kế), phần C (nguồn), phần D (số đo); tài liệu của module `docs/WEBHOOK-RECEIVER.md` (viết ở lượt có mã, theo cấu trúc của `docs/PR16-ONBOARDING.md`); `docs/AMC-SECURITY-NEGATIVE-TEST-MATRIX.md` (dòng mới cho dòng 5). |",
+154	    f"| 14. Required evidence | `$W/evidence/{CODE}/`; `$W/logs/AD-56a-*` (không kể tệp chứa token); script `$W/tmp/r76_rows.py` (nguồn nghiên cứu) và `$W/tmp/r76.py` (phiếu và ghi sổ); số đo và công cụ của các lượt sau ghi thêm ở cuối trường này. |",
+155	    "| 15. Stop, rollback, handoff | Dừng phần đang làm khi sắp quá hai giờ giữ khóa: commit phần đã xanh, ghi phần dở ở trường này, để IN_PROGRESS. Hoàn nguyên bằng `git checkout`. Chờ chủ dự án, không chặn phần sandbox: kho bí mật (KMS, vault) cho chữ ký của nhà cung cấp thật (mục 10 đã có dòng «Triển khai production: KMS, TLS, sao lưu, giám sát»); nhà cung cấp và nhà cung cấp thanh toán thật (mục 10). "
+156	    f"Bàn giao từ lượt mở: lượt kế lấy khóa bằng mã `{CODE}` và viết mã theo quyết định ở lưu trữ phần B: phép thử cháy trước, rồi migration, bộ nhận và API quản lý; mở ghi chú vận hành về bảng mới trước khi viết mã. |",
+157	]
+158	assert len(SHEET) == 23 and SHEET[6] == "| Trường | Nội dung |" and SHEET[22].startswith("| 15. Stop, rollback, handoff |"), (len(SHEET), SHEET[6], SHEET[22][:40])
+159	assert [line[2:line.index(".")].strip() for line in SHEET[8:]] == [str(n) for n in range(1, 16)]
+160	assert all("{" not in line and "}" not in line for line in SHEET)
+161	c.add_brief(SHEET + [""])
+162	h = c._line(f"### {CODE} · ")
+163	assert c.rows[h - 1] == "" and c.rows[h + 23] == "" and c.rows[h + 24].startswith("## 9. Milestone hiện tại và tiêu chí"), (c.rows[h - 1][:40], c.rows[h + 25][:40])
+164	assert c.rows[h - 2].startswith("| 15. Stop, rollback, handoff |"), "the new sheet must follow the sheet of AD-35"
+165	
+166	# --- archive: journal, decisions, sources ---------------------------------------------------------------------------------
+167	c.journal(
+168	    f"| 2026-12-13, {LOCK} đến {AT} | {CODE} | Mở hạng mục bằng phiếu 15 trường ở mục 8 trước khi viết mã (trước commit này không tệp nào dưới `app/`, `migrations/`, `tests/` nhắc webhook: {INV['webhook_files']['app']}, {INV['webhook_files']['migrations']}, {INV['webhook_files']['tests']} tệp; 0 route dưới `/v1/`). "
+169	    f"Nghiên cứu: điều lệ (`docs/PRODUCT_SPEC_V1.md` dòng {LINES[0]}, {LINES[1]}, {LINES[2]}, {LINES[3]}, {LINES[4]}), tài liệu cổng (`docs/SECURITY_AND_GA_BLOCKERS.md` dòng {GA[0]} và {GA[1]}), Master Instructions dòng {MI[0]} và {MI[1]}, cách cho phép ghi không qua người dùng đã có trong `app/access.py` (các cài đặt giao dịch theo giao dịch). "
+170	    "Sáu quyết định thiết kế ở lưu trữ phần B: route `POST /api/webhooks/<provider>` với mã điểm nhận trong đầu đề; chữ ký HMAC-SHA256 trên «dấu giờ.chân JSON thô», so sánh thời gian không đổi, dấu giờ quá năm phút bị từ chối; idempotency bằng khóa duy nhất (điểm nhận, mã sự kiện) và sổ ghi hiệu ứng có khóa duy nhất theo sự kiện; quyền ghi của bộ nhận đi qua một cài đặt giao dịch riêng, không mượn danh thành viên; bí mật ký lưu trong bảng của lab và kho bí mật cho production chờ chủ dự án (mục 10, dòng «Triển khai production: KMS, TLS, sao lưu, giám sát»); bốn loại hiệu ứng (chi tiêu quảng cáo, đăng bài, thư, hóa đơn), không đổi trạng thái module nào khác. "
+171	    f"Ba nguồn ở lưu trữ phần C. Chưa viết mã, không chạy test (lượt này không đổi mã; sàn vẫn là số đo trên cây `{FLOOR_CODE}`). Ứng dụng vẫn báo lịch `enabled` {EN}, `{ST}` ở đầu lượt, lượt thứ ba liên tiếp, trong khi lượt tới ({GAP} phút sau khi lượt trước nhả khóa). "
+172	    f"Sổ của lượt này do một tác tử chỉ đọc đọc trọn ({WRAPPED} dòng có nội dung), phiên làm việc đối chiếu bằng khác biệt với commit ghi sổ của lượt trước và đọc lại từng dòng mình sửa. | commit sổ, lưu trữ của lượt này | không chạy test trong lượt này (không đổi mã); `$W/logs/{PREFIX}-*` (không kể tệp chứa token) | Lượt {N['next_run']}: lấy khóa bằng mã `{CODE}` và viết mã theo quyết định ở phần B (phép thử cháy trước, migration, bộ nhận, API quản lý) |")
+173	DECISIONS = [
+174	    f"| {DAY} | Sổ ghi hiệu ứng bốn loại (`spend` là chi tiêu quảng cáo, `post` là đăng bài, `mail` là thư, `invoice` là hóa đơn) có khóa duy nhất theo sự kiện; không đổi trạng thái module nào khác | Dòng 5 nêu chi tiêu quảng cáo, đăng bài, thư, hóa đơn; chưa có nhà cung cấp thật nên chưa có gì để đổi trạng thái; sổ ghi chứng minh «không nhân đôi» bằng số dòng và tổng tiền đọc được | Nối ngay vào công việc, chiến dịch hay thuê bao (chưa có nhà cung cấp thật; mỗi nối là một quyết định nghiệp vụ riêng); không có sổ ghi, chỉ ghi sự kiện thô (không có gì để đo «không nhân đôi») | Sổ ghi chỉ chứng minh cơ chế, chưa phải giá trị cho người dùng; các loại sự kiện của nhà cung cấp thật cần mở danh mục loại | Vòng tự động (quyết định kỹ thuật, đảo ngược được) |",
+175	    f"| {DAY} | Bí mật ký của điểm nhận lưu trong bảng của module trong lab, chỉ hiện một lần khi lập; kho bí mật cho production chờ chủ dự án (mục 10, dòng «Triển khai production: KMS, TLS, sao lưu, giám sát») | Xác minh HMAC cần chính bí mật; điều lệ ghi token vault (KMS), chưa có ở sandbox và là chi tiêu do chủ dự án quyết; ở lab, vai cơ sở dữ liệu của ứng dụng đọc được bảng này | Lưu mã băm của bí mật (không xác minh HMAC được); mã hóa bằng một khóa trong ENVFILE (khóa vẫn ở cùng máy, không hơn gì một cột thường, và trộn bí mật vào tệp môi trường) | Ai đọc được cơ sở dữ liệu của lab đọc được bí mật; trước khi nối nhà cung cấp thật phải có kho bí mật | Vòng tự động cho sandbox; chủ dự án cho production |",
+176	    f"| {DAY} | Quyền ghi của bộ nhận ở cơ sở dữ liệu đi qua một cài đặt giao dịch riêng của module (cách đã có: `amc.sandbox_protocol`, `amc.delivery_protocol`), không mượn danh một thành viên | Route nhận sự kiện không có phiên người dùng; chính sách dòng hiện có đòi `authenticated_actor()`; mượn danh một thành viên là giả actor và cho sự kiện từ bên ngoài mang quyền của một người | Thêm một người dùng hệ thống vào membership (một tài khoản có thể đăng nhập, phải được quản lý); bảng không RLS (né mô hình cô lập) | Tên cài đặt, số hiệu và chính sách chốt ở lượt viết migration sau khi đọc chính sách của các bảng dùng cài đặt giao dịch; một chính sách không buộc `tenant_id` bằng cài đặt sẽ cho ghi chéo tenant | Vòng tự động |",
+177	    f"| {DAY} | Idempotency nghiêm ngặt: khóa duy nhất (điểm nhận, mã sự kiện của nhà cung cấp); lần đầu ghi một dòng sự kiện và một dòng sổ ghi; gửi lại với cùng digest trả về kết quả lần đầu; cùng mã mà digest khác bị từ chối; sổ ghi có khóa duy nhất theo sự kiện ở cấp cơ sở dữ liệu | Điều lệ: «repeated webhooks and retries do not duplicate posts, payments or budget mutations»; dòng 5 của ma trận; nhà cung cấp gửi lại sau vài phút nên chỉ chặn theo thời gian là không đủ; lớp ứng dụng có thể dừng giữa chừng nên cơ sở dữ liệu phải tự giữ | Chỉ chặn theo dấu giờ (thử lại hợp lệ bị mất); khử trùng theo digest của thân (hai sự kiện khác nhau cùng nội dung bị gộp); bảng không RLS | Sự kiện hợp lệ nhưng thân sai kiểu bị từ chối và không có hàng đợi thử lại (ngoài phạm vi); độ rộng của cột mã sự kiện phải theo giá trị dài nhất của nhà cung cấp thật khi nối | Vòng tự động |",
+178	    f"| {DAY} | Chữ ký của sự kiện: HMAC-SHA256 trên «dấu giờ.chân JSON thô» bằng bí mật của điểm nhận; so sánh thời gian không đổi; dấu giờ lệch quá năm phút bị từ chối | Điều lệ đòi signature verified và mỗi kết nối khai báo `webhook_signature`; ở sandbox chỉ có provider thử nên một khóa đối xứng do AMC phát là đủ để chứng minh từ chối chữ ký sai, sai điểm nhận và dấu giờ quá hạn; digest tính trên byte thô để chữ ký không phụ thuộc cách đọc thân | Chữ ký bất đối xứng (cần quản lý khóa theo nhà cung cấp thật: chưa có); digest không khóa (ai cũng giả được); chỉ ghi nhận mà không kiểm chữ ký | Một khóa cho mọi tenant sẽ để tenant này giả sự kiện của tenant kia: mỗi điểm nhận một bí mật riêng; cửa sổ năm phút phải khớp độ trễ của nhà cung cấp thật khi nối | Vòng tự động |",
+179	    f"| {DAY} | Bộ nhận webhook trong sandbox đặt tại `POST /api/webhooks/<provider>`; điểm nhận nêu trong một đầu đề, không trong đường dẫn | Điều lệ ghi `POST /v1/webhooks/<provider>` (dòng {LINES[2]}) nhưng 0 route nào của sản phẩm nằm dưới `/v1/`: mọi route đã làm nằm dưới `/api/tenants/<tenant_id>/`; giữ hình dạng của điều lệ (nhà cung cấp trong đường dẫn, không có tenant trong đường dẫn) và prefix mà mã đang dùng; mã điểm nhận trong đường dẫn sẽ nằm trong nhật ký của máy chủ | `/v1/webhooks/<provider>` đúng từng chữ (tạo họ API thứ hai trong khi cả sản phẩm còn ở họ khác); `/api/tenants/<tenant_id>/webhooks/<endpoint_id>` (hé lộ tenant và mã điểm nhận trong đường dẫn và trong nhật ký) | Khi sản phẩm chuyển sang họ `/v1/`, bộ nhận phải chuyển theo; đổi prefix là thay đổi nhỏ nhưng phải ghi ở ma trận và tài liệu của module | Vòng tự động (quyết định kỹ thuật, đảo ngược được) |",
+180	]
+181	for row in DECISIONS:
+182	    assert row.count(" | ") == 5 and "{" not in row, row[:60]
+183	    c.decision(row)
+184	SOURCES = [
+185	    f"| {DAY} | Cách cho phép ghi không qua người dùng | `app/access.py` (`_CONTEXT`, `_WORKER`), `migrations/025_c3_writer_protocol.sql`, `migrations/026_campaign_sandbox_writer.sql` | Mã hiện có trong repo; đọc phần đầu ở lượt này | Sản phẩm đã có cài đặt giao dịch theo từng giao dịch (`amc.sandbox_protocol`, `amc.delivery_protocol`, `amc.product_guide_protocol`) mà chính sách dòng kiểm; bộ nhận dùng cùng một cách | Quyết định về quyền ghi ở phần B; chi tiết ở lượt viết migration |",
+186	    f"| {DAY} | Kiểm kê webhook trong repo | `git grep -i webhook` trên `app`, `migrations`, `tests`, `scripts`, `docs` ở cây `{PREV}` | Đo bằng lệnh trong lượt này (script ghi số vào phiếu) | {INV['webhook_files']['app']}, {INV['webhook_files']['migrations']}, {INV['webhook_files']['tests']}, {INV['webhook_files']['scripts']} tệp mã và phép thử nhắc webhook; {INV['webhook_files']['docs']} tài liệu nhắc; 0 route dưới `/v1/` | Không có gì để tái dùng; AD-56 là một module mới |",
+187	    f"| {DAY} | Tuyến webhook, chữ ký, idempotency, độ tin cậy của quy trình | `docs/PRODUCT_SPEC_V1.md` dòng {LINES[0]}, {LINES[1]}, {LINES[2]}, {LINES[3]}, {LINES[4]}; `docs/SECURITY_AND_GA_BLOCKERS.md` dòng {GA[0]}, {GA[1]}; `docs/AMC-MASTER-INSTRUCTIONS.md` dòng {MI[0]}, {MI[1]} | Văn bản điều lệ và tài liệu cổng trong repo, do chủ dự án giữ; đọc nguyên văn ở lượt này | Tuyến `POST /v1/webhooks/<provider>` phải xác minh chữ ký; mỗi kết nối khai báo `webhook_signature` và `idempotency_strategy`; webhook lặp lại không nhân đôi bài đăng, thanh toán hay thay đổi ngân sách; quản lý secret an toàn | Hạng mục AD-56; sáu quyết định thiết kế ở phần B |",
+188	]
+189	for row in SOURCES:
+190	    assert row.count(" | ") == 5 and "{" not in row, row[:60]
+191	    c.source(row)
+192	one(c.rows, "| Triển khai production: KMS, TLS, sao lưu, giám sát |")  # the owner's row that already holds the production KMS decision
+193	
+194	# --- the ledger: sections 7, 11, 0 --------------------------------------------------------------------------------------------------------
+195	i = c._line(f"| {CODE} |")
+196	row56 = c.rows[i]
+197	assert row56.endswith("| OPEN |"), row56[-60:]
+198	trust_text(row56)
+199	stem = row56[:-len("| OPEN |")].rstrip()
+200	assert "webhook" in stem and "OPEN" not in stem
+201	c.rows[i] = stem + f". Mở bằng phiếu 15 trường ở mục 8 ở lượt {RUN} ({AT} ngày {DAY}), trước khi viết mã; quyết định thiết kế ở lưu trữ phần B | IN_PROGRESS |"
+202	items = [r for r in c.rows if re.match(r"^\| (?:AD|XD)-\d+[a-z]? \| ", r)]
+203	tally = Counter(r.rstrip().split("|")[-2].strip() for r in items)
+204	DONE = tally["DONE"]
+205	assert (len(items), DONE, tally["OPEN"], tally["IN_PROGRESS"], tally["BLOCKED-OWNER"]) == (62, 20, 38, 1, 3), (len(items), tally)
+206	c.items(len(items), DONE)
+207	c.fact(tally=dict(tally))
+208	c.replace("| Hạng mục của vòng tự động |",
+209	          f"| Hạng mục của vòng tự động | {len(items)} hạng mục (AD-00 đến AD-61): DONE {DONE}, OPEN {tally['OPEN']}, IN_PROGRESS {tally['IN_PROGRESS']}, BLOCKED {tally['BLOCKED-OWNER']} ({', '.join(blocked)}; chờ chủ dự án) |")
+210	# The secret store for production is the owner's decision; section 10 already holds the row about production KMS and is kept as a whole, so the new risk row only points at it.
+211	T06 = "| T-06 · Trong bốn module chưa có phép thử cho thân phản hồi lỗi"
+212	assert not c.rows[c._line(T06) + 1].startswith("|"), "the T-06 row must close the risk table"
+213	c.after(T06, [
+214	    f"| Bộ nhận webhook ở sandbox (AD-56, mở ở lượt {AT} ngày {DAY}): bí mật ký của điểm nhận lưu trong bảng của module ở lab; điều lệ (`docs/PRODUCT_SPEC_V1.md`, mục Integration: token vault (KMS)) và Master Instructions dòng {MI[1]} («quản lý secret an toàn») đòi kho bí mật cho chữ ký của nhà cung cấp thật, là chi tiêu và quyết định của chủ dự án | Ai đọc được cơ sở dữ liệu của lab đọc được bí mật ký và giả được sự kiện của nhà cung cấp; trong lab chỉ có provider thử nên chưa có thiệt hại thật | Chủ dự án quyết kho bí mật cho production (mục 10, dòng «Triển khai production: KMS, TLS, sao lưu, giám sát»); vòng tự động quyết phần sandbox | Mở từ lượt {AT} ngày {DAY}; chặn phần nhà cung cấp thật, không chặn phần sandbox |"])
+215	c.counters(*NEW_COUNTERS, review_note)
+216	c.replace("| Lịch |", (
+217	    f"| Lịch | Lời gọi vẫn trùng khít với bản sao (lần kiểm gần nhất {DAY} lúc {APPF['app']['checked']}). Ứng dụng báo `enabled` {EN}, trạng thái `{ST}`: lịch của ứng dụng báo tạm dừng ở đầu ba lượt {RUN - 2}, {RUN - 1} và {RUN} liên tiếp trong khi cả ba lượt vẫn được kích hoạt và tới (lượt này mở lúc {LOCK}, {GAP} phút sau khi lượt {RUN - 1} nhả khóa lúc {PREV_RELEASE}); "
+218	    f"đã báo chủ dự án ở mỗi lượt, vòng tự động không tự tạo lịch mới; mục 10 của sổ đã có dòng «Bật lại lịch tự động trên trang Automations». "
+219	    f"{words(RUN).capitalize()} lượt định kỳ có khóa tính đến lượt này; trong đó {words(N['prev'])} lượt có tiến triển và một lượt có khóa mà không ra kết quả kiểm chứng (lượt 13:13 ngày {DAY}); {words(values[3])} lượt không có khóa; "
+220	    f"review 8 gần nhất ở đầu lượt {sched.group(1)} ngày {sched.group(2)} (lần thứ {N['review_no']}), lần thứ {N['next_review_no']} mở ở đầu lượt {N['next_review_run']} (mỗi lượt thất bại hoặc không có khóa dời thêm một lượt); "
+221	    f"lần rà 32 gần nhất ở đầu lượt {N['r32_at']} ngày {N['r32_day']} (lần thứ hai), lần kế ở đầu lượt {N['next_r32']} |"))
+222	c.replace("| Lượt trước |", (
+223	    f"| Lượt trước | Lượt định kỳ 2026-12-13, {LOCK} đến {AT}: `{CODE}` (IN_PROGRESS), không gọi mô hình. Mở hạng mục bằng phiếu 15 trường ở mục 8 trước khi viết mã: bộ nhận webhook đầu tiên trong sandbox theo điều lệ (tuyến `POST /v1/webhooks/<provider>` có xác minh chữ ký; dòng 5 của ma trận). "
+224	    f"Kiểm kê trên cây `{PREV}`: 0 tệp mã, 0 tệp phép thử nhắc webhook, 0 route dưới `/v1/`. Sáu quyết định thiết kế ở lưu trữ phần B (route `POST /api/webhooks/<provider>`; chữ ký HMAC-SHA256 trên «dấu giờ.chân JSON thô» với cửa sổ năm phút; idempotency bằng khóa duy nhất và sổ ghi hiệu ứng có khóa duy nhất theo sự kiện; quyền ghi qua một cài đặt giao dịch riêng; bí mật ký trong bảng của lab, kho bí mật cho production chờ chủ dự án; bốn loại hiệu ứng). "
+225	    f"Một dòng rủi ro mới ở mục 11 (kho bí mật cho production là việc của chủ dự án ở mục 10). Không viết mã, không chạy test trong lượt này (sàn vẫn là số đo trên cây `{FLOOR_CODE}`). Ứng dụng báo lịch `enabled` {EN}, `{ST}` ở đầu lượt, lượt thứ ba liên tiếp, trong khi lượt vẫn tới |"))
+226	c.replace("| Hạng mục đang làm |", (
+227	    f"| Hạng mục đang làm | `{CODE}` đang làm (IN_PROGRESS) từ lượt {AT} ngày {DAY}: phiếu ở mục 8, lập trước khi viết mã; việc của hạng mục (migration, bộ nhận, API quản lý, phép thử âm của dòng 5, giao diện, tài liệu) chưa bắt đầu. "
+228	    f"Quyết định thiết kế ở lưu trữ phần B. Việc kế: lượt {N['next_run']} lấy khóa bằng mã `{CODE}` và viết mã theo phiếu. `AD-35` chờ chủ dự án (AD-49, cách đọc câu cổng) |"))
+229	VK = "| Việc kế |"
+230	c.swap(VK, "`AD-56` (bộ nhận webhook đầu tiên và phép thử dòng 5) làm cùng module tích hợp có webhook; kế tiếp: mở bằng phiếu 15 trường ở mục 8 trước khi viết mã, thiết kế ghi ở lưu trữ phần B.",
+231	      f"`AD-56` (bộ nhận webhook đầu tiên trong sandbox và phép thử âm của dòng 5) đã mở bằng phiếu ở mục 8 ở lượt {AT} ngày {DAY}, quyết định thiết kế ở lưu trữ phần B; việc kế: lấy khóa bằng mã `AD-56` và viết mã theo phiếu (phép thử cháy trước, rồi migration, bộ nhận, API quản lý).")
+232	c.swap(VK, MODEL_OLD, MODEL_NEW)
+233	c.tail("| Kế tiếp |", f"mở AD-61, đóng AD-19 ở mức L3 trong lab (`{FLOOR_CODE}`)",
+234	       f"mở AD-61, đóng AD-19 ở mức L3 trong lab (`{FLOOR_CODE}`); Lượt {RUN} ({AT}): mở AD-56 bằng phiếu 15 trường ở mục 8 trước khi viết mã, sáu quyết định thiết kế ở lưu trữ phần B, không viết mã")
+235	k = c._line("**Checkpoint cho lượt kế")
+236	CP = c.rows[k]
+237	trust_text(CP)
+238	a0, a1 = CP.index("Việc ưu tiên:"), CP.index("Khâu chốt: tệp của hạng mục")
+239	assert CP.startswith("**Checkpoint cho lượt kế (ghi lúc ") and a0 < a1
+240	MIDDLE = (
+241	    f"Việc ưu tiên: lượt {N['next_run']} lấy khóa bằng mã `{CODE}` và viết mã theo phiếu ở mục 8 và sáu quyết định ở lưu trữ phần B. Thứ tự: "
+242	    "(1) TRƯỚC khi viết mã: mở ghi chú vận hành về bảng mới của vòng tự động (ghi chú phản hồi «bảng mới: SQLite với PostgreSQL»), vì SQLite không bắt được lỗi chỉ hiện trên lab (bề rộng varchar, khóa dòng, chính sách); "
+243	    "(2) phép thử cháy trước: `tests/test_webhooks.py` với chuỗi nghiệm thu của trường 10 và phép thử âm của dòng 5, đỏ vì chưa có route; "
+244	    f"(3) migration `{NAMES[0]}`, hợp đồng `migrations/webhooks_contract.py`, đăng ký ở `migrations/apply.py`, `app/database.py` và cổng khởi động ở `app/main.py`; đọc chính sách của các bảng dùng cài đặt giao dịch (`{NAMES[1]}`, `{NAMES[2]}`, `app/access.py`) rồi chốt tên cài đặt và chính sách; "
+245	    "`auto_runtime_lock.py check` rồi `append --reason`, ghi fingerprint runtime TRƯỚC khi chạy `auto_lab.py migrate` của lab; "
+246	    "(4) `app/webhooks.py` (route nhận sự kiện, API quản lý, audit) và `app/webhooks_models.py`; route có mã định danh trong thân thì ghim ở `tests/test_body_identifier_inventory.py` và chạy phép thử kiểm kê riêng; "
+247	    "(5) chạy tệp phép thử trên SQLite và với `AMC_TEST_PG=1` trên lab; ruff trên bốn thư mục; bộ mặc định (sàn tăng: ghi lý do ở trường 11); (6) commit tệp của hạng mục trước guard. "
+248	    "Không gọn trong một lượt thì dừng ở trạng thái nhất quán, ghi phần dở ở trường 15 và để IN_PROGRESS. "
+249	    f"Sau AD-56: AD-58, AD-57, AD-60, AD-59 (review 8 lần thứ {N['review_no']}; đề xuất G-10 chờ chủ dự án); `AD-61` xếp sau nhóm đó trừ khi chủ dự án đổi. "
+250	    "Điều kiện thời gian giữ nguyên (đọc `date` sau khi lấy khóa, trước mỗi lần ghi và trước mỗi việc nhiều tệp; đồng hồ nhảy hơn ba mươi phút thì chốt sớm). "
+251	    f"Bắt đầu bằng: phiếu {CODE} ở mục 8, sáu quyết định mới nhất ở lưu trữ phần B, ba nguồn ở phần C, phiếu của AD-09 ở phần E (mẫu một module có mã). Việc dang: không có mã dở; cây sạch sau commit ghi sổ. ")
+252	REST = CP[a1:]
+253	OLD_NOTE = f"Lịch: ở đầu lượt {RUN - 2} và {RUN - 1} ứng dụng báo `enabled` {EN}, `{ST}` trong khi cả hai lượt vẫn được kích hoạt và tới; đã ghi ở dòng «Lịch» và báo chủ dự án ở mỗi lượt. Đầu lượt {RUN} nếu vẫn báo như vậy thì ghi lại và báo, không tự tạo lịch mới; nếu không có lượt nào tới thì vòng tự động không tự làm gì thêm."
+254	assert REST.count(OLD_NOTE) == 1 and REST.count(MODEL_OLD) == 1, (REST.count(OLD_NOTE), REST.count(MODEL_OLD))
+255	REST = REST.replace(OLD_NOTE, f"Lịch: ở đầu ba lượt {RUN - 2}, {RUN - 1} và {RUN} liên tiếp ứng dụng báo `enabled` {EN}, `{ST}` trong khi cả ba lượt vẫn được kích hoạt và tới; đã ghi ở dòng «Lịch» và báo chủ dự án ở mỗi lượt. Đầu lượt {N['next_run']} nếu vẫn báo như vậy thì ghi lại và báo, không tự tạo lịch mới; nếu không có lượt nào tới thì vòng tự động không tự làm gì thêm.").replace(MODEL_OLD, MODEL_NEW)
+256	c.rows[k] = f"**Checkpoint cho lượt kế (ghi lúc {AT} ngày {DAY}).** " + MIDDLE + REST
+257	c.lesson("Trước khi lập đề xuất G-n cho một câu hỏi của chủ dự án, đọc đủ bảng mục 10 của sổ: lượt 76 định đề xuất một dòng về kho bí mật (KMS) cho bộ nhận webhook trong khi mục 10 đã có sẵn dòng «Triển khai production: KMS, TLS, sao lưu, giám sát» (chỉ tác tử đọc trọn sổ thấy được điều đó, còn phiên làm việc khi đó mới đọc các dòng mình sửa). Một câu hỏi đã có dòng sẵn thì chỉ cần trỏ vào dòng đó, ở phiếu, ở bảng rủi ro và ở báo cáo cuối lượt. Lượt 76.")
+258	print(c.write())
+259	if not DRY:
+260	    EVIDENCE.mkdir(parents=True, exist_ok=True)
+261	    facts = {"run": RUN, "at": AT, "day": DAY, "item": CODE, "code": None, "prev": PREV, "head_full": HEADFULL, "lock": LOCKFULL, "calls": CALLS, "app": APPF["app"],
+262	             "counters_before": values, "counters_after": NEW_COUNTERS, "review": N, "inventory": INV, "spec_lines": LINES, "mi_lines": [95, 99],
+263	             "items": {"total": len(items), "done": DONE, "tally": dict(tally)}, "gap": GAP, "prev_release": PREV_RELEASE, "floor_code": FLOOR_CODE,
+264	             "sheet_lines": len(SHEET), "decisions": len(DECISIONS), "sources": len(SOURCES), "wrapped_lines": WRAPPED}
+265	    (EVIDENCE / "closing-facts-76.json").write_text(json.dumps(facts, ensure_ascii=False, indent=1, default=str) + "\n", encoding="utf-8")
+266	    print("closing-facts written")
+267	

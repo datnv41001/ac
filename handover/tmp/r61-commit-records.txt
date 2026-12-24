@@ -1,0 +1,8 @@
+Record run 61: close milestone M3 and AD-05 at L3 in the lab (ledger, archive, matrix, roadmap)
+
+- M3 closing report (eight questions) in archive part A, above the M1 report; the M3 sheet and the AD-05 sheet moved to part E.
+- AD-05 marked DONE; AD-55 (full PostgreSQL suite re-run on the tree after M3) and AD-56 (first webhook receiver with the tests of matrix row 5) opened.
+- Criterion (5) measured with Git: 555 test functions at 5e29ead, 613 at HEAD, none removed, no test file deleted or renamed; one recorded exception (4c30f0e, AD-53) is stated as such.
+- Charter counted in the repository: 49 modules, 37 roles, 24 workflows; 18 business groups, 10 journeys, 21 capability criteria, each already covered by an open item.
+- Corrects the commit named for the row 7 test in the AD-05 row of section 7 (11f7bd4; the reverse-direction test is 10794b3).
+- No code change and no model call; the default suite was not re-run (floor on tree 41a79b9: 1097 collected, 694 passed, 403 skipped).

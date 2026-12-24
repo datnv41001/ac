@@ -1,0 +1,63 @@
+tree a8eaa79 uncommitted=1 | mutation 1 (echo: the app answers an unhandled exception with the exception's own text) (sqlite arm, changed in memory only), started 22:14:39 on 2026-12-18
+FFFFFFFFssssssss                                                         [100%]
+================================== FAILURES ===================================
+_ test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[sqlite-service-billing] _
+tests\test_error_response_hygiene.py:255: in test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row
+    assert not any(value in response.text for value in marks.values()), response.text
+E   AssertionError: {"detail":"RuntimeError: synthetic service failure SYNTHETIC-SIGNING-KEY-a4162e6efc7e47868f444e619bfa61f9 SYNTHETIC-NOTE-OF-ANOTHER-TENANT-a4162e6efc7e47868f444e619bfa61f9"}
+E   assert not True
+E    +  where True = any(<generator object test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row.<locals>.<genexpr> at 0x000001B7BD040A00>)
+_ test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[sqlite-service-commercial] _
+tests\test_error_response_hygiene.py:255: in test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row
+    assert not any(value in response.text for value in marks.values()), response.text
+E   AssertionError: {"detail":"RuntimeError: synthetic service failure SYNTHETIC-SIGNING-KEY-be9ec64a613943bdb84abaa53840d5ff SYNTHETIC-NOTE-OF-ANOTHER-TENANT-be9ec64a613943bdb84abaa53840d5ff"}
+E   assert not True
+E    +  where True = any(<generator object test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row.<locals>.<genexpr> at 0x000001B7BD0FC380>)
+_ test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[sqlite-service-influence] _
+tests\test_error_response_hygiene.py:255: in test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row
+    assert not any(value in response.text for value in marks.values()), response.text
+E   AssertionError: {"detail":"RuntimeError: synthetic service failure SYNTHETIC-SIGNING-KEY-680fc9836d184cd4ad7c665d6797b4a0 SYNTHETIC-NOTE-OF-ANOTHER-TENANT-680fc9836d184cd4ad7c665d6797b4a0"}
+E   assert not True
+E    +  where True = any(<generator object test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row.<locals>.<genexpr> at 0x000001B7BD164AD0>)
+_ test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[sqlite-service-support] _
+tests\test_error_response_hygiene.py:255: in test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row
+    assert not any(value in response.text for value in marks.values()), response.text
+E   AssertionError: {"detail":"RuntimeError: synthetic service failure SYNTHETIC-SIGNING-KEY-4db8e6e9e4b945deb74168cbf5481d2b SYNTHETIC-NOTE-OF-ANOTHER-TENANT-4db8e6e9e4b945deb74168cbf5481d2b"}
+E   assert not True
+E    +  where True = any(<generator object test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row.<locals>.<genexpr> at 0x000001B7BD1D2670>)
+_ test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[sqlite-database-billing] _
+tests\test_error_response_hygiene.py:255: in test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row
+    assert not any(value in response.text for value in marks.values()), response.text
+E   AssertionError: {"detail":"StatementError: synthetic database failure postgresql://app:SYNTHETIC-PASSWORD-5c10d529edcd414e81ba855e6802d9d7@db.invalid/amc\n[SQL: INSERT INTO synthetic (note, key) VALUES (%(note)s, %(key)s)]\n[parameters: {'note': 'SYNTHETIC-NOTE-OF-ANOTHER-TENANT-5c10d529edcd414e81ba855e6802d9d7', 'key': 'SYNTHETIC-SIGNING-KEY-5c10d529edcd414e81ba855e6802d9d7'}]"}
+E   assert not True
+E    +  where True = any(<generator object test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row.<locals>.<genexpr> at 0x000001B7BD272740>)
+_ test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[sqlite-database-commercial] _
+tests\test_error_response_hygiene.py:255: in test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row
+    assert not any(value in response.text for value in marks.values()), response.text
+E   AssertionError: {"detail":"StatementError: synthetic database failure postgresql://app:SYNTHETIC-PASSWORD-ac0ffbef360b41debf85acadd531c3e2@db.invalid/amc\n[SQL: INSERT INTO synthetic (note, key) VALUES (%(note)s, %(key)s)]\n[parameters: {'note': 'SYNTHETIC-NOTE-OF-ANOTHER-TENANT-ac0ffbef360b41debf85acadd531c3e2', 'key': 'SYNTHETIC-SIGNING-KEY-ac0ffbef360b41debf85acadd531c3e2'}]"}
+E   assert not True
+E    +  where True = any(<generator object test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row.<locals>.<genexpr> at 0x000001B7BD2CD8A0>)
+_ test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[sqlite-database-influence] _
+tests\test_error_response_hygiene.py:255: in test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row
+    assert not any(value in response.text for value in marks.values()), response.text
+E   AssertionError: {"detail":"StatementError: synthetic database failure postgresql://app:SYNTHETIC-PASSWORD-ba4e38eb9ee448c390886be741da52c0@db.invalid/amc\n[SQL: INSERT INTO synthetic (note, key) VALUES (%(note)s, %(key)s)]\n[parameters: {'note': 'SYNTHETIC-NOTE-OF-ANOTHER-TENANT-ba4e38eb9ee448c390886be741da52c0', 'key': 'SYNTHETIC-SIGNING-KEY-ba4e38eb9ee448c390886be741da52c0'}]"}
+E   assert not True
+E    +  where True = any(<generator object test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row.<locals>.<genexpr> at 0x000001B7BD314520>)
+_ test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[sqlite-database-support] _
+tests\test_error_response_hygiene.py:255: in test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row
+    assert not any(value in response.text for value in marks.values()), response.text
+E   AssertionError: {"detail":"StatementError: synthetic database failure postgresql://app:SYNTHETIC-PASSWORD-3067c40f0aa749b095923a6017a7fbba@db.invalid/amc\n[SQL: INSERT INTO synthetic (note, key) VALUES (%(note)s, %(key)s)]\n[parameters: {'note': 'SYNTHETIC-NOTE-OF-ANOTHER-TENANT-3067c40f0aa749b095923a6017a7fbba', 'key': 'SYNTHETIC-SIGNING-KEY-3067c40f0aa749b095923a6017a7fbba'}]"}
+E   assert not True
+E    +  where True = any(<generator object test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row.<locals>.<genexpr> at 0x000001B7BD387B90>)
+=========================== short test summary info ===========================
+FAILED tests/test_error_response_hygiene.py::test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[sqlite-service-billing]
+FAILED tests/test_error_response_hygiene.py::test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[sqlite-service-commercial]
+FAILED tests/test_error_response_hygiene.py::test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[sqlite-service-influence]
+FAILED tests/test_error_response_hygiene.py::test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[sqlite-service-support]
+FAILED tests/test_error_response_hygiene.py::test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[sqlite-database-billing]
+FAILED tests/test_error_response_hygiene.py::test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[sqlite-database-commercial]
+FAILED tests/test_error_response_hygiene.py::test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[sqlite-database-influence]
+FAILED tests/test_error_response_hygiene.py::test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no_row[sqlite-database-support]
+SKIPPED [8] tests\test_error_response_hygiene.py:220: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+8 failed, 8 skipped in 7.03s
+exit=1

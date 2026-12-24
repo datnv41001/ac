@@ -1,0 +1,227 @@
+{
+ "read_at_commit": "f88b191",
+ "source": "review8-5-facts.json, key row3.extra; statuses updated from the classification of run 46",
+ "group": "field-level sweep of the routes swept earlier",
+ "fields": [
+  {
+   "route": "POST …/campaigns/{campaign_id}/engine/plans",
+   "field": "intake_fields.id",
+   "kind": "selects a record",
+   "status": "open",
+   "lookup": "intake_fields is a Selections object handed to business_intake.issue (app/campaign_planner_pack.py line 111); read from a grep in runs 46 and 47, not tested"
+  },
+  {
+   "route": "POST …/campaigns/{campaign_id}/sandbox/commands",
+   "field": "actor_key",
+   "kind": "selects a record",
+   "status": "open",
+   "lookup": "not read in runs 46 and 47; the route was swept for plan and action only; not tested"
+  },
+  {
+   "route": "POST …/campaigns/{campaign_id}/sandbox/commands",
+   "field": "details.schema_id",
+   "kind": "selects a record",
+   "status": "open",
+   "lookup": "not read in runs 46 and 47; the route was swept for plan and action only; not tested"
+  },
+  {
+   "route": "POST …/campaigns/{campaign_id}/sandbox/commands",
+   "field": "lines.allocation_id",
+   "kind": "selects a record",
+   "status": "open",
+   "lookup": "not read in runs 46 and 47; the route was swept for plan and action only; not tested"
+  },
+  {
+   "route": "POST …/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/clarifications/propose",
+   "field": "claim",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/c3_clarification.py: the corrected claim must be one of the claims of the selection (404). Test: tests/test_clarification_proposal_scope.py (a real claim of another workspace)"
+  },
+  {
+   "route": "POST …/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/clarifications/propose",
+   "field": "claims",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/c3_projection.py materialize → resolved(s, claims, at) of app/business_knowledge.py, read in the scope of the knowledge store (404). Test: tests/test_marketing_selection_scope.py"
+  },
+  {
+   "route": "POST …/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/clarifications/propose",
+   "field": "guidelines",
+   "kind": "read only for a task release",
+   "status": "reason",
+   "lookup": "not read for a Marketing release: build refuses any `guidelines` of a non-task workflow with 409 before looking it up, and the proposal fixture has no issue for a task release; for a task release the field goes through the same select_row line that tests/test_marketing_selection_scope.py exercises on the other two routes"
+  },
+  {
+   "route": "POST …/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/clarifications/propose",
+   "field": "kpi",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/c3_projection.py materialize → select_row: s.get(KnowledgeRevision, id), a Store.get scoped by tenant, client and brand (404 «Knowledge resource not found»). Test: tests/test_marketing_selection_scope.py"
+  },
+  {
+   "route": "POST …/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/clarifications/propose",
+   "field": "market",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/c3_projection.py materialize → select_row: s.get(KnowledgeRevision, id), a Store.get scoped by tenant, client and brand (404 «Knowledge resource not found»). Test: tests/test_marketing_selection_scope.py"
+  },
+  {
+   "route": "POST …/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/clarifications/propose",
+   "field": "target.brief_id",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/knowledge_target.py describe: the brief is looked up by tenant, client, brand, campaign and id (404), the campaign by tenant and brand (404), and the recipient of the brief must hold a role of this tenant (409; the readiness route answers needs_input); then in materialize the objective and the KPI must belong to the campaign of the target (409). Test: tests/test_marketing_selection_scope.py"
+  },
+  {
+   "route": "POST …/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/clarifications/propose",
+   "field": "target.campaign_id",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/knowledge_target.py describe: the brief is looked up by tenant, client, brand, campaign and id (404), the campaign by tenant and brand (404), and the recipient of the brief must hold a role of this tenant (409; the readiness route answers needs_input); then in materialize the objective and the KPI must belong to the campaign of the target (409). Test: tests/test_marketing_selection_scope.py"
+  },
+  {
+   "route": "POST …/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/manifests",
+   "field": "claims",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/c3_projection.py materialize → resolved(s, claims, at) of app/business_knowledge.py, read in the scope of the knowledge store (404). Test: tests/test_marketing_selection_scope.py"
+  },
+  {
+   "route": "POST …/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/manifests",
+   "field": "guidelines",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/c3_projection.py materialize → select_row: s.get(KnowledgeRevision, id), a Store.get scoped by tenant, client and brand (404 «Knowledge resource not found»). Test: tests/test_marketing_selection_scope.py"
+  },
+  {
+   "route": "POST …/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/manifests",
+   "field": "kpi",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/c3_projection.py materialize → select_row: s.get(KnowledgeRevision, id), a Store.get scoped by tenant, client and brand (404 «Knowledge resource not found»). Test: tests/test_marketing_selection_scope.py"
+  },
+  {
+   "route": "POST …/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/manifests",
+   "field": "market",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/c3_projection.py materialize → select_row: s.get(KnowledgeRevision, id), a Store.get scoped by tenant, client and brand (404 «Knowledge resource not found»). Test: tests/test_marketing_selection_scope.py"
+  },
+  {
+   "route": "POST …/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/manifests",
+   "field": "target.brief_id",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/knowledge_target.py describe: the brief is looked up by tenant, client, brand, campaign and id (404), the campaign by tenant and brand (404), and the recipient of the brief must hold a role of this tenant (409; the readiness route answers needs_input); then in materialize the objective and the KPI must belong to the campaign of the target (409). Test: tests/test_marketing_selection_scope.py"
+  },
+  {
+   "route": "POST …/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/manifests",
+   "field": "target.campaign_id",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/knowledge_target.py describe: the brief is looked up by tenant, client, brand, campaign and id (404), the campaign by tenant and brand (404), and the recipient of the brief must hold a role of this tenant (409; the readiness route answers needs_input); then in materialize the objective and the KPI must belong to the campaign of the target (409). Test: tests/test_marketing_selection_scope.py"
+  },
+  {
+   "route": "POST …/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/readiness",
+   "field": "claims",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/c3_projection.py materialize → resolved(s, claims, at) of app/business_knowledge.py, read in the scope of the knowledge store (404). Test: tests/test_marketing_selection_scope.py"
+  },
+  {
+   "route": "POST …/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/readiness",
+   "field": "guidelines",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/c3_projection.py materialize → select_row: s.get(KnowledgeRevision, id), a Store.get scoped by tenant, client and brand (404 «Knowledge resource not found»). Test: tests/test_marketing_selection_scope.py"
+  },
+  {
+   "route": "POST …/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/readiness",
+   "field": "kpi",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/c3_projection.py materialize → select_row: s.get(KnowledgeRevision, id), a Store.get scoped by tenant, client and brand (404 «Knowledge resource not found»). Test: tests/test_marketing_selection_scope.py"
+  },
+  {
+   "route": "POST …/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/readiness",
+   "field": "market",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/c3_projection.py materialize → select_row: s.get(KnowledgeRevision, id), a Store.get scoped by tenant, client and brand (404 «Knowledge resource not found»). Test: tests/test_marketing_selection_scope.py"
+  },
+  {
+   "route": "POST …/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/readiness",
+   "field": "target.brief_id",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/knowledge_target.py describe: the brief is looked up by tenant, client, brand, campaign and id (404), the campaign by tenant and brand (404), and the recipient of the brief must hold a role of this tenant (409; the readiness route answers needs_input); then in materialize the objective and the KPI must belong to the campaign of the target (409). Test: tests/test_marketing_selection_scope.py"
+  },
+  {
+   "route": "POST …/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/readiness",
+   "field": "target.campaign_id",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/knowledge_target.py describe: the brief is looked up by tenant, client, brand, campaign and id (404), the campaign by tenant and brand (404), and the recipient of the brief must hold a role of this tenant (409; the readiness route answers needs_input); then in materialize the objective and the KPI must belong to the campaign of the target (409). Test: tests/test_marketing_selection_scope.py"
+  },
+  {
+   "route": "POST …/clients/{client_id}/brands/{brand_id}/knowledge/authorize",
+   "field": "previous_receipt",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/business_knowledge.py authorize: receipt = s.get(m.KnowledgeCommand, body.previous_receipt), a Store.get scoped by tenant, client and brand (404 «Knowledge resource not found», the answer a receipt that exists nowhere gets as well); the checks that follow refuse with 409. On PostgreSQL the table knowledge_commands also has row-level security enabled and forced (policies knowledge_read, signed_append; catalog pg_class and pg_policies read in run 47), so a lookup without the scope filter still does not see the receipt of another tenant there. Test: tests/test_knowledge_authorize_identifier_scope.py"
+  },
+  {
+   "route": "POST …/clients/{client_id}/brands/{brand_id}/knowledge/authorize",
+   "field": "target.brief_id",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/business_knowledge.py authorize: the pair (campaign, brief) of the snapshot is compared with the pair named in the body before any lookup (409 «Snapshot target differs; a brand foundation receipt cannot authorize campaign work»); without that comparison describe of app/knowledge_target.py looks the campaign and the brief up in this scope (404). Test: tests/test_knowledge_authorize_identifier_scope.py"
+  },
+  {
+   "route": "POST …/clients/{client_id}/brands/{brand_id}/knowledge/authorize",
+   "field": "target.campaign_id",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/business_knowledge.py authorize: the pair (campaign, brief) of the snapshot is compared with the pair named in the body before any lookup (409 «Snapshot target differs; a brand foundation receipt cannot authorize campaign work»); without that comparison describe of app/knowledge_target.py looks the campaign and the brief up in this scope (404). Test: tests/test_knowledge_authorize_identifier_scope.py"
+  },
+  {
+   "route": "POST …/deliverables/{did}/content-evidence/research-instructions",
+   "field": "qualification_revision",
+   "kind": "selects a record",
+   "status": "open",
+   "lookup": "qualification_revision goes through approved_mandate(store, id_, actor, category) in app/c3_evidence_review.py (lines 125, 137, 287, 301): store.get(KnowledgeRevision, id_), a get scoped by tenant, client and brand (404); the mandate checks that follow refuse with 409. Not tested"
+  },
+  {
+   "route": "POST …/deliverables/{did}/content-evidence/resolutions",
+   "field": "qualification_revision",
+   "kind": "selects a record",
+   "status": "open",
+   "lookup": "same lookup as research-instructions: approved_mandate in app/c3_evidence_review.py (a scoped get, 404); not tested"
+  },
+  {
+   "route": "POST …/deliverables/{did}/studio/content-handoff",
+   "field": "qualification_revision",
+   "kind": "selects a record",
+   "status": "open",
+   "lookup": "qualification_revision goes through approved_mandate in app/c3_strategy_handoff.py (lines 356, 394), the same scoped get (404); not tested"
+  }
+ ],
+ "counts": {
+  "fields": 29,
+  "tested": 21,
+  "tested_run_46": 17,
+  "tested_run_47": 3,
+  "tested_existing": 1,
+  "reason": 1,
+  "open": 7,
+  "open_in_swept_routes": 4,
+  "open_in_partial_route": 3,
+  "open_routes": 4
+ },
+ "tests": [
+  "tests/test_marketing_selection_scope.py",
+  "tests/test_clarification_proposal_scope.py",
+  "tests/test_knowledge_authorize_identifier_scope.py"
+ ]
+}

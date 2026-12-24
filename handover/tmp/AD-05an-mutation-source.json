@@ -1,0 +1,1 @@
+{"test": "tests/test_registry.py::test_a_foreign_source_in_a_registry_bound_reply_is_refused", "fixtures": {"test_registry": ["pool"]}, "plugins": [], "target": {"module": "app.workforce_gateway", "name": "validate_output", "old": "s in sources", "new": "True"}}

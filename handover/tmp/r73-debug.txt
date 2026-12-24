@@ -1,0 +1,7 @@
+rows starting with the prefix: 1
+at='15:21' started='14:25' day='13/12/2026'
+row head: '| Lượt trước | Lượt định kỳ 2026-12-13, 14:25 đến 15:21: `AD-19` (IN_PROGRESS), không gọi mô hình. Kết thúc giai đoạn bốn module trong sandbox: bộ có PostgreSQL đầy đủ trên cây `3f627c5` (14:29 đến 15:20): 1123 đạt, 3 lỗi (3 phép thử đã biết của AD-44, do mã của revision lịch sử không khởi động ở cổng lược đồ 27; 0 lỗi mới), 4 b'
+expected part 1 in row: True | 'Lượt định kỳ 2026-12-13, 14:25 đến 15:21: `AD-19` (IN_PROGRESS), không gọi mô hình. Kết thúc giai đoạn bốn module trong sandbox: '
+expected part 2 in row: True | '1123 đạt, 3 lỗi ('
+report block: 24 lines, 12 non-empty, facts report_lines 23
+first 60 chars of each line: **Báo cáo kết thúc giai đoạn bốn module trong sandbox · đóng |  | Phạm vi đo: bốn module SAA-09 (AD-06), AGY-03 (AD-07), SAA-0 |  | **1. Sáu tiêu chí, đối chiếu bằng chứng.** (1) Mỗi module có |  | **2. Bộ đầy đủ có PostgreSQL.** Trên cây `3f627c5`, 14:29 đế |  | **3. Từng module còn thiếu gì và vì sao.** Giai đoạn chỉ đo  |  | **4. Người dùng nào được hưởng lợi?** Chưa có người dùng thậ |  | **5. Họ có thể giao việc gì cho AMC?** Trong lab, với dữ liệ |  | **6. Điều gì chưa được chứng minh?** (a) Chưa có người dùng  |  | **7. Chi phí thực hiện là bao nhiêu?** Phí nhà cung cấp mô h |  | **8. Còn thiếu gì để khách hàng thực sự sử dụng?** (a) AD-19 |  | **Kết luận.** Giai đoạn bốn module trong sandbox đạt sáu tiê |  | **Thách thức dành cho người phản biện ở mức giai đoạn.** (1) | 

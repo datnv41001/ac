@@ -1,0 +1,41 @@
+=== setup (running) ===
+fictitious run-begin token (32 hex, not a token of any run) 5b47f5c1bf2eea74678ad0eab64d879b
+placeholder screens: browser-observations-balance.json (4 stages x 3 widths x 2 themes = 24 readings), 24 balance-*.png
+agent usage: r120-agent-meta.json (synthetic, status completed)
+agent usage: r120-page-agent-meta.json (synthetic, status failed on purpose: the closing must name it with its status and error)
+agent usage: r120-records-agent-meta.json absent on purpose (the closing names the records agent in words)
+lock of this run: item=AD-59 started 2026-12-16T05:57:25 (release of run 119 at 05:05:58: gap 51 minutes)
+logs: journey red+green, lab and default-suite placeholders in the exact shapes; default started only (--suite-running mode); sqlite-1.log, ruff.log, fp checks, sheet-write, write, guard, docshape, dupecheck, dry logs co
+r120-w ready under C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r120-w
+=== part A (rehearsal: the REAL fingerprint check at the head + the red-log copy) ===
+A start 05:59:25
+REHEARSAL: no lock taken, no model measure, no automation check
+RESULT: APPROVED
+journey red log copied: 1 failed lines, 10 lines
+A end 05:59:27
+=== SHEET (real amendment + commit on the clone) ===
+sheet growth in whole-run characters: field 8 +1279, field 11 +281 (cap 500, note budget left 219); field 10 and the rest stand at 0
+r120s: ledger lines 2, archive lines 0, lesson lines 0, problems 0
+written
+sheet commit 673b2a5 (2026-12-16 05:59:27 +0700) written to r120-sheet-commit.txt
+673b2a5 AD-59 run 120 sheet: the page of part two written into fields 8 and 11 before the page (trial input, proration preview, credits ledger, the third journe
+SHEET end 05:59:28
+=== COPY (REAL check APPROVED + real targeted tests on SQLite) ===
+ M app/static/billing-desk.css
+ M app/static/billing-desk.js
+ M app/static/index.html
+ M tests/browser_billing.py
+RESULT: APPROVED
+sqlite targeted exit 0
+SKIPPED [1] tests\test_billing_balance.py:366: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+20 passed, 21 skipped in 18.24s
+pytest exit=0
+COPY end 05:59:51
+=== COMMIT (real ruff + real item commit + the committed-tree check) ===
+    ^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r120-w\tmp\r120_item_message.py", line 36, in <genexpr>
+    ADDS, DELES = (int(x) for x in DIFF.split("\t")) if DIFF else (0, 0)
+                   ^^^^^^
+ValueError: invalid literal for int() with base 10: 'tests/browser_billing.py'
+ITEM MESSAGE FAILED
+PART COMMIT FAILED

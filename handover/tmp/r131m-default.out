@@ -1,0 +1,5 @@
+DEFAULT start 16:33:19
+801 passed, 524 skipped, 43 subtests passed in 672.46s (0:11:12)
+pytest exit=0
+DEFAULT end 16:44:48
+exit=0

@@ -1,0 +1,13 @@
+292 | 1362 | | 2026-12-11, 15:53 đến 18:50 (khi ghi sổ; trong đó 16:35 đến 18:42 phiên đứng y
+293 | 1924 | | 2026-12-11, 14:39 đến 15:48 (khi ghi sổ) | M1 | Chưa chốt được M1. Lập phiếu t
+402 | 442 | | 2026-12-11 | Xác nhận Instructions V2 và chuyển sang thực thi (mười điểm) | Th
+625 | 103 | ### M1 · Chốt milestone M1: báo cáo tám câu hỏi, đối chiếu điều lệ, bộ PostgreSQ
+635 | 266 | | 2. Background | AD-01, AD-02, AD-03 đã xong ở L3. Mục 9 đòi khi đóng milestone
+639 | 485 | | 6. Scope | Đã xong (1) báo cáo tám câu hỏi soạn sẵn, chưa ghi vì M1 chưa chốt;
+646 | 268 | | 13. Documentation requirements | Lưu trữ phần A (báo cáo và dòng lượt), phần B
+656 | 91 | ### M1 · Chốt milestone M1 (lần hai): chạy lại bộ PostgreSQL đầy đủ, AD-44, báo 
+661 | 189 | Ưu tiên bậc 4, đóng milestone theo mục 9. Rủi ro: nới phép thử chạy mã lịch sử m
+666 | 194 | | 2. Background | Lượt 14:39 sửa hồi quy của AD-02 (AD-43) nhưng chưa chạy lại t
+670 | 285 | | 6. Scope | Đã xong: (2) bộ mặc định có nhánh PostgreSQL đầy đủ trên cây cuối: 
+674 | 184 | | 10. Acceptance criteria | M1: đạt theo hai đoạn ở mục 9, báo cáo tám câu ở phầ
+682 | 721 | **Thách thức dành cho người phản biện.** (1) M1 được chốt khi bộ PostgreSQL đầy 

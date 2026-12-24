@@ -1,0 +1,12 @@
+@@ C:/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/main/catalog/agent_roles.json
+billing
+payment
+dunning
+thanh toán
+thuế
+hóa đơn
+hoàn tiền
+nợ
+tín dụng
+gói cước
+trả phí

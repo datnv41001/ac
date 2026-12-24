@@ -1,0 +1,7 @@
+Add the support desk (SAA-09): incidents with an owner, SLA limits and confirmed recovery conditions
+
+- Staff of a tenant or a client contact reports an incident; an administrator names an owner among the staff; the owner acknowledges it, states recovery conditions and resolves it only after the reporter confirmed every condition.
+- Independent module line migrations/support_desk/001_incidents.sql: three tables with row policies for tenant and client scope, a transition trigger and an append-only history; SQLite gets the same guards as triggers.
+- The API start refuses a missing or partial support desk line; the core schema number stays 27.
+- tests/test_support_desk.py: the acceptance chain, tenant and client isolation through the API and through raw SQL, and the SLA state with a clock the test sets.
+- Runtime fingerprint recorded for this change; no released adapter or manifest changed.

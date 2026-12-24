@@ -1,0 +1,94 @@
+NOTE: /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r127-records-clone exists from an earlier attempt; this attempt clones into /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r127-records-clone-2
+=== setup (attempt 2, clone /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r127-records-clone-2) ===
+input copy r127-journey-red.log: sha256[:16] 06cd5d0d27143d4f
+input copy agent-127-read.txt: sha256[:16] 182b0f267640e9d6
+input copy r127m-usage-agents.json: sha256[:16] 2224409cf40c7068
+input copy r127-texts.json: WORKSPACE COPY ONLY, field11_note shortened by 63 chars (filled 246 -> 183; the real file keeps 246 and breaches the field-11 cap of the run)
+input copy r127-page/texts.json: sha256[:16] e6ecf8da76a7a1de
+automation log: COPIED from the REAL logs/AD-59l-automation.log of run 126
+runtime check placeholders copied from run 126 (same fingerprint; part A and the item-commit step overwrite them with the REAL checks of the clone)
+fictitious run-begin token (32 hex, not a token of any run) 68c86195296d7001da007a76d2564546
+lock of this run: item=AD-59 started 2026-12-18T02:20:46 (release of run 126 at 01:04:49: gap 75 minutes)
+model logs: placeholders `before: 0` / `after: 0`; no lab/sqlite/migrate placeholder: this run runs no lab suite and no migrate
+journey-1 placeholder log written (REHEARSAL, «5 passed in 0.01s»); r127rec_rehrun.sh re-stamps its tree line after the item commit
+screens-127 placeholders: 12 note-*.png (empty) + browser-observations-refund-note.json (placeholder)
+default-suite log: COPIED from the main session's rehearsal log tmp/r127m-w0/logs/AD-59m-reh-default-1.log (finished; .done written)
+r127-agent-w ready under C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r127-agent-w (item files: CURRENT from tmp/r127-clone via the main session's r127_copy.sh)
+item files taken from: /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r127-clone (CURRENT, commit 38ab5ce)
+=== part A (rehearsal: the REAL fingerprint check at the head of the clone, the red log copied byte for byte) ===
+A start 02:30:47
+REHEARSAL: no lock taken (run-begin is the main session's step), no model measure, no automation check
+RESULT: APPROVED
+red journey log copied byte for byte (2309 bytes)
+A end 02:30:51
+=== SHEET (fields 8 and 11 before the page) ===
+sheet growth in whole-run characters: field 8 +1283, field 11 +271 (cap 500, note budget left 229); fields 10 and the rest stand at 0
+r127s: ledger lines 2, archive lines 0, lesson lines 0, problems 0
+written
+sheet commit 8b12fbe (2026-12-18 02:30:52 +0700) written to r127-sheet-commit.txt
+8b12fbe AD-59 run 127 sheet: the note of a refund decision on the page written into fields 8 and 11 before the page (the fifth journey red on the old page first)
+SHEET end 02:30:52
+=== DOC (the main session's item-commit tool in REHEARSAL mode: five files, two document checks, two runtime checks, ruff, item commit) ===
+ docs/IMPLEMENTATION_STATUS.md |   2 +-
+ docs/PR9-TRACEABILITY.md      |   2 +-
+ tests/browser_billing.py      | 236 ++++++++++++++++++++++++++++++++++++++++++
+ 5 files changed, 251 insertions(+), 10 deletions(-)
+681dd9d 2026-12-18 02:31:00 +0700 AD-59 page of the decision note: the refund lists of #/billing carry the note of a decision — the fifth journey re
+8b12fbe 2026-12-18 02:30:52 +0700 AD-59 run 127 sheet: the note of a refund decision on the page written into fields 8 and 11 before the page (the fif
+38ab5ce 2026-12-18 01:04:41 +0700 AD-59 run 126 records: the operations handbook docs/BILLING-OPERATIONS.md and the SAA-05 lines of the two status doc
+document check (committed tree) exit 0
+the two document checks are identical from line 2 on
+RESULT: APPROVED
+item commit 681dd9d recorded in /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r127-agent-w/tmp/r127-item-commit.txt
+DOC end 02:31:04
+item commit 681dd9d
+=== re-stamp the placeholder journey and default logs with the rehearsal item commit (marked REHEARSAL) ===
+re-stamped: journey-1 and default-1 first lines now carry tree 681dd9d
+tool in workspace identical: run_close.py
+tool in workspace identical: run_docs_lib.py
+tool in workspace identical: r127.py
+tool in workspace identical: r127_messages.py
+tool in workspace identical: r127_spotcheck.py
+tool in workspace identical: r127_evidence.py
+tool in workspace identical: r127_title.py
+tool in workspace identical: r127_previewdiff.py
+tool in workspace identical: r127_sheet.py
+=== dry run of r127.py — part C without WRITE=1 stops here for the preview reading ===
+C start 02:31:05 | lock started 2026-12-18T02:20:46
+REHEARSAL: the model after-measure is NOT taken (its tool lists Docker containers; off limits in the records rehearsal); the placeholder of the setup stands
+dry run exit 0 (log /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r127-agent-w/logs/AD-59m-dry-1.out)
+r127: ledger lines 18, archive lines 1, lesson lines 0, problems 0
+dry run complete
+STOP HERE: the main session reads /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r127-agent-w/tmp/r127_preview.txt span by span, then re-runs with WRITE=1
+C end 02:31:06
+preview lines: 31
+=== preview diff against the records of run 126 (read by the main session in the real run) ===
+174 lines (176 wrapped), 45615 chars -> r127-previewdiff.txt
+=== part C (WRITE=1: the wait on the .done of the setup, dupecheck, real write, shape check, guard, messages, records commit) ===
+written
+record documents with 0 unterminated rows: 3
+guard counters from the closing: GUARD 127 125 2 45 4 28 62 25
+protected ledger sections identical to HEAD: 6
+sections changed: ['## 0. Trạng thái hiện tại', '## 7. Hạng mục', '## 8. Phiếu hạng mục đang làm', '## 12. Bảng điều khiển và chi phí']
+archive numstat: 0 removed, 1 added
+token and secret scan of the diff: clean
+counters [127, 125, 2, 45, 4, 28] | items 62 | DONE 25
+records subject: 737 chars | body 2211 chars | head 681dd9d | message at C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r127-agent-w\tmp\r127-commit-msg-records.txt
+records commit touches: docs/AMC-AUTO-DEV-ARCHIVE.md docs/AMC-AUTO-DEV-LEDGER.md 
+1c81167 2026-12-18 02:31:31 +0700 AD-59 run 127 records: the page shows the note of a refund decision at 681dd9d (app/static/billi
+681dd9d 2026-12-18 02:31:00 +0700 AD-59 page of the decision note: the refund lists of #/billing carry the note of a decision — 
+8b12fbe 2026-12-18 02:30:52 +0700 AD-59 run 127 sheet: the note of a refund decision on the page written into fields 8 and 11 befo
+38ab5ce 2026-12-18 01:04:41 +0700 AD-59 run 126 records: the operations handbook docs/BILLING-OPERATIONS.md and the SAA-05 lines o
+REHEARSAL END (no backup, no release)
+C end 02:31:31
+=== release simulated (backup/HEAD updated, fictitious lock removed, fictitious release log) ===
+=== spot check (REAL item files, CURRENT clone) ===
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r127-agent-w\tmp\r127_spotcheck.py", line 58, in <module>
+    F10_LINE = row(LED_LINES, "| 10. Acceptance criteria |")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r127-agent-w\tmp\r127_spotcheck.py", line 38, in row
+    assert len(found) == 1, (prefix, len(found))
+           ^^^^^^^^^^^^^^^
+AssertionError: ('| 10. Acceptance criteria |', 2)
+SPOTCHECK RED

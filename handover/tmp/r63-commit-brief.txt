@@ -1,0 +1,5 @@
+Open AD-06 with its sheet and write the stage criteria for the four sandbox modules
+
+- Section 8 gets the 15-field sheet of AD-06 (SAA-09 Support/Admin in the sandbox); AD-06 is IN_PROGRESS.
+- Section 9 gets the criteria of the four-module stage, written before the first module starts as section 9 asks.
+- AD-57 records the parts of SAA-09 that the charter's acceptance signal does not cover: help center, feature flag, model configuration, connector and internal pricing.

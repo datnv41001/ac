@@ -1,0 +1,32 @@
+RUN 131 (label AD-61b, item AD-61) — LOCK-PHASE RUN BOOK OF THE MAIN SESSION (written 13:17 on 18/12/2026; times under the lock from `date`)
+Precondition: every tool of the lock phase read in full after the records agent's LAST change; tmp/r131m-tools-read.txt written by
+`R131_TOOLS="<list>" bash tmp/r131m_marker.sh`; sandbox test with the REAL tools green (R131_REAL=1 bash tmp/r131m_locktest.sh 2);
+the texts file tmp/r131-texts.json final (162 placeholders resolve against the CURRENT facts JSONs: check again with
+`r131m_texts_make.py <tmp> placeholders <review json> <ra32 json>` — under the lock against evidence/AD-61/review16-facts.json
+and ra32-4-facts.json, BEFORE the dry run); default-suite rehearsal on tmp/r131m-own-clone green (1325 = 801 passed + 524 skipped,
+43 subtests, 12 min 21 s); no lock; main at 88b5a33 clean.
+The staged phase (each step its own Bash call; never end a turn while the lock is held):
+ 1. bash tmp/r131m_lock.sh                      pre-lock checks -> run-begin --item AD-60?? NO: --item AD-61 (inside the script) -> masked lock copy.
+                                                Exit 1 before run-begin = nothing held; exit 1 after «lock taken» = THE LOCK IS HELD -> release.
+ 2. `date`; bash tmp/r131_a.sh                   model before, automation check, runtime check APPROVED (8102935b98cf no. 223),
+                                                review facts + ra32 facts + verify -> evidence/AD-61/.
+ 3. bash tmp/r131_item.sh                       copy the three files from tmp/r131-clone (working tree), sha256 vs tmp/r131-doc-ready.txt,
+                                                ruff, SQLite targeted (expect 15 passed, 16 skipped — read the log), ITEM COMMIT, tree == fe8e5f6^{tree},
+                                                runtime check again.   From here an emergency release needs AFTER_ITEM_COMMIT=1.
+ 4. bash tmp/r131_lab.sh                        lab arm of the three files (expect 31 passed).
+ 5. bash tmp/r131_mutate.sh                     the driver with --label=lock (expect «RESULT: 6 of 6 mutations killed; controls that stayed green: 3 of 3»).
+ 6. bash tmp/r131_default.sh in the BACKGROUND; then foreground waits: bash tmp/r131m_wait.sh <n> <done file> <log>
+                                                (about 12,5 minutes; expect 1325 collected = 801 passed + 524 skipped, 43 subtests, 0 failed).
+ 7. WRITE= bash tmp/r131_c.sh                   the TRUE dry run -> logs/AD-61b-dry-N.out with «problems 0»; then READ the real preview
+                                                (tmp/r131m_readpreview.py): every changed passage; compare with the expectations.
+ 8. WRITE=1 bash tmp/r131_c.sh                  matrix rows, ledger/archive write, dupe check, doc shape, guard (131 129 2 45 0 0 62 26),
+                                                records commit, backup == HEAD, run_release.py -> lock released.
+ 9. Post-release: bash tmp/r131m_scan.sh in the background (about 1 h) -> usage evidence -> r131m_post.py <repo> <W> after-scan
+                                                -> r131m_evidence_agents.py <W> -> memory patch (rehearse on a copy) -> state close -> token rescan -> report.
+On ANY stop between 1 and 8: read what stopped (the log of the step), then
+  AFTER_ITEM_COMMIT=1 bash tmp/r131m_release.sh "<what stopped, one line>"      (without AFTER_ITEM_COMMIT=1 before step 3's commit)
+Never: reset/stash/checkout the real repo; never print a run-begin file; never run-end with a token that is not this run's.
+ADDENDUM (13:21): if step 3 (r131_item.sh) stops AFTER the copy and BEFORE its commit (ruff or the SQLite targeted run red), the three
+test files stand uncommitted in the real repo: the tree is DIRTY, so before the emergency release restore them with
+`git -C "$W/main" checkout -- tests/test_commercial.py tests/test_influence.py tests/test_support_desk.py` (the rollback the sheet's
+field 15 names), check `git status --porcelain` is empty, then `bash tmp/r131m_release.sh "<what stopped>"` (no AFTER_ITEM_COMMIT).

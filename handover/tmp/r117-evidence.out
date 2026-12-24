@@ -1,0 +1,2 @@
+evidence of run 117: 35 files incl. summary-lines-117.txt; tools hashed: 38; evidence files hashed: 131; dry logs: 3 (3 ran through, 0 stopped); hold 743 s
+skipped: ['skip compare-rehearsal-real-117.txt (r117-cmp.txt absent)']

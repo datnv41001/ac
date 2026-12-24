@@ -1,0 +1,4 @@
+bef2a0395bb77244ca8f4671e0eeba8abf2e58216abc31417a202f0565e5bed3  evidence/AD-59/agent-125-read.txt  <-  $W/tmp/agent-125-read.txt  (34855 bytes)
+52c5d56a60a9d64e1be1198e2452c51d985eea09d06174ef118ecad207c787fd  evidence/AD-59/agent-125-records.txt  <-  $W/tmp/agent-125-records-report-verbatim.txt  (16610 bytes)
+b21e0cba6e83db9a54b4cbd7509e1b65fb3759303e63149faec445a18b81d657  evidence/AD-59/agents-usage-125.txt  <-  written by $W/tmp/r125m_usage_evidence.py (sha256 bd8a092f92593465feb85cd53c5c280e69f0e1ccfef567143ee72b749d23afc8); numbers summed from the application's records, cross-checked by assertions
+agent reports of run 125 in the evidence: 2 files + 1 usage file(s) + agent-125-reports-sha256.txt

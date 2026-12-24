@@ -1,0 +1,23 @@
+FAILED: head subject | 
+FAILED: HEAD~1 is the item commit, HEAD~2 the records of run 104 | ('fbe74e9', 'e7c2ee0')
+FAILED: records commit touches the three record files only | docs/AMC-AUTO-DEV-LEDGER.md
+
+FAILED: backup HEAD.txt equals HEAD | 
+FAILED: counters equal the previous ones plus 1, 1, 0, 0, 1, 1 | ([105, 103, 2, 27, 6, 6], [105, 103, 2, 27, 6, 6])
+FAILED: floor row: the earlier head is kept whole behind the «Trước đó» link | | Sàn test | Mặc định (SQLite): chạy lại ở lượt 04:52 ngày 15/12/2026 trên cây sạch `e7c2ee0` (giao diện phần bốn của AD-60: `app/static/influence-desk.js`, `app/static/influence-desk.css` và tệp hành trình `tests/browser_influence_execution.py` mà bộ mặc định không thu thập (AD-38); lượt này không đổi tệp mã Python dưới `app/` ngoài `app/static` hay `migrations/`): 1234 phép thử thu thập, 759 đạt, 475 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (633,17 s); sàn không đổi số. Trước đó, lượt 03:31 ngày 15/12/2026 trên cây
+FAILED: doubled phrase: gone from HEAD, twice in the ledger of run 104 | (1, 0)
+FAILED: doubled phrase came with the records of run 104 | 
+FAILED: «Hạng mục đang làm»: part four named, only part five and the module doc left, next run 106 | 
+FAILED: «Kế tiếp»: one entry added at the end, the rest unchanged | ; Lượt 105 (04:54): giao diện phần bốn (việc của sự kiện) của AD-60 (`e7c2ee0`): hành trình đỏ trên trang cũ rồi bốn hàn
+FAILED: sheet: fifteen fields, only 6, 10, 11, 14 and 15 grow, each by a suffix | {'1': 0, '2': 0, '3': 0, '4': 0, '5': 0, '6': 0, '7': 0, '8': 0, '9': 0, '10': 0, '11': 0, '12': 0, '13': 0, '14': 0, '15': 0}
+FAILED: sheet: growth under the caps of review 12 and equal to the closing facts | ({'1': 0, '2': 0, '3': 0, '4': 0, '5': 0, '6': 0, '7': 0, '8': 0, '9': 0, '10': 0, '11': 0, '12': 0, '13': 0, '14': 0, '15': 0}, {'1': 0, '2': 0, '3': 0, '4': 0, '5': 0, '6': 237, '7': 0, '8': 0, '9': 0, '10': 531, '11': 369, '12': 0, '13': 0, '14': 376, '15': 733})
+FAILED: archive: three lines added, none removed, the order of the others kept | 0
+FAILED: archive: one journal row of six cells and two measure rows | []
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r105_spotcheck.py", line 159, in <module>
+    ji = next(i for i, r in enumerate(head_arc) if r == journal[0])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r105_spotcheck.py", line 159, in <genexpr>
+    ji = next(i for i, r in enumerate(head_arc) if r == journal[0])
+                                                        ~~~~~~~^^^
+IndexError: list index out of range

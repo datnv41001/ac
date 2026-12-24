@@ -1,0 +1,1 @@
+AD-60 measurement run 113 on tree ec7f755 (full PostgreSQL suite 1229 passed, 3 failed with 0 new, 6 skipped; 37 browser journey files on the lab branch 49 passed, 4 skipped, 3 failed; no code, no document, no model call); AD-60 stays IN_PROGRESS, the closing at L3 in lab is the next run

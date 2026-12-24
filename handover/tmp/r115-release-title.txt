@@ -1,0 +1,1 @@
+Run 115: review 8 no. 14 (runs 107..114 held the lock 299 minutes; numbers by script, verified by a second script), AD-59 opened by its 15-field sheet before code (8 decisions, 3 sources), one sentence of section 9 repaired; no code, no test, no model call; 25 of 62 items DONE, 1 in progress; next run 116: code of part one of AD-59

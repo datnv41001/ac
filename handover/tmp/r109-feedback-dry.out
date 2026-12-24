@@ -1,0 +1,6 @@
+dry: feedback/amc-new-table-sqlite-vs-postgres.md: 23330 -> 24094 bytes
+dry: feedback/amc-closing-library-gotchas.md: 61752 -> 63066 bytes
+dry: feedback/amc-read-the-preview-not-only-the-lint.md: 18461 -> 19468 bytes
+dry: feedback/amc-ledger-full-read-in-heavy-context.md: 6878 -> 7652 bytes
+dry: derive-counters-and-silent-checks.md: 5473 -> 5985 bytes
+MEMORY.md left unchanged at 25334 bytes (limit 24.4 KB): over the limit before this run

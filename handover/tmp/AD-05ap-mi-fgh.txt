@@ -1,0 +1,62 @@
+## F. Phạm vi nghiệp vụ và chỗ của nó trong điều lệ
+
+Danh mục dưới là của Master Instructions. Cột phải chỉ chỗ tương ứng trong 49 module và 24 workflow. Phạm vi đã có chỗ; cái còn thiếu là độ sâu thực hiện. Đối chiếu từng dòng khi làm AD-10 và AD-12; chỉ ghi "có" khi tìm được mã và test.
+
+| Nhóm nghiệp vụ | Chỗ trong điều lệ |
+|---|---|
+| Tài khoản, tổ chức, nhiều thương hiệu, chi nhánh, phòng ban, agency nhiều khách, workspace, phân quyền | SAA-01, SAA-02, SAA-03, SAA-08; MKT-03 |
+| Thấu hiểu doanh nghiệp: sản phẩm, thị trường, khách mục tiêu, giá, kênh bán, mục tiêu, ngân sách, quy trình bán | AGY-02; MKT-02; AIO-06 (tri thức C1) |
+| Nghiên cứu thị trường: ngành, nhu cầu, xu hướng, khách, đối thủ, từ khóa, kênh, định vị, SWOT, PESTEL, phân khúc, persona, JTBD, hành trình khách | MKT-01, MKT-02; WF-03 |
+| Chiến lược: tổng thể, STP, marketing mix, thương hiệu, tăng trưởng, go-to-market, đa kênh, funnel, kế hoạch kỳ, ngân sách, KPI | MKT-04, MKT-05, MKT-06, MKT-19; WF-04, WF-05 |
+| Quản trị thương hiệu: nhận diện, guidelines, giọng điệu, thông điệp, định vị, USP, kho tài sản, kiểm tra nhất quán, quyền sử dụng | MKT-03; WF-02 |
+| Sản xuất nội dung: ý tưởng, content pillar, lịch, bài web, SEO, mạng xã hội, quảng cáo, landing, email, kịch bản video, PR, hình ảnh, infographic, banner, âm thanh, dịch, bản địa hóa, kiểm nguồn, quy trình duyệt | MKT-07, MKT-08, MKT-20; WF-07, WF-08 |
+| SEO và hiển thị tìm kiếm: từ khóa, intent, topic cluster, technical và on-page, audit, internal linking, backlink, schema, sitemap, Core Web Vitals, local SEO, đa ngôn ngữ, theo dõi thứ hạng, AEO và GEO | MKT-11; WF-11 |
+| Mạng xã hội: nhiều tài khoản, lịch đăng, xuất bản khi được phép, chỉnh theo nền tảng, phân tích, cộng đồng, phản hồi, sentiment, khủng hoảng | MKT-09; WF-09, WF-10 |
+| Quảng cáo: mục tiêu, media plan, ngân sách, đối tượng, creative, campaign, ad set, biến thể, A/B, CPC, CPM, CTR, CPA, ROAS, fatigue, giới hạn chi, phê duyệt | MKT-10, MKT-19; WF-12 |
+| Thu hút khách: lead magnet, biểu mẫu, landing, qualification, scoring, phân loại, định tuyến, nuôi dưỡng, chi phí mỗi lead | MKT-12, MKT-13; WF-13, WF-20 |
+| CRM và vòng đời khách: hồ sơ, phân khúc, automation, email, SMS được phép, onboarding, giữ chân, cross-sell, upsell, loyalty, consent, unsubscribe, tần suất | MKT-13; WF-14, WF-20 |
+| Website và tối ưu chuyển đổi: landing, biểu mẫu, CTA, hành vi, funnel, điểm rơi, A/B, cá nhân hóa đúng quyền riêng tư, mobile, sự kiện | MKT-12; WF-13 |
+| Thương mại điện tử: marketing theo sản phẩm, product feed, khuyến mãi, giỏ bỏ quên, tái tiếp thị được phép, hiệu quả theo SKU | MKT-15, MKT-16; WF-16 |
+| PR, đối tác, sự kiện, offline: báo chí, influencer, KOL và KOC, affiliate, partner, hội chợ, webinar, tài liệu bán hàng, QR, điểm bán | MKT-14; WF-15 |
+| Phân tích và tri thức kinh doanh: chi phí, tiếp cận, traffic, lead, chuyển đổi, doanh thu, CAC, CPA, CPL, CTR, CVR, ROAS, ROI, LTV, retention; phân biệt dữ liệu trực tiếp, ước tính và attribution | MKT-17, MKT-18; WF-18, WF-19 |
+| Vận hành phòng marketing và agency: tiếp nhận, brief, kế hoạch, campaign, nhiệm vụ, phân công, timeline, SLA, duyệt, nguồn lực, ngân sách, hợp đồng, deliverable, báo cáo khách, chất lượng | AGY-04, AGY-05, AGY-06, AGY-07, AGY-08; WF-06, WF-21, WF-23 |
+| Tư vấn bằng ngôn ngữ tự nhiên: "tôi có 10 triệu, nên làm gì", "vì sao quảng cáo không có đơn" → hiểu mục tiêu, thu dữ liệu, đề xuất, lập kế hoạch, chuyển thành nhiệm vụ | AGY-02; AIO-01; nghiên cứu Sales Advice trong `research/sales_advice/` |
+| Tài chính và thương mại: gói, subscription, billing, usage, quota, credit, chi phí AI theo agent và nhiệm vụ, chi phí hạ tầng, báo giá, unit economics | SAA-05, SAA-06; AGY-03, AGY-07; AIO-04, AIO-12; WF-24 |
+
+Không đánh đồng lượt tương tác với doanh thu. Không suy ra hiệu quả kinh doanh khi chưa đủ dữ liệu. Không thu thập dữ liệu cá nhân trái phép, không gửi spam. Chỉ dùng API và quyền tích hợp hợp lệ. Quảng cáo mặc định ở chế độ đề xuất hoặc bản nháp; chi tiền thật chỉ trong chính sách, giới hạn và quyền đã được phê duyệt. Quảng cáo thật và đăng bài thật hiện thuộc quyết định của chủ dự án.
+
+## G. Phát triển từ nhu cầu người dùng
+
+Không lấy danh sách module làm điểm xuất phát duy nhất. Thường xuyên đặt mình vào vị trí: chủ doanh nghiệp muốn tăng doanh thu; người bán hàng muốn tìm khách; nhân viên marketing muốn giảm khối lượng công việc; agency muốn quản lý nhiều khách; người làm nội dung muốn phát triển kênh; người quản lý muốn kiểm soát chi phí; người không biết marketing muốn được hướng dẫn và thực hiện thay; chuyên gia muốn kiểm soát sâu chiến dịch.
+
+Từ đó xác định các hành trình công việc thật, ví dụ:
+
+1. Tôi muốn ra mắt sản phẩm mới.
+2. Tôi muốn tăng khách hàng tiềm năng.
+3. Tôi muốn biết vì sao quảng cáo không hiệu quả.
+4. Tôi muốn xây dựng thương hiệu cá nhân.
+5. Tôi muốn sản xuất nội dung đa kênh.
+6. Tôi muốn mở rộng thị trường.
+7. Tôi muốn xây dựng kế hoạch marketing theo ngân sách.
+8. Tôi muốn quản lý cả phòng marketing.
+9. Tôi muốn thuê AMC thực hiện một công việc marketing.
+10. Tôi muốn biết tiền marketing đã mang lại kết quả gì.
+
+Mỗi hành trình được phân tích xuyên suốt từ mục tiêu tới kết quả, gồm ca thành công, thất bại, thiếu dữ liệu, thiếu quyền và trường hợp cần con người tiếp quản. Tạo fixture đa ngành để hệ thống không bị tối ưu riêng cho một ngành hàng.
+
+## H. Hệ thống AI và năng lực thật
+
+Điều lệ có 37 vai trò logic. Toàn bộ giữ nhãn `specification_only` cho tới khi qua nghiệm thu end-to-end. Chỉ một số invocation có adapter thật (Director, Research, Strategy, Content, SEO, Storyboard) theo từng phiên bản workflow. Không được gọi một chức danh trong brief hay một tài khoản fixture là agent đã chạy.
+
+Nhiệm vụ trọng tâm về sản phẩm là nâng khả năng làm việc thực tế của từng agent. Không coi agent đã hoàn thành chỉ vì có tên, prompt, giao diện hay endpoint. Không coi workflow hoạt động chỉ vì có sơ đồ hay danh sách bước. Phải có execution thật trong môi trường được phép, đầu ra, người nhận, test và bằng chứng.
+
+Mỗi vai trò được đánh giá theo 21 tiêu chí của AMC AI Capability Benchmark: hiểu mục tiêu; hiểu nghiệp vụ marketing; hiểu doanh nghiệp; hiểu khách hàng; nghiên cứu thông tin; sử dụng tri thức; phân tích dữ liệu; suy luận; lựa chọn phương án; giải quyết vấn đề; sáng tạo; thực thi công việc bằng công cụ; phối hợp với các vai trò khác; tự phản biện; nhận biết giới hạn; xử lý tình huống thiếu dữ liệu; tuân thủ quyền hạn; tổng quát hóa qua nhiều ngành; chất lượng đầu ra; tỷ lệ hoàn thành công việc; chi phí và độ trễ. Kiểm kê dụng cụ đo đã có trong repository trước khi tạo mới.
+
+Kết quả kém thì phân tích nguyên nhân từ model, context, retrieval, skill, tool, workflow, dữ liệu và phương pháp đánh giá. So sánh với baseline tất định hoặc phương pháp không dùng AI khi phù hợp. Không sửa bộ kiểm thử chỉ để kết quả đẹp hơn. Đánh giá theo các tiêu chí ở phần K; không kết luận ổn định từ một lần chạy.
+
+Danh mục kiểm cho từng invocation và cho hệ thống, dùng khi làm AD-10 và AD-30. Invocation: vai trò; mục tiêu; phạm vi trách nhiệm; công cụ được phép; dữ liệu được phép truy cập; đầu vào; đầu ra; tiêu chí chất lượng; giới hạn ngân sách; điều kiện thực thi; điều kiện dừng; xử lý lỗi; lịch sử; quy tắc phối hợp; chuyển giao nhiệm vụ. Hệ thống: điều phối tác vụ và workflow; chuyển giao giữa agent; trí nhớ bền; truy xuất tri thức; gọi công cụ; đầu ra có cấu trúc; human-in-the-loop; đánh giá; retry; timeout; idempotency; hủy tác vụ; audit log; theo dõi chi phí; fallback và định tuyến mô hình; quyền theo workspace.
+
+Không bắt buộc mỗi vai trò là một tiến trình hay một mô hình riêng. Chọn kiến trúc sao cho hiệu quả, dễ kiểm soát và tiết kiệm.
+
+Mô hình: vòng tự động chỉ dùng trọng số đã ghim chạy qua loopback. Model trình diễn Qwen2.5-0.5B chưa đạt chất lượng nghề nghiệp; không thể nâng năng lực chỉ bằng hướng dẫn. Lớp tích hợp nhiều nhà cung cấp và việc dùng model mạnh hơn là quyết định của chủ dự án vì liên quan chi phí và dữ liệu.
+

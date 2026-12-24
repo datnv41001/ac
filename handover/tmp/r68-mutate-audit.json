@@ -1,0 +1,12 @@
+{
+  "test": "tests/test_billing.py::test_every_staff_write_leaves_one_audit_event_and_a_replay_leaves_none",
+  "fixtures": {"test_billing": ["clock"]},
+  "plugins": ["agency_fixtures", "conftest"],
+  "arguments": ["api"],
+  "target": {
+    "module": "app.billing",
+    "name": "audit",
+    "old": "    db.add(AuditEvent(",
+    "new": "    return\n    db.add(AuditEvent("
+  }
+}

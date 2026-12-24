@@ -1,0 +1,16 @@
+Record the fifty-fourth run: the last six operations of matrix row 3 are reconciled with the tests the repository already has
+
+Three Studio production operations (create a package, approve it, record a visit) name no record of
+another scope in the request body and close with that reason; connecting a storyboard document to a
+landing package already has a negative test (tests/test_storyboard_distribution.py::test_connected_distribution:
+another customer, another tenant and another case in the body are refused with 404). Two operations stay
+open: the visit_id of the Landing submission route and the three distribution.* fields of the
+storyboard-edition route (2 operations, 4 fields never compared with a test).
+
+The pool fixture answers with the fake call_model of tests/test_workforce.py, so these tests run on the
+PostgreSQL lab while the model container is not running; the assumption that they needed a model budget
+had been held since run 50. Evidence: row3-studio-reconciliation.json, built by r54_reconcile.py.
+
+No test and no file under app/ changed in this run; the default suite was not rerun (floor unchanged:
+1086 collected, 691 passed, 395 skipped, 43 subtests on 3ccffe8). Records only: matrix, ledger, archive,
+lesson 89.

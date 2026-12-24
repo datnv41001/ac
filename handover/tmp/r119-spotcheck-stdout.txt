@@ -1,0 +1,40 @@
+ok  three commits after 046bb7a in the order sheet, item, records (3)
+ok  item commit is 39e913e and records commit is 24b7299
+ok  sheet commit carries only the ledger (['docs/AMC-AUTO-DEV-LEDGER.md'])
+ok  item commit carries exactly the item files plus the lock record (12)
+ok  records commit touches the three record documents ['docs/AMC-AUTO-DEV-ARCHIVE.md', 'docs/AMC-AUTO-DEV-LEDGER.md', 'docs/AMC-AUTO-DEV-LESSONS.md']
+ok  archive of the records commit only gains lines ([['5', '0']])
+ok  branch main, tree clean, no lock, backup == HEAD (24b7299)
+ok  counters [119, 117, 2, 27, 4, 20]
+ok  «Lịch»: runs 118 and 119, totals in words, next review 123, next rà 32 at 131
+ok  «Lượt trước» names this run with its times, item commit, the migration and the three pieces of part two
+ok  «Hạng mục đang làm»: AD-59 IN_PROGRESS, part one complete, part two has its code, next run 120 draws its page
+ok  «Việc kế»: the plan of run 120 (field 8 for the page before the page, the Chromium journey, the mutations and the fixed journey of part two in a later run, then part three), the opening sentence names all three sheet amendments, the r119.py model is named
+ok  «Fingerprint runtime» has a NEW head: abed244c30bd no. 220 (recorded before the migrate), run 117's e63a9293b3a9 kept behind «trước đó»
+ok  «Sàn test»: NEW floor head on the item commit with the moved numbers and their reason, the old head kept behind «Trước đó»
+ok  «Kiểm thử» starts with the new floor head naming the item commit and the reason
+ok  section 7: AD-59 still IN_PROGRESS with part two's code and the four pieces still owed
+ok  sheet: field 5 names the item commit on the sheet commit, field 10 the three pieces and the not-made list, field 11 the progress note within the amendment's budget, field 15 the handoff to run 120
+ok  the not-made list of field 10 stands once in the ledger (seed 5 doubles it)
+ok  the amendment of field 11 and the progress note fit the cap of 500 whole-run characters (amendment measured 286)
+ok  checkpoint: written at 05:05 on 16/12/2026, priority of run 120 (field 8 for the page before the page, the Chromium journey, then the mutations and the fixed journey of part two in a later run), each standing clause once, the lab runs the billing line at level 3
+ok  the three counted repairs of this run's read stay repaired: the r117 and r116 template sentences once in «Việc kế», r78.py once in the checkpoint, the sheet time of run 116 read from Git (00:13)
+ok  the records say the lab ran 003 before the lock: the rehearsal migrate log exists, the lab answered [1, 2, 3] before the lock and after the migrate of the lock phase
+ok  section 9: the M3 sentence repaired earlier stays
+ok  the repairs of runs 117 and 118 stay repaired: «Chưa có người chấm.» once, «không tự tạo lịch mới» once, «bốn đường ghi» gone outside «Lượt trước», the risk row still open
+ok  items 62: {'BLOCKED-OWNER': 3, 'DONE': 25, 'IN_PROGRESS': 1, 'OPEN': 33}
+ok  journal: the row of run 119 on top (6 cells), the row of run 118 under it
+ok  ONE decision row for the design of part two on top of part B (6 cells, decided 16/12/2026, both commits inside, the viewer risk named)
+ok  fingerprint table: 220 on top (the item commit, the full fingerprint from the facts)
+ok  measurements of this run: the targeted tests of part two, the default suite (run 118's rows stay)
+ok  last lesson 167. M
+ok  default log: tree 39e913e uncommitted=0, exit 0, 776 passed, 494 skipped, 43 subtests
+ok  targeted logs: SQLite 20 passed 21 skipped, lab 41 passed, both on tree 4a01c99+part2
+ok  runtime lock file: 220 fingerprints, newest is this run's abed244c30bd; the head check APPROVED, the copied-tree check APPROVABLE, the append recorded it, the committed tree APPROVED
+ok  migrate, ruff, sheet logs: the migrate ran AFTER the append and ends current, ruff clean, the sheet commit logged
+ok  lock copy and release log: item AD-59, own token masked, run-end
+ok  facts file agrees with the ledger: counters, item commit, sheet commit, floor or running state
+ok  token scan of the run is CLEAN (the token lives only in the run-begin record)
+ok  model calls before and after: 0
+ok  the agents named in «Lượt trước» agree with the facts (whichever usage files existed are named, no invented numbers)
+RESULT: spot check 39 ok, 0 red

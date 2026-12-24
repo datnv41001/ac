@@ -1,0 +1,1 @@
+{"file": "app/c3_projection.py", "after": "def propose_unit(", "old": "resolve_brief(workspace, selection.workspace_brief_id)", "new": "pass"}

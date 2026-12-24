@@ -1,0 +1,19 @@
+@@ C:/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/main/docs/AMC-MASTER-INSTRUCTIONS.md
+billing
+subscription
+invoice
+tax
+payment
+PSP
+refund
+thuế
+thanh toán
+hóa đơn
+hoàn tiền
+điều khoản
+thương mại hóa
+tiền thật
+dữ liệu khách hàng thật
+tiền thật hay dữ liệu
+^## 
+^### 

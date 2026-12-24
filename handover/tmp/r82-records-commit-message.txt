@@ -1,0 +1,1 @@
+Record run 82 (review 10, archive re-check and AD-58 rival tests): review 10 after eight productive runs, 80 of 80 archive test counts verified, three stale section-0 rows corrected, rival tests and two fixes at 32daaa7, floor 1157/722/435/43, fingerprint 2c5a2fe24b9a, lessons 132-133

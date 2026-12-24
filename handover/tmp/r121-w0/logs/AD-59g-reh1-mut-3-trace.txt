@@ -1,0 +1,6 @@
+RED
+swapped: module app.billing_balance.preview_change, Dependant .call, Dependant .call
+The subscription moved since it was read
+assert 'changed since' in 'the subscription moved since it was read'
+ +  where 'the subscription moved since it was read' = <built-in method lower of str object at 0x0000025902D4E7F0>()
+ +    where <built-in method lower of str object at 0x0000025902D4E7F0> = 'The subscription moved since it was read'.lower

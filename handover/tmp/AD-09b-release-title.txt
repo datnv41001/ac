@@ -1,0 +1,1 @@
+Lượt định kỳ AD-09b: có khóa, đọc trọn sổ, không đổi mã và không ra kết quả kiểm chứng; sau khi lấy khóa lượt bị đứng gần một giờ trong khi các kích hoạt định kỳ kế tiếp tới, nên dừng theo quy tắc hai giờ trước phần giao diện của AD-09 (MKT-14 PR & Influence trong sandbox); hạng mục vẫn IN_PROGRESS, cây sạch

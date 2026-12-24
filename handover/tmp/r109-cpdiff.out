@@ -1,0 +1,2 @@
+row NFC == row: True; expected NFC == expected: True
+no difference in the common prefix; lengths row 356, expected 67; startswith after NFC: True

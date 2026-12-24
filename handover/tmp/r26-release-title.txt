@@ -1,0 +1,1 @@
+Lượt 26 · AD-05: phép thử âm ở cấp SQL cho chính sách chèn review_plan_context (tiêu chí 4 của M3) đạt trên PostgreSQL lab; lượt gián đoạn vì máy khởi động lại lúc 03:45, chốt lại lúc 08:19 trong cùng phiên; lượt kích hoạt 08:04 thấy khóa quá hai giờ nên ghi BLOCKED theo quy tắc (đề xuất G-7 chờ duyệt)

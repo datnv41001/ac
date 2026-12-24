@@ -1,0 +1,16 @@
+token scan exit 0 | files scanned 82648 | files holding the token 1 ['logs/AD-59g-run-begin.out'] || SCAN clean
+spot check exit 0 | RESULT: spot check 44 ok, 0 red
+
+seed 1: exit 0 | seed 1: 2 of 44 checks RED: counters [122, 119, 2, 27, 6, 22] | facts file agrees with the ledger: counters, tree, item commit or
+seed 2: exit 0 | seed 2: 1 of 44 checks RED: «Hạng mục đang làm»: AD-59 IN_PROGRESS, the tests and mutations of
+seed 3: exit 0 | seed 3: 1 of 44 checks RED: the not-made list of field 10 stands once in the ledger (seed 3 do
+seed 4: exit 0 | seed 4: 1 of 44 checks RED: «Sàn test» moved its head to the tree 9e40027 with the new floor 1
+seed 5: exit 0 | seed 5: 1 of 44 checks RED: decision: the journey row of part two on top (6 cells, day 16/12/2
+seed 6: exit 0 | seed 6: 1 of 44 checks RED: decision: the journey row of part two on top (6 cells, day 16/12/2
+seed 7: exit 0 | seed 7: 1 of 44 checks RED: «Fingerprint runtime» is UNCHANGED: still abed244c30bd no. 220 fro
+seed 8: exit 0 | seed 8: 1 of 44 checks RED: «Sàn test» moved its head to the tree 9e40027 with the new floor 1
+seed 9: exit 0 | seed 9: 1 of 44 checks RED: the repair of this run's full read stands: the amendment sentence
+labels exit 0 | DAY=2026-12-16 | STARTED=09:05 | AT=09:36 | RELEASE=09:36:46
+evidence exit 0 | evidence of run 121: 35 files incl. summary-lines-121.txt; tools hashed: 18; evidence files hashed: 351; dry logs: 2 (1 ran through, 1 stopped); hold 1898 s || skipped: ['skip item-commit-rehearsal-121.txt (r121-item-commit-rehearsal.txt absent)']
+post-release steps done
+post exit 0

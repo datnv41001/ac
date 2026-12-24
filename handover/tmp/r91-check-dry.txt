@@ -1,0 +1,40 @@
+ok  | item commit 8e5b88c                | found 10 (expected == 10)
+ok  | document fix commit 0bf2a1c        | found 12 (expected == 12)
+ok  | floor commit 9f537d1               | found 14 (expected == 14)
+ok  | fingerprint 9e5565ce9e6b           | found  7 (expected == 7)
+ok  | 206 fingerprints                   | found  2 (expected == 2)
+ok  | SQLite re-run 12 passed 14 skipped | found  6 (expected == 6)
+ok  | lab re-run 26 passed               | found  6 (expected == 6)
+ok  | cross-check 47/47                  | found  6 (expected == 6)
+ok  | document names 171/171             | found  3 (expected == 3)
+ok  | default suite not re-run           | found  3 (expected == 3)
+ok  | floor 1189/737/452/43              | found  5 (expected == 5)
+ok  | counter 91                         | found  1 (expected == 1)
+ok  | counter 90 progressed              | found  1 (expected == 1)
+ok  | counter 1 since review 8           | found  1 (expected == 1)
+ok  | counter 25 since rà 32             | found  1 (expected == 1)
+ok  | items DONE 23                      | found  1 (expected == 1)
+ok  | AD-57 row DONE                     | found  1 (expected == 1)
+ok  | no row IN_PROGRESS left            | found  0 (expected == 0)
+ok  | review 8 #12 opens at run 98       | found  2 (expected == 2)
+ok  | review 8 #12 in the checkpoint     | found  1 (expected == 1)
+ok  | schedule sentence                  | found  1 (expected == 1)
+ok  | third consecutive active run       | found  1 (expected == 1)
+ok  | ledger read by a read-only agent   | found  1 (expected == 1)
+ok  | next run 92 opens AD-60            | found  1 (expected == 1)
+ok  | checkpoint opens AD-60 by sheet    | found  1 (expected == 1)
+ok  | result paragraph                   | found  1 (expected == 1)
+ok  | challenge paragraph                | found  1 (expected == 1)
+ok  | closing paragraph                  | found  1 (expected == 1)
+ok  | lesson 140                         | found  1 (expected == 1)
+ok  | test pointer moved to archive E    | found  1 (expected == 1)
+ok  | old test pointer gone              | found  0 (expected == 0)
+ok  | gap row of section 11              | found  1 (expected == 1)
+ok  | no empty parentheses after a space | pattern '\\s\\(\\)' absent
+ok  | no inline fact hack                | pattern 'c\\.values' absent
+ok  | no builtins import                 | pattern '__import__' absent
+ok  | no placeholder seconds             | pattern '00,00 s' absent
+ok  | no stale wording of the ledger read | pattern 'đọc đọc trọn' absent
+ok  | no wrong schedule pair             | pattern 'ở đầu lượt 89 và lượt 91' absent
+ok  | no old ordinal of the schedule     | pattern 'lượt thứ hai liên tiếp báo hoạt động trở lại' absent
+BAD checks: 0

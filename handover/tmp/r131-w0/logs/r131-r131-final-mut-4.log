@@ -1,0 +1,13 @@
+tree fe8e5f6 uncommitted=0 | mutation 4 (support_incident_transition without the overwrite of resolved_at: the caller keeps the resolution time it set) against amc_test_r131_mut, started 12:39:11 on 2026-12-18
+.F                                                                       [100%]
+================================== FAILURES ===================================
+_ test_the_database_clock_writes_the_acknowledgement_and_resolution_times_not_the_caller[postgres] _
+tests\test_support_desk.py:316: in test_the_database_clock_writes_the_acknowledgement_and_resolution_times_not_the_caller
+    assert final["status"] == "resolved" and before <= at(final["resolved_at"]) <= after, (final["resolved_at"], before, after)
+E   AssertionError: ('2030-01-01T00:00:00+00:00', datetime.datetime(2026, 12, 18, 5, 39, 21, 154834, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 12, 18, 5, 39, 21, 163698, tzinfo=datetime.timezone.utc))
+E   assert ('resolved' == 'resolved'
+E     
+E       resolved and datetime.datetime(2030, 1, 1, 0, 0, tzinfo=datetime.timezone.utc) <= datetime.datetime(2026, 12, 18, 5, 39, 21, 163698, tzinfo=datetime.timezone.utc))
+E    +  where datetime.datetime(2030, 1, 1, 0, 0, tzinfo=datetime.timezone.utc) = at('2030-01-01T00:00:00+00:00')
+1 failed, 1 passed in 6.98s
+exit=1

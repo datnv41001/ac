@@ -1,0 +1,14 @@
+SOURCES TABLE from line 560
+560 | pipes=7 | | Ngày | Chủ đề | Nguồn | Độ tin cậy | Điều rút ra | Áp dụng |
+561 | pipes=7 | |---|---|---|---|---|---|
+562 | pipes=7 | | 13/12/2026 | Tuyến webhook, chữ ký, idempotency, độ tin cậy của quy trình | `docs/PRODUCT_SPEC_V1.md` dòng 143, 207, 265, 299, 335; `docs/SECURITY_A
+563 | pipes=7 | | 13/12/2026 | Kiểm kê webhook trong repo | `git grep -i webhook` trên `app`, `migrations`, `tests`, `scripts`, `docs` ở cây `e7d32d0` | Đo bằng lệnh 
+564 | pipes=7 | | 13/12/2026 | Cách cho phép ghi không qua người dùng | `app/access.py` (`_CONTEXT`, `_WORKER`), `migrations/025_c3_writer_protocol.sql`, `migrations/
+565 | pipes=7 | | 12/12/2026 | Vì sao server thật ngắt kết nối sau một lỗi bất ngờ | uvicorn 0.54.0 đã cài trong interpreter ghim, `uvicorn/protocols/http/h11_impl.py
+566 | pipes=7 | | 2026-12-12 | Tham chiếu ngoài về phép thử âm bắt buộc | `docs/GITHUB_RESEARCH_AND_REUSE.md` dẫn tới mô hình đe dọa của Paperclip (GHSA và `SECURITY-
+567 | pipes=7 | | 2026-12-12 | Danh sách tám phép thử âm bắt buộc và nơi dự án nói về chúng | `docs/SECURITY_AND_GA_BLOCKERS.md`, mục «Mandatory negative tests to add
+568 | pipes=7 | | 2026-12-12 | Tên model của 12 mức giá OpenAI; bảng giá Gemini | Bản lưu của hai trang tải lúc 23:49 ngày 11/12/2026: `$W/evidence/AD-36/web/openai.h
+SHAPE: unterminated-0 lines=6 | new A row cells=['  new A row cells: 6']
+  docs/AMC-AUTO-DEV-LEDGER.md HEAD {'rows': 224, 'unterminated': 0, 'cr': 0, 'placeholders': 2} now {'rows': 224, 'unterminated': 0, 'cr': 419, 'placeholders': 2}
+  docs/AMC-AUTO-DEV-ARCHIVE.md HEAD {'rows': 716, 'unterminated': 0, 'cr': 0, 'placeholders': 6} now {'rows': 716, 'unterminated': 0, 'cr': 1438, 'placeholders': 6}
+  docs/AMC-AUTO-DEV-LESSONS.md HEAD {'rows': 0, 'unterminated': 0, 'cr': 0, 'placeholders': 0} now {'rows': 0, 'unterminated': 0, 'cr': 129, 'placeholders': 0}

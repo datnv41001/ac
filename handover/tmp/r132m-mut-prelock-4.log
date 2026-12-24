@@ -1,0 +1,19 @@
+scratch copy "amc_test_r132_mut" created from the lab database "amc_test_auto"
+mutation 1: audit_read accepts every row ... KILLED | pytest exit 1 | the owner of another tenant counts the audit events of this tenant
+   E   AssertionError: assert 8 == 0
+   E    +  where 8 = <function test_at_the_database_the_owner_of_another_tenant_reads_no_audit_event_of_this_tenant.<locals>.counted at 0x000001E7516EA0C0>({'id': '41d040b7-aafe-4b56-86c2-d69a829bd037', 'tenant': 'a1cc98d2-
+mutation 2: audit_read is dropped ... KILLED | pytest exit 1 | the owner of this tenant no longer counts their own events (the control goes red)
+   E   AssertionError: assert 0 >= 4
+   E    +  where 0 = <function test_at_the_database_the_owner_of_another_tenant_reads_no_audit_event_of_this_tenant.<locals>.counted at 0x0000023996976840>({'id': 'a672a350-4307-4711-bf03-4c0a25314d10', 'tenant': '7a13a25d-
+scratch copy "amc_test_r132_mut" dropped
+mutation 3: the listing route without its filter on the tenant ... KILLED | pytest exit 1 | judged on the SQLite arm: the other tenant's events appear in the listing
+   E   AssertionError: [{'id': '5c92805c-6c28-4801-8ab9-5ffa0918a885', 'tenant_id': 'd587fdbe-833d-4970-8453-d6a9b036889f', 'user_id': '61271...453-d6a9b036889f', 'user_id': '6127176e-5dbb-4798-81c2-454231582d94', 'event': 
+   E   assert {'34d1d3a7-07...b1bdf8176e70'} == {'b04b50a6-08...f906bf631940'}
+scratch copy "amc_test_r132_ctl" created from the lab database "amc_test_auto"
+   the same mutant on the lab run (for the record, not counted): the SQLite branch RED, the lab branch green | pytest exit 1 | expected: SQLite RED (no row policy there), lab green (the row policy hides the rows)
+control sqlite: GREEN | pytest exit 0
+control lab: GREEN | pytest exit 0
+scratch copy "amc_test_r132_ctl" dropped
+scratch copies left under amc_test_r132%: 0
+tree before the mutations: [] | after: []
+RESULT: 3 of 3 mutations killed; controls that stayed green: 2 of 2

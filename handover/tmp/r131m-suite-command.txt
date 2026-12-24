@@ -1,0 +1,3 @@
+section 5 = L96..L121
+L108:    - Test nhắm tới trên SQLite, rồi trên PostgreSQL: `"$PY" scripts/auto_lab.py up --env-file "$W/lab/auto.env"`, `migrate` cùng cờ, sau đó `"$PY" -m pytest -q <tệp test>` với môi trường lab đã nạp.
+L110:    - Toàn bộ bộ mặc định khi có thay đổi mã, với `AMC_TEST_PG` không được đặt: `env -u AMC_TEST_PG "$PY" -m pytest -q -p no:cacheprovider`. Không thất bại, số đạt không ít hơn sàn ở mục 0. Số bỏ qua và xfail không cao hơn mức ở mục 0 trừ khi phiếu nêu lý do. Trước khi sửa mã, nếu HEAD hoặc cây sạch khác với commit của sàn thì chạy bộ mặc định trước.

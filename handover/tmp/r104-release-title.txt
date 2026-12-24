@@ -1,0 +1,1 @@
+Lượt 104 (AD-54b): đóng AD-54 ở mức L3 trong lab bằng kiểm chứng, không đổi mã; SQLite 7 đạt, 10 bỏ qua, PostgreSQL lab 17 đạt, đối chiếu trường 10 bằng lệnh 15/15; phiếu sang lưu trữ phần E; lượt 105: giao diện phần bốn của trang #/influence

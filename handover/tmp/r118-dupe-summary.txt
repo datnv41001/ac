@@ -1,0 +1,3 @@
+lines: 9 | phrases whose count grew: 0
+mươi phút mà còn việc thì dừng ở trạng thái nhất quán và để phần còn lại sang lượt sau. Quy tắc giữ nguyên: luật nói về vai trò của người KHÁC đọc bằng hàm `SECURITY DEFINER` của chủ migration ở cả chính sách, trigger và route; với INSERT chính sách dòng trả 42501 trước ràng buộc CHECK (bài học 145
+

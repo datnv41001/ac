@@ -1,0 +1,4 @@
+REC8 b2abd67 2026-12-14 09:50
+   SAN head: | Sàn test | Mặc định (SQLite): chạy lại ở lượt 09:50 ngày 14/12/2026 trên cây `9f537d1` (theo đúng lệnh ở mục 5; sau khi sửa phép thử cửa sổ dấu giờ của bộ nhận webhook trong `tests/test_webhooks.py`; giao diện `#/support-ops` của AD-57 ở `e13a8cf`: sáu tệp dưới `app/static` và tệp hành trình `tests/browser_support_ops.py`, mà bộ mặc định không thu thập (AD-38); lượt này không đổi tệp mã Python dưới `app/` hay `migr
+REC32 09ab1a4 2026-12-13 08:28
+   SAN head: | Sàn test | Mặc định (SQLite): chạy lại ở lượt 08:27 ngày 13/12/2026 trên cây `33915f9` (thêm 2 phép thử thu thập: hàm phép thử audit của AD-06 dùng fixture có hai nhánh cơ sở dữ liệu, nhánh PostgreSQL lab bỏ qua ở bộ mặc định; tệp `tests/browser_support_desk.py` không thuộc bộ mặc định, chạy riêng bằng tên; không đổi tệp dưới `app/` và `migrations/`): 1105 phép thử thu thập, 698 đạt, 407 bỏ qua, 0 lỗi, 0 xfail, 43 

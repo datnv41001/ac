@@ -1,0 +1,45 @@
+# RUN 129 RECORDS AGENT — FINAL REPORT (label AD-59o, item AD-59)
+
+Start 07:23:55 SEAST, last rehearsal ended 08:15:37 SEAST, this report written at 08:16 SEAST — well inside the 09:15 stop. The real repo was never touched: `git -C $W/main rev-parse --short HEAD` → `253e07b`, `git status --porcelain` → 0 lines, branch `main`. Every number below is copied from command output.
+
+## GREEN / NOT GREEN PER STAGE (final attempt 25: REAL documents of `tmp/r129-clone`, REAL `tmp/r129_doccheck.py`, fresh clone `tmp/r129-records-clone-25`, log `tmp/r129rec-reh-25-real.log`, exit 0)
+
+- **Setup — GREEN.** Workspace `tmp/r129-agent-w` rebuilt; 18 tools + 10 inputs copied byte-identical (sha256[:16] printed); evidence `closing-facts-116..128.json` + `labels-128.txt` copied; real green logs copied after secret scan (`AD-59d/g/k-ruff.log`, `AD-59k-default-1.log` — "secret scan clean"); placeholders written marked REHEARSAL: PG arm log (progress 1319 chars, F 3 / s 6 at the ids of `closing-facts-128.json`, pairing with `r128-full-collected.txt`), journeys arm log (60 chars, F 2 / s 4), 3 mutation logs (only the real RESULT lines), 2 probe logs (verdict lines only), fictitious masked lock, doccheck stub. Document clone with the 8 OLD anchors of the documents brief replaced by placeholder sentences (3+4+1 anchors), no commit.
+- **Part A — GREEN.** `RESULT: APPROVED`, fingerprint `8102935b98cf` (the record of run 125, no. 223) checked on the clone by the REAL `scripts/auto_runtime_lock.py check` (allowed on rehearsal clones); no append log.
+- **Part DOC — GREEN (real documents).** Three documents copied byte for byte; change set exactly the three; **field 10 by command: `RESULT: 14 of 14 criteria met; 0 not met`, exit 0**; real document check on the working tree: `RESULT: names 313 of 313 names found; statement checks 52 ok, 0 failed`; item commit `64d6558` with subject beginning «AD-59 closed at L3 in lab»; second check identical from line 2 on; committed-tree check APPROVED at the same fingerprint; `r129-item-commit-rehearsal.txt` written.
+- **Dry run — GREEN.** `r129: ledger lines 17, archive lines 24, lesson lines 0, problems 0`, `dry run complete`, tree untouched, STOP HERE printed. Preview diff: `249 lines (321 wrapped), 129246 chars -> r129-previewdiff.txt`.
+- **Part C WRITE=1 — GREEN.** `written`; doc shape `unterminated': 0` × 3; **GUARD line `GUARD 129 127 2 45 6 30 62 26`** (computed by r129.py); guard log tail: `protected ledger sections identical to HEAD: 6 / sections changed: ['## 0.', '## 7.', '## 8.', '## 9.', '## 11.', '## 12.'] / archive numstat: 0 removed, 32 added / token and secret scan of the diff: clean / counters [129, 127, 2, 45, 6, 30] | items 62 | DONE 26`; records commit `c300c39` directly on `64d6558` directly on `253e07b`; records commit files by command: `docs/AMC-AUTO-DEV-ARCHIVE.md`, `docs/AMC-AUTO-DEV-LEDGER.md` (no lesson).
+- **Release simulated — GREEN.** backup/HEAD updated, fictitious lock removed, fictitious release log written.
+- **Spot check — GREEN.** `run 129 spot check on Git HEAD c300c39: 48 ok, 0 red` (result in `r129-agent-w/evidence/AD-59/spotcheck-129.txt`).
+- **Seeds — GREEN.** All ten seeds (`--seed=1..10`) ended with a RED line and **exit 0** (ten `RED …` lines in `AD-59o-spotcheck-seed-*.out`; no tracebacks).
+- **Evidence — GREEN.** `evidence of run 129: 32 files incl. summary-lines-129.txt and labels-129.txt; tools hashed: 11; evidence files hashed: 49; dry logs: 1`; skipped only the real-run-only files (backup/release logs, release title/text, real item-commit file). The four red logs (2 arms, 2 probes) copied as REDACTED summaries only; no run-begin file read anywhere; labels-129.txt: `LOCK_STARTED=2026-12-18T08:04:45 / WRITTEN=08:15 / ITEM_COMMIT=64d6558 / NAMES=313 / STATEMENTS=52 / FIELD10=14 / NEXT_RUN=130 / FLOOR=1319/798/521/43`.
+
+## THE FINAL PREVIEW THE MAIN SESSION READS
+`C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r129-agent-w\tmp\r129_preview.txt` (53 lines; header `r129: ledger lines 17, archive lines 24, lesson lines 0, problems 0`) — from attempt 25, i.e. built on the REAL three documents. Its token diff is `tmp/r129-agent-w/tmp/r129-previewdiff.txt` (249 lines).
+
+## REHEARSAL SHAPE (by command on `r129-records-clone-25`)
+Ledger 426 → 402 lines (the AD-59 sheet of 24 lines removed from section 8; AD-35's sheet stays); archive 1893 → 1925 (+32 = part-E block 29 lines at archive line 1754 + journal + decision + measurement); counters `[129, 127, 2, 45, 6, 30]`; items 62, DONE 26, IN_PROGRESS 0, BLOCKED-OWNER 3 (AD-35, AD-49, AD-50).
+
+## FILES CREATED (all under `$W/tmp`)
+`r129.py`, `r129-texts.json`, `r129_field10.py`, `r129_a.sh`, `r129_doc.sh`, `r129_c.sh`, `r129_item_message.py`, `r129_messages.py`, `r129_title.py`, `r129_spotcheck.py`, `r129_evidence.py`, `r129_previewdiff.py`, `r129_rehearse_setup.py`, `r129rec_rehrun.sh`; helpers `r129-rec-anchors.py`/`-out`, `r129-rec-cp.txt`; rehearsal material `r129-agent-w/`, `r129-rec-docclone/`, `r129-records-clone` … `-25`, attempt logs `r129rec-reh-1-real.log` … `-25-real.log`. Every Python file `py_compile`-clean and every shell script `bash -n`-clean before running; each attempt has its own log.
+
+## FILES CHANGED AFTER THE 07:55 REVIEW, WITH REASON
+- `r129.py` — F1 (no AD-62), F2 (FOUR keeps the leading pipe + cell count), F3 (exact «Kiểm thử» clause, part-E presence verified), F4 (closing sentence at the exact «, 12 quyết định ở lưu trữ phần B; …» span), F5 («ô mô tả; ô liên kết, ô `in_progress` …»), F6 (measurement times/JSRV/f6_pages by command), F12 (FOURNAMES vs OLDCELL/LASTCELL asserts), docstring three repairs, decision risk cell `{JSRV}`, three double spaces removed, mutation figures `M1..M3T` from the field-10 facts, `fingerprint`/`probe_seq` facts added, `bad_rows()` → before/after census, contrast row via pinned index.
+- `r129-texts.json` — t13/cp_prio_new spacing, ketiep_tail «ba sửa đếm được (một ở mục 11, một ở trường 6 của phiếu, một ở dòng «Hạng mục đang làm»)», t10close mutation placeholders.
+- `r129_messages.py` — three counted repairs, probe/decision numbers from facts, «rà 32», parent-chain assert fixed (HEAD is the item commit at that moment), `IN_PROGRESS` default.
+- `r129_title.py`, `r129_evidence.py` — «three counted repairs»; evidence TOOLS set (setup runs from real tmp).
+- `r129_item_message.py` — mutation figures parsed from the field-10 facts.
+- `r129_spotcheck.py` — F9 (two-file records commit), F10 (seeded exit semantics), tolerant contrast-row lookup (seeds 8/10 RED, not crash), LOCKDAY/LOCK from the lock text, per-row/lp/challenge classification needles.
+- `r129rec_rehrun.sh` — `R129_SRC`/DOCCHECK overrides for the real-documents attempts.
+- `r129_rehearse_setup.py` — workspace stand-ins for `r129-item-files.txt`/`r129-patch-write.out` (never the shared names), automation-log stand-in (real run-128 log under this run's label), evidence copies 116–128, guard/dupecheck tools in the workspace.
+
+## ANCHORS NOT FOUND / DISCREPANCIES
+- No anchor failed in the final run: every swap's `count(old) == 1` held, including the «Việc kế» span, the «Kiểm thử» clause, the contrast row, the checkpoint pieces, and the carried block.
+- The archive holds a SECOND pre-existing malformed row (a decision row `| 15/12/2026 | Thứ tự sự kiện trong lịch sử duyệt được giữ bằng digest biên lai …`) besides the run-113 journal row (5 cells for 6 columns) — the brief expected only the run-113 one; my tools take a before/after census (`bad_rows()` equal before and after) and add no erratum (the journal row of run 128 has six cells, so no erratum — confirmed by command).
+- The brief names commit `bcc207c`, which does not exist (`git show -s` → unknown revision); the real sheet-commit is `bcc207a` (used nowhere in my tools).
+- In this Git Bash `wc -c` counts bytes (the brief's «317660 characters» figure is the Python count; my tool asserts the reader's reconciliation and the Git character count directly).
+- `tmp/r129-item-files.txt` and `tmp/r129-patch-write.out` did not exist during early rehearsals; the setup wrote workspace stand-ins only. The final attempt used the real ones (`r129-doc-ready.txt` sha256 lines match `tmp/r129-clone` byte for byte; clone clean at 253e07b with exactly the three documents modified).
+- Nothing else was left unfixable: attempts 23–25 all exit 0 end to end.
+
+## NOT DONE (outside my remit)
+The real lock, real release, backup and evidence-copy of the real run are the main session's steps; my rehearsal simulates them. The evidence tool reads no `*run-begin*` file (it scans copied texts for secret shapes instead) and never copied a red log.

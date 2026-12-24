@@ -1,0 +1,11 @@
+tests\browser_strategy_benchmark.py:149:@pytest.mark.skipif(not os.getenv("AMC_LOCAL_MODEL_URL") or not os.getenv("AMC_BENCHMARK_EVIDENCE"),
+tests\test_auto_tooling.py:178:@pytest.mark.skipif(
+tests\test_company_operations.py:28:        pytest.skip("requires PostgreSQL")
+tests\test_evidence_statement_scope.py:21:        pytest.skip("The content gate lab is SQLite-only: it pins the registry in place of a publisher")
+tests\browser_strategy_model_return.py:109:@pytest.mark.skipif(not os.getenv("AMC_LOCAL_MODEL_URL"), reason="needs the pinned local model at AMC_LOCAL_MODEL_URL")
+tests\browser_strategy_stability.py:79:@pytest.mark.skipif(not os.getenv("AMC_LOCAL_MODEL_URL") or not os.getenv("AMC_STRATEGY_STABILITY_EVIDENCE"),
+tests\browser_strategy_qa_share.py:30:@pytest.mark.skipif(not os.getenv("AMC_LOCAL_MODEL_URL"), reason="needs the pinned local model at AMC_LOCAL_MODEL_URL")
+tests\test_device_sessions.py:104:        pytest.skip("PostgreSQL storage assertions")
+tests\test_device_sessions.py:226:        pytest.skip("real HTTP and PostgreSQL case")
+tests\test_identity_quota.py:117:            pytest.skip("Requires a disposable PostgreSQL runtime")
+tests\test_identity_quota.py:238:            pytest.skip("Requires disposable PostgreSQL")

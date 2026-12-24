@@ -1,0 +1,5 @@
+RED
+swapped: module app.billing_payments.add_payment, Dependant .call, Dependant .call
+(409, '{"detail":"Khoá yêu cầu đã được dùng cho nội dung khác"}')
+assert 409 == 500
+ +  where 409 = <Response [409 Conflict]>.status_code

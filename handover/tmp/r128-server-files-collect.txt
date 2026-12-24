@@ -1,0 +1,162 @@
+
+=================================== ERRORS ====================================
+____________________ ERROR collecting tests/browser_c3.py _____________________
+tests\browser_c3.py:12: in <module>
+    from browser_knowledge import BASE, login, select_scope, user  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:935: in _load_unlocked
+    ???
+..\..\..\..\work\review-venv\Lib\site-packages\_pytest\assertion\rewrite.py:185: in exec_module
+    exec(co, module.__dict__)
+tests\browser_knowledge.py:30: in <module>
+    BASE = os.environ["AMC_BROWSER_TEST_URL"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen os>:715: in __getitem__
+    ???
+E   KeyError: 'AMC_BROWSER_TEST_URL'
+__________________ ERROR collecting tests/browser_c3_task.py __________________
+tests\browser_c3_task.py:13: in <module>
+    from browser_knowledge import BASE, PROJECT, login, select_scope  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:935: in _load_unlocked
+    ???
+..\..\..\..\work\review-venv\Lib\site-packages\_pytest\assertion\rewrite.py:185: in exec_module
+    exec(co, module.__dict__)
+tests\browser_knowledge.py:30: in <module>
+    BASE = os.environ["AMC_BROWSER_TEST_URL"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen os>:715: in __getitem__
+    ???
+E   KeyError: 'AMC_BROWSER_TEST_URL'
+__________________ ERROR collecting tests/browser_catalog.py __________________
+tests\browser_catalog.py:10: in <module>
+    from browser_knowledge import BASE, OUT, authenticate, db_counts, login, post, select_scope, user
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:935: in _load_unlocked
+    ???
+..\..\..\..\work\review-venv\Lib\site-packages\_pytest\assertion\rewrite.py:185: in exec_module
+    exec(co, module.__dict__)
+tests\browser_knowledge.py:30: in <module>
+    BASE = os.environ["AMC_BROWSER_TEST_URL"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen os>:715: in __getitem__
+    ???
+E   KeyError: 'AMC_BROWSER_TEST_URL'
+________________ ERROR collecting tests/browser_claim_desk.py _________________
+tests\browser_claim_desk.py:11: in <module>
+    from browser_knowledge import BASE, authenticate, drop_after_commit, login, select_scope, user
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:935: in _load_unlocked
+    ???
+..\..\..\..\work\review-venv\Lib\site-packages\_pytest\assertion\rewrite.py:185: in exec_module
+    exec(co, module.__dict__)
+tests\browser_knowledge.py:30: in <module>
+    BASE = os.environ["AMC_BROWSER_TEST_URL"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen os>:715: in __getitem__
+    ???
+E   KeyError: 'AMC_BROWSER_TEST_URL'
+_________________ ERROR collecting tests/browser_knowledge.py _________________
+tests\browser_knowledge.py:30: in <module>
+    BASE = os.environ["AMC_BROWSER_TEST_URL"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen os>:715: in __getitem__
+    ???
+E   KeyError: 'AMC_BROWSER_TEST_URL'
+_____________ ERROR collecting tests/browser_knowledge_center.py ______________
+tests\browser_knowledge_center.py:16: in <module>
+    from browser_catalog import enter_item
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:935: in _load_unlocked
+    ???
+..\..\..\..\work\review-venv\Lib\site-packages\_pytest\assertion\rewrite.py:185: in exec_module
+    exec(co, module.__dict__)
+tests\browser_catalog.py:10: in <module>
+    from browser_knowledge import BASE, OUT, authenticate, db_counts, login, post, select_scope, user
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:935: in _load_unlocked
+    ???
+..\..\..\..\work\review-venv\Lib\site-packages\_pytest\assertion\rewrite.py:185: in exec_module
+    exec(co, module.__dict__)
+tests\browser_knowledge.py:30: in <module>
+    BASE = os.environ["AMC_BROWSER_TEST_URL"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen os>:715: in __getitem__
+    ???
+E   KeyError: 'AMC_BROWSER_TEST_URL'
+________________ ERROR collecting tests/browser_objectives.py _________________
+tests\browser_objectives.py:10: in <module>
+    from browser_catalog import enter_item
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:935: in _load_unlocked
+    ???
+..\..\..\..\work\review-venv\Lib\site-packages\_pytest\assertion\rewrite.py:185: in exec_module
+    exec(co, module.__dict__)
+tests\browser_catalog.py:10: in <module>
+    from browser_knowledge import BASE, OUT, authenticate, db_counts, login, post, select_scope, user
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:935: in _load_unlocked
+    ???
+..\..\..\..\work\review-venv\Lib\site-packages\_pytest\assertion\rewrite.py:185: in exec_module
+    exec(co, module.__dict__)
+tests\browser_knowledge.py:30: in <module>
+    BASE = os.environ["AMC_BROWSER_TEST_URL"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen os>:715: in __getitem__
+    ???
+E   KeyError: 'AMC_BROWSER_TEST_URL'
+________________ ERROR collecting tests/browser_premium_ui.py _________________
+tests\browser_premium_ui.py:23: in <module>
+    from browser_knowledge import BASE, PROJECT, authenticate, db_counts, post
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:935: in _load_unlocked
+    ???
+..\..\..\..\work\review-venv\Lib\site-packages\_pytest\assertion\rewrite.py:185: in exec_module
+    exec(co, module.__dict__)
+tests\browser_knowledge.py:30: in <module>
+    BASE = os.environ["AMC_BROWSER_TEST_URL"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen os>:715: in __getitem__
+    ???
+E   KeyError: 'AMC_BROWSER_TEST_URL'
+=========================== short test summary info ===========================
+ERROR tests/browser_c3.py - KeyError: 'AMC_BROWSER_TEST_URL'
+ERROR tests/browser_c3_task.py - KeyError: 'AMC_BROWSER_TEST_URL'
+ERROR tests/browser_catalog.py - KeyError: 'AMC_BROWSER_TEST_URL'
+ERROR tests/browser_claim_desk.py - KeyError: 'AMC_BROWSER_TEST_URL'
+ERROR tests/browser_knowledge.py - KeyError: 'AMC_BROWSER_TEST_URL'
+ERROR tests/browser_knowledge_center.py - KeyError: 'AMC_BROWSER_TEST_URL'
+ERROR tests/browser_objectives.py - KeyError: 'AMC_BROWSER_TEST_URL'
+ERROR tests/browser_premium_ui.py - KeyError: 'AMC_BROWSER_TEST_URL'
+!!!!!!!!!!!!!!!!!!! Interrupted: 8 errors during collection !!!!!!!!!!!!!!!!!!!
+no tests collected, 8 errors in 1.86s
+collect exit 2

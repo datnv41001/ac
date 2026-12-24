@@ -1,0 +1,12 @@
+Add the support desk page, its Chromium journey and the startup fence test (SAA-09)
+
+- Workspace screen `support`: a member reports an incident and reads it with its owner, its two limits and its recovery
+  conditions; the owner names the owner, that staff member acknowledges, states conditions and resolves, the reporter
+  confirms a condition. An action is offered only to the role the API accepts it from; the focus returns to the action,
+  or to the incident when the action is gone.
+- tests/browser_support_desk.py walks the page by keyboard at 1440, 820 and 390 px, light and dark: contrast, reduced
+  motion and no sideways scrolling are measured on the card.
+- The startup check of the support desk line moves into migrations/support_contract.py. A PostgreSQL test shows startup
+  refusing a missing or partial install inside one rolled-back transaction, with the installed lab as the control.
+- Status documents: SAA-09 is in progress in the sandbox; nothing is accepted and nothing ran on CI.
+- Runtime lock: fingerprint recorded for this change (no adapter, manifest, model or schema change).

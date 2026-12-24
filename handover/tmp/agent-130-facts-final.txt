@@ -1,0 +1,11 @@
+Report written to `C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\agent-130-facts.txt` — 170 lines. Summary:
+
+1. Four stage-3 modules: SAA-09 Support (AD-06), AGY-03 Commercial (AD-07), SAA-05 Billing (AD-08), MKT-14 PR & Influence (AD-09); threat model docs/AMC-THREAT-MODEL-STAGE3.md, gaps T-01..T-09, D-01..D-08.
+2. Point raw-SQL cursor/clock: missing = pointer move to an existing revision authored by someone else (001_sow.sql:62) and the DB overwriting caller-set acknowledged_at/resolved_at (001_incidents.sql:86,91); existing raw pointer-jump refusals already in commercial/influence tests — wording tension flagged as open question.
+3. Point error bodies: seven hygiene tests exist but only on clients/brands/campaigns/auth/static; no module route ever forced to fail — extend ROUTES in tests/test_error_response_hygiene.py with per-module audit patch targets.
+4. Point command/HTML text: zero tests send instruction/HTML payloads through module routes and no test pins the textContent claim (innerHTML=0 in the four desk scripts; 14 hits elsewhere).
+5. Point audit per tenant: test_audit_listing_holds_no_event_or_secret_of_another_tenant covers client/brand events only; the 16 module events are never asserted invisible cross-tenant (RLS audit_read at 002_client_isolation.sql:110).
+6. Point line-3 scan: inventory pin has 53 routes; module gaps = influence/briefs real foreign-tenant client_id plus the AD-57/58/59/60 pinned routes (credits, tickets, quotes, contracts, agreements/tasks/outcomes).
+7. G-9 = owner decision on the breadth of the line-3 sweep (option A every route/field, B proposed tests-for-record-selecting-fields, C class representatives); G-10 = proposal to insert an AI first-draft-quality item with model budget into the approved order after AD-56 — it blocks nothing inside AD-61.
+8. tests/ is OUTSIDE the runtime fingerprint scope (migrations/runtime_bundle.py:19-37 walks only app/, migrations/, catalog/ minus app/static, plus the two requirements files): a test-only run needs no `auto_runtime_lock.py append`.
+9. Facts verified by command: HEAD 7dbd3be7fca11d0efe3c64bbc2c5ed4749e8735e; floor 1319/798/521/43 on b850d68; app routes 277 (module families 28/28/23/37); 214 test files / 750 test functions; proposed order = cursor/clock, audit, error bodies, text, then G-9-gated sweep.

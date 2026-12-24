@@ -1,0 +1,4 @@
+seed 1: exit 0 | RED seed 1: 2 of 56 checks went red
+seed 2: exit 0 | RED seed 2: 2 of 56 checks went red
+seed 3: exit 0 | RED seed 3: 1 of 56 checks went red
+seed 4: exit 1 | AssertionError: the seed-4 fault is not plantable on this ledger

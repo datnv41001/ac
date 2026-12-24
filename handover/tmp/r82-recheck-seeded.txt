@@ -1,0 +1,4 @@
+SEEDED: one collected count raised by one in archive line 359
+verdict lines indexed in $W/logs: 464 in 428 files
+counts checked: 80 | add up and found in a log: 79 | not verified: 1
+new A line 359: SUM WRONG :: 1154 thu thập (720 đạt, 433 bỏ qua, 0 lỗi, 43 subtest) :: …m của bảng kiểm kê) và commit sổ của lượt này | bộ mặc định 1154 thu thập (720 đạt, 433 bỏ qua, 0 lỗi, 43 subtest) trên cây `4b4d231`;…

@@ -1,0 +1,367 @@
+tree 253e07b uncommitted=3 | document check of AD-59 (the closing: the three documents patched on 253e07b), started 07:29:21 on 2026-12-18
+ok    | BILLING-OPERATIONS.md | `docs/PRODUCT_SPEC_V1.md` | file of the repository
+ok    | BILLING-OPERATIONS.md | `migrations/billing/` | file of the repository
+ok    | BILLING-OPERATIONS.md | `amc_acl.billing_versions` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `app/billing.py` | file of the repository
+ok    | BILLING-OPERATIONS.md | `migrations/billing/001_subscription.sql` | file of the repository
+ok    | BILLING-OPERATIONS.md | `#/billing` | route of the page in the static files
+ok    | BILLING-OPERATIONS.md | `app/billing_invoicing.py` | file of the repository
+ok    | BILLING-OPERATIONS.md | `app/billing_balance.py` | file of the repository
+ok    | BILLING-OPERATIONS.md | `app/billing_payments.py` | file of the repository
+ok    | BILLING-OPERATIONS.md | `002_invoicing.sql` | file of the repository
+ok    | BILLING-OPERATIONS.md | `005_refund_note.sql` | file of the repository
+ok    | BILLING-OPERATIONS.md | `b9b207c` | commit of the repository
+ok    | BILLING-OPERATIONS.md | `39e913e` | commit of the repository
+ok    | BILLING-OPERATIONS.md | `c054c7b` | commit of the repository
+ok    | BILLING-OPERATIONS.md | `2fb45c4` | commit of the repository
+ok    | BILLING-OPERATIONS.md | `802bb3b` | commit of the repository
+ok    | BILLING-OPERATIONS.md | `0bef152` | commit of the repository
+ok    | BILLING-OPERATIONS.md | `c4b02db` | commit of the repository
+ok    | BILLING-OPERATIONS.md | `84c635d` | commit of the repository
+ok    | BILLING-OPERATIONS.md | `9e40027` | commit of the repository
+ok    | BILLING-OPERATIONS.md | `13eddc9` | commit of the repository
+ok    | BILLING-OPERATIONS.md | `AD-08` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `AD-59` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `except` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `docs/AMC-AUTO-DEV-ARCHIVE.md` | file of the repository
+ok    | BILLING-OPERATIONS.md | `b17a914` | commit of the repository
+ok    | BILLING-OPERATIONS.md | `open` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `past_due` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `unpaid` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `editor` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `subscriptions.status` | column of its table in the migrations
+ok    | BILLING-OPERATIONS.md | `active` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `canceled` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `ended` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `ended_at` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `trial_end` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `pending_plan` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `version` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `subscription_periods` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `granted` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `window` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `settle` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `work_grants` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `request_key` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `billing_tax_rates` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `rate_per_mille` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `effective_from` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `billing_invoices.status` | column of its table in the migrations
+ok    | BILLING-OPERATIONS.md | `draft` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `issued_at` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `issued_by` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `paid` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `void` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `void_reason` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `total_minor` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `subtotal_minor` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `tax_minor` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `billing_invoice_lines` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `period_price` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `amount_minor` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `unit_amount_minor` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `billing_credits.kind` | column of its table in the migrations
+ok    | BILLING-OPERATIONS.md | `grant` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `use` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `expire` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `billing_payments.status` | column of its table in the migrations
+ok    | BILLING-OPERATIONS.md | `pending` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `succeeded` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `failed` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `gateway` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `assumed` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `billing_refunds.status` | column of its table in the migrations
+ok    | BILLING-OPERATIONS.md | `requested` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `approved` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `rejected` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `decision_note` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `recorded` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `record_reference` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `billing_dunning_attempts.state` | column of its table in the migrations
+ok    | BILLING-OPERATIONS.md | `scheduled` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `done` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `stopped` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `billing_dunning_policies` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `expected_version` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `001_subscription.sql` | file of the repository
+ok    | BILLING-OPERATIONS.md | `billing_plans` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `subscriptions` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `billing_invoices` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `003_balance.sql` | file of the repository
+ok    | BILLING-OPERATIONS.md | `billing_credits` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `004_payments.sql` | file of the repository
+ok    | BILLING-OPERATIONS.md | `billing_payments` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `billing_refunds` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `billing_dunning_attempts` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `subscription_step` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `subscription_period_first` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `work_grant_open` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `billing_invoice_step` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `invoice_void` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `refund_decide` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `migrations/apply.py` | file of the repository
+ok    | BILLING-OPERATIONS.md | `migrations/billing_contract.py` | file of the repository
+ok    | BILLING-OPERATIONS.md | `[1, 2, 3, 4, 5]` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `amc_runtime` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `SELECT` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `INSERT` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `UPDATE` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `SECURITY DEFINER` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `billing_tax_rate_add` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `invoice_open_draft` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `invoice_issue` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `credit_add` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `payment_add` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `refund_add` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `refund_record` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `dunning_policy_set` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `dunning_run` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `PUBLIC` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `billing_covered` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `billing_reconcile` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `amc_acl` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `billing_credit_first` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `billing_payment_first` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `billing_refund_first` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `pg_advisory_xact_lock` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `GUARDS` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `app/billing_models.py` | file of the repository
+ok    | BILLING-OPERATIONS.md | `DELETE` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `55000` | status or SQLSTATE code of the code
+ok    | BILLING-OPERATIONS.md | `$W/evidence/AD-59` | folder of the workspace
+ok    | BILLING-OPERATIONS.md | `/api/tenants/{tenant_id}/billing` | route prefix of the API or a path the ledger names
+ok    | BILLING-OPERATIONS.md | `GET /plans` | route path of the API
+ok    | BILLING-OPERATIONS.md | `POST /subscription` | route path of the API
+ok    | BILLING-OPERATIONS.md | `GET /subscription` | route path of the API
+ok    | BILLING-OPERATIONS.md | `POST /subscription/change` | route path of the API
+ok    | BILLING-OPERATIONS.md | `POST /subscription/cancel` | route path of the API
+ok    | BILLING-OPERATIONS.md | `POST /grants` | route path of the API
+ok    | BILLING-OPERATIONS.md | `GET /tax-rates` | route path of the API
+ok    | BILLING-OPERATIONS.md | `POST /tax-rates` | route path of the API
+ok    | BILLING-OPERATIONS.md | `GET /invoices` | route path of the API
+ok    | BILLING-OPERATIONS.md | `GET /invoices/{invoice_id}` | route path of the API
+ok    | BILLING-OPERATIONS.md | `POST /invoices/{invoice_id}/issue` | route path of the API
+ok    | BILLING-OPERATIONS.md | `POST /invoices/{invoice_id}/void` | route path of the API
+ok    | BILLING-OPERATIONS.md | `POST /subscription/change/preview` | route path of the API
+ok    | BILLING-OPERATIONS.md | `GET /credits` | route path of the API
+ok    | BILLING-OPERATIONS.md | `POST /credits` | route path of the API
+ok    | BILLING-OPERATIONS.md | `POST /invoices/{invoice_id}/payments` | route path of the API
+ok    | BILLING-OPERATIONS.md | `GET /payments` | route path of the API
+ok    | BILLING-OPERATIONS.md | `POST /payments/{payment_id}/refunds` | route path of the API
+ok    | BILLING-OPERATIONS.md | `POST /refunds/{refund_id}/decide` | route path of the API
+ok    | BILLING-OPERATIONS.md | `POST /refunds/{refund_id}/record` | route path of the API
+ok    | BILLING-OPERATIONS.md | `POST /dunning/run` | route path of the API
+ok    | BILLING-OPERATIONS.md | `GET /dunning` | route path of the API
+ok    | BILLING-OPERATIONS.md | `POST /dunning/policy` | route path of the API
+ok    | BILLING-OPERATIONS.md | `Khoá yêu cầu đã được dùng cho nội dung khác` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `Khoá yêu cầu đã được dùng, hãy gửi yêu cầu lần nữa` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `The subscription changed since it was read` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `Hóa đơn đã thay đổi từ lúc được đọc` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `Yêu cầu hoàn tiền đã thay đổi từ lúc được đọc` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `Chính sách nhắc nợ đã thay đổi từ lúc được đọc` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `effective_from phải mang múi giờ rõ` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `viewer` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `Resource not found` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `owner` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `admin` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `The tenant already has a subscription` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `A cancelled subscription does not change its plan` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `The subscription is on this plan or already waits for it` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `Hóa đơn không còn ở dạng nháp` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `Chỉ hóa đơn đã phát hành mới bị vô hiệu` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `Hóa đơn đã dùng tín dụng nên không vô hiệu được` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `Tín dụng chỉ dùng cho hóa đơn đã phát hành` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `Cấp tín dụng cho các hóa đơn mở trước đó trước` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `Số dư tín dụng không đủ` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `Một dòng tín dụng mang đúng hình dạng của loại của nó` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `Một lần cấp hết hạn sau thời điểm hiện tại` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `Hóa đơn đã được trả đủ` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `Chỉ hóa đơn đã phát hành mới được thanh toán` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `Số tiền không vượt số còn phải trả của hóa đơn` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `Chỉ hoàn tiền cho lần thanh toán thành công` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `Số hoàn tiền không vượt số đã ghi là thành công của lần thanh toán` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `Ba khoảng ngày từ 1 đến 60, tăng dần` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `Thuê bao chưa thanh toán nên không cấp việc` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `The subscription has ended; no work can be granted` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `The plan allows no more work in this period` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `client_viewer` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `42501` | status or SQLSTATE code of the code
+ok    | BILLING-OPERATIONS.md | `app/static/billing-desk.js` | file of the repository
+ok    | BILLING-OPERATIONS.md | `app/static/billing-desk.css` | file of the repository
+ok    | BILLING-OPERATIONS.md | `app/static/app.js` | file of the repository
+ok    | BILLING-OPERATIONS.md | `billing.subscribed` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `billing.plan_changed` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `billing.canceled` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `billing.work_granted` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `billing.tax_rate_added` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `billing.invoice_issued` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `billing.invoice_voided` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `billing.credit_recorded` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `billing.payment_recorded` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `billing.refund_requested` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `billing.refund_decided` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `billing.refund_recorded` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `billing.dunning_run` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `billing.dunning_policy_set` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `refund_view` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `textContent` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `tenant_id` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `AD-56` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `/operator/*` | route prefix of the API or a path the ledger names
+ok    | BILLING-OPERATIONS.md | `tests/test_billing.py` | file of the repository
+ok    | BILLING-OPERATIONS.md | `tests/test_billing_invoicing.py` | file of the repository
+ok    | BILLING-OPERATIONS.md | `tests/test_billing_balance.py` | file of the repository
+ok    | BILLING-OPERATIONS.md | `tests/test_billing_payments.py` | file of the repository
+ok    | BILLING-OPERATIONS.md | `api` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `AMC_TEST_PG` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `lab` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `tests/browser_billing.py` | file of the repository
+ok    | BILLING-OPERATIONS.md | `--tb=short` | word of the code, the migrations, the tests or the ledger
+ok    | BILLING-OPERATIONS.md | `tests/test_billing.py::test_the_period_in_force_is_derived_from_the_pl` | test id of the repository
+ok    | BILLING-OPERATIONS.md | `tests/test_billing.py::test_a_plan_change_and_a_cancellation_reconcile` | test id of the repository
+ok    | BILLING-OPERATIONS.md | `tests/test_billing.py::test_only_staff_of_this_tenant_read_change_canc` | test id of the repository
+ok    | BILLING-OPERATIONS.md | `tests/test_billing.py::test_every_staff_write_leaves_one_audit_event_a` | test id of the repository
+ok    | BILLING-OPERATIONS.md | `tests/test_billing_invoicing.py::test_every_staff_write_leaves_one_aud` | test id of the repository
+ok    | BILLING-OPERATIONS.md | `tests/test_billing_invoicing.py::test_the_tax_and_the_totals_are_integ` | test id of the repository
+ok    | BILLING-OPERATIONS.md | `tests/test_billing_invoicing.py::test_each_period_gets_exactly_one_dra` | test id of the repository
+ok    | BILLING-OPERATIONS.md | `tests/test_billing_invoicing.py::test_issuing_records_the_tax_in_force` | test id of the repository
+ok    | BILLING-OPERATIONS.md | `tests/test_billing_invoicing.py::test_a_tax_rate_added_after_issuing_d` | test id of the repository
+ok    | BILLING-OPERATIONS.md | `tests/test_billing_invoicing.py::test_void_names_a_reason_and_only_an_` | test id of the repository
+ok    | BILLING-OPERATIONS.md | `tests/test_billing_balance.py::test_prorated_rounds_half_up_and_away_f` | test id of the repository
+ok    | BILLING-OPERATIONS.md | `tests/test_billing_balance.py::test_the_preview_of_a_plan_change_calcu` | test id of the repository
+ok    | BILLING-OPERATIONS.md | `tests/test_billing_balance.py::test_a_trial_period_runs_on_the_plan_wi` | test id of the repository
+ok    | BILLING-OPERATIONS.md | `tests/test_billing_balance.py::test_a_credit_pays_the_open_invoices_in` | test id of the repository
+ok    | BILLING-OPERATIONS.md | `tests/test_billing_balance.py::test_an_expire_writes_off_part_of_a_gra` | test id of the repository
+ok    | BILLING-OPERATIONS.md | `tests/test_billing_balance.py::test_an_invoice_that_carries_credit_is_` | test id of the repository
+ok    | BILLING-OPERATIONS.md | `tests/test_billing_payments.py::test_the_assumed_gateway_answers_from_` | test id of the repository
+ok    | BILLING-OPERATIONS.md | `tests/test_billing_payments.py::test_a_payment_that_succeeds_pays_the_` | test id of the repository
+ok    | BILLING-OPERATIONS.md | `tests/test_billing_payments.py::test_a_payment_above_what_the_invoice_` | test id of the repository
+ok    | BILLING-OPERATIONS.md | `tests/test_billing_payments.py::test_a_draft_invoice_is_not_paid_until` | test id of the repository
+ok    | BILLING-OPERATIONS.md | `tests/test_billing_payments.py::test_the_same_request_key_writes_once_` | test id of the repository
+ok    | BILLING-OPERATIONS.md | `tests/test_billing_payments.py::test_a_failed_payment_makes_the_subscr` | test id of the repository
+ok    | BILLING-OPERATIONS.md | `tests/test_billing_payments.py::test_the_run_spends_the_schedule_and_a` | test id of the repository
+ok    | BILLING-OPERATIONS.md | `tests/test_billing_payments.py::test_an_unpaid_subscription_pays_again` | test id of the repository
+ok    | BILLING-OPERATIONS.md | `tests/test_billing_payments.py::test_a_retry_that_succeeds_pays_the_in` | test id of the repository
+ok    | BILLING-OPERATIONS.md | `tests/test_billing_payments.py::test_the_policy_of_the_tenant_decides_` | test id of the repository
+ok    | BILLING-OPERATIONS.md | `tests/test_billing_payments.py::test_a_refund_never_passes_what_was_re` | test id of the repository
+ok    | BILLING-OPERATIONS.md | `tests/test_billing_payments.py::test_the_note_of_a_refund_decision_is_` | test id of the repository
+ok    | BILLING-OPERATIONS.md | `tests/test_billing_payments.py::test_a_recorded_refund_reopens_the_inv` | test id of the repository
+ok    | BILLING-OPERATIONS.md | `tests/browser_billing.py::test_owner_reads_the_note_of_a_refund_decisi` | test id of the repository
+ok    | BILLING-OPERATIONS.md | `tests/test_billing_payments.py::test_only_an_administrator_or_the_owne` | test id of the repository
+ok    | BILLING-OPERATIONS.md | `tests/test_billing_payments.py::test_the_moved_rules_live_in_the_datab` | test id of the repository
+ok    | BILLING-OPERATIONS.md | `tests/test_billing_invoicing.py::test_only_staff_of_this_tenant_read_o` | test id of the repository
+ok    | BILLING-OPERATIONS.md | `tests/test_billing_balance.py::test_only_staff_of_this_tenant_read_or_` | test id of the repository
+ok    | BILLING-OPERATIONS.md | `tests/test_billing_payments.py::test_a_payment_that_lost_the_race_for_` | test id of the repository
+ok    | BILLING-OPERATIONS.md | `tests/test_billing_payments.py::test_a_database_failure_of_another_kin` | test id of the repository
+ok    | BILLING-OPERATIONS.md | `tests/test_billing_payments.py::test_a_database_failure_of_another_kin` | test id of the repository
+ok    | BILLING-OPERATIONS.md | `tests/test_billing_invoicing.py::test_a_write_that_lost_the_race_is_re` | test id of the repository
+ok    | BILLING-OPERATIONS.md | `tests/test_billing_balance.py::test_a_credit_that_lost_the_race_for_it` | test id of the repository
+ok    | BILLING-OPERATIONS.md | `tests/test_billing.py::test_startup_refuses_a_partial_billing_line` | test id of the repository
+ok    | BILLING-OPERATIONS.md | `tests/browser_billing.py::test_staff_subscribe_grant_change_and_cancel` | test id of the repository
+ok    | BILLING-OPERATIONS.md | `tests/browser_billing.py::test_owner_enters_a_tax_rate_issues_and_void` | test id of the repository
+ok    | BILLING-OPERATIONS.md | `tests/browser_billing.py::test_owner_previews_a_change_and_writes_the_` | test id of the repository
+ok    | BILLING-OPERATIONS.md | `tests/browser_billing.py::test_owner_pays_fails_runs_dunning_and_refun` | test id of the repository
+ok    | BILLING-OPERATIONS.md | «Bộ đầy đủ có PostgreSQL» | phrase of the static page, the ledger or the archive
+ok    | BILLING-OPERATIONS.md | «Thuê bao và mức dùng» | phrase of the static page, the ledger or the archive
+ok    | BILLING-OPERATIONS.md | «Gói trong sandbox» | phrase of the static page, the ledger or the archive
+ok    | BILLING-OPERATIONS.md | «Đăng ký» | phrase of the static page, the ledger or the archive
+ok    | BILLING-OPERATIONS.md | «Cấp việc» | phrase of the static page, the ledger or the archive
+ok    | BILLING-OPERATIONS.md | «Đổi gói» | phrase of the static page, the ledger or the archive
+ok    | BILLING-OPERATIONS.md | «Hủy thuê bao» | phrase of the static page, the ledger or the archive
+ok    | BILLING-OPERATIONS.md | «Hóa đơn» | phrase of the static page, the ledger or the archive
+ok    | BILLING-OPERATIONS.md | «Tỷ lệ thuế của tenant» | phrase of the static page, the ledger or the archive
+ok    | BILLING-OPERATIONS.md | «Hóa đơn theo kỳ» | phrase of the static page, the ledger or the archive
+ok    | BILLING-OPERATIONS.md | «Thêm tỷ lệ thuế» | phrase of the static page, the ledger or the archive
+ok    | BILLING-OPERATIONS.md | «Phát hành» | phrase of the static page, the ledger or the archive
+ok    | BILLING-OPERATIONS.md | «Vô hiệu» | phrase of the static page, the ledger or the archive
+ok    | BILLING-OPERATIONS.md | «Xem trước khi đổi gói» | phrase of the static page, the ledger or the archive
+ok    | BILLING-OPERATIONS.md | «Tính xem trước» | phrase of the static page, the ledger or the archive
+ok    | BILLING-OPERATIONS.md | «Tín dụng» | phrase of the static page, the ledger or the archive
+ok    | BILLING-OPERATIONS.md | «Hóa đơn mở» | phrase of the static page, the ledger or the archive
+ok    | BILLING-OPERATIONS.md | «Sổ tín dụng» | phrase of the static page, the ledger or the archive
+ok    | BILLING-OPERATIONS.md | «Ghi một dòng tín dụng» | phrase of the static page, the ledger or the archive
+ok    | BILLING-OPERATIONS.md | «Ghi tín dụng» | phrase of the static page, the ledger or the archive
+ok    | BILLING-OPERATIONS.md | «Thanh toán giả định» | phrase of the static page, the ledger or the archive
+ok    | BILLING-OPERATIONS.md | «Hóa đơn mở còn phải trả» | phrase of the static page, the ledger or the archive
+ok    | BILLING-OPERATIONS.md | «Các lần thanh toán» | phrase of the static page, the ledger or the archive
+ok    | BILLING-OPERATIONS.md | «Hoàn tiền» | phrase of the static page, the ledger or the archive
+ok    | BILLING-OPERATIONS.md | «Xin hoàn tiền» | phrase of the static page, the ledger or the archive
+ok    | BILLING-OPERATIONS.md | «Các yêu cầu hoàn tiền» | phrase of the static page, the ledger or the archive
+ok    | BILLING-OPERATIONS.md | «Duyệt» | phrase of the static page, the ledger or the archive
+ok    | BILLING-OPERATIONS.md | «Từ chối» | phrase of the static page, the ledger or the archive
+ok    | BILLING-OPERATIONS.md | «Ghi chú duyệt» | phrase of the static page, the ledger or the archive
+ok    | BILLING-OPERATIONS.md | «Ghi đã hoàn tiền» | phrase of the static page, the ledger or the archive
+ok    | BILLING-OPERATIONS.md | «Nhắc nợ» | phrase of the static page, the ledger or the archive
+ok    | BILLING-OPERATIONS.md | «Đổi lịch nhắc nợ» | phrase of the static page, the ledger or the archive
+ok    | BILLING-OPERATIONS.md | «Các lần thử» | phrase of the static page, the ledger or the archive
+ok    | BILLING-OPERATIONS.md | «Chạy các lần đến hạn» | phrase of the static page, the ledger or the archive
+ok    | BILLING-OPERATIONS.md | «từ chối phải có ghi chú» | phrase of the static page, the ledger or the archive
+ok    | IMPLEMENTATION_STATUS.md L7 | `../app/billing.py` | link target from docs/
+ok    | IMPLEMENTATION_STATUS.md L7 | `../app/billing_invoicing.py` | link target from docs/
+ok    | IMPLEMENTATION_STATUS.md L7 | `../app/billing_balance.py` | link target from docs/
+ok    | IMPLEMENTATION_STATUS.md L7 | `../app/billing_payments.py` | link target from docs/
+ok    | IMPLEMENTATION_STATUS.md L7 | `../tests/test_billing.py` | link target from docs/
+ok    | IMPLEMENTATION_STATUS.md L7 | `../tests/test_billing_invoicing.py` | link target from docs/
+ok    | IMPLEMENTATION_STATUS.md L7 | `../tests/test_billing_balance.py` | link target from docs/
+ok    | IMPLEMENTATION_STATUS.md L7 | `../tests/test_billing_payments.py` | link target from docs/
+ok    | IMPLEMENTATION_STATUS.md L7 | `../tests/browser_billing.py` | link target from docs/
+ok    | IMPLEMENTATION_STATUS.md L7 | `BILLING-OPERATIONS.md` | link target from docs/
+ok    | IMPLEMENTATION_STATUS.md L7 | «Đổi gói và hủy. Đối chiếu entitlement theo kỳ trước khi cấp việc.» | phrase of the static page, the ledger or the archive
+ok    | IMPLEMENTATION_STATUS.md L7 | «giá giả định của sandbox» | phrase of the static page, the ledger or the archive
+ok    | IMPLEMENTATION_STATUS.md L7 | «đóng ở mức L3 trong lab» | phrase of the static page, the ledger or the archive
+ok    | IMPLEMENTATION_STATUS.md L85 | `AD-06` | word of the code, the migrations, the tests or the ledger
+ok    | IMPLEMENTATION_STATUS.md L85 | `AD-57` | word of the code, the migrations, the tests or the ledger
+ok    | PR9-TRACEABILITY.md L33 | `main` | word of the code, the migrations, the tests or the ledger
+NAMES: RESULT: names 313 of 313 names found
+ok   | the handbook's 23 routes: 6 in app/billing.py, 6 in app/billing_invoicing.py, 3 in app/billing_balance.py, 8 in app/billing_payments.py
+ok   | every route the handbook names is a route of the four files, and every route of the four files is named in the handbook
+ok   | five migrations; twelve data tables plus the version table; twelve tables with ROW LEVEL SECURITY enabled and eleven with FORCE
+ok   | 44 policies and 23 triggers in the five migrations
+ok   | the eleven write functions the handbook names are functions of the migrations; the two helpers it calls internal exist and are not granted to the runtime role
+ok   | every trigger the handbook names is a trigger of the migrations and the advisory lock is taken in the write functions
+ok   | the startup gate lets the API start only at the line [1, 2, 3, 4, 5]; each migration appends exactly one version
+ok   | three sandbox plans with their assumed prices in the SQLite model and in migration 002 (starter 199000, team 799000, scale 299000)
+ok   | trial days 0 to 30; the default dunning days (3, 7, 14) in the code and in migration 004; policy days from 1 to 60, growing; the rate per mille from 0 to 1000
+ok   | the note of a decision is at most 160 characters in the API and in migration 005; the reference of a recording 1 to 80
+ok   | test functions: 5 in tests/test_billing.py, 12 in tests/test_billing_invoicing.py, 11 in tests/test_billing_balance.py, 26 in tests/test_billing_payments.py; 5 Chromium journeys
+ok   | the fourteen audit events the handbook lists are exactly the billing events of the five modules
+ok   | the decision note stands in the API (refund_view) and since run 127 on the page: one helper writes it as text, used in the row of a request and in the line under the payment; the handbook's sentence that the page shows it is true
+ok   | the fifth journey exists, names its three cases and asserts the words of the page and the heading that takes the focus
+ok   | the handbook's proof row of the page names the fifth journey once; the handbook and the status lines say five journeys and no sentence of the three documents says the page does not show the note
+ok   | the dates of the status lines run to 18/12/2026 (the day of the page)
+ok   | the page is mounted for staff only and carries the title «Thuê bao và mức dùng»
+ok   | mutations measured on the lab by runs 118, 121 and 125 (AD-59d-mutate.log, AD-59g-mut-lab-1.log, AD-59k-mut-lab-1.log): part one 10 of 10, part two 17 of 17, part three 36 of 36 killed, three controls green each
+ok   | the floor the handbook quotes (1319 collected, 798 passed, 521 skipped, 43 subtests on tree 13eddc9) is the floor labels-125.txt holds
+ok   | the floor numbers of the «Sàn PostgreSQL» paragraph (1319 collected, 798 passed, 521 skipped, 43 subtests) are the floor of the facts file of run 128
+ok   | the targeted numbers the handbook quotes (run 125): SQLite 42 passed 48 skipped, PostgreSQL lab 90 passed
+ok   | the handbook has the five sections of docs/PR16-ONBOARDING.md in its order and a title naming AD-08, AD-59 and SAA-05
+ok   | the handbook says what is out of scope, that the page shows the note of a decision, and that the L4 acceptance is not there yet
+FAIL | D1: the new text of the closing is in its document exactly once
+ok   | D2: the new text of the closing is in its document exactly once
+FAIL | D3: the new text of the closing is in its document exactly once
+FAIL | D4: the new text of the closing is in its document exactly once
+FAIL | D5: the new text of the closing is in its document exactly once
+ok   | D6: the new text of the closing is in its document exactly once
+FAIL | D7: the new text of the closing is in its document exactly once
+FAIL | D8: the new text of the closing is in its document exactly once
+ok   | no sentence of the three documents still says AD-59 is in progress or not closed: «`AD-59` đang làm», «(đang làm, chưa đóng», «Chưa làm:» and «trước khi đóng ở mức L3» occur in none of them
+FAIL | the day of the closing written in D1, D3, D4, D5, D7 and D8 (six places) is 17/12/2026 (--day or today) | (6, ['18/12/2026', '18/12/2026', '18/12/2026', '18/12/2026', '18/12/2026', '18/12/2026'])
+ok   | the numbers of the new texts of D1, D2, D6 and D8 (run 128 on 18/12/2026, tree b17a914: 1319 collected, 1310 passed, 3 known failed, 0 new, 6 skipped, 43 subtests; journeys 37 files, 60 collected, 54 passed, 2 failed, 4 skipped) equal the facts file
+ok   | the measured tree written in the new texts is the head of the facts file: `b17a914` once in each status document and three times in the handbook
+ok   | the code tree equals the measured tree: git diff --name-only b17a914 HEAD -- . ':!docs' is empty
+ok   | the three pg failures are exactly the known failures of AD-44 and pg.new_failed is empty (facts of run 128)
+ok   | the five test functions of tests/browser_billing.py exist in the repository, are the five ids of the journeys arm of run 128, and none of them is red or skipped
+ok   | the two red journeys of run 128 are exactly the product-guide and the storyboard ids, none under tests/browser_billing.py, and the four skipped are strategy journeys of other modules
+ok   | «một hành trình đỏ mới kể từ lượt 113»: the product-guide id is absent from lab_journeys.failed of run 113 while the storyboard id is present there
+ok   | IMPLEMENTATION_STATUS.md: the lines naming AD-59 are still [7, 85] (same number of lines) and only [7, 85] differ from 253e07b
+ok   | IMPLEMENTATION_STATUS.md: the changed lines that carry links ([7]) link the handbook and name it once
+ok   | IMPLEMENTATION_STATUS.md L85: the table row keeps 3 cells, no cell empty, the first cell unchanged
+ok   | PR9-TRACEABILITY.md: the lines naming AD-59 are still [33] (same number of lines) and only [33] differ from 253e07b
+ok   | PR9-TRACEABILITY.md: the changed lines that carry links ([33]) link the handbook and name it once
+ok   | PR9-TRACEABILITY.md L33: the table row keeps 6 cells, no cell empty, the first cell unchanged
+ok   | PR9-TRACEABILITY.md L33: the status cell `in_progress` and the last cell «mở» stay (the business acceptance L4 is not reached)
+ok   | no test reads the content of the three documents
+ok   | the three documents are the whole change of this run (uncommitted on the working tree; when committed the only change on 253e07b, or a pristine clone before the patch)
+ok   | every commit the handbook names is an ancestor of HEAD
+ok   | no restore rehearsal of the billing line stands in evidence/AD-59 (the handbook says none was recorded)
+RESULT: names 313 of 313 names found; statement checks 44 ok, 7 failed

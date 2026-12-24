@@ -1,0 +1,28 @@
+=== 16:13:59 case red-mutresult attempt 1
+texts of the main session (both shapes in one file): REAL copy of r131-texts.json (sha256[:16] c2d27af429f10157)
+fictitious run lock: item=AD-61 started 2026-12-18T16:12:03 (release of run 130 at 11:20:34: gap 291 minutes); token fictitious
+item inputs: the REAL r131-item-files.txt, r131-doc-ready.txt and r131-matrix-row.txt of the tests agent
+=== 16:14:03 part A (rehearsal)
+A start 16:14:04
+REHEARSAL: no lock taken (run-begin is the main session's step), no model measure, no automation check, no facts scripts (the placeholder facts stand)
+RESULT: APPROVED
+A end 16:14:08
+=== 16:14:08 part ITEM (real)
+ tests/test_support_desk.py | 69 ++++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 180 insertions(+)
+tree of the item commit == tree of the clone commit: daa749535fc3177a309614e96da784303cf17699
+RESULT: APPROVED
+d253ed7 2026-12-18 16:14:53 +0700 AD-61 part one tests: the author clause of the two pointer triggers and the clock overwrite of the incident trigger 
+88b5a33 2026-12-18 11:20:26 +0700 AD-61 run 130 records: AD-61 opened by its 15-field sheet in section 8 before any code (first design decision in arc
+ITEM end 16:14:56
+real logs seeded: lab 31 passed in 83.68s (0:01:23), mutations 6 lines KILLED, default 801 passed, 524 skipped, 43 subtests passed in 741.24s (0:12:21) (lock 16:12:03, tree d253ed7)
+fault written: the mutation log says 5 of 6
+=== 16:14:57 part C dry (real)
+REHEARSAL: the model after-measure is NOT taken (its tool lists Docker containers; off limits in the records rehearsal); the placeholder of the setup stands
+THE FACTS STEP FAILED (1)
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r131-rec-w-red\tmp\r131.py", line 179, in <module>
+    assert (KILLED, TOTALM, GREEN, TOTALC) == (6, 6, 3, 3), MUT_RESULT.groups()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('5', '6', '3', '3')
+RED OK: the facts step refused the 5-of-6 mutation log (exit 1), no dry run, no write

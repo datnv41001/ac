@@ -1,0 +1,8 @@
+after the start: {"state": "queued", "ready_at": null, "last_error": null, "reserved_microusd": 0, "budget_microusd": 10000}
+report keys: ['approved_assets', 'budget_microusd', 'checkpoints', 'deliverable_id', 'graph', 'id', 'journal', 'last_error', 'plan', 'registry', 'reserved_microusd', 'source_registry', 'state']
+consume x3: [False, False, False]
+dispatch: False
+takes: ['NoneType', 'NoneType']
+db row: ('queued', '2026-12-12 16:48:29.900229+00', 0, 10000)
+dag nodes: [('director', 'director', '-infinity')]
+bodies: 0

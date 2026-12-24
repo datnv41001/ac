@@ -1,0 +1,11 @@
+…òng lặp foreground (không kết thúc phiên khi còn giữ khóa). Còn nợ từ phần hai: phép thử chèn đối thủ chỉ assert mã 409, nên hai nhánh `except IntegrityError` (sửa bản, kiểm) không phân biệt được với nhánh `except DBAPIError` kề cạnh — ở lượt 95 thêm assert câu chữ («already changed», «already found within scope») rồi mới ghi 6/6. Giữ quy định review lần thứ 11: tối đa 700 ký tự ở trường 10 và 500 ký tự ở trường 11 mỗi lượt; đối chiếu trường 10 và trường 11 với tệp phép thử b…
+
+NOT FOUND: đốt biến bị bắt (; 
+
+NOT FOUND: đốt biến bị bắt
+
+NOT FOUND: {HELD}
+
+NOT FOUND: nhánh  của sửa bản và kiểm không quan sát
+
+…QL lab 26 đạt, 4/6 đột biến bị bắt (`r94_mutate.py`; 2 nhánh do nhánh kề cạnh giữ, xem trường 11), ruff đạt. Bộ mặc định trên cây sạch `08940d2`: 1208 thu thập (746 đạt, 462 bỏ qua, 0 lỗi, 1296,41 s, xong lúc 15:10), sàn tăng 4 đạt và 4 bỏ qua. Ứng dụng báo lị…

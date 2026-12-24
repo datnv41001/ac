@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r132_evidence.py", line 181, in <module>
+    SUITE = f"Bộ mặc định không chạy trong lượt này (không commit hạng mục: cây mã bằng cây của sàn `{facts['old_head']}`); sàn giữ {facts['old_floor'][0]} thu thập ({facts['old_floor'][1]} đạt, {facts['old_floor'][2]} bỏ qua, {facts['old_floor'][3]} subtest)."
+                                                                                                      ~~~~~^^^^^^^^^^^^
+KeyError: 'old_head'

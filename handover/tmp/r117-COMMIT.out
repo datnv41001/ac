@@ -1,0 +1,15 @@
+All checks passed!
+warning: in the working copy of 'app/static/billing-desk.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'migrations/registry-runtime.lock.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/browser_billing.py', LF will be replaced by CRLF the next time Git touches it
+ app/billing.py                        |   5 +-
+ app/static/billing-desk.css           |  13 ++
+ app/static/billing-desk.js            | 184 +++++++++++++++++++++----
+ app/static/index.html                 |   3 +-
+ migrations/registry-runtime.lock.json |  19 +++
+ tests/browser_billing.py              | 244 +++++++++++++++++++++++++++++++++-
+ tests/test_billing_invoicing.py       |   8 +-
+ 7 files changed, 446 insertions(+), 30 deletions(-)
+802bb3b 2026-12-16 01:31:41 +0700 AD-59 part one page: Hoa don on #/billing — assumed prices, tax rates and invoices with issue and void, with its C
+5f73371 2026-12-16 01:30:20 +0700 AD-59 run 117 sheet: GET /plans returns the assumed prices and the Hoa don section of #/billing is specified in fiel
+COMMIT end 01:31:41

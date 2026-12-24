@@ -1,0 +1,11 @@
+r73b: ledger lines 21, archive lines 0, lesson lines 0, problems 0
+LEDGER
+| Hạng mục đang làm | `AD-19` đang làm (IN_PROGRESS) từ lượt 14:32 ngày 13/12/2026: phiếu lập ở mục 8 trước khi viết mã. Lượt này trước hết kết thúc giai đoạn bốn module trong sandbox (bộ mặc định có nhánh PostgreSQL đầy đủ chạy lại trên lab ở nền, báo cáo giai đoạn ở lưu trữ phần A); AD-06 đến AD-09 đã đóng ở mức L3 trong lab. Việc của AD-19 (tài liệu threat model cho bốn module, phép thử đọc tài liệu, dòng ma trận) ở các lượt sau. Mô tả ở bảng lượt của lưu trữ; việc kế ở dòng «Việc kế». `AD-35` chờ chủ dự án (AD-49, cách đọc câu cổng) |
+| AD-19 | 5 · Threat model cho bốn module mới của giai đoạn 3 | Tài liệu có trust boundary và phép thử; mở ở lượt 14:32 ngày 13/12/2026 (phiếu ở mục 8, khóa lượt lấy bằng mã `AD-19`); lượt mở cũng là lượt kết thúc giai đoạn bốn module | IN_PROGRESS |
+| Hạng mục của vòng tự động | 58 hạng mục (AD-00 đến AD-57): DONE 19, OPEN 35, IN_PROGRESS 1, BLOCKED 3 (AD-35, AD-49, AD-50; chờ chủ dự án) |
+250 chars | | AD-19 | 5 · Threat model cho bốn module mới của giai đoạn 3 | Tài liệu có trust boundary và phép thử; mở ở lượt 14:32 ngày 13/12/2026 (phiếu ở mục 8
+257 chars | | 1. Task ID | AD-19. Mỗi lượt của hạng mục lấy khóa với mã `AD-19`; nhãn `AD-19a`, `AD-19b` chỉ dùng trong tên log và bằng chứng. Lượt 73 (`AD-19a`) 
+1075 chars | | 2. Background | `docs/SECURITY_AND_GA_BLOCKERS.md` còn ô «Independent security review, threat model, load test and resilience exercises» chưa đánh d
+1114 chars | | 6. Scope | (1) Một tài liệu `docs/AMC-THREAT-MODEL-STAGE3.md` cho bốn module: tài sản; chủ thể (người của tenant theo vai, người liên hệ của khách, 
+662 chars | | 7. Non-scope | Không phải đánh giá bảo mật độc lập (chưa có reviewer độc lập; chủ dự án quyết). Không sửa mã của bốn module trừ khi phát hiện lỗi bả
+113 chars | ### AD-19 · Threat model cho bốn module mới của giai đoạn 3: hỗ trợ sự cố, thương mại, thanh toán, PR & Influence

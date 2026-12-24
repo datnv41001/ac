@@ -1,0 +1,1 @@
+Lượt 27 · AD-05: dựng lại lab sau khi máy khởi động lại (lược đồ 27, phép thử ở cấp SQL của lượt trước đạt lại); phép thử âm cho dòng 4 của ma trận — một lời dẫn trong đầu ra mô hình không đổi được vai trò, phạm vi, ngân sách hay quyết định duyệt — đạt trên SQLite và PostgreSQL lab, đỏ ở hai đột biến; script chốt dùng chung chạy đúng ở lượt thứ hai

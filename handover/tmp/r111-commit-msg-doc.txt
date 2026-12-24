@@ -1,0 +1,10 @@
+AD-60 module document: the withdrawal path of the influence line (version 7, route withdraw, the page button)
+
+docs/INFLUENCE-OPERATIONS.md now names migration 007_withdrawal.sql (three columns of the outcome, two constraints reset, one
+added, the column grant, two trigger functions replaced), the contract at [1..7], the route PUT .../outcomes/<id>/withdraw with
+its 200/409/422 answers (30 execution routes), the status withdrawn in the journey and the status table, the page button
+«Rút lại kết quả đo» and its audit event, the two test functions of the withdrawal and the startup test node id at version 7,
+the lab run 54/54 and the 8/8 mutations of run 109, the fingerprint eb3b1a83c3c1 and the last measured suite and journeys
+(run 110). The open boundary «a declared outcome cannot be withdrawn» is removed; the one about a reconciled outcome stays.
+Checked by command before the commit: 247 of 247 backticked names exist in the repository, 26 statement checks pass
+(r111_doccheck.py); the shape check of the tables passes. No code and no test changed.

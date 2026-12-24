@@ -1,0 +1,2 @@
+evidence of run 122: 53 files incl. summary-lines-122.txt; tools hashed: 82; evidence files hashed: 412; dry logs: 2 (2 ran through, 0 stopped); hold 1990 s
+skipped: ['skip lab-version-before-lock-122.txt (AD-59h-labver-before-lock.out absent)', 'skip readdelta-122.txt (no r122-readdelta*.txt in tmp)', 'skip scratch-arm-122-1-lab-1.log (a red arm; its log stays in $W/tmp)', 'skip scratch-arm-122-2-lab-1.log (a red arm; its log stays in $W/tmp)']

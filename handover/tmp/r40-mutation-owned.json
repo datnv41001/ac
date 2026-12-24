@@ -1,0 +1,1 @@
+{"file": "app/business_workspace.py", "after": "def owned_briefs(", "old": "return self.rows.filter_by(scope=self.brand, kind=\"brief\", actor=self.actor)", "new": "return self.rows.filter_by(kind=\"brief\")"}

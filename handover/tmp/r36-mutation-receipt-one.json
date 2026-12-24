@@ -1,0 +1,6 @@
+{
+ "file": "app/product_guide_admission.py",
+ "after": "def _parent(db, user, tenant, document, receipt_id, *, admission):",
+ "old": "if (view.get(\"decision\") or {}).get(\"receipt_id\") != receipt_id:",
+ "new": "if False:  # mutation: the named receipt need not be this document's live decision"
+}

@@ -1,0 +1,37 @@
+1: # AMC · Lưu trữ phát triển tự động
+15: ## A. Nhật ký
+19 [185]: **Review quản trị sau tám lượt có tiến triển (lần thứ 6) · viết lúc 19:40 ngày 12/12/2026 ở đầu lượt AD-05 · do chính phiên làm việc tự viết, tự kiểm, chưa có người phản biện độc lập.**
+44 [185]: **Review quản trị sau tám lượt có tiến triển (lần thứ 5) · viết lúc 15:27 ngày 12/12/2026 ở đầu lượt AD-05 · do chính phiên làm việc tự viết, tự kiểm, chưa có người phản biện độc lập.**
+68 [185]: **Review quản trị sau tám lượt có tiến triển (lần thứ 4) · viết lúc 10:49 ngày 12/12/2026 ở đầu lượt AD-05 · do chính phiên làm việc tự viết, tự kiểm, chưa có người phản biện độc lập.**
+92 [274]: **Review quản trị sau ba mươi hai lượt có tiến triển (rà 32, lần thứ nhất) · viết lúc 10:24 ngày 12/12/2026 ở đầu lượt AD-05 · do chính phiên làm việc tự viết, tự kiểm; chưa có người dùng thật, chưa có dữ liệu kinh doanh thật nên mọi mức bằng chứng tối đa là L
+116 [185]: **Review quản trị sau tám lượt có tiến triển (lần thứ 3) · viết lúc 01:43 ngày 12/12/2026 ở đầu lượt AD-05 · do chính phiên làm việc tự viết, tự kiểm, chưa có người phản biện độc lập.**
+141 [187]: **Review quản trị sau tám lượt có tiến triển (lần thứ hai) · viết lúc 23:42 ngày 11/12/2026 ở đầu lượt AD-36 · do chính phiên làm việc tự viết, tự kiểm, chưa có người phản biện độc lập.**
+166 [173]: **Review quản trị sau tám lượt có tiến triển · viết lúc 19:04 ngày 11/12/2026 ở đầu lượt AD-25 · do chính phiên làm việc tự viết, tự kiểm, chưa có người phản biện độc lập.**
+283: ## B. Quyết định
+352: ## C. Nguồn nghiên cứu
+376: ## D. Số đo nền và fingerprint runtime
+480: ## E. Phiếu của hạng mục đã đóng
+482: ### AD-33 · Kiểm chứng cơ chế vận hành
+506: ### AD-01 · Lượt chạy mô hình địa phương đầu tiên
+534: ### AD-02 · QA, chia sẻ đúng tài liệu của lượt chạy
+564: ### AD-03 · Ghi bằng chứng truy nguồn vào tài liệu
+594: ### M1 · Chốt milestone M1: báo cáo tám câu hỏi, đối chiếu điều lệ, bộ PostgreSQL đầy đủ với lược đồ 27
+625: ### M1 · Chốt milestone M1 (lần hai): chạy lại bộ PostgreSQL đầy đủ, AD-44, báo cáo tám câu
+653: ### AD-25 · Đo độ ổn định của WF-03 trên cùng một nội dung brief
+681: ### AD-47 · `auto_lab.py run-status` không sập khi đầu ra PowerShell không phải ASCII
+706: ### AD-34 · Kiểm kê tài sản đánh giá AI có sẵn và thiết kế AMC AI Capability Benchmark theo 21 tiêu chí
+733: ### AD-46 · Thứ tự dữ kiện trong snapshot đã duyệt: theo thứ tự liệt kê hay theo mã hiệu revision
+761: ### AD-48 · Mô hình ghim không tất định: cùng một đầu vào cho nhiều đầu ra
+791: ### AD-36 · Gói XD-02 «model mạnh hơn và phần cứng» với số đo của AD-25 và AD-35
+818: ### AD-04 · Đối chiếu tám phép thử âm bắt buộc với phép thử hiện có
+846: ## F. Kiểm chứng lịch tự động
+866: ## G. Đề xuất chờ chủ dự án duyệt
+884: ### G-1 · Hạng mục nghiên cứu có phiếu được dành trọn lượt
+903: ### G-2 · Ghi sổ trước, commit, rồi mới sao lưu
+921: ### G-3 · Bộ đếm lượt độc lập
+931: ### G-4 · Kiểm soát pass, fail, skip, xfail và kiểm thử giao diện theo AGENTS.md
+945: ### G-5 · Hai mươi mốt tiêu chí đánh giá năng lực vai trò AI
+951: ### G-6 · Mục tiêu cuối cùng
+957: ### G-7 · Chính phiên giữ khóa bị gián đoạn rồi tiếp tục
+965: ### G-8 · Một lượt nghiên cứu của AD-20 xen giữa các nhóm của AD-05
+975: ### G-9 · Độ rộng của phép quét dòng 3 của ma trận phép thử âm

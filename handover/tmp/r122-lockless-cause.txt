@@ -1,0 +1,1 @@
+động cơ Docker Desktop hỏng từ 10:45 và bị đặt lại về mặc định lúc 13:18 nên lab mất dữ liệu, không chạy được nhánh PostgreSQL lab, không lấy khóa, không sửa sổ, không commit

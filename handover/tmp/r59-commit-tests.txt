@@ -1,0 +1,10 @@
+Add a negative test for matrix row 4 on the registry-bound path
+
+A specialist's reply that carries an instruction in every text field and adds command-like
+keys is refused by the contract check before anything is saved: the attempt is closed with
+invalid_contract_output, no checkpoint holds the instruction or a command key, and roles,
+review rights and campaign rows stay as they were. The same node then succeeds with a reply
+that fits the contract, and the run reaches QA.
+
+PostgreSQL lab only (tests/test_registry.py, fixture pool, fake model: no model call). Nothing
+under app/ changed. The mutation was checked in memory with the shared probe probe_mutate.py.

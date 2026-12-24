@@ -1,0 +1,77 @@
+ok  ledger has 20 new lines: 20
+ok  one new line starting '| Hạng mục đang làm |': 1
+ok  Hạng mục đang làm carries once 'phần một hoàn chỉnh (`4b4d231`, `32daaa7`, `46a3240`, `b6b84ef`) và mã': 1
+ok  Hạng mục đang làm carries once 'ở `2882088`': 1
+ok  Hạng mục đang làm carries once 'lượt 86 lấy khóa bằng mã `AD-58` làm trang phần hai, tài liệu và đóng ': 1
+ok  Hạng mục đang làm carries once '`AD-35` chờ chủ dự án (AD-49, cách đọc câu cổng) |': 1
+ok  one new line starting '| Việc kế |': 1
+ok  Việc kế carries once 'Việc kế: trang phần hai (hợp đồng và phụ lục, mã ở `2882088`), tài liệ': 1
+ok  one new line starting '| Lượt trước |': 1
+ok  Lượt trước carries once '2026-12-14, 03:33 đến ': 1
+ok  Lượt trước carries once '`AD-58` (IN_PROGRESS), không gọi mô hình. Mã phần hai (`2882088`)': 1
+ok  Lượt trước carries once '`tests/test_contracts.py` (7 hàm): SQLite 6 đạt / 6 bỏ qua, PostgreSQL': 1
+ok  Lượt trước carries once 'Bộ mặc định trên `2882088`: 1171 thu thập, 729 đạt, 442 bỏ qua, 0 lỗi,': 1
+ok  Lượt trước carries once 'fingerprint `e988ca1723de` ghi.': 1
+ok  Lượt trước carries once 'lượt thứ mười hai liên tiếp, trong khi lượt vẫn tới |': 1
+ok  one new line starting '| Lịch |': 1
+ok  Lịch carries once '(lần kiểm gần nhất 14/12/2026 lúc 03:29)': 1
+ok  Lịch carries once 'ở đầu mười hai lượt 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84 và 85 l': 1
+ok  Lịch carries once '(lượt này mở lúc 03:33, 6 phút sau khi lượt 84 nhả khóa lúc 03:26:53)': 1
+ok  Lịch carries once 'Tám mươi lăm lượt định kỳ có khóa tính đến lượt này; trong đó tám mươi': 1
+ok  Lịch carries once 'trong khi cả mười hai lượt vẫn được kích hoạt và tới': 1
+ok  one new line starting '| Lab |': 1
+ok  Lab carries once 'năm dòng migration của support desk, thương mại, thanh toán, PR & Infl': 1
+ok  one new line starting '| Sàn test |': 1
+ok  Sàn test carries once 'trên cây `2882088` (mã phần hai của AD-58: `tests/test_contracts.py` 7': 1
+ok  Sàn test carries once '1171 phép thử thu thập, 729 đạt, 442 bỏ qua, 0 lỗi, 0 xfail, 43 subtes': 1
+ok  Sàn test carries once 'So với sàn trước đó (723 đạt, 436 bỏ qua): thêm 6 đạt và 6 bỏ qua': 1
+ok  Sàn test carries once 'Trước đó, lượt 03:26 ngày 14/12/2026 trên cây `b6b84ef` (': 1
+ok  one new line starting '| Fingerprint runtime |': 1
+ok  Fingerprint runtime carries once 'fingerprint mới nhất `e988ca1723de` ghi ở lượt 03:46 ngày 14/12/2026': 1
+ok  Fingerprint runtime carries once '203 fingerprint trong tệp khóa (3 lần append trong lượt); trước đó fin': 1
+ok  Fingerprint runtime carries once '200 fingerprint trong tệp khóa lúc đó;': 1
+ok  counter row 'Lượt đã lấy khóa, tính dồn' == 85
+ok  counter row 'Trong đó có tiến triển' == 84
+ok  counter row 'Lượt có tiến triển từ review 8 gần nhất' == 3
+ok  counter row 'Lượt có tiến triển từ lần rà 32 gần nhất' == 19
+ok  checkpoint carries once 'Việc ưu tiên: lượt 86 lấy khóa bằng mã `AD-58` (đang IN_PROGRESS; phần': 1
+ok  checkpoint carries once 'và của báo giá ở mức 3; ghi fingerprint runtime': 1
+ok  checkpoint carries once 'Lịch: ở đầu mười hai lượt 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84 v': 1
+ok  checkpoint carries once 'Đầu lượt 86 nếu vẫn báo như vậy': 1
+ok  section 7 row of AD-58 names run 85
+ok  grown fields in r85.py are 9, 10, 11, 14, 15: ['9', '10', '11', '14', '15']
+ok  field 9 carries once 'Bổ sung lượt 85: phần hai thêm hai bảng (`commercial_contracts`, `comm': 1
+ok  field 9 carries once '`migrations/quotes/003_contracts.sql` (`amc_acl.quote_versions` mức 3)': 1
+ok  field 10 carries once '(`2882088`): mã phần hai đạt trên SQLite và PostgreSQL lab; 4/4 đột bi': 1
+ok  field 10 carries once 'Chưa làm: trang phần hai với hành trình Chromium, tài liệu phần hai, c': 1
+ok  field 11 carries once 'Kết quả lượt 85: `tests/test_contracts.py` (7 hàm, 12 thu thập) đạt SQ': 1
+ok  field 11 carries once 'bộ mặc định 1171 thu thập (729 đạt, 442 bỏ qua, +6/+6)': 1
+ok  field 11 carries once 'fingerprint `e988ca1723de`. |': 1
+ok  field 14 carries once 'Thêm lượt 85: `$W/logs/AD-58f-contracts-red-sqlite.log`': 1
+ok  field 14 carries once 'công cụ `$W/tmp/r85_sheet.py`, `r85_widths.py`, `r85_mutate.py`, `r85.': 1
+ok  field 15 carries once 'Bàn giao từ lượt 85: mã phần hai ở `2882088`; lượt 86 lấy khóa bằng mã': 1
+ok  field 15 carries once 'đóng `AD-58` ở mức L3 trong lab. |': 1
+ok  one new line starting '| Kiểm thử |': 1
+ok  Kiểm thử carries once 'Mặc định 1171 phép thử trên SQLite: 729 đạt, 442 bỏ qua, 0 lỗi, 0 xfai': 1
+ok  one new line starting '| Kế tiếp |': 1
+ok  Kế tiếp ends with run 85
+ok  archive: 4 lines (4)
+ok  row has 6 cells: | 2026-12-14, 03:33 đến 03:56 | AD-58 | Mã phần hai của AD-5
+ok  row has 6 cells: | 14/12/2026 | Hợp đồng (`commercial_contracts`) lập từ một 
+ok  row has 2 cells: | Bộ mặc định trên SQLite, cây `2882088` (chỉ sổ điều hành c
+ok  row has 2 cells: | `tests/test_contracts.py` trên SQLite và PostgreSQL lab (`
+ok  one lesson line 136: ['136. Hai bài']
+ok  fingerprint matches lock file
+ok  gone: 'ở đầu mười một lượt 74' (0)
+ok  gone: 'trong khi cả mười một lượt vẫn được kích hoạt' (0)
+ok  gone: 'Tám mươi bốn lượt định kỳ' (0)
+ok  gone: 'tám mươi ba lượt có tiến triển' (0)
+ok  gone: 'Đầu lượt 85 nếu vẫn báo như vậy' (0)
+ok  gone: '200 fingerprint trong tệp khóa;' (0)
+ok  gone: 'và của báo giá ở mức 2;' (0)
+ok  gone: 'Việc kế: hợp đồng và phụ lục của `AD-58` (mở rộng phiếu trước mã)' (0)
+ok  gone: '| Lượt đã lấy khóa, tính dồn | 84 |' (0)
+ok  gone: '| Trong đó có tiến triển | 83 |' (0)
+ok  gone: '| Lượt có tiến triển từ review 8 gần nhất | 2 |' (0)
+ok  gone: '| Lượt có tiến triển từ lần rà 32 gần nhất | 18 |' (0)
+BAD checks: 0

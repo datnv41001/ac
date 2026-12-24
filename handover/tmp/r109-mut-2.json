@@ -1,0 +1,1 @@
+{"file": "app/influence_execution.py", "after": "def withdraw_outcome(", "old": "\"The outcome is already withdrawn; it takes no change\"", "new": "\"The outcome takes no change\""}

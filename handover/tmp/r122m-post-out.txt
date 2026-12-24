@@ -1,0 +1,15 @@
+token scan exit 0 | files scanned 180194 | files holding the token 1 ['logs/AD-59h-run-begin.out'] || SCAN clean
+spot check exit 0 | RESULT: spot check 44 ok, 0 red
+
+seed 1: exit 0 | seed 1: 2 of 44 checks RED: counters [123, 120, 2, 45, 7, 23] | facts file agrees with the ledger: counters, item commit, sheet co
+seed 2: exit 0 | seed 2: 1 of 44 checks RED: «Hạng mục đang làm»: AD-59 IN_PROGRESS, parts one and two complete
+seed 3: exit 0 | seed 3: 1 of 44 checks RED: the not-made list of field 10 stands once in the ledger (seed 3 do
+seed 4: exit 0 | seed 4: 1 of 44 checks RED: «Sàn test»: NEW floor head on the item commit with the moved numbe
+seed 5: exit 0 | seed 5: 1 of 44 checks RED: TWO decision rows on top of part B: the design of part three (6 ce
+seed 6: exit 0 | seed 6: 1 of 44 checks RED: «Sàn test»: NEW floor head on the item commit with the moved numbe
+seed 7: exit 0 | seed 7: 1 of 44 checks RED: «Fingerprint runtime» has a NEW head: e7000ae9da77 no. 221 (record
+seed 8: exit 0 | seed 8: 1 of 44 checks RED: TWO decision rows on top of part B: the design of part three (6 ce
+seed 9: exit 0 | seed 9: 1 of 44 checks RED: the lab row of the ledger names level 4 with the sentence about th
+labels exit 0 | DAY=2026-12-17 | STARTED=14:52 | AT=15:25 | RELEASE=15:25:19
+evidence exit 0 | evidence of run 122: 53 files incl. summary-lines-122.txt; tools hashed: 82; evidence files hashed: 412; dry logs: 2 (2 ran through, 0 stopped); hold 1990 s || skipped: ['skip lab-version-before-lock-122.txt (AD-59h-labver-before-lock.out absent)', 'skip readdelta-122.txt (no r122-readdelta*.txt in tmp)', 'skip scratch-arm-122-1-lab-1.log (a red arm; its log stays in $W/tmp)', 'skip scratch-arm-122-2-lab-1.log (a red arm; its log stays in $W/tmp)']
+post-release steps done

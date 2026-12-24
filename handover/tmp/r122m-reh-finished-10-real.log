@@ -1,0 +1,86 @@
+NOTE: /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r122-records-clone exists from an earlier attempt; this attempt clones into /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r122-records-clone-29
+=== setup (finished, attempt 10, clone /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r122-records-clone-29) ===
+lab-rebuild logs copied: 12
+placeholder item files under tmp/r122-w/tmp/r122-placehold: migrations/billing/004_payments.sql (new placeholder, 1904 chars); migrations/billing_contract.py (52416d8 copy patched); migrations/apply.py (52416d8 copy patc
+lock of this run: item=AD-59 started 2026-12-17T14:35:03 (release of run 121 at 09:36:46: gap 1738 minutes)
+default-suite log: complete, 1281/782/499/43, mtime lock + 39 minutes (finished mode)
+placeholder lab/model/automation logs written; sqlite-1.log, ruff.log, fp checks, sheet-write, write, guard, docshape, dupecheck, dry logs come from the REAL rehearsal steps
+r122-w ready under C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r122-w
+default-suite placeholder body replaced by the REAL rehearsal log of the main session: 794 passed, 516 skipped, 43 subtests passed in 687.24s (0:11:27)
+item files taken from: /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r122-clone
+=== part A (rehearsal: the REAL fingerprint check at the head) ===
+A start 14:37:05
+REHEARSAL: no lock taken, no model measure, no automation check
+RESULT: APPROVED
+A end 14:37:09
+=== SHEET (real amendment + commit on the clone) ===
+sheet growth in whole-run characters: field 8 +3136, field 9 +442, field 11 +246 (cap 500, note budget left 254); fields 10 and the rest stand at 0
+r122s: ledger lines 3, archive lines 0, lesson lines 0, problems 0
+written
+sheet commit 9b73572 (2026-12-17 14:37:09 +0700) written to r122-sheet-commit.txt
+9b73572 AD-59 run 122 sheet: part three written into fields 8, 9 and 11 before the code (payments gateway, refunds, dunning, 004_payments.sql, tests)
+SHEET end 14:37:10
+=== FP (real check APPROVABLE + real append + real targeted tests on SQLite) ===
+?? migrations/billing/004_payments.sql
+?? tests/test_billing_payments.py
+RESULT: APPROVABLE
+RESULT: APPROVED
+Record this fingerprint, the commit and the reason in the development ledger.
+RESULT: APPROVED
+sqlite targeted exit 0
+SKIPPED [1] tests\test_billing_payments.py:795: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+38 passed, 43 skipped in 39.81s
+pytest exit=0
+REHEARSAL END (no lab up/migrate, no lab arm; the placeholder lab log stands)
+FP end 14:38:06
+=== the lab placeholder takes the REAL numbers of the SQLite run and the sheet commit (before COMMIT reads them) ===
+lab placeholder rewritten: tree 9b73572+part3, 81 passed on the lab arm (SQLite 38 passed 43 skipped)
+=== COMMIT (real ruff + real item commit + the committed-tree check) ===
+ tests/test_billing_payments.py        | 814 ++++++++++++++++++++++++++++++
+ 12 files changed, 2724 insertions(+), 39 deletions(-)
+20ae79f 2026-12-17 14:38:11 +0700 AD-59 part three code: assumed gateway, payments, refunds and dunning — 004_payments.sql raises the billing line t
+9b73572 2026-12-17 14:37:09 +0700 AD-59 run 122 sheet: part three written into fields 8, 9 and 11 before the code (payments gateway, refunds, dunning,
+52416d8 2026-12-16 09:36:36 +0700 AD-59 run 121 records: tests and mutations of part two at 9e40027 (17 of 17 except/refusal mutations killed on the l
+COMMIT end 14:38:11
+default placeholder rewritten: tree 20ae79f uncommitted=0
+re-stamped 9 logs of the rehearsal workspace: append at 14:34:26, default suite last at 14:38:06
+tool in workspace identical: run_close.py
+tool in workspace identical: run_docs_lib.py
+tool in workspace identical: r122.py
+tool in workspace identical: r122_messages.py
+tool in workspace identical: r122_sheet.py
+tool in workspace identical: r122_spotcheck.py
+lab placeholder rewritten: tree 9b73572+part3; item commit 20ae79f; default tree 20ae79f
+tree 9b73572+part3 uncommitted=12 | AD-59 part three, targeted tests on the lab branch (env sourced, AMC_TEST_PG=1), started 14:35:40 on 2026-12-17
+tree 20ae79f uncommitted=0 | default suite (SQLite), AMC_TEST_PG unset, started 14:35:30 on 2026-12-17
+=== dry run of r122.py (finished) — part C without WRITE=1 stops here for the preview reading ===
+REHEARSAL: the model after-measure is NOT taken (its tool lists Docker containers; off limits in the records rehearsal); the placeholder of the setup stands
+dry run exit 0 (log /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r122-w/logs/AD-59h-dry-1.out)
+r122: ledger lines 23, archive lines 6, lesson lines 1, problems 0
+dry run complete
+STOP HERE: the main session reads /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r122-w/tmp/r122_preview.txt span by span, then re-runs with WRITE=1
+C end 14:38:14
+preview lines: 42
+=== part C (WRITE=1: real write on the clone, dupecheck, shape check, guard, messages, records commit) ===
+tally folded: 45
+record documents with 0 unterminated rows: 3
+protected ledger sections identical to HEAD: 6
+sections changed: ['## 0. Trạng thái hiện tại', '## 7. Hạng mục', '## 8. Phiếu hạng mục đang làm', '## 11. Rủi ro và blocker', '## 12. Bảng điều khiển và chi phí']
+archive numstat: 0 removed, 6 added
+token and secret scan of the diff: clean
+counters [122, 120, 2, 45, 7, 23] | items 62 | DONE 25
+records subject: 561 chars | body 2887 chars | head 20ae79f | message at C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r122-w\tmp\r122-commit-msg-records.txt
+c81b4f8 2026-12-17 14:38:17 +0700 AD-59 run 122 records: code of part three at 20ae79f (assumed gateway in process, payments with 
+20ae79f 2026-12-17 14:38:11 +0700 AD-59 part three code: assumed gateway, payments, refunds and dunning — 004_payments.sql raise
+9b73572 2026-12-17 14:37:09 +0700 AD-59 run 122 sheet: part three written into fields 8, 9 and 11 before the code (payments gatewa
+52416d8 2026-12-16 09:36:36 +0700 AD-59 run 121 records: tests and mutations of part two at 9e40027 (17 of 17 except/refusal mutat
+REHEARSAL END (no backup, no release)
+C end 14:38:17
+=== release simulated (backup/HEAD updated, fictitious lock removed, fictitious release log) ===
+=== spot check (finished) ===
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r122-w\tmp\r122_spotcheck.py", line 195, in <module>
+    and f"lab dựng lại từ rỗng lúc {LB_['rebuild_at']} ngày {LB_['rebuild_day']} sau lần reset Docker Desktop ngày {ST_['day']}" in cp
+                                    ^^^
+NameError: name 'LB_' is not defined
+SPOTCHECK RED

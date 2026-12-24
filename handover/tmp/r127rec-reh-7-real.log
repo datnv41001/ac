@@ -1,0 +1,137 @@
+NOTE: /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r127-records-clone exists from an earlier attempt; this attempt clones into /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r127-records-clone-7
+=== setup (attempt 7, clone /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r127-records-clone-7) ===
+input copy r127-journey-red.log: sha256[:16] 06cd5d0d27143d4f
+input copy agent-127-read.txt: sha256[:16] 182b0f267640e9d6
+input copy r127m-usage-agents.json: sha256[:16] 58be2b74e5e35459
+input copy r127-texts.json: sha256[:16] 035586fb786d7aa9 (the REPAIRED file, byte-identical; the note of field 11 fills to 183 characters)
+input copy r127-page/texts.json: sha256[:16] e6ecf8da76a7a1de
+automation log: COPIED from the REAL logs/AD-59l-automation.log of run 126
+runtime check placeholders copied from run 126 (same fingerprint; part A and the item-commit step overwrite them with the REAL checks of the clone)
+fictitious run-begin token (32 hex, not a token of any run) 68c86195296d7001da007a76d2564546
+lock of this run: item=AD-59 started 2026-12-18T02:35:42 (release of run 126 at 01:04:49: gap 90 minutes)
+model logs: placeholders `before: 0` / `after: 0`; no lab/sqlite/migrate placeholder: this run runs no lab suite and no migrate
+journey-1 placeholder log written (REHEARSAL, «5 passed in 0.01s»); r127rec_rehrun.sh re-stamps its tree line after the item commit
+screens-127 placeholders: 12 note-*.png (empty) + browser-observations-refund-note.json (placeholder)
+default-suite log: COPIED from the main session's rehearsal log tmp/r127m-w0/logs/AD-59m-reh-default-1.log (finished; .done written)
+r127-agent-w ready under C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r127-agent-w (item files: CURRENT from tmp/r127-clone via the main session's r127_copy.sh)
+item files taken from: /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r127-clone (CURRENT, commit 38ab5ce)
+=== part A (rehearsal: the REAL fingerprint check at the head of the clone, the red log copied byte for byte) ===
+A start 02:45:43
+REHEARSAL: no lock taken (run-begin is the main session's step), no model measure, no automation check
+RESULT: APPROVED
+red journey log copied byte for byte (2309 bytes)
+A end 02:45:47
+=== SHEET (fields 8 and 11 before the page) ===
+sheet growth in whole-run characters: field 8 +1283, field 11 +271 (cap 500, note budget left 229); fields 10 and the rest stand at 0
+r127s: ledger lines 2, archive lines 0, lesson lines 0, problems 0
+written
+sheet commit 8410c45 (2026-12-18 02:45:48 +0700) written to r127-sheet-commit.txt
+8410c45 AD-59 run 127 sheet: the note of a refund decision on the page written into fields 8 and 11 before the page (the fifth journey red on the old page first)
+SHEET end 02:45:48
+=== DOC (the main session's item-commit tool in REHEARSAL mode: five files, two document checks, two runtime checks, ruff, item commit) ===
+ docs/IMPLEMENTATION_STATUS.md |   2 +-
+ docs/PR9-TRACEABILITY.md      |   2 +-
+ tests/browser_billing.py      | 236 ++++++++++++++++++++++++++++++++++++++++++
+ 5 files changed, 251 insertions(+), 10 deletions(-)
+29c85be 2026-12-18 02:45:55 +0700 AD-59 page of the decision note: the refund lists of #/billing carry the note of a decision — the fifth journey re
+8410c45 2026-12-18 02:45:48 +0700 AD-59 run 127 sheet: the note of a refund decision on the page written into fields 8 and 11 before the page (the fif
+38ab5ce 2026-12-18 01:04:41 +0700 AD-59 run 126 records: the operations handbook docs/BILLING-OPERATIONS.md and the SAA-05 lines of the two status doc
+document check (committed tree) exit 0
+the two document checks are identical from line 2 on
+RESULT: APPROVED
+item commit 29c85be recorded in /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r127-agent-w/tmp/r127-item-commit.txt
+DOC end 02:45:59
+item commit 29c85be
+=== re-stamp the placeholder journey and default logs with the rehearsal item commit (marked REHEARSAL) ===
+re-stamped: journey-1 and default-1 first lines now carry tree 29c85be
+tool in workspace identical: run_close.py
+tool in workspace identical: run_docs_lib.py
+tool in workspace identical: r127.py
+tool in workspace identical: r127_messages.py
+tool in workspace identical: r127_spotcheck.py
+tool in workspace identical: r127_evidence.py
+tool in workspace identical: r127_title.py
+tool in workspace identical: r127_previewdiff.py
+tool in workspace identical: r127_sheet.py
+=== dry run of r127.py — part C without WRITE=1 stops here for the preview reading ===
+C start 02:46:01 | lock started 2026-12-18T02:35:42
+REHEARSAL: the model after-measure is NOT taken (its tool lists Docker containers; off limits in the records rehearsal); the placeholder of the setup stands
+dry run exit 0 (log /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r127-agent-w/logs/AD-59m-dry-1.out)
+r127: ledger lines 18, archive lines 1, lesson lines 0, problems 0
+dry run complete
+STOP HERE: the main session reads /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r127-agent-w/tmp/r127_preview.txt span by span, then re-runs with WRITE=1
+C end 02:46:02
+preview lines: 31
+=== preview diff against the records of run 126 (read by the main session in the real run) ===
+175 lines (177 wrapped), 45811 chars -> r127-previewdiff.txt
+=== part C (WRITE=1: the wait on the .done of the setup, dupecheck, real write, shape check, guard, messages, records commit) ===
+written
+record documents with 0 unterminated rows: 3
+guard counters from the closing: GUARD 127 125 2 45 4 28 62 25
+protected ledger sections identical to HEAD: 6
+sections changed: ['## 0. Trạng thái hiện tại', '## 7. Hạng mục', '## 8. Phiếu hạng mục đang làm', '## 12. Bảng điều khiển và chi phí']
+archive numstat: 0 removed, 1 added
+token and secret scan of the diff: clean
+counters [127, 125, 2, 45, 4, 28] | items 62 | DONE 25
+records subject: 737 chars | body 2211 chars | head 29c85be | message at C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r127-agent-w\tmp\r127-commit-msg-records.txt
+records commit touches: docs/AMC-AUTO-DEV-ARCHIVE.md docs/AMC-AUTO-DEV-LEDGER.md 
+8e88bb0 2026-12-18 02:46:27 +0700 AD-59 run 127 records: the page shows the note of a refund decision at 29c85be (app/static/billi
+29c85be 2026-12-18 02:45:55 +0700 AD-59 page of the decision note: the refund lists of #/billing carry the note of a decision — 
+8410c45 2026-12-18 02:45:48 +0700 AD-59 run 127 sheet: the note of a refund decision on the page written into fields 8 and 11 befo
+38ab5ce 2026-12-18 01:04:41 +0700 AD-59 run 126 records: the operations handbook docs/BILLING-OPERATIONS.md and the SAA-05 lines o
+REHEARSAL END (no backup, no release)
+C end 02:46:27
+=== release simulated (backup/HEAD updated, fictitious lock removed, fictitious release log) ===
+=== spot check (REAL item files, CURRENT clone) ===
+ok  sheet commit is 8410c45, item commit is 29c85be, records commit is 8e88bb0
+ok  the sheet commit holds the ledger only and the item commit exactly the five files (5)
+ok  records commit touches the ledger and the archive only, no lesson in this run ['docs/AMC-AUTO-DEV-ARCHIVE.md', 'docs/AMC-AUTO-DEV-LEDGER.md']
+ok  the ledger of the records commit rewrites, the archive only gains lines, the lessons file untouched
+ok  branch main, tree clean, no lock, backup == HEAD (8e88bb0)
+ok  no lab suite, no append, no migrate log of this label exists (0 found)
+ok  the journey file only grows (236	0	tests/browser_billing.py)
+ok  counters [127, 125, 2, 45, 4, 28] (no lockless run happened between the runs: the tally fold stays)
+ok  the note of the review counter keeps review 15 of run 123 (no reset this run)
+ok  «Lịch»: the review clause keeps review 15 with review 16 at run 131, the totals in words read 127 and 125, the two latest runs are 126 and 127 with the gap, the ordinal is «sáu»
+ok  the ordinal of the streak: no «lượt thứ năm liên tiếp» remains and exactly three «lượt thứ sáu liên tiếp» stand (Lượt trước, Lịch, checkpoint)
+ok  «Lượt trước» names this run with its times, the sheet and item commits, the page sentence, the document check, the floor that keeps and no fingerprint
+ok  «Lượt trước» carries the no-new-fault intro of this run's read, the carried block, the run-126 history and the still-open reports re-verified by command
+ok  «Hạng mục đang làm»: the page sentence inserted after the handbook sentence, the plan now names the closing run 128, the carried wording item stands once
+ok  «Việc kế»: the plan head names the closing run 128, the carried decision count 12 stands, review 16 and ra 32 open at 131
+ok  «Kế tiếp»: the run-127 segment appended to the last segment with the item commit, the journey verdict and the floor numbers
+ok  «Fingerprint runtime» stands as run 126 wrote it (no append this run)
+ok  «Sàn test»: the new head names this run (02:04 ngày 18/12/2026, cây 29c85be) with the same numbers as the demoted head 1319/798/521/43
+ok  «Sàn test»: the demoted run-125 head stands right behind the new one («Trước đó, lượt 23:26 ngày 17/12/2026 trên cây sạch `13eddc9`») with its own numbers kept, no doubled lead
+ok  «Kiểm thử», «Lab», «Bộ đầy đủ có PostgreSQL» and the item summary row stand as run 126 wrote them
+ok  section 7: AD-59 still IN_PROGRESS, the page named, only the closing run left
+ok  sheet: field 5 names the item commit over the sheet commit and the records of run 126 with the fingerprint kept and the floor kept, field 10 the page progress ending «Chưa làm: lượt đóng hạng mục.», field 13 the three docum
+ok  only fields 5, 8, 10, 11, 13, 14, 15 grew — 8 and 11 carry the sheet amendment, the rest the records ({'5': 574, '8': 1283, '10': 395, '11': 454, '13': 275, '14': 260, '15': 434}), field 10 within the cap of 700 and field 11 within th
+ok  checkpoint: written at 02:46 on 18/12/2026, priority of run 128 (the closing run), the run-127 sentence before the run-126 sentence, review 16 and ra 32 at 131, the pointers of «Bắt đầu bằng» swapped
+ok  items 62: {'BLOCKED-OWNER': 3, 'DONE': 25, 'IN_PROGRESS': 1, 'OPEN': 33}
+ok  journal: the row of run 127 on top (6 cells), then the row of run 126, then run 125
+ok  part B: no decision row added by this run, the name count of the AD-59 rows is 13 (the number the carried item states)
+ok  no measurement row and no fingerprint-table row added by this run (the archive gained the journal row only)
+ok  the lessons file untouched by this run (no lesson)
+ok  committed document check: tree 29c85be uncommitted=0, 311 of 311 names, 32 statements ok
+ok  the working-tree check agrees (tree 8410c45 uncommitted=5, identical from line 2 on)
+ok  model calls before and after: 0
+ok  automation log: one IDENTICAL line, enabled 1, status active; the masked lock copy names item AD-59
+ok  runtime lock file carries 223 fingerprints, newest 8102935b98cf…, the three checks APPROVED, no append log
+ok  the journey logs: the fifth red on the old page (1 failed) and five green under the lock on the item commit
+ok  the default suite on the item commit keeps the floor (1319 passed 798, skipped 521, subtests 43)
+ok  the release of run 126 and the release of this run are both in the workspace logs
+ok  facts file agrees with the ledger: counters, item commit, sheet commit, floor, doccheck numbers, no append, items tally
+ok  the reader report of this run sits in the workspace tools and states the full coverage and the character reconciliation
+RESULT: spot check 40 ok, 0 red
+=== spot check with the seeds (each must go red) ===
+seed 1: 2 of 40 checks RED: counters [128, 125, 2, 45, 4, 28] (no lockless run happened between the runs: the tally fold stays)
+seed 2: 2 of 40 checks RED: journal: the row of run 127 on top (6 cells), then the row of run 126, then run 125
+seed 3: 1 of 40 checks RED: «Lượt trước» names this run with its times, the sheet and item commits, the page sentence, the document check, the floor that keeps and no fingerprint
+seed 4: 1 of 40 checks RED: «Hạng mục đang làm»: the page sentence inserted after the handbook sentence, the plan now names the closing run 128, the carried wording item stands once
+seed 5: 1 of 40 checks RED: «Sàn test»: the new head names this run (02:04 ngày 18/12/2026, cây 29c85be) with the same numbers as the demoted head 1319/798/521/43
+seed 6: 1 of 40 checks RED: sheet: field 5 names the item commit over the sheet commit and the records of run 126 with the fingerprint kept and the floor kept, field 10 the page progress ending «Chư
+seed 7: 1 of 40 checks RED: checkpoint: written at 02:46 on 18/12/2026, priority of run 128 (the closing run), the run-127 sentence before the run-126 sentence, review 16 and ra 32 at 131, the pointer
+=== evidence (post-release tool on the simulated release) ===
+evidence of run 127: 30 files incl. summary-lines-127.txt and labels-127.txt; tools hashed: 10; evidence files hashed: 32; dry logs: 1 (1 ran through, 0 stopped); hold 645 s
+skipped: ['skip backup-127.log (AD-59m-backup.log absent)', 'skip release-title-127.txt (r127-release-title.txt absent)', 'skip release-text-127.txt (r127-release-text.txt absent)']
+rehearsal REAL (attempt 7) end 02:46:36

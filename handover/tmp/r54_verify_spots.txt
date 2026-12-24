@@ -1,0 +1,41 @@
+=== test_storyboard_distribution.py 144-166
+144: 
+145:     body = dict(request_id=uuid4().hex, storyboard_document_id=trace["deliverable_id"], expected_run_id=rid,
+146:                 expected_revision=edition["revision"], expected_content_digest=edition["content_digest"],
+147:                 expected_landing_digest=landing["digest"], style="parts")
+148:     reject("other_customer", put(root, body, lab.cases[1][2]), 404)
+149:     reject("foreign_tenant", put(root, body, lab.y), 404)
+150:     if release == 2:
+151:         # One agency owner can read both customers. Even identical synthetic
+152:         # briefs and product names must never join across the two client IDs.
+153:         other = copy(lab)
+154:         other.cases = [lab.cases[1], lab.cases[0], *lab.cases[2:]]
+155:         _, _, _, _, _, foreign = start(other, case, **args)
+156:         for stage in ("director", "content", "storyboard"):
+157:             work(other, foreign["id"], stage, [])
+158:         foreign_doc, foreign_qa = doc_and_decision(other, base, owner, foreign["id"])
+159:         reject("agency_owner_cross_client_source", put(root, body | {
+160:             "expected_run_id": foreign["id"], "storyboard_document_id": foreign_doc.rsplit("/", 1)[-1],
+161:             "expected_revision": foreign_qa["expected_qa_revision"], "expected_content_digest": foreign_qa["expected_content_digest"]}), 404)
+162:     reject("stale_revision", put(root, body | {"expected_revision": original["expected_qa_revision"]}), 412)
+163:     binding = accepted(put(root, body))
+164:     assert accepted(put(root, body)) == binding
+165:     reject("reused_request_changed_style", put(root, body | {"style": "route"}), 409)
+166:     dist = root + "/" + binding["id"]
+=== visits/submissions handlers
+app/production_studios.py:420:@router.post("/{pid}/visits")
+app/storyboard_distribution.py:209:@router.post("/{ident}/visits")
+=== test_production_studios.py 140-152
+140:                     assert post(owner, result + "/submissions", form | {"answers": {k:v for k,v in answers.items() if k != field["id"]}}).status_code == 422
+141:             assert post(owner, result + "/submissions", form | {"answers": answers | {"undeclared": "x"}}).status_code == 422
+142:             first = contract["fields"][0]
+143:             wrong = str(answers[first["id"]]) if first["type"] == "integer" else False
+144:             assert post(owner, result + "/submissions", form | {"answers": answers | {first["id"]: wrong}}).status_code == 422
+145:             assert post(owner, result + "/submissions", {"request_id": uuid4().hex, "visit_id": visit["entity_id"],
+146:                         "quantity": 3, "place": "north", "days": 7}).status_code == 422
+147:             assert post(buyer, result + "/submissions", form).status_code == 404
+148:             assert post(owner, result + "/submissions", form | {"email": "real@example.invalid"}).status_code == 422
+149:             assert post(owner, result + "/submissions", form | {"quantity": 0}).status_code == 422
+150:             assert post(decision, result + "/submissions", form).status_code == 409
+151:             submitted = accepted(post(owner, result + "/submissions", form))
+152:             assert submitted["kind"] == action and submitted["value"]["landing_digest"] == item["digest"]

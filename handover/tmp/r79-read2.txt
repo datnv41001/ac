@@ -1,0 +1,147 @@
+===== THREAT MODEL: headings (15 lines)
+1	# AMC · Threat model của bốn module trong sandbox (AD-19)
+7	## 1. Cách đọc và nguồn
+15	## 2. Tài sản (a)
+26	## 3. Chủ thể và phạm vi (b)
+35	## 4. Ranh giới tin cậy (c)
+47	## 5. Từng điểm cuối (d)
+49	### 5.1 Hỗ trợ sự cố (SAA-09)
+64	### 5.2 Thương mại (AGY-03)
+76	### 5.3 Thanh toán (SAA-05, sandbox không có nhà cung cấp thanh toán)
+89	### 5.4 PR & Influence (MKT-14)
+103	## 6. Dạng đe dọa (e)
+105	### 6.1 Tám dòng phép thử âm bắt buộc
+118	### 6.2 Dạng đe dọa riêng của bốn module
+131	## 7. Chỗ thiếu (f)
+147	## 8. Thách thức dành cho người phản biện
+===== THREAT MODEL: lines naming webhook, AD-56 or row 5 (1 lines)
+113	| 5 | Failed/replayed webhooks cannot duplicate ad spend, postings, emails or invoices. | Bốn module không có webhook. Phần «gửi lại»: `request_key` kèm digest duy nhất theo tenant và người gửi (`uq_support_incidents_request`, `uq_sow_documents_request`, `uq_influence_briefs_request`, `uq_work_grants_request`); một chữ ký hoặc lần duyệt cho một bản; một lần xác nhận cho một điều kiện | `tests/test_billing.py::test_every_staff_write_leaves_one_audit_event_and_a_replay_leaves_none`; phần webhook là AD-56 |
+===== MATRIX: headings (5 lines)
+1	# AMC · Ma trận phép thử âm bắt buộc ↔ phép thử hiện có
+20	## Dòng thiếu, xếp cho AD-05
+32	## Dòng thêm bởi AD-05
+232	## Dòng thêm bởi AD-19
+249	## Kiểm lại
+===== MATRIX: lines outside lines 9-18 naming webhook, AD-56 or «dòng 5» (5 lines)
+26	5. Webhook thất bại hoặc gửi lại không nhân đôi chi tiêu quảng cáo, bài đăng, thư, hóa đơn; viết cùng với bộ nhận webhook đầu tiên.
+228	Dòng 7 và dòng 2 sau lượt 60: dòng 7 «có» cho đường workforce cổ điển (lượt 28) và cho đường có registry binding (lượt 60); dòng 2 có phép thử cho cả hai chiều của duyệt đơn giá (người duyệt của chính khách đó từ lượt 57, người duyệt của khách kia từ lượt 60) và cho các đường duyệt khác từ các lượt trước. Sau lượt này chín dòng thiếu của ma trận đều có phép thử hoặc lý do: dòng 5 chờ bộ nhận webhook đầu tiên, trường hợp tenant tạm ngưng của dòng 6 chờ AD-52. Chưa đo: ở PostgreSQL câu tra `Client
+230	Trạng thái sau AD-05 (đóng ở lượt 61 lúc 01:00 ngày 13/12/2026, khi chốt M3): bảy trong chín dòng thiếu có phép thử (dòng 1, 2, 3, 4, 7, 8 và phép thử ở cấp SQL của dòng 9); hai dòng còn phần đóng bằng lý do và đã có hạng mục: dòng 5 chờ bộ nhận webhook đầu tiên (AD-56), trường hợp tenant tạm ngưng của dòng 6 chờ AD-52. Bảng tám dòng ở đầu tệp giữ đánh giá của lượt 00:22 ngày 12/12/2026; Bảng «Dòng thêm bởi AD-05» có 43 dòng cho 44 phép thử trong 25 lượt có ghi dòng; 7 dòng chỉ có nhánh PostgreS
+234	Phần này chỉ thêm dòng cho bốn module của giai đoạn 3 (hỗ trợ sự cố, thương mại, thanh toán, PR & Influence) trong sandbox, không sửa các dòng ở trên. Mỗi dòng dẫn tới một phép thử âm có thật; commit là commit đưa phép thử vào repo (đọc từ Git); kết quả đo ở lượt 75 ngày 13/12/2026 trên cây có cùng mã của bốn module với lượt mở và lượt giao diện (`$W/logs/AD-19c-four-sqlite.log` và `$W/logs/AD-19c-four-pg.log` với `AMC_TEST_PG=1`). Phép thử `tests/test_threat_model_stage3.py` đọc mục này ở mỗi l
+243	| 75 | `752e3d6` | 5 (phần gửi lại) | `tests/test_billing.py::test_every_staff_write_leaves_one_audit_event_and_a_replay_leaves_none` | đạt | đạt | Gửi lại cùng nội dung trả về đúng thuê bao cũ và đúng lần cấp việc cũ, không sinh sự kiện audit mới; yêu cầu bị từ chối không sinh sự kiện; cấp việc sau khi hủy nhận 403 (bốn module không có webhook; phần webhook là AD-56) |
+===== tests/test_threat_model_stage3.py (whole file) (116 lines)
+1	"""AD-19: the threat model of the four sandbox modules of stage 3 stays tied to the code it describes.
+2	
+3	The document is read, never imported. Every API operation of the four modules (read from their routers) is named in the document
+4	with the roles that may call it and at least one proving test; every test the document cites exists in the repository as a file
+5	and a function; every audit event, row policy and trigger function of the four modules is named; each of the eight mandatory
+6	negative tests is mapped to a test or to an open gap; every gap names an item or the risk table; the document carries no secret
+7	and says that it was written by one model and one session, without an independent review."""
+8	
+9	import re
+10	from pathlib import Path
+11	
+12	ROOT = Path(__file__).resolve().parents[1]
+13	DOCUMENT = ROOT / "docs" / "AMC-THREAT-MODEL-STAGE3.md"
+14	MODULES = {"support_desk": "app/support_desk.py", "commercial": "app/commercial.py", "billing": "app/billing.py", "influence": "app/influence.py"}
+15	MIGRATIONS = {"support_desk": "migrations/support_desk/001_incidents.sql", "commercial": "migrations/commercial/001_sow.sql",
+16	              "billing": "migrations/billing/001_subscription.sql", "influence": "migrations/influence/001_briefs.sql"}
+17	CITATION = re.compile(r"`(tests/[\w/]+\.py)::(test_\w+)`")
+18	OPERATION = re.compile(r'@router\.(get|post|put|patch|delete)\("([^"]*)"')
+19	MANDATORY = 8
+20	
+21	
+22	def operations():
+23	    """Every operation of the four routers as `METHOD /full/path`, in the order the modules are listed above."""
+24	    found = []
+25	    for name, path in MODULES.items():
+26	        source = (ROOT / path).read_text(encoding="utf-8")
+27	        prefix = re.search(r'APIRouter\(prefix="([^"]+)"', source).group(1)
+28	        found += [f"{method.upper()} {prefix}{tail}" for method, tail in OPERATION.findall(source)]
+29	    return found
+30	
+31	
+32	def cited(document):
+33	    """Every citation of the document as (file, function), in the order of the text."""
+34	    names = []
+35	    for file, function in CITATION.findall(document):
+36	        names.append((file, function))
+37	    return names
+38	
+39	
+40	def test_threat_model_names_every_operation_layer_test_and_gap_of_the_four_sandbox_modules():
+41	    document = DOCUMENT.read_text(encoding="utf-8")
+42	    lines = document.replace("\r\n", "\n").split("\n")
+43	    rows = [line for line in lines if line.startswith("|")]
+44	    assert "chưa có đánh giá độc lập" in document and "một mô hình, một phiên" in document and "L3" in document, "the document must state who wrote it and at what level"
+45	    assert not re.search(r"postgres(ql)?://\S+@\S+|token=[A-Za-z0-9_\-]{16,}|password\s*[:=]\s*\S+|Bearer [A-Za-z0-9_.\-]{16,}", document), "no secret, no DSN, no token in the document"
+46	
+47	    # (d) every operation, with the roles that may call it and a proving test on its row
+48	    expected = operations()
+49	    assert len(expected) == 26, expected
+50	    unnamed = []
+51	    for operation in expected:
+52	        own = [row for row in rows if f"`{operation}`" in row]
+53	        if len(own) != 1 or own[0].count(" | ") < 5 or not CITATION.search(own[0]):
+54	            unnamed.append(operation)
+55	    assert not unnamed, f"operations without a row that names the roles, the two layers and a proving test: {unnamed}"
+56	
+57	    # every cited test exists as a file and as a function
+58	    missing = [(file, function) for file, function in set(cited(document))
+59	               if not (ROOT / file).exists() or not re.search(rf"^(async )?def {function}\(", (ROOT / file).read_text(encoding="utf-8"), re.M)]
+60	    assert not missing, f"cited tests that do not exist: {missing}"
+61	    assert len(set(cited(document))) >= 20, "the document cites the negative tests of the four modules, not one token test"
+62	
+63	    # every audit event, row policy and trigger function of the four modules is named
+64	    for name, path in MODULES.items():
+65	        events = set(re.findall(r'"((?:support|commercial|billing|influence)\.[a-z_]+)"', (ROOT / path).read_text(encoding="utf-8")))
+66	        assert events and all(f"`{event}`" in document for event in events), (name, [event for event in events if f"`{event}`" not in document])
+67	    for name, path in MIGRATIONS.items():
+68	        sql = (ROOT / path).read_text(encoding="utf-8")
+69	        objects = set(re.findall(r"CREATE POLICY (\w+) ", sql)) | set(re.findall(r"EXECUTE FUNCTION (amc_acl\.\w+)\(\)", sql))
+70	        assert objects and all(obj in document for obj in objects), (name, [obj for obj in objects if obj not in document])
+71	
+72	    # (e) each mandatory negative test is mapped to a test or to an open gap
+73	    for number in range(1, MANDATORY + 1):
+74	        own = [row for row in rows if row.startswith(f"| {number} | ")]
+75	        assert len(own) == 1 and (CITATION.search(own[0]) or re.search(r"\bAD-\d+", own[0])), f"mandatory row {number} is not mapped to a test or to an open item"
+76	
+77	    # (f) every gap names an item of the backlog or the risk table, with a level
+78	    gap_rows = [row for row in rows if re.search(r"\|[^|]*\b(cao|trung bình|thấp)\s*\|\s*$", row)]
+79	    assert gap_rows and all(re.search(r"\bAD-\d+|[Mm]ục 11", row) for row in gap_rows), [row[:120] for row in gap_rows if not re.search(r"\bAD-\d+|[Mm]ục 11", row)]
+80	
+81	
+82	MATRIX = ROOT / "docs" / "AMC-SECURITY-NEGATIVE-TEST-MATRIX.md"
+83	MATRIX_HEADER = "| Lượt ghi dòng | Commit của phép thử | Dòng yêu cầu | Phép thử | SQLite | PostgreSQL lab | Điều được kiểm |"
+84	MODULE_TESTS = {"tests/test_support_desk.py", "tests/test_commercial.py", "tests/test_billing.py", "tests/test_influence.py"}
+85	
+86	
+87	def test_the_matrix_leads_the_mandatory_rows_to_tests_of_the_four_sandbox_modules():
+88	    """AD-19: the section the item adds to the negative-test matrix leads mandatory rows 1 and 2, row 3, the «resend» part of row 5 and row 6 to tests
+89	    that exist in the files of the four modules, each with its result on SQLite and on the lab; the section is added after the part written by AD-05 and
+90	    keeps the CRLF line endings of the file."""
+91	    raw = MATRIX.read_bytes()
+92	    assert raw.count(b"\r\n") == raw.count(b"\n"), "the matrix keeps its CRLF line endings"
+93	    lines = raw.decode("utf-8").replace("\r\n", "\n").split("\n")
+94	    start, end = lines.index("## Dòng thêm bởi AD-19"), lines.index("## Kiểm lại")
+95	    assert lines[start - 1] == "" and any(line.startswith("Trạng thái sau AD-05") for line in lines[:start]), "the section is added after the part of AD-05"
+96	    section = lines[start + 1:end]
+97	    assert section.count(MATRIX_HEADER) == 1 and section[section.index(MATRIX_HEADER) + 1] == "|---|---|---|---|---|---|---|"
+98	    rows = [line for line in section if line.startswith("| ") and line != MATRIX_HEADER]
+99	    assert rows and all(row.endswith(" |") for row in rows)
+100	    named, mandatory = set(), set()
+101	    for row in rows:
+102	        cells = [cell.strip() for cell in row[1:-1].split(" | ")]
+103	        assert len(cells) == 7, (len(cells), row[:80])
+104	        run, commits, line_no, tests, sqlite, lab, checked = cells
+105	        assert run.isdigit() and re.fullmatch(r"`[0-9a-f]{7}`", commits) and checked, cells[:2]
+106	        assert sqlite in {"đạt", "bỏ qua"} and lab == "đạt", (sqlite, lab)
+107	        found = CITATION.findall(tests)
+108	        assert len(found) == 1 and tests == f"`{found[0][0]}::{found[0][1]}`", tests[:80]
+109	        file, function = found[0]
+110	        assert file in MODULE_TESTS and (ROOT / file).exists(), file
+111	        assert re.search(rf"^(async )?def {function}\(", (ROOT / file).read_text(encoding="utf-8"), re.M), (file, function)
+112	        named.add(file)
+113	        mandatory.add(line_no)
+114	    assert named == MODULE_TESTS, named ^ MODULE_TESTS
+115	    assert {"1 và 2", "3", "5 (phần gửi lại)", "6"} <= mandatory, mandatory
+116	

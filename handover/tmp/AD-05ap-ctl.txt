@@ -1,0 +1,9 @@
+docs/AMC-AUTO-DEV-LEDGER.md: lines 414, CR 413, control or format characters 0
+docs/AMC-AUTO-DEV-ARCHIVE.md: lines 1018, CR 1017, control or format characters 0
+docs/AMC-SECURITY-NEGATIVE-TEST-MATRIX.md: lines 234, CR 233, control or format characters 0
+docs/AMC-ROADMAP.md: lines 145, CR 144, control or format characters 0
+docs/AMC-AUTO-DEV-LESSONS.md: lines 140, CR 139, control or format characters 0
+rows starting with the prefix: 1
+chars 16666
+TAIL: ết định của nhân viên ngay sau đó được chấp nhận), chỉ có nhánh PostgreSQL lab; còn chiều ngược của duyệt đơn giá chưa đo (người duyệt của khách kia gửi lên đề xuất của khách này), và các đường workforce còn lại của dòng 4 và dòng 7; lượt 23:07 ngày 12/12/2026: review quản trị tám lượt (lần thứ 7), không có phép thử mới; AD-05 chấm dứt trong tối đa 3 lượt kể cả báo cáo đóng M3; lượt 23:36 ngày 12/12/2026: dòng 4 có phép thử trên đường có registry binding (`7b1010d`), xem bảng lượt; lượt 00:18 ngày 13/12/2026: dòng 7 trên đường có registry binding và chiều ngược của duyệt đơn giá có phép thử (`10794b3`), xem bảng lượt; sửa một phép thử không ổn định của công cụ lab (`a6c6d2d`) | IN_PROGRESS |
+AROUND `10794b3`: , và các đường workforce còn lại của dòng 4 và dòng 7; lượt 23:07 ngày 12/12/2026: review quản trị tám lượt (lần thứ 7), không có phép thử mới; AD-05 chấm dứt trong tối đa 3 lượt kể cả báo cáo đóng M3; lượt 23:36 ngày 12/12/2026: dòng 4 có phép thử trên đường có registry binding (`7b1010d`), xem bảng lượt; lượt 00:18 ngày 13/12/2026: dòng 7 trên đường có registry binding và chiều ngược của duyệt đơn giá có phép thử (`10794b3`), xem bảng lượt; sửa một phép thử không ổn định củ

@@ -1,0 +1,12 @@
+# AMC · Sổ điều hành (trạng thái nóng)
+
+Đây là nguồn trạng thái điều phối duy nhất của lịch chạy; đọc trọn mỗi lượt. Nó không thay các tài liệu chuẩn của dự án. Lịch sử, quyết định, nguồn nghiên cứu và số đo nằm ở [lưu trữ](AMC-AUT
+
+**Trạng thái lịch: ĐANG CHẠY.** Khi cần dừng mà không có công cụ tạm dừng lịch, dòng này được đổi thành `YÊU CẦU DỪNG` kèm lý do và thời điểm. Lượt nào đọc thấy thì không phát triển nữa, chỉ báo
+
+## 0. Trạng thái hiện tại
+
+Khôi phục nhanh từ bảng này; mỗi lượt có tiến triển cập nhật lại.
+
+| Mục | Giá trị |
+|---|---|

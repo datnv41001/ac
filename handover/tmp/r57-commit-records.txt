@@ -1,0 +1,7 @@
+Record run 57: the approval paths of matrix row 2 with a client reviewer (ledger, archive, matrix)
+
+Ledger section 0 (counters, test floor, blocker row), the AD-05 sheet, the archive journal and
+measurement tables and one lesson; two matrix rows and three paragraphs. Both mutations of the run
+stayed green and were traced to a second layer (the explicit staff-role tuple of Workspace; the
+staff_read row policy of deliverables on the lab). The ledger was read in full by a read-only
+subagent; I verified by delta and read the rows I edited.

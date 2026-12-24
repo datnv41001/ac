@@ -1,0 +1,7 @@
+whole condition: False
+False | head_arc[fi - 1] == "|---|---|---|---|---|---|"
+True | head_arc[fi - 2].startswith("| Lần | Commit | Interpreter | Fingerprint | Lý do |")
+True | fp_rows[0].startswith(f"| {facts['fingerprint_count']} | trước `{CODE}` (")
+True | f"`{facts['fingerprint_full']}`" in fp_rows[0]
+True | fp_rows[1].startswith(f"| {facts['fingerprint_count'] - 1} | bản nháp của lối rút lại trước khi vào lab (`{fac
+True | head_arc[fi + 2] in prev_arc

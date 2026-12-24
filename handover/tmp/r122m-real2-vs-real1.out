@@ -1,0 +1,48 @@
+lines real 43 | rehearsal 43
+##### line 5: real 1920 chars | rehearsal 1920 chars | same 0.999 | head | Hạng mục đang làm | `AD-59` đang làm (IN_PROGRESS): phần m
+  replace:
+    REHEARSAL [ba có mã ở `c054c7b` từ lượt ⟦15:08⟧ ngày 17/12/2026 (migration `004_payments.sql` nâng dòng thanh]
+    REAL      [ba có mã ở `c054c7b` từ lượt ⟦15:24⟧ ngày 17/12/2026 (migration `004_payments.sql` nâng dòng thanh]
+##### line 6: real 10466 chars | rehearsal 10466 chars | same 1.0 | head | Việc kế | Theo thứ tự bảng mục 7: `AD-07` đóng ở mức L3 tr
+  replace:
+    REHEARSAL [ba có mã ở `c054c7b` từ lượt ⟦15:08⟧ ngày 17/12/2026: migration `004_payments.sql` `[1, 2, 3,]
+    REAL      [ba có mã ở `c054c7b` từ lượt ⟦15:24⟧ ngày 17/12/2026: migration `004_payments.sql` `[1, 2, 3,]
+##### line 7: real 7137 chars | rehearsal 7137 chars | same 1.0 | head | Lượt trước | Lượt định kỳ 2026-12-17, 14:52 đến 15:24: `AD
+  replace:
+    REHEARSAL [| Lượt định kỳ 2026-12-17, 14:52 đến ⟦15:08:⟧ `AD-59` (IN_PROGRESS), không gọi mô hình. Mã]
+    REAL      [| Lượt định kỳ 2026-12-17, 14:52 đến ⟦15:24:⟧ `AD-59` (IN_PROGRESS), không gọi mô hình. Mã]
+##### line 17: real 12002 chars | rehearsal 11961 chars | same 0.998 | head **Checkpoint cho lượt kế (ghi lúc 15:24 ngày 17/12/2026).** 
+  replace:
+    REHEARSAL [**Checkpoint cho lượt kế (ghi lúc ⟦15:08⟧ ngày 17/12/2026).** Việc ưu tiên: lượt 123]
+    REAL      [**Checkpoint cho lượt kế (ghi lúc ⟦15:24⟧ ngày 17/12/2026).** Việc ưu tiên: lượt 123]
+  replace:
+    REHEARSAL [ba có mã ở `c054c7b` từ lượt ⟦15:08⟧ ngày 17/12/2026: migration `004_payments.sql` `[1, 2, 3,]
+    REAL      [ba có mã ở `c054c7b` từ lượt ⟦15:24⟧ ngày 17/12/2026: migration `004_payments.sql` `[1, 2, 3,]
+  replace:
+    REHEARSAL [(sau chuỗi 15 lượt 74..88 báo tạm ⟦dừng);⟧ tiếp tục kiểm bằng `automation_check.py` ở đầu]
+    REAL      [(sau chuỗi 15 lượt 74..88 báo tạm ⟦dừng, rồi `active` ở đầu lượt 119 và lượt 120);⟧ tiếp tục kiểm bằng `automation_check.py` ở đầu]
+##### line 18: real 2773 chars | rehearsal 2773 chars | same 0.999 | head | AD-59 | 3 · SAA-05, phần ngoài tín hiệu nghiệm thu: nhà cu
+  replace:
+    REHEARSAL [phần ba có mã ở `c054c7b` (lượt ⟦15:08⟧ ngày 17/12/2026: migration `004_payments.sql` nâng dòng thanh]
+    REAL      [phần ba có mã ở `c054c7b` (lượt ⟦15:24⟧ ngày 17/12/2026: migration `004_payments.sql` nâng dòng thanh]
+##### line 19: real 3615 chars | rehearsal 3615 chars | same 0.999 | head | 5. Current baseline commit | `main` tại `33e1031b90f031bd0
+  replace:
+    REHEARSAL [cây `9e40027`. Cập nhật ở lượt 122 ⟦(15:08⟧ ngày 17/12/2026): `main` tại `c054c7b63668f4901439d6683ba4ac1953eaab33` (commit mã]
+    REAL      [cây `9e40027`. Cập nhật ở lượt 122 ⟦(15:24⟧ ngày 17/12/2026): `main` tại `c054c7b63668f4901439d6683ba4ac1953eaab33` (commit mã]
+##### line 20: real 4917 chars | rehearsal 4917 chars | same 1.0 | head | 10. Acceptance criteria | Phần một: mỗi kỳ có một hóa đơn 
+  replace:
+    REHEARSAL [làm: phần ba. Tiến độ lượt 122 ⟦(15:08⟧ ngày 17/12/2026, mã phần ba ở `c054c7b`):]
+    REAL      [làm: phần ba. Tiến độ lượt 122 ⟦(15:24⟧ ngày 17/12/2026, mã phần ba ở `c054c7b`):]
+##### line 27: real 16104 chars | rehearsal 16104 chars | same 1.0 | head | Kế tiếp | Sau M3, chốt lúc 01:00 ngày 13/12/2026: AD-06 đế
+  replace:
+    REHEARSAL [(778 đạt, 497 bỏ qua); Lượt 122 ⟦(15:08):⟧ mã phần ba của AD-59 (`c054c7b`): migration]
+    REAL      [(778 đạt, 497 bỏ qua); Lượt 122 ⟦(15:24):⟧ mã phần ba của AD-59 (`c054c7b`): migration]
+##### line 31: real 5321 chars | rehearsal 5321 chars | same 1.0 | head | 2026-12-17, 14:52 đến 15:24 | AD-59 | Mã phần ba của AD-59
+  replace:
+    REHEARSAL [| 2026-12-17, 14:52 đến ⟦15:08⟧ | AD-59 | Mã phần ba của]
+    REAL      [| 2026-12-17, 14:52 đến ⟦15:24⟧ | AD-59 | Mã phần ba của]
+##### line 36: real 897 chars | rehearsal 897 chars | same 0.998 | head | Mục tiêu AD-59 phần ba (`tests/test_billing_payments.py` m
+  replace:
+    REHEARSAL [lúc chạy được commit ở `c054c7b`, lượt ⟦15:08⟧ ngày 17/12/2026 | SQLite: 38 đạt, 43]
+    REAL      [lúc chạy được commit ở `c054c7b`, lượt ⟦15:24⟧ ngày 17/12/2026 | SQLite: 38 đạt, 43]
+changed lines 10

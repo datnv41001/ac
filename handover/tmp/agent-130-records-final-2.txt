@@ -1,0 +1,9 @@
+F20 applied and re-proven. **The tools are FINAL again.**
+
+**What changed (F20):** (1) `r130.py` finds the `dunning_run` signature by command (asserts `p_now timestamptz`, prints «dunning_run signature at migrations/billing/004_payments.sql line 744 : …» into the dry log, registers the line number as a fact and carries it in `closing-facts-130.json`); (2) the «Chờ chủ dự án» sentence now names all three caller-supplied times exactly in your wording; (3) sheet field 7 and (4) field 15 updated (`handed_over_at`, `closed_at`, `p_now`); (5) source row 3's «Điều rút ra» names «`dunning_run` nhận `p_now` từ người gọi» (six cells kept); (6) the spot check asserts the new wording and the message says «the caller-set times (handed_over_at, closed_at, p_now of dunning_run)». One precision: the asserts forbid «hai giờ do người gọi đặt»/«hai giờ này» in the sheet and any «hai giờ» in the «Chờ chủ dự án» row — the literal «giữ khóa quá hai giờ» (the standing lock limit, a different sense) stays in the sheet; the final dry output has 0 «hai giờ» outside those lock-limit sentences.
+
+**Changed tools since your readings:** `r130.py`, `r130_sheet.py`, `r130_spotcheck.py`, `r130_messages.py` (the other six tools untouched).
+
+**Re-verification:** two full fresh rehearsals with the current tools (attempts 10 and 11): both green end to end — dry «problems 0», records commits `a2cf1e1` and `4df767d`, numstat ledger +37 −13 / archive +5 −0, guard `130 128 2 45 7 31 62 26`, matched-pair spot check «53 ok, 0 red» (one check more than before), 10 seeds red each, evidence 12 files, previews «SAME AFTER NORMALISATION».
+
+**Numbers unchanged:** field 10 = 696, field 11 = 450 characters; counters 130/128/2/45/7/31; items 62 / DONE 26 / OPEN 32 / IN_PROGRESS 1 / BLOCKED 3. Findings log and report updated with the F20 entry.

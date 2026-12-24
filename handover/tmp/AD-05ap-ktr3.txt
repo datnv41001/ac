@@ -1,0 +1,8 @@
+first failing prefix: 'lược đồ \\d+ \\(lượt (\\d\\d:\\d\\d), cây mã `([0-9a-f]{7})`'
+lược đồ: in row True | codepoints of row occurrence 006c 01b0 1ee3 0063 0020 0111 1ed3 | pattern 006c 01b0 1ee3 0063 0020 0111 1ed3
+lượt: in row True | codepoints of row occurrence 006c 01b0 1ee3 0063 | pattern 006c 01b0 1ee3 0074
+cây: in row True | codepoints of row occurrence 0063 00e2 0079 | pattern 0063 00e2 0079
+mã: in row True | codepoints of row occurrence 006d 00e3 | pattern 006d 00e3
+đạt: in row True | codepoints of row occurrence 0111 1ea1 0074 | pattern 0111 1ea1 0074
+lỗi: in row True | codepoints of row occurrence 006c 1ed7 0069 | pattern 006c 1ed7 0069
+thuộc: in row False | codepoints of row occurrence 0074 0068 | pattern 0074 0068 0075 1ed9 0063

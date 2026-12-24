@@ -1,0 +1,13 @@
+Pin the create route of the commercial module in the inventory of body identifier fields and sweep its client identifier (AD-07)
+
+The default suite went red on the tree that added the module: the pinned inventory of matrix row 3 lists every mutating
+route whose body carries an identifier field, and `POST /api/tenants/{tenant_id}/commercial/sows` (field `client_id`) was
+not on it.
+
+- tests/test_body_identifier_inventory.py: the route is pinned with its one identifier field.
+- tests/test_commercial.py: an explicit sweep for that field: a client of another tenant in the body is refused and nothing
+  is recorded, in both directions (staff of this tenant naming the other tenant's client; the owner of the other tenant
+  naming a client of this tenant in their own tenant). The control shows the owner and an editor accepted for either client
+  of the tenant, and each client's contact reading only that client's statements.
+
+No product code changes; the runtime fingerprint does not move.

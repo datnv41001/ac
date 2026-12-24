@@ -1,0 +1,26 @@
+Add the first webhook receiver of the sandbox with its ledger and tests
+
+An endpoint belongs to one tenant and one provider and carries the signing
+secret its deliveries are signed with; only the owner of the tenant creates and
+revokes it, and the secret is shown once. A provider delivers to
+POST /api/webhooks/{provider} with the endpoint id, a timestamp and an
+HMAC-SHA256 over "timestamp.raw body" in three headers. A delivery sent again
+returns the answer of its first delivery and adds nothing; a refused delivery,
+or one whose body is not acceptable, records nothing.
+
+The receiver is a system actor whose transaction proof is signed with the key of
+the API, so a writer that holds only the database login records no event, and no
+member is ever named as the author of a delivery. On PostgreSQL the row policies
+repeat the rules: staff of the tenant read the endpoints, the events and the
+ledger; only the signed receiver writes an event and its one effect, for the
+endpoint it names; one effect per event is a key of the ledger.
+
+The line has its own version table, is installed by the migration publisher and
+is checked at startup. Five tests: the acceptance journey with the negative test
+of mandatory row 5 (a replayed or failed webhook duplicates no spend, posting,
+mail or invoice), tenant and role isolation, one audit event per staff write
+without the secret, the raw SQL refusals with their controls, and the startup
+gate. Measured on SQLite and on the PostgreSQL lab.
+
+Part of AD-56. The UI, the module document and the new row of the negative test
+matrix come in a later run.

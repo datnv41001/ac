@@ -1,0 +1,6 @@
+L16 | Việc kế | Theo thứ tự … (mẫu: `$W/tmp/r64.py` cho lượt có giao diện và hành trình duyệt, `$W/tmp/r61.py` và `$W/tmp/r65.py` cho lượt đóng hạng mục, `$W/tmp/r63.py` và `$W/tmp/r63_brief.py` cho lượt mở một module mới có mã, `$W/tmp/r58.py` cho lượt review 8, `$W/tmp/r65.py` cho lần rà 32)
+L39 **Checkpoint cho lượt kế… (mẫu một phiếu của giai đoạn này, kèm «Kết quả» và «Thách thức dành cho người phản biện»)
+L39 **Checkpoint cho lượt kế… (mẫu một module của giai đoạn: một dòng migration riêng, chính sách dòng, cổng khởi động)
+L39 **Checkpoint cho lượt kế… (mẫu: `$W/tmp/r64.py` cho lượt có giao diện và hành trình duyệt, `$W/tmp/r61.py` và `$W/tmp/r65.py` cho lượt đóng hạng mục, `$W/tmp/r63.py` và `$W/tmp/r63_brief.py` cho lượt mở một module mới có mã, `$W/tmp/r58.py` cho lượt review 8, `$W/tmp/r65.py` cho lần rà 32)
+L239 | 4. Canonical reference… (mẫu một module của giai đoạn này)
+count rows with 'mẫu': 14

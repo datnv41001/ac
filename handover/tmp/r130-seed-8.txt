@@ -1,0 +1,2 @@
+run 130 spot check on Git HEAD 88b5a33: 52 ok, 1 red
+RED   the sheet of AD-61 stands in section 8, after the sheet of AD-35 | (209, 231, 15)

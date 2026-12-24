@@ -1,0 +1,4 @@
+tests\test_department_dispatch_integration.py:26:    pytest.importorskip("app.campaign_channels", reason="The optional C3 v5 Content Factory writer is required")
+--- AM C_TEST_PG-gated skips
+tests/agency_fixtures.py:22:    if os.environ.get("AMC_TEST_PG") != "1":
+tests/agency_fixtures.py:23:        pytest.skip("Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests")

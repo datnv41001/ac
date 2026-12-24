@@ -1,0 +1,37 @@
+worddiff of the document clone r129-clone (before copies in r129-doc-clone-before)
+D1 the level sentence | docs/BILLING-OPERATIONS.md | line 7
+OLD: `AD-59` đang làm, chưa đóng ở mức L3 trong lab: ba phần sandbox có mã, phép thử trên SQLite và trên PostgreSQL lab, giao diện kiểm ở 1440 px, 820 px và 390 px, sáng và tối, bằng bàn phím; đột biến nhánh `except` và nhánh từ chối đo trên lab: phần một 10 trên 10, phần hai 17 trên 17, phần ba 36 trên 36 bị bắt, mỗi lần ba phép đối chứng không đổi gì thì xanh; hành trình nghiệm thu cố định của ba phần ghi ở lưu trữ phần B của `docs/AMC-AUTO-DEV-ARCHIVE.md`. Chưa có nghiệm thu L4, chưa bật production.
+NEW: `AD-59` đóng ở mức L3 trong lab (ngày 18/12/2026, lượt 129 của sổ điều hành): ba phần sandbox có mã, phép thử trên SQLite và trên PostgreSQL lab, giao diện kiểm ở 1440 px, 820 px và 390 px, sáng và tối, bằng bàn phím; đột biến nhánh `except` và nhánh từ chối đo trên lab: phần một 10 trên 10, phần hai 17 trên 17, phần ba 36 trên 36 bị bắt, mỗi lần ba phép đối chứng không đổi gì thì xanh; hành trình nghiệm thu cố định của ba phần ghi ở lưu trữ phần B của `docs/AMC-AUTO-DEV-ARCHIVE.md`; bộ PostgreSQL đầy đủ chạy lại ở lượt 128 trên cây `b17a914` với 1310 đạt, 3 lỗi đã biết của AD-44, 0 lỗi mới, 6 bỏ qua; năm hành trình Chromium của hạng mục đạt trên nhánh lab ở lượt 128; hai hành trình của module khác đỏ ở kiểm độ tương phản (một hành trình đỏ mới kể từ lượt 113: đo lại ở lượt 129 cho thấy phép kiểm đọc màu ngay khi chuyển từ sáng sang tối, trước khi giao diện chuyển xong; chờ trang đứng yên thì đạt — lỗi thời điểm đo của phép kiểm, chưa sửa), đã ghi ở mục 11 của sổ điều hành. Chưa có nghiệm thu L4, chưa bật production.
+
+D2 end of the paragraph «Sàn PostgreSQL» | docs/BILLING-OPERATIONS.md | line 52
+OLD: Bộ PostgreSQL đầy đủ chưa chạy lại trên lab dựng lại ngày 17/12/2026 (dòng «Bộ đầy đủ có PostgreSQL» của sổ điều hành).
+NEW: Bộ PostgreSQL đầy đủ chạy lại ở lượt 128 (ngày 18/12/2026) trên cây `b17a914` của lab dựng lại ngày 17/12/2026: 1319 thu thập, 1310 đạt, 3 lỗi (ba phép thử đã biết của AD-44), 6 bỏ qua, 43 subtest đạt; 37 tệp hành trình chạy lại ở lượt 128: 60 phép thử thu thập, 54 đạt, 2 lỗi là kiểm độ tương phản của module khác, 4 bỏ qua (dòng «Bộ đầy đủ có PostgreSQL» của sổ điều hành).
+
+D3 last sentence of «Nghiệm thu và bằng chứng» | docs/BILLING-OPERATIONS.md | line 107
+OLD: Việc còn lại của `AD-59` trước khi đóng ở mức L3 trong lab: chạy lại toàn bộ hành trình và bộ PostgreSQL đầy đủ trên nhánh lab ở lượt đóng, đối chiếu từng tiêu chí của phiếu bằng lệnh.
+NEW: `AD-59` đóng ở mức L3 trong lab ở lượt 129 của sổ điều hành (ngày 18/12/2026): mức đóng đứng trên hai số đo của lượt 128 (bộ PostgreSQL đầy đủ và toàn bộ hành trình trên nhánh lab, trên cây `b17a914` có mã bằng cây của lượt đóng) và trên phép đối chiếu từng tiêu chí của phiếu bằng lệnh ở lượt đóng (phiếu, kết quả và thách thức phản biện ở lưu trữ phần E của `docs/AMC-AUTO-DEV-ARCHIVE.md`). Việc còn lại chờ chủ dự án hoặc nghiệm thu: «từ chối phải có ghi chú», phạm vi bảng điều khiển `/operator/*`, nhà cung cấp thanh toán thật, hóa đơn điện tử theo luật, thuế theo thị trường; nghiệm thu L4 chưa có.
+
+D4 bold head of the SAA-05 paragraph | docs/IMPLEMENTATION_STATUS.md | line 7
+OLD: mục `AD-08` đóng ở mức L3 trong lab, mục `AD-59` đang làm, chưa đóng.**
+NEW: mục `AD-08` đóng ở mức L3 trong lab, mục `AD-59` đóng ở mức L3 trong lab (ngày 18/12/2026).**
+
+D5 start of the passage on AD-59 | docs/IMPLEMENTATION_STATUS.md | line 7
+OLD: Phần sandbox của mục `AD-59` (đang làm, chưa đóng ở mức L3 trong lab):
+NEW: Phần sandbox của mục `AD-59` (đóng ở mức L3 trong lab ngày 18/12/2026):
+
+D6 the sentence «Chưa làm» | docs/IMPLEMENTATION_STATUS.md | line 7
+OLD: Chưa làm: lần chạy lại toàn bộ hành trình và bộ PostgreSQL đầy đủ cho lần đóng.
+NEW: Bộ PostgreSQL đầy đủ chạy lại ở lượt 128 trên cây `b17a914` của lab dựng lại ngày 17/12/2026 (1310 đạt, 3 lỗi đã biết của AD-44, 6 bỏ qua, 0 lỗi mới) và 37 tệp hành trình chạy lại trên nhánh lab ở lượt 128 (54 đạt, 4 bỏ qua, 2 lỗi là kiểm độ tương phản của module khác), nên mục `AD-59` ghi «đóng ở mức L3 trong lab».
+
+D7 the row SAA-05, SAA-09 of the gap table | docs/IMPLEMENTATION_STATUS.md | line 85
+OLD: của SAA-05 ở mục `AD-59` (đang làm, chưa đóng), sự cố
+NEW: của SAA-05 ở mục `AD-59` (đóng ở mức L3 trong lab ngày 18/12/2026), sự cố
+
+D8 the SAA-05 row | docs/PR9-TRACEABILITY.md | line 33
+OLD: phần sandbox còn lại ở mục `AD-59` (đang làm, chưa đóng): giá giả định và hóa đơn với tỷ lệ thuế của tenant, xem trước tính tiền theo tỷ lệ, dùng thử, tín dụng, cổng thanh toán giả định với hoàn tiền và nhắc nợ (phép thử trên SQLite và PostgreSQL lab, năm hành trình Chromium);
+NEW: phần sandbox còn lại ở mục `AD-59` (đóng ở mức L3 trong lab ngày 18/12/2026): giá giả định và hóa đơn với tỷ lệ thuế của tenant, xem trước tính tiền theo tỷ lệ, dùng thử, tín dụng, cổng thanh toán giả định với hoàn tiền và nhắc nợ (phép thử trên SQLite và PostgreSQL lab, năm hành trình Chromium; bộ PostgreSQL đầy đủ chạy lại ở lượt 128 trên cây `b17a914` với 1310 đạt, 3 lỗi đã biết của AD-44, 6 bỏ qua, 0 lỗi mới);
+
+counts | docs/BILLING-OPERATIONS.md | before: 107 lines, 107 CR | after: 107 lines, 107 CR | lines equal: True, CR equal: True
+counts | docs/IMPLEMENTATION_STATUS.md | before: 185 lines, 185 CR | after: 185 lines, 185 CR | lines equal: True, CR equal: True
+counts | docs/PR9-TRACEABILITY.md | before: 166 lines, 166 CR | after: 166 lines, 166 CR | lines equal: True, CR equal: True
+8 edits listed; texts verified in the files of r129-clone and its before copies

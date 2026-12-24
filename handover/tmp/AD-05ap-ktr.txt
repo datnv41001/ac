@@ -1,0 +1,3 @@
+'Cùng bộ có nhánh PostgreSQL, lược đồ 27 (lượt 15:53, cây mã `00813faf`): 944 đạt, 3 lỗi thuộc AD-44, 2 bỏ qua; bộ đầy đủ này chưa chạy lại sau khi AD-'
+'Cùng bộ có nhánh PostgreSQL, lược đồ 27 (lượt 15:53, cây mã `00813faf`): 944 đạt, 3 lỗi thuộc AD-44, 2 bỏ qua; bộ đầy đủ này chưa chạy lại sau khi AD-'
+['0xf9', '0x1ed9', '0xf3', '0xe1', '0x1b0', '0x1ee3', '0x111', '0x1ed3', '0x1b0', '0x1ee3', '0xe2', '0xe3', '0x111', '0x1ea1', '0x1ed7', '0x1ed9', '0x1ecf', '0x1ed9', '0x111', '0x1ea7', '0x111', '0x1ee7', '0xe0', '0x1b0', '0x1ea1', '0x1ea1']

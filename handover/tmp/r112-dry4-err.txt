@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r112.py", line 102, in <module>
+    assert len(SHAPE) == 2 and all(s and s.group(1, 2, 3, 4) == (a, "0", a, "0") for s, a in zip(SH, ("77", "124"))), SHAPE
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ["docs/IMPLEMENTATION_STATUS.md HEAD {'rows': 77, 'unterminated': 0, 'cr': 0, 'placeholders': 1} now {'rows': 77, 'unterminated': 0, 'cr': 185, 'placeholders': 1}", '  PLACEHOLDER: {campaign_id} in: Bản ghi starter ngày 23/11/2026 mô tả endpoint lập bảy task xác định và portal schema 3. Endpoint `.../campaigns/{campai', "docs/PR9-TRACEABILITY.md HEAD {'rows': 124, 'unterminated': 0, 'cr': 0, 'placeholders': 0} now {'rows': 124, 'unterminated': 0, 'cr': 166, 'placeholders': 0}"]

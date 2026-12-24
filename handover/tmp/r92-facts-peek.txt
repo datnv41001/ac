@@ -1,0 +1,2 @@
+{'run': 92, 'at': '11:12', 'day': '14/12/2026', 'item': 'AD-60', 'calls': {'calls': {'before': 0, 'after': 0, 'used': 0}}, 'counters_before': [91, 90, 1, 17, 1, 25], 'counters_after': [92, 91, 1, 17, 2, 26], 'decisions': 6, 'sources': 3, 'gap': 8, 'prev_release': '10:39:44', 'field_widths': [697, 445], 'caps': [700, 500], 'tally_delta': 0}
+items {'total': 62, 'done': 23, 'tally': {'DONE': 23, 'OPEN': 35, 'BLOCKED-OWNER': 3, 'IN_PROGRESS': 1}} | app {'enabled': 1, 'status': 'active', 'checked': '10:47'}

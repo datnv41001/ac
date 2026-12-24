@@ -1,0 +1,1 @@
+Record run 84 (AD-58 part one complete): sent_at visibility fix + quotes migration v2 RLS + docs/COMMERCIAL-QUOTES.md at b6b84ef, floor 1159/723/436/43 (+1/+1), Lab quotes line level 2, fingerprint 0716ec16012b (200 keys), lesson 135

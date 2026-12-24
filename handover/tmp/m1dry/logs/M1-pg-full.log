@@ -1,0 +1,5 @@
+--- full suite with PostgreSQL arm 2026-12-11T14:43:45+0700 main@f9edeb2 uncommitted=1
+..F.
+=== 905 passed, 2 failed, 2 skipped, 43 subtests passed in 2500.12s (0:41:40) ===
+pytest exit=1
+suite end 15:25:30

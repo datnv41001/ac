@@ -1,0 +1,238 @@
+=== ## 0. lines 7-40 ===
+[7] len 25 :: ## 0. Trạng thái hiện tại
+[9] len 65 :: Khôi phục nhanh từ bảng này; mỗi lượt có tiến triển cập nhật lại.
+[11] len 17 :: Mục
+[12] len 9 :: ---
+[13] len 115 :: HEAD của `main`
+[14] len 6461 :: Milestone
+[15] len 384 :: Hạng mục đang làm
+[16] len 2465 :: Việc kế
+[17] len 525 :: Lượt trước
+[18] len 384 :: Lịch
+[19] len 2404 :: Chờ chủ dự án
+[20] len 28 :: Blocker
+[21] len 2197 :: Sàn test
+[22] len 1515 :: Bộ đầy đủ có PostgreSQL
+[23] len 387 :: Fingerprint runtime
+[24] len 335 :: Lab
+[26] len 112 :: **Bộ đếm lượt của lịch.** Phiên làm việc với chủ dự án không tính. Mỗi
+[28] len 34 :: Bộ đếm
+[29] len 13 :: ---
+[30] len 43 :: Lượt đã lấy khóa, tính dồn
+[31] len 39 :: Trong đó có tiến triển
+[32] len 73 :: Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng
+[33] len 54 :: Lượt BUSY hoặc BLOCKED: không có khóa
+[34] len 129 :: Lượt có tiến triển từ review 8 gần nhất
+[35] len 100 :: Lượt có tiến triển từ lần rà 32 gần nhất
+[37] len 422 :: Quy tắc cập nhật bộ đếm nằm ở mục 5, đoạn "Review quản trị". Lượt khôn
+[39] len 2141 :: **Checkpoint cho lượt kế (ghi lúc 03:39 ngày 13/12/2026).** Việc ưu ti
+=== ## 7. lines 127-201 ===
+[127] len 14 :: ## 7. Hạng mục
+[129] len 151 :: Trạng thái: `OPEN` chưa làm · `IN_PROGRESS` đang làm · `DONE` · `BLOCK
+[131] len 68 :: Mã
+[132] len 17 :: ---
+[133] len 95 :: AD-00
+[134] len 156 :: AD-01
+[135] len 177 :: AD-02
+[136] len 101 :: AD-03
+[137] len 260 :: AD-04
+[138] len 16877 :: AD-05
+[139] len 733 :: AD-06
+[140] len 99 :: AD-07
+[141] len 138 :: AD-08
+[142] len 118 :: AD-09
+[143] len 212 :: AD-10
+[144] len 113 :: AD-11
+[145] len 99 :: AD-12
+[146] len 83 :: AD-13
+[147] len 125 :: AD-14
+[148] len 124 :: AD-15
+[149] len 110 :: AD-16
+[150] len 127 :: AD-17
+[151] len 113 :: AD-18
+[152] len 111 :: AD-19
+[153] len 363 :: AD-20
+[154] len 83 :: AD-21
+[155] len 111 :: AD-22
+[156] len 78 :: AD-23
+[157] len 110 :: AD-24
+[158] len 431 :: AD-25
+[159] len 158 :: AD-26
+[160] len 191 :: AD-27
+[161] len 196 :: AD-28
+[162] len 286 :: AD-29
+[163] len 273 :: AD-30
+[164] len 204 :: AD-31
+[165] len 278 :: AD-32
+[166] len 271 :: AD-33
+[167] len 566 :: AD-34
+[168] len 1300 :: AD-35
+[169] len 488 :: AD-36
+[170] len 199 :: AD-37
+[171] len 327 :: AD-38
+[172] len 376 :: AD-39
+[173] len 361 :: AD-40
+[174] len 324 :: AD-41
+[175] len 264 :: AD-42
+[176] len 417 :: AD-43
+[177] len 605 :: AD-44
+[178] len 408 :: AD-45
+[179] len 1193 :: AD-46
+[180] len 518 :: AD-47
+[181] len 1735 :: AD-48
+[182] len 569 :: AD-49
+[183] len 677 :: AD-50
+[184] len 885 :: AD-51
+[185] len 454 :: AD-52
+[186] len 491 :: AD-53
+[187] len 553 :: AD-54
+[188] len 813 :: AD-55
+[189] len 659 :: AD-56
+[190] len 377 :: AD-57
+[192] len 247 :: 21 tiêu chí của benchmark gồm 18 tiêu chí chủ dự án liệt kê ngày 11/12
+[194] len 210 :: Module ở giai đoạn 3 làm theo đúng tín hiệu nghiệm thu ở [danh mục côn
+[196] len 1058 :: **Phụ thuộc.** AD-02 cần AD-01; AD-03 cần AD-02; AD-05 cần AD-04; AD-1
+[198] len 495 :: **Ghi chú khi rà điều lệ và khi chốt M1 (11/12/2026; hai đoạn ghi cách
+[200] len 120 :: **Backlog động.** Hạng mục mới ghi thêm dòng vào bảng trên với mã kế t
+=== ## 9. lines 252-287 ===
+[252] len 36 :: ## 9. Milestone hiện tại và tiêu chí
+[254] len 392 :: **M1 · Luồng Mộc, bước truy nguồn và bàn giao tài liệu Strategy Hà Nội
+[256] len 484 :: - AD-01: WF-03 thực sự dùng kế hoạch Hà Nội v1 đã duyệt (mục tiêu "Tăn
+[257] len 1031 :: - AD-02: QA đúng revision và digest của chính tài liệu vừa tạo. Bàn gi
+[258] len 592 :: - AD-03: Ghi bằng chứng để reviewer đi từ bản người nhận nhìn thấy, qu
+[259] len 434 :: **M1 chốt lúc 18:50 ngày 11/12/2026 ở mức L3 trong phòng lab.** Ba hạn
+[260] len 541 :: **M2 · Năng lực AI: đo thật và quyết định model.** `AD-25` → `AD-34` →
+[262] len 346 :: - AD-25: ít nhất ba lượt chạy WF-03 trên cùng một brief; ghi tỉ lệ hoà
+[263] len 517 :: - AD-34: bảng 21 tiêu chí; mỗi tiêu chí ghi dụng cụ đo đã có trong rep
+[264] len 872 :: - AD-46: thứ tự dữ kiện trong snapshot đã duyệt theo mã hiệu revision 
+[265] len 1640 :: - AD-35: điểm của model trình diễn theo từng tiêu chí đo được bằng máy
+[266] len 231 :: - AD-36: gói XD-02 đủ 11 trường với số đo của AD-25 và AD-35 và giá đã
+[267] len 110 :: - Sau M1, trước M2, vẫn theo lộ trình của dự án: bàn giao brief và ngu
+[269] len 146 :: Sau M2: M3 · bảo mật bắt buộc (`AD-04` → `AD-05`), rồi bốn module làm 
+[270] len 775 :: **Tiêu chí của M3 (ghi ở lượt 00:22 ngày 12/12/2026, trước khi bắt đầu
+[272] len 568 :: **Rà 32 (ghi ở lượt 10:24 ngày 12/12/2026; chi tiết ở lưu trữ phần A).
+[274] len 346 :: - AD-04: đối chiếu tám phép thử âm bắt buộc với phép thử hiện có; ma t
+[276] len 1033 :: - AD-05: viết phép thử âm còn thiếu, sửa lỗi lộ ra. Đạt ở lượt định kỳ
+[278] len 817 :: **M3 chốt lúc 01:00 ngày 13/12/2026 ở mức L3 trong phòng lab. Cách đọc
+[280] len 1303 :: **Tiêu chí của giai đoạn bốn module trong sandbox (ghi lúc 02:20 ngày 
+[282] len 505 :: **Khi đóng một milestone, hoặc khi còn dưới năm hạng mục OPEN.** Đối c
+[284] len 417 :: **Báo cáo khi đóng milestone.** Ghi ở lưu trữ phần A; chỉ trả lời bằng
+[286] len 1550 :: Đã có bằng chứng: plan v1 → brief → manifest → phiếu xếp việc → run (`
+=== ## 11. lines 324-372 ===
+[324] len 24 :: ## 11. Rủi ro và blocker
+[326] len 77 :: Rủi ro: điều chưa xảy ra nhưng có thể làm hỏng kết quả hoặc làm chậm t
+[328] len 52 :: Rủi ro
+[329] len 17 :: ---
+[330] len 294 :: Model trình diễn Qwen2.5-0.5B cho đầu ra chưa đủ chất lượng nghề nghiệp
+[331] len 766 :: Quan sát ở AD-01: `test_hypothesis` của Strategy lặp nguyên văn mục tiêu của kế hoạch, `research_question` lặp nguyên văn `primary_assignment` của Director, `rationale` cụt câu; `client_preview` (218 ký tự) gồm tiêu đề, phạm vi và số liệu sản phẩm, các trường của mô hình không xuất hiện trong đó (riêng `positioning` trùng đúng tên sản phẩm nên không phân biệt được bằng chữ)
+[332] len 588 :: Quan sát ở AD-02 (12:19): lần chạy thứ ba của model trình diễn để lại một lỗi chất lượng, `measurement.test_hypothesis` lặp nguyên văn `strategy.positioning`; 6 trong 17 câu bằng chứng của tài liệu chờ chuyên gia trả lời; `research_question` vẫn lặp câu của Director
+[333] len 726 :: Trang nhận của khách không có mục tiêu và thời hạn của kế hoạch đã duyệt (đo 12:44: chỉ có tên, phiên bản, hạn duyệt và nội dung bản cho khách)
+[334] len 283 :: Người nhận thử nghiệm mặc định không được bình luận và không được duyệt dù bản ghi là «Chờ khách duyệt»
+[335] len 1056 :: Chính sách chèn `review_plan_context` của PostgreSQL mới có đường dương được kiểm: lần chia sẻ 13:44 đi qua chính sách. Lúc phát hiện chưa có phép thử âm ở cấp SQL (có từ lượt 26, đủ hai nhánh từ lượt 52); script thăm dò ngày 13:55 lỗi công cụ. Chính sách không bắt buộc phải có khối khi run có commission, và chỉ buộc năm trường với commission (không buộc `objective`)
+[336] len 888 :: Từ lược đồ 27, cổng khởi động và công cụ migration chỉ nhận đúng lược đồ 27. Bộ test đầy đủ trên PostgreSQL (khoảng 43 phút) đã chạy lại với lược đồ 27, lần gần nhất ở lượt 01:08 ngày 13/12/2026 (dòng «Bộ đầy đủ có PostgreSQL»); các kiểm tra nâng cấp `tests/check_*` chưa chạy lại với lược đồ 27
+[337] len 365 :: Bản cho khách của hành trình là đề xuất tất định của Studio, vẫn mang văn phong nội bộ («Lựa chọn chiến lược», «Quyết định tiếp theo», «Kế hoạch đo lường»); «Đối tượng» ghi «Nhà sản xuất phòng thu» trong khi người đọc là khách «Nội thất Mộc» (ảnh 13:44)
+[338] len 211 :: Run giữ trạng thái `awaiting_qa` sau khi tài liệu của nó được duyệt và chia sẻ (đo lúc 14:12 trên lần chạy 13:44)
+[339] len 283 :: Theo mã, khối `provenance` của màn bàn giao nội bộ (`GET …/content-handoff`) không có kế hoạch đã duyệt, biên nhận xếp việc và bản người nhận; reviewer phải dùng công cụ kiểm chuỗi hoặc tra trực tiếp
+[340] len 404 :: Người nhận bản chia sẻ chỉ thấy sáu trường công khai của kế hoạch, không mở được nội dung kế hoạch. Kết luận từ đọc mã (`app/knowledge_store.py` chỉ nhận bốn vai trò nội bộ của tenant), chưa có phép thử quyền
+[341] len 456 :: Bộ mặc định chỉ thu thập tệp theo mẫu `test_*.py`. 22 tệp phép thử khác (29 hàm test, gồm phép thử của AD-01) chỉ chạy khi gọi đích danh; `browser_strategy_provenance.py` và `browser_strategy_model_return.py` chưa có trong `ci.yml`. CI GitHub chưa chạy trên commit nào của vòng tự động vì chưa push
+[342] len 645 :: Hồi quy chia sẻ trên PostgreSQL tồn tại trên `main` từ commit `5956cab4` (14:04) tới commit `00813faf` (15:47): mọi lần chia sẻ tài liệu không có khối kế hoạch trả 500. Bộ mặc định (SQLite) xanh suốt vì không có chính sách PostgreSQL; phép thử nhắm tới ở lượt 13:13 chỉ đo hàm `plan_context`; phép thử âm ở cấp SQL cho chính sách bị bỏ trống
+[343] len 564 :: Ba phép thử chạy mã của revision lịch sử không khởi động được trên lược đồ 27 (tiến trình của mã cũ báo `Apply the PostgreSQL schema migrations before starting the API`; với revision `0498949e` thì cổng lược đồ chỉ nhận 25 hoặc 26)
+[344] len 400 :: Đóng M1 dễ bị đọc thành «AMC đã làm được việc marketing bằng AI»: M1 chứng minh chuỗi truy nguồn và bàn giao của một tài liệu, còn bản giao cho khách không có chữ nào của mô hình
+[345] len 375 :: Lược đồ 27 cần dừng bản cũ trước khi migrate: mã hiện tại chỉ nhận đúng 27, mã trước đó nhận tới 26. Thời lược đồ 26, mã khi đó nhận cả 25 lẫn 26 nên nâng cấp lần lượt được
+[346] len 823 :: Cùng một nội dung brief cho hai đầu vào mô hình: dữ kiện trong snapshot được sắp theo mã hiệu revision (`sorted(claims)` ở `app/business_knowledge.py`), nên nhãn F1, F2 và đầu ra của năm trường đổi giữa các lần chạy (đo ở AD-25)
+[347] len 843 :: Mô hình ghim không tất định: cùng một đầu vào cho hai đầu ra khác nhau ở 8 cặp vai × brief trên 6/8 brief (đo ở AD-35); vai director không đổi
+[348] len 494 :: Thứ tự thuộc tính trong schema của yêu cầu đổi đầu ra của mô hình; ứng dụng nhận thứ tự đó từ cách PostgreSQL sắp khóa (`jsonb`), digest chuẩn của benchmark không thấy khác biệt này (đo ở AD-35, lượt 22:15: khác ở 48/72 thân dựng lại)
+[349] len 378 :: 10/25 brief WF-03 của bộ holdout không vào được quy trình vì đơn giá dùng đơn vị bán «service»; benchmark chỉ có số của 8/10 brief chọn, thiếu hai nhóm người `service` và `inhouse`
+[350] len 553 :: `auto_lab.py run-status` sập (mã thoát 1) dưới chế độ UTF-8 của Python khi một tiến trình Python được liệt kê có ký tự không phải ASCII trên dòng lệnh (ghi nhận 19:37 ngày 11/12/2026, vài phút sau khi gặp lần đầu; tái hiện được, log `$W/logs/AD-25-run-status-defect.log`)
+[351] len 309 :: Chưa có lượt định kỳ nào làm việc tới nơi; ứng dụng có thể hỏi cấp quyền cho lệnh của lịch
+[352] len 252 :: Lịch đã bật lại nhưng chưa có lượt định kỳ nào làm việc tới nơi
+[353] len 240 :: Bản ghi lượt của ứng dụng không phản ánh kết quả làm việc: lượt 09:33 là BUSY nhưng ghi `running`; hai lượt 09:48 và 10:03 bị dừng nhưng ghi `succeeded`
+[354] len 173 :: Máy chỉ có một ổ đĩa, còn 16,6 GB trống (11/12/2026); tải trọng số hoặc image mới có thể vượt sàn 10 GB
+[355] len 186 :: `main` cục bộ chưa trên GitHub; bundle sao lưu nằm cùng một ổ đĩa
+[356] len 112 :: Fixture hiện có thiên về một ngành (gỗ, Mộc)
+[357] len 86 :: Lịch 15 phút tiêu hao hạn mức gói
+[358] len 124 :: Tài liệu dự án dẫn tới hai tệp nghiên cứu không có trong checkout
+[359] len 270 :: Bộ test đầy đủ trên PostgreSQL mất khoảng 43 phút, chỉ chạy lúc kết thúc giai đoạn
+[360] len 222 :: Nhiều văn bản điều hành (lời gọi, sổ, Master Instructions) có thể lệch nhau khi sửa một nơi
+[361] len 504 :: SAA-09 ở sandbox (AD-06): mức SLA là giả định kỹ thuật; người liên hệ của khách không gọi được brand khi báo sự cố vì chính sách đọc của bảng `brands` chỉ cho nhân viên; giao diện có từ lượt 03:39 (giao owner bằng mã thành viên nội bộ nhập tay vì chưa có endpoint liệt kê thành viên); chưa có thông báo khi vỡ hạn
+[363] len 35 :: Blocker: việc đang không tiến được.
+[365] len 72 :: Hạng mục
+[366] len 21 :: ---
+[367] len 27 :: —
+[368] len 2749 :: Hai dòng của ma trận còn phần chưa có phép thử, đóng bằng lý do khi đóng AD-05 (lượt 01:00 ngày 13/12/2026; `docs/AMC-SECURITY-NEGATIVE-TEST-MATRIX.md`): dòng 5 chờ bộ nhận webhook đầu tiên (AD-56) và trường hợp tenant tạm ngưng của dòng 6 chờ AD-52; bảy dòng còn lại có phép thử. Lịch sử của dòng này: dòng 8 hết phần thiếu (ba trường hợp đầu từ lượt 00:46 ngày 12/12/2026, bốn route nhận bí mật có đăng nhập, router xếp ngoài `app/main.py` và điểm gắn `/static` từ lượt 20:06 ngày 12/12/2026, lượt 51); dòng 3 có phép thử cho 33 trên 39 thao tác nhận mã từ thân, 5 thao tác đóng bằng lý do (`knowledge/revisions`, `…/catalog/items` và 3 thao tác sản xuất studio không có trường chọn bản ghi ở scope khác trong thân), một không áp dụng, không thao tác nào còn thiếu phép thử âm cho trường mã trong thân, và 0 trường chưa từng đối chiếu với phép thử; dòng 1 và dòng 2 có phép thử cho đường chính và cho phần ghi và duyệt còn thiếu không cần run thật (lượt 20:59 ngày 12/12/2026, lượt 53) và cho bốn đường duyệt còn lại (lượt 22:53 ngày 12/12/2026, lượt 57); dòng 4 và dòng 7 mỗi dòng có phép thử cho đường chính và cho đường có registry binding (lượt 59 và lượt 60), chiều ngược của duyệt đơn giá có phép thử (lượt 00:18 ngày 13/12/2026, lượt 60); phép thử ở cấp SQL cho chính sách chèn `review_plan_context` đã có cho cả hai nhánh (khối sai bị từ chối từ lượt 01:53 ngày 12/12/2026, khối đúng được chấp nhận từ lượt 20:37 ngày 12/12/2026); trường hợp tenant tạm ngưng của dòng 6 chờ AD-52; dòng 5 chờ bộ nhận webhook. Dòng này viết lại ở review lần thứ 5 (lượt 15:27), số của dòng 3 cập nhật ở lượt 49 (lượt 19:05), dòng 8 đóng phần còn thiếu ở lượt 51 (lượt 20:06), nhánh «khối đúng được chấp nhận» của dòng 9 đóng ở lượt 52 (lượt 20:37), ghi tri thức giữa hai tenant và bốn đường duyệt khác của dòng 2 có phép thử ở lượt 53 (lượt 20:59), số của dòng 3 và phát hiện fixture `pool` không cần mô hình ở lượt 54 (lượt 21:25), 3 trường `distribution.*` của route sửa storyboard có phép thử ở lượt 55 (lượt 21:54), trường `visit_id` của route gửi biểu mẫu Landing có phép thử với bản ghi thật của khách kia ở lượt 56 (lượt 22:18), bốn đường duyệt còn lại của dòng 2 có phép thử với người duyệt của khách ở lượt 57 (lượt 22:53), hai phép thử của dòng 4 trên đường có registry binding ở lượt 59 (lượt 23:36), phép thử của dòng 7 trên đường có registry binding và phép thử chiều ngược của duyệt đơn giá ở lượt 60 (lượt 00:18); AD-05 đóng ở lượt 61 (01:00 ngày 13/12/2026); trước đó nó mô tả trạng thái từ lượt 00:22 ngày 12/12/2026
+[369] len 461 :: Server thật của lab đóng một số kết nối thay vì trả 500 khi một yêu cầu có thân gặp lỗi bất ngờ (6 trên 24 lần gửi, Windows)
+[370] len 485 :: Văn bản exception khi lỗi cơ sở dữ liệu mang tham số của câu lệnh, vì trước lượt 01:43 engine chưa đặt `hide_parameters` (`app/database.py`), và server ghi traceback vào nhật ký «theo mã»
+[371] len 359 :: Trên máy có đồng hồ thô (15,6 ms một bước) hai sự kiện duyệt liên tiếp có thể cùng thời điểm, và lịch sử duyệt sắp phần còn lại theo `id` ngẫu nhiên nên thứ tự có thể đảo
+=== ## 12. lines 373-399 ===
+[373] len 33 :: ## 12. Bảng điều khiển và chi phí
+[375] len 117 :: Cập nhật từ trạng thái hạng mục và các ma trận đã có; không tính phần 
+[377] len 20 :: Mục
+[378] len 9 :: ---
+[379] len 270 :: Giai đoạn
+[380] len 142 :: Hạng mục của vòng tự động
+[381] len 994 :: Kiểm thử
+[382] len 170 :: Phạm vi điều lệ
+[383] len 76 :: Tiến độ theo module và workflow
+[384] len 229 :: Năng lực theo vai trò AI
+[385] len 234 :: Hành trình end-to-end
+[386] len 88 :: Mức trưởng thành
+[387] len 130 :: Khối lượng được kiểm chứng
+[388] len 2555 :: Chất lượng đầu ra
+[389] len 2171 :: Chi phí AI
+[390] len 44 :: Chi phí toàn hành trình
+[391] len 81 :: Lỗi tồn đọng và nghiêm trọng
+[392] len 19 :: Blocker
+[393] len 198 :: Technical debt
+[394] len 19 :: Rủi ro
+[395] len 68 :: Điều kiện production
+[396] len 36 :: Điều kiện thương mại hóa
+[397] len 358 :: Giá trị đang tạo
+[398] len 3803 :: Kế tiếp
+=== FULL | Hạng mục đang làm | len 384 ===
+| Hạng mục đang làm | `AD-06` đang làm (IN_PROGRESS) từ lượt 02:19 ngày 13/12/2026. Lượt này: giao diện của module hỗ trợ với hành trình Chromium, phép thử cổng khởi động và hai dòng tài liệu SAA-09 (`08f04f6`); còn rà của người phản biện theo từng tiêu chí rồi đóng hạng mục. Mô tả ở bảng lượt của lưu trữ; việc kế ở dòng «Việc kế». `AD-35` chờ chủ dự án (AD-49, cách đọc câu cổng) |
+=== FULL | Lịch | len 384 ===
+| Lịch | Lời gọi vẫn trùng khít với bản sao (lần kiểm gần nhất 13/12/2026 lúc 02:51). Ứng dụng báo `enabled` 1, trạng thái `active`. Sáu mươi bốn lượt định kỳ có tiến triển tính đến lượt này; mười hai lượt không có khóa; review 8 gần nhất ở đầu lượt 23:07 ngày 12/12/2026 (lần thứ 7), lần thứ 8 mở ở lượt 66; lần rà 32 gần nhất ở đầu lượt 10:23 ngày 12/12/2026, lần kế ở đầu lượt 65 |
+=== FULL | Sàn test | len 2197 ===
+| Sàn test | Mặc định (SQLite): chạy lại ở lượt 03:39 ngày 13/12/2026 trên cây `08f04f6` (thêm 1 phép thử thu thập: hàm phép thử cổng khởi động của AD-06, chỉ chạy trên PostgreSQL lab nên bỏ qua ở bộ mặc định; tệp `tests/browser_support_desk.py` không thuộc bộ mặc định, chạy riêng bằng tên; có đổi tệp dưới `app/` và `migrations/`): 1103 phép thử thu thập, 697 đạt, 406 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (528,64 s). So với sàn trước đó (697 đạt, 405 bỏ qua): thêm 0 phép thử đạt và 1 phép thử bỏ qua; phép thử bỏ qua là hàm cổng khởi động của AD-06, cần bảng phiên bản và lược đồ thật của PostgreSQL lab. Lý do ghi ở trường 11 của phiếu AD-06. Cùng bộ có nhánh PostgreSQL (`AMC_TEST_PG=1`), lược đồ 27: số đo gần nhất ở dòng «Bộ đầy đủ có PostgreSQL» (chạy lại ở lượt 01:08 ngày 13/12/2026); trước đó là lượt 15:53 ngày 11/12/2026 trên cây mã `00813faf` (944 đạt, 3 lỗi thuộc AD-44, 2 bỏ qua). 
+Phép thử hành trình `browser_*.py` không thuộc bộ mặc định (AD-38). Phân loại phép thử bỏ qua ở [`AMC-TEST-SKIP-INVENTORY.md`](AMC-TEST-SKIP-INVENTORY.md). Bộ PostgreSQL đầy đủ đã chạy lại ở lượt 01:08 ngày 13/12/2026 trên cây `d70af2d` (dòng «Bộ đầy đủ có PostgreSQL»), gồm thay đổi ba tệp `app/` của AD-46; đến lượt 01:43 ngày 12/12/2026 có một lượt đổi tệp dưới `app/` và `migrations/` (engine ẩn tham số trong văn bản lỗi, tệp khóa runtime), fingerprint mới `bad77bc70a5b` được ghi (APPROVED); nhánh PostgreSQL của bảy tệp liên quan chạy lại: 81 đạt (147,15 s); bộ PostgreSQL đầy đủ chạy lại sau thay đổi này ở lượt 01:08 ngày 13/12/2026. Fixture `tests/campaign_planner_fixtures.py` nhận thêm tham số `fact_list` và đọc kênh, địa bàn, ngôn ngữ của case; đường gọi cũ cho cùng đầu vào (kiểm bằng script, `$W/logs/AD-35-fixture-compat.log`); 13 tệp phép thử của bộ mặc định gọi fixture này và đạt 
+trên SQLite; các hành trình `browser_*` cũ không thuộc bộ mặc định nên chưa chạy lại với fixture đã đổi. Phép thử hành trình `browser_strategy_benchmark.py` chạy đích danh ở trạng thái tắt bộ nhớ đệm: ba brief của cổng `1 passed in 221.72s (0:03:41)` (lượt 22:15, `$W/logs/AD-35b-cold-gate.log`); năm brief đóng băng `1 passed in 358.95s (0:05:58)` (lượt 23:01, `$W/logs/AD-35c-cold-frozen.log`) |
+=== FULL | Bộ đầy đủ có PostgreSQL | len 1515 ===
+| Bộ đầy đủ có PostgreSQL | Mặc định có nhánh PostgreSQL đầy đủ (`AMC_TEST_PG=1`), lược đồ 27, cơ sở dữ liệu lab; chạy ở lượt 01:08 đến 01:55 ngày 13/12/2026 trên cây `d70af2d` (sau M3; AD-55): 1090 đạt, 3 lỗi, 4 bỏ qua, 0 xfail, 43 subtest đạt (2817,01 s theo pytest, 2830 s theo đồng hồ; mã thoát 1). Lỗi: 3 phép thử đã biết của AD-44, do mã của revision lịch sử không khởi động ở cổng lược đồ 27; 0 lỗi mới. Bỏ qua: 4 phép thử; một đã gọi tên nhờ chạy riêng tệp có điều kiện bỏ qua với `-rs` (`tests/test_evidence_statement_scope.py::test_statement_of_no_document_here_cannot_be_resolved[postgres]`: phòng thí nghiệm cổng nội dung chỉ có ở SQLite), ba chưa gọi tên được vì lần chạy đầy đủ dùng `-q` không có `-rs` và không có junit XML. So với lần trước (lượt 15:53 ngày 11/12/2026, cây `00813faf`: 944 đạt, 3 lỗi, 2 bỏ qua): đạt +146, lỗi 0, bỏ qua +2. Chạy trên cơ sở dữ liệu lab có sẵn dữ liệu 
+hành trình, không phải cơ sở dữ liệu trống như CI. Bằng chứng `$W/evidence/AD-55/`, log `$W/logs/AD-55a-pg-full.log`. Sau thay đổi của lượt 02:47 (AD-06: có đổi tệp dưới `app/` và `migrations/`) bộ này chưa chạy lại; nhánh PostgreSQL lab của 7 tệp liên quan chạy lại trên cây `3740781`: 65 đạt, 2 bỏ qua (53,50 s). Sau thay đổi của lượt 03:39 (AD-06: có đổi `app/database.py` và thêm `migrations/support_contract.py`) bộ này chưa chạy lại; nhánh PostgreSQL lab của tệp `tests/test_support_desk.py` chạy lại trên cây `08f04f6`: 6 đạt, 0 bỏ qua (13,26 s); bảy tệp liên quan của lượt 63 không chạy lại trong lượt này |
+=== FULL | Giai đoạn | len 270 ===
+| Giai đoạn | 3 · Sản phẩm marketing lõi (luồng Mộc; M1 đã chốt ở L3; M3 bảo mật bắt buộc đã chốt ở L3 trong lab lúc 01:00 ngày 13/12/2026; AD-55 đóng ở lượt 01:59 ngày 13/12/2026; hiện tại bốn module trong sandbox (AD-06 đến AD-09); phần còn lại của M2 chờ chủ dự án) |
+=== FULL | Kiểm thử | len 994 ===
+| Kiểm thử | Mặc định 1103 phép thử trên SQLite: 697 đạt, 406 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (lượt 03:39 ngày 13/12/2026, cây `08f04f6`; sàn và lý do mỗi lần tăng ghi ở dòng «Sàn test» và trường 11 của phiếu AD-05, nay ở lưu trữ phần E; lý do lần tăng gần nhất ở trường 11 của phiếu AD-06). Số của lượt 15:53 ngày 11/12/2026: 972 phép thử, 635 đạt, 337 bỏ qua. Cùng bộ có nhánh PostgreSQL, lược đồ 27: lần gần nhất ở lượt 01:08 ngày 13/12/2026 trên cây `d70af2d` sau M3 (1090 đạt, 3 lỗi (3 phép thử đã biết của AD-44, do mã của revision lịch sử không khởi động ở cổng lược đồ 27; 0 lỗi mới), 4 bỏ qua); lần trước: lượt 15:53 ngày 11/12/2026, cây mã `00813faf` (944 đạt, 3 lỗi thuộc AD-44, 2 bỏ qua). Cả 337 phép bỏ qua của lần đo lượt 15:53 ngày 11/12/2026 cần PostgreSQL; phép thử bỏ qua của bộ SQLite hiện nay phân loại ở tệp kiểm kê bên dưới. Phân loại ở [`AMC-TEST-SKIP-INVENTORY.md`](AMC
+-TEST-SKIP-INVENTORY.md). Phép thử hành trình `browser_*.py` không thuộc bộ mặc định (AD-38) |
+=== FULL | Hạng mục của vòng tự động | len 142 ===
+| Hạng mục của vòng tự động | 58 hạng mục (AD-00 đến AD-57): DONE 15, OPEN 39, IN_PROGRESS 1, BLOCKED 3 (AD-35, AD-49, AD-50; chờ chủ dự án) |
+=== FULL | AD-06 | len 733 ===
+| AD-06 | 3 · SAA-09 Support/Admin (sandbox) | Sự cố → owner → SLA → xác nhận khôi phục; lượt 02:47 ngày 13/12/2026: mở hạng mục (phiếu, tiêu chí giai đoạn ở mục 9, AD-57; `fd33159`); phần dữ liệu và API của SAA-09 có 3 bảng với 7 chính sách dòng, 8 thao tác API và 3 hàm phép thử đạt trên SQLite và PostgreSQL lab (`3740781`), xem bảng lượt; lượt 03:39 ngày 13/12/2026: giao diện trong workspace (mục điều hướng và màn `support`: báo sự cố, danh sách với hai hạn, điều kiện và lịch sử, thao tác theo vai) với hành trình Chromium ở 1440 px, 820 px và 390 px, sáng và tối, bằng bàn phím; phép thử cổng khởi động đạt trên PostgreSQL lab; hai dòng tài liệu SAA-09 (`08f04f6`); còn rà của người phản biện và đóng hạng mục | IN_PROGRESS |
+=== HEAD 700 + TAIL 700 of | Việc kế | len 2465 ===
+| Việc kế | Theo thứ tự bảng mục 7: `AD-06` (SAA-09 Support/Admin, sandbox; mở ở lượt 63; sau lượt 64 đã có đủ giao diện, phép thử cổng khởi động và tài liệu: còn rà của người phản biện theo từng tiêu chí rồi đóng hạng mục, xem trường 15 của phiếu), rồi `AD-07`, `AD-08`, `AD-09` (mỗi module: lập phiếu 15 trường ở mục 8 trước khi làm rồi commit; đọc tín hiệu nghiệm thu của module ở `docs/AMC-WORK-BREAKDOWN.md`, đoạn «Module ở giai đoạn 3» ở mục 9, phần E và phần F của Master Instructions; kiểm kê mã đã có của module trước khi viết; migration có RLS, API, test âm liên tenant và brand, giao diện cho đúng người nhận, tài liệu). `AD-56` (bộ nhận webhook đầu tiên và phép thử dòng 5) làm cùng modul
+   ...
+ần đặt lại `ready_at` ở cả hai bảng; bộ mặc định đỏ ở chỗ lượt không đụng tới thì tái lập điều kiện ranh giới rồi sửa gốc, không chạy lại để lấy xanh; chạy `--dry` và đọc bản xem trước rồi mới ghi; sáu bộ đếm của mục 0 lấy bằng script từ dòng của lượt trước rồi cộng một; nhãn giờ và ngày lấy từ giờ ghi thật; một câu mô tả mỗi lượt, ở bảng lượt của lưu trữ. Lab: nếu máy khởi động lại giữa hai lượt thì đầu lượt phải `up` rồi `migrate`. Không bao giờ để lệnh `env` đứng một mình trên một dòng. Chờ chủ dự án: XD-02, AD-49, AD-50, AD-51, AD-52, AD-35 (hai brief, cách đọc câu cổng), đề xuất G-7, G-8 và G-9. Kế thừa: AD-39 đến AD-45; `tests/check_*` với lược đồ 27 (AD-41); thứ tự nâng cấp (AD-45). |
+=== HEAD 700 + TAIL 700 of | Kế tiếp | len 3803 ===
+| Kế tiếp | Sau M3, chốt lúc 01:00 ngày 13/12/2026: AD-06 đến AD-09 (bốn module trong sandbox), rồi AD-56 (bộ nhận webhook đầu tiên và phép thử dòng 5); AD-55 đóng ở lượt 01:59 ngày 13/12/2026; AD-05 đã đóng ở mức L3 trong lab (dòng 3 hết phần thiếu từ lượt 56, bốn đường duyệt còn lại của dòng 2 và chiều ngược của duyệt đơn giá có phép thử từ lượt 57 và lượt 60, dòng 4 và dòng 7 có phép thử trên đường có registry binding từ lượt 59 và lượt 60). Chờ chủ dự án: XD-02, AD-49, AD-50, AD-51, AD-52 và AD-35 (hai brief, cách đọc câu cổng). Kế thừa: AD-39 đến AD-45 theo thứ tự ưu tiên ở mục 5. Rà 32 ở lượt 10:24: lộ trình giữ thứ tự; đề xuất G-8 chờ chủ dự án. Review 8 lần thứ 5 ở lượt 15:27: làm th
+   ...
+cation.py`::test_the_other_clients_reviewer_cannot_approve_the_unit_correction (`10794b3`); Lượt 61 (01:00): đóng M3 và AD-05 ở mức L3 trong lab, thêm AD-55 và AD-56; Lượt 62 (01:59): chạy lại bộ PostgreSQL đầy đủ trên cây sau M3: 1090 đạt, 3 lỗi (3 phép thử đã biết của AD-44, do mã của revision lịch sử không khởi động ở cổng lược đồ 27; 0 lỗi mới), 4 bỏ qua; Lượt 63 (02:47): mở AD-06 với phiếu và tiêu chí của giai đoạn bốn module ở mục 9 (`fd33159`); phần dữ liệu và API của SAA-09 với 3 hàm phép thử đạt trên SQLite và PostgreSQL lab (`3740781`); thêm AD-57; Lượt 64 (03:39): giao diện của module hỗ trợ với hành trình Chromium, phép thử cổng khởi động và hai dòng tài liệu SAA-09 (`08f04f6`) |
+=== HEAD 700 + TAIL 700 of | Lượt trước | len 525 ===
+| Lượt trước | Lượt định kỳ 2026-12-13, 02:51 đến 03:39: `AD-06` (IN_PROGRESS), không gọi mô hình. Giao diện của module hỗ trợ trong workspace với hành trình Chromium, phép thử cổng khởi động trên PostgreSQL lab và hai dòng tài liệu SAA-09 (`08f04f6`), mô tả ở bảng lượt. Bộ mặc định trên cây `08f04f6`: 1103 thu thập, 697 đạt, 406 bỏ qua, 0 lỗi, 43 subtest đạt (528,64 s); tệp `tests/test_support_desk.py` trên PostgreSQL lab: 6 đạt, 0 bỏ qua (13,26 s); hành trình Chromium `tests/browser_support_desk.py`: 1 đạt (11,00 s) |
+   ...
+| Lượt trước | Lượt định kỳ 2026-12-13, 02:51 đến 03:39: `AD-06` (IN_PROGRESS), không gọi mô hình. Giao diện của module hỗ trợ trong workspace với hành trình Chromium, phép thử cổng khởi động trên PostgreSQL lab và hai dòng tài liệu SAA-09 (`08f04f6`), mô tả ở bảng lượt. Bộ mặc định trên cây `08f04f6`: 1103 thu thập, 697 đạt, 406 bỏ qua, 0 lỗi, 43 subtest đạt (528,64 s); tệp `tests/test_support_desk.py` trên PostgreSQL lab: 6 đạt, 0 bỏ qua (13,26 s); hành trình Chromium `tests/browser_support_desk.py`: 1 đạt (11,00 s) |
+=== HEAD 700 + TAIL 700 of | Milestone | len 6461 ===
+| Milestone | M1 đã chốt ở L3 trong lab. M2 · năng lực AI đang làm: `AD-25` đóng ở L3 ở lượt 18:57 (năm lần chạy WF-03 trên cùng một nội dung brief). `AD-34` đóng ở L3 ở lượt 19:58 (bảng 21 tiêu chí ↔ dụng cụ có sẵn ↔ phần phải xây). `AD-46` đóng ở lượt 20:56 (đánh số theo thứ tự liệt kê; đo lại trên ba brief holdout). `AD-48` đóng ở lượt 21:45 (đầu ra của mô hình đổi theo trạng thái bộ nhớ đệm prompt của máy chủ). `AD-35` đã đo đủ tám brief khả dụng ở cả hai trạng thái máy chủ (trạng thái tắt bộ nhớ đệm 8/8 brief một phiên bản đầu vào ở cả ba vai và 8/8 brief mô hình trả về y hệt; trạng thái mặc định 5/8 và 2/8) và chờ chủ dự án (AD-49, cách đọc câu cổng). Review quản trị sau tám lượt có ti
+   ...
+ostgreSQL lab; nhóm trường của route ủy quyền tri thức có phép thử từ lượt 17:53: biên nhận của tenant khác không làm được giấy trước cho manifest của tenant này (404), target của scope khác không đặt được cho manifest gắn campaign (409), đạt trên SQLite và PostgreSQL lab; nhóm trường `qualification_revision` của dòng 3 có phép thử từ lượt 18:35: qualification của tenant khác không đứng tên được cho quyết định giải quyết, chỉ dẫn nghiên cứu hay bàn giao Studio (404), đạt trên SQLite và PostgreSQL lab; nhóm trường từ vựng của dòng 3 có phép thử từ lượt 19:05: mã kế hoạch thật của tenant khác làm tên trường nhập hay schema chi tiết đều bị 422 trước khi tra, đạt trên SQLite và PostgreSQL lab) |
+=== risk rows 1 ===
+| SAA-09 ở sandbox (AD-06): mức SLA là giả định kỹ thuật; người liên hệ của khách không gọi được brand khi báo sự cố vì chính sách đọc của bảng `brands` chỉ cho nhân viên; giao diện có từ lượt 03:39 (giao owner bằng mã thành viên nội bộ nhập tay vì chưa có endpoint liệt kê thành viên); chưa có thông báo khi vỡ hạn | Khách có thể đọc mức sandbox là cam kết; báo sự cố của người liên hệ không gắn được với brand | Vòng tự động (AD-06); chủ dự án quyết mức SLA cam kết | Mở từ lượt 02:47 ngày 13/12/2026 |
+=== criteria paragraph line 280 ===
+**Tiêu chí của giai đoạn bốn module trong sandbox (ghi lúc 02:20 ngày 13/12/2026, trước khi bắt đầu AD-06; không đổi tiêu chí đã có ở trên).** Giai đoạn gồm `AD-06` (SAA-09), `AD-07` (AGY-03), `AD-08` (SAA-05) và `AD-09` (MKT-14); đạt khi: (1) mỗi module có một phép thử đi hết tín hiệu nghiệm thu của nó ở `docs/AMC-WORK-BREAKDOWN.md`, đạt trên SQLite và trên PostgreSQL lab; (2) mỗi bảng mới có RLS trên PostgreSQL và có phép thử âm dùng bản ghi thật ở scope khác: người của tenant khác và người liên hệ của khách khác trong cùng tenant không đọc, ghi hay quyết định được (gửi hai lần, không ghi gì; đối chứng là cùng thân của người có quyền thì được chấp nhận); (3) mỗi thao tác ghi của nhân viên có sự kiện audit; (4) có giao diện cho đúng người nhận, kiểm ở 1440 px, 820 px và 390 px, sáng và tối, đi hết bằng bàn phím; (5) `ruff` đạt, bộ mặc định không dưới sàn, fingerprint runtime được ghi sa
+u mỗi lần đổi `app/` hay `migrations/`; (6) tài liệu của module ghi mức L đã đạt, phần chưa làm và quyết định còn chờ chủ dự án. Mức tối đa: L3 trong lab. Phần của module không nằm ở tín hiệu nghiệm thu (ví dụ help center và feature flag của SAA-09) không tính vào tiêu chí này; thiếu thì lập hạng mục riêng. Khi đóng giai đoạn: báo cáo ở lưu trữ phần A nêu module nào còn thiếu và vì sao; sau đó AD-19.
+=== lines 281-283 ===
+
+**Khi đóng một milestone, hoặc khi còn dưới năm hạng mục OPEN.** Đối chiếu lại toàn bộ điều lệ (49 module, 37 vai trò, 24 workflow), 18 nhóm nghiệp vụ ở phần F, 10 hành trình ở phần G, tiêu chí năng lực AI ở phần H của Master Instructions và điều kiện nghiệm thu. Ghi việc còn thiếu thành hạng mục mới ở mục 7. Hạng mục trong sổ chỉ là backlog đã xác định. Hết hạng mục chưa có nghĩa là hết việc: không tạo việc vô ích để kéo dài lịch, và không dừng khi còn việc hợp lệ có giá trị thuộc phạm vi được giao.
+
+=== rà 32 conclusions at lines [272] ===
+**Rà 32 (ghi ở lượt 10:24 ngày 12/12/2026; chi tiết ở lưu trữ phần A).** Lộ trình giữ thứ tự đã có: M3, rồi bốn module trong sandbox (AD-06 đến AD-09), rồi các giai đoạn sau. Khoảng cách tới mục tiêu, theo thứ tự trọng yếu: năng lực AI chờ quyết định XD-02; người dùng thật chưa có (L4 đến L6 cần họ); M3 còn tiêu chí (2). Nhu cầu thị trường, vấn đề thật của người dùng và sản phẩm cùng loại chưa có bằng chứng nào (AD-20 chưa có phiếu); đề xuất G-8 gửi chủ dự án. Từ lượt kế, các thao tác còn lại của dòng 3 làm theo bốn nhóm tài nguyên thay vì mỗi lượt một thao tác.
+   next line 273: ''

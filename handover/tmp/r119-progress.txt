@@ -1,0 +1,20 @@
+Run 119 progress note (main session; for resuming after a context compaction)
+Started 2026-12-16 03:19:31. Two-hour lock limit counts from the moment the lock is taken.
+Real repo: main at 046bb7a (records of run 118) on 84c635d (tests of part one); clean; no lock at start; fingerprint 219 APPROVED.
+Task: AD-59 part two (preview, trial, credits). Design: tmp/r119-design.md (section 0 = Vietnamese sheet amendment for fields 8, 9, 11).
+Guard for this run (no item status changes): 119 117 2 27 4 20 62 25. Label AD-59e. Next review 8 (#15) at run 123; ra 32 (#4) at run 131.
+
+Agents (copy each metadata.json to tmp/r119-*-agent-meta.json the moment it finishes):
+- reader (Explore) on tmp/r119-ledger-w.txt (509 wrapped lines; ledger of HEAD 046bb7a; delta vs the last full read = run 118's 18 lines) -> tmp/r119-agent-meta.json
+- code (general-purpose) on tmp/r119-clone (shared clone at 046bb7a, uncommitted changes) -> report tmp/r119-code-report.md -> tmp/r119-code-agent-meta.json
+- records (general-purpose): r119_sheet.py, r119.py, r119_messages.py, r119_title.py, r119_item_message.py, r119_a.sh, r119_sheet.sh, r119_fp.sh, r119_commit.sh,
+  r119_default.sh, r119_c.sh, r119_evidence.py, r119_spotcheck.py, r119_labels.py, r119_rehearse.sh on tmp/r119-records-clone + tmp/r119-w -> tmp/r119-records-agent-meta.json
+Lessons of run 118 to apply: review every lock-phase script against the real order; the dry run MUST carry --dry; rehearse the lab arm
+on the clone before the lock (distinct log names per attempt: --label); never edit a running bash script; patch scripts via the Write tool.
+
+Lock phase order: A (run-begin, lock copy, model before, automation check, fp check APPROVED at HEAD) -> SHEET commit (ledger only) ->
+FP (copy item files from tmp/r119-clone, fp check APPROVABLE, append -> fingerprint 220, check APPROVED, SQLite targeted, lab up, lab
+migrate, lab arm) -> COMMIT item files (incl. migrations/registry-runtime.lock.json) -> default suite in background -> after-measure ->
+TRUE dry run -> read preview -> C (guard, records commit, backup, release).
+Inputs written: tmp/r119-item-tests.txt, tmp/r119-fp-reason.txt. Item files list: tmp/r119-item-files.txt (from the code agent's diff).
+Post-release: token scan (r52_token_scan.py <W> <W>/logs/AD-59e-run-begin.out), spot check + 6 seeds, evidence tool, memory, feedback, report.

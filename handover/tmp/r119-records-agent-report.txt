@@ -1,0 +1,3 @@
+That is another leftover watcher finishing; its condition was already met and its results were read earlier (running-mode run: spotcheck 36 ok / 0 red, seeds 1/5/6 RED, evidence 30 files). Nothing new to act on.
+
+The task remains complete: all 16 tools written in W/tmp, both rehearsal modes clean end to end on the scratch clone with real fingerprint/ruff/commit steps, real repository untouched at 046bb7a, and the two flags for the main session (field-11 amendment 351 chars vs its 330 bound, handled by enforcing the whole-run 500 cap with a warning; fingerprint-row time read from the item commit's `git %ci` as ordered) documented in the final report.

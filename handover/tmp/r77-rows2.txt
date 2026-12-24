@@ -1,0 +1,499 @@
+##### tests/agency_fixtures.py lines 1-111 of 111
+   1 | """Acceptance contract on SQLite and on an explicitly selected local PostgreSQL test database."""
+   2 | import os
+   3 | import socket
+   4 | import threading
+   5 | import time
+   6 | from contextlib import contextmanager
+   7 | from uuid import uuid4
+   9 | import pytest
+  10 | import httpx
+  11 | import uvicorn
+  13 | from identity_fixtures import start_registration, verify_registration
+  14 | from identity_fixtures import invite_member
+  17 | @pytest.fixture(params=["sqlite", "postgres"])
+  18 | def api(request):
+  19 |     if request.param == "sqlite":
+  20 |         yield request.getfixturevalue("client")
+  21 |         return
+  22 |     if os.environ.get("AMC_TEST_PG") != "1":
+  23 |         pytest.skip("Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests")
+  24 |     with postgres_api() as api:
+  25 |         yield api
+  28 | @contextmanager
+  29 | def postgres_api():
+  30 |     # Browser clients reuse the HTTP fixture helpers without importing a local API.
+  31 |     from app.database import engine
+  32 |     from app.main import app
+  34 |     assert engine.dialect.name == "postgresql"
+  35 |     assert engine.url.host in ("localhost", "127.0.0.1", "::1")
+  36 |     assert engine.url.database.startswith("amc_test")
+  37 |     # Normal get_db dependency and app lifespan; nothing replaces the PostgreSQL session.
+  38 |     assert not app.dependency_overrides
+  39 |     with socket.socket() as sock:
+  40 |         sock.bind(("127.0.0.1", 0))
+  41 |         url = f"http://127.0.0.1:{sock.getsockname()[1]}"
+  42 |         server = uvicorn.Server(uvicorn.Config(app, log_level="error", access_log=False, proxy_headers=False))
+  43 |         thread = threading.Thread(target=server.run, kwargs={"sockets": [sock]})
+  44 |         thread.start()
+  45 |         try:
+  46 |             for _ in range(200):
+  47 |                 if server.started or not thread.is_alive():
+  48 |                     break
+  49 |                 time.sleep(0.025)
+  50 |             assert server.started
+  51 |             with httpx.Client(base_url=url, timeout=10, trust_env=False) as real:
+  52 |                 yield real
+  53 |         finally:
+  54 |             server.should_exit = True
+  55 |             thread.join(10)
+  56 |             assert not thread.is_alive()
+  59 | def account(api, label, project=None):
+  60 |     email = f"{label}-{uuid4().hex}@example.com"
+  61 |     body = dict(email=email, password=uuid4().hex, organization_name=label, mode="agency")
+  62 |     info = start_registration(api, **body)
+  63 |     verify_registration(api,email,info,project)
+  64 |     login = api.post("/api/auth/login", json={"email": email, "password": body["password"]})
+  65 |     assert login.status_code == 200
+  66 |     return dict(id=info["user_id"], tenant=info["tenant_id"], email=email, password=body["password"],
+  67 |                 headers={"Authorization": "Bearer " + login.json()["access_token"]})
+  70 | def create(api, path, actor, payload):
+  71 |     response = api.post(path, headers=actor["headers"], json=payload)
+  72 |     assert response.status_code == 201, (path, response.status_code, response.text)
+  73 |     return response.json()
+  76 | def make_client_data(api, base, owner, label):
+  77 |     client = create(api, base + "/clients", owner, {"name": "Client " + label})
+  78 |     brands = []
+  79 |     campaigns = []
+  80 |     tasks = set()
+  81 |     deliverables = set()
+  82 |     actions = set()
+  83 |     for n in range(2):
+  84 |         brand = create(api, base + "/brands", owner, {"client_id": client["id"], "name": f"Brand {label} {n}"})
+  85 |         campaign = create(api, base + "/campaigns", owner, {"brand_id": brand["id"], "name": f"Campaign {label} {n}",
+  86 |                           "brief": "Synthetic marketing brief", "objective": "Verify reader scope"})
+  87 |         plan = api.post(base + f"/campaigns/{campaign['id']}/plan", headers=owner["headers"])
+  88 |         assert plan.status_code == 200
+  89 |         task_ids = {t["id"] for t in plan.json()["tasks"]}
+  90 |         assert len(task_ids) == 7
+  91 |         tasks.update(task_ids)
+  92 |         artifact = create(api, base + "/deliverables", owner, {"campaign_id": campaign["id"], "title": "Draft " + label, "content": {"brief": label}})
+  93 |         action = create(api, base + "/actions", owner, {"campaign_id": campaign["id"], "action_kind": "publish_social", "payload": {"draft": label}})
+  94 |         brands.append(brand["id"])
+  95 |         campaigns.append(campaign["id"])
+  96 |         deliverables.add(artifact["id"])
+  97 |         actions.add(action["id"])
+  98 |     return {"clients": {client["id"]}, "brands": set(brands), "campaigns": set(campaigns),
+  99 |             "work_tasks": tasks, "deliverables": deliverables, "actions": actions}
+ 102 | @pytest.fixture
+ 103 | def agency(api):
+ 104 |     owner, alice, bob = [account(api, name) for name in ("Agency", "ReaderA", "ReaderB")]
+ 105 |     base = "/api/tenants/" + owner["tenant"]
+ 106 |     a = make_client_data(api, base, owner, "A")
+ 107 |     b = make_client_data(api, base, owner, "B")
+ 108 |     for actor, data in ((alice, a), (bob, b)):
+ 109 |         invite_member(api, base, owner["headers"], actor["headers"], email=actor["email"], role="client_viewer", client_id=next(iter(data["clients"])))
+ 110 |     return owner, base, ((alice, a), (bob, b))
+##### tests/test_body_identifier_inventory.py lines 1-40 of 316
+   1 | """Row 3 of the negative test matrix is defined by an inventory: every mutating route whose request body carries identifier fields.
+   3 | A field counts when its name ends with `id` or `_ids`, or when its type says identifier whatever its name (a 36-character reference,
+   4 | or the `Id` pattern); nested body models are walked. Routes and their identifier fields are pinned here, so a new one cannot appear
+   5 | unnoticed: a new entry needs a sweep or a written reason, a removed one needs an update of this table.
+   6 | """
+   8 | import types
+   9 | import typing
+  11 | import fastapi.routing
+  12 | from fastapi.routing import APIRoute, Mount
+  13 | from pydantic import BaseModel
+  15 | from app.main import app
+  17 | ID_PATTERN = r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"
+  18 | PINNED = {
+  19 |     "POST /api/me/workspaces": (
+  20 |         "request_id",
+  21 |     ),
+  22 |     "POST /api/tenants/{tenant_id}/actions": (
+  23 |         "campaign_id",
+  24 |     ),
+  25 |     "POST /api/tenants/{tenant_id}/brands": (
+  26 |         "client_id",
+  27 |     ),
+  28 |     "POST /api/tenants/{tenant_id}/campaigns": (
+  29 |         "brand_id",
+  30 |     ),
+  31 |     "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/business-desk/grants": (
+  32 |         "key",
+  33 |         "subject",
+  34 |     ),
+  35 |     "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/business-desk/{role}/decisions": (
+  36 |         "appointment_id",
+  37 |         "assignee_id",
+  38 |         "entity_id",
+  39 |         "plan_id",
+  40 |         "request_id",
+##### inventory: the entries of the support desk, commercial, billing and influence lines
+inv |     "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/business-workspace/briefs": (
+inv |     "POST /api/tenants/{tenant_id}/commercial/sows": (
+inv |     "POST /api/tenants/{tenant_id}/influence/briefs": (
+inv |     "POST /api/tenants/{tenant_id}/support/incidents": (
+inv |     "POST /api/tenants/{tenant_id}/support/incidents/{incident_id}/owner": (
+inv |     "POST /api/tenants/{tenant_id}/workforce/briefs": (
+inv |     "POST /api/tenants/{tenant_id}/workforce/briefs/{bid}/run": (
+##### tests/test_body_identifier_inventory.py lines 280-315 of 316
+ 280 | def api_routes(rows, prefix=""):
+ 281 |     """Every API route with its full path; included routers are kept as groups in FastAPI 0.165, so the app's own helper is used."""
+ 282 |     iterate = getattr(fastapi.routing, "_iter_routes_with_context", None) or (lambda items: ((route, None) for route in items))
+ 283 |     for route, context in iterate(rows):
+ 284 |         if isinstance(route, Mount) and hasattr(route.app, "routes"):
+ 285 |             yield from api_routes(route.app.routes, prefix + route.path)
+ 286 |         elif isinstance(route, APIRoute):
+ 287 |             path = (getattr(context, "path", None) or route.path) if context is not None else route.path
+ 288 |             yield route, prefix + path, context.dependant if context is not None else route.dependant
+ 291 | def inventory():
+ 292 |     """{method and path: sorted identifier fields} of every POST, PUT or PATCH route whose body carries any."""
+ 293 |     found = {}
+ 294 |     for route, path, dependant in api_routes(app.routes):
+ 295 |         fields = set()
+ 296 |         for parameter in dependant.body_params:
+ 297 |             annotation = getattr(parameter, "annotation", None) or getattr(getattr(parameter, "field_info", None), "annotation", None)
+ 298 |             for model in models_in(annotation):
+ 299 |                 fields.update(identifier_fields(model))
+ 300 |         for method in sorted(route.methods & {"POST", "PUT", "PATCH"}):
+ 301 |             if fields:
+ 302 |                 found[f"{method} {path}"] = tuple(sorted(fields))
+ 303 |     return found
+ 306 | def test_every_identifier_field_of_every_mutating_route_is_on_the_pinned_list():
+ 307 |     found = inventory()
+ 308 |     added = sorted(set(found) - set(PINNED))
+ 309 |     gone = sorted(set(PINNED) - set(found))
+ 310 |     changed = {name: sorted(set(found[name]) ^ set(PINNED[name])) for name in sorted(set(found) & set(PINNED)) if found[name] != PINNED[name]}
+ 311 |     assert not added and not gone and not changed, {
+ 312 |         "new routes with identifier fields in the body: sweep them for matrix row 3 or record why not": added,
+ 313 |         "routes no longer present: update this table": gone,
+ 314 |         "routes whose identifier fields changed: sweep the new field or record why not": changed,
+ 315 |     }
+##### app/database.py lines 1-60 of 207
+   1 | import os
+   2 | import sqlite3
+   3 | from collections.abc import Generator
+   4 | from dotenv import dotenv_values
+   5 | from sqlalchemy import create_engine, event, inspect, text
+   6 | from sqlalchemy.engine import Engine
+   7 | from sqlalchemy.orm import DeclarativeBase, Session
+   9 | # Only shared application settings cross the native API startup boundary.
+  10 | for name, value in dotenv_values().items():
+  11 |     if value is not None and name in ("DATABASE_URL", "APP_ENV", "JWT_SECRET", "JWT_ISSUER", "AMC_IDENTITY_TRUSTED_PROXIES",
+  12 |                                       "AMC_DB_PROOF_KEY", "AMC_QUOTA_KEY", "AMC_SESSION_GENERATION","AMC_PUBLIC_ORIGIN"):
+  13 |         os.environ.setdefault(name, value)
+  15 | DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./amc_local.db")
+  16 | APP_ENV = os.getenv("APP_ENV", "local")
+  18 | if APP_ENV == "production" and not DATABASE_URL.startswith("postgresql"):
+  19 |     raise RuntimeError("Production requires PostgreSQL; local SQLite is not multi-tenant-safe.")
+  21 | args = {"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {}
+  22 | # Bound values stay out of database error text, which servers write to their logs.
+  23 | engine = create_engine(DATABASE_URL, pool_pre_ping=True, connect_args=args, hide_parameters=True)
+  25 | if DATABASE_URL.startswith("sqlite"):
+  26 |     @event.listens_for(engine, "connect")
+  27 |     def enable_sqlite_foreign_keys(dbapi_conn, _record):
+  28 |         cursor = dbapi_conn.cursor()
+  29 |         cursor.execute("PRAGMA foreign_keys=ON")
+  30 |         cursor.close()
+  33 | @event.listens_for(Engine, "connect")
+  34 | def identify_sqlite_edition_writer(dbapi_conn, _record):
+  35 |     # Workers can use their own SQLAlchemy engine against the same local file.
+  36 |     if isinstance(dbapi_conn, sqlite3.Connection):
+  37 |         dbapi_conn.create_function("amc_edition_writer_v4", 0, lambda: 4)
+  38 |         dbapi_conn.create_function("amc_channel_writer_v5", 0, lambda: 5)
+  39 |         dbapi_conn.create_function("amc_sandbox_writer_v2", 0, lambda: 2)
+  42 | class Base(DeclarativeBase):
+  43 |     pass
+  46 | def prepare_database(bind, *, verify_identity=True):
+  47 |     if bind.dialect.name == "sqlite":
+  48 |         with bind.begin() as conn:
+  49 |             conn.exec_driver_sql("BEGIN IMMEDIATE")
+  50 |             inspector = inspect(conn)
+  51 |             if inspector.has_table("memberships") and "client_id" not in {
+  52 |                 c["name"] for c in inspector.get_columns("memberships")
+  53 |             }:
+  54 |                 conn.exec_driver_sql("ALTER TABLE memberships ADD COLUMN client_id VARCHAR(36) REFERENCES clients(id)")
+  55 |             # Old SQLite files lack the composite candidate keys referenced by v3.
+  56 |             first_delivery_upgrade = not inspector.has_table("portal_grants")
+  57 |             if inspector.has_table("deliverables") and first_delivery_upgrade:
+  58 |                 conn.exec_driver_sql("ALTER TABLE deliverables ADD COLUMN last_editor_id VARCHAR(36) REFERENCES users(id)")
+  59 |                 for table, columns in (("memberships","tenant_id,user_id,client_id"), ("brands","tenant_id,client_id,id"),
+  60 |                                        ("campaigns","tenant_id,brand_id,id"), ("deliverables","tenant_id,campaign_id,id")):
+##### app/database.py lines 140-206 of 207
+ 140 |         # The shared record's plan column is mapped by the ORM, so schema 27 is required, not optional.
+ 141 |         if versions != set(range(2, 28)):
+ 142 |             raise RuntimeError("Apply the PostgreSQL schema migrations before starting the API")
+ 143 |         enabled = set(conn.scalars(text("""SELECT relname FROM pg_class
+ 144 |             WHERE relnamespace='public'::regnamespace AND relrowsecurity""")))
+ 145 |         if not set(Base.metadata.tables).issubset(enabled):
+ 146 |             raise RuntimeError("Apply the PostgreSQL schema migrations before starting the API")
+ 147 |         from migrations.combined_contract import COMMERCIAL_CURRENT, DESK_CURRENT
+ 148 |         if not conn.scalar(text(COMMERCIAL_CURRENT)):
+ 149 |             raise RuntimeError("Rerun the combined migration publisher to install the commercial authority rule")
+ 150 |         if not conn.scalar(text("SELECT to_regclass('amc_business.versions') IS NOT NULL")) or list(conn.scalars(text("SELECT version FROM amc_business.versions ORDER BY version"))) != [1, 2, 3]:
+ 151 |             raise RuntimeError("Apply the compatible business workspace migration")
+ 152 |         if not conn.scalar(text(DESK_CURRENT)):
+ 153 |             raise RuntimeError("Apply the current claim desk read capability")
+ 154 |         from migrations.c3_writer_contract import WRITER_FENCE
+ 155 |         if not conn.scalar(text(WRITER_FENCE)):
+ 156 |             raise RuntimeError("Apply the compatible C3 delivery writer fence")
+ 157 |         from migrations.sandbox_contract import BUSINESS_INTAKE, ROLE_DESK, SANDBOX_FENCE
+ 158 |         if not conn.scalar(text(BUSINESS_INTAKE)):
+ 159 |             raise RuntimeError("Run the migration publisher to install the business intake writer fence")
+ 160 |         if 26 not in versions or not conn.scalar(text(SANDBOX_FENCE)):
+ 161 |             raise RuntimeError("Apply the compatible campaign sandbox journal writer fence")
+ 162 |         if not conn.scalar(text(ROLE_DESK)):
+ 163 |             raise RuntimeError("Run the migration publisher to install the scoped campaign handoff desk")
+ 164 |         if not conn.scalar(text("""
+ 165 |             SELECT EXISTS (SELECT FROM pg_attribute WHERE attrelid='public.workforce_briefs'::regclass
+ 166 |                             AND attname='origin' AND NOT attisdropped)
+ 167 |                AND COALESCE(has_function_privilege(current_user,
+ 168 |                      to_regprocedure('amc_acl.lock_c3_internal_target(text,text,text,text,text)'), 'EXECUTE'), false)
+ 169 |         """)):
+ 170 |             raise RuntimeError("Run the C3 task migration publisher before starting this API")
+ 171 |         from migrations.product_guide_contract import GUIDE_FENCE
+ 172 |         if not conn.scalar(text(GUIDE_FENCE)):
+ 173 |             raise RuntimeError("Apply the PostgreSQL schema migrations for the product guide authority fence")
+ 174 |         # The support desk keeps its own version table; a partial install must not start.
+ 175 |         from migrations.support_contract import support_installed
+ 176 |         if not support_installed(conn):
+ 177 |             raise RuntimeError("Run the migration publisher to install the support desk")
+ 178 |         # The commercial module keeps its own version table; a partial install must not start.
+ 179 |         from migrations.commercial_contract import commercial_installed
+ 180 |         if not commercial_installed(conn):
+ 181 |             raise RuntimeError("Run the migration publisher to install the commercial module")
+ 182 |         # The billing module keeps its own version table; a partial install must not start.
+ 183 |         from migrations.billing_contract import billing_installed
+ 184 |         if not billing_installed(conn):
+ 185 |             raise RuntimeError("Run the migration publisher to install the billing module")
+ 186 |         # The influence module keeps its own version table; a partial install must not start.
+ 187 |         from migrations.influence_contract import influence_installed
+ 188 |         if not influence_installed(conn):
+ 189 |             raise RuntimeError("Run the migration publisher to install the influence module")
+ 190 |         if not verify_identity:
+ 191 |             return
+ 192 |         from .access import set_context
+ 193 |         from .security import access_key, sign_actor
+ 194 |         access_key()
+ 195 |         from .session_keys import verify_config
+ 196 |         verify_config(conn)
+ 197 |         with Session(conn) as session:
+ 198 |             set_context(session, actor="startup")
+ 199 |             sign_actor(session, "startup")
+ 200 |             if not session.scalar(text("SELECT amc_acl.authenticated_actor()")):
+ 201 |                 raise RuntimeError("Identity signing configuration differs between migration publisher and API")
+ 204 | def get_db() -> Generator[Session, None, None]:
+ 205 |     with Session(engine) as db:
+ 206 |         yield db
+##### app/main.py: router imports, includes, the audit helper, the raw-body helpers if any
+  19 | from .business_knowledge import router as knowledge_router
+  21 | from .c3_evidence_review import router as content_evidence_router
+  22 | from .c3_studio_routes import router as studio_router
+  24 | from .c3_projection import router as marketing_projection_router
+  25 | from .claim_desk import router as claim_desk_router
+  27 | from .campaign_planner import router as campaign_planner_router
+  28 | from .campaign_operations import router as campaign_operations_router
+  29 | from .campaign_role_desk import router as campaign_role_router
+  30 | from .commercial import router as commercial_router
+  31 | from .billing import router as billing_router
+  32 | from .influence import router as influence_router
+  33 | from .production_studios import router as production_studios_router
+  34 | from .storyboard_distribution import router as storyboard_distribution_router
+  35 | from .business_workspace import router as workspace_router
+  36 | from .marketing_catalog import router as catalog_router
+  37 | from .company_objectives import router as objective_router
+  38 | from .support_desk import router as support_router
+  42 | from .delivery import router as delivery_router, working_copy
+  43 | from .operations import router as operations_router
+  44 | from .registry import router as registry_router
+  45 | from .workforce import router as workforce_router
+  46 | from .c3_tasks import router as marketing_task_router
+  47 | from .recipients import router as recipients_router, lock_recipient, revoke_pending, preview_link, accept_link
+  62 | async def lifespan(_app: FastAPI):
+  71 | app.include_router(identity_router)
+  72 | app.include_router(devices_router)
+  73 | app.include_router(delivery_router)
+  74 | app.include_router(recipients_router)
+  75 | app.include_router(workforce_router)
+  76 | app.include_router(marketing_task_router)
+  77 | app.include_router(registry_router)
+  78 | app.include_router(operations_router)
+  79 | app.include_router(knowledge_router)
+  80 | app.include_router(marketing_projection_router)
+  81 | app.include_router(content_evidence_router)
+  82 | app.include_router(studio_router)
+  83 | app.include_router(product_guide_studio.router)
+  84 | app.include_router(claim_desk_router)
+  85 | app.include_router(workspace_router)
+  86 | app.include_router(catalog_router)
+  87 | app.include_router(objective_router)
+  88 | app.include_router(campaign_planner_router)
+  89 | app.include_router(campaign_operations_router)
+  90 | app.include_router(campaign_role_router)
+  91 | app.include_router(production_studios_router)
+  92 | app.include_router(storyboard_distribution_router)
+  93 | app.include_router(support_router)
+  94 | app.include_router(commercial_router)
+  95 | app.include_router(billing_router)
+  96 | app.include_router(influence_router)
+ 104 | def audit(db: Session, tenant_id: str, user_id: str, event: str, subject_id: str, details: dict | None = None) -> None:
+ 516 | def audit_events(tenant_id: str, subject_id: str | None = None, offset: int = Query(0, ge=0),
+ 533 | async def validation_error(request: Request, exc: RequestValidationError):
+##### app/security.py lines 55-100 of 100
+  55 |         proof = hmac.new(key("AMC_DB_PROOF_KEY"), f"{uid}:{tx}".encode(), "sha256").hexdigest()
+  56 |         db.execute(text("SELECT set_config('amc.identity_proof',:proof,true)"), {"proof":proof})
+  59 | def sign_challenge(db, uid, purpose, digest):
+  60 |     if db.get_bind().dialect.name == "postgresql":
+  61 |         tx = db.scalar(text("SELECT txid_current()"))
+  62 |         proof = hmac.new(key("AMC_DB_PROOF_KEY"), f"challenge:{purpose}:{uid}:{tx}:{digest}".encode(), "sha256").hexdigest()
+  63 |         db.execute(text("SELECT set_config('amc.challenge_proof',:proof,true)"), {"proof": proof})
+  66 | def current_user(credentials: HTTPAuthorizationCredentials | None = Depends(security), db: Session = Depends(get_db)) -> User:
+  67 |     if not credentials or credentials.scheme.lower() != "bearer":
+  68 |         raise HTTPException(status_code=401, detail="Bearer authentication required")
+  69 |     try:
+  70 |         payload = jwt.decode(credentials.credentials, access_key(), algorithms=["HS256"], audience="amc-api", issuer=ISSUER,
+  71 |                              options={"require":["sub","sid","se","ce","iat","exp","aud","iss"]})
+  72 |     except jwt.PyJWTError:
+  73 |         raise HTTPException(status_code=401, detail="Invalid or expired token") from None
+  74 |     subject = payload.get("sub")
+  75 |     if not isinstance(subject, str) or not subject or not isinstance(payload["sid"], str) or any(type(payload[k]) is not int for k in ("ce","se","exp")):
+  76 |         raise HTTPException(401, "Invalid token subject")
+  77 |     try:
+  78 |         set_context(db, actor=subject)
+  79 |         sign_actor(db, subject)
+  80 |         verify_access(db,payload)
+  81 |         db.info["amc_access_session"] = payload
+  82 |         user = db.get(User, subject)
+  83 |     except SQLAlchemyError:
+  84 |         raise HTTPException(503,"Không đọc được trạng thái phiên.") from None
+  85 |     if user is None:
+  86 |         raise HTTPException(status_code=401, detail="Account not found")
+  87 |     return user
+  90 | ROLE_RANK = {"client_viewer": 0, "viewer": 0, "editor": 1, "admin": 2, "owner": 3}
+  93 | def require_tenant(db: Session, user: User, tenant_id: str, min_role: str = "viewer") -> Membership:
+  94 |     set_context(db, actor=user.id, tenant=tenant_id)
+  95 |     membership = db.get(Membership, {"tenant_id": tenant_id, "user_id": user.id})
+  96 |     if not membership or (membership.role == "client_viewer" and not membership.client_id) or ROLE_RANK.get(membership.role, -1) < ROLE_RANK[min_role]:
+  97 |         # 404 is intentional: do not leak whether a tenant exists.
+  98 |         raise HTTPException(status_code=404, detail="Resource not found")
+  99 |     return membership
+##### app/models.py: AuditEvent, Membership, new_id, utcnow
+   9 | def new_id() -> str:
+  10 |     return str(uuid.uuid4())
+  13 | def utcnow() -> datetime:
+  14 |     return datetime.now(timezone.utc)
+  17 | class User(Base):
+  18 |     __tablename__ = "users"
+  19 |     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+  20 |     email: Mapped[str] = mapped_column(String(320), unique=True, index=True)
+  21 |     verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), server_default=text("NULL"))
+  22 |     password_hash: Mapped[str] = mapped_column(String(255))
+  23 |     credential_epoch: Mapped[int] = mapped_column(server_default=text("1"))
+  24 |     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+  27 | class IdentityChallenge(Base):
+  28 |     __tablename__ = "identity_challenges"
+  29 |     user_id: Mapped[str] = mapped_column(ForeignKey("users.id"), primary_key=True)
+  30 |     digest: Mapped[str] = mapped_column(String(64))
+   ---
+  13 | def utcnow() -> datetime:
+  14 |     return datetime.now(timezone.utc)
+  17 | class User(Base):
+  18 |     __tablename__ = "users"
+  19 |     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+  20 |     email: Mapped[str] = mapped_column(String(320), unique=True, index=True)
+  21 |     verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), server_default=text("NULL"))
+  22 |     password_hash: Mapped[str] = mapped_column(String(255))
+  23 |     credential_epoch: Mapped[int] = mapped_column(server_default=text("1"))
+  24 |     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+  27 | class IdentityChallenge(Base):
+  28 |     __tablename__ = "identity_challenges"
+  29 |     user_id: Mapped[str] = mapped_column(ForeignKey("users.id"), primary_key=True)
+  30 |     digest: Mapped[str] = mapped_column(String(64))
+  31 |     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+  32 |     workspace_id: Mapped[str | None] = mapped_column(String(36), unique=True)
+  33 |     organization_name: Mapped[str | None] = mapped_column(String(150))
+  34 |     mode: Mapped[str | None] = mapped_column(String(12))
+   ---
+  17 | class User(Base):
+  18 |     __tablename__ = "users"
+  19 |     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+  20 |     email: Mapped[str] = mapped_column(String(320), unique=True, index=True)
+  21 |     verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), server_default=text("NULL"))
+  22 |     password_hash: Mapped[str] = mapped_column(String(255))
+  23 |     credential_epoch: Mapped[int] = mapped_column(server_default=text("1"))
+  24 |     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+  27 | class IdentityChallenge(Base):
+  28 |     __tablename__ = "identity_challenges"
+  29 |     user_id: Mapped[str] = mapped_column(ForeignKey("users.id"), primary_key=True)
+  30 |     digest: Mapped[str] = mapped_column(String(64))
+  31 |     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+  32 |     workspace_id: Mapped[str | None] = mapped_column(String(36), unique=True)
+  33 |     organization_name: Mapped[str | None] = mapped_column(String(150))
+  34 |     mode: Mapped[str | None] = mapped_column(String(12))
+  37 | class Tenant(Base):
+  38 |     __tablename__ = "tenants"
+   ---
+  37 | class Tenant(Base):
+  38 |     __tablename__ = "tenants"
+  39 |     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+  40 |     name: Mapped[str] = mapped_column(String(150))
+  41 |     mode: Mapped[str] = mapped_column(String(12))
+  42 |     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+  45 | class Membership(Base):
+  46 |     __tablename__ = "memberships"
+  47 |     __table_args__ = (
+  48 |         UniqueConstraint("tenant_id","user_id","client_id"),
+  49 |         ForeignKeyConstraint(["tenant_id", "client_id"], ["clients.tenant_id", "clients.id"]),
+  50 |         CheckConstraint("(role = 'client_viewer' AND client_id IS NOT NULL) OR "
+  51 |                         "(role IN ('viewer','editor','admin','owner') AND client_id IS NULL)", name="membership_scope"),
+  52 |     )
+  53 |     client_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+  54 |     tenant_id: Mapped[str] = mapped_column(ForeignKey("tenants.id"), primary_key=True)
+  55 |     user_id: Mapped[str] = mapped_column(ForeignKey("users.id"), primary_key=True)
+  56 |     role: Mapped[str] = mapped_column(String(16))
+   ---
+  45 | class Membership(Base):
+  46 |     __tablename__ = "memberships"
+  47 |     __table_args__ = (
+  48 |         UniqueConstraint("tenant_id","user_id","client_id"),
+  49 |         ForeignKeyConstraint(["tenant_id", "client_id"], ["clients.tenant_id", "clients.id"]),
+  50 |         CheckConstraint("(role = 'client_viewer' AND client_id IS NOT NULL) OR "
+  51 |                         "(role IN ('viewer','editor','admin','owner') AND client_id IS NULL)", name="membership_scope"),
+  52 |     )
+  53 |     client_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+  54 |     tenant_id: Mapped[str] = mapped_column(ForeignKey("tenants.id"), primary_key=True)
+  55 |     user_id: Mapped[str] = mapped_column(ForeignKey("users.id"), primary_key=True)
+  56 |     role: Mapped[str] = mapped_column(String(16))
+  59 | class Client(Base):
+  60 |     __tablename__ = "clients"
+  61 |     __table_args__ = (
+  62 |         UniqueConstraint("tenant_id", "id", name="uq_clients_tenant_id"),
+  63 |     )
+  64 |     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+  65 |     tenant_id: Mapped[str] = mapped_column(ForeignKey("tenants.id"), index=True)
+  66 |     name: Mapped[str] = mapped_column(String(160))
+   ---
+ 155 | class AuditEvent(Base):
+ 156 |     __tablename__ = "audit_events"
+ 157 |     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+ 158 |     tenant_id: Mapped[str] = mapped_column(ForeignKey("tenants.id"), index=True)
+ 159 |     user_id: Mapped[str] = mapped_column(String(36))
+ 160 |     event: Mapped[str] = mapped_column(String(90))
+ 161 |     subject_id: Mapped[str] = mapped_column(String(36))
+ 162 |     details: Mapped[dict] = mapped_column(JSON, default=dict)
+ 163 |     occurred_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+   ---
+##### policies of writes that have no user session (worker settings) in the migrations
+pol | migrations/005_workforce.sql:82: AND client_id=current_setting('amc.worker_client',true) AND brand_id=current_setting('amc.worker_brand',true)
+pol | migrations/005_workforce.sql:83: AND campaign_id=current_setting('amc.worker_campaign',true));
+pol | migrations/005_workforce.sql:85: nullif(current_setting('amc.worker_campaign',true),'') IS NULL OR
+pol | migrations/005_workforce.sql:86: (campaign_id=current_setting('amc.worker_campaign',true) AND brand_id=current_setting('amc.worker_brand',true)
+pol | migrations/005_workforce.sql:87: AND client_id=current_setting('amc.worker_client',true)));
+pol | migrations/009_company_operations.sql:81: (execution_mode='legacy' OR nullif(current_setting('amc.worker_campaign',true),'') IS NULL OR pg_has_role(session_user,'amc_dispatch','member'));
+pol | migrations/022_business_knowledge.sql:135: AND coalesce(current_setting('amc.worker_campaign',true),'')=''
+pol | migrations/022_business_knowledge.sql:136: AND coalesce(current_setting('amc.worker_client',true),'')='' AND coalesce(current_setting('amc.worker_brand',true),'')=''
+pol | migrations/commercial/001_sow.sql:37: AND coalesce(current_setting('amc.worker_campaign',true),'')=''
+pol | migrations/influence/001_briefs.sql:46: AND coalesce(current_setting('amc.worker_campaign',true),'')=''
+pol | migrations/support_desk/001_incidents.sql:48: AND coalesce(current_setting('amc.worker_campaign',true),'')=''

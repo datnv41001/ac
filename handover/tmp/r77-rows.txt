@@ -1,0 +1,363 @@
+##### A. where the latest module is registered
+A | app/database.py:175:        from migrations.support_contract import support_installed
+A | app/database.py:176:        if not support_installed(conn):
+A | app/main.py:38:from .support_desk import router as support_router
+A | app/support_desk.py:23:from .support_models import SupportIncident as Incident
+A | app/support_models.py:16:class SupportIncident(Base):
+A | app/support_models.py:127:__all__ = ["SupportCondition", "SupportEvent", "SupportIncident"]
+A | migrations/apply.py:209:            conn.execute((HERE / "support_desk" / "001_incidents.sql").read_text(encoding="utf-8"))
+A | migrations/support_contract.py:6:def support_installed(conn):
+A | tests/test_support_desk.py:28:from app.support_desk import POLICY, SLA, policy_for, sla_view
+A | tests/test_support_desk.py:29:from app.support_models import SupportIncident
+A | tests/test_support_desk.py:30:from migrations.support_contract import support_installed
+A | tests/test_support_desk.py:72:        return SupportIncident(severity=severity, created_at=opened, acknowledged_at=acknowledged, resolved_at=resolved, sla=policy_for(severity),
+A | tests/test_support_desk.py:90:    naive = SupportIncident(severity="p2", created_at=datetime(2026, 12, 13, 2, 0), acknowledged_at=None, resolved_at=None, status="open", sla=policy_for("p2"))
+A | tests/test_support_desk.py:294:def test_startup_refuses_a_partial_support_desk_line():
+A | tests/test_support_desk.py:302:            assert support_installed(owner)
+A | tests/test_support_desk.py:308:                assert not support_installed(owner)
+A | tests/test_support_desk.py:313:                assert support_installed(owner)
+##### migrations/apply.py lines 190-240 of 328
+ 190 |         if not conn.execute("SELECT to_regprocedure('amc_acl.check_business_intake()')").fetchone()[0]:
+ 191 |             conn.execute((HERE / "business_intake.sql").read_text(encoding="utf-8"))
+ 192 |         if not conn.execute(BUSINESS_INTAKE).fetchone()[0]:
+ 193 |             raise ValueError("Incomplete scoped business intake writer fence")
+ 194 |         if not conn.execute(SANDBOX_FENCE).fetchone()[0]:
+ 195 |             raise ValueError("Incomplete campaign sandbox writer fence")
+ 196 |         if not conn.execute("SELECT to_regclass('amc_acl.campaign_member_epochs')").fetchone()[0]:
+ 197 |             conn.execute((HERE / "campaign_desk.sql").read_text(encoding="utf-8"))
+ 198 |         if not conn.execute(ROLE_DESK).fetchone()[0]:
+ 199 |             conn.execute((HERE / "campaign_desk_function.sql").read_text(encoding="utf-8"))
+ 200 |         if not conn.execute(ROLE_DESK).fetchone()[0]:
+ 201 |             raise ValueError("Incomplete scoped campaign handoff capability")
+ 202 |         if not conn.execute("SELECT to_regprocedure('amc_c3.guide_authorized(public.workforce_runs,boolean)')").fetchone()[0]:
+ 203 |             conn.execute((HERE / "product_guide.sql").read_text(encoding="utf-8"))
+ 204 |         from migrations.product_guide_contract import GUIDE_FENCE
+ 205 |         if not conn.execute(GUIDE_FENCE).fetchone()[0]:
+ 206 |             raise ValueError("Incomplete PostgreSQL product guide authority fence")
+ 207 |         # The support desk is an independent module line with its own version table, like the business workspace.
+ 208 |         if not conn.execute("SELECT to_regclass('amc_acl.support_versions')").fetchone()[0]:
+ 209 |             conn.execute((HERE / "support_desk" / "001_incidents.sql").read_text(encoding="utf-8"))
+ 210 |         if conn.execute("SELECT version FROM amc_acl.support_versions ORDER BY version").fetchall() != [(1,)]:
+ 211 |             raise ValueError("Unsupported support desk schema version")
+ 212 |         # The commercial module is an independent line with its own version table, like the support desk.
+ 213 |         if not conn.execute("SELECT to_regclass('amc_acl.commercial_versions')").fetchone()[0]:
+ 214 |             conn.execute((HERE / "commercial" / "001_sow.sql").read_text(encoding="utf-8"))
+ 215 |         if conn.execute("SELECT version FROM amc_acl.commercial_versions ORDER BY version").fetchall() != [(1,)]:
+ 216 |             raise ValueError("Unsupported commercial schema version")
+ 217 |         # The billing module is an independent line with its own version table, like the commercial module.
+ 218 |         if not conn.execute("SELECT to_regclass('amc_acl.billing_versions')").fetchone()[0]:
+ 219 |             conn.execute((HERE / "billing" / "001_subscription.sql").read_text(encoding="utf-8"))
+ 220 |         if conn.execute("SELECT version FROM amc_acl.billing_versions ORDER BY version").fetchall() != [(1,)]:
+ 221 |             raise ValueError("Unsupported billing schema version")
+ 222 |         # The influence module is an independent line with its own version table, like the billing module.
+ 223 |         if not conn.execute("SELECT to_regclass('amc_acl.influence_versions')").fetchone()[0]:
+ 224 |             conn.execute((HERE / "influence" / "001_briefs.sql").read_text(encoding="utf-8"))
+ 225 |         if conn.execute("SELECT version FROM amc_acl.influence_versions ORDER BY version").fetchall() != [(1,)]:
+ 226 |             raise ValueError("Unsupported influence schema version")
+ 229 | def install_device_sessions(conn, material):
+ 230 |     quota, proof, generation = material
+ 231 |     # Bind the supplied legacy issuer to the stored C2 proof before deriving a
+ 232 |     # quota key from it. Two consistently wrong environment keys cannot prove continuity.
+ 233 |     prior_proof = hmac.digest(os.environ["JWT_SECRET"].encode(), b"amc-identity-v17", "sha256")
+ 234 |     stored = conn.execute("SELECT secret FROM amc_acl.identity_key WHERE singleton FOR UPDATE").fetchone()
+ 235 |     if not stored or not hmac.compare_digest(bytes(stored[0]), prior_proof):
+ 236 |         raise ValueError("Legacy issuer differs from the stored identity proof")
+ 237 |     if conn.execute("SELECT EXISTS(SELECT FROM amc_acl.identity_windows WHERE until_epoch>extract(epoch FROM clock_timestamp()))").fetchone()[0]:
+ 238 |         prior = hmac.digest(os.environ["JWT_SECRET"].encode(),b"amc/identity-quota/v1","sha256")
+ 239 |         if not hmac.compare_digest(quota,prior):
+ 240 |             raise ValueError("Preserve the v21 quota key while old quota windows remain active")
+##### migrations/support_desk/001_incidents.sql lines 1-179 of 180
+   1 | -- Support desk (module SAA-09), an independent product-module line like the business workspace: the core sequence stays at 27.
+   2 | -- An incident is reported once, gets an owner, carries the limits agreed when it was reported and is resolved only after every
+   3 | -- recovery condition has been confirmed. History tables take inserts only. Re-run only through the migration publisher.
+   4 | CREATE TABLE amc_acl.support_versions (version integer PRIMARY KEY);
+   5 | REVOKE ALL ON amc_acl.support_versions FROM PUBLIC,amc_runtime;
+   6 | GRANT SELECT ON amc_acl.support_versions TO amc_runtime;
+   8 | CREATE TABLE public.support_incidents (
+   9 |  id varchar(36) PRIMARY KEY,
+  10 |  tenant_id varchar(36) NOT NULL REFERENCES public.tenants(id),
+  11 |  client_id varchar(36),
+  12 |  brand_id varchar(36),
+  13 |  reporter_id varchar(36) NOT NULL REFERENCES public.users(id),
+  14 |  owner_id varchar(36) REFERENCES public.users(id),
+  15 |  request_key varchar(96) NOT NULL,
+  16 |  request_digest varchar(64) NOT NULL,
+  17 |  kind varchar(16) NOT NULL,
+  18 |  severity varchar(2) NOT NULL,
+  19 |  status varchar(16) NOT NULL,
+  20 |  title varchar(160) NOT NULL,
+  21 |  detail text NOT NULL,
+  22 |  sla jsonb NOT NULL,
+  23 |  created_at timestamptz NOT NULL,
+  24 |  acknowledged_at timestamptz,
+  25 |  resolved_at timestamptz,
+  26 |  CONSTRAINT uq_support_incidents_tenant_id UNIQUE (tenant_id, id),
+  27 |  FOREIGN KEY (tenant_id, client_id) REFERENCES public.clients (tenant_id, id),
+  28 |  FOREIGN KEY (tenant_id, client_id, brand_id) REFERENCES public.brands (tenant_id, client_id, id),
+  29 |  CONSTRAINT uq_support_incidents_request UNIQUE (tenant_id, reporter_id, request_key),
+  30 |  CONSTRAINT support_severity CHECK (severity IN ('p1','p2','p3')),
+  31 |  CONSTRAINT support_kind CHECK (kind IN ('outage','security','data_loss','access','quality','billing','other')),
+  32 |  CONSTRAINT support_acknowledged CHECK ((status='open')=(acknowledged_at IS NULL)),
+  33 |  CONSTRAINT support_resolved CHECK ((status='resolved')=(resolved_at IS NOT NULL)),
+  34 |  CONSTRAINT support_owner CHECK (status='open' OR owner_id IS NOT NULL)
+  35 | );
+  36 | CREATE INDEX ix_support_incidents_open ON public.support_incidents (tenant_id, status, created_at);
+  38 | ALTER TABLE public.support_incidents ENABLE ROW LEVEL SECURITY;
+  39 | ALTER TABLE public.support_incidents FORCE ROW LEVEL SECURITY;
+  40 | REVOKE ALL ON public.support_incidents FROM PUBLIC,amc_runtime;
+  41 | GRANT SELECT, INSERT ON public.support_incidents TO amc_runtime;
+  42 | -- Everything but the owner and the state is fixed once reported; a resolved incident takes no change at all.
+  43 | GRANT UPDATE (owner_id, status, acknowledged_at, resolved_at) ON public.support_incidents TO amc_runtime;
+  44 | -- Staff of the tenant read every incident; a client contact reads the incidents of the client named in their own membership.
+  45 | -- The scope is looked up in the membership, never taken from the row: an unknown actor has no scope at all.
+  46 | CREATE POLICY incident_read ON public.support_incidents FOR SELECT TO amc_runtime USING (
+  47 |  amc_acl.authenticated_actor() AND tenant_id=current_setting('amc.tenant_id',true)
+  48 |  AND coalesce(current_setting('amc.worker_campaign',true),'')=''
+  49 |  AND (amc_acl.member_role(tenant_id) IN ('viewer','editor','admin','owner')
+  50 |       OR (amc_acl.client_scope(tenant_id) IS NOT NULL AND client_id IS NOT DISTINCT FROM amc_acl.client_scope(tenant_id))));
+  51 | CREATE POLICY incident_report ON public.support_incidents FOR INSERT TO amc_runtime WITH CHECK (
+  52 |  amc_acl.authenticated_actor() AND tenant_id=current_setting('amc.tenant_id',true)
+  53 |  AND reporter_id=current_setting('amc.user_id',true)
+  54 |  AND (amc_acl.member_role(tenant_id) IN ('viewer','editor','admin','owner')
+  55 |       OR (amc_acl.client_scope(tenant_id) IS NOT NULL AND client_id IS NOT DISTINCT FROM amc_acl.client_scope(tenant_id))));
+  56 | CREATE POLICY incident_update ON public.support_incidents FOR UPDATE TO amc_runtime
+  57 |  USING (amc_acl.authenticated_actor() AND tenant_id=current_setting('amc.tenant_id',true)
+  58 |         AND (amc_acl.member_role(tenant_id) IN ('viewer','editor','admin','owner')
+  59 |              OR (amc_acl.client_scope(tenant_id) IS NOT NULL AND client_id IS NOT DISTINCT FROM amc_acl.client_scope(tenant_id))))
+  60 |  WITH CHECK (amc_acl.authenticated_actor() AND tenant_id=current_setting('amc.tenant_id',true)
+  61 |         AND (amc_acl.member_role(tenant_id) IN ('viewer','editor','admin','owner')
+  62 |              OR (amc_acl.client_scope(tenant_id) IS NOT NULL AND client_id IS NOT DISTINCT FROM amc_acl.client_scope(tenant_id))));
+  64 | -- The state moves forward only: an administrator names the owner, the owner acknowledges an open incident, and the owner
+  65 | -- resolves an acknowledged incident once every condition has a confirmation in the history. The clock is read here, so the
+  66 | -- acknowledgement and resolution times cannot be written by the caller.
+  67 | CREATE FUNCTION amc_acl.support_incident_transition() RETURNS trigger
+  68 | LANGUAGE plpgsql SET search_path=pg_catalog AS $$
+  69 | DECLARE actor text := current_setting('amc.user_id',true);
+  70 | BEGIN
+  71 |  IF OLD.status='resolved' AND (NEW.status<>'resolved' OR NEW.resolved_at IS DISTINCT FROM OLD.resolved_at
+  72 |     OR NEW.acknowledged_at IS DISTINCT FROM OLD.acknowledged_at OR NEW.owner_id IS DISTINCT FROM OLD.owner_id) THEN
+  73 |    RAISE EXCEPTION 'A resolved incident is final' USING ERRCODE='55000';
+  74 |  END IF;
+  75 |  IF NEW.owner_id IS DISTINCT FROM OLD.owner_id AND amc_acl.member_role(NEW.tenant_id) NOT IN ('admin','owner') THEN
+  76 |    RAISE EXCEPTION 'Only an administrator of the tenant names the owner' USING ERRCODE='42501';
+  77 |  END IF;
+  78 |  IF NEW.status='resolved' THEN
+  79 |    IF NEW.owner_id IS DISTINCT FROM actor OR OLD.status<>'acknowledged' OR NEW.acknowledged_at IS DISTINCT FROM OLD.acknowledged_at
+  80 |       OR NOT EXISTS (SELECT 1 FROM public.support_recovery_conditions c WHERE (c.tenant_id,c.incident_id)=(NEW.tenant_id,NEW.id))
+  81 |       OR EXISTS (SELECT 1 FROM public.support_recovery_conditions c WHERE (c.tenant_id,c.incident_id)=(NEW.tenant_id,NEW.id)
+  82 |                  AND NOT EXISTS (SELECT 1 FROM public.support_incident_events e WHERE (e.tenant_id,e.incident_id)=(c.tenant_id,c.incident_id)
+  83 |                                  AND e.kind='condition_confirmed' AND e.ref=c.id)) THEN
+  84 |      RAISE EXCEPTION 'Resolve only as the owner, after the acknowledgement and once every recovery condition is confirmed' USING ERRCODE='42501';
+  85 |    END IF;
+  86 |    NEW.resolved_at := clock_timestamp();
+  87 |  ELSIF NEW.status='acknowledged' THEN
+  88 |    IF OLD.status<>'open' OR NEW.owner_id IS DISTINCT FROM actor OR NEW.resolved_at IS NOT NULL THEN
+  89 |      RAISE EXCEPTION 'Only the owner acknowledges an open incident' USING ERRCODE='42501';
+  90 |    END IF;
+  91 |    NEW.acknowledged_at := clock_timestamp();
+  92 |  ELSE
+  93 |    NEW.status := OLD.status;
+  94 |    NEW.acknowledged_at := OLD.acknowledged_at;
+  95 |    NEW.resolved_at := OLD.resolved_at;
+  96 |  END IF;
+  97 |  RETURN NEW;
+  98 | END $$;
+  99 | CREATE TRIGGER support_incident_transition BEFORE UPDATE ON public.support_incidents
+ 100 |  FOR EACH ROW EXECUTE FUNCTION amc_acl.support_incident_transition();
+ 102 | CREATE TABLE public.support_recovery_conditions (
+ 103 |  id varchar(36) PRIMARY KEY,
+ 104 |  tenant_id varchar(36) NOT NULL,
+ 105 |  incident_id varchar(36) NOT NULL,
+ 106 |  seq integer NOT NULL,
+ 107 |  requirement varchar(400) NOT NULL,
+ 108 |  author_id varchar(36) NOT NULL REFERENCES public.users(id),
+ 109 |  created_at timestamptz NOT NULL,
+ 110 |  FOREIGN KEY (tenant_id, incident_id) REFERENCES public.support_incidents (tenant_id, id),
+ 111 |  CONSTRAINT uq_support_conditions_seq UNIQUE (tenant_id, incident_id, seq),
+ 112 |  CONSTRAINT support_condition_seq CHECK (seq > 0)
+ 113 | );
+ 114 | ALTER TABLE public.support_recovery_conditions ENABLE ROW LEVEL SECURITY;
+ 115 | ALTER TABLE public.support_recovery_conditions FORCE ROW LEVEL SECURITY;
+ 116 | REVOKE ALL ON public.support_recovery_conditions FROM PUBLIC,amc_runtime;
+ 117 | GRANT SELECT, INSERT ON public.support_recovery_conditions TO amc_runtime;
+ 118 | CREATE POLICY condition_read ON public.support_recovery_conditions FOR SELECT TO amc_runtime USING (
+ 119 |  EXISTS (SELECT 1 FROM public.support_incidents i
+ 120 |          WHERE (i.tenant_id,i.id)=(support_recovery_conditions.tenant_id,support_recovery_conditions.incident_id)));
+ 121 | -- A condition is stated by the owner of the incident or by an administrator, and not for a resolved incident.
+ 122 | CREATE POLICY condition_add ON public.support_recovery_conditions FOR INSERT TO amc_runtime WITH CHECK (
+ 123 |  amc_acl.authenticated_actor() AND author_id=current_setting('amc.user_id',true)
+ 124 |  AND EXISTS (SELECT 1 FROM public.support_incidents i
+ 125 |              WHERE (i.tenant_id,i.id)=(support_recovery_conditions.tenant_id,support_recovery_conditions.incident_id)
+ 126 |                AND i.status<>'resolved'
+ 127 |                AND (amc_acl.member_role(i.tenant_id) IN ('admin','owner') OR i.owner_id=current_setting('amc.user_id',true))));
+ 129 | CREATE TABLE public.support_incident_events (
+ 130 |  id varchar(36) PRIMARY KEY,
+ 131 |  tenant_id varchar(36) NOT NULL,
+ 132 |  incident_id varchar(36) NOT NULL,
+ 133 |  seq integer NOT NULL,
+ 134 |  actor_id varchar(36) NOT NULL REFERENCES public.users(id),
+ 135 |  kind varchar(24) NOT NULL,
+ 136 |  note text,
+ 137 |  ref varchar(36),
+ 138 |  created_at timestamptz NOT NULL,
+ 139 |  FOREIGN KEY (tenant_id, incident_id) REFERENCES public.support_incidents (tenant_id, id),
+ 140 |  CONSTRAINT uq_support_events_seq UNIQUE (tenant_id, incident_id, seq),
+ 141 |  CONSTRAINT support_event_kind CHECK (kind IN ('reported','owner_assigned','acknowledged','condition_added','condition_confirmed','resolved')),
+ 142 |  CONSTRAINT support_event_confirmation CHECK (kind<>'condition_confirmed' OR (ref IS NOT NULL AND note IS NOT NULL))
+ 143 | );
+ 144 | CREATE INDEX ix_support_incident_events_incident ON public.support_incident_events (tenant_id, incident_id);
+ 145 | CREATE UNIQUE INDEX uq_support_confirmation ON public.support_incident_events (tenant_id, incident_id, ref) WHERE kind='condition_confirmed';
+ 146 | ALTER TABLE public.support_incident_events ENABLE ROW LEVEL SECURITY;
+ 147 | ALTER TABLE public.support_incident_events FORCE ROW LEVEL SECURITY;
+ 148 | REVOKE ALL ON public.support_incident_events FROM PUBLIC,amc_runtime;
+ 149 | GRANT SELECT, INSERT ON public.support_incident_events TO amc_runtime;
+ 150 | CREATE POLICY event_read ON public.support_incident_events FOR SELECT TO amc_runtime USING (
+ 151 |  EXISTS (SELECT 1 FROM public.support_incidents i
+ 152 |          WHERE (i.tenant_id,i.id)=(support_incident_events.tenant_id,support_incident_events.incident_id)));
+ 153 | -- Each kind of entry is written by the person the workflow names for it, for an incident that person can see.
+ 154 | CREATE POLICY event_add ON public.support_incident_events FOR INSERT TO amc_runtime WITH CHECK (
+ 155 |  amc_acl.authenticated_actor() AND actor_id=current_setting('amc.user_id',true)
+ 156 |  AND EXISTS (SELECT 1 FROM public.support_incidents i
+ 157 |              WHERE (i.tenant_id,i.id)=(support_incident_events.tenant_id,support_incident_events.incident_id)
+ 158 |                AND (CASE support_incident_events.kind
+ 159 |                      WHEN 'reported' THEN i.reporter_id=support_incident_events.actor_id
+ 160 |                      WHEN 'owner_assigned' THEN amc_acl.member_role(i.tenant_id) IN ('admin','owner')
+ 161 |                      WHEN 'acknowledged' THEN i.owner_id=support_incident_events.actor_id
+ 162 |                      WHEN 'resolved' THEN i.owner_id=support_incident_events.actor_id AND i.status='resolved'
+ 163 |                      WHEN 'condition_added' THEN amc_acl.member_role(i.tenant_id) IN ('admin','owner') OR i.owner_id=support_incident_events.actor_id
+ 164 |                      WHEN 'condition_confirmed' THEN i.status<>'resolved'
+ 165 |                           AND (amc_acl.member_role(i.tenant_id) IN ('admin','owner') OR i.reporter_id=support_incident_events.actor_id)
+ 166 |                           AND EXISTS (SELECT 1 FROM public.support_recovery_conditions c
+ 167 |                                       WHERE (c.tenant_id,c.incident_id,c.id)=(i.tenant_id,i.id,support_incident_events.ref))
+ 168 |                    END)));
+ 170 | CREATE FUNCTION amc_acl.support_history_fixed() RETURNS trigger
+ 171 | LANGUAGE plpgsql SET search_path=pg_catalog AS $$
+ 172 | BEGIN RAISE EXCEPTION 'The condition and the history of an incident are append-only' USING ERRCODE='55000'; END $$;
+ 173 | REVOKE ALL ON FUNCTION amc_acl.support_history_fixed() FROM PUBLIC,amc_runtime;
+ 174 | CREATE TRIGGER support_condition_fixed BEFORE UPDATE OR DELETE ON public.support_recovery_conditions
+ 175 |  FOR EACH ROW EXECUTE FUNCTION amc_acl.support_history_fixed();
+ 176 | CREATE TRIGGER support_event_fixed BEFORE UPDATE OR DELETE ON public.support_incident_events
+ 177 |  FOR EACH ROW EXECUTE FUNCTION amc_acl.support_history_fixed();
+ 179 | INSERT INTO amc_acl.support_versions VALUES (1);
+##### contract file billing_contract.py
+##### contract file c3_writer_contract.py
+##### contract file combined_contract.py
+##### contract file commercial_contract.py
+##### contract file influence_contract.py
+##### contract file product_guide_contract.py
+##### contract file sandbox_contract.py
+##### contract file support_contract.py
+##### migrations/influence_contract.py lines 1-11 of 11
+   1 | """The influence line is installed whole when its own version table exists and holds version 1 alone."""
+   3 | from sqlalchemy import text
+   6 | def influence_installed(conn):
+   7 |     """Startup and its test read the same two facts. A missing table reads as not installed, never as an error."""
+   8 |     if not conn.scalar(text("SELECT to_regclass('amc_acl.influence_versions') IS NOT NULL")):
+   9 |         return False
+  10 |     return list(conn.scalars(text("SELECT version FROM amc_acl.influence_versions ORDER BY version"))) == [1]
+##### app/access.py lines 1-52 of 53
+   1 | """Authenticated transaction context and client-scoped read queries."""
+   2 | from sqlalchemy import event, select, text
+   3 | from sqlalchemy.orm import Session
+   5 | from .models import Client, Membership
+   7 | _CONTEXT = text("""SELECT set_config('amc.sandbox_protocol','ops/2',true), set_config('amc.delivery_protocol','c3/5',true),
+   8 |     set_config('amc.product_guide_protocol','guide/1',true),
+   9 |     set_config('amc.user_id',:actor,true),
+  10 |     set_config('amc.tenant_id',:tenant,true), set_config('amc.lookup_email',:email,true)""")
+  13 | _WORKER = text("""SELECT set_config('amc.worker_client',:client,true),set_config('amc.worker_brand',:brand,true),
+  14 |     set_config('amc.worker_campaign',:campaign,true)""")
+  17 | def set_worker_scope(db, client, brand, campaign):
+  18 |     values = {"client":client,"brand":brand,"campaign":campaign}
+  19 |     db.info["amc_worker_scope"] = values
+  20 |     if db.get_bind().dialect.name == "postgresql":
+  21 |         db.execute(_WORKER, values)
+  24 | @event.listens_for(Session, "after_begin")
+  25 | def restore_context(session, transaction, connection):
+  26 |     context = session.info.get("amc_context")
+  27 |     if connection.dialect.name == "postgresql" and context is not None:
+  28 |         connection.execute(_CONTEXT, context)
+  29 |         if "amc_worker_scope" in session.info:
+  30 |             connection.execute(_WORKER, session.info["amc_worker_scope"])
+  33 | def set_context(db, *, actor="", tenant="", email=""):
+  34 |     if db.get_bind().dialect.name != "postgresql":
+  35 |         return
+  36 |     values = dict(actor=actor, tenant=tenant, email=email)
+  37 |     if db.info.get("amc_context") != values:
+  38 |         connection = db.connection()
+  39 |         db.info["amc_context"] = values
+  40 |         connection.execute(_CONTEXT, values)
+  43 | def visible(model, membership: Membership):
+  44 |     tenant = membership.tenant_id
+  45 |     stmt = select(model).where(model.tenant_id == tenant)
+  46 |     if membership.role != "client_viewer":
+  47 |         return stmt
+  48 |     client = membership.client_id
+  49 |     if model is Client:
+  50 |         return stmt.where(Client.id == client)
+  51 |     # Raw agency rows can contain internal briefs, notes, budgets and draft content.
+  52 |     return stmt.where(False)
+##### migrations/025_c3_writer_protocol.sql lines 1-24 of 25
+   1 | -- These tables contain the QA decision and the immutable customer snapshot.
+   2 | -- Hold all three locks before publishing the marker: an earlier write finishes
+   3 | -- on v24, or its statement encounters the fence after commit.
+   4 | LOCK TABLE public.deliverables, public.client_reviews, public.review_entries IN ACCESS EXCLUSIVE MODE;
+   6 | CREATE FUNCTION amc_acl.require_c3_writer() RETURNS trigger
+   7 | LANGUAGE plpgsql SET search_path=pg_catalog AS $$
+   8 | BEGIN
+   9 |     IF session_user = 'amc_runtime'
+  10 |        AND current_setting('amc.delivery_protocol', true) IS DISTINCT FROM 'c3/1' THEN
+  11 |         RAISE EXCEPTION 'The delivery writer is incompatible; restart the API with the matching release'
+  12 |             USING ERRCODE = '55000';
+  13 |     END IF;
+  14 |     RETURN NULL;
+  15 | END $$;
+  16 | REVOKE ALL ON FUNCTION amc_acl.require_c3_writer() FROM PUBLIC;
+  18 | CREATE TRIGGER c3_writer_protocol BEFORE INSERT OR UPDATE OR DELETE ON public.deliverables
+  19 |     FOR EACH STATEMENT EXECUTE FUNCTION amc_acl.require_c3_writer();
+  20 | CREATE TRIGGER c3_writer_protocol BEFORE INSERT OR UPDATE OR DELETE ON public.client_reviews
+  21 |     FOR EACH STATEMENT EXECUTE FUNCTION amc_acl.require_c3_writer();
+  22 | CREATE TRIGGER c3_writer_protocol BEFORE INSERT OR UPDATE OR DELETE ON public.review_entries
+  23 |     FOR EACH STATEMENT EXECUTE FUNCTION amc_acl.require_c3_writer();
+  24 | INSERT INTO public.amc_schema_versions(version) VALUES (25);
+##### migrations/026_campaign_sandbox_writer.sql lines 1-16 of 17
+   1 | -- An in-flight legacy journal append must either commit before this boundary or be rejected afterwards.
+   2 | LOCK TABLE public.knowledge_commands IN ACCESS EXCLUSIVE MODE;
+   3 | CREATE FUNCTION amc_acl.require_sandbox_writer() RETURNS trigger
+   4 | LANGUAGE plpgsql SET search_path=pg_catalog AS $$
+   5 | BEGIN
+   6 |     IF NEW.operation='campaign_sandbox_v1'
+   7 |         OR current_setting('amc.sandbox_protocol',true) IS DISTINCT FROM 'ops/2' THEN
+   8 |         RAISE EXCEPTION 'Restart the campaign API with the current sandbox journal protocol' USING ERRCODE='55000';
+   9 |     END IF;
+  10 |     RETURN NEW;
+  11 | END $$;
+  12 | REVOKE ALL ON FUNCTION amc_acl.require_sandbox_writer() FROM PUBLIC;
+  13 | CREATE TRIGGER campaign_sandbox_writer BEFORE INSERT ON public.knowledge_commands FOR EACH ROW
+  14 |     WHEN (NEW.operation IN ('campaign_sandbox_v1','campaign_sandbox_v2','campaign_plan','campaign_plan_approve'))
+  15 |     EXECUTE FUNCTION amc_acl.require_sandbox_writer();
+  16 | INSERT INTO public.amc_schema_versions(version) VALUES (26);
+##### tests/conftest.py lines 1-28 of 29
+   1 | import pytest
+   2 | from fastapi.testclient import TestClient
+   3 | from sqlalchemy import create_engine, event
+   4 | from sqlalchemy.orm import Session
+   5 | from sqlalchemy.pool import StaticPool
+   6 | from app.database import Base, get_db
+   7 | from app.main import app
+  10 | pytest_plugins = ["agency_fixtures"]
+  13 | @pytest.fixture()
+  14 | def client():
+  15 |     engine = create_engine("sqlite+pysqlite:///:memory:", connect_args={"check_same_thread": False}, poolclass=StaticPool)
+  16 |     @event.listens_for(engine, "connect")
+  17 |     def _fk(dbapi_conn, _):
+  18 |         dbapi_conn.execute("PRAGMA foreign_keys=ON")
+  19 |     Base.metadata.create_all(engine)
+  20 |     def override_db():
+  21 |         with Session(engine) as session:
+  22 |             yield session
+  23 |     app.dependency_overrides[get_db] = override_db
+  24 |     with TestClient(app) as c:
+  25 |         yield c
+  26 |     app.dependency_overrides.clear()
+  27 |     Base.metadata.drop_all(engine)
+  28 |     engine.dispose()

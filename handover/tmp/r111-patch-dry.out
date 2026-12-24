@@ -1,0 +1,28 @@
+ok   version of the line in the introduction
+ok   AD-60 line: migrations to 7, the withdrawal path
+ok   AD-60 line: code of the withdrawal
+ok   AD-60 line: the page button
+ok   journey paragraph: the withdrawal
+ok   status row of the outcome
+ok   seven migrations
+ok   migration 7 and the contract
+ok   fingerprint of the runtime
+ok   column grants of the outcome
+ok   what the two replaced functions keep
+ok   lab arm of the test files
+ok   route count
+ok   the withdraw route in the list
+ok   a permission row for the withdrawal
+ok   the page button
+ok   audit event of the withdrawal
+ok   mutations of the withdrawal
+ok   varchar widths measured again
+ok   the open boundary that is now closed
+ok   startup test node id
+ok   an evidence row for the withdrawal
+ok   rival row: label
+ok   rival row: the withdrawal test
+ok   what is left before the closing
+old : Sàn đã ghi: bộ mặc định trên cây `0a26104` chạy 1234 collected, 759 passed, 475 skipped, 43 subtests; sáu hành trình Chromium đạt ở ba bề rộng, sáng và tối, bằng bàn phím; 84 ảnh chụp và 5 tệp số đo của lần chạy lấy ảnh sau cùng, tỷ lệ tương phản thấp nhất 6.923, các bước ghi mất 94 đến 218 ms (trình duyệt `159.
+new : Sàn đã ghi: bộ mặc định trên cây `4161326` chạy 1238 collected, 761 passed, 477 skipped, 43 subtests; sáu hành trình Chromium đạt ở ba bề rộng, sáng và tối, bằng bàn phím; 90 ảnh chụp và 5 tệp số đo của lần chạy lấy ảnh sau cùng, tỷ lệ tương phản thấp nhất 6.923, các bước ghi mất 125 đến 515 ms (trình duyệt `159.0.8154.6`).
+doc lines: 106 | eol LF | edits 25 + 1

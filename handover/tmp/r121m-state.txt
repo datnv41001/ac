@@ -1,0 +1,36 @@
+RUN 121 (AD-59g, item AD-59) — state notes of the main session (recover after a context loss)
+Started 07:02:47 on 2026-12-16. PREV = e10d011 (records of run 120). No lock is held while this line says "lock: none".
+lock: none (released 09:36:46 on 2026-12-16 by run 121 with its own token)
+Updated 09:15 — LOCK HELD since 09:05:08: A done (22/24), item commit 9e40027 (amended subject, same tree), MUTATE 17 of 17 + 3 of 3, LAB 46 passed; default suite running in the background (logs/AD-59g-default-1.done marks its end); next: r121_c.sh dry, read, WRITE=1 r121_c.sh.
+
+WHAT THIS RUN DOES: tests and mutations of part two of AD-59 (the same type as run 118) + the fixed acceptance journey of
+part two (archive part B row from tmp/r121-journey.txt; one sentence in field 10 from tmp/r121-journey-field10.txt).
+Counters after the run: 121 119 2 27 6 22 62 25. Next run 122: part three (004_payments.sql), sheet first.
+
+DONE BEFORE THE LOCK
+- reader agent: 516 wrapped lines, report evidence/AD-59/agent-121-read.txt (594,344 tokens, 10 tool uses).
+  Counted repair F1: row «Hạng mục đang làm» names 3 sheet amendments in its sentence, field 8 of the sheet has 4 (116, 117, 119, 120).
+  Report-only: closing sentences of AD-07/08/09, AD-57, AD-58, AD-60 and the end of stage four twice in «Việc kế»; r116.py/r109.py same
+  description; rule sentence «bộ PostgreSQL đầy đủ chỉ chạy lại khi kết thúc giai đoạn» vs run 113; checkpoint's 78-minute comparison;
+  field 6 without a page sentence for part two; blocker row with 4 cells for 5 columns; wording «mục tiêu SQLite» (left as it is).
+- tests agent (clone tmp/r121-clone): 4 tests appended to tests/test_billing_balance.py (13 -> 18 collected); driver tmp/q121_mutate.py:
+  17 mutants, 3 controls (6,230,643 tokens, 68 tool uses). Main session repaired two lab-only tests (tmp/r121m_fixtests.py).
+- pre-lock lab rehearsal on the clone: four files 46 passed (57.04 s); mutations 17 of 17 killed, controls 3 of 3, tree unchanged
+  (tmp/r121-w0/logs/AD-59g-lab-rehearsal-3.log, AD-59g-mut-lab-rehearsal-1.log). SQLite arm of the driver: 13 of 17
+  (2 survived: PostgreSQL-only branches; 2 skipped: lab-only tests) — tmp/r121-w0/logs/AD-59g-mut-sqlite-2.log.
+- expected default suite (SQLite): 1275 collected / 778 passed / 497 skipped / 43 subtests (old floor 1270/776/494/43).
+- records agent: parked at the main session's request after 17 rehearsals; FINAL totals 65,031,991 tokens / 245 tool uses
+  (tmp/r121-records-agent-meta.json, from its last task notification). Originals of its 16 tools: tmp/r121-agent-original/.
+- main session patches of the records tools (each once, marker file): r121m_patch1.py … r121m_patch8.py (8: the noun of the tests
+  commit in «Bắt đầu bằng»). Rehearsals green with the state BEFORE patch 8: finished-7 and running-3 (44 checks ok, 9 seeds red,
+  labels, evidence). The final pair after patch 8: running-4 and finished-8 (see the first lines).
+
+LOCK PHASE (read `date` after taking the lock and before each write; one step per command; never print run-begin output):
+bash tmp/r121_a.sh -> bash tmp/r121_commit.sh -> bash tmp/r121_mutate.sh (expect 17 of 17, 3 of 3) ->
+LAB_EXPECT="46 passed" bash tmp/r121_lab.sh -> bash tmp/r121_default.sh in the background, wait for logs/AD-59g-default-1.done
+(expect 1275/778/497/43) -> bash tmp/r121_c.sh (dry; stops for the preview) -> read the changed passages (compare with
+tmp/r121m-preview-finished-8.txt through r121m_previewdiff.py + r42_wrap_generic.py + r121m_viewdiff.py) ->
+WRITE=1 bash tmp/r121_c.sh (guard 121 119 2 27 6 22 62 25, records commit, backup == HEAD, release) -> lock: none.
+POST-RELEASE: "$PY" -X utf8 tmp/r121m_post.py <repo> <W> 9 (token scan, spot check + 9 seeds, labels, evidence);
+"$PY" -X utf8 tmp/r121_memory.py <memory dir> <W> <repo>; tmp/r121_feedback.py <memory dir> <W>;
+final Vietnamese report (start 07:02:47; agents: reader 594,344/10, tests 6,230,643/68, records parked 65,031,991/245; 0 model calls).

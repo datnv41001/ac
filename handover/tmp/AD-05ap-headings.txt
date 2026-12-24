@@ -1,0 +1,47 @@
+AMC-AUTO-DEV-LEDGER.md:1: # AMC · Sổ điều hành (trạng thái nóng)
+AMC-AUTO-DEV-LEDGER.md:7: ## 0. Trạng thái hiện tại
+AMC-AUTO-DEV-LEDGER.md:40: ## 1. Ủy quyền, phạm vi và cách điều hành
+AMC-AUTO-DEV-LEDGER.md:53: ## 2. Nơi làm việc và môi trường
+AMC-AUTO-DEV-LEDGER.md:71: ## 3. Giới hạn cứng
+AMC-AUTO-DEV-LEDGER.md:85: ## 4. Cách diễn đạt mức bằng chứng
+AMC-AUTO-DEV-LEDGER.md:95: ## 5. Quy trình mỗi lượt chạy
+AMC-AUTO-DEV-LEDGER.md:120: ## 6. Nguồn đóng băng
+AMC-AUTO-DEV-LEDGER.md:126: ## 7. Hạng mục
+AMC-AUTO-DEV-LEDGER.md:198: ## 8. Phiếu hạng mục đang làm
+AMC-AUTO-DEV-LEDGER.md:202: ### AD-35 · Benchmark WF-03 với model trình diễn trên 10 brief, sau cổng đo của AD-46
+AMC-AUTO-DEV-LEDGER.md:224: ### AD-05 · Viết phép thử âm còn thiếu theo ma trận của AD-04, sửa lỗi lộ ra
+AMC-AUTO-DEV-LEDGER.md:247: ## 9. Milestone hiện tại và tiêu chí
+AMC-AUTO-DEV-LEDGER.md:277: ## 10. Việc thuộc chủ dự án
+AMC-AUTO-DEV-LEDGER.md:313: ## 11. Rủi ro và blocker
+AMC-AUTO-DEV-LEDGER.md:361: ## 12. Bảng điều khiển và chi phí
+AMC-AUTO-DEV-LEDGER.md:388: ## 13. Lưu trữ
+AMC-AUTO-DEV-ARCHIVE.md:1: # AMC · Lưu trữ phát triển tự động
+AMC-AUTO-DEV-ARCHIVE.md:15: ## A. Nhật ký
+AMC-AUTO-DEV-ARCHIVE.md:311: ## B. Quyết định
+AMC-AUTO-DEV-ARCHIVE.md:381: ## C. Nguồn nghiên cứu
+AMC-AUTO-DEV-ARCHIVE.md:405: ## D. Số đo nền và fingerprint runtime
+AMC-AUTO-DEV-ARCHIVE.md:511: ## E. Phiếu của hạng mục đã đóng
+AMC-AUTO-DEV-ARCHIVE.md:513: ### AD-33 · Kiểm chứng cơ chế vận hành
+AMC-AUTO-DEV-ARCHIVE.md:537: ### AD-01 · Lượt chạy mô hình địa phương đầu tiên
+AMC-AUTO-DEV-ARCHIVE.md:565: ### AD-02 · QA, chia sẻ đúng tài liệu của lượt chạy
+AMC-AUTO-DEV-ARCHIVE.md:595: ### AD-03 · Ghi bằng chứng truy nguồn vào tài liệu
+AMC-AUTO-DEV-ARCHIVE.md:625: ### M1 · Chốt milestone M1: báo cáo tám câu hỏi, đối chiếu điều lệ, bộ PostgreSQL đầy đủ với lược đồ 27
+AMC-AUTO-DEV-ARCHIVE.md:656: ### M1 · Chốt milestone M1 (lần hai): chạy lại bộ PostgreSQL đầy đủ, AD-44, báo cáo tám câu
+AMC-AUTO-DEV-ARCHIVE.md:684: ### AD-25 · Đo độ ổn định của WF-03 trên cùng một nội dung brief
+AMC-AUTO-DEV-ARCHIVE.md:712: ### AD-47 · `auto_lab.py run-status` không sập khi đầu ra PowerShell không phải ASCII
+AMC-AUTO-DEV-ARCHIVE.md:737: ### AD-34 · Kiểm kê tài sản đánh giá AI có sẵn và thiết kế AMC AI Capability Benchmark theo 21 tiêu chí
+AMC-AUTO-DEV-ARCHIVE.md:764: ### AD-46 · Thứ tự dữ kiện trong snapshot đã duyệt: theo thứ tự liệt kê hay theo mã hiệu revision
+AMC-AUTO-DEV-ARCHIVE.md:792: ### AD-48 · Mô hình ghim không tất định: cùng một đầu vào cho nhiều đầu ra
+AMC-AUTO-DEV-ARCHIVE.md:822: ### AD-36 · Gói XD-02 «model mạnh hơn và phần cứng» với số đo của AD-25 và AD-35
+AMC-AUTO-DEV-ARCHIVE.md:849: ### AD-04 · Đối chiếu tám phép thử âm bắt buộc với phép thử hiện có
+AMC-AUTO-DEV-ARCHIVE.md:877: ## F. Kiểm chứng lịch tự động
+AMC-AUTO-DEV-ARCHIVE.md:897: ## G. Đề xuất chờ chủ dự án duyệt
+AMC-AUTO-DEV-ARCHIVE.md:915: ### G-1 · Hạng mục nghiên cứu có phiếu được dành trọn lượt
+AMC-AUTO-DEV-ARCHIVE.md:934: ### G-2 · Ghi sổ trước, commit, rồi mới sao lưu
+AMC-AUTO-DEV-ARCHIVE.md:952: ### G-3 · Bộ đếm lượt độc lập
+AMC-AUTO-DEV-ARCHIVE.md:962: ### G-4 · Kiểm soát pass, fail, skip, xfail và kiểm thử giao diện theo AGENTS.md
+AMC-AUTO-DEV-ARCHIVE.md:976: ### G-5 · Hai mươi mốt tiêu chí đánh giá năng lực vai trò AI
+AMC-AUTO-DEV-ARCHIVE.md:982: ### G-6 · Mục tiêu cuối cùng
+AMC-AUTO-DEV-ARCHIVE.md:988: ### G-7 · Chính phiên giữ khóa bị gián đoạn rồi tiếp tục
+AMC-AUTO-DEV-ARCHIVE.md:996: ### G-8 · Một lượt nghiên cứu của AD-20 xen giữa các nhóm của AD-05
+AMC-AUTO-DEV-ARCHIVE.md:1006: ### G-9 · Độ rộng của phép quét dòng 3 của ma trận phép thử âm

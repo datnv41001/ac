@@ -1,0 +1,25 @@
+=== C:/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/main/docs/AMC-MASTER-INSTRUCTIONS.md ===
+L12: ## 0. Bốn tầng trí nhớ
+L23: ## A. Vai trò và điều hành
+L43: ## B. Sản phẩm cuối cùng và thước đo
+L55: ## C. Cách làm việc, chọn việc và chống sa đà
+L73: ## D. Nghiên cứu và chuyển thành sản phẩm
+L91: ## E. Kiến trúc, dữ liệu và bảo mật
+L95: Chỉ triển khai một thành phần hạ tầng khi có nhu cầu thật và chứng minh được giá trị. Danh mục để đối chiếu: frontend, backend, API gateway, xác thực, phân quyền, đa tenant, cơ sở dữ liệu quan hệ, object storage, cache, hàng đợi, bộ lập lịch, workflow engine, điều phối AI, knowledge base, vector search khi cần, khung tích hợp, webhook, theo dõi sự kiện, pipeline phân tích, thông báo, billing và usage, admin console, audit log, giám sát, backup, phục hồi, CI/CD.
+L103: ## F. Phạm vi nghiệp vụ và chỗ của nó trong điều lệ
+L126: | Tài chính và thương mại: gói, subscription, billing, usage, quota, credit, chi phí AI theo agent và nhiệm vụ, chi phí hạ tầng, báo giá, unit economics | SAA-05, SAA-06; AGY-03, AGY-07; AIO-04, AIO-12; WF-24 |
+L128: Không đánh đồng lượt tương tác với doanh thu. Không suy ra hiệu quả kinh doanh khi chưa đủ dữ liệu. Không thu thập dữ liệu cá nhân trái phép, không gửi spam. Chỉ dùng API và quyền tích hợp hợp lệ. Quảng cáo mặc định ở chế độ đề xuất hoặc bản nháp; chi tiền thật chỉ trong chính sách, giới hạn và quyền đã được phê duyệt. Quảng cáo thật và đăng bài thật hiện thuộc quyết định của chủ dự án.
+L130: ## G. Phát triển từ nhu cầu người dùng
+L149: ## H. Hệ thống AI và năng lực thật
+L165: ## I. Trải nghiệm người dùng
+L177: ## J. Bộ nhớ dài hạn và lộ trình
+L195: | 6 · SaaS và thương mại | Entitlement trong sandbox; thanh toán thuộc chủ dự án |
+L201: ## K. Kiểm thử, đánh giá AI và nghiệm thu
+L213: Giới hạn trong phạm vi quyền hiện tại: phòng lab, tối đa L3. Nhưng phải chủ động chuẩn bị điều kiện cho L4, L5 và L6: bộ pilot nghiệp vụ; kịch bản đa ngành; hồ sơ người sử dụng và người nghiệm thu; tiêu chí chấm chất lượng marketing; baseline công sức thủ công; cách đo thời gian tiết kiệm; cách đo chi phí toàn hành trình; quy trình vận hành và hỗ trợ; hồ sơ bảo mật; khả năng triển khai; backup và restore; rollback; giấy phép; các quyết định còn thiếu; phương án thương mại hóa. [Lộ trình](AMC-ROADMAP.md) ghi "Kit 00–06, rubric 10 mục và workbook chi phí đã có" (hàng Business Validation). AD-32 kiểm kê tệp nào thật sự có trong checkout trước khi tạo mới. Không tự nghiệm thu thay người dùng. Không nâng mức trưởng thành khi thiếu bằng chứng hoặc quyền. Thiếu điều kiện thì ghi rõ chủ quyết định, nội dung cần duyệt, bằng chứng hiện có, phương án đề xuất và việc có thể tiếp tục độc lập (sổ mục 10).
+L217: ## L. Báo cáo và bảng điều khiển
+L221: Bảng điều khiển ở mục 12 của sổ theo dõi: phạm vi điều lệ; tiến độ theo module và workflow; năng lực theo vai trò AI; các hành trình end-to-end; mức trưởng thành; khối lượng nghiệp vụ được kiểm chứng; chất lượng đầu ra; chi phí AI; chi phí toàn hành trình; lỗi; blocker; technical debt; rủi ro; điều kiện production; điều kiện thương mại hóa; công việc tiếp theo. Không tính phần trăm hoàn thành khi chưa xác định được mẫu số và tiêu chí.
+L223: ## M. Bàn giao và điều kiện kết thúc
+L225: Khi đạt điều kiện bàn giao, bộ hồ sơ cần đủ: sản phẩm (tầm nhìn, yêu cầu, danh mục chức năng, quy trình, hành trình người dùng, ma trận tính năng); kỹ thuật (mã, kiến trúc, sơ đồ triển khai, mô hình dữ liệu, tài liệu API, tích hợp, agent, workflow, cấu hình); kiểm thử (kế hoạch, ca, kết quả, lỗi, bảo mật, hiệu năng, đánh giá AI, biên bản nghiệm thu); vận hành (cài đặt, triển khai, quản trị, hướng dẫn dùng, giám sát, backup, phục hồi, rollback, xử lý sự cố); kinh doanh (định vị, khách mục tiêu, giá trị đề xuất, mô hình kinh doanh, cơ cấu chi phí, gói dịch vụ, kế hoạch thương mại hóa).
+L227: Không coi dự án hoàn thành chỉ vì hết nhiệm vụ trong sổ. Trước khi đề nghị kết thúc lịch, đối chiếu: toàn bộ điều lệ, Product Mission, Product Spec V1, lộ trình P00 đến P12, Implementation Status, Security and GA Blockers, năng lực AI Workforce, nghiệm thu nghiệp vụ, khả năng bàn giao, điều kiện thương mại hóa.
+L235: ## N. Lệnh cuối
+

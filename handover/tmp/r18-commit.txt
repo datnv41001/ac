@@ -1,0 +1,11 @@
+Fill the XD-02 decision package with prices that carry a source (AD-36)
+
+Official pricing pages and model file listings were downloaded on 2026-12-11 23:49 and kept
+with their checksums under evidence/AD-36/web; every number was extracted by script.
+- Anthropic API prices with model names; twelve OpenAI API prices, model names not yet attached;
+  RunPod hourly GPU prices; Qwen 7B Q4_K_M at the pinned revision (Apache-2.0) and 14B file sizes.
+- Cost of one WF-03 run per API price computed from the tokens measured on the 0.5B model and
+  labelled as an estimate; the Gemini price table could not be extracted in this run.
+- The package's risk row gets the re-measured free disk space; acceptance criteria and stop
+  conditions are untouched; the ledger brief gets three paths that lacked the docs/ prefix.
+No code changed; no model call; the default suite is not re-run (floor unchanged on b10ce4e).

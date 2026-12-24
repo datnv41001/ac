@@ -1,0 +1,34 @@
+own rehearsal 4 (red-doc) start 08:25:34
+=== setup (own workspace /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r129m-own-w; the generated copy of the final setup tool) ===
+generated r129m_own_setup.py: 189 lines from r129_rehearse_setup.py; other occurrences replaced: r129-agent-w x2, r129-rec-docclone x1
+document clone ready: three documents modified, placeholders applied (8 anchors); no commit
+r129m-own-w ready under C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r129m-own-w; document clone (SRC for part DOC) under C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-P
+tampered the private copy of docs/IMPLEMENTATION_STATUS.md: the bold head of the SAA-05 paragraph calls AD-59 open again
+=== part A (rehearsal: the real fingerprint check at the head of the clone) ===
+A start 08:26:00
+REHEARSAL: no lock taken (run-begin is the main session's step), no model measure, no automation check
+RESULT: APPROVED
+A end 08:26:04
+=== part DOC (documents from /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r129m-own-w/docsrc; the REAL document check tmp/r129_doccheck.py) ===
+DOC start 08:26:05
+ M docs/BILLING-OPERATIONS.md
+ M docs/IMPLEMENTATION_STATUS.md
+ M docs/PR9-TRACEABILITY.md
+--- mutations AD-59g-mut-lab-1.log: 17 of 17 mutations killed; controls that stayed green: 3 of 3
+--- mutations AD-59k-mut-lab-1.log: 36 of 36 mutations killed; controls that stayed green: 3 of 3
+RESULT: 14 of 14 criteria met; 0 not met
+document check (working tree) exit 1
+NAMES: RESULT: names 313 of 313 names found
+RESULT: names 313 of 313 names found; statement checks 49 ok, 3 failed
+DOCUMENT CHECK RED ON THE WORKING TREE — STOP (nothing is committed; restore with: git checkout -- docs/BILLING-OPERATIONS.md docs/IMPLEMENTATION_STATUS.md docs/PR9-TRACEABILITY.md)
+FAIL | D4: the new text of the closing is in its document exactly once
+FAIL | no sentence of the three documents still says AD-59 is in progress or not closed: «`AD-59` đang làm», «(đang làm, chưa đóng», «Chưa làm:» and «trước khi đóng ở mức L3»
+FAIL | the day of the closing written in D1, D3, D4, D5, D7 and D8 (six places) is 18/12/2026 (--day or today) | (5, ['18/12/2026', '18/12/2026', '18/12/2026', '18/12/2026', '18/12/2026'])
+=== red mode: part DOC exit 1 (must be non-zero) | HEAD 253e07b (must be 253e07b) | commits since 253e07b: 0 (must be 0)
+STOP lines in the part DOC output: 1 (must be at least 1)
+ M docs/BILLING-OPERATIONS.md
+ M docs/IMPLEMENTATION_STATUS.md
+ M docs/PR9-TRACEABILITY.md
+the restore hint works: the tree is clean again at 253e07b
+RED PATH OK
+own rehearsal 4 (red-doc) end 08:26:12

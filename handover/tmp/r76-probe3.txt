@@ -1,0 +1,9 @@
+PR16 lines 84
+1 | # Account lifecycle and invitation-first onboarding
+5 | ## Journeys and state
+15 | ## Storage and upgrade
+37 | ## API, UI and permission matrix
+50 | ## Threat model and operational boundaries
+56 | ## Acceptance and follow-up
+58 | ONB-T01–02 check account-only verification and idempotent explicit creation. T03–09 cover unregistered address, bind after verification, wrong account, expiry, revoke, concurrent accepts, issuer changes and immutable terms. T10–12 exercise zero/multiple memberships and the client portal at 1280/390. T13 replaces a link. T14–15 u
+73 | ## Recipient lifecycle v20

@@ -1,0 +1,5 @@
+một lần chạy, đã hoàn nguyên -> 027 thì định nghĩa giống hệt và phép thử xanh lại (4,67 s); một lần chạy, đã hoàn nguyên. |
+| 14. Required evidence | `$W/evidence/AD-05/`; `$W/logs/AD-05-*` (không kể tệp chứa token của lượt). Thêm ở lượt 00:46: `$W/logs/AD-05-sqlite.log` (9 đạt, 9 bỏ qua, 4,62 s), `AD-05-postgres-final.l
+
+Lúc phát hiện chưa có phép thử âm -> đường dương được kiểm: lần chia sẻ 13:44 đi qua chính sách. Lúc phát hiện chưa có phép thử âm ở cấp SQL (có từ lượt 26, đủ hai nhánh từ lượt 52); script thăm dò ngày 13:55 lỗi công cụ. Chính sách không bắt buộc phải có khối khi run có commission, và chỉ buộc năm trường với commission (khôn
+

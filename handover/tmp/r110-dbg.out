@@ -1,0 +1,4 @@
+rows: 1 | in row: False | count in ledger: 0
+DIFF delete expected 'g đổi số. Trước đó, chạy lại ở lượt 09:14 ngày 15/1' | got 'g đổi số. Trước đó, lượt 09:14 ngày 15/1'
+DIFF insert expected 'n cây sạch `aa8953a`' | got 'n cây sạch `aa8953a` (lối rút l'
+len expected 371 len got 371

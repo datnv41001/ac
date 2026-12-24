@@ -1,0 +1,5 @@
+State the closing of AD-06 at L3 in the lab in the two module docs (SAA-09)
+
+The status paragraph of docs/IMPLEMENTATION_STATUS.md and the SAA-09 row of docs/PR9-TRACEABILITY.md now say which
+evidence exists at L3 in the lab, what is not done (AD-57) and which decisions wait for the owner. The traceability
+row stays in_progress: no CI run and no reviewer's decision yet.

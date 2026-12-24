@@ -1,0 +1,29 @@
+=== r102_labels.py | chars 1206 | uses argv: 3
+"""Run 102: extract DAY, STARTED, AT, RELEASE from committed ledger, release log and lock copy.
+Usage: r102_labels.py <ledger> <release log> <lock copy>"""
+=== r102_receipt.py | chars 971 | uses argv: 1
+"""Run 102: slice the part of the close receipt that belongs to run 101 (the release text heading of this run), compare
+with the release log, and write close-receipt-102.txt.
+Usage: r102_receipt.py <W>"""
+=== r102_spotcheck.py | chars 10515 | uses argv: 2
+"""Run 102, read-only: spot check the committed records of this run against HEAD~1, the closing facts, the labels and the logs.
+Whole-row comparison for the floor row (the head demoted, the link repaired, the rest identical); phrases for the other rows are
+copied from r102.py. Prints every failed check with the facts behind it.
+Usage: r102_spotcheck.py <repo> <W>"""
+=== r102_evidence.py | chars 18407 | uses argv: 3
+"""Run 102: copy evidence into $W/evidence/AD-60/ and write summary-lines-102.txt.
+Never prints the run token: the token is read from the run-begin record only to assert that no copied text holds it.
+Usage: r102_evidence.py <repo> <W> <agent folder>"""
+=== r102_hash_flow.py | chars 2715 | uses argv: 2
+"""Run 102: add the evidence files of this run to the hash listing through r41_hashes.py (new names, and listed names whose
+content changed), then write hashes-verify-102.txt from a verification run made BEFORE that file itself is listed.
+A second pass is allowed: the verify file is then already listed and only updated, so the count does not grow.
+Usage: r102_hash_flow.py <evidence dir> <tmp dir>"""
+=== r102_memory.py | chars 13450 | uses argv: 3
+"""Run 102, the memory note: the head of the state bullet (the part before «Owner decisions still open:») is rebuilt for run 102; the
+carried part stays as it is. The index line of MEMORY.md becomes a short pointer (the index was over its size limit and was cut).
+Dry by default (writes r102-memory-dry.txt); --write applies.
+Usage: r102_memory.py <memory dir> <W> [--write]"""
+=== r102_feedback.py | chars 7835 | uses argv: 2
+"""Run 102: append what this run taught to five memory notes (append-only; each file must not hold its marker yet).
+Dry by default (prints the lengths); --write applies. Usage: r102_feedback.py <memory dir> [--write]"""

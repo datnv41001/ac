@@ -1,0 +1,9 @@
+ext(kt)
+KHEAD = re.search(r"Mặc định \d+ phép thử trên SQLite: \d+ đạt, \d+ bỏ qua, 0 lỗi, 0 xfail, \d+ subtest đạt \(lần đạt sàn gần nhất: lượt \d\d:\d\d ngày \d\d/\d\d/\d{4}, cây `[0-9a-f]{7}`; lượt \d\d:\d\d ngày \d\d/\d\d/\d{4} trên cây `([0-9a-f]{7})`: (\d+) đạt, (\d+) lỗi, (\d+) bỏ qua, (\d+) subtest đạt, dưới sàn (\d+) đạt \([^()]+\); sàn và lý do", kt)
+assert KHEAD and kt.count(KHEAD.group(0)) == 1, kt[:300]
+OLDAT, OLDDAY, OLDTREE = ":".join(KHEAD.group(11, 12)), "/".join(KHEAD.group(13, 14, 15)), KHEAD.group(16)
+U = c.fact(under=int(KHEAD.group(21)))
+OLDN = tuple(int(g) for g in KHEAD.group(17, 18, 19, 20))
+assert sum(OLDN[:3]) == B['passed'] + B['skipped'] and OLDN[3] == B['subtests'], OLDN
+c.swap("| Kiểm thử |", KHEAD.group(0), f"Mặc định {FLOOR[0]} phép thử trên SQLite: {FLOOR[1]} đạt, {FLOOR[2]} bỏ qua, 0 lỗi, 0 xfail, {FLOOR[3]} subtest đạt (lượt {SUITE_AT} ngày {DAY}, cây `{CODE}`, sàn mới sau khi sửa gốc; lượt {OLDAT} ngày {OLDDAY} trên cây `{OLDTREE}` dưới sàn {U['under']} đạt; sàn và lý do")
+c.swap("| Kiểm thử |", "trường 11 của phiếu AD-60 ở mục 8 và của phiếu", f"trường 11 của phiếu 

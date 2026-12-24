@@ -1,0 +1,16 @@
+written amc-run-130-closed.md
+MEMORY.md: index line of run 130 inserted above run 129
+MEMORY.md: edited «state after run 129 is in the file…»
+MEMORY.md: edited «lock phase in two shell scripts (run 112: 98 sec…»
+MEMORY.md: edited «hand-copied values caused 2 reviewer-caught disc…»
+MEMORY.md: edited «numbers in backticks still need facts (per-run d…»
+MEMORY.md: edited «never hand-type them (AMC run 43 wrote 9 for 10 …»
+MEMORY.md: edited «a green mutation on PostgreSQL may be RLS — trac…»
+location: run-130 state bullet inserted; run-129 bullet demoted to «Superseded»
+location: stale bullet removed («- Run 126 IN PREPARATION (label `AD-59l`, a documentation ru…», 1170 chars)
+feedback/amc-rehearse-before-lock.md: appended «Run 130 (18/12/2026), an OPENING run with a lock of 20 s (ta…»
+feedback/amc-closing-library-gotchas.md: appended «- run 130: the first line of the preview («r130: ledger line…»
+derive-counters-and-silent-checks.md: appended «Run 130 (18/12/2026): (m) a number written in WORDS is a typ…»
+never-hand-transcribe-hashes.md: appended «Run 130 (AMC, 2026-12-18): a GENERATED copy can carry the pr…»
+verify-controls-positive-side.md: appended «8. **A proposed negative-test scenario is checked against th…»
+memory patch of run 130 applied to C:\Users\PC\.zcode\cli\memories\projects\app-flutter-4011cd2fabf832d8\memory

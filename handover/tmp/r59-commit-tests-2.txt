@@ -1,0 +1,9 @@
+Add a negative test for a foreign source in a registry-bound reply (matrix row 4)
+
+The tool-parameter part of row 4 on the path with a registry binding: a specialist's reply that
+names a source which was not supplied is refused with invalid_source before anything is saved,
+and the same node then succeeds with a reply that names the supplied source. The refusal of the
+two run-59 tests now goes through one helper (registry_reply, finishes_cleanly).
+
+PostgreSQL lab only (tests/test_registry.py, fixture pool, fake model: no model call). Nothing
+under app/ changed. Both tests were checked in memory with the shared probe probe_mutate.py.

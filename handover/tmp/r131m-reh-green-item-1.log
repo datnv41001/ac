@@ -1,0 +1,26 @@
+=== 15:49:08 case green-item attempt 1
+texts of the main session (both shapes in one file): REAL copy of r131-texts.json (sha256[:16] efe5bf4c6cfb66f1)
+fictitious run lock: item=AD-61 started 2026-12-18T15:47:14 (release of run 130 at 11:20:34: gap 266 minutes); token fictitious
+item inputs: the REAL r131-item-files.txt, r131-doc-ready.txt and r131-matrix-row.txt of the tests agent
+=== 15:49:14 part A (rehearsal)
+A start 15:49:15
+REHEARSAL: no lock taken (run-begin is the main session's step), no model measure, no automation check, no facts scripts (the placeholder facts stand)
+RESULT: APPROVED
+A end 15:49:25
+=== 15:49:25 part ITEM (real)
+ tests/test_support_desk.py | 69 ++++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 180 insertions(+)
+tree of the item commit == tree of the clone commit: daa749535fc3177a309614e96da784303cf17699
+RESULT: APPROVED
+192d28d 2026-12-18 15:50:01 +0700 AD-61 part one tests: the author clause of the two pointer triggers and the clock overwrite of the incident trigger 
+88b5a33 2026-12-18 11:20:26 +0700 AD-61 run 130 records: AD-61 opened by its 15-field sheet in section 8 before any code (first design decision in arc
+ITEM end 15:50:03
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r131m_rehearse_seed.py", line 41, in <module>
+    + body("r131m-own-logs/AD-61b-own-default-1.log") + ["pytest exit=0"])
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r131m_rehearse_seed.py", line 26, in body
+    assert lines[-1] == "" and lines[0].startswith("tree fe8e5f6 uncommitted=0 | ") and lines[-2] == "exit=0", (name, lines[0][:60], lines[-2])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('r131m-own-logs/AD-61b-own-default-1.log', 'tree fe8e5f6 uncommitted=0 | default suite (SQLite), AMC_TES', 'pytest exit=0')
+SEED FAILED

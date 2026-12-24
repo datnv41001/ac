@@ -1,0 +1,11 @@
+CRLF=0 LF=153 lines=154
+1	# AMC · Threat model của bốn module trong sandbox (AD-19)
+7	## 1. Cách đọc và nguồn
+15	## 2. Tài sản (a)
+26	## 3. Chủ thể và phạm vi (b)
+35	## 4. Ranh giới tin cậy (c)
+47	## 5. Từng điểm cuối (d)
+103	## 6. Dạng đe dọa (e)
+113	| 5 | Failed/replayed webhooks cannot duplicate ad spend, postings, emails or invoices. | Bốn module không có webhook. Phần «gửi lại»: `request_key` kèm digest duy nhất theo tenant và người gửi (`uq_support_incidents_request`, `uq_sow_documents_request`, `uq_influence_briefs_request`, `uq_work_grants_request`); một chữ ký hoặc lần duyệt cho một bản; một lần xác nhận cho một điều kiện | `tests/test_billing.py::test_every_staff_write_leaves_one_audit_event_and_a_replay_leaves_none`; phần webhook là AD-56 |
+131	## 7. Chỗ thiếu (f)
+147	## 8. Thách thức dành cho người phản biện

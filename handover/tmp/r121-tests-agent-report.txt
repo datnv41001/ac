@@ -1,0 +1,49 @@
+AD-59g, part two — mutation report (run 121, subagent w0)
+
+SCOPE
+17 mutants: every refusal branch and every except branch of preview_change, add_credit, record() in app/billing_balance.py (clone at e10d011, main). One in-memory text change per mutant via $W/tmp/probe_mutate.py; nothing under app/ or migrations/ written anywhere.
+
+MUTANT TABLE (number | function | branch | killing test | SQLite verdict | lab arm must show)
+1 | preview_change | 404 unknown plan | test_the_preview_of_a_plan_change_calculates_and_writes_nothing [api] | KILLED | KILLED
+2 | preview_change | 409 cancelled / no window | same test [api] | KILLED | KILLED
+3 | preview_change | 409 version changed | same test [api] | KILLED | KILLED
+4 | preview_change | 422 same plan or pending | same test [api] | KILLED | KILLED
+5 | add_credit | 422 wrong shape for kind | test_a_credit_row_carries_the_shape_of_its_kind_and_a_grant_expires_after_now (NEW) [api] | KILLED | KILLED
+6 | add_credit | 422 expiry not after now | same NEW test [api] | KILLED | KILLED
+7 | add_credit | PG 23505 + constraint contains "request" -> 409 "…lần nữa" | test_a_credit_that_lost_the_race_for_its_request_key_is_refused_and_records_nothing (NEW, lab) [] | SKIPPED (lab test skips on SQLite) | KILLED — the race loser's text is mutated, the lab test asserts "lần nữa"
+8 | add_credit | PG 23505 other -> 409 "…nội dung khác" | test_an_expire_writes_off_part_of_a_grant_and_the_request_key_replays_once [api] | SURVIVED (sqlite variant green; PG branch unreachable) | KILLED — its [postgres] variant posts the same key with other content; the function's own RAISE … ERRCODE 23505 carries no constraint name, so it lands in this arm
+9 | add_credit | PG 55000 -> 409 with the DB function's refusal text | test_a_credit_pays_the_open_invoices_in_order_and_within_the_balance [api] | SURVIVED (same reason) | KILLED — its [postgres] variant hits the 55000 marker refusals (credit_balance line 268, credit_invoice line 270, credit_order line 281, credit_invoice_open line 277)
+10 | add_credit | PG other sqlstate -> re-raise (NOT 409) | test_a_database_failure_of_another_kind_is_not_a_refusal_on_a_credit (NEW, lab) [] | SKIPPED | KILLED — ConnectionLost (sqlstate 08006) must give 500, the mutant makes it 409
+11 | add_credit | SQLite arm: same key, other content -> 409 "nội dung khác" | test_an_expire_writes_off_part_of_a_grant_and_the_request_key_replays_once [api] | KILLED | KILLED
+12 | record | 409 credit_invoice_open | test_a_credit_pays_the_open_invoices_in_order_and_within_the_balance [api] | KILLED | KILLED
+13 | record | 409 credit_order | same test [api] | KILLED | KILLED
+14 | record | 409 credit_invoice | same test [api] | KILLED | KILLED
+15 | record | 409 credit_expire | test_an_expire_writes_off_part_of_a_grant_and_the_request_key_replays_once [api] | KILLED | KILLED
+16 | record | 409 credit_balance | test_a_credit_pays_the_open_invoices_in_order_and_within_the_balance [api] | KILLED | KILLED
+17 | record | except IntegrityError -> 409 "…lần nữa" | test_two_arrivals_with_one_request_key_collide_in_the_record (NEW) [] | KILLED | KILLED (client fixture = SQLite arm in the lab too)
+
+RESULT LINE (attempt 2, verbatim): «RESULT: 13 of 17 mutations killed; controls that stayed green: 3 of 3» — driver exit code 1, correct because mutants 7, 8, 9, 10 hold branches that exist only on PostgreSQL. Controls: preview/expire/twice, all SURVIVED (stayed green). Tree before == tree after: `[' M tests/test_billing_balance.py']` — the only clone change is my test file, uncommitted.
+
+TESTS ADDED (all appended to tests/test_billing_balance.py; old file byte-identical prefix proven: git blob 31433 B (LF) = reconstructed 31866 B (CRLF) working file == new[:31866]; 10193 bytes appended, every line CRLF, zero bare LF; one later fix to my own appended line only — removed an unused `base` (ruff F841), existing lines untouched)
+- test_a_credit_row_carries_the_shape_of_its_kind_and_a_grant_expires_after_now (api, clock) — runs on SQLite; asserts the 422 texts "hình dạng" and "hiện tại" (equal to the clock and in the past), nothing written.
+- test_two_arrivals_with_one_request_key_collide_in_the_record (client, clock) — runs on SQLite (and in the lab, still on the SQLite arm): calls record() the way the route calls it; second arrival with the same key raises HTTPException 409 with "lần nữa"; the loser records nothing (count stays 1). The branch is NOT reachable through the sequential SQLite API — the route looks the key up first — hence the direct call.
+- test_a_credit_that_lost_the_race_for_its_request_key_is_refused_and_records_nothing (lab, monkeypatch) — LAB ONLY, skipped on SQLite exactly like the run-118 lab tests (own `lab` fixture copied from test_billing_invoicing.py). Reuses the run-118 hook technique (before_the_write on psycopg.Cursor.execute, call "SELECT amc_acl.credit_add("): the hook inserts an uncommitted rival row with the same request_key as the migration owner (owner-RLS policy satisfied with set_config tenant/user + identity proof HMAC of user:txid via app.session_keys.key), then a 0.5 s timer commits it; the API's INSERT waits on uq_billing_credits_request and must then get 409 "lần nữa". Asserts exactly one row (the rival's, digest match), no audit event for it, the API view shows it, and a no-rival POST still writes its own row with its event.
+- test_a_database_failure_of_another_kind_is_not_a_refusal_on_a_credit (lab, monkeypatch) — LAB ONLY: hook raises ConnectionLost (psycopg.OperationalError, sqlstate 08006) at the write; client gets 500 (no 409), ledger unchanged, same request done on resend (201 + audit event). Modelled line-for-line on the run-118 losing_the_connection tests.
+- Helper block: `lab` fixture, before_the_write, CREDIT_WRITE, RIVAL_CREDIT (local imports kept inside functions to preserve append-only and ruff E402/F401 clean).
+
+NUMBERS BY COMMAND (all quoted from tool outputs)
+- pytest --collect-only -q tests/test_billing_balance.py, committed file: «13 tests collected in 0.41s»; on my file: «18 tests collected in 0.24s».
+- Four files, env -u AMC_TEST_PG, before: «20 passed, 21 skipped in 17.29s»; after: «22 passed, 24 skipped in 19.13s» (new: shape[sqlite]+record-key = 2 passed; shape[postgres]+race+db-failure = 3 skipped).
+- ruff check app tests migrations scripts: «All checks passed!» (one earlier run: «Found 1 error.» — F841, fixed in my own line).
+- scripts/auto_runtime_lock.py check in the clone: «RESULT: APPROVED».
+
+COMMANDS AND LOGS (all under $W/tmp/r121-w0/logs/)
+- Attempt 1 (before tests existed): env -u AMC_TEST_PG PY -X utf8 q121_mutate.py clone W --control > AD-59g-mut-sqlite-1.log — «RESULT: 0 of 17 mutations killed; controls that stayed green: 0 of 3»; all 17 BROKEN: the committed file has no `lab` fixture and none of the new tests, so every spec died at probe import («module 'test_billing_balance' has no attribute 'lab'» etc.). The driver literally cannot run before the tests are written — "test FIRST" is enforced by the harness.
+- Attempt 2 (final): same command > AD-59g-mut-sqlite-2.log — the verdict table above; its head holds the inspect.getsource print of all three functions and the count==1 preflight (exit 2 if any old occurs twice).
+- Per-mutant evidence: AD-59g-mut-{1..17}.log + AD-59g-mut-{n}-trace.txt (KILLED traces start «RED» with the swapped bindings, e.g. mutant 1: «swapped: module app.billing_balance.preview_change, Dependant .call, Dependant .call»), controls AD-59g-mut-control-{preview,expire,twice}.{log,-trace.txt}; specs at $W/tmp/r121-w0/q121-mut-AD-59g-*.json.
+
+WHAT I COULD NOT DO OR PROVE (no lab environment; never claimed a lab result)
+- Mutants 7, 8, 9, 10 were not killed on SQLite and cannot be: their branches run only on PostgreSQL. The lab arm must show 17 of 17 killed and controls 3 of 3 (driver exit 0 there).
+- The 23505-with-another-constraint arm needs no new lab test — the existing test_an_expire…[postgres] conflict POST reaches it because the function's RAISE … USING ERRCODE='23505' leaves diag.constraint_name empty — but I could not verify that behaviour on PostgreSQL myself; it is inferred from migration 003 (migrations/billing/003_balance.sql) and the passing committed lab tests.
+- The race test's mechanics are unverified on PostgreSQL: if the lab machine stalls > 0.5 s between the hook and the function's INSERT, the rival's committed row becomes visible to the function's prior SELECT and the request would replay 200 (false red); if the owner INSERT is refused (FORCE RLS policy owner_add / identity proof), the hook's assert turns the request into a 500 (false red). Both failure modes are visible in AD-59g-mut-7.log in the lab run. The 0.5 s margin covers the normal case (the INSERT follows the hook within milliseconds); the advisory lock does not interfere because the rival bypasses credit_add.
+- record()'s IntegrityError branch is unreachable through the sequential SQLite API by design (prior lookup in the route); the test documents this and exercises the guard by direct call.

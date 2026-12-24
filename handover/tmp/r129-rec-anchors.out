@@ -1,0 +1,68 @@
+=== CP prio full span ===
+'Việc ưu tiên: lượt 129 là lượt ghi đóng hạng mục AD-59 (đang IN_PROGRESS sau khi trang hiện ghi chú của quyết định hoàn tiền ở `b850d68` từ lượt 03:01 ngày 18/12/2026; phần một đủ: mã ở `b9b207c`, trang `802bb3b`, phép thử và đột biến ở `84c635d`; phần hai đủ: mã ở `39e913e`, trang ở `0bef152`, phép thử và đột biến ở `9e40027`; phần ba đủ: mã ở `c054c7b`, trang ở `c4b02db`, phép thử và đột biến ở `13eddc9`, hành trình nghiệm thu cố định của phần ba chốt ở lưu trữ phần B; ghi chú của quyết định hoàn tiền ở `2fb45c4`, trang hiện ghi chú ở `b850d68`; tài liệu ở `2d778ea`) — hai nhánh đã đo ở lượt 128 trên cây `b17a914` (bộ PostgreSQL đầy đủ 1310 đạt, 3 lỗi, 6 bỏ qua; hành trình trên nhánh lab 54 đạt, 4 bỏ qua, 2 lỗi (`browser_product_guide.py::test_guide_in_live_studio`; `browser_storyboard_workforce.py::test_staff_read_checked_content_handoff`)); cây mã không đổi thì lượt 129 không chạy lại hai bộ; đối chiếu trường 10 bằng lệnh; sửa câu «đang làm, chưa đóng» của `docs/BILLING-OPERATIONS.md` và dòng SAA-05 của hai tệp trạng thái trong cùng lượt; chuyển phiếu sang lưu trữ phần E («từ chối phải có ghi chú» chờ chủ dự án); bảng điều khiển `/operator/*` và việc nối cổng cấp việc vào đường điều phối thật chỉ mở khi chủ dự án quyết (các câu hỏi giữ nguyên ở dòng «Chờ chủ dự án»).'
+=== CP prio end tail ===
+'(các câu hỏi giữ nguyên ở dòng «Chờ chủ dự án»). `AD-60` đóng ở mức L3 trong lab ở lượt 114 (22:21 ngày 15/12/2026; phiếu, kết quả và thách thức phản biện ở lưu trữ phần E). Giữ quy định review lần thứ 12: tối đa 700 ký tự ở trường 10 và 500 ký tự ở trường 11 mỗi lượt; đối chiếu trường 10 và trường 11 với tệp phép thử bằng lệnh trước khi viết «Chưa làm»; chỉ ghi «có lỗi» sau khi phép thử đỏ trên mã cũ. Sau `AD-59`: `AD-61` (đề xuất G-10 chờ chủ dự án) trừ khi chủ dự án đổi. Điều kiện thời gian giữ nguyên (đọc `date` sau khi lấy khóa, trước mỗi lần ghi và trước mỗi việc nhiều tệp; đồng hồ nhảy hơn ba mươi phút thì chốt sớm). Một lượt'
+=== CP models span ===
+'với các mẫu `$W/tmp/r120.py` (lượt vẽ trang của một phần đã mở), `$W/tmp/r119.py` (lượt viết mã của một phần đã mở kèm bổ sung phiếu trước mã, migration và phiên bản mới), `$W/tmp/r121.py` và `$W/tmp/r118.py` (lượt phép thử và đột biến của một phần đã mở), `$W/tmp/r116.py` (lượt viết mã của một phần đã mở kèm migration và phiên bản mới). '
+=== CP batdau full span ===
+'Bắt đầu bằng: phiếu `AD-59` ở mục 8 (trường 10 và trường 15: việc của lượt 129), quyết định thiết kế ở lưu trữ phần B, phần một đủ ở `b9b207c` (mã), `802bb3b` (trang), `84c635d` (phép thử và đột biến), phần hai đủ ở `39e913e` (mã), `0bef152` (trang), `9e40027` (phép thử và đột biến), tài liệu ở `2d778ea`, trang hiện ghi chú của quyết định ở `b850d68`; phần ba có mã ở `c054c7b`, phép thử và đột biến ở `13eddc9` (hai bản sao của lớp bảo vệ của `write_run` bỏ trước khi đo), trang phần ba ở `c4b02db`: `app/static/` (trang phần ba), `tests/browser_billing.py`, `tests/test_billing_payments.py`, ghi chú của quyết định hoàn tiền ở `2fb45c4`: `migrations/billing/005_refund_note.sql`, với các mẫu `$W/tmp/r120.py` (lượt vẽ trang của một phần đã mở), `$W/tmp/r119.py` (lượt viết mã của một phần đã mở kèm bổ sung phiếu trước mã, migration và phiên bản mới), `$W/tmp/r121.py` và `$W/tmp/r118.py` (lượt phép thử và đột biến của một phần đã mở), `$W/tmp/r116.py` (lượt viết mã của một phần đã mở kèm migration và phiên bản mới). '
+=== CP lich ===
+'Lịch: ứng dụng báo `enabled` 1, `active` ở đầu lượt 127 và lượt 128 (lượt thứ bảy liên tiếp), trước đó `paused` ở đầu lượt 121 theo báo cáo của ứng dụng trong lúc lời gọi vẫn đến (sau chuỗi 15 lượt 74..88 báo tạm dừng, rồi `active` ở đầu lượt 119 và lượt 120);'
+=== CP automation ===
+'tiếp tục kiểm bằng `automation_check.py` ở đầu lượt 129,'
+=== CP review/ra32 ===
+'Lần review 8 kế (lần thứ 16) ở đầu lượt 131; lần rà 32 kế (lần thứ tư) ở đầu lượt 131'
+=== CP run128 sentence ===
+'Lượt 128 đo hai nhánh của lần đóng `AD-59` trên cây `b17a914` (bộ PostgreSQL đầy đủ trên lab 1310 đạt, 3 lỗi (3 đã biết của AD-44, 0 mới), 6 bỏ qua; hành trình trên nhánh lab 54 đạt, 4 bỏ qua, 2 lỗi (`browser_product_guide.'
+=== CP end of run128 sentence tail ===
+'Lượt 128 đo hai nhánh của lần đóng `AD-59` trên cây `b17a914` (bộ PostgreSQL đầy đủ trên lab 1310 đạt, 3 lỗi (3 đã biết của AD-44, 0 mới), 6 bỏ qua; hành trình trên nhánh lab 54 đạt, 4 bỏ qua, 2 lỗi (`browser_product_guide.py::test_guide_in_live_studio`; `browser_storyboard_workforce.py::test_staff_read_checked_content_handoff`); không đổi mã, không fingerprint mới). Lượt 127 vẽ ghi chú của quyết định hoàn tiền trên trang ở `b850d68` (hành trình Chromium thứ năm đỏ trên trang cũ rồi xanh, 5 đạt, 76,85 s; ba tài liệu sửa trong cùng lượt; không đổi tệp Python, không fingerprint mới; sàn 1319 thu thập (798 đạt, 521 bỏ qua, 43 subtest)). Lượt 126 viết tài liệu vận hành `docs/BILLING-OPERATIONS.md` và dòng SAA-05 của hai tài liệu trạng thái ở `2d778ea` (theo `docs/PR16-ONBOARDING.md`; 310 tên k'
+=== counter line 30 ===
+'| Lượt đã lấy khóa, tính dồn | 128 | Không |'
+=== counter line 31 ===
+'| Trong đó có tiến triển | 126 | Không |'
+=== counter line 32 ===
+'| Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng | 2 | Không |'
+=== counter line 33 ===
+'| Lượt BUSY hoặc BLOCKED: không có khóa | 45 | Không |'
+=== counter line 34 ===
+'| Lượt có tiến triển từ review 8 gần nhất | 5 | Sau review quản trị lần thứ 15; review gần nhất ở đầu lượt 17:46 ngày 17/12/2026 |'
+=== counter line 35 ===
+'| Lượt có tiến triển từ lần rà 32 gần nhất | 29 | Chỉ sau một lần rà 32; review 8 không đổi số này |'
+=== f6 every-phần anchor ===
+'pts` (lịch thử lại tất định tính từ lần thất bại; hết lịch thì thuê bao `past_due` rồi `unpaid`); sự kiện của nhà cung cấp chỉ vào qua bộ nhận webhook của `AD-56`. Trang `#/billing` thêm mục «Thanh toán giả định», «Hoàn tiền» và «Nhắc nợ». Mỗi phần: phép thử SQLite và PostgreSQL '
+=== f6 trang count ===
+2
+=== f10 boundary ===
+'ời liên hệ của khách nhận 404 ở API và SQL thô; ruff đạt; bộ mặc định không dưới sàn; đóng khi đủ, tối đa L3 trong lab. Tiến độ lượt 116 (00:30 ngày 16/12/2026, `b9b207c`): mỗi kỳ '
+=== f10 tail ===
+'uide_in_live_studio`; `browser_storyboard_workforce.py::test_staff_read_checked_content_handoff`). Chưa làm: đóng L3 (lượt 129). |'
+=== L21 san PG clause ===
+'Bộ PostgreSQL đầy đủ chạy lần gần nhất ở lượt 04:56 đến 05:47 ngày 18/12/2026 trên cây sạch `b17a914` (1310 đạt, 3 lỗi, 6 bỏ qua;'
+=== L22 pg row head ===
+'Mặc định có nhánh PostgreSQL đầy đủ (`AMC_TEST_PG=1`), lược đồ 27, cơ sở dữ liệu lab;'
+=== L369 duration row head ===
+'| Bộ test đầy đủ trên PostgreSQL mất khoảng 50 phút theo đồng hồ (3022 s ở lần gần nhất, lượt 128 ngày 18/12/2026 cho lần đóng `AD-59`; 3857 s ở lần trước đó), chỉ chạy lúc kết thúc giai đoạn | Lỗi chỉ hiện trên PostgreSQL có thể nằm vài lượt | Vòng tự động | Chấp nhận có ghi chú; chạy lại sau khi chốt M3 ở lượt 01:08 ngày 13/12/2026 (AD-'
+=== L350 billing row tail ===
+' cả tệp (4 ở phía phép thử: số tiền gõ tay, nhãn tra không phải chuỗi con của nhãn, thứ tự danh sách do máy chủ quyết; 3 ở phía trang: cách ghi ngày); chưa sửa gốc; lượt 128 trên nhánh lab (một tiến trình tuần tự, sau bộ PostgreSQL): phép thử của tệp này đạt |'
+=== L375 MKT-14 row ===
+'| MKT-14 ở sandbox (AD-09, lượt 12:04): «bàn giao» của brief chỉ là một lượt chuyển trạng thái của module, chưa nối vào đường bàn giao bản giao hay đường điều phối thật; người duyệt là người liên hệ c'
+=== L376 two-hour row ===
+'| Quy tắc hai giờ của khóa (ghi ở lượt 13:13 ngày 13/12/2026): một kích hoạt định kỳ tới trong lúc lượt đang chạy có thể làm lượt đứng nhiều phút, mà khóa vẫn tính tuổi nên lượt không làm được việc; từ nay mỗi lượt đọc `date` sau khi lấy khóa, trước mỗi lần gh'
+=== archive F idx (1-based) ===
+1752
+=== archive line before F ===
+''
+=== archive line before-before F ===
+'**Thách thức dành cho người phản biện.** (1) Một mô hình, một phiên viết mã, phép thử, hành trình và tài liệu của hạng m'
+=== archive AD-60 heading idx ===
+1722
+=== archive 437 (journal 128) cells ===
+5
+=== archive 437 head ===
+'| 2026-12-18, 04:56 đến 06:01 | AD-59 | Lượt đo hai nhánh của lần đóng, không đổi mã, không đổi tài liệu, không gọi mô hình. Bộ PostgreSQL đầy đủ (`AMC_TEST_PG='
+=== archive 437 tail ===
+'log`, `AD-59n-journeys-lab-1.log`, `AD-59n-lab-versions.log` (không kể tệp chứa token) | Lượt 129: đóng `AD-59` ở mức L3 trong lab bằng hai số đo của lượt này |'
+=== archive part B rows naming AD-59 (before this run) ===
+13
+=== archive newest part E heading idx ===
+1722

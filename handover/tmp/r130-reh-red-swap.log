@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r130-redswap.py", line 367, in <module>
+    assert vk.count(VKT) == 1 and vk.count(VKE) == 1, (vk.count(VKT), vk.count(VKE))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (1, 0)

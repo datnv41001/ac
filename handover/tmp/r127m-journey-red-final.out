@@ -1,0 +1,22 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+___ test_owner_reads_the_note_of_a_refund_decision_through_the_page[sqlite] ___
+tests\browser_billing.py:1362: in test_owner_reads_the_note_of_a_refund_decision_through_the_page
+    decide(first_reason, "Duyệt", sentence, "decide_to_note_ms")
+tests\browser_billing.py:1340: in decide
+    expect(row).to_contain_text(lead + note)
+E   AssertionError: Locator expected to contain text ' · ghi chú của quyết định: Đúng quy trình hoàn của sandbox: khách đã báo trước ngày chốt'
+E   Actual value: Hoàn tiền 663,33 cho lần thanh toán của hóa đơn số 1 · Khách hủy phần việc đã chốt của kỳ này · đã duyệt · xét lúc 05/01/2026 09:00 UTC bởi 05c4e1bcMã tham chiếuGhi đã hoàn tiền 
+E   Call log:
+E     - Expect "to_contain_text" locator(".billing-refunds-list > ul > li").filter(has_text="Khách hủy phần việc đã chốt của kỳ này") with timeout 5000ms
+E     - waiting for locator(".billing-refunds-list > ul > li").filter(has_text="Khách hủy phần việc đã chốt của kỳ này")
+E       14 × locator resolved to <li>…</li>
+E          - unexpected value "Hoàn tiền 663,33 cho lần thanh toán của hóa đơn số 1 · Khách hủy phần việc đã chốt của kỳ này · đã duyệt · xét lúc 05/01/2026 09:00 UTC bởi 05c4e1bcMã tham chiếuGhi đã hoàn tiền"
+E   
+E   Aria snapshot:
+E   - listitem:
+E     - text: Hoàn tiền 663,33 cho lần thanh toán của hóa đơn số 1 · Khách hủy phần việc đã chốt của kỳ này · đã duyệt · xét lúc 05/01/2026 09:00 UTC bởi 05c4e1bc Mã tham chiếu
+E     - textbox "Mã tham chiếu":
+E       - /placeholder: "Ví dụ: refund-001 của sandbox"
+E     - button "Ghi đã hoàn tiền"
+1 failed in 11.50s

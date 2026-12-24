@@ -1,0 +1,1 @@
+Fix AD-58 client visibility for withdrawn-before-sent drafts (API + quotes migration v2 RLS + tests) and add part-one module documentation docs/COMMERCIAL-QUOTES.md: drafts withdrawn with sent_at IS NULL stay hidden from client contacts (404 / 0 RLS rows) while sent-then-withdrawn quotes remain visible and refuse orders (409)

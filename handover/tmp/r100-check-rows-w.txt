@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r100_check_rows.py", line 29, in <module>
+    before, after = pair(field)
+                    ^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r100_check_rows.py", line 23, in pair
+    assert len(a) == 1 and len(b) == 1, (prefix, len(a), len(b))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('| 10. Acceptance criteria |', 1, 2)

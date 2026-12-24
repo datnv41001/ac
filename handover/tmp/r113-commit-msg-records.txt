@@ -1,0 +1,6 @@
+AD-60 run 113 records: measurement of the closing arms on tree ec7f755: full PostgreSQL suite 1229 passed, 3 failed (0 new), 6 skipped; 37 browser journey files on the lab branch 49 passed, 4 skipped, 3 failed
+
+Ledger 24 rows, archive +2, lessons +1. The rows «Bộ đầy đủ có PostgreSQL», «Sàn test», «Kiểm thử», «Lab», the item row (still IN_PROGRESS), «Hạng mục đang làm», «Việc kế», «Kế tiếp», «Lượt trước», the checkpoint, the counters (113 locked, 111 with progress, 2 failed, 27 without the lock, 6 since review 13, 14 since ra 32 no. 3), the schedule row and its totals, the sheet fields 10, 11, 14 and 15 are updated; section 11 gains a risk row for the billing
+journey (a stale plan change was accepted once in the preliminary run without the lab env, four parallel shards: 44 passed, 10 skipped, 2 failed) and the row of AD-38 holds the new count (45 files, 8 of them need a running server).
+No code, no document and no test changed; the model was not called; the default suite was not rerun (the code tree equals the tree of the floor).
+Next run: close AD-60 at L3 in lab on these two measurements (no rerun when the code tree is unchanged; the module document and the MKT-14 line change in that run).

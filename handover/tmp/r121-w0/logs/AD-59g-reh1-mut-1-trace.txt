@@ -1,0 +1,6 @@
+RED
+swapped: module app.billing_balance.preview_change, Dependant .call, Dependant .call
+Nowhere in sight
+assert 'not found' in 'nowhere in sight'
+ +  where 'nowhere in sight' = <built-in method lower of str object at 0x0000021954B8A970>()
+ +    where <built-in method lower of str object at 0x0000021954B8A970> = 'Nowhere in sight'.lower

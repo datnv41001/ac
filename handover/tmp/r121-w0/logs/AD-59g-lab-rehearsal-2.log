@@ -1,0 +1,4 @@
+tree e10d011+tests uncommitted=1 | PRE-LOCK rehearsal 2 on the clone, the two lab-only tests of part two (env sourced, AMC_TEST_PG=1), started 07:40:30 on 2026-12-16
+..                                                                       [100%]
+2 passed, 16 deselected in 2.39s
+pytest exit=0

@@ -1,0 +1,13 @@
+tree 253e07b + the probe file (untracked) | the journey's steps instrumented: audit immediately and after 1.5 s, 3 sequential runs, lab env sourced, AMC_TEST_PG=1, started 07:34:34 on 2026-12-18
+--- run 1 start 07:34:34
+.                                                                        [100%]
+1 passed in 27.44s
+pytest exit=0
+--- run 2 start 07:35:05
+.                                                                        [100%]
+1 passed in 27.03s
+pytest exit=0
+--- run 3 start 07:35:36
+.                                                                        [100%]
+1 passed in 26.96s
+pytest exit=0

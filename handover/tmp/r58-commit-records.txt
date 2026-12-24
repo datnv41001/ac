@@ -1,0 +1,8 @@
+Record run 58: the seventh eight-run review (runs 50 to 57) at the head of the run
+
+The review is written above the earlier reviews in archive part A, with one decision row in
+part B and one lesson. It ends AD-05 within at most three more runs, including the M3 closing
+report, asks for one description per run instead of the same sentence in five places, and for one
+shared in-memory probe tool. The counter «since review 8» is reset by the review. The facts come
+from review8-7-facts.json (built by script from the journal, the lock times, Git and the logs).
+The ledger was read in full by a read-only subagent; I verified by delta and read the rows I edited.

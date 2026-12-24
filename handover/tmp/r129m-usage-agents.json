@@ -1,0 +1,55 @@
+{
+ "reader": {
+  "rollout": null,
+  "meta": "C:\\Users\\PC\\.zcode\\cli\\agents\\sess_75dbaddb-edee-4e0e-99f3-390fddebf949\\agent_16ae9d86-54ab-46f8-a4d6-913ddd552596\\metadata.json",
+  "per_request": {
+   "requests": 63,
+   "input": 8898899,
+   "output": 81889,
+   "cache_read": 8639296,
+   "tokens": 8980788
+  },
+  "tool_uses": 94,
+  "meta_total_tokens": 8980788
+ },
+ "facts": {
+  "rollout": null,
+  "meta": "C:\\Users\\PC\\.zcode\\cli\\agents\\sess_75dbaddb-edee-4e0e-99f3-390fddebf949\\agent_be1a73cb-1180-4034-8163-a29a697aab38\\metadata.json",
+  "per_request": {
+   "requests": 1,
+   "input": 248655,
+   "output": 24148,
+   "cache_read": 244672,
+   "tokens": 272803
+  },
+  "tool_uses": 87,
+  "meta_total_tokens": 7742074
+ },
+ "docs": {
+  "rollout": "C:\\Users\\PC\\.zcode\\cli\\rollout\\model-io-sess_subagent_agent_6a80cc2f-0f1f-45f2-83da-6fb1361fcd23.jsonl",
+  "meta": "C:\\Users\\PC\\.zcode\\cli\\agents\\sess_75dbaddb-edee-4e0e-99f3-390fddebf949\\agent_6a80cc2f-0f1f-45f2-83da-6fb1361fcd23\\metadata.json",
+  "per_request": {
+   "requests": 79,
+   "input": 11119414,
+   "output": 108966,
+   "cache_read": 10981952,
+   "tokens": 11228380
+  },
+  "rollout_sha256": "acf26a1b76f60dc02cf51f7b037fbd5e8ca866bf8d187448ac82580db8b0f1fa",
+  "tool_uses": 25,
+  "meta_total_tokens": 4634727
+ },
+ "records": {
+  "rollout": "C:\\Users\\PC\\.zcode\\cli\\rollout\\model-io-sess_subagent_agent_287e18e1-0524-4035-b877-f1062f18d4f1.jsonl",
+  "meta": "C:\\Users\\PC\\.zcode\\cli\\agents\\sess_75dbaddb-edee-4e0e-99f3-390fddebf949\\agent_287e18e1-0524-4035-b877-f1062f18d4f1\\metadata.json",
+  "per_request": {
+   "requests": 71,
+   "input": 16294012,
+   "output": 112507,
+   "cache_read": 15971776,
+   "tokens": 16406519
+  },
+  "rollout_sha256": "24584d7e56f0989b5f85eec6d921f8f14053258c07513fd87106ab18d044da2c",
+  "tool_uses": null
+ }
+}

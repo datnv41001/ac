@@ -1,0 +1,83 @@
+NOTE: /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r132-rec-clone exists from an earlier attempt; this attempt clones into /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r132-rec-clone-14
+=== REAL-MODE-SHAPE check of the five lock-phase scripts (REHEARSAL unset, R = the scratch clone, W = the real W without a lock: each must stop at «LOCK MISSING», its first check after the tree check, never «unbound variable»; nothing is written before it) ===
+REAL-MODE-SHAPE ok: r132_a.sh stopped at «LOCK MISSING (run-begin must have been taken by the main ses» (exit 1)
+REAL-MODE-SHAPE ok: r132_item.sh stopped at «LOCK MISSING» (exit 1)
+REAL-MODE-SHAPE ok: r132_lab.sh stopped at «LOCK MISSING» (exit 1)
+REAL-MODE-SHAPE ok: r132_mutate.sh stopped at «LOCK MISSING» (exit 1)
+REAL-MODE-SHAPE ok: r132_c.sh stopped at «LOCK MISSING» (exit 1)
+=== setup (noitem, attempt 9, clone /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r132-rec-clone-14) ===
+tools copied: 78 (run_close, run_docs_lib, every r132 tool, byte-identical)
+reader report: REAL copy of agent-132-read.txt (sha256[:16] 66db55d6fbd8809e)
+usage JSON: REAL copy of r132m-usage-agents.json (sha256[:16] 412a7fd5437ed5df)
+texts of the main session (both shapes in one file): REAL copy of r132-texts.json (sha256[:16] 5075dcc1887f2440)
+labels-131.txt copied from the real evidence (public)
+automation log: the REAL log of run 131 (same document, same check)
+fictitious run lock: item=AD-61 started 2026-12-18T20:33:32 (release of run 131 at 16:46:43: gap 226 minutes); token fictitious
+r132-rec-w ready under C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r132-rec-w (clone C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r132-rec-clone-14, shape no-item)
+=== part A (rehearsal: the REAL fingerprint check at the head) ===
+A start 20:35:32
+REHEARSAL: no lock taken (run-begin is the main session's step), no model measure, no automation check (the placeholder logs of the rehearsal workspace stand)
+RESULT: APPROVED
+A end 20:35:36
+tool in workspace identical: run_close.py
+tool in workspace identical: run_docs_lib.py
+tool in workspace identical: r132.py
+tool in workspace identical: r132_texts_fill.py
+tool in workspace identical: r132_messages.py
+tool in workspace identical: r132_matrix.py
+tool in workspace identical: r132_item_message.py
+=== part C dry (facts -> fill -> --dry, stops here for the preview reading) ===
+REHEARSAL: the model after-measure is NOT taken (its tool lists Docker containers; off limits in the records rehearsal); the placeholder of the setup stands
+facts of run 132 measured (no-item shape): closing facts at C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r132-rec-w\tmp\r132-closing-facts.json, selected texts at C:\Users\PC\Documents\Codex\2026-11-23\o\o
+r132_texts_fill: filled 21 placeholders from 28 closing facts and the clock; journal 911 chars, checkpoint_notes 167 chars, story_tail 850 chars -> r132-texts-filled.json
+dry run exit 0 (log /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r132-rec-w/logs/AD-61c-dry-1.out)
+r132: ledger lines 18, archive lines 1, lesson lines 0, problems 0
+dry run complete
+STOP HERE: the main session reads /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r132-rec-w/tmp/r132_preview.txt span by span, then re-runs with WRITE=1
+C end 20:35:39
+preview lines: 31
+=== part C WRITE=1 (matrix rows, write, dupecheck, docshape of four documents, guard, messages, records commit) ===
+guard counters from the closing: GUARD 132 130 2 45 1 1 62 26
+protected ledger sections identical to HEAD: 6
+sections changed: ['## 0. Trạng thái hiện tại', '## 7. Hạng mục', '## 8. Phiếu hạng mục đang làm', '## 11. Rủi ro và blocker', '## 12. Bảng điều khiển và chi phí']
+archive numstat: 0 removed, 1 added
+token and secret scan of the diff: clean
+counters [132, 130, 2, 45, 1, 1] | items 62 | DONE 26
+preview: ledger 18, archive 1, lessons 0, problems 0
+numstat of the records to commit (working tree against HEAD):
+  docs/AMC-AUTO-DEV-ARCHIVE.md: +1/-0
+  docs/AMC-AUTO-DEV-LEDGER.md: +18/-18
+records subject: 252 chars | body 2230 chars | head cef150e | message at r132-commit-msg-records.txt
+e8ea77e 2026-12-18 20:35:43 +0700 AD-61 run 132 records: phần hai chưa sẵn sàng, không commit hạng mục, dời sang lư�
+cef150e 2026-12-18 16:46:34 +0700 AD-61 run 131 records: review 8 lần thứ 16 và lần rà 32 lần thứ tư ở đầu lượ
+45abeb3 2026-12-18 16:29:38 +0700 AD-61 part one tests: the author clause of the two pointer triggers and the clock overwrite of th
+REHEARSAL END (no backup, no release)
+C end 20:35:43
+=== commits of the rehearsal clone after cef150e ===
+e8ea77e AD-61 run 132 records: phần hai chưa sẵn sàng, không commit hạng mục, dời sang lượt 133, không review ở đầu lượt (l�
+=== release simulated (backup/HEAD updated, fictitious lock removed, fictitious release log) ===
+=== post-release chain on the simulated release ===
+=== spot check (noitem-9, repo C:/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r132-rec-clone-14, workspace C:/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r132-rec-w)
+ok lines: 60
+RESULT: spot check 60 ok, 0 red
+=== seeds
+seed 1: exit 0 | RED seed 1: 2 of 60 checks went red
+seed 2: exit 0 | RED seed 2: 2 of 60 checks went red
+seed 3: exit 0 | RED seed 3: 1 of 60 checks went red
+seed 4: exit 0 | RED seed 4: 1 of 60 checks went red
+seed 5: exit 1 | AssertionError: the seed-5 fault is not plantable on this ledger
+seed 6: exit 1 | AssertionError: the seed-6 fault is not plantable on this ledger
+seed 7: exit 1 | AssertionError: the seed-7 fault is not plantable on this ledger
+seed 8: exit 0 | RED seed 8: 1 of 60 checks went red
+seed 9: exit 0 | RED seed 9: 1 of 60 checks went red
+seed 10: exit 0 | RED seed 10: 1 of 60 checks went red
+seed 11: exit 0 | RED seed 11: 1 of 60 checks went red
+seed 12: exit 1 | AssertionError: the seed-12 fault is not plantable on this ledger
+seed 13: exit 0 | RED seed 13: 2 of 60 checks went red
+=== evidence snapshot before the evidence tool: 4 files
+=== evidence tool (noitem-9)
+evidence of run 132: 19 files incl. summary-lines-132.txt and labels-132.txt; tools hashed: 76; evidence files hashed: 23; dry logs: 1; secret scan of this tool: 55 files read, 0 hits in files of this run, 0 old finding(s) listed for the owner
+skipped: ['skip sqlite-132.log (AD-61c-sqlite-1.log absent)', 'skip ruff-132.log (AD-61c-ruff.log absent)', 'skip lab-132.log (AD-61c-lab-1.log absent)', 'skip mutation-132.log (AD-61c-mut-lab-1.log absent)', 'skip default-132.log (AD-61c-default-1.log absent)', 'skip backup-132.log (AD-61c-backup.log absent)', 'skip commit-message-item-132.txt (r132-commit-msg-item.txt absent)', 'skip release-tit
+second evidence run refused as designed (exit 1)
+SPOT REHEARSAL noitem-9 DONE
+rehearsal (noitem, attempt 9) end 20:35:55

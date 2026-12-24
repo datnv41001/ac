@@ -1,0 +1,10 @@
+=== setup (finished, commit) ===
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r121_rehearse_setup.py", line 206, in <module>
+    os.utime(WS / "tmp" / "r121-w0" / "logs" / f"{LB}-mut-sqlite-1.log", (base + sec(LOCK_AT) - 600, base + sec(LOCK_AT) - 600))
+FileNotFoundError: [WinError 2] The system cannot find the file specified: 'C:\\Users\\PC\\Documents\\Codex\\2026-11-23\\o\\outputs\\AMC-STRATEGY-PROVENANCE-01\\tmp\\r121-w\\tmp\\r121-w0\\logs\\AD-59g-mut-sqlite-1.log'
+SETUP FAILED
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r121_rehearse_setup.py", line 206, in <module>
+    os.utime(WS / "tmp" / "r121-w0" / "logs" / f"{LB}-mut-sqlite-1.log", (base + sec(LOCK_AT) - 600, base + sec(LOCK_AT) - 600))
+FileNotFoundError: [WinError 2] The system cannot find the file specified: 'C:\\Users\\PC\\Documents\\Codex\\2026-11-23\\o\\outputs\\AMC-STRATEGY-PROVENANCE-01\\tmp\\r121-w\\tmp\\r121-w0\\logs\\AD-59g-mut-sqlite-1.log'

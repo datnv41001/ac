@@ -1,0 +1,366 @@
+{
+ "runs": [
+  {
+   "run": 50,
+   "date": "2026-12-12",
+   "start": "19:20",
+   "end": "19:40",
+   "item": "AD-05",
+   "label_minutes": 20,
+   "suite_seconds": null,
+   "lab_seconds": null
+  },
+  {
+   "run": 51,
+   "date": "2026-12-12",
+   "start": "19:49",
+   "end": "20:06",
+   "item": "AD-05",
+   "label_minutes": 17,
+   "suite_seconds": 470.23,
+   "lab_seconds": 22.28
+  },
+  {
+   "run": 52,
+   "date": "2026-12-12",
+   "start": "20:13",
+   "end": "20:37",
+   "item": "AD-05",
+   "label_minutes": 24,
+   "suite_seconds": 471.51,
+   "lab_seconds": 12.82
+  },
+  {
+   "run": 53,
+   "date": "2026-12-12",
+   "start": "20:40",
+   "end": "20:59",
+   "item": "AD-05",
+   "label_minutes": 19,
+   "suite_seconds": 475.79,
+   "lab_seconds": 24.91
+  },
+  {
+   "run": 54,
+   "date": "2026-12-12",
+   "start": "21:01",
+   "end": "21:25",
+   "item": "AD-05",
+   "label_minutes": 24,
+   "suite_seconds": null,
+   "lab_seconds": 70.21
+  },
+  {
+   "run": 55,
+   "date": "2026-12-12",
+   "start": "21:31",
+   "end": "21:54",
+   "item": "AD-05",
+   "label_minutes": 23,
+   "suite_seconds": 476.05,
+   "lab_seconds": 96.47
+  },
+  {
+   "run": 56,
+   "date": "2026-12-12",
+   "start": "22:00",
+   "end": "22:18",
+   "item": "AD-05",
+   "label_minutes": 18,
+   "suite_seconds": 472.39,
+   "lab_seconds": 132.89
+  },
+  {
+   "run": 57,
+   "date": "2026-12-12",
+   "start": "22:21",
+   "end": "22:53",
+   "item": "AD-05",
+   "label_minutes": 32,
+   "suite_seconds": 484.78,
+   "lab_seconds": 304.53
+  }
+ ],
+ "suite_runs": 6,
+ "suite_seconds": [
+  470.23,
+  471.51,
+  475.79,
+  476.05,
+  472.39,
+  484.78
+ ],
+ "suite_total": 2851,
+ "suite_min": 470,
+ "suite_max": 485,
+ "real_minutes": [
+  21.4,
+  17.9,
+  25.4,
+  19.0,
+  25.0,
+  23.4,
+  18.2,
+  33.2
+ ],
+ "real_total": 183.5,
+ "real_mean": 22.9,
+ "real_longest": 33.2,
+ "real_over30": 1,
+ "suite_share_of_real": 0.259,
+ "model_zero_runs": 8,
+ "busy_in_cycle": 0,
+ "commits": 14,
+ "kinds": {
+  "documents only": 8,
+  "tests and documents": 6
+ },
+ "by": {
+  "docs": [
+   126,
+   21
+  ],
+  "tests": [
+   378,
+   16
+  ]
+ },
+ "new_tests": [
+  "test_client_reviewer_cannot_approve_the_unit_correction",
+  "test_client_reviewer_cannot_decide_on_the_other_approval_paths",
+  "test_user_of_another_tenant_cannot_write_this_tenants_knowledge_with_a_valid_body",
+  "test_secret_of_a_logged_in_route_is_not_echoed_by_an_invalid_body",
+  "test_router_included_outside_main_answers_through_the_app_validation_handler",
+  "test_static_mount_answers_a_missing_file_without_a_traceback",
+  "test_insert_policy_accepts_the_block_of_the_commission_of_a_run_of_this_document",
+  "test_storyboard_edition_names_only_its_own_distribution",
+  "test_landing_form_names_only_a_visit_of_this_visitor",
+  "test_client_reviewer_cannot_approve_studio_work"
+ ],
+ "test_total": 10,
+ "lessons_now": 92,
+ "lessons_then": 85,
+ "ad05_rows": 37,
+ "ad05_streak": 37,
+ "journal_rows": 49,
+ "growth": {
+  "ledger": [
+   181637,
+   214297
+  ],
+  "6": [
+   14449,
+   23245
+  ],
+  "10": [
+   7415,
+   10162
+  ],
+  "11": [
+   17983,
+   23296
+  ],
+  "14": [
+   11701,
+   13457
+  ],
+  "15": [
+   7411,
+   9786
+  ]
+ },
+ "matrix_chars": [
+  63466,
+  85987
+ ],
+ "matrix_rows": {
+  "50": 0,
+  "51": 3,
+  "52": 1,
+  "53": 2,
+  "54": 4,
+  "55": 2,
+  "56": 1,
+  "57": 2
+ },
+ "tmp_scripts": 46,
+ "counters": {
+  "labels": [
+   "Lượt đã lấy khóa, tính dồn",
+   "Trong đó có tiến triển",
+   "Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng",
+   "Lượt BUSY hoặc BLOCKED: không có khóa",
+   "Lượt có tiến triển từ review 8 gần nhất",
+   "Lượt có tiến triển từ lần rà 32 gần nhất"
+  ],
+  "then": [
+   49,
+   49,
+   0,
+   12,
+   7,
+   16
+  ],
+  "now": [
+   57,
+   57,
+   0,
+   12,
+   7,
+   24
+  ]
+ },
+ "suite_numbers": {
+  "then": {
+   "collected": 1070,
+   "passed": 683,
+   "skipped": 387,
+   "failed": 0
+  },
+  "now": {
+   "collected": 1091,
+   "passed": 692,
+   "skipped": 399,
+   "failed": 0
+  }
+ },
+ "mutation_outcomes": {
+  "red": 13,
+  "green": 10,
+  "error": 1
+ },
+ "mutation_logs": 24,
+ "mutation_seconds": 222,
+ "mutation_by_run": {
+  "51": {
+   "red": 1
+  },
+  "52": {
+   "red": 2,
+   "green": 4
+  },
+  "53": {
+   "red": 2,
+   "green": 1
+  },
+  "55": {
+   "red": 4
+  },
+  "56": {
+   "red": 1
+  },
+  "57": {
+   "green": 5,
+   "red": 3,
+   "error": 1
+  }
+ },
+ "by_class": {
+  "final red": 7,
+  "control": 4,
+  "repeat": 1,
+  "final green": 4,
+  "own failure": 5,
+  "intermediate green": 2,
+  "error": 1
+ },
+ "checks": 10,
+ "checks_red": 7,
+ "checks_green": 3,
+ "not_evidence": 7,
+ "dry_total": 49,
+ "dry_not_clean": 23,
+ "reruns": 24,
+ "closing": [
+  {
+   "run": 50,
+   "dry": 10,
+   "matrix_dry": 0,
+   "not_clean": 6,
+   "reruns": 0
+  },
+  {
+   "run": 51,
+   "dry": 9,
+   "matrix_dry": 2,
+   "not_clean": 6,
+   "reruns": 0
+  },
+  {
+   "run": 52,
+   "dry": 3,
+   "matrix_dry": 1,
+   "not_clean": 1,
+   "reruns": 4
+  },
+  {
+   "run": 53,
+   "dry": 5,
+   "matrix_dry": 1,
+   "not_clean": 3,
+   "reruns": 5
+  },
+  {
+   "run": 54,
+   "dry": 2,
+   "matrix_dry": 5,
+   "not_clean": 4,
+   "reruns": 0
+  },
+  {
+   "run": 55,
+   "dry": 3,
+   "matrix_dry": 1,
+   "not_clean": 1,
+   "reruns": 3
+  },
+  {
+   "run": 56,
+   "dry": 3,
+   "matrix_dry": 2,
+   "not_clean": 2,
+   "reruns": 3
+  },
+  {
+   "run": 57,
+   "dry": 2,
+   "matrix_dry": 0,
+   "not_clean": 0,
+   "reruns": 9
+  }
+ ]
+}
+--- mutations
+{'run': 51, 'log': 'AD-05af-mutation-validation-tuple.log', 'outcome': 'red', 'seconds': 7.82, 'class': 'final red'}
+{'run': 52, 'log': 'AD-05ag-mutation-digest-2-mutated.log', 'outcome': 'red', 'seconds': 5.23, 'class': 'final red'}
+{'run': 52, 'log': 'AD-05ag-mutation-digest-2-restored.log', 'outcome': 'green', 'seconds': 4.67, 'class': 'control'}
+{'run': 52, 'log': 'AD-05ag-mutation-digest-2.log', 'outcome': 'green', 'seconds': 4.67, 'class': 'control'}
+{'run': 52, 'log': 'AD-05ag-mutation-digest-mutated.log', 'outcome': 'red', 'seconds': 4.81, 'class': 'final red'}
+{'run': 52, 'log': 'AD-05ag-mutation-digest-restored.log', 'outcome': 'green', 'seconds': 4.84, 'class': 'control'}
+{'run': 52, 'log': 'AD-05ag-mutation-digest.log', 'outcome': 'green', 'seconds': 4.84, 'class': 'control'}
+{'run': 53, 'log': 'AD-05ah-mutation-action-role-2.log', 'outcome': 'red', 'seconds': 3.82, 'class': 'final red'}
+{'run': 53, 'log': 'AD-05ah-mutation-action-role.log', 'outcome': 'red', 'seconds': 3.78, 'class': 'repeat'}
+{'run': 53, 'log': 'AD-05ah-mutation-tenant-gate.log', 'outcome': 'green', 'seconds': 2.35, 'class': 'final green'}
+{'run': 55, 'log': 'AD-05aj-mutation-storyboard-check.log', 'outcome': 'red', 'seconds': 5.82, 'class': 'final red'}
+{'run': 55, 'log': 'AD-05aj-mutation-storyboard-memory-2.log', 'outcome': 'red', 'seconds': 34.11, 'class': 'own failure'}
+{'run': 55, 'log': 'AD-05aj-mutation-storyboard-memory-3.log', 'outcome': 'red', 'seconds': 32.12, 'class': 'final red'}
+{'run': 55, 'log': 'AD-05aj-mutation-storyboard-memory.log', 'outcome': 'red', 'seconds': 39.84, 'class': 'own failure'}
+{'run': 56, 'log': 'AD-05ak-probe.log', 'outcome': 'red', 'seconds': 42.22, 'class': 'final red'}
+{'run': 57, 'log': 'AD-05al-mutation-clarification-role.log', 'outcome': 'green', 'seconds': 2.27, 'class': 'final green'}
+{'run': 57, 'log': 'AD-05al-probe-2.log', 'outcome': 'green', 'seconds': None, 'class': 'intermediate green'}
+{'run': 57, 'log': 'AD-05al-probe-3.log', 'outcome': 'red', 'seconds': 7.2, 'class': 'own failure'}
+{'run': 57, 'log': 'AD-05al-probe-4.log', 'outcome': 'green', 'seconds': None, 'class': 'intermediate green'}
+{'run': 57, 'log': 'AD-05al-probe-5.log', 'outcome': 'green', 'seconds': None, 'class': 'final green'}
+{'run': 57, 'log': 'AD-05al-probe-a-2.log', 'outcome': 'red', 'seconds': 2.55, 'class': 'own failure'}
+{'run': 57, 'log': 'AD-05al-probe-a-3.log', 'outcome': 'green', 'seconds': None, 'class': 'final green'}
+{'run': 57, 'log': 'AD-05al-probe-a.log', 'outcome': 'error', 'seconds': 1.82, 'class': 'error'}
+{'run': 57, 'log': 'AD-05al-probe.log', 'outcome': 'red', 'seconds': 7.47, 'class': 'own failure'}
+--- clock
+{'run': 50, 'prefix': 'AD-05ae', 'began': '19:20:03', 'released': '19:41:27', 'minutes': 21.4}
+{'run': 51, 'prefix': 'AD-05af', 'began': '19:49:43', 'released': '20:07:37', 'minutes': 17.9}
+{'run': 52, 'prefix': 'AD-05ag', 'began': '20:13:24', 'released': '20:38:49', 'minutes': 25.4}
+{'run': 53, 'prefix': 'AD-05ah', 'began': '20:40:35', 'released': '20:59:36', 'minutes': 19.0}
+{'run': 54, 'prefix': 'AD-05ai', 'began': '21:01:54', 'released': '21:26:54', 'minutes': 25.0}
+{'run': 55, 'prefix': 'AD-05aj', 'began': '21:31:40', 'released': '21:55:07', 'minutes': 23.4}
+{'run': 56, 'prefix': 'AD-05ak', 'began': '22:00:16', 'released': '22:18:30', 'minutes': 18.2}
+{'run': 57, 'prefix': 'AD-05al', 'began': '22:21:02', 'released': '22:54:15', 'minutes': 33.2}

@@ -1,0 +1,28 @@
+tree 88b5a33 uncommitted=3 | the three new tests on the PostgreSQL lab, started 12:27:56 on 2026-12-18
+FF.F..                                                                   [100%]
+================================== FAILURES ===================================
+__ test_the_pointer_moves_only_to_the_next_revision_the_actor_wrote[sqlite] ___
+tests\test_commercial.py:241: in test_the_pointer_moves_only_to_the_next_revision_the_actor_wrote
+    assert (second["current_revision"], second["author_id"], second["revisions"][-1]["author_id"]) == (2, editor["id"], editor["id"])
+E   AssertionError: assert (2, '8e27ee10...8ab07e4c022c') == (2, '386fa382...8ab07e4c022c')
+E     
+E     At index 1 diff: '8e27ee10-2766-45d6-b231-fd54ec340148' != '386fa382-401d-4569-8532-8ab07e4c022c'
+E     Use -v to get more diff
+_ test_the_pointer_moves_only_to_the_next_revision_the_actor_wrote[postgres] __
+tests\test_commercial.py:241: in test_the_pointer_moves_only_to_the_next_revision_the_actor_wrote
+    assert (second["current_revision"], second["author_id"], second["revisions"][-1]["author_id"]) == (2, editor["id"], editor["id"])
+E   AssertionError: assert (2, '7aea9bda...6815060d8b59') == (2, 'b4005928...6815060d8b59')
+E     
+E     At index 1 diff: '7aea9bda-735b-4132-bffc-b7b646d47db5' != 'b4005928-7a58-4878-9f8b-6815060d8b59'
+E     Use -v to get more diff
+_ test_the_item_pointer_moves_only_to_the_next_revision_the_actor_wrote[postgres] _
+tests\test_influence.py:223: in test_the_item_pointer_moves_only_to_the_next_revision_the_actor_wrote
+    assert raw_sqlstate(bind, owner, owner["tenant"], ITEM_POINTER, names | {"revision": 2}) is None
+E   AssertionError: assert '42501' is None
+E    +  where '42501' = raw_sqlstate(Engine(postgresql+psycopg://amc_runtime:***@127.0.0.1:51500/amc_test_auto), {'id': 'c6bd37a8-e1de-4159-bcba-48954e7c487c', 'tenant': '63b9fc08-fea8-4b5a-bb5f-a1ce5967f09d', 'email': 'Agency-08b917f6cae541888a31685692016048@example.com', 'password': '1ca829799f0f49e889402a0901798282', ...}, '63b9fc08-fea8-4b5a-bb5f-a1ce5967f09d', 'UPDATE influence_items SET current_revision = :revision WHERE id = :i', ({'t': '63b9fc08-fea8-4b5a-bb5f-a1ce5967f09d', 'i': '95a7ab1c-3058-40c0-a6e0-0f3d07f3c01a'} | {'revision': 2}))
+=========================== short test summary info ===========================
+FAILED tests/test_commercial.py::test_the_pointer_moves_only_to_the_next_revision_the_actor_wrote[sqlite]
+FAILED tests/test_commercial.py::test_the_pointer_moves_only_to_the_next_revision_the_actor_wrote[postgres]
+FAILED tests/test_influence.py::test_the_item_pointer_moves_only_to_the_next_revision_the_actor_wrote[postgres]
+3 failed, 3 passed in 18.08s
+exit=1

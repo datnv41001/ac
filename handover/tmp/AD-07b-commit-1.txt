@@ -1,0 +1,13 @@
+Add the statement-of-work page of AGY-03 and its Chromium journey (AD-07)
+
+- Workspace screen `commercial`: staff (editor and above) write a statement of work for a client and change its price or scope,
+  which adds a revision; a client contact reads the current revision with its digest and signs it by confirming what is on the
+  page. An action is offered only to the role the API accepts it from. When the server answers that the statement of work
+  changed, the page reads the list again before anything else is offered, so nobody signs a revision they no longer see.
+- tests/browser_commercial.py walks the page by keyboard at 1440, 820 and 390 px, light and dark: a staff member writes, the
+  owner revises, the contact's sign-off of the stale revision is refused and the page shows the current one, the contact signs
+  it, and the contact of another client reads only that client's statement of work. Contrast, reduced motion and the absence of
+  sideways scrolling are measured on the card at four stages.
+- Status documents: the page exists in the sandbox; the item stays open until the six stage criteria are reviewed; nothing is
+  accepted and nothing ran on CI.
+- Static files only: the runtime fingerprint does not move.

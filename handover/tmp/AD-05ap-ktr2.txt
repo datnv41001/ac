@@ -1,0 +1,6 @@
+'lược đồ \\d+ \\(lượt (\\d\\d:\\d\\d), cây mã `([0-9a-f]{7})`\\): (\\d+) đạt, (\\d+) lỗi thuộc AD-44'
+match: None
+NFC of pattern == pattern: True
+row NFC == row: True
+pattern non-Latin non-ASCII: []
+row non-Latin non-ASCII: [('0xab', 'LEFT-POINTING DOUBLE ANGLE QUOTATION MARK'), ('0xbb', 'RIGHT-POINTING DOUBLE ANGLE QUOTATION MARK')]

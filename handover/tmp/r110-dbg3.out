@@ -1,0 +1,6 @@
+field 10: old 7314 chars, new 7933 chars, common prefix 7313 (old minus its last 1: '|')
+  new from the common prefix: 'Tiến độ lượt 10:31 ngày 15/12/2026 (`4161326`): nút «Rút lại» của tran' ... 'ại, dòng MKT-14 ở hai tệp trạng thái và đóng L3. |'
+  old tail: 'trình, tài liệu module, dòng MKT-14 ở hai tệp trạng thái và đóng L3. |'
+field 15: old 7646 chars, new 8095 chars, common prefix 7645 (old minus its last 1: '|')
+  new from the common prefix: 'Bàn giao từ lượt 110: nút «Rút lại» của trang ở `4161326` (phiếu bổ su' ... ' có API liệt kê nhân viên của tenant cho editor. |'
+  old tail: '(mới có route); chưa có API liệt kê nhân viên của tenant cho editor. |'

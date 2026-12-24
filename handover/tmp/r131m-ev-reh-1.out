@@ -1,0 +1,110 @@
+temp W: r131m-ev-w-1 | logs copied: 22 | run-begin files copied: 0
+===== usage tool
+usage exit 0
+written agents-usage-131.txt 8354 chars
+TURN_STARTED_UTC=2026-12-18T05:07:50.472Z
+MAIN_TURNS=15
+MAIN_TOKENS=91084584
+MAIN_AS_OF_UTC=2026-12-18T10:09:11.645Z
+MAIN_REQUESTS=321
+MAIN_TOOL_CALLS=423
+MAIN_COMPACTIONS=3
+MAIN_SUBAGENTS_STARTED=4
+MAIN_TURN_1_STARTED_UTC=2026-12-18T05:07:50.472Z
+MAIN_TURN_1_LAST_UTC=2026-12-18T06:11:07.021Z
+MAIN_TURN_1_TOKENS=33242645
+MAIN_TURN_2_STARTED_UTC=2026-12-18T06:11:15.707Z
+MAIN_TURN_2_LAST_UTC=2026-12-18T06:16:27.751Z
+MAIN_TURN_2_TOKENS=6511537
+MAIN_TURN_3_STARTED_UTC=2026-12-18T06:16:33.644Z
+MAIN_TURN_3_LAST_UTC=2026-12-18T06:19:33.489Z
+MAIN_TURN_3_TOKENS=4174398
+MAIN_TURN_4_STARTED_UTC=2026-12-18T06:19:45.602Z
+MAIN_TURN_4_LAST_UTC=2026-12-18T06:21:07.324Z
+MAIN_TURN_4_TOKENS=2373350
+MAIN_TURN_5_STARTED_UTC=2026-12-18T06:21:18.079Z
+MAIN_TURN_5_LAST_UTC=2026-12-18T06:22:14.895Z
+MAIN_TURN_5_TOKENS=1621731
+MAIN_TURN_6_STARTED_UTC=2026-12-18T06:22:26.457Z
+MAIN_TURN_6_LAST_UTC=2026-12-18T06:22:59.674Z
+MAIN_TURN_6_TOKENS=825837
+MAIN_TURN_7_STARTED_UTC=2026-12-18T06:23:09.350Z
+MAIN_TURN_7_LAST_UTC=2026-12-18T06:24:17.597Z
+MAIN_TURN_7_TOKENS=1696012
+MAIN_TURN_8_STARTED_UTC=2026-12-18T06:24:26.654Z
+MAIN_TURN_8_LAST_UTC=2026-12-18T06:25:34.928Z
+MAIN_TURN_8_TOKENS=1747611
+MAIN_TURN_9_STARTED_UTC=2026-12-18T06:25:42.757Z
+MAIN_TURN_9_LAST_UTC=2026-12-18T06:26:12.578Z
+MAIN_TURN_9_TOKENS=891743
+MAIN_TURN_10_STARTED_UTC=2026-12-18T06:26:21.125Z
+MAIN_TURN_10_LAST_UTC=2026-12-18T06:37:08.225Z
+MAIN_TURN_10_TOKENS=753379
+MAIN_TURN_11_STARTED_UTC=2026-12-18T06:44:49.135Z
+MAIN_TURN_11_LAST_UTC=-
+MAIN_TURN_11_TOKENS=0
+MAIN_TURN_12_STARTED_UTC=2026-12-18T07:02:36.028Z
+MAIN_TURN_12_LAST_UTC=-
+MAIN_TURN_12_TOKENS=0
+MAIN_TURN_13_STARTED_UTC=2026-12-18T07:32:41.502Z
+MAIN_TURN_13_LAST_UTC=-
+MAIN_TURN_13_TOKENS=0
+MAIN_TURN_14_STARTED_UTC=2026-12-18T08:02:42.191Z
+MAIN_TURN_14_LAST_UTC=-
+MAIN_TURN_14_TOKENS=0
+MAIN_TURN_15_STARTED_UTC=2026-12-18T08:32:50.027Z
+MAIN_TURN_15_LAST_UTC=2026-12-18T10:09:11.645Z
+MAIN_TURN_15_TOKENS=37246341
+READER_TOKENS=1663043
+READER_TOOL_USES=46
+READER_MS=776764
+READER_FIRST_UTC=2026-12-18T05:09:53.488Z
+READER_LAST_UTC=2026-12-18T05:22:52.058Z
+READER_STATUS=completed
+TESTS_TOKENS=7924108
+TESTS_TOOL_USES=81
+TESTS_MS=1789695
+TESTS_FIRST_UTC=2026-12-18T05:13:12.100Z
+TESTS_LAST_UTC=2026-12-18T05:43:01.832Z
+PARTIAL_TESTS_TOKENS=3842073
+PARTIAL_TESTS_REQUESTS=32
+PARTIAL_TESTS_INPUT=3801509
+PARTIAL_TESTS_OUTPUT=40564
+PARTIAL_TESTS_CACHE_READ=3745728
+TESTS_STATUS=completed
+REVIEW_TOKENS=33428546
+REVIEW_TOOL_USES=193
+REVIEW_MS=3685931
+REVIEW_FIRST_UTC=2026-12===== evidence tool
+evidence exit 0
+evidence of run 131: 33 files incl. summary-lines-131.txt and labels-131.txt; tools hashed: 0; evidence files hashed: 67; dry logs: 1; token scan: 67 files read, 0 hits outside the known lock copies
+skipped: []
+===== labels-131.txt
+RUN=131
+LABEL=AD-61b
+ITEM=AD-61
+HEAD=cef150e
+PARENT=88b5a33
+LOCK_STARTED=2026-12-18T16:27:45
+WRITTEN=16:46
+SHAPE=item
+FILES=33 record copies
+ITEM_COMMIT=45abeb3
+FLOOR=1325/801/524/43
+MUTATIONS=6/6
+CONTROLS=3/3
+RECORDS_COMMIT=cef150e
+RELEASE=16:46:43
+HOLD_SECONDS=1138
+===== summary-lines-131.txt
+Lượt 131 (AD-61b), hạng mục AD-61: review quản trị lần thứ 16 và lần rà 32 lần thứ tư ở đầu lượt (hai bộ đếm đặt lại, lần thứ 17 mở ở lượt 139 và lần rà 32 kế ở lượt 163), phần một của AD-61 có phép thử (3 tệp phép thử, không mã sản phẩm; không fingerprint mới — phép thử nằm ngoài phạm vi, KHÔNG migrate), 3 dòng ma trận kèm lượt và commit. Mọi số lấy từ tệp số đo của lượt (closing-facts-131.json), Git hoặc log; không gõ tay.
+Hai lần review ở đầu lượt: khối review 16 ở lưu trữ phần A trên khối review 15, khối rà 32 thứ tư ở mục 9 ngay sau khối thứ ba; số của review ở `$W/evidence/AD-61/review16-facts.json` (script `$W/tmp/r131_review_facts.py` dưới khóa, đối chiếu lại bởi `$W/tmp/r131_verify.py` trong review16-verify.log), số của rà 32 ở ra32-4-facts.json.
+Commit hạng mục: 45abeb3 2026-12-18 16:29:38 +0700 (3 tệp phép thử; cha là ghi sổ của lượt 130 ở 88b5a33). Commit ghi sổ: cef150e 2026-12-18 16:46:34 +0700.
+Test: SQLite 15 đạt 16 bỏ qua (26.95 s), PostgreSQL lab 31 đạt (76,16 s); ruff đạt. Đột biến: 6 trên 6 bị bắt trên lab bằng `q131_mutate.py` đổi trong bộ nhớ trên các bản sao `amc_test_r131_*` (lab không bị đột biến), 3 trên 3 phép đối chứng xanh; đột biến 1-2 bỏ mệnh đề tác giả, 3-4 bỏ một lần ghi đè giờ mỗi đột biến, 5-6 tắt cả điều kiện của bước con trỏ. Bộ mặc định (SQLite, AMC_TEST_PG bỏ đặt) trên cây sạch `45abeb3` (sàn MỚI): 1325 thu thập, 801 đạt, 524 bỏ qua, 0 lỗi, 43 subtest đạt (672,46 s); so với sàn trước (798/521/43 trên `b850d68`): thêm 3 đạt và 3 bỏ qua, đều do các phép thử mới của phần một — lý do ở trường 11 của phiếu AD-61 và ở dòng «Sàn test».
+Bản đọc trọn sổ của lượt 131: 426 dòng (báo cáo agent-131-read.txt; 1663043 token, không còn số lần gọi mô hình (ứng dụng chỉ giữ các tệp theo yêu cầu mới nhất), 46 lần dùng công cụ); hai nhãn giờ của lần đo hai nhánh của lượt 128 kiểm bằng lệnh và cả hai đúng; câu 1755 phút của «Lịch» nói rõ ngoặc đơn nêu bản thân lần dừng; câu «bộ PostgreSQL đầy đủ chưa chạy lại trên lab dựng lại» của checkpoint sửa theo lần chạy lại ở lượt 128.
+Agents của lượt (agents-usage-131.txt, số đo từ bản ghi của ứng dụng bởi tmp/r131m_usage_evidence.py): reader 1663043 token, không còn số lần gọi mô hình (ứng dụng chỉ giữ các tệp theo yêu cầu mới nhất), 46 lần dùng công cụ; tests 7924108 token, không còn số lần gọi mô hình (ứng dụng chỉ giữ các tệp theo yêu cầu mới nhất); review 33428546 token, không còn số lần gọi mô hình (ứng dụng chỉ giữ các tệp theo yêu cầu mới nhất); records 63750643 token, không còn số lần gọi mô hình (ứng dụng chỉ giữ các tệp theo yêu cầu mới nhất). Tác tử công cụ bản ghi DỪNG giữa chừng: trạng thái «failed» lúc 13:36:56 18/12/2026 giờ máy vì «[1308][Usage limit reached for 5 hour» (hết hạn mức dùng của nhà cung cấp mô hình), không có báo cáo cuối; phiên chính đọc trọn công cụ nó để lại, vá và tập dượt lại trên bản sao rồi tự chạy phần ghi sổ và kiểm chéo.
+Nhả khóa: nhả khóa lúc 16:46:43 (giữ 1138 giây)
+Nhãn: RUN=131 | LABEL=AD-61b | ITEM=AD-61 | HEAD=cef150e | PARENT=88b5a33 | LOCK_STARTED=2026-12-18T16:27:45 | WRITTEN=16:46 | SHAPE=item | FILES=33 record copies | ITEM_COMMIT=45abeb3 | FLOOR=1325/801/524/43 | MUTATIONS=6/6 | CONTROLS=3/3 | RECORDS_COMMIT=cef150e | RELEASE=16:46:43 | HOLD_SECONDS=1138
+Bằng chứng chép vào evidence/AD-61 với số lượt 131: 31 tệp kể cả tệp này (tệp chứa token không chép; quét token đọc 67 tệp của toàn W, mọi tệp tên chứa run-begin bị bỏ qua và không đọc); kiểm chéo 131: chạy bằng r131_spotcheck.py (kết quả ở spotcheck-131.txt).
+===== hashes: 67 lines | tools hashed: 0
+REHEARSAL 1 DONE

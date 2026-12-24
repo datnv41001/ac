@@ -1,0 +1,1 @@
+seed 2: 2 of 40 checks RED: journal: the row of run 127 on top (6 cells), then the row of run 126, then run 125

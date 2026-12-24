@@ -1,0 +1,9 @@
+Record run 66: the eighth eight-run review and the opening of AD-07 (AGY-03 Commercial in the sandbox)
+
+- Ledger: the eighth eight-run review is written at the head of the run and the review counter is reset (the next one opens at
+  run 74; the next 32-run review at run 97). AD-07 stays IN_PROGRESS: data, API and tests of the commercial module exist and
+  the create route is pinned in the inventory of body identifier fields. Both default runs of the run are recorded (the first
+  red on the pinned inventory, the second green), with the fingerprint, lab and checkpoint rows brought up to date.
+- Archive: the ten-question review in part A, the journal row, four decisions in part B, one measurement row in part D.
+- Lessons 102 to 104: FOR UPDATE needs the UPDATE policy on PostgreSQL; record the runtime fingerprint before the lab
+  migrate; pin a new route with a body identifier in the commit that opens the module.

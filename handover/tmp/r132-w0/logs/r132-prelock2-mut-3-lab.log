@@ -1,0 +1,16 @@
+tree cef150e uncommitted=1 | mutation 3 (the listing route without its filter on the tenant), for the record (lab arm) against amc_test_r132_ctl, started 19:12:44 on 2026-12-18
+F.                                                                       [100%]
+================================== FAILURES ===================================
+_ test_the_audit_listing_of_a_tenant_holds_the_events_of_that_tenant_only[sqlite] _
+tests\test_audit_tenant_isolation.py:82: in test_the_audit_listing_of_a_tenant_holds_the_events_of_that_tenant_only
+    assert {row["tenant_id"] for row in own} == {mine["tenant"]}, own
+E   AssertionError: [{'id': '86cf48ea-6b93-432b-8b1e-e855ba801f07', 'tenant_id': 'b78a64d4-03c1-48f1-8a77-516f711dbedd', 'user_id': '8b3c4...a77-516f711dbedd', 'user_id': '8b3c4cf1-f92b-4da2-8496-9a2659f226d6', 'event': 'portal.invitation_accepted', ...}, ...]
+E   assert {'666479c1-20...355ab57122b6'} == {'666479c1-20...bb953cd5eec0'}
+E     
+E     Extra items in the left set:
+E     '6961637f-f2d8-4c1d-b7c7-14acfdcc3cd8'
+E     'f568399c-c781-4878-b848-355ab57122b6'
+E     'b78a64d4-03c1-48f1-8a77-516f711dbedd'
+E     Use -v to get more diff
+1 failed, 1 passed in 4.75s
+exit=1

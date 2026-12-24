@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r72_guard.py", line 48, in <module>
+    assert before[name] == after[name], f"protected section changed: {name}"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: protected section changed: ## 1. Ủy quyền, phạm vi và cách điều hành

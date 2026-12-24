@@ -1,0 +1,10 @@
+tree 40b689d uncommitted=0 | mutation 1 (audit_read accepts every row: the owner of another tenant counts the audit events of this tenant) (lab arm) against amc_test_r132_mut, started 20:45:54 on 2026-12-18
+.F                                                                       [100%]
+================================== FAILURES ===================================
+_ test_at_the_database_the_owner_of_another_tenant_reads_no_audit_event_of_this_tenant[postgres] _
+tests\test_support_desk.py:470: in test_at_the_database_the_owner_of_another_tenant_reads_no_audit_event_of_this_tenant
+    assert counted(theirs, mine["tenant"]) == 0
+E   AssertionError: assert 8 == 0
+E    +  where 8 = <function test_at_the_database_the_owner_of_another_tenant_reads_no_audit_event_of_this_tenant.<locals>.counted at 0x0000021E1D729440>({'id': '0faffef8-b2cc-4ff2-9721-2fd8ddf57eb2', 'tenant': 'b61e32be-f123-4761-88b5-d88ea139d7b9', 'email': 'OtherTenant-02da087894c646b6899e6d53527c6b89@example.com', 'password': 'a50e57b3b8bf4f82b2a8f400d73ccd25', ...}, '9f9256f2-b13c-42f3-864a-4dcdfd49d21a')
+1 failed, 1 passed in 5.00s
+exit=1

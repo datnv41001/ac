@@ -1,0 +1,60 @@
+   1 len     38 | # AMC · Sổ điều hành (trạng thái nóng)
+   2 len      0 | 
+   3 len    539 | Đây là nguồn trạng thái điều phối duy nhất của lịch chạy; đọc trọn mỗi lượt. Nó không thay các tài liệu chuẩn 
+   4 len      0 | 
+   5 len    225 | **Trạng thái lịch: ĐANG CHẠY.** Khi cần dừng mà không có công cụ tạm dừng lịch, dòng này được đổi thành `YÊU C
+   6 len      0 | 
+   7 len     25 | ## 0. Trạng thái hiện tại
+   8 len      0 | 
+   9 len     65 | Khôi phục nhanh từ bảng này; mỗi lượt có tiến triển cập nhật lại.
+  10 len      0 | 
+  11 len     17 | | Mục | Giá trị |
+  12 len      9 | |---|---|
+  13 len    115 | | HEAD của `main` | Đối chiếu bằng `git log -5 --oneline`; commit gần nhất ghi ở dòng mới nhất của lưu trữ phầ
+  14 len   6696 | | Milestone | M1 đã chốt ở L3 trong lab. M2 · năng lực AI đang làm: `AD-25` đóng ở L3 ở lượt 18:57 (năm lần ch
+  15 len   3057 | | Hạng mục đang làm | `AD-59` đang làm (IN_PROGRESS): phần một đủ (mã ở `b9b207c` từ lượt 00:30 ngày 16/12/202
+  16 len  11212 | | Việc kế | Theo thứ tự bảng mục 7: `AD-07` đóng ở mức L3 trong lab ở lượt 09:45 ngày 13/12/2026 (phiếu ở lưu 
+  17 len   4375 | | Lượt trước | Lượt định kỳ 2026-12-17, 23:08 đến 23:27: `AD-59` (IN_PROGRESS), không gọi mô hình. Phép thử và
+  18 len   1119 | | Lịch | Lời gọi vẫn trùng khít với bản sao (lần kiểm gần nhất 17/12/2026 lúc 23:08). Khoảng cách 1755 phút từ
+  19 len   5004 | | Chờ chủ dự án | Hai gói quyết định XD-01, XD-02 (mục 10); bốn đề xuất chờ duyệt ở lưu trữ phần G: G-7 (phiên
+  20 len     28 | | Blocker | Không (mục 11) |
+  21 len  21585 | | Sàn test | Mặc định (SQLite): chạy lại ở lượt 23:26 ngày 17/12/2026 trên cây sạch `13eddc9` (phép thử và đột
+  22 len   6561 | | Bộ đầy đủ có PostgreSQL | Mặc định có nhánh PostgreSQL đầy đủ (`AMC_TEST_PG=1`), lược đồ 27, cơ sở dữ liệu l
+  23 len   9120 | | Fingerprint runtime | Đang `APPROVED`; fingerprint mới nhất `8102935b98cf` ghi ở lượt 23:08 ngày 17/12/2026 
+  24 len   4274 | | Lab | Lab dựng lại từ rỗng lúc 13:47 ngày 17/12/2026 sau khi Docker Desktop bị «Reset to factory defaults» l
+  25 len      0 | 
+  26 len    112 | **Bộ đếm lượt của lịch.** Phiên làm việc với chủ dự án không tính. Mỗi lượt cập nhật đúng một loại khi kết thú
+  27 len      0 | 
+  28 len     34 | | Bộ đếm | Giá trị | Đặt lại khi |
+  29 len     13 | |---|---|---|
+  30 len     44 | | Lượt đã lấy khóa, tính dồn | 125 | Không |
+  31 len     40 | | Trong đó có tiến triển | 123 | Không |
+  32 len     73 | | Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng | 2 | Không |
+  33 len     54 | | Lượt BUSY hoặc BLOCKED: không có khóa | 45 | Không |
+  34 len    130 | | Lượt có tiến triển từ review 8 gần nhất | 2 | Sau review quản trị lần thứ 15; review gần nhất ở đầu lượt 17:
+  35 len    100 | | Lượt có tiến triển từ lần rà 32 gần nhất | 26 | Chỉ sau một lần rà 32; review 8 không đổi số này |
+  36 len      0 | 
+  37 len    422 | Quy tắc cập nhật bộ đếm nằm ở mục 5, đoạn "Review quản trị". Lượt không có khóa không sửa sổ nên không tự cộng
+  38 len      0 | 
+  39 len  12906 | **Checkpoint cho lượt kế (ghi lúc 23:27 ngày 17/12/2026).** Việc ưu tiên: lượt 126 viết `docs/BILLING-OPERATIO
+  40 len      0 | 
+  41 len     41 | ## 1. Ủy quyền, phạm vi và cách điều hành
+  42 len      0 | 
+  43 len    262 | Chủ dự án giao ngày 11/12/2026: toàn quyền hoàn thiện AMC, tự quyết, tự chạy định kỳ 15 phút một lần, kiêm bảo
+  44 len      0 | 
+  45 len    399 | - Mục tiêu là hoàn thiện toàn bộ AMC theo điều lệ hiện tại, phục vụ nhiều ngành nghề, doanh nghiệp, tổ chức, a
+  46 len    145 | - Tự chủ trong phạm vi kỹ thuật ở môi trường phát triển: mã, migration, test, giao diện, tài liệu, công cụ lab
+  47 len    108 | - Chủ sản phẩm con người giữ quyền quyết định kinh doanh, ngân sách, dữ liệu, pháp lý và phát hành (mục 10).
+  48 len    384 | - Điều hành ba cấp. Chiến lược: rà tầm nhìn, nhu cầu thị trường, khả năng cạnh tranh, khoảng cách tới mục tiêu
+  49 len    173 | - Sản phẩm cho nhiều nhóm người dùng, ngành và thị trường. Daisan, vật liệu xây dựng, gỗ và luồng Mộc chỉ là f
+  50 len    178 | - Điều lệ giữ nguyên 49 module, 37 vai trò, 24 workflow. Chỗ thiếu, trùng, mâu thuẫn thì nghiên cứu và lập đề 
+  51 len    150 | - Phân biệt AI phát triển AMC (bạn) với các AI agent làm marketing bên trong AMC. Không gọi một vai trò là age
+  52 len    161 | - "Xong" của một hạng mục nghĩa là đạt tiêu chí nghiệm thu và có bằng chứng. "Xong" của dự án xét theo mục "Dừ
+  53 len      0 | 
+  54 len     32 | ## 2. Nơi làm việc và môi trường
+  55 len      0 | 
+  56 len     13 | | Thứ | Nơi |
+  57 len      9 | |---|---|
+  58 len    249 | | Bản sao làm việc | `C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main` — nhán
+  59 len    149 | | Checkout tham chiếu | `C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-MAIN-INTEGRATION` — chỉ đọc, thu
+  60 len    144 | | Thư mục ngoài repo | `...\AMC-STRATEGY-PROVENANCE-01\`: `lab\auto.env`, `lab\RUN.lock`, `backup\amc-main.bun

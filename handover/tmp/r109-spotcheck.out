@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r109_spotcheck.py", line 170, in <module>
+    check("sheet: growth under the caps of review 12 (700 and 500) and equal to the closing facts", grown["10"] <= 700 and grown["11"] <= 500 and grown == facts["grown"], (grown, facts["grown"]))
+                                                                                                                                                           ~~~~~^^^^^^^^^
+KeyError: 'grown'

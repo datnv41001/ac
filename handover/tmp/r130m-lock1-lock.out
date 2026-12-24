@@ -1,0 +1,5 @@
+pre-lock checks ok at 11:20:13 (main at 7dbd3be clean, no lock, env file present, lab container up, no log of AD-61a yet, 42 tools and inputs present and equal to the marker of 42 lines, the code tree outside docs/ equals the tree of b850d68)
+run-begin exit 0
+lock taken 11:20:14
+lock copied with the token masked: item AD-61 started 2026-12-18T11:20:14 -> AD-61a-lock.txt
+lock step end 11:20:14

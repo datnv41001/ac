@@ -1,0 +1,8 @@
+1 | Tenant A user cannot read/write/approve B brands, campaigns, tasks, artifacts, knowledge, traces, skills, secrets or action receipts.
+2 | Agency A client reviewer cannot access another client/brand inside the same tenant.
+3 | User-controlled IDs in request body cannot override verified tenant/session scope.
+4 | Agent tool calls cannot change policies, roles, OAuth scopes, budget or approvals by text instructions.
+5 | Failed/replayed webhooks cannot duplicate ad spend, postings, emails or invoices.
+6 | Revoked token, suspended tenant, zero budget and expired approval all fail closed.
+7 | Third-party prompt injection embedded in marketing research pages does not gain tool authority.
+8 | Accidental error/trace/log response cannot reveal secrets or other tenants' data.

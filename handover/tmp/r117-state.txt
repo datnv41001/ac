@@ -1,0 +1,20 @@
+RUN 117 (code AD-59c, item AD-59): page of part one of AD-59 on #/billing
+start 2026-12-16 00:40:21 (prompt arrival); real HEAD before the lock a41a73b; guard counters 117 115 2 27 2 18 62 25; tally 27 = folded 27
+PRE-LOCK (no lock held while writing this):
+- identity by delta: reading copy of run 116 == ledger at 462654e (0 lines); ledger now 503 wrapped lines (tmp/r117-ledger-w.txt)
+- reader agent: 503 lines, 13 reads, 653963 tokens, 591.6 s; report tmp/r117-ledger-read.txt (sha256 d479d0fa...); meta tmp/r117-reader-meta.json
+- page on tmp/r117-clone (6 item files, tmp/r117-item-files.txt; tests tmp/r117-item-tests.txt = test_billing.py + test_billing_invoicing.py)
+- journey red on the old page: tmp/r117-journey-red.log (1 failed, 12.92 s, clone tmp/r117-red-clone)
+- both journeys green on the clone: tmp/r117-j8.log (2 passed, 23.22 s); shots tmp/r117-shots; obs tmp/r117_obsview.py
+- targeted SQLite on the clone 12 passed 11 skipped 15.35 s; ruff clean; fingerprint in the copy e63a9293b3a9... (APPROVABLE -> APPROVED)
+- default-suite rehearsal: tmp/r117-w2/logs/AD-59c-rehearsal-default-1.log (+ .done), started 01:02:45
+- records agent: r117_sheet.py, r117.py, r117_messages.py, r117_title.py, r117_a.sh, r117_lab.sh, r117_journey.sh, r117_commit.sh, r117_default.sh, r117_c.sh, rehearsal tmp/r117-w; repairs R1-R4 sent
+LOCK PHASE (each step its own check; read date before each write):
+  bash $T/r117_a.sh ; bash $T/r117_lab.sh ; bash $T/r117_journey.sh ; bash $T/r117_commit.sh ;
+  nohup bash $T/r117_default.sh & (wait for logs/AD-59c-default-1.done in a foreground loop)
+  "$PY" -X utf8 $T/r117.py <RM> <WM> --dry   (read every changed row; compare with the rehearsal preview by r116_cmp.py)
+  bash $T/r117_c.sh
+POST: token scan (r52_token_scan.py <W> <full path of logs/AD-59c-run-begin.out>), r117_labels.py, r117_spotcheck.py, r117_evidence.py, memory, feedback, report
+LOCK PHASE DONE: lock 01:30:16 -> 01:42:39 (743 s); 5f73371 sheet, 802bb3b item, 3e48298 records; suite 769/484/43 in 432.87 s; journey 2 passed 24.01 s; lab 23 passed
+POST: token scan clean; spot check 34 ok + 6 seeds; evidence regenerated (131 hashed); memory + feedback updated; report next
+RUN 117 COMPLETE at 01:51:00: HEAD 3e48298, lock released 01:42:39, evidence regenerated, memory updated

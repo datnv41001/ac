@@ -1,0 +1,709 @@
+=== files and keyword hits (files with at least one hit; occurrences in all files) ===
+kol        app: 0 files, 0 hits of 150 | migrations: 0 files, 0 hits of 58 | catalog: 1 files, 1 hits of 22 | tests: 0 files, 0 hits of 340
+influencer app: 0 files, 0 hits of 150 | migrations: 0 files, 0 hits of 58 | catalog: 2 files, 3 hits of 22 | tests: 0 files, 0 hits of 340
+pr         app: 0 files, 0 hits of 150 | migrations: 0 files, 0 hits of 58 | catalog: 2 files, 3 hits of 22 | tests: 1 files, 1 hits of 340
+rights     app: 19 files, 72 hits of 150 | migrations: 2 files, 2 hits of 58 | catalog: 1 files, 1 hits of 22 | tests: 40 files, 113 hits of 340
+consent    app: 8 files, 26 hits of 150 | migrations: 1 files, 1 hits of 58 | catalog: 1 files, 2 hits of 22 | tests: 21 files, 55 hits of 340
+statement  app: 17 files, 77 hits of 150 | migrations: 8 files, 24 hits of 58 | catalog: 0 files, 0 hits of 22 | tests: 49 files, 202 hits of 340
+claim      app: 35 files, 242 hits of 150 | migrations: 3 files, 4 hits of 58 | catalog: 2 files, 2 hits of 22 | tests: 63 files, 475 hits of 340
+template   app: 24 files, 86 hits of 150 | migrations: 4 files, 12 hits of 58 | catalog: 0 files, 0 hits of 22 | tests: 15 files, 34 hits of 340
+brief      app: 59 files, 472 hits of 150 | migrations: 7 files, 15 hits of 58 | catalog: 11 files, 43 hits of 22 | tests: 143 files, 833 hits of 340
+handover   app: 55 files, 407 hits of 150 | migrations: 18 files, 65 hits of 58 | catalog: 2 files, 9 hits of 22 | tests: 162 files, 703 hits of 340
+approval   app: 84 files, 695 hits of 150 | migrations: 16 files, 69 hits of 58 | catalog: 17 files, 141 hits of 22 | tests: 174 files, 1005 hits of 340
+brand      app: 58 files, 412 hits of 150 | migrations: 25 files, 101 hits of 58 | catalog: 12 files, 48 hits of 22 | tests: 134 files, 676 hits of 340
+
+--- kol in app/ and migrations/: 
+--- influencer in app/ and migrations/: 
+--- pr in app/ and migrations/: 
+--- rights in app/ and migrations/: app/static/claim-desk.js (11), app/campaign_channels.py (9), app/video_storyboard.py (6), app/storyboard_preview.py (5), app/storyboard_editions.py (5), app/c3_content_evidence.py (5), app/static/recipients.js (4), app/delivery.py (4), app/storyboard_brief.py (3), app/static/workspace-focus.css (3), app/static/design-system.css (3), app/recipients.py (3), app/storyboard_distribution.py (2), app/static/style.css (2)
+--- consent in app/ and migrations/: app/static/campaign-role-desk.js (6), app/production_studios.py (5), app/production_landing.py (4), app/business_intake.py (4), app/static/campaign-engine.js (3), app/static/production-studios.js (2), migrations/020_recipient_lifecycle.sql (1), app/measurement_integrity.py (1), app/campaign_operations_appointments.py (1)
+--- statement in app/ and migrations/: app/c3_evidence_review.py (14), app/commercial.py (13), migrations/commercial/001_sow.sql (7), app/c3_content_evidence.py (7), app/static/commercial-desk.js (6), app/commercial_models.py (6), app/claim_desk.py (6), app/static/claim-desk.js (5), migrations/025_c3_writer_protocol.sql (4), app/static/reviews.js (4), app/c3_studio_routes.py (4), migrations/c3_tasks/003_reviewer_authority.sql (3), migrations/c3_tasks/002_studio_writer.sql (3), migrations/014_workflow_registry.sql (3)
+--- claim in app/ and migrations/: app/c3_clarification.py (33), app/static/marketing-brief.js (26), app/claim_desk.py (25), app/c3_projection.py (23), app/business_knowledge.py (19), app/static/claim-desk.js (18), app/knowledge_contracts.py (11), app/c3_evidence_review.py (11), app/knowledge_authority.py (9), app/product_guide_admission.py (8), app/static/workforce.js (5), app/static/review-evidence.css (5), app/static/knowledge.js (5), app/static/app.js (5)
+--- template in app/ and migrations/: app/static/design-system.css (23), app/static/workspace-focus.css (8), app/static/style.css (8), migrations/011_workflow_dag.sql (6), app/static/campaign-engine.css (6), migrations/012_dynamic_plan.sql (4), app/static/product-guide.css (4), app/workflow_dag.py (3), app/static/marketing-studio.css (3), app/static/landing-layouts.css (3), app/static/knowledge.css (3), app/static/catalog.css (3), app/scheduler_telemetry.py (3), app/storyboard_brief.py (2)
+--- brief in app/ and migrations/: app/static/knowledge.js (85), app/static/marketing-brief.js (41), app/static/workforce.js (35), app/c3_projection.py (26), app/workforce.py (25), app/static/strategy-handoff.js (25), app/c3_boundaries.py (24), app/knowledge_target.py (15), app/campaign_planner.py (14), app/product_guide_admission.py (13), app/product_guide_studio.py (12), app/business_workspace.py (10), app/storyboard_runtime.py (9), app/product_guide_runtime.py (8)
+--- handover in app/ and migrations/: app/main.py (37), app/static/workforce.js (35), app/static/marketing-studio.css (27), app/workforce.py (19), app/static/app.js (17), migrations/product_guide.sql (16), app/static/reviews.js (15), app/campaign_operations.py (15), app/static/strategy-handoff.js (14), app/static/command-center.js (14), app/delivery.py (14), app/static/design-system.css (13), app/c3_strategy_handoff.py (13), app/static/index.html (11)
+--- approval in app/ and migrations/: app/campaign_planner.py (45), app/campaign_operations.py (29), app/static/campaign-engine.js (28), app/knowledge_authority.py (27), app/static/strategy-handoff.js (26), app/static/reviews.js (26), app/static/claim-desk.js (26), app/static/marketing-brief.js (22), migrations/commercial/001_sow.sql (21), app/campaign_channels.py (21), app/production_studios.py (19), app/c3_strategy_handoff.py (19), app/static/marketing-studio.js (14), app/company_objectives.py (14)
+--- brand in app/ and migrations/: app/static/knowledge.js (44), app/business_workspace.py (39), app/static/app.js (30), app/workforce.py (24), app/static/screens.js (20), app/static/command-center.js (20), app/c3_projection.py (18), migrations/011_workflow_dag.sql (17), app/static/catalog.js (15), app/static/recipients.js (14), migrations/009_company_operations.sql (13), app/support_desk.py (13), app/delivery.py (12), migrations/012_dynamic_plan.sql (10)
+
+=== tables of the schema that speak of right, consent, statement, claim, approval, signoff, review, template, brief, deliverable, asset ===
+migrations/000_starter_schema.sql:106: CREATE TABLE deliverables (
+migrations/003_delivery_tables.sql:22: CREATE TABLE client_reviews (
+migrations/003_delivery_tables.sql:52: CREATE TABLE review_entries (
+migrations/005_workforce.sql:1: CREATE TABLE workforce_briefs (
+migrations/commercial/001_sow.sql:109: CREATE TABLE public.sow_signoffs (
+
+=== every CREATE TABLE in app/*.py and in migrations (name only, with file and line) ===
+app/campaign_role_desk.py:47: campaign_member_epochs
+app/knowledge_target.py:13: knowledge_target_epochs
+migrations/000_starter_schema.sql:2: users
+migrations/000_starter_schema.sql:12: tenants
+migrations/000_starter_schema.sql:20: memberships
+migrations/000_starter_schema.sql:29: clients
+migrations/000_starter_schema.sql:40: audit_events
+migrations/000_starter_schema.sql:54: brands
+migrations/000_starter_schema.sql:70: campaigns
+migrations/000_starter_schema.sql:87: work_tasks
+migrations/000_starter_schema.sql:106: deliverables
+migrations/000_starter_schema.sql:125: action_requests
+migrations/003_delivery_tables.sql:7: portal_grants
+migrations/003_delivery_tables.sql:22: client_reviews
+migrations/003_delivery_tables.sql:52: review_entries
+migrations/004_review_operations.sql:1: portal_invitations
+migrations/005_workforce.sql:1: workforce_briefs
+migrations/005_workforce.sql:20: workforce_runs
+migrations/009_company_operations.sql:20: amc_ops.agencies
+migrations/009_company_operations.sql:24: amc_ops.periods
+migrations/009_company_operations.sql:27: amc_ops.readiness
+migrations/009_company_operations.sql:28: amc_ops.routes
+migrations/009_company_operations.sql:37: amc_ops.tasks
+migrations/009_company_operations.sql:43: amc_ops.attempts
+migrations/009_company_operations.sql:54: amc_ops.ledger
+migrations/009_company_operations.sql:148: amc_ops.policy_history
+migrations/011_workflow_dag.sql:3: amc_ops.dag_plans
+migrations/011_workflow_dag.sql:11: amc_ops.dag_nodes
+migrations/011_workflow_dag.sql:20: amc_ops.dag_edges
+migrations/014_workflow_registry.sql:3: amc_ops.registry_releases
+migrations/014_workflow_registry.sql:6: amc_ops.registry_versions
+migrations/014_workflow_registry.sql:12: amc_ops.registry_grants
+migrations/014_workflow_registry.sql:22: amc_ops.registry_history
+migrations/016_scheduler_diagnostics.sql:2: amc_ops.dispatcher_inventory
+migrations/016_scheduler_diagnostics.sql:6: amc_ops.pool_heartbeats
+migrations/017_verified_identity.sql:3: amc_acl.identity_key
+migrations/017_verified_identity.sql:40: identity_challenges
+migrations/021_identity_quotas.sql:3: amc_acl.quota_policy
+migrations/021_identity_quotas.sql:8: amc_acl.identity_windows
+migrations/022_business_knowledge.sql:3: knowledge_revisions
+migrations/022_business_knowledge.sql:24: knowledge_snapshots
+migrations/022_business_knowledge.sql:46: knowledge_commands
+migrations/022_business_knowledge.sql:68: knowledge_dependencies
+migrations/022_business_knowledge.sql:85: knowledge_events
+migrations/022_business_knowledge.sql:107: knowledge_links
+migrations/022_business_knowledge.sql:183: amc_acl.knowledge_target_epochs
+migrations/023_device_sessions.sql:13: public.device_sessions
+migrations/023_device_sessions.sql:21: public.used_refresh_grants
+migrations/023_device_sessions.sql:34: amc_acl.session_keys
+migrations/apply.py:72: amc_schema_versions
+migrations/billing/001_subscription.sql:6: amc_acl.billing_versions
+migrations/billing/001_subscription.sql:13: public.billing_plans
+migrations/billing/001_subscription.sql:34: public.subscriptions
+migrations/billing/001_subscription.sql:110: public.subscription_periods
+migrations/billing/001_subscription.sql:205: public.work_grants
+migrations/business_workspace/001_workspace.sql:5: amc_business.versions
+migrations/business_workspace/001_workspace.sql:9: public.business_workspace_records
+migrations/business_workspace/003_objectives.sql:2: public.business_company_objectives
+migrations/business_workspace/003_objectives.sql:22: public.business_company_objective_edges
+migrations/c3_tasks/001_internal.sql:3: amc_c
+migrations/c3_tasks/001_internal.sql:78: amc_c
+migrations/campaign_desk.sql:3: amc_acl.campaign_member_epochs
+migrations/commercial/001_sow.sql:5: amc_acl.commercial_versions
+migrations/commercial/001_sow.sql:9: public.sow_documents
+migrations/commercial/001_sow.sql:71: public.sow_revisions
+migrations/commercial/001_sow.sql:109: public.sow_signoffs
+migrations/support_desk/001_incidents.sql:4: amc_acl.support_versions
+migrations/support_desk/001_incidents.sql:8: public.support_incidents
+migrations/support_desk/001_incidents.sql:102: public.support_recovery_conditions
+migrations/support_desk/001_incidents.sql:129: public.support_incident_events
+
+=== __tablename__ of the models in app/ ===
+app/billing_models.py:20: billing_plans
+app/billing_models.py:32: subscriptions
+app/billing_models.py:54: subscription_periods
+app/billing_models.py:80: work_grants
+app/commercial_models.py:15: sow_documents
+app/commercial_models.py:36: sow_revisions
+app/commercial_models.py:61: sow_signoffs
+app/delivery_models.py:10: portal_grants
+app/delivery_models.py:29: client_reviews
+app/delivery_models.py:59: review_entries
+app/delivery_models.py:78: portal_invitations
+app/knowledge_models.py:36: knowledge_revisions
+app/knowledge_models.py:48: knowledge_links
+app/knowledge_models.py:58: knowledge_events
+app/knowledge_models.py:72: knowledge_snapshots
+app/knowledge_models.py:88: knowledge_dependencies
+app/knowledge_models.py:100: knowledge_commands
+app/models.py:18: users
+app/models.py:28: identity_challenges
+app/models.py:38: tenants
+app/models.py:46: memberships
+app/models.py:60: clients
+app/models.py:71: brands
+app/models.py:86: campaigns
+app/models.py:102: work_tasks
+app/models.py:123: deliverables
+app/models.py:140: action_requests
+app/models.py:156: audit_events
+app/objective_models.py:11: business_company_objectives
+app/objective_models.py:45: business_company_objective_edges
+app/support_models.py:17: support_incidents
+app/support_models.py:50: support_recovery_conditions
+app/support_models.py:66: support_incident_events
+app/workforce_models.py:10: workforce_briefs
+app/workforce_models.py:29: workforce_runs
+app/models.py:18: users
+app/models.py:28: identity_challenges
+app/models.py:38: tenants
+app/models.py:46: memberships
+app/models.py:60: clients
+app/models.py:71: brands
+app/models.py:86: campaigns
+app/models.py:102: work_tasks
+app/models.py:123: deliverables
+app/models.py:140: action_requests
+app/models.py:156: audit_events
+
+=== routes of the app that mention right, consent, statement, claim, approv, sign, review, brief, deliver, hand, template, brand ===
+app/business_knowledge.py:144: @router.post("/previews", status_code=201)
+app/business_workspace.py:211: @router.get(BRAND)
+app/business_workspace.py:233: @router.get(BRAND + "/overrides/revisions/{revision}")
+app/business_workspace.py:242: @router.post(BRAND + "/overrides", status_code=201)
+app/business_workspace.py:247: @router.get(BRAND + "/brief-options")
+app/business_workspace.py:252: @router.post(BRAND + "/briefs", status_code=201)
+app/business_workspace.py:257: @router.get(BRAND + "/briefs/{brief_id}")
+app/business_workspace.py:265: @router.get(BRAND + "/commands/{key}")
+app/c3_projection.py:282: @router.post("/clarifications/approve")
+app/c3_strategy_handoff.py:433: @router.get("/content-handoff")
+app/c3_strategy_handoff.py:438: @router.post("/content-handoff")
+app/c3_studio_routes.py:237: @router.post("/approvals")
+app/campaign_planner.py:234: @router.post("/plans/{plan_id}/approve")
+app/claim_desk.py:183: @router.get("/{claim_id}", dependencies=[Depends(no_cache)])
+app/commercial.py:204: @router.post("/{sow_id}/signoffs", status_code=201)
+app/delivery.py:153: @router.get("/reviews")
+app/delivery.py:184: @router.get("/reviews/{rid}")
+app/delivery.py:203: @router.put("/members/{uid}/review-rights")
+app/delivery.py:220: @router.patch("/deliverables/{did}/draft")
+app/delivery.py:264: @router.post("/deliverables/{did}/share", status_code=201)
+app/delivery.py:335: @router.post("/reviews/{rid}/events")
+app/main.py:279: @app.get("/api/tenants/{tenant_id}/brands")
+app/main.py:285: @app.post("/api/tenants/{tenant_id}/brands", status_code=201)
+app/main.py:353: @app.get("/api/tenants/{tenant_id}/deliverables")
+app/main.py:360: @app.get("/api/tenants/{tenant_id}/deliverables/{deliverable_id}")
+app/main.py:370: @app.post("/api/tenants/{tenant_id}/deliverables", status_code=201)
+app/main.py:384: @app.post("/api/tenants/{tenant_id}/deliverables/{deliverable_id}/submit")
+app/main.py:404: @app.post("/api/tenants/{tenant_id}/deliverables/{deliverable_id}/assessment")
+app/main.py:417: @app.post("/api/tenants/{tenant_id}/deliverables/{deliverable_id}/review")
+app/main.py:493: @app.post("/api/tenants/{tenant_id}/actions/{action_id}/review")
+app/production_studios.py:297: @router.post("/{pid}/approve")
+app/storyboard_distribution.py:184: @router.post("/{ident}/approve")
+app/workforce.py:84: @router.get("/briefs")
+app/workforce.py:91: @router.post("/briefs", status_code=201)
+app/workforce.py:109: @router.put("/briefs/{bid}/submission")
+app/workforce.py:117: @router.put("/briefs/{bid}/task-submission")
+app/workforce.py:148: @router.post("/briefs/{bid}/run")
+
+=== every router prefix in app/ ===
+app/billing.py:24: router = APIRouter(prefix="/api/tenants/{tenant_id}/billing", tags=["Billing"])
+app/business_knowledge.py:17: router = APIRouter(prefix="/api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/knowledge", tags=["business knowledge"])
+app/business_workspace.py:26: router = APIRouter(prefix=BASE, tags=["business workspace"])
+app/c3_evidence_review.py:25: router = APIRouter(prefix="/api/tenants/{tenant_id}/deliverables/{did}/content-evidence", tags=["Content evidence"])
+app/c3_projection.py:23: router = APIRouter(prefix=ws.BASE + ws.BRAND + "/marketing", tags=["Knowledge-backed Marketing"])
+app/c3_strategy_handoff.py:24: router = APIRouter()
+app/c3_studio_routes.py:24: router = APIRouter(prefix="/api/tenants/{tenant_id}/deliverables/{did}/studio", tags=["Marketing Studio"])
+app/c3_tasks.py:16: router = APIRouter(prefix="/api/tenants/{tenant_id}/workforce", tags=["Marketing tasks"])
+app/campaign_operations.py:28: router = APIRouter(prefix="/api/tenants/{tenant_id}/campaigns/{campaign_id}/sandbox", tags=["Campaign sandbox"])
+app/campaign_planner.py:26: router = APIRouter(prefix="/api/tenants/{tenant_id}/campaigns/{campaign_id}/engine", tags=["Campaign planner"])
+app/campaign_role_desk.py:20: router = APIRouter(prefix="/api/tenants/{tenant_id}/campaigns/{campaign_id}/business-desk", tags=["Campaign business desk"])
+app/claim_desk.py:19: router = APIRouter(prefix="/api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/knowledge/claim-desk", tags=["source and claim review"])
+app/commercial.py:24: router = APIRouter(prefix="/api/tenants/{tenant_id}/commercial/sows", tags=["Commercial"])
+app/company_objectives.py:18: router = APIRouter(prefix=BASE + "/company-objectives", tags=["shared company objectives"])
+app/delivery.py:20: router = APIRouter(prefix="/api/tenants/{tenant_id}", tags=["Client delivery"])
+app/device_api.py:21: router = APIRouter(prefix="/api", tags=["Device sessions"])
+app/identity.py:25: router = APIRouter(prefix="/api", tags=["Identity"])
+app/marketing_catalog.py:23: router = APIRouter(prefix="/api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/catalog", tags=["marketing catalog"])
+app/operations.py:15: router = APIRouter(prefix="/api/tenants/{tenant_id}/operations", tags=["Agency operations"])
+app/product_guide_studio.py:24: router = APIRouter(prefix="/api/tenants/{tenant_id}/deliverables/{did}/studio/product-guide", tags=["Marketing Studio"])
+app/production_studios.py:31: router = APIRouter(prefix="/api/tenants/{tenant_id}/deliverables/{did}/studio/production", tags=["Sandbox production"])
+app/recipients.py:23: router = APIRouter(prefix="/api", tags=["Portal recipients"])
+app/registry.py:16: router = APIRouter(prefix="/api/tenants/{tenant_id}/workforce/registry")
+app/storyboard_distribution.py:21: router = APIRouter(
+app/support_desk.py:25: router = APIRouter(prefix="/api/tenants/{tenant_id}/support/incidents", tags=["Support desk"])
+app/workforce.py:23: router = APIRouter(prefix="/api/tenants/{tenant_id}/workforce", tags=["Marketing workforce"])
+
+=== catalog lines that speak of PR, influencer, KOL, rights, statement, claim ===
+catalog/agent_roles.json:243: "id": "ai-pr-influencer-event-coordinator",
+catalog/agent_roles.json:244: "display_name": "AI PR/Influencer/Event Coordinator",
+catalog/marketing-skills/market-research-v1.json:25: "bad": "Claiming an observed market preference on the basis of a product spec."
+catalog/marketing-skills/market-research-v1.json:51: "prohibited": "Claims of conducted interviews, market shares or measured demand.",
+catalog/research-strategy-v3.json:267: "bad": "Claiming an observed market preference on the basis of a product spec."
+catalog/research-strategy-v3.json:293: "prohibited": "Claims of conducted interviews, market shares or measured demand.",
+catalog/workflows.json:101: "id": "WF-15 PR/Influencer/Events",
+catalog/workflows.json:104: "approval_and_errors": "KOL/giá/thỏa thuận cần người phê duyệt",
+
+=== shape of app/billing.py: 312 lines ===
+6: import hashlib
+7: import json
+8: from datetime import timedelta, timezone
+10: from fastapi import APIRouter, Depends, HTTPException
+11: from pydantic import BaseModel, ConfigDict, Field
+12: from sqlalchemy import select, text
+13: from sqlalchemy.exc import IntegrityError
+14: from sqlalchemy.orm import Session
+16: from .billing_models import BillingPlan
+17: from .billing_models import Subscription
+18: from .billing_models import SubscriptionPeriod as Period
+19: from .billing_models import WorkGrant as Grant
+20: from .database import get_db
+21: from .models import AuditEvent, User, new_id, utcnow
+22: from .security import current_user, require_tenant
+24: router = APIRouter(prefix="/api/tenants/{tenant_id}/billing", tags=["Billing"])
+25: POLICY = "period-entitlement/1"
+26: CODE = r"^[a-z][a-z0-9-]{1,31}$"
+29: class Subscribe(BaseModel):
+35: class Change(BaseModel):
+42: class Cancel(BaseModel):
+48: class Work(BaseModel):
+55: def clock(db):
+59: def zone(value):
+64: def stamp(value):
+68: def catalog(db):
+73: def window(subscription, last, now, plans):
+91: def last_period(db, subscription):
+96: def settle(db, subscription, now, plans):
+123: def entitlement(subscription, last, now, plans):
+134: def view(db, subscription, now, plans):
+148: def grant_view(grant):
+152: def staff(db, user, tenant_id, min_role="viewer"):
+161: def fetch(db, tenant_id, lock=False):
+172: def audit(db, user, event, subscription, **details):
+178: def list_plans(tenant_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+185: def subscribe(tenant_id: str, body: Subscribe, user: User = Depends(current_user), db: Session = Depends(get_db)):
+221: def read_subscription(tenant_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+228: def change_plan(tenant_id: str, body: Change, user: User = Depends(current_user), db: Session = Depends(get_db)):
+252: def cancel(tenant_id: str, body: Cancel, user: User = Depends(current_user), db: Session = Depends(get_db)):
+272: def grant_work(tenant_id: str, body: Work, user: User = Depends(current_user), db: Session = Depends(get_db)):
+--- app/billing_models.py: 163 lines
+6: from datetime import datetime
+8: from sqlalchemy import (CheckConstraint, DateTime, ForeignKey, ForeignKeyConstraint, Index, Integer, String, UniqueConstraint, event, text)
+9: from sqlalchemy.orm import Mapped, mapped_column
+11: from .database import Base
+12: from .models import new_id
+16: PLANS = {"sandbox-starter": ("Starter (sandbox)", 30, 20), "sandbox-team": ("Team (sandbox)", 30, 100), "sandbox-scale": ("Scale (sandbox)", 30, 500)}
+19: class BillingPlan(Base):
+20:     __tablename__ = "billing_plans"
+31: class Subscription(Base):
+32:     __tablename__ = "subscriptions"
+53: class SubscriptionPeriod(Base):
+54:     __tablename__ = "subscription_periods"
+79: class WorkGrant(Base):
+80:     __tablename__ = "work_grants"
+111: GUARDS = (
+--- migrations/billing/001_subscription.sql: 259 lines
+6: CREATE TABLE amc_acl.billing_versions (version integer PRIMARY KEY);
+7: REVOKE ALL ON amc_acl.billing_versions FROM PUBLIC,amc_runtime;
+8: GRANT SELECT ON amc_acl.billing_versions TO amc_runtime;
+13: CREATE TABLE public.billing_plans (
+21: INSERT INTO public.billing_plans (code, name, period_days, grants_per_period) VALUES
+26: ALTER TABLE public.billing_plans ENABLE ROW LEVEL SECURITY;
+27: REVOKE ALL ON public.billing_plans FROM PUBLIC,amc_runtime;
+28: GRANT SELECT ON public.billing_plans TO amc_runtime;
+30: CREATE POLICY billing_plan_read ON public.billing_plans FOR SELECT TO amc_runtime USING (
+34: CREATE TABLE public.subscriptions (
+51: CREATE INDEX ix_subscriptions_tenant ON public.subscriptions (tenant_id, created_at);
+53: ALTER TABLE public.subscriptions ENABLE ROW LEVEL SECURITY;
+54: ALTER TABLE public.subscriptions FORCE ROW LEVEL SECURITY;
+55: REVOKE ALL ON public.subscriptions FROM PUBLIC,amc_runtime;
+56: GRANT SELECT, INSERT ON public.subscriptions TO amc_runtime;
+58: GRANT UPDATE (plan_code, pending_plan, status, version, ended_at) ON public.subscriptions TO amc_runtime;
+60: CREATE POLICY subscription_read ON public.subscriptions FOR SELECT TO amc_runtime USING (
+64: CREATE POLICY subscription_add ON public.subscriptions FOR INSERT TO amc_runtime WITH CHECK (
+70: CREATE POLICY subscription_change ON public.subscriptions FOR UPDATE TO amc_runtime
+77: CREATE FUNCTION amc_acl.subscription_step() RETURNS trigger
+105: CREATE TRIGGER subscription_step BEFORE UPDATE ON public.subscriptions
+110: CREATE TABLE public.subscription_periods (
+128: CREATE INDEX ix_subscription_periods_subscription ON public.subscription_periods (tenant_id, subscription_id, period);
+130: CREATE UNIQUE INDEX uq_subscription_periods_open ON public.subscription_periods (tenant_id, subscription_id) WHERE closed_at IS NULL;
+132: ALTER TABLE public.subscription_periods ENABLE ROW LEVEL SECURITY;
+133: ALTER TABLE public.subscription_periods FORCE ROW LEVEL SECURITY;
+134: REVOKE ALL ON public.subscription_periods FROM PUBLIC,amc_runtime;
+135: GRANT SELECT, INSERT ON public.subscription_periods TO amc_runtime;
+136: GRANT UPDATE (granted, closed_at) ON public.subscription_periods TO amc_runtime;
+137: CREATE POLICY subscription_period_read ON public.subscription_periods FOR SELECT TO amc_runtime USING (
+141: CREATE POLICY subscription_period_add ON public.subscription_periods FOR INSERT TO amc_runtime WITH CHECK (
+146: CREATE POLICY subscription_period_change ON public.subscription_periods FOR UPDATE TO amc_runtime
+156: CREATE FUNCTION amc_acl.subscription_period_first() RETURNS trigger
+177: CREATE TRIGGER subscription_period_first BEFORE INSERT ON public.subscription_periods
+180: CREATE FUNCTION amc_acl.subscription_period_step() RETURNS trigger
+199: CREATE TRIGGER subscription_period_step BEFORE UPDATE ON public.subscription_periods
+205: CREATE TABLE public.work_grants (
+221: CREATE INDEX ix_work_grants_period ON public.work_grants (tenant_id, subscription_id, period);
+223: ALTER TABLE public.work_grants ENABLE ROW LEVEL SECURITY;
+224: ALTER TABLE public.work_grants FORCE ROW LEVEL SECURITY;
+225: REVOKE ALL ON public.work_grants FROM PUBLIC,amc_runtime;
+226: GRANT SELECT, INSERT ON public.work_grants TO amc_runtime;
+227: CREATE POLICY work_grant_read ON public.work_grants FOR SELECT TO amc_runtime USING (
+230: CREATE POLICY work_grant_add ON public.work_grants FOR INSERT TO amc_runtime WITH CHECK (
+238: CREATE FUNCTION amc_acl.work_grant_open() RETURNS trigger
+248: CREATE TRIGGER work_grant_open BEFORE INSERT ON public.work_grants
+251: CREATE FUNCTION amc_acl.work_grant_fixed() RETURNS trigger
+254: REVOKE ALL ON FUNCTION amc_acl.work_grant_fixed() FROM PUBLIC,amc_runtime;
+255: CREATE TRIGGER work_grant_fixed BEFORE UPDATE OR DELETE ON public.work_grants
+258: INSERT INTO amc_acl.billing_versions VALUES (1);
+
+=== shape of app/commercial.py: 231 lines ===
+6: import hashlib
+7: import json
+8: from datetime import timezone
+9: from decimal import Decimal
+11: from fastapi import APIRouter, Depends, HTTPException
+12: from pydantic import BaseModel, ConfigDict, Field
+13: from sqlalchemy import select, text
+14: from sqlalchemy.exc import IntegrityError
+15: from sqlalchemy.orm import Session
+17: from .commercial_models import SowDocument as Document
+18: from .commercial_models import SowRevision as Revision
+19: from .commercial_models import SowSignoff as Signoff
+20: from .database import get_db
+21: from .models import AuditEvent, Client, User, new_id, utcnow
+22: from .security import current_user, require_tenant
+24: router = APIRouter(prefix="/api/tenants/{tenant_id}/commercial/sows", tags=["Commercial"])
+25: POLICY = "sow-revision-signoff/1"
+26: WRITERS = ("editor", "admin", "owner")
+30: class Terms(BaseModel):
+38: class Create(Terms):
+44: class Change(BaseModel):
+54: class Sign(BaseModel):
+61: def minor_units(amount):
+65: def shown(minor):
+69: def digest_of(document, revision, minor, currency, scope):
+75: def clock(db):
+79: def stamp(value):
+85: def visible(membership):
+91: def fetch(db, membership, sow_id, lock=False):
+103: def revision_of(db, document, number):
+107: def audit(db, membership, user, event, document, **details):
+114: def view(db, document):
+130: def list_sows(tenant_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+136: def create_sow(tenant_id: str, body: Create, user: User = Depends(current_user), db: Session = Depends(get_db)):
+170: def read_sow(tenant_id: str, sow_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+176: def revise_sow(tenant_id: str, sow_id: str, body: Change, user: User = Depends(current_user), db: Session = Depends(get_db)):
+205: def sign_sow(tenant_id: str, sow_id: str, body: Sign, user: User = Depends(current_user), db: Session = Depends(get_db)):
+--- app/commercial_models.py: 117 lines
+5: from datetime import datetime
+7: from sqlalchemy import (CheckConstraint, DateTime, ForeignKeyConstraint, Index, Integer, String, Text, UniqueConstraint, BigInteger, event)
+8: from sqlalchemy.orm import Mapped, mapped_column
+10: from .database import Base
+11: from .models import new_id
+14: class SowDocument(Base):
+15:     __tablename__ = "sow_documents"
+35: class SowRevision(Base):
+36:     __tablename__ = "sow_revisions"
+60: class SowSignoff(Base):
+61:     __tablename__ = "sow_signoffs"
+79: GUARDS = (
+--- migrations/commercial/001_sow.sql: 148 lines
+5: CREATE TABLE amc_acl.commercial_versions (version integer PRIMARY KEY);
+6: REVOKE ALL ON amc_acl.commercial_versions FROM PUBLIC,amc_runtime;
+7: GRANT SELECT ON amc_acl.commercial_versions TO amc_runtime;
+9: CREATE TABLE public.sow_documents (
+25: CREATE INDEX ix_sow_documents_client ON public.sow_documents (tenant_id, client_id, created_at);
+27: ALTER TABLE public.sow_documents ENABLE ROW LEVEL SECURITY;
+28: ALTER TABLE public.sow_documents FORCE ROW LEVEL SECURITY;
+29: REVOKE ALL ON public.sow_documents FROM PUBLIC,amc_runtime;
+30: GRANT SELECT, INSERT ON public.sow_documents TO amc_runtime;
+32: GRANT UPDATE (current_revision) ON public.sow_documents TO amc_runtime;
+35: CREATE POLICY sow_read ON public.sow_documents FOR SELECT TO amc_runtime USING (
+41: CREATE POLICY sow_add ON public.sow_documents FOR INSERT TO amc_runtime WITH CHECK (
+45: CREATE POLICY sow_point ON public.sow_documents FOR UPDATE TO amc_runtime
+50: CREATE FUNCTION amc_acl.sow_pointer() RETURNS trigger
+67: CREATE TRIGGER sow_pointer BEFORE UPDATE ON public.sow_documents
+71: CREATE TABLE public.sow_revisions (
+91: CREATE INDEX ix_sow_revisions_sow ON public.sow_revisions (tenant_id, sow_id);
+92: ALTER TABLE public.sow_revisions ENABLE ROW LEVEL SECURITY;
+93: ALTER TABLE public.sow_revisions FORCE ROW LEVEL SECURITY;
+94: REVOKE ALL ON public.sow_revisions FROM PUBLIC,amc_runtime;
+95: GRANT SELECT, INSERT ON public.sow_revisions TO amc_runtime;
+96: CREATE POLICY sow_revision_read ON public.sow_revisions FOR SELECT TO amc_runtime USING (
+99: CREATE POLICY sow_revision_add ON public.sow_revisions FOR INSERT TO amc_runtime WITH CHECK (
+109: CREATE TABLE public.sow_signoffs (
+120: CREATE INDEX ix_sow_signoffs_sow ON public.sow_signoffs (tenant_id, sow_id);
+121: ALTER TABLE public.sow_signoffs ENABLE ROW LEVEL SECURITY;
+122: ALTER TABLE public.sow_signoffs FORCE ROW LEVEL SECURITY;
+123: REVOKE ALL ON public.sow_signoffs FROM PUBLIC,amc_runtime;
+124: GRANT SELECT, INSERT ON public.sow_signoffs TO amc_runtime;
+125: CREATE POLICY sow_signoff_read ON public.sow_signoffs FOR SELECT TO amc_runtime USING (
+128: CREATE POLICY sow_signoff_add ON public.sow_signoffs FOR INSERT TO amc_runtime WITH CHECK (
+138: CREATE FUNCTION amc_acl.sow_history_fixed() RETURNS trigger
+141: REVOKE ALL ON FUNCTION amc_acl.sow_history_fixed() FROM PUBLIC,amc_runtime;
+142: CREATE TRIGGER sow_revision_fixed BEFORE UPDATE OR DELETE ON public.sow_revisions
+144: CREATE TRIGGER sow_signoff_fixed BEFORE UPDATE OR DELETE ON public.sow_signoffs
+147: INSERT INTO amc_acl.commercial_versions VALUES (1);
+
+=== shape of app/support_desk.py: 313 lines ===
+7: import hashlib
+8: import json
+9: from datetime import timedelta, timezone
+10: from typing import Literal
+12: from fastapi import APIRouter, Depends, HTTPException
+13: from pydantic import BaseModel, ConfigDict, Field
+14: from sqlalchemy import func, select, text
+15: from sqlalchemy.exc import IntegrityError
+16: from sqlalchemy.orm import Session
+18: from .database import get_db
+19: from .models import AuditEvent, Brand, Client, Membership, User, new_id, utcnow
+20: from .security import current_user, require_tenant
+21: from .support_models import SupportCondition as Condition
+22: from .support_models import SupportEvent as Event
+23: from .support_models import SupportIncident as Incident
+25: router = APIRouter(prefix="/api/tenants/{tenant_id}/support/incidents", tags=["Support desk"])
+27: POLICY = "sandbox-sla/1"
+29: SLA = {"p1": (30, 240), "p2": (240, 1440), "p3": (1440, 4320)}
+33: class Report(BaseModel):
+44: class Owner(BaseModel):
+49: class Requirement(BaseModel):
+54: class Note(BaseModel):
+59: def policy_for(severity):
+65: def utc(value):
+70: def stamp(value):
+74: def sla_view(incident, now):
+89: def clock(db):
+93: def visible(membership):
+99: def fetch(db, membership, incident_id):
+109: def record(db, incident, actor, kind, *, note=None, ref=None):
+116: def audit(db, membership, user, event, incident, **details):
+122: def view(db, incident):
+144: def scope_of(db, membership, body):
+167: def list_incidents(tenant_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+174: def report_incident(tenant_id: str, body: Report, user: User = Depends(current_user), db: Session = Depends(get_db)):
+203: def read_incident(tenant_id: str, incident_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+209: def name_owner(tenant_id: str, incident_id: str, body: Owner, user: User = Depends(current_user), db: Session = Depends(get_db)):
+228: def acknowledge(tenant_id: str, incident_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+246: def add_condition(tenant_id: str, incident_id: str, body: Requirement, user: User = Depends(current_user), db: Session = Depends(get_db)):
+266: def confirm_condition(tenant_id: str, incident_id: str, condition_id: str, body: Note, user: User = Depends(current_user), db: Session = Depends(get_db)):
+290: def resolve(tenant_id: str, incident_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+--- migrations/support_desk/001_incidents.sql: 180 lines
+4: CREATE TABLE amc_acl.support_versions (version integer PRIMARY KEY);
+5: REVOKE ALL ON amc_acl.support_versions FROM PUBLIC,amc_runtime;
+6: GRANT SELECT ON amc_acl.support_versions TO amc_runtime;
+8: CREATE TABLE public.support_incidents (
+36: CREATE INDEX ix_support_incidents_open ON public.support_incidents (tenant_id, status, created_at);
+38: ALTER TABLE public.support_incidents ENABLE ROW LEVEL SECURITY;
+39: ALTER TABLE public.support_incidents FORCE ROW LEVEL SECURITY;
+40: REVOKE ALL ON public.support_incidents FROM PUBLIC,amc_runtime;
+41: GRANT SELECT, INSERT ON public.support_incidents TO amc_runtime;
+43: GRANT UPDATE (owner_id, status, acknowledged_at, resolved_at) ON public.support_incidents TO amc_runtime;
+46: CREATE POLICY incident_read ON public.support_incidents FOR SELECT TO amc_runtime USING (
+51: CREATE POLICY incident_report ON public.support_incidents FOR INSERT TO amc_runtime WITH CHECK (
+56: CREATE POLICY incident_update ON public.support_incidents FOR UPDATE TO amc_runtime
+67: CREATE FUNCTION amc_acl.support_incident_transition() RETURNS trigger
+99: CREATE TRIGGER support_incident_transition BEFORE UPDATE ON public.support_incidents
+102: CREATE TABLE public.support_recovery_conditions (
+114: ALTER TABLE public.support_recovery_conditions ENABLE ROW LEVEL SECURITY;
+115: ALTER TABLE public.support_recovery_conditions FORCE ROW LEVEL SECURITY;
+116: REVOKE ALL ON public.support_recovery_conditions FROM PUBLIC,amc_runtime;
+117: GRANT SELECT, INSERT ON public.support_recovery_conditions TO amc_runtime;
+118: CREATE POLICY condition_read ON public.support_recovery_conditions FOR SELECT TO amc_runtime USING (
+122: CREATE POLICY condition_add ON public.support_recovery_conditions FOR INSERT TO amc_runtime WITH CHECK (
+129: CREATE TABLE public.support_incident_events (
+144: CREATE INDEX ix_support_incident_events_incident ON public.support_incident_events (tenant_id, incident_id);
+145: CREATE UNIQUE INDEX uq_support_confirmation ON public.support_incident_events (tenant_id, incident_id, ref) WHERE kind='condition_confirmed';
+146: ALTER TABLE public.support_incident_events ENABLE ROW LEVEL SECURITY;
+147: ALTER TABLE public.support_incident_events FORCE ROW LEVEL SECURITY;
+148: REVOKE ALL ON public.support_incident_events FROM PUBLIC,amc_runtime;
+149: GRANT SELECT, INSERT ON public.support_incident_events TO amc_runtime;
+150: CREATE POLICY event_read ON public.support_incident_events FOR SELECT TO amc_runtime USING (
+154: CREATE POLICY event_add ON public.support_incident_events FOR INSERT TO amc_runtime WITH CHECK (
+170: CREATE FUNCTION amc_acl.support_history_fixed() RETURNS trigger
+173: REVOKE ALL ON FUNCTION amc_acl.support_history_fixed() FROM PUBLIC,amc_runtime;
+174: CREATE TRIGGER support_condition_fixed BEFORE UPDATE OR DELETE ON public.support_recovery_conditions
+176: CREATE TRIGGER support_event_fixed BEFORE UPDATE OR DELETE ON public.support_incident_events
+179: INSERT INTO amc_acl.support_versions VALUES (1);
+
+--- migrations/apply.py: 323 lines
+14: # Also support the Docker entry point: python migrations/apply.py.
+19: from migrations.combined_contract import check_capabilities, check_commercial_input, material_from_environment, verify_stored_keys  # noqa: E402
+26: def publish_registry(conn, manifest):
+32: def _publish_registry(conn, manifest):
+57: def migrate(dsn: str, runtime_password: str | None = None):
+61: exists = conn.execute("SELECT 1 FROM pg_roles WHERE rolname='amc_runtime'").fetchone()
+65: conn.execute(sql.SQL("CREATE ROLE amc_runtime LOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE PASSWORD {}")
+69: FROM pg_roles r WHERE rolname='amc_runtime'""").fetchone()[0]
+71: raise ValueError("amc_runtime must be an unprivileged role without inherited roles")
+167: # Only the reviewed C2 commercial rule may become active in v24.
+189: from migrations.sandbox_contract import BUSINESS_INTAKE, ROLE_DESK, SANDBOX_FENCE
+198: if not conn.execute(ROLE_DESK).fetchone()[0]:
+200: if not conn.execute(ROLE_DESK).fetchone()[0]:
+207: # The support desk is an independent module line with its own version table, like the business workspace.
+208: if not conn.execute("SELECT to_regclass('amc_acl.support_versions')").fetchone()[0]:
+209: conn.execute((HERE / "support_desk" / "001_incidents.sql").read_text(encoding="utf-8"))
+210: if conn.execute("SELECT version FROM amc_acl.support_versions ORDER BY version").fetchall() != [(1,)]:
+211: raise ValueError("Unsupported support desk schema version")
+212: # The commercial module is an independent line with its own version table, like the support desk.
+213: if not conn.execute("SELECT to_regclass('amc_acl.commercial_versions')").fetchone()[0]:
+214: conn.execute((HERE / "commercial" / "001_sow.sql").read_text(encoding="utf-8"))
+215: if conn.execute("SELECT version FROM amc_acl.commercial_versions ORDER BY version").fetchall() != [(1,)]:
+216: raise ValueError("Unsupported commercial schema version")
+217: # The billing module is an independent line with its own version table, like the commercial module.
+218: if not conn.execute("SELECT to_regclass('amc_acl.billing_versions')").fetchone()[0]:
+219: conn.execute((HERE / "billing" / "001_subscription.sql").read_text(encoding="utf-8"))
+220: if conn.execute("SELECT version FROM amc_acl.billing_versions ORDER BY version").fetchall() != [(1,)]:
+221: raise ValueError("Unsupported billing schema version")
+224: def install_device_sessions(conn, material):
+242: def install_business_workspace(conn):
+254: raise ValueError("Unsupported business workspace schema version")
+259: raise ValueError("Unsupported C3 task schema version")
+262: def install_combined_capabilities(conn, versions):
+265: check_commercial_input(conn)
+274: def maintain_identity(conn, operation, material):
+--- app/main.py: 540 lines
+30: from .commercial import router as commercial_router
+31: from .billing import router as billing_router
+37: from .support_desk import router as support_router
+70: app.include_router(identity_router)
+71: app.include_router(devices_router)
+72: app.include_router(delivery_router)
+73: app.include_router(recipients_router)
+74: app.include_router(workforce_router)
+75: app.include_router(marketing_task_router)
+76: app.include_router(registry_router)
+77: app.include_router(operations_router)
+78: app.include_router(knowledge_router)
+79: app.include_router(marketing_projection_router)
+80: app.include_router(content_evidence_router)
+81: app.include_router(studio_router)
+82: app.include_router(product_guide_studio.router)
+83: app.include_router(claim_desk_router)
+84: app.include_router(workspace_router)
+85: app.include_router(catalog_router)
+86: app.include_router(objective_router)
+87: app.include_router(campaign_planner_router)
+88: app.include_router(campaign_operations_router)
+89: app.include_router(campaign_role_router)
+90: app.include_router(production_studios_router)
+91: app.include_router(storyboard_distribution_router)
+92: app.include_router(support_router)
+93: app.include_router(commercial_router)
+94: app.include_router(billing_router)
+98: def data(record: Any) -> dict:
+102: def audit(db: Session, tenant_id: str, user_id: str, event: str, subject_id: str, details: dict | None = None) -> None:
+106: def member(db: Session, user: User, tenant_id: str, role: str = "viewer") -> Membership:
+110: def target(db: Session, typ: type, tenant_id: str, object_id: str):
+117: def campaign_of(db: Session, tenant_id: str, campaign_id: str) -> Campaign:
+121: def visible_campaign(db: Session, membership: Membership, campaign_id: str):
+128: def done(db: Session, item):
+134: def workspaces(db: Session, user: User):
+143: def homepage():
+148: def health():
+153: def register(payload: RegisterIn, request: Request, db: Session = Depends(get_db)):
+186: def login(payload: LoginIn, request: Request, response: Response, db: Session = Depends(get_db)):
+212: def me(user: User = Depends(current_user), db: Session = Depends(get_db)):
+217: def add_member(tenant_id: str, body: AddMemberIn, user: User = Depends(current_user), db: Session = Depends(get_db)):
+223: def change_client_scope(tenant_id: str, member_id: str, body: ClientScopeIn, user: User = Depends(current_user), db: Session = Depends(get_db)):
+246: def revoke_client_scope(tenant_id: str, member_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+264: def list_clients(tenant_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+270: def create_client(tenant_id: str, body: ClientIn, user: User = Depends(current_user), db: Session = Depends(get_db)):
+280: def list_brands(tenant_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+286: def create_brand(tenant_id: str, body: BrandIn, user: User = Depends(current_user), db: Session = Depends(get_db)):
+297: def list_campaigns(tenant_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+303: def create_campaign(tenant_id: str, body: CampaignIn, user: User = Depends(current_user), db: Session = Depends(get_db)):
+314: def get_campaign(tenant_id: str, campaign_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+320: def build_campaign_plan(tenant_id: str, campaign_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+339: def run_campaign_lab(tenant_id: str, campaign_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+347: def list_tasks(tenant_id: str, campaign_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+354: def list_deliverables(tenant_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+361: def get_working_deliverable(tenant_id: str, deliverable_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+371: def create_deliverable(tenant_id: str, body: DeliverableIn, user: User = Depends(current_user), db: Session = Depends(get_db)):
+385: def submit_deliverable(tenant_id: str, deliverable_id: str, body: dict | None = None, user: User = Depends(current_user), db: Session = Depends(get_db)):
+405: def assess_working_copy(tenant_id: str, deliverable_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+418: def review_deliverable(tenant_id: str, deliverable_id: str, body: DeliverableReviewIn, user: User = Depends(current_user), db: Session = Depends(get_db)):
+469: def ai_strategy(tenant_id: str, campaign_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+477: def list_actions(tenant_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+483: def propose_action(tenant_id: str, body: ActionIn, user: User = Depends(current_user), db: Session = Depends(get_db)):
+494: def review_action(tenant_id: str, action_id: str, body: ReviewIn, user: User = Depends(current_user), db: Session = Depends(get_db)):
+507: def execute_action_disabled(tenant_id: str, action_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+514: def audit_events(tenant_id: str, subject_id: str | None = None, offset: int = Query(0, ge=0),
+524: @app.get("/api/catalog/roles")
+525: def role_catalog(user: User = Depends(current_user)):
+527: return json.loads((ROOT.parent / "catalog" / "agent_roles.json").read_text(encoding="utf-8"))
+--- app/database.py: 203 lines
+34: def identify_sqlite_edition_writer(dbapi_conn, _record):
+42: class Base(DeclarativeBase):
+46: def prepare_database(bind, *, verify_identity=True):
+124: raise RuntimeError("Unsupported database")
+130: ) FROM pg_roles r WHERE rolname=current_user"""))
+149: raise RuntimeError("Rerun the combined migration publisher to install the commercial authority rule")
+157: from migrations.sandbox_contract import BUSINESS_INTAKE, ROLE_DESK, SANDBOX_FENCE
+162: if not conn.scalar(text(ROLE_DESK)):
+174: # The support desk keeps its own version table; a partial install must not start.
+175: from migrations.support_contract import support_installed
+176: if not support_installed(conn):
+177: raise RuntimeError("Run the migration publisher to install the support desk")
+178: # The commercial module keeps its own version table; a partial install must not start.
+179: from migrations.commercial_contract import commercial_installed
+180: if not commercial_installed(conn):
+181: raise RuntimeError("Run the migration publisher to install the commercial module")
+182: # The billing module keeps its own version table; a partial install must not start.
+183: from migrations.billing_contract import billing_installed
+184: if not billing_installed(conn):
+185: raise RuntimeError("Run the migration publisher to install the billing module")
+200: def get_db() -> Generator[Session, None, None]:
+--- migrations/billing_contract.py: 11 lines
+1: """The billing line is installed whole when its own version table exists and holds version 1 alone."""
+6: def billing_installed(conn):
+8: if not conn.scalar(text("SELECT to_regclass('amc_acl.billing_versions') IS NOT NULL")):
+10: return list(conn.scalars(text("SELECT version FROM amc_acl.billing_versions ORDER BY version"))) == [1]
+--- app/security.py: 100 lines
+21: def access_key():
+35: def hash_password(password: str) -> str:
+39: def check_password(password: str, encoded: str) -> bool:
+48: def make_token(device) -> str:
+52: def sign_actor(db, uid):
+59: def sign_challenge(db, uid, purpose, digest):
+66: def current_user(credentials: HTTPAuthorizationCredentials | None = Depends(security), db: Session = Depends(get_db)) -> User:
+90: ROLE_RANK = {"client_viewer": 0, "viewer": 0, "editor": 1, "admin": 2, "owner": 3}
+93: def require_tenant(db: Session, user: User, tenant_id: str, min_role: str = "viewer") -> Membership:
+96: if not membership or (membership.role == "client_viewer" and not membership.client_id) or ROLE_RANK.get(membership.role, -1) < ROLE_RANK[min_role]:
+--- app/access.py: 53 lines
+17: def set_worker_scope(db, client, brand, campaign):
+25: def restore_context(session, transaction, connection):
+33: def set_context(db, *, actor="", tenant="", email=""):
+43: def visible(model, membership: Membership):
+--- app/models.py: 164 lines
+9: def new_id() -> str:
+13: def utcnow() -> datetime:
+17: class User(Base):
+27: class IdentityChallenge(Base):
+37: class Tenant(Base):
+45: class Membership(Base):
+59: class Client(Base):
+70: class Brand(Base):
+85: class Campaign(Base):
+101: class WorkTask(Base):
+117: class Deliverable(Base):
+139: class ActionRequest(Base):
+155: class AuditEvent(Base):
+
+--- tests/test_body_identifier_inventory.py: 312 lines; entries 42
+1: """Row 3 of the negative test matrix is defined by an inventory: every mutating route whose request body carries identifier fields.
+2: 
+3: A field counts when its name ends with `id` or `_ids`, or when its type says identifier whatever its name (a 36-character reference,
+4: or the `Id` pattern); nested body models are walked. Routes and their identifier fields are pinned here, so a new one cannot appear
+5: unnoticed: a new entry needs a sweep or a written reason, a removed one needs an update of this table.
+6: """
+7: 
+8: import types
+9: import typing
+10: 
+11: import fastapi.routing
+12: from fastapi.routing import APIRoute, Mount
+13: from pydantic import BaseModel
+14: 
+15: from app.main import app
+16: 
+17: ID_PATTERN = r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"
+18: PINNED = {
+19:     "POST /api/me/workspaces": (
+20:         "request_id",
+21:     ),
+22:     "POST /api/tenants/{tenant_id}/actions": (
+23:         "campaign_id",
+24:     ),
+25:     "POST /api/tenants/{tenant_id}/brands": (
+26:         "client_id",
+27:     ),
+28:     "POST /api/tenants/{tenant_id}/campaigns": (
+29:         "brand_id",
+30:     ),
+31:     "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/business-desk/grants": (
+32:         "key",
+33:         "subject",
+34:     ),

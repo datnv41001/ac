@@ -1,0 +1,1 @@
+seed 1: 2 of 53 checks RED: counters [124, 121, 2, 45, 0, 24] (the review of the head of the r | facts file agrees with the ledger: counters, item commit, sheet co

@@ -1,0 +1,9 @@
+Add the section of the four sandbox modules to the negative-test matrix and point the remaining gaps of the threat model at a separate item (AD-19)
+
+docs/AMC-SECURITY-NEGATIVE-TEST-MATRIX.md gets a section «Dòng thêm bởi AD-19» right before «## Kiểm lại»: ten rows, one real negative test each, for mandatory rows 1 and 2 (four tests, one per module), row 3 (a client of another tenant named in the body), the «resend» part of row 5 (a request sent again leaves no new audit event and returns the record it made the first time) and row 6 (a sign-off, an approval or an entitlement that no longer counts). Each row names the commit that introduced the test (read from Git) and the result of the test in this run on SQLite and on the PostgreSQL lab (all twenty tests of the four files passed on the lab, sixteen on SQLite). The file keeps its CRLF line endings and every line that was there stays in front of the new section.
+
+tests/test_threat_model_stage3.py gets a second function that reads this section at every run of the default suite: a missing section, a citation of a test that does not exist, a result that is not a pass on the lab, or a missing mandatory row makes it red. It was red before the section existed.
+
+docs/AMC-THREAT-MODEL-STAGE3.md: the two gap rows that pointed at the item itself (T-03, T-06) now point at the item opened for the missing tests.
+
+The document was written and checked by one model in one session; there is no independent review. Nothing under app/, migrations/ or catalog/ is changed.

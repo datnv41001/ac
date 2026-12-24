@@ -1,0 +1,1 @@
+{"test": "tests/test_billing_payments.py::test_two_arrivals_with_one_request_key_collide_in_the_write_of_a_payment_and_of_a_refund", "fixtures": {"test_billing_payments": ["clock", "lab"]}, "plugins": ["agency_fixtures", "conftest"], "arguments": [], "target": {"module": "app.billing_payments", "name": "write_payment", "old": "return True", "new": "return True"}}

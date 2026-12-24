@@ -1,0 +1,17 @@
+Findings of the main session's full read of the records agent's tools of run 129 (one line per finding; counted by command: grep -c "^F[0-9]")
+F1 r129.py: the M3 swap text ended «rồi AD-62» (no such item) — it ends at «…giai đoạn 3).»
+F2 r129.py: the new label of the section-11 contrast row lacked its leading «| » (the row would lose its first pipe)
+F3 r129.py: the «Kiểm thử» regex swallowed the rest of the row — only the exact old clause is swapped
+F4 r129.py: the «Việc kế» history insertion used the first «). » far from the AD-59 clause — inserted at the exact span
+F5 r129.py: the journal row said PR9's link cell changed — only the description cell changed (the link cell, the in_progress cell and the «mở» cell stay)
+F6 r129.py and texts: typed times and counts (the lock times of run 128, the count of journey files needing a server, the page sentences) — read by command
+F7 the count of the counted repairs: the ledger texts said three, the commit messages, the release title and the evidence summary said two — three everywhere, naming the three
+F8 r129_messages.py, r129_item_message.py, texts: numbers typed by hand where the tool says «no number typed by hand» (the probe figures, the part-B row count, the mutation figures) — read from the facts
+F9 r129_spotcheck.py: the check expected three files in the records commit; a run that writes no lesson commits two (253e07b by command) — the check would have gone red after the release
+F10 r129_spotcheck.py: a seeded run exited 0 also when no check went red, so the rehearsal script's exit-status check could not fail
+F11 r129_messages.py: «ra 32» for «rà 32» (spelling of the ledger's term in the records message)
+Findings of the main session's reading of the first own rehearsal preview (run 129; one line each; counted by command: grep -c "^P[0-9]")
+P1 ledger «Việc kế»: the new plan sentence glued onto the rest of the old one («…mở ở đầu lượt 131đề xuất G-10…») and the old span took the closing clause of AD-60 with it (2 -> 1 places; the carried item says 2, 2, 2) — the clause is put back from the old text, asserts after the swap
+P2 archive «Kết quả» (2): a lower-case start and no full stop («(2) đối chiếu bằng lệnh: 14 tiêu chí … 14 đạt (3) Bằng chứng…») — the sentence now stands alone with its figures
+P3 sheet field 15: the appended handoff sentence repeated the clause «từ chối phải có ghi chú» that stands right before it — the clause dropped from the appended sentence
+F12 r129.py: the four journey names of the new section-11 label were typed without a guard against the committed row — asserts added: the first three equal the first cell of the old row in order, the fourth is the one the last cell names

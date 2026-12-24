@@ -1,0 +1,111 @@
+NOTE: /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r126-records-clone exists from an earlier attempt; this attempt clones into /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r126-records-clone-11
+=== setup (attempt 11, CURRENT documents, clone /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r126-records-clone-11) ===
+input copy r126-texts.json: sha256[:16] f7e9bccbb6a2ba42
+input copy r126-item-files.txt: sha256[:16] 6936cee69b2c0619
+input copy agent-126-read.txt: sha256[:16] 5a71bf070fdc7b8e
+input copy r126m-usage-agents.json: sha256[:16] 43bfc68befc863a4
+automation log: COPIED from the REAL logs/AD-59k-automation.log of run 125
+fpcheck-committed placeholder: the brief's AD-59k-fpcheck-committed.out does not exist; copied AD-59k-fp-check-committed.out (same fingerprint)
+runtime check placeholders copied (part A and the item-commit step overwrite them with the REAL checks of the clone)
+fictitious run-begin token (32 hex, not a token of any run) 9f18e7ae4f9fca2e1fe709548202afc6
+lock of this run: item=AD-59 started 2026-12-18T00:45:58 (release of run 125 at 23:27:29: gap 78 minutes)
+model logs: placeholders `before: 0` / `after: 0`; no suite/mutation/migrate placeholder: a documentation run runs no suite
+doccheck logs, dry logs, write log, dupecheck, shape, guard come from the REAL rehearsal steps
+r126-agent-w ready under C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r126-agent-w (documents: CURRENT from tmp/r126-clone via the main session's r126_doc.sh)
+documents taken from: /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r126-clone (CURRENT, commit 12b6307)
+=== part A (rehearsal: the REAL fingerprint check at the head of the clone) ===
+A start 00:55:58
+REHEARSAL: no lock taken (run-begin is the main session's step), no model measure, no automation check
+RESULT: APPROVED
+A end 00:56:02
+=== DOC (the main session's item-commit tool in REHEARSAL mode: current documents, two document checks, item commit) ===
+ docs/IMPLEMENTATION_STATUS.md |   4 +-
+ docs/PR9-TRACEABILITY.md      |   2 +-
+ 3 files changed, 109 insertions(+), 3 deletions(-)
+7cc3655 2026-12-18 00:56:08 +0700 AD-59 billing operations document: Thanh toán giả định, hóa đơn, hoàn tiền và nhắc nợ trong sandbox
+44506d8 2026-12-17 23:27:21 +0700 AD-59 run 125 records: the refusals and `except` branches of part three measured at 13eddc9 (the two copies of the g
+document check (committed tree) exit 0
+the two document checks are identical from line 2 on
+RESULT: APPROVED
+item commit 7cc3655 recorded in /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r126-agent-w/tmp/r126-item-commit-rehearsal.txt
+DOC end 00:56:12
+item commit 7cc3655
+tool in workspace identical: run_close.py
+tool in workspace identical: run_docs_lib.py
+tool in workspace identical: r126.py
+tool in workspace identical: r126_messages.py
+tool in workspace identical: r126_spotcheck.py
+tool in workspace identical: r126_evidence.py
+tool in workspace identical: r126_title.py
+tool in workspace identical: r126_previewdiff.py
+=== dry run of r126.py — part C without WRITE=1 stops here for the preview reading ===
+REHEARSAL: the model after-measure is NOT taken (its tool lists Docker containers; off limits in the records rehearsal); the placeholder of the setup stands
+dry run exit 0 (log /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r126-agent-w/logs/AD-59l-dry-1.out)
+r126: ledger lines 17, archive lines 1, lesson lines 0, problems 0
+dry run complete
+STOP HERE: the main session reads /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r126-agent-w/tmp/r126_preview.txt span by span, then re-runs with WRITE=1
+C end 00:56:14
+preview lines: 30
+=== preview diff against the records of run 125 (read by the main session in the real run) ===
+206 lines (207 wrapped), 50622 chars -> r126-previewdiff.txt
+=== part C (WRITE=1: real write on the clone, dupecheck, shape check, guard, messages, records commit) ===
+written
+record documents with 0 unterminated rows: 3
+guard counters from the closing: GUARD 126 124 2 45 3 27 62 25
+protected ledger sections identical to HEAD: 6
+sections changed: ['## 0. Trạng thái hiện tại', '## 7. Hạng mục', '## 8. Phiếu hạng mục đang làm', '## 12. Bảng điều khiển và chi phí']
+archive numstat: 0 removed, 1 added
+token and secret scan of the diff: clean
+counters [126, 124, 2, 45, 3, 27] | items 62 | DONE 25
+records subject: 538 chars | body 2346 chars | head 7cc3655 | message at C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r126-agent-w\tmp\r126-commit-msg-records.txt
+eee670a 2026-12-18 00:56:38 +0700 AD-59 run 126 records: the operations handbook docs/BILLING-OPERATIONS.md and the SAA-05 lines o
+7cc3655 2026-12-18 00:56:08 +0700 AD-59 billing operations document: Thanh toán giả định, hóa đơn, hoàn tiền và nhắ
+44506d8 2026-12-17 23:27:21 +0700 AD-59 run 125 records: the refusals and `except` branches of part three measured at 13eddc9 (the
+REHEARSAL END (no backup, no release)
+C end 00:56:38
+=== release simulated (backup/HEAD updated, fictitious lock removed, fictitious release log) ===
+=== spot check (REAL documents, CURRENT clone) ===
+ok  no suite, no append, no migrate log of this label exists (0 found)
+ok  the code tree still equals the tree of the floor 13eddc9 (6 files since, all docs/)
+ok  counters [126, 124, 2, 45, 3, 27] (no lockless run happened between the runs: the tally fold stays)
+ok  the note of the review counter keeps review 15 of run 123 (no reset this run)
+ok  «Lịch»: the review clause keeps review 15 with review 16 at run 131, the totals in words read 126 and 124, the two latest runs are 125 and 126 with the gap
+ok  «Lượt trước» names this run with its times, the item commit, the document check and the floor that stays, and says no model call and no fingerprint
+ok  «Lượt trước» carries the repair sentence of this run's read (the third file of the floor commit named), the carried block with the rewritten decision item and the run-125 history
+ok  «Lượt trước» re-verifies the still-open items by command (1755 in «Lịch», 1756 in the two archive rows, the +17 commit message, the three end labels of run 113) and ends with the application state
+ok  «Hạng mục đang làm»: AD-59 IN_PROGRESS, the document sentence inserted after the page sentence, the plan now names the page run of 127 and review 16 / ra 32 at 131
+ok  «Việc kế»: the plan head names the page run of 127 with the page files, the carried decision count 12 stands, review 16 and ra 32 open at 131
+ok  «Kế tiếp»: the run-126 segment appended to the last segment with the item commit, the names and the floor numbers
+ok  «Fingerprint runtime» stands as run 125 wrote it (no append this run)
+ok  «Sàn test»: the head keeps the floor head of run 125 (23:26 ngày 17/12/2026, cây 13eddc9) and its numbers 1319/798/521/43 and now names THREE files
+ok  «Sàn test»: the demoted run-124 entry and the older entries keep their text (the row only gained the third file in its head)
+ok  «Kiểm thử», «Lab», «Bộ đầy đủ có PostgreSQL» and the item summary row stand as run 125 wrote them
+ok  section 7: AD-59 still IN_PROGRESS with the documents named and the page run still to come
+ok  sheet: field 5 names the item commit over the records of run 125 with the fingerprint kept and the floor kept, field 10 the document progress, field 13 the handbook written before closing, field 14 the tools, field 15 the handoff to the
+ok  only fields 5, 10, 13, 14, 15 grew ({'5': 561, '10': 351, '13': 337, '14': 196, '15': 791}), field 10 within the cap of 700
+ok  checkpoint: written at 00:56 on 18/12/2026, priority of run 127 (the page that shows the note), the run-126 sentence before the run-125 sentence, review 16 and ra 32 at 131, the pointers of «Bắt đầu bằng» swapped
+ok  items 62: {'BLOCKED-OWNER': 3, 'DONE': 25, 'IN_PROGRESS': 1, 'OPEN': 33}
+ok  journal: the row of run 126 on top (6 cells), then the row of run 125 with the erratum under it, then run 124
+ok  part B: no decision row added by this run, the name count of the AD-59 rows is 13 (the number the carried item now states)
+ok  no measurement row and no fingerprint-table row added by this run (the archive gained the journal row only)
+ok  the lessons file untouched by this run (no lesson)
+ok  committed document check: tree 7cc3655 uncommitted=0, 310 of 310 names, 29 statements ok
+ok  the working-tree check agrees (tree 44506d8 uncommitted=3, identical from line 2 on)
+ok  the handbook carries the five sections of docs/PR16-ONBOARDING.md in its order and a title naming AD-08, AD-59 and SAA-05
+ok  model calls before and after: 0
+ok  automation log: one IDENTICAL line, enabled 1, status active; the masked lock copy names item AD-59
+ok  runtime lock file carries 223 fingerprints, newest 8102935b98cf…, both checks APPROVED, no append log
+ok  the release of run 125 and the release of this run are both in the workspace logs
+ok  facts file agrees with the ledger: counters, item commit, floor, doccheck numbers, no append, items tally
+ok  the reader report of this run sits in the workspace tools and states the full coverage
+RESULT: spot check 39 ok, 0 red
+=== spot check with the seeds (each must go red) ===
+seed 1: 2 of 39 checks RED: counters [127, 124, 2, 45, 3, 27] (no lockless run happened between the runs: the tally fold stays)
+seed 2: 2 of 39 checks RED: journal: the row of run 126 on top (6 cells), then the row of run 125 with the erratum under it, then run 124
+seed 3: 1 of 39 checks RED: «Lượt trước» carries the repair sentence of this run's read (the third file of the floor commit named), the carried block with the rewritten decision item and the r
+seed 4: 1 of 39 checks RED: «Hạng mục đang làm»: AD-59 IN_PROGRESS, the document sentence inserted after the page sentence, the plan now names the page run of 127 and review 16 / ra 32 at 131
+seed 5: 1 of 39 checks RED: «Sàn test»: the head keeps the floor head of run 125 (23:26 ngày 17/12/2026, cây 13eddc9) and its numbers 1319/798/521/43 and now names THREE files
+=== evidence (post-release tool on the simulated release) ===
+evidence of run 126: 24 files incl. summary-lines-126.txt and labels-126.txt; tools hashed: 8; evidence files hashed: 26; dry logs: 1 (1 ran through, 0 stopped); hold 640 s
+skipped: ['skip backup-126.log (AD-59l-backup.log absent)', 'skip release-title-126.txt (r126-release-title.txt absent)', 'skip release-text-126.txt (r126-release-text.txt absent)', 'skip item-commit-126.txt (r126-item-commit.txt absent)']
+rehearsal REAL (attempt 11) end 00:56:45

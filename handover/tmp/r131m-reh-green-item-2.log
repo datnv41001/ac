@@ -1,0 +1,27 @@
+=== 15:50:13 case green-item attempt 2
+texts of the main session (both shapes in one file): REAL copy of r131-texts.json (sha256[:16] efe5bf4c6cfb66f1)
+fictitious run lock: item=AD-61 started 2026-12-18T15:48:20 (release of run 130 at 11:20:34: gap 267 minutes); token fictitious
+item inputs: the REAL r131-item-files.txt, r131-doc-ready.txt and r131-matrix-row.txt of the tests agent
+=== 15:50:20 part A (rehearsal)
+A start 15:50:21
+REHEARSAL: no lock taken (run-begin is the main session's step), no model measure, no automation check, no facts scripts (the placeholder facts stand)
+RESULT: APPROVED
+A end 15:50:27
+=== 15:50:27 part ITEM (real)
+ tests/test_support_desk.py | 69 ++++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 180 insertions(+)
+tree of the item commit == tree of the clone commit: daa749535fc3177a309614e96da784303cf17699
+RESULT: APPROVED
+d4d3a18 2026-12-18 15:51:23 +0700 AD-61 part one tests: the author clause of the two pointer triggers and the clock overwrite of the incident trigger 
+88b5a33 2026-12-18 11:20:26 +0700 AD-61 run 130 records: AD-61 opened by its 15-field sheet in section 8 before any code (first design decision in arc
+ITEM end 15:51:26
+real logs seeded: lab 31 passed in 83.68s (0:01:23), mutations 6 lines KILLED, default 801 passed, 524 skipped, 43 subtests passed in 741.24s (0:12:21) (lock 15:48:20, tree d4d3a18)
+=== 15:51:26 part C dry (real)
+dry run exit 1 (log /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r131-rec-w/logs/AD-61b-dry-1.out)
+facts of run 131 measured (item shape): closing facts at C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r131-rec-w\tmp\r131-closing-facts.json, selected texts at C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r131-rec-w\tmp\r131-texts
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r131-rec-w\tmp\r131.py", line 342, in <module>
+    assert order[0].startswith("**Rà 32 (lần thứ tư") and order[1].startswith("**Rà 32 (lần thứ ba"), order
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['**Rà 32 (ghi ở lượt 10:24 ngày', '**Rà 32 (lần thứ hai; ghi ở lư', '**Rà 32 (lần thứ ba; ghi ở lượ', '**Rà 32 (lần thứ tư; ghi lúc 1']
+DRY RUN FAILED (1)
+DRY FAILED (1)

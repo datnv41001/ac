@@ -1,0 +1,214 @@
+=== routes: storyboard-edition
+=== test file: 237 lines
+1: """Run a scoped WF-08 edition into an actual Studio intake and restricted CRM on PostgreSQL."""
+2: 
+3: from base64 import b64decode
+4: from copy import copy
+5: from hashlib import sha256
+6: import json
+7: import os
+8: from pathlib import Path
+9: from uuid import uuid4
+10: 
+11: import pytest
+12: 
+13: from app import c3_assets, c3_skill_library, c3_studio, campaign_channels
+14: from app.knowledge_store import canonical, digest
+15: from app.revision_qa import content_digest
+16: from c3_fixtures import capture, withdraw
+17: from knowledge_fixtures import accepted
+18: from migrations.apply import publish_registry
+19: from test_c3_authority import doc_and_decision
+20: from test_channel_editions import commission
+21: from test_claim_desk import reader
+22: from test_registry import PG, policy, pool as registry_pool
+23: from test_role_qa_rollout import post_output
+24: from test_video_storyboard import CASES, ROOT, start, work
+25: from test_workforce import DATA
+26: 
+27: pool = registry_pool
+28: 
+29: 
+86: @pytest.mark.parametrize("release", [1, 2], ids=["legacy", "content-handoff"])
+87: def test_connected_distribution(pool, release):
+88:     run_connected_distribution(pool, release, evidence_dir=os.environ.get("AMC_CONNECTED_EVIDENCE"))
+89: 
+90: 
+91: def run_connected_distribution(pool, release, *, inspect_intake=None, evidence_dir=None):
+92:     lab, api = pool, pool.api
+93:     case = next(c for c in CASES if c["id"] == "index-tray")
+94:     case = case | {"objective": "Nhận yêu cầu báo giá " + case["product"]}
+95:     args = {}
+96:     if release == 2:
+97:         from test_storyboard_brief import case_input
+98:         case, overrides = case_input(case)
+99:         args = {"release": "WF-08/video-storyboard@2", "intent_overrides": overrides}
+100:     base, owner, buyer, prep, snap, queued = start(lab, case, **args)
+101:     rid = queued["id"]
+102:     trace_url = base + "/workforce/runs/" + rid
+103:     states = [queued]
+104:     for stage in ("director", *(["content"] if release == 2 else []), "storyboard"):
+105:         work(lab, rid, stage, states)
+106:     trace = accepted(api.get(trace_url, headers=owner["headers"]))
+107:     raw = json.loads(trace["checkpoints"][-1]["output"]["text"])
+108:     board_doc, original = doc_and_decision(lab, base, owner, rid)
+109:     def document_bytes():
+110:         documents = accepted(api.get(base + "/deliverables", headers=owner["headers"]))
+111:         doc = next(d for d in documents if d["id"] == trace["deliverable_id"])
+112:         return {"title": doc["title"], "preview": doc["content"]["client_preview"]}
+113: 
+114:     first_document = document_bytes()
+115:     assert content_digest(**first_document) == original["expected_content_digest"]
+116:     qa = reader(api, owner, "admin")
+117:     terms = {k: v for k, v in original.items() if k.startswith("expected_")}
+118:     edition = accepted(api.post(trace_url + "/storyboard-edition", headers=owner["headers"], json=terms | {"hook_variant": "audience"}))
+119:     current = dict(expected_qa_revision=edition["revision"], expected_content_digest=edition["content_digest"])
+120:     accepted(api.post(board_doc + "/submit", headers=owner["headers"]))
+121:     accepted(api.post(board_doc + "/review", headers=qa["headers"], json=original | current))
+122:     signed_document = document_bytes()
+123:     assert content_digest(**signed_document) == current["expected_content_digest"]
+124:     landing_path, landing, plan = approved_destination(lab, base, owner, buyer, prep, snap, qa)
+125:     root = landing_path + "/storyboard-distributions"
+126:     evidence = {"request_scope": "authenticated synthetic", "release": release, "states": states, "worker_journal": trace["journal"],
+127:                 "raw_checkpoint": trace["checkpoints"][-1], "edition_receipt": edition["receipt"],
+128:                 "task_intent": snap["projection"]["task_intent"], "rejected": {},
+129:                 "qa_documents": {"raw": first_document, "approved": signed_document}}
+130:     if release == 2:
+131:         content = next(c for c in trace["checkpoints"] if c["skill"] == "content")
+132:         handoff = json.loads(content["output"]["sections"]["content_handoff"])
+133:         assert digest(canonical(handoff)) == content["output"]["text"] == raw["content_handoff_digest"]
+134:         assert raw["content_handoff_digest"] == edition["storyboard"]["content_handoff_digest"]
+135:         assert handoff["manifest"] == raw["source_refs"]["manifest"]
+136:         evidence["content_checkpoint"] = content
+137: 
+138:     def put(url, data, actor=owner):
+139:         return api.post(url, headers=actor["headers"], json=data)
+140: 
+141:     def reject(name, response, code):
+142:         assert response.status_code == code, response.text
+143:         evidence["rejected"][name] = code
+144: 
+145:     body = dict(request_id=uuid4().hex, storyboard_document_id=trace["deliverable_id"], expected_run_id=rid,
+146:                 expected_revision=edition["revision"], expected_content_digest=edition["content_digest"],
+147:                 expected_landing_digest=landing["digest"], style="parts")
+148:     reject("other_customer", put(root, body, lab.cases[1][2]), 404)
+149:     reject("foreign_tenant", put(root, body, lab.y), 404)
+150:     if release == 2:
+151:         # One agency owner can read both customers. Even identical synthetic
+152:         # briefs and product names must never join across the two client IDs.
+153:         other = copy(lab)
+154:         other.cases = [lab.cases[1], lab.cases[0], *lab.cases[2:]]
+155:         _, _, _, _, _, foreign = start(other, case, **args)
+156:         for stage in ("director", "content", "storyboard"):
+157:             work(other, foreign["id"], stage, [])
+158:         foreign_doc, foreign_qa = doc_and_decision(other, base, owner, foreign["id"])
+159:         reject("agency_owner_cross_client_source", put(root, body | {
+160:             "expected_run_id": foreign["id"], "storyboard_document_id": foreign_doc.rsplit("/", 1)[-1],
+161:             "expected_revision": foreign_qa["expected_qa_revision"], "expected_content_digest": foreign_qa["expected_content_digest"]}), 404)
+162:     reject("stale_revision", put(root, body | {"expected_revision": original["expected_qa_revision"]}), 412)
+163:     binding = accepted(put(root, body))
+164:     assert accepted(put(root, body)) == binding
+165:     reject("reused_request_changed_style", put(root, body | {"style": "route"}), 409)
+166:     dist = root + "/" + binding["id"]
+167:     visit_req = {"request_id": uuid4().hex}
+168:     reject("unsigned_preview", put(dist + "/visits", visit_req), 409)
+169:     files = {}
+170:     for name, checksum in binding["preview"]["renderer"]["files"].items():
+171:         artifact = accepted(api.get(dist + "/files/" + name, headers=qa["headers"]))
+172:         files[name] = b64decode(artifact["base64"])
+173:         assert sha256(files[name]).hexdigest() == checksum
+174:     decision = {"expected_digest": binding["distribution_digest"], "note": "Đã đối chiếu khung hình, phụ đề và bản trang đích."}
+175:     reject("self_approval", put(dist + "/approve", decision), 409)
+176:     assert accepted(put(dist + "/approve", decision, qa)) == accepted(put(dist + "/approve", decision, qa))
+177:     current_view = accepted(api.get(dist, headers=owner["headers"]))
+178:     assert current_view["storyboard"]["run_id"] == rid and current_view["landing"]["plan_id"] == plan["id"]
+179:     files["landing.html"] = b64decode(accepted(api.get(landing_path + "/files/landing.html", headers=owner["headers"]))["base64"])
+180:     assert sha256(files["landing.html"]).hexdigest() == current_view["landing"]["file_digest"]
+181:     visit = accepted(put(dist + "/visits", visit_req))
+182:     assert visit == accepted(put(dist + "/visits", visit_req))
+183:     contract = landing["master"]["intake_contract"]
+184:     answers = {f["id"]: f["minimum"] if f["type"] == "integer" else f["options"][0]["value"] for f in contract["fields"]}
+185:     form = {"request_id": uuid4().hex, "visit_id": visit["entity_id"], "contract_digest": contract["digest"], "consent": True, "answers": answers}
+186:     reject("unbound_submission_for_connected_visit", put(landing_path + "/submissions", form), 409)
+187:     submission = accepted(put(dist + "/submissions", form))
+188:     assert submission == accepted(put(dist + "/submissions", form))
+189:     reject("replay_as_unbound_submission", put(landing_path + "/submissions", form), 409)
+190:     source = submission["value"]["landing_source"]
+191:     assert source == visit["value"]["landing_source"] and source["storyboard_distribution"]["id"] == binding["id"]
+192:     campaign = base + "/campaigns/" + plan["campaign_id"]
+193:     desk = campaign + "/business-desk"
+194:     operator = reader(api, owner, "editor")
+195:     accepted(put(desk + "/grants", {"key": uuid4().hex, "subject": operator["id"], "role": "marketing_operator",
+196:                                     "enabled": True, "expected_revision": 0}))
+197:     inbox = accepted(api.get(desk + "/marketing_operator/inbox", headers=operator["headers"]))
+198:     crm = next(i for i in inbox["items"] if i["value"]["id"] == submission["entity_id"])
+199:     assert crm["value"]["intake"]["answers"] == answers and crm["value"]["landing_source"] == source
+200:     revisions = accepted(api.get(campaign + "/engine/planner", headers=owner["headers"]))["revisions"]
+201:     signed_plan = next(p for p in revisions if p["id"] == plan["id"] and p["status"] == "approved")
+202:     sandbox = accepted(api.get(campaign + "/sandbox", headers=owner["headers"], params={"measurement_plan_id": signed_plan["id"]}))
+203:     observations = sandbox["optimization"]["evidence"]
+204:     metric = sandbox["intake_measurement"]
+205:     primary = signed_plan["measurement_plan"].get("primary")
+206:     assert signed_plan["digest"] == plan["digest"] == observations["plan_digest"]
+207:     assert observations["plan_id"] == plan["id"] and observations["source"] == "sandbox_rfq_receipts"
+208:     assert primary is None and signed_plan.get("measurement_contract") is None and "primary_measurement" not in observations
+209:     assert metric["window"] == "approved_plan_lifetime" and metric["landing_visits"] == metric["valid_submissions"] == 1
+210:     assert metric["manual_requests"] == metric["orders"] == 0
+211:     if inspect_intake is not None:
+212:         inspect_intake(pool, owner, operator, plan, signed_plan, visit, submission, metric, contract)
+213:     if release == 2:
+214:         changed = accepted(put(trace_url + "/storyboard-edition", current | {
+215:             "mode": "controlled_hook", "hook_variant": "style_alternate",
+216:             "distribution": {"landing_did": current_view["landing"]["document_id"], "landing_pid": landing["id"],
+217:                              "distribution_id": binding["id"]}}))
+218:         evidence["offline_comparison"] = changed["receipt"]["comparison"]
+219:         reject("stale_distribution_after_edit", put(dist + "/visits", visit_req), 409)
+220:     else:
+221:         withdraw(api, owner, prep)
+222:         reject("withdrawn_source", put(dist + "/visits", visit_req), 409)
+223:     evidence.update(distribution=current_view, visit=visit, submission=submission, crm=crm, measurement=metric,
+224:                     measurement_authority={"approved_plan_id": signed_plan["id"], "plan_digest": signed_plan["digest"],
+225:                                            "plan_approval": signed_plan["approval"], "landing_manifest": signed_plan["manifests"]["landing"],
+226:                                            "measurement_plan": signed_plan["measurement_plan"], "sandbox_evidence": observations},
+227:                     creative_effectiveness=None, primary_kpi=primary, paid_media_spend=0)
+228:     if evidence_dir:
+229:         dest = Path(evidence_dir) / f"wf08-v{release}"
+230:         dest.mkdir(parents=True, exist_ok=False)
+231:         for name, data in files.items():
+232:             (dest / name).write_bytes(data)
+233:         if release == 2:
+234:             (dest / "content-handoff.json").write_text(json.dumps(handoff, ensure_ascii=False, indent=2) + "\n", encoding="utf8", newline="\n")
+235:         for name, item in (("receipt", evidence), ("worker-board", raw), ("approved-edition", edition["storyboard"])):
+236:             (dest / (name + ".json")).write_text(json.dumps(item, ensure_ascii=False, indent=2) + "\n", encoding="utf8", newline="\n")
+237: 
+=== ledger section 9 heads
+247: ## 9. Milestone hiện tại và tiêu chí
+248: 
+249: **M1 · Luồng Mộc, bước truy nguồn và bàn giao tài liệu Strategy Hà Nội (đã chốt ở L3 lúc 18:50 ngày 11/12/2026).** `AD-01` → `AD-02` → `AD-03`. Đây từng là việc hiện tại, không phải mục tiêu cố định của lịch; đã xong thì việc kế được xác định từ trạng thái toàn sản phẩm, là M2 ở dưới. Fixture Hà Nội và Mộc chỉ là một hành trình 
+250: 
+251: - AD-01: WF-03 thực sự dùng kế hoạch Hà Nội v1 đã duyệt (mục tiêu "Tăng yêu cầu báo giá tấm gỗ cho dự án phòng thu", thời hạn 14 ngày) để tạo tài liệu Strategy. Lưu campaign ID, plan ID, revision, run ID, deliverable ID, checkpoint và usage thực tế theo contract. Đã có first return hợp lệ thì dùng lại; không chạy lại chỉ để có k
+252: - AD-02: QA đúng revision và digest của chính tài liệu vừa tạo. Bàn giao qua đường ứng dụng tới người nhận thử nghiệm trong lab. Sau tải lại, người nhận mở đúng tài liệu, thấy đúng mục tiêu và thời hạn 14 ngày của v1, truy ngược được tới v1. Kiểm riêng ba trường hợp dễ nhầm: v2 Hà Nội đang chờ duyệt với thời hạn 21 ngày; tài liệ
+253: - AD-03: Ghi bằng chứng để reviewer đi từ bản người nhận nhìn thấy, qua bản đã QA, lượt tạo, về kế hoạch đã duyệt; nêu rõ mắt xích đã kiểm và còn thiếu. Đạt ở lượt định kỳ 14:07 ngày 11/12/2026, mức L3 trong lab: công cụ `scripts/provenance_chain.py` kiểm chuỗi trên bằng chứng của lần chạy 13:44 và cơ sở dữ liệu lab, 13 mắt xích
+254: **M1 chốt lúc 18:50 ngày 11/12/2026 ở mức L3 trong phòng lab.** Ba hạng mục đạt tín hiệu; báo cáo tám câu ở lưu trữ phần A. Trong lúc chốt đã lộ và sửa một hồi quy của chính AD-02 (AD-43, lượt 14:39). Việc còn lại của luồng: AD-39, AD-40, AD-42; ba phép thử chạy mã của revision lịch sử còn đỏ trên lược đồ 27 (AD-44); hệ quả triể
+255: **M2 · Năng lực AI: đo thật và quyết định model.** `AD-25` → `AD-34` → `AD-46` → `AD-35` (đã đo đủ tám brief ở hai trạng thái máy chủ, chờ chủ dự án; `AD-48` đã đóng ở lượt 21:45; `AD-49` và `AD-50` chờ chủ dự án; `AD-51` mở) → `AD-36` đóng ở lượt 00:10 ngày 12/12/2026, mức L2; phần còn lại của M2 chờ chủ dự án. Năng lực AI là t
+256: 
+257: - AD-25: ít nhất ba lượt chạy WF-03 trên cùng một brief; ghi tỉ lệ hoàn thành, token, độ trễ, tỉ lệ bản phải sửa; giữ first return; không kết luận ổn định từ một lần chạy. Đạt ở lượt định kỳ 18:57 ngày 11/12/2026, mức L3 trong lab: năm lần chạy, 5/5 hoàn thành, 5/5 bản phải sửa; dụng cụ đo và số liệu ở lưu trữ phần D và E (`$W/e
+258: - AD-34: bảng 21 tiêu chí; mỗi tiêu chí ghi dụng cụ đo đã có trong repo hoặc "chưa có"; nêu bộ holdout và công cụ nào dùng lại; đề xuất phần phải xây. Repo đã có bộ holdout 50 brief, rubric pilot và sổ năng lực; kiểm kê trước khi tạo mới. Đạt ở lượt định kỳ 19:58 ngày 11/12/2026, mức L3 trong lab: `docs/AMC-AI-CAPABILITY-BENCHMA
+259: - AD-46: thứ tự dữ kiện trong snapshot đã duyệt theo mã hiệu revision thay vì theo brief làm đầu vào mô hình đổi giữa các lần chạy (đo ở AD-25). Cần quyết định kèm phép thử; nếu đổi thứ tự thì đo lại trên bộ holdout trước khi ghi nhận. Làm trước AD-35 để số đo ổn định giữa các lần không lẫn với thứ tự dữ kiện. Đã quyết và sửa ở 
+260: - AD-35: điểm của model trình diễn theo từng tiêu chí đo được bằng máy; lỗi điển hình có trích dẫn; token và độ trễ; so với baseline tất định. Tiến độ ở lượt 20:56, mức L3 trong lab: 8 brief WF-03 × ba lần = 24 lần chạy, 72 lượt gọi; 24/24 có bản đầu, 24/24 bản đầu phải sửa; 38 lỗi lặp ở ba trường; 118 câu chưa giải quyết; khoản
+261: - AD-36: gói XD-02 đủ 11 trường với số đo của AD-25 và AD-35 và giá đã tra, có nguồn. Đạt ở lượt định kỳ 00:10 ngày 12/12/2026, mức L2: `docs/AMC-DECISION-PACKAGES.md` (XD-02 và bảng giá), nguồn ở lưu trữ phần C, chi tiết ở phần E.
+262: - Sau M1, trước M2, vẫn theo lộ trình của dự án: bàn giao brief và nguồn cho Strategy rồi quyết định Strategy.
+263: 
+264: Sau M2: M3 · bảo mật bắt buộc (`AD-04` → `AD-05`), rồi bốn module làm trong sandbox (`AD-06` đến `AD-09`). Ghi tiêu chí vào đây trước khi bắt đầu.
+265: **Tiêu chí của M3 (ghi ở lượt 00:22 ngày 12/12/2026, trước khi bắt đầu hạng mục đầu tiên; không đổi tiêu chí đã có ở trên).** M3 đạt khi: (1) ma trận tám phép thử âm bắt buộc ↔ phép thử hiện có nằm trong repo, mọi phép thử dẫn đến đều có thật, dòng thiếu được nêu (AD-04); (2) mỗi dòng thiếu ở tài liệu ma trận có phép thử chạy đư
+266: 
+267: **Rà 32 (ghi ở lượt 10:24 ngày 12/12/2026; chi tiết ở lưu trữ phần A).** Lộ trình giữ thứ tự đã có: M3, rồi bốn module trong sandbox (AD-06 đến AD-09), rồi các giai đoạn sau. Khoảng cách tới mục tiêu, theo thứ tự trọng yếu: năng lực AI chờ quyết định XD-02; người dùng thật chưa có (L4 đến L6 cần họ); M3 còn tiêu chí (2). Nhu cầu
+268: 
+269: - AD-04: đối chiếu tám phép thử âm bắt buộc với phép thử hiện có; ma trận phép thử → test, dòng thiếu được nêu. Đạt ở lượt định kỳ 00:22 ngày 12/12/2026, mức L2: [`AMC-SECURITY-NEGATIVE-TEST-MATRIX.md`](AMC-SECURITY-NEGATIVE-TEST-MATRIX.md); «có» 2 dòng, «một phần» 4 dòng, «chưa có» 2 dòng; 9 dòng thiếu xếp cho AD-05; chi tiết ở
+270: 
+271: **Khi đóng một milestone, hoặc khi còn dưới năm hạng mục OPEN.** Đối chiếu lại toàn bộ điều lệ (49 module, 37 vai trò, 24 workflow), 18 nhóm nghiệp vụ ở phần F, 10 hành trình ở phần G, tiêu chí năng lực AI ở phần H của Master Instructions và điều kiện nghiệm thu. Ghi việc còn thiếu thành hạng mục mới ở mục 7. Hạng mục trong sổ c
+272: 
+273: **Báo cáo khi đóng milestone.** Ghi ở lưu trữ phần A; chỉ trả lời bằng bằng chứng, chưa đo thì ghi "chưa đo". (1) Người dùng nào được hưởng lợi? (2) Họ có thể giao công việc gì cho AMC? (3) AMC thực hiện công việc đó như thế nào? (4) Đầu ra có sử dụng được không? (5) Có cần con người làm lại không? (6) Điều gì chưa được chứng mi
+274: 
+275: Đã có bằng chứng: plan v1 → brief → manifest → phiếu xếp việc → run (`tests/browser_strategy_provenance.py`); worker pool thực thi run trên mô hình ghim, ba checkpoint, tài liệu `submitted` (`tests/browser_strategy_model_return.py`); sửa bản, ký độc lập, duyệt QA, bản cho khách, chia sẻ, trang nhận của khách mang khối kế hoạch v
+276: 

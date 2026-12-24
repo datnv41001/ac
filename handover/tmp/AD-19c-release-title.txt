@@ -1,0 +1,1 @@
+Đóng AD-19 ở mức L3 trong lab: ma trận phép thử âm có mục riêng của bốn module, mỗi dòng dẫn tới một phép thử có thật; mở AD-61 cho phần phép thử còn thiếu

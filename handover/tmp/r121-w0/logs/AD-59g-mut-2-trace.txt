@@ -1,0 +1,6 @@
+RED
+swapped: module app.billing_balance.preview_change, Dependant .call, Dependant .call
+A stopped subscription does not change its plan
+assert 'cancelled' in 'a stopped subscription does not change its plan'
+ +  where 'a stopped subscription does not change its plan' = <built-in method lower of str object at 0x0000021B2A46F150>()
+ +    where <built-in method lower of str object at 0x0000021B2A46F150> = 'A stopped subscription does not change its plan'.lower

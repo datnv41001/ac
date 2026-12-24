@@ -1,0 +1,11 @@
+tests/browser_customer_assets.py
+tests/browser_delivery.py
+tests/browser_device_context.py
+tests/browser_influence_execution.py
+tests/browser_product_guide.py
+tests/browser_service_landing_edit.py
+tests/browser_stale_invitation.py
+tests/browser_strategy_model_return.py
+tests/browser_strategy_provenance.py
+tests/browser_visual_checks.py
+tests/browser_workspace_journey.py

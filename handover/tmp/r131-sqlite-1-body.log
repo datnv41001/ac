@@ -1,0 +1,19 @@
+..s.s.s.s.ss.s.s.s.ss..s.s.s.ss                                          [100%]
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_commercial.py:78: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_commercial.py:131: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_commercial.py:222: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_commercial.py:267: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_commercial.py:355: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_commercial.py:388: Real version table and startup check required
+SKIPPED [1] tests\test_influence.py:107: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_influence.py:187: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_influence.py:235: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_influence.py:412: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_influence.py:470: Real version table and startup check required
+SKIPPED [1] tests\test_support_desk.py:94: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_support_desk.py:170: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_support_desk.py:271: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_support_desk.py:320: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_support_desk.py:362: Real version table and startup check required
+15 passed, 16 skipped in 26.95s

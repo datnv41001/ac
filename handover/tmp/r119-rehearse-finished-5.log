@@ -1,0 +1,60 @@
+=== setup (finished) ===
+pre-lock rehearsal logs copied: 13
+lab version reads: copies of the real read before the lock stand for both reads of the lock phase
+lock of this run: item=AD-59 started 2026-12-16T04:08:16 (release of run 118 at 03:13:16: gap 55 minutes)
+default-suite log: complete, 1269/775/494/43, mtime lock + 39 minutes (finished mode)
+placeholder lab/model/automation logs written; sqlite-1.log, ruff.log, fp checks, sheet-write, write, guard, docshape, dupecheck, dry logs come from the REAL rehearsal steps
+r119-w ready under C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r119-w
+=== part A (rehearsal: the REAL fingerprint check at the head) ===
+A start 04:52:53
+REHEARSAL: no lock taken, no model measure, no automation check
+RESULT: APPROVED
+A end 04:52:54
+=== SHEET (real amendment + commit on the clone) ===
+sheet growth in whole-run characters: field 8 +1847, field 9 +303, field 11 +286 (cap 500, note budget left 214); fields 10 and the rest stand at 0
+r119s: ledger lines 3, archive lines 0, lesson lines 0, problems 0
+written
+sheet commit f566a8a (2026-12-16 04:52:54 +0700) written to r119-sheet-commit.txt
+f566a8a AD-59 run 119 sheet: part two written into fields 8, 9 and 11 before the code (proration preview, trial, credits, 003_balance.sql, tests)
+SHEET end 04:52:55
+=== FP (real check APPROVABLE + real append + real targeted tests on SQLite) ===
+?? migrations/billing/003_balance.sql
+?? tests/test_billing_balance.py
+RESULT: APPROVABLE
+RESULT: APPROVED
+Record this fingerprint, the commit and the reason in the development ledger.
+RESULT: APPROVED
+sqlite targeted exit 0
+SKIPPED [1] tests\test_billing_invoicing.py:594: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+20 passed, 15 skipped in 8.90s
+pytest exit=0
+REHEARSAL END (no lab up/migrate, no lab arm; the placeholder lab log stands)
+FP end 04:53:13
+=== the lab placeholder takes the REAL numbers of the SQLite run and the sheet commit (before COMMIT reads them) ===
+lab placeholder rewritten: tree f566a8a+part2, 35 passed on the lab arm
+=== COMMIT (real ruff + real item commit + the committed-tree check) ===
+ tests/test_body_identifier_inventory.py |  6 +++
+ 12 files changed, 233 insertions(+), 8 deletions(-)
+03d1107 2026-12-16 04:53:15 +0700 AD-59 part two code: proration preview, trial and credits — 003_balance.sql raises the billing line to [1, 2, 3]
+f566a8a 2026-12-16 04:52:54 +0700 AD-59 run 119 sheet: part two written into fields 8, 9 and 11 before the code (proration preview, trial, credits, 00
+046bb7a 2026-12-16 03:13:10 +0700 AD-59 run 118 records: mutations of the except branches measured (10 of 10 killed) and the acceptance journey of par
+COMMIT end 04:53:15
+re-stamped 10 logs of the rehearsal workspace: append at 04:49:30, default suite last at 04:53:10
+tool in workspace identical: run_close.py
+tool in workspace identical: run_docs_lib.py
+tool in workspace identical: r119.py
+tool in workspace identical: r119_messages.py
+tool in workspace identical: r119_sheet.py
+default placeholder rewritten: tree 03d1107 uncommitted=0
+lab placeholder rewritten: 35 passed (SQLite 20 15); sheet f566a8a, item 03d1107
+tree f566a8a+part2 uncommitted=12 | AD-59 part two, targeted tests on the lab branch (env sourced, AMC_TEST_PG=1), started 04:08:40 on 2026-12-16
+tree 03d1107 uncommitted=0 | default suite (SQLite), AMC_TEST_PG unset, started 04:08:30 on 2026-12-16
+=== dry run of r119.py (finished) — part C without WRITE=1 stops here for the preview reading ===
+C start 04:53:16 | lock started 2026-12-16T04:08:16
+REHEARSAL: the model after-measure is NOT taken (its tool lists Docker containers; off limits in the records rehearsal); the placeholder of the setup stands
+dry run exit 0 (log /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r119-w/logs/AD-59e-dry-1.out)
+  line 2: DOUBLE SPACE
+dry run complete
+THE DRY RUN HAS PROBLEMS: read /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r119-w/logs/AD-59e-dry-1.out
+PART C (DRY) FAILED
+rehearsal exit 1

@@ -1,0 +1,27 @@
+own rehearsal 5 (red-dirty) start 11:18:28
+=== setup (own workspace /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r130m-own-w; the generated copy of the setup tool) ===
+generated r130m_own_setup.py: 79 lines from r130_rehearse_setup.py (sha256 a0b159da06cf0e5e4809f96f0085369bee5ea57891fa58342027f5006b1f0532); other occurrences of the old workspace name replaced: 2
+fictitious lock 2026-12-18T11:08:31 (release of run 129 at 08:28:52: gap 159 minutes); backup/HEAD.txt = 7dbd3be
+r130m-own-w ready under C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r130m-own-w
+=== part A (rehearsal) ===
+A start 11:18:32
+REHEARSAL: no lock taken (run-begin is the main session's step), no model measure, no automation check
+RESULT: APPROVED
+A end 11:18:36
+=== part C (dry run: stops for the preview reading) ===
+REHEARSAL: the model after-measure is NOT taken (its tool lists Docker containers; off limits in the records rehearsal); the placeholder of the setup stands
+dry run exit 0 (log /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r130m-own-w/logs/AD-61a-dry-1.out)
+r130: ledger lines 31, archive lines 5, lesson lines 0, problems 0
+dry run complete
+STOP HERE: the main session reads /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r130m-own-w/tmp/r130_preview.txt span by span, then re-runs with WRITE=1
+C end 11:18:40
+r130: ledger lines 31, archive lines 5, lesson lines 0, problems 0
+preview lines: 48
+protected line changed: 74 1. Mọi commit nằm trên `main` cục bộ của bản sa
+=== part C (WRITE=1: real write on the clone, dupecheck, shape check, guard, messages, records commit) ===
+TREE DIRTY
+ M docs/AMC-AUTO-DEV-LEDGER.md
+=== red mode red-dirty: part C (WRITE) exit 1 (must be non-zero) | commits since 7dbd3be: 0 (must be 0) | «TREE DIRTY» lines: 1 (must be at least 1)
+the restore works: the tree of the clone is clean again at 7dbd3be; the workspace copy of the tool equals the real tool: yes
+RED PATH OK (TREE DIRTY)
+own rehearsal 5 (red-dirty) end 11:18:41

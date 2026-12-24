@@ -1,0 +1,23 @@
+now 2026-12-17 14:06:12
+===== automation_check.py now (read-only; output to tmp)
+title: AMC — Chủ dự án sản phẩm tự động trên main cục bộ 15 phút 1 lần | enabled: 1 | status: active
+stored chars: 18942 | copy chars: 18942 | stored lines: 109 | copy lines: 109
+IDENTICAL
+exit 0
+===== grep GAP / minutes-after / lab texts in the tools
+C:/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r122_messages.py:71:        f"The lock was taken {F['gap']} minutes after run 121 released it; model calls before/after: {F['calls']['before']}/{F['calls']['aft
+C:/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r122_messages.py:85:               F["gap"], len(F["fixes"]), F["calls"]["before"], F["calls"]["after"], F["total_growth"]["10"], F["total_growth"]["11"], SHEET
+C:/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/run_close.py:264:        latest = re.search(r"ở đầu lượt (\d+) và lượt (\d+) \(lượt \2 mở lúc \d\d:\d\d, \d+ phút sau khi lượt \1 nhả kh
+===== rehearsal setup: automation log placeholder and app state
+5:release of run 121, a run-begin with a fictitious token, the model measures, the automation log — the REAL one of this run
+6:when it exists, else a placeholder with `enabled: 0 | status: paused` as the schedule stands —, the targeted log of the lab
+15:of the reader agent is the real one of this run when it exists, else a byte copy of run 121's (status completed); the other
+160:if (LOGS / f"{LB}-automation.log").exists():  # the REAL automation log of this run, when it exists: the rehearsal sees the real state of the schedule
+161:    (WS / "logs" / f"{LB}-automation.log").write_bytes((LOGS / f"{LB}-automation.log").read_bytes())
+162:    out.append("automation log: the REAL log of this run (the rehearsal sees the real state of the schedule)")
+164:    (WS / "logs" / f"{LB}-automation.log").write_text(
+165:        "title: AMC — Chủ dự án sản phẩm tự động trên main cục bộ 15 phút 1 lần | enabled: 0 | status: paused\n"
+168:    out.append("automation log: placeholder with `enabled: 0 | status: paused` (the state the schedule stands in; the real file was not there yet)")
+270:    status varchar(9) NOT NULL,
+280:    status varchar(9),
+522:out.append("placeholder lab/model/automation logs written; sqlite-1.log, ruff.log, fp checks, sheet-write, write, guard, docshape, dupecheck, dry logs come from the REAL rehearsal steps")

@@ -1,0 +1,8 @@
+C start 20:37:27 | lock started 2026-12-18T20:35:09 | shape 1
+REHEARSAL: the model after-measure is NOT taken (its tool lists Docker containers; off limits in the records rehearsal); the placeholder of the setup stands
+THE FACTS STEP FAILED (1)
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r132-rec-w-red\tmp\r132.py", line 178, in <module>
+    assert (KILLED, TOTALM, GREEN, TOTALC) == (3, 3, 2, 2), MUT_RESULT.groups()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('2', '3', '2', '2')

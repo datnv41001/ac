@@ -1,0 +1,13 @@
+Record the fifty-sixth run: matrix row 3 is complete (the visit_id of the Landing form has a test with a real visit of another customer's landing)
+
+A real visit of another customer's landing in the same tenant, the visit of another user on the
+same distribution, and a visit that exists nowhere are refused with 409 and nothing is recorded
+(the measurement still counts one valid submission). The form of the flow is still accepted when
+it is sent again. Row 3: 33 of 39 operations tested, 5 closed by reason, 1 not applicable, none
+left; no field left uncompared with a real record.
+
+In-memory mutation check (r56_probe_mutation.py): with the visitor comparison removed from
+intake, the test is red at its refusal assertion ([409, 200, 409]).
+
+Default suite on b41a1d6: 1088 collected, 691 passed, 397 skipped (one lab-only test), 43
+subtests. Records only: matrix, ledger, archive, lesson 91.

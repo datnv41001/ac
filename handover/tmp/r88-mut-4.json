@@ -1,0 +1,1 @@
+{"file": "app/support_ops.py", "after": "def reopen_ticket(", "old": "    except DBAPIError:", "new": "    except ValueError:"}

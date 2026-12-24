@@ -1,0 +1,2 @@
+Lượt 16 · AD-35: đo đủ tám brief ở cả hai trạng thái máy chủ; hạng mục chuyển sang chờ chủ dự án
+45 lượt gọi trong hạn mức 48, 0 lỗi, máy chủ báo dùng lại 0 token ở mọi lượt. Ở trạng thái tắt bộ nhớ đệm prompt cả 8/8 brief cho mỗi vai một phiên bản đầu vào và mô hình trả về y hệt (trạng thái mặc định: 5/8 và 2/8); 24/24 bản đầu phải sửa ở cả hai trạng thái. Không đổi mã. Phiếu 45667ad, báo cáo f1b2fbd, ghi sổ ở commit của lượt này. AD-35 chờ chủ dự án: AD-49 (hai brief) và xác nhận cách đọc câu cổng. Lượt kế bắt đầu bằng review quản trị 8 lượt, rồi AD-36.

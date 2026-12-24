@@ -1,0 +1,3 @@
+COUNT=1
+Q1=Việc ưu tiên: lượt 95 lấy khóa bằng mã `AD-60` (đang IN_PROGRESS; mã phần một ở `7f27941`, mã phần hai ở `08940d2`, `influence_versions=[1, 2, 3]`) và viết mã **phần ba: hồ sơ quyền, hợp đồng, giá và thù lao** (`influence_agreements`, chỉ thêm, theo ứng viên). Thứ tự:
+Q2=Còn nợ từ phần hai: phép thử chèn đối thủ chỉ assert mã 409, nên hai nhánh `except IntegrityError` (sửa bản, kiểm) không phân biệt được với nhánh `except DBAPIError` kề cạnh — ở lượt 95 thêm assert câu chữ («already changed», «already found within scope») rồi mới ghi 6/6.

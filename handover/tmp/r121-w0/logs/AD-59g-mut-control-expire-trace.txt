@@ -1,0 +1,8 @@
+stayed green
+swapped: module app.billing_balance.preview_change, Dependant .call, Dependant .call
+HTTP errors raised: 11
+409: add_credit:223 <- _run_sync_endpoint:244 <- run:1124 <- _bootstrap_inner:1075 <- _bootstrap:1032
+409: add_credit:228 <- _run_sync_endpoint:244 <- run:1124 <- _bootstrap_inner:1075 <- _bootstrap:1032
+404: require_tenant:98 <- staff:159 <- add_credit:200 <- _run_sync_endpoint:244 <- run:1124 <- _bootstrap_inner:1075
+422: add_credit:206 <- _run_sync_endpoint:244 <- run:1124 <- _bootstrap_inner:1075 <- _bootstrap:1032
+422: add_credit:208 <- _run_sync_endpoint:244 <- run:1124 <- _bootstrap_inner:1075 <- _bootstrap:1032

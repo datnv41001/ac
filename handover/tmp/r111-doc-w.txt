@@ -1,0 +1,105 @@
+# Brief truyền thông và pha thực thi PR & Influence trong sandbox (AD-09, AD-60; module MKT-14)
+
+Phát triển nội bộ trong sandbox cho module MKT-14 (PR & Influence) ở `docs/PRODUCT_SPEC_V1.md`: hai hạng mục trên cùng một dòng migration `migrations/influence/` với bảng phiên bản `amc_acl.influence_versions` (hiện ở mức 6). Không gọi mạng, không gọi mô hình, không gửi thư hay tin nhắn thật, không ký hợp đồng thật, không chi trả. Sản phẩm ghi lại và kiểm lại những gì con người quyết; nó không tự gửi, không tự ký, không tự trả tiền.
+- **AD-09** (`app/influence.py`, `migrations/influence/001_briefs.sql`, mức 1): brief truyền thông với mục ba loại, bản đánh số, lần duyệt của người liên hệ của khách theo số bản và digest, lượt bàn giao; trang `#/influence`. Đóng ở mức L3 trong lab ngày 13/12/2026.
+- **AD-60** (`app/influence_execution.py`, các migration `002_execution.sql` đến `006_outcomes.sql`, mức 2 đến 6): pha thực thi của một brief đã bàn giao, năm phần. Mã phần một ở `7f27941`, phần hai ở `08940d2`, phần ba ở `2d4fb97`, phần bốn ở `ecc2f15`, phần năm ở `26253da`; giao diện phần một ở `152d649`, phần hai ở `1843293`, phần ba ở `68762f4`, phần bốn ở `e7c2ee0`, phần năm ở `0a26104`.
+
+Một mô hình, một phiên viết mã, phép thử và tài liệu này; chưa có đánh giá độc lập hay nghiệm thu nghiệp vụ từ người dùng thật. **Mức đạt:** `AD-09` đóng ở mức L3 trong lab. `AD-60` chưa đóng: mỗi phần đã được xác minh trên SQLite, trên nhánh PostgreSQL lab của tệp phép thử và bằng hành trình Chromium cục bộ; lượt đóng sẽ chạy lại toàn bộ hành trình và bộ PostgreSQL đầy đủ rồi mới tuyên bố L3. Chưa có nghiệm thu L4, chưa bật production.
+
+## Hành trình và trạng thái
+
+Nhân viên viết brief và các mục của brief, mỗi mục có các bản đánh số. Người liên hệ của khách duyệt một mục theo số bản và digest của nội dung mình đọc; một mục bị sửa thì mọi lần duyệt trước đó hết tính; brief chỉ được bàn giao khi mọi mục đã được duyệt ở bản hiện hành, và sau bàn giao không đổi nữa. Trên brief đã bàn giao: nhân viên ghi ứng viên (KOL, KOC, hãng truyền thông) vào danh sách nghiên cứu rồi danh sách chọn; người liên hệ của khách chấp thuận hoặc từ chối một ứng viên theo phiên bản và digest; nhân viên ghi kết quả ngoài hệ thống (`contacted`, rồi `agreed` hoặc `declined`). Nhân viên soạn bản thảo (thư liên hệ, thông cáo, mẫu phát ngôn); một lần kiểm bằng quy tắc đối chiếu mọi trích dẫn và số liệu với đúng chữ trong phát ngôn khách đã duyệt; bản chỉ được đánh dấu đã kiểm khi lần kiểm tìm ra bản hiện hành trong phạm vi. Nhân viên lập dòng thỏa thuận của một ứng viên (mẫu đồng ý, mức phí); người liên hệ của khách duyệt theo số bản và digest; hợp đồng đi `drafted`, `sent_outside`, `signed`, bước cuối chỉ sau lần duyệt đó. Nhân viên lập việc của sự kiện với hạn và người phụ trách, hoàn thành một lần; quá hạn tính lúc đọc. Nhân viên khai kết quả đo của một bài đăng kèm nguồn số liệu và đối soát một lần bằng mã digest của tệp biên lai; người liên hệ của khách chỉ đọc các phần này.
+
+| Đối tượng | Chuyển trạng thái |
+|---|---|
+| Brief (`influence_briefs.status`) | `draft` → `handed_over` (đặt `handed_over_at`, `handed_over_by`) chỉ khi mọi mục đã duyệt ở bản hiện hành; `handed_over` là trạng thái cuối: không thêm mục, không thêm gì của pha thực thi trước bàn giao. Việc một mục đã duyệt và việc brief đã sẵn sàng được tính lúc đọc, không lưu. |
+| Mục (`influence_items`) và bản (`influence_item_revisions`) | Mục loại `image`, `claim` hoặc `statement`; bản có `revision` tăng, `digest` của nội dung; lần duyệt (`influence_approvals`) ghi số bản và digest; sửa mục chỉ là thêm bản và chuyển `current_revision`. |
+| Ứng viên (`influence_prospects.status`) | Loại `kol`, `koc` hoặc `media`; `researched` → `shortlisted`; quyết định (`influence_prospect_decisions`) là `approved` hoặc `rejected`, kèm `prospect_version` và digest, chỉ nhận trên ứng viên đã `shortlisted`; kết quả ngoài hệ thống: chưa có → `contacted` → `agreed` hoặc `declined`; có kết quả thì nội dung và danh sách cố định. |
+| Bản thảo (`influence_drafts`) | Loại `outreach`, `press_release` hoặc `statement`; bản (`influence_draft_revisions`) đánh số; lần kiểm (`influence_scope_checks`) trả `within_scope` hoặc `outside_scope` kèm phát hiện; dấu đã kiểm là `checked_revision` và `checked_digest`, chỉ đặt khi lần kiểm tìm ra bản hiện hành; sửa thành bản mới thì lần kiểm và dấu cũ không còn tính. |
+| Dòng thỏa thuận (`influence_agreements.contract`) | Gắn với một ứng viên; bản (`influence_agreement_revisions`) có `consent_form`, `consent_digest`, mức phí; lần duyệt (`influence_agreement_approvals`) theo số bản và digest; `drafted` → `sent_outside` → `signed`, bước cuối chỉ nhận trên bản đã được khách duyệt ở số bản hiện hành; dòng đã `signed` cố định. |
+| Việc của sự kiện (`influence_event_tasks.status`) | `todo` → `done` (đặt `done_at`, `done_by`), một lần; sau đó không nhận thay đổi; quá hạn chỉ là kết quả tính lúc đọc. |
+| Kết quả đo (`influence_outcomes.status`) | Về đúng một ứng viên hoặc một bản thảo; `declared` → `reconciled` (đặt `receipt_digest`, `reconciled_at`, `reconciled_by`), một lần; bài đăng, số liệu, nguồn, tác giả và khóa yêu cầu không đổi sau khi ghi. |
+
+## Lưu trữ và nâng cấp
+
+Sáu migration của `migrations/influence/`, mỗi migration thêm đúng một dòng vào `amc_acl.influence_versions`: `001_briefs.sql` (mức 1, bốn bảng), `002_execution.sql` (mức 2, `influence_prospects`, `influence_prospect_decisions`), `003_drafts.sql` (mức 3, ba bảng), `004_agreements.sql` (mức 4, ba bảng), `005_event_tasks.sql` (mức 5, `influence_event_tasks`), `006_outcomes.sql` (mức 6, `influence_outcomes`). `migrations/apply.py` áp từng migration theo mức đang cài; `migrations/influence_contract.py` chỉ cho API khởi động khi dòng đã cài đúng bằng `[1, 2, 3, 4, 5, 6]`. Các migration đã cài không sửa: một phần mới thêm migration tiến. Fingerprint runtime hiện là `259476d9cfb0`.
+
+```mermaid
+erDiagram
+    influence_briefs ||--o{ influence_items : "brief_id"
+    influence_items ||--o{ influence_item_revisions : "item_id"
+    influence_items ||--o{ influence_approvals : "item_id"
+    influence_briefs ||--o{ influence_prospects : "brief_id"
+    influence_prospects ||--o{ influence_prospect_decisions : "prospect_id"
+    influence_briefs ||--o{ influence_drafts : "brief_id"
+    influence_drafts ||--o{ influence_draft_revisions : "draft_id"
+    influence_drafts ||--o{ influence_scope_checks : "draft_id"
+    influence_briefs ||--o{ influence_agreements : "brief_id"
+    influence_prospects ||--o{ influence_agreements : "prospect_id"
+    influence_agreements ||--o{ influence_agreement_revisions : "agreement_id"
+    influence_agreements ||--o{ influence_agreement_approvals : "agreement_id"
+    influence_briefs ||--o{ influence_event_tasks : "brief_id"
+    influence_briefs ||--o{ influence_outcomes : "brief_id"
+```
+
+Mười bốn bảng bật RLS. Vai chạy ứng dụng `amc_runtime` chỉ nhận `SELECT`, `INSERT`; `UPDATE` giới hạn ở cột được liệt kê (`current_revision` của mục; `status`, `handed_over_at`, `handed_over_by` của brief; các cột nội dung và phiên bản của ứng viên; con trỏ bản hiện hành và dấu đã kiểm của bản thảo; `current_revision`, `contract` của dòng thỏa thuận; người phụ trách, trạng thái, giờ và người hoàn thành, phiên bản của việc; trạng thái, digest biên lai, giờ và người đối soát, phiên bản của kết quả đo); các bảng lịch sử (bản, lần duyệt, quyết định, lần kiểm) không có `UPDATE`; không bảng nào có `DELETE`. Ba mươi lăm chính sách dòng và hai mươi ba trigger trong schema `amc_acl` giữ các luật không phụ thuộc vai (ví dụ `influence_brief_step`, `influence_item_step`, `influence_prospect_step`, `influence_draft_mark`, `influence_agreement_contract`, `influence_event_task_done`, `influence_outcome_reconcile`, `influence_outcome_fixed`). Hàm `influence_staff` đọc vai trò nhân viên của tenant với quyền chủ migration, vì chính sách `membership_read` chỉ cho editor đọc dòng thành viên của chính họ. Các luật không cần vai có bản phản chiếu cho SQLite trong `app/influence_execution_models.py`.
+
+**Lùi.** Dừng ghi; lịch sử không có đường `UPDATE` hay `DELETE` cho vai ứng dụng. Xóa bảng là migration không đảo ngược: chỉ chủ dự án quyết.
+
+**Sàn PostgreSQL.** Bộ mặc định chạy trọn trên PostgreSQL lab lần cuối ở `3f627c5` (lượt 73), trước dòng thực thi. Sau đó chỉ nhánh lab của hai tệp phép thử chạy ở lượt viết mã từng phần: 18/18, 26/26, 34/34, 42/42 và 50/50 đạt. Chạy lại bộ đầy đủ xếp ở lượt đóng `AD-60`.
+
+## API, giao diện và ma trận quyền
+
+[53/1] Cả hai tệp dùng tiền tố `/api/tenants/{tenant_id}/influence/briefs`. Phần brief: `GET`, `POST` (gốc); `GET /{brief_id}`; `POST /{brief_id}/items`; `POST /{brief_id}/items/{item_id}/revisions`; `POST /{brief_id}/items/{item_id}/approvals`; `POST /{brief_id}/handover`. Pha thực thi (29 route, đều dưới `/{brief_id}` của cùng tiền tố): `GET`, `POST /{brief_id}/prospects`; `GET`, `PUT /{brief_id}/prospects/{prospect_id}`; `PUT /{brief_id}/prospects/{prospect_id}/status`; `POST /{brief_id}/prospects/{prospect_id}/decisions`; `PUT /{brief_id}/prospects/{prospect_id}/outcome`; `GET`, `POST /{brief_id}/drafts`; `GET /{brief_id}/drafts/{draft_id}`; `POST /{brief_id}/drafts/{draft_id}/revisions`; `POST /{brief_id}/drafts/{draft_id}/scope-checks`; `PUT /{brief_id}/drafts/{draft_id}/checked`; `GET`, `POST /{brief_id}/agreements`; `GET /{brief_id}/agreements/{agreement_id}`; `POST /{brief_id}/agreements/{agreement_id}/revisions`; `POST /{brief_id}/agreements/{agreement_id}/approvals`; `PUT /{brief_id}/agreements/{agreement_id}/contract`; `GET`, `POST /{brief_id}/tasks`; `GET /{brief_id}/tasks/{task_id}`; `PUT /{brief_id}/tasks/{task_id}/assignee`; `PUT /{brief_id}/tasks/{task_id}/done`; `GET`, `POST /{brief_id}/outcomes`; `GET /{brief_id}/outcomes/summary`; `GET /{brief_id}/outcomes/{outcome_id}`; `PUT /{brief_id}/outcomes/{outcome_id}/receipt`. Việc lập mới (brief, ứng viên, bản thảo, dòng thỏa thuận, việc, kết quả đo) nhận `request_key`: cùng khóa và cùng nội dung trả lại bản ghi có sẵn,
+[53/2]  cùng khóa mà khác nội dung trả 409 (`The request key was already used for a different prospect`). Các ghi khác theo `expected_version` hoặc digest của bản đã đọc; ghi từ bản cũ trả 409 (`The prospect changed since it was read; read it again`).
+
+| Chủ thể | Thao tác | Kết quả |
+|---|---|---|
+| `viewer` | Đọc brief, ứng viên, bản thảo, dòng thỏa thuận, việc, kết quả đo và bản tóm tắt của tenant mình | 200 |
+| `viewer` | Mọi thao tác ghi của nhân viên; quyết định ứng viên; duyệt dòng thỏa thuận | 404 (vai thấp hơn mức yêu cầu bị trả 404, không lộ tài nguyên tồn tại) |
+| `owner` | Quyết định ứng viên | 404 (chỉ người liên hệ của khách quyết định) |
+| `editor`, `admin`, `owner` | Thêm, sửa, chuyển danh sách ứng viên; ghi kết quả ngoài hệ thống | 201/200; 409 khi sai thứ tự (`The brief is still a draft; prospects are researched after it is handed over`, `The client decides on a shortlisted prospect; this one is still on the research list`, `An outcome goes from nothing to contacted, then to agreed or declined`) |
+| `editor`, `admin`, `owner` | Thêm bản thảo, lập bản mới, kiểm phạm vi, đánh dấu đã kiểm | 201/200; 409 (`A draft is marked as checked only when a check found its current revision within scope`) |
+| `editor`, `admin`, `owner` | Thêm dòng thỏa thuận, lập bản mới, ghi từng bước của hợp đồng | 201/200; 409 (`A contract is recorded as signed only on a line the client approved at its current revision`, `A contract goes from drafted to sent outside, then to signed; it never goes back`) |
+| `editor`, `admin`, `owner` | Thêm việc, đổi người phụ trách, hoàn thành | 201/200; 409 (`The task is already finished; it takes no change`) |
+| `editor`, `admin`, `owner` | Khai kết quả đo, đối soát bằng digest biên lai | 201/200; 422 (`The source of the figures cannot be older than the post it measures`); 409 (`The outcome is already reconciled; it takes no change`) |
+| Người liên hệ của khách (`client_viewer`) | Chấp thuận hoặc từ chối ứng viên đã `shortlisted`; duyệt một bản của dòng thỏa thuận | 201; 409 khi digest không đúng (`The digest sent is not the one of the content read; read it again and decide on its digest`); 422 khi từ chối không có lý do (`A rejection says why`) |
+| Người liên hệ của khách | Duyệt mục của brief theo số bản và digest | 201; 403 với vai khác (`Only a contact of the client approves an item`) |
+| Người liên hệ của khách | Các thao tác ghi của nhân viên | 404 |
+| Thành viên của tenant khác, người liên hệ của khách khác | Mọi tuyến | 404 |
+
+Giao diện: trang `#/influence` «Brief truyền thông và quyền duyệt» (`app/static/influence-desk.js`, `app/static/influence-desk.css`, đăng ký trong `app/static/app.js`): danh sách brief và biểu mẫu brief mới, rồi trong thẻ brief đã bàn giao panel «Pha thực thi» với năm khối: Ứng viên, Bản thảo, Hồ sơ thỏa thuận, Việc của sự kiện, Đo lường kết quả. Kiểm ở 1440 px, 820 px và 390 px, sáng và tối, đi bằng bàn phím. Mã digest của tệp biên lai do trình duyệt tính (`crypto.subtle`); tệp không được gửi lên máy chủ. Mỗi thao tác ghi của nhân viên để lại một sự kiện audit (`influence.brief_created`, `influence.item_added`, `influence.item_revised`, `influence.handed_over`, `influence.prospect_added`, `influence.prospect_edited`, `influence.prospect_listed`, `influence.prospect_outcome`, `influence.draft_added`, `influence.draft_revised`, `influence.draft_checked`, `influence.draft_marked`, `influence.agreement_added`, `influence.agreement_revised`, `influence.agreement_contract`, `influence.task_added`, `influence.task_reassigned`, `influence.task_done`, `influence.outcome_added`, `influence.outcome_reconciled`); quyết định và lần duyệt của người liên hệ của khách không để lại sự kiện.
+
+## Mô hình đe dọa và ranh giới vận hành
+
+- **Đọc chéo tenant, chéo khách.** Chính sách đọc buộc `tenant_id`; người liên hệ của khách chỉ thấy phạm vi khách của mình; mã trực tiếp của tài nguyên khác trả 404. Mỗi phần có phép thử chéo tenant và chéo khách gửi hai lần.
+- **Ghi thật bằng SQL thô.** Trigger giữ tenant, khóa, người tạo; phiên bản tăng đúng một; trạng thái cuối không mở lại; hợp lệ kể cả khi `wanted = 'nobody'`. Phép thử đột biến trên lab: phần một 5/5, phần hai 6/6, phần ba 6/6, phần bốn 5/5, phần năm 4/4 bị bắt.
+- **Đua ghi và nhập xấu.** Mỗi nhánh `except DBAPIError` có phép thử ghi đối thủ; `request_key` đi kèm digest của nội dung; chuỗi chỉ toàn khoảng trống trả 422; số âm bị cơ sở dữ liệu từ chối; bề rộng `varchar` đo bằng script ở từng phần (27, 21, 23, 10 và 13 cột).
+- **Đánh giá chủ quan của chính người viết.** Một mô hình, một phiên; phép đột biến và hành trình chưa có người thứ hai kiểm lại; bộ hành trình không thuộc bộ mặc định và không chạy trên CI.
+
+Ranh giới còn mở (không chặn phần sandbox): vai `ai-pr-influencer-event-coordinator` trong `catalog/agent_roles.json` vẫn là `specification_only`, không có công cụ và bộ điều hợp, nên module chưa có lần chạy AI nào; kênh gửi thật, chữ ký điện tử, chi trả và thù lao thật nằm ngoài sandbox; chưa có API liệt kê nhân viên của tenant cho editor, nên ô người phụ trách chỉ chọn người đã xuất hiện trong brief; một kết quả đo đã khai chưa rút lại được (đã quyết ở lưu trữ phần B của sổ: rút lại rồi khai lại, cần migration mức 7 và nút «Rút lại» của trang); một kết quả đã đối soát chưa có đường sửa.
+
+Câu hỏi chờ chủ dự án: có cần đường sửa một kết quả đã đối soát không; ngày giờ, địa chỉ và số điện thoại trong thư có bị luật kiểm đếm là số liệu không (quyết định của lượt 94); SLA và ai xác nhận điều kiện khôi phục ở tenant chỉ có một nhân viên; nghiệm thu L4 và điều kiện production.
+
+## Nghiệm thu và bằng chứng
+
+`tests/test_influence.py` và `tests/test_influence_execution.py` (API, RLS, trigger, đua ghi, cổng khởi động; fixture `api` hai nhánh SQLite và PostgreSQL lab, nhánh lab bỏ qua khi thiếu `AMC_TEST_PG`); `tests/browser_influence.py` và `tests/browser_influence_execution.py` (Chromium, ngoài bộ mặc định). Chạy phép thử PostgreSQL với `--tb=short` để traceback không in bí mật của fixture.
+
+| Điều được chứng minh | Bằng chứng chạy được |
+|---|---|
+| Khách duyệt mục theo số bản và digest trước khi bàn giao; brief chưa đủ không bàn giao được | `tests/test_influence.py::test_the_client_approves_rights_claims_and_statements_before_the_brief_is_handed_over` |
+| Chỉ nhân viên ghi; chỉ người liên hệ của khách này đọc và duyệt | `tests/test_influence.py::test_only_staff_write_and_only_the_contact_of_this_client_reads_and_approves` |
+| Một sự kiện audit cho mỗi thao tác ghi của nhân viên, không có cho lần duyệt của khách | `tests/test_influence.py::test_every_staff_write_leaves_one_audit_event_and_a_client_approval_leaves_none` |
+| API không khởi động khi dòng influence cài thiếu hoặc thừa | `tests/test_influence.py::test_startup_refuses_a_partial_influence_line`, `tests/test_influence_execution.py::test_startup_refuses_a_partial_influence_line_at_version_6` |
+| Danh sách chọn, quyết định của khách theo phiên bản, kết quả ngoài hệ thống; chỉ brief đã bàn giao nhận ứng viên | `tests/test_influence_execution.py::test_the_client_decides_on_the_shortlist_and_staff_record_what_happened`, `tests/test_influence_execution.py::test_an_edited_prospect_needs_a_new_decision_and_only_a_handed_over_brief_takes_prospects` |
+| Bản chỉ được đánh dấu đã kiểm khi lần kiểm tìm ra bản hiện hành trong phạm vi | `tests/test_influence_execution.py::test_a_draft_is_marked_checked_only_after_a_check_finds_its_current_revision_within_scope` |
+| Hợp đồng chỉ ghi đã ký trên dòng khách đã duyệt ở bản hiện hành | `tests/test_influence_execution.py::test_a_contract_is_recorded_as_signed_only_on_a_line_the_client_approved_at_its_current_revision` |
+| Việc quá hạn chỉ tính lúc đọc; khách chỉ đọc | `tests/test_influence_execution.py::test_an_event_task_is_overdue_only_as_read_and_the_client_only_reads` |
+| Kết quả được tổng hợp lúc đọc; đối soát chỉ bằng digest biên lai | `tests/test_influence_execution.py::test_outcomes_are_summed_when_read_and_reconciled_only_with_a_receipt_digest` |
+| Cách ly tenant, khách và luật của cơ sở dữ liệu dưới SQL thô (năm phần) | `tests/test_influence_execution.py::test_only_this_tenant_and_this_client_see_or_change_prospects`, `tests/test_influence_execution.py::test_only_this_tenant_reads_or_writes_drafts_and_the_database_keeps_the_rules`, `tests/test_influence_execution.py::test_only_this_tenant_and_this_client_see_or_change_agreements_and_the_database_keeps_the_rules`, `tests/test_influence_execution.py::test_only_this_tenant_and_this_client_see_or_change_event_tasks_and_the_database_keeps_the_rules`, `tests/test_influence_execution.py::test_only_this_tenant_and_this_client_see_or_change_outcomes_and_the_database_keeps_the_rules` |
+| Ghi đối thủ tới mọi lời từ chối và guard SQLite (năm phần) | `tests/test_influence_execution.py::test_rival_writes_reach_every_refusal_and_the_sqlite_guards_hold`, `tests/test_influence_execution.py::test_rival_writes_reach_every_refusal_of_the_draft_paths_and_the_sqlite_guards_hold`, `tests/test_influence_execution.py::test_rival_writes_reach_every_refusal_of_the_agreement_paths_and_the_sqlite_guards_hold`, `tests/test_influence_execution.py::test_rival_writes_reach_every_refusal_of_the_event_task_paths_and_the_sqlite_guards_hold`, `tests/test_influence_execution.py::test_rival_writes_reach_every_refusal_of_the_outcome_paths_and_the_sqlite_guards_hold` |
+| Trang `#/influence` ở 1440/820/390 px, sáng/tối, bằng bàn phím: brief, rồi năm khối của pha thực thi | `tests/browser_influence.py::test_staff_write_and_the_client_approves_each_item_before_the_handover_through_the_page`, `tests/browser_influence_execution.py::test_staff_research_prospects_and_the_client_decides_on_what_they_read_through_the_page`, `tests/browser_influence_execution.py::test_staff_write_drafts_and_the_check_stays_with_the_revision_it_read`, `tests/browser_influence_execution.py::test_staff_record_an_agreement_line_and_the_client_approves_the_revision_they_read`, `tests/browser_influence_execution.py::test_staff_plan_event_tasks_and_finish_them_from_the_page`, `tests/browser_influence_execution.py::test_staff_declare_outcomes_and_reconcile_one_with_a_receipt_from_the_page` |
+
+Sàn đã ghi: bộ mặc định trên cây `0a26104` chạy 1234 collected, 759 passed, 475 skipped, 43 subtests; sáu hành trình Chromium đạt ở ba bề rộng, sáng và tối, bằng bàn phím; 84 ảnh chụp và 5 tệp số đo của lần chạy lấy ảnh sau cùng, tỷ lệ tương phản thấp nhất 6.923, các bước ghi mất 94 đến 218 ms (trình duyệt `159.0.8154.6`). Bộ mặc định không chứa các hành trình Chromium và không chạy trên CI.
+
+Việc còn lại của `AD-60` trước khi đóng ở mức L3 trong lab: mã của lối rút lại một kết quả đã khai (migration mức 7) và nút «Rút lại» của trang; cập nhật dòng MKT-14 ở `docs/IMPLEMENTATION_STATUS.md` và `docs/PR9-TRACEABILITY.md`; ở lượt đóng, chạy lại toàn bộ hành trình và bộ PostgreSQL đầy đủ trên nhánh lab, đối chiếu từng tiêu chí của phiếu bằng lệnh.

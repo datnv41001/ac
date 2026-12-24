@@ -1,0 +1,66 @@
+TURN_STARTED_UTC=2026-12-18T10:32:46.760Z
+MAIN_TURNS=6
+MAIN_TOKENS=63356998
+MAIN_AS_OF_UTC=2026-12-18T13:34:12.642Z
+MAIN_REQUESTS=235
+MAIN_TOOL_CALLS=389
+MAIN_COMPACTIONS=2
+MAIN_SUBAGENTS_STARTED=1
+MAIN_TURN_1_STARTED_UTC=2026-12-18T10:32:46.760Z
+MAIN_TURN_1_LAST_UTC=2026-12-18T10:33:29.248Z
+MAIN_TURN_1_TOKENS=1085220
+MAIN_TURN_2_STARTED_UTC=2026-12-18T10:40:49.792Z
+MAIN_TURN_2_LAST_UTC=2026-12-18T10:41:44.281Z
+MAIN_TURN_2_TOKENS=1110479
+MAIN_TURN_3_STARTED_UTC=2026-12-18T11:02:55.537Z
+MAIN_TURN_3_LAST_UTC=2026-12-18T11:03:32.846Z
+MAIN_TURN_3_TOKENS=564179
+MAIN_TURN_4_STARTED_UTC=2026-12-18T11:32:53.493Z
+MAIN_TURN_4_LAST_UTC=2026-12-18T11:33:13.640Z
+MAIN_TURN_4_TOKENS=577051
+MAIN_TURN_5_STARTED_UTC=2026-12-18T11:46:54.857Z
+MAIN_TURN_5_LAST_UTC=2026-12-18T11:58:00.951Z
+MAIN_TURN_5_TOKENS=7276231
+MAIN_TURN_6_STARTED_UTC=2026-12-18T12:02:42.838Z
+MAIN_TURN_6_LAST_UTC=2026-12-18T13:34:12.642Z
+MAIN_TURN_6_TOKENS=52743838
+READER_TOKENS=1487063
+READER_TOOL_USES=39
+READER_MS=744435
+READER_FIRST_UTC=2026-12-18T13:08:08.495Z
+READER_LAST_UTC=2026-12-18T13:20:25.734Z
+READER_INPUT=1431916
+READER_CACHE_READ=1280576
+READER_OUTPUT=55147
+READER_REQUESTS=19
+READER_STATUS=completed
+SUBAGENT_TOKENS=1487063
+SUBAGENT_REQUESTS=19
+SUBAGENT_TOOL_USES=39
+
+Usage of the agents of AMC run 132, measured after the release from the application's own records (tool tmp/r132m_usage_evidence.py).
+No id is written here. «tokens» is the application's totalTokens of a model request (input + output; the input counts the cached
+input tokens too). The sums per request of the model-io rollout files equal the numbers of the application's completion events
+and of the agent folders' metadata (asserted by the tool). An agent that STOPPED before finishing (status failed in the application) has no completion event:
+its tokens are the application's cumulative counter at its last completed request — the same counter the completion event of a finished
+agent carries, asserted for every finished agent — and its requests and tool uses are the counts of those it started.
+
+Main session (the application log: the cumulative token counter of its model requests; the counter RESTARTS AT EVERY TURN, so the
+run is the sum of the last counter value of each of its 6 turn(s); the first turn is the arrival of the prompt at
+The turns of a run are counted from the first turn.started after the release of the run before; when the post-release work of the
+run before spilled into a turn of its own, that turn is counted HERE (the rule is stated, never corrected per run):
+2026-12-18 10:32:46.760 Z, the later turns were opened by later prompts and notifications delivered to the session while the run went on):
+  63356998 tokens as of 2026-12-18 13:34:12.642 Z (the last turn goes on while this file is written and reported),
+  turn 1: 1085220 tokens (started 2026-12-18 10:32:46.760 Z, last request 2026-12-18 10:33:29.248 Z)
+  turn 2: 1110479 tokens (started 2026-12-18 10:40:49.792 Z, last request 2026-12-18 10:41:44.281 Z)
+  turn 3: 564179 tokens (started 2026-12-18 11:02:55.537 Z, last request 2026-12-18 11:03:32.846 Z)
+  turn 4: 577051 tokens (started 2026-12-18 11:32:53.493 Z, last request 2026-12-18 11:33:13.640 Z)
+  turn 5: 7276231 tokens (started 2026-12-18 11:46:54.857 Z, last request 2026-12-18 11:58:00.951 Z)
+  turn 6: 52743838 tokens (started 2026-12-18 12:02:42.838 Z, last request 2026-12-18 13:34:12.642 Z)
+  235 model requests, 389 tool calls (1 of them launched the subagents),
+  2 automatic context compactions.
+
+reader agent, one session (2026-12-18 13:08:08.495 Z to 2026-12-18 13:20:25.734 Z): 1487063 tokens = input 1431916 (cache read 1280576) + output 55147; 19 model requests; 39 tool uses; 744435 ms.
+
+Subagents together: 1487063 tokens, 19 model requests (a request count is known only for: reader — the per-request files of the others were rotated away or held only part of their requests), 39 tool uses.
+Model calls of the PRODUCT (amc-auto-model) measured by the records tool before and after the write: 0 before, 0 after, difference 0 (C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r132m-usage-w-1\evidence\AD-61\closing-facts-132.json).

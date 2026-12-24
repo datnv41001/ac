@@ -1,0 +1,14 @@
+[journal 423-426]
+[424] | 2026-12-16, 01:30 đến 01:42 | AD-59 | Trang phần một `#/billing` của AD-59 (`802bb3b`; phiếu bổ sung trường 8 và trường 11 trước mã ở `5f73371`): mục «Hóa đơn» cho chủ tenant — giá giả định của sandbox ghi cạnh mỗi gói (`GET /plans` trả thêm `price_minor`, `price_kind` trong `app/billing.py`), danh sách tỷ lệ thuế với mẫu thêm, hóa đơn theo kỳ với dòng giá, «Phát hành» trên hóa đơn nháp (tên và 
+[425] | 2026-12-16, 00:30 (dòng đính chính ghi kèm sổ của lượt 116) | AD-59 (đính chính một câu của review 8 lần thứ 14 ở phần A và của dòng lượt 115 ở bảng này) | Review 14 viết «dài nhất 78 (lượt 109)»; lượt 113 cũng giữ khóa 78 phút, nên hai lượt bằng nhau (lượt 109 và lượt 113); tổng 299 phút, trung bình 37 và mọi số khác của review không đổi — tệp số liệu của review đã có cả hai dòng (`hold_minutes
+[426] | 2026-12-16, 00:13 đến 00:30 | AD-59 | Mã phần một của AD-59 (`b9b207c`): migration `002_invoicing.sql` của dòng thanh toán lên phiên bản 2 (3 bảng mới: tỷ lệ thuế của tenant chỉ thêm, hóa đơn từng kỳ với một nháp cho một kỳ, số tăng dần, phát hành ghi tỷ lệ hiệu lực cùng ba tổng, vô hiệu có lý do, dòng giá chỉ thêm; chính sách dòng, 9 hàm PostgreSQL (4 hàm `SECURITY DEFINER`) và 5 trigger; giá g
+
+[decisions 561-563]
+[561] | 15/12/2026 | Chia `AD-59` thành ba phần làm được trong sandbox và hai phần chờ chủ dự án: giá giả định và hóa đơn trước, rồi xem trước tính tiền theo tỷ lệ với dùng thử và tín dụng, rồi cổng thanh toán giả định với hoàn tiền và nhắc nợ; bảng điều khiển `/operator/*` và việc nối cổng cấp việc vào đ
+[562] | 15/12/2026 | Giá của ba gói sandbox là số nguyên đơn vị tiền nhỏ do migration gieo và gắn nhãn «giá giả định»; tiền trong module luôn là số nguyên đơn vị nhỏ, tỷ lệ thuế là số nguyên phần nghìn, làm tròn nửa lên ở dòng | Cùng cách đọc với tiền của AD-58 (quyết định ngày 13/12/2026); số nguyên trán
+[563] | 15/12/2026 | Thuế là dữ liệu do tenant tự nhập (`billing_tax_rates`: tên, tỷ lệ phần nghìn, hiệu lực); hóa đơn ghi tên và tỷ lệ lúc phát hành; không có quy luật thuế nào trong mã | Quy luật hóa đơn thuế khác nhau theo thị trường (nguồn phần C); thuế là quyết định của chủ dự án (mục 10 của sổ) | Mộ
+
+[fingerprint 759-761]
+[759] | 219 | trước `802bb3b` (cây chưa commit lúc ghi fingerprint, được kiểm bởi bộ mặc định tại `802bb3b`) | cpython-3.12.16 | `e63a9293b3a9ee37e0d3e6366b0189f595dc537043acce795c29e74ac9c7a2e8` | AD-59: trang phần một (mục «
+[760] | 218 | trước `b9b207c` (cây chưa commit lúc ghi fingerprint, được kiểm bởi bộ mặc định tại `b9b207c`) | cpython-3.12.16 | `ca75c9b93a41af0a71f4a8347db82d163670d539144a876bed3429e8ab64f22f` | AD-59: mã phần một (bảng tỷ 
+[761] | 217 | bản nháp của mã phần một trước khi vào lab (`3e8192b739de`; lab bắt lỗi ở hàm `invoice_open_draft` — biến cục bộ trùng tên cột — nên các đối tượng nháp của phiên bản 2 được gỡ khỏi lab bằng `$W/tmp/r116_reinstall

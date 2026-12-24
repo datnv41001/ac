@@ -1,0 +1,44 @@
+run 114 spot check on Git HEAD b275e18: 42 ok, 1 red
+RED   the backup equals HEAD; nothing uncommitted | 
+ok    counter Lượt đã lấy khóa, tính dồn
+ok    counter Trong đó có tiến triển
+ok    counter Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng
+ok    counter Lượt BUSY hoặc BLOCKED: không có khóa
+ok    counter Lượt có tiến triển từ review 8 gần nhất
+ok    counter Lượt có tiến triển từ lần rà 32 gần nhất
+ok    «Lịch» holds (lần kiểm gần nhất 15/12/2026 lúc 13:58)
+ok    «Lịch» holds ở đầu lượt 113 và lượt 114 (lượt 114 mở lúc 22:2
+ok    «Lịch» holds lượt thứ hai mươi sáu liên tiếp
+ok    «Lịch» holds Một trăm mười bốn lượt định kỳ có khóa tính đến 
+ok    items: 62 rows, 25 DONE, none IN_PROGRESS, 3 BLOCKED-OWNER
+ok    item row is DONE with the closing
+ok    item count row
+ok    M3 paragraph names AD-60 closed and AD-59 current
+ok    «Giai đoạn» names AD-60 closed and AD-59 current
+ok    risk row of the full-suite duration
+ok    risk row of the two-hour rule: the phrase and the hold of run 113
+ok    risk row of MKT-14 no longer calls AD-60 in progress
+ok    «Lượt trước» describes this run and the stall
+ok    «Hạng mục đang làm»: no item in progress, run 115 next
+ok    «Việc kế» names run 115 and AD-60 closed
+ok    «Kế tiếp» ends with this run
+ok    checkpoint head names run 115
+ok    checkpoint cites the tool of this run, the schedule check of run 115 and the malformed journal row
+ok    section 8 holds no sheet of AD-60 any more (the sheets of blocked items stay)
+ok    sheet of AD-60 is in the archive once with the closing sentence
+ok    the archived sheet keeps its 15 fields with the closing texts
+ok    «Kết quả» and «Thách thức dành cho người phản biện» end the sheet right before part F
+ok    journal row of this run: first row, six cells, both ends
+ok    erratum row: second row, six cells, directly above the row of run 113
+ok    journal, decision and measurement tables: the only malformed row is the one of run 113 (kept as committed)
+ok    journal row carries both measurements and the stall
+ok    decision row of this run
+ok    measurement row of this run
+ok    lesson 162 added once
+ok    PostgreSQL log summary equals the facts
+ok    lab journeys log summary equals the facts
+ok    the document check kept in evidence equals the facts
+ok    the three documents at HEAD say closed and carry no old wording
+ok    records commit touches the three record documents only
+ok    parent is the item commit: the three documents, subject of the closing
+ok    the code of HEAD equals the code of the measured tree (only docs/ differ)

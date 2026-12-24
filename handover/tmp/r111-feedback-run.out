@@ -1,0 +1,7 @@
+appended to feedback/amc-read-the-preview-not-only-the-lint.md: 22429 -> 23389 bytes
+index: 12070 bytes before and after; one clause count moved by one
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r111_feedback.py", line 50, in <module>
+    assert sched.read_bytes() == sraw + sclause and sched.read_bytes().count(b"run 111:") == 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,3 @@
+lines: old 105, new 105
+lines only in old: 0; only in new: 0
+whole rows only in old: 0; only in new: 0

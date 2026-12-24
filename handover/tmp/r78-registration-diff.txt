@@ -1,0 +1,84 @@
+diff --git a/app/static/app.js b/app/static/app.js
+index f3903aa..7d0c677 100644
+--- a/app/static/app.js
++++ b/app/static/app.js
+@@ -87,4 +87,5 @@
+   const commercialDesk = createCommercialDesk(api);
+   const billingDesk = createBillingDesk(api);
++  const influenceDesk = createInfluenceDesk(api);
+   function restoreCampaignPlan(params,focus=false) {
+     const campaign=state.campaigns.find(c=>c.id===params.get('campaign') &&
+@@ -411,4 +412,5 @@
+     commercialDesk.scope(state.tenantId,state.role,state.readOnly ? [] : state.clients,state.userId);
+     billingDesk.scope(state.tenantId,state.role,state.userId);
++    influenceDesk.scope(state.tenantId,state.role,state.readOnly ? [] : state.clients,state.userId,state.readOnly ? [] : state.brands);
+     const campaignStatus = {draft:'Nháp', planned:'Đã lập kế hoạch', active:'Đang triển khai', completed:'Hoàn tất'};
+     $('campaigns-list').innerHTML = state.campaigns.length ? state.campaigns.map(c=>{
+diff --git a/app/static/design-system.css b/app/static/design-system.css
+index b6b7c7e..1b52e9b 100644
+--- a/app/static/design-system.css
++++ b/app/static/design-system.css
+@@ -79,7 +79,7 @@ summary{cursor:pointer;color:var(--ink);padding:9px 0;font-weight:650}
+ .top-pill{max-width:34ch;color:var(--ink);border:1px solid var(--border);background:var(--paper);font-size:.78rem;border-radius:24px;padding:8px 14px;line-height:1.25}
+ #menu-toggle,#menu-close,#nav-backdrop{display:none}
+-.staff-nav,.workforce-nav,.review-nav,.settings-nav,.account-nav,.support-nav,.commercial-nav,.billing-nav{display:none}
+-body[data-access=staff] :is(.staff-nav,.workforce-nav,.review-nav,.settings-nav,.account-nav,.support-nav,.commercial-nav,.billing-nav),
+-body[data-access=portal] :is(.review-nav,.account-nav,.support-nav,.commercial-nav),body[data-access=account] .account-nav{display:flex}
++.staff-nav,.workforce-nav,.review-nav,.settings-nav,.account-nav,.support-nav,.commercial-nav,.billing-nav,.influence-nav{display:none}
++body[data-access=staff] :is(.staff-nav,.workforce-nav,.review-nav,.settings-nav,.account-nav,.support-nav,.commercial-nav,.billing-nav,.influence-nav),
++body[data-access=portal] :is(.review-nav,.account-nav,.support-nav,.commercial-nav,.influence-nav),body[data-access=account] .account-nav{display:flex}
+ body[data-access] .guest-nav,body[data-role=viewer] .settings-nav{display:none}
+ .invitation-entry .shell{display:block}.invitation-entry #menu-toggle,.invitation-entry #workspace-sidebar{display:none}
+diff --git a/app/static/index.html b/app/static/index.html
+index 7dc7c36..860874e 100644
+--- a/app/static/index.html
++++ b/app/static/index.html
+@@ -27,4 +27,6 @@
+   <link rel="stylesheet" href="/static/billing-desk.css">
+   <script src="/static/billing-desk.js" defer></script>
++  <link rel="stylesheet" href="/static/influence-desk.css">
++  <script src="/static/influence-desk.js" defer></script>
+   <script src="/static/catalog.js" defer></script>
+   <script src="/static/marketing-brief.js" defer></script>
+@@ -61,4 +63,5 @@
+         <a href="#/commercial" data-route="commercial" class="nav commercial-nav" aria-label="Hợp đồng phạm vi công việc" title="Hợp đồng phạm vi công việc"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#contract"/></svg><span>Hợp đồng phạm vi công việc</span></a>
+         <a href="#/billing" data-route="billing" class="nav billing-nav" aria-label="Thuê bao và mức dùng" title="Thuê bao và mức dùng"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#billing"/></svg><span>Thuê bao và mức dùng</span></a>
++        <a href="#/influence" data-route="influence" class="nav influence-nav" aria-label="Brief truyền thông và quyền duyệt" title="Brief truyền thông và quyền duyệt"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#influence"/></svg><span>Brief truyền thông và quyền duyệt</span></a>
+         <a href="#/deliverables" data-route="deliverables" class="nav staff-nav" aria-label="Bản giao" title="Bản giao"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#delivery"/></svg><span>Bản giao</span></a>
+         <a href="#/operations" data-route="operations" class="nav operations-nav" aria-label="Điều hành agency" title="Điều hành agency"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#finance"/></svg><span>Điều hành agency</span></a>
+@@ -189,4 +192,14 @@
+           <div id="billing-subscription"></div>
+         </section>
++        <section id="influence-desk" data-screen="influence" class="panel" aria-labelledby="influence-title" hidden>
++          <h2 id="influence-title">Brief truyền thông và quyền duyệt</h2>
++          <p>Mỗi brief có các mục: claim, quyền hình ảnh và phát ngôn, mỗi mục có các bản đánh số. Sửa một mục thì lập bản mới; khách duyệt đúng bản đã đọc. Bàn giao khi mọi mục đều được duyệt ở bản hiện tại.</p>
++          <details id="influence-new">
++            <summary>Lập brief mới</summary>
++            <form id="influence-form"></form>
++          </details>
++          <p id="influence-notice" role="status" aria-live="polite"></p>
++          <div id="influence-list"></div>
++        </section>
+         <div data-screen="settings" class="section-head"><h2>Thiết lập nghiệp vụ</h2></div>
+         <div id="workspace-forms" data-screen="settings" class="settings-layout">
+diff --git a/app/static/interface-icons.svg b/app/static/interface-icons.svg
+index 6f91f7e..6002454 100644
+--- a/app/static/interface-icons.svg
++++ b/app/static/interface-icons.svg
+@@ -8,4 +8,5 @@
+ <symbol id="contract" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 15h4M8.5 19c1.5-2.5 2.5 1.5 4.5-1.5 1-1.5 2-1 3 .5"/></symbol>
+ <symbol id="billing" viewBox="0 0 24 24"><path d="M5 3h14v18l-2.3-1.5L14.4 21l-2.4-1.5L9.6 21l-2.3-1.5L5 21zM9 8h6M9 12h6"/></symbol>
++<symbol id="influence" viewBox="0 0 24 24"><path d="M3 10v4l4 1 12 5V4L7 9l-4 1zM19 9a4 4 0 0 1 0 6M8 15l1 6h3l-1-5"/></symbol>
+ <symbol id="delivery" viewBox="0 0 24 24"><path d="m3 7 9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10m-4-16 9 4"/></symbol>
+ <symbol id="settings" viewBox="0 0 24 24"><path d="M3 7h9m4 0h5M3 17h4m4 0h10"/><circle cx="14" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+diff --git a/app/static/screens.js b/app/static/screens.js
+index 2dd5e80..5bbc361 100644
+--- a/app/static/screens.js
++++ b/app/static/screens.js
+@@ -24,5 +24,5 @@ function createWorkspaceScreens(onHistoryScope,onCampaignPlan) {
+   const allowed = view => {
+     if (!view) return false;
+-    if (role === 'client_viewer') return ['reviews','workforce','account','support','commercial'].includes(view);
++    if (role === 'client_viewer') return ['reviews','workforce','account','support','commercial','influence'].includes(view);
+     if (view === 'operations') return ['admin','owner'].includes(role) && mode === 'agency';
+     if (view === 'settings' && role === 'viewer') return false;

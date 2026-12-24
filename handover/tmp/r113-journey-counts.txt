@@ -1,0 +1,35 @@
+collected ids 56; files 33; browser files 33; browser ids 56
+   5 tests/browser_influence_execution.py
+   4 tests/browser_production_studios.py
+   4 tests/browser_workspace_journey.py
+   3 tests/browser_campaign_engine.py
+   3 tests/browser_moc_rfq_to_sales.py
+   3 tests/browser_strategy_provenance.py
+   2 tests/browser_channel_edition.py
+   2 tests/browser_contracts.py
+   2 tests/browser_quotes.py
+   2 tests/browser_role_desk.py
+   2 tests/browser_support_ops.py
+   2 tests/browser_webhooks.py
+   2 tests/browser_workspace_focus.py
+   1 tests/browser_billing.py
+   1 tests/browser_c3_clarification.py
+   1 tests/browser_c3_content_gate.py
+   1 tests/browser_campaign_lab.py
+   1 tests/browser_commercial.py
+   1 tests/browser_customer_assets.py
+   1 tests/browser_influence.py
+   1 tests/browser_marketing_studio.py
+   1 tests/browser_product_guide.py
+   1 tests/browser_product_guide_order.py
+   1 tests/browser_research_instruction.py
+   1 tests/browser_rfq_card.py
+   1 tests/browser_service_landing_edit.py
+   1 tests/browser_storyboard_workforce.py
+   1 tests/browser_strategy_benchmark.py
+   1 tests/browser_strategy_handoff.py
+   1 tests/browser_strategy_model_return.py
+   1 tests/browser_strategy_qa_share.py
+   1 tests/browser_strategy_stability.py
+   1 tests/browser_support_desk.py
+NOT IN BROWSER SET: 

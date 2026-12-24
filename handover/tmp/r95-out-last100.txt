@@ -1,0 +1,2 @@
+LASTLINE_CHARS=525
+FIRST100=Nhật ký lượt (A), quyết định (B), nguồn nghiên cứu (C), số đo nền và fingerprint (D), phiếu đã đóng 

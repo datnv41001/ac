@@ -1,0 +1,56 @@
+NOTE: /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r129-records-clone exists from an earlier attempt; this attempt clones into /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r129-records-clone-6
+=== setup (attempt 6, PLACEHOLDER documents, clone /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r129-records-clone-6) ===
+placeholder probe r129m-probe-A.log: 3 verdict lines
+placeholder probe r129m-probe-B.log: 3 verdict lines
+placeholder mutation log AD-59d-mutate.log: RESULT: 10 of 10 mutations killed; controls that stayed gree…
+placeholder mutation log AD-59g-mut-lab-1.log: RESULT: 17 of 17 mutations killed; controls that stayed gree…
+placeholder mutation log AD-59k-mut-lab-1.log: RESULT: 36 of 36 mutations killed; controls that stayed gree…
+fictitious run-begin token never written (no *run-begin* file is created or read); lock 2026-12-18T07:41:18 (release of run 128 at 06:02:01: gap 99 minutes)
+doccheck stub written to the workspace (DOCCHECK override for the rehearsal)
+document clone docs/BILLING-OPERATIONS.md: 3 anchor(s) replaced by the placeholder sentence
+document clone docs/IMPLEMENTATION_STATUS.md: 4 anchor(s) replaced by the placeholder sentence
+document clone docs/PR9-TRACEABILITY.md: 1 anchor(s) replaced by the placeholder sentence
+document clone ready: three documents modified, placeholders applied (8 anchors); no commit
+r129-agent-w ready under C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r129-agent-w; document clone (SRC for part DOC) under C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY
+documents taken from: /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r129-rec-docclone (REHEARSAL placeholders, uncommitted)
+=== part A (rehearsal: the REAL fingerprint check at the head of the clone) ===
+A start 07:51:21
+REHEARSAL: no lock taken (run-begin is the main session's step), no model measure, no automation check
+RESULT: APPROVED
+A end 07:51:25
+=== DOC (copy the three documents, field 10 by command, the stub document check, the item commit) ===
+document check (working tree) exit 0
+RESULT: names 311 of 311 names found; statement checks 32 ok, 0 failed
+AD-59 closed at L3 in lab: Thanh toán giả định, hóa đơn, hoàn tiền và nhắc nợ trong sandbox (AD-08, AD-59; module SAA-05) — the writing run of the closing on the two measurements of run 128 (no code ch
+item commit message -> r129-commit-msg-item.txt (1856 chars)
+AD-59 closed at L3 in lab: Thanh toán giả định, hóa đơn, hoàn tiền và nhắc nợ trong sandbox (AD-08, AD-59; module SAA-05) �
+ docs/BILLING-OPERATIONS.md    | 6 +++---
+ docs/IMPLEMENTATION_STATUS.md | 4 ++--
+ docs/PR9-TRACEABILITY.md      | 2 +-
+ 3 files changed, 6 insertions(+), 6 deletions(-)
+8738c37 2026-12-18 07:51:27 +0700 AD-59 closed at L3 in lab: Thanh toán giả định, hóa đơn, hoàn tiền và nhắc nợ trong sandbox (AD-08,
+253e07b 2026-12-18 06:01:53 +0700 AD-59 run 128 records: measurement of the closing arms on tree b17a914: full PostgreSQL suite 1310 passed, 3 failed 
+document check (committed tree) exit 0
+the two document checks are identical from line 2 on
+RESULT: APPROVED
+item commit 8738c37 recorded in /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r129-agent-w/tmp/r129-item-commit-rehearsal.txt
+DOC end 07:51:31
+item commit 8738c37
+tool in workspace identical: run_close.py
+tool in workspace identical: run_docs_lib.py
+tool in workspace identical: r129.py
+tool in workspace identical: r129_field10.py
+tool in workspace identical: r129_messages.py
+tool in workspace identical: r129_title.py
+tool in workspace identical: r129_item_message.py
+tool in workspace identical: r129_spotcheck.py
+tool in workspace identical: r129_evidence.py
+tool in workspace identical: r129_previewdiff.py
+=== dry run of r129.py — part C without WRITE=1 stops here for the preview reading ===
+the present sheet of AD-59 (rows before the move): 24
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r129-agent-w\tmp\r129.py", line 359, in <module>
+    assert len(BAD) == 1 and BAD[0][0] == JHEAD[:12] and BAD[0][1].startswith("| 2026-12-15,"), BAD  # the only malformed row stays the run-113 one
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [('| Lượt | Hạn', '| 2026-12-15, 13:58 đến 15:15 | AD-60 | Lượt đo hai nhánh củ'), ('| Ngày | Việ', '| 15/12/2026 | Thứ tự sự kiện trong lịch sử duyệt được giữ b')]
+DRY RUN FAILED (1)
+PART C (DRY) FAILED

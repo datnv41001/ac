@@ -1,0 +1,190 @@
+=== where: app\static\storyboard-editor.js:129:    const path = "/api/tenants/" + encodeURIComponent(tenantId) + "/workforce/runs/" + encodeURIComponent(run.id) + "/storyb
+app\workforce.py:326:@router.get("/runs/{rid}/storyboard-edition")
+app\workforce.py:343:@router.post("/runs/{rid}/storyboard-edition")
+=== approved_destination + helpers (test file 30-85)
+30: def approved_destination(lab, base, owner, buyer, prep, board_snapshot, qa):
+31:     api = lab.api
+32:     scope = prep["params"]["target"]
+33:     brief = base + "/workforce/briefs"
+34:     page = accepted(api.post(brief, headers=owner["headers"], json={
+35:         "title": "Trang tiếp nhận yêu cầu báo giá", "campaign_id": scope["campaign_id"], "recipient_id": buyer["id"]}))
+36:     intent = board_snapshot["projection"]["task_intent"].copy()
+37:     for key in ("duration_seconds", "rights", "aspect_ratio"):
+38:         intent.pop(key)
+39:     intent.update(deliverable_type="landing_page", requirements=["Trình bày sản phẩm và biểu mẫu báo giá."])
+40:     accepted(api.put(brief + "/" + page["id"] + "/submission", headers=buyer["headers"], json=DATA | {"task_intent": intent}))
+41:     workflow = c3_assets.LANDING
+42:     registry = json.loads((ROOT / "catalog/landing-seo-v6.json").read_text(encoding="utf8"))
+43:     publish_registry(lab.owner, registry)
+44:     accepted(policy(lab, "activate", skills=registry["required"], workflow=workflow))
+45:     selection = prep["params"] | {"key": uuid4().hex, "workflow": workflow, "target": scope | {"brief_id": page["id"]}}
+46:     snap = capture(api, owner, prep | {"params": selection})
+47:     plan = commission(api, base, owner, scope["campaign_id"], snap)
+48:     url = base + "/campaigns/" + scope["campaign_id"] + "/engine/plans/" + plan["id"]
+49:     run = accepted(api.post(url + "/runs/landing", headers=owner["headers"]))
+50:     for stage in ("director", *c3_assets.ROLES[workflow]):
+51:         if stage == "director":
+52:             output = {"primary_assignment": "Explain the source-bound buyer action and product.",
+53:                       "secondary_assignment": "Prepare the controlled intake edition and measurement plan."}
+54:         else:
+55:             output = {k: v for ref in c3_skill_library.PACKS[stage] for k, v in c3_skill_library.method(ref)["examples"]["good"].items()}
+56:             output["source_ids"] = ["F1"]
+57:         post_output(lab, run["id"], "c3_skills_" + stage, output)
+58:     doc, _ = doc_and_decision(lab, base, owner, run["id"])
+59:     studio = doc + "/studio"
+60:     proposal = accepted(api.get(studio, headers=owner["headers"]))
+61:     groups = c3_studio.compose(workflow, snap["projection"]) | proposal["channel_edition"]["groups"]
+62:     saved = accepted(api.patch(studio, headers=owner["headers"], json={
+63:         "groups": groups, "expected_revision": proposal["revision"], "delivery_version": campaign_channels.VERSION,
+64:         "expected_plan_digest": plan["digest"]}))
+65:     approved = accepted(api.post(doc + "/submit", headers=owner["headers"]))
+66:     unresolved = [(r["field"], r["text"], r["outcome"]) for r in saved["findings"] if r["outcome"] not in ("verified", "editorial")]
+67:     assert not unresolved, unresolved
+68:     for group in groups:
+69:         accepted(api.post(studio + "/approvals", headers=qa["headers"], json={
+70:             "group": group, "expected_revision": saved["revision"], "expected_asset_digest": saved["asset_digests"][group],
+71:             "note": "Đối chiếu dữ kiện công khai và mục tiêu của bản giao."}))
+72:     accepted(api.post(doc + "/review", headers=qa["headers"], json={
+73:         "decision": "approved", "expected_qa_revision": saved["revision"], "expected_content_digest": approved["qa_evidence"]["content_digest"],
+74:         "note": "Đã đối chiếu phiên bản theo yêu cầu báo giá."}))
+75:     root = studio + "/production"
+76:     landing = accepted(api.post(root, headers=owner["headers"], json={
+77:         "kind": "landing", "expected_revision": saved["revision"], "expected_plan_digest": plan["digest"], "expected_version": 0,
+78:         "expected_groups": {k: saved["asset_digests"][k] for k in ("copy", "seo")}}))
+79:     url = root + "/" + landing["id"]
+80:     accepted(api.post(url + "/approve", headers=qa["headers"], json={
+81:         "expected_digest": landing["digest"], "note": "Đã rà soát bản trang đích và biểu mẫu thử nghiệm."}))
+82:     return url, landing, plan
+83: 
+84: 
+85: @PG
+=== storyboard_distribution.py routes
+39:def scope(db, user, tenant, did, pid, board_id, *, write):
+55:def pins(user, board_doc, run, landing, landing_run, pkg, store, *, write):
+107:def view(row):
+111:@router.post("")
+112:def create(tenant_id: str, did: str, pid: str, body: Commission, user: studio.Actor, db: studio.DB):
+139:def current(db, user, tenant, did, pid, ident, *, write):
+156:def verdict(store, row, *, lock):
+163:def resolve(db, user, tenant, landing_did, landing_pid, distribution_id, *, write=False):
+171:@router.get("/{ident}")
+172:def read(tenant_id: str, did: str, pid: str, ident: str, user: studio.Actor, db: studio.DB):
+176:@router.get("/{ident}/files/{name}")
+177:def file(tenant_id: str, did: str, pid: str, ident: str, name: str, user: studio.Actor, db: studio.DB):
+184:@router.post("/{ident}/approve")
+185:def approve(tenant_id: str, did: str, pid: str, ident: str, body: studio.Verdict, user: studio.Actor, db: studio.DB):
+201:def intake(db, user, tenant, did, pid, ident, body):
+209:@router.post("/{ident}/visits")
+210:def visit(tenant_id: str, did: str, pid: str, ident: str, body: studio.Visit, user: studio.Actor, db: studio.DB):
+214:@router.post("/{ident}/submissions")
+215:def submit(tenant_id: str, did: str, pid: str, ident: str, body: studio.ContractSubmit, user: studio.Actor, db: studio.DB):
+=== intake lookup (production_studios.py 316-420)
+316: def intake(tenant, did, pid, body, user, db, *, distribution=None):
+317:     doc, run, store = scope(db, user, tenant, did, True)
+318:     pkg = get_package(store, doc, pid)
+319:     if pkg.result["kind"] != "landing":
+320:         missing()
+321:     plan = verify_current(store, user, doc, run, pkg)
+322:     if not approval(store, pkg, lock=True):
+323:         conflict("Independently review the produced landing page before recording a sandbox event")
+324:     contract = pkg.result["master"].get("intake_contract")
+325:     if contract != plan.get("intake_contract"):
+326:         conflict("Review the landing package issued for the current intake contract")
+327:     mapped = {}
+328:     if isinstance(body, (Submit, ContractSubmit)):
+329:         if bool(contract) != isinstance(body, ContractSubmit):
+330:             raise HTTPException(422, "Use the form issued with this approved page")
+331:         if contract:
+332:             mapped = validate_answers(contract, body.contract_digest, body.answers, body.consent)
+333:     rows = operations.entries(store, run.campaign_id)
+334:     state = operations.state_of(rows)
+335:     scope_key = [pid, user.id]
+336:     visitor = digest(canonical(["synthetic-visitor", *scope_key]))
+337:     key = "lp:" + digest(canonical([*scope_key, str(body.request_id)]))
+338:     request = body.model_dump(mode="json")
+339:     if distribution:
+340:         request["distribution"] = distribution
+341:     fp = digest(canonical(request))
+342:     prior = next((r for r in rows if r.key == key), None)
+343:     if prior:
+344:         if prior.request_digest != fp:
+345:             conflict("Request ID already used with different selections")
+346:         return prior.result
+347:     at = store.now()
+348:     landing_source = {
+349:         **store.scope, "campaign_id": run.campaign_id, "plan_id": plan["id"], "plan_digest": plan["digest"],
+350:         "document_id": doc.id, "studio_revision": doc.qa_revision, "package_id": pid,
+351:         "package_version": pkg.result["version"], "package_digest": pkg.result["digest"],
+352:         "file_digest": pkg.result["files"]["landing.html"]["sha256"],
+353:     }
+354:     identity = digest(canonical([*scope_key, str(body.request_id)]))
+355:     common = {"plan_id": plan["id"], "request_id": body.request_id.hex, "occurred_at": at}
+356:     if contract:
+357:         landing_source["intake_contract_digest"] = contract["digest"]
+358:     if distribution:
+359:         landing_source["storyboard_distribution"] = distribution
+360:     if isinstance(body, (Submit, ContractSubmit)):
+361:         visit = state["sessions"].get(body.visit_id)
+362:         if not visit or visit["plan_id"] != plan["id"] or visit["visitor"] != visitor:
+363:             conflict("Open this approved synthetic page before submitting the form")
+364:         if visit.get("landing_package") != pid or visit.get("landing_digest") != pkg.result["digest"]:
+365:             conflict("Visit and form must use the same approved landing package")
+366:         if visit.get("landing_source") and visit["landing_source"] != landing_source:
+367:             conflict("Visit and form must use the same approved landing revision")
+368:         fixture_id = digest(canonical(["landing-form", pid, body.visit_id]))
+369:         if not contract:
+370:             mapped = {"quantity": body.quantity, "location": body.place,
+371:                       "requested_for" if plan["buyer_action"] == "appointment" else "required_date": body.days}
+372:         location = {"north": "Synthetic site A", "south": "Synthetic site B"}.get(mapped.get("location"))
+373:         inputs = {
+374:             "product_id": plan["product_id"],
+375:             "unit": plan["selling_unit"],
+376:             "quantity": mapped.get("quantity"),
+377:             "location": location,
+378:             "session_id": body.visit_id,
+379:         }
+380:         if plan["buyer_action"] == "appointment":
+381:             command = IntakeAppointment if contract else Appointment
+382:             cmd = command(
+383:                 **common,
+384:                 **inputs,
+385:                 kind="appointment",
+386:                 appointment_id=fixture_id,
+387:                 contract="service-intake/2" if contract else "service-appointment/1",
+388:                 contact_purpose="appointment_request",
+389:                 service_scope=plan["product"] if contract else "Synthetic service assessment",
+390:                 requested_for=at + timedelta(days=int(mapped["requested_for"])) if "requested_for" in mapped else None,
+391:             )
+392:             entity, ident, value = appointments.appointment(cmd, state, plan, store)
+393:         else:
+394:             required_date = (at + timedelta(days=int(mapped["required_date"]))).date() if "required_date" in mapped else None
+395:             cmd = RFQ(**common, **inputs, kind="rfq", rfq_id=fixture_id, contact_purpose="quote_request", required_date=required_date)
+396:             entity, ident, value = crm.observation(cmd, state, plan, store)
+397:         if contract:
+398:             value["intake"] = {"contract_digest": contract["digest"], "revision": contract["revision"],
+399:                                "answers": body.answers, "fields": contract["fields"], "mapped": mapped,
+400:                                "consent": {"purpose": contract["consent"]["purpose"], "granted": body.consent}}
+401:     else:
+402:         cmd = SessionEvent(**common, kind="session", session_id=identity, actor_key=visitor)
+403:         entity, ident, value = crm.observation(cmd, state, plan, store)
+404:     event = operations.append(
+405:         store,
+406:         run.campaign_id,
+407:         plan["id"],
+408:         cmd.kind,
+409:         entity,
+410:         ident,
+411:         {**value, "landing_package": pid, "landing_digest": pkg.result["digest"], "landing_source": landing_source},
+412:         len(rows) + 1,
+413:         key,
+414:         fp,
+415:     )
+416:     db.commit()
+417:     return event
+418: 
+419: 
+420: @router.post("/{pid}/visits")
+421: def visit(tenant_id: str, did: str, pid: str, body: Visit, user: Actor, db: DB):
+422:     return intake(tenant_id, did, pid, body, user, db)
+423: 
+424: 

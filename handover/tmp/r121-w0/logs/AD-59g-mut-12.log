@@ -1,0 +1,33 @@
+tree 9e40027 | probe_mutate.py test_a_credit_pays_the_open_invoices_in_order_and_within_the_balance {"name": "record", "old": "REFUSALS[\"credit_invoice_open\"]", "new": "REFUSALS[\"credit_order\"]"} | started 09:10:52
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_____________________________ test_probe[sqlite] ______________________________
+<string>:2: in test_probe
+    ???
+..\tmp\probe_mutate.py:93: in _probe
+    _test(**values)
+tests\test_billing_balance.py:277: in test_a_credit_pays_the_open_invoices_in_order_and_within_the_balance
+    refused(api.post(path + "/credits", headers=owner["headers"], json=use_body | {"invoice_id": second["id"], "request_key": key("draft")}),
+tests\test_billing_balance.py:80: in refused
+    assert word in response.json()["detail"].lower(), response.json()["detail"]
+E   AssertionError: Cấp tín dụng cho các hóa đơn mở trước đó trước
+E   assert 'đã phát hành' in 'cấp tín dụng cho các hóa đơn mở trước đó trước'
+E    +  where 'cấp tín dụng cho các hóa đơn mở trước đó trước' = <built-in method lower of str object at 0x0000023C15B86C90>()
+E    +    where <built-in method lower of str object at 0x0000023C15B86C90> = 'Cấp tín dụng cho các hóa đơn mở trước đó trước'.lower
+____________________________ test_probe[postgres] _____________________________
+<string>:2: in test_probe
+    ???
+..\tmp\probe_mutate.py:98: in _probe
+    raise AssertionError("the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)")
+E   AssertionError: the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)
+============================== warnings summary ===============================
+..\..\..\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:915
+  C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:915: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; agency_fixtures
+    self.import_plugin(import_spec, consider_entry_points=True)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED ::test_probe[sqlite] - AssertionError: Cấp tín dụng cho các hóa đơn mở...
+FAILED ::test_probe[postgres] - AssertionError: the test stayed green with th...
+2 failed, 1 warning in 6.48s
+pytest exit=1

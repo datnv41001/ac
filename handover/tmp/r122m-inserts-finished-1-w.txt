@@ -1,0 +1,76 @@
+
+### CHANGED ROW | | Hạng mục đang làm | `AD-59` đang làm (IN_PROGRESS): phần một đủ (mã … | 2168 -> 1920 chars, same 0.584
+  + ), phần ba có mã ở `cbb6490` từ lượt 12:33 ngày 16/12/2026 (migration `004_payments.sql` nâng dòng thanh toán lên `[1, 2, 3, 4]`, bốn bảng mới không bao giờ xóa dòng, ghi qua hàm `SECURITY DEFINER`, cổng giả định `AssumedGateway` trong tiến trình, thanh toán có khóa yêu cầu, hoàn tiền theo số đã ghi là thành công, nhắc nợ `past_due` rồi `unpaid`; mục tiêu SQLite 38 đạt 43 bỏ qua, PostgreSQL lab 81 đạt; ruff đạt; fingerprint runtime `e7000ae9da77`
+  +  (bổ sung trường 8 cho trang trước khi vẽ trang: các mục thanh toán giả định, hoàn tiền và nhắc nợ; hành trình Chromium; rồi đột biến nhánh `except` và hành trình nghiệm thu cố định của phần ba ở một lượt sau)
+
+### CHANGED ROW | | Việc kế | Theo thứ tự bảng mục 7: `AD-07` đóng ở mức L3 trong lab ở … | 10343 -> 10466 chars, same 0.976
+  + , bổ sung phần ba ở lượt 12:32 ngày 16/12/2026
+  + hanh toán giả định, hoàn tiền và nhắc nợ; phầ
+  +  `$W/tmp/r120.py` cho lượt vẽ trang của một phần đã mở kèm bổ sung trường 8 cho trang trước khi vẽ trang,
+
+### NEW ROW (3531 chars): | Lượt trước | Lượt định kỳ 2026-12-16, 10:31 đến 12:33: `AD-59` (IN_PROGRESS), không gọi mô hình. Mã phần ba của 
+
+### CHANGED ROW | | Lịch | Lời gọi vẫn trùng khít với bản sao (lần kiểm gần nhất 16/12/2… | 896 -> 828 chars, same 0.918
+
+### CHANGED ROW | | Sàn test | Mặc định (SQLite): chạy lại ở lượt 12:33 ngày 16/12/2026 … | 19604 -> 20312 chars, same 0.982
+  +  lượt 12:33 ngày 16/12/2026 trên cây sạch `cbb6490` (mã phần ba của AD-59: `app/billing_payments.py`, `app/billing.py`, `app/billing_models.py`, `app/billing_invoicing.py`, `app/billing_balance.py`, `app/main.py`, `migrations/apply.py`, `migrations/billing/004_payments.sql`, `migrations/billing_contract.py`, `tests/test_billing_payments.py`, `tests/test_billing.py`, fingerprint runtime `e7000ae9da77`): 1310 phép thử thu thập, 794 đạt, 516 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (687,24 s). So với sàn trước đó (778 đạt, 497 bỏ qua): thêm 16 đạt và 19 bỏ qua, đều do tệp mới `tests/test_billing_payments.py` của phần ba; lý do ghi ở trường 11 của phiếu AD-59 ở mục 8; sàn mới 1310, 794, 516, 43. Trước đó,
+
+### CHANGED ROW | | Fingerprint runtime | Đang `APPROVED`; fingerprint mới nhất `e7000ae… | 7685 -> 8213 chars, same 0.967
+  + t `e7000ae9da77` ghi ở lượt 12:29 ngày 16/12/2026 sau khi thêm mã phần ba của AD-59 (cổng giả định `AssumedGateway` trong tiến trình, thanh toán có khóa yêu cầu, hoàn tiền theo số đã ghi là thành công, nhắc nợ `past_due` và `unpaid`: `migrations/billing/004_payments.sql`, `migrations/billing_contract.py`, `migrations/apply.py`, `app/billing_payments.py`, `app/billing.py`, `app/billing_models.py`, `app/billing_invoicing.py`, `app/billing_balance.py`, `app/main.py`), 221 fingerprint trong tệp khóa; trước đó fingerprin
+
+### CHANGED ROW | | Lab | Đo ở lượt 13:58 ngày 15/12/2026: `amc-auto-pg` đang chạy trên … | 2839 -> 2928 chars, same 0.973
+  + 4 (migration `004_payments.sql` đã áp lên lab ở lượt tập dượt trước khóa trên bản sao, nên lệnh migrate dưới khóa
+
+### CHANGED ROW | | Lượt đã lấy khóa, tính dồn | 122 | Không |… | 44 -> 44 chars, same 0.977
+
+### CHANGED ROW | | Trong đó có tiến triển | 120 | Không |… | 40 -> 40 chars, same 0.950
+
+### CHANGED ROW | | Lượt có tiến triển từ review 8 gần nhất | 7 | Sau review quản trị lầ… | 130 -> 130 chars, same 0.992
+
+### CHANGED ROW | | Lượt có tiến triển từ lần rà 32 gần nhất | 23 | Chỉ sau một lần rà 3… | 100 -> 100 chars, same 0.990
+
+### CHANGED ROW | **Checkpoint cho lượt kế (ghi lúc 12:33 ngày 16/12/2026).** Việc ưu ti… | 11094 -> 11444 chars, same 0.946
+  + 2 bổ sung trường 8, trường 9, trường 11 của phiếu trước khi viết mã, và viết mã phần ba ở `cbb6490` (cổng giả định `AssumedGateway` trong tiến trình, thanh toán có khóa yêu cầu, hoàn tiền theo số đã ghi là thành công, nhắc nợ `past_due` rồi `unpaid`; migration `004_payments.sql` `[1, 2, 3, 4]`). Lượt 12
+  +  `$W/tmp/r120.py` (lượt vẽ trang của một phần đã mở),
+
+### CHANGED ROW | | AD-59 | 3 · SAA-05, phần ngoài tín hiệu nghiệm thu: nhà cung cấp tha… | 2332 -> 2751 chars, same 0.918
+  + phần ba có mã ở `cbb6490` (lượt 12:33 ngày 16/12/2026: migration `004_payments.sql` nâng dòng thanh toán lên `[1, 2, 3, 4]`, cổng giả định `AssumedGateway` trong tiến trình, thanh toán có khóa yêu cầu, hoàn tiền theo số đã ghi là thành công, nhắc nợ `past_due` và `unpaid`; SQLite 38 đạt 43 bỏ qua, PostgreSQL lab 81 đạt, ruff đạt); 
+  +  trang phần ba, đột biến nhánh `except` của phần ba, hành trình nghiệm thu cố định của
+
+### CHANGED ROW | | 5. Current baseline commit | `main` tại `33e1031b90f031bd0267683d72f… | 3202 -> 3615 chars, same 0.939
+  + Cập nhật ở lượt 122 (12:33 ngày 16/12/2026): `main` tại `cbb649038b496dd65354f89ace40a06295657afa` (commit mã phần ba; cha là commit bổ sung phiếu `22b39c2`, ông là `52416d8` ghi sổ của lượt 121; fingerprint runtime `e7000ae9da77` ghi ở lượt 12:29 ngày 16/12/2026, 221 trong tệp khóa), lab chạy dòng thanh toán ở mức 4. Bộ mặc định mới nhất đo trên cây `cbb6490`: 1310 thu thập (794 đạt, 516 bỏ qua, 43 subtest). 
+
+### CHANGED ROW | | 10. Acceptance criteria | Phần một: mỗi kỳ có một hóa đơn nháp; phát… | 4297 -> 4917 chars, same 0.933
+  + Tiến độ lượt 122 (12:33 ngày 16/12/2026, mã phần ba ở `cbb6490`): cổng giả định trong tiến trình trả lời tất định theo `simulated_outcome`, không mạng, không bí mật; thanh toán ghi `pending` rồi quyết trong cùng một giao dịch, cùng khóa cùng nội dung không ghi lần hai; hóa đơn `open` thành `paid` khi đủ số và mở lại khi một lần hoàn tiền ghi làm thiếu; thất bại đưa thuê bao `past_due` ngay và mở lịch ba lần thử, hết lịch mà hóa đơn vẫn mở thì `unpaid` (không cấp việc, không mở kỳ, vẫn thanh toán và hủy được). Chưa làm: trang phần ba, đột biến nhánh `except` của phần ba, hành trình nghiệm thu cố định của phần ba. 
+
+### CHANGED ROW | | 11. Test requirements | `tests/test_billing_invoicing.py` (phần một)… | 3201 -> 3583 chars, same 0.944
+  + Bổ sung ở lượt 122: tệp mới `tests/test_billing_payments.py` (cổng giả định, thanh toán, hoàn tiền, nhắc nợ, vai trò; SQLite và nhánh lab), chạy kèm ba tệp phép thử thanh toán đã có và tệp kiểm kê mã định danh; cổng khởi động đòi `[1, 2, 3, 4]`. Lượt 122: `tests/test_billing_payments.py` mới: SQLite 38 đạt 43 bỏ qua, lab 81 đạt; sàn mới 1310 (794 đạt, 516 bỏ qua) vì tệp mới +35. 
+
+### CHANGED ROW | | 14. Required evidence | `$W/evidence/AD-59/`; `$W/logs/AD-59a-*` (kh… | 1493 -> 1685 chars, same 0.940
+  + Thêm lượt 122: `$W/logs/AD-59h-*` (không kể tệp chứa token); công cụ `$W/tmp/r122.py`, `$W/tmp/r122_messages.py`, `$W/tmp/r122_sheet.py`; kết quả ở `$W/evidence/AD-59/closing-facts-122.json`. 
+
+### CHANGED ROW | | 15. Stop, rollback, handoff | Dừng khi sắp quá hai giờ giữ khóa: com… | 3771 -> 4340 chars, same 0.916
+  + fingerprint số 221). Bàn giao từ lượt 122: 
+  + ã phần ba ở `cbb6490` (cổng giả định không mạng, không bí mậ
+  + , thanh toán có khóa yêu cầu, hoàn tiền không vượt số đã ghi là thành công, nhắc nợ `past_due` rồi `unpaid`, migration `004_payments.sql` `[1, 2, 3, 4]`,
+  +  với bước mới trong `tests/browser_billing.py` (bổ sung trường 8 cho trang TRƯỚC khi vẽ trang: các mục thanh toán giả định, hoàn tiền và nhắc nợ), rồi ở một lượt sau đo đột biến nhánh `except` của các đường mới và chốt hành trình nghiệm thu cố định của phần ba
+
+### CHANGED ROW | | Kiểm thử | Mặc định 1310 phép thử trên SQLite: 794 đạt, 516 bỏ qua, … | 2006 -> 2126 chars, same 0.967
+  +  lượt 12:33 ngày 16/12/2026, cây `cbb6490`, sàn mới sau khi thêm tệp `tests/test_billing_payments.py` của phần ba AD-59;
+
+### CHANGED ROW | | Kế tiếp | Sau M3, chốt lúc 01:00 ngày 13/12/2026: AD-06 đến AD-09 (b… | 15702 -> 16082 chars, same 0.988
+  + ; Lượt 122 (12:33): mã phần ba của AD-59 (`cbb6490`): migration `004_payments.sql` `[1, 2, 3, 4]`, cổng giả định trong tiến trình, thanh toán có khóa yêu cầu, hoàn tiền không vượt số đã ghi là thành công, nhắc nợ `past_due` rồi `unpaid` (SQLite 38 đạt 43 bỏ qua, PostgreSQL lab 81 đạt), ruff đạt, fingerprint `e7000ae9da77`, bộ mặc định sàn mới 1310 thu thập (794 đạt, 516 bỏ qua)
+
+### NEW ROW (1714 chars): | 2026-12-16, 10:31 đến 12:33 | AD-59 | Mã phần ba của AD-59 (`cbb6490`; phiếu bổ sung trường 8, trường 9, trường 
+
+### NEW ROW (1886 chars): | 16/12/2026 | Thiết kế của phần ba AD-59, chốt khi phiếu được bổ sung trước mã ở `22b39c2` và mã phần ba vào ở `c
+
+### NEW ROW (520 chars): | 16/12/2026 | Đính chính ngày của dòng «Hành trình nghiệm thu cố định của phần một AD-59» ở lưu trữ phần B: dòng đ
+
+### NEW ROW (596 chars): | 221 | trước `cbb6490` (cây chưa commit lúc ghi fingerprint, được kiểm bởi bộ mặc định tại `cbb6490`) | cpython-3.
+
+### NEW ROW (379 chars): | Bộ mặc định trên SQLite, cây sạch `cbb6490` (commit của 11 tệp hạng mục và bản ghi khóa runtime), xong lúc 12:33 
+
+### NEW ROW (695 chars): | Mục tiêu AD-59 phần ba (`tests/test_billing_payments.py` mới, chạy kèm `tests/test_billing.py`, `tests/test_billi
+
+### NEW ROW (544 chars): 170. Một luật chốt ở mức cơ sở dữ liệu phải đọc được từ hai trường của cùng một phiếu: trường 6 của phiếu AD-59 ghi

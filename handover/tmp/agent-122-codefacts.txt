@@ -1,0 +1,702 @@
+BILLING MODULE FACT SHEET (parts one and two) — repo root below written as `ROOT` = `C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main`
+
+================================================================
+1. SUBSCRIPTIONS (migrations/billing/001_subscription.sql, 003_balance.sql)
+
+Table public.subscriptions — ROOT\migrations\billing\001_subscription.sql lines 34-50:
+- id varchar(36) PRIMARY KEY
+- tenant_id varchar(36) NOT NULL REFERENCES public.tenants(id)
+- plan_code varchar(32) NOT NULL REFERENCES public.billing_plans(code)
+- pending_plan varchar(32) REFERENCES public.billing_plans(code)
+- status varchar(12) NOT NULL
+- version integer NOT NULL
+- author_id varchar(36) NOT NULL REFERENCES public.users(id)
+- created_at timestamptz NOT NULL
+- ended_at timestamptz
+- 003 adds (ROOT\migrations\billing\003_balance.sql lines 13-15): `ALTER TABLE public.subscriptions ADD COLUMN trial_end timestamptz, ADD CONSTRAINT subscriptions_trial CHECK (trial_end IS NULL OR trial_end > created_at);`
+
+CHECK constraints (001 lines 44-49, exact text):
+- `CONSTRAINT uq_subscriptions_tenant UNIQUE (tenant_id, id)`
+- `CONSTRAINT uq_subscriptions_one UNIQUE (tenant_id)`
+- `CONSTRAINT subscriptions_status CHECK (status IN ('active','canceled','ended'))`
+- `CONSTRAINT subscriptions_version CHECK (version > 0)`
+- `CONSTRAINT subscriptions_running CHECK (status <> 'ended' OR ended_at IS NOT NULL)`
+- `CONSTRAINT subscriptions_open CHECK (status = 'ended' OR ended_at IS NULL)`
+- plus 003: `CONSTRAINT subscriptions_trial CHECK (trial_end IS NULL OR trial_end > created_at)`
+
+Index: `CREATE INDEX ix_subscriptions_tenant ON public.subscriptions (tenant_id, created_at);` (001 line 51)
+
+Privileges (001 lines 53-58): ENABLE ROW LEVEL SECURITY + FORCE ROW LEVEL SECURITY; `REVOKE ALL ON public.subscriptions FROM PUBLIC,amc_runtime;` `GRANT SELECT, INSERT ON public.subscriptions TO amc_runtime;` `GRANT UPDATE (plan_code, pending_plan, status, version, ended_at) ON public.subscriptions TO amc_runtime;` — note trial_end is NOT in the UPDATE column list, so the runtime role can never update it (003 lines 4-6 say exactly this).
+
+Policies (001 lines 60-72):
+- `CREATE POLICY subscription_read ON public.subscriptions FOR SELECT TO amc_runtime USING (amc_acl.authenticated_actor() AND tenant_id=current_setting('amc.tenant_id',true) AND amc_acl.member_role(tenant_id) IN ('viewer','editor','admin','owner'));`
+- `CREATE POLICY subscription_add ON public.subscriptions FOR INSERT TO amc_runtime WITH CHECK (amc_acl.authenticated_actor() AND tenant_id=current_setting('amc.tenant_id',true) AND author_id=current_setting('amc.user_id',true) AND version=1 AND status='active' AND pending_plan IS NULL AND ended_at IS NULL AND amc_acl.member_role(tenant_id) IN ('admin','owner'));`
+- `CREATE POLICY subscription_change ON public.subscriptions FOR UPDATE TO amc_runtime USING (amc_acl.authenticated_actor() AND tenant_id=current_setting('amc.tenant_id',true) AND amc_acl.member_role(tenant_id) IN ('editor','admin','owner')) WITH CHECK (amc_acl.authenticated_actor() AND tenant_id=current_setting('amc.tenant_id',true) AND amc_acl.member_role(tenant_id) IN ('editor','admin','owner'));`
+
+Triggers on public.subscriptions: exactly one — `CREATE TRIGGER subscription_step BEFORE UPDATE ON public.subscriptions FOR EACH ROW EXECUTE FUNCTION amc_acl.subscription_step();` (001 lines 105-106; 003 re-creates the function with CREATE OR REPLACE, no new trigger).
+
+FULL TEXT of amc_acl.subscription_step() as it stands after 003 (ROOT\migrations\billing\003_balance.sql lines 18-46; identical body to 001 lines 77-104 except the added trial_end line):
+```
+CREATE OR REPLACE FUNCTION amc_acl.subscription_step() RETURNS trigger
+LANGUAGE plpgsql SET search_path=pg_catalog AS $$
+BEGIN
+ IF NEW.id IS DISTINCT FROM OLD.id OR NEW.tenant_id IS DISTINCT FROM OLD.tenant_id OR NEW.author_id IS DISTINCT FROM OLD.author_id
+    OR NEW.created_at IS DISTINCT FROM OLD.created_at OR NEW.trial_end IS DISTINCT FROM OLD.trial_end
+    OR NEW.version <> OLD.version + 1 THEN
+   RAISE EXCEPTION 'A subscription is fixed; a move is the next version' USING ERRCODE='42501';
+ END IF;
+ IF OLD.status = 'active' THEN
+   IF NOT ((NEW.status = 'active' AND NEW.plan_code = OLD.plan_code AND NEW.ended_at IS NULL)
+           OR (NEW.status = 'active' AND NEW.plan_code IS NOT DISTINCT FROM OLD.pending_plan AND NEW.pending_plan IS NULL
+               AND NEW.plan_code IS DISTINCT FROM OLD.plan_code AND NEW.ended_at IS NULL)
+           OR (NEW.status = 'canceled' AND NEW.plan_code = OLD.plan_code AND NEW.pending_plan IS NULL AND NEW.ended_at IS NULL)) THEN
+     RAISE EXCEPTION 'A plan waits for the next period before it takes over; an active subscription is cancelled before it ends' USING ERRCODE='42501';
+   END IF;
+ ELSIF OLD.status = 'canceled' THEN
+   IF NOT (NEW.status = 'ended' AND NEW.plan_code = OLD.plan_code AND NEW.pending_plan IS NULL AND NEW.ended_at IS NOT NULL) THEN
+     RAISE EXCEPTION 'A cancelled subscription ends when its period is over' USING ERRCODE='42501';
+   END IF;
+ ELSE
+   RAISE EXCEPTION 'An ended subscription stays ended' USING ERRCODE='55000';
+ END IF;
+ IF amc_acl.member_role(NEW.tenant_id) = 'editor' AND NOT (
+      (NEW.status = 'active' AND NEW.plan_code IS NOT DISTINCT FROM OLD.pending_plan AND NEW.pending_plan IS NULL AND NEW.ended_at IS NULL)
+      OR NEW.status = 'ended') THEN
+   RAISE EXCEPTION 'An editor does not decide the plan or the cancellation of a subscription' USING ERRCODE='42501';
+ END IF;
+ RETURN NEW;
+END $$;
+```
+
+amc_acl.authenticated_actor() (ROOT\migrations\017_verified_identity.sql lines 20-32) — created dynamically to resolve the pgcrypto schema:
+```
+   CREATE FUNCTION amc_acl.authenticated_actor() RETURNS boolean
+   LANGUAGE sql STABLE SECURITY DEFINER SET search_path=pg_catalog
+   BEGIN ATOMIC
+     SELECT coalesce(current_setting('amc.identity_proof',true)=encode(%I.hmac(
+       convert_to(current_setting('amc.user_id',true)||':'||txid_current()::text,'UTF8'),
+       secret,'sha256'::text),'hex'),false)
+     FROM amc_acl.identity_key WHERE singleton;
+   END
+```
+(`%I` is replaced with the pgcrypto schema name; `REVOKE ALL ON FUNCTION amc_acl.authenticated_actor() FROM PUBLIC; GRANT EXECUTE ... TO amc_runtime;` at lines 31-32. The proof is `hmac(user_id:txid, key, sha256)` hex-encoded against amc_acl.identity_key.secret.)
+
+amc_acl.member_role(t text) RETURNS text (ROOT\migrations\002_client_isolation.sql lines 24-29):
+```
+CREATE FUNCTION amc_acl.member_role(t text) RETURNS text
+LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog AS $$
+    SELECT m.role FROM public.memberships m
+    WHERE m.tenant_id=t AND t=current_setting('amc.tenant_id',true)
+      AND m.user_id=current_setting('amc.user_id',true)
+$$;
+```
+
+Advisory-lock helper serialising a tenant's writes: there is no named wrapper; the calls are
+- `PERFORM pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(p_tenant,42));` inside amc_acl.invoice_open_draft (ROOT\migrations\billing\002_invoicing.sql line 293) and inside amc_acl.credit_add (ROOT\migrations\billing\003_balance.sql line 137). Key = hashtextextended(tenant_id, 42), taken as a transaction-scoped advisory lock.
+- The migration runner itself takes `SELECT pg_advisory_xact_lock(4197832741)` (ROOT\migrations\apply.py line 59).
+- Python-side serialisation is a row lock: `fetch(db, tenant_id, lock=True)` uses `stmt.with_for_update()` on PostgreSQL (ROOT\app\billing.py lines 165-173).
+
+How amc.tenant_id / amc.user_id are read and set:
+- SQL reads them everywhere via `current_setting('amc.tenant_id',true)` / `current_setting('amc.user_id',true)` (the `true` = missing_is_ok form).
+- Python sets them per transaction in ROOT\app\access.py lines 7-10 `_CONTEXT` = `SELECT set_config('amc.sandbox_protocol','ops/2',true), set_config('amc.delivery_protocol','c3/5',true), set_config('amc.product_guide_protocol','guide/1',true), set_config('amc.user_id',:actor,true), set_config('amc.tenant_id',:tenant,true), set_config('amc.lookup_email',:email,true)`; `set_context(db, *, actor="", tenant="", email="")` (lines 33-40) stores it in session.info and replays it on every new transaction via the `after_begin` listener (lines 24-30). No-op on SQLite (line 34).
+- The identity proof is set by ROOT\app\security.py lines 52-56: `sign_actor(db, uid)` reads `SELECT txid_current()`, computes `hmac.new(key("AMC_DB_PROOF_KEY"), f"{uid}:{tx}".encode(), "sha256").hexdigest()` and `SELECT set_config('amc.identity_proof',:proof,true)`.
+
+================================================================
+2. INVOICES (migrations/billing/002_invoicing.sql)
+
+Catalogue change (002 lines 13-18): `ALTER TABLE public.billing_plans ADD COLUMN price_minor integer NOT NULL DEFAULT 0 CHECK (price_minor >= 0), ADD COLUMN price_kind varchar(16) NOT NULL DEFAULT 'assumed' CHECK (price_kind = 'assumed');` then seeds price_minor 199000 / 799000 / 2990000 for sandbox-starter / sandbox-team / sandbox-scale.
+
+public.billing_tax_rates (002 lines 23-38): id varchar(36) PK; tenant_id varchar(36) NOT NULL REFERENCES public.tenants(id); name varchar(80) NOT NULL; rate_per_mille integer NOT NULL; effective_from timestamptz NOT NULL; request_key varchar(96) NOT NULL; request_digest varchar(64) NOT NULL; created_at timestamptz NOT NULL; created_by varchar(36) NOT NULL REFERENCES public.users(id). Constraints: `uq_billing_tax_rates_key UNIQUE (tenant_id, request_key)`, `uq_billing_tax_rates_effective UNIQUE (tenant_id, effective_from)`, `billing_tax_rates_named CHECK (length(trim(name)) > 0)`, `billing_tax_rates_rate CHECK (rate_per_mille BETWEEN 0 AND 1000)`, `billing_tax_rates_digest CHECK (length(request_digest) = 64)`. Index ix_billing_tax_rates_tenant (tenant_id, effective_from). Policies: `billing_tax_rate_read ... USING (amc_acl.authenticated_actor() AND tenant_id=current_setting('amc.tenant_id',true) AND amc_acl.member_role(tenant_id) IN ('viewer','editor','admin','owner'))`; `billing_tax_rate_owner_read ... TO CURRENT_USER USING (true)`; `billing_tax_rate_owner_add ... TO CURRENT_USER WITH CHECK (tenant_id=current_setting('amc.tenant_id',true) AND amc_acl.authenticated_actor())`. GRANT SELECT only to amc_runtime (no INSERT/UPDATE/DELETE at all — lines 43-44).
+
+public.billing_invoices columns (002 lines 58-88):
+- id varchar(36) PRIMARY KEY; tenant_id varchar(36) NOT NULL REFERENCES public.tenants(id); period_id varchar(36) NOT NULL REFERENCES public.subscription_periods(id); number integer NOT NULL; status varchar(12) NOT NULL DEFAULT 'draft'; version integer NOT NULL DEFAULT 1; subtotal_minor integer NOT NULL DEFAULT 0; tax_name varchar(80); tax_rate_per_mille integer; tax_minor integer; total_minor integer; issued_at timestamptz; issued_by varchar(36) REFERENCES public.users(id); voided_at timestamptz; void_reason varchar(200); created_at timestamptz NOT NULL.
+CHECKs (exact):
+- `uq_billing_invoices_period UNIQUE (tenant_id, period_id)`; `uq_billing_invoices_number UNIQUE (tenant_id, number)`
+- `billing_invoices_status CHECK (status IN ('draft','open','void'))`
+- `billing_invoices_version CHECK (version > 0)`; `billing_invoices_number CHECK (number > 0)`; `billing_invoices_subtotal CHECK (subtotal_minor >= 0)`
+- `billing_invoices_tax CHECK (tax_rate_per_mille IS NULL OR tax_rate_per_mille BETWEEN 0 AND 1000)`
+- `billing_invoices_named CHECK (tax_name IS NULL OR length(trim(tax_name)) > 0)`
+- `billing_invoices_total CHECK (total_minor IS NULL OR total_minor = subtotal_minor + tax_minor)`
+- `billing_invoices_reason CHECK (void_reason IS NULL OR length(trim(void_reason)) > 0)`
+- `billing_invoices_shape CHECK ((status = 'draft') = (issued_at IS NULL AND issued_by IS NULL AND tax_name IS NULL AND tax_rate_per_mille IS NULL AND tax_minor IS NULL AND total_minor IS NULL))`
+- `billing_invoices_voided CHECK ((status = 'void') = (voided_at IS NOT NULL AND void_reason IS NOT NULL))`
+Index: `ix_billing_invoices_tenant ON public.billing_invoices (tenant_id, number)` (line 89). RLS enabled+forced; GRANT SELECT + `GRANT UPDATE (status, version, subtotal_minor, tax_name, tax_rate_per_mille, tax_minor, total_minor, issued_at, issued_by, voided_at, void_reason) ON public.billing_invoices TO amc_runtime;` (lines 96-97; comment at 95: "Only the state machine may move an invoice; which moves exist is kept by its trigger, not by the column list.")
+
+Policies on billing_invoices (002 lines 99-112):
+- `billing_invoice_read FOR SELECT TO amc_runtime USING (amc_acl.authenticated_actor() AND tenant_id=current_setting('amc.tenant_id',true) AND amc_acl.member_role(tenant_id) IN ('viewer','editor','admin','owner'))`
+- `billing_invoice_change FOR UPDATE TO amc_runtime USING (...same tenant+actor... AND amc_acl.member_role(tenant_id) IN ('admin','owner')) WITH CHECK (same)` — admins/owners only, editors refused
+- `billing_invoice_owner_read FOR SELECT TO CURRENT_USER USING (true)`
+- `billing_invoice_owner_add FOR INSERT TO CURRENT_USER WITH CHECK (tenant_id=current_setting('amc.tenant_id',true) AND amc_acl.authenticated_actor())`
+- `billing_invoice_owner_change FOR UPDATE TO CURRENT_USER USING (tenant_id=current_setting('amc.tenant_id',true)) WITH CHECK (tenant_id=current_setting('amc.tenant_id',true))`
+Also `subscription_period_owner_read ON public.subscription_periods FOR SELECT TO CURRENT_USER USING (true)` (002 line 150).
+
+public.billing_invoice_lines columns (002 lines 115-133): id varchar(36) PK; tenant_id varchar(36) NOT NULL REFERENCES public.tenants(id); invoice_id varchar(36) NOT NULL REFERENCES public.billing_invoices(id); kind varchar(20) NOT NULL; label varchar(120) NOT NULL; quantity integer NOT NULL; unit_amount_minor integer NOT NULL; amount_minor integer NOT NULL; period_start timestamptz NOT NULL; period_end timestamptz NOT NULL; created_at timestamptz NOT NULL. Constraints: `uq_billing_invoice_lines UNIQUE (invoice_id, kind)`, `billing_invoice_lines_kind CHECK (kind = 'period_price')`, `billing_invoice_lines_count CHECK (quantity = 1)`, `billing_invoice_lines_amount CHECK (amount_minor = unit_amount_minor * quantity AND amount_minor >= 0)`, `billing_invoice_lines_order CHECK (period_end > period_start)`, `billing_invoice_lines_label CHECK (length(trim(label)) > 0)`. Index ix_billing_invoice_lines_invoice (tenant_id, invoice_id). Policies: `billing_invoice_line_read FOR SELECT TO amc_runtime USING (EXISTS (SELECT 1 FROM public.billing_invoices i WHERE (i.tenant_id,i.id)=(billing_invoice_lines.tenant_id,billing_invoice_lines.invoice_id)))`, plus `billing_invoice_line_owner_read`/`billing_invoice_line_owner_add` TO CURRENT_USER (lines 141-146). GRANT SELECT only (line 139).
+
+Functions of 002 (all plpgsql, all `SET search_path=pg_catalog`):
+- amc_acl.billing_tax_rate_fixed() (153-155): trigger fn, `RAISE EXCEPTION 'Tax rates are append-only' USING ERRCODE='55000';` (REVOKE ALL FROM PUBLIC,amc_runtime)
+- amc_acl.billing_invoice_line_fixed() (161-163): `'Invoice lines are append-only' ERRCODE='55000'`
+- amc_acl.billing_invoice_line_first() (169-182): BEFORE INSERT check; markers `'A line is one unit at the price of the period'` / `'The line of a draft is the subtotal of that draft'`, both ERRCODE='42501'
+- amc_acl.billing_invoice_first() (187-199): draft/version 1/no totals; markers `'An invoice starts as a draft, at version 1, with its subtotal and no totals'`, `'An invoice belongs to a period of its own tenant'`, ERRCODE='42501'
+- amc_acl.billing_invoice_step() (205-244): the state machine (quoted marker list below)
+- amc_acl.billing_tax_rate_add(p_tenant varchar, p_name varchar, p_rate integer, p_from timestamptz, p_key varchar, p_actor varchar) RETURNS boolean — SECURITY DEFINER (252-279); checks authenticated_actor, tenant/user match, member_role IN ('admin','owner'); `'The request key was already used for other content' USING ERRCODE='23505'` on replay-with-other-content; returns false on same-content replay, true after insert; `REVOKE ALL ... FROM PUBLIC; GRANT EXECUTE ... TO amc_runtime;`
+- amc_acl.invoice_open_draft(p_tenant varchar, p_period varchar) RETURNS varchar — SECURITY DEFINER (285-312)
+- amc_acl.invoice_issue(p_tenant varchar, p_invoice varchar, p_version integer, p_actor varchar) RETURNS void — SECURITY DEFINER (316-349)
+- amc_acl.invoice_void(...) — quoted in full below
+
+billing_invoice_step markers (002 lines 209-242):
+- `'The period and the number of an invoice are fixed; a move is the next version'` ERRCODE='55000' (id/tenant/period_id/number/created_at fixed; `NEW.version <> OLD.version + 1`)
+- `'An editor does not issue or void an invoice'` ERRCODE='42501'
+- draft branch: requires status→'open', issued_at set, issued_by = current_setting('amc.user_id',true), tax snapshot from `billing_tax_rates WHERE tenant_id=NEW.tenant_id AND effective_from <= NEW.issued_at ORDER BY effective_from DESC LIMIT 1` else `'Chưa có tỷ lệ thuế'`/rate 0, `NEW.tax_minor = (NEW.subtotal_minor::bigint * NEW.tax_rate_per_mille * 2 + 1000) / 2000`, `NEW.total_minor = NEW.subtotal_minor + NEW.tax_minor`, subtotal unchanged, no void fields; marker `'Issuing records the tax in force at the moment of issuing, by the user of the session, and nothing else moves'` ERRCODE='42501'
+- open branch: only →'void' with reason; marker `'A voided invoice keeps what was issued and names its reason'` ERRCODE='42501'
+- else: `'A voided invoice stays void'` ERRCODE='55000'
+
+FULL TEXT of amc_acl.invoice_void (002 lines 353-380):
+```
+CREATE FUNCTION amc_acl.invoice_void(p_tenant varchar, p_invoice varchar, p_version integer, p_reason varchar,
+                                     p_actor varchar) RETURNS void
+LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$
+DECLARE held public.billing_invoices%ROWTYPE;
+BEGIN
+ IF amc_acl.authenticated_actor() IS NOT TRUE OR p_tenant IS DISTINCT FROM current_setting('amc.tenant_id',true)
+    OR p_actor IS DISTINCT FROM current_setting('amc.user_id',true)
+    OR amc_acl.member_role(p_tenant) NOT IN ('admin','owner') THEN
+   RAISE EXCEPTION 'Only an administrator or the owner of the tenant voids an invoice' USING ERRCODE='42501';
+ END IF;
+ IF length(trim(p_reason)) = 0 THEN
+   RAISE EXCEPTION 'A voided invoice names its reason' USING ERRCODE='42501';
+ END IF;
+ SELECT * INTO held FROM public.billing_invoices WHERE tenant_id=p_tenant AND id=p_invoice FOR UPDATE;
+ IF NOT FOUND THEN
+   RAISE EXCEPTION 'The invoice is not part of this tenant' USING ERRCODE='42501';
+ END IF;
+ IF p_version IS DISTINCT FROM held.version THEN
+   RAISE EXCEPTION 'The invoice changed since it was read' USING ERRCODE='55000';
+ END IF;
+ IF held.status <> 'open' THEN
+   RAISE EXCEPTION 'Only an open invoice is voided' USING ERRCODE='55000';
+ END IF;
+ UPDATE public.billing_invoices SET status='void', version=held.version + 1, voided_at=clock_timestamp(), void_reason=p_reason
+  WHERE tenant_id=p_tenant AND id=p_invoice;
+END $$;
+REVOKE ALL ON FUNCTION amc_acl.invoice_void(varchar,varchar,integer,varchar,varchar) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION amc_acl.invoice_void(varchar,varchar,integer,varchar,varchar) TO amc_runtime;
+```
+(amc_acl.invoice_issue, 002 lines 316-349, has the same guard shape — markers `'Only an administrator or the owner of the tenant issues an invoice'` 42501, `'The invoice is not part of this tenant'` 42501, `'The invoice changed since it was read'` 55000, `'An invoice is issued once, from its draft'` 55000 — then reads the tax in force at `t_now := clock_timestamp()` and updates to open.)
+
+Triggers created by 002:
+- `billing_tax_rate_fixed BEFORE UPDATE OR DELETE ON public.billing_tax_rates` → amc_acl.billing_tax_rate_fixed() (lines 157-158)
+- `billing_invoice_line_fixed BEFORE UPDATE OR DELETE ON public.billing_invoice_lines` → amc_acl.billing_invoice_line_fixed() (165-166)
+- `billing_invoice_line_first BEFORE INSERT ON public.billing_invoice_lines` → amc_acl.billing_invoice_line_first() (183-184)
+- `billing_invoice_first BEFORE INSERT ON public.billing_invoices` → amc_acl.billing_invoice_first() (200-201)
+- `billing_invoice_step BEFORE UPDATE ON public.billing_invoices` → amc_acl.billing_invoice_step() (245-246)
+
+Invoice number per tenant: produced inside invoice_open_draft while holding the advisory lock (002 lines 293, 301): `SELECT coalesce(max(billing_invoices.number),0) + 1 INTO v_number FROM public.billing_invoices WHERE billing_invoices.tenant_id=p_tenant;` — the draft is inserted with that number and `subtotal_minor=plan.price_minor`; the line label is `plan.name || ' — kỳ ' || held.period::text` (line 307). The Python mirror is ROOT\app\billing_invoicing.py lines 122-134 (`number = (db.scalar(select(func.max(Invoice.number)).where(Invoice.tenant_id == tenant_id)) or 0) + 1`).
+
+credited_minor / due_minor (ROOT\app\billing_balance.py):
+- helper, lines 90-93: `def credited_of(db, tenant_id, invoice_id): """The amount of the uses that pay one invoice.""" return db.scalar(select(func.sum(Entry.amount_minor)).where(Entry.tenant_id == tenant_id, Entry.kind == "use", Entry.invoice_id == invoice_id)) or 0`
+- in list_credits, lines 186-190: `"invoices": [{"invoice_id": held.id, "number": held.number, "total_minor": held.total_minor, "credited_minor": credited_of(db, tenant_id, held.id), "due_minor": held.total_minor - credited_of(db, tenant_id, held.id)} for held in invoices]` where `invoices = db.scalars(select(Invoice).where(Invoice.tenant_id == tenant_id, Invoice.status == "open").order_by(Invoice.number)).all()` (line 185).
+
+================================================================
+3. CREDITS (migrations/billing/003_balance.sql)
+
+Table public.billing_credits (003 lines 53-73): id varchar(36) PK; tenant_id varchar(36) NOT NULL REFERENCES public.tenants(id); kind varchar(8) NOT NULL; amount_minor integer NOT NULL; invoice_id varchar(36) REFERENCES public.billing_invoices(id); credit_id varchar(36) REFERENCES public.billing_credits(id); note varchar(160) NOT NULL DEFAULT ''; expires_at timestamptz; request_key varchar(96) NOT NULL; request_digest varchar(64) NOT NULL; created_by varchar(36) NOT NULL REFERENCES public.users(id); created_at timestamptz NOT NULL.
+Constraints: `uq_billing_credits UNIQUE (tenant_id, id)`; `uq_billing_credits_request UNIQUE (tenant_id, request_key)`; `billing_credits_kind CHECK (kind IN ('grant','use','expire'))`; `billing_credits_amount CHECK (amount_minor > 0)`; `billing_credits_grant CHECK (kind <> 'grant' OR (invoice_id IS NULL AND credit_id IS NULL))`; `billing_credits_use CHECK (kind <> 'use' OR (invoice_id IS NOT NULL AND credit_id IS NULL AND expires_at IS NULL))`; `billing_credits_expire CHECK (kind <> 'expire' OR (invoice_id IS NULL AND credit_id IS NOT NULL AND expires_at IS NULL))`. Index ix_billing_credits_tenant (tenant_id, created_at). RLS enabled+forced; GRANT SELECT only to amc_runtime.
+
+Policies (003 lines 81-88):
+- `billing_credit_read FOR SELECT TO amc_runtime USING (amc_acl.authenticated_actor() AND tenant_id=current_setting('amc.tenant_id',true) AND amc_acl.member_role(tenant_id) IN ('viewer','editor','admin','owner'))`
+- `billing_credit_owner_read FOR SELECT TO CURRENT_USER USING (true)`
+- `billing_credit_owner_add FOR INSERT TO CURRENT_USER WITH CHECK (tenant_id=current_setting('amc.tenant_id',true) AND amc_acl.authenticated_actor())`
+
+Triggers:
+- `billing_credit_fixed BEFORE UPDATE OR DELETE ON public.billing_credits` → amc_acl.billing_credit_fixed() = `BEGIN RAISE EXCEPTION 'Credits are append-only' USING ERRCODE='55000'; END` (003 lines 91-96)
+- `billing_credit_first BEFORE INSERT ON public.billing_credits` → amc_acl.billing_credit_first() (003 lines 99-113): markers `'The invoice of a credit is an invoice of its own tenant'` and `'The grant of an expire is a credit of its own tenant'`, both ERRCODE='42501'
+
+FULL TEXT of amc_acl.credit_add (003 lines 120-193):
+```
+CREATE FUNCTION amc_acl.credit_add(p_tenant varchar, p_kind varchar, p_amount integer, p_invoice varchar, p_credit varchar,
+                                   p_expires timestamptz, p_key varchar, p_note varchar, p_actor varchar) RETURNS boolean
+LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$
+DECLARE prior public.billing_credits%ROWTYPE; held public.billing_invoices%ROWTYPE; grant_row public.billing_credits%ROWTYPE;
+        v_balance bigint; v_now timestamptz; digest varchar(64);
+BEGIN
+ IF amc_acl.authenticated_actor() IS NOT TRUE OR p_tenant IS DISTINCT FROM current_setting('amc.tenant_id',true)
+    OR p_actor IS DISTINCT FROM current_setting('amc.user_id',true)
+    OR amc_acl.member_role(p_tenant) NOT IN ('admin','owner') THEN
+   RAISE EXCEPTION 'Only an administrator or the owner of the tenant records a credit' USING ERRCODE='42501';
+ END IF;
+ IF p_kind NOT IN ('grant','use','expire') OR p_amount <= 0 OR p_note IS NULL OR length(p_note) > 160
+    OR (p_kind = 'grant' AND (p_invoice IS NOT NULL OR p_credit IS NOT NULL))
+    OR (p_kind = 'use' AND (p_invoice IS NULL OR p_credit IS NOT NULL OR p_expires IS NOT NULL))
+    OR (p_kind = 'expire' AND (p_invoice IS NOT NULL OR p_credit IS NULL OR p_expires IS NOT NULL)) THEN
+   RAISE EXCEPTION 'A credit carries the shape of its kind, a positive amount and a note that fits' USING ERRCODE='42501';
+ END IF;
+ PERFORM pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(p_tenant,42));
+ v_now := clock_timestamp();
+ SELECT * INTO prior FROM public.billing_credits WHERE tenant_id=p_tenant AND request_key=p_key;
+ IF FOUND THEN
+   IF prior.kind IS DISTINCT FROM p_kind OR prior.amount_minor IS DISTINCT FROM p_amount
+      OR prior.invoice_id IS DISTINCT FROM p_invoice OR prior.credit_id IS DISTINCT FROM p_credit
+      OR prior.expires_at IS DISTINCT FROM p_expires OR prior.note IS DISTINCT FROM p_note THEN
+     RAISE EXCEPTION 'The request key was already used for other content' USING ERRCODE='23505';
+   END IF;
+   RETURN false;
+ END IF;
+ IF p_kind = 'grant' THEN
+   IF p_expires IS NOT NULL AND p_expires <= v_now THEN
+     RAISE EXCEPTION 'A grant expires after now' USING ERRCODE='42501';
+   END IF;
+ ELSIF p_kind = 'use' THEN
+   SELECT * INTO held FROM public.billing_invoices WHERE tenant_id=p_tenant AND id=p_invoice;
+   IF NOT FOUND OR held.status <> 'open' THEN
+     RAISE EXCEPTION 'credit_invoice_open' USING ERRCODE='55000';
+   END IF;
+   IF EXISTS (SELECT 1 FROM public.billing_invoices i
+              WHERE i.tenant_id=p_tenant AND i.status='open' AND i.number < held.number
+                AND (SELECT coalesce(sum(c.amount_minor),0) FROM public.billing_credits c
+                     WHERE c.tenant_id=p_tenant AND c.kind='use' AND c.invoice_id=i.id) <> i.total_minor) THEN
+     RAISE EXCEPTION 'credit_order' USING ERRCODE='55000';
+   END IF;
+   IF (SELECT coalesce(sum(c.amount_minor),0) FROM public.billing_credits c
+       WHERE c.tenant_id=p_tenant AND c.kind='use' AND c.invoice_id=held.id) + p_amount > held.total_minor THEN
+     RAISE EXCEPTION 'credit_invoice' USING ERRCODE='55000';
+   END IF;
+ ELSE
+   SELECT * INTO grant_row FROM public.billing_credits WHERE tenant_id=p_tenant AND id=p_credit;
+   IF NOT FOUND OR grant_row.kind <> 'grant'
+      OR p_amount > grant_row.amount_minor - (SELECT coalesce(sum(c.amount_minor),0) FROM public.billing_credits c
+                                              WHERE c.tenant_id=p_tenant AND c.kind='expire' AND c.credit_id=grant_row.id) THEN
+     RAISE EXCEPTION 'credit_expire' USING ERRCODE='55000';
+   END IF;
+ END IF;
+ IF p_kind <> 'grant' THEN
+   -- The balance: the grants not yet expired, less the uses and the expires.
+   v_balance := (SELECT coalesce(sum(amount_minor),0) FROM public.billing_credits
+                 WHERE tenant_id=p_tenant AND kind='grant' AND (expires_at IS NULL OR expires_at > v_now))
+              - (SELECT coalesce(sum(amount_minor),0) FROM public.billing_credits WHERE tenant_id=p_tenant AND kind='use')
+              - (SELECT coalesce(sum(amount_minor),0) FROM public.billing_credits WHERE tenant_id=p_tenant AND kind='expire');
+   IF v_balance - p_amount < 0 THEN
+     RAISE EXCEPTION 'credit_balance' USING ERRCODE='55000';
+   END IF;
+ END IF;
+ digest := encode(pg_catalog.sha256(pg_catalog.convert_to(p_kind || ':' || p_amount::text || ':' || coalesce(p_invoice,'') || ':'
+                                   || coalesce(p_credit,'') || ':' || coalesce(trunc(extract(epoch from p_expires))::text,'')
+                                   || ':' || p_note,'UTF8')),'hex');
+ INSERT INTO public.billing_credits (id,tenant_id,kind,amount_minor,invoice_id,credit_id,note,expires_at,request_key,request_digest,created_by,created_at)
+ VALUES (pg_catalog.gen_random_uuid()::text,p_tenant,p_kind,p_amount,p_invoice,p_credit,p_note,p_expires,p_key,digest,p_actor,clock_timestamp());
+ RETURN true;
+END $$;
+REVOKE ALL ON FUNCTION amc_acl.credit_add(varchar,varchar,integer,varchar,varchar,timestamptz,varchar,varchar,varchar) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION amc_acl.credit_add(varchar,varchar,integer,varchar,varchar,timestamptz,varchar,varchar,varchar) TO amc_runtime;
+```
+
+How the route calls it and maps sqlstate/marker → HTTP (ROOT\app\billing_balance.py):
+- Marker table, lines 33-37: `REFUSALS = {"credit_invoice_open": "Tín dụng chỉ dùng cho hóa đơn đã phát hành", "credit_order": "Cấp tín dụng cho các hóa đơn mở trước đó trước", "credit_invoice": "Tín dụng không vượt số tiền của hóa đơn", "credit_balance": "Số dư tín dụng không đủ", "credit_expire": "Số hết hạn không vượt phần còn lại của lần cấp"}`
+- add_credit route, full code, lines 193-245:
+```python
+@router.post("/credits", status_code=201)
+def add_credit(tenant_id: str, body: Credit, response: Response, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    """One row of the ledger: a grant, a use paying an open invoice, or an expire writing off part of one grant. The same
+    request sent again with the same content returns the row it made and writes nothing; the same key with other content is
+    a conflict. The shape of a row is fixed by its kind, a grant expires after the clock, and the balance never goes below
+    zero: a use pays the open invoices in their number order, in full, one after another, and an expire never writes off
+    more than the grant still carries."""
+    staff(db, user, tenant_id, "admin")
+    now = billing.clock(db)
+    # The shape and the expiry are refused before the write is sent to the database, on both arms alike.
+    if ((body.kind == "grant" and (body.invoice_id is not None or body.credit_id is not None))
+            or (body.kind == "use" and (body.invoice_id is None or body.credit_id is not None or body.expires_at is not None))
+            or (body.kind == "expire" and (body.invoice_id is not None or body.credit_id is None or body.expires_at is not None))):
+        raise HTTPException(422, "Một dòng tín dụng mang đúng hình dạng của loại của nó")
+    if body.expires_at is not None and body.expires_at <= now:
+        raise HTTPException(422, "Một lần cấp hết hạn sau thời điểm hiện tại")
+    created = False
+    if db.get_bind().dialect.name == "postgresql":
+        try:
+            created = db.scalar(text("SELECT amc_acl.credit_add(:tenant, :kind, :amount, :invoice, :credit, :expires, :key, :note, :actor)"),
+                                {"tenant": tenant_id, "kind": body.kind, "amount": body.amount_minor, "invoice": body.invoice_id,
+                                 "credit": body.credit_id, "expires": body.expires_at, "key": body.request_key, "note": body.note,
+                                 "actor": user.id})
+        except DBAPIError as exc:
+            db.rollback()
+            sqlstate = getattr(exc.orig, "sqlstate", None)
+            if sqlstate == "23505":
+                constraint = getattr(getattr(exc.orig, "diag", None), "constraint_name", "") or ""
+                if "request" in constraint:
+                    raise HTTPException(409, "Khoá yêu cầu đã được dùng, hãy gửi yêu cầu lần nữa") from None
+                raise HTTPException(409, "Khoá yêu cầu đã được dùng cho nội dung khác") from None
+            if sqlstate == "55000":
+                marker = getattr(getattr(exc.orig, "diag", None), "message_primary", "") or ""
+                for name, detail in REFUSALS.items():
+                    if marker.startswith(name):
+                        raise HTTPException(409, detail) from None
+            raise
+    else:
+        prior = db.scalar(select(Entry).where(Entry.tenant_id == tenant_id, Entry.request_key == body.request_key))
+        if prior:
+            if prior.request_digest != digest_of(body):
+                raise HTTPException(409, "Khoá yêu cầu đã được dùng cho nội dung khác")
+        else:
+            created = record(db, tenant_id, body, user, now)
+    held = db.scalar(select(Entry).where(Entry.tenant_id == tenant_id, Entry.request_key == body.request_key))
+    if created:
+        audit(db, user, "billing.credit_recorded", held, kind=held.kind, amount_minor=held.amount_minor,
+              invoice_id=held.invoice_id, credit_id=held.credit_id)
+    # The view is read in the transaction that holds the actor's proof and the row; a fresh transaction would read without them.
+    result, code = entry_view(held), (201 if created else 200)
+    db.commit()
+    response.status_code = code
+    return result
+```
+- SQLite-arm `record()` (lines 113-142) repeats the DB checks in Python and raises the same REFUSALS texts as 409; its duplicate-key guard: `except IntegrityError: db.rollback(); raise HTTPException(409, "Khoá yêu cầu đã được dùng, hãy gửi yêu cầu lần nữa") from None`.
+- Balance helper `balance_of` (lines 81-87) = unexpired grants − uses − expires, mirroring the SQL above.
+
+================================================================
+4. AUDIT AND REQUEST KEYS
+
+Python audit helper (billing line) — ROOT\app\billing.py lines 176-178:
+```python
+def audit(db, user, event, subscription, **details):
+    """Every write of this module is a staff action, so each one reaches the audit trail."""
+    db.add(AuditEvent(tenant_id=subscription.tenant_id, user_id=user.id, event=event, subject_id=subscription.id, details=details))
+```
+Event names used: `billing.subscribed`, `billing.plan_changed`, `billing.canceled`, `billing.work_granted` (billing.py); `billing.tax_rate_added`, `billing.invoice_issued`, `billing.invoice_voided` (billing_invoicing.py lines 195, 251-252, 287); `billing.credit_recorded` (billing_balance.py line 239). AuditEvent model: ROOT\app\models.py lines 155-163 (`__tablename__ = "audit_events"`, columns id, tenant_id, user_id, event String(90), subject_id, details JSON, occurred_at). There is NO database trigger that writes billing audit events — billing audit rows are inserted only by the Python `audit()` helper; the only audit-writing DB code is in SECURITY DEFINER functions of other modules (e.g. amc_acl.accept_portal_invitation inserts `portal.invitation_accepted`, ROOT\migrations\017_verified_identity.sql lines 136-137) and `c3_guide_audit BEFORE INSERT ON public.audit_events` marks rows (ROOT\migrations\product_guide.sql line 333). Opening draft invoices is a derived write with no audit event (billing_invoicing.py lines 137-148 docstring).
+
+Request-key pattern (tax rates + credits; work grants identical):
+- Columns on both tables: `request_key varchar(96) NOT NULL, request_digest varchar(64) NOT NULL`; CHECK `length(request_digest) = 64` named `billing_tax_rates_digest` / `billing_tax_rates_digest` (credits: constraint list has no name for digest on credits — credits has no digest-length CHECK, only the column varchar(64); work_grants has `work_grants_digest CHECK (length(request_digest) = 64)`).
+- Unique constraints: `uq_billing_tax_rates_key UNIQUE (tenant_id, request_key)` (002 line 33); `uq_billing_credits_request UNIQUE (tenant_id, request_key)` (003 line 67); `uq_work_grants_request UNIQUE (tenant_id, request_key)` (001 line 217).
+- Python digest computations:
+  - Tax rate, ROOT\app\billing_invoicing.py lines 73-76: `content = [body.name, body.rate_per_mille, body.effective_from.astimezone(timezone.utc).isoformat()]; return hashlib.sha256(json.dumps(content, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()`
+  - Credit, ROOT\app\billing_balance.py lines 73-78: `content = ":".join([body.kind, str(body.amount_minor), body.invoice_id or "", body.credit_id or "", "" if body.expires_at is None else str(int(body.expires_at.timestamp())), body.note]); return hashlib.sha256(content.encode()).hexdigest()` (comment: "built the way the database function builds it: from the epoch of the moment")
+- Replay rule: same key + same content → no write, no audit, HTTP 200 (`result, code = ..., (201 if created else 200)` in both routes); same key + other content → HTTP 409 detail `"Khoá yêu cầu đã được dùng cho nội dung khác"` (raised by the DB function with ERRCODE 23505 and by the SQLite prior-row check); the unique-index race (two arrivals, constraint name contains "request") → HTTP 409 detail `"Khoá yêu cầu đã được dùng, hãy gửi yêu cầu lần nữa"`; tax-rate `uq_billing_tax_rates_effective` collision (constraint name contains "effective") → HTTP 409 detail `"Đã có tỷ lệ thuế khác hiệu lực từ đúng lúc đó"` (billing_invoicing.py lines 166-191). Work grants use English texts: `"The request key was already used for other work"` (billing.py line 292) and `"The request key was already used; send the request again"` (line 315).
+
+================================================================
+5. THE STARTUP GATE AND THE CONTRACT
+
+FULL TEXT of ROOT\migrations\billing_contract.py (11 lines):
+```python
+"""The billing line is installed whole when its own version table holds versions 1, 2 and 3: the subscription of 001, the
+invoicing of 002 and the trial with the credit ledger of 003."""
+
+from sqlalchemy import text
+
+
+def billing_installed(conn):
+    """Startup and its test read the same two facts. A missing table reads as not installed, never as an error."""
+    if not conn.scalar(text("SELECT to_regclass('amc_acl.billing_versions') IS NOT NULL")):
+        return False
+    return list(conn.scalars(text("SELECT version FROM amc_acl.billing_versions ORDER BY version"))) == [1, 2, 3]
+```
+
+apply.py registration/appliance (ROOT\migrations\apply.py lines 221-229, exact):
+```python
+        # The billing module is an independent line with its own version table, like the commercial module.
+        if not conn.execute("SELECT to_regclass('amc_acl.billing_versions')").fetchone()[0]:
+            conn.execute((HERE / "billing" / "001_subscription.sql").read_text(encoding="utf-8"))
+        if conn.execute("SELECT version FROM amc_acl.billing_versions ORDER BY version").fetchall() == [(1,)]:
+            conn.execute((HERE / "billing" / "002_invoicing.sql").read_text(encoding="utf-8"))
+        if conn.execute("SELECT version FROM amc_acl.billing_versions ORDER BY version").fetchall() == [(1,), (2,)]:
+            conn.execute((HERE / "billing" / "003_balance.sql").read_text(encoding="utf-8"))
+        if conn.execute("SELECT version FROM amc_acl.billing_versions ORDER BY version").fetchall() != [(1,), (2,), (3,)]:
+            raise ValueError("Unsupported billing schema version")
+```
+Each migration file itself ends with `INSERT INTO amc_acl.billing_versions VALUES (1);` / `(2)` / `(3)` (001 line 258, 002 line 382, 003 line 195). Startup gate in the app: ROOT\app\database.py lines 182-185: `from migrations.billing_contract import billing_installed; if not billing_installed(conn): raise RuntimeError("Run the migration publisher to install the billing module")`.
+
+auto_runtime_lock fingerprint (what the code says):
+- ROOT\scripts\auto_runtime_lock.py: `check` runs `inspect()` + `report()`; result is `"REFUSED" if problems else "APPROVED" if facts["recorded"] else "APPROVABLE"` (line 144); exit 0 only for APPROVED/APPROVABLE (line 208). `append --reason` (lines 171-191) records only when `facts["result"] == "APPROVABLE"` and no `release_problems` (frozen adapter paths unchanged since the last committed fingerprint); it writes `lock["fingerprints"][facts["fingerprint"]] = {"python": facts["python"], "adapters": adapters}` into migrations/registry-runtime.lock.json atomically via a .tmp + os.replace, re-runs check, and tells you to record fingerprint+commit+reason in the development ledger.
+- The fingerprint is ROOT\migrations\runtime_bundle.py `source_fingerprint()` (lines 19-37): hashes requirements.txt + requirements-registry.txt and every file under app/, migrations/, catalog/ except `__pycache__`, `app/static`, and migrations/registry-runtime.lock.json itself; CRLF normalized for .py/.sql/.json/.txt; entries hashed per file, then canonical JSON sha256. `runtime_fingerprint()` = canonical_hash(runtime_identity()) where identity adds format=1, python implementation name/version, and installed package versions from requirements-registry.txt (lines 40-56).
+
+The test asserting the gate demands [1, 2, 3] — ROOT\tests\test_billing.py lines 440-461 (quoted in full):
+```python
+@pytest.mark.skipif(os.environ.get("AMC_TEST_PG") != "1", reason="Real version table and startup check required")
+def test_startup_refuses_a_partial_billing_line():
+    """With the billing line installed whole the API starts; without its version table, or with another version, the same
+    startup check refuses. Each partial state exists only inside one transaction of the migration owner, which is rolled
+    back, and the check runs there as the unprivileged login the API uses."""
+    admin = create_engine("postgresql+psycopg://", creator=lambda: psycopg.connect(os.environ["AMC_MIGRATION_DSN"]), poolclass=NullPool)
+    try:
+        with admin.connect() as owner:
+            assert owner.scalar(text("SELECT current_database()")).startswith("amc_test")
+            assert billing_installed(owner)
+            for statement in ("DROP TABLE amc_acl.billing_versions", "UPDATE amc_acl.billing_versions SET version = 4 WHERE version = 1",
+                              "DELETE FROM amc_acl.billing_versions WHERE version = 2", "INSERT INTO amc_acl.billing_versions VALUES (5)"):
+                owner.rollback()
+                owner.begin()
+                owner.execute(text(statement))
+                assert not billing_installed(owner)
+                owner.execute(text("SET LOCAL ROLE amc_runtime"))
+                with pytest.raises(RuntimeError, match="Run the migration publisher to install the billing module"):
+                    prepare_database(SameConnection(admin.dialect, owner))
+                owner.rollback()
+                assert billing_installed(owner)
+        prepare_database(engine)
+    finally:
+        admin.dispose()
+```
+
+================================================================
+6. SQLITE GUARDS (ROOT\app\billing_models.py)
+
+Installer, lines 343-347:
+```python
+@event.listens_for(Base.metadata, "after_create")
+def install_sqlite_guards(metadata, connection, **kwargs):
+    if connection.dialect.name == "sqlite":
+        for guard in GUARDS:
+            connection.exec_driver_sql(guard)
+```
+
+`GUARDS` structure (lines 246-340): a module-level tuple of strings, each a complete `CREATE TRIGGER IF NOT EXISTS <name> {BEFORE INSERT|BEFORE UPDATE|BEFORE UPDATE OR DELETE} ON <table> [WHEN <condition>] BEGIN SELECT RAISE(ABORT,'<message>'); END`. Order: billing_plans (fixed/added/kept), subscriptions (subscription_first, subscription_step), subscription_periods (first, step), work_grants (open, fixed, kept), billing_tax_rates (fixed, kept), billing_invoice_lines (fixed, kept, first), billing_invoices (first, step), billing_credits (first, fixed, kept). Guard names in order: billing_plan_fixed, billing_plan_added, billing_plan_kept, subscription_first, subscription_step, subscription_period_first, subscription_period_step, work_grant_open, work_grant_fixed, work_grant_kept, billing_tax_rate_fixed, billing_tax_rate_kept, billing_invoice_line_fixed, billing_invoice_line_kept, billing_invoice_line_first, billing_invoice_first, billing_invoice_step, billing_credit_first, billing_credit_fixed, billing_credit_kept.
+
+Complete invoicing guard example (lines 295-300):
+```python
+    """CREATE TRIGGER IF NOT EXISTS billing_invoice_line_first BEFORE INSERT ON billing_invoice_lines
+       WHEN NEW.kind <> 'period_price' OR NEW.quantity <> 1 OR NEW.amount_minor <> NEW.unit_amount_minor * NEW.quantity
+         OR NEW.amount_minor < 0 OR NEW.period_end <= NEW.period_start
+         OR NOT EXISTS (SELECT 1 FROM billing_invoices i WHERE i.tenant_id=NEW.tenant_id AND i.id=NEW.invoice_id
+                          AND i.status='draft' AND i.subtotal_minor = NEW.amount_minor)
+       BEGIN SELECT RAISE(ABORT,'The line of a draft is one unit at the subtotal of that draft'); END""",
+```
+(And the big state machine, billing_invoice_step, lines 307-325, mirrors the PL/pgSQL trigger including the COALESCE tax snapshot subselects and `NEW.tax_minor = (NEW.subtotal_minor * NEW.tax_rate_per_mille * 2 + 1000) / 2000`.)
+
+Complete credits append-only guard example (lines 336-339):
+```python
+    """CREATE TRIGGER IF NOT EXISTS billing_credit_fixed BEFORE UPDATE ON billing_credits
+       BEGIN SELECT RAISE(ABORT,'Credits are append-only'); END""",
+    """CREATE TRIGGER IF NOT EXISTS billing_credit_kept BEFORE DELETE ON billing_credits
+       BEGIN SELECT RAISE(ABORT,'Credits are append-only'); END""",
+```
+(The shape guard billing_credit_first is lines 326-335, one combined WHEN with kind-shape and same-tenant reference checks, ABORT message 'A credit carries the shape of its kind, a positive amount and references of its own tenant'.)
+
+Model classes and `__all__` (lines 350-351): `__all__ = ["BillingPlan", "Subscription", "SubscriptionPeriod", "WorkGrant", "BillingTaxRate", "BillingInvoice", "BillingInvoiceLine", "BillingCredit"]`. Also module constants: `PLANS = {"sandbox-starter": ("Starter (sandbox)", 30, 20, 199000), "sandbox-team": ("Team (sandbox)", 30, 100, 799000), "sandbox-scale": ("Scale (sandbox)", 30, 500, 2990000)}` (lines 20-21) and a SQLite seeding listener `seed_sqlite_plans` on BillingPlan.__table__ after_create (lines 235-240).
+
+================================================================
+7. TEST FIXTURES
+
+`api` fixture — actually lives in ROOT\tests\agency_fixtures.py (registered in ROOT\tests\conftest.py line 10 `pytest_plugins = ["agency_fixtures"]`), lines 17-25:
+```python
+@pytest.fixture(params=["sqlite", "postgres"])
+def api(request):
+    if request.param == "sqlite":
+        yield request.getfixturevalue("client")
+        return
+    if os.environ.get("AMC_TEST_PG") != "1":
+        pytest.skip("Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests")
+    with postgres_api() as api:
+        yield api
+```
+So the dual arm is `params=["sqlite","postgres"]`; AMC_TEST_PG=1 is the env variable that enables the PostgreSQL arm, else skip.
+
+SQLite `client` fixture — ROOT\tests\conftest.py lines 13-27:
+```python
+@pytest.fixture()
+def client():
+    engine = create_engine("sqlite+pysqlite:///:memory:", connect_args={"check_same_thread": False}, poolclass=StaticPool)
+    @event.listens_for(engine, "connect")
+    def _fk(dbapi_conn, _):
+        dbapi_conn.execute("PRAGMA foreign_keys=ON")
+    Base.metadata.create_all(engine)
+    def override_db():
+        with Session(engine) as session:
+            yield session
+    app.dependency_overrides[get_db] = override_db
+    with TestClient(app) as c:
+        yield c
+    app.dependency_overrides.clear()
+    Base.metadata.drop_all(engine)
+    engine.dispose()
+```
+
+PostgreSQL arm `postgres_api()` — agency_fixtures.py lines 28-56: imports `from app.database import engine`, asserts `engine.dialect.name == "postgresql"`, host in ("localhost","127.0.0.1","::1"), `engine.url.database.startswith("amc_test")`, `not app.dependency_overrides`, boots uvicorn on a random 127.0.0.1 port and yields an `httpx.Client(base_url=url, timeout=10, trust_env=False)`.
+
+`account(api, label, ...)` helper — agency_fixtures.py lines 59-67: registers a random user (email f"{label}-{uuid4().hex}@example.com", mode="agency"), verifies, logs in, returns `dict(id=..., tenant=..., email=..., password=..., headers={"Authorization": "Bearer " + login.json()["access_token"]})`. `create(api, path, actor, payload)` (lines 70-73) POSTs and asserts 201. `agency` fixture (lines 102-110) builds owner + two client contacts invited with `role="client_viewer"`.
+
+`clock` fixture — ROOT\tests\test_billing_invoicing.py lines 46-64 (and identical in ROOT\tests\test_billing_balance.py lines 37-55; ROOT\tests\test_billing.py lines 38-55 patches only `billing.clock`):
+```python
+class Clock:
+    """The clock of the module, set by the test: a period lasts days."""
+
+    def __init__(self):
+        self.now = START
+
+    def __call__(self, db):
+        return self.now
+
+    def forward(self, days):
+        self.now += days * DAY
+
+
+@pytest.fixture
+def clock(monkeypatch):
+    held = Clock()
+    monkeypatch.setattr(billing, "clock", held)
+    monkeypatch.setattr(invoicing, "clock", held)
+    return held
+```
+i.e. it patches `app.billing.clock` AND `app.billing_invoicing.clock` (with `from app import billing` and `from app import billing_invoicing as invoicing`); START = `datetime(2026, 1, 5, 9, 0, tzinfo=timezone.utc)`, DAY = `timedelta(days=1)`. Note `app.billing_balance` reads the clock via `billing.clock(db)` (billing_balance.py lines 152, 183, 201), so patching billing covers it; the docstring of test_billing_balance.py lines 4-5 states this explicitly.
+
+`lab` fixture — ROOT\tests\test_billing_invoicing.py lines 70-77 (full text):
+```python
+@pytest.fixture
+def lab():
+    """The PostgreSQL arm alone. A race is decided by the database function and a failure of another kind surfaces from it, so
+    a test that takes this fixture has no SQLite variant: it is skipped there like the PostgreSQL variant of `api`."""
+    if os.environ.get("AMC_TEST_PG") != "1":
+        pytest.skip("Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests")
+    with postgres_api() as real:
+        yield real
+```
+(The balance variant, test_billing_balance.py lines 484-494, is the same but imports `postgres_api` locally inside the fixture.)
+
+`before_the_write` — ROOT\tests\test_billing_invoicing.py lines 80-92 (full text; balance variant lines 497-512 identical):
+```python
+def before_the_write(monkeypatch, call, what):
+    """The next time the API is about to send `call` to the database, `what` happens first: the write of a rival that reached
+    the database between the API's read and the API's write, or a failure of another kind. Hooked where the driver sends the
+    statement: the tax-rate route reads its function through `Session.scalar`, which does not pass through `Session.execute`."""
+    original, done = psycopg.Cursor.execute, []
+
+    def execute(self, query, *args, **kwargs):
+        if not done and str(query).lstrip().startswith(call):
+            done.append(True)
+            what()
+        return original(self, query, *args, **kwargs)
+
+    monkeypatch.setattr(psycopg.Cursor, "execute", execute)
+```
+The calls hooked: `RATE_WRITE, ISSUE_WRITE, VOID_WRITE = ("SELECT amc_acl.billing_tax_rate_add(", "SELECT amc_acl.invoice_issue(", "SELECT amc_acl.invoice_void(")` (invoicing line 67) and `CREDIT_WRITE = "SELECT amc_acl.credit_add("` (balance line 479).
+
+Raw psycopg in tests / DSN / set_config / identity proof:
+- DSN env variable: `os.environ["AMC_MIGRATION_DSN"]` (invoicing audit_of lines 155-157, balance lines 95-97 and 120-121, billing line 88; assertion `monitor.info.dbname.startswith("amc_test")`).
+- SQLAlchemy-Session pattern (raw_sqlstate, invoicing lines 162-174): `with Session(bind) as db: set_context(db, actor=who["id"], tenant=tenant); sign_actor(db, who["id"]); db.execute(text(statement), names)` — set_context sets amc.tenant_id/amc.user_id, sign_actor sets amc.identity_proof = HMAC(AMC_DB_PROOF_KEY, f"{uid}:{txid}") (security.py lines 52-56). Each statement runs in its own transaction because "a proof of identity lasts one transaction" (test_billing.py lines 341).
+- Pure-psycopg identity proof (test_billing_balance.py lines 540-548, test_a_credit_that_lost_the_race_for_its_request_key_is_refused_and_records_nothing):
+```python
+        monitor = psycopg.connect(os.environ["AMC_MIGRATION_DSN"])
+        ...
+        monitor.execute("SELECT set_config('amc.tenant_id', %s, true)", (tenant,))
+        monitor.execute("SELECT set_config('amc.user_id', %s, true)", (owner["id"],))
+        tx = monitor.execute("SELECT txid_current()").fetchone()[0]
+        proof = hmac.new(proof_key("AMC_DB_PROOF_KEY"), f"{owner['id']}:{tx}".encode(), "sha256").hexdigest()
+        monitor.execute("SELECT set_config('amc.identity_proof', %s, true)", (proof,))
+        monitor.execute(RIVAL_CREDIT, (str(uuid4()), tenant, body["request_key"], digest, owner["id"]))  # a raw psycopg connection takes %s
+```
+
+Two-tenants/users-with-roles helper — `staff(api, base, owner, label, role)` (invoicing lines 119-123, balance lines 67-71, billing lines 67-71):
+```python
+def staff(api, base, owner, label, role):
+    """An account that accepted an invitation of the owner's tenant with an internal role."""
+    member = account(api, label)
+    invite_member(api, base, owner["headers"], member["headers"], email=member["email"], role=role)
+    return member
+```
+Roles used in the tests: "viewer", "editor", "admin", "owner" (owner is the registering account), plus "client_viewer" via the `agency` fixture (agency_fixtures.py line 109). Client contacts are refused with 404 by `staff()` in app code (billing.py lines 156-162 raises `HTTPException(404, "Resource not found")` when role == "client_viewer").
+
+Decorator lines asked for:
+- Parametrized dual-arm test (no explicit decorator; parametrization comes from the fixture): e.g. test_billing_invoicing.py line 193 `def test_each_period_gets_exactly_one_draft_invoice_with_one_line_at_the_assumed_price(api, clock):` — taking `api` makes it run twice (sqlite, postgres).
+- Lab-only test: test_billing_invoicing.py line 512 `def test_a_write_that_lost_the_race_is_refused_and_the_loser_records_nothing(lab, clock, monkeypatch):` (and test_billing_balance.py line 515 `def test_a_credit_that_lost_the_race_for_its_request_key_is_refused_and_records_nothing(lab, monkeypatch):`).
+- One lab-only test does carry a skipif decorator instead of the fixture: test_billing.py line 440 `@pytest.mark.skipif(os.environ.get("AMC_TEST_PG") != "1", reason="Real version table and startup check required")`.
+
+Other shared helpers: `key(label)` returns `f"{label}-{uuid4().hex}"`; `refused(response, status, word)` asserts status and `word in response.json()["detail"].lower()`; `bind_of()` returns the SQLite override engine or `app.database.engine`; `audit_of(subject)` reads audit_events as (event, user_id) sorted, via AMC_MIGRATION_DSN on PostgreSQL.
+
+================================================================
+8. THE IDENTIFIER INVENTORY (ROOT\tests\test_body_identifier_inventory.py)
+
+Mechanism: `PINNED` is a dict keyed by `"{METHOD} {full path}"` → tuple of sorted body-identifier field paths (nested fields dotted, e.g. `"lines.allocation_id"`). A field counts when (identifier_fields, lines 300-310): its name `endswith("id") or endswith("_ids")`, or its type says identifier — `ref36` (MinLen 36 AND MaxLen 36) or `idpattern` (Field pattern == `ID_PATTERN = r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"`, line 17). Nested body models are walked. `inventory()` (lines 324-336) walks `route.dependant.body_params` only (path parameters are NOT collected — only request-body fields), for methods POST/PUT/PATCH, and produces `{f"{method} {path}": tuple(sorted(fields))}`.
+
+Billing entries (the only one; lines 25-28):
+```python
+    "POST /api/tenants/{tenant_id}/billing/credits": (
+        "credit_id",
+        "invoice_id",
+    ),
+```
+(That is why the Credit model's optional `invoice_id`/`credit_id` are pinned while `Issue`/`Void` bodies — only `expected_version: int` — never appear.)
+
+Assertion logic (test, lines 339-348):
+```python
+def test_every_identifier_field_of_every_mutating_route_is_on_the_pinned_list():
+    found = inventory()
+    added = sorted(set(found) - set(PINNED))
+    gone = sorted(set(PINNED) - set(found))
+    changed = {name: sorted(set(found[name]) ^ set(PINNED[name])) for name in sorted(set(found) & set(PINNED)) if found[name] != PINNED[name]}
+    assert not added and not gone and not changed, {
+        "new routes with identifier fields in the body: sweep them for matrix row 3 or record why not": added,
+        "routes no longer present: update this table": gone,
+        "routes whose identifier fields changed: sweep the new field or record why not": changed,
+    }
+```
+Implication for part three: any new POST route whose body carries a field named `*_id`/`*_ids` (or a str with min_length=max_length=36 or the ID_PATTERN constraint) must be added to PINNED with its exact sorted identifier-field tuple, otherwise `added` fails the test. Example keys in the style used elsewhere: `"POST /api/tenants/{tenant_id}/billing/invoices/{invoice_id}/payments"`, `"POST /api/tenants/{tenant_id}/billing/payments/{payment_id}/refunds"`, `"POST /api/tenants/{tenant_id}/billing/refunds/{refund_id}/decide"`, `"POST /api/tenants/{tenant_id}/billing/refunds/{refund_id}/record"` — the key carries the path verbatim (with the `{...}` placeholders as FastAPI declares them); the tuple carries only body fields.
+
+================================================================
+9. THE WEBHOOK RECEIVER OF AD-56
+
+Module path: ROOT\app\webhooks.py (routers `manage = APIRouter(prefix="/api/tenants/{tenant_id}/webhooks", tags=["Webhooks"])` and `receiver = APIRouter(prefix="/api/webhooks", tags=["Webhooks"])`, lines 33-34); models in ROOT\app\webhook_models.py; migration ROOT\migrations\webhooks\001_receiver.sql (version table amc_acl.webhook_versions, pinned to exactly [(1,)] in apply.py lines 248-251).
+
+Effect kinds accepted: `Literal["spend", "post", "mail", "invoice"]` (Delivery.type, webhooks.py line 56); `FIELDS = {"spend": ("amount", "campaign_ref", "currency"), "post": ("channel", "post_ref"), "mail": ("mail_ref", "recipient_count"), "invoice": ("amount", "currency", "invoice_ref")}` (line 41); `SUBJECT = {"spend": "campaign_ref", "post": "post_ref", "mail": "mail_ref", "invoice": "invoice_ref"}` (line 42). So YES, an `invoice` effect kind exists: its required fields are amount (StrictInt > 0), currency (^[A-Z]{3}$), invoice_ref (1-200 chars, pattern \S); effect_of (lines 102-112) refuses any extra/missing field with 422 "The delivery is not acceptable".
+
+Tables written: public.webhook_events (001_receiver.sql lines 69-84; CHECK `webhook_event_kind CHECK (kind IN ('spend','post','mail','invoice'))`, unique `uq_webhook_events_provider_event UNIQUE (endpoint_id, provider_event_id)`, `first_result jsonb NOT NULL`) and public.webhook_effects (lines 105-122; `uq_webhook_effects_event UNIQUE (event_id)` — one effect per event; `webhook_effect_kind CHECK (kind IN ('spend','post','mail','invoice'))`, amount bigint `> 0` if not null). Both append-only via trigger `webhook_history_fixed` ('A received event and its effect are append-only' ERRCODE='55000', lines 137-144). Writes are gated by policies requiring `current_setting('amc.user_id',true)='webhook-receiver'` plus `amc.webhook_endpoint` set (set in `enter()`, webhooks.py line 44 `_NAMED = text("SELECT set_config('amc.webhook_endpoint',:endpoint,true)")`).
+
+Does anything there touch invoices? No. The `invoice` kind is only recorded as a webhook_events row (kind) and a webhook_effects row (kind/subject=invoice_ref/amount/currency/detail) — grep shows no reference to billing_invoices or any billing table anywhere in app/webhooks.py, app/webhook_models.py, or migrations/webhooks/001_receiver.sql. The word "invoice" in webhook_models.py appears only in the kinds constant `KINDS = "('spend','post','mail','invoice')"` (line 13) and comments. The billing-invoicing void route's comment (billing_invoicing.py lines 267-268) confirms the boundary: the credit rule at DB level "belongs to part three".
+
+================================================================
+10. ROUTER/APP WIRING AND DBAPIError CONVENTION
+
+ROOT\app\main.py:
+- imports, lines 33-35:
+```python
+from .billing import router as billing_router
+from .billing_invoicing import router as billing_invoicing_router
+from .billing_balance import router as billing_balance_router
+```
+- includes, lines 108-110 (immediately after commercial/quotes/contracts, before influence lines 111-112 and webhook routers lines 113-114):
+```python
+app.include_router(billing_router)
+app.include_router(billing_invoicing_router)
+app.include_router(billing_balance_router)
+```
+- All three routers declare the same prefix `APIRouter(prefix="/api/tenants/{tenant_id}/billing", tags=["Billing"])` (billing.py line 25, billing_invoicing.py line 31, billing_balance.py line 28).
+
+Error-handling convention for `except DBAPIError` (billing_invoicing.py): pattern is `db.rollback()`, check `getattr(exc.orig, "sqlstate", None)` in a whitelist, then `raise HTTPException(409, "<Vietnamese refusal>") from None`; unknown sqlstates are re-raised (→ 500). Tax-rate route additionally inspects `getattr(getattr(exc.orig, "diag", None), "constraint_name", "")`. Complete route using it — void_invoice, lines 259-291:
+```python
+@router.post("/invoices/{invoice_id}/void")
+def void_invoice(tenant_id: str, invoice_id: str, body: Void, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    staff(db, user, tenant_id, "admin")
+    invoice = fetch_invoice(db, tenant_id, invoice_id)
+    if invoice.status != "open":
+        raise HTTPException(409, "Chỉ hóa đơn đã phát hành mới bị vô hiệu")
+    if body.expected_version != invoice.version:
+        raise HTTPException(409, "Hóa đơn đã thay đổi từ lúc được đọc")
+    # A use of the credit ledger holds on the invoice: voiding it would take that credit away, so the move is refused
+    # before any write and on both arms alike. The check locks no row; a rule at the database level belongs to part three.
+    paid = db.scalar(select(func.sum(Credit.amount_minor)).where(Credit.tenant_id == tenant_id, Credit.kind == "use",
+                                                                 Credit.invoice_id == invoice.id)) or 0
+    if paid > 0:
+        raise HTTPException(409, "Hóa đơn đã dùng tín dụng nên không vô hiệu được")
+    if db.get_bind().dialect.name == "postgresql":
+        try:
+            db.execute(text("SELECT amc_acl.invoice_void(:tenant, :invoice, :version, :reason, :actor)"),
+                       {"tenant": tenant_id, "invoice": invoice.id, "version": body.expected_version, "reason": body.reason, "actor": user.id})
+        except DBAPIError as exc:
+            db.rollback()
+            if getattr(exc.orig, "sqlstate", None) not in ("42501", "55000"):
+                raise
+            raise HTTPException(409, "Hóa đơn đã thay đổi khi ghi vào cơ sở dữ liệu") from None
+        db.refresh(invoice)
+    else:
+        invoice.status, invoice.version = "void", invoice.version + 1
+        invoice.voided_at, invoice.void_reason = clock(db), body.reason
+        db.flush()
+    audit(db, user, "billing.invoice_voided", invoice, number=invoice.number, reason=invoice.void_reason)
+    # The view is read in the transaction that holds the actor's proof and the row; a fresh transaction would read without them.
+    result = invoice_view(invoice, lines_of(db, invoice))
+    db.commit()
+    return result
+```
+(issue_invoice, lines 224-256, is the same shape with `amc_acl.invoice_issue`.) Tests pin the other-kind failure: a sqlstate 08006 `ConnectionLost` must surface as 500 and leave everything unchanged (test_billing_invoicing.py lines 552-595, test_billing_balance.py lines 573-607).
+
+================================================================
+NOT FOUND / CAVEATS
+- No separate `api` fixture exists in tests/conftest.py itself; it is in tests/agency_fixtures.py (conftest registers it via `pytest_plugins = ["agency_fixtures"]`). Everything asked about the `api` fixture is reported from there.
+- There is no named "advisory-lock helper" function; the advisory lock is the inline `pg_advisory_xact_lock(pg_catalog.hashtextextended(p_tenant,42))` call (plus the row lock `fetch(..., lock=True)` in Python).
+- No database trigger writes billing audit events anywhere (searched all migrations/*.sql for "audit_events" trigger/insert); billing audit rows come only from the Python `audit()` helper.
+- Nothing in the AD-56 webhook module references billing_invoices or any billing table (searched for "invoice"/"billing" in app/webhooks.py, app/webhook_models.py, migrations/webhooks/001_receiver.sql).
+- I did not read migrations/billing_contract.py beyond what is quoted (it is fully quoted, 11 lines) and did not open any .env or lab/auto.env.

@@ -1,0 +1,108 @@
+=== app/support_ops.py: 462 lines
+  L150 GET /articles)
+      def list_articles :: 
+  L172 POST /articles, status_code=201)
+      def create_article :: 
+  L193 GET /articles/{article_id})
+      def read_article :: 
+  L199 PUT /articles/{article_id})
+      def update_article ::  ; 409 An archived article is final
+  L218 POST /articles/{article_id}/publish)
+      def publish_article ::  ; 409 Only a draft article can be published
+  L234 POST /articles/{article_id}/archive)
+      def archive_article ::  ; 409 The article is already archived
+  L250 GET /tickets)
+      def list_tickets :: 
+  L265 POST /tickets, status_code=201)
+      def create_ticket ::  ; 403 Viewers cannot open support tickets
+  L297 GET /tickets/{ticket_id})
+      def read_ticket :: 
+  L303 POST /tickets/{ticket_id}/assign)
+      def assign_ticket ::  ; 409 A closed ticket is final
+  L321 POST /tickets/{ticket_id}/replies, status_code=201)
+      def add_reply ::  ; 403 Viewers cannot reply to support tickets
+  L359 POST /tickets/{ticket_id}/start)
+      def start_ticket ::  ; 409 Only an open ticket can be started
+  L374 POST /tickets/{ticket_id}/resolve)
+      def resolve_ticket ::  ; 409 Only an open or in-progress ticket can be resolved
+  L389 POST /tickets/{ticket_id}/reopen)
+      def reopen_ticket ::  ; 403 Viewers cannot reopen support tickets
+  L409 POST /tickets/{ticket_id}/close)
+      def close_ticket ::  ; 409 Only a resolved ticket can be closed
+  L424 POST /tickets/{ticket_id}/escalate, status_code=201)
+      def escalate_ticket ::  ; 409 A closed ticket cannot be escalated
+  prefix/roles: router = APIRouter(prefix="/api/tenants/{tenant_id}/support", tags=["Support operations"]) | audience: Literal["staff_only", "client_visible"] = "client_visible" | audience: Literal["staff_only", "client_visible"] | priority: Literal["low", "normal", "high"] = "normal" | visibility: Literal["public", "staff_only"] = "public" | kind: Literal["outage", "security", "data_loss", "access", "quality", "billing", "other"] | severity: Literal["p1", "p2", "p3"] | state: Literal["draft", "published", "archived"] | None = Query(default=None), | status: Literal["open", "in_progress", "resolved", "closed"]
+=== app/support_flags.py: 127 lines
+  L91 GET /{flag_id})
+      def read_flag :: 
+  L100 PUT /{flag_id})
+      def update_flag :: 
+  prefix/roles: router = APIRouter(prefix="/api/tenants/{tenant_id}/support/feature-flags", tags=["Support feature flags"])
+=== migrations/support_desk/002_help_tickets.sql: 275 lines
+  table: public, public, public
+  policy: article_read.public, article_add.public, article_change.public, ticket_read.public, ticket_add.public, ticket_change_staff.public, ticket_reopen_client.public, ticket_reply_read.public, ticket_reply_add.public
+  trigger: support_article_step, support_ticket_step, support_ticket_reply_fixed
+  function: amc_acl, amc_acl, amc_acl
+  constraint: uq_support_articles_tenant_id, uq_support_articles_slug, support_articles_slug, support_articles_category, support_articles_title, support_articles_body, support_articles_audience, support_articles_state, support_articles_version, support_articles_published, support_articles_archived, uq_support_tickets_tenant_id, uq_support_tickets_request, support_tickets_priority, support_tickets_status, support_tickets_title, support_tickets_detail, support_tickets_digest, support_tickets_resolved, support_tickets_closed, uq_support_ticket_replies_seq, uq_support_ticket_replies_request, support_ticket_replies_seq, support_ticket_replies_visibility, support_ticket_replies_body, support_ticket_replies_digest
+  unique index: 
+  versions: support_versions -> [1, 2]), support_versions VALUES (2)
+  L66 raise: RAISE EXCEPTION 'An article keeps its tenant, slug and author' USING ERRCODE='55000';
+  L70 raise: RAISE EXCEPTION 'Only staff update a help article' USING ERRCODE='42501';
+  L73 raise: RAISE EXCEPTION 'Article version must increment by one' USING ERRCODE='55000';
+  L77 raise: RAISE EXCEPTION 'An archived article is final' USING ERRCODE='55000';
+  L80 raise: RAISE EXCEPTION 'Publication timestamps change only on state transitions' USING ERRCODE='55000';
+  L89 raise: RAISE EXCEPTION 'This article state change is not allowed' USING ERRCODE='42501';
+  L92 raise: RAISE EXCEPTION 'A published article names its publication time' USING ERRCODE='55000';
+  L95 raise: RAISE EXCEPTION 'An archived article records archived_at without altering published_at' USING ERRCODE='55000';
+  L174 raise: RAISE EXCEPTION 'A support ticket keeps its identity, reporter and content' USING ERRCODE='55000';
+  L179 raise: RAISE EXCEPTION 'Only staff assign a support ticket' USING ERRCODE='42501';
+  L183 raise: RAISE EXCEPTION 'Only staff escalate a support ticket' USING ERRCODE='42501';
+  L186 raise: RAISE EXCEPTION 'An escalated ticket keeps its incident link' USING ERRCODE='55000';
+  L191 raise: RAISE EXCEPTION 'A closed ticket is final' USING ERRCODE='55000';
+  L194 raise: RAISE EXCEPTION 'Only staff update an open ticket in place' USING ERRCODE='42501';
+  L197 raise: RAISE EXCEPTION 'Resolution timestamps change only on status transitions' USING ERRCODE='55000';
+  L210 raise: RAISE EXCEPTION 'This ticket status transition is not allowed' USING ERRCODE='42501';
+  L213 raise: RAISE EXCEPTION 'A resolved ticket names resolved_at' USING ERRCODE='55000';
+  L216 raise: RAISE EXCEPTION 'An in-progress ticket has no resolution or close time' USING ERRCODE='55000';
+  L219 raise: RAISE EXCEPTION 'A closed ticket names resolved_at and closed_at' USING ERRCODE='55000';
+  L269 raise: BEGIN RAISE EXCEPTION 'Ticket replies are append-only' USING ERRCODE='55000'; END $$;
+=== migrations/support_desk/003_feature_flags.sql: 106 lines
+  table: public, public
+  policy: feature_flag_read.public, feature_flag_add.public, feature_flag_change.public, feature_flag_event_read.public, feature_flag_event_add.public
+  trigger: support_feature_flag_step, support_feature_flag_event_fixed
+  function: amc_acl, amc_acl
+  constraint: uq_support_feature_flags_tenant_id, uq_support_feature_flags_key, support_feature_flags_key, support_feature_flags_desc, support_feature_flags_version, uq_support_feature_flag_events_seq, support_feature_flag_events_seq, support_feature_flag_events_reason
+  unique index: 
+  versions: support_versions -> [1, 2, 3], support_versions VALUES (3)
+  L51 raise: RAISE EXCEPTION 'A feature flag keeps its tenant, key and creator' USING ERRCODE='55000';
+  L55 raise: RAISE EXCEPTION 'Only an administrator updates a feature flag' USING ERRCODE='42501';
+  L58 raise: RAISE EXCEPTION 'Feature flag version must increment by one' USING ERRCODE='55000';
+  L100 raise: BEGIN RAISE EXCEPTION 'Feature flag history is append-only' USING ERRCODE='55000'; END $$;
+=== app/support_ops_models.py: tables ['support_articles', 'support_tickets', 'support_ticket_replies']; GUARDS=1 guard entries=0; doc: """Support operations (module SAA-09, AD-57 part one): help center articles, support tickets and sequential replies.
+  head: """Support operations (module SAA-09, AD-57 part one): help center articles, support tickets and sequential replies. SQLite guards mirror the non-role rules of PostgreSQL triggers `support_article_step`, `support_ticket_step` and `support_reply_fixed`."""  from datetime import datetime  from sqlalchemy import CheckConstraint, DateTime, ForeignKeyConstraint, Index, Integer, String, Text, UniqueConstraint, event
+=== app/support_flags_models.py: tables ['support_feature_flags', 'support_feature_flag_events']; GUARDS=1 guard entries=0; doc: """Support feature flags (module SAA-09, AD-57 part two): tenant-scoped sandbox feature flags with mandatory reason and
+  head: """Support feature flags (module SAA-09, AD-57 part two): tenant-scoped sandbox feature flags with mandatory reason and append-only change history. SQLite guards mirror the non-role rules of PostgreSQL triggers."""  from datetime import datetime  from sqlalchemy import Boolean, CheckConstraint, DateTime, ForeignKeyConstraint, Index, Integer, String, UniqueConstraint, event
+=== tests/test_support_ops.py: 6 test functions
+  L93 test_help_center_draft_publish_archive_and_client_visibility :: 
+  L161 test_support_ticket_lifecycle_internal_notes_reopen_close_and_escalation :: 
+  L262 test_cross_tenant_and_cross_client_isolation_and_raw_sql_rls_and_triggers :: 
+  L387 test_audit_trail_leaves_one_event_per_staff_write_and_none_for_client_writes :: 
+  L439 test_rival_insertions_and_sqlite_guards_on_every_except_branch :: 
+  L581 test_startup_refuses_a_partial_support_desk_v2_line :: With the support desk line installed whole (versions 1 to 3) the API starts; without its version table, or with a
+=== tests/test_support_flags.py: 4 test functions
+  L74 test_feature_flag_lifecycle_roles_versioning_and_audit :: 
+  L135 test_feature_flag_cross_tenant_and_client_isolation_and_raw_sql_rls :: 
+  L199 test_feature_flag_rival_writes_and_sqlite_guards :: 
+  L305 test_startup_refuses_a_partial_support_desk_v3_line :: 
+=== tests/browser_support_ops.py: 2 test functions
+  L142 test_staff_run_help_center_tickets_and_flags_while_client_reads_and_replies_from_keyboard :: 
+  L357 test_other_client_and_other_tenant_read_nothing_of_the_first :: 
+=== tests/test_support_desk.py: 5 test functions
+  L65 test_the_sla_state_follows_the_clock_and_the_severity :: Pure function: the same incident is within both limits, late to acknowledge, late to recover, resolved in time and resolved late."""
+  L94 test_an_incident_gets_an_owner_sla_and_confirmed_recovery_before_it_is_resolved :: 
+  L170 test_only_this_tenant_and_this_client_see_or_change_an_incident :: 
+  L251 test_every_staff_write_leaves_one_audit_event_and_a_client_write_leaves_none :: Criterion 3 of the sandbox stage: each write by a staff member leaves one audit event that names the incident and the
+  L294 test_startup_refuses_a_partial_support_desk_line :: With the support desk line installed whole the API starts; without its version table, or with another version, the
+=== migrations/support_contract.py: if not conn.scalar(text("SELECT to_regclass('amc_acl.support_versions') IS NOT NULL")): | return list(conn.scalars(text("SELECT version FROM amc_acl.support_versions ORDER BY version"))) == [1, 2, 3]
+=== migrations/apply.py: conn.execute((HERE / "002_client_isolation.sql").read_text(encoding="utf-8")) | for migration in ("003_delivery_tables.sql", "003_delivery_policies.sql"): | conn.execute((HERE / "c3_tasks" / "002_studio_writer.sql").read_text(encoding="utf-8")) | conn.execute((HERE / "c3_tasks" / "003_reviewer_authority.sql").read_text(encoding="utf-8")) | if not conn.execute("SELECT to_regclass('amc_acl.support_versions')").fetchone()[0]: | conn.execute((HERE / "support_desk" / "001_incidents.sql").read_text(encoding="utf-8")) | if conn.execute("SELECT version FROM amc_acl.support_versions ORDER BY version").fetchall() == [(1,)]: | conn.execute((HERE / "support_desk" / "002_help_tickets.sql").read_text(enco
+=== registry: []

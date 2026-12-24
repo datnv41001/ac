@@ -1,0 +1,92 @@
+126 | 14 | ## 7. Hạng mục
+127 | 0 | 
+128 | 151 | Trạng thái: `OPEN` chưa làm · `IN_PROGRESS` đang làm · `DONE` · `BLOCKED-OWNER` cần chủ dự án · `BLO
+129 | 0 | 
+130 | 68 | | Mã | Giai đoạn · việc | Người nhận và tín hiệu xong | Trạng thái |
+131 | 17 | |---|---|---|---|
+192 | 1058 | **Phụ thuộc.** AD-02 cần AD-01; AD-03 cần AD-02; AD-05 cần AD-04; AD-11 cần AD-10; AD-13 cần AD-12; 
+193 | 0 | 
+194 | 495 | **Ghi chú khi rà điều lệ và khi chốt M1 (11/12/2026; hai đoạn ghi cách nhau một lượt được gộp ở revi
+195 | 0 | 
+196 | 120 | **Backlog động.** Hạng mục mới ghi thêm dòng vào bảng trên với mã kế tiếp, người nhận, tín hiệu xong
+197 | 0 | 
+198 | 29 | ## 8. Phiếu hạng mục đang làm
+199 | 0 | 
+200 | 158 | Mỗi hạng mục khi bắt đầu có một bảng đủ 15 trường theo `AGENTS.md`, kèm mức ưu tiên, phụ thuộc và rủ
+201 | 0 | 
+202 | 85 | ### AD-35 · Benchmark WF-03 với model trình diễn trên 10 brief, sau cổng đo của AD-46
+203 | 0 | 
+204 | 247 | Ưu tiên bậc 4, milestone M2. Phụ thuộc AD-34 (đã xong) và AD-46 (còn cổng đo trên bộ holdout). Rủi r
+205 | 0 | 
+206 | 21 | | Trường | Nội dung |
+207 | 9 | |---|---|
+208 | 53 | | 1. Task ID | AD-35. Khóa lượt lấy với mã `AD-35`. |
+209 | 576 | | 2. Background | AD-34 lập bảng 21 tiêu chí: bốn tiêu chí đo bằng máy ngay (5, 19, 20, 21). AD-46 s
+210 | 261 | | 3. Business objective | Chủ dự án có số đo thật của model trình diễn trên 10 brief WF-03 (5 brief 
+211 | 283 | | 4. Canonical references | `docs/AMC-AI-CAPABILITY-BENCHMARK-DESIGN.md` (mục 3, 4, 6); `tests/evalu
+212 | 120 | | 5. Current baseline commit | `main` tại `b2c3d6e80d7ef55cd7fc412f6a0c178c2c44a605` (đầu lượt 20:56
+213 | 2051 | | 6. Scope | (a) Cổng của AD-46: ba brief WF-03 của bộ holdout, mỗi brief ba lần; kiểm mỗi vai một p
+214 | 215 | | 7. Non-scope | Không chạy WF-13; không chấm điểm các tiêu chí cần người; không có điểm tổng hợp; k
+215 | 537 | | 8. Functional requirements | Mỗi lần chạy lưu `run-<mã brief>-<số>.json` (cùng hình dạng với hành 
+216 | 1570 | | 9. Technical constraints | Ngân sách mô hình: tối đa 96 lượt gọi (30 lần chạy × 3 lượt = 90, cộng 
+217 | 1542 | | 10. Acceptance criteria | Cổng AD-46 đạt; 10 brief đủ ba lần chạy đầu được lưu; `benchmark.json` c
+218 | 358 | | 11. Test requirements | ruff; phép thử mới trên SQLite và PostgreSQL lab; bộ mặc định (có đổi mã c
+219 | 129 | | 12. Security requirements | Toàn bộ brief là dữ liệu tổng hợp; không in ENVFILE; token không ghi v
+220 | 189 | | 13. Documentation requirements | Mục 0, 7, 8, 9, 11, 12 của sổ; một dòng lưu trữ phần A; quyết địn
+221 | 1117 | | 14. Required evidence | `$W/evidence/AD-35/` (`run-*.json`, `summary-*.json`, `benchmark.json`); `
+222 | 843 | | 15. Stop, rollback, handoff | Dừng khi sắp vượt ngân sách hoặc phép đo lỗi; hoàn nguyên bằng `git 
+223 | 0 | 
+224 | 76 | ### AD-05 · Viết phép thử âm còn thiếu theo ma trận của AD-04, sửa lỗi lộ ra
+225 | 0 | 
+226 | 283 | Ưu tiên bậc 4, milestone M3 «bảo mật bắt buộc». Phụ thuộc AD-04 (đã xong ở mức L2). Rủi ro: phép thử
+227 | 0 | 
+228 | 21 | | Trường | Nội dung |
+229 | 9 | |---|---|
+230 | 53 | | 1. Task ID | AD-05. Khóa lượt lấy với mã `AD-05`. |
+231 | 271 | | 2. Background | AD-04 lập `docs/AMC-SECURITY-NEGATIVE-TEST-MATRIX.md`: trong 8 yêu cầu phép thử âm
+232 | 248 | | 3. Business objective | Chủ dự án biết rằng tám dạng tấn công hoặc sự cố mà cổng phát hành bắt buộ
+233 | 337 | | 4. Canonical references | `docs/SECURITY_AND_GA_BLOCKERS.md` (danh sách tám phép thử âm bắt buộc);
+234 | 87 | | 5. Current baseline commit | `main` tại `078a5fd` (đầu lượt 00:25 ngày 12/12/2026). |
+235 | 23933 | | 6. Scope | Theo thứ tự dòng thiếu trong ma trận, mỗi lượt một nhóm: (a) dòng 8: phản hồi lỗi, vết 
+236 | 207 | | 7. Non-scope | Không thêm chức năng mới: trạng thái tenant tạm ngưng là AD-52, bộ nhận webhook là 
+237 | 305 | | 8. Functional requirements | Mỗi phép thử mới chạy trên SQLite và PostgreSQL lab qua fixture `api`
+238 | 285 | | 9. Technical constraints | ruff; khi có thay đổi mã chạy bộ mặc định với `AMC_TEST_PG` không được 
+239 | 10636 | | 10. Acceptance criteria | Mọi dòng thiếu trong ma trận có phép thử đạt trên SQLite và PostgreSQL, 
+240 | 24378 | | 11. Test requirements | ruff; phép thử nhắm tới trên SQLite, rồi trên PostgreSQL lab; bộ mặc định 
+241 | 714 | | 12. Security requirements | Dữ liệu thử là dữ liệu tổng hợp; bí mật thử là chuỗi tổng hợp có đánh 
+242 | 175 | | 13. Documentation requirements | Mục 0, 7, 8, 11, 12 của sổ; dòng mới trong `docs/AMC-SECURITY-NEG
+243 | 14022 | | 14. Required evidence | `$W/evidence/AD-05/`; `$W/logs/AD-05-*` (không kể tệp chứa token của lượt)
+244 | 10336 | | 15. Stop, rollback, handoff | Sắp hết thời gian của lượt thì dừng nhóm đang làm ở trạng thái đã co
+245 | 0 | 
+246 | 0 | 
+247 | 36 | ## 9. Milestone hiện tại và tiêu chí
+361 | 33 | ## 12. Bảng điều khiển và chi phí
+362 | 0 | 
+363 | 117 | Cập nhật từ trạng thái hạng mục và các ma trận đã có; không tính phần trăm khi chưa xác định được mẫ
+364 | 0 | 
+365 | 20 | | Mục | Trạng thái |
+366 | 9 | |---|---|
+367 | 136 | | Giai đoạn | 3 · Sản phẩm marketing lõi (luồng Mộc; M1 đã chốt ở L3; hiện tại M3 bảo mật bắt buộc; 
+368 | 150 | | Hạng mục của vòng tự động | 55 hạng mục (AD-00 đến AD-54): DONE 13, OPEN 38, IN_PROGRESS 1 (AD-05)
+369 | 701 | | Kiểm thử | Mặc định 1097 phép thử trên SQLite: 694 đạt, 403 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt
+370 | 170 | | Phạm vi điều lệ | 49 module, 37 vai trò, 24 workflow. Tại mốc #48: 45 module có mã, 4 module đặc t
+371 | 76 | | Tiến độ theo module và workflow | Chưa có ma trận hiện tại; AD-10, AD-12 |
+372 | 229 | | Năng lực theo vai trò AI | Director, Research, Strategy, Content, SEO, Storyboard có adapter thật 
+373 | 234 | | Hành trình end-to-end | Một luồng đã chạy tới trang người nhận thử nghiệm ở L3 (chiếu 13:44 ngày 1
+374 | 88 | | Mức trưởng thành | Tối đa L3 trong phòng lab; L4 đến L6 cần người dùng thật và quyền |
+375 | 130 | | Khối lượng được kiểm chứng | AI-qualified static editorial 4; AI-qualified runtime 0; Business-acc
+376 | 2555 | | Chất lượng đầu ra | Đã đo trong repo bằng agent AI: 0/8 bản của model trình diễn dùng được ngay tr
+377 | 2171 | | Chi phí AI | Phí nhà cung cấp 0. Lượt AD-01 gọi mô hình hai lần, mỗi lần một run với ba lần gọi: l
+378 | 44 | | Chi phí toàn hành trình | Chưa đo; AD-32 |
+379 | 81 | | Lỗi tồn đọng và nghiêm trọng | 0 lỗi nghiêm trọng biết đến trong vòng tự động |
+380 | 19 | | Blocker | Không |
+381 | 198 | | Technical debt | Hai tệp nghiên cứu và 9 đường dẫn `research/amc-sales-*` trong `HANDOFF.md` bị dẫ
+382 | 19 | | Rủi ro | Mục 11 |
+383 | 68 | | Điều kiện production | NO-GO, theo `SECURITY_AND_GA_BLOCKERS.md` |
+384 | 36 | | Điều kiện thương mại hóa | NO-GO |
+385 | 231 | | Giá trị đang tạo | Kiểm chứng được, trong lab, chuỗi truy nguồn và bàn giao của một tài liệu Strat
+386 | 3041 | | Kế tiếp | M3: AD-05 tiếp tục (dòng 3 hết phần thiếu từ lượt 56, bốn đường duyệt còn lại của dòng 2
+387 | 0 | 
+388 | 14 | ## 13. Lưu trữ
+389 | 0 | 
+390 | 525 | Nhật ký lượt (A), quyết định (B), nguồn nghiên cứu (C), số đo nền và fingerprint (D), phiếu đã đóng 

@@ -1,0 +1,490 @@
+fe8e5f6a2f85c85ccf15528aceb661d03a58d668
+datnv41001 <nguyendatdz001@gmail.com>
+2026-12-18 12:38:13 +0700
+AD-61 part one: tests of the author clause and the incident clock
+
+
+diff --git a/tests/test_commercial.py b/tests/test_commercial.py
+index 43047e9..861ba8a 100644
+--- a/tests/test_commercial.py
++++ b/tests/test_commercial.py
+@@ -219,6 +219,51 @@ def test_only_this_tenant_and_this_client_see_change_or_sign_a_statement_of_work
+         assert db.execute(text("SELECT count(*) FROM sow_revisions WHERE sow_id=:id"), {"id": mine["id"]}).scalar() == 3
+         assert db.execute(text("SELECT revision FROM sow_signoffs WHERE sow_id=:id ORDER BY revision"), {"id": mine["id"]}).scalars().all() == [1, 2]
+ 
++def test_the_pointer_moves_only_to_the_next_revision_the_actor_wrote(api, agency):
++    """The author clause of the trigger `sow_pointer` (migrations/commercial/001_sow.sql lines 59-64, threat T-03 of
++    `docs/AMC-THREAT-MODEL-STAGE3.md`, part one of AD-61): a raw SQL move of the revision pointer of a statement of work to
++    an EXISTING revision written by ANOTHER actor is refused with sqlstate 42501, and the same move by the actor who wrote
++    that revision is accepted. «A revision written by another actor» is built so that every other condition of the trigger
++    holds and only the author clause can refuse: the editor of this tenant writes the next revision as a raw INSERT (the
++    insert policy of a revision takes any staff author and does not move the pointer), and the move names exactly that
++    revision. The red proof on a copy of the trigger without the author clause confirms the refusal comes from it. A jump to
++    a revision that does not exist is refused in both arms. SQLite has no actor (no roles and no current_setting), so the
++    author clause cannot be checked on this branch: its guard keeps only the rule that needs no actor, and what this arm
++    asserts is the guard's own refusal of a jump to a revision that does not exist."""
++    owner, base, ((alice, a), (_, _)) = agency
++    editor = staff(api, base, owner, "Editor", "editor")
++    path, client_a = base + PATH, next(iter(a["clients"]))
++    # The owner writes the statement of work (revision 1 is theirs); the editor writes revision 2 through the API, whose
++    # route moves the pointer together with the revision itself.
++    mine = create(api, path, owner, draft(client_id=client_a))
++    url = path + "/" + mine["id"]
++    second = create(api, url + "/revisions", editor, terms(base_revision=1, price_amount="13500000", reason="The editor rescope"))
++    assert (second["current_revision"], second["revisions"][-1]["author_id"]) == (2, editor["id"])
++    if bind_of().dialect.name == "sqlite":
++        # SQLite has no actor: the guard refuses a jump to a revision that does not exist, and nothing else about the move.
++        with Session(bind_of()) as db:
++            with pytest.raises(DBAPIError, match="which must exist"):
++                db.execute(text("UPDATE sow_documents SET current_revision = 9 WHERE id = :id"), {"id": mine["id"]})
++            db.rollback()
++        return
++    bind = bind_of()
++    # The editor writes revision 3 as a raw INSERT: the database accepts it (any staff author of the next revision) and it
++    # leaves the pointer at revision 2, so the next step of the pointer is 3 and revision 3 exists.
++    assert raw_revision(bind, editor, owner["tenant"], mine["id"], 3, uuid4().hex + uuid4().hex, editor["id"]) is None
++    with Session(bind) as db:
++        set_context(db, actor=editor["id"], tenant=owner["tenant"])
++        sign_actor(db, editor["id"])
++        assert db.scalar(text("SELECT current_revision FROM sow_documents WHERE id = :id"), {"id": mine["id"]}) == 2
++        db.rollback()
++    # The control: the same raw move by the actor who wrote revision 3 is accepted (each raw statement is rolled back).
++    assert raw_pointer(bind, editor, owner["tenant"], mine["id"], 3) is None
++    # The guard of the pointer step: a jump to a revision that does not exist is refused.
++    assert raw_pointer(bind, editor, owner["tenant"], mine["id"], 9) == "42501"
++    # The author clause: revision 3 exists and follows revision 2, but the editor wrote it, so the move by the owner is refused.
++    assert raw_pointer(bind, owner, owner["tenant"], mine["id"], 3) == "42501"
++    assert api.get(url, headers=owner["headers"]).json()["current_revision"] == 2
++
++
+ def test_a_client_of_another_tenant_named_in_the_body_cannot_receive_a_statement_of_work(api, agency):
+     """Matrix row 3, the create route and its one identifier field: a `client_id` of another tenant in the body is refused as
+     a client of nowhere and nothing is recorded, in both directions. `tests/test_body_identifier_inventory.py` pins this
+@@ -250,6 +295,23 @@ def test_a_client_of_another_tenant_named_in_the_body_cannot_receive_a_statement
+ 
+ 
+ 
++RAW_POINTER = "UPDATE sow_documents SET current_revision = :revision WHERE id = :id"
++
++
++def raw_pointer(bind, who, tenant, sow, revision):
++    """The SQLSTATE of a raw move of the revision pointer outside the API, or None when the database accepted it."""
++    with Session(bind) as db:
++        set_context(db, actor=who["id"], tenant=tenant)
++        sign_actor(db, who["id"])
++        try:
++            db.execute(text(RAW_POINTER), {"id": sow, "revision": revision})
++            db.rollback()
++        except DBAPIError as error:
++            db.rollback()
++            return error.orig.sqlstate
++    return None
++
++
+ def raw_signoff(bind, who, tenant, sow, revision, digest, signer):
+     """The SQLSTATE of a raw sign-off outside the API, or None when the database accepted it."""
+     with Session(bind) as db:
+diff --git a/tests/test_influence.py b/tests/test_influence.py
+index 1d3bdff..63c2bd2 100644
+--- a/tests/test_influence.py
++++ b/tests/test_influence.py
+@@ -43,6 +43,7 @@ APPROVAL = """INSERT INTO influence_approvals (id, tenant_id, item_id, revision,
+ HANDOVER = """UPDATE influence_briefs SET status = 'handed_over', handed_over_at = CURRENT_TIMESTAMP, handed_over_by = :actor
+               WHERE id = :b"""
+ POINTER = "UPDATE influence_items SET current_revision = current_revision + 2 WHERE id = :i"
++ITEM_POINTER = "UPDATE influence_items SET current_revision = :revision WHERE id = :i"
+ 
+ 
+ def bind_of():
+@@ -183,6 +184,54 @@ def test_the_client_approves_rights_claims_and_statements_before_the_brief_is_ha
+     assert influence.digest_of(type("Brief", (), {"tenant_id": owner["tenant"], "id": brief["id"]})(), "claim", 1, texts["claim"]) == old["digest"]
+ 
+ 
++def test_the_item_pointer_moves_only_to_the_next_revision_the_actor_wrote(api, agency):
++    """The author clause of the trigger `influence_item_step` (migrations/influence/001_briefs.sql lines 114-129, threat
++    T-03 of `docs/AMC-THREAT-MODEL-STAGE3.md`, part one of AD-61): a raw SQL move of the revision pointer of a brief item
++    to an EXISTING revision written by ANOTHER actor is refused with sqlstate 42501, and the same move by the actor who
++    wrote that revision is accepted. «A revision written by another actor» is built so that every other condition of the
++    trigger holds and only the author clause can refuse: the owner of this tenant writes the next revision as a raw INSERT
++    (the insert policy of a revision takes any staff author and does not move the pointer), and the move names exactly that
++    revision. The red proof on a copy of the trigger without the author clause confirms the refusal comes from it. A jump to
++    a revision that does not exist is refused in both arms. SQLite has no actor (no roles and no current_setting), so the
++    author clause cannot be checked on this branch: its guard keeps only the rules that need no actor, and what this arm
++    asserts is the guard's own refusal of a jump to a revision that does not exist."""
++    owner, base, ((alice, a), _) = agency
++    path = base + PATH
++    editor = staff(api, base, owner, "Editor", "editor")
++    brief = create(api, path, editor, {"client_id": next(iter(a["clients"])), "title": "Spring launch", "request_key": key("brief")})
++    mine = path + "/" + brief["id"]
++    item = item_of(create(api, mine + "/items", editor, {"kind": "claim", "content": "Removes 90% of stains in one wash"}), "claim")["id"]
++    names = {"t": owner["tenant"], "i": item}
++    if bind_of().dialect.name == "sqlite":
++        # SQLite has no actor: the guard refuses a jump to a revision that does not exist, and nothing else about the move.
++        with Session(bind_of()) as db:
++            with pytest.raises(DBAPIError, match="while the brief is a draft"):
++                db.execute(text("UPDATE influence_items SET current_revision = 9 WHERE id = :i"), names)
++            db.rollback()
++        return
++    bind = bind_of()
++    # The owner writes revision 2 as a raw INSERT and commits it: the database accepts it (any staff author of the next
++    # revision of a draft brief) and it leaves the pointer at revision 1, so the next step of the pointer is 2 and
++    # revision 2 exists.
++    with Session(bind) as db:
++        set_context(db, actor=owner["id"], tenant=owner["tenant"])
++        sign_actor(db, owner["id"])
++        db.execute(text(REVISION), names | {"id": str(uuid4()), "revision": 2, "digest": uuid4().hex + uuid4().hex, "actor": owner["id"]})
++        db.commit()
++    with Session(bind) as db:
++        set_context(db, actor=owner["id"], tenant=owner["tenant"])
++        sign_actor(db, owner["id"])
++        assert db.scalar(text("SELECT current_revision FROM influence_items WHERE id = :i"), names) == 1
++        db.rollback()
++    # The control: the same raw move by the actor who wrote revision 2 is accepted (each raw statement is rolled back).
++    assert raw_sqlstate(bind, owner, owner["tenant"], ITEM_POINTER, names | {"revision": 2}) is None
++    # The guard of the pointer step: a jump to a revision that does not exist is refused.
++    assert raw_sqlstate(bind, editor, owner["tenant"], ITEM_POINTER, names | {"revision": 9}) == "42501"
++    # The author clause: revision 2 exists and follows revision 1, but the owner wrote it, so the move by the editor is refused.
++    assert raw_sqlstate(bind, editor, owner["tenant"], ITEM_POINTER, names | {"revision": 2}) == "42501"
++    assert item_of(api.get(mine, headers=editor["headers"]).json(), "claim")["current_revision"] == 1
++
++
+ def test_only_staff_write_and_only_the_contact_of_this_client_reads_and_approves(api, agency):
+     """Criterion 2 of the sandbox stage, with real records of another scope: the owner of another tenant and a contact of
+     another client of this tenant read nothing, write nothing and approve nothing, twice over; a brand of another client in the
+diff --git a/tests/test_support_desk.py b/tests/test_support_desk.py
+index a0f0f4c..3b6c644 100644
+--- a/tests/test_support_desk.py
++++ b/tests/test_support_desk.py
+@@ -248,6 +248,75 @@ def audit_of(incident_id):
+         return sorted((event, actor) for event, actor in db.execute(select(AuditEvent.event, AuditEvent.user_id).where(AuditEvent.subject_id == incident_id)))
+ 
+ 
++def raw_transition(bind, who, tenant, incident, column):
++    """One raw UPDATE of the status of one incident and of its time, run as `who` outside the API and committed; the time
++    that was set is 2030-01-01. Returns the clock of the database read just before the statement and read just after it, so
++    the time that was stored can be kept inside that window; both are None when the database refused the statement."""
++    with Session(bind) as db:
++        set_context(db, actor=who["id"], tenant=tenant)
++        sign_actor(db, who["id"])
++        before = db.scalar(text("SELECT clock_timestamp()"))
++        try:
++            db.execute(text(f"UPDATE support_incidents SET status = :status, {column} = '2030-01-01 00:00:00+00' WHERE id = :id"),
++                       {"status": "acknowledged" if column == "acknowledged_at" else "resolved", "id": incident})
++            db.commit()
++        except DBAPIError:
++            db.rollback()
++            return None, None
++    with Session(bind) as db:
++        after = db.scalar(text("SELECT clock_timestamp()"))
++    return before, after
++
++
++def test_the_database_clock_writes_the_acknowledgement_and_resolution_times_not_the_caller(api, agency):
++    """The clock overwrite of the trigger `support_incident_transition` (migrations/support_desk/001_incidents.sql lines 86
++    and 91, threat T-03 of `docs/AMC-THREAT-MODEL-STAGE3.md`, part one of AD-61): with the role of the person in charge, a
++    raw UPDATE that sets `status='acknowledged'`, `acknowledged_at='2030-01-01 00:00:00+00'` — and the same for
++    `status='resolved'` and `resolved_at`, once every recovery condition is confirmed — is ACCEPTED, and the time that is
++    stored is not the one the statement set, because the trigger overwrites it from `clock_timestamp()`. The stored time is
++    proved to be the clock of the database by reading `clock_timestamp()` on both sides of the raw statement and keeping the
++    stored time inside that window. The control: the acknowledgement through the API returns a time derived from the clock.
++    SQLite arm: API level only — no route accepts a time field (the body models have extra="forbid"), and this branch has no
++    trigger, so there is nothing raw to assert: the application itself writes the clock time."""
++    owner, base, ((alice, a), (_, _)) = agency
++    fixer = staff(api, base, owner, "Fixer", "editor")
++    path = base + PATH
++    raw_one = create(api, path, alice, report())
++    through_api = create(api, path, alice, report(title="The acknowledgement through the API"))
++    for incident in (raw_one, through_api):
++        named = api.post(path + "/" + incident["id"] + "/owner", headers=owner["headers"], json={"owner_id": fixer["id"]})
++        assert named.status_code == 200, named.text
++    # The control: the acknowledgement through the API records a time derived from the clock, not one the caller chose.
++    acknowledged = api.post(path + "/" + through_api["id"] + "/acknowledge", headers=fixer["headers"])
++    assert acknowledged.status_code == 200, acknowledged.text
++    read = acknowledged.json()
++    assert read["status"] == "acknowledged" and at(read["acknowledged_at"]) >= at(read["created_at"])
++    assert at(read["acknowledged_at"]) <= at(read["created_at"]) + timedelta(days=1)
++    if bind_of().dialect.name != "postgresql":
++        # No route accepts a time field: a report that carries `acknowledged_at` in its body is not a request.
++        assert api.post(path, headers=alice["headers"], json=report(**{"acknowledged_at": "2030-01-01T00:00:00+00:00"})).status_code == 422
++        return
++    bind = bind_of()
++    # The raw acknowledgement as the person in charge: accepted, and the stored time sits between the two reads of the
++    # clock of the database, not at the 2030 time the statement set.
++    before, after = raw_transition(bind, fixer, owner["tenant"], raw_one["id"], "acknowledged_at")
++    assert before is not None
++    stored = at(api.get(path + "/" + raw_one["id"], headers=owner["headers"]).json()["acknowledged_at"])
++    assert before <= stored <= after, (stored, before, after)
++    # The same for the resolution: the owner of the incident states what recovery means, the reporter confirms it, and the
++    # raw UPDATE of the resolution as the person in charge is accepted with the clock of the database as the stored time.
++    stated = api.post(path + "/" + through_api["id"] + "/conditions", headers=fixer["headers"], json={"requirement": "The landing page shows the approved price"})
++    assert stated.status_code == 201, stated.text
++    condition = stated.json()["conditions"][0]
++    confirmed = api.post(path + "/" + through_api["id"] + "/conditions/" + condition["id"] + "/confirmation", headers=alice["headers"],
++                         json={"note": "Checked the page at ten: the approved price is shown"})
++    assert confirmed.status_code == 200, confirmed.text
++    before, after = raw_transition(bind, fixer, owner["tenant"], through_api["id"], "resolved_at")
++    final = api.get(path + "/" + through_api["id"], headers=owner["headers"]).json()
++    assert final["status"] == "resolved" and before <= at(final["resolved_at"]) <= after, (final["resolved_at"], before, after)
++    assert at(final["acknowledged_at"]) <= at(final["resolved_at"])
++
++
+ def test_every_staff_write_leaves_one_audit_event_and_a_client_write_leaves_none(api, agency):
+     """Criterion 3 of the sandbox stage: each write by a staff member leaves one audit event that names the incident and the
+     actor. A report and a confirmation by a client contact leave none, because the audit trail takes staff roles only. The
+diff --git a/tests/test_commercial.py b/tests/test_commercial.py
+index 43047e9..861ba8a 100644
+--- a/tests/test_commercial.py
++++ b/tests/test_commercial.py
+@@ -216,12 +216,57 @@ def test_only_this_tenant_and_this_client_see_change_or_sign_a_statement_of_work
+         # Three revisions stand in the table (the third was written outside the API), the pointer still names the second, and
+         # two sign-offs stand: the first revision through the API, the second one written raw inside the signer's own scope.
+         assert db.execute(text("SELECT current_revision FROM sow_documents WHERE id=:id"), {"id": mine["id"]}).scalar() == 2
+         assert db.execute(text("SELECT count(*) FROM sow_revisions WHERE sow_id=:id"), {"id": mine["id"]}).scalar() == 3
+         assert db.execute(text("SELECT revision FROM sow_signoffs WHERE sow_id=:id ORDER BY revision"), {"id": mine["id"]}).scalars().all() == [1, 2]
+ 
++def test_the_pointer_moves_only_to_the_next_revision_the_actor_wrote(api, agency):
++    """The author clause of the trigger `sow_pointer` (migrations/commercial/001_sow.sql lines 59-64, threat T-03 of
++    `docs/AMC-THREAT-MODEL-STAGE3.md`, part one of AD-61): a raw SQL move of the revision pointer of a statement of work to
++    an EXISTING revision written by ANOTHER actor is refused with sqlstate 42501, and the same move by the actor who wrote
++    that revision is accepted. «A revision written by another actor» is built so that every other condition of the trigger
++    holds and only the author clause can refuse: the editor of this tenant writes the next revision as a raw INSERT (the
++    insert policy of a revision takes any staff author and does not move the pointer), and the move names exactly that
++    revision. The red proof on a copy of the trigger without the author clause confirms the refusal comes from it. A jump to
++    a revision that does not exist is refused in both arms. SQLite has no actor (no roles and no current_setting), so the
++    author clause cannot be checked on this branch: its guard keeps only the rule that needs no actor, and what this arm
++    asserts is the guard's own refusal of a jump to a revision that does not exist."""
++    owner, base, ((alice, a), (_, _)) = agency
++    editor = staff(api, base, owner, "Editor", "editor")
++    path, client_a = base + PATH, next(iter(a["clients"]))
++    # The owner writes the statement of work (revision 1 is theirs); the editor writes revision 2 through the API, whose
++    # route moves the pointer together with the revision itself.
++    mine = create(api, path, owner, draft(client_id=client_a))
++    url = path + "/" + mine["id"]
++    second = create(api, url + "/revisions", editor, terms(base_revision=1, price_amount="13500000", reason="The editor rescope"))
++    assert (second["current_revision"], second["revisions"][-1]["author_id"]) == (2, editor["id"])
++    if bind_of().dialect.name == "sqlite":
++        # SQLite has no actor: the guard refuses a jump to a revision that does not exist, and nothing else about the move.
++        with Session(bind_of()) as db:
++            with pytest.raises(DBAPIError, match="which must exist"):
++                db.execute(text("UPDATE sow_documents SET current_revision = 9 WHERE id = :id"), {"id": mine["id"]})
++            db.rollback()
++        return
++    bind = bind_of()
++    # The editor writes revision 3 as a raw INSERT: the database accepts it (any staff author of the next revision) and it
++    # leaves the pointer at revision 2, so the next step of the pointer is 3 and revision 3 exists.
++    assert raw_revision(bind, editor, owner["tenant"], mine["id"], 3, uuid4().hex + uuid4().hex, editor["id"]) is None
++    with Session(bind) as db:
++        set_context(db, actor=editor["id"], tenant=owner["tenant"])
++        sign_actor(db, editor["id"])
++        assert db.scalar(text("SELECT current_revision FROM sow_documents WHERE id = :id"), {"id": mine["id"]}) == 2
++        db.rollback()
++    # The control: the same raw move by the actor who wrote revision 3 is accepted (each raw statement is rolled back).
++    assert raw_pointer(bind, editor, owner["tenant"], mine["id"], 3) is None
++    # The guard of the pointer step: a jump to a revision that does not exist is refused.
++    assert raw_pointer(bind, editor, owner["tenant"], mine["id"], 9) == "42501"
++    # The author clause: revision 3 exists and follows revision 2, but the editor wrote it, so the move by the owner is refused.
++    assert raw_pointer(bind, owner, owner["tenant"], mine["id"], 3) == "42501"
++    assert api.get(url, headers=owner["headers"]).json()["current_revision"] == 2
++
++
+ def test_a_client_of_another_tenant_named_in_the_body_cannot_receive_a_statement_of_work(api, agency):
+     """Matrix row 3, the create route and its one identifier field: a `client_id` of another tenant in the body is refused as
+     a client of nowhere and nothing is recorded, in both directions. `tests/test_body_identifier_inventory.py` pins this
+     route for this sweep. The composite foreign key (tenant, client) repeats the rule in the database."""
+     owner, base, ((alice, a), (bob, b)) = agency
+     editor = staff(api, base, owner, "Editor", "editor")
+@@ -247,12 +292,29 @@ def test_a_client_of_another_tenant_named_in_the_body_cannot_receive_a_statement
+     assert [item["id"] for item in api.get(path, headers=bob["headers"]).json()] == [theirs["id"]]
+     assert sorted(item["id"] for item in api.get(path, headers=editor["headers"]).json()) == sorted([mine["id"], theirs["id"]])
+ 
+ 
+ 
+ 
++RAW_POINTER = "UPDATE sow_documents SET current_revision = :revision WHERE id = :id"
++
++
++def raw_pointer(bind, who, tenant, sow, revision):
++    """The SQLSTATE of a raw move of the revision pointer outside the API, or None when the database accepted it."""
++    with Session(bind) as db:
++        set_context(db, actor=who["id"], tenant=tenant)
++        sign_actor(db, who["id"])
++        try:
++            db.execute(text(RAW_POINTER), {"id": sow, "revision": revision})
++            db.rollback()
++        except DBAPIError as error:
++            db.rollback()
++            return error.orig.sqlstate
++    return None
++
++
+ def raw_signoff(bind, who, tenant, sow, revision, digest, signer):
+     """The SQLSTATE of a raw sign-off outside the API, or None when the database accepted it."""
+     with Session(bind) as db:
+         set_context(db, actor=who["id"], tenant=tenant)
+         sign_actor(db, who["id"])
+         try:
+diff --git a/tests/test_influence.py b/tests/test_influence.py
+index 1d3bdff..63c2bd2 100644
+--- a/tests/test_influence.py
++++ b/tests/test_influence.py
+@@ -40,12 +40,13 @@ REVISION = """INSERT INTO influence_item_revisions (id, tenant_id, item_id, revi
+               VALUES (:id, :t, :i, :revision, 'Written outside the API', :digest, :actor, CURRENT_TIMESTAMP)"""
+ APPROVAL = """INSERT INTO influence_approvals (id, tenant_id, item_id, revision, digest, approver_id, created_at)
+               VALUES (:id, :t, :i, :revision, :digest, :actor, CURRENT_TIMESTAMP)"""
+ HANDOVER = """UPDATE influence_briefs SET status = 'handed_over', handed_over_at = CURRENT_TIMESTAMP, handed_over_by = :actor
+               WHERE id = :b"""
+ POINTER = "UPDATE influence_items SET current_revision = current_revision + 2 WHERE id = :i"
++ITEM_POINTER = "UPDATE influence_items SET current_revision = :revision WHERE id = :i"
+ 
+ 
+ def bind_of():
+     """The database the API of this test arm writes to."""
+     if get_db in app.dependency_overrides:
+         from contextlib import closing
+@@ -180,12 +181,60 @@ def test_the_client_approves_rights_claims_and_statements_before_the_brief_is_ha
+     # The waiting counts moved one item at a time as the items were added.
+     assert [view["waiting"] for view in added] == [{"claim": 1, "image": 0, "statement": 0}, {"claim": 1, "image": 1, "statement": 0},
+                                                    {"claim": 1, "image": 1, "statement": 1}]
+     assert influence.digest_of(type("Brief", (), {"tenant_id": owner["tenant"], "id": brief["id"]})(), "claim", 1, texts["claim"]) == old["digest"]
+ 
+ 
++def test_the_item_pointer_moves_only_to_the_next_revision_the_actor_wrote(api, agency):
++    """The author clause of the trigger `influence_item_step` (migrations/influence/001_briefs.sql lines 114-129, threat
++    T-03 of `docs/AMC-THREAT-MODEL-STAGE3.md`, part one of AD-61): a raw SQL move of the revision pointer of a brief item
++    to an EXISTING revision written by ANOTHER actor is refused with sqlstate 42501, and the same move by the actor who
++    wrote that revision is accepted. «A revision written by another actor» is built so that every other condition of the
++    trigger holds and only the author clause can refuse: the owner of this tenant writes the next revision as a raw INSERT
++    (the insert policy of a revision takes any staff author and does not move the pointer), and the move names exactly that
++    revision. The red proof on a copy of the trigger without the author clause confirms the refusal comes from it. A jump to
++    a revision that does not exist is refused in both arms. SQLite has no actor (no roles and no current_setting), so the
++    author clause cannot be checked on this branch: its guard keeps only the rules that need no actor, and what this arm
++    asserts is the guard's own refusal of a jump to a revision that does not exist."""
++    owner, base, ((alice, a), _) = agency
++    path = base + PATH
++    editor = staff(api, base, owner, "Editor", "editor")
++    brief = create(api, path, editor, {"client_id": next(iter(a["clients"])), "title": "Spring launch", "request_key": key("brief")})
++    mine = path + "/" + brief["id"]
++    item = item_of(create(api, mine + "/items", editor, {"kind": "claim", "content": "Removes 90% of stains in one wash"}), "claim")["id"]
++    names = {"t": owner["tenant"], "i": item}
++    if bind_of().dialect.name == "sqlite":
++        # SQLite has no actor: the guard refuses a jump to a revision that does not exist, and nothing else about the move.
++        with Session(bind_of()) as db:
++            with pytest.raises(DBAPIError, match="while the brief is a draft"):
++                db.execute(text("UPDATE influence_items SET current_revision = 9 WHERE id = :i"), names)
++            db.rollback()
++        return
++    bind = bind_of()
++    # The owner writes revision 2 as a raw INSERT and commits it: the database accepts it (any staff author of the next
++    # revision of a draft brief) and it leaves the pointer at revision 1, so the next step of the pointer is 2 and
++    # revision 2 exists.
++    with Session(bind) as db:
++        set_context(db, actor=owner["id"], tenant=owner["tenant"])
++        sign_actor(db, owner["id"])
++        db.execute(text(REVISION), names | {"id": str(uuid4()), "revision": 2, "digest": uuid4().hex + uuid4().hex, "actor": owner["id"]})
++        db.commit()
++    with Session(bind) as db:
++        set_context(db, actor=owner["id"], tenant=owner["tenant"])
++        sign_actor(db, owner["id"])
++        assert db.scalar(text("SELECT current_revision FROM influence_items WHERE id = :i"), names) == 1
++        db.rollback()
++    # The control: the same raw move by the actor who wrote revision 2 is accepted (each raw statement is rolled back).
++    assert raw_sqlstate(bind, owner, owner["tenant"], ITEM_POINTER, names | {"revision": 2}) is None
++    # The guard of the pointer step: a jump to a revision that does not exist is refused.
++    assert raw_sqlstate(bind, editor, owner["tenant"], ITEM_POINTER, names | {"revision": 9}) == "42501"
++    # The author clause: revision 2 exists and follows revision 1, but the owner wrote it, so the move by the editor is refused.
++    assert raw_sqlstate(bind, editor, owner["tenant"], ITEM_POINTER, names | {"revision": 2}) == "42501"
++    assert item_of(api.get(mine, headers=editor["headers"]).json(), "claim")["current_revision"] == 1
++
++
+ def test_only_staff_write_and_only_the_contact_of_this_client_reads_and_approves(api, agency):
+     """Criterion 2 of the sandbox stage, with real records of another scope: the owner of another tenant and a contact of
+     another client of this tenant read nothing, write nothing and approve nothing, twice over; a brand of another client in the
+     body reads as not found; staff below the role write nothing and no staff member approves. Outside the API the same holds on
+     the database itself. The same requests by the people who may are accepted."""
+     owner, base, ((alice, a), (bob, b)) = agency
+diff --git a/tests/test_support_desk.py b/tests/test_support_desk.py
+index a0f0f4c..3b6c644 100644
+--- a/tests/test_support_desk.py
++++ b/tests/test_support_desk.py
+@@ -245,12 +245,81 @@ def audit_of(incident_id):
+             assert monitor.info.dbname.startswith("amc_test"), monitor.info.dbname
+             return sorted(monitor.execute("SELECT event, user_id FROM audit_events WHERE subject_id=%s", (incident_id,)).fetchall())
+     with Session(bind) as db:
+         return sorted((event, actor) for event, actor in db.execute(select(AuditEvent.event, AuditEvent.user_id).where(AuditEvent.subject_id == incident_id)))
+ 
+ 
++def raw_transition(bind, who, tenant, incident, column):
++    """One raw UPDATE of the status of one incident and of its time, run as `who` outside the API and committed; the time
++    that was set is 2030-01-01. Returns the clock of the database read just before the statement and read just after it, so
++    the time that was stored can be kept inside that window; both are None when the database refused the statement."""
++    with Session(bind) as db:
++        set_context(db, actor=who["id"], tenant=tenant)
++        sign_actor(db, who["id"])
++        before = db.scalar(text("SELECT clock_timestamp()"))
++        try:
++            db.execute(text(f"UPDATE support_incidents SET status = :status, {column} = '2030-01-01 00:00:00+00' WHERE id = :id"),
++                       {"status": "acknowledged" if column == "acknowledged_at" else "resolved", "id": incident})
++            db.commit()
++        except DBAPIError:
++            db.rollback()
++            return None, None
++    with Session(bind) as db:
++        after = db.scalar(text("SELECT clock_timestamp()"))
++    return before, after
++
++
++def test_the_database_clock_writes_the_acknowledgement_and_resolution_times_not_the_caller(api, agency):
++    """The clock overwrite of the trigger `support_incident_transition` (migrations/support_desk/001_incidents.sql lines 86
++    and 91, threat T-03 of `docs/AMC-THREAT-MODEL-STAGE3.md`, part one of AD-61): with the role of the person in charge, a
++    raw UPDATE that sets `status='acknowledged'`, `acknowledged_at='2030-01-01 00:00:00+00'` — and the same for
++    `status='resolved'` and `resolved_at`, once every recovery condition is confirmed — is ACCEPTED, and the time that is
++    stored is not the one the statement set, because the trigger overwrites it from `clock_timestamp()`. The stored time is
++    proved to be the clock of the database by reading `clock_timestamp()` on both sides of the raw statement and keeping the
++    stored time inside that window. The control: the acknowledgement through the API returns a time derived from the clock.
++    SQLite arm: API level only — no route accepts a time field (the body models have extra="forbid"), and this branch has no
++    trigger, so there is nothing raw to assert: the application itself writes the clock time."""
++    owner, base, ((alice, a), (_, _)) = agency
++    fixer = staff(api, base, owner, "Fixer", "editor")
++    path = base + PATH
++    raw_one = create(api, path, alice, report())
++    through_api = create(api, path, alice, report(title="The acknowledgement through the API"))
++    for incident in (raw_one, through_api):
++        named = api.post(path + "/" + incident["id"] + "/owner", headers=owner["headers"], json={"owner_id": fixer["id"]})
++        assert named.status_code == 200, named.text
++    # The control: the acknowledgement through the API records a time derived from the clock, not one the caller chose.
++    acknowledged = api.post(path + "/" + through_api["id"] + "/acknowledge", headers=fixer["headers"])
++    assert acknowledged.status_code == 200, acknowledged.text
++    read = acknowledged.json()
++    assert read["status"] == "acknowledged" and at(read["acknowledged_at"]) >= at(read["created_at"])
++    assert at(read["acknowledged_at"]) <= at(read["created_at"]) + timedelta(days=1)
++    if bind_of().dialect.name != "postgresql":
++        # No route accepts a time field: a report that carries `acknowledged_at` in its body is not a request.
++        assert api.post(path, headers=alice["headers"], json=report(**{"acknowledged_at": "2030-01-01T00:00:00+00:00"})).status_code == 422
++        return
++    bind = bind_of()
++    # The raw acknowledgement as the person in charge: accepted, and the stored time sits between the two reads of the
++    # clock of the database, not at the 2030 time the statement set.
++    before, after = raw_transition(bind, fixer, owner["tenant"], raw_one["id"], "acknowledged_at")
++    assert before is not None
++    stored = at(api.get(path + "/" + raw_one["id"], headers=owner["headers"]).json()["acknowledged_at"])
++    assert before <= stored <= after, (stored, before, after)
++    # The same for the resolution: the owner of the incident states what recovery means, the reporter confirms it, and the
++    # raw UPDATE of the resolution as the person in charge is accepted with the clock of the database as the stored time.
++    stated = api.post(path + "/" + through_api["id"] + "/conditions", headers=fixer["headers"], json={"requirement": "The landing page shows the approved price"})
++    assert stated.status_code == 201, stated.text
++    condition = stated.json()["conditions"][0]
++    confirmed = api.post(path + "/" + through_api["id"] + "/conditions/" + condition["id"] + "/confirmation", headers=alice["headers"],
++                         json={"note": "Checked the page at ten: the approved price is shown"})
++    assert confirmed.status_code == 200, confirmed.text
++    before, after = raw_transition(bind, fixer, owner["tenant"], through_api["id"], "resolved_at")
++    final = api.get(path + "/" + through_api["id"], headers=owner["headers"]).json()
++    assert final["status"] == "resolved" and before <= at(final["resolved_at"]) <= after, (final["resolved_at"], before, after)
++    assert at(final["acknowledged_at"]) <= at(final["resolved_at"])
++
++
+ def test_every_staff_write_leaves_one_audit_event_and_a_client_write_leaves_none(api, agency):
+     """Criterion 3 of the sandbox stage: each write by a staff member leaves one audit event that names the incident and the
+     actor. A report and a confirmation by a client contact leave none, because the audit trail takes staff roles only. The
+     report made by a staff member is the control that shows the lookup reads what was written."""
+     owner, base, ((alice, a), (bob, _)) = agency
+     fixer, admin = staff(api, base, owner, "Fixer", "editor"), staff(api, base, owner, "Admin", "admin")

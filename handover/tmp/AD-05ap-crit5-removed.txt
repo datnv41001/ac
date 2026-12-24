@@ -1,0 +1,8 @@
+344:-from agency_fixtures import account
+528:-"""Registry v14 acceptance on isolated agency/campaign data."""
+540:-def registry_brief(lab, idx=0, objective="Write notebook landing page copy and matching SEO metadata for students."):
+543:-        path + "/submission", headers=reader["headers"], json={**DATA, "objective": objective}
+694:-def approved_destination(lab, base, owner, buyer, prep, board_snapshot, qa):
+703:-def run_connected_distribution(pool, release, *, inspect_intake=None, evidence_dir=None):
+706:-    landing_path, landing, plan = approved_destination(lab, base, owner, buyer, prep, snap, qa)
+709:-        _, _, _, _, _, foreign = start(other, case, **args)

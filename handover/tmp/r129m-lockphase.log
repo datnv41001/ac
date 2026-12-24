@@ -1,0 +1,134 @@
+LOCK PHASE start 08:28:04
+marker written: /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r129m-tools-read.txt (66 lines: 63 tools and inputs + 3 documents) at 08:28:09
+c2c071fdafec…  r129.py
+e06283e93403…  r129_field10.py
+b03dae9efc50…  r129-texts.json
+25c660e9c37a…  r129_a.sh
+c20fbfec3023…  r129_c.sh
+cfd765b7d361…  r129_doc.sh
+ac06915cd66c…  r129_item_message.py
+464f65efe422…  r129_messages.py
+dfdc4215b301…  r129_title.py
+396784a9394f…  r129_spotcheck.py
+c7943c53b7d8…  r129_evidence.py
+877efc534310…  r129_previewdiff.py
+a24cf8f162c2…  r129_rehearse_setup.py
+bb8c20d0f4d2…  r129rec_rehrun.sh
+0c43210cc2a7…  r129_patch_docs.py
+01d934a1375c…  r129_doccheck.py
+6936cee69b2c…  r129-item-files.txt
+93573d223ba5…  r129-patch-write.out
+80aa77f62822…  agent-129-read.txt
+87d2c87035f4…  agent-129-facts.txt
+0fe73584509b…  r129-ledger-wrapped.txt
+b92c1cf3d8ee…  r129m-probe-seq-1.json
+9089a25f277a…  r129m-probe-seq-2.json
+d77ca76ba12e…  r129m-probe-seq-3.json
+1d6b75b5d905…  r129m-probe-summary.txt
+8fb223727247…  r129m-probe-A.log
+d3ba45846155…  r129m-probe-B.log
+8c84dcc24974…  r128-full-collected.txt
+8c68e613eb7b…  r128-journey-collected.txt
+56cec594e4c2…  r129m-usage-agents.json
+3e1108d49083…  r129m_lock.sh
+924a4d0602c3…  r129m_lock1.sh
+75326abc2887…  r129m_lock2.sh
+084b93d004e7…  r129m_lockall.sh
+bb11fe018063…  r129m_release.sh
+55e3f7d9609d…  r129m_marker.sh
+b44b3f219f1d…  r129m_locktest.sh
+f2695c47b0c7…  run_close.py
+2ac6b65291a4…  run_docs_lib.py
+22e8bd93a880…  r72_guard.py
+1fe8b7550666…  r117_dupecheck.py
+49331ac77b84…  doc_shape_check.py
+0232ce782947…  release_text.py
+00d3ff184900…  run_release.py
+22c695df6926…  r116_lockcopy.py
+6f703f359ba0…  r116_model.py
+2e1e068ca0f3…  automation_check.py
+dbbcbc24ed21…  pytest_procs.py
+19d1d50427e1…  r129m_scan.sh
+7f565a756144…  r129m_usage.sh
+33980d955ad6…  r129m_usage_evidence.py
+4c01b1a023eb…  r129m_post.py
+7978e3b68741…  r129m_token_rescan.py
+42c0d18e8bb2…  r52_token_scan.py
+4d8a47689353…  r129m_readpreview.py
+727aa49efa26…  r129m_prepcmp.py
+d1a4c98f2d31…  r129m_evidence_agents.py
+fd738af75e87…  r129m_probe_evidence.py
+a33e3866171c…  r129m_own_reh.sh
+7381d21ea3a6…  r129m_own_tamper.py
+b2ca046b68f1…  r129m_gen_own.py
+bb16fb66067f…  r129m_save_report.py
+727a4bc529c3…  r129m_usage_agents.py
+ec445bb6f4ed…  docs/BILLING-OPERATIONS.md
+05f2b9939333…  docs/IMPLEMENTATION_STATUS.md
+434acc0f976f…  docs/PR9-TRACEABILITY.md
+LOCK1 start 08:28:09
+pre-lock checks ok at 08:28:17 (main at 253e07b clean, no lock, env file present, lab container up, no log of AD-59o yet, 63 tools and inputs present and equal to the marker of 63 lines, the three documents match the marker, the code tree equals the tree of b850d68)
+run-begin exit 0
+lock taken 08:28:17
+lock copied with the token masked: item AD-59 started 2026-12-18T08:28:17 -> AD-59o-lock.txt
+lock step end 08:28:18
+LOCK1 part A 08:28:18
+A start 08:28:18
+automation IDENTICAL lines: 1
+RESULT: APPROVED
+A end 08:28:23
+LOCK1 part DOC 08:28:23
+NAMES: RESULT: names 313 of 313 names found
+RESULT: names 313 of 313 names found; statement checks 52 ok, 0 failed
+AD-59 closed at L3 in lab: Thanh toán giả định, hóa đơn, hoàn tiền và nhắc nợ trong sandbox (AD-08, AD-59; module SAA-05) — the writing run of the closing on the two measurements of
+item commit message -> r129-commit-msg-item.txt (1856 chars)
+AD-59 closed at L3 in lab: Thanh toán giả định, hóa đơn, hoàn tiền và nhắc nợ trong sandbox (AD-08, AD-59; module SAA-05) �
+ docs/BILLING-OPERATIONS.md    | 6 +++---
+ docs/IMPLEMENTATION_STATUS.md | 4 ++--
+ docs/PR9-TRACEABILITY.md      | 2 +-
+ 3 files changed, 6 insertions(+), 6 deletions(-)
+07d6810 2026-12-18 08:28:30 +0700 AD-59 closed at L3 in lab: Thanh toán giả định, hóa đơn, hoàn tiền và nhắc nợ trong sandbox (AD-08,
+253e07b 2026-12-18 06:01:53 +0700 AD-59 run 128 records: measurement of the closing arms on tree b17a914: full PostgreSQL suite 1310 passed, 3 failed 
+document check (committed tree) exit 0
+the two document checks are identical from line 2 on
+RESULT: APPROVED
+item commit 07d6810 recorded in /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r129-item-commit.txt
+DOC end 08:28:35
+LOCK1 part C dry 08:28:35
+C start 08:28:35 | lock started 2026-12-18T08:28:17
+dry run exit 0 (log /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/logs/AD-59o-dry-1.out)
+r129: ledger lines 17, archive lines 24, lesson lines 0, problems 0
+dry run complete
+STOP HERE: the main session reads /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r129_preview.txt span by span, then re-runs with WRITE=1
+C end 08:28:38
+LOCK1 end 08:28:39
+rehearsal: r129: ledger lines 17, archive lines 24, lesson lines 0, problems 0
+real     : r129: ledger lines 17, archive lines 24, lesson lines 0, problems 0
+normalised tokens (HASH, CLOCK, ISO, GAP): rehearsal [246, 279, 2, 2] | real [246, 279, 2, 2]
+SAME AFTER NORMALISATION
+LOCK2 start 08:28:39
+sections changed: ['## 0. Trạng thái hiện tại', '## 7. Hạng mục', '## 8. Phiếu hạng mục đang làm', '## 9. Milestone hiện tại và tiêu c', '## 11. Rủi ro và blocker', '## 12. Bảng điều khi�
+archive numstat: 0 removed, 32 added
+token and secret scan of the diff: clean
+counters [129, 127, 2, 45, 6, 30] | items 62 | DONE 26
+records subject: 740 chars | body 3033 chars | head 07d6810 | message at C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r129-commit-msg-records.txt
+7dbd3be 2026-12-18 08:28:43 +0700 AD-59 run 129 records: AD-59 closed at L3 in lab on the measurements of run 128 (full PostgreSQL
+07d6810 2026-12-18 08:28:30 +0700 AD-59 closed at L3 in lab: Thanh toán giả định, hóa đơn, hoàn tiền và nhắc nợ t
+253e07b 2026-12-18 06:01:53 +0700 AD-59 run 128 records: measurement of the closing arms on tree b17a914: full PostgreSQL suite 13
+backup == HEAD
+release text written: r129-release-text.txt | run 129 | head 7dbd3be | cell chars 3728
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+nhả khóa lúc 08:28:52 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+lock: none
+C end 08:28:52
+Binary file /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r129m-lock2-c.out matches
+lock after the script: none | HEAD 7dbd3be | backup 7dbd3be
+LOCK2 end 08:28:52
+lock: none | HEAD 7dbd3be | backup 7dbd3be | dirty lines 0
+7dbd3be 2026-12-18 08:28:43 +0700 AD-59 run 129 records: AD-59 closed at L3 in lab on the measurements of run 128 (full PostgreSQL suite 1310 passed, 
+07d6810 2026-12-18 08:28:30 +0700 AD-59 closed at L3 in lab: Thanh toán giả định, hóa đơn, hoàn tiền và nhắc nợ trong sandbox (AD-08,
+253e07b 2026-12-18 06:01:53 +0700 AD-59 run 128 records: measurement of the closing arms on tree b17a914: full PostgreSQL suite 1310 passed, 3 failed 
+LOCK PHASE end 08:28:52

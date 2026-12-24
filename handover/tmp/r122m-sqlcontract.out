@@ -1,0 +1,13 @@
+functions of 004 parsed: 24
+  OK  app/billing_invoicing.py:281: invoice_void — named binds in SQL order ['tenant', 'invoice', 'version', 'reason', 'actor'] for 5 parameters
+  OK  app/billing_payments.py:457: payment_add — named binds in SQL order ['tenant', 'invoice', 'amount', 'outcome', 'reference', 'failure', 'key', 'note', 'now', 'actor'] for 10 parameters
+  OK  app/billing_payments.py:509: refund_add — named binds in SQL order ['tenant', 'payment', 'amount', 'reason', 'key', 'now', 'actor'] for 7 parameters
+  OK  app/billing_payments.py:544: refund_decide — named binds in SQL order ['tenant', 'refund', 'decision', 'note', 'version', 'now', 'actor'] for 7 parameters
+  OK  app/billing_payments.py:574: refund_record — named binds in SQL order ['tenant', 'refund', 'reference', 'version', 'now', 'actor'] for 6 parameters
+  OK  app/billing_payments.py:607: dunning_run — named binds in SQL order ['tenant', 'now', 'outcome', 'reference', 'failure', 'actor'] for 6 parameters
+  OK  app/billing_payments.py:654: dunning_policy_set — named binds in SQL order ['tenant', 'day1', 'day2', 'day3', 'version', 'now', 'actor'] for 7 parameters
+  OK  tests/test_billing_payments.py:494: payment_add — named binds in SQL order ['tenant', 'invoice', 'amount', 'outcome', 'reference', 'failure', 'key', 'note', 'now', 'actor'] for 10 parameters
+  OK  tests/test_billing_payments.py:495: dunning_policy_set — named binds in SQL order ['tenant', 'day1', 'day2', 'day3', 'version', 'now', 'actor'] for 7 parameters
+  OK  tests/test_billing_payments.py:496: invoice_void — named binds in SQL order ['tenant', 'invoice', 'version', 'reason', 'actor'] for 5 parameters
+call sites checked: 10 | problems: 0 []
+returns: {'subscription_period_first': 'trigger', 'work_grant_open': 'trigger', 'subscription_step': 'trigger', 'billing_payment_first': 'trigger', 'billing_payment_step': 'trigger', 'billing_payment_fixed': 'trigger', 'billing_refund_first': 'trigger', 'billing_refund_step': 'trigger', 'billing_refund_fixed': 'trigger', 'billing_dunning_attempt_first': 'trigger', 'billing_dunning_attempt_step': 'trigger', 'billing_dunning_attempt_fixed': 'trigger', 'billing_dunning_policy_step': 'trigger', 'billing_dunning_policy_fixed': 'trigger', 'billing_covered': 'integer', 'billing_reconcile': 'void', 'payment_add': 'boolean', 'refund_add': 'boolean', 'refund_decide': 'boolean', 'refund_record': 'boolean', 'dunning_policy_set': 'boolean', 'dunning_run': 'integer', 'billing_invoice_step': 'trigger', 'invoice_void': 'void'}

@@ -1,0 +1,35 @@
+##### app/billing_invoicing.py:281 | invoice_void
+SELECT amc_acl.invoice_void(:tenant, :invoice, :version, :reason, :actor)
+
+##### app/billing_payments.py:457 | payment_add
+SELECT amc_acl.payment_add(:tenant, :invoice, :amount, :outcome, :reference, :failure, :key, :note, :now, :actor)
+
+##### app/billing_payments.py:509 | refund_add
+SELECT amc_acl.refund_add(:tenant, :payment, :amount, :reason, :key, :now, :actor)
+
+##### app/billing_payments.py:544 | refund_decide
+SELECT amc_acl.refund_decide(:tenant, :refund, :decision, :note, :version, :now, :actor)
+
+##### app/billing_payments.py:574 | refund_record
+SELECT amc_acl.refund_record(:tenant, :refund, :reference, :version, :now, :actor)
+
+##### app/billing_payments.py:607 | dunning_run
+SELECT amc_acl.dunning_run(:tenant, :now, :outcome, :reference, :failure, :actor)
+
+##### app/billing_payments.py:654 | dunning_policy_set
+SELECT amc_acl.dunning_policy_set(:tenant, :day1, :day2, :day3, :version, :now, :actor)
+
+##### tests/test_billing_invoicing.py:67 | invoice_void
+SELECT amc_acl.invoice_void(
+
+##### tests/test_billing_payments.py:494 | payment_add
+SELECT amc_acl.payment_add(:tenant, :invoice, :amount, :outcome, :reference, :failure, :key, :note, :now, :actor)
+
+##### tests/test_billing_payments.py:495 | dunning_policy_set
+SELECT amc_acl.dunning_policy_set(:tenant, :day1, :day2, :day3, :version, :now, :actor)
+
+##### tests/test_billing_payments.py:496 | invoice_void
+SELECT amc_acl.invoice_void(:tenant, :invoice, :version, :reason, :actor)
+
+##### tests/test_billing_payments.py:587 | payment_add
+SELECT amc_acl.payment_add(

@@ -1,0 +1,1 @@
+{"test": "tests/test_billing_balance.py::test_an_expire_writes_off_part_of_a_grant_and_the_request_key_replays_once", "fixtures": {"test_billing_balance": ["clock", "lab"]}, "plugins": ["agency_fixtures", "conftest"], "arguments": ["api"], "target": {"module": "app.billing_balance", "name": "record", "old": "REFUSALS[\"credit_expire\"]", "new": "REFUSALS[\"credit_balance\"]"}}

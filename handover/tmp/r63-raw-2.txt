@@ -1,0 +1,18 @@
+## 2. Nơi làm việc và môi trường
+
+| Thứ | Nơi |
+|---|---|
+| Bản sao làm việc | `C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main` — nhánh `main`, nhánh duy nhất, dẫn trực tiếp từ `86e2d924b5d31c472715f380d1c4c41f120b0c6b`. Chưa đẩy lên GitHub cho đến khi chủ dự án yêu cầu. |
+| Checkout tham chiếu | `C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-MAIN-INTEGRATION` — chỉ đọc, thuộc tài khoản khác, không ghi vào đây. |
+| Thư mục ngoài repo | `...\AMC-STRATEGY-PROVENANCE-01\`: `lab\auto.env`, `lab\RUN.lock`, `backup\amc-main.bundle`, `evidence\<mã>\`, `logs\`. |
+| Interpreter đã ghim | `C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-MAIN-RUNTIME-QUAL\python\python.exe` (CPython 3.12.16, 33 gói khớp `requirements-registry.txt`). |
+| Công cụ | `scripts/auto_lab.py` (`up`, `migrate`, `model-up`, `run-begin`, `run-status`, `run-end --token`, `run-revoke`, `status`, `down`); `scripts/auto_runtime_lock.py` (`check`, `append --reason`); `scripts/auto_backup.py --folder`. |
+| Git Bash | `python3` không có trên PATH; dùng đường dẫn interpreter ở trên. Console là cp1252: thêm `-X utf8` khi in tiếng Việt. |
+
+```bash
+W=/c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01
+PY=/c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-MAIN-RUNTIME-QUAL/python/python.exe
+cd "$W/main"
+set -a; . "$W/lab/auto.env"; set +a; export AMC_TEST_PG=1 PYTHONPATH=.   # chỉ cho test nhắm tới PostgreSQL
+```
+

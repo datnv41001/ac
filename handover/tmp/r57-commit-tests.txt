@@ -1,0 +1,13 @@
+Add negative tests for the four approval paths a client reviewer must not use (matrix row 2)
+
+A client reviewer with decide rights sends the staff's valid decision to the quote clarification
+approval, to the Studio group approvals, to the production package approval and to the storyboard
+distribution approval, as a reviewer of this customer and (Studio paths) of the other customer of
+the tenant: every request is refused with 404 and nothing is recorded (the proposal stays a draft;
+the staff decisions that follow are accepted).
+
+approved_destination (tests/test_storyboard_distribution.py) takes two hooks that send the client
+reviewers' decisions right before the staff's own, so the objects are in the state the staff sees.
+Nothing under app/ changed. Two mutations left the tests green and were traced to a second layer
+(the explicit staff-role tuple of Workspace, and the staff_read row policy of deliverables on the
+lab); both are recorded in the matrix.

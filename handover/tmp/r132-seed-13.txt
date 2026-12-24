@@ -1,0 +1,2 @@
+seed 13: 2 of 70 checks RED: the three repairs of the read: «Việc kế» and the two risk rows end | section 11 (risks and blockers; not a protected section): same len
+RED seed 13: 2 of 70 checks went red

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r102.py", line 77, in <module>
+    assert CHECKED.group(4) == APPF["app"]["checked"] and CHECKED.group(1) + "-" + CHECKED.group(2) + "-" + CHECKED.group(3) == LOCKFULL.group(1), (CHECKED.groups(), APPF["app"])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (('2026', '12', '14', '23', '44'), {'enabled': 1, 'status': 'active', 'checked': '23:44'})

@@ -1,0 +1,17 @@
+{
+ "checkpoint_chars": 9909,
+ "parts": 34,
+ "duplicates": [
+  "Giữ quy định review lần thứ 12: tối đa 700 ký tự ở trường 10 và 500 ký tự ở trường 11 mỗi lượt;",
+  "đối chiếu trường 10 và trường 11 với tệp phép thử bằng lệnh trước khi viết «Chưa làm»; chỉ ghi «có lỗi» sau khi phép thử đỏ trên mã cũ.",
+  "Điều kiện thời gian giữ nguyên (đọc `date` sau khi lấy khóa, trước mỗi lần ghi và trước mỗi việc nhiều tệp;",
+  "Một lượt giữ khóa tới sáu mươi phút mà còn việc thì dừng ở trạng thái nhất quán và để phần còn lại sang lượt sau."
+ ],
+ "counts": [
+  2,
+  2,
+  2,
+  2
+ ],
+ "orphan_marker": 1
+}

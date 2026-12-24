@@ -1,0 +1,27 @@
+tree 13eddc9 | probe_mutate.py test_two_arrivals_with_one_request_key_collide_in_the_write_of_a_payment_and_of_a_refund {"name": "write_payment", "old": "raise HTTPException(409, \"Khoá yêu cầu đã được dùng, hãy gửi yêu cầu lần nữa\") from None", "new": "raise HTTPException(409, \"Khoá yêu cầu đã được dùng cho nội dung khác\") from None"} | started 23:13:56
+F                                                                        [100%]
+================================== FAILURES ===================================
+_________________________________ test_probe __________________________________
+<string>:2: in test_probe
+    ???
+..\tmp\probe_mutate.py:93: in _probe
+    _test(**values)
+tests\test_billing_payments.py:1012: in test_two_arrivals_with_one_request_key_collide_in_the_write_of_a_payment_and_of_a_refund
+    assert collided.value.status_code == 409 and "lần nữa" in str(collided.value.detail), collided.value.detail
+E   AssertionError: Khoá yêu cầu đã được dùng cho nội dung khác
+E   assert (409 == 409 and 'lần nữa' in 'Khoá yêu cầu đã được dùng cho nội dung khác')
+E    +  where 409 = HTTPException(status_code=409, detail='Khoá yêu cầu đã được dùng cho nội dung khác').status_code
+E    +    where HTTPException(status_code=409, detail='Khoá yêu cầu đã được dùng cho nội dung khác') = <ExceptionInfo HTTPException(status_code=409, detail='Khoá yêu cầu đã được dùng cho nội dung khác') tblen=2>.value
+E    +  and   'Khoá yêu cầu đã được dùng cho nội dung khác' = str('Khoá yêu cầu đã được dùng cho nội dung khác')
+E    +    where 'Khoá yêu cầu đã được dùng cho nội dung khác' = HTTPException(status_code=409, detail='Khoá yêu cầu đã được dùng cho nội dung khác').detail
+E    +      where HTTPException(status_code=409, detail='Khoá yêu cầu đã được dùng cho nội dung khác') = <ExceptionInfo HTTPException(status_code=409, detail='Khoá yêu cầu đã được dùng cho nội dung khác') tblen=2>.value
+============================== warnings summary ===============================
+..\..\..\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:915
+  C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:915: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; agency_fixtures
+    self.import_plugin(import_spec, consider_entry_points=True)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED ::test_probe - AssertionError: Khoá yêu cầu đã được dùng cho nội dung ...
+1 failed, 1 warning in 4.07s
+pytest exit=1

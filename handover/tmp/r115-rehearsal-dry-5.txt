@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r115.py", line 176, in <module>
+    SUBJ = {h: git(repo, "log", "-1", "--format=%s", h).strip() for h in (DOC1, CODE1, SHEET110, BTN, DOC2, STATUSC, CLOSEC, REC108, REC109)}
+                                                                                                                             ^^^^^^
+NameError: name 'REC108' is not defined

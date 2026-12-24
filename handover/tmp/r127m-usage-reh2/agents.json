@@ -1,0 +1,27 @@
+{
+ "reader": {
+  "rollout": "C:\\Users\\PC\\.zcode\\cli\\rollout\\model-io-sess_subagent_agent_278d3d2d-6aad-47a3-81ee-99101ae65dcc.jsonl",
+  "meta": "C:\\Users\\PC\\.zcode\\cli\\agents\\sess_75dbaddb-edee-4e0e-99f3-390fddebf949\\agent_278d3d2d-6aad-47a3-81ee-99101ae65dcc\\metadata.json",
+  "per_request": {
+   "requests": 40,
+   "input": 6661883,
+   "output": 58430,
+   "cache_read": 6362112,
+   "tokens": 6720313
+  },
+  "rollout_sha256": "279687622237da9f7bc522436bd930c59071bf751b19b6ea3d4ad1c0e47f3164",
+  "tool_uses": 54
+ },
+ "facts": {
+  "rollout": null,
+  "meta": "C:\\Users\\PC\\.zcode\\cli\\agents\\sess_75dbaddb-edee-4e0e-99f3-390fddebf949\\agent_2d37da53-beee-4eed-8e9f-f072f128cc9f\\metadata.json",
+  "per_request": {
+   "requests": 70,
+   "input": 8182226,
+   "output": 50677,
+   "cache_read": 7969664,
+   "tokens": 8232903
+  },
+  "tool_uses": 91
+ }
+}

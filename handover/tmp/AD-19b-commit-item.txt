@@ -1,0 +1,7 @@
+Add the threat model of the four sandbox modules of stage 3 and the test that keeps it tied to the code (AD-19)
+
+docs/AMC-THREAT-MODEL-STAGE3.md names, for support desk, commercial, billing and PR & Influence: the assets and the life cycle of each table, the subjects and how their scope is looked up, the trust boundaries in words, each of the 26 API operations with the roles that may call it, the guard at the application layer, the guard at the database layer (row policies, triggers), the audit event and the proving tests, the eight mandatory negative tests mapped to tests or to open gaps, eight threats of the modules themselves, and nine open gaps with a level. Its numbers come from the catalogs of the lab (14 tables, 13 with row security forced, 33 policies, 15 triggers).
+
+tests/test_threat_model_stage3.py reads the document and nothing else: every operation of the four routers must have a row that names the roles and a proving test, every cited test must exist as a file and a function, every audit event, policy and trigger function must be named, each mandatory row must lead to a test or to an open item, each gap must name an item or the risk table with a level, and the document must carry no secret and must say who wrote it. One function, no database fixture: the default suite grows by one collected test.
+
+The document was written by one model in one session; there is no independent review. Nothing under app/, migrations/ or catalog/ is changed.

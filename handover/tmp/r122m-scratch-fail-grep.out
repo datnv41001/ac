@@ -1,0 +1,174 @@
+===== 004: policies / triggers / grants touching subscriptions, subscription_periods, work_grants
+10:-- opens a schedule of three attempts by the policy of the tenant (3, 7, 14 days by default); past_due still grants
+11:-- work; a schedule that has run out freezes the subscription to unpaid, which pays again or is cancelled. A refund is
+17:-- unpaid is frozen and only pays again or is cancelled. The status check of 001 widens; the functions of this migration
+22: ADD CONSTRAINT subscriptions_status CHECK (status IN ('active','canceled','ended','past_due','unpaid'));
+23:CREATE POLICY subscription_owner_read ON public.subscriptions FOR SELECT TO CURRENT_USER USING (true);
+24:CREATE POLICY subscription_owner_change ON public.subscriptions FOR UPDATE TO CURRENT_USER USING (true) WITH CHECK (true);
+26:-- A subscription past due keeps running: its periods are written as those of an active one. The insert policy and the
+27:-- trigger of 001 read 'active'; both are replaced here with the text of 001 for 'active' or 'past_due'. An unpaid
+28:-- subscription is frozen: where 001 refused the work of an ended subscription only, the policy and the trigger of a grant
+29:-- now refuse an unpaid one as well (the route refuses it first).
+30:DROP POLICY subscription_period_add ON public.subscription_periods;
+31:CREATE POLICY subscription_period_add ON public.subscription_periods FOR INSERT TO amc_runtime WITH CHECK (
+40:   RAISE EXCEPTION 'A period starts open, with no work counted, and ends after it starts' USING ERRCODE='42501';
+45:   RAISE EXCEPTION 'A period runs on the plan in force of an active subscription' USING ERRCODE='42501';
+49:   RAISE EXCEPTION 'A period follows the last one of its subscription' USING ERRCODE='42501';
+54:   RAISE EXCEPTION 'A period starts where the last one ended, after that one closed' USING ERRCODE='42501';
+58:DROP POLICY work_grant_add ON public.work_grants;
+59:CREATE POLICY work_grant_add ON public.work_grants FOR INSERT TO amc_runtime WITH CHECK (
+64:               AND p.closed_at IS NULL AND s.status NOT IN ('ended','unpaid') AND s.plan_code=p.plan_code));
+70:                  AND p.closed_at IS NULL AND s.status NOT IN ('ended','unpaid') AND s.plan_code=p.plan_code) THEN
+71:   RAISE EXCEPTION 'Work is granted in the open period of a subscription that has not ended' USING ERRCODE='42501';
+76:-- The step of a subscription learns the two states of a debt. A move to past_due, active or unpaid keeps the plan in
+87:   RAISE EXCEPTION 'A subscription is fixed; a move is the next version' USING ERRCODE='42501';
+96:     RAISE EXCEPTION 'A plan waits for the next period before it takes over; an active subscription is cancelled before it ends' USING ERRCODE='42501';
+101:           OR (NEW.status = 'unpaid' AND NEW.plan_code = OLD.plan_code
+106:     RAISE EXCEPTION 'A subscription that owes goes active or unpaid, or is cancelled' USING ERRCODE='42501';
+108: ELSIF OLD.status = 'unpaid' THEN
+112:     RAISE EXCEPTION 'An unpaid subscription pays again or is cancelled' USING ERRCODE='42501';
+116:     RAISE EXCEPTION 'A cancelled subscription ends when its period is over' USING ERRCODE='42501';
+119:   RAISE EXCEPTION 'An ended subscription stays ended' USING ERRCODE='55000';
+125:   RAISE EXCEPTION 'An editor does not decide the plan or the cancellation of a subscription' USING ERRCODE='42501';
+138:GRANT UPDATE (paid_at) ON public.billing_invoices TO amc_runtime;
+173:REVOKE ALL ON public.billing_payments FROM PUBLIC,amc_runtime;
+174:GRANT SELECT ON public.billing_payments TO amc_runtime;
+176:CREATE POLICY billing_payment_read ON public.billing_payments FOR SELECT TO amc_runtime USING (
+180:-- whose reads and writes carry these three policies (the same pattern as the owner's grant of 002).
+181:CREATE POLICY billing_payment_owner_read ON public.billing_payments FOR SELECT TO CURRENT_USER USING (true);
+182:CREATE POLICY billing_payment_owner_add ON public.billing_payments FOR INSERT TO CURRENT_USER WITH CHECK (
+184:CREATE POLICY billing_payment_owner_change ON public.billing_payments FOR UPDATE TO CURRENT_USER USING (true) WITH CHECK (true);
+191:   RAISE EXCEPTION 'A payment belongs to an invoice of its own tenant' USING ERRCODE='42501';
+195:REVOKE ALL ON FUNCTION amc_acl.billing_payment_first() FROM PUBLIC,amc_runtime;
+196:CREATE TRIGGER billing_payment_first BEFORE INSERT ON public.billing_payments
+212:   RAISE EXCEPTION 'payment_state' USING ERRCODE='55000';
+216:REVOKE ALL ON FUNCTION amc_acl.billing_payment_step() FROM PUBLIC,amc_runtime;
+217:CREATE TRIGGER billing_payment_step BEFORE UPDATE ON public.billing_payments
+223:BEGIN RAISE EXCEPTION 'Payments are append-only' USING ERRCODE='55000'; END $$;
+224:REVOKE ALL ON FUNCTION amc_acl.billing_payment_fixed() FROM PUBLIC,amc_runtime;
+225:CREATE TRIGGER billing_payment_fixed BEFORE DELETE ON public.billing_payments
+261:REVOKE ALL ON public.billing_refunds FROM PUBLIC,amc_runtime;
+262:GRANT SELECT ON public.billing_refunds TO amc_runtime;
+264:CREATE POLICY billing_refund_read ON public.billing_refunds FOR SELECT TO amc_runtime USING (
+268:-- whose reads and writes carry these three policies (the same pattern as the owner's grant of 002).
+269:CREATE POLICY billing_refund_owner_read ON public.billing_refunds FOR SELECT TO CURRENT_USER USING (true);
+270:CREATE POLICY billing_refund_owner_add ON public.billing_refunds FOR INSERT TO CURRENT_USER WITH CHECK (
+272:CREATE POLICY billing_refund_owner_change ON public.billing_refunds FOR UPDATE TO CURRENT_USER USING (true) WITH CHECK (true);
+279:   RAISE EXCEPTION 'A refund belongs to a payment of its own tenant' USING ERRCODE='42501';
+283:REVOKE ALL ON FUNCTION amc_acl.billing_refund_first() FROM PUBLIC,amc_runtime;
+284:CREATE TRIGGER billing_refund_first BEFORE INSERT ON public.billing_refunds
+299:   RAISE EXCEPTION 'refund_state' USING ERRCODE='55000';
+303:REVOKE ALL ON FUNCTION amc_acl.billing_refund_step() FROM PUBLIC,amc_runtime;
+304:CREATE TRIGGER billing_refund_step BEFORE UPDATE ON public.billing_refunds
+310:BEGIN RAISE EXCEPTION 'Refunds are append-only' USING ERRCODE='55000'; END $$;
+311:REVOKE ALL ON FUNCTION amc_acl.billing_refund_fixed() FROM PUBLIC,amc_runtime;
+312:CREATE TRIGGER billing_refund_fixed BEFORE DELETE ON public.billing_refunds
+316:-- the policy of the tenant, one row per try. Only the state, the outcome and the decision moment ever move; the pair
+342:REVOKE ALL ON public.billing_dunning_attempts FROM PUBLIC,amc_runtime;
+343:GRANT SELECT ON public.billing_dunning_attempts TO amc_runtime;
+345:CREATE POLICY billing_dunning_attempt_read ON public.billing_dunning_attempts FOR SELECT TO amc_runtime USING (
+349:-- whose reads and writes carry these three policies (the same pattern as the owner's grant of 002).
+350:CREATE POLICY billing_dunning_attempt_owner_read ON public.billing_dunning_attempts FOR SELECT TO CURRENT_USER USING (true);
+351:CREATE POLICY billing_dunning_attempt_owner_add ON public.billing_dunning_attempts FOR INSERT TO CURRENT_USER WITH CHECK (
+353:CREATE POLICY billing_dunning_attempt_owner_change ON public.billing_dunning_attempts FOR UPDATE TO CURRENT_USER USING (true) WITH CHECK (true);
+361:   RAISE EXCEPTION 'A dunning attempt belongs to an invoice and a payment of its own tenant' USING ERRCODE='42501';
+365:REVOKE ALL ON FUNCTION amc_acl.billing_dunning_attempt_first() FROM PUBLIC,amc_runtime;
+366:CREATE TRIGGER billing_dunning_attempt_first BEFORE INSERT ON public.billing_dunning_attempts
+380:   RAISE EXCEPTION 'dunning_state' USING ERRCODE='55000';
+384:REVOKE ALL ON FUNCTION amc_acl.billing_dunning_attempt_step() FROM PUBLIC,amc_runtime;
+385:CREATE TRIGGER billing_dunning_attempt_step BEFORE UPDATE ON public.billing_dunning_attempts
+391:BEGIN RAISE EXCEPTION 'Dunning attempts are append-only' USING ERRCODE='55000'; END $$;
+392:REVOKE ALL ON FUNCTION amc_acl.billing_dunning_attempt_fixed() FROM PUBLIC,amc_runtime;
+393:CREATE TRIGGER billing_dunning_attempt_fixed BEFORE DELETE ON public.billing_dunning_attempts
+396:-- The dunning policy of one tenant: three growing spaces of days, each from 1 to 60, by which the tries of a schedule
+415:REVOKE ALL ON public.billing_dunning_policies FROM PUBLIC,amc_runtime;
+416:GRANT SELECT ON public.billing_dunning_policies TO amc_runtime;
+417:-- Staff of the tenant read its policy. The scope is looked up in the membership, never taken from the row.
+418:CREATE POLICY billing_dunning_policy_read ON public.billing_dunning_policies FOR SELECT TO amc_runtime USING (
+421:-- The runtime role never writes a policy: it arrives only through the SECURITY DEFINER function below, as the owner,
+422:-- whose reads and writes carry these three policies (the same pattern as the owner's grant of 002).
+423:CREATE POLICY billing_dunning_policy_owner_read ON public.billing_dunning_policies FOR SELECT TO CURRENT_USER USING (true);
+424:CREATE POLICY billing_dunning_policy_owner_add ON public.billing_dunning_policies FOR INSERT TO CURRENT_USER WITH CHECK (
+426:CREATE POLICY billing_dunning_policy_owner_change ON public.billing_dunning_policies FOR UPDATE TO CURRENT_USER USING (true) WITH CHECK (true);
+428:-- A policy is changed by its next version: the tenant is fixed, and the version moves by one with every change.
+429:CREATE FUNCTION amc_acl.billing_dunning_policy_step() RETURNS trigger
+433:   RAISE EXCEPTION 'A policy is changed by its next version' USING ERRCODE='55000';
+437:REVOKE ALL ON FUNCTION amc_acl.billing_dunning_policy_step() FROM PUBLIC,amc_runtime;
+438:CREATE TRIGGER billing_dunning_policy_step BEFORE UPDATE ON public.billing_dunning_policies
+439: FOR EACH ROW EXECUTE FUNCTION amc_acl.billing_dunning_policy_step();
+441:-- A policy is never deleted, by anyone.
+442:CREATE FUNCTION amc_acl.billing_dunning_policy_fixed() RETURNS trigger
+444:BEGIN RAISE EXCEPTION 'A dunning policy is never deleted' USING ERRCODE='55000'; END $$;
+445:REVOKE ALL ON FUNCTION amc_acl.billing_dunning_policy_fixed() FROM PUBLIC,amc_runtime;
+446:CREATE TRIGGER billing_dunning_policy_fixed BEFORE DELETE ON public.billing_dunning_policies
+447: FOR EACH ROW EXECUTE FUNCTION amc_acl.billing_dunning_policy_fixed();
+463:REVOKE ALL ON FUNCTION amc_acl.billing_covered(varchar,varchar) FROM PUBLIC,amc_runtime;
+466:-- out on an open invoice is frozen to unpaid, and a past_due or unpaid subscription that no longer owes an open invoice
+472: UPDATE public.subscriptions SET status='unpaid', version=version + 1
+481:  WHERE tenant_id=p_tenant AND status IN ('past_due','unpaid')
+487:REVOKE ALL ON FUNCTION amc_acl.billing_reconcile(varchar) FROM PUBLIC;
+494:-- (3, 7, 14 days where no policy says otherwise). The route reads the row and audits only a new one.
+505:   RAISE EXCEPTION 'Only an administrator or the owner of the tenant records a payment' USING ERRCODE='42501';
+512:   RAISE EXCEPTION 'A payment carries the answer of the gateway' USING ERRCODE='42501';
+518:     RAISE EXCEPTION 'The request key was already used for other content' USING ERRCODE='23505';
+524:   RAISE EXCEPTION 'The invoice is not part of this tenant' USING ERRCODE='42501';
+527:   RAISE EXCEPTION 'payment_paid' USING ERRCODE='55000';
+530:   RAISE EXCEPTION 'payment_invoice_open' USING ERRCODE='55000';
+533:   RAISE EXCEPTION 'payment_amount' USING ERRCODE='55000';
+570:REVOKE ALL ON FUNCTION amc_acl.payment_add(varchar,varchar,integer,varchar,varchar,varchar,varchar,varchar,timestamptz,varchar) FROM PUBLIC;
+571:GRANT EXECUTE ON FUNCTION amc_acl.payment_add(varchar,varchar,integer,varchar,varchar,varchar,varchar,varchar,timestamptz,varchar) TO amc_runtime;
+585:   RAISE EXCEPTION 'Only an administrator or the owner of the tenant asks for a refund' USING ERRCODE='42501';
+589:   RAISE EXCEPTION 'A refund carries a positive amount and a reason that fits' USING ERRCODE='42501';
+595:     RAISE EXCEPTION 'The request key was already used for other content' USING ERRCODE='23505';
+601:   RAISE EXCEPTION 'The payment is not part of this tenant' USING ERRCODE='42501';
+604:   RAISE EXCEPTION 'refund_payment' USING ERRCODE='55000';
+609:   RAISE EXCEPTION 'refund_amount' USING ERRCODE='55000';
+617:REVOKE ALL ON FUNCTION amc_acl.refund_add(varchar,varchar,integer,varchar,varchar,timestamptz,varchar) FROM PUBLIC;
+618:GRANT EXECUTE ON FUNCTION amc_acl.refund_add(varchar,varchar,integer,varchar,varchar,timestamptz,varchar) TO amc_runtime;
+631:   RAISE EXCEPTION 'Only an administrator or the owner of the tenant decides a refund' USING ERRCODE='42501';
+635:   RAISE EXCEPTION 'A decision approves or rejects, with a note that fits' USING ERRCODE='42501';
+639:   RAISE EXCEPTION 'The refund is not part of this tenant' USING ERRCODE='42501';
+642:   RAISE EXCEPTION 'refund_version' USING ERRCODE='55000';
+645:   RAISE EXCEPTION 'refund_state' USING ERRCODE='55000';
+652:   RAISE EXCEPTION 'refund_amount' USING ERRCODE='55000';
+659:REVOKE ALL ON FUNCTION amc_acl.refund_decide(varchar,varchar,varchar,varchar,integer,timestamptz,varchar) FROM PUBLIC;
+660:GRANT EXECUTE ON FUNCTION amc_acl.refund_decide(varchar,varchar,varchar,varchar,integer,timestamptz,varchar) TO amc_runtime;
+673:   RAISE EXCEPTION 'Only an administrator or the owner of the tenant records a refund' USING ERRCODE='42501';
+677:   RAISE EXCEPTION 'A recorded refund names its reference' USING ERRCODE='42501';
+681:   RAISE EXCEPTION 'The refund is not part of this tenant' USING ERRCODE='42501';
+684:   RAISE EXCEPTION 'refund_version' USING ERRCODE='55000';
+687:   RAISE EXCEPTION 'refund_state' USING ERRCODE='55000';
+699:REVOKE ALL ON FUNCTION amc_acl.refund_record(varchar,varchar,varchar,integer,timestamptz,varchar) FROM PUBLIC;
+700:GRANT EXECUTE ON FUNCTION amc_acl.refund_record(varchar,varchar,varchar,integer,timestamptz,varchar) TO amc_runtime;
+702:-- Sets the dunning policy of the tenant, or creates it: the expected version is 0 where no row exists yet. The days
+704:CREATE FUNCTION amc_acl.dunning_policy_set(p_tenant varchar, p_day1 integer, p_day2 integer, p_day3 integer,
+712:   RAISE EXCEPTION 'Only an administrator or the owner of the tenant sets the dunning policy' USING ERRCODE='42501';
+717:   RAISE EXCEPTION 'Three growing spaces of days, each from 1 to 60' USING ERRCODE='42501';
+722:     RAISE EXCEPTION 'policy_version' USING ERRCODE='55000';
+730:   RAISE EXCEPTION 'policy_version' USING ERRCODE='55000';
+736:REVOKE ALL ON FUNCTION amc_acl.dunning_policy_set(varchar,integer,integer,integer,integer,timestamptz,varchar) FROM PUBLIC;
+737:GRANT EXECUTE ON FUNCTION amc_acl.dunning_policy_set(varchar,integer,integer,integer,integer,timestamptz,varchar) TO amc_runtime;
+743:-- subscription is frozen to unpaid after the run. The count returned is the number of attempts that were run.
+753:   RAISE EXCEPTION 'Only an administrator or the owner of the tenant runs the dunning schedule' USING ERRCODE='42501';
+759:   RAISE EXCEPTION 'A payment carries the answer of the gateway' USING ERRCODE='42501';
+800:REVOKE ALL ON FUNCTION amc_acl.dunning_run(varchar,timestamptz,varchar,varchar,varchar,varchar) FROM PUBLIC;
+801:GRANT EXECUTE ON FUNCTION amc_acl.dunning_run(varchar,timestamptz,varchar,varchar,varchar,varchar) TO amc_runtime;
+814:   RAISE EXCEPTION 'The period and the number of an invoice are fixed; a move is the next version' USING ERRCODE='55000';
+817:   RAISE EXCEPTION 'An editor does not issue or void an invoice' USING ERRCODE='42501';
+834:     RAISE EXCEPTION 'Issuing records the tax in force at the moment of issuing, by the user of the session, and nothing else moves' USING ERRCODE='42501';
+842:       RAISE EXCEPTION 'A voided invoice keeps what was issued and names its reason' USING ERRCODE='42501';
+847:       RAISE EXCEPTION 'invoice_void_covered' USING ERRCODE='55000';
+854:       RAISE EXCEPTION 'An invoice is paid without anything else moving on it' USING ERRCODE='42501';
+857:       RAISE EXCEPTION 'invoice_uncovered' USING ERRCODE='55000';
+860:     RAISE EXCEPTION 'An open invoice is paid once it is covered, or voided with its reason' USING ERRCODE='42501';
+867:     RAISE EXCEPTION 'A paid invoice reopens only when a recorded refund made it short' USING ERRCODE='42501';
+870:     RAISE EXCEPTION 'invoice_covered' USING ERRCODE='55000';
+873:   RAISE EXCEPTION 'A voided invoice stays void' USING ERRCODE='55000';
+890:   RAISE EXCEPTION 'Only an administrator or the owner of the tenant voids an invoice' USING ERRCODE='42501';
+893:   RAISE EXCEPTION 'A voided invoice names its reason' USING ERRCODE='42501';
+898:   RAISE EXCEPTION 'The invoice is not part of this tenant' USING ERRCODE='42501';
+901:   RAISE EXCEPTION 'The invoice changed since it was read' USING ERRCODE='55000';
+904:   RAISE EXCEPTION 'Only an open invoice is voided' USING ERRCODE='55000';
+909:   RAISE EXCEPTION 'invoice_void_covered' USING ERRCODE='55000';
+917:REVOKE ALL ON FUNCTION amc_acl.invoice_void(varchar,varchar,integer,varchar,varchar) FROM PUBLIC;
+918:GRANT EXECUTE ON FUNCTION amc_acl.invoice_void(varchar,varchar,integer,varchar,varchar) TO amc_runtime;

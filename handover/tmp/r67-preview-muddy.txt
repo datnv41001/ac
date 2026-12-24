@@ -1,0 +1,1 @@
+preview line 26 | 2026-12-13, 09:31 đến 09 … phần E kèm «Kết quả» và «Thách thức dành cho người phản biện»; hạng mục ghi DONE. Fingerprint `2dccd09d4328` không đổi (chỉ tệp tĩnh). Không chạy lại trong lượt này: bộ PostgreSQL đầy đủ, hai tệp phép thử trên lab (số đo của lượt trước). Sổ

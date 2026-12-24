@@ -1,0 +1,10 @@
+Fss                                                                      [100%]
+================================== FAILURES ===================================
+_____ test_the_note_of_a_refund_decision_is_kept_with_the_refund[sqlite] ______
+tests\test_billing_payments.py:292: in test_the_note_of_a_refund_decision_is_kept_with_the_refund
+    assert not blocked, statement
+E   AssertionError: UPDATE billing_refunds SET status = 'recorded', version = version + 1, record_reference = 'raw', recorded_at = CURRENT_TIMESTAMP, decision_note = 'Changed' WHERE id = :id
+E   assert not True
+=========================== short test summary info ===========================
+FAILED tests/test_billing_payments.py::test_the_note_of_a_refund_decision_is_kept_with_the_refund[sqlite]
+1 failed, 2 skipped, 35 deselected in 2.02s

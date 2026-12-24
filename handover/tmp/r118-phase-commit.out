@@ -1,0 +1,6 @@
+All checks passed!
+ tests/test_billing_invoicing.py | 130 ++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 130 insertions(+)
+84c635d 2026-12-16 03:04:17 +0700 AD-59 part one tests: a lost race and a failure of another kind on the three writing routes (lab only)
+3e48298 2026-12-16 01:42:33 +0700 AD-59 run 117 records: page of part one at 802bb3b (Hoa don on #/billing with assumed prices, tax rates and invoices
+COMMIT end 03:04:17

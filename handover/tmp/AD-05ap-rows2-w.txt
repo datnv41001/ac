@@ -1,0 +1,13 @@
+1 found | | Giai đoạn | 3 · Sản phẩm marketing lõi (luồng Mộc; M1 đã chốt ở L3; hiện tại M3 bảo mật bắt buộc; phần còn lại của M2 chờ chủ dự án) |
+
+1 found | | Hạng mục của vòng tự động | 55 hạng mục (AD-00 đến AD-54): DONE 13, OPEN 38, IN_PROGRESS 1 (AD-05), BLOCKED 3 (AD-35, AD-49, AD-50; chờ chủ dự án) |
+
+1 found | | Giá trị đang tạo | Kiểm chứng được, trong lab, chuỗi truy nguồn và bàn giao của một tài liệu Strategy tới người nhận thử nghiệm, kiểm lại được bằng một câu lệnh; năng lực AI và giá trị cho doanh nghiệp ngoài lab chưa chứng minh |
+
+1 found | | Kế tiếp | M3: AD-05 tiếp tục (dòng 3 hết phần thiếu từ lượt 56, bốn đường duyệt còn lại của dòng 2 và chiều ngược của duyệt đơn giá có phép thử từ lượt 57 và lượt 60, dòng 4 và dòng 7 có phép thử trên đường có registry binding từ lượt 59 và lượt 60; còn báo cáo đóng M3 theo mục 9 ở lượt 61). Chờ chủ dự án: XD-02, AD-49, AD-50, AD-51, AD-52 và AD-35 (hai brief, cách đọc câu cổng). Kế thừa: AD-39 đến AD-45 theo thứ tự ưu tiên ở mục 5. Rà 32 ở lượt 10:24: lộ trình giữ thứ tự; đề xuất G-8 chờ chủ dự án. Review 8 lần thứ 5 ở lượt 15:27: làm theo nhóm tài nguyên, xếp trường mã trước khi viết phép thử, ghi chép ngắn lại; đề xuất G-9 chờ chủ dự án. Review 8 lần thứ 7 ở lượt 23:07: AD-05 chấm dứt t
+
+1 found | | Rủi ro | Mục 11 |
+
+1 found | | Technical debt | Hai tệp nghiên cứu và 9 đường dẫn `research/amc-sales-*` trong `HANDOFF.md` bị dẫn nhưng không có (AD-29); fixture thiên về một ngành (AD-31); chưa có ma trận phủ (AD-10, AD-12) |
+
+item rows 55 | DONE 13 | OPEN 38 | BLOCKED-OWNER 3 | IN_PROGRESS 1 | other 0

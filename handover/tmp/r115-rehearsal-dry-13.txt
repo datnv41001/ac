@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r115.py", line 361, in <module>
+    assert MS and MS.group(1) == str(N["prev_review_no"]) and MS.group(4).count(" và ") == 2, (MS and MS.groups())  # four reviews listed: the oldest one drops out
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('13', '06:26', '15/12/2026', 'lần thứ 12 ở lượt 22:04 ngày 14/12/2026, lần thứ 11 ở lượt 09:50 ngày 14/12/2026, lần thứ 10 ở lượt 02:40 ngày 14/12/2026')

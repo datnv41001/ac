@@ -1,0 +1,204 @@
+lines real 50 | rehearsal 50
+##### line 5: real 6696 chars | rehearsal 6696 chars | same 1.0 | head | Milestone | M1 đã chốt ở L3 trong lab. M2 · năng lực AI đa
+  replace:
+    REHEARSAL [triển: lần thứ 15 viết ở lượt ⟦17:35⟧ ngày 17/12/2026, lần thứ 14 ở lượt]
+    REAL      [triển: lần thứ 15 viết ở lượt ⟦17:44⟧ ngày 17/12/2026, lần thứ 14 ở lượt]
+##### line 6: real 2323 chars | rehearsal 2323 chars | same 0.994 | head | Hạng mục đang làm | `AD-59` đang làm (IN_PROGRESS): phần m
+  replace:
+    REHEARSAL [`c23662c`), trường 8, trường 11 ở lượt ⟦17:35⟧ ngày 17/12/2026 (trang phần ba; commit phiếu]
+    REAL      [`c23662c`), trường 8, trường 11 ở lượt ⟦17:31⟧ ngày 17/12/2026 (trang phần ba; commit phiếu]
+  replace:
+    REHEARSAL [ngày 17/12/2026 (trang phần ba; commit phiếu ⟦`1363eb4`).⟧ Trang phần ba ở `c4b02db` từ lượt]
+    REAL      [ngày 17/12/2026 (trang phần ba; commit phiếu ⟦`bcc207a`).⟧ Trang phần ba ở `c4b02db` từ lượt]
+  replace:
+    REHEARSAL [commit phiếu `bcc207a`). Trang phần ba ở ⟦`e8184e4`⟧ từ lượt 17:44 ngày 17/12/2026 («Thanh toán]
+    REAL      [commit phiếu `bcc207a`). Trang phần ba ở ⟦`c4b02db`⟧ từ lượt 17:44 ngày 17/12/2026 («Thanh toán]
+  replace:
+    REHEARSAL [Trang phần ba ở `c4b02db` từ lượt ⟦17:35⟧ ngày 17/12/2026 («Thanh toán giả định», «Hoàn]
+    REAL      [Trang phần ba ở `c4b02db` từ lượt ⟦17:44⟧ ngày 17/12/2026 («Thanh toán giả định», «Hoàn]
+##### line 7: real 10727 chars | rehearsal 10727 chars | same 0.999 | head | Việc kế | Theo thứ tự bảng mục 7: `AD-07` đóng ở mức L3 tr
+  replace:
+    REHEARSAL [bổ sung trang phần ba ở lượt ⟦17:35⟧ ngày 17/12/2026; hành trình nghiệm thu cố]
+    REAL      [bổ sung trang phần ba ở lượt ⟦17:31⟧ ngày 17/12/2026; hành trình nghiệm thu cố]
+  replace:
+    REHEARSAL [tài liệu `docs/BILLING-OPERATIONS.md` (trang phần ba ở ⟦`e8184e4`⟧ từ lượt 17:44 ngày 17/12/2026: «Thanh toán]
+    REAL      [tài liệu `docs/BILLING-OPERATIONS.md` (trang phần ba ở ⟦`c4b02db`⟧ từ lượt 17:44 ngày 17/12/2026: «Thanh toán]
+  replace:
+    REHEARSAL [(trang phần ba ở `c4b02db` từ lượt ⟦17:35⟧ ngày 17/12/2026: «Thanh toán giả định», «Hoàn]
+    REAL      [(trang phần ba ở `c4b02db` từ lượt ⟦17:44⟧ ngày 17/12/2026: «Thanh toán giả định», «Hoàn]
+##### line 8: real 4636 chars | rehearsal 4636 chars | same 0.997 | head | Lượt trước | Lượt định kỳ 2026-12-17, 17:31 đến 17:44: `AD
+  replace:
+    REHEARSAL [Lượt trước | Lượt định kỳ 2026-12-17, ⟦17:32⟧ đến 17:44: `AD-59` (IN_PROGRESS), không gọi mô]
+    REAL      [Lượt trước | Lượt định kỳ 2026-12-17, ⟦17:31⟧ đến 17:44: `AD-59` (IN_PROGRESS), không gọi mô]
+  replace:
+    REHEARSAL [| Lượt định kỳ 2026-12-17, 17:31 đến ⟦17:35:⟧ `AD-59` (IN_PROGRESS), không gọi mô hình. Review]
+    REAL      [| Lượt định kỳ 2026-12-17, 17:31 đến ⟦17:44:⟧ `AD-59` (IN_PROGRESS), không gọi mô hình. Review]
+  replace:
+    REHEARSAL [131. Trang phần ba `#/billing` của AD-59 ⟦(`e8184e4`):⟧ phiếu được bổ sung ở trường 8]
+    REAL      [131. Trang phần ba `#/billing` của AD-59 ⟦(`c4b02db`):⟧ phiếu được bổ sung ở trường 8]
+  replace:
+    REHEARSAL [và trường 11 trước khi vẽ trang ⟦(17:35⟧ ngày 17/12/2026; trường 8 có ba mục]
+    REAL      [và trường 11 trước khi vẽ trang ⟦(17:31⟧ ngày 17/12/2026; trường 8 có ba mục]
+  replace:
+    REHEARSAL [có migrate. Bộ mặc định trên cây ⟦`e8184e4`:⟧ 1310 thu thập (794 đạt, 516 bỏ]
+    REAL      [có migrate. Bộ mặc định trên cây ⟦`c4b02db`:⟧ 1310 thu thập (794 đạt, 516 bỏ]
+##### line 9: real 1119 chars | rehearsal 1119 chars | same 0.996 | head | Lịch | Lời gọi vẫn trùng khít với bản sao (lần kiểm gần nh
+  replace:
+    REHEARSAL [sao (lần kiểm gần nhất 17/12/2026 lúc ⟦17:34).⟧ Khoảng cách 1755 phút từ lúc lượt]
+    REAL      [sao (lần kiểm gần nhất 17/12/2026 lúc ⟦17:31).⟧ Khoảng cách 1755 phút từ lúc lượt]
+  replace:
+    REHEARSAL [và lượt 123 (lượt 123 mở lúc ⟦17:32,⟧ 126 phút sau khi lượt 122 nhả]
+    REAL      [và lượt 123 (lượt 123 mở lúc ⟦17:31,⟧ 126 phút sau khi lượt 122 nhả]
+  replace:
+    REHEARSAL [lượt 123 (lượt 123 mở lúc 17:31, ⟦127⟧ phút sau khi lượt 122 nhả khóa]
+    REAL      [lượt 123 (lượt 123 mở lúc 17:31, ⟦126⟧ phút sau khi lượt 122 nhả khóa]
+  replace:
+    REHEARSAL [review 8 gần nhất ở đầu lượt ⟦17:35⟧ ngày 17/12/2026 (lần thứ 15), lần thứ]
+    REAL      [review 8 gần nhất ở đầu lượt ⟦17:44⟧ ngày 17/12/2026 (lần thứ 15), lần thứ]
+##### line 14: real 130 chars | rehearsal 130 chars | same 0.985 | head | Lượt có tiến triển từ review 8 gần nhất | 0 | Sau review q
+  replace:
+    REHEARSAL [15; review gần nhất ở đầu lượt ⟦17:35⟧ ngày 17/12/2026 |]
+    REAL      [15; review gần nhất ở đầu lượt ⟦17:44⟧ ngày 17/12/2026 |]
+##### line 16: real 12277 chars | rehearsal 12277 chars | same 0.998 | head **Checkpoint cho lượt kế (ghi lúc 17:44 ngày 17/12/2026).** 
+  replace:
+    REHEARSAL [**Checkpoint cho lượt kế (ghi lúc ⟦17:35⟧ ngày 17/12/2026).** Việc ưu tiên: lượt 124]
+    REAL      [**Checkpoint cho lượt kế (ghi lúc ⟦17:44⟧ ngày 17/12/2026).** Việc ưu tiên: lượt 124]
+  replace:
+    REHEARSAL [ở `c054c7b` và trang phần ba ở ⟦`e8184e4`⟧ từ lượt 17:44 ngày 17/12/2026: «Thanh toán]
+    REAL      [ở `c054c7b` và trang phần ba ở ⟦`c4b02db`⟧ từ lượt 17:44 ngày 17/12/2026: «Thanh toán]
+  replace:
+    REHEARSAL [trang phần ba ở `c4b02db` từ lượt ⟦17:35⟧ ngày 17/12/2026: «Thanh toán giả định», «Hoàn]
+    REAL      [trang phần ba ở `c4b02db` từ lượt ⟦17:44⟧ ngày 17/12/2026: «Thanh toán giả định», «Hoàn]
+  replace:
+    REHEARSAL [trang, và vẽ trang phần ba ở ⟦`e8184e4`⟧ («Thanh toán giả định», «Hoàn tiền», «Nhắc]
+    REAL      [trang, và vẽ trang phần ba ở ⟦`c4b02db`⟧ («Thanh toán giả định», «Hoàn tiền», «Nhắc]
+  replace:
+    REHEARSAL [mã ở `c054c7b`, trang phần ba ở ⟦`e8184e4`:⟧ `app/static/` (trang phần ba), `tests/browser_billing.py`, `tests/test_billing_payments.py`, với]
+    REAL      [mã ở `c054c7b`, trang phần ba ở ⟦`c4b02db`:⟧ `app/static/` (trang phần ba), `tests/browser_billing.py`, `tests/test_billing_payments.py`, với]
+##### line 17: real 3058 chars | rehearsal 3058 chars | same 0.997 | head | AD-59 | 3 · SAA-05, phần ngoài tín hiệu nghiệm thu: nhà cu
+  replace:
+    REHEARSAL [đạt, ruff đạt); trang phần ba ở ⟦`e8184e4`⟧ (lượt 17:44 ngày 17/12/2026: «Thanh toán giả]
+    REAL      [đạt, ruff đạt); trang phần ba ở ⟦`c4b02db`⟧ (lượt 17:44 ngày 17/12/2026: «Thanh toán giả]
+  replace:
+    REHEARSAL [đạt); trang phần ba ở `c4b02db` (lượt ⟦17:35⟧ ngày 17/12/2026: «Thanh toán giả định», «Hoàn]
+    REAL      [đạt); trang phần ba ở `c4b02db` (lượt ⟦17:44⟧ ngày 17/12/2026: «Thanh toán giả định», «Hoàn]
+##### line 18: real 4145 chars | rehearsal 4145 chars | same 0.99 | head | 5. Current baseline commit | `main` tại `33e1031b90f031bd0
+  replace:
+    REHEARSAL [43 subtest). Cập nhật ở lượt 123 ⟦(17:35⟧ ngày 17/12/2026): `main` tại `c4b02db681b6c048ea33ef8e41fcac24c988b148` (commit trang]
+    REAL      [43 subtest). Cập nhật ở lượt 123 ⟦(17:44⟧ ngày 17/12/2026): `main` tại `c4b02db681b6c048ea33ef8e41fcac24c988b148` (commit trang]
+  replace:
+    REHEARSAL [lượt 123 (17:44 ngày 17/12/2026): `main` tại ⟦`e8184e4e2aa4cd9758b7e576bbd69ae17d381458`⟧ (commit trang phần ba; cha là commit]
+    REAL      [lượt 123 (17:44 ngày 17/12/2026): `main` tại ⟦`c4b02db681b6c048ea33ef8e41fcac24c988b148`⟧ (commit trang phần ba; cha là commit]
+  replace:
+    REHEARSAL [ba; cha là commit bổ sung phiếu ⟦`1363eb4`,⟧ ông là `5e78f8f` ghi sổ của lượt]
+    REAL      [ba; cha là commit bổ sung phiếu ⟦`bcc207a`,⟧ ông là `5e78f8f` ghi sổ của lượt]
+  replace:
+    REHEARSAL [mặc định mới nhất đo trên cây ⟦`e8184e4`:⟧ 1310 thu thập (794 đạt, 516 bỏ]
+    REAL      [mặc định mới nhất đo trên cây ⟦`c4b02db`:⟧ 1310 thu thập (794 đạt, 516 bỏ]
+##### line 19: real 5360 chars | rehearsal 5361 chars | same 0.998 | head | 10. Acceptance criteria | Phần một: mỗi kỳ có một hóa đơn 
+  replace:
+    REHEARSAL [của phần ba. Tiến độ lượt 123 ⟦(17:35⟧ ngày 17/12/2026, trang phần ba ở `c4b02db`):]
+    REAL      [của phần ba. Tiến độ lượt 123 ⟦(17:44⟧ ngày 17/12/2026, trang phần ba ở `c4b02db`):]
+  replace:
+    REHEARSAL [(17:44 ngày 17/12/2026, trang phần ba ở ⟦`e8184e4`):⟧ trang thêm ba mục của phần ba]
+    REAL      [(17:44 ngày 17/12/2026, trang phần ba ở ⟦`c4b02db`):⟧ trang thêm ba mục của phần ba]
+  replace:
+    REHEARSAL [tối, bằng bàn phím; bước nhanh nhất ⟦109⟧ ms, chậm nhất 218 ms. Chưa làm:]
+    REAL      [tối, bằng bàn phím; bước nhanh nhất ⟦93⟧ ms, chậm nhất 218 ms. Chưa làm:]
+  replace:
+    REHEARSAL [bước nhanh nhất 93 ms, chậm nhất ⟦203⟧ ms. Chưa làm: đột biến nhánh `except`]
+    REAL      [bước nhanh nhất 93 ms, chậm nhất ⟦218⟧ ms. Chưa làm: đột biến nhánh `except`]
+##### line 20: real 4047 chars | rehearsal 4047 chars | same 0.999 | head | 11. Test requirements | `tests/test_billing_invoicing.py` 
+  replace:
+    REHEARSAL [Lượt 123: 4 hành trình Chromium đạt ⟦(73,90⟧ s), ba bề rộng, sáng và tối,]
+    REAL      [Lượt 123: 4 hành trình Chromium đạt ⟦(68,50⟧ s), ba bề rộng, sáng và tối,]
+##### line 22: real 5118 chars | rehearsal 5118 chars | same 0.998 | head | 15. Stop, rollback, handoff | Dừng khi sắp quá hai giờ giữ
+  replace:
+    REHEARSAL [trang, và vẽ trang phần ba ở ⟦`e8184e4`⟧ (các mục «Thanh toán giả định», «Hoàn]
+    REAL      [trang, và vẽ trang phần ba ở ⟦`c4b02db`⟧ (các mục «Thanh toán giả định», «Hoàn]
+  replace:
+    REHEARSAL [từ lượt 123: trang phần ba ở ⟦`e8184e4`⟧ («Thanh toán giả định», «Hoàn tiền», «Nhắc]
+    REAL      [từ lượt 123: trang phần ba ở ⟦`c4b02db`⟧ («Thanh toán giả định», «Hoàn tiền», «Nhắc]
+##### line 23: real 16413 chars | rehearsal 16413 chars | same 0.999 | head | Kế tiếp | Sau M3, chốt lúc 01:00 ngày 13/12/2026: AD-06 đế
+  replace:
+    REHEARSAL [(794 đạt, 516 bỏ qua); Lượt 123 ⟦(17:35):⟧ review quản trị lần thứ 15 (bộ]
+    REAL      [(794 đạt, 516 bỏ qua); Lượt 123 ⟦(17:44):⟧ review quản trị lần thứ 15 (bộ]
+  replace:
+    REHEARSAL [đặt lại), trang phần ba của AD-59 ⟦(`e8184e4`):⟧ «Thanh toán giả định», «Hoàn tiền», «Nhắc]
+    REAL      [đặt lại), trang phần ba của AD-59 ⟦(`c4b02db`):⟧ «Thanh toán giả định», «Hoàn tiền», «Nhắc]
+  replace:
+    REHEARSAL [tư đạt cùng ba hành trình cũ ⟦(73,90⟧ s), ruff đạt, không fingerprint mới (giữ]
+    REAL      [tư đạt cùng ba hành trình cũ ⟦(68,50⟧ s), ruff đạt, không fingerprint mới (giữ]
+##### line 27: real 310 chars | rehearsal 310 chars | same 0.994 | head **Review quản trị sau tám lượt có tiến triển (lần thứ 15) · 
+  replace:
+    REHEARSAL [triển (lần thứ 15) · viết lúc ⟦17:35⟧ ngày 17/12/2026 ở đầu lượt 123 (lượt]
+    REAL      [triển (lần thứ 15) · viết lúc ⟦17:44⟧ ngày 17/12/2026 ở đầu lượt 123 (lượt]
+##### line 39: real 1716 chars | rehearsal 1664 chars | same 0.961 | head | 2026-12-17, 17:31 đến 17:44 | AD-59 | Review quản trị lần 
+  replace:
+    REHEARSAL [| 2026-12-17, ⟦17:32⟧ đến 17:44 | AD-59 | Review quản]
+    REAL      [| 2026-12-17, ⟦17:31⟧ đến 17:44 | AD-59 | Review quản]
+  replace:
+    REHEARSAL [| 2026-12-17, 17:31 đến ⟦17:35⟧ | AD-59 | Review quản trị lần]
+    REAL      [| 2026-12-17, 17:31 đến ⟦17:44⟧ | AD-59 | Review quản trị lần]
+  replace:
+    REHEARSAL [toán giả định», «Hoàn tiền», «Nhắc nợ»; ⟦`e8184e4`;⟧ phiếu bổ sung trường 8 và trường]
+    REAL      [toán giả định», «Hoàn tiền», «Nhắc nợ»; ⟦`c4b02db`;⟧ phiếu bổ sung trường 8 và trường]
+  replace:
+    REHEARSAL [8 và trường 11 trước trang ở ⟦`1363eb4`):⟧ các mục thanh toán giả định, hoàn]
+    REAL      [8 và trường 11 trước trang ở ⟦`bcc207a`):⟧ các mục thanh toán giả định, hoàn]
+  replace:
+    REHEARSAL [hành trình đạt dưới khóa (4 đạt, ⟦73,90⟧ s); bước nhanh nhất 93 ms, chậm]
+    REAL      [hành trình đạt dưới khóa (4 đạt, ⟦68,50⟧ s); bước nhanh nhất 93 ms, chậm]
+  replace:
+    REHEARSAL [(4 đạt, 68,50 s); bước nhanh nhất ⟦109⟧ ms, chậm nhất 218 ms; 18 lần]
+    REAL      [(4 đạt, 68,50 s); bước nhanh nhất ⟦93⟧ ms, chậm nhất 218 ms; 18 lần]
+  replace:
+    REHEARSAL [bước nhanh nhất 93 ms, chậm nhất ⟦203⟧ ms; 18 lần đọc (payments-due, payments-empty, payments-read);]
+    REAL      [bước nhanh nhất 93 ms, chậm nhất ⟦218⟧ ms; 18 lần đọc (payments-due, payments-empty, payments-read);]
+  replace:
+    REHEARSAL [ảnh của ba mục phần ba ở ⟦`$W/evidence/AD-59/screens-123/`.⟧ Chromium 159.0.8154.6. Ruff đạt; không fingerprint mới]
+    REAL      [ảnh của ba mục phần ba ở ⟦`$W/evidence/AD-59/screens-123/` (tổng 108 ảnh của 4 hành trình ở lần chạy dưới khóa).⟧ Chromium 159.0.8154.6. Ruff đạt; không fingerprint mới]
+  replace:
+    REHEARSAL [migrate. Bộ mặc định trên cây sạch ⟦`e8184e4`:⟧ 1310 thu thập (794 đạt, 516 bỏ]
+    REAL      [migrate. Bộ mặc định trên cây sạch ⟦`c4b02db`:⟧ 1310 thu thập (794 đạt, 516 bỏ]
+  replace:
+    REHEARSAL [dưới nó. Không gọi mô hình. | ⟦`1363eb4`⟧ (bổ sung phiếu trước trang) và `c4b02db`]
+    REAL      [dưới nó. Không gọi mô hình. | ⟦`bcc207a`⟧ (bổ sung phiếu trước trang) và `c4b02db`]
+  replace:
+    REHEARSAL [`bcc207a` (bổ sung phiếu trước trang) và ⟦`e8184e4`⟧ (bốn tệp: ba tệp giao diện tĩnh]
+    REAL      [`bcc207a` (bổ sung phiếu trước trang) và ⟦`c4b02db`⟧ (bốn tệp: ba tệp giao diện tĩnh]
+##### line 40: real 723 chars | rehearsal 723 chars | same 0.997 | head | 2026-12-17, 17:44 (dòng đính chính ghi kèm sổ của lượt 123
+  replace:
+    REHEARSAL [| 2026-12-17, ⟦17:35⟧ (dòng đính chính ghi kèm sổ của]
+    REAL      [| 2026-12-17, ⟦17:44⟧ (dòng đính chính ghi kèm sổ của]
+##### line 41: real 448 chars | rehearsal 417 chars | same 0.934 | head | Hành trình Chromium của trang phần ba (`tests/browser_bill
+  replace:
+    REHEARSAL [(`tests/browser_billing.py`, 4 hành trình; mã trang ở ⟦`e8184e4`,⟧ đỏ lúc còn trên trang cũ) |]
+    REAL      [(`tests/browser_billing.py`, 4 hành trình; mã trang ở ⟦`c4b02db`,⟧ đỏ lúc còn trên trang cũ) |]
+  replace:
+    REHEARSAL [s); 4 hành trình đạt dưới khóa ⟦(73,90⟧ s); bước nhanh nhất 93 ms, chậm]
+    REAL      [s); 4 hành trình đạt dưới khóa ⟦(68,50⟧ s); bước nhanh nhất 93 ms, chậm]
+  replace:
+    REHEARSAL [dưới khóa (68,50 s); bước nhanh nhất ⟦109⟧ ms, chậm nhất 218 ms; 18 lần]
+    REAL      [dưới khóa (68,50 s); bước nhanh nhất ⟦93⟧ ms, chậm nhất 218 ms; 18 lần]
+  replace:
+    REHEARSAL [bước nhanh nhất 93 ms, chậm nhất ⟦203⟧ ms; 18 lần đọc (payments-due, payments-empty, payments-read)]
+    REAL      [bước nhanh nhất 93 ms, chậm nhất ⟦218⟧ ms; 18 lần đọc (payments-due, payments-empty, payments-read)]
+  delete:
+    REHEARSAL [của ba mục phần ba ở `$W/evidence/AD-59/screens-123/` ⟦⟧|]
+    REAL      [của ba mục phần ba ở `$W/evidence/AD-59/screens-123/` ⟦(tổng 108 ảnh của 4 hành trình) ⟧|]
+##### line 42: real 343 chars | rehearsal 343 chars | same 0.962 | head | Bộ mặc định trên SQLite, cây sạch `c4b02db` (commit của bố
+  replace:
+    REHEARSAL [Bộ mặc định trên SQLite, cây sạch ⟦`e8184e4`⟧ (commit của bốn tệp hạng mục), xong]
+    REAL      [Bộ mặc định trên SQLite, cây sạch ⟦`c4b02db`⟧ (commit của bốn tệp hạng mục), xong]
+  replace:
+    REHEARSAL [của bốn tệp hạng mục), xong lúc ⟦17:35⟧ ngày 17/12/2026 | 1310 phép thử thu]
+    REAL      [của bốn tệp hạng mục), xong lúc ⟦17:44⟧ ngày 17/12/2026 | 1310 phép thử thu]
+  replace:
+    REHEARSAL [0 lỗi, 0 xfail, 43 subtest đạt ⟦(700,00⟧ s); sàn không đổi số (trang và]
+    REAL      [0 lỗi, 0 xfail, 43 subtest đạt ⟦(618,41⟧ s); sàn không đổi số (trang và]
+##### line 43: real 1182 chars | rehearsal 1182 chars | same 0.998 | head | Cửa sổ tám lượt của review quản trị lần thứ 15 (lượt 115 đ
+  replace:
+    REHEARSAL [sổ tại hai commit (`$W/tmp/r123_review_facts.py`); ghi lúc ⟦17:35⟧ ngày 17/12/2026 | tám lượt giữ khóa]
+    REAL      [sổ tại hai commit (`$W/tmp/r123_review_facts.py`); ghi lúc ⟦17:44⟧ ngày 17/12/2026 | tám lượt giữ khóa]
+changed lines 19

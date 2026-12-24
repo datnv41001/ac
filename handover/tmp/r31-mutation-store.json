@@ -1,0 +1,6 @@
+{
+  "file": "app/knowledge_store.py",
+  "after": "    def query(self, table):",
+  "old": "        stmt = select(table).filter_by(**self.scope)",
+  "new": "        stmt = select(table)  # mutation: identifiers in the body are resolved without the tenant, client and brand scope"
+}

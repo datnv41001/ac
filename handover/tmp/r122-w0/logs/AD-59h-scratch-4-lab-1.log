@@ -1,0 +1,4 @@
+tree 52416d8+item uncommitted=12 | AD-59 part three, the moved rules on the SCRATCH copy (env sourced, AMC_TEST_PG=1), started 14:03:00 on 2026-12-17
+.                                                                        [100%]
+1 passed in 2.52s
+pytest exit=0

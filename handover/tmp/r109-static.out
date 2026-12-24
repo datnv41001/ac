@@ -1,0 +1,34 @@
+app/static/app.js: withdraw=0 outcomes=0 reconcile=0 bytes=32412
+app/static/billing-desk.js: withdraw=0 outcomes=0 reconcile=0 bytes=10353
+app/static/campaign-engine.js: withdraw=0 outcomes=0 reconcile=0 bytes=37561
+app/static/campaign-lab.js: withdraw=0 outcomes=0 reconcile=0 bytes=4863
+app/static/campaign-operations.js: withdraw=0 outcomes=0 reconcile=0 bytes=4839
+app/static/campaign-role-desk.js: withdraw=1 outcomes=0 reconcile=0 bytes=10516
+app/static/catalog.js: withdraw=6 outcomes=0 reconcile=0 bytes=28652
+app/static/claim-desk.js: withdraw=5 outcomes=0 reconcile=0 bytes=24834
+app/static/command-center.js: withdraw=0 outcomes=0 reconcile=0 bytes=20133
+app/static/commercial-desk.js: withdraw=0 outcomes=0 reconcile=0 bytes=9150
+app/static/contract-desk.js: withdraw=4 outcomes=0 reconcile=0 bytes=18391
+app/static/index.html: withdraw=0 outcomes=0 reconcile=0 bytes=31625
+app/static/influence-desk.js: withdraw=1 outcomes=4 reconcile=10 bytes=48409
+app/static/knowledge.js: withdraw=1 outcomes=0 reconcile=0 bytes=30189
+app/static/marketing-brief.js: withdraw=0 outcomes=0 reconcile=0 bytes=26032
+app/static/marketing-studio.js: withdraw=0 outcomes=0 reconcile=0 bytes=16820
+app/static/product-guide.js: withdraw=0 outcomes=0 reconcile=0 bytes=12424
+app/static/production-studios.js: withdraw=0 outcomes=0 reconcile=0 bytes=10291
+app/static/quote-desk.js: withdraw=3 outcomes=0 reconcile=0 bytes=21615
+app/static/recipients.js: withdraw=0 outcomes=0 reconcile=0 bytes=8958
+app/static/reviews.js: withdraw=0 outcomes=0 reconcile=0 bytes=23307
+app/static/screens.js: withdraw=0 outcomes=0 reconcile=0 bytes=8452
+app/static/storyboard-editor.js: withdraw=0 outcomes=0 reconcile=0 bytes=8124
+app/static/strategy-handoff.js: withdraw=1 outcomes=0 reconcile=0 bytes=22895
+app/static/support-desk.js: withdraw=0 outcomes=0 reconcile=0 bytes=7728
+app/static/support-ops.js: withdraw=0 outcomes=0 reconcile=0 bytes=22476
+app/static/theme.js: withdraw=0 outcomes=0 reconcile=0 bytes=3795
+app/static/webhook-desk.js: withdraw=0 outcomes=0 reconcile=0 bytes=10303
+app/static/workforce.js: withdraw=0 outcomes=0 reconcile=0 bytes=26111
+app/static/workspace-status.js: withdraw=0 outcomes=0 reconcile=0 bytes=2082
+index.html script tags: /static/theme.js | /static/claim-desk.js | /static/screens.js | /static/workspace-status.js | /static/command-center.js | /static/campaign-lab.js | /static/campaign-operations.js | /static/campaign-engine.js | /static/campaign-role-desk.js | /static/support-desk.js | /static/support-ops.js | /static/commercial-desk.js | /static/quote-desk.js | /static/contract-desk.js | /static/billing-desk.js | /static/influence-desk.js | /static/webhook-desk.js | /static/catalog.js | /static/marketing-brief.js | /static/knowledge.js | /static/production-studios.js | /static/product-guide.js | /static/strategy-handoff.js | /static/marketing-studio.js | /static/storyboard-editor.js | /static/workforce.js | /static/recipients.js | /static/reviews.js | /static/app.js
+IMPLEMENTATION_STATUS.md:9 len=2322 withdraw=0 :: **Brief truyền thông và quyền duyệt (MKT-14) · sandbox, vòng tự động nội bộ ngày 13/12/2026; mục `AD-09` đóng ở mức L3 trong lab.** Một brief truyền thông (PR, 
+IMPLEMENTATION_STATUS.md:100 len=316 withdraw=0 :: | MKT-14 | Đặc tả; phần trong sandbox ở mức L3 trong lab | Chưa có run đủ điều kiện cho PR/Influencer/Events; mới có phần trong sandbox (brief truyền thông với 
+PR9-TRACEABILITY.md:59 len=1060 withdraw=0 :: | MKT-14 | PR & Influence | in_progress | [API](../app/influence.py) · [phép thử API](../tests/test_influence.py) · [hành trình Chromium](../tests/browser_influ

@@ -1,0 +1,6 @@
+1 'run 52 (`0b6dd1f` tests, `082a221` records):'
+1 'run 50 (`bef2fe5` records only, no new test, no default-suit'
+1 'NEXT: run 53 (lock item `AD-05`) starts directly with AD-05,'
+0 'no model calls unless a budget is written first)'
+1 'budget is written first'
+'is heavy (state bullet about 37k chars, per-run bullets since run 34): compact it when a run has spare minutes, never during a closing; no model calls unless a budget is written first; lab state: `amc-auto-pg` running wi'

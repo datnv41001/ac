@@ -1,0 +1,6 @@
+before: 769 listed | changed: [] | absent: [] | verify file already listed: True
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r109_hash_flow.py", line 37, in <module>
+    assert names and len(set(names)) == len(names) and all(" " not in n and "\r" not in n for n in names), names[:5]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: []

@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r113.py", line 410, in <module>
+    assert c.rows[c._line(R3)].count(THREE) == 1, c.rows[c._line(R3)][-420:]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: stgreSQL đầy đủ không thể xanh; phép thử chuyển tiếp không còn kiểm được gì | Vòng tự động (AD-44) | Mở. Vẫn đỏ ở lần chạy gần nhất, lượt 14:29 ngày 13/12/2026 khi kết thúc giai đoạn bốn module (3 phép thử), và ở lần trước, lượt 01:08 ngày 13/12/2026 (3 phép thử, đo ở AD-55). Lượt 15:53 thử nới cổng lược đồ trong bản sao giải nén: hết lỗi khởi động, nhưng ba phép thử vẫn lỗi vì hai khác biệt chưa giải thích (AD-44) |
+exit 1

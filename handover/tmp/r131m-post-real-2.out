@@ -1,0 +1,19 @@
+seeds read from r131_spotcheck.py: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+token scan already done this run (its file on disk): files scanned 718523 | files holding the token 1 ['logs/AD-61b-run-begin.out'] || SCAN clean
+spot check exit 0 | RESULT: spot check 66 ok, 0 red
+
+seeds bound to one shape: {5: 'HI', 6: 'HI', 7: 'HI', 9: 'not HI', 12: 'HI'} | the real run has an item commit: True
+seed 1: exit 0 | RED seed 1: 2 of 66 checks went red
+seed 2: exit 0 | RED seed 2: 1 of 47 checks went red
+seed 3: exit 0 | RED seed 3: 1 of 66 checks went red
+seed 4: exit 0 | RED seed 4: 1 of 66 checks went red
+seed 5: exit 0 | RED seed 5: 1 of 66 checks went red
+seed 6: exit 0 | RED seed 6: 1 of 47 checks went red
+seed 7: exit 0 | RED seed 7: 1 of 66 checks went red
+seed 8: exit 0 | RED seed 8: 1 of 66 checks went red
+seed 9: exit 1 | AssertionError: the seed-9 fault is not plantable on this ledger
+seed 10: exit 0 | RED seed 10: 1 of 66 checks went red
+seed 11: exit 0 | RED seed 11: 1 of 66 checks went red
+seed 12: exit 0 | RED seed 12: 1 of 66 checks went red
+evidence exit 0 | evidence of run 131: 35 files incl. summary-lines-131.txt and labels-131.txt; tools hashed: 88; evidence files hashed: 69; dry logs: 1; secret scan of this tool: 3158 files read, 0 hits in files of this run, 15 old finding(s) listed for the owner || skipped: []
+post-release steps done

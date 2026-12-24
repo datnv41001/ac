@@ -1,0 +1,87 @@
+red: [('4', None, '4', None, '9.89')]
+red head: tree 9695402 uncommitted=3 | red run: new tests of part four on the code of part three (SQLite), AMC_TEST_PG unset, started 16:29:34
+sqlite-6: [(None, '21', '22', None, '48.84')]
+lab-2: [(None, '42', None, None, '151.97')]
+lab logs: [(1, [('4', '38', None, None, '149.31')]), (2, [(None, '42', None, None, '151.97')])]
+sqlite logs: [(1, [('3', '18', '22', None, '61.63')]), (2, [('1', '20', '22', None, '50.84')]), (3, [('1', '20', '22', None, '58.14')]), (4, [('1', '20', '22', None, '54.17')]), (5, [(None, '21', '22', None, '51.74')]), (6, [(None, '21', '22', None, '48.84')])]
+code counts: {'tables': 1, 'policies': 3, 'functions': 5, 'triggers': 4, 'guards': 9, 'routes': 5, 'excepts': 3, 'test_funcs': 18}
+guards list: ['influence_event_task_first', 'influence_event_task_fixed', 'influence_event_task_changed', 'influence_event_task_version', 'influence_event_task_open', 'influence_event_task_assignee', 'influence_event_task_done', 'influence_event_task_done_together', 'influence_event_task_kept']
+keys: 212 tail ['549535bc7415', '84cea00c2f91', '7a8addd19178', '5d17b08a3020']
+widths ok lines: 10 | BAD in text: True
+11|330|24|## 11. Rủi ro và blocker
+11|331|0|
+11|332|77|Rủi ro: điều chưa xảy ra nhưng có thể làm hỏng kết quả hoặc làm chậm tiến độ.
+11|333|0|
+11|334|52|| Rủi ro | Ảnh hưởng | Chủ quyết định | Trạng thái |
+11|335|17||---|---|---|---|
+11|336|294|| Model trình diễn Qwen2.5-0.5B cho đầu ra chưa đủ chất lượng nghề nghiệp | Người nhận không dùng được tài liệu do WF-03 tạo; năng lực AI không thể nâ
+11|337|766|| Quan sát ở AD-01: `test_hypothesis` của Strategy lặp nguyên văn mục tiêu của kế hoạch, `research_question` lặp nguyên văn `primary_assignment` của D
+11|338|588|| Quan sát ở AD-02 (12:19): lần chạy thứ ba của model trình diễn để lại một lỗi chất lượng, `measurement.test_hypothesis` lặp nguyên văn `strategy.pos
+11|339|726|| Trang nhận của khách không có mục tiêu và thời hạn của kế hoạch đã duyệt (đo 12:44: chỉ có tên, phiên bản, hạn duyệt và nội dung bản cho khách) | Ti
+11|340|283|| Người nhận thử nghiệm mặc định không được bình luận và không được duyệt dù bản ghi là «Chờ khách duyệt» | Khách không duyệt được bản bàn giao nếu ad
+11|341|1056|| Chính sách chèn `review_plan_context` của PostgreSQL mới có đường dương được kiểm: lần chia sẻ 13:44 đi qua chính sách. Lúc phát hiện chưa có phép t
+11|342|1231|| Từ lược đồ 27, cổng khởi động và công cụ migration chỉ nhận đúng lược đồ 27. Bộ test đầy đủ trên PostgreSQL (khoảng 51 phút theo đồng hồ) đã chạy lạ
+11|343|365|| Bản cho khách của hành trình là đề xuất tất định của Studio, vẫn mang văn phong nội bộ («Lựa chọn chiến lược», «Quyết định tiếp theo», «Kế hoạch đo 
+11|344|211|| Run giữ trạng thái `awaiting_qa` sau khi tài liệu của nó được duyệt và chia sẻ (đo lúc 14:12 trên lần chạy 13:44) | Người lần chuỗi qua trạng thái r
+11|345|283|| Theo mã, khối `provenance` của màn bàn giao nội bộ (`GET …/content-handoff`) không có kế hoạch đã duyệt, biên nhận xếp việc và bản người nhận; revie
+11|346|404|| Người nhận bản chia sẻ chỉ thấy sáu trường công khai của kế hoạch, không mở được nội dung kế hoạch. Kết luận từ đọc mã (`app/knowledge_store.py` chỉ
+11|347|456|| Bộ mặc định chỉ thu thập tệp theo mẫu `test_*.py`. 22 tệp phép thử khác (29 hàm test, gồm phép thử của AD-01) chỉ chạy khi gọi đích danh; `browser_s
+11|348|645|| Hồi quy chia sẻ trên PostgreSQL tồn tại trên `main` từ commit `5956cab4` (14:04) tới commit `00813faf` (15:47): mọi lần chia sẻ tài liệu không có kh
+11|349|661|| Ba phép thử chạy mã của revision lịch sử không khởi động được trên lược đồ 27 (tiến trình của mã cũ báo `Apply the PostgreSQL schema migrations befo
+11|350|400|| Đóng M1 dễ bị đọc thành «AMC đã làm được việc marketing bằng AI»: M1 chứng minh chuỗi truy nguồn và bàn giao của một tài liệu, còn bản giao cho khác
+11|351|375|| Lược đồ 27 cần dừng bản cũ trước khi migrate: mã hiện tại chỉ nhận đúng 27, mã trước đó nhận tới 26. Thời lược đồ 26, mã khi đó nhận cả 25 lẫn 26 nê
+11|352|823|| Cùng một nội dung brief cho hai đầu vào mô hình: dữ kiện trong snapshot được sắp theo mã hiệu revision (`sorted(claims)` ở `app/business_knowledge.p
+11|353|843|| Mô hình ghim không tất định: cùng một đầu vào cho hai đầu ra khác nhau ở 8 cặp vai × brief trên 6/8 brief (đo ở AD-35); vai director không đổi | Số 
+11|354|494|| Thứ tự thuộc tính trong schema của yêu cầu đổi đầu ra của mô hình; ứng dụng nhận thứ tự đó từ cách PostgreSQL sắp khóa (`jsonb`), digest chuẩn của b
+11|355|378|| 10/25 brief WF-03 của bộ holdout không vào được quy trình vì đơn giá dùng đơn vị bán «service»; benchmark chỉ có số của 8/10 brief chọn, thiếu hai n
+11|356|553|| `auto_lab.py run-status` sập (mã thoát 1) dưới chế độ UTF-8 của Python khi một tiến trình Python được liệt kê có ký tự không phải ASCII trên dòng lệ
+11|357|309|| Chưa có lượt định kỳ nào làm việc tới nơi; ứng dụng có thể hỏi cấp quyền cho lệnh của lịch | Lượt đứng chờ, không ai duyệt; toàn bộ kế hoạch chỉ nằm
+11|358|252|| Lịch đã bật lại nhưng chưa có lượt định kỳ nào làm việc tới nơi | Lịch chạy mà không ra việc thật | Vòng tự động điền, chủ dự án đối chiếu 12 điểm ở
+11|359|240|| Bản ghi lượt của ứng dụng không phản ánh kết quả làm việc: lượt 09:33 là BUSY nhưng ghi `running`; hai lượt 09:48 và 10:03 bị dừng nhưng ghi `succee
+11|360|173|| Máy chỉ có một ổ đĩa, còn 16,6 GB trống (11/12/2026); tải trọng số hoặc image mới có thể vượt sàn 10 GB | Không đủ chỗ cho model mạnh hơn | Chủ dự á
+11|361|186|| `main` cục bộ chưa trên GitHub; bundle sao lưu nằm cùng một ổ đĩa | Mất công việc nếu hỏng máy hay hỏng ổ; người khác clone chưa có thay đổi | Chủ d
+11|362|112|| Fixture hiện có thiên về một ngành (gỗ, Mộc) | Hệ thống bị tối ưu riêng cho một ngành | Vòng tự động | AD-31 |
+11|363|86|| Lịch 15 phút tiêu hao hạn mức gói | Hết hạn giữa chừng | Chủ dự án (tạm dừng) | Mở |
+11|364|124|| Tài liệu dự án dẫn tới hai tệp nghiên cứu không có trong checkout | Reviewer không tra được nguồn | Vòng tự động | AD-29 |
+11|365|403|| Bộ test đầy đủ trên PostgreSQL mất khoảng 51 phút theo đồng hồ (3042 s ở lần gần nhất), chỉ chạy lúc kết thúc giai đoạn | Lỗi chỉ hiện trên PostgreS
+11|366|222|| Nhiều văn bản điều hành (lời gọi, sổ, Master Instructions) có thể lệch nhau khi sửa một nơi | Lượt chạy theo quy tắc cũ | Vòng tự động | Bản lời gọi
+11|367|703|| SAA-09 ở sandbox (AD-06): mức SLA là giả định kỹ thuật; người liên hệ của khách không gọi được brand khi báo sự cố vì chính sách đọc của bảng `brand
+11|368|588|| `auto_lab.py migrate` của lab chỉ phát hành được registry khi fingerprint của cây đã ghi vào `migrations/registry-runtime.lock.json`; làm ngược thứ 
+11|369|777|| AGY-03 ở sandbox (AD-07, lượt 09:19): chữ ký là một bản ghi trong sandbox (người liên hệ của khách nêu số bản và digest), không phải chữ ký có giá t
+11|370|750|| SAA-05 ở sandbox (AD-08, lượt 10:32): cổng cấp việc là một đơn vị của module, chưa nối vào đường điều phối thật; đổi gói chỉ có hiệu lực từ kỳ kế ti
+11|371|1244|| MKT-14 ở sandbox (AD-09, lượt 12:04): «bàn giao» của brief chỉ là một lượt chuyển trạng thái của module, chưa nối vào đường bàn giao bản giao hay đư
+11|372|718|| Quy tắc hai giờ của khóa (ghi ở lượt 13:13 ngày 13/12/2026): một kích hoạt định kỳ tới trong lúc lượt đang chạy có thể làm lượt đứng nhiều phút, mà 
+11|373|0|
+11|374|35|Blocker: việc đang không tiến được.
+11|375|0|
+11|376|72|| Hạng mục | Blocker | Quyết định cần có | Ai quyết | Điều kiện mở lại |
+11|377|21||---|---|---|---|---|
+11|378|27|| — | Chưa có | — | — | — |
+11|379|2907|| Hai dòng của ma trận còn phần chưa có phép thử, đóng bằng lý do khi đóng AD-05 (lượt 01:00 ngày 13/12/2026; `docs/AMC-SECURITY-NEGATIVE-TEST-MATRIX.
+11|380|461|| Server thật của lab đóng một số kết nối thay vì trả 500 khi một yêu cầu có thân gặp lỗi bất ngờ (6 trên 24 lần gửi, Windows) | Người dùng có thể thấ
+11|381|485|| Văn bản exception khi lỗi cơ sở dữ liệu mang tham số của câu lệnh, vì trước lượt 01:43 engine chưa đặt `hide_parameters` (`app/database.py`), và ser
+11|382|359|| Trên máy có đồng hồ thô (15,6 ms một bước) hai sự kiện duyệt liên tiếp có thể cùng thời điểm, và lịch sử duyệt sắp phần còn lại theo `id` ngẫu nhiên
+11|383|709|| T-01 · Lớp cơ sở dữ liệu của module hỗ trợ không bắt người phụ trách là nhân viên: chính sách `incident_report` nhận một dòng có `owner_id` do người
+11|384|412|| T-07 · Thao tác của người liên hệ của khách (báo sự cố, xác nhận điều kiện, ký, duyệt) không ghi sự kiện audit; vết của họ nằm ở bảng lịch sử của mo
+11|385|438|| T-09 · Trên lab, đột biến bỏ bộ lọc theo khách của ứng dụng ở module PR & Influence không làm phép thử đỏ vì chính sách dòng giữ (ghi trong `docs/AM
+11|386|477|| T-03 · Chưa có phép thử SQL thô cho con trỏ bản, cho giờ do cơ sở dữ liệu đặt, và chưa có phép quét dòng 3 cho mọi route của bốn module (ghi trong `
+11|387|464|| T-06 · Trong bốn module chưa có phép thử cho thân phản hồi lỗi, cho văn bản mang lệnh hoặc thẻ HTML, và chưa có phép thử khẳng định sự kiện audit củ
+11|388|865|| Bộ nhận webhook ở sandbox (AD-56, mở ở lượt 22:33 ngày 13/12/2026): bí mật ký của điểm nhận lưu trong bảng của module ở lab; điều lệ (`docs/PRODUCT_
+11|389|0|
+san head: ('16:14', '14/12/2026', '2d4fb97')
+old floor: ['1216', '750', '466', '43']
+lab row has 'Đo ở lượt 15:16 ngày 14/12/2026:': 0
+lab row has 'dòng PR & Influence ở mức 4,': 1
+lab row has '`$W/logs/AD-60d-lab-versions.log`)': 1
+lab row has 'Lượt 95 (AD-60): `auto_lab.py migrate` đạt ở lần đ': 1
+lab row around Lượt 95: Lượt 95 (AD-60): `auto_lab.py migrate` đạt ở lần đầu (`$W/logs/AD-60d-lab-migrate.log`, `amc_acl.influence_versions=[1, 2, 3, 4]`); fingerprint được ghi trước migrate. Về lượt 94 (AD-60): `auto_lab.py migrate` đạt ở lần đầu (`$W/logs/AD-60c-lab-migrate.log`, `amc_acl.influence_versions=[1, 2, 3]`); fingerprint được ghi trước migrate. Về lượt 93 (AD-60): `auto_lab.py migrate` đạt ở cả hai lần; lần đầu cài bản nháp với
+knext tail: Lượt 94 (15:16): mã phần hai của AD-60 (bản thảo có bản đánh số, kiểm «giữ đúng phạm vi» bằng quy tắc, dấu «đã kiểm», migration v3, 4 hàm phép thử, 4/6 đột biến, `08940d2`); Lượt 95 (16:14): mã phần ba của AD-60 (hồ sơ thỏa thuận, lần duyệt của khách theo số bản và digest, hợp đồng đến `signed`, migration v4, 4 hàm phép thử, 6/6
+knext ends with: ột biến, `08940d2`); Lượt 95 (16:14): mã phần ba của AD-60 (hồ sơ thỏa thuận, lần duyệt của khách theo số bản và digest, hợp đồng đến `signed`, migration v4, 4 hàm phép thử, 6/6 đột biến, `2d4fb97`) |
+wrap lines 484 nonempty 407
+checkpoint 'Lịch: ứng dụng báo `enabled` \\d, `\\w+` ở': ('94', '95', '96') count 1
+checkpoint 'của PR & Influence ở mức (\\d),': ('4',) count 1
+checkpoint 'Việc ưu tiên:': () count 1
+checkpoint 'Khâu chốt: tệp của hạng mục': () count 1
+vk tail: None
+vk wait list count: 1
+milestone anchor count: 1

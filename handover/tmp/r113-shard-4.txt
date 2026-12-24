@@ -1,0 +1,9 @@
+tests/browser_channel_edition.py
+tests/browser_commercial.py
+tests/browser_contracts.py
+tests/browser_moc_rfq_to_sales.py
+tests/browser_rfq_card.py
+tests/browser_role_desk.py
+tests/browser_strategy_handoff.py
+tests/browser_support_desk.py
+tests/browser_workspace_focus.py

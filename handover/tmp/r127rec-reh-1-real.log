@@ -1,0 +1,64 @@
+=== setup (attempt 1, clone /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r127-records-clone) ===
+input copy r127-item-files.txt: sha256[:16] 935f47a95ae6e522
+input copy r127-journey-red.log: sha256[:16] 06cd5d0d27143d4f
+input copy agent-127-read.txt: sha256[:16] 182b0f267640e9d6
+input copy r127m-usage-agents.json: sha256[:16] 2224409cf40c7068
+input copy r127-page/texts.json: sha256[:16] e6ecf8da76a7a1de
+automation log: COPIED from the REAL logs/AD-59l-automation.log of run 126
+runtime check placeholders copied from run 126 (same fingerprint; part A and the item-commit step overwrite them with the REAL checks of the clone)
+fictitious run-begin token (32 hex, not a token of any run) 68c86195296d7001da007a76d2564546
+lock of this run: item=AD-59 started 2026-12-18T02:15:57 (release of run 126 at 01:04:49: gap 71 minutes)
+model logs: placeholders `before: 0` / `after: 0`; no lab/sqlite/migrate placeholder: this run runs no lab suite and no migrate
+journey-1 placeholder log written (REHEARSAL, «5 passed in 0.01s»); r127rec_rehrun.sh re-stamps its tree line after the item commit
+screens-127 placeholders: 12 note-*.png (empty) + browser-observations-refund-note.json (placeholder)
+default-suite log: COPIED from the main session's rehearsal log tmp/r127m-w0/logs/AD-59m-reh-default-1.log (finished; .done written)
+r127-agent-w ready under C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r127-agent-w (item files: CURRENT from tmp/r127-clone via the main session's r127_copy.sh)
+item files taken from: /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r127-clone (CURRENT, commit 38ab5ce)
+=== part A (rehearsal: the REAL fingerprint check at the head of the clone, the red log copied byte for byte) ===
+A start 02:25:58
+REHEARSAL: no lock taken (run-begin is the main session's step), no model measure, no automation check
+RESULT: APPROVED
+red journey log copied byte for byte (2309 bytes)
+A end 02:26:02
+=== SHEET (fields 8 and 11 before the page) ===
+sheet growth in whole-run characters: field 8 +1283, field 11 +271 (cap 500, note budget left 229); fields 10 and the rest stand at 0
+r127s: ledger lines 2, archive lines 0, lesson lines 0, problems 0
+written
+sheet commit cb44812 (2026-12-18 02:26:03 +0700) written to r127-sheet-commit.txt
+cb44812 AD-59 run 127 sheet: the note of a refund decision on the page written into fields 8 and 11 before the page (the fifth journey red on the old page first)
+SHEET end 02:26:03
+=== DOC (the main session's item-commit tool in REHEARSAL mode: five files, two document checks, two runtime checks, ruff, item commit) ===
+ docs/IMPLEMENTATION_STATUS.md |   2 +-
+ docs/PR9-TRACEABILITY.md      |   2 +-
+ tests/browser_billing.py      | 236 ++++++++++++++++++++++++++++++++++++++++++
+ 5 files changed, 251 insertions(+), 10 deletions(-)
+8235506 2026-12-18 02:26:12 +0700 AD-59 page of the decision note: the refund lists of #/billing carry the note of a decision — the fifth journey re
+cb44812 2026-12-18 02:26:03 +0700 AD-59 run 127 sheet: the note of a refund decision on the page written into fields 8 and 11 before the page (the fif
+38ab5ce 2026-12-18 01:04:41 +0700 AD-59 run 126 records: the operations handbook docs/BILLING-OPERATIONS.md and the SAA-05 lines of the two status doc
+document check (committed tree) exit 0
+the two document checks are identical from line 2 on
+RESULT: APPROVED
+item commit 8235506 recorded in /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r127-agent-w/tmp/r127-item-commit.txt
+DOC end 02:26:16
+item commit 8235506
+=== re-stamp the placeholder journey and default logs with the rehearsal item commit (marked REHEARSAL) ===
+re-stamped: journey-1 and default-1 first lines now carry tree 8235506
+tool in workspace identical: run_close.py
+tool in workspace identical: run_docs_lib.py
+tool in workspace identical: r127.py
+tool in workspace identical: r127_messages.py
+tool in workspace identical: r127_spotcheck.py
+tool in workspace identical: r127_evidence.py
+tool in workspace identical: r127_title.py
+tool in workspace identical: r127_previewdiff.py
+tool in workspace identical: r127_sheet.py
+=== dry run of r127.py — part C without WRITE=1 stops here for the preview reading ===
+C start 02:26:17 | lock started 2026-12-18T02:15:57
+REHEARSAL: the model after-measure is NOT taken (its tool lists Docker containers; off limits in the records rehearsal); the placeholder of the setup stands
+dry run exit 1 (log /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r127-agent-w/logs/AD-59m-dry-1.out)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r127-agent-w\tmp\r127.py", line 135, in <module>
+    assert NEW_J[:len(OLD_J)] == OLD_J, "the four older journeys stay byte for byte (the fifth journey is appended)"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: the four older journeys stay byte for byte (the fifth journey is appended)
+DRY RUN FAILED (1)
+PART C (DRY) FAILED

@@ -1,0 +1,18 @@
+  30: const deciders = ['admin','owner'], granters = ['editor','admin','owner'], readers = ['viewer','admin','owner'];
+  45: const decides=()=>deciders.includes(role);
+  46: const reads=()=>readers.includes(role);
+ 281: if(!reads()){block.hidden=true;return;}
+ 282: block.hidden=false;
+ 394: if(!decides() || !row || x.status!=='active'){previewBox.hidden=true;return;}
+ 395: previewBox.hidden=false;
+ 443: if(!reads() || !row){creditBox.hidden=true;return;}
+ 444: creditBox.hidden=false;
+ 496: el.closest('label').hidden=!mine;
+ 529: if(!reads() || !row){payBox.hidden=true;return;}
+ 530: payBox.hidden=false;
+ 596: if(!reads() || !row){refundBox.hidden=true;return;}
+ 597: refundBox.hidden=false;
+ 689: if(!reads() || !row){dunBox.hidden=true;return;}
+ 690: dunBox.hidden=false;
+ 735: if(t!==tenant || r!==role || u!==user){epoch++;row=null;focus=null;draft=null;rateDraft=null;creditDraft=null;payDraft=null;refundDraft=null;plans=[];papers=null;ledger=n
+ 738: section.hidden=!t || r==='client_viewer';

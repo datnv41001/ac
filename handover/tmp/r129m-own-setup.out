@@ -1,0 +1,65 @@
+tool copy run_close.py: sha256[:16] f2695c47b0c787ce
+tool copy run_docs_lib.py: sha256[:16] 2ac6b65291a47179
+tool copy r129.py: sha256[:16] c2c071fdafec68d8
+tool copy r129_field10.py: sha256[:16] e06283e934033c63
+tool copy r129_messages.py: sha256[:16] 464f65efe422b833
+tool copy r129_title.py: sha256[:16] dfdc4215b301ffa9
+tool copy r129_previewdiff.py: sha256[:16] 877efc534310a17b
+tool copy r129_item_message.py: sha256[:16] ac06915cd66c4ffe
+tool copy r129_spotcheck.py: sha256[:16] 396784a9394f09eb
+tool copy r129_evidence.py: sha256[:16] c7943c53b7d85970
+tool copy r129_a.sh: sha256[:16] 25c660e9c37aab75
+tool copy r129_doc.sh: sha256[:16] cfd765b7d3613388
+tool copy r129_c.sh: sha256[:16] c20fbfec30233d93
+tool copy r129-texts.json: sha256[:16] b03dae9efc509994
+tool copy r76.py: sha256[:16] ef1223eb6398ae90
+tool copy r114.py: sha256[:16] 910abacf1d7beae2
+tool copy r126.py: sha256[:16] e6796857f983099b
+tool copy r128.py: sha256[:16] 0eed529dadf51a1f
+tool copy r72_guard.py: sha256[:16] 22e8bd93a880558f
+tool copy r117_dupecheck.py: sha256[:16] 1fe8b755066611b3
+tool copy doc_shape_check.py: sha256[:16] 49331ac77b84c903
+input copy r128-full-collected.txt: sha256[:16] 8c84dcc2497480ed
+input copy r128-journey-collected.txt: sha256[:16] 8c68e613eb7be395
+input copy r129m-usage-agents.json: sha256[:16] 56cec594e4c20766
+input copy r129-ledger-wrapped.txt: sha256[:16] 0fe73584509bd411
+input copy agent-129-read.txt: sha256[:16] 80aa77f628221211
+input copy agent-129-facts.txt: sha256[:16] 87d2c87035f4ff79
+input copy r129m-probe-seq-1.json: sha256[:16] b92c1cf3d8eed26c
+input copy r129m-probe-seq-2.json: sha256[:16] 9089a25f277a232b
+input copy r129m-probe-seq-3.json: sha256[:16] d77ca76ba12e9949
+input copy r129m-probe-summary.txt: sha256[:16] 1d6b75b5d905c3d7
+evidence copy closing-facts-116.json
+evidence copy closing-facts-117.json
+evidence copy closing-facts-118.json
+evidence copy closing-facts-119.json
+evidence copy closing-facts-120.json
+evidence copy closing-facts-121.json
+evidence copy closing-facts-122.json
+evidence copy closing-facts-123.json
+evidence copy closing-facts-124.json
+evidence copy closing-facts-125.json
+evidence copy closing-facts-126.json
+evidence copy closing-facts-127.json
+evidence copy closing-facts-128.json
+evidence copy labels-128.txt
+workspace stand-ins written: r129-item-files.txt (the three paths), r129-patch-write.out (RESULT: 8 edits written)
+green log copy AD-59d-ruff.log (1 lines, secret scan clean)
+green log copy AD-59g-ruff.log (1 lines, secret scan clean)
+green log copy AD-59k-ruff.log (1 lines, secret scan clean)
+green log copy AD-59k-default-1.log (21 lines, secret scan clean)
+automation log of this run: COPIED from the REAL logs/AD-59n-automation.log of run 128 as the rehearsal stand-in
+placeholder PG arm log: progress 1319 chars (F 3, s 6) pairing with r128-full-collected.txt
+placeholder journeys arm log: progress 60 chars (F 2, s 4) pairing with r128-journey-collected.txt
+placeholder probe r129m-probe-A.log: 3 verdict lines
+placeholder probe r129m-probe-B.log: 3 verdict lines
+placeholder mutation log AD-59d-mutate.log: RESULT: 10 of 10 mutations killed; controls that stayed gree…
+placeholder mutation log AD-59g-mut-lab-1.log: RESULT: 17 of 17 mutations killed; controls that stayed gree…
+placeholder mutation log AD-59k-mut-lab-1.log: RESULT: 36 of 36 mutations killed; controls that stayed gree…
+fictitious run-begin token never written (no *run-begin* file is created or read); lock 2026-12-18T08:15:38 (release of run 128 at 06:02:01: gap 133 minutes)
+doccheck stub written to the workspace (DOCCHECK override for the rehearsal)
+document clone docs/BILLING-OPERATIONS.md: 3 anchor(s) replaced by the placeholder sentence
+document clone docs/IMPLEMENTATION_STATUS.md: 4 anchor(s) replaced by the placeholder sentence
+document clone docs/PR9-TRACEABILITY.md: 1 anchor(s) replaced by the placeholder sentence
+document clone ready: three documents modified, placeholders applied (8 anchors); no commit
+r129m-own-w ready under C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r129m-own-w; document clone (SRC for part DOC) under C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r129m-own-w\docclone-placeholder

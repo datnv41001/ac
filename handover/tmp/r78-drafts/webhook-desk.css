@@ -1,0 +1,26 @@
+/* Webhooks (AD-56): one column; the endpoints and the events are two tracks that stack on a narrow screen. Everything wraps
+   inside its track, so a long identifier, a name of a provider or a secret never scrolls the page sideways. */
+#webhook-desk{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
+#webhook-new form{display:grid;gap:.5rem;max-width:40rem}
+.webhook-hint{margin:0}
+/* The panel of the secret is drawn once per endpoint; its text sits on the warning colour of both themes. */
+#webhook-secret{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem;border-color:var(--warn)}
+#webhook-secret h3{margin:0}
+.webhook-warning{margin:0;padding:.6rem .8rem;border-radius:var(--radius);background:var(--warn-bg);color:var(--warn);font-size:.95rem;line-height:1.5}
+#webhook-secret input{width:100%;font-family:ui-monospace,Consolas,monospace}
+.webhook-secret-actions{display:flex;flex-wrap:wrap;gap:.75rem}
+#webhook-secret-status:empty{display:none}
+.webhook-facts{display:grid;grid-template-columns:minmax(8rem,auto) minmax(0,1fr);gap:.25rem 1rem;margin:0}
+.webhook-facts dt{font-weight:650}
+.webhook-facts dd{margin:0}
+/* Two tracks when there is room for both, one under the other otherwise; each track may shrink below its widest card. */
+.webhook-columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(26rem,100%),1fr));gap:1rem}
+.webhook-column{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem;align-content:start;min-width:0}
+.webhook-column-head{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between}
+.webhook-column-head h3{margin:0}
+#webhook-list,#webhook-events{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem}
+.webhook-endpoint h3,.webhook-event h4{margin:0}
+.webhook-endpoint p,.webhook-event p{margin:.25rem 0}
+.webhook-endpoint details{margin-top:.5rem}
+.webhook-revoke form{display:flex;flex:1 1 20rem;flex-wrap:wrap;gap:.75rem;align-items:center;margin:0}
+.webhook-revoke label{flex:1 1 16rem;font-weight:400}

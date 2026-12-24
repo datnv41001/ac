@@ -1,0 +1,123 @@
+1 205 ### AD-59 · SAA-05 ngoài tín hiệu nghiệm thu trong sandbox: giá giả định và hóa đơn, thuế là dữ liệu, xem trướ
+7 21 | Trường | Nội dung |
+9 254 | 1. Task ID | AD-59. Mỗi lượt của hạng mục lấy khóa với mã `AD-59`; nhãn `AD-59a`, `AD-59b` chỉ dùng trong tê
+10 1136 | 2. Background | `AD-08` đóng ở mức L3 trong lab ở lượt 11:07 ngày 13/12/2026 với tín hiệu nghiệm thu của SAA
+11 865 | 3. Business objective | Người nhận là chủ tenant (vai `admin`, `owner`) của một agency dùng bản sandbox: thấ
+12 959 | 4. Canonical references | `docs/PRODUCT_SPEC_V1.md`: dòng 85 (SAA-05), 177 (WF-24), 219 (Finance/payments), 
+13 3202 | 5. Current baseline commit | `main` tại `33e1031b90f031bd0267683d72fd8734138ffabc` (đầu lượt 23:14 ngày 15/1
+14 2265 | 6. Scope | Phần một, giá giả định và hóa đơn (làm trước): migration `migrations/billing/002_invoicing.sql` n
+15 770 | 7. Non-scope | Thu hay chi tiền thật; gọi nhà cung cấp thanh toán, cổng thanh toán hay API ngoài nào; khóa A
+16 5599 | 8. Functional requirements | Tiền tố tuyến giữ `/api/tenants/<tenant_id>/billing`; mọi bản ghi mới thuộc đún
+17 1396 | 9. Technical constraints | Dòng migration riêng của module (`002_invoicing.sql`, `003_balance.sql`, `004_pay
+18 4297 | 10. Acceptance criteria | Phần một: mỗi kỳ có một hóa đơn nháp; phát hành thì số tăng dần, tên và tỷ lệ thuế
+19 3201 | 11. Test requirements | `tests/test_billing_invoicing.py` (phần một), `tests/test_billing_balance.py` (phần 
+20 567 | 12. Security requirements | Cô lập tenant và khách ở cả API và RLS (ENABLE + FORCE): bản ghi mới đọc được kh
+21 313 | 13. Documentation requirements | Mục 0, 7, 8, 11, 12 của sổ khi áp dụng; lưu trữ phần A, B, C, D; `docs/IMPL
+22 1493 | 14. Required evidence | `$W/evidence/AD-59/`; `$W/logs/AD-59a-*` (không kể tệp chứa token); `$W/tmp/r115-ad5
+23 3771 | 15. Stop, rollback, handoff | Dừng khi sắp quá hai giờ giữ khóa: commit phần xanh, ghi phần dở ở trường này,
+27 392 **M1 · Luồng Mộc, bước truy nguồn và bàn giao tài liệu Strategy Hà Nội (đã chốt ở L3 lúc 18:50 ngày 11/12/2026
+32 434 **M1 chốt lúc 18:50 ngày 11/12/2026 ở mức L3 trong phòng lab.** Ba hạng mục đạt tín hiệu; báo cáo tám câu ở lư
+33 541 **M2 · Năng lực AI: đo thật và quyết định model.** `AD-25` → `AD-34` → `AD-46` → `AD-35` (đã đo đủ tám brief ở
+43 775 **Tiêu chí của M3 (ghi ở lượt 00:22 ngày 12/12/2026, trước khi bắt đầu hạng mục đầu tiên; không đổi tiêu chí đ
+45 568 **Rà 32 (ghi ở lượt 10:24 ngày 12/12/2026; chi tiết ở lưu trữ phần A).** Lộ trình giữ thứ tự đã có: M3, rồi bố
+47 646 **Rà 32 (lần thứ hai; ghi ở lượt 08:27 ngày 13/12/2026; chi tiết ở lưu trữ phần A).** Lộ trình giữ thứ tự đã c
+49 1714 **Rà 32 (lần thứ ba; ghi ở lượt 22:04 ngày 14/12/2026; chi tiết ở review 8 lần thứ 12 của lưu trữ phần A).** L
+55 1734 **M3 chốt lúc 01:00 ngày 13/12/2026 ở mức L3 trong phòng lab. Cách đọc: M3 là khối tiêu chí bảo mật ở trên (AD
+57 1511 **Tiêu chí của giai đoạn bốn module trong sandbox (ghi lúc 02:20 ngày 13/12/2026, trước khi bắt đầu AD-06; khô
+59 505 **Khi đóng một milestone, hoặc khi còn dưới năm hạng mục OPEN.** Đối chiếu lại toàn bộ điều lệ (49 module, 37 
+61 417 **Báo cáo khi đóng milestone.** Ghi ở lưu trữ phần A; chỉ trả lời bằng bằng chứng, chưa đo thì ghi "chưa đo". 
+69 51 | Việc | Vì sao thuộc chủ dự án | AMC đã chuẩn bị |
+71 252 | Cho phép tải và ghim một mô hình địa phương mạnh hơn để đánh giá năng lực AI trong lab | Tải trọng số ngoài 
+72 217 | Đẩy `main` lên GitHub hoặc sao lưu từ xa | `AGENTS.md`: người bảo trì được ủy quyền mới cập nhật `main`; cần
+73 116 | Chọn mô hình, phần cứng, ngân sách mô hình cho production | Chi tiêu và chất lượng đầu ra | Kết quả đo của A
+74 162 | Đầu nối thật: OAuth, đăng bài, quảng cáo, email, CRM | Quyền nền tảng, chi tiêu, tác động bên ngoài | Thiết 
+75 97 | Thanh toán: PSP, hóa đơn, thuế | Tài chính, pháp lý | AD-08 chỉ làm entitlement trong sandbox |
+76 107 | Pháp lý: DPA, quyền riêng tư, quyền sử dụng nội dung, consent | Pháp lý và dữ liệu khách | AD-15, AD-19 |
+77 98 | Triển khai production: KMS, TLS, sao lưu, giám sát | Hạ tầng và vận hành | AD-16, AD-17, AD-18 |
+78 99 | MFA/SSO, khôi phục tài khoản, email thật | Chọn nhà cung cấp danh tính | Bảng gap khi làm AD-10 |
+79 155 | Nghiệm thu nghiệp vụ, pilot, người dùng thật; H801 | Người có thẩm quyền nghiệp vụ; H801 giữ `WORK_ORDER_PEN
+80 84 | Đánh giá bảo mật độc lập, tải, phục hồi | Reviewer độc lập | AD-04, AD-05, AD-19 |
+81 234 | Phát hành adapter hay manifest mới; sửa nguồn đóng băng; lớp tích hợp nhiều nhà cung cấp mô hình | Làm hết h
+82 141 | Thay đổi điều lệ 49 module, 37 vai trò, 24 workflow | Phạm vi chính thức | Đề xuất kèm bằng chứng ở AD-10, A
+83 134 | Duyệt quyền cho lệnh của lịch nếu ứng dụng hỏi | Quyền của máy và tài khoản | Chưa quan sát được lượt định k
+84 270 | Bật lại lịch tự động trên trang Automations | Trạng thái bật hay tắt của lịch không đổi được bằng công cụ củ
+90 420 **Gói quyết định.** Khi cần quyền mới, không chỉ báo bị chặn. Lập một gói 11 trường trong [`AMC-DECISION-PACKA
+92 51 | Việc | Vì sao thuộc chủ dự án | AMC đã chuẩn bị |
+94 171 | XD-01 · Sao lưu ngoài ổ đĩa | Thiết bị ngoài, tài khoản lưu trữ và quyền đẩy `main` | Gói XD-01; phép thử ph
+95 132 | XD-02 · Model mạnh hơn và phần cứng | Tải trọng số khác, image khác, chi tiêu | Gói XD-02 bản nháp; số đo từ
+96 171 | XD-03 đến XD-05 · Pilot nghiệp vụ, tích hợp marketing, production | Người dùng thật, quyền nền tảng, hạ tầng
+97 159 | Duyệt sáu đề xuất G-1 đến G-6 | Lời gọi, mục 1, 3, 5 của sổ và Master Instructions không do vòng tự động sửa
+105 52 | Rủi ro | Ảnh hưởng | Chủ quyết định | Trạng thái |
+107 294 | Model trình diễn Qwen2.5-0.5B cho đầu ra chưa đủ chất lượng nghề nghiệp | Người nhận không dùng được tài liệ
+108 766 | Quan sát ở AD-01: `test_hypothesis` của Strategy lặp nguyên văn mục tiêu của kế hoạch, `research_question` l
+109 588 | Quan sát ở AD-02 (12:19): lần chạy thứ ba của model trình diễn để lại một lỗi chất lượng, `measurement.test_
+110 726 | Trang nhận của khách không có mục tiêu và thời hạn của kế hoạch đã duyệt (đo 12:44: chỉ có tên, phiên bản, h
+111 283 | Người nhận thử nghiệm mặc định không được bình luận và không được duyệt dù bản ghi là «Chờ khách duyệt» | Kh
+112 1056 | Chính sách chèn `review_plan_context` của PostgreSQL mới có đường dương được kiểm: lần chia sẻ 13:44 đi qua 
+113 1444 | Từ lược đồ 27, cổng khởi động và công cụ migration chỉ nhận đúng lược đồ 27. Bộ test đầy đủ trên PostgreSQL 
+114 365 | Bản cho khách của hành trình là đề xuất tất định của Studio, vẫn mang văn phong nội bộ («Lựa chọn chiến lược
+115 211 | Run giữ trạng thái `awaiting_qa` sau khi tài liệu của nó được duyệt và chia sẻ (đo lúc 14:12 trên lần chạy 1
+116 283 | Theo mã, khối `provenance` của màn bàn giao nội bộ (`GET …/content-handoff`) không có kế hoạch đã duyệt, biê
+117 404 | Người nhận bản chia sẻ chỉ thấy sáu trường công khai của kế hoạch, không mở được nội dung kế hoạch. Kết luận
+118 648 | Bộ mặc định chỉ thu thập tệp theo mẫu `test_*.py`. 22 tệp phép thử khác (29 hàm test, gồm phép thử của AD-01
+119 1454 | Hành trình `tests/browser_billing.py` bước 4: trang đọc trước khi đổi gói bị máy chủ chấp nhận thay vì trả 4
+120 679 | Ba hành trình đỏ ở nhánh lab vì kiểm độ tương phản trong audit tiếp cận: `browser_storyboard_workforce.py::t
+121 645 | Hồi quy chia sẻ trên PostgreSQL tồn tại trên `main` từ commit `5956cab4` (14:04) tới commit `00813faf` (15:4
+122 659 | Ba phép thử chạy mã của revision lịch sử không khởi động được trên lược đồ 27 (tiến trình của mã cũ báo `App
+123 400 | Đóng M1 dễ bị đọc thành «AMC đã làm được việc marketing bằng AI»: M1 chứng minh chuỗi truy nguồn và bàn giao
+124 375 | Lược đồ 27 cần dừng bản cũ trước khi migrate: mã hiện tại chỉ nhận đúng 27, mã trước đó nhận tới 26. Thời lư
+125 823 | Cùng một nội dung brief cho hai đầu vào mô hình: dữ kiện trong snapshot được sắp theo mã hiệu revision (`sor
+126 843 | Mô hình ghim không tất định: cùng một đầu vào cho hai đầu ra khác nhau ở 8 cặp vai × brief trên 6/8 brief (đ
+127 494 | Thứ tự thuộc tính trong schema của yêu cầu đổi đầu ra của mô hình; ứng dụng nhận thứ tự đó từ cách PostgreSQ
+128 378 | 10/25 brief WF-03 của bộ holdout không vào được quy trình vì đơn giá dùng đơn vị bán «service»; benchmark ch
+129 553 | `auto_lab.py run-status` sập (mã thoát 1) dưới chế độ UTF-8 của Python khi một tiến trình Python được liệt k
+130 309 | Chưa có lượt định kỳ nào làm việc tới nơi; ứng dụng có thể hỏi cấp quyền cho lệnh của lịch | Lượt đứng chờ, 
+131 252 | Lịch đã bật lại nhưng chưa có lượt định kỳ nào làm việc tới nơi | Lịch chạy mà không ra việc thật | Vòng tự 
+132 240 | Bản ghi lượt của ứng dụng không phản ánh kết quả làm việc: lượt 09:33 là BUSY nhưng ghi `running`; hai lượt 
+133 173 | Máy chỉ có một ổ đĩa, còn 16,6 GB trống (11/12/2026); tải trọng số hoặc image mới có thể vượt sàn 10 GB | Kh
+134 186 | `main` cục bộ chưa trên GitHub; bundle sao lưu nằm cùng một ổ đĩa | Mất công việc nếu hỏng máy hay hỏng ổ; n
+135 112 | Fixture hiện có thiên về một ngành (gỗ, Mộc) | Hệ thống bị tối ưu riêng cho một ngành | Vòng tự động | AD-31
+136 86 | Lịch 15 phút tiêu hao hạn mức gói | Hết hạn giữa chừng | Chủ dự án (tạm dừng) | Mở |
+137 124 | Tài liệu dự án dẫn tới hai tệp nghiên cứu không có trong checkout | Reviewer không tra được nguồn | Vòng tự 
+138 663 | Bộ test đầy đủ trên PostgreSQL mất khoảng 64 phút theo đồng hồ (3857 s ở lần gần nhất, lượt 113 ngày 15/12/2
+139 222 | Nhiều văn bản điều hành (lời gọi, sổ, Master Instructions) có thể lệch nhau khi sửa một nơi | Lượt chạy theo
+140 703 | SAA-09 ở sandbox (AD-06): mức SLA là giả định kỹ thuật; người liên hệ của khách không gọi được brand khi báo
+141 588 | `auto_lab.py migrate` của lab chỉ phát hành được registry khi fingerprint của cây đã ghi vào `migrations/reg
+142 944 | AGY-03 ở sandbox (AD-07, lượt 09:19): chữ ký là một bản ghi trong sandbox (người liên hệ của khách nêu số bả
+143 846 | SAA-05 ở sandbox (AD-08, lượt 10:32): cổng cấp việc là một đơn vị của module, chưa nối vào đường điều phối t
+144 1802 | MKT-14 ở sandbox (AD-09, lượt 12:04): «bàn giao» của brief chỉ là một lượt chuyển trạng thái của module, chư
+145 1139 | Quy tắc hai giờ của khóa (ghi ở lượt 13:13 ngày 13/12/2026): một kích hoạt định kỳ tới trong lúc lượt đang c
+146 689 | Lượt 96 (AD-60, ghi lúc 17:17 ngày 14/12/2026): route gán người phụ trách của module hỗ trợ (`app/support_op
+150 72 | Hạng mục | Blocker | Quyết định cần có | Ai quyết | Điều kiện mở lại |
+152 27 | — | Chưa có | — | — | — |
+153 2962 | Một dòng của ma trận còn phần chưa có phép thử, đóng bằng lý do khi đóng AD-05 (lượt 01:00 ngày 13/12/2026; 
+154 461 | Server thật của lab đóng một số kết nối thay vì trả 500 khi một yêu cầu có thân gặp lỗi bất ngờ (6 trên 24 l
+155 485 | Văn bản exception khi lỗi cơ sở dữ liệu mang tham số của câu lệnh, vì trước lượt 01:43 engine chưa đặt `hide
+156 710 | Trên máy có đồng hồ thô (15,6 ms một bước) hai sự kiện duyệt liên tiếp có thể cùng thời điểm, và lịch sử duy
+157 709 | T-01 · Lớp cơ sở dữ liệu của module hỗ trợ không bắt người phụ trách là nhân viên: chính sách `incident_repo
+158 412 | T-07 · Thao tác của người liên hệ của khách (báo sự cố, xác nhận điều kiện, ký, duyệt) không ghi sự kiện aud
+159 438 | T-09 · Trên lab, đột biến bỏ bộ lọc theo khách của ứng dụng ở module PR & Influence không làm phép thử đỏ vì
+160 477 | T-03 · Chưa có phép thử SQL thô cho con trỏ bản, cho giờ do cơ sở dữ liệu đặt, và chưa có phép quét dòng 3 c
+161 464 | T-06 · Trong bốn module chưa có phép thử cho thân phản hồi lỗi, cho văn bản mang lệnh hoặc thẻ HTML, và chưa
+162 865 | Bộ nhận webhook ở sandbox (AD-56, mở ở lượt 22:33 ngày 13/12/2026): bí mật ký của điểm nhận lưu trong bảng c
+168 20 | Mục | Trạng thái |
+170 1317 | Giai đoạn | 3 · Sản phẩm marketing lõi (luồng Mộc; M1 đã chốt ở L3; M3 bảo mật bắt buộc đã chốt ở L3 trong l
+171 142 | Hạng mục của vòng tự động | 62 hạng mục (AD-00 đến AD-61): DONE 25, OPEN 33, IN_PROGRESS 1, BLOCKED 3 (AD-35
+172 2006 | Kiểm thử | Mặc định 1275 phép thử trên SQLite: 778 đạt, 497 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (lần đạt 
+173 170 | Phạm vi điều lệ | 49 module, 37 vai trò, 24 workflow. Tại mốc #48: 45 module có mã, 4 module đặc tả; 37 vai 
+174 76 | Tiến độ theo module và workflow | Chưa có ma trận hiện tại; AD-10, AD-12 |
+175 229 | Năng lực theo vai trò AI | Director, Research, Strategy, Content, SEO, Storyboard có adapter thật theo từng 
+176 234 | Hành trình end-to-end | Một luồng đã chạy tới trang người nhận thử nghiệm ở L3 (chiếu 13:44 ngày 11/12/2026)
+177 88 | Mức trưởng thành | Tối đa L3 trong phòng lab; L4 đến L6 cần người dùng thật và quyền |
+178 130 | Khối lượng được kiểm chứng | AI-qualified static editorial 4; AI-qualified runtime 0; Business-accepted Mark
+179 2535 | Chất lượng đầu ra | Đã đo trong repo bằng agent AI: 0/8 bản của model trình diễn dùng được ngay trên tám bri
+180 2171 | Chi phí AI | Phí nhà cung cấp 0. Lượt AD-01 gọi mô hình hai lần, mỗi lần một run với ba lần gọi: lần trả về 
+181 44 | Chi phí toàn hành trình | Chưa đo; AD-32 |
+182 81 | Lỗi tồn đọng và nghiêm trọng | 0 lỗi nghiêm trọng biết đến trong vòng tự động |
+183 19 | Blocker | Không |
+184 198 | Technical debt | Hai tệp nghiên cứu và 9 đường dẫn `research/amc-sales-*` trong `HANDOFF.md` bị dẫn nhưng kh
+185 19 | Rủi ro | Mục 11 |
+186 68 | Điều kiện production | NO-GO, theo `SECURITY_AND_GA_BLOCKERS.md` |
+187 36 | Điều kiện thương mại hóa | NO-GO |
+188 406 | Giá trị đang tạo | Kiểm chứng được, trong lab, chuỗi truy nguồn và bàn giao của một tài liệu Strategy tới ng
+189 15702 | Kế tiếp | Sau M3, chốt lúc 01:00 ngày 13/12/2026: AD-06 đến AD-09 (bốn module trong sandbox), rồi AD-56 (bộ 

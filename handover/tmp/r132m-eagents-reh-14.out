@@ -1,0 +1,4 @@
+a file marked NOTE is the main session's factual note about an agent that stopped before returning a report — not an agent report
+66db55d6fbd8809e4c098eebbe4d573050f76f91bdc1830100394ac558402492  evidence/AD-61/agent-132-read.txt  <-  $W/tmp/agent-132-read.txt  (7012 bytes; the reader agent)
+13bdae0b95477a036c870989cd172655573423ec9b1d87b97efabf96f032dc79  evidence/AD-61/agents-usage-132.txt  <-  written by $W/tmp/r132m_usage_evidence.py (sha256 f9f9c66376011bb02e703435237f3bc6ccaec73aedad0d601330a32128860886); numbers summed from the application's records, cross-checked by assertions
+agent reports of run 132 in the evidence: 1 report(s) + 0 note(s) + 1 usage file(s) + agent-132-reports-sha256.txt

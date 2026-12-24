@@ -1,0 +1,219 @@
+===== app/static/design-system.css: 27902 bytes, CRLF=328, LF=328
+----- lines 1-60 of 329
+1	/* AMC's semantic colors are shared by the command center, knowledge editor and existing review surfaces. */
+2	.content-handoff{min-width:0;overflow-wrap:anywhere;padding:clamp(14px,2vw,24px);border:1px solid var(--border);border-radius:var(--radius);background:var(--paper);color:var(--ink)}
+3	.content-handoff h5{font-size:1.25rem;margin:0 0 1rem}
+4	.content-handoff h6,.content-handoff dt{font-size:.86rem;line-height:1.5;color:var(--muted);font-weight:650;margin:0}
+5	.handoff-scope{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:.9rem;margin:0 0 1rem}
+6	.handoff-scope dd,.handoff-script p{margin:.15rem 0 .85rem}
+7	.handoff-script{background:var(--layer);padding:1rem;border-left:3px solid var(--accent);border-radius:8px}
+8	.handoff-script p:last-child{margin-bottom:0}.handoff-declaration{display:flex;align-items:baseline;gap:.65rem;margin:.35rem 0 .8rem}
+9	.handoff-declaration strong{color:var(--accent);font-size:.82rem;flex:none;white-space:nowrap}.handoff-declaration ul{min-width:0;padding-left:1.1rem;margin:0}
+10	.content-handoff summary{min-height:var(--touch);padding-block:.7rem;cursor:pointer}
+11	.director-assignment code{overflow-wrap:anywhere}
+12	.director-assignment summary{min-height:var(--touch);padding-block:.7rem;cursor:pointer}
+13	.storyboard-raw{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+14	:root {
+15	  color-scheme: light;
+16	  --canvas:#f4f5f0; --paper:#fff; --layer:#f1f4ef; --layer-2:#e7ece6;
+17	  --ink:#172c28; --muted:#48605a; --border:#c7d1c9; --input-border:#879a92;
+18	  --accent:#126450; --accent-hover:#0c4d3e; --on-accent:#fff; --tint:#dcefe4;
+19	  --warn:#704200; --warn-bg:#fff0cb; --danger:#992e35; --danger-bg:#ffe7e7;
+20	  --focus:#235dd8; --sidebar:#122b28; --rail-ink:#d2e3d9; --rail-active:#27443b;
+21	  --hero:#153f36; --hero-ink:#f2fbef; --hero-muted:#c7e1d2; --signal:#c9ef91;
+22	  --radius:16px; --gutter:clamp(16px,2.8vw,44px); --touch:44px;
+23	  font: 400 16px/1.5 Inter,"Segoe UI",system-ui,sans-serif;
+24	  color:var(--ink);background:var(--canvas);font-synthesis:none;
+25	}
+26	:root[data-theme=dark] {
+27	  color-scheme:dark; --canvas:#101a18; --paper:#192622; --layer:#202f29; --layer-2:#293b33;
+28	  --ink:#edf6ef; --muted:#b2c8ba; --border:#3f5149; --input-border:#788e80;
+29	  --accent:#a7dbb7; --accent-hover:#c6f1cd; --on-accent:#102b21; --tint:#294637;
+30	  --warn:#ffe29a; --warn-bg:#493b1d; --danger:#ffbfc2; --danger-bg:#4f2c31;
+31	  --focus:#a6c5ff; --sidebar:#10221e; --rail-active:#284437;
+32	  --hero:#123d32; --hero-ink:#f3faed; --hero-muted:#c0d9c9;
+33	}
+34	*{box-sizing:border-box}
+35	html{scroll-padding-top:16px}
+36	body{color:var(--ink);background:var(--canvas)}
+37	[hidden],.hidden{display:none!important}
+38	a{color:var(--accent);text-underline-offset:.18em}
+39	:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible,.knowledge :focus-visible,#knowledge-nav:focus-visible{
+40	  outline:3px solid var(--focus);outline-offset:3px;box-shadow:none}
+41	#main-content:focus:not(:focus-visible){outline:none}
+42	h1,h2,h3,h4,h5,p,li,dd,dt{overflow-wrap:anywhere}
+43	h2,h3,h4{color:var(--ink);line-height:1.22}
+44	input,select,textarea{background:var(--paper);border:1px solid var(--input-border);color:var(--ink);min-width:0;
+45	  padding:10px 12px;min-height:var(--touch);font-size:.93rem;border-radius:8px}
+46	input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+47	input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:none}
+48	input[type=checkbox],input[type=radio]{min-height:0;width:auto;accent-color:var(--accent)}
+49	label,.knowledge label{color:var(--ink);font-weight:600;font-size:.84rem}
+50	button,button.secondary,.knowledge button,summary{min-height:var(--touch)}
+51	button{background:var(--accent);color:var(--on-accent);border:1px solid transparent;border-radius:8px;
+52	  font-size:.86rem;font-weight:650;line-height:1.3;transition:background .15s,color .15s}
+53	button:hover{background:var(--accent-hover);filter:none}
+54	button.secondary,button.small.secondary{color:var(--ink);background:var(--paper);border:1px solid var(--input-border)}
+55	button.secondary:hover{background:var(--layer)}
+56	button:disabled,.knowledge button:disabled{cursor:not-allowed;opacity:.65}
+57	summary{cursor:pointer;color:var(--ink);padding:9px 0;font-weight:650}
+58	.skip-link{position:fixed;z-index:20;left:10px;top:10px;padding:10px 14px;background:var(--paper);transform:translateY(-170%)}
+59	.skip-link:focus{transform:none}
+60	.shell{display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;align-items:start}
+----- lines 84-100 of 329
+84	body[data-access] .guest-nav,body[data-role=viewer] .settings-nav{display:none}
+85	.invitation-entry .shell{display:block}.invitation-entry #menu-toggle,.invitation-entry #workspace-sidebar{display:none}
+86	#notice:not(:empty),#knowledge-status:not(:empty){padding:10px 14px;border:1px solid var(--border);background:var(--layer);color:var(--ink);border-radius:8px}
+87	#notice.ok,#knowledge-status:not(:empty){background:var(--tint);color:var(--ink)}
+88	#notice.error,#knowledge-status.knowledge-error{background:var(--danger-bg);color:var(--danger)}
+89	#notice:empty,#command-status:empty,.command-hero p:empty{display:none}
+90	.panel,.metric,.command-card,.knowledge{border:1px solid var(--border);border-radius:var(--radius);background:var(--paper);color:var(--ink)}
+91	.panel{padding:clamp(16px,2vw,26px)}.panel p,.muted,.empty,.item small,footer,.knowledge p,.knowledge-source,.knowledge-summary dt{color:var(--muted)}
+92	.panel p,.muted,.empty,.item small{font-size:.86rem;line-height:1.55}
+93	.item,#recipient-panel > section dt,#recipient-panel > section dd{border-color:var(--border)}.item strong{color:var(--ink)}
+94	.tag,.state-chip{background:var(--tint);border:1px solid var(--border);color:var(--ink);border-radius:999px;padding:3px 9px;font-size:.75rem;line-height:1.35;font-weight:650}
+95	.review-preview,.knowledge-body,.knowledge-diff,#recipient-panel details details{background:var(--layer);color:var(--ink);border-radius:9px}
+96	#review-panel a,.knowledge-link,.knowledge #knowledge-progress{color:var(--accent)}
+97	.review-plan{background:var(--layer);color:var(--ink);border-radius:9px;padding:12px 14px;margin:12px 0}
+98	.review-plan p{color:var(--ink);font-size:.92rem;line-height:1.55}.review-plan h5{margin:0 0 6px}
+99	#recipient-panel > section dt,.knowledge-heading p,.catalog-list li span{color:var(--muted)}
+100	#review-panel:empty,#recipient-panel:empty,#workforce-panel:empty{display:none}
+===== tests/agency_fixtures.py: 4860 bytes, CRLF=110, LF=110
+----- lines 1-111 of 111
+1	"""Acceptance contract on SQLite and on an explicitly selected local PostgreSQL test database."""
+2	import os
+3	import socket
+4	import threading
+5	import time
+6	from contextlib import contextmanager
+7	from uuid import uuid4
+8	
+9	import pytest
+10	import httpx
+11	import uvicorn
+12	
+13	from identity_fixtures import start_registration, verify_registration
+14	from identity_fixtures import invite_member
+15	
+16	
+17	@pytest.fixture(params=["sqlite", "postgres"])
+18	def api(request):
+19	    if request.param == "sqlite":
+20	        yield request.getfixturevalue("client")
+21	        return
+22	    if os.environ.get("AMC_TEST_PG") != "1":
+23	        pytest.skip("Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests")
+24	    with postgres_api() as api:
+25	        yield api
+26	
+27	
+28	@contextmanager
+29	def postgres_api():
+30	    # Browser clients reuse the HTTP fixture helpers without importing a local API.
+31	    from app.database import engine
+32	    from app.main import app
+33	
+34	    assert engine.dialect.name == "postgresql"
+35	    assert engine.url.host in ("localhost", "127.0.0.1", "::1")
+36	    assert engine.url.database.startswith("amc_test")
+37	    # Normal get_db dependency and app lifespan; nothing replaces the PostgreSQL session.
+38	    assert not app.dependency_overrides
+39	    with socket.socket() as sock:
+40	        sock.bind(("127.0.0.1", 0))
+41	        url = f"http://127.0.0.1:{sock.getsockname()[1]}"
+42	        server = uvicorn.Server(uvicorn.Config(app, log_level="error", access_log=False, proxy_headers=False))
+43	        thread = threading.Thread(target=server.run, kwargs={"sockets": [sock]})
+44	        thread.start()
+45	        try:
+46	            for _ in range(200):
+47	                if server.started or not thread.is_alive():
+48	                    break
+49	                time.sleep(0.025)
+50	            assert server.started
+51	            with httpx.Client(base_url=url, timeout=10, trust_env=False) as real:
+52	                yield real
+53	        finally:
+54	            server.should_exit = True
+55	            thread.join(10)
+56	            assert not thread.is_alive()
+57	
+58	
+59	def account(api, label, project=None):
+60	    email = f"{label}-{uuid4().hex}@example.com"
+61	    body = dict(email=email, password=uuid4().hex, organization_name=label, mode="agency")
+62	    info = start_registration(api, **body)
+63	    verify_registration(api,email,info,project)
+64	    login = api.post("/api/auth/login", json={"email": email, "password": body["password"]})
+65	    assert login.status_code == 200
+66	    return dict(id=info["user_id"], tenant=info["tenant_id"], email=email, password=body["password"],
+67	                headers={"Authorization": "Bearer " + login.json()["access_token"]})
+68	
+69	
+70	def create(api, path, actor, payload):
+71	    response = api.post(path, headers=actor["headers"], json=payload)
+72	    assert response.status_code == 201, (path, response.status_code, response.text)
+73	    return response.json()
+74	
+75	
+76	def make_client_data(api, base, owner, label):
+77	    client = create(api, base + "/clients", owner, {"name": "Client " + label})
+78	    brands = []
+79	    campaigns = []
+80	    tasks = set()
+81	    deliverables = set()
+82	    actions = set()
+83	    for n in range(2):
+84	        brand = create(api, base + "/brands", owner, {"client_id": client["id"], "name": f"Brand {label} {n}"})
+85	        campaign = create(api, base + "/campaigns", owner, {"brand_id": brand["id"], "name": f"Campaign {label} {n}",
+86	                          "brief": "Synthetic marketing brief", "objective": "Verify reader scope"})
+87	        plan = api.post(base + f"/campaigns/{campaign['id']}/plan", headers=owner["headers"])
+88	        assert plan.status_code == 200
+89	        task_ids = {t["id"] for t in plan.json()["tasks"]}
+90	        assert len(task_ids) == 7
+91	        tasks.update(task_ids)
+92	        artifact = create(api, base + "/deliverables", owner, {"campaign_id": campaign["id"], "title": "Draft " + label, "content": {"brief": label}})
+93	        action = create(api, base + "/actions", owner, {"campaign_id": campaign["id"], "action_kind": "publish_social", "payload": {"draft": label}})
+94	        brands.append(brand["id"])
+95	        campaigns.append(campaign["id"])
+96	        deliverables.add(artifact["id"])
+97	        actions.add(action["id"])
+98	    return {"clients": {client["id"]}, "brands": set(brands), "campaigns": set(campaigns),
+99	            "work_tasks": tasks, "deliverables": deliverables, "actions": actions}
+100	
+101	
+102	@pytest.fixture
+103	def agency(api):
+104	    owner, alice, bob = [account(api, name) for name in ("Agency", "ReaderA", "ReaderB")]
+105	    base = "/api/tenants/" + owner["tenant"]
+106	    a = make_client_data(api, base, owner, "A")
+107	    b = make_client_data(api, base, owner, "B")
+108	    for actor, data in ((alice, a), (bob, b)):
+109	        invite_member(api, base, owner["headers"], actor["headers"], email=actor["email"], role="client_viewer", client_id=next(iter(data["clients"])))
+110	    return owner, base, ((alice, a), (bob, b))
+111	
+===== tests/identity_fixtures.py: 2846 bytes, CRLF=64, LF=64
+----- lines 50-65 of 65
+50	
+51	
+52	def verify_registration(api, email, registration, project=None):
+53	    headers = {"Authorization": "Bearer " + registration["access_token"]}
+54	    status = api.post("/api/auth/verify-email", headers=headers, json={"token": capture(email, project)}).status_code
+55	    assert status == 204, status
+56	
+57	
+58	def invite_member(api, base, owner_headers, recipient_headers, **terms):
+59	    created = api.post(base + "/invitations", headers=owner_headers, json=terms)
+60	    assert created.status_code == 201, created.status_code
+61	    invite = created.json()
+62	    assert invite["state"] == "pending"
+63	    result = api.post("/api/me/invitations/" + invite["id"] + "/accept", headers=recipient_headers)
+64	    assert result.status_code == 204, result.status_code
+65	
+===== ENDINGS app/static/index.html: 25377 bytes, CRLF=252, LF=252
+===== ENDINGS app/static/app.js: 33008 bytes, CRLF=578, LF=578
+===== ENDINGS app/static/interface-icons.svg: 2685 bytes, CRLF=22, LF=22
+===== ENDINGS app/static/influence-desk.js: 11121 bytes, CRLF=0, LF=188
+===== ENDINGS app/static/influence-desk.css: 1921 bytes, CRLF=0, LF=22
+===== ENDINGS tests/browser_influence.py: 19721 bytes, CRLF=0, LF=286
+===== ENDINGS tests/test_webhooks.py: 21579 bytes, CRLF=0, LF=304
+===== ENDINGS app/static/screens.js: 8579 bytes, CRLF=153, LF=153

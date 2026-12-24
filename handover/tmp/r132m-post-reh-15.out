@@ -1,0 +1,24 @@
+seeds read from r132_spotcheck.py: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+token scan already done this run (its file on disk): REHEARSAL: synthetic stand-in for the token scan (the real one runs separately) || 0 files scanned || SCAN clean
+spot check exit 0 | RESULT: spot check 70 ok, 0 red
+
+seeds bound to one shape: {5: 'HI', 6: 'HI', 7: 'HI', 9: 'not HI', 12: 'HI'} | the real run has an item commit: True
+seed 1: exit 0 | RED seed 1: 2 of 70 checks went red
+seed 2: exit 0 | RED seed 2: 2 of 70 checks went red
+seed 3: exit 0 | RED seed 3: 1 of 70 checks went red
+seed 4: exit 0 | RED seed 4: 1 of 70 checks went red
+seed 5: exit 0 | RED seed 5: 1 of 70 checks went red
+seed 6: exit 0 | RED seed 6: 2 of 70 checks went red
+seed 7: exit 0 | RED seed 7: 1 of 70 checks went red
+seed 8: exit 0 | RED seed 8: 1 of 70 checks went red
+seed 9: exit 1 | AssertionError: the seed-9 fault is not plantable on this ledger
+seed 10: exit 0 | RED seed 10: 1 of 70 checks went red
+seed 11: exit 0 | RED seed 11: 1 of 70 checks went red
+seed 12: exit 0 | RED seed 12: 1 of 70 checks went red
+seed 13: exit 0 | RED seed 13: 2 of 70 checks went red
+evidence exit 1 | Traceback (most recent call last): ||   File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r132m-post-w-15\tmp\r132_evidence.py", line 136, in <module> ||     assert not hits, f"secret-like text in a file OF THIS RUN inside the evidence folder: {hits[:6]}" ||            ^^^^^^^^ || AssertionError: secret-like text in a file OF THIS RUN inside the evidence folder: ['evidence/AD-61/secret-scan-old-findings-131.txt (char 193; password=…)', 'evidence/AD-61/secret-scan-old-findings-131.txt (char 1421; password=…)', 'evidence/AD-61/secret-scan-old-findings-131.txt (char 1479; password=…)']
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r132m_post.py", line 62, in <module>
+    assert code == 0
+           ^^^^^^^^^
+AssertionError

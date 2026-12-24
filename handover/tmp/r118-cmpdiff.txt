@@ -1,0 +1,5 @@
+##### line 7 differs (masked): rehearsal then real
+first difference at character 1400 of 1400 / 1400
+REH:  …êng (sổ trước chỉ ghi dòng thứ hai); dòng «Milestone» vẫn ghi «M<n> · năng lực AI đang làm» trong khi phần còn lại của M<n> chờ chủ dự án; dòng rủi ro của hành 
+REAL: …êng (sổ trước chỉ ghi dòng thứ hai); dòng «Milestone» vẫn ghi «M<n> · năng lực AI đang làm» trong khi phần còn lại của M<n> chờ chủ dự án; dòng rủi ro của hành 
+

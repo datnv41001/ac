@@ -1,0 +1,3 @@
+evidence of run 128: 26 files incl. summary-lines-128.txt and labels-128.txt; tools hashed: 38; evidence files hashed: 815; dry logs: 1 (1 ran through, 0 stopped); arms: pg red, journeys red; hold 3902 s
+skipped: []
+redacted instead: ['redacted instead of pg-full-128.log (AD-59n-pg-full-1.log is red)', 'redacted instead of journeys-lab-128.log (AD-59n-journeys-lab-1.log is red)']

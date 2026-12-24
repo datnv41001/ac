@@ -1,0 +1,15 @@
+token scan exit 0 | files scanned 74928 | files holding the token 1 ['logs/AD-59f-run-begin.out'] || SCAN clean
+spot check exit 0 | RESULT: spot check 42 ok, 0 red
+
+seed 1: exit 0 | seed 1: 2 of 42 checks RED: counters [121, 118, 2, 27, 5, 21] | facts file agrees with the ledger: counters, item commit, sheet co
+seed 2: exit 0 | seed 2: 1 of 42 checks RED: «Hạng mục đang làm»: AD-59 IN_PROGRESS, the page of part two at th
+seed 3: exit 0 | seed 3: 1 of 42 checks RED: the not-made list of field 10 stands once in the ledger (seed 3 do
+seed 4: exit 0 | seed 4: 1 of 42 checks RED: «Sàn test» is UNCHANGED: the head still names 39e913e with 1270/77
+seed 5: exit 0 | seed 5: 1 of 42 checks RED: section 7: AD-59 still IN_PROGRESS with the page of part two and t
+seed 6: exit 0 | seed 6: 1 of 42 checks RED: «Fingerprint runtime» is UNCHANGED: still abed244c30bd no. 220 fro
+seed 7: exit 0 | seed 7: 1 of 42 checks RED: «Lab» and «Kiểm thử» differ from the previous commit's rows by the
+seed 8: exit 0 | seed 8: 1 of 42 checks RED: «Lab» and «Kiểm thử» differ from the previous commit's rows by the
+seed 9: exit 0 | seed 9: 1 of 42 checks RED: «Lượt trước» tells the two counted repairs of this run's full read
+labels exit 0 | DAY=2026-12-16 | STARTED=06:30 | AT=06:41 | RELEASE=06:42:04
+evidence exit 0 | evidence of run 120: 48 files incl. summary-lines-120.txt; tools hashed: 21; evidence files hashed: 307; dry logs: 1 (1 ran through, 0 stopped); screens-120: 30 balance pictures of 90; hold 706 s || skipped: ['skip item-commit-rehearsal-120.txt (r120-item-commit-rehearsal.txt absent)']
+post-release steps done

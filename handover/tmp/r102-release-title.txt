@@ -1,0 +1,1 @@
+Lượt 102 (AD-60k): giao diện phần ba của trang #/influence (hồ sơ thỏa thuận) ở commit 68762f4, sửa nối «Trước đó» của dòng «Sàn test»; bộ mặc định dưới sàn 1 phép thử (rủi ro đồng hồ thô đã ghi ở mục 11, gốc còn nợ); sổ ghi ở 3697ec6

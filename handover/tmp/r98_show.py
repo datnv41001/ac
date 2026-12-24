@@ -1,0 +1,35 @@
+import sys
+from pathlib import Path
+text = Path(sys.argv[1]).read_text(encoding="utf-8")
+L = text.split("\n")
+out = []
+def row(prefix):
+    return next(l for l in L if l.startswith(prefix))
+out.append("LICH: " + row("| Lịch |"))
+out.append("LUOT TRUOC: " + row("| Lượt trước |"))
+for p in ("| Lượt đã lấy khóa, tính dồn |", "| Trong đó có tiến triển |", "| Trong đó thất bại", "| Lượt BUSY hoặc BLOCKED", "| Lượt có tiến triển từ review 8", "| Lượt có tiến triển từ lần rà 32"):
+    out.append("COUNTER: " + row(p)) if any(l.startswith(p) for l in L) else None
+r = next(l for l in L if "Lặp lại ở lượt 98" in l)
+out.append("SECTION 11 tail: …" + r[-620:])
+cp = row("**Checkpoint cho lượt kế")
+out.append("CP head: " + cp[:430])
+a = cp.index("(0) Bài học"); b = cp.index("(1) TRƯỚC khi làm")
+out.append("CP step 0: " + cp[a:b])
+a = cp.index("Lịch: ứng dụng báo"); b = cp.index("không tự tạo lịch mới.", a) + len("không tự tạo lịch mới.")
+out.append("CP schedule: " + cp[a:b])
+a = cp.index("Lần review 8 kế"); b = cp.index("Điều kiện thời gian", a)
+out.append("CP reviews + step 4 head: " + cp[a:b][:900])
+a = cp.index("Bắt đầu bằng:"); b = cp.index("Việc dang:", a)
+out.append("CP start: " + cp[a:b])
+d = row("| Hạng mục đang làm |")
+a = d.index("Việc kế:")
+out.append("DANGLAM viec ke: " + d[a:])
+v = row("| Việc kế |")
+a = v.index("lần rà 32 kế tiếp"); b = v.index("Khâu chốt giữ nguyên", a)
+out.append("VIEC KE review sentence: " + v[a:b])
+a = v.index("Việc kế: hai lần review")
+out.append("VIEC KE tail: " + v[a:])
+a = text.index("######## ARCHIVE"); b = text.index("######## PROBLEMS")
+out.append("ARCHIVE: " + text[a:b])
+Path(sys.argv[2]).write_text("\n\n".join(out) + "\n", encoding="utf-8")
+print(len(out), "parts")

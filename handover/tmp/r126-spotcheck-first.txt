@@ -1,0 +1,40 @@
+ok  two commits after 44506d8 in the order item, records (2)
+ok  item commit is 2d778ea and records commit is 38ab5ce
+ok  item commit carries exactly the three documents (3)
+ok  records commit touches the ledger and the archive only, no lesson in this run ['docs/AMC-AUTO-DEV-ARCHIVE.md', 'docs/AMC-AUTO-DEV-LEDGER.md']
+ok  the ledger of the records commit only rewrites, the archive only gains lines, the lessons file untouched
+ok  branch main, tree clean, no lock, backup == HEAD (38ab5ce)
+ok  no suite, no append, no migrate log of this label exists (0 found)
+ok  the code tree still equals the tree of the floor 13eddc9 (6 files since, all docs/)
+ok  counters [126, 124, 2, 45, 3, 27] (no lockless run happened between the runs: the tally fold stays)
+ok  the note of the review counter keeps review 15 of run 123 (no reset this run)
+ok  «Lịch»: the review clause keeps review 15 with review 16 at run 131, the totals in words read 126 and 124, the two latest runs are 125 and 126 with the gap
+ok  «Lượt trước» names this run with its times, the item commit, the document check and the floor that stays, and says no model call and no fingerprint
+ok  «Lượt trước» carries the repair sentence of this run's read (the third file of the floor commit named), the carried block with the rewritten decision item and the run-125 history
+ok  «Lượt trước» re-verifies the still-open items by command (1755 in «Lịch», 1756 in the two archive rows, the +17 commit message, the three end labels of run 113) and ends with the application state
+ok  «Hạng mục đang làm»: AD-59 IN_PROGRESS, the document sentence inserted after the page sentence, the plan now names the page run of 127 and review 16 / ra 32 at 131
+ok  «Việc kế»: the plan head names the page run of 127 with the page files, the carried decision count 12 stands, review 16 and ra 32 open at 131
+ok  «Kế tiếp»: the run-126 segment appended to the last segment with the item commit, the names and the floor numbers
+ok  «Fingerprint runtime» stands as run 125 wrote it (no append this run)
+ok  «Sàn test»: the head keeps the floor head of run 125 (23:26 ngày 17/12/2026, cây 13eddc9) and its numbers 1319/798/521/43 and now names THREE files
+ok  «Sàn test»: the demoted run-124 entry and the older entries keep their text (the row only gained the third file in its head)
+ok  «Kiểm thử», «Lab», «Bộ đầy đủ có PostgreSQL» and the item summary row stand as run 125 wrote them
+ok  section 7: AD-59 still IN_PROGRESS with the documents named and the page run still to come
+ok  sheet: field 5 names the item commit over the records of run 125 with the fingerprint kept and the floor kept, field 10 the document progress, field 13 the handbook written before closing, field 14 the tools, field 15 the handoff to the page run
+ok  only fields 5, 10, 13, 14, 15 grew ({'5': 561, '10': 351, '13': 337, '14': 196, '15': 791}), field 10 within the cap of 700
+ok  checkpoint: written at 01:04 on 18/12/2026, priority of run 127 (the page that shows the note), the run-126 sentence before the run-125 sentence, review 16 and ra 32 at 131, the pointers of «Bắt đầu bằng» swapped
+ok  items 62: {'BLOCKED-OWNER': 3, 'DONE': 25, 'IN_PROGRESS': 1, 'OPEN': 33}
+ok  journal: the row of run 126 on top (6 cells), then the row of run 125 with the erratum under it, then run 124
+ok  part B: no decision row added by this run, the name count of the AD-59 rows is 13 (the number the carried item now states)
+ok  no measurement row and no fingerprint-table row added by this run (the archive gained the journal row only)
+ok  the lessons file untouched by this run (no lesson)
+ok  committed document check: tree 2d778ea uncommitted=0, 310 of 310 names, 29 statements ok
+ok  the working-tree check agrees (tree 44506d8 uncommitted=3, identical from line 2 on)
+ok  the handbook carries the five sections of docs/PR16-ONBOARDING.md in its order and a title naming AD-08, AD-59 and SAA-05
+ok  model calls before and after: 0
+ok  automation log: one IDENTICAL line, enabled 1, status active; the masked lock copy names item AD-59
+ok  runtime lock file carries 223 fingerprints, newest 8102935b98cf…, both checks APPROVED, no append log
+ok  the release of run 125 and the release of this run are both in the workspace logs
+ok  facts file agrees with the ledger: counters, item commit, floor, doccheck numbers, no append, items tally
+ok  the reader report of this run sits in the workspace tools and states the full coverage
+RESULT: spot check 39 ok, 0 red

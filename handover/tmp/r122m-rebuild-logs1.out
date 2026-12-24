@@ -1,0 +1,85 @@
+===== labrebuild-1-up.out (2 lines)
+PostgreSQL ready on 127.0.0.1:51500, database amc_test_auto
+For the test arm:  set -a; . '<env file>'; set +a; export AMC_TEST_PG=1 PYTHONPATH=.
+===== labrebuild-1-fp-check.out (10 lines)
+python                     : cpython-3.12.16
+packages equal to pins     : True
+fingerprint                : abed244c30bde083a70528bcbe0930aba33cffde131e76d56769f84ae614677c
+already recorded           : True
+released manifests         : 10 | contract names: 27
+adapters in this build     : 28 | distinct digests: 14
+recorded digests           : {'cpython-3.12.14': 14, 'cpython-3.12.16': 14}
+reviewed_runtime() now     : True
+frozen paths moved         : []
+RESULT: APPROVED
+===== labrebuild-1-migrate.out (15 lines)
+AMC schema version 27 ready
+AMC schema version 27 ready
+AMC schema version 27 ready
+AMC schema version 27 ready
+AMC schema version 27 ready
+AMC schema version 27 ready
+AMC schema version 27 ready
+> migrations/apply.py
+> migrations/apply.py --publish-registry catalog/research-strategy-v1.json
+> migrations/apply.py --publish-registry catalog/research-strategy-v2.json
+> migrations/apply.py --publish-registry catalog/landing-seo-v5.json
+> migrations/apply.py --publish-registry catalog/landing-seo-v6.json
+> migrations/apply.py --publish-registry catalog/video-storyboard-v1.json
+> migrations/apply.py --publish-registry catalog/video-storyboard-v2.json
+Migrations and releases are current.
+===== labrebuild-1-status.out (4 lines)
+usage: auto_lab.py [-h]
+                   {up,migrate,model-up,reset,run-begin,run-end,run-status,run-revoke,status,down,model-down}
+                   ...
+auto_lab.py: error: unrecognized arguments: --env-file C:/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/lab/auto.env
+===== argparse of auto_lab.py
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    commands = parser.add_subparsers(dest="command", required=True)
+    for name in ("up", "migrate", "model-up", "reset", "run-begin", "run-end", "run-status", "run-revoke"):
+        commands.add_parser(name, help=argparse.SUPPRESS).add_argument("--env-file", required=True)
+    commands.choices["migrate"].add_argument("--publish", action="append", default=[], help="publish one more release, as a repository path")
+    commands.choices["run-begin"].add_argument("--item", required=True, help="work item this run takes")
+    commands.choices["run-end"].add_argument("--token", required=True, help="the token run-begin printed for this run")
+    for name in ("status", "down", "model-down"):
+        commands.add_parser(name, help=argparse.SUPPRESS)
+    args = parser.parse_args()
+    try:
+        if args.command == "up":
+            up(args.env_file)
+        elif args.command == "migrate":
+            migrate(args.env_file, args.publish)
+        elif args.command == "model-up":
+            model_up(args.env_file)
+        elif args.command == "reset":
+            stop("model")
+            stop("database")
+            up(args.env_file)
+        elif args.command == "down":
+            stop("model")
+            stop("database")
+        elif args.command == "model-down":
+            stop("model")
+        elif args.command == "run-begin":
+            code, token = run_begin(args.env_file, args.item)
+            if token:
+                print("token=" + token)
+            return code
+        elif args.command == "run-end":
+            return run_end(args.env_file, args.token)
+        elif args.command == "run-status":
+            run_status(args.env_file)
+        elif args.command == "run-revoke":
+            return run_revoke(args.env_file)
+        else:
+            status()
+    except (RuntimeError, ValueError, OSError, subprocess.CalledProcessError) as exc:
+        detail = str(exc) if isinstance(exc, (RuntimeError, ValueError, OSError)) else f"Command failed: {' '.join(exc.cmd)}\n{exc.stderr}"
+        print(detail, file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

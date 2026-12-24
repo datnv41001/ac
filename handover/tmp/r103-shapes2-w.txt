@@ -1,0 +1,24 @@
+LEDGER 207: 
+LEDGER 208: Mỗi hạng mục khi bắt đầu có một bảng đủ 15 trường theo `AGENTS.md`, kèm mức ưu tiên, phụ thuộc và rủi ro. Khi hạng mục đóng, chuyển phiếu sang lưu trữ phần E.
+LEDGER 209: 
+LEDGER 210: ### AD-35 · Benchmark WF-03 với model trình diễn trên 10 brief, sau cổng đo của AD-46
+LEDGER 211: 
+LEDGER 212: Ưu tiên bậc 4, milestone M2. Phụ thuộc AD-34 (đã xong) và AD-46 (còn cổng đo trên bộ holdout). Rủi ro: đường chạy có mô hình dựng brief theo quy ước fixture nên brief holdout bị đổi nội dung; hoặc phép đo lỗi công cụ mà bị đọc thành lỗi của model.
+LEDGER 213: 
+LEDGER 214: | Trường | Nội dung |
+LEDGER 215: |---|---|
+LEDGER 230: | 15. Stop, rollback, handoff | Dừng khi sắp vượt ngân sách hoặc phép đo lỗi; hoàn nguyên bằng `git checkout`. Nếu cổng không đạt thì AD-46 giữ `IN_PROGRESS` và ghi nguyên nhân. Xong thì chuyển sang AD-36. Bàn giao ở lượt 20:56: AD-48 đo nguyên nhân mô hình không tất định; AD-49 chờ chủ dự án quyết về 10 brief bị từ chối. Câu cổng ở trường 8 cần viết lại theo kết luận của AD-48 hoặc được chủ dự án
+LEDGER 231: 
+LEDGER 232: ### AD-60 · MKT-14 ngoài tín hiệu nghiệm thu trong sandbox: nghiên cứu và danh sách chọn KOL/phương tiện, bản thảo với kiểm «giữ đúng phạm vi», hồ sơ thỏa thuận, hậu cần sự kiện và đo lường
+LEDGER 233: 
+LEDGER 234: Phiếu mở lúc 11:12 ngày 14/12/2026, trước khi viết mã. Khóa lượt lấy với mã `AD-60`.
+LEDGER 235: 
+LEDGER 236: Ưu tiên bậc 3, phần ngoài tín hiệu nghiệm thu của MKT-14; thứ tự của review 8 lần thứ 12 (AD-60, rồi AD-59). Phụ thuộc: brief truyền thông đã có (`AD-09`: `app/influence.py`, `migrations/influence/001_briefs.sql`), khách, thương hiệu, thành viên với vai nội bộ và vai khách, sự kiện audit, chính sách dòng (`member_role`, `client_scope`). Rủi ro: sản phẩm bị đọc là đã gửi thư, đã ký hợp đồng hay đã 
+ARCHIVE 696: 
+ARCHIVE 697: Fingerprint: chỉ ghi fingerprint do `auto_runtime_lock.py append` in ra. Trước khi cập nhật `main` lên GitHub, cần kiểm định lại đúng cây đó như đã làm ngày 10/12/2026.
+ARCHIVE 698: 
+ARCHIVE 699: | Lần | Commit | Interpreter | Fingerprint | Lý do |
+ARCHIVE 700: |---|---|---|---|---|
+ARCHIVE 701: | 6 | trước `256a424` (cây chưa commit lúc ghi fingerprint, được kiểm bởi bộ mặc định tại `256a424`) | cpython-3.12.16 | `16d6633c62e21bac0540c72b2776d4a0979d1fffa25129ed9246584dfbc6d6d5` | Dữ kiện của manifest đánh số theo thứ tự liệt kê; manifest ghi `claim_order` |
+ARCHIVE 702: | 5 | trước `00813faf` (cây chưa commit, được kiểm bởi bộ mặc định tại `00813faf`) | cpython-3.12.16 | `d3f4bb7cdf5b023b53c0357e17ce12c91df1e9acdb9e6c677a082b9fec379545` | Chính sách `review_plan_context` nhận JSON null là không có khối kế hoạch |
+ARCHIVE 703: | 4 | trước `5956cab4` (cây chưa commit, được kiểm bởi bộ mặc định tại `5956cab4`) | cpython-3.12.16 | `28c05fa38a965897f6454bf55c8a9d1aa1c52a4dce5152846e82f201168d712e` | Công cụ migration nhận lược đồ 27 |

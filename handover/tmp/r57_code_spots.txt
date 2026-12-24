@@ -1,0 +1,94 @@
+=== c3_projection.py router prefix + clarifications (255-296)
+23:router = APIRouter(prefix=ws.BASE + ws.BRAND + "/marketing", tags=["Knowledge-backed Marketing"])
+255:             raise
+256:         result = {"status":"needs_input", "guidance":[exc.detail]}
+257:         generic_unit = exc.detail == GENERIC_UNIT
+258:         if body.workflow in TASK_RELEASES and (generic_unit or (s.approver and exc.detail == "Revision lacks current approved authority")):
+259:             result["clarifications"] = c3_clarification.issues(s, body.claims)
+260:         return result
+261:     return {"status":"ready", "guidance":[]}
+262: 
+263: 
+264: @router.post("/clarifications/propose", status_code=201)
+265: def propose_unit(selection: Selection, correction: c3_clarification.Proposal, workspace=Depends(ws.writer)):
+266:     s = store(workspace, True)
+267:     describe(s, selection.target, lock=True)
+268:     resolve_brief(workspace, selection.workspace_brief_id)
+269: 
+270:     def check_selection():
+271:         try:
+272:             build(s, workspace, selection)
+273:         except HTTPException as exc:
+274:             if exc.status_code == 409 and exc.detail == GENERIC_UNIT:
+275:                 return
+276:             raise
+277:         conflict("Nhiệm vụ đã sẵn sàng. Kiểm tra lại thẻ giá cần sửa.")
+278: 
+279:     return c3_clarification.propose(s, correction, selection, check_selection)
+280: 
+281: 
+282: @router.post("/clarifications/approve")
+283: def approve_unit(decision: c3_clarification.Decision, workspace=Depends(ws.writer)):
+284:     s = store(workspace, True)
+285:     return c3_clarification.approve(s, decision)
+286: 
+287: 
+288: @router.get("/clarifications")
+289: def corrections(workspace_brief_id: Ref | None = None, offset: int = Query(0,ge=0), workspace=Depends(ws.reader)):
+290:     if workspace_brief_id:
+291:         resolve_brief(workspace, workspace_brief_id)
+292:     return c3_clarification.inbox(store(workspace,False),offset,workspace_brief_id)
+293: 
+294: 
+295: @router.post("/manifests", status_code=201)
+296: def create(body: Selection, workspace=Depends(ws.writer)):
+=== c3_studio_routes approvals
+21:from .security import current_user, require_tenant
+24:router = APIRouter(prefix="/api/tenants/{tenant_id}/deliverables/{did}/studio", tags=["Marketing Studio"])
+25:router.include_router(c3_strategy_handoff.router)
+26:router.add_api_route("/content-handoff/product-guide", start_guide, methods=["POST"])
+44:def scoped(db, user, tenant, did, role):
+45:    require_tenant(db, user, tenant, role)
+63:def proposals(run):
+67:def asset_digest(doc, run, group, fields):
+75:def signoffs(db, doc, run, *, lock_reviewers=False):
+93:def require_all_approved(db, doc, run, *, lock_reviewers=True):
+104:def present(db, doc, run):
+149:        "approvals": signoffs(db, doc, run) if bundle else {},
+158:def channel_spec(workflow, projection, ctx, customer):
+165:def view(tenant_id: str, did: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+166:    doc, run = scoped(db, user, tenant_id, did, "editor")
+185:def save(tenant_id: str, did: str, body: StudioEdit, user: User = Depends(current_user), db: Session = Depends(get_db)):
+186:    doc, run = scoped(db, user, tenant_id, did, "editor")
+237:@router.post("/approvals")
+238:def review_asset(tenant_id: str, did: str, body: StudioApproval, user: User = Depends(current_user), db: Session = Depends(get_db)):
+239:    doc, run = scoped(db, user, tenant_id, did, "admin")
+=== production approve (production_studios.py 286-313)
+286: 
+287: 
+288: @router.get("/{pid}/files/{filename}")
+289: def artifact(tenant_id: str, did: str, pid: str, filename: str, user: Actor, db: DB):
+290:     doc, _, store = scope(db, user, tenant_id, did, False)
+291:     item = get_package(store, doc, pid).result
+292:     if filename not in item["files"]:
+293:         missing()
+294:     return {**item["files"][filename], "base64": item["payloads"][filename]}
+295: 
+296: 
+297: @router.post("/{pid}/approve")
+298: def approve(tenant_id: str, did: str, pid: str, body: Verdict, user: Actor, db: DB):
+299:     doc, run, store = scope(db, user, tenant_id, did, True)
+300:     pkg = get_package(store, doc, pid)
+301:     verify_current(store, user, doc, run, pkg)
+302:     if body.expected_digest != pkg.result["digest"]:
+303:         raise HTTPException(412, "Review the exact rendered files")
+304:     if user.id == pkg.actor or not c3_reviewer.active_approver(db, tenant_id, user.id, lock=True):
+305:         conflict("A different active reviewer must inspect the produced files")
+306:     previous = approval(store, pkg, lock=True)
+307:     if previous:
+308:         if previous.actor != user.id or previous.result["note"] != body.note:
+309:             conflict("An active decision already exists for these files")
+310:         return {"receipt": previous.id, "digest": pkg.result["digest"]}
+311:     row = append_document(store, run, "studio_product_qa", "prod-qa:" + pid, {"digest": pkg.result["digest"], "note": body.note})
+312:     db.commit()
+313:     return {"receipt": row.id, "digest": body.expected_digest}

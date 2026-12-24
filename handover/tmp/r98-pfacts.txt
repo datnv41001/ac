@@ -1,0 +1,2 @@
+{'held_minutes': 156, 'clock_at_write': '21:27:52', 'stall_minutes': 145, 'arrivals': 7, 'run': 98, 'kind': 'failed: lock held, no verified result', 'reviews_moved_to': 99, 'head': 'd0488a6'}
+khi tiếp tục thì khóa đã 156 phút, quá hạn hai giờ, nên chốt ngay. Đã làm được và giữ lại 

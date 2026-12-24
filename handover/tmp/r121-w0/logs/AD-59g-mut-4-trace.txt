@@ -1,0 +1,6 @@
+RED
+swapped: module app.billing_balance.preview_change, Dependant .call, Dependant .call
+The subscription holds this plan or waits for it
+assert 'on this plan' in 'the subscription holds this plan or waits for it'
+ +  where 'the subscription holds this plan or waits for it' = <built-in method lower of str object at 0x0000021FCF142130>()
+ +    where <built-in method lower of str object at 0x0000021FCF142130> = 'The subscription holds this plan or waits for it'.lower

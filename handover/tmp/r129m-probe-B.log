@@ -1,0 +1,15 @@
+tree 253e07b, uncommitted=3 | probe: the three static files of ec7f755 (billing-desk.css, billing-desk.js, index.html), server code and tests of HEAD | tests/browser_product_guide.py alone, lab env sourced, AMC_TEST_PG=1, started 07:11:17 on 2026-12-18
+F                                                                        [100%]
+================================== FAILURES ===================================
+__________________________ test_guide_in_live_studio __________________________
+tests\browser_product_guide.py:85: in test_guide_in_live_studio
+    audit = capture(page, panel, folder, name, theme)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\browser_product_guide.py:43: in capture
+    assert not audit["failed"], audit["failed"]
+E   AssertionError: [{'label': 'Đối chiếu nguồn của hướng dẫn', 'tag': 'summary', 'color': 'rgb(244, 242, 251)', 'px': 16, ...}]
+E   assert not [{'label': 'Đối chiếu nguồn của hướng dẫn', 'tag': 'summary', 'color': 'rgb(244, 242, 251)', 'px': 16, ...}]
+=========================== short test summary info ===========================
+FAILED tests/browser_product_guide.py::test_guide_in_live_studio - AssertionE...
+1 failed in 14.27s
+pytest exit=1

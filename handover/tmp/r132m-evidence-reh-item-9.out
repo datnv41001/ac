@@ -1,0 +1,2 @@
+evidence of run 132: 31 files incl. summary-lines-132.txt and labels-132.txt; tools hashed: 76; evidence files hashed: 35; dry logs: 1; secret scan of this tool: 81 files read, 0 hits in files of this run, 0 old finding(s) listed for the owner
+skipped: ['skip backup-132.log (AD-61c-backup.log absent)', 'skip item-commit-132.txt (r132-item-commit.txt absent)', 'skip release-title-132.txt (r132-release-title.txt absent)', 'skip release-text-132.txt (r132-release-text.txt absent)']

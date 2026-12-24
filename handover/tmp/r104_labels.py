@@ -1,0 +1,22 @@
+"""Run 104: extract DAY, STARTED, AT, RELEASE from committed ledger, release log and lock copy.
+Usage: r104_labels.py <ledger> <release log> <lock copy>"""
+import re
+import sys
+from pathlib import Path
+
+ledger = Path(sys.argv[1]).read_text(encoding="utf-8")
+release = Path(sys.argv[2]).read_text(encoding="utf-8")
+lock = Path(sys.argv[3]).read_text(encoding="utf-8")
+prev = next(line for line in ledger.splitlines() if line.startswith("| Lượt trước |"))
+m = re.search(r"Lượt định kỳ (\d{4}-\d\d-\d\d), (\d\d:\d\d) đến (\d\d:\d\d):", prev)
+rel = re.search(r"nhả khóa lúc (\d\d:\d\d:\d\d)", release)
+lk = re.search(r"started=(\d{4}-\d\d-\d\d)T(\d\d:\d\d):\d\d", lock)
+assert m and rel and lk and m.group(1) == lk.group(1) and m.group(2) == lk.group(2), (m, rel, lk)
+print(f"DAY={m.group(1)}")
+cp = next(line for line in ledger.splitlines() if line.startswith("**Checkpoint cho lượt kế"))
+w = re.search(r"ghi lúc (\d\d:\d\d) ngày (\d\d/\d\d/\d{4})", cp)
+assert w and w.group(1) == m.group(3), (w and w.groups(), m.group(3))
+print(f"STARTED={m.group(2)}")
+print(f"AT={m.group(3)}")
+print(f"WRITTEN={w.group(2)}")  # the day of the write in dd/mm/yyyy
+print(f"RELEASE={rel.group(1)}")

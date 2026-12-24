@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r131_evidence.py", line 204, in <module>
+    assert len([x for x in copied if not x.startswith(("skip", "kept"))]) == N_COPIES + 4, "the files this tool wrote are not the four it announces besides the copies"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: the files this tool wrote are not the four it announces besides the copies

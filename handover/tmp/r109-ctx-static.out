@@ -1,0 +1,5 @@
+=== needle occurrences: 1 at [42635]
+…t of a
+     receipt file chosen here is computed by the browser: the file is not sent, only its digest. The totals are the server's, computed
+     when they are read. A declared outcome takes no change on this page yet: 【withdraw】ing one comes with the next version of the line. */
+  const subjectName=(id,found,written)=>{const p=found.find(p=>p.id===id);if(p)return 'Ứng viên: '+p.name;const d=written.find(d=>d.id===id);return d ? 'Bản thảo: '+d.t…

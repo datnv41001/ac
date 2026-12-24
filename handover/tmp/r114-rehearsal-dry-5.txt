@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r114.py", line 350, in <module>
+    assert ROW113.count(CELL_OLD) == 1 and f"| `{ITEM}` |" in ROW113 and ROW113.endswith(f"Lượt {RUN}: đóng `AD-60` ở mức L3 trong lab bằng hai số đo của lượt này |"), ROW113[-110:]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ` đến `-4` (không kể tệp chứa token) | Lượt 114: đóng `AD-60` ở mức L3 trong lab bằng hai số đo của lượt này |

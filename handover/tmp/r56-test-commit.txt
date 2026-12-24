@@ -1,0 +1,14 @@
+Add a negative test for the visit_id of the Landing form (matrix row 3)
+
+A real visit of another customer's landing in the same tenant, the visit of another user on the
+same distribution, and a visit that exists nowhere are refused with 409 and nothing is recorded
+(the measurement still counts one valid submission). The form of the flow is still accepted when
+it is sent again; a new request from the same visit would be a duplicate lead.
+
+PostgreSQL lab only (tests/test_storyboard_distribution.py). run_connected_distribution now also
+hands over the visitor's visit, the campaign, the measurement plan and the world of the second
+customer it builds for its own cross-customer check, because `start` cannot run twice for one
+customer. Nothing under app/ changed.
+
+In-memory mutation check: with the visitor comparison removed from intake, the test is red at its
+refusal assertion ([409, 200, 409]: the owner could submit a form on another user's visit).

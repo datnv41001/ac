@@ -1,0 +1,5 @@
+| Lượt | Hạng mục | Kết quả | Commit | Test | Việc kế |
+| Lần | Commit | Interpreter | Fingerprint | Lý do |
+| Bộ test | Kết quả |
+| Bộ mặc định trên SQLite, cây sạch `b9b207c` (commit của chín tệp hạng mục), xong lúc 00:29 ngày 16/12/2026 | 1253 phép thử thu thập, 769 đạt, 484 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (446,45 s). So với sàn trước đó (761 đạt, 477 bỏ qua): thêm 8 đạt và 7 bỏ qua, đều do tệp phép thử mới (các phép thử mới có nhánh PostgreSQL chỉ chạy trên lab, bỏ qua khi thiếu `AMC_TEST_PG`); sàn mới 1253, 769, 484, 43 |
+| Mục tiêu AD-59 phần một (`tests/test_billing_invoicing.py`, `tests/test_billing.py`, `tests/test_body_identifier_inventory.py`), SQLite rồi PostgreSQL lab, cây chưa commit lúc chạy được commit ở `b9b207c`, lượt 00:30 ngày 16/12/2026 | SQLite: 13 đạt, 11 bỏ qua (9,34 s); PostgreSQL lab (`AMC_TEST_PG=1`, env nạp trong subshell): 24 đạt (29,54 s); ruff đạt; fingerprint runtime `ca75c9b93a41` ghi lúc 00:17 trước khi migrate lab; lab đọc lại sau migrate (chỉ siêu dữ liệu): ba bảng mới bật và ép chính sách dòng, bốn hàm `SECURITY DEFINER`, phiên bản dòng thanh toán `[1, 2]` |

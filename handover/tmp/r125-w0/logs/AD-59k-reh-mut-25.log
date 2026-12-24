@@ -1,0 +1,33 @@
+tree 13eddc9 | probe_mutate.py test_a_refund_never_passes_what_was_recorded_as_success {"name": "write_refund", "old": "REFUSALS[\"refund_payment\"]", "new": "REFUSALS[\"refund_amount\"]"} | started 23:14:01
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_____________________________ test_probe[sqlite] ______________________________
+<string>:2: in test_probe
+    ???
+..\tmp\probe_mutate.py:93: in _probe
+    _test(**values)
+tests\test_billing_payments.py:498: in test_a_refund_never_passes_what_was_recorded_as_success
+    refused(api.post(path + f"/payments/{failed['payment']['id']}/refunds", headers=owner["headers"],
+tests\test_billing_payments.py:81: in refused
+    assert word in response.json()["detail"].lower(), response.json()["detail"]
+E   AssertionError: Số hoàn tiền không vượt số đã ghi là thành công của lần thanh toán
+E   assert 'chỉ hoàn tiền cho' in 'số hoàn tiền không vượt số đã ghi là thành công của lần thanh toán'
+E    +  where 'số hoàn tiền không vượt số đã ghi là thành công của lần thanh toán' = <built-in method lower of str object at 0x000002400F57F630>()
+E    +    where <built-in method lower of str object at 0x000002400F57F630> = 'Số hoàn tiền không vượt số đã ghi là thành công của lần thanh toán'.lower
+____________________________ test_probe[postgres] _____________________________
+<string>:2: in test_probe
+    ???
+..\tmp\probe_mutate.py:98: in _probe
+    raise AssertionError("the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)")
+E   AssertionError: the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)
+============================== warnings summary ===============================
+..\..\..\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:915
+  C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:915: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; agency_fixtures
+    self.import_plugin(import_spec, consider_entry_points=True)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED ::test_probe[sqlite] - AssertionError: Số hoàn tiền không vượt số đã g...
+FAILED ::test_probe[postgres] - AssertionError: the test stayed green with th...
+2 failed, 1 warning in 5.47s
+pytest exit=1

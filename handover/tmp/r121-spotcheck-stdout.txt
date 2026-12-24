@@ -1,0 +1,45 @@
+ok  two commits after e10d011 in the order item, records (2)
+ok  item commit is 9e40027 and records commit is 52416d8
+ok  item commit carries exactly the item files (['tests/test_billing_balance.py'])
+ok  the item commit only adds test functions (4 added, none removed) and they match the facts
+ok  records commit touches the three record documents ['docs/AMC-AUTO-DEV-ARCHIVE.md', 'docs/AMC-AUTO-DEV-LEDGER.md', 'docs/AMC-AUTO-DEV-LESSONS.md']
+ok  archive of the records commit only gains lines ([['5', '0']])
+ok  branch main, tree clean, no lock, backup == HEAD (52416d8)
+ok  counters [121, 119, 2, 27, 6, 22]
+ok  «Lịch»: runs 120 and 121, totals in words, next review 123, next rà 32 at 131
+ok  «Lượt trước» names this run with its times, the piece, the mutations, the journey, no fingerprint and no migrate
+ok  «Hạng mục đang làm»: AD-59 IN_PROGRESS, the tests and mutations of part two, the journey fixed, the plan of run 122 opens part three
+ok  «Việc kế»: the plan of run 122 (part three: the sheet first, migration 004_payments.sql, one fingerprint, the lab branch, then the page), the opening names the fixed journey and 9 decisions, the model sentences r119, r121+r118, r120 once each
+ok  «Fingerprint runtime» is UNCHANGED: still abed244c30bd no. 220 from run 119 (the row is byte-identical to the previous commit's row)
+ok  «Sàn test» moved its head to the tree 9e40027 with the new floor 1275/778/497/43 and keeps the «Trước đó» chain of run 119
+ok  «Kiểm thử» moved its head to the same floor and demotes the old head with its own reason
+ok  section 7: AD-59 still IN_PROGRESS with the tests and mutations of part two and only part three owed
+ok  sheet: field 5 names the tree (or the item commit) with the fingerprint kept, field 10 the progress, the journey sentence and the not-made list, field 11 the mutation note, field 15 the handoff to run 122
+ok  the not-made list of field 10 stands once in the ledger (seed 3 doubles it)
+ok  the journey sentence of field 10 is the file's text (read from the facts, once)
+ok  the caps of review 12 hold: field 10 and field 11 grew within 700 and 500 whole-run characters (measured, from the facts)
+ok  checkpoint: written at 09:36 on 16/12/2026, priority of run 122 (part three: the sheet first, migration 004_payments.sql, one fingerprint, the lab branch, then the page), r78.py once, r120.py once (r117 moved to the general list), the run-121 sentence before the run-120 sentence
+ok  the repairs of run 120 stay repaired: the lab row names the billing line at level 3 with its re-read, the «Kiểm thử» row names the AD-59 sheet in section 8, r78.py once in the checkpoint
+ok  the repair of this run's full read stands: the amendment sentence of «Hạng mục đang làm» names four sheet amendments with the one of run 119, «Lượt trước» tells the repair and the report-only findings
+ok  «Lượt trước» tells the two repairs of the lab-only tests exactly when the pre-lock rehearsal logs were there (numbers from the facts)
+ok  a parked agent is named with its status and the totals of the system notification, never as failed
+ok  «Lượt trước» names the three agents of the run in the shapes the facts hold (a failed one with its status, no invented numbers)
+ok  section 9: the M3 sentence repaired earlier stays
+ok  the repairs of runs 117 and 118 stay repaired: «Chưa có người chấm.» once, «không tự tạo lịch mới» once in the checkpoint, the risk row still open
+ok  items 62: {'BLOCKED-OWNER': 3, 'DONE': 25, 'IN_PROGRESS': 1, 'OPEN': 33}
+ok  journal: the row of run 121 on top (6 cells), the row of run 120 under it
+ok  decision: the journey row of part two on top (6 cells, day 16/12/2026), the design row of 16/12/2026 under it
+ok  fingerprint table: STILL 220 on top, run 119's row byte-for-byte (no record this run)
+ok  measurements of this run: the targeted tests, the mutations and the default suite (run 120's rows stay)
+ok  last lesson 169. M (one more than run 120's last lesson 168, signed with this run)
+ok  default log: tree 9e40027 uncommitted=0, exit 0, the floor numbers of the ledger (1275/778/497/43)
+ok  targeted logs: SQLite 22 passed 24 skipped on tree e10d011+tests uncommitted=1, lab 46 passed on tree 9e40027 uncommitted=0, no migrate log
+ok  lab mutation log AD-59g-mut-lab-1.log: first line names the tree 9e40027, 17 mutants all KILLED, 3 controls SURVIVED, tree unchanged, exit=0, the RESULT line of the facts
+ok  the SQLite arm of the driver (AD-59g-mut-sqlite-2.log) exists and carries the verdict of the facts (13 of 17, no exit line in the log)
+ok  runtime lock record: 220 fingerprints, newest abed244c30bd from run 119, the checks APPROVED, no append log
+ok  ruff and the write: ruff clean when the item commit exists, the write completed
+ok  lock copy and release log: item AD-59, own token masked, run-end
+ok  facts file agrees with the ledger: counters, tree, item commit or none, floor or running state, fingerprint unchanged, journey counts
+ok  model calls before and after: 0
+ok  token scan of the run is CLEAN (the token lives only in the run-begin record)
+RESULT: spot check 44 ok, 0 red

@@ -1,0 +1,1 @@
+written | feedback 32106 -> 33462 bytes | index 20315 -> 20690 bytes | pointer tail:  the token line against the run-begin record), spot-check expectations measured again (three typed ones wrong)

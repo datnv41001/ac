@@ -1,0 +1,1 @@
+Docker Desktop vẫn chưa được mở lại từ 13:20 nên lab chưa dựng lại được, không chạy được nhánh PostgreSQL lab, không lấy khóa, không sửa sổ, không commit

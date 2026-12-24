@@ -1,0 +1,60 @@
+seeds read from r131_spotcheck.py: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+token scan already done this run (its file on disk)post driver exit 0
+seeds read from r131_spotcheck.py: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+token scan already done this run (its file on disk)post driver exit 0
+tic stand-in for the token scan of the real W (still running) || 0 files scanned || SCAN clean
+spot check exit 0 | RESULT: spot check 66 ok, 0 red
+
+seeds bound to one shape: {5: 'HI', 6: 'HI', 7: 'HI', 9: 'not HI', 12: 'HI'} | the real run has an item commit: True
+seed 1: exit 0 | RED seed 1: 2 of 66 checks went red
+seed 2: exit 0 | RED seed 2: 1 of 47 checks went red
+seed 3: exit 0 | RED seed 3: 1 of 66 checks went red
+seed 4: exit 0 | RED seed 4: 1 of 66 checks went red
+seed 5: exit 0 | RED seed 5: 1 of 66 checks went red
+seed 6: exit 0 | RED seed 6: 1 of 47 checks went red
+seed 7: exit 0 | RED seed 7: 1 of 66 checks went red
+seed 8: exit 0 | RED seed 8: 1 of 66 checks went red
+seed 9: exit 1 | AssertionError: the seed-9 fault is not plantable on this ledger
+seed 10: exit 0 | RED seed 10: 1 of 66 checks went red
+seed 11: exit 0 | RED seed 11: 1 of 66 checks went red
+seed 12: exit 0 | RED seed 12: 1 of 66 checks went red
+evidence exit 0 | evidence of run 131: 35 files incl. summary-lines-131.txt and labels-131.txt; tools hashed: 3; evidence files hashed: 69; dry logs: 1; token scan: 98 files read, 0 hits outside the known lock copies || skipped: []
+post-release steps done
+===== spotcheck-131-seeded.txt
+RED seed 1: 2 of 66 checks went red
+seed 1 exit 0
+RED seed 2: 1 of 47 checks went red
+seed 2 exit 0
+RED seed 3: 1 of 66 checks went red
+seed 3 exit 0
+RED seed 4: 1 of 66 checks went red
+seed 4 exit 0
+RED seed 5: 1 of 66 checks went red
+seed 5 exit 0
+RED seed 6: 1 of 47 checks went red
+seed 6 exit 0
+RED seed 7: 1 of 66 checks went red
+seed 7 exit 0
+RED seed 8: 1 of 66 checks went red
+seed 8 exit 0
+AssertionError: the seed-9 fault is not plantable on this ledger
+seed 9 exit 1 — bound to the other shape: the spot check refuses to plant it
+RED seed 10: 1 of 66 checks went red
+seed 10 exit 0
+RED seed 11: 1 of 66 checks went red
+seed 11 exit 0
+RED seed 12: 1 of 66 checks went red
+seed 12 exit 0
+===== agent evidence tool
+agent evidence exit 0
+a file marked NOTE is the main session's factual note about an agent that stopped before returning a report — not an agent report
+391db31fddead477595f9f1e6f4d9957ac2067ad16d5ac630da60a01164b5aff  evidence/AD-61/agent-131-read.txt  <-  $W/tmp/agent-131-read.txt  (180670 bytes; the reader agent)
+f2fd3fcd6097009ce2d9884c18c5d6afc39e1357fcd271c1186deca80d3f2b05  evidence/AD-61/agent-131-tests.txt  <-  $W/tmp/agent-131-tests.txt  (16894 bytes; the tests agent)
+8749048783890de394679ed46b6ac68f337a12d0aa5b9292b5eadaee30c95057  evidence/AD-61/agent-131-review.txt  <-  $W/tmp/agent-131-review.txt  (20613 bytes; the review agent)
+99da708ddf79ba7ddfbb981a84c042bcd4367684076ea2a6570b6e611f997f6f  evidence/AD-61/agent-131-records-STOPPED.txt  <-  $W/tmp/agent-131-records-STOPPED.txt  (3415 bytes; NOTE of the main session about the records agent: it stopped on the model provider's usage limit and returned no final report)
+2941cda246e1c52fc4d67ecbcd13c80aebf062dbc88fb9c0dd041dfc826bf0fc  evidence/AD-61/agent-131-review-final.txt  <-  $W/tmp/agent-131-review-final.txt  (3261 bytes; the review agent)
+bcd5323908d4dc12e3a9212f4193462a84d054e30a3f27e518f36fe22dd96550  evidence/AD-61/agent-131-tests-final.txt  <-  $W/tmp/agent-131-tests-final.txt  (2538 bytes; the tests agent)
+685eba3a743acfd9bfc4adaacb01f7c835d12200952bebdc64eb1951351e597d  evidence/AD-61/agents-usage-131.txt  <-  written by $W/tmp/r131m_usage_evidence.py (sha256 1bd4ec408bf053d85028b0c0a01f6eb9894846747f01d2df9becf84efcb7de16); numbers summed from the application's records, cross-checked by assertions
+agent reports of run 131 in the evidence: 5 report(s) + 1 note(s) + 1 usage file(s) + agent-131-reports-sha256.txt
+===== evidence folder of the temp W: 77 files | agent-131-*: 7
+REHEARSAL 5 DONE

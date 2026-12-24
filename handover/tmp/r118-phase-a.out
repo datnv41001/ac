@@ -1,0 +1,13 @@
+A start 03:02:18
+run-begin exit 0
+lock taken 03:02:18
+lock copied with the token masked: item AD-59 started 2026-12-16T03:02:18 -> AD-59d-lock.txt
+automation IDENTICAL lines: 1
+RESULT: APPROVED
+ M tests/test_billing_invoicing.py
+sqlite targeted exit 0
+SKIPPED [1] tests\test_billing_invoicing.py:590: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_invoicing.py:594: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+12 passed, 15 skipped in 10.01s
+pytest exit=0
+A end 03:02:36

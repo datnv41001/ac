@@ -1,0 +1,1 @@
+AD-59 part three except tests: app/billing_payments.py (the two copies of the guard of write_run removed, six lines; behaviour unchanged; the mutation of the guard was masked by its copies) — the tests of tests/test_billing_payments.py are outside the fingerprint

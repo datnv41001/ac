@@ -1,0 +1,39 @@
+SECTION 8 HEADINGS:
+### AD-35 · Benchmark WF-03 với model trình diễn trên 10 brief, sau cổng đo của AD-46
+FIELD 15 ROWS IN THE WHOLE LEDGER:
+| 15. Stop, rollback, handoff | Dừng khi sắp vượt ngân sách hoặc phép đo lỗi; ho
+AD-09 HEADINGS IN THE LEDGER:
+LƯỢT TRƯỚC HEAD (260 chars): | Lượt trước | Lượt định kỳ 2026-12-13, 13:34 đến 14:04: `AD-09` (DONE), không gọi mô hình. Giao diện của module PR & Influence trong workspace với hành trình Chromium (`652e8fa`) và hai dòng tài liệu MKT-14 (`4983d31`), rồi đối chiếu sáu tiêu chí của giai đoạ
+BLOCK: heading at 1168, part F at 1198, lines 30
+FIELD 1. Task ID: 132 chars | 'lượt 14:04' at [] | tail: …| 1. Task ID | AD-09. Mỗi lượt của hạng mục lấy khóa với mã `AD-09`; nhãn `AD-09a`, `AD-09b` chỉ dùng trong tên log và bằng chứng. |
+FIELD 2. Background: 1462 chars | 'lượt 14:04' at [] | tail: …t, các hàm của chính sách dòng (`member_role`, `client_scope`), khóa chống gửi trùng và mẫu một module của giai đoạn này (thương mại, hỗ trợ sự cố). |
+FIELD 3. Business objective: 573 chars | 'lượt 14:04' at [] | tail: …rief khi mọi mục đều đã được duyệt ở bản hiện tại; sau khi bàn giao brief không đổi nữa. Người liên hệ của khách khác không đọc và không duyệt được. |
+FIELD 4. Canonical references: 650 chars | 'lượt 14:04' at [] | tail: … có người liên hệ của khách ký theo bản); `migrations/support_desk/001_incidents.sql` và `app/support_desk.py` (mẫu mục thuộc khách và thương hiệu). |
+FIELD 5. Current baseline commit: 151 chars | 'lượt 14:04' at [] | tail: … 5. Current baseline commit | `main` tại `06fe340` (đầu lượt); sàn bộ mặc định đo trên cây `10f6481`, bộ đầy đủ có PostgreSQL đo trên cây `d70af2d`. |
+FIELD 6. Scope: 1104 chars | 'lượt 14:04' at ['886'] | tail: …Brief truyền thông và quyền duyệt» cho nhân viên và cho người liên hệ của khách, màn `influence` trong workspace, trang brief với thao tác theo vai. |
+FIELD 7. Non-scope: 630 chars | 'lượt 14:04' at [] | tail: …a agency trước khi thương hiệu duyệt. Không gửi thư, không liên hệ KOL, không gọi mô hình, không đổi số lược đồ, không đụng nguồn đóng băng ở mục 6. |
+FIELD 8. Functional requirements: 1060 chars | 'lượt 14:04' at [] | tail: …hông thêm, không sửa, không duyệt bản mới (409). Trạng thái «đã duyệt» và «sẵn sàng bàn giao» tính lúc đọc, không lưu. Giờ theo đồng hồ của máy chủ. |
+FIELD 9. Technical constraints: 798 chars | 'lượt 14:04' at [] | tail: …ng dữ liệu thử tổng hợp; không in ENVFILE. Chạy nhánh PostgreSQL lab của tệp phép thử mới; bộ PostgreSQL đầy đủ chỉ chạy lại khi kết thúc giai đoạn. |
+FIELD 10. Acceptance criteria: 1774 chars | 'lượt 14:04' at ['1494'] | tail: …,923; không cuộn ngang; giảm chuyển động); bộ mặc định trên sàn; sáu tiêu chí của giai đoạn đối chiếu ở «Kết quả» dưới đây; đóng ở mức L3 trong lab. |
+FIELD 11. Test requirements: 1641 chars | 'lượt 14:04' at ['1151'] | tail: …lịch sử các bản không hiện nội dung bản cũ) và sáu lỗi của phép thử (hai lỗi dùng API locator, hai lỗi thứ tự bước, hai lỗi biến trỏ trang đã đóng). |
+FIELD 12. Security requirements: 693 chars | 'lượt 14:04' at [] | tail: …i liên hệ của khách ghi được lần duyệt; mỗi thao tác ghi của nhân viên có một sự kiện audit; không trường nào nhận bí mật; không ghi bí mật vào log. |
+FIELD 13. Documentation requirements: 323 chars | 'lượt 14:04' at [] | tail: … của mục và về lượt bàn giao), phần D (số đo và fingerprint); khi đóng: dòng MKT-14 ở `docs/IMPLEMENTATION_STATUS.md` và `docs/PR9-TRACEABILITY.md`. |
+FIELD 14. Required evidence: 705 chars | 'lượt 14:04' at ['382'] | tail: …ây đã commit), `closing-facts-72.json`, `summary-lines-72.txt`, công cụ của lượt trong danh sách hash; `$W/logs/AD-09c-*` (không kể tệp chứa token). |
+FIELD 15. Stop, rollback, handoff: 1541 chars | 'lượt 14:04' at ['1256'] | tail: …oạn ở lưu trữ phần A) rồi làm `AD-19`, theo lời bàn giao ở dòng «Việc kế»; phần ngoài tín hiệu nghiệm thu của MKT-14 lập hạng mục riêng khi bắt đầu. |
+BLOCK LINES (first 50 chars):
+'### AD-09 · MKT-14 PR & Influence trong sandbox: b'
+''
+'Đóng ở lượt định kỳ 14:04 ngày 13/12/2026. Mức đạt'
+''
+'Phiếu mở lúc 11:22 ngày 13/12/2026, trước khi viết'
+''
+'Ưu tiên bậc 4, giai đoạn bốn module trong sandbox '
+''
+'| Trường | Nội dung |'
+'|---|---|'
+…
+''
+'**Kết quả.** Đóng ở mức L3 trong lab trong lượt có'
+''
+'**Thách thức dành cho người phản biện.** (1) Một m'
+''

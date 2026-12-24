@@ -1,0 +1,58 @@
+AD-00 | Nền: nhánh, khóa runtime, lab, sổ, lịch | DONE
+AD-01 | 1 · Lượt chạy mô hình địa phương đầu tiên cho run WF-03 của kế hoạch Hà Nội v1 | DONE
+AD-02 | 1 · QA, chia sẻ đúng tài liệu của lượt chạy; từ bản người nhận lần về v1 sau khi tải lại | DONE
+AD-03 | 1 · Ghi bằng chứng truy nguồn vào tài liệu | DONE
+AD-04 | 2 · Đối chiếu 8 phép thử âm bắt buộc với test hiện có | DONE
+AD-05 | 2 · Viết phép thử âm còn thiếu theo AD-04, sửa lỗi lộ ra | DONE
+AD-06 | 3 · SAA-09 Support/Admin (sandbox) | DONE
+AD-07 | 3 · AGY-03 Commercial (sandbox) | DONE
+AD-08 | 3 · SAA-05 Subscription & Billing (sandbox, không PSP) | DONE
+AD-09 | 3 · MKT-14 PR & Influence (sandbox) | DONE
+AD-10 | 4 · Ma trận 49 module × tín hiệu nghiệm thu × test; đối chiếu thêm 18 nhóm nghiệp vụ (phần F) và danh mục kiểm hệ thống AI (phần H) của Master Instructions | OPEN
+AD-11 | 4 · Test nghiệm thu cho dòng còn thiếu theo AD-10 | OPEN
+AD-12 | 4 · Ma trận 24 workflow × "Đầu ra và phép kiểm kế tiếp" | OPEN
+AD-13 | 4 · Test cho phép kiểm workflow còn thiếu theo AD-12 | OPEN
+AD-14 | 5 · Sự kiện audit kháng can thiệp (chuỗi băm, kiểm thiệt hại) | OPEN
+AD-15 | 5 · Lọc bí mật và dữ liệu cá nhân trong log và response lỗi | OPEN
+AD-16 | 5 · Kiểm kê hạn mức tần suất và quota ở endpoint nhạy cảm | OPEN
+AD-17 | 5 · Cấu hình header bảo mật và cookie cho triển khai sau proxy | OPEN
+AD-18 | 5 · Danh sách bên thứ ba, giấy phép, SBOM từ gói đã cài | OPEN
+AD-19 | 5 · Threat model cho bốn module mới của giai đoạn 3 | IN_PROGRESS
+AD-20 | 6 · Nghiên cứu có mục tiêu: nhu cầu người dùng, nghiệp vụ phòng marketing và agency, phương pháp marketing, sản phẩm cạnh tranh, kiến trúc agent, context engineering, RAG, tool calling, MCP, đánh giá và định tuyến model | OPEN
+AD-21 | 6 · Hạng mục sinh ra từ nghiên cứu | OPEN
+AD-22 | 7 · Dọn mã chết và trùng lặp có bằng chứng | OPEN
+AD-23 | 7 · Hiệu năng truy vấn có đo trước và sau | OPEN
+AD-24 | 8 · Báo cáo sẵn sàng phát hành V1 cho chủ dự án | OPEN
+AD-25 | 1 · Đo độ ổn định của WF-03 trên cùng một nội dung brief: năm lần chạy, giữ mọi lần trả về đầu. 5/5 run hoàn thành, 0 lần gọi lỗi, 15 lần gọi; 5/5 bản phải sửa trước khi ký; cả sáu trường do mô hình viết đều khác đề xuất tất định ở cả năm lần. Dụng cụ: `tests/browser_strategy_stability.py`, `scripts/strategy_stability.py` | DONE
+AD-26 | 6 · Kiểm kê 9 màn theo ba cấp người dùng: người phổ thông, chuyên gia, chủ doanh nghiệp | OPEN
+AD-27 | 6 · Màn Tổng quan cho chủ doanh nghiệp: tiền chi, việc xong và đang làm, khách, doanh thu, rủi ro, việc cần quyết | OPEN
+AD-28 | 6 · Tư vấn bằng ngôn ngữ tự nhiên: yêu cầu → hiểu mục tiêu → đề xuất → kế hoạch → nhiệm vụ | OPEN
+AD-29 | 9 · Liên kết gãy trong tài liệu: `research/AMC-APPLIED-SOURCES.md` và `research/PRODUCT_OPPORTUNITIES.md` được 8 tệp dẫn tới, và 9 đường dẫn `research/amc-sales-*` trong `HANDOFF.md`, không có trong checkout | OPEN
+AD-30 | 4 · Cập nhật sổ năng lực có sẵn cho từng invocation có adapter thật theo 16 tiêu chí ở phần H của Master Instructions; so với baseline tất định khi phù hợp | OPEN
+AD-31 | 4 · Bản đồ 10 hành trình người dùng (phần G) ↔ module ↔ workflow ↔ mức L ↔ gap; fixture đa ngành | OPEN
+AD-32 | 6 · Kiểm kê bộ chuẩn bị pilot mà lộ trình ghi là đã có (Kit 00–06, rubric 10 mục, workbook chi phí): tệp nào thật sự có trong checkout; đối chiếu với danh mục chuẩn bị L4 đến L6 ở phần K | OPEN
+AD-33 | 0 · Kiểm chứng cơ chế vận hành theo mười điểm của chủ dự án ngày 11/12/2026: phục hồi bundle, bộ đếm lượt, dữ liệu ngoài bundle, kiểm kê test bỏ qua, gói quyết định, bảng chứng cứ lịch | DONE
+AD-34 | 4 · Kiểm kê tài sản đánh giá AI có sẵn (`docs/evaluation`, `tests/evaluation`, sổ năng lực) rồi thiết kế AMC AI Capability Benchmark theo 21 tiêu chí, dùng lại bộ holdout và công cụ đo có sẵn. Đã làm ở lượt 19:58: `docs/AMC-AI-CAPABILITY-BENCHMARK-DESIGN.md` | DONE
+AD-35 | 4 · Chạy benchmark với model trình diễn trên bộ holdout có sẵn; phân tích giới hạn của model; so với baseline tất định. Đã làm ở lượt 20:56: đo 8 brief WF-03 (5 brief đóng băng, 3 brief holdout), mỗi brief ba lần, 72 lượt gọi; báo cáo `docs/AMC-AI-CAPABILITY-BENCHMARK-RESULTS.md` | BLOCKED-OWNER
+AD-36 | 4 · Hoàn tất gói XD-02 "model mạnh hơn và phần cứng": so local, API, hybrid theo phần cứng, chất lượng, chi phí, quyền truy cập; tra giá hiện hành và ghi nguồn | DONE
+AD-37 | 4 · Phân loại sâu phần test bỏ qua còn lại sau kiểm kê: tầm quan trọng theo module, điều kiện chạy, test quan trọng nên đưa vào bộ mặc định | OPEN
+AD-38 | 4 · Kiểm kê các tệp phép thử mà bộ mặc định không thu thập vì tên không theo mẫu `test_*.py`. Đo ngày 11/12/2026: 129 tệp, trong đó 22 tệp có hàm test với 29 hàm; đối chiếu với `.github/workflows/ci.yml` | OPEN
+AD-39 | 1 · Vòng đời run và màn bàn giao sau khi chia sẻ: run chuyển trạng thái khi tài liệu của nó được duyệt và chia sẻ; khối `provenance` của `GET …/content-handoff` có kế hoạch đã duyệt, biên nhận xếp việc và bản người nhận | OPEN
+AD-40 | 2 · Phép thử quyền đọc kế hoạch của người nhận bản chia sẻ: ghi nhận hành vi hiện tại vào bộ mặc định (chỉ thấy sáu trường công khai; kho kế hoạch chỉ nhận bốn vai trò nội bộ owner, admin, editor, viewer) và đề xuất nếu chủ dự án muốn khác | OPEN
+AD-41 | 2 · Chạy các kiểm tra nâng cấp và phục hồi `tests/check_*.py` với lược đồ 27, trên một cơ sở dữ liệu tạm trong container lab, sau khi đọc kỹ phạm vi `docker exec` của từng script | OPEN
+AD-42 | 1 · Khách duyệt hoặc từ chối bản bàn giao: admin cấp quyền qua `PUT …/members/{uid}/review-rights`, khách nhận, bình luận, quyết định; kết quả về agency | OPEN
+AD-43 | 5 · Sửa hồi quy chia sẻ trên PostgreSQL do chính sách `review_plan_context` của migration 027: bản chia sẻ không có khối kế hoạch trả 500, vì ORM ghi JSON null và toán tử `-` báo lỗi trên scalar | DONE
+AD-44 | 5 · Ba phép thử chạy mã của revision lịch sử không chạy trên lược đồ 27: mã cũ từ chối khởi động ở cổng lược đồ. Lượt 15:53 thử nới cổng trong bản sao giải nén: mã cũ khởi động được, nhưng ba phép thử vẫn lỗi vì hai khác biệt chưa giải thích (plan do mã cũ tạo ra có `intake_contract`; lần ghi landing của mã cũ không bị từ chối bằng `55000`). Bước kế: chạy lại với bản sao đã nới cổng trên một cơ sở dữ liệu trống ở lược đồ 27 để tách nguyên nhân môi trường khỏi mã | OPEN
+AD-45 | 2 · Hệ quả triển khai của lược đồ 27: mã hiện tại chỉ nhận đúng lược đồ 27, các bản trước đó nhận tới 26, nên một lần nâng cấp phải dừng bản cũ trước khi migrate; thời lược đồ 26 mã khi đó nhận cả 25 lẫn 26 nên nâng cấp lần lượt được | OPEN
+AD-46 | 5 · Thứ tự dữ kiện trong snapshot đã duyệt theo mã hiệu revision (`sorted(claims)` ở `app/business_knowledge.py`), không theo thứ tự trong brief; cùng một nội dung brief cho hai cách đánh số F1, F2 và hai đầu vào mô hình khác nhau. Đã quyết và sửa ở lượt 20:26 (commit `256a424`): manifest mới đánh số theo thứ tự liệt kê và ghi khóa `claim_order`; manifest cũ đọc theo thứ tự mã hiệu như lúc tạo; phép thử `tests/test_c3_fact_order.py` thuộc bộ mặc định. Đo lại trên ba brief WF-03 của bộ holdout ở lượt 20:56, mỗi brief ba lần: nhãn F theo thứ tự brief ở 3/3 brief; director và research mỗi vai một phiên bản đầu vào ở 3/3 brief | DONE
+AD-47 | 5 · `auto_lab.py run-status` sập (mã thoát 1) khi được gọi với `-X utf8` trong lúc một tiến trình Python được liệt kê có ký tự không phải ASCII trên dòng lệnh. Đã sửa ở lượt 19:40: PowerShell được đặt ghi UTF-8, công cụ đọc byte và giải mã UTF-8 với thay thế ký tự lỗi, trả rỗng khi lệnh lỗi hoặc thiếu PowerShell; `tests/test_auto_lab.py` thuộc bộ mặc định | DONE
+AD-48 | 5 · Mô hình ghim không tất định: cùng một thân yêu cầu cho hai đầu ra khác nhau ở 8 cặp vai × brief trên 6/8 brief (đo ở AD-35, 72 lượt gọi); vai director không đổi. Đã đo thẳng ở lượt 21:45 (30 lượt gọi): đầu ra phụ thuộc trạng thái bộ nhớ đệm prompt của máy chủ, không phụ thuộc lấy mẫu | DONE
+AD-49 | 5 · 10/25 brief WF-03 của bộ holdout `tests/evaluation/c3/holdout-v1.json` (hai nhóm người `service` và `inhouse`) không vào được quy trình: đơn giá dùng đơn vị bán «service», sản phẩm trả lời «Approve a price or applicability revision with an exact selling unit, such as machine or participant» (đo ở AD-35) | BLOCKED-OWNER
+AD-50 | 5 · Đề xuất từ AD-48: cổng nối yêu cầu máy chủ mô hình không dùng bộ nhớ đệm prompt (`cache_prompt: false`) ở lần chạy nghiệm thu, để cùng một yêu cầu cho cùng một đầu ra bất kể lịch sử máy chủ. `app/workforce_gateway.py` là tệp đóng băng ở mục 6 | BLOCKED-OWNER
+AD-51 | 5 · Thứ tự các thuộc tính trong schema của yêu cầu đổi đầu ra của mô hình (đo ở AD-35, lượt 22:15): máy chủ buộc đầu ra liệt kê các thuộc tính theo đúng thứ tự trong yêu cầu; cùng một yêu cầu theo digest chuẩn cho hai đầu ra khác nhau khi đổi thứ tự khóa (kiểm ở `seller-01-research-1` và `seller-01-strategy-1`). Ứng dụng đọc thân yêu cầu từ PostgreSQL `jsonb` nên đang nhận thứ tự này từ cách nơi lưu trữ sắp khóa, không từ một quyết định trong mã; digest chuẩn của benchmark không thấy khác biệt này | OPEN
+AD-52 | 2 · Trạng thái tenant tạm ngưng: mọi thao tác bị từ chối, kèm phép thử fail closed. Yêu cầu 6 của danh sách phép thử âm bắt buộc giả định có trạng thái này, mà mã chưa có (mô hình `Tenant` chỉ có `id`, `name`, `mode`, `created_at`) | OPEN
+AD-53 | 2 · Server thật của lab (uvicorn trên Windows) đóng một số kết nối thay vì trả 500 khi yêu cầu có thân gặp lỗi bất ngờ | OPEN
+AD-54 | 2 · Lịch sử duyệt sắp theo `created_at` rồi theo `id` (UUID ngẫu nhiên): hai sự kiện trong cùng một bước đồng hồ bị sắp ngẫu nhiên | OPEN
+AD-55 | 4 · Chạy lại bộ mặc định có nhánh PostgreSQL đầy đủ (`AMC_TEST_PG=1`) trên cây sau M3 ở lược đồ 27, ghi số đo vào mục 0 và lưu trữ phần D | DONE
+AD-56 | 4 · Bộ nhận webhook đầu tiên theo điều lệ (`docs/PRODUCT_SPEC_V1.md`: tuyến `POST /v1/webhooks/` có xác minh chữ ký, idempotency nghiêm ngặt) trong sandbox, cùng phép thử âm của dòng 5: webhook lỗi hoặc phát lại không nhân đôi chi tiêu quảng cáo, đăng bài, thư hay hóa đơn | OPEN
+AD-57 | 3 · SAA-09, phần ngoài tín hiệu nghiệm thu: help center, feature flag, cấu hình model, connector, giá nội bộ (sandbox) | OPEN

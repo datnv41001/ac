@@ -1,0 +1,1 @@
+Lượt 60 (AD-05): dòng 7 có phép thử trên đường có registry binding và chiều ngược của duyệt đơn giá có phép thử; chín dòng thiếu của ma trận đều có phép thử hoặc lý do; lượt 61 đóng M3

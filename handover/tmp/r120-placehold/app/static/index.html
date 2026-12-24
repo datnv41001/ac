@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>AMC | AI Marketing Company</title>
+  <script src="/static/theme.js"></script>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/knowledge.css">
+  <script src="/static/claim-desk.js" defer></script>
+  <link rel="stylesheet" href="/static/catalog.css">
+  <link rel="stylesheet" href="/static/design-system.css">
+  <script src="/static/screens.js" defer></script>
+  <script src="/static/workspace-status.js" defer></script>
+  <script src="/static/command-center.js" defer></script>
+  <link rel="stylesheet" href="/static/campaign-lab.css">
+  <script src="/static/campaign-lab.js" defer></script>
+  <link rel="stylesheet" href="/static/campaign-engine.css">
+  <script src="/static/campaign-operations.js" defer></script>
+  <script src="/static/campaign-engine.js" defer></script>
+  <script src="/static/campaign-role-desk.js" defer></script>
+  <link rel="stylesheet" href="/static/support-desk.css">
+  <script src="/static/support-desk.js" defer></script>
+  <link rel="stylesheet" href="/static/support-ops.css">
+  <script src="/static/support-ops.js" defer></script>
+  <link rel="stylesheet" href="/static/commercial-desk.css">
+  <script src="/static/commercial-desk.js" defer></script>
+  <link rel="stylesheet" href="/static/quote-desk.css">
+  <script src="/static/quote-desk.js" defer></script>
+  <link rel="stylesheet" href="/static/contract-desk.css">
+  <script src="/static/contract-desk.js" defer></script>
+  <link rel="stylesheet" href="/static/billing-desk.css">
+  <script src="/static/billing-desk.js" defer></script>
+  <link rel="stylesheet" href="/static/influence-desk.css">
+  <script src="/static/influence-desk.js" defer></script>
+  <link rel="stylesheet" href="/static/webhook-desk.css">
+  <script src="/static/webhook-desk.js" defer></script>
+  <script src="/static/catalog.js" defer></script>
+  <script src="/static/marketing-brief.js" defer></script>
+  <script src="/static/knowledge.js" defer></script>
+  <link rel="stylesheet" href="/static/marketing-studio.css">
+  <link rel="stylesheet" href="/static/product-guide.css">
+  <script src="/static/production-studios.js" defer></script>
+  <script src="/static/product-guide.js" defer></script>
+  <script src="/static/strategy-handoff.js" defer></script>
+  <script src="/static/marketing-studio.js" defer></script>
+  <link rel="stylesheet" href="/static/storyboard-editor.css">
+  <script src="/static/storyboard-editor.js" defer></script>
+  <script src="/static/workforce.js" defer></script>
+  <script src="/static/recipients.js" defer></script>
+  <script src="/static/reviews.js" defer></script>
+  <link rel="stylesheet" href="/static/review-evidence.css">
+  <link rel="stylesheet" href="/static/workspace-focus.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Đến nội dung chính</a>
+  <div class="shell">
+    <aside class="sidebar" id="workspace-sidebar" aria-label="Thanh điều hướng">
+      <div class="logo"><b class="logo-mark" aria-hidden="true"><i></i><i></i><i></i></b><div><strong>AMC</strong><small>AI Marketing Company</small></div></div>
+      <button type="button" class="secondary" id="menu-close">Đóng menu</button>
+      <nav aria-label="Điều hướng chính">
+        <a class="nav guest-nav" href="#auth"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#profile"/></svg><span>Tài khoản AMC</span></a>
+        <a href="#/overview" data-route="overview" class="nav staff-nav" aria-label="Tổng quan" title="Tổng quan"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#grid"/></svg><span>Tổng quan</span></a>
+        <a id="knowledge-nav" href="#/knowledge" data-route="knowledge" class="nav hidden staff-nav" aria-label="Hồ sơ doanh nghiệp" title="Hồ sơ doanh nghiệp"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#book"/></svg><span>Hồ sơ doanh nghiệp</span></a>
+        <a href="#/campaigns" data-route="campaigns" class="nav staff-nav" aria-label="Chiến dịch" title="Chiến dịch"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#campaign"/></svg><span>Chiến dịch</span></a>
+        <a href="#/workforce" data-route="workforce" class="nav workforce-nav" aria-label="Đội ngũ AI" title="Đội ngũ AI"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#team"/></svg><span>Đội ngũ AI</span></a>
+        <a href="#/reviews" data-route="reviews" class="nav review-nav" aria-label="Phê duyệt" title="Phê duyệt"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#review"/></svg><span>Phê duyệt</span></a>
+        <a href="#/support" data-route="support" class="nav support-nav" aria-label="Hỗ trợ và sự cố" title="Hỗ trợ và sự cố"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#support"/></svg><span>Hỗ trợ và sự cố</span></a>
+        <a href="#/support-ops" data-route="support-ops" class="nav support-ops-nav" aria-label="Trung tâm trợ giúp và phiếu hỗ trợ" title="Trung tâm trợ giúp và phiếu hỗ trợ"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#book"/></svg><span>Trung tâm trợ giúp</span></a>
+        <a href="#/commercial" data-route="commercial" class="nav commercial-nav" aria-label="Hợp đồng phạm vi công việc" title="Hợp đồng phạm vi công việc"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#contract"/></svg><span>Hợp đồng phạm vi công việc</span></a>
+        <a href="#/quotes" data-route="quotes" class="nav quotes-nav" aria-label="Biểu giá và báo giá" title="Biểu giá và báo giá"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#quotes"/></svg><span>Biểu giá và báo giá</span></a>
+        <a href="#/contracts" data-route="contracts" class="nav contracts-nav" aria-label="Hợp đồng và phụ lục" title="Hợp đồng và phụ lục"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#contracts"/></svg><span>Hợp đồng và phụ lục</span></a>
+        <a href="#/billing" data-route="billing" class="nav billing-nav" aria-label="Thuê bao và mức dùng" title="Thuê bao và mức dùng"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#billing"/></svg><span>Thuê bao và mức dùng</span></a>
+        <a href="#/influence" data-route="influence" class="nav influence-nav" aria-label="Brief truyền thông và quyền duyệt" title="Brief truyền thông và quyền duyệt"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#influence"/></svg><span>Brief truyền thông và quyền duyệt</span></a>
+        <a href="#/webhooks" data-route="webhooks" class="nav staff-nav" aria-label="Điểm nhận webhook và sự kiện" title="Điểm nhận webhook và sự kiện"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#webhooks"/></svg><span>Điểm nhận webhook và sự kiện</span></a>
+        <a href="#/deliverables" data-route="deliverables" class="nav staff-nav" aria-label="Bản giao" title="Bản giao"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#delivery"/></svg><span>Bản giao</span></a>
+        <a href="#/operations" data-route="operations" class="nav operations-nav" aria-label="Điều hành agency" title="Điều hành agency"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#finance"/></svg><span>Điều hành agency</span></a>
+        <a href="#/settings" data-route="settings" class="nav settings-nav" aria-label="Thiết lập nghiệp vụ" title="Thiết lập nghiệp vụ"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#settings"/></svg><span>Thiết lập nghiệp vụ</span></a>
+        <a href="#/account" data-route="account" class="nav account-nav" aria-label="Tài khoản" title="Tài khoản"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#profile"/></svg><span>Tài khoản</span></a>
+      </nav>
+      <div class="sidebar-bottom"><button id="rail-toggle" class="rail-toggle" aria-expanded="true" aria-label="Thu gọn thanh điều hướng"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#collapse"/></svg><span>Thu gọn</span></button></div>
+    </aside>
+    <button id="nav-backdrop" type="button" aria-label="Đóng điều hướng" hidden tabindex="-1"></button>
+    <main class="main" id="main-content" tabindex="-1">
+      <header class="topbar">
+        <button type="button" class="icon-button secondary" id="menu-toggle" aria-label="Mở điều hướng" aria-expanded="false" aria-controls="workspace-sidebar"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#menu"/></svg></button>
+        <b class="top-brand">AMC</b>
+        <button type="button" class="context-trigger secondary" id="scope-trigger" popovertarget="scope-menu" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#workspace"/></svg><span id="scope-label">Không gian làm việc</span><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#chevron"/></svg></button>
+        <span id="workspace-location" hidden></span>
+        <div id="scope-menu" class="tool-popover" popover>
+          <h3>Phạm vi làm việc</h3>
+          <label id="workspace-choice">Không gian làm việc<select id="workspace-select"></select></label>
+          <label id="toolbar-brand-choice" hidden>Thương hiệu theo dõi<select id="toolbar-brand"></select></label>
+        </div>
+        <div class="top-tools"><button id="refresh" class="icon-button secondary" title="Làm mới workspace" aria-label="Làm mới workspace" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#refresh"/></svg></button>
+          <button id="account-trigger" type="button" class="icon-button secondary" popovertarget="account-menu" aria-label="Tài khoản và giao diện" title="Tài khoản và giao diện"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#profile"/></svg></button></div>
+        <div id="account-menu" class="tool-popover" popover>
+          <h3>Tài khoản</h3><p id="who">Chưa đăng nhập</p>
+          <label for="theme-mode">Giao diện<select id="theme-mode"><option value="system">Theo hệ thống</option><option value="light">Sáng</option><option value="dark">Tối</option></select></label>
+      <details id="device-panel" class="panel hidden">
+        <summary>Phiên đăng nhập trên thiết bị</summary>
+        <ul id="device-list"></ul>
+        <form id="device-reauth"><label>Xác thực lại để thu hồi phiên khác
+          <input name="password" type="password" autocomplete="current-password" required maxlength="128"></label>
+          <button type="submit">Xác thực mật khẩu</button></form>
+      </details>
+          <button type="button" id="switch-account" class="secondary hidden">Đổi tài khoản</button>
+        </div>
+      </header>
+      <div id="notice" role="status"></div>
+      <p id="link-hint" class="panel hidden">Đăng nhập hoặc tạo tài khoản bằng email nhận lời mời.</p>
+      <button type="button" id="leave-invite" class="secondary hidden">Vào tài khoản của tôi</button>
+      <button type="button" id="leave-tab" class="secondary hidden">Về đăng nhập trên tab này</button>
+      <section id="auth" class="section-panel">
+        <div class="section-head"><div><h3>Tài khoản AMC</h3></div></div>
+        <div class="auth-grid">
+          <form id="register-form" class="panel"><h4>Tạo tài khoản</h4><label>Email<input name="email" type="email" required placeholder="name@company.com"></label><label>Mật khẩu (≥12 ký tự)<input name="password" type="password" minlength="12" required></label><button type="submit">Tạo tài khoản</button></form>
+          <form id="login-form" class="panel"><h4>Đăng nhập</h4><label>Email<input name="email" type="email" required></label><label>Mật khẩu<input name="password" type="password" required></label><button type="submit">Đăng nhập →</button></form>
+        </div>
+      </section>
+      <form id="verify-form" class="panel hidden"><h3>Xác minh email</h3><p id="verify-address"></p>
+        <label>Mã từ hộp thư phát triển<input name="token" type="password" autocomplete="one-time-code" required maxlength="128"></label>
+        <button type="submit">Xác minh email</button><button id="resend-proof" type="button">Gửi mã mới</button>
+      </form>
+      <section id="workspace" class="hidden">
+        <div id="workspace-loading" role="status">
+          <p>Đang mở không gian làm việc…</p>
+          <div class="loading-outline" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
+        </div>
+        <p id="client-scope" class="hidden"></p>
+      <section id="command-center" data-screen="overview" hidden aria-labelledby="command-title">
+        <header class="command-heading">
+          <div><h2 id="command-title">Trung tâm điều hành</h2><p id="command-client-total"></p></div>
+          <button type="button" class="secondary" id="command-refresh">Cập nhật</button>
+        </header>
+        <section class="command-hero" aria-labelledby="progress-heading"><div class="hero-head">
+          <div><h3 id="progress-heading">Kế hoạch Marketing</h3><p id="command-scope"></p></div>
+          <label for="command-campaign">Chiến dịch theo dõi<select id="command-campaign"></select></label>
+        </div><div class="hero-progress"><div><strong id="command-progress-label">—</strong><span id="command-progress-caption"></span></div>
+          <p id="command-objective"></p></div>
+          <progress id="command-progress" aria-label="Tỷ lệ nhiệm vụ đã hoàn tất"></progress><ol id="command-flow" aria-label="Các bước trong kế hoạch"></ol>
+          <div class="hero-action"><a id="command-new-link" href="#campaign-form">Tạo chiến dịch</a><a id="command-plan-link" href="#campaigns-list">Mở kế hoạch chiến dịch</a></div>
+        </section>
+        <div id="command-status" role="status" aria-live="polite"></div>
+        <div class="scope-heading"><h3>Trong chiến dịch</h3><span id="campaign-caption"></span></div>
+        <div class="command-columns"><section class="command-card decision-card"><h3>Việc cần xem</h3><ul id="command-decisions"></ul></section>
+          <section class="command-card task-distribution"><h3>Phân bổ nhiệm vụ</h3><div id="command-distribution"></div></section>
+          <section class="command-card"><h3>Hàng đợi công việc</h3><ul id="command-tasks"></ul></section>
+          <section class="command-card"><h3>Kết quả bàn giao</h3><ul id="command-outcomes"></ul></section>
+          <section class="command-card"><h3>Bộ phận phụ trách</h3><ul id="command-departments"></ul></section>
+          <details class="command-card background-work"><summary>Hoạt động nền của AI</summary><ul id="command-runs"></ul><details class="capability-list"><summary>Workflow đã triển khai</summary><ul id="command-capabilities"></ul></details></details></div>
+        <div class="scope-heading"><h3>Toàn workspace</h3></div>
+        <div class="command-totals" aria-label="Tổng hợp trong workspace">
+          <div class="metric"><span>Chiến dịch</span><strong id="command-campaign-count">—</strong></div>
+          <div class="metric"><span>Bản giao</span><strong id="command-deliverable-count">—</strong></div>
+          <div class="metric"><span>Chờ QA</span><strong id="command-review-count">—</strong></div>
+          <div class="metric"><span>Đã qua QA</span><strong id="command-approved-count">—</strong></div>
+        </div>
+        <details class="business-results"><summary>Kết quả kinh doanh</summary><p>Chưa có nguồn đo lead, doanh thu hoặc chuyển đổi cho chiến dịch.</p></details>
+      </section>
+        <section id="knowledge-panel" data-screen="knowledge" class="knowledge hidden" aria-labelledby="knowledge-title">
+          <header class="knowledge-heading"><div><p id="knowledge-org"></p><h2 id="knowledge-title" tabindex="-1">Hồ sơ doanh nghiệp</h2></div></header>
+          <div id="knowledge-context" class="knowledge-grid"></div>
+          <div id="knowledge-progress"></div>
+          <div id="knowledge-status" role="status" aria-live="polite"></div>
+          <div id="knowledge-content"></div>
+          <details id="catalog-drawer"><summary>Danh mục, điều khoản và mục tiêu</summary><section id="catalog-pane" aria-label="Danh mục Marketing"></section></details>
+        </section>
+        <section id="operations-panel" data-screen="operations" class="panel hidden" aria-labelledby="operations-title">
+          <header class="management-head"><h2 id="operations-title">Điều hành agency</h2><button type="button" id="operations-refresh" class="secondary">Cập nhật số liệu</button></header>
+          <p id="operations-month" role="status"></p><dl id="operations-values"></dl>
+          <details id="operations-detail" hidden><summary>Chi tiết xử lý của AI</summary><dl id="operations-diagnostics"></dl></details>
+        </section>
+        <section id="workforce-panel" data-screen="workforce" aria-label="Brief Marketing và tiến độ"></section>
+        <section data-screen="account" id="recipient-panel" aria-label="Quyền khách hàng"></section>
+        <section id="review-panel" data-screen="reviews" class="panel"></section>
+        <section id="support-desk" data-screen="support" class="panel" aria-labelledby="support-title" hidden>
+          <h2 id="support-title">Hỗ trợ và sự cố</h2>
+          <p>Báo sự cố, biết người chịu trách nhiệm và hạn xử lý. Sự cố chỉ đóng khi điều kiện khôi phục đã được xác nhận.</p>
+          <details id="support-new">
+            <summary>Báo sự cố mới</summary>
+            <form id="support-form"></form>
+          </details>
+          <p id="support-notice" role="status" aria-live="polite"></p>
+          <div id="support-list"></div>
+        </section>
+        <section id="support-ops" data-screen="support-ops" class="panel" aria-labelledby="support-ops-title" hidden>
+          <div class="support-ops-head">
+            <h2 id="support-ops-title">Trung tâm trợ giúp và phiếu hỗ trợ</h2>
+            <button type="button" id="support-ops-reload">Đọc lại</button>
+          </div>
+          <p id="support-ops-lead">Đọc hướng dẫn trước khi mở phiếu. Nhân viên lập bài, gán và xử lý phiếu, trả lời công khai hoặc ghi chú nội bộ khách không thấy, và nâng cấp phiếu thành sự cố. Người chỉ đọc xem được mọi phần, kể cả cờ tính năng.</p>
+          <div class="support-ops-tabs" id="support-ops-tabs" role="tablist" aria-label="Phần của trung tâm trợ giúp">
+            <button type="button" role="tab" id="support-ops-tab-articles" data-tab="articles" aria-selected="true" aria-controls="support-ops-articles">Trung tâm trợ giúp</button>
+            <button type="button" role="tab" id="support-ops-tab-tickets" data-tab="tickets" aria-selected="false" aria-controls="support-ops-tickets" tabindex="-1">Phiếu hỗ trợ</button>
+            <button type="button" role="tab" id="support-ops-tab-flags" data-tab="flags" aria-selected="false" aria-controls="support-ops-flags" tabindex="-1">Cờ tính năng</button>
+          </div>
+          <p id="support-ops-notice" role="status" aria-live="polite"></p>
+          <div id="support-ops-articles" role="tabpanel" aria-labelledby="support-ops-tab-articles">
+            <h3>Bài trợ giúp</h3>
+            <details id="support-ops-article-new">
+              <summary>Lập bài mới</summary>
+              <form id="support-ops-article-form"></form>
+            </details>
+            <div id="support-ops-article-list"></div>
+          </div>
+          <div id="support-ops-tickets" role="tabpanel" aria-labelledby="support-ops-tab-tickets" hidden>
+            <h3>Phiếu hỗ trợ</h3>
+            <details id="support-ops-ticket-new">
+              <summary>Mở phiếu hỗ trợ</summary>
+              <form id="support-ops-ticket-form"></form>
+            </details>
+            <div id="support-ops-ticket-list"></div>
+          </div>
+          <div id="support-ops-flags" role="tabpanel" aria-labelledby="support-ops-tab-flags" hidden>
+            <h3>Cờ tính năng</h3>
+            <details id="support-ops-flag-new">
+              <summary>Lập cờ mới</summary>
+              <form id="support-ops-flag-form"></form>
+            </details>
+            <div id="support-ops-flag-list"></div>
+          </div>
+        </section>
+        <section id="commercial-desk" data-screen="commercial" class="panel" aria-labelledby="commercial-title" hidden>
+          <h2 id="commercial-title">Hợp đồng phạm vi công việc</h2>
+          <p>Mỗi hợp đồng có các bản đánh số. Khách ký đúng bản đã đọc; agency đổi giá hoặc phạm vi thì lập bản mới và bản cũ hết hiệu lực.</p>
+          <details id="commercial-new">
+            <summary>Lập hợp đồng mới</summary>
+            <form id="commercial-form"></form>
+          </details>
+          <p id="commercial-notice" role="status" aria-live="polite"></p>
+          <div id="commercial-list"></div>
+        </section>
+        <section id="quote-desk" data-screen="quotes" class="panel" aria-labelledby="quote-title" hidden>
+          <h2 id="quote-title">Biểu giá và báo giá</h2>
+          <p>Nhân viên lập biểu giá dịch vụ và báo giá nháp theo từng dòng chụp giá. Khách chỉ thấy báo giá đã gửi của mình để từ chối hoặc đặt hàng theo mã bản (digest); nhân viên lập SOW từ đơn hàng đã xác nhận.</p>
+          <p id="quote-notice" role="status" aria-live="polite"></p>
+          <div class="quote-columns">
+            <section id="quote-catalog-section" class="quote-column" aria-labelledby="quote-catalog-title">
+              <h3 id="quote-catalog-title">Biểu giá dịch vụ</h3>
+              <details id="quote-service-new">
+                <summary>Thêm dịch vụ vào biểu giá</summary>
+                <form id="quote-service-form"></form>
+              </details>
+              <div id="quote-service-list"></div>
+            </section>
+            <section id="quote-list-section" class="quote-column" aria-labelledby="quote-list-title">
+              <div class="quote-column-head">
+                <h3 id="quote-list-title">Báo giá và đơn hàng</h3>
+                <button type="button" id="quote-reload">Đọc lại</button>
+              </div>
+              <details id="quote-new">
+                <summary>Lập báo giá nháp</summary>
+                <form id="quote-form"></form>
+              </details>
+              <div id="quote-list"></div>
+            </section>
+          </div>
+        </section>
+        <section id="contract-desk" data-screen="contracts" class="panel" aria-labelledby="contract-title" hidden>
+          <div class="contract-head">
+            <h2 id="contract-title">Hợp đồng và phụ lục</h2>
+            <button type="button" id="contract-reload">Đọc lại</button>
+          </div>
+          <p>Nhân viên lập hợp đồng từ SOW đã ký, gửi khách ký theo mã bản (digest), thêm phụ lục đánh số ghép vào bản in tất định hoặc chấm dứt hợp đồng. Khách chỉ thấy hợp đồng đã gửi của mình.</p>
+          <details id="contract-new">
+            <summary>Lập hợp đồng từ SOW đã ký</summary>
+            <form id="contract-form"></form>
+          </details>
+          <p id="contract-notice" role="status" aria-live="polite"></p>
+          <div id="contract-list"></div>
+        </section>
+        <section id="billing-desk" data-screen="billing" class="panel" aria-labelledby="billing-title" hidden>
+          <h2 id="billing-title">Thuê bao và mức dùng</h2>
+          <p>Mỗi agency có một thuê bao chia thành các kỳ đánh số. Đổi gói có hiệu lực từ kỳ kế; hủy giữ quyền dùng đến hết kỳ hiện tại. Trước khi cấp việc, các kỳ được đối chiếu với đồng hồ. Mỗi kỳ có một hóa đơn ở giá giả định của gói; thuế ghi theo tỷ lệ của tenant.</p>
+          <p id="billing-notice" role="status" aria-live="polite"></p>
+          <div id="billing-plans"></div>
+          <div id="billing-subscription"></div>
+          <div id="billing-invoices"></div>
+        </section>
+        <section id="influence-desk" data-screen="influence" class="panel" aria-labelledby="influence-title" hidden>
+          <h2 id="influence-title">Brief truyền thông và quyền duyệt</h2>
+          <p>Mỗi brief có các mục: claim, quyền hình ảnh và phát ngôn, mỗi mục có các bản đánh số. Sửa một mục thì lập bản mới; khách duyệt đúng bản đã đọc. Bàn giao khi mọi mục đều được duyệt ở bản hiện tại.</p>
+          <details id="influence-new">
+            <summary>Lập brief mới</summary>
+            <form id="influence-form"></form>
+          </details>
+          <p id="influence-notice" role="status" aria-live="polite"></p>
+          <div id="influence-list"></div>
+        </section>
+        <section id="webhook-desk" data-screen="webhooks" class="panel" aria-labelledby="webhook-title" hidden>
+          <h2 id="webhook-title">Điểm nhận webhook và sự kiện</h2>
+          <p>Nhà cung cấp báo kết quả về điểm nhận của agency. Mỗi sự kiện có chữ ký được ghi đúng một lần kèm một hiệu ứng; gửi lại hoặc gửi hỏng không làm số tiền, số bài đăng, số thư hay số hóa đơn tăng hai lần.</p>
+          <details id="webhook-new">
+            <summary>Lập điểm nhận</summary>
+            <form id="webhook-form"></form>
+          </details>
+          <div id="webhook-secret" class="panel" role="group" aria-labelledby="webhook-secret-title" hidden></div>
+          <p id="webhook-notice" role="status" aria-live="polite"></p>
+          <div class="webhook-columns">
+            <section class="webhook-column" aria-labelledby="webhook-endpoints-title">
+              <h3 id="webhook-endpoints-title">Điểm nhận</h3>
+              <div id="webhook-list"></div>
+            </section>
+            <section class="webhook-column" aria-labelledby="webhook-events-title">
+              <div class="webhook-column-head">
+                <h3 id="webhook-events-title">Sự kiện đã nhận</h3>
+                <button type="button" id="webhook-reload">Đọc lại</button>
+              </div>
+              <div id="webhook-events"></div>
+            </section>
+          </div>
+        </section>
+        <div data-screen="settings" class="section-head"><h2>Thiết lập nghiệp vụ</h2></div>
+        <div id="workspace-forms" data-screen="settings" class="settings-layout">
+          <div class="settings-picker" role="group" aria-label="Chọn việc cần thiết lập">
+            <button type="button" aria-controls="client-form" aria-pressed="true">Khách hàng <span id="settings-client-count"></span></button>
+            <button type="button" aria-controls="brand-form" aria-pressed="false">Thương hiệu <span id="settings-brand-count"></span></button>
+            <button type="button" aria-controls="campaign-form" aria-pressed="false">Chiến dịch <span id="settings-campaign-count"></span></button>
+          </div>
+          <form id="client-form" class="panel"><h4>Khách hàng</h4><p>Thêm doanh nghiệp sẽ được quản lý Marketing.</p><label>Tên khách hàng<input name="name" required minlength="2"></label><label>Lĩnh vực<input name="sector" placeholder="Ví dụ: SaaS, Bán lẻ"></label><button type="submit">Thêm khách hàng</button></form>
+          <form id="brand-form" class="panel"><h4>Thương hiệu</h4><p>Ghi rõ sự thật sản phẩm và quy chuẩn thương hiệu.</p><label>Khách hàng<select name="client_id" id="brand-client" required></select></label><label>Tên thương hiệu<input name="name" required minlength="2"></label><label>Quy chuẩn<input name="brand_guidelines" placeholder="Giọng điệu, claims không được dùng"></label><label>Thông tin sản phẩm được xác minh<input name="product_truth" placeholder="Nguồn sự thật sản phẩm"></label><button type="submit">Tạo Brand Kit</button></form>
+          <form id="campaign-form" class="panel"><h4>Chiến dịch</h4><p>Đặt mục tiêu và brief để phân rã công việc Marketing.</p><label>Thương hiệu<select name="brand_id" id="campaign-brand" required></select></label><label>Tên chiến dịch<input name="name" required minlength="2"></label><label>Mục tiêu<input name="objective" required minlength="5"></label><label>Brief<textarea name="brief" rows="3" minlength="10" required></textarea></label><button type="submit">Tạo chiến dịch</button></form>
+        </div>
+        <div data-screen="campaigns" class="section-head"><div><h2>Chiến dịch & nhiệm vụ</h2></div></div>
+        <div data-screen="campaigns" class="panel"><div id="campaigns-list" class="empty">Chưa có chiến dịch. Hãy tạo khách hàng, thương hiệu và chiến dịch ở trên.</div></div>
+        <section id="campaign-engine" data-screen="campaigns" aria-labelledby="engine-title" hidden>
+          <header class="engine-header"><div><h3 id="engine-title">Điều hành chiến dịch</h3><p id="engine-caption">Chọn chiến dịch để xem mục tiêu, kế hoạch và kết quả sandbox.</p></div>
+            <label>Chiến dịch điều hành<select id="engine-select"></select></label>
+          </header>
+          <p id="engine-status" role="status" aria-live="polite"></p>
+          <div id="engine-dashboard"></div>
+        </section>
+        <section id="campaign-role-desk" data-screen="campaigns" class="panel" aria-labelledby="desk-title" hidden>
+          <h3 id="desk-title">Bàn giao nghiệp vụ</h3>
+          <label>Chiến dịch bàn giao<select id="desk-campaign"></select></label>
+          <div id="desk-controls"></div>
+          <p id="desk-notice" role="status" aria-live="polite"></p>
+          <div id="desk-cases"></div>
+        </section>
+        <section id="campaign-lab" data-screen="campaigns" class="panel" aria-labelledby="lab-title" hidden>
+          <div class="section-head"><div><h3 id="lab-title">Mô phỏng chiến dịch RFQ</h3><p>Từ kế hoạch tiếp cận người mua đến yêu cầu báo giá và doanh thu đối soát. Kịch bản dùng dữ liệu tổng hợp, mọi tác vụ chạy trong mô phỏng.</p></div></div>
+          <form id="lab-form"><label>Chiến dịch làm việc<select id="lab-campaign" required></select></label><button type="submit">Chạy kịch bản B2B</button></form>
+          <p id="lab-status" role="status" aria-live="polite"></p>
+          <div id="lab-results"></div>
+        </section>
+        <div data-screen="deliverables" class="section-head"><div><h2>Bản giao</h2></div></div>
+        <div data-screen="deliverables" class="delivery-layout"><section class="panel"><h3>Tài liệu bàn giao</h3><div id="deliverables-list" class="empty">Chưa có tài liệu.</div></section><section class="panel"><h3>Yêu cầu thực thi bên ngoài</h3><div id="actions-list" class="empty">Chưa có yêu cầu hành động.</div><details><summary>Phạm vi thực thi</summary><p>Đăng bài, gửi email và thay đổi ngân sách cần được duyệt. Gọi API thực tế chưa được bật.</p></details></section></div>
+      </section>
+      <section id="onboarding" data-screen="account" class="section-panel hidden">
+        <h3 id="entry-title">Tài khoản của bạn</h3>
+        <details id="new-workspace"><summary>Tạo workspace</summary>
+          <form id="workspace-form" class="panel"><label>Tên tổ chức<input name="organization_name" required minlength="2" maxlength="150"></label>
+            <label>Chế độ<select name="mode"><option value="agency">Agency</option><option value="inhouse">Marketing nội bộ</option></select></label>
+            <button type="submit">Xác nhận tạo workspace</button></form>
+        </details>
+      </section>
+      <footer>AI Marketing Company · Phiên bản phát triển nội bộ.</footer>
+    </main>
+  </div>
+</body>
+</html>
+<!-- r120 rehearsal placeholder: the real page of part two adds its two containers here. -->

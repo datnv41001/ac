@@ -1,0 +1,172 @@
+ok | AD-06 | code
+ok | app/support_desk.py | code
+ok | #/support | code
+ok | AD-57 | code
+ok | migrations/support_desk/ | code
+ok | amc_acl.support_versions | code
+ok | 7ec5e98 | docs
+ok | 002_help_tickets.sql | code
+ok | 5058d5b | docs
+ok | 003_feature_flags.sql | code
+ok | e13a8cf | docs
+ok | #/support-ops | code
+ok | app/static/support-ops.js | docs
+ok | app/static/support-ops.css | path
+ok | audience | code
+ok | client_visible | code
+ok | staff_only | code
+ok | support_articles.state | table.column
+ok | draft | code
+ok | published | code
+ok | published_at | code
+ok | archived | code
+ok | archived_at | code
+ok | version | code
+ok | support_tickets.status | table.column
+ok | open | code
+ok | in_progress | code
+ok | resolved | code
+ok | closed | code
+ok | resolved_at | code
+ok | closed_at | code
+ok | support_ticket_replies | code
+ok | seq | code
+ok | visibility | code
+ok | public | code
+ok | support_feature_flags | code
+ok | flag_key | code
+ok | enabled | code
+ok | support_feature_flag_events | code
+ok | reason | code
+ok | 001_incidents.sql | code
+ok | migrations/apply.py | code
+ok | 002 | code
+ok | [(1,)] | code
+ok | 003 | code
+ok | [(1,), (2,)] | code
+ok | migrations/support_contract.py | docs
+ok | [1, 2, 3] | code
+ok | amc_runtime | code
+ok | SELECT, INSERT | code
+ok | UPDATE | code
+ok | support_articles | code
+ok | support_tickets | code
+ok | assignee_id | code
+ok | status | code
+ok | escalated_incident_id | code
+ok | DELETE | code
+ok | article_read | code
+ok | article_add | code
+ok | article_change | code
+ok | ticket_read | code
+ok | ticket_add | code
+ok | ticket_change_staff | code
+ok | ticket_reopen_client | code
+ok | ticket_reply_read | code
+ok | ticket_reply_add | code
+ok | feature_flag_read | code
+ok | feature_flag_add | code
+ok | feature_flag_change | code
+ok | feature_flag_event_read | code
+ok | feature_flag_event_add | code
+ok | support_article_step | code
+ok | support_ticket_step | code
+ok | support_ticket_reply_fixed | code
+ok | support_feature_flag_step | code
+ok | support_feature_flag_event_fixed | code
+ok | amc_acl | code
+ok | uq_support_articles_tenant_id | code
+ok | uq_support_articles_slug | code
+ok | uq_support_tickets_tenant_id | code
+ok | uq_support_tickets_request | code
+ok | uq_support_ticket_replies_seq | code
+ok | uq_support_ticket_replies_request | code
+ok | uq_support_feature_flags_tenant_id | code
+ok | uq_support_feature_flags_key | code
+ok | uq_support_feature_flag_events_seq | code
+ok | app/support_ops_models.py | docs
+ok | app/support_flags_models.py | docs
+ok | 3f627c5 | docs
+ok | AD-58 | code
+ok | tests/test_webhooks.py | docs
+ok | /api/tenants/{tenant_id}/support | code
+ok | GET | code
+ok | POST /articles | route
+ok | PUT /articles/{article_id} | route
+ok | POST /articles/{article_id}/publish | route
+ok | /archive | code
+ok | POST /tickets | docs
+ok | GET /tickets/{ticket_id} | route
+ok | POST /tickets/{ticket_id}/assign | route
+ok | /replies | code
+ok | /start | code
+ok | /resolve | code
+ok | /reopen | code
+ok | /close | code
+ok | /escalate | code
+ok | /api/tenants/{tenant_id}/support/feature-flags | code
+ok | POST | code
+ok | PUT /{flag_id} | route
+ok | request_key | code
+ok | viewer | code
+ok | Viewers cannot open support tickets | code
+ok | Viewers cannot reply to support tickets | code
+ok | Viewers cannot reopen support tickets | code
+ok | editor | code
+ok | admin | code
+ok | owner | code
+ok | Only a draft article can be published | code
+ok | The article is already archived | code
+ok | An archived article is final | code
+ok | Only an open ticket can be started | code
+ok | Only an open or in-progress ticket can be resolved | code
+ok | Only a resolved ticket can be closed | code
+ok | A closed ticket cannot be escalated | code
+ok | A closed ticket is final | code
+ok | client_viewer | code
+ok | Client contacts can only post public replies | code
+ok | expected_version | code
+ok | A feature flag with this key already exists | code
+ok | The feature flag changed since it was read; read it again | code
+ok | textContent | code
+ok | support.article_created | code
+ok | support.article_updated | code
+ok | support.article_published | code
+ok | support.article_archived | code
+ok | support.ticket_created | code
+ok | support.ticket_assigned | code
+ok | support.ticket_replied | code
+ok | support.ticket_started | code
+ok | support.ticket_resolved | code
+ok | support.ticket_reopened | code
+ok | support.ticket_closed | code
+ok | support.ticket_escalated | code
+ok | support.feature_flag_created | code
+ok | support.feature_flag_updated | code
+ok | tenant_id | code
+ok | client_id | code
+ok | IS NOT DISTINCT FROM | code
+ok | wanted = 'nobody' | code
+ok | except | code
+ok | request_digest | code
+ok | varchar | code
+ok | /operator/* | docs
+ok | support_reply_fixed | code
+ok | tests/test_support_ops.py | docs
+ok | tests/test_support_flags.py | docs
+ok | tests/browser_support_ops.py | docs
+ok | tests/test_support_desk.py | code
+ok | amc-auto-pg | docs
+ok | --tb=short | code
+ok | tests/test_support_ops.py::test_help_center_draft_publish_archive_and_client_visibility | node id
+ok | tests/test_support_ops.py::test_support_ticket_lifecycle_internal_notes_reopen_close_and_escalation | node id
+ok | tests/test_support_ops.py::test_cross_tenant_and_cross_client_isolation_and_raw_sql_rls_and_triggers | node id
+ok | tests/test_support_flags.py::test_feature_flag_cross_tenant_and_client_isolation_and_raw_sql_rls | node id
+ok | tests/test_support_ops.py::test_audit_trail_leaves_one_event_per_staff_write_and_none_for_client_writes | node id
+ok | tests/test_support_ops.py::test_rival_insertions_and_sqlite_guards_on_every_except_branch | node id
+ok | tests/test_support_flags.py::test_feature_flag_rival_writes_and_sqlite_guards | node id
+ok | tests/test_support_flags.py::test_feature_flag_lifecycle_roles_versioning_and_audit | node id
+ok | tests/test_support_ops.py::test_startup_refuses_a_partial_support_desk_v2_line | node id
+ok | tests/test_support_flags.py::test_startup_refuses_a_partial_support_desk_v3_line | node id
+ok | 9f537d1 | docs
+RESULT: 171 of 171 names found

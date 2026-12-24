@@ -1,0 +1,511 @@
+def with_rival(monkeypatch, rival, call):
+    """The route reads, then asks the clock: the rival write lands there, in a transaction of its own, before the write."""
+    import app.influence_execution as execution
+
+    real_clock = execution.clock
+    queue = [rival]
+
+    def racing_clock(db):
+        if queue:
+            queue.pop(0)()
+        return real_clock(db)
+
+    monkeypatch.setattr(execution, "clock", racing_clock)
+    try:
+        return call()
+    finally:
+        monkeypatch.setattr(execution, "clock", real_clock)
+
+
+def with_flush_error(exc_factory, call):
+    """A failure injected once at the flush of the first write."""
+    fired = [False]
+
+    def fail_once(session, flush_context, instances):
+        if not fired[0]:
+            fired[0] = True
+            raise exc_factory()
+
+    from sqlalchemy import event
+    event.listen(Session, "before_flush", fail_once)
+    try:
+        return call()
+    finally:
+        event.remove(Session, "before_flush", fail_once)
+
+
+def rival_of(bind, who, tenant, statement, names):
+    """A rival write in a transaction of its own, as the actor given; statements split by `;;` belong together."""
+    def write():
+        with Session(bind) as s, s.begin():
+            set_context(s, actor=who["id"], tenant=tenant)
+            sign_actor(s, who["id"])
+            for part in statement.split(";;"):
+                s.execute(text(part), names() if callable(names) else names)
+    return write
+
+
+# --- Part three: the agreement file (rights, contract, price and fee) -------------------------------------------------------------
+FORM_DIGEST = "c3" * 32
+LINE = {"consent_form": "Image rights consent, spring campaign 2027", "consent_digest": FORM_DIGEST,
+        "fee_amount": "12,000,000", "fee_currency": "VND", "fee_unit": "per post"}
+
+
+def agreement(prospect, **changes):
+    """The body of a new agreement line on a prospect: the consent form and its digest, the fee with its currency and unit."""
+    return {"prospect_id": prospect["id"], **LINE, "request_key": key("agreement")} | changes
+
+
+def line_revision(row, **changes):
+    """The body of the next revision of a line, made from the revision that was read."""
+    return {"base_revision": row["current_revision"], "digest": row["digest"], **LINE} | changes
+
+
+def contract(row, which):
+    """A contract step, made from the revision that was read."""
+    return {"contract": which, "expected_revision": row["current_revision"]}
+
+
+def with_agreement_line(api, base, owner, editor, alice, client):
+    """A brief that was handed over, with a prospect on its shortlist: an agreement line stands on a prospect."""
+    path, brief = handed(api, base, owner, editor, alice, client)
+    mine = path + f"/{brief['id']}"
+    added = create(api, mine + "/prospects", editor, prospect())
+    listed = api.put(mine + f"/prospects/{added['id']}/status", headers=editor["headers"], json={"status": "shortlisted", "expected_version": added["version"]})
+    assert listed.status_code == 200, listed.text
+    return path, brief, listed.json()
+
+
+def signed_through(api, editor, alice, url, row):
+    """A line approved by the contact of the client, sent outside and signed, through the API, so that it stands on record."""
+    create(api, url + "/approvals", alice, current(row))
+    for which in ("sent_outside", "signed"):
+        answer = api.put(url + "/contract", headers=editor["headers"], json=contract(row, which))
+        assert answer.status_code == 200, answer.text
+    return answer.json()
+
+
+def test_a_contract_is_recorded_as_signed_only_on_a_line_the_client_approved_at_its_current_revision(api, agency):
+    """The journey of part three: staff write an agreement line on a prospect that names the consent form and its digest and a
+    fee with its currency and unit. Recording the contract as signed before the client approved the line answers 409 and writes
+    nothing. The contact of the client approves the line by the number and the digest of its current revision; the contract goes
+    sent_outside, then signed. A signed line is fixed: no step back, no revision, no approval."""
+    owner, base, ((alice, a), _) = agency
+    editor = staff(api, base, owner, "AgreementEditor", "editor")
+    client = next(iter(a["clients"]))
+    path, brief, listed = with_agreement_line(api, base, owner, editor, alice, client)
+    lines = path + f"/{brief['id']}/agreements"
+    # 1. A line starts at its first revision, drafted, without an approval; the same request gives the same line.
+    body = agreement(listed)
+    first = create(api, lines, editor, body)
+    url = lines + "/" + first["id"]
+    revision = first["revisions"][0]
+    assert (first["prospect_id"], first["author_id"], first["current_revision"], first["contract"], first["approval"], len(first["approvals"])) == (
+        listed["id"], editor["id"], 1, "drafted", None, 0)
+    assert (revision["revision"], revision["state"], revision["consent_form"], revision["consent_digest"], revision["fee_amount"], revision["fee_currency"],
+            revision["fee_unit"], revision["author_id"], revision["digest"] == first["digest"]) == (
+        1, "current", LINE["consent_form"], FORM_DIGEST, "12,000,000", "VND", "per post", editor["id"], True)
+    assert create(api, lines, editor, body)["id"] == first["id"]
+    refused(api.post(lines, headers=editor["headers"], json=body | {"fee_amount": "20,000,000"}), 409, "request key")
+    # The fee is a number, its currency three capital letters, the digest of the consent form a digest, the form not blank.
+    for broken in ({"fee_amount": "twelve million"}, {"fee_currency": "dong"}, {"consent_digest": "not a digest"}, {"consent_form": "   "}):
+        assert api.post(lines, headers=editor["headers"], json=agreement(listed, **broken)).status_code == 422
+    # 2. The contract goes drafted, then sent outside, then signed, one step at a time, from the revision that was read.
+    refused(api.put(url + "/contract", headers=editor["headers"], json=contract(first, "signed")), 409, "then to signed")
+    outside = api.put(url + "/contract", headers=editor["headers"], json=contract(first, "sent_outside"))
+    assert (outside.status_code, outside.json()["contract"], outside.json()["current_revision"], outside.json()["approval"]) == (200, "sent_outside", 1, None)
+    line = outside.json()
+    refused(api.put(url + "/contract", headers=editor["headers"], json=contract(line, "sent_outside")), 422, "already")
+    # Signed before the client approved the line: 409, and nothing is written.
+    refused(api.put(url + "/contract", headers=editor["headers"], json=contract(line, "signed")), 409, "approved")
+    standing = api.get(url, headers=editor["headers"]).json()
+    assert (standing["contract"], standing["approval"], standing["approvals"]) == ("sent_outside", None, [])
+    # 3. The contact of the client approves the line by the number and the digest of its current revision; then signed is recorded.
+    approved = create(api, url + "/approvals", alice, current(line))
+    assert (approved["approval"]["state"], approved["approval"]["by"], [(row["revision"], row["counts"], row["by"]) for row in approved["approvals"]]) == (
+        "approved", alice["id"], [(1, True, alice["id"])])
+    # The same approval sent again gives the record that stands and writes nothing.
+    assert create(api, url + "/approvals", alice, current(line))["approvals"] == approved["approvals"]
+    refused(api.put(url + "/contract", headers=editor["headers"], json=contract(line, "sent_outside")), 422, "already")
+    done = api.put(url + "/contract", headers=editor["headers"], json=contract(approved, "signed"))
+    assert (done.status_code, done.json()["contract"], done.json()["approval"]["state"]) == (200, "signed", "approved")
+    # 4. A signed line is fixed: no step back, no revision, no approval.
+    final = done.json()
+    refused(api.put(url + "/contract", headers=editor["headers"], json=contract(final, "sent_outside")), 409, "never goes back")
+    refused(api.post(url + "/revisions", headers=editor["headers"], json=line_revision(final, fee_amount="15,000,000")), 409, "signed")
+    refused(api.post(url + "/approvals", headers=alice["headers"], json=current(final)), 409, "signed")
+    fixed = api.get(url, headers=alice["headers"]).json()
+    assert (fixed["revisions"][0]["fee_amount"], len(fixed["revisions"]), len(fixed["approvals"])) == ("12,000,000", 1, 1)
+    # 5. A new revision needs a new approval: the approval of the revision before stops counting.
+    second = create(api, lines, editor, agreement(listed))
+    url = lines + "/" + second["id"]
+    create(api, url + "/approvals", alice, current(second))
+    moved = create(api, url + "/revisions", editor, line_revision(second, fee_amount="15,000,000"))
+    assert (moved["current_revision"], moved["approval"], moved["contract"], [(row["revision"], row["counts"]) for row in moved["approvals"]]) == (
+        2, None, "drafted", [(1, False)])
+    assert moved["revisions"][1]["fee_amount"] == "15,000,000"
+    assert api.put(url + "/contract", headers=editor["headers"], json=contract(moved, "sent_outside")).status_code == 200
+    moved = api.get(url, headers=editor["headers"]).json()
+    refused(api.put(url + "/contract", headers=editor["headers"], json=contract(moved, "signed")), 409, "approved")
+    refused(api.post(url + "/approvals", headers=alice["headers"], json=current(second)), 409, "changed")
+    refused(api.post(url + "/approvals", headers=alice["headers"], json=current(moved) | {"digest": second["digest"]}), 409, "digest")
+    create(api, url + "/approvals", alice, current(moved))
+    assert api.put(url + "/contract", headers=editor["headers"], json=contract(moved, "signed")).status_code == 200
+    # 6. A revision is made from the revision that was read and changes something; staff approve nothing.
+    third = create(api, lines, editor, agreement(listed))
+    url = lines + "/" + third["id"]
+    refused(api.post(url + "/revisions", headers=editor["headers"], json=line_revision(third, fee_amount="15,000,000") | {"base_revision": 2}), 409, "changed since")
+    refused(api.post(url + "/revisions", headers=editor["headers"], json=line_revision(third, fee_amount="15,000,000") | {"digest": FORM_DIGEST}), 409, "digest")
+    refused(api.post(url + "/revisions", headers=editor["headers"], json=line_revision(third)), 422, "changes nothing")
+    assert api.post(url + "/revisions", headers=editor["headers"], json=line_revision(third, consent_form="   ")).status_code == 422
+    refused(api.post(url + "/approvals", headers=editor["headers"], json=current(third)), 404, "not found")
+    refused(api.post(url + "/approvals", headers=owner["headers"], json=current(third)), 404, "not found")
+    # 7. A line stands on a prospect of its own brief, twice over; a draft brief takes none; the list does not depend on the clock.
+    _, other = handed(api, base, owner, editor, alice, client)
+    foreign = create(api, path + f"/{other['id']}/prospects", editor, prospect(name="Minh"))
+    for _ in range(2):
+        assert api.post(lines, headers=editor["headers"], json=agreement(foreign)).status_code == 404
+        assert api.get(path + f"/{other['id']}/agreements/{first['id']}", headers=editor["headers"]).status_code == 404
+    sketch = create(api, path, editor, {"client_id": client, "title": "Draft brief", "request_key": key("brief")})
+    refused(api.post(path + f"/{sketch['id']}/agreements", headers=editor["headers"], json=agreement(listed)), 409, "draft")
+    assert api.get(path + f"/{sketch['id']}/agreements", headers=editor["headers"]).json() == []
+    assert [row["id"] for row in api.get(lines, headers=alice["headers"]).json()] == sorted((first["id"], second["id"], third["id"]))
+
+
+def test_only_this_tenant_and_this_client_see_or_change_agreements_and_the_database_keeps_the_rules(api, agency):
+    """With real records of another scope: the owner of another tenant, a contact of another client of this tenant, the
+    contact of the client and staff below the role read nothing or write nothing, twice over. Outside the API the same holds
+    on the database itself, with every rule read in raw SQL: who writes, the order of the revisions, the steps of the contract,
+    the approval they need, the history."""
+    owner, base, ((alice, a), (bob, b)) = agency
+    editor, viewer = staff(api, base, owner, "AgreementIsoEditor", "editor"), staff(api, base, owner, "AgreementIsoViewer", "viewer")
+    stranger = account(api, "ElsewhereAgreements")
+    client = next(iter(a["clients"]))
+    path, brief, listed = with_agreement_line(api, base, owner, editor, alice, client)
+    mine = path + f"/{brief['id']}"
+    lines = mine + "/agreements"
+    row = create(api, lines, editor, agreement(listed))
+    url = lines + "/" + row["id"]
+
+    def writes(headers):
+        """A line, a revision, a contract step and an approval, sent with the headers given."""
+        return (api.post(lines, headers=headers, json=agreement(listed)),
+                api.post(url + "/revisions", headers=headers, json=line_revision(row, fee_amount="15,000,000")),
+                api.put(url + "/contract", headers=headers, json=contract(row, "sent_outside")),
+                api.post(url + "/approvals", headers=headers, json=current(row)))
+
+    # Another tenant: every read and every write is refused twice, as for an id that exists nowhere.
+    for _ in range(2):
+        for response in (api.get(lines, headers=stranger["headers"]), api.get(url, headers=stranger["headers"]), *writes(stranger["headers"])):
+            assert response.status_code == 404, response.text
+    # A contact of another client of this tenant: the same, twice over.
+    for _ in range(2):
+        for response in (api.get(lines, headers=bob["headers"]), api.get(url, headers=bob["headers"]), *writes(bob["headers"])):
+            assert response.status_code == 404, response.text
+    # The contact of the client reads but writes no line, no revision and no contract step; staff approve nothing.
+    for _ in range(2):
+        for response in (*writes(alice["headers"])[:3], *writes(viewer["headers"])):
+            assert response.status_code == 404, response.text
+    assert api.get(url, headers=alice["headers"]).json()["approval"] is None
+    assert [item["id"] for item in api.get(lines, headers=alice["headers"]).json()] == [row["id"]]
+    assert api.get(f"/api/tenants/{stranger['tenant']}{PATH}", headers=stranger["headers"]).json() == []
+
+    bind = bind_of()
+    if bind.dialect.name != "postgresql":
+        return
+    tenant = owner["tenant"]
+    # Reads outside the API: the contact of the other client and the owner of the other tenant see no row; the editor and the
+    # contact of the client do.
+    for hidden in (bob, stranger):
+        with Session(bind) as db:
+            set_context(db, actor=hidden["id"], tenant=tenant)
+            sign_actor(db, hidden["id"])
+            assert db.execute(text("SELECT id FROM influence_agreements")).all() == []
+            assert db.execute(text("SELECT id FROM influence_agreement_approvals")).all() == []
+    for allowed in (editor, alice):
+        with Session(bind) as db:
+            set_context(db, actor=allowed["id"], tenant=tenant)
+            sign_actor(db, allowed["id"])
+            assert [r[0] for r in db.execute(text("SELECT id FROM influence_agreements WHERE id=:id"), {"id": row["id"]}).all()] == [row["id"]]
+
+    ins = """INSERT INTO influence_agreements (id, tenant_id, brief_id, prospect_id, author_id, current_revision, contract, request_key, request_digest, created_at, updated_at)
+             VALUES (:id, :t, :b, :p, :u, 1, 'drafted', :k, :d, clock_timestamp(), clock_timestamp())"""
+    rev = """INSERT INTO influence_agreement_revisions (id, tenant_id, agreement_id, revision, consent_form, consent_digest, fee_amount, fee_currency, fee_unit, digest, author_id, created_at)
+             VALUES (:id, :t, :a, :r, 'Raw consent form', :cd, '10,000,000', 'VND', 'per post', :dg, :u, clock_timestamp())"""
+    ok = """INSERT INTO influence_agreement_approvals (id, tenant_id, agreement_id, revision, digest, approver_id, created_at)
+            VALUES (:id, :t, :a, :r, :dg, :u, clock_timestamp())"""
+    pointer = "UPDATE influence_agreements SET current_revision=current_revision+{step}, updated_at=clock_timestamp() WHERE id=:a"
+    moving = "UPDATE influence_agreements SET contract='{which}', updated_at=clock_timestamp() WHERE id=:a"
+
+    def born(who, prospect=listed["id"]):
+        return {"id": str(uuid4()), "t": tenant, "b": brief["id"], "p": prospect, "u": who["id"], "k": f"raw-{uuid4().hex}", "d": uuid4().hex + uuid4().hex}
+
+    def revision(line, number, who=editor):
+        return {"id": str(uuid4()), "t": tenant, "a": line, "r": number, "cd": FORM_DIGEST, "dg": uuid4().hex + uuid4().hex, "u": who["id"]}
+
+    # Control: an editor writes a line on a prospect of a handed-over brief in raw SQL, with its first revision. The line alone
+    # is refused for a client contact, for the owner of another tenant, for another revision than the first, for a contract that
+    # is not drafted and on a prospect of another brief; on a prospect of another brief of this tenant it is written.
+    line = born(editor)
+    assert raw_sequence(bind, editor, tenant, [(ins, line), (rev, revision(line["id"], 1))]) is None
+    assert raw_sqlstate(bind, alice, tenant, ins, line | {"id": str(uuid4()), "u": alice["id"]}) == "42501"
+    assert raw_sqlstate(bind, stranger, tenant, ins, line | {"id": str(uuid4()), "u": stranger["id"]}) == "42501"
+    assert raw_sqlstate(bind, editor, tenant, ins.replace("1, 'drafted'", "2, 'drafted'"), born(editor)) == "42501"
+    assert raw_sqlstate(bind, editor, tenant, ins.replace("1, 'drafted'", "1, 'signed'"), born(editor)) == "42501"
+    _, other = handed(api, base, owner, editor, alice, client)
+    foreign = create(api, path + f"/{other['id']}/prospects", editor, prospect(name="Minh"))
+    assert raw_sqlstate(bind, editor, tenant, ins, born(editor, foreign["id"])) == "42501"
+    elsewhere = born(editor, foreign["id"]) | {"b": other["id"]}
+    assert raw_sequence(bind, editor, tenant, [(ins, elsewhere), (rev, revision(elsewhere["id"], 1))]) is None
+    # A revision is written by staff as the next number of the line, or as its first one by the author of the line; a signed
+    # line takes none; history takes inserts only.
+    own = create(api, lines, editor, agreement(listed))
+    second = revision(own["id"], 2)
+    assert raw_sqlstate(bind, editor, tenant, rev, second) is None
+    assert raw_sqlstate(bind, alice, tenant, rev, second | {"id": str(uuid4()), "u": alice["id"]}) == "42501"
+    assert raw_sqlstate(bind, editor, tenant, rev, second | {"id": str(uuid4()), "r": 5}) == "42501"
+    assert raw_sqlstate(bind, owner, tenant, rev, second | {"id": str(uuid4()), "r": 1, "u": owner["id"]}) == "42501"
+    sealed = create(api, lines, editor, agreement(listed))
+    sealed = signed_through(api, editor, alice, lines + "/" + sealed["id"], sealed)
+    assert raw_sequence(bind, editor, tenant, [(rev, revision(sealed["id"], 2)), (pointer.format(step=1), {"a": sealed["id"]})]) == "42501"
+    assert raw_sqlstate(bind, editor, tenant, "UPDATE influence_agreement_revisions SET fee_amount='1' WHERE agreement_id=:a", {"a": own["id"]}) == "42501"
+    assert raw_sqlstate(bind, editor, tenant, "DELETE FROM influence_agreement_revisions WHERE agreement_id=:a", {"a": own["id"]}) == "42501"
+    # The pointer moves one step at a time, to a revision that stands on record and was written by the staff member who moves
+    # it; a change changes something; the fixed columns stay; nothing is removed.
+    assert raw_sequence(bind, editor, tenant, [(rev, second), (pointer.format(step=2), {"a": own["id"]})]) == "55000"
+    assert raw_sequence(bind, editor, tenant, [(rev, second), (pointer.format(step=1), {"a": own["id"]})]) is None
+    assert raw_sequence(bind, editor, tenant, [(rev, second), (pointer.format(step=1), {"a": own["id"]}), (pointer.format(step=1), {"a": own["id"]})]) == "42501"
+    assert raw_sqlstate(bind, editor, tenant, pointer.format(step=1), {"a": own["id"]}) == "42501"
+    assert raw_sqlstate(bind, editor, tenant, "UPDATE influence_agreements SET updated_at=clock_timestamp() WHERE id=:a", {"a": own["id"]}) == "55000"
+    assert raw_sqlstate(bind, editor, tenant, "UPDATE influence_agreements SET prospect_id=:p WHERE id=:a", {"a": own["id"], "p": foreign["id"]}) == "42501"
+    assert raw_sqlstate(bind, editor, tenant, "DELETE FROM influence_agreements WHERE id=:a", {"a": own["id"]}) == "42501"
+    # The contract goes drafted, then sent outside, then signed; signed only on a line the client approved at its current revision.
+    plain = create(api, lines, editor, agreement(listed))
+    assert raw_sqlstate(bind, editor, tenant, moving.format(which="signed"), {"a": plain["id"]}) == "42501"
+    assert raw_sqlstate(bind, alice, tenant, moving.format(which="sent_outside"), {"a": plain["id"]}) == "42501"
+    assert raw_sqlstate(bind, editor, tenant, moving.format(which="sent_outside"), {"a": plain["id"]}) is None
+    ready = create(api, lines, editor, agreement(listed))
+    create(api, lines + "/" + ready["id"] + "/approvals", alice, current(ready))
+    assert api.put(lines + "/" + ready["id"] + "/contract", headers=editor["headers"], json=contract(ready, "sent_outside")).status_code == 200
+    stale = create(api, lines, editor, agreement(listed))
+    create(api, lines + "/" + stale["id"] + "/approvals", alice, current(stale))
+    stale = create(api, lines + "/" + stale["id"] + "/revisions", editor, line_revision(stale, fee_amount="15,000,000"))
+    assert api.put(lines + "/" + stale["id"] + "/contract", headers=editor["headers"], json=contract(stale, "sent_outside")).status_code == 200
+    # The controls name lines sent outside: `ready` carries the approval of its current revision, `stale` only that of the revision before.
+    assert raw_sqlstate(bind, editor, tenant, moving.format(which="signed"), {"a": ready["id"]}) is None
+    assert raw_sqlstate(bind, editor, tenant, moving.format(which="signed"), {"a": stale["id"]}) == "42501"
+    assert raw_sqlstate(bind, editor, tenant, moving.format(which="sent_outside"), {"a": sealed["id"]}) == "42501"
+    # An approval names the revision that is current with its digest; it comes from the contact of the client of the brief, on a
+    # line that is not signed; one approval per revision.
+    late = create(api, lines, editor, agreement(listed))
+    good = {"id": str(uuid4()), "t": tenant, "a": late["id"], "r": 1, "dg": late["digest"], "u": alice["id"]}
+    assert raw_sqlstate(bind, alice, tenant, ok, good) is None
+    assert raw_sqlstate(bind, editor, tenant, ok, good | {"id": str(uuid4()), "u": editor["id"]}) == "42501"
+    assert raw_sqlstate(bind, bob, tenant, ok, good | {"id": str(uuid4()), "u": bob["id"]}) == "42501"
+    assert raw_sqlstate(bind, alice, tenant, ok, good | {"id": str(uuid4()), "dg": uuid4().hex + uuid4().hex}) == "42501"
+    assert raw_sqlstate(bind, alice, tenant, ok, good | {"id": str(uuid4()), "r": 2}) == "42501"
+    assert raw_sqlstate(bind, alice, tenant, ok, good | {"id": str(uuid4()), "a": stale["id"], "r": 1, "dg": stale["revisions"][0]["digest"]}) == "42501"
+    assert raw_sqlstate(bind, alice, tenant, ok, good | {"id": str(uuid4()), "a": sealed["id"], "dg": sealed["digest"]}) == "42501"
+    # One approval per revision: `ready` carries the approval of its current revision, written through the API.
+    assert raw_sqlstate(bind, alice, tenant, ok, good | {"id": str(uuid4()), "a": ready["id"], "dg": ready["digest"]}) == "23505"
+    assert raw_sqlstate(bind, alice, tenant, "UPDATE influence_agreement_approvals SET digest=:dg WHERE agreement_id=:a",
+                        {"a": ready["id"], "dg": uuid4().hex + uuid4().hex}) == "42501"
+    assert raw_sqlstate(bind, alice, tenant, "DELETE FROM influence_agreement_approvals WHERE agreement_id=:a", {"a": ready["id"]}) == "42501"
+
+
+def test_every_staff_write_on_an_agreement_leaves_one_audit_event_and_a_client_approval_leaves_none(api, agency):
+    """Each write by a staff member on an agreement line leaves one audit event that names the brief and the actor: adding the
+    line, writing a revision and recording a step of the contract. A request sent again and a refused request leave none; the
+    approval of the client leaves none."""
+    owner, base, ((alice, a), _) = agency
+    editor = staff(api, base, owner, "AgreementAuditEditor", "editor")
+    path, brief, listed = with_agreement_line(api, base, owner, editor, alice, next(iter(a["clients"])))
+    before = audit_of(brief["id"])
+    mine = path + f"/{brief['id']}/agreements"
+    body = agreement(listed)
+    row = create(api, mine, editor, body)
+    url = mine + "/" + row["id"]
+    events = [("influence.agreement_added", editor["id"])]
+    assert audit_of(brief["id"]) == sorted(before + events)
+    # The same request sent again gives the same line and leaves no event; a refused request leaves none.
+    assert create(api, mine, editor, body)["id"] == row["id"]
+    refused(api.post(mine, headers=editor["headers"], json=body | {"fee_unit": "per event"}), 409, "request key")
+    refused(api.put(url + "/contract", headers=editor["headers"], json=contract(row, "sent_outside") | {"expected_revision": 2}), 409, "changed since")
+    refused(api.put(url + "/contract", headers=editor["headers"], json=contract(row, "signed")), 409, "then to signed")
+    assert audit_of(brief["id"]) == sorted(before + events)
+    # The approval of the client leaves no event.
+    create(api, url + "/approvals", alice, current(row))
+    create(api, url + "/approvals", alice, current(row))
+    assert audit_of(brief["id"]) == sorted(before + events)
+    # A step of the contract leaves one event; the same step again is refused and leaves none.
+    events.append(("influence.agreement_contract", owner["id"]))
+    assert api.put(url + "/contract", headers=owner["headers"], json=contract(row, "sent_outside")).status_code == 200
+    assert audit_of(brief["id"]) == sorted(before + events)
+    refused(api.put(url + "/contract", headers=owner["headers"], json=contract(row, "sent_outside")), 422, "already")
+    assert audit_of(brief["id"]) == sorted(before + events)
+    # A revision leaves one event.
+    events.append(("influence.agreement_revised", editor["id"]))
+    assert api.post(url + "/revisions", headers=editor["headers"], json=line_revision(row, fee_amount="15,000,000")).status_code == 201
+    assert audit_of(brief["id"]) == sorted(before + events)
+
+
+def test_rival_writes_reach_every_refusal_of_the_agreement_paths_and_the_sqlite_guards_hold(api, agency, monkeypatch):
+    """On PostgreSQL a rival write lands between the read and the write of each refusal branch: four branches (adding a line,
+    writing a revision, approving, recording a step), each reached and answering 409 with the text of its branch. On SQLite the
+    same branches are reached by a failure injected at the flush, with the same texts, and the guards of the three tables are
+    read directly."""
+    owner, base, ((alice, a), _) = agency
+    editor = staff(api, base, owner, "AgreementRaceEditor", "editor")
+    client = next(iter(a["clients"]))
+    path, brief, listed = with_agreement_line(api, base, owner, editor, alice, client)
+    mine = path + f"/{brief['id']}/agreements"
+    bind, tenant = bind_of(), owner["tenant"]
+
+    ins = """INSERT INTO influence_agreements (id, tenant_id, brief_id, prospect_id, author_id, current_revision, contract, request_key, request_digest, created_at, updated_at)
+             VALUES (:id, :t, :b, :p, :u, 1, 'drafted', :k, :d, clock_timestamp(), clock_timestamp())"""
+    rev = """INSERT INTO influence_agreement_revisions (id, tenant_id, agreement_id, revision, consent_form, consent_digest, fee_amount, fee_currency, fee_unit, digest, author_id, created_at)
+             VALUES (:id, :t, :a, :r, 'Rival consent form', :cd, '10,000,000', 'VND', 'per post', :dg, :u, clock_timestamp())"""
+    step = rev + ";;UPDATE influence_agreements SET current_revision=current_revision+1, updated_at=clock_timestamp() WHERE id=:a"
+    ok = """INSERT INTO influence_agreement_approvals (id, tenant_id, agreement_id, revision, digest, approver_id, created_at)
+            VALUES (:id, :t, :a, :r, :dg, :u, clock_timestamp())"""
+
+    def rival(who, statement, names):
+        return rival_of(bind, who, tenant, statement, names)
+
+    def race(line, **changes):
+        return {"id": str(uuid4()), "t": tenant, "a": line["id"], "r": line["current_revision"] + 1, "cd": FORM_DIGEST, "dg": uuid4().hex + uuid4().hex, "u": editor["id"]} | changes
+
+    if bind.dialect.name == "postgresql":
+        # 1. The same request key arrives first from a rival: the line is already recorded.
+        body = agreement(listed)
+        same_key = {"id": str(uuid4()), "t": tenant, "b": brief["id"], "p": listed["id"], "u": editor["id"], "k": body["request_key"], "d": uuid4().hex + uuid4().hex}
+        refused(with_rival(monkeypatch, rival(editor, ins, same_key), lambda: api.post(mine, headers=editor["headers"], json=body)), 409, "already recorded")
+        # 2. A rival writes the next revision number without moving the pointer: the revision number is taken.
+        row = create(api, mine, editor, agreement(listed))
+        url = mine + "/" + row["id"]
+        refused(with_rival(monkeypatch, rival(editor, rev, race(row)), lambda: api.post(url + "/revisions", headers=editor["headers"], json=line_revision(row, fee_amount="15,000,000"))),
+                409, "already changed")
+        # 3. A rival adds the next revision before the revision of the editor: the pointer moved.
+        fresh = create(api, mine, editor, agreement(listed))
+        url = mine + "/" + fresh["id"]
+        refused(with_rival(monkeypatch, rival(editor, step, race(fresh)), lambda: api.post(url + "/revisions", headers=editor["headers"], json=line_revision(fresh, fee_amount="15,000,000"))),
+                409, "changed since it was read")
+        # 4. A rival approval of the same revision, by the same contact in a session of its own: one approval per revision.
+        clean = create(api, mine, editor, agreement(listed))
+        url = mine + "/" + clean["id"]
+        approval = {"id": str(uuid4()), "t": tenant, "a": clean["id"], "r": 1, "dg": clean["digest"], "u": alice["id"]}
+        refused(with_rival(monkeypatch, rival(alice, ok, approval), lambda: api.post(url + "/approvals", headers=alice["headers"], json=current(clean))), 409, "already approved")
+        # 5. The line gains a revision between the read of the contact and their approval: the revision approved is no longer current.
+        row = create(api, mine, editor, agreement(listed))
+        url = mine + "/" + row["id"]
+        refused(with_rival(monkeypatch, rival(editor, step, race(row)), lambda: api.post(url + "/approvals", headers=alice["headers"], json=current(row))), 409, "changed between the read")
+        # 6. The line gains a revision between the read of the editor and the step that signs: the approval no longer names the
+        # revision that is current, and the database itself refuses signed.
+        row = create(api, mine, editor, agreement(listed))
+        url = mine + "/" + row["id"]
+        create(api, url + "/approvals", alice, current(row))
+        assert api.put(url + "/contract", headers=editor["headers"], json=contract(row, "sent_outside")).status_code == 200
+        refused(with_rival(monkeypatch, rival(editor, step, race(row)), lambda: api.put(url + "/contract", headers=editor["headers"], json=contract(row, "signed"))), 409, "changed between the read")
+        standing = api.get(url, headers=editor["headers"]).json()
+        assert (standing["contract"], standing["current_revision"], standing["approval"], standing["approvals"][0]["counts"]) == ("sent_outside", 2, None, False)
+    else:
+        # The refusal branches, each reached once by a failure injected at the flush.
+        dup, guard = (lambda: IntegrityError("ins", {}, Exception("dup"))), (lambda: DBAPIError("upd", {}, Exception("step")))
+
+        def refused_by(exc_factory, call, word):
+            refused(with_flush_error(exc_factory, call), 409, word)
+
+        refused_by(dup, lambda: api.post(mine, headers=editor["headers"], json=agreement(listed)), "already recorded")
+        row = create(api, mine, editor, agreement(listed))
+        url = mine + "/" + row["id"]
+        refused_by(dup, lambda: api.post(url + "/revisions", headers=editor["headers"], json=line_revision(row, fee_amount="15,000,000")), "already changed")
+        refused_by(guard, lambda: api.post(url + "/revisions", headers=editor["headers"], json=line_revision(row, fee_amount="15,000,000")), "changed since it was read")
+        refused_by(dup, lambda: api.post(url + "/approvals", headers=alice["headers"], json=current(row)), "already approved")
+        refused_by(guard, lambda: api.post(url + "/approvals", headers=alice["headers"], json=current(row)), "changed between the read")
+        refused_by(guard, lambda: api.put(url + "/contract", headers=editor["headers"], json=contract(row, "sent_outside")), "changed between the read")
+        # The refusals wrote nothing: the line added by the editor is the only event about an agreement.
+        assert [event for event in audit_of(brief["id"]) if event[0].startswith("influence.agreement_")] == [("influence.agreement_added", editor["id"])]
+        # The approval is written through the API, so that it stands on record.
+        create(api, url + "/approvals", alice, current(row))
+        # A second line, revised after the approval of its first revision; a third, signed through the API.
+        stale = create(api, mine, editor, agreement(listed))
+        create(api, mine + "/" + stale["id"] + "/approvals", alice, current(stale))
+        stale = create(api, mine + "/" + stale["id"] + "/revisions", editor, line_revision(stale, fee_amount="15,000,000"))
+        sealed = create(api, mine, editor, agreement(listed))
+        sealed = signed_through(api, editor, alice, mine + "/" + sealed["id"], sealed)
+        _, other = handed(api, base, owner, editor, alice, client)
+        foreign = create(api, path + f"/{other['id']}/prospects", editor, prospect(name="Minh"))
+
+        def run(*statements):
+            """One transaction of raw statements; True when the database refused it."""
+            try:
+                with Session(bind) as s, s.begin():
+                    for statement, values in statements:
+                        s.execute(text(statement), values)
+            except DBAPIError:
+                return True
+            return False
+
+        def fresh(**changes):
+            return {"id": str(uuid4()), "t": tenant, "b": brief["id"], "p": listed["id"], "u": editor["id"], "k": f"raw-{uuid4().hex}", "d": uuid4().hex + uuid4().hex} | changes
+
+        def revision(line, number):
+            return {"id": str(uuid4()), "t": tenant, "a": line, "r": number, "cd": FORM_DIGEST, "dg": uuid4().hex + uuid4().hex, "u": editor["id"]}
+
+        def approval(line, number, digest):
+            return {"id": str(uuid4()), "t": tenant, "a": line, "r": number, "dg": digest, "u": alice["id"]}
+
+        line = ("INSERT INTO influence_agreements (id, tenant_id, brief_id, prospect_id, author_id, current_revision, contract, request_key, request_digest, created_at, updated_at) "
+                "VALUES (:id, :t, :b, :p, :u, {r}, '{c}', :k, :d, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)")
+        revision_sql = ("INSERT INTO influence_agreement_revisions (id, tenant_id, agreement_id, revision, consent_form, consent_digest, fee_amount, fee_currency, fee_unit, digest, author_id, created_at) "
+                        "VALUES (:id, :t, :a, :r, 'Raw consent form', :cd, '10,000,000', 'VND', 'per post', :dg, :u, CURRENT_TIMESTAMP)")
+        approval_sql = ("INSERT INTO influence_agreement_approvals (id, tenant_id, agreement_id, revision, digest, approver_id, created_at) "
+                        "VALUES (:id, :t, :a, :r, :dg, :u, CURRENT_TIMESTAMP)")
+        pointer = "UPDATE influence_agreements SET current_revision=current_revision+{step}, updated_at=CURRENT_TIMESTAMP WHERE id=:a"
+        moving = "UPDATE influence_agreements SET contract='{which}', updated_at=CURRENT_TIMESTAMP WHERE id=:a"
+        # Control: a line with its first revision is accepted, on a prospect of another brief of this tenant too.
+        born = fresh()
+        elsewhere = fresh(p=foreign["id"], b=other["id"])
+        assert not run((line.format(r=1, c="drafted"), born), (revision_sql, revision(born["id"], 1)))
+        assert not run((line.format(r=1, c="drafted"), elsewhere), (revision_sql, revision(elsewhere["id"], 1)))
+        # The guards of the lines: born at the first revision and drafted, on a prospect of a brief that was handed over; the
+        # fixed columns; the pointer, one step at a time, to a revision on record, before the contract is signed; nothing removed.
+        assert run((line.format(r=2, c="drafted"), fresh()))
+        assert run((line.format(r=1, c="signed"), fresh()))
+        assert run((line.format(r=1, c="drafted"), fresh(b=other["id"])))
+        assert run(("UPDATE influence_agreements SET prospect_id=:p, updated_at=CURRENT_TIMESTAMP WHERE id=:a", {"a": row["id"], "p": foreign["id"]}))
+        assert run(("UPDATE influence_agreements SET updated_at=CURRENT_TIMESTAMP WHERE id=:a", {"a": row["id"]}))
+        assert run((pointer.format(step=2), {"a": row["id"]}))
+        assert run((pointer.format(step=1), {"a": row["id"]}))
+        assert run((revision_sql, revision(sealed["id"], 2)), (pointer.format(step=1), {"a": sealed["id"]}))
+        # Control: the next revision with its pointer; on record the line is at its second revision.
+        plain = create(api, mine, editor, agreement(listed))
+        assert not run((revision_sql, revision(plain["id"], 2)), (pointer.format(step=1), {"a": plain["id"]}))
+        assert api.get(mine + "/" + plain["id"], headers=editor["headers"]).json()["current_revision"] == 2
+        # The contract goes drafted, then sent outside, then signed; signed only on a line the client approved at its current revision.
+        late = create(api, mine, editor, agreement(listed))
+        assert run((moving.format(which="signed"), {"a": late["id"]}))
+        assert run((moving.format(which="signed"), {"a": row["id"]}))
+        assert run((moving.format(which="sent_outside"), {"a": sealed["id"]}))
+        assert api.put(mine + "/" + stale["id"] + "/contract", headers=editor["headers"], json=contract(stale, "sent_outside")).status_code == 200
+        assert run((moving.format(which="signed"), {"a": stale["id"]}))
+        # Control: sent outside, then signed, on a line the client approved at its current revision.
+        assert not run((moving.format(which="sent_outside"), {"a": row["id"]}), (moving.format(which="signed"), {"a": row["id"]}))
+        assert api.get(url, headers=editor["headers"]).json()["contract"] == "signed"
+        # An approval names the revision that is current with its digest, on a line that is not signed.
+        assert run((approval_sql, approval(late["id"], 2, late["digest"])))
+        assert run((approval_sql, approval(late["id"], 1, stale["revisions"][1]["digest"])))
+        assert run((approval_sql, approval(stale["id"], 1, stale["revisions"][0]["digest"])))
+        assert run((approval_sql, approval(sealed["id"], 1, sealed["digest"])))
+        # Control: the current revision of a line that was not approved yet is approved.
+        assert not run((approval_sql, approval(late["id"], 1, late["digest"])))
+        assert api.get(mine + "/" + late["id"], headers=editor["headers"]).json()["approval"]["by"] == alice["id"]
+        # Revisions: the first one or the next number; history takes inserts only, on both tables; a line is never removed.
+        assert run((revision_sql, revision(late["id"], 5)))
+        assert not run((revision_sql, revision(late["id"], 2)))
+        assert run(("UPDATE influence_agreement_revisions SET fee_amount='1' WHERE agreement_id=:a", {"a": late["id"]}))
+        assert run(("DELETE FROM influence_agreement_revisions WHERE agreement_id=:a", {"a": late["id"]}))
+        assert run(("UPDATE influence_agreement_approvals SET digest=:dg WHERE agreement_id=:a", {"a": row["id"], "dg": uuid4().hex + uuid4().hex}))
+        assert run(("DELETE FROM influence_agreement_approvals WHERE agreement_id=:a", {"a": row["id"]}))
+        assert run(("DELETE FROM influence_agreements WHERE id=:a", {"a": late["id"]}))
+

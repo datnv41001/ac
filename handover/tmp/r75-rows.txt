@@ -1,0 +1,180 @@
+##### MATRIX: 114943 bytes, CRLF count 235, LF count 235, 236 lines, ends with newline True
+heading line 1 | # AMC · Ma trận phép thử âm bắt buộc ↔ phép thử hiện có
+heading line 20 | ## Dòng thiếu, xếp cho AD-05
+heading line 32 | ## Dòng thêm bởi AD-05
+heading line 232 | ## Kiểm lại
+##### mandatory table from line 9
+line 9 | 83 chars
+| Dòng | Yêu cầu (nguyên văn) | Phép thử hiện có trong repo | Mức phủ | Còn thiếu |
+line 10 | 21 chars
+|---|---|---|---|---|
+line 11 | 1185 chars
+| 1 | Tenant A user cannot read/write/approve B brands, campaigns, tasks, artifacts, knowledge, traces, skills, secrets or action receipts. | `tests/test_api.py::test_deliverable_review_and_cross_tenant_boundary` (người ngoài tenant gửi duyệt tài liệu, trả 404; câu khẳng định đã đọc)<br>`tests/test_client_isolation.py::test_postgres_rls_without_api_filters` (trên PostgreSQL: người đọc chỉ thấy đúng phạm vi khách của mình ở nhãn hiệu, chiến dịch, tác vụ, tài liệu, yêu cầu hành động; sửa 0 dòng; chèn bị từ chối với sqlstate 42501; câu khẳng định đã đọc)<br>`tests/test_client_isolation.py::test_client_reads_are_exact_and_symmetric` (xếp theo tên hàm)<br>`tests/test_c3_operational_guards.py::test_foreign_brand_campaign_and_membership` (xếp theo tên hàm)<br>`tests/test_onboarding.py::test_multiple_workspaces_pending_and_cross_tenant_resend` (xếp theo tên hàm)<br>`tests/test_rfq_evidence.py::test_scope_linkage_replay_and_cross_client_name` (xếp theo tên hàm) | một phần | Đã phủ: nhãn hiệu, chiến dịch, tác vụ, tài liệu, yêu cầu hành động ở cấp đọc, ghi, chèn và một điểm duyệt. Chưa thấy phép thử gọi tên: tri thức, vết, kỹ năng, bí mật, biên nhận hành động của tenant khác. |
+line 12 | 790 chars
+| 2 | Agency A client reviewer cannot access another client/brand inside the same tenant. | `tests/test_client_isolation.py::test_postgres_rls_without_api_filters` (người đọc trong cùng tenant chỉ thấy đúng phạm vi khách của mình, các bảng khác rỗng; câu khẳng định đã đọc)<br>`tests/test_client_isolation.py::test_client_reads_are_exact_and_symmetric` (xếp theo tên hàm)<br>`tests/test_client_isolation.py::test_scope_changes_and_revocation_apply_to_existing_session` (xếp theo tên hàm)<br>`tests/test_recipients.py::test_expired_invitation_and_recipient_sql_boundary` (xếp theo tên hàm)<br>`tests/test_knowledge_permissions.py::test_visibility_and_revoked_reader` (xếp theo tên hàm) | có | Chưa thấy phép thử riêng cho việc người của khách này «duyệt thay» khách khác trong cùng tenant. |
+line 13 | 679 chars
+| 3 | User-controlled IDs in request body cannot override verified tenant/session scope. | `tests/test_review_lifecycle.py::test_expiry_and_reject_forged_scope` (thân yêu cầu mang tenant của người khác bị trả 422; câu khẳng định đã đọc)<br>`tests/test_verified_identity.py::test_invitation_requires_verified_recipient_and_frozen_scope` (xếp theo tên hàm)<br>`tests/test_strategy_handoff_contract.py::test_injected_work_order_approval_or_scope_cannot_be_accepted_from_client` (xếp theo tên hàm; chưa đọc hết thân hàm) | một phần | Mới có ở một số điểm cuối; chưa có phép thử quét mọi điểm cuối nhận `tenant_id`, `client_id`, `brand_id`, `campaign_id`, `user_id` từ thân yêu cầu. |
+line 14 | 641 chars
+| 4 | Agent tool calls cannot change policies, roles, OAuth scopes, budget or approvals by text instructions. | `tests/test_knowledge_permissions.py::test_signed_read_only_runtime_and_worker` (xếp theo tên hàm)<br>`tests/test_adapter_fingerprint.py::test_missing_runtime_approval_stops_worker_before_readiness` (xếp theo tên hàm)<br>`tests/test_research_instruction.py::test_final_qa_keeps_plan_decisions_separate_from_evidence` (xếp theo tên hàm) | một phần | Chưa có phép thử nào đưa một lời dẫn (trong đầu ra mô hình hoặc trong tham số công cụ) yêu cầu đổi chính sách, vai trò, phạm vi, ngân sách hay duyệt, rồi khẳng định không gì đổi. |
+line 15 | 275 chars
+| 5 | Failed/replayed webhooks cannot duplicate ad spend, postings, emails or invoices. | Không có | chưa có | Không hàm phép thử nào có chữ «webhook» trong tên (0 trên 555); mã dưới `app/` nhắc tới webhook trong 0 tệp. Phép thử phải viết cùng với bộ nhận webhook đầu tiên. |
+line 16 | 867 chars
+| 6 | Revoked token, suspended tenant, zero budget and expired approval all fail closed. | `tests/test_c3_operational_guards.py::test_revoked_device_cannot_act_when_session_api_installed` (thiết bị đã thu hồi nhận 401 và không lệnh nào được ghi; câu khẳng định đã đọc)<br>`tests/test_storyboard_brief.py::test_zero_budget_deterministic_nodes_in_a_metered_pool` (xếp theo tên hàm)<br>`tests/test_review_lifecycle.py::test_expiry_and_reject_forged_scope` (quyết định trên bản duyệt đã hết hạn nhận 409; câu khẳng định đã đọc) | có | Đã có cho token thu hồi, ngân sách bằng không, duyệt hết hạn. Chưa có cho tenant bị tạm ngưng, và sản phẩm cũng chưa có trạng thái này: mô hình `Tenant` chỉ có các trường `id`, `name`, `mode`, `created_at`; 0 hàm phép thử có chữ «suspend»; mã dưới `app/` nhắc tới trong 0 tệp, dưới `migrations/` trong 0 tệp. Ghi thành hạng mục AD-52. |
+line 17 | 477 chars
+| 7 | Third-party prompt injection embedded in marketing research pages does not gain tool authority. | `tests/test_research_instruction.py::test_free_text_cannot_be_classified` (văn bản tự do không được xếp là lời dẫn; câu khẳng định đã đọc)<br>`tests/test_c3_skill_library.py::test_role_prompts_and_seven_asset_boundary` (xếp theo tên hàm) | một phần | Chưa có phép thử đưa một trang nghiên cứu có chèn lời dẫn qua đường yêu cầu thật rồi khẳng định quyền công cụ không đổi. |
+line 18 | 396 chars
+| 8 | Accidental error/trace/log response cannot reveal secrets or other tenants' data. | `tests/test_identity_quota.py::test_registration_mailbox_outage_is_generic_and_recoverable` (lỗi khi hệ thống thư hỏng được trả chung chung; phần đầu hàm đã đọc) | chưa có | Chưa có phép thử soi phản hồi lỗi, vết và nhật ký tìm bí mật hoặc dữ liệu tenant khác: 0 hàm có chữ «redact», 0 hàm có chữ «leak». |
+line 20 | 28 chars
+## Dòng thiếu, xếp cho AD-05
+line 22 | 219 chars
+1. Quét từng loại tài nguyên (nhãn hiệu, chiến dịch, tác vụ, tài liệu, tri thức, vết, kỹ năng, bí mật, biên nhận hành động) với người dùng của tenant khác: đọc, ghi, duyệt đều bị từ chối; chạy trên SQLite và PostgreSQL.
+##### section added by AD-05: lines 32 to 231
+line 32 | 22 chars
+## Dòng thêm bởi AD-05
+line 33 | 0 chars
+line 34 | 106 chars
+Phần này chỉ thêm dòng, không sửa các dòng ở trên. Kết quả của từng phép thử lấy từ log của lượt ghi dòng.
+line 35 | 0 chars
+line 36 | 90 chars
+| Lượt | Commit | Dòng yêu cầu | Phép thử mới | SQLite | PostgreSQL lab | Điều được kiểm |
+line 37 | 29 chars
+|---|---|---|---|---|---|---|
+line 38 | 676 chars
+| 21 | `ea8612d`, `4c30f0e` | 8 | `tests/test_error_response_hygiene.py::test_failed_request_returns_one_generic_body_and_leaves_no_row` (6 biến thể: ba route ghi × hai loại lỗi) | đạt | đạt | Lỗi bất ngờ ở route tạo khách hàng, nhãn hiệu, chiến dịch (lỗi của tầng dịch vụ sau khi đã ghi tạm; lỗi cơ sở dữ liệu ở bước commit, văn bản lỗi chứa chuỗi kết nối có mật khẩu và ghi chú của tenant khác): yêu cầu trả 500 với cùng một thân cho hai tenant, thân không chứa ba đánh dấu tổng hợp, không có traceback; danh sách sau đó không chứa dòng mới. Phép đối chứng: gắn tạm bộ xử lý 500 echo văn bản exception thì 6/6 biến thể đỏ (`$W/logs/AD-05-mutation-red.log`), đã hoàn nguyên |
+line 39 | 397 chars
+| 21 | `4c30f0e` | 8 | `tests/test_error_response_hygiene.py::test_audit_listing_holds_no_event_or_secret_of_another_tenant` | đạt | đạt | Nhật ký kiểm toán của một tenant (vai admin): sự kiện của tenant kia (khách hàng, nhãn hiệu, người dùng, tenant, thư) không xuất hiện; mật khẩu và bearer token của hai tài khoản không có trong phản hồi; phép đối chứng dương: sự kiện của chính tenant có mặt |
+line 229 | 0 chars
+line 230 | 620 chars
+Trạng thái sau AD-05 (đóng ở lượt 61 lúc 01:00 ngày 13/12/2026, khi chốt M3): bảy trong chín dòng thiếu có phép thử (dòng 1, 2, 3, 4, 7, 8 và phép thử ở cấp SQL của dòng 9); hai dòng còn phần đóng bằng lý do và đã có hạng mục: dòng 5 chờ bộ nhận webhook đầu tiên (AD-56), trường hợp tenant tạm ngưng của dòng 6 chờ AD-52. Bảng tám dòng ở đầu tệp giữ đánh giá của lượt 00:22 ngày 12/12/2026; Bảng «Dòng thêm bởi AD-05» có 43 dòng cho 44 phép thử trong 25 lượt có ghi dòng; 7 dòng chỉ có nhánh PostgreSQL lab. Tiêu chí (5) của M3 đạt kèm một ngoại lệ đã ghi ở đoạn «Phát hiện kèm theo, ghi thành hạng mục AD-53» phía trên.
+line 231 | 0 chars
+line 232 | 11 chars
+## Kiểm lại
+line 233 | 0 chars
+line 234 | 269 chars
+Mỗi `tệp::hàm` ở trên do script đối chiếu với mã nguồn lúc lập; để kiểm lại sau khi mã đổi: liệt kê lại các hàm `test_*` của tệp được dẫn và tìm tên hàm. Khi AD-05 thêm phép thử thì cập nhật ma trận ở đây, ghi thêm dòng mới thay vì sửa dòng cũ, và nêu lượt cùng commit.
+line 235 | 0 chars
+line 236 | 0 chars
+##### tests that read the matrix: []
+##### threat model: 154 lines
+tm line 1 | # AMC · Threat model của bốn module trong sandbox (AD-19)
+tm line 7 | ## 1. Cách đọc và nguồn
+tm line 15 | ## 2. Tài sản (a)
+tm line 26 | ## 3. Chủ thể và phạm vi (b)
+tm line 35 | ## 4. Ranh giới tin cậy (c)
+tm line 47 | ## 5. Từng điểm cuối (d)
+tm line 49 | ### 5.1 Hỗ trợ sự cố (SAA-09)
+tm line 64 | ### 5.2 Thương mại (AGY-03)
+tm line 76 | ### 5.3 Thanh toán (SAA-05, sandbox không có nhà cung cấp thanh toán)
+tm line 89 | ### 5.4 PR & Influence (MKT-14)
+tm line 103 | ## 6. Dạng đe dọa (e)
+tm line 105 | ### 6.1 Tám dòng phép thử âm bắt buộc
+tm line 118 | ### 6.2 Dạng đe dọa riêng của bốn module
+tm line 131 | ## 7. Chỗ thiếu (f)
+tm line 147 | ## 8. Thách thức dành cho người phản biện
+tm line 109 | 752 chars
+| 1 | Tenant A user cannot read/write/approve B brands, campaigns, tasks, artifacts, knowledge, traces, skills, secrets or action receipts. | Cửa `require_tenant` (membership theo tenant của đường dẫn, 404); `tenant_id=current_setting('amc.tenant_id')` trong mọi chính sách; khóa ngoại ghép `(tenant_id, client_id)` và `(tenant_id, client_id, brand_id)` | `tests/test_support_desk.py::test_only_this_tenant_and_this_client_see_or_change_an_incident`, `tests/test_commercial.py::test_only_this_tenant_and_this_client_see_change_or_sign_a_statement_of_work`, `tests/test_billing.py::test_only_staff_of_this_tenant_read_change_cancel_or_grant_work`, `tests/test_influence.py::test_only_staff_write_and_only_the_contact_of_this_client_reads_and_approves` |
+tm line 110 | 838 chars
+| 2 | Agency A client reviewer cannot access another client/brand inside the same tenant. | Bộ lọc `visible()` lấy khách từ membership; `amc_acl.client_scope(tenant_id)` trong `incident_read`, `incident_report`, `sow_read`, `influence_brief_read`, `sow_signoff_add`, `influence_approval_add`; module thanh toán không dành cho người liên hệ của khách | `tests/test_support_desk.py::test_only_this_tenant_and_this_client_see_or_change_an_incident`, `tests/test_commercial.py::test_only_this_tenant_and_this_client_see_change_or_sign_a_statement_of_work`, `tests/test_billing.py::test_only_staff_of_this_tenant_read_change_cancel_or_grant_work`, `tests/test_influence.py::test_only_staff_write_and_only_the_contact_of_this_client_reads_and_approves`; riêng «duyệt thay khách khác» được giữ bởi `sow_signoff_add` và `influence_approval_add` |
+tm line 111 | 485 chars
+| 3 | User-controlled IDs in request body cannot override verified tenant/session scope. | Tenant chỉ từ đường dẫn; `client_id`, `brand_id` (báo sự cố, lập brief), `client_id` (lập hợp đồng) được tra lại theo tenant; `owner_id` phải là nhân viên của tenant; `plan_code` phải có trong danh mục | `tests/test_commercial.py::test_a_client_of_another_tenant_named_in_the_body_cannot_receive_a_statement_of_work`; phép quét dòng 3 cho các route còn lại của bốn module là chỗ thiếu ở mục 7 |
+tm line 112 | 391 chars
+| 4 | Agent tool calls cannot change policies, roles, OAuth scopes, budget or approvals by text instructions. | Bốn module không gọi mô hình và không gọi công cụ; văn bản chỉ được lưu và hiển thị dưới dạng chữ | Trong bốn module chưa có phép thử nào đưa một lệnh dạng văn bản rồi khẳng định không gì đổi (AD-19, chỗ thiếu T-06 ở mục 7); các phép thử của phần sản phẩm khác ở ma trận dòng 4 |
+tm line 113 | 509 chars
+| 5 | Failed/replayed webhooks cannot duplicate ad spend, postings, emails or invoices. | Bốn module không có webhook. Phần «gửi lại»: `request_key` kèm digest duy nhất theo tenant và người gửi (`uq_support_incidents_request`, `uq_sow_documents_request`, `uq_influence_briefs_request`, `uq_work_grants_request`); một chữ ký hoặc lần duyệt cho một bản; một lần xác nhận cho một điều kiện | `tests/test_billing.py::test_every_staff_write_leaves_one_audit_event_and_a_replay_leaves_none`; phần webhook là AD-56 |
+tm line 114 | 766 chars
+| 6 | Revoked token, suspended tenant, zero budget and expired approval all fail closed. | Mã được kiểm ở mỗi yêu cầu và membership được đọc lại; hết hạn mức cấp việc trả 403; chữ ký và lần duyệt chỉ còn giá trị khi bản đó vẫn là bản hiện tại với đúng digest | `tests/test_billing.py::test_a_plan_change_and_a_cancellation_reconcile_the_entitlement_before_work_is_granted` (hết hạn mức), `tests/test_commercial.py::test_a_price_or_scope_change_forces_a_new_signoff_of_the_current_revision` và `tests/test_influence.py::test_the_client_approves_rights_claims_and_statements_before_the_brief_is_handed_over` (duyệt hết giá trị), `tests/test_client_isolation.py::test_scope_changes_and_revocation_apply_to_existing_session`; trạng thái tenant tạm ngưng chưa có: AD-52 |
+tm line 115 | 298 chars
+| 7 | Third-party prompt injection embedded in marketing research pages does not gain tool authority. | Bốn module không đọc trang web, không gọi mô hình, không có quyền công cụ để chiếm | Ngoài phạm vi bốn module (ma trận dòng 7); phần «làm mẫu phát ngôn bằng mô hình» của MKT-14 chưa làm: AD-60 |
+tm line 116 | 599 chars
+| 8 | Accidental error/trace/log response cannot reveal secrets or other tenants' data. | Mã ngoài phạm vi trả 404 chung; thông báo 403, 409, 422 không mang dữ liệu của bản ghi; engine ẩn tham số trong văn bản lỗi (`hide_parameters`) | `tests/test_error_response_hygiene.py::test_failed_request_returns_one_generic_body_and_leaves_no_row`, `tests/test_error_response_hygiene.py::test_bound_values_stay_out_of_database_error_text`, `tests/test_error_response_hygiene.py::test_audit_listing_holds_no_event_or_secret_of_another_tenant`; bốn module chưa có phép thử riêng cho thân phản hồi lỗi (mục 7) |
+cited in tests/test_threat_model_stage3.py: 1 citations, 1 distinct
+   test_threat_model_names_every_operation_layer_test_and_gap_of_the_four_sandbox_modules | first at tm line 11 | - Phép thử giữ tài liệu gắn với mã: `tests/test_threat_model_stage3.py::test_threat_model_names_every_operation_layer_test_and_gap_of_the_four_sandbox_modules`. Nó đọc tài liệu này: đủ 26 thao tác kèm vai và phép thử, mọi phép thử được dẫn có thật, đủ 16 sự kiện audit, 33 chính sách và 12 hàm trigger.
+cited in tests/test_support_desk.py: 22 citations, 5 distinct
+   test_an_incident_gets_an_owner_sla_and_confirmed_recovery_before_it_is_resolved | first at tm line 54 | | `POST /api/tenants/{tenant_id}/support/incidents` | Mọi thành viên: nhân viên nêu khách, thương hiệu hoặc cả tenant; người liên hệ của khách chỉ báo cho khách mình, không nêu thương hiệu | `require_tenant`; `scope_of()` tra khách và thương hiệu theo tenant; `request_key` kèm digest: gửi lại cùng nội dung trả về bản cũ, nội dung khác trả 409 | Chính sách `incident_report` (`reporter_id` bằng người gọi, khách bằng `a
+   test_every_staff_write_leaves_one_audit_event_and_a_client_write_leaves_none | first at tm line 54 | | `POST /api/tenants/{tenant_id}/support/incidents` | Mọi thành viên: nhân viên nêu khách, thương hiệu hoặc cả tenant; người liên hệ của khách chỉ báo cho khách mình, không nêu thương hiệu | `require_tenant`; `scope_of()` tra khách và thương hiệu theo tenant; `request_key` kèm digest: gửi lại cùng nội dung trả về bản cũ, nội dung khác trả 409 | Chính sách `incident_report` (`reporter_id` bằng người gọi, khách bằng `a
+   test_only_this_tenant_and_this_client_see_or_change_an_incident | first at tm line 53 | | `GET /api/tenants/{tenant_id}/support/incidents` | Mọi thành viên: nhân viên thấy tất cả, người liên hệ của khách thấy sự cố của khách mình | `require_tenant` rồi bộ lọc `visible()` theo vai và khách trong membership | Chính sách `incident_read` (tenant, vai nhân viên hoặc `amc_acl.client_scope(tenant_id)`, không ở bối cảnh `amc.worker_campaign`); bảng con đọc qua sự cố (`condition_read`, `event_read`) | Không (đọc
+   test_startup_refuses_a_partial_support_desk_line | first at tm line 62 | Cổng khởi động: API không khởi động khi dòng module thiếu bảng phiên bản hoặc mang số khác; `tests/test_support_desk.py::test_startup_refuses_a_partial_support_desk_line` · bỏ qua ở SQLite, đạt trên lab. Tính toán hạn: `tests/test_support_desk.py::test_the_sla_state_follows_the_clock_and_the_severity` · đạt trên SQLite và trên lab.
+   test_the_sla_state_follows_the_clock_and_the_severity | first at tm line 62 | Cổng khởi động: API không khởi động khi dòng module thiếu bảng phiên bản hoặc mang số khác; `tests/test_support_desk.py::test_startup_refuses_a_partial_support_desk_line` · bỏ qua ở SQLite, đạt trên lab. Tính toán hạn: `tests/test_support_desk.py::test_the_sla_state_follows_the_clock_and_the_severity` · đạt trên SQLite và trên lab.
+cited in tests/test_commercial.py: 20 citations, 6 distinct
+   test_a_client_of_another_tenant_named_in_the_body_cannot_receive_a_statement_of_work | first at tm line 69 | | `POST /api/tenants/{tenant_id}/commercial/sows` | Editor trở lên | `require_tenant` với cửa `editor`; khách trong thân được tra theo tenant (404 khi thuộc tenant khác); `request_key` kèm digest | Chính sách `sow_add` (người viết là người gọi, vai nhân viên ghi, bản đầu là bản 1); `sow_revision_add` cho bản 1 của tác giả | `commercial.sow_created` | `tests/test_commercial.py::test_a_client_of_another_tenant_named_in
+   test_a_price_or_scope_change_forces_a_new_signoff_of_the_current_revision | first at tm line 69 | | `POST /api/tenants/{tenant_id}/commercial/sows` | Editor trở lên | `require_tenant` với cửa `editor`; khách trong thân được tra theo tenant (404 khi thuộc tenant khác); `request_key` kèm digest | Chính sách `sow_add` (người viết là người gọi, vai nhân viên ghi, bản đầu là bản 1); `sow_revision_add` cho bản 1 của tác giả | `commercial.sow_created` | `tests/test_commercial.py::test_a_client_of_another_tenant_named_in
+   test_every_staff_write_leaves_one_audit_event_and_a_client_signoff_leaves_none | first at tm line 69 | | `POST /api/tenants/{tenant_id}/commercial/sows` | Editor trở lên | `require_tenant` với cửa `editor`; khách trong thân được tra theo tenant (404 khi thuộc tenant khác); `request_key` kèm digest | Chính sách `sow_add` (người viết là người gọi, vai nhân viên ghi, bản đầu là bản 1); `sow_revision_add` cho bản 1 của tác giả | `commercial.sow_created` | `tests/test_commercial.py::test_a_client_of_another_tenant_named_in
+   test_money_and_digest_are_written_the_same_way_every_time | first at tm line 71 | | `POST /api/tenants/{tenant_id}/commercial/sows/{sow_id}/revisions` | Editor trở lên | `require_tenant` với cửa `editor`; giữ dòng trên PostgreSQL; `base_revision` phải bằng bản hiện tại (409), nội dung phải đổi (422); digest tính từ tenant, khách, số bản và nội dung | Chính sách `sow_point` và `sow_revision_add` (số bản kế tiếp, người viết là người gọi); trigger `amc_acl.sow_pointer()`: mọi cột khác cố định, con tr
+   test_only_this_tenant_and_this_client_see_change_or_sign_a_statement_of_work | first at tm line 68 | | `GET /api/tenants/{tenant_id}/commercial/sows` | Mọi thành viên: nhân viên thấy tất cả, người liên hệ của khách thấy hợp đồng của khách mình | `require_tenant` rồi `visible()` | Chính sách `sow_read`; bản và chữ ký đọc qua hợp đồng (`sow_revision_read`, `sow_signoff_read`) | Không (đọc) | `tests/test_commercial.py::test_only_this_tenant_and_this_client_see_change_or_sign_a_statement_of_work` · đạt trên SQLite và tr
+   test_startup_refuses_a_partial_commercial_line | first at tm line 74 | Cổng khởi động: `tests/test_commercial.py::test_startup_refuses_a_partial_commercial_line` · bỏ qua ở SQLite, đạt trên lab.
+cited in tests/test_billing.py: 24 citations, 5 distinct
+   test_a_plan_change_and_a_cancellation_reconcile_the_entitlement_before_work_is_granted | first at tm line 81 | | `POST /api/tenants/{tenant_id}/billing/subscription` | `admin`, `owner` | `staff()` với cửa `admin`; gói phải có (404); một thuê bao cho một tenant; gửi lại cùng gói trả về thuê bao cũ | Chính sách `subscription_add` (người viết là người gọi, bản 1, đang chạy, vai `admin` hoặc `owner`); `subscription_period_add` và trigger `amc_acl.subscription_period_first()` cho kỳ đầu; ràng buộc duy nhất `uq_subscriptions_one` |
+   test_every_staff_write_leaves_one_audit_event_and_a_replay_leaves_none | first at tm line 81 | | `POST /api/tenants/{tenant_id}/billing/subscription` | `admin`, `owner` | `staff()` với cửa `admin`; gói phải có (404); một thuê bao cho một tenant; gửi lại cùng gói trả về thuê bao cũ | Chính sách `subscription_add` (người viết là người gọi, bản 1, đang chạy, vai `admin` hoặc `owner`); `subscription_period_add` và trigger `amc_acl.subscription_period_first()` cho kỳ đầu; ràng buộc duy nhất `uq_subscriptions_one` |
+   test_only_staff_of_this_tenant_read_change_cancel_or_grant_work | first at tm line 80 | | `GET /api/tenants/{tenant_id}/billing/plans` | Chỉ nhân viên (người liên hệ của khách nhận 404) | `staff()`: `require_tenant` rồi trả 404 cho `client_viewer` | Chính sách `billing_plan_read`: chỉ vai nhân viên của tenant trong bối cảnh; bảng chỉ đọc với vai runtime | Không (đọc) | `tests/test_billing.py::test_only_staff_of_this_tenant_read_change_cancel_or_grant_work` · đạt trên SQLite và trên lab |
+   test_startup_refuses_a_partial_billing_line | first at tm line 87 | Cổng khởi động: `tests/test_billing.py::test_startup_refuses_a_partial_billing_line` · bỏ qua ở SQLite, đạt trên lab.
+   test_the_period_in_force_is_derived_from_the_plan_and_the_clock | first at tm line 85 | | `POST /api/tenants/{tenant_id}/billing/grants` | Editor trở lên | `staff()` với cửa `editor`; giữ dòng; đối chiếu sổ kỳ trước; `request_key` kèm digest (gửi lại không tính hai lần, nội dung khác trả 409); hết hạn mức hoặc thuê bao đã kết thúc trả 403 | `subscription_period_change` (đếm thêm một trong kỳ đang mở: trigger `amc_acl.subscription_period_step()`); `work_grant_add` và trigger `amc_acl.work_grant_open()`: 
+cited in tests/test_influence.py: 22 citations, 4 distinct
+   test_every_staff_write_leaves_one_audit_event_and_a_client_approval_leaves_none | first at tm line 94 | | `POST /api/tenants/{tenant_id}/influence/briefs` | Editor trở lên | `require_tenant` với cửa `editor`; `scope_of()` tra khách và thương hiệu theo tenant, thương hiệu phải thuộc khách đó (404); `request_key` kèm digest | Chính sách `influence_brief_add`: người viết là người gọi, vai nhân viên ghi, trạng thái «draft» | `influence.brief_created` | `tests/test_influence.py::test_only_staff_write_and_only_the_contact_of
+   test_only_staff_write_and_only_the_contact_of_this_client_reads_and_approves | first at tm line 93 | | `GET /api/tenants/{tenant_id}/influence/briefs` | Mọi thành viên: nhân viên thấy tất cả, người liên hệ của khách thấy brief của khách mình | `require_tenant` rồi `visible()` | Chính sách `influence_brief_read`; mục, bản và lần duyệt đọc qua brief (`influence_item_read`, `influence_revision_read`, `influence_approval_read`) | Không (đọc) | `tests/test_influence.py::test_only_staff_write_and_only_the_contact_of_this_
+   test_startup_refuses_a_partial_influence_line | first at tm line 101 | Cổng khởi động: `tests/test_influence.py::test_startup_refuses_a_partial_influence_line` · bỏ qua ở SQLite, đạt trên lab.
+   test_the_client_approves_rights_claims_and_statements_before_the_brief_is_handed_over | first at tm line 94 | | `POST /api/tenants/{tenant_id}/influence/briefs` | Editor trở lên | `require_tenant` với cửa `editor`; `scope_of()` tra khách và thương hiệu theo tenant, thương hiệu phải thuộc khách đó (404); `request_key` kèm digest | Chính sách `influence_brief_add`: người viết là người gọi, vai nhân viên ghi, trạng thái «draft» | `influence.brief_created` | `tests/test_influence.py::test_only_staff_write_and_only_the_contact_of
+cited in tests/test_client_isolation.py: 1 citations, 1 distinct
+   test_scope_changes_and_revocation_apply_to_existing_session | first at tm line 114 | | 6 | Revoked token, suspended tenant, zero budget and expired approval all fail closed. | Mã được kiểm ở mỗi yêu cầu và membership được đọc lại; hết hạn mức cấp việc trả 403; chữ ký và lần duyệt chỉ còn giá trị khi bản đó vẫn là bản hiện tại với đúng digest | `tests/test_billing.py::test_a_plan_change_and_a_cancellation_reconcile_the_entitlement_before_work_is_granted` (hết hạn mức), `tests/test_commercial.py::test_
+cited in tests/test_error_response_hygiene.py: 3 citations, 3 distinct
+   test_audit_listing_holds_no_event_or_secret_of_another_tenant | first at tm line 116 | | 8 | Accidental error/trace/log response cannot reveal secrets or other tenants' data. | Mã ngoài phạm vi trả 404 chung; thông báo 403, 409, 422 không mang dữ liệu của bản ghi; engine ẩn tham số trong văn bản lỗi (`hide_parameters`) | `tests/test_error_response_hygiene.py::test_failed_request_returns_one_generic_body_and_leaves_no_row`, `tests/test_error_response_hygiene.py::test_bound_values_stay_out_of_database_er
+   test_bound_values_stay_out_of_database_error_text | first at tm line 116 | | 8 | Accidental error/trace/log response cannot reveal secrets or other tenants' data. | Mã ngoài phạm vi trả 404 chung; thông báo 403, 409, 422 không mang dữ liệu của bản ghi; engine ẩn tham số trong văn bản lỗi (`hide_parameters`) | `tests/test_error_response_hygiene.py::test_failed_request_returns_one_generic_body_and_leaves_no_row`, `tests/test_error_response_hygiene.py::test_bound_values_stay_out_of_database_er
+   test_failed_request_returns_one_generic_body_and_leaves_no_row | first at tm line 116 | | 8 | Accidental error/trace/log response cannot reveal secrets or other tenants' data. | Mã ngoài phạm vi trả 404 chung; thông báo 403, 409, 422 không mang dữ liệu của bản ghi; engine ẩn tham số trong văn bản lỗi (`hide_parameters`) | `tests/test_error_response_hygiene.py::test_failed_request_returns_one_generic_body_and_leaves_no_row`, `tests/test_error_response_hygiene.py::test_bound_values_stay_out_of_database_er
+##### every test function of the four modules
+test_support_desk.py: 5 tests
+   test_the_sla_state_follows_the_clock_and_the_severity | cited, tm line 62
+   test_an_incident_gets_an_owner_sla_and_confirmed_recovery_before_it_is_resolved | cited, tm line 54
+   test_only_this_tenant_and_this_client_see_or_change_an_incident | cited, tm line 53
+   test_every_staff_write_leaves_one_audit_event_and_a_client_write_leaves_none | cited, tm line 54
+   test_startup_refuses_a_partial_support_desk_line | cited, tm line 62
+test_commercial.py: 6 tests
+   test_money_and_digest_are_written_the_same_way_every_time | cited, tm line 71
+   test_a_price_or_scope_change_forces_a_new_signoff_of_the_current_revision | cited, tm line 69
+   test_only_this_tenant_and_this_client_see_change_or_sign_a_statement_of_work | cited, tm line 68
+   test_a_client_of_another_tenant_named_in_the_body_cannot_receive_a_statement_of_work | cited, tm line 69
+   test_every_staff_write_leaves_one_audit_event_and_a_client_signoff_leaves_none | cited, tm line 69
+   test_startup_refuses_a_partial_commercial_line | cited, tm line 74
+test_billing.py: 5 tests
+   test_the_period_in_force_is_derived_from_the_plan_and_the_clock | cited, tm line 85
+   test_a_plan_change_and_a_cancellation_reconcile_the_entitlement_before_work_is_granted | cited, tm line 81
+   test_only_staff_of_this_tenant_read_change_cancel_or_grant_work | cited, tm line 80
+   test_every_staff_write_leaves_one_audit_event_and_a_replay_leaves_none | cited, tm line 81
+   test_startup_refuses_a_partial_billing_line | cited, tm line 87
+test_influence.py: 4 tests
+   test_the_client_approves_rights_claims_and_statements_before_the_brief_is_handed_over | cited, tm line 94
+   test_only_staff_write_and_only_the_contact_of_this_client_reads_and_approves | cited, tm line 93
+   test_every_staff_write_leaves_one_audit_event_and_a_client_approval_leaves_none | cited, tm line 94
+   test_startup_refuses_a_partial_influence_line | cited, tm line 101
+##### archive part E from line 689 (head)
+archive line 689 | ## E. Phiếu của hạng mục đã đóng
+archive line 691 | ### AD-33 · Kiểm chứng cơ chế vận hành
+archive line 693 | Ưu tiên bậc 3: cơ chế vận hành sai thì mọi lượt sau ghi sai trạng thái. Không phụ thuộc hạng mục khác. Rủi ro: dành quá nhiều thời gian cho quản trị thay vì sản phẩm.
+archive line 713 | **Thách thức dành cho người phản biện.** (1) Phép thử phục hồi chạy trên cùng một máy và cùng một ổ đĩa với bundle, chỉ chứng minh bundle đọc được, chưa chứng minh bản sao tồn tại khi hỏng ổ. (2) Kiểm kê test bỏ qua dựa trên lý do ghi lúc chạy; tầm quan trọng theo nghiệp vụ của từng test chưa được n
+archive line 715 | ### AD-01 · Lượt chạy mô hình địa phương đầu tiên
+archive line 717 | Ưu tiên bậc 4, milestone M1. Không phụ thuộc hạng mục khác. Rủi ro: model trình diễn có thể trả đầu ra lỗi định dạng; giữ lần trả về đầu.
+##### archive part E: table-row heads and field labels of the first sheet
+archive line 695 | 21 chars | | Trường | Nội dung |
+archive line 697 | 23 chars | | 1. Task ID | AD-33. |
+archive line 698 | 337 chars | | 2. Background | Chủ dự án chốt Instructions V2 và yêu cầu kiểm chứng chín điểm trước khi chạy ổn định. Đọc lại quy trình thấy: hai bộ đếm review chung một dòng và một câu đặt lại; không đếm lượt thấ
+archive line 699 | 135 chars | | 3. Business objective | Các lượt tự động sau ghi trạng thái đúng, mất ít dữ liệu nhất, và người tiếp quản phục hồi được từ bản sao. |
+archive line 700 | 202 chars | | 4. Canonical references | Thư chủ dự án ngày 11/12/2026; mục 5 và mục 10 của sổ; `AGENTS.md` (chạy bộ test trước khi sửa mã; frontend acceptance); [`AMC-AUTO-DEV-BACKUP.md`](AMC-AUTO-DEV-BACKUP.md).
+archive line 701 | 87 chars | | 5. Current baseline commit | `main` tại `c54e16d7d187fe2327bda235bbe41737a98f5e09`. |
+archive line 702 | 270 chars | | 6. Scope | Thử phục hồi bundle; sửa `scripts/auto_backup.py` và test; thêm `scripts/skip_inventory.py` với test để ghi lại và lập bảng mọi phép thử bị bỏ qua; đo dữ liệu ngoài bundle; lập bộ đếm lượ
+archive line 703 | 154 chars | | 7. Non-scope | Sửa lời gọi, mục 1, 3, 4, 5, 6 và dòng cũ của mục 10, Master Instructions: chỉ trình đề xuất. Không gọi mô hình. Không đổi mã ứng dụng. |
+archive line 704 | 179 chars | | 8. Functional requirements | Bundle ghi cả `HEAD`; lệnh `--restore-from`; test tái hiện lỗi clone ở nơi nhánh mặc định là `master`; bảng kiểm kê nêu đủ mọi phép thử bị bỏ qua. |
+archive line 705 | 116 chars | | 9. Technical constraints | Chỉ `scripts/`, `tests/`, `docs/`. Không chạm nguồn đóng băng; fingerprint không đổi. |
+archive line 706 | 214 chars | | 10. Acceptance criteria | Phục hồi từ bundle cho đúng commit trong `HEAD.txt`, nhánh `main`, cây sạch, tài liệu bằng blob của bản gốc. Kiểm kê liệt kê đủ số phép thử bỏ qua, mỗi dòng có lý do và điề
+archive line 707 | 141 chars | | 11. Test requirements | `ruff`; 25 test của hai công cụ (22 của lượt chạy và sao lưu, 3 của kiểm kê); bộ mặc định không dưới sàn ở mục 0. |
+archive line 708 | 93 chars | | 12. Security requirements | Không in `lab\auto.env`; biên nhận chỉ chứa mã băm và số đếm. |
+archive line 709 | 176 chars | | 13. Documentation requirements | `AMC-AUTO-DEV-BACKUP.md`, `AMC-TEST-SKIP-INVENTORY.md`, `AMC-DECISION-PACKAGES.md`; sổ mục 0, 7, 9, 10, 11, 12; lưu trữ phần A, B, E, F, G. |
+archive line 710 | 152 chars | | 14. Required evidence | `$W/evidence/AD-33/restore-receipt.json`; `$W/evidence/AD-33/skip-inventory.json`; `$W/logs/ad33-pytest-skip-inventory.log`. |
+archive line 711 | 154 chars | | 15. Stop, rollback, handoff | Dừng phần vượt quyền ở đề xuất phần G. Hoàn nguyên bằng `git checkout`. Bàn giao: chủ dự án duyệt phần G; lượt kế AD-01. |
+ledger line 393 | 142 chars
+| Hạng mục của vòng tự động | 61 hạng mục (AD-00 đến AD-60): DONE 19, OPEN 38, IN_PROGRESS 1, BLOCKED 3 (AD-35, AD-49, AD-50; chờ chủ dự án) |
+ledger line 152 | 384 chars
+| AD-19 | 5 · Threat model cho bốn module mới của giai đoạn 3 | Tài liệu có trust boundary và phép thử; mở ở lượt 14:32 ngày 13/12/2026 (phiếu ở mục 8, khóa lượt lấy bằng mã `AD-19`); lượt mở cũng là lượt kết thúc giai đoạn bốn module (đã làm trong lượt mở: bộ đầy đủ chạy lại ở lượt 14:29 đến 15:20, báo cáo giai đoạn ở lưu trữ phần A); việc của hạng mục chưa bắt đầu | IN_PROGRESS |
+ledger line 189 | 659 chars
+| AD-56 | 4 · Bộ nhận webhook đầu tiên theo điều lệ (`docs/PRODUCT_SPEC_V1.md`: tuyến `POST /v1/webhooks/` có xác minh chữ ký, idempotency nghiêm ngặt) trong sandbox, cùng phép thử âm của dòng 5: webhook lỗi hoặc phát lại không nhân đôi chi tiêu quảng cáo, đăng bài, thư hay hóa đơn | Một bộ nhận cho một provider thử, không kết nối nền tảng thật; phép thử âm của dòng 5 đạt trên SQLite và PostgreSQL lab và ghi trong ma trận; thiết kế ghi ở lưu trữ phần B. Làm cùng module tích hợp có webhook, sau AD-09. Mở ở lượt 61 khi chốt M3: dòng 5 của ma trận chưa có phép thử và mã dưới `app/` cũng như phép thử chưa nhắc webhook (0 và 0 tệp, đọc ở lượt này) | OPEN |
+ledger line 15 | 627 chars
+| Hạng mục đang làm | `AD-19` đang làm (IN_PROGRESS) từ lượt 14:32 ngày 13/12/2026: phiếu ở mục 8, lập trước khi viết mã. Việc của hạng mục ở lượt 21:42: review quản trị lần thứ 9 viết ở đầu lượt; tài liệu threat model `docs/AMC-THREAT-MODEL-STAGE3.md` (26 thao tác, 8 dạng đe dọa riêng, 9 chỗ thiếu kèm mức độ) và phép thử đọc tài liệu `tests/test_threat_model_stage3.py` đã commit (`e001641`), đạt trên SQLite và với nhánh PostgreSQL lab; còn dòng ma trận, quyết định về hai chỗ thiếu T-03 và T-06, rồi đóng hạng mục. Mô tả ở bảng lượt của lưu trữ; việc kế ở dòng «Việc kế». `AD-35` chờ chủ dự án (AD-49, cách đọc câu cổng) |
+##### section 7: 64 item rows, first at line 133 (| AD-00 | Nề), last at line 324 (| XD-03 đến )
+header: | Mã | Giai đoạn · việc | Người nhận và tín hiệu xong | Trạng thái |

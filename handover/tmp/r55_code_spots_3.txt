@@ -1,0 +1,136 @@
+=== resolve (storyboard_distribution.py 139-170)
+139: def current(db, user, tenant, did, pid, ident, *, write):
+140:     require_tenant(db, user, tenant, "admin")
+141:     col = KnowledgeCommand.result
+142:     board_id = db.scalar(select(col["storyboard"]["document_id"].as_string()).where(
+143:         KnowledgeCommand.tenant_id == tenant, KnowledgeCommand.id == ident, KnowledgeCommand.operation == OP,
+144:         col["landing"]["document_id"].as_string() == did, col["landing"]["package_id"].as_string() == pid))
+145:     if not board_id:
+146:         missing()
+147:     context = scope(db, user, tenant, did, pid, board_id, write=write)
+148:     store = context[-1]
+149:     row = store.get(KnowledgeCommand, ident)
+150:     _, now = pins(user, *context, write=write)
+151:     if any(row.result[k] != v for k, v in now.items()):
+152:         conflict("The storyboard or destination has changed since this preview was prepared")
+153:     return row, store, context[1]
+154: 
+155: 
+156: def verdict(store, row, *, lock):
+157:     decisions = store.query(KnowledgeCommand).filter_by(operation=QA, key="preview-qa:" + row.id)
+158:     return next((d for d in store.db.scalars(decisions.order_by(KnowledgeCommand.effective_at.desc()))
+159:                  if d.actor != row.actor and d.result["digest"] == row.result["distribution_digest"]
+160:                  and c3_reviewer.active_approver(store.db, store.scope["tenant_id"], d.actor, lock=lock)), None)
+161: 
+162: 
+163: def resolve(db, user, tenant, landing_did, landing_pid, distribution_id, *, write=False):
+164:     row, store, _ = current(db, user, tenant, landing_did, landing_pid, distribution_id, write=write)
+165:     signed = verdict(store, row, lock=write)
+166:     if not signed:
+167:         conflict("An independent reviewer must approve the rendered creative and destination")
+168:     return {**view(row), "preview_qa": {"receipt": signed.id, "reviewer": signed.actor}}
+169: 
+170: 
+=== handler (workforce.py 343-420)
+343: @router.post("/runs/{rid}/storyboard-edition")
+344: def edit_storyboard(tenant_id: str, rid: str, body: StoryboardEdit, user: User = Depends(current_user), db: Session = Depends(get_db)):
+345:     from . import c3_boundaries, storyboard_editions as editions, storyboard_runtime as runtime
+346:     from .delivery import working_copy, save_working_revision
+347:     from .revision_qa import content_digest
+348:     from .video_storyboard import json_text
+349: 
+350:     run = storyboard_run(db, user, tenant_id, rid)
+351:     connected = None
+352:     if body.distribution:
+353:         from .storyboard_distribution import resolve
+354:         connected = resolve(db, user, tenant_id, **body.distribution.model_dump(), write=True)
+355:         if (connected["storyboard"]["run_id"], connected["storyboard"]["document_id"]) != (rid, run.deliverable_id):
+356:             raise HTTPException(404, "Distribution unavailable for this storyboard")
+357:     doc = working_copy(db, tenant_id, run.deliverable_id)
+358:     if (doc.qa_revision, content_digest(doc.title, doc.content["client_preview"])) != (body.expected_qa_revision, body.expected_content_digest):
+359:         raise HTTPException(412, "Reload the current storyboard revision")
+360:     ref = run.knowledge["c3_manifest"]
+361:     release = run.knowledge["registry"]["workflow"]
+362:     store, snap, projection = storyboard_authority(db, user, run, write=True)
+363:     landing = {"kind": "offline_no_landing"}
+364:     distribution = {"kind": "offline_no_delivery", "channel": projection["channel"], "audience": projection["audience"]}
+365:     if connected:
+366:         source = connected["storyboard"]
+367:         if (source["run_id"], source["document_id"], source["revision"], source["content_digest"]) != (
+368:             rid, doc.id, doc.qa_revision, body.expected_content_digest
+369:         ):
+370:             raise HTTPException(412, "Distribution does not cite the baseline revision under review")
+371:         landing = {"kind": "approved_at_baseline", **connected["landing"]}
+372:         distribution = {"kind": connected["distribution_mode"], "id": body.distribution.distribution_id, "digest": connected["distribution_digest"]}
+373:     try:
+374:         before, _ = editions.checked_board(store, doc, run, projection, ref, runtime, for_qa=False)
+375:         board = editions.apply_edits(before, body, projection, lambda variant: runtime.compose(projection, ref, variant, release=release))
+376:         if release == runtime.RELEASE:
+377:             from .storyboard_brief import assessment
+378:             board["brief_fulfillment"] = assessment(projection, board)
+379:         comparison = editions.comparison(before, board, body.mode, landing, distribution)
+380:     except (ValueError, TypeError, KeyError) as exc:
+381:         raise HTTPException(409, str(exc)) from exc
+382:     save_working_revision(db, doc, user.id, run.knowledge["title"], json_text(board))
+383:     receipt = {
+384:         "run_id": rid, "document_id": doc.id, "revision": doc.qa_revision, "content_digest": doc.qa_evidence["content_digest"],
+385:         "baseline_revision": body.expected_qa_revision, "baseline_content_digest": body.expected_content_digest,
+386:         "baseline_board_digest": editions.fingerprint(before), "board_digest": editions.fingerprint(board),
+387:         "edits": body.model_dump(exclude_none=True), "comparison": comparison,
+388:     }
+389:     c3_boundaries.record(store, snap, "storyboard_edit", f"board:{doc.id}:{doc.qa_revision}", receipt)
+390:     db.commit()
+391:     return {"document_id": doc.id, "revision": doc.qa_revision, "content_digest": doc.qa_evidence["content_digest"], "storyboard": board, "receipt": receipt}
+392: 
+393: 
+394: def display_plan(run, graph):
+395:     if graph and graph.get("contract"):
+396:         return ["director", *(n["skill_type"] for n in graph["contract"]["nodes"])]
+397:     return run.plan
+398: 
+399: 
+400: @router.get("/runs")
+401: def runs(tenant_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+402:     m = require_tenant(db, user, tenant_id)
+403:     if m.role == "client_viewer":
+404:         raise HTTPException(404, "Runs unavailable")
+405:     rows = db.scalars(select(WorkforceRun).where(WorkforceRun.tenant_id == tenant_id).order_by(WorkforceRun.created_at.desc()).limit(100))
+406:     summaries = []
+407:     for r in rows:
+408:         from . import product_guide_runtime, product_guide_studio
+409:         if product_guide_runtime.is_run(r) and not product_guide_studio.can_read(db, user, r):
+410:             continue
+411:         graph = None
+412:         if r.knowledge.get("workflow") == "dynamic-v1":
+413:             graph = db.scalar(text("select amc_ops.dag_report(:t,:r)"), {"t": tenant_id, "r": r.id})
+414:         summaries.append({
+415:             "id": r.id,
+416:             "brief_id": r.brief_id,
+417:             "title": r.knowledge["title"],
+418:             "state": display_state(r, graph),
+419:             "done": len(r.checkpoints),
+420:             "skills": display_plan(r, graph),
+=== helpers
+75:def scope(db, user, tenant, did, write):
+76-    doc, run = c3_studio_routes.scoped(db, user, tenant, did, "admin")
+77-    store = campaign_store(db, user, tenant, run.campaign_id, write=write)
+78-    if not store.approver:
+79-        missing()
+--
+99:def get_package(store, doc, pid):
+100-    row = store.get(KnowledgeCommand, pid)
+101-    if row.operation not in {"studio_production", "studio_landing_v2"} or row.result["did"] != doc.id:
+102-        missing()
+103-    return row
+--
+143:def approval(store, pkg, lock=False):
+144-    rows = store.query(KnowledgeCommand).filter_by(operation="studio_product_qa", key="prod-qa:" + pkg.id)
+145-    return next(
+146-        (
+147-            r
+--
+157:def verify_current(store, user, doc, run, pkg, *, inspect_only=False):
+158-    item = pkg.result
+159-    plan, _, groups, receipts = group_gate(store, user, doc, run, item["kind"], inspect_only=inspect_only)
+160-    latest = next(iter(packages(store, doc, item["kind"])), None)
+161-    if (

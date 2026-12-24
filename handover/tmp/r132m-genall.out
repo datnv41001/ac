@@ -1,0 +1,59 @@
+generated r132m_gencmp.py from r131m_gencmp.py (2165 chars)
+main session   r131m_gencmp.py                  -> r132m_gencmp.py                  (the comparator itself: compared with its model by eye)
+main session   r131m_lock.sh                    -> r132m_lock.sh                    pairs names only: 12; pairs more than names: 6; unequal blocks: 0; model lines 62, new lines 62
+main session   r131m_wait.sh                    -> r132m_wait.sh                    pairs names only: 3; pairs more than names: 2; unequal blocks: 0; model lines 39, new lines 39
+main session   r131m_release.sh                 -> r132m_release.sh                 pairs names only: 3; pairs more than names: 6; unequal blocks: 0; model lines 33, new lines 33
+main session   r131m_post.py                    -> r132m_post.py                    pairs names only: 13; pairs more than names: 1; unequal blocks: 0; model lines 64, new lines 64
+main session   r131m_usage.sh                   -> r132m_usage.sh                   pairs names only: 4; pairs more than names: 0; unequal blocks: 0; model lines 13, new lines 13
+main session   r131m_usage_evidence.py          -> r132m_usage_evidence.py          pairs names only: 11; pairs more than names: 0; unequal blocks: 0; model lines 267, new lines 267
+main session   r131m_evidence_agents.py         -> r132m_evidence_agents.py         pairs names only: 20; pairs more than names: 0; unequal blocks: 0; model lines 69, new lines 69
+main session   r131m_scan.sh                    -> r132m_scan.sh                    pairs names only: 5; pairs more than names: 1; unequal blocks: 0; model lines 20, new lines 20
+main session   r131m_token_rescan.py            -> r132m_token_rescan.py            pairs names only: 2; pairs more than names: 0; unequal blocks: 0; model lines 36, new lines 36
+main session   r131m_prelock_tests.sh           -> r132m_prelock_tests.sh           pairs names only: 5; pairs more than names: 2; unequal blocks: 0; model lines 36, new lines 36
+main session   r131m_mutate.sh                  -> r132m_mutate.sh                  pairs names only: 7; pairs more than names: 4; unequal blocks: 0; model lines 30, new lines 30
+main session   r131m_locktest.sh                -> r132m_locktest.sh                pairs names only: 23; pairs more than names: 29; unequal blocks: 0; model lines 96, new lines 96
+main session   r131m_marker.sh                  -> r132m_marker.sh                  pairs names only: 5; pairs more than names: 5; unequal blocks: 0; model lines 28, new lines 28
+main session   r131m_rehearse.sh                -> r132m_rehearse.sh                pairs names only: 25; pairs more than names: 4; unequal blocks: 0; model lines 100, new lines 100
+main session   r131m_rehearse_seed.py           -> r132m_rehearse_seed.py           pairs names only: 6; pairs more than names: 4; unequal blocks: 0; model lines 45, new lines 45
+main session   r131m_rehearse_tamper.py         -> r132m_rehearse_tamper.py         pairs names only: 5; pairs more than names: 1; unequal blocks: 0; model lines 52, new lines 52
+main session   r131m_rehearse_c.sh              -> r132m_rehearse_c.sh              pairs names only: 7; pairs more than names: 0; unequal blocks: 0; model lines 18, new lines 18
+main session   r131m_ev_rehearse.sh             -> r132m_ev_rehearse.sh             pairs names only: 13; pairs more than names: 1; unequal blocks: 0; model lines 33, new lines 33
+main session   r131m_post_rehearse.sh           -> r132m_post_rehearse.sh           pairs names only: 18; pairs more than names: 1; unequal blocks: 0; model lines 49, new lines 49
+main session   r131m_readpreview.py             -> r132m_readpreview.py             pairs names only: 8; pairs more than names: 0; unequal blocks: 0; model lines 73, new lines 73
+main session   r131m_spandiff.py                -> r132m_spandiff.py                pairs names only: 2; pairs more than names: 0; unequal blocks: 0; model lines 25, new lines 25
+main session   r131m_usage_agents.py            -> r132m_usage_agents.py            pairs names only: 5; pairs more than names: 0; unequal blocks: 0; model lines 52, new lines 52
+main session   r131m_save_report.py             -> r132m_save_report.py             pairs names only: 6; pairs more than names: 0; unequal blocks: 0; model lines 31, new lines 31
+main session   r131m_factkeys.py                -> r132m_factkeys.py                pairs names only: 2; pairs more than names: 0; unequal blocks: 0; model lines 26, new lines 26
+main session   r131m_check_r131.py              -> r132m_check_r132.py              pairs names only: 24; pairs more than names: 1; unequal blocks: 0; model lines 204, new lines 204
+main session   r131m_check_r131b.py             -> r132m_check_r132b.py             pairs names only: 5; pairs more than names: 1; unequal blocks: 0; model lines 53, new lines 53
+main session   r131m_check_e.py                 -> r132m_check_e.py                 pairs names only: 5; pairs more than names: 0; unequal blocks: 0; model lines 31, new lines 31
+main session   r131m_readhash.py                -> r132m_readhash.py                pairs names only: 2; pairs more than names: 0; unequal blocks: 0; model lines 27, new lines 27
+main session   r131m_regexprobe.py              -> r132m_regexprobe.py              pairs names only: 3; pairs more than names: 0; unequal blocks: 0; model lines 18, new lines 18
+main session   r131m_texts_make.py              -> r132m_texts_make.py              pairs names only: 14; pairs more than names: 0; unequal blocks: 0; model lines 139, new lines 139
+main session   r131m_texts_preview.py           -> r132m_texts_preview.py           pairs names only: 7; pairs more than names: 0; unequal blocks: 0; model lines 20, new lines 20
+main session   r131m_texts_proof.py             -> r132m_texts_proof.py             pairs names only: 6; pairs more than names: 0; unequal blocks: 0; model lines 56, new lines 56
+records agent  r131.py                          -> r132.py                          pairs names only: 38; pairs more than names: 10; unequal blocks: 0; model lines 683, new lines 683
+records agent  r131_c.sh                        -> r132_c.sh                        pairs names only: 26; pairs more than names: 3; unequal blocks: 0; model lines 124, new lines 124
+records agent  r131_a.sh                        -> r132_a.sh                        pairs names only: 10; pairs more than names: 1; unequal blocks: 0; model lines 51, new lines 51
+records agent  r131_item.sh                     -> r132_item.sh                     pairs names only: 15; pairs more than names: 1; unequal blocks: 0; model lines 89, new lines 89
+records agent  r131_lab.sh                      -> r132_lab.sh                      pairs names only: 5; pairs more than names: 2; unequal blocks: 0; model lines 35, new lines 35
+records agent  r131_mutate.sh                   -> r132_mutate.sh                   pairs names only: 8; pairs more than names: 7; unequal blocks: 0; model lines 49, new lines 49
+records agent  r131_default.sh                  -> r132_default.sh                  pairs names only: 1; pairs more than names: 3; unequal blocks: 0; model lines 26, new lines 26
+records agent  r131_messages.py                 -> r132_messages.py                 pairs names only: 21; pairs more than names: 3; unequal blocks: 0; model lines 105, new lines 105
+records agent  r131_matrix.py                   -> r132_matrix.py                   pairs names only: 5; pairs more than names: 0; unequal blocks: 0; model lines 55, new lines 55
+records agent  r131_item_message.py             -> r132_item_message.py             pairs names only: 7; pairs more than names: 2; unequal blocks: 0; model lines 71, new lines 71
+records agent  r131_review_text.py              -> r132_review_text.py              pairs names only: 7; pairs more than names: 3; unequal blocks: 0; model lines 223, new lines 223
+records agent  r131_spotcheck.py                -> r132_spotcheck.py                pairs names only: 38; pairs more than names: 2; unequal blocks: 0; model lines 378, new lines 378
+records agent  r131_evidence.py                 -> r132_evidence.py                 pairs names only: 33; pairs more than names: 3; unequal blocks: 0; model lines 241, new lines 241REFUSED: q132_mutate.py exists (use --force)
+
+records agent  r131_previewdiff.py              -> r132_previewdiff.py              pairs names only: 3; pairs more than names: 0; unequal blocks: 0; model lines 56, new lines 56
+records agent  r131_rehearse_setup.py           -> r132_rehearse_setup.py           pairs names only: 45; pairs more than names: 3; unequal blocks: 0; model lines 224, new lines 224
+records agent  r131_rehearse.sh                 -> r132_rehearse.sh                 pairs names only: 33; pairs more than names: 10; unequal blocks: 0; model lines 102, new lines 102
+records agent  r131_rec_probe.py                -> r132_rec_probe.py                pairs names only: 11; pairs more than names: 1; unequal blocks: 0; model lines 70, new lines 70
+records agent  r131_red.sh                      -> r132_red.sh                      pairs names only: 34; pairs more than names: 1; unequal blocks: 0; model lines 104, new lines 104
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r132m_genall.py", line 39, in <module>
+    subprocess.run([PY, "-X", "utf8", str(T / "r132m_gen.py"), name, target], check=True, stdout=subprocess.DEVNULL)
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-MAIN-RUNTIME-QUAL\python\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['C:\\Users\\PC\\Documents\\Codex\\2026-11-23\\o\\outputs\\AMC-MAIN-RUNTIME-QUAL\\python\\python.exe', '-X', 'utf8', 'C:\\Users\\PC\\Documents\\Codex\\2026-11-23\\o\\outputs\\AMC-STRATEGY-PROVENANCE-01\\tmp\\r132m_gen.py', 'q131_mutate.py', 'q132_mutate.py']' returned non-zero exit status 1.

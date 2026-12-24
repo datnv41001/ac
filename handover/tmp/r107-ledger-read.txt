@@ -1,0 +1,98 @@
+LINES READ: 507
+
+Read complete: chunks offset 1, 61, 121, 181, 241, 301, 361, 421, 481 (all 507 wrapped lines; lines starting `[n/m]` are continuations of one ledger row). No file was modified. No secret values encountered (only rules about secrets; see H).
+
+File: `C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r107-ledger-w.txt`
+
+## A. STOP OR SAFETY SIGNALS
+
+No stop request, no protected-section-change notice, no current pause found.
+
+- Wrapped line 5 (schedule status is RUNNING, not `YÊU CẦU DỪNG`): "**Trạng thái lịch: ĐANG CHẠY.** Khi cần dừng mà không có công cụ tạm dừng lịch, dòng này được đổi thành `YÊU CẦU DỪNG` kèm lý do và thời điểm. Lượt nào đọc thấy thì không phát triển nữa, chỉ báo "CẦN CHỦ DỰ ÁN TẠM DỪNG LỊCH"."
+- Wrapped line 28 confirms active: "Ứng dụng báo `enabled` 1, trạng thái `active` ở đầu lượt 105 và lượt 106 … lượt thứ mười tám liên tiếp báo hoạt động trở lại."
+- Automation pause appears only as history: wrapped line 75 "…`active` ở đầu lượt 105 và lượt 106 (sau chuỗi 15 lượt 74..88 báo tạm dừng)"; mục 10 keeps an old stale cell (line 389: "lần kiểm tra 11/12/2026 lúc 10:33 cho thấy đang tạm dừng") corrected only by a note (line 391: "Dòng "Bật lại lịch tự động" đã xong: lịch đang bật từ trước lần kiểm tra 11/12/2026 lúc 10:48.").
+- Closest to "section changed": wrapped line 503 records a process-order error, not a protected edit: "phiếu AD-54 mở ở mục 8 sau commit mã (sai trình tự, đã ghi)".
+
+## B. COUNTERS OF SECTION 0 (as printed)
+
+- Line 59: `| Lượt đã lấy khóa, tính dồn | 106 | Không |`
+- Line 60: `| Trong đó có tiến triển | 104 | Không |`
+- Line 61: `| Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng | 2 | Không |`
+- Line 62: `| Lượt BUSY hoặc BLOCKED: không có khóa | 27 | Không |`
+- Line 63: `| Lượt có tiến triển từ review 8 gần nhất | 7 | Sau review quản trị lần thứ 12; review gần nhất ở đầu lượt 22:04 ngày 14/12/2026 |`
+- Line 64: `| Lượt có tiến triển từ lần rà 32 gần nhất | 7 | Chỉ sau một lần rà 32; review 8 không đổi số này |`
+- Line 32 (mục 0): `| Blocker | Không (mục 11) |` (mục 12 twin, line 490: `| Blocker | Không |`)
+- Line 476 (hạng mục count): `| Hạng mục của vòng tự động | 62 hạng mục (AD-00 đến AD-61): DONE 24, OPEN 34, IN_PROGRESS 1 (AD-60), BLOCKED 3 (AD-35, AD-49, AD-50; chờ chủ dự án) |`
+- Line 28, first 160 characters of «Lịch |»: "| Lịch | Lời gọi vẫn trùng khít với bản sao (lần kiểm gần nhất 15/12/2026 lúc 05:32). Ứng dụng báo `enabled` 1, trạng thái `active` ở đầu lượt 105 và lượt 106"
+
+Remark: counters are internally consistent (104 + 2 = 106 locks; 104 + 2 + 27 matches the «Lịch» narrative).
+
+## C. SECTION 7 («Hạng mục» table, wrapped lines 169–243)
+
+Row counts by status cell: DONE 24 (AD-00…AD-09, AD-19, AD-25, AD-33, AD-34, AD-36, AD-43, AD-46, AD-47, AD-48, AD-54, AD-55, AD-56, AD-57, AD-58), OPEN 34 (AD-10…AD-18, AD-20…AD-24, AD-26…AD-32, AD-37…AD-42, AD-44, AD-45, AD-51, AD-52, AD-53, AD-59, AD-61), IN_PROGRESS 1 (AD-60), BLOCKED-OWNER 3 (AD-35, AD-49, AD-50), others (BLOCKED-TECHNICAL/DROPPED) 0. Total 62 — matches the mục 12 count row (line 476). Note: AD-61 (line 239) sits between AD-57 and AD-58; rows were appended out of numeric order.
+
+Last ~260 characters of the «| AD-60 |» row (wrapped lines 242–243): "…khối việc của sự kiện trong panel thực thi, bốn hành trình Chromium 4 đạt), phần năm ở `0a26104` (lượt 05:56 ngày 15/12/2026: khối đo lường kết quả trong panel thực thi, năm hành trình Chromium 5 đạt); còn mã lối rút lại và nút «Rút lại», tài liệu và đóng L3 | IN_PROGRESS |"
+
+## D. STALE OR CONTRADICTORY TEXT
+
+1. AD-52 status vs checkpoint. Line 233 ends: "Phương án thay thế: ghi yêu cầu là «chưa áp dụng» cho tới khi có vận hành thuê | OPEN |" — against wrapped line 71: "Còn ghi để chủ dự án hoặc lần rà 32 sau quyết, chưa sửa: AD-52 ghi `OPEN` trong khi cả hạng mục chờ chủ dự án quyết".
+2. AD-29 vs no-GitHub rule. Line 209: "Xác minh ở GitHub main trước; không bịa nội dung thay thế | OPEN |" — against line 94: "Chưa đẩy lên GitHub cho tới khi chủ dự án yêu cầu." and line 71: "AD-29 đòi «Xác minh ở GitHub main trước» trong khi chưa đẩy lên GitHub cho tới khi chủ dự án yêu cầu".
+3. Mutation count for AD-60 part two. Wrapped line 19 (mục 0): "mã phần hai (bản thảo, kiểm bằng quy tắc, dấu «đã kiểm», migration v3, 4 hàm phép thử, 6/6 đột biến; phép thử chèn đối thủ assert câu chữ từ lượt 95) ở `08940d2` từ lượt 15:16 ngày 14/12/2026" — against line 242 (mục 7): "lượt 94: mã phần hai (bản thảo `influence_drafts`, … migration v3, 4 hàm phép thử, 4/6 đột biến, `08940d2`)" and line 313 (field 11): "4/6 đột biến bị bắt … còn nợ assert câu chữ". The 6/6 figure only became true at lượt 95 (line 313: "2 nhánh `IntegrityError` phần hai nay assert câu chữ"); the mục 0 wording conflates commit lượt 94 with lượt-95 result.
+4. Same turn, two hour labels for lượt 102. Line 34: "Trước đó, lượt 00:10 ngày 15/12/2026 trên cây sạch `68762f4` (giao diện phần ba của AD-60…" — against line 502: "Lượt 102 (02:43): giao diện phần ba của AD-6 0 (hồ sơ thỏa thuận: … `68762f4`; …; lượt treo từ 00:10 tới 02:32 rồi chốt ngắn)". (00:10 = measurement time, 02:43 = write label; rule at line 74: "nhãn giờ và ngày lấy từ giờ ghi thật".)
+5. Stale handoff kept inside the AD-35 sheet. Line 282 (field 15): "Xong thì chuyển sang AD-36. … lượt kế bắt đầu bằng review quản trị 8 lượt rồi AD-36." — against line 216: AD-36 "đóng ở mức L2 | DONE |" (closed 00:10 ngày 12/12/2026, line 14); current work is AD-60.
+6. Mục 10 stale cell vs correction note. Line 389: "lần kiểm tra 11/12/2026 lúc 10:33 cho thấy đang tạm dừng" — against line 391: "Dòng "Bật lại lịch tự động" đã xong: lịch đang bật từ trước lần kiểm tra 11/12/2026 lúc 10:48."
+7. Superseded design question still inside accumulated field-15 handoffs. Lines 321–322 repeat: "Câu hỏi thiết kế còn nợ giữ nguyên: chưa có đường sửa một số khai đã ghi nhưng chưa đối soát." — against line 299–300: "Quyết định lượt 05:56 ngày 15/12/2026 cho phần đo lường (câu hỏi còn nợ từ lượt 97; lưu trữ phần B): một kết quả đã khai không sửa mà rút lại rồi khai lại".
+
+## E. REPEATED WORDS
+
+One occurrence found.
+
+- Wrapped line 449, risk row «Quy tắc hai giờ của khóa»: "Lặp lại ở lượt 98 (AD-60, khóa từ 18:51 ngày 14/12/2026, 156 phút khi chốt): phiên đứng trong lúc chờ tác tử chỉ đọc đọc sổ ở nền; từ lượt 99 đọc sổ trong phiên chính theo từng phần, hoặc đóng lượt ngay khi khóa quá sáu mươi phút." (doubled word: "đọc đọc").
+- Corroborating meta-note, wrapped line 503 («Kế tiếp» row): "sửa hai dòng bị lặp chữ từ lượt 104" — those two were fixed at lượt 105; the line 449 doubling is still in the text.
+
+## F. HANDOFF TEXT, VERBATIM
+
+(1) Wrapped lines 19–20, «| Hạng mục đang làm |», last ~800 characters: "` (thứ tự lịch sử duyệt khi đồng hồ thô) đóng ở mức L3 trong lab ở lượt 104 (mã ở `6dac3ab`, phiếu và thách thức phản biện ở lưu trữ phần E). Việc kế: lượt 107 mở bằng review 8 lần thứ 13 rồi lấy khóa bằng mã `AD-60` và viết tài liệu module `docs/INFLUENCE-OPERATIONS.md` cho năm phần đã có; câu hỏi số khai sai đã quyết ở lượt 106 (lưu trữ phần B: rút lại rồi khai lại); lượt kế nữa: mã của lối rút lại (migration v7 của dòng influence) cùng nút «Rút lại» của trang `#/influence` (quyết định của lượt 100; thứ tự của review 8 lần thứ 12); rồi đóng AD-60 ở mức L3 trong lab. `AD-35` chờ chủ dự án (AD-49, cách đọc câu cổng) |"
+
+(2) Wrapped lines 21–26, «| Việc kế |», last ~900 characters (tail of line 25 + line 26): "`AD-60` (MKT-14 ngoài tín hiệu nghiệm thu trong sandbox: nghiên cứu và danh sách chọn KOL/phương tiện, bản thảo với kiểm «giữ đúng phạm vi», hồ sơ thỏa thuận, hậu cần sự kiện, đo lường) đã mở bằng phiếu ở mục 8 ở lượt 11:12 ngày 14/12/2026, sáu quyết định ở lưu trữ phần B. Việc kế: lượt 107 mở bằng review 8 lần thứ 13 rồi lấy khóa bằng mã `AD-60` và viết tài liệu module `docs/INFLUENCE-OPERATIONS.md` cho năm phần đã có (mã của năm phần: phần một ở `7f27941`, phần hai ở `08940d2`, phần ba ở `2d4fb97`, phần bốn ở `ecc2f15`, phần năm ở `26253da`; giao diện phần một ở `152d649`, phần hai ở `1843293`, phần ba ở `68762f4`, phần bốn ở `e7c2ee0`, phần năm ở `0a26104`; câu hỏi số khai sai đã quyết ở lượt 106 ở lưu trữ phần B: rút lại rồi khai lại); lượt kế nữa: mã của lối rút lại (migration v7 của dòng influence) cùng nút «Rút lại» của trang; sau đó đóng `AD-60` ở mức L3 trong lab (chạy lại toàn bộ hành trình và bộ PostgreSQL đầy đủ), rồi AD-59 theo review 8 lần thứ 12; đề xuất G-10 chờ chủ dự án; `AD-61` xếp sau nhóm đó trừ khi chủ dự án đổi. |"
+
+(3) Wrapped lines 496–503, «| Kế tiếp |», last ~600 characters (tail of line 503): "Lượt 105 (04:54): giao diện phần bốn (việc của sự kiện) của AD-60 (`e7c2ee0`): hành trình đỏ trên trang cũ rồi bốn hành trình 4 đạt, hành trình brief 1 đạt, bộ mặc định 1234 thu thập (759 đạt, 475 bỏ qua), sàn không đổi số; sửa hai dòng bị lặp chữ từ lượt 104; Lượt 106 (05:56): quyết câu hỏi số khai sai (rút lại rồi khai lại; lưu trữ phần B, yêu cầu ở trường 8 trước mã), giao diện phần năm (đo lường) của AD-60 (`0a26104`): hành trình đỏ trên trang cũ rồi năm hành trình 5 đạt, hành trình brief 1 đạt, bộ mặc định 1234 thu thập (759 đạt, 475 bỏ qua), sàn không đổi số |"
+
+(4) Wrapped line 68, checkpoint «**Checkpoint cho lượt kế», first ~900 characters after «Việc ưu tiên:»: "lượt 107 mở bằng review 8 lần thứ 13 (viết theo số của script; mô hình `$W/tmp/r90.py` cho review kèm giao diện của hạng mục, `$W/tmp/r82.py` cho review kèm việc của hạng mục, `$W/tmp/r91.py` cho lượt chỉ có tài liệu) rồi lấy khóa bằng mã `AD-60` (đang IN_PROGRESS; mã phần một ở `7f27941`, phần hai ở `08940d2`, phần ba ở `2d4fb97`, phần bốn ở `ecc2f15`, phần năm ở `26253da`, `influence_versions=[1, 2, 3, 4, 5, 6]`; giao diện phần một ở `152d649`, phần hai ở `1843293`, phần ba ở `68762f4`, phần bốn ở `e7c2ee0`, phần năm ở `0a26104`) và viết tài liệu module `docs/INFLUENCE-OPERATIONS.md` theo `docs/PR16-ONBOARDING.md` cho năm phần đã có; lượt sau nữa: mã của lối rút lại một kết quả đã khai (migration v7 của dòng influence) và nút «Rút lại» của trang `#/influence` (quyết định của lượt 100 và của lượt 106 ở lưu trữ phần B; mẫu: …"
+
+(5) Same checkpoint row (wrapped line 71), whole sentence: "Lần review 8 kế (lần thứ 13) ở đầu lượt 107, lần rà 32 kế (lần thứ tư) ở đầu lượt 131 (mỗi lượt thất bại hoặc không có khóa dời thêm một lượt)."
+
+(6) Line 27, whole row «| Lượt trước |»: "| Lượt trước | Lượt định kỳ 2026-12-15, 05:32 đến 05:56: `AD-60` (IN_PROGRESS), không gọi mô hình. Quyết câu hỏi thiết kế còn nợ: một kết quả đo đã khai không sửa mà rút lại rồi khai lại (dòng quyết định ở lưu trữ phần B; yêu cầu ghi ở trường 8 của phiếu trước mã; mã ở lượt sau). Giao diện phần năm (đo lường kết quả của brief đã bàn giao) của trang `#/influence` ở `0a26104`: khối thứ năm trong panel thực thi — nhân viên ghi kết quả đo về một ứng viên hoặc bản thảo của brief với địa chỉ bài đăng, ngày đăng, bốn số, nguồn số liệu và ngày của nguồn; tổng «đã đối soát» và «đã khai» do máy chủ tính lúc đọc; chọn tệp biên lai thì trang điền mã SHA-256 của tệp rồi đối soát một lần theo phiên bản đã đọc; đối soát từ trang còn giữ phiên bản cũ bị từ chối rồi kết quả được đọc lại; người liên hệ của khách chỉ đọc. Hành trình Chromium đỏ trên trang cũ, xanh trên trang mới (một lần chạy trước đó lỗi dựng fixture); cả năm hành trình của tệp 5 đạt, hành trình brief chạy lại 1 đạt; 84 ảnh của năm hành trình ở ba bề rộng, sáng và tối, bằng bàn phím. Bộ mặc định trên cây sạch `0a26104`: 1234 thu thập, 759 đạt, 475 bỏ qua, 0 lỗi, 43 subtest đạt; sàn không đổi số; ruff đạt; không có fingerprint mới. Sửa cách diễn đạt ở đầu dòng «Hạng mục đang làm». Ứng dụng báo lịch `enabled` 1, `active` ở đầu lượt, lượt thứ mười tám liên tiếp. |"
+
+(7) AD-60 sheet (heading line 284 «### AD-60 · »), last ~500 characters of:
+- Field 6 (wrapped line 300): "Phần làm của từng lượt ghi ở trường 10 và trường 15. Tiến độ lượt 04:54 ngày 15/12/2026: giao diện phần bốn (việc của sự kiện) của trang `#/influence` ở `e7c2ee0`: thêm việc với hạn và người phụ trách, đổi người phụ trách theo phiên bản đã đọc, ghi hoàn thành một lần; hành trình Chromium. Quyết định lượt 05:56 ngày 15/12/2026 cho phần đo lường (câu hỏi còn nợ từ lượt 97; lưu trữ phần B): một kết quả đã khai không sửa mà rút lại rồi khai lại; mã của lối rút lại cần migration v7 của dòng influence, làm sau khi tài liệu module xong. |"
+- Field 11 (wrapped line 314): "Lượt 106: `tests/browser_influence_execution.py` (ngoài bộ mặc định) năm hành trình, 5 đạt ở lần chạy lấy ảnh, hành trình đo lường đỏ trên trang cũ (một lần chạy trước đó lỗi dựng fixture: thiếu `indirect=True`, không phải bằng chứng đỏ); `tests/browser_influence.py` chạy lại 1 đạt; bộ mặc định trên cây `0a26104`: 1234 thu thập (759 đạt, 475 bỏ qua), sàn không đổi số; ruff đạt trên tệp hành trình; không có fingerprint mới (tệp dưới `app/static`). |"
+- Field 13 (line 316, whole row, see also G): "| 13. Documentation requirements | Mục 0, 7, 8, 11, 12 của sổ khi áp dụng; lưu trữ phần A, B, C, D; khi đóng hạng mục: tài liệu module `docs/INFLUENCE-OPERATIONS.md` theo mẫu 5 mục của `docs/PR16-ONBOARDING.md` (ghi rõ mức L3 trong lab, phần chưa làm và câu hỏi chờ chủ dự án; viết cho cả AD-09 và AD-60), cập nhật dòng MKT-14 ở `docs/IMPLEMENTATION_STATUS.md` và `docs/PR9-TRACEABILITY.md`, giữ nguyên các bộ đếm nghiệm thu. |"
+- Field 15 (wrapped line 323): "Bàn giao từ lượt 106: lượt 107 mở bằng review 8 lần thứ 13 rồi lấy khóa bằng mã `AD-60` và viết tài liệu module `docs/INFLUENCE-OPERATIONS.md` theo `docs/PR16-ONBOARDING.md` cho năm phần đã có; lượt 108: mã của lối rút lại (migration v7 của dòng influence, yêu cầu ở trường 8) rồi nút «Rút lại» của trang, thêm bước vào hành trình đo lường; sau đó đóng ở mức L3 trong lab. Giới hạn mang theo: trang chưa rút lại được kết quả đã khai; chưa có API liệt kê nhân viên của tenant cho editor. |"
+
+## G. DOCUMENTATION REQUIREMENTS FOR AD-60
+
+Field 13 verbatim (line 316): "| 13. Documentation requirements | Mục 0, 7, 8, 11, 12 của sổ khi áp dụng; lưu trữ phần A, B, C, D; khi đóng hạng mục: tài liệu module `docs/INFLUENCE-OPERATIONS.md` theo mẫu 5 mục của `docs/PR16-ONBOARDING.md` (ghi rõ mức L3 trong lab, phần chưa làm và câu hỏi chờ chủ dự án; viết cho cả AD-09 và AD-60), cập nhật dòng MKT-14 ở `docs/IMPLEMENTATION_STATUS.md` và `docs/PR9-TRACEABILITY.md`, giữ nguyên các bộ đếm nghiệm thu. |"
+
+Every other sentence mentioning `docs/INFLUENCE-OPERATIONS.md` or `docs/PR16-ONBOARDING.md`:
+- Line 19: "còn mã của lối rút lại, nút «Rút lại» của trang, tài liệu `docs/INFLUENCE-OPERATIONS.md` và đóng ở mức L3 trong lab."
+- Line 20: "Việc kế: lượt 107 mở bằng review 8 lần thứ 13 rồi lấy khóa bằng mã `AD-60` và viết tài liệu module `docs/INFLUENCE-OPERATIONS.md` cho năm phần đã có"
+- Line 26: "Việc kế: lượt 107 mở bằng review 8 lần thứ 13 rồi lấy khóa bằng mã `AD-60` và viết tài liệu module `docs/INFLUENCE-OPERATIONS.md` cho năm phần đã có (mã của năm phần: …)"
+- Line 68: "và viết tài liệu module `docs/INFLUENCE-OPERATIONS.md` theo `docs/PR16-ONBOARDING.md` cho năm phần đã có"
+- Line 296 (field 4): "`docs/PR16-ONBOARDING.md` (cấu trúc tài liệu module)."
+- Line 299 (field 6): "…trên trang `#/influence`, và tài liệu theo `docs/PR16-ONBOARDING.md`."
+- Lines 321–323 (field 15 handoff chain; the clause "tài liệu `docs/INFLUENCE-OPERATIONS.md` và đóng `AD-60` ở mức L3 trong lab" / "sau đó tài liệu `docs/INFLUENCE-OPERATIONS.md` và đóng ở mức L3 trong lab" repeats verbatim in the handoffs from lượt 93, 94, 95, 96, 97, 100, 101, 102 and 105, e.g. "Bàn giao từ lượt 97: mã phần năm ở `26253da` …; lượt 98 lấy khóa bằng mã `AD-60`, mở bằng review 8 lần thứ 12 và lần rà 32 lần thứ ba …, rồi trang `#/influence` của cả năm phần, tài liệu `docs/INFLUENCE-OPERATIONS.md` và đóng `AD-60` ở mức L3 trong lab."), and the newest: "Bàn giao từ lượt 106: lượt 107 mở bằng review 8 lần thứ 13 rồi lấy khóa bằng mã `AD-60` và viết tài liệu module `docs/INFLUENCE-OPERATIONS.md` theo `docs/PR16-ONBOARDING.md` cho năm phần đã có; lượt 108: mã của lối rút lại …"
+- Line 350 (rà 32 lần thứ ba): "Lộ trình giữ thứ tự đã có: hoàn tất `AD-60` (trang `#/influence` của năm phần, tài liệu `docs/INFLUENCE-OPERATIONS.md`, đóng ở mức L3 trong lab), rồi `AD-59`, rồi `AD-61`"
+
+## H. NOTES FOR THE NEXT WRITER
+
+- Protected sections (line 120, mục 3 point 11): "Không sửa: lời gọi của lịch và bản sao `docs/AMC-AUTO-DEV-INSTRUCTIONS.md`; mục 1, 3, 4, 6 của sổ này; các dòng có sẵn ở mục 10 (chỉ được thêm dòng đề xuất); Master Instructions; tiêu chí nghiệm thu; điều kiện dừng. Được sửa ở mục 2 và mục 5: chỉ lỗi cơ học về đường dẫn, câu lệnh hoặc cờ, khi không thêm quyền, không bớt yêu cầu kiểm thử hay bằng chứng, không đổi điều kiện dừng; ghi vào lưu trữ phần B việc sửa, lý do và người quyết." (So per the ledger itself: mục 1, 3, 4, 6 hard-frozen; mục 2 and 5 mechanical fixes only; mục 10 rows append-only.)
+- Section 8 sheets (line 257): "Mỗi hạng mục khi bắt đầu có một bảng đủ 15 trường theo `AGENTS.md`, kèm mức ưu tiên, phụ thuộc và rủi ro. Khi hạng mục đóng, chuyển phiếu sang lưu trữ phần E." Currently TWO sheets live there: AD-35 (lines 259–282, BLOCKED-OWNER) and AD-60 (lines 284–323, IN_PROGRESS).
+- Leftover: the retained AD-35 sheet still says "Xong thì chuyển sang AD-36 … lượt kế bắt đầu bằng review quản trị 8 lượt rồi AD-36." (line 282) although AD-36 is DONE (line 216) — do not treat that as current handoff.
+- Wrong/suspect number: mục 0's "6/6 đột biến" for AD-60 part two at commit `08940d2` (line 19) vs "4/6 đột biến" in mục 7 (line 242) and field 11 (line 313) — see D3.
+- Table anomaly: AD-61 row (line 239) is out of numeric order, placed between AD-57 (238) and AD-58 (240); statuses all match the mục 12 tally, so it is ordering only, not a wrong count.
+- Placeholder (intentional, not broken): blocker table row line 456 "| — | Chưa có | — | — | — |".
+- Process-order mistake on record (line 503): "phiếu AD-54 mở ở mục 8 sau commit mã (sai trình tự, đã ghi)".
+- No broken table rows found; every wrapped continuation begins with `[n/m]` and the 1500-character-per-line gauge is a stated rule (line 501: "thước 1500 ký tự một lượt cho năm trường dài của phiếu giữ được (lớn nhất 1471)").
+- Mechanics to respect: counters by script (line 74: "sáu bộ đếm của mục 0 lấy bằng script từ dòng của lượt trước rồi cộng một; nhãn giờ và ngày lấy từ giờ ghi thật"); no-lock turns log to `$W/logs/run-tally.log` and fold via `run-tally.folded` (line 66); always `--dry` preview before writing (line 74: "chạy `--dry`, in mọi chỗ đổi của mọi dòng bị đổi (kể cả dòng «Sàn test») rồi đọc hết bản xem trước rồi mới ghi (lỗi của lượt 101: nối «Trước đó» mất giờ và cây, chỉ bị spot check bắt sau commit)").
+- Secrets: none present in the file. Relevant safety rules only — line 115: "Không commit bí mật: `.env`, token, DSN có mật khẩu, dữ liệu khách."; line 75: "Cảnh báo giữ lại: không để lệnh `env` đứng một mình, nó in toàn bộ biến môi trường gồm cả giá trị mật."; evidence lists deliberately exclude token files (line 317: "(không kể tệp chứa token)").

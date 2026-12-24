@@ -1,0 +1,219 @@
+RUN 122 (AD-59h, item AD-59) IS CLOSED on 2026-12-17 at 15:25:19 — the stop state of 16/12 is OVER. READ THIS FIRST.
+- Commits on main: c23662c 14:52:25 (sheet), c054c7b 14:56:02 (code of part three, 12 files), 5e78f8f 15:25:10 (records).
+  HEAD 5e78f8f, tree clean, backup/HEAD.txt == HEAD.
+- Lock: taken 14:52:09, released 15:25:19 with the own token (run-end exit 0, «run lock released»; run-status «run lock: none»).
+- Guard after the closing: 122 120 2 45 7 23 62 25 (18 lockless arrivals folded: 27 + 18 = 45). Floor 1310/794/516/43.
+- Fingerprint e7000ae9da77 (no. 221). Lab amc-auto-pg rebuilt from empty 13:47:21–13:47:58, billing line [1, 2, 3, 4],
+  port 51500. The «continue» of 17/12 was read from the owner's acts (Docker repaired, schedule enabled again), not from a
+  message: the ledger says so («giả định ghi ở đây»). If the owner says otherwise, it is their call.
+- NEXT = run 123: review 8 #15 at the head of the run, then the page of part three (field 8 for the page FIRST; model of a
+  page run: run 120). rà 32 #4 at the head of run 131. The full PostgreSQL suite was NOT re-run on the rebuilt lab.
+- Follow-ups for the closing script of run 123: (1) the checkpoint's schedule sentence now reads «…trước đó `paused` ở đầu
+  lượt 121 (sau chuỗi 15 lượt 74..88 báo tạm dừng, rồi `active` ở đầu lượt 119 và lượt 120); tiếp tục kiểm…» (patch 6 of
+  r122.py, 15:21): the CP_B regex still matches; a copied LICHCP_TAIL regex does not when the state changes again — print
+  the sentence first; (2) the two risk rows of section 11 (the Docker reset of 16/12; CronPauseSelf answering paused:false)
+  stay open until the owner acts; (3) a measurement run for the full PostgreSQL suite on the rebuilt lab after part three;
+  (4) ERRATUM ROW in the closing of run 123: the journal row of run 122 (archive line 424) says of c054c7b «hai tệp phép thử
+  đã có» — the commit modifies ONE existing test file (tests/test_billing.py) and adds one, 12 files (git show --name-status
+  c054c7b); the builder is r122.py line 609 (hard-coded «hai»): correct it in the copy for run 123 (found 15:39, after the
+  records commit; r122.py itself is left as it ran, its hash is in the evidence).
+- Post-release tool (r122m_post.py): done 15:44 — see «POST-RELEASE» at the end of this file.
+
+=== HISTORY OF RUN 122 (kept: the lines were inputs of the closing tool r122.py) ===
+>>> (history) RUN 122 TOOK NO LOCK until 17/12 14:52: its arrivals of 16/12 ended WITHOUT a lock while Docker Desktop was broken <<<
+- Arrival 1: 10:53:55 -> 13:49:10 (engine of Docker down from 10:45:06; lab wiped at 13:18:29). ONE tally line was added to
+  $W/logs/run-tally.log («2026-12-16T13:49:10 BLOCKED AD-59») and ONE note in $W/tmp/r122-lockless.json.
+- Arrival 2: 13:52 (the prompt came three minutes after arrival 1 ended). Read-only checks: repo main 52416d8 clean, no lock,
+  engine still down (only the stale com.docker.build.exe PID 15816). Lab-independent work done: STATIC CHECKS of 004 before its
+  first execution — tmp/r122m_sqlcontract.py (10 call sites of the 7 amc_acl functions: number and order of the arguments
+  agree with the SQL signatures; out tmp/r122m-sqlcontract.out), tmp/r122m_sqlbalance.py (24 functions: IF/END IF, LOOP,
+  BEGIN/END balance — a SQL CASE's END is not a block end — parentheses, pinned search_path on every SECURITY DEFINER
+  function, no declared name equal to a column of the new tables; 4 tables ENABLE+FORCE RLS, 20 policies, 11 triggers,
+  48 dollar quotes; out tmp/r122m-sqlbalance.out), tmp/r122m_sqlpolicies.py (the policy matrix of 001..004: every table 004
+  touches has owner policies TO CURRENT_USER for read and write besides amc_runtime's; out tmp/r122m-sqlpolicies.out).
+  Nothing was changed on the clone.
+  Arrival 2 ENDED WITHOUT A LOCK at 14:16:36 (Docker Desktop not reopened by then; owner active, told at 14:13): second tally
+  line «2026-12-16T14:16:36 BLOCKED AD-59» (log: 29 lines, folded 27) and second note (cause tmp/r122-lockless-cause-2.txt).
+- REHEARSAL FIX of 14:19 (tmp/r122m_patch_reh.py): the runners now copy the real tmp/r122-lockless.json into the rehearsal
+  workspace after the setup (the setup already copied the real tally log; without the notes the closing refused). Rehearsed
+  with the REAL situation (two real unfolded lines, their real notes), finished mode, real item files: green — counters
+  122 120 2 29 7 23 62 25, spot check 42 ok, 8 seeds red (tmp/r122m-reh-finished-4-real.log; sentence read in
+  tmp/r122m-show5-real2.txt). The running mode with two lines was not re-run; the sentence is the same code path.
+- A run without a lock consumes NO run number: the next lock-taking run is STILL RUN 122 with label AD-59h. Do not relabel.
+  The next closing finds the unfolded tally lines (TALLY_DELTA = number of lockless arrivals; guard counters
+  122 120 2 <27 + TALLY_DELTA> 7 23 62 25, computed by r122_c.sh) and writes «Giữa lượt 121 và lượt này có N lượt không
+  có khóa (…)» into the journal row and «Lượt trước», one bracket per line from tmp/r122-lockless.json.
+- Arrival 3: 14:23 (the prompt came 90 seconds after arrival 2 ended). Read-only checks: repo main 52416d8 clean, no lock,
+  engine still down (only the stale com.docker.build.exe PID 15816). ENDED WITHOUT A LOCK at 14:23:54: third tally line
+  «2026-12-16T14:23:54 BLOCKED AD-59» (log: 30 lines, folded 27) and third note (cause tmp/r122-lockless-cause-3.txt).
+- ARRIVALS THAT ENDED WITH THE ENVIRONMENT ERROR «Docker Desktop broken / lab down»: 3 (13:49:10, 14:16:36, 14:23:54).
+
+!!! STOP STATE SINCE 14:27 ON 2026-12-16 — THE STOP CONDITION OF THE SCHEDULE PROMPT IS MET !!!
+  (three consecutive working arrivals with the same environment error; no BUSY arrival between)
+- CronPauseSelf was called ONCE at ~14:27 and answered paused:false: «Automation automation-f9c20095-e65b-4316-b0b4-5ddb11318ba1
+  is not active (already paused, completed, failed, or deleted), so nothing changed». CronList shows enabled:false,
+  lifecycleStatus:paused, cron */30, runCount 221, lastRunAt 08:02 local on 16/12 -> the prompts of 10:53, 11:38, 13:52 and
+  14:23 are NOT runs of that automation (sent by hand or by another mechanism). The pause is therefore NOT confirmed: never
+  write «đã tạm dừng lịch»; write «CẦN CHỦ DỰ ÁN TẠM DỪNG LỊCH».
+- The ledger was NOT changed (no lock, so no write right; a lock-taking run only to write the stop line would burn run number
+  122 as a failed run and force every AD-59h tool to be relabelled): the stop state lives here, in the memory index and in
+  the three tally lines + notes for the next closing.
+- WHAT LATER ARRIVALS DO IN THIS STATE: run `bash "$T/r122m_stopstate.sh"` — it makes the read-only checks, writes ONE
+  tally line + ONE note with the short stop cause (tmp/r122-lockless-cause-stop.txt) and prints the facts; then report
+  «CẦN CHỦ DỰ ÁN TẠM DỪNG LỊCH». No lock, no test, no lab step, no development, even if Docker runs again — UNTIL the
+  owner explicitly says to continue (a message of the owner with «tiếp tục» / «resume»). Do not call CronPauseSelf again.
+  (Arrival 4 did exactly that at 14:31:32: fourth tally line, 31 lines, folded 27.) The closing groups equal causes
+  (tmp/r122m_patch_records4.py; rehearsed with four real + two synthetic lines: tmp/r122m-rehlock2-finished-9-real.log,
+  counters 122 120 2 33 7 23 62 25, 42 ok, 8 seeds red), so many stop-state lines make one bracket with all their times.
+- WHEN THE OWNER SAYS TO CONTINUE (and `docker ps` answers): continue run 122 exactly as the section «WHEN DOCKER DESKTOP
+  RUNS AGAIN» below says; then the closing also folds the three tally lines (TALLY_DELTA = 3, guard 122 120 2 30 7 23 62 25)
+  and should tell in section 11 / the checkpoint that the loop was stopped from 14:27 and how it was resumed.
+- 13:14–13:20 for the record: the owner restarted Docker Desktop at 13:14 after my 13:12 message; it failed
+  («running com.docker.build: exit status 1»); at 13:18:29 «Reset to factory defaults» wiped every Docker image, container and
+  volume on the machine (the AMC lab included); the owner quit Docker Desktop at ~13:20 and had not reopened it by 13:48.
+  A stale com.docker.build.exe (PID 15816) from before the crash is still alive — I told the owner (hypothesis, not verified).
+
+TASK: OPEN PART THREE of AD-59 — sheet first (fields 8, 9, 11), then code with migration migrations/billing/004_payments.sql
+(billing line [1, 2, 3, 4]), ONE fingerprint (no. 221) before the lab migrate, the lab branch; the page of part three later.
+Model of this run type: run 119. Guard after a closed run: 122 120 2 <27 + unfolded tally lines> 7 23 62 25 (r122_c.sh computes it).
+Review 8 #15 stays at the head of run 123 and rà 32 #4 at the head of run 131 (they do NOT move for lockless runs: the closing
+library derives the review target from the counters; a rehearsal that moved them to 124/132 was refused by the library).
+
+DONE (all lab-independent work):
+- Ledger read in full by a reader agent (tmp/agent-122-read.txt, verbatim; agent_96efbbd4-8413-4ca1-bbf4-1eab55021739); findings
+  verified by command (tmp/r122m_verify*.py): 12 decisions measured, runs 109 and 113 both 78 minutes (review14-facts.json),
+  part-one journey row dated 15/12 but commits of 16/12 -> erratum row in the closing, 116/117 targeted lists explained.
+  The ledger is byte-identical to what was read iff HEAD is 52416d8 and `git status` is clean (prove it by command).
+- Code facts: tmp/agent-122-codefacts.txt. Design: tmp/r122-design.md (sections 0..J). Inputs: tmp/r122-fp-reason.txt,
+  r122-item-files.txt (11), r122-item-tests.txt (5). Lock-phase scripts: tmp/r122_a.sh, r122_sheet.sh, r122_fp.sh,
+  r122_commit.sh, r122_default.sh, r122_c.sh (reviewed; r122_fp.sh expects billing version 4; r122_c.sh reads the tally
+  count BEFORE the write and passes 27 + TD to the guard).
+- CODE on tmp/r122-clone (UNCOMMITTED; HEAD 52416d8 + 12 entries incl. the clone's lock record migrations/registry-runtime.lock.json):
+  migrations/billing/004_payments.sql (920 lines), app/billing_payments.py (686), tests/test_billing_payments.py (803; 35
+  collected = 15 dual-arm, 1 pure, 4 lab-only) and edits of app/billing.py, billing_models.py, billing_invoicing.py,
+  billing_balance.py, main.py, migrations/billing_contract.py, migrations/apply.py, tests/test_billing.py.
+  Written by two agents (tmp/r122-sql-report.txt, tmp/r122-python-report.txt) and corrected by the main session (patches
+  tmp/r122m_patch_sql.py, r122m_patch_sql2.py, r122m_patch_py.py, r122m_add_tests.py, r122m_patch3.py, r122m_patch4.py,
+  r122m_patch5.py, r122m_design_fix.py; markers tmp/r122m-patch-2.marker, r122m-addtests.marker, r122m-patch-3.marker).
+  The clone's fingerprint IS recorded (no. 221 = e7000ae9da77b0bbb9b1b9d0fe8515797105782ac5a8d20bc7857c11efd9cdff).
+- SQLite on the clone: five targeted files 38 passed, 43 skipped (tmp/r122-main-sqlite-5.log); the new file alone 16 passed,
+  19 skipped (13:46 check, see below); ruff clean (tmp/r122-main-ruff-1.log).
+- Default suite rehearsal on the clone: 794 passed, 516 skipped, 43 subtests, 1310 collected, exit 0, 687.24 s
+  (tmp/r122-main-w/logs/AD-59h-mainreh-2-default-1.log; first attempt without the fingerprint had 29 adapter-gate failures).
+  Expected floor after the real run: 1310/794/516/43 (+35 collected, +16 passed, +19 skipped).
+- The PostgreSQL arm of 004 NEVER RAN: the SQL migration has not been executed anywhere. The scratch database
+  amc_test_r122_scratch was never created.
+- RECORDS TOOLS ready and rehearsed: tmp/r122.py, r122_sheet.py, r122_item_message.py, r122_messages.py, r122_title.py,
+  r122_evidence.py, r122_labels.py, r122_spotcheck.py, r122_rehearse.sh, r122_rehearse_setup.py, r122m_post.py.
+  Patches by the main session: r122m_patch_records.py (12 + 2), r122m_patch_records2.py (tally fold, streak phrase, numbers
+  of the five-file target, vacuous shape check of the spot check, 3 post-release tools), r122m_patch_records3.py (sentence
+  format). Originals: tmp/r122-agent-original/ (the agent's), tmp/r122m-original-before-patch2/, -patch3/ (mine).
+  Rehearsals of the main session (real item files from tmp/r122-clone, real default log): green in four situations —
+  normal finished (r122m-reh-finished-3-real.log: 42 ok, 8 seeds red), normal running (r122m-reh-running-3-real.log: 41 ok),
+  lockless finished (r122m-rehlock-finished-7-real.log: 42 ok, counters 122 120 2 28 7 23), lockless running
+  (r122m-rehlock-running-4-real.log: 41 ok). Runners: tmp/r122m_rehrun.sh <finished|running> <n> 1 and
+  tmp/r122m_rehrun_lockless.sh <finished|running> <n> 1 (made by r122m_mkreh2.py; adds a tally line + a note in the
+  REHEARSAL workspace only). Changed passages read: tmp/r122m-show5-normal-w.txt, r122m-show5-lockless-w.txt.
+- Usage files (read by the closing): tmp/r122-agent-meta.json (reader 2,851,196 tokens / 30 tools), r122-codefacts-agent-meta.json
+  (1,755,235 / 37), r122-code-agent-meta.json (two code agents 17,065,644 / 115), r122-records-agent-meta.json (39,085,220 / 155).
+  Agent ids: SQL agent_2dcc1c48-07a7-4487-8d4b-f53d97744c2c; Python agent_96d4d7b3-b2d4-4dcf-81d7-6d11e6de7505; records
+  agent_9a74356c-e13f-4e0d-90d4-9ba496b79798; codefacts agent_cd5e2693-b84f-4d61-a8bf-e2aa8d1941b5.
+
+LAB DOWN: Docker Desktop's backend com.docker.backend.exe is not running; monitor.log ends with a goroutine dump and
+«backend shutdown after signal» at 10:45:06 (03:45:06Z); the front-end stays open, `docker desktop start` says already running,
+`restart` changed nothing; WSL distro docker-desktop is Running; the machine did not sleep or boot (no power event since 09:30).
+DECISION: the main session does NOT kill/relaunch Docker Desktop (the owner is at the machine; the schedule prompt allows
+Docker operations on the two lab containers only). The owner was told mid-turn at 12:43 and at 13:12. To read the owner's
+idle time use tmp/r122m_idle.ps1 and read the line «idle seconds»: the lines «ZCode 8381 s» belong to the CPU-time table.
+
+LAB WIPED AT 13:18:29 (Docker Desktop «Reset to factory defaults», origin DesktopReset in com.docker.backend.exe.log; NOT done by
+the main session, which only ran `docker ps`): C:\Users\PC\AppData\Local\Docker\wsl\disk holds no vhdx any more and WSL lists no
+docker distro. Docker Desktop itself does not start: «running com.docker.build: exit status 1» (error dialog Quit / Reset) at
+13:17:56 and 13:19:14; the owner quit it at ~13:20. The owner was told at 13:21. Every image, container and volume of Docker on
+this machine is gone (other projects too). $W/lab/auto.env survives on disk (secrets unchanged).
+
+WHEN DOCKER DESKTOP RUNS AGAIN (the same arrival or the next one; run number 122, label AD-59h): THE LAB MUST BE REBUILT FIRST.
+ a) `timeout 15 docker ps` answers. Then PRE-LOCK, from the real repo: `bash "$T/r122m_lab_rebuild.sh" <n>` — it does
+    `auto_lab.py up --env-file "$W/lab/auto.env"` (creates amc-auto-pg from postgres:16-alpine — pulled again — keeps the
+    secrets of the env file and rewrites PG_PORT, AMC_MIGRATION_DSN, DATABASE_URL; never print the env file), refuses unless
+    the repo is clean on main and amc-auto-pg is absent, then `auto_runtime_lock.py check` must say APPROVED, then
+    `auto_lab.py migrate` — the WHOLE chain on an empty database (the designed path of migrations/apply.py: core 2..27 in
+    amc_schema_versions, then the independent lines, billing 001..003 at HEAD 52416d8), then tmp/r122m_laball.py prints every
+    line's version and the status. Logs: $W/logs/labrebuild-<n>-*.out (no run-label prefix on purpose). Never print the env file.
+    amc-auto-model stays down (no model call in this run; its image is gone too; do not pull weights).
+ b) covered by the rebuild script: fingerprint BEFORE migrate (rule of the ledger), then `migrate` — ALL migrations on an
+    empty database in one pass; keep its log. Compare tmp/r122m_laball.py's lines with the «Lab» row of the ledger
+    (core 27; support desk 3, commerce 1, billing 3 before 004, PR & Influence 7, webhook 1, quotes 4).
+ c) verify the fresh lab by command before trusting it: tmp/r122m_labver.py (every line at its last version, billing [1, 2, 3]),
+    the `tests/check_*` scripts (lược đồ 27), and the full PostgreSQL suite (a measurement; if red outside this run's change,
+    follow the rule «red suite outside the change»: reproduce, fix the root, commit; never re-run just to get green).
+ d) only then: the scratch copy of 004 (r122m_scratch.py), the real rehearsal, the lock phase (steps 1–4 below).
+ e) the closing texts that speak of the lab (the «Lab» row "của thanh toán ở mức 3" -> "mức 4", «Lượt trước», the journal row)
+    must then also say that the lab was rebuilt on 16/12/2026 after the reset: patch r122.py before the lock and rehearse again.
+ 0) (was: start the containers if they are not running — superseded by a): do NOT run `migrate` before the fingerprint of the
+    tree in use is recorded.
+ 1) tmp/r122m_scratch.py create | apply <clone> | arm <clone> <tests> | drop (scratch database amc_test_r122_scratch copied from
+    the lab; tmp/r122m_scratch_arm.sh <clone> <WS> <label>) until the lab arm is green; iterate 004 on the scratch copy only.
+    A red lab arm = keep its logs, drop the draft objects of that version, record the fingerprint again, migrate again.
+ 2) Real pre-lock rehearsal: bash tmp/r122m_lab_rehearse.sh "$T/r122-clone" "$T/r122-w0" AD-59h-rehearsal-1 (the lab moves
+    to billing version 4 before the lock; the records say so; the closing reads $W/tmp/r122-w0/logs/AD-59h-rehearsal-*-lab-migrate.out).
+ 3) Lock phase, one step per command, `date` before each write, never print a run-begin output or a *run-begin* file:
+    r122_a -> r122_sheet -> r122_fp -> r122_commit -> r122_default (background, wait by a foreground loop) -> r122_c (dry; read the
+    REAL preview with r122m_previewdiff.py / r122m_newrows.py / r122m_show5.py) -> WRITE=1 r122_c (guard 122 120 2 <27+TD> 7 23 62 25,
+    records commit, backup == HEAD, release with the own token only).
+ 4) Post-release: r122m_post.py, copy the agent reports to evidence/AD-59/ (agent-122-read.txt, agent-122-codefacts.txt, the
+    three reports), memory, the Vietnamese report (start time of the arrival that closes).
+IF THE ENGINE IS STILL DOWN at the next arrival: after the read-only checks end without a lock again — add ONE tally line and
+ONE note (tmp/r122m_locknote.py <WM> --real "<line>" "<HH:MM ngày DD/MM/YYYY>" BLOCKED "<cause>"), update this file and the
+memory, tell the owner; count the consecutive arrivals with this error (third -> CronPauseSelf once).
+
+PROGRESS ON 2026-12-17 (appended by the main session; the lines above are read by the closing tool — do not edit them before the release):
+- 13:41:25 the schedule prompt arrived as run 222 of the automation: CronList then read enabled:true, lifecycleStatus:active, runCount 222,
+  lastRunAt 13:41:16 local (tmp/r122m-resume-facts.json). The stop state is read as ended by the owner's acts (Docker repaired, schedule enabled);
+  there was no message «tiếp tục»: the closing writes this as an assumption.
+- 13:47:21-13:47:58 lab REBUILT from empty (tmp/r122m_lab_rebuild.sh 1; logs labrebuild-1-*): up ok (port 51500), fingerprint abed244c30bd APPROVED,
+  migrate ok; core 2..27 (26 rows), billing [1,2,3], commerce [1], influence [1..7], quotes [1..4], support [1,2,3], webhook [1]; 71 public tables.
+  The last step of the rebuild script (status --env-file) failed on a flag: status takes no --env-file; redo in labrebuild-1-status2.out.
+- 13:50:45 scratch copy amc_test_r122_scratch created and 004 applied there (first execution ever: versions [1,2,3,4], 4 tables, 8 functions).
+  Arms on the scratch copy (tmp/r122-w0/logs/AD-59h-scratch-N-lab-1.log): 1 = 79 passed 2 failed; 2 = 80 passed 1 failed; 3 = 81 passed (119.98 s);
+  4 = the single moved-rules test, 1 passed. Two faults of the TESTS were fixed on the clone (code and migration unchanged):
+  tests/test_billing.py (the policy count of the four tables 10 -> 12, with the list of the five policies of subscriptions) and
+  tests/test_billing_payments.py (the moved-rules test read active -> unpaid after its own failed payment had made the subscription past_due).
+- 14:09:04-14:12:33 real pre-lock rehearsal AD-59h-rehearsal-1 (tmp/r122m_lab_rehearse.sh): fingerprint APPROVED, SQLite targeted 38 passed
+  43 skipped (37.43 s), lab up + migrate FROM THE CLONE (the lab is at billing [1,2,3,4] since then), lab arm 81 passed (134.96 s).
+- 14:26:57 patch 5 applied to the records tools (tmp/r122m_patch_records5.py; originals tmp/r122m-original-before-patch5/): the closing reads the
+  rebuild, the stop and the scratch arms from files; risk rows in section 11; seed 9; the rehearsal setup copies the real logs.
+- NEXT: records rehearsal (tmp/r122m_rehrun.sh finished 5 1), read the changed passages of the preview, the lock phase
+  (r122_a -> r122_sheet -> r122_fp -> r122_commit -> r122_default -> r122_c dry -> WRITE=1), r122m_post.py, drop the scratch database,
+  evidence of the agents' reports, memory, the report. The full PostgreSQL suite was NOT run on the rebuilt lab (said in the records).
+- 14:41–14:51 records rehearsals 16 (finished: 44 ok, 9 seeds red) and 4 (running: 43 ok) green after patches 5, 5b–5e.
+- LOCK PHASE 17/12: 14:52:09 lock (AD-59h); automation log IDENTICAL (enabled 1, active); fingerprint APPROVED at the head;
+  14:52:25 sheet commit c23662c; 14:55 fingerprint e7000ae9da77 recorded (no. 221) BEFORE the lab migrate; SQLite targeted
+  38 passed 43 skipped (43.28 s); lab migrate «current» (004 had been applied by the pre-lock rehearsal at 14:10); labver
+  billing [1, 2, 3, 4]; lab arm 81 passed (111.96 s); ruff clean; 14:56:02 item commit c054c7b (12 files); default suite
+  started 14:56:22, done marker seen 15:08:40: 794 passed, 516 skipped, 43 subtests, 718.11 s, exit 0 (floor 1310/794/516/43).
+- 15:08:52 part C dry 1 (problems 0; ledger 23 / archive 6 / lesson 1 lines). The real preview against rehearsal 16 differed in
+  values only; its changed passages were read (tmp/r122m-real-passages.out, r122m-real-rows.out): ONE wording fault — in the
+  checkpoint the parenthetical «(sau chuỗi 15 lượt 74..88 báo tạm dừng)» (it describes `active` of runs 119 and 120) stood behind
+  «`paused` ở đầu lượt 121» because the state changed twice in a row. The reader's findings quoted in «Lượt trước» were verified
+  again by command (review14-facts.json: AD-60p 5, AD-60t 7; the sentence counted once; grants of amc_runtime on the four tables).
+- 15:21:56 patch 6 (tmp/r122m_patch_records6.py; original tmp/r122m-original-before-patch6/r122.py): the new sentence keeps the
+  older clause inside the parenthetical. Rehearsal 17 (finished) 15:22:07–15:23:33 green: 44 ok, 0 red, seeds 1–9 red.
+- 15:24:36 part C dry 2 (problems 0): against dry 1 only the time label 15:08 -> 15:24 and the repaired parenthetical differ.
+- 15:25:07–15:25:19 WRITE=1: tally unfolded 18, tally folded 45, protected sections identical (6), archive 0 removed 6 added,
+  token scan of the diff clean, counters [122, 120, 2, 45, 7, 23], items 62, DONE 25, records commit 5e78f8f, backup == HEAD,
+  run-end 15:25:19 exit 0, run-status «run lock: none», lab/RUN.lock gone. Lock held 33 min 10 s.
+- POST-RELEASE: 15:25:35 run-status «run lock: none», no lab/RUN.lock, tree clean, HEAD 5e78f8f == backup/HEAD.txt.
+  r122m_post.py 15:25:37–15:44: token scan over 180,194 files — the token lives only in logs/AD-59h-run-begin.out (SCAN
+  clean; 19 minutes because of the rehearsal clones under tmp); spot check 44 ok, 0 red; seeds 1–9 each red; labels DAY
+  2026-12-17 STARTED 14:52 AT 15:25 RELEASE 15:25:19; evidence 53 files incl. summary-lines-122.txt, tools hashed 82,
+  evidence files hashed 412, dry logs 2, hold 1990 s; skipped (legitimate): lab-version-before-lock (no such log this run),
+  readdelta (no file), scratch arms 1 and 2 (red arms stay in tmp). Agent reports copied to evidence/AD-59/: agent-122-read.txt,
+  agent-122-codefacts.txt, agent-122-sql.txt, agent-122-python.txt, agent-122-records.txt (+ agent-122-reports-sha256.txt;
+  each identical to its source; the only «password=» in them is the placeholder «...»).
+- 15:39 found AFTER the records commit: archive line 424 says «hai tệp phép thử đã có» for c054c7b (follow-up (4) in the head).
+- 15:41 lab: amc-auto-pg up on 127.0.0.1:51500; databases: amc_test_auto only (the scratch copy is gone).
+- Memory updated: amc-run-122-closed.md replaces amc-run-122-in-progress.md; feedback/amc-stop-state-resume-signals.md is
+  new; the index and the project-location note carry the state after run 122 (its run-121 bullet is kept as superseded).
+- 36 rehearsal clones tmp/r122-records-clone-* stay in tmp (earlier runs kept theirs: 43 such dirs in all); they slow every
+  token scan — remove only with the owner's OK.

@@ -1,0 +1,10 @@
+....F................................................................... [ 88%]
+.........                                                                [100%]
+================================== FAILURES ===================================
+__ test_only_staff_of_this_tenant_read_change_cancel_or_grant_work[postgres] __
+tests\test_billing.py:380: in test_only_staff_of_this_tenant_read_change_cancel_or_grant_work
+    set_context(db, actor=alice["id"], tenant=owner["tenant"])
+                                              ^^^^^^^^^^^^^^^
+E   TypeError: string indices must be integers, not 'str'
+1 failed, 80 passed in 119.83s (0:01:59)
+pytest exit=1

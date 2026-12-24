@@ -1,0 +1,150 @@
+ok  one new line starting '| Hạng mục đang làm |': 1
+ok  Hạng mục đang làm carries once 'mã phần một ở `4b4d231`': 1
+ok  Hạng mục đang làm carries once 'lượt 82 mở bằng review quản trị lần thứ 10': 1
+ok  Hạng mục đang làm carries once '`AD-35` chờ chủ dự án (AD-49, cách đọc câu cổng) |': 1
+ok  one new line starting '| Việc kế |': 1
+ok  Việc kế carries once 'đã có mã phần một ở `4b4d231`': 1
+ok  Việc kế carries once '`$W/tmp/r81.py` cho lượt viết mã của một hạng mục đã mở khi phiếu được': 1
+ok  Việc kế carries once 'Việc kế: phần còn lại của `AD-58`': 1
+ok  Việc kế carries once 'theo review 8 lần thứ 9; đề xuất G-10 chờ chủ dự án; `AD-61` xếp sau n': 1
+ok  Việc kế carries once '`$W/tmp/r80.py` cho lượt mở một hạng mục bằng phiếu ngay sau khi hạng ': 1
+ok  one new line starting '| Lượt trước |': 1
+ok  Lượt trước carries once '2026-12-14, 01:26 đến': 1
+ok  Lượt trước carries once '`AD-58` (IN_PROGRESS), không gọi mô hình': 1
+ok  Lượt trước carries once 'commit `4b4d231`': 1
+ok  Lượt trước carries once 'SQLite 4 đạt, 4 bỏ qua; PostgreSQL lab 8 đạt, 0 bỏ qua ở lần chạy thứ ': 1
+ok  Lượt trước carries once '1153 thu thập, 720 đạt, 433 bỏ qua, 0 lỗi, 43 subtest đạt (374,54 s)': 1
+ok  Lượt trước carries once 'sàn tăng 4 đạt và 4 bỏ qua (lý do ở dòng «Sàn test»)': 1
+ok  Lượt trước carries once 'fingerprint `b3a7888b6d9c` ghi': 1
+ok  Lượt trước carries once 'lượt thứ tám liên tiếp, trong khi lượt vẫn tới |': 1
+ok  one new line starting '| Lịch |': 1
+ok  Lịch carries once '(lần kiểm gần nhất 14/12/2026 lúc 01:26)': 1
+ok  Lịch carries once 'ở đầu tám lượt 74, 75, 76, 77, 78, 79, 80 và 81 liên tiếp': 1
+ok  Lịch carries once '(lượt này mở lúc 01:26, 12 phút sau khi lượt 80 nhả khóa lúc 01:13:26)': 1
+ok  Lịch carries once 'Tám mươi mốt lượt định kỳ có khóa tính đến lượt này; trong đó tám mươi': 1
+ok  Lịch carries once 'trong khi cả tám lượt vẫn được kích hoạt và tới': 1
+ok  Lịch carries once 'lần thứ 10 mở ở đầu lượt 82': 1
+ok  Lịch carries once 'lần kế ở đầu lượt 97 |': 1
+ok  one new line starting '| Sàn test |': 1
+ok  Sàn test carries once 'Mặc định (SQLite): chạy lại ở lượt ': 1
+ok  Sàn test carries once ' ngày 14/12/2026 trên cây `4b4d231` (thêm tệp phép thử của AD-58, `tes': 1
+ok  Sàn test carries once '1153 phép thử thu thập, 720 đạt, 433 bỏ qua, 0 lỗi, 0 xfail, 43 subtes': 1
+ok  Sàn test carries once 'Lý do ghi ở trường 11 của phiếu AD-58 ở mục 8. Trước đó, lượt 00:36 ng': 1
+ok  Sàn test carries once '1145 phép thử thu thập, 716 đạt, 429 bỏ qua, 0 lỗi, 0 xfail, 43 subtes': 1
+ok  one new line starting '| Fingerprint runtime |': 1
+ok  Fingerprint runtime carries once 'fingerprint mới nhất `b3a7888b6d9c` ghi ở lượt 01:40 ngày 14/12/2026 k': 1
+ok  Fingerprint runtime carries once '198 fingerprint trong tệp khóa; trước đó fingerprint `d7e34236fe71` gh': 1
+ok  Fingerprint runtime carries once '197 fingerprint trong tệp khóa lúc đó;': 1
+ok  Fingerprint runtime carries once '195 fingerprint trong tệp khóa;': 1
+ok  Fingerprint runtime carries once '193 fingerprint trong tệp khóa lúc đó;': 1
+BAD counter row 'Lượt đã lấy khóa, tính dồn' == 81
+BAD counter row 'Trong đó có tiến triển' == 80
+BAD counter row 'Lượt có tiến triển từ review 8 gần nhất' == 7
+BAD counter row 'Lượt có tiến triển từ lần rà 32 gần nhất' == 15
+ok  the failed and no-lock counters are not new lines
+ok  one new checkpoint line
+ok  checkpoint carries once '(ghi lúc ': 1
+ok  checkpoint carries once ' ngày 14/12/2026).** Việc ưu tiên: lượt 82 mở bằng review quản trị lần': 1
+ok  checkpoint carries once 'mã phần một ở `4b4d231`) và làm phần còn lại của phần một': 1
+ok  checkpoint carries once '(1) trang của phần một cho đúng người nhận ở `app/static`': 1
+ok  checkpoint carries once '(4) rà từng tiêu chí của trường 10': 1
+ok  checkpoint carries once 'Sau AD-58: AD-57, AD-60, AD-59 (review 8 lần thứ 9; đề xuất G-10 chờ c': 1
+ok  checkpoint carries once 'Việc dang: không có mã dở; cây sạch sau commit ghi sổ. Khâu chốt:': 1
+ok  checkpoint carries once '`$W/tmp/r81.py` cho lượt viết mã': 1
+ok  checkpoint carries once '`$W/tmp/r80.py` cho lượt mở một hạng mục': 1
+ok  checkpoint carries once 'của PR & Influence ở mức 1, của bộ nhận webhook ở mức 1 và của báo giá': 1
+ok  checkpoint carries once 'Lịch: ở đầu tám lượt 74, 75, 76, 77, 78, 79, 80 và 81 liên tiếp ứng dụ': 1
+ok  checkpoint carries once 'Đầu lượt 82 nếu vẫn báo như vậy thì ghi lại và báo, không tự tạo lịch ': 1
+ok  checkpoint keeps one heading and ends with the schedule sentence
+ok  section 7 row of AD-58 stays IN_PROGRESS and names the code
+ok  the grown sheet fields are 9, 10, 11, 14, 15: ['9', '10', '11', '14', '15']
+ok  field 9 carries once 'Chốt ở lượt 81: bốn bảng (`service_items`, `quotes`, `quote_lines`, `o': 1
+ok  field 9 carries once 'trigger `quote_step` trên bảng báo giá là trọng tài của chuyển trạng t': 1
+ok  field 9 carries once 'đơn hàng được chèn trước khi báo giá chuyển sang đã đặt hàng': 1
+ok  field 9 carries once '(`GUARDS` của `app/quote_models.py`). |': 1
+ok  field 10 carries once 'Tiến độ lượt ': 1
+ok  field 10 carries once '(tổng 13.500.000 do máy chủ tính)': 1
+ok  field 10 carries once 'phiên bản dòng 2, tổng 18.500.000': 1
+ok  field 10 carries once 'giá 185000.00': 1
+ok  field 10 carries once '(42501)': 1
+ok  field 10 carries once '(55000)': 1
+ok  field 10 carries once 'cổng khởi động đạt trên PostgreSQL lab': 1
+ok  field 10 carries once 'Chưa làm: trang của phần một với hành trình duyệt, tài liệu của phần, ': 1
+ok  field 11 carries once 'Kết quả lượt 81: `tests/test_quotes.py` có 5 hàm, 8 phép thử thu thập;': 1
+ok  field 11 carries once 'SQLite 5 đạt, 5 bỏ qua; lab 10 đạt': 1
+ok  field 11 carries once '1 đạt, hai mục ghim mới': 1
+ok  field 11 carries once '0 cột quá hẹp': 1
+ok  field 11 carries once '1153 phép thử thu thập trên SQLite (720 đạt, 433 bỏ qua, 0 lỗi). |': 1
+ok  field 14 carries once 'Thêm lượt 81:': 1
+ok  field 14 carries once '`AD-58b-default.log`': 1
+ok  field 14 carries once '`r81_anchors2.py`, `r81_facts.py`, `r81.py`. |': 1
+ok  field 15 carries once 'Bàn giao từ lượt 81: mã ở `4b4d231`; lượt 82 mở bằng review quản trị l': 1
+ok  field 15 carries once '1440 px, 820 px và 390 px': 1
+ok  field 15 carries once 'rà tiêu chí và đóng ở mức L3 trong lab. |': 1
+ok  field line closes with a pipe and has no double space: | 9. Technical
+ok  field line closes with a pipe and has no double space: | 10. Acceptan
+ok  field line closes with a pipe and has no double space: | 11. Test req
+ok  field line closes with a pipe and has no double space: | 14. Required
+ok  field line closes with a pipe and has no double space: | 15. Stop, ro
+ok  one new line starting '| Kiểm thử |': 1
+ok  Kiểm thử carries once 'Mặc định 1153 phép thử trên SQLite: 720 đạt, 433 bỏ qua, 0 lỗi, 0 xfai': 1
+ok  Kiểm thử carries once ', cây `4b4d231`; sàn và lý do mỗi lần tăng ghi ở dòng «Sàn test» và tr': 1
+ok  Kiểm thử carries once 'Số của lượt 15:53 ngày 11/12/2026: 972 phép thử, 635 đạt, 337 bỏ qua.': 1
+ok  one new line starting '| Kế tiếp |': 1
+ok  Kế tiếp ends with the sentence of run 81
+ok  Kế tiếp keeps the sentence of run 80
+BAD archive: 4 lines = 1 journal + 1 decision + 2 measures (1, 1, 2)
+ok  row has 6 cells: | 2026-12-14, 01:26 đến 01:56 | AD-58 | Mã phần một của AGY-
+ok  row has 6 cells: | 14/12/2026 | SOW của một đơn hàng do nhân viên lập bằng mộ
+ok  row has 2 cells: | Bộ mặc định trên SQLite, cây `4b4d231` (chỉ sổ điều hành c
+ok  row has 2 cells: | `tests/test_quotes.py` trên PostgreSQL lab (`AMC_TEST_PG=1
+ok  journal carries once 'phép thử cháy trước khi có mã: 1 lỗi thu thập': 1
+ok  journal carries once 'phiếu được bổ sung ở trường 6, trường 8 và trường 10': 1
+ok  journal carries once '`migrations/quotes/001_catalog.sql`': 1
+ok  journal carries once '/api/tenants/<tenant_id>/commercial': 1
+ok  journal carries once 'SQLite 4 đạt, 4 bỏ qua; PostgreSQL lab 8 đạt, 0 bỏ qua ở lần chạy thứ ': 1
+ok  journal carries once 'phép thử kiểm kê 1 đạt với hai mục ghim mới': 1
+ok  journal carries once 'fingerprint ghi một lần trước khi migrate của lab (`b3a7888b6d9c`)': 1
+ok  journal carries once 'lượt thứ tám liên tiếp': 1
+ok  journal carries once '(12 phút sau khi lượt trước nhả khóa)': 1
+ok  journal carries once 'dòng bọc, không kể dòng trống': 1
+ok  journal carries once '| `4b4d231` (mã, migration, phép thử, hai mục ghim của bảng kiểm kê) v': 1
+ok  journal carries once '1153 thu thập (720 đạt, 433 bỏ qua, 0 lỗi, 43 subtest) trên cây `4b4d2': 1
+ok  journal carries once '| Lượt 82: review quản trị lần thứ 10 ở đầu lượt': 1
+ok  decision carries once '`sow_add` và `sow_revision_add`': 1
+ok  decision carries once 'khóa yêu cầu `order:`': 1
+ok  decision carries once 'trigger của cơ sở dữ liệu là trọng tài': 1
+ok  decision carries once 'bảng nối thứ năm': 1
+ok  decision carries once '| Vòng tự động |': 1
+ok  measure lab carries once '8 đạt, 0 bỏ qua, 0 lỗi (16.23 s theo pytest) ở lần chạy thứ ba': 1
+ok  measure lab carries once 'lần thứ nhất: 2 lỗi, 6 đạt ở nhánh postgres': 1
+ok  measure lab carries once 'lần thứ hai: 2 lỗi, 6 đạt': 1
+ok  measure lab carries once '4 đạt, 4 bỏ qua ở lần thứ tư và thứ sáu': 1
+ok  measure lab carries once 'thoát mã 4': 1
+ok  measure lab carries once 'lần thứ ba: 1 lỗi, 3 đạt': 1
+ok  measure lab carries once 'Lần cháy trước khi có mã trên cây `dd78d98`: 1 lỗi thu thập |': 1
+ok  measure default carries once '1153 thu thập, 720 đạt, 433 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (37': 1
+ok  measure default carries once 'Sàn tăng 4 đạt và 4 bỏ qua': 1
+ok  measure default carries once '(5 hàm, 8 phép thử thu thập: ba hàm dùng fixture `api` cho ba đạt và b': 1
+ok  measure default carries once '(198 fingerprint trong tệp khóa), ghi sau fingerprint `d7e34236fe71` c': 1
+ok  measure default carries once 'lab 10 đạt, 0 lỗi |': 1
+ok  one lesson line numbered 131: ['131. Trước k']
+ok  lesson 131 ends with its run
+ok  the totals, the price and the PO reference are in tests/test_quotes.py
+ok  fingerprint claims match the lock file
+ok  gone: 'ở đầu bảy lượt 74' (0)
+ok  gone: 'cả bảy lượt' (0)
+ok  gone: 'Tám mươi lượt định kỳ' (0)
+ok  gone: 'bảy mươi chín lượt có tiến triển' (0)
+ok  gone: 'Đầu lượt 81 nếu vẫn báo như vậy' (0)
+ok  gone: '197 fingerprint trong tệp khóa;' (0)
+ok  gone: 'Việc kế: lấy khóa bằng mã `AD-58` và viết mã phần một theo phiếu' (0)
+ok  gone: 'đã mở bằng phiếu ở mục 8 ở lượt 01:12 ngày 14/12/2026, quyết định thiết kế ở lưu' (0)
+ok  gone: 'việc của hạng mục (biểu giá dịch vụ' (0)
+ok  gone: 'chưa bắt đầu' (0)
+ok  gone: 'fingerprint mới nhất `d7e34236fe71` ghi ở lượt 00:21 ngày 14/12/2026 sau khi' (0)
+ok  gone: 'nay ở lưu trữ phần E). Số của lượt 15:53' (0)
+BAD gone: '| 80 | Không |' (1)
+ok  gone: '| 79 | Không |' (0)
+ok  gone: 'của PR & Influence ở mức 1 và của bộ nhận webhook ở mức 1; ghi fingerprint' (0)
+BAD checks: 6

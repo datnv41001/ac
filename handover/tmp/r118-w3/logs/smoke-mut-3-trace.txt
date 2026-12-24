@@ -1,0 +1,6 @@
+RED
+swapped: module app.billing_invoicing.add_tax_rate, Dependant .call, Dependant .call
+Khoá yêu cầu đã được dùng, hãy gửi yêu cầu lần nữa
+assert 'hiệu lực' in 'khoá yêu cầu đã được dùng, hãy gửi yêu cầu lần nữa'
+ +  where 'khoá yêu cầu đã được dùng, hãy gửi yêu cầu lần nữa' = <built-in method lower of str object at 0x0000019EFA7F23D0>()
+ +    where <built-in method lower of str object at 0x0000019EFA7F23D0> = 'Khoá yêu cầu đã được dùng, hãy gửi yêu cầu lần nữa'.lower

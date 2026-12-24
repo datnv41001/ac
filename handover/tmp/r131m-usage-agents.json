@@ -1,0 +1,48 @@
+{
+ "reader": {
+  "rollout": null,
+  "meta": "C:\\Users\\PC\\.zcode\\cli\\agents\\sess_75dbaddb-edee-4e0e-99f3-390fddebf949\\agent_f0b5fb33-46a0-47d0-b149-1930ca94d91f\\metadata.json",
+  "tool_uses": 46,
+  "meta_total_tokens": 1663043
+ },
+ "tests": {
+  "rollout": null,
+  "meta": "C:\\Users\\PC\\.zcode\\cli\\agents\\sess_75dbaddb-edee-4e0e-99f3-390fddebf949\\agent_e35963a8-0016-46be-a981-5b69fb73d025\\metadata.json",
+  "per_request": {
+   "requests": 32,
+   "input": 3801509,
+   "output": 40564,
+   "cache_read": 3745728,
+   "tokens": 3842073
+  },
+  "tool_uses": 81,
+  "meta_total_tokens": 7924108
+ },
+ "review": {
+  "rollout": "C:\\Users\\PC\\.zcode\\cli\\rollout\\model-io-sess_subagent_agent_deed6f6a-6556-4e2d-8e79-30d0fbc4f8e0.jsonl",
+  "meta": "C:\\Users\\PC\\.zcode\\cli\\agents\\sess_75dbaddb-edee-4e0e-99f3-390fddebf949\\agent_deed6f6a-6556-4e2d-8e79-30d0fbc4f8e0\\metadata.json",
+  "per_request": {
+   "requests": 80,
+   "input": 25646108,
+   "output": 105218,
+   "cache_read": 25507968,
+   "tokens": 25751326
+  },
+  "rollout_sha256": "065a8714f64ddb362ea54ad88b3ceb5fbfecf83d016a177b342013c9389994d5",
+  "tool_uses": 193,
+  "meta_total_tokens": 33428546
+ },
+ "records": {
+  "rollout": "C:\\Users\\PC\\.zcode\\cli\\rollout\\model-io-sess_subagent_agent_0b51cc0e-4d10-4374-becb-0dd67d68c2ab.jsonl",
+  "meta": "C:\\Users\\PC\\.zcode\\cli\\agents\\sess_75dbaddb-edee-4e0e-99f3-390fddebf949\\agent_0b51cc0e-4d10-4374-becb-0dd67d68c2ab\\metadata.json",
+  "per_request": {
+   "requests": 140,
+   "input": 55495223,
+   "output": 210414,
+   "cache_read": 55246144,
+   "tokens": 55705637
+  },
+  "rollout_sha256": "af29f6a0b3f5cc451128aa6bf9cf89bf5d246db0550d4a4ad196e43b96a0d224",
+  "tool_uses": null
+ }
+}

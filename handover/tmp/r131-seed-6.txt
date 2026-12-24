@@ -1,0 +1,2 @@
+seed 6: 1 of 47 checks RED:  the seed-6 fault broke a check: StopIteration: 
+RED seed 6: 1 of 47 checks went red

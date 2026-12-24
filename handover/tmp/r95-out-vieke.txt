@@ -1,0 +1,3 @@
+COUNT=1
+LEN=7833
+LAST400=phần B. Việc kế: viết mã phần ba của `AD-60` (hồ sơ quyền, hợp đồng, giá và thù lao: phép thử cháy trước, migration v4, API), rồi các phần bốn và năm, trang `#/influence`, tài liệu `docs/INFLUENCE-OPERATIONS.md` và đóng ở mức L3 trong lab (mã phần một ở `7f27941`, phần hai ở `08940d2`), rồi AD-59 theo review 8 lần thứ 11; đề xuất G-10 chờ chủ dự án; `AD-61` xếp sau nhóm đó trừ khi chủ dự án đổi. |

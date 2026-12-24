@@ -1,0 +1,58 @@
+--- line 8: old 512 -> new 512 chars | head: 'ử, 6/6 đột biến) ở `2d4fb97` từ lượt 16:00 ngày 14/12/2026; còn giao diện phần một đến ba, các phần '
+    OLD: 00
+    NEW: 13
+--- line 12: old 111 -> new 111 chars | head: "Lượt định kỳ 2026-12-' old 855 -> new 943 (+88); same prefix 41, same suffix 73"
+    OLD: 3 (+88
+    NEW: 5 (+90
+--- line 14: old 945 -> new 947 chars | head: '| Lượt định kỳ 2026-12-14, 15:23 đến 16:00: `AD-60` (IN_PROGRESS), không gọi mô hình. Mã phần ba (`2'
+    OLD: 00: `AD-60` (IN_PROGRESS), không gọi mô hình. Mã phần ba (`2d4fb97`): hồ sơ thỏa thuận của ứng viên trên brief đã bàn giao (`influence_agreements`, `influence_agreement_revisions`, `influence_agreement_approvals`; lần duyệt của khách theo số bản và digest; hợp đồng `drafted` → `sent_outside` → `signed`, `signed` chỉ nhận khi có lần duyệt của bản hiện hành), `004_agreements.sql` mức 4, thêm vào `app/influence_execution.py` và `app/influence_execution_models.py`. 23 cột varchar khớp, kiểm kê 1 đạt (ghim `prospect_id`), `test_influence_execution.py` + `test_influence.py`: SQLite 16 đạt / 18 bỏ qua, PostgreSQL lab 34 đạt; 6/6 đột biến bị bắt (`r95_mutate.py`). Bộ mặc định trên cây sạch `2d4fb97`
+    NEW: 13: `AD-60` (IN_PROGRESS), không gọi mô hình. Mã phần ba (`2d4fb97`): hồ sơ thỏa thuận của ứng viên trên brief đã bàn giao (`influence_agreements`, `influence_agreement_revisions`, `influence_agreement_approvals`; lần duyệt của khách theo số bản và digest; hợp đồng `drafted` → `sent_outside` → `signed`, `signed` chỉ nhận khi có lần duyệt của bản hiện hành), `004_agreements.sql` mức 4, thêm vào `app/influence_execution.py` và `app/influence_execution_models.py`. 23 cột varchar khớp, kiểm kê 1 đạt (ghim `prospect_id`), `test_influence_execution.py` + `test_influence.py`: SQLite 16 đạt / 18 bỏ qua, PostgreSQL lab 34 đạt; 6/6 đột biến bị bắt (`r95_mutate.py`). Bộ mặc định trên cây sạch `2d4fb97`
+--- line 18: old 119 -> new 119 chars | head: "nh (SQLite): chạy' old 10169 -> new 10690 (+521); same prefix 49, same suffix 10086"
+    OLD: 0 (+521
+    NEW: 2 (+523
+--- line 20: old 679 -> new 681 chars | head: '| Mặc định (SQLite): chạy lại ở lượt 16:00 ngày 14/12/2026 trên cây sạch `2d4fb97` (mã phần ba của A'
+    OLD: 00 ngày 14/12/2026 trên cây sạch `2d4fb97` (mã phần ba của AD-60: `tests/test_influence_execution.py` 14 hàm, 27 thu thập; sổ điều hành của lượt chưa commit khi đo, không ảnh hưởng bộ thử): 1216 phép thử thu thập, 750 đạt, 466 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (0,00
+    NEW: 13 ngày 14/12/2026 trên cây sạch `2d4fb97` (mã phần ba của AD-60: `tests/test_influence_execution.py` 14 hàm, 27 thu thập; sổ điều hành của lượt chưa commit khi đo, không ảnh hưởng bộ thử): 1216 phép thử thu thập, 750 đạt, 466 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (730,63
+--- line 25: old 1000 -> new 1000 chars | head: '| Lab | Đo ở lượt 16:00 ngày 14/12/2026: `amc-auto-pg` đang chạy trên loopback (l'
+    OLD: 00
+    NEW: 13
+--- line 40: old 7813 -> new 7813 chars | head: 'T: **Checkpoint cho lượt kế (ghi lúc 16:00 ngày 14/12/2026).** Việc ưu tiên: lượt 96 lấy khóa bằng m'
+    OLD: 00
+    NEW: 13
+--- line 49: old 680 -> new 680 chars | head: 'liệu module và đóng L3. Tiến độ lượt 16:00 ngày 14/12/2026 (`2d4fb97`): phần ba đạt trọn trên SQLite'
+    OLD: 00
+    NEW: 13
+--- line 61: old 254 -> new 254 chars | head: 'ố bản và digest, ở `2d4fb97` từ lượt 16:00 ngày 14/12/2026; quyết định của khách gắn với digest của '
+    OLD: 00
+    NEW: 13
+--- line 63: old 1000 -> new 1000 chars | head: '0 lỗi, 0 xfail, 43 subtest đạt (lượt 16:00 ngày 14/12/2026, cây `2d4fb97`; sàn và lý do mỗi lần tăng'
+    OLD: 00
+    NEW: 13
+--- line 67: old 256 -> new 256 chars | head: ', 4/6 đột biến, `08940d2`); Lượt 95 (16:00): mã phần ba của AD-60 (hồ sơ thỏa thuận, lần duyệt của k'
+    OLD: 00
+    NEW: 13
+--- line 71: old 29 -> new 29 chars | head: '### ARCHIVE LINE (2152 chars)'
+    OLD: 2
+    NEW: 4
+--- line 72: old 1000 -> new 1000 chars | head: '| 2026-12-14, 15:23 đến 16:00 | AD-60 | Mã phần ba của AD-60 (hồ sơ quyền, hợp đồng, gi'
+    OLD: 00
+    NEW: 13
+--- line 73: old 1000 -> new 1000 chars | head: '6 thu thập (750 đạt, 466 bỏ qua, 0 lỗi, 0,00 s, xong lúc 00:00), sàn tăng 4 đạt và 4 bỏ qua. Ứng dụn'
+    OLD: 0,00 s, xong lúc 00:00), sàn tăng 4 đạt và 4 bỏ qua. Ứng dụng báo lịch `enabled` 1, `active` ở đầu lượt (7 phút sau lượt trước). Sổ do một tác tử chỉ đọc đọc thay phiên chính, trọn 482 dòng bọc (405 dòng không trống). | `2d4fb97` (mã phần ba, migration v4, phép thử, khóa runtime) và commit sổ của lượt này | `test_influence_execution.py` + `test_influence.py` SQLite 16/18 bỏ qua, lab 34/34; 6/6 đột biến; bộ mặc đị
+    NEW: 730,63 s, xong lúc 16:11), sàn tăng 4 đạt và 4 bỏ qua. Ứng dụng báo lịch `enabled` 1, `active` ở đầu lượt (7 phút sau lượt trước). Sổ do một tác tử chỉ đọc đọc thay phiên chính, trọn 482 dòng bọc (405 dòng không trống). | `2d4fb97` (mã phần ba, migration v4, phép thử, khóa runtime) và commit sổ của lượt này | `test_influence_execution.py` + `test_influence.py` SQLite 16/18 bỏ qua, lab 34/34; 6/6 đột biến; bộ mặc 
+--- line 74: old 152 -> new 154 chars | head: 'nh 1216 thu thập (750 đạt, 466 bỏ qua); `$W/logs/AD-60d-*` |'
+    OLD: 
+    NEW: đị
+--- line 78: old 28 -> new 28 chars | head: '### ARCHIVE LINE (551 chars)'
+    OLD: 1
+    NEW: 3
+--- line 79: old 551 -> new 553 chars | head: 'rên SQLite, cây sạch `2d4fb97`, lượt 16:00 ngày 14/12/2026 | 1216 thu thập, 750 đạt, 466 bỏ qua, 0 l'
+    OLD: 00 ngày 14/12/2026 | 1216 thu thập, 750 đạt, 466 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (0,00
+    NEW: 13 ngày 14/12/2026 | 1216 thu thập, 750 đạt, 466 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (730,63
+--- line 80: old 28 -> new 28 chars | head: '### ARCHIVE LINE (684 chars)'
+    OLD: 4
+    NEW: 6
+--- line 81: old 684 -> new 686 chars | head: 'AMC_TEST_PG=1`), cây `2d4fb97`, lượt 16:00 ngày 14/12/2026; kiểm kê, bề rộng và đột biến | PostgreSQ'
+    OLD: 00 ngày 14/12/2026; kiểm kê, bề rộng và đột biến | PostgreSQL lab: 34 đạt, 0 bỏ qua, 0 lỗi (0.00
+    NEW: 13 ngày 14/12/2026; kiểm kê, bề rộng và đột biến | PostgreSQL lab: 34 đạt, 0 bỏ qua, 0 lỗi (121.41
+lines 90; identical 71; differing 19

@@ -1,0 +1,1 @@
+Lượt định kỳ AD-07a: review quản trị tám lượt lần thứ 8 và mở AD-07 (AGY-03 Commercial trong sandbox): dữ liệu và API của module có phép thử đạt trên SQLite và PostgreSQL lab, route lập SOW ghim vào bảng kiểm kê mã định danh; AD-07 giữ IN_PROGRESS, lượt 67 làm giao diện rồi rà sáu tiêu chí và đóng

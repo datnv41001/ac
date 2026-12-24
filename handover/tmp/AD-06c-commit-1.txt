@@ -1,0 +1,5 @@
+Prove the audit trail of the support desk: one audit event per staff write, none for a client write (SAA-09)
+
+Criterion 3 of the sandbox stage needed a test: each write by a staff member (report, owner assignment, acknowledgement,
+condition, confirmation by an administrator, resolution) leaves one audit event naming the incident and the actor; a report
+and a confirmation by a client contact leave none. With the audit write silenced in memory the test fails.

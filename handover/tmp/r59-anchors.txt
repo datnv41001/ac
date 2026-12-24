@@ -1,0 +1,36 @@
+### PLAN head [853] starts ok True ends ok True
+`AD-05`, từ lượt 59: theo review lần thứ 7, AD-05 chấm dứt trong tối đa 3 lượt kể cả báo cáo đóng M3. Lượt 59: các đường workforce còn lại của dòng 4 và dòng 7 (thử `pool` trước, fixture này không cần mô hình; nếu một đường cần mô hình thì ghi ngân sách ở trường 9 trước khi gọi, hoặc ghi lý do vì sao không áp dụng); chiều ngược của duyệt đơn giá nếu dựng được khách thứ hai trong cùng tenant trong cùng lượt, không thì ghi lý do. Đột biến trong bộ nhớ bằng một công cụ nhận tệp đặc tả, có ghi khung chương trình; còn xanh thì ghi «lớp khác giữ». Sau đó: đóng M3: đối chiếu năm tiêu chí ở mục 9, đọc lại đoạn «Khi đóng một milestone» (đối chiếu điều lệ, 18 nhóm nghiệp vụ, 10 hành trình, tiêu chí năng lực AI; ghi việc còn thiếu thành hạng mục mới ở mục 7), viết báo cáo đóng milestone ở lưu trữ phần A theo 8 câu, nêu lý do cho phần không có phép thử.
+### PLAN after head (520)
+ Ghi chép: mỗi lượt mô tả việc đã làm một lần ở bảng lượt của lưu trữ; trường 6, 10, 15 mỗi lượt một câu trỏ tới; năm trường 6, 10, 11, 14, 15 cùng tăng không quá 1 500 ký tự một lượt. Dòng 8 hết phần thiếu từ lượt 51; dòng 9 có phép thử ở cấp SQL cho cả hai nhánh từ lượt 52; dòng 1 và dòng 2 có phép thử cho phần ghi và duyệt còn thiếu không cần run thật từ lượt 53. Cách làm của mỗi nhóm (quyết định ở lưu trữ phần B): đọc handler và xếp trường mã theo loại tham chiếu trước khi viết (mẫu ở `$W/evidence/AD-05/row3-wo
+### PLAN models mention
+` của `$W/tmp/run_close.py` (mẫu mới nhất `$W/tmp/r57.py` cho lượt có phép thử, `$W/tmp/r58.py` cho lượt review, `$W/tmp/r54.py` cho lượt chỉ ghi chép: số lấy từ log, bộ đếm đọc từ sổ rồi cộng một, nhãn giờ là giờ ghi thật, ma trận ghi bằng
+### KEP head (420)
+| Kế tiếp | M3: AD-05 tiếp tục (dòng 3 hết phần thiếu từ lượt 56, bốn đường duyệt còn lại của dòng 2 có phép thử từ lượt 57; còn các đường workforce của dòng 4 và dòng 7 và chiều ngược của duyệt đơn giá, chấm dứt trong tối đa 3 lượt kể cả báo cáo đóng M3 theo review lần thứ 7). Chờ chủ dự án: XD-02, AD-49, AD-50, AD-51, AD-52 và AD-35 (hai brief, cách đọc câu cổng). Kế thừa: AD-39 đến AD-45 theo thứ tự ưu tiên ở mục 
+### KEP sentence
+i; đề xuất G-9 chờ chủ dự án. Review 8 lần thứ 7 ở lượt 23:07: AD-05 chấm dứt trong tối đa 3 lượt kể cả báo cáo đóng M3, ghi chép một lần mỗi lượt, một công cụ thăm dò dùng chung; lần thứ 8 mở ở lượt 66. Lượt 51 (20:06): phần dở của dòng 8 có phép thử trong `t
+### counter | Lượt đã lấy khóa, tính dồn | 58 | Không |
+### counter | Trong đó có tiến triển | 58 | Không |
+### counter | Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng | 0 | Không |
+### counter | Lượt BUSY hoặc BLOCKED: không có khóa | 12 | Không |
+### counter | Lượt có tiến triển từ review 8 gần nhất | 0 | Sau review quản trị lần thứ 7; review gần nhất ở đầu lượt 23:07 ngày 12/12/2026 |
+### counter | Lượt có tiến triển từ lần rà 32 gần nhất | 25 | Chỉ sau một lần rà 32; review 8 không đổi số này |
+### SHEET tail
+ của duyệt đơn giá chưa đo (người duyệt của khách kia gửi lên đề xuất của khách này), và các đường workforce còn lại của dòng 4 và dòng 7; lượt 23:07 ngày 12/12/2026: review quản trị tám lượt (lần thứ 7), không có phép thử mới; AD-05 chấm dứt trong tối đa 3 lượt kể cả báo cáo đóng M3 | IN_PROGRESS |
+### 6. Scope [2051] tail
+t có `cached_tokens` bằng 0. Kết quả của lượt 23:01: đã đo năm brief đóng băng ở trạng thái đó (45 lượt gọi); `$W/evidence/AD-35/cold/benchmark.json` giờ gộp tám brief. |
+### 10. Acceptance criteria [1542] tail
+rả về y hệt. Phần đo không phụ thuộc chủ dự án đã xong; còn chờ AD-49 (10 brief đủ ba lần chạy) và xác nhận cách đọc câu cổng, nên hạng mục chuyển sang `BLOCKED-OWNER`. |
+### 11. Test requirements [358] tail
+ts/model_replay.py` thuộc bộ mặc định. Phép thử hành trình `browser_strategy_benchmark.py` chạy đích danh với `AMC_BENCHMARK_CACHE=off`: `1 passed in 221.72s (0:03:41)` |
+### 14. Required evidence [1117] tail
+*.json` trong `$W/evidence/AD-35/cold/`; `benchmark.json` của thư mục này gộp tám brief (bản gộp ba brief giữ ở `benchmark-gate-three-briefs.json`); `$W/logs/AD-35c-*`. |
+### 15. Stop, rollback, handoff [843] tail
+, AD-51 và xác nhận cách đọc câu cổng. Bàn giao từ lượt 23:01: hạng mục chờ chủ dự án (AD-49, cách đọc câu cổng); lượt kế bắt đầu bằng review quản trị 8 lượt rồi AD-36. |
+### MILESTONE row 4
+dòng 4 có phép thử từ lượt 08:38: lời dẫn trong đầu ra mô hình không đổi vai trò, phạm vi, ngân sách hay quyết định duyệt, đạt trên SQLite và PostgreSQL lab; dòng 7 có phép thử từ lượt 08:54: trang nghiên cứu có chèn lời dẫn chỉ đổi đúng đoạn trích nguồn trong
+### BLOCKER rows 4/7
+dòng 4 và 7 mỗi dòng một phép thử cho đường chính; phép thử ở cấp SQL cho chính sách chèn `review_plan_context` đã có cho cả hai nhánh (khối sai bị từ chối từ lượt 01:53 ngày 12/12/2026, khối đúng đượ
+### BLOCKER tail
+với người duyệt của khách ở lượt 57 (lượt 22:53); trước đó nó mô tả trạng thái từ lượt 00:22 ngày 12/12/2026 | Một lỗi cô lập hoặc rò bí mật thuộc các dạng này sẽ không bị bộ phép thử bắt; một tenant cần dừng hoạt động thì không có công cụ để dừng | Vòng tự động (AD-05); chủ dự án quyết AD-52 | Mở từ lượt 00:22 ngày 12/12/2026 |
+### FLOOR head
+| Sàn test | Mặc định (SQLite): chạy lại ở lượt 22:53 ngày 12/12/2026 trên cây `749295a` (thêm 2 phép thử của `tests/test_c3_clarification.py` và `tests/test_storyboard_distribution.py`, không đổi tệp dưới `app/`): 1091 phép thử thu thập, 692 đạt, 399 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (484,78 s). So với sàn trước đó (691 đạt, 397 bỏ qua): thêm 1 phép thử đạt và 2 phép thử bỏ qua; phép thử bỏ qua là biến thể PostgreSQL của một phép thử dùng fixture `api` và một phép thử chỉ có nhánh PostgreSQL lab (hành trình c

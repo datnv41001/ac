@@ -1,0 +1,52 @@
+now: 2026-12-17 13:46:51
+--- clone
+52416d8
+main
+porcelain lines: 12
+ M app/billing.py
+ M app/billing_balance.py
+ M app/billing_invoicing.py
+ M app/billing_models.py
+ M app/main.py
+ M migrations/apply.py
+ M migrations/billing_contract.py
+ M migrations/registry-runtime.lock.json
+ M tests/test_billing.py
+?? app/billing_payments.py
+?? migrations/billing/004_payments.sql
+?? tests/test_billing_payments.py
+--- real repo
+52416d8
+main
+porcelain: 0
+--- env file
+816 2026-12-16 04:56
+ENVFILE present
+--- lock
+--- tools present
+ok   r122m_lab_rebuild.sh
+ok   r122m_laball.py
+ok   r122m_labver.py
+ok   r122m_scratch.py
+ok   r122m_scratch_arm.sh
+ok   r122m_lab_rehearse.sh
+ok   r122_a.sh
+ok   r122_sheet.sh
+ok   r122_fp.sh
+ok   r122_commit.sh
+ok   r122_default.sh
+ok   r122_c.sh
+ok   r122.py
+ok   r122_spotcheck.py
+ok   r122m_post.py
+ok   r122m_previewdiff.py
+ok   r122m_newrows.py
+ok   r122m_show5.py
+ok   r122-lockless.json
+ok   r122-fp-reason.txt
+ok   r122-item-files.txt
+ok   r122-item-tests.txt
+--- notes
+/usr/bin/bash: line 23: : command not found
+--- disk free (C:)
+C:              476G  330G  147G  70% /c

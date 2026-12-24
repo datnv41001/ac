@@ -1,0 +1,6 @@
+{
+ "file": "app/knowledge_authority.py",
+ "after": "def change_state(",
+ "old": "mandate = store.get(m.KnowledgeRevision, command.qualification_revision)",
+ "new": "mandate = store.db.get(m.KnowledgeRevision, command.qualification_revision)"
+}

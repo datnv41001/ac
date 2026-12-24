@@ -1,0 +1,4 @@
+rows: 1
+{'head': True, 'review': True, 'schedule': True, 'check109': True, 'three': True}
+around (3): (3) sau mã của lối rút lại (chi tiết ở trường 8 của phiếu: `withdrawn` trong hai CHECK, một chuyển trạng thái declared →
+around check: tiếp tục kiểm bằng `automation_check.py` ở đầu lượt 109, không tự tạo lịch mới.

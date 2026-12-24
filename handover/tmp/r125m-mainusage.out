@@ -1,0 +1,20 @@
+events of the main session since 14:30Z by name: {'zcode_protocol.session_snapshot.slow': 10, 'turn.phase.started': 7, 'turn.phase.completed': 6, 'turn.started': 1, None: 1, 'session.event.persistence.started': 331, 'session.event.persistence.completed': 331, 'compact.auto.started': 2, 'ttft.model.request_started': 165, 'ttft.model.first_provider_event': 165, 'ttft.model.first_content': 165, 'ttft.model.first_text': 19, 'model.sdk.stream.completed': 165, 'model.request.completed': 328, 'model.network.completed': 165, 'ttft.model.completed': 165, 'compact.auto.completed': 2, 'model.request.started': 163, 'tool.call.started': 196, 'tool.call.completed': 194, 'model.response.diagnostics': 163, 'tool.bash.process.started': 120, 'tool.bash.process.exited': 114, 'subagent.background.started': 2, 'background_task.tracking.started': 7, 'background_task.tracking.terminal': 4, 'background_task.notification.runtime_enqueued': 7, 'background_task.notification.enqueued': 4, 'subagent.background.notification.enqueued': 3, 'subagent.background.completed': 3, 'tool.call.failed': 1}
+model.request.completed events: 328 | first 14:34:05 | last 16:33:46
+   line 17295 14:34:05 status completed iteration None toolCalls None totalTokens None durationMs 103929 model GLM-5.4
+   line 17313 14:34:28 status completed iteration None toolCalls None totalTokens None durationMs 20091 model GLM-5.4
+   line 17318 14:34:28 status completed iteration 0 toolCalls 3 totalTokens 48724 durationMs 20175 model GLM-5.4
+   line 17336 14:35:17 status completed iteration None toolCalls None totalTokens None durationMs 47936 model GLM-5.4
+   line 17341 14:35:17 status completed iteration 1 toolCalls 1 totalTokens 116301 durationMs 48017 model GLM-5.4
+   line 17356 14:35:29 status completed iteration None toolCalls None totalTokens None durationMs 9316 model GLM-5.4
+   …
+   line 23761 16:32:37 status completed iteration None toolCalls None totalTokens None durationMs 20841 model GLM-5.4
+   line 23766 16:32:37 status completed iteration 20 toolCalls 1 totalTokens 43176717 durationMs 20938 model GLM-5.4
+   line 23779 16:32:56 status completed iteration None toolCalls None totalTokens None durationMs 19470 model GLM-5.4
+   line 23784 16:32:56 status completed iteration 20 toolCalls 1 totalTokens 43252851 durationMs 19526 model GLM-5.4
+   line 23800 16:33:00 status completed iteration None toolCalls None totalTokens None durationMs 2054 model GLM-5.4
+   line 23805 16:33:00 status completed iteration 20 toolCalls 1 totalTokens 43329072 durationMs 2115 model GLM-5.4
+   line 23817 16:33:19 status completed iteration None toolCalls None totalTokens None durationMs 17984 model GLM-5.4
+   line 23822 16:33:19 status completed iteration 20 toolCalls 1 totalTokens 43407919 durationMs 18048 model GLM-5.4
+   line 23837 16:33:46 status completed iteration None toolCalls None totalTokens None durationMs 25807 model GLM-5.4
+   line 23842 16:33:46 status completed iteration 20 toolCalls 1 totalTokens 43489403 durationMs 25868 model GLM-5.4
+totalTokens: max 43489403 | sum of all events 3027282075 | sum of the maxima per iteration group see below

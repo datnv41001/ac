@@ -1,0 +1,86 @@
+===== 004 lines 494-570 (payment_add)
+-- (3, 7, 14 days where no policy says otherwise). The route reads the row and audits only a new one.
+CREATE FUNCTION amc_acl.payment_add(p_tenant varchar, p_invoice varchar, p_amount integer, p_outcome varchar,
+                                    p_reference varchar, p_failure varchar, p_key varchar, p_note varchar,
+                                    p_now timestamptz, p_actor varchar) RETURNS boolean
+LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$
+DECLARE prior public.billing_payments%ROWTYPE; held public.billing_invoices%ROWTYPE;
+        v_id varchar(36); digest varchar(64); v_day1 integer; v_day2 integer; v_day3 integer; v_base integer;
+BEGIN
+ IF amc_acl.authenticated_actor() IS NOT TRUE OR p_tenant IS DISTINCT FROM current_setting('amc.tenant_id',true)
+    OR p_actor IS DISTINCT FROM current_setting('amc.user_id',true)
+    OR amc_acl.member_role(p_tenant) NOT IN ('admin','owner') THEN
+   RAISE EXCEPTION 'Only an administrator or the owner of the tenant records a payment' USING ERRCODE='42501';
+ END IF;
+ PERFORM pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(p_tenant,42));
+ IF p_outcome IS NULL OR p_outcome NOT IN ('succeeded','failed') OR p_amount IS NULL OR p_amount <= 0
+    OR p_note IS NULL OR length(p_note) > 160
+    OR (p_outcome = 'succeeded' AND (coalesce(p_failure,'') <> '' OR coalesce(p_reference,'') = ''))
+    OR (p_outcome = 'failed' AND (coalesce(p_reference,'') <> '' OR coalesce(p_failure,'') = '')) THEN
+   RAISE EXCEPTION 'A payment carries the answer of the gateway' USING ERRCODE='42501';
+ END IF;
+ SELECT * INTO prior FROM public.billing_payments WHERE tenant_id=p_tenant AND request_key=p_key;
+ IF FOUND THEN
+   IF prior.invoice_id IS DISTINCT FROM p_invoice OR prior.amount_minor IS DISTINCT FROM p_amount
+      OR prior.simulated_outcome IS DISTINCT FROM p_outcome OR prior.note IS DISTINCT FROM p_note THEN
+     RAISE EXCEPTION 'The request key was already used for other content' USING ERRCODE='23505';
+   END IF;
+   RETURN false;
+ END IF;
+ SELECT * INTO held FROM public.billing_invoices WHERE tenant_id=p_tenant AND id=p_invoice FOR UPDATE;
+ IF NOT FOUND THEN
+   RAISE EXCEPTION 'The invoice is not part of this tenant' USING ERRCODE='42501';
+ END IF;
+ IF held.status = 'paid' THEN
+   RAISE EXCEPTION 'payment_paid' USING ERRCODE='55000';
+ END IF;
+ IF held.status <> 'open' THEN
+   RAISE EXCEPTION 'payment_invoice_open' USING ERRCODE='55000';
+ END IF;
+ IF p_amount > held.total_minor - amc_acl.billing_covered(p_tenant, p_invoice) THEN
+   RAISE EXCEPTION 'payment_amount' USING ERRCODE='55000';
+ END IF;
+ digest := encode(pg_catalog.sha256(pg_catalog.convert_to(p_invoice || ':' || p_amount::text || ':' || p_outcome || ':'
+                                   || p_note,'UTF8')),'hex');
+ v_id := pg_catalog.gen_random_uuid()::text;
+ INSERT INTO public.billing_payments (id,tenant_id,invoice_id,amount_minor,status,simulated_outcome,gateway,reference,failure,
+                                      note,request_key,request_digest,created_by,created_at)
+ VALUES (v_id,p_tenant,p_invoice,p_amount,'pending',p_outcome,'assumed',coalesce(p_reference,''),coalesce(p_failure,''),
+         p_note,p_key,digest,p_actor,p_now);
+ IF p_outcome = 'succeeded' THEN
+   UPDATE public.billing_payments SET status='succeeded', reference=coalesce(p_reference,''), decided_at=p_now
+    WHERE tenant_id=p_tenant AND id=v_id;
+   IF amc_acl.billing_covered(p_tenant, p_invoice) >= held.total_minor THEN
+     UPDATE public.billing_invoices SET status='paid', version=held.version + 1, paid_at=p_now
+      WHERE tenant_id=p_tenant AND id=p_invoice;
+     UPDATE public.billing_dunning_attempts SET state='stopped', decided_at=p_now
+      WHERE tenant_id=p_tenant AND invoice_id=p_invoice AND state='scheduled';
+   END IF;
+   PERFORM amc_acl.billing_reconcile(p_tenant);
+ ELSE
+   UPDATE public.billing_payments SET status='failed', failure=coalesce(p_failure,''), decided_at=p_now
+    WHERE tenant_id=p_tenant AND id=v_id;
+   IF NOT EXISTS (SELECT 1 FROM public.billing_dunning_attempts a
+                  WHERE a.tenant_id=p_tenant AND a.invoice_id=p_invoice AND a.state='scheduled') THEN
+     SELECT day_1, day_2, day_3 INTO v_day1, v_day2, v_day3 FROM public.billing_dunning_policies WHERE tenant_id=p_tenant;
+     IF NOT FOUND THEN v_day1 := 3; v_day2 := 7; v_day3 := 14; END IF;
+     SELECT coalesce(max(attempt_no),0) INTO v_base FROM public.billing_dunning_attempts
+      WHERE tenant_id=p_tenant AND invoice_id=p_invoice;
+     INSERT INTO public.billing_dunning_attempts (id,tenant_id,invoice_id,payment_id,attempt_no,scheduled_for,state,created_at)
+     VALUES (pg_catalog.gen_random_uuid()::text,p_tenant,p_invoice,v_id,v_base + 1,p_now + v_day1 * interval '1 day','scheduled',p_now),
+            (pg_catalog.gen_random_uuid()::text,p_tenant,p_invoice,v_id,v_base + 2,p_now + v_day2 * interval '1 day','scheduled',p_now),
+            (pg_catalog.gen_random_uuid()::text,p_tenant,p_invoice,v_id,v_base + 3,p_now + v_day3 * interval '1 day','scheduled',p_now);
+   END IF;
+   UPDATE public.subscriptions SET status='past_due', version=version + 1 WHERE tenant_id=p_tenant AND status='active';
+ END IF;
+ RETURN true;
+END $$;
+REVOKE ALL ON FUNCTION amc_acl.payment_add(varchar,varchar,integer,varchar,varchar,varchar,varchar,varchar,timestamptz,varchar) FROM PUBLIC;
+===== routes that read a subscription (app/billing.py)
+189:@router.get("/plans")
+199:@router.post("/subscription", status_code=201)
+237:@router.get("/subscription")
+238:def read_subscription(tenant_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+244:@router.post("/subscription/change")
+270:@router.post("/subscription/cancel")
+291:@router.post("/grants", status_code=201)

@@ -1,0 +1,4 @@
+scratch arm AD-59h-scratch-3 start 14:00:19 tree 52416d8 uncommitted=12
+scratch arm: pytest exit=0
+81 passed in 119.98s (0:01:59)
+scratch arm AD-59h-scratch-3 end 14:02:25

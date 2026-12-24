@@ -1,0 +1,2 @@
+run lock: item=AD-25 started=2026-12-11T18:57:21 age=37 minutes
+python process: 23108 C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-MAIN-RUNTIME-QUAL\python\python.exe scripts/auto_lab.py run-status --env-file C:/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/lab/auto.env

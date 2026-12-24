@@ -1,0 +1,27 @@
+BRIEF — RUN 130, LEDGER READER (read-only agent)
+
+You are a READ-ONLY reader for the automated loop of the product AMC. Report facts with file and line numbers; every number you state must come from a command you ran (print it). Do not modify any file except the ONE output file named below. Never print the content of any `auto.env`, never read any `*run-begin*` file, never touch Docker, the lab, locks, Git state (no add/commit/reset/checkout/stash), or the network.
+
+PLACES
+W = C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01
+REPO = W\main  (local branch main, HEAD must be 7dbd3be; read-only)
+ARCHIVE = REPO\docs\AMC-AUTO-DEV-ARCHIVE.md ; LEDGER = REPO\docs\AMC-AUTO-DEV-LEDGER.md
+OUTPUT = W\tmp\agent-130-read.txt  (UTF-8, the only file you write; write it with the Write tool, then print its line count)
+
+CONTEXT
+Run 130 (label AD-61a) opens item AD-61 by a sheet of fifteen fields in ledger section 8 BEFORE any code, with one design decision in archive part B. AD-61's row in section 7 says: «5 · Phép thử âm còn thiếu của bốn module giai đoạn 3: SQL thô cho con trỏ bản và cho giờ do cơ sở dữ liệu đặt; thân phản hồi lỗi; văn bản mang lệnh hoặc thẻ HTML; sự kiện audit của một tenant không lộ sang tenant khác; quét dòng 3 cho mọi route (độ rộng theo G-9)». Run 129 just closed AD-59 and left this checkpoint: «lượt 130 mở `AD-61` bằng phiếu 15 trường ở mục 8 TRƯỚC khi viết mã, cùng quyết định thiết kế ở lưu trữ phần B (mẫu `$W/tmp/r76.py`); phần nào phụ thuộc đề xuất G-9 hoặc G-10 thì ghi rõ là chờ chủ dự án, không tự quyết; review quản trị lần thứ 16 và lần rà 32 lần thứ tư mở ở đầu lượt 131». The ledger has 403 lines at HEAD 7dbd3be.
+
+READ THE WHOLE LEDGER, EVERY LINE (use the Python interpreter C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-MAIN-RUNTIME-QUAL\python\python.exe -X utf8 to print it in chunks of about 60 lines with line numbers; do not rely on `cut -c` for Vietnamese). Then read the newest row of archive part A (the journal row of run 129) and the AD-60 and AD-59 blocks of archive part E only for the shape of a sheet.
+
+REPORT (write all of it to the OUTPUT file)
+1. Line counts: «LINES READ: N of N» (ledger lines, none skipped), the character count of the ledger without CR and LF (Python len of the text with \r and \n removed).
+2. Stop requests: is there any request of the project owner to stop, pause or not do something (the line «Trạng thái lịch», section 10, section 11)? Quote it or state that none was found (exact sentence: «No owner request to stop, pause or not do something was found anywhere»).
+3. THE ROWS THE OPENING WILL CHANGE — print each one IN FULL with its line number (they are long; print them whole, the main session needs the exact current text): the section-7 row «| AD-61 |»; the row «| Hạng mục của vòng tự động |»; the paragraph «**M3 chốt lúc …»; the row «| Giai đoạn |»; the rows «| Lịch |», «| Lượt trước |», «| Hạng mục đang làm |», «| Việc kế |», «| Kế tiếp |», «| Kiểm thử |», «| Sàn test |»; the paragraph «**Checkpoint cho lượt kế»; the six counter rows of section 0; the row «| Hạng mục của vòng tự động |»; every row of the blocker table of section 11 (print the table).
+4. SECTION 8: its exact structure at HEAD (headings, the sheet of AD-35 with its fifteen field labels), and the text of section 5 (and of AGENTS.md if it has one) that states the RULE for a fifteen-field sheet: which fields are required, what «trước khi sửa mã» means, any cap on field lengths (the checkpoint mentions «tối đa 700 ký tự ở trường 10 và 500 ký tự ở trường 11 mỗi lượt»), where a new sheet goes (order of the sheets in section 8).
+5. EVERY PLACE that names AD-61 or says it is OPEN / not started / the next item: line numbers and the exact phrases (the main session will check after the write that the stale ones are gone). Also every place naming the proposals G-9 and G-10: print those lines in full (they are owner decisions; the sheet must say which parts wait for them).
+6. THE CARRIED LISTS: the block «Chỉ báo, chưa sửa (…): …» of the «Lượt trước» row — print it in full and re-count each item by command; say for each item whether it still holds at HEAD 7dbd3be (counts by command). Same for «Bản đọc vẫn báo, chưa sửa: …».
+7. The journal row of run 129 in archive part A (print it in full) and the decision row of run 129 in part B (print it in full): these are the shapes the rows of run 130 must follow. Print the LAST THREE decision rows of part B (the newest first or last? state the order of the table).
+8. Anything inconsistent, stale or contradictory you noticed anywhere in the ledger (line number, quote, why) — especially sentences that run 129 wrote about AD-61, the counters (129/127/2/45/6/30), review 8 (next: number 16 at the head of run 131) and rà 32 (next: number 4 at the head of run 131).
+9. «LINES READ: N of N (ledger lines L1–LN, none skipped)» as the last line of the report.
+
+RULES: never invent a number; when a command fails, say so; keep the report factual and compact except where FULL rows are asked (items 3, 5, 6, 7). The main session reads your report in full.

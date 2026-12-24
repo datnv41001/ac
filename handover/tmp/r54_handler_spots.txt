@@ -1,0 +1,23 @@
+302:    if body.expected_digest != pkg.result["digest"]:
+313:    return {"receipt": row.id, "digest": body.expected_digest}
+316:def intake(tenant, did, pid, body, user, db, *, distribution=None):
+337:    key = "lp:" + digest(canonical([*scope_key, str(body.request_id)]))
+354:    identity = digest(canonical([*scope_key, str(body.request_id)]))
+355:    common = {"plan_id": plan["id"], "request_id": body.request_id.hex, "occurred_at": at}
+361:        visit = state["sessions"].get(body.visit_id)
+368:        fixture_id = digest(canonical(["landing-form", pid, body.visit_id]))
+378:            "session_id": body.visit_id,
+420:@router.post("/{pid}/visits")
+421:def visit(tenant_id: str, did: str, pid: str, body: Visit, user: Actor, db: DB):
+425:@router.post("/{pid}/submissions")
+426:def submit(tenant_id: str, did: str, pid: str, body: ContractSubmit | Submit, user: Actor, db: DB):
+=== submissions body model
+57:class Visit(Input):
+58-    request_id: UUID
+59-
+60-
+61-class Submit(Visit):
+62-    visit_id: Hash
+63-    quantity: Annotated[int, Field(strict=True, ge=1, le=100)]
+64-    place: Literal["north", "south"]
+65-    days: Literal[2, 7]

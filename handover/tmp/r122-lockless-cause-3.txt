@@ -1,0 +1,1 @@
+Docker Desktop vẫn chưa chạy ở lượt đến thứ ba liên tiếp nên lab chưa dựng lại được, không chạy được nhánh PostgreSQL lab, không lấy khóa, không sửa sổ, không commit; điều kiện tạm dừng lịch đã thoả nhưng công cụ tạm dừng báo lịch đã tạm dừng từ trước nên không có gì thay đổi, đã báo chủ dự án

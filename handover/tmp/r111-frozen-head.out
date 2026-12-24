@@ -1,0 +1,7 @@
+## 6. Nguồn đóng băng
+
+Sửa các tệp này là quyết định phát hành, không phải việc định kỳ. Danh sách đúng nằm ở `FROZEN` trong `scripts/auto_runtime_lock.py`; `append` từ chối khi một tệ
+
+`app/dynamic_plan.py`, `app/workforce_gateway.py`, `app/workforce_evidence.py`, `app/registry_qa.py`, `app/registry_seo_v2.py`, `app/landing_qa.py`, `app/research_strategy.py`, `app/c3_marketing.py`, 
+
+## 7. Hạng mục

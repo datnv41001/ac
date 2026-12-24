@@ -1,0 +1,1 @@
+seed 2: 2 of 39 checks RED: journal: the row of run 126 on top (6 cells), then the row of run 125 with the erratum under it, then run 124

@@ -1,0 +1,4 @@
+model-io-sess_subagent_agent_66e5890e-1da0-48df-b461-6037b464e3e0.jsonl: 31 model requests | first 2026-12-17T14:36:05.647Z | last 2026-12-17T15:01:51.503Z | boundary None
+before: 31 requests (retried attempts among them: 0) | inputTokens 4297105 | outputTokens 99837 | totalTokens 4396942 | cacheReadTokens 4005952 | cacheWriteTokens 0
+after: 0 requests (retried attempts among them: 0) | inputTokens 0 | outputTokens 0 | totalTokens 0 | cacheReadTokens 0 | cacheWriteTokens 0
+requests before the first session's end: 31

@@ -1,0 +1,170 @@
+    def pipe(self, prefix, text):
+        """Add a sentence before the closing pipe of a table row; the sentence already there gets its full stop."""
+        i = self._line(prefix)
+        self.trusted.update(m.group(0).replace(" ", "") for m in NUMBER.finditer(self.rows[i]))
+        body = self.rows[i].rstrip()
+        assert body.endswith(" |"), prefix
+        kept = body[:-1].rstrip()
+        if kept and not kept.endswith((".", ":", ";", "?", "!")):
+            kept += "."
+        self.rows[i] = kept + " " + text + " |"
+
+    def after(self, prefix, lines):
+        i = self._line(prefix)
+        self.rows[i + 1:i + 1] = lines
+
+    def swap(self, prefix, old, new):
+        """Replace one occurrence inside a line."""
+        i = self._line(prefix)
+        assert self.rows[i].count(old) == 1, (prefix, self.rows[i].count(old))
+        self.trusted.update(m.group(0).replace(" ", "") for m in NUMBER.finditer(self.rows[i]))
+        self.rows[i] = self.rows[i].replace(old, new)
+
+    def note(self, prefix, text):
+        """Add a sentence at the end of a line that is not a table row."""
+        i = self._line(prefix)
+        assert not self.rows[i].startswith("|") and self.rows[i].rstrip().endswith("."), prefix
+        self.trusted.update(m.group(0).replace(" ", "") for m in NUMBER.finditer(self.rows[i]))
+        self.rows[i] = self.rows[i].rstrip() + " " + text
+
+    def before(self, prefix, lines):
+        i = self._line(prefix)
+        self.rows[i:i] = lines
+
+    def brief(self, heading, field, text):
+        """Append to one field of one brief in section 8, found by its heading."""
+        start = self._line(heading)
+        end = next(i for i in range(start + 1, len(self.rows)) if self.rows[i].startswith(("### ", "## ")))
+        found = [i for i in range(start, end) if self.rows[i].startswith(f"| {field} |")]
+        assert len(found) == 1, (field, len(found))
+        body = self.rows[found[0]].rstrip()
+        assert body.endswith(" |"), field
+        self.rows[found[0]] = body[:-1].rstrip() + " " + text + " |"
+
+    def add_brief(self, lines):
+        """A new brief, written whole before section 9."""
+        self.before("## 9. Milestone hiện tại và tiêu chí", lines)
+
+    def counters(self, productive, progressed, failed, nolock, since8, since32, review_note):
+        self.fact(counters=[productive, progressed, failed, nolock, since8, since32])
+        for prefix, value, reset in (("| Lượt đã lấy khóa, tính dồn |", productive, "Không"), ("| Trong đó có tiến triển |", progressed, "Không"),
+                                     ("| Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng |", failed, "Không"), ("| Lượt BUSY hoặc BLOCKED: không có khóa |", nolock, "Không"),
+                                     ("| Lượt có tiến triển từ review 8 gần nhất |", since8, review_note), ("| Lượt có tiến triển từ lần rà 32 gần nhất |", since32, "Chỉ sau một lần rà 32; review 8 không đổi số này")):
+            self.replace(prefix, f"{prefix} {value} | {reset} |")
+
+    def items(self, total, done):
+        self.fact(items=total, done=done)
+
+    # --- archive and lessons ---------------------------------------------------------------------------------------------------
+    def _table(self, header, check):
+        i = one(self.arows, header)
+        assert check(self.arows[i + 1]), self.arows[i + 1]
+        return i
+
+    def journal(self, row):
+        i = self._table("| Lượt | Hạng mục | Kết quả | Commit | Test | Việc kế |", lambda s: s == "|---|---|---|---|---|---|")
+        self.arows[i + 2:i + 2] = [row]
+
+    def _simple(self, header, row):
+=====R81 84-132
+assert "columns too narrow: 0" in c.log(f"{PREFIX}-widths.log")
+assert "1 passed" in c.log(f"{PREFIX}-inventory.log") and "All checks passed!" in c.log(f"{PREFIX}-ruff-final.log")
+assert "RESULT: APPROVABLE" in c.log(f"{PREFIX}-lock-check-1.log") and "Migrations and releases are current." in c.log(f"{PREFIX}-lab-migrate-1.log")
+assert "RESULT: APPROVED" in c.log(f"{PREFIX}-lock-check-2.log") and c.log(f"{PREFIX}-lab-migrate-1.log").count("schema version 27 ready") >= 1
+APPENDS = [datetime.fromtimestamp((W / "logs" / f"{PREFIX}-lock-append{name}.log").stat().st_mtime).strftime("%H:%M") for name in ("-1",)]
+LOCKDOC = json.loads((repo / "migrations" / "registry-runtime.lock.json").read_text(encoding="utf-8"))
+KEYS = list(LOCKDOC["fingerprints"])
+FP12 = c.fact(fingerprints=[KEYS[-1][:12], KEYS[-2][:12]], fingerprint_count=len(KEYS))["fingerprints"][0]
+assert len(KEYS) == 198 and len({KEYS[-1], KEYS[-2]}) == 2 and all(len(key) == 64 for key in KEYS[-2:])
+# --- the floor row is read before the default suite is compared with it -------------------------------------------------------------------
+san = c.rows[c._line("| Sàn test |")]
+trust_text(san)
+HEAD = re.search(r"Mặc định \(SQLite\): chạy lại ở lượt (\d\d:\d\d) ngày (\d\d/\d\d/\d{4}) trên cây `([0-9a-f]{7})` \((.*)$", san)
+OLDNUM = re.search(r"(\d+) phép thử thu thập, (\d+) đạt, (\d+) bỏ qua, 0 lỗi, 0 xfail, (\d+) subtest đạt \(([\d,]+) s\)", HEAD.group(4))
+assert HEAD and HEAD.group(3) == "00baf8e", san[:200]
+OLD = c.fact(old=[int(OLDNUM.group(n)) for n in (1, 2, 3, 4)])["old"]
+DT = c.log(f"{PREFIX}-default.log")
+assert DT.split("\n")[0] == f"tree {CODE} uncommitted=1" and DT.split("\n")[1] == "uncommitted files:  M docs/AMC-AUTO-DEV-LEDGER.md;", DT.split("\n")[:3]
+D = c.pytest_log(f"{PREFIX}-default.log")["pytest"]
+assert D["exit"] == 0 and "ended" in DT, D
+GROWTH = c.fact(growth=[D["passed"] - OLD[1], D["skipped"] - OLD[2]], collected=D["passed"] + D["skipped"])["growth"]
+assert GROWTH == [4, 4] and D["passed"] + D["skipped"] - OLD[0] == 8 and D["subtests"] == OLD[3], (D, OLD)
+SECS = c.fact(seconds_comma=D["seconds"].replace(".", ","), collected=D["passed"] + D["skipped"])["seconds_comma"]
+COLLECTED, PASSED, SKIPPED, SUBTESTS = D["passed"] + D["skipped"], D["passed"], D["skipped"], D["subtests"]
+# --- counters, schedule, items -----------------------------------------------------------------------------------------------------------
+values = [int(c.rows[c._line(f"| {label} |")].split("|")[2].strip()) for label in (
+    "Lượt đã lấy khóa, tính dồn", "Trong đó có tiến triển", "Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng",
+    "Lượt BUSY hoặc BLOCKED: không có khóa", "Lượt có tiến triển từ review 8 gần nhất", "Lượt có tiến triển từ lần rà 32 gần nhất")]
+assert values == [80, 79, 1, 12, 6, 14], values
+lich = c.rows[c._line("| Lịch |")]
+sched = re.search(r"review 8 gần nhất ở đầu lượt (\d\d:\d\d) ngày (\d\d/\d\d/\d{4}) \(lần thứ (\d+)\), lần thứ (\d+) mở ở đầu lượt (\d+) \(mỗi lượt thất bại hoặc không có khóa dời thêm một lượt\); lần rà 32 gần nhất ở đầu lượt (\d\d:\d\d) ngày (\d\d/\d\d/\d{4}) \(lần thứ hai\), lần kế ở đầu lượt (\d+)", lich)
+assert sched and (sched.group(3), sched.group(4), sched.group(8)) == ("9", "10", "97"), (sched and sched.groups())
+review_note = c.rows[c._line("| Lượt có tiến triển từ review 8 gần nhất |")].split("|")[3].strip()
+assert review_note == f"Sau review quản trị lần thứ {sched.group(3)}; review gần nhất ở đầu lượt {sched.group(1)} ngày {sched.group(2)}", review_note
+RUN = values[0] + 1
+N = c.fact(run=RUN, prev=values[0], next_run=RUN + 1, review_no=int(sched.group(3)), next_review_no=int(sched.group(4)), next_review_run=int(sched.group(5)),
+           next_r32=int(sched.group(8)), since8=values[4], counters=values)
+assert (N["next_review_run"], N["next_r32"]) == (82, 97), N
+items = [r for r in c.rows if re.match(r"^\| (?:AD|XD)-\d+[a-z]? \| ", r)]
+tally = Counter(r.rstrip().split("|")[-2].strip() for r in items)
+DONE = tally["DONE"]
+assert (len(items), DONE, tally["OPEN"], tally["IN_PROGRESS"], tally["BLOCKED-OWNER"]) == (62, 21, 37, 1, 3), (len(items), tally)
+c.items(len(items), DONE)
+c.fact(tally=dict(tally))
+c.tally_folded()
+EN, ST = APPF["app"]["enabled"], APPF["app"]["status"]
+PAUSED = c.fact(enabled=EN, paused_runs=[RUN - 7, RUN - 6, RUN - 5, RUN - 4, RUN - 3, RUN - 2, RUN - 1, RUN])["paused_runs"]
+NEW_COUNTERS = [values[0] + 1, values[1] + 1, values[2], values[3], values[4] + 1, values[5] + 1]
+MODEL_OLD = "`$W/tmp/r80.py` cho lượt mở một hạng mục bằng phiếu ngay sau khi hạng mục trước đóng (kèm hai bài học còn nợ, một câu đo đặt lại ở dòng «Sàn test» và bản sửa của `run_close.py` để dòng lưu trữ cũng được kiểm số),"
+=====R81 196-246
+c.replace("| Hạng mục đang làm |", (
+    f"| Hạng mục đang làm | `{ITEM}` đang làm (IN_PROGRESS), mã phần một ở `{CODE}` (lượt {AT} ngày {DAY}): biểu giá dịch vụ, báo giá, đơn hàng của khách, thao tác lập SOW từ đơn hàng và năm hàm phép thử đã có; còn trang của phần một với hành trình duyệt, tài liệu của phần, hợp đồng và phụ lục, phần đóng ở mức L3 trong lab. "
+    f"Quyết định thiết kế ở lưu trữ phần B. Việc kế: lượt {N['next_run']} mở bằng review quản trị lần thứ {N['next_review_no']}, rồi lấy khóa bằng mã `{ITEM}` và làm phần còn lại theo phiếu. `AD-35` chờ chủ dự án (AD-49, cách đọc câu cổng) |"))
+VK = "| Việc kế |"
+vk = c.rows[c._line(VK)]
+OPENED = re.search(r"`AD-58` \(phần ngoài tín hiệu nghiệm thu của AGY-03: [^()]+\) đã mở bằng phiếu ở mục 8 ở lượt \d\d:\d\d ngày \d\d/\d\d/\d{4}, quyết định thiết kế ở lưu trữ phần B\.", vk)
+assert OPENED, "the sentence about AD-58 of run 80 must be in the row"
+c.swap(VK, OPENED.group(0),
+       f"`AD-58` (phần ngoài tín hiệu nghiệm thu của AGY-03: biểu giá dịch vụ, báo giá, đơn hàng của khách thành SOW; hợp đồng và phụ lục sau) đã có mã phần một ở `{CODE}` (lượt {AT} ngày {DAY}): biểu giá, báo giá có dòng chụp giá theo phiên bản, đơn hàng của khách theo digest, thao tác lập SOW từ đơn hàng; năm hàm phép thử đạt trên SQLite và PostgreSQL lab.")
+c.swap(VK, MODEL_OLD, MODEL_NEW)
+TAILOLD = re.search(r"Việc kế: lấy khóa bằng mã `AD-58` và viết mã phần một theo phiếu \(phép thử cháy trước, rồi migration và API\), rồi AD-57, AD-60, AD-59 theo review 8 lần thứ \d+; đề xuất G-10 chờ chủ dự án; `AD-61` xếp sau nhóm đó trừ khi chủ dự án đổi\.", vk)
+assert TAILOLD, "the tail of the next work must be in the row"
+c.swap(VK, TAILOLD.group(0), f"Việc kế: phần còn lại của `AD-58` (trang của phần một với hành trình duyệt, tài liệu của phần, hợp đồng và phụ lục, đóng ở mức L3 trong lab), rồi AD-57, AD-60, AD-59 theo review 8 lần thứ {N['review_no']}; đề xuất G-10 chờ chủ dự án; `AD-61` xếp sau nhóm đó trừ khi chủ dự án đổi.")
+c.replace("| Sàn test |", (
+    f"| Sàn test | Mặc định (SQLite): chạy lại ở lượt {AT} ngày {DAY} trên cây `{CODE}` (thêm tệp phép thử của AD-58, `tests/test_quotes.py`: {T['functions']} hàm, {T['collected']} phép thử thu thập, {GREEN[6][1]} đạt, {GREEN[6][2]} bỏ qua; sổ điều hành của lượt chưa commit khi đo, không ảnh hưởng bộ thử): {COLLECTED} phép thử thu thập, {PASSED} đạt, {SKIPPED} bỏ qua, 0 lỗi, 0 xfail, {SUBTESTS} subtest đạt ({SECS} s). So với sàn trước đó ({OLD[1]} đạt, {OLD[2]} bỏ qua): thêm {GROWTH[0]} đạt và {GROWTH[1]} bỏ qua, đều do tệp phép thử mới (ba hàm dùng fixture `api` cho ba đạt và ba bỏ qua; một hàm thuần cho một đạt; một hàm chỉ có ý nghĩa trên lab cho một bỏ qua); không phép thử nào khác đổi trạng thái. "
+    f"Lý do ghi ở trường 11 của phiếu AD-58 ở mục 8. Trước đó, lượt {HEAD.group(1)} ngày {HEAD.group(2)} trên cây `{HEAD.group(3)}` ({HEAD.group(4)}"))
+kt = c.rows[c._line("| Kiểm thử |")]
+trust_text(kt)
+KHEAD = re.search(r"Mặc định \d+ phép thử trên SQLite: \d+ đạt, \d+ bỏ qua, 0 lỗi, 0 xfail, \d+ subtest đạt \(lượt \d\d:\d\d ngày \d\d/\d\d/\d{4}, cây `[0-9a-f]{7}`; sàn và lý do mỗi lần tăng ghi ở dòng «Sàn test» và trường 11 của phiếu AD-05, AD-06, AD-07, AD-08, AD-09, AD-19 và AD-56, nay ở lưu trữ phần E\)\.", kt)
+assert KHEAD, kt[:200]
+c.swap("| Kiểm thử |", KHEAD.group(0), (
+    f"Mặc định {COLLECTED} phép thử trên SQLite: {PASSED} đạt, {SKIPPED} bỏ qua, 0 lỗi, 0 xfail, {SUBTESTS} subtest đạt (lượt {AT} ngày {DAY}, cây `{CODE}`; sàn và lý do mỗi lần tăng ghi ở dòng «Sàn test» và trường 11 của phiếu AD-58 ở mục 8 và của phiếu AD-05, AD-06, AD-07, AD-08, AD-09, AD-19 và AD-56 ở lưu trữ phần E)."))
+fp = c.rows[c._line("| Fingerprint runtime |")]
+trust_text(fp)
+OLD_FP = re.search(r"fingerprint mới nhất `([0-9a-f]{12})` ghi ở lượt (\d\d:\d\d) ngày (\d\d/\d\d/\d{4}) ", fp)
+assert OLD_FP and KEYS[-2][:12] == OLD_FP.group(1), (OLD_FP and OLD_FP.groups(), KEYS[-2][:12])
+c.swap("| Fingerprint runtime |", f"fingerprint mới nhất `{OLD_FP.group(1)}` ghi ở lượt {OLD_FP.group(2)} ngày {OLD_FP.group(3)}",
+       f"fingerprint mới nhất `{FP12}` ghi ở lượt {APPENDS[0]} ngày {DAY} khi thêm module báo giá của AD-58 (`app/quotes.py`, `app/quote_models.py`, `app/database.py`, `app/main.py`, `migrations/apply.py`, `migrations/quotes/`, `migrations/quotes_contract.py`), {len(KEYS)} fingerprint trong tệp khóa; trước đó fingerprint `{OLD_FP.group(1)}` ghi ở lượt {OLD_FP.group(2)} ngày {OLD_FP.group(3)}")
+c.swap("| Fingerprint runtime |", f"{len(KEYS) - 1} fingerprint trong tệp khóa;", f"{len(KEYS) - 1} fingerprint trong tệp khóa lúc đó;")
+knext = c.rows[c._line("| Kế tiếp |")]
+NEXTOLD = re.search(r"Lượt 80 \(\d\d:\d\d\): mở AD-58 bằng phiếu 15 trường ở mục 8 trước khi viết mã, bảy quyết định thiết kế ở lưu trữ phần B, ba bài học vào tệp bài học \(hai bài của lượt 79 còn nợ, một bài về công cụ ghi sổ chưa kiểm dòng lưu trữ\), câu đo của lượt 78 đặt lại ở dòng «Sàn test», sửa `run_close.py` để dòng lưu trữ được kiểm số, không viết mã", knext)
+assert NEXTOLD and knext.rstrip().endswith(NEXTOLD.group(0) + " |"), knext[-200:]
+c.tail("| Kế tiếp |", NEXTOLD.group(0), NEXTOLD.group(0) + f"; Lượt {RUN} ({AT}): mã phần một của AD-58 (`{CODE}`): biểu giá dịch vụ, báo giá có dòng chụp giá theo phiên bản, đơn hàng của khách theo digest, thao tác lập SOW từ đơn hàng; {T['functions']} hàm phép thử đạt trên SQLite và PostgreSQL lab")
+k = c._line("**Checkpoint cho lượt kế")
+CP = c.rows[k]
+trust_text(CP)
+a0, a1 = CP.index("Việc ưu tiên:"), CP.index("Khâu chốt: tệp của hạng mục")
+MIDDLE = (
+    f"Việc ưu tiên: lượt {N['next_run']} mở bằng review quản trị lần thứ {N['next_review_no']} (mẫu: `$W/tmp/r66.py` và `$W/tmp/r74.py` cho lượt có review 8 kèm việc của hạng mục; review kiểm lại số của các dòng lưu trữ ghi trước lượt {N['prev']} bằng script, vì khi đó công cụ ghi sổ chưa kiểm dòng lưu trữ, lỗi thì sửa trong commit sổ của review), rồi lấy khóa bằng mã `{ITEM}` (đang IN_PROGRESS; mã phần một ở `{CODE}`) và làm phần còn lại của phần một theo phiếu ở mục 8, theo thứ tự: "
+    f"(1) trang của phần một cho đúng người nhận ở `app/static`: nhân viên (từ vai editor) thấy biểu giá, báo giá nháp, sửa, gửi, rút và thao tác lập SOW từ đơn hàng; người liên hệ của khách chỉ thấy báo giá đã gửi của khách mình, từ chối hoặc đặt hàng kèm digest và số đơn đặt hàng; đạt ở {T['screen'][0]} px, {T['screen'][1]} px và {T['screen'][2]} px, sáng và tối, bằng bàn phím, với hành trình Chromium (mẫu: `$W/tmp/r78.py` cho lượt chỉ có giao diện của một hạng mục đã mở, `$W/tmp/r64.py`; trong phép thử duyệt phải import fixture `client` của `tests/browser_c3_content_gate.py`); "
+    f"(2) tài liệu của phần theo cấu trúc của `{T['doc']}`, ghi mức L đã đạt và phần chưa làm; (3) hợp đồng và phụ lục: bổ sung phiếu ở trường 6, trường 8 và trường 10 trước khi viết mã (câu hỏi cho chủ dự án đã ghi ở dòng «Chờ chủ dự án» và ở trường 15; không tự quyết), rồi phép thử cháy trước, migration, API; "
+    "(4) rà từng tiêu chí của trường 10, viết «Thách thức dành cho người phản biện», đóng ở mức L3 trong lab (phiếu sang lưu trữ phần E); mỗi lần đổi `app/` hay `migrations/`: `auto_runtime_lock.py check` rồi `append --reason` trước khi chạy migrate của lab; commit tệp của hạng mục trước guard. Không gọn trong một lượt thì dừng ở trạng thái nhất quán và để IN_PROGRESS. "
+    f"Sau AD-58: AD-57, AD-60, AD-59 (review 8 lần thứ {N['review_no']}; đề xuất G-10 chờ chủ dự án); `AD-61` xếp sau nhóm đó trừ khi chủ dự án đổi. "
+    "Điều kiện thời gian giữ nguyên (đọc `date` sau khi lấy khóa, trước mỗi lần ghi và trước mỗi việc nhiều tệp; đồng hồ nhảy hơn ba mươi phút thì chốt sớm). "
+    f"Bắt đầu bằng: phiếu `{ITEM}` ở mục 8, quyết định của AD-58 ở lưu trữ phần B, mã ở `app/quotes.py`, `migrations/quotes/001_catalog.sql` và `tests/test_quotes.py`. Việc dang: không có mã dở; cây sạch sau commit ghi sổ. ")
+REST = CP[a1:]
+SCHEDOLD = re.search(r"Lịch: ở đầu (ba|bốn|năm|sáu|bảy|tám) lượt [\d, và]+ liên tiếp ứng dụng báo `enabled` \d, `\w+` trong khi cả (ba|bốn|năm|sáu|bảy|tám) lượt vẫn được kích hoạt và tới; đã ghi ở dòng «Lịch» và báo chủ dự án ở mỗi lượt\. Đầu lượt \d+ nếu vẫn báo như vậy thì ghi lại và báo, không tự tạo lịch mới; nếu không có lượt nào tới thì vòng tự động không tự làm gì thêm\.", REST)
+LABOLD = " và của bộ nhận webhook ở mức 1; ghi fingerprint"
+assert SCHEDOLD and REST.count(MODEL_OLD) == 1 and REST.count(LABOLD) == 1, (bool(SCHEDOLD), REST.count(MODEL_OLD), REST.count(LABOLD))
+REST = REST.replace(SCHEDOLD.group(0), (
+    f"Lịch: ở đầu {COUNT_WORD[RUN - 73]} lượt {RUNLIST} liên tiếp ứng dụng báo `enabled` {EN}, `{ST}` trong khi cả {COUNT_WORD[RUN - 73]} lượt vẫn được kích hoạt và tới; đã ghi ở dòng «Lịch» và báo chủ dự án ở mỗi lượt. Đầu lượt {N['next_run']} nếu vẫn báo như vậy thì ghi lại và báo, không tự tạo lịch mới; nếu không có lượt nào tới thì vòng tự động không tự làm gì thêm."))

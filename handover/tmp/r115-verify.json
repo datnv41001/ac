@@ -1,0 +1,281 @@
+{
+ "base": "df777db",
+ "head": "33e1031",
+ "minutes": [
+  24,
+  26,
+  78,
+  49,
+  42,
+  2,
+  77,
+  1
+ ],
+ "total": 299,
+ "longest": 78,
+ "shortest": 1,
+ "mean": 37,
+ "mean_wo": 32,
+ "over20": 6,
+ "over30": 4,
+ "over60": 2,
+ "longest_run": 109,
+ "shortest_run": 114,
+ "commits": 15,
+ "code": 2,
+ "docs": 13,
+ "item_commits": [
+  "e432c6a",
+  "e781faa",
+  "2932153",
+  "4161326",
+  "aa8953a",
+  "6af8fca"
+ ],
+ "net": {
+  "app/+": 85,
+  "app/-": 10,
+  "docs/+": 210,
+  "docs/-": 53,
+  "migrations/+": 148,
+  "migrations/-": 3,
+  "tests/+": 267,
+  "tests/-": 14
+ },
+ "churn": {
+  "docs/+": 341,
+  "docs/-": 184,
+  "app/+": 85,
+  "app/-": 10,
+  "tests/+": 267,
+  "tests/-": 14,
+  "migrations/+": 148,
+  "migrations/-": 3
+ },
+ "ledger_bytes": [
+  311903,
+  276862
+ ],
+ "archive_bytes": [
+  1083955,
+  1198958
+ ],
+ "ledger_chars": [
+  251182,
+  222646
+ ],
+ "archive_chars": [
+  873577,
+  966363
+ ],
+ "unit_note": "review13-facts.json and review14-facts.json name ledger_chars/archive_chars but hold UTF-8 bytes (size() encodes); reviews up to 13 wrote «ký tự» for these numbers",
+ "lessons": [
+  154,
+  162
+ ],
+ "items": [
+  [
+   62,
+   24
+  ],
+  [
+   62,
+   25
+  ]
+ ],
+ "floor": [
+  [
+   1234,
+   759,
+   475,
+   43
+  ],
+  [
+   1238,
+   761,
+   477,
+   43
+  ]
+ ],
+ "scripts": 217,
+ "scripts_per_run": {
+  "107": 13,
+  "108": 25,
+  "109": 35,
+  "110": 26,
+  "111": 34,
+  "112": 26,
+  "113": 25,
+  "114": 33
+ },
+ "model": [
+  [
+   0,
+   0
+  ],
+  [
+   0,
+   0
+  ],
+  [
+   0,
+   0
+  ],
+  [
+   0,
+   0
+  ],
+  [
+   0,
+   0
+  ],
+  [
+   0,
+   0
+  ],
+  [
+   0,
+   0
+  ],
+  [
+   0,
+   0
+  ]
+ ],
+ "holds": [
+  23,
+  27,
+  78,
+  52,
+  43,
+  1,
+  78,
+  0
+ ],
+ "hold_sum": 302,
+ "hold_seconds": [
+  1439,
+  1678,
+  4728,
+  3165,
+  2618,
+  98,
+  4721,
+  58
+ ],
+ "gaps": [
+  36,
+  27,
+  25,
+  26,
+  115,
+  16,
+  423
+ ],
+ "gap_biggest": 423,
+ "window_clock": [
+  "06:02",
+  "22:21:28"
+ ],
+ "window_hours": 16.3,
+ "pg113": {
+  "collected": 1238,
+  "pg_passed": 1229,
+  "pg_failed": 3,
+  "pg_skipped": 6,
+  "pg_subtests": 43,
+  "pg_seconds": "3843,49",
+  "pg_wall": 3857,
+  "wall_minutes": 64,
+  "new": 0,
+  "tree": "ec7f755"
+ },
+ "journeys113": {
+  "browser_files": 45,
+  "server_files": 8,
+  "runnable_files": 37,
+  "journey_collected": 56,
+  "jl_passed": 49,
+  "jl_failed": 3,
+  "jl_skipped": 4,
+  "jl_seconds": "477,59"
+ },
+ "stall114": {
+  "last_file_before": "r114.py",
+  "last_write_before": "16:05:26",
+  "first_command_after": "22:12:05",
+  "minutes": 366,
+  "repo_at_the_return": {
+   "branch": "main",
+   "head": "70830ea",
+   "dirty": 0,
+   "lock_present": false
+  },
+  "cause": "two queued arrivals of the scheduled prompt reached the turn while it was running; the turn resumed about six hours later; no lock was held in between"
+ },
+ "log_word_totals": {
+  "journey": 14,
+  "dry": 63,
+  "lab": 8,
+  "mutat": 1,
+  "default": 4,
+  "sqlite": 6,
+  "write": 11
+ },
+ "log_files": 219,
+ "caps": [
+  [
+   0,
+   0
+  ],
+  [
+   493,
+   365
+  ],
+  [
+   693,
+   288
+  ],
+  [
+   0,
+   271
+  ],
+  [
+   619,
+   136
+  ],
+  [
+   536,
+   301
+  ],
+  [
+   535,
+   304
+  ],
+  [
+   490,
+   233
+  ],
+  [
+   473,
+   234
+  ]
+ ],
+ "caps_max": [
+  693,
+  365
+ ],
+ "previous_window_scalars": {
+  "first_start": "14/12 21:37",
+  "runs": 8,
+  "minutes": 352,
+  "mean": 44,
+  "longest": 179,
+  "shortest": 17,
+  "over60": 1,
+  "over30": 2,
+  "over20": 7,
+  "mean_without_longest": 25,
+  "failed_inside": 0
+ }
+}

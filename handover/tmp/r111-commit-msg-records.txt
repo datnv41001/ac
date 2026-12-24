@@ -1,0 +1,8 @@
+AD-60 run 111 records: module document updated for the withdrawal path at 2932153, doccheck 247/247 names and 26 checks, no code change
+
+Sheet of AD-60 (fields 10, 11, 14, 15) and its section 7 row name the document update of commit 2932153 (version 7, the withdraw
+route, the status withdrawn, the page button, the test node ids, the last measured suite and journeys) and what is left (the
+MKT-14 line in the two status documents, the closing at L3); the floor row, «Kiểm thử» and «Lab» keep their text (no suite ran:
+the code tree equals the tree of the floor 4161326); «Hạng mục đang làm», «Việc kế» and the checkpoint hand the MKT-14 line to
+run 112 and drop the stale note that named the module document of run 108 as current; the journal row, one measure row and one
+lesson are added; the counters move to 111 / 109 / 2 / 27 / 4 / 12. Numbers come from the closing facts read from the logs by script.

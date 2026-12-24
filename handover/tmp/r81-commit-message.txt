@@ -1,0 +1,1 @@
+Record run 81: part one of AD-58 has its code (service catalog, quotes with versioned lines, the client's order by digest, the statement of work a staff member writes from the order); five fields of the sheet grow, one design decision and two measurements, a new test floor and a new runtime fingerprint; lesson 131

@@ -1,0 +1,120 @@
+=== setup (running) ===
+agent usage: r119-agent-meta.json (the real file of the reader agent, status completed)
+agent usage: r119-code-agent-meta.json and r119-records-agent-meta.json are ABSENT on purpose (the closing script names them in words)
+lock of this run: item=AD-59 started 2026-12-16T03:54:46 (release of run 118 at 03:13:16: gap 41 minutes)
+default-suite log: started only (--suite-running mode)
+placeholder lab/model/automation logs written; sqlite-1.log, ruff.log, fp checks, sheet-write, write, guard, docshape, dupecheck, dry logs come from the REAL rehearsal steps
+r119-w ready under C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r119-w
+=== part A (rehearsal: the REAL fingerprint check at the head) ===
+A start 03:56:47
+REHEARSAL: no lock taken, no model measure, no automation check
+RESULT: APPROVED
+A end 03:56:48
+=== SHEET (real amendment + commit on the clone) ===
+sheet growth in whole-run characters: field 8 +1847, field 9 +303, field 11 +352 (cap 500, note budget left 148); fields 10 and the rest stand at 0
+r119s: ledger lines 3, archive lines 0, lesson lines 0, problems 0
+written
+sheet commit f5714b7 (2026-12-16 03:56:49 +0700) written to r119-sheet-commit.txt
+f5714b7 AD-59 run 119 sheet: part two written into fields 8, 9 and 11 before the code (proration preview, trial, credits, 003_balance.sql, tests)
+SHEET end 03:56:50
+=== FP (real check APPROVABLE + real append + real targeted tests on SQLite) ===
+?? migrations/billing/003_balance.sql
+?? tests/test_billing_balance.py
+RESULT: APPROVABLE
+RESULT: APPROVED
+Record this fingerprint, the commit and the reason in the development ledger.
+RESULT: APPROVED
+sqlite targeted exit 0
+SKIPPED [1] tests\test_billing_invoicing.py:594: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+20 passed, 15 skipped in 15.39s
+pytest exit=0
+REHEARSAL END (no lab up/migrate, no lab arm; the placeholder lab log stands)
+FP end 03:57:20
+=== the lab placeholder takes the REAL numbers of the SQLite run and the sheet commit (before COMMIT reads them) ===
+lab placeholder rewritten: tree f5714b7+part2, 35 passed on the lab arm
+=== COMMIT (real ruff + real item commit + the committed-tree check) ===
+ tests/test_body_identifier_inventory.py |  6 +++
+ 11 files changed, 230 insertions(+), 7 deletions(-)
+4060897 2026-12-16 03:57:24 +0700 AD-59 part two code: proration preview, trial and credits — 003_balance.sql raises the billing line to [1, 2, 3]
+f5714b7 2026-12-16 03:56:49 +0700 AD-59 run 119 sheet: part two written into fields 8, 9 and 11 before the code (proration preview, trial, credits, 00
+046bb7a 2026-12-16 03:13:10 +0700 AD-59 run 118 records: mutations of the except branches measured (10 of 10 killed) and the acceptance journey of par
+COMMIT end 03:57:25
+tool in workspace identical: run_close.py
+tool in workspace identical: run_docs_lib.py
+tool in workspace identical: r119.py
+tool in workspace identical: r119_messages.py
+tool in workspace identical: r119_sheet.py
+default placeholder rewritten: tree 4060897 uncommitted=0
+lab placeholder rewritten: 35 passed (SQLite 20 15); sheet f5714b7, item 4060897
+tree f5714b7+part2 uncommitted=11 | AD-59 part two, targeted tests on the lab branch (env sourced, AMC_TEST_PG=1), started 03:54:40 on 2026-12-16
+tree 4060897 uncommitted=0 | default suite (SQLite), AMC_TEST_PG unset, started 03:54:30 on 2026-12-16
+=== dry run of r119.py (running) — part C without WRITE=1 stops here for the preview reading ===
+REHEARSAL: the model after-measure is NOT taken (its tool lists Docker containers; off limits in the records rehearsal); the placeholder of the setup stands
+dry run exit 0 (log /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r119-w/logs/AD-59e-dry-1.out)
+r119: ledger lines 17, archive lines 5, lesson lines 1, problems 0
+dry run complete
+STOP HERE: the main session reads /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r119-w/tmp/r119_preview.txt span by span, then re-runs with WRITE=1
+C end 03:57:28
+preview lines: 35
+=== part C (WRITE=1: real write on the clone, dupecheck, shape check, guard, messages, records commit) ===
+written
+record documents with 0 unterminated rows: 3
+protected ledger sections identical to HEAD: 6
+sections changed: ['## 0. Trạng thái hiện tại', '## 7. Hạng mục', '## 8. Phiếu hạng mục đang làm', '## 12. Bảng điều khiển và chi phí']
+archive numstat: 0 removed, 5 added
+token and secret scan of the diff: clean
+counters [119, 117, 2, 27, 4, 20] | items 62 | DONE 25
+records subject: 440 chars | body 2021 chars | head 4060897 | message at C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r119-w\tmp\r119-commit-msg-records.txt
+0e1f92e 2026-12-16 03:57:31 +0700 AD-59 run 119 records: code of part two at 4060897 (proration preview, trial and credits; migrat
+4060897 2026-12-16 03:57:24 +0700 AD-59 part two code: proration preview, trial and credits — 003_balance.sql raises the billing
+f5714b7 2026-12-16 03:56:49 +0700 AD-59 run 119 sheet: part two written into fields 8, 9 and 11 before the code (proration preview
+046bb7a 2026-12-16 03:13:10 +0700 AD-59 run 118 records: mutations of the except branches measured (10 of 10 killed) and the accep
+REHEARSAL END (no backup, no release)
+C end 03:57:31
+=== release simulated (backup/HEAD updated, fictitious lock removed, fictitious release log) ===
+=== spot check (running) ===
+ok  counters [119, 117, 2, 27, 4, 20]
+ok  «Lịch»: runs 118 and 119, totals in words, next review 123, next rà 32 at 131
+ok  «Lượt trước» names this run with its times, item commit, the migration and the three pieces of part two
+ok  «Hạng mục đang làm»: AD-59 IN_PROGRESS, part one complete, part two has its code, next run 120 draws its page
+ok  «Việc kế»: the plan of run 120 (field 8 for the page before the page, the Chromium journey, the mutations and the fixed journey of part two in a later run, then part three), the opening sentence names all three sheet amendments, t
+ok  «Fingerprint runtime» has a NEW head: a76b21bb1a11 no. 220 (recorded before the migrate), run 117's e63a9293b3a9 kept behind «trước đó»
+ok  «Sàn test» and «Kiểm thử» stay as run 118 wrote them (the suite was still running)
+ok  section 7: AD-59 still IN_PROGRESS with part two's code and the four pieces still owed
+ok  sheet: field 5 names the item commit on the sheet commit, field 10 the three pieces and the not-made list, field 11 the progress note within the amendment's budget, field 15 the handoff to run 120
+ok  the not-made list of field 10 stands once in the ledger (seed 5 doubles it)
+ok  the amendment of field 11 and the progress note fit the cap of 500 whole-run characters (amendment measured 352)
+ok  checkpoint: written at 03:57 on 16/12/2026, priority of run 120 (field 8 for the page before the page, the Chromium journey, then the mutations and the fixed journey of part two in a later run), each standing clause once, the lab runs t
+ok  section 9: the M3 sentence repaired earlier stays
+ok  the repairs of runs 117 and 118 stay repaired: «Chưa có người chấm.» once, «không tự tạo lịch mới» once, «bốn đường ghi» gone outside «Lượt trước», the risk row still open
+ok  items 62: {'BLOCKED-OWNER': 3, 'DONE': 25, 'IN_PROGRESS': 1, 'OPEN': 33}
+ok  journal: the row of run 119 on top (6 cells), the row of run 118 under it
+ok  ONE decision row for the design of part two on top of part B (6 cells, decided 16/12/2026, both commits inside, the viewer risk named)
+ok  fingerprint table: 220 on top (the item commit, the full fingerprint from the facts)
+ok  measurements of this run: the targeted tests of part two, the default suite (run 118's rows stay)
+ok  last lesson 167. M
+ok  default log: started, not finished (mode running)
+ok  targeted logs: SQLite 20 passed 15 skipped, lab 35 passed, both on tree f5714b7+part2
+ok  runtime lock file: 220 fingerprints, newest is this run's a76b21bb1a11; the head check APPROVED, the copied-tree check APPROVABLE, the append recorded it, the committed tree APPROVED
+ok  migrate, ruff, sheet logs: the migrate ran AFTER the append and ends current, ruff clean, the sheet commit logged
+ok  lock copy and release log: item AD-59, own token masked, run-end
+ok  facts file agrees with the ledger: counters, item commit, sheet commit, floor or running state
+note token scan absent (post-release step; the guard already checked the token of the lock against the changed files)
+ok  model calls before and after: 0
+ok  the agents named in «Lượt trước» agree with the facts (whichever usage files existed are named, no invented numbers)
+RESULT: spot check 36 ok, 0 red
+=== spot check with the seeds (each must go red; plantability asserted by the tool; seeds 2, 3 and 4 exercise the floor rows and run in the finished mode only) ===
+seed 1: 2 of 36 checks RED: counters [120, 117, 2, 27, 4, 20] | facts file agrees with the ledger: counters, item commit, sheet co
+seed 2 skipped (needs the finished mode)
+seed 3 skipped (needs the finished mode)
+seed 4 skipped (needs the finished mode)
+seed 5: 1 of 36 checks RED: the not-made list of field 10 stands once in the ledger (seed 5 do
+seed 6: 1 of 36 checks RED: ONE decision row for the design of part two on top of part B (6 ce
+=== labels and evidence (post-release tools on the simulated release) ===
+DAY=2026-12-16
+STARTED=03:54
+AT=03:57
+RELEASE=03:57:31
+evidence of run 119: 30 files incl. summary-lines-119.txt; tools hashed: 19; evidence files hashed: 32; dry logs: 1 (1 ran through, 0 stopped); hold 165 s
+skipped: ['skip lab-up-119.log (AD-59e-lab-up.log absent)', 'skip backup-119.log (AD-59e-backup.log absent)', 'skip release-title-119.txt (r119-release-title.txt absent)', 'skip release-text-119.txt (r119-release-text.txt absent)', 'skip item-commit-119.txt (r119-item-commit.txt absent)', 'skip readdelta-119.txt (no r119-readdelta*.txt in tmp)']
+rehearsal (running) end 03:57:38

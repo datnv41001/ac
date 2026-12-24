@@ -1,0 +1,4 @@
+tree cef150e uncommitted=1 | control (both new tests against the original policy) (lab arm) against amc_test_r132_ctl, started 19:12:59 on 2026-12-18
+....                                                                     [100%]
+4 passed in 8.46s
+exit=0

@@ -1,0 +1,20 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+__________________________________ test_long __________________________________
+test_longmsg.py:5: in test_long
+    raise RuntimeError("Apply the PostgreSQL schema migrations before starting the API")
+E   RuntimeError: Apply the PostgreSQL schema migrations before starting the API
+__________________________________ test_dict __________________________________
+test_longmsg.py:9: in test_dict
+    assert {"a": 1, "b": [1, 2, 3], "c": "x" * 200} == {}
+E   AssertionError: assert {'a': 1, 'b':...xxxxxxxxxxxx'} == {}
+E     
+E     Left contains 3 more items:
+E     {'a': 1,
+E      'b': [1, 2, 3],
+E      'c': 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'}
+E     Use -v to get more diff
+=========================== short test summary info ===========================
+FAILED test_longmsg.py::test_long - RuntimeError: Apply the PostgreSQL schema...
+FAILED test_longmsg.py::test_dict - AssertionError: assert {'a': 1, 'b':...xx...
+2 failed in 0.11s

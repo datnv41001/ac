@@ -1,0 +1,21 @@
+Record run 76: open AD-56 with its fifteen-field sheet before any code
+
+The first webhook receiver in the sandbox and the negative test of mandatory
+row 5 (a failed or replayed webhook duplicates no ad spend, posting, mail or
+invoice) is opened in ledger section 8 before any code: scope, non-scope,
+functional and security requirements, acceptance criteria and the handoff to
+run 77.
+
+Research recorded in archive part C (charter lines, gate document, the way the
+product already grants writes without a user session) and six design decisions
+in part B: route POST /api/webhooks/<provider> with the endpoint named in a
+header; HMAC-SHA256 over "timestamp.raw JSON body" with a constant-time compare
+and a five-minute window; strict idempotency by a unique key plus an effect
+ledger with a unique key per event; the receiver's writes through a transaction
+setting of its own instead of a borrowed member; the signing secret kept in the
+lab table while a secret store for production stays with the owner (ledger
+section 10 already holds the row about production KMS); four effect kinds.
+
+No code, no test run in this run (the default floor stays the one measured on
+tree c483d65). One risk row and lesson 125 are added. The app still reports the
+schedule paused at the head of a third run while runs keep arriving.

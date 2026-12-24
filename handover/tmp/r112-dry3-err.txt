@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r112.py", line 98, in <module>
+    assert line in DCK, line
+           ^^^^^^^^^^^
+AssertionError: NAMES: RESULT: 28 of 28 names found

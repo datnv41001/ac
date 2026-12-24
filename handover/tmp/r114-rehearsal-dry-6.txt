@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r114.py", line 446, in <module>
+    assert 0 < i0 < i1 and vk[i0:i1].endswith("rút lại rồi khai lại)"), (i0, i1, vk[i0:i0 + 40], vk[i1 - 40:i1])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (8698, 9498, 'Việc kế: lượt 114 lấy khóa bằng mã `AD-6', '); sau đó AD-59 theo review 8 lần thứ 12')

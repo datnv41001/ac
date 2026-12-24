@@ -1,0 +1,1 @@
+{"file": "app/quotes.py", "after": "def place_order(", "old": "    except (IntegrityError, DBAPIError):", "new": "    except ValueError:"}

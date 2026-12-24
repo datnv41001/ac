@@ -1,0 +1,39 @@
+..s.s.s.s.s.s.s.s.s.s.s.ssssFsFsFss                                      [100%]
+================================== FAILURES ===================================
+E   AssertionError: {"ran":3,"attempts":[{"id":"80c118c5-f70b-402a-9987-0640603f58bf","invoice_id":"b66d663a-3d91-42c5-9fa1-0c35f48050ee","payment_id":"2677c29e-6c65-41c4-b4f7-10bae3ed60e5","attempt_no":1,"scheduled_for":"2026-01-08T09:00:00+00:00","state":"done","outcome":"paid","created_at":"2026-01-05T09:00:00+00:00","decided_at":"2026-01-19T09:00:00+00:00"},{"id":"54b9eb83-a464-4f58-ada7-29f36877ed31","invoice_id":"b66d663a-3d91-42c5-9fa1-0c35f48050ee","payment_id":"2677c29e-6c65-41c4-b4f7-10bae3ed60e5","attempt_no":2,"scheduled_for":"2026-01-12T09:00:00+00:00","state":"stopped","outcome":null,"created_at":"2026-01-05T09:00:00+00:00","decided_at":"2026-01-19T09:00:00+00:00"},{"id":"06731b9a-3033-42ce-bc7f-d188b4dc3e16","invoice_id":"b66d663a-3d91-42c5-9fa1-0c35f48050ee","payment_id":"2677c29e-6c65-41c4-b4f7-10bae3ed60e5","attempt_no":3,"scheduled_for":"2026-01-19T09:00:00+00:00","state":"stopped","outcome":null,"created_at":"2026-01-05T09:00:00+00:00","decided_at":"2026-01-19T09:00:00+00:00"}],"subscription_status":"active"}
+    assert (200, 3, 'active') == (200, 1, 'active')
+      
+      At index 1 diff: 3 != 1
+      Use -v to get more diff
+C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r122-clone\tests\test_billing_payments.py:697: AssertionError: {"ran":3,"attempts":[{"id":"80c118c5-f70b-402a-9987-0640603f58bf","invoice_id":"b66d663a-3d91-42c5-9fa1-0c35f48050ee","payment_id":"2677c29e-6c65-41c4-b4f7-10bae3ed60e5","attempt_no":1,"scheduled_for":"2026-01-08T09:00:00+00:00","state":"done","outcome":"paid","created_at":"2026-01-05T09:00:00+00:00","decided_at":"2026-01-19T09:00:00+00:00"},{"id":"54b9eb83-a464-4f58-ada7-29f36877ed31","invoice_id":"b66d663a-3d91-42c5-9fa1-0c35f48050ee","payment_id":"2677c29e-6c65-41c4-b4f7-10bae3ed60e5","attempt_no":2,"scheduled_for":"2026-01-12T09:00:00+00:00","state":"stopped","outcome":null,"created_at":"2026-01-05T09:00:00+00:00","decided_at":"2026-01-19T09:00:00+00:00"},{"id":"06731b9a-3033-42ce-bc7f-d188b4dc3e16","invoice_id":"b66d663a-3d91-42c5-9fa1-0c35f48050ee","payment_id":"2677c29e-6c65-41c4-b4f7-10bae3ed60e5","attempt_no":3,"scheduled_for":"2026-01-19T09:00:00+00:00","state":"stopped","outcome":null,"created_at":"2026-01-05T09:00:00+00:00","decided_at":"2026-01-19T09:00:00+00:00"}],"subscription_status":"active"}
+E   AssertionError: assert [(4, 'done'),...5, 'stopped')] == [(4, 'done'),...6, 'stopped')]
+      
+      At index 1 diff: (7, 'scheduled') != (5, 'stopped')
+      Use -v to get more diff
+C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r122-clone\tests\test_billing_payments.py:748: AssertionError: assert [(4, 'done'),...5, 'stopped')] == [(4, 'done'),...6, 'stopped')]
+E   AssertionError: assert ('past_due', ...sandbox-team') == ('past_due', ...x-team', None)
+      
+      At index 1 diff: 'sandbox-starter' != 'sandbox-team'
+      Use -v to get more diff
+C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r122-clone\tests\test_billing_payments.py:767: AssertionError: assert ('past_due', ...sandbox-team') == ('past_due', ...x-team', None)
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_billing_payments.py:158: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:176: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:196: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:220: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:243: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:279: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:304: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:329: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:356: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:390: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:415: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:465: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:536: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:592: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:648: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:685: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:707: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:753: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+SKIPPED [1] tests\test_billing_payments.py:779: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests
+3 failed, 13 passed, 19 skipped in 12.23s

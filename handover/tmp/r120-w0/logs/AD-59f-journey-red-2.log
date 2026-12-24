@@ -1,0 +1,27 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_owner_previews_a_change_and_writes_the_credit_ledger_through_the_page[sqlite] _
+tests\browser_billing.py:629: in test_owner_previews_a_change_and_writes_the_credit_ledger_through_the_page
+    assert form.get_by_label("Số ngày dùng thử").input_value() == "0"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\work\review-venv\Lib\site-packages\playwright\sync_api\_generated.py:12487: in input_value
+    self._sync(self._impl_obj.input_value(timeout=to_milliseconds(timeout)))
+..\..\..\..\work\review-venv\Lib\site-packages\playwright\_impl\locator.py:661: in input_value
+    return await self._frame.input_value(
+..\..\..\..\work\review-venv\Lib\site-packages\playwright\_impl\frame.py:945: in input_value
+    await self._channel.inputValue(
+..\..\..\..\work\review-venv\Lib\site-packages\playwright\_impl\channel_owner.py:398: in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+..\..\..\..\work\review-venv\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+..\..\..\..\work\review-venv\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\work\review-venv\Lib\site-packages\playwright\_impl\utils\zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+E   playwright._impl._errors.TimeoutError: Locator.input_value: Timeout 30000ms exceeded.
+E   Call log:
+E     - waiting for locator("#billing-desk").locator(".billing-new").get_by_label("Số ngày dùng thử")
+1 failed, 2 deselected in 35.78s

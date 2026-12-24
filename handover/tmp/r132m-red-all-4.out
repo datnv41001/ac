@@ -1,0 +1,5 @@
+red path dirty: exit 0 | RED OK: part C refused the dirty tree (exit 1), nothing written
+red path wronghead: exit 0 | RED OK: part C refused the wrong head (exit 1)
+red path marker: exit 0 | RED OK: part ITEM refused at the sha256 check (exit 1), no item commit
+red path mutresult: exit 0 | RED OK: the facts step refused the altered mutation log (exit 1), no dry run, no write
+red path protected: exit 1 | RED FAILED: exit 1

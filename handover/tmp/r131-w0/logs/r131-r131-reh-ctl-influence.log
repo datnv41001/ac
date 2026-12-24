@@ -1,0 +1,4 @@
+tree 88b5a33 uncommitted=3 | control (tests/test_influence.py::test_the_item_pointer_moves_only_to_the_next_revision_the_actor_wrote against the original functions) against amc_test_r131_ctl, started 12:37:31 on 2026-12-18
+..                                                                       [100%]
+2 passed in 7.92s
+exit=0

@@ -1,0 +1,11 @@
+written amc-run-131-closed.md
+removed amc-run-131-in-progress.md (it said IN PREPARATION)
+written feedback/amc-usage-limit-stall-and-takeover.md
+MEMORY.md: the in-progress line of run 131 replaced by the closed line
+MEMORY.md: feedback index line inserted
+MEMORY.md: edited the location line
+location: run-131 state bullet inserted; run-130 bullet demoted to «Superseded»
+feedback/amc-review-records-tools-in-parallel.md: inserted «Run 131 (18/12/2026): a records agent can STOP before its re…»
+feedback/amc-schedule-arrivals-stall-a-running-turn.md: appended «Run 131 (18/12/2026): a second way a turn stalls — the model…»
+feedback/amc-rehearse-before-lock.md: appended «Run 131 (18/12/2026), a run with two reviews and a tests-onl…»
+memory patch of run 131 applied to C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r131m-memcopy-171900 | post-release STILL OPEN | hold 1138 s | floor 1325/801/524/43 | commits 45abeb3 + cef150e

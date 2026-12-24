@@ -1,0 +1,19 @@
+tree 9e40027 | probe_mutate.py test_two_arrivals_with_one_request_key_collide_in_the_record {"name": "preview_change", "old": "\"written\": False", "new": "\"written\": False"} | started 09:12:21
+F                                                                        [100%]
+================================== FAILURES ===================================
+_________________________________ test_probe __________________________________
+<string>:2: in test_probe
+    ???
+..\tmp\probe_mutate.py:98: in _probe
+    raise AssertionError("the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)")
+E   AssertionError: the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)
+============================== warnings summary ===============================
+..\..\..\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:915
+  C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:915: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; agency_fixtures
+    self.import_plugin(import_spec, consider_entry_points=True)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED ::test_probe - AssertionError: the test stayed green with the mutation...
+1 failed, 1 warning in 4.86s
+pytest exit=1

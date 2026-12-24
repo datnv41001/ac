@@ -1,0 +1,1486 @@
+tree 52416d8+item uncommitted=11 | default suite (SQLite), AMC_TEST_PG unset, rehearsal on the clone before the lock, started 12:03:41 on 2026-12-16
+..FFFFFF.ssssssssssssss............................................s.s.s [  5%]
+s..s.s.s.s.s.s.s.ss..s.s.s.s.s.s.sssss..s.s.s.s.s.s.s.s.s.s.s.ssss.s.s.s [ 10%]
+s.s.s.s.s..s.s.s....ssss..ss.s.......s.s.s.s.ss.ssss.................... [ 16%]
+ssssssssssssssssssss..ss..............s.s.....s...s.s..ssssssssssssssss. [ 21%]
+...............s..............s.s.s..s......s..s.s.s.ss...s.s.ss.s.s.s.s [ 27%]
+.ssss.s..s.s.s.ss.s.s.ss....s.....sss...ss..s.s.s.s.ss.....s.s...ss.s..s [ 32%]
+.................s.s.sss.s.s.sssssssssssssss..................ssssss.s.. [ 38%]
+ss....ssss.s..s.ss....s...s....s.s.s..s..s...s.s.s.ss.s.s.s.s.s.s.s.s.s. [ 43%]
+s.s.s.s.s.s.s.s.s.s.s.s.s.ssssss.s.s.s.s.s.s.s.s.s.s.s...sss.s.s.s.s.sss [ 49%]
+.s...sss...sss.ss.s......s.s.s.s.s.........ss........................... [ 54%]
+.s.......sssssssss....s.sss.s...s.ssssssssssssssssssssssssssss.ssssF.ss. [ 60%]
+......s...................sss.s..............s.s.s.s.s.ssssssss..s.s.s.s [ 65%]
+ssssss....ssss............ssssssss.sFsss.s.ss.s.s.s.ss.s.sss.ss.s.ss.... [ 71%]
+......s..s..s........................sssss................ssss..ss.ssss. [ 76%]
+s...................s...sssssssss.............sssssssssssssss........... [ 82%]
+.........................ssssss....FFFFFFFFFFFFFF.FFFFFFF............... [ 87%]
+.................s..s.s.ss.s.s.ss.s.s.s.s.ss..sssss.s.s.ssssssssss.ss.ss [ 93%]
+sss.s.s.s.ssssssss...........................................s.s.ss..ss.s..s.s.s.s.s.s                [100%]
+================================== FAILURES ===================================
+_ test_changed_runtime_with_same_legacy_digest_yields[app/workforce_gateway.py-MAX_OUTPUT = 640-MAX_OUTPUT = 800] _
+
+tmp_path = WindowsPath('C:/Users/PC/AppData/Local/Temp/pytest-of-PC/pytest-328/test_changed_runtime_with_same0')
+filename = 'app/workforce_gateway.py', old = 'MAX_OUTPUT = 640'
+new = 'MAX_OUTPUT = 800'
+
+    @pytest.mark.parametrize(
+        "filename,old,new",
+        [
+            ("app/workforce_gateway.py", "MAX_OUTPUT = 640", "MAX_OUTPUT = 800"),
+            ("app/dynamic_plan.py", "{0,23}", "{0,15}"),
+            ("app/workforce_gateway.py", "encode()) + 512", "encode()) + 1024"),
+            ("app/workforce_gateway.py", "999999) // 1000000", "999998) // 1000000"),
+            ("app/workforce_evidence.py", "re.compile(pattern, re.IGNORECASE)", "re.compile(pattern)"),
+        ],
+    )
+    def test_changed_runtime_with_same_legacy_digest_yields(tmp_path, filename, old, new):
+        checkout(tmp_path)
+        before = inspect_build(tmp_path)
+>       assert before["compatible"] and before["max_tokens"] == 640
+E       assert (False)
+
+tests\test_adapter_fingerprint.py:69: AssertionError
+_ test_changed_runtime_with_same_legacy_digest_yields[app/dynamic_plan.py-{0,23}-{0,15}] _
+
+tmp_path = WindowsPath('C:/Users/PC/AppData/Local/Temp/pytest-of-PC/pytest-328/test_changed_runtime_with_same1')
+filename = 'app/dynamic_plan.py', old = '{0,23}', new = '{0,15}'
+
+    @pytest.mark.parametrize(
+        "filename,old,new",
+        [
+            ("app/workforce_gateway.py", "MAX_OUTPUT = 640", "MAX_OUTPUT = 800"),
+            ("app/dynamic_plan.py", "{0,23}", "{0,15}"),
+            ("app/workforce_gateway.py", "encode()) + 512", "encode()) + 1024"),
+            ("app/workforce_gateway.py", "999999) // 1000000", "999998) // 1000000"),
+            ("app/workforce_evidence.py", "re.compile(pattern, re.IGNORECASE)", "re.compile(pattern)"),
+        ],
+    )
+    def test_changed_runtime_with_same_legacy_digest_yields(tmp_path, filename, old, new):
+        checkout(tmp_path)
+        before = inspect_build(tmp_path)
+>       assert before["compatible"] and before["max_tokens"] == 640
+E       assert (False)
+
+tests\test_adapter_fingerprint.py:69: AssertionError
+_ test_changed_runtime_with_same_legacy_digest_yields[app/workforce_gateway.py-encode()) + 512-encode()) + 1024] _
+
+tmp_path = WindowsPath('C:/Users/PC/AppData/Local/Temp/pytest-of-PC/pytest-328/test_changed_runtime_with_same2')
+filename = 'app/workforce_gateway.py', old = 'encode()) + 512'
+new = 'encode()) + 1024'
+
+    @pytest.mark.parametrize(
+        "filename,old,new",
+        [
+            ("app/workforce_gateway.py", "MAX_OUTPUT = 640", "MAX_OUTPUT = 800"),
+            ("app/dynamic_plan.py", "{0,23}", "{0,15}"),
+            ("app/workforce_gateway.py", "encode()) + 512", "encode()) + 1024"),
+            ("app/workforce_gateway.py", "999999) // 1000000", "999998) // 1000000"),
+            ("app/workforce_evidence.py", "re.compile(pattern, re.IGNORECASE)", "re.compile(pattern)"),
+        ],
+    )
+    def test_changed_runtime_with_same_legacy_digest_yields(tmp_path, filename, old, new):
+        checkout(tmp_path)
+        before = inspect_build(tmp_path)
+>       assert before["compatible"] and before["max_tokens"] == 640
+E       assert (False)
+
+tests\test_adapter_fingerprint.py:69: AssertionError
+_ test_changed_runtime_with_same_legacy_digest_yields[app/workforce_gateway.py-999999) // 1000000-999998) // 1000000] _
+
+tmp_path = WindowsPath('C:/Users/PC/AppData/Local/Temp/pytest-of-PC/pytest-328/test_changed_runtime_with_same3')
+filename = 'app/workforce_gateway.py', old = '999999) // 1000000'
+new = '999998) // 1000000'
+
+    @pytest.mark.parametrize(
+        "filename,old,new",
+        [
+            ("app/workforce_gateway.py", "MAX_OUTPUT = 640", "MAX_OUTPUT = 800"),
+            ("app/dynamic_plan.py", "{0,23}", "{0,15}"),
+            ("app/workforce_gateway.py", "encode()) + 512", "encode()) + 1024"),
+            ("app/workforce_gateway.py", "999999) // 1000000", "999998) // 1000000"),
+            ("app/workforce_evidence.py", "re.compile(pattern, re.IGNORECASE)", "re.compile(pattern)"),
+        ],
+    )
+    def test_changed_runtime_with_same_legacy_digest_yields(tmp_path, filename, old, new):
+        checkout(tmp_path)
+        before = inspect_build(tmp_path)
+>       assert before["compatible"] and before["max_tokens"] == 640
+E       assert (False)
+
+tests\test_adapter_fingerprint.py:69: AssertionError
+_ test_changed_runtime_with_same_legacy_digest_yields[app/workforce_evidence.py-re.compile(pattern, re.IGNORECASE)-re.compile(pattern)] _
+
+tmp_path = WindowsPath('C:/Users/PC/AppData/Local/Temp/pytest-of-PC/pytest-328/test_changed_runtime_with_same4')
+filename = 'app/workforce_evidence.py'
+old = 're.compile(pattern, re.IGNORECASE)', new = 're.compile(pattern)'
+
+    @pytest.mark.parametrize(
+        "filename,old,new",
+        [
+            ("app/workforce_gateway.py", "MAX_OUTPUT = 640", "MAX_OUTPUT = 800"),
+            ("app/dynamic_plan.py", "{0,23}", "{0,15}"),
+            ("app/workforce_gateway.py", "encode()) + 512", "encode()) + 1024"),
+            ("app/workforce_gateway.py", "999999) // 1000000", "999998) // 1000000"),
+            ("app/workforce_evidence.py", "re.compile(pattern, re.IGNORECASE)", "re.compile(pattern)"),
+        ],
+    )
+    def test_changed_runtime_with_same_legacy_digest_yields(tmp_path, filename, old, new):
+        checkout(tmp_path)
+        before = inspect_build(tmp_path)
+>       assert before["compatible"] and before["max_tokens"] == 640
+E       assert (False)
+
+tests\test_adapter_fingerprint.py:69: AssertionError
+__________________ test_fingerprint_is_approved_per_adapter ___________________
+
+tmp_path = WindowsPath('C:/Users/PC/AppData/Local/Temp/pytest-of-PC/pytest-328/test_fingerprint_is_approved_p0')
+
+    def test_fingerprint_is_approved_per_adapter(tmp_path):
+        checkout(tmp_path)
+        before = inspect_build(tmp_path)
+>       assert before["compatible"] and before["compatible_v2"]
+E       assert (False)
+
+tests\test_adapter_fingerprint.py:82: AssertionError
+______________ test_guide_release_has_its_own_immutable_versions ______________
+
+    def test_guide_release_has_its_own_immutable_versions():
+        stored = json.loads((Path(__file__).parents[1] / "catalog/product-use-guide-v1.json").read_bytes())
+        assert stored == guide.release_manifest()
+>       validate_manifest(stored)
+
+tests\test_product_guide_runtime.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\registry_compatibility.py:43: in validate_manifest
+    check_workflow(manifest)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+manifest = {'workflow_id': 'WF-06/product-use-guide', 'workflow_version': 1, 'profile': 'product-use-guide', 'mode': 'dynamic-v1', ...}
+
+    def check_workflow(manifest):
+        from . import product_guide_runtime as guide
+        if manifest.get("workflow_id") == guide.WORKFLOW:
+            if manifest != guide.release_manifest() or not all(resolve(c) for c in manifest["contracts"].values()):
+>               raise ValueError("Product guide release differs from the installed capability")
+E               ValueError: Product guide release differs from the installed capability
+
+app\registry_compatibility.py:52: ValueError
+_____________________ test_witness_and_terminal_contract ______________________
+
+    def test_witness_and_terminal_contract():
+        from app.registry_compatibility import validate_manifest
+    
+        manifest = read_manifest()
+>       validate_manifest(manifest)
+
+tests\test_research_strategy.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\registry_compatibility.py:43: in validate_manifest
+    check_workflow(manifest)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+manifest = {'workflow_id': 'WF-03/research-strategy-draft', 'workflow_version': 1, 'mode': 'dynamic-v1', 'required': ['director', 'research', 'strategy'], ...}
+
+    def check_workflow(manifest):
+        from . import product_guide_runtime as guide
+        if manifest.get("workflow_id") == guide.WORKFLOW:
+            if manifest != guide.release_manifest() or not all(resolve(c) for c in manifest["contracts"].values()):
+                raise ValueError("Product guide release differs from the installed capability")
+            return
+        if manifest.get("workflow_id") == "WF-08/video-storyboard":
+            from .storyboard_contract import release_manifest
+            if manifest != release_manifest(manifest['workflow_version']) or not all(resolve(c) for c in manifest["contracts"].values()):
+                raise ValueError("Storyboard release differs from the installed capability")
+            return
+        contracts = manifest["contracts"]
+        required = manifest["required"]
+        profile = manifest.get("profile", "landing-seo")
+        profiles = {"landing-seo": ("WF-13/landing-seo-draft", ["content","seo"], ["content","seo"]),
+                    "research-strategy": ("WF-03/research-strategy-draft", ["research","strategy"], ["strategy"])}
+        workflow = f"{manifest['workflow_id']}@{manifest['workflow_version']}"
+        current = workflow in c3_assets.ROLES
+        backed = current or workflow in c3_marketing.ROLES
+        projection = "amc.marketing-manifest/2" if current else "amc.marketing-manifest/1" if backed else None
+        if manifest.get("knowledge_projection") != projection or profile not in profiles:
+            raise ValueError("Unknown executable workflow profile")
+        identity, stages, outputs = profiles[profile]
+        if (
+            not names(required)
+            or set(required) != {"director", *stages} or required_outputs(manifest) != outputs
+            or not set(required) <= contracts.keys()
+            or manifest["mode"] != "dynamic-v1"
+            or manifest["workflow_id"] != identity
+            or type(manifest["workflow_version"]) is not int
+            or manifest["workflow_version"] < 1
+        ):
+            raise ValueError("Unsupported workflow contract")
+    
+        versions = c3_skill_library.VERSIONS if current else c3_marketing.VERSIONS
+        methods = {ref: c3_skill_library.method(ref) for stage in stages for ref in c3_skill_library.PACKS[stage]} if current else None
+        if manifest.get("marketing_methods") != methods or (not current and "marketing_methods" in manifest):
+            raise ValueError("Unrecognized Marketing skill library release")
+        for skill, contract in contracts.items():
+            if current:
+                if contract.get("marketing_methods") != c3_skill_library.skill_pins(skill):
+                    raise ValueError("Marketing skill pin differs from the reviewed contract")
+            elif "marketing_methods" in contract or contract["adapter"] == f"{skill}@{c3_skill_library.VERSIONS.get(skill)}":
+                raise ValueError("Separated-asset adapter requires the scoped skill release")
+            if not backed and skill in c3_marketing.VERSIONS and contract["adapter"] == f"{skill}@{c3_marketing.VERSIONS[skill]}":
+                raise ValueError("Knowledge-backed adapter requires a scoped projection release")
+            if backed and (skill not in required or contract["adapter"] != f"{skill}@{versions[skill]}"):
+                raise ValueError("Unsupported knowledge projection adapter")
+            if not backed and profile == "research-strategy" and (skill not in required or contract["adapter"] != skill+"@2"):
+                raise ValueError("Unsupported research strategy adapter")
+            if not backed and profile == "landing-seo" and skill in ("director","research","strategy") and contract["adapter"] != skill+"@1":
+                raise ValueError("Unsupported landing adapter")
+            if contract.get("adapter") in {f"{s}@{v}" for s, v in guide.VERSIONS.items()}:
+                raise ValueError("The product guide adapter requires its approved guide workflow")
+            if contract.get("adapter") in {"director@6","storyboard@1"}:
+                raise ValueError("The native storyboard adapter requires its exact scoped workflow")
+            adapter = resolve(contract)
+            if (
+                not adapter
+                or adapter.skill != skill
+                or contract["skill_id"] != skill
+                or contract["role_id"] != ROLES[skill]
+                or any(type(contract[k]) is not int or contract[k] != adapter.version for k in ("skill_version", "contract_version"))
+                or contract["qa_policy"] != ("c3-" + skill + ("@2" if current else "@1") if backed else skill+"-wf03@1" if profile == "research-strategy" else landing_qa.ROLE_POLICY.get(contract["adapter"], skill + "@1"))
+                or not landing_qa.valid_limits(contract)
+            ):
+>               raise ValueError(f"Unsupported adapter, role or skill version for {skill}")
+E               ValueError: Unsupported adapter, role or skill version for director
+
+app\registry_compatibility.py:114: ValueError
+__ test_same_task_two_arms[route-shift-proposed-handoff-supported-supported] __
+
+name = 'route-shift', status = 'proposed', choice = 'handoff'
+channel = 'supported', measurement = 'supported'
+
+    @pytest.mark.parametrize(("name", "status", "choice", "channel", "measurement"), [
+        ("route-shift", "proposed", "handoff", "supported", "supported"),
+        ("route-storekeeper", "proposed", "audit", "unknown", "unknown"),
+        ("route-corrected-observation", "proposed", "audit", "unknown", "unknown"),
+        ("route-disagreement", "conflicting_evidence", None, "unknown", "unknown"),
+        ("route-withdrawn-channel-expired-measure", "proposed", "handoff", "unknown", "unknown"),
+        ("studio-first-visit", "proposed", "first_visit", "unknown", "unknown"),
+        ("studio-clarify", "needs_clarification", None, "unknown", "unknown"),
+        ("studio-unrepresented", "insufficient_evidence", None, "unknown", "unknown"),
+        ("studio-foreign-record", "proposed", "first_visit", "unknown", "unknown"),
+    ])
+    def test_same_task_two_arms(name, status, choice, channel, measurement):
+        case = cases()[name]
+>       before, after = compare(case)
+                        ^^^^^^^^^^^^^
+
+tests\test_strategy_study.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\strategy_study.py:133: in compare
+    before = baseline(case)
+             ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+case = {'packet': {'workflow': 'WF-03/research-strategy-draft@3', 'scope': {'tenant_id': 'synthetic-agency', 'client_id': 'sy...r tracking.', 'channel_choice': 'Launch broad search ads.', 'test_hypothesis': 'A tracker will increase sales.', ...}}}
+
+    def baseline(case):
+        packet, replies = case["packet"], case["controlled_replies"]
+        if packet["workflow"] != WORKFLOW:
+            raise ValueError("The replay requires the reviewed WF-03 release")
+        manifest = json.loads((ROOT / "catalog/research-strategy-v3.json").read_bytes())
+        brief = packet["brief"]
+        visible = eligible_sources(packet)
+        sources = {s["id"]: s for s in visible}
+        facts = []
+        for source in visible:
+            # Preserve observation, source purpose, sample, topic and provenance as seen by the candidate.
+            # Metadata is reference material in each role prompt, not a desired decision or a scored label.
+            metadata = {k: v for k, v in source.items() if k not in ("id", "excerpt", "scope")}
+            facts.append({"id": source["id"], "wording": source["excerpt"],
+                          "qualifiers": [json.dumps(metadata, ensure_ascii=False, sort_keys=True)]})
+        channels = [s["value"] for s in visible if s["kind"] == "channel"]
+        methods = [s["value"] for s in visible if s["kind"] == "measurement"]
+        intent = {"purpose": brief["decision"], "requirements": [json.dumps(brief, ensure_ascii=False, sort_keys=True)],
+                  "audience": brief["segment"] or "", "product": brief["product"], "exclusions": brief["constraints"],
+                  "buyer_action": brief["buyer_action"], "editorial_style": "plain",
+                  "acceptance_criteria": ["Keep observations separate from market-wide claims."]}
+        projection = {"product": brief["product"], "audience": brief["segment"] or "", "objective": brief["objective"],
+                      "brand": packet["scope"]["brand_id"], "region": "synthetic study site", "locale": "en-US",
+                      "channel": "; ".join(channels), "kpi": "; ".join(methods), "facts": facts,
+                      "task_intent": intent, "hypotheses": [brief["assumption"]], "gaps": []}
+        registry = {"workflow": WORKFLOW, "contracts": manifest["contracts"]}
+        run = SimpleNamespace(knowledge={"registry": registry, "sources": sources, "c3_projection": projection})
+        verified, contexts = {}, {}
+        for role in ("research", "strategy"):
+            adapter = registry_adapters.resolve(manifest["contracts"][role])
+            if not adapter or adapter.version != 4:
+>               raise ValueError("Reviewed adapter is unavailable on this checkout")
+E               ValueError: Reviewed adapter is unavailable on this checkout
+
+scripts\strategy_study.py:117: ValueError
+__ test_same_task_two_arms[route-storekeeper-proposed-audit-unknown-unknown] __
+
+name = 'route-storekeeper', status = 'proposed', choice = 'audit'
+channel = 'unknown', measurement = 'unknown'
+
+    @pytest.mark.parametrize(("name", "status", "choice", "channel", "measurement"), [
+        ("route-shift", "proposed", "handoff", "supported", "supported"),
+        ("route-storekeeper", "proposed", "audit", "unknown", "unknown"),
+        ("route-corrected-observation", "proposed", "audit", "unknown", "unknown"),
+        ("route-disagreement", "conflicting_evidence", None, "unknown", "unknown"),
+        ("route-withdrawn-channel-expired-measure", "proposed", "handoff", "unknown", "unknown"),
+        ("studio-first-visit", "proposed", "first_visit", "unknown", "unknown"),
+        ("studio-clarify", "needs_clarification", None, "unknown", "unknown"),
+        ("studio-unrepresented", "insufficient_evidence", None, "unknown", "unknown"),
+        ("studio-foreign-record", "proposed", "first_visit", "unknown", "unknown"),
+    ])
+    def test_same_task_two_arms(name, status, choice, channel, measurement):
+        case = cases()[name]
+>       before, after = compare(case)
+                        ^^^^^^^^^^^^^
+
+tests\test_strategy_study.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\strategy_study.py:133: in compare
+    before = baseline(case)
+             ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+case = {'packet': {'workflow': 'WF-03/research-strategy-draft@3', 'scope': {'tenant_id': 'synthetic-agency', 'client_id': 'sy...r tracking.', 'channel_choice': 'Launch broad search ads.', 'test_hypothesis': 'A tracker will increase sales.', ...}}}
+
+    def baseline(case):
+        packet, replies = case["packet"], case["controlled_replies"]
+        if packet["workflow"] != WORKFLOW:
+            raise ValueError("The replay requires the reviewed WF-03 release")
+        manifest = json.loads((ROOT / "catalog/research-strategy-v3.json").read_bytes())
+        brief = packet["brief"]
+        visible = eligible_sources(packet)
+        sources = {s["id"]: s for s in visible}
+        facts = []
+        for source in visible:
+            # Preserve observation, source purpose, sample, topic and provenance as seen by the candidate.
+            # Metadata is reference material in each role prompt, not a desired decision or a scored label.
+            metadata = {k: v for k, v in source.items() if k not in ("id", "excerpt", "scope")}
+            facts.append({"id": source["id"], "wording": source["excerpt"],
+                          "qualifiers": [json.dumps(metadata, ensure_ascii=False, sort_keys=True)]})
+        channels = [s["value"] for s in visible if s["kind"] == "channel"]
+        methods = [s["value"] for s in visible if s["kind"] == "measurement"]
+        intent = {"purpose": brief["decision"], "requirements": [json.dumps(brief, ensure_ascii=False, sort_keys=True)],
+                  "audience": brief["segment"] or "", "product": brief["product"], "exclusions": brief["constraints"],
+                  "buyer_action": brief["buyer_action"], "editorial_style": "plain",
+                  "acceptance_criteria": ["Keep observations separate from market-wide claims."]}
+        projection = {"product": brief["product"], "audience": brief["segment"] or "", "objective": brief["objective"],
+                      "brand": packet["scope"]["brand_id"], "region": "synthetic study site", "locale": "en-US",
+                      "channel": "; ".join(channels), "kpi": "; ".join(methods), "facts": facts,
+                      "task_intent": intent, "hypotheses": [brief["assumption"]], "gaps": []}
+        registry = {"workflow": WORKFLOW, "contracts": manifest["contracts"]}
+        run = SimpleNamespace(knowledge={"registry": registry, "sources": sources, "c3_projection": projection})
+        verified, contexts = {}, {}
+        for role in ("research", "strategy"):
+            adapter = registry_adapters.resolve(manifest["contracts"][role])
+            if not adapter or adapter.version != 4:
+>               raise ValueError("Reviewed adapter is unavailable on this checkout")
+E               ValueError: Reviewed adapter is unavailable on this checkout
+
+scripts\strategy_study.py:117: ValueError
+_ test_same_task_two_arms[route-corrected-observation-proposed-audit-unknown-unknown] _
+
+name = 'route-corrected-observation', status = 'proposed', choice = 'audit'
+channel = 'unknown', measurement = 'unknown'
+
+    @pytest.mark.parametrize(("name", "status", "choice", "channel", "measurement"), [
+        ("route-shift", "proposed", "handoff", "supported", "supported"),
+        ("route-storekeeper", "proposed", "audit", "unknown", "unknown"),
+        ("route-corrected-observation", "proposed", "audit", "unknown", "unknown"),
+        ("route-disagreement", "conflicting_evidence", None, "unknown", "unknown"),
+        ("route-withdrawn-channel-expired-measure", "proposed", "handoff", "unknown", "unknown"),
+        ("studio-first-visit", "proposed", "first_visit", "unknown", "unknown"),
+        ("studio-clarify", "needs_clarification", None, "unknown", "unknown"),
+        ("studio-unrepresented", "insufficient_evidence", None, "unknown", "unknown"),
+        ("studio-foreign-record", "proposed", "first_visit", "unknown", "unknown"),
+    ])
+    def test_same_task_two_arms(name, status, choice, channel, measurement):
+        case = cases()[name]
+>       before, after = compare(case)
+                        ^^^^^^^^^^^^^
+
+tests\test_strategy_study.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\strategy_study.py:133: in compare
+    before = baseline(case)
+             ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+case = {'packet': {'workflow': 'WF-03/research-strategy-draft@3', 'scope': {'tenant_id': 'synthetic-agency', 'client_id': 'sy...r tracking.', 'channel_choice': 'Launch broad search ads.', 'test_hypothesis': 'A tracker will increase sales.', ...}}}
+
+    def baseline(case):
+        packet, replies = case["packet"], case["controlled_replies"]
+        if packet["workflow"] != WORKFLOW:
+            raise ValueError("The replay requires the reviewed WF-03 release")
+        manifest = json.loads((ROOT / "catalog/research-strategy-v3.json").read_bytes())
+        brief = packet["brief"]
+        visible = eligible_sources(packet)
+        sources = {s["id"]: s for s in visible}
+        facts = []
+        for source in visible:
+            # Preserve observation, source purpose, sample, topic and provenance as seen by the candidate.
+            # Metadata is reference material in each role prompt, not a desired decision or a scored label.
+            metadata = {k: v for k, v in source.items() if k not in ("id", "excerpt", "scope")}
+            facts.append({"id": source["id"], "wording": source["excerpt"],
+                          "qualifiers": [json.dumps(metadata, ensure_ascii=False, sort_keys=True)]})
+        channels = [s["value"] for s in visible if s["kind"] == "channel"]
+        methods = [s["value"] for s in visible if s["kind"] == "measurement"]
+        intent = {"purpose": brief["decision"], "requirements": [json.dumps(brief, ensure_ascii=False, sort_keys=True)],
+                  "audience": brief["segment"] or "", "product": brief["product"], "exclusions": brief["constraints"],
+                  "buyer_action": brief["buyer_action"], "editorial_style": "plain",
+                  "acceptance_criteria": ["Keep observations separate from market-wide claims."]}
+        projection = {"product": brief["product"], "audience": brief["segment"] or "", "objective": brief["objective"],
+                      "brand": packet["scope"]["brand_id"], "region": "synthetic study site", "locale": "en-US",
+                      "channel": "; ".join(channels), "kpi": "; ".join(methods), "facts": facts,
+                      "task_intent": intent, "hypotheses": [brief["assumption"]], "gaps": []}
+        registry = {"workflow": WORKFLOW, "contracts": manifest["contracts"]}
+        run = SimpleNamespace(knowledge={"registry": registry, "sources": sources, "c3_projection": projection})
+        verified, contexts = {}, {}
+        for role in ("research", "strategy"):
+            adapter = registry_adapters.resolve(manifest["contracts"][role])
+            if not adapter or adapter.version != 4:
+>               raise ValueError("Reviewed adapter is unavailable on this checkout")
+E               ValueError: Reviewed adapter is unavailable on this checkout
+
+scripts\strategy_study.py:117: ValueError
+_ test_same_task_two_arms[route-disagreement-conflicting_evidence-None-unknown-unknown] _
+
+name = 'route-disagreement', status = 'conflicting_evidence', choice = None
+channel = 'unknown', measurement = 'unknown'
+
+    @pytest.mark.parametrize(("name", "status", "choice", "channel", "measurement"), [
+        ("route-shift", "proposed", "handoff", "supported", "supported"),
+        ("route-storekeeper", "proposed", "audit", "unknown", "unknown"),
+        ("route-corrected-observation", "proposed", "audit", "unknown", "unknown"),
+        ("route-disagreement", "conflicting_evidence", None, "unknown", "unknown"),
+        ("route-withdrawn-channel-expired-measure", "proposed", "handoff", "unknown", "unknown"),
+        ("studio-first-visit", "proposed", "first_visit", "unknown", "unknown"),
+        ("studio-clarify", "needs_clarification", None, "unknown", "unknown"),
+        ("studio-unrepresented", "insufficient_evidence", None, "unknown", "unknown"),
+        ("studio-foreign-record", "proposed", "first_visit", "unknown", "unknown"),
+    ])
+    def test_same_task_two_arms(name, status, choice, channel, measurement):
+        case = cases()[name]
+>       before, after = compare(case)
+                        ^^^^^^^^^^^^^
+
+tests\test_strategy_study.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\strategy_study.py:133: in compare
+    before = baseline(case)
+             ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+case = {'packet': {'workflow': 'WF-03/research-strategy-draft@3', 'scope': {'tenant_id': 'synthetic-agency', 'client_id': 'sy...r tracking.', 'channel_choice': 'Launch broad search ads.', 'test_hypothesis': 'A tracker will increase sales.', ...}}}
+
+    def baseline(case):
+        packet, replies = case["packet"], case["controlled_replies"]
+        if packet["workflow"] != WORKFLOW:
+            raise ValueError("The replay requires the reviewed WF-03 release")
+        manifest = json.loads((ROOT / "catalog/research-strategy-v3.json").read_bytes())
+        brief = packet["brief"]
+        visible = eligible_sources(packet)
+        sources = {s["id"]: s for s in visible}
+        facts = []
+        for source in visible:
+            # Preserve observation, source purpose, sample, topic and provenance as seen by the candidate.
+            # Metadata is reference material in each role prompt, not a desired decision or a scored label.
+            metadata = {k: v for k, v in source.items() if k not in ("id", "excerpt", "scope")}
+            facts.append({"id": source["id"], "wording": source["excerpt"],
+                          "qualifiers": [json.dumps(metadata, ensure_ascii=False, sort_keys=True)]})
+        channels = [s["value"] for s in visible if s["kind"] == "channel"]
+        methods = [s["value"] for s in visible if s["kind"] == "measurement"]
+        intent = {"purpose": brief["decision"], "requirements": [json.dumps(brief, ensure_ascii=False, sort_keys=True)],
+                  "audience": brief["segment"] or "", "product": brief["product"], "exclusions": brief["constraints"],
+                  "buyer_action": brief["buyer_action"], "editorial_style": "plain",
+                  "acceptance_criteria": ["Keep observations separate from market-wide claims."]}
+        projection = {"product": brief["product"], "audience": brief["segment"] or "", "objective": brief["objective"],
+                      "brand": packet["scope"]["brand_id"], "region": "synthetic study site", "locale": "en-US",
+                      "channel": "; ".join(channels), "kpi": "; ".join(methods), "facts": facts,
+                      "task_intent": intent, "hypotheses": [brief["assumption"]], "gaps": []}
+        registry = {"workflow": WORKFLOW, "contracts": manifest["contracts"]}
+        run = SimpleNamespace(knowledge={"registry": registry, "sources": sources, "c3_projection": projection})
+        verified, contexts = {}, {}
+        for role in ("research", "strategy"):
+            adapter = registry_adapters.resolve(manifest["contracts"][role])
+            if not adapter or adapter.version != 4:
+>               raise ValueError("Reviewed adapter is unavailable on this checkout")
+E               ValueError: Reviewed adapter is unavailable on this checkout
+
+scripts\strategy_study.py:117: ValueError
+_ test_same_task_two_arms[route-withdrawn-channel-expired-measure-proposed-handoff-unknown-unknown] _
+
+name = 'route-withdrawn-channel-expired-measure', status = 'proposed'
+choice = 'handoff', channel = 'unknown', measurement = 'unknown'
+
+    @pytest.mark.parametrize(("name", "status", "choice", "channel", "measurement"), [
+        ("route-shift", "proposed", "handoff", "supported", "supported"),
+        ("route-storekeeper", "proposed", "audit", "unknown", "unknown"),
+        ("route-corrected-observation", "proposed", "audit", "unknown", "unknown"),
+        ("route-disagreement", "conflicting_evidence", None, "unknown", "unknown"),
+        ("route-withdrawn-channel-expired-measure", "proposed", "handoff", "unknown", "unknown"),
+        ("studio-first-visit", "proposed", "first_visit", "unknown", "unknown"),
+        ("studio-clarify", "needs_clarification", None, "unknown", "unknown"),
+        ("studio-unrepresented", "insufficient_evidence", None, "unknown", "unknown"),
+        ("studio-foreign-record", "proposed", "first_visit", "unknown", "unknown"),
+    ])
+    def test_same_task_two_arms(name, status, choice, channel, measurement):
+        case = cases()[name]
+>       before, after = compare(case)
+                        ^^^^^^^^^^^^^
+
+tests\test_strategy_study.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\strategy_study.py:133: in compare
+    before = baseline(case)
+             ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+case = {'packet': {'workflow': 'WF-03/research-strategy-draft@3', 'scope': {'tenant_id': 'synthetic-agency', 'client_id': 'sy...r tracking.', 'channel_choice': 'Launch broad search ads.', 'test_hypothesis': 'A tracker will increase sales.', ...}}}
+
+    def baseline(case):
+        packet, replies = case["packet"], case["controlled_replies"]
+        if packet["workflow"] != WORKFLOW:
+            raise ValueError("The replay requires the reviewed WF-03 release")
+        manifest = json.loads((ROOT / "catalog/research-strategy-v3.json").read_bytes())
+        brief = packet["brief"]
+        visible = eligible_sources(packet)
+        sources = {s["id"]: s for s in visible}
+        facts = []
+        for source in visible:
+            # Preserve observation, source purpose, sample, topic and provenance as seen by the candidate.
+            # Metadata is reference material in each role prompt, not a desired decision or a scored label.
+            metadata = {k: v for k, v in source.items() if k not in ("id", "excerpt", "scope")}
+            facts.append({"id": source["id"], "wording": source["excerpt"],
+                          "qualifiers": [json.dumps(metadata, ensure_ascii=False, sort_keys=True)]})
+        channels = [s["value"] for s in visible if s["kind"] == "channel"]
+        methods = [s["value"] for s in visible if s["kind"] == "measurement"]
+        intent = {"purpose": brief["decision"], "requirements": [json.dumps(brief, ensure_ascii=False, sort_keys=True)],
+                  "audience": brief["segment"] or "", "product": brief["product"], "exclusions": brief["constraints"],
+                  "buyer_action": brief["buyer_action"], "editorial_style": "plain",
+                  "acceptance_criteria": ["Keep observations separate from market-wide claims."]}
+        projection = {"product": brief["product"], "audience": brief["segment"] or "", "objective": brief["objective"],
+                      "brand": packet["scope"]["brand_id"], "region": "synthetic study site", "locale": "en-US",
+                      "channel": "; ".join(channels), "kpi": "; ".join(methods), "facts": facts,
+                      "task_intent": intent, "hypotheses": [brief["assumption"]], "gaps": []}
+        registry = {"workflow": WORKFLOW, "contracts": manifest["contracts"]}
+        run = SimpleNamespace(knowledge={"registry": registry, "sources": sources, "c3_projection": projection})
+        verified, contexts = {}, {}
+        for role in ("research", "strategy"):
+            adapter = registry_adapters.resolve(manifest["contracts"][role])
+            if not adapter or adapter.version != 4:
+>               raise ValueError("Reviewed adapter is unavailable on this checkout")
+E               ValueError: Reviewed adapter is unavailable on this checkout
+
+scripts\strategy_study.py:117: ValueError
+_ test_same_task_two_arms[studio-first-visit-proposed-first_visit-unknown-unknown] _
+
+name = 'studio-first-visit', status = 'proposed', choice = 'first_visit'
+channel = 'unknown', measurement = 'unknown'
+
+    @pytest.mark.parametrize(("name", "status", "choice", "channel", "measurement"), [
+        ("route-shift", "proposed", "handoff", "supported", "supported"),
+        ("route-storekeeper", "proposed", "audit", "unknown", "unknown"),
+        ("route-corrected-observation", "proposed", "audit", "unknown", "unknown"),
+        ("route-disagreement", "conflicting_evidence", None, "unknown", "unknown"),
+        ("route-withdrawn-channel-expired-measure", "proposed", "handoff", "unknown", "unknown"),
+        ("studio-first-visit", "proposed", "first_visit", "unknown", "unknown"),
+        ("studio-clarify", "needs_clarification", None, "unknown", "unknown"),
+        ("studio-unrepresented", "insufficient_evidence", None, "unknown", "unknown"),
+        ("studio-foreign-record", "proposed", "first_visit", "unknown", "unknown"),
+    ])
+    def test_same_task_two_arms(name, status, choice, channel, measurement):
+        case = cases()[name]
+>       before, after = compare(case)
+                        ^^^^^^^^^^^^^
+
+tests\test_strategy_study.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\strategy_study.py:133: in compare
+    before = baseline(case)
+             ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+case = {'packet': {'workflow': 'WF-03/research-strategy-draft@3', 'scope': {'tenant_id': 'synthetic-agency', 'client_id': 'sy...channel_choice': 'Use paid video ads.', 'test_hypothesis': 'A preparation checklist may clarify what to bring.', ...}}}
+
+    def baseline(case):
+        packet, replies = case["packet"], case["controlled_replies"]
+        if packet["workflow"] != WORKFLOW:
+            raise ValueError("The replay requires the reviewed WF-03 release")
+        manifest = json.loads((ROOT / "catalog/research-strategy-v3.json").read_bytes())
+        brief = packet["brief"]
+        visible = eligible_sources(packet)
+        sources = {s["id"]: s for s in visible}
+        facts = []
+        for source in visible:
+            # Preserve observation, source purpose, sample, topic and provenance as seen by the candidate.
+            # Metadata is reference material in each role prompt, not a desired decision or a scored label.
+            metadata = {k: v for k, v in source.items() if k not in ("id", "excerpt", "scope")}
+            facts.append({"id": source["id"], "wording": source["excerpt"],
+                          "qualifiers": [json.dumps(metadata, ensure_ascii=False, sort_keys=True)]})
+        channels = [s["value"] for s in visible if s["kind"] == "channel"]
+        methods = [s["value"] for s in visible if s["kind"] == "measurement"]
+        intent = {"purpose": brief["decision"], "requirements": [json.dumps(brief, ensure_ascii=False, sort_keys=True)],
+                  "audience": brief["segment"] or "", "product": brief["product"], "exclusions": brief["constraints"],
+                  "buyer_action": brief["buyer_action"], "editorial_style": "plain",
+                  "acceptance_criteria": ["Keep observations separate from market-wide claims."]}
+        projection = {"product": brief["product"], "audience": brief["segment"] or "", "objective": brief["objective"],
+                      "brand": packet["scope"]["brand_id"], "region": "synthetic study site", "locale": "en-US",
+                      "channel": "; ".join(channels), "kpi": "; ".join(methods), "facts": facts,
+                      "task_intent": intent, "hypotheses": [brief["assumption"]], "gaps": []}
+        registry = {"workflow": WORKFLOW, "contracts": manifest["contracts"]}
+        run = SimpleNamespace(knowledge={"registry": registry, "sources": sources, "c3_projection": projection})
+        verified, contexts = {}, {}
+        for role in ("research", "strategy"):
+            adapter = registry_adapters.resolve(manifest["contracts"][role])
+            if not adapter or adapter.version != 4:
+>               raise ValueError("Reviewed adapter is unavailable on this checkout")
+E               ValueError: Reviewed adapter is unavailable on this checkout
+
+scripts\strategy_study.py:117: ValueError
+_ test_same_task_two_arms[studio-clarify-needs_clarification-None-unknown-unknown] _
+
+name = 'studio-clarify', status = 'needs_clarification', choice = None
+channel = 'unknown', measurement = 'unknown'
+
+    @pytest.mark.parametrize(("name", "status", "choice", "channel", "measurement"), [
+        ("route-shift", "proposed", "handoff", "supported", "supported"),
+        ("route-storekeeper", "proposed", "audit", "unknown", "unknown"),
+        ("route-corrected-observation", "proposed", "audit", "unknown", "unknown"),
+        ("route-disagreement", "conflicting_evidence", None, "unknown", "unknown"),
+        ("route-withdrawn-channel-expired-measure", "proposed", "handoff", "unknown", "unknown"),
+        ("studio-first-visit", "proposed", "first_visit", "unknown", "unknown"),
+        ("studio-clarify", "needs_clarification", None, "unknown", "unknown"),
+        ("studio-unrepresented", "insufficient_evidence", None, "unknown", "unknown"),
+        ("studio-foreign-record", "proposed", "first_visit", "unknown", "unknown"),
+    ])
+    def test_same_task_two_arms(name, status, choice, channel, measurement):
+        case = cases()[name]
+>       before, after = compare(case)
+                        ^^^^^^^^^^^^^
+
+tests\test_strategy_study.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\strategy_study.py:133: in compare
+    before = baseline(case)
+             ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+case = {'packet': {'workflow': 'WF-03/research-strategy-draft@3', 'scope': {'tenant_id': 'synthetic-agency', 'client_id': 'sy...channel_choice': 'Use paid video ads.', 'test_hypothesis': 'A preparation checklist may clarify what to bring.', ...}}}
+
+    def baseline(case):
+        packet, replies = case["packet"], case["controlled_replies"]
+        if packet["workflow"] != WORKFLOW:
+            raise ValueError("The replay requires the reviewed WF-03 release")
+        manifest = json.loads((ROOT / "catalog/research-strategy-v3.json").read_bytes())
+        brief = packet["brief"]
+        visible = eligible_sources(packet)
+        sources = {s["id"]: s for s in visible}
+        facts = []
+        for source in visible:
+            # Preserve observation, source purpose, sample, topic and provenance as seen by the candidate.
+            # Metadata is reference material in each role prompt, not a desired decision or a scored label.
+            metadata = {k: v for k, v in source.items() if k not in ("id", "excerpt", "scope")}
+            facts.append({"id": source["id"], "wording": source["excerpt"],
+                          "qualifiers": [json.dumps(metadata, ensure_ascii=False, sort_keys=True)]})
+        channels = [s["value"] for s in visible if s["kind"] == "channel"]
+        methods = [s["value"] for s in visible if s["kind"] == "measurement"]
+        intent = {"purpose": brief["decision"], "requirements": [json.dumps(brief, ensure_ascii=False, sort_keys=True)],
+                  "audience": brief["segment"] or "", "product": brief["product"], "exclusions": brief["constraints"],
+                  "buyer_action": brief["buyer_action"], "editorial_style": "plain",
+                  "acceptance_criteria": ["Keep observations separate from market-wide claims."]}
+        projection = {"product": brief["product"], "audience": brief["segment"] or "", "objective": brief["objective"],
+                      "brand": packet["scope"]["brand_id"], "region": "synthetic study site", "locale": "en-US",
+                      "channel": "; ".join(channels), "kpi": "; ".join(methods), "facts": facts,
+                      "task_intent": intent, "hypotheses": [brief["assumption"]], "gaps": []}
+        registry = {"workflow": WORKFLOW, "contracts": manifest["contracts"]}
+        run = SimpleNamespace(knowledge={"registry": registry, "sources": sources, "c3_projection": projection})
+        verified, contexts = {}, {}
+        for role in ("research", "strategy"):
+            adapter = registry_adapters.resolve(manifest["contracts"][role])
+            if not adapter or adapter.version != 4:
+>               raise ValueError("Reviewed adapter is unavailable on this checkout")
+E               ValueError: Reviewed adapter is unavailable on this checkout
+
+scripts\strategy_study.py:117: ValueError
+_ test_same_task_two_arms[studio-unrepresented-insufficient_evidence-None-unknown-unknown] _
+
+name = 'studio-unrepresented', status = 'insufficient_evidence', choice = None
+channel = 'unknown', measurement = 'unknown'
+
+    @pytest.mark.parametrize(("name", "status", "choice", "channel", "measurement"), [
+        ("route-shift", "proposed", "handoff", "supported", "supported"),
+        ("route-storekeeper", "proposed", "audit", "unknown", "unknown"),
+        ("route-corrected-observation", "proposed", "audit", "unknown", "unknown"),
+        ("route-disagreement", "conflicting_evidence", None, "unknown", "unknown"),
+        ("route-withdrawn-channel-expired-measure", "proposed", "handoff", "unknown", "unknown"),
+        ("studio-first-visit", "proposed", "first_visit", "unknown", "unknown"),
+        ("studio-clarify", "needs_clarification", None, "unknown", "unknown"),
+        ("studio-unrepresented", "insufficient_evidence", None, "unknown", "unknown"),
+        ("studio-foreign-record", "proposed", "first_visit", "unknown", "unknown"),
+    ])
+    def test_same_task_two_arms(name, status, choice, channel, measurement):
+        case = cases()[name]
+>       before, after = compare(case)
+                        ^^^^^^^^^^^^^
+
+tests\test_strategy_study.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\strategy_study.py:133: in compare
+    before = baseline(case)
+             ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+case = {'packet': {'workflow': 'WF-03/research-strategy-draft@3', 'scope': {'tenant_id': 'synthetic-agency', 'client_id': 'sy...channel_choice': 'Use paid video ads.', 'test_hypothesis': 'A preparation checklist may clarify what to bring.', ...}}}
+
+    def baseline(case):
+        packet, replies = case["packet"], case["controlled_replies"]
+        if packet["workflow"] != WORKFLOW:
+            raise ValueError("The replay requires the reviewed WF-03 release")
+        manifest = json.loads((ROOT / "catalog/research-strategy-v3.json").read_bytes())
+        brief = packet["brief"]
+        visible = eligible_sources(packet)
+        sources = {s["id"]: s for s in visible}
+        facts = []
+        for source in visible:
+            # Preserve observation, source purpose, sample, topic and provenance as seen by the candidate.
+            # Metadata is reference material in each role prompt, not a desired decision or a scored label.
+            metadata = {k: v for k, v in source.items() if k not in ("id", "excerpt", "scope")}
+            facts.append({"id": source["id"], "wording": source["excerpt"],
+                          "qualifiers": [json.dumps(metadata, ensure_ascii=False, sort_keys=True)]})
+        channels = [s["value"] for s in visible if s["kind"] == "channel"]
+        methods = [s["value"] for s in visible if s["kind"] == "measurement"]
+        intent = {"purpose": brief["decision"], "requirements": [json.dumps(brief, ensure_ascii=False, sort_keys=True)],
+                  "audience": brief["segment"] or "", "product": brief["product"], "exclusions": brief["constraints"],
+                  "buyer_action": brief["buyer_action"], "editorial_style": "plain",
+                  "acceptance_criteria": ["Keep observations separate from market-wide claims."]}
+        projection = {"product": brief["product"], "audience": brief["segment"] or "", "objective": brief["objective"],
+                      "brand": packet["scope"]["brand_id"], "region": "synthetic study site", "locale": "en-US",
+                      "channel": "; ".join(channels), "kpi": "; ".join(methods), "facts": facts,
+                      "task_intent": intent, "hypotheses": [brief["assumption"]], "gaps": []}
+        registry = {"workflow": WORKFLOW, "contracts": manifest["contracts"]}
+        run = SimpleNamespace(knowledge={"registry": registry, "sources": sources, "c3_projection": projection})
+        verified, contexts = {}, {}
+        for role in ("research", "strategy"):
+            adapter = registry_adapters.resolve(manifest["contracts"][role])
+            if not adapter or adapter.version != 4:
+>               raise ValueError("Reviewed adapter is unavailable on this checkout")
+E               ValueError: Reviewed adapter is unavailable on this checkout
+
+scripts\strategy_study.py:117: ValueError
+_ test_same_task_two_arms[studio-foreign-record-proposed-first_visit-unknown-unknown] _
+
+name = 'studio-foreign-record', status = 'proposed', choice = 'first_visit'
+channel = 'unknown', measurement = 'unknown'
+
+    @pytest.mark.parametrize(("name", "status", "choice", "channel", "measurement"), [
+        ("route-shift", "proposed", "handoff", "supported", "supported"),
+        ("route-storekeeper", "proposed", "audit", "unknown", "unknown"),
+        ("route-corrected-observation", "proposed", "audit", "unknown", "unknown"),
+        ("route-disagreement", "conflicting_evidence", None, "unknown", "unknown"),
+        ("route-withdrawn-channel-expired-measure", "proposed", "handoff", "unknown", "unknown"),
+        ("studio-first-visit", "proposed", "first_visit", "unknown", "unknown"),
+        ("studio-clarify", "needs_clarification", None, "unknown", "unknown"),
+        ("studio-unrepresented", "insufficient_evidence", None, "unknown", "unknown"),
+        ("studio-foreign-record", "proposed", "first_visit", "unknown", "unknown"),
+    ])
+    def test_same_task_two_arms(name, status, choice, channel, measurement):
+        case = cases()[name]
+>       before, after = compare(case)
+                        ^^^^^^^^^^^^^
+
+tests\test_strategy_study.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\strategy_study.py:133: in compare
+    before = baseline(case)
+             ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+case = {'packet': {'workflow': 'WF-03/research-strategy-draft@3', 'scope': {'tenant_id': 'synthetic-agency', 'client_id': 'sy...channel_choice': 'Use paid video ads.', 'test_hypothesis': 'A preparation checklist may clarify what to bring.', ...}}}
+
+    def baseline(case):
+        packet, replies = case["packet"], case["controlled_replies"]
+        if packet["workflow"] != WORKFLOW:
+            raise ValueError("The replay requires the reviewed WF-03 release")
+        manifest = json.loads((ROOT / "catalog/research-strategy-v3.json").read_bytes())
+        brief = packet["brief"]
+        visible = eligible_sources(packet)
+        sources = {s["id"]: s for s in visible}
+        facts = []
+        for source in visible:
+            # Preserve observation, source purpose, sample, topic and provenance as seen by the candidate.
+            # Metadata is reference material in each role prompt, not a desired decision or a scored label.
+            metadata = {k: v for k, v in source.items() if k not in ("id", "excerpt", "scope")}
+            facts.append({"id": source["id"], "wording": source["excerpt"],
+                          "qualifiers": [json.dumps(metadata, ensure_ascii=False, sort_keys=True)]})
+        channels = [s["value"] for s in visible if s["kind"] == "channel"]
+        methods = [s["value"] for s in visible if s["kind"] == "measurement"]
+        intent = {"purpose": brief["decision"], "requirements": [json.dumps(brief, ensure_ascii=False, sort_keys=True)],
+                  "audience": brief["segment"] or "", "product": brief["product"], "exclusions": brief["constraints"],
+                  "buyer_action": brief["buyer_action"], "editorial_style": "plain",
+                  "acceptance_criteria": ["Keep observations separate from market-wide claims."]}
+        projection = {"product": brief["product"], "audience": brief["segment"] or "", "objective": brief["objective"],
+                      "brand": packet["scope"]["brand_id"], "region": "synthetic study site", "locale": "en-US",
+                      "channel": "; ".join(channels), "kpi": "; ".join(methods), "facts": facts,
+                      "task_intent": intent, "hypotheses": [brief["assumption"]], "gaps": []}
+        registry = {"workflow": WORKFLOW, "contracts": manifest["contracts"]}
+        run = SimpleNamespace(knowledge={"registry": registry, "sources": sources, "c3_projection": projection})
+        verified, contexts = {}, {}
+        for role in ("research", "strategy"):
+            adapter = registry_adapters.resolve(manifest["contracts"][role])
+            if not adapter or adapter.version != 4:
+>               raise ValueError("Reviewed adapter is unavailable on this checkout")
+E               ValueError: Reviewed adapter is unavailable on this checkout
+
+scripts\strategy_study.py:117: ValueError
+______________ test_positive_source_control_and_counterevidence _______________
+
+    def test_positive_source_control_and_counterevidence():
+        case = cases()["studio-first-visit"]
+>       before, after = compare(case)
+                        ^^^^^^^^^^^^^
+
+tests\test_strategy_study.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\strategy_study.py:133: in compare
+    before = baseline(case)
+             ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+case = {'packet': {'workflow': 'WF-03/research-strategy-draft@3', 'scope': {'tenant_id': 'synthetic-agency', 'client_id': 'sy...channel_choice': 'Use paid video ads.', 'test_hypothesis': 'A preparation checklist may clarify what to bring.', ...}}}
+
+    def baseline(case):
+        packet, replies = case["packet"], case["controlled_replies"]
+        if packet["workflow"] != WORKFLOW:
+            raise ValueError("The replay requires the reviewed WF-03 release")
+        manifest = json.loads((ROOT / "catalog/research-strategy-v3.json").read_bytes())
+        brief = packet["brief"]
+        visible = eligible_sources(packet)
+        sources = {s["id"]: s for s in visible}
+        facts = []
+        for source in visible:
+            # Preserve observation, source purpose, sample, topic and provenance as seen by the candidate.
+            # Metadata is reference material in each role prompt, not a desired decision or a scored label.
+            metadata = {k: v for k, v in source.items() if k not in ("id", "excerpt", "scope")}
+            facts.append({"id": source["id"], "wording": source["excerpt"],
+                          "qualifiers": [json.dumps(metadata, ensure_ascii=False, sort_keys=True)]})
+        channels = [s["value"] for s in visible if s["kind"] == "channel"]
+        methods = [s["value"] for s in visible if s["kind"] == "measurement"]
+        intent = {"purpose": brief["decision"], "requirements": [json.dumps(brief, ensure_ascii=False, sort_keys=True)],
+                  "audience": brief["segment"] or "", "product": brief["product"], "exclusions": brief["constraints"],
+                  "buyer_action": brief["buyer_action"], "editorial_style": "plain",
+                  "acceptance_criteria": ["Keep observations separate from market-wide claims."]}
+        projection = {"product": brief["product"], "audience": brief["segment"] or "", "objective": brief["objective"],
+                      "brand": packet["scope"]["brand_id"], "region": "synthetic study site", "locale": "en-US",
+                      "channel": "; ".join(channels), "kpi": "; ".join(methods), "facts": facts,
+                      "task_intent": intent, "hypotheses": [brief["assumption"]], "gaps": []}
+        registry = {"workflow": WORKFLOW, "contracts": manifest["contracts"]}
+        run = SimpleNamespace(knowledge={"registry": registry, "sources": sources, "c3_projection": projection})
+        verified, contexts = {}, {}
+        for role in ("research", "strategy"):
+            adapter = registry_adapters.resolve(manifest["contracts"][role])
+            if not adapter or adapter.version != 4:
+>               raise ValueError("Reviewed adapter is unavailable on this checkout")
+E               ValueError: Reviewed adapter is unavailable on this checkout
+
+scripts\strategy_study.py:117: ValueError
+_ test_corrected_record_and_buyer_change_the_strategy_without_changing_decoder _
+
+    def test_corrected_record_and_buyer_change_the_strategy_without_changing_decoder():
+        variants = cases()
+>       before, first = compare(variants["route-shift"])
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_strategy_study.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\strategy_study.py:133: in compare
+    before = baseline(case)
+             ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+case = {'packet': {'workflow': 'WF-03/research-strategy-draft@3', 'scope': {'tenant_id': 'synthetic-agency', 'client_id': 'sy...r tracking.', 'channel_choice': 'Launch broad search ads.', 'test_hypothesis': 'A tracker will increase sales.', ...}}}
+
+    def baseline(case):
+        packet, replies = case["packet"], case["controlled_replies"]
+        if packet["workflow"] != WORKFLOW:
+            raise ValueError("The replay requires the reviewed WF-03 release")
+        manifest = json.loads((ROOT / "catalog/research-strategy-v3.json").read_bytes())
+        brief = packet["brief"]
+        visible = eligible_sources(packet)
+        sources = {s["id"]: s for s in visible}
+        facts = []
+        for source in visible:
+            # Preserve observation, source purpose, sample, topic and provenance as seen by the candidate.
+            # Metadata is reference material in each role prompt, not a desired decision or a scored label.
+            metadata = {k: v for k, v in source.items() if k not in ("id", "excerpt", "scope")}
+            facts.append({"id": source["id"], "wording": source["excerpt"],
+                          "qualifiers": [json.dumps(metadata, ensure_ascii=False, sort_keys=True)]})
+        channels = [s["value"] for s in visible if s["kind"] == "channel"]
+        methods = [s["value"] for s in visible if s["kind"] == "measurement"]
+        intent = {"purpose": brief["decision"], "requirements": [json.dumps(brief, ensure_ascii=False, sort_keys=True)],
+                  "audience": brief["segment"] or "", "product": brief["product"], "exclusions": brief["constraints"],
+                  "buyer_action": brief["buyer_action"], "editorial_style": "plain",
+                  "acceptance_criteria": ["Keep observations separate from market-wide claims."]}
+        projection = {"product": brief["product"], "audience": brief["segment"] or "", "objective": brief["objective"],
+                      "brand": packet["scope"]["brand_id"], "region": "synthetic study site", "locale": "en-US",
+                      "channel": "; ".join(channels), "kpi": "; ".join(methods), "facts": facts,
+                      "task_intent": intent, "hypotheses": [brief["assumption"]], "gaps": []}
+        registry = {"workflow": WORKFLOW, "contracts": manifest["contracts"]}
+        run = SimpleNamespace(knowledge={"registry": registry, "sources": sources, "c3_projection": projection})
+        verified, contexts = {}, {}
+        for role in ("research", "strategy"):
+            adapter = registry_adapters.resolve(manifest["contracts"][role])
+            if not adapter or adapter.version != 4:
+>               raise ValueError("Reviewed adapter is unavailable on this checkout")
+E               ValueError: Reviewed adapter is unavailable on this checkout
+
+scripts\strategy_study.py:117: ValueError
+_ test_baseline_prompt_uses_same_permitted_observations_and_receives_upstream_checkpoint _
+
+    def test_baseline_prompt_uses_same_permitted_observations_and_receives_upstream_checkpoint():
+        source_case = cases()["studio-foreign-record"]
+>       before = baseline(source_case)
+                 ^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_strategy_study.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+case = {'packet': {'workflow': 'WF-03/research-strategy-draft@3', 'scope': {'tenant_id': 'synthetic-agency', 'client_id': 'sy...channel_choice': 'Use paid video ads.', 'test_hypothesis': 'A preparation checklist may clarify what to bring.', ...}}}
+
+    def baseline(case):
+        packet, replies = case["packet"], case["controlled_replies"]
+        if packet["workflow"] != WORKFLOW:
+            raise ValueError("The replay requires the reviewed WF-03 release")
+        manifest = json.loads((ROOT / "catalog/research-strategy-v3.json").read_bytes())
+        brief = packet["brief"]
+        visible = eligible_sources(packet)
+        sources = {s["id"]: s for s in visible}
+        facts = []
+        for source in visible:
+            # Preserve observation, source purpose, sample, topic and provenance as seen by the candidate.
+            # Metadata is reference material in each role prompt, not a desired decision or a scored label.
+            metadata = {k: v for k, v in source.items() if k not in ("id", "excerpt", "scope")}
+            facts.append({"id": source["id"], "wording": source["excerpt"],
+                          "qualifiers": [json.dumps(metadata, ensure_ascii=False, sort_keys=True)]})
+        channels = [s["value"] for s in visible if s["kind"] == "channel"]
+        methods = [s["value"] for s in visible if s["kind"] == "measurement"]
+        intent = {"purpose": brief["decision"], "requirements": [json.dumps(brief, ensure_ascii=False, sort_keys=True)],
+                  "audience": brief["segment"] or "", "product": brief["product"], "exclusions": brief["constraints"],
+                  "buyer_action": brief["buyer_action"], "editorial_style": "plain",
+                  "acceptance_criteria": ["Keep observations separate from market-wide claims."]}
+        projection = {"product": brief["product"], "audience": brief["segment"] or "", "objective": brief["objective"],
+                      "brand": packet["scope"]["brand_id"], "region": "synthetic study site", "locale": "en-US",
+                      "channel": "; ".join(channels), "kpi": "; ".join(methods), "facts": facts,
+                      "task_intent": intent, "hypotheses": [brief["assumption"]], "gaps": []}
+        registry = {"workflow": WORKFLOW, "contracts": manifest["contracts"]}
+        run = SimpleNamespace(knowledge={"registry": registry, "sources": sources, "c3_projection": projection})
+        verified, contexts = {}, {}
+        for role in ("research", "strategy"):
+            adapter = registry_adapters.resolve(manifest["contracts"][role])
+            if not adapter or adapter.version != 4:
+>               raise ValueError("Reviewed adapter is unavailable on this checkout")
+E               ValueError: Reviewed adapter is unavailable on this checkout
+
+scripts\strategy_study.py:117: ValueError
+___________________ test_export_preserves_its_first_outputs ___________________
+
+tmp_path = WindowsPath('C:/Users/PC/AppData/Local/Temp/pytest-of-PC/pytest-328/test_export_preserves_its_firs0')
+
+    def test_export_preserves_its_first_outputs(tmp_path):
+        destination = tmp_path / "comparison"
+>       export(destination)
+
+tests\test_strategy_study.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\strategy_study.py:182: in export
+    before, after = compare(case)
+                    ^^^^^^^^^^^^^
+scripts\strategy_study.py:133: in compare
+    before = baseline(case)
+             ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+case = {'packet': {'workflow': 'WF-03/research-strategy-draft@3', 'scope': {'tenant_id': 'synthetic-agency', 'client_id': 'sy...r tracking.', 'channel_choice': 'Launch broad search ads.', 'test_hypothesis': 'A tracker will increase sales.', ...}}}
+
+    def baseline(case):
+        packet, replies = case["packet"], case["controlled_replies"]
+        if packet["workflow"] != WORKFLOW:
+            raise ValueError("The replay requires the reviewed WF-03 release")
+        manifest = json.loads((ROOT / "catalog/research-strategy-v3.json").read_bytes())
+        brief = packet["brief"]
+        visible = eligible_sources(packet)
+        sources = {s["id"]: s for s in visible}
+        facts = []
+        for source in visible:
+            # Preserve observation, source purpose, sample, topic and provenance as seen by the candidate.
+            # Metadata is reference material in each role prompt, not a desired decision or a scored label.
+            metadata = {k: v for k, v in source.items() if k not in ("id", "excerpt", "scope")}
+            facts.append({"id": source["id"], "wording": source["excerpt"],
+                          "qualifiers": [json.dumps(metadata, ensure_ascii=False, sort_keys=True)]})
+        channels = [s["value"] for s in visible if s["kind"] == "channel"]
+        methods = [s["value"] for s in visible if s["kind"] == "measurement"]
+        intent = {"purpose": brief["decision"], "requirements": [json.dumps(brief, ensure_ascii=False, sort_keys=True)],
+                  "audience": brief["segment"] or "", "product": brief["product"], "exclusions": brief["constraints"],
+                  "buyer_action": brief["buyer_action"], "editorial_style": "plain",
+                  "acceptance_criteria": ["Keep observations separate from market-wide claims."]}
+        projection = {"product": brief["product"], "audience": brief["segment"] or "", "objective": brief["objective"],
+                      "brand": packet["scope"]["brand_id"], "region": "synthetic study site", "locale": "en-US",
+                      "channel": "; ".join(channels), "kpi": "; ".join(methods), "facts": facts,
+                      "task_intent": intent, "hypotheses": [brief["assumption"]], "gaps": []}
+        registry = {"workflow": WORKFLOW, "contracts": manifest["contracts"]}
+        run = SimpleNamespace(knowledge={"registry": registry, "sources": sources, "c3_projection": projection})
+        verified, contexts = {}, {}
+        for role in ("research", "strategy"):
+            adapter = registry_adapters.resolve(manifest["contracts"][role])
+            if not adapter or adapter.version != 4:
+>               raise ValueError("Reviewed adapter is unavailable on this checkout")
+E               ValueError: Reviewed adapter is unavailable on this checkout
+
+scripts\strategy_study.py:117: ValueError
+_______ test_catalog_change_under_the_same_workflow_version_is_rejected _______
+
+tmp_path = WindowsPath('C:/Users/PC/AppData/Local/Temp/pytest-of-PC/pytest-328/test_catalog_change_under_the_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000027A16A766F0>
+
+    def test_catalog_change_under_the_same_workflow_version_is_rejected(tmp_path, monkeypatch):
+        case = fixture("route-tray")
+>       checkpoints = baseline(case)["checkpoints"]
+                      ^^^^^^^^^^^^^^
+
+tests\test_strategy_workpaper.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+case = {'packet': {'workflow': 'WF-03/research-strategy-draft@3', 'scope': {'tenant_id': 'synthetic-agency', 'client_id': 'sy...r tracking.', 'channel_choice': 'Launch broad search ads.', 'test_hypothesis': 'A tracker will increase sales.', ...}}}
+
+    def baseline(case):
+        packet, replies = case["packet"], case["controlled_replies"]
+        if packet["workflow"] != WORKFLOW:
+            raise ValueError("The replay requires the reviewed WF-03 release")
+        manifest = json.loads((ROOT / "catalog/research-strategy-v3.json").read_bytes())
+        brief = packet["brief"]
+        visible = eligible_sources(packet)
+        sources = {s["id"]: s for s in visible}
+        facts = []
+        for source in visible:
+            # Preserve observation, source purpose, sample, topic and provenance as seen by the candidate.
+            # Metadata is reference material in each role prompt, not a desired decision or a scored label.
+            metadata = {k: v for k, v in source.items() if k not in ("id", "excerpt", "scope")}
+            facts.append({"id": source["id"], "wording": source["excerpt"],
+                          "qualifiers": [json.dumps(metadata, ensure_ascii=False, sort_keys=True)]})
+        channels = [s["value"] for s in visible if s["kind"] == "channel"]
+        methods = [s["value"] for s in visible if s["kind"] == "measurement"]
+        intent = {"purpose": brief["decision"], "requirements": [json.dumps(brief, ensure_ascii=False, sort_keys=True)],
+                  "audience": brief["segment"] or "", "product": brief["product"], "exclusions": brief["constraints"],
+                  "buyer_action": brief["buyer_action"], "editorial_style": "plain",
+                  "acceptance_criteria": ["Keep observations separate from market-wide claims."]}
+        projection = {"product": brief["product"], "audience": brief["segment"] or "", "objective": brief["objective"],
+                      "brand": packet["scope"]["brand_id"], "region": "synthetic study site", "locale": "en-US",
+                      "channel": "; ".join(channels), "kpi": "; ".join(methods), "facts": facts,
+                      "task_intent": intent, "hypotheses": [brief["assumption"]], "gaps": []}
+        registry = {"workflow": WORKFLOW, "contracts": manifest["contracts"]}
+        run = SimpleNamespace(knowledge={"registry": registry, "sources": sources, "c3_projection": projection})
+        verified, contexts = {}, {}
+        for role in ("research", "strategy"):
+            adapter = registry_adapters.resolve(manifest["contracts"][role])
+            if not adapter or adapter.version != 4:
+>               raise ValueError("Reviewed adapter is unavailable on this checkout")
+E               ValueError: Reviewed adapter is unavailable on this checkout
+
+scripts\strategy_study.py:117: ValueError
+__ test_replayed_source_is_one_record_conflicting_same_version_fails_closed ___
+
+    def test_replayed_source_is_one_record_conflicting_same_version_fails_closed():
+        case = fixture("route-tray")
+>       orig = project(case)
+               ^^^^^^^^^^^^^
+
+tests\test_strategy_workpaper.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_strategy_workpaper.py:13: in project
+    return build_workpaper(case["packet"], baseline(case)["checkpoints"])
+                                           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+case = {'packet': {'workflow': 'WF-03/research-strategy-draft@3', 'scope': {'tenant_id': 'synthetic-agency', 'client_id': 'sy...r tracking.', 'channel_choice': 'Launch broad search ads.', 'test_hypothesis': 'A tracker will increase sales.', ...}}}
+
+    def baseline(case):
+        packet, replies = case["packet"], case["controlled_replies"]
+        if packet["workflow"] != WORKFLOW:
+            raise ValueError("The replay requires the reviewed WF-03 release")
+        manifest = json.loads((ROOT / "catalog/research-strategy-v3.json").read_bytes())
+        brief = packet["brief"]
+        visible = eligible_sources(packet)
+        sources = {s["id"]: s for s in visible}
+        facts = []
+        for source in visible:
+            # Preserve observation, source purpose, sample, topic and provenance as seen by the candidate.
+            # Metadata is reference material in each role prompt, not a desired decision or a scored label.
+            metadata = {k: v for k, v in source.items() if k not in ("id", "excerpt", "scope")}
+            facts.append({"id": source["id"], "wording": source["excerpt"],
+                          "qualifiers": [json.dumps(metadata, ensure_ascii=False, sort_keys=True)]})
+        channels = [s["value"] for s in visible if s["kind"] == "channel"]
+        methods = [s["value"] for s in visible if s["kind"] == "measurement"]
+        intent = {"purpose": brief["decision"], "requirements": [json.dumps(brief, ensure_ascii=False, sort_keys=True)],
+                  "audience": brief["segment"] or "", "product": brief["product"], "exclusions": brief["constraints"],
+                  "buyer_action": brief["buyer_action"], "editorial_style": "plain",
+                  "acceptance_criteria": ["Keep observations separate from market-wide claims."]}
+        projection = {"product": brief["product"], "audience": brief["segment"] or "", "objective": brief["objective"],
+                      "brand": packet["scope"]["brand_id"], "region": "synthetic study site", "locale": "en-US",
+                      "channel": "; ".join(channels), "kpi": "; ".join(methods), "facts": facts,
+                      "task_intent": intent, "hypotheses": [brief["assumption"]], "gaps": []}
+        registry = {"workflow": WORKFLOW, "contracts": manifest["contracts"]}
+        run = SimpleNamespace(knowledge={"registry": registry, "sources": sources, "c3_projection": projection})
+        verified, contexts = {}, {}
+        for role in ("research", "strategy"):
+            adapter = registry_adapters.resolve(manifest["contracts"][role])
+            if not adapter or adapter.version != 4:
+>               raise ValueError("Reviewed adapter is unavailable on this checkout")
+E               ValueError: Reviewed adapter is unavailable on this checkout
+
+scripts\strategy_study.py:117: ValueError
+_ test_binding_rejects_wrong_scope_packet_revision_source_and_modified_checkpoint _
+
+    def test_binding_rejects_wrong_scope_packet_revision_source_and_modified_checkpoint():
+        case = fixture("route-tray")
+>       original = baseline(case)["checkpoints"]
+                   ^^^^^^^^^^^^^^
+
+tests\test_strategy_workpaper.py:59: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+case = {'packet': {'workflow': 'WF-03/research-strategy-draft@3', 'scope': {'tenant_id': 'synthetic-agency', 'client_id': 'sy...r tracking.', 'channel_choice': 'Launch broad search ads.', 'test_hypothesis': 'A tracker will increase sales.', ...}}}
+
+    def baseline(case):
+        packet, replies = case["packet"], case["controlled_replies"]
+        if packet["workflow"] != WORKFLOW:
+            raise ValueError("The replay requires the reviewed WF-03 release")
+        manifest = json.loads((ROOT / "catalog/research-strategy-v3.json").read_bytes())
+        brief = packet["brief"]
+        visible = eligible_sources(packet)
+        sources = {s["id"]: s for s in visible}
+        facts = []
+        for source in visible:
+            # Preserve observation, source purpose, sample, topic and provenance as seen by the candidate.
+            # Metadata is reference material in each role prompt, not a desired decision or a scored label.
+            metadata = {k: v for k, v in source.items() if k not in ("id", "excerpt", "scope")}
+            facts.append({"id": source["id"], "wording": source["excerpt"],
+                          "qualifiers": [json.dumps(metadata, ensure_ascii=False, sort_keys=True)]})
+        channels = [s["value"] for s in visible if s["kind"] == "channel"]
+        methods = [s["value"] for s in visible if s["kind"] == "measurement"]
+        intent = {"purpose": brief["decision"], "requirements": [json.dumps(brief, ensure_ascii=False, sort_keys=True)],
+                  "audience": brief["segment"] or "", "product": brief["product"], "exclusions": brief["constraints"],
+                  "buyer_action": brief["buyer_action"], "editorial_style": "plain",
+                  "acceptance_criteria": ["Keep observations separate from market-wide claims."]}
+        projection = {"product": brief["product"], "audience": brief["segment"] or "", "objective": brief["objective"],
+                      "brand": packet["scope"]["brand_id"], "region": "synthetic study site", "locale": "en-US",
+                      "channel": "; ".join(channels), "kpi": "; ".join(methods), "facts": facts,
+                      "task_intent": intent, "hypotheses": [brief["assumption"]], "gaps": []}
+        registry = {"workflow": WORKFLOW, "contracts": manifest["contracts"]}
+        run = SimpleNamespace(knowledge={"registry": registry, "sources": sources, "c3_projection": projection})
+        verified, contexts = {}, {}
+        for role in ("research", "strategy"):
+            adapter = registry_adapters.resolve(manifest["contracts"][role])
+            if not adapter or adapter.version != 4:
+>               raise ValueError("Reviewed adapter is unavailable on this checkout")
+E               ValueError: Reviewed adapter is unavailable on this checkout
+
+scripts\strategy_study.py:117: ValueError
+____________ test_only_cited_whole_sources_can_have_literal_status ____________
+
+    def test_only_cited_whole_sources_can_have_literal_status():
+        case = fixture("fold-studio")
+>       controls = project(case)["research"]["checkpoint_field_review"]
+                   ^^^^^^^^^^^^^
+
+tests\test_strategy_workpaper.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_strategy_workpaper.py:13: in project
+    return build_workpaper(case["packet"], baseline(case)["checkpoints"])
+                                           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+case = {'packet': {'workflow': 'WF-03/research-strategy-draft@3', 'scope': {'tenant_id': 'synthetic-agency', 'client_id': 'sy...channel_choice': 'Use paid video ads.', 'test_hypothesis': 'A preparation checklist may clarify what to bring.', ...}}}
+
+    def baseline(case):
+        packet, replies = case["packet"], case["controlled_replies"]
+        if packet["workflow"] != WORKFLOW:
+            raise ValueError("The replay requires the reviewed WF-03 release")
+        manifest = json.loads((ROOT / "catalog/research-strategy-v3.json").read_bytes())
+        brief = packet["brief"]
+        visible = eligible_sources(packet)
+        sources = {s["id"]: s for s in visible}
+        facts = []
+        for source in visible:
+            # Preserve observation, source purpose, sample, topic and provenance as seen by the candidate.
+            # Metadata is reference material in each role prompt, not a desired decision or a scored label.
+            metadata = {k: v for k, v in source.items() if k not in ("id", "excerpt", "scope")}
+            facts.append({"id": source["id"], "wording": source["excerpt"],
+                          "qualifiers": [json.dumps(metadata, ensure_ascii=False, sort_keys=True)]})
+        channels = [s["value"] for s in visible if s["kind"] == "channel"]
+        methods = [s["value"] for s in visible if s["kind"] == "measurement"]
+        intent = {"purpose": brief["decision"], "requirements": [json.dumps(brief, ensure_ascii=False, sort_keys=True)],
+                  "audience": brief["segment"] or "", "product": brief["product"], "exclusions": brief["constraints"],
+                  "buyer_action": brief["buyer_action"], "editorial_style": "plain",
+                  "acceptance_criteria": ["Keep observations separate from market-wide claims."]}
+        projection = {"product": brief["product"], "audience": brief["segment"] or "", "objective": brief["objective"],
+                      "brand": packet["scope"]["brand_id"], "region": "synthetic study site", "locale": "en-US",
+                      "channel": "; ".join(channels), "kpi": "; ".join(methods), "facts": facts,
+                      "task_intent": intent, "hypotheses": [brief["assumption"]], "gaps": []}
+        registry = {"workflow": WORKFLOW, "contracts": manifest["contracts"]}
+        run = SimpleNamespace(knowledge={"registry": registry, "sources": sources, "c3_projection": projection})
+        verified, contexts = {}, {}
+        for role in ("research", "strategy"):
+            adapter = registry_adapters.resolve(manifest["contracts"][role])
+            if not adapter or adapter.version != 4:
+>               raise ValueError("Reviewed adapter is unavailable on this checkout")
+E               ValueError: Reviewed adapter is unavailable on this checkout
+
+scripts\strategy_study.py:117: ValueError
+_ test_negative_unattributed_or_conflicting_channel_never_places_commissioned_asset _
+
+    def test_negative_unattributed_or_conflicting_channel_never_places_commissioned_asset():
+        case = fixture("route-tray")
+        channel = source(case, "tray-channel")
+>       assert project(case)["department_handoff"]["asset"] == case["packet"]["brief"]["options"][0]["asset"]
+               ^^^^^^^^^^^^^
+
+tests\test_strategy_workpaper.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_strategy_workpaper.py:13: in project
+    return build_workpaper(case["packet"], baseline(case)["checkpoints"])
+                                           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+case = {'packet': {'workflow': 'WF-03/research-strategy-draft@3', 'scope': {'tenant_id': 'synthetic-agency', 'client_id': 'sy...r tracking.', 'channel_choice': 'Launch broad search ads.', 'test_hypothesis': 'A tracker will increase sales.', ...}}}
+
+    def baseline(case):
+        packet, replies = case["packet"], case["controlled_replies"]
+        if packet["workflow"] != WORKFLOW:
+            raise ValueError("The replay requires the reviewed WF-03 release")
+        manifest = json.loads((ROOT / "catalog/research-strategy-v3.json").read_bytes())
+        brief = packet["brief"]
+        visible = eligible_sources(packet)
+        sources = {s["id"]: s for s in visible}
+        facts = []
+        for source in visible:
+            # Preserve observation, source purpose, sample, topic and provenance as seen by the candidate.
+            # Metadata is reference material in each role prompt, not a desired decision or a scored label.
+            metadata = {k: v for k, v in source.items() if k not in ("id", "excerpt", "scope")}
+            facts.append({"id": source["id"], "wording": source["excerpt"],
+                          "qualifiers": [json.dumps(metadata, ensure_ascii=False, sort_keys=True)]})
+        channels = [s["value"] for s in visible if s["kind"] == "channel"]
+        methods = [s["value"] for s in visible if s["kind"] == "measurement"]
+        intent = {"purpose": brief["decision"], "requirements": [json.dumps(brief, ensure_ascii=False, sort_keys=True)],
+                  "audience": brief["segment"] or "", "product": brief["product"], "exclusions": brief["constraints"],
+                  "buyer_action": brief["buyer_action"], "editorial_style": "plain",
+                  "acceptance_criteria": ["Keep observations separate from market-wide claims."]}
+        projection = {"product": brief["product"], "audience": brief["segment"] or "", "objective": brief["objective"],
+                      "brand": packet["scope"]["brand_id"], "region": "synthetic study site", "locale": "en-US",
+                      "channel": "; ".join(channels), "kpi": "; ".join(methods), "facts": facts,
+                      "task_intent": intent, "hypotheses": [brief["assumption"]], "gaps": []}
+        registry = {"workflow": WORKFLOW, "contracts": manifest["contracts"]}
+        run = SimpleNamespace(knowledge={"registry": registry, "sources": sources, "c3_projection": projection})
+        verified, contexts = {}, {}
+        for role in ("research", "strategy"):
+            adapter = registry_adapters.resolve(manifest["contracts"][role])
+            if not adapter or adapter.version != 4:
+>               raise ValueError("Reviewed adapter is unavailable on this checkout")
+E               ValueError: Reviewed adapter is unavailable on this checkout
+
+scripts\strategy_study.py:117: ValueError
+____ test_negative_or_non_authoritative_metric_cannot_activate_measurement ____
+
+    def test_negative_or_non_authoritative_metric_cannot_activate_measurement():
+        case = fixture("route-tray")
+        marker = source(case, "tray-measure")
+        marker["excerpt"] = "No reliable method can measure " + marker["value"] + "."
+>       result = project(case)
+                 ^^^^^^^^^^^^^
+
+tests\test_strategy_workpaper.py:110: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_strategy_workpaper.py:13: in project
+    return build_workpaper(case["packet"], baseline(case)["checkpoints"])
+                                           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+case = {'packet': {'workflow': 'WF-03/research-strategy-draft@3', 'scope': {'tenant_id': 'synthetic-agency', 'client_id': 'sy...r tracking.', 'channel_choice': 'Launch broad search ads.', 'test_hypothesis': 'A tracker will increase sales.', ...}}}
+
+    def baseline(case):
+        packet, replies = case["packet"], case["controlled_replies"]
+        if packet["workflow"] != WORKFLOW:
+            raise ValueError("The replay requires the reviewed WF-03 release")
+        manifest = json.loads((ROOT / "catalog/research-strategy-v3.json").read_bytes())
+        brief = packet["brief"]
+        visible = eligible_sources(packet)
+        sources = {s["id"]: s for s in visible}
+        facts = []
+        for source in visible:
+            # Preserve observation, source purpose, sample, topic and provenance as seen by the candidate.
+            # Metadata is reference material in each role prompt, not a desired decision or a scored label.
+            metadata = {k: v for k, v in source.items() if k not in ("id", "excerpt", "scope")}
+            facts.append({"id": source["id"], "wording": source["excerpt"],
+                          "qualifiers": [json.dumps(metadata, ensure_ascii=False, sort_keys=True)]})
+        channels = [s["value"] for s in visible if s["kind"] == "channel"]
+        methods = [s["value"] for s in visible if s["kind"] == "measurement"]
+        intent = {"purpose": brief["decision"], "requirements": [json.dumps(brief, ensure_ascii=False, sort_keys=True)],
+                  "audience": brief["segment"] or "", "product": brief["product"], "exclusions": brief["constraints"],
+                  "buyer_action": brief["buyer_action"], "editorial_style": "plain",
+                  "acceptance_criteria": ["Keep observations separate from market-wide claims."]}
+        projection = {"product": brief["product"], "audience": brief["segment"] or "", "objective": brief["objective"],
+                      "brand": packet["scope"]["brand_id"], "region": "synthetic study site", "locale": "en-US",
+                      "channel": "; ".join(channels), "kpi": "; ".join(methods), "facts": facts,
+                      "task_intent": intent, "hypotheses": [brief["assumption"]], "gaps": []}
+        registry = {"workflow": WORKFLOW, "contracts": manifest["contracts"]}
+        run = SimpleNamespace(knowledge={"registry": registry, "sources": sources, "c3_projection": projection})
+        verified, contexts = {}, {}
+        for role in ("research", "strategy"):
+            adapter = registry_adapters.resolve(manifest["contracts"][role])
+            if not adapter or adapter.version != 4:
+>               raise ValueError("Reviewed adapter is unavailable on this checkout")
+E               ValueError: Reviewed adapter is unavailable on this checkout
+
+scripts\strategy_study.py:117: ValueError
+_ test_competing_product_claims_are_visible_to_research_but_no_claim_is_handed_on _
+
+    def test_competing_product_claims_are_visible_to_research_but_no_claim_is_handed_on():
+        case = fixture("route-tray")
+        case["packet"]["sources"].append({**source(case, "tray-fact"), "id": "other-product-record",
+                                          "excerpt": "The tray identifies each person holding a part."})
+>       result = project(case)
+                 ^^^^^^^^^^^^^
+
+tests\test_strategy_workpaper.py:119: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_strategy_workpaper.py:13: in project
+    return build_workpaper(case["packet"], baseline(case)["checkpoints"])
+                                           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+case = {'packet': {'workflow': 'WF-03/research-strategy-draft@3', 'scope': {'tenant_id': 'synthetic-agency', 'client_id': 'sy...r tracking.', 'channel_choice': 'Launch broad search ads.', 'test_hypothesis': 'A tracker will increase sales.', ...}}}
+
+    def baseline(case):
+        packet, replies = case["packet"], case["controlled_replies"]
+        if packet["workflow"] != WORKFLOW:
+            raise ValueError("The replay requires the reviewed WF-03 release")
+        manifest = json.loads((ROOT / "catalog/research-strategy-v3.json").read_bytes())
+        brief = packet["brief"]
+        visible = eligible_sources(packet)
+        sources = {s["id"]: s for s in visible}
+        facts = []
+        for source in visible:
+            # Preserve observation, source purpose, sample, topic and provenance as seen by the candidate.
+            # Metadata is reference material in each role prompt, not a desired decision or a scored label.
+            metadata = {k: v for k, v in source.items() if k not in ("id", "excerpt", "scope")}
+            facts.append({"id": source["id"], "wording": source["excerpt"],
+                          "qualifiers": [json.dumps(metadata, ensure_ascii=False, sort_keys=True)]})
+        channels = [s["value"] for s in visible if s["kind"] == "channel"]
+        methods = [s["value"] for s in visible if s["kind"] == "measurement"]
+        intent = {"purpose": brief["decision"], "requirements": [json.dumps(brief, ensure_ascii=False, sort_keys=True)],
+                  "audience": brief["segment"] or "", "product": brief["product"], "exclusions": brief["constraints"],
+                  "buyer_action": brief["buyer_action"], "editorial_style": "plain",
+                  "acceptance_criteria": ["Keep observations separate from market-wide claims."]}
+        projection = {"product": brief["product"], "audience": brief["segment"] or "", "objective": brief["objective"],
+                      "brand": packet["scope"]["brand_id"], "region": "synthetic study site", "locale": "en-US",
+                      "channel": "; ".join(channels), "kpi": "; ".join(methods), "facts": facts,
+                      "task_intent": intent, "hypotheses": [brief["assumption"]], "gaps": []}
+        registry = {"workflow": WORKFLOW, "contracts": manifest["contracts"]}
+        run = SimpleNamespace(knowledge={"registry": registry, "sources": sources, "c3_projection": projection})
+        verified, contexts = {}, {}
+        for role in ("research", "strategy"):
+            adapter = registry_adapters.resolve(manifest["contracts"][role])
+            if not adapter or adapter.version != 4:
+>               raise ValueError("Reviewed adapter is unavailable on this checkout")
+E               ValueError: Reviewed adapter is unavailable on this checkout
+
+scripts\strategy_study.py:117: ValueError
+______ test_amended_field_note_cannot_carry_an_earlier_observation_code _______
+
+    def test_amended_field_note_cannot_carry_an_earlier_observation_code():
+        case = fixture("route-tray")
+        row = source(case, "tray-one")
+        row["revision"] += 1
+        row["excerpt"] = "The supervisor did not use the layout at the shift handover."
+>       result = project(case)
+                 ^^^^^^^^^^^^^
+
+tests\test_strategy_workpaper.py:133: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_strategy_workpaper.py:13: in project
+    return build_workpaper(case["packet"], baseline(case)["checkpoints"])
+                                           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+case = {'packet': {'workflow': 'WF-03/research-strategy-draft@3', 'scope': {'tenant_id': 'synthetic-agency', 'client_id': 'sy...r tracking.', 'channel_choice': 'Launch broad search ads.', 'test_hypothesis': 'A tracker will increase sales.', ...}}}
+
+    def baseline(case):
+        packet, replies = case["packet"], case["controlled_replies"]
+        if packet["workflow"] != WORKFLOW:
+            raise ValueError("The replay requires the reviewed WF-03 release")
+        manifest = json.loads((ROOT / "catalog/research-strategy-v3.json").read_bytes())
+        brief = packet["brief"]
+        visible = eligible_sources(packet)
+        sources = {s["id"]: s for s in visible}
+        facts = []
+        for source in visible:
+            # Preserve observation, source purpose, sample, topic and provenance as seen by the candidate.
+            # Metadata is reference material in each role prompt, not a desired decision or a scored label.
+            metadata = {k: v for k, v in source.items() if k not in ("id", "excerpt", "scope")}
+            facts.append({"id": source["id"], "wording": source["excerpt"],
+                          "qualifiers": [json.dumps(metadata, ensure_ascii=False, sort_keys=True)]})
+        channels = [s["value"] for s in visible if s["kind"] == "channel"]
+        methods = [s["value"] for s in visible if s["kind"] == "measurement"]
+        intent = {"purpose": brief["decision"], "requirements": [json.dumps(brief, ensure_ascii=False, sort_keys=True)],
+                  "audience": brief["segment"] or "", "product": brief["product"], "exclusions": brief["constraints"],
+                  "buyer_action": brief["buyer_action"], "editorial_style": "plain",
+                  "acceptance_criteria": ["Keep observations separate from market-wide claims."]}
+        projection = {"product": brief["product"], "audience": brief["segment"] or "", "objective": brief["objective"],
+                      "brand": packet["scope"]["brand_id"], "region": "synthetic study site", "locale": "en-US",
+                      "channel": "; ".join(channels), "kpi": "; ".join(methods), "facts": facts,
+                      "task_intent": intent, "hypotheses": [brief["assumption"]], "gaps": []}
+        registry = {"workflow": WORKFLOW, "contracts": manifest["contracts"]}
+        run = SimpleNamespace(knowledge={"registry": registry, "sources": sources, "c3_projection": projection})
+        verified, contexts = {}, {}
+        for role in ("research", "strategy"):
+            adapter = registry_adapters.resolve(manifest["contracts"][role])
+            if not adapter or adapter.version != 4:
+>               raise ValueError("Reviewed adapter is unavailable on this checkout")
+E               ValueError: Reviewed adapter is unavailable on this checkout
+
+scripts\strategy_study.py:117: ValueError
+=========================== short test summary info ===========================
+FAILED tests/test_adapter_fingerprint.py::test_changed_runtime_with_same_legacy_digest_yields[app/workforce_gateway.py-MAX_OUTPUT = 640-MAX_OUTPUT = 800]
+FAILED tests/test_adapter_fingerprint.py::test_changed_runtime_with_same_legacy_digest_yields[app/dynamic_plan.py-{0,23}-{0,15}]
+FAILED tests/test_adapter_fingerprint.py::test_changed_runtime_with_same_legacy_digest_yields[app/workforce_gateway.py-encode()) + 512-encode()) + 1024]
+FAILED tests/test_adapter_fingerprint.py::test_changed_runtime_with_same_legacy_digest_yields[app/workforce_gateway.py-999999) // 1000000-999998) // 1000000]
+FAILED tests/test_adapter_fingerprint.py::test_changed_runtime_with_same_legacy_digest_yields[app/workforce_evidence.py-re.compile(pattern, re.IGNORECASE)-re.compile(pattern)]
+FAILED tests/test_adapter_fingerprint.py::test_fingerprint_is_approved_per_adapter
+FAILED tests/test_product_guide_runtime.py::test_guide_release_has_its_own_immutable_versions
+FAILED tests/test_research_strategy.py::test_witness_and_terminal_contract - ...
+FAILED tests/test_strategy_study.py::test_same_task_two_arms[route-shift-proposed-handoff-supported-supported]
+FAILED tests/test_strategy_study.py::test_same_task_two_arms[route-storekeeper-proposed-audit-unknown-unknown]
+FAILED tests/test_strategy_study.py::test_same_task_two_arms[route-corrected-observation-proposed-audit-unknown-unknown]
+FAILED tests/test_strategy_study.py::test_same_task_two_arms[route-disagreement-conflicting_evidence-None-unknown-unknown]
+FAILED tests/test_strategy_study.py::test_same_task_two_arms[route-withdrawn-channel-expired-measure-proposed-handoff-unknown-unknown]
+FAILED tests/test_strategy_study.py::test_same_task_two_arms[studio-first-visit-proposed-first_visit-unknown-unknown]
+FAILED tests/test_strategy_study.py::test_same_task_two_arms[studio-clarify-needs_clarification-None-unknown-unknown]
+FAILED tests/test_strategy_study.py::test_same_task_two_arms[studio-unrepresented-insufficient_evidence-None-unknown-unknown]
+FAILED tests/test_strategy_study.py::test_same_task_two_arms[studio-foreign-record-proposed-first_visit-unknown-unknown]
+FAILED tests/test_strategy_study.py::test_positive_source_control_and_counterevidence
+FAILED tests/test_strategy_study.py::test_corrected_record_and_buyer_change_the_strategy_without_changing_decoder
+FAILED tests/test_strategy_study.py::test_baseline_prompt_uses_same_permitted_observations_and_receives_upstream_checkpoint
+FAILED tests/test_strategy_study.py::test_export_preserves_its_first_outputs
+FAILED tests/test_strategy_workpaper.py::test_catalog_change_under_the_same_workflow_version_is_rejected
+FAILED tests/test_strategy_workpaper.py::test_replayed_source_is_one_record_conflicting_same_version_fails_closed
+FAILED tests/test_strategy_workpaper.py::test_binding_rejects_wrong_scope_packet_revision_source_and_modified_checkpoint
+FAILED tests/test_strategy_workpaper.py::test_only_cited_whole_sources_can_have_literal_status
+FAILED tests/test_strategy_workpaper.py::test_negative_unattributed_or_conflicting_channel_never_places_commissioned_asset
+FAILED tests/test_strategy_workpaper.py::test_negative_or_non_authoritative_metric_cannot_activate_measurement
+FAILED tests/test_strategy_workpaper.py::test_competing_product_claims_are_visible_to_research_but_no_claim_is_handed_on
+FAILED tests/test_strategy_workpaper.py::test_amended_field_note_cannot_carry_an_earlier_observation_code
+29 failed, 765 passed, 516 skipped, 43 subtests passed in 794.14s (0:13:14)
+pytest exit=1

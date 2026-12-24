@@ -1,0 +1,49 @@
+=== 16:21:59 case green-noitem attempt 4
+texts of the main session (both shapes in one file): REAL copy of r131-texts.json (sha256[:16] c2d27af429f10157)
+fictitious run lock: item=AD-61 started 2026-12-18T16:20:03 (release of run 130 at 11:20:34: gap 299 minutes); token fictitious
+=== 16:22:03 part A (rehearsal)
+A start 16:22:03
+REHEARSAL: no lock taken (run-begin is the main session's step), no model measure, no automation check, no facts scripts (the placeholder facts stand)
+RESULT: APPROVED
+A end 16:22:07
+=== 16:22:07 part C dry (real)
+facts of run 131 measured (no-item shape): closing facts at C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r131-rec-w\tmp\r131-closing-facts.json, selected texts at C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r131-rec-w\tmp\r131-te
+r131_review_text: filled 138 placeholders from 113 r-keys and 112 a-keys; review 12 lines (354+1109+8596 chars), ra32_4 1947 chars, journal 1558 chars, checkpoint_notes 288 chars -> r131-review-filled.json
+dry run exit 0 (log /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r131-rec-w/logs/AD-61b-dry-1.out)
+r131: ledger lines 18, archive lines 13, lesson lines 0, problems 0
+dry run complete
+STOP HERE: the main session reads /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r131-rec-w/tmp/r131_preview.txt span by span, then re-runs with WRITE=1
+C end 16:22:09
+preview saved: tmp/r131m-preview-green-noitem-4.txt (43 lines)
+=== 16:22:09 part C WRITE=1 (real on the clone)
+token and secret scan of the diff: clean
+counters [131, 129, 2, 45, 0, 0] | items 62 | DONE 26
+preview: ledger 18, archive 13, lessons 0, problems 0
+numstat of the records to commit (working tree against HEAD):
+  docs/AMC-AUTO-DEV-ARCHIVE.md: +14/-0
+  docs/AMC-AUTO-DEV-LEDGER.md: +19/-17
+records subject: 296 chars | body 2915 chars | head 88b5a33 | message at r131-commit-msg-records.txt
+171a4d6 2026-12-18 16:22:13 +0700 AD-61 run 131 records: review 8 lần thứ 16 và lần rà 32 lần thứ tư ở đầu lư�
+88b5a33 2026-12-18 11:20:26 +0700 AD-61 run 130 records: AD-61 opened by its 15-field sheet in section 8 before any code (first de
+7dbd3be 2026-12-18 08:28:43 +0700 AD-59 run 129 records: AD-59 closed at L3 in lab on the measurements of run 128 (full PostgreSQL
+REHEARSAL END (no backup, no release)
+C end 16:22:13
+=== release simulated, then the post-release tools (spot check + seeds, previewdiff, evidence) — exceptions here do not block the lock
+    arc_lines[arc_lines.index(REVIEW_ANCHOR) + 14].startswith("**Review quản trị sau tám lượt có tiến triển (lần thứ 15)")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: '**Review quản trị sau tám lượt có tiến triển (lần thứ 16) · viết lúc' is not in list
+spot check exit 1
+seed 1: exit 0 | RED seed 1: 4 of 45 checks went red
+seed 2: exit 0 | RED seed 2: 3 of 45 checks went red
+seed 3: exit 1 | AssertionError: the seed-3 fault is not plantable on this ledger
+seed 4: exit 1 | AssertionError: the seed-4 fault is not plantable on this ledger
+seed 8: exit 0 | RED seed 8: 4 of 45 checks went red
+seed 9: exit 0 | RED seed 9: 3 of 45 checks went red
+seed 10: exit 0 | RED seed 10: 3 of 45 checks went red
+seed 11: exit 0 | RED seed 11: 3 of 45 checks went red
+209 lines (219 wrapped), 57900 chars -> r131m-prevdiff-green-noitem-4.txt
+previewdiff exit 0
+evidence of run 131: 19 files incl. summary-lines-131.txt and labels-131.txt; tools hashed: 66; evidence files hashed: 24; dry logs: 1; token scan: 108 files read, 0 hits outside the known lock copies
+skipped: ['skip sqlite-131.log (AD-61b-sqlite-1.log absent)', 'skip ruff-131.log (AD-61b-ruff.log absent)', 'skip lab-131.log (AD-61b-lab-1.log absent)', 'skip mutation-131.log (AD-61b-mut-lab-1.log absent)', 'skip default-131.log (AD-61b-default-1.log absent)', 'skip backup-131.log (AD-61b-backup.l
+evidence exit 0
+rehearsal green-noitem attempt 4 end 16:22:37

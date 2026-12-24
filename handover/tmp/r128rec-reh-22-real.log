@@ -1,0 +1,66 @@
+NOTE: /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r128-records-clone exists from an earlier attempt; this attempt clones into /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r128-records-clone-23
+=== setup (attempt 22, clone /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r128-records-clone-23) ===
+input copy r128-server-files-collect.txt: sha256[:16] ba93be27f42c551f
+input copy agent-128-read.txt: sha256[:16] 78ec8043f698b9f7
+input copy agent-128-facts.txt: sha256[:16] 1909ea664f1ef3d2
+input copy r128m-usage-agents.json: sha256[:16] 5d8fbac0267e8abe
+input copy r128-ledger-wrapped.txt: sha256[:16] bcc8c8f070fa2417
+input copy evidence/AD-19/full-run.json: sha256[:16] 1ef06043218a9f2e
+public logs copied; release of run 127 at 03:01:20 (asserted)
+runtime check and automation placeholders copied from run 127 (part A of the real run overwrites both with the REAL checks)
+fictitious run-begin token (32 hex, not a token of any run) 740bda117121fe841d46bd8f4fbb163b
+lock of this run: item=AD-59 started 2026-12-18T04:10:10 (release of run 127 at 03:01:20: gap 68 minutes)
+model logs: placeholders `before: 0` / `after: 0`; lab versions placeholder with the billing first line
+PG placeholder log: 1319 progress places, F at [181, 828, 830], s at [464, 473, 530, 935, 1245, 1247], summary «3 failed, 1310 passed, 6 skipped, 43 subtests passed», exit=1, .times wall 90 s
+journeys placeholder log: 60 progress places (green, exit 0, files:37); moved-folder listing with the three folders
+r128-agent-w ready under C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r128-agent-w
+tool in workspace identical: run_close.py
+tool in workspace identical: run_docs_lib.py
+tool in workspace identical: r128.py
+tool in workspace identical: r128_messages.py
+tool in workspace identical: r128_spotcheck.py
+tool in workspace identical: r128_evidence.py
+tool in workspace identical: r128_redacted.py
+tool in workspace identical: r128_title.py
+tool in workspace identical: r128_previewdiff.py
+=== part A (rehearsal: the REAL runtime check at the head of the clone) ===
+A start 04:20:11
+REHEARSAL: no lock taken (run-begin is the main session's step), no model measure, no automation check, no lab versions
+RESULT: APPROVED
+A end 04:20:15
+=== dry run of r128.py — part C without WRITE=1 stops here for the preview reading ===
+C start 04:20:15 | lock started 2026-12-18T04:10:10
+REHEARSAL: the model after-measure is NOT taken (its tool lists Docker containers; off limits in the records rehearsal); the placeholder of the setup stands
+dry run exit 0 (log /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r128-agent-w/logs/AD-59n-dry-1.out)
+r128: ledger lines 24, archive lines 2, lesson lines 0, problems 0
+dry run complete
+STOP HERE: the main session reads /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r128-agent-w/tmp/r128_preview.txt span by span, then re-runs with WRITE=1
+C end 04:20:17
+preview lines: 38
+=== preview diff against the records of run 127 (read by the main session in the real run) ===
+215 lines (219 wrapped), 53611 chars -> r128-previewdiff.txt
+=== part C (WRITE=1: dupecheck, real write, shape check, guard, redacted summaries, messages, records commit) ===
+r128: ledger lines 24, archive lines 2, lesson lines 0, problems 0
+written
+record documents with 0 unterminated rows: 3
+guard counters from the closing: GUARD 128 126 2 45 5 29 62 25
+protected ledger sections identical to HEAD: 6
+sections changed: ['## 0. Trạng thái hiện tại', '## 7. Hạng mục', '## 8. Phiếu hạng mục đang làm', '## 11. Rủi ro và blocker', '## 12. Bảng điều khiển và chi phí']
+archive numstat: 0 removed, 2 added
+token and secret scan of the diff: clean
+counters [128, 126, 2, 45, 5, 29] | items 62 | DONE 25
+redacted AD-59n-pg-full-1.log: 12 lines kept of 13 -> AD-59n-redacted-pg-full-1.log
+records subject: 287 chars | body 2018 chars | head b17a914 | message at C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r128-agent-w\tmp\r128-commit-msg-records.txt
+records commit touches: docs/AMC-AUTO-DEV-ARCHIVE.md docs/AMC-AUTO-DEV-LEDGER.md 
+a081051 2026-12-18 04:20:45 +0700 AD-59 run 128 records: measurement of the closing arms on tree b17a914: full PostgreSQL suite 13
+b17a914 2026-12-18 03:01:13 +0700 AD-59 run 127 records: the page shows the note of a refund decision at b850d68 (app/static/billi
+REHEARSAL END (no backup, no release)
+C end 04:20:45
+=== release simulated (backup/HEAD updated, fictitious lock removed, fictitious release log) ===
+=== spot check (REAL inputs, CURRENT clone) ===
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r128-agent-w\tmp\r128_spotcheck.py", line 70, in <module>
+    PGHEAD = f"Mặc định có nhánh PostgreSQL đầy đủ (`AMC_TEST_PG=1`), lược đồ 27, cơ sở dữ liệu lab; chạy ở lượt {LOCK_AT} đến {PG['ended']} ngày {facts['day']} trên cây sạch `{CODE}`"
+                                                                                                                                                   ~~~~~^^^^^^^
+KeyError: 'day'
+SPOTCHECK RED

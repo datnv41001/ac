@@ -1,0 +1,41 @@
+/* Influence (module MKT-14): one column of communication-brief cards. A card holds its items, and an item its revisions and
+   the action of the signed-in role. Everything wraps inside the column, so a narrow screen never scrolls sideways. */
+/* The one column may shrink below the widest form; a card then reflows inside it instead of widening the page. */
+#influence-desk{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
+#influence-new form{display:grid;gap:.5rem;max-width:40rem}
+#influence-new select{width:100%}
+.influence-card p{margin:.25rem 0;overflow-wrap:anywhere}
+.influence-card summary{cursor:pointer}
+.influence-card ol{margin:0;padding-left:1.25rem;overflow-wrap:anywhere}
+/* An item is its own column under a rule, so the revisions and the actions of one item stay together. */
+.influence-item{display:grid;grid-template-columns:minmax(0,1fr);gap:.25rem;margin-top:.75rem;padding-top:.75rem;border-top:1px solid var(--border)}
+.influence-item h4{margin:0;overflow-wrap:anywhere}
+.influence-actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:end;margin-top:.5rem}
+.influence-actions form{margin:0;min-width:0}
+/* The forms of a card are grids whose tracks never exceed the room there is; the text of the item lies across the whole width. */
+.influence-revise,.influence-add{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr));gap:.5rem;align-items:end;flex:1 1 30rem;max-width:48rem}
+.influence-revise label:has(textarea),.influence-add label:has(textarea){grid-column:1/-1}
+.influence-revise button,.influence-add button{justify-self:start}
+.influence-revise textarea,.influence-add textarea,.influence-add select{width:100%}
+/* The approval form states what is approved next to the box that confirms it. */
+.influence-approve{display:flex;flex:1 1 20rem;flex-wrap:wrap;gap:.75rem;align-items:center}
+.influence-approve label{flex:1 1 16rem;font-weight:400}
+/* The execution phase of a handed-over brief: a panel in its card. A prospect is a card in the one column of the panel. */
+.influence-run{margin-top:.75rem;padding-top:.75rem;border-top:1px solid var(--border)}
+.influence-run-body{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem;margin-top:.5rem}
+.influence-prospects{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem}
+.influence-prospect{display:grid;grid-template-columns:minmax(0,1fr);gap:.25rem;min-width:0;padding:.75rem;border:1px solid var(--border);border-radius:16px}
+.influence-prospect p{margin:.25rem 0;overflow-wrap:anywhere}
+.influence-prospect h5{margin:0;overflow-wrap:anywhere}
+.influence-prospect-meta{color:var(--muted,inherit)}
+/* The forms of a prospect are grids whose tracks never exceed the room there is; the two notes lie across the whole width. */
+.influence-prospect-add,.influence-edit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr));gap:.5rem;align-items:end;min-width:0;max-width:48rem}
+.influence-prospect-add label:has(textarea),.influence-edit label:has(textarea){grid-column:1/-1}
+.influence-prospect-add textarea,.influence-prospect-add select,.influence-edit textarea,.influence-edit select{width:100%;min-width:0}
+.influence-prospect-add button,.influence-edit button{justify-self:start}
+.influence-prospect-edit{flex:1 1 30rem;min-width:0}
+.influence-prospect-edit summary{cursor:pointer;margin-bottom:.5rem;font-weight:600}
+/* The decision form states what is decided next to the box that confirms it; a rejection says why. */
+.influence-decide{display:flex;flex:1 1 20rem;flex-wrap:wrap;gap:.75rem;align-items:center;min-width:0}
+.influence-decide label{flex:1 1 16rem;font-weight:400}
+.influence-decide label:has(textarea){flex-basis:100%}

@@ -1,0 +1,20 @@
+C start 20:37:52 | lock started 2026-12-18T20:35:31 | shape 1
+REHEARSAL: the model after-measure is NOT taken (its tool lists Docker containers; off limits in the records rehearsal); the placeholder of the setup stands
+writing stamp of the dry run kept: 20:37
+facts of run 132 measured (item shape): closing facts at C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r132-rec-w-red\tmp\r132-closing-facts.json, selected texts at C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r132-rec-w-red\tmp\r1
+r132_texts_fill: filled 42 placeholders from 51 closing facts and the clock; journal 2867 chars, checkpoint_notes 420 chars, story_tail 850 chars -> r132-texts-filled.json
+closing-facts written
+r132: ledger lines 22, archive lines 2, lesson lines 0, problems 0
+written
+matrix written: 2 rows appended after the line 253 of the section «Dòng thêm bởi AD-19», commit 9b13ad4, CRLF kept
+'hành trình ở `tests/browser_billing.py`)': parent 0 -> commit 0
+--- head of «Việc ưu tiên» in the checkpoint:
+Việc ưu tiên: lượt 132 viết phần hai của `AD-61` (phần một có phép thử ở `45abeb3` từ lượt 16:46 ngày 18/12/2026: mệnh đề tác giả của hai trigger con trỏ và g
+record documents (+matrix) with 0 unterminated rows: 4 of 4
+guard counters from the closing: GUARD 132 130 2 45 1 1 62 26
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r72_guard.py", line 48, in <module>
+    assert before[name] == after[name], f"protected section changed: {name}"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: protected section changed: ## 3. Giới hạn cứng
+GUARD FAILED (1)

@@ -1,0 +1,13 @@
+FF..                                                                     [100%]
+================================== FAILURES ===================================
+_ test_the_audit_listing_of_a_tenant_holds_the_events_of_that_tenant_only[sqlite] _
+tests\test_audit_tenant_isolation.py:85: in test_the_audit_listing_of_a_tenant_holds_the_events_of_that_tenant_only
+    assert not subjects_a.values() & {row["subject_id"] for row in other}
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: unsupported operand type(s) for &: 'dict_values' and 'set'
+_ test_the_audit_listing_of_a_tenant_holds_the_events_of_that_tenant_only[postgres] _
+tests\test_audit_tenant_isolation.py:85: in test_the_audit_listing_of_a_tenant_holds_the_events_of_that_tenant_only
+    assert not subjects_a.values() & {row["subject_id"] for row in other}
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: unsupported operand type(s) for &: 'dict_values' and 'set'
+2 failed, 2 passed in 8.82s

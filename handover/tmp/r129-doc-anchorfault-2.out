@@ -1,0 +1,7 @@
+altered line 7 of BILLING-OPERATIONS.md by one character: «đang làm» -> «đang lam»
+patch tool exit: 1
+AssertionError: ('BILLING-OPERATIONS.md', 'D1 the level sentence', 0, 'anchor must match exactly once')
+documents whose bytes are unchanged after the failed run: ['BILLING-OPERATIONS.md', 'IMPLEMENTATION_STATUS.md', 'PR9-TRACEABILITY.md']
+git status --porcelain after the failed run:
+ M docs/BILLING-OPERATIONS.md
+ANCHOR-FAULT OK: the patch tool stopped before writing anything

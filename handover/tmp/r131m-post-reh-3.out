@@ -1,0 +1,18 @@
+seeds read from r131_spotcheck.py: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+token scan already done post driver exit 1
+seeds read from r131_spotcheck.py: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+token scan already done post driver exit 1
+on disk): REHEARSAL: synthetic stand-in for the token scan of the real W (still running) || 0 files scanned || SCAN clean
+spot check exit 0 | RESULT: spot check 66 ok, 0 red
+
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r131m_post.py", line 45, in <module>
+    HAS_ITEM = json.loads((E / "closing-facts-131.txt").read_text(encoding="utf-8"))["has_item"]
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-MAIN-RUNTIME-QUAL\python\Lib\pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-MAIN-RUNTIME-QUAL\python\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\PC\\Documents\\Codex\\2026-11-23\\o\\outputs\\AMC-STRATEGY-PROVENANCE-01\\tmp\\r131m-post-w-3\\evidence\\AD-61\\closing-facts-131.txt'

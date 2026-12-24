@@ -1,0 +1,15 @@
+from datetime import datetime
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from run_docs_lib import eol_of, git, load, num, one, summary_of  # noqa: E402
+
+LEDGER, ARCHIVE, LESSONS = "docs/AMC-AUTO-DEV-LEDGER.md", "docs/AMC-AUTO-DEV-ARCHIVE.md", "docs/AMC-AUTO-DEV-LESSONS.md"
+SHAPES = [r"\b(?:AD|XD)-\d+[A-Z]?\b", r"\bv2-\d\d\b", r"\b\d\d:\d\d\b", r"\b\d{1,2}/\d{1,2}/\d{4}\b", r"\b\d{4}-\d\d-\d\d\b", r"\b[0-9a-f]{7,40}\b", r"\bL\d\b",
+          r"mục \d+", r"trường \d+", r"bước \d+", r"phần [A-N]\b", r"\(\d+\)", r"^\d+\. ", r"\b\d+(?:[.,]\d+)?B\b", r"lược đồ \d+",
+          r"\bWF-\d\d\b", r"\bv\d\b", r"C3_", r"Qwen[\d.]*", r"rà \d+", r"review \d+", r"\| \d+\. ", r"Apache-\d+\.\d+", r"\b(?:Haiku|Sonnet|Opus) \d\.\d\b", r"\bRTX A?\d{4}\b", r"\b(?:GPT|Gemini)[- ]?\d(?:\.\d+)?\b"]
+BRACES, DOUBLE, GLUED = re.compile(r"\{[A-Za-z_0-9]+\}"), re.compile(r"[^\s]  +[^\s]"), re.compile(r"[a-zà-ự]\.[A-ZĐỞÀ-Ự0-9]")
+NUMBER = re.compile(r"(?<!\d)(?:\d{1,3}(?: \d{3})+(?:[.,]\d+)*|\d+(?:[.,]\d+)*)(?!\d)")  # a number, or one written with thousands separators
+DIGITS = {"không": 0, "một": 1, "hai": 2, "ba": 3, "bốn": 4, "năm": 5, "sáu": 6, "bảy": 7, "tám": 8, "chín": 9, "mốt": 1, "lăm": 5}
+
+

@@ -1,0 +1,8 @@
+AD-60 run 109 records: withdrawal path code at aa8953a, new floor 1238/761/477/43, fingerprints 215 and 216, «Lịch» label of run 98 repaired
+
+Sheet of AD-60 (fields 10, 11, 14, 15) and its section 7 row name the withdrawal code of commit aa8953a and what is left
+(page button, journey step, module document, MKT-14 line, closing at L3); the runtime fingerprint row and the fingerprint
+table of archive part D take the two fingerprints of the run (draft 215, corrected 216); the floor row, «Kiểm thử» and
+«Kế tiếp» take the default suite of the clean tree; «Lịch» names run 98 by its write time 21:27 (the full read of this
+run found the lock time among write times); the journal row, three measure rows and one lesson are added; the counters
+move to 109 / 107 / 2 / 27 / 2 / 10. Numbers come from the closing facts read from the logs by script.

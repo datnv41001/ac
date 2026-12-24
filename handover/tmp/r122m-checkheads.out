@@ -1,0 +1,67 @@
+now 2026-12-17 13:50:32
+===== tests/check_postgres_upgrade.py (567 lines)
+"""Exercise upgrading a populated starter. Requires an empty local amc_test* database."""
+import hashlib
+import io
+import os
+import subprocess
+import sys
+import tarfile
+import tempfile
+from pathlib import Path
+from uuid import uuid4
+
+import psycopg
+from psycopg.conninfo import make_conninfo
+import pytest
+from sqlalchemy import create_engine, text
+
+from app.database import prepare_database
+from migrations.apply import migrate
+
+MIGRATIONS = Path(__file__).resolve().parents[1] / "migrations"
+V16_BASE = "d81df0bee0d381007acfd0cf0b786a7f56e38719"
+V17_REVIEWED = "df48ef265f14cdc049dec8125c271c8390416c4a"
+
+
+def migrate_historical_fixture(revision):
+    # Each historical binary writes its own genuine markers and schema.
+    archive = subprocess.check_output(["git","archive",revision,"app","migrations","catalog","requirements.txt","requirements-registry.txt"],
+                                      cwd=MIGRATIONS.parent)
+    with tempfile.TemporaryDirectory() as checkout, tarfile.open(fileobj=io.BytesIO(archive)) as sources:
+        sources.extractall(checkout, filter="data")
+===== tests/check_combined_upgrade.py (142 lines)
+"""Upgrade one populated, pinned predecessor on a disposable loopback database."""
+import argparse
+import hmac
+import io
+import os
+from pathlib import Path
+import secrets
+import subprocess
+import sys
+import tarfile
+import tempfile
+from unittest.mock import patch
+
+from fastapi import HTTPException
+import psycopg
+import pytest
+from sqlalchemy import create_engine
+from sqlalchemy.orm import Session
+
+from app.access import set_context
+from app.database import prepare_database
+from app.security import sign_actor
+from app.session_state import active
+from migrations.apply import migrate
+from migrations.combined_contract import COMMERCIAL_CURRENT, DESK_CURRENT
+from check_publisher_order import fingerprint
+
+ROOT = Path(__file__).resolve().parents[1]
+PINS = {"c2": "068b85170cf47106c8d08a8c573548e3f530647c", "a1": "322752384813b959515eb9bbb677199326a4fb74"}
+COMMON = ["tests/test_knowledge_commercial.py::test_cross_scope_binding_and_snapshot_history[postgres]",
+===== labver
+read at 13:50:33 on 2026-12-17 | one SELECT on amc_acl.billing_versions (lab, env sourced; no DSN printed)
+billing_versions [1, 2, 3]
+labver exit 0

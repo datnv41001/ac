@@ -1,0 +1,2 @@
+run 129 spot check on Git HEAD 7dbd3be: 40 ok, 1 red
+RED   checkpoint head names run 130 | 1

@@ -1,0 +1,67 @@
+===== SHEET FIELD | 6. S (2126 chars)
+| 6. Scope | Năm phần, mỗi phần một điểm của dòng hạng mục ở mục 7, mỗi phần gọn trong một lượt: (1) SQL thô cho con trỏ bản và cho giờ do cơ sở dữ liệu đặt (T-03, mức trung bình): các nhánh mà hôm nay chỉ trigger kiểm — nhảy con trỏ tới một bản tồn tại nhưng do người khác viết (`sow_pointer` ở `migrations/commercial/001_sow.sql` dòng 59-64; `influence_item_step` ở `migrations/influence/001_briefs.sql` dòng 114-129) và việc trigger sự cố ghi đè giờ nhận việc/giờ giải quyết do người gọi đặt (`support_incident_transition` ở `migrations/support_desk/001_incidents.sql` dòng 86 và 91); hai phép thử nhảy con trỏ đã có, phần này nêu đúng nhánh còn thiếu (mệnh đề tác giả và giờ ghi đè). (2) Sự kiện audit của một tenant không lộ sang tenant khác cho sự kiện của bốn module (T-06): route liệt kê của tenant B và, trên PostgreSQL lab, SELECT thô với vai tenant B không đọc được sự kiện nào của tenant A; đối chứng: liệt kê của tenant A còn đủ sự kiện. (3) Thân phản hồi lỗi của route bốn module (T-06): một lỗi cưỡng bức trên một route module trả một thân chung cho hai tenant, không traceback, không giá trị gắn, không dòng mới — mở rộng `tests/test_error_response_hygiene.py` với route của bốn module. (4) Văn bản mang lệnh hoặc thẻ HTML (T-06): văn bản kiểu chỉ dẫn và thẻ HTML gửi qua route ghi của module đi qua và về nguyên văn như chữ và không tăng quyền gì; kèm một phép thử ghim lời khẳng định của bốn trang (bốn script dưới `app/static/` dùng `textContent`, không `innerHTML`). (5) Quét dòng 3 cho mọi route (T-03, mệnh đề ba) — CUỐI, độ rộng là quyết định G-9 của chủ dự án: cách đọc hiện hành của vòng tự động (phương án B, lưu trữ phần G) là điều một lượt sau làm theo khi đến phần này, trừ khi chủ dự án chọn A (các trường có lý do được thêm phép thử sau) hay C (ghi «chưa quét» kèm danh sách route) trước đó; kiểm kê route và trường lấy bằng lệnh từ `tests/test_body_identifier_inventory.py` ở lượt làm phần — phiếu này không kể tên trường hợp route/trường cụ thể nào còn thiếu. G-10 không là điều kiện của phần nào của AD-61 (nó là chuyện thứ tự hạng mục). Phần làm của từng lượt ghi ở trường 10 và trường 15. |
+
+===== SHEET FIELD | 8. F (1925 chars)
+| 8. Functional requirements | Phần một (T-03): (a) commercial và (b) influence — tính chất cần phép thử: một lệnh SQL thô dời con trỏ bản tới một bản tồn tại do người khác viết thì bị từ chối với sqlstate 42501 (mệnh đề tác giả: `sow_pointer` ở `migrations/commercial/001_sow.sql` dòng 59-64; `influence_item_step` ở `migrations/influence/001_briefs.sql` dòng 114-129); đối chứng: dời tới bản do chính người gọi viết thì được nhận; cách dựng «bản do người khác viết» chốt ở lượt viết phép thử và chứng minh bằng đỏ trên bản sao bỏ mệnh đề tác giả; nhánh SQLite: guard từ chối nhảy tới bản không tồn tại và docstring ghi rõ vì sao mệnh đề tác giả không kiểm được trên SQLite (không có actor). (c) hỗ trợ — với vai người phụ trách, SQL thô `UPDATE support_incidents SET status='acknowledged', acknowledged_at='2030-01-01 00:00:00+00'`: được nhận và giờ lưu khác giờ đã đặt vì trigger ghi đè từ `clock_timestamp()` (`migrations/support_desk/001_incidents.sql` dòng 91); như vậy cho `resolved_at` (dòng 86) sau khi mọi điều kiện đã xác nhận; đối chứng: acknowledge qua API trả giờ suy từ đồng hồ; nhánh SQLite: chỉ khẳng định mức API (không route nào nhận trường giờ; mô hình thân `extra="forbid"`) và docstring ghi rõ khác biệt này. Đã đối chiếu bằng lệnh ở lượt mở: trong bốn migration `001` của bốn module chỉ trigger sự cố hỗ trợ tự ghi giờ từ đồng hồ (dòng 86 và 91); các hàm của migration thanh toán cũng đọc đồng hồ bên trong hàm (ví dụ `voided_at` và `decided_at` của `invoice_void`), còn `handed_over_at` do ứng dụng đặt lấy từ đồng hồ của cơ sở dữ liệu (`app/influence.py` dòng 283) và `closed_at` do người gọi đặt, chỉ một lần và không sớm hơn giờ hết kỳ (`tests/test_billing.py` dòng 351-357). Phần hai đến phần bốn: theo các điểm (2), (3), (4) của trường 6, mỗi khẳng định có một đối chứng dương cùng lần chạy. Phần năm: theo phương án B của lưu trữ phần G khi đến lượt làm, kiểm kê lấy bằng lệnh từ bảng kiểm kê. |
+
+===== SHEET FIELD | 10.  (1738 chars)
+| 10. Acceptance criteria | Mỗi phần: phép thử đỏ trên bản sao giảm nhẹ cố ý, xanh trên SQLite và PostgreSQL lab, dòng ma trận kèm lượt và commit, ruff đạt, sàn không giảm. Phần một: nhánh tác giả của hai trigger con trỏ và giờ ghi đè của trigger sự cố có phép thử kèm đối chứng. Phần hai: liệt kê của tenant B không có sự kiện nào của tenant A (route và SELECT thô trên lab); đối chứng: liệt kê của tenant A đủ sự kiện. Phần ba: một thân lỗi chung cho hai tenant trên route bốn module, không traceback, không giá trị gắn, không dòng mới. Phần bốn: văn bản lệnh và thẻ HTML về nguyên văn như chữ, không tăng quyền; ghim `textContent` của bốn script. Phần năm: chờ chủ dự án (G-9). Đóng khi đủ năm phần; tối đa L3 trong lab. Tiến độ lượt 131 (16:46 ngày 18/12/2026, phần một ở `45abeb3`): mệnh đề tác giả của hai trigger con trỏ và giờ ghi đè của trigger sự cố có phép thử (đỏ trên bản sao giảm nhẹ của lab, đạt trên SQLite và PostgreSQL lab); 6 trên 6 đột biến bị bắt trên lab bằng `q131_mutate.py`, 3 phép đối chứng xanh; ba dòng ma trận «3 (T-03, phần một)» kèm lượt và commit; ruff đạt. Chưa làm: phần hai (sự kiện audit giữa hai tenant), phần ba (thân phản hồi lỗi), phần bốn (văn bản mang lệnh hoặc thẻ HTML), phần năm (quét dòng 3, chờ G-9). Tiến độ lượt 132 (20:57 ngày 18/12/2026, phần hai ở `40b689d`): sự kiện audit của một tenant không lộ sang tenant khác có phép thử ở route liệt kê và ở SELECT thô (đỏ trên bản sao giảm nhẹ của lab, đạt trên SQLite và PostgreSQL lab); 3 trên 3 đột biến bị bắt bằng `q132_mutate.py`, 2 phép đối chứng xanh; hai dòng ma trận «8 (T-06, phần hai)» kèm lượt và commit; ruff đạt. Chưa làm: phần ba (thân phản hồi lỗi), phần bốn (văn bản mang lệnh hoặc thẻ HTML), phần năm (quét dòng 3, chờ G-9). |
+
+===== SHEET FIELD | 11.  (1047 chars)
+| 11. Test requirements | Fixture `api`, `agency`, `account`, `create` đã có (`tests/agency_fixtures.py`); mẫu hai nhánh: SQLite và PostgreSQL lab, nhánh lab bỏ qua khi `AMC_TEST_PG` không đặt. SQL thô mỗi câu một lần đọc mã trạng thái (`raw_sqlstate`), một `UPDATE` sai vai đọc số dòng (`raw_update`). Chạy nhắm tới từng tệp với `AMC_TEST_PG=1` trên lab. Đột biến trên lab trước bộ mặc định ở phần khẳng định lớp cơ sở dữ liệu. Số đo, log và đột biến ở `$W/evidence/AD-61/`. Lượt 131: 6 trên 6 đột biến nhánh tác giả/giờ ghi đè bị bắt trên lab, 3 đối chứng xanh; SQLite 15 đạt 16 bỏ qua, lab 31 đạt; sàn mới 1325 (801 đạt, 524 bỏ qua); ba dòng ma trận; không fingerprint mới, không migrate. Lượt 132: 3 trên 3 đột biến bị bắt (hai của chính sách dòng `audit_read` trên lab, một của route liệt kê ở nhánh SQLite), 2 đối chứng xanh; SQLite 2 đạt 2 bỏ qua, lab 4 đạt; sàn mới 1329 (803 đạt, 526 bỏ qua); hai dòng ma trận; phép thử đứng trong tệp của module đầu vì phép thử đọc ma trận chỉ nhận bốn tệp module; không fingerprint mới, không migrate. |
+
+===== THREAT MODEL (599 chars)
+| 8 | Accidental error/trace/log response cannot reveal secrets or other tenants' data. | Mã ngoài phạm vi trả 404 chung; thông báo 403, 409, 422 không mang dữ liệu của bản ghi; engine ẩn tham số trong văn bản lỗi (`hide_parameters`) | `tests/test_error_response_hygiene.py::test_failed_request_returns_one_generic_body_and_leaves_no_row`, `tests/test_error_response_hygiene.py::test_bound_values_stay_out_of_database_error_text`, `tests/test_error_response_hygiene.py::test_audit_listing_holds_no_event_or_secret_of_another_tenant`; bốn module chưa có phép thử riêng cho thân phản hồi lỗi (mục 7) |
+
+===== THREAT MODEL (220 chars)
+| T-03 | Chưa có phép thử SQL thô cho con trỏ bản, cho giờ do cơ sở dữ liệu đặt, và chưa có phép quét dòng 3 cho mọi route của bốn module | Lớp thứ hai được tin theo cách đọc mã, chưa theo phép thử | AD-61 · trung bình |
+
+===== THREAT MODEL (308 chars)
+| T-06 | Trong bốn module chưa có phép thử cho thân phản hồi lỗi, cho văn bản mang lệnh hoặc thẻ HTML, và chưa có phép thử khẳng định sự kiện audit của một tenant không lộ sang tenant khác ở bốn module | Một hồi quy ở lớp ứng dụng hoặc ở trang sẽ không được phát hiện bởi phép thử của module | AD-61 · thấp |
+
+===== app/main.py 540-570
+540:     if subject_id:
+541:         query = query.where(AuditEvent.subject_id == subject_id)
+542:     rows = db.scalars(query.order_by(AuditEvent.occurred_at.desc(), AuditEvent.id.desc()).offset(offset).limit(100))
+543:     return [data(i) for i in product_guide_studio.readable(db, user, tenant_id, rows, key="subject_id")]
+544: 
+545: 
+546: @app.get("/api/catalog/roles")
+547: def role_catalog(user: User = Depends(current_user)):
+548:     _ = user
+549:     return json.loads((ROOT.parent / "catalog" / "agent_roles.json").read_text(encoding="utf-8"))
+550: 
+551: 
+552: @app.exception_handler(RequestValidationError)
+553: async def validation_error(request: Request, exc: RequestValidationError):
+554:     if request.scope.get("endpoint") not in (register, login, verify_email, preview_link, accept_link, reauthenticate):
+555:         return await request_validation_exception_handler(request, exc)
+556:     # Validation inputs can contain a password or the entire submitted body.
+557:     errors = [
+558:         {"loc": ["body"], "type": error["type"], "msg": "Invalid authentication input"}
+559:         for error in exc.errors()
+560:     ]
+561:     return JSONResponse(status_code=422, content={"detail": errors})
+562: 
+
+===== create routes of the four modules and their audit helpers
+billing.py:184: def audit(db, user, event, subscription, **details):
+commercial.py:107: def audit(db, membership, user, event, document, **details):
+contracts.py:118: def audit(db, user, event, subject, **details):
+influence.py:122: def audit(db, membership, user, event, brief, **details):
+main.py:124: def audit(db: Session, tenant_id: str, user_id: str, event: str, subject_id: str, details: dict | None = None) -> None:
+quotes.py:106: def audit(db, user, event, subject, **details):
+support_desk.py:116: def audit(db, membership, user, event, incident, **details):
+support_ops.py:74: def audit(db, membership, user, event, subject, **details):
+webhooks.py:131: def audit(db, user, event, endpoint, **details):
+
+router file: billing.py | prefix lines: ['router = APIRouter(prefix="/api/tenants/{tenant_id}/billing", tags=["Billing"])']
+router file: billing_balance.py | prefix lines: ['router = APIRouter(prefix="/api/tenants/{tenant_id}/billing", tags=["Billing"])']
+router file: billing_invoicing.py | prefix lines: ['router = APIRouter(prefix="/api/tenants/{tenant_id}/billing", tags=["Billing"])']
+router file: billing_payments.py | prefix lines: ['router = APIRouter(prefix="/api/tenants/{tenant_id}/billing", tags=["Billing"])']
+router file: commercial.py | prefix lines: ['router = APIRouter(prefix="/api/tenants/{tenant_id}/commercial/sows", tags=["Commercial"])']
+router file: influence.py | prefix lines: ['router = APIRouter(prefix="/api/tenants/{tenant_id}/influence/briefs", tags=["PR & Influence"])']
+router file: influence_execution.py | prefix lines: ['router = APIRouter(prefix="/api/tenants/{tenant_id}/influence/briefs", tags=["PR & Influence"])']
+router file: support_desk.py | prefix lines: ['router = APIRouter(prefix="/api/tenants/{tenant_id}/support/incidents", tags=["Support desk"])']
+router file: support_flags.py | prefix lines: ['router = APIRouter(prefix="/api/tenants/{tenant_id}/support/feature-flags", tags=["Support feature flags"])']
+router file: support_ops.py | prefix lines: ['router = APIRouter(prefix="/api/tenants/{tenant_id}/support", tags=["Support operations"])']

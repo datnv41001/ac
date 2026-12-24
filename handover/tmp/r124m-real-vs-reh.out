@@ -1,0 +1,187 @@
+lines real 41 | rehearsal 41
+##### line 5: real 2783 chars | rehearsal 2783 chars | same 0.994 | head | Hạng mục đang làm | `AD-59` đang làm (IN_PROGRESS): phần m
+  replace:
+    REHEARSAL [chú của quyết định hoàn tiền ở ⟦`da6b9a3`⟧ từ lượt 20:45 ngày 17/12/2026 (migration `005_refund_note.sql`]
+    REAL      [chú của quyết định hoàn tiền ở ⟦`2fb45c4`⟧ từ lượt 20:45 ngày 17/12/2026 (migration `005_refund_note.sql`]
+  replace:
+    REHEARSAL [định hoàn tiền ở `2fb45c4` từ lượt ⟦20:30⟧ ngày 17/12/2026 (migration `005_refund_note.sql` nâng dòng thanh]
+    REAL      [định hoàn tiền ở `2fb45c4` từ lượt ⟦20:45⟧ ngày 17/12/2026 (migration `005_refund_note.sql` nâng dòng thanh]
+  replace:
+    REHEARSAL [8, trường 9, trường 11 ở lượt ⟦20:30⟧ ngày 17/12/2026 (ghi chú quyết định hoàn]
+    REAL      [8, trường 9, trường 11 ở lượt ⟦20:31⟧ ngày 17/12/2026 (ghi chú quyết định hoàn]
+  replace:
+    REHEARSAL [chú quyết định hoàn tiền; commit phiếu ⟦`c6b6d54`).⟧ Trang phần ba ở `c4b02db` từ lượt]
+    REAL      [chú quyết định hoàn tiền; commit phiếu ⟦`f338289`).⟧ Trang phần ba ở `c4b02db` từ lượt]
+##### line 6: real 11008 chars | rehearsal 11008 chars | same 0.999 | head | Việc kế | Theo thứ tự bảng mục 7: `AD-07` đóng ở mức L3 tr
+  replace:
+    REHEARSAL [chú quyết định hoàn tiền ở lượt ⟦20:30⟧ ngày 17/12/2026; hành trình nghiệm thu cố]
+    REAL      [chú quyết định hoàn tiền ở lượt ⟦20:31⟧ ngày 17/12/2026; hành trình nghiệm thu cố]
+  replace:
+    REHEARSAL [chú của quyết định hoàn tiền ở ⟦`da6b9a3`⟧ từ lượt 20:45 ngày 17/12/2026: migration `005_refund_note.sql`]
+    REAL      [chú của quyết định hoàn tiền ở ⟦`2fb45c4`⟧ từ lượt 20:45 ngày 17/12/2026: migration `005_refund_note.sql`]
+  replace:
+    REHEARSAL [định hoàn tiền ở `2fb45c4` từ lượt ⟦20:30⟧ ngày 17/12/2026: migration `005_refund_note.sql` `[1, 2, 3,]
+    REAL      [định hoàn tiền ở `2fb45c4` từ lượt ⟦20:45⟧ ngày 17/12/2026: migration `005_refund_note.sql` `[1, 2, 3,]
+##### line 7: real 3579 chars | rehearsal 3579 chars | same 0.995 | head | Lượt trước | Lượt định kỳ 2026-12-17, 20:31 đến 20:45: `AD
+  replace:
+    REHEARSAL [Lượt trước | Lượt định kỳ 2026-12-17, ⟦20:27⟧ đến 20:45: `AD-59` (IN_PROGRESS), không gọi mô]
+    REAL      [Lượt trước | Lượt định kỳ 2026-12-17, ⟦20:31⟧ đến 20:45: `AD-59` (IN_PROGRESS), không gọi mô]
+  replace:
+    REHEARSAL [| Lượt định kỳ 2026-12-17, 20:31 đến ⟦20:30:⟧ `AD-59` (IN_PROGRESS), không gọi mô hình. Ghi]
+    REAL      [| Lượt định kỳ 2026-12-17, 20:31 đến ⟦20:45:⟧ `AD-59` (IN_PROGRESS), không gọi mô hình. Ghi]
+  replace:
+    REHEARSAL [của quyết định hoàn tiền của AD-59 ⟦(`da6b9a3`):⟧ phiếu bổ sung trường 8, trường 9,]
+    REAL      [của quyết định hoàn tiền của AD-59 ⟦(`2fb45c4`):⟧ phiếu bổ sung trường 8, trường 9,]
+  replace:
+    REHEARSAL [9, trường 11 trước khi viết mã ⟦(20:30⟧ ngày 17/12/2026); migration `005_refund_note.sql` (cột `decision_note` varchar(160)]
+    REAL      [9, trường 11 trước khi viết mã ⟦(20:31⟧ ngày 17/12/2026); migration `005_refund_note.sql` (cột `decision_note` varchar(160)]
+  replace:
+    REHEARSAL [dưới khóa. Bộ mặc định trên cây ⟦`da6b9a3`:⟧ 1313 thu thập (795 đạt, 518 bỏ]
+    REAL      [dưới khóa. Bộ mặc định trên cây ⟦`2fb45c4`:⟧ 1313 thu thập (795 đạt, 518 bỏ]
+##### line 8: real 1119 chars | rehearsal 1119 chars | same 0.996 | head | Lịch | Lời gọi vẫn trùng khít với bản sao (lần kiểm gần nh
+  replace:
+    REHEARSAL [sao (lần kiểm gần nhất 17/12/2026 lúc ⟦20:29).⟧ Khoảng cách 1755 phút từ lúc lượt]
+    REAL      [sao (lần kiểm gần nhất 17/12/2026 lúc ⟦20:31).⟧ Khoảng cách 1755 phút từ lúc lượt]
+  replace:
+    REHEARSAL [và lượt 124 (lượt 124 mở lúc ⟦20:27,⟧ 165 phút sau khi lượt 123 nhả]
+    REAL      [và lượt 124 (lượt 124 mở lúc ⟦20:31,⟧ 165 phút sau khi lượt 123 nhả]
+  replace:
+    REHEARSAL [lượt 124 (lượt 124 mở lúc 20:31, ⟦161⟧ phút sau khi lượt 123 nhả khóa]
+    REAL      [lượt 124 (lượt 124 mở lúc 20:31, ⟦165⟧ phút sau khi lượt 123 nhả khóa]
+##### line 9: real 21019 chars | rehearsal 21019 chars | same 1.0 | head | Sàn test | Mặc định (SQLite): chạy lại ở lượt 20:45 ngày 1
+  replace:
+    REHEARSAL [Mặc định (SQLite): chạy lại ở lượt ⟦20:29⟧ ngày 17/12/2026 trên cây sạch `2fb45c4` (ghi]
+    REAL      [Mặc định (SQLite): chạy lại ở lượt ⟦20:45⟧ ngày 17/12/2026 trên cây sạch `2fb45c4` (ghi]
+  replace:
+    REHEARSAL [lượt 20:45 ngày 17/12/2026 trên cây sạch ⟦`da6b9a3`⟧ (ghi chú quyết định hoàn tiền của]
+    REAL      [lượt 20:45 ngày 17/12/2026 trên cây sạch ⟦`2fb45c4`⟧ (ghi chú quyết định hoàn tiền của]
+  replace:
+    REHEARSAL [0 lỗi, 0 xfail, 43 subtest đạt ⟦(664,29⟧ s). So với sàn trước đó (794]
+    REAL      [0 lỗi, 0 xfail, 43 subtest đạt ⟦(604,32⟧ s). So với sàn trước đó (794]
+##### line 10: real 8726 chars | rehearsal 8726 chars | same 1.0 | head | Fingerprint runtime | Đang `APPROVED`; fingerprint mới nhấ
+  replace:
+    REHEARSAL [fingerprint mới nhất `2d202fae656d` ghi ở lượt ⟦20:19⟧ ngày 17/12/2026 sau khi thêm ghi chú]
+    REAL      [fingerprint mới nhất `2d202fae656d` ghi ở lượt ⟦20:32⟧ ngày 17/12/2026 sau khi thêm ghi chú]
+##### line 16: real 12907 chars | rehearsal 12907 chars | same 0.998 | head **Checkpoint cho lượt kế (ghi lúc 20:45 ngày 17/12/2026).** 
+  replace:
+    REHEARSAL [**Checkpoint cho lượt kế (ghi lúc ⟦20:30⟧ ngày 17/12/2026).** Việc ưu tiên: lượt 125]
+    REAL      [**Checkpoint cho lượt kế (ghi lúc ⟦20:45⟧ ngày 17/12/2026).** Việc ưu tiên: lượt 125]
+  replace:
+    REHEARSAL [chú của quyết định hoàn tiền ở ⟦`da6b9a3`⟧ từ lượt 20:45 ngày 17/12/2026 (migration `005_refund_note.sql`]
+    REAL      [chú của quyết định hoàn tiền ở ⟦`2fb45c4`⟧ từ lượt 20:45 ngày 17/12/2026 (migration `005_refund_note.sql`]
+  replace:
+    REHEARSAL [định hoàn tiền ở `2fb45c4` từ lượt ⟦20:30⟧ ngày 17/12/2026 (migration `005_refund_note.sql` `[1, 2, 3,]
+    REAL      [định hoàn tiền ở `2fb45c4` từ lượt ⟦20:45⟧ ngày 17/12/2026 (migration `005_refund_note.sql` `[1, 2, 3,]
+  replace:
+    REHEARSAL [chú của quyết định hoàn tiền ở ⟦`da6b9a3`⟧ (cột `decision_note` của `billing_refunds`, migration `005_refund_note.sql` `[1,]
+    REAL      [chú của quyết định hoàn tiền ở ⟦`2fb45c4`⟧ (cột `decision_note` của `billing_refunds`, migration `005_refund_note.sql` `[1,]
+  replace:
+    REHEARSAL [chú của quyết định hoàn tiền ở ⟦`da6b9a3`:⟧ `migrations/billing/005_refund_note.sql`, với các mẫu `$W/tmp/r120.py` (lượt vẽ]
+    REAL      [chú của quyết định hoàn tiền ở ⟦`2fb45c4`:⟧ `migrations/billing/005_refund_note.sql`, với các mẫu `$W/tmp/r120.py` (lượt vẽ]
+##### line 17: real 3381 chars | rehearsal 3381 chars | same 0.998 | head | AD-59 | 3 · SAA-05, phần ngoài tín hiệu nghiệm thu: nhà cu
+  replace:
+    REHEARSAL [chú của quyết định hoàn tiền ở ⟦`da6b9a3`⟧ (lượt 20:45 ngày 17/12/2026: migration `005_refund_note.sql` `[1,]
+    REAL      [chú của quyết định hoàn tiền ở ⟦`2fb45c4`⟧ (lượt 20:45 ngày 17/12/2026: migration `005_refund_note.sql` `[1,]
+  replace:
+    REHEARSAL [quyết định hoàn tiền ở `2fb45c4` (lượt ⟦20:30⟧ ngày 17/12/2026: migration `005_refund_note.sql` `[1, 2, 3,]
+    REAL      [quyết định hoàn tiền ở `2fb45c4` (lượt ⟦20:45⟧ ngày 17/12/2026: migration `005_refund_note.sql` `[1, 2, 3,]
+##### line 18: real 4576 chars | rehearsal 4576 chars | same 0.989 | head | 5. Current baseline commit | `main` tại `33e1031b90f031bd0
+  replace:
+    REHEARSAL [cây `c054c7b`. Cập nhật ở lượt 124 ⟦(20:30⟧ ngày 17/12/2026): `main` tại `2fb45c412730de84a72a4308eaa46dd358dc7f8d` (commit ghi]
+    REAL      [cây `c054c7b`. Cập nhật ở lượt 124 ⟦(20:45⟧ ngày 17/12/2026): `main` tại `2fb45c412730de84a72a4308eaa46dd358dc7f8d` (commit ghi]
+  replace:
+    REHEARSAL [lượt 124 (20:45 ngày 17/12/2026): `main` tại ⟦`da6b9a3a078b19cfdd07536699086dda94a64620`⟧ (commit ghi chú quyết định hoàn tiền;]
+    REAL      [lượt 124 (20:45 ngày 17/12/2026): `main` tại ⟦`2fb45c412730de84a72a4308eaa46dd358dc7f8d`⟧ (commit ghi chú quyết định hoàn tiền;]
+  replace:
+    REHEARSAL [tiền; cha là commit bổ sung phiếu ⟦`c6b6d54`,⟧ ông là `cc8bc9c` ghi sổ của lượt]
+    REAL      [tiền; cha là commit bổ sung phiếu ⟦`f338289`,⟧ ông là `cc8bc9c` ghi sổ của lượt]
+  replace:
+    REHEARSAL [123; fingerprint runtime `2d202fae656d` ghi ở lượt ⟦20:19⟧ ngày 17/12/2026, 222 trong tệp khóa), lab]
+    REAL      [123; fingerprint runtime `2d202fae656d` ghi ở lượt ⟦20:32⟧ ngày 17/12/2026, 222 trong tệp khóa), lab]
+  replace:
+    REHEARSAL [mặc định mới nhất đo trên cây ⟦`da6b9a3`:⟧ 1313 thu thập (795 đạt, 518 bỏ]
+    REAL      [mặc định mới nhất đo trên cây ⟦`2fb45c4`:⟧ 1313 thu thập (795 đạt, 518 bỏ]
+##### line 19: real 5983 chars | rehearsal 5983 chars | same 0.999 | head | 10. Acceptance criteria | Phần một: mỗi kỳ có một hóa đơn 
+  replace:
+    REHEARSAL [tài liệu `docs/BILLING-OPERATIONS.md`. Tiến độ lượt 124 ⟦(20:30⟧ ngày 17/12/2026, mã ở `2fb45c4`): ghi chú]
+    REAL      [tài liệu `docs/BILLING-OPERATIONS.md`. Tiến độ lượt 124 ⟦(20:45⟧ ngày 17/12/2026, mã ở `2fb45c4`): ghi chú]
+  replace:
+    REHEARSAL [lượt 124 (20:45 ngày 17/12/2026, mã ở ⟦`da6b9a3`):⟧ ghi chú của quyết định hoàn tiền]
+    REAL      [lượt 124 (20:45 ngày 17/12/2026, mã ở ⟦`2fb45c4`):⟧ ghi chú của quyết định hoàn tiền]
+##### line 22: real 6083 chars | rehearsal 6083 chars | same 0.999 | head | 15. Stop, rollback, handoff | Dừng khi sắp quá hai giờ giữ
+  replace:
+    REHEARSAL [chú của quyết định hoàn tiền ở ⟦`da6b9a3`⟧ (cột `decision_note` của `billing_refunds`, migration `005_refund_note.sql` `[1,]
+    REAL      [chú của quyết định hoàn tiền ở ⟦`2fb45c4`⟧ (cột `decision_note` của `billing_refunds`, migration `005_refund_note.sql` `[1,]
+##### line 24: real 2254 chars | rehearsal 2254 chars | same 0.996 | head | Kiểm thử | Mặc định 1313 phép thử trên SQLite: 795 đạt, 51
+  replace:
+    REHEARSAL [đạt (lần đạt sàn gần nhất: lượt ⟦20:29⟧ ngày 17/12/2026, cây `2fb45c4`, sàn mới sau]
+    REAL      [đạt (lần đạt sàn gần nhất: lượt ⟦20:45⟧ ngày 17/12/2026, cây `2fb45c4`, sàn mới sau]
+  replace:
+    REHEARSAL [gần nhất: lượt 20:45 ngày 17/12/2026, cây ⟦`da6b9a3`,⟧ sàn mới sau khi thêm các phép]
+    REAL      [gần nhất: lượt 20:45 ngày 17/12/2026, cây ⟦`2fb45c4`,⟧ sàn mới sau khi thêm các phép]
+##### line 25: real 16762 chars | rehearsal 16762 chars | same 1.0 | head | Kế tiếp | Sau M3, chốt lúc 01:00 ngày 13/12/2026: AD-06 đế
+  replace:
+    REHEARSAL [định sàn không đổi số; Lượt 124 ⟦(20:30):⟧ ghi chú của quyết định hoàn tiền]
+    REAL      [định sàn không đổi số; Lượt 124 ⟦(20:45):⟧ ghi chú của quyết định hoàn tiền]
+  replace:
+    REHEARSAL [của quyết định hoàn tiền của AD-59 ⟦(`da6b9a3`):⟧ migration `005_refund_note.sql` `[1, 2, 3, 4, 5]`,]
+    REAL      [của quyết định hoàn tiền của AD-59 ⟦(`2fb45c4`):⟧ migration `005_refund_note.sql` `[1, 2, 3, 4, 5]`,]
+##### line 29: real 2877 chars | rehearsal 2876 chars | same 0.987 | head | 2026-12-17, 20:31 đến 20:45 | AD-59 | Ghi chú của quyết đị
+  replace:
+    REHEARSAL [| 2026-12-17, ⟦20:27⟧ đến 20:45 | AD-59 | Ghi chú]
+    REAL      [| 2026-12-17, ⟦20:31⟧ đến 20:45 | AD-59 | Ghi chú]
+  replace:
+    REHEARSAL [| 2026-12-17, 20:31 đến ⟦20:30⟧ | AD-59 | Ghi chú của quyết]
+    REAL      [| 2026-12-17, 20:31 đến ⟦20:45⟧ | AD-59 | Ghi chú của quyết]
+  replace:
+    REHEARSAL [của quyết định hoàn tiền của AD-59 ⟦(`da6b9a3`;⟧ phiếu bổ sung trường 8, trường 9,]
+    REAL      [của quyết định hoàn tiền của AD-59 ⟦(`2fb45c4`;⟧ phiếu bổ sung trường 8, trường 9,]
+  replace:
+    REHEARSAL [trường 9, trường 11 trước mã ở ⟦`c6b6d54`):⟧ migration `005_refund_note.sql` của dòng thanh toán lên]
+    REAL      [trường 9, trường 11 trước mã ở ⟦`f338289`):⟧ migration `005_refund_note.sql` của dòng thanh toán lên]
+  replace:
+    REHEARSAL [tiêu SQLite 39 đạt 45 bỏ qua ⟦(33,83⟧ s), PostgreSQL lab 84 đạt (104,47 s);]
+    REAL      [tiêu SQLite 39 đạt 45 bỏ qua ⟦(36,05⟧ s), PostgreSQL lab 84 đạt (104,47 s);]
+  replace:
+    REHEARSAL [qua (36,05 s), PostgreSQL lab 84 đạt ⟦(40,00⟧ s); ruff đạt; fingerprint runtime `2d202fae656d` ghi]
+    REAL      [qua (36,05 s), PostgreSQL lab 84 đạt ⟦(104,47⟧ s); ruff đạt; fingerprint runtime `2d202fae656d` ghi]
+  replace:
+    REHEARSAL [ký tự). Không gọi mô hình. | ⟦`c6b6d54`⟧ (bổ sung phiếu trước mã) và `2fb45c4`]
+    REAL      [ký tự). Không gọi mô hình. | ⟦`f338289`⟧ (bổ sung phiếu trước mã) và `2fb45c4`]
+  replace:
+    REHEARSAL [`f338289` (bổ sung phiếu trước mã) và ⟦`da6b9a3`⟧ (8 tệp: migration `005` mới, mã và]
+    REAL      [`f338289` (bổ sung phiếu trước mã) và ⟦`2fb45c4`⟧ (8 tệp: migration `005` mới, mã và]
+##### line 31: real 596 chars | rehearsal 596 chars | same 0.98 | head | 222 | trước `2fb45c4` (cây chưa commit lúc ghi fingerprint
+  replace:
+    REHEARSAL [| 222 | trước ⟦`da6b9a3`⟧ (cây chưa commit lúc ghi fingerprint, được]
+    REAL      [| 222 | trước ⟦`2fb45c4`⟧ (cây chưa commit lúc ghi fingerprint, được]
+  replace:
+    REHEARSAL [được kiểm bởi bộ mặc định tại ⟦`da6b9a3`)⟧ | cpython-3.12.16 | `2d202fae656d614d6e3189124c26a2fbcfecff7467e1b67177b6ae666665d256` | AD-59: ghi]
+    REAL      [được kiểm bởi bộ mặc định tại ⟦`2fb45c4`)⟧ | cpython-3.12.16 | `2d202fae656d614d6e3189124c26a2fbcfecff7467e1b67177b6ae666665d256` | AD-59: ghi]
+##### line 33: real 402 chars | rehearsal 402 chars | same 0.975 | head | Bộ mặc định trên SQLite, cây sạch `2fb45c4` (commit của 7 
+  replace:
+    REHEARSAL [Bộ mặc định trên SQLite, cây sạch ⟦`da6b9a3`⟧ (commit của 7 tệp hạng mục và]
+    REAL      [Bộ mặc định trên SQLite, cây sạch ⟦`2fb45c4`⟧ (commit của 7 tệp hạng mục và]
+  replace:
+    REHEARSAL [và bản ghi khóa runtime), xong lúc ⟦20:29⟧ ngày 17/12/2026 | 1313 phép thử thu]
+    REAL      [và bản ghi khóa runtime), xong lúc ⟦20:45⟧ ngày 17/12/2026 | 1313 phép thử thu]
+  replace:
+    REHEARSAL [0 lỗi, 0 xfail, 43 subtest đạt ⟦(664,29⟧ s). So với sàn trước đó (794]
+    REAL      [0 lỗi, 0 xfail, 43 subtest đạt ⟦(604,32⟧ s). So với sàn trước đó (794]
+##### line 34: real 901 chars | rehearsal 900 chars | same 0.982 | head | Mục tiêu AD-59 ghi chú quyết định hoàn tiền (`tests/test_b
+  replace:
+    REHEARSAL [chưa commit lúc chạy được commit ở ⟦`da6b9a3`,⟧ lượt 20:45 ngày 17/12/2026 | SQLite: 39]
+    REAL      [chưa commit lúc chạy được commit ở ⟦`2fb45c4`,⟧ lượt 20:45 ngày 17/12/2026 | SQLite: 39]
+  replace:
+    REHEARSAL [lúc chạy được commit ở `2fb45c4`, lượt ⟦20:30⟧ ngày 17/12/2026 | SQLite: 39 đạt, 45]
+    REAL      [lúc chạy được commit ở `2fb45c4`, lượt ⟦20:45⟧ ngày 17/12/2026 | SQLite: 39 đạt, 45]
+  replace:
+    REHEARSAL [| SQLite: 39 đạt, 45 bỏ qua ⟦(33,83⟧ s); PostgreSQL lab (`AMC_TEST_PG=1`, env nạp trong]
+    REAL      [| SQLite: 39 đạt, 45 bỏ qua ⟦(36,05⟧ s); PostgreSQL lab (`AMC_TEST_PG=1`, env nạp trong]
+  replace:
+    REHEARSAL [(`AMC_TEST_PG=1`, env nạp trong subshell): 84 đạt ⟦(40,00⟧ s); ruff đạt; fingerprint runtime `2d202fae656d` ghi]
+    REAL      [(`AMC_TEST_PG=1`, env nạp trong subshell): 84 đạt ⟦(104,47⟧ s); ruff đạt; fingerprint runtime `2d202fae656d` ghi]
+  replace:
+    REHEARSAL [ruff đạt; fingerprint runtime `2d202fae656d` ghi lúc ⟦20:19⟧ trước khi migrate lab, migrate kết thúc]
+    REAL      [ruff đạt; fingerprint runtime `2d202fae656d` ghi lúc ⟦20:32⟧ trước khi migrate lab, migrate kết thúc]
+changed lines 17

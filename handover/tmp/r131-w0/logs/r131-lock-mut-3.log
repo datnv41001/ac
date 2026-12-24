@@ -1,0 +1,10 @@
+tree 45abeb3 uncommitted=0 | mutation 3 (support_incident_transition without the overwrite of acknowledged_at: the caller keeps the acknowledgement time it set) against amc_test_r131_mut, started 16:31:44 on 2026-12-18
+.F                                                                       [100%]
+================================== FAILURES ===================================
+_ test_the_database_clock_writes_the_acknowledgement_and_resolution_times_not_the_caller[postgres] _
+tests\test_support_desk.py:305: in test_the_database_clock_writes_the_acknowledgement_and_resolution_times_not_the_caller
+    assert before <= stored <= after, (stored, before, after)
+E   AssertionError: (datetime.datetime(2030, 1, 1, 0, 0, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 12, 18, 9, 31, 52, 487842, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 12, 18, 9, 31, 52, 492316, tzinfo=datetime.timezone.utc))
+E   assert datetime.datetime(2030, 1, 1, 0, 0, tzinfo=datetime.timezone.utc) <= datetime.datetime(2026, 12, 18, 9, 31, 52, 492316, tzinfo=datetime.timezone.utc)
+1 failed, 1 passed in 5.21s
+exit=1

@@ -1,0 +1,17 @@
+checkpoint rows: 1
+CP_NEW 9
+  in | **Checkpoint cho lượt kế (ghi lúc 11:43 ngày 15/12/2026).** 
+  in | Việc ưu tiên: lượt 112 lấy khóa bằng mã `AD-60` (đang IN_PROGRESS; tài liệu module `docs/INFLUENCE-OPERATIONS.md` ở `2932153` (đã nói lối rút lại, từ lượt 111);
+  in | ) và cập nhật dòng MKT-14 ở `docs/IMPLEMENTATION_STATUS.md` và `docs/PR9-TRACEABILITY.md` theo mã đã có (quyết định của lượt 100 và của lượt 106 ở lưu trữ phần B;
+  in | (3) sau tài liệu module cho lối rút lại ở `2932153` từ lượt 111 (
+  MISSING | Bắt đầu bằng: dòng MKT-14 ở `docs/IMPLEMENTATION_STATUS.md` và `docs/PR9-TRACEABILITY.md` (đối chiếu với mã đã có: năm phần, lối rút lại, giao diện của `AD-60`),
+  in | `$W/tmp/r111_doccheck.py` (mẫu kiểm tên và khẳng định của một tài liệu bằng lệnh),
+  in | `active` ở đầu lượt 110 và lượt 111 (sau chuỗi
+  in | tiếp tục kiểm bằng `automation_check.py` ở đầu lượt 112
+  in | Lần review 8 kế (lần thứ 14) ở đầu lượt 115
+CP_GONE 3
+  MISSING | chưa nói lối rút lại: lượt 110 cập nhật
+  MISSING | cần cập nhật cho lối rút lại: 29 route thành 30
+  MISSING | `$W/tmp/r108_doccheck.py` (mẫu kiểm tên và khẳng định của tài liệu bằng lệnh)
+ROW: Bắt đầu bằng: dòng MKT-14 ở `docs/IMPLEMENTATION_STATUS.md` và `docs/PR9-TRACEABILITY.md` (đối chiếu với mã đã có: năm phần, lối rút lại, giao diện của `AD-60`; ba chỗ: đoạn mở đầu và dòng `| MKT-14 |` của tệp thứ nhất, dòng `| MKT-14 | PR & Influence |` của tệp thứ hai; hai tệp không nằm trong mục 6 của sổ, đã kiểm ở lượt 111), phiếu `AD-60` ở mục 8 (trường 10 và 11: kết quả đã ghi), quyết định thiết kế ở lưu trữ phần B, `docs/INFLUENCE-OPERATIONS.md` (tài liệu module, bản `2932153`), `$W/tmp/r
+LEN 12432

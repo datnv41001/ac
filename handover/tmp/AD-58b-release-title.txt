@@ -1,0 +1,1 @@
+Run 81 AD-58b: part one of AD-58 has its code (service catalog, quotes with versioned lines, the client's order by digest, the statement of work a staff member writes from the order); five test functions green on SQLite and the PostgreSQL lab; new test floor 1153/720/433 and a new runtime fingerprint; one decision, two measurements, lesson 131; lock released

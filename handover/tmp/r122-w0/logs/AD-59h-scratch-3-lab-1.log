@@ -1,0 +1,5 @@
+tree 52416d8+item uncommitted=12 | AD-59 part three, targeted tests on the SCRATCH copy of the lab database (env sourced, AMC_TEST_PG=1), started 14:02:25 on 2026-12-17
+........................................................................ [ 88%]
+.........                                                                [100%]
+81 passed in 119.98s (0:01:59)
+pytest exit=0

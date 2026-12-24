@@ -1,0 +1,1 @@
+Lượt 59 (AD-05): dòng 4 có phép thử trên đường có registry binding (hai phép thử trên lab); công cụ thăm dò trong bộ nhớ dùng chung đã viết; lượt 60 làm dòng 7 rồi đóng M3

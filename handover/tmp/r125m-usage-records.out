@@ -1,0 +1,5 @@
+model-io-sess_subagent_agent_66b0bc36-f580-447a-9b3f-5e5a11cf030a.jsonl: 161 model requests | first 2026-12-17T15:01:12.544Z | last 2026-12-17T16:07:03.566Z | boundary 2026-12-17T15:34:52.125Z
+before: 63 requests (retried attempts among them: 0) | inputTokens 9890564 | outputTokens 138279 | totalTokens 10028843 | cacheReadTokens 9644352 | cacheWriteTokens 0
+after: 98 requests (retried attempts among them: 0) | inputTokens 29055741 | outputTokens 66618 | totalTokens 29122359 | cacheReadTokens 28955840 | cacheWriteTokens 0
+gap around the boundary: 2026-12-17T15:34:40.656Z -> 2026-12-17T15:35:00.385Z
+requests before the first session's end: 63

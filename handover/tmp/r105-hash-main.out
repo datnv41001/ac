@@ -1,0 +1,4 @@
+before: 566 listed | changed: ['close-receipt.txt', 'token-scan-102.txt'] | absent: [] | verify file already listed: False
+listed now: 37 names | {'added': 35, 'updated': 2, 'kept': 0}
+final: 602 listed | changed: [] | absent: []
+RESULT: listing holds 602 files, none changed, none absent; 37 names written this run

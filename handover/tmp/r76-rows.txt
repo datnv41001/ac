@@ -1,0 +1,177 @@
+##### PRODUCT_SPEC_V1.md: 442 lines, 6 lines name webhook
+spec line 142 | 123 chars | | AIO-10 | Security & Audit | policy as code, prompt-injection containment, logs redacted, tamper-evident action receipts |
+spec line 143 | 119 chars | | AIO-11 | Scheduling & Incident | cron/webhook triggers, queue, backoff, DLQ, recovery, runbooks, support escalation |
+spec line 144 | 123 chars | | AIO-12 | Usage Economics | pre-run cost estimation, reservation, hard-stop, post-run settlement, margin, anomaly alerts |
+spec line 206 | 0 chars | 
+spec line 207 | 327 chars | **Từng kết nối bắt buộc khai báo**: `provider, supported_features, app_review_state, oauth_scopes, service_account_policy, per_account_owner, region, read/write modes, rate_limits, quota, expiry, refresh_flow, webhook_signature, idempotency_strategy, error_map, external_object_mapping, revocation, terms_version, health_test`.
+spec line 208 | 0 chars | 
+spec line 213 | 153 chars | | Social & publishing | Facebook Pages/Instagram Business, LinkedIn Pages, TikTok Content Posting, YouTube Data API, WordPress/CMS — chỉ qua API hợp lệ |
+spec line 214 | 125 chars | | CRM/Lifecycle | HubSpot, Salesforce, Odoo, email marketing providers, webhook/CSV — consent và suppression lists bắt buộc |
+spec line 215 | 111 chars | | Website/ecommerce | Shopify, WooCommerce, WordPress, CMS headless, sitemap/robots, product feeds authorized |
+spec line 264 | 102 chars | `GET /v1/analytics/metrics`, `POST /v1/reports/generate`, `GET /v1/usage`, `GET /v1/billing/invoices`,
+spec line 265 | 106 chars | `POST /v1/webhooks/{provider}` (signature verified), `POST /v1/privacy/export`, `POST /v1/privacy/delete`.
+spec line 266 | 0 chars | 
+spec line 298 | 0 chars | 
+spec line 299 | 199 chars | **Integration:** official OAuth API adapters/MCP gateway with resource-scoped authorization, token vault (KMS), webhook signatures, connector capability manifest, quotas, rate-limits, reconciliation.
+spec line 300 | 0 chars | 
+spec line 334 | 0 chars | 
+spec line 335 | 250 chars | **Workflow reliability:** every task ends `verified/delivered` or a visible recoverable failure; repeated webhooks and retries do not duplicate posts, payments or budget mutations; kill/restart recovery; queue backpressure and rate-limits controlled.
+spec line 336 | 0 chars | 
+##### 'app': files naming webhook: 0
+##### 'migrations': files naming webhook: 0
+##### 'tests': files naming webhook: 0
+##### 'scripts': files naming webhook: 0
+##### 'docs': files naming webhook: 10: AMC-AUTO-DEV-ARCHIVE.md:10 | AMC-AUTO-DEV-LEDGER.md:6 | AMC-MASTER-INSTRUCTIONS.md:2 | AMC-ROADMAP.md:1 | AMC-SECURITY-NEGATIVE-TEST-MATRIX.md:6 | AMC-THREAT-MODEL-STAGE3.md:1 | GITHUB_RESEARCH_AND_REUSE.md:1 | PRODUCT_SPEC_V1.md:6 | SECURITY_AND_GA_BLOCKERS.md:2 | reviews/INVENTORY_20261123.md:1
+##### context settings read in migrations: amc.challenge_proof' | amc.delivery_protocol' | amc.identity_proof' | amc.lookup_email' | amc.product_guide_protocol' | amc.sandbox_protocol' | amc.tenant_id' | amc.user_id' | amc.worker_brand' | amc.worker_campaign' | amc.worker_client' | transaction_isolation'
+##### amc_acl functions: FUNCTION | amc_acl.accept_portal_invitation | amc_acl.addressed_recipient | amc_acl.advance_campaign_membership | amc_acl.append_knowledge | amc_acl.approved_rfq_intake | amc_acl.audit_withdrawn_workforce | amc_acl.authenticated_actor | amc_acl.brief_recipient | amc_acl.bump_credential_epoch | amc_acl.bump_knowledge_target_epoch | amc_acl.campaign_desk | amc_acl.cancel_internal_task_author | amc_acl.cancel_withdrawn_workforce | amc_acl.challenge_authorized | amc_acl.check_business_intake | amc_acl.check_open_review | amc_acl.client_scope | amc_acl.complete_verified_email | amc_acl.consume_identity_quota | amc_acl.consume_locked_invitation | amc_acl.create_verified_workspace | amc_acl.create_workspace | amc_acl.guard_c | amc_acl.guard_offer_insert | amc_acl.guard_workforce_enqueue | amc_acl.immutable_knowledge | amc_acl.influence_brief_step | amc_acl.influence_history_fixed | amc_acl.influence_item_step | amc_acl.knowledge_commercial_conflict | amc_acl.knowledge_read | amc_acl.knowledge_target_epoch | amc_acl.lock_c | amc_acl.lock_knowledge | amc_acl.lock_knowledge_target | amc_acl.lock_recipient | amc_acl.member_role | amc_acl.recipient_emails | amc_acl.replace_scoped_grant | amc_acl.require_c | amc_acl.require_channel_writer | amc_acl.require_edition_writer | amc_acl.require_reviewer_writer | amc_acl.require_sandbox_writer | amc_acl.require_studio_writer | amc_acl.revoke_client_member | amc_acl.session_config | amc_acl.sow_history_fixed | amc_acl.sow_pointer | amc_acl.subscription_period_first | amc_acl.subscription_period_step | amc_acl.subscription_step | amc_acl.support_history_fixed | amc_acl.support_incident_transition | amc_acl.valid_knowledge_append | amc_acl.verify_email | amc_acl.work_grant_fixed | amc_acl.work_grant_open
+##### def set_context: ['app/access.py:33:def set_context(db, *, actor="", tenant="", email=""):']
+##### def require_tenant: ['app/security.py:93:def require_tenant(db: Session, user: User, tenant_id: str, min_role: str = "viewer") -> Membership:']
+##### def current_user: ['app/security.py:66:def current_user(credentials: HTTPAuthorizationCredentials | None = Depends(security), db: Session = Depends(get_db)) -> User:']
+##### def verify_access: ['app/session_state.py:106:def verify_access(db, payload, *, commit=False):']
+##### def staff: ['app/billing.py:152:def staff(db, user, tenant_id, min_role="viewer"):', 'app/c3_evidence_review.py:183:def staff_document(db, user, tenant_id, did):']
+   app/access.py:33 | 54 chars | def set_context(db, *, actor="", tenant="", email=""):
+   app/access.py:34 | 50 chars |     if db.get_bind().dialect.name != "postgresql":
+   app/access.py:35 | 14 chars |         return
+   app/access.py:36 | 58 chars |     values = dict(actor=actor, tenant=tenant, email=email)
+   app/access.py:37 | 44 chars |     if db.info.get("amc_context") != values:
+   app/access.py:38 | 36 chars |         connection = db.connection()
+   app/access.py:39 | 39 chars |         db.info["amc_context"] = values
+   app/access.py:40 | 44 chars |         connection.execute(_CONTEXT, values)
+   app/access.py:41 | 0 chars | 
+   app/access.py:42 | 0 chars | 
+   app/access.py:43 | 43 chars | def visible(model, membership: Membership):
+   app/access.py:44 | 33 chars |     tenant = membership.tenant_id
+   app/access.py:45 | 57 chars |     stmt = select(model).where(model.tenant_id == tenant)
+   app/access.py:46 | 42 chars |     if membership.role != "client_viewer":
+   app/access.py:47 | 19 chars |         return stmt
+   app/access.py:48 | 33 chars |     client = membership.client_id
+   app/access.py:49 | 23 chars |     if model is Client:
+   app/access.py:50 | 46 chars |         return stmt.where(Client.id == client)
+   app/access.py:51 | 84 chars |     # Raw agency rows can contain internal briefs, notes, budgets and draft content.
+   app/access.py:52 | 28 chars |     return stmt.where(False)
+   app/access.py:53 | 0 chars | 
+##### tests/test_influence.py::test_startup_refuses_a_partial_influence_line
+   test line 422 | 52 chars | def test_startup_refuses_a_partial_influence_line():
+   test line 423 | 123 chars |     """With the influence line installed whole the API starts; without its version table, or with another version, the same
+   test line 424 | 120 chars |     startup check refuses. Each partial state exists only inside one transaction of the migration owner, which is rolled
+   test line 425 | 77 chars |     back, and the check runs there as the unprivileged login the API uses."""
+   test line 426 | 136 chars |     admin = create_engine("postgresql+psycopg://", creator=lambda: psycopg.connect(os.environ["AMC_MIGRATION_DSN"]), poolclass=NullPool)
+   test line 427 | 8 chars |     try:
+   test line 428 | 38 chars |         with admin.connect() as owner:
+   test line 429 | 89 chars |             assert owner.scalar(text("SELECT current_database()")).startswith("amc_test")
+   test line 430 | 45 chars |             assert influence_installed(owner)
+   test line 431 | 123 chars |             for statement in ("DROP TABLE amc_acl.influence_versions", "UPDATE amc_acl.influence_versions SET version = 2",
+   test line 432 | 83 chars |                               "INSERT INTO amc_acl.influence_versions VALUES (2)"):
+   test line 433 | 32 chars |                 owner.rollback()
+   test line 434 | 29 chars |                 owner.begin()
+   test line 435 | 46 chars |                 owner.execute(text(statement))
+   test line 436 | 53 chars |                 assert not influence_installed(owner)
+   test line 437 | 65 chars |                 owner.execute(text("SET LOCAL ROLE amc_runtime"))
+   test line 438 | 118 chars |                 with pytest.raises(RuntimeError, match="Run the migration publisher to install the influence module"):
+   test line 439 | 74 chars |                     prepare_database(SameConnection(admin.dialect, owner))
+   test line 440 | 32 chars |                 owner.rollback()
+   test line 441 | 49 chars |                 assert influence_installed(owner)
+   test line 442 | 32 chars |         prepare_database(engine)
+   test line 443 | 12 chars |     finally:
+##### migrations/influence/001_briefs.sql (209 lines): the brief table from line 11
+   sql line 11 | 38 chars | CREATE TABLE public.influence_briefs (
+   sql line 12 | 28 chars |  id varchar(36) PRIMARY KEY,
+   sql line 13 | 62 chars |  tenant_id varchar(36) NOT NULL REFERENCES public.tenants(id),
+   sql line 14 | 32 chars |  client_id varchar(36) NOT NULL,
+   sql line 15 | 22 chars |  brand_id varchar(36),
+   sql line 16 | 29 chars |  title varchar(160) NOT NULL,
+   sql line 17 | 29 chars |  status varchar(12) NOT NULL,
+   sql line 18 | 60 chars |  author_id varchar(36) NOT NULL REFERENCES public.users(id),
+   sql line 19 | 34 chars |  request_key varchar(96) NOT NULL,
+   sql line 20 | 37 chars |  request_digest varchar(64) NOT NULL,
+   sql line 21 | 33 chars |  created_at timestamptz NOT NULL,
+   sql line 22 | 28 chars |  handed_over_at timestamptz,
+   sql line 23 | 28 chars |  handed_over_by varchar(36),
+   sql line 24 | 65 chars |  CONSTRAINT uq_influence_briefs_tenant_id UNIQUE (tenant_id, id),
+   sql line 25 | 78 chars |  FOREIGN KEY (tenant_id, client_id) REFERENCES public.clients (tenant_id, id),
+   sql line 26 | 98 chars |  FOREIGN KEY (tenant_id, client_id, brand_id) REFERENCES public.brands (tenant_id, client_id, id),
+   sql line 27 | 83 chars |  CONSTRAINT uq_influence_briefs_request UNIQUE (tenant_id, author_id, request_key),
+   sql line 28 | 67 chars |  CONSTRAINT influence_briefs_title CHECK (length(trim(title)) > 0),
+   sql line 29 | 72 chars |  CONSTRAINT influence_briefs_digest CHECK (length(request_digest) = 64),
+   sql line 30 | 78 chars |  CONSTRAINT influence_briefs_status CHECK (status IN ('draft','handed_over')),
+   sql line 31 | 131 chars |  CONSTRAINT influence_briefs_handed CHECK (status <> 'handed_over' OR (handed_over_at IS NOT NULL AND handed_over_by IS NOT NULL)),
+   sql line 32 | 119 chars |  CONSTRAINT influence_briefs_open CHECK (status = 'handed_over' OR (handed_over_at IS NULL AND handed_over_by IS NULL))
+   sql line 33 | 2 chars | );
+   sql line 34 | 102 chars | CREATE INDEX ix_influence_briefs_client ON public.influence_briefs (tenant_id, client_id, created_at);
+   sql line 35 | 0 chars | 
+   sql line 36 | 62 chars | ALTER TABLE public.influence_briefs ENABLE ROW LEVEL SECURITY;
+   sql line 37 | 61 chars | ALTER TABLE public.influence_briefs FORCE ROW LEVEL SECURITY;
+   sql line 38 | 62 chars | REVOKE ALL ON public.influence_briefs FROM PUBLIC,amc_runtime;
+   sql line 39 | 63 chars | GRANT SELECT, INSERT ON public.influence_briefs TO amc_runtime;
+   sql line 40 | 83 chars | -- Everything but the handover is fixed once written; the handover is written once.
+   sql line 41 | 96 chars | GRANT UPDATE (status, handed_over_at, handed_over_by) ON public.influence_briefs TO amc_runtime;
+   sql line 42 | 119 chars | -- Staff of the tenant read every brief; a contact of a client reads those of the client named in their own membership.
+   sql line 43 | 108 chars | -- The scope is looked up in the membership, never taken from the row: an unknown actor has no scope at all.
+   sql line 44 | 95 chars | CREATE POLICY influence_brief_read ON public.influence_briefs FOR SELECT TO amc_runtime USING (
+   sql line 45 | 82 chars |  amc_acl.authenticated_actor() AND tenant_id=current_setting('amc.tenant_id',true)
+   sql line 46 | 64 chars |  AND coalesce(current_setting('amc.worker_campaign',true),'')=''
+   sql line 47 | 75 chars |  AND (amc_acl.member_role(tenant_id) IN ('viewer','editor','admin','owner')
+   sql line 48 | 105 chars |       OR (amc_acl.client_scope(tenant_id) IS NOT NULL AND client_id = amc_acl.client_scope(tenant_id))));
+   sql line 49 | 54 chars | -- Only staff write a brief, and it starts as a draft.
+   sql line 50 | 99 chars | CREATE POLICY influence_brief_add ON public.influence_briefs FOR INSERT TO amc_runtime WITH CHECK (
+   sql line 51 | 132 chars |  amc_acl.authenticated_actor() AND tenant_id=current_setting('amc.tenant_id',true) AND author_id=current_setting('amc.user_id',true)
+   sql line 52 | 73 chars |  AND status='draft' AND handed_over_at IS NULL AND handed_over_by IS NULL
+   sql line 53 | 67 chars |  AND amc_acl.member_role(tenant_id) IN ('editor','admin','owner'));
+   sql line 54 | 89 chars | CREATE POLICY influence_brief_change ON public.influence_briefs FOR UPDATE TO amc_runtime
+   sql line 55 | 155 chars |  USING (amc_acl.authenticated_actor() AND tenant_id=current_setting('amc.tenant_id',true) AND amc_acl.member_role(tenant_id) IN ('editor','admin','owner'))
+   sql line 56 | 161 chars |  WITH CHECK (amc_acl.authenticated_actor() AND tenant_id=current_setting('amc.tenant_id',true) AND amc_acl.member_role(tenant_id) IN ('editor','admin','owner'));
+   sql line 57 | 0 chars | 
+   sql line 58 | 119 chars | -- The handover is written once, by its actor, while every item is approved at its current revision; the rest is fixed.
+   sql line 59 | 62 chars | CREATE FUNCTION amc_acl.influence_brief_step() RETURNS trigger
+   sql line 60 | 49 chars | LANGUAGE plpgsql SET search_path=pg_catalog AS $$
+   sql line 61 | 5 chars | BEGIN
+   sql line 62 | 130 chars |  IF NEW.id IS DISTINCT FROM OLD.id OR NEW.tenant_id IS DISTINCT FROM OLD.tenant_id OR NEW.client_id IS DISTINCT FROM OLD.client_id
+   sql line 63 | 137 chars |     OR NEW.brand_id IS DISTINCT FROM OLD.brand_id OR NEW.title IS DISTINCT FROM OLD.title OR NEW.author_id IS DISTINCT FROM OLD.author_id
+   sql line 64 | 113 chars |     OR NEW.request_key IS DISTINCT FROM OLD.request_key OR NEW.request_digest IS DISTINCT FROM OLD.request_digest
+   sql line 65 | 58 chars |     OR NEW.created_at IS DISTINCT FROM OLD.created_at THEN
+   sql line 66 | 90 chars |    RAISE EXCEPTION 'A brief is fixed; only its handover is written' USING ERRCODE='55000';
+   sql line 67 | 8 chars |  END IF;
+   sql line 68 | 160 chars |  IF (NEW.status IS DISTINCT FROM OLD.status OR NEW.handed_over_at IS DISTINCT FROM OLD.handed_over_at OR NEW.handed_over_by IS DISTINCT FROM OLD.handed_over_by)
+   sql line 69 | 95 chars |     AND NOT (OLD.status = 'draft' AND OLD.handed_over_at IS NULL AND OLD.handed_over_by IS NULL
+   sql line 70 | 139 chars |              AND NEW.status = 'handed_over' AND NEW.handed_over_at IS NOT NULL AND NEW.handed_over_by = current_setting('amc.user_id',true)
+   sql line 71 | 118 chars |              AND EXISTS (SELECT 1 FROM public.influence_items i WHERE (i.tenant_id,i.brief_id)=(NEW.tenant_id,NEW.id))
+   sql line 72 | 121 chars |              AND NOT EXISTS (SELECT 1 FROM public.influence_items i WHERE (i.tenant_id,i.brief_id)=(NEW.tenant_id,NEW.id)
+##### archive part E: the sheet of AD-09, lines 1228 to 1256
+E line 1228 | 132 chars | ### AD-09 · MKT-14 PR & Influence trong sandbox: brief truyền thông, duyệt quyền hình ảnh, claim và phát ngôn KOL trước khi bàn giao
+E line 1229 | 0 chars | 
+E line 1230 | 307 chars | Đóng ở lượt định kỳ 14:04 ngày 13/12/2026. Mức đạt: L3 trong lab (tích hợp đã xác minh trong lab: phép thử chạy bằng pytest trên SQLite và PostgreSQL lab; một hành trình Chromium trên máy phát triển); không phải nghiệm thu nghiệp vụ. Phiếu mở ở commit `a00b0f6`; phần ghi sổ ở commit của dòng lượt cùng tên.
+E line 1231 | 0 chars | 
+E line 1232 | 84 chars | Phiếu mở lúc 11:22 ngày 13/12/2026, trước khi viết mã. Khóa lượt lấy với mã `AD-09`.
+E line 1233 | 0 chars | 
+E line 1234 | 596 chars | Ưu tiên bậc 4, giai đoạn bốn module trong sandbox (sau M3), module cuối cùng của giai đoạn. Phụ thuộc: không; dùng khách, thương hiệu, thành viên với vai nội bộ và vai khách, sự kiện audit, chính sách dòng với `member_role` và `client_scope`, và mẫu một module có người liên hệ của khách ký theo bản (thương mại). Rủi ro: «bàn giao» của brief bị đọc thành đường bàn giao bản giao thật của sản phẩm trong khi nó mới là một lượt chuyển trạng thái của module; khách duyệt một bản rồi nhân viên sửa nội dung mà lần duyệt cũ vẫn còn tính; giữ khóa quá hai giờ khi vừa viết migration vừa viết phép thử.
+E line 1235 | 0 chars | 
+E line 1242 | 151 chars | | 5. Current baseline commit | `main` tại `06fe340` (đầu lượt); sàn bộ mặc định đo trên cây `10f6481`, bộ đầy đủ có PostgreSQL đo trên cây `d70af2d`. |
+E line 1243 | 1104 chars | | 6. Scope | (1) Dữ liệu: 4 bảng (`influence_briefs`, `influence_items`, `influence_item_revisions`, `influence_approvals`, đều thuộc tenant) trong một dòng migration riêng của module (`migrations/influence/`), có RLS trên PostgreSQL; bản của mục và lần duyệt chỉ nhận thêm, bước của con trỏ bản và lượt bàn giao được trigger giữ ở cả hai nhánh. (2) API dưới `/api/tenants/<tenant_id>/influence/briefs`, 7 thao tác: đọc danh sách; lập brief; đọc một brief; thêm một mục (kèm bản 1); sửa một mục (bản kế tiếp); duyệt một mục (người liên hệ của khách, theo số bản và digest); bàn giao. (3) Phép thử: chuỗi nghiệm thu, cô lập tenant, khách và thương hiệu ở API và ở SQL thô, sự kiện audit, cổng khởi động. (4) Giao diện cho đúng người nhận (lượt sau). (5) Tài liệu của module. Phần làm của từng lượt ghi ở trường 10 và trường 15. Có từ lượt 12:04: (1), (2) và (3) trong `73eebe9`. Tiến độ lượt 14:04: giao diện của module có mã (`652e8fa`): mục điều hướng «Brief truyền thông và quyền duyệt» cho nhân viên và cho người liên hệ của khách, màn `influence` trong workspace, trang brief với thao tác theo vai. |
+E line 1245 | 1060 chars | | 8. Functional requirements | Một brief thuộc một tenant, một khách và (tuỳ chọn) một thương hiệu của khách đó; nhân viên từ vai editor lập brief, thêm mục và sửa mục; người liên hệ của khách của brief đọc và duyệt; người liên hệ của khách khác nhận 404 như một mã không tồn tại. Mỗi mục có một loại (`image` là quyền hình ảnh, `claim`, `statement` là phát ngôn KOL) và các bản đánh số từ 1; sửa một mục ghi bản kế tiếp với digest của nội dung bản đó và chỉ nhận khi mang số bản đã đọc; nội dung không đổi thì trả 422. Duyệt: người liên hệ của khách gửi số bản và digest; chỉ bản hiện tại được duyệt, lệch thì trả 409; một bản nhiều nhất một lần duyệt; gửi lại cùng nội dung trả lại cùng bản ghi; nhân viên không tự duyệt được (403). Bàn giao: chỉ khi brief còn nháp, có ít nhất một mục và mọi mục đều được duyệt ở bản hiện tại; nếu không, trả 409 và không ghi gì; bàn giao ghi giờ và người bàn giao; sau đó không thêm, không sửa, không duyệt bản mới (409). Trạng thái «đã duyệt» và «sẵn sàng bàn giao» tính lúc đọc, không lưu. Giờ theo đồng hồ của máy chủ. |
+E line 1246 | 798 chars | | 9. Technical constraints | Dòng migration riêng có bảng phiên bản `amc_acl.influence_versions` (hiện 1 mức), cài bởi `migrations/apply.py` và kiểm ở cổng khởi động (`migrations/influence_contract.py`); số lược đồ 27 giữ nguyên. 10 chính sách dòng và 4 trigger trên PostgreSQL; nhánh SQLite nhận các trigger tương ứng lúc dựng bảng. Route lập brief nhận `client_id` và `brand_id` trong thân nên được ghim ở bảng kiểm kê mã định danh (`tests/test_body_identifier_inventory.py`) kèm phép quét. Đổi tệp dưới `app/` hay `migrations/` thì chạy `auto_runtime_lock.py check` rồi `append --reason` và ghi fingerprint trước khi chạy migrate của lab. Chỉ dùng dữ liệu thử tổng hợp; không in ENVFILE. Chạy nhánh PostgreSQL lab của tệp phép thử mới; bộ PostgreSQL đầy đủ chỉ chạy lại khi kết thúc giai đoạn. |
+E line 1247 | 1774 chars | | 10. Acceptance criteria | Một phép thử đi hết tín hiệu nghiệm thu, đạt trên SQLite và PostgreSQL lab: lập brief với 3 mục (quyền hình ảnh, claim, phát ngôn KOL) → bàn giao bị từ chối, không ghi gì → khách duyệt quyền hình ảnh → bàn giao vẫn bị từ chối → nhân viên sửa claim (bản kế tiếp) → khách duyệt claim bằng bản cũ bị từ chối, bằng digest sai bị từ chối, bằng bản hiện tại được nhận → khách duyệt phát ngôn → nhân viên sửa quyền hình ảnh nên lần duyệt trước hết hiệu lực, bàn giao bị từ chối → khách duyệt quyền hình ảnh bản hiện tại → bàn giao được nhận → sau đó thêm mục, sửa mục, duyệt bản mới đều bị từ chối; khách đọc lại thấy 3 mục đều được duyệt ở bản hiện tại. Phép thử âm: người của tenant khác, người liên hệ của khách khác trong cùng tenant, thương hiệu của khách khác trong thân yêu cầu: không đọc, lập, thêm, sửa, duyệt hay bàn giao được (gửi hai lần, không ghi gì, có đối chứng), ở API và ở SQL thô trên PostgreSQL; nhân viên không tự duyệt được. Mỗi thao tác ghi của nhân viên có một sự kiện audit, lần duyệt của khách không để lại sự kiện (có phép thử). Cổng khởi động từ chối dòng migration cài dở (có phép thử). Giao diện cho đúng người nhận đạt ở 1440 px, 820 px và 390 px, sáng và tối, đi hết bằng bàn phím (lượt sau). Ruff đạt; bộ mặc định không dưới sàn; fingerprint mới được ghi. Tài liệu ghi mức L đã đạt và phần chưa làm. Đóng khi đủ các tiêu chí trên; mức tối đa L3 trong lab. Tiến độ ghi ở trường 11 và trường 15 (trường này gần hết thước 1500 ký tự). Tiến độ lượt 14:04: giao diện đạt ở 1440 px, 820 px và 390 px, sáng và tối, đi hết bằng bàn phím (24 phép đọc tương phản, tỷ lệ nhỏ nhất 6,923; không cuộn ngang; giảm chuyển động); bộ mặc định trên sàn; sáu tiêu chí của giai đoạn đối chiếu ở «Kết quả» dưới đây; đóng ở mức L3 trong lab. |
+E line 1248 | 1641 chars | | 11. Test requirements | `tests/test_influence.py`: phép thử dùng fixture `api` có hai nhánh, nhánh PostgreSQL lab bỏ qua khi `AMC_TEST_PG` không đặt như các phép thử khác của bộ, nên số bỏ qua của bộ mặc định tăng thêm một cho mỗi hàm phép thử dùng fixture này; đo riêng trên lab. Phép thử kiểm kê mã định danh trong thân yêu cầu chạy riêng sau khi thêm route. Ruff trên bốn thư mục. Tiến độ theo từng lượt ghi thêm ở cuối trường này. Tiến độ lượt 12:04: tiêu chí (1), (2), (3) đạt trên SQLite và PostgreSQL lab (đột biến audit đỏ ở cả hai nơi; đột biến bỏ bộ lọc theo khách của ứng dụng đỏ ở SQLite, trên lab được chính sách dòng giữ); cổng khởi động và ruff đạt; sàn mới (1130 thu thập, 710 đạt); fingerprint `17de091a4f70` ghi. Chưa làm: giao diện, tài liệu, phần đóng. `4` hàm phép thử (3 dùng fixture `api`), nhánh PostgreSQL lab của tệp này cùng ba tệp của module hỗ trợ, thương mại và thanh toán: 33 đạt (110,17 s). Tám lần chạy trên SQLite và ba lần trên lab mới đạt: 1 lỗi của mã và 6 lỗi của phép thử (ghi ở bảng lượt của lưu trữ). Phép thử kiểm kê mã định danh chạy riêng: đạt; route lập brief ghim với `brand_id` và `client_id`. Tiến độ lượt 14:04: thêm `tests/browser_influence.py` (không thuộc bộ mặc định, chạy riêng bằng tên; 4 màn đo: sau khi thêm ba mục, sau khi lập bản mới, khi khách còn hai mục chờ duyệt, sau khi bàn giao), 9 lần chạy thử trước commit: 1 đạt, 8 lỗi, trong đó hai lỗi của trang (nhãn «Khách hàng» khớp thêm một select khác vì chữ trong option của nó; lịch sử các bản không hiện nội dung bản cũ) và sáu lỗi của phép thử (hai lỗi dùng API locator, hai lỗi thứ tự bước, hai lỗi biến trỏ trang đã đóng). |
+E line 1251 | 705 chars | | 14. Required evidence | `$W/evidence/AD-09/`; `$W/logs/AD-09a-*` (không kể tệp chứa token); script `$W/tmp/r70_sources.py` (nguồn), `$W/tmp/r70_inventory.py` (kiểm kê), `$W/tmp/r70_brief.py` (phiếu) và `$W/tmp/r70.py` (ghi sổ). Thêm ở lượt 12:04: `lab-facts.json`, `closing-facts-70.json`, `summary-lines-70.txt`, công cụ của lượt trong danh sách hash; `$W/logs/AD-09a-*`. Thêm ở lượt 14:04: `$W/evidence/AD-09/browser/` và `$W/evidence/AD-09/browser-committed/` (mỗi thư mục 24 ảnh chụp trang và `browser-observations.json`; thư mục thứ hai chạy trên cây đã commit), `closing-facts-72.json`, `summary-lines-72.txt`, công cụ của lượt trong danh sách hash; `$W/logs/AD-09c-*` (không kể tệp chứa token). |
+E line 1252 | 1541 chars | | 15. Stop, rollback, handoff | Dừng phần đang làm khi sắp quá 2 giờ giữ khóa: commit phần đã xanh, ghi phần dở ở trường này, để IN_PROGRESS. Hoàn nguyên bằng `git checkout`. Quyết định chờ chủ dự án, không chặn phần sandbox: ai duyệt ở tenant không có người liên hệ của khách (in-house) và agency có cần một bước duyệt nội bộ trước khi thương hiệu duyệt không; mẫu phát ngôn và «giữ đúng phạm vi» do ai duyệt, kiểm bằng người hay bằng mô hình; biểu mẫu đồng ý quyền hình ảnh theo thị trường. Việc ngoài tín hiệu nghiệm thu của module (ghi ở trường 7) lập hạng mục riêng khi bắt đầu. Lab cần cài dòng migration này trước khi chạy nhánh PostgreSQL lab. Bàn giao từ lượt 12:04: lượt 71 làm giao diện (trang brief cho nhân viên và cho người liên hệ của khách, hành trình Chromium ở 1440 px, 820 px và 390 px, sáng và tối, bằng bàn phím), cập nhật hai tài liệu của module, rồi rà sáu tiêu chí và đóng (có thể trong cùng lượt). Lab đã cài dòng migration này (mức 1), cài lại sau khi sửa độ rộng cột `kind`. Lượt 13:13 ngày 13/12/2026: có khóa, không đổi mã, không ra kết quả kiểm chứng (lượt bị đứng khoảng một giờ sau khi đọc sổ; dừng theo quy tắc hai giờ trước phần giao diện); không có việc dang, cây sạch. Lượt 72 làm y như lời bàn giao ở trên. Bàn giao từ lượt 14:04: AD-09 đóng; lượt 73 kết thúc giai đoạn bốn module (chạy lại bộ mặc định có nhánh PostgreSQL đầy đủ trên lab, báo cáo giai đoạn ở lưu trữ phần A) rồi làm `AD-19`, theo lời bàn giao ở dòng «Việc kế»; phần ngoài tín hiệu nghiệm thu của MKT-14 lập hạng mục riêng khi bắt đầu. |
+##### Master Instructions: 242 lines
+mi line 12 | ## 0. Bốn tầng trí nhớ
+mi line 23 | ## A. Vai trò và điều hành
+mi line 43 | ## B. Sản phẩm cuối cùng và thước đo
+mi line 55 | ## C. Cách làm việc, chọn việc và chống sa đà
+mi line 73 | ## D. Nghiên cứu và chuyển thành sản phẩm
+mi line 91 | ## E. Kiến trúc, dữ liệu và bảo mật
+mi line 103 | ## F. Phạm vi nghiệp vụ và chỗ của nó trong điều lệ
+mi line 130 | ## G. Phát triển từ nhu cầu người dùng
+mi line 149 | ## H. Hệ thống AI và năng lực thật
+mi line 165 | ## I. Trải nghiệm người dùng
+mi line 177 | ## J. Bộ nhớ dài hạn và lộ trình
+mi line 201 | ## K. Kiểm thử, đánh giá AI và nghiệm thu
+mi line 217 | ## L. Báo cáo và bảng điều khiển
+mi line 223 | ## M. Bàn giao và điều kiện kết thúc
+mi line 235 | ## N. Lệnh cuối
+mi line 95 | 465 chars | Chỉ triển khai một thành phần hạ tầng khi có nhu cầu thật và chứng minh được giá trị. Danh mục để đối chiếu: frontend, backend, API gateway, xác thực, phân quyền, đa tenant, cơ sở dữ liệu quan hệ, object storage, cache, hàng đợi, bộ lập lịch, workflow engine, điều phối AI, knowledge base, vector search khi cần, khung tích hợp, webhook, theo dõi sự kiện, pipeline phân tích, thông báo, billing và usage, admin console, audit log, giám sát, backup, phục hồi, CI/CD.
+mi line 99 | 705 chars | Bảo mật bắt buộc: cô lập tenant; RBAC; đặc quyền tối thiểu; mã hóa phù hợp; quản lý secret an toàn; không commit khóa hay mật khẩu; không ghi thông tin nhạy cảm vào log; kiểm soát truy cập API; rate limiting; kiểm tra đầu vào; bảo mật phiên; OAuth an toàn; xác minh webhook; quét dependency; quản lý lỗ hổng; audit trail; backup và khôi phục; retention; export và xóa dữ liệu đúng quyền; chống prompt injection; kiểm soát quyền công cụ của AI agent. Bắt buộc kiểm tra: người dùng doanh nghiệp A không đọc hay sửa được dữ
+##### ledger section 6 (frozen sources), lines 121 to 126
+ledger line 121 | 21 chars | ## 6. Nguồn đóng băng
+ledger line 123 | 208 chars | Sửa các tệp này là quyết định phát hành, không phải việc định kỳ. Danh sách đúng nằm ở `FROZEN` trong `scripts/auto_runtime_lock.py`; `append` từ chối khi một tệp khác với commit ghi fingerprint lần gần nhất.
+ledger line 125 | 573 chars | `app/dynamic_plan.py`, `app/workforce_gateway.py`, `app/workforce_evidence.py`, `app/registry_qa.py`, `app/registry_seo_v2.py`, `app/landing_qa.py`, `app/research_strategy.py`, `app/c3_marketing.py`, `app/c3_skill_library.py`, `app/c3_assets.py`, `app/video_storyboard.py`, `app/storyboard_brief.py`, `app/storyboard_editions.py`, `app/storyboard_runtime.py`, `app/product_guide_runtime.py`, `app/knowledge_store.py`, `app/registry_adapters.py`, `app/registry_compatibility.py`, `migrations/registry_release.py`, `migrations/runtime_bundle.py`, `catalog/marketing-skills/`.

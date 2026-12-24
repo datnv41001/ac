@@ -1,0 +1,14 @@
+r116s: ledger lines 2, archive lines 0, lesson lines 0, problems 0
+
+LEDGER
+
+| 8. Functional requirements | Tiền tố tuyến giữ `/api/tenants/<tenant_id>/billing`; mọi bản ghi mới thuộc đúng một tenant; `staff()` và chính sách dòng như của `AD-08`; người liên hệ của khách nhận 404 ở API và ở SQL thô. Hóa đơn: `GET /invoices`, `GET /invoices/<invoice_id>`, `POST /invoices/<invoice_id>/issue` và `POST /invoices/<invoice_id>/void` (chủ tenant, `expected_version`; nội dung không đổi trả 422). Xem trước và tín dụng: `POST /subscription/change/preview` (chủ tenant; trả các dòng âm và dương, không ghi gì nên không có sự kiện audit); `POST /credits` (cấp, `request_key`) và `GET /credits` (sổ và số dư). Thanh toán giả định: `POST /invoices/<invoice_id>/payments` (`request_key`, `simulated_outcome`; gửi lại cùng khóa không tính hai lần, cùng khóa khác nội dung trả 409) và `GET /payments`; hóa đơn `open` thành `paid` khi tổng các lần ghi là thành công đủ số tiền. Hoàn tiền: `POST /payments/<payment_id>/refunds`, `POST /refunds/<refund_id>/decide`, `POST /refunds/<refund_id>/record`; số tiền không vượt số đã ghi là thành công của lần thanh toán đó. Nhắc nợ: `POST /dunning/run` (chủ tenant; chạy các lần đến hạn theo đồng hồ của máy chủ) và `GET /dunning`. Mỗi thao tác ghi của nhân viên để lại đúng một sự kiện audit; giờ theo đồng hồ của máy chủ, hạn mang múi giờ rõ; thông điệp từ chối là tiếng Việt. Bổ sung ở lượt 116 (00:13 ngày 16/12/2026), trước khi viết mã: phần một cần đường nhập tỷ lệ thuế mà phiếu mở chưa nêu. `GET /tax-rates` (người đọc được) và `POST /tax-rates` (chủ tenant; `request_key`; gửi lại cùng khóa không tính hai lần, cùng khóa khác nội dung trả 409; tên rỗng, tỷ lệ ngoài 0 đến 1000 phần nghìn hoặc mốc hiệu lực không đọc được trả 422). |
+| 15. Stop, rollback, handoff | Dừng khi sắp quá hai giờ giữ khóa: commit phần xanh, ghi phần dở ở trường này, giữ IN_PROGRESS; hoàn nguyên bằng `git checkout`. Chờ chủ dự án (không chặn ba phần sandbox): đổi gói có hiệu lực khi nào và tính tiền theo tỷ lệ thế nào khi có nhà cung cấp thanh toán; đường điều phối nào phải qua cổng cấp việc và tenant chưa có thuê bao hiểu thế nào; hạn mức, giá, tiền tệ và chính sách hoàn tiền của các gói thật; thuế theo thị trường; phạm vi bảng điều khiển `/operator/*` và danh tính người vận hành; chữ ký số (AD-58). Bàn giao từ lượt mở 115: lượt 116 lấy khóa bằng mã `AD-59` và viết mã phần một (giá giả định, hóa đơn, thuế là dữ liệu) theo phiếu: phép thử cháy trước, migration `002_invoicing.sql`, fingerprint runtime, ruff, bộ mặc định; rồi giao diện của phần một; phần hai và phần ba theo thứ tự; bảng điều khiển gói của người vận hành và việc nối cổng cấp việc chỉ mở khi chủ dự án quyết. Bàn giao từ lượt 116 trước khi viết mã: trường 8 có đủ đường của phần một (thêm hai đường của tỷ lệ thuế); tên các bảng, hàm và tệp phép thử chốt ở trường 11 và trường 15 sau khi mã của phần một chạy xanh. |
+
+ARCHIVE
+
+
+LESSONS
+
+
+PROBLEMS

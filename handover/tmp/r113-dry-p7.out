@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r113.py", line 418, in <module>
+    f"| Mở từ lượt {AT} ngày {DAY}; chạy riêng đạt ({BA['billing_alone_seconds']} s, dưới tải), trên nhánh lab của lượt này {L['jl_new']} lỗi mới; chưa tái hiện được khi chạy tuần tự, chưa sửa |")
+                                                                                                                             ~^^^^^^^^^^
+KeyError: 'jl_new'
+exit 1

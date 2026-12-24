@@ -1,0 +1,6 @@
+{
+ "file": "app/c3_clarification.py",
+ "after": "def approve(",
+ "old": "receipt = s.get(m.KnowledgeCommand, body.proposal)",
+ "new": "receipt = s.db.get(m.KnowledgeCommand, body.proposal)"
+}

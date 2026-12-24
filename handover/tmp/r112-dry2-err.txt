@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r112.py", line 89, in <module>
+    assert (HUNKS, SPANC) == (3, 32), (HUNKS, SPANC)  # measured on the rehearsal copy: two hunks and 22 spans, then one hunk and 10 spans
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (3, 29)

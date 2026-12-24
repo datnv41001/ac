@@ -1,0 +1,24 @@
+=== REAL-MODE-SHAPE check of the five lock-phase scripts (REHEARSAL unset, R = the scratch clone, W = the real W without a lock: each must stop at «LOCK MISSING», its first check after the tree check, never «unbound variable»; nothing is written before it) ===
+REAL-MODE-SHAPE ok: r132_a.sh stopped at «LOCK MISSING (run-begin must have been taken by the main ses» (exit 1)
+REAL-MODE-SHAPE ok: r132_item.sh stopped at «LOCK MISSING» (exit 1)
+REAL-MODE-SHAPE ok: r132_lab.sh stopped at «LOCK MISSING» (exit 1)
+REAL-MODE-SHAPE ok: r132_mutate.sh stopped at «LOCK MISSING» (exit 1)
+REAL-MODE-SHAPE ok: r132_c.sh stopped at «LOCK MISSING» (exit 1)
+=== setup (item, attempt 1, clone /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r132-rec-clone) ===
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r132_rehearse_setup.py", line 159, in <module>
+    + body_after_first_line("r132m-mut-prelock-4.log", "RESULT: 3 of 3 mutations killed; controls that stayed green: 2 of 2") + "\nexit=0\n"
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r132_rehearse_setup.py", line 58, in body_after_first_line
+    assert "pytest exit=0" in text or "exit=0" in text, (path, "not finished")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('r132m-mut-prelock-4.log', 'not finished')
+SETUP FAILED
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r132_rehearse_setup.py", line 159, in <module>
+    + body_after_first_line("r132m-mut-prelock-4.log", "RESULT: 3 of 3 mutations killed; controls that stayed green: 2 of 2") + "\nexit=0\n"
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r132_rehearse_setup.py", line 58, in body_after_first_line
+    assert "pytest exit=0" in text or "exit=0" in text, (path, "not finished")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('r132m-mut-prelock-4.log', 'not finished')

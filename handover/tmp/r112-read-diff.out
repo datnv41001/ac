@@ -1,0 +1,21 @@
+lines rehearsal 139 real 138 | differing lines after times and hashes are masked: 35
+-[insert] before: «chỉ đọc (516 dòng bọc), tác tử trả lời» | OLD: «» | NEW: «trước» | after: «khi lấy khóa 22 phút; Mười nhận xét của»
+-[insert] before: «(516 dòng bọc), tác tử trả lời trước khi» | OLD: «» | NEW: «lấy» | after: «khóa 22 phút; Mười nhận xét của bản đọc»
+-[replace] before: «bọc), tác tử trả lời trước khi lấy khóa» | OLD: «mới 38» | NEW: «22» | after: «phút; Mười nhận xét của bản đọc kiểm bằng»
+-[replace] before: «tử trả lời trước khi lấy khóa 22 phút;» | OLD: «Chín» | NEW: «Mười» | after: «nhận xét của bản đọc kiểm bằng lệnh: một»
++[insert] before: «chỉ đọc (516 dòng bọc), tác tử trả lời» | OLD: «» | NEW: «trước» | after: «khi lấy khóa 32 phút; Mười nhận xét của»
++[insert] before: «(516 dòng bọc), tác tử trả lời trước khi» | OLD: «» | NEW: «lấy» | after: «khóa 32 phút; Mười nhận xét của bản đọc»
++[replace] before: «bọc), tác tử trả lời trước khi lấy khóa» | OLD: «mới 38» | NEW: «32» | after: «phút; Mười nhận xét của bản đọc kiểm bằng»
++[replace] before: «tử trả lời trước khi lấy khóa 32 phút;» | OLD: «Chín» | NEW: «Mười» | after: «nhận xét của bản đọc kiểm bằng lệnh: một»
+-[replace] before: «báo `enabled` 1, trạng thái `active` ở đầu lượt» | OLD: «110» | NEW: «111» | after: «và lượt 112 (lượt 112 mở lúc HH:MM, 105»
+-[replace] before: «trạng thái `active` ở đầu lượt 111 và lượt» | OLD: «111» | NEW: «112» | after: «(lượt 112 mở lúc HH:MM, 105 phút sau khi»
+-[replace] before: «`active` ở đầu lượt 111 và lượt 112 (lượt» | OLD: «111» | NEW: «112» | after: «mở lúc HH:MM, 105 phút sau khi lượt 111»
+-[replace] before: «lượt 111 và lượt 112 (lượt 112 mở lúc» | OLD: «HH:MM, 26» | NEW: «HH:MM, 105» | after: «phút sau khi lượt 111 nhả khóa lúc HH:MM),»
+-[replace] before: «112 mở lúc HH:MM, 105 phút sau khi lượt» | OLD: «110» | NEW: «111» | after: «nhả khóa lúc HH:MM), lượt thứ hai mươi bốn»
+-[replace] before: «105 phút sau khi lượt 111 nhả khóa lúc» | OLD: «HH:MM),» | NEW: «HH:MM),» | after: «lượt thứ hai mươi bốn liên tiếp báo hoạt»
++[replace] before: «báo `enabled` 1, trạng thái `active` ở đầu lượt» | OLD: «110» | NEW: «111» | after: «và lượt 112 (lượt 112 mở lúc HH:MM, 115»
++[replace] before: «trạng thái `active` ở đầu lượt 111 và lượt» | OLD: «111» | NEW: «112» | after: «(lượt 112 mở lúc HH:MM, 115 phút sau khi»
++[replace] before: «`active` ở đầu lượt 111 và lượt 112 (lượt» | OLD: «111» | NEW: «112» | after: «mở lúc HH:MM, 115 phút sau khi lượt 111»
++[replace] before: «lượt 111 và lượt 112 (lượt 112 mở lúc» | OLD: «HH:MM, 26» | NEW: «HH:MM, 115» | after: «phút sau khi lượt 111 nhả khóa lúc HH:MM),»
++[replace] before: «112 mở lúc HH:MM, 115 phút sau khi lượt» | OLD: «110» | NEW: «111» | after: «nhả khóa lúc HH:MM), lượt thứ hai mươi bốn»
++[replace] before: «115 phút sau khi lượt 111 nhả khóa lúc» | OLD: «HH:MM),» | NEW: «HH:MM),» | after: «lượt thứ hai mươi bốn liên tiếp báo hoạt»

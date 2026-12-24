@@ -1,0 +1,4 @@
+=== red path mutresult (clone /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r132-rec-clone-red-9) ===
+the mutation log altered: 2 of 3
+RED OK: the facts step refused the altered mutation log (exit 1), no dry run, no write
+0112ee4 AD-61 part two tests: the audit events of one tenant stay out of the listing and out of the 

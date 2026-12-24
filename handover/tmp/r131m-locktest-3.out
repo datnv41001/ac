@@ -1,0 +1,49 @@
+REAL tools copied into the sandbox
+=== 1. marker (must be written with one line per tool)
+exit 0 | marker written: C:/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r131m-locktest-3/tmp/r131m-tools-read.txt (39 lines: 3 | marker lines: 39 (tools: 39)
+=== 2. marker again (must refuse)
+exit 1 | MARKER EXISTS: C:/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r131m-locktest-3/tmp/r131
+OK    marker refuses to overwrite
+=== 3. the check-only path with everything in place (must pass and stop before run-begin)
+OK    case 1 (passed, exit 0): pre-lock checks ok at 16:25:44 (main at 88b5a33 clean, no lock, env file present, lab container up, no log of AD-61b yet, 38 tools and inputs present and equal to the mar
+OK    case 2 (passed, exit 0): CHECK ONLY: stopping before run-begin
+=== 4. a tool changed after the marker (must refuse)
+OK    case 3 (refused, exit 1): A TOOL CHANGED AFTER THE MAIN SESSION READ IT: r131_c.sh
+=== 5. a tool on disk and in the list but not in the marker (must refuse)
+OK    case 4 (refused, exit 1): NOT IN THE MARKER (never read in full): r131_yy.sh
+=== 6. a tool of the list missing on disk (must refuse)
+OK    case 5 (refused, exit 1): TOOL OR INPUT MISSING: tmp/r131_qq.sh
+=== 7. a tool of the list empty on disk (must refuse)
+OK    case 6 (refused, exit 1): TOOL OR INPUT MISSING: tmp/r131_c.sh
+=== 8. a tool gone that the marker names and the list does not (must refuse)
+OK    case 7 (refused, exit 1): THE MARKER NAMES A TOOL THAT IS GONE: r131_zz.sh
+=== 9. a document line in the marker (must refuse: run 131 has no document clone)
+OK    case 8 (refused, exit 1): A DOCUMENT LINE STANDS IN THE MARKER OF THIS RUN (docs/x.md): run 131 has no document clone
+=== 10. the marker missing (must refuse)
+OK    case 9 (refused, exit 1): MARKER MISSING: tmp/r131m-tools-read.txt
+=== 11. a lock present (must refuse)
+OK    case 10 (refused, exit 1): LOCK PRESENT — read it with run-status only, never touch it
+=== 12. logs of the label already there (must refuse)
+OK    case 11 (refused, exit 1): LOGS OF THIS LABEL ALREADY EXIST (run 131 started before?)
+=== 13. HEAD moved (must refuse)
+OK    case 12 (refused, exit 1): HEAD MOVED
+=== 14. the tree dirty (must refuse)
+OK    case 13 (refused, exit 1): TREE DIRTY
+=== 15. an untracked file (must refuse)
+OK    case 14 (refused, exit 1): TREE DIRTY
+=== 16. detached HEAD (must refuse)
+OK    case 15 (refused, exit 1): NOT ON MAIN
+=== 17. the env file missing (must refuse)
+OK    case 16 (refused, exit 1): ENVFILE MISSING
+=== 18. the floor check with a copy of the lock script whose floor differs OUTSIDE docs/ (13eddc9: before the page change of run 127 — must refuse)
+OK    case 17 (refused, exit 1): THE CODE TREE IS NOT THE TREE OF THE FLOOR:
+OK    the refusing output names app/static/billing-desk.js
+=== 19. the floor check with a copy whose floor differs in docs/ only (253e07b: must pass — documents may differ since the floor)
+OK    case 18 (passed, exit 0): pre-lock checks ok at 16:26:19 (main at 88b5a33 clean, no lock, env file present, lab container up, no log of AD-61b yet, 38 tools and inputs present and equal to the mar
+=== 20. R131_TOOLS not set (must refuse)
+OK    case 19 (refused, exit 1): /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r131m_lock.sh: line 19: R131_TOOLS: the list of tools is not set (R131_TOOLS)
+=== 21. check-only again with everything restored (must pass)
+OK    case 20 (passed, exit 0): pre-lock checks ok at 16:26:25 (main at 88b5a33 clean, no lock, env file present, lab container up, no log of AD-61b yet, 38 tools and inputs present and equal to the mar
+the real lab has no lock (untouched)
+RESULT: 20 checks, 0 not ok
+lock-check test end 16:26:25

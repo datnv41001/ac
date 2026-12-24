@@ -1,0 +1,121 @@
+RECORDS BRIEF — RUN 116, ITEM AD-59 (label AD-59b): the closing script of a CODE RUN
+
+You write ONE script, `$W/tmp/r116.py`, and prove it in a rehearsal. It writes the development records of run 116 after the code of
+part one of item AD-59 has been committed. You never touch the real repository: everything happens on a scratch clone with a
+temporary workspace. A reviewer reads your report and reruns your rehearsal before anything is written for real.
+
+PATHS (Windows; the shell is Git Bash)
+- W = C:/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01
+- Real repository, READ-ONLY for you = W/main (local branch `main`, HEAD 462654e; verify and stop if not)
+- Your clone = W/tmp/r116-records-clone — create it yourself: `git clone -q --shared <W/main> <clone>` (a local scratch clone)
+- Your temporary workspace = W/tmp/r116-w (logs, evidence, backup, lab subfolders — you create them)
+- Python = C:/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-MAIN-RUNTIME-QUAL/python/python.exe — run with `-X utf8`
+- Write scripts with the Write/Edit tools, never through shell heredocs or `python -c` (this shell mangles backticks and backslashes).
+
+HARD RULES
+- Never modify anything under W/main. Read it only through `git -C W/main ...` and by reading files.
+- Never read or print W/lab/auto.env, never touch W/lab/RUN.lock, no docker, no network, no model, no test run of the project
+  (your rehearsal uses FICTITIOUS logs; you never run pytest).
+- Do not edit any existing file under W/tmp except creating the new ones named r116*. Write only: W/tmp/r116.py,
+  W/tmp/r116_rehearse_setup.py (builds the temporary workspace), W/tmp/r116_messages.py (commit message of the records), helper
+  scripts named r116_rec*.py, your report W/tmp/r116-records-report.txt, and files inside your clone and W/tmp/r116-w.
+- Do not use `cut -c` on Vietnamese text (it splits UTF-8 bytes).
+
+MODELS TO READ FIRST (in this order)
+1. `$W/tmp/r109.py` (336 lines) — the closing script of run 109, a CODE RUN with a migration and a version bump: the closest model.
+   Its structure: facts (Git, lock, model, automation, fingerprint, suites, tests) -> counters, schedule, items -> sheet fields grow ->
+   section 7 row -> archive (fingerprint table of part D, journal, measurements) -> ledger (counters, schedule, floors, fingerprint,
+   previous run, current work, next work, checkpoint) -> lesson -> facts file -> `c.write()`.
+2. `$W/tmp/r115.py` — the closing script of run 115 (the previous run): its helpers (`words`, `trust_text`, `git`, `commit_of`), and
+   the exact form of the rows it wrote («Lượt trước», «Hạng mục đang làm», the clauses of «Việc kế», the checkpoint's «Việc ưu tiên»
+   and «Bắt đầu bằng», the «Kế tiếp» tail segment «Lượt 115 (…): …», the schedule clause «review 8 gần nhất … lần thứ 15 mở ở đầu
+   lượt 123», the note of the review counter).
+3. `$W/tmp/run_close.py` — the closing library, class `Closing`. It was extended today: `c.journal`/`c.decision`/`c.source`/`c.measure`
+   count the cells of the row, and `c.write()` reports schedule problems of the row «Lịch» (totals in words, the two latest runs, the
+   next review run = run + 8 - runs since the review). Read its docstring and every method you use.
+4. `$W/tmp/r116_sheet.py` — the sheet amendment of this run (fields 8 and 15 of the AD-59 sheet), committed BEFORE the code.
+5. The ledger at HEAD (`git -C W/main show HEAD:docs/AMC-AUTO-DEV-LEDGER.md`) — the rows you will edit, and the AD-59 sheet in
+   section 8 (heading `### AD-59 · `). Print every anchor from the real file before you write a swap that uses it (anchors typed from
+   memory fail): the rows «| Lịch |», «| Lượt trước |», «| Hạng mục đang làm |», «| Việc kế |», «| Kế tiếp |», «**Checkpoint cho lượt kế»,
+   «| Sàn test |», «| Kiểm thử |», the fingerprint row of section 0, the row «| AD-59 |» of section 7, the sheet fields 5, 10, 11, 14, 15.
+   The archive at HEAD: the fingerprint table of part D (find how run 109 added its row: `git -C W/main log -3 --format=%h --
+   docs/AMC-AUTO-DEV-ARCHIVE.md` and look at the diff of the records commit of run 109, subject «AD-60 run 109 records»).
+
+WHAT RUN 116 DOES (the order is fixed; your script runs at step 8)
+1. The lock is taken with `--item AD-59`; label of the run in log names: `AD-59b`.
+2. Sheet amendment commit (ledger only, script r116_sheet.py): subject starts «AD-59 run 116 sheet:».
+3. The code of part one is applied: migrations/billing/002_invoicing.sql, migrations/billing_contract.py, app/billing_models.py,
+   app/billing_invoicing.py (new), app/main.py, tests/test_billing_invoicing.py (new), tests/test_billing.py,
+   tests/test_body_identifier_inventory.py, and the runtime lock file that `scripts/auto_runtime_lock.py append --reason` changes.
+   Targeted tests on SQLite (AMC_TEST_PG unset); `auto_runtime_lock.py check`, then `append --reason`; `auto_lab.py migrate`;
+   the same targeted tests on the lab branch (env sourced in a subshell, AMC_TEST_PG=1); ruff.
+4. Item commit: subject starts «AD-59 part one:»; it includes the appended runtime lock record.
+5. The default suite runs on the clean tree after the item commit, in the background: `env -u AMC_TEST_PG python -m pytest -q -p
+   no:cacheprovider`, log `$W/logs/AD-59b-default-1.log` whose first line is `tree <code> uncommitted=0 | default suite (SQLite),
+   AMC_TEST_PG unset, started HH:MM:SS on YYYY-MM-DD` and whose last lines are the pytest summary and `pytest exit=N`.
+6. `r116.py <repo> <W> --dry`, the preview is read, then the real write, the guard (`$W/tmp/r72_guard.py <repo> <lock> 116 114 2 27
+   1 17 62 25`), the records commit, the backup, the release.
+LOGS YOUR SCRIPT READS (all under `$W/logs/`, created by the lock-phase scripts; none contains a token):
+   `AD-59b-lock.txt` (item, started, token masked), `AD-59b-model-before.txt` and `AD-59b-model-after.txt` («model calls before: 0» /
+   «model calls after: 0»), `AD-59b-automation.log` (read through `c.automation`), `AD-59b-sqlite-1.log` (first line «tree <code>
+   uncommitted=N | AD-59 part one, targeted tests on SQLite, AMC_TEST_PG unset, started …», then the pytest summary and
+   «pytest exit=0»), `AD-59b-fp-check.out` and `AD-59b-fp-append.out` (output of `scripts/auto_runtime_lock.py check` / `append`:
+   lines «fingerprint                : <64 hex>» and a last line starting «RESULT: »), `AD-59b-lab-migrate.log`,
+   `AD-59b-lab-1.log` (first line «tree <code> uncommitted=N | AD-59 part one, targeted tests on the lab branch (env sourced,
+   AMC_TEST_PG=1), started …», then the summary and «pytest exit=0»), `AD-59b-ruff.log` («All checks passed!»),
+   `AD-59b-default-1.log` (see 5), `AD-59b-write.out` (the script's own output).
+
+WHAT r116.py MUST WRITE (every number read by command from Git, the files or the logs; nothing typed by hand except the expected
+shapes it asserts)
+A. Facts: HEAD before the records = the item commit (parent = the sheet commit, grandparent 462654e); the item files by
+   `git show --name-only`; counts taken from the files: routes of `app/billing_invoicing.py` (`@router.<method>(` lines, split into
+   reading and writing routes), classes added to `app/billing_models.py`, tables / `ENABLE ROW LEVEL SECURITY` / `CREATE POLICY` /
+   `CREATE FUNCTION` / `CREATE TRIGGER` of the new migration, SQLite triggers added to the GUARDS tuple, test functions of the new
+   test file, the versions line of `migrations/billing_contract.py` (`[1, 2]`), the three prices in the migration; the fingerprint
+   (12 first hex characters, as the ledger writes it) from the append log; the commit of the sheet amendment; the lock, the gap to
+   the release of run 115 (`AD-59a-release.log`), the automation status, the model calls (0).
+B. Counters [116, 114, 2, 27, 1, 17] with the review note unchanged («Sau review quản trị lần thứ 14; review gần nhất ở đầu lượt 23:15
+   ngày 15/12/2026»); the «Lịch» row (two latest runs 115 and 116, the totals in words «Một trăm mười sáu lượt …», «một trăm mười bốn
+   lượt có tiến triển», the check time); the milestone row unchanged.
+C. The sheet of AD-59 (section 8): fields 5 (baseline: the item commit), 10 (what part one proves now, one sentence per acceptance
+   sentence of the sheet), 11 (test file, the counts of both branches, why skipped tests grow on SQLite: every new test has a
+   PostgreSQL branch that skips without AMC_TEST_PG), 14 (evidence and log names), 15 (handoff to run 117: the page of part one,
+   then mutations of the `except` branches if not done in this run, then part two) grow; the caps of review 12: at most 700
+   characters added to field 10 and 500 to field 11 in this run.
+D. Section 7: the row of AD-59 gains «phần một có mã ở `<item commit>` (…)» and stays IN_PROGRESS.
+E. Archive: a row in the fingerprint table of part D (the same shape as the rows run 109 added: number = previous + 1, the twelve
+   hex characters, the item, the commit); the journal row (six cells) ; measurement rows (targeted tests both branches, the default
+   suite when it finished); no decision row; one lesson (what this run taught about writing a migration for both branches).
+F. Ledger rows: «Sàn test» gets a new head ONLY when the default suite finished with 0 failures and at least the floor's passed count
+   (old floor: 1238 collected, 761 passed, 477 skipped, 43 subtests on tree 4161326; the new numbers come from the log) — the old head
+   moves behind «Trước đó, …» in full (the chain must not lose a link); «Kiểm thử» first sentence follows; when the suite did NOT
+   finish before the records are written (`--suite-running` mode) the floor rows stay as they are and the journal, the measurement and
+   the checkpoint say that the suite is still running and that run 117 records its result before any other code; «Fingerprint
+   runtime» row of section 0; «Lượt trước», «Hạng mục đang làm» (AD-59 still IN_PROGRESS: part one has its code, its page is next),
+   «Việc kế», «Kế tiếp» (append the segment «Lượt 116 (<write time>): …»), the checkpoint (written at <write time>; priority of run
+   117: the page of part one on `#/billing` with its journey step, the mutations of the `except` branches of the new routes, then
+   part two; «Bắt đầu bằng:» names the files of part one and the models `$W/tmp/r78.py` for a page-only run and `$W/tmp/r116.py`
+   for a code run of an opened item).
+G. `FACTS` printed and written to `$W/evidence/AD-59/closing-facts-116.json` (create the folder); `c.write()` last.
+
+REHEARSAL (prove it; nothing may be unproven)
+1. `r116_rehearse_setup.py <W> <clone>` builds W/tmp/r116-w: copies of the tools the script imports (run_close.py, r116.py,
+   r116_messages.py, …), public logs it reads (AD-59a-release.log, run-tally.log, run-tally.folded, an automation log copied as
+   AD-59b-automation.log), FICTITIOUS logs for this run (lock copy with a masked token and a start after the release of run 115, the
+   two model files, sqlite/lab/default logs with the first lines named above, a fingerprint check and append output with a
+   fictitious 64-hex fingerprint and «RESULT: APPROVED» / «RESULT: RECORDED», the ruff log), a fictitious `lab/RUN.lock` with a
+   32-hex string that is not a token of any run, a `backup/HEAD.txt`, and the evidence files it needs.
+2. In the clone: run `$W/tmp/r116_sheet.py <clone> <W/tmp/r116-w>` (real write) and commit with the sheet subject; then create
+   STUB files with the names of step 3 (a migration with 3 `CREATE TABLE`, `ENABLE ROW LEVEL SECURITY` on each, some policies,
+   functions and triggers; a router file with the six routes of the sheet's field 8; a test file with ten test functions; the
+   contract `[1, 2]`) and commit with the item subject; then run `r116.py <clone> <W/tmp/r116-w> --dry`, read the preview with
+   `$W/tmp/r106_readdelta.py <clone> <W/tmp/r116-w/tmp/r116_preview.txt> <out>` (and `$W/tmp/r42_wrap_generic.py <in> <out> 1500`),
+   fix until «problems 0» and the preview says what this brief asks; then the real write, `$W/tmp/doc_shape_check.py`, the guard
+   `$W/tmp/r72_guard.py <clone> <W/tmp/r116-w/lab/RUN.lock> 116 114 2 27 1 17 62 25`, `r116_messages.py records <clone> <write log>`,
+   and the records commit ON THE CLONE. Repeat the same for `--suite-running` mode (reset the clone first).
+3. When the code of part one exists (the file W/tmp/r116-code-report.txt and the files in W/tmp/r116-clone), repeat step 2 with the
+   REAL files copied from W/tmp/r116-clone instead of the stubs, and read every changed span of the preview.
+REPORT W/tmp/r116-records-report.txt (under 1200 words): the command lines; the summary line of every dry run (`r116: ledger lines
+N, archive lines N, lesson lines N, problems N`); what the rehearsal commit on the clone contains; every anchor you had to adapt and
+why; the numbers your script derives and from which file; what is NOT proven; a section «Did not work as intended» (every deviation,
+every guess). Your final message: the report path and the «Did not work as intended» section verbatim.

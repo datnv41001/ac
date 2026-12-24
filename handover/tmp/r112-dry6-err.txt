@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r112.py", line 172, in <module>
+    assert all(WINDOW[k] for k in ("review12_run", "review13_run")), WINDOW  # the eight locked runs between review 12 and review 13 are 99 to 106
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'review12_run': '', 'review13_run': '76d8a81', 'window_first': 99, 'window_last': 106}

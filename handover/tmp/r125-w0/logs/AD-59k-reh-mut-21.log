@@ -1,0 +1,33 @@
+tree 13eddc9 | probe_mutate.py test_two_payments_reach_the_total_and_a_third_is_refused {"name": "write_payment", "old": "REFUSALS[\"payment_paid\"]", "new": "REFUSALS[\"payment_amount\"]"} | started 23:13:36
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_____________________________ test_probe[sqlite] ______________________________
+<string>:2: in test_probe
+    ???
+..\tmp\probe_mutate.py:93: in _probe
+    _test(**values)
+tests\test_billing_payments.py:200: in test_two_payments_reach_the_total_and_a_third_is_refused
+    refused(api.post(path + f"/invoices/{invoice['id']}/payments", headers=owner["headers"],
+tests\test_billing_payments.py:81: in refused
+    assert word in response.json()["detail"].lower(), response.json()["detail"]
+E   AssertionError: Số tiền không vượt số còn phải trả của hóa đơn
+E   assert 'trả đủ' in 'số tiền không vượt số còn phải trả của hóa đơn'
+E    +  where 'số tiền không vượt số còn phải trả của hóa đơn' = <built-in method lower of str object at 0x0000021579E80350>()
+E    +    where <built-in method lower of str object at 0x0000021579E80350> = 'Số tiền không vượt số còn phải trả của hóa đơn'.lower
+____________________________ test_probe[postgres] _____________________________
+<string>:2: in test_probe
+    ???
+..\tmp\probe_mutate.py:98: in _probe
+    raise AssertionError("the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)")
+E   AssertionError: the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)
+============================== warnings summary ===============================
+..\..\..\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:915
+  C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:915: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; agency_fixtures
+    self.import_plugin(import_spec, consider_entry_points=True)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED ::test_probe[sqlite] - AssertionError: Số tiền không vượt số còn phải ...
+FAILED ::test_probe[postgres] - AssertionError: the test stayed green with th...
+2 failed, 1 warning in 5.31s
+pytest exit=1

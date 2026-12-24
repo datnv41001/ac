@@ -1,0 +1,19 @@
+diff --git a/docs/AMC-AUTO-DEV-LESSONS.md b/docs/AMC-AUTO-DEV-LESSONS.md
+index cec38af..27421df 100644
+--- a/docs/AMC-AUTO-DEV-LESSONS.md
++++ b/docs/AMC-AUTO-DEV-LESSONS.md
+@@ -116,0 +117,2 @@ Bài học do chính vòng tự động ghi lại sau khi trả giá bằng th
++
++85. Trước khi dựng hành trình cho một trường có tên kết thúc bằng `id`, đọc kiểu của trường trong hợp đồng: ở lượt 49 bốn trường còn lại của dòng 3 hóa ra không chọn bản ghi nào — `intake_fields.id` và `details.schema_id` là `Literal` (tên trong từ vựng cố định), `actor_key` và `lines.allocation_id` là nhãn trong một campaign. Kiểm kê theo tên chắc chắn liệt kê thừa những trường như vậy; phép thử thích hợp cho trường kiểu `Literal` là gửi mã thật của scope khác và nhận 422, còn trường nhãn thì ghi lý do kèm vị trí trong handler.
+diff --git a/docs/AMC-SECURITY-NEGATIVE-TEST-MATRIX.md b/docs/AMC-SECURITY-NEGATIVE-TEST-MATRIX.md
+index 5717f2c..a190cc6 100644
+--- a/docs/AMC-SECURITY-NEGATIVE-TEST-MATRIX.md
++++ b/docs/AMC-SECURITY-NEGATIVE-TEST-MATRIX.md
+@@ -159,0 +160,6 @@ Kiểm đột biến trên `app/c3_evidence_review.py`, đã hoàn nguyên sau m
++Lượt 49: nhóm trường từ vựng của dòng 3, `tests/test_vocabulary_identifier_scope.py` (1 phép thử, `c6b89d3`): `test_a_record_of_another_scope_is_not_a_vocabulary_value_and_is_refused_before_any_lookup`: mã kế hoạch thật của tenant khác đưa vào `intake_fields[].id` của route tạo kế hoạch engine (422, không để lại kế hoạch nào) và vào `details.schema_id` của lệnh sandbox (422, không để lại gì dưới mã yêu cầu đó); đối chứng: cùng mã yêu cầu với tên trường hợp lệ tạo được kế hoạch của tenant này (`intake_contract.selection` là `plan`), lệnh báo giá hợp lệ được chấp nhận.
++
++Bảng xếp loại 29 trường đóng ở lượt 49 (`$W/evidence/AD-05/row3-unchecked-fields-classification.json`, dựng lại bằng `r49_classify.py`): 26 trường có phép thử đối chiếu (17 trường của lượt 46, 3 trường của lượt 47, 3 trường của lượt 48, 2 trường của lượt này, 1 trường đã có phép thử ở `tests/test_clarification_proposal_scope.py`), 3 trường ghi lý do (`guidelines` của route đề xuất; `actor_key` và `lines.allocation_id` của `sandbox/commands`: nhãn trong một campaign, không được dùng để tra bản ghi). Không trường nào còn mở trong bảng này
++
++Kiểm đột biến trên SQLite, đã hoàn nguyên (1 lần chạy: 1 lần đỏ đúng chỗ): nới kiểu của `intake_fields.id` từ bảy tên cố định thành chuỗi tùy ý (`Literal` thành `str`) thì đỏ trên SQLite (5,31 s: mã kế hoạch của tenant khác lượt qua khâu kiểm đầu vào và làm handler sập với `KeyError` ở bảng tra tên trường), nghĩa là lớp duy nhất giữ trường này là kiểu, không có câu tra theo phạm vi phía sau. Trường `details.schema_id` không có đột biến trong lượt này. Dòng 3 sau lượt 49: 30 thao tác có phép thử, 2 thao tác đóng bằng lý do, 1 không áp dụng; còn 6 thao tác chưa có phép thử dòng 3 ghi trong ma trận (5 thao tác sản xuất studio và 1 route mới của kiểm kê ba), 3 trường chưa đối chiếu với phép thử (3 trường `distribution.*` còn mở của route sửa storyboard); phần còn lại của dòng 3 đều cần đường ống worker pool.
++
+

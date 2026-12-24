@@ -1,0 +1,7 @@
+Record run 59: matrix row 4 on the registry-bound path (ledger, archive, matrix)
+
+Two negative tests in tests/test_registry.py, checked in memory with the new shared probe
+probe_mutate.py, which takes a spec: two mutations turn red at the refusal assertion, and one
+turns red by a KeyError of the dispatcher when the source guard is removed. The records are short
+as decided by the seventh review: the work is described once, in the journal row. The ledger was
+read in full by a read-only subagent; I verified by delta and read the rows I edited.

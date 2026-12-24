@@ -1,0 +1,59 @@
+### M1 · Chốt milestone M1: báo cáo tám câu hỏi, đối chiếu điều lệ, bộ PostgreSQL đầy đủ với lược đồ 27
+
+Lượt đóng ở 14:39 ngày 11/12/2026. Mức đạt của phần đã làm: L3 trong phòng lab; không phải nghiệm thu nghiệp vụ. Kết quả hạng mục: M1 chưa chốt; AD-43 DONE. Commit `00813faf`.
+
+
+Ưu tiên bậc 4, đóng milestone theo mục 9. Rủi ro: trả lời câu hỏi bằng nhận định thay vì bằng chứng; đọc «chưa đo» thành «đã đạt»; bộ PostgreSQL đầy đủ chạy trên cơ sở dữ liệu lab và làm hỏng các dòng bằng chứng của lần chạy 13:44.
+
+| Trường | Nội dung |
+|---|---|
+| 1. Task ID | M1 (đóng milestone; không phải hạng mục AD). Khóa lượt lấy với mã `M1`. |
+| 2. Background | AD-01, AD-02, AD-03 đã xong ở L3. Mục 9 đòi khi đóng milestone: báo cáo tám câu hỏi ở lưu trữ phần A, đối chiếu điều lệ, ghi việc còn thiếu thành hạng mục mới. Còn nợ từ AD-02: bộ PostgreSQL đầy đủ và `tests/check_*` chưa chạy lại với lược đồ 27. |
+| 3. Business objective | Chủ dự án đọc được một báo cáo chỉ bằng bằng chứng: sản phẩm đang tạo giá trị gì cho ai, còn thiếu gì, chi phí bao nhiêu; backlog phản ánh đúng khoảng trống so với điều lệ. |
+| 4. Canonical references | Mục 9 (hai đoạn «Khi đóng một milestone» và «Báo cáo khi đóng một milestone»); `docs/AMC-MASTER-INSTRUCTIONS.md` phần F, G, H, K; `docs/AMC-WORK-BREAKDOWN.md`; `docs/evaluation/DEPARTMENT-CAPABILITY-REGISTER.md`; `docs/SECURITY_AND_GA_BLOCKERS.md`; `docs/AMC-STRATEGY-PROVENANCE-EVIDENCE.md`; lưu trữ phần A, D, E. |
+| 5. Current baseline commit | `main` tại `f9edeb25` (mã bằng commit của sàn test ở mục 0). |
+| 6. Scope | Đã xong (1) báo cáo tám câu hỏi soạn sẵn, chưa ghi vì M1 chưa chốt; (2) đối chiếu điều lệ và ghi hạng mục mới; (3) chạy bộ mặc định có nhánh PostgreSQL (`AMC_TEST_PG=1`) trên lược đồ 27, đọc lại chuỗi truy nguồn trước và sau. Thêm trong lượt, sau khi bộ test lộ hồi quy: (4) sửa chính sách chèn `review_plan_context` của migration 027 (bản chia sẻ không có khối kế hoạch bị từ chối), ghi fingerprint, chạy lại các phép thử không đạt; (5) cập nhật mục 0, 7, 8, 9, 11, 12. |
+| 7. Non-scope | Không đổi mã dưới `app/` (kể cả mapping ORM); không gọi mô hình trực tiếp; không mở AD-25 trong lượt này; không chạy `tests/check_*`; không sửa phép thử chạy mã của revision lịch sử (ghi thành hạng mục mới); không sửa tiêu chí nghiệm thu; không chốt M1 trong lượt này. |
+| 8. Functional requirements | Mỗi câu trả lời nêu nguồn (tệp, log, commit) hoặc ghi «chưa đo». Hạng mục mới có mã, người nhận, tín hiệu xong, lý do. Kết quả bộ PostgreSQL ghi số đạt, lỗi, bỏ qua, thời gian và commit đo. |
+| 9. Technical constraints | Phần đọc: chỉ đọc tài liệu và lab. Phần sửa: chỉ tệp `migrations/027_review_plan_context.sql`, theo quy trình `auto_runtime_lock.py check` rồi `append`; áp dụng lại tệp này lên lab rồi mới chạy phép thử có adapter hoặc chia sẻ trên PostgreSQL. Token của khóa không ghi vào sổ. Ngân sách mô hình: 0 lần gọi trực tiếp; bộ test đã chạy không làm mô hình sinh lần nào (số khối `prompt eval time` không đổi, còn 33). |
+| 10. Acceptance criteria | Chưa đạt: M1 chưa chốt trong lượt này vì bộ PostgreSQL đầy đủ lộ hồi quy của chính hạng mục AD-02. Tín hiệu tạm của lượt: hồi quy đã sửa và được kiểm lại trên PostgreSQL; số phép thử không đạt còn lại được nêu kèm nguyên nhân; việc còn thiếu có hạng mục ở mục 7. |
+| 11. Test requirements | Bộ mặc định có nhánh PostgreSQL (đã chạy: 21 lỗi). Sau khi sửa: chạy lại đích danh các phép thử không đạt và phép thử của chính sách này trên PostgreSQL lab; bộ mặc định (SQLite) trên cây cuối cùng; đọc lại chuỗi truy nguồn. Chưa chạy lại toàn bộ bộ PostgreSQL sau khi sửa: ghi rõ là chưa. |
+| 12. Security requirements | Không in ENVFILE, DSN, token; chứng cứ trong repo chỉ có id, digest, số đo. Bộ test chỉ chạy trên cơ sở dữ liệu lab của container `amc-auto-pg`. |
+| 13. Documentation requirements | Lưu trữ phần A (báo cáo và dòng lượt), phần B (quyết định chọn việc kế), phần D (số đo bộ PostgreSQL và fingerprint); mục 0, 7, 8, 9, 11, 12 của sổ. Chưa làm vì M1 chưa chốt: báo cáo tám câu và dòng «M1 đã chốt» ở Roadmap, Handoff. |
+| 14. Required evidence | `$W/logs/M1-pg-full.log` và `M1-pg-full.xml`; `$W/logs/M1-hotfix-pg-targeted.log`; `$W/logs/M1-default-pytest.log`; `$W/evidence/M1/chain-before-pg.json`, `chain-after-pg.json`, `chain-after-fix.json`; `close-receipt.txt`. |
+| 15. Stop, rollback, handoff | Dừng khi lab không còn dùng được hoặc khi phép thử sau khi sửa vẫn không đạt: để hồi quy ở mục 11 với ưu tiên cao nhất. Hoàn nguyên chính sách bằng cách áp dụng lại tệp tại commit trước lượt. Bàn giao cho lượt kế: chạy lại bộ PostgreSQL đầy đủ rồi chốt M1. |
+
+
+Ghi chú trong lượt (15:35). Bộ mặc định có nhánh PostgreSQL trên lược đồ 27 cho 21 phép thử không đạt trong 45 phút 29 giây. 18 lỗi do chính sách `review_plan_context` của migration 027: ORM ghi `None` của cột JSON thành JSON null (một scalar), nên `client_reviews.plan IS NULL` sai, toán tử `-` báo `cannot delete from scalar` và mọi lần chia sẻ tài liệu không có khối kế hoạch trả 500. 3 lỗi do phép thử chạy mã của revision lịch sử: tiến trình của mã cũ báo `Apply the PostgreSQL schema migrations before starting the API`; với revision `0498949e` thì cổng lược đồ chỉ nhận 25 hoặc 26. Quay về gốc: bộ mặc định (SQLite) không có chính sách PostgreSQL, phép thử nhắm tới ở lượt 13:13 chỉ đo hàm `plan_context`, và phép thử âm ở cấp SQL cho chính sách đã bị bỏ trống. Quyết định: sửa chính sách ngay trong lượt; ba phép thử lịch sử thành hạng mục mới; M1 chưa chốt.
+
+
+**Thách thức dành cho người phản biện.** (1) Hồi quy do chính vòng tự động tạo ra ở lượt 13:13 và tồn tại trên `main` chừng 102 phút (từ commit `5956cab` đến `00813faf`), vì lượt đó đóng AD-02 mà không chạy nhánh PostgreSQL của vùng bị ảnh hưởng. (2) Sau khi sửa, chưa chạy lại toàn bộ bộ PostgreSQL; chỉ 21 phép thử lỗi và phép thử của chính sách được chạy lại. (3) Hành trình có mô hình (`tests/browser_strategy_qa_share.py`) chưa chạy lại trên chính sách mới; nhánh này không chạm vào bản có khối, chuỗi truy nguồn đọc lại vẫn 13 khớp, 0 lệch. (4) Chính sách vẫn không bắt buộc khối kế hoạch phải có mặt khi run có commission; chưa có phép thử âm ở cấp SQL cho khối sai. (5) Ba phép thử chạy mã lịch sử vẫn đỏ; cách sửa chưa chọn. (6) Bộ PostgreSQL đầy đủ chạy trên cơ sở dữ liệu lab có sẵn dữ liệu hành trình, không phải cơ sở dữ liệu trống như CI. (7) Toàn bộ do một mô hình, một phiên tự làm và tự kiểm.
+
+### M1 · Chốt milestone M1 (lần hai): chạy lại bộ PostgreSQL đầy đủ, AD-44, báo cáo tám câu
+
+Đóng ở lượt định kỳ 15:53 ngày 11/12/2026. Mức đạt: M1 chốt ở L3 trong phòng lab; không phải nghiệm thu nghiệp vụ. AD-44 còn mở. Không có commit mã. Khóa được giữ tới 18:50 vì phiên đứng yên 16:35 đến 18:42.
+
+
+Ưu tiên bậc 4, đóng milestone theo mục 9. Rủi ro: nới phép thử chạy mã lịch sử mà không nêu rõ; chạy bộ PostgreSQL đầy đủ trên một cây khác cây cuối; báo cáo tám câu nêu quá mức bằng chứng.
+
+| Trường | Nội dung |
+|---|---|
+| 1. Task ID | M1 (lần hai) và AD-44. Khóa lượt lấy với mã `M1`. |
+| 2. Background | Lượt 14:39 sửa hồi quy của AD-02 (AD-43) nhưng chưa chạy lại toàn bộ bộ PostgreSQL; ba phép thử chạy mã của revision lịch sử còn đỏ (AD-44); báo cáo tám câu của M1 chưa viết. |
+| 3. Business objective | Chủ dự án đọc được một báo cáo chỉ bằng bằng chứng: sản phẩm đang tạo giá trị gì cho ai, còn thiếu gì, chi phí bao nhiêu; backlog phản ánh đúng khoảng trống so với điều lệ; bộ PostgreSQL đầy đủ có số đo trên cây cuối. |
+| 4. Canonical references | Mục 9 (hai đoạn «Khi đóng một milestone» và «Báo cáo khi đóng một milestone»); `docs/AMC-MASTER-INSTRUCTIONS.md` phần B, F, G, H, K, M; `tests/check_c3_cutover.py` (`unpack`), `tests/intake_previous_api.py`, `tests/test_business_authority_paths.py`, `tests/test_production_studios.py`; `docs/AMC-STRATEGY-PROVENANCE-EVIDENCE.md`; lưu trữ phần A, D, E. |
+| 5. Current baseline commit | `main` tại `f81be093` (mã bằng commit `00813faf`). |
+| 6. Scope | Đã xong: (2) bộ mặc định có nhánh PostgreSQL đầy đủ trên cây cuối: 944 đạt, 3 lỗi, 2 bỏ qua, 43 subtest đạt (2556,57 s; 16:00:28 đến 16:43:12); (3) báo cáo tám câu ở phần A; (4) AD-45; (5) cập nhật sổ. Chưa xong: (1) AD-44, thử rồi hoàn nguyên, ghi lại hai khác biệt mới |
+| 7. Non-scope | Không đổi `app/`, không đổi cổng lược đồ của mã hiện tại; không gọi mô hình trực tiếp; không mở AD-25 trong lượt này; không sửa `tests/check_*.py`; không sửa tiêu chí nghiệm thu. |
+| 8. Functional requirements | Ba phép thử đạt trên PostgreSQL; helper không đổi gì khác trong bản sao giải nén; bộ đầy đủ hoặc không lỗi, hoặc mọi lỗi còn lại đều có hạng mục kèm nguyên nhân; mỗi câu trả lời có dẫn hoặc «chưa đo». |
+| 9. Technical constraints | Chỉ sửa dưới `tests/`, không thuộc fingerprint. Token của khóa không ghi vào sổ. Ngân sách mô hình: 0 lần gọi trực tiếp; trần 30 lần cho gọi gián tiếp của bộ test (lượt trước đo được 0), đo bằng số khối `prompt eval time` trong nhật ký container mô hình. |
+| 10. Acceptance criteria | M1: đạt theo hai đoạn ở mục 9, báo cáo tám câu ở phần A; việc còn thiếu có hạng mục (AD-39 đến AD-45). AD-44: chưa đạt, ba phép thử vẫn đỏ trên lược đồ 27 |
+| 11. Test requirements | Ba phép thử chạy trên PostgreSQL trước khi sửa (đỏ) và sau khi sửa (xanh); `ruff`; bộ mặc định (SQLite) trên cây cuối; bộ có nhánh PostgreSQL đầy đủ trên cây cuối. |
+| 12. Security requirements | Không in ENVFILE, DSN, token; chứng cứ trong repo chỉ có id, digest, số đo. Bộ test chỉ chạy trên cơ sở dữ liệu lab của container `amc-auto-pg`. |
+| 13. Documentation requirements | Lưu trữ phần A (báo cáo và dòng lượt), phần B (quyết định về cổng lược đồ của mã lịch sử), phần D; mục 0, 7, 8, 9, 11, 12 của sổ; một dòng «M1 đã chốt ở L3» ở Roadmap và Handoff nếu chốt được. |
+| 14. Required evidence | `$W/logs/M1b-pg-full.log` và `M1b-pg-full.xml`; `$W/logs/M1b-ad44-red.log`, `M1b-ad44-after-widening.log`; `$W/tmp/m1b-ad44-attempt.diff`; `$W/evidence/M1/chain-*.json`; `close-receipt.txt`. |
+| 15. Stop, rollback, handoff | Dừng phần chốt M1 khi bộ đầy đủ lộ lỗi mới ngoài ba phép thử đã biết: ghi hồi quy ở mục 11, không chốt. Hoàn nguyên bằng `git checkout`. Bàn giao cho AD-25. |
+
+
+**Thách thức dành cho người phản biện.** (1) M1 được chốt khi bộ PostgreSQL đầy đủ vẫn còn 3 phép thử đỏ; chúng có nguyên nhân trực tiếp và hạng mục, nhưng có nghĩa là khả năng nâng cấp lên lược đồ 27 chưa được chứng minh. (2) Báo cáo tám câu do chính phiên làm việc tự viết, tự kiểm. (3) «Chưa đo» ở câu 4 nghĩa là chưa có khách thật đọc, không phải đầu ra tốt. (4) Hành trình có mô hình chưa chạy lại trên chính sách đã sửa ở AD-43. (5) Thử nghiệm AD-44 được hoàn nguyên nên trong repo không còn dấu vết; bằng chứng chỉ ở log và bản nháp ngoài repo. (6) Bộ PostgreSQL đầy đủ chạy trên cơ sở dữ liệu lab có sẵn dữ liệu hành trình. (7) Một dòng mốc «M1 đã chốt» thêm vào Roadmap và Handoff; đọc thành PASS_DEV là đọc sai.
+

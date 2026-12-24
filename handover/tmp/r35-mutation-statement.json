@@ -1,0 +1,6 @@
+{
+  "file": "app/c3_evidence_review.py",
+  "after": "report = evidence.assess_document(doc, run, sig)",
+  "old": "if r[\"id\"] == body.statement_id), None)",
+  "new": "if r[\"id\"] != body.statement_id), None)  # mutation: the decision lands on a statement other than the one named in the body"
+}

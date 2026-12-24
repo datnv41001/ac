@@ -1,0 +1,1 @@
+Run 130: AD-61 opened by its 15-field sheet before code (1 decision, 3 sources), item IN_PROGRESS; no code, no test, no model call; 26 of 62 items DONE, 1 in progress; next run 131: review 8 no. 16 and the fourth rà 32, then part one of AD-61

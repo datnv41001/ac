@@ -1,0 +1,7 @@
+Document clone of run 126 (main session) — READY, refreshed at 2026-12-18 00:29 after one precision edit of the handbook
+clone: $W/tmp/r126-clone (branch main of the clone; the item commit of the real run is made under the lock from these files)
+document clone commit: 12b6307 on 44506d8 (the first clone commit was eb994b6)
+files (sha256 of the working-tree bytes, CRLF):
+7b1620f6a8baa859ecebc13a93261bbf120d4309e1d9619cff6e39dfbb56bc23  docs/BILLING-OPERATIONS.md  (32037 bytes)
+a9a3df382691b630d997f5f6cd6d6406548aebffdcedf1e0fafac45536bf76ea  docs/IMPLEMENTATION_STATUS.md  (49331 bytes)
+4f2f4c2ce538809b44e8cf2b2d6b945a620eeedf8b7bbcaeba5e390480b84617  docs/PR9-TRACEABILITY.md  (26301 bytes)

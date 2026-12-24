@@ -1,0 +1,242 @@
+=== docs/AMC-MASTER-INSTRUCTIONS.md: 242 lines; headings ===
+[1] len 63 # AMC · Master Instructions cho phát triển tự động (bản gộp V2)
+[12] len 22 ## 0. Bốn tầng trí nhớ
+[23] len 26 ## A. Vai trò và điều hành
+[43] len 36 ## B. Sản phẩm cuối cùng và thước đo
+[55] len 45 ## C. Cách làm việc, chọn việc và chống sa đà
+[73] len 41 ## D. Nghiên cứu và chuyển thành sản phẩm
+[91] len 35 ## E. Kiến trúc, dữ liệu và bảo mật
+[103] len 51 ## F. Phạm vi nghiệp vụ và chỗ của nó trong điều lệ
+[130] len 38 ## G. Phát triển từ nhu cầu người dùng
+[149] len 34 ## H. Hệ thống AI và năng lực thật
+[165] len 28 ## I. Trải nghiệm người dùng
+[177] len 32 ## J. Bộ nhớ dài hạn và lộ trình
+[201] len 41 ## K. Kiểm thử, đánh giá AI và nghiệm thu
+[217] len 32 ## L. Báo cáo và bảng điều khiển
+[223] len 36 ## M. Bàn giao và điều kiện kết thúc
+[235] len 15 ## N. Lệnh cuối
+heading of part E: line 91
+heading of part F: line 103
+heading of part G: line 130
+=== docs/AMC-WORK-BREAKDOWN.md: 137 lines, 6 match the needles (showing up to 40) ===
+[33] len 194
+| WF-23 Weekly/Monthly Operations | schedule | client update → deadlines → spent vs plan → QA failures → billing status → exec report | Bàn giao tuần. Ghi việc trễ, rework, ai nhận và hạn mới. |
+[34] len 211
+| WF-24 Subscription Lifecycle | billing event | subscription → entitlement → proration → invoice/refund → renewal/dunning → graceful limit | Hồ sơ gói, thu/hoàn và đối soát. Replay callback không thu hai lần. |
+[46] len 120
+| SAA-05 | Subscription & Billing | WF-24 | Đặc tả | Đổi gói và hủy. Đối chiếu entitlement theo kỳ trước khi cấp việc. |
+[47] len 118
+| SAA-06 | Usage & Cost | WF-24 | Thành phần | Giữ chỗ, settle usage đúng một lần. Timeout chưa kiểm chứng giữ hold. |
+[82] len 121
+| AIO-04 | Model Gateway | WF-24 | Thành phần | Đối soát response không hoàn chỉnh. Chỉ settle khi xác minh được usage. |
+[90] len 111
+| AIO-12 | Usage Economics | WF-24 | Thành phần | Đối soát reservation, hạn mức, settlement và khoản chưa đo. |
+=== docs/PRODUCT_SPEC_V1.md: 442 lines, 32 match the needles (showing up to 45) ===
+[37] len 138
+| Platform Super Admin | quản trị SaaS, thuê bao, biên lợi nhuận, bảo mật | Tenant, Billing, Incident, Support, Models, Feature Controls |
+[42] len 107
+| Ads Specialist | kiểm soát media plan, chiến dịch, hiệu suất | Ads Workbench, Spend Controls, Analytics |
+[85] len 135
+| SAA-05 | Subscription & Billing | gói cước, entitlements, chu kỳ, invoice, thanh toán qua PSP hỗ trợ, công nợ, refund, trial/credit |
+[117] len 142
+| MKT-10 | Paid Media / Ads | channel plan, audiences chính sách cho phép, campaign draft, budget, testing, read analytics, approved actions |
+[122] len 151
+| MKT-15 | Ecommerce/Trade | product feeds, merchandising content, promotion calendars, channel-specific listings, retail-media planning khi có quyền |
+[126] len 133
+| MKT-19 | Budget & Optimization | marketing spend vs plan, rate/burn, alerts, ROI where properly attributed, optimization approval |
+[159] len 168
+| WF-06 Campaign Factory | approved strategy | breakdown -> tasks -> content/creative/media -> timeline -> review -> publish plan | quản lý phụ thuộc, scope, deadline |
+[165] len 219
+| WF-12 Ads Planning/Execution | campaign approval | media plan -> campaign draft -> spend ceiling -> explicit approval -> API action -> verify -> monitor | chưa được API quyền = draft/export, không giả lập thành công |
+[169] len 178
+| WF-16 Ecommerce/Trade | catalog update/promo | product truth -> channel content -> promotion plan -> availability/price check -> approved publish | giá/tồn từ source of truth |
+[176] len 181
+| WF-23 Weekly/Monthly Operations | schedule | client update -> deadlines -> spent vs plan -> QA failures -> billing status -> exec report | số liệu kiểm chứng, lịch đúng timezone |
+[177] len 193
+| WF-24 Subscription Lifecycle | billing event | subscription -> entitlement -> proration -> invoice/refund -> renewal/dunning -> graceful limit | billing idempotency, ngừng agent theo policy |
+[181] len 199
+`draft -> submitted -> clarified -> planned -> approved_to_execute -> queued -> running -> in_review -> approved_to_publish -> publishing -> published -> verified -> delivered -> accepted -> closed`.
+[187] len 806
+Khách thuê agency đăng ký -> tạo tenant -> tạo khách hàng C và brand B -> nhập sản phẩm, Brand Kit, mục tiêu -> chọn dịch vụ tích hợp Research + Strategy + 30-day Campaign -> AI Director lên kế hoạch và dự toán AI credits -> khách duyệt kế hoạch -> các agent chuyên môn tạo competitor matrix, ICP, strategy, content plan, content drafts, visuals, campaign draft -> QA bắt lỗi và yêu cầu sửa -> khách xem diff/preview và approve -> hệ thống lên lịch đăng được phép hoặc xuất bản nháp không thể tự đăng nếu API thiếu quyền -> connector trả remote publishing ID hoặc trạng thái lỗi thật -> GA4/Ads/SC dữ liệu đồng bộ -> báo cáo số liệu có lineage -> AI Analytics phân tích giả thuyết và đề xuất tối ưu -
+> khách duyệt thay đổi -> issue đóng với artifact, chi phí, SLA, comment/trace. Không có bước ngầm bỏ qua.
+[219] len 133
+| Finance/payments | PSP theo địa bàn, accounting adapter, export invoice; ad spend không được tính lẫn AI cost hoặc doanh thu SaaS |
+[227] len 206
+**SaaS:** `tenants, tenant_memberships, users, identities, subscriptions, plans, plan_entitlements, payments, invoices, refunds, usage_events, costs, provider_balances, quota_reservations, tenant_settings`.
+[231] len 304
+**Marketing:** `goals, strategies, campaigns, channels, content_calendars, content_items, asset_versions, media_plans, ads_accounts, ad_campaign_mappings, seo_audits, keyword_clusters, website_experiments, crm_leads, lifecycle_sequences, marketing_events, metrics_snapshots, attribution_models, reports`.
+[247] len 698
+`/app/home` Dashboard; `/app/ai-director` Company chat; `/app/company` company builder; `/app/departments`; `/app/agents`; `/app/agent-skills`; `/app/clients`; `/app/brands`; `/app/brand-kit`; `/app/services`; `/app/proposals`; `/app/contracts`; `/app/projects`; `/app/tasks`; `/app/calendar`; `/app/campaigns`; `/app/research`; `/app/strategy`; `/app/content-studio`; `/app/creative-studio`; `/app/assets`; `/app/social`; `/app/ads`; `/app/seo`; `/app/website-cro`; `/app/crm`; `/app/lifecycle`; `/app/pr-influencer`; `/app/analytics`; `/app/reports`; `/app/approvals`; `/app/knowledge`; `/app/connections`; `/app/budgets`; `/app/usage`; `/app/billing`; `/app/team`; `/app/audit`; `/app/settings`.
+[253] len 196
+`/operator/tenants, /operator/plans, /operator/billing, /operator/providers, /operator/connectors, /operator/security, /operator/incidents, /operator/support, /operator/rollouts, /operator/audit`.
+[261] len 119
+`POST /v1/tasks`, `POST /v1/tasks/{id}/plan`, `POST /v1/runs`, `POST /v1/runs/{id}/cancel`, `GET /v1/runs/{id}/events`,
+[264] len 102
+`GET /v1/analytics/metrics`, `POST /v1/reports/generate`, `GET /v1/usage`, `GET /v1/billing/invoices`,
+[305] len 477
+**Paperclip decision:** optional inspiration/component only. Its README advertises multi-company, but older `doc/SPEC.md` describes original single-tenant self-host target; historical critical advisories demonstrate need for independent review. Do not assume Paperclip equals a verified SaaS control plane; pilot with pinned SHA and security assessment before selecting to fork. A marketing-first custom control plane may reduce long-term coupling despite greater initial work.
+[309] len 113
+1. **SaaS revenue ledger:** customer subscription, invoice, payment, refund, tax, proration, credit, plan change.
+[313] len 309
+Plan/entitlement: tenant, seats, brands, active clients, active agents, task concurrency, model quota/credits, image/video generation caps, retention, storage, connectors, API access, SLA/support, addons, BYOK option. Mọi plan phải có guardrails chống chi phí vượt trần; không bán 'unlimited' không có bảo vệ.
+[315] len 296
+Commercial legal package: Terms, Subscription Agreement, SOW template (nếu agency mode), SLA, Privacy Policy, DPA, subprocessors, IP/asset rights, refund/cancellation, AUP, cookie/consent, incident disclosures, data export/deletion, support policy. Kiểm tra với tư vấn pháp lý tại thị trường bán.
+[329] len 360
+**Functional traceability:** tất cả module SAA/AGY/MKT/AIO và WF-01..WF-24 có PRD ID, UI map, API contract, integration acceptance, testcase, owner, proof, release status `not_started/in_progress/in_review/verified`; mọi hạng mục trong phạm vi V1.0 phải đạt `verified` trước GA hoặc được xử lý bằng quyết định thay đổi phạm vi công khai (không lặng lẽ ẩn lỗi).
+[337] len 213
+**Commercial:** full signup -> plan -> payment -> entitlement -> usage -> invoice -> renew/suspend/refund -> restore/export; ledger reconciliation; positive unit economics against measured load and support effort.
+[339] len 221
+**Usability:** novice customer can onboard organization/brand, connect/test a supported tool, launch service, review deliverable, approve, export/publish, inspect billing; responsive desktop/mobile; accessibility targets.
+[359] len 191
+**Acceptance sample H:** subscription suspended due to failed payment: graceful stop of paid runs; no loss of customer data; recovery on paid reinstatement according to contractual retention.
+[379] len 117
+| P10 | SaaS, billing, thương mại | Ba sổ tài chính tại mục 11; kinh tế đơn vị và quyền thu phí còn cần nghiệm thu. |
+[386] len 66
+| WS-B | SaaS commerce/tenancy | WS-A | SAA-01..09, entitlements |
+[399] len 188
+- Architecture Decision Records (ADR-001 foundation; ADR-002 orchestration; ADR-003 tenant isolation; ADR-004 billing; ADR-005 model gateway; ADR-006 connectors; ADR-007 runtime security).
+[404] len 147
+- Commercial: legal templates, onboarding, plan configuration, payment/invoice integrations, support handbook, operator manual, customer tutorials.
+=== docs/PR9-TRACEABILITY.md: 167 lines, 10 match ['SAA-05', 'SAA-0'] (showing up to 14) ===
+[29] len 136
+| SAA-01 | Website thương mại & đăng ký | in_progress | I | [Onboarding nội bộ](PR16-ONBOARDING.md), hành trình thương mại còn mở | mở |
+[30] len 316
+| SAA-02 | Identity/Access | in_progress | I · [PR #15, xác minh địa chỉ và chấp nhận lời mời](PR15-IDENTITY.md) · [test PostgreSQL](../tests/test_verified_identity.py) | PR #15 đã merge. [PR #16, tài khoản độc lập và lời mời qua email tổng hợp](PR16-ONBOARDING.md) chờ review. MFA/SSO và quản lý phiên còn mở | mở |
+[31] len 139
+| SAA-03 | Tenant Lifecycle | in_progress | I | [Tạo workspace chủ động](PR16-ONBOARDING.md). Suspend, phục hồi và xóa/export tenant | mở |
+[32] len 107
+| SAA-04 | Company Builder | in_progress | C | Cấu hình vai trò, version và kích hoạt đúng workspace | mở |
+[33] len 104
+| SAA-05 | Subscription & Billing | not_started | — | Hóa đơn, gia hạn, hoàn tiền và đối soát PSP | mở |
+[34] len 109
+| SAA-06 | Usage & Cost | in_progress | L | Phân bổ đủ loại compute, storage, tool và phí nhà cung cấp | mở |
+[35] len 100
+| SAA-07 | Marketplace nội bộ | not_started | — | Phát hành, quyền cài và rollback gói nội bộ | mở |
+[36] len 204
+| SAA-08 | Workspace / Team | in_progress | I · [Mời và nhận vai trò trong workspace](PR15-IDENTITY.md) | [Lời mời trước đăng ký](PR16-ONBOARDING.md). Còn vòng đời thành viên và thiết lập workspace | mở |
+[37] len 802
+| SAA-09 | Support/Admin | in_progress | [API](../app/support_desk.py) · [phép thử API](../tests/test_support_desk.py) · [hành trình Chromium](../tests/browser_support_desk.py); chạy cục bộ trên `main` nội bộ ngày 13/12/2026, chưa có URL CI | Sự cố, owner, SLA và điều kiện khôi phục có trong sandbox ở mức L3 trong lab: mục `AD-06` đóng ngày 13/12/2026 (phép thử đi hết tín hiệu nghiệm thu, phép thử âm liên tenant và liên khách, một sự kiện audit cho mỗi thao tác ghi của nhân viên, giao diện kiểm ở 1440 px, 820 px và 390 px, sáng và tối, bằng bàn phím); chưa nghiệm thu; help center, ticket, thông báo quá hạn, feature flag, cấu hình model và giá nội bộ còn mở ở hạng mục riêng; chờ chủ dự án: mứ
+[164] len 31
+## SAA-02 · session và recovery
+=== docs/IMPLEMENTATION_STATUS.md: 182 lines, 8 match ['SAA-05', 'SAA-0', 'Subscription', 'Billing'] (showing up to 14) ===
+[5] len 1157
+**Hỗ trợ và sự cố (SAA-09) · sandbox, vòng tự động nội bộ ngày 13/12/2026; mục `AD-06` đóng ở mức L3 trong lab.** Một sự cố được báo có owner, hai hạn theo mức và các điều kiện khôi phục phải được xác nhận trước khi đóng; có trang trong workspace và phép thử âm liên tenant, liên khách. Bằng chứng ở mức L3 trong lab (tích hợp đã xác minh trong lab, chưa nghiệm thu nghiệp vụ): phép thử đi hết tín hiệu nghiệm thu «báo sự cố → owner → thời hạn → điều kiện khôi phục được xác nhận → đóng» và phép thử âm liên tenant, liên khách đạt trên SQLite và trên PostgreSQL lab trong máy phát triển; một sự kiện 
+[77] len 170
+| SAA-01 | Thành phần | Đăng ký tài khoản, xác minh qua hộp thư thử, tạo hoặc tham gia workspace. Hành trình mua gói thương mại còn mở. [Onboarding](PR16-ONBOARDING.md) |
+[78] len 246
+| SAA-02 | Thành phần | Mời và xác minh, quota admission, thu hồi phiên thiết bị, refresh và tái xác thực. MFA, SSO và vận hành email thật còn mở. [Phiên thiết bị](DEVICE-SESSIONS-A1.md) · [Ca tranh chấp phiên](../tests/test_device_sessions.py) |
+[79] len 265
+| SAA-03, SAA-08 | Thành phần | SAA-03 có tạo workspace. SAA-08 có mời người và phân quyền thành viên/khách. Chưa có nghiệm thu vòng đời tenant và quản trị nhóm đầy đủ. [Onboarding](PR16-ONBOARDING.md) · [Vòng đời người nhận](../tests/test_recipient_lifecycle.py) |
+[80] len 186
+| SAA-04 | Thành phần | Có chọn release và cấp quyền workflow cho campaign. Chưa nghiệm thu cấu hình tổ chức và tuyển agent theo yêu cầu Company Builder. [Registry](../app/registry.py) |
+[81] len 169
+| SAA-05, SAA-09 | Đặc tả | Chưa có hồ sơ nghiệm thu hệ thuê bao/PSP cho SAA-05 hoặc dịch vụ help desk/ticket/SLA cho SAA-09. [Đặc tả][prd] · [Truy vết lịch sử][trace] |
+[82] len 151
+| SAA-06 | Thành phần | Ghi lần thử, token, hold, đối soát chi phí và phần chưa đo. Chi phí toàn bộ hạ tầng thật còn thiếu. [Sổ chi phí sandbox][ops] |
+[83] len 242
+| SAA-07 | Thành phần | Có thư viện kỹ năng Marketing được ghim và kiểm thử. Luồng cài đặt, cấp quyền và rollback một gói marketplace bởi workspace còn mở. [Thư viện](../app/c3_skill_library.py) · [Ca thử](../tests/test_c3_skill_library.py) |
+=== docs/AMC-AUTO-DEV-LEDGER.md: 383 lines, 8 match ['SAA-05', 'AD-08', 'Subscription', 'Billing', 'entitlement', 'đổi gói'] (showing up to 30) ===
+[15] len 557
+| Hạng mục đang làm | Không còn hạng mục IN_PROGRESS: AD-07 (AGY-03 Commercial trong sandbox) đóng ở mức L3 trong lab ở lượt 09:45 ngày 13/12/2026, trong lượt có giao diện và hành trình Chromium, sau khi đối chiếu sáu tiêu chí của giai đoạn (chi tiết ở bảng lượt và phần E của lưu trữ; thách thức phản biện ở ngay dưới phiếu). Lượt kế lấy khóa với mã `AD-08` (SAA-05 Subscription & Billing trong sandbox, không PSP), lập phiếu ở mục 8 trước khi làm. Mô tả ở bảng lượt của lưu trữ; việc kế ở dòng «Việ
+[16] len 2869
+| Việc kế | Theo thứ tự bảng mục 7: `AD-07` đóng ở mức L3 trong lab ở lượt 09:45 ngày 13/12/2026 (phiếu ở lưu trữ phần E; phần ngoài tín hiệu nghiệm thu của AGY-03 lập hạng mục riêng khi bắt đầu), `AD-08`, `AD-09` (mỗi module: lập phiếu 15 trường ở mục 8 trước khi làm rồi commit; đọc tín hiệu nghiệm thu của module ở `docs/AMC-WORK-BREAKDOWN.md`, đoạn «Module ở giai đoạn 3» ở mục 9, phần E và phần F của Master Instructions; kiểm kê mã đã có của module trước khi viết; migration có RLS, API, test â
+[39] len 3024
+**Checkpoint cho lượt kế (ghi lúc 09:45 ngày 13/12/2026).** Việc ưu tiên: lượt 68 lấy khóa với mã `AD-08` (SAA-05 Subscription & Billing trong sandbox, không PSP; lượt đó không mở đầu bằng review, lần thứ 9 mở ở lượt 74): lập phiếu 15 trường ở mục 8 trước khi làm rồi commit; đọc tín hiệu nghiệm thu của module ở `docs/AMC-WORK-BREAKDOWN.md` (dòng SAA-05, WF-24, các vai liên quan), đoạn «Tiêu chí của giai đoạn bốn module» ở mục 9, phần E và phần F của Master Instructions; kiểm kê mã đã có của modu
+[141] len 138
+| AD-08 | 3 · SAA-05 Subscription & Billing (sandbox, không PSP) | Đổi gói, hủy; đối chiếu entitlement theo kỳ trước khi cấp việc | OPEN |
+[256] len 907
+**M3 chốt lúc 01:00 ngày 13/12/2026 ở mức L3 trong phòng lab. Cách đọc: M3 là khối tiêu chí bảo mật ở trên (AD-04, AD-05); bốn module trong sandbox (AD-06 đến AD-09) là giai đoạn kế tiếp, như lần rà 32 đã ghi; cách đọc này ghi ở lưu trữ phần B kèm phương án đã loại.** Năm tiêu chí có bằng chứng; tiêu chí (5) đạt kèm một ngoại lệ đã ghi từ lượt 00:46 ngày 12/12/2026 (phép thử dòng 8 chấp nhận kết nối bị ngắt ở server thật của lab, AD-53); nếu chủ dự án không chấp nhận ngoại lệ đó thì M3 mở lại qu
+[258] len 1303
+**Tiêu chí của giai đoạn bốn module trong sandbox (ghi lúc 02:20 ngày 13/12/2026, trước khi bắt đầu AD-06; không đổi tiêu chí đã có ở trên).** Giai đoạn gồm `AD-06` (SAA-09), `AD-07` (AGY-03), `AD-08` (SAA-05) và `AD-09` (MKT-14); đạt khi: (1) mỗi module có một phép thử đi hết tín hiệu nghiệm thu của nó ở `docs/AMC-WORK-BREAKDOWN.md`, đạt trên SQLite và trên PostgreSQL lab; (2) mỗi bảng mới có RLS trên PostgreSQL và có phép thử âm dùng bản ghi thật ở scope khác: người của tenant khác và người li
+[276] len 97
+| Thanh toán: PSP, hóa đơn, thuế | Tài chính, pháp lý | AD-08 chỉ làm entitlement trong sandbox |
+[359] len 397
+| Giai đoạn | 3 · Sản phẩm marketing lõi (luồng Mộc; M1 đã chốt ở L3; M3 bảo mật bắt buộc đã chốt ở L3 trong lab lúc 01:00 ngày 13/12/2026; AD-55 đóng ở lượt 01:59 ngày 13/12/2026; AD-06 đóng ở mức L3 trong lab ở lượt 08:27 ngày 13/12/2026; AD-07 đóng ở mức L3 trong lab ở lượt 09:45 ngày 13/12/2026; hiện tại hai module còn lại trong sandbox (AD-08 và AD-09); phần còn lại của M2 chờ chủ dự án) |
+=== docs/AMC-WORK-BREAKDOWN.md: 137 lines, 27 match ['SAA-0', 'WF-2'] (showing up to 40) ===
+[30] len 183
+| WF-20 Lead-to-Sales | qualified opt-in lead | score → dedup → route CRM → activity → status feedback → attribution | Phiếu giao Sales có consent. Rút RFQ trước bàn giao phải dừng. |
+[31] len 203
+| WF-21 Client Feedback & Change | edit request | record → SOW/scope check → impact and price/time → change approval → tasks → deliver | Phiếu sửa theo revision. Feedback khách A không đổi bản khách B. |
+[32] len 218
+| WF-22 Incident & Recovery | error/provider outage/security | detect → block dangerous action → alert → retry/rollback → audit → postmortem | Incident có owner. Thiếu journal đủ scope sau recovery point thì BLOCKED. |
+[33] len 194
+| WF-23 Weekly/Monthly Operations | schedule | client update → deadlines → spent vs plan → QA failures → billing status → exec report | Bàn giao tuần. Ghi việc trễ, rework, ai nhận và hạn mới. |
+[34] len 211
+| WF-24 Subscription Lifecycle | billing event | subscription → entitlement → proration → invoice/refund → renewal/dunning → graceful limit | Hồ sơ gói, thu/hoàn và đối soát. Replay callback không thu hai lần. |
+[42] len 124
+| SAA-01 | Website thương mại & đăng ký | WF-13 | Thành phần | Đăng ký → xác minh → vào đúng workspace. Thử đăng ký trùng. |
+[43] len 107
+| SAA-02 | Identity/Access | WF-22 | Thành phần | Thu hồi phiên đang dùng. Lần truy cập sau phải bị chặn. |
+[44] len 104
+| SAA-03 | Tenant Lifecycle | WF-02 | Thành phần | Chuyển workspace. Nguồn và brand phải đổi đúng chủ. |
+[45] len 120
+| SAA-04 | Company Builder | WF-23 | Thành phần | Giao một mục tiêu cho đội có skill phù hợp. Thử vai trò thiếu grant. |
+[46] len 120
+| SAA-05 | Subscription & Billing | WF-24 | Đặc tả | Đổi gói và hủy. Đối chiếu entitlement theo kỳ trước khi cấp việc. |
+[47] len 118
+| SAA-06 | Usage & Cost | WF-24 | Thành phần | Giữ chỗ, settle usage đúng một lần. Timeout chưa kiểm chứng giữ hold. |
+[48] len 120
+| SAA-07 | Marketplace nội bộ | WF-23 | Thành phần | Ghim skill, duyệt nâng revision, rollback và phát lại fixture cũ. |
+[49] len 108
+| SAA-08 | Workspace / Team | WF-23 | Thành phần | Mời editor một brand. Thử mở bản nháp thuộc brand khác. |
+[50] len 108
+| SAA-09 | Support/Admin | WF-10, WF-22 | Đặc tả | Báo sự cố → owner → SLA → xác nhận điều kiện khôi phục. |
+[51] len 127
+| AGY-01 | Client CRM | WF-01, WF-14, WF-20 | Thành phần | Hai form gửi cùng lead. Đối soát consent và tránh tạo hai contact. |
+[54] len 110
+| AGY-04 | Client Portal | WF-21 | Thành phần | Bàn giao snapshot đúng client. Thử mở lại sau thu hồi quyền. |
+[56] len 117
+| AGY-06 | Account Operations | WF-23 | Thành phần | Đổi account owner. Người mới truy được lần hẹn và việc còn mở. |
+[57] len 109
+| AGY-07 | Service Finance | WF-23 | Thành phần | Đối soát phí dịch vụ, rework và khoản chưa đo theo khách. |
+[58] len 121
+| AGY-08 | Feedback & Change | WF-21 | Thành phần | Sửa claim thương mại. Tạo revision và xin người có quyền duyệt lại. |
+[71] len 124
+| MKT-13 | CRM & Lifecycle | WF-14, WF-20 | Thành phần | Chuyển RFQ đúng người. Loại người rút consent trước lần gửi tiếp. |
+[81] len 108
+| AIO-03 | Agent Registry | WF-23 | Thành phần | Thử sai fingerprint hoặc skill bị rút. Ghi lý do từ chối. |
+[82] len 121
+| AIO-04 | Model Gateway | WF-24 | Thành phần | Đối soát response không hoàn chỉnh. Chỉ settle khi xác minh được usage. |
+[85] len 139
+| AIO-07 | Human-in-the-loop | WF-12, WF-21 | Thành phần | Hiển thị diff cho đúng reviewer. Sửa điều khoản làm chữ duyệt cũ hết hiệu lực. |
+[87] len 118
+| AIO-09 | Evals & QA | WF-19, WF-23 | Thành phần | Khóa rubric, giữ mẫu số, first return, ca đỏ và quyết định chấm. |
+[88] len 121
+| AIO-10 | Security & Audit | WF-22 | Thành phần | Tách scope ở dữ liệu và audit. Nhật ký chỉ chứa thông tin được phép. |
+[89] len 129
+| AIO-11 | Scheduling & Incident | WF-22 | Thành phần | Kiểm lease, deadline và phục hồi khi một việc tổng hợp dừng giữa chừng. |
+[90] len 111
+| AIO-12 | Usage Economics | WF-24 | Thành phần | Đối soát reservation, hạn mức, settlement và khoản chưa đo. |
+=== ARCHIVE lines 1088-1117: the closed sheet of AD-07 (part E) ===
+### AD-07 · AGY-03 Commercial trong sandbox: SOW có các bản đánh số, ký đúng bản hiện tại
+Đóng ở lượt định kỳ 09:45 ngày 13/12/2026. Mức đạt: L3 trong lab (tích hợp đã xác minh trong lab: phép thử chạy bằng pytest trên SQLite và PostgreSQL lab; một hành trình Chromium trên máy phát triển); không phải nghiệm thu nghiệp vụ. Phiếu mở ở commit `434c5b9`; phần ghi sổ ở commit của dòng lượt cùng tên.
+Phiếu mở lúc 08:41 ngày 13/12/2026, trước khi viết mã. Khóa lượt lấy với mã `AD-07`.
+Ưu tiên bậc 4, giai đoạn bốn module trong sandbox (sau M3). Phụ thuộc: không; dùng thành viên với vai nội bộ và vai khách, khách, sự kiện audit và các hàm của chính sách dòng (`member_role`, `client_scope`) có sẵn. Rủi ro: chữ ký sai bản vì người ký nhìn bản cũ; quyền ở ứng dụng và ở chính sách dòng lệch nhau; giữ khóa quá hai giờ khi vừa viết migration vừa viết phép thử.
+| Trường | Nội dung |
+|---|---|
+| 1. Task ID | AD-07. Mỗi lượt của hạng mục lấy khóa với mã `AD-07`; nhãn `AD-07a`, `AD-07b` chỉ dùng trong tên log và bằng chứng. |
+| 2. Background | Module AGY-03 ở `docs/AMC-WORK-BREAKDOWN.md` còn «Đặc tả» với tín hiệu nghiệm thu «Thay đổi giá hoặc phạm vi SOW. Yêu cầu signoff đúng revision.»; `docs/PRODUCT_SPEC_V1.md` liệt kê 9 phần của module (proposal, service catalog, báo giá, SOW, order, hợp đồng, phụ lục, điều chỉnh phạm vi, client signoff). WF-01 có bước «commercial signoff» và tình huống «sửa giá sau signoff»; WF-21 có bước «change approval»; vai `ai-commercial-proposal-specialist` «Soạn SOW và điều kiện → người có thẩm quyền ký». Kiểm kê lúc mở phiếu, đếm bằng script trên 142 tệp dưới `app/`, 54 tệp dưới `migrations/` và 336 tệp dưới `tests/`: không tệp nào nói về SOW (0 tệp) hay change order (0 tệp); đã có chữ «sign-off» ở 3 tệp dưới `app/` nhưng của Studio và của vận hành chiến dịch, không phải của SOW. Đã có để dùng lại: thành viên với vai nội bộ và vai khách, khách, sự kiện audit (`audit_events`), chín
+h sách dòng với `member_role` và `client_scope`, khóa chống gửi trùng và cách ghi lịch sử đánh số của module hỗ trợ. |
+| 3. Business objective | Agency soạn một bản phạm vi công việc (SOW) có giá cho một khách; người liên hệ của khách ký đúng bản họ nhìn thấy; khi agency đổi giá hoặc phạm vi, chữ ký cũ không còn hiệu lực và khách phải ký lại bản mới; hai bên đều thấy bản nào đang có hiệu lực và bản nào đã bị thay. WF-01 có bước ký thương mại; WF-21 có bước duyệt thay đổi. |
+| 4. Canonical references | `docs/AMC-WORK-BREAKDOWN.md` (dòng AGY-03, WF-01, WF-21, vai commercial); `docs/PRODUCT_SPEC_V1.md` (dòng AGY-03, vai Agency Owner, WF-01, WF-21, AIO-07); Master Instructions phần E (cô lập tenant và khách, dấu vết audit) và thước đo «một đầu ra đúng revision mà người thực sự sử dụng và người có thẩm quyền tiếp nhận»; mục 3, mục 4 và mục 5 của sổ; `migrations/support_desk/001_incidents.sql` và `app/support_desk.py` (mẫu một module của giai đoạn này). |
+| 5. Current baseline commit | `main` tại `09ab1a4` (đầu lượt); sàn bộ mặc định đo trên cây `33915f9`, bộ đầy đủ có PostgreSQL đo trên cây `d70af2d`. |
+| 6. Scope | (1) Dữ liệu: 3 bảng (`sow_documents`, `sow_revisions`, `sow_signoffs`) trong một dòng migration riêng của module (`migrations/commercial/`), có RLS trên PostgreSQL; hai bảng lịch sử chỉ nhận thêm, luật lặp lại ở SQLite bằng trigger. (2) API dưới `/api/tenants/<tenant_id>/commercial/sows`, 5 thao tác: lập SOW (kèm bản đầu tiên); đọc danh sách; đọc một SOW; đổi giá hoặc phạm vi (tạo bản mới); ký (nêu số bản và digest). (3) Phép thử: chuỗi nghiệm thu, cô lập tenant và khách ở API và ở SQL thô, sự kiện audit, cổng khởi động. (4) Giao diện cho đúng người nhận (lượt sau). (5) Tài liệu của module. Phần làm của từng lượt ghi ở trường 10 và trường 15. Thêm ở lượt 09:19: phép quét dòng 3 của trường `client_id` ở route lập SOW (route ghim vào bảng kiểm kê mã định danh trong thân yêu cầu), `060b128`. Tiến độ lượt 09:45: giao diện và tài liệu của module có mã (`5e66d86`): mục điều hướng 
+và màn `commercial` trong workspace, trang hợp đồng phạm vi công việc với thao tác theo vai. |
+| 7. Non-scope | Proposal, service catalog, báo giá, order, hợp đồng, phụ lục, hóa đơn, thuế, số tiền bằng chữ, chữ ký số, mẫu văn bản, lưu trữ hồ sơ pháp lý, ký hai phía, nhiều người ký cho một khách, phê duyệt đơn giá nội bộ: cần phạm vi thương mại và pháp lý nên thuộc hạng mục riêng (ghi ở trường 15). Không gửi thư hay thông báo. Không sửa hay xóa một bản đã lập: sửa là lập bản mới. Mức sandbox: chữ ký là một bản ghi của người liên hệ của khách, không phải chữ ký thật. Không đổi số lược đồ, không gọi mô hình, không đụng nguồn đóng băng ở mục 6. |
+| 8. Functional requirements | Một SOW thuộc đúng một khách của tenant; chỉ nhân viên (từ vai editor) lập và đổi; người liên hệ của khách chỉ đọc SOW của khách mình. Các bản của một SOW đánh số tăng dần từ 1; bản mới phải khác bản hiện tại về giá hoặc phạm vi và nêu lý do; đổi dựa trên số bản đã đọc (`base_revision`), lệch thì trả 409. Digest của một bản là SHA-256 của (số bản, khách, tiêu đề, giá, tiền tệ, phạm vi). Người liên hệ của khách đó ký bằng cách nêu số bản và digest; chỉ ký được bản hiện tại, lệch số bản hoặc digest thì trả 409; một bản được một người ký một lần, gửi lại thì trả lại cùng bản ghi. Hiệu lực tính lúc đọc: SOW có hiệu lực khi bản hiện tại có chữ ký; đổi giá hoặc phạm vi làm chữ ký của các bản trước sang trạng thái «bị thay». Người của tenant khác và người liên hệ của khách khác không đọc, lập, đổi hay ký được (như một mã không tồn tại, không ghi gì). Giờ theo đồng
+ hồ của máy chủ. |
+| 9. Technical constraints | Dòng migration riêng có bảng phiên bản `amc_acl.commercial_versions` (hiện 1 mức), cài bởi `migrations/apply.py` và kiểm ở cổng khởi động (`migrations/commercial_contract.py`); số lược đồ 27 giữ nguyên. Nhánh SQLite nhận các trigger tương ứng lúc dựng bảng. Đổi tệp dưới `app/` hay `migrations/` thì chạy `auto_runtime_lock.py check` rồi `append --reason` và ghi fingerprint. Chỉ dùng dữ liệu thử tổng hợp; không in ENVFILE. Chạy nhánh PostgreSQL lab của tệp phép thử mới; bộ PostgreSQL đầy đủ chỉ chạy lại khi kết thúc giai đoạn. |
+| 10. Acceptance criteria | Một phép thử đi hết tín hiệu nghiệm thu, đạt trên SQLite và PostgreSQL lab: lập SOW bản 1 → người liên hệ của khách ký bản đó → SOW có hiệu lực → agency đổi giá (bản 2) → chữ ký bản đầu hết hiệu lực → ký với số bản cũ hoặc digest sai bị từ chối (409) → ký bản 2 → có hiệu lực → đổi phạm vi (bản 3) → lại hết hiệu lực. Phép thử âm: người của tenant khác và người liên hệ của khách khác trong cùng tenant không đọc, lập, đổi, ký được SOW ngoài scope của mình, ở API (gửi hai lần, không ghi gì, có đối chứng) và ở SQL thô trên PostgreSQL. Mỗi thao tác ghi của nhân viên có một sự kiện audit (có phép thử). Giao diện cho đúng người nhận đạt ở 1440 px, 820 px và 390 px, sáng và tối, đi hết bằng bàn phím (lượt sau). Ruff đạt; bộ mặc định không dưới sàn; fingerprint mới được ghi. Tài liệu ghi mức L đã đạt và phần chưa làm. Đóng khi đủ các tiêu chí trên; mức tối đa L3 trong l
+ab. Tiến độ theo từng lượt ghi thêm ở cuối trường này. Tiến độ lượt 09:19: chuỗi nghiệm thu và phép thử âm đạt trên SQLite và PostgreSQL lab; mỗi thao tác ghi của nhân viên có một sự kiện audit (phép thử đỏ khi tắt ghi audit trong bộ nhớ); cổng khởi động đạt trên PostgreSQL lab; ruff đạt; bộ mặc định trên sàn mới (1115 thu thập, 703 đạt); fingerprint `2dccd09d4328` ghi. Chưa làm: giao diện với hành trình duyệt, tài liệu ghi mức L, phần đóng. Tiến độ lượt 09:45: giao diện đạt ở 1440 px, 820 px và 390 px, sáng và tối, đi hết bằng bàn phím (24 phép đọc tương phản, tỷ lệ nhỏ nhất 6,923; không cuộn ngang; giảm chuyển động); bộ mặc định trên sàn; sáu tiêu chí của giai đoạn đối chiếu ở «Kết quả» dưới đây; đóng ở mức L3 trong lab. |
+| 11. Test requirements | `tests/test_commercial.py`: phép thử dùng fixture `api` có hai nhánh, nhánh PostgreSQL lab bỏ qua khi `AMC_TEST_PG` không đặt như các phép thử khác của bộ, nên số bỏ qua của bộ mặc định tăng thêm một cho mỗi hàm phép thử dùng fixture này; đo riêng trên lab. Ruff trên bốn thư mục. Tiến độ theo từng lượt ghi thêm ở cuối trường này. Tiến độ lượt 09:19: `6` hàm phép thử (4 dùng fixture `api`), nhánh PostgreSQL lab của tệp này cùng tệp của module hỗ trợ: 18 đạt (32,34 s). Lần chạy đầu của bộ mặc định trên cây `d75599b` đỏ 1 phép thử ở tệp khác: bảng kiểm kê mã định danh yêu cầu ghim route mới; ghim rồi chạy lại, đạt. Tiến độ lượt 09:45: thêm `tests/browser_commercial.py` (không thuộc bộ mặc định, chạy riêng bằng tên; 4 màn đo: nhân viên lập, chủ tenant đổi giá, người liên hệ trước và sau khi ký), 6 lần chạy thử trước commit, trong đó 2 lần lỗi vì trang cuộn ngang ở 3
+90 px sau khi đổi bố cục biểu mẫu. |
+| 12. Security requirements | Cô lập tenant và khách ở cả ứng dụng và chính sách dòng; người của tenant khác nhận 404 như một mã không tồn tại; chỉ người liên hệ của khách của SOW ký; chính sách dòng của bảng chữ ký tự kiểm số bản và digest khớp bản hiện tại; bảng lịch sử chỉ nhận thêm (trigger); chính sách chèn của bảng chữ ký chỉ nhận từ vai khách; sự kiện audit chỉ ghi cho thao tác của nhân viên; không trường nào của SOW nhận bí mật; không ghi bí mật vào log. |
+| 13. Documentation requirements | mục 0, mục 7, mục 8 (phiếu này), mục 12 khi áp dụng; lưu trữ phần A (dòng lượt), phần B (quyết định về người ký và về digest), phần D (số đo và fingerprint); khi đóng: dòng AGY-03 ở `docs/IMPLEMENTATION_STATUS.md` và `docs/PR9-TRACEABILITY.md`. |
+| 14. Required evidence | `$W/evidence/AD-07/`; `$W/logs/AD-07a-*` (không kể tệp chứa token); script `$W/tmp/r66_brief.py` (phiếu) và `$W/tmp/r66.py` (ghi sổ). Thêm ở lượt 09:19: `review8-8-facts.json`, `review8-8-facts2.json`, `lab-facts.json`, `closing-facts-66.json`, `summary-lines-66.txt`, công cụ của lượt trong danh sách hash; `$W/logs/AD-07a-*`. Thêm ở lượt 09:45: `$W/evidence/AD-07/browser/` (24 ảnh chụp thẻ và `browser-observations.json`), `closing-facts-67.json`, `summary-lines-67.txt`, công cụ của lượt trong danh sách hash; `$W/logs/AD-07b-*` (không kể tệp chứa token). |
+| 15. Stop, rollback, handoff | Dừng phần đang làm khi sắp quá 2 giờ giữ khóa: commit phần đã xanh, ghi phần dở ở trường này, để IN_PROGRESS. Hoàn nguyên bằng `git checkout`. Quyết định chờ chủ dự án, không chặn phần sandbox: ai là người có thẩm quyền ký phía agency; một SOW cần những trường nào để thành văn bản có giá trị pháp lý; thuế và tiền tệ tính thế nào. Việc ngoài tín hiệu nghiệm thu của module (9 phần nêu ở trường 2) lập hạng mục riêng khi bắt đầu. Lab cần cài dòng migration này trước khi chạy nhánh PostgreSQL lab. Bàn giao từ lượt 09:19: lượt 67 làm giao diện (trang SOW cho nhân viên và cho người liên hệ của khách, hành trình Chromium ở 1440 px, 820 px và 390 px, sáng và tối, bằng bàn phím; mẫu trang hỗ trợ sự cố), cập nhật hai tài liệu của module; lượt kế nữa rà sáu tiêu chí rồi đóng. Lab đã cài dòng migration này (mức 1). Bàn giao từ lượt 09:45: AD-07 đóng; lượt 68 mở `AD-08`
+ (SAA-05 Subscription & Billing trong sandbox, không PSP) với phiếu ở mục 8 trước khi làm; phần ngoài tín hiệu nghiệm thu của AGY-03 lập hạng mục riêng khi bắt đầu. |
+**Kết quả.** Đóng ở mức L3 trong lab trong lượt có giao diện. Sáu tiêu chí của giai đoạn bốn module (mục 9 của sổ lúc đóng), đối chiếu cho module này: (1) phép thử `test_a_price_or_scope_change_forces_a_new_signoff_of_the_current_revision` đi hết tín hiệu nghiệm thu «Thay đổi giá hoặc phạm vi SOW. Yêu cầu signoff đúng revision» (lập bản 1, khách ký, có hiệu lực; đổi giá thành bản 2, chữ ký bản đầu hết hiệu lực; ký bản cũ bị từ chối 409; ký bản 2, có hiệu lực; đổi phạm vi thành bản 3, lại hết hiệu lực), đạt trên SQLite và trên PostgreSQL lab (tệp `tests/test_commercial.py`: 6 hàm phép thử); (2) 3 bảng của module có 7 chính sách dòng trên PostgreSQL và phép thử âm `test_only_this_tenant_and_this_client_see_change_or_sign_a_statement_of_work` cùng phép quét dòng 3 của trường `client_id`, với bản ghi thật của tenant khác và của khách khác trong cùng tenant, gửi hai lần, không ghi gì, có đối 
+chứng, ở API và ở SQL thô; (3) phép thử `test_every_staff_write_leaves_one_audit_event_and_a_client_signoff_leaves_none`: 2 thao tác ghi của nhân viên (lập hợp đồng, lập bản mới), mỗi thao tác đúng một sự kiện audit; thao tác ký của người liên hệ của khách không để lại sự kiện nào; tắt ghi audit trong bộ nhớ thì phép thử đỏ; (4) giao diện trong workspace, hành trình Chromium ở 1440 px, 820 px và 390 px, sáng và tối, đi hết bằng bàn phím (24 phép đọc tương phản, tỷ lệ nhỏ nhất 6,923): nhân viên lập hợp đồng, chủ tenant đổi giá, người liên hệ của khách không ký được bản cũ sau khi giá đổi và trang hiện bản hiện tại, ký bản hiện tại, hợp đồng có hiệu lực; người liên hệ của khách khác chỉ thấy hợp đồng của khách mình; (5) ruff đạt; bộ mặc định 1115 thu thập, 703 đạt, 412 bỏ qua, 0 lỗi (không đổi sàn: phép thử mới của hạng mục nằm ở lượt trước); fingerprint `2dccd09d4328` ghi ở lượt 66, không
+ đổi trong lượt này vì chỉ có tệp tĩnh của giao diện đổi; (6) hai tài liệu của module (`docs/IMPLEMENTATION_STATUS.md`, `docs/PR9-TRACEABILITY.md`) ghi mức L3 trong lab, phần chưa làm và quyết định chờ chủ dự án. Hạn chế còn mở: ở phần «Thách thức» ngay dưới.
+**Thách thức dành cho người phản biện.** (1) Một mô hình, một phiên; mọi lượt của hạng mục do cùng một phiên làm việc viết và tự đối chiếu sáu tiêu chí; chưa có người phản biện độc lập. (2) Mức L3 trong lab: chưa có người dùng thật, chưa có khách thật, chưa có nghiệm thu nghiệp vụ. (3) Chữ ký là một bản ghi trong sandbox của người liên hệ của khách (nêu số bản và digest), không phải chữ ký có giá trị pháp lý; một bản chỉ một người ký; chưa có ký hai phía, chữ ký số hay văn bản hợp đồng; chủ dự án chưa quyết ai có thẩm quyền ký phía agency và một SOW cần những trường nào. (4) Hạng mục đóng, nhưng module AGY-03 mới có tín hiệu nghiệm thu: proposal, service catalog, báo giá, order, hợp đồng, phụ lục, hóa đơn, thuế còn mở, cần hạng mục riêng; đọc «AGY-03 đã làm xong» là đọc quá mức. (5) Phép thử âm chứng minh bằng mã trạng thái kèm đối chứng dương; đường dương cho người dùng chỉ được cho thấ
+y bởi một hành trình Chromium với tài khoản tổng hợp, chạy trên máy phát triển, không thuộc bộ mặc định và không có CI. (6) Khi agency lập bản mới, người liên hệ của khách không được báo trước: họ chỉ biết khi tải lại trang hoặc khi phép ký bản cũ bị từ chối và trang tải lại. (7) Thông báo lỗi trên trang là thông điệp tiếng Anh của máy chủ đặt sau một cụm tiếng Việt. (8) Tiền tệ nào cũng nhân 100 để lưu thành đơn vị nhỏ nhất; giá tối đa 14 chữ số; chưa có thuế. (9) Bộ PostgreSQL đầy đủ chưa chạy lại sau các thay đổi của AD-07 (chạy lại khi kết thúc giai đoạn); trong lượt đóng chỉ hai tệp phép thử của module hỗ trợ và của module thương mại chạy trên lab, ở lượt trước. (10) Hành trình duyệt đo ở chế độ giảm chuyển động; chưa đo ở chế độ chuyển động đầy đủ.

@@ -1,0 +1,1 @@
+Lượt 62 (AD-55): chạy lại bộ PostgreSQL đầy đủ trên cây sau M3: 1090 đạt, 3 lỗi đã biết của AD-44, 4 bỏ qua; AD-55 đóng; lượt 63 bắt đầu AD-06 (SAA-09 Support/Admin trong sandbox)

@@ -1,0 +1,29 @@
+=== '| Hạng mục đang làm |': 1 row(s)
+  [0] còn mã lối rút lại, nút «Rút lại» của trang, tài liệu `docs/INFLUENCE-OPERATIONS.md` và đóng ở mức L3 trong lab. Quyết đ
+      first 28 chars not found
+  [0] Việc kế: lượt 108 lấy khóa bằng mã `AD-60` và viết tài liệu module `docs/INFLUENCE-OPERATIONS.md` cho năm phần đã có (re
+      first 28 chars found at 1642; context there: …`6dac3ab`, phiếu và thách thức phản biện ở lưu trữ phần E). Việc kế: lượt 108 lấy khóa bằng mã `AD-60` và viết tài liệu module `docs/INFLUENCE-OPERATIONS.md` cho năm phần đã có (review 8 lần thứ 13 đã viết ở lượt 107); câu hỏi số khai sai đã quyết ở lượt 106 (lưu trữ phần B: rút lại rồi khai lại); lượt kế nữa: mã của l…
+  [0] lượt kế nữa: mã của lối rút lại (migration v7 của dòng influence) cùng nút «Rút lại» của trang `#/influence` (quyết định
+      first 28 chars found at 1881; context there: …đã quyết ở lượt 106 (lưu trữ phần B: rút lại rồi khai lại); lượt kế nữa: mã của lối rút lại (migration v7 của dòng influence) cùng nút «Rút lại» của trang `#/influence` (quyết định của lượt 100; thứ tự của review 8 lần thứ 12); rồi đóng AD-60 ở mức L3 trong lab. `AD-35` chờ chủ dự án (AD-49, cách đọc câu cổng) |…
+=== '| Việc kế |': 1 row(s)
+  [1] Việc kế: lượt 108 lấy khóa bằng mã `AD-60` và viết tài liệu module `docs/INFLUENCE-OPERATIONS.md` cho năm phần đã có (re
+  [0] lượt kế nữa: mã của lối rút lại (migration v7 của dòng influence) cùng nút «Rút lại» của trang; sau đó đóng `AD-60` ở mứ
+      first 28 chars found at 8554; context there: …ã quyết ở lượt 106 ở lưu trữ phần B: rút lại rồi khai lại); lượt kế nữa: mã của lối rút lại (migration v7 của dòng influence) cùng nút «Rút lại» của trang; sau đó đóng `AD-60` ở mức L3 trong lab (chạy lại toàn bộ hành trình và bộ PostgreSQL đầy đủ), rồi AD-59 theo review 8 lần thứ 12; đề xuất G-10 chờ chủ dự án; `AD-61…
+  [1] `$W/tmp/r99.py` cho lượt có đồng thời review 8 và lần rà 32 (
+=== '**Checkpoint cho lượt kế': 1 row(s)
+  [1] ^\*\*Checkpoint cho lượt kế \(ghi lúc \d\d:\d\d ngày \d\d/\d\d/\d{4}\)\.\*\* 
+  [1] Việc ưu tiên: lượt 108 lấy khóa bằng mã `AD-60` (đang IN_PROGRESS;
+  [1] ) và viết tài liệu module `docs/INFLUENCE-OPERATIONS.md` theo `docs/PR16-ONBOARDING.md` cho năm phần đã có (review 8 lần
+  [0] (3) sau tài liệu: mã của lối rút lại một kết quả đã khai (migration v7 của dòng influence: `withdrawn` trong hai CHECK, 
+      first 28 chars found at 3079; context there: …n hoặc nhận mã nhân viên (ghi ở trường 15 và ở checkpoint). (3) sau tài liệu: mã của lối rút lại một kết quả đã khai (migration v7 của dòng influence: `withdrawned` trong hai CHECK, một chuyển trạng thái declared → withdrawn của nhân viên có lý do, route `PUT …/outcomes/<id>/withdraw`, phép thử SQLite và lab, đột biến …
+  [0] Bắt đầu bằng: phiếu `AD-60` ở mục 8, `docs/PR16-ONBOARDING.md` (cấu trúc tài liệu module), `$W/tmp/r91.py` (lượt chỉ có 
+      first 28 chars found at 6223; context there: …ng ở trạng thái nhất quán và để phần còn lại sang lượt sau. Bắt đầu bằng: phiếu `AD-60` ở mục 8, `docs/PR16-ONBOARDING.md` (cấu trúc tài liệu module), `$W/tmp/r91.py` (lượt chỉ có tài liệu), quyết định thiết kế ở lưu trữ phần B, `$W/tmp/r106.py` (lượt quyết một câu hỏi thiết kế và phần trang cuối cùng), `$W/tmp/r90.py`…
+  [1] `active` ở đầu lượt 106 và lượt 107 (sau chuỗi
+  [1] tiếp tục kiểm bằng `automation_check.py` ở đầu lượt 108
+=== '| AD-60 |': 1 row(s)
+  [1] năm hành trình Chromium 5 đạt); còn mã lối rút lại và nút «Rút lại», tài liệu và đóng L3 | IN_PROGRESS |
+=== '| Lịch |': 1 row(s)
+  [1] \(lần kiểm gần nhất \d\d/\d\d/\d{4} lúc \d\d:\d\d\)
+  [1] ở đầu lượt 105 và lượt 107 \(lượt 107 mở lúc \d\d:\d\d, \d+ phút sau khi lượt 106 nhả khóa lúc \d\d:\d\d:\d\d\), lượt th
+  [1] (Một trăm [\w ]*?) lượt định kỳ có khóa tính đến lượt này; trong đó ([\w ]*?) lượt có tiến triển
+KẾ TIẾP last segment: Lượt 107 (06:26): review quản trị lần thứ 13 (tám lượt 99 đến 106 giữ khóa 352 phút), không đổi mã, không chạy test

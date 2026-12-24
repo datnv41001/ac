@@ -1,0 +1,13 @@
+SAN startswith: True
+SAN head of row: | Sàn test | Mặc định (SQLite): chạy lại ở lượt 13:42 ngày 14/12/2026 trên cây sạch `7f27941` (mã phần một của AD-60: `tests/test_influence_execution.py` 6 hàm, 11 thu thập, 5 đạt, 6 bỏ qua; sổ điều h
+SAN floor in row: True
+SAN chain equal: False | new tail chars 9042 | old remainder chars 9044
+  first difference at 10 | new: 'Trước đó, lượt 09:50 ngày 14/12/2026 trên cây `9f537d1` (theo đúng lện' | old: 'Trước đó, ở lượt 09:50 ngày 14/12/2026 trên cây `9f537d1` (theo đúng l'
+SAN count of 'Trước đó, ': 15 | in old: 14
+CP startswith: True
+CP head of row: **Checkpoint cho lượt kế (ghi lúc 13:42 ngày 14/12/2026).** Việc ưu tiên: lượt 94 lấy khóa bằng mã `AD-60` (đang IN_PROGRESS; mã phần một ở `7f27941`, `influence_versions=[1, 2]`) và viết mã **phần hai: bản thảo và kiểm «giữ đúng phạm vi»** (`influence_drafts`, `influence_draft_revisions`, `influence_scope_checks`). Thứ tự: (1) 
+CP has 'bài học 141 của lượt 93' 1
+CP has '`migrations/influence/003_drafts.sql` (`amc_acl.' 1
+CP has 'của PR & Influence ở mức 2,' 1
+CP has '`r88.py`, `r89.py` và `r93.py` (mẫu lượt viết mã' 0
+CP has 'Lịch: ứng dụng báo `enabled` 1, `active` ở đầu l' 1
