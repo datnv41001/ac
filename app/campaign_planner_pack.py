@@ -1,8 +1,11 @@
 """Compose bounded, internal campaign materials from the same verified C3 task and evidence."""
 
+from datetime import date
+
 from . import c3_assets, c3_skill_library
 from . import business_intake
 from .c3_actions import action_label
+from .campaign_schedule import backward_due_day, lead_before_time_of_use, plan_day
 from .knowledge_store import canonical, conflict, digest
 from .revision_qa import content_digest
 
@@ -46,14 +49,24 @@ def compose_plan(store, campaign_id, selections, body, plan_id):
     kinds = [
         k for k in PACKAGES if k not in ("strategy", "measurement", "landing", "seo") or ("strategy" if k in ("strategy", "measurement") else "landing") in refs
     ]
+    # Every package needs someone responsible for it; the planner may name the owners, a blank one stops the plan (MKT-06).
+    owners = dict(body.owners or {})
+    if unknown := sorted(set(owners) - set(kinds)):
+        conflict(f"Không có gói việc nào tên {', '.join(unknown)} để giao người phụ trách.")
+    if blank := [k for k, v in owners.items() if not (v or "").strip()]:
+        conflict(f"Thiếu người phụ trách cho gói {', '.join(blank)}. Nêu vai phụ trách hoặc bỏ trường owners để dùng mặc định.")
+    # With a time of use the plan is scheduled backward from it; too little time stops the proposal (MKT-06).
+    today = plan_day(store.now())
+    lead = lead_before_time_of_use(date.fromisoformat(body.usage_date), body.duration_days, store.now()) if body.usage_date is not None else None
     packages = [
         {
             "id": k,
             "kind": k,
-            "role": PACKAGES[k][0],
+            "role": (owners.get(k) or PACKAGES[k][0]).strip(),
             "complexity": PACKAGES[k][1],
             "criteria": PACKAGES[k][2],
-            "due_day": max(1, (body.duration_days * PACKAGES[k][3] + 2) // 3),
+            "due_day": (max(1, (body.duration_days * PACKAGES[k][3] + 2) // 3) if lead is None
+                        else backward_due_day(max(1, (body.duration_days * PACKAGES[k][3] + 2) // 3), body.duration_days, lead)),
         }
         for k in kinds
     ]
@@ -78,6 +91,7 @@ def compose_plan(store, campaign_id, selections, body, plan_id):
         "budget_vnd": body.budget_vnd,
         "ai_budget_microusd_per_run": body.ai_budget_microusd_per_run,
         "duration_days": body.duration_days,
+        **({"usage_date": body.usage_date, "schedule": "backward_from_usage", "scheduled_from": today.isoformat()} if lead is not None else {}),
         "budget_scope": "simulated_media_only",
         "work_packages": packages,
         "brand_guidelines": source["brand_guidelines"],

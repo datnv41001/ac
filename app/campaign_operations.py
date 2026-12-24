@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 
 from . import c3_boundaries, campaign_channels, measurement_integrity
 from .c3_reviewer import active_approver
+from .campaign_burn import summarize_burn
 from .campaign_operations_contracts import Appointment, AppointmentDecision, ActionTarget, CompleteRFQ, CostClose, DecideAction, Execute, Labor, Optimization, ReconcileCost, RFQ, Sales, SandboxCommand, Schedule, SessionEvent
 from . import campaign_operations_appointments as appointments, campaign_operations_capabilities as capabilities, campaign_operations_cost as costs
 from .campaign_operations_crm import observation, reconcile, secondary_rfq_funnel
@@ -407,6 +408,7 @@ def view(tenant_id: str, campaign_id: str, user: User = Depends(current_user), d
     from .business_intake import funnel
     intake_funnel = funnel(selected, state)
     return {"synthetic": True, "campaign_id": campaign_id, **{k: list(v.values()) for k, v in state.items()}, "report": report,
+            "burn": summarize_burn(selected, list(state["actions"].values()), units),
             "optimization": {**optimization(evidence), "evidence": evidence}, "requested_units": len(units), "business_accepted_units": accepted,
             "recorded_allocated_cost_vnd": sum(v for v in allocated if v is not None) if any(v is not None for v in allocated) else None,
             **coverage,"appointment_summary":appointments.summary(state),

@@ -1,11 +1,12 @@
 """Scoped campaign plans. Each immutable proposal pins the same approved inputs used by Workforce."""
 
 import json
+from datetime import date
 from types import SimpleNamespace
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends
-from pydantic import Field
+from pydantic import Field, field_validator
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -38,6 +39,17 @@ class Proposal(Input):
     target_outcome: Name | None = None
     secondary_rfq: bool = False
     optimization_basis: Annotated[str, Field(min_length=1, max_length=600)] | None = None
+    # The time of use schedules the plan backward; owners name who is responsible for a package (both optional, MKT-06).
+    usage_date: Annotated[str, Field(pattern=r"^\d{4}-\d\d-\d\d$")] | None = None
+    owners: Annotated[dict[Annotated[str, Field(min_length=1, max_length=40)], Annotated[str, Field(max_length=80)]], Field(max_length=8)] | None = None
+
+    @field_validator("usage_date")
+    @classmethod
+    def usage_is_a_calendar_date(cls, value):
+        # The pattern fixes the shape; a date that does not exist (30 February) is still refused before any plan is composed.
+        if value is not None:
+            date.fromisoformat(value)
+        return value
 
 
 class Approval(Input):
@@ -228,6 +240,10 @@ def propose(tenant_id: str, campaign_id: str, body: Proposal, user: User = Depen
     # Existing retries used the implicit 10,000 µUSD ceiling before it was configurable.
     if inputs["ai_budget_microusd_per_run"] == 10000:
         del inputs["ai_budget_microusd_per_run"]
+    # Plans proposed before the time of use and the owners existed carry neither field: their retries keep their digest.
+    for optional in ("usage_date", "owners"):
+        if inputs[optional] is None:
+            del inputs[optional]
     return s.command("campaign_plan", body, make, target=campaign_id, fingerprint_input=inputs)
 
 
@@ -242,6 +258,10 @@ def approve(tenant_id: str, campaign_id: str, plan_id: str, body: Approval, user
         if not rows or rows[0]["id"] != plan_id or rows[0]["digest"] != body.expected_digest or rows[0]["status"] != "proposed":
             conflict("Approve the current proposed revision and digest")
         plan = rows[0]
+        # Days may have passed since the proposal: a plan with a time of use is approved only while it still fits before it.
+        from .campaign_schedule import approval_fits_time_of_use
+
+        approval_fits_time_of_use(plan, s.now())
         commissioned = {r["brief_id"]: r for row in rows if row["approval"] for r in row["manifests"].values()}
         current = next((r for r in rows if r["status"] == "approved"), {})
         carried = list(current.get("manifests", {}).values())

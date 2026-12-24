@@ -227,10 +227,13 @@ READ_LINKS = {
         "reason": "Duyệt claim theo vị trí đặt của brand và locale, và các phép thử tái dùng claim của phạm vi khác (nháp, xem trước, hiển thị) đều được khẳng định bằng mã trạng thái và dữ liệu lưu.",
     },
     "MKT-04": {
-        "level": "chưa có",
+        "level": "có",
         "tests": [
+            "tests/test_gtm_battlecard.py::test_two_approved_positionings_are_compared_by_need_and_the_battlecard_quotes_approved_sentences",
+            "tests/test_gtm_battlecard.py::test_the_comparison_reads_whole_terms_of_the_approved_brief_and_never_fills_an_open_need",
+            "tests/test_gtm_battlecard.py::test_only_another_approver_approves_and_a_draft_of_another_or_withdrawn_source_cannot_be_paired",
         ],
-        "reason": "WF-05 Product Launch/GTM chỉ có đặc tả (`docs/PR9-TRACEABILITY.md`); không phép thử thu thập nào đi so hai định vị hoặc bàn giao battlecard cho Sales; vai GTM chỉ xuất hiện dưới dạng siêu dữ liệu định tuyến trong bộ khung lập kế hoạch.",
+        "reason": "Đọc ở lượt 140: hai bản nháp định vị của cùng một manifest đã duyệt được so theo năm nhu cầu brief nêu (đối tượng, sản phẩm, mục tiêu, bước người mua làm, điều kiện áp dụng); mỗi nhận xét trích nguyên văn câu của bản đã duyệt kèm qualifier của fact nó nhắc lại; battlecard ghi người nhận là Sales, câu đã duyệt, điều kiện và nhu cầu còn bỏ ngỏ; người viết không tự duyệt được, tenant khác và khách được 404. Giới hạn: battlecard mới ở API (chưa có giao diện trong phần một); «Sales» là nhân viên của tenant vì điều lệ 37 vai không có vai Sales; bản nháp chỉ do người duyệt viết vì manifest ở phạm vi admin.",
     },
     "MKT-05": {
         "level": "có",
@@ -243,14 +246,14 @@ READ_LINKS = {
         "reason": "Chọn một phương án kèm phản chứng và điều kiện đảo quyết định được đi trọn, gồm cả nhánh không chọn khi bằng chứng mâu thuẫn.",
     },
     "MKT-06": {
-        "level": "một phần",
+        "level": "có",
         "tests": [
+            "tests/test_campaign_backward_schedule.py::test_a_plan_is_scheduled_backward_from_its_time_of_use_and_stops_when_time_is_short",
+            "tests/test_campaign_backward_schedule.py::test_a_package_without_an_owner_or_a_withdrawn_source_stops_the_plan",
+            "tests/test_campaign_backward_schedule.py::test_the_backward_schedule_is_checked_again_at_approval",
             "tests/test_campaign_planner.py::test_plan_is_revision_scoped_and_commissions_only_current_approved_inputs",
-            "tests/test_content_pack_outputs.py::test_department_pack_for_approved_study_case",
-            "tests/test_campaign_lab.py::test_slot_requires_qa_scoped_approval_schedule_and_is_idempotent",
-            "tests/test_campaign_operations.py::test_scoped_rfq_pipeline_idempotency_and_commission_identity",
         ],
-        "reason": "Dừng khi thiếu nguồn và lập lịch theo phạm vi kế hoạch được đi qua, nhưng lịch tính xuôi từ lúc duyệt (phần due_day); không phép thử nào đi lập lịch ngược từ thời điểm dùng hoặc dừng khi thiếu owner.",
+        "reason": "Đọc lại ở lượt 140: đề xuất có ngày dùng thì lịch tính ngược từ ngày đó (gói cuối rơi vào hôm trước, gói khác giữ khoảng dẫn), thiếu thời gian thì dừng trước khi lưu; thiếu người phụ trách (tên để trắng) hoặc nguồn đã thu hồi thì dừng; duyệt sau ngày kịp cũng dừng. Thời điểm dùng là đầu vào tùy chọn: kế hoạch không nêu ngày vẫn tính lịch xuôi (giả định ghi ở phiếu `AD-11`, chủ dự án có thể bác).",
     },
     "MKT-07": {
         "level": "một phần",
@@ -368,13 +371,14 @@ READ_LINKS = {
         "reason": "Phần 'mỗi nhận định có số liệu và giới hạn' được đi đầy đủ; hoàn tiền được ghi và trừ vào báo cáo nhưng không phép thử nào đặt hoàn tiền vào đúng kỳ báo cáo theo thời gian (đa kỳ).",
     },
     "MKT-19": {
-        "level": "một phần",
+        "level": "có",
         "tests": [
-            "tests/test_campaign_appointments.py::test_attempt_coverage_is_unknown_without_readings_and_deduplicates_shared_runs",
+            "tests/test_budget_burn.py::test_burn_and_the_unmeasured_share_are_reported_for_the_approved_plan",
+            "tests/test_budget_burn.py::test_burn_counts_the_executed_spend_of_its_own_plan_and_never_divides_by_zero",
+            "tests/test_budget_burn.py::test_a_run_with_another_ai_cap_needs_a_new_approved_plan",
             "tests/test_campaign_commission.py::test_conflicting_commissions_require_new_approved_inputs",
-            "tests/test_campaign_operations.py::test_scoped_rfq_pipeline_idempotency_and_commission_identity",
         ],
-        "reason": "Phần chưa đo được tính và đánh dấu (attempt không đo được bị đánh dấu unmeasured, chi phí về None khi thiếu bằng chứng); vượt trần ngân sách thì không duyệt được, đòi đầu vào được duyệt mới. Đọc lại ở lượt 136: mã không có số đo nào mang tên «burn», nên vế «tính burn» chưa có phép thử nào đi qua; mức hạ còn «một phần».",
+        "reason": "Đọc lại ở lượt 140: burn của kế hoạch đã duyệt được đo và đọc ở sandbox (trần, đã chi, đã cam kết, còn lại, tỉ lệ, số unit chưa đo; chi phí sản xuất về None khi còn unit chưa đo). Vế «yêu cầu duyệt lại khi đổi cap» có phép thử, nhưng câu của luật cap chỉ được khẳng định trên arm PostgreSQL (trên SQLite lượt chạy dừng sớm hơn ở luật worker pool) và arm đó chạy xanh trên lab ở lượt này (các phép thử nhắm tới đạt trên nhánh PostgreSQL); mức «có».",
     },
     "MKT-20": {
         "level": "một phần",
