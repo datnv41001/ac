@@ -1,0 +1,1 @@
+{"file": "app/business_workspace.py", "after": "class Workspace:", "old": "self.rows = select(Record).filter_by(tenant_id=tenant, client_id=client)", "new": "self.rows = select(Record)"}

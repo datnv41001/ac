@@ -1,0 +1,74 @@
+{
+ "newest_first": true,
+ "run_rows_total": 56,
+ "run_rows_window": 31,
+ "first": "2026-12-13 02:51",
+ "last": "2026-12-12 10:49",
+ "hours": 14.2,
+ "minutes_longest": 90,
+ "minutes_shortest": 9,
+ "minutes_mean": 27,
+ "over_60": 1,
+ "items": {
+  "AD-05": 27,
+  "AD-06": 2,
+  "AD-55": 1,
+  "M3": 1
+ },
+ "commits_since": 66,
+ "commit_kinds": {
+  "tests only": 27,
+  "records and docs": 36,
+  "product code": 3
+ },
+ "code_commits": [
+  "a6c6d2d",
+  "3740781",
+  "08f04f6"
+ ],
+ "floor_then": {
+  "collected": 1028,
+  "passed": 663,
+  "skipped": 365,
+  "subtests": 43,
+  "cost_calls": [
+   "9",
+   "72",
+   "30",
+   "30",
+   "45"
+  ],
+  "cost_row_chars": 2171
+ },
+ "floor_now": {
+  "collected": 1103,
+  "passed": 697,
+  "skipped": 406,
+  "subtests": 43,
+  "cost_calls": [
+   "9",
+   "72",
+   "30",
+   "30",
+   "45"
+  ],
+  "cost_row_chars": 2171
+ },
+ "odd_rows": [
+  "| 2026-12-11, 19:37 (ghi thêm sau commit ghi sổ của lượt AD-25) | AD-47 | Khi nhả khóa của lượt AD-25, `auto_lab.py run-status` trả mã thoát",
+  "| 2026-12-11, 15:53 đến 18:50 (khi ghi sổ; trong đó 16:35 đến 18:42 phiên đứng yên) | M1 | Chốt M1 ở L3; báo cáo tám câu ngay trên dòng này.",
+  "| 2026-12-11, 14:39 đến 15:48 (khi ghi sổ) | M1 | Chưa chốt được M1. Lập phiếu trước khi làm. Lượt này chạy lần đầu bộ mặc định có nhánh Pos",
+  "| 2026-12-11, 14:07 đến 14:33 (khi ghi sổ) | AD-03 | Lượt định kỳ thứ sáu làm việc tới nơi; AD-03 đóng ở L3; ba hạng mục của M1 (AD-01, AD-0",
+  "| 2026-12-11, 13:13 đến 14:05 (khi ghi sổ) | AD-02 | Lượt định kỳ thứ năm làm việc tới nơi; AD-02 đóng ở L3. Xác nhận điểm 9 và 11 của lượt ",
+  "| 2026-12-11, 12:57 đến 13:10 (khi ghi sổ) | AD-02 | Lượt định kỳ thứ tư làm việc tới nơi. Xác nhận điểm 9 và 11 của lượt 3: `backup\\HEAD.tx",
+  "| 2026-12-11, 12:35 đến 12:49 (khi ghi sổ) | AD-02 | Lượt định kỳ thứ ba làm việc tới nơi; cột Lượt 3 và kết luận của phần F đã điền. Xác nh",
+  "| 2026-12-11, 12:19 đến 12:32 (khi ghi sổ) | AD-02 | Lượt định kỳ thứ hai làm việc tới nơi; cột Lượt 2 của phần F đã điền. Xác nhận điểm 9 v",
+  "| 2026-12-11, 11:43 đến 12:05 (khi ghi sổ) | AD-01 | Lượt định kỳ đầu tiên làm việc tới nơi; cột Lượt 1 của phần F đã điền. Viết `tests/brow",
+  "| 2026-12-11, 11:36 đến 11:45 (khi ghi sổ) | AD-33 | Chủ dự án duyệt cả sáu đề xuất ở phần G. Phiên làm việc với chủ dự án, có khóa: áp dụng",
+  "| 2026-12-11, 10:48 đến 11:35 (khi ghi sổ) | AD-33 | Chủ dự án chốt Instructions V2 và yêu cầu kiểm chứng chín điểm trước khi chạy ổn định. ",
+  "| 2026-12-11, 10:09 đến 10:35 (khi ghi sổ) | AD-00 | Chủ dự án giao \"Nâng cấp mandate V2\". Phiên làm việc với chủ dự án: tách sổ thành trạng",
+  "| 2026-12-11, 09:49 đến sau 10:00 | AD-01 | Lượt định kỳ bắt đầu AD-01: lấy khóa, đọc mã của phòng lab mô hình có sẵn, ghi ghi chú vào phiếu",
+  "| 2026-12-11 | AD-00 | Chủ dự án giao bản nháp quy trình mới cho lịch chạy. Đã rà với công cụ thật và áp dụng: `run-begin` không còn ghi đè ",
+  "| 2026-12-11 | AD-00 | Dựng nền: `scripts/auto_runtime_lock.py` (thử đủ nhánh duyệt và từ chối trên bản sao vứt đi), `scripts/auto_lab.py` ("
+ ]
+}

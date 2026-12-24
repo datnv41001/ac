@@ -1,0 +1,32 @@
+tree 13eddc9 | probe_mutate.py test_the_policy_of_the_tenant_decides_the_schedule {"name": "set_policy", "old": "if body.expected_version != 0:", "new": "if body.expected_version != -1:"} | started 23:15:06
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_____________________________ test_probe[sqlite] ______________________________
+<string>:2: in test_probe
+    ???
+..\tmp\probe_mutate.py:93: in _probe
+    _test(**values)
+tests\test_billing_payments.py:441: in test_the_policy_of_the_tenant_decides_the_schedule
+    created = create(api, path + "/dunning/policy", owner, {"retry_days": [1, 2, 5], "expected_version": 0})
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\agency_fixtures.py:72: in create
+    assert response.status_code == 201, (path, response.status_code, response.text)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: ('/api/tenants/1b11a2ad-b37a-46c4-89f1-0ff91f6cf32e/billing/dunning/policy', 409, '{"detail":"Chính sách nhắc nợ đã thay đổi từ lúc được đọc"}')
+____________________________ test_probe[postgres] _____________________________
+<string>:2: in test_probe
+    ???
+..\tmp\probe_mutate.py:98: in _probe
+    raise AssertionError("the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)")
+E   AssertionError: the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)
+============================== warnings summary ===============================
+..\..\..\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:915
+  C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:915: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; agency_fixtures
+    self.import_plugin(import_spec, consider_entry_points=True)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED ::test_probe[sqlite] - AssertionError: ('/api/tenants/1b11a2ad-b37a-46...
+FAILED ::test_probe[postgres] - AssertionError: the test stayed green with th...
+2 failed, 1 warning in 5.14s
+pytest exit=1

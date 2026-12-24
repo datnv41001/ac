@@ -1,0 +1,47 @@
+All 496 wrapped lines have been read and verified. Report follows.
+
+LINES: 496 of 496 wrapped lines read (chunks: 1-80, 81-160, 161-240, 241-320, 321-400, 401-480, 481-496; nothing skipped). Script check: the wrapped copy (C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r101-ledger-w.txt) reconstructs all 422 original lines of C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\docs\AMC-AUTO-DEV-LEDGER.md with 0 mismatches. Sections seen: ## 0. Trạng thái hiện tại (orig line 7), ## 1. Ủy quyền, phạm vi và cách điều hành (41), ## 2. Nơi làm việc và môi trường (54), ## 3. Giới hạn cứng (72), ## 4. Cách diễn đạt mức bằng chứng (86), ## 5. Quy trình mỗi lượt chạy (96), ## 6. Nguồn đóng băng (121), ## 7. Hạng mục (127), ## 8. Phiếu hạng mục đang làm (206), ## 9. Milestone hiện tại và tiêu chí (256), ## 10. Việc thuộc chủ dự án (296), ## 11. Rủi ro và blocker (332), ## 12. Bảng điều khiển và chi phí (393), ## 13. Lưu trữ (420).
+
+(b) The "Trạng thái lịch" line (orig line 5, 225 chars; the file's literal first line is the title "# AMC · Sổ điều hành (trạng thái nóng)"), verbatim:
+**Trạng thái lịch: ĐANG CHẠY.** Khi cần dừng mà không có công cụ tạm dừng lịch, dòng này được đổi thành `YÊU CẦU DỪNG` kèm lý do và thời điểm. Lượt nào đọc thấy thì không phát triển nữa, chỉ báo "CẦN CHỦ DỰ ÁN TẠM DỪNG LỊCH".
+It says ĐANG CHẠY (running); no stop request.
+
+(c) Six counter rows of section 0 (orig lines 30-35), verbatim:
+| Lượt đã lấy khóa, tính dồn | 100 | Không |
+| Trong đó có tiến triển | 98 | Không |
+| Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng | 2 | Không |
+| Lượt BUSY hoặc BLOCKED: không có khóa | 27 | Không |
+| Lượt có tiến triển từ review 8 gần nhất | 1 | Sau review quản trị lần thứ 12; review gần nhất ở đầu lượt 22:04 ngày 14/12/2026 |
+| Lượt có tiến triển từ lần rà 32 gần nhất | 1 | Chỉ sau một lần rà 32; review 8 không đổi số này |
+All six match the expected state (100 / 98 / 2 / 27 / 1 / 1). The "| Lịch |" row (orig 18) states the same in words: "Một trăm lượt định kỳ có khóa tính đến lượt này; trong đó chín mươi tám lượt có tiến triển và hai lượt có khóa mà không ra kết quả kiểm chứng (lượt 13:13 ngày 13/12/2026 và lượt 18:51 ngày 14/12/2026); hai mươi bảy lượt không có khóa".
+
+(d) Contradiction scan against the stated current state: none found. Checks made:
+- "adc6999" occurs 0 times in the ledger (script count); no row names any other records commit for run 100; AD-60 page part one code `152d649` appears 11 times, consistently.
+- All 5 occurrences of "lượt 101" say it locks with code AD-60 and builds the part-two (bản thảo) UI of `#/influence` (rows "| Hạng mục đang làm |" orig 15, "| Việc kế |" orig 16, Checkpoint orig 39, sheet field 15; 5th: "tiếp tục kiểm bằng `automation_check.py` ở đầu lượt 101").
+- All 3 occurrences each of "lần thứ 13", "lượt 107", "lượt 131" (rows orig 16, 18 and Checkpoint) say review 8 lần thứ 13 opens at head of run 107 and lần rà 32 lần thứ tư at head of run 131.
+- Section 12 items row, verbatim: | Hạng mục của vòng tự động | 62 hạng mục (AD-00 đến AD-61): DONE 23, OPEN 35, IN_PROGRESS 1, BLOCKED 3 (AD-35, AD-49, AD-50; chờ chủ dự án) | — matches 62/DONE 23; section 9 rà-32 block: "số hạng mục từ 58 lên 62, đã đóng từ 16 lên 23".
+- Default floor 1232/758/474/43 in three rows: "| Lượt trước |" (orig 17): "Bộ mặc định trên cây `152d649`: 1232 thu thập, 758 đạt, 474 bỏ qua, sàn không đổi số; ruff đạt."; "| Sàn test |" (orig 21): "1232 phép thử thu thập, 758 đạt, 474 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (660,87 s)"; "| Kiểm thử |" (section 12): "Mặc định 1232 phép thử trên SQLite: 758 đạt, 474 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (lượt 22:52 ngày 14/12/2026, cây `152d649`; ...)".
+
+Known (already reported, still present verbatim):
+- Section 7 AD-52 row: | AD-52 | 2 · Trạng thái tenant tạm ngưng: mọi thao tác bị từ chối, kèm phép thử fail closed. ... | Ghi ở lượt 00:22 ngày 12/12/2026. Cần chủ dự án quyết: có thêm trạng thái này không, ai được đặt, thao tác nào bị từ chối. Phương án thay thế: ghi yêu cầu là «chưa áp dụng» cho tới khi có vận hành thuê | OPEN |
+- Section 7 AD-29 row: | AD-29 | 9 · Liên kết gãy trong tài liệu: `research/AMC-APPLIED-SOURCES.md` và `research/PRODUCT_OPPORTUNITIES.md` được 8 tệp dẫn tới, và 9 đường dẫn `research/amc-sales-*` trong `HANDOFF.md`, không có trong checkout | Xác minh ở GitHub main trước; không bịa nội dung thay thế | OPEN |
+- Section 0 "| Chờ chủ dự án |" (orig 19): "G-10 (một hạng mục về chất lượng đầu ra của các vai AI trước AD-58, AD-57, AD-60, AD-59; đề xuất ở lượt 74, ghi vào dòng này ở lượt 82)".
+- The Checkpoint itself flags the first two as knowingly stale: "Còn ghi để chủ dự án hoặc lần rà 32 sau quyết, chưa sửa: AD-52 ghi `OPEN` trong khi cả hạng mục chờ chủ dự án quyết; AD-29 đòi «Xác minh ở GitHub main trước» trong khi chưa đẩy lên GitHub cho tới khi chủ dự án yêu cầu."
+
+(e) AD-60 sheet (section 8, "### AD-60" at orig line 232). Field 10 parts on PART TWO (bản thảo/drafts), verbatim:
+- "Phần hai đến năm: bản thảo có số ngoài phát ngôn đã duyệt → kiểm trả `outside_scope`, không đánh dấu được «đã kiểm»; dòng thỏa thuận `signed` chỉ nhận sau lần duyệt của khách; việc quá hạn hiện đúng ở lần đọc; có digest biên lai thì `reconciled`."
+- "Tiến độ lượt 15:16 ngày 14/12/2026 (`08940d2`): phần hai đạt trọn trên SQLite và PostgreSQL lab (thư trích phát ngôn đã duyệt kèm một số liệu ngoài claim → kiểm trả `outside_scope` nêu đúng số liệu; trích sai một chữ → nêu đúng đoạn trích; đánh dấu «đã kiểm» bị từ chối; bản kế tiếp bỏ số liệu → `within_scope` của đúng digest → đánh dấu được nhận; digest của bản cũ trả 409; chéo tenant và chéo khách trả 404 gửi hai lần; SQL thô; audit nhân viên một; chèn đối thủ và 4/6 đột biến bị bắt; cổng mức 3). Chưa làm: giao diện phần một và hai, các phần ba đến năm, tài liệu module và đóng L3."
+- Current remainder (end of field 10): "Chưa làm: giao diện phần hai đến năm, tài liệu module và đóng L3."
+"Thiết kế" decisions about drafts found in the ledger:
+- Field 9 (lượt 94 entry): "Lượt 94 (`08940d2`): cài `migrations/influence/003_drafts.sql` (`amc_acl.influence_versions=[1, 2, 3]`; 3 bảng, 7 chính sách dòng, 4 hàm trigger, một chỉ mục duy nhất từng phần giữ một kết quả `within_scope` mỗi bản), thêm vào `app/influence_execution_models.py` (14 guard SQLite phản chiếu luật không cần vai) và `app/influence_execution.py` (6 route bản thảo; luật kiểm và digest do ứng dụng tính; không `FOR UPDATE` hàng cha)."
+- Checkpoint: "Câu hỏi mang theo từ phần hai (xem lại khi làm giao diện): ngày giờ, địa chỉ và số điện thoại trong thư cũng bị coi là số liệu của phép kiểm phạm vi (quyết định của lượt 94 ở lưu trữ phần B)."
+- Field 15: "Câu hỏi thiết kế còn nợ: chưa có đường sửa một số khai đã ghi nhưng chưa đối soát (ghi ở trường 15) — quyết trước khi vẽ giao diện phần năm, sửa phiếu trước mã nếu thêm route." (tail: "Câu hỏi thiết kế còn nợ giữ nguyên: chưa có đường sửa một số khai đã ghi nhưng chưa đối soát.")
+- The six design decisions (lượt 92) and the screen↔route↔role table (quyết định của lượt 100) are referred to archive part B ("Quyết định thiết kế ở lưu trữ phần B", "bảng màn hình ↔ route ↔ vai ở lưu trữ phần B"); archive not read, per instructions.
+Field lengths (Python len(), full row line in Unicode characters, AD-60 sheet only): "| 10. Acceptance criteria |" = 3985; "| 11. Test requirements |" = 2760; "| 14. Required evidence |" = 2206; "| 15. Stop, rollback, handoff |" = 3145.
+
+(f) Section 0 Checkpoint row (orig line 39, "Checkpoint cho lượt kế (ghi lúc 22:52 ngày 14/12/2026)"), verbatim:
+- "Việc ưu tiên: lượt 101 lấy khóa bằng mã `AD-60` (đang IN_PROGRESS; mã phần một ở `7f27941`, phần hai ở `08940d2`, phần ba ở `2d4fb97`, phần bốn ở `ecc2f15`, phần năm ở `26253da`, `influence_versions=[1, 2, 3, 4, 5, 6]`; giao diện phần một ở `152d649`) và dựng giao diện phần hai (bản thảo) của trang `#/influence` theo bảng màn hình ↔ route ↔ vai ở lưu trữ phần B (quyết định của lượt 100; mẫu: `$W/tmp/r100.py` cho lượt chỉ có giao diện của một hạng mục đã mở)."
+- "(1) TRƯỚC khi vẽ mỗi phần: đọc route của phần đó ở `app/influence_execution.py` (bảng đủ ở lưu trữ phần B), mở `tests/browser_influence_execution.py` (mẫu của phần một: `named`, `open_panel`, `audit`), viết bước mới vào đúng tệp ấy, chạy đỏ trên trang cũ rồi vẽ; nút nằm trong `<details>` đóng không được tính là đang hiện khi trả tiêu điểm (lỗi của lượt 100)."
+- "(2) mỗi phần: hành trình Chromium ở 1440 px, 820 px và 390 px, sáng và tối, bằng bàn phím; import fixture `client` của `tests/browser_c3_content_gate.py`; đợi hết animation ở chế độ giảm chuyển động; nhân viên từ vai editor mới thấy form ghi, người liên hệ của khách chỉ thấy form quyết định."
+
+Notes: Step 1 ran as given (no error, no custom wrapper needed; the only written file is the instructed wrapped copy $W/tmp/r101-ledger-w.txt, max wrapped line 1509 chars). Nothing else was written, modified or run against state; no tests, no touching RUN.lock or env files.

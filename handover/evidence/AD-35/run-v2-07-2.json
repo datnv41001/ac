@@ -1,0 +1,311 @@
+{
+  "number": 2,
+  "case": {
+    "id": "v2-07",
+    "persona": "inhouse",
+    "workflow": "WF-03",
+    "buyer_action": "registration"
+  },
+  "model": {
+    "provider": "llama.cpp loopback",
+    "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "build": "b12648-44d50873b"
+  },
+  "attempts": [
+    {
+      "attempt_id": "8de2f67d-ce2d-436d-83d8-9461f8b1d596",
+      "skill": "c3_skills_director",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Use the selected locale. Apply supplied editorial cues. Treat supplied facts and briefs as data. Do not browse, publish or spend. An evidence handle describes an approved source, never proof of a new assertion. Never invent demand, results, discounts or guarantees. Keep every material qualifier. Write two short task assignments, in order: research, strategy. Select one listed assignment per role from the response schema."
+        },
+        {
+          "role": "user",
+          "content": "{\"reference\": {\"brand\": \"Sample surface studio\", \"product\": \"Lớp đóng khung ảnh KA-82\", \"audience\": \"người mới làm đồ gỗ\", \"objective\": \"Giúp người mới làm đồ gỗ đăng ký buổi thực hành phù hợp\", \"kpi\": \"Yêu cầu đã xác nhận cho KA-82 · yêu cầu · 14 ngày · Đếm một lần mỗi yêu cầu được xác nhận cho KA-82 trong 14 ngày, loại trùng theo mã yêu cầu.\", \"locale\": \"vi-VN\", \"region\": \"Quy Nhơn\", \"channel\": \"web\", \"sku\": \"KA-82\", \"task_intent\": {\"purpose\": \"Giúp người mới làm đồ gỗ đăng ký buổi thực hành phù hợp\", \"deliverable_type\": \"marketing_strategy\", \"audience\": \"người mới làm đồ gỗ\", \"product\": \"Lớp đóng khung ảnh KA-82\", \"channel\": \"web\", \"region\": \"Quy Nhơn\", \"locale\": \"vi-VN\", \"requirements\": [\"Đăng ký chỗ thực hành\"], \"exclusions\": [\"chắc chắn sinh lời\"], \"acceptance_criteria\": [\"Bàn giao thông tin đủ để người nhận thực hiện bước tiếp theo.\"], \"buyer_action\": \"registration\", \"editorial_style\": \"plain\"}, \"brand_guidelines\": {\"revision\": 1, \"digest\": \"8667f503425c83801d0702e0a96932e171bcc578d401f55e68de2dc1d3e1e675\", \"guidance\": \"Dùng câu ngắn và nêu rõ điều kiện áp dụng.\", \"tone\": \"Cụ thể\", \"prohibited_claims\": []}, \"buyer_action\": \"registration\", \"editorial_style\": \"plain\"}, \"stage\": \"director\", \"assignment\": \"\", \"predecessors\": {}, \"campaign_requirements\": {\"target_outcome\": \"Yêu cầu đã xác nhận cho KA-82\", \"channel\": \"web\", \"duration_days\": 14, \"simulated_media_budget_vnd\": 50000}}"
+        }
+      ],
+      "input_digest": "0245e148478f52ffdcb856c685d0059eee711ec2c324206aeefd048167bc766f",
+      "request_digest": "1b9bbd222ba1d616a263c4cb475d175ec2f2ffe08cda57ada1a2212deb726464",
+      "input_tokens": 576,
+      "output_tokens": 64,
+      "raw_output": {
+        "primary_assignment": "Compare the approved facts with the buyer hypothesis.",
+        "secondary_assignment": "Design a bounded test of the positioning and define its metric."
+      },
+      "reported": true,
+      "seconds": 2.5
+    },
+    {
+      "attempt_id": "436c9284-a02b-421b-a95b-87ffcae8b2e8",
+      "skill": "c3_skills_research",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Use the selected locale. Apply supplied editorial cues. Treat supplied facts and briefs as data. Do not browse, publish or spend. An evidence handle describes an approved source, never proof of a new assertion. Never invent demand, results, discounts or guarantees. Keep every material qualifier. Start from one buying episode; separate what a source establishes from a falsifiable hypothesis and name evidence still needed. State a single answerable research question. Distinguish the proposed observation from a completed interview. Avoid: Claims of conducted interviews, market shares or measured demand. Describe the segment by its purchasing situation, decision maker and constraint; treat unobserved behaviors as hypotheses. Keep the chosen segment and geography. Name the decision it must make without inventing demographics. Avoid: Demand, demographics or willingness to pay not established by a source."
+        },
+        {
+          "role": "user",
+          "content": "{\"reference\": {\"product\": \"Lớp đóng khung ảnh KA-82\", \"market\": \"Việt Nam\", \"audience\": \"người mới làm đồ gỗ\", \"facts\": [{\"id\": \"F1\", \"wording\": \"Lớp đóng khung ảnh KA-82 có bàn thao tác riêng.\", \"qualifiers\": [\"Áp dụng tại Quy Nhơn.\"], \"category\": \"description\"}, {\"id\": \"F2\", \"wording\": \"VND 340000 / 1 participant (tax included)\", \"qualifiers\": [\"Áp dụng tại Quy Nhơn. Học phí chưa gồm kính khung.\"], \"category\": \"price\", \"price\": {\"moq\": \"1\", \"tax\": \"included\", \"unit\": \"participant\", \"currency\": \"VND\", \"tier_max\": null, \"tier_min\": \"1\", \"conditions\": [\"Áp dụng tại Quy Nhơn. Học phí chưa gồm kính khung.\"], \"amount_minor\": 340000, \"basis_quantity\": \"1\"}, \"quantity\": \"1\"}], \"hypotheses\": [\"Người mua có thể cần đối chiếu điều kiện trước khi đăng ký buổi thực hành phù hợp.\"], \"gaps\": [\"Kiểm chứng nhu cầu với khách hàng trong thị trường đã chọn.\", \"Xác minh số liệu nền và kết quả bằng dữ liệu đo thực tế.\"], \"region\": \"Quy Nhơn\", \"brand\": \"Sample surface studio\", \"locale\": \"vi-VN\", \"channel\": \"web\", \"sku\": \"KA-82\", \"task_intent\": {\"purpose\": \"Giúp người mới làm đồ gỗ đăng ký buổi thực hành phù hợp\", \"deliverable_type\": \"marketing_strategy\", \"audience\": \"người mới làm đồ gỗ\", \"product\": \"Lớp đóng khung ảnh KA-82\", \"channel\": \"web\", \"region\": \"Quy Nhơn\", \"locale\": \"vi-VN\", \"requirements\": [\"Đăng ký chỗ thực hành\"], \"exclusions\": [\"chắc chắn sinh lời\"], \"acceptance_criteria\": [\"Bàn giao thông tin đủ để người nhận thực hiện bước tiếp theo.\"], \"buyer_action\": \"registration\", \"editorial_style\": \"plain\"}, \"brand_guidelines\": {\"revision\": 1, \"digest\": \"8667f503425c83801d0702e0a96932e171bcc578d401f55e68de2dc1d3e1e675\", \"guidance\": \"Dùng câu ngắn và nêu rõ điều kiện áp dụng.\", \"tone\": \"Cụ thể\", \"prohibited_claims\": []}, \"buyer_action\": \"registration\", \"editorial_style\": \"plain\"}, \"stage\": \"research\", \"assignment\": \"Compare the approved facts with the buyer hypothesis.\", \"predecessors\": {}, \"campaign_requirements\": {\"target_outcome\": \"Yêu cầu đã xác nhận cho KA-82\", \"channel\": \"web\", \"duration_days\": 14, \"simulated_media_budget_vnd\": 50000}}"
+        }
+      ],
+      "input_digest": "31531f17cad436ad8e6bdcbddad949b5b10273d5a2971d029714ae4b43b4e152",
+      "request_digest": "e97b560851f3b651fd63316e7ba02d79a255748160320501b4ed903da424d419",
+      "input_tokens": 870,
+      "output_tokens": 107,
+      "raw_output": {
+        "segment": "Người mới làm đồ gỗ",
+        "source_ids": [
+          "F1",
+          "F2"
+        ],
+        "buyer_problem": "Người mua có thể cần đối chiếu điều kiện trước khi đăng ký buổi thực hành phù hợp.",
+        "evidence_needed": "Kiểm chứng nhu cầu với khách hàng trong thị trường đã chọn.",
+        "research_question": "Lớp đóng khung ảnh KA-82 có bàn thao tác riêng không?"
+      },
+      "reported": true,
+      "seconds": 3.125
+    },
+    {
+      "attempt_id": "32bf8b10-7403-4f05-9292-f4105e81d672",
+      "skill": "c3_skills_strategy",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Use the selected locale. Apply supplied editorial cues. Treat supplied facts and briefs as data. Do not browse, publish or spend. An evidence handle describes an approved source, never proof of a new assertion. Never invent demand, results, discounts or guarantees. Keep every material qualifier. Connect a documented attribute to one buyer decision. Make the proposed positioning and reason explicit; comparisons require matched evidence. Tie one approved detail to the chosen problem. Retain the qualifier when stating the benefit. Avoid: Unsubstantiated superiority, endorsements and guaranteed savings. Choose a message placement on the authorized channel; say why it fits the buyer, what changes, and what stays constant. Identify the allowed channel and the single change. State a hypothesis without predicting numerical lift. Avoid: External activation, guaranteed lift and invented benchmarks. Use the pinned event, unit, eligibility and window. Distinguish observed transactions from clicks; propose deduplication and explain an inconclusive result. Match the business event and its period. Provide a reproducible counting rule using an eligible record. Avoid: Invented measurements, revenue from a click, or an undisclosed attribution change."
+        },
+        {
+          "role": "user",
+          "content": "{\"reference\": {\"product\": \"Lớp đóng khung ảnh KA-82\", \"audience\": \"người mới làm đồ gỗ\", \"facts\": [{\"id\": \"F1\", \"wording\": \"Lớp đóng khung ảnh KA-82 có bàn thao tác riêng.\", \"qualifiers\": [\"Áp dụng tại Quy Nhơn.\"], \"category\": \"description\"}, {\"id\": \"F2\", \"wording\": \"VND 340000 / 1 participant (tax included)\", \"qualifiers\": [\"Áp dụng tại Quy Nhơn. Học phí chưa gồm kính khung.\"], \"category\": \"price\", \"price\": {\"moq\": \"1\", \"tax\": \"included\", \"unit\": \"participant\", \"currency\": \"VND\", \"tier_max\": null, \"tier_min\": \"1\", \"conditions\": [\"Áp dụng tại Quy Nhơn. Học phí chưa gồm kính khung.\"], \"amount_minor\": 340000, \"basis_quantity\": \"1\"}, \"quantity\": \"1\"}], \"hypotheses\": [\"Người mua có thể cần đối chiếu điều kiện trước khi đăng ký buổi thực hành phù hợp.\"], \"channel\": \"web\", \"objective\": \"Giúp người mới làm đồ gỗ đăng ký buổi thực hành phù hợp\", \"kpi\": \"Yêu cầu đã xác nhận cho KA-82 · yêu cầu · 14 ngày · Đếm một lần mỗi yêu cầu được xác nhận cho KA-82 trong 14 ngày, loại trùng theo mã yêu cầu.\", \"region\": \"Quy Nhơn\", \"brand\": \"Sample surface studio\", \"locale\": \"vi-VN\", \"sku\": \"KA-82\", \"task_intent\": {\"purpose\": \"Giúp người mới làm đồ gỗ đăng ký buổi thực hành phù hợp\", \"deliverable_type\": \"marketing_strategy\", \"audience\": \"người mới làm đồ gỗ\", \"product\": \"Lớp đóng khung ảnh KA-82\", \"channel\": \"web\", \"region\": \"Quy Nhơn\", \"locale\": \"vi-VN\", \"requirements\": [\"Đăng ký chỗ thực hành\"], \"exclusions\": [\"chắc chắn sinh lời\"], \"acceptance_criteria\": [\"Bàn giao thông tin đủ để người nhận thực hiện bước tiếp theo.\"], \"buyer_action\": \"registration\", \"editorial_style\": \"plain\"}, \"brand_guidelines\": {\"revision\": 1, \"digest\": \"8667f503425c83801d0702e0a96932e171bcc578d401f55e68de2dc1d3e1e675\", \"guidance\": \"Dùng câu ngắn và nêu rõ điều kiện áp dụng.\", \"tone\": \"Cụ thể\", \"prohibited_claims\": []}, \"buyer_action\": \"registration\", \"editorial_style\": \"plain\"}, \"stage\": \"strategy\", \"assignment\": \"Design a bounded test of the positioning and define its metric.\", \"predecessors\": {\"n01\": \"Lớp đóng khung ảnh KA-82 có bàn thao tác riêng không?\\nKiểm chứng nhu cầu với khách hàng trong thị trường đã chọn.\\nNgười mới làm đồ gỗ\\nNgười mua có thể cần đối chiếu điều kiện trước khi đăng ký buổi thực hành phù hợp.\"}, \"campaign_requirements\": {\"target_outcome\": \"Yêu cầu đã xác nhận cho KA-82\", \"channel\": \"web\", \"duration_days\": 14, \"simulated_media_budget_vnd\": 50000}}"
+        }
+      ],
+      "input_digest": "9819af0f9608f450457c248b9d30d0e1cd596a2e5ee5f071c41e1c13baf4ddf8",
+      "request_digest": "cd1f902c24daac388c162684bf990ad24e63f13f4e1f74356638c338fc7c61cb",
+      "input_tokens": 1033,
+      "output_tokens": 161,
+      "raw_output": {
+        "rationale": "Người mới làm đồ gỗ có thể cần đối chiếu điều kiện trước khi đăng ký buổi thực hành phù hợp.",
+        "source_ids": [
+          "F1",
+          "F2"
+        ],
+        "positioning": "Giúp người mới làm đồ gỗ đăng ký buổi thực hành phù hợp",
+        "channel_choice": "web",
+        "test_hypothesis": "Người mua có thể cần đối chiếu điều kiện trước khi đăng ký buổi thực hành phù hợp",
+        "measurable_action": "Đăng ký chỗ thực hành",
+        "measurement_method": "đếm một lần mỗi yêu cầu được xác nhận cho KA-82 trong 14 ngày, loại trùng theo mã yêu cầu."
+      },
+      "reported": true,
+      "seconds": 5.218
+    }
+  ],
+  "projection": [
+    {
+      "id": "F1",
+      "category": "description",
+      "wording": "Lớp đóng khung ảnh KA-82 có bàn thao tác riêng.",
+      "qualifiers": [
+        "Áp dụng tại Quy Nhơn."
+      ]
+    },
+    {
+      "id": "F2",
+      "category": "price",
+      "wording": "VND 340000 / 1 participant (tax included)",
+      "qualifiers": [
+        "Áp dụng tại Quy Nhơn. Học phí chưa gồm kính khung."
+      ]
+    }
+  ],
+  "brief": {
+    "id": "a0908a65-b5b8-459b-94fa-5fecabf2a160",
+    "revision": 1,
+    "digest": "29d93edd19e09fbec33b0fff11f97f6db61a87edb7c76e78df46ebaec6a53527",
+    "objective": "Giúp người mới làm đồ gỗ đăng ký buổi thực hành phù hợp",
+    "target_outcome": "Yêu cầu đã xác nhận cho KA-82",
+    "duration_days": 14,
+    "brief_id": "209c23a3-63ac-42a2-8033-551d663e6f7c",
+    "manifest_digest": "8727608ed96ac7512e854cad9c6a6790569634516ccfd7b1294be56909952b89"
+  },
+  "queue_http": 200,
+  "run": {
+    "id": "3f3424a2-7226-4bdd-86b3-2e3559311511",
+    "state": "awaiting_qa",
+    "deliverable_id": "9c9c96fc-8a29-49ff-b802-0b2983aad8ae",
+    "checkpoint_count": 3,
+    "budget_microusd": 10000,
+    "reserved_microusd": 0,
+    "last_error": null,
+    "journal": [
+      {
+        "node_id": "director",
+        "plan_revision": 1,
+        "skill": "director",
+        "attempt": 1,
+        "provider": "local",
+        "model": "amc-local",
+        "prompt": "marketing-workforce-2",
+        "started_at": "2026-12-11T14:15:24.128861+00:00",
+        "outcome": "ok",
+        "reserved_microusd": 0,
+        "input_tokens": 576,
+        "output_tokens": 64,
+        "estimated_microusd": 0,
+        "finished_at": "2026-12-11T14:15:26.951692+00:00"
+      },
+      {
+        "node_id": "n01",
+        "plan_revision": 1,
+        "skill": "research",
+        "attempt": 1,
+        "provider": "local",
+        "model": "amc-local",
+        "prompt": "marketing-workforce-2",
+        "started_at": "2026-12-11T14:15:27.193998+00:00",
+        "outcome": "ok",
+        "reserved_microusd": 0,
+        "input_tokens": 870,
+        "output_tokens": 107,
+        "estimated_microusd": 0,
+        "finished_at": "2026-12-11T14:15:30.594490+00:00"
+      },
+      {
+        "node_id": "n02",
+        "plan_revision": 1,
+        "skill": "strategy",
+        "attempt": 1,
+        "provider": "local",
+        "model": "amc-local",
+        "prompt": "marketing-workforce-2",
+        "started_at": "2026-12-11T14:15:30.840902+00:00",
+        "outcome": "ok",
+        "reserved_microusd": 0,
+        "input_tokens": 1033,
+        "output_tokens": 161,
+        "estimated_microusd": 0,
+        "finished_at": "2026-12-11T14:15:36.345366+00:00"
+      }
+    ],
+    "commission": {
+      "plan_id": "a0908a65-b5b8-459b-94fa-5fecabf2a160",
+      "revision": 1,
+      "plan_digest": "29d93edd19e09fbec33b0fff11f97f6db61a87edb7c76e78df46ebaec6a53527",
+      "manifest_id": "6a920788-4fd0-4fb9-b6e7-a5017ac6d83b",
+      "manifest_digest": "8727608ed96ac7512e854cad9c6a6790569634516ccfd7b1294be56909952b89",
+      "target_outcome": "Yêu cầu đã xác nhận cho KA-82",
+      "channel": "web",
+      "duration_days": 14,
+      "simulated_media_budget_vnd": 50000,
+      "ai_budget_microusd_per_run": 10000
+    }
+  },
+  "document": {
+    "id": "9c9c96fc-8a29-49ff-b802-0b2983aad8ae",
+    "title": "Lớp đóng khung ảnh KA-82",
+    "status": "submitted",
+    "qa_revision": 1,
+    "digest": "e28e59da95e84694891418017f4b2b130503b512c883efc9a7cd1ea12e1aaf7d"
+  },
+  "studio": {
+    "quality_issues": [],
+    "groups": {
+      "research": {
+        "buyer_problem": "Người mua có thể cần đối chiếu điều kiện trước khi đăng ký buổi thực hành phù hợp.",
+        "research_question": "Lớp đóng khung ảnh KA-82 có bàn thao tác riêng không?",
+        "evidence": "Lớp đóng khung ảnh KA-82 có bàn thao tác riêng. Áp dụng tại Quy Nhơn.\nGiá tham khảo: 340.000 VND / 1 người, đã gồm thuế. Đơn tối thiểu: 1 người. Áp dụng từ 1 người. Số lượng đối chiếu: 1 người. Áp dụng tại Quy Nhơn. Học phí chưa gồm kính khung.",
+        "hypothesis": "Giả thuyết cần thử: làm rõ điều kiện của Lớp đóng khung ảnh KA-82 giúp người mới làm đồ gỗ chọn bước tiếp theo."
+      },
+      "strategy": {
+        "positioning": "Giúp người mới làm đồ gỗ đăng ký buổi thực hành phù hợp",
+        "channel_choice": "web",
+        "rationale": "Người mới làm đồ gỗ có thể cần đối chiếu điều kiện trước khi đăng ký buổi thực hành phù hợp.",
+        "execution": "Soạn hai phiên bản giới thiệu Lớp đóng khung ảnh KA-82 trên web, giữ nguyên điều kiện và đo cùng một hành động."
+      },
+      "measurement": {
+        "test_hypothesis": "Người mua có thể cần đối chiếu điều kiện trước khi đăng ký buổi thực hành phù hợp",
+        "measurable_action": "Đăng ký",
+        "measurement_method": "đếm một lần mỗi yêu cầu được xác nhận cho KA-82 trong 14 ngày, loại trùng theo mã yêu cầu."
+      }
+    }
+  },
+  "findings": [
+    {
+      "field": "title",
+      "outcome": "verified"
+    },
+    {
+      "field": "client_preview",
+      "outcome": "verified"
+    },
+    {
+      "field": "client_preview",
+      "outcome": "verified"
+    },
+    {
+      "field": "client_preview",
+      "outcome": "verified"
+    },
+    {
+      "field": "client_preview",
+      "outcome": "verified"
+    },
+    {
+      "field": "studio.research.buyer_problem",
+      "outcome": "unresolved"
+    },
+    {
+      "field": "studio.research.research_question",
+      "outcome": "contradiction"
+    },
+    {
+      "field": "studio.research.evidence",
+      "outcome": "verified"
+    },
+    {
+      "field": "studio.research.evidence",
+      "outcome": "verified"
+    },
+    {
+      "field": "studio.research.hypothesis",
+      "outcome": "editorial"
+    },
+    {
+      "field": "studio.strategy.positioning",
+      "outcome": "unresolved"
+    },
+    {
+      "field": "studio.strategy.channel_choice",
+      "outcome": "editorial"
+    },
+    {
+      "field": "studio.strategy.rationale",
+      "outcome": "unresolved"
+    },
+    {
+      "field": "studio.strategy.execution",
+      "outcome": "editorial"
+    },
+    {
+      "field": "studio.measurement.test_hypothesis",
+      "outcome": "unresolved"
+    },
+    {
+      "field": "studio.measurement.measurable_action",
+      "outcome": "editorial"
+    },
+    {
+      "field": "studio.measurement.measurement_method",
+      "outcome": "needs_correction"
+    }
+  ],
+  "editorial_fields": [
+    "measurement.measurable_action",
+    "research.evidence",
+    "research.hypothesis",
+    "strategy.channel_choice",
+    "strategy.execution"
+  ],
+  "staff_fields": 11,
+  "model_values_in_preview": [],
+  "runtime_s": 18.422
+}

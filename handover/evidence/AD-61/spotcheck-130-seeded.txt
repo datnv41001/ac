@@ -1,0 +1,20 @@
+RED   section-7 tally equals the section-12 row | (62, 33, 0)
+seed 1 exit 0
+RED   counter Trong đó có tiến triển | 127
+seed 2 exit 0
+RED   the caps of fields 10 and 11 hold and equal the facts | (720, 450)
+seed 3 exit 0
+RED   journal row of run 130: first row, six cells, both ends | 5 separators
+seed 4 exit 0
+RED   the carried decision item still reads 14 rows naming AD-59 |
+seed 5 exit 0
+RED   decision row of run 130: first row, six cells, five parts and the G-9 waiting rule | 6
+seed 6 exit 0
+RED   checkpoint: the tools and documents of run 131, the automation check moved to 131 |
+seed 7 exit 0
+RED   the sheet of AD-61 stands in section 8, after the sheet of AD-35 | (209, 231, 15)
+seed 8 exit 0
+RED   section-7 tally equals the section-12 row | (62, 32, 1)
+seed 9 exit 0
+RED   the stale ordinals are gone ledger-wide | 2
+seed 10 exit 0

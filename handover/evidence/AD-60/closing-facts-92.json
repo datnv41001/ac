@@ -1,0 +1,101 @@
+{
+ "run": 92,
+ "at": "11:12",
+ "day": "14/12/2026",
+ "item": "AD-60",
+ "prev": "b7aa6ab",
+ "head_full": "b7aa6ab1ebfa89a746468a75ff35da73c60cb33c",
+ "lock": "10:47:49",
+ "calls": {
+  "calls": {
+   "before": 0,
+   "after": 0,
+   "used": 0
+  }
+ },
+ "app": {
+  "enabled": 1,
+  "status": "active",
+  "checked": "10:47"
+ },
+ "counters_before": [
+  91,
+  90,
+  1,
+  17,
+  1,
+  25
+ ],
+ "counters_after": [
+  92,
+  91,
+  1,
+  17,
+  2,
+  26
+ ],
+ "review": {
+  "run": 92,
+  "prev": 91,
+  "next_run": 93,
+  "review_no": 11,
+  "next_review_no": 12,
+  "next_review_run": 98,
+  "next_r32": 97,
+  "since8": 1,
+  "counters": [
+   91,
+   90,
+   1,
+   17,
+   1,
+   25
+  ]
+ },
+ "old_influence": {
+  "old_routes": 7,
+  "old_tables": 4,
+  "old_policies": 10,
+  "old_triggers": 4,
+  "old_tests": 4,
+  "old_browser": 1
+ },
+ "inventory": {
+  "new_routes": 0,
+  "new_tables": 0,
+  "kol_sql_lines": 1,
+  "role_files": 1
+ },
+ "decisions": 6,
+ "sources": 3,
+ "items": {
+  "total": 62,
+  "done": 23,
+  "tally": {
+   "DONE": 23,
+   "OPEN": 35,
+   "BLOCKED-OWNER": 3,
+   "IN_PROGRESS": 1
+  }
+ },
+ "gap": 8,
+ "prev_release": "10:39:44",
+ "lines_read": 446,
+ "lines_nonempty": 373,
+ "floor_code": "9f537d1",
+ "floor": [
+  1189,
+  737,
+  452,
+  43
+ ],
+ "tally_delta": 0,
+ "field_widths": [
+  697,
+  445
+ ],
+ "caps": [
+  700,
+  500
+ ]
+}

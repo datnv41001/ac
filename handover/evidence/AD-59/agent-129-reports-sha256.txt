@@ -1,0 +1,7 @@
+sha256 of the agent reports of run 129 (verbatim copies; source under $W, copy under evidence/AD-59)
+80aa77f6282212118a663ea42d95f3d27caf3481666067138edd361976103eb0  evidence/AD-59/agent-129-read.txt  <-  $W/tmp/agent-129-read.txt  (101185 bytes; the reader agent)
+87d2c87035f4ff790bd4f86c3d3653af2125883f1f0cdb8320db3f1c62b5078f  evidence/AD-59/agent-129-facts.txt  <-  $W/tmp/agent-129-facts.txt  (78238 bytes; the facts agent)
+7533b8e0f2bc0d12a79bf5e76756774de19bb06b5e9da11aecd6ed82d7540185  evidence/AD-59/agent-129-docs.txt  <-  $W/tmp/agent-129-docs.txt  (16725 bytes; the docs agent)
+979a0f179526cd6a6aa51fb18150d62396269f555a43225a7e5fccd4c70ec7ef  evidence/AD-59/agent-129-records.txt  <-  $W/tmp/agent-129-records.txt  (8850 bytes; the records agent)
+e4d520340d609f3a27d4d0970a542e7e75c40b440621b5f917d6efabd3539a0d  evidence/AD-59/agent-129-docs-2.txt  <-  $W/tmp/agent-129-docs-2.txt  (8207 bytes; the docs agent)
+f18c32dc80d42440754bcd0a966aee94e8ee25f46975779d2f1e728757101e81  evidence/AD-59/agents-usage-129.txt  <-  written by $W/tmp/r129m_usage_evidence.py (sha256 33980d955ad607f1d336c16407e12563677ffae95e8996f97984fa36c5e15e86); numbers summed from the application's records, cross-checked by assertions

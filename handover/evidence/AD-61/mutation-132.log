@@ -1,0 +1,21 @@
+tree 40b689d uncommitted=0 | mutations of part two of AD-61 (q132_mutate.py, scratch copies only), started 20:45:53 on 2026-12-18
+scratch copy "amc_test_r132_mut" created from the lab database "amc_test_auto"
+mutation 1: audit_read accepts every row ... KILLED | pytest exit 1 | the owner of another tenant counts the audit events of this tenant
+   E   AssertionError: assert 8 == 0
+   E    +  where 8 = <function test_at_the_database_the_owner_of_another_tenant_reads_no_audit_event_of_this_tenant.<locals>.counted at 0x0000021E1D729440>({'id': '0faffef8-b2cc-4ff2-9721-2fd8ddf57eb2', 'tenant': 'b61e32be-
+mutation 2: audit_read is dropped ... KILLED | pytest exit 1 | the owner of this tenant no longer counts their own events (the control goes red)
+   E   AssertionError: assert 0 >= 4
+   E    +  where 0 = <function test_at_the_database_the_owner_of_another_tenant_reads_no_audit_event_of_this_tenant.<locals>.counted at 0x0000016CE979B6A0>({'id': '2c2d7b8e-5b48-408a-acdc-6560b398d637', 'tenant': '22af8bfa-
+scratch copy "amc_test_r132_mut" dropped
+mutation 3: the listing route without its filter on the tenant ... KILLED | pytest exit 1 | judged on the SQLite arm: the other tenant's events appear in the listing
+   E   AssertionError: [{'id': '62f7a624-7941-41ad-a4f3-23e61c887612', 'tenant_id': '9c49cddc-c981-4ace-8af3-9bdbb7295502', 'user_id': '1d857...af3-9bdbb7295502', 'user_id': '1d8577f3-6234-4da9-a577-a03072c90c2c', 'event': 
+   E   assert {'05f05c7f-f9...9bdbb7295502'} == {'05f05c7f-f9...eed1ae656bbf'}
+scratch copy "amc_test_r132_ctl" created from the lab database "amc_test_auto"
+   the same mutant on the lab run (for the record, not counted): the SQLite branch RED, the lab branch green | pytest exit 1 | expected: SQLite RED (no row policy there), lab green (the row policy hides the rows)
+control sqlite: GREEN | pytest exit 0
+control lab: GREEN | pytest exit 0
+scratch copy "amc_test_r132_ctl" dropped
+scratch copies left under amc_test_r132%: 0
+tree before the mutations: [] | after: []
+RESULT: 3 of 3 mutations killed; controls that stayed green: 2 of 2
+exit=0

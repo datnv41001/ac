@@ -1,0 +1,3 @@
+--- AD-60i-r100-dry1.log (written 22:40:59; stopped on a check of the script itself (lint: numbers already in a sheet row must be trusted before a sentence is appended); last line): dry run complete
+--- AD-60i-r100-dry2.log (written 22:41:13; provisional: read a placeholder of the default-suite log while the suite was still running; last line): dry run complete
+--- AD-60i-r100-dry3.log (written 22:50:42; against the real default-suite log; last line): dry run complete

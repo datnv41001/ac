@@ -1,0 +1,105 @@
+LINES READ: 501 (all lines 1-501 read; none skipped). First 80 characters of line 501: "Nhật ký lượt (A), quyết định (B), nguồn nghiên cứu (C), số đo nền và fingerprint"
+
+HEAD: 68762f4
+- Row `| Lượt trước |` (mục 0): "Giao diện phần ba của hạng mục ở `68762f4`" và "Bộ mặc định trên cây `68762f4`" (lượt định kỳ 2026-12-14, 23:44 đến 02:43).
+- Line `**Checkpoint cho lượt kế (ghi lúc 02:43 ngày 15/12/2026).**`: "giao diện phần một ở `152d649`, phần hai ở `1843293`, phần ba ở `68762f4`" — `68762f4` là commit mới nhất được nêu.
+
+COUNTERS: (mục 0, bảng bộ đếm, six rows whole)
+| Lượt đã lấy khóa, tính dồn | 102 | Không |
+| Trong đó có tiến triển | 100 | Không |
+| Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng | 2 | Không |
+| Lượt BUSY hoặc BLOCKED: không có khóa | 27 | Không |
+| Lượt có tiến triển từ review 8 gần nhất | 3 | Sau review quản trị lần thứ 12; review gần nhất ở đầu lượt 22:04 ngày 14/12/2026 |
+| Lượt có tiến triển từ lần rà 32 gần nhất | 3 | Chỉ sau một lần rà 32; review 8 không đổi số này |
+
+ITEM AD-54: (mục 7 row, whole)
+| AD-54 | 2 · Lịch sử duyệt sắp theo `created_at` rồi theo `id` (UUID ngẫu nhiên): hai sự kiện trong cùng một bước đồng hồ bị sắp ngẫu nhiên | Đo ở lượt 01:19 ngày 12/12/2026: lần chạy thứ nhất của bộ mặc định đỏ ở `tests/test_review_lifecycle.py::test_exact_version_and_independent_rights` (lịch sử ra `['approved', 'comment']` thay vì `['comment', 'approved']`); chạy lẻ 10/10 đạt; chạy lại toàn bộ lần hai: 0 lỗi, 653 đạt. Đồng hồ của máy có độ phân giải 15,6 ms. Sửa cần khóa phụ tăng dần (kèm migration) hoặc sắp theo thứ tự chèn; chưa sửa | OPEN |
+Sheet `### AD-54` in section 8: NO. Section 8 contains only two sheets headed `### AD-35` (line 256) and `### AD-60` (line 281).
+
+SHEET SHAPE: sheet `### AD-60` in section 8.
+Heading line (whole): ### AD-60 · MKT-14 ngoài tín hiệu nghiệm thu trong sandbox: nghiên cứu và danh sách chọn KOL/phương tiện, bản thảo với kiểm «giữ đúng phạm vi», hồ sơ thỏa thuận, hậu cần sự kiện và đo lường
+Field labels are given verbatim; for rows that begin on a wrapped line the file's wrap markers (`[241/1] ` etc.) were excluded and the 70 characters start at `| N. `.
+1. "| 1. Task ID | AD-60. Mỗi lượt của hạng mục lấy khóa với mã `AD-60`; n"
+2. "| 2. Background | Module MKT-14 (PR & Influence) ở `docs/PRODUCT_SPEC_"
+3. "| 3. Business objective | Sau khi thương hiệu duyệt brief, điều phối v"
+4. "| 4. Canonical references | `docs/PRODUCT_SPEC_V1.md`: dòng 121 (MKT-1"
+5. "| 5. Current baseline commit | `main` tại `b7aa6ab1ebfa89a746468a75ff3"
+6. "| 6. Scope | Phần một (làm trước), nghiên cứu và danh sách chọn (`infl"
+7. "| 7. Non-scope | Gửi thư liên hệ, thông cáo hay tin nhắn nào ra ngoài;"
+8. "| 8. Functional requirements | Tiền tố tuyến phần thực thi: `/api/tena"
+9. "| 9. Technical constraints | Dùng tiếp dòng migration riêng của module"
+10. "| 10. Acceptance criteria | Phần một: chuỗi đóng trên SQLite và Postgr"
+11. "| 11. Test requirements | `tests/test_influence_execution.py` (tên chố"
+12. "| 12. Security requirements | Cô lập tenant và khách ở cả API và RLS ("
+13. "| 13. Documentation requirements | Mục 0, 7, 8, 11, 12 của sổ khi áp d"
+14. "| 14. Required evidence | `$W/evidence/AD-60/`; `$W/logs/AD-60a-*` (kh"
+15. "| 15. Stop, rollback, handoff | Dừng khi sắp quá hai giờ giữ khóa: com"
+Section 8 intro line (whole): ## 8. Phiếu hạng mục đang làm
+Line right after it: (empty line)
+The next non-empty line after it: Mỗi hạng mục khi bắt đầu có một bảng đủ 15 trường theo `AGENTS.md`, kèm mức ưu tiên, phụ thuộc và rủi ro. Khi hạng mục đóng, chuyển phiếu sang lưu trữ phần E.
+
+SECTION 9: (mục 9 `## 9. Milestone hiện tại và tiêu chí`; every row mentioning duyệt, review, lịch sử, M3 or L3; first 300 characters of each; for rows wrapped over several lines the wrap markers were excluded and the parts joined; in file order)
+- Rows 321: **M1 · Luồng Mộc, bước truy nguồn và bàn giao tài liệu Strategy Hà Nội (đã chốt ở L3 lúc 18:50 ngày 11/12/2026).** `AD-01` → `AD-02` → `AD-03`. Đây từng là việc hiện tại, không phải mục tiêu cố định của lịch; đã xong thì việc kế được xác định từ trạng thái toàn sản phẩm, là M2 ở dưới. Fixture Hà Nội
+- Row 323: - AD-01: WF-03 thực sự dùng kế hoạch Hà Nội v1 đã duyệt (mục tiêu "Tăng yêu cầu báo giá tấm gỗ cho dự án phòng thu", thời hạn 14 ngày) để tạo tài liệu Strategy. Lưu campaign ID, plan ID, revision, run ID, deliverable ID, checkpoint và usage thực tế theo contract. Đã có first return hợp lệ thì dùng l
+- Row 324: - AD-02: QA đúng revision và digest của chính tài liệu vừa tạo. Bàn giao qua đường ứng dụng tới người nhận thử nghiệm trong lab. Sau tải lại, người nhận mở đúng tài liệu, thấy đúng mục tiêu và thời hạn 14 ngày của v1, truy ngược được tới v1. Kiểm riêng ba trường hợp dễ nhầm: v2 Hà Nội đang chờ duyệt
+- Row 325: - AD-03: Ghi bằng chứng để reviewer đi từ bản người nhận nhìn thấy, qua bản đã QA, lượt tạo, về kế hoạch đã duyệt; nêu rõ mắt xích đã kiểm và còn thiếu. Đạt ở lượt định kỳ 14:07 ngày 11/12/2026, mức L3 trong lab: công cụ `scripts/provenance_chain.py` kiểm chuỗi trên bằng chứng của lần chạy 13:44 và
+- Row 326: **M1 chốt lúc 18:50 ngày 11/12/2026 ở mức L3 trong phòng lab.** Ba hạng mục đạt tín hiệu; báo cáo tám câu ở lưu trữ phần A. Trong lúc chốt đã lộ và sửa một hồi quy của chính AD-02 (AD-43, lượt 14:39). Việc còn lại của luồng: AD-39, AD-40, AD-42; ba phép thử chạy mã của revision lịch sử còn đỏ trên l
+- Row 329: - AD-25: ít nhất ba lượt chạy WF-03 trên cùng một brief; ghi tỉ lệ hoàn thành, token, độ trễ, tỉ lệ bản phải sửa; giữ first return; không kết luận ổn định từ một lần chạy. Đạt ở lượt định kỳ 18:57 ngày 11/12/2026, mức L3 trong lab: năm lần chạy, 5/5 hoàn thành, 5/5 bản phải sửa; dụng cụ đo và số liệ
+- Row 330: - AD-34: bảng 21 tiêu chí; mỗi tiêu chí ghi dụng cụ đo đã có trong repo hoặc "chưa có"; nêu bộ holdout và công cụ nào dùng lại; đề xuất phần phải xây. Repo đã có bộ holdout 50 brief, rubric pilot và sổ năng lực; kiểm kê trước khi tạo mới. Đạt ở lượt định kỳ 19:58 ngày 11/12/2026, mức L3 trong lab: `
+- Row 331: - AD-46: thứ tự dữ kiện trong snapshot đã duyệt theo mã hiệu revision thay vì theo brief làm đầu vào mô hình đổi giữa các lần chạy (đo ở AD-25). Cần quyết định kèm phép thử; nếu đổi thứ tự thì đo lại trên bộ holdout trước khi ghi nhận. Làm trước AD-35 để số đo ổn định giữa các lần không lẫn với thứ
+- Rows 332-333: - AD-35: điểm của model trình diễn theo từng tiêu chí đo được bằng máy; lỗi điển hình có trích dẫn; token và độ trễ; so với baseline tất định. Tiến độ ở lượt 20:56, mức L3 trong lab: 8 brief WF-03 × ba lần = 24 lần chạy, 72 lượt gọi; 24/24 có bản đầu, 24/24 bản đầu phải sửa; 38 lỗi lặp ở ba trường;
+- Row 337: Sau M2: M3 · bảo mật bắt buộc (`AD-04` → `AD-05`), rồi bốn module làm trong sandbox (`AD-06` đến `AD-09`). Ghi tiêu chí vào đây trước khi bắt đầu.
+- Row 338: **Tiêu chí của M3 (ghi ở lượt 00:22 ngày 12/12/2026, trước khi bắt đầu hạng mục đầu tiên; không đổi tiêu chí đã có ở trên).** M3 đạt khi: (1) ma trận tám phép thử âm bắt buộc ↔ phép thử hiện có nằm trong repo, mọi phép thử dẫn đến đều có thật, dòng thiếu được nêu (AD-04); (2) mỗi dòng thiếu ở tài li
+- Row 340: **Rà 32 (ghi ở lượt 10:24 ngày 12/12/2026; chi tiết ở lưu trữ phần A).** Lộ trình giữ thứ tự đã có: M3, rồi bốn module trong sandbox (AD-06 đến AD-09), rồi các giai đoạn sau. Khoảng cách tới mục tiêu, theo thứ tự trọng yếu: năng lực AI chờ quyết định XD-02; người dùng thật chưa có (L4 đến L6 cần họ)
+- Row 342: **Rà 32 (lần thứ hai; ghi ở lượt 08:27 ngày 13/12/2026; chi tiết ở lưu trữ phần A).** Lộ trình giữ thứ tự đã có: ba module còn lại trong sandbox (AD-07 đến AD-09), rồi AD-56, rồi các giai đoạn sau. Khoảng cách tới mục tiêu, theo thứ tự trọng yếu: năng lực AI vẫn chờ quyết định XD-02 (không lượt gọi
+- Rows 344-345: **Rà 32 (lần thứ ba; ghi ở lượt 22:04 ngày 14/12/2026; chi tiết ở review 8 lần thứ 12 của lưu trữ phần A).** Lộ trình giữ thứ tự đã có: hoàn tất `AD-60` (trang `#/influence` của năm phần, tài liệu `docs/INFLUENCE-OPERATIONS.md`, đóng ở mức L3 trong lab), rồi `AD-59`, rồi `AD-61`; sau đó AD-39 đến AD
+- Row 349: - AD-05: viết phép thử âm còn thiếu, sửa lỗi lộ ra. Đạt ở lượt định kỳ 01:00 ngày 13/12/2026, mức L3 trong lab: bảy trong chín dòng thiếu có phép thử; hai dòng còn phần đóng bằng lý do (dòng 5: AD-56, có phép thử từ lượt 00:36 ngày 14/12/2026 khi hạng mục đóng; trường hợp tenant tạm ngưng của dòng 6
+- Rows 351-352: **M3 chốt lúc 01:00 ngày 13/12/2026 ở mức L3 trong phòng lab. Cách đọc: M3 là khối tiêu chí bảo mật ở trên (AD-04, AD-05); bốn module trong sandbox (AD-06 đến AD-09) là giai đoạn kế tiếp, như lần rà 32 đã ghi; cách đọc này ghi ở lưu trữ phần B kèm phương án đã loại.** Năm tiêu chí có bằng chứng; tiê
+- Rows 354-355: **Tiêu chí của giai đoạn bốn module trong sandbox (ghi lúc 02:20 ngày 13/12/2026, trước khi bắt đầu AD-06; không đổi tiêu chí đã có ở trên).** Giai đoạn gồm `AD-06` (SAA-09), `AD-07` (AGY-03), `AD-08` (SAA-05) và `AD-09` (MKT-14); đạt khi: (1) mỗi module có một phép thử đi hết tín hiệu nghiệm thu củ
+- Rows 361-362: Đã có bằng chứng: plan v1 → brief → manifest → phiếu xếp việc → run (`tests/browser_strategy_provenance.py`); worker pool thực thi run trên mô hình ghim, ba checkpoint, tài liệu `submitted` (`tests/browser_strategy_model_return.py`); sửa bản, ký độc lập, duyệt QA, bản cho khách, chia sẻ, trang nhận
+
+SECTION 11 RISK ROW: (whole)
+| Trên máy có đồng hồ thô (15,6 ms một bước) hai sự kiện duyệt liên tiếp có thể cùng thời điểm, và lịch sử duyệt sắp phần còn lại theo `id` ngẫu nhiên nên thứ tự có thể đảo | Người duyệt thấy trình tự sai trong lịch sử; bộ mặc định thỉnh thoảng đỏ vì phép thử thời điểm (đã gặp hai lần: lượt 01:19 ngày 12/12/2026 và lượt 102, 00:10 ngày 15/12/2026 trên cây `68762f4`, khi máy còn tải; lần sau chạy riêng 3 lần 3 đạt; sửa gốc ở lượt 103) | Vòng tự động (AD-54) | Mở từ lượt 01:19 ngày 12/12/2026 |
+
+SECTION 12: (mục 12 `## 12. Bảng điều khiển và chi phí`; first 200 characters of each table row; wrap markers excluded and parts joined for wrapped rows)
+- Header: | Mục | Trạng thái |
+- Separator: |---|---|
+- Row Giai đoạn: | Giai đoạn | 3 · Sản phẩm marketing lõi (luồng Mộc; M1 đã chốt ở L3; M3 bảo mật bắt buộc đã chốt ở L3 trong lab lúc 01:00 ngày 13/12/2026; AD-55 đóng ở lượt 01:59 ngày 13/12/2026; AD-06 đóng ở mức L3
+- Row Hạng mục của vòng tự động (whole row, under 200 chars): | Hạng mục của vòng tự động | 62 hạng mục (AD-00 đến AD-61): DONE 23, OPEN 35, IN_PROGRESS 1, BLOCKED 3 (AD-35, AD-49, AD-50; chờ chủ dự án) |
+- Row Kiểm thử: | Kiểm thử | Mặc định 1232 phép thử trên SQLite: 758 đạt, 474 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (lần đạt sàn gần nhất: lượt 23:31 ngày 14/12/2026, cây `1843293`; lượt 00:10 ngày 15/12/2026 trên c
+- Row Phạm vi điều lệ (whole row): | Phạm vi điều lệ | 49 module, 37 vai trò, 24 workflow. Tại mốc #48: 45 module có mã, 4 module đặc tả; 37 vai trò `specification_only`; 24 workflow `specification_only` |
+- Row Tiến độ theo module và workflow (whole row): | Tiến độ theo module và workflow | Chưa có ma trận hiện tại; AD-10, AD-12 |
+- Row Năng lực theo vai trò AI: | Năng lực theo vai trò AI | Director, Research, Strategy, Content, SEO, Storyboard có adapter thật theo từng phiên bản workflow; 31 vai trò chưa có binding. Chi tiết ở `docs/evaluation/DEPARTMENT-CAP
+- Row Hành trình end-to-end: | Hành trình end-to-end | Một luồng đã chạy tới trang người nhận thử nghiệm ở L3 (chiếu 13:44 ngày 11/12/2026) và được kiểm lại bằng công cụ chuỗi truy nguồn; khách chưa duyệt, trạng thái run chưa khé
+- Row Mức trưởng thành (whole row): | Mức trưởng thành | Tối đa L3 trong phòng lab; L4 đến L6 cần người dùng thật và quyền |
+- Row Khối lượng được kiểm chứng (whole row): | Khối lượng được kiểm chứng | AI-qualified static editorial 4; AI-qualified runtime 0; Business-accepted Marketing Work Units 0 |
+- Row Chất lượng đầu ra: | Chất lượng đầu ra | Đã đo trong repo bằng agent AI: 0/8 bản của model trình diễn dùng được ngay trên tám brief, bản tất định 2/8 (`docs/evaluation/c3-product-v2/RESULTS.md`); 0/10 trên mười brief đạ
+- Row Chi phí AI: | Chi phí AI | Phí nhà cung cấp 0. Lượt AD-01 gọi mô hình hai lần, mỗi lần một run với ba lần gọi: lần trả về đầu 2 301 token vào, 329 token ra, 24,329 s; lần xác nhận 2 308 vào, 257 ra, 19,110 s. Chấ
+- Row Chi phí toàn hành trình (whole row): | Chi phí toàn hành trình | Chưa đo; AD-32 |
+- Row Lỗi tồn đọng và nghiêm trọng (whole row): | Lỗi tồn đọng và nghiêm trọng | 0 lỗi nghiêm trọng biết đến trong vòng tự động |
+- Row Blocker (whole row): | Blocker | Không |
+- Row Technical debt (whole row): | Technical debt | Hai tệp nghiên cứu và 9 đường dẫn `research/amc-sales-*` trong `HANDOFF.md` bị dẫn nhưng không có (AD-29); fixture thiên về một ngành (AD-31); chưa có ma trận phủ (AD-10, AD-12) |
+- Row Rủi ro (whole row): | Rủi ro | Mục 11 |
+- Row Điều kiện production (whole row): | Điều kiện production | NO-GO, theo `SECURITY_AND_GA_BLOCKERS.md` |
+- Row Điều kiện thương mại hóa (whole row): | Điều kiện thương mại hóa | NO-GO |
+- Row Giá trị đang tạo: | Giá trị đang tạo | Kiểm chứng được, trong lab, chuỗi truy nguồn và bàn giao của một tài liệu Strategy tới người nhận thử nghiệm, kiểm lại được bằng một câu lệnh; năng lực AI và giá trị cho doanh ngh
+- Row Kế tiếp: | Kế tiếp | Sau M3, chốt lúc 01:00 ngày 13/12/2026: AD-06 đến AD-09 (bốn module trong sandbox), rồi AD-56 (bộ nhận webhook đầu tiên và phép thử dòng 5); AD-55 đóng ở lượt 01:59 ngày 13/12/2026; AD-06
+
+STALE ROWS:
+1. Mục 7, AD-52 row (ends `| OPEN |`), first 120 chars: "| AD-52 | 2 · Trạng thái tenant tạm ngưng: mọi thao tác bị từ chối, kèm phép thử fail closed. Yêu cầu 6 của danh sách ph" — contradicts mục 0 ("Chờ chủ dự án" row lists AD-52 as an owner decision) and the checkpoint itself flags it, first 120 chars of that sentence: "Còn ghi để chủ dự án hoặc lần rà 32 sau quyết, chưa sửa: AD-52 ghi `OPEN` trong khi cả hạng mục chờ chủ dự án quyết; AD-" (checkpoint row 39 of mục 0). Similar owner-decision item AD-50 is `BLOCKED-OWNER`, so the `OPEN` status is the odd one.
+2. Mục 7, AD-29 row (ends `| OPEN |`), first 120 chars: "| AD-29 | 9 · Liên kết gãy trong tài liệu: `research/AMC-APPLIED-SOURCES.md` và `research/PRODUCT_OPPORTUNITIES.md` được" — the row demands "Xác minh ở GitHub main trước" while mục 2 says "Chưa đẩy lên GitHub cho đến khi chủ dự án yêu cầu"; flagged in the same checkpoint sentence: "...AD-29 đòi «Xác minh ở GitHub main trước» trong khi chưa đẩy lên GitHub cho tới khi chủ dự án yêu cầu."
+3. Dòng `| Lịch |` (mục 0), first 120 chars from the sentence: "lượt 102 mở lúc 23:44, 12 phút sau khi lượt 101 nhả khóa lúc 23:32:16), lượt thứ mười bốn liên tiếp báo hoạt động trở lại" — this says lượt 102 opened at 23:44 (14/12), but the Sàn test row and Kiểm thử row label the same tree `68762f4` suite run as "lượt 00:10 ngày 15/12/2026", and the checkpoint says the test went red "ở lượt 102 lúc 00:10" — three different time labels for the same run.
+4. Dòng `| Sàn test |` (mục 0), first 120 chars: "| Sàn test | Mặc định (SQLite): chạy lại ở lượt 00:10 ngày 15/12/2026 trên cây sạch `68762f4` (giao diện phần ba của AD-60: `app" — see item 3: conflicts with the Lịch row's "lượt 102 mở lúc 23:44".
+5. Mục 12, row `| Kế tiếp |`, first 120 chars from "Lượt 102 (02:43): giao diện phần ba của AD-60 (hồ sơ thỏa thuận: thêm dòng trên ứng viên, lập phiên bản theo digest, khá" — this names lượt 102 by its END time (02:43) while every other run label uses the start time (Lượt 99 (22:04), Lượt 100 (22:52), Lượt 101 (23:31)); the Lượt trước row says the run was "23:44 đến 02:43".
+6. Dòng `| Sàn test |`, lượt 101 entry, first 120 chars: "Trước đó, lượt 23:31 ngày 14/12/2026 trên cây sạch `1843293` (giao diện phần hai của AD-60: `app/static/influence-desk.j" — the entry reports a full default suite of 518,98 s (~8,6 phút) for lượt 101, which cannot fit inside the Lịch row's claim that "lượt 101 nhả khóa lúc 23:32:16" (a ~76-second window) and that lượt 102 opened 12 minutes later; one of the two times/durations is inconsistent.
+
+CHECKPOINT PRIORITY: (from the line `**Checkpoint cho lượt kế (ghi lúc 02:43 ngày 15/12/2026).**`, from "Việc ưu tiên:" to the first "Thứ tự:", whole)
+Việc ưu tiên: lượt 103 lấy khóa bằng mã `AD-54` và sửa gốc rủi ro đồng hồ thô của lịch sử duyệt (phép thử `tests/test_review_lifecycle.py::test_exact_version_and_independent_rights[sqlite]` đỏ ở lượt 102 lúc 00:10: hai sự kiện cùng dấu thời gian quay lại đảo thứ tự, rủi ro ghi ở mục 11; đọc phiếu `AD-54` và mã lịch sử duyệt trước, viết phép thử hồi quy tất định ghim đồng hồ và mã, sửa gốc, chạy phép thử trên SQLite và PostgreSQL lab, fingerprint mới vì đổi `app/`, commit, chạy lại cả bộ mặc định, ghi cả hai lần chạy), rồi lượt 104 lấy khóa bằng mã `AD-60` (đang IN_PROGRESS; mã phần một ở `7f27941`, phần hai ở `08940d2`, phần ba ở `2d4fb97`, phần bốn ở `ecc2f15`, phần năm ở `26253da`, `influence_versions=[1, 2, 3, 4, 5, 6]`; giao diện phần một ở `152d649`, phần hai ở `1843293`, phần ba ở `68762f4`) và dựng giao diện phần bốn (việc của sự kiện) của trang `#/influence` theo bảng màn hình ↔ route ↔ vai ở lưu trữ phần B (quyết định của lượt 100; mẫu: `$W/tmp/r102.py` cho lượt thêm một phần trang và sửa một dòng sổ, `$W/tmp/r101.py`, `$W/tmp/r100.py`). Thứ tự:
+
+LỊCH:
+Row `| Lịch |` (whole):
+| Lịch | Lời gọi vẫn trùng khít với bản sao (lần kiểm gần nhất 14/12/2026 lúc 23:44). Ứng dụng báo `enabled` 1, trạng thái `active` ở đầu lượt 101 và lượt 102 (lượt 102 mở lúc 23:44, 12 phút sau khi lượt 101 nhả khóa lúc 23:32:16), lượt thứ mười bốn liên tiếp báo hoạt động trở lại. Một trăm hai lượt định kỳ có khóa tính đến lượt này; trong đó một trăm lượt có tiến triển và hai lượt có khóa mà không ra kết quả kiểm chứng (lượt 13:13 ngày 13/12/2026 và lượt 18:51 ngày 14/12/2026); hai mươi bảy lượt không có khóa; review 8 gần nhất ở đầu lượt 22:04 ngày 14/12/2026 (lần thứ 12), lần thứ 13 mở ở đầu lượt 107 (mỗi lượt thất bại hoặc không có khóa dời thêm một lượt); lần rà 32 gần nhất ở đầu lượt 22:04 ngày 14/12/2026 (lần thứ ba), lần kế ở đầu lượt 131 (mỗi lượt thất bại hoặc không có khóa dời thêm một lượt) |
+Row `| Sàn test |`, first 900 characters:
+| Sàn test | Mặc định (SQLite): chạy lại ở lượt 00:10 ngày 15/12/2026 trên cây sạch `68762f4` (giao diện phần ba của AD-60: `app/static/influence-desk.js`, `app/static/influence-desk.css` và tệp hành trình `tests/browser_influence_execution.py` mà bộ mặc định không thu thập (AD-38); lượt này không đổi tệp mã Python dưới `app/` hay `migrations/`): 1232 phép thử thu thập, 757 đạt, 474 bỏ qua, 1 lỗi, 0 xfail, 43 subtest đạt (782,49 s): dưới sàn 758 đạt, sàn giữ nguyên; lỗi ở `tests/test_review_lifecycle.py::test_exact_version_and_independent_rights[sqlite]` (thứ tự hai sự kiện cùng dấu thời gian: rủi ro đồng hồ thô ở mục 11, đã gặp lần hai; tệp lượt 102 không đổi; chạy riêng 3 lần 3 đạt; gốc chưa sửa). Trước đó, lượt 23:31 ngày 14/12/2026 trên cây sạch `1843293` (giao diện phần hai của AD-60: `app/static/influence-desk.js`, `app/static/influence-desk.css` và tệp hành trình `tests/browser_in
+Row `| Kiểm thử |` (mục 12), first 700 characters:
+| Kiểm thử | Mặc định 1232 phép thử trên SQLite: 758 đạt, 474 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (lần đạt sàn gần nhất: lượt 23:31 ngày 14/12/2026, cây `1843293`; lượt 00:10 ngày 15/12/2026 trên cây `68762f4`: 757 đạt, 1 lỗi, 474 bỏ qua, 43 subtest đạt, dưới sàn 1 đạt (lỗi ở `tests/test_review_lifecycle.py::test_exact_version_and_independent_rights[sqlite]`, tệp lượt 102 không đổi, riêng 3 lần 3 đạt; gốc còn nợ); sàn và lý do mỗi lần tăng ghi ở dòng «Sàn test» và trường 11 của phiếu AD-60 ở mục 8 và của phiếu AD-05, AD-06, AD-07, AD-08, AD-09, AD-19, AD-56, AD-57 và AD-58, nay ở lưu trữ phần E). Số của lượt 15:53 ngày 11/12/2026: 972 phép thử, 635 đạt, 337 bỏ qua. Cùng bộ có nhánh Postgr

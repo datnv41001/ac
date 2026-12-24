@@ -1,0 +1,29 @@
+varchar columns: 27 in 2 tables
+ok  | influence_prospects.id               | width  36 | longest written 36   | uuid
+ok  | influence_prospects.tenant_id        | width  36 | longest written 36   | uuid
+ok  | influence_prospects.brief_id         | width  36 | longest written 36   | uuid
+ok  | influence_prospects.kind             | width   8 | longest written 5    | Content literal
+ok  | influence_prospects.name             | width 160 | longest written 160  | Content
+ok  | influence_prospects.outlet           | width 120 | longest written 120  | Content
+ok  | influence_prospects.topic            | width 160 | longest written 160  | Content
+ok  | influence_prospects.region           | width  80 | longest written 80   | Content
+ok  | influence_prospects.language         | width  32 | longest written 32   | Content
+ok  | influence_prospects.audience         | width  80 | longest written 80   | Content
+ok  | influence_prospects.fee              | width  80 | longest written 80   | Content
+ok  | influence_prospects.source_note      | width 400 | longest written 400  | Content
+ok  | influence_prospects.fit_reason       | width 400 | longest written 400  | Content
+ok  | influence_prospects.status           | width  12 | longest written 11   | status vocabulary
+ok  | influence_prospects.outcome          | width  12 | longest written 9    | Outcome literal
+ok  | influence_prospects.outcome_by       | width  36 | longest written 36   | uuid
+ok  | influence_prospects.author_id        | width  36 | longest written 36   | uuid
+ok  | influence_prospects.request_key      | width  96 | longest written 96   | Add
+ok  | influence_prospects.request_digest   | width  64 | longest written 64   | sha256 hex
+ok  | influence_prospects.content_digest   | width  64 | longest written 64   | sha256 hex
+ok  | influence_prospect_decisions.id               | width  36 | longest written 36   | uuid
+ok  | influence_prospect_decisions.tenant_id        | width  36 | longest written 36   | uuid
+ok  | influence_prospect_decisions.prospect_id      | width  36 | longest written 36   | uuid
+ok  | influence_prospect_decisions.decision         | width  12 | longest written 8    | Decide literal
+ok  | influence_prospect_decisions.digest           | width  64 | longest written 64   | Decide pattern
+ok  | influence_prospect_decisions.reason           | width 400 | longest written 400  | Decide
+ok  | influence_prospect_decisions.decider_id       | width  36 | longest written 36   | uuid
+BAD widths: 0

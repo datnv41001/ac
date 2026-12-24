@@ -1,0 +1,31 @@
+ok | facts file: run 83, UI run of AD-58 without model call, 8 item files, 18 pictures
+ok | counters after increment total/progressed/since-8/since-32
+ok | HEAD is records commit on main above item commit 46a3240 above run 82 records 6c176b8
+ok | backup/HEAD.txt equals HEAD
+ok | records commit touches ledger, archive, lessons only
+ok | numstat: ledger 17/17, archive +4/0, lessons +1/0
+ok | item commit holds exactly the 8 UI/test files and parent is run 82 records
+ok | «Lượt trước» names run 83 times, 46a3240, 3 passed, 18 screenshots, 10th paused run
+ok | counter «Lượt đã lấy khóa, tính dồn» = 83
+ok | counter «Trong đó có tiến triển» = 82
+ok | counter «Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng» = 1
+ok | counter «Lượt BUSY hoặc BLOCKED: không có khóa» = 12
+ok | counter «Lượt có tiến triển từ review 8 gần nhất» = 1
+ok | counter «Lượt có tiến triển từ lần rà 32 gần nhất» = 17
+ok | AD-58 is the only IN_PROGRESS item and names 46a3240
+ok | eleven fields unchanged; four fields grew (10, 11, 14, 15) strictly within review-10 caps (<=700 / <=500)
+ok | «Lịch» reports 10 consecutive paused runs (74..83) and 83 runs with lock / 82 progressed
+ok | «Sàn test» keeps floor unchanged on 46a3240 and preserves run-82 chain verbatim
+ok | section 10 byte-identical to HEAD~1
+ok | «Kế tiếp» appends run 83 after run 82
+ok | journal row sits on top of run 82
+ok | decision row sits on top of run 82 decision
+ok | two measurements on top of part D
+ok | archive from part F onward unchanged; +4 lines
+ok | lessons gains exactly 134 after 133 unchanged
+ok | token scan clean
+ok | release log clean and no lock left
+ok | guard clean
+ok | run logs present and green
+ok | shape check: 3 files, 0 unterminated rows
+RESULT: 30 ok, 0 failed

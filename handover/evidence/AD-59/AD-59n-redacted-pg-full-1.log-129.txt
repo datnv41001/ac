@@ -1,0 +1,12 @@
+redacted summary of AD-59n-pg-full-1.log (the red log itself is not copied into evidence)
+FAILED tests/test_business_authority_paths.py::test_compatible_business_writers_share_authority_and_revision[postgres]
+FAILED tests/test_production_studios.py::test_restricted_production[False] - ...
+FAILED tests/test_production_studios.py::test_predecessor_can_still_serve_approved_v1
+SKIPPED tests/test_device_sessions.py::test_wrong_tab_leaves_postgres_family_and_history_unchanged[sqlite] - Skipped: PostgreSQL storage assertions
+SKIPPED tests/test_device_sessions.py::test_two_workers_commit_orders_and_credential_change[sqlite] - Skipped: real HTTP and PostgreSQL case
+SKIPPED tests/test_evidence_statement_scope.py::test_statement_of_no_document_here_cannot_be_resolved[postgres] - Skipped: The content gate lab is SQLite-only: it pins the registry in place of a publisher
+SKIPPED tests/test_reviewer_qualification_scope.py::test_resolution_cannot_stand_on_a_qualification_of_another_tenant[postgres] - Skipped: The content gate lab is SQLite-only: it pins the registry in place of a publisher
+SKIPPED tests/test_webhooks.py::test_raw_sql_records_an_event_only_as_the_signed_receiver_and_one_effect_per_event[sqlite] - Skipped: Row policies and the receiver's proof exist on PostgreSQL only
+SKIPPED tests/test_webhooks.py::test_a_delivery_that_loses_the_race_to_its_own_twin_gets_the_twin_s_answer_and_records_nothing_more[sqlite] - Skipped: The race is decided by the unique key on PostgreSQL; SQLite locks the file instead
+3 failed, 1310 passed, 6 skipped, 43 subtests passed in 3006.11s (0:50:06)
+pytest exit=1

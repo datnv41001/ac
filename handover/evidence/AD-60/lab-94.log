@@ -1,0 +1,5 @@
+tree 08940d2 uncommitted=0 | PostgreSQL lab, final run of part two: both files, whole, on the committed tree, started 15:10:28
+..........................                                               [100%]
+26 passed in 174.98s (0:02:54)
+pytest exit=0
+ended 15:13:31

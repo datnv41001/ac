@@ -1,0 +1,20 @@
+pre-lock read-only checks, started 2026-12-14T17:31:20
+repo: /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/main
+branch: main | HEAD: fdebf98 | detached: no
+dirty files: 0
+fdebf98 Record run 96: AD-60 part four code (the event tasks of a handed-over brief with a deadline 
+ecc2f15 AD-60 part four: the event tasks of a handed-over brief (influence v5)
+9695402 Record run 95: AD-60 part three code (the agreement file of a prospect with the client appro
+2d4fb97 AD-60 part three: the agreement file of a prospect (influence v4)
+f563d75 Record run 94: AD-60 part two code (drafts with numbered revisions, rule-based scope check a
+python: 3.12.16
+envfile: present, 816 bytes, 9 keys (content not printed)
+lock: none
+backup HEAD.txt: fdebf98 | git HEAD: fdebf98
+schedule line: MISSING | stop request lines: 1
+title: AMC — Chủ dự án sản phẩm tự động trên main cục bộ 15 phút 1 lần | enabled: 1 | status: active
+stored chars: 18942 | copy chars: 18942 | stored lines: 109 | copy lines: 109
+IDENTICAL
+pytest processes running: 0
+ended 17:31:22
+schedule line of the ledger status: ĐANG CHẠY | stop request: False (the earlier MISSING/1 line came from a naive match on the instruction text of the same line)

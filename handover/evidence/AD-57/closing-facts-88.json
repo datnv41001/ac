@@ -1,0 +1,135 @@
+{
+ "run": 88,
+ "at": "05:04",
+ "day": "14/12/2026",
+ "item": "AD-57",
+ "code": "7ec5e98",
+ "prev": "d7cc59b",
+ "lock": "04:40:57",
+ "calls": {
+  "calls": {
+   "before": 0,
+   "after": 0,
+   "used": 0
+  }
+ },
+ "app": {
+  "enabled": 0,
+  "status": "paused",
+  "checked": "04:38"
+ },
+ "counters_before": [
+  87,
+  86,
+  1,
+  12,
+  5,
+  21
+ ],
+ "counters_after": [
+  88,
+  87,
+  1,
+  15,
+  6,
+  22
+ ],
+ "review": {
+  "run": 88,
+  "prev": 87,
+  "next_run": 89,
+  "review_no": 10,
+  "next_review_no": 11,
+  "next_review_run": 90,
+  "next_r32": 97,
+  "since8": 5,
+  "counters": [
+   87,
+   86,
+   1,
+   12,
+   5,
+   21
+  ]
+ },
+ "default": {
+  "passed": 734,
+  "skipped": 448,
+  "seconds": "392.38",
+  "exit": 0,
+  "line": "734 passed, 448 skipped in 392.38s"
+ },
+ "collected": 1182,
+ "red": [
+  "5",
+  null,
+  "6",
+  null,
+  "7.31"
+ ],
+ "sqlite": [
+  null,
+  "9",
+  "10",
+  null,
+  "12.83"
+ ],
+ "lab": [
+  null,
+  "19",
+  null,
+  null,
+  "41.60"
+ ],
+ "mutations": 7,
+ "mutations_killed": 6,
+ "mutations_held_other": 1,
+ "widths": 27,
+ "fingerprint": "96f3d6353682",
+ "fingerprint_before": "1855f6266233",
+ "fingerprint_count": 205,
+ "append_at": "04:46",
+ "items": {
+  "total": 62,
+  "done": 22,
+  "tally": {
+   "DONE": 22,
+   "OPEN": 36,
+   "BLOCKED-OWNER": 3,
+   "IN_PROGRESS": 1
+  }
+ },
+ "gap": 5,
+ "prev_release": "04:35:56",
+ "grown": {
+  "1": 0,
+  "2": 0,
+  "3": 0,
+  "4": 0,
+  "5": 0,
+  "6": 0,
+  "7": 0,
+  "8": 0,
+  "9": 341,
+  "10": 384,
+  "11": 345,
+  "12": 0,
+  "13": 0,
+  "14": 269,
+  "15": 310
+ },
+ "files": [
+  "app/main.py",
+  "app/support_ops.py",
+  "app/support_ops_models.py",
+  "migrations/apply.py",
+  "migrations/registry-runtime.lock.json",
+  "migrations/support_contract.py",
+  "migrations/support_desk/002_help_tickets.sql",
+  "tests/test_body_identifier_inventory.py",
+  "tests/test_support_desk.py",
+  "tests/test_support_ops.py"
+ ],
+ "insertions": 1517,
+ "lines_read": 1252
+}

@@ -1,0 +1,278 @@
+THE NEW TEST FILE AND THE IDENTIFIER INVENTORY ON SQLITE, EVERY ATTEMPT (the first red at collection: the module did not exist yet; then four test errors and two controls that failed for a reason of the test itself)
+AD-09a-sqlite-1.log:
+tree a00b0f6 uncommitted=1
+started 2026-12-13 11:32:52
+1 error in 0.80s
+pytest exit=2
+ended 2026-12-13 11:32:56
+E   ImportError: cannot import name 'influence' from 'app' (C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\app\__init__.py)
+AD-09a-sqlite-2.log:
+tree a00b0f6 uncommitted=9
+started 2026-12-13 11:35:56
+1 failed, 3 passed, 4 skipped in 7.12s
+pytest exit=1
+ended 2026-12-13 11:36:06
+E   AssertionError: []
+E   assert 200 == 404
+E    +  where 200 = <Response [200 OK]>.status_code
+AD-09a-sqlite-3.log:
+tree a00b0f6 uncommitted=9
+started 2026-12-13 11:36:18
+1 failed, 3 passed, 4 skipped in 7.88s
+pytest exit=1
+ended 2026-12-13 11:36:29
+E   AssertionError: {"id":"<redacted>","tenant_id":"<redacted>","client_id":"<redacted>","brand_id":null,"title":"Spring launch","policy":"brief-item-approval/1","status":"draft","author_id":"570642d5-34ad-43fe-a748-c7957a
+E   assert 201 == 404
+E    +  where 201 = <Response [201 Created]>.status_code
+AD-09a-sqlite-4.log:
+tree a00b0f6 uncommitted=9
+started 2026-12-13 11:36:50
+1 failed, 3 passed, 4 skipped in 7.90s
+pytest exit=1
+ended 2026-12-13 11:37:01
+E   sqlite3.IntegrityError: The current revision moves to the next revision while the brief is a draft
+E   sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) The current revision moves to the next revision while the brief is a draft
+E   [SQL: UPDATE influence_items SET current_revision = current_revision + 1 WHERE id = ?]
+E   [parameters: ('<redacted>',)]
+AD-09a-sqlite-5.log:
+tree a00b0f6 uncommitted=9
+started 2026-12-13 11:40:02
+1 failed, 3 passed, 4 skipped in 7.05s
+pytest exit=1
+ended 2026-12-13 11:40:12
+E   Failed: DID NOT RAISE DBAPIError
+AD-09a-sqlite-6.log:
+tree a00b0f6 uncommitted=9
+started 2026-12-13 11:40:27
+4 passed, 4 skipped in 7.46s
+pytest exit=0
+ended 2026-12-13 11:40:37
+AD-09a-sqlite-7.log:
+tree a00b0f6 uncommitted=10
+started 2026-12-13 11:44:20
+4 passed, 4 skipped in 7.77s
+pytest exit=0
+ended 2026-12-13 11:44:31
+AD-09a-sqlite-8.log:
+tree a00b0f6 uncommitted=10
+started 2026-12-13 11:47:25
+4 passed, 4 skipped in 8.46s
+pytest exit=0
+ended 2026-12-13 11:47:36
+
+THE NEW TEST FILE WITH THE THREE OTHER MODULE FILES ON THE POSTGRESQL LAB, THREE ATTEMPTS ON THE UNCOMMITTED TREE
+AD-09a-lab-1.log:
+tree a00b0f6 uncommitted=10
+started 2026-12-13 11:41:31
+2 failed, 31 passed in 82.04s (0:01:22)
+pytest exit=1
+ended 2026-12-13 11:42:57
+FAILED tests/test_influence.py::test_the_client_approves_rights_claims_and_statements_before_the_brief_is_handed_over[postgres]
+FAILED tests/test_influence.py::test_only_staff_write_and_only_the_contact_of_this_client_reads_and_approves[postgres]
+AD-09a-lab-2.log:
+tree a00b0f6 uncommitted=10
+started 2026-12-13 11:45:46
+1 failed, 32 passed in 75.57s (0:01:15)
+pytest exit=1
+ended 2026-12-13 11:47:06
+FAILED tests/test_influence.py::test_only_staff_write_and_only_the_contact_of_this_client_reads_and_approves[postgres]
+AD-09a-lab-3.log:
+tree a00b0f6 uncommitted=10
+started 2026-12-13 11:47:36
+33 passed in 74.84s (0:01:14)
+pytest exit=0
+ended 2026-12-13 11:48:55
+
+FOUR MODULE FILES ON THE POSTGRESQL LAB AND THREE JOURNEYS ON THE COMMITTED TREE
+AD-09a-lab.log:
+tree 73eebe9 uncommitted=0
+started 2026-12-13 11:52:29
+33 passed in 110.17s (0:01:50)
+pytest exit=0
+ended 2026-12-13 11:54:26
+AD-09a-browser.log:
+tree 73eebe9 uncommitted=0
+started 2026-12-13 12:00:26
+3 passed in 39.01s
+pytest exit=0
+ended 2026-12-13 12:01:09
+
+DEFAULT SUITE ON THE COMMITTED TREE, THEN RUFF
+AD-09a-default.log:
+tree 73eebe9 uncommitted=0
+started 2026-12-13 11:51:03
+710 passed, 420 skipped, 43 subtests passed in 550.31s (0:09:10)
+pytest exit=0
+ended 2026-12-13 12:00:26
+AD-09a-ruff-final.log:
+All checks passed!
+ruff exit=0
+
+TWO MUTATIONS IN MEMORY (the recording of audit switched off; the client filter of the application removed), EXPECTED RED
+AD-09a-mutation-audit.log:
+tree a00b0f6 uncommitted=10
+FAILED ::test_probe[sqlite] - AssertionError: assert [] == [('influence....30...
+1 failed, 1 skipped, 1 warning in 4.84s
+AD-09a-mutation-audit-pg.log:
+tree a00b0f6 uncommitted=10
+FAILED ::test_probe[sqlite] - AssertionError: assert [] == [('influence....f0...
+FAILED ::test_probe[postgres] - AssertionError: assert [] == [('influence.......
+2 failed, 1 warning in 8.13s
+AD-09a-mutation-attempt1-audit-without-test-pg.log:
+tree a00b0f6 uncommitted=10
+FAILED ::test_probe[sqlite] - AssertionError: assert [] == [('influence....20...
+1 failed, 1 skipped, 1 warning in 4.85s
+AD-09a-mutation-audit-trace.txt:
+RED
+swapped: module app.influence.audit
+AD-09a-mutation-audit-trace-pg.txt:
+RED
+swapped: module app.influence.audit
+AD-09a-mutation-scope.log:
+tree a00b0f6 uncommitted=10
+FAILED ::test_probe[sqlite] - AssertionError: {"id":"5d096170-324e-49ea-ae80-...
+1 failed, 1 skipped, 1 warning in 5.86s
+AD-09a-mutation-scope-pg.log:
+tree a00b0f6 uncommitted=10
+FAILED ::test_probe[sqlite] - AssertionError: {"id":"1dd8ab11-6b41-49a5-9ce3-...
+FAILED ::test_probe[postgres] - AssertionError: the test stayed green with th...
+2 failed, 1 warning in 9.87s
+AD-09a-mutation-attempt1-scope-without-test-pg.log:
+tree a00b0f6 uncommitted=10
+FAILED ::test_probe[sqlite] - AssertionError: {"id":"77e9a245-78ab-468f-9d86-...
+1 failed, 1 skipped, 1 warning in 5.82s
+AD-09a-mutation-scope-trace.txt:
+RED
+swapped: module app.influence.visible
+assert 200 == 404
+AD-09a-mutation-scope-trace-pg.txt:
+stayed green
+swapped: module app.influence.visible
+HTTP errors raised: 48
+
+RUNTIME LOCK: READ BEFORE THE WORK, TWO CHECKS BEFORE EACH RECORD, TWO RECORDS
+AD-09a-lock-check-before.log:
+fingerprint                : 8793d3b1a02d5dd21428320b34a79aa3a510bc7c71731797fc3f8e37c5e6058d
+already recorded           : True
+reviewed_runtime() now     : True
+RESULT: APPROVED
+AD-09a-lock-check-1.log:
+fingerprint                : 0601b901cf6a905417bfe7e3bbc6915457b571eb2779b2d9f5a4926616c3b261
+already recorded           : False
+reviewed_runtime() now     : False
+RESULT: APPROVABLE
+AD-09a-lock-check-2.log:
+fingerprint                : 0601b901cf6a905417bfe7e3bbc6915457b571eb2779b2d9f5a4926616c3b261
+already recorded           : True
+reviewed_runtime() now     : True
+RESULT: APPROVED
+AD-09a-lock-check-3.log:
+fingerprint                : 17de091a4f70a64aa893a017d83651434ad3953af840253ab49198b15d7184a8
+already recorded           : False
+reviewed_runtime() now     : False
+RESULT: APPROVABLE
+AD-09a-lock-append-1.log:
+fingerprint                : 0601b901cf6a905417bfe7e3bbc6915457b571eb2779b2d9f5a4926616c3b261
+already recorded           : False
+reviewed_runtime() now     : False
+RESULT: APPROVABLE
+fingerprint                : 0601b901cf6a905417bfe7e3bbc6915457b571eb2779b2d9f5a4926616c3b261
+already recorded           : True
+reviewed_runtime() now     : True
+RESULT: APPROVED
+AD-09a-lock-append-2.log:
+fingerprint                : 17de091a4f70a64aa893a017d83651434ad3953af840253ab49198b15d7184a8
+already recorded           : False
+reviewed_runtime() now     : False
+RESULT: APPROVABLE
+fingerprint                : 17de091a4f70a64aa893a017d83651434ad3953af840253ab49198b15d7184a8
+already recorded           : True
+reviewed_runtime() now     : True
+RESULT: APPROVED
+
+LAB MIGRATE, TWICE, AND THE RE-INSTALLATION OF THE LINE IN BETWEEN (exit codes and the row counts of the removed synthetic rows only)
+AD-09a-lab-migrate-1.log:
+Migrations and releases are current.
+AD-09a-lab-migrate-2.log:
+Migrations and releases are current.
+migrate exit=0
+AD-09a-lab-reinstall.log:
+database amc_test_auto | influence_versions [(1,)] | other relations named influence* 0
+table influence_approvals rows 1
+table influence_item_revisions rows 7
+table influence_items rows 6
+table influence_briefs rows 4
+functions ['influence_brief_step()', 'influence_history_fixed()', 'influence_item_step()']
+looked
+--- drop
+database amc_test_auto | influence_versions [(1,)] | other relations named influence* 0
+table influence_approvals rows 1
+table influence_item_revisions rows 7
+table influence_items rows 6
+table influence_briefs rows 4
+functions ['influence_brief_step()', 'influence_history_fixed()', 'influence_item_step()']
+dropped; objects named influence* left: 0
+written
+
+AUTOMATION COPY AND SCHEDULE
+title: AMC — Chủ dự án sản phẩm tự động trên main cục bộ 15 phút 1 lần | enabled: 1 | status: active
+IDENTICAL
+
+CLOSING SCRIPT: DRY RUNS, THEN THE REAL WRITE
+AD-09a-close-dry1.log: AssertionError: [{'seconds': 0.8, 'passed': 0, 'failed': 0, 'skipped': 0, 'errors': 0, 'error': 1}, {'seconds': 7.12, 'passed': 3, 'failed': 1, 'skipped': 4, 'errors': 0}, {'seconds': 7.88, 'passed': 
+AD-09a-close-dry2.log: AssertionError: {'held_http': 48, 'held_codes': ['403', '404']}
+AD-09a-close-dry3.log: AssertionError: {'tests': 4, 'api_tests': 3, 'events': 4, 'event_names': ['influence.brief_created', 'influence.item_added', 'influence.item_revised', 'influence.handed_over'], 'operations': 7, 'table
+AD-09a-close-dry4.log: AssertionError
+AD-09a-close-dry5.log: AssertionError: [['> migrations/apply.py --publish-registry catalog/video-storyboard-v2.json', 'Migrations and releases are current.'], ['Migrations and releases are current.', 'migrate exit=0']]
+AD-09a-close-dry6.log: AssertionError: the model pair is named once in the checkpoint
+AD-09a-close-dry7.log: AssertionError: ({'6. Scope': 51, '10. Acceptance criteria': 338, '11. Test requirements': 388, '14. Required evidence': 145, '15. Stop, rollback, handoff': 350}, {'6. Scope': 879, '10. Acceptance cri
+AD-09a-close-dry8.log: AssertionError: ('| 10. Acceptance criteria |', 2)
+AD-09a-close-dry9.log: r70: ledger lines 24, archive lines 7, lesson lines 5, problems 0
+AD-09a-close-dry10.log: r70: ledger lines 24, archive lines 7, lesson lines 5, problems 0
+AD-09a-close.log: r70: ledger lines 24, archive lines 7, lesson lines 5, problems 0 | written | facts written
+
+SPOT CHECK OF THE WRITTEN RECORDS (read back from the committed files)
+AD-09a-spotcheck.log:
+ok   head is the records commit
+ok   tree clean
+ok   records commit touches the three documents
+ok   commits since the previous records
+ok   item row
+ok   one item in progress
+ok   counter Lượt đã lấy khóa, tính dồn
+ok   counter Trong đó có tiến triển
+ok   counter Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng
+ok   counter Lượt BUSY hoặc BLOCKED: không có khóa
+ok   counter Lượt có tiến triển từ review 8 gần nhất
+ok   counter Lượt có tiến triển từ lần rà 32 gần nhất
+ok   items row
+ok   previous run row
+ok   floor row
+ok   test row
+ok   checkpoint
+ok   fingerprint
+ok   next row
+ok   sheet has fifteen fields
+ok   the progress of this run is in four fields and field 10 points to them
+ok   field lengths
+ok   journal row
+ok   five decision rows of six cells
+ok   measure row
+ok   lessons
+ok   risk row
+27 ok, 0 failed, of 27
+
+DOCUMENT SHAPE CHECK
+AD-09a-shape.log:
+docs/AMC-AUTO-DEV-LEDGER.md HEAD {'rows': 212, 'unterminated': 0, 'cr': 0, 'placeholders': 2} now {'rows': 213, 'unterminated': 0, 'cr': 408, 'placeholders': 2}
+docs/AMC-AUTO-DEV-ARCHIVE.md HEAD {'rows': 647, 'unterminated': 0, 'cr': 0, 'placeholders': 6} now {'rows': 654, 'unterminated': 0, 'cr': 1304, 'placeholders': 6}
+  new A row cells: 6
+docs/AMC-AUTO-DEV-LESSONS.md HEAD {'rows': 0, 'unterminated': 0, 'cr': 0, 'placeholders': 0} now {'rows': 0, 'unterminated': 0, 'cr': 120, 'placeholders': 0}
+
+CLOSING GUARD
+AD-09a-guard.log:
+protected ledger sections identical to HEAD: 6
+sections changed: ['## 0. Trạng thái hiện tại', '## 7. Hạng mục', '## 8. Phiếu hạng mục đang làm', '## 11. Rủi ro và blocker', '## 12. Bảng điều khiển và chi phí']
+archive numstat: 0 removed, 7 added
+token and secret scan of the diff: clean
+counters [70, 70, 0, 12, 4, 5] | items 58 | DONE 18

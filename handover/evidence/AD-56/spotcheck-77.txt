@@ -1,0 +1,45 @@
+ok | facts file: run 77, counters after [77, 76, 1, 12, 3, 11], the item commit, one item in progress, no model call, a new fingerprint
+ok | HEAD is a records commit on main with a clean tree, above the item commit and the records of run 76
+ok | backup/HEAD.txt equals HEAD
+ok | the records commit touches the ledger, the archive and the lessons only
+ok | the item commit touches exactly the files of the facts list
+ok | numstat of the records commit: ledger adds as many lines as it replaces, archive only gains, the lessons gain exactly the new lesson lines
+ok | «Lượt trước»: day, start, end, the item in progress, the item commit
+ok | counter «Lượt đã lấy khóa, tính dồn» = 77
+ok | counter «Trong đó có tiến triển» = 76
+ok | counter «Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng» = 1
+ok | counter «Lượt BUSY hoặc BLOCKED: không có khóa» = 12
+ok | counter «Lượt có tiến triển từ review 8 gần nhất» = 3
+ok | counter «Lượt có tiến triển từ lần rà 32 gần nhất» = 11
+ok | items row: 62 items, DONE 20, OPEN 38, IN_PROGRESS 1, BLOCKED 3, unchanged
+ok | exactly one item row is IN_PROGRESS (AD-56) and it names the item commit
+ok | the sheet of AD-56 keeps its fifteen fields in section 8
+ok | five fields of the sheet carry the progress of this run
+ok | «Hạng mục đang làm»: AD-56 with the item commit, the rest named, next run by code
+ok | checkpoint: written in this run, run 78 continues AD-56 with the UI, the module document and the matrix row, names r77.py and r76.py once each, keeps its last clause
+ok | «Lịch»: the schedule still reported paused in runs 74 to 77; the tenth review at the head of run 82
+ok | «Sàn test»: new head with the tree, the time and the new numbers
+ok | «Kiểm thử»: the default numbers of this run
+ok | the fingerprint row names the new fingerprint, the count of the lock file and the earlier one
+ok | section 10 of the ledger is not changed
+ok | «Việc kế»: the item has its code, the rest is named, the model list names r77.py
+ok | the run table of the ledger names this run with the item commit
+ok | the test file has as many functions as field 11 of the sheet says, and the module and its migration carry the system actor
+ok | migrations/apply.py registers the webhook line
+ok | app/database.py registers the webhook line
+ok | app/main.py registers the webhook line
+ok | journal row: one, six cells, the first data row of the run table, names the item commit
+ok | one new decision on top of the decision table: the system actor of the receiver
+ok | two measurement rows on top of the measurement table: the default suite, then the test file on the lab
+ok | the archive from part E to its end (closed sheets, schedule proofs, proposals) is not changed
+ok | lessons: exactly one new lesson, numbered after the last one, about reading the answer before the commit
+ok | red before the code, then green on SQLite and on the lab
+ok | widths, inventory, ruff, runtime lock and the lab migrate
+ok | default suite log: the item tree clean, the verdict, exit 0
+ok | token scan clean; the token lives in one log only
+ok | release log: HEAD equals the backup, released with run-end, no lock left
+ok | pre-lock checks: prompt identical to its copy, schedule reported paused, fingerprint approved before the code
+ok | no model call in this run
+ok | guard: protected sections identical to HEAD, counters and items
+ok | shape check: no unterminated row in the three files; the new archive row has six cells
+RESULT: 44 ok, 0 failed

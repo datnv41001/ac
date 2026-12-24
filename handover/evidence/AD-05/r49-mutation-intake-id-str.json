@@ -1,0 +1,6 @@
+{
+ "file": "app/business_intake.py",
+ "after": "class IntakeField(",
+ "old": "id: Literal[\"box_count\", \"quantity\", \"destination\", \"need_date\", \"site\", \"receiving_shift\", \"preferred_time\"]",
+ "new": "id: str"
+}

@@ -1,0 +1,6 @@
+{
+ "file": "app/main.py",
+ "after": "async def validation_error(",
+ "old": "if request.scope.get(\"endpoint\") not in (register, login, verify_email, preview_link, accept_link, reauthenticate):",
+ "new": "if request.scope.get(\"endpoint\") not in (register, login):"
+}

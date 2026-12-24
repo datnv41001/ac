@@ -1,0 +1,46 @@
+ok | facts file: run 82, review 10 + AD-58 rival tests without a model call, four item files
+ok | facts file: default suite, SQLite/lab runs, 6 mutations, fingerprint 199, archive re-check 80/80
+ok | counters after reset review-8 to 0 and increment total/progressed/since-32
+ok | HEAD is a records commit on main with a clean tree, directly above the item commit, which is directly above run 81 records
+ok | backup/HEAD.txt equals HEAD
+ok | the records commit touches the ledger, the archive and the lessons only
+ok | numstat of the records commit: ledger 22/22, archive +17/0, lessons +2/0
+ok | the item commit holds exactly the four item files and its parent is run 81 records
+ok | the ledger at the item commit is the ledger of run 81 records (sheet amendment committed with records)
+ok | «Lượt trước»: day, start, end, review 10, item commit, floor, paused 9th run
+ok | counter «Lượt đã lấy khóa, tính dồn» = 82
+ok | counter «Trong đó có tiến triển» = 81
+ok | counter «Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng» = 1
+ok | counter «Lượt BUSY hoặc BLOCKED: không có khóa» = 12
+ok | counter «Lượt có tiến triển từ review 8 gần nhất» = 0
+ok | counter «Lượt có tiến triển từ lần rà 32 gần nhất» = 16
+ok | review-8 counter note names review 10 and this run
+ok | items row: 62 items, DONE 21, OPEN 37, IN_PROGRESS 1, BLOCKED 3
+ok | three stale section-0 rows corrected: Milestone, Lab, Chờ chủ dự án
+ok | AD-58 is the only item in progress and names run 82 commit
+ok | ten fields of the sheet unchanged; five fields grew (9, 10, 11, 14, 15) and fields 10/11 carry the pre-code amendment
+ok | field 9 corrects the run-81 SQLite mirror claim
+ok | «Hạng mục đang làm»: AD-58 names 4b4d231 and 32daaa7; next run 83 builds the page
+ok | checkpoint: run 83 builds the page, states review-10 discipline, names r82.py, reports 9th paused run
+ok | «Lịch»: checked time, 9 paused runs, 82 with lock / 81 progressed, review 10 now / review 11 at run 90
+ok | «Sàn test»: new head with 1157/722/435/43 on 32daaa7, then the run-81 floor word for word
+ok | «Kiểm thử» carries the new floor and tree 32daaa7
+ok | «Fingerprint runtime»: 2c5a2fe24b9a (199 keys) written before lab migrate, 198 lúc đó
+ok | section 10 of the ledger is byte-identical to HEAD~1
+ok | «Việc kế»: review 10 / 11 at run 90, r82.py once, AD-58 next is the page
+ok | «Kế tiếp» appends run 82 after run 81
+ok | review 10 block sits directly above review 9 in archive part A
+ok | journal row: one, six cells, first data row above run 81
+ok | one new decision on top of part B (record discipline from run 83)
+ok | two new measurements on top of part D: default suite, then quotes lab/SQLite + 6 mutations (5 except + 1 guard)
+ok | archive from part F onward unchanged; total lines +17
+ok | lessons gains exactly 132 and 133 after 131 unchanged
+ok | evidence files exist
+ok | token scan clean; only run-begin.out holds the token
+ok | release log: run-end with own token, no lock left, backup matches HEAD
+ok | pre-lock checks: IDENTICAL and schedule paused
+ok | guard: protected sections 6, counters, archive +17/0, secret scan clean
+ok | run logs: old-code red, SQLite guard red, SQLite green, lab 12 passed, 6/6 mutations, ruff, lock, migrate, default
+ok | shape check: 3 files, 0 unterminated rows
+ok | no lock file is left
+RESULT: 45 ok, 0 failed

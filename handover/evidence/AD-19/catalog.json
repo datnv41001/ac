@@ -1,0 +1,1950 @@
+{
+ "tables": {
+  "billing_plans": {
+   "rls": true,
+   "forced": false
+  },
+  "influence_approvals": {
+   "rls": true,
+   "forced": true
+  },
+  "influence_briefs": {
+   "rls": true,
+   "forced": true
+  },
+  "influence_item_revisions": {
+   "rls": true,
+   "forced": true
+  },
+  "influence_items": {
+   "rls": true,
+   "forced": true
+  },
+  "sow_documents": {
+   "rls": true,
+   "forced": true
+  },
+  "sow_revisions": {
+   "rls": true,
+   "forced": true
+  },
+  "sow_signoffs": {
+   "rls": true,
+   "forced": true
+  },
+  "subscription_periods": {
+   "rls": true,
+   "forced": true
+  },
+  "subscriptions": {
+   "rls": true,
+   "forced": true
+  },
+  "support_incident_events": {
+   "rls": true,
+   "forced": true
+  },
+  "support_incidents": {
+   "rls": true,
+   "forced": true
+  },
+  "support_recovery_conditions": {
+   "rls": true,
+   "forced": true
+  },
+  "work_grants": {
+   "rls": true,
+   "forced": true
+  }
+ },
+ "policies": [
+  {
+   "table": "billing_plans",
+   "name": "billing_plan_read",
+   "for": "SELECT",
+   "roles": "{amc_runtime}",
+   "using": "(amc_acl.authenticated_actor() AND (amc_acl.member_role(current_setting('amc.tenant_id'::text, true)) = ANY (ARRAY['viewer'::text, 'editor'::text, 'admin'::text, 'owner'::text])))",
+   "check": ""
+  },
+  {
+   "table": "influence_approvals",
+   "name": "influence_approval_add",
+   "for": "INSERT",
+   "roles": "{amc_runtime}",
+   "using": "",
+   "check": "(amc_acl.authenticated_actor() AND ((approver_id)::text = current_setting('amc.user_id'::text, true)) AND (amc_acl.client_scope((tenant_id)::text) IS NOT NULL) AND (EXISTS ( SELECT 1 FROM (influence_items i JOIN influence_briefs b ON ((((b.tenant_id)::text = (i.tenant_id)::text) AND ((b.id)::text = (i.brief_id)::text)))) WHERE ((((i.tenant_id)::text = (influence_approvals.tenant_id)::text) AND ((i.id)::text = (influence_approvals.item_id)::text)) AND ((b.status)::text = 'draft'::text) AND ((b.client_id)::text = amc_acl.client_scope((influence_approvals.tenant_id)::text)) AND (influence_approvals.revision = i.current_revision) AND ((influence_approvals.digest)::text = (( SELECT r.digest FROM influence_item_revisions r WHERE (((r.tenant_id)::text = (i.tenant_id)::text) AND ((r.item_id)::text = (i.id)::text) AND (r.revision = i.current_revision))))::text)))))"
+  },
+  {
+   "table": "influence_approvals",
+   "name": "influence_approval_read",
+   "for": "SELECT",
+   "roles": "{amc_runtime}",
+   "using": "(EXISTS ( SELECT 1 FROM influence_items i WHERE (((i.tenant_id)::text = (influence_approvals.tenant_id)::text) AND ((i.id)::text = (influence_approvals.item_id)::text))))",
+   "check": ""
+  },
+  {
+   "table": "influence_briefs",
+   "name": "influence_brief_add",
+   "for": "INSERT",
+   "roles": "{amc_runtime}",
+   "using": "",
+   "check": "(amc_acl.authenticated_actor() AND ((tenant_id)::text = current_setting('amc.tenant_id'::text, true)) AND ((author_id)::text = current_setting('amc.user_id'::text, true)) AND ((status)::text = 'draft'::text) AND (handed_over_at IS NULL) AND (handed_over_by IS NULL) AND (amc_acl.member_role((tenant_id)::text) = ANY (ARRAY['editor'::text, 'admin'::text, 'owner'::text])))"
+  },
+  {
+   "table": "influence_briefs",
+   "name": "influence_brief_change",
+   "for": "UPDATE",
+   "roles": "{amc_runtime}",
+   "using": "(amc_acl.authenticated_actor() AND ((tenant_id)::text = current_setting('amc.tenant_id'::text, true)) AND (amc_acl.member_role((tenant_id)::text) = ANY (ARRAY['editor'::text, 'admin'::text, 'owner'::text])))",
+   "check": "(amc_acl.authenticated_actor() AND ((tenant_id)::text = current_setting('amc.tenant_id'::text, true)) AND (amc_acl.member_role((tenant_id)::text) = ANY (ARRAY['editor'::text, 'admin'::text, 'owner'::text])))"
+  },
+  {
+   "table": "influence_briefs",
+   "name": "influence_brief_read",
+   "for": "SELECT",
+   "roles": "{amc_runtime}",
+   "using": "(amc_acl.authenticated_actor() AND ((tenant_id)::text = current_setting('amc.tenant_id'::text, true)) AND (COALESCE(current_setting('amc.worker_campaign'::text, true), ''::text) = ''::text) AND ((amc_acl.member_role((tenant_id)::text) = ANY (ARRAY['viewer'::text, 'editor'::text, 'admin'::text, 'owner'::text])) OR ((amc_acl.client_scope((tenant_id)::text) IS NOT NULL) AND ((client_id)::text = amc_acl.client_scope((tenant_id)::text)))))",
+   "check": ""
+  },
+  {
+   "table": "influence_item_revisions",
+   "name": "influence_revision_add",
+   "for": "INSERT",
+   "roles": "{amc_runtime}",
+   "using": "",
+   "check": "(amc_acl.authenticated_actor() AND ((author_id)::text = current_setting('amc.user_id'::text, true)) AND (amc_acl.member_role((tenant_id)::text) = ANY (ARRAY['editor'::text, 'admin'::text, 'owner'::text])) AND (EXISTS ( SELECT 1 FROM (influence_items i JOIN influence_briefs b ON ((((b.tenant_id)::text = (i.tenant_id)::text) AND ((b.id)::text = (i.brief_id)::text)))) WHERE ((((i.tenant_id)::text = (influence_item_revisions.tenant_id)::text) AND ((i.id)::text = (influence_item_revisions.item_id)::text)) AND ((b.status)::text = 'draft'::text) AND ((influence_item_revisions.revision = (i.current_revision + 1)) OR ((influence_item_revisions.revision = 1) AND (i.current_revision = 1) AND ((i.author_id)::text = (influence_item_revisions.author_id)::text)))))))"
+  },
+  {
+   "table": "influence_item_revisions",
+   "name": "influence_revision_read",
+   "for": "SELECT",
+   "roles": "{amc_runtime}",
+   "using": "(EXISTS ( SELECT 1 FROM influence_items i WHERE (((i.tenant_id)::text = (influence_item_revisions.tenant_id)::text) AND ((i.id)::text = (influence_item_revisions.item_id)::text))))",
+   "check": ""
+  },
+  {
+   "table": "influence_items",
+   "name": "influence_item_add",
+   "for": "INSERT",
+   "roles": "{amc_runtime}",
+   "using": "",
+   "check": "(amc_acl.authenticated_actor() AND ((author_id)::text = current_setting('amc.user_id'::text, true)) AND (current_revision = 1) AND (amc_acl.member_role((tenant_id)::text) = ANY (ARRAY['editor'::text, 'admin'::text, 'owner'::text])) AND (EXISTS ( SELECT 1 FROM influence_briefs b WHERE ((((b.tenant_id)::text = (influence_items.tenant_id)::text) AND ((b.id)::text = (influence_items.brief_id)::text)) AND ((b.status)::text = 'draft'::text)))))"
+  },
+  {
+   "table": "influence_items",
+   "name": "influence_item_change",
+   "for": "UPDATE",
+   "roles": "{amc_runtime}",
+   "using": "(amc_acl.authenticated_actor() AND ((tenant_id)::text = current_setting('amc.tenant_id'::text, true)) AND (amc_acl.member_role((tenant_id)::text) = ANY (ARRAY['editor'::text, 'admin'::text, 'owner'::text])))",
+   "check": "(amc_acl.authenticated_actor() AND ((tenant_id)::text = current_setting('amc.tenant_id'::text, true)) AND (amc_acl.member_role((tenant_id)::text) = ANY (ARRAY['editor'::text, 'admin'::text, 'owner'::text])))"
+  },
+  {
+   "table": "influence_items",
+   "name": "influence_item_read",
+   "for": "SELECT",
+   "roles": "{amc_runtime}",
+   "using": "(EXISTS ( SELECT 1 FROM influence_briefs b WHERE (((b.tenant_id)::text = (influence_items.tenant_id)::text) AND ((b.id)::text = (influence_items.brief_id)::text))))",
+   "check": ""
+  },
+  {
+   "table": "sow_documents",
+   "name": "sow_add",
+   "for": "INSERT",
+   "roles": "{amc_runtime}",
+   "using": "",
+   "check": "(amc_acl.authenticated_actor() AND ((tenant_id)::text = current_setting('amc.tenant_id'::text, true)) AND ((author_id)::text = current_setting('amc.user_id'::text, true)) AND (current_revision = 1) AND (amc_acl.member_role((tenant_id)::text) = ANY (ARRAY['editor'::text, 'admin'::text, 'owner'::text])))"
+  },
+  {
+   "table": "sow_documents",
+   "name": "sow_point",
+   "for": "UPDATE",
+   "roles": "{amc_runtime}",
+   "using": "(amc_acl.authenticated_actor() AND ((tenant_id)::text = current_setting('amc.tenant_id'::text, true)) AND (amc_acl.member_role((tenant_id)::text) = ANY (ARRAY['editor'::text, 'admin'::text, 'owner'::text])))",
+   "check": "(amc_acl.authenticated_actor() AND ((tenant_id)::text = current_setting('amc.tenant_id'::text, true)) AND (amc_acl.member_role((tenant_id)::text) = ANY (ARRAY['editor'::text, 'admin'::text, 'owner'::text])))"
+  },
+  {
+   "table": "sow_documents",
+   "name": "sow_read",
+   "for": "SELECT",
+   "roles": "{amc_runtime}",
+   "using": "(amc_acl.authenticated_actor() AND ((tenant_id)::text = current_setting('amc.tenant_id'::text, true)) AND (COALESCE(current_setting('amc.worker_campaign'::text, true), ''::text) = ''::text) AND ((amc_acl.member_role((tenant_id)::text) = ANY (ARRAY['viewer'::text, 'editor'::text, 'admin'::text, 'owner'::text])) OR ((amc_acl.client_scope((tenant_id)::text) IS NOT NULL) AND (NOT ((client_id)::text IS DISTINCT FROM amc_acl.client_scope((tenant_id)::text))))))",
+   "check": ""
+  },
+  {
+   "table": "sow_revisions",
+   "name": "sow_revision_add",
+   "for": "INSERT",
+   "roles": "{amc_runtime}",
+   "using": "",
+   "check": "(amc_acl.authenticated_actor() AND ((author_id)::text = current_setting('amc.user_id'::text, true)) AND (amc_acl.member_role((tenant_id)::text) = ANY (ARRAY['editor'::text, 'admin'::text, 'owner'::text])) AND (EXISTS ( SELECT 1 FROM sow_documents d WHERE ((((d.tenant_id)::text = (sow_revisions.tenant_id)::text) AND ((d.id)::text = (sow_revisions.sow_id)::text)) AND ((sow_revisions.revision = (d.current_revision + 1)) OR ((sow_revisions.revision = 1) AND (d.current_revision = 1) AND ((d.author_id)::text = (sow_revisions.author_id)::text)))))))"
+  },
+  {
+   "table": "sow_revisions",
+   "name": "sow_revision_read",
+   "for": "SELECT",
+   "roles": "{amc_runtime}",
+   "using": "(EXISTS ( SELECT 1 FROM sow_documents d WHERE (((d.tenant_id)::text = (sow_revisions.tenant_id)::text) AND ((d.id)::text = (sow_revisions.sow_id)::text))))",
+   "check": ""
+  },
+  {
+   "table": "sow_signoffs",
+   "name": "sow_signoff_add",
+   "for": "INSERT",
+   "roles": "{amc_runtime}",
+   "using": "",
+   "check": "(amc_acl.authenticated_actor() AND ((signer_id)::text = current_setting('amc.user_id'::text, true)) AND (amc_acl.client_scope((tenant_id)::text) IS NOT NULL) AND (EXISTS ( SELECT 1 FROM sow_documents d WHERE ((((d.tenant_id)::text = (sow_signoffs.tenant_id)::text) AND ((d.id)::text = (sow_signoffs.sow_id)::text)) AND ((d.client_id)::text = amc_acl.client_scope((sow_signoffs.tenant_id)::text)) AND (sow_signoffs.revision = d.current_revision) AND ((sow_signoffs.digest)::text = (( SELECT r.digest FROM sow_revisions r WHERE (((r.tenant_id)::text = (d.tenant_id)::text) AND ((r.sow_id)::text = (d.id)::text) AND (r.revision = d.current_revision))))::text)))))"
+  },
+  {
+   "table": "sow_signoffs",
+   "name": "sow_signoff_read",
+   "for": "SELECT",
+   "roles": "{amc_runtime}",
+   "using": "(EXISTS ( SELECT 1 FROM sow_documents d WHERE (((d.tenant_id)::text = (sow_signoffs.tenant_id)::text) AND ((d.id)::text = (sow_signoffs.sow_id)::text))))",
+   "check": ""
+  },
+  {
+   "table": "subscription_periods",
+   "name": "subscription_period_add",
+   "for": "INSERT",
+   "roles": "{amc_runtime}",
+   "using": "",
+   "check": "(amc_acl.authenticated_actor() AND (amc_acl.member_role((tenant_id)::text) = ANY (ARRAY['editor'::text, 'admin'::text, 'owner'::text])) AND (EXISTS ( SELECT 1 FROM subscriptions s WHERE ((((s.tenant_id)::text = (subscription_periods.tenant_id)::text) AND ((s.id)::text = (subscription_periods.subscription_id)::text)) AND ((s.status)::text = 'active'::text) AND ((s.plan_code)::text = (subscription_periods.plan_code)::text)))))"
+  },
+  {
+   "table": "subscription_periods",
+   "name": "subscription_period_change",
+   "for": "UPDATE",
+   "roles": "{amc_runtime}",
+   "using": "(amc_acl.authenticated_actor() AND (amc_acl.member_role((tenant_id)::text) = ANY (ARRAY['editor'::text, 'admin'::text, 'owner'::text])) AND (EXISTS ( SELECT 1 FROM subscriptions s WHERE (((s.tenant_id)::text = (subscription_periods.tenant_id)::text) AND ((s.id)::text = (subscription_periods.subscription_id)::text)))))",
+   "check": "(amc_acl.authenticated_actor() AND (amc_acl.member_role((tenant_id)::text) = ANY (ARRAY['editor'::text, 'admin'::text, 'owner'::text])) AND (EXISTS ( SELECT 1 FROM subscriptions s WHERE (((s.tenant_id)::text = (subscription_periods.tenant_id)::text) AND ((s.id)::text = (subscription_periods.subscription_id)::text)))))"
+  },
+  {
+   "table": "subscription_periods",
+   "name": "subscription_period_read",
+   "for": "SELECT",
+   "roles": "{amc_runtime}",
+   "using": "(EXISTS ( SELECT 1 FROM subscriptions s WHERE (((s.tenant_id)::text = (subscription_periods.tenant_id)::text) AND ((s.id)::text = (subscription_periods.subscription_id)::text))))",
+   "check": ""
+  },
+  {
+   "table": "subscriptions",
+   "name": "subscription_add",
+   "for": "INSERT",
+   "roles": "{amc_runtime}",
+   "using": "",
+   "check": "(amc_acl.authenticated_actor() AND ((tenant_id)::text = current_setting('amc.tenant_id'::text, true)) AND ((author_id)::text = current_setting('amc.user_id'::text, true)) AND (version = 1) AND ((status)::text = 'active'::text) AND (pending_plan IS NULL) AND (ended_at IS NULL) AND (amc_acl.member_role((tenant_id)::text) = ANY (ARRAY['admin'::text, 'owner'::text])))"
+  },
+  {
+   "table": "subscriptions",
+   "name": "subscription_change",
+   "for": "UPDATE",
+   "roles": "{amc_runtime}",
+   "using": "(amc_acl.authenticated_actor() AND ((tenant_id)::text = current_setting('amc.tenant_id'::text, true)) AND (amc_acl.member_role((tenant_id)::text) = ANY (ARRAY['editor'::text, 'admin'::text, 'owner'::text])))",
+   "check": "(amc_acl.authenticated_actor() AND ((tenant_id)::text = current_setting('amc.tenant_id'::text, true)) AND (amc_acl.member_role((tenant_id)::text) = ANY (ARRAY['editor'::text, 'admin'::text, 'owner'::text])))"
+  },
+  {
+   "table": "subscriptions",
+   "name": "subscription_read",
+   "for": "SELECT",
+   "roles": "{amc_runtime}",
+   "using": "(amc_acl.authenticated_actor() AND ((tenant_id)::text = current_setting('amc.tenant_id'::text, true)) AND (amc_acl.member_role((tenant_id)::text) = ANY (ARRAY['viewer'::text, 'editor'::text, 'admin'::text, 'owner'::text])))",
+   "check": ""
+  },
+  {
+   "table": "support_incident_events",
+   "name": "event_add",
+   "for": "INSERT",
+   "roles": "{amc_runtime}",
+   "using": "",
+   "check": "(amc_acl.authenticated_actor() AND ((actor_id)::text = current_setting('amc.user_id'::text, true)) AND (EXISTS ( SELECT 1 FROM support_incidents i WHERE ((((i.tenant_id)::text = (support_incident_events.tenant_id)::text) AND ((i.id)::text = (support_incident_events.incident_id)::text)) AND CASE support_incident_events.kind WHEN 'reported'::text THEN ((i.reporter_id)::text = (support_incident_events.actor_id)::text) WHEN 'owner_assigned'::text THEN (amc_acl.member_role((i.tenant_id)::text) = ANY (ARRAY['admin'::text, 'owner'::text])) WHEN 'acknowledged'::text THEN ((i.owner_id)::text = (support_incident_events.actor_id)::text) WHEN 'resolved'::text THEN (((i.owner_id)::text = (support_incident_events.actor_id)::text) AND ((i.status)::text = 'resolved'::text)) WHEN 'condition_added'::text THEN ((amc_acl.member_role((i.tenant_id)::text) = ANY (ARRAY['admin'::text, 'owner'::text])) OR ((i.owner_id)::text = (support_incident_events.actor_id)::text)) WHEN 'condition_confirmed'::text THEN (((i.status)::text <> 'resolved'::text) AND ((amc_acl.member_role((i.tenant_id)::text) = ANY (ARRAY['admin'::text, 'owner'::text])) OR ((i.reporter_id)::text = (support_incident_events.actor_id)::text)) AND (EXISTS ( SELECT 1 FROM support_recovery_conditions c WHERE (((c.tenant_id)::text = (i.tenant_id)::text) AND ((c.incident_id)::text = (i.id)::text) AND ((c.id)::text = (support_incident_events.ref)::text))))) ELSE NULL::boolean END))))"
+  },
+  {
+   "table": "support_incident_events",
+   "name": "event_read",
+   "for": "SELECT",
+   "roles": "{amc_runtime}",
+   "using": "(EXISTS ( SELECT 1 FROM support_incidents i WHERE (((i.tenant_id)::text = (support_incident_events.tenant_id)::text) AND ((i.id)::text = (support_incident_events.incident_id)::text))))",
+   "check": ""
+  },
+  {
+   "table": "support_incidents",
+   "name": "incident_read",
+   "for": "SELECT",
+   "roles": "{amc_runtime}",
+   "using": "(amc_acl.authenticated_actor() AND ((tenant_id)::text = current_setting('amc.tenant_id'::text, true)) AND (COALESCE(current_setting('amc.worker_campaign'::text, true), ''::text) = ''::text) AND ((amc_acl.member_role((tenant_id)::text) = ANY (ARRAY['viewer'::text, 'editor'::text, 'admin'::text, 'owner'::text])) OR ((amc_acl.client_scope((tenant_id)::text) IS NOT NULL) AND (NOT ((client_id)::text IS DISTINCT FROM amc_acl.client_scope((tenant_id)::text))))))",
+   "check": ""
+  },
+  {
+   "table": "support_incidents",
+   "name": "incident_report",
+   "for": "INSERT",
+   "roles": "{amc_runtime}",
+   "using": "",
+   "check": "(amc_acl.authenticated_actor() AND ((tenant_id)::text = current_setting('amc.tenant_id'::text, true)) AND ((reporter_id)::text = current_setting('amc.user_id'::text, true)) AND ((amc_acl.member_role((tenant_id)::text) = ANY (ARRAY['viewer'::text, 'editor'::text, 'admin'::text, 'owner'::text])) OR ((amc_acl.client_scope((tenant_id)::text) IS NOT NULL) AND (NOT ((client_id)::text IS DISTINCT FROM amc_acl.client_scope((tenant_id)::text))))))"
+  },
+  {
+   "table": "support_incidents",
+   "name": "incident_update",
+   "for": "UPDATE",
+   "roles": "{amc_runtime}",
+   "using": "(amc_acl.authenticated_actor() AND ((tenant_id)::text = current_setting('amc.tenant_id'::text, true)) AND ((amc_acl.member_role((tenant_id)::text) = ANY (ARRAY['viewer'::text, 'editor'::text, 'admin'::text, 'owner'::text])) OR ((amc_acl.client_scope((tenant_id)::text) IS NOT NULL) AND (NOT ((client_id)::text IS DISTINCT FROM amc_acl.client_scope((tenant_id)::text))))))",
+   "check": "(amc_acl.authenticated_actor() AND ((tenant_id)::text = current_setting('amc.tenant_id'::text, true)) AND ((amc_acl.member_role((tenant_id)::text) = ANY (ARRAY['viewer'::text, 'editor'::text, 'admin'::text, 'owner'::text])) OR ((amc_acl.client_scope((tenant_id)::text) IS NOT NULL) AND (NOT ((client_id)::text IS DISTINCT FROM amc_acl.client_scope((tenant_id)::text))))))"
+  },
+  {
+   "table": "support_recovery_conditions",
+   "name": "condition_add",
+   "for": "INSERT",
+   "roles": "{amc_runtime}",
+   "using": "",
+   "check": "(amc_acl.authenticated_actor() AND ((author_id)::text = current_setting('amc.user_id'::text, true)) AND (EXISTS ( SELECT 1 FROM support_incidents i WHERE ((((i.tenant_id)::text = (support_recovery_conditions.tenant_id)::text) AND ((i.id)::text = (support_recovery_conditions.incident_id)::text)) AND ((i.status)::text <> 'resolved'::text) AND ((amc_acl.member_role((i.tenant_id)::text) = ANY (ARRAY['admin'::text, 'owner'::text])) OR ((i.owner_id)::text = current_setting('amc.user_id'::text, true)))))))"
+  },
+  {
+   "table": "support_recovery_conditions",
+   "name": "condition_read",
+   "for": "SELECT",
+   "roles": "{amc_runtime}",
+   "using": "(EXISTS ( SELECT 1 FROM support_incidents i WHERE (((i.tenant_id)::text = (support_recovery_conditions.tenant_id)::text) AND ((i.id)::text = (support_recovery_conditions.incident_id)::text))))",
+   "check": ""
+  },
+  {
+   "table": "work_grants",
+   "name": "work_grant_add",
+   "for": "INSERT",
+   "roles": "{amc_runtime}",
+   "using": "",
+   "check": "(amc_acl.authenticated_actor() AND ((actor_id)::text = current_setting('amc.user_id'::text, true)) AND (amc_acl.member_role((tenant_id)::text) = ANY (ARRAY['editor'::text, 'admin'::text, 'owner'::text])) AND (EXISTS ( SELECT 1 FROM (subscription_periods p JOIN subscriptions s ON ((((s.tenant_id)::text = (p.tenant_id)::text) AND ((s.id)::text = (p.subscription_id)::text)))) WHERE ((((p.tenant_id)::text = (work_grants.tenant_id)::text) AND ((p.subscription_id)::text = (work_grants.subscription_id)::text) AND (p.period = work_grants.period)) AND (p.closed_at IS NULL) AND ((s.status)::text <> 'ended'::text) AND ((s.plan_code)::text = (p.plan_code)::text)))))"
+  },
+  {
+   "table": "work_grants",
+   "name": "work_grant_read",
+   "for": "SELECT",
+   "roles": "{amc_runtime}",
+   "using": "(EXISTS ( SELECT 1 FROM subscription_periods p WHERE (((p.tenant_id)::text = (work_grants.tenant_id)::text) AND ((p.subscription_id)::text = (work_grants.subscription_id)::text) AND (p.period = work_grants.period))))",
+   "check": ""
+  }
+ ],
+ "triggers": [
+  {
+   "table": "influence_approvals",
+   "name": "influence_approval_fixed",
+   "timing": "BEFORE",
+   "event": "DELETE"
+  },
+  {
+   "table": "influence_approvals",
+   "name": "influence_approval_fixed",
+   "timing": "BEFORE",
+   "event": "UPDATE"
+  },
+  {
+   "table": "influence_briefs",
+   "name": "influence_brief_step",
+   "timing": "BEFORE",
+   "event": "UPDATE"
+  },
+  {
+   "table": "influence_item_revisions",
+   "name": "influence_revision_fixed",
+   "timing": "BEFORE",
+   "event": "DELETE"
+  },
+  {
+   "table": "influence_item_revisions",
+   "name": "influence_revision_fixed",
+   "timing": "BEFORE",
+   "event": "UPDATE"
+  },
+  {
+   "table": "influence_items",
+   "name": "influence_item_step",
+   "timing": "BEFORE",
+   "event": "UPDATE"
+  },
+  {
+   "table": "sow_documents",
+   "name": "sow_pointer",
+   "timing": "BEFORE",
+   "event": "UPDATE"
+  },
+  {
+   "table": "sow_revisions",
+   "name": "sow_revision_fixed",
+   "timing": "BEFORE",
+   "event": "DELETE"
+  },
+  {
+   "table": "sow_revisions",
+   "name": "sow_revision_fixed",
+   "timing": "BEFORE",
+   "event": "UPDATE"
+  },
+  {
+   "table": "sow_signoffs",
+   "name": "sow_signoff_fixed",
+   "timing": "BEFORE",
+   "event": "DELETE"
+  },
+  {
+   "table": "sow_signoffs",
+   "name": "sow_signoff_fixed",
+   "timing": "BEFORE",
+   "event": "UPDATE"
+  },
+  {
+   "table": "subscription_periods",
+   "name": "subscription_period_first",
+   "timing": "BEFORE",
+   "event": "INSERT"
+  },
+  {
+   "table": "subscription_periods",
+   "name": "subscription_period_step",
+   "timing": "BEFORE",
+   "event": "UPDATE"
+  },
+  {
+   "table": "subscriptions",
+   "name": "subscription_step",
+   "timing": "BEFORE",
+   "event": "UPDATE"
+  },
+  {
+   "table": "support_incident_events",
+   "name": "support_event_fixed",
+   "timing": "BEFORE",
+   "event": "DELETE"
+  },
+  {
+   "table": "support_incident_events",
+   "name": "support_event_fixed",
+   "timing": "BEFORE",
+   "event": "UPDATE"
+  },
+  {
+   "table": "support_incidents",
+   "name": "support_incident_transition",
+   "timing": "BEFORE",
+   "event": "UPDATE"
+  },
+  {
+   "table": "support_recovery_conditions",
+   "name": "support_condition_fixed",
+   "timing": "BEFORE",
+   "event": "DELETE"
+  },
+  {
+   "table": "support_recovery_conditions",
+   "name": "support_condition_fixed",
+   "timing": "BEFORE",
+   "event": "UPDATE"
+  },
+  {
+   "table": "work_grants",
+   "name": "work_grant_fixed",
+   "timing": "BEFORE",
+   "event": "DELETE"
+  },
+  {
+   "table": "work_grants",
+   "name": "work_grant_fixed",
+   "timing": "BEFORE",
+   "event": "UPDATE"
+  },
+  {
+   "table": "work_grants",
+   "name": "work_grant_open",
+   "timing": "BEFORE",
+   "event": "INSERT"
+  }
+ ],
+ "table_grants": [
+  {
+   "table": "billing_plans",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "influence_approvals",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "influence_approvals",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "influence_briefs",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "influence_briefs",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "influence_item_revisions",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "influence_item_revisions",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "influence_items",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "influence_items",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "sow_documents",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "sow_documents",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "sow_revisions",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "sow_revisions",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "sow_signoffs",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "sow_signoffs",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "subscription_periods",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "subscription_periods",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "subscriptions",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "subscriptions",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "support_incident_events",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "support_incident_events",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "support_incidents",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "support_incidents",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "support_recovery_conditions",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "support_recovery_conditions",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "work_grants",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "work_grants",
+   "privilege": "SELECT"
+  }
+ ],
+ "column_grants": [
+  {
+   "table": "billing_plans",
+   "column": "code",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "billing_plans",
+   "column": "grants_per_period",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "billing_plans",
+   "column": "name",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "billing_plans",
+   "column": "period_days",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "influence_approvals",
+   "column": "approver_id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "influence_approvals",
+   "column": "approver_id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "influence_approvals",
+   "column": "created_at",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "influence_approvals",
+   "column": "created_at",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "influence_approvals",
+   "column": "digest",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "influence_approvals",
+   "column": "digest",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "influence_approvals",
+   "column": "id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "influence_approvals",
+   "column": "id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "influence_approvals",
+   "column": "item_id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "influence_approvals",
+   "column": "item_id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "influence_approvals",
+   "column": "revision",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "influence_approvals",
+   "column": "revision",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "influence_approvals",
+   "column": "tenant_id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "influence_approvals",
+   "column": "tenant_id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "influence_briefs",
+   "column": "author_id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "influence_briefs",
+   "column": "author_id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "influence_briefs",
+   "column": "brand_id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "influence_briefs",
+   "column": "brand_id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "influence_briefs",
+   "column": "client_id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "influence_briefs",
+   "column": "client_id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "influence_briefs",
+   "column": "created_at",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "influence_briefs",
+   "column": "created_at",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "influence_briefs",
+   "column": "handed_over_at",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "influence_briefs",
+   "column": "handed_over_at",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "influence_briefs",
+   "column": "handed_over_at",
+   "privilege": "UPDATE"
+  },
+  {
+   "table": "influence_briefs",
+   "column": "handed_over_by",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "influence_briefs",
+   "column": "handed_over_by",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "influence_briefs",
+   "column": "handed_over_by",
+   "privilege": "UPDATE"
+  },
+  {
+   "table": "influence_briefs",
+   "column": "id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "influence_briefs",
+   "column": "id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "influence_briefs",
+   "column": "request_digest",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "influence_briefs",
+   "column": "request_digest",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "influence_briefs",
+   "column": "request_key",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "influence_briefs",
+   "column": "request_key",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "influence_briefs",
+   "column": "status",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "influence_briefs",
+   "column": "status",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "influence_briefs",
+   "column": "status",
+   "privilege": "UPDATE"
+  },
+  {
+   "table": "influence_briefs",
+   "column": "tenant_id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "influence_briefs",
+   "column": "tenant_id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "influence_briefs",
+   "column": "title",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "influence_briefs",
+   "column": "title",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "influence_item_revisions",
+   "column": "author_id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "influence_item_revisions",
+   "column": "author_id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "influence_item_revisions",
+   "column": "content",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "influence_item_revisions",
+   "column": "content",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "influence_item_revisions",
+   "column": "created_at",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "influence_item_revisions",
+   "column": "created_at",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "influence_item_revisions",
+   "column": "digest",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "influence_item_revisions",
+   "column": "digest",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "influence_item_revisions",
+   "column": "id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "influence_item_revisions",
+   "column": "id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "influence_item_revisions",
+   "column": "item_id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "influence_item_revisions",
+   "column": "item_id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "influence_item_revisions",
+   "column": "revision",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "influence_item_revisions",
+   "column": "revision",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "influence_item_revisions",
+   "column": "tenant_id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "influence_item_revisions",
+   "column": "tenant_id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "influence_items",
+   "column": "author_id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "influence_items",
+   "column": "author_id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "influence_items",
+   "column": "brief_id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "influence_items",
+   "column": "brief_id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "influence_items",
+   "column": "created_at",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "influence_items",
+   "column": "created_at",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "influence_items",
+   "column": "current_revision",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "influence_items",
+   "column": "current_revision",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "influence_items",
+   "column": "current_revision",
+   "privilege": "UPDATE"
+  },
+  {
+   "table": "influence_items",
+   "column": "id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "influence_items",
+   "column": "id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "influence_items",
+   "column": "kind",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "influence_items",
+   "column": "kind",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "influence_items",
+   "column": "tenant_id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "influence_items",
+   "column": "tenant_id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "sow_documents",
+   "column": "author_id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "sow_documents",
+   "column": "author_id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "sow_documents",
+   "column": "client_id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "sow_documents",
+   "column": "client_id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "sow_documents",
+   "column": "created_at",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "sow_documents",
+   "column": "created_at",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "sow_documents",
+   "column": "current_revision",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "sow_documents",
+   "column": "current_revision",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "sow_documents",
+   "column": "current_revision",
+   "privilege": "UPDATE"
+  },
+  {
+   "table": "sow_documents",
+   "column": "id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "sow_documents",
+   "column": "id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "sow_documents",
+   "column": "request_digest",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "sow_documents",
+   "column": "request_digest",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "sow_documents",
+   "column": "request_key",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "sow_documents",
+   "column": "request_key",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "sow_documents",
+   "column": "tenant_id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "sow_documents",
+   "column": "tenant_id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "sow_documents",
+   "column": "title",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "sow_documents",
+   "column": "title",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "sow_revisions",
+   "column": "author_id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "sow_revisions",
+   "column": "author_id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "sow_revisions",
+   "column": "created_at",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "sow_revisions",
+   "column": "created_at",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "sow_revisions",
+   "column": "currency",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "sow_revisions",
+   "column": "currency",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "sow_revisions",
+   "column": "digest",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "sow_revisions",
+   "column": "digest",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "sow_revisions",
+   "column": "id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "sow_revisions",
+   "column": "id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "sow_revisions",
+   "column": "price_minor",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "sow_revisions",
+   "column": "price_minor",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "sow_revisions",
+   "column": "reason",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "sow_revisions",
+   "column": "reason",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "sow_revisions",
+   "column": "revision",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "sow_revisions",
+   "column": "revision",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "sow_revisions",
+   "column": "scope",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "sow_revisions",
+   "column": "scope",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "sow_revisions",
+   "column": "sow_id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "sow_revisions",
+   "column": "sow_id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "sow_revisions",
+   "column": "tenant_id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "sow_revisions",
+   "column": "tenant_id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "sow_signoffs",
+   "column": "created_at",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "sow_signoffs",
+   "column": "created_at",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "sow_signoffs",
+   "column": "digest",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "sow_signoffs",
+   "column": "digest",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "sow_signoffs",
+   "column": "id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "sow_signoffs",
+   "column": "id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "sow_signoffs",
+   "column": "revision",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "sow_signoffs",
+   "column": "revision",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "sow_signoffs",
+   "column": "signer_id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "sow_signoffs",
+   "column": "signer_id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "sow_signoffs",
+   "column": "sow_id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "sow_signoffs",
+   "column": "sow_id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "sow_signoffs",
+   "column": "tenant_id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "sow_signoffs",
+   "column": "tenant_id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "subscription_periods",
+   "column": "closed_at",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "subscription_periods",
+   "column": "closed_at",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "subscription_periods",
+   "column": "closed_at",
+   "privilege": "UPDATE"
+  },
+  {
+   "table": "subscription_periods",
+   "column": "created_at",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "subscription_periods",
+   "column": "created_at",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "subscription_periods",
+   "column": "ends_at",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "subscription_periods",
+   "column": "ends_at",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "subscription_periods",
+   "column": "granted",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "subscription_periods",
+   "column": "granted",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "subscription_periods",
+   "column": "granted",
+   "privilege": "UPDATE"
+  },
+  {
+   "table": "subscription_periods",
+   "column": "id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "subscription_periods",
+   "column": "id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "subscription_periods",
+   "column": "period",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "subscription_periods",
+   "column": "period",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "subscription_periods",
+   "column": "plan_code",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "subscription_periods",
+   "column": "plan_code",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "subscription_periods",
+   "column": "starts_at",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "subscription_periods",
+   "column": "starts_at",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "subscription_periods",
+   "column": "subscription_id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "subscription_periods",
+   "column": "subscription_id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "subscription_periods",
+   "column": "tenant_id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "subscription_periods",
+   "column": "tenant_id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "subscriptions",
+   "column": "author_id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "subscriptions",
+   "column": "author_id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "subscriptions",
+   "column": "created_at",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "subscriptions",
+   "column": "created_at",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "subscriptions",
+   "column": "ended_at",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "subscriptions",
+   "column": "ended_at",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "subscriptions",
+   "column": "ended_at",
+   "privilege": "UPDATE"
+  },
+  {
+   "table": "subscriptions",
+   "column": "id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "subscriptions",
+   "column": "id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "subscriptions",
+   "column": "pending_plan",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "subscriptions",
+   "column": "pending_plan",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "subscriptions",
+   "column": "pending_plan",
+   "privilege": "UPDATE"
+  },
+  {
+   "table": "subscriptions",
+   "column": "plan_code",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "subscriptions",
+   "column": "plan_code",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "subscriptions",
+   "column": "plan_code",
+   "privilege": "UPDATE"
+  },
+  {
+   "table": "subscriptions",
+   "column": "status",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "subscriptions",
+   "column": "status",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "subscriptions",
+   "column": "status",
+   "privilege": "UPDATE"
+  },
+  {
+   "table": "subscriptions",
+   "column": "tenant_id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "subscriptions",
+   "column": "tenant_id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "subscriptions",
+   "column": "version",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "subscriptions",
+   "column": "version",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "subscriptions",
+   "column": "version",
+   "privilege": "UPDATE"
+  },
+  {
+   "table": "support_incident_events",
+   "column": "actor_id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "support_incident_events",
+   "column": "actor_id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "support_incident_events",
+   "column": "created_at",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "support_incident_events",
+   "column": "created_at",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "support_incident_events",
+   "column": "id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "support_incident_events",
+   "column": "id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "support_incident_events",
+   "column": "incident_id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "support_incident_events",
+   "column": "incident_id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "support_incident_events",
+   "column": "kind",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "support_incident_events",
+   "column": "kind",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "support_incident_events",
+   "column": "note",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "support_incident_events",
+   "column": "note",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "support_incident_events",
+   "column": "ref",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "support_incident_events",
+   "column": "ref",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "support_incident_events",
+   "column": "seq",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "support_incident_events",
+   "column": "seq",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "support_incident_events",
+   "column": "tenant_id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "support_incident_events",
+   "column": "tenant_id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "support_incidents",
+   "column": "acknowledged_at",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "support_incidents",
+   "column": "acknowledged_at",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "support_incidents",
+   "column": "acknowledged_at",
+   "privilege": "UPDATE"
+  },
+  {
+   "table": "support_incidents",
+   "column": "brand_id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "support_incidents",
+   "column": "brand_id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "support_incidents",
+   "column": "client_id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "support_incidents",
+   "column": "client_id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "support_incidents",
+   "column": "created_at",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "support_incidents",
+   "column": "created_at",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "support_incidents",
+   "column": "detail",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "support_incidents",
+   "column": "detail",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "support_incidents",
+   "column": "id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "support_incidents",
+   "column": "id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "support_incidents",
+   "column": "kind",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "support_incidents",
+   "column": "kind",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "support_incidents",
+   "column": "owner_id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "support_incidents",
+   "column": "owner_id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "support_incidents",
+   "column": "owner_id",
+   "privilege": "UPDATE"
+  },
+  {
+   "table": "support_incidents",
+   "column": "reporter_id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "support_incidents",
+   "column": "reporter_id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "support_incidents",
+   "column": "request_digest",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "support_incidents",
+   "column": "request_digest",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "support_incidents",
+   "column": "request_key",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "support_incidents",
+   "column": "request_key",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "support_incidents",
+   "column": "resolved_at",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "support_incidents",
+   "column": "resolved_at",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "support_incidents",
+   "column": "resolved_at",
+   "privilege": "UPDATE"
+  },
+  {
+   "table": "support_incidents",
+   "column": "severity",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "support_incidents",
+   "column": "severity",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "support_incidents",
+   "column": "sla",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "support_incidents",
+   "column": "sla",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "support_incidents",
+   "column": "status",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "support_incidents",
+   "column": "status",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "support_incidents",
+   "column": "status",
+   "privilege": "UPDATE"
+  },
+  {
+   "table": "support_incidents",
+   "column": "tenant_id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "support_incidents",
+   "column": "tenant_id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "support_incidents",
+   "column": "title",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "support_incidents",
+   "column": "title",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "support_recovery_conditions",
+   "column": "author_id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "support_recovery_conditions",
+   "column": "author_id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "support_recovery_conditions",
+   "column": "created_at",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "support_recovery_conditions",
+   "column": "created_at",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "support_recovery_conditions",
+   "column": "id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "support_recovery_conditions",
+   "column": "id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "support_recovery_conditions",
+   "column": "incident_id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "support_recovery_conditions",
+   "column": "incident_id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "support_recovery_conditions",
+   "column": "requirement",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "support_recovery_conditions",
+   "column": "requirement",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "support_recovery_conditions",
+   "column": "seq",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "support_recovery_conditions",
+   "column": "seq",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "support_recovery_conditions",
+   "column": "tenant_id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "support_recovery_conditions",
+   "column": "tenant_id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "work_grants",
+   "column": "actor_id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "work_grants",
+   "column": "actor_id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "work_grants",
+   "column": "created_at",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "work_grants",
+   "column": "created_at",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "work_grants",
+   "column": "id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "work_grants",
+   "column": "id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "work_grants",
+   "column": "period",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "work_grants",
+   "column": "period",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "work_grants",
+   "column": "request_digest",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "work_grants",
+   "column": "request_digest",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "work_grants",
+   "column": "request_key",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "work_grants",
+   "column": "request_key",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "work_grants",
+   "column": "subscription_id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "work_grants",
+   "column": "subscription_id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "work_grants",
+   "column": "tenant_id",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "work_grants",
+   "column": "tenant_id",
+   "privilege": "SELECT"
+  },
+  {
+   "table": "work_grants",
+   "column": "work",
+   "privilege": "INSERT"
+  },
+  {
+   "table": "work_grants",
+   "column": "work",
+   "privilege": "SELECT"
+  }
+ ],
+ "functions": [
+  {
+   "name": "authenticated_actor",
+   "config": "{search_path=pg_catalog}",
+   "owner": "postgres"
+  },
+  {
+   "name": "client_scope",
+   "config": "{search_path=pg_catalog}",
+   "owner": "postgres"
+  },
+  {
+   "name": "member_role",
+   "config": "{search_path=pg_catalog}",
+   "owner": "postgres"
+  }
+ ],
+ "role": "amc_runtime",
+ "schema_version_rows": [
+  [
+   "billing_versions"
+  ],
+  [
+   "commercial_versions"
+  ],
+  [
+   "influence_versions"
+  ],
+  [
+   "support_versions"
+  ]
+ ],
+ "counts": {
+  "tables": 14,
+  "tables_rls_forced": 13,
+  "tables_rls_not_forced": [
+   "billing_plans"
+  ],
+  "tables_without_rls": [],
+  "policies": 33,
+  "policies_by_table": {
+   "billing_plans": 1,
+   "influence_approvals": 2,
+   "influence_briefs": 3,
+   "influence_item_revisions": 2,
+   "influence_items": 3,
+   "sow_documents": 3,
+   "sow_revisions": 2,
+   "sow_signoffs": 2,
+   "subscription_periods": 3,
+   "subscriptions": 3,
+   "support_incident_events": 2,
+   "support_incidents": 3,
+   "support_recovery_conditions": 2,
+   "work_grants": 2
+  },
+  "triggers": 15
+ }
+}

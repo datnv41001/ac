@@ -1,0 +1,135 @@
+{
+ "run": 89,
+ "at": "08:29",
+ "day": "14/12/2026",
+ "item": "AD-57",
+ "code": "5058d5b",
+ "prev": "38f7ff7",
+ "lock": "08:05:12",
+ "calls": {
+  "calls": {
+   "before": 0,
+   "after": 0,
+   "used": 0
+  }
+ },
+ "app": {
+  "enabled": 1,
+  "status": "active",
+  "checked": "08:04"
+ },
+ "counters_before": [
+  88,
+  87,
+  1,
+  15,
+  6,
+  22
+ ],
+ "counters_after": [
+  89,
+  88,
+  1,
+  15,
+  7,
+  23
+ ],
+ "review": {
+  "run": 89,
+  "prev": 88,
+  "next_run": 90,
+  "review_no": 10,
+  "next_review_no": 11,
+  "next_review_run": 90,
+  "next_r32": 97,
+  "since8": 6,
+  "counters": [
+   88,
+   87,
+   1,
+   15,
+   6,
+   22
+  ],
+  "run_after_review": 91
+ },
+ "default": {
+  "line": "737 passed, 452 skipped, 43 subtests passed in 679.69s (0:11:19)",
+  "seconds": "679.69",
+  "exit": 0,
+  "passed": 737,
+  "skipped": 452,
+  "subtests": 43
+ },
+ "collected": 1189,
+ "red": [
+  "3",
+  null,
+  "4",
+  null,
+  "5.73"
+ ],
+ "sqlite": [
+  null,
+  "12",
+  "14",
+  null,
+  "19.70"
+ ],
+ "lab": [
+  null,
+  "26",
+  null,
+  null,
+  "80.27"
+ ],
+ "mutations": 4,
+ "widths": 11,
+ "fingerprint": "9e5565ce9e6b",
+ "fingerprint_before": "96f3d6353682",
+ "fingerprint_count": 206,
+ "append_at": "08:11",
+ "items": {
+  "total": 62,
+  "done": 22,
+  "tally": {
+   "DONE": 22,
+   "OPEN": 36,
+   "BLOCKED-OWNER": 3,
+   "IN_PROGRESS": 1
+  }
+ },
+ "gap": 180,
+ "prev_release": "05:05:11",
+ "grown": {
+  "1": 0,
+  "2": 0,
+  "3": 0,
+  "4": 0,
+  "5": 0,
+  "6": 0,
+  "7": 0,
+  "8": 554,
+  "9": 320,
+  "10": 421,
+  "11": 345,
+  "12": 0,
+  "13": 0,
+  "14": 264,
+  "15": 423
+ },
+ "files": [
+  "app/main.py",
+  "app/support_flags.py",
+  "app/support_flags_models.py",
+  "migrations/apply.py",
+  "migrations/registry-runtime.lock.json",
+  "migrations/support_contract.py",
+  "migrations/support_desk/003_feature_flags.sql",
+  "tests/test_support_desk.py",
+  "tests/test_support_flags.py",
+  "tests/test_support_ops.py"
+ ],
+ "insertions": 663,
+ "lines_read": 1266
+}

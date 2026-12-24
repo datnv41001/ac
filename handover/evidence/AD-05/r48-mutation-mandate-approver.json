@@ -1,0 +1,6 @@
+{
+ "file": "app/c3_evidence_review.py",
+ "after": "def approved_mandate(",
+ "old": "or row.data[\"approver_id\"] != actor",
+ "new": "or False"
+}

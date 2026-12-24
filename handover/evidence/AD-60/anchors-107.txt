@@ -1,0 +1,84 @@
+=== '| Lịch |': rows [17]
+len 819
+  [1] \(lần kiểm gần nhất \d\d/\d\d/\d{4} lúc \d\d:\d\d\)
+      -> (lần kiểm gần nhất 15/12/2026 lúc 05:32)
+      ctx-before: …| Lịch | Lời gọi vẫn trùng khít với bản sao 
+      ctx-after: . Ứng dụng báo `enabled` 1, trạng thái `active` ở đầu lượt 105 và lượt 106 (lượt 106 mở lúc 05:32, 37 phút sau khi lượt 105 nhả khóa lúc 04:55:20), lượt thứ mườ…
+  [1] ở đầu lượt (\d+) và lượt (\d+) \(lượt \2 mở lúc \d\d:\d\d, \d+ phút sau khi lượt \1 nhả khóa lúc \d\d:\d\d:\d\
+      -> ở đầu lượt 105 và lượt 106 (lượt 106 mở lúc 05:32, 37 phút sau khi lượt 105 nhả khóa lúc 04:55:20), lượt thứ mười tám liên tiếp
+      ctx-before: …o (lần kiểm gần nhất 15/12/2026 lúc 05:32). Ứng dụng báo `enabled` 1, trạng thái `active` 
+      ctx-after:  báo hoạt động trở lại. Một trăm sáu lượt định kỳ có khóa tính đến lượt này; trong đó một trăm bốn lượt có tiến triển và hai lượt có khóa mà không ra kết quả ki…
+  [1] (Một trăm [\w ]*?) lượt định kỳ có khóa tính đến lượt này; trong đó ([\w ]*?) lượt có tiến triển
+      -> Một trăm sáu lượt định kỳ có khóa tính đến lượt này; trong đó một trăm bốn lượt có tiến triển
+      ctx-before: …u khi lượt 105 nhả khóa lúc 04:55:20), lượt thứ mười tám liên tiếp báo hoạt động trở lại. 
+      ctx-after:  và hai lượt có khóa mà không ra kết quả kiểm chứng (lượt 13:13 ngày 13/12/2026 và lượt 18:51 ngày 14/12/2026); hai mươi bảy lượt không có khóa; review 8 gần nh…
+  [1] review 8 gần nhất ở đầu lượt (\d\d:\d\d) ngày (\d\d/\d\d/\d{4}) \(lần thứ (\d+)\), lần thứ (\d+) mở ở đầu lượt
+      -> review 8 gần nhất ở đầu lượt 22:04 ngày 14/12/2026 (lần thứ 12), lần thứ 13 mở ở đầu lượt 107 
+      ctx-before: …ợt 13:13 ngày 13/12/2026 và lượt 18:51 ngày 14/12/2026); hai mươi bảy lượt không có khóa; 
+      ctx-after: (mỗi lượt thất bại hoặc không có khóa dời thêm một lượt); lần rà 32 gần nhất ở đầu lượt 22:04 ngày 14/12/2026 (lần thứ ba), lần kế ở đầu lượt 131 (mỗi lượt thất…
+  [1] lần rà 32 gần nhất ở đầu lượt (\d\d:\d\d) ngày (\d\d/\d\d/\d{4}) \(lần thứ (\w+)\), lần kế ở đầu lượt (\d+) 
+      -> lần rà 32 gần nhất ở đầu lượt 22:04 ngày 14/12/2026 (lần thứ ba), lần kế ở đầu lượt 131 
+      ctx-before: …), lần thứ 13 mở ở đầu lượt 107 (mỗi lượt thất bại hoặc không có khóa dời thêm một lượt); 
+      ctx-after: (mỗi lượt thất bại hoặc không có khóa dời thêm một lượt) |…
+=== '| Milestone |': rows [13]
+len 6697
+  [1] Review quản trị sau tám lượt có tiến triển: lần thứ (\d+) viết ở lượt (\d\d:\d\d) ngày (\d\d/\d\d/\d{4}), (.+?
+      -> Review quản trị sau tám lượt có tiến triển: lần thứ 12 viết ở lượt 22:04 ngày 14/12/2026, lần thứ 11 ở lượt 09:50 ngày 14/12/2026, lần thứ 10 ở lượt 02:40 ngày 14/12/2026 và lần thứ 9 ở lượt 21:42 ngày 13/12/2026 (lưu trữ phần A).
+      ctx-before: …rả về y hệt; trạng thái mặc định 5/8 và 2/8) và chờ chủ dự án (AD-49, cách đọc câu cổng). 
+      ctx-after:  `AD-36` đóng ở mức L2 ở lượt 00:10 ngày 12/12/2026 (gói XD-02 có số đo nền và giá; giờ sửa lại ở lượt 99 theo bảng lượt của lưu trữ phần A và dòng M2 của mục 9…
+=== '| Việc kế |': rows [15]
+len 8716
+  [1] Review quản trị lần thứ (\d+) viết ở đầu lượt (\d+) \(sau tám lượt có tiến triển kể từ review lần thứ (\d+), m
+      -> Review quản trị lần thứ 12 viết ở đầu lượt 99 (sau tám lượt có tiến triển kể từ review lần thứ 11, một lượt thất bại là lượt 98 ở giữa), lần thứ 13 mở ở đầu lượt 107 (mỗi lượt thất bại hoặc không có khóa dời thêm một lượt); lần rà 32 lần thứ ba ở đầu lượt 99, lần kế ở đầu lượt 131 (mỗi lượt thất bại hoặc không có khóa dời thêm một lượt; sửa ở lượt 99).
+      ctx-before: …đủ chỉ chạy lại khi kết thúc giai đoạn (số đo mới nhất ở dòng «Bộ đầy đủ có PostgreSQL»). 
+      ctx-after:  Khâu chốt giữ nguyên: một script mỗi lượt dùng lớp `Closing` của `$W/tmp/run_close.py` (mẫu: `$W/tmp/r69.py` và `$W/tmp/r72.py` cho lượt có giao diện và hành t…
+  [1] `$W/tmp/r99.py` cho lượt có đồng thời review 8 và lần rà 32 (
+      -> `$W/tmp/r99.py` cho lượt có đồng thời review 8 và lần rà 32 (
+      ctx-before: … cho lượt có review 8 kèm việc của hạng mục, `$W/tmp/r73.py` cho lượt kết thúc giai đoạn, 
+      ctx-after: review viết theo số liệu gom bằng script ở lượt trước, khối rà 32 ở mục 9, hai bộ đếm đặt lại, các dòng lỗi thời sửa lại bằng phép thay có đối chiếu sau khi in …
+  [1] Việc kế: lượt 107 mở bằng review 8 lần thứ 13 rồi lấy khóa bằng mã `AD-60` và viết tài liệu module `docs/INFLU
+      -> Việc kế: lượt 107 mở bằng review 8 lần thứ 13 rồi lấy khóa bằng mã `AD-60` và viết tài liệu module `docs/INFLUENCE-OPERATIONS.md` cho năm phần đã có (mã của năm phần:
+      ctx-before: …) đã mở bằng phiếu ở mục 8 ở lượt 11:12 ngày 14/12/2026, sáu quyết định ở lưu trữ phần B. 
+      ctx-after:  phần một ở `7f27941`, phần hai ở `08940d2`, phần ba ở `2d4fb97`, phần bốn ở `ecc2f15`, phần năm ở `26253da`; giao diện phần một ở `152d649`, phần hai ở `184329…
+=== '| Hạng mục đang làm |': rows [14]
+len 2125
+  [1] Việc kế: lượt 107 mở bằng review 8 lần thứ 13 rồi lấy khóa bằng mã `AD-60` và viết tài liệu module `docs/INFLU
+      -> Việc kế: lượt 107 mở bằng review 8 lần thứ 13 rồi lấy khóa bằng mã `AD-60` và viết tài liệu module `docs/INFLUENCE-OPERATIONS.md` cho năm phần đã có; câu hỏi số khai sai
+      ctx-before: …L3 trong lab ở lượt 104 (mã ở `6dac3ab`, phiếu và thách thức phản biện ở lưu trữ phần E). 
+      ctx-after:  đã quyết ở lượt 106 (lưu trữ phần B: rút lại rồi khai lại); lượt kế nữa: mã của lối rút lại (migration v7 của dòng influence) cùng nút «Rút lại» của trang `#/i…
+=== '| Kế tiếp |': rows [417]
+len 11922
+  [1] Lượt 106 \(
+      -> Lượt 106 (
+      ctx-before: …34 thu thập (759 đạt, 475 bỏ qua), sàn không đổi số; sửa hai dòng bị lặp chữ từ lượt 104; 
+      ctx-after: 05:56): quyết câu hỏi số khai sai (rút lại rồi khai lại; lưu trữ phần B, yêu cầu ở trường 8 trước mã), giao diện phần năm (đo lường) của AD-60 (`0a26104`): hành…
+=== '**Checkpoint cho lượt kế': rows [38]
+len 11333
+  [1] ^\*\*Checkpoint cho lượt kế \(ghi lúc \d\d:\d\d ngày \d\d/\d\d/\d{4}\)\.\*\* 
+      -> **Checkpoint cho lượt kế (ghi lúc 05:56 ngày 15/12/2026).** 
+      ctx-before: …
+      ctx-after: Việc ưu tiên: lượt 107 mở bằng review 8 lần thứ 13 (viết theo số của script; mô hình `$W/tmp/r90.py` cho review kèm giao diện của hạng mục, `$W/tmp/r82.py` cho …
+  [1] Việc ưu tiên: lượt 107 mở bằng review 8 lần thứ 13 (viết theo số của script; mô hình `$W/tmp/r90.py` cho revie
+      -> Việc ưu tiên: lượt 107 mở bằng review 8 lần thứ 13 (viết theo số của script; mô hình `$W/tmp/r90.py` cho review kèm giao diện của hạng mục, `$W/tmp/r82.py` cho review kèm việc của hạng mục, `$W/tmp/r91.py` cho lượt chỉ có tài liệu) rồi lấy khóa bằng mã `AD-60` (đang IN_PROGRESS;
+      ctx-before: …**Checkpoint cho lượt kế (ghi lúc 05:56 ngày 15/12/2026).** 
+      ctx-after:  mã phần một ở `7f27941`, phần hai ở `08940d2`, phần ba ở `2d4fb97`, phần bốn ở `ecc2f15`, phần năm ở `26253da`, `influence_versions=[1, 2, 3, 4, 5, 6]`; giao d…
+  [1] ) và viết tài liệu module `docs/INFLUENCE-OPERATIONS.md` theo `docs/PR16-ONBOARDING.md` cho năm phần đã có; lư
+      -> ) và viết tài liệu module `docs/INFLUENCE-OPERATIONS.md` theo `docs/PR16-ONBOARDING.md` cho năm phần đã có; lượt sau nữa:
+      ctx-before: …49`, phần hai ở `1843293`, phần ba ở `68762f4`, phần bốn ở `e7c2ee0`, phần năm ở `0a26104`
+      ctx-after:  mã của lối rút lại một kết quả đã khai (migration v7 của dòng influence) và nút «Rút lại» của trang `#/influence` (quyết định của lượt 100 và của lượt 106 ở lư…
+  [0] Lần review 8 kế (lần thứ 13) ở đầu lượt 107, lần rà 32 kế (lần thứ tư) ở đầu lượt 131
+  [1] Bắt đầu bằng: phiếu `AD-60` ở mục 8, quyết định thiết kế ở lưu trữ phần B, 
+      -> Bắt đầu bằng: phiếu `AD-60` ở mục 8, quyết định thiết kế ở lưu trữ phần B, 
+      ctx-before: …u mươi phút mà còn việc thì dừng ở trạng thái nhất quán và để phần còn lại sang lượt sau. 
+      ctx-after: `$W/tmp/r106.py` (lượt quyết một câu hỏi thiết kế và phần trang cuối cùng), `$W/tmp/r90.py` (lượt có review 8 kèm giao diện của hạng mục), `$W/tmp/r78.py` (lượt…
+  [1] `active` ở đầu lượt 105 và lượt 106 (sau chuỗi
+      -> `active` ở đầu lượt 105 và lượt 106 (sau chuỗi
+      ctx-before: …có lượt nào tới thì báo chủ dự án, không tự tạo lịch mới. Lịch: ứng dụng báo `enabled` 1, 
+      ctx-after:  15 lượt 74..88 báo tạm dừng); tiếp tục kiểm bằng `automation_check.py` ở đầu lượt 107, không tự tạo lịch mới.…
+  [1] tiếp tục kiểm bằng `automation_check.py` ở đầu lượt 107
+      -> tiếp tục kiểm bằng `automation_check.py` ở đầu lượt 107
+      ctx-before: …`enabled` 1, `active` ở đầu lượt 105 và lượt 106 (sau chuỗi 15 lượt 74..88 báo tạm dừng); 
+      ctx-after: , không tự tạo lịch mới.…
+KẾ TIẾP last 420: đạt, bộ mặc định 1234 thu thập (759 đạt, 475 bỏ qua), sàn không đổi số; sửa hai dòng bị lặp chữ từ lượt 104; Lượt 106 (05:56): quyết câu hỏi số khai sai (rút lại rồi khai lại; lưu trữ phần B, yêu cầu ở trường 8 trước mã), giao diện phần năm (đo lường) của AD-60 (`0a26104`): hành trình đỏ trên trang cũ rồi năm hành trình 5 đạt, hành trình brief 1 đạt, bộ mặc định 1234 thu thập (759 đạt, 475 bỏ qua), sàn không đổi số |
+LỊCH whole: | Lịch | Lời gọi vẫn trùng khít với bản sao (lần kiểm gần nhất 15/12/2026 lúc 05:32). Ứng dụng báo `enabled` 1, trạng thái `active` ở đầu lượt 105 và lượt 106 (lượt 106 mở lúc 05:32, 37 phút sau khi lượt 105 nhả khóa lúc 04:55:20), lượt thứ mười tám liên tiếp báo hoạt động trở lại. Một trăm sáu lượt định kỳ có khóa tính đến lượt này; trong đó một trăm bốn lượt có tiến triển và hai lượt có khóa mà không ra kết quả kiểm chứng (lượt 13:13 ngày 13/12/2026 và lượt 18:51 ngày 14/12/2026); hai mươi bảy lượt không có khóa; review 8 gần nhất ở đầu lượt 22:04 ngày 14/12/2026 (lần thứ 12), lần thứ 13 mở ở đầu lượt 107 (mỗi lượt thất bại hoặc không có khóa dời thêm một lượt); lần rà 32 gần nhất ở đầu lượt 22:04 ngày 14/12/2026 (lần thứ ba), lần kế ở đầu lượt 131 (mỗi lượt thất bại hoặc không có khóa dời thêm một lượt) |
+Lượt trước: | Lượt trước | Lượt định kỳ 2026-12-15, 05:32 đến 05:56: `AD-60` (IN_PROGRESS), không gọi mô hình. Quyết câu hỏi thiết kế còn nợ: một kết quả đo đã khai không s

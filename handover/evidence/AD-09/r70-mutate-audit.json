@@ -1,0 +1,12 @@
+{
+  "test": "tests/test_influence.py::test_every_staff_write_leaves_one_audit_event_and_a_client_approval_leaves_none",
+  "fixtures": {"test_influence": []},
+  "plugins": ["agency_fixtures", "conftest"],
+  "arguments": ["api"],
+  "target": {
+    "module": "app.influence",
+    "name": "audit",
+    "old": "    db.add(AuditEvent(",
+    "new": "    return\n    db.add(AuditEvent("
+  }
+}

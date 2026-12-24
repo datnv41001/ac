@@ -1,0 +1,8 @@
+{
+  "http": 409,
+  "response": {
+    "detail": "Independent QA approval is required"
+  },
+  "expected_qa_revision": 1,
+  "expected_content_digest": "c6a3c5500f429cb5177fca7232dd65e36338775df7f4ace77c9c65f9a68ca461"
+}

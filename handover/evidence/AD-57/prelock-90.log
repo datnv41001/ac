@@ -1,0 +1,22 @@
+=== PRELOCK 2026-12-14 08:31:55 ===
+/c/App Flutter
+C:/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/main
+main
+## main...origin/main [ahead 216]
+a9edac8 Record run 89 (AD-57 part-two feature flags on 5058d5b: migration v3, 26/26 PG lab, 4/4 mutations killed, floor 1189/737/452/43, schedule back active)
+5058d5b Add AD-57 part two (tenant-scoped sandbox feature flags with mandatory reason, optimistic versioning and append-only history): forward migration 003_fea
+38f7ff7 Record run 88 (AD-57 part-one code on 7ec5e98: help center, support tickets with AD-06 escalation, migration v2, 19/19 PG lab, 6/7 mutations killed + 1 
+BACKUP MATCHES HEAD
+Python 3.12.16
+ENVFILE present (816 bytes)
+RUN.lock ABSENT
+run lock: none
+python process: 31384 C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-MAIN-RUNTIME-QUAL\python\python.exe scripts/auto_lab.py run-status --env-file C:/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/lab/auto.env
+frozen paths moved         : []
+RESULT: APPROVED
+title: AMC — Chủ dự án sản phẩm tự động trên main cục bộ 15 phút 1 lần | enabled: 1 | status: active
+stored chars: 18942 | copy chars: 18942 | stored lines: 109 | copy lines: 109
+IDENTICAL
+1359 /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r90-ledger-wrap.txt
+15 /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/logs/run-tally.log
+15

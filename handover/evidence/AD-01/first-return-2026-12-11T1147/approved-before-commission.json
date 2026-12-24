@@ -1,0 +1,51 @@
+{
+  "model": {
+    "provider": "llama.cpp loopback",
+    "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "build": "b12648-44d50873b"
+  },
+  "approved_plan": {
+    "id": "9e04704c-aea9-429e-b53d-78520b4c0ee7",
+    "campaign_id": "672f1193-c238-4cbb-9823-831cbbcca465",
+    "revision": 1,
+    "digest": "0e6a1bd17ce88a8c193937defbd584bd003e34640adefb2ac37548cef4d84368",
+    "status": "approved",
+    "objective": "Tăng yêu cầu báo giá tấm gỗ cho dự án phòng thu",
+    "target_outcome": "Yêu cầu đủ số lượng và địa bàn để báo giá",
+    "duration_days": 14,
+    "budget_vnd": 50000,
+    "buyer_action": "rfq",
+    "product_id": "2d050264-88b0-47f7-a417-fdd99520dbd3",
+    "manifests": {
+      "strategy": {
+        "id": "df15bf20-845e-4abd-b012-db2135553e14",
+        "digest": "21308ec8ac469a79054e2de54a2fc5f57b0d87c8d1dfdcbbc02d60a5484cf3be",
+        "brief_id": "49aae88c-d716-4020-bfe3-48dae6e48bec",
+        "workflow": "WF-03/research-strategy-draft@3"
+      }
+    },
+    "approval": {
+      "actor": "5089540b-ac8f-4794-ad49-89bbf07ae932",
+      "receipt": "7360f1e2-89ba-4d9a-8c6a-7f6a06d82ef4",
+      "at": "2026-12-11T04:47:52.300414+00:00"
+    }
+  },
+  "brief_id": "49aae88c-d716-4020-bfe3-48dae6e48bec",
+  "manifest": {
+    "id": "df15bf20-845e-4abd-b012-db2135553e14",
+    "digest": "21308ec8ac469a79054e2de54a2fc5f57b0d87c8d1dfdcbbc02d60a5484cf3be",
+    "brief_id": "49aae88c-d716-4020-bfe3-48dae6e48bec",
+    "workflow": "WF-03/research-strategy-draft@3"
+  },
+  "approval": {
+    "id": "9e04704c-aea9-429e-b53d-78520b4c0ee7",
+    "campaign_id": "672f1193-c238-4cbb-9823-831cbbcca465",
+    "revision": 1,
+    "digest": "0e6a1bd17ce88a8c193937defbd584bd003e34640adefb2ac37548cef4d84368",
+    "status": "approved"
+  },
+  "registry": {
+    "manifest_digest": "cf9078f2aa283cc7a9e9c273abd3077338c94ebe0f51a65e0a30c33254d94969"
+  },
+  "hand_made_same_campaign": "70b84237-66fa-401c-a45b-eecb4988b312"
+}

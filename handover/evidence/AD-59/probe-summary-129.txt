@@ -1,0 +1,10 @@
+probe runs 3 | browser ['159.0.8154.6'] | captures 18 (width x theme x run)
+  width 390 theme dark : immediate audit failed 3 time(s), audit after 1.5 s failed 0 time(s)
+  width 390 theme light: immediate audit failed 0 time(s), audit after 1.5 s failed 0 time(s)
+  width 820 theme dark : immediate audit failed 1 time(s), audit after 1.5 s failed 0 time(s)
+  width 820 theme light: immediate audit failed 0 time(s), audit after 1.5 s failed 0 time(s)
+  width 1280 theme dark : immediate audit failed 2 time(s), audit after 1.5 s failed 0 time(s)
+  width 1280 theme light: immediate audit failed 0 time(s), audit after 1.5 s failed 0 time(s)
+IMMEDIATE failed 6 of 18 | AFTER 1.5 s failed 0 of 18
+failing elements (label, colour, background, ratio): [('Đối chiếu nguồn của hướng dẫn', 'rgb(244, 242, 251)', '[246, 245, 250]', 1.02)]
+elements checked per audit: [20]

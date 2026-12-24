@@ -1,0 +1,62 @@
+PRE-LOCK CHECKS (read-only), THEN THE LOCK
+AD-09b-prelock.log:
+checked 2026-12-13 12:08:51
+branch main head efb1f74 uncommitted=0 staged=0 ahead=181
+RUN.lock absent
+ENVFILE present
+python 3.12.16 C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-MAIN-RUNTIME-QUAL\python\python.exe
+backup HEAD == HEAD
+pytest processes: 0
+amc-auto-pg Up 27 hours
+== automation copy
+title: AMC — Chủ dự án sản phẩm tự động trên main cục bộ 15 phút 1 lần | enabled: 1 | status: active
+IDENTICAL
+== schedule line
+line 5 | RUNNING | heading: Trạng thái lịch: ĐANG CHẠY.
+== run-status
+run lock: none
+AD-09b-lock.txt:
+item=AD-09
+started=2026-12-13T12:09:04
+
+THE STALL: file times around it (the lock was taken at 12:09:04; the turn stood still until 13:09:58; nothing was written in between)
+AD-09b-resume.log:
+resume marker written 2026-12-13 13:11:32
+lock taken 2026-12-13T12:09:04 (AD-09b-lock.txt)
+last file of the reading step: 2026-12-13 12:09:13 (/c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r71-ledger-map.txt)
+first command after the stall printed 13:09:58 in the session
+
+CLOSING SCRIPT: DRY RUNS, THEN THE REAL WRITE
+AD-09b-close-dry1.log: AssertionError: 410
+AD-09b-close-dry2.log: AssertionError: ('a risk row must have four cells', '| Quy tắc hai giờ của khóa (ghi ở lượt 13:12 ngày 13/12/2026): một kích hoạt định kỳ tới t')
+AD-09b-close-dry3.log: r71: ledger lines 9, archive lines 1, lesson lines 1, problems 0 | dry run complete
+AD-09b-close.log: r71: ledger lines 9, archive lines 1, lesson lines 1, problems 0 | written | facts written
+
+CLOSING GUARD: the tool for runs with progress refused this run by design; the same checks for a run without a verified result passed
+AD-09b-guard-productive-only.log:
+protected ledger sections identical to HEAD: 6
+sections changed: ['## 0. Trạng thái hiện tại', '## 8. Phiếu hạng mục đang làm', '## 11. Rủi ro và blocker', '## 12. Bảng điều khiển và chi phí']
+AssertionError: ([71, 70, 1, 12, 4, 5], [71, 71, 0, 12, 4, 5])
+AD-09b-guard.log:
+protected ledger sections identical to HEAD: 6
+sections changed: ['## 0. Trạng thái hiện tại', '## 8. Phiếu hạng mục đang làm', '## 11. Rủi ro và blocker', '## 12. Bảng điều khiển và chi phí']
+archive numstat: 0 removed, 1 added
+token and secret scan of the diff: clean
+counters [71, 70, 1, 12, 4, 5] | items 58 | DONE 18 | a run with the lock and no verified result
+
+DOCUMENT SHAPE CHECK
+AD-09b-shape.log:
+docs/AMC-AUTO-DEV-LEDGER.md HEAD {'rows': 213, 'unterminated': 0, 'cr': 0, 'placeholders': 2} now {'rows': 214, 'unterminated': 0, 'cr': 409, 'placeholders': 2}
+docs/AMC-AUTO-DEV-ARCHIVE.md HEAD {'rows': 654, 'unterminated': 0, 'cr': 0, 'placeholders': 6} now {'rows': 655, 'unterminated': 0, 'cr': 1305, 'placeholders': 6}
+  new A row cells: 6
+docs/AMC-AUTO-DEV-LESSONS.md HEAD {'rows': 0, 'unterminated': 0, 'cr': 0, 'placeholders': 0} now {'rows': 0, 'unterminated': 0, 'cr': 121, 'placeholders': 0}
+
+RELEASE WITH THE RUN'S OWN TOKEN
+AD-09b-release.log:
+backup holds <redacted>
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-09 started=2026-12-13T12:09:04 age=65 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+nhả khóa lúc 13:14:12 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

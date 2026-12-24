@@ -1,0 +1,16 @@
+
+=== Run 116: code of part one of AD-59 at b9b207c (migration 002_invoicing.sql brings the billing line to versions [1, 2]: assumed prices, invoices with lines, tax rates as tenant data; 6 routes, 8 new test functions; targeted tests SQLite 13 passed 11 skipped, PostgreSQL lab 24 passed; fingerprint ca75c9b93a41 no. 218); the sheet was amended before the code (c42ed19); three repairs asked by the full read of the ledger (8 clauses written twice in the checkpoint written once, one stale sentence of section 9, one erratum row for review 14); default suite 1253 collected (769 passed, 484 skipped, 0 failed, 43 subtests) on the clean tree: new floor; 25 of 62 items DONE, 1 in progress; no model call (agents on scratch copies: reader 438131, code 34063607, records 31778278 tokens); next run 117: the page of part one on #/billing with its journey step, then the mutations of the except branches, then part two
+xác nhận lúc 2026-12-16 00:30:48
+git rev-parse HEAD: a41a73b226b0fb4ee22d260c6aeed81203457953
+backup/HEAD.txt:    a41a73b226b0fb4ee22d260c6aeed81203457953
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds a41a73b226b0fb4ee22d260c6aeed81203457953
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-59 started=2026-12-16T00:13:35 age=17 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-16, 00:13 đến 00:30: `AD-59` (IN_PROGRESS), không gọi mô hình. Mã phần một của AD-59 (`b9b207c`): migration `002_invoicing.sql` lên `[1, 2]` (3 bảng mới, 12 chính sách dòng, 9 hàm PostgreSQL (4 hàm `SECURITY DEFINER`), 5 trigger; giá giả định 199000, 799000, 2990000), sáu đường hóa đơn và tỷ lệ thuế, mirror SQLite với 7 trigger mới trong GUARDS, 8 hàm phép thử mới; mục tiêu SQLite 13 đạt 11 bỏ qua, PostgreSQL lab 24 đạt; ruff đạt; fingerprint runtime `ca75c9b93a41` (218 trong tệp khóa). Lab bắt lỗi bản nháp `3e8192b739de` của migration: ghi fingerprint và migrate lab hai lần, nhánh lab xanh ở lần chạy thứ ba (xem nhật ký). Bộ mặc định trên cây `b9b207c`: 1253 thu thập (769 đạt, 484 bỏ qua, 0 lỗi), sàn mới. Phiếu được bổ sung trước mã (00:30 ngày 16/12/2026): hai đường tỷ lệ thuế vào trường 8. Sổ đọc trọn bởi một tác tử chỉ đọc (501 dòng bọc; 438131 token và 10 lần dùng công cụ); mã phần một và script ghi sổ do hai tác tử viết trên bản sao, không phải trong repo thật (34063607 token và 188 lần dùng công cụ cho mã; 31778278 token và 185 lần dùng công cụ cho script ghi sổ); phiên chính đọc diff, yêu cầu sáu sửa ở migration và route rồi mới chép các tệp vào repo thật. 6 nhận xét của bản đọc kiểm bằng lệnh: 3 đúng và sửa ở lượt này (các câu đứng hai lần trong khối checkpoint, một câu cũ của mục 9 về M3, câu «dài nhất 78 (lượt 109)» của review 14 thiếu việc lượt 113 cùng giữ 78 phút: dòng đính chính ở lưu trữ); 3 đã biết hoặc thuộc kết quả đã khóa nên không sửa (cách gọi «10 brief đóng băng» trong phiếu đã đóng của AD-34, AD-52 ghi `OPEN` trong khi chờ chủ dự án, dòng rủi ro của route gán việc ở mục 11). Ứng dụng báo lịch `enabled` 1, `active` ở đầu lượt
+nhả khóa lúc 00:30:49 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

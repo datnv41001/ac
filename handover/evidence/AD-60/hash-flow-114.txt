@@ -1,0 +1,9 @@
+hash flow of run 114 (evidence/AD-60 is shared by the runs of the item; each pass = r114_hash_flow.py <evidence dir> <tmp dir>, output kept in tmp)
+
+===== C:/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r114-hash-pass1.out =====
+before: 979 listed | changed: ['close-receipt.txt'] | absent: [] | verify file already listed: False
+listed now: 173 names | {'added': 172, 'updated': 1, 'kept': 0}
+final: 1152 listed | changed: [] | absent: []
+RESULT: listing holds 1152 files, none changed, none absent; 173 names written this run
+
+This file was written after the passes shown above and is listed by the pass that follows it; the final verification is r41_hashes.py without arguments (its output is kept in tmp as r114-hash-final.out).

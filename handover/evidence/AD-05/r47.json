@@ -1,0 +1,170 @@
+{
+ "tag": "r47",
+ "log_prefix": "AD-05ab",
+ "item": "AD-05",
+ "run": 47,
+ "test_file": "tests/test_knowledge_authorize_identifier_scope.py",
+ "brief_heading": "### AD-05 · Viết phép thử âm còn thiếu theo ma trận của AD-04, sửa lỗi lộ ra",
+ "numbers_below": 60,
+ "codes": [
+  404,
+  200,
+  409,
+  500
+ ],
+ "expect": {
+  "head": "f88b191",
+  "record_commit_before": "b9bf6e6",
+  "code_commit": "f88b191",
+  "code_commit_before": "b9bf6e6",
+  "default": {
+   "passed": 681,
+   "skipped": 384,
+   "subtests": 43
+  },
+  "floor_before": {
+   "old_passed": 679,
+   "old_skipped": 382,
+   "old_collected": 1061
+  },
+  "new": {
+   "functions": 2,
+   "passed_added": 2,
+   "skipped_added": 2
+  },
+  "postgres": {
+   "log": "AD-05ab-postgres.log",
+   "passed": 4
+  },
+  "arms": {
+   "L": {
+    "log": "AD-05ab-sqlite.log",
+    "passed": 2,
+    "failed": 0
+   }
+  },
+  "items": [
+   55,
+   13,
+   38,
+   1,
+   3
+  ]
+ },
+ "facts": {
+  "routes": 39,
+  "fields": 108,
+  "group_routes": 1,
+  "group_fields": 3,
+  "fields_listed": 29,
+  "tested": 21,
+  "tested_46": 17,
+  "tested_47": 3,
+  "tested_existing": 1,
+  "reasoned": 1,
+  "open_listed": 7,
+  "reasoned_after": 2,
+  "swept_after": 29,
+  "unswept_after": 6,
+  "unchecked_before": 13,
+  "unchecked_after": 10,
+  "extra_before": 7,
+  "extra": 4,
+  "extra_routes": 4,
+  "partial": 3,
+  "partial_routes": 1,
+  "not_applied": 1,
+  "studio_routes": 5,
+  "new_left": 1,
+  "new_fields_left": 3,
+  "previous_run": 46,
+  "next_run": 48,
+  "mutation_logs": 7,
+  "mutation_specs": 3,
+  "mutations": 7,
+  "red_runs": 3,
+  "green_runs": 1,
+  "broken_runs": 1,
+  "duplicate_runs": 2,
+  "m_receipt": "3,27",
+  "m_target": "3,39",
+  "m_receipt_pg": "8,95",
+  "m_target_pg": "9,38",
+  "review8_run": 50
+ },
+ "matrix": [
+  "Lượt {T[run]}: nhóm trường của route ủy quyền tri thức, `{TEST}` ({S[functions]} phép thử, `{C[code]}`): `test_authorization_cannot_stand_on_a_receipt_of_another_tenant`: ủy quyền `qa` cho manifest của tenant này với `previous_receipt` là biên nhận hàng đợi thật của tenant khác: 404 «Knowledge resource not found» ở cả hai lần gửi cùng một mã lệnh, cùng câu trả lời với một mã không tồn tại ở đâu; đối chứng: cùng mã lệnh với biên nhận của chính tenant được chấp nhận (200, biên nhận ghi đúng `previous_receipt` đó, gửi lại trả cùng một biên nhận), và sau khi mã đã ghi thì biên nhận của tenant khác dưới mã đó trả 409 «Command key already used with different inputs»; `test_authorization_cannot_point_at_the_target_of_another_scope`: ủy quyền `queue` cho manifest gắn campaign của tenant này với `target` là campaign và brief của tenant khác (cả target, riêng campaign, riêng brief): 409 «Snapshot target differs; a brand foundation receipt cannot authorize campaign work» ở cả hai lần gửi cùng một mã lệnh; đối chứng: cùng mã lệnh với target mà manifest được tạo cho thì được chấp nhận (200, `target.kind` là `campaign_brief`).",
+  "",
+  "Bảng xếp loại {X[fields_listed]} trường cập nhật ở lượt {T[run]} (`$W/evidence/AD-05/row3-unchecked-fields-classification.json`, dựng lại bằng `r47_classify.py` từ bảng của lượt {X[previous_run]}): {X[tested]} trường có phép thử đối chiếu ({X[tested_46]} trường ở hai phép thử của lượt {X[previous_run]}, {X[tested_47]} trường ở hai phép thử của lượt này, {X[tested_existing]} trường đã có phép thử ở `tests/test_clarification_proposal_scope.py`), {X[reasoned]} trường ghi lý do, {X[open_listed]} trường còn mở: `intake_fields.id` của `engine/plans`; `qualification_revision` của ba route `content-evidence/research-instructions`, `content-evidence/resolutions`, `studio/content-handoff` (đi qua `approved_mandate`, một `store.get` có phạm vi); `actor_key`, `details.schema_id`, `lines.allocation_id` của `sandbox/commands`. {X[open_listed]} trường còn mở này chưa có phép thử: {X[extra]} trường đầu đã đọc handler, ba trường của `sandbox/commands` chưa đọc.",
+  "",
+  "Kiểm đột biến trên `app/business_knowledge.py`, đã hoàn nguyên sau mỗi lần ({X[mutations]} lần chạy: {X[red_runs]} lần đỏ đúng chỗ, {X[green_runs]} lần còn xanh trên nhánh PostgreSQL, {X[broken_runs]} lần đặc tả hỏng, {X[duplicate_runs]} lần lặp nhánh SQLite): gỡ phạm vi ở câu tra `previous_receipt` (`s.get` thành câu tra thẳng theo `id`) thì đỏ trên SQLite ({X[m_receipt]} s; 409 «Prior receipt covers a different operation or snapshot» thay cho 404) và còn xanh trên PostgreSQL ({X[m_receipt_pg]} s: trong cùng một lần chạy chỉ nhánh SQLite đỏ; bảng `knowledge_commands` bật và buộc RLS với chính sách `knowledge_read`, nên câu tra không còn bộ lọc phạm vi vẫn không thấy biên nhận của tenant khác — đọc từ catalog `pg_class` và `pg_policies` của lab, chưa ghi vết ngay câu tra trong lượt này); gỡ phép so cặp `target` (`if expected != supplied` thành `if False`) thì đỏ trên cả hai nhánh ({X[m_target]} s trên SQLite, {X[m_target_pg]} s trên lab; 404 thay cho 409: lớp tra `describe` của `app/knowledge_target.py` giữ tiếp). {X[broken_runs]} lần chạy với đặc tả hỏng cho đỏ sai chỗ (`s.db.get` thay cho `s.get`: câu gửi mã ngẫu nhiên thành 500 trước khi phép thử tới phép so; đặc tả sửa thành câu tra thẳng kèm `or missing()` rồi chạy lại) và {X[duplicate_runs]} lần lặp nhánh SQLite dưới tên log có đuôi `-pg` vì chưa đặt cờ `AMC_TEST_PG`; các log này giữ lại, không tính là bằng chứng riêng. Dòng 3 sau lượt {T[run]}: {X[swept_after]} thao tác có phép thử, {X[reasoned_after]} thao tác đóng bằng lý do, {X[not_applied]} không áp dụng, {X[partial_routes]} quét một phần (`sandbox/commands`); còn {X[unswept_after]} thao tác chưa có phép thử dòng 3 ghi trong ma trận ({X[studio_routes]} thao tác sản xuất studio và {X[new_left]} route mới của kiểm kê ba), {X[unchecked_after]} trường chưa đối chiếu với phép thử ({X[extra]} trường ở {X[extra_routes]} route đã quét, {X[partial]} trường của `sandbox/commands`, {X[new_fields_left]} trường `distribution.*` còn mở).",
+  ""
+ ],
+ "floor": "Mặc định (SQLite): chạy lại ở lượt {at} ngày {T[today]} trên cây `{C[code]}` (thêm {S[functions]} phép thử của `{TEST}`, không đổi tệp dưới `app/`): {D[collected]} phép thử thu thập, {D[passed]} đạt, {D[skipped]} bỏ qua, 0 lỗi, 0 xfail, {D[subtests]} subtest đạt ({sec} s). So với sàn trước đó ({OLD[old_passed]} đạt, {OLD[old_skipped]} bỏ qua): thêm {S[passed_added]} phép thử đạt và {S[skipped_added]} phép thử bỏ qua của tệp mới; phép thử bỏ qua là nhánh PostgreSQL, bỏ qua khi `AMC_TEST_PG` không đặt như các phép thử khác của bộ, và đo riêng trên lab ({P[passed]} đạt). Lý do ghi ở trường 11 của phiếu AD-05.",
+ "swaps": [
+  {
+   "prefix": "| Milestone |",
+   "old": "quét cấp trường của dòng 3 có phép thử từ lượt 17:26: ba route marketing của không gian làm việc không chọn được thị trường, KPI, dữ kiện, hướng dẫn hay mục tiêu của tenant khác (404), đạt trên SQLite và PostgreSQL lab) |",
+   "new": "quét cấp trường của dòng 3 có phép thử từ lượt 17:26: ba route marketing của không gian làm việc không chọn được thị trường, KPI, dữ kiện, hướng dẫn hay mục tiêu của tenant khác (404), đạt trên SQLite và PostgreSQL lab; nhóm trường của route ủy quyền tri thức có phép thử từ lượt {at}: biên nhận của tenant khác không làm được giấy trước cho manifest của tenant này (404), target của scope khác không đặt được cho manifest gắn campaign (409), đạt trên SQLite và PostgreSQL lab) |"
+  },
+  {
+   "prefix": "| AD-05 |",
+   "old": "trường còn mở của route sự kiện tri thức cũng có phép thử; lượt 17:01 ngày 12/12/2026: nhóm workforce của dòng 3 (2 route): một route có phép thử âm trong `tests/test_workforce_identifier_scope.py` (`19505d4`) — 4 trường mã xếp theo cách tra trong handler: 1 trường có phép thử, 3 trường còn mở (`distribution.*` của route sửa storyboard), đạt trên PostgreSQL lab; lượt 17:26 ngày 12/12/2026: quét cấp trường của dòng 3 (19 trường ở 3 route marketing của không gian làm việc): 18 trường có phép thử đối chiếu — 17 trường trong hai phép thử âm mới của `tests/test_marketing_selection_scope.py` (`fe97488`), 1 trường (`claim` của route đề xuất) đã có phép thử ở `tests/test_clarification_proposal_scope.py`; 1 trường ghi lý do (`guidelines` của route đề xuất), đạt trên SQLite và PostgreSQL lab; còn 6 thao tác chưa có phép thử dòng 3 ghi trong ma trận (5 thao tác sản xuất studio và 1 route mới của kiểm kê ba), một thao tác quét một phần (`sandbox/commands`), 13 trường chưa đối chiếu với phép thử (7 trường ở 5 route đã quét, 3 trường của `sandbox/commands`, 3 trường `distribution.*` còn mở) | IN_PROGRESS |",
+   "new": "trường còn mở của route sự kiện tri thức cũng có phép thử; lượt 17:01 ngày 12/12/2026: nhóm workforce của dòng 3 (2 route): một route có phép thử âm trong `tests/test_workforce_identifier_scope.py` (`19505d4`) — 4 trường mã xếp theo cách tra trong handler: 1 trường có phép thử, 3 trường còn mở (`distribution.*` của route sửa storyboard), đạt trên PostgreSQL lab; lượt 17:26 ngày 12/12/2026: quét cấp trường của dòng 3 (19 trường ở 3 route marketing của không gian làm việc): 18 trường có phép thử đối chiếu — 17 trường trong hai phép thử âm mới của `tests/test_marketing_selection_scope.py` (`fe97488`), 1 trường (`claim` của route đề xuất) đã có phép thử ở `tests/test_clarification_proposal_scope.py`; 1 trường ghi lý do (`guidelines` của route đề xuất), đạt trên SQLite và PostgreSQL lab; còn 6 thao tác chưa có phép thử dòng 3 ghi trong ma trận (5 thao tác sản xuất studio và 1 route mới của kiểm kê ba), một thao tác quét một phần (`sandbox/commands`), 13 trường chưa đối chiếu với phép thử (7 trường ở 5 route đã quét, 3 trường của `sandbox/commands`, 3 trường `distribution.*` còn mở); lượt {at} ngày {T[today]}: quét nốt nhóm trường của route ủy quyền tri thức ({X[group_fields]} trường ở {X[group_routes]} route): {X[tested_47]} trường có phép thử đối chiếu trong hai phép thử âm mới của `{TEST}` (`{C[code]}`) — `previous_receipt`: biên nhận hàng đợi thật của tenant khác đưa làm giấy trước cho manifest của tenant này thì 404, cùng câu trả lời với một mã không tồn tại ở đâu; `target.campaign_id`, `target.brief_id`: campaign hoặc brief của scope khác đưa làm mục tiêu của manifest gắn campaign thì 409 ngay ở phép so cặp của handler, trước mọi câu tra; ở cả hai phép thử hai lần gửi cùng một mã lệnh đều bị từ chối và mã đó vẫn nhận đúng thân của mình sau đó (200), đạt trên SQLite và PostgreSQL lab; còn {X[unswept_after]} thao tác chưa có phép thử dòng 3 ghi trong ma trận ({X[studio_routes]} thao tác sản xuất studio và {X[new_left]} route mới của kiểm kê ba), một thao tác quét một phần (`sandbox/commands`), {X[unchecked_after]} trường chưa đối chiếu với phép thử ({X[extra]} trường ở {X[extra_routes]} route đã quét, {X[partial]} trường của `sandbox/commands`, {X[new_fields_left]} trường `distribution.*` còn mở) | IN_PROGRESS |"
+  },
+  {
+   "prefix": "| Chín dòng thiếu của ma trận chưa đóng hết (AD-05,",
+   "old": "dòng 3 có phép thử cho 29 trên 39 thao tác nhận mã từ thân, 2 thao tác đóng bằng lý do (`knowledge/revisions`, `…/catalog/items`), một thao tác quét một phần (`sandbox/commands`), một không áp dụng, 6 chưa có phép thử dòng 3 ghi trong ma trận, và 13 trường chưa từng đối chiếu với phép thử;",
+   "new": "dòng 3 có phép thử cho {X[swept_after]} trên {X[routes]} thao tác nhận mã từ thân, {X[reasoned_after]} thao tác đóng bằng lý do (`knowledge/revisions`, `…/catalog/items`), một thao tác quét một phần (`sandbox/commands`), một không áp dụng, {X[unswept_after]} chưa có phép thử dòng 3 ghi trong ma trận, và {X[unchecked_after]} trường chưa từng đối chiếu với phép thử;"
+  },
+  {
+   "prefix": "| Chín dòng thiếu của ma trận chưa đóng hết (AD-05,",
+   "old": "số của dòng 3 cập nhật ở lượt 46 (lượt 17:26);",
+   "new": "số của dòng 3 cập nhật ở lượt {T[run]} (lượt {at});"
+  },
+  {
+   "prefix": "| Kiểm thử |",
+   "old": "Mặc định 1061 phép thử trên SQLite: 679 đạt, 382 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (lượt 17:26 ngày 12/12/2026, cây `fe97488`;",
+   "new": "Mặc định {D[collected]} phép thử trên SQLite: {D[passed]} đạt, {D[skipped]} bỏ qua, 0 lỗi, 0 xfail, {D[subtests]} subtest đạt (lượt {at} ngày {T[today]}, cây `{C[code]}`;"
+  },
+  {
+   "prefix": "| Kế tiếp |",
+   "old": "M3: AD-05 tiếp tục (6 thao tác của dòng 3 chưa có phép thử ghi trong ma trận và 13 trường mã chưa đối chiếu với phép thử, rồi phần dở của dòng 8",
+   "new": "M3: AD-05 tiếp tục ({X[unswept_after]} thao tác của dòng 3 chưa có phép thử ghi trong ma trận và {X[unchecked_after]} trường mã chưa đối chiếu với phép thử, rồi phần dở của dòng 8"
+  },
+  {
+   "prefix": "| Lịch |",
+   "old": "Bốn mươi sáu lượt định kỳ có tiến triển tính đến lượt này; mười lượt không có khóa; review 8 gần nhất ở đầu lượt 15:27 ngày 12/12/2026, review kế tiếp sau bốn lượt có tiến triển nữa",
+   "new": "Bốn mươi bảy lượt định kỳ có tiến triển tính đến lượt này; mười lượt không có khóa; review 8 gần nhất ở đầu lượt 15:27 ngày 12/12/2026, review kế tiếp sau ba lượt có tiến triển nữa"
+  }
+ ],
+ "replace": {
+  "| Hạng mục đang làm |": "| Hạng mục đang làm | `AD-05` đang làm (IN_PROGRESS) từ lượt 00:25 ngày 12/12/2026. Lượt này: quét nốt nhóm trường của route ủy quyền tri thức ({X[group_fields]} trường ở {X[group_routes]} route): {X[tested_47]} trường có phép thử đối chiếu trong hai phép thử âm mới của `{TEST}` (`{C[code]}`) — `previous_receipt`: biên nhận hàng đợi thật của tenant khác đưa làm giấy trước cho manifest của tenant này thì 404, cùng câu trả lời với một mã không tồn tại ở đâu; `target.campaign_id`, `target.brief_id`: campaign hoặc brief của scope khác đưa làm mục tiêu của manifest gắn campaign thì 409 ngay ở phép so cặp của handler, trước mọi câu tra; ở cả hai phép thử hai lần gửi cùng một mã lệnh đều bị từ chối và mã đó vẫn nhận đúng thân của mình sau đó (200). Dòng 3: còn {X[unswept_after]} thao tác chưa có phép thử dòng 3 ghi trong ma trận ({X[studio_routes]} thao tác sản xuất studio và {X[new_left]} route mới của kiểm kê ba), một thao tác quét một phần (`sandbox/commands`), {X[unchecked_after]} trường chưa đối chiếu với phép thử ({X[extra]} trường ở {X[extra_routes]} route đã quét, {X[partial]} trường của `sandbox/commands`, {X[new_fields_left]} trường `distribution.*` còn mở). Không sửa mã sản phẩm. Thứ tự việc còn lại ở dòng «Việc kế». `AD-35` chờ chủ dự án (AD-49, cách đọc câu cổng) |",
+  "| Việc kế |": "| Việc kế | `AD-05`, mỗi lượt một nhóm trường mã; mỗi nhóm bắt đầu bằng đọc handler và xếp trường mã theo loại tham chiếu (quyết định ở lưu trữ phần B; đề xuất G-9; mẫu của một nhóm ở `$W/evidence/AD-05/row3-workforce-group-classification.json`): (1) {X[extra]} trường chưa đối chiếu ở {X[extra_routes]} route đã quét (`intake_fields.id` của `engine/plans`; `qualification_revision` của `content-evidence/research-instructions`, `content-evidence/resolutions`, `studio/content-handoff`, đi qua `approved_mandate`) và {X[partial]} trường của `sandbox/commands` (`actor_key`, `details.schema_id`, `lines.allocation_id`), bảng xếp loại ở `$W/evidence/AD-05/row3-unchecked-fields-classification.json`: với mỗi trường, đọc trong handler cách nó được tra, gửi bản ghi thật của scope khác (cả đối tượng cha lẫn từng con với trường lồng), ghi lý do cho trường không chọn được bản ghi của scope khác; (2) {X[studio_routes]} thao tác sản xuất studio dưới `…/deliverables/<did>/studio/production/` và {X[new_fields_left]} trường `distribution.*` của `workforce/runs/<rid>/storyboard-edition` (cùng cần đường ống worker pool: fixture `pool` của `tests/test_registry.py`); (3) phần dở của dòng 8: các router ngoài `app/main.py`, phản hồi 422 của route ngoài xác thực; (4) nhánh «khối đúng được chấp nhận» của chính sách `review_plan_context`; (5) các đường workforce còn lại của dòng 4 và dòng 7; (6) các đường duyệt khác của dòng 2 và phần ghi tri thức giữa hai tenant. Sau (1) đến (3): đối chiếu năm tiêu chí của M3 ở mục 9, viết báo cáo đóng M3 nêu dòng nào còn thiếu và vì sao. Mỗi nhóm: từ chối ở mọi thao tác của nhóm, một phép đối chứng dương, chạy trên SQLite và PostgreSQL lab, hoặc ghi lý do vì sao một nhánh không áp dụng; ghi chép ngắn: mỗi lượt chỉ ghi vào trường 6, 10 và 15 của phiếu phần đã đổi của lượt đó. Kiểm đột biến: một thay đổi dùng `$W/tmp/code_mutate.py` (chỉ chạy SQLite: công cụ gỡ `AMC_TEST_PG`), nhiều thay đổi dùng `$W/tmp/r40_mutate_multi.py` (một tệp JSON cho mỗi thay đổi; vài thay đổi trong cùng một tệp thì mỗi tệp JSON một thay đổi); phép thử có hiệu lực ở nhánh PostgreSQL dùng `$W/tmp/code_mutate_pg.py <repo> <tệp phép thử> <spec.json> <log>` (giữ `AMC_TEST_PG`, chạy trong môi trường lab; tệp môi trường của lab không đặt biến này, phải `export AMC_TEST_PG=1` trong cùng một subshell); một lớp còn xanh nghĩa là còn lớp khác giữ, và ở PostgreSQL lớp đó có thể là RLS: ghi vết ngay câu tra để chứng minh (`$W/tmp/r45_probe_mutation.py`), chỉ bỏ thêm lớp ứng dụng khi vết cho thấy; ghi lại số lớp và dòng đỏ; tệp đặc tả phải được kiểm biên dịch trước khi chạy, giữ nguyên nhánh «không tìm thấy» của câu tra bị thay và mỗi lần chạy giữ một log riêng; chạy đột biến trước bộ mặc định. Route mới hoặc trường mã mới làm `tests/test_body_identifier_inventory.py` đỏ: khi đó quét route hoặc trường đó, hoặc ghi lý do, rồi mới sửa bảng ghim. Khâu chốt: `$W/tmp/test_run_close.py` với một tệp đặc tả JSON (mẫu `$W/tmp/r47.json`, dựng bằng `$W/tmp/r47_spec.py <r46.json> <classification json> <repo> <W> <out>`; sáu bộ đếm của mục 0 do bộ sinh đọc từ commit ghi sổ của lượt trước rồi cộng một; hai commit phép thử trong một lượt thì khai `code_commits`); quét bằng `$W/tmp/spec_scan.py`; đọc bản xem trước bằng `$W/tmp/r43_preview_rows.py <preview> <repo> <out>`; đếm ô của từng dòng bảng bằng `$W/tmp/r38_check_preview.py`; khi tệp phép thử đã có trong ma trận thì đặc tả phải khai `matrix_names_test`); văn bản sàn test phải giữ câu kết «Lý do ghi ở trường 11 của phiếu AD-05.»; chạy `--dry` và đọc bản xem trước rồi mới ghi. Bài học chỉ ghi khi đổi được hành động của lượt sau. Sau khi đổi `app/` hay `migrations/` thì chạy `auto_runtime_lock.py check` rồi `append --reason` trước phép thử phụ thuộc adapter, và nhánh PostgreSQL của các tệp liên quan. Lab: nếu máy khởi động lại giữa hai lượt thì đầu lượt phải `up` rồi `migrate` (hai container chạy với `--rm`). Không bao giờ để lệnh `env` đứng một mình trên một dòng. Dòng 6 chờ AD-52, dòng 5 chờ bộ nhận webhook. Chờ chủ dự án: XD-02 (đã đủ giá; chọn phương án; nếu D hoặc E thì khóa API, ngân sách, dữ liệu rời máy), AD-49, AD-50, AD-51, AD-52, AD-35 (hai brief, cách đọc câu cổng), đề xuất G-7, G-8 và G-9. Kế thừa: AD-44 (chạy lại ba phép thử trên một cơ sở dữ liệu trống ở lược đồ 27); `tests/check_*` với lược đồ 27 (AD-41); thứ tự nâng cấp (AD-45). |",
+  "| Lượt trước |": "| Lượt trước | Lượt định kỳ 2026-12-12, {started} đến {at}: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này). Quét nốt nhóm trường của route ủy quyền tri thức ({X[group_fields]} trường ở {X[group_routes]} route): {X[tested_47]} trường có phép thử đối chiếu trong hai phép thử âm mới của `{TEST}` (`{C[code]}`) — `previous_receipt`: biên nhận hàng đợi thật của tenant khác đưa làm giấy trước cho manifest của tenant này thì 404, cùng câu trả lời với một mã không tồn tại ở đâu; `target.campaign_id`, `target.brief_id`: campaign hoặc brief của scope khác đưa làm mục tiêu của manifest gắn campaign thì 409 ngay ở phép so cặp của handler, trước mọi câu tra; ở cả hai phép thử hai lần gửi cùng một mã lệnh đều bị từ chối và mã đó vẫn nhận đúng thân của mình sau đó (200). Kiểm đột biến trên `app/business_knowledge.py`, đã hoàn nguyên sau mỗi lần ({X[mutations]} lần chạy: {X[red_runs]} lần đỏ đúng chỗ, {X[green_runs]} lần còn xanh trên nhánh PostgreSQL, {X[broken_runs]} lần đặc tả hỏng, {X[duplicate_runs]} lần lặp nhánh SQLite): gỡ phạm vi ở câu tra `previous_receipt` (`s.get` thành câu tra thẳng theo `id`) thì đỏ trên SQLite ({X[m_receipt]} s; 409 «Prior receipt covers a different operation or snapshot» thay cho 404) và còn xanh trên PostgreSQL ({X[m_receipt_pg]} s: trong cùng một lần chạy chỉ nhánh SQLite đỏ; bảng `knowledge_commands` bật và buộc RLS với chính sách `knowledge_read`, nên câu tra không còn bộ lọc phạm vi vẫn không thấy biên nhận của tenant khác — đọc từ catalog `pg_class` và `pg_policies` của lab, chưa ghi vết ngay câu tra trong lượt này); gỡ phép so cặp `target` (`if expected != supplied` thành `if False`) thì đỏ trên cả hai nhánh ({X[m_target]} s trên SQLite, {X[m_target_pg]} s trên lab; 404 thay cho 409: lớp tra `describe` của `app/knowledge_target.py` giữ tiếp). {X[broken_runs]} lần chạy với đặc tả hỏng cho đỏ sai chỗ (`s.db.get` thay cho `s.get`: câu gửi mã ngẫu nhiên thành 500 trước khi phép thử tới phép so; đặc tả sửa thành câu tra thẳng kèm `or missing()` rồi chạy lại) và {X[duplicate_runs]} lần lặp nhánh SQLite dưới tên log có đuôi `-pg` vì chưa đặt cờ `AMC_TEST_PG`; các log này giữ lại, không tính là bằng chứng riêng. Không sửa mã sản phẩm. Bộ mặc định trên cây `{C[code]}`: {D[collected]} thu thập, {D[passed]} đạt, {D[skipped]} bỏ qua, 0 lỗi, {D[subtests]} subtest đạt ({sec} s); phép thử mới: SQLite {L[passed]} đạt ({Lsec} s), lab {P[passed]} đạt ({psec} s) |",
+  "**Checkpoint cho lượt kế": "**Checkpoint cho lượt kế (ghi lúc {at} ngày {T[today]}).** Việc ưu tiên: `AD-05`, {X[open_listed]} trường mã còn chưa đối chiếu của dòng 3 ({X[extra]} trường ở {X[extra_routes]} route đã quét và {X[partial]} trường của `sandbox/commands`) theo dòng «Việc kế»; khóa lượt kế lấy bằng mã `AD-05`. Không mở đầu bằng review (review tám lượt viết ở lượt 42; lần thứ sáu mở ở lượt {X[review8_run]}). Bắt đầu bằng: dòng «Việc kế», bảng xếp loại ở `$W/evidence/AD-05/row3-unchecked-fields-classification.json`, phép thử có sẵn của các route ở `$W/evidence/AD-05/row3-new-routes-existing-tests.json`, phần «Dòng thêm bởi AD-05» trong `docs/AMC-SECURITY-NEGATIVE-TEST-MATRIX.md`. Bước đầu: với mỗi trường, đọc cách handler tra nó; chỉ trường chọn được bản ghi của scope khác cần phép thử; mã định danh lạ trong phép thử phải là bản ghi thật của scope khác (mã ngẫu nhiên cũng cho 404 nhưng không chứng minh được phạm vi), với trường lồng gửi cả đối tượng cha lẫn từng con; chứng minh «không ghi gì» bằng quan sát qua API kèm đối chứng dương đã kiểm cả chiều dương. Việc dang: {X[new_fields_left]} trường `distribution.*` của `workforce/runs/<rid>/storyboard-edition` còn mở, chờ đường ống worker pool (cùng fixture với {X[studio_routes]} route sản xuất studio); cây sạch sau commit ghi sổ. Khâu chốt: `$W/tmp/test_run_close.py` với tệp đặc tả JSON (mẫu `$W/tmp/r47.json`), chạy `--dry` trước; sáu bộ đếm của mục 0 lấy bằng script từ dòng của lượt trước rồi cộng một; tham số đường dẫn viết dạng `<role>`; đột biến: `$W/tmp/code_mutate.py` chỉ chạy SQLite, `$W/tmp/code_mutate_pg.py` giữ `AMC_TEST_PG` cho phép thử có hiệu lực ở nhánh PostgreSQL; một lớp còn xanh trên PostgreSQL có thể do RLS, ghi vết ngay câu tra; một lần đỏ chỉ là bằng chứng khi vết đỏ đúng dòng phép so của phép thử; tệp đặc tả được kiểm biên dịch trước khi chạy; chạy trước bộ mặc định. Lab: `amc-auto-pg` đang chạy (lược đồ 27), `amc-auto-model` không chạy; nếu máy khởi động lại nữa thì đầu lượt phải `up` rồi `migrate`. Cảnh báo giữ lại: không để lệnh `env` đứng một mình, nó in toàn bộ biến môi trường gồm cả giá trị mật. Fingerprint runtime `APPROVED`. Điều kiện cần kiểm đầu lượt: `backup\\HEAD.txt` bằng `git rev-parse HEAD`. Điều kiện vận hành: đối chiếu dòng «Lịch» với thực tế; nếu ứng dụng báo tạm dừng mà không có lượt nào tới thì báo chủ dự án, không tự tạo lịch mới."
+ },
+ "counters": [
+  47,
+  47,
+  0,
+  10,
+  5,
+  14,
+  "Sau review quản trị lần thứ 5; review gần nhất ở đầu lượt 15:27 ngày 12/12/2026"
+ ],
+ "brief": {
+  "6. Scope": "Lượt {at} ngày {T[today]}: quét nốt nhóm trường của route ủy quyền tri thức ({X[group_fields]} trường ở {X[group_routes]} route): {X[tested_47]} trường có phép thử đối chiếu trong hai phép thử âm mới của `{TEST}` (`{C[code]}`) — `previous_receipt`: biên nhận hàng đợi thật của tenant khác đưa làm giấy trước cho manifest của tenant này thì 404, cùng câu trả lời với một mã không tồn tại ở đâu; `target.campaign_id`, `target.brief_id`: campaign hoặc brief của scope khác đưa làm mục tiêu của manifest gắn campaign thì 409 ngay ở phép so cặp của handler, trước mọi câu tra; ở cả hai phép thử hai lần gửi cùng một mã lệnh đều bị từ chối và mã đó vẫn nhận đúng thân của mình sau đó (200). Còn thiếu cho tiêu chí «mọi dòng thiếu có phép thử»: {X[unswept_after]} thao tác của dòng 3 và {X[unchecked_after]} trường mã, phần dở của dòng 8, nhánh «khối đúng được chấp nhận», các đường còn lại của dòng 1, 2, 4, 7.",
+  "10. Acceptance criteria": "Tiến độ lượt {at}: dòng 3 có {X[swept_after]} thao tác có phép thử và {X[reasoned_after]} thao tác đóng bằng lý do; chưa đạt tiêu chí «mọi dòng thiếu có phép thử» (còn {X[unswept_after]} thao tác của dòng 3 và {X[unchecked_after]} trường mã, phần dở của dòng 8 và các đường chưa quét của dòng 1, 2, 4, 7).",
+  "11. Test requirements": "Lý do số bỏ qua tăng thêm ở lượt {at}: {S[skipped_added]} biến thể nhánh PostgreSQL của `{TEST}` bỏ qua khi `AMC_TEST_PG` không đặt; nhánh đó đo riêng trên lab: {P[passed]} đạt ({psec} s); nhánh SQLite: {L[passed]} đạt ({Lsec} s). Trong phép thử biên nhận, mã ngẫu nhiên chỉ dùng để so câu trả lời, còn phạm vi chứng minh bằng biên nhận thật của tenant khác kèm phép đối chứng dương. Kiểm đột biến trên `app/business_knowledge.py`, đã hoàn nguyên sau mỗi lần ({X[mutations]} lần chạy: {X[red_runs]} lần đỏ đúng chỗ, {X[green_runs]} lần còn xanh trên nhánh PostgreSQL, {X[broken_runs]} lần đặc tả hỏng, {X[duplicate_runs]} lần lặp nhánh SQLite): gỡ phạm vi ở câu tra `previous_receipt` (`s.get` thành câu tra thẳng theo `id`) thì đỏ trên SQLite ({X[m_receipt]} s; 409 «Prior receipt covers a different operation or snapshot» thay cho 404) và còn xanh trên PostgreSQL ({X[m_receipt_pg]} s: trong cùng một lần chạy chỉ nhánh SQLite đỏ; bảng `knowledge_commands` bật và buộc RLS với chính sách `knowledge_read`, nên câu tra không còn bộ lọc phạm vi vẫn không thấy biên nhận của tenant khác — đọc từ catalog `pg_class` và `pg_policies` của lab, chưa ghi vết ngay câu tra trong lượt này); gỡ phép so cặp `target` (`if expected != supplied` thành `if False`) thì đỏ trên cả hai nhánh ({X[m_target]} s trên SQLite, {X[m_target_pg]} s trên lab; 404 thay cho 409: lớp tra `describe` của `app/knowledge_target.py` giữ tiếp). {X[broken_runs]} lần chạy với đặc tả hỏng cho đỏ sai chỗ (`s.db.get` thay cho `s.get`: câu gửi mã ngẫu nhiên thành 500 trước khi phép thử tới phép so; đặc tả sửa thành câu tra thẳng kèm `or missing()` rồi chạy lại) và {X[duplicate_runs]} lần lặp nhánh SQLite dưới tên log có đuôi `-pg` vì chưa đặt cờ `AMC_TEST_PG`; các log này giữ lại, không tính là bằng chứng riêng.",
+  "14. Required evidence": "Thêm ở lượt {at}: `$W/logs/AD-05ab-sqlite.log`, `AD-05ab-postgres.log`, `AD-05ab-ruff.log`, `AD-05ab-default.log`, {X[mutation_logs]} tệp `AD-05ab-mutation-*.log` ({X[red_runs]} lần đỏ đúng chỗ, {X[green_runs]} lần còn xanh trên nhánh PostgreSQL, {X[broken_runs]} lần đặc tả hỏng, {X[duplicate_runs]} lần lặp nhánh SQLite), `AD-05ab-rls-catalog.log` (cờ RLS và tên chính sách của hai bảng `knowledge_commands`, `knowledge_snapshots` ở lab), hai phép thăm dò `AD-05ab-probe1.log` và `AD-05ab-probe2.log`; `$W/evidence/AD-05/` giữ `row3-unchecked-fields-classification.json` (bảng xếp loại, dựng lại bởi `r47_classify.py`), {X[mutation_specs]} tệp `r47-mutation-*.json` và bản sao của `r47_classify.py`, `r47_spec.py`, `r47.json`.",
+  "15. Stop, rollback, handoff": "Bàn giao từ lượt {at}: AD-05 giữ IN_PROGRESS; lượt {X[next_run]} làm {X[open_listed]} trường mã còn chưa đối chiếu của dòng 3 theo dòng «Việc kế», không mở đầu bằng review (lần thứ sáu mở ở lượt {X[review8_run]}); {X[new_fields_left]} trường `distribution.*` của route sửa storyboard chờ đường ống worker pool; lab đang chạy, container mô hình không chạy."
+ },
+ "journal": "| 2026-12-12, {started} đến {at} | AD-05 | `AD-05` giữ IN_PROGRESS. Quét nốt nhóm trường của route ủy quyền tri thức ({X[group_fields]} trường ở {X[group_routes]} route): {X[tested_47]} trường có phép thử đối chiếu trong hai phép thử âm mới của `{TEST}` (`{C[code]}`) — `previous_receipt`: biên nhận hàng đợi thật của tenant khác đưa làm giấy trước cho manifest của tenant này thì 404, cùng câu trả lời với một mã không tồn tại ở đâu; `target.campaign_id`, `target.brief_id`: campaign hoặc brief của scope khác đưa làm mục tiêu của manifest gắn campaign thì 409 ngay ở phép so cặp của handler, trước mọi câu tra; ở cả hai phép thử hai lần gửi cùng một mã lệnh đều bị từ chối và mã đó vẫn nhận đúng thân của mình sau đó (200). Kiểm đột biến trên `app/business_knowledge.py`, đã hoàn nguyên sau mỗi lần ({X[mutations]} lần chạy: {X[red_runs]} lần đỏ đúng chỗ, {X[green_runs]} lần còn xanh trên nhánh PostgreSQL, {X[broken_runs]} lần đặc tả hỏng, {X[duplicate_runs]} lần lặp nhánh SQLite): gỡ phạm vi ở câu tra `previous_receipt` (`s.get` thành câu tra thẳng theo `id`) thì đỏ trên SQLite ({X[m_receipt]} s; 409 «Prior receipt covers a different operation or snapshot» thay cho 404) và còn xanh trên PostgreSQL ({X[m_receipt_pg]} s: trong cùng một lần chạy chỉ nhánh SQLite đỏ; bảng `knowledge_commands` bật và buộc RLS với chính sách `knowledge_read`, nên câu tra không còn bộ lọc phạm vi vẫn không thấy biên nhận của tenant khác — đọc từ catalog `pg_class` và `pg_policies` của lab, chưa ghi vết ngay câu tra trong lượt này); gỡ phép so cặp `target` (`if expected != supplied` thành `if False`) thì đỏ trên cả hai nhánh ({X[m_target]} s trên SQLite, {X[m_target_pg]} s trên lab; 404 thay cho 409: lớp tra `describe` của `app/knowledge_target.py` giữ tiếp). {X[broken_runs]} lần chạy với đặc tả hỏng cho đỏ sai chỗ (`s.db.get` thay cho `s.get`: câu gửi mã ngẫu nhiên thành 500 trước khi phép thử tới phép so; đặc tả sửa thành câu tra thẳng kèm `or missing()` rồi chạy lại) và {X[duplicate_runs]} lần lặp nhánh SQLite dưới tên log có đuôi `-pg` vì chưa đặt cờ `AMC_TEST_PG`; các log này giữ lại, không tính là bằng chứng riêng. Không gọi mô hình (container mô hình không chạy). | `{C[code]}` (phép thử), commit ghi sổ của lượt này | Bộ mặc định trên cây `{C[code]}`: {D[collected]} thu thập, {D[passed]} đạt, {D[skipped]} bỏ qua, 0 lỗi, 0 xfail, {D[subtests]} subtest đạt ({sec} s); phép thử mới: SQLite {L[passed]} đạt ({Lsec} s), lab {P[passed]} đạt ({psec} s); `$W/logs/AD-05ab-*` | Lượt {X[next_run]}: các trường mã còn chưa đối chiếu của dòng 3 |",
+ "measure": "| Bộ mặc định, cây `{C[code]}`, lượt {at} ngày {T[today]} | {D[passed]} đạt, {D[skipped]} bỏ qua, 0 lỗi, 0 xfail, {D[subtests]} subtest đạt ({sec} s); thu thập {D[collected]}. `{TEST}` SQLite {L[passed]} đạt ({Lsec} s), với `AMC_TEST_PG=1` trên lab: {P[passed]} đạt ({psec} s); {X[mutations]} lần chạy đột biến trên `app/business_knowledge.py`: {X[red_runs]} lần đỏ đúng chỗ, {X[green_runs]} lần còn xanh trên nhánh PostgreSQL, {X[broken_runs]} lần đặc tả hỏng, {X[duplicate_runs]} lần lặp nhánh SQLite |",
+ "lessons": [
+  "Một đặc tả đột biến phải giữ nguyên nhánh «không tìm thấy» của câu tra bị thay: ở lượt {T[run]} thay `s.get` bằng `s.db.get` làm cả mã không tồn tại thành 500, nên phép thử đỏ sai chỗ (ở câu gửi mã ngẫu nhiên, trước khi tới phép so của phép thử); dạng tương đương chỉ gỡ phạm vi là câu tra thẳng theo `id` kèm `or missing()`. Trước khi coi một lần đỏ là bằng chứng, đọc trong vết đúng dòng phép thử đã đỏ và câu trả lời trong phép so.",
+  "`$W/tmp/code_mutate_pg.py` giữ `AMC_TEST_PG` nhưng tệp môi trường của lab không đặt biến này: phải `export AMC_TEST_PG=1` trong cùng một subshell, nếu không lần chạy lặp lại nhánh SQLite (kết quả «1 failed, 1 passed, 2 skipped» y như lần chạy SQLite) dưới tên log có đuôi `-pg`; đổi tên log đó và chạy lại, không xóa."
+ ],
+ "matrix_names_test": true
+}

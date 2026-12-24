@@ -1,0 +1,4 @@
+tree 24b7299+page uncommitted=4 | browser journey tests/browser_billing.py (three journeys) on the NEW page (final page files, heading of the credit form added), AMC_TEST_PG unset, started 06:19:14 on 2026-12-16
+...                                                                      [100%]
+3 passed in 35.44s
+pytest exit=0

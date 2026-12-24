@@ -1,0 +1,24 @@
+{
+  "refused": {
+    "stale_revision": 412,
+    "other_digest": 412,
+    "editor_signs": 404
+  },
+  "approvals": {
+    "measurement": {
+      "receipt": "6259cb8a-46ee-4705-8b56-77ad367e8b12",
+      "actor": "ecf7e80a-de4e-49d1-9b66-31d4b66d9fd8",
+      "note": "Đối chiếu từng trường với đề xuất của Studio cho dữ kiện đã duyệt."
+    },
+    "research": {
+      "receipt": "9dd6e62b-247d-4e43-af1d-8657548e0a3c",
+      "actor": "ecf7e80a-de4e-49d1-9b66-31d4b66d9fd8",
+      "note": "Đối chiếu từng trường với đề xuất của Studio cho dữ kiện đã duyệt."
+    },
+    "strategy": {
+      "receipt": "bdf5c01d-e33e-482f-b071-6e3111aed82d",
+      "actor": "ecf7e80a-de4e-49d1-9b66-31d4b66d9fd8",
+      "note": "Đối chiếu từng trường với đề xuất của Studio cho dữ kiện đã duyệt."
+    }
+  }
+}

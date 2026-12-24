@@ -1,0 +1,54 @@
+ok | facts file: run 96, item AD-60, 0 model calls, code ecc2f15 on top of 9695402, 5 of 5 mutations killed (4 + 1), 0 BUSY lines, hold minutes measured from the write time
+ok | counters increment total/progressed/since-8/since-32; failed and without-lock kept
+ok | folded tally file equals the unfolded line count (no BUSY line in this run)
+ok | HEAD is the records commit on main directly above the code commit, which sits on the previous records commit; tree clean
+ok | backup/HEAD.txt equals HEAD
+ok | records commit touches ledger, archive and lessons only (no code)
+ok | code commit holds exactly the 9 files named in the facts and adds 759 lines
+ok | default suite log: clean tree of the code commit, exit 0, 754 passed, 470 skipped, 43 subtests, no FAILED line, ended 17:12
+ok | lab-final 42 passed, lab run two 42 passed, sqlite-6 21 passed 22 skipped, red log 4 failed 4 skipped, mutation logs 4 of 5 and 1 of 1 with the tree restored
+ok | runtime lock file at HEAD: 212 fingerprints, newest equals the facts and the prefix of the records commit message, before it the draft of this run, before it 84cea00c2f91
+ok | widths 10 ok and 0 narrow, inventory 1 passed, lab versions show the influence line at [1, 2, 3, 4, 5], each fingerprint recorded before its migrate, the draft objects removed in between
+ok | «Lượt trước» names run 96, AD-60 in progress, the part four code, both arms, 5/5 mutations, the new floor, enabled 1 active
+ok | counter «Lượt đã lấy khóa, tính dồn» = 96
+ok | counter «Trong đó có tiến triển» = 95
+ok | counter «Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng» = 1
+ok | counter «Lượt BUSY hoặc BLOCKED: không có khóa» = 20
+ok | counter «Lượt có tiến triển từ review 8 gần nhất» = 6
+ok | counter «Lượt có tiến triển từ lần rà 32 gần nhất» = 30
+ok | counter note still names review 11 at 09:50
+ok | AD-60 15-field sheet sits in ledger section 8 after the AD-35 sheet and right before ## 9
+ok | fields 9, 10, 11, 14, 15 grew as the facts say, measured on Git; fields 10 and 11 inside the caps 700 and 500; all other fields unchanged
+ok | the five grown fields start with the old text of the field (appended, not rewritten)
+ok | sheet field 10 carries the part four progress and the defect found by the lab, field 11 the test results, field 15 the handoff to run 97
+ok | field 9 names the measured structure of part four (1 table, 3 policies, 4 trigger functions and the staff lookup function, 9 SQLite guards, 5 routes with one write except each)
+ok | «Lịch» reports enabled 1 active at run 96, eighth consecutive, 96/95 in words, 20 without lock, checked 16:22, #12 at run 98, rà 32 at 97
+ok | «Lab»: measured at this run, PR & Influence line at level 5, versions log named, the two migrates of run 96, then the text of run 95 onward identical
+ok | «Fingerprint runtime»: the new fingerprint at its append time with 212, then the draft fingerprint of this run, then the run-95 fingerprint, 210 marked as of that time, the rest kept
+ok | «Sàn test»: new floor on the clean tree of the code commit, +4 passed +4 skipped, «Trước đó» chain kept in the shape of run 95
+ok | «Kiểm thử»: new floor, rest of the row identical
+ok | «Milestone» row: one stale clause corrected (AD-56 closed at L3 at 00:36 on 14/12/2026), everything else identical
+ok | ledger: exactly 22 lines changed, each under a prefix the closing script names, and one line added (the risk row)
+ok | section 7: 62 items, DONE 23, OPEN 35, IN_PROGRESS 1, BLOCKED-OWNER 3; AD-60 row IN_PROGRESS with the part four note; all other rows identical
+ok | «Chờ chủ dự án» row identical to HEAD~1 (no new owner question in this run)
+ok | section 9 (M3 block) unchanged
+ok | sections 1, 3, 4, 5, 6 and 10 byte-identical to HEAD~1
+ok | section 11: the MKT-14 row names the part four code and keeps its remaining risk text
+ok | section 11: one new risk row, right after the two-hour rule row, four cells, about the support desk lookup (read in code, not reproduced on the lab)
+ok | «Hạng mục đang làm»: AD-60 in progress, the code of parts one to four named, the part two mutation count brought up to date, run 97 writes part five
+ok | «Việc kế»: the owner list names XD-01, AD-40 and G-10 as the «Chờ chủ dự án» row does, part five is the next work, the old part four clause gone, the rest identical
+ok | «Kế tiếp» ends with the run 96 segment
+ok | checkpoint: run 97 takes the lock as AD-60 and writes part five, the new lesson number, the staff lookup rule, PR & Influence at level 5, schedule 95 and 96, check at 97
+ok | journal row sits on top of the former top row (run 95)
+ok | journal row: 6 cells; names the code commit, 759 lines in 9 files, the first lab run red because of a product defect and a test bug, four red SQLite runs caused by the test, 42 lab, 5/5 mutations, the default suite, the read-only ledger reader
+ok | one design decision sits on top of part B, then the former top row (the decision of run 95)
+ok | archive: exactly 4 added lines (journal, decision, two measurement rows) and nothing else changed
+ok | default suite measurement row: 1224 collected, 754 passed, 470 skipped, 43 subtests, 745,82 s, newest fingerprint with 212 keys after the draft fingerprint
+ok | lab/sqlite measurement row: lab final and lab run two, red 4 failed 4 skipped in 9.89 s, widths 10, mutations 5 of 5 with the reason of the rerun
+ok | lessons: 144 numbered, the new one is number 144 about the role lookup of another member under the writer's RLS (run 96), every other line identical
+ok | token scan clean (the token lives only in the run-begin record)
+ok | release log clean, own token matched, no lock left, released 17:18:11 after 55 minutes
+ok | close receipt of run 96 equals the release log and carries the run 96 heading
+ok | guard clean: counters, 62 items, DONE 23, 6 protected sections identical, the five changed sections, archive +4, diff scan clean
+ok | shape check: 3 files, 0 unterminated rows, the new archive row has 6 cells
+RESULT: 53 ok, 0 failed

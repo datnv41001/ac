@@ -1,0 +1,5 @@
+tree f563d75 uncommitted=8 | identifier inventory alone (SQLite), started 15:45:37
+.                                                                        [100%]
+1 passed in 0.42s
+pytest exit=0
+ended 15:45:41

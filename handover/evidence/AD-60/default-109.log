@@ -1,0 +1,21 @@
+tree aa8953a uncommitted=0 | default suite (SQLite), AMC_TEST_PG unset, started 08:35:49 on the clean tree of the item commit (withdrawal path)
+.........ssssssssssssss............................................s.s.s [  5%]
+s.s.s.s.s..s.s.s....ssss..ss.s.......s.s.s.s.ss.ssss.................... [ 11%]
+ssssssssssssssssssss..ss..............s.s.....s...s.s..ssssssssssssssss. [ 17%]
+...............s..............s.s.s..s......s..s.s.s.ss...s.s.ss.s.s.s.s [ 23%]
+.ssss.s..s.s.s.ss.s.s.ss....s.....sss...ss..s.s.s.s.ss.....s.s...ss.s..s [ 29%]
+.................s.s.sss.s.s.sssssssssssssss..................ssssss.s.. [ 34%]
+ss....ssss.s..s.ss....s...s....s.s.s..s..s...s.s.s.ss.s.s.s.s.s.s.s.s.s. [ 40%]
+s.s.s.s.s.s.s.s.s.s.s.s.s.ssssss.s.s.s.s.s.s.s.s.s.s.s...sss.s.s.s.s.sss [ 46%]
+.s...sss...sss.ss.s......s.s.s.s.s.........ss........................... [ 52%]
+.s.......sssssssss....s.sss.s...s.ssssssssssssssssssssssssssss.ssss..ss. [ 58%]
+......s...................sss.s..............s.s.s.s.s.ssssssss..s.s.s.s [ 63%]
+ssssss....ssss............ssssssss.s.sss.s.ss.s.s.s.ss.s.sss.ss.s.ss.... [ 69%]
+......s..s..s........................sssss................ssss..ss.ssss. [ 75%]
+s...................s...sssssssss.............sssssssssssssss........... [ 81%]
+.........................ssssss......................................... [ 87%]
+.................s..s.s.ss.s.s.ss.s.s.s.s.ss..sssss.s.s.ssssssssss.ss.ss [ 93%]
+sss.s.s.s.ssssssss...........................................s.s.ss..ss.s..s.s.s.s.s.s                [100%]
+761 passed, 477 skipped, 43 subtests passed in 2298.86s (0:38:18)
+pytest exit=0
+suite end 09:14:28

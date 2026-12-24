@@ -1,0 +1,135 @@
+{
+  "runs": 3,
+  "states": {
+    "awaiting_qa": 3
+  },
+  "completed": 3,
+  "completion_rate": 1.0,
+  "attempts": 9,
+  "failed_attempts": 0,
+  "tokens": {
+    "in": 7612,
+    "out": 1038,
+    "per_run": [
+      {
+        "number": 1,
+        "in": 2536,
+        "out": 360
+      },
+      {
+        "number": 2,
+        "in": 2538,
+        "out": 331
+      },
+      {
+        "number": 3,
+        "in": 2538,
+        "out": 347
+      }
+    ]
+  },
+  "latency_s": {
+    "per_call": {
+      "n": 9,
+      "min": 2.562,
+      "mean": 4.443,
+      "max": 8.844
+    },
+    "per_skill": {
+      "c3_skills_director": {
+        "n": 3,
+        "min": 2.562,
+        "mean": 3.11,
+        "max": 4.157
+      },
+      "c3_skills_research": {
+        "n": 3,
+        "min": 2.844,
+        "mean": 3.5,
+        "max": 4.734
+      },
+      "c3_skills_strategy": {
+        "n": 3,
+        "min": 5.219,
+        "mean": 6.719,
+        "max": 8.844
+      }
+    },
+    "per_run": {
+      "n": 3,
+      "min": 17.64,
+      "mean": 20.411,
+      "max": 24.844
+    }
+  },
+  "review": {
+    "needs_edit": 3,
+    "needs_edit_rate": 1.0,
+    "quality_issues": 7,
+    "quality_issue_reasons": {
+      "repetition": 7
+    },
+    "findings_by_outcome": {
+      "editorial": 12,
+      "needs_correction": 3,
+      "unresolved": 15,
+      "verified": 21
+    },
+    "runs_with_open_findings": [
+      1,
+      2,
+      3
+    ],
+    "fields_equal_to_studio_suggestion": {
+      "1": 5,
+      "2": 5,
+      "3": 5
+    },
+    "staff_fields": [
+      11
+    ]
+  },
+  "agreement": {
+    "input_versions": {
+      "c3_skills_director": 1,
+      "c3_skills_research": 1,
+      "c3_skills_strategy": 2
+    },
+    "request_versions": {
+      "c3_skills_director": 1,
+      "c3_skills_research": 1,
+      "c3_skills_strategy": 2
+    },
+    "same_input_in_every_run": false,
+    "fields": 14,
+    "distinct_values": {
+      "c3_skills_director.primary_assignment": 1,
+      "c3_skills_director.secondary_assignment": 1,
+      "c3_skills_research.buyer_problem": 2,
+      "c3_skills_research.evidence_needed": 2,
+      "c3_skills_research.research_question": 1,
+      "c3_skills_research.segment": 2,
+      "c3_skills_research.source_ids": 1,
+      "c3_skills_strategy.channel_choice": 1,
+      "c3_skills_strategy.measurable_action": 2,
+      "c3_skills_strategy.measurement_method": 3,
+      "c3_skills_strategy.positioning": 1,
+      "c3_skills_strategy.rationale": 1,
+      "c3_skills_strategy.source_ids": 1,
+      "c3_skills_strategy.test_hypothesis": 1
+    },
+    "same_in_every_run": [
+      "c3_skills_director.primary_assignment",
+      "c3_skills_director.secondary_assignment",
+      "c3_skills_research.research_question",
+      "c3_skills_research.source_ids",
+      "c3_skills_strategy.channel_choice",
+      "c3_skills_strategy.positioning",
+      "c3_skills_strategy.rationale",
+      "c3_skills_strategy.source_ids",
+      "c3_skills_strategy.test_hypothesis"
+    ],
+    "identical_returns": false
+  },
+  "model_values_in_preview": 1
+}

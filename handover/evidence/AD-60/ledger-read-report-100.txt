@@ -1,0 +1,67 @@
+A. SAFETY
+- No stop request is in effect. L5: "**Trạng thái lịch: ĐANG CHẠY.**" The same line holds the rule: "dòng này được đổi thành `YÊU CẦU DỪNG` kèm lý do và thời điểm. Lượt nào đọc thấy thì không phát triển nữa, chỉ báo "CẦN CHỦ DỰ ÁN TẠM DỪNG LỊCH"". L149: dừng "khi dòng trạng thái ở đầu sổ ghi yêu cầu dừng của chủ dự án".
+- L31: "| Blocker | Không (mục 11) |"; blocker table L443: "| — | Chưa có | — | — | — |". No new blocker affecting many items; newest is L437 (support `assign_ticket` role lookup, "Mở từ lượt 96 … chưa tái hiện trên lab", one module). L436 lock rule: khóa quá 60 phút "thì chốt ngay bằng `$W/tmp/r98.py`" (L64).
+- BLOCKED instructions: L131 "Khóa quá hai giờ: … báo "BLOCKED — khóa cũ cần xác nhận thu hồi""; L135 "ghi `BLOCKED-OWNER` kèm lý do". L69 (twice): "không tự tạo lịch mới"; kiểm "bằng `automation_check.py` ở đầu lượt 100".
+
+B. COUNTERS AND SCHEDULE (verbatim L55-60)
+"| Lượt đã lấy khóa, tính dồn | 99 | Không |"
+"| Trong đó có tiến triển | 97 | Không |"
+"| Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng | 2 | Không |"
+"| Lượt BUSY hoặc BLOCKED: không có khóa | 27 | Không |"
+"| Lượt có tiến triển từ review 8 gần nhất | 0 | Sau review quản trị lần thứ 12; review gần nhất ở đầu lượt 22:04 ngày 14/12/2026 |"
+"| Lượt có tiến triển từ lần rà 32 gần nhất | 0 | Chỉ sau một lần rà 32; review 8 không đổi số này |"
+"| Lịch |" (L27): "Lời gọi vẫn trùng khít với bản sao (lần kiểm gần nhất 14/12/2026 lúc 21:37). Ứng dụng báo `enabled` 1, trạng thái `active` ở đầu lượt 98 và lượt 99 (lượt 99 mở lúc 21:37, 9 phút sau khi lượt 98 nhả khóa lúc 21:28:17), lượt thứ mười một liên tiếp báo hoạt động trở lại. Chín mươi chín lượt định kỳ có khóa … chín mươi bảy lượt có tiến triển và hai lượt có khóa mà không ra kết quả kiểm chứng (lượt 13:13 ngày 13/12/2026 và lượt 18:51 ngày 14/12/2026); hai mươi bảy lượt không có khóa; review 8 gần nhất … (lần thứ 12), lần thứ 13 mở ở đầu lượt 107 …; lần rà 32 gần nhất … (lần thứ ba), lần kế ở đầu lượt 131 …" (last two parentheses: "mỗi lượt thất bại hoặc không có khóa dời thêm một lượt").
+
+C. ITEM STATUS
+Section 7 has 62 item rows (AD-00..AD-61): DONE 23, OPEN 35, IN_PROGRESS 1 (AD-60), BLOCKED-OWNER 3 (AD-35, AD-49, AD-50); no BLOCKED-TECHNICAL/DROPPED. Matches L463.
+AD-59 (L235, full): "| AD-59 | 3 · SAA-05, phần ngoài tín hiệu nghiệm thu: nhà cung cấp thanh toán, hóa đơn, thuế, hoàn tiền, tính tiền theo tỷ lệ, nhắc nợ, dùng thử và tín dụng, bảng điều khiển gói của người vận hành; nối cổng cấp việc vào đường điều phối thật | Mỗi phần có phép thử và trang cho đúng người nhận khi bắt đầu; mở ở lượt 15:21 ngày 13/12/2026 khi kết thúc giai đoạn bốn module, theo quy tắc ở mục 9 | OPEN |"
+AD-60 (L236-237, elided): "| AD-60 | 3 · MKT-14, phần ngoài tín hiệu nghiệm thu: nghiên cứu và chọn KOL, media list, … hợp đồng, giá và thù lao KOL, hậu cần sự kiện, đo lường; nối lượt «bàn giao» của brief vào đường bàn giao hay đường điều phối thật | … mở bằng phiếu 15 trường ở mục 8 ở lượt 92 (11:12 ngày 14/12/2026), trước khi viết mã; … lượt 93: mã phần một … `7f27941`); lượt 94: mã phần hai … `08940d2`); lượt 95: mã phần ba … `2d4fb97`); lượt 96: mã phần bốn … `ecc2f15`); lượt 97: mã phần năm … `26253da`); còn giao diện phần một đến năm, tài liệu và đóng L3 | IN_PROGRESS |"
+
+D. THE NEXT WORK
+"Hạng mục đang làm" (L19, elided): "`AD-60` đang làm (IN_PROGRESS; phiếu 15 trường ở mục 8 lập trước khi viết mã ở lượt 11:12 ngày 14/12/2026): năm phần theo các bước của WF-15 — … Mã phần một … `7f27941` … phần hai … `08940d2` … phần ba … `2d4fb97` … phần bốn … `ecc2f15` … phần năm … `26253da` …; còn giao diện phần một đến năm, tài liệu `docs/INFLUENCE-OPERATIONS.md` và đóng ở mức L3 trong lab. … Việc kế: lượt 100 lấy khóa bằng mã `AD-60` và làm trang `#/influence` của cả năm phần theo bảng màn hình ↔ route ↔ vai (review 8 lần thứ 12), rồi tài liệu `docs/INFLUENCE-OPERATIONS.md` và đóng ở mức L3 trong lab. `AD-35` chờ chủ dự án (AD-49, cách đọc câu cổng) |"
+"Việc kế" row (L20), last sentence: "Việc kế: lượt 100 lấy khóa bằng mã `AD-60` và làm trang `#/influence` của cả năm phần (mã phần một ở `7f27941`, phần hai ở `08940d2`, phần ba ở `2d4fb97`, phần bốn ở `ecc2f15`, phần năm ở `26253da`), rồi tài liệu `docs/INFLUENCE-OPERATIONS.md` và đóng `AD-60` ở mức L3 trong lab (chạy lại toàn bộ hành trình và bộ PostgreSQL đầy đủ), rồi AD-59 theo review 8 lần thứ 12; đề xuất G-10 chờ chủ dự án; `AD-61` xếp sau nhóm đó trừ khi chủ dự án đổi."
+Checkpoint (L64-66, elided): "**Checkpoint cho lượt kế (ghi lúc 22:04 ngày 14/12/2026).** Việc ưu tiên: lượt 100 lấy khóa bằng mã `AD-60` (đang IN_PROGRESS; mã phần một ở `7f27941`, … `26253da`, `influence_versions=[1, 2, 3, 4, 5, 6]`) và làm trang `#/influence` của cả năm phần (hai lần review đã viết ở lượt 99 …; mẫu: `$W/tmp/r78.py` …, `$W/tmp/r64.py`). … Bắt đầu bằng: phiếu `AD-60` ở mục 8, quyết định thiết kế ở lưu trữ phần B, `$W/tmp/r78.py` …, `$W/tmp/r97.py` (mẫu lượt viết mã của một hạng mục đã mở), `$W/tmp/r98.py` (lượt chốt ngắn khi khóa quá hạn), trang `#/quotes` và `#/contracts` của `app/static` (mẫu trang của hạng mục đã mở)."
+Run 100 first, per checkpoint:
+- (0) Read `date` right after taking the lock, after each step, and when a background agent answers; over 60 minutes, close at once with `$W/tmp/r98.py`.
+- (1) BEFORE drawing: read mục 9, sheet AD-60 (mục 8), design decisions (archive B), `AGENTS.md`; build the screen ↔ route ↔ role table from server code for the 29 routes of `app/influence_execution.py`, then draw the page and write expectations from that table.
+- (2) Open the sheet and sixth decision for each part's closing acceptance journey; page `#/influence` of all five parts (Chromium 1440/820/390 px, light and dark, keyboard; import fixture `client` from `tests/browser_c3_content_gate.py`; wait out animations under reduced motion).
+- (3) Docs `docs/INFLUENCE-OPERATIONS.md` per `docs/PR16-ONBOARDING.md`, update MKT-14 line, close AD-60 at L3 in lab (re-run all Chromium journeys and full PostgreSQL suite).
+- Priority sentence above: take the lock with code `AD-60`, do the `#/influence` page first, docs and close L3 after.
+
+E. RULES (pages under `app/static` + Chromium journeys)
+- Widths: L64 "hành trình Chromium ở 1440 px, 820 px và 390 px"; L139 "1440 px (chuột), 820 px (máy tính bảng) và 390 px (cảm ứng mô phỏng) vào `$W/evidence/<mã>/`".
+- Light/dark: L64, L139 "sáng và tối". Keyboard: L64 "bằng bàn phím"; L139 "duyệt được bằng bàn phím".
+- Fixture: L64/L68 "import fixture `client` của `tests/browser_c3_content_gate.py`" so "fixture `api` nhận cơ sở dữ liệu tệp".
+- Reduced motion: L64 "đợi hết animation"; L69 "đợi tới khi không còn animation đang chạy rồi mới đọc kiểu".
+- Caps: L65 "tối đa 700 ký tự ở trường 10 và 500 ký tự ở trường 11 mỗi lượt; đối chiếu trường 10 và trường 11 với tệp phép thử bằng lệnh trước khi viết «Chưa làm»; chỉ ghi «có lỗi» sau khi phép thử đỏ trên mã cũ".
+- Default suite: L140 "Toàn bộ bộ mặc định khi có thay đổi mã … `env -u AMC_TEST_PG "$PY" -m pytest -q -p no:cacheprovider`"; L67 "commit tệp hạng mục rồi chạy bộ mặc định trên cây sạch ở tiến trình nền nhưng chờ bằng vòng lặp foreground"; close run re-runs journeys + full PostgreSQL suite (L64).
+- Fingerprint: L68 "sau khi đổi `app/` hay `migrations/`: `auto_runtime_lock.py check`, và nếu `APPROVABLE` thì `append --reason` (tệp dưới `app/static` không nằm trong fingerprint: lượt 78 đổi giao diện mà không ghi fingerprint mới)" — so app/static is NOT in the fingerprint; L69 "ghi fingerprint runtime của cây trước khi chạy `migrate`".
+- Commit: L67 "tệp của hạng mục (mã, migration, phép thử, tài liệu module) commit riêng trước guard"; L143 "chỉ đúng các tệp của hạng mục"; ruff first (L65/L137).
+- Guard script: L67 "guard trước commit ghi sổ dùng `$W/tmp/r72_guard.py`"; run templates L64/L66: `$W/tmp/r78.py` (UI-only, opened item), `$W/tmp/r64.py`, `$W/tmp/r97.py` (code of opened item), `$W/tmp/r98.py` (short close).
+
+F. SHEET OF AD-60
+Heading (L278): "### AD-60 · MKT-14 ngoài tín hiệu nghiệm thu trong sandbox: nghiên cứu và danh sách chọn KOL/phương tiện, bản thảo với kiểm «giữ đúng phạm vi», hồ sơ thỏa thuận, hậu cần sự kiện và đo lường"; L280 "Phiếu mở lúc 11:12 ngày 14/12/2026, trước khi viết mã."
+1 Task ID (L286): lock code `AD-60`; labels AD-60a/b only in logs/evidence.
+2 Background (L287-288): MKT-14's 7 parts, WF-15 steps; role still specification_only; AD-09 did the brief signal; 0 routes/tables for the five new parts.
+3 Business objective (L289): coordinator runs rest of WF-15 per brief, traceable; client contact approves without editing; product sends/signs/pays nothing.
+4 Canonical references (L290): spec lines 121/168, breakdown 25/72/128, master instructions, catalogs, AD-09 sheet, `docs/PR16-ONBOARDING.md`.
+5 Baseline (L291): `main` at `b7aa6ab1ebfa89a746468a75ff35da73c60cb33c` (10:47 14/12/2026); floor from `9f537d1`.
+6 Scope (L292-293): five parts plus handover link; each with tests, inventory, mutations, UI on `#/influence`, docs.
+7 Non-scope (L294): no outbound send/contact, no real signing/payment, no scraping, no model drafts, schema 27 unchanged, no frozen files.
+8 Functional requirements (L295-296): prefix `/api/tenants/<tenant_id>/influence/briefs/<brief_id>/…`; brief must be `handed_over` else 409; version+digest rules; audit per write.
+9 Technical constraints (L297-299): migrations v2..v6, fingerprint BEFORE migrate, no `FOR UPDATE` parent rows, read view before commit, per-route `except DBAPIError`.
+10 Acceptance criteria (L300-302, 3 parts): ends "Tiến độ lượt 18:37 … (`26253da`): phần năm đạt trọn … 4/4 đột biến bị bắt; cổng mức 6). Chưa làm: giao diện phần một đến năm, tài liệu module và đóng L3. |"; also "Đóng khi đủ, tối đa L3 trong lab."
+11 Test requirements (L303-304, 2 parts): "`tests/test_influence_execution.py` … Giao diện `tests/browser_influence_execution.py` (import `client` từ `tests/browser_c3_content_gate.py`, ngoài bộ mặc định)." … ends "bộ mặc định 1232 thu thập (758 đạt, 474 bỏ qua, +4/+4); fingerprint `f10c9a788240`."
+12 Security (L305): RLS ENABLE+FORCE, 404 cross tenant/client, editor-only writes, append-only, 42501 transitions, no DELETE for `amc_runtime`, `extra='forbid'`, no real PII.
+13 Documentation (L306): mục 0,7,8,11,12; archive A-D; `docs/INFLUENCE-OPERATIONS.md` "viết cho cả AD-09 và AD-60".
+14 Evidence (L307-308): `$W/evidence/AD-60/`, logs AD-60a..f, `$W/tmp/r92..r97` scripts.
+15 Stop/rollback/handoff (L309-310, 2 parts): "Dừng khi sắp quá hai giờ giữ khóa: commit phần xanh, ghi phần dở ở trường này, giữ IN_PROGRESS; hoàn nguyên bằng `git checkout`." … ends "Bàn giao từ lượt 97: … lượt 98 lấy khóa bằng mã `AD-60`, mở bằng review 8 lần thứ 12 và lần rà 32 lần thứ ba …, rồi trang `#/influence` của cả năm phần, tài liệu `docs/INFLUENCE-OPERATIONS.md` và đóng `AD-60` ở mức L3 trong lab. Câu hỏi thiết kế còn nợ: chưa có đường sửa một số khai đã ghi nhưng chưa đối soát."
+
+G. STALE OR CONTRADICTORY (excluding the three known)
+- L310 (field 15): handoff still assigns review 8 lần thứ 12 + rà 32 and the UI work to "lượt 98", but L436 records lượt 98 failed (156-minute stall) and reviews were written at lượt 99 (L26, L64); sheet never re-pointed to lượt 100.
+- L65: checkpoint cites closing exemplar "`$W/tmp/r79.py`, `r86.py`" — `r86.py` appears nowhere in the closing-template lists (L21-23, L67-69).
+- L282: sheet intro cites ordering "của review 8 lần thứ 11", while authority moved to review 8 lần thứ 12 (L20, L64).
+- L444-445: one blocker cell repeats "trường hợp tenant tạm ngưng của dòng 6 chờ AD-52" twice (rewrite residue).
+- L20: superseded sentence "review 8 lần thứ 9 xếp sau AD-56: AD-58, rồi AD-57, rồi AD-60, rồi AD-59" kept beside the newer review-12 note.
+
+File: `C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r100-ledger-wrap.txt` (493 wrapped lines, read fully). Longest mandated quotes are elided with (…) to respect the word cap; everything quoted is verbatim from the cited lines.

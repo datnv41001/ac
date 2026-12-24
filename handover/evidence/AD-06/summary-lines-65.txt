@@ -1,0 +1,71 @@
+AUDIT TEST ON SQLITE BEFORE THE COMMIT (the test file not committed yet; the PostgreSQL variant is skipped without AMC_TEST_PG)
+AD-06c-audit-sqlite.log:
+tree fba91e6 uncommitted=1
+1 passed, 1 skipped, 6 deselected in 1.76s
+pytest exit=0
+
+MUTATION: app.support_desk.audit replaced by a no-op IN MEMORY; the test must fail (nothing is changed on disk)
+AD-06c-mutation.log:
+tree fba91e6 uncommitted=1
+MUTATION: app.support_desk.audit replaced by a no-op in memory
+E   AssertionError: assert [] == [('support.in...6aa55e774c6')]
+E     Right contains 4 more items, first extra item: ('support.incident_acknowledged', '<redacted>')
+FAILED tests/test_support_desk.py::test_every_staff_write_leaves_one_audit_event_and_a_client_write_leaves_none[sqlite]
+1 failed, 1 skipped, 6 deselected, 1 warning in 2.07s
+runner exit=1
+
+POSTGRESQL LAB (AMC_TEST_PG=1)
+AD-06c-lab-try1.log:
+tree fba91e6 uncommitted=1
+started 2026-12-13 08:05:40
+pytest exit=0
+ended 2026-12-13 08:05:57
+AD-06c-lab.log:
+tree 33915f9 uncommitted=0
+started 2026-12-13 08:06:16
+pytest exit=0
+ended 2026-12-13 08:06:36
+
+DEFAULT SUITE ON THE COMMITTED TREE, THEN RUFF
+AD-06c-default.log:
+tree 33915f9 uncommitted=0
+started 2026-12-13 08:06:16
+698 passed, 407 skipped, 43 subtests passed in 361.78s (0:06:01)
+pytest exit=0
+ended 2026-12-13 08:12:26
+AD-06c-ruff.log:
+tree 33915f9 uncommitted=0
+All checks passed!
+ruff exit=0
+
+RUNTIME LOCK READ BEFORE THE WORK (no file under app/ or migrations/ changed in this run, so nothing was appended)
+AD-06c-lock-check-before.log:
+fingerprint                : 99b81f5d8492754576ea3ea2b221fd52a875036d14a48126e385e41b4a67274f
+already recorded           : True
+RESULT: APPROVED
+
+AUTOMATION COPY AND SCHEDULE
+title: AMC — Chủ dự án sản phẩm tự động trên main cục bộ 15 phút 1 lần | enabled: 1 | status: active
+IDENTICAL
+
+CLOSING SCRIPT: DRY RUNS, THEN THE REAL WRITE
+AD-06c-close-dry1.log: AssertionError: ['Phạ', '1. ', '2. ', '3. ', '4. ', '5. ', '6. ', '7. ', '8. ', '9. ', '10.']
+AD-06c-close-dry2.log: AssertionError: ['**R', '', 'Phạ', '', '1. ', '', '2. ', '', '3. ', '', '4. ', '', '5. ', '', '6. ', '', '7. ', '', '8. ', '', '9. ', '', '10.']
+AD-06c-close-dry3.log: r65: ledger lines 19, archive lines 38, lesson lines 2, problems 3
+AD-06c-close-dry4.log: r65: ledger lines 19, archive lines 38, lesson lines 2, problems 0
+AD-06c-close-dry5.log: r65: ledger lines 19, archive lines 38, lesson lines 2, problems 0
+AD-06c-close-dry6.log: r65: ledger lines 19, archive lines 38, lesson lines 2, problems 0
+AD-06c-close.log: r65: ledger lines 19, archive lines 38, lesson lines 2, problems 0 | written
+
+SPOT CHECK OF THE WRITTEN RECORDS (read back from the committed files)
+AD-06c-spotcheck.log:
+line 5: **Trạng thái lịch: ĐANG CHẠY.** Khi cần dừng mà không có côn
+section 8 headings left: ['### AD-35 · Benchmark WF-03 với model tr']
+counters: [65, 65, 0, 12, 7, 0]
+rà 32 paragraphs at lines [248, 250]
+part E: AD-06 sheet lines 1025-1054, block 29 lines, fields 15; before `## F.` at line 1055
+review block at lines 19-41, next block: **Review quản trị sau tám lượt có tiến triển (lần thứ 7) · v
+journal row line 287; three decision rows lines 370-372; measure row line 485
+lessons: 101 numbered, last starts: 
+docs: the SAA-09 status line and the PR9 row state the closing
+SPOTCHECK OK

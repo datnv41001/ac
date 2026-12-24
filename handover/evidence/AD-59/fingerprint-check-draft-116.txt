@@ -1,0 +1,10 @@
+python                     : cpython-3.12.16
+packages equal to pins     : True
+fingerprint                : 3e8192b739de8054ecc6813f2cf8ecc4a3a77b0779a730845e4ae7f0f2f56304
+already recorded           : False
+released manifests         : 10 | contract names: 27
+adapters in this build     : 28 | distinct digests: 14
+recorded digests           : {'cpython-3.12.14': 14, 'cpython-3.12.16': 14}
+reviewed_runtime() now     : False
+frozen paths moved         : []
+RESULT: APPROVABLE

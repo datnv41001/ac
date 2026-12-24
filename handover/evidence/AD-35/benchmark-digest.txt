@@ -1,0 +1,52 @@
+== benchmark.json (briefs that reached the model)
+briefs: 8
+runs: 24
+completed: 24
+completion_rate: 1.0
+attempts: 72
+failed_attempts: 0
+briefs_with_one_input_version: 5
+briefs_with_identical_returns: 2
+needs_edit: 24
+needs_edit_rate: 1.0
+quality_issue_reasons: {"repetition": 38}
+findings_by_outcome: {"contradiction": 9, "editorial": 99, "needs_correction": 16, "unresolved": 118, "verified": 168}
+fields_equal_to_studio_suggestion: 123
+model_values_in_preview: 16
+tokens: {"in": 60131, "out": 8075, "per_run": {"in": {"n": 24, "min": 2465, "mean": 2505.458, "max": 2587}, "out": {"n": 24, "min": 303, "mean": 336.458, "max": 395}}}
+latency_s: {"per_call": {"n": 72, "min": 2.172, "mean": 4.253, "max": 9.344}, "per_run": {"n": 24, "min": 16.812, "mean": 19.93, "max": 25.516}}
+not_admitted: [{"id": "inhouse-01", "error": "AssertionError: {\"detail\":\"Approve a price or applicability revision with an exact selling unit, such as machine or participant\"}"}]
+refused_this_time: []
+== gate.json passed: False
+   seller-01: {"runs": 3, "one_input_version": false, "identical_returns": false, "facts_numbered_as_listed": true, "fact_wordings": ["Túi vải hai quai SEH-101 có lựa chọn mẫu vải nâu."]}
+   materials-01: {"runs": 3, "one_input_version": true, "identical_returns": true, "facts_numbered_as_listed": true, "fact_wordings": ["Mẫu đá mài MAH-101 có lựa chọn bề mặt mờ."]}
+   agency-01: {"runs": 3, "one_input_version": false, "identical_returns": false, "facts_numbered_as_listed": true, "fact_wordings": ["Hộp trà AGH-101 có lựa chọn mẫu nắp gập."]}
+== one line per brief
+agency-01 | persona agency | action sample_request | runs 3 completed 3 attempts 9 failed 0 | input_versions {'c3_skills_director': 1, 'c3_skills_research': 1, 'c3_skills_strategy': 2} identical False distinct [1, 2] | needs_edit 3 issues {'repetition': 2} findings {'contradiction': 7, 'editorial': 12, 'needs_correction': 2, 'unresolved': 11, 'verified': 21} equal_studio [5, 5, 5] model_in_preview 6 | tokens/run [(2587, 319), (2587, 391), (2587, 391)] | per_call 2.454-4.536-7.422 | per_run 19.187-22.968
+inhouse-01 | persona inhouse | action registration | runs 1 completed 0 attempts 0 failed 0 | input_versions {} identical False distinct [] | needs_edit 0 issues {} findings {} equal_studio [] model_in_preview 0 | tokens/run [(0, 0)] | per_call None-None-None | per_run 4.11-4.11
+materials-01 | persona materials | action rfq | runs 3 completed 3 attempts 9 failed 0 | input_versions {'c3_skills_director': 1, 'c3_skills_research': 1, 'c3_skills_strategy': 1} identical True distinct [1] | needs_edit 3 issues {'repetition': 6} findings {'editorial': 12, 'needs_correction': 3, 'unresolved': 15, 'verified': 21} equal_studio [5, 5, 5] model_in_preview 3 | tokens/run [(2531, 308), (2531, 306), (2531, 306)] | per_call 2.234-3.904-6.984 | per_run 16.812-22.578
+seller-01 | persona seller | action purchase | runs 3 completed 3 attempts 9 failed 0 | input_versions {'c3_skills_director': 1, 'c3_skills_research': 1, 'c3_skills_strategy': 2} identical False distinct [1, 2, 3] | needs_edit 3 issues {'repetition': 7} findings {'editorial': 12, 'needs_correction': 3, 'unresolved': 15, 'verified': 21} equal_studio [5, 5, 5] model_in_preview 1 | tokens/run [(2536, 360), (2538, 331), (2538, 347)] | per_call 2.562-4.443-8.844 | per_run 17.64-24.844
+v2-01 | persona seller | action purchase | runs 3 completed 3 attempts 9 failed 0 | input_versions {'c3_skills_director': 1, 'c3_skills_research': 1, 'c3_skills_strategy': 1} identical False distinct [1, 2] | needs_edit 3 issues {'repetition': 3} findings {'editorial': 12, 'needs_correction': 3, 'unresolved': 15, 'verified': 21} equal_studio [5, 5, 5] model_in_preview 3 | tokens/run [(2465, 344), (2465, 329), (2465, 329)] | per_call 2.172-4.269-8.344 | per_run 17.532-24.594
+v2-03 | persona materials | action sample_request | runs 3 completed 3 attempts 9 failed 0 | input_versions {'c3_skills_director': 1, 'c3_skills_research': 1, 'c3_skills_strategy': 1} identical False distinct [1, 2] | needs_edit 3 issues {'repetition': 6} findings {'editorial': 12, 'needs_correction': 2, 'unresolved': 16, 'verified': 21} equal_studio [5, 5, 5] model_in_preview 3 | tokens/run [(2479, 303), (2479, 351), (2479, 351)] | per_call 2.203-4.24-7.109 | per_run 18.657-22.187
+v2-05 | persona service | action appointment | runs 3 completed 3 attempts 9 failed 0 | input_versions {'c3_skills_director': 1, 'c3_skills_research': 1, 'c3_skills_strategy': 1} identical False distinct [1, 2] | needs_edit 3 issues {'repetition': 6} findings {'editorial': 15, 'unresolved': 15, 'verified': 21} equal_studio [6, 6, 6] model_in_preview 0 | tokens/run [(2488, 312), (2488, 318), (2488, 318)] | per_call 2.313-3.964-6.922 | per_run 17.515-22.516
+v2-07 | persona inhouse | action registration | runs 3 completed 3 attempts 9 failed 0 | input_versions {'c3_skills_director': 1, 'c3_skills_research': 1, 'c3_skills_strategy': 2} identical False distinct [1, 2, 3] | needs_edit 3 issues {'repetition': 2} findings {'contradiction': 2, 'editorial': 12, 'needs_correction': 3, 'unresolved': 13, 'verified': 21} equal_studio [5, 5, 5] model_in_preview 0 | tokens/run [(2477, 395), (2479, 332), (2479, 326)] | per_call 2.36-4.392-9.344 | per_run 17.609-25.516
+v2-09 | persona agency | action catalogue_download | runs 3 completed 3 attempts 9 failed 0 | input_versions {'c3_skills_director': 1, 'c3_skills_research': 1, 'c3_skills_strategy': 1} identical True distinct [1] | needs_edit 3 issues {'repetition': 6} findings {'editorial': 12, 'unresolved': 18, 'verified': 21} equal_studio [5, 5, 5] model_in_preview 0 | tokens/run [(2478, 336), (2478, 336), (2478, 336)] | per_call 2.25-4.273-7.75 | per_run 17.797-23.703
+== issue fields over all runs
+{"strategy.rationale:repetition": 17, "measurement.test_hypothesis:repetition": 20, "strategy.positioning:repetition": 1}
+== finding field by outcome over all runs (count)
+{"title:verified": 24, "client_preview:verified": 96, "studio.research.buyer_problem:unresolved": 24, "studio.research.research_question:unresolved": 20, "studio.research.evidence:verified": 48, "studio.research.hypothesis:editorial": 24, "studio.strategy.positioning:contradiction": 3, "studio.strategy.channel_choice:editorial": 24, "studio.strategy.rationale:unresolved": 24, "studio.strategy.execution:editorial": 24, "studio.measurement.test_hypothesis:unresolved": 24, "studio.measurement.measurable_action:editorial": 24, "studio.measurement.measurement_method:unresolved": 5, "studio.research.research_question:contradiction": 4, "studio.strategy.rationale:contradiction": 2, "studio.measurement.measurement_method:needs_correction": 16, "studio.strategy.positioning:unresolved": 21, "studio.measurement.measurement_method:editorial": 3}
+== model-written fields whose value equals the Studio suggestion, over runs
+   research: {"research.evidence": 24, "research.hypothesis": 24}
+   strategy: {"strategy.channel_choice": 24, "strategy.execution": 24}
+   measurement: {"measurement.measurable_action": 24, "measurement.measurement_method": 3}
+== state of runs: {"awaiting_qa": 24}
+== quotes from v2-05 run 1
+   c3_skills_director: {"primary_assignment": "Compare the approved facts with the buyer hypothesis.", "secondary_assignment": "Design a bounded test of the positioning and define its metric."}
+   c3_skills_research: {"segment": "chủ bếp ăn nhỏ", "source_ids": ["F1", "F2"], "buyer_problem": "Người mua có thể cần đối chiếu điều kiện trước khi chọn khung giờ kiểm tra thiết bị.", "evidence_needed": "Xác minh số liệu nền và kết quả bằng dữ liệu đo thực tế.", "research_question": "Kiểm chứng nhu cầu với khách hàng trong thị trường đã chọn."}
+   c3_skills_strategy: {"rationale": "Người mua có thể cần đối chiếu điều kiện trước khi chọn khung giờ kiểm tra thiết bị.", "source_ids": ["F1", "F2"], "positioning": "Yêu cầu đã xác nhận cho KQ-64", "channel_choice": "web", "test_hypothesis": "Người mua có thể cần đối chiếu điều kiện trước khi chọn khung giờ kiểm tra thiết bị.", "measurable_action": "Đặt lịch kiểm tra thiết bị", "measurement_method": "đếm một lần mỗi yêu cầu được xác nhận cho KQ-64 trong 14 ngày."}
+   issues: [{"group": "strategy", "field": "rationale", "reason": "repetition"}, {"group": "measurement", "field": "test_hypothesis", "reason": "repetition"}]
+== quotes from agency-01 run 1
+   c3_skills_director: {"primary_assignment": "Compare the approved facts with the buyer hypothesis.", "secondary_assignment": "Design a bounded test of the positioning and define its metric."}
+   c3_skills_research: {"segment": "Hải Phòng", "source_ids": ["F1", "F2"], "buyer_problem": "Khách có thể cần xác nhận mẫu nắp gập trước khi quyết định.", "evidence_needed": "Khách có thể cần xác nhận mẫu nắp gập trước khi quyết định.", "research_question": "Khách có thể cần xác nhận mẫu nắp gập trước khi quyết định?"}
+   c3_skills_strategy: {"rationale": "Khách có thể cần xác nhận mẫu nắp gập trước khi quyết định.", "source_ids": ["F1", "F2"], "positioning": "Hộp trà AGH-101 có lựa chọn mẫu nắp gập.", "channel_choice": "trang đăng ký mẫu", "test_hypothesis": "Khách có thể cần xác nhận mẫu nắp gập trước khi quyết định.", "measurable_action": "đếm yêu cầu duy nhất đã xác nhận cho AGH-101 qua trang đăng ký mẫu trong 21 ngày.", "measurement_method": "tính toán số lượng yêu cầu đã xác nhận."}
+   issues: [{"group": "strategy", "field": "rationale", "reason": "repetition"}, {"group": "measurement", "field": "test_hypothesis", "reason": "repetition"}]

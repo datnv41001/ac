@@ -1,0 +1,6 @@
+{
+  "file": "app/business_knowledge.py",
+  "after": "def authorize(body: AuthorizeIn, s=Depends(writer)):",
+  "old": "    snap = s.get(m.KnowledgeSnapshot, body.snapshot_id)",
+  "new": "    snap = s.db.get(m.KnowledgeSnapshot, body.snapshot_id)  # mutation: the snapshot named in the body is read by primary key, outside the caller's scope"
+}

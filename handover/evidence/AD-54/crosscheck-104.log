@@ -1,0 +1,18 @@
+Cross-check of field 10 of the AD-54 sheet, run 104, HEAD 2b99a1a, item commit 6dac3ab (read-only; every line comes from a command).
+ok 1: the regression test is in the committed test file
+ok 2: the test freezes the clock of the module under test
+ok 3: the test makes ids descend
+ok 4: the test expects comment, comment, then the decision
+ok 5: the test asserts three different stamps
+ok 6: the committed module defines next_entry_stamp
+ok 7: append stamps the entry through next_entry_stamp
+ok 8: the advisory lock per review is taken on PostgreSQL
+ok 9: event_list still orders by created_at then id
+ok 10: the code did not change between the item commit and HEAD (app, tests, migrations)
+ok 11: the mutation that returns the clock was caught at run 103
+ok 12: the default suite of run 103 on the clean tree of the item commit: 0 failed, 759 passed
+ok 13: today: the whole file on SQLite on the committed tree
+ok 14: today: the whole file on the PostgreSQL lab on the committed tree
+ok 15: today: the runtime fingerprint check is APPROVED
+verdicts: SQLite «7 passed, 10 skipped in 20.15s»; PostgreSQL lab «17 passed in 68.17s (0:01:08)»; default suite of run 103 «759 passed, 475 skipped, 43 subtests passed in 637.70s (0:10:37)»; mutation 2 of run 103 «1 failed, 1 skipped, 1 warning in 3.49s».
+RESULT: CROSSCHECK 15/15

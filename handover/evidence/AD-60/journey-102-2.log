@@ -1,0 +1,20 @@
+tree 3439891 uncommitted=3 | all three journeys of the execution panel, evidence run with screenshots, 23:50:37
+F..                                                                      [100%]
+================================== FAILURES ===================================
+_ test_staff_research_prospects_and_the_client_decides_on_what_they_read_through_the_page[sqlite] _
+tests\browser_influence_execution.py:214: in test_staff_research_prospects_and_the_client_decides_on_what_they_read_through_the_page
+    expect(edit.get_by_label("Phí như đã biết")).to_have_value(FEE)
+E   AssertionError: Locator expected to have Value '20000000'
+E   Actual value: 20 triệu 
+E   Call log:
+E     - Expect "to_have_value" locator("#influence-list article").filter(has_text="Autumn serum launch with three creators").locator(".influence-prospect").filter(has_text="Lan Anh").locator("form.influence-edit").get_by_label("Phí như đã biết") with timeout 5000ms
+E     - waiting for locator("#influence-list article").filter(has_text="Autumn serum launch with three creators").locator(".influence-prospect").filter(has_text="Lan Anh").locator("form.influence-edit").get_by_label("Phí như đã biết")
+E       13 × locator resolved to <input type="text" required="" maxlength="80"/>
+E          - unexpected value "20 triệu"
+E   
+E   Aria snapshot:
+E   - textbox "Phí như đã biết": 20 triệu
+=========================== short test summary info ===========================
+FAILED tests/browser_influence_execution.py::test_staff_research_prospects_and_the_client_decides_on_what_they_read_through_the_page[sqlite]
+1 failed, 2 passed in 65.41s (0:01:05)
+pytest exit=1

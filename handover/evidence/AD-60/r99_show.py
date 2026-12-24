@@ -1,0 +1,6 @@
+import sys
+from pathlib import Path
+text = Path(sys.argv[1]).read_text(encoding="utf-8")
+needles = sys.argv[2:]
+for n in needles:
+    print(text.count(n), "x |", n)

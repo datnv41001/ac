@@ -1,0 +1,28 @@
+=== M1 · lượt định kỳ thứ bảy, khóa lấy lúc 14:39:57
+ghi lúc 2026-12-11 15:49:59
+git rev-parse HEAD: f81be093a4426e57bd456cb07d7f4644c3586fc4
+backup/HEAD.txt:    f81be093a4426e57bd456cb07d7f4644c3586fc4
+trùng khít: yes
+commit mã: 00813fafbb5586b88c833c8217b06c3fe1f76728
+--- scripts/auto_backup.py --folder $W/backup
+backup holds f81be093a4426e57bd456cb07d7f4644c3586fc4
+--- khóa trước khi nhả: số dòng khớp (item, started, token của lượt này)
+1 1 1
+--- tiến trình pytest còn chạy: 0
+nhả khóa lúc 15:50:02: run lock: none
+
+=== M1 lần hai · lượt định kỳ thứ tám, khóa lấy lúc 15:53:28
+xác nhận lúc 2026-12-11 18:54:31
+git rev-parse HEAD: 2400eae5566aa643e1fa2a38283c55e369dfb1e7
+backup/HEAD.txt:    2400eae5566aa643e1fa2a38283c55e369dfb1e7
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+commit mã: không có; cây mã bằng commit 00813fafbb5586b88c833c8217b06c3fe1f76728
+scripts/auto_backup.py --folder $W/backup
+backup holds 2400eae5566aa643e1fa2a38283c55e369dfb1e7
+khóa trước khi nhả (đã đối chiếu trong bước trước khi gọi run-end): item=M1, started=2026-12-11T15:53:28; token của lượt này khớp token trong tệp khóa (giá trị không ghi)
+nhả khóa bằng run-end với token của chính lượt này (không gọi run-revoke); công cụ trả 'run lock released' với mã thoát 0
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+--- tiến trình pytest còn chạy: 0
+ghi chú: lượt định kỳ 18:41:56 gặp khóa này lúc 173 phút tuổi (do phiên đứng yên từ 16:35 tới 18:42) và được ghi một dòng BLOCKED vào logs/run-tally.log; khóa không bị thu hồi

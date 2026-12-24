@@ -1,0 +1,25 @@
+ok | facts file: run 87, item AD-57, 0 model calls, 5 decisions, 3 sources
+ok | counters increment total/progressed/since-8/since-32
+ok | HEAD is records commit on main directly above b54fc51 (no code commit)
+ok | backup/HEAD.txt equals HEAD
+ok | records commit touches ledger and archive only
+ok | «Lượt trước» names run 87, AD-57, 5 decisions, 3 sources, 14th paused run
+ok | counter «Lượt đã lấy khóa, tính dồn» = 87
+ok | counter «Trong đó có tiến triển» = 86
+ok | counter «Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng» = 1
+ok | counter «Lượt BUSY hoặc BLOCKED: không có khóa» = 12
+ok | counter «Lượt có tiến triển từ review 8 gần nhất» = 5
+ok | counter «Lượt có tiến triển từ lần rà 32 gần nhất» = 21
+ok | AD-57 15-field sheet sits in ledger section 8 right before ## 9
+ok | section 7 marks AD-57 IN_PROGRESS and section 12 reports DONE 22, OPEN 36, IN_PROGRESS 1
+ok | «Lịch» reports 14 consecutive paused runs (74..87) and 87/86
+ok | section 10 byte-identical to HEAD~1
+ok | journal row sits on top of run 86
+ok | 5 decisions sit on top of run 86 decision
+ok | 3 sources sit on top of part C
+ok | archive from part D onward unchanged; +9 lines
+ok | token scan clean
+ok | release log clean and no lock left
+ok | guard clean
+ok | shape check: 2 files, 0 unterminated rows
+RESULT: 24 ok, 0 failed

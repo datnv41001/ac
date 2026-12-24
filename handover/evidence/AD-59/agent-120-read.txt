@@ -1,0 +1,192 @@
+All verification is complete. I read all 513 wrapped lines of the ledger and verified every number I could by command. Here is the report.
+
+---
+
+# Report of the read-only full ledger read for run 120 (ledger: `r120-ledger.md`, 424 unwrapped lines / 322,417 bytes; read in full as the 513-line wrapped `r120-ledger-w.txt`)
+
+Method note: every line of the wrapped file was read with the Read tool (lines 1–513, no skips). All counts below were verified with grep/python commands on the unwrapped file, not estimated. Line numbers cited as "unwrapped line N" refer to `r120-ledger.md`; "wrapped line N" to `r120-ledger-w.txt`. The archive (`r120-arch.md`) was not needed; nothing in it was consulted.
+
+## A. STATE (exact)
+
+**Six counters of section 0** (unwrapped lines 30–35; wrapped lines 66–71), verbatim including the «Đặt lại khi» cells:
+
+```
+| Lượt đã lấy khóa, tính dồn | 119 | Không |
+| Trong đó có tiến triển | 117 | Không |
+| Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng | 2 | Không |
+| Lượt BUSY hoặc BLOCKED: không có khóa | 27 | Không |
+| Lượt có tiến triển từ review 8 gần nhất | 4 | Sau review quản trị lần thứ 14; review gần nhất ở đầu lượt 23:15 ngày 15/12/2026 |
+| Lượt có tiến triển từ lần rà 32 gần nhất | 20 | Chỉ sau một lần rà 32; review 8 không đổi số này |
+```
+
+Arithmetic verified: 117 + 2 = 119; the «Lịch» row repeats 119 / 117 / 2 / 27 in words and agrees; 4 progress runs since review 8 lần thứ 14 (runs 116–119) and 20 since lần rà 32 lần thứ ba (runs 100–119) are consistent with the run history.
+
+**Item IN_PROGRESS:** `AD-59` — «| Hạng mục đang làm | `AD-59` đang làm (IN_PROGRESS)…». Section 12 row confirms: «62 hạng mục (AD-00 đến AD-61): DONE 25, OPEN 33, IN_PROGRESS 1, BLOCKED 3» — verified by count: 25 + 33 + 1 + 3 = 62 (OPEN includes AD-52).
+
+**«Việc kế» — the AD-59 plan sentence for run 120 (verbatim):**
+
+> Việc kế: lượt 120 lấy khóa bằng mã `AD-59` rồi vẽ trang phần hai theo phiếu (bổ sung trường 8 cho trang trước khi vẽ trang: các mục xem trước, dùng thử và tín dụng; phần hai có mã ở `39e913e` từ lượt 05:05 ngày 16/12/2026: migration `003_balance.sql` `[1, 2, 3]`, xem trước, dùng thử, tín dụng; phần một đủ: mã ở `b9b207c`, trang ở `802bb3b`, phép thử và đột biến ở `84c635d`; mẫu `$W/tmp/r119.py` cho lượt viết mã của một phần đã mở kèm bổ sung phiếu trước mã, migration và phiên bản mới và `$W/tmp/r118.py` cho lượt phép thử và đột biến của một phần đã mở; các mẫu khác của dòng này đứng ở danh sách mẫu chung, mỗi mẫu một câu)
+
+**Checkpoint «Việc ưu tiên» (verbatim, up to «rồi phần ba»; checkpoint is unwrapped line 39):**
+
+> Việc ưu tiên: lượt 120 lấy khóa bằng mã `AD-59` (đang IN_PROGRESS; phần một đủ: mã ở `b9b207c`, trang `802bb3b`, phép thử và đột biến ở `84c635d`; phần hai có mã ở `39e913e` từ lượt 05:05 ngày 16/12/2026: migration `003_balance.sql` `[1, 2, 3]`, xem trước tính tiền theo tỷ lệ, dùng thử, tín dụng) và vẽ trang phần hai theo phiếu: bổ sung trường 8 cho trang trước khi vẽ trang (các mục xem trước, dùng thử và tín dụng), fingerprint runtime, hành trình Chromium, rồi đột biến nhánh `except` của các đường mới và hành trình nghiệm thu cố định của phần hai ở một lượt sau, rồi phần ba
+
+**Lab state sentence in the checkpoint (verbatim):**
+
+> Lab: `amc-auto-pg` đang chạy (lược đồ 27 cộng dòng migration của support desk ở mức 3, của thương mại ở mức 1, của thanh toán ở mức 3, của PR & Influence ở mức 7, của bộ nhận webhook ở mức 1 và của báo giá ở mức 4; ghi fingerprint runtime của cây trước khi chạy `migrate`, nếu không bước phát hành lại registry dừng), `amc-auto-model` không chạy; nếu máy khởi động lại nữa thì đầu lượt phải `up` rồi `migrate`.
+
+**Current floor head of «Sàn test» (first 400 characters; unwrapped line 21):**
+
+> | Sàn test | Mặc định (SQLite): chạy lại ở lượt 05:05 ngày 16/12/2026 trên cây sạch `39e913e` (mã phần hai của AD-59: `app/billing_balance.py`, `app/billing.py`, `app/billing_models.py`, `app/billing_invoicing.py`, `app/main.py`, `migrations/apply.py`, `migrations/billing/003_balance.sql`, `migrations/billing_contract.py`, `tests/test_billing_balance.py`, `tests/test_billing.py`, `tests/test_body_
+
+**Head of «Fingerprint runtime» (first 300 characters; unwrapped line 23):**
+
+> | Fingerprint runtime | Đang `APPROVED`; fingerprint mới nhất `abed244c30bd` ghi ở lượt 04:55 ngày 16/12/2026 sau khi thêm mã phần hai của AD-59 (xem trước tính tiền theo tỷ lệ thuần, dùng thử 0 đến 30 ngày, sổ tín dụng chỉ thêm với luật thứ tự: `app/billing_balance.py`, `app/billing.py`, `app/billi`
+
+## B. REQUIREMENTS FOR THE PAGE OF PART TWO (from the AD-59 sheet, section 8)
+
+**Who uses it and what they can do — field 3 (Business objective), verbatim role sentences:**
+
+> Người nhận là chủ tenant (vai `admin`, `owner`) của một agency dùng bản sandbox: thấy giá giả định của gói, hóa đơn từng kỳ có thuế theo tỷ lệ của tenant, số tín dụng còn lại, và ở phần ba trạng thái các lần thanh toán giả định, hoàn tiền và lịch nhắc nợ, để đối soát được và để người tiếp quản thấy mô hình dữ liệu của WF-24 («subscription -> entitlement -> proration -> invoice/refund -> renewal/dunning -> graceful limit») chạy với dữ liệu tổng hợp. Người xem (`viewer`) đọc được, không sửa; `editor` không có trang hóa đơn; người liên hệ của khách không có lối vào. Kết quả mong đợi: mỗi phần có phép thử trên SQLite và PostgreSQL lab và một trang cho đúng người. Không tiền thật, không khách thật, không giá thật; hạng mục này không thêm năng lực AI. Chưa có người dùng thật nào được hỏi; giá trị tới nay là khả năng kiểm trong lab.
+
+Field 1 (Task ID) and field 2/4 (Background / Canonical references) name no page; the roles above are the only "who uses it" content in fields 1–4. (Field 4 points at `docs/PRODUCT_SPEC_V1.md` line 253 `/operator/plans`, line 264 `GET /v1/billing/invoices`, etc.)
+
+**Field 6 (Scope) — the only per-part UI sentence in the sheet (applies to part two too), verbatim:**
+
+> Mỗi phần: phép thử SQLite và PostgreSQL lab, kiểm kê mã định danh, đột biến nhánh `except`, giao diện ở 1440 px, 820 px và 390 px, sáng và tối, bằng bàn phím, tài liệu theo `docs/PR16-ONBOARDING.md` (`docs/BILLING-OPERATIONS.md`). Phần làm của từng lượt ghi ở trường 10 và trường 15; hành trình nghiệm thu của từng phần ghi ở lưu trữ phần B khi làm phần đó.
+
+Important observation for the author: field 6 names a page section for part one («Trang `#/billing` thêm mục «Hóa đơn» cho chủ tenant.») and for part three («Trang `#/billing` thêm mục «Thanh toán giả định», «Hoàn tiền» và «Nhắc nợ».») but names no page section for part two. The page of part two is to be specified by run 120's own field-8 amendment — the plan sentences say what it must cover: «các mục xem trước, dùng thử và tín dụng» (checkpoint «Việc ưu tiên» and «Bắt đầu bằng») / «các mục xem trước, dùng thử và tín dụng» («Hạng mục đang làm»). Until that amendment is written, the sheet's field 8 has no page text for part two.
+
+**Field 8 — the run 119 amendment for preview/trial/credits (verbatim; this is the data the page must display):**
+
+> Bổ sung ở lượt 119 (04:55 ngày 16/12/2026), trước khi viết mã, cho phần hai: `POST /subscription/change/preview` nhận `plan_code` và `version` như yêu cầu đổi gói và trả `lines` (dòng «phần thời gian còn lại của kỳ hiện tại»: thời gian còn lại trên thời gian của kỳ nhân chênh lệch giá giả định, làm tròn nửa lên ở dòng, âm là tiền trả lại và dương là tiền trả thêm; dòng «mỗi kỳ kế»: chênh lệch giá của cả kỳ), `total_minor`, `effective_from` (lúc kết thúc kỳ hiện tại), `in_trial` (kỳ hiện tại là kỳ dùng thử thì dòng đầu bằng 0) và `note` nói rõ đây chỉ là phép tính và gói mới có hiệu lực từ kỳ kế tiếp; từ chối như yêu cầu đổi gói (gói không có 404, thuê bao đã hủy hoặc đã kết thúc 409, `version` cũ 409, gói đang dùng hoặc đang chờ 422); không khóa, không ghi, không sự kiện audit. Dùng thử: `trial_days` của `POST /subscription` (0 đến 30, mặc định 0); kỳ 1 là kỳ dùng thử dài `trial_days` ngày, cấp việc được trong hạn mức của gói và không có hóa đơn; `GET /subscription` trả thêm `trial_end`; gửi lại yêu cầu đăng ký trả thuê bao như đang có. Tín dụng: `POST /credits` nhận `kind` (`grant` cấp, `use` dùng, `expire` hết hạn), `amount_minor` (số nguyên dương), `invoice_id` (bắt buộc với `use`: hóa đơn `open` của tenant), `credit_id` (bắt buộc với `expire`: một dòng `grant` của tenant), `expires_at` (chỉ với `grant`), `note` và `request_key`; gửi lại cùng khóa cùng nội dung trả 200 và không ghi lần hai, cùng khóa khác nội dung 409; `use` chỉ nhận khi mọi hóa đơn mở có số nhỏ hơn đã được tín dụng đủ và tổng tín dụng của hóa đơn không vượt `total_minor`; số dư (tổng `grant` chưa hết hạn trừ `use` và `expire`) không bao giờ âm; vi phạm trả 409; hóa đơn đã dùng tín dụng không vô hiệu được (409); `GET /credits` trả sổ (mới nhất trước), `balance_minor`, `expired_minor` và các hóa đơn mở theo số với `credited_minor` và `due_minor`.
+
+**Field 8 — the run 117 amendment that specified THE PAGE OF PART ONE (the model for how a page is specified), verbatim:**
+
+> Bổ sung ở lượt 117 (01:30 ngày 16/12/2026), trước khi viết mã, cho trang của phần một: `GET /plans` trả thêm `price_minor` (số nguyên đơn vị tiền nhỏ, do migration gieo) và `price_kind` (luôn `assumed`) để trang ghi giá; trang `#/billing` ghi «giá giả định của sandbox» cạnh giá mỗi gói và có mục «Hóa đơn» (danh sách tỷ lệ thuế, mẫu thêm tỷ lệ, hóa đơn theo kỳ với dòng giá, «Phát hành» cho hóa đơn nháp và «Vô hiệu» có lý do cho hóa đơn đã phát hành) cho `admin`, `owner`; `viewer` chỉ đọc; `editor` không có mục này (API vẫn cho `editor` đọc như thuê bao, trường 12); người liên hệ của khách không có lối vào; từ chối 409 thì đọc lại trang trước, từ chối khác giữ nội dung đã gõ; không ghi tên tiền tệ vì đơn vị tiền tệ thật chưa chọn (quyết định 15/12/2026 ở lưu trữ phần B).
+
+**Which roles see what on `#/billing` (all the sentences that say it):**
+- Field 3: «Người xem (`viewer`) đọc được, không sửa; `editor` không có trang hóa đơn; người liên hệ của khách không có lối vào.»
+- Field 8 (run 117 amendment): «… cho `admin`, `owner`; `viewer` chỉ đọc; `editor` không có mục này (API vẫn cho `editor` đọc như thuê bao, trường 12); người liên hệ của khách không có lối vào; từ chối 409 thì đọc lại trang trước, từ chối khác giữ nội dung đã gõ; …»
+- Field 10 (run 117 progress): «… người xem chỉ đọc, `editor` không có mục, người liên hệ của khách nhận 404 ở API; hành trình Chromium xanh ở 1440 px, 820 px và 390 px, sáng và tối, bằng bàn phím.»
+- Field 12 (Security requirements): «… `editor` không có thao tác nào trên hóa đơn, tín dụng, thanh toán, hoàn tiền, nhắc nợ (chỉ `admin`, `owner` quyết định; `viewer` đọc).»
+
+**Field 10 (Acceptance criteria) — part-two and general criteria plus run-119 status (verbatim excerpts; the whole field is 3,080 chars, last 700 in section D):**
+
+> Phần hai: xem trước trả dòng âm và dòng dương đúng số tay, không đổi thuê bao; dùng thử thì cấp việc được, không có hóa đơn; tín dụng trừ theo thứ tự hóa đơn mở, không âm. … Chung: người của tenant khác và người liên hệ của khách nhận 404 ở API và SQL thô; ruff đạt; bộ mặc định không dưới sàn; đóng khi đủ, tối đa L3 trong lab.
+
+> Tiến độ lượt 119 (05:05 ngày 16/12/2026, mã phần hai ở `39e913e`): xem trước tính tiền theo tỷ lệ trả dòng âm và dòng dương đúng số tay (làm tròn nửa lên ở dòng) và không ghi gì; kỳ dùng thử cấp việc trong hạn mức của gói và không mở hóa đơn; tín dụng dùng theo thứ tự các hóa đơn mở theo số và không bao giờ âm. Chưa làm: trang phần hai, đột biến nhánh `except` của phần hai, hành trình nghiệm thu cố định của phần hai, phần ba.
+
+The part-one acceptance pattern (the model for a page run's criteria) is in the run-117 progress sentence: «trang `#/billing` ghi giá giả định cạnh mỗi gói và có mục «Hóa đơn»: chủ tenant thêm tỷ lệ thuế, phát hành hóa đơn nháp (tên và tỷ lệ thuế cùng ba tổng hiện ra), vô hiệu hóa đơn đã phát hành có lý do; trang mở từ trước bị từ chối và đọc lại; …». Also the fixed acceptance journey of part one is recorded in field 10: «Hành trình nghiệm thu cố định của phần một (đầy đủ ở lưu trữ phần B): … trang `#/billing` ở ba bề rộng, sáng và tối, bằng bàn phím.» — the analogous part-two journey is explicitly still to be fixed (listed in «Chưa làm»).
+
+**Field 11 (Test requirements incl. journey requirements), verbatim head:**
+
+> `tests/test_billing_invoicing.py` (phần một), `tests/test_billing_balance.py` (phần hai), `tests/test_billing_payments.py` (phần ba; tên chốt ở lượt viết mã): fixture `api` hai nhánh (SQLite + PostgreSQL lab; nhánh lab bỏ qua khi thiếu `AMC_TEST_PG`), chạy kèm `tests/test_billing.py`; kiểm kê mã định danh; SQL thô mỗi câu một lần đọc mã trạng thái; đột biến nhánh `except`; hành trình Chromium có bước mới ở `tests/browser_billing.py`; số đo, đột biến và ảnh ở `$W/evidence/AD-59/`.
+
+Journey model from run 117: «Lượt 117: hành trình Chromium mới ở `tests/browser_billing.py` (bước của mục «Hóa đơn»: chủ tenant thêm tỷ lệ thuế, phát hành, vô hiệu; trang mở từ trước bị từ chối; người xem chỉ đọc; `editor` không có mục), đỏ trên trang cũ rồi xanh; fixture đồng hồ đặt thêm `app.billing_invoicing.clock`; …» and «hai tệp phép thử `tests/test_billing.py` và `tests/test_billing_invoicing.py` chạy trên SQLite và trên nhánh lab. Ruff đạt; hai nhánh xanh.» Run 119 addition: «Bổ sung ở lượt 119: tệp mới `tests/test_billing_balance.py` (phép toán thuần với số tay, xem trước, dùng thử, tín dụng; SQLite và nhánh lab), chạy kèm `tests/test_billing.py`, `tests/test_billing_invoicing.py`, `tests/test_body_identifier_inventory.py`; cổng khởi động đòi `[1, 2, 3]`. Lượt 119: `tests/test_billing_balance.py` mới: SQLite 20 đạt 21 bỏ qua, lab 41 đạt; sàn mới 1270 (776 đạt, 494 bỏ qua) vì tệp mới +13.»
+
+Relevant open risk that stays in section 11 and concerns the same journey file: «Hành trình `tests/browser_billing.py` bước 4: trang đọc trước khi đổi gói bị máy chủ chấp nhận thay vì trả 409…» — «Lượt 117: trang `#/billing` có thêm mục «Hóa đơn» và hành trình thứ hai trong tệp; tệp chạy xanh trên cây `802bb3b` dưới khóa (hai phép thử, 24,01 giây) … chưa sửa gốc».
+
+**Field 12 / 13:** field 12 mentions roles on the page surface (quoted above) but no page mechanics beyond that; field 13 (Documentation requirements) does not mention the page at all — it requires «Mục 0, 7, 8, 11, 12 của sổ khi áp dụng; lưu trữ phần A, B, C, D; `docs/IMPLEMENTATION_STATUS.md` và `docs/PR9-TRACEABILITY.md` ghi mức thật (L3 trong lab, phần chưa làm, quyết định chờ chủ dự án); khi đóng hạng mục: `docs/BILLING-OPERATIONS.md` theo `docs/PR16-ONBOARDING.md`.»
+
+## C. DEFECTS FOUND BY THE FULL READ
+
+**Repair advised (in a row that the closing script of run 120 will NOT rewrite):**
+
+1. **«Lab» row (unwrapped line 24; wrapped lines 59–60) — stale billing migration level.** At character 126 of the row: «ba dòng migration của thương mại, thanh toán và bộ nhận webhook ở mức 1, dòng PR & Influence ở mức 7, dòng support desk ở mức 3, dòng báo giá và hợp đồng ở mức 4». The billing line has been at level 3 since run 119's migration `003_balance.sql`: sheet field 5 says «lab chạy dòng thanh toán ở mức 3», the checkpoint says «của thanh toán ở mức 3», and «Lượt trước» says «lab trả `billing_versions [1, 2, 3]`». The «Lab» row's head is still the run-113 measurement («Đo ở lượt 13:58 ngày 15/12/2026») and was not updated by runs 116/119. This row is not in the closing script's rewrite list, so it needs a deliberate counted repair (or at least a new dated measurement line at the head).
+
+**Report only (in rows the closing script of run 120 rewrites anyway — no repair needed):**
+
+2. **«Kiểm thử» row (unwrapped line 403, char 970) — stale sheet pointer and incomplete list.** Verbatim: «sàn và lý do mỗi lần tăng ghi ở dòng «Sàn test» và trường 11 của phiếu AD-60 ở mục 8 và của phiếu AD-05, AD-06, AD-07, AD-08, AD-09, AD-19, AD-54, AD-56, AD-57 và AD-58, nay ở lưu trữ phần E». Two problems: (a) AD-60's phiếu is no longer «ở mục 8» — it moved to archive part E at run 114 (its section 7 row says «phiếu và thách thức phản biện ở lưu trữ phần E»; section 8 currently holds only the AD-35 and AD-59 sheets); (b) the list omits AD-59, although the three most recent floor increases in the same row (00:29 `b9b207c`, 03:11 `84c635d`, 05:05 `39e913e`) are all AD-59 runs whose reasons are in field 11 of the AD-59 sheet («Lý do ghi ở trường 11 của phiếu AD-59 ở mục 8» per «Sàn test»).
+
+3. **«Việc kế» row (unwrapped line 16) — closure facts standing twice (long-standing, structural).** Verified by count within the row: «đóng ở mức L3 trong lab ở lượt 09:45 ngày 13/12/2026» (AD-07) at chars 44 and 7297; the AD-08 sentence with «11:07 ngày 13/12/2026» twice; the AD-09 sentence with «14:04 ngày 13/12/2026» twice; «15:21 ngày 13/12/2026» twice (once as «kết thúc giai đoạn bốn module trong sandbox đã làm ở lượt 15:21…», once as «Giai đoạn bốn module đã kết thúc ở lượt 15:21 ngày 13/12/2026.»). The first occurrences are the ordered list «Theo thứ tự bảng mục 7: …», the second the per-item history block («Kế thừa»). Same numbers, no contradiction; counted repair would be invasive and the row is rewritten anyway.
+
+4. **«Việc kế» row — identical template descriptions for two different scripts.** «cho lượt viết mã của một phần đã mở kèm migration và phiên bản mới (sàn mới, fingerprint mới, không có dòng quyết định)» stands twice (chars 5313 for `$W/tmp/r116.py` and 5451 for `$W/tmp/r109.py`). Both scripts exist; likely deliberate, but a reader cannot tell them apart.
+
+5. **«Lịch» row (unwrapped line 18) — mixed time/date order inside one row.** «…(lần kiểm gần nhất 16/12/2026 lúc 04:55)…» at char 63 (date before time) vs «review 8 gần nhất ở đầu lượt 23:15 ngày 15/12/2026» at char 565 (time before date). Row rewritten anyway.
+
+6. **«Lượt trước» row — mixed date formats inside one row, self-flagged.** Verbatim from the row itself: «chỉ báo, chưa sửa: dòng «Lượt trước» ghi ngày hai kiểu trong cùng một dòng (ngày ISO ở phần đầu «Lượt định kỳ», ngày tháng-năm trong các câu), lượt này giữ nguyên phần đầu vì lượt kế đọc nó bằng mẫu cố định.» Row rewritten anyway; note the fixed-format head («Lượt định kỳ 2026-12-16, …») must be preserved by the closing script.
+
+7. **Checkpoint (unwrapped line 39, char ~4543) — claim I could not verify.** «…và ghi dòng đính chính review 8 lần thứ 14 (lượt 113 cùng giữ khóa 78 phút với lượt 109; xem đầu bảng nhật ký).» Run 113's 78-minute lock is confirmed by the risk table («Lượt 113 giữ khóa 78 phút cho hai nhánh đo của một lần đóng…»), but run 109's lock duration is not recorded anywhere in this ledger, so «cùng giữ khóa 78 phút với lượt 109» is unverifiable here. Likewise the «Lượt trước» agent statistics («509 dòng bọc; 308858 token và 12 lần dùng công cụ», «68312600 token và 276 lần dùng công cụ») describe run 119's own sub-agents and cannot be checked from the ledger.
+
+8. **«Hạng mục đang làm» vs checkpoint — plan for run 120 diverges slightly.** «Hạng mục đang làm» says: «Việc kế: lượt 120 vẽ trang phần hai (bổ sung trường 8 cho trang trước khi vẽ trang: các mục xem trước, dùng thử và tín dụng; hành trình Chromium; rồi đột biến nhánh `except` …», omitting «fingerprint runtime» which the checkpoint's «Việc ưu tiên» includes («…, fingerprint runtime, hành trình Chromium, …»). Not a contradiction (fingerprint is needed only if a non-static `app/` file changes, per the r117.py template description «một fingerprint mới»), but the three statements of the plan are not word-identical.
+
+9. **Template-list divergence between the two template lists (both rows rewritten).** The checkpoint's template list contains `$W/tmp/r104.py`, `$W/tmp/r113.py`, `$W/tmp/r114.py` but not r107/r108/r110/r111/r112/r117/r116/r109; the «Việc kế» general list contains the latter eight but not r104/r113/r114. Also, the «Việc kế» AD-59 plan sentence names only `r119.py` and `r118.py` as this item's templates, while run 120 is a page run whose matching template is `r117.py` (it is available via the general list and explicitly listed in the checkpoint's «Bắt đầu bằng»).
+
+10. **Previously reported duplications are verified FIXED (grep counts).** «Việc kế»: `$W/tmp/r117.py` and `$W/tmp/r116.py` each appear exactly 1 time in the row (previously 2 and 2 per «Lượt trước»); the AD-59 plan sentence calls only `r119.py` and `r118.py`. Checkpoint: `$W/tmp/r78.py` appears exactly 1 time (in the template list) and is absent from the «Bắt đầu bằng» list (verified count 0 in that list).
+
+11. **No unfinished, doubled-word or grammatically broken sentence found.** A full-file doubled-word scan produced only legitimate Vietnamese compounds: «Toàn bộ bộ mặc định», «chỉ trả lời bằng bằng chứng», «Hành trình trình duyệt», «trả 422 chung chung», «bốn nhóm song song».
+
+12. **Numbers verified clean (no wrong counts found).** Floor-chain arithmetic across all ~30 floor entries in «Sàn test» checks out (e.g., 776−769=7, 494−488=6 for the current floor; 20+21=41 lab for part two); the AD-59 per-run test numbers agree between section 7, field 11, «Sàn test», «Kiểm thử» and «Kế tiếp» (13+11=24; 12+11=23; 12+15=27; 20+21=41); fingerprint chain counts are consistent (216 → draft 217 → 218 → 219 → 220, drafts counted in the lock file); 62 = 25+33+1+3 verified; counters 119/117/2/27/4/20 verified against history.
+
+## D. HANDOFF ANCHORS (verbatim)
+
+**(1) Complete «Hạng mục đang làm» row (unwrapped line 15; 1,428 chars):**
+
+> | Hạng mục đang làm | `AD-59` đang làm (IN_PROGRESS): phần một đủ (mã ở `b9b207c` từ lượt 00:30 ngày 16/12/2026, trang `#/billing` ở `802bb3b` từ lượt 01:42 ngày 16/12/2026, phép thử và đột biến ở `84c635d` từ lượt 03:13 ngày 16/12/2026), phần hai có mã ở `39e913e` từ lượt 05:05 ngày 16/12/2026 (migration `003_balance.sql` nâng dòng thanh toán lên `[1, 2, 3]`, cột `trial_end` của đăng ký và bảng `billing_credits` chỉ thêm, xem trước tính tiền theo tỷ lệ thuần trong `app/billing_balance.py`, dùng thử 0 đến 30 ngày không mở hóa đơn, tín dụng chỉ thêm có thứ tự; mục tiêu SQLite 20 đạt 21 bỏ qua, PostgreSQL lab 41 đạt; ruff đạt; fingerprint runtime `abed244c30bd`). Phiếu bổ sung trước mã: trường 8 ở lượt 00:13 ngày 16/12/2026 (hai đường tỷ lệ thuế; commit phiếu `c42ed19`), trường 8, trường 11 ở lượt 01:30 ngày 16/12/2026 (trang phần một; commit phiếu `5f73371`) và trường 8, trường 9, trường 11 ở lượt 04:55 ngày 16/12/2026 (phần hai; commit phiếu `4a01c99`). Việc kế: lượt 120 vẽ trang phần hai (bổ sung trường 8 cho trang trước khi vẽ trang: các mục xem trước, dùng thử và tín dụng; hành trình Chromium; rồi đột biến nhánh `except` và hành trình nghiệm thu cố định của phần hai ở một lượt sau, rồi phần ba). `AD-35` chờ chủ dự án (AD-49, cách đọc câu cổng). Phần ba chưa viết mã; hai việc chờ chủ dự án (bảng điều khiển `/operator/*`, nối cổng cấp việc vào đường điều phối thật); quyết định thiết kế ở lưu trữ phần B |
+
+**(2) In «Việc kế»:**
+The AD-59 opening sentence (verbatim, exactly from «`AD-59` (phần ngoài» to «8 quyết định ở lưu trữ phần B;»):
+
+> `AD-59` (phần ngoài tín hiệu nghiệm thu của SAA-05) đã mở bằng phiếu ở mục 8 ở lượt 23:15 ngày 15/12/2026 (bổ sung hai đường tỷ lệ thuế ở lượt 00:13 ngày 16/12/2026, bổ sung trang phần một ở lượt 01:30 ngày 16/12/2026, bổ sung phần hai ở lượt 04:55 ngày 16/12/2026), 8 quyết định ở lưu trữ phần B;
+
+The AD-59 plan sentence (verbatim, from «Việc kế: lượt 120» up to the next «; `AD-60`»):
+
+> Việc kế: lượt 120 lấy khóa bằng mã `AD-59` rồi vẽ trang phần hai theo phiếu (bổ sung trường 8 cho trang trước khi vẽ trang: các mục xem trước, dùng thử và tín dụng; phần hai có mã ở `39e913e` từ lượt 05:05 ngày 16/12/2026: migration `003_balance.sql` `[1, 2, 3]`, xem trước, dùng thử, tín dụng; phần một đủ: mã ở `b9b207c`, trang ở `802bb3b`, phép thử và đột biến ở `84c635d`; mẫu `$W/tmp/r119.py` cho lượt viết mã của một phần đã mở kèm bổ sung phiếu trước mã, migration và phiên bản mới và `$W/tmp/r118.py` cho lượt phép thử và đột biến của một phần đã mở; các mẫu khác của dòng này đứng ở danh sách mẫu chung, mỗi mẫu một câu)
+
+**(3) Checkpoint:**
+«Việc ưu tiên» sentence up to «rồi phần ba» — see section A above (quoted there verbatim).
+Sentence starting «Lượt 119 bổ sung»:
+
+> Lượt 119 bổ sung trường 8, trường 9, trường 11 của phiếu trước khi viết mã, và viết mã phần hai ở `39e913e` (xem trước tính tiền theo tỷ lệ, dùng thử, tín dụng; migration `003_balance.sql` `[1, 2, 3]`).
+
+The complete «Bắt đầu bằng: …» list up to «phiên bản mới).»:
+
+> Bắt đầu bằng: phiếu `AD-59` ở mục 8 (bổ sung trường 8 cho trang phần hai trước khi vẽ trang: các mục xem trước, dùng thử và tín dụng), quyết định thiết kế ở lưu trữ phần B, phần một đủ ở `b9b207c` (mã), `802bb3b` (trang), `84c635d` (phép thử và đột biến), phần hai có mã ở `39e913e`: `app/static/` (trang phần hai), `tests/browser_billing.py`, `tests/test_billing_balance.py`, `$W/tmp/r119.py` (lượt viết mã của một phần đã mở kèm bổ sung phiếu trước mã, migration và phiên bản mới), `$W/tmp/r117.py` (lượt vẽ trang của một phần đã mở kèm một đáp án mới của API hiện có: mục mới của trang, sàn không đổi số, một fingerprint mới), `$W/tmp/r118.py` (lượt phép thử và đột biến của một phần đã mở), `$W/tmp/r116.py` (lượt viết mã của một phần đã mở kèm migration và phiên bản mới).
+
+**(4) Last 700 characters of sheet fields 8, 10, 11 and 15 of AD-59 (each ending at the row's end):**
+
+Field 8:
+> r` (số nguyên dương), `invoice_id` (bắt buộc với `use`: hóa đơn `open` của tenant), `credit_id` (bắt buộc với `expire`: một dòng `grant` của tenant), `expires_at` (chỉ với `grant`), `note` và `request_key`; gửi lại cùng khóa cùng nội dung trả 200 và không ghi lần hai, cùng khóa khác nội dung 409; `use` chỉ nhận khi mọi hóa đơn mở có số nhỏ hơn đã được tín dụng đủ và tổng tín dụng của hóa đơn không vượt `total_minor`; số dư (tổng `grant` chưa hết hạn trừ `use` và `expire`) không bao giờ âm; vi phạm trả 409; hóa đơn đã dùng tín dụng không vô hiệu được (409); `GET /credits` trả sổ (mới nhất trước), `balance_minor`, `expired_minor` và các hóa đơn mở theo số với `credited_minor` và `due_minor`. |
+
+Field 10:
+> g sửa nó) → vô hiệu có lý do; nháp và bản đã vô hiệu không phát được; phiên bản cũ và đối thủ ghi trước đều trả 409, không ghi gì; chéo tenant và người liên hệ của khách nhận 404; trang `#/billing` ở ba bề rộng, sáng và tối, bằng bàn phím. Chưa làm: phần hai, phần ba. Tiến độ lượt 119 (05:05 ngày 16/12/2026, mã phần hai ở `39e913e`): xem trước tính tiền theo tỷ lệ trả dòng âm và dòng dương đúng số tay (làm tròn nửa lên ở dòng) và không ghi gì; kỳ dùng thử cấp việc trong hạn mức của gói và không mở hóa đơn; tín dụng dùng theo thứ tự các hóa đơn mở theo số và không bao giờ âm. Chưa làm: trang phần hai, đột biến nhánh `except` của phần hai, hành trình nghiệm thu cố định của phần hai, phần ba. |
+
+Field 11:
+> t 15 bỏ qua, PostgreSQL lab 27 đạt; mười đột biến nhánh `except` đo trên lab bằng `probe_mutate.py` (đổi trong bộ nhớ): 10 bị bắt, 3 phép đối chứng không đổi gì thì xanh; bộ mặc định 1257 thu thập (769 đạt, 488 bỏ qua): số bỏ qua tăng bốn vì bốn phép thử mới chỉ chạy trên lab. Bổ sung ở lượt 119: tệp mới `tests/test_billing_balance.py` (phép toán thuần với số tay, xem trước, dùng thử, tín dụng; SQLite và nhánh lab), chạy kèm `tests/test_billing.py`, `tests/test_billing_invoicing.py`, `tests/test_body_identifier_inventory.py`; cổng khởi động đòi `[1, 2, 3]`. Lượt 119: `tests/test_billing_balance.py` mới: SQLite 20 đạt 21 bỏ qua, lab 41 đạt; sàn mới 1270 (776 đạt, 494 bỏ qua) vì tệp mới +13. |
+
+Field 15:
+> ết mã, và viết mã phần hai ở `39e913e` (xem trước tính tiền theo tỷ lệ, dùng thử, tín dụng; migration `003_balance.sql` đưa dòng thanh toán lên `[1, 2, 3]`, fingerprint số 220). Bàn giao từ lượt 119: mã phần hai ở `39e913e` (xem trước không ghi, dùng thử 0 đến 30 ngày không mở hóa đơn, tín dụng chỉ thêm có thứ tự, migration `003_balance.sql` `[1, 2, 3]`, fingerprint `abed244c30bd`). Lượt 120 vẽ trang phần hai với bước mới trong `tests/browser_billing.py` (bổ sung trường 8 cho trang TRƯỚC khi vẽ trang: các mục xem trước, dùng thử và tín dụng), rồi ở một lượt sau đo đột biến nhánh `except` của các đường mới và chốt hành trình nghiệm thu cố định của phần hai, rồi phần ba (`004_payments.sql`). |
+
+**(5) Last 500 characters of the «Kế tiếp» row (unwrapped line 420; 15,112 chars):**
+
+> ba đối chứng xanh, hành trình nghiệm thu chốt ở lưu trữ phần B (SQLite 12 đạt 15 bỏ qua, PostgreSQL lab 27 đạt), bộ mặc định sàn mới 1257 thu thập (769 đạt, 488 bỏ qua); Lượt 119 (05:05): mã phần hai của AD-59 (`39e913e`): migration `003_balance.sql` `[1, 2, 3]`, xem trước tính tiền theo tỷ lệ không ghi gì, dùng thử không mở hóa đơn, tín dụng có thứ tự (SQLite 20 đạt 21 bỏ qua, PostgreSQL lab 41 đạt), ruff đạt, fingerprint `abed244c30bd`, bộ mặc định sàn mới 1270 thu thập (776 đạt, 494 bỏ qua) |
+
+**(6) Section 7 row of AD-59, from «phần hai có mã ở» to its end (unwrapped line 193):**
+
+> phần hai có mã ở `39e913e` (lượt 05:05 ngày 16/12/2026: migration `003_balance.sql` nâng dòng thanh toán lên `[1, 2, 3]`, xem trước tính tiền theo tỷ lệ không ghi gì, dùng thử 0 đến 30 ngày không mở hóa đơn, tín dụng chỉ thêm có thứ tự; SQLite 20 đạt 21 bỏ qua, PostgreSQL lab 41 đạt, ruff đạt); còn trang phần hai, đột biến nhánh `except` của phần hai, hành trình nghiệm thu cố định của phần hai và phần ba | IN_PROGRESS |
+
+**(7) Last 450 characters of field 5 (unwrapped line 244; 2,205 chars):**
+
+> (769 đạt, 488 bỏ qua, 43 subtest). Cập nhật ở lượt 119 (05:05 ngày 16/12/2026): `main` tại `39e913e99f79422ff257fd5055830ce27fe77c79` (commit mã phần hai; cha là commit bổ sung phiếu `4a01c99`, ông là `046bb7a` ghi sổ của lượt 118; fingerprint runtime `abed244c30bd` ghi ở lượt 04:55 ngày 16/12/2026, 220 trong tệp khóa), lab chạy dòng thanh toán ở mức 3. Bộ mặc định mới nhất đo trên cây `39e913e`: 1270 thu thập (776 đạt, 494 bỏ qua, 43 subtest). |
+
+## E. WORDING INVENTORY — «Bắt đầu bằng» and the template lists
+
+Phrase «Bắt đầu bằng» in the whole ledger: **3 occurrences** — 1 in the checkpoint (the «Bắt đầu bằng: phiếu `AD-59` ở mục 8 …» list), 2 in the «Lượt trước» row (the fix description: «…trong danh sách «Bắt đầu bằng» và trong danh sách mẫu; danh sách «Bắt đầu bằng» mới bỏ mục đó…»).
+
+Tool-name counts per row (verified by command; rows are the unwrapped lines):
+
+| Name | «Việc kế» row (line 16) | Checkpoint row (line 39) | «Bắt đầu bằng» list (inside checkpoint) |
+|---|---|---|---|
+| `r119.py` | 1 | 1 | 1 |
+| `r118.py` | 1 | 1 | 1 |
+| `r117.py` | 1 | 1 | 1 |
+| `r116.py` | 1 | 1 | 1 |
+| `r78.py` | 1 | 1 | 0 |
+| `r81.py` | 1 | 1 | 0 |
+
+Location of each: in «Việc kế», `r119.py`/`r118.py` stand in the AD-59 plan sentence and `r117.py`/`r116.py`/`r109.py`/`r78.py`/`r81.py` in the general template list («danh sách mẫu chung»); in the checkpoint, all six except `r78.py` stand in the «Bắt đầu bằng» list and `r78.py`/`r81.py` (plus the older templates) in the checkpoint's own template list. For completeness: the «Lượt trước» row also mentions each of `r119.py`, `r118.py`, `r117.py`, `r116.py`, `r78.py` exactly once (describing run 119's fixes), and sheet field 14 mentions `r116.py`, `r117.py`, `r118.py`, `r119.py` once each; whole-file totals are r119.py 4, r118.py 4, r117.py 4, r116.py 4, r78.py 3, r81.py 2.
+
+---
+
+**Unverified items, stated plainly:** the checkpoint's «(lượt 113 cùng giữ khóa 78 phút với lượt 109…)» claim and the «Lượt trước» sub-agent statistics (509 wrapped lines, 308858 / 68312600 tokens, tool-use counts) are claims about run 119's own sessions that cannot be checked from the ledger alone; everything else in this report was verified against the file by command. No file was created, modified or deleted; no project script, test or database was touched; no env/token/DSN file was opened.

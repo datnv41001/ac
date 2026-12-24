@@ -1,0 +1,45 @@
+ok  three commits after 52416d8 in the order sheet, item, records (3)
+ok  item commit is c054c7b and records commit is 5e78f8f
+ok  sheet commit carries only the ledger (['docs/AMC-AUTO-DEV-LEDGER.md'])
+ok  item commit carries exactly the item files plus the lock record (12)
+ok  records commit touches the three record documents ['docs/AMC-AUTO-DEV-ARCHIVE.md', 'docs/AMC-AUTO-DEV-LEDGER.md', 'docs/AMC-AUTO-DEV-LESSONS.md']
+ok  archive of the records commit only gains lines ([['6', '0']])
+ok  branch main, tree clean, no lock, backup == HEAD (5e78f8f)
+ok  counters [122, 120, 2, 45, 7, 23]
+ok  «Lịch»: the schedule sentence in the shape this run wrote, totals in words, next review and next rà 32 as the facts say
+ok  «Lượt trước» names this run with its times, item commit, the migration, the gateway and the lab that ran 004 before the lock
+ok  «Lượt trước» carries the two verifications of the full read with their counted numbers and keeps the other flags
+ok  «Hạng mục đang làm»: AD-59 IN_PROGRESS, parts one and two complete, part three has its code, next run 123 draws its page, five sheet amendments named
+ok  «Việc kế»: the plan of run 123 (field 8 for the page before the page, the Chromium journey, the mutations and the fixed journey of part three in a later run), the measured count of the decisions, the three model sentences once each
+ok  «Fingerprint runtime» has a NEW head: e7000ae9da77 no. 221 (recorded before the migrate), run 119's abed244c30bd kept behind «trước đó»
+ok  «Sàn test»: NEW floor head on the item commit with the moved numbers and their reason, the old head kept behind «Trước đó»
+ok  «Kiểm thử» starts with the new floor head naming the item commit and the reason
+ok  section 7: AD-59 still IN_PROGRESS with part three's code and the three pieces still owed
+ok  sheet: field 5 names the item commit on the sheet commit, field 10 the progress and the not-made list, field 11 the progress note within the amendment's budget, field 15 the handoff to run 123
+ok  the not-made list of field 10 stands once in the ledger (seed 3 doubles it)
+ok  the amendment of field 11 and the progress note fit the cap of 500 whole-run characters (amendment measured 246)
+ok  checkpoint: written at 15:25 on 17/12/2026, priority of run 123 (field 8 for the page before the page, the Chromium journey, then the mutations and the fixed journey of part three in a later run), each standing clause once, the lab runs the billing line at level 4
+ok  the lab row of the ledger names level 4 with the sentence about the pre-lock rehearsal and the rebuild from empty (seed 9 drops its words), and «Lượt trước» says the same and names the scratch copy and the stop
+ok  section 11 gains the two risk rows of this run: the Docker Desktop reset (with the lab rebuilt) and the lockless arrivals of the stop state
+ok  «Lịch» says that the gap of this run crosses a day (the stop of the loop) in a sentence of its own
+ok  section 9: the M3 sentence repaired earlier stays
+ok  the repairs of runs 117, 118 and 120 stay repaired: «Chưa có người chấm.» once, «không tự tạo lịch mới» once, «bốn đường ghi» gone outside «Lượt trước», the risk row still open, the lab row names its re-read
+ok  items 62: {'BLOCKED-OWNER': 3, 'DONE': 25, 'IN_PROGRESS': 1, 'OPEN': 33}
+ok  journal: the row of run 122 on top (6 cells), the row of run 121 under it
+ok  TWO decision rows on top of part B: the design of part three (6 cells, both commits inside) and the erratum of the part-one journey date under it
+ok  the part-one journey row keeps its (wrong) date: the archive only gains lines
+ok  the corrected statement of the 78-minute hold stands in the erratum-run records and the review-14 text keeps its 77
+ok  fingerprint table: 221 on top (the item commit, the full fingerprint from the facts)
+ok  measurements of this run: the targeted tests of part three, the default suite (run 121's rows stay)
+ok  last lesson 170. M
+ok  default log: tree c054c7b uncommitted=0, exit 0, 794 passed, 516 skipped, 43 subtests
+ok  targeted logs: SQLite 38 passed 43 skipped, lab 81 passed, both on tree c23662c+part3
+ok  runtime lock file: 221 fingerprints, newest is this run's e7000ae9da77; the head check APPROVED, the copied-tree check APPROVABLE, the append recorded it, the committed tree APPROVED
+ok  migrate, ruff, sheet logs: the migrate ran AFTER the append and ends current, ruff clean, the sheet commit logged
+ok  lock copy and release log: item AD-59, own token masked, run-end
+ok  facts file agrees with the ledger: counters, item commit, sheet commit, floor or running state
+ok  token scan of the run is CLEAN (the token lives only in the run-begin record)
+ok  model calls before and after: 0
+ok  the agents named in «Lượt trước» agree with the facts (whichever usage files existed are named, no invented numbers)
+ok  the lab version the facts carry answers [1, 2, 3, 4] when the under-lock read exists
+RESULT: spot check 44 ok, 0 red

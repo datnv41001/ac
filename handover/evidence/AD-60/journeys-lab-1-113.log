@@ -1,0 +1,30 @@
+tree ec7f755 uncommitted=0 | browser journeys, lab branch (env sourced, AMC_TEST_PG=1), 37 files in one sequential process, started 15:02:40 on 2026-12-15, after the PostgreSQL suite exit file: exit 1
+files:37
+....................................FsFs...ss.....F.....                 [100%]
+================================== FAILURES ===================================
+___________________ test_staff_read_checked_content_handoff ___________________
+tests\browser_storyboard_workforce.py:101: in test_staff_read_checked_content_handoff
+    assert not audit["failed"], audit
+E   AssertionError: {'surface': '.content-handoff', 'view': 'dark', 'checked': 8, 'minimum_ratio': 1.109, ...}
+E   assert not [{'label': 'Chỉ dẫn dựng và căn cứ', 'tag': 'summary', 'color': 'rgb(244, 242, 251)', 'px': 16, ...}]
+____________________ test_content_handoff_in_staff_studio _____________________
+tests\browser_strategy_handoff.py:226: in test_content_handoff_in_staff_studio
+    sessions = snapshot(browser, origin, ctx, reviewer, folder, "hold", held)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\browser_strategy_handoff.py:150: in snapshot
+    assert not audit["failed"], audit["failed"]
+E   AssertionError: [{'label': 'Bàn giao từ Strategy cho Content', 'tag': 'summary', 'color': 'rgb(197, 182, 255)', 'px': 16, ...}, {'label': 'Research, Strategy và nguồn của bản này', 'tag': 'summary', 'color': 'rgb(244, 242, 251)', 'px': 16, ...}]
+E   assert not [{'label': 'Bàn giao từ Strategy cho Content', 'tag': 'summary', 'color': 'rgb(197, 182, 255)', 'px': 16, ...}, {'label': 'Research, Strategy và nguồn của bản này', 'tag': 'summary', 'color': 'rgb(244, 242, 251)', 'px': 16, ...}]
+_________________ test_campaign_focus_and_navigation[sqlite] __________________
+tests\browser_workspace_focus.py:80: in test_campaign_focus_and_navigation
+    assert not audit["failed"], audit["failed"]
+E   AssertionError: [{'label': 'Build channel-specific content calendar and drafts', 'tag': 'small', 'color': 'rgb(91, 87, 110)', 'px': 12.48, ...}]
+E   assert not [{'label': 'Build channel-specific content calendar and drafts', 'tag': 'small', 'color': 'rgb(91, 87, 110)', 'px': 12.48, ...}]
+=========================== short test summary info ===========================
+SKIPPED [1] tests\browser_strategy_benchmark.py:149: needs the pinned local model at AMC_LOCAL_MODEL_URL and a folder at AMC_BENCHMARK_EVIDENCE
+SKIPPED [1] tests\browser_strategy_model_return.py:109: needs the pinned local model at AMC_LOCAL_MODEL_URL
+SKIPPED [1] tests\browser_strategy_qa_share.py:30: needs the pinned local model at AMC_LOCAL_MODEL_URL
+SKIPPED [1] tests\browser_strategy_stability.py:79: needs the pinned local model at AMC_LOCAL_MODEL_URL and a folder at AMC_STRATEGY_STABILITY_EVIDENCE
+3 failed, 49 passed, 4 skipped in 477.59s (0:07:57)
+pytest exit=1
+journeys end 15:10:45

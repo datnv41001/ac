@@ -1,0 +1,41 @@
+ok | facts file: run 74, counters after [74, 73, 1, 12, 0, 8], default 711 / 420 / 43, review at run 82
+ok | HEAD is the records commit, branch main, tree clean
+ok | backup/HEAD.txt equals HEAD
+ok | three newest commits: records, the item's files, the records of run 73
+ok | the records commit touches the three record files only
+ok | the item's files are not changed by the records commit
+ok | «Lượt trước»: day, start, end, item, no model call
+ok | counter «Lượt đã lấy khóa, tính dồn» = 74
+ok | counter «Trong đó có tiến triển» = 73
+ok | counter «Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng» = 1
+ok | counter «Lượt BUSY hoặc BLOCKED: không có khóa» = 12
+ok | counter «Lượt có tiến triển từ review 8 gần nhất» = 0
+ok | counter «Lượt có tiến triển từ lần rà 32 gần nhất» = 8
+ok | «Lịch»: the application reported the schedule paused, the tenth review at the head of run 82
+ok | «Sàn test»: new head with the tree, the time and the floor
+ok | section 10 of the ledger identical to the state before the run
+ok | risk row T-01: one row, level «mức trung bình», closes with a pipe, opened in this run
+ok | risk row T-07: one row, level «mức thấp», closes with a pipe, opened in this run
+ok | risk row T-09: one row, level «mức thấp», closes with a pipe, opened in this run
+ok | sheet AD-19, field 5: the item's commit, the full PostgreSQL suite measured on tree 3f627c5
+ok | sheet AD-19, field 10: the stray quote is gone, the progress of this run is written
+ok | sheet AD-19, fields 11, 14 and 15 carry the progress of this run
+ok | checkpoint: written in this run, run 75 takes the lock with AD-19, names r74.py once and proposal G-10
+ok | «Việc kế»: the order after AD-56, the tenth review, r74.py once
+ok | «Kế tiếp» ends with the entry of run 74
+ok | the sheet of AD-19 is still the only sheet in progress
+ok | review 9: one title, written above review 8
+ok | review 9: the ten items, each once
+ok | review 9 states how it was written (one session, no independent reviewer, after six productive runs, the schedule paused)
+ok | journal row: one, six cells, the first data row of the run table
+ok | two decisions, newest on top
+ok | one measurement row for the default suite
+ok | part G: G-1 to G-10 in order; G-10 awaits the owner and names old and new text
+ok | lessons end with 122, 123, 124, each closed with «Lượt 74.»
+ok | default suite log: tree e001641 clean, the verdict, exit 0
+ok | token scan clean; the token lives in one log only
+ok | release log: HEAD equals the backup, released with run-end
+ok | red first, then green on SQLite and with the PostgreSQL branch
+ok | automation check: prompt identical to its copy, schedule reported paused
+ok | no model call in this run
+RESULT: 40 ok, 0 failed

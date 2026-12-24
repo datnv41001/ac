@@ -1,0 +1,16 @@
+
+=== AD-58 (IN_PROGRESS; xong phần một: sửa lọc sent_at migration v2 và tài liệu docs/COMMERCIAL-QUOTES.md ở b6b84ef)
+xác nhận lúc 2026-12-14 03:26:52
+git rev-parse HEAD: c212f7c64ede4847f362db0f54d628333ad1bd64
+backup/HEAD.txt:    c212f7c64ede4847f362db0f54d628333ad1bd64
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds c212f7c64ede4847f362db0f54d628333ad1bd64
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-58 started=2026-12-14T03:13:10 age=13 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-14, 03:13 đến 03:26: `AD-58` (IN_PROGRESS), không gọi mô hình. Hoàn tất phần một (`b6b84ef`): sửa lọc `sent_at IS NOT NULL` ở `app/quotes.py` và migration tiến `002_withdrawn_draft_hidden.sql` (RLS `quote_read`, phiên bản báo giá mức 2) để báo giá nháp rút trước khi gửi ẩn với khách (404 / 0 dòng RLS / vắng trên ảnh 390 px), trong khi báo giá đã gửi rồi rút vẫn hiện (409 khi đặt); viết tài liệu phần một `docs/COMMERCIAL-QUOTES.md` (5 mục theo `docs/PR16-ONBOARDING.md`). `tests/test_quotes.py` (8 hàm): đỏ trước sửa (1 SQLite, 2 lab), sau sửa SQLite 7 đạt / 7 bỏ qua, PostgreSQL lab 14 đạt; hành trình Chromium 3 đạt. Bộ mặc định trên `b6b84ef`: 1159 thu thập, 723 đạt, 436 bỏ qua, 0 lỗi, 43 subtest đạt (371,09 s), sàn tăng 1 đạt và 1 bỏ qua. Ruff đạt; fingerprint `0716ec16012b` ghi trước lab migrate. Ứng dụng báo lịch `enabled` 0, `paused` ở đầu lượt, lượt thứ mười một liên tiếp, trong khi lượt vẫn tới
+nhả khóa lúc 03:26:53 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

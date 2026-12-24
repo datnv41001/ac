@@ -1,0 +1,15 @@
+varchar columns: 13 in 1 tables
+ok  | influence_outcomes.id               | width  36 | longest written 36   | uuid
+ok  | influence_outcomes.tenant_id        | width  36 | longest written 36   | uuid
+ok  | influence_outcomes.brief_id         | width  36 | longest written 36   | uuid
+ok  | influence_outcomes.prospect_id      | width  36 | longest written 36   | uuid
+ok  | influence_outcomes.draft_id         | width  36 | longest written 36   | uuid
+ok  | influence_outcomes.post_address     | width 240 | longest written 240  | OutcomeBody max_length of post_address
+ok  | influence_outcomes.source           | width 160 | longest written 160  | OutcomeBody max_length of source
+ok  | influence_outcomes.status           | width  10 | longest written 10   | status vocabulary
+ok  | influence_outcomes.receipt_digest   | width  64 | longest written 64   | ReconcileOutcome pattern: 64 hex digits
+ok  | influence_outcomes.reconciled_by    | width  36 | longest written 36   | uuid
+ok  | influence_outcomes.author_id        | width  36 | longest written 36   | uuid
+ok  | influence_outcomes.request_key      | width  96 | longest written 96   | OutcomeBody max_length of request_key
+ok  | influence_outcomes.request_digest   | width  64 | longest written 64   | sha256 hex
+BAD widths: 0

@@ -1,0 +1,150 @@
+{
+ "run": 83,
+ "at": "03:06",
+ "day": "14/12/2026",
+ "item": "AD-58",
+ "code": "46a3240",
+ "first": "4b4d231",
+ "second": "32daaa7",
+ "prev": "6c176b8",
+ "lock": "02:49:28",
+ "calls": {
+  "calls": {
+   "before": 0,
+   "after": 0,
+   "used": 0
+  }
+ },
+ "app": {
+  "enabled": 0,
+  "status": "paused",
+  "checked": "02:46"
+ },
+ "counters_before": [
+  82,
+  81,
+  1,
+  12,
+  0,
+  16
+ ],
+ "counters_after": [
+  83,
+  82,
+  1,
+  12,
+  1,
+  17
+ ],
+ "review": {
+  "run": 83,
+  "prev": 82,
+  "next_run": 84,
+  "review_no": 10,
+  "next_review_no": 11,
+  "next_review_run": 90,
+  "next_r32": 97,
+  "since8": 0,
+  "counters": [
+   82,
+   81,
+   1,
+   12,
+   0,
+   16
+  ]
+ },
+ "default": {
+  "line": "722 passed, 435 skipped, 43 subtests passed in 363.64s (0:06:03)",
+  "seconds": "363.64",
+  "exit": 0,
+  "passed": 722,
+  "skipped": 435,
+  "subtests": 43
+ },
+ "collected": 1157,
+ "red": [
+  "1",
+  null,
+  null,
+  null,
+  "26.63"
+ ],
+ "journeys": {
+  "j1": [
+   "1",
+   "1",
+   null,
+   null,
+   "12.45"
+  ],
+  "j2": [
+   null,
+   "3",
+   null,
+   null,
+   "20.92"
+  ],
+  "committed": [
+   null,
+   "3",
+   null,
+   null,
+   "20.17"
+  ]
+ },
+ "pictures": 18,
+ "browser": "159.0.8154.6",
+ "steps": {
+  "create_quote_ms": 31,
+  "send_quote_ms": 47,
+  "client_order_ms": 47,
+  "order_to_sow_ms": 63
+ },
+ "ratio": 6.923,
+ "samples": 276,
+ "readings": 18,
+ "fingerprint": "2c5a2fe24b9a",
+ "fingerprint_count": 199,
+ "items": {
+  "total": 62,
+  "done": 21,
+  "tally": {
+   "DONE": 21,
+   "OPEN": 37,
+   "BLOCKED-OWNER": 3,
+   "IN_PROGRESS": 1
+  }
+ },
+ "gap": 8,
+ "prev_release": "02:41:09",
+ "grown": {
+  "1": 0,
+  "2": 0,
+  "3": 0,
+  "4": 0,
+  "5": 0,
+  "6": 0,
+  "7": 0,
+  "8": 0,
+  "9": 0,
+  "10": 635,
+  "11": 275,
+  "12": 0,
+  "13": 0,
+  "14": 304,
+  "15": 395
+ },
+ "files": [
+  "app/static/app.js",
+  "app/static/design-system.css",
+  "app/static/index.html",
+  "app/static/interface-icons.svg",
+  "app/static/quote-desk.css",
+  "app/static/quote-desk.js",
+  "app/static/screens.js",
+  "tests/browser_quotes.py"
+ ],
+ "insertions": 845,
+ "lines_read": 416
+}

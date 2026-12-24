@@ -1,0 +1,801 @@
+{
+ "anthropic": [
+  {
+   "price": "0.20",
+   "before": [
+    "Prompt caching",
+    "Read"
+   ],
+   "after": [
+    "Write"
+   ],
+   "line": "$0.20 / MTok"
+  },
+  {
+   "price": "10",
+   "before": [
+    "Read",
+    "Write"
+   ],
+   "after": [
+    "Input"
+   ],
+   "line": "$10 / MTok"
+  },
+  {
+   "price": "8",
+   "before": [
+    "Write",
+    "Input"
+   ],
+   "after": [
+    "Output"
+   ],
+   "line": "$8 / MTok"
+  },
+  {
+   "price": "40",
+   "before": [
+    "Input",
+    "Output"
+   ],
+   "after": [
+    "Opus 5.5"
+   ],
+   "line": "$40 / MTok"
+  },
+  {
+   "price": "0.20",
+   "before": [
+    "Prompt caching",
+    "Read"
+   ],
+   "after": [
+    "Write"
+   ],
+   "line": "$0.20 / MTok"
+  },
+  {
+   "price": "5",
+   "before": [
+    "Read",
+    "Write"
+   ],
+   "after": [
+    "Input"
+   ],
+   "line": "$5 / MTok"
+  },
+  {
+   "price": "4",
+   "before": [
+    "Write",
+    "Input"
+   ],
+   "after": [
+    "Output"
+   ],
+   "line": "$4 / MTok"
+  },
+  {
+   "price": "20",
+   "before": [
+    "Input",
+    "Output"
+   ],
+   "after": [
+    "Sonnet 5.5"
+   ],
+   "line": "$20 / MTok"
+  },
+  {
+   "price": "0.10",
+   "before": [
+    "Prompt caching",
+    "Read"
+   ],
+   "after": [
+    "Write"
+   ],
+   "line": "$0.10 / MTok"
+  },
+  {
+   "price": "2.50",
+   "before": [
+    "Read",
+    "Write"
+   ],
+   "after": [
+    "Input"
+   ],
+   "line": "$2.50 / MTok"
+  },
+  {
+   "price": "2",
+   "before": [
+    "Write",
+    "Input"
+   ],
+   "after": [
+    "Output"
+   ],
+   "line": "$2 / MTok"
+  },
+  {
+   "price": "10",
+   "before": [
+    "Input",
+    "Output"
+   ],
+   "after": [
+    "Haiku 5.5"
+   ],
+   "line": "$10 / MTok"
+  },
+  {
+   "price": "0.01",
+   "before": [
+    "Prompts ≤ 100K tokens",
+    "Read"
+   ],
+   "after": [
+    "Write"
+   ],
+   "line": "$0.01 / MTok"
+  },
+  {
+   "price": "0.125",
+   "before": [
+    "Read",
+    "Write"
+   ],
+   "after": [
+    "Prompts > 100K tokens"
+   ],
+   "line": "$0.125 / MTok"
+  },
+  {
+   "price": "0.05",
+   "before": [
+    "Prompts > 100K tokens",
+    "Read"
+   ],
+   "after": [
+    "Write"
+   ],
+   "line": "$0.05 / MTok"
+  },
+  {
+   "price": "0.625",
+   "before": [
+    "Read",
+    "Write"
+   ],
+   "after": [
+    "Input"
+   ],
+   "line": "$0.625 / MTok"
+  },
+  {
+   "price": "0.10",
+   "before": [
+    "Input",
+    "Prompts ≤ 100K tokens"
+   ],
+   "after": [
+    "Prompts > 100K tokens"
+   ],
+   "line": "$0.10 / MTok"
+  },
+  {
+   "price": "0.50",
+   "before": [
+    "Prompts ≤ 100K tokens",
+    "Prompts > 100K tokens"
+   ],
+   "after": [
+    "Output"
+   ],
+   "line": "$0.50 / MTok"
+  },
+  {
+   "price": "0.50",
+   "before": [
+    "Output",
+    "Prompts ≤ 100K tokens"
+   ],
+   "after": [
+    "Prompts > 100K tokens"
+   ],
+   "line": "$0.50 / MTok"
+  },
+  {
+   "price": "2.50",
+   "before": [
+    "Prompts ≤ 100K tokens",
+    "Prompts > 100K tokens"
+   ],
+   "after": [
+    "For workloads that need to run in the US, US-only inference is available at 1.1x pricing for input and output tokens. Learn more ."
+   ],
+   "line": "$2.50 / MTok"
+  },
+  {
+   "price": "0.25",
+   "before": [
+    "Prompt caching",
+    "Read"
+   ],
+   "after": [
+    "Write"
+   ],
+   "line": "$0.25 / MTok"
+  },
+  {
+   "price": "12.50",
+   "before": [
+    "Read",
+    "Write"
+   ],
+   "after": [
+    "Input"
+   ],
+   "line": "$12.50 / MTok"
+  },
+  {
+   "price": "10",
+   "before": [
+    "Write",
+    "Input"
+   ],
+   "after": [
+    "Output"
+   ],
+   "line": "$10 / MTok"
+  },
+  {
+   "price": "50",
+   "before": [
+    "Input",
+    "Output"
+   ],
+   "after": [
+    "Haiku 4.5"
+   ],
+   "line": "$50 / MTok"
+  },
+  {
+   "price": "0.10",
+   "before": [
+    "Prompt caching",
+    "Read"
+   ],
+   "after": [
+    "Write"
+   ],
+   "line": "$0.10 / MTok"
+  },
+  {
+   "price": "1.25",
+   "before": [
+    "Read",
+    "Write"
+   ],
+   "after": [
+    "Input"
+   ],
+   "line": "$1.25 / MTok"
+  },
+  {
+   "price": "1",
+   "before": [
+    "Write",
+    "Input"
+   ],
+   "after": [
+    "Output"
+   ],
+   "line": "$1 / MTok"
+  },
+  {
+   "price": "5",
+   "before": [
+    "Input",
+    "Output"
+   ],
+   "after": [
+    "Save 50% with batch processing. Learn more"
+   ],
+   "line": "$5 / MTok"
+  },
+  {
+   "price": "0.20",
+   "before": [
+    "Prompt caching",
+    "Read"
+   ],
+   "after": [
+    "Write"
+   ],
+   "line": "$0.20 / MTok"
+  },
+  {
+   "price": "2.50",
+   "before": [
+    "Read",
+    "Write"
+   ],
+   "after": [
+    "Input"
+   ],
+   "line": "$2.50 / MTok"
+  },
+  {
+   "price": "2",
+   "before": [
+    "Write",
+    "Input"
+   ],
+   "after": [
+    "Output"
+   ],
+   "line": "$2 / MTok"
+  },
+  {
+   "price": "10",
+   "before": [
+    "Input",
+    "Output"
+   ],
+   "after": [
+    "Opus 5"
+   ],
+   "line": "$10 / MTok"
+  },
+  {
+   "price": "0.50",
+   "before": [
+    "Prompt caching",
+    "Read"
+   ],
+   "after": [
+    "Write"
+   ],
+   "line": "$0.50 / MTok"
+  },
+  {
+   "price": "6.25",
+   "before": [
+    "Read",
+    "Write"
+   ],
+   "after": [
+    "Input"
+   ],
+   "line": "$6.25 / MTok"
+  },
+  {
+   "price": "5",
+   "before": [
+    "Write",
+    "Input"
+   ],
+   "after": [
+    "Output"
+   ],
+   "line": "$5 / MTok"
+  },
+  {
+   "price": "25",
+   "before": [
+    "Input",
+    "Output"
+   ],
+   "after": [
+    "Fable 5"
+   ],
+   "line": "$25 / MTok"
+  },
+  {
+   "price": "1",
+   "before": [
+    "Prompt caching",
+    "Read"
+   ],
+   "after": [
+    "Write"
+   ],
+   "line": "$1 / MTok"
+  },
+  {
+   "price": "12.50",
+   "before": [
+    "Read",
+    "Write"
+   ],
+   "after": [
+    "Input"
+   ],
+   "line": "$12.50 / MTok"
+  },
+  {
+   "price": "10",
+   "before": [
+    "Write",
+    "Input"
+   ],
+   "after": [
+    "Output"
+   ],
+   "line": "$10 / MTok"
+  },
+  {
+   "price": "50",
+   "before": [
+    "Input",
+    "Output"
+   ],
+   "after": [
+    "Opus 4.8"
+   ],
+   "line": "$50 / MTok"
+  },
+  {
+   "price": "0.50",
+   "before": [
+    "Prompt caching",
+    "Read"
+   ],
+   "after": [
+    "Write"
+   ],
+   "line": "$0.50 / MTok"
+  },
+  {
+   "price": "6.25",
+   "before": [
+    "Read",
+    "Write"
+   ],
+   "after": [
+    "Input"
+   ],
+   "line": "$6.25 / MTok"
+  },
+  {
+   "price": "5",
+   "before": [
+    "Write",
+    "Input"
+   ],
+   "after": [
+    "Output"
+   ],
+   "line": "$5 / MTok"
+  },
+  {
+   "price": "25",
+   "before": [
+    "Input",
+    "Output"
+   ],
+   "after": [
+    "Sonnet 4.6"
+   ],
+   "line": "$25 / MTok"
+  },
+  {
+   "price": "0.30",
+   "before": [
+    "Prompt caching",
+    "Read"
+   ],
+   "after": [
+    "Write"
+   ],
+   "line": "$0.30 / MTok"
+  },
+  {
+   "price": "3.75",
+   "before": [
+    "Read",
+    "Write"
+   ],
+   "after": [
+    "Input"
+   ],
+   "line": "$3.75 / MTok"
+  },
+  {
+   "price": "3",
+   "before": [
+    "Write",
+    "Input"
+   ],
+   "after": [
+    "Output"
+   ],
+   "line": "$3 / MTok"
+  },
+  {
+   "price": "15",
+   "before": [
+    "Input",
+    "Output"
+   ],
+   "after": [
+    "Opus 4.7"
+   ],
+   "line": "$15 / MTok"
+  },
+  {
+   "price": "0.50",
+   "before": [
+    "Prompt caching",
+    "Read"
+   ],
+   "after": [
+    "Write"
+   ],
+   "line": "$0.50 / MTok"
+  },
+  {
+   "price": "6.25",
+   "before": [
+    "Read",
+    "Write"
+   ],
+   "after": [
+    "Input"
+   ],
+   "line": "$6.25 / MTok"
+  },
+  {
+   "price": "5",
+   "before": [
+    "Write",
+    "Input"
+   ],
+   "after": [
+    "Output"
+   ],
+   "line": "$5 / MTok"
+  },
+  {
+   "price": "25",
+   "before": [
+    "Input",
+    "Output"
+   ],
+   "after": [
+    "Opus 4.6"
+   ],
+   "line": "$25 / MTok"
+  },
+  {
+   "price": "0.50",
+   "before": [
+    "Prompt caching",
+    "Read"
+   ],
+   "after": [
+    "Write"
+   ],
+   "line": "$0.50 / MTok"
+  },
+  {
+   "price": "6.25",
+   "before": [
+    "Read",
+    "Write"
+   ],
+   "after": [
+    "Input"
+   ],
+   "line": "$6.25 / MTok"
+  },
+  {
+   "price": "5",
+   "before": [
+    "Write",
+    "Input"
+   ],
+   "after": [
+    "Output"
+   ],
+   "line": "$5 / MTok"
+  },
+  {
+   "price": "25",
+   "before": [
+    "Input",
+    "Output"
+   ],
+   "after": [
+    "Sonnet 4.5"
+   ],
+   "line": "$25 / MTok"
+  },
+  {
+   "price": "0.30",
+   "before": [
+    "Prompt caching",
+    "Read"
+   ],
+   "after": [
+    "Write"
+   ],
+   "line": "$0.30 / MTok"
+  },
+  {
+   "price": "3.75",
+   "before": [
+    "Read",
+    "Write"
+   ],
+   "after": [
+    "Input"
+   ],
+   "line": "$3.75 / MTok"
+  },
+  {
+   "price": "3",
+   "before": [
+    "Write",
+    "Input"
+   ],
+   "after": [
+    "Output"
+   ],
+   "line": "$3 / MTok"
+  },
+  {
+   "price": "15",
+   "before": [
+    "Input",
+    "Output"
+   ],
+   "after": [
+    "Opus 4.5"
+   ],
+   "line": "$15 / MTok"
+  },
+  {
+   "price": "0.50",
+   "before": [
+    "Prompt caching",
+    "Read"
+   ],
+   "after": [
+    "Write"
+   ],
+   "line": "$0.50 / MTok"
+  },
+  {
+   "price": "6.25",
+   "before": [
+    "Read",
+    "Write"
+   ],
+   "after": [
+    "Input"
+   ],
+   "line": "$6.25 / MTok"
+  },
+  {
+   "price": "5",
+   "before": [
+    "Write",
+    "Input"
+   ],
+   "after": [
+    "Output"
+   ],
+   "line": "$5 / MTok"
+  },
+  {
+   "price": "25",
+   "before": [
+    "Input",
+    "Output"
+   ],
+   "after": [
+    "Prompt caching pricing reflects 5-minute TTL. Learn about extended prompt caching ."
+   ],
+   "line": "$25 / MTok"
+  }
+ ],
+ "openai_raw": [
+  "\\\"children\\\":\\\"Price\\\"}],[\\\"$\\\",\\\"$L222\\\",null,{\\\"descriptions\\\":[{\\\"current\\\":\\\"Input:\\\\n$8.00 / 1M tokens\\\\n\\\\nCached input:\\\\n$0.40 / 1M tokens\\\\n\\\\nOutput:\\",
+  "\\\",null,{\\\"descriptions\\\":[{\\\"current\\\":\\\"Input:\\\\n$8.00 / 1M tokens\\\\n\\\\nCached input:\\\\n$0.40 / 1M tokens\\\\n\\\\nOutput:\\\\n$40.00 / 1M tokens\\\",\\\"previous\\\":\\\"$",
+  "rent\\\":\\\"Input:\\\\n$8.00 / 1M tokens\\\\n\\\\nCached input:\\\\n$0.40 / 1M tokens\\\\n\\\\nOutput:\\\\n$40.00 / 1M tokens\\\",\\\"previous\\\":\\\"$undefined\\\"},{\\\"current\\\":\\\"Input:",
+  "\\\\n\\\\nOutput:\\\\n$40.00 / 1M tokens\\\",\\\"previous\\\":\\\"$undefined\\\"},{\\\"current\\\":\\\"Input:\\\\n$4.00 / 1M tokens\\\\n\\\\nCached input:\\\\n$0.20 / 1M tokens\\\\n\\\\nOutput:\\",
+  "previous\\\":\\\"$undefined\\\"},{\\\"current\\\":\\\"Input:\\\\n$4.00 / 1M tokens\\\\n\\\\nCached input:\\\\n$0.20 / 1M tokens\\\\n\\\\nOutput:\\\\n$20.00 / 1M tokens\\\",\\\"previous\\\":\\\"$",
+  "rent\\\":\\\"Input:\\\\n$4.00 / 1M tokens\\\\n\\\\nCached input:\\\\n$0.20 / 1M tokens\\\\n\\\\nOutput:\\\\n$20.00 / 1M tokens\\\",\\\"previous\\\":\\\"$undefined\\\"},{\\\"current\\\":\\\"Input:",
+  "\\\\n\\\\nOutput:\\\\n$20.00 / 1M tokens\\\",\\\"previous\\\":\\\"$undefined\\\"},{\\\"current\\\":\\\"Input:\\\\n$8.80 / 1M tokens\\\\n\\\\nCached input:\\\\n$0.44 / 1M tokens\\\\n\\\\nOutput:\\",
+  "previous\\\":\\\"$undefined\\\"},{\\\"current\\\":\\\"Input:\\\\n$8.80 / 1M tokens\\\\n\\\\nCached input:\\\\n$0.44 / 1M tokens\\\\n\\\\nOutput:\\\\n$44.00 / 1M tokens\\\",\\\"previous\\\":\\\"$",
+  "rent\\\":\\\"Input:\\\\n$8.80 / 1M tokens\\\\n\\\\nCached input:\\\\n$0.44 / 1M tokens\\\\n\\\\nOutput:\\\\n$44.00 / 1M tokens\\\",\\\"previous\\\":\\\"$undefined\\\"}]}],\\\"$undefined\\\"]}]]",
+  "\\\"children\\\":\\\"Price\\\"}],[\\\"$\\\",\\\"$L222\\\",null,{\\\"descriptions\\\":[{\\\"current\\\":\\\"Input:\\\\n$2.00 / 1M tokens\\\\n\\\\nCached input:\\\\n$0.10 / 1M tokens\\\\n\\\\nOutput:\\",
+  "\\\",null,{\\\"descriptions\\\":[{\\\"current\\\":\\\"Input:\\\\n$2.00 / 1M tokens\\\\n\\\\nCached input:\\\\n$0.10 / 1M tokens\\\\n\\\\nOutput:\\\\n$10.00 / 1M tokens\\\",\\\"previous\\\":\\\"$",
+  "rent\\\":\\\"Input:\\\\n$2.00 / 1M tokens\\\\n\\\\nCached input:\\\\n$0.10 / 1M tokens\\\\n\\\\nOutput:\\\\n$10.00 / 1M tokens\\\",\\\"previous\\\":\\\"$undefined\\\"},{\\\"current\\\":\\\"Input:",
+  "\\\\n\\\\nOutput:\\\\n$10.00 / 1M tokens\\\",\\\"previous\\\":\\\"$undefined\\\"},{\\\"current\\\":\\\"Input:\\\\n$1.00 / 1M tokens\\\\n\\\\nCached input:\\\\n$0.05 / 1M tokens\\\\n\\\\nOutput:\\",
+  "previous\\\":\\\"$undefined\\\"},{\\\"current\\\":\\\"Input:\\\\n$1.00 / 1M tokens\\\\n\\\\nCached input:\\\\n$0.05 / 1M tokens\\\\n\\\\nOutput:\\\\n$5.00 / 1M tokens\\\",\\\"previous\\\":\\\"$u",
+  "rent\\\":\\\"Input:\\\\n$1.00 / 1M tokens\\\\n\\\\nCached input:\\\\n$0.05 / 1M tokens\\\\n\\\\nOutput:\\\\n$5.00 / 1M tokens\\\",\\\"previous\\\":\\\"$undefined\\\"},{\\\"current\\\":\\\"Input:",
+  "s\\\\n\\\\nOutput:\\\\n$5.00 / 1M tokens\\\",\\\"previous\\\":\\\"$undefined\\\"},{\\\"current\\\":\\\"Input:\\\\n$2.20 / 1M tokens\\\\n\\\\nCached input:\\\\n$0.11 / 1M tokens\\\\n\\\\nOutput:\\",
+  "previous\\\":\\\"$undefined\\\"},{\\\"current\\\":\\\"Input:\\\\n$2.20 / 1M tokens\\\\n\\\\nCached input:\\\\n$0.11 / 1M tokens\\\\n\\\\nOutput:\\\\n$11.00 / 1M tokens\\\",\\\"previous\\\":\\\"$",
+  "rent\\\":\\\"Input:\\\\n$2.20 / 1M tokens\\\\n\\\\nCached input:\\\\n$0.11 / 1M tokens\\\\n\\\\nOutput:\\\\n$11.00 / 1M tokens\\\",\\\"previous\\\":\\\"$undefined\\\"}]}],\\\"$undefined\\\"]}]]",
+  "\\\"children\\\":\\\"Price\\\"}],[\\\"$\\\",\\\"$L222\\\",null,{\\\"descriptions\\\":[{\\\"current\\\":\\\"Input:\\\\n$1.00 / 1M tokens\\\\n\\\\nCache read:\\\\n$0.05 / 1M tokens\\\\n\\\\nOutput:\\\\n",
+  "22\\\",null,{\\\"descriptions\\\":[{\\\"current\\\":\\\"Input:\\\\n$1.00 / 1M tokens\\\\n\\\\nCache read:\\\\n$0.05 / 1M tokens\\\\n\\\\nOutput:\\\\n$5.00 / 1M tokens\\\",\\\"previous\\\":\\\"$u",
+  "urrent\\\":\\\"Input:\\\\n$1.00 / 1M tokens\\\\n\\\\nCache read:\\\\n$0.05 / 1M tokens\\\\n\\\\nOutput:\\\\n$5.00 / 1M tokens\\\",\\\"previous\\\":\\\"$undefined\\\"},{\\\"current\\\":\\\"Input:",
+  "s\\\\n\\\\nOutput:\\\\n$5.00 / 1M tokens\\\",\\\"previous\\\":\\\"$undefined\\\"},{\\\"current\\\":\\\"Input:\\\\n$0.50 / 1M tokens\\\\n\\\\nCache read:\\\\n$0.025 / 1M tokens\\\\n\\\\nOutput:\\\\",
+  "\\\"previous\\\":\\\"$undefined\\\"},{\\\"current\\\":\\\"Input:\\\\n$0.50 / 1M tokens\\\\n\\\\nCache read:\\\\n$0.025 / 1M tokens\\\\n\\\\nOutput:\\\\n$2.50 / 1M tokens\\\",\\\"previous\\\":\\\"$u",
+  "rrent\\\":\\\"Input:\\\\n$0.50 / 1M tokens\\\\n\\\\nCache read:\\\\n$0.025 / 1M tokens\\\\n\\\\nOutput:\\\\n$2.50 / 1M tokens\\\",\\\"previous\\\":\\\"$undefined\\\"},{\\\"current\\\":\\\"Input:",
+  "s\\\\n\\\\nOutput:\\\\n$2.50 / 1M tokens\\\",\\\"previous\\\":\\\"$undefined\\\"},{\\\"current\\\":\\\"Input:\\\\n$1.10 / 1M tokens\\\\n\\\\nCache read:\\\\n$0.055 / 1M tokens\\\\n\\\\nOutput:\\\\",
+  "\\\"previous\\\":\\\"$undefined\\\"},{\\\"current\\\":\\\"Input:\\\\n$1.10 / 1M tokens\\\\n\\\\nCache read:\\\\n$0.055 / 1M tokens\\\\n\\\\nOutput:\\\\n$5.50 / 1M tokens\\\",\\\"previous\\\":\\\"$u",
+  "rrent\\\":\\\"Input:\\\\n$1.10 / 1M tokens\\\\n\\\\nCache read:\\\\n$0.055 / 1M tokens\\\\n\\\\nOutput:\\\\n$5.50 / 1M tokens\\\",\\\"previous\\\":\\\"$undefined\\\"}]}],\\\"$undefined\\\"]}]]",
+  "\\\"children\\\":\\\"Price\\\"}],[\\\"$\\\",\\\"$L222\\\",null,{\\\"descriptions\\\":[{\\\"current\\\":\\\"Input:\\\\n$0.10 / 1M tokens\\\\n\\\\nCached input:\\\\n$0.01 / 1M tokens\\\\n\\\\nOutput:\\",
+  "\\\",null,{\\\"descriptions\\\":[{\\\"current\\\":\\\"Input:\\\\n$0.10 / 1M tokens\\\\n\\\\nCached input:\\\\n$0.01 / 1M tokens\\\\n\\\\nOutput:\\\\n$0.50 / 1M tokens\\\",\\\"previous\\\":\\\"$u",
+  "rent\\\":\\\"Input:\\\\n$0.10 / 1M tokens\\\\n\\\\nCached input:\\\\n$0.01 / 1M tokens\\\\n\\\\nOutput:\\\\n$0.50 / 1M tokens\\\",\\\"previous\\\":\\\"$undefined\\\"},{\\\"current\\\":\\\"Input:",
+  "s\\\\n\\\\nOutput:\\\\n$0.50 / 1M tokens\\\",\\\"previous\\\":\\\"$undefined\\\"},{\\\"current\\\":\\\"Input:\\\\n$0.05 / 1M tokens\\\\n\\\\nCached input:\\\\n$0.005 / 1M tokens\\\\n\\\\nOutput:",
+  "previous\\\":\\\"$undefined\\\"},{\\\"current\\\":\\\"Input:\\\\n$0.05 / 1M tokens\\\\n\\\\nCached input:\\\\n$0.005 / 1M tokens\\\\n\\\\nOutput:\\\\n$0.25 / 1M tokens\\\",\\\"previous\\\":\\\"$u",
+  "ent\\\":\\\"Input:\\\\n$0.05 / 1M tokens\\\\n\\\\nCached input:\\\\n$0.005 / 1M tokens\\\\n\\\\nOutput:\\\\n$0.25 / 1M tokens\\\",\\\"previous\\\":\\\"$undefined\\\"},{\\\"current\\\":\\\"Input:",
+  "s\\\\n\\\\nOutput:\\\\n$0.25 / 1M tokens\\\",\\\"previous\\\":\\\"$undefined\\\"},{\\\"current\\\":\\\"Input:\\\\n$0.11 / 1M tokens\\\\n\\\\nCached input:\\\\n$0.011 / 1M tokens\\\\n\\\\nOutput:",
+  "previous\\\":\\\"$undefined\\\"},{\\\"current\\\":\\\"Input:\\\\n$0.11 / 1M tokens\\\\n\\\\nCached input:\\\\n$0.011 / 1M tokens\\\\n\\\\nOutput:\\\\n$0.55 / 1M tokens\\\",\\\"previous\\\":\\\"$u",
+  "ent\\\":\\\"Input:\\\\n$0.11 / 1M tokens\\\\n\\\\nCached input:\\\\n$0.011 / 1M tokens\\\\n\\\\nOutput:\\\\n$0.55 / 1M tokens\\\",\\\"previous\\\":\\\"$undefined\\\"}]}],\\\"$undefined\\\"]}]]",
+  "\\\"children\\\":\\\"Price\\\"}],[\\\"$\\\",\\\"$L222\\\",null,{\\\"descriptions\\\":[{\\\"current\\\":\\\"Image:\\\\n$8.00 / 1M tokens for inputs\\\\n$2.00 / 1M tokens for cached inputs\\\\n$",
+  ",\\\"$L222\\\",null,{\\\"descriptions\\\":[{\\\"current\\\":\\\"Image:\\\\n$8.00 / 1M tokens for inputs\\\\n$2.00 / 1M tokens for cached inputs\\\\n$30.00 / 1M tokens for outputs\\\\",
+  "current\\\":\\\"Image:\\\\n$8.00 / 1M tokens for inputs\\\\n$2.00 / 1M tokens for cached inputs\\\\n$30.00 / 1M tokens for outputs\\\\n\\\\nText:\\\\n$5.00 / 1M tokens for input",
+  "nputs\\\\n$2.00 / 1M tokens for cached inputs\\\\n$30.00 / 1M tokens for outputs\\\\n\\\\nText:\\\\n$5.00 / 1M tokens for inputs\\\\n$1.25 / 1M tokens for cached inputs\\\",\\",
+  "ached inputs\\\\n$30.00 / 1M tokens for outputs\\\\n\\\\nText:\\\\n$5.00 / 1M tokens for inputs\\\\n$1.25 / 1M tokens for cached inputs\\\",\\\"previous\\\":\\\"$undefined\\\"},{\\\"",
+  "1.25 / 1M tokens for cached inputs\\\",\\\"previous\\\":\\\"$undefined\\\"},{\\\"current\\\":\\\"Image:\\\\n$4.00 / 1M tokens for inputs\\\\n$1.00 / 1M tokens for cached inputs\\\\n$",
+  "uts\\\",\\\"previous\\\":\\\"$undefined\\\"},{\\\"current\\\":\\\"Image:\\\\n$4.00 / 1M tokens for inputs\\\\n$1.00 / 1M tokens for cached inputs\\\\n$15.00 / 1M tokens for outputs\\\\",
+  "current\\\":\\\"Image:\\\\n$4.00 / 1M tokens for inputs\\\\n$1.00 / 1M tokens for cached inputs\\\\n$15.00 / 1M tokens for outputs\\\\n\\\\nText:\\\\n$2.50 / 1M tokens for input",
+  "nputs\\\\n$1.00 / 1M tokens for cached inputs\\\\n$15.00 / 1M tokens for outputs\\\\n\\\\nText:\\\\n$2.50 / 1M tokens for inputs\\\\n$0.625 / 1M tokens for cached inputs\\\",",
+  "ached inputs\\\\n$15.00 / 1M tokens for outputs\\\\n\\\\nText:\\\\n$2.50 / 1M tokens for inputs\\\\n$0.625 / 1M tokens for cached inputs\\\",\\\"previous\\\":\\\"$undefined\\\"},{\\\"",
+  ".625 / 1M tokens for cached inputs\\\",\\\"previous\\\":\\\"$undefined\\\"},{\\\"current\\\":\\\"Image:\\\\n$8.80 / 1M tokens for inputs\\\\n$2.20 / 1M tokens for cached inputs\\\\n$",
+  "uts\\\",\\\"previous\\\":\\\"$undefined\\\"},{\\\"current\\\":\\\"Image:\\\\n$8.80 / 1M tokens for inputs\\\\n$2.20 / 1M tokens for cached inputs\\\\n$33.00 / 1M tokens for outputs\\\\",
+  "current\\\":\\\"Image:\\\\n$8.80 / 1M tokens for inputs\\\\n$2.20 / 1M tokens for cached inputs\\\\n$33.00 / 1M tokens for outputs\\\\n\\\\nText:\\\\n$5.50 / 1M tokens for input",
+  "nputs\\\\n$2.20 / 1M tokens for cached inputs\\\\n$33.00 / 1M tokens for outputs\\\\n\\\\nText:\\\\n$5.50 / 1M tokens for inputs\\\\n$1.375 / 1M tokens for cached inputs\\\",",
+  "ached inputs\\\\n$33.00 / 1M tokens for outputs\\\\n\\\\nText:\\\\n$5.50 / 1M tokens for inputs\\\\n$1.375 / 1M tokens for cached inputs\\\",\\\"previous\\\":\\\"$undefined\\\"}]}],",
+  "\\\"children\\\":\\\"Price\\\"}],[\\\"$\\\",\\\"$L222\\\",null,{\\\"descriptions\\\":[{\\\"current\\\":\\\"Audio:\\\\n$32.00 / 1M tokens for inputs\\\\n$0.40 / 1M tokens for cached inputs\\\\n$",
+  "\\\"$L222\\\",null,{\\\"descriptions\\\":[{\\\"current\\\":\\\"Audio:\\\\n$32.00 / 1M tokens for inputs\\\\n$0.40 / 1M tokens for cached inputs\\\\n$64.00 / 1M tokens for outputs\\\\",
+  "urrent\\\":\\\"Audio:\\\\n$32.00 / 1M tokens for inputs\\\\n$0.40 / 1M tokens for cached inputs\\\\n$64.00 / 1M tokens for outputs\\\\n\\\\nText:\\\\n$4.00 / 1M tokens for input",
+  "nputs\\\\n$0.40 / 1M tokens for cached inputs\\\\n$64.00 / 1M tokens for outputs\\\\n\\\\nText:\\\\n$4.00 / 1M tokens for inputs\\\\n$0.40 / 1M tokens for cached inputs\\\\n$",
+  "ached inputs\\\\n$64.00 / 1M tokens for outputs\\\\n\\\\nText:\\\\n$4.00 / 1M tokens for inputs\\\\n$0.40 / 1M tokens for cached inputs\\\\n$24.00 / 1M tokens for outputs\\\\",
+  "outputs\\\\n\\\\nText:\\\\n$4.00 / 1M tokens for inputs\\\\n$0.40 / 1M tokens for cached inputs\\\\n$24.00 / 1M tokens for outputs\\\\n\\\\nImage:\\\\n$5.00 / 1M tokens for inpu",
+  "puts\\\\n$0.40 / 1M tokens for cached inputs\\\\n$24.00 / 1M tokens for outputs\\\\n\\\\nImage:\\\\n$5.00 / 1M tokens for inputs\\\\n$0.50 / 1M tokens for cached inputs\\\",\\",
+  "ched inputs\\\\n$24.00 / 1M tokens for outputs\\\\n\\\\nImage:\\\\n$5.00 / 1M tokens for inputs\\\\n$0.50 / 1M tokens for cached inputs\\\",\\\"previous\\\":\\\"$undefined\\\"},{\\\"",
+  "0.50 / 1M tokens for cached inputs\\\",\\\"previous\\\":\\\"$undefined\\\"},{\\\"current\\\":\\\"Audio:\\\\n$16.00 / 1M tokens for inputs\\\\n$0.20 / 1M tokens for cached inputs\\\\n$",
+  "ts\\\",\\\"previous\\\":\\\"$undefined\\\"},{\\\"current\\\":\\\"Audio:\\\\n$16.00 / 1M tokens for inputs\\\\n$0.20 / 1M tokens for cached inputs\\\\n$32.00 / 1M tokens for outputs\\\\",
+  "urrent\\\":\\\"Audio:\\\\n$16.00 / 1M tokens for inputs\\\\n$0.20 / 1M tokens for cached inputs\\\\n$32.00 / 1M tokens for outputs\\\\n\\\\nText:\\\\n$2.00 / 1M tokens for input",
+  "nputs\\\\n$0.20 / 1M tokens for cached inputs\\\\n$32.00 / 1M tokens for outputs\\\\n\\\\nText:\\\\n$2.00 / 1M tokens for inputs\\\\n$0.20 / 1M tokens for cached inputs\\\\n$",
+  "ached inputs\\\\n$32.00 / 1M tokens for outputs\\\\n\\\\nText:\\\\n$2.00 / 1M tokens for inputs\\\\n$0.20 / 1M tokens for cached inputs\\\\n$12.00 / 1M tokens for outputs\\\\",
+  "outputs\\\\n\\\\nText:\\\\n$2.00 / 1M tokens for inputs\\\\n$0.20 / 1M tokens for cached inputs\\\\n$12.00 / 1M tokens for outputs\\\\n\\\\nImage:\\\\n$2.50 / 1M tokens for inpu",
+  "puts\\\\n$0.20 / 1M tokens for cached inputs\\\\n$12.00 / 1M tokens for outputs\\\\n\\\\nImage:\\\\n$2.50 / 1M tokens for inputs\\\\n$0.25 / 1M tokens for cached inputs\\\",\\",
+  "ched inputs\\\\n$12.00 / 1M tokens for outputs\\\\n\\\\nImage:\\\\n$2.50 / 1M tokens for inputs\\\\n$0.25 / 1M tokens for cached inputs\\\",\\\"previous\\\":\\\"$undefined\\\"},{\\\"",
+  "0.25 / 1M tokens for cached inputs\\\",\\\"previous\\\":\\\"$undefined\\\"},{\\\"current\\\":\\\"Audio:\\\\n$35.20 / 1M tokens for inputs\\\\n$0.44 / 1M tokens for cached inputs\\\\n$",
+  "ts\\\",\\\"previous\\\":\\\"$undefined\\\"},{\\\"current\\\":\\\"Audio:\\\\n$35.20 / 1M tokens for inputs\\\\n$0.44 / 1M tokens for cached inputs\\\\n$70.40 / 1M tokens for outputs\\\\",
+  "urrent\\\":\\\"Audio:\\\\n$35.20 / 1M tokens for inputs\\\\n$0.44 / 1M tokens for cached inputs\\\\n$70.40 / 1M tokens for outputs\\\\n\\\\nText:\\\\n$4.40 / 1M tokens for input",
+  "nputs\\\\n$0.44 / 1M tokens for cached inputs\\\\n$70.40 / 1M tokens for outputs\\\\n\\\\nText:\\\\n$4.40 / 1M tokens for inputs\\\\n$0.44 / 1M tokens for cached inputs\\\\n$",
+  "ached inputs\\\\n$70.40 / 1M tokens for outputs\\\\n\\\\nText:\\\\n$4.40 / 1M tokens for inputs\\\\n$0.44 / 1M tokens for cached inputs\\\\n$26.40 / 1M tokens for outputs\\\\",
+  "outputs\\\\n\\\\nText:\\\\n$4.40 / 1M tokens for inputs\\\\n$0.44 / 1M tokens for cached inputs\\\\n$26.40 / 1M tokens for outputs\\\\n\\\\nImage:\\\\n$5.50 / 1M tokens for inpu",
+  "puts\\\\n$0.44 / 1M tokens for cached inputs\\\\n$26.40 / 1M tokens for outputs\\\\n\\\\nImage:\\\\n$5.50 / 1M tokens for inputs\\\\n$0.55 / 1M tokens for cached inputs\\\",\\",
+  "ched inputs\\\\n$26.40 / 1M tokens for outputs\\\\n\\\\nImage:\\\\n$5.50 / 1M tokens for inputs\\\\n$0.55 / 1M tokens for cached inputs\\\",\\\"previous\\\":\\\"$undefined\\\"}]}],",
+  "\\\"children\\\":\\\"Price\\\"}],[\\\"$\\\",\\\"$L222\\\",null,{\\\"descriptions\\\":[{\\\"current\\\":\\\"Audio:\\\\n$10.00 / 1M tokens for inputs\\\\n$0.30 / 1M tokens for cached inputs\\\\n$",
+  "\\\"$L222\\\",null,{\\\"descriptions\\\":[{\\\"current\\\":\\\"Audio:\\\\n$10.00 / 1M tokens for inputs\\\\n$0.30 / 1M tokens for cached inputs\\\\n$20.00 / 1M tokens for outputs\\\\",
+  "urrent\\\":\\\"Audio:\\\\n$10.00 / 1M tokens for inputs\\\\n$0.30 / 1M tokens for cached inputs\\\\n$20.00 / 1M tokens for outputs\\\\n\\\\nText:\\\\n$0.60 / 1M tokens for input",
+  "nputs\\\\n$0.30 / 1M tokens for cached inputs\\\\n$20.00 / 1M tokens for outputs\\\\n\\\\nText:\\\\n$0.60 / 1M tokens for inputs\\\\n$0.06 / 1M tokens for cached inputs\\\\n$",
+  "ached inputs\\\\n$20.00 / 1M tokens for outputs\\\\n\\\\nText:\\\\n$0.60 / 1M tokens for inputs\\\\n$0.06 / 1M tokens for cached inputs\\\\n$2.40 / 1M tokens for outputs\\\\n"
+ ],
+ "gemini_raw": [
+  "n, calculated at a rate of 5,792 tokens per second of 720p video. Under Standard pricing ($12.00 per 1M tokens), this equates to an effective price of approximatel",
+  "or Batch). Layered SVG outputs (`svg_layering` / `SVG_LAYERING`) share the standard text ($7.50 / 1M Standard, $3.75 / 1M Batch) and image ($30.00 / 1M Standard",
+  "G outputs (`svg_layering` / `SVG_LAYERING`) share the standard text ($7.50 / 1M Standard, $3.75 / 1M Batch) and image ($30.00 / 1M Standard, $15.00 / 1M Batch) ",
+  "SVG_LAYERING`) share the standard text ($7.50 / 1M Standard, $3.75 / 1M Batch) and image ($30.00 / 1M Standard, $15.00 / 1M Batch) output token rates rather than",
+  "he standard text ($7.50 / 1M Standard, $3.75 / 1M Batch) and image ($30.00 / 1M Standard, $15.00 / 1M Batch) output token rates rather than a separate pricing ti",
+  "optimized for speed, flexibility, and contextual understanding. Text output is priced at $2.50 per 1M tokens ($1.25 per 1M tokens for Batch and Flex, and $4.50 p",
+  "flexibility, and contextual understanding. Text output is priced at $2.50 per 1M tokens ($1.25 per 1M tokens for Batch and Flex, and $4.50 per 1M tokens for Prio",
+  "Text output is priced at $2.50 per 1M tokens ($1.25 per 1M tokens for Batch and Flex, and $4.50 per 1M tokens for Priority). {% tabs %} {% tab title=&quot;Stan",
+  "rge * Charged for embeddings at [Gemini Embedding](/docs/pricing#gemini-embedding) ($0.15 / 1M tokens) or [Gemini Embedding 2](/docs/pricing#gemini-em"
+ ]
+}

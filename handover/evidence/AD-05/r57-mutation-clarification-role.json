@@ -1,0 +1,1 @@
+{"file": "app/business_workspace.py", "after": "def __init__(self, request, user, db, *, write):", "old": "require_tenant(db, user, tenant, \"editor\" if write else \"viewer\").role", "new": "require_tenant(db, user, tenant, \"viewer\").role"}

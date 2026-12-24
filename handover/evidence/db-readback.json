@@ -1,0 +1,553 @@
+{
+  "source": "read-only SELECT on the disposable PostgreSQL database",
+  "runs": [
+    {
+      "width": 1440,
+      "run_id": "12f35c34-7759-4442-af30-e2f417728e5e",
+      "checks": {
+        "queue_receipt_is_c3_queue": true,
+        "queue_receipt_run_id": true,
+        "queue_receipt_plan_digest": true,
+        "queue_receipt_manifest_digest": true,
+        "queue_receipt_release_digest": true,
+        "run_commission_equals_api": true,
+        "run_c3_manifest_equals_api": true,
+        "run_queued_without_deliverable": true,
+        "no_dispatcher_attempt": true,
+        "no_ledger_row": true
+      },
+      "run_row": {
+        "id": "12f35c34-7759-4442-af30-e2f417728e5e",
+        "tenant_id": "667fdbe6-904c-4e30-ae7a-f9236a4ce0a2",
+        "campaign_id": "06f3a7ec-dc7c-488a-81c2-d033f043081b",
+        "brief_id": "a6983823-f259-4c07-8a97-a2de134e2968",
+        "state": "queued",
+        "execution_mode": "pool",
+        "deliverable_id": null,
+        "attempts": 0,
+        "budget_microusd": 10000,
+        "reserved_microusd": 0,
+        "lease": null,
+        "ready_at": "2026-12-11 01:39:39.882109+00:00",
+        "plan": [
+          "director"
+        ],
+        "checkpoints": [],
+        "journal": [],
+        "campaign_commission": {
+          "plan_id": "b56dc57e-4627-4b84-864e-101a441e426d",
+          "revision": 1,
+          "plan_digest": "3725a16e55ad88f64c068c025b2dcfdc62949118a9ca733f47973284ec46a1d2",
+          "manifest_id": "f7779830-6be6-498d-a65d-d93418bee6c7",
+          "manifest_digest": "5d37f0bf67e35a37821fd0b2867da2cd65e70f8e1dafcc623498c2a9801a36ab",
+          "target_outcome": "Yêu cầu đủ số lượng và địa bàn để báo giá",
+          "channel": "web",
+          "duration_days": 14,
+          "simulated_media_budget_vnd": 50000,
+          "ai_budget_microusd_per_run": 10000
+        },
+        "release_workflow": "WF-03/research-strategy-draft@3",
+        "release_digest": "cf9078f2aa283cc7a9e9c273abd3077338c94ebe0f51a65e0a30c33254d94969",
+        "c3_manifest": {
+          "id": "f7779830-6be6-498d-a65d-d93418bee6c7",
+          "digest": "5d37f0bf67e35a37821fd0b2867da2cd65e70f8e1dafcc623498c2a9801a36ab"
+        }
+      },
+      "commands": {
+        "queue_receipt": {
+          "key": "queue:12f35c34-7759-4442-af30-e2f417728e5e",
+          "actor": "9b01ede6-4260-4b0c-9287-2f59dceaf1ad",
+          "operation": "c3_queue",
+          "request_digest": "f29033fc91d029540e56312dd025d24e5eba121a0dcb3a324f414eb08df2b024",
+          "result": {
+            "run_id": "12f35c34-7759-4442-af30-e2f417728e5e",
+            "release_digest": "cf9078f2aa283cc7a9e9c273abd3077338c94ebe0f51a65e0a30c33254d94969",
+            "manifest_digest": "5d37f0bf67e35a37821fd0b2867da2cd65e70f8e1dafcc623498c2a9801a36ab",
+            "campaign_plan_digest": "3725a16e55ad88f64c068c025b2dcfdc62949118a9ca733f47973284ec46a1d2"
+          },
+          "snapshot_id": "f7779830-6be6-498d-a65d-d93418bee6c7",
+          "effective_at": "2026-12-11 01:39:39.892047+00:00",
+          "queued_at": "2026-12-11 01:39:39.892726+00:00",
+          "id": "9abced57-d0e2-41e8-91c3-914c85498646",
+          "tenant_id": "667fdbe6-904c-4e30-ae7a-f9236a4ce0a2",
+          "client_id": "ca3eebfc-60e4-4ffe-acc9-5a898048936d",
+          "brand_id": "b8293371-0023-48c1-9674-09cfda198d48",
+          "visibility": "restricted"
+        },
+        "plan_approval_receipt": {
+          "key": "8beee79eee8a48eba61ef9213953085f",
+          "actor": "9b01ede6-4260-4b0c-9287-2f59dceaf1ad",
+          "operation": "campaign_plan_approve",
+          "request_digest": "8faea8df7dc985b48286f413953c4d5dd0e2d2473848ce7a10917c50958a7c4a",
+          "result": {
+            "id": "b56dc57e-4627-4b84-864e-101a441e426d",
+            "digest": "3725a16e55ad88f64c068c025b2dcfdc62949118a9ca733f47973284ec46a1d2",
+            "status": "approved",
+            "revision": 1,
+            "campaign_id": "06f3a7ec-dc7c-488a-81c2-d033f043081b",
+            "composed_assets": [
+              {
+                "id": "social",
+                "body": "Nhà thầu phòng thu đang cân nhắc Tấm gỗ tiêu âm Mộc? Yêu cầu báo giá để trao đổi nhu cầu về sản phẩm và điều kiện áp dụng.",
+                "kind": "social",
+                "title": "Nội dung mạng xã hội",
+                "digest": "8d7a9a474613639a4a194fa9d4c6e439d40374b8e3655e86dd8afdacf66f24ea",
+                "status": "draft",
+                "plan_id": "b56dc57e-4627-4b84-864e-101a441e426d",
+                "manifest": {
+                  "id": "f7779830-6be6-498d-a65d-d93418bee6c7",
+                  "digest": "5d37f0bf67e35a37821fd0b2867da2cd65e70f8e1dafcc623498c2a9801a36ab",
+                  "brief_id": "a6983823-f259-4c07-8a97-a2de134e2968",
+                  "workflow": "WF-03/research-strategy-draft@3"
+                },
+                "revision": 1,
+                "product_id": "18713230-da94-4306-861c-eaba189da505",
+                "provenance": "deterministic-composition/1",
+                "buyer_action": "rfq",
+                "plan_revision": 1,
+                "guideline_digest": "8667f503425c83801d0702e0a96932e171bcc578d401f55e68de2dc1d3e1e675",
+                "requires_channel_evidence": true,
+                "referenced_workflow_skills": {
+                  "research": {
+                    "market-research@1": "86eeef60340cfd5035e4ecbba3807b7afca9b4abd4356e047d8806b8c9f77621",
+                    "icp-segmentation@1": "b69cd2acdf276b874a4cb956987cfd9ebf00efe4fd286e80d4b835ec6ab5102f"
+                  },
+                  "strategy": {
+                    "kpi-measurement@1": "b3f38b752f72b7a4bb76afc2783e08308f3d19a473b3a18eeed277d6552a13f9",
+                    "campaign-channel@1": "e5f47b865cad8e80a7efab8d1ef1854cf9a4cf5b8185b80ecc263fea1dc631d0",
+                    "positioning-value@1": "b83430d074a232e1b0e8a2485a935c20bdc2d72521ac25478ac34f99475af93c"
+                  }
+                }
+              },
+              {
+                "id": "ad",
+                "body": "Tấm gỗ tiêu âm Mộc dành cho Nhà thầu phòng thu. Yêu cầu báo giá.",
+                "kind": "ad",
+                "title": "Nội dung quảng cáo",
+                "digest": "85df72cdb2291be7d718e873e234a2c014c778370e25133c1a84a51f52f04281",
+                "status": "draft",
+                "plan_id": "b56dc57e-4627-4b84-864e-101a441e426d",
+                "manifest": {
+                  "id": "f7779830-6be6-498d-a65d-d93418bee6c7",
+                  "digest": "5d37f0bf67e35a37821fd0b2867da2cd65e70f8e1dafcc623498c2a9801a36ab",
+                  "brief_id": "a6983823-f259-4c07-8a97-a2de134e2968",
+                  "workflow": "WF-03/research-strategy-draft@3"
+                },
+                "revision": 1,
+                "product_id": "18713230-da94-4306-861c-eaba189da505",
+                "provenance": "deterministic-composition/1",
+                "buyer_action": "rfq",
+                "plan_revision": 1,
+                "guideline_digest": "8667f503425c83801d0702e0a96932e171bcc578d401f55e68de2dc1d3e1e675",
+                "requires_channel_evidence": true,
+                "referenced_workflow_skills": {
+                  "research": {
+                    "market-research@1": "86eeef60340cfd5035e4ecbba3807b7afca9b4abd4356e047d8806b8c9f77621",
+                    "icp-segmentation@1": "b69cd2acdf276b874a4cb956987cfd9ebf00efe4fd286e80d4b835ec6ab5102f"
+                  },
+                  "strategy": {
+                    "kpi-measurement@1": "b3f38b752f72b7a4bb76afc2783e08308f3d19a473b3a18eeed277d6552a13f9",
+                    "campaign-channel@1": "e5f47b865cad8e80a7efab8d1ef1854cf9a4cf5b8185b80ecc263fea1dc631d0",
+                    "positioning-value@1": "b83430d074a232e1b0e8a2485a935c20bdc2d72521ac25478ac34f99475af93c"
+                  }
+                }
+              },
+              {
+                "id": "creative_brief",
+                "body": "Thiết kế cho Nhà thầu phòng thu trên web. Đặt Tấm gỗ tiêu âm Mộc ở vị trí chính và dùng CTA “Yêu cầu báo giá”. Giọng điệu: Dùng câu ngắn và nêu rõ điều kiện áp dụng. Kiểm tra quyền sử dụng hình ảnh trước bàn giao.",
+                "kind": "creative_brief",
+                "title": "Brief sản xuất hình ảnh",
+                "digest": "19e9358bde8b639f4e66bea4f8aea71ac8a6554734a47f7234b4f80cf02a7b17",
+                "status": "draft",
+                "plan_id": "b56dc57e-4627-4b84-864e-101a441e426d",
+                "manifest": {
+                  "id": "f7779830-6be6-498d-a65d-d93418bee6c7",
+                  "digest": "5d37f0bf67e35a37821fd0b2867da2cd65e70f8e1dafcc623498c2a9801a36ab",
+                  "brief_id": "a6983823-f259-4c07-8a97-a2de134e2968",
+                  "workflow": "WF-03/research-strategy-draft@3"
+                },
+                "revision": 1,
+                "product_id": "18713230-da94-4306-861c-eaba189da505",
+                "provenance": "deterministic-composition/1",
+                "buyer_action": "rfq",
+                "plan_revision": 1,
+                "guideline_digest": "8667f503425c83801d0702e0a96932e171bcc578d401f55e68de2dc1d3e1e675",
+                "requires_channel_evidence": true,
+                "referenced_workflow_skills": {
+                  "research": {
+                    "market-research@1": "86eeef60340cfd5035e4ecbba3807b7afca9b4abd4356e047d8806b8c9f77621",
+                    "icp-segmentation@1": "b69cd2acdf276b874a4cb956987cfd9ebf00efe4fd286e80d4b835ec6ab5102f"
+                  },
+                  "strategy": {
+                    "kpi-measurement@1": "b3f38b752f72b7a4bb76afc2783e08308f3d19a473b3a18eeed277d6552a13f9",
+                    "campaign-channel@1": "e5f47b865cad8e80a7efab8d1ef1854cf9a4cf5b8185b80ecc263fea1dc631d0",
+                    "positioning-value@1": "b83430d074a232e1b0e8a2485a935c20bdc2d72521ac25478ac34f99475af93c"
+                  }
+                }
+              },
+              {
+                "id": "calendar",
+                "body": "Ngày 5 · Strategy · Quyết định phân khúc, kênh và bước xử lý tiếp theo\nNgày 5 · Analytics · KPI, mẫu số và phương pháp đối soát Sales\nNgày 10 · Social · Bài xã hội có hành động nhất quán với brief\nNgày 10 · Media · Mẫu quảng cáo nháp cho người mua đã chọn\nNgày 10 · Design · Brief nêu sản phẩm, người xem và tiêu chí hình ảnh\nNgày 14 · Campaign Manager · Lịch dự kiến có người nhận, mốc QA và kênh\nKênh đề xuất: web. Điểm duyệt: kiểm tra chứng cứ và phê duyệt từng tài sản trước thực thi.",
+                "kind": "calendar",
+                "title": "Lịch nội dung dự kiến",
+                "digest": "1a1285d4e7fdbf8676543ea13868c5d5f84af8e2884a491f264664c5ef29b45d",
+                "status": "draft",
+                "plan_id": "b56dc57e-4627-4b84-864e-101a441e426d",
+                "manifest": {
+                  "id": "f7779830-6be6-498d-a65d-d93418bee6c7",
+                  "digest": "5d37f0bf67e35a37821fd0b2867da2cd65e70f8e1dafcc623498c2a9801a36ab",
+                  "brief_id": "a6983823-f259-4c07-8a97-a2de134e2968",
+                  "workflow": "WF-03/research-strategy-draft@3"
+                },
+                "revision": 1,
+                "product_id": "18713230-da94-4306-861c-eaba189da505",
+                "provenance": "deterministic-composition/1",
+                "buyer_action": "rfq",
+                "plan_revision": 1,
+                "guideline_digest": "8667f503425c83801d0702e0a96932e171bcc578d401f55e68de2dc1d3e1e675",
+                "requires_channel_evidence": true,
+                "referenced_workflow_skills": {
+                  "research": {
+                    "market-research@1": "86eeef60340cfd5035e4ecbba3807b7afca9b4abd4356e047d8806b8c9f77621",
+                    "icp-segmentation@1": "b69cd2acdf276b874a4cb956987cfd9ebf00efe4fd286e80d4b835ec6ab5102f"
+                  },
+                  "strategy": {
+                    "kpi-measurement@1": "b3f38b752f72b7a4bb76afc2783e08308f3d19a473b3a18eeed277d6552a13f9",
+                    "campaign-channel@1": "e5f47b865cad8e80a7efab8d1ef1854cf9a4cf5b8185b80ecc263fea1dc631d0",
+                    "positioning-value@1": "b83430d074a232e1b0e8a2485a935c20bdc2d72521ac25478ac34f99475af93c"
+                  }
+                }
+              }
+            ]
+          },
+          "snapshot_id": null,
+          "effective_at": "2026-12-11 01:39:37.439802+00:00",
+          "queued_at": null,
+          "id": "ea829a21-2d15-4a96-8d64-b1a60cbaa577",
+          "tenant_id": "667fdbe6-904c-4e30-ae7a-f9236a4ce0a2",
+          "client_id": "ca3eebfc-60e4-4ffe-acc9-5a898048936d",
+          "brand_id": "b8293371-0023-48c1-9674-09cfda198d48",
+          "visibility": "restricted"
+        },
+        "commission_reservation": {
+          "key": "commission:b56dc57e-4627-4b84-864e-101a441e426d:f7779830-6be6-498d-a65d-d93418bee6c7",
+          "actor": "9b01ede6-4260-4b0c-9287-2f59dceaf1ad",
+          "operation": "c3_commission",
+          "request_digest": "3725a16e55ad88f64c068c025b2dcfdc62949118a9ca733f47973284ec46a1d2",
+          "result": {
+            "brief_id": "a6983823-f259-4c07-8a97-a2de134e2968"
+          },
+          "snapshot_id": null,
+          "effective_at": "2026-12-11 01:39:37.620413+00:00",
+          "queued_at": null,
+          "id": "de82c9fc-4677-4275-a92c-c40e53bc7986",
+          "tenant_id": "667fdbe6-904c-4e30-ae7a-f9236a4ce0a2",
+          "client_id": "ca3eebfc-60e4-4ffe-acc9-5a898048936d",
+          "brand_id": "b8293371-0023-48c1-9674-09cfda198d48",
+          "visibility": "internal"
+        }
+      },
+      "campaign_deliverables": [
+        {
+          "id": "825df790-11e7-4f23-8db4-9d71243ab26c",
+          "title": "Hướng dẫn chọn tấm",
+          "status": "submitted",
+          "qa_revision": 1,
+          "created_by": "acd1ddf6-d854-4ef5-901c-da8cc687944b"
+        }
+      ],
+      "dag_plan": [
+        {
+          "template": "dynamic-v1",
+          "revision": 1,
+          "has_deliverable": false
+        }
+      ],
+      "dag_nodes": [
+        {
+          "node_id": "director",
+          "position": 0,
+          "slot": 0,
+          "skill_type": "director"
+        }
+      ],
+      "dispatcher_attempts": 0,
+      "tenant_ledger_rows": 0,
+      "pool_tasks_open": 1
+    },
+    {
+      "width": 390,
+      "run_id": "59c87177-6a6b-4588-a56b-36140e516811",
+      "checks": {
+        "queue_receipt_is_c3_queue": true,
+        "queue_receipt_run_id": true,
+        "queue_receipt_plan_digest": true,
+        "queue_receipt_manifest_digest": true,
+        "queue_receipt_release_digest": true,
+        "run_commission_equals_api": true,
+        "run_c3_manifest_equals_api": true,
+        "run_queued_without_deliverable": true,
+        "no_dispatcher_attempt": true,
+        "no_ledger_row": true
+      },
+      "run_row": {
+        "id": "59c87177-6a6b-4588-a56b-36140e516811",
+        "tenant_id": "a5d9f83a-5745-4aeb-93a9-0d59a64ad3e7",
+        "campaign_id": "bf32ff2a-a054-4df7-b7c7-2df8df8ce477",
+        "brief_id": "38979e6c-c9d7-403a-8d4e-d083b3f6bf79",
+        "state": "queued",
+        "execution_mode": "pool",
+        "deliverable_id": null,
+        "attempts": 0,
+        "budget_microusd": 10000,
+        "reserved_microusd": 0,
+        "lease": null,
+        "ready_at": "2026-12-11 01:39:49.358665+00:00",
+        "plan": [
+          "director"
+        ],
+        "checkpoints": [],
+        "journal": [],
+        "campaign_commission": {
+          "plan_id": "04161e2f-5c99-4601-bd7a-1621c9ae73b3",
+          "revision": 1,
+          "plan_digest": "e78f1c50680f5f89c8686b9eb613d63c5830d63a49e3bb84b2c9b4dac1d51508",
+          "manifest_id": "ab51cc18-cdcf-4c9a-9a99-68c9b3053873",
+          "manifest_digest": "b20cf818e9237d8115a22f680a1908d256c0fcaa3dcfc31942155f1fbc65e16b",
+          "target_outcome": "Yêu cầu đủ số lượng và địa bàn để báo giá",
+          "channel": "web",
+          "duration_days": 14,
+          "simulated_media_budget_vnd": 50000,
+          "ai_budget_microusd_per_run": 10000
+        },
+        "release_workflow": "WF-03/research-strategy-draft@3",
+        "release_digest": "cf9078f2aa283cc7a9e9c273abd3077338c94ebe0f51a65e0a30c33254d94969",
+        "c3_manifest": {
+          "id": "ab51cc18-cdcf-4c9a-9a99-68c9b3053873",
+          "digest": "b20cf818e9237d8115a22f680a1908d256c0fcaa3dcfc31942155f1fbc65e16b"
+        }
+      },
+      "commands": {
+        "queue_receipt": {
+          "key": "queue:59c87177-6a6b-4588-a56b-36140e516811",
+          "actor": "51c0bb34-7dc2-4f11-b312-1cc42b9f3536",
+          "operation": "c3_queue",
+          "request_digest": "57ebe5c0776f50272b66ab5c7579375c261b67e0ecce86d1f3679f7fe73c77ee",
+          "result": {
+            "run_id": "59c87177-6a6b-4588-a56b-36140e516811",
+            "release_digest": "cf9078f2aa283cc7a9e9c273abd3077338c94ebe0f51a65e0a30c33254d94969",
+            "manifest_digest": "b20cf818e9237d8115a22f680a1908d256c0fcaa3dcfc31942155f1fbc65e16b",
+            "campaign_plan_digest": "e78f1c50680f5f89c8686b9eb613d63c5830d63a49e3bb84b2c9b4dac1d51508"
+          },
+          "snapshot_id": "ab51cc18-cdcf-4c9a-9a99-68c9b3053873",
+          "effective_at": "2026-12-11 01:39:49.370814+00:00",
+          "queued_at": "2026-12-11 01:39:49.371723+00:00",
+          "id": "55d12f52-ed24-4e7c-b63d-9de4754464f6",
+          "tenant_id": "a5d9f83a-5745-4aeb-93a9-0d59a64ad3e7",
+          "client_id": "dd9177ac-46c2-472f-ae1a-a3f7846da678",
+          "brand_id": "a8ceba8c-e2fd-4807-a778-565782c40032",
+          "visibility": "restricted"
+        },
+        "plan_approval_receipt": {
+          "key": "81ae5c460191403dab16477319d825cc",
+          "actor": "51c0bb34-7dc2-4f11-b312-1cc42b9f3536",
+          "operation": "campaign_plan_approve",
+          "request_digest": "ee71fb89729654d98d5c6001507b55ca3dfa5387d4c20c3af9f57d9c9d190979",
+          "result": {
+            "id": "04161e2f-5c99-4601-bd7a-1621c9ae73b3",
+            "digest": "e78f1c50680f5f89c8686b9eb613d63c5830d63a49e3bb84b2c9b4dac1d51508",
+            "status": "approved",
+            "revision": 1,
+            "campaign_id": "bf32ff2a-a054-4df7-b7c7-2df8df8ce477",
+            "composed_assets": [
+              {
+                "id": "social",
+                "body": "Nhà thầu phòng thu đang cân nhắc Tấm gỗ tiêu âm Mộc? Yêu cầu báo giá để trao đổi nhu cầu về sản phẩm và điều kiện áp dụng.",
+                "kind": "social",
+                "title": "Nội dung mạng xã hội",
+                "digest": "8d7a9a474613639a4a194fa9d4c6e439d40374b8e3655e86dd8afdacf66f24ea",
+                "status": "draft",
+                "plan_id": "04161e2f-5c99-4601-bd7a-1621c9ae73b3",
+                "manifest": {
+                  "id": "ab51cc18-cdcf-4c9a-9a99-68c9b3053873",
+                  "digest": "b20cf818e9237d8115a22f680a1908d256c0fcaa3dcfc31942155f1fbc65e16b",
+                  "brief_id": "38979e6c-c9d7-403a-8d4e-d083b3f6bf79",
+                  "workflow": "WF-03/research-strategy-draft@3"
+                },
+                "revision": 1,
+                "product_id": "7856d02f-8b4f-45d7-bd84-7cffeb4b7b80",
+                "provenance": "deterministic-composition/1",
+                "buyer_action": "rfq",
+                "plan_revision": 1,
+                "guideline_digest": "8667f503425c83801d0702e0a96932e171bcc578d401f55e68de2dc1d3e1e675",
+                "requires_channel_evidence": true,
+                "referenced_workflow_skills": {
+                  "research": {
+                    "market-research@1": "86eeef60340cfd5035e4ecbba3807b7afca9b4abd4356e047d8806b8c9f77621",
+                    "icp-segmentation@1": "b69cd2acdf276b874a4cb956987cfd9ebf00efe4fd286e80d4b835ec6ab5102f"
+                  },
+                  "strategy": {
+                    "kpi-measurement@1": "b3f38b752f72b7a4bb76afc2783e08308f3d19a473b3a18eeed277d6552a13f9",
+                    "campaign-channel@1": "e5f47b865cad8e80a7efab8d1ef1854cf9a4cf5b8185b80ecc263fea1dc631d0",
+                    "positioning-value@1": "b83430d074a232e1b0e8a2485a935c20bdc2d72521ac25478ac34f99475af93c"
+                  }
+                }
+              },
+              {
+                "id": "ad",
+                "body": "Tấm gỗ tiêu âm Mộc dành cho Nhà thầu phòng thu. Yêu cầu báo giá.",
+                "kind": "ad",
+                "title": "Nội dung quảng cáo",
+                "digest": "85df72cdb2291be7d718e873e234a2c014c778370e25133c1a84a51f52f04281",
+                "status": "draft",
+                "plan_id": "04161e2f-5c99-4601-bd7a-1621c9ae73b3",
+                "manifest": {
+                  "id": "ab51cc18-cdcf-4c9a-9a99-68c9b3053873",
+                  "digest": "b20cf818e9237d8115a22f680a1908d256c0fcaa3dcfc31942155f1fbc65e16b",
+                  "brief_id": "38979e6c-c9d7-403a-8d4e-d083b3f6bf79",
+                  "workflow": "WF-03/research-strategy-draft@3"
+                },
+                "revision": 1,
+                "product_id": "7856d02f-8b4f-45d7-bd84-7cffeb4b7b80",
+                "provenance": "deterministic-composition/1",
+                "buyer_action": "rfq",
+                "plan_revision": 1,
+                "guideline_digest": "8667f503425c83801d0702e0a96932e171bcc578d401f55e68de2dc1d3e1e675",
+                "requires_channel_evidence": true,
+                "referenced_workflow_skills": {
+                  "research": {
+                    "market-research@1": "86eeef60340cfd5035e4ecbba3807b7afca9b4abd4356e047d8806b8c9f77621",
+                    "icp-segmentation@1": "b69cd2acdf276b874a4cb956987cfd9ebf00efe4fd286e80d4b835ec6ab5102f"
+                  },
+                  "strategy": {
+                    "kpi-measurement@1": "b3f38b752f72b7a4bb76afc2783e08308f3d19a473b3a18eeed277d6552a13f9",
+                    "campaign-channel@1": "e5f47b865cad8e80a7efab8d1ef1854cf9a4cf5b8185b80ecc263fea1dc631d0",
+                    "positioning-value@1": "b83430d074a232e1b0e8a2485a935c20bdc2d72521ac25478ac34f99475af93c"
+                  }
+                }
+              },
+              {
+                "id": "creative_brief",
+                "body": "Thiết kế cho Nhà thầu phòng thu trên web. Đặt Tấm gỗ tiêu âm Mộc ở vị trí chính và dùng CTA “Yêu cầu báo giá”. Giọng điệu: Dùng câu ngắn và nêu rõ điều kiện áp dụng. Kiểm tra quyền sử dụng hình ảnh trước bàn giao.",
+                "kind": "creative_brief",
+                "title": "Brief sản xuất hình ảnh",
+                "digest": "19e9358bde8b639f4e66bea4f8aea71ac8a6554734a47f7234b4f80cf02a7b17",
+                "status": "draft",
+                "plan_id": "04161e2f-5c99-4601-bd7a-1621c9ae73b3",
+                "manifest": {
+                  "id": "ab51cc18-cdcf-4c9a-9a99-68c9b3053873",
+                  "digest": "b20cf818e9237d8115a22f680a1908d256c0fcaa3dcfc31942155f1fbc65e16b",
+                  "brief_id": "38979e6c-c9d7-403a-8d4e-d083b3f6bf79",
+                  "workflow": "WF-03/research-strategy-draft@3"
+                },
+                "revision": 1,
+                "product_id": "7856d02f-8b4f-45d7-bd84-7cffeb4b7b80",
+                "provenance": "deterministic-composition/1",
+                "buyer_action": "rfq",
+                "plan_revision": 1,
+                "guideline_digest": "8667f503425c83801d0702e0a96932e171bcc578d401f55e68de2dc1d3e1e675",
+                "requires_channel_evidence": true,
+                "referenced_workflow_skills": {
+                  "research": {
+                    "market-research@1": "86eeef60340cfd5035e4ecbba3807b7afca9b4abd4356e047d8806b8c9f77621",
+                    "icp-segmentation@1": "b69cd2acdf276b874a4cb956987cfd9ebf00efe4fd286e80d4b835ec6ab5102f"
+                  },
+                  "strategy": {
+                    "kpi-measurement@1": "b3f38b752f72b7a4bb76afc2783e08308f3d19a473b3a18eeed277d6552a13f9",
+                    "campaign-channel@1": "e5f47b865cad8e80a7efab8d1ef1854cf9a4cf5b8185b80ecc263fea1dc631d0",
+                    "positioning-value@1": "b83430d074a232e1b0e8a2485a935c20bdc2d72521ac25478ac34f99475af93c"
+                  }
+                }
+              },
+              {
+                "id": "calendar",
+                "body": "Ngày 5 · Strategy · Quyết định phân khúc, kênh và bước xử lý tiếp theo\nNgày 5 · Analytics · KPI, mẫu số và phương pháp đối soát Sales\nNgày 10 · Social · Bài xã hội có hành động nhất quán với brief\nNgày 10 · Media · Mẫu quảng cáo nháp cho người mua đã chọn\nNgày 10 · Design · Brief nêu sản phẩm, người xem và tiêu chí hình ảnh\nNgày 14 · Campaign Manager · Lịch dự kiến có người nhận, mốc QA và kênh\nKênh đề xuất: web. Điểm duyệt: kiểm tra chứng cứ và phê duyệt từng tài sản trước thực thi.",
+                "kind": "calendar",
+                "title": "Lịch nội dung dự kiến",
+                "digest": "1a1285d4e7fdbf8676543ea13868c5d5f84af8e2884a491f264664c5ef29b45d",
+                "status": "draft",
+                "plan_id": "04161e2f-5c99-4601-bd7a-1621c9ae73b3",
+                "manifest": {
+                  "id": "ab51cc18-cdcf-4c9a-9a99-68c9b3053873",
+                  "digest": "b20cf818e9237d8115a22f680a1908d256c0fcaa3dcfc31942155f1fbc65e16b",
+                  "brief_id": "38979e6c-c9d7-403a-8d4e-d083b3f6bf79",
+                  "workflow": "WF-03/research-strategy-draft@3"
+                },
+                "revision": 1,
+                "product_id": "7856d02f-8b4f-45d7-bd84-7cffeb4b7b80",
+                "provenance": "deterministic-composition/1",
+                "buyer_action": "rfq",
+                "plan_revision": 1,
+                "guideline_digest": "8667f503425c83801d0702e0a96932e171bcc578d401f55e68de2dc1d3e1e675",
+                "requires_channel_evidence": true,
+                "referenced_workflow_skills": {
+                  "research": {
+                    "market-research@1": "86eeef60340cfd5035e4ecbba3807b7afca9b4abd4356e047d8806b8c9f77621",
+                    "icp-segmentation@1": "b69cd2acdf276b874a4cb956987cfd9ebf00efe4fd286e80d4b835ec6ab5102f"
+                  },
+                  "strategy": {
+                    "kpi-measurement@1": "b3f38b752f72b7a4bb76afc2783e08308f3d19a473b3a18eeed277d6552a13f9",
+                    "campaign-channel@1": "e5f47b865cad8e80a7efab8d1ef1854cf9a4cf5b8185b80ecc263fea1dc631d0",
+                    "positioning-value@1": "b83430d074a232e1b0e8a2485a935c20bdc2d72521ac25478ac34f99475af93c"
+                  }
+                }
+              }
+            ]
+          },
+          "snapshot_id": null,
+          "effective_at": "2026-12-11 01:39:47.100639+00:00",
+          "queued_at": null,
+          "id": "dc212bf8-ed2f-4ac0-baa8-f57222920f81",
+          "tenant_id": "a5d9f83a-5745-4aeb-93a9-0d59a64ad3e7",
+          "client_id": "dd9177ac-46c2-472f-ae1a-a3f7846da678",
+          "brand_id": "a8ceba8c-e2fd-4807-a778-565782c40032",
+          "visibility": "restricted"
+        },
+        "commission_reservation": {
+          "key": "commission:04161e2f-5c99-4601-bd7a-1621c9ae73b3:ab51cc18-cdcf-4c9a-9a99-68c9b3053873",
+          "actor": "51c0bb34-7dc2-4f11-b312-1cc42b9f3536",
+          "operation": "c3_commission",
+          "request_digest": "e78f1c50680f5f89c8686b9eb613d63c5830d63a49e3bb84b2c9b4dac1d51508",
+          "result": {
+            "brief_id": "38979e6c-c9d7-403a-8d4e-d083b3f6bf79"
+          },
+          "snapshot_id": null,
+          "effective_at": "2026-12-11 01:39:47.231983+00:00",
+          "queued_at": null,
+          "id": "097f37c2-a728-41c7-b86b-e9630f5c993a",
+          "tenant_id": "a5d9f83a-5745-4aeb-93a9-0d59a64ad3e7",
+          "client_id": "dd9177ac-46c2-472f-ae1a-a3f7846da678",
+          "brand_id": "a8ceba8c-e2fd-4807-a778-565782c40032",
+          "visibility": "internal"
+        }
+      },
+      "campaign_deliverables": [
+        {
+          "id": "82474808-0a05-49a8-a032-147750143bc2",
+          "title": "Hướng dẫn chọn tấm",
+          "status": "submitted",
+          "qa_revision": 1,
+          "created_by": "7ef7720c-ba08-46dd-83ce-aa61f28bd619"
+        }
+      ],
+      "dag_plan": [
+        {
+          "template": "dynamic-v1",
+          "revision": 1,
+          "has_deliverable": false
+        }
+      ],
+      "dag_nodes": [
+        {
+          "node_id": "director",
+          "position": 0,
+          "slot": 0,
+          "skill_type": "director"
+        }
+      ],
+      "dispatcher_attempts": 0,
+      "tenant_ledger_rows": 0,
+      "pool_tasks_open": 1
+    }
+  ]
+}

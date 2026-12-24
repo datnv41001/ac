@@ -1,0 +1,131 @@
+STATEMENT-OF-WORK JOURNEY ON SQLITE, EVERY ATTEMPT BEFORE THE COMMIT (two red ones: the page scrolled sideways at 390 px after the form became a grid)
+AD-07b-browser-1.log:
+tree 77d87e0 uncommitted=8
+started 2026-12-13 09:31:34
+1 passed in 10.95s
+pytest exit=0
+ended 2026-12-13 09:31:48
+AD-07b-browser-2.log:
+tree 77d87e0 uncommitted=8
+started 2026-12-13 09:32:34
+1 failed in 4.54s
+pytest exit=1
+ended 2026-12-13 09:32:41
+E   AssertionError: assert False
+AD-07b-browser-3.log:
+tree 77d87e0 uncommitted=8
+started 2026-12-13 09:33:49
+1 failed in 4.49s
+pytest exit=1
+ended 2026-12-13 09:33:56
+E   AssertionError: ('written', 390, 'light', ['H2. right=722', 'P. right=722', 'DETAILS. right=722', 'SUMMARY. right=722', 'P. right=722'])
+AD-07b-browser-4.log:
+tree 77d87e0 uncommitted=8
+started 2026-12-13 09:34:23
+1 passed in 7.68s
+pytest exit=0
+ended 2026-12-13 09:34:33
+AD-07b-browser-5.log:
+tree 77d87e0 uncommitted=8
+started 2026-12-13 09:34:48
+1 passed in 8.85s
+pytest exit=0
+ended 2026-12-13 09:34:59
+AD-07b-browser-6.log:
+tree 77d87e0 uncommitted=8
+started 2026-12-13 09:35:23
+1 passed in 8.47s
+pytest exit=0
+ended 2026-12-13 09:35:33
+
+BOTH JOURNEYS ON THE COMMITTED TREE (the statement-of-work page and the support desk page)
+AD-07b-browser.log:
+tree 5e66d86 uncommitted=0
+started 2026-12-13 09:36:28
+2 passed in 17.17s
+pytest exit=0
+ended 2026-12-13 09:36:48
+
+DEFAULT SUITE ON THE COMMITTED TREE, THEN RUFF
+AD-07b-default.log:
+tree 5e66d86 uncommitted=0
+started 2026-12-13 09:36:59
+703 passed, 412 skipped, 43 subtests passed in 355.14s (0:05:55)
+pytest exit=0
+ended 2026-12-13 09:43:02
+AD-07b-ruff.log:
+tree 5e66d86 uncommitted=0
+ruff exit=0
+All checks passed!
+
+RUNTIME LOCK READ BEFORE THE WORK (only static files changed in this run, so nothing was appended)
+AD-07b-lock-check-before.log:
+fingerprint                : 2dccd09d4328e17cbb4ddfdb0daa5a2ed6f2718704b6645064944a7b97d752fa
+already recorded           : True
+RESULT: APPROVED
+
+AUTOMATION COPY AND SCHEDULE
+title: AMC — Chủ dự án sản phẩm tự động trên main cục bộ 15 phút 1 lần | enabled: 1 | status: active
+IDENTICAL
+
+CLOSING SCRIPT: DRY RUNS, THEN THE REAL WRITE
+AD-07b-close-dry1.log: AssertionError: ({'6. Scope': 180, '10. Acceptance criteria': 287, '11. Test requirements': 289, '14. Required evidence': 232, '15. Stop, rollback, handoff': 219}, {'6. Scope': 994, '10. Acceptance cr
+AD-07b-close-dry2.log: IndexError: no such group
+AD-07b-close-dry3.log: r67: ledger lines 18, archive lines 25, lesson lines 2, problems 0
+AD-07b-close-dry4.log: r67: ledger lines 18, archive lines 25, lesson lines 2, problems 0
+AD-07b-close-dry5.log: r67: ledger lines 18, archive lines 25, lesson lines 2, problems 0
+AD-07b-close.log: r67: ledger lines 18, archive lines 25, lesson lines 2, problems 0 | written
+
+SPOT CHECK OF THE WRITTEN RECORDS (read back from the committed files)
+AD-07b-spotcheck.log:
+LEDGER: lines 382, bare LF 0, ends with CRLF True
+ARCHIVE: lines 1258, bare LF 0, ends with CRLF True
+LESSONS: lines 110, bare LF 0, ends with CRLF True
+ok   schedule line intact
+ok   counter «Lượt đã lấy khóa, tính dồn»
+ok   counter «Trong đó có tiến triển»
+ok   counter «Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng»
+ok   counter «Lượt BUSY hoặc BLOCKED: không có khóa»
+ok   counter «Lượt có tiến triển từ review 8 gần nhất»
+ok   counter «Lượt có tiến triển từ lần rà 32 gần nhất»
+ok   AD-07 row DONE with the closing
+ok   item totals row
+ok   status of every item row
+ok   Lịch
+ok   floor row
+ok   PG full row
+ok   fingerprint row unchanged
+ok   lab row unchanged
+ok   checkpoint
+ok   việc kế
+ok   no sheet of AD-07 left in section 8
+ok   milestone unchanged
+ok   M3 paragraph
+ok   AGY-03 risk row
+ok   Giai đoạn
+ok   Kiểm thử
+ok   Kế tiếp
+ok   no stale phrase left in the ledger
+ok   one AD-07 sheet in archive part E, right before part F
+ok   one journal row, six cells, first in the table
+ok   two decision rows of this run with six cells
+ok   one measurement row, two cells
+ok   lessons 105 and 106
+ok   module docs state the level
+closing facts file: True
+checks failed: 0
+
+DOCUMENT SHAPE CHECK
+AD-07b-shape.log:
+docs/AMC-AUTO-DEV-LEDGER.md HEAD {'rows': 211, 'unterminated': 0, 'cr': 0, 'placeholders': 2} now {'rows': 194, 'unterminated': 0, 'cr': 382, 'placeholders': 2}
+docs/AMC-AUTO-DEV-ARCHIVE.md HEAD {'rows': 599, 'unterminated': 0, 'cr': 0, 'placeholders': 6} now {'rows': 620, 'unterminated': 0, 'cr': 1258, 'placeholders': 6}
+  new A row cells: 6
+docs/AMC-AUTO-DEV-LESSONS.md HEAD {'rows': 0, 'unterminated': 0, 'cr': 0, 'placeholders': 0} now {'rows': 0, 'unterminated': 0, 'cr': 154, 'placeholders': 0}
+
+CLOSING GUARD
+AD-07b-guard.log:
+protected ledger sections identical to HEAD: 6
+sections changed: ['## 0. Trạng thái hiện tại', '## 7. Hạng mục', '## 8. Phiếu hạng mục đang làm', '## 9. Milestone hiện tại và tiêu c', '## 11. Rủi ro và blocker', '## 12. Bảng điều khiển và chi phí'
+archive numstat: 0 removed, 33 added
+token and secret scan of the diff: clean
+counters [67, 67, 0, 12, 1, 2] | items 58 | DONE 17

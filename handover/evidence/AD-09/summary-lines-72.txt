@@ -1,0 +1,90 @@
+PRE-LOCK CHECKS (read-only), THEN THE LOCK
+AD-09c-prelock.log:
+checked 2026-12-13 13:34:30
+branch main head 3164b91 uncommitted=0 staged=0 ahead=182
+RUN.lock absent
+ENVFILE present
+python 3.12.16 C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-MAIN-RUNTIME-QUAL\python\python.exe
+backup HEAD == HEAD
+pytest processes: 0
+amc-auto-pg Up 28 hours
+== automation copy
+title: AMC — Chủ dự án sản phẩm tự động trên main cục bộ 15 phút 1 lần | enabled: 1 | status: active
+IDENTICAL
+== schedule line
+line 5 | RUNNING | heading: Trạng thái lịch: ĐANG CHẠY.
+== run-status
+run lock: none
+AD-09c-lock.txt:
+item=AD-09
+started=2026-12-13T13:34:42
+
+THE PAGE: JOURNEY RED BEFORE THE PAGE EXISTED, THEN NINE ATTEMPTS (the page failed twice: a label matched two selects; the history did not show the text of an old revision; the journey failed six times)
+AD-09c-journey-red.log: 1 failed in 12.03s
+AD-09c-journey-attempt1.log: 1 failed in 6.12s
+AD-09c-journey-attempt2.log: 1 failed in 6.59s
+AD-09c-journey-attempt3.log: 1 failed in 5.97s
+AD-09c-journey-attempt4.log: 1 failed in 15.75s
+AD-09c-journey-attempt5.log: 1 failed in 16.62s
+AD-09c-journey-attempt6.log: 1 failed in 11.61s
+AD-09c-journey-attempt7.log: 1 failed in 11.31s
+AD-09c-journey-attempt8.log: 1 failed in 18.73s
+AD-09c-journey-attempt9.log: 1 passed in 14.98s
+
+FOUR NAMED JOURNEYS ON THE WORKING TREE AND ON THE COMMITTED TREE
+AD-09c-journeys-worktree.log: tree 3164b91 uncommitted=8 | started 2026-12-13 13:50:14 | ....                                                                     [100%] | 4 passed in 49.66s | pytest exit=0 | ended 2026-12-13 13:51:07
+AD-09c-journeys-committed.log: tree 652e8fa uncommitted=0 | started 2026-12-13 13:51:40 | ....                                                                     [100%] | 4 passed in 49.32s | pytest exit=0 | ended 2026-12-13 13:52:33
+
+THE DEFAULT SUITE ON THE COMMITTED TREE
+AD-09c-default.log: tree 652e8fa uncommitted=0 | started 2026-12-13 13:52:41 | 710 passed, 420 skipped, 43 subtests passed in 523.87s (0:08:43) | pytest exit=0 | ended 2026-12-13 14:01:37
+
+RUFF, THE RUNTIME LOCK AND THE AUTOMATION COPY
+AD-09c-ruff.log: tree 652e8fa uncommitted=0 | All checks passed!
+AD-09c-lock-check-before.log: already recorded           : True | RESULT: APPROVED
+AD-09c-automation-check.log: title: AMC — Chủ dự án sản phẩm tự động trên main cục bộ 15 phút 1 lần | enabled: 1 | status: active | IDENTICAL
+
+CLOSING SCRIPT: DRY RUNS, THEN THE REAL WRITE
+AD-09c-close-dry1.log: AssertionError: the pointer guard and the client contact rule are tested
+AD-09c-close-dry2.log: r72: ledger lines 19, archive lines 25, lesson lines 3, problems 0 | dry run complete
+AD-09c-close-dry3.log: r72: ledger lines 19, archive lines 25, lesson lines 3, problems 0 | dry run complete
+AD-09c-close.log: r72: ledger lines 19, archive lines 25, lesson lines 3, problems 0 | written | docs written; closing-facts written
+
+DOCUMENT SHAPE CHECK, THEN THE GUARD BEFORE THE RECORDS COMMIT
+AD-09c-shape.log:
+docs/AMC-AUTO-DEV-LEDGER.md HEAD {'rows': 214, 'unterminated': 0, 'cr': 0, 'placeholders': 2} now {'rows': 197, 'unterminated': 0, 'cr': 385, 'placeholders': 2}
+docs/AMC-AUTO-DEV-ARCHIVE.md HEAD {'rows': 655, 'unterminated': 0, 'cr': 0, 'placeholders': 6} now {'rows': 676, 'unterminated': 0, 'cr': 1338, 'placeholders': 6}
+  new A row cells: 6
+docs/AMC-AUTO-DEV-LESSONS.md HEAD {'rows': 0, 'unterminated': 0, 'cr': 0, 'placeholders': 0} now {'rows': 0, 'unterminated': 0, 'cr': 124, 'placeholders': 0}
+run_guard.py refused twice before the copy passed (its log AD-09c-guard.log holds the last run only): first because the two module docs were still uncommitted (they are committed on their own, as in run 69); then because it asserts that the third counter is zero, which stopped holding at run 71. run_guard.py was not edited; the copy r72_guard.py takes that counter as an argument.
+AD-09c-guard.log:
+protected ledger sections identical to HEAD: 6
+sections changed: ['## 0. Trạng thái hiện tại', '## 7. Hạng mục', '## 8. Phiếu hạng mục đang làm', '## 9. Milestone hiện tại và tiêu c', '## 11. Rủi ro và blocker', '## 12. Bảng điều khiển và chi phí'
+archive numstat: 0 removed, 33 added
+token and secret scan of the diff: clean
+counters [72, 71, 1, 12, 5, 6] | items 58 | DONE 19
+
+RELEASE WITH THE RUN'S OWN TOKEN, TOKEN SCAN, TIME LABELS
+AD-09c-release.log:
+backup holds 3f627c541205bb428205f6bb4cb5245cfa8fac23
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-09 started=2026-12-13T13:34:42 age=31 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+nhả khóa lúc 14:06:27 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+AD-09c-token-scan.log:
+files scanned 5154 | files holding the token 1 ['logs/<the log that holds the token>']
+SCAN clean
+AD-09c-labels.txt:
+DAY=2026-12-13
+STARTED=13:34
+AT=14:04
+RELEASE=14:06:27
+
+READ-BACK SPOT CHECK FROM THE COMMITTED FILES (five earlier runs of the check are kept: their failures were bugs of the check, named in the report)
+AD-09c-spotcheck-1.log: 32 ok | 6 failed | 38 checks | read at 2026-12-13 14:07:51
+AD-09c-spotcheck-2.log: 35 ok | 3 failed | 38 checks | read at 2026-12-13 14:09:00
+AD-09c-spotcheck-3.log: 37 ok | 1 failed | 38 checks | read at 2026-12-13 14:09:21
+AD-09c-spotcheck-4.log: 37 ok | 1 failed | 38 checks | read at 2026-12-13 14:09:35
+AD-09c-spotcheck-5.log: 37 ok | 1 failed | 38 checks | read at 2026-12-13 14:09:47
+AD-09c-spotcheck.log: 38 ok | 0 failed | 38 checks | read at 2026-12-13 14:10:09

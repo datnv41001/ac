@@ -1,0 +1,35 @@
+tree d70af2d uncommitted=0
+started 2026-12-13 01:08:14
+___ test_compatible_business_writers_share_authority_and_revision[postgres] ___
+tests\test_business_authority_paths.py:35: in test_compatible_business_writers_share_authority_and_revision
+tests\check_sandbox_journal.py:88: in host
+E   json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+______________________ test_restricted_production[False] ______________________
+tests\test_production_studios.py:320: in test_restricted_production
+tests\test_channel_editions.py:132: in lifecycle
+tests\test_production_studios.py:312: in inspect
+tests\intake_previous_api.py:45: in previous_api
+E   AssertionError
+________________ test_predecessor_can_still_serve_approved_v1 _________________
+tests\test_production_studios.py:328: in test_predecessor_can_still_serve_approved_v1
+tests\intake_previous_api.py:45: in previous_api
+E   AssertionError
+============================ slowest 15 durations =============================
+38.97s call     tests/test_department_dispatch_integration.py::test_dispatch_reviewed_channel_editions
+38.09s call     tests/test_storyboard_distribution.py::test_landing_form_names_only_a_visit_of_this_visitor
+37.00s call     tests/test_sales_journey_reliability.py::test_scoped_rfq_from_marketing_to_sales_acceptance
+36.04s call     tests/test_storyboard_distribution.py::test_client_reviewer_cannot_approve_studio_work
+34.69s call     tests/test_rfq_desk_authority.py::test_new_synthetic_rfq_lineage_and_current_desk_authority
+31.18s call     tests/test_strategy_runtime_handoff.py::test_signed_holds_and_withdrawn_source
+30.39s call     tests/test_storyboard_distribution.py::test_storyboard_edition_names_only_its_own_distribution
+28.79s call     tests/test_storyboard_distribution.py::test_connected_distribution[content-handoff]
+23.91s call     tests/test_storyboard_distribution.py::test_connected_distribution[legacy]
+21.76s call     tests/test_handoff_recipient_scope.py::test_recipient_and_receipt_of_another_scope_cannot_be_used_here
+15.61s call     tests/test_product_guide_production.py::test_recipient_commissions_exactly_one_guide_and_edits_for_independent_qa
+15.49s call     tests/test_production_studios.py::test_restricted_production[False]
+15.33s call     tests/test_product_guide_studio.py::test_guide_editions_qa_and_all_general_reads
+15.04s call     tests/test_campaign_unit_ownership.py::test_queue_owner_and_unique_share_group_survive_later_commissions
+14.35s call     tests/test_product_guide_order_qa.py::test_order_review_preserves_obligations_and_gates_approval[GQ-VI-01]
+3 failed, 1090 passed, 4 skipped, 43 subtests passed in 2817.01s (0:46:57)
+pytest exit=1
+ended 2026-12-13 01:55:24

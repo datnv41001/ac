@@ -1,0 +1,126 @@
+RUN 131 — REVIEW-FACTS AGENT REPORT (written ~13:25, before the 13:30 stop; repo read-only, HEAD 88b5a33)
+
+DELIVERABLES (all under W\tmp)
+- r131_review_facts.py  -> r131-review-facts.json (run at 88b5a33; exit 0)
+- r131_ra32_facts.py    -> r131-ra32-facts.json   (run at 88b5a33; exit 0)
+- r131_verify.py        -> 179 checks: 179 OK, 0 MISMATCH, exit 0 (r131_verify.log run output attached below in short)
+- agent-131-review.txt  (this report)
+Every key carries its source in the JSON key "_sources" (command or file per number).
+
+=================== VERIFY RESULT ===================
+r131_verify.py final run: "--- 179 OK, 0 MISMATCH of 179 checks", exit 0.
+It re-derives lock minutes from raw label strings without datetime objects, commit counts by git rev-list/log --format=%s, sums from the JSON per-run lists, items/floors/counters/lessons/sizes recounted with different parsing (cell split, splitlines), the ra-32 counter re-extracted at the records commits of runs 99/106/107/130, spot checks re-read (incl. counted ok/red lines where no RESULT line exists).
+
+=================== KEYS: r131-review-facts.json (window = runs 123..130; base 5e78f8f, head 88b5a33) ===================
+Scalars and small values (structures named below are in the JSON):
+window=[123..130]; this_run=131; run_before_window=122; review_every=8; ra_every=32; window_size=8
+review_before={no:15, at:"17:46 ngày 17/12/2026", run:123}; review_next={no:16, run:131}; review_before_written_at=["17:46","17/12/2026","123"]
+review_later={no:17, run:139}; ra32_later={no:5, run:163}
+labels_of_runs: 123..129=AD-59i..AD-59o, 130=AD-61a
+journal_rows: 8 entries (run, line, date, start, end) — archive lines 445,444,442,441,440,439,438,437
+runs: 8 entries (per run: archive_line, start/end, journal_minutes, hold_minutes_labels, hold_seconds, lock_started, release, gap_before_min, floor_labels, floor_delta_labels, fingerprint_fields, source)
+lock_total_min=131; lock_total_min_journal=130; lock_mean_min=16.4; lock_longest_min=65 (run 128); lock_shortest_min=0 (run 130); lock_min_seconds="20"
+runs_over_30_min=[128]; runs_over_60_min=[128]; runs_over_30_count=1; runs_over_60_count=1
+lock_total_hours_text="2,2"; lock_mean_text="16,4"; gaps_text="165, 140, 96, 102, 115, 146 và 171"
+gaps_min=[165,140,96,102,115,146,171]; gap_smallest_min=96; gap_largest_min=171
+tally_lines_in_window=[]; arrivals_without_lock_in_window=0 (run-tally.log: 45 lines total, none inside 17:31 17/12 .. 11:20 18/12)
+base_commit=5e78f8f ("AD-59 run 122 records: …"); head_commit=88b5a33
+commits_in_window=18; commits_records=8; commits_item=10; commits_sheet=4; commits_code_or_docs=6
+commits_per_run: 123:[cc8bc9c,c4b02db,bcc207a]; 124:[3ac49c4,2fb45c4,f338289]; 125:[44506d8,13eddc9,e780cb1]; 126:[38ab5ce,2d778ea]; 127:[b17a914,b850d68,b9db4e5]; 128:[253e07b]; 129:[7dbd3be,07d6810]; 130:[88b5a33]
+diff_by_area: code {9 files, +416/−26} (app,migrations,catalog,scripts), tests {3 files, +787/−3}, docs {6 files, +235/−51}, other 0; diff_all {18 files, +1438/−80}; diff_code_and_tests {12 files, +1203/−29}
+fingerprint_append_commits=[13eddc9 …, 2fb45c4 …] (commits touching migrations/registry-runtime.lock.json); fingerprint_append_logs=[AD-59j-fp-append.out, AD-59k-fp-append.out]; fingerprint_runs=[124,125]; fingerprint_append_count=2; fingerprint_numbers=[222,223]
+migrations_added=[migrations/billing/005_refund_note.sql]
+floor_base={tree c054c7b, 1310/794/516/43}; floor_head={tree b850d68, 1319/798/521/43}; floors_measured_in_window=4 entries (17:44 17/12 c4b02db run 123; 20:45 2fb45c4 run 124; 23:26 13eddc9 run 125; 02:49 18/12 b850d68 run 127); floors_in_window_count=4
+floor_chain_san_test_row: the «Sàn test» chain entries (02:49, 23:26, 20:45, 15:08, 09:27, …); pg_full_rows_partD: rows 822,823 (run 128) and 854,855 (run 113); pg_full_named_in_window_rows={128:1}; journey_mentions_in_window_rows={127:1,128:1}
+pg_full_128={collected 1319, passed 1310, failed 3 (0 new, known AD-44), skipped 6, subtests 43, pytest_seconds_text "3006,11", wall_seconds 3022, tree b17a914, journeys_files 37, journeys_collected 60, journeys_passed 54, journeys_skipped 4, journeys_failed 2, journeys_seconds_text "694,26", journal_start 04:56, journal_end 05:47, partD_end_label 05:59}
+journeys_billing_count=5 (run 127 row: fifth Chromium journey then 5 green)
+items_base={total 62, DONE 25, OPEN 33, IN_PROGRESS 1, BLOCKED-OWNER 3}; items_head={62, DONE 26, OPEN 32, IN_PROGRESS 1, BLOCKED-OWNER 3}
+items_closed_in_window=[AD-59]; items_opened_in_window=[AD-61]; closed_items_level={AD-59: L3}; highest_L_of_closed=L3
+fields=15 (the AD-61 sheet; section 8 also holds the AD-35 sheet, 30 rows total); runs_of_item={AD-59: 7, AD-61: 1}
+agents_usage: 6 files (runs 125..130); agents_usage_sums={MAIN_TOKENS 268863196, MAIN_REQUESTS 1053, SUBAGENT_TOKENS 320036854, SUBAGENT_REQUESTS 1355, SUBAGENT_TOOL_USES 2044}; runs_without_usage_file=[123,124]
+model_calls_product: calls.used=0 for all 8 runs; model_calls_product_total=0
+process_per_run: 8 entries (dry_logs 1,1,1,1,2,1,1,1 = 10; rehearsal_names and clone_dirs per run; evidence_files; spotcheck + spotcheck_file; token_scan_files; token_scan_start_end=None everywhere)
+totals_process={dry_logs 10, rehearsal_names 251, clone_dirs 174, evidence_files 479}
+spotcheck_window: values_text {123: "53 ok, 0 red", 124: "43 ok, 0 red", 125: "44 ok, 0 red", 126: "39 ok, 0 red", 127: "40 ok, 0 red", 128: "40 ok, 0 red", 129: "48 ok, 0 red (counted lines, no RESULT line)", 130: "53 ok, 0 red (counted lines, no RESULT line)"}; ok_values {123:53,124:43,125:44,126:39,127:40,128:40,129:48,130:53}; min 39; max 53
+previous_window={first_run 115, last_run 122, total 126, mean_text "15,8", longest 33} (part D row «Cửa sổ tám lượt của review quản trị lần thứ 15 …»)
+billing_line_version_head=5; mutations_window=[{run 125, total 36, killed 36, controls 3}]; guard_copies_125=2; guard_lines_removed_125=6 (numstat 13eddc9 app/billing_payments.py)
+scan_patterns_130={count 4, patterns [ignore previous, bỏ qua người vận hành, <script, innerHTML]}; token_scan_files_130=642517; token_scan_minutes_130=None (no times in the file)
+erratum_rows_in_window=[line 443 (written by run 125, corrects run 124's stop times), line 446 (written by run 123, corrects run 122's commit cell)]
+repairs_from_full_reading=["126","125","129"] («Sửa trong lượt … nhờ bản đọc trọn sổ» in row «Lượt trước»)
+ledger_growth_chars=−15256; archive_growth_chars=+112167; ledger_shrank_reason={sentence "phiếu 15 trường chuyển sang lưu trữ phần E …" (run 129 row), archive_lines_added_by_07d6810=32 (7dbd3be numstat), ledger_section8_rows_base=30, head=15}
+charter={modules 49, roles 37, workflows 24}; matrix_requirement_row=3 (AD-61 sheet field 4: «… dòng 13 (dòng 3) …»)
+clone_dirs_now=233; tmp_names_now=6326 (live workspace; re-measured at closing)
+ledger base 426 lines / 284815 chars -> head 426 / 269559; archive base 1856 / 1022897 -> head 1930 / 1135064; lessons base 174 / 59297 -> head 177 / 60384; lessons_numbered 170 -> 173
+counters_base {locks 122, progressed 120, failed 2, lockless 45, from-review8 7, from-ra32 23}; counters_head {130, 128, 2, 45, 7, 31}
+
+=================== KEYS: r131-ra32-facts.json (window = runs 100..131; base dea3af6 = run 99 records, head 88b5a33) ===================
+window_runs_completed=[100..130]; window_run_writing_the_review=131; window_size=32; progressed_runs=32; runs_failed_in_window=0
+labels_of_runs: 100..102=AD-60i..k, 103=AD-54a, 104=AD-54b, 105..114=AD-60l..u, 115..129=AD-59a..o, 130=AD-61a
+ra32_before={no:3, at:"22:04 ngày 14/12/2026", run:99}; ra32_next={no:4, run:131}
+ra32_counter_value_at_head=31; ra32_counter_reset_note="Chỉ sau một lần rà 32; review 8 không đổi số này"
+ra32_counter_at_records_commits: 31 entries, values 0..31 run by run (commits listed in the JSON)
+ra32_counter_increment_per_run: all 31 increments = 1 (run 107 included: 7 -> 8)
+ra32_counter_rule="every run recorded as «có tiến triển» adds 1 (review-only run 107 included); the counter resets only after a ra 32; the note says review 8 does not RESET it (journal row of run 110: «bộ đếm từ lần rà 32 tính cả lượt review … 7 thành 8 sau lượt 107»)"
+review_only_runs_since_ra32_3=[107]; window_runs_per_counter_rule=[100..131]; runs_excluded_from_window=[]
+journal_rows: 31 entries; erratum_rows_in_window=[lines 443, 446, 453, 457] (written by runs 125, 123, 116, 114)
+runs: 31 entries (hold_minutes_labels, journal_minutes, kind_closing_facts, model_calls_used per run; journal minutes cross-checked per run)
+lock_total_min=907; lock_total_min_journal=880; lock_mean_min=29.3; lock_longest_min=180 (run 102); lock_shortest_min=0
+runs_over_30_min=[100,102,109,110,111,113,121,122,128] (9); runs_over_60_min=[102,109,113,128] (4)
+lock_total_hours_text="15,1"; lock_mean_text="29,3"; closed_items_text="AD-54, AD-59, AD-60"
+gaps_min: 30 gaps [16,11,19,28,12,36,5,36,27,24,26,114,16,423,52,57,59,79,102,84,143,1755,126,165,140,96,102,115,146,171]; gap_smallest_min=5; gap_largest_min=1755 (the paused loop, 16→17/12)
+lockless_runs_recorded_in_window_note="18 lượt không có khóa between runs 121 and 122 …; counter «Lượt BUSY hoặc BLOCKED» 27 -> 45"
+tally_lines_in_window=18; arrivals_without_lock_in_window=18 (run-tally.log lines 14:31–14:47 on 16/12/2026, all BLOCKED AD-59)
+base_commit=dea3af6 ("Record run 99: …"); head_commit=88b5a33
+commits_in_window=66; commits_records=31; commits_item=35; commits_sheet=10; commits_code_or_docs=25; commits_per_run (31 entries, 66 commits total)
+code_size_base={app 178 files/33548 lines, migrations 74/9995, tests 368/63691}; code_size_head={app 181/36513, migrations 79/11874, tests 372/68456} (binary files counted as files, skipped in line counts)
+diff_by_area: code {23 files, +4921/−77}, tests {10, +4781/−16}, docs {7, +566/−60}; diff_all {40 files, +10268/−153}
+code_files_changed_after_128=0 (git diff --name-only b17a914 HEAD -- app migrations)
+fingerprint_append_commits (5 lock-record commits listed); fingerprint_append_logs=[AD-54a, AD-60d, AD-60e, AD-60e-2, AD-60f, AD-60p, AD-60p-2, AD-59b×2, AD-59c, AD-59e, AD-59h, AD-59j, AD-59k]; fingerprint_runs=[103,109,116,117,119,122,124,125]; fingerprint_append_count=8
+migrations_added=[billing/002_invoicing.sql, billing/003_balance.sql, billing/004_payments.sql, billing/005_refund_note.sql, influence/007_withdrawal.sql]
+floor_base={tree 26253da, 1232/758/474/43}; floor_head={tree b850d68, 1319/798/521/43}; floors_measured_in_window=20 entries; floors_in_window_count=20
+pg_full_runs_partD_in_window: part D rows for run 128 (lines 822, 823) and run 113 (854, 855); journey_rows_partD_in_window: 9 entries; journey_mentions_in_window_rows={100:1,101:1,102:1,105:1,106:1,113:1,117:1,120:1,127:1,128:1}
+items_base={62 total, DONE 23, OPEN 35, IN_PROGRESS 1, BLOCKED-OWNER 3}; items_head={62, 26, 32, 1, 3}; items_closed_in_window=[AD-54, AD-59, AD-60]; items_opened_in_window=[AD-54, AD-59, AD-61]; closed_items_level all L3; highest_L_of_closed=L3
+agents_usage_files: 6 (runs 125..130); agents_usage_sums = same as review (same six files); runs_without_usage_file=[100..124] (25 runs)
+model_calls_product_total=0; model_calls_product_nonzero_runs=[]; model_calls_runs_measured=31
+process_per_run: 31 entries; totals_process={dry_logs 90, rehearsal_names 522, clone_dirs 231, evidence_files 1606}
+token_scan_duration_note="no token-scan file of the window carries start and end times …"
+repairs_from_full_reading=[126,125,129]; ledger base 422 lines / 229980 chars -> head 426 / 269559; archive 1667 / 837764 -> 1930 / 1135064; lessons 151 / 45708 -> 177 / 60384; lessons_numbered 147 -> 173
+counters_base {99, 97, 2, 27, 0, 0}; counters_head {130, 128, 2, 45, 7, 31}
+m3_criteria_listed=[1,2,3,4,5]; m3_criteria_state_sentence="**M3 chốt lúc 01:00 ngày 13/12/2026 ở mức L3 trong phòng lab. … Năm tiêu chí có bằng chứng; tiêu chí (5) đạt kèm một ngoại lệ đã ghi từ lượt 00:46 ngày 12/12/2026 …"
+ra32_blocks_in_section9=3 («**Rà 32 (» × 3; the first block carries no ordinal); milestone_rows_section9: M1, M2, Tiêu chí của M3, Tiêu chí của giai đoạn bốn module, M3 chốt, Khi đóng, Báo cáo khi đóng
+module_rows_impl_status={rows 30, statuses_as_written {«Thành phần» 27, «Đặc tả» 3}}; module_legend_doc="Quy đổi L0–L6 vào tám trạng thái … Đặc tả = L0, hiện thực = L1, kiểm kỹ thuật = L2, tích hợp đã xác minh = L3, …"
+roles_sentence="Tất cả **37/37 ID** … mang `specification_only` ở cấp vai trò đầy đủ. Main sau #58 có 5 ID đã chạy. Trên nhánh WF-08 có 6 ID riêng biệt …"; workflows_sentence="Tất cả **24/24 workflow mẹ** giữ nhãn catalog `specification_only`. …"
+charter_scope_row_ledger="49 module, 37 vai trò, 24 workflow. Tại mốc #48: 45 module có mã, 4 module đặc tả; 37 vai trò `specification_only`; 24 workflow `specification_only`"
+catalog_top_level: 14 names (agent_roles.json, labs, landing-seo-v1/v4/v5/v6.json, marketing-skills, product-use-guide-v1.json, research-strategy-v1/v2/v3.json, video-storyboard-sop-v1.json, video-storyboard-…, …)
+part_G_proposals: 10 rows (G-1..G-6 «Đã duyệt»; G-7, G-8, G-9, G-10 «Chờ duyệt», issue text one line each in the JSON)
+owner_decisions_open_count=7; owner_decisions_open_list=[G-7, G-8, G-9, G-10, XD-01, XD-02, XD-03 đến XD-05]; open_owner_decisions_text="G-7, G-8, G-9, G-10, XD-01, XD-02, XD-03 đến XD-05"
+
+=================== RUN LISTS ===================
+Review window (8 runs; lock minutes from labels; commits mapped by commit time inside the lock window):
+run 123 AD-59i — review 15 + page part three of #/billing — 15 min — 3 commits (bcc207a, c4b02db, cc8bc9c)
+run 124 AD-59j — decision-note code (migration 005, fingerprint 222) — 16 min — 3 commits
+run 125 AD-59k — tests + 36/36 mutations of part three — 19 min — 3 commits
+run 126 AD-59l — operations handbook docs — 1 min — 2 commits
+run 127 AD-59m — page shows refund-decision note — 14 min — 3 commits
+run 128 AD-59n — closing measurement (full PostgreSQL + journeys) — 65 min — 1 commit
+run 129 AD-59o — closing write, AD-59 DONE at L3 — 1 min — 2 commits
+run 130 AD-61a — AD-61 opened by 15-field sheet — 0 min — 1 commit
+Ra-32 window (31 measured runs 100..130 + run 131 the writing run): total 907 min (labels; journal spans 880), mean 29.3; over 60: run 102 (180, the stall), 109 (79), 113 (79), 128 (65). One line each (run, label, minutes, kind from closing facts): 100 AD-60i 36 page part one; 101 AD-60j 22 page part two; 102 AD-60k 180 page part three (stall); 103 AD-54a 30 root fix of coarse-clock ordering; 104 AD-54b 18 AD-54 closed L3; 105 AD-60l 23 page part four; 106 AD-60m 25 page part five; 107 AD-60n 25 review 13 only; 108 AD-60o 28 module document; 109 AD-60p 79 withdrawal code (migration v7); 110 AD-60q 53 page button + journey; 111 AD-60r 44 module document update; 112 AD-60s 3 two status docs; 113 AD-60t 79 closing measurement (PG full + journeys); 114 AD-60u 1 AD-60 closed L3; 115 AD-59a 2 review 14 + AD-59 opened; 116 AD-59b 17 part-one code; 117 AD-59c 12 part-one page; 118 AD-59d 11 part-one tests/mutations; 119 AD-59e 11 part-two code; 120 AD-59f 12 part-two page; 121 AD-59g 32 part-two tests/mutations; 122 AD-59h 33 part-three code; 123..130 as above.
+
+=================== COULD NOT MEASURE (and why) ===================
+1. Run 131's own numbers (lock, usage, calls): no labels-131.txt, no closing-facts-131.json yet — the run is still open; it is the 32nd progressed run of the ra-32 window, counted but not measured.
+2. token_scan_minutes_130: token-scan-130.txt (and every token-scan-<n>.txt of both windows) has no start/end times — only «files scanned», «files holding the token», «SCAN clean»; durations are not measurable from files (the main session's 62-minute note is not in a file I may cite as measured).
+3. agents-usage for runs 100..124 (25 of 31 runs of the ra-32 window; 123, 124 of the review window): no agents-usage-<run>.txt exists in their evidence folders; sums cover runs 125..130 only.
+4. Spot check RESULT lines: spotcheck-129.txt and spotcheck-130.txt carry no «RESULT: spot check N ok, M red» line; the values 48 ok/0 red and 53 ok/0 red were obtained by counting the «ok …» / «red …» lines of the files (method noted in the JSON).
+5. Journal minutes vs labels: the old-format labels (runs 100..114) carry STARTED without seconds and the journal end equals the facts-writing time AT, not the release — per-run cross-checks use AT (tolerance 2 min); hold minutes come from the labels as the brief's primary source, so totals differ (907 vs 880; 131 vs 130).
+
+=================== FACTUAL OBSERVATIONS FOR THE REVIEWER (facts only, with sources) ===================
+1. The 18 lockless runs of 16/12/2026 (Docker Desktop failure at 10:45:06, «Reset to factory defaults» at 13:18:29, then the paused loop 14:27 16/12 – 13:41 17/12) sit between runs 121 and 122; run-tally.log carries exactly 18 BLOCKED lines 14:31–14:47 16/12 and none inside the review window; the counter «Lượt BUSY hoặc BLOCKED» went 27 -> 45 over the ra-32 window (W\logs\run-tally.log; ledger counters at dea3af6 and 88b5a33). The «Lịch» schedule note says «mỗi lượt thất bại hoặc không có khóa dời thêm một lượt», yet both the review-8 and ra-32 schedules still open at run 131 — the 18 lockless runs did not delay either schedule (ledger row «Lịch» at HEAD; review 15 point 10).
+2. The ra-32 counter counts a review-only run: run 107 (review 13, «review8 only (no code, no test)» per its closing facts) incremented it 7 -> 8, verified at the records commits 76d8a81 and e7340ee and stated in the journal row of run 110 («bộ đếm từ lần rà 32 tính cả lượt review»); the note «review 8 không đổi số này» concerns resetting. No run since the third ra 32 is excluded: window = runs 100..131 (counter 0 -> 31 over runs 100..130, run 131 the 32nd).
+3. Review window lock time is 131 minutes over 8 runs (labels HOLD_SECONDS; journal spans 130) with one run over 60 — run 128, the closing measurement (65 min); the ra-32 window totals 907 min, mean 29.3, four runs over 60 (102: 180 min stall; 109: 79; 113: 79; 128: 65). The largest time cost sits outside the lock: gaps run to 1755 minutes (the paused loop) and 423 minutes.
+4. Model calls of the product: calls.used = 0 in all 31 closing-facts files of the ra-32 window and all 8 of the review window (W\evidence\*\closing-facts-*.json) — the product's AI capability stayed untouched while 8 owner decisions remain open (G-7..G-10, XD-01, XD-02, XD-03..05; archive part G table, ledger section 10).
+5. The ledger SHRANK by 15,256 chars in the review window while the archive grew 112,167: the AD-59 15-field sheet moved to archive part E when AD-59 closed at run 129 (section 8 rows 30 -> 15; sentence quoted in ledger_shrank_reason from the run-129 journal row; numstat 7dbd3be: archive +32 lines in that commit).
+6. Two different end labels are recorded for the run-128 full PostgreSQL measurement: the journal row says «chạy ở lượt 04:56 đến 05:47», part D row 822 says «đo ở lượt 128 (04:56 đến 05:59 …)» — both stored in pg_full_128 (journal_end 05:47 vs partD_end_label 05:59); the measurement itself: 1310 passed, 3 known AD-44 failures, 0 new, 6 skipped on b17a914; journeys on the lab branch 54 passed, 4 skipped, 2 failed (both contrast checks of other modules).
+7. code_files_changed_after_128 = 0: no file under app/ or migrations/ changed between b17a914 (the measured tree) and HEAD 88b5a33, so the run-128 PostgreSQL measurement is still the current one at HEAD.
+8. Erratum rows are used as append-only corrections: 2 written inside the review window (lines 443, 446 of part A), 4 inside the ra-32 window (443, 446, 453, 457 — the run-116 one corrects review 14's «dài nhất 78» to two runs at 78); the malformed run-113 journal row (5 cells for 6 columns) is kept and corrected only by erratum 457; the repairs found by the full-book readings sit in row «Lượt trước» (lượt 126, 125, 129).
+Also note: spot checks of the window: 53, 43, 44, 39, 40, 40, 48, 53 ok (0 red everywhere); token scans clean (1 file holds the token, the run-begin record), scanned-file counts grew 232,993 -> 642,517 from run 123 to run 130.

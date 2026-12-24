@@ -1,0 +1,199 @@
+{
+  "read_at_commit": "05dc4a7",
+  "operations": [
+    {
+      "operation": "POST /api/tenants/{tenant_id}/deliverables/{did}/studio/production",
+      "what": "create a production package",
+      "status": "no_identifier_in_body",
+      "existing_test": "tests/test_production_studios.py::test_scoped_production",
+      "checks": [
+        [
+          "other tenant cannot list the productions",
+          {
+            "file": "tests/test_production_studios.py",
+            "line": 56,
+            "text": "assert api.get(url, headers=other[\"headers\"]).status_code == 404"
+          }
+        ],
+        [
+          "other tenant cannot read a file under a path rewritten to its own tenant",
+          {
+            "file": "tests/test_production_studios.py",
+            "line": 76,
+            "text": "assert api.get(foreign_tenant_path + \"/files/master.json\", headers=other[\"headers\"]).status_code == 404"
+          }
+        ]
+      ],
+      "body_identifier_fields": [],
+      "commit_read": "05dc4a7"
+    },
+    {
+      "operation": "POST /api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/approve",
+      "what": "approve a production package",
+      "status": "no_identifier_in_body",
+      "existing_test": "tests/test_production_studios.py::test_scoped_production",
+      "checks": [
+        [
+          "the producer cannot approve their own package",
+          {
+            "file": "tests/test_production_studios.py",
+            "line": 78,
+            "text": "assert post(owner, result + \"/approve\", verdict).status_code == 409"
+          }
+        ],
+        [
+          "a wrong digest is refused with 412",
+          {
+            "file": "tests/test_production_studios.py",
+            "line": 79,
+            "text": "assert post(decision, result + \"/approve\", verdict | {\"expected_digest\": \"0\" * 64}).status_code == 412"
+          }
+        ]
+      ],
+      "body_identifier_fields": [],
+      "commit_read": "05dc4a7"
+    },
+    {
+      "operation": "POST /api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/visits",
+      "what": "record a visit of a landing package",
+      "status": "no_identifier_in_body",
+      "existing_test": "tests/test_production_studios.py::test_scoped_production",
+      "checks": [
+        [
+          "a visit before the independent approval is refused",
+          {
+            "file": "tests/test_production_studios.py",
+            "line": 81,
+            "text": "assert post(owner, result + \"/visits\", {\"request_id\": uuid4().hex}).status_code == 409"
+          }
+        ]
+      ],
+      "body_identifier_fields": [
+        "request_id"
+      ],
+      "commit_read": "05dc4a7"
+    },
+    {
+      "operation": "POST /api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/submissions",
+      "what": "record a submission on a visit",
+      "status": "open",
+      "open_fields": [
+        "visit_id"
+      ],
+      "existing_test": "tests/test_production_studios.py::test_scoped_production",
+      "checks": [
+        [
+          "another customer of the tenant is refused",
+          {
+            "file": "tests/test_production_studios.py",
+            "line": 147,
+            "text": "assert post(buyer, result + \"/submissions\", form).status_code == 404"
+          }
+        ],
+        [
+          "a second decision-maker is refused with 409",
+          {
+            "file": "tests/test_production_studios.py",
+            "line": 150,
+            "text": "assert post(decision, result + \"/submissions\", form).status_code == 409"
+          }
+        ]
+      ],
+      "body_identifier_fields": [
+        "request_id",
+        "visit_id"
+      ],
+      "commit_read": "05dc4a7"
+    },
+    {
+      "operation": "POST /api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/storyboard-distributions",
+      "what": "connect a storyboard document to a landing package",
+      "status": "covered_by_existing_test",
+      "existing_test": "tests/test_storyboard_distribution.py::test_connected_distribution",
+      "checks": [
+        [
+          "another customer of the tenant is refused",
+          {
+            "file": "tests/test_storyboard_distribution.py",
+            "line": 148,
+            "text": "reject(\"other_customer\", put(root, body, lab.cases[1][2]), 404)"
+          }
+        ],
+        [
+          "a user of another tenant is refused",
+          {
+            "file": "tests/test_storyboard_distribution.py",
+            "line": 149,
+            "text": "reject(\"foreign_tenant\", put(root, body, lab.y), 404)"
+          }
+        ],
+        [
+          "a storyboard run and document of another case named in the body are refused",
+          {
+            "file": "tests/test_storyboard_distribution.py",
+            "line": 160,
+            "text": "\"expected_run_id\": foreign[\"id\"], \"storyboard_document_id\": foreign_doc.rsplit(\"/\", 1)[-1],"
+          }
+        ]
+      ],
+      "body_identifier_fields": [
+        "expected_run_id",
+        "request_id",
+        "storyboard_document_id"
+      ],
+      "commit_read": "05dc4a7"
+    },
+    {
+      "operation": "POST /api/tenants/{tenant_id}/workforce/runs/{rid}/storyboard-edition",
+      "what": "edit the storyboard edition of a run",
+      "status": "open",
+      "open_fields": [
+        "distribution.distribution_id",
+        "distribution.landing_did",
+        "distribution.landing_pid"
+      ],
+      "existing_test": "tests/test_storyboard_distribution.py::test_connected_distribution (valid bodies only)",
+      "checks": [
+        [
+          "a valid edition with the run's own landing and distribution",
+          {
+            "file": "tests/test_storyboard_distribution.py",
+            "line": 216,
+            "text": "\"distribution\": {\"landing_did\": current_view[\"landing\"][\"document_id\"], \"landing_pid\": landing[\"id\"],"
+          }
+        ],
+        [
+          "a staff account without the role is refused (tests/test_video_storyboard.py)",
+          {
+            "file": "tests/test_video_storyboard.py",
+            "line": 172,
+            "text": "assert api.post(url + \"/storyboard-edition\", headers=staff[\"headers\"], json=inputs | {\"hook_variant\": \"audience\"}).status_code == 404"
+          }
+        ]
+      ],
+      "body_identifier_fields": [
+        "distribution.distribution_id",
+        "distribution.landing_did",
+        "distribution.landing_pid"
+      ],
+      "commit_read": "05dc4a7"
+    }
+  ],
+  "pool_fixture_answers_with": {
+    "pool_worker": {
+      "file": "tests/pool_lab.py",
+      "line": 46
+    },
+    "call_model": {
+      "file": "tests/test_workforce.py",
+      "line": 50,
+      "lines": 8,
+      "calls_a_server": false
+    }
+  },
+  "runs_of_this_run": {
+    "AD-05ai-existing-sqlite.log": "4 passed, 3 skipped in 47.52s",
+    "AD-05ai-existing-lab.log": "2 passed in 70.21s (0:01:10)",
+    "AD-05ai-existing-production-lab.log": "2 failed, 5 passed in 89.29s (0:01:29)"
+  }
+}

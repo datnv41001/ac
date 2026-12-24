@@ -1,0 +1,9 @@
+field lengths: [70, 423, 188, 249, 97, 175, 231, 328, 265, 479, 481, 122, 114, 121, 292]
+counter row: | Lượt trước | Lượt định kỳ 2026-12-15, 03:04 đến 03:32: `AD-54` (IN_PROGRESS), không gọi mô hình. Sửa gốc thứ tự lịch sử duyệt khi đồng hồ thô: mỗi s
+counter row: | Lượt đã lấy khóa, tính dồn | 103 | Không |
+counter row: | Trong đó có tiến triển | 101 | Không |
+counter row: | Lượt BUSY hoặc BLOCKED: không có khóa | 27 | Không |
+counter row: | Lượt có tiến triển từ review 8 gần nhất | 4 | Sau review quản trị lần thứ 12; review gần nhất ở đầu lượt 22:04 ngày 14/12/2026 |
+counter row: | Lượt có tiến triển từ lần rà 32 gần nhất | 4 | Chỉ sau một lần rà 32; review 8 không đổi số này |
+counter row: | Lượt 96 (AD-60, ghi lúc 17:17 ngày 14/12/2026): route gán người phụ trách của module hỗ trợ (`app/support_ops.py`, `assign_ticket`) tra dòng `member
+RESULT: spotcheck-103: 47 ok, 0 failed

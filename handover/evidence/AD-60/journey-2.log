@@ -1,0 +1,82 @@
+F
+================================== FAILURES ===================================
+_ test_staff_research_prospects_and_the_client_decides_on_what_they_read_through_the_page[sqlite] _
+tests\browser_influence_execution.py:215: in test_staff_research_prospects_and_the_client_decides_on_what_they_read_through_the_page
+    expect(reader.locator("#influence-notice")).to_contain_text("changed")
+E   AssertionError: Locator expected to contain text 'changed'
+E   Actual value:  
+E   Call log:
+E     - Expect "to_contain_text" locator("#influence-notice") with timeout 5000ms
+E     - waiting for locator("#influence-notice")
+E       14 × locator resolved to <p role="status" aria-live="polite" id="influence-notice"></p>
+E          - unexpected value ""
+E   
+E   Aria snapshot:
+E   - link "Đến nội dung chính":
+E     - /url: "#main-content"
+E   - complementary "Thanh điều hướng":
+E     - strong: AMC
+E     - text: AI Marketing Company
+E     - navigation "Điều hướng chính":
+E       - link "Đội ngũ AI":
+E         - /url: "#/workforce"
+E       - link "Phê duyệt":
+E         - /url: "#/reviews"
+E       - link "Hỗ trợ và sự cố":
+E         - /url: "#/support"
+E       - link "Trung tâm trợ giúp và phiếu hỗ trợ":
+E         - /url: "#/support-ops"
+E         - text: Trung tâm trợ giúp
+E       - link "Hợp đồng phạm vi công việc":
+E         - /url: "#/commercial"
+E       - link "Biểu giá và báo giá":
+E         - /url: "#/quotes"
+E       - link "Hợp đồng và phụ lục":
+E         - /url: "#/contracts"
+E       - link "Brief truyền thông và quyền duyệt":
+E         - /url: "#/influence"
+E       - link "Tài khoản":
+E         - /url: "#/account"
+E     - button "Thu gọn thanh điều hướng" [expanded]: Thu gọn
+E   - main:
+E     - button "Agency"
+E     - text: /Brief truyền thông và quyền duyệt
+E     - button "Làm mới workspace"
+E     - button "Tài khoản và giao diện"
+E     - paragraph: Client A
+E     - region "Brief truyền thông và quyền duyệt":
+E       - heading "Brief truyền thông và quyền duyệt" [level=2]
+E       - paragraph: "Mỗi brief có các mục: claim, quyền hình ảnh và phát ngôn, mỗi mục có các bản đánh số. Sửa một mục thì lập bản mới; khách duyệt đúng bản đã đọc. Bàn giao khi mọi mục đều được duyệt ở bản hiện tại."
+E       - status
+E       - article:
+E         - heading "Autumn serum launch with three creators" [level=3]
+E         - paragraph: "Trạng thái: Đã bàn giao lúc 22:27 14/12/26 bởi eedff306"
+E         - 'heading "Claim · Bản hiện tại: 1 · Đã duyệt bởi 9a34780e lúc 22:27 14/12/26" [level=4]'
+E         - paragraph: The creators may show the serum bottle in three frames
+E         - paragraph: "Mã bản (digest): b760619165814acf877f41862c4d1381e0a7e3587a0220b1a7d08162365013f9"
+E         - group: Lịch sử các bản (1)
+E         - group:
+E           - text: Pha thực thi · Ứng viên
+E           - article:
+E             - heading "Lan Anh · KOL · Danh sách chọn" [level=5]
+E             - paragraph: "Kênh hoặc báo: TikTok @lananh · Chủ đề: Quy trình chăm sóc da · Khu vực: Hồ Chí Minh · Ngôn ngữ: Tiếng Việt"
+E             - paragraph: "Khách quan tâm: Nữ từ 18 đến 30 tuổi · Phí như đã biết: 20 triệu"
+E             - paragraph: "Ghi chú nguồn: Danh sách KOL của phòng mua truyền thông"
+E             - paragraph: "Lý do phù hợp: Đã làm việc với ngành mỹ phẩm hai lần"
+E             - paragraph: "Phiên bản: 2 · Mã nội dung (digest): 0c069b2b9e4d86a8658dd07b620dc545f1d80044270a0fb53ad1f073d2d5bedf"
+E             - paragraph: "Quyết định của khách: chưa có quyết định nào tính cho nội dung hiện tại"
+E             - paragraph: "Kết quả ngoài hệ thống: chưa ghi"
+E             - paragraph: Ghi nhận lúc 22:27 14/12/26 bởi de67624a · sửa lần cuối 22:27 14/12/26
+E             - checkbox "Tôi đã đọc phiên bản 2 của ứng viên Lan Anh như trên" [checked]
+E             - text: Tôi đã đọc phiên bản 2 của ứng viên Lan Anh như trên Quyết định
+E             - combobox "Quyết định":
+E               - option "Chấp thuận" [selected]
+E               - option "Từ chối"
+E             - text: Lý do từ chối
+E             - textbox "Lý do từ chối"
+E             - button "Ghi quyết định"
+E     - text: AI Marketing Company · Phiên bản phát triển nội bộ.
+=========================== short test summary info ===========================
+FAILED tests/browser_influence_execution.py::test_staff_research_prospects_and_the_client_decides_on_what_they_read_through_the_page[sqlite]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 11.70s

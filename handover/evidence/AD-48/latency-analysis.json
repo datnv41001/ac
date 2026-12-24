@@ -1,0 +1,2249 @@
+{
+ "calls": [
+  {
+   "case": "seller-01",
+   "number": 1,
+   "position": 0,
+   "skill": "c3_skills_director",
+   "input_digest": "da50a677c5f7a08d2aba529f6775a29a71d219c5cbcd742227f65d67695e6217",
+   "seconds": 4.157,
+   "input_tokens": 598,
+   "output_tokens": 69,
+   "return": "79425d94fc56",
+   "order": 1,
+   "previous": null,
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 0,
+   "prompt_chars": 2030,
+   "shared_prefix_ratio": 0.0
+  },
+  {
+   "case": "seller-01",
+   "number": 1,
+   "position": 1,
+   "skill": "c3_skills_research",
+   "input_digest": "f678c7bd6f2821655ed269672d96c97d7d9b91bff867e2a701d1020da2dc55b3",
+   "seconds": 4.734,
+   "input_tokens": 888,
+   "output_tokens": 92,
+   "return": "177950fa56ec",
+   "order": 2,
+   "previous": "seller-01 run 1 director",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 3215,
+   "shared_prefix_ratio": 0.102
+  },
+  {
+   "case": "seller-01",
+   "number": 1,
+   "position": 2,
+   "skill": "c3_skills_strategy",
+   "input_digest": "a338490b5ed12c6c7b69f9233ead6d9869a55248e5a82fecf3047940b83aed3d",
+   "seconds": 8.844,
+   "input_tokens": 1050,
+   "output_tokens": 199,
+   "return": "683cf91f8cc5",
+   "order": 3,
+   "previous": "seller-01 run 1 research",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 3835,
+   "shared_prefix_ratio": 0.086
+  },
+  {
+   "case": "materials-01",
+   "number": 1,
+   "position": 0,
+   "skill": "c3_skills_director",
+   "input_digest": "dc8334afad9b601fb7073a5f198db90268270f994f181ca3303b19fb9fc659d9",
+   "seconds": 3.609,
+   "input_tokens": 600,
+   "output_tokens": 63,
+   "return": "79425d94fc56",
+   "order": 4,
+   "previous": "seller-01 run 1 strategy",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 2071,
+   "shared_prefix_ratio": 0.159
+  },
+  {
+   "case": "materials-01",
+   "number": 1,
+   "position": 1,
+   "skill": "c3_skills_research",
+   "input_digest": "33fd41c562d1573083d09e54eb93b3b910a169809d96e57695d46f6acfead01f",
+   "seconds": 4.89,
+   "input_tokens": 883,
+   "output_tokens": 93,
+   "return": "9ada0d30d39e",
+   "order": 5,
+   "previous": "materials-01 run 1 director",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 3239,
+   "shared_prefix_ratio": 0.102
+  },
+  {
+   "case": "materials-01",
+   "number": 1,
+   "position": 2,
+   "skill": "c3_skills_strategy",
+   "input_digest": "ef9d03f7973895895cad476d392202d3aa57f1108fa8ac051e1bf0d79dd383d1",
+   "seconds": 6.984,
+   "input_tokens": 1048,
+   "output_tokens": 152,
+   "return": "dc694d9d5055",
+   "order": 6,
+   "previous": "materials-01 run 1 research",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 3878,
+   "shared_prefix_ratio": 0.085
+  },
+  {
+   "case": "materials-01",
+   "number": 2,
+   "position": 0,
+   "skill": "c3_skills_director",
+   "input_digest": "dc8334afad9b601fb7073a5f198db90268270f994f181ca3303b19fb9fc659d9",
+   "seconds": 2.234,
+   "input_tokens": 600,
+   "output_tokens": 61,
+   "return": "79425d94fc56",
+   "order": 7,
+   "previous": "materials-01 run 1 strategy",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 2071,
+   "shared_prefix_ratio": 0.159
+  },
+  {
+   "case": "materials-01",
+   "number": 2,
+   "position": 1,
+   "skill": "c3_skills_research",
+   "input_digest": "33fd41c562d1573083d09e54eb93b3b910a169809d96e57695d46f6acfead01f",
+   "seconds": 2.765,
+   "input_tokens": 883,
+   "output_tokens": 93,
+   "return": "9ada0d30d39e",
+   "order": 8,
+   "previous": "materials-01 run 2 director",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 3239,
+   "shared_prefix_ratio": 0.102
+  },
+  {
+   "case": "materials-01",
+   "number": 2,
+   "position": 2,
+   "skill": "c3_skills_strategy",
+   "input_digest": "ef9d03f7973895895cad476d392202d3aa57f1108fa8ac051e1bf0d79dd383d1",
+   "seconds": 4.859,
+   "input_tokens": 1048,
+   "output_tokens": 152,
+   "return": "dc694d9d5055",
+   "order": 9,
+   "previous": "materials-01 run 2 research",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 3878,
+   "shared_prefix_ratio": 0.085
+  },
+  {
+   "case": "materials-01",
+   "number": 3,
+   "position": 0,
+   "skill": "c3_skills_director",
+   "input_digest": "dc8334afad9b601fb7073a5f198db90268270f994f181ca3303b19fb9fc659d9",
+   "seconds": 2.407,
+   "input_tokens": 600,
+   "output_tokens": 61,
+   "return": "79425d94fc56",
+   "order": 10,
+   "previous": "materials-01 run 2 strategy",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 2071,
+   "shared_prefix_ratio": 0.159
+  },
+  {
+   "case": "materials-01",
+   "number": 3,
+   "position": 1,
+   "skill": "c3_skills_research",
+   "input_digest": "33fd41c562d1573083d09e54eb93b3b910a169809d96e57695d46f6acfead01f",
+   "seconds": 2.75,
+   "input_tokens": 883,
+   "output_tokens": 93,
+   "return": "9ada0d30d39e",
+   "order": 11,
+   "previous": "materials-01 run 3 director",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 3239,
+   "shared_prefix_ratio": 0.102
+  },
+  {
+   "case": "materials-01",
+   "number": 3,
+   "position": 2,
+   "skill": "c3_skills_strategy",
+   "input_digest": "ef9d03f7973895895cad476d392202d3aa57f1108fa8ac051e1bf0d79dd383d1",
+   "seconds": 4.641,
+   "input_tokens": 1048,
+   "output_tokens": 152,
+   "return": "dc694d9d5055",
+   "order": 12,
+   "previous": "materials-01 run 3 research",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 3878,
+   "shared_prefix_ratio": 0.085
+  },
+  {
+   "case": "seller-01",
+   "number": 2,
+   "position": 0,
+   "skill": "c3_skills_director",
+   "input_digest": "da50a677c5f7a08d2aba529f6775a29a71d219c5cbcd742227f65d67695e6217",
+   "seconds": 2.61,
+   "input_tokens": 598,
+   "output_tokens": 69,
+   "return": "79425d94fc56",
+   "order": 13,
+   "previous": "materials-01 run 3 strategy",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 2030,
+   "shared_prefix_ratio": 0.162
+  },
+  {
+   "case": "seller-01",
+   "number": 2,
+   "position": 1,
+   "skill": "c3_skills_research",
+   "input_digest": "f678c7bd6f2821655ed269672d96c97d7d9b91bff867e2a701d1020da2dc55b3",
+   "seconds": 2.844,
+   "input_tokens": 888,
+   "output_tokens": 97,
+   "return": "a48a33bb7df1",
+   "order": 14,
+   "previous": "seller-01 run 2 director",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 3215,
+   "shared_prefix_ratio": 0.102
+  },
+  {
+   "case": "seller-01",
+   "number": 2,
+   "position": 2,
+   "skill": "c3_skills_strategy",
+   "input_digest": "99f2b8d6c7cf9cd4b702abf6f88f60135d2e7be982aa4b06593581a36ba60778",
+   "seconds": 5.219,
+   "input_tokens": 1052,
+   "output_tokens": 165,
+   "return": "aa9f8af84d19",
+   "order": 15,
+   "previous": "seller-01 run 2 research",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 3842,
+   "shared_prefix_ratio": 0.086
+  },
+  {
+   "case": "seller-01",
+   "number": 3,
+   "position": 0,
+   "skill": "c3_skills_director",
+   "input_digest": "da50a677c5f7a08d2aba529f6775a29a71d219c5cbcd742227f65d67695e6217",
+   "seconds": 2.562,
+   "input_tokens": 598,
+   "output_tokens": 69,
+   "return": "79425d94fc56",
+   "order": 16,
+   "previous": "seller-01 run 2 strategy",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 2030,
+   "shared_prefix_ratio": 0.162
+  },
+  {
+   "case": "seller-01",
+   "number": 3,
+   "position": 1,
+   "skill": "c3_skills_research",
+   "input_digest": "f678c7bd6f2821655ed269672d96c97d7d9b91bff867e2a701d1020da2dc55b3",
+   "seconds": 2.922,
+   "input_tokens": 888,
+   "output_tokens": 97,
+   "return": "a48a33bb7df1",
+   "order": 17,
+   "previous": "seller-01 run 3 director",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 3215,
+   "shared_prefix_ratio": 0.102
+  },
+  {
+   "case": "seller-01",
+   "number": 3,
+   "position": 2,
+   "skill": "c3_skills_strategy",
+   "input_digest": "99f2b8d6c7cf9cd4b702abf6f88f60135d2e7be982aa4b06593581a36ba60778",
+   "seconds": 6.094,
+   "input_tokens": 1052,
+   "output_tokens": 181,
+   "return": "5cfd2433e157",
+   "order": 18,
+   "previous": "seller-01 run 3 research",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 3842,
+   "shared_prefix_ratio": 0.086
+  },
+  {
+   "case": "agency-01",
+   "number": 1,
+   "position": 0,
+   "skill": "c3_skills_director",
+   "input_digest": "fa00d802fb569952cfbeb19792d6c713b2d64f4ffee46e8f0cba460debba9cb0",
+   "seconds": 3.828,
+   "input_tokens": 616,
+   "output_tokens": 65,
+   "return": "79425d94fc56",
+   "order": 19,
+   "previous": "seller-01 run 3 strategy",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 2105,
+   "shared_prefix_ratio": 0.156
+  },
+  {
+   "case": "agency-01",
+   "number": 1,
+   "position": 1,
+   "skill": "c3_skills_research",
+   "input_digest": "e45422229ae73ae99b13e547a62c653ac6a849d8516540f1a4b66f678181b945",
+   "seconds": 4.828,
+   "input_tokens": 900,
+   "output_tokens": 96,
+   "return": "6e787f8889e7",
+   "order": 20,
+   "previous": "agency-01 run 1 director",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 3293,
+   "shared_prefix_ratio": 0.1
+  },
+  {
+   "case": "agency-01",
+   "number": 1,
+   "position": 2,
+   "skill": "c3_skills_strategy",
+   "input_digest": "86e81a6220ac63f9bc5becefdeb475c3bcff57b63d4e144a3ed3255e8434fe57",
+   "seconds": 7.422,
+   "input_tokens": 1071,
+   "output_tokens": 158,
+   "return": "4989fe21eecb",
+   "order": 21,
+   "previous": "agency-01 run 1 research",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 3948,
+   "shared_prefix_ratio": 0.083
+  },
+  {
+   "case": "agency-01",
+   "number": 2,
+   "position": 0,
+   "skill": "c3_skills_director",
+   "input_digest": "fa00d802fb569952cfbeb19792d6c713b2d64f4ffee46e8f0cba460debba9cb0",
+   "seconds": 2.484,
+   "input_tokens": 616,
+   "output_tokens": 67,
+   "return": "79425d94fc56",
+   "order": 22,
+   "previous": "agency-01 run 1 strategy",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 2105,
+   "shared_prefix_ratio": 0.156
+  },
+  {
+   "case": "agency-01",
+   "number": 2,
+   "position": 1,
+   "skill": "c3_skills_research",
+   "input_digest": "e45422229ae73ae99b13e547a62c653ac6a849d8516540f1a4b66f678181b945",
+   "seconds": 2.859,
+   "input_tokens": 900,
+   "output_tokens": 96,
+   "return": "461902119109",
+   "order": 23,
+   "previous": "agency-01 run 2 director",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 3293,
+   "shared_prefix_ratio": 0.1
+  },
+  {
+   "case": "agency-01",
+   "number": 2,
+   "position": 2,
+   "skill": "c3_skills_strategy",
+   "input_digest": "96828a0448db366bec47cc997d64f0dffb0936553c6147f4c502098a59f39f06",
+   "seconds": 7.296,
+   "input_tokens": 1071,
+   "output_tokens": 228,
+   "return": "7f2400c2a051",
+   "order": 24,
+   "previous": "agency-01 run 2 research",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 3922,
+   "shared_prefix_ratio": 0.084
+  },
+  {
+   "case": "agency-01",
+   "number": 3,
+   "position": 0,
+   "skill": "c3_skills_director",
+   "input_digest": "fa00d802fb569952cfbeb19792d6c713b2d64f4ffee46e8f0cba460debba9cb0",
+   "seconds": 2.454,
+   "input_tokens": 616,
+   "output_tokens": 67,
+   "return": "79425d94fc56",
+   "order": 25,
+   "previous": "agency-01 run 2 strategy",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 2105,
+   "shared_prefix_ratio": 0.156
+  },
+  {
+   "case": "agency-01",
+   "number": 3,
+   "position": 1,
+   "skill": "c3_skills_research",
+   "input_digest": "e45422229ae73ae99b13e547a62c653ac6a849d8516540f1a4b66f678181b945",
+   "seconds": 2.843,
+   "input_tokens": 900,
+   "output_tokens": 96,
+   "return": "461902119109",
+   "order": 26,
+   "previous": "agency-01 run 3 director",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 3293,
+   "shared_prefix_ratio": 0.1
+  },
+  {
+   "case": "agency-01",
+   "number": 3,
+   "position": 2,
+   "skill": "c3_skills_strategy",
+   "input_digest": "96828a0448db366bec47cc997d64f0dffb0936553c6147f4c502098a59f39f06",
+   "seconds": 6.812,
+   "input_tokens": 1071,
+   "output_tokens": 228,
+   "return": "7f2400c2a051",
+   "order": 27,
+   "previous": "agency-01 run 3 research",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 3922,
+   "shared_prefix_ratio": 0.084
+  },
+  {
+   "case": "v2-01",
+   "number": 1,
+   "position": 0,
+   "skill": "c3_skills_director",
+   "input_digest": "1ee56e29176daa8eef30f0d8f17170e88af83bdcb8bb041eec13a05df6e11dd8",
+   "seconds": 3.64,
+   "input_tokens": 583,
+   "output_tokens": 61,
+   "return": "79425d94fc56",
+   "order": 28,
+   "previous": "agency-01 run 3 strategy",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 2017,
+   "shared_prefix_ratio": 0.163
+  },
+  {
+   "case": "v2-01",
+   "number": 1,
+   "position": 1,
+   "skill": "c3_skills_research",
+   "input_digest": "26980a378fe499a7c8fb34dc9cc1c32ae583b440674116da5fe403672d02ea9f",
+   "seconds": 5.062,
+   "input_tokens": 862,
+   "output_tokens": 94,
+   "return": "52845750add7",
+   "order": 29,
+   "previous": "v2-01 run 1 director",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 3182,
+   "shared_prefix_ratio": 0.103
+  },
+  {
+   "case": "v2-01",
+   "number": 1,
+   "position": 2,
+   "skill": "c3_skills_strategy",
+   "input_digest": "8a032a186136e2efca3f59636f898390a06c4edaa2377dfa3184e51153af338c",
+   "seconds": 8.344,
+   "input_tokens": 1020,
+   "output_tokens": 189,
+   "return": "ec0f75f75d88",
+   "order": 30,
+   "previous": "v2-01 run 1 research",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 3801,
+   "shared_prefix_ratio": 0.087
+  },
+  {
+   "case": "v2-01",
+   "number": 2,
+   "position": 0,
+   "skill": "c3_skills_director",
+   "input_digest": "1ee56e29176daa8eef30f0d8f17170e88af83bdcb8bb041eec13a05df6e11dd8",
+   "seconds": 2.265,
+   "input_tokens": 583,
+   "output_tokens": 61,
+   "return": "79425d94fc56",
+   "order": 31,
+   "previous": "v2-01 run 1 strategy",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 2017,
+   "shared_prefix_ratio": 0.163
+  },
+  {
+   "case": "v2-01",
+   "number": 2,
+   "position": 1,
+   "skill": "c3_skills_research",
+   "input_digest": "26980a378fe499a7c8fb34dc9cc1c32ae583b440674116da5fe403672d02ea9f",
+   "seconds": 2.89,
+   "input_tokens": 862,
+   "output_tokens": 94,
+   "return": "52845750add7",
+   "order": 32,
+   "previous": "v2-01 run 2 director",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 3182,
+   "shared_prefix_ratio": 0.103
+  },
+  {
+   "case": "v2-01",
+   "number": 2,
+   "position": 2,
+   "skill": "c3_skills_strategy",
+   "input_digest": "8a032a186136e2efca3f59636f898390a06c4edaa2377dfa3184e51153af338c",
+   "seconds": 5.828,
+   "input_tokens": 1020,
+   "output_tokens": 174,
+   "return": "71527abb4dd7",
+   "order": 33,
+   "previous": "v2-01 run 2 research",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 3801,
+   "shared_prefix_ratio": 0.087
+  },
+  {
+   "case": "v2-01",
+   "number": 3,
+   "position": 0,
+   "skill": "c3_skills_director",
+   "input_digest": "1ee56e29176daa8eef30f0d8f17170e88af83bdcb8bb041eec13a05df6e11dd8",
+   "seconds": 2.172,
+   "input_tokens": 583,
+   "output_tokens": 61,
+   "return": "79425d94fc56",
+   "order": 34,
+   "previous": "v2-01 run 2 strategy",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 2017,
+   "shared_prefix_ratio": 0.163
+  },
+  {
+   "case": "v2-01",
+   "number": 3,
+   "position": 1,
+   "skill": "c3_skills_research",
+   "input_digest": "26980a378fe499a7c8fb34dc9cc1c32ae583b440674116da5fe403672d02ea9f",
+   "seconds": 2.891,
+   "input_tokens": 862,
+   "output_tokens": 94,
+   "return": "52845750add7",
+   "order": 35,
+   "previous": "v2-01 run 3 director",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 3182,
+   "shared_prefix_ratio": 0.103
+  },
+  {
+   "case": "v2-01",
+   "number": 3,
+   "position": 2,
+   "skill": "c3_skills_strategy",
+   "input_digest": "8a032a186136e2efca3f59636f898390a06c4edaa2377dfa3184e51153af338c",
+   "seconds": 5.328,
+   "input_tokens": 1020,
+   "output_tokens": 174,
+   "return": "71527abb4dd7",
+   "order": 36,
+   "previous": "v2-01 run 3 research",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 3801,
+   "shared_prefix_ratio": 0.087
+  },
+  {
+   "case": "v2-03",
+   "number": 1,
+   "position": 0,
+   "skill": "c3_skills_director",
+   "input_digest": "45b517f73ff33abf9b53f28c2e18640b7b3429db5c0dc2da0a8f2fa87e9e5f5d",
+   "seconds": 3.406,
+   "input_tokens": 578,
+   "output_tokens": 60,
+   "return": "79425d94fc56",
+   "order": 37,
+   "previous": "v2-01 run 3 strategy",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 2047,
+   "shared_prefix_ratio": 0.161
+  },
+  {
+   "case": "v2-03",
+   "number": 1,
+   "position": 1,
+   "skill": "c3_skills_research",
+   "input_digest": "19ca09e6a5e3ae96e31a39e792f311395bfecfcf080cae4a93105e3eb47d3af6",
+   "seconds": 4.906,
+   "input_tokens": 870,
+   "output_tokens": 98,
+   "return": "a15ea12dc71d",
+   "order": 38,
+   "previous": "v2-03 run 1 director",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 3238,
+   "shared_prefix_ratio": 0.102
+  },
+  {
+   "case": "v2-03",
+   "number": 1,
+   "position": 2,
+   "skill": "c3_skills_strategy",
+   "input_digest": "c14b8c01a8f717d346ceeca5dacb2652eb709b90ccc85ed825410a3ed42bae08",
+   "seconds": 7.109,
+   "input_tokens": 1031,
+   "output_tokens": 145,
+   "return": "da2485f2f22c",
+   "order": 39,
+   "previous": "v2-03 run 1 research",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 3906,
+   "shared_prefix_ratio": 0.084
+  },
+  {
+   "case": "v2-03",
+   "number": 2,
+   "position": 0,
+   "skill": "c3_skills_director",
+   "input_digest": "45b517f73ff33abf9b53f28c2e18640b7b3429db5c0dc2da0a8f2fa87e9e5f5d",
+   "seconds": 2.25,
+   "input_tokens": 578,
+   "output_tokens": 60,
+   "return": "79425d94fc56",
+   "order": 40,
+   "previous": "v2-03 run 1 strategy",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 2047,
+   "shared_prefix_ratio": 0.161
+  },
+  {
+   "case": "v2-03",
+   "number": 2,
+   "position": 1,
+   "skill": "c3_skills_research",
+   "input_digest": "19ca09e6a5e3ae96e31a39e792f311395bfecfcf080cae4a93105e3eb47d3af6",
+   "seconds": 3.015,
+   "input_tokens": 870,
+   "output_tokens": 104,
+   "return": "a15ea12dc71d",
+   "order": 41,
+   "previous": "v2-03 run 2 director",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 3238,
+   "shared_prefix_ratio": 0.102
+  },
+  {
+   "case": "v2-03",
+   "number": 2,
+   "position": 2,
+   "skill": "c3_skills_strategy",
+   "input_digest": "c14b8c01a8f717d346ceeca5dacb2652eb709b90ccc85ed825410a3ed42bae08",
+   "seconds": 5.969,
+   "input_tokens": 1031,
+   "output_tokens": 187,
+   "return": "433f07d64169",
+   "order": 42,
+   "previous": "v2-03 run 2 research",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 3906,
+   "shared_prefix_ratio": 0.084
+  },
+  {
+   "case": "v2-03",
+   "number": 3,
+   "position": 0,
+   "skill": "c3_skills_director",
+   "input_digest": "45b517f73ff33abf9b53f28c2e18640b7b3429db5c0dc2da0a8f2fa87e9e5f5d",
+   "seconds": 2.203,
+   "input_tokens": 578,
+   "output_tokens": 60,
+   "return": "79425d94fc56",
+   "order": 43,
+   "previous": "v2-03 run 2 strategy",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 2047,
+   "shared_prefix_ratio": 0.161
+  },
+  {
+   "case": "v2-03",
+   "number": 3,
+   "position": 1,
+   "skill": "c3_skills_research",
+   "input_digest": "19ca09e6a5e3ae96e31a39e792f311395bfecfcf080cae4a93105e3eb47d3af6",
+   "seconds": 3.11,
+   "input_tokens": 870,
+   "output_tokens": 104,
+   "return": "a15ea12dc71d",
+   "order": 44,
+   "previous": "v2-03 run 3 director",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 3238,
+   "shared_prefix_ratio": 0.102
+  },
+  {
+   "case": "v2-03",
+   "number": 3,
+   "position": 2,
+   "skill": "c3_skills_strategy",
+   "input_digest": "c14b8c01a8f717d346ceeca5dacb2652eb709b90ccc85ed825410a3ed42bae08",
+   "seconds": 6.188,
+   "input_tokens": 1031,
+   "output_tokens": 187,
+   "return": "433f07d64169",
+   "order": 45,
+   "previous": "v2-03 run 3 research",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 3906,
+   "shared_prefix_ratio": 0.084
+  },
+  {
+   "case": "v2-05",
+   "number": 1,
+   "position": 0,
+   "skill": "c3_skills_director",
+   "input_digest": "c52090f58ebc38b1aa9bfd93dfc24f3c87f4b36b2870cc8a5a5f8eaab6dab00b",
+   "seconds": 3.578,
+   "input_tokens": 579,
+   "output_tokens": 63,
+   "return": "79425d94fc56",
+   "order": 46,
+   "previous": "v2-03 run 3 strategy",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 2018,
+   "shared_prefix_ratio": 0.163
+  },
+  {
+   "case": "v2-05",
+   "number": 1,
+   "position": 1,
+   "skill": "c3_skills_research",
+   "input_digest": "bff529a221482003a097750b4c6a643208a6fc19db7be2e6807b16db1d53e43d",
+   "seconds": 4.938,
+   "input_tokens": 873,
+   "output_tokens": 99,
+   "return": "dd7ac6b80ea8",
+   "order": 47,
+   "previous": "v2-05 run 1 director",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 3234,
+   "shared_prefix_ratio": 0.102
+  },
+  {
+   "case": "v2-05",
+   "number": 1,
+   "position": 2,
+   "skill": "c3_skills_strategy",
+   "input_digest": "e21a388a020f0ce38680f193199a28f08b71145a8af88da99789cf2e2a98b262",
+   "seconds": 6.922,
+   "input_tokens": 1036,
+   "output_tokens": 150,
+   "return": "07382b8e6082",
+   "order": 48,
+   "previous": "v2-05 run 1 research",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 3885,
+   "shared_prefix_ratio": 0.085
+  },
+  {
+   "case": "v2-05",
+   "number": 2,
+   "position": 0,
+   "skill": "c3_skills_director",
+   "input_digest": "c52090f58ebc38b1aa9bfd93dfc24f3c87f4b36b2870cc8a5a5f8eaab6dab00b",
+   "seconds": 2.391,
+   "input_tokens": 579,
+   "output_tokens": 63,
+   "return": "79425d94fc56",
+   "order": 49,
+   "previous": "v2-05 run 1 strategy",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 2018,
+   "shared_prefix_ratio": 0.163
+  },
+  {
+   "case": "v2-05",
+   "number": 2,
+   "position": 1,
+   "skill": "c3_skills_research",
+   "input_digest": "bff529a221482003a097750b4c6a643208a6fc19db7be2e6807b16db1d53e43d",
+   "seconds": 2.922,
+   "input_tokens": 873,
+   "output_tokens": 99,
+   "return": "dd7ac6b80ea8",
+   "order": 50,
+   "previous": "v2-05 run 2 director",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 3234,
+   "shared_prefix_ratio": 0.102
+  },
+  {
+   "case": "v2-05",
+   "number": 2,
+   "position": 2,
+   "skill": "c3_skills_strategy",
+   "input_digest": "e21a388a020f0ce38680f193199a28f08b71145a8af88da99789cf2e2a98b262",
+   "seconds": 4.797,
+   "input_tokens": 1036,
+   "output_tokens": 156,
+   "return": "4020282e86ac",
+   "order": 51,
+   "previous": "v2-05 run 2 research",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 3885,
+   "shared_prefix_ratio": 0.085
+  },
+  {
+   "case": "v2-05",
+   "number": 3,
+   "position": 0,
+   "skill": "c3_skills_director",
+   "input_digest": "c52090f58ebc38b1aa9bfd93dfc24f3c87f4b36b2870cc8a5a5f8eaab6dab00b",
+   "seconds": 2.313,
+   "input_tokens": 579,
+   "output_tokens": 63,
+   "return": "79425d94fc56",
+   "order": 52,
+   "previous": "v2-05 run 2 strategy",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 2018,
+   "shared_prefix_ratio": 0.163
+  },
+  {
+   "case": "v2-05",
+   "number": 3,
+   "position": 1,
+   "skill": "c3_skills_research",
+   "input_digest": "bff529a221482003a097750b4c6a643208a6fc19db7be2e6807b16db1d53e43d",
+   "seconds": 2.922,
+   "input_tokens": 873,
+   "output_tokens": 99,
+   "return": "dd7ac6b80ea8",
+   "order": 53,
+   "previous": "v2-05 run 3 director",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 3234,
+   "shared_prefix_ratio": 0.102
+  },
+  {
+   "case": "v2-05",
+   "number": 3,
+   "position": 2,
+   "skill": "c3_skills_strategy",
+   "input_digest": "e21a388a020f0ce38680f193199a28f08b71145a8af88da99789cf2e2a98b262",
+   "seconds": 4.891,
+   "input_tokens": 1036,
+   "output_tokens": 156,
+   "return": "4020282e86ac",
+   "order": 54,
+   "previous": "v2-05 run 3 research",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 3885,
+   "shared_prefix_ratio": 0.085
+  },
+  {
+   "case": "v2-07",
+   "number": 1,
+   "position": 0,
+   "skill": "c3_skills_director",
+   "input_digest": "0245e148478f52ffdcb856c685d0059eee711ec2c324206aeefd048167bc766f",
+   "seconds": 3.704,
+   "input_tokens": 576,
+   "output_tokens": 64,
+   "return": "79425d94fc56",
+   "order": 55,
+   "previous": "v2-05 run 3 strategy",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 2035,
+   "shared_prefix_ratio": 0.162
+  },
+  {
+   "case": "v2-07",
+   "number": 1,
+   "position": 1,
+   "skill": "c3_skills_research",
+   "input_digest": "31531f17cad436ad8e6bdcbddad949b5b10273d5a2971d029714ae4b43b4e152",
+   "seconds": 5.281,
+   "input_tokens": 870,
+   "output_tokens": 105,
+   "return": "9630147fb7ed",
+   "order": 56,
+   "previous": "v2-07 run 1 director",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 3254,
+   "shared_prefix_ratio": 0.101
+  },
+  {
+   "case": "v2-07",
+   "number": 1,
+   "position": 2,
+   "skill": "c3_skills_strategy",
+   "input_digest": "e111d1fdf2f5c8023af0305e232f10f91a031ee97d5a2c603ad33931817d06d4",
+   "seconds": 9.344,
+   "input_tokens": 1031,
+   "output_tokens": 226,
+   "return": "7ded294795dd",
+   "order": 57,
+   "previous": "v2-07 run 1 research",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 3921,
+   "shared_prefix_ratio": 0.084
+  },
+  {
+   "case": "v2-07",
+   "number": 2,
+   "position": 0,
+   "skill": "c3_skills_director",
+   "input_digest": "0245e148478f52ffdcb856c685d0059eee711ec2c324206aeefd048167bc766f",
+   "seconds": 2.5,
+   "input_tokens": 576,
+   "output_tokens": 64,
+   "return": "79425d94fc56",
+   "order": 58,
+   "previous": "v2-07 run 1 strategy",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 2035,
+   "shared_prefix_ratio": 0.162
+  },
+  {
+   "case": "v2-07",
+   "number": 2,
+   "position": 1,
+   "skill": "c3_skills_research",
+   "input_digest": "31531f17cad436ad8e6bdcbddad949b5b10273d5a2971d029714ae4b43b4e152",
+   "seconds": 3.125,
+   "input_tokens": 870,
+   "output_tokens": 107,
+   "return": "814ccc0407a0",
+   "order": 59,
+   "previous": "v2-07 run 2 director",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 3254,
+   "shared_prefix_ratio": 0.101
+  },
+  {
+   "case": "v2-07",
+   "number": 2,
+   "position": 2,
+   "skill": "c3_skills_strategy",
+   "input_digest": "9819af0f9608f450457c248b9d30d0e1cd596a2e5ee5f071c41e1c13baf4ddf8",
+   "seconds": 5.218,
+   "input_tokens": 1033,
+   "output_tokens": 161,
+   "return": "d8ece42b4262",
+   "order": 60,
+   "previous": "v2-07 run 2 research",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 3908,
+   "shared_prefix_ratio": 0.084
+  },
+  {
+   "case": "v2-07",
+   "number": 3,
+   "position": 0,
+   "skill": "c3_skills_director",
+   "input_digest": "0245e148478f52ffdcb856c685d0059eee711ec2c324206aeefd048167bc766f",
+   "seconds": 2.36,
+   "input_tokens": 576,
+   "output_tokens": 64,
+   "return": "79425d94fc56",
+   "order": 61,
+   "previous": "v2-07 run 2 strategy",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 2035,
+   "shared_prefix_ratio": 0.162
+  },
+  {
+   "case": "v2-07",
+   "number": 3,
+   "position": 1,
+   "skill": "c3_skills_research",
+   "input_digest": "31531f17cad436ad8e6bdcbddad949b5b10273d5a2971d029714ae4b43b4e152",
+   "seconds": 3.203,
+   "input_tokens": 870,
+   "output_tokens": 107,
+   "return": "814ccc0407a0",
+   "order": 62,
+   "previous": "v2-07 run 3 director",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 3254,
+   "shared_prefix_ratio": 0.101
+  },
+  {
+   "case": "v2-07",
+   "number": 3,
+   "position": 2,
+   "skill": "c3_skills_strategy",
+   "input_digest": "9819af0f9608f450457c248b9d30d0e1cd596a2e5ee5f071c41e1c13baf4ddf8",
+   "seconds": 4.796,
+   "input_tokens": 1033,
+   "output_tokens": 155,
+   "return": "9e6f06111a99",
+   "order": 63,
+   "previous": "v2-07 run 3 research",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 3908,
+   "shared_prefix_ratio": 0.084
+  },
+  {
+   "case": "v2-09",
+   "number": 1,
+   "position": 0,
+   "skill": "c3_skills_director",
+   "input_digest": "f9eed5e45e6600eeebecac8bab5cb1b63ddd4326f285a5ee466e0ce8136183ef",
+   "seconds": 3.516,
+   "input_tokens": 579,
+   "output_tokens": 61,
+   "return": "79425d94fc56",
+   "order": 64,
+   "previous": "v2-07 run 3 strategy",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 2030,
+   "shared_prefix_ratio": 0.162
+  },
+  {
+   "case": "v2-09",
+   "number": 1,
+   "position": 1,
+   "skill": "c3_skills_research",
+   "input_digest": "aaab4ff818c48c9bec1df292cc397221f3c2dae16219ac6623b506a5d756497d",
+   "seconds": 5.125,
+   "input_tokens": 866,
+   "output_tokens": 105,
+   "return": "d80e40212224",
+   "order": 65,
+   "previous": "v2-09 run 1 director",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 3224,
+   "shared_prefix_ratio": 0.102
+  },
+  {
+   "case": "v2-09",
+   "number": 1,
+   "position": 2,
+   "skill": "c3_skills_strategy",
+   "input_digest": "5a87aa59ba36d247a8caa4396fa3f54efb2e4dc9c40de64f9ba279b3d81a6fa9",
+   "seconds": 7.75,
+   "input_tokens": 1033,
+   "output_tokens": 170,
+   "return": "3b19c3fb2d6b",
+   "order": 66,
+   "previous": "v2-09 run 1 research",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 3885,
+   "shared_prefix_ratio": 0.085
+  },
+  {
+   "case": "v2-09",
+   "number": 2,
+   "position": 0,
+   "skill": "c3_skills_director",
+   "input_digest": "f9eed5e45e6600eeebecac8bab5cb1b63ddd4326f285a5ee466e0ce8136183ef",
+   "seconds": 2.25,
+   "input_tokens": 579,
+   "output_tokens": 61,
+   "return": "79425d94fc56",
+   "order": 67,
+   "previous": "v2-09 run 1 strategy",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 2030,
+   "shared_prefix_ratio": 0.162
+  },
+  {
+   "case": "v2-09",
+   "number": 2,
+   "position": 1,
+   "skill": "c3_skills_research",
+   "input_digest": "aaab4ff818c48c9bec1df292cc397221f3c2dae16219ac6623b506a5d756497d",
+   "seconds": 3.282,
+   "input_tokens": 866,
+   "output_tokens": 105,
+   "return": "d80e40212224",
+   "order": 68,
+   "previous": "v2-09 run 2 director",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 3224,
+   "shared_prefix_ratio": 0.102
+  },
+  {
+   "case": "v2-09",
+   "number": 2,
+   "position": 2,
+   "skill": "c3_skills_strategy",
+   "input_digest": "5a87aa59ba36d247a8caa4396fa3f54efb2e4dc9c40de64f9ba279b3d81a6fa9",
+   "seconds": 5.735,
+   "input_tokens": 1033,
+   "output_tokens": 170,
+   "return": "3b19c3fb2d6b",
+   "order": 69,
+   "previous": "v2-09 run 2 research",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 3885,
+   "shared_prefix_ratio": 0.085
+  },
+  {
+   "case": "v2-09",
+   "number": 3,
+   "position": 0,
+   "skill": "c3_skills_director",
+   "input_digest": "f9eed5e45e6600eeebecac8bab5cb1b63ddd4326f285a5ee466e0ce8136183ef",
+   "seconds": 2.297,
+   "input_tokens": 579,
+   "output_tokens": 61,
+   "return": "79425d94fc56",
+   "order": 70,
+   "previous": "v2-09 run 2 strategy",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 2030,
+   "shared_prefix_ratio": 0.162
+  },
+  {
+   "case": "v2-09",
+   "number": 3,
+   "position": 1,
+   "skill": "c3_skills_research",
+   "input_digest": "aaab4ff818c48c9bec1df292cc397221f3c2dae16219ac6623b506a5d756497d",
+   "seconds": 3.078,
+   "input_tokens": 866,
+   "output_tokens": 105,
+   "return": "d80e40212224",
+   "order": 71,
+   "previous": "v2-09 run 3 director",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 3224,
+   "shared_prefix_ratio": 0.102
+  },
+  {
+   "case": "v2-09",
+   "number": 3,
+   "position": 2,
+   "skill": "c3_skills_strategy",
+   "input_digest": "5a87aa59ba36d247a8caa4396fa3f54efb2e4dc9c40de64f9ba279b3d81a6fa9",
+   "seconds": 5.422,
+   "input_tokens": 1033,
+   "output_tokens": 170,
+   "return": "3b19c3fb2d6b",
+   "order": 72,
+   "previous": "v2-09 run 3 research",
+   "same_prompt_as_previous": false,
+   "shared_prefix_chars": 329,
+   "prompt_chars": 3885,
+   "shared_prefix_ratio": 0.085
+  }
+ ],
+ "groups": [
+  {
+   "case": "agency-01",
+   "skill": "c3_skills_director",
+   "input": "fa00d802fb56",
+   "calls": 3,
+   "returns": 1,
+   "seconds": [
+    3.828,
+    2.484,
+    2.454
+   ],
+   "shared_prefix_ratio": [
+    0.156,
+    0.156,
+    0.156
+   ],
+   "same_prompt_as_previous": [
+    false,
+    false,
+    false
+   ],
+   "return_of_each_call": [
+    1,
+    1,
+    1
+   ],
+   "variant_seconds": {
+    "79425d": [
+     3.828,
+     2.484,
+     2.454
+    ]
+   }
+  },
+  {
+   "case": "agency-01",
+   "skill": "c3_skills_research",
+   "input": "e45422229ae7",
+   "calls": 3,
+   "returns": 2,
+   "seconds": [
+    4.828,
+    2.859,
+    2.843
+   ],
+   "shared_prefix_ratio": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "same_prompt_as_previous": [
+    false,
+    false,
+    false
+   ],
+   "return_of_each_call": [
+    1,
+    2,
+    2
+   ],
+   "variant_seconds": {
+    "461902": [
+     2.859,
+     2.843
+    ],
+    "6e787f": [
+     4.828
+    ]
+   }
+  },
+  {
+   "case": "agency-01",
+   "skill": "c3_skills_strategy",
+   "input": "86e81a6220ac",
+   "calls": 1,
+   "returns": 1,
+   "seconds": [
+    7.422
+   ],
+   "shared_prefix_ratio": [
+    0.083
+   ],
+   "same_prompt_as_previous": [
+    false
+   ],
+   "return_of_each_call": [
+    1
+   ],
+   "variant_seconds": {
+    "4989fe": [
+     7.422
+    ]
+   }
+  },
+  {
+   "case": "agency-01",
+   "skill": "c3_skills_strategy",
+   "input": "96828a0448db",
+   "calls": 2,
+   "returns": 1,
+   "seconds": [
+    7.296,
+    6.812
+   ],
+   "shared_prefix_ratio": [
+    0.084,
+    0.084
+   ],
+   "same_prompt_as_previous": [
+    false,
+    false
+   ],
+   "return_of_each_call": [
+    1,
+    1
+   ],
+   "variant_seconds": {
+    "7f2400": [
+     7.296,
+     6.812
+    ]
+   }
+  },
+  {
+   "case": "materials-01",
+   "skill": "c3_skills_director",
+   "input": "dc8334afad9b",
+   "calls": 3,
+   "returns": 1,
+   "seconds": [
+    3.609,
+    2.234,
+    2.407
+   ],
+   "shared_prefix_ratio": [
+    0.159,
+    0.159,
+    0.159
+   ],
+   "same_prompt_as_previous": [
+    false,
+    false,
+    false
+   ],
+   "return_of_each_call": [
+    1,
+    1,
+    1
+   ],
+   "variant_seconds": {
+    "79425d": [
+     3.609,
+     2.234,
+     2.407
+    ]
+   }
+  },
+  {
+   "case": "materials-01",
+   "skill": "c3_skills_research",
+   "input": "33fd41c562d1",
+   "calls": 3,
+   "returns": 1,
+   "seconds": [
+    4.89,
+    2.765,
+    2.75
+   ],
+   "shared_prefix_ratio": [
+    0.102,
+    0.102,
+    0.102
+   ],
+   "same_prompt_as_previous": [
+    false,
+    false,
+    false
+   ],
+   "return_of_each_call": [
+    1,
+    1,
+    1
+   ],
+   "variant_seconds": {
+    "9ada0d": [
+     4.89,
+     2.765,
+     2.75
+    ]
+   }
+  },
+  {
+   "case": "materials-01",
+   "skill": "c3_skills_strategy",
+   "input": "ef9d03f79738",
+   "calls": 3,
+   "returns": 1,
+   "seconds": [
+    6.984,
+    4.859,
+    4.641
+   ],
+   "shared_prefix_ratio": [
+    0.085,
+    0.085,
+    0.085
+   ],
+   "same_prompt_as_previous": [
+    false,
+    false,
+    false
+   ],
+   "return_of_each_call": [
+    1,
+    1,
+    1
+   ],
+   "variant_seconds": {
+    "dc694d": [
+     6.984,
+     4.859,
+     4.641
+    ]
+   }
+  },
+  {
+   "case": "seller-01",
+   "skill": "c3_skills_director",
+   "input": "da50a677c5f7",
+   "calls": 3,
+   "returns": 1,
+   "seconds": [
+    4.157,
+    2.61,
+    2.562
+   ],
+   "shared_prefix_ratio": [
+    0.0,
+    0.162,
+    0.162
+   ],
+   "same_prompt_as_previous": [
+    false,
+    false,
+    false
+   ],
+   "return_of_each_call": [
+    1,
+    1,
+    1
+   ],
+   "variant_seconds": {
+    "79425d": [
+     4.157,
+     2.61,
+     2.562
+    ]
+   }
+  },
+  {
+   "case": "seller-01",
+   "skill": "c3_skills_research",
+   "input": "f678c7bd6f28",
+   "calls": 3,
+   "returns": 2,
+   "seconds": [
+    4.734,
+    2.844,
+    2.922
+   ],
+   "shared_prefix_ratio": [
+    0.102,
+    0.102,
+    0.102
+   ],
+   "same_prompt_as_previous": [
+    false,
+    false,
+    false
+   ],
+   "return_of_each_call": [
+    1,
+    2,
+    2
+   ],
+   "variant_seconds": {
+    "177950": [
+     4.734
+    ],
+    "a48a33": [
+     2.844,
+     2.922
+    ]
+   }
+  },
+  {
+   "case": "seller-01",
+   "skill": "c3_skills_strategy",
+   "input": "99f2b8d6c7cf",
+   "calls": 2,
+   "returns": 2,
+   "seconds": [
+    5.219,
+    6.094
+   ],
+   "shared_prefix_ratio": [
+    0.086,
+    0.086
+   ],
+   "same_prompt_as_previous": [
+    false,
+    false
+   ],
+   "return_of_each_call": [
+    1,
+    2
+   ],
+   "variant_seconds": {
+    "5cfd24": [
+     6.094
+    ],
+    "aa9f8a": [
+     5.219
+    ]
+   }
+  },
+  {
+   "case": "seller-01",
+   "skill": "c3_skills_strategy",
+   "input": "a338490b5ed1",
+   "calls": 1,
+   "returns": 1,
+   "seconds": [
+    8.844
+   ],
+   "shared_prefix_ratio": [
+    0.086
+   ],
+   "same_prompt_as_previous": [
+    false
+   ],
+   "return_of_each_call": [
+    1
+   ],
+   "variant_seconds": {
+    "683cf9": [
+     8.844
+    ]
+   }
+  },
+  {
+   "case": "v2-01",
+   "skill": "c3_skills_director",
+   "input": "1ee56e29176d",
+   "calls": 3,
+   "returns": 1,
+   "seconds": [
+    3.64,
+    2.265,
+    2.172
+   ],
+   "shared_prefix_ratio": [
+    0.163,
+    0.163,
+    0.163
+   ],
+   "same_prompt_as_previous": [
+    false,
+    false,
+    false
+   ],
+   "return_of_each_call": [
+    1,
+    1,
+    1
+   ],
+   "variant_seconds": {
+    "79425d": [
+     3.64,
+     2.265,
+     2.172
+    ]
+   }
+  },
+  {
+   "case": "v2-01",
+   "skill": "c3_skills_research",
+   "input": "26980a378fe4",
+   "calls": 3,
+   "returns": 1,
+   "seconds": [
+    5.062,
+    2.89,
+    2.891
+   ],
+   "shared_prefix_ratio": [
+    0.103,
+    0.103,
+    0.103
+   ],
+   "same_prompt_as_previous": [
+    false,
+    false,
+    false
+   ],
+   "return_of_each_call": [
+    1,
+    1,
+    1
+   ],
+   "variant_seconds": {
+    "528457": [
+     5.062,
+     2.89,
+     2.891
+    ]
+   }
+  },
+  {
+   "case": "v2-01",
+   "skill": "c3_skills_strategy",
+   "input": "8a032a186136",
+   "calls": 3,
+   "returns": 2,
+   "seconds": [
+    8.344,
+    5.828,
+    5.328
+   ],
+   "shared_prefix_ratio": [
+    0.087,
+    0.087,
+    0.087
+   ],
+   "same_prompt_as_previous": [
+    false,
+    false,
+    false
+   ],
+   "return_of_each_call": [
+    1,
+    2,
+    2
+   ],
+   "variant_seconds": {
+    "71527a": [
+     5.828,
+     5.328
+    ],
+    "ec0f75": [
+     8.344
+    ]
+   }
+  },
+  {
+   "case": "v2-03",
+   "skill": "c3_skills_director",
+   "input": "45b517f73ff3",
+   "calls": 3,
+   "returns": 1,
+   "seconds": [
+    3.406,
+    2.25,
+    2.203
+   ],
+   "shared_prefix_ratio": [
+    0.161,
+    0.161,
+    0.161
+   ],
+   "same_prompt_as_previous": [
+    false,
+    false,
+    false
+   ],
+   "return_of_each_call": [
+    1,
+    1,
+    1
+   ],
+   "variant_seconds": {
+    "79425d": [
+     3.406,
+     2.25,
+     2.203
+    ]
+   }
+  },
+  {
+   "case": "v2-03",
+   "skill": "c3_skills_research",
+   "input": "19ca09e6a5e3",
+   "calls": 3,
+   "returns": 1,
+   "seconds": [
+    4.906,
+    3.015,
+    3.11
+   ],
+   "shared_prefix_ratio": [
+    0.102,
+    0.102,
+    0.102
+   ],
+   "same_prompt_as_previous": [
+    false,
+    false,
+    false
+   ],
+   "return_of_each_call": [
+    1,
+    1,
+    1
+   ],
+   "variant_seconds": {
+    "a15ea1": [
+     4.906,
+     3.015,
+     3.11
+    ]
+   }
+  },
+  {
+   "case": "v2-03",
+   "skill": "c3_skills_strategy",
+   "input": "c14b8c01a8f7",
+   "calls": 3,
+   "returns": 2,
+   "seconds": [
+    7.109,
+    5.969,
+    6.188
+   ],
+   "shared_prefix_ratio": [
+    0.084,
+    0.084,
+    0.084
+   ],
+   "same_prompt_as_previous": [
+    false,
+    false,
+    false
+   ],
+   "return_of_each_call": [
+    1,
+    2,
+    2
+   ],
+   "variant_seconds": {
+    "433f07": [
+     5.969,
+     6.188
+    ],
+    "da2485": [
+     7.109
+    ]
+   }
+  },
+  {
+   "case": "v2-05",
+   "skill": "c3_skills_director",
+   "input": "c52090f58ebc",
+   "calls": 3,
+   "returns": 1,
+   "seconds": [
+    3.578,
+    2.391,
+    2.313
+   ],
+   "shared_prefix_ratio": [
+    0.163,
+    0.163,
+    0.163
+   ],
+   "same_prompt_as_previous": [
+    false,
+    false,
+    false
+   ],
+   "return_of_each_call": [
+    1,
+    1,
+    1
+   ],
+   "variant_seconds": {
+    "79425d": [
+     3.578,
+     2.391,
+     2.313
+    ]
+   }
+  },
+  {
+   "case": "v2-05",
+   "skill": "c3_skills_research",
+   "input": "bff529a22148",
+   "calls": 3,
+   "returns": 1,
+   "seconds": [
+    4.938,
+    2.922,
+    2.922
+   ],
+   "shared_prefix_ratio": [
+    0.102,
+    0.102,
+    0.102
+   ],
+   "same_prompt_as_previous": [
+    false,
+    false,
+    false
+   ],
+   "return_of_each_call": [
+    1,
+    1,
+    1
+   ],
+   "variant_seconds": {
+    "dd7ac6": [
+     4.938,
+     2.922,
+     2.922
+    ]
+   }
+  },
+  {
+   "case": "v2-05",
+   "skill": "c3_skills_strategy",
+   "input": "e21a388a020f",
+   "calls": 3,
+   "returns": 2,
+   "seconds": [
+    6.922,
+    4.797,
+    4.891
+   ],
+   "shared_prefix_ratio": [
+    0.085,
+    0.085,
+    0.085
+   ],
+   "same_prompt_as_previous": [
+    false,
+    false,
+    false
+   ],
+   "return_of_each_call": [
+    1,
+    2,
+    2
+   ],
+   "variant_seconds": {
+    "07382b": [
+     6.922
+    ],
+    "402028": [
+     4.797,
+     4.891
+    ]
+   }
+  },
+  {
+   "case": "v2-07",
+   "skill": "c3_skills_director",
+   "input": "0245e148478f",
+   "calls": 3,
+   "returns": 1,
+   "seconds": [
+    3.704,
+    2.5,
+    2.36
+   ],
+   "shared_prefix_ratio": [
+    0.162,
+    0.162,
+    0.162
+   ],
+   "same_prompt_as_previous": [
+    false,
+    false,
+    false
+   ],
+   "return_of_each_call": [
+    1,
+    1,
+    1
+   ],
+   "variant_seconds": {
+    "79425d": [
+     3.704,
+     2.5,
+     2.36
+    ]
+   }
+  },
+  {
+   "case": "v2-07",
+   "skill": "c3_skills_research",
+   "input": "31531f17cad4",
+   "calls": 3,
+   "returns": 2,
+   "seconds": [
+    5.281,
+    3.125,
+    3.203
+   ],
+   "shared_prefix_ratio": [
+    0.101,
+    0.101,
+    0.101
+   ],
+   "same_prompt_as_previous": [
+    false,
+    false,
+    false
+   ],
+   "return_of_each_call": [
+    1,
+    2,
+    2
+   ],
+   "variant_seconds": {
+    "814ccc": [
+     3.125,
+     3.203
+    ],
+    "963014": [
+     5.281
+    ]
+   }
+  },
+  {
+   "case": "v2-07",
+   "skill": "c3_skills_strategy",
+   "input": "9819af0f9608",
+   "calls": 2,
+   "returns": 2,
+   "seconds": [
+    5.218,
+    4.796
+   ],
+   "shared_prefix_ratio": [
+    0.084,
+    0.084
+   ],
+   "same_prompt_as_previous": [
+    false,
+    false
+   ],
+   "return_of_each_call": [
+    1,
+    2
+   ],
+   "variant_seconds": {
+    "9e6f06": [
+     4.796
+    ],
+    "d8ece4": [
+     5.218
+    ]
+   }
+  },
+  {
+   "case": "v2-07",
+   "skill": "c3_skills_strategy",
+   "input": "e111d1fdf2f5",
+   "calls": 1,
+   "returns": 1,
+   "seconds": [
+    9.344
+   ],
+   "shared_prefix_ratio": [
+    0.084
+   ],
+   "same_prompt_as_previous": [
+    false
+   ],
+   "return_of_each_call": [
+    1
+   ],
+   "variant_seconds": {
+    "7ded29": [
+     9.344
+    ]
+   }
+  },
+  {
+   "case": "v2-09",
+   "skill": "c3_skills_director",
+   "input": "f9eed5e45e66",
+   "calls": 3,
+   "returns": 1,
+   "seconds": [
+    3.516,
+    2.25,
+    2.297
+   ],
+   "shared_prefix_ratio": [
+    0.162,
+    0.162,
+    0.162
+   ],
+   "same_prompt_as_previous": [
+    false,
+    false,
+    false
+   ],
+   "return_of_each_call": [
+    1,
+    1,
+    1
+   ],
+   "variant_seconds": {
+    "79425d": [
+     3.516,
+     2.25,
+     2.297
+    ]
+   }
+  },
+  {
+   "case": "v2-09",
+   "skill": "c3_skills_research",
+   "input": "aaab4ff818c4",
+   "calls": 3,
+   "returns": 1,
+   "seconds": [
+    5.125,
+    3.282,
+    3.078
+   ],
+   "shared_prefix_ratio": [
+    0.102,
+    0.102,
+    0.102
+   ],
+   "same_prompt_as_previous": [
+    false,
+    false,
+    false
+   ],
+   "return_of_each_call": [
+    1,
+    1,
+    1
+   ],
+   "variant_seconds": {
+    "d80e40": [
+     5.125,
+     3.282,
+     3.078
+    ]
+   }
+  },
+  {
+   "case": "v2-09",
+   "skill": "c3_skills_strategy",
+   "input": "5a87aa59ba36",
+   "calls": 3,
+   "returns": 1,
+   "seconds": [
+    7.75,
+    5.735,
+    5.422
+   ],
+   "shared_prefix_ratio": [
+    0.085,
+    0.085,
+    0.085
+   ],
+   "same_prompt_as_previous": [
+    false,
+    false,
+    false
+   ],
+   "return_of_each_call": [
+    1,
+    1,
+    1
+   ],
+   "variant_seconds": {
+    "3b19c3": [
+     7.75,
+     5.735,
+     5.422
+    ]
+   }
+  }
+ ],
+ "facts": {
+  "calls": 72,
+  "groups": 27,
+  "groups_with_several_returns": 8,
+  "first_differs_in": 8,
+  "later_calls_agree_in": 8,
+  "first_slower_in": 7,
+  "groups_with_three_calls": 6,
+  "briefs_with_a_varying_group": 6,
+  "varying_groups": [
+   {
+    "case": "agency-01",
+    "skill": "c3_skills_research",
+    "input": "e45422229ae7",
+    "calls": 3,
+    "returns": 2,
+    "first_differs_from_every_later_call": true,
+    "later_calls_agree_with_each_other": true,
+    "first_slower_than_every_later_call": true,
+    "seconds": [
+     4.828,
+     2.859,
+     2.843
+    ]
+   },
+   {
+    "case": "seller-01",
+    "skill": "c3_skills_research",
+    "input": "f678c7bd6f28",
+    "calls": 3,
+    "returns": 2,
+    "first_differs_from_every_later_call": true,
+    "later_calls_agree_with_each_other": true,
+    "first_slower_than_every_later_call": true,
+    "seconds": [
+     4.734,
+     2.844,
+     2.922
+    ]
+   },
+   {
+    "case": "seller-01",
+    "skill": "c3_skills_strategy",
+    "input": "99f2b8d6c7cf",
+    "calls": 2,
+    "returns": 2,
+    "first_differs_from_every_later_call": true,
+    "later_calls_agree_with_each_other": true,
+    "first_slower_than_every_later_call": false,
+    "seconds": [
+     5.219,
+     6.094
+    ]
+   },
+   {
+    "case": "v2-01",
+    "skill": "c3_skills_strategy",
+    "input": "8a032a186136",
+    "calls": 3,
+    "returns": 2,
+    "first_differs_from_every_later_call": true,
+    "later_calls_agree_with_each_other": true,
+    "first_slower_than_every_later_call": true,
+    "seconds": [
+     8.344,
+     5.828,
+     5.328
+    ]
+   },
+   {
+    "case": "v2-03",
+    "skill": "c3_skills_strategy",
+    "input": "c14b8c01a8f7",
+    "calls": 3,
+    "returns": 2,
+    "first_differs_from_every_later_call": true,
+    "later_calls_agree_with_each_other": true,
+    "first_slower_than_every_later_call": true,
+    "seconds": [
+     7.109,
+     5.969,
+     6.188
+    ]
+   },
+   {
+    "case": "v2-05",
+    "skill": "c3_skills_strategy",
+    "input": "e21a388a020f",
+    "calls": 3,
+    "returns": 2,
+    "first_differs_from_every_later_call": true,
+    "later_calls_agree_with_each_other": true,
+    "first_slower_than_every_later_call": true,
+    "seconds": [
+     6.922,
+     4.797,
+     4.891
+    ]
+   },
+   {
+    "case": "v2-07",
+    "skill": "c3_skills_research",
+    "input": "31531f17cad4",
+    "calls": 3,
+    "returns": 2,
+    "first_differs_from_every_later_call": true,
+    "later_calls_agree_with_each_other": true,
+    "first_slower_than_every_later_call": true,
+    "seconds": [
+     5.281,
+     3.125,
+     3.203
+    ]
+   },
+   {
+    "case": "v2-07",
+    "skill": "c3_skills_strategy",
+    "input": "9819af0f9608",
+    "calls": 2,
+    "returns": 2,
+    "first_differs_from_every_later_call": true,
+    "later_calls_agree_with_each_other": true,
+    "first_slower_than_every_later_call": true,
+    "seconds": [
+     5.218,
+     4.796
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,166 @@
+{
+ "head": "10f6481",
+ "backup": "0fadd54",
+ "at": "11:07",
+ "day": "13/12/2026",
+ "read_at": "2026-12-13 11:07:37",
+ "run": 69,
+ "default": {
+  "line": "707 passed, 416 skipped, 43 subtests passed in 505.56s (0:08:25)",
+  "seconds": "505.56",
+  "exit": 0,
+  "passed": 707,
+  "skipped": 416,
+  "subtests": 43,
+  "failed": 0,
+  "xfail": 0
+ },
+ "journey": {
+  "line": "3 passed in 34.16s",
+  "seconds": "34.16",
+  "exit": 0,
+  "passed": 3,
+  "skipped": 0,
+  "subtests": 0
+ },
+ "ui": {
+  "browser": "159.0.8154.6",
+  "steps": {
+   "subscribe_to_card_ms": 47,
+   "grant_to_card_ms": 47,
+   "change_to_card_ms": 63,
+   "stale_change_to_card_ms": 78,
+   "cancel_to_card_ms": 63,
+   "ended_to_card_ms": 47
+  },
+  "readings": 36,
+  "min_ratio": 6.923,
+  "min_ratio_text": "6,923",
+  "max_samples": 14,
+  "shots": 36,
+  "shots_pre": 36,
+  "widths": [
+   1440,
+   820,
+   390
+  ],
+  "themes": 2,
+  "stages": [
+   "canceled",
+   "changed",
+   "empty",
+   "ended",
+   "granted",
+   "subscribed"
+  ]
+ },
+ "attempts": {
+  "attempts": 4,
+  "passed": [
+   4
+  ],
+  "failed": [
+   1,
+   2,
+   3
+  ]
+ },
+ "module": {
+  "tests": 5,
+  "events": 4,
+  "event_names": [
+   "billing.subscribed",
+   "billing.plan_changed",
+   "billing.canceled",
+   "billing.work_granted"
+  ],
+  "operations": 6,
+  "tables": 4,
+  "policies": 9,
+  "journey_stages": 6,
+  "signal_test": "test_a_plan_change_and_a_cancellation_reconcile_the_entitlement_before_work_is_granted",
+  "negative_test": "test_only_staff_of_this_tenant_read_change_cancel_or_grant_work",
+  "audit_test": "test_every_staff_write_leaves_one_audit_event_and_a_replay_leaves_none",
+  "stage": 3,
+  "fields": 15,
+  "code": "SAA-05",
+  "next_module": "MKT-14"
+ },
+ "catalog": {
+  "roles": 37,
+  "workflows": 24,
+  "modules": 49
+ },
+ "fingerprint": "8793d3b1a02d",
+ "fingerprints": 191,
+ "tally": {
+  "DONE": 18,
+  "OPEN": 37,
+  "BLOCKED-OWNER": 3
+ },
+ "items": {
+  "total": 58,
+  "done": 18
+ },
+ "counters": [
+  69,
+  69,
+  0,
+  12,
+  3,
+  4
+ ],
+ "counters_before": [
+  68,
+  68,
+  0,
+  12,
+  2,
+  3
+ ],
+ "part_e_block": 29,
+ "sheet_growth": {
+  "6. Scope": 186,
+  "10. Acceptance criteria": 287,
+  "11. Test requirements": 443,
+  "14. Required evidence": 329,
+  "15. Stop, rollback, handoff": 200
+ },
+ "collected": 1123,
+ "added": [
+  0,
+  0,
+  0
+ ],
+ "docs_bytes": {
+  "IMPLEMENTATION_STATUS.md": [
+   38065,
+   39082
+  ],
+  "PR9-TRACEABILITY.md": [
+   22237,
+   22442
+  ]
+ },
+ "calls": {
+  "calls": {
+   "before": 0,
+   "after": 0,
+   "used": 0
+  }
+ },
+ "app": {
+  "enabled": 1,
+  "status": "active",
+  "checked": "10:39"
+ },
+ "started": "10:42",
+ "sheet_commit": "80cb8ce",
+ "code": "10f6481",
+ "prev_code": "0fadd54",
+ "wrapped": 484,
+ "review": null,
+ "review8_at": "09:19",
+ "next_review_run": 74,
+ "next_r32_run": 97
+}

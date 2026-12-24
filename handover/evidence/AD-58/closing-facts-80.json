@@ -1,0 +1,110 @@
+{
+ "run": 80,
+ "at": "01:12",
+ "day": "14/12/2026",
+ "item": "AD-58",
+ "code": null,
+ "prev": "dee4985",
+ "head_full": "dee49853bcbc97e4f0836f81c2823704e0735d34",
+ "lock": "00:47:52",
+ "calls": {
+  "calls": {
+   "before": 0,
+   "after": 0,
+   "used": 0
+  }
+ },
+ "app": {
+  "enabled": 0,
+  "status": "paused",
+  "checked": "00:47"
+ },
+ "counters_before": [
+  79,
+  78,
+  1,
+  12,
+  5,
+  13
+ ],
+ "counters_after": [
+  80,
+  79,
+  1,
+  12,
+  6,
+  14
+ ],
+ "review": {
+  "run": 80,
+  "prev_run": 79,
+  "next_run": 81,
+  "review_no": 9,
+  "next_review_no": 10,
+  "next_review_run": 82,
+  "paused_runs": [
+   74,
+   75,
+   76,
+   77,
+   78,
+   79,
+   80
+  ],
+  "counters": [
+   79,
+   78,
+   1,
+   12,
+   5,
+   13
+  ]
+ },
+ "inventory": {
+  "routes": 0,
+  "tables": 0
+ },
+ "spec_lines": [
+  97,
+  38,
+  139,
+  154,
+  174,
+  247
+ ],
+ "wb_lines": [
+  53,
+  11,
+  31,
+  106
+ ],
+ "items": {
+  "total": 62,
+  "done": 21,
+  "tally": {
+   "DONE": 21,
+   "OPEN": 37,
+   "BLOCKED-OWNER": 3,
+   "IN_PROGRESS": 1
+  }
+ },
+ "gap": 10,
+ "prev_release": "00:37:14",
+ "floor_code": "00baf8e",
+ "sheet_lines": 23,
+ "decisions": 7,
+ "sources": 3,
+ "wrapped_lines": 452,
+ "restored": [
+  1141,
+  715,
+  426,
+  43
+ ],
+ "lessons": [
+  128,
+  129,
+  130
+ ],
+ "library_fixed": true
+}

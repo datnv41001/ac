@@ -1,0 +1,284 @@
+{
+ "runs": 35,
+ "first": "09:49 ngày 2026-12-11",
+ "last": "10:11 ngày 2026-12-12",
+ "minutes": [
+  11,
+  26,
+  47,
+  9,
+  22,
+  13,
+  14,
+  13,
+  52,
+  26,
+  69,
+  34,
+  14,
+  24,
+  24,
+  44,
+  27,
+  40,
+  15,
+  23,
+  13,
+  7,
+  10,
+  21,
+  11,
+  19,
+  8,
+  12,
+  16,
+  14,
+  13,
+  14,
+  19,
+  20
+ ],
+ "total": 744,
+ "mean": 21.9,
+ "longest": 69,
+ "over20": 14,
+ "over30": 6,
+ "excluded": [
+  "01:45 đến 08:18 (393 phút)"
+ ],
+ "items": {
+  "AD-01": 2,
+  "AD-00": 1,
+  "AD-33": 2,
+  "AD-02": 4,
+  "AD-03": 1,
+  "M1": 1,
+  "AD-25": 1,
+  "AD-47": 1,
+  "AD-34": 1,
+  "AD-46": 1,
+  "AD-35": 3,
+  "AD-48": 1,
+  "AD-36": 3,
+  "AD-04": 1,
+  "AD-05": 12
+ },
+ "commits": 95,
+ "kinds": {
+  "documents only": 62,
+  "tests and documents": 29,
+  "touches app, migrations or catalog": 4
+ },
+ "by": {
+  "(root)": [
+   8,
+   0
+  ],
+  "app": [
+   67,
+   10
+  ],
+  "docs": [
+   2360,
+   0
+  ],
+  "migrations": [
+   167,
+   2
+  ],
+  "scripts": [
+   1300,
+   0
+  ],
+  "tests": [
+   2566,
+   3
+  ]
+ },
+ "items_ledger": {
+  "DONE": 13,
+  "IN_PROGRESS": 1,
+  "OPEN": 38,
+  "BLOCKED-OWNER": 3
+ },
+ "stage": {
+  "0": {
+   "DONE": 1
+  },
+  "1": {
+   "DONE": 4,
+   "OPEN": 2
+  },
+  "2": {
+   "DONE": 1,
+   "IN_PROGRESS": 1,
+   "OPEN": 6
+  },
+  "3": {
+   "OPEN": 4
+  },
+  "4": {
+   "OPEN": 8,
+   "DONE": 2,
+   "BLOCKED-OWNER": 1
+  },
+  "5": {
+   "OPEN": 8,
+   "DONE": 4,
+   "BLOCKED-OWNER": 2
+  },
+  "6": {
+   "OPEN": 6
+  },
+  "7": {
+   "OPEN": 2
+  },
+  "8": {
+   "OPEN": 1
+  },
+  "9": {
+   "OPEN": 1
+  }
+ },
+ "lessons": 63,
+ "floor": [
+  1028,
+  663,
+  365,
+  43
+ ],
+ "first_floor": [
+  972,
+  635,
+  337
+ ],
+ "test_functions": {
+  "test_error_response_hygiene.py": 4,
+  "test_body_identifier_scope.py": 2,
+  "test_body_identifier_grants.py": 4,
+  "test_body_identifier_misc.py": 3,
+  "test_review_plan_context_policy.py": 1,
+  "test_model_instruction_authority.py": 1,
+  "test_research_page_injection_authority.py": 1,
+  "test_client_decision_scope.py": 1,
+  "test_cross_tenant_resource_sweep.py": 1,
+  "test_plan_manifest_scope.py": 1,
+  "test_knowledge_authorize_scope.py": 1
+ },
+ "test_total": 20,
+ "test_files": 11,
+ "calls": [
+  9,
+  72,
+  30,
+  30,
+  45,
+  18
+ ],
+ "calls_total": 204,
+ "tokens_in": 188670,
+ "tokens_out": 24354,
+ "untimed": 2,
+ "owner_rows": 18,
+ "proposals": {
+  "Đã duyệt": 6,
+  "Chờ duyệt": 1
+ },
+ "commit_list": [
+  "e61bf61",
+  "e431aae",
+  "0514ba3",
+  "50adcd8",
+  "12e42ec",
+  "1fe1b69",
+  "ebbb1b3",
+  "a4a752c",
+  "b30fcd7",
+  "b2aa972",
+  "2311d47",
+  "ab74468",
+  "c1de594",
+  "8d5e936",
+  "4d1f948",
+  "8b83601",
+  "41e11d0",
+  "20ced8e",
+  "6fb9ab9",
+  "2e13d26",
+  "6778955",
+  "4fccc3f",
+  "df49c6d",
+  "4c30f0e",
+  "ea8612d",
+  "db2e7ee",
+  "078a5fd",
+  "5e29ead",
+  "b2a1a35",
+  "2cd7959",
+  "ad498d2",
+  "f1b2fbd",
+  "45667ad",
+  "0a714f6",
+  "d9aff73",
+  "b10ce4e",
+  "08cf0ee",
+  "fcc7170",
+  "e3b9200",
+  "f95707a",
+  "61f40a8",
+  "fed4ae1",
+  "3576a70",
+  "fc94f9b",
+  "77461e5",
+  "1fee24d",
+  "e4d3f3b",
+  "a149a0d",
+  "e885e3f",
+  "b2c3d6e",
+  "256a424",
+  "b984555",
+  "f1bf699",
+  "2ee33df",
+  "12913ef",
+  "2cc41ee",
+  "a79572d",
+  "9c46e1f",
+  "cc5c23c",
+  "ba98a5c",
+  "f5f3c95",
+  "7fa3d1b",
+  "5f4ccd4",
+  "2400eae",
+  "f81be09",
+  "00813fa",
+  "f9edeb2",
+  "44fd29a",
+  "38787e8",
+  "5956cab",
+  "a742be7",
+  "2b3f54b",
+  "6bd6d75",
+  "ddc470a",
+  "2e15bf0",
+  "c6a1527",
+  "3475617",
+  "b88c5b3",
+  "5c73e4a",
+  "8c961ab",
+  "45480c9",
+  "c8a0668",
+  "c54e16d",
+  "e087b1f",
+  "12fbe9f",
+  "c8b756a",
+  "39270a1",
+  "af15510",
+  "855289f",
+  "0a8d263",
+  "d110c12",
+  "9670899",
+  "c9dfe8a",
+  "78a2afc",
+  "6ebd0e9"
+ ]
+}

@@ -1,0 +1,149 @@
+{
+ "run": 105,
+ "head": {
+  "head": "e7c2ee0",
+  "backup": "37be710"
+ },
+ "code": "e7c2ee0",
+ "calls": {
+  "calls": {
+   "before": 0,
+   "after": 0,
+   "used": 0
+  }
+ },
+ "app": {
+  "app": {
+   "enabled": 1,
+   "status": "active",
+   "checked": "04:33"
+  }
+ },
+ "lock": "started=2026-12-15T04:32:47",
+ "gap": 13,
+ "floor": [
+  1234,
+  759,
+  475,
+  43
+ ],
+ "suite": {
+  "line": "759 passed, 475 skipped, 43 subtests passed in 633.17s (0:10:33)",
+  "seconds": "633.17",
+  "exit": 0,
+  "passed": 759,
+  "skipped": 475,
+  "subtests": 43
+ },
+ "journeys": {
+  "red": {
+   "exit": 1,
+   "line": "1 failed in 15.18s",
+   "seconds": "15,18",
+   "passed": 0,
+   "failed": 1,
+   "skipped": 0
+  },
+  "first": {
+   "exit": 1,
+   "line": "1 failed in 7.16s",
+   "seconds": "7,16",
+   "passed": 0,
+   "failed": 1,
+   "skipped": 0
+  },
+  "solo": {
+   "exit": 0,
+   "line": "1 passed in 13.08s",
+   "seconds": "13,08",
+   "passed": 1,
+   "failed": 0,
+   "skipped": 0
+  },
+  "all": {
+   "exit": 0,
+   "line": "4 passed in 52.62s",
+   "seconds": "52,62",
+   "passed": 4,
+   "failed": 0,
+   "skipped": 0
+  },
+  "brief": {
+   "exit": 0,
+   "line": "1 passed in 17.02s",
+   "seconds": "17,02",
+   "passed": 1,
+   "failed": 0,
+   "skipped": 0
+  }
+ },
+ "steps": {
+  "add_task_to_card_ms": 109,
+  "stale_finish_to_card_ms": 141,
+  "finish_to_card_ms": 94
+ },
+ "screens": {
+  "count": 12,
+  "pictures": 72,
+  "files": 4,
+  "browser": "159.0.8154.6",
+  "widths": [
+   1440,
+   820,
+   390
+  ],
+  "ratios": {
+   "light": 6.92,
+   "dark": 8.85
+  }
+ },
+ "counters_before": [
+  104,
+  102,
+  2,
+  27,
+  5,
+  5
+ ],
+ "counters_after": [
+  105,
+  103,
+  2,
+  27,
+  6,
+  6
+ ],
+ "tally_delta": 0,
+ "items": {
+  "total": 62,
+  "done": 24,
+  "tally": {
+   "DONE": 24,
+   "OPEN": 34,
+   "BLOCKED-OWNER": 3,
+   "IN_PROGRESS": 1
+  }
+ },
+ "agent": {
+  "agent_tokens": 420369,
+  "agent_tool_uses": 13,
+  "agent_seconds": 426
+ },
+ "grown": {
+  "1": 0,
+  "2": 0,
+  "3": 0,
+  "4": 0,
+  "5": 0,
+  "6": 237,
+  "7": 0,
+  "8": 0,
+  "9": 0,
+  "10": 531,
+  "11": 369,
+  "12": 0,
+  "13": 0,
+  "14": 376,
+  "15": 733
+ }
+}

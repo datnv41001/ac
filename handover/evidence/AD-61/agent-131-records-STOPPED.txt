@@ -1,0 +1,33 @@
+RUN 131 (AD-61b) — GHI CHÚ CỦA PHIÊN CHÍNH VỀ TÁC TỤ CÔNG CỤ BẢN GHI
+(KHÔNG phải báo cáo của tác tử: tác tử không trả về báo cáo cuối)
+
+Tệp này do phiên chính viết sau khi nhả khóa để lưu sự thật vào bằng chứng. Mọi con số của tác tử lấy từ
+evidence/AD-61/agents-usage-131.txt (đo từ bản ghi của ứng dụng bởi tmp/r131m_usage_evidence.py, các dòng RECORDS_*), không gõ tay ở đây.
+
+1. Trạng thái trong bản ghi của ứng dụng: failed. Lý do: hết hạn mức dùng của nhà cung cấp mô hình (mã 1308, «Usage limit
+   reached for 5 hour»); yêu cầu mô hình cuối bị từ chối (HTTP 429, rate_limited), không thử lại. Tác tử dừng trong lúc tập dượt
+   các công cụ ghi sổ của mình.
+
+2. Việc tác tử kịp làm: viết các công cụ của pha khóa (r131_a.sh, r131_item.sh, r131_lab.sh, r131_mutate.sh, r131_default.sh,
+   q131_mutate.py, r131_item_message.py) và tập dượt pha hạng mục; sửa hai lỗi phiên chính gửi vào vòng làm việc của nó
+   (r131_item.sh chết ngay ở chế độ thật vì biến WS chưa đặt; phép kiểm bản sao còn sót của r131_mutate.sh bắt sai mỏ neo).
+   Phép thử của phần một do tác tử phép thử viết và chứng minh trên bản sao của nó; phiên chính tái lập đúng kết quả đó trên
+   một bản sao riêng trước khi lấy khóa.
+
+3. Việc tác tử KHÔNG kịp: tập dượt các công cụ ghi sổ và hậu kỳ (r131.py, r131_c.sh, r131_review_text.py, r131_messages.py,
+   r131_matrix.py, r131_spotcheck.py, r131_evidence.py) trên sổ thật và trả báo cáo cuối.
+
+4. Việc phiên chính làm thay (không chạy lại tác tử; không giữ khóa trong lúc đó):
+   - đọc trọn từng công cụ; vá bằng bản vá khớp chính xác (tmp/r131m_fix_r131.py, r131m_fix_r131b.py, r131m_fix_r131c.py,
+     r131m_fix_d.py, r131m_fix_c.py: neo và khẳng định sai trên sổ thật, thứ tự dòng ma trận sau khi ghi sổ, cặp khóa số đo,
+     thông điệp bản ghi);
+   - tập dượt lại trên bản sao tạm với nhật ký THẬT của lượt: dạng có commit hạng mục và dạng không có, sáu đường đỏ kể cả
+     bảo vệ mục 1/3/4/5/6/10 (tmp/r131m_rehearse.sh); đọc bản xem trước từng đoạn; kiểm khóa trong hộp cát
+     (tmp/r131m_locktest.sh) rồi theo sách vận hành tmp/r131m-runbook2.txt;
+   - sau khi nhả khóa: sửa và chạy lại công cụ kiểm chéo (tmp/r131m_fix_spotcheck.py … r131m_fix_spotcheck4.py), công cụ sử
+     dụng, công cụ bằng chứng và hai bộ chuyển hậu kỳ (tmp/r131m_fix_usage.py, r131m_fix_evidence.py, r131m_fix_post.py,
+     r131m_fix_post2.py, r131m_fix_post3.py) — mỗi bản vá khớp đúng một chỗ, có tập dượt trên thư mục tạm với số đo và nhật
+     ký thật (tmp/r131m_ev_rehearse.sh) trước khi chạy thật.
+
+5. Hệ quả cần biết khi đọc bằng chứng của lượt: các công cụ ghi sổ và hậu kỳ của lượt này mang dấu vết của phiên chính, không
+   phải của một tác tử đã tự tập dượt chúng. Báo cáo của ba tác tử còn lại (đọc sổ, phép thử, số review) được chép nguyên văn.

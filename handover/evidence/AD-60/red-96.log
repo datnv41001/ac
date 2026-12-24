@@ -1,0 +1,17 @@
+tree 9695402 uncommitted=3 | red run: new tests of part four on the code of part three (SQLite), AMC_TEST_PG unset, started 16:29:34
+E   AssertionError: ('/api/tenants/27f0387f-181f-402f-b71d-242dfd03b24f/influence/briefs/97cdfb4c-874b-4082-9fb6-6d87281e8837/tasks', 404, '{"detail":"Not Found"}')
+    assert 404 == 201
+     +  where 404 = <Response [404 Not Found]>.status_code
+C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\tests\agency_fixtures.py:72: AssertionError: ('/api/tenants/27f0387f-181f-402f-b71d-242dfd03b24f/influence/briefs/97cdfb4c-874b-4082-9fb6-6d87281e8837/tasks', 
+E   AssertionError: (404, '{"detail":"Not Found"}')
+    assert 404 == 409
+     +  where 404 = <Response [404 Not Found]>.status_code
+C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\tests\test_influence_execution.py:54: AssertionError: (404, '{"detail":"Not Found"}')
+=========================== short test summary info ===========================
+FAILED tests/test_influence_execution.py::test_an_event_task_is_overdue_only_as_read_and_the_client_only_reads[sqlite]
+FAILED tests/test_influence_execution.py::test_only_this_tenant_and_this_client_see_or_change_event_tasks_and_the_database_keeps_the_rules[sqlite]
+FAILED tests/test_influence_execution.py::test_every_staff_write_on_an_event_task_leaves_one_audit_event[sqlite]
+FAILED tests/test_influence_execution.py::test_rival_writes_reach_every_refusal_of_the_event_task_paths_and_the_sqlite_guards_hold[sqlite]
+4 failed, 4 skipped, 27 deselected in 9.89s
+pytest exit=1
+ended 16:29:48

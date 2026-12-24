@@ -1,0 +1,5 @@
+tree aa8953a uncommitted=0 | two influence test files on SQLite (final run on the clean tree of the item commit: withdrawal path), started 08:34:07
+.s.s.s.s.s.s.s.s.s.s.s.s.s.s.s.s.s.s.s.s.s.s.ss.s.s.ss                   [100%]
+26 passed, 28 skipped in 74.08s (0:01:14)
+pytest exit=0
+ended 08:35:27

@@ -1,0 +1,17 @@
+{
+  "number": 1,
+  "case": {
+    "id": "inhouse-01",
+    "persona": "inhouse",
+    "workflow": "WF-03",
+    "buyer_action": "registration"
+  },
+  "model": {
+    "provider": "llama.cpp loopback",
+    "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "build": "b12648-44d50873b"
+  },
+  "attempts": [],
+  "error": "AssertionError: {\"detail\":\"Approve a price or applicability revision with an exact selling unit, such as machine or participant\"}",
+  "runtime_s": 4.11
+}

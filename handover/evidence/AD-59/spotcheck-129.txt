@@ -1,0 +1,49 @@
+run 129 spot check on Git HEAD 7dbd3be: 48 ok, 0 red
+ok    counter Lượt đã lấy khóa, tính dồn
+ok    counter Trong đó có tiến triển
+ok    counter Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng
+ok    counter Lượt BUSY hoặc BLOCKED: không có khóa
+ok    counter Lượt có tiến triển từ review 8 gần nhất
+ok    counter Lượt có tiến triển từ lần rà 32 gần nhất
+ok    «Lịch» holds (lần kiểm gần nhất 18/12/2026 lúc 08:28)
+ok    «Lịch» holds ở đầu lượt 128 và lượt 129 (lượt 129 mở lúc 08:28, 1
+ok    «Lịch» holds lượt thứ tám liên tiếp
+ok    «Lịch» holds Một trăm hai mươi chín lượt định kỳ có khóa tính đến
+ok    items: 62 rows, 26 DONE, none IN_PROGRESS, 3 BLOCKED-OWNER
+ok    item row is DONE with the closing
+ok    item count row
+ok    M3 paragraph names AD-59 closed and AD-61 current
+ok    «Giai đoạn» names AD-59 closed and AD-61 current
+ok    section-11 contrast row carries the repair and the classification
+ok    the SAA-05 risk row no longer calls AD-59 open
+ok    the billing-journeys row says all five green in run 128
+ok    the duration row of the full suite stands as run 128 wrote it
+ok    «Kiểm thử» moved the AD-59 sheet pointer to the archive
+ok    «Lượt trước» describes this run
+ok    «Hạng mục đang làm»: no item in progress, run 130 next
+ok    «Việc kế» names run 130 and AD-59 closed
+ok    «Kế tiếp» ends with this run
+ok    checkpoint head names run 130
+ok    checkpoint cites the tool of this run before the run-128 sentence
+ok    section 8 holds no sheet of AD-59 any more (the sheet of AD-35 stays)
+ok    sheet of AD-59 is in the archive once with the closing sentence
+ok    the archived sheet keeps its 15 fields with the closing texts
+ok    «Kết quả» and «Thách thức dành cho người phản biện» end the sheet right before part F
+ok    journal row of this run: first row, six cells, both ends
+ok    journal row of run 128 directly below with six cells
+ok    journal row carries both measurements and the classification
+ok    journal, decision and measurement tables: the pre-existing malformed rows stay as committed, no new one
+ok    decision row of this run
+ok    measurement row of this run
+ok    the lessons file is untouched by this run (no lesson)
+ok    the document check kept in the logs equals the facts
+ok    the field-10 file ends with 14 of 14 and the facts agree
+ok    the PG arm log summary equals the facts
+ok    the journeys arm log summary equals the facts
+ok    the three documents at HEAD say closed and carry none of the stale phrases
+ok    the in_progress and «mở» cells of the PR9 SAA-05 row stay
+ok    records commit touches the two record documents that changed (no lesson this run: the unchanged lessons file stages nothing)
+ok    parent is the item commit: the three documents, subject of the closing
+ok    the code of HEAD equals the measured tree and the floor tree (only docs/ differ)
+ok    the backup equals HEAD; nothing uncommitted
+ok    the records commit sits directly on the rehearsal item commit, which sits directly on 253e07b

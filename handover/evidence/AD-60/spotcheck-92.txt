@@ -1,0 +1,42 @@
+ok | facts file: run 92, item AD-60, 0 model calls, 6 decisions, 3 sources, 0 BUSY lines, fields 10 and 11 within the caps
+ok | counters increment total/progressed/since-8/since-32; failed and without-lock kept; folded tally 17 == 17 lines
+ok | folded tally file equals the unfolded line count (no BUSY line of this run)
+ok | HEAD is records commit on main directly above b7aa6ab (no code commit), tree clean
+ok | backup/HEAD.txt equals HEAD
+ok | records commit touches ledger and archive only (no lessons, no code)
+ok | code identical to the commit of the floor (default suite rightly not re-run)
+ok | «Lượt trước» names run 92, AD-60 in progress, 6 decisions, 3 sources, inventory, suite not re-run, enabled 1 active
+ok | counter «Lượt đã lấy khóa, tính dồn» = 92
+ok | counter «Trong đó có tiến triển» = 91
+ok | counter «Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng» = 1
+ok | counter «Lượt BUSY hoặc BLOCKED: không có khóa» = 17
+ok | counter «Lượt có tiến triển từ review 8 gần nhất» = 2
+ok | counter «Lượt có tiến triển từ lần rà 32 gần nhất» = 26
+ok | counter note still names review 11 at 09:50
+ok | AD-60 15-field sheet sits in ledger section 8 after the AD-35 sheet and right before ## 9
+ok | sheet fields 10 and 11 measured in the committed ledger: 697 and 445 (caps 700 and 500)
+ok | sheet carries the opening line, five parts and the handoff to run 93
+ok | «Lab», «Fingerprint runtime», «Sàn test», «Kiểm thử», «Milestone» rows unchanged by this run
+ok | «Lịch» reports enabled 1 active at run 92, fourth consecutive, 92/91 in words, 17 without lock, checked 10:47, #12 at run 98, rà 32 at 97
+ok | section 7: AD-60 row IN_PROGRESS with the opening note, the only IN_PROGRESS row, 62 items
+ok | items row DONE 23, OPEN 35, IN_PROGRESS 1, BLOCKED 3; tally by script equal
+ok | all other section 7 rows identical to HEAD~1
+ok | «Chờ chủ dự án» row extended by the AD-60 questions only
+ok | section 9 (M3 block) unchanged and still names AD-60 current, then AD-59
+ok | sections 1, 3, 4, 5, 6 and 10 byte-identical to HEAD~1
+ok | «Hạng mục đang làm»: AD-60 in progress since this run, sheet before code, run 93 writes part one
+ok | «Việc kế»: AD-59 open, AD-60 in work, the next work is the code of part one, the old plan clause gone
+ok | «Kế tiếp» ends with the run 92 segment
+ok | checkpoint: run 93 takes the lock as AD-60 and writes part one, schedule 91 and 92, check at 93
+ok | journal row sits on top of the former top row (run 91)
+ok | 6 decisions sit on top of part B: 6 six-cell rows of this day decided by «Vòng tự động», the journey decision last, then the former top row
+ok | 3 sources sit on top of part C, then the former top row
+ok | archive from part A's second row onward unchanged below the journal, from part D onward unchanged; +10 lines
+ok | lessons unchanged: 140 lessons, last is the lesson of run 91
+ok | token scan clean
+ok | release log clean, own token matched, no lock left
+ok | guard clean
+ok | shape check: 2 files, 0 unterminated rows
+ok | phrase check on the real preview: 60 ok, 0 bad; seed proof 23/23
+ok | close receipt of run 92 equals the release log body
+RESULT: 41 ok, 0 failed

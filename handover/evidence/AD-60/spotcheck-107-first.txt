@@ -1,0 +1,38 @@
+ok   HEAD equals the backup and the tree is clean
+ok   the records commit touches the three record documents only
+ok   ledger 13 lines changed, archive 15 added, lessons 1 added
+ok   no lock file is left
+ok   the token of the run is in none of the committed documents
+ok   sections 1, 3, 4, 5, 6, 10 identical to the previous commit
+ok   only sections 0, 8 and 12 changed
+ok   the floor row and «Kiểm thử» are unchanged
+ok   62 items: DONE 24, OPEN 34, IN_PROGRESS 1, BLOCKED-OWNER 3; the AD-60 row unchanged
+ok   counters 107 / 105 / 2 / 27 / 0 / 8: lock, progress and ra-32 counters +1, the review counter reset to 0, failed and lockless unchanged
+ok   «Lịch» names review 13 at the write time of the run and review 14 at the head of run 115; ra 32 unchanged
+ok   counter note: «Sau review quản trị lần thứ 13» with the write time of «Lịch»
+FAIL «Lịch»: nineteenth consecutive active arrival, one hundred and seven runs with a lock, one hundred and five with progress
+FAIL «Milestone» lists review 13 first, then 12 and 11, and no longer 9
+ok   the heading of review 13 exists once, above review 12 and above the run table
+ok   review 13 has ten numbered points between its heading and review 12
+ok   point 2 carries the minutes of the fact file (352 total, longest 179 at run 102, shortest 17 at run 104, previous window 513)
+ok   the facts file holds eight lock-holding rows of runs 99 to 106 and no failed run
+ok   the archive gained exactly 15 lines: 12 of the review, the journal row, one measurement row, one blank
+ok   the journal row of run 107 is the first row of the table with six cells and the lock start of the lock copy
+FAIL the journal rows of the eight runs of the window are the next eight rows of the table
+ok   one measurement row of the window with two cells
+ok   lessons grow by one to 155, the new one about choosing a records commit by its subject
+ok   «Lượt trước» describes run 107
+ok   «Hạng mục đang làm» and «Việc kế» hand over to run 108 (module document) and no longer open run 107 with the review
+ok   «Việc kế»: the review sentence names 13, 107, 14 and 115; the model list names r107.py
+ok   «Kế tiếp» ends with the segment of run 107
+ok   checkpoint: written at the run's time, priority of run 108, next review at 115, schedule checked at 108
+ok   AD-60 sheet: only fields 14 and 15 changed; 10 and 11 keep their length; 15 ends with the handoff of run 107
+ok   the sheet of AD-35 is untouched
+ok   release log: own token matched, released by run-end, no lock after
+ok   labels agree with the release log and the ledger
+ok   close receipt of run 107 equals the release log
+ok   guard log: six protected sections identical, token scan clean, counters of the run
+ok   token scan of the folder is clean: only the run-begin record holds the token
+ok   the reader's report and usage are on disk (507 lines; the reader answered while the lock was under half an hour old)
+ok   model calls of the run: 0 before and after
+RESULT: spotcheck-107: 34 ok, 3 failed

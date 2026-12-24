@@ -1,0 +1,79 @@
+LINES READ: 502
+
+(Saved by the main session from the final answer of the read-only agent, which had no Write tool in this environment; the text below is the agent's report as delivered.)
+
+SECTION 0
+| Lượt đã lấy khóa, tính dồn | 104 | Không |
+| Trong đó có tiến triển | 102 | Không |
+| Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng | 2 | Không |
+| Lượt BUSY hoặc BLOCKED: không có khóa | 27 | Không |
+| Lượt có tiến triển từ review 8 gần nhất | 5 | Sau review quản trị lần thứ 12; review gần nhất ở đầu lượt 22:04 ngày 14/12/2026 |
+| Lượt có tiến triển từ lần rà 32 gần nhất | 5 | Chỉ sau một lần rà 32; review 8 không đổi số này |
+
+| Kiểm thử | — first 300 characters:
+| Kiểm thử | Mặc định 1234 phép thử trên SQLite: 759 đạt, 475 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (lượt 03:31 ngày 15/12/2026, cây `6dac3ab`, sàn mới sau khi sửa gốc; lượt 00:10 ngày 15/12/2026 trên cây `68762f4` dưới sàn 1 đạt; sàn và lý do mỗi lần tăng ghi ở dòng «Sàn test» và trường 11 của phi
+
+| Sàn test | — first 400 characters:
+| Sàn test | Mặc định (SQLite): chạy lại ở lượt 03:31 ngày 15/12/2026 trên cây sạch `6dac3ab` (sửa gốc thứ tự sự kiện của lịch sử duyệt của AD-54: `app/delivery.py`, thêm một phép thử hồi quy vào `tests/test_review_lifecycle.py`, fingerprint runtime `259476d9cfb0`): 1234 phép thử thu thập, 759 đạt, 475 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (637,70 s). So với sàn trước đó (758 đạt, 474 bỏ qua): th
+
+| Hạng mục đang làm | — last 700 characters:
+ lượt 02:43 ngày 15/12/2026; còn giao diện phần bốn, năm, tài liệu `docs/INFLUENCE-OPERATIONS.md` và đóng ở mức L3 trong lab. Quyết định thiết kế ở lưu trữ phần B. `AD-54` (thứ tự lịch sử duyệt khi đồng hồ thô) đóng ở mức L3 trong lab ở lượt 104 (mã ở `6dac3ab`, phiếu và thách thức phản biện ở lưu trữ phần E). Việc kế: lượt 105 lấy khóa bằng mã `AD-60` và dựng giao diện phần bốn dựng giao diện phần bốn (việc của sự kiện) của trang `#/influence` theo bảng màn hình ↔ route ↔ vai ở lưu trữ phần B (quyết định của lượt 100; thứ tự của review 8 lần thứ 12), rồi giao diện phần năm, tài liệu `docs/INFLUENCE-OPERATIONS.md` và đóng ở mức L3 trong lab. `AD-35` chờ chủ dự án (AD-49, cách đọc câu cổng) |
+
+| Lịch | — first 300 characters:
+| Lịch | Lời gọi vẫn trùng khít với bản sao (lần kiểm gần nhất 15/12/2026 lúc 04:03). Ứng dụng báo `enabled` 1, trạng thái `active` ở đầu lượt 103 và lượt 104 (lượt 104 mở lúc 04:02, 28 phút sau khi lượt 103 nhả khóa lúc 03:33:58), lượt thứ mười sáu liên tiếp báo hoạt động trở lại. Một trăm bốn lượt
+
+| Hạng mục của vòng tự động | — whole:
+| Hạng mục của vòng tự động | 62 hạng mục (AD-00 đến AD-61): DONE 24, OPEN 34, IN_PROGRESS 1 (AD-60), BLOCKED 3 (AD-35, AD-49, AD-50; chờ chủ dự án) |
+
+Checkpoint paragraph (**Checkpoint cho lượt kế...) — first 1500 characters:
+**Checkpoint cho lượt kế (ghi lúc 04:19 ngày 15/12/2026).** Việc ưu tiên: lượt 105 lấy khóa bằng mã `AD-60` (đang IN_PROGRESS; mã phần một ở `7f27941`, phần hai ở `08940d2`, phần ba ở `2d4fb97`, phần bốn ở `ecc2f15`, phần năm ở `26253da`, `influence_versions=[1, 2, 3, 4, 5, 6]`; giao diện phần một ở `152d649`, phần hai ở `1843293`, phần ba ở `68762f4`) và dựng giao diện phần bốn (việc của sự kiện) của trang `#/influence` theo bảng màn hình ↔ route ↔ vai ở lưu trữ phần B (quyết định của lượt 100; mẫu: `$W/tmp/r102.py` cho lượt thêm một phần trang và sửa một dòng sổ, `$W/tmp/r103.py` cho lượt sửa gốc một rủi ro đã ghi ở mục 11 bằng phép thử hồi quy tất định, `$W/tmp/r101.py`, `$W/tmp/r100.py`). Thứ tự: (0) Bài học lượt 98 giữ hiệu lực: đọc `date` ngay sau khi lấy khóa, sau mỗi bước và ngay khi một tác tử chạy nền trả lời; khóa tới sáu mươi phút mà còn việc thì dừng ở trạng thái nhất quán (một phần trang một lượt là đủ tiến triển). Một lượt bị treo khi giữ khóa mà tiếp lại được (lượt 102: treo từ 00:10 tới 02:32) thì chốt ngắn theo số đo thật rồi nhả khóa, không mở việc mới. (1) TRƯỚC khi vẽ mỗi phần: đọc route của phần đó ở `app/influence_execution.py` (bảng đủ ở lưu trữ phần B), thêm hành trình vào `tests/browser_influence_execution.py` bằng hàm `tools` của tệp ấy (mẫu của phần ba: `confirm`, `reveal`; hằng số mới của hành trình không trùng tên hằng số sẵn có trong tệp: lỗi của lượt 102), viết bước mới, chạy đỏ trên trang cũ rồi vẽ; chỉ chạy lại sau khi script vá thoát 0 (scri
+
+SECTION 7
+| AD-60 | — first 800 characters:
+| AD-60 | 3 · MKT-14, phần ngoài tín hiệu nghiệm thu: nghiên cứu và chọn KOL, media list, thông cáo báo chí, thư liên hệ, mẫu phát ngôn và kiểm «giữ đúng phạm vi», hợp đồng, giá và thù lao KOL, hậu cần sự kiện, đo lường; nối lượt «bàn giao» của brief vào đường bàn giao hay đường điều phối thật | Mỗi phần có phép thử và trang cho đúng người nhận khi bắt đầu; mở ở lượt 15:21 ngày 13/12/2026 khi kết thúc giai đoạn bốn module, theo quy tắc ở mục 9. Mở bằng phiếu 15 trường ở mục 8 ở lượt 92 (11:12 ngày 14/12/2026), trước khi viết mã; năm phần: nghiên cứu và danh sách chọn; bản thảo với kiểm «giữ đúng phạm vi»; hồ sơ thỏa thuận, giá và thù lao; hậu cần sự kiện; đo lường; lượt bàn giao của brief mở pha thực thi; quyết định thiết kế ở lưu trữ phần B; lượt 93: mã phần một (nghiên cứu và danh s
+
+SECTION 8
+Sheet headings:
+### AD-35 · Benchmark WF-03 với model trình diễn trên 10 brief, sau cổng đo của AD-46
+### AD-60 · MKT-14 ngoài tín hiệu nghiệm thu trong sandbox: nghiên cứu và danh sách chọn KOL/phương tiện, bản thảo với kiểm «giữ đúng phạm vi», hồ sơ thỏa thuận, hậu cần sự kiện và đo lường
+
+AD-60 sheet — character length of each of its 15 fields (content after the field label, trimmed):
+1:239, 2:1721, 3:1053, 4:1139, 5:231, 6:2645, 7:754, 8:1743, 9:3869, 10:4925, 11:3565, 12:821, 13:390, 14:2728, 15:4654
+
+Field 10 — last 1200 characters:
+không còn tính sau khi sửa; ghi kết quả ngoài hệ thống chỉ trên ứng viên được chấp thuận ở nội dung hiện tại; 1440 px, 820 px và 390 px, sáng và tối, bằng bàn phím. Chưa làm: giao diện phần hai đến năm, tài liệu module và đóng L3. Tiến độ lượt 23:31 ngày 14/12/2026 (`1843293`): giao diện phần hai (bản thảo của brief đã bàn giao) có hành trình Chromium đạt: nhân viên thêm bản thảo, lập phiên bản mới từ digest đã đọc, kiểm phạm vi nêu đúng trích dẫn và số liệu không có trong nội dung khách đã duyệt, đánh dấu đã kiểm chỉ khi bản hiện tại trong phạm vi; sửa bản thì lần kiểm và dấu đã kiểm cũ không còn tính; người liên hệ của khách chỉ đọc. Chưa làm: giao diện phần ba đến năm, tài liệu module và đóng L3. Tiến độ lượt 02:43 ngày 15/12/2026 (`68762f4`): giao diện phần ba (hồ sơ thỏa thuận của brief đã bàn giao) có hành trình Chromium đạt: nhân viên thêm dòng thỏa thuận trên ứng viên, lập phiên bản mới từ digest đã đọc, ghi đã gửi hợp đồng rồi ghi đã ký chỉ sau khi khách duyệt bản hiện tại; người liên hệ của khách duyệt theo phiên bản và digest đang thấy, duyệt bản cũ bị từ chối rồi trang đọc lại; dòng đã ký không nhận bản mới. Chưa làm: giao diện phần bốn, năm, tài liệu module và đóng L3.
+
+Field 11 — last 800 characters:
+ce_execution.py` (ngoài bộ mặc định) hai hành trình, 2 đạt ở lần chạy lấy ảnh, hành trình bản thảo đỏ trên trang cũ; `tests/browser_influence.py` chạy lại 1 đạt; bộ mặc định trên cây `1843293`: 1232 thu thập (758 đạt, 474 bỏ qua), sàn không đổi số; ruff đạt trên tệp đã đổi; không có fingerprint mới (tệp dưới `app/static`). Lượt 102: `tests/browser_influence_execution.py` (ngoài bộ mặc định) ba hành trình, 3 đạt, hành trình hồ sơ thỏa thuận đỏ trên trang cũ; `tests/browser_influence.py` chạy lại 1 đạt; bộ mặc định trên cây `68762f4`: 1232 thu thập, 757 đạt, 1 lỗi, 474 bỏ qua: dưới sàn 1 đạt, ở `test_review_lifecycle.py::test_exact_version_and_independent_rights[sqlite]` (rủi ro đồng hồ thô ghi ở mục 11; tệp lượt này không đổi; riêng 3 lần 3 đạt; gốc còn nợ); ruff đạt; không fingerprint mới.
+
+Field 15 — last 900 characters:
+ mã `AD-54` để sửa gốc rủi ro đồng hồ thô của lịch sử duyệt (phép thử `tests/test_review_lifecycle.py::test_exact_version_and_independent_rights[sqlite]` đỏ ở lượt 102: hai sự kiện cùng dấu thời gian quay lại đảo thứ tự; viết phép thử hồi quy tất định, sửa gốc, commit, chạy lại cả bộ mặc định, ghi cả hai lần), rồi lượt 105 lấy khóa bằng mã `AD-60` và dựng giao diện phần bốn (việc của sự kiện) của trang `#/influence` theo bảng màn hình ↔ route ↔ vai ở lưu trữ phần B (quyết định của lượt 100), thêm hành trình vào `tests/browser_influence_execution.py` bằng hàm `tools` của tệp ấy (hằng số mới không trùng tên hằng số sẵn có), rồi giao diện phần năm; sau đó tài liệu `docs/INFLUENCE-OPERATIONS.md` và đóng ở mức L3 trong lab. Câu hỏi thiết kế còn nợ giữ nguyên: chưa có đường sửa một số khai đã ghi nhưng chưa đối soát; ngày giờ, địa chỉ và số điện thoại trong thư vẫn bị luật kiểm đếm là số liệu.
+
+SECTION 11 — every row mentioning AD-60 (first 400 characters each)
+L442-443: | MKT-14 ở sandbox (AD-09, lượt 12:04): «bàn giao» của brief chỉ là một lượt chuyển trạng thái của module, chưa nối vào đường bàn giao bản giao hay đường điều phối thật; người duyệt là người liên hệ của khách trong tenant, tenant không có người liên hệ của khách thì chưa có ai duyệt; chưa có bước duyệt nội bộ của agency; giao diện có từ lượt 14:04; hạng mục AD-09 đóng ở mức L3 trong lab, phần ngoà
+L444: | Quy tắc hai giờ của khóa (ghi ở lượt 13:13 ngày 13/12/2026): một kích hoạt định kỳ tới trong lúc lượt đang chạy có thể làm lượt đứng nhiều phút, mà khóa vẫn tính tuổi nên lượt không làm được việc; từ nay mỗi lượt đọc `date` sau khi lấy khóa, trước mỗi lần ghi và trước khi bắt đầu một việc nhiều tệp, rồi chốt sớm khi đồng hồ nhảy xa | Lượt 71 giữ khóa 62 phút mà phần lớn thời gian đó lượt bị đứng
+L445: | Lượt 96 (AD-60, ghi lúc 17:17 ngày 14/12/2026): route gán người phụ trách của module hỗ trợ (`app/support_ops.py`, `assign_ticket`) tra dòng `memberships` của người khác trong phiên của người viết; trên PostgreSQL chính sách `membership_read` chỉ cho editor đọc dòng của chính họ, nên theo mã một editor không gán việc được cho nhân viên khác (404); phép thử của module chỉ có editor gán cho chính 
+
+POINT 6 — stale rows and inconsistencies noticed while reading (wrapped-file line numbers)
+1. L345 (rà 32 lần thứ ba): «31 lượt có tiến triển (lượt 66 đến 97) giữ khóa 1212 phút (20,2 giờ), trung bình 38» — 1212/31 ≈ 39.1 phút, so the stated average 38 does not match the two numbers beside it.
+2. L20 and L26: duplicated words in the next-step sentence: «lượt 105 lấy khóa bằng mã `AD-60` và dựng giao diện phần bốn dựng giao diện phần bốn» — the phrase «dựng giao diện phần bốn» appears twice in both the Hạng mục đang làm row and the Việc kế row.
+3. L231: AD-52 is still marked OPEN although the item only waits for the owner decision — same class as AD-49/AD-50 marked BLOCKED-OWNER; the ledger itself flags it at L69 («AD-52 ghi `OPEN` trong khi cả hạng mục chờ chủ dự án quyết») and leaves it unfixed.
+4. L207: AD-29 demands «Xác minh ở GitHub main trước» while L92 says the repo is «Chưa đẩy lên GitHub cho tới khi chủ dự án yêu cầu»; acknowledged as stale-but-kept at L69.
+5. Time labels disagree for the same runs: run 102 is «lượt 00:10 ngày 15/12/2026» on `68762f4` at L33 but «Lượt 102 (02:43)» at L497 and «lượt 02:43 ngày 15/12/2026» at L306 (run hung 00:10→02:32, L67); fingerprint `259476d9cfb0` is «ghi ở lượt 03:10 ngày 15/12/2026» at L47 while run 103 is «(03:32)» at L498 and its floor run «lượt 03:31» at L33.
+6. L19 (Hạng mục đang làm) states part-two code as «6/6 đột biến», while L241 (section 7 row) and L308 (field 11) record part two at «4/6 đột biến» for run 94; 6/6 was only reached at run 95 (phép thử assert câu chữ) — L19 gives no trace of that history.
+7. L442-443 (MKT-14 risk row) lists AD-60 progress only through the five code parts (`7f27941`…`26253da`) and omits the UI commits `152d649`, `1843293`, `68762f4` (runs 100-102) recorded at L19/L26/L241/L306 — stale progress line (its «đang làm» status itself is correct).
+8. L51 (Lab row) still carries the header «Đo ở lượt 18:37 ngày 14/12/2026» (run 97) although the ledger is now written after run 104; the values themselves (influence_versions=[1, 2, 3, 4, 5, 6]) are still current.
+9. Cross-check against the given facts found no contradiction: counters add up (104 = 102 progress + 2 failed; +27 no-lock runs), floor 1234/759/475/43 at L27/L33/L472, AD-54 DONE closed at run 104 (L27/L233/L498), AD-60 IN_PROGRESS with part four planned for run 105 (L19-20/L67/L317), last lock run 104 (L27-28), review 8 #13 at run 107 and rà 32 #4 at run 131 (L22/L28/L69-70); HEAD `37be710` is not printed anywhere in the ledger (newest code commit named is `6dac3ab`).
+
+POINT 7 — anything else the next run must know
+- Run 105 plan: take the lock with item code `AD-60` and build UI part four (event tasks) of `#/influence`; then UI part five, `docs/INFLUENCE-OPERATIONS.md`, close AD-60 at L3 in lab — at the close rerun all Chromium journeys and the full PostgreSQL suite (last full PG run: run 73, 14:29-15:20 ngày 13/12/2026, tree `3f627c5`: 1123 đạt, 3 lỗi, 4 bỏ qua).
+- Read `date` right after taking the lock, after each step and whenever a background agent replies; 60-minute lock cap — stop at a consistent state (one page part per run is enough progress); a run found hung closes short with real measurements (run 102 hung 00:10→02:32).
+- Before drawing a part: read its routes in `app/influence_execution.py`; add the journey via the `tools` helper of `tests/browser_influence_execution.py`; a new journey constant must not duplicate an existing constant name (run 102 error); text in a closed `<details>` is read with `text_content` (run 101); a button inside a closed `<details>` does not count as visible when returning focus (run 100).
+- Journeys at 1440/820/390 px, light and dark, keyboard-only; import the `client` fixture from `tests/browser_c3_content_gate.py`; wait until animations finish under reduced motion; only `editor` sees the write form, the client contact only the decision form.
+- Open design question to decide before the part-five UI: no path exists to edit a declared-but-unreconciled number (AD-60 field 15); date/address/phone in letters are still counted as claims by the scope check (run 94 decision) — waits for the owner or the next rà 32.
+- Carried mục 11 item: the support module assign route reads the role in the writer session (run 96), not yet reproduced on lab, no separate item yet.
+- Owner-pending: XD-01, XD-02, AD-49, AD-50, AD-51, AD-52, AD-35, one AD-40 question, proposals G-7/G-8/G-9/G-10. After AD-60: AD-59 (review 8 #12 order), then AD-61 unless the owner changes it.
+- Review 8 #13 opens at the head of run 107; the fourth rà 32 at the head of run 131 (each failed or no-lock run shifts them one run later).
+- Lab: `amc-auto-pg` running (schema 27, influence migrations at level 6), `amc-auto-model` not running; after a machine reboot the run starts with `up` then `migrate`, tree fingerprint appended before migrate.
+- Mechanics: item files commit before the ledger guard (`$W/tmp/r72_guard.py`); one closing script per run from the `Closing` class of `$W/tmp/run_close.py` (relevant templates here: `$W/tmp/r78.py`, `r97.py`, `r98.py`, `r104.py`); run `--dry` and read the whole preview before writing; at run start compare `backup\HEAD.txt` with `git rev-parse HEAD`; never leave an `env` command alone on a line (it prints secrets).
+- Current floor and lock: default suite 1234 collected / 759 passed / 475 skipped / 43 subtests on tree `6dac3ab`; runtime fingerprint `259476d9cfb0` APPROVED with 214 entries in the lock file.

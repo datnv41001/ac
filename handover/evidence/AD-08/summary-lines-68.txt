@@ -1,0 +1,236 @@
+THE NEW TEST FILE AND THE IDENTIFIER INVENTORY ON SQLITE, EVERY ATTEMPT (the first red on two tests: a pure test's helper row and a SQLite trigger written the wrong way round)
+AD-08a-sqlite-1.log:
+tree 80cb8ce uncommitted=8
+started 2026-12-13 10:12:52
+2 failed, 3 passed, 4 skipped in 4.72s
+pytest exit=1
+ended 2026-12-13 10:12:59
+E   AttributeError: 'Row' object has no attribute 'period'
+E   sqlite3.IntegrityError: A plan waits for the next period before it takes over; an active subscription is cancelled before it ends
+E   sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) A plan waits for the next period before it takes over; an active subscription is cancelled before it ends
+E   [SQL: UPDATE subscriptions SET plan_code=?, pending_plan=?, version=? WHERE subscriptions.id = ?]
+E   [parameters: ('sandbox-team', None, 3, '<redacted>')]
+E   (Background on this error at: https://sqlalche.me/e/20/gkpj)
+AD-08a-sqlite-2.log:
+tree 80cb8ce uncommitted=8
+started 2026-12-13 10:13:20
+1 failed, 4 passed, 4 skipped in 3.85s
+pytest exit=1
+ended 2026-12-13 10:13:26
+E   AssertionError: assert ('canceled', ...None, 4, None) == ('canceled', ...:00:00+00:00')
+E     
+E     At index 4 diff: None != '2026-03-06T09:00:00+00:00'
+E     Use -v to get more diff
+AD-08a-sqlite-3.log:
+tree 80cb8ce uncommitted=8
+started 2026-12-13 10:13:58
+1 failed, 4 passed, 4 skipped in 3.97s
+pytest exit=1
+ended 2026-12-13 10:14:04
+E   AssertionError: ('/api/tenants/<redacted>/billing/grants', 409, '{"detail":"The request key was already used; send the request again"}')
+E   assert 409 == 201
+E    +  where 409 = <Response [409 Conflict]>.status_code
+AD-08a-sqlite-4.log:
+tree 80cb8ce uncommitted=8
+started 2026-12-13 10:14:42
+1 failed, 4 passed, 4 skipped in 4.00s
+pytest exit=1
+ended 2026-12-13 10:14:48
+E   AssertionError: assert ('ended', 'no...sed', 'past']) == ('ended', 'no...ast', 'past'])
+E     
+E     At index 2 diff: ['closed', 'past'] != ['past', 'past']
+E     Use -v to get more diff
+AD-08a-sqlite-5.log:
+tree 80cb8ce uncommitted=8
+started 2026-12-13 10:15:00
+1 failed, 4 passed, 4 skipped in 3.93s
+pytest exit=1
+ended 2026-12-13 10:15:06
+E   sqlite3.IntegrityError: A plan waits for the next period before it takes over; an active subscription is cancelled before it ends
+E   sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) A plan waits for the next period before it takes over; an active subscription is cancelled before it ends
+E   [SQL: UPDATE subscriptions SET version=?, ended_at=? WHERE subscriptions.id = ?]
+E   [parameters: (6, '2026-03-06 09:00:00.000000', '<redacted>')]
+E   (Background on this error at: https://sqlalche.me/e/20/gkpj)
+AD-08a-sqlite-6.log:
+tree 80cb8ce uncommitted=8
+started 2026-12-13 10:15:55
+5 passed, 4 skipped in 3.91s
+pytest exit=0
+ended 2026-12-13 10:16:01
+AD-08a-sqlite-7.log:
+tree 80cb8ce uncommitted=9
+started 2026-12-13 10:19:35
+5 passed, 4 skipped in 4.03s
+pytest exit=0
+ended 2026-12-13 10:19:40
+
+THE NEW TEST FILE ON THE POSTGRESQL LAB, BOTH ATTEMPTS (the first red on one test: a proof of identity lasts one transaction)
+AD-08a-lab-1.log:
+tree 80cb8ce uncommitted=9
+started 2026-12-13 10:18:15
+1 failed, 7 passed in 11.36s
+pytest exit=1
+ended 2026-12-13 10:18:29
+E   Failed: DID NOT RAISE DBAPIError
+AD-08a-lab-2.log:
+tree 80cb8ce uncommitted=9
+started 2026-12-13 10:19:41
+8 passed in 11.94s
+pytest exit=0
+ended 2026-12-13 10:19:55
+
+THREE MODULE FILES ON THE POSTGRESQL LAB AND BOTH JOURNEYS ON THE COMMITTED TREE
+AD-08a-lab.log:
+tree 752e3d6 uncommitted=0
+started 2026-12-13 10:21:27
+26 passed in 44.13s
+pytest exit=0
+ended 2026-12-13 10:22:14
+AD-08a-browser.log:
+tree 752e3d6 uncommitted=0
+started 2026-12-13 10:22:14
+2 passed in 18.53s
+pytest exit=0
+ended 2026-12-13 10:22:34
+
+DEFAULT SUITE ON THE COMMITTED TREE, THEN RUFF
+AD-08a-default.log:
+tree 752e3d6 uncommitted=0
+started 2026-12-13 10:22:42
+707 passed, 416 skipped, 43 subtests passed in 348.53s (0:05:48)
+pytest exit=0
+ended 2026-12-13 10:28:40
+AD-08a-ruff.log:
+All checks passed!
+
+THE AUDIT TEST WITH THE RECORDING OF AUDIT SWITCHED OFF IN MEMORY (expected red)
+AD-08a-mutation.log:
+tree 80cb8ce uncommitted=9
+FAILED ::test_probe[sqlite] - AssertionError: assert [] == [('billing.su...61...
+1 failed, 1 skipped, 1 warning in 2.23s
+AD-08a-mutation-pg.log:
+tree 80cb8ce uncommitted=9
+FAILED ::test_probe[sqlite] - AssertionError: assert [] == [('billing.su...b8...
+FAILED ::test_probe[postgres] - AssertionError: assert [] == [('billing.su......
+2 failed, 1 warning in 4.53s
+AD-08a-mutation-trace.txt:
+RED
+swapped: module app.billing.audit
+AD-08a-mutation-trace-pg.txt:
+RED
+swapped: module app.billing.audit
+
+RUNTIME LOCK: READ BEFORE THE WORK, THEN TWO RECORDS (the second after the rule that keeps an editor to the moves of the clock moved into the trigger)
+AD-08a-lock-check-before.log:
+fingerprint                : 2dccd09d4328e17cbb4ddfdb0daa5a2ed6f2718704b6645064944a7b97d752fa
+already recorded           : True
+RESULT: APPROVED
+AD-08a-lock-check-after-2.log:
+fingerprint                : 8793d3b1a02d5dd21428320b34a79aa3a510bc7c71731797fc3f8e37c5e6058d
+already recorded           : True
+RESULT: APPROVED
+AD-08a-lock-check-1.log:
+already recorded           : False
+reviewed_runtime() now     : False
+RESULT: APPROVABLE
+AD-08a-lock-check-2.log:
+already recorded           : False
+reviewed_runtime() now     : False
+RESULT: APPROVABLE
+AD-08a-lock-append.log:
+already recorded           : False
+reviewed_runtime() now     : False
+RESULT: APPROVABLE
+already recorded           : True
+reviewed_runtime() now     : True
+RESULT: APPROVED
+AD-08a-lock-append-2.log:
+already recorded           : False
+reviewed_runtime() now     : False
+RESULT: APPROVABLE
+already recorded           : True
+reviewed_runtime() now     : True
+RESULT: APPROVED
+
+LAB MIGRATE, TWO ATTEMPTS (exit codes only: the first stopped on a row policy that named OLD and NEW in its WITH CHECK expression)
+AD-08a-lab-migrate-1.log:
+started 2026-12-13 10:16:41 tree 80cb8ce uncommitted=9
+migrate exit=1
+ended 2026-12-13 10:16:43
+psycopg.errors.UndefinedTable: missing FROM-clause entry for table "old"
+AD-08a-lab-migrate-2.log:
+started 2026-12-13 10:17:56 tree 80cb8ce uncommitted=9
+Migrations and releases are current.
+migrate exit=0
+ended 2026-12-13 10:18:05
+
+AUTOMATION COPY AND SCHEDULE
+title: AMC — Chủ dự án sản phẩm tự động trên main cục bộ 15 phút 1 lần | enabled: 1 | status: active
+IDENTICAL
+
+CLOSING SCRIPT: DRY RUNS, THEN THE REAL WRITE
+AD-08a-close-dry1.log: AssertionError: ['752e3d6', '80cb8ce', '502dcec', '5b04d20']
+AD-08a-close-dry2.log: AssertionError: ['752e3d6', '80cb8ce', '502dcec', '5b04d20']
+AD-08a-close-dry3.log: ValueError: too many values to unpack (expected 2)
+AD-08a-close-dry4.log: AttributeError: 'NoneType' object has no attribute 'group'
+AD-08a-close-dry5.log: AssertionError
+AD-08a-close-dry6.log: AssertionError: ({'6. Scope': 51, '10. Acceptance criteria': 413, '11. Test requirements': 397, '14. Required evidence': 145, '15. Stop, rollback, handoff': 282}, {'6. Scope': 1066, '10. Acceptance cr
+AD-08a-close-dry7.log: r68: ledger lines 24, archive lines 6, lesson lines 3, problems 0
+AD-08a-close-dry8.log: r68: ledger lines 24, archive lines 6, lesson lines 3, problems 0
+AD-08a-close.log: r68: ledger lines 24, archive lines 6, lesson lines 3, problems 0 | written
+
+SPOT CHECK OF THE WRITTEN RECORDS (read back from the committed files)
+AD-08a-spotcheck.log:
+LEDGER: lines 407, bare LF 0, ends with CRLF True
+ARCHIVE: lines 1264, bare LF 0, ends with CRLF True
+LESSONS: lines 113, bare LF 0, ends with CRLF True
+ok   schedule line intact
+ok   counter «Lượt đã lấy khóa, tính dồn»
+ok   counter «Trong đó có tiến triển»
+ok   counter «Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng»
+ok   counter «Lượt BUSY hoặc BLOCKED: không có khóa»
+ok   counter «Lượt có tiến triển từ review 8 gần nhất»
+ok   counter «Lượt có tiến triển từ lần rà 32 gần nhất»
+ok   AD-08 row IN_PROGRESS with the module
+ok   item totals row
+ok   status of every item row
+ok   Lịch
+ok   floor row
+ok   PG full row
+ok   fingerprint row
+ok   lab row
+ok   checkpoint
+ok   việc kế
+ok   hạng mục đang làm
+ok   the sheet of AD-08 stays in section 8 with its fifteen fields
+ok   milestone unchanged
+ok   M3 paragraph
+ok   SAA-05 risk row
+ok   AGY-03 risk row unchanged
+ok   Giai đoạn
+ok   Kiểm thử
+ok   Kế tiếp
+ok   chờ chủ dự án
+ok   no stale phrase left in the ledger
+ok   one journal row, six cells, first in the table
+ok   four decision rows of this run with six cells
+ok   one measurement row, two cells
+ok   lessons 107 to 109
+closing facts file: True
+module docs untouched: True
+checks failed: 0
+
+DOCUMENT SHAPE CHECK
+AD-08a-shape.log:
+docs/AMC-AUTO-DEV-LEDGER.md HEAD {'rows': 211, 'unterminated': 0, 'cr': 0, 'placeholders': 2} now {'rows': 212, 'unterminated': 0, 'cr': 407, 'placeholders': 2}
+docs/AMC-AUTO-DEV-ARCHIVE.md HEAD {'rows': 620, 'unterminated': 0, 'cr': 0, 'placeholders': 6} now {'rows': 626, 'unterminated': 0, 'cr': 1264, 'placeholders': 6}
+  new A row cells: 6
+docs/AMC-AUTO-DEV-LESSONS.md HEAD {'rows': 0, 'unterminated': 0, 'cr': 0, 'placeholders': 0} now {'rows': 0, 'unterminated': 0, 'cr': 113, 'placeholders': 0}
+
+CLOSING GUARD
+AD-08a-guard.log:
+protected ledger sections identical to HEAD: 6
+sections changed: ['## 0. Trạng thái hiện tại', '## 7. Hạng mục', '## 8. Phiếu hạng mục đang làm', '## 11. Rủi ro và blocker', '## 12. Bảng điều khiển và chi phí']
+archive numstat: 0 removed, 6 added
+token and secret scan of the diff: clean
+counters [68, 68, 0, 12, 2, 3] | items 58 | DONE 17

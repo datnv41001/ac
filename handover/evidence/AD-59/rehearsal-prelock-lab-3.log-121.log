@@ -1,0 +1,4 @@
+tree e10d011+tests uncommitted=1 | AD-59 part two tests, PRE-LOCK rehearsal 3 on the clone (after two repairs), targeted tests on the lab branch (env sourced, AMC_TEST_PG=1), started 07:40:41 on 2026-12-16
+..............................................                           [100%]
+46 passed in 57.04s
+pytest exit=0

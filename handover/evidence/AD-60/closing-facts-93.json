@@ -1,0 +1,152 @@
+{
+ "run": 93,
+ "at": "13:42",
+ "day": "14/12/2026",
+ "item": "AD-60",
+ "code": "7f27941",
+ "prev": "d2ec7d8",
+ "lock": "11:31:07",
+ "calls": {
+  "calls": {
+   "before": 0,
+   "after": 0,
+   "used": 0
+  }
+ },
+ "app": {
+  "enabled": 1,
+  "status": "active",
+  "checked": "11:30"
+ },
+ "counters_before": [
+  92,
+  91,
+  1,
+  17,
+  2,
+  26
+ ],
+ "counters_after": [
+  93,
+  92,
+  1,
+  20,
+  3,
+  27
+ ],
+ "review": {
+  "run": 93,
+  "prev": 92,
+  "next_run": 94,
+  "review_no": 11,
+  "next_review_no": 12,
+  "next_review_run": 98,
+  "next_r32": 97,
+  "since8": 2,
+  "counters": [
+   92,
+   91,
+   1,
+   17,
+   2,
+   26
+  ]
+ },
+ "default": {
+  "passed": 742,
+  "skipped": 458,
+  "seconds": "722.56",
+  "exit": 0,
+  "subtests": 43,
+  "line": "742 passed, 458 skipped, 43 subtests passed in 722.56s",
+  "ended": "12:16"
+ },
+ "collected": 1200,
+ "subtests": 43,
+ "red": [
+  "5",
+  null,
+  "6",
+  null,
+  "38.68"
+ ],
+ "sqlite": [
+  null,
+  "8",
+  "10",
+  null,
+  "28.91"
+ ],
+ "lab": [
+  null,
+  "18",
+  null,
+  null,
+  "91.59"
+ ],
+ "mutations": 5,
+ "mutations_killed": 5,
+ "widths": 27,
+ "code_counts": {
+  "tables": 2,
+  "policies": 5,
+  "functions": 2,
+  "triggers": 2,
+  "routes": 7,
+  "excepts": 5,
+  "guards": 12,
+  "test_funcs": 6
+ },
+ "fingerprint": "a6e3d0530902",
+ "fingerprint_first": "965093d92aac",
+ "fingerprint_before": "9e5565ce9e6b",
+ "fingerprint_count": 208,
+ "append_at": "11:58",
+ "append1": "11:51",
+ "items": {
+  "total": 62,
+  "done": 23,
+  "tally": {
+   "DONE": 23,
+   "OPEN": 35,
+   "BLOCKED-OWNER": 3,
+   "IN_PROGRESS": 1
+  }
+ },
+ "gap": 15,
+ "prev_release": "11:15:40",
+ "grown": {
+  "1": 0,
+  "2": 0,
+  "3": 0,
+  "4": 0,
+  "5": 0,
+  "6": 0,
+  "7": 0,
+  "8": 0,
+  "9": 456,
+  "10": 437,
+  "11": 408,
+  "12": 0,
+  "13": 0,
+  "14": 392,
+  "15": 363
+ },
+ "files": [
+  "app/influence_execution.py",
+  "app/influence_execution_models.py",
+  "app/main.py",
+  "migrations/apply.py",
+  "migrations/influence/002_execution.sql",
+  "migrations/influence_contract.py",
+  "migrations/registry-runtime.lock.json",
+  "tests/test_influence.py",
+  "tests/test_influence_execution.py"
+ ],
+ "insertions": 1180,
+ "lines_read": 475,
+ "lines_nonempty": 398,
+ "crossed": 14,
+ "hold_minutes": 131,
+ "tally_delta": 3
+}

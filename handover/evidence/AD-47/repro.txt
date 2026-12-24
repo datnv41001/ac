@@ -1,0 +1,4 @@
+mode -X utf8: exit 0; lock line: run lock: item=AD-47 started=2026-12-11T19:40:41 age=3 minutes; decoy listed: True; stderr 0 bytes
+   python process: 16416 C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-MAIN-RUNTIME-QUAL\python\python.exe -c "import time; time.sleep(12)" "AMC-S
+mode default: exit 0; lock line: run lock: item=AD-47 started=2026-12-11T19:40:41 age=3 minutes; decoy listed: True; stderr 0 bytes
+   python process: 16416 C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-MAIN-RUNTIME-QUAL\python\python.exe -c "import time; time.sleep(12)" "AMC-S

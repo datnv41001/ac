@@ -1,0 +1,6 @@
+{
+ "file": "app/knowledge_target.py",
+ "after": "def describe(",
+ "old": "campaign = db.scalar(select(Campaign).filter_by(tenant_id=t, brand_id=b, id=k))",
+ "new": "campaign = db.scalar(select(Campaign).filter_by(id=k))"
+}

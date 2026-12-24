@@ -1,0 +1,13 @@
+.s.s.s.s.s.s.s.s.s.s.s.s.s.s.s.s.s.s.s.s.sFs.ss.s.s.ss                   [100%]
+================================== FAILURES ===================================
+_ test_a_declared_outcome_is_withdrawn_once_with_a_reason_counts_in_no_total_and_is_declared_again[sqlite] _
+tests\test_influence_execution.py:2100: in test_a_declared_outcome_is_withdrawn_once_with_a_reason_counts_in_no_total_and_is_declared_again
+    assert audit_of(brief["id"]) == sorted(before + events)
+E   AssertionError: assert [('influence....4b4bd7ade63')] == [('influence....7ade63'), ...]
+E     
+E     At index 4 diff: ('influence.outcome_withdrawn', 'ddd9deb0-11de-487e-9a50-f4b4bd7ade63') != ('influence.outcome_added', 'ddd9deb0-11de-487e-9a50-f4b4bd7ade63')
+E     Right contains one more item: ('influence.prospect_added', 'ddd9deb0-11de-487e-9a50-f4b4bd7ade63')
+E     Use -v to get more diff
+=========================== short test summary info ===========================
+FAILED tests/test_influence_execution.py::test_a_declared_outcome_is_withdrawn_once_with_a_reason_counts_in_no_total_and_is_declared_again[sqlite]
+1 failed, 25 passed, 28 skipped in 120.63s (0:02:00)

@@ -1,0 +1,12 @@
+{
+  "review": null,
+  "opened": null,
+  "expected": {
+    "id": "29069da3-296c-43ee-9094-0c122fa0b095",
+    "revision": 1,
+    "digest": "24388dbaab19e559ab4a85beea9ddf11d308798ab2b6b612fea047d10e62f2d8",
+    "objective": "Tăng yêu cầu báo giá tấm gỗ cho dự án phòng thu",
+    "target_outcome": "Yêu cầu đủ số lượng và địa bàn để báo giá",
+    "duration_days": 14
+  }
+}

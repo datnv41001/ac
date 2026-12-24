@@ -1,0 +1,16 @@
+
+=== Lượt định kỳ 14 (2026-12-11, bắt đầu 21:45) · AD-48
+xác nhận lúc 2026-12-11 22:13:17
+git rev-parse HEAD: fcc71703232c34f28b02ed3f92f99a1bfc99dfc4
+backup/HEAD.txt:    fcc71703232c34f28b02ed3f92f99a1bfc99dfc4
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds fcc71703232c34f28b02ed3f92f99a1bfc99dfc4
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-48 started=2026-12-11T21:45:11 age=28 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+AD-48 đóng ở L3: cùng một yêu cầu (nhiệt độ 0, hạt giống 42) cho đầu ra này khi máy chủ mô hình dùng lại kết quả tính toán prompt đã lưu và đầu ra kia khi phải tính lại; trong một trạng thái thì tất định (9/9 và 10/10); hiện tượng ở 2/3 yêu cầu gửi lại; 30 lượt gọi trong hạn mức 30, 26 410 token vào, 3 295 token ra. 72 thân yêu cầu dựng lại khớp digest. Công cụ scripts/model_replay.py với phép thử tests/test_model_replay.py (12 passed); bộ mặc định 633 đạt, 337 bỏ qua, 43 subtest; không đổi app/ hay migrations/; fingerprint APPROVED. Báo cáo AD-35 thêm mục 8. AD-35 tiếp tục ở lượt kế (đo cổng ở trạng thái tắt bộ nhớ đệm, tối đa 30 lượt gọi). Chờ chủ dự án: AD-49 và AD-50. Commit ghi sổ fcc7170.
+nhả khóa lúc 22:13:18 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

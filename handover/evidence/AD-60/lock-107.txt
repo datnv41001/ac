@@ -1,0 +1,3 @@
+item=AD-60
+started=2026-12-15T06:02:50
+token=<masked 16 chars>

@@ -1,0 +1,18 @@
+{
+ "reader": {
+  "status": "completed",
+  "createdAt": "2026-12-15T17:42:25.162Z",
+  "completedAt": "2026-12-15T17:52:17.250Z",
+  "totalDurationMs": 591631,
+  "totalTokens": 653963,
+  "totalToolUseCount": 13
+ },
+ "records": {
+  "status": "completed",
+  "createdAt": "2026-12-15T17:48:23.995Z",
+  "completedAt": "2026-12-15T18:19:50.522Z",
+  "totalDurationMs": 1886444,
+  "totalTokens": 26239488,
+  "totalToolUseCount": 180
+ }
+}

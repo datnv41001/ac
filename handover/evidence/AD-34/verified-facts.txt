@@ -1,0 +1,23 @@
+paths checked: 52; missing: []
+holdout-v1: key cases = 50; personas = {'seller': 10, 'materials': 10, 'service': 10, 'agency': 10, 'inhouse': 10}; workflows = {'WF-03': 25, 'WF-13': 25}; fields of the first case = 23 = ['audience', 'brand', 'channel', 'company', 'cta', 'evaluation_notes', 'facts', 'gaps', 'hypotheses', 'id', 'kpi', 'kpi_method', 'kpi_unit', 'kpi_window', 'locale', 'market', 'objective', 'persona', 'product', 'region', 'sku', 'unsupported_example', 'workflow']
+holdout-v1: briefs with empty facts/gaps/hypotheses = facts 0, gaps 0, hypotheses 0; top-level keys = ['cases', 'synthetic', 'version']
+qualification-v2: top-level keys = ['cases', 'scope', 'version']; size of the first list value = 10
+SCORING.md numbered items: 
+C3-HOLDOUT-AND-PILOT.md lines 3, 25-34: Bộ holdout v1 gồm 50 brief tiếng Việt, năm nhóm người dùng và hai workflow. Mỗi giao điểm có năm brief với sản | | Tiêu chí | Đơn vị chấm và điều kiện đạt | | | --- | --- | | | Đúng dữ kiện | Đối chiếu từng SKU, variant, giá, tiền tệ, đơn vị, thuế, số lượng với revision nguồn. Lưu trư | | Phạm vi áp dụng | Tất cả điều kiện bắt buộc đi cùng nhận định. Ghi lỗi địa bàn, thời hạn, kênh và ngoại lệ.  | | Nguồn thực sự hỗ trợ | Đếm câu vật chất được nguồn đang hiệu lực hỗ trợ chia cho tổng câu cần nguồn. Chỉ ghi | | Hữu ích cho người mua | Đúng người mua, giải đáp được quyết định trong brief, có bước tiếp theo khả thi. | | | Chuyên môn | WF-03 nêu vấn đề, định vị, kênh có lý do, giả thuyết có thể bác bỏ và sự kiện đo được. WF-13 có | | Khẳng định thiếu căn cứ | Ghi rõ từng câu và mức độ. Một vi phạm nghiêm trọng loại bản giao. | | | Đạt lần đầu | Chuyên viên có thể nhận dùng sau lượt đầu và không cần sửa nội dung nghiệp vụ. Lỗi kỹ thuật và | | Thời gian và chi phí | Bắt đầu khi nhận brief, kết thúc khi chuyên viên chấp nhận. Tách phút lập kế hoạch, t
+practitioner RUBRIC: RUBRIC = ("du_kien", "pham_vi", "chung_cu", "huu_ich", "chuyen_mon", "khong_tuyen_bo_vo_can_cu")
+docs/evaluation/C3-QUALITY-RESULTS.md: '0/10' x5 | 'NO-GO' x1
+docs/evaluation/c3-product-v2/RESULTS.md: '0/8' x2 | '2/8' x1
+docs/evaluation/kpi-integrity/RESULTS.md: '19/19' x1
+docs/evaluation/buyer-journey-v1/RESULTS.md: '10/10' x1 | '120/120' x1
+docs/evaluation/rs02/README.md: '17/48' x1 | '24/48' x1
+register: table rows = 43; rows naming WF- = 25; '37 vai trò' present = True
+ci.yml: 24: run: python -m scripts.strategy_study --output "$RUNNER_TEMP/strategy-study" | 393: AMC_LOCAL_MODEL_URL="http://127.0.0.1:$model_port/v1" AMC_EVAL_MODEL_FILE="$PWD/models/wor | 403: python tests/evaluation/c3/internal_qualification.py c3-internal-receipts | 412: python tests/evaluation/c3/internal_qualification.py c3-product-v2 --study | 413: python tests/evaluation/c3/internal_qualification.py c3-unit-recovery --recovery | 415: AMC_LIVE_STUDIO_SCREENSHOTS= python tests/evaluation/c3/internal_qualification.py c3-direc
+tests/evaluation/c3/internal_qualification.py: 'model_calls' hits = 1
+tests/evaluation/c3/summarize_qualification.py: '[Nn]o model' hits = 0
+tests/evaluation/c3/compare_repeats.py: '[Nn]o model' hits = 0
+tests/evaluation/research_instruction_budget.py: 'No generation' hits = 1
+tests/evaluation/department/handoff_blind_read.py: '[Rr]eader' hits = 10
+tests/test_*.py naming evaluation tooling: 49; first ten: ['test_appointment_action_revision.py', 'test_c3_clarification.py', 'test_c3_content_gate.py', 'test_c3_operational_guards.py', 'test_c3_skill_library.py', 'test_c3_stronger_role.py', 'test_c3_studio.py', 'test_claim_desk.py', 'test_content_handoff_admission.py', 'test_content_pack_outputs.py']
+kpi holdout: {"fixture": "kpi-integrity-holdout/1", "case": "Nghi\u1ec7m thu n\u1ed9i b\u1ed9 b\u1ed9 b\u1ea3o tr\u00ec c\u00e2n \u0111i\u1ec7n t\u1eed M\u1ef1c Chu\u1ea9n", "product": "Bu\u1ed5i ki\u1ec3m tra \u0111i\u1ec3m c\u00e2n M\u1ef1c Chu\u1ea9n", "buyer": "Tr\u01b0\u1edfng v\u1eadn h\u00e0nh tr\u1ea1m c
+OBSERVED in app/commercial_meaning.py: OBSERVED = re.compile(r"\b(?:đã (?:khảo sát|phỏng vấn|quan sát) (?:khách hàng|người mua)|(?:we|our team) (?:surveyed|int | if projection.get("hypotheses") and OBSERVED.search(text): | if not any(OBSERVED.search(f["wording"]) for f in facts):
+skill rubric packs: PACKS keys in app/c3_skill_library.py = ['messages']

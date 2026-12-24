@@ -1,0 +1,397 @@
+{
+ "window": [
+  115,
+  116,
+  117,
+  118,
+  119,
+  120,
+  121,
+  122
+ ],
+ "labels": [
+  "AD-59a",
+  "AD-59b",
+  "AD-59c",
+  "AD-59d",
+  "AD-59e",
+  "AD-59f",
+  "AD-59g",
+  "AD-59h"
+ ],
+ "review_before": {
+  "no": 14,
+  "at": "23:15 ngày 15/12/2026",
+  "written_at": "23:15 ngày 15/12/2026 ở đầu lượt 115"
+ },
+ "review_next": {
+  "no": 15,
+  "run": 123
+ },
+ "rows_naming_their_label": [
+  115,
+  116,
+  117,
+  118,
+  119,
+  120,
+  121,
+  122
+ ],
+ "logs_naming_each_label": {
+  "AD-59a": 15,
+  "AD-59b": 35,
+  "AD-59c": 25,
+  "AD-59d": 47,
+  "AD-59e": 27,
+  "AD-59f": 23,
+  "AD-59g": 22,
+  "AD-59h": 27
+ },
+ "runs": [
+  {
+   "run": 115,
+   "label": "AD-59a",
+   "archive_line": 432,
+   "date": "2026-12-15",
+   "start": "23:14",
+   "end": "23:15",
+   "minutes": 1,
+   "gap_before_min": null,
+   "item": "15",
+   "no_model": true,
+   "commits": [],
+   "result_head": "AD-59",
+   "next_head": "không chạy test (cây mã bằng cây của sàn `4161326`: 1238 thu thập, 761 đạt, 477 bỏ qua, 43 subtest, đo ở lượt 110; bộ đầ"
+  },
+  {
+   "run": 116,
+   "label": "AD-59b",
+   "archive_line": 431,
+   "date": "2026-12-16",
+   "start": "00:13",
+   "end": "00:30",
+   "minutes": 17,
+   "gap_before_min": 58,
+   "item": "30",
+   "no_model": false,
+   "commits": [
+    "b9b207c",
+    "c42ed19"
+   ],
+   "result_head": "AD-59",
+   "next_head": "`$W/logs/AD-59b-*` (không kể tệp chứa token)"
+  },
+  {
+   "run": 117,
+   "label": "AD-59c",
+   "archive_line": 429,
+   "date": "2026-12-16",
+   "start": "01:30",
+   "end": "01:42",
+   "minutes": 12,
+   "gap_before_min": 60,
+   "item": "42",
+   "no_model": false,
+   "commits": [
+    "5f73371",
+    "802bb3b"
+   ],
+   "result_head": "AD-59",
+   "next_head": "`$W/logs/AD-59c-*` (không kể tệp chứa token)"
+  },
+  {
+   "run": 118,
+   "label": "AD-59d",
+   "archive_line": 428,
+   "date": "2026-12-16",
+   "start": "03:02",
+   "end": "03:13",
+   "minutes": 11,
+   "gap_before_min": 80,
+   "item": "13",
+   "no_model": false,
+   "commits": [
+    "84c635d"
+   ],
+   "result_head": "AD-59",
+   "next_head": "`$W/logs/AD-59d-*` (không kể tệp chứa token)"
+  },
+  {
+   "run": 119,
+   "label": "AD-59e",
+   "archive_line": 427,
+   "date": "2026-12-16",
+   "start": "04:55",
+   "end": "05:05",
+   "minutes": 10,
+   "gap_before_min": 102,
+   "item": "05",
+   "no_model": false,
+   "commits": [
+    "39e913e",
+    "4a01c99"
+   ],
+   "result_head": "AD-59",
+   "next_head": "`$W/logs/AD-59e-*` (không kể tệp chứa token)"
+  },
+  {
+   "run": 120,
+   "label": "AD-59f",
+   "archive_line": 426,
+   "date": "2026-12-16",
+   "start": "06:30",
+   "end": "06:41",
+   "minutes": 11,
+   "gap_before_min": 85,
+   "item": "41",
+   "no_model": false,
+   "commits": [
+    "0bef152",
+    "e6ab58f"
+   ],
+   "result_head": "AD-59",
+   "next_head": "`$W/logs/AD-59f-*` (không kể tệp chứa token)"
+  },
+  {
+   "run": 121,
+   "label": "AD-59g",
+   "archive_line": 425,
+   "date": "2026-12-16",
+   "start": "09:05",
+   "end": "09:36",
+   "minutes": 31,
+   "gap_before_min": 144,
+   "item": "36",
+   "no_model": false,
+   "commits": [
+    "9e40027"
+   ],
+   "result_head": "AD-59",
+   "next_head": "`$W/logs/AD-59g-*` (không kể tệp chứa token)"
+  },
+  {
+   "run": 122,
+   "label": "AD-59h",
+   "archive_line": 424,
+   "date": "2026-12-17",
+   "start": "14:52",
+   "end": "15:25",
+   "minutes": 33,
+   "gap_before_min": 1756,
+   "item": "25",
+   "no_model": false,
+   "commits": [
+    "c054c7b",
+    "c23662c"
+   ],
+   "result_head": "AD-59",
+   "next_head": "`$W/logs/AD-59h-*` (không kể tệp chứa token)"
+  }
+ ],
+ "lock_total_min": 126,
+ "lock_avg_min": 15.8,
+ "lock_max_min": 33,
+ "lock_max_runs": [
+  122
+ ],
+ "lock_min_min": 1,
+ "lock_min_runs": [
+  115
+ ],
+ "gaps_min": [
+  58,
+  60,
+  80,
+  102,
+  85,
+  144,
+  1756
+ ],
+ "model_calls_named_zero": 1,
+ "erratum_rows_near_window": 1,
+ "base": "33e1031",
+ "commits_in_window": 20,
+ "commit_subjects": [
+  "5e78f8f 2026-12-17 15:25:10 +0700 AD-59 run 122 records: code of part three at c054c7b (assumed gateway in process, payments with a request key, refun",
+  "c054c7b 2026-12-17 14:56:02 +0700 AD-59 part three code: assumed gateway, payments, refunds and dunning — 004_payments.sql raises the billing line to ",
+  "c23662c 2026-12-17 14:52:25 +0700 AD-59 run 122 sheet: part three written into fields 8, 9 and 11 before the code (payments gateway, refunds, dunning,",
+  "52416d8 2026-12-16 09:36:36 +0700 AD-59 run 121 records: tests and mutations of part two at 9e40027 (17 of 17 except/refusal mutations killed on the l",
+  "9e40027 2026-12-16 09:08:12 +0700 AD-59 part two tests and mutations: 4 new test functions (2 of them lab-only) in tests/test_billing_balance.py",
+  "e10d011 2026-12-16 06:41:57 +0700 AD-59 run 120 records: page of part two at 0bef152 (trial input, proration preview and credits ledger on #/billing, ",
+  "0bef152 2026-12-16 06:30:44 +0700 AD-59 part two page: trial input, proration preview and credits ledger on #/billing — third Chromium journey",
+  "e6ab58f 2026-12-16 06:30:21 +0700 AD-59 run 120 sheet: the page of part two written into fields 8 and 11 before the page (trial input, proration previ",
+  "24b7299 2026-12-16 05:05:52 +0700 AD-59 run 119 records: code of part two at 39e913e (proration preview, trial and credits; migration 003_balance.sql ",
+  "39e913e 2026-12-16 04:57:18 +0700 AD-59 part two code: proration preview, trial and credits — 003_balance.sql raises the billing line to [1, 2, 3]",
+  "4a01c99 2026-12-16 04:55:30 +0700 AD-59 run 119 sheet: part two written into fields 8, 9 and 11 before the code (proration preview, trial, credits, 00",
+  "046bb7a 2026-12-16 03:13:10 +0700 AD-59 run 118 records: mutations of the except branches measured (10 of 10 killed) and the acceptance journey of par",
+  "84c635d 2026-12-16 03:04:17 +0700 AD-59 part one tests: a lost race and a failure of another kind on the three writing routes (lab only)",
+  "3e48298 2026-12-16 01:42:33 +0700 AD-59 run 117 records: page of part one at 802bb3b (Hoa don on #/billing with assumed prices, tax rates and invoices",
+  "802bb3b 2026-12-16 01:31:41 +0700 AD-59 part one page: Hoa don on #/billing — assumed prices, tax rates and invoices with issue and void, with its Chr",
+  "5f73371 2026-12-16 01:30:20 +0700 AD-59 run 117 sheet: GET /plans returns the assumed prices and the Hoa don section of #/billing is specified in fiel",
+  "a41a73b 2026-12-16 00:30:43 +0700 AD-59 run 116 records: code of part one at b9b207c (migration 002_invoicing.sql to versions [1, 2], 6 routes, 3 mode",
+  "b9b207c 2026-12-16 00:21:28 +0700 AD-59 part one: assumed prices, invoices with lines and tax rates as tenant data (billing line version 2)",
+  "c42ed19 2026-12-16 00:13:38 +0700 AD-59 run 116 sheet: the two tax-rate routes of part one added to field 8 before the code",
+  "462654e 2026-12-15 23:15:49 +0700 AD-59 run 115 records: management review 14 (runs 107..114 held the lock 299 minutes, numbers by script and checked "
+ ],
+ "diff_all": {
+  "files": 24,
+  "insertions": 6469,
+  "deletions": 92
+ },
+ "diff_code": {
+  "files": 21,
+  "insertions": 6349,
+  "deletions": 69
+ },
+ "diff_docs": {
+  "files": 3,
+  "insertions": 120,
+  "deletions": 23
+ },
+ "commits_code": 7,
+ "commits_records": 8,
+ "commits_sheet": 5,
+ "ledger_base": {
+  "chars": 222646,
+  "bytes": 276862,
+  "lines": 400
+ },
+ "ledger_head": {
+  "chars": 284815,
+  "bytes": 352753,
+  "lines": 426
+ },
+ "ledger_growth_chars": 62169,
+ "archive_base": {
+  "chars": 966363,
+  "bytes": 1198958,
+  "lines": 1793
+ },
+ "archive_head": {
+  "chars": 1022897,
+  "bytes": 1269196,
+  "lines": 1856
+ },
+ "archive_growth_chars": 56534,
+ "lessons_base": 162,
+ "lessons_head": 170,
+ "counters_base": {
+  "Lượt đã lấy khóa, tính dồn": 114,
+  "Trong đó có tiến triển": 112,
+  "Lượt BUSY hoặc BLOCKED: không có khóa": 27,
+  "Lượt có tiến triển từ review 8 gần nhất": 7,
+  "Lượt có tiến triển từ lần rà 32 gần nhất": 15
+ },
+ "counters_head": {
+  "Lượt đã lấy khóa, tính dồn": 122,
+  "Trong đó có tiến triển": 120,
+  "Lượt BUSY hoặc BLOCKED: không có khóa": 45,
+  "Lượt có tiến triển từ review 8 gần nhất": 7,
+  "Lượt có tiến triển từ lần rà 32 gần nhất": 23
+ },
+ "counters_base_keys": [
+  "Lượt BUSY hoặc BLOCKED: không có khóa",
+  "Lượt có tiến triển từ lần rà 32 gần nhất",
+  "Lượt có tiến triển từ review 8 gần nhất",
+  "Lượt đã lấy khóa, tính dồn",
+  "Trong đó có tiến triển"
+ ],
+ "items_base": {
+  "DONE": 25,
+  "OPEN": 34,
+  "BLOCKED-OWNER": 3
+ },
+ "items_head": {
+  "DONE": 25,
+  "OPEN": 33,
+  "BLOCKED-OWNER": 3,
+  "IN_PROGRESS": 1
+ },
+ "floors_newest_first": [
+  {
+   "commit": "c054c7b",
+   "at": "15:08 ngày 17/12",
+   "collected": 1310,
+   "passed": 794,
+   "skipped": 516,
+   "subtests": 43,
+   "seconds": "718,11"
+  },
+  {
+   "commit": "9e40027",
+   "at": "09:27 ngày 16/12",
+   "collected": 1275,
+   "passed": 778,
+   "skipped": 497,
+   "subtests": 43,
+   "seconds": "774,77"
+  },
+  {
+   "commit": "0bef152",
+   "at": "06:40 ngày 16/12",
+   "collected": 1270,
+   "passed": 776,
+   "skipped": 494,
+   "subtests": 43,
+   "seconds": "447,94"
+  },
+  {
+   "commit": "39e913e",
+   "at": "05:05 ngày 16/12",
+   "collected": 1270,
+   "passed": 776,
+   "skipped": 494,
+   "subtests": 43,
+   "seconds": "452,00"
+  },
+  {
+   "commit": "84c635d",
+   "at": "03:11 ngày 16/12",
+   "collected": 1257,
+   "passed": 769,
+   "skipped": 488,
+   "subtests": 43,
+   "seconds": "431,78"
+  }
+ ],
+ "floors_in_window": 5,
+ "floor_window_last": {
+  "commit": "c054c7b",
+  "at": "15:08 ngày 17/12",
+  "collected": 1310,
+  "passed": 794,
+  "skipped": 516,
+  "subtests": 43,
+  "seconds": "718,11"
+ },
+ "floor_before_window": {
+  "commit": "4161326",
+  "at": "10:22 ngày 15/12",
+  "collected": 1238,
+  "passed": 761,
+  "skipped": 477,
+  "subtests": 43,
+  "seconds": "1045,40"
+ },
+ "log_files_window": 221,
+ "journey_logs_window": 4,
+ "rehearsal_drivers_window": 163,
+ "clone_dirs_tmp": 72,
+ "clone_dirs_window": 51,
+ "evidence_files_ad59": 419,
+ "spotcheck_window": {
+  "115": "no RESULT line",
+  "116": "33 ok, 0 red",
+  "117": "34 ok, 0 red",
+  "118": "37 ok, 0 red",
+  "119": "39 ok, 0 red",
+  "120": "42 ok, 0 red",
+  "121": "44 ok, 0 red",
+  "122": "44 ok, 0 red"
+ },
+ "tally_lines_total": 45,
+ "tally_folded": 45,
+ "tally_unfolded_now": 0,
+ "lockless_in_window": 18
+}

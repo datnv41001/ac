@@ -1,0 +1,160 @@
+Fs                                                                       [100%]
+================================== FAILURES ===================================
+__ test_history_keeps_the_order_of_events_that_share_one_clock_tick[sqlite] ___
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:1860: in _execute_context
+    context = constructor(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\default.py:1453: in _init_compiled
+    self._process_execute_defaults()
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\default.py:2400: in _process_execute_defaults
+    param[param_key] = arg(self)
+                       ^^^^^^^^^
+E   TypeError: test_history_keeps_the_order_of_events_that_share_one_clock_tick.<locals>.<lambda>() takes 0 positional arguments but 1 was given
+
+The above exception was the direct cause of the following exception:
+tests\test_review_lifecycle.py:278: in test_history_keeps_the_order_of_events_that_share_one_clock_tick
+    assert event(api, base, viewer, v1, "comment", note="first").status_code == 200
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_review_lifecycle.py:55: in event
+    return api.post(base + f"/reviews/{review['id']}/events", headers=who["headers"], json={**payload, **changes})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\httpx2\_client.py:1198: in post
+    return self.request(
+..\..\..\work\review-venv\Lib\site-packages\starlette\testclient.py:518: in request
+    return super().request(
+..\..\..\work\review-venv\Lib\site-packages\httpx2\_client.py:791: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\httpx2\_client.py:988: in send
+    raise exc
+..\..\..\work\review-venv\Lib\site-packages\httpx2\_client.py:982: in send
+    response.read()
+..\..\..\work\review-venv\Lib\site-packages\httpx2\_models.py:890: in read
+    self._content = b"".join(self.iter_bytes())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\httpx2\_models.py:906: in iter_bytes
+    for raw_bytes in self.iter_raw():
+                     ^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\httpx2\_models.py:961: in iter_raw
+    for raw_stream_bytes in self.stream:
+                            ^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\httpx2\_client.py:138: in __iter__
+    yield from self._stream
+..\..\..\work\review-venv\Lib\site-packages\starlette\testclient.py:384: in iter_body
+    exit_stack.close()
+..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:618: in close
+    self.__exit__(None, None, None)
+..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:610: in __exit__
+    raise exc_details[1]
+..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:595: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\starlette\testclient.py:399: in close_app
+    raise exception
+..\..\..\work\review-venv\Lib\site-packages\anyio\from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\starlette\testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\applications.py:1224: in __call__
+    await super().__call__(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\starlette\applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\starlette\middleware\errors.py:186: in __call__
+    raise exc
+..\..\..\work\review-venv\Lib\site-packages\starlette\middleware\errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\telemetry\_asgi.py:151: in __call__
+    await self.app(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\_body_limit.py:80: in __call__
+    await self.app(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\starlette\middleware\exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\..\..\work\review-venv\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\starlette\routing.py:683: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:2929: in app
+    await route.handle(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:1916: in handle
+    await self.original_router.handle(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:3015: in handle
+    await included_router._handle_selected(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:1945: in _handle_selected
+    await original_route.handle(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:1373: in handle
+    await effective_context.app(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:175: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+..\..\..\work\review-venv\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\..\..\work\review-venv\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:161: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:762: in app
+    raw_response = await run_endpoint_function(
+..\..\..\work\review-venv\Lib\site-packages\fastapi\routing.py:383: in run_endpoint_function
+    return await run_in_threadpool(
+..\..\..\work\review-venv\Lib\site-packages\starlette\concurrency.py:34: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\anyio\to_thread.py:65: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+..\..\..\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py:2779: in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\anyio\_backends\_asyncio.py:1124: in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\fastapi\telemetry\_api.py:244: in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+app\delivery.py:365: in record
+    append(db, review, user.id, body.kind, body.note, body.request_key)
+app\delivery.py:261: in append
+    db.flush()
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\orm\session.py:4360: in flush
+    self._flush(objects)
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\orm\session.py:4495: in _flush
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\util\langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\orm\session.py:4456: in _flush
+    flush_context.execute()
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py:465: in execute
+    rec.execute(self)
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py:641: in execute
+    util.preloaded.orm_persistence.save_obj(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\orm\persistence.py:94: in save_obj
+    _emit_insert_statements(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\orm\persistence.py:1234: in _emit_insert_statements
+    result = connection.execute(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:1464: in execute
+    return meth(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\sql\elements.py:526: in _execute_on_connection
+    return connection._execute_clauseelement(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:1686: in _execute_clauseelement
+    ret = self._execute_context(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:1866: in _execute_context
+    self._handle_dbapi_exception(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:2381: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:1860: in _execute_context
+    context = constructor(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\default.py:1453: in _init_compiled
+    self._process_execute_defaults()
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\default.py:2400: in _process_execute_defaults
+    param[param_key] = arg(self)
+                       ^^^^^^^^^
+E   sqlalchemy.exc.StatementError: (builtins.TypeError) test_history_keeps_the_order_of_events_that_share_one_clock_tick.<locals>.<lambda>() takes 0 positional arguments but 1 was given
+E   [SQL: INSERT INTO review_entries (id, tenant_id, review_id, digest, actor_id, kind, note, request_key, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)]
+E   [parameters: [{'tenant_id': 'bbe4b590-6688-4827-a7cf-47f884c040be', 'note': 'first', 'kind': 'comment', 'review_id': '157a8f16-62ac-417c-b9b7-326a418b7907', 'digest ... (23 characters truncated) ... 19e349edd9241f3cfa07527c5693bfae40076514b846a', 'actor_id': '9d0ca28e-643c-49c1-bdcc-a2f2d60160ce', 'request_key': '17d2b87990df485080b225281659913f'}]]
+=========================== short test summary info ===========================
+FAILED tests/test_review_lifecycle.py::test_history_keeps_the_order_of_events_that_share_one_clock_tick[sqlite]
+1 failed, 1 skipped in 5.17s

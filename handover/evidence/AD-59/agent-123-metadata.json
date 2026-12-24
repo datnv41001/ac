@@ -1,0 +1,26 @@
+{
+ "reader": {
+  "status": "completed",
+  "createdAt": "2026-12-17T09:09:03.831Z",
+  "completedAt": "2026-12-17T09:25:36.468Z",
+  "totalDurationMs": 992282,
+  "totalTokens": 1274916,
+  "totalToolUseCount": 31
+ },
+ "page": {
+  "status": "completed",
+  "createdAt": "2026-12-17T09:09:03.833Z",
+  "completedAt": "2026-12-17T09:30:24.768Z",
+  "totalDurationMs": 1280847,
+  "totalTokens": 6553246,
+  "totalToolUseCount": 61
+ },
+ "records": {
+  "status": "completed",
+  "createdAt": "2026-12-17T09:22:12.194Z",
+  "completedAt": "2026-12-17T09:56:21.682Z",
+  "totalDurationMs": 2049297,
+  "totalTokens": 25472356,
+  "totalToolUseCount": 147
+ }
+}

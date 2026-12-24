@@ -1,0 +1,2 @@
+files scanned 8075 | files holding the token 1 ['logs/AD-60d-run-begin.out']
+SCAN clean

@@ -1,0 +1,137 @@
+{
+  "revision_before": 1,
+  "edited": {
+    "revision": 2,
+    "status": "draft",
+    "approvals": {},
+    "quality_issues": [],
+    "groups": {
+      "measurement": {
+        "test_hypothesis": "So sánh bản trình bày dữ kiện trước và sau lời mời hành động trên cùng nhóm khách.",
+        "measurable_action": "Yêu cầu báo giá",
+        "measurement_method": "Theo dõi số yêu cầu hoàn tất trên lượt vào trang. Đối chiếu mã yêu cầu khi bộ phận phụ trách tiếp nhận."
+      },
+      "strategy": {
+        "positioning": "Đề xuất định vị Tấm gỗ tiêu âm Mộc qua quy cách có thể đối chiếu.",
+        "channel_choice": "web",
+        "rationale": "Thử trên web vì đây là kênh nằm trong phạm vi được duyệt.",
+        "execution": "Soạn hai phiên bản giới thiệu Tấm gỗ tiêu âm Mộc trên web, giữ nguyên điều kiện và đo cùng một hành động."
+      },
+      "research": {
+        "buyer_problem": "Cần tìm hiểu điều gì khiến Nhà thầu phòng thu còn do dự khi chọn Tấm gỗ tiêu âm Mộc?",
+        "research_question": "Trong lần mua gần nhất, Nhà thầu phòng thu đã so sánh Tấm gỗ tiêu âm Mộc với phương án nào?",
+        "evidence": "Giá tham khảo: 430.000 VND / 1 hộp, đã gồm thuế. Đơn tối thiểu: 1 hộp. Áp dụng từ 1 hộp. Số lượng đối chiếu: 1 hộp. Xác nhận số lượng trước khi đặt.\nLớp mặt phủ veneer. Dùng trong nhà.",
+        "hypothesis": "Giả thuyết cần thử: làm rõ điều kiện của Tấm gỗ tiêu âm Mộc giúp Nhà thầu phòng thu chọn bước tiếp theo."
+      }
+    }
+  },
+  "submitted": {
+    "id": "098cf4c5-bde2-4a21-a365-c419976449eb",
+    "status": "submitted",
+    "qa_revision": 2
+  },
+  "terms": {
+    "expected_qa_revision": 2,
+    "expected_content_digest": "4d80ed4c946c35acf4e79cbf7ee600bbf10a12f0aa896954f51812f4109709e4"
+  },
+  "asset_digests": {
+    "measurement": "fba4e734cca73347db109e0cf0acf68c612f96f3237d1a68de36870933341f8c",
+    "strategy": "2e9f69133cf861062ca8f68581c7743b32651b898565db20275b69168567fd53",
+    "research": "443824c518bc129ee6d770d79094d8febaf4d9477bc0e63d9e0aefedc3f4607c"
+  },
+  "findings": [
+    {
+      "field": "title",
+      "outcome": "verified",
+      "reason": "exact_scope"
+    },
+    {
+      "field": "client_preview",
+      "outcome": "verified",
+      "reason": "exact_scope"
+    },
+    {
+      "field": "client_preview",
+      "outcome": "verified",
+      "reason": "exact_scope"
+    },
+    {
+      "field": "client_preview",
+      "outcome": "verified",
+      "reason": "exact_declaration"
+    },
+    {
+      "field": "client_preview",
+      "outcome": "verified",
+      "reason": "exact_declaration"
+    },
+    {
+      "field": "studio.research.buyer_problem",
+      "outcome": "editorial",
+      "reason": "layout_or_pinned_context"
+    },
+    {
+      "field": "studio.research.research_question",
+      "outcome": "editorial",
+      "reason": "layout_or_pinned_context"
+    },
+    {
+      "field": "studio.research.evidence",
+      "outcome": "verified",
+      "reason": "exact_declaration"
+    },
+    {
+      "field": "studio.research.evidence",
+      "outcome": "verified",
+      "reason": "exact_declaration"
+    },
+    {
+      "field": "studio.research.hypothesis",
+      "outcome": "editorial",
+      "reason": "layout_or_pinned_context"
+    },
+    {
+      "field": "studio.strategy.positioning",
+      "outcome": "editorial",
+      "reason": "layout_or_pinned_context"
+    },
+    {
+      "field": "studio.strategy.channel_choice",
+      "outcome": "editorial",
+      "reason": "layout_or_pinned_context"
+    },
+    {
+      "field": "studio.strategy.rationale",
+      "outcome": "editorial",
+      "reason": "layout_or_pinned_context"
+    },
+    {
+      "field": "studio.strategy.execution",
+      "outcome": "editorial",
+      "reason": "layout_or_pinned_context"
+    },
+    {
+      "field": "studio.measurement.test_hypothesis",
+      "outcome": "editorial",
+      "reason": "layout_or_pinned_context"
+    },
+    {
+      "field": "studio.measurement.measurable_action",
+      "outcome": "editorial",
+      "reason": "layout_or_pinned_context"
+    },
+    {
+      "field": "studio.measurement.measurement_method",
+      "outcome": "editorial",
+      "reason": "layout_or_pinned_context"
+    }
+  ],
+  "replaced": [
+    "measurement.measurement_method",
+    "measurement.test_hypothesis",
+    "research.buyer_problem",
+    "research.research_question",
+    "strategy.positioning",
+    "strategy.rationale"
+  ]
+}

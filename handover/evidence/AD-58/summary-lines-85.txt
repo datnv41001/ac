@@ -1,0 +1,11 @@
+RUN 85 (AD-58f, item AD-58): AD-58 part two code (2882088): commercial contracts from signed SOWs + numbered annexes + printable view (migrations/quotes/003_contracts.sql v3, app/contract_models.py, app/contracts.py, inventory pin, 7 test functions).
+pre-lock: title: AMC — Chủ dự án sản phẩm tự động trên main cục bộ 15 phút 1 lần | enabled: 0 | status: paused | IDENTICAL | RESULT: APPROVED
+lock (masked copy): run lock: item=AD-58 started=2026-12-14T03:33:50 age=0 minutes
+model calls: model calls after: 0 (the model container amc-auto-model is not running in this run: 0 found and 0 running among the amc-auto containers besides amc-auto-pg, so no call was made or possible; measured at 03:56:05 at the end of the run) — before file mtime 03:29:15.
+item commit: 2882088 2026-12-14 03:47:54 Add AD-58 part two (commercial contracts from signed SOWs and numbered annexes): forward migration 003_contracts.sql with RLS and triggers (amc_acl.quote_versions v3), app/contract_models.py with SQLite guards, app/contracts.py API (including deterministic printable view and sent_at visibility), inventory pin, and full SQLite/PostgreSQL lab tests including rival-insertion races | 10 files changed, 1223 insertions(+), 4 deletions(-)
+contracts tests: red before code (1 collection error); after code SQLite 6 passed/6 skipped (8.08 s), PostgreSQL lab 12 passed (23.81 s) after fixing 2 real lab catches (wanted='nobody' in triggers; parent FOR UPDATE in create_annex); quotes+commercial lab 24 passed (45.71 s); 4/4 mutations killed; widths 26/0; inventory 1 passed.
+default suite on tree `2882088`: tree 2882088 uncommitted=1 | uncommitted files:  M docs/AMC-AUTO-DEV-LEDGER.md; | started 2026-12-14 03:49:09 | 729 passed, 442 skipped, 43 subtests passed in 380.64s (0:06:20) | pytest exit=0 | ended 2026-12-14 03:55:38
+fingerprint: e988ca1723de (203 keys, 3 appends in run), recorded before lab migrate (quote_versions=[1, 2, 3]).
+records commit: d341e84 2026-12-14 03:56:48 Record run 85 (AD-58 part two code: commercial contracts and numbered annexes on 2882088) | numstat: docs/AMC-AUTO-DEV-ARCHIVE.md	0	4; docs/AMC-AUTO-DEV-LEDGER.md	22	22; docs/AMC-AUTO-DEV-LESSONS.md	0	1
+clock: lock 2026-12-14 03:33 (03:33:50), records 03:56, released 03:58:05 — held 24 minutes.
+counters [85, 84, 1, 12, 3, 19] (before [84, 83, 1, 12, 2, 18]); items 62, DONE 21.

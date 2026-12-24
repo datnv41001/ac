@@ -1,0 +1,10 @@
+=== AD-03 · lượt định kỳ thứ sáu, khóa lấy lúc 14:07:45
+ghi lúc 2026-12-11 14:37:04
+git rev-parse HEAD: f9edeb258df791a60aa07e0a7b43ae4da340373a
+backup/HEAD.txt:    f9edeb258df791a60aa07e0a7b43ae4da340373a
+trùng khít: yes
+--- scripts/auto_backup.py --folder $W/backup
+backup holds f9edeb258df791a60aa07e0a7b43ae4da340373a
+--- khóa trước khi nhả: số dòng khớp (item, started, token của lượt này)
+1 1 1
+nhả khóa lúc 14:37:07: run lock: none

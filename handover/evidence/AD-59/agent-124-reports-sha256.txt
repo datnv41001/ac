@@ -1,0 +1,3 @@
+sha256 of the agent reports of run 124 (verbatim copies; source under $W, copy under evidence/AD-59)
+1494cee26fa9a4f9bda07d511fa1eca1d87d76c4579dcc312417958f0afe2a00  evidence/AD-59/agent-124-read.txt  <-  $W/tmp/agent-124-read.txt  (33641 bytes)
+938cfff88ff364dc42aec61b46d60fec45630329b3195937aee17ac9cc1cbb02  evidence/AD-59/agent-124-records.txt  <-  $W/tmp/agent-124-records-report-verbatim.txt  (16696 bytes)

@@ -1,0 +1,10 @@
+RUN 92 (AD-60a, item AD-60 OPENED): 15-field sheet in ledger section 8 before code, 6 design decisions in archive part B, 3 sources in part C; no code changed, no test run, no model call.
+pre-lock: backup b7aa6ab rev-parse b7aa6ab | lock: none | fingerprint: RESULT: APPROVED | title: AMC — Chủ dự án sản phẩm tự động trên main cục bộ 15 phút 1 lần | enabled: 1 | status: active | IDENTICAL
+lock (masked copy): run lock: item=AD-60 started=2026-12-14T10:47:49 age=0 minutes
+model calls: model calls after: 0 (the model container amc-auto-model is not running in this run: 0 found and 0 running among the amc-auto containers besides amc-auto-pg, so no call was made or possible; measured at 11:12:42 at the end of the run) — before file mtime 10:47:56.
+inventory on b7aa6ab: AD-09 baseline {'old_routes': 7, 'old_tables': 4, 'old_policies': 10, 'old_triggers': 4, 'old_tests': 4, 'old_browser': 1}; remaining parts {'new_routes': 0, 'new_tables': 0, 'kol_sql_lines': 1, 'role_files': 1}.
+sheet fields 10 and 11: 697 and 445 chars (caps 700 and 500 per run); the full closing journey of each part is the sixth decision in archive part B.
+records commit: d2ec7d8 2026-12-14 11:14:21 Record run 92: open AD-60 (MKT-14 beyond acceptance signal in sandbox) by 15-field sheet before code with 6 design decisions and 3 sources | numstat: docs/AMC-AUTO-DEV-ARCHIVE.md	0	10; docs/AMC-AUTO-DEV-LEDGER.md	13	37
+clock: lock 2026-12-14 10:47 (10:47:49), records 11:12, released 11:15:40 — held 28 minutes.
+counters [92, 91, 1, 17, 2, 26] (before [91, 90, 1, 17, 1, 25]); items 62, DONE 23, IN_PROGRESS 1, OPEN 35.
+checks: phrase check 60 ok / 0 bad on the written preview; seed proof 23/23; spot check 41 ok; guard clean; token scan clean.

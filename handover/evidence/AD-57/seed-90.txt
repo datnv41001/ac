@@ -1,0 +1,11 @@
+CAUGHT | corrupt counter without lock | rc=1
+CAUGHT | corrupt counter 90 | rc=1
+CAUGHT | corrupt counter since review 8 | rc=1
+CAUGHT | corrupt floor everywhere | rc=1
+CAUGHT | corrupt first default run | rc=1
+CAUGHT | corrupt journey runs | rc=1
+CAUGHT | corrupt fix commit | rc=1
+CAUGHT | corrupt schedule status | rc=1
+CAUGHT | corrupt fingerprint | rc=1
+CAUGHT | corrupt review number | rc=1
+SEED PROOF: 10/10 caught

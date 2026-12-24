@@ -1,0 +1,9 @@
+tests/browser_c3_clarification.py
+tests/browser_campaign_engine.py
+tests/browser_campaign_lab.py
+tests/browser_marketing_studio.py
+tests/browser_quotes.py
+tests/browser_research_instruction.py
+tests/browser_strategy_benchmark.py
+tests/browser_strategy_stability.py
+tests/browser_webhooks.py

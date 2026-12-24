@@ -1,0 +1,15 @@
+tree adc6999 uncommitted=3 | drafts journey, run 1 on the new page, 23:18:52
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_staff_write_drafts_and_the_check_stays_with_the_revision_it_read[sqlite] _
+tests\browser_influence_execution.py:412: in test_staff_write_drafts_and_the_check_stays_with_the_revision_it_read
+    assert history(first) == ["Lần 1 · trên phiên bản 1 · Ngoài phạm vi · còn tính"], history(first)
+E   AssertionError: ['']
+E   assert [''] == ['Lần 1 · trê...i · còn tính']
+E     
+E     At index 0 diff: '' != 'Lần 1 · trên phiên bản 1 · Ngoài phạm vi · còn tính'
+E     Use -v to get more diff
+=========================== short test summary info ===========================
+FAILED tests/browser_influence_execution.py::test_staff_write_drafts_and_the_check_stays_with_the_revision_it_read[sqlite]
+1 failed, 1 deselected in 4.87s
+pytest exit=1

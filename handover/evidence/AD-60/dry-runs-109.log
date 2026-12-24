@@ -1,0 +1,82 @@
+===== AD-60p-dry-1.out =====
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r109.py", line 182, in <module>
+    assert "Thêm ở lượt 106, trước khi viết mã: nhân viên rút lại một kết quả đang `declared` theo phiên bản đã đọc, kèm lý do dài 1 đến 240 ký tự" in c.rows[start + 7]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+===== AD-60p-dry-2.out =====
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r109.py", line 199, in <module>
+    assert max(GROWN["10"], GROWN["11"]) <= 700 and max(GROWN.values()) <= 1100, GROWN
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'1': 0, '2': 0, '3': 0, '4': 0, '5': 0, '6': 0, '7': 0, '8': 0, '9': 0, '10': 1028, '11': 1060, '12': 0, '13': 0, '14': 123, '15': 683}
+
+===== AD-60p-dry-3.out =====
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r109.py", line 194, in <module>
+    assert LEFT == {"route_in_module": 1, "tests_in_file": 2, "page_withdraw": 0, "journey_withdraw": 0, "module_doc_withdraw": 0, "mkt14_lines": 2, "mkt14_withdraw": 0}, LEFT
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'route_in_module': 1, 'tests_in_file': 2, 'page_withdraw': 22, 'journey_withdraw': 0, 'module_doc_withdraw': 0, 'mkt14_lines': 3, 'mkt14_withdraw': 0}
+
+===== AD-60p-dry-4.out =====
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r109.py", line 194, in <module>
+    assert LEFT == {"route_in_module": 1, "tests_in_file": 2, "page_withdraw": 0, "journey_withdraw": 0, "module_doc_withdraw": 0, "mkt14_lines": 2, "mkt14_withdraw": 0}, LEFT
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'route_in_module': 1, 'tests_in_file': 2, 'page_withdraw': 22, 'journey_withdraw': 0, 'module_doc_withdraw': 0, 'mkt14_lines': 3, 'mkt14_withdraw': 0}
+
+===== AD-60p-dry-5.out =====
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r109.py", line 209, in <module>
+    assert GROWN["10"] <= 700 and GROWN["11"] <= 500 and max(GROWN.values()) <= 900, GROWN  # the caps of review 12: 700 and 500 characters a run
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'1': 0, '2': 0, '3': 0, '4': 0, '5': 0, '6': 0, '7': 0, '8': 0, '9': 0, '10': 735, '11': 288, '12': 0, '13': 0, '14': 123, '15': 683}
+
+===== AD-60p-dry-6.out =====
+r109: ledger lines 18, archive lines 6, lesson lines 1, problems 9
+  line 4: NUMBER NOT A FACT: 007 in …, `migrations/influence/007_withdrawal.…
+  line 5: NUMBER NOT A FACT: 007 in …: `migrations/influence/007_withdrawal.…
+  line 5: NUMBER NOT A FACT: 007 in …, `migrations/influence/007_withdrawal.…
+  line 19: NUMBER NOT A FACT: 509 in …10 được chú thích sẵn; «509 dòng bọc» l…
+  line 20: NUMBER NOT A FACT: 007 in …a `migrations/influence/007_withdrawal.…
+  line 21: NUMBER NOT A FACT: 82976999748 in …ccd17f220ee962f665cf6b9a82976999748e9e22904fd68…
+  line 21: NUMBER NOT A FACT: 22904 in …f665cf6b9a82976999748e9e22904fd68b37c4561…
+  line 21: NUMBER NOT A FACT: 007 in … (`migrations/influence/007_withdrawal.…
+  line 22: NUMBER NOT A FACT: 007 in …| Migration `007_withdrawal.…
+dry run complete
+
+===== AD-60p-dry-7.out =====
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r109.py", line 97, in <module>
+    assert PREV_LINES == 509, PREV_LINES  # the reader of this run notes that the ledger says 509 where its own file has 510 lines: 509 is the measurement of run 108
+           ^^^^^^^^^^^^^^^^^
+AssertionError: 431
+
+===== AD-60p-dry-8.out =====
+r109: ledger lines 18, archive lines 6, lesson lines 1, problems 1
+  line 10: BRACES {RUN}
+dry run complete
+
+===== AD-60p-dry-9.out =====
+r109: ledger lines 18, archive lines 6, lesson lines 1, problems 3
+  line 24: NUMBER NOT A FACT: 10,02 in …: 2 lỗi (chưa có route; 10,02 s); lần chạ…
+  line 24: NUMBER NOT A FACT: 120,63 in …hai tệp: 1 lỗi, 25 đạt (120,63 s; lỗi của …
+  line 24: NUMBER NOT A FACT: 311,65 in …lần đầu: 2 lỗi, 52 đạt (311,65 s; lỗi của …
+dry run complete
+
+===== AD-60p-dry-10.out =====
+r109: ledger lines 18, archive lines 6, lesson lines 1, problems 3
+  line 24: NUMBER NOT A FACT: 10,02 in …: 2 lỗi (chưa có route; 10,02 s); lần chạ…
+  line 24: NUMBER NOT A FACT: 120,63 in …hai tệp: 1 lỗi, 25 đạt (120,63 s; lỗi của …
+  line 24: NUMBER NOT A FACT: 311,65 in …lần đầu: 2 lỗi, 52 đạt (311,65 s; lỗi của …
+dry run complete
+
+===== AD-60p-dry-11.out =====
+r109: ledger lines 18, archive lines 6, lesson lines 1, problems 0
+dry run complete
+
+===== AD-60p-dry-12.out =====
+r109: ledger lines 18, archive lines 6, lesson lines 1, problems 0
+dry run complete
+

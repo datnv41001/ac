@@ -1,0 +1,41 @@
+ok  ONE commit after b17a914 holding the ledger and the archive only (1)
+ok  the ledger of the records commit rewrites, the archive only gains lines, the lessons file untouched
+ok  branch main, tree clean, no lock, backup == HEAD (253e07b)
+ok  no default suite, no migrate, no append log of this label exists (0 found)
+ok  counters [128, 126, 2, 45, 5, 29] (no lockless run happened between the runs: the tally fold stays)
+ok  the note of the review counter keeps review 15 of run 123 (no reset this run)
+ok  «Lịch»: the review clause keeps review 15 with review 16 at run 131, the totals in words read 128 and 126, the two latest runs are 127 and 128 with the gap, the ordinal is «bảy»
+ok  the ordinal of the streak: no «lượt thứ sáu liên tiếp» remains and exactly three «lượt thứ bảy liên tiếp» stand (Lượt trước, Lịch, checkpoint)
+ok  «Lượt trước» names this run with its times and the two measurements on the clean tree, no default-suite run
+ok  «Lượt trước» carries the no-new-fault intro of this run's read, the carried block, the run-126 history and the still-open reports re-verified by command
+ok  «Hạng mục đang làm»: the plan now names run 129 as the WRITING run, the carried wording item stands once
+ok  «Việc kế»: the plan head names the writing run 129 with the two measurements, the carried decision count 12 stands, review 16 and ra 32 open at 131
+ok  «Kế tiếp»: the run-128 segment appended to the last segment (run 127) with the two arms and no code change
+ok  «Fingerprint runtime» stands as run 127 left it (no append this run)
+ok  «Sàn test»: the floor head unchanged on b850d68 with the floor numbers kept
+ok  «Sàn test»: the PG clause moved to this run (04:56 ngày 18/12/2026) with the run-113 sentence behind it, the AD-38 sentence gained the re-measurement
+ok  the new head of «Bộ đầy đủ có PostgreSQL» names this run on the tree b17a914 with the lab-versions log and the demoted run-113 head right behind it, no doubled lead
+ok  «Kiểm thử» names this run as the latest with the run-113 measurement behind it; «Lab» says the full suite ran again on the rebuilt lab
+ok  section 7: AD-59 still IN_PROGRESS, the measurement of this run appended, only the writing run left
+ok  only fields 10, 11, 14, 15 grew — the rest stand as run 127 left them ({'10': 342, '11': 294, '14': 357, '15': 583}), field 10 within the cap of 700 and field 11 within the cap of 500
+ok  sheet: field 10 carries the progress note of this run ending «Chưa làm: đóng L3 (lượt 129).», field 14 the tools, field 15 the handoff to the writing run 129
+ok  checkpoint: written at 06:01 on 18/12/2026, priority of run 129 (the WRITING run), the run-128 sentence before the run-127 sentence, the pointers of «Bắt đầu bằng» swapped, r128.py in the template list once
+ok  items 62: {'BLOCKED-OWNER': 3, 'DONE': 25, 'IN_PROGRESS': 1, 'OPEN': 33}
+ok  journal: the row of run 128 on top (6 cells), then the row of run 127, then run 126
+ok  part D: ONE measurement row for this run on top (2 cells), the run-113 row right behind it
+ok  part B: no decision row added by this run, the name count of the AD-59 rows is 13 (the number the carried item states)
+ok  no fingerprint-table row added by this run (the archive gained the journal row and the measurement row only)
+ok  the lessons file untouched by this run (no lesson)
+ok  the FAILED ids of the PG log equal the failed ids of the facts file (known + new)
+ok  the SKIPPED lines of the PG log (--no-fold-skipped) name exactly the mapped skipped ids
+ok  the skip clause of the new PG head names every skipped test with its reason from the log
+ok  the PG log first and last lines carry the shape of arm 1 and the tree of this run
+ok  the journeys log names 37 files, 60 progress places and ends with journeys end
+ok  the lab versions log reads billing versions 1 to 5
+ok  model calls before and after: 0
+ok  automation log: one IDENTICAL line, enabled 1, status active; the masked lock copy names item AD-59
+ok  runtime lock file carries 223 fingerprints, newest 8102935b98cf…, the head check APPROVED, no append log
+ok  the release of run 127 is in the workspace logs (the gap is measured from it)
+ok  facts file agrees with the ledger: counters, head, floor, no append, items tally, arms
+ok  the reader report of this run sits in the workspace tools and states the full coverage and the character reconciliation
+RESULT: spot check 40 ok, 0 red

@@ -1,0 +1,87 @@
+GET    /prospects                                 list_prospects         body=None
+       rules: (none found)
+       raises: 
+GET    /prospects/{prospect_id}                   read_prospect          body=None
+       rules: (none found)
+       raises: 
+POST   /prospects                                 add_prospect           body=Add(kind, name, outlet, topic, region, language, audience, fee, source_note, fit_reason, request_key)
+       rules: require_tenant role>=editor | brief.status != 'handed_over'
+       raises: 409
+PUT    /prospects/{prospect_id}                   edit_prospect          body=Edit(kind, name, outlet, topic, region, language, audience, fee, source_note, fit_reason, expected_version)
+       rules: require_tenant role>=editor | row.outcome in FINAL
+       raises: 409, 422
+PUT    /prospects/{prospect_id}/status            set_status             body=List(status, expected_version)
+       rules: require_tenant role>=editor | body.status == row.status | row.outcome in FINAL
+       raises: 409, 422
+POST   /prospects/{prospect_id}/decisions         decide                 body=Decide(decision, expected_version, digest, reason)
+       rules: membership.role != 'client_viewer' | row.status != 'shortlisted'
+       raises: 404, 409, 422
+PUT    /prospects/{prospect_id}/outcome           record_outcome         body=Outcome(outcome, expected_version)
+       rules: require_tenant role>=editor | row.outcome in FINAL | row.outcome == body.outcome | (row.outcome, body.outcome) not in STEPS | row.status != 'shortlisted'
+       raises: 409, 422
+GET    /drafts                                    list_drafts            body=None
+       rules: (none found)
+       raises: 
+GET    /drafts/{draft_id}                         read_draft             body=None
+       rules: (none found)
+       raises: 
+POST   /drafts                                    add_draft              body=AddDraft(kind, title, content, request_key)
+       rules: require_tenant role>=editor | brief.status != 'handed_over'
+       raises: 409
+POST   /drafts/{draft_id}/revisions               revise_draft           body=ReviseDraft(base_revision, digest, content)
+       rules: require_tenant role>=editor
+       raises: 409, 422
+POST   /drafts/{draft_id}/scope-checks            check_draft            body=ReadDraft(revision, digest)
+       rules: require_tenant role>=editor
+       raises: 409
+PUT    /drafts/{draft_id}/checked                 mark_draft             body=ReadDraft(revision, digest)
+       rules: require_tenant role>=editor
+       raises: 409, 422
+GET    /agreements                                list_agreements        body=None
+       rules: (none found)
+       raises: 
+GET    /agreements/{agreement_id}                 read_agreement         body=None
+       rules: (none found)
+       raises: 
+POST   /agreements                                add_agreement          body=AddLine(consent_form, consent_digest, fee_amount, fee_currency, fee_unit, prospect_id, request_key)
+       rules: require_tenant role>=editor | brief.status != 'handed_over'
+       raises: 409
+POST   /agreements/{agreement_id}/revisions       revise_agreement       body=ReviseLine(consent_form, consent_digest, fee_amount, fee_currency, fee_unit, base_revision, digest)
+       rules: require_tenant role>=editor
+       raises: 409, 422
+POST   /agreements/{agreement_id}/approvals       approve_agreement      body=ReadDraft(revision, digest)
+       rules: membership.role != 'client_viewer'
+       raises: 404, 409
+PUT    /agreements/{agreement_id}/contract        record_contract        body=StepContract(contract, expected_revision)
+       rules: require_tenant role>=editor
+       raises: 409, 422
+GET    /tasks                                     list_tasks             body=None
+       rules: (none found)
+       raises: 
+GET    /tasks/{task_id}                           read_task              body=None
+       rules: (none found)
+       raises: 
+POST   /tasks                                     add_task               body=AddTask(title, deadline, assignee_id, request_key)
+       rules: require_tenant role>=editor | brief.status != 'handed_over'
+       raises: 409
+PUT    /tasks/{task_id}/assignee                  reassign_task          body=ReassignTask(assignee_id, expected_version)
+       rules: require_tenant role>=editor | row.status == 'done'
+       raises: 409, 422
+PUT    /tasks/{task_id}/done                      finish_task            body=FinishTask(expected_version)
+       rules: require_tenant role>=editor | row.status == 'done'
+       raises: 409
+GET    /outcomes                                  list_outcomes          body=None
+       rules: (none found)
+       raises: 
+GET    /outcomes/summary                          summarize_outcomes     body=None
+       rules: (none found)
+       raises: 
+GET    /outcomes/{outcome_id}                     read_outcome           body=None
+       rules: (none found)
+       raises: 
+POST   /outcomes                                  add_outcome            body=OutcomeBody(prospect_id, draft_id, post_address, posted_on, reach, views, interactions, reposts, source, source_date, request_key)
+       rules: require_tenant role>=editor | brief.status != 'handed_over'
+       raises: 409, 422
+PUT    /outcomes/{outcome_id}/receipt             reconcile_outcome      body=ReconcileOutcome(receipt_digest, expected_version)
+       rules: require_tenant role>=editor | row.status == 'reconciled'
+       raises: 409

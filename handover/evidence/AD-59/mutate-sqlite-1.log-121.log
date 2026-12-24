@@ -1,0 +1,202 @@
+----- app.billing_balance.preview_change -----
+@router.post("/subscription/change/preview")
+def preview_change(tenant_id: str, body: Change, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    """What a plan change would cost, computed on the period in force: the remaining time of the period carries its share of
+    the price difference and every period after it runs on the difference of the whole period. Nothing is locked, written
+    or audited; by the rule in force the new plan takes effect from the next period, so this is only an estimate."""
+    staff(db, user, tenant_id, "admin")
+    subscription = fetch(db, tenant_id)
+    now = billing.clock(db)
+    plans = {plan.code: plan for plan in db.scalars(select(BillingPlan))}
+    if body.plan_code not in plans:
+        raise HTTPException(404, "Resource not found")
+    catalogue = {code: (plan.period_days, plan.grants_per_period) for code, plan in plans.items()}
+    held = window(subscription, last_period(db, subscription), now, catalogue)
+    if held is None or subscription.status != "active":
+        raise HTTPException(409, "A cancelled subscription does not change its plan")
+    if body.version != subscription.version:
+        raise HTTPException(409, "The subscription changed since it was read")
+    if body.plan_code in (subscription.plan_code, subscription.pending_plan):
+        raise HTTPException(422, "The subscription is on this plan or already waits for it")
+    number, plan_from, start, end = held
+    remaining = end - now
+    in_trial = number == 1 and subscription.trial_end is not None and zone(subscription.trial_end) == end
+    # Nothing is invoiced for a trial period, so its remaining time carries none of the price difference.
+    remaining_line = 0 if in_trial else prorated(plans[plan_from].price_minor, plans[body.plan_code].price_minor, remaining, end - start)
+    next_line = plans[body.plan_code].price_minor - plans[plan_from].price_minor
+    return {"now": now.isoformat(), "period": number, "plan_from": plan_from, "plan_to": body.plan_code,
+            "period_days": plans[plan_from].period_days, "remaining_seconds": remaining // timedelta(seconds=1),
+            "effective_from": end.isoformat(), "in_trial": in_trial, "priced": not in_trial,
+            "lines": [{"kind": "remaining", "amount_minor": remaining_line}, {"kind": "next_period", "amount_minor": next_line}],
+            "total_minor": remaining_line + next_line, "written": False, "applies": "next_period",
+            "note": "Chỉ là phép tính xem trước: không đổi thuê bao, không ghi gì; theo quy tắc hiện hành gói mới có hiệu lực từ kỳ kế tiếp."}
+
+----- app.billing_balance.add_credit -----
+@router.post("/credits", status_code=201)
+def add_credit(tenant_id: str, body: Credit, response: Response, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    """One row of the ledger: a grant, a use paying an open invoice, or an expire writing off part of one grant. The same
+    request sent again with the same content returns the row it made and writes nothing; the same key with other content is
+    a conflict. The shape of a row is fixed by its kind, a grant expires after the clock, and the balance never goes below
+    zero: a use pays the open invoices in their number order, in full, one after another, and an expire never writes off
+    more than the grant still carries."""
+    staff(db, user, tenant_id, "admin")
+    now = billing.clock(db)
+    # The shape and the expiry are refused before the write is sent to the database, on both arms alike.
+    if ((body.kind == "grant" and (body.invoice_id is not None or body.credit_id is not None))
+            or (body.kind == "use" and (body.invoice_id is None or body.credit_id is not None or body.expires_at is not None))
+            or (body.kind == "expire" and (body.invoice_id is not None or body.credit_id is None or body.expires_at is not None))):
+        raise HTTPException(422, "Một dòng tín dụng mang đúng hình dạng của loại của nó")
+    if body.expires_at is not None and body.expires_at <= now:
+        raise HTTPException(422, "Một lần cấp hết hạn sau thời điểm hiện tại")
+    created = False
+    if db.get_bind().dialect.name == "postgresql":
+        try:
+            created = db.scalar(text("SELECT amc_acl.credit_add(:tenant, :kind, :amount, :invoice, :credit, :expires, :key, :note, :actor)"),
+                                {"tenant": tenant_id, "kind": body.kind, "amount": body.amount_minor, "invoice": body.invoice_id,
+                                 "credit": body.credit_id, "expires": body.expires_at, "key": body.request_key, "note": body.note,
+                                 "actor": user.id})
+        except DBAPIError as exc:
+            db.rollback()
+            sqlstate = getattr(exc.orig, "sqlstate", None)
+            if sqlstate == "23505":
+                constraint = getattr(getattr(exc.orig, "diag", None), "constraint_name", "") or ""
+                if "request" in constraint:
+                    raise HTTPException(409, "Khoá yêu cầu đã được dùng, hãy gửi yêu cầu lần nữa") from None
+                raise HTTPException(409, "Khoá yêu cầu đã được dùng cho nội dung khác") from None
+            if sqlstate == "55000":
+                marker = getattr(getattr(exc.orig, "diag", None), "message_primary", "") or ""
+                for name, detail in REFUSALS.items():
+                    if marker.startswith(name):
+                        raise HTTPException(409, detail) from None
+            raise
+    else:
+        prior = db.scalar(select(Entry).where(Entry.tenant_id == tenant_id, Entry.request_key == body.request_key))
+        if prior:
+            if prior.request_digest != digest_of(body):
+                raise HTTPException(409, "Khoá yêu cầu đã được dùng cho nội dung khác")
+        else:
+            created = record(db, tenant_id, body, user, now)
+    held = db.scalar(select(Entry).where(Entry.tenant_id == tenant_id, Entry.request_key == body.request_key))
+    if created:
+        audit(db, user, "billing.credit_recorded", held, kind=held.kind, amount_minor=held.amount_minor,
+              invoice_id=held.invoice_id, credit_id=held.credit_id)
+    # The view is read in the transaction that holds the actor's proof and the row; a fresh transaction would read without them.
+    result, code = entry_view(held), (201 if created else 200)
+    db.commit()
+    response.status_code = code
+    return result
+
+----- app.billing_balance.record -----
+def record(db, tenant_id, body, user, now):
+    """The checks the database function makes, made in Python: SQLite has no row policies and one writer at a time, so the
+    same refusals come from the route. Returns True when a row was written."""
+    if body.kind == "use":
+        invoice = db.scalar(select(Invoice).where(Invoice.tenant_id == tenant_id, Invoice.id == body.invoice_id))
+        if not invoice or invoice.status != "open":
+            raise HTTPException(409, REFUSALS["credit_invoice_open"])
+        # Every open invoice with a smaller number is covered in full before this one is paid.
+        earlier = db.scalars(select(Invoice).where(Invoice.tenant_id == tenant_id, Invoice.status == "open",
+                                                   Invoice.number < invoice.number)).all()
+        if any(credited_of(db, tenant_id, held.id) != held.total_minor for held in earlier):
+            raise HTTPException(409, REFUSALS["credit_order"])
+        if credited_of(db, tenant_id, invoice.id) + body.amount_minor > invoice.total_minor:
+            raise HTTPException(409, REFUSALS["credit_invoice"])
+    elif body.kind == "expire":
+        grant = db.scalar(select(Entry).where(Entry.tenant_id == tenant_id, Entry.id == body.credit_id))
+        if not grant or grant.kind != "grant" or body.amount_minor > grant.amount_minor - expired_of(db, tenant_id, grant.id):
+            raise HTTPException(409, REFUSALS["credit_expire"])
+    if body.kind != "grant" and balance_of(db, tenant_id, now) < body.amount_minor:
+        raise HTTPException(409, REFUSALS["credit_balance"])
+    db.add(Entry(id=new_id(), tenant_id=tenant_id, kind=body.kind, amount_minor=body.amount_minor, invoice_id=body.invoice_id,
+                 credit_id=body.credit_id, note=body.note, expires_at=body.expires_at, request_key=body.request_key,
+                 request_digest=digest_of(body), created_by=user.id, created_at=now))
+    try:
+        db.flush()
+    except IntegrityError:
+        # The same key arrived twice at once; the first request is the credit.
+        db.rollback()
+        raise HTTPException(409, "Khoá yêu cầu đã được dùng, hãy gửi yêu cầu lần nữa") from None
+    return True
+
+mutation 1 (preview_change, an unknown plan no longer answers not found): BROKEN | pytest exit 2 | 
+   =================================== ERRORS ====================================
+   ________________________ ERROR collecting test session ________________________
+   E   AttributeError: module 'test_billing_balance' has no attribute 'lab'
+mutation 2 (preview_change, the refusal of a cancelled subscription carries another text): BROKEN | pytest exit 2 | 
+   =================================== ERRORS ====================================
+   ________________________ ERROR collecting test session ________________________
+   E   AttributeError: module 'test_billing_balance' has no attribute 'lab'
+mutation 3 (preview_change, the refusal of a stale version carries another text): BROKEN | pytest exit 2 | 
+   =================================== ERRORS ====================================
+   ________________________ ERROR collecting test session ________________________
+   E   AttributeError: module 'test_billing_balance' has no attribute 'lab'
+mutation 4 (preview_change, the refusal of the plan in force or waited for carries another text): BROKEN | pytest exit 2 | 
+   =================================== ERRORS ====================================
+   ________________________ ERROR collecting test session ________________________
+   E   AttributeError: module 'test_billing_balance' has no attribute 'lab'
+mutation 5 (add_credit, the refusal of a row without the shape of its kind carries another text): BROKEN | pytest exit 2 | 
+   =================================== ERRORS ====================================
+   ________________________ ERROR collecting test session ________________________
+   E   AttributeError: module 'test_billing_balance' has no attribute 'test_a_credit_row_carries_the_shape_of_its_kind_and_a_grant_expires_after_now'
+mutation 6 (add_credit, the refusal of an expiry before the clock carries another text): BROKEN | pytest exit 2 | 
+   =================================== ERRORS ====================================
+   ________________________ ERROR collecting test session ________________________
+   E   AttributeError: module 'test_billing_balance' has no attribute 'test_a_credit_row_carries_the_shape_of_its_kind_and_a_grant_expires_after_now'
+mutation 7 (add_credit, the loser of the race for the request key carries another text (PostgreSQL arm)): BROKEN | pytest exit 2 | 
+   =================================== ERRORS ====================================
+   ________________________ ERROR collecting test session ________________________
+   E   AttributeError: module 'test_billing_balance' has no attribute 'test_a_credit_that_lost_the_race_for_its_request_key_is_refused_and_records_nothing'
+mutation 8 (add_credit, the conflict of a used key carries another text (PostgreSQL arm)): BROKEN | pytest exit 2 | 
+   =================================== ERRORS ====================================
+   ________________________ ERROR collecting test session ________________________
+   E   AttributeError: module 'test_billing_balance' has no attribute 'lab'
+mutation 9 (add_credit, the refusal of the database function (55000) is no longer a 409 (PostgreSQL arm)): BROKEN | pytest exit 2 | 
+   =================================== ERRORS ====================================
+   ________________________ ERROR collecting test session ________________________
+   E   AttributeError: module 'test_billing_balance' has no attribute 'lab'
+mutation 10 (add_credit, a failure of another kind becomes a refusal on the credit route): BROKEN | pytest exit 2 | 
+   =================================== ERRORS ====================================
+   ________________________ ERROR collecting test session ________________________
+   E   AttributeError: module 'test_billing_balance' has no attribute 'test_a_database_failure_of_another_kind_is_not_a_refusal_on_a_credit'
+mutation 11 (add_credit, the conflict of a used key carries another text on SQLite): BROKEN | pytest exit 2 | 
+   =================================== ERRORS ====================================
+   ________________________ ERROR collecting test session ________________________
+   E   AttributeError: module 'test_billing_balance' has no attribute 'lab'
+mutation 12 (record, the refusal of a credit on an invoice that is not open carries the text of another refusal): BROKEN | pytest exit 2 | 
+   =================================== ERRORS ====================================
+   ________________________ ERROR collecting test session ________________________
+   E   AttributeError: module 'test_billing_balance' has no attribute 'lab'
+mutation 13 (record, the refusal of the number order carries the text of another refusal): BROKEN | pytest exit 2 | 
+   =================================== ERRORS ====================================
+   ________________________ ERROR collecting test session ________________________
+   E   AttributeError: module 'test_billing_balance' has no attribute 'lab'
+mutation 14 (record, the refusal above the amount of the invoice carries the text of another refusal): BROKEN | pytest exit 2 | 
+   =================================== ERRORS ====================================
+   ________________________ ERROR collecting test session ________________________
+   E   AttributeError: module 'test_billing_balance' has no attribute 'lab'
+mutation 15 (record, the refusal above the remainder of the grant carries the text of another refusal): BROKEN | pytest exit 2 | 
+   =================================== ERRORS ====================================
+   ________________________ ERROR collecting test session ________________________
+   E   AttributeError: module 'test_billing_balance' has no attribute 'lab'
+mutation 16 (record, the refusal above the balance carries the text of another refusal): BROKEN | pytest exit 2 | 
+   =================================== ERRORS ====================================
+   ________________________ ERROR collecting test session ________________________
+   E   AttributeError: module 'test_billing_balance' has no attribute 'lab'
+mutation 17 (record, the refusal of a key that arrived twice at once carries another text): BROKEN | pytest exit 2 | 
+   =================================== ERRORS ====================================
+   ________________________ ERROR collecting test session ________________________
+   E   AttributeError: module 'test_billing_balance' has no attribute 'test_two_arrivals_with_one_request_key_collide_in_the_record'
+control preview (test_the_preview_of_a_plan_change_calculates_and_writes_nothing, no change at all): BROKEN | pytest exit 2 | 
+   =================================== ERRORS ====================================
+   ________________________ ERROR collecting test session ________________________
+   E   AttributeError: module 'test_billing_balance' has no attribute 'lab'
+control expire (test_an_expire_writes_off_part_of_a_grant_and_the_request_key_replays_once, no change at all): BROKEN | pytest exit 2 | 
+   =================================== ERRORS ====================================
+   ________________________ ERROR collecting test session ________________________
+   E   AttributeError: module 'test_billing_balance' has no attribute 'lab'
+control twice (test_two_arrivals_with_one_request_key_collide_in_the_record, no change at all): BROKEN | pytest exit 2 | 
+   =================================== ERRORS ====================================
+   ________________________ ERROR collecting test session ________________________
+   E   AttributeError: module 'test_billing_balance' has no attribute 'test_two_arrivals_with_one_request_key_collide_in_the_record'
+tree before the mutations: [] | after: []
+RESULT: 0 of 17 mutations killed; controls that stayed green: 0 of 3

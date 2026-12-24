@@ -1,0 +1,10 @@
+seed 1: 2 of 39 checks RED: counters [127, 124, 2, 45, 3, 27] (no lockless run happened between the runs: the tally fold stays)
+seed 1 exit 0
+seed 2: 2 of 39 checks RED: journal: the row of run 126 on top (6 cells), then the row of run 125 with the erratum under it, then run 124
+seed 2 exit 0
+seed 3: 1 of 39 checks RED: «Lượt trước» carries the repair sentence of this run's read (the third file of the floor commit named), the carried block with the rewritten decision item and the run-125 history
+seed 3 exit 0
+seed 4: 1 of 39 checks RED: «Hạng mục đang làm»: AD-59 IN_PROGRESS, the document sentence inserted after the page sentence, the plan now names the page run of 127 and review 16 / ra 32 at 131
+seed 4 exit 0
+seed 5: 1 of 39 checks RED: «Sàn test»: the head keeps the floor head of run 125 (23:26 ngày 17/12/2026, cây 13eddc9) and its numbers 1319/798/521/43 and now names THREE files
+seed 5 exit 0

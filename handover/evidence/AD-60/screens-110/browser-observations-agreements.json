@@ -1,0 +1,281 @@
+{
+  "synthetic": true,
+  "viewports": [
+    [
+      1440,
+      900
+    ],
+    [
+      820,
+      1000
+    ],
+    [
+      390,
+      844
+    ]
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "steps": {
+    "add_line_to_card_ms": 281,
+    "stale_approval_to_card_ms": 156,
+    "approve_to_card_ms": 188
+  },
+  "browser": "159.0.8154.6",
+  "readings": [
+    {
+      "stage": "agreement-drafted",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "light",
+      "text_samples": 7,
+      "minimum_ratio": 6.923,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "agreement-drafted",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "dark",
+      "text_samples": 7,
+      "minimum_ratio": 8.849,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "agreement-drafted",
+      "viewport": [
+        820,
+        1000
+      ],
+      "theme": "light",
+      "text_samples": 7,
+      "minimum_ratio": 6.923,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "agreement-drafted",
+      "viewport": [
+        820,
+        1000
+      ],
+      "theme": "dark",
+      "text_samples": 7,
+      "minimum_ratio": 8.849,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "agreement-drafted",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "text_samples": 7,
+      "minimum_ratio": 6.923,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "agreement-drafted",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "text_samples": 7,
+      "minimum_ratio": 8.849,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "agreement-approved",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "light",
+      "text_samples": 4,
+      "minimum_ratio": 6.923,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "agreement-approved",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "dark",
+      "text_samples": 4,
+      "minimum_ratio": 8.989,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "agreement-approved",
+      "viewport": [
+        820,
+        1000
+      ],
+      "theme": "light",
+      "text_samples": 4,
+      "minimum_ratio": 6.923,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "agreement-approved",
+      "viewport": [
+        820,
+        1000
+      ],
+      "theme": "dark",
+      "text_samples": 4,
+      "minimum_ratio": 8.989,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "agreement-approved",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "text_samples": 4,
+      "minimum_ratio": 6.923,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "agreement-approved",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "text_samples": 4,
+      "minimum_ratio": 8.989,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "agreement-signed",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "light",
+      "text_samples": 5,
+      "minimum_ratio": 6.923,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "agreement-signed",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "dark",
+      "text_samples": 5,
+      "minimum_ratio": 8.989,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "agreement-signed",
+      "viewport": [
+        820,
+        1000
+      ],
+      "theme": "light",
+      "text_samples": 4,
+      "minimum_ratio": 6.923,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "agreement-signed",
+      "viewport": [
+        820,
+        1000
+      ],
+      "theme": "dark",
+      "text_samples": 4,
+      "minimum_ratio": 8.989,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "agreement-signed",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "text_samples": 4,
+      "minimum_ratio": 6.923,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "agreement-signed",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "text_samples": 4,
+      "minimum_ratio": 8.989,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+ok | facts file: run 88, item AD-57, code 7ec5e98, 0 model calls, 6/7 mutations killed
+ok | counters increment total/progressed/no-lock/since-8/since-32
+ok | review-10 caps obeyed on AD-57 sheet (<=700 field 10, <=500 field 11)
+ok | HEAD is records commit above item commit 7ec5e98 above d7cc59b on clean main
+ok | backup/HEAD.txt equals HEAD
+ok | records commit touches ledger and archive only
+ok | item commit touches exact 10 files
+ok | «Lượt trước» names run 88, AD-57, 7ec5e98, 1182/734/448, 6/7 mutations, 15th paused run
+ok | counter «Lượt đã lấy khóa, tính dồn» = 88
+ok | counter «Trong đó có tiến triển» = 87
+ok | counter «Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng» = 1
+ok | counter «Lượt BUSY hoặc BLOCKED: không có khóa» = 15
+ok | counter «Lượt có tiến triển từ review 8 gần nhất» = 6
+ok | counter «Lượt có tiến triển từ lần rà 32 gần nhất» = 22
+ok | «Lab» reports support desk level 2 and quotes level 4
+ok | «Fingerprint runtime» leads with 96f3d6353682 and 205 fingerprints
+ok | «Sàn test» and «Kiểm thử» report 1182/734/448 on 7ec5e98
+ok | «Lịch» reports 15 consecutive paused runs (74..88) and 88/87
+ok | section 10 byte-identical to HEAD~1
+ok | journal row sits on top of run 87
+ok | 2 new measurement rows in part D, part E onward unchanged, archive +3 lines
+ok | token scan clean
+ok | release log clean and no lock left
+ok | guard clean
+ok | shape check: 2 files, 0 unterminated rows
+RESULT: 25 ok, 0 failed

@@ -1,0 +1,47 @@
+tree c42ed19 uncommitted=9 | AD-59 part one, targeted tests on the lab branch (env sourced, AMC_TEST_PG=1), started 00:17:50 on 2026-12-16
+............F.........F.                                                 [100%]
+================================== FAILURES ===================================
+_____ test_only_staff_of_this_tenant_read_or_write_the_invoices[postgres] _____
+tests\test_billing_invoicing.py:420: in test_only_staff_of_this_tenant_read_or_write_the_invoices
+    assert raw_sqlstate(bind, owner, owner["tenant"], "UPDATE billing_invoices SET tax_minor = 0 WHERE id=:inv", names) == "42501"
+E   AssertionError: assert '55000' == '42501'
+E     
+E     - 42501
+E     + 55000
+_________________ test_startup_refuses_a_partial_billing_line _________________
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:2000: in _exec_single_context
+    self.dialect.do_execute(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\default.py:964: in do_execute
+    cursor.execute(statement, parameters)
+..\..\..\work\review-venv\Lib\site-packages\psycopg\cursor.py:117: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.UniqueViolation: duplicate key value violates unique constraint "billing_versions_pkey"
+E   DETAIL:  Key (version)=(3) already exists.
+
+The above exception was the direct cause of the following exception:
+tests\test_billing.py:454: in test_startup_refuses_a_partial_billing_line
+    owner.execute(text(statement))
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:1464: in execute
+    return meth(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\sql\elements.py:526: in _execute_on_connection
+    return connection._execute_clauseelement(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:1686: in _execute_clauseelement
+    ret = self._execute_context(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:1891: in _execute_context
+    return self._exec_single_context(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:2019: in _exec_single_context
+    self._handle_dbapi_exception(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:2381: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\base.py:2000: in _exec_single_context
+    self.dialect.do_execute(
+..\..\..\work\review-venv\Lib\site-packages\sqlalchemy\engine\default.py:964: in do_execute
+    cursor.execute(statement, parameters)
+..\..\..\work\review-venv\Lib\site-packages\psycopg\cursor.py:117: in execute
+    raise ex.with_traceback(None)
+E   sqlalchemy.exc.IntegrityError: (psycopg.errors.UniqueViolation) duplicate key value violates unique constraint "billing_versions_pkey"
+E   DETAIL:  Key (version)=(3) already exists.
+E   [SQL: UPDATE amc_acl.billing_versions SET version = 3]
+E   (Background on this error at: https://sqlalche.me/e/20/gkpj)
+2 failed, 22 passed in 29.00s
+pytest exit=1

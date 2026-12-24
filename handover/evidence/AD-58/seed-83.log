@@ -1,0 +1,6 @@
+seed exit=1 | BAD count=5
+   BAD Lượt trước carries once 'Hành trình Chromium (`tests/browser_quotes.py` + `tests/browser_commer': 0
+   BAD Lịch carries once 'ở đầu mười lượt 74, 75, 76, 77, 78, 79, 80, 81, 82 và 83 liên tiếp': 0
+   BAD one lesson line 134: ['133. Mở ảnh ']
+   BAD gone: 'ở đầu chín lượt 74' (1)
+   BAD checks: 4

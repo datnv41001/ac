@@ -1,0 +1,26 @@
+{
+ "reader": {
+  "status": "completed",
+  "createdAt": "2026-12-15T20:20:09.109Z",
+  "completedAt": "2026-12-15T20:26:36.596Z",
+  "totalDurationMs": 386540,
+  "totalTokens": 308858,
+  "totalToolUseCount": 12
+ },
+ "code": {
+  "status": "failed",
+  "createdAt": "2026-12-15T20:24:17.927Z",
+  "completedAt": "2026-12-15T21:00:47.678Z",
+  "totalDurationMs": null,
+  "totalTokens": null,
+  "totalToolUseCount": null
+ },
+ "records": {
+  "status": "completed",
+  "createdAt": "2026-12-15T20:25:04.316Z",
+  "completedAt": "2026-12-15T20:59:06.926Z",
+  "totalDurationMs": 2042592,
+  "totalTokens": 68312600,
+  "totalToolUseCount": 276
+ }
+}

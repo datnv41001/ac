@@ -1,0 +1,141 @@
+{
+ "run": 86,
+ "at": "04:25",
+ "day": "14/12/2026",
+ "item": "AD-58",
+ "next": "AD-57",
+ "code": "424b4f4",
+ "prev": "d341e84",
+ "opened": "dd78d98",
+ "lock": "04:05:48",
+ "calls": {
+  "calls": {
+   "before": 0,
+   "after": 0,
+   "used": 0
+  }
+ },
+ "app": {
+  "enabled": 0,
+  "status": "paused",
+  "checked": "04:03"
+ },
+ "counters_before": [
+  85,
+  84,
+  1,
+  12,
+  3,
+  19
+ ],
+ "counters_after": [
+  86,
+  85,
+  1,
+  12,
+  4,
+  20
+ ],
+ "review": {
+  "run": 86,
+  "prev": 85,
+  "next_run": 87,
+  "review_no": 10,
+  "next_review_no": 11,
+  "next_review_run": 90,
+  "next_r32": 97,
+  "since8": 3,
+  "counters": [
+   85,
+   84,
+   1,
+   12,
+   3,
+   19
+  ]
+ },
+ "default": {
+  "line": "729 passed, 442 skipped, 43 subtests passed in 375.09s (0:06:15)",
+  "seconds": "375.09",
+  "exit": 0,
+  "passed": 729,
+  "skipped": 442,
+  "subtests": 43
+ },
+ "collected": 1171,
+ "quotes_contracts_sqlite": [
+  null,
+  "13",
+  "13",
+  null,
+  "15.93"
+ ],
+ "quotes_contracts_lab": [
+  null,
+  "26",
+  null,
+  null,
+  "51.39"
+ ],
+ "journeys": [
+  null,
+  "5",
+  null,
+  null,
+  "34.35"
+ ],
+ "obs_steps": {
+  "create_contract_ms": 93,
+  "send_contract_ms": 31,
+  "client_sign_contract_ms": 47,
+  "client_sign_annex_ms": 47,
+  "printable_ms": 47
+ },
+ "min_light": 6.923,
+ "min_dark": 8.849,
+ "fingerprint": "1855f6266233",
+ "fingerprints_before": "e988ca1723de",
+ "fingerprint_count": 204,
+ "append_at": "04:07",
+ "items": {
+  "total": 62,
+  "done": 22,
+  "tally": {
+   "DONE": 22,
+   "OPEN": 37,
+   "BLOCKED-OWNER": 3
+  }
+ },
+ "gap": 7,
+ "prev_release": "03:58:05",
+ "grown": {
+  "5": 109,
+  "6": 225,
+  "10": 491,
+  "11": 329,
+  "14": 222,
+  "15": 218
+ },
+ "files": [
+  "app/static/app.js",
+  "app/static/contract-desk.css",
+  "app/static/contract-desk.js",
+  "app/static/design-system.css",
+  "app/static/index.html",
+  "app/static/interface-icons.svg",
+  "app/static/screens.js",
+  "docs/COMMERCIAL-QUOTES.md",
+  "docs/IMPLEMENTATION_STATUS.md",
+  "docs/PR9-TRACEABILITY.md",
+  "migrations/apply.py",
+  "migrations/quotes/004_quote_step_nobody.sql",
+  "migrations/quotes_contract.py",
+  "migrations/registry-runtime.lock.json",
+  "tests/browser_contracts.py",
+  "tests/test_contracts.py",
+  "tests/test_quotes.py"
+ ],
+ "insertions": 862,
+ "lines_read": 400,
+ "archive_block": 29
+}

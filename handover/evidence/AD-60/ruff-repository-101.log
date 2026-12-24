@@ -1,0 +1,3 @@
+ruff (whole repository, as the default suite's lint step does not run here): 23:22:08
+Found 285 errors.
+[*] 17 fixable with `--fix` (2 unsafe fixes available with `--fix --unsafe-fixes`).

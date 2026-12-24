@@ -1,0 +1,283 @@
+{
+  "synthetic": true,
+  "viewports": [
+    [
+      1440,
+      900
+    ],
+    [
+      820,
+      1000
+    ],
+    [
+      390,
+      844
+    ]
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "steps": {
+    "failed_pay_to_card_ms": 109,
+    "run_to_card_ms": 93,
+    "ask_to_list_ms": 110,
+    "decide_to_list_ms": 109,
+    "record_to_invoice_ms": 110
+  },
+  "browser": "159.0.8154.6",
+  "readings": [
+    {
+      "stage": "payments-empty",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "light",
+      "text_samples": 8,
+      "minimum_ratio": 6.923,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "payments-empty",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "dark",
+      "text_samples": 8,
+      "minimum_ratio": 8.849,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "payments-empty",
+      "viewport": [
+        820,
+        1000
+      ],
+      "theme": "light",
+      "text_samples": 8,
+      "minimum_ratio": 6.923,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "payments-empty",
+      "viewport": [
+        820,
+        1000
+      ],
+      "theme": "dark",
+      "text_samples": 8,
+      "minimum_ratio": 8.849,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "payments-empty",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "text_samples": 8,
+      "minimum_ratio": 6.923,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "payments-empty",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "text_samples": 8,
+      "minimum_ratio": 8.849,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "payments-due",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "light",
+      "text_samples": 22,
+      "minimum_ratio": 6.923,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "payments-due",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "dark",
+      "text_samples": 22,
+      "minimum_ratio": 8.849,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "payments-due",
+      "viewport": [
+        820,
+        1000
+      ],
+      "theme": "light",
+      "text_samples": 22,
+      "minimum_ratio": 6.923,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "payments-due",
+      "viewport": [
+        820,
+        1000
+      ],
+      "theme": "dark",
+      "text_samples": 22,
+      "minimum_ratio": 8.849,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "payments-due",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "text_samples": 22,
+      "minimum_ratio": 6.923,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "payments-due",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "text_samples": 22,
+      "minimum_ratio": 8.849,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "payments-read",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "light",
+      "text_samples": 13,
+      "minimum_ratio": 6.923,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "payments-read",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "dark",
+      "text_samples": 13,
+      "minimum_ratio": 8.989,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "payments-read",
+      "viewport": [
+        820,
+        1000
+      ],
+      "theme": "light",
+      "text_samples": 13,
+      "minimum_ratio": 6.923,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "payments-read",
+      "viewport": [
+        820,
+        1000
+      ],
+      "theme": "dark",
+      "text_samples": 13,
+      "minimum_ratio": 8.989,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "payments-read",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "text_samples": 13,
+      "minimum_ratio": 6.923,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    },
+    {
+      "stage": "payments-read",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "text_samples": 13,
+      "minimum_ratio": 8.989,
+      "contrast_failures": 0,
+      "unresolved": 0,
+      "running_motion": 0,
+      "reflow": true
+    }
+  ]
+}

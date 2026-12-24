@@ -1,0 +1,31 @@
+ok | facts file: run 85, 10 item files, fingerprint 203, floor 1171/729/442/43
+ok | counters increment total/progressed/since-8/since-32
+ok | HEAD is records commit on main above 2882088 above c212f7c
+ok | backup/HEAD.txt equals HEAD
+ok | records commit touches ledger, archive, lessons only
+ok | numstat: ledger 22/22 (20 r85.py + 2 r85_sheet.py fields 6 & 8), archive +4/0, lessons +1/0
+ok | item commit holds the 10 files and parent is c212f7c
+ok | «Lượt trước» names run 85, 2882088, 1171/729/442, fingerprint e988ca1723de, 12th paused run
+ok | counter «Lượt đã lấy khóa, tính dồn» = 85
+ok | counter «Trong đó có tiến triển» = 84
+ok | counter «Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng» = 1
+ok | counter «Lượt BUSY hoặc BLOCKED: không có khóa» = 12
+ok | counter «Lượt có tiến triển từ review 8 gần nhất» = 3
+ok | counter «Lượt có tiến triển từ lần rà 32 gần nhất» = 19
+ok | «Lab» records quotes and contracts line at level 3
+ok | «Fingerprint runtime» records e988ca1723de (203 keys); append-1 <= migrate-1, append-2 <= migrate-2, append-3 <= lab-3
+ok | eight fields unchanged; seven fields grew (6, 8, 9, 10, 11, 14, 15) within review-10 caps (<=700 / <=500 total vs HEAD~1)
+ok | «Lịch» reports 12 consecutive paused runs (74..85) and 85/84
+ok | «Sàn test» records 1171/729/442 (+6/+6) on 2882088 and preserves run-84 chain
+ok | section 10 byte-identical to HEAD~1
+ok | journal row sits on top of run 84
+ok | decision row sits on top of run 84 decision
+ok | two measurements on top of part D
+ok | archive from part F onward unchanged; +4 lines
+ok | lessons gains exactly 136 after 135 unchanged
+ok | token scan clean
+ok | release log clean and no lock left
+ok | guard clean
+ok | run logs green
+ok | shape check: 3 files, 0 unterminated rows
+RESULT: 30 ok, 0 failed

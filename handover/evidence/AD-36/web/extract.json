@@ -1,0 +1,157 @@
+{
+ "fetched": {
+  "openai": {
+   "url": "https://openai.com/api/pricing/",
+   "sha256": "268102416177a11688a3620075aa349238291057afb43a0a1ef5855a9dbfc37e",
+   "bytes": 842772,
+   "mtime_utc": "2026-12-11T16:49:38Z"
+  },
+  "anthropic": {
+   "url": "https://www.anthropic.com/pricing",
+   "sha256": "7581dc55d492794261f88a7ef0a5514656279973d67967f634ee14101c7d0c72",
+   "bytes": 1480519,
+   "mtime_utc": "2026-12-11T16:49:37Z"
+  },
+  "gemini": {
+   "url": "https://ai.google.dev/gemini-api/docs/pricing",
+   "sha256": "14061151ac78dd13f1389bcad9a423bb490f9581d2e2b70f0b7ed8f1022475f2",
+   "bytes": 190677,
+   "mtime_utc": "2026-12-11T16:49:40Z"
+  },
+  "hf_qwen7b_tree": {
+   "url": "https://huggingface.co/api/models/Qwen/Qwen2.5-7B-Instruct-GGUF/tree/main?revision=bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+   "sha256": "0dcce0d5ac661a58c443d72fba9784043ecd0ece75a9a872977c8c6fd0f36f06",
+   "bytes": 6556,
+   "mtime_utc": "2026-12-11T16:49:41Z"
+  },
+  "hf_qwen7b_model": {
+   "url": "https://huggingface.co/api/models/Qwen/Qwen2.5-7B-Instruct",
+   "sha256": "7c44fde651a765ab26ba2c12b8f5ff751e2e0598f91696ef7379c6aa2647c49b",
+   "bytes": 7876,
+   "mtime_utc": "2026-12-11T16:49:37Z"
+  },
+  "runpod": {
+   "url": "https://www.runpod.io/pricing",
+   "sha256": "b27994bdef97fc876ce9bbe5e720495eef00b8720d400bc9e85705deb04bdb67",
+   "bytes": 348121,
+   "mtime_utc": "2026-12-11T16:49:37Z"
+  }
+ },
+ "files": {
+  "qwen7b_gguf_at_pinned_revision": [
+   [
+    "qwen2.5-7b-instruct-fp16-00001-of-00004.gguf",
+    3951521376
+   ],
+   [
+    "qwen2.5-7b-instruct-fp16-00002-of-00004.gguf",
+    3864909312
+   ],
+   [
+    "qwen2.5-7b-instruct-fp16-00003-of-00004.gguf",
+    3864894976
+   ],
+   [
+    "qwen2.5-7b-instruct-fp16-00004-of-00004.gguf",
+    3556527872
+   ],
+   [
+    "qwen2.5-7b-instruct-q2_k.gguf",
+    3015940000
+   ],
+   [
+    "qwen2.5-7b-instruct-q3_k_m.gguf",
+    3808391072
+   ],
+   [
+    "qwen2.5-7b-instruct-q4_0-00001-of-00002.gguf",
+    3983228352
+   ],
+   [
+    "qwen2.5-7b-instruct-q4_0-00002-of-00002.gguf",
+    448162496
+   ],
+   [
+    "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+    3993201344
+   ],
+   [
+    "qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf",
+    689872288
+   ],
+   [
+    "qwen2.5-7b-instruct-q5_0-00001-of-00002.gguf",
+    4001112160
+   ],
+   [
+    "qwen2.5-7b-instruct-q5_0-00002-of-00002.gguf",
+    1314064416
+   ],
+   [
+    "qwen2.5-7b-instruct-q5_k_m-00001-of-00002.gguf",
+    3989841792
+   ],
+   [
+    "qwen2.5-7b-instruct-q5_k_m-00002-of-00002.gguf",
+    1454989568
+   ],
+   [
+    "qwen2.5-7b-instruct-q6_k-00001-of-00002.gguf",
+    3950642464
+   ],
+   [
+    "qwen2.5-7b-instruct-q6_k-00002-of-00002.gguf",
+    2303556416
+   ],
+   [
+    "qwen2.5-7b-instruct-q8_0-00001-of-00003.gguf",
+    3980069248
+   ],
+   [
+    "qwen2.5-7b-instruct-q8_0-00002-of-00003.gguf",
+    3942935680
+   ],
+   [
+    "qwen2.5-7b-instruct-q8_0-00003-of-00003.gguf",
+    175520480
+   ]
+  ],
+  "qwen7b_model": {
+   "id": "Qwen/Qwen2.5-7B-Instruct",
+   "sha": "a09a35458c702b33eeacc393d103063234e8bc28",
+   "license": "apache-2.0",
+   "tags": [
+    "transformers",
+    "safetensors",
+    "qwen2",
+    "text-generation",
+    "chat",
+    "conversational",
+    "en",
+    "base_model:Qwen/Qwen2.5-7B",
+    "base_model:finetune:Qwen/Qwen2.5-7B",
+    "license:apache-2.0",
+    "eval-results",
+    "text-generation-inference"
+   ]
+  }
+ },
+ "price_lines": {
+  "openai": {
+   "lines": 219,
+   "hits": 1
+  },
+  "anthropic": {
+   "lines": 896,
+   "hits": 84
+  },
+  "gemini": {
+   "lines": 1,
+   "hits": 0
+  },
+  "runpod": {
+   "lines": 120,
+   "hits": 45
+  }
+ }
+}

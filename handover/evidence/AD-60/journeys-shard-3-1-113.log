@@ -1,0 +1,39 @@
+tree ec7f755 uncommitted=0 | browser journeys shard 3 of 4 (files: 9), AMC_TEST_PG unset, no lab env, started 14:12:13 on 2026-12-15
+........Fss..                                                            [100%]
+================================== FAILURES ===================================
+_________________ test_internal_research_decision_in_browser __________________
+
+tmp_path = WindowsPath('C:/Users/PC/AppData/Local/Temp/pytest-of-PC/pytest-282/test_internal_research_decisio0')
+
+    def test_internal_research_decision_in_browser(tmp_path):
+        out = Path(os.environ.get("AMC_RES_QA_SCREENS", tmp_path))
+        out.mkdir(parents=True, exist_ok=True)
+        metrics = []
+>       with postgres_api() as api, commission_lab(api) as ctx, sync_playwright() as pw:
+             ^^^^^^^^^^^^^^
+
+tests\browser_research_instruction.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\AMC-MAIN-RUNTIME-QUAL\python\Lib\contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    @contextmanager
+    def postgres_api():
+        # Browser clients reuse the HTTP fixture helpers without importing a local API.
+        from app.database import engine
+        from app.main import app
+    
+>       assert engine.dialect.name == "postgresql"
+E       AssertionError: assert 'sqlite' == 'postgresql'
+E         
+E         - postgresql
+E         + sqlite
+
+tests\agency_fixtures.py:34: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/browser_research_instruction.py::test_internal_research_decision_in_browser
+1 failed, 10 passed, 2 skipped in 264.43s (0:04:24)
+pytest exit=1
+shard end 14:16:48

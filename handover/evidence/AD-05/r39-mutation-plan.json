@@ -1,0 +1,1 @@
+{"file": "app/campaign_role_desk.py", "after": "def decide(", "old": "if not prior or prior[\"plan_id\"]!=body.plan_id:", "new": "if not prior:  # mutation: the plan named in the body is not compared"}

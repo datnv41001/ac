@@ -1,0 +1,131 @@
+THE JOURNEY OF THE SUBSCRIPTION PAGE, EVERY ATTEMPT BEFORE THE COMMIT (attempt 1 and 3 red on the journey, attempt 2 red on the page: the notice after an action stayed empty)
+AD-08b-browser-1.log:
+tree 0fadd54 uncommitted=7
+started 2026-12-13 10:50:40
+1 failed in 39.01s
+pytest exit=1
+ended 2026-12-13 10:51:23
+E   playwright._impl._errors.TimeoutError: Locator.focus: Timeout 30000ms exceeded.
+E   Call log:
+E     - waiting for locator("#billing-desk").locator(".billing-new").get_by_label("Gói", exact=True)
+AD-08b-browser-2.log:
+tree 0fadd54 uncommitted=7
+started 2026-12-13 10:51:39
+1 failed in 11.05s
+pytest exit=1
+ended 2026-12-13 10:51:54
+E   AssertionError: Locator expected to have text 'Đã đăng ký gói Team (sandbox)'
+E   Actual value:  
+E   Call log:
+E     - Expect "to_have_text" locator("#billing-notice") with timeout 5000ms
+AD-08b-browser-3.log:
+tree 0fadd54 uncommitted=7
+started 2026-12-13 10:52:20
+1 failed in 11.17s
+pytest exit=1
+ended 2026-12-13 10:52:34
+E   AssertionError: assert ['Starter (sandbox)'] == ['Starter (sa...am (sandbox)']
+E     
+E     Right contains one more item: 'Team (sandbox)'
+E     Use -v to get more diff
+AD-08b-browser-4.log:
+tree 0fadd54 uncommitted=7
+started 2026-12-13 10:52:46
+1 passed in 14.00s
+pytest exit=0
+ended 2026-12-13 10:53:03
+
+THREE JOURNEYS ON THE COMMITTED TREE
+AD-08b-browser.log:
+tree 10f6481 uncommitted=0
+started 2026-12-13 10:56:13
+3 passed in 34.16s
+pytest exit=0
+ended 2026-12-13 10:56:51
+
+DEFAULT SUITE ON THE COMMITTED TREE, THEN RUFF
+AD-08b-default.log:
+tree 10f6481 uncommitted=0
+started 2026-12-13 10:56:59
+707 passed, 416 skipped, 43 subtests passed in 505.56s (0:08:25)
+pytest exit=0
+ended 2026-12-13 11:05:37
+AD-08b-ruff.log:
+All checks passed!
+
+RUNTIME LOCK: READ BEFORE THE WORK AND AFTER THE CODE COMMIT (no record in this run: only static files and documents changed)
+AD-08b-lock-check-1.log:
+fingerprint                : 8793d3b1a02d5dd21428320b34a79aa3a510bc7c71731797fc3f8e37c5e6058d
+already recorded           : True
+RESULT: APPROVED
+AD-08b-lock-check-before.log:
+fingerprint                : 8793d3b1a02d5dd21428320b34a79aa3a510bc7c71731797fc3f8e37c5e6058d
+already recorded           : True
+RESULT: APPROVED
+
+AUTOMATION COPY AND SCHEDULE
+title: AMC — Chủ dự án sản phẩm tự động trên main cục bộ 15 phút 1 lần | enabled: 1 | status: active
+IDENTICAL
+
+CLOSING SCRIPT: DRY RUNS, THEN THE REAL WRITE
+AD-08b-close-dry1.log: r69: ledger lines 19, archive lines 25, lesson lines 2, problems 0
+AD-08b-close-dry2.log: r69: ledger lines 19, archive lines 25, lesson lines 2, problems 0
+AD-08b-close.log: r69: ledger lines 19, archive lines 25, lesson lines 2, problems 0 | written
+
+SPOT CHECK OF THE WRITTEN RECORDS (read back from the committed files)
+AD-08b-spotcheck.log:
+LEDGER: lines 383, bare LF 0, ends with CRLF True
+ARCHIVE: lines 1297, bare LF 0, ends with CRLF True
+LESSONS: lines 115, bare LF 0, ends with CRLF True
+ok   schedule line intact
+ok   counter «Lượt đã lấy khóa, tính dồn»
+ok   counter «Trong đó có tiến triển»
+ok   counter «Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng»
+ok   counter «Lượt BUSY hoặc BLOCKED: không có khóa»
+ok   counter «Lượt có tiến triển từ review 8 gần nhất»
+ok   counter «Lượt có tiến triển từ lần rà 32 gần nhất»
+ok   AD-08 row DONE
+ok   item totals row
+ok   status of every item row
+ok   Lịch
+ok   floor row
+ok   PG full row
+ok   fingerprint row
+ok   lab row unchanged
+ok   checkpoint
+ok   việc kế
+ok   hạng mục đang làm
+ok   the sheet of AD-08 left section 8
+ok   milestone unchanged
+ok   M3 paragraph
+ok   SAA-05 risk row
+ok   AGY-03 risk row unchanged
+ok   Giai đoạn
+ok   Kiểm thử
+ok   Kế tiếp
+ok   chờ chủ dự án unchanged
+ok   no stale phrase left in the ledger
+ok   one journal row, six cells, first in the table
+ok   two decision rows of this run with six cells
+ok   one measurement row, two cells
+ok   the sheet is in archive part E with its result and its challenges
+ok   lessons 110 and 111
+ok   module docs state the level
+ok   traceability row
+closing facts file: True
+checks failed: 0
+
+DOCUMENT SHAPE CHECK
+AD-08b-shape.log:
+docs/AMC-AUTO-DEV-LEDGER.md HEAD {'rows': 212, 'unterminated': 0, 'cr': 0, 'placeholders': 2} now {'rows': 195, 'unterminated': 0, 'cr': 383, 'placeholders': 2}
+docs/AMC-AUTO-DEV-ARCHIVE.md HEAD {'rows': 626, 'unterminated': 0, 'cr': 0, 'placeholders': 6} now {'rows': 647, 'unterminated': 0, 'cr': 1297, 'placeholders': 6}
+  new A row cells: 6
+docs/AMC-AUTO-DEV-LESSONS.md HEAD {'rows': 0, 'unterminated': 0, 'cr': 0, 'placeholders': 0} now {'rows': 0, 'unterminated': 0, 'cr': 115, 'placeholders': 0}
+
+CLOSING GUARD
+AD-08b-guard.log:
+protected ledger sections identical to HEAD: 6
+sections changed: ['## 0. Trạng thái hiện tại', '## 7. Hạng mục', '## 8. Phiếu hạng mục đang làm', '## 9. Milestone hiện tại và tiêu c', '## 11. Rủi ro và blocker', '## 12. Bảng điều khiển và chi phí'
+archive numstat: 0 removed, 33 added
+token and secret scan of the diff: clean
+counters [69, 69, 0, 12, 3, 4] | items 58 | DONE 18

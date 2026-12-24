@@ -1,0 +1,320 @@
+{
+ "run": 114,
+ "at": "22:21",
+ "day": "15/12/2026",
+ "item": "AD-60",
+ "kind": "writing run of the closing (documents and records only; no code, no test run)",
+ "code": "e432c6a",
+ "head": {
+  "head": "e432c6a",
+  "backup": "70830ea"
+ },
+ "calls": {
+  "calls": {
+   "before": 0,
+   "after": 0,
+   "used": 0
+  }
+ },
+ "app": {
+  "app": {
+   "enabled": 1,
+   "status": "active",
+   "checked": "22:20"
+  }
+ },
+ "lock": "started=2026-12-15T22:20:30",
+ "gap": 423,
+ "prev_release": "15:16:41",
+ "hold_113": 78,
+ "counters_before": [
+  113,
+  111,
+  2,
+  27,
+  6,
+  14
+ ],
+ "counters_after": [
+  114,
+  112,
+  2,
+  27,
+  7,
+  15
+ ],
+ "tally_delta": 0,
+ "agent": {
+  "agent_tokens": 211072,
+  "agent_tool_uses": 12,
+  "agent_seconds": 492,
+  "agent_again_tokens": 131251,
+  "agent_again_tool_uses": 0
+ },
+ "helper": {
+  "helper_tokens": 1985551,
+  "helper_tool_uses": 37,
+  "helper_seconds": 697
+ },
+ "answered_again": "15:34:45",
+ "lines": 525,
+ "items_before": {
+  "total": 62,
+  "done": 24,
+  "tally": {
+   "DONE": 24,
+   "OPEN": 34,
+   "BLOCKED-OWNER": 3,
+   "IN_PROGRESS": 1
+  }
+ },
+ "items": {
+  "total": 62,
+  "done": 25,
+  "tally": {
+   "DONE": 25,
+   "OPEN": 34,
+   "BLOCKED-OWNER": 3
+  }
+ },
+ "grown": {
+  "1": 0,
+  "2": 0,
+  "3": 0,
+  "4": 0,
+  "5": 194,
+  "6": 0,
+  "7": 0,
+  "8": 0,
+  "9": 0,
+  "10": 473,
+  "11": 234,
+  "12": 0,
+  "13": 0,
+  "14": 240,
+  "15": 231
+ },
+ "counts": {
+  "routes_brief": 7,
+  "routes_execution": 30,
+  "rls_tables": 14,
+  "policies": 35,
+  "triggers": 23,
+  "api_test_functions": 24,
+  "journeys_execution": 5,
+  "brief_test_functions": 4,
+  "brief_journeys": 1,
+  "migrations": 7
+ },
+ "lab_parts": [
+  18,
+  26,
+  34,
+  42,
+  50,
+  54
+ ],
+ "mutation_killed": [
+  5,
+  6,
+  4,
+  5,
+  4,
+  8
+ ],
+ "docs": {
+  "names_ok": 37,
+  "names_total": 37,
+  "statements_ok": 21,
+  "statements_failed": 0,
+  "edits": 10
+ },
+ "files": [
+  "docs/IMPLEMENTATION_STATUS.md",
+  "docs/INFLUENCE-OPERATIONS.md",
+  "docs/PR9-TRACEABILITY.md"
+ ],
+ "opened": "d2ec7d8",
+ "codes": {
+  "93": "7f27941",
+  "94": "08940d2",
+  "95": "2d4fb97",
+  "96": "ecc2f15",
+  "97": "26253da",
+  "100": "152d649",
+  "101": "1843293",
+  "102": "68762f4",
+  "105": "e7c2ee0",
+  "106": "0a26104",
+  "108": "6af8fca",
+  "109": "aa8953a",
+  "110": "4161326",
+  "111": "2932153",
+  "112": "e781faa"
+ },
+ "measure": {
+  "run": 113,
+  "tree": "ec7f755",
+  "pg": {
+   "pg_passed": 1229,
+   "pg_failed": 3,
+   "pg_skipped": 6,
+   "pg_subtests": 43,
+   "pg_seconds": "3843,49",
+   "pg_wall": 3857,
+   "pg_exit": 1,
+   "pg_started": "13:58",
+   "pg_ended": "15:02",
+   "wall_minutes": 64,
+   "collected": 1238,
+   "failed": [
+    "tests/test_business_authority_paths.py::test_compatible_business_writers_share_authority_and_revision[postgres]",
+    "tests/test_production_studios.py::test_restricted_production[False]",
+    "tests/test_production_studios.py::test_predecessor_can_still_serve_approved_v1"
+   ],
+   "new": [],
+   "still": [
+    "tests/test_business_authority_paths.py::test_compatible_business_writers_share_authority_and_revision[postgres]",
+    "tests/test_production_studios.py::test_restricted_production[False]",
+    "tests/test_production_studios.py::test_predecessor_can_still_serve_approved_v1"
+   ],
+   "gone": []
+  },
+  "journeys": {
+   "browser_files": 45,
+   "server_files": 8,
+   "runnable_files": 37,
+   "journey_collected": 56,
+   "files_with_tests": 33
+  },
+  "lab_journeys": {
+   "jl_passed": 49,
+   "jl_failed": 3,
+   "jl_skipped": 4,
+   "jl_started": "15:02",
+   "jl_ended": "15:10",
+   "jl_seconds": "477,59",
+   "jl_skipped_places": 4,
+   "failed": [
+    "tests/browser_storyboard_workforce.py::test_staff_read_checked_content_handoff",
+    "tests/browser_strategy_handoff.py::test_content_handoff_in_staff_studio",
+    "tests/browser_workspace_focus.py::test_campaign_focus_and_navigation[sqlite]"
+   ],
+   "skipped_at": [
+    [
+     "tests/browser_strategy_benchmark.py",
+     "149",
+     1
+    ],
+    [
+     "tests/browser_strategy_model_return.py",
+     "109",
+     1
+    ],
+    [
+     "tests/browser_strategy_qa_share.py",
+     "30",
+     1
+    ],
+    [
+     "tests/browser_strategy_stability.py",
+     "79",
+     1
+    ]
+   ]
+  },
+  "shards": {
+   "shard_passed": 44,
+   "shard_skipped": 10,
+   "shard_failed": 2,
+   "shard_started": "14:12",
+   "shard_ended": "14:18",
+   "shard_seconds": 1264.09,
+   "list": [
+    {
+     "passed": 12,
+     "failed": 0,
+     "skipped": 4,
+     "seconds": 307.07
+    },
+    {
+     "passed": 8,
+     "failed": 1,
+     "skipped": 3,
+     "seconds": 347.52
+    },
+    {
+     "passed": 10,
+     "failed": 1,
+     "skipped": 2,
+     "seconds": 264.43
+    },
+    {
+     "passed": 14,
+     "failed": 0,
+     "skipped": 1,
+     "seconds": 345.07
+    }
+   ]
+  },
+  "files_since": [
+   "docs/AMC-AUTO-DEV-ARCHIVE.md",
+   "docs/AMC-AUTO-DEV-LEDGER.md",
+   "docs/AMC-AUTO-DEV-LESSONS.md",
+   "docs/IMPLEMENTATION_STATUS.md",
+   "docs/INFLUENCE-OPERATIONS.md",
+   "docs/PR9-TRACEABILITY.md"
+  ]
+ },
+ "next_run": 115,
+ "next_item": "AD-59",
+ "next_review_no": 14,
+ "next_r32": 131,
+ "remarks": {
+  "total": 7,
+  "edited": [
+   "R1",
+   "R3"
+  ],
+  "kept": [
+   "N1",
+   "N2",
+   "N3",
+   "R2",
+   "R4"
+  ],
+  "verdicts": {
+   "R1": "R1  ledger line 369, section 11 (not protected), risk row \"| Bộ test đầy đủ trên PostgreSQL mất khoảng 51 phút ... |\" - HOLDS: run 113 measured 3843,49 s pytest / 3857 s wall (about 64 minutes). EDIT in run 114: 51 -> 64 minutes, 3042 -> 3857 s with the earlier 3042 s kept, and the rerun of run 113 added to the mitigation cell.",
+   "R2": "R2  ledger line 17, section 0, «Lượt trước» row, \"Sổ đọc trọn bởi một tác tử chỉ đọc (520 dòng bọc)\" - true as a record of run 113 (the ledger had 520 wrapped lines at ec7f755); the row is replaced by the text of run 114 in this run. NO EDIT.",
+   "R3": "R3  ledger line 376, section 11 (not protected), risk row \"| Quy tắc hai giờ của khóa ... |\" - \"tác tử chỉ đọc đọc sổ ở nền\" is grammatical (the read-only agent + reads the ledger) but reads as a doubled word. EDIT in run 114: \"lúc chờ tác tử chỉ đọc đang đọc sổ ở nền\"; the 78-minute hold of run 113 added (no stall).",
+   "R4": "R4  ledger line 384, section 11, blocker row with 4 cells for 5 columns - known since the full read of run 108 (acknowledged in the checkpoint); which cell is missing is not known, so the row stays; owner item. NO EDIT.",
+   "N1": "N1  counters, ledger lines 30, 31, 35: locked 113 = progress 111 + failed 2 counts the review-only run 107 as progress; the ra-32 counter (14) does not count it - by the rule written in the third cell of its own row (\"review 8 không đổi số này\"). The «Việc kế» sentence \"sau tám lượt có khóa kể từ review lần thứ 12\" counts inclusive (runs 99 to 106). Two counters with the same words on two rules: reported to the owner as a wording observation. NO EDIT.",
+   "N2": "N2  ledger line 280, section 9, ra 32 #3 record \"1212 phút ... trung bình 38\" (1212 / 31 = 39,1) - a locked review record, listed as known since then. NO EDIT.",
+   "N3": "N3  «Kiểm thử» (line 403) and «Sàn test» (line 21) name runs 102, 109 and 110 by a time that differs from the «Kế tiếp» labels (02:43, 09:16, 10:31) - the wording class reported since run 106 (one run carrying several time labels). NO EDIT in this run; run 114 writes its own labels as \"lượt 114\" together with the lock time and the write time."
+  },
+  "source": "C:\\Users\\PC\\Documents\\Codex\\2026-11-23\\o\\outputs\\AMC-STRATEGY-PROVENANCE-01\\tmp\\r114-remarks.txt",
+  "report": "C:\\Users\\PC\\Documents\\Codex\\2026-11-23\\o\\outputs\\AMC-STRATEGY-PROVENANCE-01\\tmp\\r114-ledger-read.txt",
+  "memory": "Seven remarks of the reader, each located by command (r114_remarks.py -> r114-remarks.json, contexts r114-ctx-w.txt): two held and are edited in run 114 (risk row of section 11 with 51 minutes / 3042 s; the phrase reading as a doubled word in the risk row of the two-hour rule); five are history true when written, a known blocker row (4 cells for 5 columns) or a definition written in the counter's own cell."
+ },
+ "old_duration": {
+  "old_minutes": 51,
+  "old_seconds": 3042
+ },
+ "stall": {
+  "last_file_before": "r114.py",
+  "last_write_before": "16:05:26",
+  "first_command_after": "22:12:05",
+  "minutes": 366,
+  "repo_at_the_return": {
+   "branch": "main",
+   "head": "70830ea",
+   "dirty": 0,
+   "lock_present": false
+  },
+  "cause": "two queued arrivals of the scheduled prompt reached the turn while it was running; the turn resumed about six hours later; no lock was held in between"
+ },
+ "agent_meta": "C:\\Users\\PC\\Documents\\Codex\\2026-11-23\\o\\outputs\\AMC-STRATEGY-PROVENANCE-01\\tmp\\r114-agent-meta.json",
+ "agent_meta_first": "C:\\Users\\PC\\Documents\\Codex\\2026-11-23\\o\\outputs\\AMC-STRATEGY-PROVENANCE-01\\tmp\\r114-agent-meta-first.json",
+ "helper_meta": "C:\\Users\\PC\\Documents\\Codex\\2026-11-23\\o\\outputs\\AMC-STRATEGY-PROVENANCE-01\\tmp\\r114-helper-meta.json",
+ "archive_block": 29
+}

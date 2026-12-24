@@ -1,0 +1,219 @@
+{
+  "run": 132,
+  "label": "AD-61c",
+  "item_code": "AD-61",
+  "at": "20:57",
+  "day": "18/12/2026",
+  "write_day": "18/12/2026",
+  "shape": "item",
+  "has_item": true,
+  "head": "40b689d",
+  "prev": "cef150e",
+  "files_item": [
+    "tests/test_support_desk.py"
+  ],
+  "tests_item": [
+    "tests/test_support_desk.py::test_the_audit_listing_of_a_tenant_holds_the_events_of_that_tenant_only",
+    "tests/test_support_desk.py::test_at_the_database_the_owner_of_another_tenant_reads_no_audit_event_of_this_tenant"
+  ],
+  "requirement": "8 (T-06, phần hai)",
+  "lock": "item=AD-61\nstarted=2026-12-18T20:45:00",
+  "lock_day": "2026-12-18",
+  "lock_at": "20:45",
+  "gap": 238,
+  "prev_release": "16:46:43",
+  "calls": {
+    "before": 0,
+    "after": 0,
+    "used": 0
+  },
+  "app": {
+    "enabled": 1,
+    "status": "active",
+    "checked": "20:45"
+  },
+  "counters_before": [
+    131,
+    129,
+    2,
+    45,
+    0,
+    0
+  ],
+  "counters_after": [
+    132,
+    130,
+    2,
+    45,
+    1,
+    1
+  ],
+  "tally_delta": 0,
+  "items": {
+    "total": 62,
+    "done": 26,
+    "tally": {
+      "DONE": 26,
+      "OPEN": 32,
+      "BLOCKED-OWNER": 3,
+      "IN_PROGRESS": 1
+    }
+  },
+  "schedule": {
+    "next_review_run": 139,
+    "next_r32": 163,
+    "review_clause": "asserted, not moved",
+    "lich_clause": "review 8 gần nhất ở đầu lượt 16:46 ngày 18/12/2026 (lần thứ 16), lần thứ 17 mở ở đầu lượt 139 (mỗi lượt thất bại hoặc không có khóa dời thêm một lượt); lần rà 32 gần nhất ở đầu lượt 16:46 ngày 18/12/2026 (lần thứ tư), lần kế ở đầu lượt 163 (mỗi lượt thất bại hoặc không có khóa dời thêm một lượt)"
+  },
+  "item": {
+    "sqlite": [
+      2,
+      2
+    ],
+    "sqlite_passed": 2,
+    "sqlite_skipped": 2,
+    "sqlite_seconds": "3.57",
+    "lab": [
+      4
+    ],
+    "lab_passed": 4,
+    "lab_seconds": "8,53",
+    "kills": 3,
+    "total_mut": 3,
+    "controls_green": 2,
+    "floor_collected": 1329,
+    "floor_passed": 803,
+    "floor_skipped": 526,
+    "floor_failed": 0,
+    "floor_subtests": 43,
+    "floor_delta": 4,
+    "default_seconds": "620,50",
+    "mutations": {
+      "killed": 3,
+      "total": 3,
+      "controls_green": 2,
+      "controls_total": 2,
+      "classes": {
+        "policy_open": 1,
+        "policy_dropped": 1,
+        "route": 1
+      },
+      "log": "AD-61c-mut-lab-1.log"
+    },
+    "floor": {
+      "collected": 1329,
+      "passed": 803,
+      "skipped": 526,
+      "subtests": 43,
+      "delta": 4,
+      "delta_passed": 2,
+      "delta_skipped": 2,
+      "old": [
+        1325,
+        801,
+        524,
+        43
+      ],
+      "old_head": "45abeb3"
+    },
+    "new_functions": 2,
+    "matrix_rows": 2
+  },
+  "read": {
+    "ad59_closed_run": 129,
+    "pg_rerun_run": 128,
+    "pg_rerun_from": "04:56",
+    "pg_rerun_to": "05:47",
+    "pg_rerun_day": "18/12/2026",
+    "pg_rerun_tree": "b17a914",
+    "hold_total": 1212,
+    "hold_progressive": 1148,
+    "hold_idle_run": 71,
+    "hold_idle_minutes": 62,
+    "hold_gap": 2
+  },
+  "repairs": {
+    "count": 3,
+    "vk_tail": "đề xuất G-10 chờ chủ dự án; `AD-61` đang làm, phần nào phụ thuộc đề xuất đó thì ghi rõ là chờ chủ dự án (sửa ở lượt 132 theo bản đọc trọn sổ: câu cũ «`AD-61` xếp sau nhóm đó trừ khi chủ dự án đổi» hết đứng từ khi hạng mục bắt đầu làm).",
+    "risk_saa05": "AD-59 mở ở mục 7 cho phần ngoài tín hiệu nghiệm thu của module và đóng ở mức L3 trong lab ở lượt 129 (sửa ở lượt 132 theo bản đọc trọn sổ: câu cũ còn nói «còn mở» dù cùng dòng đã ghi lần đóng)",
+    "risk_docker": "bộ PostgreSQL đầy đủ chạy lại trên lab dựng lại ở lượt 128 (04:56 đến 05:47 ngày 18/12/2026 trên cây `b17a914`; số đo ở dòng «Bộ đầy đủ có PostgreSQL» và ở checkpoint; sửa ở lượt 132 theo bản đọc trọn sổ: câu cũ «chưa chạy lại trên lab mới» hết đứng)",
+    "carried_new_report": "hai quy ước đếm khác nhau của cửa sổ review (bộ đếm «từ review 8» không kể lượt viết review, «Phạm vi» của khối review kể lượt đó — cùng một mốc mở, không được trộn khi viết review)."
+  },
+  "reader": {
+    "lines": 428,
+    "tokens": 1487063,
+    "tools": 39
+  },
+  "agents": {
+    "reader": {
+      "tokens": 1487063,
+      "tool_uses": 39,
+      "requests": 19
+    }
+  },
+  "carried_reports": {
+    "dup_ad070809": [
+      2,
+      2,
+      2
+    ],
+    "dup_ad575860": [
+      2,
+      2,
+      2
+    ],
+    "dup_stage": 2,
+    "sqlite_hd": 0,
+    "pg_sentence": 1,
+    "pg_rerun_run": "113",
+    "streak_sentence": 1
+  },
+  "blocker": {
+    "bad": 10,
+    "cells": 4
+  },
+  "decisions_ad59_before": 32,
+  "grown": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 557,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 489,
+    "11": 354,
+    "12": 0,
+    "13": 0,
+    "14": 389,
+    "15": 377
+  },
+  "total_growth": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 557,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 489,
+    "11": 354,
+    "12": 0,
+    "13": 0,
+    "14": 389,
+    "15": 377
+  },
+  "field10_len": 488,
+  "field11_len": 353,
+  "next_run": 133,
+  "next_review_run": 139,
+  "next_r32": 163,
+  "ordinal_after": 11,
+  "ordinal_after_words": "mười một",
+  "clone_dirs_tmp": 285,
+  "lesson": "không có dòng bài học mới ở lượt này"
+}

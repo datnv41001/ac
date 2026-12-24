@@ -1,0 +1,133 @@
+{
+ "tag": "r38",
+ "log_prefix": "AD-05r",
+ "item": "AD-05",
+ "run": 38,
+ "test_file": "tests/test_body_identifier_inventory.py",
+ "brief_heading": "### AD-05 · Viết phép thử âm còn thiếu theo ma trận của AD-04, sửa lỗi lộ ra",
+ "numbers_below": 60,
+ "codes": [
+  404,
+  201,
+  200,
+  409,
+  500,
+  422,
+  412,
+  410,
+  403,
+  42501
+ ],
+ "expect": {
+  "head": "83bdb35",
+  "record_commit_before": "fa6daae",
+  "code_commit": "83bdb35",
+  "code_commit_before": "294460d",
+  "default": {
+   "passed": 667,
+   "skipped": 370,
+   "subtests": 43
+  },
+  "floor_before": {
+   "old_passed": 666,
+   "old_skipped": 370,
+   "old_collected": 1036
+  },
+  "new": {
+   "functions": 1,
+   "passed_added": 1,
+   "skipped_added": 0
+  },
+  "postgres": {
+   "log": "AD-05r-postgres.log",
+   "passed": 1
+  },
+  "arms": {
+   "L": {
+    "log": "AD-05r-sqlite.log",
+    "passed": 1,
+    "failed": 0
+   }
+  },
+  "items": [
+   55,
+   13,
+   38,
+   1,
+   3
+  ]
+ },
+ "facts": {
+  "remaining": 7,
+  "partial": 1,
+  "swept": 19,
+  "review8_run": 42,
+  "operations": 80,
+  "with_body": 68,
+  "first_with_ids": 24,
+  "second_with_ids": 28,
+  "missed": 4,
+  "sandbox_fields": 12,
+  "desk_fields": 6,
+  "untested_fields": 9
+ },
+ "matrix": [
+  "Kiểm kê lại của lượt {T[run]}: đọc trực tiếp {X[operations]} thao tác ghi và mô hình pydantic của thân, kể cả hợp kiểu (cùng tiêu chí tên trường kết thúc bằng `id` hoặc `_ids` với kiểm kê đầu tiên): {X[with_body]} thao tác có thân JSON, {X[second_with_ids]} thao tác có mã trong thân, trong khi kiểm kê lập từ schema OpenAPI ghi {X[first_with_ids]}. Bốn route bị bỏ sót: `sandbox/commands` ({X[sandbox_fields]} trường mã), `business-desk/<role>/decisions` ({X[desk_fields]}), `studio/production/<pid>/submissions` (`request_id`, `visit_id`) và `marketing/clarifications/propose` (`workspace_brief_id`). Danh sách {X[second_with_ids]} route được ghim trong `{TEST}`: route mới có mã trong thân làm phép thử đỏ cho tới khi được quét hoặc có lý do ghi rõ (đã kiểm: thêm một route trong bộ nhớ thì phép thử báo route mới, log `AD-05r-diag.log`). Trạng thái dòng 3 theo kiểm kê mới: {X[swept]} thao tác đạt trọn, một không áp dụng, một quét một phần (`sandbox/commands`: mới thử `plan_id`, `request_id` và `action_id` với mã không tồn tại; chưa thử {X[untested_fields]} trường còn lại và mã hành động thật của campaign khác), còn {X[remaining]} thao tác chưa quét: năm thao tác sản xuất studio, `clarifications/propose`, `business-desk/<role>/decisions`. Số của lượt 37 ghi «hai mươi thao tác đạt» có tính cả route quét một phần.",
+  ""
+ ],
+ "floor": "Mặc định (SQLite): chạy lại ở lượt {at} ngày {T[today]} trên cây `{C[code]}` (thêm {S[functions]} phép thử của `{TEST}`, không đổi tệp dưới `app/`): {D[collected]} phép thử thu thập, {D[passed]} đạt, {D[skipped]} bỏ qua, 0 lỗi, 0 xfail, {D[subtests]} subtest đạt ({sec} s). So với sàn trước đó ({OLD[old_passed]} đạt, {OLD[old_skipped]} bỏ qua): thêm {S[passed_added]} phép thử đạt của tệp mới, số bỏ qua không đổi vì phép thử này không dùng fixture `api`; phép thử ghim danh sách route nhận mã từ thân, chạy một lần trên cả hai nhánh (lab: {P[passed]} đạt). Lý do ghi ở trường 11 của phiếu AD-05.",
+ "swaps": [
+  {
+   "prefix": "| Milestone |",
+   "old": "lệnh sandbox và cổng dịch vụ dispatch của dòng 3 có phép thử từ lượt 13:32: plan của tenant khác và hành động không có trong campaign này không dùng được ở đây, đạt trên SQLite và PostgreSQL lab) |",
+   "new": "lệnh sandbox và cổng dịch vụ dispatch của dòng 3 có phép thử từ lượt 13:32: plan của tenant khác và hành động không có trong campaign này không dùng được ở đây, đạt trên SQLite và PostgreSQL lab; kiểm kê lại ở lượt {at} ghi {X[second_with_ids]} route nhận mã từ thân và danh sách này được ghim trong một phép thử của bộ mặc định) |"
+  },
+  {
+   "prefix": "| Lịch |",
+   "old": "Ba mươi bảy lượt định kỳ có tiến triển tính đến lượt này; mười lượt không có khóa; review 8 gần nhất ở đầu lượt 10:49 ngày 12/12/2026, review kế tiếp sau năm lượt có tiến triển nữa",
+   "new": "Ba mươi tám lượt định kỳ có tiến triển tính đến lượt này; mười lượt không có khóa; review 8 gần nhất ở đầu lượt 10:49 ngày 12/12/2026, review kế tiếp sau bốn lượt có tiến triển nữa"
+  },
+  {
+   "prefix": "| AD-05 |",
+   "old": "đạt trên SQLite và PostgreSQL lab; còn 4 thao tác của dòng 3 theo kiểm kê (sản xuất studio), việc kiểm kê lại 56 route ghi được ghi không có mã trong thân (phát hiện ở lượt này), phần dở của dòng 8",
+   "new": "đạt trên SQLite và PostgreSQL lab; lượt {at} ngày {T[today]}: kiểm kê lại ghi {X[second_with_ids]} route nhận mã từ thân và danh sách này được ghim trong `{TEST}` (`{C[code]}`); còn {X[remaining]} thao tác của dòng 3 chưa quét (năm thao tác sản xuất studio, `clarifications/propose`, `business-desk/<role>/decisions`), một thao tác quét một phần (`sandbox/commands`), phần dở của dòng 8"
+  },
+  {
+   "prefix": "| Kiểm thử |",
+   "old": "Mặc định 1036 phép thử trên SQLite: 666 đạt, 370 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (lượt 13:32 ngày 12/12/2026, cây `294460d`;",
+   "new": "Mặc định {D[collected]} phép thử trên SQLite: {D[passed]} đạt, {D[skipped]} bỏ qua, 0 lỗi, 0 xfail, {D[subtests]} subtest đạt (lượt {at} ngày {T[today]}, cây `{C[code]}`;"
+  },
+  {
+   "prefix": "| Kế tiếp |",
+   "old": "M3: AD-05 tiếp tục (kiểm kê lại 56 route ghi được ghi không có mã trong thân, rồi 4 thao tác còn lại của dòng 3 theo kiểm kê, rồi phần dở của dòng 8",
+   "new": "M3: AD-05 tiếp tục ({X[remaining]} thao tác còn lại của dòng 3 chưa quét và phần dư của `sandbox/commands`, rồi phần dở của dòng 8"
+  }
+ ],
+ "replace": {
+  "| Hạng mục đang làm |": "| Hạng mục đang làm | `AD-05` đang làm (IN_PROGRESS) từ lượt 00:25 ngày 12/12/2026. Lượt này: kiểm kê lại các route nhận mã định danh từ thân yêu cầu, đọc trực tiếp route và mô hình pydantic kể cả hợp kiểu: {X[second_with_ids]} route có mã trong thân (kiểm kê cũ ghi {X[first_with_ids]}); bốn route bị bỏ sót: `sandbox/commands`, `business-desk/<role>/decisions`, `studio/production/<pid>/submissions`, `marketing/clarifications/propose`. Danh sách {X[second_with_ids]} route được ghim trong `{TEST}` (`{C[code]}`), một phép thử của bộ mặc định; không có phép thử âm mới trong lượt này. Việc dang, làm tiếp theo thứ tự rủi ro: {X[remaining]} thao tác chưa quét của dòng 3 (`clarifications/propose` và `business-desk/<role>/decisions` trước, rồi năm thao tác sản xuất studio), phần dư của `sandbox/commands` (chín trường mã chưa thử, mã hành động thật của campaign khác); phần dở của dòng 8 (các router ngoài `app/main.py`, phản hồi 422 của route ngoài xác thực); nhánh «khối đúng được chấp nhận» của chính sách; các đường workforce còn lại của dòng 4 và dòng 7; các đường duyệt khác của dòng 2; phần ghi tri thức giữa hai tenant. `AD-35` chờ chủ dự án (AD-49, cách đọc câu cổng) |",
+  "| Việc kế |": "| Việc kế | `AD-05` theo thứ tự rủi ro đã ghi ở review lần thứ ba và lần thứ tư (lưu trữ phần A), danh sách đã sửa theo kiểm kê lại của lượt {started} (tệp `body-id-routes-v2.json` trong thư mục `$W/evidence/AD-05/`): (1) {X[remaining]} thao tác chưa quét của dòng 3, hai route đứng riêng trước rồi nhóm sản xuất studio: (a) `…/business-workspace/marketing/clarifications/propose` (thân `Selection` và `Proposal`, `workspace_brief_id`; handler `app/c3_clarification.py`, phép thử có sẵn `tests/test_c3_clarification.py`); (b) `…/campaigns/<campaign_id>/business-desk/<role>/decisions` (thân `Sales`, `Consultation`, `AppointmentDecision`, `Feedback`; các trường `plan_id`, `request_id`, `rfq_id`, `appointment_id`, `entity_id`, `assignee_id`; handler `app/campaign_role_desk.py`, phép thử có sẵn `tests/test_business_authority_paths.py`); (c) nhóm sản xuất studio, năm thao tác dưới `…/deliverables/<did>/studio/production/`: `<pid>/visits` và `<pid>/submissions` (thân `Visit`, `ContractSubmit` và `Submit`; qua `production_studios.intake`: `visit_id` phải là lượt mở trang của chính người gọi và của gói landing này, 409), `<pid>/storyboard-distributions` (thân `Commission`: `storyboard_document_id` tra trong tenant rồi bắt cùng campaign, khách và nhãn hiệu với landing, 404; lệch `expected_run_id` thì 412), `<pid>/storyboard-distributions/<ident>/visits` và `<ident>/submissions`; fixture nặng (`pool` của `tests/test_registry.py`, cần `AMC_MIGRATION_DSN` của lab PostgreSQL; `tests/test_storyboard_distribution.py`, `tests/test_production_studios.py`), nên đọc fixture trước và dùng đột biến trong bộ nhớ nếu fixture cần adapter. (2) phần dư của `sandbox/commands`: chín trường chưa thử (`deliverable_id`, `rfq_id`, `session_id`, `appointment_id`, `assignee_id`, `package_id`, `product_id`, `proposal_id`, `review_id`) và mã hành động thật của campaign khác. (3) phần dở của dòng 8: các router ngoài `app/main.py`, phản hồi 422 của route ngoài xác thực; (4) bổ sung của phép thử ở cấp SQL: nhánh «khối đúng được chấp nhận» của chính sách `review_plan_context`, cần một run đã lưu có commission; (5) các đường workforce còn lại của dòng 4 và dòng 7 (registry binding, DAG); (6) các đường duyệt khác của dòng 2 và phần ghi tri thức giữa hai tenant. Sau (1) đến (3): đối chiếu năm tiêu chí của M3 ở mục 9, viết báo cáo đóng M3 nêu dòng nào còn thiếu và vì sao. Mỗi nhóm: đọc kiểm tra trong handler trước, từ chối ở mọi thao tác của nhóm, một phép đối chứng dương cho mỗi loại thân yêu cầu, chạy trên SQLite và PostgreSQL lab, hoặc ghi lý do vì sao một nhánh không áp dụng. Kiểm đột biến: `$W/tmp/code_mutate.py` với một tệp JSON, nằm trên đường được thử; nếu fixture của phép thử cần adapter thì đột biến trong bộ nhớ theo mẫu `$W/tmp/_diag_handoff.py`; đọc xem đỏ ở dòng nào trước khi ghi; không chạy đột biến bằng tệp khi bộ mặc định đang chạy. Route mới có mã trong thân làm `{TEST}` đỏ: khi đó quét route đó hoặc ghi lý do rồi mới sửa danh sách ghim. Nếu chủ dự án duyệt G-8: soạn phiếu ở mục 8 cho đề tài đầu tiên của AD-20 rồi dành trọn một lượt cho đề tài đó. Khâu chốt: `$W/tmp/test_run_close.py` với một tệp đặc tả JSON (mẫu `$W/tmp/r38.json`, quét bằng `$W/tmp/spec_scan.py`); văn bản sàn test phải giữ câu kết «Lý do ghi ở trường 11 của phiếu AD-05.»; `$W/tmp/run_close.py` với script của lượt cho lượt có review (mẫu `$W/tmp/r34.py`); chạy `--dry` và đọc bản xem trước rồi mới ghi. Bài học chỉ ghi khi đổi được hành động của lượt sau. Sau khi đổi `app/` hay `migrations/` thì chạy `auto_runtime_lock.py check` rồi `append --reason` trước phép thử phụ thuộc adapter, và nhánh PostgreSQL của các tệp liên quan. Lab: nếu máy khởi động lại giữa hai lượt thì đầu lượt phải `up` rồi `migrate` (hai container chạy với `--rm`). Không bao giờ để lệnh `env` đứng một mình trên một dòng (xảy ra một lần ở lượt 31). Dòng 6 chờ AD-52, dòng 5 chờ bộ nhận webhook. Chờ chủ dự án: XD-02 (đã đủ giá; chọn phương án; nếu D hoặc E thì khóa API, ngân sách, dữ liệu rời máy), AD-49, AD-50, AD-51, AD-52, AD-35 (hai brief, cách đọc câu cổng), đề xuất G-7 và đề xuất G-8. Kế thừa: AD-44 (chạy lại ba phép thử trên một cơ sở dữ liệu trống ở lược đồ 27); `tests/check_*` với lược đồ 27 (AD-41); thứ tự nâng cấp (AD-45). |",
+  "| Lượt trước |": "| Lượt trước | Lượt định kỳ 2026-12-12, {started} đến {at}: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này), không có phép thử âm mới. Kiểm kê lại các route nhận mã định danh từ thân yêu cầu bằng cách đọc trực tiếp route và mô hình pydantic, kể cả hợp kiểu: {X[operations]} thao tác ghi, {X[with_body]} có thân JSON, {X[second_with_ids]} có mã trong thân; kiểm kê cũ (schema OpenAPI) ghi {X[first_with_ids]}. Bốn route bị bỏ sót: `sandbox/commands`, `business-desk/<role>/decisions`, `studio/production/<pid>/submissions`, `marketing/clarifications/propose`. Danh sách {X[second_with_ids]} route được ghim trong `{TEST}` (`{C[code]}`), một phép thử của bộ mặc định; kiểm bằng cách thêm một route trong bộ nhớ: phép thử báo route mới. Trạng thái dòng 3 theo kiểm kê mới: {X[swept]} thao tác đạt trọn, một không áp dụng, một quét một phần (`sandbox/commands`), còn {X[remaining]} thao tác chưa quét. Không sửa mã sản phẩm. Bộ mặc định trên cây `{C[code]}`: {D[collected]} thu thập, {D[passed]} đạt, {D[skipped]} bỏ qua, 0 lỗi, {D[subtests]} subtest đạt ({sec} s); phép thử mới: SQLite {L[passed]} đạt ({Lsec} s), lab {P[passed]} đạt ({psec} s) |",
+  "**Checkpoint cho lượt kế": "**Checkpoint cho lượt kế (ghi lúc {at} ngày {T[today]}).** Việc ưu tiên: `AD-05`, {X[remaining]} thao tác chưa quét của dòng 3 theo kiểm kê mới, bắt đầu bằng `marketing/clarifications/propose` và `business-desk/<role>/decisions`, rồi nhóm sản xuất studio; khóa lượt kế lấy bằng mã `AD-05`. Bắt đầu bằng: dòng «Việc kế», mục 9, trường 6 và 15 của phiếu AD-05 ở mục 8, phần «Dòng thêm bởi AD-05» trong `docs/AMC-SECURITY-NEGATIVE-TEST-MATRIX.md`, danh sách route trong `tests/test_body_identifier_inventory.py`. Việc kế: đọc kiểm tra trong handler trước khi viết; không gọi mô hình. Review quản trị 8 mở ở lượt {X[review8_run]}; số liệu của các review lấy bằng script (thời gian theo dòng nhật ký, số commit và loại theo đường dẫn chạm vào), không chép tay; mẫu script: `$W/tmp/r34_facts.py`; đối chiếu hai dòng đếm ở mục 0 trước khi viết. Khâu chốt của lượt thêm phép thử: `$W/tmp/test_run_close.py` với một tệp đặc tả JSON (mẫu `$W/tmp/r38.json`), chạy `--dry` trước; tệp khóa che token lấy từ đầu ra của `run-status` (lọc dòng token), không lấy từ đầu ra của `run-begin`; kiểm đột biến dùng `$W/tmp/code_mutate.py` với một tệp JSON, nằm trên đúng đường được thử và phải làm đỏ ở dòng từ chối, hoặc đột biến trong bộ nhớ khi fixture cần adapter (mẫu `$W/tmp/_diag_handoff.py`); không chạy đột biến bằng tệp khi bộ mặc định đang chạy. Chạy ruff, phép thử nhắm tới trên SQLite và PostgreSQL lab, bộ mặc định khi có thay đổi mã. Không có thao tác dang dở trong repo; cây sạch sau commit ghi sổ. Lab: `amc-auto-pg` đang chạy (dựng lại ở lượt 09:46 với tệp env mới, lược đồ 27), `amc-auto-model` không chạy; nếu máy khởi động lại nữa thì đầu lượt phải `up` rồi `migrate`. Cảnh báo giữ lại: không để lệnh `env` đứng một mình, nó in toàn bộ biến môi trường gồm cả giá trị mật. Fingerprint runtime `APPROVED`. Bài học cần giữ: đọc ở [`AMC-AUTO-DEV-LESSONS.md`](AMC-AUTO-DEV-LESSONS.md); khâu chốt dùng `$W/tmp/run_close.py` hoặc `$W/tmp/test_run_close.py`, không viết công cụ chốt mới. Điều kiện cần kiểm đầu lượt: `backup\\HEAD.txt` bằng `git rev-parse HEAD`. Điều kiện vận hành: đối chiếu dòng «Lịch» với thực tế; nếu ứng dụng báo tạm dừng mà không có lượt nào tới thì báo chủ dự án, không tự tạo lịch mới."
+ },
+ "counters": [
+  38,
+  38,
+  0,
+  10,
+  4,
+  5,
+  "Sau review quản trị lần thứ tư; review gần nhất ở đầu lượt 10:49 ngày 12/12/2026"
+ ],
+ "brief": {
+  "6. Scope": "Tiến độ ở lượt {at} ngày {T[today]}: kiểm kê lại ghi {X[second_with_ids]} route nhận mã từ thân (kiểm kê cũ: {X[first_with_ids]}); danh sách được ghim trong `{TEST}` ({S[functions]} phép thử, commit `{C[code]}`); không có phép thử âm mới. Còn {X[remaining]} thao tác chưa quét của dòng 3 (năm thao tác sản xuất studio, `marketing/clarifications/propose`, `business-desk/<role>/decisions`), phần dư của `sandbox/commands` (chín trường mã chưa thử), phần dở của dòng 8, nhánh «khối đúng được chấp nhận» ở cấp SQL, các đường workforce còn lại của dòng 4 và dòng 7, các đường duyệt khác của dòng 2 và phần ghi tri thức giữa hai tenant.",
+  "10. Acceptance criteria": "Làm rõ ở lượt {at} theo kiểm kê lại: dòng 3 có {X[second_with_ids]} thao tác nhận mã từ thân; đạt trọn {X[swept]} thao tác, một không áp dụng, một quét một phần (`sandbox/commands`), chưa quét {X[remaining]} thao tác. Số «hai mươi thao tác đạt» ghi ở lượt 13:32 có tính cả route quét một phần. Chưa đạt tiêu chí «mọi dòng thiếu có phép thử».",
+  "11. Test requirements": "Phép thử mới của lượt {at} không tăng số bỏ qua: `{TEST}` không dùng fixture `api`, chạy một lần trên cả hai nhánh: SQLite {L[passed]} đạt ({Lsec} s), lab {P[passed]} đạt ({psec} s). Đây là phép ghim kiểm kê, không phải phép thử âm, nên không có đột biến; kiểm nó bằng cách thêm một route có mã trong thân vào ứng dụng trong bộ nhớ: phép thử báo route mới (log `AD-05r-diag.log`).",
+  "14. Required evidence": "Thêm ở lượt {at}: `$W/logs/AD-05r-inventory.log` (so sánh hai kiểm kê), `AD-05r-diag.log`, `AD-05r-sqlite.log`, `AD-05r-postgres.log`, `AD-05r-ruff.log`, `AD-05r-default.log`; `$W/evidence/AD-05/` giữ `body-id-routes-v2.json` (kiểm kê mới) và bản sao của `r38_inventory.py`, `r38_make_test.py`, `r38_diag_inventory.py`, `r38_fix_spec_braces.py`, `r38_fix_spec_text.py` và `r38.json`.",
+  "15. Stop, rollback, handoff": "Bàn giao từ lượt {at}: AD-05 giữ IN_PROGRESS; lượt kế làm {X[remaining]} thao tác chưa quét của dòng 3, bắt đầu bằng `clarifications/propose` và `business-desk/<role>/decisions`, rồi nhóm sản xuất studio, rồi phần dư của `sandbox/commands`; lab đang chạy (dựng lại ở lượt 09:46 với tệp env mới, lược đồ 27), container mô hình không chạy; review quản trị 8 mở ở lượt {X[review8_run]}."
+ },
+ "journal": "| 2026-12-12, {started} đến {at} | AD-05 | `AD-05` giữ IN_PROGRESS; không có phép thử âm mới. Kiểm kê lại các route nhận mã định danh từ thân yêu cầu bằng cách đọc trực tiếp route và mô hình pydantic, kể cả hợp kiểu: {X[operations]} thao tác ghi, {X[second_with_ids]} có mã trong thân (kiểm kê cũ ghi {X[first_with_ids]}). Bốn route bị bỏ sót: `sandbox/commands`, `business-desk/<role>/decisions`, `studio/production/<pid>/submissions`, `marketing/clarifications/propose`. Danh sách {X[second_with_ids]} route được ghim trong `{TEST}` (`{C[code]}`), một phép thử của bộ mặc định; kiểm bằng cách thêm một route trong bộ nhớ: phép thử báo route mới. Trạng thái dòng 3 theo kiểm kê mới: {X[swept]} đạt trọn, một không áp dụng, một quét một phần, còn {X[remaining]} chưa quét. Không gọi mô hình (container mô hình không chạy). Khâu chốt dùng script chung `test_run_close.py` với tệp đặc tả `r38.json`. | `{C[code]}` (phép thử), commit ghi sổ của lượt này | Bộ mặc định trên cây `{C[code]}`: {D[collected]} thu thập, {D[passed]} đạt, {D[skipped]} bỏ qua, 0 lỗi, 0 xfail, {D[subtests]} subtest đạt ({sec} s); phép thử mới: SQLite {L[passed]} đạt ({Lsec} s), lab {P[passed]} đạt ({psec} s); `$W/logs/AD-05r-*` | Lượt kế: {X[remaining]} thao tác chưa quét của dòng 3 (`clarifications/propose`, `business-desk/<role>/decisions`, năm thao tác sản xuất studio), rồi phần dư của `sandbox/commands`; rồi phần dở của dòng 8 |",
+ "measure": "| Bộ mặc định, cây `{C[code]}`, lượt {at} ngày {T[today]} | {D[passed]} đạt, {D[skipped]} bỏ qua, 0 lỗi, 0 xfail, {D[subtests]} subtest đạt ({sec} s); thu thập {D[collected]}. `{TEST}` (phép ghim kiểm kê): SQLite {L[passed]} đạt ({Lsec} s), lab {P[passed]} đạt ({psec} s); route mới thêm trong bộ nhớ được báo |",
+ "lessons": [
+  "Kiểm kê từ cấu trúc dùng cho việc khác thì phải kiểm lại bằng một con số đã biết trước khi tin: kiểm kê route nhận mã từ thân đọc qua schema OpenAPI thì route có thân là hợp kiểu bị ghi là không có mã. Lập lại bằng cách đọc trực tiếp route và mô hình, đối chiếu tổng số thao tác với số đã biết, rồi ghim danh sách vào một phép thử của bộ mặc định để route mới không thể xuất hiện mà không ai thấy."
+ ]
+}

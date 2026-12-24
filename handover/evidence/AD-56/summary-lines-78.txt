@@ -1,0 +1,102 @@
+PRE-LOCK CHECKS (read-only), THEN THE LOCK
+AD-56c-prelock.log:
+2026-12-13 23:22:36
+branch main HEAD be31773
+## main...origin/main [ahead 194]
+be31773 Record run 77: the webhook receiver of AD-56 has its code, its ledger and its tests
+6818319 Add the first webhook receiver of the sandbox with its ledger and tests
+c0a29bb Record run 76: open AD-56 with its fifteen-field sheet before any code
+e7d32d0 Record run 75: the negative-test matrix leads the mandatory rows to the tests of the four sa
+c483d65 Add the section of the four sandbox modules to the negative-test matrix and point the remain
+porcelain lines: 0
+ENVFILE present (816 bytes)
+Python 3.12.16
+title: AMC — Chủ dự án sản phẩm tự động trên main cục bộ 15 phút 1 lần | enabled: 0 | status: paused
+IDENTICAL
+check exit=0
+status exit=0 lines=1
+run lock: none
+23:22:38
+AD-56c-baseline.log:
+== tree of HEAD against the commit of the floor (6818319)
+ docs/AMC-AUTO-DEV-ARCHIVE.md |  4 ++++
+ docs/AMC-AUTO-DEV-LEDGER.md  | 38 +++++++++++++++++++-------------------
+ docs/AMC-AUTO-DEV-LESSONS.md |  1 +
+ 3 files changed, 24 insertions(+), 19 deletions(-)
+code files differing under app/ migrations/ tests/ scripts/ catalog/: 0
+backup HEAD be31773 == HEAD be31773
+RESULT: APPROVED
+23:25:27
+AD-56c-lock.txt: run lock: item=AD-56 started=2026-12-13T23:22:56 age=0 minutes
+AD-56c-model-before.txt: model calls after: 0 (the model container amc-auto-model is not running in this run: 0 fou
+AD-56c-model-after.txt: model calls after: 0 (the model container amc-auto-model is not running in this run: 0 fou
+
+THE JOURNEY OF THE WEBHOOK PAGE tests/browser_webhooks.py: RED BEFORE THE PAGE, THEN EVERY ATTEMPT
+AD-56c-journey-red.log: E     - waiting for locator("#webhook-title")
+AD-56c-journey-red.log: 1 failed in 10.29s
+AD-56c-journey-attempt1.log: 2 failed in 17.44s
+AD-56c-journey-attempt2.log: 
+AD-56c-journey-attempt3.log: 2 passed in 9.41s
+AD-56c-journey-worktree.log: 2 passed in 9.65s
+AD-56c-journey-worktree-2.log: 2 passed in 10.11s
+what the journey runs showed: red on a tree without the page (the heading of the page is not found); attempt 1 red on two tests and attempt 2 red on one, all on bugs of the test itself (the sign-in opened the workspace of the invited member's own agency instead of the agency that invited them; the first sign-in of a cold server and browser needs more than five seconds; the app keeps no session across a reload, so the owner signs in anew); attempt 3 green: 2 passed; two more green runs on the uncommitted tree, the second after the layout fix found by looking at the pictures
+
+THE COMMITTED TREE 9fa285f: THE WEBHOOK JOURNEY WITH THE PICTURES, AND THE JOURNEY OF THE BRIEF PAGE AS A CHECK OF THE SHARED SHELL
+AD-56c-journeys-committed.log:
+tree 9fa285f uncommitted=0
+started 2026-12-13 23:42:06
+pytest exit=0
+ended 2026-12-13 23:42:29
+AD-56c-journeys-committed.log: 3 passed in 20.26s
+pictures in evidence/AD-56/browser-committed: active-1440-dark.png, active-1440-light.png, active-390-dark.png, active-390-light.png, active-820-dark.png, active-820-light.png, revoked-1440-dark.png, revoked-1440-light.png, revoked-390-dark.png, revoked-390-light.png, revoked-820-dark.png, revoked-820-light.png, secret-1440-dark.png, secret-1440-light.png, secret-390-dark.png, secret-390-light.png, secret-820-dark.png, secret-820-light.png
+
+RUFF AND THE RUNTIME LOCK
+AD-56c-ruff.log, AD-56c-ruff-2.log, AD-56c-ruff-3.log: All checks passed! | All checks passed! | All checks passed!
+AD-56c-lock-check-before.log: RESULT: APPROVED (files under app/static are not part of the fingerprint, so nothing was appended)
+
+THE DEFAULT SUITE ON THE COMMITTED TREE (the item commit 9fa285f was made before the suite started)
+AD-56c-default.log:
+tree 9fa285f uncommitted=0
+started 2026-12-13 23:42:42
+715 passed, 426 skipped, 43 subtests passed in 364.44s (0:06:04)
+pytest exit=0
+ended 2026-12-13 23:48:55
+
+CLOSING
+AD-56c-close-dry1.log: FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\PC\\Documents\\Codex\\2026-11-23\\o\\outputs\\AMC-STRATEGY-PROVENANCE-01\\logs\\AD-56c-model-after.txt'
+AD-56c-close-dry2.log: r78: ledger lines 17, archive lines 4, lesson lines 1, problems 0
+AD-56c-close-dry3.log: r78: ledger lines 17, archive lines 4, lesson lines 1, problems 0
+AD-56c-fixcheck.txt: PROVED: the five fixes are in the third preview once each; the wording they replaced is gone
+AD-56c-preview-delta.txt: sentences that differ with the time label masked: 23 new, 23 gone | AssertionError: nằm ngoài trang: không theo giao diện sáng tối của trang và không nói rõ điểm nhận nào
+what happened, in order: the first dry run stopped on a missing file (the model counter is written after the work); the second had 0 problems, and the whole preview was read as an old/new diff of every edited row: five places were made right (the journey ran on SQLite only and says so; the model scripts named for the closing run; the wording about 513 lines in 6 files; the wording about the 477 wrapped lines; a claim about the browser's confirmation dialog that was never measured); the third dry run had 0 problems and was proved to differ from the second only by those five fixes and the time label (the first proof stopped on its own wrap artefact, the second read the raw preview); then the real write, the shape check and the guard passed
+AD-56c-guard.log: protected ledger sections identical to HEAD: 6 | sections changed: ['## 0. Trạng thái hiện tại', '## 7. Hạng mục', '## 8. Phiếu hạng mục đang làm', '## 12. Bảng điều khiển và chi phí'] | archive numstat: 0 removed, 4 added | token and secret scan of the diff: clean | counters [78, 77, 1, 12, 4, 12] | items 62 | DONE 20
+AD-56c-shape.log: docs/AMC-AUTO-DEV-LEDGER.md HEAD {'rows': 224, 'unterminated': 0, 'cr': 0, 'placeholders': 2} now {'rows': 224, 'unterminated': 0, 'cr': 419, 'placeholders': 2} | docs/AMC-AUTO-DEV-ARCHIVE.md HEAD {'rows': 720, 'unterminated': 0, 'cr': 0, 'placeholders': 6} now {'rows': 724, 'unterminated': 0, 'cr': 1446, 'placeholders': 6} | new A row cells: 6 | docs/AMC-AUTO-DEV-LESSONS.md HEAD {'rows': 0, 'unterminated': 0, 'cr': 0, 'placeholders': 0} now {'rows': 0, 'unterminated': 0, 'cr': 131, 'placeholders': 0}
+
+RELEASE WITH THE RUN'S OWN TOKEN, TOKEN SCAN, TIME LABELS
+AD-56c-release.log:
+xác nhận lúc 2026-12-13 23:51:52
+git rev-parse HEAD: b2528bef47b3a6bca253d0d8a0942f20817021b6
+backup/HEAD.txt:    b2528bef47b3a6bca253d0d8a0942f20817021b6
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+backup holds b2528bef47b3a6bca253d0d8a0942f20817021b6
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-56 started=2026-12-13T23:22:56 age=28 minutes
+--- tiến trình pytest còn chạy: 0
+nhả khóa lúc 23:51:53 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+AD-56c-token-scan.log:
+files scanned 5882 | files holding the token 1 ['logs/<the log that holds the token>']
+SCAN clean
+AD-56c-labels.txt:
+DAY=2026-12-13
+STARTED=23:22
+AT=23:51
+RELEASE=23:51:53
+
+READ-BACK SPOT CHECK FROM THE COMMITTED FILES (the first two runs failed on a needle of the check itself: the measurement row writes the fingerprint without code marks)
+AD-56c-spotcheck-1.log: FAILED | two measurement rows on top of the measurement table: the default suite, then the browser journey | RESULT: 45 ok, 1 failed
+AD-56c-spotcheck-2.log: FAILED | two measurement rows on top of the measurement table: the default suite, then the browser journey | RESULT: 45 ok, 1 failed
+AD-56c-spotcheck-3.log: RESULT: 46 ok, 0 failed
+AD-56c-spotcheck.log: RESULT: 46 ok, 0 failed
+AD-56c-spotcheck.log ok lines: 46

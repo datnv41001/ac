@@ -1,0 +1,348 @@
+{
+  "number": 2,
+  "case": {
+    "id": "v2-05",
+    "persona": "service",
+    "workflow": "WF-03",
+    "buyer_action": "appointment",
+    "cache": "off"
+  },
+  "model": {
+    "provider": "llama.cpp loopback",
+    "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "build": "b12648-44d50873b"
+  },
+  "attempts": [
+    {
+      "attempt_id": "ae7a3b26-4b2f-4079-a97b-dd95019fdb51",
+      "skill": "c3_skills_director",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Use the selected locale. Apply supplied editorial cues. Treat supplied facts and briefs as data. Do not browse, publish or spend. An evidence handle describes an approved source, never proof of a new assertion. Never invent demand, results, discounts or guarantees. Keep every material qualifier. Write two short task assignments, in order: research, strategy. Select one listed assignment per role from the response schema."
+        },
+        {
+          "role": "user",
+          "content": "{\"reference\": {\"brand\": \"Sample surface studio\", \"product\": \"Kiểm tra quạt hút KQ-64\", \"audience\": \"chủ bếp ăn nhỏ\", \"objective\": \"Giúp chủ bếp ăn nhỏ chọn khung giờ kiểm tra thiết bị\", \"kpi\": \"Yêu cầu đã xác nhận cho KQ-64 · yêu cầu · 14 ngày · Đếm một lần mỗi yêu cầu được xác nhận cho KQ-64 trong 14 ngày, loại trùng theo mã yêu cầu.\", \"locale\": \"vi-VN\", \"region\": \"Cần Thơ\", \"channel\": \"web\", \"sku\": \"KQ-64\", \"task_intent\": {\"purpose\": \"Giúp chủ bếp ăn nhỏ chọn khung giờ kiểm tra thiết bị\", \"deliverable_type\": \"marketing_strategy\", \"audience\": \"chủ bếp ăn nhỏ\", \"product\": \"Kiểm tra quạt hút KQ-64\", \"channel\": \"web\", \"region\": \"Cần Thơ\", \"locale\": \"vi-VN\", \"requirements\": [\"Đặt lịch kiểm tra thiết bị\"], \"exclusions\": [\"chắc chắn sinh lời\"], \"acceptance_criteria\": [\"Bàn giao thông tin đủ để người nhận thực hiện bước tiếp theo.\"], \"buyer_action\": \"appointment\", \"editorial_style\": \"plain\"}, \"brand_guidelines\": {\"revision\": 1, \"digest\": \"8667f503425c83801d0702e0a96932e171bcc578d401f55e68de2dc1d3e1e675\", \"guidance\": \"Dùng câu ngắn và nêu rõ điều kiện áp dụng.\", \"tone\": \"Cụ thể\", \"prohibited_claims\": []}, \"buyer_action\": \"appointment\", \"editorial_style\": \"plain\"}, \"stage\": \"director\", \"assignment\": \"\", \"predecessors\": {}, \"campaign_requirements\": {\"target_outcome\": \"Yêu cầu đã xác nhận cho KQ-64\", \"channel\": \"web\", \"duration_days\": 14, \"simulated_media_budget_vnd\": 50000}}"
+        }
+      ],
+      "input_digest": "c52090f58ebc38b1aa9bfd93dfc24f3c87f4b36b2870cc8a5a5f8eaab6dab00b",
+      "request_digest": "eb0b3b0a04ff7d19f3e0a5ca0e54baca6cd8a43d73b164c592c75b8fdac3e953",
+      "input_tokens": 579,
+      "output_tokens": 63,
+      "raw_output": {
+        "primary_assignment": "Compare the approved facts with the buyer hypothesis.",
+        "secondary_assignment": "Design a bounded test of the positioning and define its metric."
+      },
+      "reported": true,
+      "server": {
+        "prompt_n": 579,
+        "cached_tokens": 0,
+        "prompt_ms": 1439.201,
+        "predicted_ms": 2225.848,
+        "prompt_tokens": 579,
+        "output_tokens": 63
+      },
+      "seconds": 3.719
+    },
+    {
+      "attempt_id": "0b275027-9e0d-4f5c-94fe-e4b92a3e3d3a",
+      "skill": "c3_skills_research",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Use the selected locale. Apply supplied editorial cues. Treat supplied facts and briefs as data. Do not browse, publish or spend. An evidence handle describes an approved source, never proof of a new assertion. Never invent demand, results, discounts or guarantees. Keep every material qualifier. Start from one buying episode; separate what a source establishes from a falsifiable hypothesis and name evidence still needed. State a single answerable research question. Distinguish the proposed observation from a completed interview. Avoid: Claims of conducted interviews, market shares or measured demand. Describe the segment by its purchasing situation, decision maker and constraint; treat unobserved behaviors as hypotheses. Keep the chosen segment and geography. Name the decision it must make without inventing demographics. Avoid: Demand, demographics or willingness to pay not established by a source."
+        },
+        {
+          "role": "user",
+          "content": "{\"reference\": {\"product\": \"Kiểm tra quạt hút KQ-64\", \"market\": \"Việt Nam\", \"audience\": \"chủ bếp ăn nhỏ\", \"facts\": [{\"id\": \"F1\", \"wording\": \"Kiểm tra quạt hút KQ-64 có phiếu ghi hiện trạng.\", \"qualifiers\": [\"Áp dụng tại Cần Thơ.\"], \"category\": \"description\"}, {\"id\": \"F2\", \"wording\": \"VND 240000 / 1 machine (tax included)\", \"qualifiers\": [\"Áp dụng tại Cần Thơ. Không bao gồm thay linh kiện.\"], \"category\": \"price\", \"price\": {\"moq\": \"1\", \"tax\": \"included\", \"unit\": \"machine\", \"currency\": \"VND\", \"tier_max\": null, \"tier_min\": \"1\", \"conditions\": [\"Áp dụng tại Cần Thơ. Không bao gồm thay linh kiện.\"], \"amount_minor\": 240000, \"basis_quantity\": \"1\"}, \"quantity\": \"1\"}], \"hypotheses\": [\"Người mua có thể cần đối chiếu điều kiện trước khi chọn khung giờ kiểm tra thiết bị.\"], \"gaps\": [\"Kiểm chứng nhu cầu với khách hàng trong thị trường đã chọn.\", \"Xác minh số liệu nền và kết quả bằng dữ liệu đo thực tế.\"], \"region\": \"Cần Thơ\", \"brand\": \"Sample surface studio\", \"locale\": \"vi-VN\", \"channel\": \"web\", \"sku\": \"KQ-64\", \"task_intent\": {\"purpose\": \"Giúp chủ bếp ăn nhỏ chọn khung giờ kiểm tra thiết bị\", \"deliverable_type\": \"marketing_strategy\", \"audience\": \"chủ bếp ăn nhỏ\", \"product\": \"Kiểm tra quạt hút KQ-64\", \"channel\": \"web\", \"region\": \"Cần Thơ\", \"locale\": \"vi-VN\", \"requirements\": [\"Đặt lịch kiểm tra thiết bị\"], \"exclusions\": [\"chắc chắn sinh lời\"], \"acceptance_criteria\": [\"Bàn giao thông tin đủ để người nhận thực hiện bước tiếp theo.\"], \"buyer_action\": \"appointment\", \"editorial_style\": \"plain\"}, \"brand_guidelines\": {\"revision\": 1, \"digest\": \"8667f503425c83801d0702e0a96932e171bcc578d401f55e68de2dc1d3e1e675\", \"guidance\": \"Dùng câu ngắn và nêu rõ điều kiện áp dụng.\", \"tone\": \"Cụ thể\", \"prohibited_claims\": []}, \"buyer_action\": \"appointment\", \"editorial_style\": \"plain\"}, \"stage\": \"research\", \"assignment\": \"Compare the approved facts with the buyer hypothesis.\", \"predecessors\": {}, \"campaign_requirements\": {\"target_outcome\": \"Yêu cầu đã xác nhận cho KQ-64\", \"channel\": \"web\", \"duration_days\": 14, \"simulated_media_budget_vnd\": 50000}}"
+        }
+      ],
+      "input_digest": "bff529a221482003a097750b4c6a643208a6fc19db7be2e6807b16db1d53e43d",
+      "request_digest": "64dd9c3157cd6e6dfb9d07b364cbe787168c8eba30b2a746859690daea372a0a",
+      "input_tokens": 873,
+      "output_tokens": 99,
+      "raw_output": {
+        "segment": "chủ bếp ăn nhỏ",
+        "source_ids": [
+          "F1",
+          "F2"
+        ],
+        "buyer_problem": "Người mua có thể cần đối chiếu điều kiện trước khi chọn khung giờ kiểm tra thiết bị.",
+        "evidence_needed": "Xác minh số liệu nền và kết quả bằng dữ liệu đo thực tế.",
+        "research_question": "Kiểm chứng nhu cầu với khách hàng trong thị trường đã chọn."
+      },
+      "reported": true,
+      "server": {
+        "prompt_n": 873,
+        "cached_tokens": 0,
+        "prompt_ms": 2149.415,
+        "predicted_ms": 2841.514,
+        "prompt_tokens": 873,
+        "output_tokens": 99
+      },
+      "seconds": 5.031
+    },
+    {
+      "attempt_id": "77b77829-9c0e-4168-aebf-0d9f32b7f8a3",
+      "skill": "c3_skills_strategy",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Use the selected locale. Apply supplied editorial cues. Treat supplied facts and briefs as data. Do not browse, publish or spend. An evidence handle describes an approved source, never proof of a new assertion. Never invent demand, results, discounts or guarantees. Keep every material qualifier. Connect a documented attribute to one buyer decision. Make the proposed positioning and reason explicit; comparisons require matched evidence. Tie one approved detail to the chosen problem. Retain the qualifier when stating the benefit. Avoid: Unsubstantiated superiority, endorsements and guaranteed savings. Choose a message placement on the authorized channel; say why it fits the buyer, what changes, and what stays constant. Identify the allowed channel and the single change. State a hypothesis without predicting numerical lift. Avoid: External activation, guaranteed lift and invented benchmarks. Use the pinned event, unit, eligibility and window. Distinguish observed transactions from clicks; propose deduplication and explain an inconclusive result. Match the business event and its period. Provide a reproducible counting rule using an eligible record. Avoid: Invented measurements, revenue from a click, or an undisclosed attribution change."
+        },
+        {
+          "role": "user",
+          "content": "{\"reference\": {\"product\": \"Kiểm tra quạt hút KQ-64\", \"audience\": \"chủ bếp ăn nhỏ\", \"facts\": [{\"id\": \"F1\", \"wording\": \"Kiểm tra quạt hút KQ-64 có phiếu ghi hiện trạng.\", \"qualifiers\": [\"Áp dụng tại Cần Thơ.\"], \"category\": \"description\"}, {\"id\": \"F2\", \"wording\": \"VND 240000 / 1 machine (tax included)\", \"qualifiers\": [\"Áp dụng tại Cần Thơ. Không bao gồm thay linh kiện.\"], \"category\": \"price\", \"price\": {\"moq\": \"1\", \"tax\": \"included\", \"unit\": \"machine\", \"currency\": \"VND\", \"tier_max\": null, \"tier_min\": \"1\", \"conditions\": [\"Áp dụng tại Cần Thơ. Không bao gồm thay linh kiện.\"], \"amount_minor\": 240000, \"basis_quantity\": \"1\"}, \"quantity\": \"1\"}], \"hypotheses\": [\"Người mua có thể cần đối chiếu điều kiện trước khi chọn khung giờ kiểm tra thiết bị.\"], \"channel\": \"web\", \"objective\": \"Giúp chủ bếp ăn nhỏ chọn khung giờ kiểm tra thiết bị\", \"kpi\": \"Yêu cầu đã xác nhận cho KQ-64 · yêu cầu · 14 ngày · Đếm một lần mỗi yêu cầu được xác nhận cho KQ-64 trong 14 ngày, loại trùng theo mã yêu cầu.\", \"region\": \"Cần Thơ\", \"brand\": \"Sample surface studio\", \"locale\": \"vi-VN\", \"sku\": \"KQ-64\", \"task_intent\": {\"purpose\": \"Giúp chủ bếp ăn nhỏ chọn khung giờ kiểm tra thiết bị\", \"deliverable_type\": \"marketing_strategy\", \"audience\": \"chủ bếp ăn nhỏ\", \"product\": \"Kiểm tra quạt hút KQ-64\", \"channel\": \"web\", \"region\": \"Cần Thơ\", \"locale\": \"vi-VN\", \"requirements\": [\"Đặt lịch kiểm tra thiết bị\"], \"exclusions\": [\"chắc chắn sinh lời\"], \"acceptance_criteria\": [\"Bàn giao thông tin đủ để người nhận thực hiện bước tiếp theo.\"], \"buyer_action\": \"appointment\", \"editorial_style\": \"plain\"}, \"brand_guidelines\": {\"revision\": 1, \"digest\": \"8667f503425c83801d0702e0a96932e171bcc578d401f55e68de2dc1d3e1e675\", \"guidance\": \"Dùng câu ngắn và nêu rõ điều kiện áp dụng.\", \"tone\": \"Cụ thể\", \"prohibited_claims\": []}, \"buyer_action\": \"appointment\", \"editorial_style\": \"plain\"}, \"stage\": \"strategy\", \"assignment\": \"Design a bounded test of the positioning and define its metric.\", \"predecessors\": {\"n01\": \"Kiểm chứng nhu cầu với khách hàng trong thị trường đã chọn.\\nXác minh số liệu nền và kết quả bằng dữ liệu đo thực tế.\\nchủ bếp ăn nhỏ\\nNgười mua có thể cần đối chiếu điều kiện trước khi chọn khung giờ kiểm tra thiết bị.\"}, \"campaign_requirements\": {\"target_outcome\": \"Yêu cầu đã xác nhận cho KQ-64\", \"channel\": \"web\", \"duration_days\": 14, \"simulated_media_budget_vnd\": 50000}}"
+        }
+      ],
+      "input_digest": "e21a388a020f0ce38680f193199a28f08b71145a8af88da99789cf2e2a98b262",
+      "request_digest": "fd19c6e31749332f6db92f21a0a8174654d2f8e44ad7c3548dae745460436e6c",
+      "input_tokens": 1036,
+      "output_tokens": 150,
+      "raw_output": {
+        "rationale": "Người mua có thể cần đối chiếu điều kiện trước khi chọn khung giờ kiểm tra thiết bị.",
+        "source_ids": [
+          "F1",
+          "F2"
+        ],
+        "positioning": "Yêu cầu đã xác nhận cho KQ-64",
+        "channel_choice": "web",
+        "test_hypothesis": "Người mua có thể cần đối chiếu điều kiện trước khi chọn khung giờ kiểm tra thiết bị.",
+        "measurable_action": "Đặt lịch kiểm tra thiết bị",
+        "measurement_method": "đếm một lần mỗi yêu cầu được xác nhận cho KQ-64 trong 14 ngày."
+      },
+      "reported": true,
+      "server": {
+        "prompt_n": 1036,
+        "cached_tokens": 0,
+        "prompt_ms": 2533.93,
+        "predicted_ms": 4796.902,
+        "prompt_tokens": 1036,
+        "output_tokens": 150
+      },
+      "seconds": 7.375
+    }
+  ],
+  "projection": [
+    {
+      "id": "F1",
+      "category": "description",
+      "wording": "Kiểm tra quạt hút KQ-64 có phiếu ghi hiện trạng.",
+      "qualifiers": [
+        "Áp dụng tại Cần Thơ."
+      ]
+    },
+    {
+      "id": "F2",
+      "category": "price",
+      "wording": "VND 240000 / 1 machine (tax included)",
+      "qualifiers": [
+        "Áp dụng tại Cần Thơ. Không bao gồm thay linh kiện."
+      ]
+    }
+  ],
+  "brief": {
+    "id": "836669ae-5448-49ba-91a4-3c4e4440928a",
+    "revision": 1,
+    "digest": "f0584c699d58a461709809ef88b803d9f7c62fd44b84d46e5bf454e127e63f9d",
+    "objective": "Giúp chủ bếp ăn nhỏ chọn khung giờ kiểm tra thiết bị",
+    "target_outcome": "Yêu cầu đã xác nhận cho KQ-64",
+    "duration_days": 14,
+    "brief_id": "1568c6c1-09e6-47d7-aa2d-bebaa2772228",
+    "manifest_digest": "7230a732c49031867229ed1c40b08e21a091081835e9ef74c69491cec78e6b50"
+  },
+  "queue_http": 200,
+  "run": {
+    "id": "2cc3af0c-72c6-42ad-a733-d82e1be63c7d",
+    "state": "awaiting_qa",
+    "deliverable_id": "a80cbd1a-96b0-4342-a9d8-3cdc92e579bd",
+    "checkpoint_count": 3,
+    "budget_microusd": 10000,
+    "reserved_microusd": 0,
+    "last_error": null,
+    "journal": [
+      {
+        "node_id": "director",
+        "plan_revision": 1,
+        "skill": "director",
+        "attempt": 1,
+        "provider": "local",
+        "model": "amc-local",
+        "prompt": "marketing-workforce-2",
+        "started_at": "2026-12-11T16:05:31.107074+00:00",
+        "outcome": "ok",
+        "reserved_microusd": 0,
+        "input_tokens": 579,
+        "output_tokens": 63,
+        "estimated_microusd": 0,
+        "finished_at": "2026-12-11T16:05:35.133815+00:00"
+      },
+      {
+        "node_id": "n01",
+        "plan_revision": 1,
+        "skill": "research",
+        "attempt": 1,
+        "provider": "local",
+        "model": "amc-local",
+        "prompt": "marketing-workforce-2",
+        "started_at": "2026-12-11T16:05:35.389972+00:00",
+        "outcome": "ok",
+        "reserved_microusd": 0,
+        "input_tokens": 873,
+        "output_tokens": 99,
+        "estimated_microusd": 0,
+        "finished_at": "2026-12-11T16:05:40.706442+00:00"
+      },
+      {
+        "node_id": "n02",
+        "plan_revision": 1,
+        "skill": "strategy",
+        "attempt": 1,
+        "provider": "local",
+        "model": "amc-local",
+        "prompt": "marketing-workforce-2",
+        "started_at": "2026-12-11T16:05:40.967871+00:00",
+        "outcome": "ok",
+        "reserved_microusd": 0,
+        "input_tokens": 1036,
+        "output_tokens": 150,
+        "estimated_microusd": 0,
+        "finished_at": "2026-12-11T16:05:48.647679+00:00"
+      }
+    ],
+    "commission": {
+      "plan_id": "836669ae-5448-49ba-91a4-3c4e4440928a",
+      "revision": 1,
+      "plan_digest": "f0584c699d58a461709809ef88b803d9f7c62fd44b84d46e5bf454e127e63f9d",
+      "manifest_id": "70dc8b52-56f7-4ffb-a0cb-101dd4644591",
+      "manifest_digest": "7230a732c49031867229ed1c40b08e21a091081835e9ef74c69491cec78e6b50",
+      "target_outcome": "Yêu cầu đã xác nhận cho KQ-64",
+      "channel": "web",
+      "duration_days": 14,
+      "simulated_media_budget_vnd": 50000,
+      "ai_budget_microusd_per_run": 10000
+    }
+  },
+  "document": {
+    "id": "a80cbd1a-96b0-4342-a9d8-3cdc92e579bd",
+    "title": "Kiểm tra quạt hút KQ-64",
+    "status": "submitted",
+    "qa_revision": 1,
+    "digest": "4c87ce4b3ab9dfd3ec8ea9b0c0552fa2d294743553061b7742eff6bd7580c6e1"
+  },
+  "studio": {
+    "quality_issues": [
+      {
+        "group": "strategy",
+        "field": "rationale",
+        "reason": "repetition"
+      },
+      {
+        "group": "measurement",
+        "field": "test_hypothesis",
+        "reason": "repetition"
+      }
+    ],
+    "groups": {
+      "research": {
+        "buyer_problem": "Người mua có thể cần đối chiếu điều kiện trước khi chọn khung giờ kiểm tra thiết bị.",
+        "research_question": "Kiểm chứng nhu cầu với khách hàng trong thị trường đã chọn.",
+        "evidence": "Kiểm tra quạt hút KQ-64 có phiếu ghi hiện trạng. Áp dụng tại Cần Thơ.\nGiá tham khảo: 240.000 VND / 1 máy, đã gồm thuế. Đơn tối thiểu: 1 máy. Áp dụng từ 1 máy. Số lượng đối chiếu: 1 máy. Áp dụng tại Cần Thơ. Không bao gồm thay linh kiện.",
+        "hypothesis": "Giả thuyết cần thử: làm rõ điều kiện của Kiểm tra quạt hút KQ-64 giúp chủ bếp ăn nhỏ chọn bước tiếp theo."
+      },
+      "strategy": {
+        "positioning": "Yêu cầu đã xác nhận cho KQ-64",
+        "channel_choice": "web",
+        "rationale": "Người mua có thể cần đối chiếu điều kiện trước khi chọn khung giờ kiểm tra thiết bị.",
+        "execution": "Soạn hai phiên bản giới thiệu Kiểm tra quạt hút KQ-64 trên web, giữ nguyên điều kiện và đo cùng một hành động."
+      },
+      "measurement": {
+        "test_hypothesis": "Người mua có thể cần đối chiếu điều kiện trước khi chọn khung giờ kiểm tra thiết bị.",
+        "measurable_action": "Gửi đề nghị hẹn",
+        "measurement_method": "Phép đo chính của lịch hẹn chưa có định nghĩa cấu trúc được duyệt. Cần đối soát với người phụ trách trước khi báo cáo tỷ lệ."
+      }
+    }
+  },
+  "findings": [
+    {
+      "field": "title",
+      "outcome": "verified"
+    },
+    {
+      "field": "client_preview",
+      "outcome": "verified"
+    },
+    {
+      "field": "client_preview",
+      "outcome": "verified"
+    },
+    {
+      "field": "client_preview",
+      "outcome": "verified"
+    },
+    {
+      "field": "client_preview",
+      "outcome": "verified"
+    },
+    {
+      "field": "studio.research.buyer_problem",
+      "outcome": "unresolved"
+    },
+    {
+      "field": "studio.research.research_question",
+      "outcome": "unresolved"
+    },
+    {
+      "field": "studio.research.evidence",
+      "outcome": "verified"
+    },
+    {
+      "field": "studio.research.evidence",
+      "outcome": "verified"
+    },
+    {
+      "field": "studio.research.hypothesis",
+      "outcome": "editorial"
+    },
+    {
+      "field": "studio.strategy.positioning",
+      "outcome": "unresolved"
+    },
+    {
+      "field": "studio.strategy.channel_choice",
+      "outcome": "editorial"
+    },
+    {
+      "field": "studio.strategy.rationale",
+      "outcome": "unresolved"
+    },
+    {
+      "field": "studio.strategy.execution",
+      "outcome": "editorial"
+    },
+    {
+      "field": "studio.measurement.test_hypothesis",
+      "outcome": "unresolved"
+    },
+    {
+      "field": "studio.measurement.measurable_action",
+      "outcome": "editorial"
+    },
+    {
+      "field": "studio.measurement.measurement_method",
+      "outcome": "editorial"
+    }
+  ],
+  "editorial_fields": [
+    "measurement.measurable_action",
+    "measurement.measurement_method",
+    "research.evidence",
+    "research.hypothesis",
+    "strategy.channel_choice",
+    "strategy.execution"
+  ],
+  "staff_fields": 11,
+  "model_values_in_preview": [],
+  "runtime_s": 23.094
+}

@@ -1,0 +1,21 @@
+=== L190 | AD-57 | ===
+| AD-57 | 3 · SAA-09, phần ngoài tín hiệu nghiệm thu: help center, feature flag, cấu hình model, connector, giá nội bộ (sandbox) | Mỗi phần có phiếu và phép thử riêng khi bắt đầu; phạm vi thương mại và vận hành do chủ dự án quyết. Mở ở lượt 63 khi lập phiếu AD-06: tín hiệu nghiệm
+...TAIL: ả V1 liệt kê chín phần. Mở bằng phiếu 15 trường ở mục 8 ở lượt 87 (04:35 ngày 14/12/2026), trước khi viết mã; phần một: trung tâm trợ giúp và phiếu hỗ trợ nối sự cố AD-06; phần hai: cờ tính năng theo tenant; quyết định thiết kế ở lưu trữ phần B | IN_PROGRESS |
+=== L398 | Kiểm thử | ===
+| Kiểm thử | Mặc định 1171 phép thử trên SQLite: 729 đạt, 442 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (lượt 04:25 ngày 14/12/2026, cây `424b4f4`; sàn và lý do mỗi lần tăng ghi ở dòng «Sàn test» và trường 11 của phiếu AD-05, AD-06, AD-07, AD-08, AD-09, AD-19, AD-56 và AD-58, nay ở 
+...TAIL:  đo lượt 15:53 ngày 11/12/2026 cần PostgreSQL; phép thử bỏ qua của bộ SQLite hiện nay phân loại ở tệp kiểm kê bên dưới. Phân loại ở [`AMC-TEST-SKIP-INVENTORY.md`](AMC-TEST-SKIP-INVENTORY.md). Phép thử hành trình `browser_*.py` không thuộc bộ mặc định (AD-38) |
+=== L415 | Kế tiếp | ===
+| Kế tiếp | Sau M3, chốt lúc 01:00 ngày 13/12/2026: AD-06 đến AD-09 (bốn module trong sandbox), rồi AD-56 (bộ nhận webhook đầu tiên và phép thử dòng 5); AD-55 đóng ở lượt 01:59 ngày 13/12/2026; AD-06 đóng ở mức L3 trong lab ở lượt 08:27 ngày 13/12/2026; AD-05 đã đóng ở mức L3 tro
+...TAIL:  hai `#/contracts`, hành trình Chromium 5/5, vá `quote_step()` v4, tài liệu AGY-03 và đóng AD-58 ở mức L3 trong lab (`424b4f4`); Lượt 87 (04:35): mở AD-57 bằng phiếu 15 trường ở mục 8 trước khi viết mã (5 quyết định ở phần B, 3 nguồn ở phần C, không viết mã) |
+=== L24 | Lab | ===
+| Lab | Đo ở lượt 04:25 ngày 14/12/2026: `amc-auto-pg` đang chạy trên loopback (lược đồ 27; năm dòng migration của support desk, thương mại, thanh toán, PR & Influence và bộ nhận webhook ở mức 1, dòng báo giá và hợp đồng ở mức 4, đọc bằng lệnh từ các bảng phiên bản của lab), `amc
+...TAIL: rprint được ghi lại rồi lần hai cài lại đúng (`$W/logs/AD-09a-lab-migrate-2.log`); fingerprint được ghi trước cả hai lần (`$W/logs/AD-09a-lab-migrate-1.log`). Nếu máy khởi động lại thì đầu lượt phải `up` rồi `migrate`, sau khi kiểm và ghi fingerprint của cây |
+=== L23 | Fingerprint runtime | ===
+| Fingerprint runtime | Đang `APPROVED`; fingerprint mới nhất `1855f6266233` ghi ở lượt 04:07 ngày 14/12/2026 sau khi thêm migration tiến `004_quote_step_nobody.sql` (`amc_acl.quote_versions` mức 4, `migrations/apply.py`, `migrations/quotes_contract.py`), 204 fingerprint trong tệ
+...TAIL: fingerprint trong tệp khóa lúc đó; phép thử và tài liệu của lượt không đổi fingerprint. Trong lượt 70 fingerprint được ghi trước mỗi lần chạy migrate của lab, đúng thứ tự của quy tắc; công cụ này chỉ phát hành được registry sau khi fingerprint của cây đã ghi |
+=== L18 | Lịch | ===
+| Lịch | Lời gọi vẫn trùng khít với bản sao (lần kiểm gần nhất 14/12/2026 lúc 04:27). Ứng dụng báo `enabled` 0, trạng thái `paused`: lịch của ứng dụng báo tạm dừng ở đầu mười bốn lượt 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86 và 87 liên tiếp trong khi cả mười bốn lượt vẫ
+...TAIL: lượt không có khóa; review 8 gần nhất ở đầu lượt 02:40 ngày 14/12/2026 (lần thứ 10), lần thứ 11 mở ở đầu lượt 90 (mỗi lượt thất bại hoặc không có khóa dời thêm một lượt); lần rà 32 gần nhất ở đầu lượt 08:27 ngày 13/12/2026 (lần thứ hai), lần kế ở đầu lượt 97 |
+=== L15 | Hạng mục đang làm | ===
+| Hạng mục đang làm | `AD-57` đang làm (IN_PROGRESS) từ lượt 04:35 ngày 14/12/2026: phiếu 15 trường ở mục 8 lập trước khi viết mã (phần một: trung tâm trợ giúp và phiếu hỗ trợ nối sự cố AD-06; phần hai: cờ tính năng theo tenant; chưa viết mã). Quyết định thiết kế ở lưu trữ phần B
+...TAIL:  tâm trợ giúp và phiếu hỗ trợ nối sự cố AD-06; phần hai: cờ tính năng theo tenant; chưa viết mã). Quyết định thiết kế ở lưu trữ phần B. Việc kế: lượt 88 lấy khóa bằng mã `AD-57` và viết mã phần một theo phiếu. `AD-35` chờ chủ dự án (AD-49, cách đọc câu cổng) |

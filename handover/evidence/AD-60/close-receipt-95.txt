@@ -1,0 +1,15 @@
+=== AD-60 mã phần ba (hồ sơ thỏa thuận, lần duyệt của khách theo số bản và digest, hợp đồng đến `signed`, migration v4, 2d4fb97)
+xác nhận lúc 2026-12-14 16:15:16
+git rev-parse HEAD: 96954025534943dd12cda5c401f1e84b151048f8
+backup/HEAD.txt:    96954025534943dd12cda5c401f1e84b151048f8
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 96954025534943dd12cda5c401f1e84b151048f8
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-60 started=2026-12-14T15:23:58 age=51 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-14, 15:23 đến 16:14: `AD-60` (IN_PROGRESS), không gọi mô hình. Mã phần ba (`2d4fb97`): hồ sơ thỏa thuận của ứng viên trên brief đã bàn giao (`influence_agreements`, `influence_agreement_revisions`, `influence_agreement_approvals`; lần duyệt của khách theo số bản và digest; hợp đồng `drafted` → `sent_outside` → `signed`, `signed` chỉ nhận khi có lần duyệt của bản hiện hành), `004_agreements.sql` mức 4, thêm vào `app/influence_execution.py` và `app/influence_execution_models.py`. 23 cột varchar khớp, kiểm kê 1 đạt (ghim `prospect_id`), `test_influence_execution.py` + `test_influence.py`: SQLite 16 đạt / 18 bỏ qua, PostgreSQL lab 34 đạt; 6/6 đột biến bị bắt (`r95_mutate.py`). Bộ mặc định trên cây sạch `2d4fb97`: 1216 thu thập, 750 đạt, 466 bỏ qua, 0 lỗi (730,63 s), sàn tăng 4 đạt và 4 bỏ qua. Ruff đạt; fingerprint `84cea00c2f91` ghi trước migrate. Ứng dụng báo lịch `enabled` 1, `active` ở đầu lượt
+nhả khóa lúc 16:15:18 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

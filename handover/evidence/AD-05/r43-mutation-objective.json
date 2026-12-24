@@ -1,0 +1,1 @@
+{"file": "app/company_objectives.py", "after": "def revise(", "old": "latest = s.db.scalar(rows(s.tenant, s.client).filter_by(subject=subject, sequence=0).order_by(Row.revision.desc()).limit(1))", "new": "latest = s.db.scalar(select(Row).filter_by(subject=subject, sequence=0).order_by(Row.revision.desc()).limit(1))"}

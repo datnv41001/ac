@@ -1,0 +1,20 @@
+RED   item row is DONE with the closing | số đo của lượt 128 (cây mã không đổi, không chạy lại test), ba tài liệu của hạng mục ở `07d6810`, phiếu và thách thức phản biện ở lưu trữ phần E | IN_PROGRESS |
+seed 1 exit 0
+RED   counter Trong đó có tiến triển | 126
+seed 2 exit 0
+RED   item row is DONE with the closing | ên hai số đo của lượt 113 (cây mã không đổi, không chạy lại test), ba tài liệu của hạng mục ở `07d6810`, phiếu và thách thức phản biện ở lưu trữ phần E | DONE |
+seed 3 exit 0
+RED   journal row of this run: first row, six cells, both ends | 5 separators
+seed 4 exit 0
+RED   «Lượt trước» describes this run | | Lượt trước | Lượt định kỳ 2026-12-18, 08:28 đến 08:28: `AD-59` (đóng ở mức L3 trong lab), không gọi mô hình. Lượt ghi của lần đóng, không chạy lại test (cây mã bằng cây đã đo ở lượt 128: chỉ ba tài
+seed 5 exit 0
+RED   the archived sheet keeps its 15 fields with the closing texts | 15
+seed 6 exit 0
+RED   checkpoint head names run 130 | 1
+seed 7 exit 0
+RED   section-11 contrast row carries the repair and the classification |
+seed 8 exit 0
+RED   measurement row of this run | 0
+seed 9 exit 0
+RED   «Lượt trước» describes this run | | Lượt trước | Lượt định kỳ 2026-12-18, 08:28 đến 08:28: `AD-59` (đóng ở mức L3 trong lab), không gọi mô hình. Lượt ghi của lần đóng, không chạy lại test (cây mã bằng cây đã đo ở lượt 128: chỉ ba tài
+seed 10 exit 0

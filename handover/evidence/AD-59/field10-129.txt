@@ -1,0 +1,24 @@
+--- ledger of C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main: AD-59 sheet at line 232, field 10 at line 249 (7762 chars)
+--- the original criteria (696 chars, before the first «Tiến độ lượt 116» chain sentence):
+Phần một: mỗi kỳ có một hóa đơn nháp; phát hành thì số tăng dần, tên và tỷ lệ thuế hiệu lực ghi vào hóa đơn; đổi tỷ lệ về sau không sửa hóa đơn đã phát hành; vô hiệu có lý do. Phần hai: xem trước trả dòng âm và dòng dương đúng số tay, không đổi thuê bao; dùng thử thì cấp việc được, không có hóa đơn; tín dụng trừ theo thứ tự hóa đơn mở, không âm. Phần ba: thanh toán giả định thất bại làm thuê bao `past_due`, hết lịch thử thì `unpaid`, cấp việc bị từ chối; gửi lại cùng khóa không ghi hai lần; hoàn tiền không vượt số đã ghi là thành công. Chung: người của tenant khác và người liên hệ của khách nhận 404 ở API và SQL thô; ruff đạt; bộ mặc định không dưới sàn; đóng khi đủ, tối đa L3 trong lab.
+--- 14 criteria split: 4 (phần một) + 3 (phần hai) + 3 (phần ba) + 4 (chung)
+--- arms of run 128: pg progress 1319/1319 (F 3, s 6); journeys progress 60/60 (F 2, s 4)
+ok     1 mỗi kỳ có một hóa đơn nháp — 2 phép thử: ..
+ok     2 phát hành thì số tăng dần, tên và tỷ lệ thuế hiệu lực ghi và — 2 phép thử: ..
+ok     3 đổi tỷ lệ về sau không sửa hóa đơn đã phát hành — 2 phép thử: ..
+ok     4 vô hiệu có lý do — 2 phép thử: ..
+ok     5 xem trước trả dòng âm và dòng dương đúng số tay, không đổi t — 3 phép thử: ...
+ok     6 dùng thử thì cấp việc được, không có hóa đơn — 2 phép thử: ..
+ok     7 tín dụng trừ theo thứ tự hóa đơn mở, không âm — 4 phép thử: ....
+ok     8 thanh toán giả định thất bại làm thuê bao `past_due`, hết lị — 5 phép thử: .....
+ok     9 gửi lại cùng khóa không ghi hai lần — 4 phép thử: ....
+ok     10 hoàn tiền không vượt số đã ghi là thành công — 4 phép thử: ....
+ok     11 người của tenant khác và người liên hệ của khách nhận 404 ở  — 8 phép thử: ........
+ok     12 ruff đạt — ba log ruff: 'All checks passed!' | 'All checks passed!' | 'All checks passed!'
+ok     13 bộ mặc định không dưới sàn — sàn [1319, 798, 521, 43] trên `b850d68` (tree 13eddc9 uncommitted=0 | default suite (SQ…); cây mã của HEAD bằng cây của sàn: ['docs/AMC-AUTO-DEV-ARCHIVE.md', 'docs/AMC-AUTO-DEV-LEDGER.md']
+----  14 đóng khi đủ, tối đa L3 trong lab — không phép thử nào gọi tên: đạt khi mười ba tiêu chí kia đạt
+--- journeys of the item in the run-128 journeys arm: 5 phép thử của tests/browser_billing.py, mọi ô là `.`
+--- mutations AD-59d-mutate.log: 10 of 10 mutations killed; controls that stayed green: 3 of 3
+--- mutations AD-59g-mut-lab-1.log: 17 of 17 mutations killed; controls that stayed green: 3 of 3
+--- mutations AD-59k-mut-lab-1.log: 36 of 36 mutations killed; controls that stayed green: 3 of 3
+RESULT: 14 of 14 criteria met; 0 not met

@@ -1,0 +1,968 @@
+[
+ {
+  "block": "A-verbatim",
+  "index": 1,
+  "no_cache": false,
+  "seconds": 3.328,
+  "content": "{ \"research_question\": \"Túi vải hai quai SEH-101 có lựa chọn mẫu vải nâu?\", \"evidence_needed\": \"Túi vải hai quai SEH-101 có lựa chọn mẫu vải nâu.\", \"segment\": \"Khách mua lẻ\", \"buyer_problem\": \"Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định.\", \"source_ids\": [\"F1\", \"F2\"] }",
+  "variant": "06f7af06e774",
+  "finish_reason": "stop",
+  "usage": {
+   "completion_tokens": 110,
+   "prompt_tokens": 888,
+   "total_tokens": 998,
+   "prompt_tokens_details": {
+    "cached_tokens": 887
+   }
+  },
+  "timings": {
+   "cache_n": 887,
+   "prompt_n": 1,
+   "prompt_ms": 67.103,
+   "prompt_per_token_ms": 67.103,
+   "prompt_per_second": 14.902463377196252,
+   "predicted_n": 110,
+   "predicted_ms": 3198.58,
+   "predicted_per_token_ms": 29.344770642201834,
+   "predicted_per_second": 34.07762194473798
+  },
+  "prompt_n": 1,
+  "cached_tokens": 887,
+  "output_tokens": 110,
+  "equals_benchmark_return_of_run": []
+ },
+ {
+  "block": "A-verbatim",
+  "index": 2,
+  "no_cache": false,
+  "seconds": 3.25,
+  "content": "{ \"research_question\": \"Túi vải hai quai SEH-101 có lựa chọn mẫu vải nâu?\", \"evidence_needed\": \"Túi vải hai quai SEH-101 có lựa chọn mẫu vải nâu.\", \"segment\": \"Khách mua lẻ\", \"buyer_problem\": \"Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định.\", \"source_ids\": [\"F1\", \"F2\"] }",
+  "variant": "06f7af06e774",
+  "finish_reason": "stop",
+  "usage": {
+   "completion_tokens": 110,
+   "prompt_tokens": 888,
+   "total_tokens": 998,
+   "prompt_tokens_details": {
+    "cached_tokens": 887
+   }
+  },
+  "timings": {
+   "cache_n": 887,
+   "prompt_n": 1,
+   "prompt_ms": 50.384,
+   "prompt_per_token_ms": 50.384,
+   "prompt_per_second": 19.84757065735154,
+   "predicted_n": 110,
+   "predicted_ms": 3182.913,
+   "predicted_per_token_ms": 29.201036697247705,
+   "predicted_per_second": 34.245359518152085
+  },
+  "prompt_n": 1,
+  "cached_tokens": 887,
+  "output_tokens": 110,
+  "equals_benchmark_return_of_run": []
+ },
+ {
+  "block": "A-verbatim",
+  "index": 3,
+  "no_cache": false,
+  "seconds": 3.265,
+  "content": "{ \"research_question\": \"Túi vải hai quai SEH-101 có lựa chọn mẫu vải nâu?\", \"evidence_needed\": \"Túi vải hai quai SEH-101 có lựa chọn mẫu vải nâu.\", \"segment\": \"Khách mua lẻ\", \"buyer_problem\": \"Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định.\", \"source_ids\": [\"F1\", \"F2\"] }",
+  "variant": "06f7af06e774",
+  "finish_reason": "stop",
+  "usage": {
+   "completion_tokens": 110,
+   "prompt_tokens": 888,
+   "total_tokens": 998,
+   "prompt_tokens_details": {
+    "cached_tokens": 887
+   }
+  },
+  "timings": {
+   "cache_n": 887,
+   "prompt_n": 1,
+   "prompt_ms": 54.26,
+   "prompt_per_token_ms": 54.26,
+   "prompt_per_second": 18.429782528566165,
+   "predicted_n": 110,
+   "predicted_ms": 3184.898,
+   "predicted_per_token_ms": 29.21924770642202,
+   "predicted_per_second": 34.22401596534645
+  },
+  "prompt_n": 1,
+  "cached_tokens": 887,
+  "output_tokens": 110,
+  "equals_benchmark_return_of_run": []
+ },
+ {
+  "block": "A-verbatim",
+  "index": 4,
+  "no_cache": false,
+  "seconds": 3.266,
+  "content": "{ \"research_question\": \"Túi vải hai quai SEH-101 có lựa chọn mẫu vải nâu?\", \"evidence_needed\": \"Túi vải hai quai SEH-101 có lựa chọn mẫu vải nâu.\", \"segment\": \"Khách mua lẻ\", \"buyer_problem\": \"Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định.\", \"source_ids\": [\"F1\", \"F2\"] }",
+  "variant": "06f7af06e774",
+  "finish_reason": "stop",
+  "usage": {
+   "completion_tokens": 110,
+   "prompt_tokens": 888,
+   "total_tokens": 998,
+   "prompt_tokens_details": {
+    "cached_tokens": 887
+   }
+  },
+  "timings": {
+   "cache_n": 887,
+   "prompt_n": 1,
+   "prompt_ms": 64.956,
+   "prompt_per_token_ms": 64.956,
+   "prompt_per_second": 15.395036640187202,
+   "predicted_n": 110,
+   "predicted_ms": 3176.881,
+   "predicted_per_token_ms": 29.14569724770642,
+   "predicted_per_second": 34.31038178641252
+  },
+  "prompt_n": 1,
+  "cached_tokens": 887,
+  "output_tokens": 110,
+  "equals_benchmark_return_of_run": []
+ },
+ {
+  "block": "A-verbatim",
+  "index": 5,
+  "no_cache": false,
+  "seconds": 3.219,
+  "content": "{ \"research_question\": \"Túi vải hai quai SEH-101 có lựa chọn mẫu vải nâu?\", \"evidence_needed\": \"Túi vải hai quai SEH-101 có lựa chọn mẫu vải nâu.\", \"segment\": \"Khách mua lẻ\", \"buyer_problem\": \"Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định.\", \"source_ids\": [\"F1\", \"F2\"] }",
+  "variant": "06f7af06e774",
+  "finish_reason": "stop",
+  "usage": {
+   "completion_tokens": 110,
+   "prompt_tokens": 888,
+   "total_tokens": 998,
+   "prompt_tokens_details": {
+    "cached_tokens": 887
+   }
+  },
+  "timings": {
+   "cache_n": 887,
+   "prompt_n": 1,
+   "prompt_ms": 47.447,
+   "prompt_per_token_ms": 47.447,
+   "prompt_per_second": 21.07614812316901,
+   "predicted_n": 110,
+   "predicted_ms": 3144.049,
+   "predicted_per_token_ms": 28.84448623853211,
+   "predicted_per_second": 34.66867087631268
+  },
+  "prompt_n": 1,
+  "cached_tokens": 887,
+  "output_tokens": 110,
+  "equals_benchmark_return_of_run": []
+ },
+ {
+  "block": "A-verbatim",
+  "index": 6,
+  "no_cache": false,
+  "seconds": 3.406,
+  "content": "{ \"research_question\": \"Túi vải hai quai SEH-101 có lựa chọn mẫu vải nâu?\", \"evidence_needed\": \"Túi vải hai quai SEH-101 có lựa chọn mẫu vải nâu.\", \"segment\": \"Khách mua lẻ\", \"buyer_problem\": \"Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định.\", \"source_ids\": [\"F1\", \"F2\"] }",
+  "variant": "06f7af06e774",
+  "finish_reason": "stop",
+  "usage": {
+   "completion_tokens": 110,
+   "prompt_tokens": 888,
+   "total_tokens": 998,
+   "prompt_tokens_details": {
+    "cached_tokens": 887
+   }
+  },
+  "timings": {
+   "cache_n": 887,
+   "prompt_n": 1,
+   "prompt_ms": 83.268,
+   "prompt_per_token_ms": 83.268,
+   "prompt_per_second": 12.00941538165922,
+   "predicted_n": 110,
+   "predicted_ms": 3284.158,
+   "predicted_per_token_ms": 30.129889908256878,
+   "predicted_per_second": 33.18963338548267
+  },
+  "prompt_n": 1,
+  "cached_tokens": 887,
+  "output_tokens": 110,
+  "equals_benchmark_return_of_run": []
+ },
+ {
+  "block": "B-no-cache",
+  "index": 1,
+  "no_cache": true,
+  "seconds": 5.25,
+  "content": "{\"research_question\": \"Túi vải hai quai SEH-101 có lựa chọn mẫu vải nâu?\", \"evidence_needed\": \"Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định.\", \"segment\": \"Khách mua lẻ\", \"buyer_problem\": \"Khách không biết mẫu vải nâu trước khi quyết định\", \"source_ids\": [\"F1\", \"F2\"]}",
+  "variant": "3f302d875e09",
+  "finish_reason": "stop",
+  "usage": {
+   "completion_tokens": 101,
+   "prompt_tokens": 888,
+   "total_tokens": 989,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  },
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 888,
+   "prompt_ms": 2194.984,
+   "prompt_per_token_ms": 2.4718288288288286,
+   "prompt_per_second": 404.5587576037001,
+   "predicted_n": 101,
+   "predicted_ms": 3024.704,
+   "predicted_per_token_ms": 30.247040000000002,
+   "predicted_per_second": 33.06108630794947
+  },
+  "prompt_n": 888,
+  "cached_tokens": 0,
+  "output_tokens": 101,
+  "equals_benchmark_return_of_run": []
+ },
+ {
+  "block": "B-no-cache",
+  "index": 2,
+  "no_cache": true,
+  "seconds": 5.14,
+  "content": "{\"research_question\": \"Túi vải hai quai SEH-101 có lựa chọn mẫu vải nâu?\", \"evidence_needed\": \"Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định.\", \"segment\": \"Khách mua lẻ\", \"buyer_problem\": \"Khách không biết mẫu vải nâu trước khi quyết định\", \"source_ids\": [\"F1\", \"F2\"]}",
+  "variant": "3f302d875e09",
+  "finish_reason": "stop",
+  "usage": {
+   "completion_tokens": 101,
+   "prompt_tokens": 888,
+   "total_tokens": 989,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  },
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 888,
+   "prompt_ms": 2191.239,
+   "prompt_per_token_ms": 2.4676114864864864,
+   "prompt_per_second": 405.25018037740296,
+   "predicted_n": 101,
+   "predicted_ms": 2928.646,
+   "predicted_per_token_ms": 29.28646,
+   "predicted_per_second": 34.14547200310314
+  },
+  "prompt_n": 888,
+  "cached_tokens": 0,
+  "output_tokens": 101,
+  "equals_benchmark_return_of_run": []
+ },
+ {
+  "block": "B-no-cache",
+  "index": 3,
+  "no_cache": true,
+  "seconds": 5.079,
+  "content": "{\"research_question\": \"Túi vải hai quai SEH-101 có lựa chọn mẫu vải nâu?\", \"evidence_needed\": \"Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định.\", \"segment\": \"Khách mua lẻ\", \"buyer_problem\": \"Khách không biết mẫu vải nâu trước khi quyết định\", \"source_ids\": [\"F1\", \"F2\"]}",
+  "variant": "3f302d875e09",
+  "finish_reason": "stop",
+  "usage": {
+   "completion_tokens": 101,
+   "prompt_tokens": 888,
+   "total_tokens": 989,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  },
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 888,
+   "prompt_ms": 2168.992,
+   "prompt_per_token_ms": 2.442558558558559,
+   "prompt_per_second": 409.40676590785023,
+   "predicted_n": 101,
+   "predicted_ms": 2878.723,
+   "predicted_per_token_ms": 28.78723,
+   "predicted_per_second": 34.73762498163248
+  },
+  "prompt_n": 888,
+  "cached_tokens": 0,
+  "output_tokens": 101,
+  "equals_benchmark_return_of_run": []
+ },
+ {
+  "block": "B-no-cache",
+  "index": 4,
+  "no_cache": true,
+  "seconds": 5.484,
+  "content": "{\"research_question\": \"Túi vải hai quai SEH-101 có lựa chọn mẫu vải nâu?\", \"evidence_needed\": \"Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định.\", \"segment\": \"Khách mua lẻ\", \"buyer_problem\": \"Khách không biết mẫu vải nâu trước khi quyết định\", \"source_ids\": [\"F1\", \"F2\"]}",
+  "variant": "3f302d875e09",
+  "finish_reason": "stop",
+  "usage": {
+   "completion_tokens": 101,
+   "prompt_tokens": 888,
+   "total_tokens": 989,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  },
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 888,
+   "prompt_ms": 2177.06,
+   "prompt_per_token_ms": 2.451644144144144,
+   "prompt_per_second": 407.88953910319424,
+   "predicted_n": 101,
+   "predicted_ms": 3258.606,
+   "predicted_per_token_ms": 32.58606,
+   "predicted_per_second": 30.68796902724662
+  },
+  "prompt_n": 888,
+  "cached_tokens": 0,
+  "output_tokens": 101,
+  "equals_benchmark_return_of_run": []
+ },
+ {
+  "block": "B-no-cache",
+  "index": 5,
+  "no_cache": true,
+  "seconds": 5.125,
+  "content": "{\"research_question\": \"Túi vải hai quai SEH-101 có lựa chọn mẫu vải nâu?\", \"evidence_needed\": \"Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định.\", \"segment\": \"Khách mua lẻ\", \"buyer_problem\": \"Khách không biết mẫu vải nâu trước khi quyết định\", \"source_ids\": [\"F1\", \"F2\"]}",
+  "variant": "3f302d875e09",
+  "finish_reason": "stop",
+  "usage": {
+   "completion_tokens": 101,
+   "prompt_tokens": 888,
+   "total_tokens": 989,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  },
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 888,
+   "prompt_ms": 2223.019,
+   "prompt_per_token_ms": 2.5033997747747745,
+   "prompt_per_second": 399.456774773405,
+   "predicted_n": 101,
+   "predicted_ms": 2873.35,
+   "predicted_per_token_ms": 28.7335,
+   "predicted_per_second": 34.80258235161049
+  },
+  "prompt_n": 888,
+  "cached_tokens": 0,
+  "output_tokens": 101,
+  "equals_benchmark_return_of_run": []
+ },
+ {
+  "block": "B-no-cache",
+  "index": 6,
+  "no_cache": true,
+  "seconds": 5.094,
+  "content": "{\"research_question\": \"Túi vải hai quai SEH-101 có lựa chọn mẫu vải nâu?\", \"evidence_needed\": \"Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định.\", \"segment\": \"Khách mua lẻ\", \"buyer_problem\": \"Khách không biết mẫu vải nâu trước khi quyết định\", \"source_ids\": [\"F1\", \"F2\"]}",
+  "variant": "3f302d875e09",
+  "finish_reason": "stop",
+  "usage": {
+   "completion_tokens": 101,
+   "prompt_tokens": 888,
+   "total_tokens": 989,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  },
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 888,
+   "prompt_ms": 2174.133,
+   "prompt_per_token_ms": 2.448347972972973,
+   "prompt_per_second": 408.438674174947,
+   "predicted_n": 101,
+   "predicted_ms": 2866.913,
+   "predicted_per_token_ms": 28.66913,
+   "predicted_per_second": 34.880723621539964
+  },
+  "prompt_n": 888,
+  "cached_tokens": 0,
+  "output_tokens": 101,
+  "equals_benchmark_return_of_run": []
+ },
+ {
+  "block": "C-interleaved",
+  "index": 1,
+  "no_cache": false,
+  "seconds": 2.578,
+  "content": "{\"primary_assignment\": \"Compare the approved facts with the buyer hypothesis.\", \"secondary_assignment\": \"Design a bounded test of the positioning and define its metric.\"}",
+  "variant": "79425d94fc56",
+  "finish_reason": "stop",
+  "usage": {
+   "completion_tokens": 69,
+   "prompt_tokens": 598,
+   "total_tokens": 667,
+   "prompt_tokens_details": {
+    "cached_tokens": 597
+   }
+  },
+  "timings": {
+   "cache_n": 597,
+   "prompt_n": 1,
+   "prompt_ms": 52.363,
+   "prompt_per_token_ms": 52.363,
+   "prompt_per_second": 19.097454309340566,
+   "predicted_n": 69,
+   "predicted_ms": 2476.121,
+   "predicted_per_token_ms": 36.413544117647064,
+   "predicted_per_second": 27.462308990554178
+  },
+  "prompt_n": 1,
+  "cached_tokens": 597,
+  "output_tokens": 69,
+  "body": "seller-01-director-1",
+  "equals_benchmark_return_of_run": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "block": "C-interleaved",
+  "index": 1,
+  "no_cache": false,
+  "seconds": 3.203,
+  "content": "{ \"research_question\": \"Túi vải hai quai SEH-101 có lựa chọn mẫu vải nâu?\", \"evidence_needed\": \"Túi vải hai quai SEH-101 có lựa chọn mẫu vải nâu.\", \"segment\": \"Khách mua lẻ\", \"buyer_problem\": \"Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định.\", \"source_ids\": [\"F1\", \"F2\"] }",
+  "variant": "06f7af06e774",
+  "finish_reason": "stop",
+  "usage": {
+   "completion_tokens": 110,
+   "prompt_tokens": 888,
+   "total_tokens": 998,
+   "prompt_tokens_details": {
+    "cached_tokens": 887
+   }
+  },
+  "timings": {
+   "cache_n": 887,
+   "prompt_n": 1,
+   "prompt_ms": 50.29,
+   "prompt_per_token_ms": 50.29,
+   "prompt_per_second": 19.884668920262477,
+   "predicted_n": 110,
+   "predicted_ms": 3128.561,
+   "predicted_per_token_ms": 28.702394495412847,
+   "predicted_per_second": 34.840298782731104
+  },
+  "prompt_n": 1,
+  "cached_tokens": 887,
+  "output_tokens": 110,
+  "body": "seller-01-research-1",
+  "equals_benchmark_return_of_run": []
+ },
+ {
+  "block": "C-interleaved",
+  "index": 1,
+  "no_cache": false,
+  "seconds": 2.609,
+  "content": "{\"primary_assignment\": \"Compare the approved facts with the buyer hypothesis.\", \"secondary_assignment\": \"Design a bounded test of the positioning and define its metric.\"}",
+  "variant": "79425d94fc56",
+  "finish_reason": "stop",
+  "usage": {
+   "completion_tokens": 69,
+   "prompt_tokens": 598,
+   "total_tokens": 667,
+   "prompt_tokens_details": {
+    "cached_tokens": 597
+   }
+  },
+  "timings": {
+   "cache_n": 597,
+   "prompt_n": 1,
+   "prompt_ms": 49.941,
+   "prompt_per_token_ms": 49.941,
+   "prompt_per_second": 20.02362788089946,
+   "predicted_n": 69,
+   "predicted_ms": 2541.612,
+   "predicted_per_token_ms": 37.37664705882353,
+   "predicted_per_second": 26.75467380544316
+  },
+  "prompt_n": 1,
+  "cached_tokens": 597,
+  "output_tokens": 69,
+  "body": "seller-01-director-1",
+  "equals_benchmark_return_of_run": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "block": "C-interleaved",
+  "index": 1,
+  "no_cache": false,
+  "seconds": 3.203,
+  "content": "{ \"research_question\": \"Túi vải hai quai SEH-101 có lựa chọn mẫu vải nâu?\", \"evidence_needed\": \"Túi vải hai quai SEH-101 có lựa chọn mẫu vải nâu.\", \"segment\": \"Khách mua lẻ\", \"buyer_problem\": \"Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định.\", \"source_ids\": [\"F1\", \"F2\"] }",
+  "variant": "06f7af06e774",
+  "finish_reason": "stop",
+  "usage": {
+   "completion_tokens": 110,
+   "prompt_tokens": 888,
+   "total_tokens": 998,
+   "prompt_tokens_details": {
+    "cached_tokens": 887
+   }
+  },
+  "timings": {
+   "cache_n": 887,
+   "prompt_n": 1,
+   "prompt_ms": 51.161,
+   "prompt_per_token_ms": 51.161,
+   "prompt_per_second": 19.546138660307655,
+   "predicted_n": 110,
+   "predicted_ms": 3117.735,
+   "predicted_per_token_ms": 28.603073394495414,
+   "predicted_per_second": 34.96127797904568
+  },
+  "prompt_n": 1,
+  "cached_tokens": 887,
+  "output_tokens": 110,
+  "body": "seller-01-research-1",
+  "equals_benchmark_return_of_run": []
+ },
+ {
+  "block": "C-interleaved",
+  "index": 1,
+  "no_cache": false,
+  "seconds": 2.563,
+  "content": "{\"primary_assignment\": \"Compare the approved facts with the buyer hypothesis.\", \"secondary_assignment\": \"Design a bounded test of the positioning and define its metric.\"}",
+  "variant": "79425d94fc56",
+  "finish_reason": "stop",
+  "usage": {
+   "completion_tokens": 69,
+   "prompt_tokens": 598,
+   "total_tokens": 667,
+   "prompt_tokens_details": {
+    "cached_tokens": 597
+   }
+  },
+  "timings": {
+   "cache_n": 597,
+   "prompt_n": 1,
+   "prompt_ms": 49.224,
+   "prompt_per_token_ms": 49.224,
+   "prompt_per_second": 20.315293352836015,
+   "predicted_n": 69,
+   "predicted_ms": 2474.549,
+   "predicted_per_token_ms": 36.39042647058824,
+   "predicted_per_second": 27.479754896750883
+  },
+  "prompt_n": 1,
+  "cached_tokens": 597,
+  "output_tokens": 69,
+  "body": "seller-01-director-1",
+  "equals_benchmark_return_of_run": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "block": "C-interleaved",
+  "index": 1,
+  "no_cache": false,
+  "seconds": 3.219,
+  "content": "{ \"research_question\": \"Túi vải hai quai SEH-101 có lựa chọn mẫu vải nâu?\", \"evidence_needed\": \"Túi vải hai quai SEH-101 có lựa chọn mẫu vải nâu.\", \"segment\": \"Khách mua lẻ\", \"buyer_problem\": \"Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định.\", \"source_ids\": [\"F1\", \"F2\"] }",
+  "variant": "06f7af06e774",
+  "finish_reason": "stop",
+  "usage": {
+   "completion_tokens": 110,
+   "prompt_tokens": 888,
+   "total_tokens": 998,
+   "prompt_tokens_details": {
+    "cached_tokens": 887
+   }
+  },
+  "timings": {
+   "cache_n": 887,
+   "prompt_n": 1,
+   "prompt_ms": 51.621,
+   "prompt_per_token_ms": 51.621,
+   "prompt_per_second": 19.37196102361442,
+   "predicted_n": 110,
+   "predicted_ms": 3130.534,
+   "predicted_per_token_ms": 28.720495412844038,
+   "predicted_per_second": 34.81834089647325
+  },
+  "prompt_n": 1,
+  "cached_tokens": 887,
+  "output_tokens": 110,
+  "body": "seller-01-research-1",
+  "equals_benchmark_return_of_run": []
+ },
+ {
+  "block": "D-strategy-verbatim",
+  "index": 1,
+  "no_cache": false,
+  "seconds": 5.407,
+  "content": "{\"positioning\": \"Kiểm tra quạt hút KQ-64 có phiếu ghi hiện trạng.\", \"rationale\": \"Người mua có thể cần đối chiếu điều kiện trước khi chọn khung giờ kiểm tra thiết bị.\", \"channel_choice\": \"web\", \"test_hypothesis\": \"Người mua có thể cần đối chiếu điều kiện trước khi chọn khung giờ kiểm tra thiết bị.\", \"measurable_action\": \"đếm một lần mỗi yêu cầu được xác nhận cho KQ-64 trong 14 ngày.\", \"measurement_method\": \"đếm một lần mỗi yêu cầu được xác nhận cho KQ-64 trong 14 ngày.\", \"source_ids\": [\"F1\", \"F2\"]}",
+  "variant": "5cc0e9584294",
+  "finish_reason": "stop",
+  "usage": {
+   "completion_tokens": 176,
+   "prompt_tokens": 1036,
+   "total_tokens": 1212,
+   "prompt_tokens_details": {
+    "cached_tokens": 1035
+   }
+  },
+  "timings": {
+   "cache_n": 1035,
+   "prompt_n": 1,
+   "prompt_ms": 52.813,
+   "prompt_per_token_ms": 52.813,
+   "prompt_per_second": 18.93473197886884,
+   "predicted_n": 176,
+   "predicted_ms": 5292.289,
+   "predicted_per_token_ms": 30.241651428571426,
+   "predicted_per_second": 33.06697725691095
+  },
+  "prompt_n": 1,
+  "cached_tokens": 1035,
+  "output_tokens": 176
+ },
+ {
+  "block": "D-strategy-verbatim",
+  "index": 2,
+  "no_cache": false,
+  "seconds": 5.343,
+  "content": "{\"positioning\": \"Kiểm tra quạt hút KQ-64 có phiếu ghi hiện trạng.\", \"rationale\": \"Người mua có thể cần đối chiếu điều kiện trước khi chọn khung giờ kiểm tra thiết bị.\", \"channel_choice\": \"web\", \"test_hypothesis\": \"Người mua có thể cần đối chiếu điều kiện trước khi chọn khung giờ kiểm tra thiết bị.\", \"measurable_action\": \"đếm một lần mỗi yêu cầu được xác nhận cho KQ-64 trong 14 ngày.\", \"measurement_method\": \"đếm một lần mỗi yêu cầu được xác nhận cho KQ-64 trong 14 ngày.\", \"source_ids\": [\"F1\", \"F2\"]}",
+  "variant": "5cc0e9584294",
+  "finish_reason": "stop",
+  "usage": {
+   "completion_tokens": 176,
+   "prompt_tokens": 1036,
+   "total_tokens": 1212,
+   "prompt_tokens_details": {
+    "cached_tokens": 1035
+   }
+  },
+  "timings": {
+   "cache_n": 1035,
+   "prompt_n": 1,
+   "prompt_ms": 51.775,
+   "prompt_per_token_ms": 51.775,
+   "prompt_per_second": 19.314340898116853,
+   "predicted_n": 176,
+   "predicted_ms": 5249.837,
+   "predicted_per_token_ms": 29.999068571428573,
+   "predicted_per_second": 33.33436828610107
+  },
+  "prompt_n": 1,
+  "cached_tokens": 1035,
+  "output_tokens": 176
+ },
+ {
+  "block": "D-strategy-no-cache",
+  "index": 1,
+  "no_cache": true,
+  "seconds": 7.547,
+  "content": "{\"positioning\": \"Kiểm tra quạt hút KQ-64\", \"rationale\": \"Người mua có thể cần đối chiếu điều kiện trước khi chọn khung giờ kiểm tra thiết bị.\", \"channel_choice\": \"web\", \"test_hypothesis\": \"Người mua có thể cần kiểm chứng nhu cầu với khách hàng trong thị trường đã chọn.\", \"measurable_action\": \"đếm một lần mỗi yêu cầu được xác nhận cho KQ-64 trong 14 ngày\", \"measurement_method\": \"đếm một lần mỗi yêu cầu được xác nhận cho KQ-64 trong 14 ngày\", \"source_ids\": [\"F1\", \"F2\"]}",
+  "variant": "8b83343eab6a",
+  "finish_reason": "stop",
+  "usage": {
+   "completion_tokens": 166,
+   "prompt_tokens": 1036,
+   "total_tokens": 1202,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  },
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 1036,
+   "prompt_ms": 2572.382,
+   "prompt_per_token_ms": 2.4829942084942087,
+   "prompt_per_second": 402.73956200906395,
+   "predicted_n": 166,
+   "predicted_ms": 4949.611,
+   "predicted_per_token_ms": 29.997642424242425,
+   "predicted_per_second": 33.33595306782695
+  },
+  "prompt_n": 1036,
+  "cached_tokens": 0,
+  "output_tokens": 166
+ },
+ {
+  "block": "D-strategy-no-cache",
+  "index": 2,
+  "no_cache": true,
+  "seconds": 7.563,
+  "content": "{\"positioning\": \"Kiểm tra quạt hút KQ-64\", \"rationale\": \"Người mua có thể cần đối chiếu điều kiện trước khi chọn khung giờ kiểm tra thiết bị.\", \"channel_choice\": \"web\", \"test_hypothesis\": \"Người mua có thể cần kiểm chứng nhu cầu với khách hàng trong thị trường đã chọn.\", \"measurable_action\": \"đếm một lần mỗi yêu cầu được xác nhận cho KQ-64 trong 14 ngày\", \"measurement_method\": \"đếm một lần mỗi yêu cầu được xác nhận cho KQ-64 trong 14 ngày\", \"source_ids\": [\"F1\", \"F2\"]}",
+  "variant": "8b83343eab6a",
+  "finish_reason": "stop",
+  "usage": {
+   "completion_tokens": 166,
+   "prompt_tokens": 1036,
+   "total_tokens": 1202,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  },
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 1036,
+   "prompt_ms": 2529.215,
+   "prompt_per_token_ms": 2.4413272200772203,
+   "prompt_per_second": 409.6132594500665,
+   "predicted_n": 166,
+   "predicted_ms": 5000.586,
+   "predicted_per_token_ms": 30.30658181818182,
+   "predicted_per_second": 32.9961328532296
+  },
+  "prompt_n": 1036,
+  "cached_tokens": 0,
+  "output_tokens": 166
+ },
+ {
+  "block": "E-research2-verbatim",
+  "index": 1,
+  "no_cache": false,
+  "seconds": 3.0,
+  "content": "{ \"research_question\": \"Hộp trà AGH-101 có lựa chọn mẫu nắp gập không?\", \"evidence_needed\": \"Hộp trà AGH-101 có lựa chọn mẫu nắp gập.\", \"segment\": \"Hải Phòng\", \"buyer_problem\": \"Khách có thể cần xác nhận mẫu nắp gập trước khi quyết định.\", \"source_ids\": [\"F1\", \"F2\"] }",
+  "variant": "0f40e93234b3",
+  "finish_reason": "stop",
+  "usage": {
+   "completion_tokens": 101,
+   "prompt_tokens": 900,
+   "total_tokens": 1001,
+   "prompt_tokens_details": {
+    "cached_tokens": 899
+   }
+  },
+  "timings": {
+   "cache_n": 899,
+   "prompt_n": 1,
+   "prompt_ms": 55.424,
+   "prompt_per_token_ms": 55.424,
+   "prompt_per_second": 18.04272517321016,
+   "predicted_n": 101,
+   "predicted_ms": 2900.401,
+   "predicted_per_token_ms": 29.004009999999997,
+   "predicted_per_second": 34.47799114674144
+  },
+  "prompt_n": 1,
+  "cached_tokens": 899,
+  "output_tokens": 101
+ },
+ {
+  "block": "E-research2-verbatim",
+  "index": 2,
+  "no_cache": false,
+  "seconds": 3.125,
+  "content": "{ \"research_question\": \"Hộp trà AGH-101 có lựa chọn mẫu nắp gập không?\", \"evidence_needed\": \"Hộp trà AGH-101 có lựa chọn mẫu nắp gập.\", \"segment\": \"Hải Phòng\", \"buyer_problem\": \"Khách có thể cần xác nhận mẫu nắp gập trước khi quyết định.\", \"source_ids\": [\"F1\", \"F2\"] }",
+  "variant": "0f40e93234b3",
+  "finish_reason": "stop",
+  "usage": {
+   "completion_tokens": 101,
+   "prompt_tokens": 900,
+   "total_tokens": 1001,
+   "prompt_tokens_details": {
+    "cached_tokens": 899
+   }
+  },
+  "timings": {
+   "cache_n": 899,
+   "prompt_n": 1,
+   "prompt_ms": 55.07,
+   "prompt_per_token_ms": 55.07,
+   "prompt_per_second": 18.158707100054475,
+   "predicted_n": 101,
+   "predicted_ms": 3036.873,
+   "predicted_per_token_ms": 30.36873,
+   "predicted_per_second": 32.92860781468306
+  },
+  "prompt_n": 1,
+  "cached_tokens": 899,
+  "output_tokens": 101
+ },
+ {
+  "block": "E-research2-no-cache",
+  "index": 1,
+  "no_cache": true,
+  "seconds": 5.125,
+  "content": "{ \"research_question\": \"Hộp trà AGH-101 có lựa chọn mẫu nắp gập không?\", \"evidence_needed\": \"Hộp trà AGH-101 có lựa chọn mẫu nắp gập.\", \"segment\": \"Hải Phòng\", \"buyer_problem\": \"Khách có thể cần xác nhận mẫu nắp gập trước khi quyết định.\", \"source_ids\": [\"F1\", \"F2\"] }",
+  "variant": "0f40e93234b3",
+  "finish_reason": "stop",
+  "usage": {
+   "completion_tokens": 101,
+   "prompt_tokens": 900,
+   "total_tokens": 1001,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  },
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 900,
+   "prompt_ms": 2221.361,
+   "prompt_per_token_ms": 2.4681788888888887,
+   "prompt_per_second": 405.15701860255945,
+   "predicted_n": 101,
+   "predicted_ms": 2883.193,
+   "predicted_per_token_ms": 28.831930000000003,
+   "predicted_per_second": 34.68376900193639
+  },
+  "prompt_n": 900,
+  "cached_tokens": 0,
+  "output_tokens": 101
+ },
+ {
+  "block": "E-research2-no-cache",
+  "index": 2,
+  "no_cache": true,
+  "seconds": 5.172,
+  "content": "{ \"research_question\": \"Hộp trà AGH-101 có lựa chọn mẫu nắp gập không?\", \"evidence_needed\": \"Hộp trà AGH-101 có lựa chọn mẫu nắp gập.\", \"segment\": \"Hải Phòng\", \"buyer_problem\": \"Khách có thể cần xác nhận mẫu nắp gập trước khi quyết định.\", \"source_ids\": [\"F1\", \"F2\"] }",
+  "variant": "0f40e93234b3",
+  "finish_reason": "stop",
+  "usage": {
+   "completion_tokens": 101,
+   "prompt_tokens": 900,
+   "total_tokens": 1001,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  },
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 900,
+   "prompt_ms": 2193.205,
+   "prompt_per_token_ms": 2.4368944444444445,
+   "prompt_per_second": 410.3583568339485,
+   "predicted_n": 101,
+   "predicted_ms": 2938.24,
+   "predicted_per_token_ms": 29.382399999999997,
+   "predicted_per_second": 34.03397952515792
+  },
+  "prompt_n": 900,
+  "cached_tokens": 0,
+  "output_tokens": 101
+ },
+ {
+  "block": "F-cold-again",
+  "index": 1,
+  "no_cache": true,
+  "seconds": 5.25,
+  "content": "{\"research_question\": \"Túi vải hai quai SEH-101 có lựa chọn mẫu vải nâu?\", \"evidence_needed\": \"Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định.\", \"segment\": \"Khách mua lẻ\", \"buyer_problem\": \"Khách không biết mẫu vải nâu trước khi quyết định\", \"source_ids\": [\"F1\", \"F2\"]}",
+  "variant": "3f302d875e09",
+  "finish_reason": "stop",
+  "usage": {
+   "completion_tokens": 101,
+   "prompt_tokens": 888,
+   "total_tokens": 989,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  },
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 888,
+   "prompt_ms": 2155.672,
+   "prompt_per_token_ms": 2.4275585585585584,
+   "prompt_per_second": 411.9365098215313,
+   "predicted_n": 101,
+   "predicted_ms": 3057.545,
+   "predicted_per_token_ms": 30.57545,
+   "predicted_per_second": 32.70597816221838
+  },
+  "prompt_n": 888,
+  "cached_tokens": 0,
+  "output_tokens": 101
+ },
+ {
+  "block": "F-cold-again",
+  "index": 2,
+  "no_cache": true,
+  "seconds": 5.187,
+  "content": "{\"research_question\": \"Túi vải hai quai SEH-101 có lựa chọn mẫu vải nâu?\", \"evidence_needed\": \"Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định.\", \"segment\": \"Khách mua lẻ\", \"buyer_problem\": \"Khách không biết mẫu vải nâu trước khi quyết định\", \"source_ids\": [\"F1\", \"F2\"]}",
+  "variant": "3f302d875e09",
+  "finish_reason": "stop",
+  "usage": {
+   "completion_tokens": 101,
+   "prompt_tokens": 888,
+   "total_tokens": 989,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  },
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 888,
+   "prompt_ms": 2160.055,
+   "prompt_per_token_ms": 2.432494369369369,
+   "prompt_per_second": 411.1006432706575,
+   "predicted_n": 101,
+   "predicted_ms": 3011.013,
+   "predicted_per_token_ms": 30.110129999999998,
+   "predicted_per_second": 33.211414231688806
+  },
+  "prompt_n": 888,
+  "cached_tokens": 0,
+  "output_tokens": 101
+ },
+ {
+  "block": "F-cold-again",
+  "index": 3,
+  "no_cache": true,
+  "seconds": 5.063,
+  "content": "{\"research_question\": \"Túi vải hai quai SEH-101 có lựa chọn mẫu vải nâu?\", \"evidence_needed\": \"Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định.\", \"segment\": \"Khách mua lẻ\", \"buyer_problem\": \"Khách không biết mẫu vải nâu trước khi quyết định\", \"source_ids\": [\"F1\", \"F2\"]}",
+  "variant": "3f302d875e09",
+  "finish_reason": "stop",
+  "usage": {
+   "completion_tokens": 101,
+   "prompt_tokens": 888,
+   "total_tokens": 989,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  },
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 888,
+   "prompt_ms": 2151.99,
+   "prompt_per_token_ms": 2.423412162162162,
+   "prompt_per_second": 412.6413226827263,
+   "predicted_n": 101,
+   "predicted_ms": 2885.271,
+   "predicted_per_token_ms": 28.852710000000002,
+   "predicted_per_second": 34.65878941700797
+  },
+  "prompt_n": 888,
+  "cached_tokens": 0,
+  "output_tokens": 101
+ },
+ {
+  "block": "F-cold-again",
+  "index": 4,
+  "no_cache": true,
+  "seconds": 5.515,
+  "content": "{\"research_question\": \"Túi vải hai quai SEH-101 có lựa chọn mẫu vải nâu?\", \"evidence_needed\": \"Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định.\", \"segment\": \"Khách mua lẻ\", \"buyer_problem\": \"Khách không biết mẫu vải nâu trước khi quyết định\", \"source_ids\": [\"F1\", \"F2\"]}",
+  "variant": "3f302d875e09",
+  "finish_reason": "stop",
+  "usage": {
+   "completion_tokens": 101,
+   "prompt_tokens": 888,
+   "total_tokens": 989,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  },
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 888,
+   "prompt_ms": 2195.606,
+   "prompt_per_token_ms": 2.4725292792792795,
+   "prompt_per_second": 404.44414890467596,
+   "predicted_n": 101,
+   "predicted_ms": 3267.518,
+   "predicted_per_token_ms": 32.67518,
+   "predicted_per_second": 30.60426905069842
+  },
+  "prompt_n": 888,
+  "cached_tokens": 0,
+  "output_tokens": 101
+ }
+]

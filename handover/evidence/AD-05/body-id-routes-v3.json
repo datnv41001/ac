@@ -1,0 +1,1205 @@
+[
+ {
+  "method": "post",
+  "path": "/api/auth/request-verification",
+  "models": [],
+  "fields": {},
+  "ids": []
+ },
+ {
+  "method": "post",
+  "path": "/api/auth/verify-email",
+  "models": [
+   "Verification"
+  ],
+  "fields": {},
+  "ids": []
+ },
+ {
+  "method": "post",
+  "path": "/api/me/workspaces",
+  "models": [
+   "WorkspaceRequest"
+  ],
+  "fields": {
+   "request_id": [
+    "name"
+   ]
+  },
+  "ids": [
+   "request_id"
+  ]
+ },
+ {
+  "method": "post",
+  "path": "/api/auth/refresh",
+  "models": [],
+  "fields": {},
+  "ids": []
+ },
+ {
+  "method": "post",
+  "path": "/api/auth/logout",
+  "models": [],
+  "fields": {},
+  "ids": []
+ },
+ {
+  "method": "post",
+  "path": "/api/auth/logout-cookie",
+  "models": [],
+  "fields": {},
+  "ids": []
+ },
+ {
+  "method": "post",
+  "path": "/api/auth/reauthenticate",
+  "models": [
+   "Reauthentication"
+  ],
+  "fields": {},
+  "ids": []
+ },
+ {
+  "method": "put",
+  "path": "/api/tenants/{tenant_id}/members/{uid}/review-rights",
+  "models": [
+   "Rights"
+  ],
+  "fields": {
+   "brand_id": [
+    "name"
+   ],
+   "campaign_id": [
+    "name"
+   ]
+  },
+  "ids": [
+   "brand_id",
+   "campaign_id"
+  ]
+ },
+ {
+  "method": "patch",
+  "path": "/api/tenants/{tenant_id}/deliverables/{did}/draft",
+  "models": [
+   "Edit"
+  ],
+  "fields": {},
+  "ids": []
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/deliverables/{did}/share",
+  "models": [
+   "Share"
+  ],
+  "fields": {},
+  "ids": []
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/reviews/{rid}/events",
+  "models": [
+   "Decision"
+  ],
+  "fields": {},
+  "ids": []
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/invitations",
+  "models": [
+   "Invite"
+  ],
+  "fields": {
+   "brand_id": [
+    "name"
+   ],
+   "campaign_id": [
+    "name"
+   ],
+   "client_id": [
+    "name"
+   ]
+  },
+  "ids": [
+   "brand_id",
+   "campaign_id",
+   "client_id"
+  ]
+ },
+ {
+  "method": "post",
+  "path": "/api/me/invitations/{iid}/accept",
+  "models": [
+   "Acceptance"
+  ],
+  "fields": {},
+  "ids": []
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/invitations/{iid}/resend",
+  "models": [],
+  "fields": {},
+  "ids": []
+ },
+ {
+  "method": "post",
+  "path": "/api/me/invitation-link",
+  "models": [
+   "InvitationLink"
+  ],
+  "fields": {},
+  "ids": []
+ },
+ {
+  "method": "post",
+  "path": "/api/me/invitation-link/accept",
+  "models": [
+   "InvitationLink"
+  ],
+  "fields": {},
+  "ids": []
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/workforce/briefs",
+  "models": [
+   "OpenBrief"
+  ],
+  "fields": {
+   "campaign_id": [
+    "name"
+   ],
+   "recipient_id": [
+    "name"
+   ]
+  },
+  "ids": [
+   "campaign_id",
+   "recipient_id"
+  ]
+ },
+ {
+  "method": "put",
+  "path": "/api/tenants/{tenant_id}/workforce/briefs/{bid}/submission",
+  "models": [
+   "BriefData"
+  ],
+  "fields": {},
+  "ids": []
+ },
+ {
+  "method": "put",
+  "path": "/api/tenants/{tenant_id}/workforce/briefs/{bid}/task-submission",
+  "models": [
+   "StoryboardIntent",
+   "CommissionIntent",
+   "ActionIntent",
+   "TaskIntent"
+  ],
+  "fields": {},
+  "ids": []
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/workforce/briefs/{bid}/run",
+  "models": [
+   "Start"
+  ],
+  "fields": {
+   "knowledge_manifest.id": [
+    "name",
+    "ref36"
+   ]
+  },
+  "ids": []
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/workforce/runs/{rid}/storyboard-edition",
+  "models": [
+   "StoryboardEdit"
+  ],
+  "fields": {
+   "distribution.distribution_id": [
+    "name"
+   ],
+   "distribution.landing_did": [
+    "name"
+   ],
+   "distribution.landing_pid": [
+    "name"
+   ]
+  },
+  "ids": []
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/workforce/internal-tasks",
+  "models": [
+   "InternalTask"
+  ],
+  "fields": {
+   "campaign_id": [
+    "name"
+   ]
+  },
+  "ids": [
+   "campaign_id"
+  ]
+ },
+ {
+  "method": "put",
+  "path": "/api/tenants/{tenant_id}/workforce/registry/{campaign}",
+  "models": [
+   "Activation"
+  ],
+  "fields": {},
+  "ids": []
+ },
+ {
+  "method": "put",
+  "path": "/api/tenants/{tenant_id}/operations/budget",
+  "models": [
+   "Budget"
+  ],
+  "fields": {},
+  "ids": []
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/operations/attempts/{attempt}/receipts",
+  "models": [
+   "Receipt"
+  ],
+  "fields": {},
+  "ids": []
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/knowledge/revisions",
+  "models": [
+   "RevisionIn"
+  ],
+  "fields": {
+   "subject": [
+    "idpattern"
+   ]
+  },
+  "ids": []
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/knowledge/revisions/{revision_id}/events",
+  "models": [
+   "EventIn"
+  ],
+  "fields": {
+   "preferred_revision": [
+    "ref36"
+   ],
+   "qualification_revision": [
+    "ref36"
+   ]
+  },
+  "ids": []
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/knowledge/import-legacy",
+  "models": [
+   "Command"
+  ],
+  "fields": {},
+  "ids": []
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/knowledge/previews",
+  "models": [
+   "PreviewIn"
+  ],
+  "fields": {
+   "claims": [
+    "ref36"
+   ],
+   "target.brief_id": [
+    "name",
+    "ref36"
+   ],
+   "target.campaign_id": [
+    "name",
+    "ref36"
+   ]
+  },
+  "ids": []
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/knowledge/authorize",
+  "models": [
+   "AuthorizeIn"
+  ],
+  "fields": {
+   "previous_receipt": [
+    "ref36"
+   ],
+   "snapshot_id": [
+    "name",
+    "ref36"
+   ],
+   "target.brief_id": [
+    "name",
+    "ref36"
+   ],
+   "target.campaign_id": [
+    "name",
+    "ref36"
+   ]
+  },
+  "ids": [
+   "snapshot_id"
+  ]
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/readiness",
+  "models": [
+   "Selection"
+  ],
+  "fields": {
+   "claims": [
+    "ref36"
+   ],
+   "guidelines": [
+    "ref36"
+   ],
+   "kpi": [
+    "ref36"
+   ],
+   "market": [
+    "ref36"
+   ],
+   "target.brief_id": [
+    "name",
+    "ref36"
+   ],
+   "target.campaign_id": [
+    "name",
+    "ref36"
+   ],
+   "workspace_brief_id": [
+    "name",
+    "ref36"
+   ]
+  },
+  "ids": [
+   "workspace_brief_id"
+  ]
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/clarifications/propose",
+  "models": [
+   "Selection",
+   "Proposal"
+  ],
+  "fields": {
+   "claim": [
+    "ref36"
+   ],
+   "claims": [
+    "ref36"
+   ],
+   "guidelines": [
+    "ref36"
+   ],
+   "kpi": [
+    "ref36"
+   ],
+   "market": [
+    "ref36"
+   ],
+   "target.brief_id": [
+    "name",
+    "ref36"
+   ],
+   "target.campaign_id": [
+    "name",
+    "ref36"
+   ],
+   "workspace_brief_id": [
+    "name",
+    "ref36"
+   ]
+  },
+  "ids": [
+   "workspace_brief_id"
+  ]
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/clarifications/approve",
+  "models": [
+   "Decision"
+  ],
+  "fields": {
+   "proposal": [
+    "ref36"
+   ],
+   "qualification_revision": [
+    "ref36"
+   ]
+  },
+  "ids": []
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/manifests",
+  "models": [
+   "Selection"
+  ],
+  "fields": {
+   "claims": [
+    "ref36"
+   ],
+   "guidelines": [
+    "ref36"
+   ],
+   "kpi": [
+    "ref36"
+   ],
+   "market": [
+    "ref36"
+   ],
+   "target.brief_id": [
+    "name",
+    "ref36"
+   ],
+   "target.campaign_id": [
+    "name",
+    "ref36"
+   ],
+   "workspace_brief_id": [
+    "name",
+    "ref36"
+   ]
+  },
+  "ids": [
+   "workspace_brief_id"
+  ]
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/deliverables/{did}/content-evidence/resolutions",
+  "models": [
+   "Resolution"
+  ],
+  "fields": {
+   "qualification_revision": [
+    "ref36"
+   ],
+   "statement_id": [
+    "name"
+   ]
+  },
+  "ids": [
+   "statement_id"
+  ]
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/deliverables/{did}/content-evidence/research-instructions",
+  "models": [
+   "SpanDecision"
+  ],
+  "fields": {
+   "qualification_revision": [
+    "ref36"
+   ],
+   "statement_id": [
+    "name"
+   ]
+  },
+  "ids": [
+   "statement_id"
+  ]
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/deliverables/{did}/studio/content-handoff",
+  "models": [
+   "Decision"
+  ],
+  "fields": {
+   "qualification_revision": [
+    "ref36"
+   ],
+   "recipient_id": [
+    "name",
+    "ref36"
+   ]
+  },
+  "ids": [
+   "recipient_id"
+  ]
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/deliverables/{did}/studio/content-handoff/product-guide",
+  "models": [
+   "StartGuide"
+  ],
+  "fields": {
+   "receipt_id": [
+    "name"
+   ]
+  },
+  "ids": [
+   "receipt_id"
+  ]
+ },
+ {
+  "method": "patch",
+  "path": "/api/tenants/{tenant_id}/deliverables/{did}/studio",
+  "models": [
+   "StudioEdit"
+  ],
+  "fields": {},
+  "ids": []
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/deliverables/{did}/studio/approvals",
+  "models": [
+   "StudioApproval"
+  ],
+  "fields": {},
+  "ids": []
+ },
+ {
+  "method": "patch",
+  "path": "/api/tenants/{tenant_id}/deliverables/{did}/studio/product-guide",
+  "models": [
+   "GuideEdit"
+  ],
+  "fields": {},
+  "ids": []
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/knowledge/claim-desk/drafts",
+  "models": [
+   "Draft"
+  ],
+  "fields": {
+   "assertion.availability": [
+    "ref36"
+   ],
+   "assertion.offer": [
+    "ref36"
+   ],
+   "assertion.placement.market": [
+    "ref36"
+   ],
+   "assertion.placement.product": [
+    "ref36"
+   ],
+   "assertion.placement.variant": [
+    "ref36"
+   ],
+   "assertion.policy": [
+    "ref36"
+   ],
+   "source_revision": [
+    "ref36"
+   ],
+   "subject": [
+    "idpattern"
+   ]
+  },
+  "ids": []
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/clients/{client_id}/business-profile",
+  "models": [
+   "SharedPatch"
+  ],
+  "fields": {},
+  "ids": []
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/business-workspace/overrides",
+  "models": [
+   "BrandPatch"
+  ],
+  "fields": {},
+  "ids": []
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/business-workspace/briefs",
+  "models": [
+   "DraftBrief"
+  ],
+  "fields": {
+   "selections": [
+    "ref36"
+   ]
+  },
+  "ids": []
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/catalog/items",
+  "models": [
+   "CatalogSave"
+  ],
+  "fields": {
+   "subject": [
+    "idpattern"
+   ]
+  },
+  "ids": []
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/clients/{client_id}/company-objectives",
+  "models": [
+   "CompanySave"
+  ],
+  "fields": {
+   "subject": [
+    "ref36"
+   ]
+  },
+  "ids": []
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/clients/{client_id}/company-objectives/{revision_id}/events",
+  "models": [
+   "CompanyDecision"
+  ],
+  "fields": {},
+  "ids": []
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/campaigns/{campaign_id}/engine/plans",
+  "models": [
+   "Proposal"
+  ],
+  "fields": {
+   "intake_fields.id": [
+    "name"
+   ],
+   "manifest_ids": [
+    "name",
+    "ref36"
+   ]
+  },
+  "ids": [
+   "manifest_ids"
+  ]
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/campaigns/{campaign_id}/engine/plans/{plan_id}/approve",
+  "models": [
+   "Approval"
+  ],
+  "fields": {},
+  "ids": []
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/campaigns/{campaign_id}/engine/plans/{plan_id}/runs/{kind}",
+  "models": [],
+  "fields": {},
+  "ids": []
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/campaigns/{campaign_id}/sandbox/commands",
+  "models": [
+   "Schedule",
+   "DecideAction",
+   "Execute",
+   "SessionEvent",
+   "RFQ",
+   "CompleteRFQ",
+   "Sales",
+   "Labor",
+   "UnitReceipt",
+   "CostClose",
+   "ReconcileCost",
+   "Optimization",
+   "Appointment",
+   "AppointmentDecision"
+  ],
+  "fields": {
+   "action_id": [
+    "idpattern",
+    "name"
+   ],
+   "actor_key": [
+    "idpattern"
+   ],
+   "appointment_id": [
+    "idpattern",
+    "name"
+   ],
+   "assignee_id": [
+    "idpattern",
+    "name"
+   ],
+   "deliverable_id": [
+    "idpattern",
+    "name"
+   ],
+   "details.schema_id": [
+    "name"
+   ],
+   "lines.allocation_id": [
+    "idpattern",
+    "name"
+   ],
+   "package_id": [
+    "idpattern",
+    "name"
+   ],
+   "plan_id": [
+    "idpattern",
+    "name"
+   ],
+   "product_id": [
+    "idpattern",
+    "name"
+   ],
+   "proposal_id": [
+    "idpattern",
+    "name"
+   ],
+   "request_id": [
+    "idpattern",
+    "name"
+   ],
+   "review_id": [
+    "idpattern",
+    "name"
+   ],
+   "rfq_id": [
+    "idpattern",
+    "name"
+   ],
+   "session_id": [
+    "idpattern",
+    "name"
+   ]
+  },
+  "ids": [
+   "action_id",
+   "appointment_id",
+   "assignee_id",
+   "deliverable_id",
+   "package_id",
+   "plan_id",
+   "product_id",
+   "proposal_id",
+   "request_id",
+   "review_id",
+   "rfq_id",
+   "session_id"
+  ]
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/campaigns/{campaign_id}/sandbox/dispatch",
+  "models": [
+   "Execute"
+  ],
+  "fields": {
+   "action_id": [
+    "idpattern",
+    "name"
+   ],
+   "plan_id": [
+    "idpattern",
+    "name"
+   ],
+   "request_id": [
+    "idpattern",
+    "name"
+   ]
+  },
+  "ids": [
+   "action_id",
+   "plan_id",
+   "request_id"
+  ]
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/campaigns/{campaign_id}/business-desk/grants",
+  "models": [
+   "Grant"
+  ],
+  "fields": {
+   "key": [
+    "idpattern"
+   ],
+   "subject": [
+    "idpattern"
+   ]
+  },
+  "ids": []
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/campaigns/{campaign_id}/business-desk/{role}/decisions",
+  "models": [
+   "Sales",
+   "Consultation",
+   "AppointmentDecision",
+   "Feedback"
+  ],
+  "fields": {
+   "appointment_id": [
+    "idpattern",
+    "name"
+   ],
+   "assignee_id": [
+    "idpattern",
+    "name"
+   ],
+   "entity_id": [
+    "idpattern",
+    "name"
+   ],
+   "plan_id": [
+    "idpattern",
+    "name"
+   ],
+   "request_id": [
+    "idpattern",
+    "name"
+   ],
+   "rfq_id": [
+    "idpattern",
+    "name"
+   ]
+  },
+  "ids": [
+   "appointment_id",
+   "assignee_id",
+   "entity_id",
+   "plan_id",
+   "request_id",
+   "rfq_id"
+  ]
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/deliverables/{did}/studio/production",
+  "models": [
+   "Prepare"
+  ],
+  "fields": {},
+  "ids": []
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/approve",
+  "models": [
+   "Verdict"
+  ],
+  "fields": {},
+  "ids": []
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/visits",
+  "models": [
+   "Visit"
+  ],
+  "fields": {
+   "request_id": [
+    "name"
+   ]
+  },
+  "ids": [
+   "request_id"
+  ]
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/submissions",
+  "models": [
+   "ContractSubmit",
+   "Submit"
+  ],
+  "fields": {
+   "request_id": [
+    "name"
+   ],
+   "visit_id": [
+    "name"
+   ]
+  },
+  "ids": [
+   "request_id",
+   "visit_id"
+  ]
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/storyboard-distributions",
+  "models": [
+   "Commission"
+  ],
+  "fields": {
+   "expected_run_id": [
+    "name",
+    "ref36"
+   ],
+   "request_id": [
+    "name"
+   ],
+   "storyboard_document_id": [
+    "name",
+    "ref36"
+   ]
+  },
+  "ids": [
+   "expected_run_id",
+   "request_id",
+   "storyboard_document_id"
+  ]
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/storyboard-distributions/{ident}/approve",
+  "models": [
+   "Verdict"
+  ],
+  "fields": {},
+  "ids": []
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/storyboard-distributions/{ident}/visits",
+  "models": [
+   "Visit"
+  ],
+  "fields": {
+   "request_id": [
+    "name"
+   ]
+  },
+  "ids": [
+   "request_id"
+  ]
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/storyboard-distributions/{ident}/submissions",
+  "models": [
+   "ContractSubmit"
+  ],
+  "fields": {
+   "request_id": [
+    "name"
+   ],
+   "visit_id": [
+    "name"
+   ]
+  },
+  "ids": [
+   "request_id",
+   "visit_id"
+  ]
+ },
+ {
+  "method": "post",
+  "path": "/api/auth/register",
+  "models": [
+   "RegisterIn"
+  ],
+  "fields": {},
+  "ids": []
+ },
+ {
+  "method": "post",
+  "path": "/api/auth/login",
+  "models": [
+   "LoginIn"
+  ],
+  "fields": {},
+  "ids": []
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/members",
+  "models": [
+   "AddMemberIn"
+  ],
+  "fields": {
+   "client_id": [
+    "name"
+   ]
+  },
+  "ids": [
+   "client_id"
+  ]
+ },
+ {
+  "method": "put",
+  "path": "/api/tenants/{tenant_id}/members/{member_id}/client-scope",
+  "models": [
+   "ClientScopeIn"
+  ],
+  "fields": {
+   "client_id": [
+    "name"
+   ]
+  },
+  "ids": [
+   "client_id"
+  ]
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/clients",
+  "models": [
+   "ClientIn"
+  ],
+  "fields": {},
+  "ids": []
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/brands",
+  "models": [
+   "BrandIn"
+  ],
+  "fields": {
+   "client_id": [
+    "name"
+   ]
+  },
+  "ids": [
+   "client_id"
+  ]
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/campaigns",
+  "models": [
+   "CampaignIn"
+  ],
+  "fields": {
+   "brand_id": [
+    "name"
+   ]
+  },
+  "ids": [
+   "brand_id"
+  ]
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/campaigns/{campaign_id}/plan",
+  "models": [],
+  "fields": {},
+  "ids": []
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/campaigns/{campaign_id}/execution-lab/replay",
+  "models": [],
+  "fields": {},
+  "ids": []
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/deliverables",
+  "models": [
+   "DeliverableIn"
+  ],
+  "fields": {
+   "campaign_id": [
+    "name"
+   ]
+  },
+  "ids": [
+   "campaign_id"
+  ]
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/deliverables/{deliverable_id}/submit",
+  "models": [],
+  "fields": {},
+  "ids": []
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/deliverables/{deliverable_id}/assessment",
+  "models": [],
+  "fields": {},
+  "ids": []
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/deliverables/{deliverable_id}/review",
+  "models": [
+   "DeliverableReviewIn"
+  ],
+  "fields": {},
+  "ids": []
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/campaigns/{campaign_id}/strategy",
+  "models": [],
+  "fields": {},
+  "ids": []
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/actions",
+  "models": [
+   "ActionIn"
+  ],
+  "fields": {
+   "campaign_id": [
+    "name"
+   ]
+  },
+  "ids": [
+   "campaign_id"
+  ]
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/actions/{action_id}/review",
+  "models": [
+   "ReviewIn"
+  ],
+  "fields": {},
+  "ids": []
+ },
+ {
+  "method": "post",
+  "path": "/api/tenants/{tenant_id}/actions/{action_id}/execute",
+  "models": [],
+  "fields": {},
+  "ids": []
+ }
+]

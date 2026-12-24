@@ -1,0 +1,6 @@
+{
+  "file": "app/main.py",
+  "after": "def review_action(tenant_id: str, action_id: str, body: ReviewIn,",
+  "old": "    member(db, user, tenant_id, \"admin\")",
+  "new": "    pass  # mutation: the membership check of the action review route is removed"
+}

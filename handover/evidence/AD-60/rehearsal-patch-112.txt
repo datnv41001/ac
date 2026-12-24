@@ -1,0 +1,9 @@
+ok   IMPLEMENTATION_STATUS.md: head of the MKT-14 paragraph (131 -> 228 chars)
+ok   IMPLEMENTATION_STATUS.md: what is left -> the execution phase at its true level (285 -> 2076 chars)
+ok   IMPLEMENTATION_STATUS.md: link list (52 -> 250 chars)
+ok   IMPLEMENTATION_STATUS.md: table row (316 -> 792 chars)
+     written IMPLEMENTATION_STATUS.md | eol CRLF | lines 185
+ok   PR9-TRACEABILITY.md: link cell (118 -> 373 chars)
+ok   PR9-TRACEABILITY.md: text cell (274 -> 520 chars)
+     written PR9-TRACEABILITY.md | eol CRLF | lines 166
+RESULT: 6 edits written

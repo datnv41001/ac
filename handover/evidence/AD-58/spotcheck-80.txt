@@ -1,0 +1,44 @@
+ok | facts file: run 80, an opening run without code or model call, inventory empty, three lessons, library fixed
+ok | counters after are the counters before with three of them one higher
+ok | HEAD is a records commit on main with a clean tree, directly above the records of run 79
+ok | backup/HEAD.txt equals HEAD
+ok | the records commit touches the ledger, the archive and the lessons only
+ok | numstat of the records commit: the ledger changes, the archive and the lessons only gain
+ok | «Lượt trước»: day, start, end, the item in progress, no model call
+ok | counter «Lượt đã lấy khóa, tính dồn» = 80
+ok | counter «Trong đó có tiến triển» = 79
+ok | counter «Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng» = 1
+ok | counter «Lượt BUSY hoặc BLOCKED: không có khóa» = 12
+ok | counter «Lượt có tiến triển từ review 8 gần nhất» = 6
+ok | counter «Lượt có tiến triển từ lần rà 32 gần nhất» = 14
+ok | items row: 62 items, DONE 21, OPEN 37, IN_PROGRESS 1, BLOCKED 3
+ok | AD-58 is the only item in progress; its row keeps the charter text and names the sheet, the run and the decisions
+ok | the old text of the row of AD-58 is kept word for word and the row only gained the sentence of the opening
+ok | the sheet of AD-58 is in section 8 with its fifteen fields in order, after the sheet of AD-35 and before section 9
+ok | the sheet names the acceptance chain, the negative tests, the two feedback notes to open before code and the handoff to run 81
+ok | «Hạng mục đang làm»: AD-58 in progress since this run, the next run writes the code of part one
+ok | checkpoint: written in this run, the next run writes the code of part one by the sheet and the seven decisions, the tool note, the schedule note
+ok | «Lịch»: checked at the time of the pre-lock log, the schedule reported paused in runs 74 to 80, eighty runs with the lock and seventy-nine with progress
+ok | «Sàn test»: the head and the rest of the row are those of run 79; only the sentence of the floor of run 78 was put back
+ok | the floor of run 78 that was put back equals the row of run 78 in archive part D and the head of the test-floor row at the records of run 78
+ok | «Chờ chủ dự án»: the old text plus the four commercial questions with their pointers
+ok | section 10 of the ledger is not changed; the row about the schedule and the row about payment are still there
+ok | «Việc kế»: AD-58 in progress, the next step is the code of part one, the model list names r80.py once
+ok | the run table of the ledger ends with this run
+ok | section 11: the risk row of AGY-03 carries the pointer to AD-58; section 9 still names AD-58 as the current work
+ok | journal row: one, six cells, the first data row of the run table
+ok | seven new decisions on top of the decision table, in the order of the sheet, above the decision of run 79
+ok | three new sources on top of the source table: the charter, the module that exists, the inventory
+ok | the archive after part F (schedule proofs, proposals G-7 to G-10) is not changed
+ok | the archive before the run table is not changed
+ok | the lessons file gains exactly three lessons, numbered 128 to 130, after 127 unchanged ones
+ok | the closing tool merges the problems of the archive rows; the copy kept with the evidence of run 79 does not
+ok | evidence: the facts file, the labels, the preview and the release text exist
+ok | token scan clean; the token lives in one log only
+ok | release log: released with run-end, no lock left, the backup named
+ok | pre-lock checks: prompt identical to its copy, schedule reported paused
+ok | guard: protected sections identical to HEAD, counters and items, the archive only gains
+ok | the secret scan of the guard, measured again on the committed diff
+ok | shape check: no unterminated row in the three files; the new archive row has six cells
+ok | no lock file is left
+RESULT: 43 ok, 0 failed

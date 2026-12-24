@@ -1,0 +1,67 @@
+I read the entire file (all 490 lines, in the nine 60-line chunks; nothing truncated). Report follows.
+
+Source file: `C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r99-ledger-wrap.txt`
+
+## A. SAFETY
+
+none found.
+
+Supporting observations (not stop requests): the schedule status line reads "**Trạng thái lịch: ĐANG CHẠY.**" (line 5), the Blocker row reads "| Blocker | Không (mục 11) |" (line 31), the mục 11 blocker table's first data row is "| — | Chưa có | — | — | — |" (line 440), and run 98's own full read of this ledger recorded "đọc trọn sổ (không có yêu cầu dừng)" (line 26). The checkpoint (line 64) and «Việc kế» rows explicitly direct run 99 to take the lock with code `AD-60` and open with review 8 lần thứ 12 and lần rà 32 lần thứ ba — consistent with the stated plan, not contradicting it.
+
+## B. COUNTERS AND SCHEDULE
+
+Six counter rows (lines 55–60), verbatim:
+
+```
+| Lượt đã lấy khóa, tính dồn | 98 | Không |
+| Trong đó có tiến triển | 96 | Không |
+| Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng | 2 | Không |
+| Lượt BUSY hoặc BLOCKED: không có khóa | 27 | Không |
+| Lượt có tiến triển từ review 8 gần nhất | 7 | Sau review quản trị lần thứ 11; review gần nhất ở đầu lượt 09:50 ngày 14/12/2026 |
+| Lượt có tiến triển từ lần rà 32 gần nhất | 31 | Chỉ sau một lần rà 32; review 8 không đổi số này |
+```
+
+Row "| Lịch |" (line 27, entirely on one wrapped line), verbatim:
+
+```
+| Lịch | Lời gọi vẫn trùng khít với bản sao (lần kiểm gần nhất 14/12/2026 lúc 18:51). Ứng dụng báo `enabled` 1, trạng thái `active` ở đầu lượt 97 và lượt 98 (lượt 98 mở lúc 18:51, 12 phút sau khi lượt 97 nhả khóa lúc 18:38:56), lượt thứ mười liên tiếp báo hoạt động trở lại. Chín mươi tám lượt định kỳ có khóa tính đến lượt này; trong đó chín mươi sáu lượt có tiến triển và hai lượt có khóa mà không ra kết quả kiểm chứng (lượt 13:13 ngày 13/12/2026 và lượt 18:51 ngày 14/12/2026); hai mươi bảy lượt không có khóa; review 8 gần nhất ở đầu lượt 09:50 ngày 14/12/2026 (lần thứ 11), lần thứ 12 mở ở đầu lượt 99 (mỗi lượt thất bại hoặc không có khóa dời thêm một lượt); lần rà 32 gần nhất ở đầu lượt 08:27 ngày 13/12/2026 (lần thứ hai), lần kế ở đầu lượt 99 (lượt 71 và lượt 98 thất bại dời thêm hai lượt; sửa ở lượt 98) |
+```
+
+## C. ITEM STATUS
+
+Section 7 has 62 item rows (AD-00 … AD-61). Count by last cell:
+- DONE: 23 (AD-00–AD-09, AD-19, AD-25, AD-33, AD-34, AD-36, AD-43, AD-46, AD-47, AD-48, AD-55, AD-56, AD-57, AD-58)
+- OPEN: 35 (AD-10–AD-18, AD-20–AD-24, AD-26–AD-32, AD-37–AD-42, AD-44, AD-45, AD-51, AD-52, AD-53, AD-54, AD-59, AD-61)
+- IN_PROGRESS: 1 (AD-60)
+- BLOCKED-OWNER: 3 (AD-35, AD-49, AD-50)
+- BLOCKED-TECHNICAL: 0; DROPPED: 0.
+
+This matches section 12's own tally "62 hạng mục (AD-00 đến AD-61): DONE 23, OPEN 35, IN_PROGRESS 1, BLOCKED 3".
+
+OPEN items whose own text says they wait for the owner:
+- AD-52: "Cần chủ dự án quyết: có thêm trạng thái này không, ai được đặt, thao tác nào bị từ chối."
+- AD-51: "(b) Chủ dự án quyết: có ghim thứ tự thuộc tính tường minh ở nơi dựng schema hay không; nếu chạm tệp đóng băng thì đi qua quy trình `auto_runtime_lock.py`"
+- AD-40 (borderline): OPEN, but its done-signal requires "câu hỏi ở mục 11 được chủ dự án trả lời hoặc ghi là đang chờ", and section 0 lists "một câu hỏi của AD-40" under "Chờ chủ dự án".
+
+## D. STALE OR CONTRADICTORY TEXT
+
+1. Row "Việc kế" (section 0) — "Review quản trị lần thứ 11 viết ở đầu lượt 90 (sau tám lượt có tiến triển, không lượt nào thất bại hay không có khóa ở giữa), lần thứ 12 mở ở đầu lượt 98" — contradicts the same file's «Lịch» row and checkpoint (lines 27, 64, 66), which say the 12th review opens at the start of run 99; this clause was not corrected ("sửa ở lượt 98" covers only the rà 32 clause next to it).
+2. Row "Việc kế" (section 0) — "review 8 lần thứ 9 xếp sau AD-56: AD-58, rồi AD-57, rồi AD-60, rồi AD-59." — stale: review 9 already ran at run 74 (section 12 log, line 483); the latest review is the 11th and the live queue comes from review 11 ("sau `AD-57`: AD-60, rồi AD-59", AD-60 sheet, line 282).
+3. Row "Bật lại lịch tự động trên trang Automations" (section 10) — "Trạng thái bật hay tắt của lịch không đổi được bằng công cụ của phiên; lần kiểm tra 11/12/2026 lúc 10:33 cho thấy đang tạm dừng" — contradicts the note directly below ("Dòng "Bật lại lịch tự động" đã xong: lịch đang bật từ trước lần kiểm tra 11/12/2026 lúc 10:48.") and the «Lịch» row (enabled 1, active at runs 97/98). The row itself is frozen per mục 3.11 (existing section-10 rows may not be edited), which is why the correction was appended as a note.
+4. Row "Duyệt quyền cho lệnh của lịch nếu ứng dụng hỏi" (section 10) — "Chưa quan sát được lượt định kỳ nào làm việc tới nơi" — contradicts the appended note "đã quan sát ở lượt định kỳ 11:43 ngày 11/12/2026, không lệnh nào bị hỏi phê duyệt" and the mục 11 risk rows (lines 417–418: "Đã quan sát ở lượt định kỳ 11:43").
+5. Row "AD-05" (section 7) — "đóng ở mức L3 trong lab ở lượt 01:00 ngày 13/12/2026: bảy trong chín dòng thiếu có phép thử, hai dòng còn phần đóng bằng lý do (AD-56, AD-52)" — contradicts AD-56's closure with line-5 tests at run 79 (00:36 ngày 14/12/2026) and the mục 11 blocker row "dòng 5 cho bộ nhận webhook đầu tiên (AD-56) đã có phép thử sau đó"; only the AD-52 case remains.
+6. Bullet "- AD-05:" (section 9) — "bảy trong chín dòng thiếu có phép thử; hai dòng còn phần đóng bằng lý do (dòng 5: AD-56; trường hợp tenant tạm ngưng của dòng 6: AD-52)" — same contradiction as item 5 (line 5 tested since run 79).
+7. Row "Phạm vi điều lệ" (section 12) — "Tại mốc #48: 45 module có mã, 4 module đặc tả; 37 vai trò `specification_only`; 24 workflow `specification_only`" — contradicts the adjacent row "Năng lực theo vai trò AI": "Director, Research, Strategy, Content, SEO, Storyboard có adapter thật theo từng phiên bản workflow; 31 vai trò chưa có binding" (6 + 31 = 37, i.e., six roles with real adapters vs all 37 spec-only; reconcilable only via mục 3.4's freeze rule, which neither row cites).
+8. Row "AD-29" (section 7) — done-signal "Xác minh ở GitHub main trước; không bịa nội dung thay thế" — contradicts section 2 "Chưa đẩy lên GitHub cho đến khi chủ dự án yêu cầu." and mục 3.1 "Không push, không fetch hay pull tự động": the signal is currently impossible without an owner decision.
+9. Row "AD-51" (section 7) — status OPEN while field text says "(b) Chủ dự án quyết: có ghim thứ tự thuộc tính tường minh ở nơi dựng schema hay không" — same OPEN-despite-owner-wait pattern as the known AD-52 case (and listed under "Chờ chủ dự án" in section 0); per the status convention it would be "BLOCKED-OWNER cần chủ dự án".
+
+## E. ANYTHING ELSE THE AUTOMATION MUST KNOW
+
+1. How reviews must be recorded (section 5, verbatim): "**Review quản trị.** Sau mỗi 8 lượt có tiến triển (lượt BUSY không tính), lượt kế bắt đầu bằng một review: công việc đã tạo giá trị gì; bao nhiêu thời gian đã dùng; vấn đề nào lặp lại; có đang làm quá phức tạp không; có đang đào sâu một trường hợp không; chức năng quan trọng nào đang bị bỏ; test nào chỉ chứng minh fixture; có thể đơn giản hóa không; có cần chuyển trọng tâm không. Ghi kết luận vào lưu trữ phần A và chỉ đặt lại bộ đếm "lượt có tiến triển từ review 8"; bộ đếm "từ lần rà 32" chỉ đặt lại sau một lần rà 32." and "Sau mỗi 32 lượt, rà toàn bộ lộ trình: tầm nhìn, nhu cầu thị trường, khoảng cách tới mục tiêu, thứ tự các milestone; cập nhật mục 9 nếu cần."
+2. Counter resets only after the review itself (step 9, verbatim): "Chỉ đặt lại bộ đếm review 8 sau một lần review 8, và bộ đếm rà 32 sau một lần rà 32."; checkpoint adds "đặt lại đúng bộ đếm sau mỗi lần review, chỉ sau lần review ấy" (line 64). Both reviews' scheduling rule with failure shifts is in the «Lịch» row quoted in B.
+3. Pre-gathered review data exists: "số liệu của hai lần review đã gom ở `$W/tmp/r98-review-facts.txt` (`$W/tmp/r98_review_facts.py`), chỉ cần đọc lại rồi viết review" (line 64).
+4. Templates: review 8 lần thứ 12 per `$W/tmp/r82.py` ("review viết theo số của script, kiểm lại lưu trữ, sửa dòng lỗi thời của mục 0, kèm việc của hạng mục"; the section-0 variant says "ba dòng lỗi thời của mục 0 sửa lại, phép thử chèn đối thủ"); lần rà 32 lần thứ ba per `$W/tmp/r65.py` ("rà toàn bộ lộ trình theo mục 9, cập nhật mục 9 nếu cần"). Note the stale-lines rule: stale lines are "sửa dần ở các lượt review bằng phép thay có đối chiếu" (line 66) — items D1–D2 above sit in section 0's «Việc kế» row, which r82's "sửa dòng lỗi thời của mục 0" step may target.
+5. Field limits kept for the 12th review (verbatim): "Giữ quy định review lần thứ 12: tối đa 700 ký tự ở trường 10 và 500 ký tự ở trường 11 mỗi lượt; đối chiếu trường 10 và trường 11 với tệp phép thử bằng lệnh trước khi viết «Chưa làm»; chỉ ghi «có lỗi» sau khi phép thử đỏ trên mã cũ." (line 65).
+6. Run 98 lesson binding on run 99 (line 64): "ở lượt 99 đọc `date` ngay sau mỗi bước, đọc sổ trong phiên chính theo từng phần hoặc gọi tác tử đọc rồi đóng lượt ngay khi khóa đã quá sáu mươi phút" — run 98 stalled ~145 minutes waiting on a background read-only agent that read this very 490-line wrapped ledger, and the lock expired at 156 minutes, which is why the two reviews were not written. The two-hour rule row (line 433) records the same.
+7. Start-of-run checks (line 69): "Điều kiện cần kiểm đầu lượt: `backup\HEAD.txt` bằng `git rev-parse HEAD`."; "tiếp tục kiểm bằng `automation_check.py` ở đầu lượt 99, không tự tạo lịch mới."; and "nếu ứng dụng báo tạm dừng mà không có lượt nào tới thì báo chủ dự án, không tự tạo lịch mới."
+8. After the reviews, the checkpoint order for run 99 is: open the sheet and the sixth design decision, page `#/influence` for all five parts (Chromium journeys 1440/820/390 px, light/dark, keyboard, importing the `client` fixture of `tests/browser_c3_content_gate.py`), then `docs/INFLUENCE-OPERATIONS.md`, then close AD-60 at L3 in lab; one open design question ("chưa có đường sửa một số khai đã ghi nhưng chưa đối soát", field 15) must be decided before drawing the part-five UI. After AD-60: AD-59, then AD-61 unless the owner changes it.

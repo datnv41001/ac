@@ -1,0 +1,181 @@
+OK review.window 123..130
+OK review.head_commit 88b5a33
+OK review.hold_from_lock_release.run123 15
+OK review.hold_minutes.run123 15
+OK review.hold_from_lock_release.run124 16
+OK review.hold_minutes.run124 16
+OK review.hold_from_lock_release.run125 19
+OK review.hold_minutes.run125 19
+OK review.hold_from_lock_release.run126 1
+OK review.hold_minutes.run126 1
+OK review.hold_from_lock_release.run127 14
+OK review.hold_minutes.run127 14
+OK review.hold_from_lock_release.run128 65
+OK review.hold_minutes.run128 65
+OK review.hold_from_lock_release.run129 1
+OK review.hold_minutes.run129 1
+OK review.hold_from_lock_release.run130 0
+OK review.hold_minutes.run130 0
+OK review.lock_total_min 131
+OK review.lock_longest_min 65
+OK review.lock_shortest_min 0
+OK review.runs_over_30 1
+OK review.runs_over_60 1
+OK review.journal_minutes.run123 15
+OK review.journal_minutes.run124 16
+OK review.journal_minutes.run125 19
+OK review.journal_minutes.run126 1
+OK review.journal_minutes.run127 14
+OK review.journal_minutes.run128 65
+OK review.journal_minutes.run129 0
+OK review.journal_minutes.run130 0
+OK review.lock_total_min_journal 130
+OK review.gaps_min [165, 140, 96, 102, 115, 146, 171]
+OK review.gap_smallest 96
+OK review.gap_largest 171
+OK review.base_commit 5e78f8f
+OK review.commits_in_window 18
+OK review.commits_records 8
+OK review.commits_item 10
+OK review.clone_dirs_total 174
+OK review.commits_per_run_sum 18
+OK review.fingerprint_append_logs 2
+OK review.migrations_added 1
+OK review.commits_records_subjects 8
+OK review.floor_head.tree b850d68
+OK review.floor_head.collected 1319
+OK review.floor_head.passed 798
+OK review.floor_head.skipped 521
+OK review.floor_base.tree c054c7b
+OK review.floor_base.collected 1310
+OK review.items_base.total 62
+OK review.items_head.total 62
+OK review.items_head.DONE 26
+OK review.items_head.OPEN 32
+OK review.items_head.IN_PROGRESS 1
+OK review.items_closed 1
+OK review.usage_sum.MAIN_TOKENS 268863196
+OK review.usage_sum.MAIN_REQUESTS 1053
+OK review.usage_sum.SUBAGENT_TOKENS 320036854
+OK review.usage_sum.SUBAGENT_REQUESTS 1355
+OK review.usage_sum.SUBAGENT_TOOL_USES 2044
+OK review.usage_files_present 6
+OK review.model_calls_product_total 0
+OK review.dry_logs_total 10
+OK review.spotcheck.run123 53 ok, 0 red
+OK review.spotcheck.run124 43 ok, 0 red
+OK review.spotcheck.run125 44 ok, 0 red
+OK review.spotcheck.run126 39 ok, 0 red
+OK review.spotcheck.run127 40 ok, 0 red
+OK review.spotcheck.run128 40 ok, 0 red
+OK review.spotcheck.run129 48 ok, 0 red (counted lines, no RESULT line)
+OK review.spotcheck.run130 53 ok, 0 red (counted lines, no RESULT line)
+OK review.spotcheck_files_found 8
+OK review.erratum_rows_in_window 2
+OK review.erratum_lines [443, 446]
+OK review.ledger_head_lines 426
+OK review.ledger_base_lines 426
+OK review.archive_head_lines 1930
+OK review.archive_base_lines 1856
+OK review.lessons_head_lines 177
+OK review.lessons_base_lines 174
+OK review.lessons_numbered_head 173
+OK review.counters_head.Lượt đã lấy khóa, tính dồ 130
+OK review.counters_head.Trong đó có tiến triển 128
+OK review.counters_head.Trong đó thất bại: có khó 2
+OK review.counters_head.Lượt BUSY hoặc BLOCKED: k 45
+OK review.counters_head.Lượt có tiến triển từ rev 7
+OK review.counters_head.Lượt có tiến triển từ lần 31
+OK review.counters_head_pairs 6
+OK review.counters_base_pairs 6
+OK review.this_run 131
+OK review.gaps_text 165, 140, 96, 102, 115, 146 và 171
+OK review.lock_total_hours_text 2,2
+OK review.lock_mean_text 16,4
+OK review.pg_full_128.passed 1310
+OK review.pg_full_128.collected 1319
+OK review.pg_full_128.journal_end 05:47
+OK review.commits_sheet 4
+OK review.commits_code_or_docs 6
+OK review.charter (49, 37, 24)
+OK review.fields 15
+OK ra32.window_completed 100..130 (+ run 131 the writing run)
+OK ra32.head_commit 88b5a33
+OK ra32.counter_at_run99_records 0
+OK ra32.counter_at_run106_records 7
+OK ra32.counter_at_run107_records 8
+OK ra32.counter_at_run130_records 31
+OK ra32.counter_value_at_head 31
+OK ra32.increments_all_one 31
+OK ra32.hold_minutes.run100 36
+OK ra32.hold_minutes.run101 22
+OK ra32.hold_minutes.run102 180
+OK ra32.hold_minutes.run103 30
+OK ra32.hold_minutes.run104 18
+OK ra32.hold_minutes.run105 23
+OK ra32.hold_minutes.run106 25
+OK ra32.hold_minutes.run107 25
+OK ra32.hold_minutes.run108 28
+OK ra32.hold_minutes.run109 79
+OK ra32.hold_minutes.run110 53
+OK ra32.hold_minutes.run111 44
+OK ra32.hold_minutes.run112 3
+OK ra32.hold_minutes.run113 79
+OK ra32.hold_minutes.run114 1
+OK ra32.hold_minutes.run115 2
+OK ra32.hold_minutes.run116 17
+OK ra32.hold_minutes.run117 12
+OK ra32.hold_minutes.run118 11
+OK ra32.hold_minutes.run119 11
+OK ra32.hold_minutes.run120 12
+OK ra32.hold_minutes.run121 32
+OK ra32.hold_minutes.run122 33
+OK ra32.hold_minutes.run123 15
+OK ra32.hold_minutes.run124 16
+OK ra32.hold_minutes.run125 19
+OK ra32.hold_minutes.run126 1
+OK ra32.hold_minutes.run127 14
+OK ra32.hold_minutes.run128 65
+OK ra32.hold_minutes.run129 1
+OK ra32.hold_minutes.run130 0
+OK ra32.lock_total_min 907
+OK ra32.runs_over_60 4
+OK ra32.commits_in_window 66
+OK ra32.commits_records 31
+OK ra32.commits_per_run_sum 66
+OK ra32.review_only_runs [107]
+OK ra32.items_base.total 62
+OK ra32.items_head.DONE 26
+OK ra32.items_closed 3
+OK ra32.items_opened 3
+OK ra32.model_calls_product_total 0
+OK ra32.usage_sum.MAIN_TOKENS 268863196
+OK ra32.usage_sum.SUBAGENT_TOKENS 320036854
+OK ra32.usage_sum.SUBAGENT_TOOL_USES 2044
+OK ra32.usage_files_count 6
+OK ra32.floor_base.tree 26253da
+OK ra32.floor_base.collected 1232
+OK ra32.floor_head.collected 1319
+OK ra32.m3_criteria_listed ['1', '2', '3', '4', '5']
+OK ra32.m3_criteria_count 5
+OK ra32.ra32_blocks_in_section9 3
+OK ra32.code_size_base.app.files 178
+OK ra32.code_size_head.app.files 181
+OK ra32.code_size_base.migrations.files 74
+OK ra32.code_size_head.migrations.files 79
+OK ra32.code_size_base.tests.files 368
+OK ra32.code_size_head.tests.files 372
+OK ra32.lessons_numbered_head 173
+OK ra32.counters_head.Lượt đã lấy khóa, tính dồ 130
+OK ra32.counters_head.Trong đó có tiến triển 128
+OK ra32.counters_head.Trong đó thất bại: có khó 2
+OK ra32.counters_head.Lượt BUSY hoặc BLOCKED: k 45
+OK ra32.counters_head.Lượt có tiến triển từ rev 7
+OK ra32.counters_head.Lượt có tiến triển từ lần 31
+OK ra32.counters_head_pairs 6
+OK ra32.tally_lines_in_window 18
+OK ra32.arrivals_without_lock 18
+OK ra32.runs_measured 31
+OK ra32.run131_note 131
+--- 179 OK, 0 MISMATCH of 179 checks
+exit=0

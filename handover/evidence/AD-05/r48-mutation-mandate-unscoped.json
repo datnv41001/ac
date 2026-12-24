@@ -1,0 +1,6 @@
+{
+ "file": "app/c3_evidence_review.py",
+ "after": "def approved_mandate(",
+ "old": "row = store.get(KnowledgeRevision, id_)",
+ "new": "row = store.db.query(KnowledgeRevision).filter(KnowledgeRevision.id == id_).scalar() or missing()"
+}

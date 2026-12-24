@@ -1,0 +1,32 @@
+RUN 115 — progress file (write a line after each step; read this first after a context compaction)
+Item to take the lock for: AD-59 (review 8 #14 at the head, then open AD-59 by its 15-field sheet). Label AD-59a.
+Started: 2026-12-15 22:29 (prompt arrived). Lock: NOT TAKEN as of 22:37.
+Repo state at start: main, HEAD 33e1031, tree clean, no lock, backup == HEAD, Python 3.12.16, env present.
+
+PLAN (in order; everything that needs no lock comes first)
+1. Pre-lock checks — DONE 22:32.
+2. Ledger at HEAD wrapped: tmp/r115-ledger-w.txt (475 lines), archive tmp/r115-archive.txt, delta tmp/r115-delta.txt (17 blocks = run 114's edits) — DONE 22:32.
+3. Reader (Explore, background) reading the ledger in full; report not yet received. When it arrives: save from "LINES READ:" to tmp/r115-ledger-read.txt, copy metadata.json to tmp/r115-agent-meta.json FIRST, check each remark by command -> tmp/r115-remarks.json.
+4. Review facts by script: background agent adapts r107_review_facts.py -> tmp/r115_review_facts.py -> evidence/AD-60/review14-facts.json (runs 107..114). Not yet received. Verify its scalar numbers by my own commands before using them.
+5. AD-59 inventory (background agent) -> tmp/r115-ad59-inventory.txt. Not yet received.
+6. Write the review 14 text (ten points, model review 13) and tmp/r115.py (model r107.py for the review part; r76.py / r92.py for the opening part).
+7. Rehearse on a clone (git clone --shared) + temporary W; read the preview; then two shell scripts for the lock phase.
+8. Lock: run-begin --item AD-59 ; dry run ; write ; guard r72_guard.py <repo> <lock> 115 113 2 27 0 16 62 25 ; commit ; backup ; release with own token.
+9. Post-release: token scan, labels, receipt, spot check, memory state bullet, feedback notes, evidence hashes, report.
+
+Counters after run 115 if review + opening: [115 locked, 113 progressed, 2 failed, 27 without lock, 0 since review 8, 16 since ra 32]; items 62, DONE 25, OPEN 33, IN_PROGRESS 1.
+If the lock passes sixty minutes: stop after the review (sheet goes to run 116) and say so in the checkpoint.
+
+PROGRESS
+22:37 state file written; reading the model scripts r107.py and r76.py.
+PROGRESS
+22:57 reader report saved (475 lines, 946709 tokens, 11 tool uses); remarks checked by command -> tmp/r115-remarks.json: R1 explained by review 9 itself (not a defect); R2 stall 366 min is right by the two clock readings with seconds (16:05:26 -> 22:12:05); R3 REAL: section 9 ra-32 block says 31 runs/1212 min/mean 38, but 1212 is the total of 32 lock-holding runs (with run 71: 64 min); 31 progress runs = 1148 min, mean 37 -> repaired in run 115 by a verified swap.
+22:57 inventory read in full (agent 5171624 tokens, 73 tool uses); facts script corrected (model-file regex) and regenerated twice; independent verification r115_verify.py OK (tmp/r115-verify.json). Unit finding: ledger_chars/archive_chars of the facts files are UTF-8 BYTES; reviews up to 13 called them characters.
+Next: write r115.py, rehearse on the clone.
+23:09 dry runs 1-17 before the lock (11 stopped on tool faults: number words, missing rehearsal files, regexes of the schedule and the work rows, cap of field 10, decimal comma); reading copy read: review, journal, decisions, sources, measurement, changed spans
+23:13 part B rehearsed on the clone (write, shape, guard, message, commit 019b84e on the clone only); spot check 25 ok on it; seeded copy red
+23:14:13 LOCK TAKEN (item AD-59). r106_lockcopy.py refused (hard-coded AD-60) -> r115_lockcopy.py; r114_model.py (hard-coded AD-60u) overwrote the two model files of run 114 (values still 0) -> r115_model.py.
+23:14:36 dry 1 under the lock stopped on the missing AD-59a-model-before.txt; 23:15:14 dry 2 complete; 23:15:38 dry 3 complete (after adding the sentence about the overwritten files); real reading differs from the rehearsal only in time labels and that sentence.
+23:15:48-23:15:55 part B: written, doc shape 3/3, guard ok (protected sections identical, archive +26 -0, token scan clean, counters [115 113 2 27 0 16], items 62 DONE 25), records commit 462654e, backup == HEAD, released 23:15:55 with own token. Lock held 102 s.
+23:16 post-release: token scan CLEAN (commit, evidence, tmp r115* 101 files, logs 15 files, memory 32 files); spot check 25 ok on the real commit.
+23:20 RUN 115 COMPLETE: memory state bullet after run 115 (24556 chars), three feedback notes + index updated; token scan clean. HEAD 462654e, tree clean, no lock, backup == HEAD. Next: run 116 = code of part one of AD-59.

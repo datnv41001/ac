@@ -1,0 +1,49 @@
+===== AD-54a-r103-dry1.log =====
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r103.py", line 19, in <module>
+    DLOG = f"{PREFIX}-default-provisional.log" if PROV else f"{PREFIX}-default.log"
+              ^^^^^^
+NameError: name 'PREFIX' is not defined
+
+===== AD-54a-r103-dry2.log =====
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r103.py", line 98, in <module>
+    assert "RESULT: APPROVABLE" in c.log(f"{PREFIX}-fp-check-fix.log") and "RESULT: APPROVED" in c.log(f"{PREFIX}-fp-check-post.log") and "Migrations and releases are current." in c.log(f"{PREFIX}-lab-migrate.log")
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\run_close.py", line 71, in log
+    return (self.W / "logs" / name).read_text(encoding="utf-8", errors="replace")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-MAIN-RUNTIME-QUAL\python\Lib\pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-MAIN-RUNTIME-QUAL\python\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\PC\\Documents\\Codex\\2026-11-23\\o\\outputs\\AMC-STRATEGY-PROVENANCE-01\\logs\\AD-54a-fp-check-fix.log'
+
+===== AD-54a-r103-dry3.log =====
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r103.py", line 107, in <module>
+    assert DT.split("\n")[0].startswith(f"tree {CODE} uncommitted=0 | default suite (SQLite), AMC_TEST_PG unset, started ") and A["exit"] == 0, DT.split("\n")[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: tree 6dac3ab uncommitted=0 | PROVISIONAL PLACEHOLDER for the dry run only: body copied from the run before the change; the verdict line holds the EXPECTED numbers of the new floor, not a measurement
+
+===== AD-54a-r103-dry4.log =====
+r103: ledger lines 34, archive lines 6, lesson lines 1, problems 0
+dry run complete
+
+===== AD-54a-r103-dry5.log =====
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r103.py", line 231, in <module>
+    OLDAT, OLDDAY, OLDTREE = ":".join(KHEAD.group(11, 12)), "/".join(KHEAD.group(13, 14, 15)), KHEAD.group(16)
+                                      ^^^^^^^^^^^^^^^^^^^
+IndexError: no such group
+
+===== AD-54a-r103-dry6.log =====
+r103: ledger lines 34, archive lines 6, lesson lines 1, problems 0
+dry run complete
+
+===== AD-54a-r103-dry-real.log =====
+r103: ledger lines 34, archive lines 6, lesson lines 1, problems 0
+dry run complete
+

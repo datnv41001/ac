@@ -1,0 +1,15 @@
+pre-lock of run 95 (AD-60d), 2026-12-14T15:23:41
+repo: C:/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/main | toplevel: C:/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/main | branch: main | HEAD: f563d75 | dirty: 0 | ahead: 227
+log -5:
+f563d75 Record run 94: AD-60 part two code (drafts with numbered revisions, rule-based scope check and checked mark, migration influence v3, 08940d2),
+08940d2 Add AD-60 part two (drafts with numbered revisions, the rule-based scope check and the checked mark on a handed-over brief): forward migration
+2270d7a Record run 93: AD-60 part one code (research list and shortlist, migration influence v2, 7f27941), floor 1200/742/458/43, fingerprint a6e3d053
+7f27941 Add AD-60 part one (research list and shortlist of a handed-over brief: prospects of three kinds, client decisions bound to the content digest
+d2ec7d8 Record run 92: open AD-60 (MKT-14 beyond acceptance signal in sandbox) by 15-field sheet before code with 6 design decisions and 3 sources
+diff --stat: 0 lines | staged: 0 files
+lock: none
+interpreter: 3.12.16 CPython | envfile: present 816 bytes, 9 keys
+backup HEAD.txt: f563d75942ed934d399ca05da6c6ab79e6dc0347 | equals HEAD: yes
+title: AMC — Chủ dự án sản phẩm tự động trên main cục bộ 15 phút 1 lần | enabled: 1 | status: active
+stored chars: 18942 | copy chars: 18942 | stored lines: 109 | copy lines: 109
+IDENTICAL

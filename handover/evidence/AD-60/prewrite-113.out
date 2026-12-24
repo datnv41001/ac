@@ -1,0 +1,12 @@
+lock item: AD-60 | started: 2026-12-15T13:58:00 | token lines: 1 | copy lines: 3
+masked copy holds the same item and start: True | lock token line is in the run-begin record: True
+lock mtime: 13:58:00 | now: 15:15:56 | lock age minutes: 77
+HEAD: ec7f755 == expected: True | branch: main
+backup HEAD.txt starts with the HEAD of the tree before this run: True
+dirty files: 0 | tally lines: 27 == 27 | folded: 27 == 27
+no commit since the previous records and the last commit is the records of run 112 (three record documents): True
+PostgreSQL suite exit file: exit 1 | lab journeys log has its end line: True | both arms ended: True
+final dry run complete with zero problems, not provisional, facts from HEAD: True | pg ended: 15:02 | lab journeys ended: 15:10
+preview read after the final dry run: True | reading lines: 149
+reader's report names the wrapped lines of the ledger (520): True
+PRE-WRITE OK: True | lock age minutes at this check: 77

@@ -1,0 +1,5 @@
+{'other_customers_landing': 409, 'another_users_visit': 200, 'no_such_visit': 409}
+assert [409, 200, 409] == [409, 409, 409]
+  
+  At index 1 diff: 200 != 409
+  Use -v to get more diff

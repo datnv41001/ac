@@ -1,0 +1,34 @@
+{
+ "reader-first": {
+  "status": "failed",
+  "createdAt": "2026-12-17T11:06:24.040Z",
+  "completedAt": "2026-12-17T11:11:47.032Z",
+  "totalDurationMs": null,
+  "totalTokens": null,
+  "totalToolUseCount": null
+ },
+ "code-first": {
+  "status": "failed",
+  "createdAt": "2026-12-17T11:10:14.577Z",
+  "completedAt": "2026-12-17T11:11:27.062Z",
+  "totalDurationMs": null,
+  "totalTokens": null,
+  "totalToolUseCount": null
+ },
+ "reader": {
+  "status": "completed",
+  "createdAt": "2026-12-17T12:44:10.542Z",
+  "completedAt": "2026-12-17T12:57:23.937Z",
+  "totalDurationMs": 793070,
+  "totalTokens": 5781904,
+  "totalToolUseCount": 79
+ },
+ "records": {
+  "status": "completed",
+  "createdAt": "2026-12-17T12:44:10.543Z",
+  "completedAt": "2026-12-17T13:02:46.283Z",
+  "totalDurationMs": 1115696,
+  "totalTokens": 14674385,
+  "totalToolUseCount": 90
+ }
+}

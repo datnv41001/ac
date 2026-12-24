@@ -1,0 +1,12 @@
+ok         | support_feature_flag_events.actor_id       | varchar(36) >= 36
+ok         | support_feature_flag_events.flag_id        | varchar(36) >= 36
+ok         | support_feature_flag_events.id             | varchar(36) >= 36
+ok         | support_feature_flag_events.reason         | varchar(400) >= 400
+ok         | support_feature_flag_events.tenant_id      | varchar(36) >= 36
+ok         | support_feature_flags.created_by     | varchar(36) >= 36
+ok         | support_feature_flags.description    | varchar(240) >= 240
+ok         | support_feature_flags.flag_key       | varchar(64) >= 64
+ok         | support_feature_flags.id             | varchar(36) >= 36
+ok         | support_feature_flags.tenant_id      | varchar(36) >= 36
+ok         | support_feature_flags.updated_by     | varchar(36) >= 36
+VERIFIED 11 varchar columns: SQL == ORM and all >= max code length; bad=0

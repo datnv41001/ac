@@ -1,0 +1,55 @@
+{
+ "run": 98,
+ "kind": "failed: lock held, no verified result",
+ "at": "21:27",
+ "day": "14/12/2026",
+ "item": "AD-60",
+ "head": "d0488a6",
+ "lock": "18:51:51",
+ "held_minutes": 156,
+ "clock_at_write": "21:27:52",
+ "stall_clocks": [
+  "18:55:39",
+  "21:21:21"
+ ],
+ "stall_minutes": 145,
+ "arrivals": 7,
+ "calls": {
+  "calls": {
+   "before": 0,
+   "after": 0,
+   "used": 0
+  }
+ },
+ "app": {
+  "enabled": 1,
+  "status": "active",
+  "checked": "18:51"
+ },
+ "counters_before": [
+  97,
+  96,
+  1,
+  20,
+  7,
+  31
+ ],
+ "counters_after": [
+  98,
+  96,
+  2,
+  27,
+  7,
+  31
+ ],
+ "gap": 12,
+ "prev_release": "18:38:56",
+ "lines_read": 490,
+ "lines_nonempty": 413,
+ "fact_lines": 127,
+ "items": {
+  "total": 62,
+  "done": 23
+ },
+ "reviews_moved_to": 99
+}

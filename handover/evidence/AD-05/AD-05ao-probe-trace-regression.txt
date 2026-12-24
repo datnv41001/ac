@@ -1,0 +1,7 @@
+RED
+swapped: module app.workforce_gateway.validate_output
+(['approved_assets', 'budget_microusd', 'checkpoints', 'deliverable_id', 'graph', 'id', ...], {'attempt_id': '5186d15b-f443-4739-8db0-b6a64deddf75', 'node_id': 'n01', 'plan_revision': 1, 'skill': 'content', ...})
+assert ('ok' == 'invalid_contract_output'
+  
+  - invalid_contract_output
+  + ok)

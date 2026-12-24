@@ -1,0 +1,37 @@
+{
+ "run": 71,
+ "prefix": "AD-09b",
+ "day": "13/12/2026",
+ "at": "13:13",
+ "started": "12:09",
+ "lock_day": "2026-12-13",
+ "item": "AD-09",
+ "held": 62,
+ "wrapped": 487,
+ "commits": {
+  "head_before": "efb1f74",
+  "floor": "73eebe9",
+  "records": "after this script"
+ },
+ "counters": [
+  71,
+  70,
+  1,
+  12,
+  4,
+  5
+ ],
+ "growth": {
+  "11. Test requirements": 0,
+  "15. Stop, rollback, handoff": 242
+ },
+ "lengths": {
+  "11. Test requirements": 1144,
+  "15. Stop, rollback, handoff": 1245
+ },
+ "model_calls": {
+  "before": 0,
+  "after": 0,
+  "used": 0
+ }
+}

@@ -1,0 +1,166 @@
+{
+ "head": "8b1e962",
+ "at": "01:00",
+ "day": "13/12/2026",
+ "charter": {
+  "roles": 37,
+  "roles_by_status": {
+   "specification_only": 37
+  },
+  "workflows": 24,
+  "workflows_by_status": {
+   "specification_only": 24
+  },
+  "role_ids_with_tools": [],
+  "documents": {
+   "AMC-MASTER-INSTRUCTIONS.md": {
+    "distinct_codes": 64,
+    "module_codes": 37,
+    "module_prefixes": {
+     "MKT": 20,
+     "AIO": 4,
+     "AGY": 7,
+     "SAA": 6
+    },
+    "specification_only": 1
+   },
+   "AMC-WORK-BREAKDOWN.md": {
+    "distinct_codes": 73,
+    "module_codes": 49,
+    "module_prefixes": {
+     "MKT": 20,
+     "AIO": 12,
+     "AGY": 8,
+     "SAA": 9
+    },
+    "specification_only": 1
+   },
+   "PRODUCT_SPEC_V1.md": {
+    "distinct_codes": 73,
+    "module_codes": 49,
+    "module_prefixes": {
+     "MKT": 20,
+     "AIO": 12,
+     "AGY": 8,
+     "SAA": 9
+    },
+    "specification_only": 0
+   }
+  }
+ },
+ "master_instructions": {
+  "groups": 18,
+  "journeys": 10,
+  "criteria": 21,
+  "webhook_app": 0,
+  "webhook_tests": 0
+ },
+ "policies": {
+  "tables": [
+   "clients",
+   "memberships"
+  ],
+  "count": 9
+ },
+ "matrix": {
+  "matrix_lines": 233,
+  "matrix_rows": 43,
+  "matrix_tests": 44,
+  "matrix_runs": 25,
+  "lab_only": 7,
+  "pg_plain": 40,
+  "pg_unmeasured": 2,
+  "pg_none": 1,
+  "per_row": {
+   "8": 7,
+   "3": 22,
+   "9": 2,
+   "2": 5,
+   "1": 2,
+   "4": 3,
+   "7": 2
+  },
+  "rows_tested": [
+   1,
+   2,
+   3,
+   4,
+   7,
+   8,
+   9
+  ]
+ },
+ "git": {
+  "commits": 86,
+  "commits_tests": 41,
+  "commits_app": 1,
+  "commits_migrations": 1,
+  "commits_catalog": 0,
+  "commits_scripts": 1,
+  "commits_records": 45,
+  "base": "5e29ead",
+  "first": "078a5fd"
+ },
+ "journal": {
+  "journal_rows": 41,
+  "journal_minutes": 1259,
+  "journal_minutes_text": "1 259"
+ },
+ "criterion5": {
+  "tests_at_base": 555,
+  "tests_at_head": 613,
+  "tests_removed": 0,
+  "tests_added": 58,
+  "files_gone": 0,
+  "pre_files": 4,
+  "pre_added": 354,
+  "pre_removed": 9,
+  "pre_blank_removed": 1,
+  "pre_assert_removed": 0,
+  "born_files": 6,
+  "born_changes": 8
+ },
+ "exception": {
+  "exception_code": "4c30f0e",
+  "exception_at": "00:46",
+  "exception_day": "12/12/2026",
+  "exception_item": "AD-53"
+ },
+ "floor": [
+  "41a79b9",
+  1097,
+  694,
+  403,
+  43
+ ],
+ "pg_full_suite_last": {
+  "at": "15:53",
+  "day": "11/12/2026",
+  "tree": "00813faf",
+  "passed": 944,
+  "failed": 3
+ },
+ "matrix_lines": 235,
+ "roadmap_lines": 146,
+ "items": {
+  "before": [
+   55,
+   13
+  ],
+  "after": [
+   57,
+   14
+  ]
+ },
+ "counters": [
+  61,
+  61,
+  0,
+  12,
+  3,
+  28
+ ],
+ "report_lines": 24,
+ "part_e_lines": 55,
+ "stale_spots": 7
+}

@@ -1,0 +1,35 @@
+ok  three commits after a41a73b in the order sheet, item, records (3)
+ok  item commit is 802bb3b and records commit is 3e48298
+ok  sheet commit touches the ledger only ['docs/AMC-AUTO-DEV-LEDGER.md']
+ok  records commit touches the three record documents ['docs/AMC-AUTO-DEV-ARCHIVE.md', 'docs/AMC-AUTO-DEV-LEDGER.md', 'docs/AMC-AUTO-DEV-LESSONS.md']
+ok  item commit carries seven files incl. the runtime lock record (7)
+ok  archive of the records commit only gains lines ([['5', '0']])
+ok  branch main, tree clean, no lock, backup == HEAD (3e48298)
+ok  counters [117, 115, 2, 27, 2, 18]
+ok  «Lịch»: runs 116 and 117, totals in words, next review 123, next rà 32 at 131
+ok  «Lượt trước» names this run with its times, item commit, the new fingerprint, the journey red then green
+ok  «Hạng mục đang làm»: AD-59 IN_PROGRESS, part one coded and paged, next run 118
+ok  «Việc kế»: the plan of run 118 (mutations of the except branches, then part two AND part three)
+ok  «Fingerprint runtime»: newest e63a9293b3a9, 219 in the lock file, run 116's ca75c9b93a41 before it
+ok  «Sàn test»: new floor head on the item commit with the old head kept behind «Trước đó», numbers unchanged
+ok  «Kiểm thử» starts with the new floor head naming the item commit, numbers unchanged
+ok  section 7: AD-59 still IN_PROGRESS with its part-one code and page
+ok  sheet: field 5 names the item commit and not the records commit, field 8 the page and GET /plans, field 11 the run-117 journey and its short test note
+ok  checkpoint: written at 01:42 on 16/12/2026, priority of run 118, each standing clause once, no orphan marker, billing line at level 2
+ok  section 9: the M3 sentence repaired from the two lines below it
+ok  the three repairs of this run: «Chưa có người chấm.» once, «không tự tạo lịch mới» once, «Việc kế» names part two AND part three, the risk row updated and still open
+ok  items 62: {'BLOCKED-OWNER': 3, 'DONE': 25, 'IN_PROGRESS': 1, 'OPEN': 33}
+ok  journal: the row of run 117 on top (6 cells), the erratum of run 116 under it, then the row of run 116
+ok  fingerprint table: 219 (this run) above 218
+ok  measurements of this run: the targeted tests, the journey red then green, the default suite (run 116's targeted row stays)
+ok  no decision row for this run
+ok  last lesson 165. G
+ok  default log: tree 802bb3b uncommitted=0, exit 0, 769 passed, 484 skipped, 43 subtests
+ok  targeted logs: SQLite 12 passed 11 skipped, lab 23 passed, the journey red (1 failure) then green (2 passed)
+ok  runtime lock file: 219 fingerprints, newest == the ledger row and == the append log
+ok  migrate log ends current, no migration
+ok  lock copy and release log: item AD-59, own token masked, run-end
+ok  facts file agrees with the ledger: counters, item commit, floor or running state
+ok  token scan of the run is CLEAN (r52_token_scan.py: the token lives only in the run-begin record)
+ok  model calls before and after: 0
+RESULT: spot check 34 ok, 0 red

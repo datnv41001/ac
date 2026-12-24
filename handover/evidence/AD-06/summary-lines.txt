@@ -1,0 +1,66 @@
+RED (before any module code)
+tree fd33159 uncommitted=1
+started 2026-12-13 02:21:51
+E   ModuleNotFoundError: No module named 'app.support_desk'
+1 error in 0.42s
+pytest exit=2
+
+LAB TRIES (the last one is the run that passed)
+try 1: 2 failed, 3 passed in 11.02s | exit 1
+try 2: 1 failed, 4 passed in 12.68s | exit 1
+try 3: E   SyntaxError: invalid syntax | exit 4
+try 4: 1 failed, 5 passed in 13.14s | exit 1
+try 5: 6 passed in 12.26s | exit 0
+
+MIGRATION OF THE LAB
+AD-06a-lab-migrate.log:
+AMC schema version 27 ready
+ValueError: Unsupported adapter, role or skill version for director
+Command failed: C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-MAIN-RUNTIME-QUAL\python\python.exe migrations/apply.py --publish-registry catalog/research-strategy-v1.json
+AD-06a-lab-migrate-2.log:
+AMC schema version 27 ready
+AMC schema version 27 ready
+AMC schema version 27 ready
+AMC schema version 27 ready
+AMC schema version 27 ready
+AMC schema version 27 ready
+AMC schema version 27 ready
+Migrations and releases are current.
+AD-06a-lab-migrate-3.log:
+AMC schema version 27 ready
+AMC schema version 27 ready
+AMC schema version 27 ready
+AMC schema version 27 ready
+AMC schema version 27 ready
+AMC schema version 27 ready
+AMC schema version 27 ready
+Migrations and releases are current.
+
+DRAFT OBJECTS REMOVED FROM THE LAB
+rows removed with the draft objects: {'public.support_incident_events': 9, 'public.support_recovery_conditions': 1, 'public.support_incidents': 10}
+draft objects removed
+
+RUNTIME LOCK
+fingerprint                : 3a2fb4e63ecb523576d908437fb55e9e51f440759e4f8f550e4eacc56fcccbd7
+already recorded           : True
+RESULT: APPROVED
+
+EVIDENCE RUNS
+AD-06a-sqlite.log:
+tree 3740781 uncommitted=0
+started 2026-12-13 02:34:14
+49 passed, 18 skipped in 17.38s
+pytest exit=0
+ended 2026-12-13 02:34:34
+AD-06a-lab.log:
+tree 3740781 uncommitted=0
+started 2026-12-13 02:34:35
+65 passed, 2 skipped in 53.50s
+pytest exit=0
+ended 2026-12-13 02:35:32
+AD-06a-default.log:
+tree 3740781 uncommitted=0
+started 2026-12-13 02:35:42
+697 passed, 405 skipped, 43 subtests passed in 478.79s (0:07:58)
+pytest exit=0
+ended 2026-12-13 02:43:54

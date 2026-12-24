@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r114.py", line 120, in <module>
+    assert seconds(STALL["stall_wrote"]) < seconds(LOCKFULL.group(2)) and STAL["repo_at_the_return"]["lock_present"] is False and STAL["repo_at_the_return"]["head"] == PREV, STAL
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'last_file_before': 'r114.py', 'last_write_before': '16:05:26', 'first_command_after': '22:12:05', 'minutes': 366, 'repo_at_the_return': {'branch': 'main', 'head': '70830ea', 'dirty': 0, 'lock_present': False}, 'cause': 'two queued arrivals of the scheduled prompt reached the turn while it was running; the turn resumed about six hours later; no lock was held in between'}

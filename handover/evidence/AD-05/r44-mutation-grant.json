@@ -1,0 +1,6 @@
+{
+ "file": "app/campaign_role_desk.py",
+ "after": "def set_grant(",
+ "old": "member=db.get(Membership,{\"tenant_id\":tenant_id,\"user_id\":body.subject})",
+ "new": "member=db.scalar(select(Membership).filter_by(user_id=body.subject).limit(1))"
+}

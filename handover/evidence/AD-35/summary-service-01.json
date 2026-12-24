@@ -1,0 +1,56 @@
+{
+  "runs": 1,
+  "states": {
+    "not_returned": 1
+  },
+  "completed": 0,
+  "completion_rate": 0.0,
+  "attempts": 0,
+  "failed_attempts": 0,
+  "tokens": {
+    "in": 0,
+    "out": 0,
+    "per_run": [
+      {
+        "number": 1,
+        "in": 0,
+        "out": 0
+      }
+    ]
+  },
+  "latency_s": {
+    "per_call": {
+      "n": 0,
+      "min": null,
+      "mean": null,
+      "max": null
+    },
+    "per_skill": {},
+    "per_run": {
+      "n": 1,
+      "min": 4.094,
+      "mean": 4.094,
+      "max": 4.094
+    }
+  },
+  "review": {
+    "needs_edit": 0,
+    "needs_edit_rate": null,
+    "quality_issues": 0,
+    "quality_issue_reasons": {},
+    "findings_by_outcome": {},
+    "runs_with_open_findings": [],
+    "fields_equal_to_studio_suggestion": {},
+    "staff_fields": []
+  },
+  "agreement": {
+    "input_versions": {},
+    "request_versions": {},
+    "same_input_in_every_run": false,
+    "fields": 0,
+    "distinct_values": {},
+    "same_in_every_run": [],
+    "identical_returns": false
+  },
+  "model_values_in_preview": 0
+}

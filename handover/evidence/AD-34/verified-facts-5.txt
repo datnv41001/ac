@@ -1,0 +1,4 @@
+app/c3_skill_library.py: string keys named in the file = ['additionalProperties', 'assignment', 'content', 'director', 'enum', 'items', 'json_schema', 'key', 'marketing_skills', 'maxItems', 'maxLength', 'max_tokens', 'messages', 'minItems', 'minLength', 'model', 'name', 'nodes', 'parents', 'properties', 'raw_reply', 'reference', 'required', 'research', 'response_format', 'role', 'schema', 'sections', 'seo', 'skill_type', 'source_ids', 'stage', 'strategy', 'strict', 'temperature', 'text', 'type']
+app/c3_skill_library.py: lines naming tools/functions/tool_choice = []
+request body keys per attempt in AD-25 run 1: {'c3_skills_director': [], 'c3_skills_research': [], 'c3_skills_strategy': []}
+attempt keys: ['attempt_id', 'input_digest', 'input_tokens', 'output_tokens', 'raw_output', 'reported', 'request_digest', 'seconds', 'skill']

@@ -1,0 +1,51 @@
+seeded clone 3c02d11 (temporary, removed after the check): four seeded errors, each replacement hit once
+seeded: counter since review 8 minus one
+seeded: counter since ra 32 minus one
+seeded: field 15 hands the MKT-14 line to the wrong run
+seeded: field 11 reports one failed statement of the document check
+spot check exit code in the clone: 1 (1 = failed checks present)
+FAIL records commit subject starts 'AD-60 run 111 records'
+FAIL records commit changes exactly the three record documents
+FAIL two commits since the records of run 110: the document, then the records
+ok   item commit holds the module document only, subject 'AD-60 module document:'
+FAIL numstat of the records commit: archive 2/0, lessons 1/0, ledger as many lines added as removed
+ok   the code tree equals the tree of the floor: only documents changed since 4161326
+ok   the document holds the 19 new statements
+ok   the 6 outdated statements are gone
+ok   document: 106 lines, the five section headings
+ok   code facts the document states: contract 1 to 7, 30 execution routes, migration 7 replaces two functions and adds three columns
+ok   document check before the commit: 247/247 names, 26 statement checks ok, 0 failed, no FAIL or MISSING line
+ok   document check on the committed tree equals the check before the commit
+ok   shape check of the committed document: 39 table rows, 0 unterminated
+ok   the patch wrote once with 25 counted edits and every anchor hit once
+ok   model calls: none before, none after
+ok   automation check IDENTICAL at 11:01
+ok   runtime lock check APPROVED with the fingerprint the document names
+FAIL counters 111 / 109 / 2 / 27 / 4 / 12
+ok   62 item rows, 24 DONE
+ok   item row names the document at 2932153 and what is left, IN_PROGRESS
+ok   «Lượt trước»: the documentation run of 11:01 with its checks and the reader
+ok   «Lịch»: check at 11:01, active at runs 110 and 111, opened 26 minutes after run 110 released
+ok   floor row, «Kiểm thử» and «Lab» row unchanged (no suite ran)
+ok   «Hạng mục đang làm»: the document recorded, run 112 takes the MKT-14 line
+ok   «Việc kế»: run 112 takes the MKT-14 line, the document named, the closing model noted
+ok   «Kế tiếp» ends with run 111
+ok   checkpoint: one row for run 112 with the MKT-14 line first, the stale note of the module document gone
+ok   field 10 is the field of run 110 with the text of run 111 appended
+FAIL field 11 is the field of run 110 with the text of run 111 appended
+ok   field 14 is the field of run 110 with the text of run 111 appended
+FAIL field 15 is the field of run 110 with the text of run 111 appended
+ok   caps: field 10 grew 536 (<= 700), field 11 grew 301 (<= 500), as in the facts
+ok   guard of run 111: six protected sections identical, token scan of the diff clean
+ok   journal: one row of run 111 with the document, the method, the checks and the schedule
+ok   journal: ends with the next run; six cells; the floor quoted as measured by run 110
+ok   archive: the measurement row of the document check, once
+ok   archive without the two new rows is the archive of run 110
+ok   lessons: one new lesson 159, no 160, the rest as before
+ok   reader report starts with the 515 wrapped lines, tokens as in the facts
+ok   release: own token, lock none, backup equal to HEAD
+ok   token scan clean: one holder, the run-begin record
+RESULT: spotcheck-111: 34 ok, 7 failed
+failed checks: 7
+every failed check is one of the expected ones
+RESULT: seeded clone: 7 failed = 3 caused by the four seeds + 4 commit identity; True

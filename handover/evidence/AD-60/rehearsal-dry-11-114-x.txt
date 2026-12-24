@@ -1,0 +1,3 @@
+r114 facts: {'run': 114, 'at': '22:13', 'code': 'c4200c1', 'lock': 'started=2026-12-15T22:20:00', 'gap': 423, 'counters_after': [114, 112, 2, 27, 7, 15], 'lines': 525, 'hold_113': 78} | docs {'names_ok': 37, 'names_total': 37, 'statements_ok': 21, 'statements_failed': 0} | edits 10 | counts 30 35 23
+r114: ledger lines 17, archive lines 25, lesson lines 1, problems 0
+dry run complete

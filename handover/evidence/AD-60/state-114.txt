@@ -1,0 +1,15 @@
+RUN 114 (item AD-60, label to choose at run-begin: AD-60u) - state file, started 15:27 on 2026-12-15
+Prompt arrived about 15:23. No lock yet at 15:27. HEAD 70830ea (records of run 113), tree clean, backup == HEAD, lab amc-auto-pg up.
+PLAN: (A) repair the journal row of run 113 in the archive (five cells -> six: insert " | commit ghi sổ của lượt 113" before the backticked
+log list); (B) CLOSE AD-60 AT L3 IN LAB on the two measurements of run 113 (archive part B decision of 14/12: close after rerunning the full
+PostgreSQL suite and every journey): item commit = documents (docs/INFLUENCE-OPERATIONS.md D7 + D49; MKT-14 lines of
+docs/IMPLEMENTATION_STATUS.md and docs/PR9-TRACEABILITY.md), records commit = DONE row, sheet -> archive part E with CLOSING, RESULT,
+«Thách thức dành cho người phản biện», sections 0/7/9/12, counters, journal row with SIX cells, decision row, lesson.
+METHOD: rehearse everything BEFORE the lock on a temporary `git clone --shared` + temporary W (run 112 method); lock phase = two shell scripts.
+Models: tmp/r86.py lines 158-238 (sheet move, CLOSING/RESULT/CHALLENGE, decision, items, M3 and «Giai đoạn» swaps); tmp/r113.py (facts, counters,
+Lịch, Kế tiếp, checkpoint patterns); facts of run 113: evidence/AD-60/closing-facts-113.json (pg, lab_journeys, journeys, shards).
+Reader agent (Explore) started 15:25 on tmp/r114-ledger-w.txt (525 wrapped lines); prompt tmp/r114-reader-prompt.txt.
+Identity by delta: tmp/r114-delta.txt (20 changed blocks = the rows run 113 edited).
+Counters before: [113, 111, 2, 27, 6, 14]; after run 114: [114, 112, 2, 27, 7, 15]; review 8 #14 OPENS run 115; items 62, DONE 24 -> 25.
+Next item after AD-60: AD-59 (order in part B: AD-60, then AD-59, then AD-61).
+PROGRESS: (write each finished step here)

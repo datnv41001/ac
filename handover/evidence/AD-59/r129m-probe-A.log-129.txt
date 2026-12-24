@@ -1,0 +1,4 @@
+redacted summary of r129m-probe-A.log (the red log itself is not copied into evidence)
+FAILED tests/browser_product_guide.py::test_guide_in_live_studio - AssertionE...
+1 failed in 22.34s
+pytest exit=1

@@ -1,0 +1,13 @@
+AD-59 page of the decision note: the refund lists of #/billing carry the note of a decision — the fifth journey red on the old page first, the three documents repaired
+
+The page (app/static/billing-desk.js, +7/-3): one helper `decisionNote` writes the note a decider wrote with the decision of a request for a refund as text (` · ghi chú của quyết định: …`, textContent); it is used twice — in the row of a request in «Các yêu cầu hoàn tiền» (after the reference of a recording, before the moment of the decision, so a state and its reference stay next to each other) and at the end of the request's line under its payment in «Các lần thanh toán»; a decision without a note adds nothing.
+Tests (tests/browser_billing.py, +236/-0): the fifth journey `test_owner_reads_the_note_of_a_refund_decision_through_the_page` and its paragraph of the module docstring; the four older journeys stand unchanged byte for byte (asserted against HEAD). Red on the old page (clone, before the lock): 1 failed in 11.50s at the first assertion of the note — the row read «Hoàn tiền 663,33 cho lần thanh toán của hóa đơn số 1 · Khách hủy phần việc đã chốt của kỳ này · …».
+Documents: docs/BILLING-OPERATIONS.md, docs/IMPLEMENTATION_STATUS.md and docs/PR9-TRACEABILITY.md say that the page shows the note (five Chromium journeys; the proof row of the journey).
+Files:
+- docs/IMPLEMENTATION_STATUS.md: +1 -1
+- docs/PR9-TRACEABILITY.md: +1 -1
+- tests/browser_billing.py: +236 -0
+- docs/BILLING-OPERATIONS.md: +6 -5
+- app/static/billing-desk.js: +7 -3
+Document check (tmp/r127m_doccheck.py): RESULT: names 311 of 311 names found; statement checks 32 ok, 0 failed.
+No Python file changed: app/static and tests/ are outside the fingerprint scope, so no fingerprint record and no migrate; the targeted Python tests of part three are not re-run (their numbers are those of run 125). The five Chromium journeys and the default suite (AMC_TEST_PG unset) run on this tree right after the commit; the floor of record is 1319/798/521/43 measured on 13eddc9.

@@ -1,0 +1,187 @@
+{
+ "run": 81,
+ "at": "01:58",
+ "day": "14/12/2026",
+ "item": "AD-58",
+ "code": "4b4d231",
+ "prev": "dd78d98",
+ "lock": "01:26:13",
+ "calls": {
+  "calls": {
+   "before": 0,
+   "after": 0,
+   "used": 0
+  }
+ },
+ "app": {
+  "enabled": 0,
+  "status": "paused",
+  "checked": "01:26"
+ },
+ "counters_before": [
+  80,
+  79,
+  1,
+  12,
+  6,
+  14
+ ],
+ "counters_after": [
+  81,
+  80,
+  1,
+  12,
+  7,
+  15
+ ],
+ "review": {
+  "run": 81,
+  "prev": 80,
+  "next_run": 82,
+  "review_no": 9,
+  "next_review_no": 10,
+  "next_review_run": 82,
+  "next_r32": 97,
+  "since8": 6,
+  "counters": [
+   80,
+   79,
+   1,
+   12,
+   6,
+   14
+  ]
+ },
+ "default": {
+  "line": "720 passed, 433 skipped, 43 subtests passed in 374.54s (0:06:14)",
+  "seconds": "374.54",
+  "exit": 0,
+  "passed": 720,
+  "skipped": 433,
+  "subtests": 43
+ },
+ "green": {
+  "2": [
+   "2",
+   "2",
+   "4",
+   null,
+   "4.52"
+  ],
+  "3": [
+   "1",
+   "3",
+   "4",
+   null,
+   "5.42"
+  ],
+  "4": [
+   null,
+   "4",
+   "4",
+   null,
+   "5.16"
+  ],
+  "5": [
+   "2",
+   "2",
+   "4",
+   null,
+   "5.68"
+  ],
+  "6": [
+   null,
+   "4",
+   "4",
+   null,
+   "4.88"
+  ]
+ },
+ "lab": {
+  "1": [
+   "2",
+   "6",
+   null,
+   null,
+   "15.66"
+  ],
+  "2": [
+   "2",
+   "6",
+   null,
+   null,
+   "16.92"
+  ],
+  "3": [
+   null,
+   "8",
+   null,
+   null,
+   "16.23"
+  ]
+ },
+ "commercial": {
+  "sqlite": [
+   null,
+   "5",
+   "5",
+   null,
+   "6.04"
+  ],
+  "lab": [
+   null,
+   "10",
+   null,
+   null,
+   "18.16"
+  ]
+ },
+ "fingerprint": "b3a7888b6d9c",
+ "fingerprints_before": "d7e34236fe71",
+ "fingerprint_count": 198,
+ "items": {
+  "total": 62,
+  "done": 21,
+  "tally": {
+   "DONE": 21,
+   "OPEN": 37,
+   "BLOCKED-OWNER": 3,
+   "IN_PROGRESS": 1
+  }
+ },
+ "gap": 12,
+ "prev_release": "01:13:26",
+ "grown": {
+  "1": 0,
+  "2": 0,
+  "3": 0,
+  "4": 0,
+  "5": 0,
+  "6": 0,
+  "7": 0,
+  "8": 0,
+  "9": 807,
+  "10": 999,
+  "11": 497,
+  "12": 0,
+  "13": 0,
+  "14": 492,
+  "15": 676
+ },
+ "appends": [
+  "01:40"
+ ],
+ "files": [
+  "app/database.py",
+  "app/main.py",
+  "app/quote_models.py",
+  "app/quotes.py",
+  "migrations/apply.py",
+  "migrations/quotes/001_catalog.sql",
+  "migrations/quotes_contract.py",
+  "migrations/registry-runtime.lock.json",
+  "tests/test_body_identifier_inventory.py",
+  "tests/test_quotes.py"
+ ],
+ "lines_read": 408
+}

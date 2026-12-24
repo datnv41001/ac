@@ -1,0 +1,186 @@
+{
+  "run": 116,
+  "at": "00:30",
+  "day": "16/12/2026",
+  "draft": {
+    "fp": "3e8192b739de",
+    "full": "3e8192b739de8054ecc6813f2cf8ecc4a3a77b0779a730845e4ae7f0f2f56304",
+    "red1": [
+      7,
+      17
+    ],
+    "red2": [
+      2,
+      22
+    ],
+    "rows": {
+      "billing_tax_rates": 8,
+      "billing_invoices": 0,
+      "billing_invoice_lines": 0
+    },
+    "appended_first": "00:14"
+  },
+  "fixes": {
+    "dupes_removed": 8,
+    "orphan_markers": 1,
+    "checkpoint_before": 10393,
+    "checkpoint_after": 9773
+  },
+  "agents": {
+    "read_lines": 501,
+    "reader": 438131,
+    "reader_tools": 10,
+    "coder": 34063607,
+    "coder_tools": 188,
+    "recorder": 31778278,
+    "recorder_tools": 185,
+    "review_longest": 78,
+    "review_runs": [
+      109,
+      113
+    ],
+    "remarks": 6,
+    "repaired": 3,
+    "kept": 3,
+    "closed_briefs": 10
+  },
+  "readback": {
+    "forced": 3,
+    "definer": 4
+  },
+  "item": "AD-59",
+  "kind": "code of part one (migration 002_invoicing.sql v2, models, six routes, tests)",
+  "mode": "finished",
+  "head": "b9b207c",
+  "head_full": "b9b207cf7b28b379dbc0f66a5acc73f46d2ed9db",
+  "sheet_commit": "c42ed19",
+  "prev": "462654e",
+  "files": [
+    "app/billing_invoicing.py",
+    "app/billing_models.py",
+    "app/main.py",
+    "migrations/apply.py",
+    "migrations/billing/002_invoicing.sql",
+    "migrations/billing_contract.py",
+    "migrations/registry-runtime.lock.json",
+    "tests/test_billing.py",
+    "tests/test_billing_invoicing.py"
+  ],
+  "lock": "item=AD-59\nstarted=2026-12-16T00:13:35",
+  "lock_day": "2026-12-16",
+  "gap": 57,
+  "prev_release": "23:15:55",
+  "calls": {
+    "before": 0,
+    "after": 0,
+    "used": 0
+  },
+  "app": {
+    "enabled": 1,
+    "status": "active",
+    "checked": "00:13"
+  },
+  "counters_before": [
+    115,
+    113,
+    2,
+    27,
+    0,
+    16
+  ],
+  "counters_after": [
+    116,
+    114,
+    2,
+    27,
+    1,
+    17
+  ],
+  "items": {
+    "total": 62,
+    "done": 25,
+    "tally": {
+      "DONE": 25,
+      "OPEN": 33,
+      "BLOCKED-OWNER": 3,
+      "IN_PROGRESS": 1
+    }
+  },
+  "routes": {
+    "read": 3,
+    "write": 3
+  },
+  "migration": {
+    "tables": 3,
+    "rls": 3,
+    "policies": 12,
+    "functions": 9,
+    "triggers": 5
+  },
+  "classes": 3,
+  "guards_new": 7,
+  "funcs": 8,
+  "versions": [
+    1,
+    2
+  ],
+  "prices": [
+    199000,
+    799000,
+    2990000
+  ],
+  "tests": {
+    "sqlite": [
+      13,
+      11
+    ],
+    "lab": [
+      24
+    ],
+    "sqlite_seconds": "9.34",
+    "lab_seconds": "29.54"
+  },
+  "fingerprint": {
+    "fp": "ca75c9b93a41",
+    "full": "ca75c9b93a41af0a71f4a8347db82d163670d539144a876bed3429e8ab64f22f",
+    "count": 218,
+    "old_count": 216,
+    "python": "cpython-3.12.16",
+    "appended": "00:17"
+  },
+  "next_run": 117,
+  "next_review_run": 123,
+  "next_r32": 131,
+  "grown": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 405,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 697,
+    "11": 418,
+    "12": 0,
+    "13": 0,
+    "14": 168,
+    "15": 455
+  },
+  "default": {
+    "collected": 1253,
+    "passed": 769,
+    "skipped": 484,
+    "subtests": 43,
+    "seconds": "446.45",
+    "exit": 0,
+    "suite_at": "00:29",
+    "old_floor": [
+      1238,
+      761,
+      477,
+      43
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+tree 0b228a1+item uncommitted=0 | AD-59 refund decision note, targeted tests on the scratch copy amc_test_r124_scratch of the lab database (env sourced, AMC_TEST_PG=1), new, started 19:18:26 on 2026-12-17
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r124m_scratch.py", line 154, in <module>
+    sys.exit(arm(clone, name, sys.argv[4:]))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r124m_scratch.py", line 122, in arm
+    os.chdir(clone)
+FileNotFoundError: [WinError 2] The system cannot find the file specified: 'amc_test_r124_scratch'
+pytest exit=1

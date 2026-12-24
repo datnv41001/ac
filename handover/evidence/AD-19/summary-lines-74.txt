@@ -1,0 +1,79 @@
+PRE-LOCK CHECKS (read-only), THEN THE LOCK
+AD-19b-prelock.log:
+time 2026-12-13 21:05:32
+branch main HEAD ac52a63 uncommitted=0 staged=0 ahead=187
+ac52a63 Record run 73: the four-module sandbox stage is ended with the full PostgreSQL suite run again on the lab and a stage report in the archive; three items opened for the parts of three modules o
+0647d0e Open AD-19 (threat model for the four new modules of stage 3) with its sheet in ledger section 8 before any code; the run that opens it also ends the four-module stage
+3f627c5 Record run 72: the communication-brief page of MKT-14 with its Chromium journey, then AD-09 closed at L3 in the lab after the six stage criteria were checked (sheet moved to archive part E wit
+4983d31 State MKT-14 in the two module docs: the part in the sandbox is at L3 in the lab (AD-09 closed), with what is not done and the decisions waiting for the owner
+652e8fa Add the communication-brief page of MKT-14 for staff and for the client contact: items of three kinds with numbered revisions, approval of the current revision by its digest, and a handover of
+ENVFILE present
+Python 3.12.16
+lock file: none
+amc-auto-pg Up 35 hours
+backup HEAD == HEAD
+title: AMC — Chủ dự án sản phẩm tự động trên main cục bộ 15 phút 1 lần | enabled: 0 | status: paused
+IDENTICAL
+line 5 | RUNNING | heading: Trạng thái lịch: ĐANG CHẠY.
+python processes: 0
+AD-19b-lock.txt:
+run lock: item=AD-19 started=2026-12-13T21:05:46 age=0 minutes
+python process: 12424 C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-MAIN-RUNTIME-QUAL\python\python.exe scripts/auto_lab.py run-status --env-file C:/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/lab/auto.env
+
+THE LAB CATALOG (counts read from the lab's own catalogs; review9-facts.json and catalog.json are in this folder)
+AD-19b-catalog.log: 
+AD-19b-catalog.log last line: {"role": "amc_runtime", "counts": {"tables": 14, "tables_rls_forced": 13, "tables_rls_not_forced": ["billing_plans"], "tables_without_rls": [], "policies": 33, "policies_by_table": {"billing_plans": 1
+
+THE READING TEST OF THE THREAT MODEL: RED BEFORE THE DOCUMENT EXISTED, RED THREE TIMES ON ITS CONTENT, GREEN, GREEN WITH THE POSTGRESQL BRANCH
+AD-19b-red.log: 1 failed in 0.26s
+AD-19b-green1.log: 1 failed in 0.19s
+AD-19b-green2.log: 1 failed in 0.21s
+AD-19b-green3.log: 1 failed in 0.18s
+AD-19b-green4.log: 1 passed in 0.08s
+AD-19b-green-pg.log: 1 passed in 0.07s
+
+RUFF: THE FOUR FOLDERS OF CI, THEN THE WHOLE TREE (errors outside the project scope)
+AD-19b-ruff.log: tree e001641 uncommitted=0 | All checks passed!
+AD-19b-ruff-all-folders.log: Found 285 errors.
+
+THE DEFAULT SUITE ON THE COMMITTED TREE
+AD-19b-default.log:
+tree e001641 uncommitted=0
+started 2026-12-13 21:21:11
+711 passed, 420 skipped, 43 subtests passed in 489.54s (0:08:09)
+pytest exit=0
+ended 2026-12-13 21:29:36
+
+THE RUNTIME LOCK CHECK, THE AUTOMATION COPY (the schedule reported paused), THE MODEL
+AD-19b-lock-check-before.log: already recorded           : True | RESULT: APPROVED
+AD-19b-automation-check.log: title: AMC — Chủ dự án sản phẩm tự động trên main cục bộ 15 phút 1 lần | enabled: 0 | status: paused | IDENTICAL
+AD-19b-model-before.txt: model calls after: 0 (the model container amc-auto-model is not running in this run: 0 found and 0 running among the amc
+AD-19b-model-after.txt: model calls after: 0 (the model container amc-auto-model is not running in this run: 0 found and 0 running among the amc
+
+CLOSING (the dry runs, the real write, the document shape check and the guard printed to the console of the session; no log file holds them)
+What happened, in order: the facts section of the script stopped three times on its own keys and anchors (two regex groups swapped for the 5-of-11 fields; the key DONE of the facts file read as «done»; the stray quote of field 10 read in the wrong place), then one complete dry run with 0 lint problems. The whole preview was read as an old/new diff of every edited row and showed four faults the lint cannot see: the test cell of the journal row held a regex match object (a variable overwritten), the hours were printed with a dot, the two decisions stood in the wrong order, one sentence was glued in the «Kiểm thử» head. After the fixes the guard refused the first real write: section 10 of the ledger is protected as a whole and the script had added a row there; the three record files were restored to the item's commit, the question for the project owner became proposal G-10 in archive part G, and the write, the shape check and the guard passed. The last dry-run preview is kept as preview-74.txt (the review copy of the first full read as preview-diff-74.txt).
+AD-19b-guard (console, 21:42): protected ledger sections identical to HEAD: 6 | sections changed: 0, 8, 11, 12 | archive numstat: 0 removed, 29 added | token and secret scan of the diff: clean | counters [74, 73, 1, 12, 0, 8] | items 61 | DONE 19
+
+RELEASE WITH THE RUN'S OWN TOKEN, TOKEN SCAN, TIME LABELS
+AD-19b-release.log:
+backup holds e30680901f39091ce3603b8790ae7ad2ce11ad9e
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-19 started=2026-12-13T21:05:46 age=37 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+nhả khóa lúc 21:42:57 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+AD-19b-token-scan.log:
+files scanned 5358 | files holding the token 1 ['logs/<the log that holds the token>']
+SCAN clean
+AD-19b-labels.txt:
+DAY=2026-12-13
+STARTED=21:05
+AT=21:42
+RELEASE=21:42:57
+
+READ-BACK SPOT CHECK FROM THE COMMITTED FILES (the first two runs failed on bugs of the check itself: a key read in the wrong place of the facts file; a seven-character slice that cut «G-10» to «| G-10»)
+AD-19b-spotcheck-1.log: KeyError: 'attempts_red'
+AD-19b-spotcheck-2.log: ok | facts file: run 74, counters after [74, 73, 1, 12, 0, 8], default 711 / 420 / 43, review at run 82 | ok | HEAD is the records commit, branch main, tree clean | ok | backup/HEAD.txt equals HEAD | ok | three newest commits: records, the item's files, the records of run 73 | ok | the records commit touches the three record files only | ok | the item's files are not changed by the records commit | ok | «Lượt trước»: day, start, end, item, no model call | ok | counter «Lượt đã lấy khóa, tính dồn» = 74 | ok | counter «Trong đó có tiến triển» = 73 | ok | counter «Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng» = 1 | ok | counter «Lượt BUSY hoặc BLOCKED: không có khóa» = 12 | ok | counter «Lượt có tiến triển từ review 8 gần nhất» = 0 | ok | counter «Lượt có tiến triển từ lần rà 32 gần nhất» = 8 | ok | «Lịch»: the application reported the schedule paused, the tenth review at the head of run 82 | ok | «Sàn test»: new head with the tree, the time and the floor | ok | section 10 of the ledger identical to the state before the run | ok | risk row T-01: one row, level «mức trung bình», closes with a pipe, opened in this run | ok | risk row T-07: one row, level «mức thấp», closes with a pipe, opened in this run | ok | risk row T-09: one row, level «mức thấp», closes with a pipe, opened in this run | ok | sheet AD-19, field 5: the item's commit, the full PostgreSQL suite measured on tree 3f627c5 | ok | sheet AD-19, field 10: the stray quote is gone, the progress of this run is written | ok | sheet AD-19, fields 11, 14 and 15 carry the progress of this run | ok | checkpoint: written in this run, run 75 takes the lock with AD-19, names r74.py once and proposal G-10 | ok | «Việc kế»: the order after AD-56, the tenth review, r74.py once | ok | «Kế tiếp» ends with the entry of run 74 | ok | the sheet of AD-19 is still the only sheet in progress | ok | review 9: one title, written above review 8 | ok | review 9: the ten items, each once | ok | review 9 states how it was written (one session, no independent reviewer, after six productive runs, the schedule paused) | ok | journal row: one, six cells, the first data row of the run table | ok | two decisions, newest on top | ok | one measurement row for the default suite | FAILED | part G: G-1 to G-10 in order; G-10 awaits the owner and names old and new text | ['| G-1 |', '| G-2 |', '| G-3 |', '| G-4 |', '| G-5 |', '| G-6 |', '| G-7 |', '| G-8 |', '| G-9 |', '| G-10'] | ok | lessons end with 122, 123, 124, each closed with «Lượt 74.» | ok | default suite log: tree e001641 clean, the verdict, exit 0 | ok | token scan clean; the token lives in one log only | ok | release log: HEAD equals the backup, released with run-end | ok | red first, then green on SQLite and with the PostgreSQL branch | ok | automation check: prompt identical to its copy, schedule reported paused | ok | no model call in this run | RESULT: 39 ok, 1 failed
+AD-19b-spotcheck-3.log: ok | facts file: run 74, counters after [74, 73, 1, 12, 0, 8], default 711 / 420 / 43, review at run 82 | ok | HEAD is the records commit, branch main, tree clean | ok | backup/HEAD.txt equals HEAD | ok | three newest commits: records, the item's files, the records of run 73 | ok | the records commit touches the three record files only | ok | the item's files are not changed by the records commit | ok | «Lượt trước»: day, start, end, item, no model call | ok | counter «Lượt đã lấy khóa, tính dồn» = 74 | ok | counter «Trong đó có tiến triển» = 73 | ok | counter «Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng» = 1 | ok | counter «Lượt BUSY hoặc BLOCKED: không có khóa» = 12 | ok | counter «Lượt có tiến triển từ review 8 gần nhất» = 0 | ok | counter «Lượt có tiến triển từ lần rà 32 gần nhất» = 8 | ok | «Lịch»: the application reported the schedule paused, the tenth review at the head of run 82 | ok | «Sàn test»: new head with the tree, the time and the floor | ok | section 10 of the ledger identical to the state before the run | ok | risk row T-01: one row, level «mức trung bình», closes with a pipe, opened in this run | ok | risk row T-07: one row, level «mức thấp», closes with a pipe, opened in this run | ok | risk row T-09: one row, level «mức thấp», closes with a pipe, opened in this run | ok | sheet AD-19, field 5: the item's commit, the full PostgreSQL suite measured on tree 3f627c5 | ok | sheet AD-19, field 10: the stray quote is gone, the progress of this run is written | ok | sheet AD-19, fields 11, 14 and 15 carry the progress of this run | ok | checkpoint: written in this run, run 75 takes the lock with AD-19, names r74.py once and proposal G-10 | ok | «Việc kế»: the order after AD-56, the tenth review, r74.py once | ok | «Kế tiếp» ends with the entry of run 74 | ok | the sheet of AD-19 is still the only sheet in progress | ok | review 9: one title, written above review 8 | ok | review 9: the ten items, each once | ok | review 9 states how it was written (one session, no independent reviewer, after six productive runs, the schedule paused) | ok | journal row: one, six cells, the first data row of the run table | ok | two decisions, newest on top | ok | one measurement row for the default suite | ok | part G: G-1 to G-10 in order; G-10 awaits the owner and names old and new text | ok | lessons end with 122, 123, 124, each closed with «Lượt 74.» | ok | default suite log: tree e001641 clean, the verdict, exit 0 | ok | token scan clean; the token lives in one log only | ok | release log: HEAD equals the backup, released with run-end | ok | red first, then green on SQLite and with the PostgreSQL branch | ok | automation check: prompt identical to its copy, schedule reported paused | ok | no model call in this run | RESULT: 40 ok, 0 failed
+AD-19b-spotcheck.log: ok | facts file: run 74, counters after [74, 73, 1, 12, 0, 8], default 711 / 420 / 43, review at run 82 | ok | HEAD is the records commit, branch main, tree clean | ok | backup/HEAD.txt equals HEAD | ok | three newest commits: records, the item's files, the records of run 73 | ok | the records commit touches the three record files only | ok | the item's files are not changed by the records commit | ok | «Lượt trước»: day, start, end, item, no model call | ok | counter «Lượt đã lấy khóa, tính dồn» = 74 | ok | counter «Trong đó có tiến triển» = 73 | ok | counter «Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng» = 1 | ok | counter «Lượt BUSY hoặc BLOCKED: không có khóa» = 12 | ok | counter «Lượt có tiến triển từ review 8 gần nhất» = 0 | ok | counter «Lượt có tiến triển từ lần rà 32 gần nhất» = 8 | ok | «Lịch»: the application reported the schedule paused, the tenth review at the head of run 82 | ok | «Sàn test»: new head with the tree, the time and the floor | ok | section 10 of the ledger identical to the state before the run | ok | risk row T-01: one row, level «mức trung bình», closes with a pipe, opened in this run | ok | risk row T-07: one row, level «mức thấp», closes with a pipe, opened in this run | ok | risk row T-09: one row, level «mức thấp», closes with a pipe, opened in this run | ok | sheet AD-19, field 5: the item's commit, the full PostgreSQL suite measured on tree 3f627c5 | ok | sheet AD-19, field 10: the stray quote is gone, the progress of this run is written | ok | sheet AD-19, fields 11, 14 and 15 carry the progress of this run | ok | checkpoint: written in this run, run 75 takes the lock with AD-19, names r74.py once and proposal G-10 | ok | «Việc kế»: the order after AD-56, the tenth review, r74.py once | ok | «Kế tiếp» ends with the entry of run 74 | ok | the sheet of AD-19 is still the only sheet in progress | ok | review 9: one title, written above review 8 | ok | review 9: the ten items, each once | ok | review 9 states how it was written (one session, no independent reviewer, after six productive runs, the schedule paused) | ok | journal row: one, six cells, the first data row of the run table | ok | two decisions, newest on top | ok | one measurement row for the default suite | ok | part G: G-1 to G-10 in order; G-10 awaits the owner and names old and new text | ok | lessons end with 122, 123, 124, each closed with «Lượt 74.» | ok | default suite log: tree e001641 clean, the verdict, exit 0 | ok | token scan clean; the token lives in one log only | ok | release log: HEAD equals the backup, released with run-end | ok | red first, then green on SQLite and with the PostgreSQL branch | ok | automation check: prompt identical to its copy, schedule reported paused | ok | no model call in this run | RESULT: 40 ok, 0 failed

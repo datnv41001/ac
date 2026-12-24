@@ -1,0 +1,192 @@
+{
+  "run": 110,
+  "at": "10:31",
+  "day": "15/12/2026",
+  "item": "AD-60",
+  "kind": "page button and journey step (no migration, no fingerprint)",
+  "code": "4161326",
+  "sheet": "3831068",
+  "prev": "4c389db",
+  "lock": "started=2026-12-15T09:42:08",
+  "lock_day": "2026-12-15",
+  "calls": {
+    "calls": {
+      "before": 0,
+      "after": 0,
+      "used": 0
+    }
+  },
+  "app": {
+    "enabled": 1,
+    "status": "active",
+    "checked": "09:43"
+  },
+  "counters_before": [
+    109,
+    107,
+    2,
+    27,
+    2,
+    10
+  ],
+  "counters_after": [
+    110,
+    108,
+    2,
+    27,
+    3,
+    11
+  ],
+  "facts": {
+    "run": 110,
+    "prev": 109,
+    "next_run": 111,
+    "review_no": 13,
+    "next_review_run": 115,
+    "next_r32": 131,
+    "ordinal": "hai mươi hai",
+    "lines": 513,
+    "agent": {
+      "agent_tokens": 360877,
+      "agent_tool_uses": 5,
+      "agent_seconds": 1060
+    },
+    "agent_age": 19,
+    "level": 7,
+    "pictures": 90,
+    "obs_add_outcome_to_card_ms": 218,
+    "obs_reconcile_to_card_ms": 250,
+    "obs_stale_reconcile_to_card_ms": 172,
+    "obs_withdraw_to_card_ms": 235,
+    "obs_stale_withdraw_to_card_ms": 157
+  },
+  "default": {
+    "line": "761 passed, 477 skipped, 43 subtests passed in 1045.40s (0:17:25)",
+    "seconds": "1045.40",
+    "exit": 0,
+    "passed": 761,
+    "skipped": 477,
+    "subtests": 43
+  },
+  "suite_finished": true,
+  "floor": [
+    1238,
+    761,
+    477,
+    43
+  ],
+  "old_floor": [
+    1238,
+    761,
+    477,
+    43
+  ],
+  "partial": null,
+  "suite_at": "10:22",
+  "tests": {
+    "red": [
+      "1",
+      null,
+      null,
+      null,
+      "48,22"
+    ],
+    "journey": [
+      null,
+      "1",
+      null,
+      null,
+      "155,32"
+    ],
+    "all": [
+      null,
+      "5",
+      null,
+      null,
+      "252,89"
+    ],
+    "brief": [
+      null,
+      "1",
+      null,
+      null,
+      "199,31"
+    ],
+    "pictures": 90,
+    "timing": {
+      "add_outcome_to_card_ms": 218,
+      "reconcile_to_card_ms": 250,
+      "stale_reconcile_to_card_ms": 172,
+      "withdraw_to_card_ms": 235,
+      "stale_withdraw_to_card_ms": 157
+    },
+    "page": {
+      "page_withdraw": 1,
+      "page_part": 1,
+      "page_withdrawn": 1,
+      "test_steps": 1,
+      "test_timing_keys": 1
+    }
+  },
+  "level": 7,
+  "pre_code_growth": {
+    "8": 305,
+    "11": 271
+  },
+  "grown": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 619,
+    "11": 136,
+    "12": 0,
+    "13": 0,
+    "14": 136,
+    "15": 449
+  },
+  "total_growth": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 305,
+    "9": 0,
+    "10": 619,
+    "11": 407,
+    "12": 0,
+    "13": 0,
+    "14": 136,
+    "15": 449
+  },
+  "items": {
+    "total": 62,
+    "done": 24,
+    "tally": {
+      "DONE": 24,
+      "OPEN": 34,
+      "BLOCKED-OWNER": 3,
+      "IN_PROGRESS": 1
+    }
+  },
+  "gap": 25,
+  "prev_release": "09:17:03",
+  "files": [
+    "app/static/influence-desk.js",
+    "tests/browser_influence_execution.py"
+  ],
+  "agent": {
+    "agent_tokens": 360877,
+    "agent_tool_uses": 5,
+    "agent_seconds": 1060
+  },
+  "lines": 513
+}

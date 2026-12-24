@@ -1,0 +1,15 @@
+tree adc6999 uncommitted=1 | journey red: the drafts journey on the committed page (only the test file changed), 23:16:43
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_staff_write_drafts_and_the_check_stays_with_the_revision_it_read[sqlite] _
+tests\browser_influence_execution.py:377: in test_staff_write_drafts_and_the_check_stays_with_the_revision_it_read
+    worker = open_desk(editor)
+             ^^^^^^^^^^^^^^^^^
+tests\browser_influence_execution.py:57: in open_desk
+    page.goto(origin + "/?workspace=" + tenant + "#/influence")
+              ^^^^^^
+E   NameError: name 'origin' is not defined
+=========================== short test summary info ===========================
+FAILED tests/browser_influence_execution.py::test_staff_write_drafts_and_the_check_stays_with_the_revision_it_read[sqlite]
+1 failed, 1 deselected in 4.38s
+pytest exit=1

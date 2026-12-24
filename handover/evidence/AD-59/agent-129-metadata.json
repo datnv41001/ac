@@ -1,0 +1,26 @@
+{
+ "reader": {
+  "tokens": 8980788,
+  "requests": 63,
+  "tool_uses": 94,
+  "meta_total_tokens": 8980788
+ },
+ "facts": {
+  "tokens": 272803,
+  "requests": 1,
+  "tool_uses": 87,
+  "meta_total_tokens": 7742074
+ },
+ "docs": {
+  "tokens": 11228380,
+  "requests": 79,
+  "tool_uses": 25,
+  "meta_total_tokens": 4634727
+ },
+ "records": {
+  "tokens": 16406519,
+  "requests": 71,
+  "tool_uses": null,
+  "meta_total_tokens": null
+ }
+}

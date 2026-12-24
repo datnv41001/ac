@@ -1,0 +1,26 @@
+ok | facts file: run 89, item AD-57, code 5058d5b, 0 model calls, 4/4 mutations killed
+ok | counters increment total/progressed/since-8/since-32
+ok | review-10 caps obeyed on AD-57 sheet (<=700 field 10, <=500 field 11)
+ok | HEAD is records commit above item commit 5058d5b above 38f7ff7 on clean main
+ok | backup/HEAD.txt equals HEAD
+ok | records commit touches ledger and archive only
+ok | item commit touches exact 10 files
+ok | «Lượt trước» names run 89, AD-57, 5058d5b, 1189/737/452/43, 4/4 mutations, enabled 1 active
+ok | counter «Lượt đã lấy khóa, tính dồn» = 89
+ok | counter «Trong đó có tiến triển» = 88
+ok | counter «Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng» = 1
+ok | counter «Lượt BUSY hoặc BLOCKED: không có khóa» = 15
+ok | counter «Lượt có tiến triển từ review 8 gần nhất» = 7
+ok | counter «Lượt có tiến triển từ lần rà 32 gần nhất» = 23
+ok | «Lab» reports support desk level 3 and quotes level 4
+ok | «Fingerprint runtime» leads with 9e5565ce9e6b and 206 fingerprints
+ok | «Sàn test» and «Kiểm thử» report 1189/737/452/43 on 5058d5b
+ok | «Lịch» reports enabled 1 active and 89/88
+ok | section 10 byte-identical to HEAD~1
+ok | journal row sits on top of run 88
+ok | 2 new measurement rows in part D, part E onward unchanged, archive +3 lines
+ok | token scan clean
+ok | release log clean and no lock left
+ok | guard clean
+ok | shape check: 2 files, 0 unterminated rows
+RESULT: 25 ok, 0 failed

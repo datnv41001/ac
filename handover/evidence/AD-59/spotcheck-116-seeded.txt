@@ -1,0 +1,6 @@
+seed 1: 2 of 33 checks RED: counters [117, 114, 2, 27, 1, 17] | facts file agrees with the ledger: counters, item commit, floor, d
+seed 2: 1 of 33 checks RED: «Sàn test»: new floor head on b9b207c with the old head kept behin
+seed 3: 1 of 33 checks RED: «Sàn test»: new floor head on b9b207c with the old head kept behin
+seed 4: 1 of 33 checks RED: «Sàn test»: new floor head on b9b207c with the old head kept behin
+seed 5: 1 of 33 checks RED: checkpoint: written at 00:30 on 16/12/2026, priority of run 117, e
+seed 6: 1 of 33 checks RED: journal: erratum row on top (6 cells), the row of run 116 under it

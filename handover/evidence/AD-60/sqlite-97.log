@@ -1,0 +1,5 @@
+tree fdebf98 uncommitted=8 | SQLite after adding the read route and a later post date, started 17:48:57
+.s.s.s.s.s.s.s.s.s.s.s.s.s.s.s.s.s.s.s.s.ss.s.s.ss.                      [100%]
+25 passed, 26 skipped in 60.69s (0:01:00)
+pytest exit=0
+ended 17:50:03

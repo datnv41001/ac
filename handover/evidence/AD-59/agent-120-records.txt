@@ -1,0 +1,96 @@
+All material is collected. Final state verified: real repo untouched at 24b7299, both rehearsal modes clean end to end.
+
+## Tools written (all in `/c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/`, prefix `r120`/`r120_`, none `r120m_`)
+
+- `r120.py` — one closing script on `Closing`: reads every number by command (Git chain sheet→item on 24b7299, logs AD-59f-*, observations JSON, red log, lock record 220/`abed244c…`), asserts fingerprint UNCHANGED (3 APPROVED checks, no append, no migrate/labver log), floor kept 1270/776/494/43 with «Sàn test»/«Kiểm thử»/«Fingerprint runtime» rows byte-identical to the previous commit, counters [119,117,2,27,4,20]→[120,118,2,27,5,21], items 62/25/33/1/3; updates counters, «Lịch» (119/120, words, review 123, rà 131), «Lượt trước», «Hạng mục đang làm» (sheet times of 116/117 re-read from Git), «Việc kế» (run-121 plan, r117/r116 once each), «Kế tiếp» segment, checkpoint (run-121 priority, run-120 sentence before run-119, r78.py and r117.py once), section 7 row (exact wording from the order), sheet fields 5/10/11/14/15 within the review-12 whole-run caps, journal row, NO decision row, three measurement rows (targeted+lab, journey, default «sàn không đổi số»), one lesson via constant `LESSON_TEXT`; FIXES block empty + READNOTE (r119 mechanism); agents reader/page/records (failed named with status+error, never skipped); writes `closing-facts-120.json`; usage `<repo> <W> [--dry] [--suite-running]`, REHEARSAL env gates the real-page asserts.
+- `r120_a.sh` — part A: real mode (main, clean, HEAD 24b7299, no lock) → run-begin (stdout/stderr to files, never printed; exit 3 named "another run holds the lock"), "lock taken HH:MM:SS", masked lock copy, model before, `automation_check.py` exactly as r119_a.sh line 35, fp check → `AD-59f-fpcheck-head.out` APPROVED (no APPROVABLE/REFUSED), no append log; rehearsal mode skips lock/model/automation; then byte-copies the RED log (`REDLOG`, default `$T/r120-journey-red.log`) → `logs/AD-59f-journey-red.log` with `cmp`.
+- `r120_sheet.py` / `r120_sheet.sh` — sheet amendment from section 0 of the design (regex of r119_sheet.py; `{TIME}` from the clock), fields 8 and 11 only, whole-run caps 700/500 measured from 24b7299, ≥170 left in field 11, ONE ledger commit with the ordered subject, hash to `tmp/r120-sheet-commit.txt`.
+- `r120_copy.sh` — copies the four item files from `$T/r120-clone` (SRC overridable), `git status --short` must equal the list, fp check → `AD-59f-fp-check.out` APPROVED (APPROVABLE = STOP), four unit files on SQLite → `AD-59f-sqlite-1.log` (`tree <sheet>+page uncommitted=4 …`, `pytest exit=0`, expect "20 passed, 21 skipped").
+- `r120_item_message.py` — item commit message from logs+Git: names the three static files and the journey file, sheet-before-page, two journeys byte-identical (numstat deletions 0), third journey red on the old page (failed count from the red log) and green on the new, NO fingerprint, SQLite 20/21 from the log, ruff clean.
+- `r120_commit.sh` — ruff whole project → `AD-59f-ruff.log` "All checks passed!", fp check → `AD-59f-fp-check-committed.out` APPROVED, message generator, change set = the four files, commit `-F`, tree clean, hash to `tmp/r120-item-commit.txt`.
+- `r120_journey.sh` — real mode only; three journeys on the clean item tree, `AMC_BILLING_SCREENSHOTS=$W/evidence/AD-59/screens-120`, `env -u AMC_TEST_PG`; `AD-59f-journey-1.log` (`tree <item> uncommitted=0 | browser journey … (three journeys) …`, `pytest exit=0`, "3 passed", `browser-observations-balance.json` + `balance-*.png` must exist); each attempt its own `-N`, never overwrites.
+- `r120_lab.sh` — real mode only; four unit files on the lab branch, env sourced in a subshell (never printed), AMC_TEST_PG=1, PYTHONPATH=. → `AD-59f-lab-1.log`, expect "41 passed"; refuses if a migrate log exists.
+- `r120_default.sh` — default suite on the clean item tree, `.done` marker, refuses overwrite (`tree <item> uncommitted=0 | default suite (SQLite)…` / `pytest exit=N`).
+- `r120_c.sh` — part C: lock+clean+HEAD==item commit; REHEARSAL/WRITE/MODE switches; model after-measure FIRST once (real only); TRUE dry run (`--dry` mandatory) that requires "dry run complete" and "problems 0" and stops; WRITE=1: real write, `r117_dupecheck.py`, `doc_shape_check.py` on the three documents, guard `120 118 2 27 5 21 62 25`, `r120_messages.py records`, records commit, backup+HEAD.txt check, `r120_title.py`, `release_text.py`, `run_release.py` with `AD-59f-run-begin.out`, prints whether the lock is gone.
+- `r120_messages.py` — records commit message from the facts file + write log; asserts counters [120,118,2,27,5,21], 62/25 items, 4 files, fingerprint recorded=False/220, all numbers present in subject+body.
+- `r120_title.py` — release title from the facts file only.
+- `r120_evidence.py` — copies with run number into `evidence/AD-59/` (lock, model, automation, three fp checks, red+green journey, sqlite, lab, ruff, default, dry runs, preview, commit messages, release, guard, design brief), never overwrites differing content, token-scans every copy; screenshots stay in screens-120 (counted, listed); `tools-120-sha256.txt` (regex excludes `r120m_`), `labels-120.txt`, `summary-lines-120.txt` (all numbers from the facts), `hashes-120.txt`, agent metadata.
+- `r120_spotcheck.py` — independent checks (Git, ledger, archive, lessons, logs, observations JSON, lock record, facts); seeds 1–6 plant one fault each in memory (counter, item hash in «Hạng mục đang làm», doubled not-made sentence, removed «Trước đó» floor link, journey count in section 7, fingerprint count) and must go RED.
+- `r120_labels.py` — DAY/STARTED/AT/RELEASE from the committed ledger + release log + masked lock copy.
+- `r120_restamp.py` — rehearsal-only: re-stamps the real rehearsal logs in lock-phase order (A → SHEET → COPY → COMMIT → JOURNEY → LAB → DEFAULT).
+- `r120_rehearse_setup.py` — builds `$W/tmp/r120-w`: byte-identical tool/input copies, copied public logs (AD-59e-release.log, tally), fictitious masked lock + 32-hex run-begin token + model/automation placeholders, journey RED and GREEN, lab and default-suite placeholders in the exact shapes (000000000000 tree lines), screens-120 with a 4-stage×3×2 observation file and 24 balance PNGs, agent files (reader completed, page FAILED on purpose, records absent).
+- `r120_rehearse.sh finished|running` — full rehearsal: clone reset to 24b7299 → setup → A → SHEET → COPY → COMMIT → restamp → placeholder rewrite (real hashes, lab numbers from the real SQLite run) → dry run → WRITE → simulated release → spotcheck + six seeds → labels → evidence.
+
+Also built `$W/tmp/r120-placehold/` (three static files minimally edited; `tests/browser_billing.py` = committed file + one appended comment, so the item commit carries all four files in the rehearsal too) and `$W/tmp/r120-records-clone` (shared clone from 24b7299).
+
+## Command sequence under the lock (real mode, in order)
+
+From `$W` with `PY=…/AMC-MAIN-RUNTIME-QUAL/python/python.exe`, `T=$W/tmp`; the RED log must already exist at `$T/r120-journey-red.log` (main session, before the lock). Expected key output lines in quotes:
+
+1. `bash "$T/r120_a.sh"` → "run-begin exit 0"; "lock taken HH:MM:SS"; "RESULT: APPROVED"; "automation IDENTICAL lines: 1"; "journey red log copied: 1 failed lines, …".
+2. `bash "$T/r120_sheet.sh"` → "sheet growth in whole-run characters: field 8 +N, field 11 +M (cap 500, note budget left K); field 10 and the rest stand at 0"; "r120s: ledger lines 2, archive lines 0, lesson lines 0, problems 0"; "written"; "sheet commit <hash> …".
+3. `bash "$T/r120_copy.sh"` → four ` M …` lines; "RESULT: APPROVED"; "sqlite targeted exit 0"; "20 passed, 21 skipped in …s"; "pytest exit=0".
+4. `bash "$T/r120_commit.sh"` → "All checks passed!"; "RESULT: APPROVED"; "item message written: 4 item files …"; "4 files changed, …"; item commit subject starting "AD-59 part two page:"; tree clean.
+5. `bash "$T/r120_journey.sh"` (real only) → "journey exit 0"; "3 passed"; "pytest exit=0"; "balance screenshots: N"; observation file present.
+6. `bash "$T/r120_lab.sh"` (real only) → "lab targeted exit 0"; "41 passed in …s"; "pytest exit=0".
+7. `bash "$T/r120_default.sh"` in background, wait with a foreground loop for `AD-59f-default-1.done` → floor "776 passed, 494 skipped, 43 subtests passed", "pytest exit=0".
+8. `bash "$T/r120_c.sh"` (dry) → "dry run exit 0"; "r120: ledger lines N, archive lines M, lesson lines 1, problems 0"; "dry run complete"; "STOP HERE: the main session reads …/r120_preview.txt …".
+9. Read `$W/tmp/r120_preview.txt` span by span (and `r117_dupecheck.py` if wanted), then `WRITE=1 bash "$T/r120_c.sh"` → "written"; "record documents with 0 unterminated rows: 3"; guard "counters [120, 118, 2, 27, 5, 21] | items 62 | DONE 25"; "records subject: …"; records commit "AD-59 run 120 records: page of part two at …"; "backup == HEAD"; release lines; "lock: none".
+10. After release: `"$PY" -X utf8 "$T/r120_spotcheck.py" "$W/main" "$W"` → "RESULT: spot check 4x ok, 0 red"; seeds `--seed=1…6` each exit 0 with "seed N: 1 of … checks RED: …"; `r120_labels.py`; `r120_evidence.py`.
+
+## Rehearsal tails (verbatim)
+
+RUNNING (`$W/tmp/r120-rehearse-running-final.log`, exit 0):
+```
+RESULT: spot check 41 ok, 0 red
+=== spot check with the seeds (each must go red; plantability asserted by the tool) ===
+seed 1: 2 of 41 checks RED: counters [121, 118, 2, 27, 5, 21] | facts file agrees with the ledger: counters, item commit, sheet co
+seed 2: 1 of 41 checks RED: «Hạng mục đang làm»: AD-59 IN_PROGRESS, the page of part two at th
+seed 3: 1 of 41 checks RED: the not-made list of field 10 stands once in the ledger (seed 3 do
+seed 4: 1 of 41 checks RED: «Sàn test» is UNCHANGED: the head still names 39e913e with 1270/77
+seed 5: 1 of 41 checks RED: section 7: AD-59 still IN_PROGRESS with the page of part two and t
+seed 6: 1 of 41 checks RED: «Fingerprint runtime» is UNCHANGED: still abed244c30bd no. 220 fro
+=== labels and evidence (post-release tools on the simulated release) ===
+DAY=2026-12-16
+STARTED=06:00
+AT=06:08
+RELEASE=06:08:36
+evidence of run 120: 31 files incl. summary-lines-120.txt; tools hashed: 19; evidence files hashed: 33; dry logs: 1 (1 ran through, 0 stopped); screens-120: 24 balance pictures of 24; hold 458 s
+skipped: ['skip backup-120.log (AD-59f-backup.log absent)', 'skip release-title-120.txt (r120-release-title.txt absent)', 'skip release-text-120.txt (r120-release-text.txt absent)', 'skip item-commit-120.txt (r120-item-commit.txt absent)', 'skip pre-lock journey logs (absent)']
+rehearsal (running) end 06:08:42
+```
+
+FINISHED (`$W/tmp/r120-rehearse-finished-final.log`, exit 0): identical shape — `RESULT: spot check 41 ok, 0 red`, the same six seeds each RED (same names), then:
+```
+DAY=2026-12-16
+STARTED=06:00
+AT=06:09
+RELEASE=06:09:11
+evidence of run 120: 31 files incl. summary-lines-120.txt; tools hashed: 19; evidence files hashed: 33; dry logs: 1 (1 ran through, 0 stopped); screens-120: 24 balance pictures of 24; hold 493 s
+skipped: ['skip backup-120.log (AD-59f-backup.log absent)', 'skip release-title-120.txt (r120-release-title.txt absent)', 'skip release-text-120.txt (r120-release-text.txt absent)', 'skip item-commit-120.txt (r120-item-commit.txt absent)', 'skip pre-lock journey logs (absent)']
+rehearsal (finished) end 06:09:16
+```
+
+Both modes ran REAL on the clone: three APPROVED fingerprint checks (no append), sheet commit, SQLite targeted tests "20 passed, 21 skipped", ruff "All checks passed!", the 4-file item commit, the dry run ("problems 0"), the write, dupecheck, doc shape 3/3, guard "counters [120, 118, 2, 27, 5, 21] | items 62 | DONE 25", records commit "AD-59 run 120 records: page of part two at …" — chain verified as sheet → item → records on 24b7299.
+
+## Spot check and seeds
+
+Final result both modes: "RESULT: spot check 41 ok, 0 red". Seeds: 1 → 2 checks RED (counter + facts agreement); 2 → «Hạng mục đang làm» RED; 3 → not-made-once RED; 4 → «Sàn test» UNCHANGED RED; 5 → section 7 RED; 6 → «Fingerprint runtime» UNCHANGED RED. All six plantability asserts hold in both modes.
+
+## Did not work as intended (all fixed)
+
+1. Setup/evidence tool-name regex `^r120(_[a-z0-9]+)?\.(py|sh)$` missed `r120_item_message.py` (inner underscore) → COMMIT failed; fixed to `^r120((_[a-z0-9]+)+)?\.(py|sh)$` (still excludes `r120m_`).
+2. Placeholder journey file originally byte-identical → the rehearsal item commit carried 3 files and `c.commits` failed in the dry run; fixed by appending one comment line to the placeholder (append-only, 0 deletions), so both modes commit exactly 4 files and the real path is rehearsed.
+3. `r120_item_message.py` numstat parsing: (a) empty diff for the identical file; (b) forgot numstat's third column (path) → ValueError; fixed with `[:2]` slicing and an empty-diff branch (same fix in `r120.py`).
+4. `KeyError: -1`: the lock record's `fingerprints` is a dict — fixed to `list(KEYS)[-1]`.
+5. `r120.py` asserted `"billing-credits"` in sheet field 8, but the design text names «Tín dụng»; the assert now checks «Số ngày dùng thử», «Xem trước khi đổi gói», «Tín dụng».
+6. The «Việc kế» PLAN regex omitted «các mẫu khác của dòng này đứng ở danh sách mẫu chung,» → no match; fixed.
+7. Timing key mismatch: facts store `preview_ms`/`credit_ms` while messages/evidence/spotcheck read `preview_to_lines_ms`/`credit_to_ledger_ms`; consumers fixed (the observation-file keys keep the journey's own names).
+8. Spotcheck fingerprint-table check compared run 119's archive row (naming `39e913e`) against the run-120 item commit → RED; now asserts run 119's row byte-for-byte from the previous archive.
+9. Seed 5 anchor had a doubled «ngày» (not plantable); fixed to `lượt <at> ngày <write_day>: ba hành trình Chromium đạt`.
+10. Spotcheck default-log check searched `"1270 collected"`; the log says `"collected 1270 items"`; fixed.
+11. `JOURNEY_NOTE` f-string used an undefined `{s}`; removed.
+12. The rehearse heredoc referenced `SQLPASSED` without it being passed (NameError); now passed as argv with a `|| exit 1` guard.
+13. `r120.py` referenced `OLDHEAD7`/`OLDFLOOR` only inside the finished branch but used them in both modes; the floor head is now read from «Sàn test» before the branch.
+
+Stop point honored: both rehearsal modes clean end to end; the real repo untouched (still 24b7299, clean; no commits outside the scratch clone).

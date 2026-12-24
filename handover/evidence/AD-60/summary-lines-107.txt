@@ -1,0 +1,10 @@
+Lượt 107 (AD-60n), hạng mục AD-60: review quản trị lần thứ 13 viết ở đầu lượt, sau tám lượt có khóa (lượt 99 đến 106); bộ đếm «từ review 8» đặt lại. Mọi số lấy bằng script trong chính lượt (r107_review_facts.py, review13-facts.json); không gõ số tay.
+Commit ghi sổ: 76d8a81 2026-12-15 06:26:30 +0700 (ba tệp: sổ, lưu trữ, bài học; 3 dòng tệp trong numstat). Không có commit mã: cây mã đúng bằng cây của sàn 0a26104.
+Số của cửa sổ (review13-facts.json): 352 phút giữ khóa trong tám lượt, dài nhất 179 (lượt 102), 14 commit (6 mã, 8 ghi sổ), 35 lần chạy hành trình, 176 script trợ giúp mới; cửa sổ trước tính lại: 513 phút.
+Test: không chạy trong lượt này (không đổi mã, không đổi tài liệu sản phẩm); sàn giữ số của lượt 106 (1234 thu thập, 759 đạt, 475 bỏ qua, 43 subtest trên cây 0a26104).
+Nhả khóa: nhả khóa lúc 06:26:49 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+Nhãn: DAY=2026-12-15 | STARTED=06:02 | AT=06:26 | RELEASE=06:26:49
+Tác tử đọc sổ (Explore, chỉ đọc): 360029 token, 9 lần dùng công cụ, 451 s; báo cáo lưu nguyên văn ở agent-107-read.txt.
+Giới hạn: review do chính phiên làm việc tự viết, chưa có người phản biện độc lập; tài liệu module chưa viết (sang lượt 108); AD-60 còn IN_PROGRESS (tài liệu module, mã lối rút lại, đóng L3); cục bộ trên main, chưa đẩy lên GitHub; sổ đọc trọn bởi một tác tử chỉ đọc, phiên chính không đọc trọn sổ (đối chiếu bằng delta, đọc từng dòng cần sửa).
+Quan sát giữ nguyên từ lượt 103: CronList của phiên cho thấy cronExpr */30 trong khi lời gọi ghi 15 phút; không đổi, chỉ báo chủ dự án.
+Bằng chứng chép vào evidence/AD-60 với nhãn lượt 107: 20 tệp (tệp chứa token không chép; quét token trước mỗi lần chép).

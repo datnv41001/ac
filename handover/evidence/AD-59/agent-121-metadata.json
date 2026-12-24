@@ -1,0 +1,29 @@
+{
+ "reader": {
+  "status": "completed",
+  "createdAt": "2026-12-16T00:03:15.358Z",
+  "completedAt": "2026-12-16T00:10:59.111Z",
+  "totalDurationMs": 462729,
+  "totalTokens": 594344,
+  "totalToolUseCount": 10,
+  "error": null
+ },
+ "tests": {
+  "status": "completed",
+  "createdAt": "2026-12-16T00:07:00.971Z",
+  "completedAt": "2026-12-16T00:33:13.279Z",
+  "totalDurationMs": 1572270,
+  "totalTokens": 6230643,
+  "totalToolUseCount": 68,
+  "error": null
+ },
+ "records": {
+  "status": "parked",
+  "createdAt": "2026-12-16T00:07:00.972Z",
+  "completedAt": null,
+  "totalDurationMs": 6118585,
+  "totalTokens": 65031991,
+  "totalToolUseCount": 245,
+  "error": "parked at the request of the main session after 17 rehearsals of the finished mode (the tool said: stop iterating, report); totals copied from the usage block of the task notification"
+ }
+}

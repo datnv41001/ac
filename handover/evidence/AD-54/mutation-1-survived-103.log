@@ -1,0 +1,10 @@
+tree 3697ec6 uncommitted=3 | mutation 1 in memory: next_entry_stamp = plain clock; SQLite; the regression test must go red
+.s                                                                       [100%]
+============================== warnings summary ===============================
+..\..\..\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:1507
+  C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:1507: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; anyio
+    self._mark_plugins_for_rewrite(hook, disable_autoload)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 skipped, 1 warning in 3.96s
+pytest exit=0

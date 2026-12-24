@@ -1,0 +1,6 @@
+AD-60 run 105 records: page part four (event tasks) at e7c2ee0
+
+Ledger: fields 6, 10, 11, 14 and 15 of the AD-60 sheet grow (531 characters on field 10 and 369 on field 11, under the caps of review 12); the section 7 row and the MKT-14 risk row of section 11 name the page commit; counters 105 / 103 / 2 / 27 / 6 / 6. The head of the floor row is the default suite on the clean tree e7c2ee0 (1234 collected, 759 passed, 475 skipped, 43 subtests passed, exit 0; the floor keeps its numbers because no Python changed), with the earlier head kept whole behind the «Trước đó» link. «Kiểm thử», «Lượt trước», «Hạng mục đang làm», «Việc kế», «Kế tiếp» and the checkpoint point at run 106 (page part five; the owed design question is decided before it is drawn).
+Repair: two rows that kept a doubled phrase since the records of run 104 («dựng giao diện phần bốn dựng giao diện phần bốn» in «Hạng mục đang làm» and «Việc kế»), found by the full read of this run.
+Archive: the journal row and two measurement rows of run 105. Lessons: 153.
+Guard before this commit: protected sections identical to HEAD, token and secret scan of the diff clean.

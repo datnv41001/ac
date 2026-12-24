@@ -1,0 +1,149 @@
+{
+ "run": 84,
+ "at": "03:26",
+ "day": "14/12/2026",
+ "item": "AD-58",
+ "code": "b6b84ef",
+ "first": "4b4d231",
+ "second": "32daaa7",
+ "third": "46a3240",
+ "prev": "60301a9",
+ "lock": "03:13:10",
+ "calls": {
+  "calls": {
+   "before": 0,
+   "after": 0,
+   "used": 0
+  }
+ },
+ "app": {
+  "enabled": 0,
+  "status": "paused",
+  "checked": "03:10"
+ },
+ "counters_before": [
+  83,
+  82,
+  1,
+  12,
+  1,
+  17
+ ],
+ "counters_after": [
+  84,
+  83,
+  1,
+  12,
+  2,
+  18
+ ],
+ "review": {
+  "run": 84,
+  "prev": 83,
+  "next_run": 85,
+  "review_no": 10,
+  "next_review_no": 11,
+  "next_review_run": 90,
+  "next_r32": 97,
+  "since8": 1,
+  "counters": [
+   83,
+   82,
+   1,
+   12,
+   1,
+   17
+  ]
+ },
+ "default": {
+  "line": "723 passed, 436 skipped, 43 subtests passed in 371.09s (0:06:11)",
+  "seconds": "371.09",
+  "exit": 0,
+  "passed": 723,
+  "skipped": 436,
+  "subtests": 43
+ },
+ "collected": 1159,
+ "red_sqlite": [
+  "1",
+  null,
+  "1",
+  null,
+  "1.94"
+ ],
+ "red_lab": [
+  "2",
+  null,
+  null,
+  null,
+  "4.88"
+ ],
+ "quotes_sqlite": [
+  null,
+  "7",
+  "7",
+  null,
+  "9.59"
+ ],
+ "quotes_lab": [
+  null,
+  "14",
+  null,
+  null,
+  "28.31"
+ ],
+ "journeys": [
+  null,
+  "3",
+  null,
+  null,
+  "21.99"
+ ],
+ "fingerprint": "0716ec16012b",
+ "fingerprints_before": "2c5a2fe24b9a",
+ "fingerprint_count": 200,
+ "appends": [
+  "03:16"
+ ],
+ "items": {
+  "total": 62,
+  "done": 21,
+  "tally": {
+   "DONE": 21,
+   "OPEN": 37,
+   "BLOCKED-OWNER": 3,
+   "IN_PROGRESS": 1
+  }
+ },
+ "gap": 6,
+ "prev_release": "03:06:45",
+ "grown": {
+  "1": 0,
+  "2": 0,
+  "3": 0,
+  "4": 0,
+  "5": 0,
+  "6": 0,
+  "7": 0,
+  "8": 0,
+  "9": 0,
+  "10": 557,
+  "11": 320,
+  "12": 0,
+  "13": 0,
+  "14": 327,
+  "15": 378
+ },
+ "files": [
+  "app/quotes.py",
+  "docs/COMMERCIAL-QUOTES.md",
+  "migrations/apply.py",
+  "migrations/quotes/002_withdrawn_draft_hidden.sql",
+  "migrations/quotes_contract.py",
+  "migrations/registry-runtime.lock.json",
+  "tests/browser_quotes.py",
+  "tests/test_quotes.py"
+ ],
+ "insertions": 150,
+ "lines_read": 416
+}

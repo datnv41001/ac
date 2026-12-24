@@ -1,0 +1,97 @@
+[
+ {
+  "route": "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/business-desk/grants",
+  "calls": 1,
+  "tests": {
+   "tests/browser_role_desk.py::test_service_employee_inbox_and_switch": {
+    "codes": [],
+    "lines": 1
+   }
+  }
+ },
+ {
+  "route": "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/business-workspace/briefs",
+  "calls": 0,
+  "tests": {}
+ },
+ {
+  "route": "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/clarifications/approve",
+  "calls": 3,
+  "tests": {
+   "tests/test_c3_clarification.py::test_guided_unit_recovery": {
+    "codes": [
+     "404",
+     "409",
+     "422"
+    ],
+    "lines": 3
+   }
+  }
+ },
+ {
+  "route": "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/catalog/items",
+  "calls": 0,
+  "tests": {}
+ },
+ {
+  "route": "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/knowledge/claim-desk/drafts",
+  "calls": 4,
+  "tests": {
+   "tests/test_claim_desk.py::test_exact_source_draft_retry_comparison_transition_and_impact": {
+    "codes": [
+     "404",
+     "409"
+    ],
+    "lines": 4
+   }
+  }
+ },
+ {
+  "route": "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/knowledge/previews",
+  "calls": 0,
+  "tests": {}
+ },
+ {
+  "route": "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/knowledge/revisions",
+  "calls": 0,
+  "tests": {}
+ },
+ {
+  "route": "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/knowledge/revisions/{revision_id}/events",
+  "calls": 0,
+  "tests": {}
+ },
+ {
+  "route": "POST /api/tenants/{tenant_id}/clients/{client_id}/company-objectives",
+  "calls": 2,
+  "tests": {
+   "tests/c3_fixtures.py::<outside a test function>": {
+    "codes": [],
+    "lines": 2
+   }
+  }
+ },
+ {
+  "route": "POST /api/tenants/{tenant_id}/workforce/briefs/{bid}/run",
+  "calls": 0,
+  "tests": {}
+ },
+ {
+  "route": "POST /api/tenants/{tenant_id}/workforce/runs/{rid}/storyboard-edition",
+  "calls": 4,
+  "tests": {
+   "tests/test_storyboard_distribution.py::<outside a test function>": {
+    "codes": [],
+    "lines": 1
+   },
+   "tests/test_video_storyboard.py::test_queued_storyboard_and_revised_qa": {
+    "codes": [
+     "404",
+     "409",
+     "412"
+    ],
+    "lines": 3
+   }
+  }
+ }
+]

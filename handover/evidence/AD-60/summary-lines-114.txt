@@ -1,0 +1,14 @@
+dry-run outputs of r114.py: 12 (rehearsal on the clone with the temporary W, then the real run under the lock)
+r114-rehearsal-dry-1.txt: no exit line in the file (rehearsal output); last row: KeyError: 'used' | STOPPED | no summary line
+r114-rehearsal-dry-2.txt: no exit line in the file (rehearsal output); last row: AssertionError: {'1': 0, '2': 0, '3': 0, '4': 0, '5': 194, '6': 0, '7': 0, '8': 0, '9': 0, '10': 858, '11': 234, '12': 0 | STOPPED | no summary line
+r114-rehearsal-dry-3.txt: no exit line in the file (rehearsal output); last row: AssertionError: ('d2ec7d8', 'e7340ee\n') | STOPPED | no summary line
+r114-rehearsal-dry-4.txt: no exit line in the file (rehearsal output); last row: AssertionError: ('d2ec7d8', '') | STOPPED | no summary line
+r114-rehearsal-dry-5.txt: no exit line in the file (rehearsal output); last row: AssertionError: ` đến `-4` (không kể tệp chứa token) | Lượt 114: đóng `AD-60` ở mức L3 trong lab bằng hai số đo của lượt | STOPPED | no summary line
+r114-rehearsal-dry-6.txt: no exit line in the file (rehearsal output); last row: AssertionError: (8698, 9498, 'Việc kế: lượt 114 lấy khóa bằng mã `AD-6', '); sau đó AD-59 theo review 8 lần thứ 12') | STOPPED | no summary line
+r114-rehearsal-dry-7.txt: no exit line in the file (rehearsal output); last row: dry run complete | complete | r114: ledger lines 17, archive lines 25, lesson lines 1, problems 1
+r114-rehearsal-dry-8.txt: no exit line in the file (rehearsal output); last row: dry run complete | complete | r114: ledger lines 17, archive lines 25, lesson lines 1, problems 0
+r114-rehearsal-dry-9.txt: no exit line in the file (rehearsal output); last row: dry run complete | complete | r114: ledger lines 17, archive lines 25, lesson lines 1, problems 0
+r114-rehearsal-dry-10.txt: no exit line in the file (rehearsal output); last row: AssertionError: {'last_file_before': 'r114.py', 'last_write_before': '16:05:26', 'first_command_after': '22:12:05', 'min | STOPPED | no summary line
+r114-rehearsal-dry-11.txt: no exit line in the file (rehearsal output); last row: dry run complete | complete | r114: ledger lines 17, archive lines 25, lesson lines 1, problems 0
+AD-60u-dry-1.out: exit 0 | complete | r114: ledger lines 17, archive lines 25, lesson lines 1, problems 0
+through 5 | stopped 7 (every stopped run is a fault of the script or of a tool found before the lock; the lock was taken after the rehearsal of part B passed)

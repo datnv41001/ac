@@ -1,0 +1,200 @@
+{
+  "run": 109,
+  "at": "09:16",
+  "day": "15/12/2026",
+  "item": "AD-60",
+  "kind": "code of the withdrawal path (migration v7, route, tests)",
+  "code": "aa8953a",
+  "prev": "e7340ee",
+  "lock": "started=2026-12-15T07:58:15",
+  "lock_day": "2026-12-15",
+  "calls": {
+    "calls": {
+      "before": 0,
+      "after": 0,
+      "used": 0
+    }
+  },
+  "app": {
+    "enabled": 1,
+    "status": "active",
+    "checked": "07:58"
+  },
+  "counters_before": [
+    108,
+    106,
+    2,
+    27,
+    1,
+    9
+  ],
+  "counters_after": [
+    109,
+    107,
+    2,
+    27,
+    2,
+    10
+  ],
+  "facts": {
+    "run": 109,
+    "prev": 108,
+    "next_run": 110,
+    "review_no": 13,
+    "next_review_run": 115,
+    "next_r32": 131,
+    "since8": 1,
+    "since32": 9,
+    "counters": [
+      108,
+      106,
+      2,
+      27,
+      1,
+      9
+    ],
+    "lines": 510,
+    "agent": {
+      "agent_tokens": 140076,
+      "agent_tool_uses": 6,
+      "agent_seconds": 646
+    },
+    "agent_age": 11,
+    "ordinal": "hai mươi mốt",
+    "failed2_old": "18:51",
+    "failed2_new": "21:27",
+    "versions": 7
+  },
+  "default": {
+    "line": "761 passed, 477 skipped, 43 subtests passed in 2298.86s (0:38:18)",
+    "seconds": "2298.86",
+    "exit": 0,
+    "passed": 761,
+    "skipped": 477,
+    "subtests": 43
+  },
+  "floor": [
+    1238,
+    761,
+    477,
+    43
+  ],
+  "old_floor": [
+    1234,
+    759,
+    475,
+    43
+  ],
+  "growth": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 693,
+    "11": 288,
+    "12": 0,
+    "13": 0,
+    "14": 123,
+    "15": 727
+  },
+  "floor_growth": [
+    2,
+    2
+  ],
+  "tests": {
+    "red": [
+      "2",
+      null,
+      "2",
+      null,
+      "10.02"
+    ],
+    "sqlite_first": [
+      "1",
+      "25",
+      "28",
+      null,
+      "120.63"
+    ],
+    "sqlite": [
+      null,
+      "26",
+      "28",
+      null,
+      "74.08"
+    ],
+    "lab_first": [
+      "2",
+      "52",
+      null,
+      null,
+      "311.65"
+    ],
+    "lab": [
+      null,
+      "54",
+      null,
+      null,
+      "315.77"
+    ],
+    "mutations": [
+      8,
+      8
+    ],
+    "functions": 24,
+    "routes": 30,
+    "varchar": 15
+  },
+  "fingerprint": "eb3b1a83c3c1",
+  "fingerprint_draft": "df7b2b9ccd17",
+  "fingerprint_old": "259476d9cfb0",
+  "fingerprint_count": 216,
+  "fingerprint_full": "eb3b1a83c3c1f8fd61b2952e5c83f0aa43ba17bf4ec0d1afaefc45bd1b5056c4",
+  "appended": "08:24",
+  "appended_first": "08:15",
+  "draft_rows": 0,
+  "items": {
+    "total": 62,
+    "done": 24,
+    "tally": {
+      "DONE": 24,
+      "OPEN": 34,
+      "BLOCKED-OWNER": 3,
+      "IN_PROGRESS": 1
+    }
+  },
+  "gap": 27,
+  "prev_release": "07:30:59",
+  "files": [
+    "app/influence_execution.py",
+    "app/influence_execution_models.py",
+    "migrations/apply.py",
+    "migrations/influence/007_withdrawal.sql",
+    "migrations/influence_contract.py",
+    "migrations/registry-runtime.lock.json",
+    "tests/test_influence.py",
+    "tests/test_influence_execution.py"
+  ],
+  "suite_at": "09:14",
+  "agent": {
+    "agent_tokens": 140076,
+    "agent_tool_uses": 6,
+    "agent_seconds": 646
+  },
+  "lines": 510,
+  "left": {
+    "route_in_module": 1,
+    "tests_in_file": 2,
+    "page_withdraw": 0,
+    "page_promise": 1,
+    "journey_withdraw": 0,
+    "module_doc_withdraw": 0,
+    "mkt14_lines": 3,
+    "mkt14_withdraw": 0
+  }
+}

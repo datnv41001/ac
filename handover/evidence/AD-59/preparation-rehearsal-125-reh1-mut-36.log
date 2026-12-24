@@ -1,0 +1,32 @@
+tree 3ac49c4 | probe_mutate.py test_a_late_run_that_succeeds_pays_once_and_stops_the_rest {"name": "write_run", "old": "        if attempt.state != \"scheduled\":\n            # An attempt this run stopped already (its invoice was paid by an earlier attempt) is not run again.\n            continue\n", "new": ""} | started 21:55:10
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_____________________________ test_probe[sqlite] ______________________________
+<string>:2: in test_probe
+    ???
+..\probe_mutate.py:93: in _probe
+    _test(**values)
+tests\test_billing_payments.py:820: in test_a_late_run_that_succeeds_pays_once_and_stops_the_rest
+    assert (ran.status_code, ran.json()["ran"], ran.json()["subscription_status"]) == (200, 1, "active"), ran.text
+E   AssertionError: {"ran":3,"attempts":[{"id":"9f54ded2-dd0f-40d8-9033-ee7d0a2c6ede","invoice_id":"f751cb13-27a5-47d1-9f9b-c974ea3c7d0a","payment_id":"1b0a4010-f15e-4cb5-9b7f-e2c8aa71e54b","attempt_no":1,"scheduled_for":"2026-01-08T09:00:00+00:00","state":"done","outcome":"paid","created_at":"2026-01-05T09:00:00+00:00","decided_at":"2026-01-19T09:00:00+00:00"},{"id":"89a42bfd-84a2-4f36-9399-3a7e7ef773e0","invoice_id":"f751cb13-27a5-47d1-9f9b-c974ea3c7d0a","payment_id":"1b0a4010-f15e-4cb5-9b7f-e2c8aa71e54b","attempt_no":2,"scheduled_for":"2026-01-12T09:00:00+00:00","state":"stopped","outcome":null,"created_at":"2026-01-05T09:00:00+00:00","decided_at":"2026-01-19T09:00:00+00:00"},{"id":"2713b517-29b2-4f0c-91a2-07fd3c08ea61","invoice_id":"f751cb13-27a5-47d1-9f9b-c974ea3c7d0a","payment_id":"1b0a4010-f15e-4cb5-9b7f-e2c8aa71e54b","attempt_no":3,"scheduled_for":"2026-01-19T09:00:00+00:00","state":"stopped","outcome":null,"created_at":"2026-01-05T09:00:00+00:00","decided_at":"2026-01-19T09:00:00+00:00"}],"subscription_status":"active"}
+E   assert (200, 3, 'active') == (200, 1, 'active')
+E     
+E     At index 1 diff: 3 != 1
+E     Use -v to get more diff
+____________________________ test_probe[postgres] _____________________________
+<string>:2: in test_probe
+    ???
+..\probe_mutate.py:98: in _probe
+    raise AssertionError("the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)")
+E   AssertionError: the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)
+============================== warnings summary ===============================
+..\..\..\..\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:915
+  C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:915: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; agency_fixtures
+    self.import_plugin(import_spec, consider_entry_points=True)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED ::test_probe[sqlite] - AssertionError: {"ran":3,"attempts":[{"id":"9f5...
+FAILED ::test_probe[postgres] - AssertionError: the test stayed green with th...
+2 failed, 1 warning in 4.76s
+pytest exit=1

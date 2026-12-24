@@ -1,0 +1,11 @@
+Lượt 106 (AD-60m), hạng mục AD-60: quyết câu hỏi thiết kế về một kết quả đo đã khai bị sai (rút lại rồi khai lại; dòng quyết định ở lưu trữ phần B; yêu cầu ở trường 8 của phiếu, trước mã) và giao diện phần năm (đo lường kết quả của brief đã bàn giao) của trang #/influence. Ghi bằng script từ log và Git; không gõ số tay.
+Commit tệp hạng mục: 0a26104 2026-12-15 05:44:58 +0700 (ba tệp: app/static/influence-desk.js, app/static/influence-desk.css, tests/browser_influence_execution.py); không có mã Python, không có fingerprint mới.
+Commit ghi sổ: df777db 2026-12-15 05:56:45 +0700 (ba tệp: sổ, lưu trữ, bài học).
+Hành trình Chromium, lỗi dựng fixture (thiếu `indirect=True`, không phải bằng chứng đỏ): «1 error in 0.90s» (journey-106-red-0-setup-error.log); đỏ trên trang cũ: «1 failed in 12.69s» (journey-106-red-1.log); xanh trên trang mới: «1 passed in 14.23s» (journey-106-1.log); cả năm hành trình của tệp: «5 passed in 64.88s (0:01:04)» (journeys-106-all-1.log); hành trình brief: «1 passed in 16.90s» (journey-106-brief.log).
+Bộ mặc định trên SQLite, AMC_TEST_PG unset, cây sạch 0a26104: «759 passed, 475 skipped, 43 subtests passed in 635.35s (0:10:35)» (default-106.log); sàn không đổi số.
+Nhả khóa: nhả khóa lúc 05:56:53 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+Nhãn: DAY=15/12/2026 | STARTED=05:32 | AT=05:56 | RELEASE=05:56:53
+Fingerprint runtime 259476d9cfb0 (214 trong tệp khóa) không đổi; auto_runtime_lock.py check = APPROVED; ruff đạt trên tệp hành trình.
+Giới hạn: bằng chứng phát triển trong lab (L3), không phải nghiệm thu; trang chưa rút lại được kết quả đã khai (mã của lối rút lại cần migration v7, làm ở lượt sau); một kết quả đã đối soát vẫn không có đường sửa (thuộc chủ dự án nếu cần); chưa có API liệt kê nhân viên của tenant cho editor; AD-60 còn IN_PROGRESS (tài liệu module, mã lối rút lại, đóng L3); cục bộ trên main, chưa đẩy lên GitHub; sổ đọc trọn bởi một tác tử chỉ đọc, phiên chính không đọc trọn sổ (đối chiếu bằng delta, đọc từng dòng cần sửa).
+Quan sát giữ nguyên từ lượt 103: CronList của phiên cho thấy cronExpr */30 trong khi lời gọi ghi 15 phút; không đổi, chỉ báo chủ dự án.
+Bằng chứng chép vào evidence/AD-60 với nhãn lượt 106: 26 tệp (tệp chứa token không chép; quét token trước mỗi lần chép); ảnh và số đo ở screens-106/.

@@ -1,0 +1,16 @@
+FsFss                                                                    [100%]
+================================== FAILURES ===================================
+_____ test_the_note_of_a_refund_decision_is_kept_with_the_refund[sqlite] ______
+tests\test_billing_payments.py:268: in test_the_note_of_a_refund_decision_is_kept_with_the_refund
+    assert (with_note["decision_note"], blank["decision_note"]) == ("", "")  # nothing is decided yet
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'decision_note'
+_______ test_a_refund_never_passes_what_was_recorded_as_success[sqlite] _______
+tests\test_billing_payments.py:428: in test_a_refund_never_passes_what_was_recorded_as_success
+    assert rejected.json()["decision_note"] == "Không rõ lý do", rejected.text  # the note of the decision is kept (run 124)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'decision_note'
+=========================== short test summary info ===========================
+FAILED tests/test_billing_payments.py::test_the_note_of_a_refund_decision_is_kept_with_the_refund[sqlite]
+FAILED tests/test_billing_payments.py::test_a_refund_never_passes_what_was_recorded_as_success[sqlite]
+2 failed, 3 skipped, 33 deselected in 2.20s

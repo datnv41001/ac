@@ -1,0 +1,6 @@
+RED
+swapped: module app.billing_invoicing.void_invoice, Dependant .call, Dependant .call
+Đã đổi
+assert 'cơ sở dữ liệu' in 'đã đổi'
+ +  where 'đã đổi' = <built-in method lower of str object at 0x0000021B461B3F50>()
+ +    where <built-in method lower of str object at 0x0000021B461B3F50> = 'Đã đổi'.lower

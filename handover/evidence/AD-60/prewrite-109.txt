@@ -1,0 +1,10 @@
+lock item: AD-60 | started: 2026-12-15T07:58:15 | token lines: 1 | copy lines: 3
+masked copy holds the same item and start: True | lock token line is in the run-begin record: True
+lock mtime: 07:58:15 | now: 09:15:51
+HEAD: aa8953a == expected: True | branch: main
+backup HEAD.txt starts with the HEAD of the tree before this run: True
+dirty files: 0 | tally lines: 27 == 27 | folded: 27 == 27
+commits since the previous records: 1 | first: aa8953a | files of the item commit: 8
+item commit holds the eight files: True | default suite ended on the item commit: True | lab run 2 green, 8 of 8 mutations killed, tree clean after: True
+reader's report names the wrapped lines of the ledger: True | 510
+PRE-WRITE OK: True

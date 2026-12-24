@@ -1,0 +1,55 @@
+tree 3ac49c4 uncommitted=0 | mutations of part three on the lab (probe_mutate.py, in memory; clone rehearsal), driver arguments: --masked | started 21:51:06 on 2026-12-17
+----- app.billing_payments.write_run -----
+def write_run(db, tenant_id, answer, user, now):
+    """The checks the database function makes, made in Python: every attempt of the tenant that waits and has come due is
+    run in the order of its schedule. An invoice no longer open stops its attempt; a success records one payment of what the
+    invoice still owes, pays it, stops the attempts that wait and reconciles; a failure is written on the attempt. After the
+    run the subscription is reconciled: a schedule left spent makes it unpaid. Returns the number of attempts that ran."""
+    ran = 0
+    due = db.scalars(select(BillingDunningAttempt).where(BillingDunningAttempt.tenant_id == tenant_id,
+                                                         BillingDunningAttempt.state == "scheduled",
+                                                         BillingDunningAttempt.scheduled_for <= now)
+                     .order_by(BillingDunningAttempt.scheduled_for, BillingDunningAttempt.invoice_id,
+                               BillingDunningAttempt.attempt_no)).all()
+    for attempt in due:
+        if attempt.state != "scheduled":
+            # An attempt this run stopped already (its invoice was paid by an earlier attempt) is not run again.
+            continue
+        if attempt.state != "scheduled":
+            # An attempt this run stopped already (its invoice was paid by an earlier attempt) is not run again.
+            continue
+        if attempt.state != "scheduled":
+            # An attempt this run stopped already (its invoice was paid by an earlier attempt) is not run again.
+            continue
+        invoice = db.scalar(select(BillingInvoice).where(BillingInvoice.tenant_id == tenant_id, BillingInvoice.id == attempt.invoice_id))
+        if invoice.status != "open":
+            attempt.state, attempt.decided_at = "stopped", now
+            db.flush()
+        elif answer.outcome == "succeeded":
+            covered = covered_of(db, tenant_id, invoice.id)
+            held = BillingPayment(id=new_id(), tenant_id=tenant_id, invoice_id=invoice.id, amount_minor=invoice.total_minor - covered,
+                                  status="succeeded", simulated_outcome="succeeded", gateway="assumed",
+                                  reference=f"{answer.reference}:{attempt.attempt_no}", failure="", note="dunning",
+                                  request_key=f"dunning:{attempt.id}", request_digest="0" * 64, created_by=user.id,
+                                  created_at=now, decided_at=now)
+            db.add(held)
+            attempt.state, attempt.outcome, attempt.decided_at = "done", "paid", now
+            db.flush()
+            if covered_of(db, tenant_id, invoice.id) >= invoice.total_minor:
+                invoice.status, invoice.version, invoice.paid_at = "paid", invoice.version + 1, now
+                db.flush()
+                stop_attempts(db, tenant_id, invoice.id, now)
+        else:
+            attempt.state, attempt.outcome, attempt.decided_at = "done", "failed", now
+            db.flush()
+        ran += 1
+    reconcile(db, tenant_id, now)
+    return ran
+
+mutation masked-36 (write_run, the FIRST copy of the guard is removed on the tree of c054c7b (two copies remain)): SURVIVED | pytest exit 1 | test_probe[sqlite] stayed green; test_probe[postgres] stayed green
+       raise AssertionError("the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)")
+   E   AssertionError: the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)
+       raise AssertionError("the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)")
+tree before the mutations: [] | after: []
+RESULT (masked demonstration on the tree before run 125): 1 removal of the first copy; SURVIVED — the two other copies hide it
+exit=0

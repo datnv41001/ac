@@ -1,0 +1,34 @@
+RUN 82 (AD-58c, item AD-58): a review run — management review 10 written at the head of the run after eight productive runs (runs 2026-12-13 21:05 to 2026-12-14 01:26, 221 minutes with the lock, no failed or lock-less run in between); the numbers of the archive rows re-checked by script (80 test counts, 69 of rows written before run 80, 0 wrong); then the item work of AD-58: the rival-insertion tests field 11 asks for, with two minimal fixes; the sheet was amended in two fields BEFORE the code (`r82_sheet.py`, tag r82s).
+pre-lock: title: AMC — Chủ dự án sản phẩm tự động trên main cục bộ 15 phút 1 lần | enabled: 0 | status: paused | IDENTICAL | RESULT: APPROVED
+lock (masked copy): run lock: item=AD-58 started=2026-12-14T02:11:36 age=0 minutes
+model calls: model calls after: 0 (the model container amc-auto-model is not running in this run: 0 found and 0 running among the amc-auto containers besides amc-auto-pg, so no call was made or possible; measured at 02:31:00 at the end of the run) — the before file of this run was written at 02:11:37 and not touched again.
+reading: the ledger read in full by a read-only agent (411 non-empty lines of the wrapped copy); three stale rows of section 0 found by the reader and corrected in the records commit (`rows-lab-82.txt` holds them and the version tables of the lab read by command); the anchors of the closing script printed from the real file before the first dry run (`anchors-82.txt`).
+logs of the run (mtime, verdict):
+    AD-58c-rival-red-sqlite.log: 02:19:31 | 2 failed, 2 skipped, 8 deselected in 2.83s
+    AD-58c-rival-red2-sqlite.log: 02:19:54 | 1 failed, 1 passed, 2 skipped, 8 deselected in 3.90s
+    AD-58c-rival1-sqlite.log: 02:21:12 | 1 failed, 5 passed, 6 skipped in 7.79s
+    AD-58c-rival2-sqlite.log: 02:21:38 | 1 failed, 5 passed, 6 skipped in 7.46s
+    AD-58c-rival3-sqlite.log: 02:22:34 | 6 passed, 6 skipped in 7.43s
+    AD-58c-rival1-lab.log: 02:23:36 | 12 passed in 24.09s
+    AD-58c-ruff-1.log: 02:24:03 | All checks passed!
+    AD-58c-lock-check-1.log: 02:22:50 | RESULT: APPROVABLE
+    AD-58c-lock-check-2.log: 02:22:54 | RESULT: APPROVED
+    AD-58c-lab-migrate-1.log: 02:23:03 | Migrations and releases are current.
+    AD-58c-default.log: 02:33:47 | ended 2026-12-14 02:33:47
+red runs and what they showed: (1) a command without the interpreter variable: nothing ran (exit 127); (2) both new tests failed on their own setup (the role typed «Editor» for «editor»); (3) on the old code the rival test failed where the first write of a quote stands outside the block that catches a lost race (a real defect: a server error instead of 409), while the test of a value of spaces alone PASSED on the old code — the models strip whitespace, so the defect announced from reading the field definitions did not exist and the claim was withdrawn in the same run; (4) after the fix a decline that comes second answered 200 on SQLite: the SQLite mirror lacked the rule that keeps a closed quote; (5) green on SQLite, green on the lab at the first run.
+mutations (`r82_mutate.py`, in the file and reverted, each with its own log `AD-58c-mut-N.log`): RESULT: 6 of 6 mutations killed
+default suite on tree `32daaa7`: tree 32daaa7 uncommitted=1 | uncommitted files:  M docs/AMC-AUTO-DEV-LEDGER.md; | started 2026-12-14 02:27:23 | 722 passed, 435 skipped, 43 subtests passed in 374.97s (0:06:14) | pytest exit=0 | ended 2026-12-14 02:33:47
+item commit: 32daaa7 2026-12-14 02:24:41 Add the rival-insertion tests of AD-58 for every except branch of a write path and fix what the red run showed: the first write of a quote joins the block that answers 409 when the same request key arrives twice, and SQLite gains the guard that keeps a closed quote as the PostgreSQL trigger does; a value of spaces alone is pinned as an invalid body | 4 files changed, 138 insertions(+), 6 deletions(-) — committed before the guard; the tree then held only the ledger (the sheet amendment of this run).
+attempts of the session that left no log of their own: (1) the review-facts script stopped once on the sheet of an item that lives in the ledger, not in the archive (corrected); (2) the first re-check of the archive did not split old rows from new ones (two small edits); (3) the closing script was read once before its first dry run and three slips were corrected (a meaningless assertion, corner brackets in a lesson, a growth assertion written for the old rule); (4) one probe of the request models was run as a shell one-liner and failed on its own quoting; the test answered the question instead.
+the preview of the real write reads «r82: ledger lines 22, archive lines 16, lesson lines 2, problems 0».
+phrase check (`r82_check.py`) on the real preview: BAD checks: 0
+guard before the records commit (exit 0, kept whole): protected ledger sections identical to HEAD: 6 | sections changed: ['## 0. Trạng thái hiện tại', '## 7. Hạng mục', '## 8. Phiếu hạng mục đang làm', '## 12. Bảng điều khiển và chi phí'] | archive numstat: 0 removed, 17 added | token and secret scan of the diff: clean | counters [82, 81, 1, 12, 0, 16] | items 62 | DONE 21
+shape check at HEAD: 3 files, 3 without an unterminated row.
+spot check (`r82_spotcheck.py`): RESULT: 45 ok, 0 failed
+records commit: 6c176b8 2026-12-14 02:41:05 Record run 82 (review 10, archive re-check and AD-58 rival tests): review 10 after eight productive runs, 80 of 80 archive test counts verified, three stale section-0 rows corrected, rival tests and two fixes at 32daaa7, floor 1157/722/435/43, fingerprint 2c5a2fe24b9a, lessons 132-133 | numstat: docs/AMC-AUTO-DEV-ARCHIVE.md	0	17; docs/AMC-AUTO-DEV-LEDGER.md	22	22; docs/AMC-AUTO-DEV-LESSONS.md	0	2
+backup: backup holds 6c176b8885421703897408612c6c9cc0fbdada91
+release: khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-58 started=2026-12-14T02:11:36 age=29 minutes | token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi) | --- tiến trình pytest còn chạy: 0 | nhả khóa lúc 02:41:09 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released | run-status sau đó: run lock: none | tệp lab/RUN.lock: không còn
+token scan: SCAN clean
+clock: lock 2026-12-14 02:11 (02:11:36), records written 02:40, released 02:41:09 on 14/12/2026 — the lock held 30 minutes.
+counters [82, 81, 1, 12, 0, 16] (before [81, 80, 1, 12, 7, 15]); items 62, DONE 21, OPEN 37, IN_PROGRESS 1, BLOCKED 3.
+cost: no model call, no provider call, nothing outside the lab; the app still reports the schedule paused (`enabled` 0) while the run was activated — the ninth run in a row; reported to the owner, no schedule created.

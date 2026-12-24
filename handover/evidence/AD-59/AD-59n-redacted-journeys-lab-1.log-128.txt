@@ -1,0 +1,12 @@
+redacted summary of AD-59n-journeys-lab-1.log (the red log itself is not copied into evidence: it may keep authentication lines of the lab fixture)
+tree b17a914 uncommitted=0 | browser journeys, lab branch (env sourced, AMC_TEST_PG=1), started 05:47:44 on 2026-12-18, after the PostgreSQL suite exit file: exit 1
+files:37
+FAILED tests/browser_product_guide.py::test_guide_in_live_studio - AssertionE...
+FAILED tests/browser_storyboard_workforce.py::test_staff_read_checked_content_handoff
+SKIPPED tests/browser_strategy_benchmark.py::test_strategy_workflow_is_benchmarked_on_evaluation_briefs[postgres] - Skipped: needs the pinned local model at AMC_LOCAL_MODEL_URL and a folder at AMC_BENCHMARK_EVIDENCE
+SKIPPED tests/browser_strategy_model_return.py::test_commissioned_strategy_run_produces_its_first_document_on_the_local_model[postgres] - Skipped: needs the pinned local model at AMC_LOCAL_MODEL_URL
+SKIPPED tests/browser_strategy_qa_share.py::test_unreviewed_strategy_document_stays_with_staff[postgres] - Skipped: needs the pinned local model at AMC_LOCAL_MODEL_URL
+SKIPPED tests/browser_strategy_stability.py::test_repeated_strategy_runs_on_one_brief_are_measured[postgres] - Skipped: needs the pinned local model at AMC_LOCAL_MODEL_URL and a folder at AMC_STRATEGY_STABILITY_EVIDENCE
+2 failed, 54 passed, 4 skipped in 694.26s (0:11:34)
+pytest exit=1
+journeys end 05:59:29

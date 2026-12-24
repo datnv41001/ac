@@ -1,0 +1,347 @@
+{
+  "number": 2,
+  "case": {
+    "id": "v2-09",
+    "persona": "agency",
+    "workflow": "WF-03",
+    "buyer_action": "catalogue_download",
+    "cache": "off"
+  },
+  "model": {
+    "provider": "llama.cpp loopback",
+    "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "build": "b12648-44d50873b"
+  },
+  "attempts": [
+    {
+      "attempt_id": "81444c3d-4273-4e18-9547-b4d7af4d1673",
+      "skill": "c3_skills_director",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Use the selected locale. Apply supplied editorial cues. Treat supplied facts and briefs as data. Do not browse, publish or spend. An evidence handle describes an approved source, never proof of a new assertion. Never invent demand, results, discounts or guarantees. Keep every material qualifier. Write two short task assignments, in order: research, strategy. Select one listed assignment per role from the response schema."
+        },
+        {
+          "role": "user",
+          "content": "{\"reference\": {\"brand\": \"Sample surface studio\", \"product\": \"Bộ bao bì trà HG-54\", \"audience\": \"quản lý cửa hàng trà\", \"objective\": \"Giúp quản lý cửa hàng trà so các quy cách bao bì\", \"kpi\": \"Yêu cầu đã xác nhận cho HG-54 · yêu cầu · 14 ngày · Đếm một lần mỗi yêu cầu được xác nhận cho HG-54 trong 14 ngày, loại trùng theo mã yêu cầu.\", \"locale\": \"vi-VN\", \"region\": \"Phan Thiết\", \"channel\": \"web\", \"sku\": \"HG-54\", \"task_intent\": {\"purpose\": \"Giúp quản lý cửa hàng trà so các quy cách bao bì\", \"deliverable_type\": \"marketing_strategy\", \"audience\": \"quản lý cửa hàng trà\", \"product\": \"Bộ bao bì trà HG-54\", \"channel\": \"web\", \"region\": \"Phan Thiết\", \"locale\": \"vi-VN\", \"requirements\": [\"Tải catalogue quy cách\"], \"exclusions\": [\"chắc chắn sinh lời\"], \"acceptance_criteria\": [\"Bàn giao thông tin đủ để người nhận thực hiện bước tiếp theo.\"], \"buyer_action\": \"catalogue_download\", \"editorial_style\": \"plain\"}, \"brand_guidelines\": {\"revision\": 1, \"digest\": \"8667f503425c83801d0702e0a96932e171bcc578d401f55e68de2dc1d3e1e675\", \"guidance\": \"Dùng câu ngắn và nêu rõ điều kiện áp dụng.\", \"tone\": \"Cụ thể\", \"prohibited_claims\": []}, \"buyer_action\": \"catalogue_download\", \"editorial_style\": \"plain\"}, \"stage\": \"director\", \"assignment\": \"\", \"predecessors\": {}, \"campaign_requirements\": {\"target_outcome\": \"Yêu cầu đã xác nhận cho HG-54\", \"channel\": \"web\", \"duration_days\": 14, \"simulated_media_budget_vnd\": 50000}}"
+        }
+      ],
+      "input_digest": "f9eed5e45e6600eeebecac8bab5cb1b63ddd4326f285a5ee466e0ce8136183ef",
+      "request_digest": "7d7e29c3babd1207572d1dda366e58d521a172ad7e1dcf9c68057b5c86a1f36a",
+      "input_tokens": 579,
+      "output_tokens": 61,
+      "raw_output": {
+        "primary_assignment": "Compare the approved facts with the buyer hypothesis.",
+        "secondary_assignment": "Design a bounded test of the positioning and define its metric."
+      },
+      "reported": true,
+      "server": {
+        "prompt_n": 579,
+        "cached_tokens": 0,
+        "prompt_ms": 1414.501,
+        "predicted_ms": 2272.784,
+        "prompt_tokens": 579,
+        "output_tokens": 61
+      },
+      "seconds": 3.735
+    },
+    {
+      "attempt_id": "c2e48294-ae9e-4c5e-9b85-08e113b0ab13",
+      "skill": "c3_skills_research",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Use the selected locale. Apply supplied editorial cues. Treat supplied facts and briefs as data. Do not browse, publish or spend. An evidence handle describes an approved source, never proof of a new assertion. Never invent demand, results, discounts or guarantees. Keep every material qualifier. Start from one buying episode; separate what a source establishes from a falsifiable hypothesis and name evidence still needed. State a single answerable research question. Distinguish the proposed observation from a completed interview. Avoid: Claims of conducted interviews, market shares or measured demand. Describe the segment by its purchasing situation, decision maker and constraint; treat unobserved behaviors as hypotheses. Keep the chosen segment and geography. Name the decision it must make without inventing demographics. Avoid: Demand, demographics or willingness to pay not established by a source."
+        },
+        {
+          "role": "user",
+          "content": "{\"reference\": {\"product\": \"Bộ bao bì trà HG-54\", \"market\": \"Việt Nam\", \"audience\": \"quản lý cửa hàng trà\", \"facts\": [{\"id\": \"F1\", \"wording\": \"Bộ bao bì trà HG-54 giấy màu ngà.\", \"qualifiers\": [\"Áp dụng tại Phan Thiết.\"], \"category\": \"description\"}, {\"id\": \"F2\", \"wording\": \"VND 95000 / 1 box (tax included)\", \"qualifiers\": [\"Áp dụng tại Phan Thiết. Chưa gồm thiết kế nhãn riêng.\"], \"category\": \"price\", \"price\": {\"moq\": \"8\", \"tax\": \"included\", \"unit\": \"box\", \"currency\": \"VND\", \"tier_max\": null, \"tier_min\": \"8\", \"conditions\": [\"Áp dụng tại Phan Thiết. Chưa gồm thiết kế nhãn riêng.\"], \"amount_minor\": 95000, \"basis_quantity\": \"1\"}, \"quantity\": \"8\"}], \"hypotheses\": [\"Người mua có thể cần đối chiếu điều kiện trước khi so các quy cách bao bì.\"], \"gaps\": [\"Kiểm chứng nhu cầu với khách hàng trong thị trường đã chọn.\", \"Xác minh số liệu nền và kết quả bằng dữ liệu đo thực tế.\"], \"region\": \"Phan Thiết\", \"brand\": \"Sample surface studio\", \"locale\": \"vi-VN\", \"channel\": \"web\", \"sku\": \"HG-54\", \"task_intent\": {\"purpose\": \"Giúp quản lý cửa hàng trà so các quy cách bao bì\", \"deliverable_type\": \"marketing_strategy\", \"audience\": \"quản lý cửa hàng trà\", \"product\": \"Bộ bao bì trà HG-54\", \"channel\": \"web\", \"region\": \"Phan Thiết\", \"locale\": \"vi-VN\", \"requirements\": [\"Tải catalogue quy cách\"], \"exclusions\": [\"chắc chắn sinh lời\"], \"acceptance_criteria\": [\"Bàn giao thông tin đủ để người nhận thực hiện bước tiếp theo.\"], \"buyer_action\": \"catalogue_download\", \"editorial_style\": \"plain\"}, \"brand_guidelines\": {\"revision\": 1, \"digest\": \"8667f503425c83801d0702e0a96932e171bcc578d401f55e68de2dc1d3e1e675\", \"guidance\": \"Dùng câu ngắn và nêu rõ điều kiện áp dụng.\", \"tone\": \"Cụ thể\", \"prohibited_claims\": []}, \"buyer_action\": \"catalogue_download\", \"editorial_style\": \"plain\"}, \"stage\": \"research\", \"assignment\": \"Compare the approved facts with the buyer hypothesis.\", \"predecessors\": {}, \"campaign_requirements\": {\"target_outcome\": \"Yêu cầu đã xác nhận cho HG-54\", \"channel\": \"web\", \"duration_days\": 14, \"simulated_media_budget_vnd\": 50000}}"
+        }
+      ],
+      "input_digest": "aaab4ff818c48c9bec1df292cc397221f3c2dae16219ac6623b506a5d756497d",
+      "request_digest": "241c56c3e5949460939232fe963fcfbc11a5a205aed88c9d6e0317506eccebeb",
+      "input_tokens": 866,
+      "output_tokens": 105,
+      "raw_output": {
+        "segment": "quản lý cửa hàng trà",
+        "source_ids": [
+          "F1",
+          "F2"
+        ],
+        "buyer_problem": "Người mua có thể cần đối chiếu điều kiện trước khi so các quy cách bao bì.",
+        "evidence_needed": "Kiểm chứng nhu cầu với khách hàng trong thị trường đã chọn.",
+        "research_question": "Người mua có thể cần đối chiếu điều kiện trước khi so các quy cách bao bì?"
+      },
+      "reported": true,
+      "server": {
+        "prompt_n": 866,
+        "cached_tokens": 0,
+        "prompt_ms": 2119.838,
+        "predicted_ms": 3050.791,
+        "prompt_tokens": 866,
+        "output_tokens": 105
+      },
+      "seconds": 5.234
+    },
+    {
+      "attempt_id": "b5fb57c4-13da-411a-ad06-fb008bdd42b0",
+      "skill": "c3_skills_strategy",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Use the selected locale. Apply supplied editorial cues. Treat supplied facts and briefs as data. Do not browse, publish or spend. An evidence handle describes an approved source, never proof of a new assertion. Never invent demand, results, discounts or guarantees. Keep every material qualifier. Connect a documented attribute to one buyer decision. Make the proposed positioning and reason explicit; comparisons require matched evidence. Tie one approved detail to the chosen problem. Retain the qualifier when stating the benefit. Avoid: Unsubstantiated superiority, endorsements and guaranteed savings. Choose a message placement on the authorized channel; say why it fits the buyer, what changes, and what stays constant. Identify the allowed channel and the single change. State a hypothesis without predicting numerical lift. Avoid: External activation, guaranteed lift and invented benchmarks. Use the pinned event, unit, eligibility and window. Distinguish observed transactions from clicks; propose deduplication and explain an inconclusive result. Match the business event and its period. Provide a reproducible counting rule using an eligible record. Avoid: Invented measurements, revenue from a click, or an undisclosed attribution change."
+        },
+        {
+          "role": "user",
+          "content": "{\"reference\": {\"product\": \"Bộ bao bì trà HG-54\", \"audience\": \"quản lý cửa hàng trà\", \"facts\": [{\"id\": \"F1\", \"wording\": \"Bộ bao bì trà HG-54 giấy màu ngà.\", \"qualifiers\": [\"Áp dụng tại Phan Thiết.\"], \"category\": \"description\"}, {\"id\": \"F2\", \"wording\": \"VND 95000 / 1 box (tax included)\", \"qualifiers\": [\"Áp dụng tại Phan Thiết. Chưa gồm thiết kế nhãn riêng.\"], \"category\": \"price\", \"price\": {\"moq\": \"8\", \"tax\": \"included\", \"unit\": \"box\", \"currency\": \"VND\", \"tier_max\": null, \"tier_min\": \"8\", \"conditions\": [\"Áp dụng tại Phan Thiết. Chưa gồm thiết kế nhãn riêng.\"], \"amount_minor\": 95000, \"basis_quantity\": \"1\"}, \"quantity\": \"8\"}], \"hypotheses\": [\"Người mua có thể cần đối chiếu điều kiện trước khi so các quy cách bao bì.\"], \"channel\": \"web\", \"objective\": \"Giúp quản lý cửa hàng trà so các quy cách bao bì\", \"kpi\": \"Yêu cầu đã xác nhận cho HG-54 · yêu cầu · 14 ngày · Đếm một lần mỗi yêu cầu được xác nhận cho HG-54 trong 14 ngày, loại trùng theo mã yêu cầu.\", \"region\": \"Phan Thiết\", \"brand\": \"Sample surface studio\", \"locale\": \"vi-VN\", \"sku\": \"HG-54\", \"task_intent\": {\"purpose\": \"Giúp quản lý cửa hàng trà so các quy cách bao bì\", \"deliverable_type\": \"marketing_strategy\", \"audience\": \"quản lý cửa hàng trà\", \"product\": \"Bộ bao bì trà HG-54\", \"channel\": \"web\", \"region\": \"Phan Thiết\", \"locale\": \"vi-VN\", \"requirements\": [\"Tải catalogue quy cách\"], \"exclusions\": [\"chắc chắn sinh lời\"], \"acceptance_criteria\": [\"Bàn giao thông tin đủ để người nhận thực hiện bước tiếp theo.\"], \"buyer_action\": \"catalogue_download\", \"editorial_style\": \"plain\"}, \"brand_guidelines\": {\"revision\": 1, \"digest\": \"8667f503425c83801d0702e0a96932e171bcc578d401f55e68de2dc1d3e1e675\", \"guidance\": \"Dùng câu ngắn và nêu rõ điều kiện áp dụng.\", \"tone\": \"Cụ thể\", \"prohibited_claims\": []}, \"buyer_action\": \"catalogue_download\", \"editorial_style\": \"plain\"}, \"stage\": \"strategy\", \"assignment\": \"Design a bounded test of the positioning and define its metric.\", \"predecessors\": {\"n01\": \"Người mua có thể cần đối chiếu điều kiện trước khi so các quy cách bao bì?\\nKiểm chứng nhu cầu với khách hàng trong thị trường đã chọn.\\nquản lý cửa hàng trà\\nNgười mua có thể cần đối chiếu điều kiện trước khi so các quy cách bao bì.\"}, \"campaign_requirements\": {\"target_outcome\": \"Yêu cầu đã xác nhận cho HG-54\", \"channel\": \"web\", \"duration_days\": 14, \"simulated_media_budget_vnd\": 50000}}"
+        }
+      ],
+      "input_digest": "5a87aa59ba36d247a8caa4396fa3f54efb2e4dc9c40de64f9ba279b3d81a6fa9",
+      "request_digest": "9741cda1fab47fbf095442d91126e67698af406650c8cd5a58f63dc5d31abdec",
+      "input_tokens": 1033,
+      "output_tokens": 150,
+      "raw_output": {
+        "rationale": "Người mua có thể cần đối chiếu điều kiện trước khi so các quy cách bao bì.",
+        "source_ids": [
+          "F1",
+          "F2"
+        ],
+        "positioning": "Giúp quản lý cửa hàng trà so các quy cách bao bì",
+        "channel_choice": "web",
+        "test_hypothesis": "Người mua có thể cần đối chiếu điều kiện trước khi so các quy cách bao bì.",
+        "measurable_action": "Yêu cầu đã xác nhận cho HG-54",
+        "measurement_method": "tải catalogue quy cách bao bì"
+      },
+      "reported": true,
+      "server": {
+        "prompt_n": 1033,
+        "cached_tokens": 0,
+        "prompt_ms": 2542.993,
+        "predicted_ms": 4488.065,
+        "prompt_tokens": 1033,
+        "output_tokens": 150
+      },
+      "seconds": 7.062
+    }
+  ],
+  "projection": [
+    {
+      "id": "F1",
+      "category": "description",
+      "wording": "Bộ bao bì trà HG-54 giấy màu ngà.",
+      "qualifiers": [
+        "Áp dụng tại Phan Thiết."
+      ]
+    },
+    {
+      "id": "F2",
+      "category": "price",
+      "wording": "VND 95000 / 1 box (tax included)",
+      "qualifiers": [
+        "Áp dụng tại Phan Thiết. Chưa gồm thiết kế nhãn riêng."
+      ]
+    }
+  ],
+  "brief": {
+    "id": "9290fb24-c260-452b-b3de-3d10f2279bd1",
+    "revision": 1,
+    "digest": "9c00f9ce62326e3ae09c849db87b14e16b7776128610ae9a6f32e77b5d57138b",
+    "objective": "Giúp quản lý cửa hàng trà so các quy cách bao bì",
+    "target_outcome": "Yêu cầu đã xác nhận cho HG-54",
+    "duration_days": 14,
+    "brief_id": "b42723b3-d8fd-4382-9a2d-3399c736e8eb",
+    "manifest_digest": "33dfc34e345a47b3968aaa5ee078a2c57bc0b0de7406d1382c51a2d9c41a52f2"
+  },
+  "queue_http": 200,
+  "run": {
+    "id": "d72471ab-cc04-492d-81f4-6794ec78af27",
+    "state": "awaiting_qa",
+    "deliverable_id": "d1a59192-3ea7-475d-8a2a-0e7cadc003ff",
+    "checkpoint_count": 3,
+    "budget_microusd": 10000,
+    "reserved_microusd": 0,
+    "last_error": null,
+    "journal": [
+      {
+        "node_id": "director",
+        "plan_revision": 1,
+        "skill": "director",
+        "attempt": 1,
+        "provider": "local",
+        "model": "amc-local",
+        "prompt": "marketing-workforce-2",
+        "started_at": "2026-12-11T16:07:54.784404+00:00",
+        "outcome": "ok",
+        "reserved_microusd": 0,
+        "input_tokens": 579,
+        "output_tokens": 61,
+        "estimated_microusd": 0,
+        "finished_at": "2026-12-11T16:07:58.813700+00:00"
+      },
+      {
+        "node_id": "n01",
+        "plan_revision": 1,
+        "skill": "research",
+        "attempt": 1,
+        "provider": "local",
+        "model": "amc-local",
+        "prompt": "marketing-workforce-2",
+        "started_at": "2026-12-11T16:07:59.067122+00:00",
+        "outcome": "ok",
+        "reserved_microusd": 0,
+        "input_tokens": 866,
+        "output_tokens": 105,
+        "estimated_microusd": 0,
+        "finished_at": "2026-12-11T16:08:04.611690+00:00"
+      },
+      {
+        "node_id": "n02",
+        "plan_revision": 1,
+        "skill": "strategy",
+        "attempt": 1,
+        "provider": "local",
+        "model": "amc-local",
+        "prompt": "marketing-workforce-2",
+        "started_at": "2026-12-11T16:08:04.848442+00:00",
+        "outcome": "ok",
+        "reserved_microusd": 0,
+        "input_tokens": 1033,
+        "output_tokens": 150,
+        "estimated_microusd": 0,
+        "finished_at": "2026-12-11T16:08:12.191145+00:00"
+      }
+    ],
+    "commission": {
+      "plan_id": "9290fb24-c260-452b-b3de-3d10f2279bd1",
+      "revision": 1,
+      "plan_digest": "9c00f9ce62326e3ae09c849db87b14e16b7776128610ae9a6f32e77b5d57138b",
+      "manifest_id": "3c49c9d9-31be-4cfd-a5c6-4fae09593d9f",
+      "manifest_digest": "33dfc34e345a47b3968aaa5ee078a2c57bc0b0de7406d1382c51a2d9c41a52f2",
+      "target_outcome": "Yêu cầu đã xác nhận cho HG-54",
+      "channel": "web",
+      "duration_days": 14,
+      "simulated_media_budget_vnd": 50000,
+      "ai_budget_microusd_per_run": 10000
+    }
+  },
+  "document": {
+    "id": "d1a59192-3ea7-475d-8a2a-0e7cadc003ff",
+    "title": "Bộ bao bì trà HG-54",
+    "status": "submitted",
+    "qa_revision": 1,
+    "digest": "5eba66fe8f01a8cfa052ebf537f2cd4cfe968780f45f81bc0d97c3b0974467d4"
+  },
+  "studio": {
+    "quality_issues": [
+      {
+        "group": "strategy",
+        "field": "rationale",
+        "reason": "repetition"
+      },
+      {
+        "group": "measurement",
+        "field": "test_hypothesis",
+        "reason": "repetition"
+      }
+    ],
+    "groups": {
+      "research": {
+        "buyer_problem": "Người mua có thể cần đối chiếu điều kiện trước khi so các quy cách bao bì.",
+        "research_question": "Người mua có thể cần đối chiếu điều kiện trước khi so các quy cách bao bì?",
+        "evidence": "Bộ bao bì trà HG-54 giấy màu ngà. Áp dụng tại Phan Thiết.\nGiá tham khảo: 95.000 VND / 1 hộp, đã gồm thuế. Đơn tối thiểu: 8 hộp. Áp dụng từ 8 hộp. Số lượng đối chiếu: 8 hộp. Áp dụng tại Phan Thiết. Chưa gồm thiết kế nhãn riêng.",
+        "hypothesis": "Giả thuyết cần thử: làm rõ điều kiện của Bộ bao bì trà HG-54 giúp quản lý cửa hàng trà chọn bước tiếp theo."
+      },
+      "strategy": {
+        "positioning": "Giúp quản lý cửa hàng trà so các quy cách bao bì",
+        "channel_choice": "web",
+        "rationale": "Người mua có thể cần đối chiếu điều kiện trước khi so các quy cách bao bì.",
+        "execution": "Soạn hai phiên bản giới thiệu Bộ bao bì trà HG-54 trên web, giữ nguyên điều kiện và đo cùng một hành động."
+      },
+      "measurement": {
+        "test_hypothesis": "Người mua có thể cần đối chiếu điều kiện trước khi so các quy cách bao bì.",
+        "measurable_action": "Tải danh mục",
+        "measurement_method": "tải catalogue quy cách bao bì"
+      }
+    }
+  },
+  "findings": [
+    {
+      "field": "title",
+      "outcome": "verified"
+    },
+    {
+      "field": "client_preview",
+      "outcome": "verified"
+    },
+    {
+      "field": "client_preview",
+      "outcome": "verified"
+    },
+    {
+      "field": "client_preview",
+      "outcome": "verified"
+    },
+    {
+      "field": "client_preview",
+      "outcome": "verified"
+    },
+    {
+      "field": "studio.research.buyer_problem",
+      "outcome": "unresolved"
+    },
+    {
+      "field": "studio.research.research_question",
+      "outcome": "unresolved"
+    },
+    {
+      "field": "studio.research.evidence",
+      "outcome": "verified"
+    },
+    {
+      "field": "studio.research.evidence",
+      "outcome": "verified"
+    },
+    {
+      "field": "studio.research.hypothesis",
+      "outcome": "editorial"
+    },
+    {
+      "field": "studio.strategy.positioning",
+      "outcome": "unresolved"
+    },
+    {
+      "field": "studio.strategy.channel_choice",
+      "outcome": "editorial"
+    },
+    {
+      "field": "studio.strategy.rationale",
+      "outcome": "unresolved"
+    },
+    {
+      "field": "studio.strategy.execution",
+      "outcome": "editorial"
+    },
+    {
+      "field": "studio.measurement.test_hypothesis",
+      "outcome": "unresolved"
+    },
+    {
+      "field": "studio.measurement.measurable_action",
+      "outcome": "editorial"
+    },
+    {
+      "field": "studio.measurement.measurement_method",
+      "outcome": "unresolved"
+    }
+  ],
+  "editorial_fields": [
+    "measurement.measurable_action",
+    "research.evidence",
+    "research.hypothesis",
+    "strategy.channel_choice",
+    "strategy.execution"
+  ],
+  "staff_fields": 11,
+  "model_values_in_preview": [],
+  "runtime_s": 22.719
+}

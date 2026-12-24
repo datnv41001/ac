@@ -1,0 +1,92 @@
+AD-59 run 122 — PART THREE, PYTHON LAYER AND TESTS (report of the python agent)
+
+STATE: the PostgreSQL arm and the lab were NOT run (no AMC_TEST_PG, no server, per restrictions); the lab-only tests and
+the postgres variants of `api` are skipped on SQLite by design. All checks below are SQLite + static.
+
+1. FILES (my files only; migrations/** and tests/test_billing.py are the SQL agent's, untouched by me)
+Changed (git diff --stat):
+  app/billing.py           |  44 ++++++---
+  app/billing_balance.py   |   5 +-
+  app/billing_invoicing.py |  24 ++++--
+  app/billing_models.py    | 219 +++++++++++++++++++++++++++++++++++++++++++++--
+  app/main.py              |   2 +
+  5 files changed, 265 insertions(+), 29 deletions(-)
+Added:
+  app/billing_payments.py        — 676 lines (new)
+  tests/test_billing_payments.py — 681 lines (new)
+
+2. COMMANDS AND LAST SUMMARY LINES (each with its own log under W/tmp)
+- py_compile of all 7 touched files: OK.
+- ruff (`python -m ruff check app tests migrations scripts`): "All checks passed!".
+- Pre-check of the three existing billing files AFTER my app changes, BEFORE my test file:
+  test_billing.py 4 passed 4 skipped; test_billing_invoicing.py 8 passed 11 skipped; test_billing_balance.py 9 passed
+  9 skipped (total 21 passed 24 skipped); test_body_identifier_inventory.py 1 passed. No regression against the state at
+  commit 52416d8.
+- Targeted run, attempt 1 (r122-python-tests-1.log): "2 failed, 33 passed, 39 skipped in 39.04s" — both failures were
+  wrong hand numbers in MY new tests (due_minor 149000 instead of 50000 after the recorded refund; attempts expected
+  "stopped" where the spent schedule has them "done"); no app code was changed for them.
+- Attempt 2 (r122-python-tests-2.log): "35 passed, 39 skipped in 39.27s".
+- Attempt 3, final (r122-python-tests-3.log): "35 passed, 39 skipped in 43.54s".
+  (= the pre-change 21 + inventory 1 + my file 13 passed; skips: 24 + 15 [12 postgres variants + 3 lab].)
+- Side checks (test_threat_model_stage3.py reads app/billing.py; test_skip_inventory.py): "5 passed in 0.37s".
+- collect-only on tests/test_billing_payments.py: "28 tests collected".
+
+3. TEST FUNCTIONS (collect-only order) AND THE ITEM OF SECTION F EACH COVERS
+  1  test_the_assumed_gateway_answers_from_the_request_alone_and_opens_no_connection — item 1 (pure)
+  2  test_a_payment_that_succeeds_pays_the_invoice [sqlite|postgres] — item 2
+  3  test_two_payments_reach_the_total_and_a_third_is_refused [sqlite|postgres] — item 3
+  4  test_the_same_request_key_writes_once_and_other_content_is_a_conflict [sqlite|postgres] — item 4
+  5  test_a_failed_payment_makes_the_subscription_past_due_and_opens_three_attempts [sqlite|postgres] — item 5
+  6  test_the_run_spends_the_schedule_and_an_unpaid_subscription_is_frozen [sqlite|postgres] — item 6
+  7  test_a_retry_that_succeeds_pays_the_invoice_and_stops_the_other_attempts [sqlite|postgres] — item 7
+  8  test_an_unpaid_subscription_pays_again_and_can_be_cancelled [sqlite|postgres] — item 8
+  9  test_the_policy_of_the_tenant_decides_the_schedule [sqlite|postgres] — item 9
+  10 test_a_refund_never_passes_what_was_recorded_as_success [sqlite|postgres] — item 10
+  11 test_a_recorded_refund_reopens_the_invoice_it_leaves_short [sqlite|postgres] — item 11
+  12 test_only_an_administrator_or_the_owner_writes_and_only_the_staff_of_this_tenant_reads [sqlite|postgres] — item 12
+  13 test_a_paid_invoice_is_not_voided_and_a_void_of_failed_only_stops_the_schedule [sqlite|postgres] — item 13
+  14 test_the_moved_rules_live_in_the_database — item 14 (lab fixture; skips on SQLite)
+  15 test_a_payment_that_lost_the_race_for_its_request_key_is_refused_and_records_nothing — item 15 (lab)
+  16 test_a_database_failure_of_another_kind_is_not_a_refusal_on_a_payment — item 16 (lab)
+  17 — the gate: covered by the SQL agent's edit of tests/test_billing.py (statements now version 5 / VALUES 6), not my file.
+
+4. DEVIATIONS FROM THE BRIEF (each the smallest one I could make), CHOICES, AND KNOWN LIMITS
+- The two Vietnamese texts of section D read «Th thuê bao ...» ("Th" is a truncated "Thuê"); written as
+  «Thuê bao chưa thanh toán nên không cấp việc» and «Thuê bao đang nợ hoặc chưa thanh toán nên không đổi gói».
+- window/settle and the waiting plan while past_due: the move list of section A has no past_due -> past_due, yet section A
+  says periods continue for past_due and the same spec freezes plan and pending_plan on every move TO past_due. The only
+  self-consistent reading implemented: the waiting plan takes over only while active (window() applies pending_plan only
+  for active; settle()'s takeover branch is active-only); settle() closes and opens periods for active AND past_due, and
+  returns None for unpaid at its very top. On PostgreSQL this corner (period rollover while past_due) would still be
+  refused by 001's subscription_period_add policy, which 004 leaves unchanged — flagged here for the SQL agent; on SQLite
+  the guard subscription_period_first now accepts s.status IN ('active','past_due'). That is a third existing guard edited
+  beyond the two named in section D; without it settle() cannot write a period while past_due on SQLite.
+- SQLite GUARDS messages for the new tables mirror the SQL markers ('payment_state', 'refund_state', 'dunning_state',
+  'A policy is changed by its next version'); the delete-guard texts for refunds/attempts/policies ('Refunds are
+  append-only', 'Attempts are append-only', 'Policies are append-only') are my wording — section B pins only
+  'Payments are append-only'. The single billing_invoice_step trigger keeps its one abort message for all four arms
+  (draft->open, open->paid covered, open->void uncovered, paid->open short); the distinct SQL markers are a PostgreSQL
+  property, asserted in the lab test via raw_error.
+- Section E has EIGHT routes (POST payments, GET payments, POST refunds, POST decide, POST record, POST dunning/run,
+  GET dunning, POST dunning/policy); the task text said "seven routes" — all eight are implemented.
+- dunning/run consults GATEWAY once per run with a run-level Charge (invoice_id "", request_key "dunning", amount 0):
+  the SQL function takes one reference/failure for the whole run and appends ':' || attempt_no itself.
+- Refund.request_key length is not pinned by the brief; Field(min_length=1, max_length=96), mirroring Payment.
+- Audit details not pinned by the brief: refund_decided carries (decision, amount_minor, payment_id); refund_recorded
+  carries (reference, amount_minor, payment_id, invoice_id, invoice_status); dunning_policy_set's subject is the
+  subscription (the policy row has no id column for the audit helper's subject_id).
+- GET /payments orders newest first by (created_at desc, id desc); with a frozen clock ties fall to id, so the tests
+  assert sorted amounts instead of exact order.
+- Every route has exactly one `except DBAPIError`, mapping through a shared conflict_of() (23505: constraint name
+  containing "request" -> «...lần nữa», otherwise «...nội dung khác»; 55000: marker at the start of message_primary ->
+  REFUSALS; anything else re-raised) — same shape as add_credit, one exception block per route as required.
+- Verified against the SQL agent's 004_payments.sql now present in the shared tree: function names/parameter orders,
+  the markers, uq_billing_payments_request/uq_billing_refunds_request, and the digest constructions
+  (invoice:amount:outcome:note; payment:amount:reason) match my calls and REFUSALS exactly.
+- Known limits: the PostgreSQL arm and the lab were NOT run; the dunning-run Charge with an empty invoice id is a
+  deterministic convention, not pinned by the brief; the covered-of-an-invoice formula lives once in
+  billing_payments.covered_of (billing_balance imports it for due_minor — no import cycle, verified by the runs above).
+
+5. NOT DONE / LEFT TO OTHERS
+- migrations/**, tests/test_billing.py (SQL agent's), migrations/registry-runtime.lock.json (under the lock).
+- Nothing of section F items 1-17 is unimplemented on my side; item 17 is the other agent's gate test by the brief.

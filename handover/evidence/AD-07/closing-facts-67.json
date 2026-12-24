@@ -1,0 +1,146 @@
+{
+ "head": "5e66d86",
+ "backup": "77d87e0",
+ "at": "09:45",
+ "day": "13/12/2026",
+ "read_at": "2026-12-13 09:45:10",
+ "run": 67,
+ "default": {
+  "line": "703 passed, 412 skipped, 43 subtests passed in 355.14s (0:05:55)",
+  "seconds": "355.14",
+  "exit": 0,
+  "passed": 703,
+  "skipped": 412,
+  "subtests": 43,
+  "failed": 0,
+  "xfail": 0
+ },
+ "journey": {
+  "line": "2 passed in 17.17s",
+  "seconds": "17.17",
+  "exit": 0,
+  "passed": 2,
+  "skipped": 0,
+  "subtests": 0
+ },
+ "ui": {
+  "browser": "159.0.8154.6",
+  "steps": {
+   "write_to_list_ms": 47,
+   "revise_to_list_ms": 47,
+   "stale_sign_to_list_ms": 47,
+   "sign_to_list_ms": 31
+  },
+  "readings": 24,
+  "min_ratio": 6.923,
+  "min_ratio_text": "6,923",
+  "max_samples": 8,
+  "shots": 24,
+  "widths": [
+   1440,
+   820,
+   390
+  ],
+  "themes": 2,
+  "stages": [
+   "revised",
+   "signed",
+   "unsigned",
+   "written"
+  ]
+ },
+ "attempts": {
+  "attempts": 6,
+  "passed": [
+   1,
+   4,
+   5,
+   6
+  ],
+  "failed": [
+   2,
+   3
+  ]
+ },
+ "module": {
+  "tests": 6,
+  "events": 2,
+  "event_names": [
+   "commercial.sow_created",
+   "commercial.sow_revised"
+  ],
+  "operations": 5,
+  "tables": 3,
+  "policies": 7,
+  "journey_stages": 4,
+  "signal_test": "test_a_price_or_scope_change_forces_a_new_signoff_of_the_current_revision",
+  "negative_test": "test_only_this_tenant_and_this_client_see_change_or_sign_a_statement_of_work",
+  "audit_test": "test_every_staff_write_leaves_one_audit_event_and_a_client_signoff_leaves_none",
+  "stage": 3,
+  "fields": 15,
+  "code": "AGY-03"
+ },
+ "catalog": {
+  "roles": 37,
+  "workflows": 24,
+  "modules": 49
+ },
+ "fingerprint": "2dccd09d4328",
+ "fingerprints": 189,
+ "tally": {
+  "DONE": 17,
+  "OPEN": 38,
+  "BLOCKED-OWNER": 3
+ },
+ "items": {
+  "total": 58,
+  "done": 17
+ },
+ "counters": [
+  67,
+  67,
+  0,
+  12,
+  1,
+  2
+ ],
+ "counters_before": [
+  66,
+  66,
+  0,
+  12,
+  0,
+  1
+ ],
+ "part_e_block": 29,
+ "sheet_growth": {
+  "6. Scope": 180,
+  "10. Acceptance criteria": 287,
+  "11. Test requirements": 289,
+  "14. Required evidence": 232,
+  "15. Stop, rollback, handoff": 219
+ },
+ "docs_bytes": {
+  "status": [
+   36309,
+   36309
+  ],
+  "trace": [
+   21423,
+   21423
+  ]
+ },
+ "calls": {
+  "calls": {
+   "before": 0,
+   "after": 0,
+   "used": 0
+  }
+ },
+ "app": {
+  "enabled": 1,
+  "status": "active",
+  "checked": "09:25"
+ },
+ "started": "09:31"
+}

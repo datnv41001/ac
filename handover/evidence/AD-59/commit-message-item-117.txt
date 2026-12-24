@@ -1,0 +1,7 @@
+AD-59 part one page: Hoa don on #/billing — assumed prices, tax rates and invoices with issue and void, with its Chromium journey
+
+app/billing.py: list_plans answers two more fields per plan — price_minor (integer minor units, seeded by the migration of run 116) and price_kind (always assumed) — so the page can show a labelled price; no currency is named.
+
+app/static/billing-desk.js, billing-desk.css, index.html: the «Hóa đơn» section of #/billing for the tenant owner (admin and owner decide): «giá giả định của sandbox» beside each plan, the tenant's tax rates with an add form, the invoices of every period with their price lines, «Phát hành» on a draft (the tax name and rate in force with the three totals appear), «Vô hiệu» with a reason on an issued invoice; a page opened before a decision is refused and re-read; viewer reads only; editor is offered no section; a client contact has nothing here. Keyboard reachable, checked at 1440 px, 820 px and 390 px, light and dark.
+
+tests/browser_billing.py: a second Chromium journey (the Hoa don steps: the owner adds a tax rate, issues, voids; a stale page is refused; the viewer reads; editor has no section), red on the old page and green afterwards; the clock fixture also sets app.billing_invoicing.clock, because a module that imports a function under its own name does not follow a patch of the other module. tests/test_billing_invoicing.py checks the price fields of /plans beside its existing assertions; tests/test_billing.py is unchanged. No migration; the runtime lock record is appended for the app change.

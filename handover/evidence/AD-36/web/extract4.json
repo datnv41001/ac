@@ -1,0 +1,78 @@
+{
+ "openai": [
+  {
+   "model": "Price",
+   "input": "8.00",
+   "cached": "0.40",
+   "output": "40.00"
+  },
+  {
+   "model": "Price",
+   "input": "4.00",
+   "cached": "0.20",
+   "output": "20.00"
+  },
+  {
+   "model": "Price",
+   "input": "8.80",
+   "cached": "0.44",
+   "output": "44.00"
+  },
+  {
+   "model": "Price",
+   "input": "2.00",
+   "cached": "0.10",
+   "output": "10.00"
+  },
+  {
+   "model": "Price",
+   "input": "1.00",
+   "cached": "0.05",
+   "output": "5.00"
+  },
+  {
+   "model": "Price",
+   "input": "2.20",
+   "cached": "0.11",
+   "output": "11.00"
+  },
+  {
+   "model": "Price",
+   "input": "1.00",
+   "cached": "0.05",
+   "output": "5.00"
+  },
+  {
+   "model": "Price",
+   "input": "0.50",
+   "cached": "0.025",
+   "output": "2.50"
+  },
+  {
+   "model": "Price",
+   "input": "1.10",
+   "cached": "0.055",
+   "output": "5.50"
+  },
+  {
+   "model": "Price",
+   "input": "0.10",
+   "cached": "0.01",
+   "output": "0.50"
+  },
+  {
+   "model": "Price",
+   "input": "0.05",
+   "cached": "0.005",
+   "output": "0.25"
+  },
+  {
+   "model": "Price",
+   "input": "0.11",
+   "cached": "0.011",
+   "output": "0.55"
+  }
+ ],
+ "gemini": [],
+ "runpod": []
+}

@@ -1,0 +1,7 @@
+seeded copies in r113-seeded: four errors planted (a number of the PostgreSQL row, the counter of runs with progress, the risk row of the billing journey removed, the end of the journal row)
+RESULT: seeded copies: 39 ok, 4 red = 4 checks: the four seeds, the fourth on the check that is already red in the clean records (journal row with five cells); True
+red checks:
+  - counter Trong đó có tiến triển
+  - PostgreSQL row holds 1229 đạt, 3 lỗi, 6 bỏ qua, 0 xfail, 43 subtest đ
+  - risk row for the billing journey exists with four cells
+  - journal row of this run: one row, six cells, both ends

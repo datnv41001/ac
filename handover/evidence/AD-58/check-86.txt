@@ -1,0 +1,78 @@
+ok  ledger has 18 new lines: 18
+ok  one new line starting '| Hạng mục đang làm |': 1
+ok  Hạng mục đang làm carries once 'Không còn hạng mục IN_PROGRESS: `AD-58`': 1
+ok  Hạng mục đang làm carries once 'đóng ở mức L3 trong lab': 1
+ok  Hạng mục đang làm carries once '`424b4f4`': 1
+ok  Hạng mục đang làm carries once 'lượt 87 lấy khóa bằng mã `AD-57` và mở hạng mục bằng phiếu 15 trường ở': 1
+ok  Hạng mục đang làm carries once '`AD-35` chờ chủ dự án (AD-49, cách đọc câu cổng) |': 1
+ok  one new line starting '| Việc kế |': 1
+ok  Việc kế carries once '`AD-58` đóng ở mức L3 trong lab': 1
+ok  Việc kế carries once '`AD-58` hoàn tất ở `424b4f4`': 1
+ok  Việc kế carries once 'Việc kế: mở `AD-57` bằng phiếu 15 trường ở mục 8 trước khi viết mã, rồ': 1
+ok  one new line starting '| Lượt trước |': 1
+ok  Lượt trước carries once '2026-12-14, 04:05 đến ': 1
+ok  Lượt trước carries once '`AD-58` (đóng ở mức L3 trong lab), không gọi mô hình.': 1
+ok  Lượt trước carries once 'Hoàn tất phần hai và đóng (`424b4f4`):': 1
+ok  Lượt trước carries once '004_quote_step_nobody.sql': 1
+ok  Lượt trước carries once '`test_quotes.py` + `test_contracts.py`: SQLite 13/13, PostgreSQL lab 2': 1
+ok  Lượt trước carries once 'Bộ mặc định trên cây sạch `424b4f4`: 1171 thu thập, 729 đạt, 442 bỏ qu': 1
+ok  Lượt trước carries once 'fingerprint `1855f6266233` (204 khóa)': 1
+ok  Lượt trước carries once 'lượt thứ mười ba liên tiếp, trong khi lượt vẫn tới |': 1
+ok  one new line starting '| Lịch |': 1
+ok  Lịch carries once '(lần kiểm gần nhất 14/12/2026 lúc 04:03)': 1
+ok  Lịch carries once 'ở đầu mười ba lượt 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85 và 8': 1
+ok  Lịch carries once '(lượt này mở lúc 04:05, 7 phút sau khi lượt 85 nhả khóa lúc 03:58:05)': 1
+ok  Lịch carries once 'Tám mươi sáu lượt định kỳ có khóa tính đến lượt này; trong đó tám mươi': 1
+ok  Lịch carries once 'trong khi cả mười ba lượt vẫn được kích hoạt và tới': 1
+ok  one new line starting '| Lab |': 1
+ok  Lab carries once 'năm dòng migration của support desk, thương mại, thanh toán, PR & Infl': 1
+ok  one new line starting '| Sàn test |': 1
+ok  Sàn test carries once 'trên cây sạch `424b4f4` (hoàn tất và đóng AD-58:': 1
+ok  Sàn test carries once 'tài liệu AGY-03): 1171 phép thử thu thập, 729 đạt, 442 bỏ qua, 0 lỗi, ': 1
+ok  Sàn test carries once 'So với sàn trước đó (729 đạt, 442 bỏ qua): không đổi số.': 1
+ok  Sàn test carries once 'Trước đó, lượt 03:56 ngày 14/12/2026 trên cây `2882088` (': 1
+ok  one new line starting '| Fingerprint runtime |': 1
+ok  Fingerprint runtime carries once 'fingerprint mới nhất `1855f6266233` ghi ở lượt 04:07 ngày 14/12/2026': 1
+ok  Fingerprint runtime carries once '204 fingerprint trong tệp khóa; trước đó fingerprint `e988ca1723de`': 1
+ok  Fingerprint runtime carries once '203 fingerprint trong tệp khóa lúc đó (3 lần append trong lượt);': 1
+ok  counter row 'Lượt đã lấy khóa, tính dồn' == 86
+ok  counter row 'Trong đó có tiến triển' == 85
+ok  counter row 'Lượt có tiến triển từ review 8 gần nhất' == 4
+ok  counter row 'Lượt có tiến triển từ lần rà 32 gần nhất' == 20
+ok  checkpoint carries once 'Việc ưu tiên: lượt 87 lấy khóa bằng mã `AD-57`': 1
+ok  checkpoint carries once 'và của báo giá ở mức 4; ghi fingerprint runtime': 1
+ok  checkpoint carries once 'Lịch: ở đầu mười ba lượt 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 8': 1
+ok  checkpoint carries once 'Đầu lượt 87 nếu vẫn báo như vậy': 1
+ok  section 7 row of AD-58 is DONE
+ok  one new line starting '| Hạng mục của vòng tự động |': 1
+ok  summary carries once '62 hạng mục (AD-00 đến AD-61): DONE 22, OPEN 37, IN_PROGRESS 0, BLOCKE': 1
+ok  one new line starting '| Giai đoạn |': 1
+ok  Giai đoạn carries once 'AD-58 (biểu giá, báo giá, đơn hàng, hợp đồng và phụ lục trong sandbox ': 1
+ok  one new line starting '| Kiểm thử |': 1
+ok  Kiểm thử carries once 'Mặc định 1171 phép thử trên SQLite: 729 đạt, 442 bỏ qua, 0 lỗi, 0 xfai': 1
+ok  Kiểm thử AD-58 in E carries once 'AD-56 và AD-58, nay ở lưu trữ phần E).': 1
+ok  one new line starting '| Kế tiếp |': 1
+ok  Kế tiếp ends with run 86
+ok  archive top 4 rows ok: 1/1/2
+ok  row has 6 cells: | 2026-12-14, 04:05 đến 04:24 | AD-58 | Hoàn tất và đóng `AD
+ok  row has 6 cells: | 14/12/2026 | Đóng `AD-58` ở mức L3 trong lab sau khi hoàn 
+ok  row has 2 cells: | Bộ mặc định trên SQLite, cây sạch `424b4f4`, lượt 04:24 ng
+ok  row has 2 cells: | `tests/test_quotes.py` + `tests/test_contracts.py` và hành
+ok  archive part E contains AD-58 heading
+ok  archive part E has Kết quả
+ok  archive part E has Thách thức
+ok  one lesson line 137: ['137. Khi bắt']
+ok  fingerprint matches lock file
+ok  gone: 'ở đầu mười hai lượt 74' (0)
+ok  gone: 'trong khi cả mười hai lượt vẫn được kích hoạt' (0)
+ok  gone: 'Tám mươi lăm lượt định kỳ' (0)
+ok  gone: 'tám mươi bốn lượt có tiến triển' (0)
+ok  gone: 'Đầu lượt 86 nếu vẫn báo như vậy' (0)
+ok  gone: '203 fingerprint trong tệp khóa (3 lần append trong lượt);' (0)
+ok  gone: 'và của báo giá ở mức 3;' (0)
+ok  gone: 'DONE 21, OPEN 37, IN_PROGRESS 1' (0)
+ok  gone: '| Lượt đã lấy khóa, tính dồn | 85 |' (0)
+ok  gone: '| Trong đó có tiến triển | 84 |' (0)
+ok  gone: '| Lượt có tiến triển từ review 8 gần nhất | 3 |' (0)
+ok  gone: '| Lượt có tiến triển từ lần rà 32 gần nhất | 19 |' (0)
+BAD checks: 0

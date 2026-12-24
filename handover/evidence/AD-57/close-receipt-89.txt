@@ -1,0 +1,16 @@
+
+=== Lượt 89: mã phần hai của AD-57 (cờ tính năng theo tenant, migration v3, 26/26 lab, 4/4 đột biến bị bắt, lịch trở lại active)
+xác nhận lúc 2026-12-14 08:29:40
+git rev-parse HEAD: a9edac8398dc28748cda7959cd934e7157280055
+backup/HEAD.txt:    a9edac8398dc28748cda7959cd934e7157280055
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds a9edac8398dc28748cda7959cd934e7157280055
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-57 started=2026-12-14T08:05:12 age=24 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-14, 08:05 đến 08:29: `AD-57` (IN_PROGRESS), không gọi mô hình. Mã phần hai (`5058d5b`): chốt trường 8 trước mã, thêm cờ tính năng theo tenant (`003_feature_flags.sql` mức 3, `app/support_flags.py`, `app/support_flags_models.py`, khóa lạc quan `expected_version`, `reason` bắt buộc, ẩn khỏi `client_viewer` ở API & RLS). 11 cột varchar khớp, kiểm kê 1 đạt, `test_support_flags.py` + `test_support_ops.py` + `test_support_desk.py`: SQLite 12 đạt / 14 bỏ qua, PostgreSQL lab 26 đạt; 4/4 đột biến bị bắt (`r89_mutate.py`). Bộ mặc định trên `5058d5b`: 1189 thu thập, 737 đạt, 452 bỏ qua, 0 lỗi, 43 subtest đạt (679,69 s), sàn tăng 3 đạt và 4 bỏ qua. Ruff đạt; fingerprint `9e5565ce9e6b` ghi trước migrate. Ứng dụng báo lịch trở lại `enabled` 1, `active` ở đầu lượt
+nhả khóa lúc 08:29:41 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

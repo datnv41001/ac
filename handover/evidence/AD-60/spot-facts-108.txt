@@ -1,0 +1,13 @@
+CP head: count 1
+CP review sentence: count 1
+CP schedule clause: count 1
+CP check at 109: count 1
+CP (3): count 1
+CP head: **Checkpoint cho lượt kế (ghi lúc 07:29 ngày 15/12/2026).** Việc ưu tiên: lượt 109 lấy khóa bằng mã `AD-60` (đang IN_PROGRESS; tài liệu module `docs/INFLUENCE-OPERATIONS.md` ở `6af8fca`; mã phần một ở `7f27941`, phần hai ở `08940d2`, phần ba ở `2d4fb97`, phần bốn ở `ecc2f15`, phần năm ở `26253da`, `influence_versions=[1, 2, 3, 4, 5, 6]`; giao diện phần một ở `152d649`, phần hai ở `1843293`, phần ba ở `68762f4`, phần bốn ở `e7c
+VK review sentence (old row): Review quản trị lần thứ 13 viết ở đầu lượt 107 (sau tám lượt có khóa kể từ review lần thứ 12, không lượt nào thất bại hay không có khóa ở giữa), lần thứ 14 mở ở đầu lượt 115 (mỗi lượt thất bại hoặc không có khóa dời thêm một lượt);
+VK review sentence in the new row: True | model list: True
+wrapped lines: trailing-empty-popped 509 | non-empty [431] | fact file 509 | interior empty lines 78
+reader report head: LINES READ: 509
+(The file has 509 lines; all were read in fu | meta keys: ['agentId', 'completedAt', 'createdAt', 'status', 'totalDurationMs', 'totalTokens', 'totalToolUseCount']
+agent age 5 | duration ms 303804
+field 14 segment: Thêm lượt 108: `docs/INFLUENCE-OPERATIONS.md` (`6af8fca`); `$W/evidence/AD-60/doccheck-108.txt` (tên và khẳng định đối chiếu với mã), `inventory-108.txt`, `routes-108.txt`, `facts-108.txt`, `roles-108.txt` (số liệu lấy từ mã, sổ và bằng chứng); bản đọc trọn sổ ở `$W/evidence/AD-60/agent-108-read.txt`; `$W/logs/AD-60o-*` (không kể tệp chứa token). |

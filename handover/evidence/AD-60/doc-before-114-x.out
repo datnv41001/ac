@@ -1,0 +1,61 @@
+ok   | INFLUENCE-OPERATIONS.md L7: `AD-09` | item or module code of the ledger or the archive
+ok   | INFLUENCE-OPERATIONS.md L7: `AD-60` | item or module code of the ledger or the archive
+ok   | INFLUENCE-OPERATIONS.md L49: `3f627c5` | tree of the closing run in the facts file, or a commit of the ledger or the archive
+ok   | INFLUENCE-OPERATIONS.md L49: `NEW.` | word of the influence code or its migrations
+ok   | INFLUENCE-OPERATIONS.md L49: `AD-60` | item or module code of the ledger or the archive
+ok   | IMPLEMENTATION_STATUS.md L9: `AD-09` | item or module code of the ledger or the archive
+ok   | IMPLEMENTATION_STATUS.md L9: `AD-60` | item or module code of the ledger or the archive
+ok   | IMPLEMENTATION_STATUS.md L9: `AD-60` | item or module code of the ledger or the archive
+ok   | IMPLEMENTATION_STATUS.md L9: `drafted` | word of the influence code or its migrations
+ok   | IMPLEMENTATION_STATUS.md L9: `sent_outside` | word of the influence code or its migrations
+ok   | IMPLEMENTATION_STATUS.md L9: `signed` | word of the influence code or its migrations
+ok   | IMPLEMENTATION_STATUS.md L9: `#/influence` | route of the page in the journey test
+ok   | IMPLEMENTATION_STATUS.md L9: `link:INFLUENCE-OPERATIONS.md` | link target from docs/
+ok   | IMPLEMENTATION_STATUS.md L9: `link:../app/influence.py` | link target from docs/
+ok   | IMPLEMENTATION_STATUS.md L9: `link:../tests/test_influence.py` | link target from docs/
+ok   | IMPLEMENTATION_STATUS.md L9: `link:../tests/browser_influence.py` | link target from docs/
+ok   | IMPLEMENTATION_STATUS.md L9: `link:../app/influence_execution.py` | link target from docs/
+ok   | IMPLEMENTATION_STATUS.md L9: `link:../tests/test_influence_execution.py` | link target from docs/
+ok   | IMPLEMENTATION_STATUS.md L9: `link:../tests/browser_influence_execution.py` | link target from docs/
+ok   | IMPLEMENTATION_STATUS.md L100: `AD-60` | item or module code of the ledger or the archive
+ok   | IMPLEMENTATION_STATUS.md L100: `AD-09` | item or module code of the ledger or the archive
+ok   | IMPLEMENTATION_STATUS.md L100: `AD-60` | item or module code of the ledger or the archive
+ok   | PR9-TRACEABILITY.md L59: `AD-60` | item or module code of the ledger or the archive
+ok   | PR9-TRACEABILITY.md L59: `main` | branch of the repository
+ok   | PR9-TRACEABILITY.md L59: `AD-09` | item or module code of the ledger or the archive
+ok   | PR9-TRACEABILITY.md L59: `AD-60` | item or module code of the ledger or the archive
+ok   | PR9-TRACEABILITY.md L59: `link:../app/influence.py` | link target from docs/
+ok   | PR9-TRACEABILITY.md L59: `link:../tests/test_influence.py` | link target from docs/
+ok   | PR9-TRACEABILITY.md L59: `link:../tests/browser_influence.py` | link target from docs/
+ok   | PR9-TRACEABILITY.md L59: `link:../app/influence_execution.py` | link target from docs/
+ok   | PR9-TRACEABILITY.md L59: `link:../tests/test_influence_execution.py` | link target from docs/
+ok   | PR9-TRACEABILITY.md L59: `link:../tests/browser_influence_execution.py` | link target from docs/
+ok   | PR9-TRACEABILITY.md L59: `link:INFLUENCE-OPERATIONS.md` | link target from docs/
+NAMES: RESULT: names 33 of 33 names found
+ok   | 7 routes of the brief and 30 of the execution phase
+ok   | 14 tables with ROW LEVEL SECURITY, 35 policies, 23 triggers in the seven migrations
+ok   | 24 API test functions of the execution phase and 5 journeys
+ok   | lab counts per part 18, 26, 34, 42, 50, 54 are the last lines of the lab logs
+ok   | last mutation run of each part kills all: prospect 5/5, draft 6/6 (first run 4/6), agreement 4/4, task 5/5 (mutant 5 in the second run), outcome 4/4, withdrawal 8/8
+ok   | journeys: one loop over three sizes and two colour schemes in the shared helper, every journey calls its audit, 5 passed in the last run of 2026-12-15
+ok   | the sentence «sáu hành trình Chromium của hạng mục đạt trên nhánh lab»: the 6 collected journeys of the item (browser_influence.py, browser_influence_execution.py) map, one id per character in order, to pass characters of the lab progress line of AD-60t-journeys-lab-1.log (49 passed; the 3 failed and 4 skipped are journeys of other modules)
+FAIL | module document: the old wordings «`AD-60` chưa đóng», «lượt đóng sẽ chạy lại toàn bộ hành trình», «lần cuối ở `3f627c5` (lượt 73), trước dòng thực thi. Sau đó» and «Chạy lại bộ đầy đủ xếp ở lượt đóng» are gone and the new E1 and E2 texts are each there once | ['`AD-60` đóng ở mức L3 trong lab (ngày 15', 'Bộ mặc định chạy trọn trên PostgreSQL la']
+FAIL | two status documents: the old texts of E3-E9 are gone and the new texts of E3-E9 are each there once | ['pha thực thi của brief đang làm ở mục `A', 'pha thực thi của brief đã có mã của năm ', '(mục `AD-60`, đang làm: phép thử API đạt', 'Pha thực thi của brief đã bàn giao (mục ', 'pha thực thi (mục `AD-60`, đang làm): [A', ('IMPLEMENTATION_STATUS.md', 'pha thực thi của brief đóng ở mức L3 tro'), ('IMPLEMENTATION_STATUS.md', 'pha thực thi của brief đã có mã của năm '), ('IMPLEMENTATION_STATUS.md', '(mục `AD-60`, đóng ở mức L3 trong lab ng'), ('IMPLEMENTATION_STATUS.md', 'Pha thực thi của brief đã bàn giao (mục '), ('PR9-TRACEABILITY.md', 'pha thực thi (mục `AD-60`, đóng ở mức L3')]
+FAIL | «đang làm», «chưa đóng ở mức L3» and «chưa chạy lại» are gone from the two MKT-14 lines of IMPLEMENTATION_STATUS.md (L9, L100) and from every cell of the MKT-14 row of PR9-TRACEABILITY.md | ([9, 100], 6, [3, 4])
+FAIL | the numbers of the module document (last full run: run 113 on tree ec7f755, 1229 passed, 3 known failures, 6 skipped, 0 new) equal the facts file of run 113 | (None, None)
+FAIL | the numbers of E8 and E9 in the two status documents (run 113 on tree ec7f755: 1229 passed, 3 known failures, 6 skipped, 0 new; journeys on the lab branch: 37 files, 49 passed, 4 skipped, 3 failed, all three contrast audits) equal the facts file and its failed list | ([], [], ['tests/browser_storyboard_workforce.py::test_staff_read_checked_content_handoff', 'tests/browser_strategy_handoff.py::test_content_handoff_in_staff_studio', 'tests/browser_workspace_focus.py::test_campaign_focus_and_navigation[sqlite]'])
+ok   | MKT-14 on lines 9 and 100 of IMPLEMENTATION_STATUS.md and on line 59 of PR9-TRACEABILITY.md, as before
+ok   | table rows keep their shape: 3 cells and 6 cells, no empty cell, the ID, the catalog status and the last cell unchanged
+ok   | AD-60 is IN_PROGRESS in the ledger (the ledger is not one of the three documents of this rehearsal)
+ok   | INFLUENCE-OPERATIONS.md: same number of lines as at 70830ea (107), differs from it only on lines [7, 49] (nothing yet before the patch)
+ok   | IMPLEMENTATION_STATUS.md: same number of lines as at 70830ea (186), differs from it only on lines [9, 100] (nothing yet before the patch)
+ok   | PR9-TRACEABILITY.md: same number of lines as at 70830ea (167), differs from it only on lines [59] (nothing yet before the patch)
+ok   | no file outside the three documents differs from 70830ea
+ok   | no test reads the content of the two status documents (the work-order tool only names IMPLEMENTATION_STATUS.md as a source; its test does not copy it)
+docs/INFLUENCE-OPERATIONS.md HEAD {'rows': 39, 'unterminated': 0, 'cr': 0, 'placeholders': 51} now {'rows': 39, 'unterminated': 0, 'cr': 106, 'placeholders': 51}
+  PLACEHOLDER: {tenant_id} in: Cả hai tệp dùng tiền tố `/api/tenants/{tenant_id}/influence/briefs`. Phần brief: `GET`, `POST` (gốc); `GET /{brief_id}`;
+docs/IMPLEMENTATION_STATUS.md HEAD {'rows': 77, 'unterminated': 0, 'cr': 0, 'placeholders': 1} now {'rows': 77, 'unterminated': 0, 'cr': 185, 'placeholders': 1}
+  PLACEHOLDER: {campaign_id} in: Bản ghi starter ngày 23/11/2026 mô tả endpoint lập bảy task xác định và portal schema 3. Endpoint `.../campaigns/{campai
+docs/PR9-TRACEABILITY.md HEAD {'rows': 124, 'unterminated': 0, 'cr': 0, 'placeholders': 0} now {'rows': 124, 'unterminated': 0, 'cr': 166, 'placeholders': 0}
+ok   | table shapes by doc_shape_check.py, called on the three documents: no unterminated row (the {tenant_id}-style URL templates it lists as PLACEHOLDER lines are in HEAD too and are not broken rows)
+RESULT: names 33 of 33 names found; statement checks 16 ok, 5 failed

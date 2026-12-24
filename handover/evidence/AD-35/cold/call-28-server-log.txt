@@ -1,0 +1,8 @@
+803.05.042.647 I slot launch_slot_: id  0 | task 19968 | processing task, is_child = 0
+803.10.240.240 I slot print_timing: id  0 | task 19968 | n_gen =    100, tg =  32.53 t/s, tg_3s =  32.85 t/s
+803.10.268.231 I slot print_timing: id  0 | task 19968 | prompt eval time =    2153.80 ms /   888 tokens (    2.43 ms per token,   412.29 tokens per second)
+803.10.268.254 I slot print_timing: id  0 | task 19968 |        eval time =    3071.71 ms /   101 tokens (   30.72 ms per token,    32.56 tokens per second)
+803.10.268.255 I slot print_timing: id  0 | task 19968 |       total time =    5225.52 ms /   989 tokens
+803.10.268.256 I slot print_timing: id  0 | task 19968 |    graphs reused =      19619
+803.10.268.257 I slot print_timing: id  0 | task 19968 |   graph reallocs =          0    /     0        (same size) / (changed size)
+803.10.268.427 I slot      release: id  0 | task 19968 | stop processing: n_tokens = 988, truncated = 0

@@ -1,0 +1,6 @@
+{
+ "file": "app/c3_projection.py",
+ "after": "def unpack(",
+ "old": "snap = s.get(m.KnowledgeSnapshot, id_)",
+ "new": "snap = s.db.get(m.KnowledgeSnapshot, id_)\n    _rls = s.db.get_bind().exec_driver_sql(\"select relrowsecurity, relforcerowsecurity from pg_class where relname='knowledge_snapshots'\").fetchone()\n    open('C:/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/tmp/r45_mutation_trace.txt', 'a', encoding='utf-8').write(\"unscoped get \" + id_[:8] + \" in tenant \" + s.scope[\"tenant_id\"][:8] + \" -> \" + str(snap is not None) + \"; rls \" + str(_rls) + chr(10))\n    snap = snap or missing()"
+}

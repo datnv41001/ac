@@ -1,0 +1,8 @@
+synthetic test rows the lab arm wrote through the draft into billing_tax_rates, removed with it: 8
+synthetic test rows the lab arm wrote through the draft into billing_invoices, removed with it: 0
+synthetic test rows the lab arm wrote through the draft into billing_invoice_lines, removed with it: 0
+billing versions now: [(1,)]
+columns of billing_plans now: ['code', 'name', 'period_days', 'grants_per_period']
+functions of the draft left in amc_acl: 0
+tables of the draft left in public: 0
+policies on subscription_periods now: 3

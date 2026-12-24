@@ -1,0 +1,33 @@
+tree 3e48298 | probe_mutate.py test_the_tax_rate_request_key_replays_without_a_second_write {"name": "add_tax_rate", "old": "if \"effective\" in constraint:", "new": "if \"request\" in constraint:"} | started 02:15:16
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_____________________________ test_probe[sqlite] ______________________________
+<string>:2: in test_probe
+    ???
+..\probe_mutate.py:98: in _probe
+    raise AssertionError("the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)")
+E   AssertionError: the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)
+____________________________ test_probe[postgres] _____________________________
+<string>:2: in test_probe
+    ???
+..\probe_mutate.py:93: in _probe
+    _test(**values)
+tests\test_billing_invoicing.py:348: in test_the_tax_rate_request_key_replays_without_a_second_write
+    refused(other, 409, "hiệu lực")
+tests\test_billing_invoicing.py:132: in refused
+    assert word in response.json()["detail"].lower(), response.json()["detail"]
+E   AssertionError: Khoá yêu cầu đã được dùng cho nội dung khác
+E   assert 'hiệu lực' in 'khoá yêu cầu đã được dùng cho nội dung khác'
+E    +  where 'khoá yêu cầu đã được dùng cho nội dung khác' = <built-in method lower of str object at 0x0000028927CDAAF0>()
+E    +    where <built-in method lower of str object at 0x0000028927CDAAF0> = 'Khoá yêu cầu đã được dùng cho nội dung khác'.lower
+============================== warnings summary ===============================
+..\..\..\..\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:915
+  C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:915: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; agency_fixtures
+    self.import_plugin(import_spec, consider_entry_points=True)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED ::test_probe[sqlite] - AssertionError: the test stayed green with the ...
+FAILED ::test_probe[postgres] - AssertionError: Khoá yêu cầu đã được dùng cho...
+2 failed, 1 warning in 4.35s
+pytest exit=1

@@ -1,0 +1,32 @@
+{
+  "briefs": {
+    "seller-01": {
+      "runs": 3,
+      "one_input_version": true,
+      "identical_returns": true,
+      "facts_numbered_as_listed": true,
+      "fact_wordings": [
+        "Túi vải hai quai SEH-101 có lựa chọn mẫu vải nâu."
+      ]
+    },
+    "materials-01": {
+      "runs": 3,
+      "one_input_version": true,
+      "identical_returns": true,
+      "facts_numbered_as_listed": true,
+      "fact_wordings": [
+        "Mẫu đá mài MAH-101 có lựa chọn bề mặt mờ."
+      ]
+    },
+    "agency-01": {
+      "runs": 3,
+      "one_input_version": true,
+      "identical_returns": true,
+      "facts_numbered_as_listed": true,
+      "fact_wordings": [
+        "Hộp trà AGH-101 có lựa chọn mẫu nắp gập."
+      ]
+    }
+  },
+  "passed": true
+}

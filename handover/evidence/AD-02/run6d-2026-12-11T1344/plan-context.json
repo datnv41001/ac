@@ -1,0 +1,26 @@
+{
+  "review": {
+    "id": "31df0e82-fce0-4c19-a670-aaae7cc70283",
+    "digest": "e3c055f3b4deb02e57bf27a0934c6df2d9a5816577c83349b4351df6e90d25f1",
+    "revision": 1,
+    "objective": "Tăng yêu cầu báo giá tấm gỗ cho dự án phòng thu",
+    "duration_days": 14,
+    "target_outcome": "Yêu cầu đủ số lượng và địa bàn để báo giá"
+  },
+  "opened": {
+    "id": "31df0e82-fce0-4c19-a670-aaae7cc70283",
+    "digest": "e3c055f3b4deb02e57bf27a0934c6df2d9a5816577c83349b4351df6e90d25f1",
+    "revision": 1,
+    "objective": "Tăng yêu cầu báo giá tấm gỗ cho dự án phòng thu",
+    "duration_days": 14,
+    "target_outcome": "Yêu cầu đủ số lượng và địa bàn để báo giá"
+  },
+  "expected": {
+    "id": "31df0e82-fce0-4c19-a670-aaae7cc70283",
+    "revision": 1,
+    "digest": "e3c055f3b4deb02e57bf27a0934c6df2d9a5816577c83349b4351df6e90d25f1",
+    "objective": "Tăng yêu cầu báo giá tấm gỗ cho dự án phòng thu",
+    "target_outcome": "Yêu cầu đủ số lượng và địa bàn để báo giá",
+    "duration_days": 14
+  }
+}

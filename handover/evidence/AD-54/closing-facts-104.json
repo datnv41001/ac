@@ -1,0 +1,101 @@
+{
+ "run": 104,
+ "head": {
+  "head": "2b99a1a",
+  "backup": "2b99a1a"
+ },
+ "code": "6dac3ab",
+ "calls": {
+  "calls": {
+   "before": 0,
+   "after": 0,
+   "used": 0
+  }
+ },
+ "app": {
+  "app": {
+   "enabled": 1,
+   "status": "active",
+   "checked": "04:03"
+  }
+ },
+ "lock": "started=2026-12-15T04:02:55",
+ "gap": 28,
+ "floor": [
+  1234,
+  759,
+  475,
+  43
+ ],
+ "sqlite": {
+  "line": "7 passed, 10 skipped in 20.15s",
+  "seconds": "20.15",
+  "exit": 0,
+  "passed": 7,
+  "skipped": 10,
+  "subtests": 0
+ },
+ "lab": {
+  "line": "17 passed in 68.17s (0:01:08)",
+  "seconds": "68.17",
+  "exit": 0,
+  "passed": 17,
+  "skipped": 0,
+  "subtests": 0
+ },
+ "cross": [
+  15,
+  15
+ ],
+ "counters_before": [
+  103,
+  101,
+  2,
+  27,
+  4,
+  4
+ ],
+ "counters_after": [
+  104,
+  102,
+  2,
+  27,
+  5,
+  5
+ ],
+ "tally_delta": 0,
+ "items": {
+  "total": 62,
+  "done_after": 24,
+  "tally": {
+   "DONE": 23,
+   "OPEN": 34,
+   "BLOCKED-OWNER": 3,
+   "IN_PROGRESS": 2
+  }
+ },
+ "agent": {
+  "agent_tokens": 2386096,
+  "agent_tool_uses": 27,
+  "agent_seconds": 836
+ },
+ "grown": {
+  "1": 0,
+  "2": 0,
+  "3": 0,
+  "4": 0,
+  "5": 94,
+  "6": 154,
+  "7": 0,
+  "8": 0,
+  "9": 0,
+  "10": 337,
+  "11": 269,
+  "12": 0,
+  "13": 0,
+  "14": 253,
+  "15": 199
+ },
+ "opened": "2b99a1a",
+ "block": 29
+}

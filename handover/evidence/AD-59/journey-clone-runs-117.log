@@ -1,0 +1,147 @@
+===== tmp/r117-journey-red-draft.log =====
+tree a41a73b+tests/browser_billing.py (the journey file only; page and server unchanged) | browser journey tests/browser_billing.py -k invoices on the old page, AMC_TEST_PG unset, started 00:55:56 on 2026-12-16
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_owner_enters_a_tax_rate_issues_and_voids_invoices_through_the_page[sqlite] _
+tests\browser_billing.py:361: in test_owner_enters_a_tax_rate_issues_and_voids_invoices_through_the_page
+    expect(desk.locator("#billing-plans li")).to_have_text(BILL_PLANS)
+E   AssertionError: Locator expected to have text '['Starter (sandbox) (mã sandbox-starter): 30 ngày một kỳ, 20 lượt việc mỗi kỳ · giá giả định của sandbox: 199.000,00', 'Team (sandbox) (mã sandbox-team): 30 ngày một kỳ, 100 lượt việc mỗi kỳ · giá giả định của sandbox: 799.000,00', 'Scale (sandbox) (mã sandbox-scale): 30 ngày một kỳ, 500 lượt việc mỗi kỳ · giá giả định của sandbox: 2.990.000,00']'
+E   Actual value: ['Starter (sandbox) (mã sandbox-starter): 30 ngày một kỳ, 20 lượt việc mỗi kỳ', 'Team (sandbox) (mã sandbox-team): 30 ngày một kỳ, 100 lượt việc mỗi kỳ', 'Scale (sandbox) (mã sandbox-scale): 30 ngày một kỳ, 500 lượt việc mỗi kỳ'] 
+E   Call log:
+E     - Expect "to_have_text" locator("#billing-desk").locator("#billing-plans li") with timeout 5000ms
+E     - waiting for locator("#billing-desk").locator("#billing-plans li")
+E       14 × locator resolved to 3 elements
+1 failed in 12.92s
+pytest exit=1
+
+===== tmp/r117-j1.log =====
+tree a41a73b+page files (clone, uncommitted) | journey tests/browser_billing.py -k invoices with the new page, AMC_TEST_PG unset, started 00:57:27 on 2026-12-16
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_owner_enters_a_tax_rate_issues_and_voids_invoices_through_the_page[sqlite] _
+tests\browser_billing.py:361: in test_owner_enters_a_tax_rate_issues_and_voids_invoices_through_the_page
+    expect(desk.locator("#billing-plans li")).to_have_text(BILL_PLANS)
+E   AssertionError: Locator expected to have text '['Starter (sandbox) (mã sandbox-starter): 30 ngày một kỳ, 20 lượt việc mỗi kỳ · giá giả định của sandbox: 199.000,00', 'Team (sandbox) (mã sandbox-team): 30 ngày một kỳ, 100 lượt việc mỗi kỳ · giá giả định của sandbox: 799.000,00', 'Scale (sandbox) (mã sandbox-scale): 30 ngày một kỳ, 500 lượt việc mỗi kỳ · giá giả định của sandbox: 2.990.000,00']'
+E   Actual value: ['Starter (sandbox) (mã sandbox-starter): 30 ngày một kỳ, 20 lượt việc mỗi kỳ · giá giả định của sandbox: 1.990,00', 'Team (sandbox) (mã sandbox-team): 30 ngày một kỳ, 100 lượt việc mỗi kỳ · giá giả định của sandbox: 7.990,00', 'Scale (sandbox) (mã sandbox-scale): 30 ngày một kỳ, 500 lượt việc mỗi kỳ · giá giả định của sandbox: 29.900,00'] 
+E   Call log:
+E     - Expect "to_have_text" locator("#billing-desk").locator("#billing-plans li") with timeout 5000ms
+E     - waiting for locator("#billing-desk").locator("#billing-plans li")
+E       14 × locator resolved to 3 elements
+1 failed in 10.10s
+pytest exit=1
+
+===== tmp/r117-j2.log =====
+tree a41a73b+page files (clone, uncommitted) | journey tests/browser_billing.py -k invoices with the new page, AMC_TEST_PG unset, started 00:57:58 on 2026-12-16
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_owner_enters_a_tax_rate_issues_and_voids_invoices_through_the_page[sqlite] _
+tests\browser_billing.py:388: in test_owner_enters_a_tax_rate_issues_and_voids_invoices_through_the_page
+    rate.get_by_label("Tỷ lệ (phần nghìn)").fill(str(BILL_RATES[0][1]))
+..\..\..\..\work\review-venv\Lib\site-packages\playwright\sync_api\_generated.py:11664: in fill
+    self._sync(
+..\..\..\..\work\review-venv\Lib\site-packages\playwright\_impl\locator.py:352: in fill
+    return await self._frame.fill(
+..\..\..\..\work\review-venv\Lib\site-packages\playwright\_impl\frame.py:736: in fill
+    return await self._channel.fill(
+..\..\..\..\work\review-venv\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+..\..\..\..\work\review-venv\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\work\review-venv\Lib\site-packages\playwright\_impl\utils\zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+E   playwright._impl._errors.TimeoutError: Locator.fill: Timeout 30000ms exceeded.
+E   Call log:
+E     - waiting for locator("#billing-desk").locator(".billing-rate").get_by_label("Tỷ lệ (phần nghìn)")
+1 failed in 35.09s
+pytest exit=1
+
+===== tmp/r117-j3.log =====
+tree a41a73b+page files (clone, uncommitted) | journey tests/browser_billing.py -k invoices with the new page, AMC_TEST_PG unset, started 00:59:06 on 2026-12-16
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_owner_enters_a_tax_rate_issues_and_voids_invoices_through_the_page[sqlite] _
+tests\browser_billing.py:392: in test_owner_enters_a_tax_rate_issues_and_voids_invoices_through_the_page
+    expect(desk.locator(".billing-rates li")).to_have_text(listed[:1])
+E   AssertionError: Locator expected to have text '['VAT của sandbox · 100 phần nghìn · hiệu lực từ 01/01/2026 00:00']'
+E   Actual value: ['VAT của sandbox · 100 phần nghìn · hiệu lực từ 00:00 1/1/26'] 
+E   Call log:
+E     - Expect "to_have_text" locator("#billing-desk").locator(".billing-rates li") with timeout 5000ms
+E     - waiting for locator("#billing-desk").locator(".billing-rates li")
+E       2 × locator resolved to 0 elements
+E       12 × locator resolved to 1 element
+1 failed in 9.20s
+pytest exit=1
+
+===== tmp/r117-j4.log =====
+tree a41a73b+page files (clone, uncommitted) | journey tests/browser_billing.py -k invoices with the new page, AMC_TEST_PG unset, started 00:59:38 on 2026-12-16
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_owner_enters_a_tax_rate_issues_and_voids_invoices_through_the_page[sqlite] _
+tests\browser_billing.py:392: in test_owner_enters_a_tax_rate_issues_and_voids_invoices_through_the_page
+    expect(desk.locator(".billing-rates li")).to_have_text(listed[:1])
+E   AssertionError: Locator expected to have text '['VAT của sandbox · 100 phần nghìn · hiệu lực từ 01/01/2026 00:00']'
+E   Actual value: ['VAT của sandbox · 100 phần nghìn · hiệu lực từ 00:00 1/1/26'] 
+E   Call log:
+E     - Expect "to_have_text" locator("#billing-desk").locator(".billing-rates li") with timeout 5000ms
+E     - waiting for locator("#billing-desk").locator(".billing-rates li")
+E       2 × locator resolved to 0 elements
+E       12 × locator resolved to 1 element
+1 failed in 8.74s
+pytest exit=1
+
+===== tmp/r117-j5.log =====
+tree a41a73b+page files (clone, uncommitted) | journey tests/browser_billing.py -k invoices with the new page, AMC_TEST_PG unset, started 01:00:00 on 2026-12-16
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_owner_enters_a_tax_rate_issues_and_voids_invoices_through_the_page[sqlite] _
+tests\browser_billing.py:392: in test_owner_enters_a_tax_rate_issues_and_voids_invoices_through_the_page
+    expect(desk.locator(".billing-rates li")).to_have_text(listed[:1])
+E   AssertionError: Locator expected to have text '['VAT của sandbox · 100 phần nghìn · hiệu lực từ 01/01/2026 00:00']'
+E   Actual value: ['VAT của sandbox · 100 phần nghìn · hiệu lực từ 1/1/2026 00:00'] 
+E   Call log:
+E     - Expect "to_have_text" locator("#billing-desk").locator(".billing-rates li") with timeout 5000ms
+E     - waiting for locator("#billing-desk").locator(".billing-rates li")
+E       2 × locator resolved to 0 elements
+E       12 × locator resolved to 1 element
+1 failed in 9.07s
+pytest exit=1
+
+===== tmp/r117-j6.log =====
+tree a41a73b+page files (clone, uncommitted) | journey tests/browser_billing.py -k invoices with the new page, AMC_TEST_PG unset, started 01:00:24 on 2026-12-16
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_owner_enters_a_tax_rate_issues_and_voids_invoices_through_the_page[sqlite] _
+tests\browser_billing.py:462: in test_owner_enters_a_tax_rate_issues_and_voids_invoices_through_the_page
+    expect(desk.locator(".billing-rates li")).to_have_text(listed)
+E   AssertionError: Locator expected to have text '['VAT của sandbox · 100 phần nghìn · hiệu lực từ 01/01/2026 00:00', 'VAT của sandbox (mới) · 80 phần nghìn · hiệu lực từ 01/02/2026 00:00']'
+E   Actual value: ['VAT của sandbox (mới) · 80 phần nghìn · hiệu lực từ 01/02/2026 00:00', 'VAT của sandbox · 100 phần nghìn · hiệu lực từ 01/01/2026 00:00'] 
+E   Call log:
+E     - Expect "to_have_text" locator("#billing-desk").locator(".billing-rates li") with timeout 5000ms
+E     - waiting for locator("#billing-desk").locator(".billing-rates li")
+E       2 × locator resolved to 1 element
+E       12 × locator resolved to 2 elements
+1 failed in 14.62s
+pytest exit=1
+
+===== tmp/r117-j7.log =====
+tree a41a73b+page files (clone, uncommitted) | journey tests/browser_billing.py -k invoices with the new page, AMC_TEST_PG unset, started 01:00:52 on 2026-12-16
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_owner_enters_a_tax_rate_issues_and_voids_invoices_through_the_page[sqlite] _
+tests\browser_billing.py:500: in test_owner_enters_a_tax_rate_issues_and_voids_invoices_through_the_page
+    assert [(x["name"], x["rate_per_mille"]) for x in api.get(base + PATH + "/tax-rates", headers=owner["headers"]).json()] == [(name, per_mille) for name, per_mille, _, _ in BILL_RATES]
+E   AssertionError: assert [('VAT của sa...andbox', 100)] == [('VAT của sa...x (mới)', 80)]
+E     
+E     At index 0 diff: ('VAT của sandbox (mới)', 80) != ('VAT của sandbox', 100)
+E     Use -v to get more diff
+1 failed in 11.00s
+pytest exit=1
+
+===== tmp/r117-j8.log =====
+tree a41a73b+page files (clone, uncommitted) | browser journey tests/browser_billing.py (two journeys) with the new page, AMC_TEST_PG unset, started 01:01:15 on 2026-12-16
+..                                                                       [100%]
+2 passed in 23.22s
+pytest exit=0
+

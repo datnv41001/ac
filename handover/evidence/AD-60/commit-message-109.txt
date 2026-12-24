@@ -1,0 +1,14 @@
+AD-60 withdrawal path: influence line version 7, route PUT .../outcomes/<id>/withdraw, tests
+
+A declared outcome that was recorded wrong is never edited: staff withdraw it with a reason of 1 to 240
+characters from the version they read (decision of run 106), and the outcome is declared again. Migration
+migrations/influence/007_withdrawal.sql adds the status "withdrawn" to the two CHECK constraints, the three
+columns of the withdrawal (reason, time, author) and its CHECK, extends the column grant and replaces two
+trigger functions; migrations/apply.py and migrations/influence_contract.py take the line to [1..7]; the
+startup tests of both test files follow. The route refuses a second withdrawal, a reconciled outcome and a
+version that was not read (409); a receipt on a withdrawn outcome answers 409; totals ignore a withdrawn
+outcome, which stays readable; one audit event influence.outcome_withdrawn per withdrawal. The model carries
+the SQLite mirror of the rules. Two new tests were red on the old code (no route) and are green on SQLite
+and on the PostgreSQL lab; the first lab run found a defect of the migration (a PL/pgSQL trigger read its
+three new columns without NEW.), fixed here before the commit (lab draft objects removed, fingerprint
+recorded a second time, lab migrated again).

@@ -1,0 +1,60 @@
+PRE-LOCK CHECKS (read-only), THEN THE LOCK
+AD-56a-prelock.log:
+=== pre-lock read-only checks of the run after 75 (2026-12-13 22:14:08)
+repo /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/main
+branch main head e7d32d0 dirty=0 ahead=191
+backup e7d32d0
+envfile present: yes
+lock file present: no
+title: AMC — Chủ dự án sản phẩm tự động trên main cục bộ 15 phút 1 lần | enabled: 0 | status: paused
+IDENTICAL
+line 5 | RUNNING | heading: Trạng thái lịch: ĐANG CHẠY.
+model calls after: 0 (the model container amc-auto-model is not running in this 
+amc-auto-pg Up 37 hours
+e7d32d0 Record run 75: the negative-test matrix leads the mandatory rows to the tests of t
+c483d65 Add the section of the four sandbox modules to the negative-test matrix and point 
+e306809 Record run 74: management review 9 and the first part of AD-19 (threat model docum
+AD-56a-lock.txt:
+run lock: item=AD-56 started=2026-12-13T22:14:19 age=0 minutes
+
+NO TEST, NO RUFF, NO MIGRATION IN THIS RUN: no file under app/, migrations/ or tests/ was touched (the default floor stays the one measured on tree c483d65 in run 75)
+AD-56a-model-before.txt: model calls after: 0 (the model container amc-auto-model is not running in this run: 0 found and 0 running among the amc
+AD-56a-model-after.txt: model calls after: 0 (the model container amc-auto-model is not running in this run: 0 found and 0 running among the amc
+
+CLOSING (the dry runs, the real write, the document shape check and the guard printed to the console of the session; no log file holds the dry runs)
+What happened, in order: the reader agent read the wrapped ledger in full (474 lines) while the session researched the sources; the script of the sheet and the records was compiled before every run. Its facts section stopped nine times on its own code before anything was written (git grep exits with 1 when nothing matches; four times a list of document lines was read under a wrong name; twice a field-number assertion split on the wrong characters; the layout assertion of the sheet one line off; the stem of the item row), then one complete dry run with 0 lint problems. The whole preview was read as an old/new diff of every edited row and showed three faults the lint cannot see: four places gave the opening time as the lock time while the sheet gave the writing time; one clause of the checkpoint about a run that never arrives had been dropped; nothing recorded that section 10 of the ledger already holds the row about production KMS, which the reader agent had reported (a proposal G-11 drafted for it was dropped before any write). After the fixes (opening time, the clause, one lesson) a second dry run and a second full read passed; the real write, the shape check and the guard passed. Three guards of the small patch scripts refused on counts typed instead of read (a leftover mention in a comment, a count of placeholders, a count of name uses); each was read from the file and corrected, and nothing was written by a refused patch.
+AD-56a-guard.log: protected ledger sections identical to HEAD: 6 | sections changed: ['## 0. Trạng thái hiện tại', '## 7. Hạng mục', '## 8. Phiếu hạng mục đang làm', '## 11. Rủi ro và blocker', '## 12. Bảng điều khiển và chi phí'] | archive numstat: 0 removed, 10 added | token and secret scan of the diff: clean | counters [76, 75, 1, 12, 2, 10] | items 62 | DONE 20
+AD-56a-shape.log: docs/AMC-AUTO-DEV-LEDGER.md HEAD {'rows': 224, 'unterminated': 0, 'cr': 0, 'placeholders': 2} now {'rows': 224, 'unterminated': 0, 'cr': 419, 'placeholders': 2} | docs/AMC-AUTO-DEV-ARCHIVE.md HEAD {'rows': 716, 'unterminated': 0, 'cr': 0, 'placeholders': 6} now {'rows': 716, 'unterminated': 0, 'cr': 1438, 'placeholders': 6} | new A row cells: 6 | docs/AMC-AUTO-DEV-LESSONS.md HEAD {'rows': 0, 'unterminated': 0, 'cr': 0, 'placeholders': 0} now {'rows': 0, 'unterminated': 0, 'cr': 129, 'placeholders': 0}
+
+RELEASE WITH THE RUN'S OWN TOKEN, TOKEN SCAN, TIME LABELS
+AD-56a-release.log:
+xác nhận lúc 2026-12-13 22:34:45
+git rev-parse HEAD: c0a29bb67a1a48b345c1d0346c6aff42c30b68eb
+backup/HEAD.txt:    c0a29bb67a1a48b345c1d0346c6aff42c30b68eb
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+backup holds c0a29bb67a1a48b345c1d0346c6aff42c30b68eb
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-56 started=2026-12-13T22:14:19 age=20 minutes
+--- tiến trình pytest còn chạy: 0
+nhả khóa lúc 22:34:46 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+AD-56a-token-scan.log:
+files scanned 5559 | files holding the token 1 ['logs/<the log that holds the token>']
+SCAN clean
+AD-56a-labels.txt:
+DAY=2026-12-13
+STARTED=22:14
+AT=22:33
+RELEASE=22:34:46
+
+READ-BACK SPOT CHECK FROM THE COMMITTED FILES (the first seven runs failed on bugs of the check itself; three of them ran the unpatched check because a guard of the patch had refused: a nested key of the facts file; a numstat line read as two fields instead of three; a line index compared with a character index; the assumption that no other decision or source row carries the same date; a placeholder count typed instead of read; the count of unterminated rows printed twice per file; the key order of the source rows, newest on top)
+AD-56a-spotcheck-1.log: KeyError: 'used'
+AD-56a-spotcheck-2.log: ValueError: dictionary update sequence element #0 has length 3; 2 is required
+AD-56a-spotcheck-3.log: FAILED | the sheet of AD-56 is in section 8, after the sheet of AD-35, with fifteen numbered fields and the opening time of this run | FAILED | six decision rows of this day on top of the decision table, newest first, six cells each | ['| 13/12/2026 | Bộ nhận webhook trong san', '| 13/12/2026 | Chữ ký của sự kiện: HMAC-', '| 13/12/20 | FAILED | three source rows of this day on top of the source table | FAILED | shape check: no unterminated row in the three files; the new archive row has six cells | RESULT: 32 ok, 4 failed
+AD-56a-spotcheck-4.log: FAILED | the sheet of AD-56 is in section 8, after the sheet of AD-35, with fifteen numbered fields and the opening time of this run | FAILED | six decision rows of this day on top of the decision table, newest first, six cells each | ['| 13/12/2026 | Bộ nhận webhook trong san', '| 13/12/2026 | Chữ ký của sự kiện: HMAC-', '| 13/12/20 | FAILED | three source rows of this day on top of the source table | FAILED | shape check: no unterminated row in the three files; the new archive row has six cells | RESULT: 32 ok, 4 failed
+AD-56a-spotcheck-5.log: FAILED | the sheet of AD-56 is in section 8, after the sheet of AD-35, with fifteen numbered fields and the opening time of this run | FAILED | six decision rows of this day on top of the decision table, newest first, six cells each | ['| 13/12/2026 | Bộ nhận webhook trong san', '| 13/12/2026 | Chữ ký của sự kiện: HMAC-', '| 13/12/20 | FAILED | three source rows of this day on top of the source table | FAILED | shape check: no unterminated row in the three files; the new archive row has six cells | RESULT: 32 ok, 4 failed
+AD-56a-spotcheck-6.log: FAILED | three source rows of this day on top of the source table | FAILED | shape check: no unterminated row in the three files; the new archive row has six cells | RESULT: 34 ok, 2 failed
+AD-56a-spotcheck-7.log: FAILED | three source rows of this day on top of the source table | FAILED | shape check: no unterminated row in the three files; the new archive row has six cells | RESULT: 34 ok, 2 failed
+AD-56a-spotcheck.log: RESULT: 36 ok, 0 failed
+AD-56a-spotcheck.log ok lines: 36

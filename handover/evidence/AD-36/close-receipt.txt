@@ -1,0 +1,48 @@
+
+=== Lượt 17 · AD-36: review quản trị sau tám lượt có tiến triển (lần thứ hai) và mở phiếu AD-36
+xác nhận lúc 2026-12-11 23:45:04
+git rev-parse HEAD: 2cd79591450080fc880ee382a812fd0292d2dbf3
+backup/HEAD.txt:    2cd79591450080fc880ee382a812fd0292d2dbf3
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 2cd79591450080fc880ee382a812fd0292d2dbf3
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-36 started=2026-12-11T23:19:29 age=25 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Review: tám lượt dùng 222 phút, trung bình 28; 29 commit kể từ `ba98a5c`, 22 chỉ sửa tài liệu; cam kết bớt script chốt của review lần trước không được làm (8 script mới, 2 251 dòng). Ba việc làm ngay: dụng cụ chốt dùng chung tmp/run_close.py (từ chối con số không rõ nguồn), 29 bài học chuyển sang docs/AMC-AUTO-DEV-LESSONS.md, dừng đo benchmark trên model 0,5B; sau AD-36 sang M3. AD-36: mở phiếu 15 trường với số đo nền của AD-25 và AD-35; máy đo lại còn 28,9 GB đĩa trống; việc tra giá chưa làm. Không gọi mô hình (237 trước, 237 sau), không đổi mã, bộ mặc định không chạy lại. Ghi sổ ở commit 2cd7959. Lượt kế: AD-36 tra giá có nguồn và hoàn tất 11 trường của XD-02.
+nhả khóa lúc 23:45:05 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+
+=== Lượt 18 · AD-36: tra giá có nguồn, điền số vào gói XD-02 (commit b2a1a35)
+xác nhận lúc 2026-12-12 00:02:01
+git rev-parse HEAD: b2a1a35d74cf09016180e068147d35bd83d77548
+backup/HEAD.txt:    b2a1a35d74cf09016180e068147d35bd83d77548
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds b2a1a35d74cf09016180e068147d35bd83d77548
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-36 started=2026-12-11T23:48:28 age=13 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-11, 23:48 đến 00:01: AD-36 tiếp tục ở mức tài liệu, không gọi mô hình (237 trước, 237 sau). Tải sáu trang công khai lúc 23:49 và một danh mục tệp lúc 23:52, lưu nguyên bản kèm mã băm ở `$W/evidence/AD-36/web/`; số chỉ lấy bằng script. Kết quả: giá Anthropic kèm tên model (Haiku 4.5, Sonnet 4.5, Opus 4.5, Sonnet 5.5, Opus 5.5); OpenAI 12 mức giá API nhưng chưa gắn tên model; RunPod 0,27 đến 0,89 USD một giờ cho card 24 GB VRAM; Qwen 7B Q4_K_M ở revision đã ghim 4 683 073 632 byte, giấy phép Apache-2.0; Qwen 14B Q4_K_M 8 988 110 496 byte; Gemini chưa trích được. Cỡ chi phí một lần chạy WF-03 với 2 505 token vào và 336 ra: từ 0,0002 đến 0,0209 USD. Gói XD-02: điền trường «Chi phí», sửa số đĩa ở «Rủi ro», thêm số đo ở «Vấn đề» và «Phương án đề xuất», thêm bảng giá và một dòng đo lại máy; hai trường «Tiêu chí nghiệm thu» và «Điều kiện dừng» giữ nguyên. Sửa ba đường dẫn ở trường 4 của phiếu AD-36 (thiếu `docs/`). Không đổi mã; bộ mặc định không chạy lại
+nhả khóa lúc 00:02:02 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+
+=== Lượt 19 · AD-36 đóng ở mức L2: gói XD-02 có tên model OpenAI và bảng giá Gemini (commit 5e29ead)
+xác nhận lúc 2026-12-12 00:11:02
+git rev-parse HEAD: 5e29eadea72806effa750fbe742e30f1cfb3af85
+backup/HEAD.txt:    5e29eadea72806effa750fbe742e30f1cfb3af85
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 5e29eadea72806effa750fbe742e30f1cfb3af85
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-36 started=2026-12-12T00:03:56 age=7 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 00:03 đến 00:10: AD-36 nốt phần tra giá rồi đóng ở mức L2, không gọi mô hình (237 trước, 237 sau), không tải trang mới. Đọc lại hai trang đã lưu bằng script: OpenAI gắn được tên cho cả 12 mức giá (4 model văn bản, mỗi model ba nhóm giá, nhãn nhóm không đọc được); Gemini trích được bảng ở khối văn bản `noscript` (bốn model dẫn vào gói; trang ghi giá của một số model đổi từ 01/01/2027). Cỡ chi phí một lần chạy WF-03 (2 505 token vào, 336 ra): từ 0,0002 USD (OpenAI GPT-6 Luna, nhóm in thứ hai) đến 0,0209 USD (Anthropic Opus 4.5). Gói XD-02 cập nhật trường «Chi phí», trạng thái và hai dòng bảng giá; phiếu của AD-36 chuyển sang lưu trữ phần E kèm kết quả và thách thức phản biện. Không đổi mã; bộ mặc định không chạy lại
+nhả khóa lúc 00:11:03 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

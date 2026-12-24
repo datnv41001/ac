@@ -1,0 +1,15 @@
+=== Lượt 103 (AD-54a): sửa gốc thứ tự lịch sử duyệt khi đồng hồ thô ở 6dac3ab; bộ mặc định sau khi sửa 759 đạt, 475 bỏ qua, 0 lỗi, sàn mới; phiếu AD-54 ở mục 8, hạng mục còn IN_PROGRESS, đóng ở mức L3 ở lượt 104
+xác nhận lúc 2026-12-15 03:33:57
+git rev-parse HEAD: 2b99a1a10b4da5dfe674dcb843babf68771b727d
+backup/HEAD.txt:    2b99a1a10b4da5dfe674dcb843babf68771b727d
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 2b99a1a10b4da5dfe674dcb843babf68771b727d
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-54 started=2026-12-15T03:04:49 age=29 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-15, 03:04 đến 03:32: `AD-54` (IN_PROGRESS), không gọi mô hình. Sửa gốc thứ tự lịch sử duyệt khi đồng hồ thô: mỗi sự kiện mới của một bản duyệt nhận dấu thời gian sau sự kiện mới nhất của bản đó, khóa tư vấn theo bản duyệt trên PostgreSQL (`6dac3ab`); phép thử hồi quy tất định (đồng hồ đứng yên, `id` giảm dần) đỏ trên mã cũ, xanh sau khi sửa trên SQLite; cả tệp trên PostgreSQL lab 17 đạt; một đột biến bị bắt (đột biến thứ nhất đọc nhầm tên giờ của chính nó); fingerprint runtime `259476d9cfb0` (214 trong tệp khóa). Phiếu 15 trường của AD-54 mở ở mục 8 sau khi mã đã commit trong cùng lượt (ghi ở trường 15). Bộ mặc định trước khi sửa trên cây `3697ec6`: 1232 thu thập, 758 đạt, 0 lỗi, 474 bỏ qua; sau khi sửa trên cây `6dac3ab`: 1234 thu thập, 759 đạt, 475 bỏ qua, 0 lỗi, sàn mới; ruff đạt trên hai tệp đã đổi. Ứng dụng báo lịch `enabled` 1, `active` ở đầu lượt, lượt thứ mười lăm liên tiếp
+nhả khóa lúc 03:33:58 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

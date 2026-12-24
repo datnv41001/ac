@@ -1,0 +1,29 @@
+ok  | item commit e13a8cf                | found 19 (expected >= 8)
+ok  | fix commit 9f537d1                 | found 14 (expected >= 6)
+ok  | fingerprint 9e5565ce9e6b           | found  6 (expected >= 4)
+ok  | 206 fingerprints                   | found  1 (expected == 1)
+ok  | floor 1189/737/452 short form      | found  2 (expected == 2)
+ok  | floor 1189/737/452/43 long form    | found  2 (expected >= 2)
+ok  | first default run red              | found  5 (expected >= 4)
+ok  | first default run counts           | found  1 (expected == 1)
+ok  | journey runs                       | found  4 (expected >= 4)
+ok  | journey failures                   | found  5 (expected >= 4)
+ok  | review 8 #11 written at run 90 (either case) | found  5 (expected >= 5)
+ok  | review 8 #12 opens at run 98       | found  3 (expected >= 3)
+ok  | review-10 cap measured             | found  1 (expected == 1)
+ok  | counter 90                         | found  1 (expected == 1)
+ok  | counter 89 progressed              | found  1 (expected == 1)
+ok  | counter 0 since review 8           | found  1 (expected == 1)
+ok  | counter 24 since rà 32             | found  1 (expected == 1)
+ok  | counter 17 without lock after folding BUSY | found  1 (expected == 1)
+ok  | BUSY activations folded            | found  1 (expected == 1)
+ok  | second suite run does not print subtests | found  2 (expected >= 2)
+ok  | schedule active at run 90          | found  1 (expected == 1)
+ok  | next run 91 closes AD-57           | found  1 (expected == 1)
+ok  | lessons 138 and 139                | found  2 (expected == 2)
+ok  | no empty parentheses after a space | pattern '\\s\\(\\)' absent
+ok  | no inline fact hack                | pattern 'c\\.values' absent
+ok  | no builtins import                 | pattern '__import__' absent
+ok  | no placeholder seconds             | pattern '380,00 s' absent
+ok  | stale review-10 wording            | pattern 'review 8 lượt lần thứ 11' absent
+BAD checks: 0

@@ -1,0 +1,10 @@
+..F                                                                      [100%]
+================================== FAILURES ===================================
+_ test_owner_previews_a_change_and_writes_the_credit_ledger_through_the_page[sqlite] _
+tests\browser_billing.py:857: in test_owner_previews_a_change_and_writes_the_credit_ledger_through_the_page
+    assert ledger_lines(manager) == sorted([
+E   AssertionError: assert ['Cấp · 10.00...bởi b375feed'] == ['Cấp · 10.00...bởi b375feed']
+E     
+E     At index 1 diff: 'Dùng · 1.990,00 · cho hóa đơn số 1 · Trả nốt hóa đơn 1 · lúc 13/02/2026 09:00 bởi b375feed' != 'Dùng · 1.990,00 · cho hóa đơn số 1 · lúc 13/02/2026 09:00 bởi b375feed'
+E     Use -v to get more diff
+1 failed, 2 passed in 39.08s

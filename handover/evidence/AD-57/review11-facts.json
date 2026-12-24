@@ -1,0 +1,421 @@
+{
+ "rows_since_review10": [
+  {
+   "line": 379,
+   "day": "2026-12-14",
+   "start": "02:11",
+   "end": "02:40",
+   "item": "AD-58",
+   "minutes": 29,
+   "failed": false,
+   "result_head": "Review quản trị lần thứ 10 ở đầu lượt (viết sau tám lượt có tiến triển kể từ review lần thứ 9, không lượt nào thất bại hay không có khóa ở giữa; tám lượt giữ khóa 221 phút; kiểm lại 80 con số test của",
+   "commit_cell": "`32daaa7` (phép thử, hai sửa đổi, tệp khóa runtime) và commit sổ của lượt này",
+   "cells": 6,
+   "paused_note": true
+  },
+  {
+   "line": 378,
+   "day": "2026-12-14",
+   "start": "02:49",
+   "end": "03:06",
+   "item": "AD-58",
+   "minutes": 17,
+   "failed": false,
+   "result_head": "Trang phần một của AD-58 (`#/quotes`, `46a3240`, 845 dòng thêm trong 8 tệp; phép thử cháy trước khi có trang: 1 lỗi). `app/static/quote-desk.js` và `quote-desk.css`, đăng ký ở `index.html`, `app.js`, ",
+   "commit_cell": "`46a3240` (giao diện phần một và hành trình Chromium) và commit sổ của lượt này",
+   "cells": 6,
+   "paused_note": true
+  },
+  {
+   "line": 377,
+   "day": "2026-12-14",
+   "start": "03:13",
+   "end": "03:26",
+   "item": "AD-58",
+   "minutes": 13,
+   "failed": false,
+   "result_head": "Hoàn tất phần một của AD-58 (`b6b84ef`, 150 dòng thêm trong 8 tệp): (1) sửa lỗi phát hiện khi xem ảnh 390 px ở lượt 83 — báo giá nháp bị rút trước khi gửi (`sent_at` trống) nay ẩn hoàn toàn với người ",
+   "commit_cell": "`b6b84ef` (sửa lọc `sent_at`, migration v2, phép thử, tài liệu phần một, khóa runtime) và ",
+   "cells": 6,
+   "paused_note": true
+  },
+  {
+   "line": 376,
+   "day": "2026-12-14",
+   "start": "03:33",
+   "end": "03:56",
+   "item": "AD-58",
+   "minutes": 23,
+   "failed": false,
+   "result_head": "Mã phần hai của AD-58 (hợp đồng từ SOW đã ký và phụ lục đánh số trong sandbox, `2882088`, 1223 dòng thêm trong 10 tệp). Mở rộng phiếu (trường 6, 8, 10) bằng `$W/tmp/r85_sheet.py` trước khi viết mã; ph",
+   "commit_cell": "`2882088` (mã phần hai, migration v3, phép thử, ghim kiểm kê, khóa runtime) và commit sổ c",
+   "cells": 6,
+   "paused_note": true
+  },
+  {
+   "line": 375,
+   "day": "2026-12-14",
+   "start": "04:05",
+   "end": "04:25",
+   "item": "AD-58",
+   "minutes": 20,
+   "failed": false,
+   "result_head": "Hoàn tất và đóng `AD-58` ở mức L3 trong lab (`424b4f4`, 862 dòng thêm trong 17 tệp). (1) Vá lỗ hổng SQL thô `wanted = 'nobody'` trong `amc_acl.quote_step()` của `001_catalog.sql`: phép thử cháy trước ",
+   "commit_cell": "`424b4f4` (vá trigger v4, trang `#/contracts`, hành trình Chromium, tài liệu AGY-03, khóa ",
+   "cells": 6,
+   "paused_note": true
+  },
+  {
+   "line": 374,
+   "day": "2026-12-14",
+   "start": "04:29",
+   "end": "04:35",
+   "item": "AD-57",
+   "minutes": 6,
+   "failed": false,
+   "result_head": "Mở hạng mục `AD-57` (phần ngoài tín hiệu nghiệm thu của SAA-09 trong sandbox) bằng phiếu 15 trường ở mục 8 trước khi viết mã, 5 quyết định thiết kế ở lưu trữ phần B và 3 nguồn ở phần C. Kiểm kê bằng l",
+   "commit_cell": "commit sổ và lưu trữ của lượt này (không đổi mã)",
+   "cells": 6,
+   "paused_note": true
+  },
+  {
+   "line": 373,
+   "day": "2026-12-14",
+   "start": "04:40",
+   "end": "05:04",
+   "item": "AD-57",
+   "minutes": 24,
+   "failed": false,
+   "result_head": "Mã phần một của AD-57 (trung tâm trợ giúp `support_articles`, phiếu hỗ trợ `support_tickets` / `support_ticket_replies` và nâng cấp idempotent sang sự cố AD-06, `7ec5e98`, 1517 dòng thêm trong 10 tệp)",
+   "commit_cell": "`7ec5e98` (mã phần một, migration v2, phép thử, kiểm kê, khóa runtime) và commit sổ của lư",
+   "cells": 6,
+   "paused_note": true
+  },
+  {
+   "line": 372,
+   "day": "2026-12-14",
+   "start": "08:05",
+   "end": "08:29",
+   "item": "AD-57",
+   "minutes": 24,
+   "failed": false,
+   "result_head": "Mã phần hai của AD-57 (cờ tính năng theo tenant trong sandbox `support_feature_flags` và lịch sử chỉ nhận thêm `support_feature_flag_events`, `5058d5b`, 663 dòng thêm trong 10 tệp). Kiểm 11 cột varcha",
+   "commit_cell": "`5058d5b` (mã phần hai, migration v3, phép thử, khóa runtime) và commit sổ của lượt này",
+   "cells": 6,
+   "paused_note": false
+  }
+ ],
+ "gaps_minutes": [
+  9,
+  7,
+  7,
+  9,
+  4,
+  5,
+  181
+ ],
+ "minutes_total": 156,
+ "minutes_longest": 29,
+ "minutes_shortest": 6,
+ "over20": 4,
+ "over30": 0,
+ "over60": 0,
+ "mean": 20,
+ "productive_runs": 8,
+ "failed_runs": 0,
+ "first_start": "2026-12-14 02:11",
+ "last_end": "2026-12-14 08:29",
+ "commits_since": 15,
+ "commit_kinds": {
+  "code": 7,
+  "docs": 8
+ },
+ "rec81": "082a2e1",
+ "commit_log": [
+  "32daaa7 12-14 02:24 Add the rival-insertion tests of AD-58 for every except branch of a write path and fix what the red run showed: the first write of a quote joins the block that answers 409 when the same request key arrives twice, and SQLite gains the guard that keeps a closed quote as the PostgreSQL trigger does; a value of spaces alone is pinned as an invalid body",
+  "6c176b8 12-14 02:41 Record run 82 (review 10, archive re-check and AD-58 rival tests): review 10 after eight productive runs, 80 of 80 archive test counts verified, three stale section-0 rows corrected, rival tests and two fixes at 32daaa7, floor 1157/722/435/43, fingerprint 2c5a2fe24b9a, lessons 132-133",
+  "46a3240 12-14 02:57 Add the part-one quotes page of AD-58 and its Chromium journey: staff manage the service catalog, draft/edit/send/withdraw quotes and write the SOW from an order; a client contact sees no catalog and only their client's non-draft quotes to decline or order by digest with an optional PO reference; audited at 1440, 820 and 390 px, light and dark, from the keyboard",
+  "60301a9 12-14 03:06 Record run 83 (AD-58 part-one quotes page): #/quotes page and Chromium journey at 46a3240 (3 passed with browser_commercial.py, 18 screenshots 1440/820/390 light/dark, min contrast 6.923), floor unchanged 1157/722/435/43, visual-check finding on withdrawn-before-sent drafts logged, lesson 134",
+  "b6b84ef 12-14 03:19 Fix AD-58 client visibility for withdrawn-before-sent drafts (API + quotes migration v2 RLS + tests) and add part-one module documentation docs/COMMERCIAL-QUOTES.md: drafts withdrawn with sent_at IS NULL stay hidden from client contacts (404 / 0 RLS rows) while sent-then-withdrawn quotes remain visible and refuse orders (409)",
+  "c212f7c 12-14 03:26 Record run 84 (AD-58 part one complete): sent_at visibility fix + quotes migration v2 RLS + docs/COMMERCIAL-QUOTES.md at b6b84ef, floor 1159/723/436/43 (+1/+1), Lab quotes line level 2, fingerprint 0716ec16012b (200 keys), lesson 135",
+  "2882088 12-14 03:47 Add AD-58 part two (commercial contracts from signed SOWs and numbered annexes): forward migration 003_contracts.sql with RLS and triggers (amc_acl.quote_versions v3), app/contract_models.py with SQLite guards, app/contracts.py API (including deterministic printable view and sent_at visibility), inventory pin, and full SQLite/PostgreSQL lab tests including rival-insertion races",
+  "d341e84 12-14 03:56 Record run 85 (AD-58 part two code: commercial contracts and numbered annexes on 2882088)",
+  "424b4f4 12-14 04:16 Complete AD-58 (part-two contracts & annexes UI #/contracts, Chromium journeys, quote_step v4 trigger fix, and AGY-03 documentation): add app/static/contract-desk.{js,css} and #/contracts routing, tests/browser_contracts.py (1440/820/390 light/dark keyboard), forward migration 004_quote_step_nobody.sql rejecting wanted='nobody' in quote_step (amc_acl.quote_versions v4), update docs/COMMERCIAL-QUOTES.md and AGY-03 rows in IMPLEMENTATION_STATUS.md & PR9-TRACEABILITY.md",
+  "b54fc51 12-14 04:25 Record run 86: close AD-58 at L3 in lab on 424b4f4 (move sheet to archive E, DONE 22, quote_versions v4, fingerprint 1855f6266233, lesson 137)",
+  "d7cc59b 12-14 04:35 Record run 87: open AD-57 (SAA-09 beyond acceptance signal in sandbox) by 15-field sheet before code with 5 design decisions and 3 sources",
+  "7ec5e98 12-14 04:50 Add AD-57 part one (help center articles, support tickets with sequential replies and AD-06 escalation): forward migration 002_help_tickets.sql with RLS and triggers (amc_acl.support_versions v2, published_at/visibility filtering and wanted='nobody' rejection), app/support_ops_models.py with SQLite guards, app/support_ops.py API, inventory pin, runtime fingerprint 96f3d6353682, and SQLite/PostgreSQL lab tests including rival-insertion races",
+  "38f7ff7 12-14 05:05 Record run 88 (AD-57 part-one code on 7ec5e98: help center, support tickets with AD-06 escalation, migration v2, 19/19 PG lab, 6/7 mutations killed + 1 held by transition clause, floor 1182/734/448)",
+  "5058d5b 12-14 08:13 Add AD-57 part two (tenant-scoped sandbox feature flags with mandatory reason, optimistic versioning and append-only history): forward migration 003_feature_flags.sql (amc_acl.support_versions v3, RLS hiding client_viewer, triggers), app/support_flags_models.py with SQLite guards, app/support_flags.py API, runtime fingerprint 9e5565ce9e6b, and SQLite/PostgreSQL lab tests including rival-write races",
+  "a9edac8 12-14 08:29 Record run 89 (AD-57 part-two feature flags on 5058d5b: migration v3, 26/26 PG lab, 4/4 mutations killed, floor 1189/737/452/43, schedule back active)"
+ ],
+ "lines_added_by_area": {
+  "app/": 2262,
+  "migrations/": 859,
+  "tests/": 2161,
+  "docs/": 376
+ },
+ "files_by_area": {
+  "app": 26,
+  "migrations": 21,
+  "tests": 16,
+  "docs": 25
+ },
+ "ledger_chars": [
+  241812,
+  246067
+ ],
+ "archive_chars": [
+  836159,
+  930019
+ ],
+ "lessons": [
+  131,
+  137
+ ],
+ "floor": [
+  [
+   1153,
+   720,
+   433
+  ],
+  [
+   1189,
+   737,
+   452
+  ]
+ ],
+ "items": [
+  [
+   62,
+   {
+    "DONE": 21,
+    "OPEN": 37,
+    "BLOCKED-OWNER": 3,
+    "IN_PROGRESS": 1
+   }
+  ],
+  [
+   62,
+   {
+    "DONE": 22,
+    "OPEN": 36,
+    "BLOCKED-OWNER": 3,
+    "IN_PROGRESS": 1
+   }
+  ]
+ ],
+ "sheets": [
+  {
+   "item": "AD-57",
+   "place": "ledger 8",
+   "ledger_line": 232,
+   "fields": {
+    "1": 256,
+    "2": 821,
+    "3": 542,
+    "4": 562,
+    "5": 264,
+    "6": 1590,
+    "7": 464,
+    "8": 1459,
+    "9": 1616,
+    "10": 1930,
+    "11": 1331,
+    "12": 530,
+    "13": 397,
+    "14": 813,
+    "15": 1582
+   },
+   "longest": 1930,
+   "sum": 14157
+  },
+  {
+   "item": "AD-58",
+   "place": "archive E",
+   "archive_line": 1401,
+   "fields": {
+    "1": 237,
+    "2": 1233,
+    "3": 720,
+    "4": 705,
+    "5": 347,
+    "6": 2786,
+    "7": 774,
+    "8": 2296,
+    "9": 3095,
+    "10": 5775,
+    "11": 3129,
+    "12": 745,
+    "13": 410,
+    "14": 2733,
+    "15": 3228
+   },
+   "longest": 5775,
+   "sum": 28213
+  }
+ ],
+ "log_files": 198,
+ "log_labels": {
+  "AD-57a": 10,
+  "AD-57b": 34,
+  "AD-57c": 21,
+  "AD-58b": 3,
+  "AD-58c": 27,
+  "AD-58d": 15,
+  "AD-58e": 19,
+  "AD-58f": 37,
+  "AD-58g": 22,
+  "memory-before-r81": 1,
+  "memory-before-r82": 1,
+  "memory-before-r83": 1,
+  "memory-before-r84": 1,
+  "memory-before-r85": 1,
+  "memory-before-r86": 1,
+  "memory-before-r87": 1,
+  "memory-before-r88": 1,
+  "run-tally.folded": 1,
+  "run-tally.log": 1
+ },
+ "log_words": {
+  "AD-57a": {
+   "dry": 1
+  },
+  "AD-57b": {
+   "default": 1,
+   "lab": 4,
+   "mutat": 1,
+   "dry": 3,
+   "check": 2,
+   "sqlite": 2
+  },
+  "AD-57c": {
+   "lab": 3,
+   "mutat": 1,
+   "dry": 1,
+   "check": 2,
+   "sqlite": 1
+  },
+  "AD-58b": {},
+  "AD-58c": {
+   "default": 1,
+   "lab": 2,
+   "check": 2,
+   "mutat": 1,
+   "sqlite": 5
+  },
+  "AD-58d": {
+   "default": 1,
+   "journey": 4,
+   "check": 1
+  },
+  "AD-58e": {
+   "default": 1,
+   "journey": 1,
+   "lab": 3,
+   "check": 2,
+   "sqlite": 2
+  },
+  "AD-58f": {
+   "lab": 7,
+   "sqlite": 6,
+   "default": 1,
+   "check": 3,
+   "mutat": 1,
+   "dry": 1
+  },
+  "AD-58g": {
+   "default": 1,
+   "journey": 1,
+   "lab": 3,
+   "check": 3,
+   "sqlite": 1,
+   "dry": 1
+  },
+  "memory-before-r81": {},
+  "memory-before-r82": {},
+  "memory-before-r83": {},
+  "memory-before-r84": {},
+  "memory-before-r85": {},
+  "memory-before-r86": {},
+  "memory-before-r87": {},
+  "memory-before-r88": {},
+  "run-tally.folded": {},
+  "run-tally.log": {}
+ },
+ "dry_logs": 7,
+ "new_scripts": 72,
+ "script_names": [
+  "r82.py",
+  "r82_anchors.py",
+  "r82_archive_recheck.py",
+  "r82_check.py",
+  "r82_evidence.py",
+  "r82_labels.py",
+  "r82_memory.py",
+  "r82_mutate.py",
+  "r82_review_facts.py",
+  "r82_rows_lab.py",
+  "r82_seed.py",
+  "r82_sheet.py",
+  "r82_spotcheck.py",
+  "r83.py",
+  "r83_check.py",
+  "r83_evidence.py",
+  "r83_labels.py",
+  "r83_memory.py",
+  "r83_seed.py",
+  "r83_spotcheck.py",
+  "r84.py",
+  "r84_check.py",
+  "r84_evidence.py",
+  "r84_labels.py",
+  "r84_memory.py",
+  "r84_seed.py",
+  "r84_spotcheck.py",
+  "r85.py",
+  "r85_check.py",
+  "r85_evidence.py",
+  "r85_labels.py",
+  "r85_memory.py",
+  "r85_mutate.py",
+  "r85_seed.py",
+  "r85_sheet.py",
+  "r85_spotcheck.py",
+  "r85_widths.py",
+  "r86.py",
+  "r86_check.py",
+  "r86_evidence.py",
+  "r86_labels.py",
+  "r86_memory.py",
+  "r86_seed.py",
+  "r86_spotcheck.py",
+  "r87.py",
+  "r87_check.py",
+  "r87_evidence.py",
+  "r87_inventory.py",
+  "r87_labels.py",
+  "r87_memory.py",
+  "r87_seed.py",
+  "r87_spotcheck.py",
+  "r88.py",
+  "r88_check.py",
+  "r88_crosscheck.py",
+  "r88_evidence.py",
+  "r88_labels.py",
+  "r88_memory.py",
+  "r88_mutate.py",
+  "r88_seed.py",
+  "r88_spotcheck.py",
+  "r88_widths.py",
+  "r89.py",
+  "r89_check.py",
+  "r89_evidence.py",
+  "r89_labels.py",
+  "r89_memory.py",
+  "r89_mutate.py",
+  "r89_seed.py",
+  "r89_sheet.py",
+  "r89_spotcheck.py",
+  "r90_review_facts.py"
+ ]
+}

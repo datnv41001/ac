@@ -1,0 +1,67 @@
+{
+ "head": "08f04f6",
+ "at": "03:39",
+ "day": "13/12/2026",
+ "run": 64,
+ "default": {
+  "line": "697 passed, 406 skipped, 43 subtests passed in 528.64s (0:08:48)",
+  "seconds": "528.64",
+  "exit": 0,
+  "passed": 697,
+  "skipped": 406,
+  "subtests": 43,
+  "failed": 0,
+  "xfail": 0
+ },
+ "lab": {
+  "seconds": 13.26,
+  "passed": 6,
+  "failed": 0,
+  "skipped": 0
+ },
+ "journey": {
+  "seconds": 11.0,
+  "passed": 1,
+  "failed": 0,
+  "skipped": 0
+ },
+ "code": {
+  "tests": 4,
+  "fence_states": 3,
+  "widths": [
+   1440,
+   820,
+   390
+  ],
+  "manifest": "support-ui-sha256.txt"
+ },
+ "fingerprint": "99b81f5d8492",
+ "fingerprints": 188,
+ "growth": 1471,
+ "ui": {
+  "readings": 18,
+  "min_ratio": 6.923,
+  "max_samples": 7,
+  "shots": 18,
+  "widths": [
+   1440,
+   820,
+   390
+  ],
+  "themes": 2,
+  "browser": "159.0.8154.6"
+ },
+ "steps": {
+  "report_to_list_ms": 63,
+  "owner_to_list_ms": 47,
+  "acknowledge_to_list_ms": 47,
+  "confirm_to_list_ms": 125,
+  "resolve_to_list_ms": 140
+ },
+ "attempts": {
+  "attempts": 27,
+  "server_error_runs": 10,
+  "final_runs": 4,
+  "final_passed": 4
+ }
+}

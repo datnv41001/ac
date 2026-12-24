@@ -1,0 +1,6 @@
+{
+ "file": "app/c3_clarification.py",
+ "after": "def approve(",
+ "old": "row = s.get(m.KnowledgeRevision, receipt.result[kind])",
+ "new": "row = s.db.get(m.KnowledgeRevision, receipt.result[kind])"
+}

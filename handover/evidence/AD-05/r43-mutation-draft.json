@@ -1,0 +1,1 @@
+{"file": "app/claim_desk.py", "after": "def save_draft(", "old": "src = s.get(m.KnowledgeRevision, body.source_revision)", "new": "src = s.db.get(m.KnowledgeRevision, body.source_revision)"}

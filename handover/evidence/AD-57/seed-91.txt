@@ -1,0 +1,15 @@
+CAUGHT | corrupt counter 91 | rc=1
+CAUGHT | corrupt counter progressed | rc=1
+CAUGHT | corrupt counter since review 8 | rc=1
+CAUGHT | corrupt items | rc=1
+CAUGHT | item not closed | rc=1
+CAUGHT | corrupt SQLite re-run | rc=1
+CAUGHT | corrupt lab re-run | rc=1
+CAUGHT | corrupt cross-check | rc=1
+CAUGHT | corrupt floor | rc=1
+CAUGHT | corrupt document fix commit | rc=1
+CAUGHT | corrupt schedule pair | rc=1
+CAUGHT | corrupt ledger read count | rc=1
+CAUGHT | corrupt next run | rc=1
+CAUGHT | corrupt review number | rc=1
+SEED PROOF: 14/14 caught

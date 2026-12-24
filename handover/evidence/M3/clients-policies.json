@@ -1,0 +1,86 @@
+{
+ "rowsecurity": [
+  [
+   "clients",
+   true
+  ],
+  [
+   "memberships",
+   true
+  ]
+ ],
+ "policies": [
+  {
+   "schema": "public",
+   "table": "clients",
+   "policy": "scoped_read",
+   "roles": "{amc_runtime}",
+   "command": "SELECT",
+   "using": "((amc_acl.member_role((tenant_id)::text) = ANY (ARRAY['viewer'::text, 'editor'::text, 'admin'::text, 'owner'::text])) OR ((id)::text = amc_acl.client_scope((ten"
+  },
+  {
+   "schema": "public",
+   "table": "clients",
+   "policy": "staff_insert",
+   "roles": "{amc_runtime}",
+   "command": "INSERT",
+   "using": ""
+  },
+  {
+   "schema": "public",
+   "table": "clients",
+   "policy": "staff_update",
+   "roles": "{amc_runtime}",
+   "command": "UPDATE",
+   "using": "(amc_acl.member_role((tenant_id)::text) = ANY (ARRAY['editor'::text, 'admin'::text, 'owner'::text]))"
+  },
+  {
+   "schema": "public",
+   "table": "memberships",
+   "policy": "membership_read",
+   "roles": "{amc_runtime}",
+   "command": "SELECT",
+   "using": "(((user_id)::text = current_setting('amc.user_id'::text, true)) OR (amc_acl.member_role((tenant_id)::text) = ANY (ARRAY['admin'::text, 'owner'::text])))"
+  },
+  {
+   "schema": "public",
+   "table": "memberships",
+   "policy": "membership_rescope",
+   "roles": "{amc_runtime}",
+   "command": "UPDATE",
+   "using": "(((role)::text = ANY ((ARRAY['viewer'::character varying, 'client_viewer'::character varying])::text[])) AND (amc_acl.member_role((tenant_id)::text) = ANY (ARRA"
+  },
+  {
+   "schema": "public",
+   "table": "memberships",
+   "policy": "membership_revoke",
+   "roles": "{amc_runtime}",
+   "command": "DELETE",
+   "using": "(((role)::text = 'client_viewer'::text) AND (amc_acl.member_role((tenant_id)::text) = ANY (ARRAY['admin'::text, 'owner'::text])))"
+  },
+  {
+   "schema": "public",
+   "table": "memberships",
+   "policy": "pool_owner_members",
+   "roles": "{postgres}",
+   "command": "SELECT",
+   "using": "true"
+  },
+  {
+   "schema": "public",
+   "table": "memberships",
+   "policy": "signed_rescope",
+   "roles": "{amc_runtime}",
+   "command": "UPDATE",
+   "using": "amc_acl.authenticated_actor()"
+  },
+  {
+   "schema": "public",
+   "table": "memberships",
+   "policy": "signed_revoke",
+   "roles": "{amc_runtime}",
+   "command": "DELETE",
+   "using": "amc_acl.authenticated_actor()"
+  }
+ ]
+}

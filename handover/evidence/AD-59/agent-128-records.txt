@@ -1,0 +1,44 @@
+All stages GREEN. Final report:
+
+## RUN 128 RECORDS AGENT — REPORT (times from `date`; start 03:53:21, final rehearsal end 04:27:04, this report 04:28 SEAST)
+
+**All 11 deliverables written, compiled (`py_compile` -X utf8 -I) and `bash -n` clean before every run; the final full rehearsal (attempt 28) is GREEN end-to-end. The real repo was never touched** (`git -C $W/main status --porcelain` → empty; HEAD `b17a914` unchanged).
+
+### GREEN per stage (final attempt, log `tmp/r128rec-reh-28-real.log`)
+- **Setup** GREEN — workspace `tmp/r128-agent-w` rebuilt; fictitious lock `item=AD-59 started=2026-12-18T04:16:23` (gap 75 min after the release of run 127 at 03:01:20, read from `logs/AD-59m-release.log`); placeholder PG log built by command from `tmp/r128-full-collected.txt`: 1319 progress places, F at lines 181/828/830, s at 464/473/530/935/1245/1247 (all nine matched the addendum's line numbers), summary «3 failed, 1310 passed, 6 skipped, 43 subtests passed in 1.00s», exit=1, `.times wall 90 s`; journeys placeholder 60 places green `files:37`.
+- **Part A (rehearsal)** GREEN — the REAL `scripts/auto_runtime_lock.py check` on the clone: `RESULT: APPROVED`; last lines: `A start 04:16:27 … A end 04:16:31`.
+- **Dry run** GREEN — last lines: `GUARD 128 126 2 45 5 29 62 25` … `r128: ledger lines 24, archive lines 2, lesson lines 0, problems 0` / `dry run complete`; part C printed `STOP HERE`.
+- **Preview diff** GREEN — `215 lines (219 wrapped), 53611 chars -> r128-previewdiff.txt`.
+- **WRITE=1** GREEN — `written`; `record documents with 0 unterminated rows: 3`; `guard counters from the closing: GUARD 128 126 2 45 5 29 62 25`; guard log tail: `archive numstat: 0 removed, 2 added` / `token and secret scan of the diff: clean` / `counters [128, 126, 2, 45, 5, 29] | items 62 | DONE 25`; `redacted AD-59n-pg-full-1.log: 12 lines kept of 13` (the red arm log is NOT copied into evidence); records commit **`a6d3ddb 2026-12-18 04:26:58 +0700 AD-59 run 128 records: measurement of the closing arms on tree b17a914…`** directly on `b17a914` (parent verified `b17a914`).
+- **Spot check** GREEN — `RESULT: spot check 41 ok, 0 red` (one commit after b17a914 holding ledger+archive only; PG head names this run on `b17a914` with the demoted run-113 head behind «Trước đó, chạy ở lượt 13:58 đến 15:02…» and no doubled lead; FAILED ids of the log == facts failed ids; -rs skip files/ids/reasons == the ledger clause; floor head unchanged on `b850d68`; AD-59 IN_PROGRESS; journal 6 cells; three «lượt thứ bảy liên tiếp»).
+- **Seeds** GREEN — all seven went RED with exit 0: seed 1 counters, 2 journal row, 3 «Lượt trước» numbers, 4 HD plan, 5 PG-head tree, 6 field-10 tail, 7 checkpoint prio.
+- **Evidence** GREEN — `evidence of run 128: 23 files …; arms: pg red, journeys green; hold 635 s`; skipped only backup/release-title/release-text (absent in rehearsal); `redacted instead of pg-full-128.log`.
+
+**GUARD line: `GUARD 128 126 2 45 5 29 62 25`. Rehearsal counters: [127,125,2,45,4,28] → [128,126,2,45,5,29]; tally delta 0; items 62, DONE 25.**
+
+### Coordinator's 8 points — what I did
+1. **Skips** — rewrote: ids come from the progress mapping (authoritative); each `-rs` line (count, file, line, reason) is paired by FILE and to the `def test_…` whose decorator/def block contains the line; count > available ids asserts and stops. **Tested on the REAL `-rs` block** of `logs/AD-60t-journeys-lab-1.log` with `tmp/r113-journey-collected.txt` (56 ids): all four `browser_strategy_*` ids paired with their reasons (the reported line is the `@pytest.mark.skipif` decorator line — benchmark def at 152, stability at 82). Placeholder now uses the real `SKIPPED [1] tests\file.py:LINE: reason` shape (def line found by command in the clone).
+2. **Typed prev numbers** — deleted the tautology; `PREVM` parses passed/failed/skipped/xfail/subtests/pytest-seconds/wall from the present PG-row head (`1229/3/6/0/43/3843,49/3857` at rehearsal); all new texts and deltas use the parsed values; the demoted sentences in «Sàn test»/«Kiểm thử»/RS are carried verbatim from the anchors (split on «Trước đó, …»).
+3. **AUDIT wording** — the contrast wording is used only when every red journey is among the three `«Sàn test»` names (read by command); otherwise the text names the ids and the contrast row splits «lần này còn đỏ / đỏ mới lần này».
+4. **Field 10** now ends `… Chưa làm: đóng L3 (lượt 129).` (r113.py:347 shape).
+5. Dead `RS_A_OLD` line deleted.
+6. Arm-1 start is read from the log header and cross-checked against the file stamp (≤15 s) and the `.times` epochs (≤120 s).
+7. Journal wording is now «đối chiếu bằng cách ánh xạ ký tự tiến độ sang danh sách thu thập (`$W/tmp/r113_progress.py`)».
+8. **Duration row**: run 114's records renamed that row's head to the new numbers (51→64 min, 3042→3857 s, per `tmp/agent-128-facts.txt` §B4); my swap does the same (khoảng {wall_minutes} phút … {pg_wall} s ở lần gần nhất, lượt 128 …), so no stale label remains; the lookup prefix is number-free («| Bộ test đầy đủ trên PostgreSQL mất khoảng») precisely so the rename cannot break the second edit.
+
+### Anchors not found / real-wording deviations (all resolved, every swap asserts count==1)
+- No brief anchor was missing from the ledger at `b17a914`. Deviations from the r127-model shapes: the carried reader report ends «…**chưa dòng nào nói rõ.** » (r127's regex assumed «chưa nói rõ»); the checkpoint's «Lịch:» sentence has **no** «trạng thái» word; the Lịch ACTIVE sentence follows r127's form (with the «trước đó `enabled` 0 …» tail); the second duration-row lookup needed the number-free prefix above; the journal row needed a real 6-cell split (commit cell | test cell | next cell); part D's row behind the new measurement row is run 125's, not run 113's (spotcheck now asserts the previous top row unchanged instead).
+- `tmp/r128-server-files-collect.txt` ends «no tests collected, 8 errors in 1.86s» + «collect exit 2» (my tool checks tail-3, not r113's tail-2 form).
+
+### Discrepancies brief ↔ real files
+1. Addendum already knew the journeys line 1 has no file count — confirmed in `tmp/r128_labjourneys.sh` (line 26); the journeys' own `pytest exit=` differs from the exit-file exit named in line 1 (that exit is arm 1's — the tool now asserts head-exit == PG exit and reads the journeys exit from «pytest exit=»).
+2. `agent-128-read.txt` line 9 uses a different reconciliation form than run 127's (no «(426 CR + 426 LF)» parenthetical): «`wc -l -c -m …` → `426 312005 386251`, `grep -c $'\r'` → `426` … = 312005 − 852 = 311153» — regexed as found; cross-checked by `git show b17a914:…`: 426 LFs, 311153 chars without CR/LF.
+3. `r128m-usage-agents.json` has no «records» role (addendum knew); reader reads: requests 57, tokens 8039997, tool_uses 78 — my tool reads only «reader».
+4. Verified addendum line numbers in `tmp/r128-full-collected.txt`: failed 181/828/830, skipped 464/473/530/935/1245/1247 — all exact.
+5. `logs/run-tally.log` = 45 lines, `run-tally.folded` = 45 → delta 0 (GUARD fourth number 45 confirmed).
+
+### Caveat for the lock phase
+The journeys placeholder is GREEN (60 đạt, 0 lỗi), so the red-journeys paths (contrast row, billing-red verdict, redacted journeys summary) are written and compile but were only exercised through the PG arm (red). The billing-row verdict cites the red ids; if the main session runs billing alone-runs, its classification should be appended to that row by the main session (my tool does not glob alone-run logs).
+
+### Files created (all in `$W/tmp`; sha256[:16])
+`r128.py` 6e4c57c9d1263028 (704 lines) · `r128_a.sh` e704b6f1638cd785 · `r128_c.sh` 2f4fb277786a08bb · `r128_messages.py` 0cfe43491d6b3f12 · `r128_title.py` 4e21f8864107c2e2 · `r128_spotcheck.py` 9b6cae907c0f553c · `r128_evidence.py` f8a91c135741f7ff · `r128_redacted.py` a9687ff8d8452e67 · `r128_previewdiff.py` a47e93af14a6d5d9 · `r128_rehearse_setup.py` be82515965d3cecf · `r128rec_rehrun.sh` b75e37ad469a553e. Rehearsal artifacts: `tmp/r128-agent-w/` (workspace, logs, evidence/AD-59 incl. closing-facts-128.json, guard-128.log, spotcheck-128.txt, dry/write logs), `tmp/r128-records-clone` (analysis clone, untouched at b17a914) and `tmp/r128-records-clone-2 … -29` (28 rehearsal attempts), logs `tmp/r128rec-reh-1-real.log … -28-real.log`. No main-session tool was edited; no lock/lab/test/browser/Docker/model/pytest anywhere; `lab/auto.env` and the real `RUN.lock` never opened; no token or DSN printed (the rehearsal token `740bda11…` is a marked-fictitious sha256).

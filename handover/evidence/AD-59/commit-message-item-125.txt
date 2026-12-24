@@ -1,0 +1,25 @@
+AD-59 part three except tests: the refusals and `except` branches of part three measured — app/billing_payments.py
+loses the two copies of the guard of write_run (six lines, behaviour unchanged), tests/test_billing_payments.py gains
+the tests
+
+The sheet of part three was amended and committed BEFORE this code (e780cb1: fields 8 and 11). One commit of
+2 item files plus the runtime lock record:
+
+- app/billing_payments.py (-6 lines, behaviour unchanged): the SAME guard block `if attempt.state != "scheduled":
+  ... continue` stood THREE times in a row in write_run since c054c7b; the two copies are removed (the mutation of the
+  guard was masked by its copies: on a clone of the unfixed tree the driver run --masked reported SURVIVED on both arms
+  and the plain spec was BROKEN, «occurs 3 times»; a decision row of archive part B records the de-duplication).
+  app/ is inside the fingerprint scope, so this run records a NEW fingerprint (no. 223) and does NOT migrate: nothing
+  of the database changes and the lab keeps the billing line [1, 2, 3, 4, 5].
+- tests/test_billing_payments.py (+171/-1, 26 test functions): the refusal and `except` branches of
+  the six writing routes, the shared helper conflict_of, the SQLite arm writers, the policy arm and the guard of
+  write_run now have tests — 5 new collected ids on SQLite
+  (test_a_payment_above_what_the_invoice_still_owes_is_refused_and_writes_nothing[sqlite], test_a_payment_above_what_the_invoice_still_owes_is_refused_and_writes_nothing[postgres], test_a_draft_invoice_is_not_paid_until_it_is_issued[sqlite], test_a_draft_invoice_is_not_paid_until_it_is_issued[postgres], test_two_arrivals_with_one_request_key_collide_in_the_write_of_a_payment_and_of_a_refund) and the lab-only test_a_database_failure_of_another_kind_is_not_a_refusal_on_the_other_writes;
+  two existing tests gained assertions (a stale version at the record of a refund; a first policy with a version other
+  than 0) and the word a refusal test looks for was made precise («thành công» -> «chỉ hoàn tiền cho», because both
+  refusals of a refund carry «thành công» and mutation 25 survived the first rehearsal).
+
+The fingerprint of the uncommitted tree was recorded before any lab command (no. 223, 8102935b98cf); the targeted
+tests on SQLite ran 42 passed 48 skipped (35.35 s) and the lab arm of the five test files
+90 passed (109.66 s); ruff clean. The mutation measurement on the lab and the default suite follow on
+the clean tree of this commit; run 125 records their numbers (a new floor: the new tests add tests to the default suite).

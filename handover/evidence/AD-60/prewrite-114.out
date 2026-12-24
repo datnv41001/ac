@@ -1,0 +1,12 @@
+lock item: AD-60 | started: 2026-12-15T22:20:30 | token lines: 1 | copy lines: 3
+masked copy holds the same item and start: True | lock token line is in the run-begin record: True
+lock mtime: 22:20:30 | now: 22:21:22 | lock age minutes: 0
+HEAD: e432c6a == expected: True | branch: main
+backup HEAD.txt starts with the HEAD of the tree before this run: True
+dirty files: 0 | tally lines: 27 == 27 | folded: 27 == 27
+one commit since the records of run 113 and it holds exactly the three documents of the item: True
+document check: before the commit == after the commit == the evidence copy; names 37 of 37 | statements ok 21 | failed 0 | True
+final dry run complete with zero problems: True
+preview read after the final dry run: True | reading lines: 271
+reader's report names the wrapped lines of the ledger (525): True
+PRE-WRITE OK: True | lock age minutes at this check: 0

@@ -1,0 +1,262 @@
+{
+  "run": 102,
+  "at": "02:43",
+  "day": "15/12/2026",
+  "item": "AD-60",
+  "kind": "page part three (no Python change), one repaired link, default suite below the floor by one (known coarse-clock risk), stalled turn, short close",
+  "code": "68762f4",
+  "prev": "3439891",
+  "page1": "152d649",
+  "page2": "1843293",
+  "lock": "23:44:55",
+  "lock_day": "2026-12-14",
+  "calls": {
+    "calls": {
+      "before": 0,
+      "after": 0,
+      "used": 0
+    }
+  },
+  "app": {
+    "enabled": 1,
+    "status": "active",
+    "checked": "23:44"
+  },
+  "counters_before": [
+    101,
+    99,
+    2,
+    27,
+    2,
+    2
+  ],
+  "counters_after": [
+    102,
+    100,
+    2,
+    27,
+    3,
+    3
+  ],
+  "review": {
+    "run": 102,
+    "prev": 101,
+    "next_run": 103,
+    "after_next": 104,
+    "review_no": 12,
+    "next_review_run": 107,
+    "next_r32": 131,
+    "since8": 2,
+    "since32": 2,
+    "counters": [
+      101,
+      99,
+      2,
+      27,
+      2,
+      2
+    ],
+    "pg_run": 73,
+    "lines": 499,
+    "agent": {
+      "agent_tokens": 463684,
+      "agent_tool_uses": 8,
+      "agent_seconds": 193
+    }
+  },
+  "default": {
+    "line": "1 failed, 757 passed, 474 skipped, 43 subtests passed in 782.49s (0:13:02)",
+    "seconds": "782.49",
+    "exit": 1,
+    "passed": 757,
+    "skipped": 474,
+    "subtests": 43
+  },
+  "failed": "1",
+  "solo": {
+    "1": [
+      null,
+      "1",
+      "1",
+      null,
+      "3.19"
+    ],
+    "2": [
+      null,
+      "1",
+      "1",
+      null,
+      "2.95"
+    ],
+    "3": [
+      null,
+      "1",
+      "1",
+      null,
+      "3.09"
+    ]
+  },
+  "suite_at": "00:10",
+  "stall": {
+    "stall_from": "00:10",
+    "resumed": "02:32"
+  },
+  "lock_minutes": 178,
+  "floor": [
+    1232,
+    758,
+    474,
+    43
+  ],
+  "journey": {
+    "red": [
+      "1",
+      null,
+      null,
+      null,
+      "19.97"
+    ],
+    "first": [
+      null,
+      "1",
+      null,
+      null,
+      "28.27"
+    ],
+    "all": [
+      null,
+      "3",
+      null,
+      null,
+      "70.40"
+    ],
+    "old": [
+      null,
+      "1",
+      null,
+      null,
+      "23.79"
+    ],
+    "runs": {
+      "1": [
+        null,
+        "1",
+        null,
+        null,
+        "28.27"
+      ],
+      "2": [
+        "1",
+        "2",
+        null,
+        null,
+        "65.41"
+      ],
+      "2b-unpatched": [
+        "1",
+        "2",
+        null,
+        null,
+        "61.43"
+      ],
+      "3": [
+        null,
+        "3",
+        null,
+        null,
+        "70.40"
+      ]
+    }
+  },
+  "items": {
+    "total": 62,
+    "done": 23,
+    "tally": {
+      "DONE": 23,
+      "OPEN": 35,
+      "BLOCKED-OWNER": 3,
+      "IN_PROGRESS": 1
+    }
+  },
+  "gap": 12,
+  "prev_release": "23:32:16",
+  "files": [
+    "app/static/influence-desk.css",
+    "app/static/influence-desk.js",
+    "tests/browser_influence_execution.py"
+  ],
+  "steps": {
+    "add_line_to_card_ms": 141,
+    "stale_approval_to_card_ms": 141,
+    "approve_to_card_ms": 171
+  },
+  "shots": 60,
+  "readings": 60,
+  "grown": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 492,
+    "11": 476,
+    "12": 0,
+    "13": 0,
+    "14": 319,
+    "15": 945
+  },
+  "sheet_before": {
+    "1": 256,
+    "2": 1741,
+    "3": 1081,
+    "4": 1169,
+    "5": 264,
+    "6": 2660,
+    "7": 773,
+    "8": 1776,
+    "9": 3900,
+    "10": 4463,
+    "11": 3117,
+    "12": 853,
+    "13": 427,
+    "14": 2437,
+    "15": 3743
+  },
+  "facts": {
+    "routes": 29,
+    "staff": 16,
+    "client": 2,
+    "reads": 11,
+    "part": 3,
+    "journey_runs": 4,
+    "red_runs": 2,
+    "page_defects": 0,
+    "test_faults": 1,
+    "screen": [
+      1440,
+      820,
+      390
+    ],
+    "cap10": 700,
+    "cap11": 500,
+    "agreement_routes": 6,
+    "agreement_writes": 3,
+    "ruff_repo": 285
+  },
+  "stages": [
+    "agreed",
+    "agreement-approved",
+    "agreement-drafted",
+    "agreement-signed",
+    "approved",
+    "draft-checked",
+    "draft-outside",
+    "draft-read",
+    "edited",
+    "researched"
+  ]
+}

@@ -1,0 +1,14 @@
+journey exit 0
+tree 802bb3b uncommitted=0 | browser journey tests/browser_billing.py (two journeys), AMC_TEST_PG unset, started 01:31:55 on 2026-12-16
+..                                                                       [100%]
+2 passed in 24.01s
+pytest exit=0
+browser-observations-invoices.json
+browser-observations.json
+canceled-1440-dark.png
+canceled-1440-light.png
+canceled-390-dark.png
+canceled-390-light.png
+canceled-820-dark.png
+canceled-820-light.png
+observation files: 2

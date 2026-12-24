@@ -1,0 +1,14 @@
+tree a41a73b+tests/browser_billing.py (the final journey file only; page and server unchanged) | browser journey tests/browser_billing.py -k invoices on the old page, AMC_TEST_PG unset, started 01:29:06 on 2026-12-16
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_owner_enters_a_tax_rate_issues_and_voids_invoices_through_the_page[sqlite] _
+tests\browser_billing.py:361: in test_owner_enters_a_tax_rate_issues_and_voids_invoices_through_the_page
+    expect(desk.locator("#billing-plans li")).to_have_text(BILL_PLANS)
+E   AssertionError: Locator expected to have text '['Starter (sandbox) (mã sandbox-starter): 30 ngày một kỳ, 20 lượt việc mỗi kỳ · giá giả định của sandbox: 1.990,00', 'Team (sandbox) (mã sandbox-team): 30 ngày một kỳ, 100 lượt việc mỗi kỳ · giá giả định của sandbox: 7.990,00', 'Scale (sandbox) (mã sandbox-scale): 30 ngày một kỳ, 500 lượt việc mỗi kỳ · giá giả định của sandbox: 29.900,00']'
+E   Actual value: ['Starter (sandbox) (mã sandbox-starter): 30 ngày một kỳ, 20 lượt việc mỗi kỳ', 'Team (sandbox) (mã sandbox-team): 30 ngày một kỳ, 100 lượt việc mỗi kỳ', 'Scale (sandbox) (mã sandbox-scale): 30 ngày một kỳ, 500 lượt việc mỗi kỳ'] 
+E   Call log:
+E     - Expect "to_have_text" locator("#billing-desk").locator("#billing-plans li") with timeout 5000ms
+E     - waiting for locator("#billing-desk").locator("#billing-plans li")
+E       14 × locator resolved to 3 elements
+1 failed in 9.93s
+pytest exit=1

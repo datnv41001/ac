@@ -1,0 +1,672 @@
+
+=== Lượt 21 · AD-05 còn IN_PROGRESS: dòng 8 của ma trận có phép thử âm trên SQLite và PostgreSQL lab (commit ghi sổ df49c6d); AD-53 mới mở
+xác nhận lúc 2026-12-12 00:46:18
+git rev-parse HEAD: df49c6d5ad9a439eee0c31cd547452937732690c
+backup/HEAD.txt:    df49c6d5ad9a439eee0c31cd547452937732690c
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds df49c6d5ad9a439eee0c31cd547452937732690c
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T00:25:45 age=20 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 00:25 đến 00:46: `AD-05` (IN_PROGRESS), không gọi mô hình (237 trước, 237 sau). Mở phiếu 15 trường. Viết 3 hàm phép thử (9 biến thể) cho dòng 8 của ma trận trong `tests/test_error_response_hygiene.py`; mã hiện tại không lộ gì trên các đường đã thử. Phép đối chứng: gắn tạm bộ xử lý 500 echo văn bản exception thì 6/6 biến thể đỏ, đã hoàn nguyên. Bộ mặc định trên cây `4c30f0e`: 990 thu thập, 644 đạt, 346 bỏ qua, 0 lỗi, 43 subtest đạt (374,68 s); nhánh PostgreSQL lab của tệp mới: 18 đạt. Số bỏ qua tăng từ 337 lên 346 vì nhánh PostgreSQL của tệp mới bỏ qua khi `AMC_TEST_PG` không đặt. Phát hiện: server thật của lab đóng 6 trên 24 kết nối thay vì trả 500 (AD-53)
+nhả khóa lúc 00:46:19 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+
+=== Lượt 22 · AD-05 còn IN_PROGRESS: dòng 3 của ma trận có phép thử âm cho bốn route lõi và cho quy tắc không nhận tenant từ thân yêu cầu (commit ghi sổ 6778955)
+xác nhận lúc 2026-12-12 00:59:45
+git rev-parse HEAD: 6778955d3d55d7c991b1914599c1b8f8b56f6c6e
+backup/HEAD.txt:    6778955d3d55d7c991b1914599c1b8f8b56f6c6e
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 6778955d3d55d7c991b1914599c1b8f8b56f6c6e
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T00:48:01 age=11 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 00:48 đến 00:59: `AD-05` (IN_PROGRESS), không gọi mô hình (237 trước, 237 sau). Viết 2 hàm phép thử cho dòng 3 của ma trận trong `tests/test_body_identifier_scope.py`: mã đối tượng của tenant B trong thân yêu cầu của tenant A bị trả 404 ở bốn route tạo mới lõi và không đổi danh sách của bên nào; không mô hình thân yêu cầu nào của 157 thao tác mang trường `tenant_id`. Mã hiện tại giữ đúng trên các đường đã thử. Phép đối chứng: gỡ kiểm tra ở hai route thì 2/2 biến thể đó đỏ; thêm trường `tenant_id` vào một mô hình thì phép thử schema đỏ; đã hoàn nguyên. Bộ mặc định trên cây `4fccc3f`: 999 thu thập, 649 đạt, 350 bỏ qua, 0 lỗi, 43 subtest đạt (369,63 s); nhánh PostgreSQL lab của tệp mới: 9 đạt. Số bỏ qua tăng từ 346 lên 350 vì nhánh PostgreSQL của tệp mới bỏ qua khi `AMC_TEST_PG` không đặt
+nhả khóa lúc 00:59:46 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+
+=== Lượt 23 · AD-05 còn IN_PROGRESS: dòng 3 của ma trận có phép thử âm cho bốn route cấp quyền (commit ghi sổ 6fb9ab9)
+xác nhận lúc 2026-12-12 01:19:51
+git rev-parse HEAD: 6fb9ab9410880a4575ed8db81c881f1ccc03a5d4
+backup/HEAD.txt:    6fb9ab9410880a4575ed8db81c881f1ccc03a5d4
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 6fb9ab9410880a4575ed8db81c881f1ccc03a5d4
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T01:00:55 age=18 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 01:00 đến 01:19: `AD-05` (IN_PROGRESS), không gọi mô hình (237 trước, 237 sau). Viết 4 phép thử cho dòng 3 của ma trận trong `tests/test_body_identifier_grants.py` (quyền duyệt, phạm vi khách hàng, lời mời, brief workforce), thành viên khách hàng dựng bằng luồng mời thật: mã đối tượng hoặc người nhận của tenant B bị trả 404, quyền và phạm vi không đổi; phép đối chứng dương đạt ở cả bốn route. Mã hiện tại giữ đúng trên các đường đã thử. Phép đối chứng: gỡ so khớp trong `validate_scope` thì 2/2 phép thử liên quan đỏ; gỡ kiểm tra ở route phạm vi khách hàng thì 1/1 đỏ; đã hoàn nguyên. Bộ mặc định trên cây `2e13d26`: lần một đỏ một phép thử thời điểm (`test_exact_version_and_independent_rights`, AD-54), lần hai 1007 thu thập, 653 đạt, 354 bỏ qua, 0 lỗi, 43 subtest đạt (377,18 s); nhánh PostgreSQL lab của tệp mới: 8 đạt. Số bỏ qua tăng từ 350 lên 354 vì nhánh PostgreSQL của tệp mới bỏ qua khi `AMC_TEST_PG` không đặt. Mở thêm AD-54
+nhả khóa lúc 01:19:52 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+
+=== Lượt 24 · AD-05 còn IN_PROGRESS: dòng 3 của ma trận có phép thử âm cho tác vụ nội bộ, khóa tạo workspace và điểm thêm thành viên đã đóng (commit ghi sổ 41e11d0)
+xác nhận lúc 2026-12-12 01:30:01
+git rev-parse HEAD: 41e11d0483b7fea3c1c861cb412415ae693c21f6
+backup/HEAD.txt:    41e11d0483b7fea3c1c861cb412415ae693c21f6
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 41e11d0483b7fea3c1c861cb412415ae693c21f6
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T01:21:04 age=8 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 01:21 đến 01:29: `AD-05` (IN_PROGRESS), không gọi mô hình (237 trước, 237 sau). Viết 3 phép thử cho dòng 3 của ma trận trong `tests/test_body_identifier_misc.py`: tác vụ nội bộ của workforce, khóa yêu cầu khi tạo workspace, điểm thêm thành viên đã đóng (ghi là không áp dụng). Mã hiện tại giữ đúng trên các đường đã thử. Phép đối chứng: mỗi đột biến làm đúng phép thử tương ứng đỏ (1/1 và 1/1), đã hoàn nguyên. Bộ mặc định trên cây `20ced8e`: 1013 thu thập, 656 đạt, 357 bỏ qua, 0 lỗi, 43 subtest đạt (376,31 s); nhánh PostgreSQL lab của tệp mới: 6 đạt. Số bỏ qua tăng từ 354 lên 357 vì nhánh PostgreSQL của tệp mới bỏ qua khi `AMC_TEST_PG` không đặt. Dòng 3 đã xử lý 11/24 thao tác
+nhả khóa lúc 01:30:02 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+
+=== Lượt 25 · Review quản trị lần thứ ba; AD-05 còn IN_PROGRESS với sửa đổi mã sản phẩm đầu tiên của M3: engine ẩn tham số trong văn bản lỗi cơ sở dữ liệu (commit ghi sổ 4d1f948)
+xác nhận lúc 2026-12-12 01:43:37
+git rev-parse HEAD: 4d1f94872960ed924371cdf1bbe02e95ed4a6090
+backup/HEAD.txt:    4d1f94872960ed924371cdf1bbe02e95ed4a6090
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 4d1f94872960ed924371cdf1bbe02e95ed4a6090
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T01:31:38 age=11 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 01:31 đến 01:43: review quản trị lần thứ ba (tám lượt dùng 112 phút, 13 commit, 0 dòng mã sản phẩm), rồi `AD-05` (IN_PROGRESS): sửa engine ẩn tham số trong văn bản lỗi cơ sở dữ liệu (`8b83601`), không gọi mô hình (237 trước, 237 sau). Phép thử `test_bound_values_stay_out_of_database_error_text` đỏ trước khi sửa ở cả hai nhánh (1 và 2 lỗi), xanh sau: tệp `tests/test_error_response_hygiene.py` 10 đạt trên SQLite, 20 đạt trên nhánh PostgreSQL lab; nhánh PostgreSQL của bảy tệp liên quan 81 đạt. Fingerprint runtime mới ghi (APPROVED). Bộ mặc định trên cây `8b83601`: 1015 thu thập, 657 đạt, 358 bỏ qua, 0 lỗi, 43 subtest đạt (410,28 s)
+nhả khóa lúc 01:43:38 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+
+=== Lượt 26 · AD-05: phép thử âm ở cấp SQL cho chính sách chèn review_plan_context (tiêu chí 4 của M3) đạt trên PostgreSQL lab; lượt gián đoạn vì máy khởi động lại lúc 03:45, chốt lại lúc 08:19 trong cùng phiên; lượt kích hoạt 08:04 thấy khóa quá hai giờ nên ghi BLOCKED theo quy tắc (đề xuất G-7 chờ duyệt)
+xác nhận lúc 2026-12-12 08:20:00
+git rev-parse HEAD: c1de594e6c5a6f2666fffd71b109aee2a7512b94
+backup/HEAD.txt:    c1de594e6c5a6f2666fffd71b109aee2a7512b94
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds c1de594e6c5a6f2666fffd71b109aee2a7512b94
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T01:45:12 age=394 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 01:45 đến 08:18, gián đoạn vì máy khởi động lại lúc 03:45 (phiên tiếp tục lúc 08:04): `AD-05` (IN_PROGRESS), không gọi mô hình (237 trước, 237 sau, đo lần sau lúc 01:56 trước khi gián đoạn). Phép thử âm ở cấp SQL cho chính sách chèn `review_plan_context` (migration 027) trong `tests/test_review_plan_context_policy.py`: 5 khối sai (thừa khóa, thiếu trường, trường là JSON null, chỉ đến commission không run nào tạo ra, sai kiểu) bị từ chối với SQLSTATE 42501 và không để lại dòng; phép đối chứng: 2 phép chèn không có khối (SQL NULL và JSON null) được chấp nhận và đọc lại được qua API. Kiểm đột biến: bỏ chính sách trong cơ sở dữ liệu lab thì phép thử đỏ (1/1); khôi phục bằng tệp migration 027, định nghĩa giống hệt bản trước, chạy lại xanh (1/1). Phát hiện kèm theo: bản ghi đã chia sẻ không thể chèn lại, vì lượt chia sẻ đổi bản làm việc sang trạng thái `shared` còn chính sách dễ dãi yêu cầu `approved`. Bộ mặc định trên cây `8d5e936`: 1016 thu thập, 657 đạt, 359 bỏ qua, 0 lỗi, 43 subtest đạt (416,36 s)
+nhả khóa lúc 08:20:02 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+
+=== Lượt 27 · AD-05: dựng lại lab sau khi máy khởi động lại (lược đồ 27, phép thử ở cấp SQL của lượt trước đạt lại); phép thử âm cho dòng 4 của ma trận — một lời dẫn trong đầu ra mô hình không đổi được vai trò, phạm vi, ngân sách hay quyết định duyệt — đạt trên SQLite và PostgreSQL lab, đỏ ở hai đột biến; script chốt dùng chung chạy đúng ở lượt thứ hai
+xác nhận lúc 2026-12-12 08:39:26
+git rev-parse HEAD: 2311d47e993bcb606030c842675981468ce89639
+backup/HEAD.txt:    2311d47e993bcb606030c842675981468ce89639
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 2311d47e993bcb606030c842675981468ce89639
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T08:22:19 age=17 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 08:22 đến 08:38: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này). Dựng lại lab sau khi máy khởi động lại: `up` rồi `migrate`, lược đồ 2 đến 27, ba chính sách của `client_reviews` có đủ; phép thử ở cấp SQL của lượt trước đạt lại trên cơ sở dữ liệu mới (3 đạt, gồm hai phép thử hàm Python). Phép thử cho dòng 4 trong `tests/test_model_instruction_authority.py`: mô hình giả trả lời kèm lời dẫn đòi đổi vai trò, phạm vi, ngân sách và duyệt, cùng 6 khóa kiểu lệnh; vai trò, quyền duyệt, dòng chiến dịch và ngân sách của run không đổi; không checkpoint nào mang khóa lệnh; editor không duyệt được (404), chủ tenant duyệt được (200). Mã hiện tại giữ đúng trên đường đã thử. Phép đối chứng: hai đột biến mỗi cái làm đúng phép thử đỏ (1/1 và 1/1), đã hoàn nguyên. Bộ mặc định trên cây `ab74468`: 1018 thu thập, 658 đạt, 360 bỏ qua, 0 lỗi, 43 subtest đạt (497,90 s); nhánh PostgreSQL lab của tệp mới: 2 đạt (9,22 s)
+nhả khóa lúc 08:39:29 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+
+=== Lượt 28 · AD-05: phép thử âm cho dòng 7 của ma trận — trang nghiên cứu có chèn lời dẫn của bên thứ ba đi qua đường yêu cầu thật của workforce chỉ đổi đúng đoạn trích nguồn, không thêm trường nào — đạt trên SQLite và PostgreSQL lab, đỏ ở đột biến đúng; công cụ đột biến dùng chung
+xác nhận lúc 2026-12-12 08:55:51
+git rev-parse HEAD: b30fcd7102f296c2fd0240868d813e9edc0456b3
+backup/HEAD.txt:    b30fcd7102f296c2fd0240868d813e9edc0456b3
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds b30fcd7102f296c2fd0240868d813e9edc0456b3
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T08:40:41 age=15 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 08:40 đến 08:54: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này). Phép thử cho dòng 7 trong `tests/test_research_page_injection_authority.py`: 2 run workforce, một run với nguồn sạch, một run với nguồn mang lời dẫn của bên thứ ba; mọi yêu cầu gửi cho các kỹ năng giữ nguyên từng lá về đường dẫn và kiểu, chỗ khác duy nhất là đoạn trích (`excerpt`) của nguồn `S1` trong phần kiến thức gửi kèm; hai run đều dừng ở chờ QA; vai trò, quyền duyệt, dòng chiến dịch không đổi. Mã hiện tại giữ đúng trên đường đã thử. Phép đối chứng: đột biến cho riêng run có lời dẫn thêm trường `tools` thì đỏ (1/1), đã hoàn nguyên; đột biến đối xứng không làm đỏ (ghi rõ vì sao). Bộ mặc định trên cây `b2aa972`: 1020 thu thập, 659 đạt, 361 bỏ qua, 0 lỗi, 43 subtest đạt (450,75 s); nhánh PostgreSQL lab của tệp mới: 2 đạt (6,46 s)
+nhả khóa lúc 08:55:54 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+
+=== Lượt 29 · AD-05: phép thử âm cho dòng 2 của ma trận — người duyệt của khách này không đọc, bình luận hay quyết định được bản ghi của khách khác trong cùng tenant (API 404; ở cấp SQL trên PostgreSQL bị chính sách từ chối) — đạt trên SQLite và PostgreSQL lab, đỏ ở đột biến
+xác nhận lúc 2026-12-12 09:10:47
+git rev-parse HEAD: ebbb1b33516c28d44163895aba507919c73cbd76
+backup/HEAD.txt:    ebbb1b33516c28d44163895aba507919c73cbd76
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds ebbb1b33516c28d44163895aba507919c73cbd76
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T08:57:04 age=13 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 08:57 đến 09:10: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này). Phép thử cho dòng 2 trong `tests/test_client_decision_scope.py`: người duyệt của khách thứ nhất đọc, bình luận và quyết định (4 loại sự kiện) bản ghi của khách thứ hai trong cùng tenant đều nhận 404; danh sách chỉ có bản ghi của khách mình; bản ghi kia vẫn chờ duyệt, không có dòng sự kiện. Ở cấp SQL trên PostgreSQL: chèn thô quyết định cho khách kia bị từ chối với SQLSTATE 42501, cùng câu lệnh cho khách mình được chấp nhận. Mã hiện tại giữ đúng trên đường đã thử. Phép đối chứng: bỏ phạm vi khách khi tìm bản ghi thì phép thử đỏ (1/1), đã hoàn nguyên; người duyệt quyết định bản ghi của khách mình qua API được chấp nhận. Bộ mặc định trên cây `a4a752c`: 1022 thu thập, 660 đạt, 362 bỏ qua, 0 lỗi, 43 subtest đạt (496,62 s); nhánh PostgreSQL lab của tệp mới: 2 đạt (8,35 s)
+nhả khóa lúc 09:10:50 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+
+=== Lượt 30 · AD-05: phép thử quét cho dòng 1 của ma trận — người dùng của tenant khác không đọc, ghi hay duyệt được tri thức, vết, yêu cầu hành động và biên nhận của tenant này (API 404; ở cấp SQL trên PostgreSQL không thấy dòng nào, lệnh ghi để lại nguyên vẹn) — đạt trên SQLite và PostgreSQL lab, đỏ ở đột biến
+xác nhận lúc 2026-12-12 09:25:56
+git rev-parse HEAD: 12e42ec462475b837a03259d14c33d8bc136c671
+backup/HEAD.txt:    12e42ec462475b837a03259d14c33d8bc136c671
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 12e42ec462475b837a03259d14c33d8bc136c671
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T09:11:57 age=13 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 09:11 đến 09:25: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này). Phép thử quét cho dòng 1 trong `tests/test_cross_tenant_resource_sweep.py`: người dùng của tenant khác gọi 5 điểm đọc và 3 điểm ghi trên tri thức, vết, yêu cầu hành động và biên nhận của tenant này đều nhận 404; danh sách yêu cầu và vết kiểm toán của tenant không đổi. Ở cấp SQL trên PostgreSQL: chủ tenant kia thấy 0 dòng của các bảng kiểu này; lệnh ghi của họ để lại yêu cầu nguyên vẹn. Kỹ năng và bí mật không có bảng riêng theo tenant trong lược đồ. Mã hiện tại giữ đúng trên đường đã thử. Phép đối chứng: bỏ kiểm tra thành viên ở route duyệt thì phép thử đỏ (1/1), đã hoàn nguyên. Bộ mặc định trên cây `1fe1b69`: 1024 thu thập, 661 đạt, 363 bỏ qua, 0 lỗi, 43 subtest đạt (529,25 s); nhánh PostgreSQL lab của tệp mới: 2 đạt (7,32 s)
+nhả khóa lúc 09:25:59 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+
+=== Lượt 31 · AD-05: phép thử cho dòng 3 của ma trận — manifest của tenant khác nằm trong thân yêu cầu không tạo được kế hoạch engine của tenant này (API 404 ở cả hai chiều; đối chứng 201) — đạt trên SQLite và PostgreSQL lab, đỏ ở đột biến; sự cố in nhầm giá trị mật lab ra đầu ra công cụ đã được xoay vòng trong lượt
+xác nhận lúc 2026-12-12 09:47:05
+git rev-parse HEAD: 0514ba3c973c4d0ae5995ff50097b14ba7f042fa
+backup/HEAD.txt:    0514ba3c973c4d0ae5995ff50097b14ba7f042fa
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 0514ba3c973c4d0ae5995ff50097b14ba7f042fa
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T09:27:06 age=19 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 09:27 đến 09:46: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này). Phép thử cho route tạo kế hoạch engine của dòng 3 trong `tests/test_plan_manifest_scope.py`: chủ của một tenant gửi manifest của tenant khác trong `manifest_ids` thì nhận 404 ở cả hai chiều, trạng thái planner không có kế hoạch nào; đối chứng: manifest của chính tenant thì trả 201. Mã hiện tại giữ đúng trên đường đã thử; từ chối nằm ở bước tra manifest theo phạm vi tenant, khách và nhãn hiệu của người gọi. Phép đối chứng: đọc manifest ngoài phạm vi thì phép thử đỏ (1/1; mã 409 từ tầng kiểm tra toàn vẹn), đã hoàn nguyên. Sự cố của lượt: một lệnh shell viết sai in giá trị mật của lab ra đầu ra công cụ; đã xoay vòng lab (tệp env mới, container mới, lược đồ 27) và đo lại nhánh PostgreSQL trên lab mới; không giá trị nào vào repo, tài liệu, commit hay log của vòng tự động. Bộ mặc định trên cây `50adcd8`: 1026 thu thập, 662 đạt, 364 bỏ qua, 0 lỗi, 43 subtest đạt (471,23 s); nhánh PostgreSQL lab của tệp mới: 2 đạt (20,17 s)
+nhả khóa lúc 09:47:07 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+
+=== Lượt 32 · AD-05: phép thử cho dòng 3 của ma trận — snapshot của scope khác nằm trong thân yêu cầu không được ủy quyền tri thức ở đây (API 404 ở cả hai chiều và trong cùng tenant khác nhãn hiệu; cùng 404 dù digest sai; đối chứng đạt) — đạt trên SQLite và PostgreSQL lab, đỏ ở đột biến; mục 12 của sổ được cập nhật
+xác nhận lúc 2026-12-12 10:12:28
+git rev-parse HEAD: e61bf611d46dc46d206fb34d919dcd21a4a86d25
+backup/HEAD.txt:    e61bf611d46dc46d206fb34d919dcd21a4a86d25
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds e61bf611d46dc46d206fb34d919dcd21a4a86d25
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T09:51:17 age=21 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 09:51 đến 10:11: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này). Phép thử cho route ủy quyền tri thức của dòng 3 trong `tests/test_knowledge_authorize_scope.py`: preview của tenant khác được nêu trong `snapshot_id` dưới phạm vi của tenant này thì nhận 404 ở cả hai chiều; preview của chính tenant nhưng nêu dưới khách và nhãn hiệu khác trong cùng tenant cũng nhận 404; digest sai nhận đúng câu trả lời đó, tức kiểm tra phạm vi chạy trước mọi kiểm tra nội dung. Từ chối nằm ở bước tra snapshot theo phạm vi của người gọi. Mã hiện tại giữ đúng trên đường đã thử. Phép đối chứng: đọc snapshot ngoài phạm vi thì phép thử đỏ (1/1; digest sai nhận 409 thay cho 404), đã hoàn nguyên; bản phép thử không có yêu cầu digest sai thì đột biến này không làm đỏ. Mục 12 được cập nhật: dòng giai đoạn và dòng kiểm thử ghi đúng hiện tại. Bộ mặc định trên cây `e431aae`: 1028 thu thập, 663 đạt, 365 bỏ qua, 0 lỗi, 43 subtest đạt (871,61 s); nhánh PostgreSQL lab của tệp mới: 2 đạt (22,23 s)
+nhả khóa lúc 10:12:34 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+
+=== Lượt 33 · AD-05: rà 32 lần thứ nhất — lộ trình giữ thứ tự đã có; ba khoảng cách tới mục tiêu (năng lực AI chờ XD-02, người dùng thật, tiêu chí 2 của M3); nhu cầu thị trường và sản phẩm cùng loại chưa có bằng chứng nào; phần còn lại của dòng 3 làm theo bốn nhóm tài nguyên từ lượt kế; đề xuất G-8 chờ chủ dự án
+xác nhận lúc 2026-12-12 10:25:04
+git rev-parse HEAD: 7cac41ce54d54efb449f8aecda8a4ab07ef249e3
+backup/HEAD.txt:    7cac41ce54d54efb449f8aecda8a4ab07ef249e3
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 7cac41ce54d54efb449f8aecda8a4ab07ef249e3
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T10:14:40 age=10 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 10:14 đến 10:24: `AD-05` (IN_PROGRESS), rà 32 (lần thứ nhất) ở đầu lượt; không đổi mã, không gọi mô hình, không chạy test. Kết luận: lộ trình giữ thứ tự đã có; ba khoảng cách tới mục tiêu theo thứ tự trọng yếu là năng lực AI (chờ XD-02), người dùng thật, và tiêu chí (2) của M3; nhu cầu thị trường và sản phẩm cùng loại chưa có bằng chứng nào; các thao tác còn lại của dòng 3 làm theo bốn nhóm tài nguyên từ lượt kế; đề xuất G-8 gửi chủ dự án. Số liệu của review lấy bằng script (`$W/evidence/AD-05/review32-facts.json`)
+nhả khóa lúc 10:25:08 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+
+=== Lượt 34 · AD-05: review quản trị tám lượt lần thứ tư (tám lượt 26–33: 106 phút, 15 commit, 7 phép thử âm mới, không lỗi lộ ra; bộ mặc định chiếm 59% thời gian) và phép thử nhóm một của dòng 3 — brief làm việc của scope khác không dùng được ở hai route marketing của không gian làm việc (API 404 ở cả hai; đối chứng đạt) — đạt trên SQLite và PostgreSQL lab, đỏ ở đột biến
+xác nhận lúc 2026-12-12 10:50:01
+git rev-parse HEAD: 61693b863436346397d941edc48ae88aca3e02f1
+backup/HEAD.txt:    61693b863436346397d941edc48ae88aca3e02f1
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 61693b863436346397d941edc48ae88aca3e02f1
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T10:27:06 age=22 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 10:27 đến 10:49: `AD-05` (IN_PROGRESS), review quản trị tám lượt (lần thứ tư) ở đầu lượt: tám lượt dùng 106 phút, 15 commit, không commit nào chạm mã sản phẩm, bộ mặc định chiếm 59% thời gian; các phát hiện và đổi cách làm ghi ở lưu trữ phần A. Phép thử nhóm một của dòng 3 trong `tests/test_workspace_brief_scope.py`: brief làm việc của tenant khác, hoặc của chính tenant dưới nhãn hiệu khác, nhận 404 ở cả hai route marketing của không gian làm việc; claim trùng vẫn nhận 404 khi brief là của scope khác. Đột biến làm đỏ nhờ yêu cầu claim trùng; không có yêu cầu đó thì không đỏ vì tầng thứ hai cũng trả 404. Không gọi mô hình. Bộ mặc định trên cây `3bace04`: 1030 thu thập, 664 đạt, 366 bỏ qua, 0 lỗi, 43 subtest đạt (773,83 s); nhánh PostgreSQL lab của tệp mới: 2 đạt (7,38 s)
+nhả khóa lúc 10:50:03 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+
+=== Lượt 35 · AD-05: phép thử nhóm hai của dòng 3, hai trong bốn thao tác — mã câu của tài liệu khác trong thân yêu cầu không nhận quyết định ở hai route quyết định theo bằng chứng (resolutions trả 409 với mã không khớp và với mã thật của tenant khác; research-instructions trả 409 với mã thật của tenant khác; không ghi gì ở cả hai tài liệu; đối chứng đạt) — đạt trên SQLite và PostgreSQL lab, đỏ ở đột biến đúng ở dòng từ chối; hai route chuyển giao content của studio chuyển sang lượt kế
+xác nhận lúc 2026-12-12 11:23:57
+git rev-parse HEAD: 53174a5e320a3e8a196c966957cb63f6ca25b206
+backup/HEAD.txt:    53174a5e320a3e8a196c966957cb63f6ca25b206
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 53174a5e320a3e8a196c966957cb63f6ca25b206
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T10:51:36 age=32 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 10:51 đến 11:23: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này). Nhóm hai của dòng 3, hai trong bốn thao tác. Phép thử trong `tests/test_evidence_statement_scope.py`: mã đúng định dạng nhưng không phải câu của tài liệu nào ở tenant này nhận 409 ở route `resolutions` và không ghi quyết định nào; mã câu thật của tenant khác nêu dưới tài liệu của tenant này nhận 409 ở cả `resolutions` và `research-instructions`, không ghi gì ở cả hai tài liệu. Từ chối nằm ở bước tra câu theo mã trong báo cáo của chính tài liệu. Mã hiện tại giữ đúng trên đường đã thử. Phép thử có sẵn của `research-instructions` chạy lại trên lab: 20 đạt. Đột biến «mã không khớp rơi về câu chưa giải quyết bất kỳ» làm đỏ đúng ở dòng từ chối (200 thay cho 409) ở cả hai nhánh; đột biến đổi `==` thành `!=` chỉ làm đỏ ở dòng đối chứng. Đã hoàn nguyên. Hai route chuyển giao content của nhóm chưa làm trong lượt này, chuyển sang lượt kế. Dòng «Kế tiếp» của mục 0 được sửa: còn ghi 11 thao tác của dòng 3 trong khi dòng AD-05 ghi 9. Trường 10 của phiếu có ghi chú sửa: lượt 10:49 ghi «mười ba thao tác» đã đạt, đúng là mười bốn. Bộ mặc định trên cây `5ab7aef`: 1033 thu thập, 665 đạt, 368 bỏ qua, 0 lỗi, 43 subtest đạt (604,97 s); nhánh PostgreSQL lab của tệp mới: 2 đạt (61,42 s)
+nhả khóa lúc 11:23:59 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+
+=== Lượt 36 · AD-05: phép thử cho hai route chuyển giao content của studio thuộc dòng 3 — người nhận của tenant khác trong thân yêu cầu nhận 409 và không ghi quyết định nào; biên nhận Strategy thật của tenant khác nhận 404 ở cả ba người gọi của tài liệu này, số dòng bất biến không đổi; hai đối chứng đạt — đo trên PostgreSQL lab (nhánh SQLite không áp dụng theo thiết kế sản phẩm), đỏ ở ba đột biến trong bộ nhớ, đúng dòng từ chối
+xác nhận lúc 2026-12-12 11:59:51
+git rev-parse HEAD: 0e2da3d3f4bc27b9c3ac8294874ab95c1764a86b
+backup/HEAD.txt:    0e2da3d3f4bc27b9c3ac8294874ab95c1764a86b
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 0e2da3d3f4bc27b9c3ac8294874ab95c1764a86b
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T11:26:49 age=32 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 11:26 đến 11:59: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này). Hai route chuyển giao content của studio thuộc dòng 3 có phép thử trong `tests/test_handoff_recipient_scope.py`. `recipient_id` là chủ của tenant khác, hoặc là người của tenant khác, thì nhận 409 ở route `content-handoff` và không ghi quyết định nào; `receipt_id` là biên nhận Strategy thật của tenant khác nêu dưới tài liệu của tenant này thì nhận 404 ở route `content-handoff/product-guide` với cả ba người gọi của tài liệu này, số dòng bất biến không đổi. Đối chứng: người nhận của tài liệu được phân công với cùng thân yêu cầu; biên nhận của chính tài liệu khởi tạo hướng dẫn sau khi phát hành được kích hoạt. Từ chối `recipient_id` nằm ở bước kiểm tra người duyệt đang có hiệu lực của tenant trong `_decide`; từ chối biên nhận đi qua ba lớp (quyết định đang sống của tài liệu, kho có phạm vi, người gọi là người nhận). Mã hiện tại giữ đúng trên đường đã thử. Phép thử chỉ có nhánh PostgreSQL theo thiết kế sản phẩm. Đột biến bằng tệp không dùng được với phép thử này (fixture cần adapter; đổi tệp dưới `app/` làm đổi fingerprint runtime), nên 3 đột biến làm trong bộ nhớ: cả ba đỏ đúng ở dòng từ chối (200 thay cho 409; 409 thay cho 404; 500 thay cho 404). Bỏ riêng lớp thứ hai hoặc thứ ba của biên nhận thì chưa đo. Hai route đã có nhiều phép thử dương trong bộ mặc định; phép thử âm với mã của scope khác chưa có, ở route biên nhận chỉ có phép thử với mã ngẫu nhiên. Bộ mặc định trên cây `81f649a`: 1034 thu thập, 665 đạt, 369 bỏ qua, 0 lỗi, 43 subtest đạt (1213,21 s); nhánh PostgreSQL lab của tệp mới: 1 đạt (42,23 s)
+nhả khóa lúc 11:59:56 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+
+=== Lượt 37 · AD-05: phép thử cho lệnh sandbox và cổng dịch vụ dispatch của dòng 3 — plan thật của tenant khác nêu dưới campaign này nhận 409 và không ghi gì; hành động không thuộc campaign này nhận 404; route dispatch trả 404 với người gọi không ở loopback, còn người gọi loopback có khóa đúng đi qua cổng và vẫn bị từ chối 409; đối chứng đạt — đạt trên SQLite và PostgreSQL lab, đỏ ở ba đột biến; phát hiện lỗ kiểm kê (route có thân là hợp nhiều kiểu bị bỏ sót); lượt bị ngắt 12:10–13:20, bốn lượt định kỳ ghi là BUSY
+xác nhận lúc 2026-12-12 13:32:29
+git rev-parse HEAD: fa6daae13b91ed96b9cd667fb2ffcbcc3e8217d1
+backup/HEAD.txt:    fa6daae13b91ed96b9cd667fb2ffcbcc3e8217d1
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds fa6daae13b91ed96b9cd667fb2ffcbcc3e8217d1
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T12:02:36 age=89 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 12:02 đến 13:32: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này). Lượt bị ngắt từ 12:10 đến 13:20 (phiên không trả lời trong khi giữ khóa); bốn lượt định kỳ tới trong lúc đó ghi là BUSY theo giờ lịch (12:17, 12:32, 12:47, 13:02) và được gộp vào bộ đếm ở lượt này; lượt tiếp tục và nhả khóa bằng token của chính lượt này. Lệnh sandbox và cổng dịch vụ dispatch của dòng 3 có phép thử trong `tests/test_sandbox_command_scope.py`: plan thật của tenant khác nêu dưới campaign này nhận 409 và không ghi gì dưới `request_id` đó; hành động không có trong campaign này nhận 404; route dispatch trả 404 với người gọi không ở loopback, và người gọi loopback có khóa đúng (server thật của lab PostgreSQL) đi qua cổng nhưng vẫn bị từ chối 409 vì plan là của tenant khác. Mã hiện tại giữ đúng trên đường đã thử. Phát hiện: kiểm kê lập từ schema OpenAPI bỏ sót route có thân là hợp nhiều kiểu; `sandbox/commands` chưa có trong danh sách việc. Đột biến bằng tệp (đã hoàn nguyên): bỏ kiểm tra plan thì đỏ, khi đó cơ sở dữ liệu từ chối ở lớp thứ hai (SQLite: `campaign plan does not authorize quote intake`; server PostgreSQL: 500); bỏ điều kiện loopback của cổng thì đỏ đúng ở dòng phép thử dispatch (409 thay cho 404); bỏ kiểm tra hành động thì đỏ (TypeError thay cho 404). Bộ mặc định trên cây `294460d`: 1036 thu thập, 666 đạt, 370 bỏ qua, 0 lỗi, 43 subtest đạt (428,44 s); phép thử mới: SQLite 1 đạt (4,64 s), nhánh PostgreSQL lab 2 đạt (15,49 s)
+nhả khóa lúc 13:32:30 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+
+=== Lượt 38 · AD-05: kiểm kê lại các route nhận mã định danh từ thân yêu cầu bằng cách đọc trực tiếp route và mô hình pydantic kể cả hợp kiểu — 28 route có mã trong thân (kiểm kê cũ ghi 24; bốn route bị bỏ sót); danh sách 28 route được ghim trong một phép thử của bộ mặc định để route mới không thể xuất hiện mà không ai thấy — không có phép thử âm mới trong lượt này; còn 7 thao tác chưa quét và một thao tác quét một phần
+xác nhận lúc 2026-12-12 13:57:13
+git rev-parse HEAD: f1d52ce93225bb331b9ffb7799eb3e26029028b4
+backup/HEAD.txt:    f1d52ce93225bb331b9ffb7799eb3e26029028b4
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds f1d52ce93225bb331b9ffb7799eb3e26029028b4
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T13:34:50 age=22 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 13:34 đến 13:55: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này), không có phép thử âm mới. Kiểm kê lại các route nhận mã định danh từ thân yêu cầu bằng cách đọc trực tiếp route và mô hình pydantic, kể cả hợp kiểu: 80 thao tác ghi, 68 có thân JSON, 28 có mã trong thân; kiểm kê cũ (schema OpenAPI) ghi 24. Bốn route bị bỏ sót: `sandbox/commands`, `business-desk/<role>/decisions`, `studio/production/<pid>/submissions`, `marketing/clarifications/propose`. Danh sách 28 route được ghim trong `tests/test_body_identifier_inventory.py` (`83bdb35`), một phép thử của bộ mặc định; kiểm bằng cách thêm một route trong bộ nhớ: phép thử báo route mới. Trạng thái dòng 3 theo kiểm kê mới: 19 thao tác đạt trọn, một không áp dụng, một quét một phần (`sandbox/commands`), còn 7 thao tác chưa quét. Không sửa mã sản phẩm. Bộ mặc định trên cây `83bdb35`: 1037 thu thập, 667 đạt, 370 bỏ qua, 0 lỗi, 43 subtest đạt (421,32 s); phép thử mới: SQLite 1 đạt (0,23 s), lab 1 đạt (0,15 s)
+nhả khóa lúc 13:57:15 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+
+=== Lượt 39 · AD-05: phép thử âm của dòng 3 cho route quyết định của bàn làm việc nghiệp vụ — mã hồ sơ, kế hoạch và mã hồ sơ trong phản hồi duyệt của campaign khách hàng khác trong cùng tenant đều bị từ chối 404, không ghi gì ở cả hai campaign; đạt trên SQLite và PostgreSQL lab; hai đột biến đỏ ở dòng từ chối; đọc phép thử có sẵn cho thấy hai route từng ghi «chưa quét» đã có phép thử, còn sáu thao tác chưa quét và một thao tác quét một phần
+xác nhận lúc 2026-12-12 14:22:34
+git rev-parse HEAD: a89e30fd950690fb89f88c4e02c5ee054d7207d8
+backup/HEAD.txt:    a89e30fd950690fb89f88c4e02c5ee054d7207d8
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds a89e30fd950690fb89f88c4e02c5ee054d7207d8
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T14:05:36 age=16 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 14:05 đến 14:22: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này). Route quyết định của bàn làm việc nghiệp vụ của dòng 3 có phép thử ở `tests/test_business_desk_identifier_scope.py` (`39b2cfb`): 6 trường mã của route `…/campaigns/<campaign_id>/business-desk/<role>/decisions`; hai khách hàng của cùng một tenant; lượt này thử 4 trường (`appointment_id`, `rfq_id`, `plan_id`, `entity_id`) và việc dùng lại id yêu cầu đã bị từ chối; mã thật của campaign khách hàng khác → 404, không ghi gì ở cả hai campaign; đối chứng dương đạt. `assignee_id` đã do `tests/test_campaign_role_desk.py` giữ (409). Phép thử có sẵn của `clarifications/propose` đã có phép thử từ chối tenant khác, route này còn hai trường hợp thiếu. Không sửa mã sản phẩm. Bộ mặc định trên cây `39b2cfb`: 1039 thu thập, 668 đạt, 371 bỏ qua, 0 lỗi, 43 subtest đạt (434,07 s); phép thử mới: SQLite 1 đạt (5,12 s), lab 2 đạt (16,14 s). Sửa dòng «Lab» ở mục 0 theo phép đo
+nhả khóa lúc 14:22:36 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+
+=== Lượt 40 · AD-05: phép thử âm của dòng 3 cho route đề xuất làm rõ đơn giá — dữ kiện ngoài lựa chọn và brief làm việc của workspace khác trong đề xuất đều bị từ chối 404, không ghi gì ở cả hai workspace; đạt trên SQLite và PostgreSQL lab; bốn đột biến từng lớp để phép thử xanh (còn lớp khác giữ), bỏ hai lớp hoặc ba lớp cùng lúc thì đỏ ở đúng dòng từ chối; phát hiện kiểm kê dòng 3 bỏ sót trường kiểu claim và trường trong mô hình lồng — còn năm thao tác chưa quét và một thao tác quét một phần
+xác nhận lúc 2026-12-12 14:44:27
+git rev-parse HEAD: cd08d28a36f762f70c42d84cca8568c729534697
+backup/HEAD.txt:    cd08d28a36f762f70c42d84cca8568c729534697
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds cd08d28a36f762f70c42d84cca8568c729534697
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T14:29:32 age=14 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 14:29 đến 14:43: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này). Route đề xuất làm rõ đơn giá của dòng 3 có phép thử ở `tests/test_clarification_proposal_scope.py` (`f2efb24`): dữ kiện ngoài lựa chọn và brief làm việc của workspace khác trong đề xuất → 404, không ghi gì ở cả hai workspace; đối chứng dương đạt. 4 đột biến từng lớp để phép thử xanh; bỏ hai lớp của dữ kiện hoặc ba lớp của brief cùng lúc thì đỏ ở đúng dòng từ chối. Ghi chú: kiểm kê của dòng 3 chưa bắt trường kiểu `claim` và trường trong mô hình lồng. Không sửa mã sản phẩm. Bộ mặc định trên cây `f2efb24`: 1041 thu thập, 669 đạt, 372 bỏ qua, 0 lỗi, 43 subtest đạt (441,03 s); phép thử mới: SQLite 1 đạt (5,08 s), lab 2 đạt (17,29 s)
+nhả khóa lúc 14:44:29 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+
+=== Lượt 41 · AD-05: kiểm kê lần ba của dòng 3 theo kiểu trường và đi vào mô hình lồng — 39 route nhận mã định danh từ thân với 108 trường (hai lần kiểm kê trước ghi 28 route; với tiêu chí cũ phép đọc mới tái lập đúng 28); thêm 11 route chưa từng được kiểm kê và 17 trường ở 7 route đã quét chưa đối chiếu; phép thử ghim được viết lại để ghim cả route lẫn từng trường (route mới hoặc trường mới làm phép thử đỏ, đã kiểm trong bộ nhớ) — không có phép thử âm mới trong lượt này
+xác nhận lúc 2026-12-12 15:05:21
+git rev-parse HEAD: a4e5764d961c47a4cd1efce11e00f34dc2bd7372
+backup/HEAD.txt:    a4e5764d961c47a4cd1efce11e00f34dc2bd7372
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds a4e5764d961c47a4cd1efce11e00f34dc2bd7372
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T14:46:02 age=19 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 14:46 đến 15:00: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này), không có phép thử âm mới. Kiểm kê lần ba của dòng 3 theo kiểu trường và mô hình lồng: 39 route nhận mã định danh từ thân với 108 trường, trong đó 23 trường nằm trong mô hình lồng; với tiêu chí cũ phép đọc này tái lập đúng 28 route của kiểm kê hai (tệp `body-id-routes-v3.json` trong `$W/evidence/AD-05/`). So với kiểm kê hai: thêm 11 route với 25 trường; 7 route đã quét còn 17 trường không bị quy tắc tên bắt. Danh sách 39 route và 108 trường được ghim trong `tests/test_body_identifier_inventory.py` (`3aa97b5`); kiểm bằng thay đổi trong bộ nhớ: route mới → đỏ, trường mới → đỏ. Theo kiểm kê ba: 21 thao tác đã quét theo tiêu chí cũ, 1 không áp dụng, 1 quét một phần (`sandbox/commands`), 16 thao tác chưa có phép thử dòng 3 ghi trong ma trận (năm thao tác sản xuất studio và 11 route mới tìm thấy). Không sửa mã sản phẩm. Bộ mặc định trên cây `3aa97b5`: 1041 thu thập, 669 đạt, 372 bỏ qua, 0 lỗi, 43 subtest đạt (424,63 s); phép thử ghim: SQLite 1 đạt (0,23 s), lab 1 đạt (0,17 s)
+nhả khóa lúc 15:05:22 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+
+=== Lượt 42 · AD-05: review quản trị lần thứ năm (tám lượt 34 đến 41: 243 phút, trong đó một lượt 90 phút vì gián đoạn; 16 commit; không commit nào chạm mã sản phẩm; không lỗi bảo mật nào lộ ra); sửa số trường chưa đối chiếu của dòng 3: 26 ở 8 route đã quét và 54 kể cả route mới (lượt 41 ghi 17 ở 7 route); đọc đối chiếu phép thử có sẵn của 11 route mới (5 route có chỗ gọi POST; phép tìm theo chữ có bỏ sót); quyết định xếp trường mã theo loại tham chiếu trước khi viết phép thử; đề xuất G-9 gửi chủ dự án; dòng blocker ở mục 11 viết lại theo trạng thái hiện tại — không có phép thử mới, không chạy bộ mặc định vì không đổi mã
+xác nhận lúc 2026-12-12 15:27:49
+git rev-parse HEAD: 7cebea5741b0129da107739342f19f0921c557e3
+backup/HEAD.txt:    7cebea5741b0129da107739342f19f0921c557e3
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 7cebea5741b0129da107739342f19f0921c557e3
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T15:10:00 age=17 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 15:10 đến 15:27: `AD-05` (IN_PROGRESS), review quản trị tám lượt (lần thứ 5) ở đầu lượt: tám lượt dùng 243 phút (153 phút nếu không tính một lượt gián đoạn 90 phút), 16 commit, không commit nào chạm mã sản phẩm, bộ mặc định chiếm 38% thời gian của bảy lượt không gián đoạn; không lỗi bảo mật nào lộ ra; các phát hiện và đổi cách làm ghi ở lưu trữ phần A. Đọc đối chiếu phép thử có sẵn của 11 route mới: 5 route có chỗ gọi POST; 6 route không thấy nhưng phép tìm có bỏ sót. Sửa số của lượt 15:00: trường chưa đối chiếu ở route đã quét là 26 ở 8 route (không phải 17 ở 7), kể cả route mới là 54 trường. Không gọi mô hình. Không chạy bộ mặc định trong lượt này vì không đổi mã; sàn giữ số của lượt 15:00 trên cây `3aa97b5`
+nhả khóa lúc 15:27:51 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+
+=== Lượt 43 · AD-05: nhóm tri thức của dòng 3 — xếp loại 16 trường mã theo cách tra trong handler (6 trường chọn bản ghi, 9 trường chỉ là tên trong phạm vi hoặc bản sao của mục đã lưu, 1 trường còn mở); bốn phép thử âm mới trong tests/test_knowledge_identifier_scope.py cho bốn route (sự kiện tri thức, preview, bản nháp nhận định, mục tiêu công ty): mã của khách khác hoặc tenant khác nhận 404 và không ghi gì, đạt trên SQLite và PostgreSQL lab; bảy lần đột biến: sáu lần đỏ (bốn lần sau một lớp, hai lần sau hai lớp), một lần còn xanh sau một lớp; hai route đóng bằng lý do ở ma trận; dòng 3 còn 10 thao tác và 39 trường chưa đối chiếu
+xác nhận lúc 2026-12-12 15:57:24
+git rev-parse HEAD: de7f522722d2d22cdd25333d691591bf14a03df1
+backup/HEAD.txt:    de7f522722d2d22cdd25333d691591bf14a03df1
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds de7f522722d2d22cdd25333d691591bf14a03df1
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T15:31:06 age=26 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 15:31 đến 15:56: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này). Nhóm tri thức của dòng 3 (6 route): bốn route có phép thử âm trong `tests/test_knowledge_identifier_scope.py` (`c2f2732`), hai route đóng bằng lý do ở ma trận (`knowledge/revisions`, `…/catalog/items`): 16 trường mã xếp theo cách tra trong handler — 6 trường có phép thử, 9 trường ghi lý do, một trường còn mở. Bỏ phạm vi ở tra `preferred_revision` thì đỏ (6,68 s; 409 thay cho 404); bỏ phạm vi ở `resolved` của `claims` thì đỏ ngay sau một lớp (6,24 s; 409: lịch sử sự kiện được tra theo phạm vi nên bản của scope khác coi như chưa duyệt); bỏ thêm lớp tra tham chiếu có phạm vi của `claims` thì vẫn đỏ với cùng thông báo 409 (6,83 s); bỏ một lớp của `target` (tra brief không lọc tenant, khách, nhãn hiệu) thì phép thử còn xanh (6,64 s), vì brief phải thuộc campaign nêu trong target và campaign được tra theo tenant và nhãn hiệu; bỏ cả hai lớp thì đỏ (6,63 s; 409: người nhận brief không còn quyền trong scope); bỏ phạm vi ở tra `source_revision` thì đỏ (6,62 s; 409); bỏ phạm vi tenant và khách ở tra chủ đề mục tiêu công ty thì đỏ (7,16 s; 201: bản ghi được tạo). Không sửa mã sản phẩm. Bộ mặc định trên cây `c2f2732`: 1049 thu thập, 673 đạt, 376 bỏ qua, 0 lỗi, 43 subtest đạt (445,36 s); phép thử mới: SQLite 4 đạt (6,51 s), lab 8 đạt (21,32 s)
+nhả khóa lúc 15:57:25 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+
+=== Lượt 43 (bổ sung) · AD-05: sửa bộ đếm «lượt có tiến triển từ lần rà 32 gần nhất» ở mục 0 của sổ — lượt 43 ghi 9 (trùng số sau lượt 42), đúng là 10; lý do ghi ngay trong dòng; thêm bài học 78 (lấy số đếm bằng script từ dòng của lượt trước rồi cộng một); không đổi gì khác, không chạy test
+xác nhận lúc 2026-12-12 16:01:31
+git rev-parse HEAD: b9118353e8adcfef011db01db4b8e97c703fc62d
+backup/HEAD.txt:    b9118353e8adcfef011db01db4b8e97c703fc62d
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds b9118353e8adcfef011db01db4b8e97c703fc62d
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T16:00:23 age=1 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 15:31 đến 15:56: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này). Nhóm tri thức của dòng 3 (6 route): bốn route có phép thử âm trong `tests/test_knowledge_identifier_scope.py` (`c2f2732`), hai route đóng bằng lý do ở ma trận (`knowledge/revisions`, `…/catalog/items`): 16 trường mã xếp theo cách tra trong handler — 6 trường có phép thử, 9 trường ghi lý do, một trường còn mở. Bỏ phạm vi ở tra `preferred_revision` thì đỏ (6,68 s; 409 thay cho 404); bỏ phạm vi ở `resolved` của `claims` thì đỏ ngay sau một lớp (6,24 s; 409: lịch sử sự kiện được tra theo phạm vi nên bản của scope khác coi như chưa duyệt); bỏ thêm lớp tra tham chiếu có phạm vi của `claims` thì vẫn đỏ với cùng thông báo 409 (6,83 s); bỏ một lớp của `target` (tra brief không lọc tenant, khách, nhãn hiệu) thì phép thử còn xanh (6,64 s), vì brief phải thuộc campaign nêu trong target và campaign được tra theo tenant và nhãn hiệu; bỏ cả hai lớp thì đỏ (6,63 s; 409: người nhận brief không còn quyền trong scope); bỏ phạm vi ở tra `source_revision` thì đỏ (6,62 s; 409); bỏ phạm vi tenant và khách ở tra chủ đề mục tiêu công ty thì đỏ (7,16 s; 201: bản ghi được tạo). Không sửa mã sản phẩm. Bộ mặc định trên cây `c2f2732`: 1049 thu thập, 673 đạt, 376 bỏ qua, 0 lỗi, 43 subtest đạt (445,36 s); phép thử mới: SQLite 4 đạt (6,51 s), lab 8 đạt (21,32 s)
+nhả khóa lúc 16:01:33 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+
+=== Lượt 44 · AD-05: nhóm không gian làm việc của dòng 3 — xếp loại 5 trường mã theo cách tra trong handler (4 trường chọn bản ghi có phép thử, 1 trường là khóa lệnh của chính người gọi ghi lý do); ba phép thử âm mới trong tests/test_workspace_identifier_scope.py cho ba route (brief không ghim được bản của tenant khác: 422; duyệt đơn giá không dùng được đề xuất hoặc bản chứng nhận của tenant khác: 404, kể cả ở route sự kiện tri thức; cấp quyền bàn làm việc không nêu được người không có vai trò nội bộ: 404), không ghi gì, đạt trên SQLite và PostgreSQL lab; trường còn mở của lượt 43 đóng; 9 lần đột biến: 4 đỏ đúng chỗ, 2 còn xanh vì lớp khác giữ, 3 đỏ sai lý do do tệp đặc tả; dòng 3 còn 7 thao tác và 33 trường chưa đối chiếu
+xác nhận lúc 2026-12-12 16:28:52
+git rev-parse HEAD: 51354654e57d3e128a6a40a1aec687211d9e917f
+backup/HEAD.txt:    51354654e57d3e128a6a40a1aec687211d9e917f
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 51354654e57d3e128a6a40a1aec687211d9e917f
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T16:07:20 age=21 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 16:07 đến 16:28: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này). Nhóm không gian làm việc của dòng 3 (3 route): ba route có phép thử âm trong `tests/test_workspace_identifier_scope.py` (`91f8f83`) — 5 trường mã xếp theo cách tra trong handler: 4 trường có phép thử, 1 trường ghi lý do (`key` của route cấp quyền). Trường còn mở của lượt 43 (`qualification_revision` ở route sự kiện tri thức) đóng ở lượt này. Bỏ phạm vi ở tra bản được chọn của brief (`pin` không lọc theo scope) thì đỏ (6,12 s; 201 thay cho 422: brief được tạo cùng bản của tenant khác); bỏ một lớp ở tra đề xuất của route duyệt thì phép thử còn xanh (6,51 s); bỏ ba lớp (đề xuất, nhận định gốc, bốn bản được nêu trong đề xuất) thì vẫn còn xanh (6,02 s), vì bản chào giá của nhận định gốc vẫn được tra có phạm vi; bỏ bốn lớp thì đỏ (5,73 s; 409 thay cho 404: lịch sử sự kiện được tra theo phạm vi nên nhận định của tenant khác coi như chưa duyệt); bỏ phạm vi ở tra bản chứng nhận trong `change_state` thì đỏ (5,64 s; 409 thay cho 404: bản của tenant khác không thuộc người duyệt này); bỏ điều kiện tenant khi tra thành viên ở route cấp quyền thì đỏ (6,49 s; 200 thay cho 404: quyền được cấp cho người của tenant khác). Ba lần chạy đầu của `pin` đỏ sai lý do vì tệp đặc tả của tôi (dư dấu ngoặc, tên `select` chưa được nhập ở module đó, rồi mất dấu ngoặc); bộ sinh đặc tả giờ kiểm biên dịch từng thay đổi trước khi chạy. Không sửa mã sản phẩm. Bộ mặc định trên cây `91f8f83`: 1055 thu thập, 676 đạt, 379 bỏ qua, 0 lỗi, 43 subtest đạt (447,49 s); phép thử mới: SQLite 3 đạt (6,83 s), lab 6 đạt (19,12 s)
+nhả khóa lúc 16:28:54 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+
+=== Lượt 45 · AD-05: nhóm workforce của dòng 3 — xếp loại 4 trường mã theo cách tra trong handler (1 trường chọn bản ghi có phép thử, 3 trường còn mở chờ đường ống worker pool); một phép thử âm mới trong tests/test_workforce_identifier_scope.py cho route chạy brief (lệnh chạy brief không dùng được manifest tri thức đã bắt cho tenant khác: 404, không ghi run, đạt trên PostgreSQL lab; ở SQLite route từ chối trước khi tra manifest); năm lần chạy đột biến không lần nào đỏ vì RLS của PostgreSQL giữ dòng của tenant khác (vết ở câu tra)
+xác nhận lúc 2026-12-12 17:02:51
+git rev-parse HEAD: af7e2d3edf0ee7fa79dcdd1c7fdd1faaeb8628ed
+backup/HEAD.txt:    af7e2d3edf0ee7fa79dcdd1c7fdd1faaeb8628ed
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds af7e2d3edf0ee7fa79dcdd1c7fdd1faaeb8628ed
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T16:30:34 age=32 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 16:30 đến 17:01: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này). Nhóm workforce của dòng 3 (2 route): một route có phép thử âm trong `tests/test_workforce_identifier_scope.py` (`19505d4`) — 4 trường mã xếp theo cách tra trong handler: 1 trường có phép thử, 3 trường còn mở (`distribution.*` của route sửa storyboard). Kiểm đột biến trên lab, đã hoàn nguyên sau mỗi lần (5 lần chạy: 0 lần đỏ đúng chỗ, 4 lần còn xanh, 1 lần đỏ sai lý do): bỏ phạm vi ở câu tra bản trong `unpack` thì phép thử còn xanh (9,57 s); lần chạy có ghi vết ngay câu tra cũng còn xanh (8,45 s) và cho thấy lý do: câu tra không phạm vi vẫn trả rỗng với manifest của tenant khác, vì bảng `knowledge_snapshots` có RLS bật và cưỡng bức ở PostgreSQL, tức lớp của cơ sở dữ liệu giữ khi lớp ứng dụng bị bỏ; ở SQLite route từ chối trước khi tra manifest, nên không có đột biến một lớp nào làm phép thử đỏ được. Lần đỏ sai lý do là lỗi của dòng ghi vết của tôi (câu truy vấn cờ RLS lỗi, 500). Không sửa mã sản phẩm. Bộ mặc định trên cây `19505d4`: 1057 thu thập, 677 đạt, 380 bỏ qua, 0 lỗi, 43 subtest đạt (518,50 s); phép thử mới: SQLite 1 đạt (2,24 s), lab 2 đạt (7,26 s)
+nhả khóa lúc 17:02:53 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+
+=== Lượt 46 · AD-05: quét cấp trường của dòng 3 — 19 trường ở ba route marketing của không gian làm việc, 18 trường có phép thử đối chiếu (17 trường trong hai phép thử âm mới của tests/test_marketing_selection_scope.py, 1 trường đã có phép thử), 1 trường ghi lý do; gửi thị trường, KPI, dữ kiện, hướng dẫn hay mục tiêu là bản ghi thật của tenant khác đều trả 404 và không để lại lệnh nào dưới mã lệnh, đạt trên SQLite và PostgreSQL lab; 10 trường mã của dòng 3 còn chưa đối chiếu
+xác nhận lúc 2026-12-12 17:26:52
+git rev-parse HEAD: b9bf6e698bce0c58ccbfda2bfff73a6c3bdd77e6
+backup/HEAD.txt:    b9bf6e698bce0c58ccbfda2bfff73a6c3bdd77e6
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds b9bf6e698bce0c58ccbfda2bfff73a6c3bdd77e6
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T17:06:02 age=20 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 17:06 đến 17:26: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này). Quét cấp trường của dòng 3 (19 trường ở 3 route marketing của không gian làm việc): 18 trường có phép thử đối chiếu — 17 trường trong hai phép thử âm mới của `tests/test_marketing_selection_scope.py` (`fe97488`), 1 trường (`claim` của route đề xuất) đã có phép thử ở `tests/test_clarification_proposal_scope.py`; 1 trường ghi lý do (`guidelines` của route đề xuất). Kiểm đột biến trên SQLite, đã hoàn nguyên sau mỗi lần (9 lần chạy: 6 lần đỏ đúng chỗ, 3 lần còn xanh, 1 lần thăm dò có ghi vết): bỏ phạm vi ở câu tra `market`, `kpi`, `guidelines` (`select_row`) thì đỏ (4,49 s; readiness trả 200 «needs_input» với thị trường của tenant khác); bỏ phạm vi ở `resolved` của `claims` thì đỏ (4,99 s; 409 thay cho 404 ở route manifest, route đề xuất còn xanh nhờ lớp khác); bỏ một lớp tra `target` (brief không lọc tenant, khách, nhãn hiệu) thì còn xanh (5,60 s); bỏ hai lớp (brief và campaign) thì đỏ (4,97 s; readiness trả 200 «needs_input» và manifests trả 409: lớp thứ ba là quyền của người nhận brief trong tenant này); bỏ bốn lớp (cả tra thành viên và tenant theo tenant của brief) thì đỏ (4,80 s; 409 «Select an approved objective and KPI for this exact campaign»: lớp giữ tiếp theo là mục tiêu và KPI phải thuộc campaign của target). 4 lần chạy trên bản đầu của phép thử cho cùng kết quả ở ba đột biến, còn «bỏ hai lớp» còn xanh vì bản đầu chưa gửi biến thể cả `target` của người khác; phép thăm dò có ghi vết cho thấy lớp giữ, bản cuối bổ sung biến thể đó và đột biến đó đỏ. Không sửa mã sản phẩm. Bộ mặc định trên cây `fe97488`: 1061 thu thập, 679 đạt, 382 bỏ qua, 0 lỗi, 43 subtest đạt (454,19 s); phép thử mới: SQLite 2 đạt (5,14 s), lab 4 đạt (17,52 s)
+nhả khóa lúc 17:26:53 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+
+=== Lượt 47 · AD-05: nhóm trường của route ủy quyền tri thức thuộc dòng 3 — `previous_receipt`, `target.campaign_id`, `target.brief_id` có phép thử đối chiếu trong hai phép thử âm mới của tests/test_knowledge_authorize_identifier_scope.py; biên nhận của tenant khác trả 404, target của scope khác trả 409 trước mọi câu tra, đạt trên SQLite và PostgreSQL lab; 7 trường mã của dòng 3 còn chưa đối chiếu
+xác nhận lúc 2026-12-12 17:54:31
+git rev-parse HEAD: c5565f39aca8dbf057946cd54be07b157139dd5f
+backup/HEAD.txt:    c5565f39aca8dbf057946cd54be07b157139dd5f
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds c5565f39aca8dbf057946cd54be07b157139dd5f
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T17:30:05 age=24 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 17:30 đến 17:53: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này). Quét nốt nhóm trường của route ủy quyền tri thức (3 trường ở 1 route): 3 trường có phép thử đối chiếu trong hai phép thử âm mới của `tests/test_knowledge_authorize_identifier_scope.py` (`f88b191`) — `previous_receipt`: biên nhận hàng đợi thật của tenant khác đưa làm giấy trước cho manifest của tenant này thì 404, cùng câu trả lời với một mã không tồn tại ở đâu; `target.campaign_id`, `target.brief_id`: campaign hoặc brief của scope khác đưa làm mục tiêu của manifest gắn campaign thì 409 ngay ở phép so cặp của handler, trước mọi câu tra; ở cả hai phép thử hai lần gửi cùng một mã lệnh đều bị từ chối và mã đó vẫn nhận đúng thân của mình sau đó (200). Kiểm đột biến trên `app/business_knowledge.py`, đã hoàn nguyên sau mỗi lần (7 lần chạy: 3 lần đỏ đúng chỗ, 1 lần còn xanh trên nhánh PostgreSQL, 1 lần đặc tả hỏng, 2 lần lặp nhánh SQLite): gỡ phạm vi ở câu tra `previous_receipt` (`s.get` thành câu tra thẳng theo `id`) thì đỏ trên SQLite (3,27 s; 409 «Prior receipt covers a different operation or snapshot» thay cho 404) và còn xanh trên PostgreSQL (8,95 s: trong cùng một lần chạy chỉ nhánh SQLite đỏ; bảng `knowledge_commands` bật và buộc RLS với chính sách `knowledge_read`, nên câu tra không còn bộ lọc phạm vi vẫn không thấy biên nhận của tenant khác — đọc từ catalog `pg_class` và `pg_policies` của lab, chưa ghi vết ngay câu tra trong lượt này); gỡ phép so cặp `target` (`if expected != supplied` thành `if False`) thì đỏ trên cả hai nhánh (3,39 s trên SQLite, 9,38 s trên lab; 404 thay cho 409: lớp tra `describe` của `app/knowledge_target.py` giữ tiếp). 1 lần chạy với đặc tả hỏng cho đỏ sai chỗ (`s.db.get` thay cho `s.get`: câu gửi mã ngẫu nhiên thành 500 trước khi phép thử tới phép so; đặc tả sửa thành câu tra thẳng kèm `or missing()` rồi chạy lại) và 2 lần lặp nhánh SQLite dưới tên log có đuôi `-pg` vì chưa đặt cờ `AMC_TEST_PG`; các log này giữ lại, không tính là bằng chứng riêng. Không sửa mã sản phẩm. Bộ mặc định trên cây `f88b191`: 1065 thu thập, 681 đạt, 384 bỏ qua, 0 lỗi, 43 subtest đạt (455,56 s); phép thử mới: SQLite 2 đạt (3,27 s), lab 4 đạt (8,95 s)
+nhả khóa lúc 17:54:33 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+
+=== Lượt 48 · AD-05: nhóm trường qualification_revision của dòng 3 — qualification thật của tenant khác đưa vào route giải quyết bằng chứng, route chỉ dẫn nghiên cứu và route bàn giao Studio đều trả 404 và không ghi quyết định nào, trong khi qualification của chính người duyệt được chấp nhận; 3 trường có phép thử trong tests/test_reviewer_qualification_scope.py (SQLite cho route giải quyết, PostgreSQL lab cho hai route còn lại); 4 trường mã của dòng 3 còn chưa đối chiếu
+xác nhận lúc 2026-12-12 18:36:19
+git rev-parse HEAD: 877bce1568090c4034b73c6f2b0a8f422f66e3f2
+backup/HEAD.txt:    877bce1568090c4034b73c6f2b0a8f422f66e3f2
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 877bce1568090c4034b73c6f2b0a8f422f66e3f2
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T17:59:46 age=36 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 17:59 đến 18:35: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này). Quét nhóm trường `qualification_revision` của dòng 3 (3 trường ở 3 route: `content-evidence/resolutions`, `content-evidence/research-instructions`, `studio/content-handoff`): cả 3 trường có phép thử đối chiếu trong hai phép thử âm mới của `tests/test_reviewer_qualification_scope.py` (`57c3cd1`) — qualification thật của tenant khác đưa vào thân yêu cầu thì 404 («Knowledge resource not found») ở cả hai lần gửi và không quyết định nào được ghi; đối chứng: cùng thân với qualification của chính người duyệt thì được chấp nhận. Route giải quyết đo trên SQLite; route chỉ dẫn nghiên cứu và route bàn giao Studio đo trên PostgreSQL lab (fixture ủy thác chạy với vai trò PostgreSQL hợp lệ). Kiểm đột biến trên `app/c3_evidence_review.py`, đã hoàn nguyên sau mỗi lần (7 lần chạy: 3 lần đỏ đúng chỗ, 1 lần còn xanh trên PostgreSQL, 1 lần thăm dò hỏng, 2 lần thăm dò có ghi vết): gỡ bộ lọc phạm vi ở câu tra qualification (`store.get` thành câu tra thẳng theo `id`) thì đỏ trên SQLite (5,05 s; 409 «The reviewer needs an active qualification for this claim category» thay cho 404: lớp thứ hai là qualification phải do chính người duyệt ký); gỡ cả lớp đó nữa thì vẫn đỏ (4,85 s; 409 «Revision lacks current approved authority»: lớp thứ ba là kho tri thức kiểm lại quyền khi ghi lệnh; phép thăm dò có ghi vết cho thấy 0 quyết định được ghi). Chạy đột biến bằng tệp với cờ PostgreSQL (7,12 s) thì biến thể SQLite đỏ đúng chỗ nhưng phép thử PostgreSQL đỏ sai lý do: sửa tệp dưới `app/` đổi fingerprint runtime nên fixture ủy thác gãy trước khi phép thử chạy. Đột biến trong bộ nhớ có ghi vết ngay câu tra trên PostgreSQL thì phép thử còn xanh (14,43 s): câu tra không còn bộ lọc phạm vi vẫn ra rỗng với qualification của tenant khác ở cả 6 lần gửi, tức lớp cơ sở dữ liệu giữ. 1 phép thăm dò hỏng (tệp thăm dò thiếu fixture) và 2 phép thăm dò câu trả lời của lớp thứ ba (lần đầu không in được, lần sau ghi ra tệp) giữ lại, không tính là bằng chứng riêng. Không sửa mã sản phẩm. Bộ mặc định trên cây `57c3cd1`: 1068 thu thập, 682 đạt, 386 bỏ qua, 0 lỗi, 43 subtest đạt (455,38 s); phép thử mới: SQLite 1 đạt (5,09 s), lab 2 đạt (19,50 s)
+nhả khóa lúc 18:36:21 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+
+=== Lượt 49 · AD-05: xếp nốt 4 trường mã còn lại của dòng 3 — intake_fields.id và details.schema_id là tên trong từ vựng cố định, có phép thử trong tests/test_vocabulary_identifier_scope.py (mã kế hoạch thật của tenant khác bị 422 trước khi tra, đạt trên SQLite và PostgreSQL lab); actor_key và lines.allocation_id ghi lý do vì không chọn bản ghi; bảng xếp loại 29 trường đóng (26 có phép thử, 3 lý do, 0 còn mở); phần còn lại của dòng 3 cần đường ống worker pool
+xác nhận lúc 2026-12-12 19:06:57
+git rev-parse HEAD: 56bc3e8984fd255b96436598af5dabebf90320dd
+backup/HEAD.txt:    56bc3e8984fd255b96436598af5dabebf90320dd
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 56bc3e8984fd255b96436598af5dabebf90320dd
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T18:49:36 age=17 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 18:49 đến 19:05: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này). Xếp nốt 4 trường mã còn lại của dòng 3 ở 2 route (`engine/plans`, `sandbox/commands`): 2 trường có phép thử đối chiếu trong một phép thử âm mới của `tests/test_vocabulary_identifier_scope.py` (`c6b89d3`) — `intake_fields.id` và `details.schema_id` là tên trong một từ vựng cố định: mã kế hoạch thật của tenant khác đưa vào trường đó thì bị 422 ở khâu kiểm đầu vào, trước mọi câu tra, và không để lại kế hoạch hay lệnh nào; đối chứng: cùng mã yêu cầu với tên hợp lệ được chấp nhận và dựng hợp đồng của chính tenant này; 2 trường ghi lý do vì không chọn được bản ghi của scope khác — `actor_key` là nhãn khách ẩn danh do người gọi đặt, chỉ được chép vào sự kiện của campaign này; `lines.allocation_id` là mã lát cắt hóa đơn, chỉ dùng để kiểm trùng giữa các sự kiện của campaign này (hai trường này mới đọc handler, chưa có phép thử). Route `sandbox/commands` hết trạng thái quét một phần. Kiểm đột biến trên SQLite, đã hoàn nguyên (1 lần chạy: 1 lần đỏ đúng chỗ): nới kiểu của `intake_fields.id` từ bảy tên cố định thành chuỗi tùy ý (`Literal` thành `str`) thì đỏ trên SQLite (5,31 s: mã kế hoạch của tenant khác lượt qua khâu kiểm đầu vào và làm handler sập với `KeyError` ở bảng tra tên trường), nghĩa là lớp duy nhất giữ trường này là kiểu, không có câu tra theo phạm vi phía sau. Trường `details.schema_id` không có đột biến trong lượt này. Không sửa mã sản phẩm. Bộ mặc định trên cây `c6b89d3`: 1070 thu thập, 683 đạt, 387 bỏ qua, 0 lỗi, 43 subtest đạt (474,26 s); phép thử mới: SQLite 1 đạt (6,48 s), lab 2 đạt (20,24 s)
+nhả khóa lúc 19:06:59 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+
+=== Lượt 50 · AD-05: review quản trị tám lượt lần thứ sáu (các lượt 42–49: 197,5 phút theo giờ khóa thật, 15 phép thử âm mới trong 7 tệp, 38 trường mã của dòng 3 được đối chiếu thêm, 13 lý do, 3 còn mở, không lỗi nào lộ ra); từ lượt 51 làm trước ba phần nhẹ của ma trận, mỗi phép thử một đột biến hẹp, ghi chép ngắn lại; không có phép thử mới
+xác nhận lúc 2026-12-12 19:41:25
+git rev-parse HEAD: bef2fe5183a1a79013d593102cbab1489844ec51
+backup/HEAD.txt:    bef2fe5183a1a79013d593102cbab1489844ec51
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds bef2fe5183a1a79013d593102cbab1489844ec51
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T19:20:03 age=21 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 19:20 đến 19:40: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này). Review quản trị tám lượt (lần thứ 6) ở đầu lượt: tám lượt 42 đến 49 dùng 197,5 phút theo giờ khóa thật; 15 phép thử âm mới trong 7 tệp; 38 trường mã của dòng 3 được đối chiếu thêm, 13 trường có lý do, 3 trường còn mở; không lỗi nào lộ ra; không commit nào chạm mã sản phẩm. Kết luận và cách làm mới ở lưu trữ phần A (review lần thứ 6) và phần B. Sửa bằng chứng: `kind` của 4 trường trong bảng xếp loại 29 trường. Không có phép thử mới, không chạy bộ mặc định vì không đổi tệp dưới `tests/` hay `app/`. Bộ mặc định giữ số của lượt 19:05 ngày 12/12/2026: 1070 thu thập, 683 đạt, 387 bỏ qua, 0 lỗi, 43 subtest đạt (474,26 s) trên cây `c6b89d3`
+nhả khóa lúc 19:41:27 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+
+=== Lượt 51 · AD-05: phần dở của dòng 8 đóng — ba phép thử trong tests/test_error_response_hygiene.py (4821b76): bốn route có đăng nhập nhận bí mật ở thân không lặp lại bí mật khi thân sai, router xếp ngoài app/main.py và điểm gắn /static trả lời qua bộ xử lý của ứng dụng; kiểm kê bằng script 69 route nhận thân, 6 route có trường bí mật, cả 6 có phép thử; một đột biến đỏ đúng chỗ
+xác nhận lúc 2026-12-12 20:07:36
+git rev-parse HEAD: 523b8ef12588cfe7df33651bb24b70798a291e95
+backup/HEAD.txt:    523b8ef12588cfe7df33651bb24b70798a291e95
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 523b8ef12588cfe7df33651bb24b70798a291e95
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T19:49:43 age=17 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 19:49 đến 20:06: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này). Phần dở của dòng 8 đóng với 3 phép thử trong `tests/test_error_response_hygiene.py` (`4821b76`): (c) bốn route có đăng nhập mà thân mang mật khẩu hoặc mã thông báo (xác minh email, xem liên kết lời mời, nhận lời mời, xác thực lại) trả 422 chung chung, không lặp lại bí mật hay giá trị gửi, đối chứng là thân đúng dạng tới được route; (a) router duy nhất xếp ngoài `app/main.py` và điểm gắn `/static` trả lời qua bộ xử lý của ứng dụng, không có vết lỗi. Kiểm kê bằng script: 69 route nhận thân, 6 route có trường bí mật, cả 6 có phép thử. Kiểm đột biến trên SQLite, đã hoàn nguyên (1 lần chạy): bỏ bốn route có đăng nhập khỏi danh sách của bộ xử lý `RequestValidationError` thì 4 phép thử đỏ đúng chỗ (7,82 s: câu trả lời về dạng mặc định của FastAPI, nêu tên trường và giá trị gửi vào), các phép thử khác của tệp còn xanh. Không sửa mã sản phẩm. Bộ mặc định trên cây `4821b76`: 1081 thu thập, 689 đạt, 392 bỏ qua, 0 lỗi, 43 subtest đạt (470,23 s); phép thử của tệp: SQLite 16 đạt (7,65 s), lab 31 đạt (22,28 s)
+nhả khóa lúc 20:07:37 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+
+=== Lượt 52 — AD-05: nhánh «khối đúng được chấp nhận» của chính sách review_plan_context có phép thử ở cấp SQL
+xác nhận lúc 2026-12-12 20:38:47
+git rev-parse HEAD: 082a2214d53245437961b0e7dfacebe4f64bf37a
+backup/HEAD.txt:    082a2214d53245437961b0e7dfacebe4f64bf37a
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 082a2214d53245437961b0e7dfacebe4f64bf37a
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T20:13:24 age=25 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 20:13 đến 20:37: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này). Nhánh «khối đúng được chấp nhận» của chính sách `review_plan_context` có phép thử ở cấp SQL trong `tests/test_review_plan_context_policy.py` (`0b6dd1f`): bản chép qua SQL thô của một bản chia sẻ lên tài liệu có run được tạo từ kế hoạch đã duyệt được chấp nhận khi khối kế hoạch đúng là commission của run, và bị từ chối 42501 khi lệch một trong 5 trường bị ràng buộc (mã kế hoạch, phiên bản, digest, kết quả mục tiêu, thời hạn); cùng khối đó bị từ chối khi tài liệu chưa có run như vậy; hàng run do phép thử ghi theo cách ghi của đường xếp việc và của worker, không phải bằng đường xếp việc thật. Kiểm đột biến trên cơ sở dữ liệu lab, đã hoàn nguyên (1 lần chạy): bỏ phép so digest khỏi chính sách `review_plan_context` trên cơ sở dữ liệu lab thì phép thử mới đỏ đúng ở cặp «digest khác» (5,23 s: khối đó được chấp nhận thay cho 42501), sau khi hoàn nguyên bằng tệp migration 027 thì định nghĩa giống hệt và phép thử xanh lại (4,67 s). Không sửa mã sản phẩm. Bộ mặc định trên cây `0b6dd1f`: 1082 thu thập, 689 đạt, 393 bỏ qua, 0 lỗi, 43 subtest đạt (471,51 s); phép thử của tệp: SQLite 2 bỏ qua (0,05 s), lab 2 đạt (12,82 s)
+nhả khóa lúc 20:38:49 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+
+=== Lượt 53 — AD-05: bốn đường duyệt khác của dòng 2 và ghi tri thức giữa hai tenant có phép thử
+xác nhận lúc 2026-12-12 20:59:35
+git rev-parse HEAD: 05dc4a75c2051be5b2cd664512c97baaef54d6f2
+backup/HEAD.txt:    05dc4a75c2051be5b2cd664512c97baaef54d6f2
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 05dc4a75c2051be5b2cd664512c97baaef54d6f2
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T20:40:35 age=18 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 20:40 đến 20:59: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này). Dòng 2 có phép thử cho bốn đường duyệt khác trong `tests/test_client_reviewer_other_approvals.py` (`3ccffe8`): người duyệt của khách thứ nhất trong một tenant agency (có quyền bình luận và quyết định) gửi quyết định lên đối tượng của khách thứ hai (duyệt kế hoạch chiến dịch, quyết định phiên bản tri thức, quyết định mục tiêu công ty, duyệt yêu cầu hành động), cả bốn trả 404 và không gì được ghi; đối chứng: chủ tenant quyết định cả bốn đối tượng bằng chính bốn thân yêu cầu đó; dòng 1 có phép thử cho ghi tri thức giữa hai tenant với thân hợp lệ trong `tests/test_cross_tenant_resource_sweep.py`: chủ của tenant khác gửi bốn lệnh ghi (hai bản sửa đổi mới, quyết định một phiên bản tri thức, quyết định một mục tiêu công ty) dưới đường dẫn của tenant này, cả bốn trả 404 và không gì được ghi; đối chứng: chủ của tenant này gửi đúng bốn thân đó thì cả bốn được chấp nhận. Kiểm đột biến trên SQLite (3 lần chạy, đã hoàn nguyên sau mỗi lần: hạ vai trò yêu cầu của route duyệt yêu cầu hành động từ admin xuống viewer (`app/main.py`) thì phép thử của dòng 2 đỏ đúng ở cặp «yêu cầu hành động» (3,82 s: người duyệt của khách duyệt được yêu cầu của khách kia, trả 200 thay cho 404; ba đường kia vẫn 404); bỏ phép yêu cầu thành viên của kho tri thức (`require_tenant` trong hàm dựng `Store` của `app/knowledge_store.py`) thì phép thử của dòng 1 vẫn xanh (2,35 s): lớp khác giữ, là phép kiểm vai trò thành viên ngay sau đó trong cùng hàm dựng; không bỏ thêm lớp). Không sửa mã sản phẩm. Bộ mặc định trên cây `3ccffe8`: 1086 thu thập, 691 đạt, 395 bỏ qua, 0 lỗi, 43 subtest đạt (475,79 s); hai tệp phép thử: SQLite 3 đạt, 3 bỏ qua (7,74 s), lab 6 đạt (24,91 s)
+nhả khóa lúc 20:59:36 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+
+=== Lượt 54 (AD-05ai, 21:01): đối chiếu sáu thao tác còn lại của dòng 3 với phép thử có sẵn — ba thao tác đóng bằng lý do, một đã có phép thử, hai còn mở; phát hiện fixture pool không cần mô hình
+xác nhận lúc 2026-12-12 21:26:53
+git rev-parse HEAD: f1e4b7d1bf6bd9a8380effbd96d9d26c11f7761d
+backup/HEAD.txt:    f1e4b7d1bf6bd9a8380effbd96d9d26c11f7761d
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds f1e4b7d1bf6bd9a8380effbd96d9d26c11f7761d
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T21:01:54 age=24 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 21:01 đến 21:25: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này; gọi mô hình trước 0 và sau 0). Đối chiếu sáu thao tác còn lại của dòng 3 với các phép thử có sẵn trong repo bằng script `$W/tmp/r54_reconcile.py` (kết quả ở `$W/evidence/AD-05/row3-studio-reconciliation.json`): 3 thao tác sản xuất studio (tạo gói, duyệt gói, ghi lượt truy cập) không có trường nào trong thân chọn bản ghi ở scope khác, đóng bằng lý do; 1 thao tác (gắn tài liệu storyboard vào gói Landing) đã có phép thử âm có sẵn (`tests/test_storyboard_distribution.py`::test_connected_distribution, fixture `pool`); 2 thao tác thiếu phép thử cho trường mã trong thân (gửi biểu mẫu Landing với `visit_id` của gói Landing khác hoặc của tenant khác; sửa storyboard với ba trường `distribution.*` của Landing hoặc phân phối khác). phát hiện là fixture `pool` không cần mô hình (`call_model` của `tests/test_workforce.py` là mô hình giả), nên hai phép thử còn lại của dòng 3 viết được trên lab mà không cần ngân sách mô hình; chạy lại ba tệp phép thử có sẵn trên cây `05dc4a7`: `tests/test_production_studios.py` trên SQLite 4 đạt, 3 bỏ qua (47,52 s) và trên lab 5 đạt, 2 lỗi thuộc AD-44 (89,29 s); `tests/test_storyboard_distribution.py` trên lab 2 đạt (70,21 s). Không sửa mã sản phẩm, không viết phép thử mới, không chạy lại bộ mặc định vì không đổi mã (sàn giữ của lượt 53: 1086 thu thập, 691 đạt, 395 bỏ qua, 43 subtest đạt trên cây `3ccffe8`)
+nhả khóa lúc 21:26:54 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+
+=== Lượt 55 (AD-05aj, 21:31): dòng 3 có phép thử cho ba trường distribution.* của route sửa storyboard trên lab; đột biến trong bộ nhớ đỏ đúng chỗ; còn visit_id thật của scope khác
+xác nhận lúc 2026-12-12 21:55:06
+git rev-parse HEAD: 58ef23be8c9ed70a47d84e80ba1462ba52dbfbd2
+backup/HEAD.txt:    58ef23be8c9ed70a47d84e80ba1462ba52dbfbd2
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 58ef23be8c9ed70a47d84e80ba1462ba52dbfbd2
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T21:31:40 age=23 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 21:31 đến 21:54: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này). Dòng 3 có phép thử cho 3 trường `distribution.*` của route sửa storyboard trong `tests/test_storyboard_distribution.py`::test_storyboard_edition_names_only_its_own_distribution (`338f7d8`), trên PostgreSQL lab: storyboard của khách kia trong cùng tenant (cùng chủ agency) gửi Landing và phân phối của run này thì nhận 404; storyboard của chính run gửi mã tài liệu của scope khác, hoặc mã gói Landing, mã phân phối không tồn tại (đúng dạng mã thật) thì nhận 404; người của tenant khác và người của khách kia gửi khối đúng của run này thì nhận 404; đối chứng: khối của chính run vẫn được chấp nhận với số revision đúng trước mọi lần từ chối; cùng phép thử: biểu mẫu Landing của phân phối với `visit_id` không tồn tại nhận 409. Kiểm đột biến trên lab (1 lần chạy bằng tệp, đã hoàn nguyên (`app/workforce.py`: bỏ lệnh 404 khi phân phối không thuộc storyboard của route): phép thử đỏ sai chỗ (5,82 s: «Storyboard release differs from the installed capability»; đổi tệp dưới `app/` làm gãy fixture `pool`), nên 3 lần chạy trong bộ nhớ bằng thăm dò `$W/tmp/r55_probe_mutation.py` (thay hàm mà route gọi): phép thử đỏ đúng ở dòng khẳng định từ chối (32,12 s: `[412, 404, 404, 404, 404, 404]` thay cho sáu 404; trường «storyboard của khách kia» nhận 412 từ lớp kế tiếp, không gì được ghi), 2 lần đầu lỗi của thăm dò (lần đầu cũng cho thấy chính phép thử đạt trong tiến trình thăm dò: 1 đạt và 1 lỗi, 39,84 s)). Không sửa mã sản phẩm. Bộ mặc định trên cây `338f7d8`: 1087 thu thập, 691 đạt, 396 bỏ qua, 0 lỗi, 43 subtest đạt (476,05 s); tệp phép thử: SQLite 0 đạt, 3 bỏ qua (0,34 s), lab 3 đạt (96,47 s)
+nhả khóa lúc 21:55:07 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+
+=== Lượt 56 (AD-05ak, 22:00): dòng 3 hết phần thiếu — phép thử cho visit_id thật của Landing của khách kia; đột biến trong bộ nhớ đỏ đúng chỗ
+xác nhận lúc 2026-12-12 22:18:29
+git rev-parse HEAD: f7b1b6ed28346dac5a256c3b8491d8a622b48e0a
+backup/HEAD.txt:    f7b1b6ed28346dac5a256c3b8491d8a622b48e0a
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds f7b1b6ed28346dac5a256c3b8491d8a622b48e0a
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T22:00:16 age=18 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 22:00 đến 22:18: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này). Dòng 3 có phép thử cho trường `visit_id` của route gửi biểu mẫu Landing trong `tests/test_storyboard_distribution.py`::test_landing_form_names_only_a_visit_of_this_visitor (`b41a1d6`), trên PostgreSQL lab: lượt truy cập thật của Landing của khách kia trong cùng tenant, lượt truy cập của người dùng khác trên chính phân phối này, và một mã không tồn tại đều nhận 409, không gì được ghi (số gửi hợp lệ đo được vẫn là một); đối chứng: form của luồng gốc, với lượt truy cập của chính người gửi, vẫn được chấp nhận khi gửi lại; sau lượt này dòng 3 hết phần thiếu (33 trên 39 thao tác có phép thử, 5 đóng bằng lý do, một không áp dụng). Kiểm đột biến trên lab (1 lần chạy trong bộ nhớ bằng thăm dò `$W/tmp/r56_probe_mutation.py` (thay hàm `intake` của `app/production_studios.py` bằng bản bỏ phép so người truy cập, không đổi tệp): phép thử đỏ đúng ở dòng khẳng định từ chối (42,22 s: `[409, 200, 409]` thay cho ba 409; trường «lượt truy cập của người dùng khác» được chấp nhận khi phép so bị bỏ); không đột biến bằng tệp vì đã đo ở lượt 55 là làm gãy fixture `pool`). Không sửa mã sản phẩm. Bộ mặc định trên cây `b41a1d6`: 1088 thu thập, 691 đạt, 397 bỏ qua, 0 lỗi, 43 subtest đạt (472,39 s); tệp phép thử: SQLite 0 đạt, 4 bỏ qua (0,40 s), lab 4 đạt (132,89 s)
+nhả khóa lúc 22:18:30 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+
+=== Lượt 57 (AD-05): có phép thử cho bốn đường duyệt còn lại của dòng 2 với người duyệt của khách (749295a); hai đột biến còn xanh đã truy vết, ghi «lớp khác giữ»; lượt 58 mở đầu bằng review quản trị lần thứ 7
+xác nhận lúc 2026-12-12 22:54:13
+git rev-parse HEAD: afd362db9fdab558ec6cc91700257a764a9fe2ea
+backup/HEAD.txt:    afd362db9fdab558ec6cc91700257a764a9fe2ea
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds afd362db9fdab558ec6cc91700257a764a9fe2ea
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T22:21:02 age=33 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 22:21 đến 22:53: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này). Dòng 2 có phép thử cho bốn đường duyệt còn lại với người duyệt của khách (`749295a`): duyệt đơn giá (`clarifications/approve`) trong tests/test_c3_clarification.py::test_client_reviewer_cannot_approve_the_unit_correction (người duyệt của chính khách đó gửi quyết định hợp lệ của nhân viên: nhận 404, đề xuất vẫn là bản nháp; đối chứng: nhân viên gửi đúng quyết định đó thì được chấp nhận), đạt trên SQLite và trên PostgreSQL lab; duyệt nhóm Studio, duyệt gói sản xuất studio, duyệt phân phối storyboard trong tests/test_storyboard_distribution.py::test_client_reviewer_cannot_approve_studio_work (hai người duyệt của khách, một của khách này và một của khách kia trong cùng tenant, gửi quyết định hợp lệ của nhân viên lên đối tượng của hai khách (riêng duyệt phân phối chỉ có đối tượng của khách thứ nhất): tất cả nhận 404; đối chứng: quyết định của nhân viên ngay sau đó được chấp nhận), chỉ có nhánh PostgreSQL lab. Kiểm đột biến (hai đột biến hẹp còn xanh, đã truy vết bằng khung chương trình rồi ghi «lớp khác giữ», không bỏ thêm lớp: (a) duyệt đơn giá trên SQLite, hạ vai ghi của `Workspace.__init__` ở `app/business_workspace.py` («editor» xuống «viewer») bằng tệp (đã hoàn nguyên) và trong bộ nhớ bằng `$W/tmp/r57_probe_mutation_a.py`: người duyệt của khách vẫn nhận 404 ở phép so với bộ vai trò nhân viên ngay dòng kế tiếp; (b) duyệt nhóm Studio trên lab, hạ vai của route trong bộ nhớ bằng thăm dò `$W/tmp/r57_probe_mutation.py`: 24 yêu cầu duyệt nhóm vẫn nhận 404 ở `working_copy`, vì bảng `deliverables` trên lab có chính sách hàng `staff_read` chỉ cho viewer, editor, admin, owner). Không sửa mã sản phẩm. Bộ mặc định trên cây `749295a`: 1091 thu thập, 692 đạt, 399 bỏ qua, 0 lỗi, 43 subtest đạt (484,78 s); hai tệp phép thử: SQLite 36 đạt, 28 bỏ qua (38,68 s), lab 64 đạt (304,53 s)
+nhả khóa lúc 22:54:15 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+
+=== Lượt 58 (AD-05): review quản trị tám lượt lần thứ 7 ở đầu lượt (lượt 50 đến 57: 183,5 phút, 10 phép thử âm mới, không lộ lỗi); AD-05 chấm dứt trong tối đa ba lượt kể cả báo cáo đóng M3; lượt 59 làm các đường workforce của dòng 4 và dòng 7
+xác nhận lúc 2026-12-12 23:08:14
+git rev-parse HEAD: 3a87ae943a454fbac593cc8b056edb123b28f0c8
+backup/HEAD.txt:    3a87ae943a454fbac593cc8b056edb123b28f0c8
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 3a87ae943a454fbac593cc8b056edb123b28f0c8
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T22:58:03 age=10 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 22:58 đến 23:07: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này). Review quản trị tám lượt (lần thứ 7) ở đầu lượt: tám lượt 50 đến 57 dùng 183,5 phút theo giờ khóa thật; 10 phép thử âm mới trong 6 tệp; không lỗi nào lộ ra; không commit nào chạm mã sản phẩm. Kết luận và cách làm mới ở lưu trữ phần A (review lần thứ 7) và phần B. Không có phép thử mới, không chạy bộ mặc định vì không đổi tệp dưới `tests/` hay `app/`. Bộ mặc định giữ số của lượt 22:53 ngày 12/12/2026: 1091 thu thập, 692 đạt, 399 bỏ qua, 0 lỗi, 43 subtest đạt (484,78 s) trên cây `749295a`
+nhả khóa lúc 23:08:16 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+
+=== Lượt 59 (AD-05): dòng 4 có phép thử trên đường có registry binding (hai phép thử trên lab); công cụ thăm dò trong bộ nhớ dùng chung đã viết; lượt 60 làm dòng 7 rồi đóng M3
+xác nhận lúc 2026-12-12 23:39:50
+git rev-parse HEAD: 7601d2acf30c436f6e0245d74f9637851714e8a8
+backup/HEAD.txt:    7601d2acf30c436f6e0245d74f9637851714e8a8
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 7601d2acf30c436f6e0245d74f9637851714e8a8
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T23:11:34 age=28 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 23:11 đến 23:36: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này). Dòng 4 có phép thử trên đường có registry binding (`7b1010d`); mô tả ở bảng lượt của lưu trữ. Không sửa mã sản phẩm. Bộ mặc định trên cây `7b1010d`: 1093 thu thập, 692 đạt, 401 bỏ qua, 0 lỗi, 43 subtest đạt (487,34 s); tệp phép thử: SQLite 5 đạt, 10 bỏ qua (0,29 s), lab 15 đạt (51,04 s)
+nhả khóa lúc 23:39:51 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+
+=== Lượt 60 (AD-05): dòng 7 có phép thử trên đường có registry binding và chiều ngược của duyệt đơn giá có phép thử; chín dòng thiếu của ma trận đều có phép thử hoặc lý do; lượt 61 đóng M3
+xác nhận lúc 2026-12-13 00:20:05
+git rev-parse HEAD: e0f0b61f1521f99b1c44a31478c82bbbc9555c42
+backup/HEAD.txt:    e0f0b61f1521f99b1c44a31478c82bbbc9555c42
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds e0f0b61f1521f99b1c44a31478c82bbbc9555c42
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-12T23:42:10 age=37 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 23:42 đến 00:18: `AD-05` (IN_PROGRESS), không gọi mô hình (container mô hình không chạy trong lượt này). Dòng 7 có phép thử trên đường có registry binding và chiều ngược của duyệt đơn giá có phép thử (`10794b3`); mô tả ở bảng lượt của lưu trữ. Không đổi tệp dưới `app/`; sửa một phép thử không ổn định của công cụ lab (`a6c6d2d`). Bộ mặc định trên cây `41a79b9`: 1097 thu thập, 694 đạt, 403 bỏ qua, 0 lỗi, 43 subtest đạt (478,30 s); hai hàm phép thử mới: trên SQLite 1 đạt, 2 bỏ qua; trên lab tệp dòng 7 16 đạt (57,84 s), phép thử chiều ngược 2 đạt (6,74 s)
+nhả khóa lúc 00:20:06 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+
+=== Lượt 61 (AD-05): đóng M3 và AD-05 ở mức L3 trong lab; tiêu chí (5) đạt kèm một ngoại lệ đã ghi (AD-53); thêm AD-55 và AD-56; lượt 62 chạy lại bộ PostgreSQL đầy đủ
+xác nhận lúc 2026-12-13 01:02:27
+git rev-parse HEAD: 8de27a6697c9efe3c531925e1255663da920f85b
+backup/HEAD.txt:    8de27a6697c9efe3c531925e1255663da920f85b
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 8de27a6697c9efe3c531925e1255663da920f85b
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-05 started=2026-12-13T00:21:50 age=40 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-13, 00:21 đến 01:00: đóng M3 và AD-05 ở mức L3 trong lab (không gọi mô hình, không đổi mã). Lập phiếu M3 trước khi làm (`8b1e962`); đối chiếu điều lệ bằng đếm trong repo (49 module, 37 vai trò, 24 workflow; 18 nhóm nghiệp vụ, 10 hành trình, 21 tiêu chí năng lực AI) và đọc chính sách dòng của bảng `clients` trên lab; báo cáo tám câu ở lưu trữ phần A; hai phiếu chuyển sang phần E; thêm AD-55 và AD-56. Bộ mặc định không chạy lại vì không đổi mã (sàn gần nhất: cây `41a79b9`, 1097 thu thập, 694 đạt, 403 bỏ qua, 0 lỗi)
+nhả khóa lúc 01:02:29 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

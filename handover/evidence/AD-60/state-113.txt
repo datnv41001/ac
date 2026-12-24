@@ -1,0 +1,32 @@
+RUN 113 (label AD-60t, item AD-60) - state file, updated 14:22 on 2026-12-15
+Lock taken 13:58:00 (logs/AD-60t-run-begin.out holds the token: NEVER print it). Two-hour limit 15:58:00. Target: release by 15:10-15:20.
+HEAD at the start: ec7f755 (records of run 112), tree clean (checked again 14:19 after moving an untracked journey folder out), branch main.
+FACTS FOUND BY COMMAND THIS RUN
+- The default suite does NOT collect tests/browser_*.py (ledger: «không thuộc bộ mặc định (AD-38)»; pyproject testpaths=tests, python_files default).
+- 45 browser files: 8 read AMC_BROWSER_TEST_URL at import (CI runs them as scripts against a running server): browser_c3, browser_c3_task,
+  browser_catalog, browser_claim_desk, browser_knowledge, browser_knowledge_center, browser_objectives, browser_premium_ui (tmp/r113-journey-excluded.txt).
+  The other 37 files collect 56 tests (tmp/r113-journey-collected.txt, r113-journey-counts.txt).
+ARM 1 (running since 13:58:16): full default suite on the PostgreSQL lab branch, log logs/AD-60t-pg-full-1.log, exit file .exit
+  Command lacked -rs and --tb=short (the log may hold long tracebacks with fixture tokens: scan before copying to evidence).
+  First F is test #100 = tests/test_business_authority_paths.py::test_compatible_business_writers_share_authority_and_revision[postgres] = a KNOWN
+  AD-44 failure (evidence/AD-19/full-run.json failed list: that test + tests/test_production_studios.py::test_restricted_production[False]
+  + tests/test_production_studios.py::test_predecessor_can_still_serve_approved_v1). Map chars to ids: tmp/r113_progress.py <log> tmp/r113-full-collected.txt.
+  Floor to compare: tree 3f627c5, 1123 passed, 3 failed (known), 4 skipped, 43 subtests, 3028.87 s pytest / 3042 s wall.
+ARM 2a (done, no env, 4 parallel shards, 14:12-14:18): logs AD-60t-journeys-shard-{1..4}-1.log
+  shard 1: 12 passed, 4 skipped (307.07 s) | shard 2: 1 failed (browser_billing.py step 4), 8 passed, 3 skipped (347.52 s)
+  shard 3: 1 failed (browser_research_instruction.py: postgres_api() asserts dialect postgresql -> needs the lab env), 10 passed, 2 skipped (264.43 s)
+  shard 4: 14 passed, 1 skipped (345.07 s).  Billing alone (AD-60t-journey-billing-probe.log): 1 passed in 40.79 s.
+  Billing anomaly (for section 11): the stale page's change was accepted («Đã ghi gói chờ: Starter») instead of 409; server compares
+  body.version (app/billing.py:238), page sends x.version of its last load() (app/static/billing-desk.js:160); under 4-way load only; not reproduced alone.
+  Journeys wrote an untracked folder knowledge-browser-evidence/ (17 MB) in the repo root: moved to logs/AD-60t-knowledge-browser-evidence/.
+ARM 2b (chained, background): tmp/r113_labjourneys.sh waits for the PG exit file, then runs the 37 files in ONE sequential process with the lab
+  env sourced and AMC_TEST_PG=1 (--tb=short -rs): log logs/AD-60t-journeys-lab-1.log. This is the closing arm (recipe of the run-73 closing).
+READER: report saved tmp/r113-ledger-read.txt (LINES READ: 521); usage tmp/r113-agent-meta.json (932817 tokens, 12 tool uses, 577430 ms).
+  Remarks to check by command: (1) «| Lab |» first sentence says influence level 6 (stamped 18:37 14/12) while run 109 says versions 1..7;
+  (2) «| Sàn test |» time labels «lượt 10:22 / 09:14 / 00:10» (wording class of run 106); (3) «Toàn bộ bộ mặc định» = word boundary, not an error;
+  (4) 13 since ra 32 counts the review run 107 (definition of the counter, not an error); (5) «lượt 112 mở lúc 13:39, 115 phút» = 13:39:55 - 11:44:45;
+  (6) «31 lượt … 1212 phút … trung bình 38» (1212/32 incl. run 71 = 37,9) known since run 112.
+Rule while the lock is held: never wait idle; poll with bounded foreground loops; read `date` before every write.
+Decision when both arms have ended: lab arm green and PG = only the 3 known failures and the closing script rehearsed -> full closing
+  (documents commit, DONE, sheet to archive E); otherwise record the real measurements, keep IN_PROGRESS, hand the closing to run 114. Never past 15:58.
+Models: tmp/r112.py (common blocks), tmp/r86.py 170-300 (DONE, sheet move, sections 9/12), tmp/r73.py (full PostgreSQL row), tmp/run_close.py.

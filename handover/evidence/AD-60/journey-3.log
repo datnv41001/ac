@@ -1,0 +1,11 @@
+F
+================================== FAILURES ===================================
+_ test_staff_research_prospects_and_the_client_decides_on_what_they_read_through_the_page[sqlite] _
+tests\browser_influence_execution.py:216: in test_staff_research_prospects_and_the_client_decides_on_what_they_read_through_the_page
+    expect(first).to_contain_text("Phiên bản: 3 ·")
+E   AssertionError: Locator expected to contain text 'Phiên bản: 3 ·'
+E   Actual value: None
+=========================== short test summary info ===========================
+FAILED tests/browser_influence_execution.py::test_staff_research_prospects_and_the_client_decides_on_what_they_read_through_the_page[sqlite]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 5.71s

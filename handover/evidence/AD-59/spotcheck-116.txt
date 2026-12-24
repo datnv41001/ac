@@ -1,0 +1,34 @@
+ok  three commits after 462654e in the order sheet, item, records (3)
+ok  item commit is b9b207c and records commit is a41a73b
+ok  sheet commit touches the ledger only ['docs/AMC-AUTO-DEV-LEDGER.md']
+ok  records commit touches the three record documents ['docs/AMC-AUTO-DEV-ARCHIVE.md', 'docs/AMC-AUTO-DEV-LEDGER.md', 'docs/AMC-AUTO-DEV-LESSONS.md']
+ok  item commit carries nine files incl. the runtime lock record (9)
+ok  archive of the records commit only gains lines ([['7', '0']])
+ok  branch main, tree clean, no lock, backup == HEAD (a41a73b)
+ok  counters [116, 114, 2, 27, 1, 17]
+ok  «Lịch»: runs 115 and 116, totals in words, next review 123, next rà 32 at 131
+ok  «Lượt trước» names this run with its times, item commit, both fingerprints' final one, the agents and the three repairs
+ok  «Hạng mục đang làm»: AD-59 IN_PROGRESS, part one coded, next run 117
+ok  «Việc kế»: the plan of run 117 (page of part one, mutations, part two)
+ok  «Fingerprint runtime»: newest ca75c9b93a41, 218 in the lock file, the draft 3e8192b739de before it
+ok  «Sàn test»: new floor head on b9b207c with the old head kept behind «Trước đó»
+ok  «Kiểm thử» starts with the new floor
+ok  section 7: AD-59 still IN_PROGRESS with its part-one commit
+ok  sheet: field 5 names the item commit, field 11 the two branches, field 8 the tax-rate routes
+ok  checkpoint: written at 00:30 on 16/12/2026, priority of run 117, each standing clause once, no orphan marker, billing line at level 2
+ok  section 9: the M3 sentence repaired from the two lines below it
+ok  items 62: {'BLOCKED-OWNER': 3, 'DONE': 25, 'IN_PROGRESS': 1, 'OPEN': 33}
+ok  journal: erratum row on top (6 cells), the row of run 116 under it (6 cells)
+ok  fingerprint table: 218 (final) above 217 (draft)
+ok  measurements: the default suite, the two red lab runs, the targeted tests
+ok  no decision row for this run
+ok  last lesson 164. M
+ok  default log: tree b9b207c uncommitted=0, exit 0, 769 passed, 484 skipped, 43 subtests
+ok  targeted logs: SQLite 13 passed 11 skipped, lab 24 passed, the two earlier lab runs red (7 and 2 failures)
+ok  runtime lock file: 218 fingerprints, newest == the ledger row, the one before == the draft
+ok  lab read-back: versions [1, 2], three tables with row security forced, four SECURITY DEFINER functions
+ok  lock copy and release log: item AD-59, 00:13:35 to 00:30:49, own token, run-end
+ok  facts file agrees with the ledger: counters, item commit, floor, draft
+ok  token scan of the run is CLEAN
+ok  model calls before and after: 0
+RESULT: spot check 33 ok, 0 red

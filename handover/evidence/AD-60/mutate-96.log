@@ -1,0 +1,12 @@
+mutation 1 (def add_task(): the rival request key before add_task is no longer caught: pytest exit 1 | reverted: True | tree: [] | KILLED
+   E   sqlalchemy.exc.IntegrityError: (builtins.Exception) dup | E   AssertionError: (500, 'Internal Server Error') | E   assert 500 == 409 | E    +  where 500 = <Response [500 Internal Server Error]>.status_code
+mutation 2 (def add_task(): the taken request key of add_task falls to the other message: pytest exit 1 | reverted: True | tree: [] | KILLED
+   E   AssertionError: The brief or its staff changed between the read and this write; read it again | E   assert 'already recorded' in 'the brief or its staff changed between the read and this write; read it again' | E   AssertionError: The brief or its staff changed between the read and this write; read it again | E   assert 'already recorded' in 'the brief or its staff changed between the read and this write; read it again'
+mutation 3 (def reassign_task(): the rival reassignment before reassign_task is no longer caught: pytest exit 1 | reverted: True | tree: [] | KILLED
+   E   sqlalchemy.exc.DBAPIError: (builtins.Exception) step | E   AssertionError: (500, 'Internal Server Error') | E   assert 500 == 409 | E    +  where 500 = <Response [500 Internal Server Error]>.status_code
+mutation 4 (def finish_task(): the rival finish before finish_task is no longer caught: pytest exit 1 | reverted: True | tree: [] | KILLED
+   E   sqlalchemy.exc.DBAPIError: (builtins.Exception) step | E   AssertionError: (500, 'Internal Server Error') | E   assert 500 == 409 | E    +  where 500 = <Response [500 Internal Server Error]>.status_code
+mutation 5 (def assignee_of(): the scope of the staff member in charge is no longer checked on PostgreSQL: pytest exit 0 | reverted: True | tree: [] | SURVIVED OR NOT REVERTED
+   
+tree after the mutations: []
+RESULT: 4 of 5 mutations killed

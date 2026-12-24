@@ -1,0 +1,73 @@
+{
+  "case": "acoustic-panel",
+  "scope": {
+    "tenant_id": "9e069888-a66e-4bb8-aaa1-f0eadb12e326",
+    "client_id": "1b259941-dc2a-4c25-9ea9-2168131cb0a8",
+    "brand_id": "98425a73-f5e3-47a1-8995-c4300e639db0",
+    "campaign_id": "7c3f76d9-cd4b-42e7-9fa3-bcd1eb768dc5",
+    "campaign_name": "Phòng thu Hà Nội"
+  },
+  "approved_plan": {
+    "id": "62af255a-43fd-4822-8489-4beb5451ecef",
+    "campaign_id": "7c3f76d9-cd4b-42e7-9fa3-bcd1eb768dc5",
+    "revision": 1,
+    "digest": "575ec4f3418fdaeb14932e3eabfd87464c3b830327b072ef7e8574b842e57231",
+    "status": "approved",
+    "objective": "Tăng yêu cầu báo giá tấm gỗ cho dự án phòng thu",
+    "target_outcome": "Yêu cầu đủ số lượng và địa bàn để báo giá",
+    "duration_days": 14,
+    "budget_vnd": 50000,
+    "buyer_action": "rfq",
+    "product_id": "bd5e2094-1856-41bc-bc3d-7c0e9a9c5078",
+    "manifests": {
+      "strategy": {
+        "id": "0e7eeb9e-6ef0-4175-a450-8d13f254865e",
+        "digest": "a5c54693e144f2158138560883534be09ee10f1a080e9a0191bc4cd187aa9ecf",
+        "brief_id": "1ca8828b-624d-4097-9f70-0dd2eb53be55",
+        "workflow": "WF-03/research-strategy-draft@3"
+      }
+    },
+    "approval": {
+      "actor": "64d1df66-1e8d-4d25-a8cc-f48f570f39cf",
+      "receipt": "91db5d84-627d-4f55-b154-36fa6b39a15c",
+      "at": "2026-12-11T02:04:48.981305+00:00"
+    }
+  },
+  "brief_id": "1ca8828b-624d-4097-9f70-0dd2eb53be55",
+  "manifest": {
+    "id": "0e7eeb9e-6ef0-4175-a450-8d13f254865e",
+    "digest": "a5c54693e144f2158138560883534be09ee10f1a080e9a0191bc4cd187aa9ecf",
+    "brief_id": "1ca8828b-624d-4097-9f70-0dd2eb53be55",
+    "workflow": "WF-03/research-strategy-draft@3"
+  },
+  "approval": {
+    "id": "62af255a-43fd-4822-8489-4beb5451ecef",
+    "campaign_id": "7c3f76d9-cd4b-42e7-9fa3-bcd1eb768dc5",
+    "revision": 1,
+    "digest": "575ec4f3418fdaeb14932e3eabfd87464c3b830327b072ef7e8574b842e57231",
+    "status": "approved"
+  },
+  "pending_plan": {
+    "id": "11936165-4b37-4d74-960b-dd9c191555b7",
+    "revision": 2,
+    "digest": "5e29630cdd2d9bb6fa6473a3cd88de02f2397d2781923bcdc5ade22727133626",
+    "status": "proposed",
+    "duration_days": 21,
+    "target_outcome": "Đề xuất kéo dài thời gian nhận yêu cầu"
+  },
+  "registry": {
+    "manifest_digest": "cf9078f2aa283cc7a9e9c273abd3077338c94ebe0f51a65e0a30c33254d94969",
+    "grants": {
+      "director": "activate",
+      "research": "activate",
+      "strategy": "activate"
+    }
+  },
+  "pool": {
+    "enabled": true,
+    "capacity": 2,
+    "ceiling": 100000
+  },
+  "hand_made_same_campaign": "c821a1c7-4662-4956-9d83-0826196aac42",
+  "same_title_other_campaign": "14c2ced2-842d-42e4-8b88-9944bc0f9ef3"
+}

@@ -1,0 +1,41 @@
+{
+  "inbox": [
+    {
+      "id": "5ad329e3-33ba-477f-b81f-fd2d5c333881",
+      "deliverable_id": "8f114fea-7aa2-4c36-81c7-675d3ac1e858",
+      "client_id": "4ad49f58-3ab2-4f46-8959-9821d9eec496",
+      "brand_id": "b58c4c76-7d31-44b7-b0e6-c75b5584a324",
+      "campaign_id": "2bc7b610-15f6-4838-95c4-2b0ee3137dcc",
+      "version": 1,
+      "title": "Tấm gỗ tiêu âm Mộc",
+      "digest": "daf92d387ed10ea420ff5034a6f55b0a451c5b63fd44bd748cf032ea6afa53dc",
+      "expires_at": "2026-12-18T06:44:37.421008+00:00",
+      "status": "pending"
+    }
+  ],
+  "opened": {
+    "id": "5ad329e3-33ba-477f-b81f-fd2d5c333881",
+    "deliverable_id": "8f114fea-7aa2-4c36-81c7-675d3ac1e858",
+    "client_id": "4ad49f58-3ab2-4f46-8959-9821d9eec496",
+    "brand_id": "b58c4c76-7d31-44b7-b0e6-c75b5584a324",
+    "campaign_id": "2bc7b610-15f6-4838-95c4-2b0ee3137dcc",
+    "version": 1,
+    "title": "Tấm gỗ tiêu âm Mộc",
+    "digest": "daf92d387ed10ea420ff5034a6f55b0a451c5b63fd44bd748cf032ea6afa53dc",
+    "status": "pending",
+    "expires_at": "2026-12-18T06:44:37.421008+00:00",
+    "preview": "Chiến lược Marketing\n\nĐối tượng\nNhà thầu phòng thu\n\nLựa chọn chiến lược\nĐề xuất giúp Nhà thầu phòng thu đối chiếu quy cách của Tấm gỗ tiêu âm Mộc trước khi gửi yêu cầu báo giá.\n\nTriển khai trên kênh\nTrên web, đặt điều kiện áp dụng cạnh lời mời báo giá. Chuyển yêu cầu đủ thông tin cho Sales.\n\nQuyết định tiếp theo\nNếu nhiều người gửi nhưng Sales còn phải hỏi lại, ưu tiên sửa trường thông tin thiếu trước khi mở rộng kênh.\n\nKế hoạch đo lường\n\nGiả thuyết cần thử\nThử đặt quy cách trước biểu mẫu để người mua có thể gửi yêu cầu đủ thông tin hơn.\n\nHành động của người mua\nYêu cầu báo giá\n\nPhương pháp đo\nĐối soát mã yêu cầu duy nhất với yêu cầu Sales đủ thông tin để báo giá. So sánh trên lượt vào trang cùng nhóm khách.",
+    "plan": {
+      "id": "31df0e82-fce0-4c19-a670-aaae7cc70283",
+      "digest": "e3c055f3b4deb02e57bf27a0934c6df2d9a5816577c83349b4351df6e90d25f1",
+      "revision": 1,
+      "objective": "Tăng yêu cầu báo giá tấm gỗ cho dự án phòng thu",
+      "duration_days": 14,
+      "target_outcome": "Yêu cầu đủ số lượng và địa bàn để báo giá"
+    },
+    "can_comment": false,
+    "can_decide": false,
+    "can_cancel": false,
+    "history": []
+  }
+}

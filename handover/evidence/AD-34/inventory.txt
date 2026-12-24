@@ -1,0 +1,64 @@
+== docs/evaluation: 849 tracked files
+   (files at the root): 10 files, 861 lines
+   aligned-intake: 23 files, 4327 lines
+   bounded-operations: 34 files, 6371 lines
+   business-intake: 37 files, 3223 lines
+   buyer-journey-v1: 2 files, 1391 lines
+   c3-20261125: 33 files, 3941 lines
+   c3-holdout-v1: 8 files, 6360 lines
+   c3-product-v2: 7 files, 1966 lines
+   campaign-engine: 50 files, 14064 lines
+   campaign-production-review: 26 files, 3993 lines
+   campaign-role-desk: 15 files, 1626 lines
+   commercial-meaning: 62 files, 9617 lines
+   connected-workforce: 4 files, 145 lines
+   content-factory: 16 files, 3757 lines
+   content-handoff: 11 files, 2236 lines
+   department-integration: 24 files, 1265 lines
+   department-review: 11 files, 609 lines
+   department-study: 33 files, 9144 lines
+   guide-qualification: 37 files, 4138 lines
+   knowledge-handoff: 16 files, 802 lines
+   kpi-integrity: 9 files, 3540 lines
+   mi-sprint01: 22 files, 3074 lines
+   mi-sprint02: 8 files, 1580 lines
+   mi-sprint03: 30 files, 8870 lines
+   moc-rfq: 20 files, 1897 lines
+   optimization-scope: 17 files, 884 lines
+   product-guide: 31 files, 2655 lines
+   real-production: 65 files, 9653 lines
+   research-instruction: 16 files, 1857 lines
+   round61: 9 files, 496 lines
+   round62: 7 files, 513 lines
+   round63: 6 files, 569 lines
+   round64: 12 files, 748 lines
+   rs01: 14 files, 3121 lines
+   rs02: 8 files, 1399 lines
+   sales-reliability: 21 files, 2871 lines
+   sandbox-operations: 12 files, 1635 lines
+   service-landing-edit: 11 files, 1212 lines
+   storyboard-preview: 21 files, 8022 lines
+   studio-customer-assets: 18 files, 2979 lines
+   wf08-storyboard: 14 files, 1565 lines
+   work-order-context: 4 files, 630 lines
+   workforce-video: 4 files, 318 lines
+   workspace-focus: 11 files, 5711 lines
+   root files: C3-HOLDOUT-AND-PILOT.md, C3-LOCAL-RESOURCES.md, C3-PRACTITIONER-KIT.md, C3-PRODUCT-QUALIFICATION.md, C3-QUALITY-RESULTS.md, C3_STRONGER_ROLE.md, DEPARTMENT-CAPABILITY-REGISTER.md, RFQ-WORK-UNITS.md, c3-unit-recovery-v1.json, workspace-focus.md
+== tests/evaluation: 94 tracked files
+   (files at the root): 7 files, 882 lines
+   c3: 25 files, 7094 lines
+   department: 60 files, 11080 lines
+   kpi_integrity: 2 files, 155 lines
+   root files: compare_guide_selections.py, research_instruction_budget.py, rs01_final.py, rs01_pack.py, rs01_study.py, rs01_verify.py, rs02_replay.py
+== evaluation-like names under scripts/, engineering/, .github/workflows: 8
+   .github/workflows/ci.yml
+   engineering/airc500/EVALUATION.md
+   engineering/airc500/QUALITY-EVALUATION.md
+   engineering/airc500/evidence/qwen-marketing-01/baseline/blind-seal.json
+   engineering/airc500/evidence/qwen-marketing-01/targeted/blind-seal.json
+   engineering/airc500/quality_eval.py
+   engineering/airc500/research-v4/blind-cases.json
+   engineering/airc500/union_eval.py
+   tests/test_evaluation.py: absent
+   tests/test_c3_holdout.py: absent
+   tests/test_c3_quality.py: absent

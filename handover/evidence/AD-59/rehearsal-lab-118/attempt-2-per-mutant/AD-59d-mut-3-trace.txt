@@ -1,0 +1,6 @@
+stayed green
+swapped: module app.billing_invoicing.add_tax_rate, Dependant .call, Dependant .call
+HTTP errors raised: 4
+409: add_tax_rate:16 <- _run_sync_endpoint:244 <- run:1124 <- _bootstrap_inner:1075 <- _bootstrap:1032
+409: add_tax_rate:15 <- _run_sync_endpoint:244 <- run:1124 <- _bootstrap_inner:1075 <- _bootstrap:1032
+404: require_tenant:98 <- staff:155 <- add_tax_rate:2 <- _run_sync_endpoint:244 <- run:1124 <- _bootstrap_inner:1075

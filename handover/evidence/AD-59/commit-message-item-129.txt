@@ -1,0 +1,13 @@
+AD-59 closed at L3 in lab: Thanh toán giả định, hóa đơn, hoàn tiền và nhắc nợ trong sandbox (AD-08, AD-59; module SAA-05) — the writing run of the closing on the two measurements of run 128 (no code change, no test run, no model call)
+
+Thanh toán giả định, hóa đơn, hoàn tiền và nhắc nợ trong sandbox (AD-08, AD-59; module SAA-05).
+Sections (the order of docs/PR16-ONBOARDING.md): Hành trình và trạng thái; Lưu trữ và nâng cấp; API, giao diện và ma trận quyền; Mô hình đe dọa và ranh giới vận hành; Nghiệm thu và bằng chứng.
+Files:
+- docs/BILLING-OPERATIONS.md: +3 -3
+- docs/IMPLEMENTATION_STATUS.md: +2 -2
+- docs/PR9-TRACEABILITY.md: +1 -1
+The handbook and the SAA-05 lines of the two status documents say closed at L3 in lab (the closing day and the run number are read from the clock by the patch tool); no stale sentence remains («đang làm, chưa đóng», «chưa chạy lại», «trước khi đóng ở mức L3», «Chưa làm:»).
+The measurements of run 128 stand (tree b17a914, whose code equals this tree: only docs/ changed since): full PostgreSQL suite 1310 passed, 3 failed (the three known of AD-44, 0 new), 6 skipped, 43 subtests; journeys on the lab branch 37 files, 60 collected, 54 passed, 2 failed (both contrast audits of other modules), 4 skipped.
+Field 10 of the sheet checked by command (tmp/r129_field10.py): 14 of 14 criteria met, 0 not met (38 API test ids and 5 journeys of the item all green in the run-128 arms; ruff; the floor 1319/798/521/43 on b850d68; mutations 10/10, 17/17, 36/36).
+Document check (tmp/r129_doccheck.py, names against the repository and statements measured again): RESULT: names 313 of 313 names found; statement checks 52 ok, 0 failed.
+No code change: docs/ is outside the fingerprint scope, so no fingerprint record and no migrate; no test run in this run (the floor stays 1319/798/521/43 measured on tree b850d68 by run 125).

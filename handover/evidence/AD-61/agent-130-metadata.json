@@ -1,0 +1,12 @@
+{
+ "reader": {
+  "tokens": 5751817,
+  "requests": 50,
+  "tool_uses": 50
+ },
+ "facts": {
+  "tokens": 10282182,
+  "requests": 87,
+  "tool_uses": 99
+ }
+}

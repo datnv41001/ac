@@ -1,0 +1,1 @@
+004 applied in one transaction and committed on the scratch copy: versions [1, 2, 3, 4] | new tables ['billing_dunning_attempts', 'billing_dunning_policies', 'billing_payments', 'billing_refunds'] | new functions 8

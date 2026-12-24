@@ -1,0 +1,25 @@
+tree 3e48298 | probe_mutate.py test_a_database_failure_of_another_kind_is_not_a_refusal_on_a_rate {"name": "add_tax_rate", "old": "if getattr(exc.orig, \"sqlstate\", None) != \"23505\":", "new": "if False:"} | started 02:15:28
+F                                                                        [100%]
+================================== FAILURES ===================================
+_________________________________ test_probe __________________________________
+<string>:2: in test_probe
+    ???
+..\probe_mutate.py:93: in _probe
+    _test(**values)
+tests\test_billing_invoicing.py:587: in test_a_database_failure_of_another_kind_is_not_a_refusal_on_a_rate
+    losing_the_connection(lab, clock, monkeypatch, "rate")
+tests\test_billing_invoicing.py:579: in losing_the_connection
+    assert failed.status_code == 500, (failed.status_code, failed.text)
+E   AssertionError: (409, '{"detail":"Khoá yêu cầu đã được dùng cho nội dung khác"}')
+E   assert 409 == 500
+E    +  where 409 = <Response [409 Conflict]>.status_code
+============================== warnings summary ===============================
+..\..\..\..\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:915
+  C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:915: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; agency_fixtures
+    self.import_plugin(import_spec, consider_entry_points=True)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED ::test_probe - AssertionError: (409, '{"detail":"Khoá yêu cầu đã được ...
+1 failed, 1 warning in 3.06s
+pytest exit=1

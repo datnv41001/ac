@@ -1,0 +1,47 @@
+Rehearsal dry runs of $W/tmp/r112.py before the lock (temporary clone r112-clone, temporary folder r112-w2), attempts 13:32 to 13:34.
+Their standard outputs were lost: the command that was to compose them stopped on a failed check and the removal of the temporary folder, chained to it, ran anyway (mistake of this session). The traceback files below are what remains; attempt 1 lost its file as well.
+
+===== rehearsal dry 1: stopped on a check of the script: FileNotFoundError for backup/HEAD.txt of the temporary folder (seen in the terminal at 13:32:25; its traceback file was overwritten by the real dry run 1 at 13:40:02, so the traceback itself is not kept) =====
+(no traceback kept)
+===== rehearsal dry 2: stopped on a check of the script =====
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r112.py", line 89, in <module>
+    assert (HUNKS, SPANC) == (3, 32), (HUNKS, SPANC)  # measured on the rehearsal copy: two hunks and 22 spans, then one hunk and 10 spans
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (3, 29)
+
+===== rehearsal dry 3: stopped on a check of the script =====
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r112.py", line 98, in <module>
+    assert line in DCK, line
+           ^^^^^^^^^^^
+AssertionError: NAMES: RESULT: 28 of 28 names found
+
+===== rehearsal dry 4: stopped on a check of the script =====
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r112.py", line 102, in <module>
+    assert len(SHAPE) == 2 and all(s and s.group(1, 2, 3, 4) == (a, "0", a, "0") for s, a in zip(SH, ("77", "124"))), SHAPE
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ["docs/IMPLEMENTATION_STATUS.md HEAD {'rows': 77, 'unterminated': 0, 'cr': 0, 'placeholders': 1} now {'rows': 77, 'unterminated': 0, 'cr': 185, 'placeholders': 1}", '  PLACEHOLDER: {campaign_id} in: Bản ghi starter ngày 23/11/2026 mô tả endpoint lập bảy task xác định và portal schema 3. Endpoint `.../campaigns/{campai', "docs/PR9-TRACEABILITY.md HEAD {'rows': 124, 'unterminated': 0, 'cr': 0, 'placeholders': 0} now {'rows': 124, 'unterminated': 0, 'cr': 166, 'placeholders': 0}"]
+
+===== rehearsal dry 5: stopped on a check of the script =====
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r112.py", line 102, in <module>
+    assert len(SHAPE) == 2 and all(s and s.group(1, 2, 3, 4) == (a, "0", a, "0") for s, a in zip(SH, ("77", "124"))), SHAPE
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r112.py", line 102, in <genexpr>
+    assert len(SHAPE) == 2 and all(s and s.group(1, 2, 3, 4) == (a, "0", a, "0") for s, a in zip(SH, ("77", "124"))), SHAPE
+                                         ^^^^^^^
+AttributeError: 'tuple' object has no attribute 'group'
+
+===== rehearsal dry 6: stopped on a check of the script =====
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r112.py", line 172, in <module>
+    assert all(WINDOW[k] for k in ("review12_run", "review13_run")), WINDOW  # the eight locked runs between review 12 and review 13 are 99 to 106
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'review12_run': '', 'review13_run': '76d8a81', 'window_first': 99, 'window_last': 106}
+
+===== rehearsal dry 7: ran through (the lint reported four numbers of a reader's remark that were not facts yet) =====
+(no traceback kept)
+===== rehearsal dry 8: ran through, problems 0 =====
+(no traceback kept)

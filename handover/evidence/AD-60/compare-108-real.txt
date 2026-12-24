@@ -1,0 +1,2 @@
+diff of the reading file of dry run 14 against the reading file of the real write (r106_readdelta.py on both previews)
+0 differing lines: the two reading files are identical

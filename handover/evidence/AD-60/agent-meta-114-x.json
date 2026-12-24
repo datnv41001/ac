@@ -1,0 +1,45 @@
+{
+  "agentId": "agent_d02f485c-06d5-4da8-932b-fb4effa133b2",
+  "childSessionId": "sess_subagent_agent_d02f485c-06d5-4da8-932b-fb4effa133b2",
+  "createdAt": "2026-12-15T08:34:17.820Z",
+  "cwd": "C:\\App Flutter",
+  "description": "Read AMC ledger run 114",
+  "metadataFile": "C:\\Users\\PC\\.zcode\\cli\\agents\\sess_75dbaddb-edee-4e0e-99f3-390fddebf949\\agent_d02f485c-06d5-4da8-932b-fb4effa133b2\\metadata.json",
+  "outputFile": "C:\\Users\\PC\\.zcode\\cli\\agents\\sess_75dbaddb-edee-4e0e-99f3-390fddebf949\\agent_d02f485c-06d5-4da8-932b-fb4effa133b2\\output.txt",
+  "parentSessionId": "sess_75dbaddb-edee-4e0e-99f3-390fddebf949",
+  "parentToolUseId": "call_85bc0842b3b842dcbe8496fd",
+  "profileId": "Explore",
+  "profileSnapshot": {
+    "name": "Explore",
+    "description": "Read-only search agent for broad fan-out searches — when answering means sweeping many files, directories, or naming conventions and you only need the conclusion, not the file dumps. It reads excerpts rather than whole files, so it locates code; it doesn't review or audit it. Specify search breadth: \"medium\" for moderate exploration, \"very thorough\" for multiple locations and naming conventions.",
+    "color": "cyan",
+    "injectAgentsMd": false,
+    "source": "built-in",
+    "systemPrompt": "",
+    "tools": [
+      "Bash",
+      "Glob",
+      "Grep",
+      "Read",
+      "WebFetch",
+      "WebSearch",
+      "TodoWrite"
+    ]
+  },
+  "prompt": "Your final report did not reach me. Please send it again, complete and verbatim, as your reply: from the line \"LINES READ:\" to the end, including every remark with its row label and the exact quoted text. Do not summarize, do not shorten, do not re-read the file — just return the text you already produced.",
+  "status": "completed",
+  "taskOutputFile": "C:\\Users\\PC\\.zcode\\cli\\agents\\sess_75dbaddb-edee-4e0e-99f3-390fddebf949\\agent_d02f485c-06d5-4da8-932b-fb4effa133b2\\task.output",
+  "updatedAt": "2026-12-15T08:34:45.677Z",
+  "workspaceRoot": "C:\\App Flutter",
+  "completedAt": "2026-12-15T08:34:45.677Z",
+  "totalDurationMs": 27817,
+  "totalTokens": 131251,
+  "totalToolUseCount": 0,
+  "usage": {
+    "inputTokens": 129129,
+    "outputTokens": 2122,
+    "totalTokens": 131251,
+    "cacheReadTokens": 99008,
+    "cacheWriteTokens": 0
+  }
+}

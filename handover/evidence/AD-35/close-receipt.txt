@@ -1,0 +1,49 @@
+
+=== Lượt định kỳ 13 (2026-12-11, 20:56 đến 21:46) · AD-35
+xác nhận lúc 2026-12-11 21:41:18
+git rev-parse HEAD: fed4ae1cd557b5e1667ad72f11c60da7cc264dc6
+backup/HEAD.txt:    fed4ae1cd557b5e1667ad72f11c60da7cc264dc6
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds fed4ae1cd557b5e1667ad72f11c60da7cc264dc6
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-35 started=2026-12-11T20:56:02 age=45 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+AD-35 đo được 8/10 brief WF-03 (24 lần chạy, 72 lượt gọi trong hạn mức 96): 24/24 lần chạy có bản đầu, 24/24 bản đầu phải sửa theo rà soát của sản phẩm; hai brief holdout bị từ chối ở bước nhập vì đơn vị bán «service» (AD-49, chờ chủ dự án). AD-46 đóng theo tín hiệu mục 7: nhãn F theo thứ tự brief, director và research mỗi vai một phiên bản đầu vào ở 3/3 brief holdout; cổng «cả ba vai một phiên bản đầu vào» chưa đạt ở vai strategy vì mô hình ghim không tất định (AD-48). Bộ mặc định 628 đạt, 337 bỏ qua, 43 subtest; không đổi app/ hay migrations/; fingerprint APPROVED. Commit ghi sổ fed4ae1. Lượt kế: AD-48.
+nhả khóa lúc 21:41:19 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+Ghi chú sửa sau khi nhả khóa (21:42): lượt kết thúc lúc 21:41:19; tiêu đề biên nhận ghi «đến 21:46» là giờ ước tính khi viết tiêu đề, không phải giờ thật.
+
+=== Lượt 15 · AD-35: cổng của AD-46 đạt ở trạng thái tắt bộ nhớ đệm prompt (3/3 brief), không đạt ở trạng thái mặc định (1/3 brief)
+xác nhận lúc 2026-12-11 22:57:31
+git rev-parse HEAD: 0a714f672fa269fbcdbdc2c4c8b85d41add9cafd
+backup/HEAD.txt:    0a714f672fa269fbcdbdc2c4c8b85d41add9cafd
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 0a714f672fa269fbcdbdc2c4c8b85d41add9cafd
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-35 started=2026-12-11T22:15:55 age=41 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+30 lượt gọi, đúng hạn mức 30 ghi ở phiếu (27 cho cổng ở trạng thái tắt bộ nhớ đệm; 2 phép kiểm thứ tự khóa; 1 lượt gọi mất đầu ra vì lỗi công cụ sau khi máy chủ trả lời). Phát hiện nguyên nhân thứ hai của việc cùng một đầu vào cho nhiều đầu ra: máy chủ buộc đầu ra theo thứ tự thuộc tính của schema trong yêu cầu, mà ứng dụng nhận thứ tự đó từ cách PostgreSQL sắp khóa. Sửa sai của lượt 21:45 về /props. Thêm AD-51. Phiếu 08cf0ee, công cụ b10ce4e, báo cáo d9aff73, ghi sổ 0a714f6. Bộ mặc định: 972 thu thập, 635 đạt, 337 bỏ qua, 43 subtest. Việc kế: đo năm brief đóng băng ở trạng thái tắt bộ nhớ đệm (ngân sách 48 lượt đã ghi ở trường 9 của phiếu).
+nhả khóa lúc 22:57:32 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+
+=== Lượt 16 · AD-35: đo đủ tám brief ở cả hai trạng thái máy chủ; hạng mục chuyển sang chờ chủ dự án
+xác nhận lúc 2026-12-11 23:16:35
+git rev-parse HEAD: ad498d2acde8e9cbf525f526ec4cf0df8cc6a098
+backup/HEAD.txt:    ad498d2acde8e9cbf525f526ec4cf0df8cc6a098
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds ad498d2acde8e9cbf525f526ec4cf0df8cc6a098
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-35 started=2026-12-11T23:01:13 age=15 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+45 lượt gọi trong hạn mức 48, 0 lỗi, máy chủ báo dùng lại 0 token ở mọi lượt. Ở trạng thái tắt bộ nhớ đệm prompt cả 8/8 brief cho mỗi vai một phiên bản đầu vào và mô hình trả về y hệt (trạng thái mặc định: 5/8 và 2/8); 24/24 bản đầu phải sửa ở cả hai trạng thái. Không đổi mã. Phiếu 45667ad, báo cáo f1b2fbd, ghi sổ ở commit của lượt này. AD-35 chờ chủ dự án: AD-49 (hai brief) và xác nhận cách đọc câu cổng. Lượt kế bắt đầu bằng review quản trị 8 lượt, rồi AD-36.
+nhả khóa lúc 23:16:36 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

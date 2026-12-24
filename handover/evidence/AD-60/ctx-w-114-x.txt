@@ -1,0 +1,36 @@
+##### ledger line 28 (len 34)
+| Bộ đếm | Giá trị | Đặt lại khi |
+##### ledger line 29 (len 13)
+|---|---|---|
+##### ledger line 30 (len 44)
+| Lượt đã lấy khóa, tính dồn | 113 | Không |
+##### ledger line 31 (len 40)
+| Trong đó có tiến triển | 111 | Không |
+##### ledger line 32 (len 73)
+| Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng | 2 | Không |
+##### ledger line 33 (len 54)
+| Lượt BUSY hoặc BLOCKED: không có khóa | 27 | Không |
+##### ledger line 34 (len 130)
+| Lượt có tiến triển từ review 8 gần nhất | 6 | Sau review quản trị lần thứ 13; review gần nhất ở đầu lượt 06:26 ngày 15/12/2026 |
+##### ledger line 35 (len 100)
+| Lượt có tiến triển từ lần rà 32 gần nhất | 14 | Chỉ sau một lần rà 32; review 8 không đổi số này |
+##### ledger line 36 (len 0)
+
+##### ledger line 369 (len 403) around 'mất khoảng 51 phút theo đồng hồ (3042 s ở lần gần nhất)'
+…| Bộ test đầy đủ trên PostgreSQL mất khoảng 51 phút theo đồng hồ (3042 s ở lần gần nhất), chỉ chạy lúc kết thúc giai đoạn | Lỗi chỉ hiện trên PostgreSQL có thể nằm vài lượt | Vòng tự động | Chấp nhận có ghi chú; chạy lại sau khi chốt M3 ở lượt 01:08 ngày 13/12/2026 (AD-55); chạy lại ở lượt 14:29 đến 15:20 ngày 13/12/2026 khi kết thúc giai đoạn bốn module (cây `3f627c5`); lần sau ở giai đoạn kế tiếp |…
+##### ledger line 376 (len 950) around 'lúc chờ tác tử chỉ đọc đọc sổ ở nền'
+…có kết quả; đứng đủ lâu thì lượt kế chỉ được báo «BLOCKED — khóa cũ cần xác nhận thu hồi» và vòng chờ chủ dự án | Chương trình lịch tự bỏ qua kích hoạt khi trong phiên đã có lượt đang chạy (đổi cách chạy của lịch); khi khóa đã quá hai giờ thì chủ dự án xác nhận thu hồi | Mở từ lượt 13:13 ngày 13/12/2026. Lặp lại ở lượt 98 (AD-60, khóa từ 18:51 ngày 14/12/2026, 156 phút khi chốt): phiên đứng trong lúc chờ tác tử chỉ đọc đọc sổ ở nền; từ lượt 99 đọc sổ trong phiên chính theo từng phần, hoặc đóng lượt ngay khi khóa quá sáu mươi phút. |…
+##### ledger line 16 (len 9526) around 'sau tám lượt có khóa kể từ review lần thứ 12'
+… chạy `auto_runtime_lock.py check` rồi `append --reason` trước phép thử phụ thuộc adapter, chạy lại nhánh PostgreSQL lab của các tệp liên quan; bộ PostgreSQL đầy đủ chỉ chạy lại khi kết thúc giai đoạn (số đo mới nhất ở dòng «Bộ đầy đủ có PostgreSQL»). Review quản trị lần thứ 13 viết ở đầu lượt 107 (sau tám lượt có khóa kể từ review lần thứ 12, không lượt nào thất bại hay không có khóa ở giữa), lần thứ 14 mở ở đầu lượt 115 (mỗi lượt thất bại hoặc không có khóa dời thêm một lượt); lần rà 32 lần thứ ba ở đầu lượt 99, lần kế ở đầu lượt 131 (mỗi lượt thất bại hoặc không có khóa dời thêm một lượt; sửa ở lượt 107). Khâu chốt giữ nguyên: một sc…
+##### ledger line 420 (len 13376) around 'Lượt 102 (02:43)'
+…ánh dấu đã kiểm; hai hành trình Chromium 2 đạt, `1843293`); Lượt 102 (02:43): giao diện phần ba của AD-60 (hồ sơ thỏa thuận: thêm dòng trên ứng viên, lập phiên bản theo digest, khách duyệt theo phiên bản và digest, gửi hợp đồng rồi ký sau lần duyệt; ba hành trình Chromium 3 đ…
+##### ledger line 420 (len 13376) around 'Lượt 110 (10:31)'
+…(761 đạt, 477 bỏ qua), sàn mới, fingerprint `eb3b1a83c3c1`; Lượt 110 (10:31): nút «Rút lại» của trang `#/influence` (`4161326`; phiếu trước mã ở `3831068`): hành trình đo lường thêm bước rút, đỏ trên trang cũ rồi đạt, năm hành trình đạt, bộ mặc định đạt, sàn không đổi số; Lượ…
+##### ledger line 420 (len 13376) around 'Lượt 109 (09:16)'
+…ủa lượt 107 (105 thành 106), không đổi mã, không chạy test; Lượt 109 (09:16): mã lối rút lại của AD-60 (`aa8953a`): migration v7, route rút lại, hai phép thử đỏ trên mã cũ rồi xanh trên SQLite và PostgreSQL lab, 8/8 đột biến, bộ mặc định 1238 thu thập (761 đạt, 477 bỏ qua), s…
+##### ledger line 403 (len 1518) around 'lượt 00:10 ngày 15/12/2026 trên cây `68762f4`'
+…6, cây `aa8953a`, sàn mới sau khi thêm lối rút lại; lượt 05:56 ngày 15/12/2026, cây `0a26104`, sàn không đổi số; lượt 04:52 ngày 15/12/2026 trên cây `e7c2ee0`: sàn không đổi số; lượt 03:31 ngày 15/12/2026 trên cây `6dac3ab`: sàn mới sau khi sửa gốc; lượt 00:10 ngày 15/12/2026 trên cây `68762f4` dưới sàn 1 đạt; sàn và lý do mỗi lần tăng ghi ở dòng «Sàn test» và trường 11 của phiếu AD-60 ở mục 8 và của phiếu AD-05, AD-06, AD-07, AD-08, AD-09, AD-19, AD-54, AD-56, AD-57 và AD-58, nay ở lưu trữ phần E). Số của lượt 15:53 ngày 11/12/2026: 972 p…
+##### ledger line 403 (len 1518) around 'lượt 09:14 ngày 15/12/2026, cây `aa8953a`'
+…| Kiểm thử | Mặc định 1238 phép thử trên SQLite: 761 đạt, 477 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (lần đạt sàn gần nhất: lượt 10:22 ngày 15/12/2026, cây `4161326`, sàn không đổi số; lượt 09:14 ngày 15/12/2026, cây `aa8953a`, sàn mới sau khi thêm lối rút lại; lượt 05:56 ngày 15/12/2026, cây `0a26104`, sàn không đổi số; lượt 04:52 ngày 15/12/2026 trên cây `e7c2ee0`: sàn không đổi số; lượt 03:31 ngày 15/12/2026 trên cây `6dac3ab`: sàn mới sau khi sửa gốc; lượt 00:10 ngày …
+##### ledger line 21 (len 16592) around 'lượt 10:22 ngày 15/12/2026 trên cây sạch `4161326`'
+…| Sàn test | Mặc định (SQLite): chạy lại ở lượt 10:22 ngày 15/12/2026 trên cây sạch `4161326` (nút «Rút lại» của trang `#/influence`: `app/static/influence-desk.js`, `tests/browser_influence_execution.py` ngoài bộ mặc định): 1238 phép thử thu thập, 761 đạt, 477 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (1045,40 s); sàn không đổi số. Trước đó, l…

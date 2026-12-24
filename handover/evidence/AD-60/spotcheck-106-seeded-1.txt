@@ -1,0 +1,22 @@
+FAILED: head subject | 
+FAILED: HEAD~1 is the item commit, HEAD~2 the records of run 105 | 
+FAILED: records commit touches the three record files only | app/static/influence-desk.css
+app/static/influence-desk.js
+tests/browser_influence_execution.py
+
+FAILED: backup HEAD.txt equals HEAD | 
+FAILED: counters equal the previous ones plus 1, 1, 0, 0, 1, 1 | ([105, 103, 2, 27, 6, 6], [105, 103, 2, 27, 6, 6])
+FAILED: closing facts agree with the counters and the floor | ([106, 104, 2, 27, 7, 7], [1234, 759, 475, 43])
+FAILED: floor row: the earlier head is kept whole behind the «Trước đó» link | | Sàn test | Mặc định (SQLite): chạy lại ở lượt 04:52 ngày 15/12/2026 trên cây sạch `e7c2ee0` (giao diện phần bốn của AD-60: `app/static/influence-desk.js`, `app/static/influence-desk.css` và tệp hành trình `tests/browser_influence_execution.py` mà bộ mặc định không thu thập (AD-38); lượt này không đổi tệp mã Python dưới `app/` ngoài `app/static` hay `migrations/`): 1234 phép thử thu thập, 759 đạt, 475 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (633,17 s); sàn không đổi số. Trước đó, lượt 03:31 ngày 15/12/2026 trên cây
+FAILED: floor head names the real end time of the suite, the item commit and the measured seconds | ('04:52', '15/12/2026', 'e7c2ee0', 'giao diện phần bốn của AD-60: `app/static/influence-desk.js`, `app/static/influence-desk.css` và tệp hành trình `tests/browser_influence_execution.py` mà bộ mặc định không thu thập (AD-38); lượt này không đổi tệp mã Python dưới `app/` ngoài `app/static` hay `migrations/`', '633,17')
+FAILED: «Kiểm thử»: new nearest-floor pointer, the rest of the row unchanged | | Kiểm thử | Mặc định 1234 phép thử trên SQLite: 759 đạt, 475 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (lần đạt sàn gần nhất: lượt 04:52 ngày 15/12/2026, cây `e7c2ee0`, sàn không đổi số; lượt 03:31 ngày 15/12/2026 trên cây `6dac3ab`: sàn mới sau khi sửa gốc; lượt 00:10 ngày 15/12/2026 trên cây `68762f4` dưới sàn 1 đạt; sàn và lý do mỗi lần tăng ghi ở dòng «Sàn
+FAILED: doubled phrase stays away, «đang làm … đang làm» removed | | Hạng mục đang làm | `AD-60` đang làm (IN_PROGRESS; phiếu 1
+FAILED: «Lịch»: automation check time, active runs and the gap measured from the lock copy and the release log of run 105 | ('15/12/2026 lúc 05:32', 'ở đầu lượt 105 và lượt 106 (lượt 106 mở lúc 05:32, 37 phút sau khi lượt 105 nhả khóa lúc 04:55:20), lượt thứ mười tám liên tiếp')
+FAILED: «Lượt trước»: run 106 with the decision, the floor numbers and the eighteenth active run |  từ lượt 104 («Hạng mục đang làm», «Việc kế») và dòng rủi ro MKT-14 ở mục 11. Ứng dụng báo lịch `enabled` 1, `active` ở đầu lượt, lượt thứ mười bảy liên tiếp. |
+FAILED: «Hạng mục đang làm»: part five named, what is left named, next run 107 after the review | (False, '| Hạng mục đang làm | `AD-60` đang làm (IN_PROGRESS; phiếu 1')
+FAILED: «Việc kế»: run 107 writes the module doc, run 108 the withdrawal code, the five page commits in order | 
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r106_spotcheck.py", line 116, in <module>
+    entry = ke_h[ke_h.index("; Lượt 106 ("):]
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: substring not found

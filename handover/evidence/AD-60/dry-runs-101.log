@@ -1,0 +1,5 @@
+--- AD-60j-r101-dry1.log (written 23:26:25; provisional: read a placeholder of the default-suite log while the suite was still running; last line): dry run complete
+--- AD-60j-r101-dry1a-reader.log (written 23:25:48; stopped on a reader of the script itself; last line): AssertionError: ['agreed-1440-dark.png', 'agreed-1440-light.png', 'agreed-390-dark.png']
+--- AD-60j-r101-dry1b-keys.log (written 23:26:09; stopped on a reader of the script itself; last line): AssertionError: {'1': 256, '2': 1741, '3': 1081, '4': 1169, '5': 264, '6': 2660, '7': 773, '8': 1776, '9': 3900, '10': 3985, '11': 2760, '12': 853, '13': 427, '
+--- AD-60j-r101-dry2.log (written 23:27:26; provisional: read a placeholder of the default-suite log while the suite was still running; last line): dry run complete
+--- AD-60j-r101-dry3.log (written 23:31:23; against the real default-suite log; last line): dry run complete

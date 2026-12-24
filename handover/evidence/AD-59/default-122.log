@@ -1,0 +1,21 @@
+tree c054c7b uncommitted=0 | default suite (SQLite), AMC_TEST_PG unset, started 14:56:22 on 2026-12-17
+.........ssssssssssssss............................................s.s.s [  5%]
+s..s.s.s.s.s.s.s.ss..s.s.s.s.s.s.sssss..s.s.s.s.s.s.s.s.s.s.s.ssss.s.s.s [ 10%]
+s.s.s.s.s..s.s.s....ssss..ss.s.......s.s.s.s.ss.ssss.................... [ 16%]
+ssssssssssssssssssss..ss..............s.s.....s...s.s..ssssssssssssssss. [ 21%]
+...............s..............s.s.s..s......s..s.s.s.ss...s.s.ss.s.s.s.s [ 27%]
+.ssss.s..s.s.s.ss.s.s.ss....s.....sss...ss..s.s.s.s.ss.....s.s...ss.s..s [ 32%]
+.................s.s.sss.s.s.sssssssssssssss..................ssssss.s.. [ 38%]
+ss....ssss.s..s.ss....s...s....s.s.s..s..s...s.s.s.ss.s.s.s.s.s.s.s.s.s. [ 43%]
+s.s.s.s.s.s.s.s.s.s.s.s.s.ssssss.s.s.s.s.s.s.s.s.s.s.s...sss.s.s.s.s.sss [ 49%]
+.s...sss...sss.ss.s......s.s.s.s.s.........ss........................... [ 54%]
+.s.......sssssssss....s.sss.s...s.ssssssssssssssssssssssssssss.ssss..ss. [ 60%]
+......s...................sss.s..............s.s.s.s.s.ssssssss..s.s.s.s [ 65%]
+ssssss....ssss............ssssssss.s.sss.s.ss.s.s.s.ss.s.sss.ss.s.ss.... [ 71%]
+......s..s..s........................sssss................ssss..ss.ssss. [ 76%]
+s...................s...sssssssss.............sssssssssssssss........... [ 82%]
+.........................ssssss......................................... [ 87%]
+.................s..s.s.ss.s.s.ss.s.s.s.s.ss..sssss.s.s.ssssssssss.ss.ss [ 93%]
+sss.s.s.s.ssssssss...........................................s.s.ss..ss.s..s.s.s.s.s.s                [100%]
+794 passed, 516 skipped, 43 subtests passed in 718.11s (0:11:58)
+pytest exit=0

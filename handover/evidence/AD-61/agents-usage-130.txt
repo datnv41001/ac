@@ -1,0 +1,79 @@
+TURN_STARTED_UTC=2026-12-18T01:31:35.504Z
+MAIN_TURNS=2
+MAIN_TOKENS=52927719
+MAIN_AS_OF_UTC=2026-12-18T04:29:18.646Z
+MAIN_REQUESTS=206
+MAIN_TOOL_CALLS=302
+MAIN_COMPACTIONS=2
+MAIN_SUBAGENTS_STARTED=3
+MAIN_TURN_1_STARTED_UTC=2026-12-18T01:31:35.504Z
+MAIN_TURN_1_LAST_UTC=2026-12-18T02:35:48.143Z
+MAIN_TURN_1_TOKENS=11099562
+MAIN_TURN_2_STARTED_UTC=2026-12-18T02:35:56.516Z
+MAIN_TURN_2_LAST_UTC=2026-12-18T04:29:18.646Z
+MAIN_TURN_2_TOKENS=41828157
+READER_TOKENS=5751817
+READER_TOOL_USES=50
+READER_MS=793545
+READER_FIRST_UTC=2026-12-18T02:40:13.383Z
+READER_LAST_UTC=2026-12-18T02:53:26.998Z
+READER_INPUT=5669154
+READER_CACHE_READ=5475392
+READER_OUTPUT=82663
+READER_REQUESTS=50
+FACTS_TOKENS=10282182
+FACTS_TOOL_USES=99
+FACTS_MS=944656
+FACTS_FIRST_UTC=2026-12-18T02:40:17.112Z
+FACTS_LAST_UTC=2026-12-18T02:55:57.869Z
+FACTS_INPUT=10235976
+FACTS_CACHE_READ=10053888
+FACTS_OUTPUT=46206
+FACTS_REQUESTS=87
+RECORDS_TOKENS=67609338
+RECORDS_S1_TOOL_USES=189
+RECORDS_S1_MS=2744397
+RECORDS_S1_FIRST_UTC=2026-12-18T03:03:51.306Z
+RECORDS_S1_LAST_UTC=2026-12-18T03:49:32.698Z
+RECORDS_S1_INPUT=59327190
+RECORDS_S1_CACHE_READ=58822976
+RECORDS_S1_OUTPUT=185180
+RECORDS_S1_REQUESTS=169
+RECORDS_S2_TOOL_USES=15
+RECORDS_S2_MS=386779
+RECORDS_S2_FIRST_UTC=2026-12-18T03:51:05.444Z
+RECORDS_S2_LAST_UTC=2026-12-18T03:57:02.427Z
+RECORDS_S2_INPUT=8083660
+RECORDS_S2_CACHE_READ=8066496
+RECORDS_S2_OUTPUT=13308
+RECORDS_S2_REQUESTS=16
+SUBAGENT_TOKENS=83643337
+SUBAGENT_REQUESTS=322
+SUBAGENT_TOOL_USES=353
+
+Usage of the agents of AMC run 130, measured after the release from the application's own records (tool tmp/r130m_usage_evidence.py).
+No id is written here. «tokens» is the application's totalTokens of a model request (input + output; the input counts the cached
+input tokens too). The sums per request of the model-io rollout files equal the numbers of the application's completion events
+and of the agent folders' metadata (asserted by the tool): cross-checked, not copied from a notification.
+
+Main session (the application log: the cumulative token counter of its model requests; the counter RESTARTS AT EVERY TURN, so the
+run is the sum of the last counter value of each of its 2 turn(s); the first turn is the arrival of the prompt at
+The turns of a run are counted from the first turn.started after the release of the run before; when the post-release work of the
+run before spilled into a turn of its own, that turn is counted HERE (the rule is stated, never corrected per run):
+2026-12-18 01:31:35.504 Z, the later turns were opened by later prompts and notifications delivered to the session while the run went on):
+  52927719 tokens as of 2026-12-18 04:29:18.646 Z (the last turn goes on while this file is written and reported),
+  turn 1: 11099562 tokens (started 2026-12-18 01:31:35.504 Z, last request 2026-12-18 02:35:48.143 Z)
+  turn 2: 41828157 tokens (started 2026-12-18 02:35:56.516 Z, last request 2026-12-18 04:29:18.646 Z)
+  206 model requests, 302 tool calls (3 of them launched the subagents),
+  2 automatic context compactions.
+
+reader agent, one session (2026-12-18 02:40:13.383 Z to 2026-12-18 02:53:26.998 Z): 5751817 tokens = input 5669154 (cache read 5475392) + output 82663; 50 model requests; 50 tool uses; 793545 ms.
+
+facts agent, one session (2026-12-18 02:40:17.112 Z to 2026-12-18 02:55:57.869 Z): 10282182 tokens = input 10235976 (cache read 10053888) + output 46206; 87 model requests; 99 tool uses; 944656 ms.
+
+records agent, session 1 of 2 (2026-12-18 03:03:51.306 Z to 2026-12-18 03:49:32.698 Z): 59512370 tokens = input 59327190 (cache read 58822976) + output 185180; 169 model requests; 189 tool uses; 2744397 ms.
+records agent, session 2 of 2 (2026-12-18 03:51:05.444 Z to 2026-12-18 03:57:02.427 Z): 8096968 tokens = input 8083660 (cache read 8066496) + output 13308; 16 model requests; 15 tool uses; 386779 ms.
+  The sessions of the records agent are separate sums (the agent folder keeps the LAST session only).
+
+Subagents together: 83643337 tokens, 322 model requests, 353 tool uses.
+Model calls of the PRODUCT (amc-auto-model) measured by the records tool before and after the write: 0 before, 0 after, difference 0 (C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\evidence\AD-61\closing-facts-130.json).

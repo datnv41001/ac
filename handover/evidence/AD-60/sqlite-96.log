@@ -1,0 +1,5 @@
+tree 9695402 uncommitted=9 | SQLite after the lab fix, started 16:55:22
+.s.s.s.s.s.s.s.s.s.s.s.s.s.s.s.s.ss.s.s.ss.                              [100%]
+21 passed, 22 skipped in 48.84s
+pytest exit=0
+ended 16:56:16

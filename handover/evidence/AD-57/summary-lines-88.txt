@@ -1,0 +1,9 @@
+RUN 88 (AD-57b, item AD-57 PART ONE CODE): 7ec5e98 2026-12-14 04:50:32 Add AD-57 part one (help center articles, support tickets with sequential replies and AD-06 escalation): forward migration 002_help_tickets.sql with RLS and triggers (amc_acl.support_versions v2, published_at/visibility filtering and wanted='nobody' rejection), app/support_ops_models.py with SQLite guards, app/support_ops.py API, inventory pin, runtime fingerprint 96f3d6353682, and SQLite/PostgreSQL lab tests including rival-insertion races
+pre-lock: RESULT: APPROVED | title: AMC — Chủ dự án sản phẩm tự động trên main cục bộ 15 phút 1 lần | enabled: 0 | status: paused | IDENTICAL
+lock (masked copy): run lock: item=AD-57 started=2026-12-14T04:40:57 age=0 minutes
+model calls: model calls after: 0 (the model container amc-auto-model is not running in this run: 0 found and 0 running among the amc-auto containers besides amc-auto-pg, so no call was made or possible; measured at 05:02:34 at the end of the run)
+tests: red 5/6 -> SQLite 9 passed / 10 skipped -> PG lab 19 passed (0 failed); 6/7 mutations killed + 1/7 held by transition clause; 27 varchar widths ok; inventory 1 passed; default suite 1182 collected / 734 passed / 448 skipped (392.38s).
+fingerprint: 96f3d6353682 (205 keys, after 1855f6266233); support_versions=[1, 2].
+records commit: 38f7ff7 2026-12-14 05:05:07 Record run 88 (AD-57 part-one code on 7ec5e98: help center, support tickets with AD-06 escalation, migration v2, 19/19 PG lab, 6/7 mutations killed + 1 held by transition clause, floor 1182/734/448)
+clock: lock 2026-12-14 04:40 (04:40:57), records 05:04, released 05:05:11 — held 24 minutes.
+counters [88, 87, 1, 15, 6, 22] (before [87, 86, 1, 12, 5, 21]); items 62, DONE 22, IN_PROGRESS 1.

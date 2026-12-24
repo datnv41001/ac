@@ -1,0 +1,2999 @@
+[
+ {
+  "nodeid": "tests/test_adapter_fingerprint.py::test_token_limit_change_cannot_claim_partly_completed_run",
+  "file": "tests/test_adapter_fingerprint.py",
+  "line": 101,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_adapter_rollout.py::test_bad_release_is_atomic_before_activation[change0]",
+  "file": "tests/test_adapter_rollout.py",
+  "line": 43,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_adapter_rollout.py::test_bad_release_is_atomic_before_activation[change1]",
+  "file": "tests/test_adapter_rollout.py",
+  "line": 43,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_adapter_rollout.py::test_bad_release_is_atomic_before_activation[change2]",
+  "file": "tests/test_adapter_rollout.py",
+  "line": 43,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_adapter_rollout.py::test_bad_release_is_atomic_before_activation[change3]",
+  "file": "tests/test_adapter_rollout.py",
+  "line": 43,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_adapter_rollout.py::test_bad_release_is_atomic_before_activation[change4]",
+  "file": "tests/test_adapter_rollout.py",
+  "line": 43,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_adapter_rollout.py::test_bad_release_is_atomic_before_activation[change5]",
+  "file": "tests/test_adapter_rollout.py",
+  "line": 43,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_adapter_rollout.py::test_bad_release_is_atomic_before_activation[change6]",
+  "file": "tests/test_adapter_rollout.py",
+  "line": 43,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_adapter_rollout.py::test_bad_release_is_atomic_before_activation[change7]",
+  "file": "tests/test_adapter_rollout.py",
+  "line": 43,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_adapter_rollout.py::test_bad_release_is_atomic_before_activation[change8]",
+  "file": "tests/test_adapter_rollout.py",
+  "line": 43,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_adapter_rollout.py::test_bad_release_is_atomic_before_activation[change9]",
+  "file": "tests/test_adapter_rollout.py",
+  "line": 43,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_adapter_rollout.py::test_bad_release_is_atomic_before_activation[change10]",
+  "file": "tests/test_adapter_rollout.py",
+  "line": 43,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_adapter_rollout.py::test_changed_binary_leaves_work_for_compatible_dispatcher",
+  "file": "tests/test_adapter_rollout.py",
+  "line": 85,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_adapter_rollout.py::test_mid_run_adapter_rollout",
+  "file": "tests/test_adapter_rollout.py",
+  "line": 115,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_brief_knowledge.py::test_internal_brief_pins_selected_revisions_without_importing_source_data[postgres]",
+  "file": "tests/test_brief_knowledge.py",
+  "line": 7,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_business_authority_paths.py::test_compatible_business_writers_share_authority_and_revision[postgres]",
+  "file": "tests/test_business_authority_paths.py",
+  "line": 24,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_business_knowledge.py::test_scope_and_idempotent_revision[postgres]",
+  "file": "tests/test_business_knowledge.py",
+  "line": 8,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_business_knowledge_legacy.py::test_legacy_brand_text_imports_as_draft_and_preserves_original[postgres]",
+  "file": "tests/test_business_knowledge_legacy.py",
+  "line": 6,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_business_knowledge_legacy.py::test_empty_legacy_brand_produces_no_fact[postgres]",
+  "file": "tests/test_business_knowledge_legacy.py",
+  "line": 30,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_business_workspace.py::test_partial_inheritance_pinned_brief_and_recovery[postgres]",
+  "file": "tests/test_business_workspace.py",
+  "line": 41,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_business_workspace.py::test_staff_roles_tenant_client_and_private_draft[postgres]",
+  "file": "tests/test_business_workspace.py",
+  "line": 84,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_business_workspace.py::test_native_workspace_lock_rls_and_no_operational_side_effects[postgres]",
+  "file": "tests/test_business_workspace.py",
+  "line": 111,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_c3_authority.py::test_scope_and_historical_manifests[postgres]",
+  "file": "tests/test_c3_authority.py",
+  "line": 24,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_c3_authority.py::test_real_boundaries[WF-03/research-strategy-draft@2-qa]",
+  "file": "tests/test_c3_authority.py",
+  "line": 116,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_c3_authority.py::test_real_boundaries[WF-13/landing-seo-draft@5-share]",
+  "file": "tests/test_c3_authority.py",
+  "line": 116,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_c3_authority.py::test_real_boundaries[WF-13/landing-seo-draft@5-None]",
+  "file": "tests/test_c3_authority.py",
+  "line": 116,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_c3_clarification.py::test_guided_unit_recovery[postgres-service-01]",
+  "file": "tests/test_c3_clarification.py",
+  "line": 27,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_c3_clarification.py::test_guided_unit_recovery[postgres-service-02]",
+  "file": "tests/test_c3_clarification.py",
+  "line": 27,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_c3_clarification.py::test_guided_unit_recovery[postgres-service-03]",
+  "file": "tests/test_c3_clarification.py",
+  "line": 27,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_c3_clarification.py::test_guided_unit_recovery[postgres-service-04]",
+  "file": "tests/test_c3_clarification.py",
+  "line": 27,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_c3_clarification.py::test_guided_unit_recovery[postgres-service-05]",
+  "file": "tests/test_c3_clarification.py",
+  "line": 27,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_c3_clarification.py::test_guided_unit_recovery[postgres-service-06]",
+  "file": "tests/test_c3_clarification.py",
+  "line": 27,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_c3_clarification.py::test_guided_unit_recovery[postgres-service-07]",
+  "file": "tests/test_c3_clarification.py",
+  "line": 27,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_c3_clarification.py::test_guided_unit_recovery[postgres-service-08]",
+  "file": "tests/test_c3_clarification.py",
+  "line": 27,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_c3_clarification.py::test_guided_unit_recovery[postgres-service-09]",
+  "file": "tests/test_c3_clarification.py",
+  "line": 27,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_c3_clarification.py::test_guided_unit_recovery[postgres-service-10]",
+  "file": "tests/test_c3_clarification.py",
+  "line": 27,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_c3_clarification.py::test_guided_unit_recovery[postgres-inhouse-01]",
+  "file": "tests/test_c3_clarification.py",
+  "line": 27,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_c3_clarification.py::test_guided_unit_recovery[postgres-inhouse-02]",
+  "file": "tests/test_c3_clarification.py",
+  "line": 27,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_c3_clarification.py::test_guided_unit_recovery[postgres-inhouse-03]",
+  "file": "tests/test_c3_clarification.py",
+  "line": 27,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_c3_clarification.py::test_guided_unit_recovery[postgres-inhouse-04]",
+  "file": "tests/test_c3_clarification.py",
+  "line": 27,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_c3_clarification.py::test_guided_unit_recovery[postgres-inhouse-05]",
+  "file": "tests/test_c3_clarification.py",
+  "line": 27,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_c3_clarification.py::test_guided_unit_recovery[postgres-inhouse-06]",
+  "file": "tests/test_c3_clarification.py",
+  "line": 27,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_c3_clarification.py::test_guided_unit_recovery[postgres-inhouse-07]",
+  "file": "tests/test_c3_clarification.py",
+  "line": 27,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_c3_clarification.py::test_guided_unit_recovery[postgres-inhouse-08]",
+  "file": "tests/test_c3_clarification.py",
+  "line": 27,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_c3_clarification.py::test_guided_unit_recovery[postgres-inhouse-09]",
+  "file": "tests/test_c3_clarification.py",
+  "line": 27,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_c3_clarification.py::test_guided_unit_recovery[postgres-inhouse-10]",
+  "file": "tests/test_c3_clarification.py",
+  "line": 27,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_c3_clarification.py::test_recovery_generation_handoff[postgres-service-09]",
+  "file": "tests/test_c3_clarification.py",
+  "line": 117,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_c3_clarification.py::test_recovery_generation_handoff[postgres-inhouse-09]",
+  "file": "tests/test_c3_clarification.py",
+  "line": 117,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_c3_content_gate.py::test_published_content_gate",
+  "file": "tests/test_c3_content_gate.py",
+  "line": 257,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_c3_internal_worker.py::test_postgres_internal_task_to_editable_draft[solo]",
+  "file": "tests/test_c3_internal_worker.py",
+  "line": 79,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_c3_internal_worker.py::test_postgres_internal_task_to_editable_draft[business]",
+  "file": "tests/test_c3_internal_worker.py",
+  "line": 79,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_c3_operational_guards.py::test_foreign_brand_campaign_and_membership",
+  "file": "tests/test_c3_operational_guards.py",
+  "line": 20,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_c3_operational_guards.py::test_live_commercial_authority_after_queue[price_expiry]",
+  "file": "tests/test_c3_operational_guards.py",
+  "line": 74,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_c3_operational_guards.py::test_live_commercial_authority_after_queue[disputed_stock]",
+  "file": "tests/test_c3_operational_guards.py",
+  "line": 74,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_c3_operational_guards.py::test_live_commercial_authority_after_queue[revoked_qualification]",
+  "file": "tests/test_c3_operational_guards.py",
+  "line": 74,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_c3_operational_guards.py::test_lost_worker_offer_and_duplicate_queue",
+  "file": "tests/test_c3_operational_guards.py",
+  "line": 134,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_c3_operational_guards.py::test_revoked_device_cannot_act_when_session_api_installed[queue]",
+  "file": "tests/test_c3_operational_guards.py",
+  "line": 168,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_c3_operational_guards.py::test_revoked_device_cannot_act_when_session_api_installed[qa]",
+  "file": "tests/test_c3_operational_guards.py",
+  "line": 168,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_c3_operational_guards.py::test_revoked_device_cannot_act_when_session_api_installed[share]",
+  "file": "tests/test_c3_operational_guards.py",
+  "line": 168,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_c3_races.py::test_serial_authority_on_side_effect[decision-queue]",
+  "file": "tests/test_c3_races.py",
+  "line": 23,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_c3_races.py::test_serial_authority_on_side_effect[decision-qa]",
+  "file": "tests/test_c3_races.py",
+  "line": 23,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_c3_races.py::test_serial_authority_on_side_effect[decision-share]",
+  "file": "tests/test_c3_races.py",
+  "line": 23,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_c3_races.py::test_serial_authority_on_side_effect[withdrawal-queue]",
+  "file": "tests/test_c3_races.py",
+  "line": 23,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_c3_races.py::test_serial_authority_on_side_effect[withdrawal-qa]",
+  "file": "tests/test_c3_races.py",
+  "line": 23,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_c3_races.py::test_serial_authority_on_side_effect[withdrawal-share]",
+  "file": "tests/test_c3_races.py",
+  "line": 23,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_c3_skill_library.py::test_both_releases_publish_seven_immutable_method_rows_atomically",
+  "file": "tests/test_c3_skill_library.py",
+  "line": 176,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL publisher"
+ },
+ {
+  "nodeid": "tests/test_c3_task_intent.py::test_internal_task_pins_readiness_and_scope[postgres]",
+  "file": "tests/test_c3_task_intent.py",
+  "line": 12,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_c3_task_intent.py::test_agency_requires_recipient_authorized_task_summary[postgres]",
+  "file": "tests/test_c3_task_intent.py",
+  "line": 56,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_campaign_appointments.py::test_service_results_do_not_count_as_quotes_or_revenue[postgres]",
+  "file": "tests/test_campaign_appointments.py",
+  "line": 27,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_campaign_commission.py::test_conflicting_commissions_require_new_approved_inputs[postgres]",
+  "file": "tests/test_campaign_commission.py",
+  "line": 8,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_campaign_operations.py::test_scoped_rfq_pipeline_idempotency_and_commission_identity[postgres]",
+  "file": "tests/test_campaign_operations.py",
+  "line": 51,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_campaign_operations.py::test_all_strategy_only_commissions_precede_generation_and_rollback_on_failure[postgres]",
+  "file": "tests/test_campaign_operations.py",
+  "line": 198,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_campaign_planner.py::test_plan_is_revision_scoped_and_commissions_only_current_approved_inputs[postgres]",
+  "file": "tests/test_campaign_planner.py",
+  "line": 7,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_campaign_planner.py::test_numeric_product_variant_keeps_evidence_gate_closed[postgres]",
+  "file": "tests/test_campaign_planner.py",
+  "line": 69,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_campaign_role_desk.py::test_scoped_role_cannot_read_another_customers_business_case[postgres]",
+  "file": "tests/test_campaign_role_desk.py",
+  "line": 31,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_campaign_unit_ownership.py::test_queue_owner_and_unique_share_group_survive_later_commissions",
+  "file": "tests/test_campaign_unit_ownership.py",
+  "line": 19,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_channel_editions.py::test_channel_edition_restricted_postgres",
+  "file": "tests/test_channel_editions.py",
+  "line": 157,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_claim_desk.py::test_read_only_projection_checks_current_source_and_qualification[postgres]",
+  "file": "tests/test_claim_desk.py",
+  "line": 58,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_claim_desk.py::test_exact_source_draft_retry_comparison_transition_and_impact[postgres]",
+  "file": "tests/test_claim_desk.py",
+  "line": 100,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_claim_desk.py::test_signed_pg_display_cannot_cross_scope_or_run_as_worker[postgres]",
+  "file": "tests/test_claim_desk.py",
+  "line": 136,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_client_isolation.py::test_client_reads_are_exact_and_symmetric[postgres]",
+  "file": "tests/test_client_isolation.py",
+  "line": 10,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_client_isolation.py::test_scope_changes_and_revocation_apply_to_existing_session[postgres]",
+  "file": "tests/test_client_isolation.py",
+  "line": 32,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_client_isolation.py::test_explicit_mapping_of_existing_viewer[postgres]",
+  "file": "tests/test_client_isolation.py",
+  "line": 49,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_client_isolation.py::test_postgres_rls_without_api_filters[postgres]",
+  "file": "tests/test_client_isolation.py",
+  "line": 64,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_client_isolation.py::test_concurrent_client_sessions[postgres]",
+  "file": "tests/test_client_isolation.py",
+  "line": 92,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_client_isolation.py::test_pg_registration_and_workspace_choices[postgres]",
+  "file": "tests/test_client_isolation.py",
+  "line": 107,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_company_objectives.py::test_shared_company_brand_campaign_and_cross_scope[postgres]",
+  "file": "tests/test_company_objectives.py",
+  "line": 37,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_company_objectives.py::test_authority_on_replacement_and_historical_receipts[postgres]",
+  "file": "tests/test_company_objectives.py",
+  "line": 97,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_company_objectives.py::test_roles_commands_and_revision_cas[postgres]",
+  "file": "tests/test_company_objectives.py",
+  "line": 117,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_company_objectives.py::test_native_company_objective_rls_and_serialized_update[postgres]",
+  "file": "tests/test_company_objectives.py",
+  "line": 142,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_company_operations.py::test_pool_contract_is_installed",
+  "file": "tests/test_company_operations.py",
+  "line": 22,
+  "when": "call",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_content_handoff_admission.py::test_signed_recipient_order_and_assembled_readback[released-terms]",
+  "file": "tests/test_content_handoff_admission.py",
+  "line": 58,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Requires isolated PostgreSQL dispatcher and scoped sessions"
+ },
+ {
+  "nodeid": "tests/test_content_handoff_admission.py::test_signed_recipient_order_and_assembled_readback[protected-partial-excerpt]",
+  "file": "tests/test_content_handoff_admission.py",
+  "line": 58,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Requires isolated PostgreSQL dispatcher and scoped sessions"
+ },
+ {
+  "nodeid": "tests/test_content_handoff_admission.py::test_agency_cannot_use_internal_admission",
+  "file": "tests/test_content_handoff_admission.py",
+  "line": 190,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Requires isolated PostgreSQL dispatcher and scoped sessions"
+ },
+ {
+  "nodeid": "tests/test_content_pack_outputs.py::test_department_pack_for_approved_study_case[postgres-index-tray]",
+  "file": "tests/test_content_pack_outputs.py",
+  "line": 25,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_content_pack_outputs.py::test_department_pack_for_approved_study_case[postgres-receipt-map]",
+  "file": "tests/test_content_pack_outputs.py",
+  "line": 25,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_customer_assets_postgres.py::test_versioned_customer_asset_receipts_on_postgres[WF-03/research-strategy-draft@3]",
+  "file": "tests/test_customer_assets_postgres.py",
+  "line": 22,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_customer_assets_postgres.py::test_versioned_customer_asset_receipts_on_postgres[WF-13/landing-seo-draft@6]",
+  "file": "tests/test_customer_assets_postgres.py",
+  "line": 22,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_delivery.py::test_internal_work_is_private[postgres]",
+  "file": "tests/test_delivery.py",
+  "line": 0,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_department_dispatch_integration.py::test_dispatch_reviewed_channel_editions",
+  "file": "tests/test_department_dispatch_integration.py",
+  "line": 23,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_device_sessions.py::test_device_owner_logout_and_legacy_cutover[postgres]",
+  "file": "tests/test_device_sessions.py",
+  "line": 48,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_device_sessions.py::test_refresh_response_loss_reuse_and_csrf[postgres]",
+  "file": "tests/test_device_sessions.py",
+  "line": 71,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_device_sessions.py::test_refresh_requires_tab_family_before_grant_consumption[postgres]",
+  "file": "tests/test_device_sessions.py",
+  "line": 82,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_device_sessions.py::test_wrong_tab_leaves_postgres_family_and_history_unchanged[sqlite]",
+  "file": "tests/test_device_sessions.py",
+  "line": 100,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires disposable PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_device_sessions.py::test_wrong_tab_leaves_postgres_family_and_history_unchanged[postgres]",
+  "file": "tests/test_device_sessions.py",
+  "line": 100,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires disposable PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_device_sessions.py::test_logout_of_expired_browser_access_with_live_cookie[postgres]",
+  "file": "tests/test_device_sessions.py",
+  "line": 124,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_device_sessions.py::test_old_tab_revokes_its_bearer_and_leaves_new_browser_cookie[postgres]",
+  "file": "tests/test_device_sessions.py",
+  "line": 136,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_device_sessions.py::test_worker_readiness_does_not_require_end_user_keys",
+  "file": "tests/test_device_sessions.py",
+  "line": 159,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires disposable PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_device_sessions.py::test_rotate_proof_preserves_quota_and_switches_every_consumer",
+  "file": "tests/test_device_sessions.py",
+  "line": 182,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires disposable PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_device_sessions.py::test_two_workers_commit_orders_and_credential_change[sqlite]",
+  "file": "tests/test_device_sessions.py",
+  "line": 222,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires disposable PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_device_sessions.py::test_two_workers_commit_orders_and_credential_change[postgres]",
+  "file": "tests/test_device_sessions.py",
+  "line": 222,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires disposable PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_diamond.py::test_diamond_join_and_sibling_isolation[False]",
+  "file": "tests/test_diamond.py",
+  "line": 64,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_diamond.py::test_diamond_join_and_sibling_isolation[True]",
+  "file": "tests/test_diamond.py",
+  "line": 64,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_diamond.py::test_failed_branch_blocks_join_and_preserves_other_checkpoint",
+  "file": "tests/test_diamond.py",
+  "line": 99,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_diamond.py::test_crash_during_join_can_replay_only_once",
+  "file": "tests/test_diamond.py",
+  "line": 116,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_diamond.py::test_late_branch_result_never_opens_join[True]",
+  "file": "tests/test_diamond.py",
+  "line": 138,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_diamond.py::test_late_branch_result_never_opens_join[False]",
+  "file": "tests/test_diamond.py",
+  "line": 138,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_diamond.py::test_frozen_topology_and_scope_enforcement",
+  "file": "tests/test_diamond.py",
+  "line": 161,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_diamond.py::test_dag_timeout_retry_and_financial_fencing",
+  "file": "tests/test_diamond.py",
+  "line": 196,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_diamond.py::test_canonical_digest_matches_across_both_completion_orders",
+  "file": "tests/test_diamond.py",
+  "line": 213,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_dynamic_execution.py::test_invalid_planner_is_metered_without_specialist_work",
+  "file": "tests/test_dynamic_execution.py",
+  "line": 37,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_dynamic_execution.py::test_freeze_crash_replay_and_distinct_copy_tasks",
+  "file": "tests/test_dynamic_execution.py",
+  "line": 50,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_guide_dispatcher_restart.py::test_revoked_report_survives_interrupted_consume",
+  "file": "tests/test_guide_dispatcher_restart.py",
+  "line": 60,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Requires a disposable PostgreSQL database"
+ },
+ {
+  "nodeid": "tests/test_identity_quota.py::test_generic_registration_and_login[postgres]",
+  "file": "tests/test_identity_quota.py",
+  "line": 33,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_identity_quota.py::test_verification_scopes_and_no_new_mail_on_denial[postgres]",
+  "file": "tests/test_identity_quota.py",
+  "line": 64,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_identity_quota.py::test_invite_and_resend_share_recipient_quota_per_tenant[postgres]",
+  "file": "tests/test_identity_quota.py",
+  "line": 80,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_identity_quota.py::test_durable_concurrent_admission_and_expiration[postgres]",
+  "file": "tests/test_identity_quota.py",
+  "line": 109,
+  "when": "call",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Requires a disposable PostgreSQL runtime"
+ },
+ {
+  "nodeid": "tests/test_identity_quota.py::test_registration_mailbox_outage_is_generic_and_recoverable[postgres]",
+  "file": "tests/test_identity_quota.py",
+  "line": 178,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_identity_quota.py::test_one_origin_keeps_its_limit_across_distinct_addresses[postgres]",
+  "file": "tests/test_identity_quota.py",
+  "line": 233,
+  "when": "call",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Requires disposable PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_knowledge_authority_race.py::test_withdrawal_and_authorization_have_one_serial_order[True-qa-postgres]",
+  "file": "tests/test_knowledge_authority_race.py",
+  "line": 16,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_knowledge_authority_race.py::test_withdrawal_and_authorization_have_one_serial_order[True-share-postgres]",
+  "file": "tests/test_knowledge_authority_race.py",
+  "line": 16,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_knowledge_authority_race.py::test_withdrawal_and_authorization_have_one_serial_order[False-qa-postgres]",
+  "file": "tests/test_knowledge_authority_race.py",
+  "line": 16,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_knowledge_authority_race.py::test_withdrawal_and_authorization_have_one_serial_order[False-share-postgres]",
+  "file": "tests/test_knowledge_authority_race.py",
+  "line": 16,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_knowledge_commerce_conditions.py::test_conditions_public_scope_and_audited_source_preference[postgres]",
+  "file": "tests/test_knowledge_commerce_conditions.py",
+  "line": 13,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_knowledge_commerce_conditions.py::test_stale_observation_stops_competing_at_its_end_instant[postgres]",
+  "file": "tests/test_knowledge_commerce_conditions.py",
+  "line": 90,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_knowledge_commerce_conditions.py::test_equivalent_warranty_and_qualified_alternative_terms[postgres]",
+  "file": "tests/test_knowledge_commerce_conditions.py",
+  "line": 104,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_knowledge_commerce_conditions.py::test_source_cannot_broaden_qualified_warranty_or_retire_it_in_favour_of_payment[postgres]",
+  "file": "tests/test_knowledge_commerce_conditions.py",
+  "line": 114,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_knowledge_commercial.py::test_prices_quantity_conditions_and_multiple_skus[postgres]",
+  "file": "tests/test_knowledge_commercial.py",
+  "line": 14,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_knowledge_commercial.py::test_cross_scope_binding_and_snapshot_history[postgres]",
+  "file": "tests/test_knowledge_commercial.py",
+  "line": 98,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_knowledge_commercial.py::test_approval_supersession_and_solo_sensitive_source[postgres]",
+  "file": "tests/test_knowledge_commercial.py",
+  "line": 129,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_knowledge_commercial.py::test_bounded_profile_intelligence_entities[postgres]",
+  "file": "tests/test_knowledge_commercial.py",
+  "line": 146,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_knowledge_conflicting_authority.py::test_colliding_authority_requires_audited_resolution[postgres-availability-available-unavailable]",
+  "file": "tests/test_knowledge_conflicting_authority.py",
+  "line": 37,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_knowledge_conflicting_authority.py::test_colliding_authority_requires_audited_resolution[postgres-warranty-12 months-24 months]",
+  "file": "tests/test_knowledge_conflicting_authority.py",
+  "line": 37,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_knowledge_conflicting_authority.py::test_colliding_authority_requires_audited_resolution[postgres-payment-Prepaid-Cash on delivery]",
+  "file": "tests/test_knowledge_conflicting_authority.py",
+  "line": 37,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_knowledge_permissions.py::test_visibility_and_revoked_reader[postgres]",
+  "file": "tests/test_knowledge_permissions.py",
+  "line": 18,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_knowledge_permissions.py::test_signed_read_only_runtime_and_worker[postgres]",
+  "file": "tests/test_knowledge_permissions.py",
+  "line": 53,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_knowledge_permissions.py::test_concurrent_expected_revision_has_one_winner[postgres]",
+  "file": "tests/test_knowledge_permissions.py",
+  "line": 81,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_knowledge_permissions.py::test_second_qualified_approver[postgres]",
+  "file": "tests/test_knowledge_permissions.py",
+  "line": 112,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_knowledge_scope_aliases.py::test_territory_aliases_conflict_and_audited_preference_preserves_original[postgres-aliases0]",
+  "file": "tests/test_knowledge_scope_aliases.py",
+  "line": 9,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_knowledge_scope_aliases.py::test_territory_aliases_conflict_and_audited_preference_preserves_original[postgres-aliases1]",
+  "file": "tests/test_knowledge_scope_aliases.py",
+  "line": 9,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_knowledge_scope_aliases.py::test_territory_aliases_conflict_and_audited_preference_preserves_original[postgres-aliases2]",
+  "file": "tests/test_knowledge_scope_aliases.py",
+  "line": 9,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_knowledge_scope_aliases.py::test_distinct_option_dimensions_overlap_but_same_dimension_alternatives_coexist[postgres-retail-wholesale-prepaid]",
+  "file": "tests/test_knowledge_scope_aliases.py",
+  "line": 40,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_knowledge_scope_aliases.py::test_distinct_option_dimensions_overlap_but_same_dimension_alternatives_coexist[postgres-prepaid-credit-extended]",
+  "file": "tests/test_knowledge_scope_aliases.py",
+  "line": 40,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_knowledge_scope_aliases.py::test_distinct_option_dimensions_overlap_but_same_dimension_alternatives_coexist[postgres-standard-extended-wholesale]",
+  "file": "tests/test_knowledge_scope_aliases.py",
+  "line": 40,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_knowledge_target.py::test_target_content_generation_and_foundation_scope[postgres]",
+  "file": "tests/test_knowledge_target.py",
+  "line": 17,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_knowledge_validity.py::test_expiry_during_preview_uses_current_db_clock_and_preserves_bytes[postgres]",
+  "file": "tests/test_knowledge_validity.py",
+  "line": 10,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_knowledge_validity.py::test_exact_product_and_availability[postgres]",
+  "file": "tests/test_knowledge_validity.py",
+  "line": 38,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_marketing_catalog.py::test_registered_master_search_and_forbidden_duplicate[postgres]",
+  "file": "tests/test_marketing_catalog.py",
+  "line": 34,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_marketing_catalog.py::test_exact_money_territory_audience_and_kpi_workflow[postgres]",
+  "file": "tests/test_marketing_catalog.py",
+  "line": 86,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_marketing_catalog.py::test_multi_axis_overlap_preserves_legacy_sources[postgres]",
+  "file": "tests/test_marketing_catalog.py",
+  "line": 138,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_measurement_integrity.py::test_scoped_campaign_through_final_edition_and_crm[postgres-luong-ro]",
+  "file": "tests/test_measurement_integrity.py",
+  "line": 122,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_measurement_integrity.py::test_scoped_campaign_through_final_edition_and_crm[postgres-holdout]",
+  "file": "tests/test_measurement_integrity.py",
+  "line": 122,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_node_leases.py::test_final_budget_slot[run]",
+  "file": "tests/test_node_leases.py",
+  "line": 47,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_node_leases.py::test_final_budget_slot[agency]",
+  "file": "tests/test_node_leases.py",
+  "line": 47,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_node_leases.py::test_overlapping_calls_and_atomic_join",
+  "file": "tests/test_node_leases.py",
+  "line": 65,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_node_leases.py::test_fence_and_sibling_lifecycle[revoke]",
+  "file": "tests/test_node_leases.py",
+  "line": 101,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_node_leases.py::test_fence_and_sibling_lifecycle[exhaust]",
+  "file": "tests/test_node_leases.py",
+  "line": 101,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_node_leases.py::test_fence_and_sibling_lifecycle[timeout]",
+  "file": "tests/test_node_leases.py",
+  "line": 101,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_node_leases.py::test_expired_worker_and_unsent_sibling",
+  "file": "tests/test_node_leases.py",
+  "line": 135,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_node_leases.py::test_prior_month_hold_counts_toward_run_cap",
+  "file": "tests/test_node_leases.py",
+  "line": 156,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_node_leases.py::test_join_failure_rolls_back_only_last_checkpoint",
+  "file": "tests/test_node_leases.py",
+  "line": 181,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_onboarding.py::test_account_only_and_idempotent_workspace[postgres]",
+  "file": "tests/test_onboarding.py",
+  "line": 38,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_onboarding.py::test_invitation_before_account_resend_and_consent[postgres]",
+  "file": "tests/test_onboarding.py",
+  "line": 57,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_onboarding.py::test_verified_actor_and_email_challenge_have_separate_authority[postgres]",
+  "file": "tests/test_onboarding.py",
+  "line": 99,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_onboarding.py::test_withdrawn_and_expired_links_keep_workspace_private[postgres]",
+  "file": "tests/test_onboarding.py",
+  "line": 118,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_onboarding.py::test_multiple_workspaces_pending_and_cross_tenant_resend[postgres]",
+  "file": "tests/test_onboarding.py",
+  "line": 140,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_optimization_scope.py::test_replan_from_service_to_rfq_keeps_distinct_kpis_and_historical_reports[postgres]",
+  "file": "tests/test_optimization_scope.py",
+  "line": 116,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_pool_dispatch.py::test_two_workers_three_campaigns",
+  "file": "tests/test_pool_dispatch.py",
+  "line": 10,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires disposable PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_pool_dispatch.py::test_partial_setup_releases_only_its_own_logins",
+  "file": "tests/test_pool_dispatch.py",
+  "line": 27,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires disposable PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_pool_dispatch.py::test_last_agency_balance_and_late_duplicate_bill",
+  "file": "tests/test_pool_dispatch.py",
+  "line": 51,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires disposable PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_pool_dispatch.py::test_pool_expiry_releases_only_undelivered_envelopes",
+  "file": "tests/test_pool_dispatch.py",
+  "line": 85,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires disposable PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_pool_dispatch.py::test_duplicate_completion_and_measured_invalid_plan",
+  "file": "tests/test_pool_dispatch.py",
+  "line": 114,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires disposable PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_pool_dispatch.py::test_offline_worker_and_cutover",
+  "file": "tests/test_pool_dispatch.py",
+  "line": 127,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires disposable PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_pool_dispatch.py::test_teardown_retires_only_its_workers_attempts",
+  "file": "tests/test_pool_dispatch.py",
+  "line": 143,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires disposable PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_pool_dispatch.py::test_late_receipt_releases_run_budget_for_next_400",
+  "file": "tests/test_pool_dispatch.py",
+  "line": 205,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires disposable PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_pool_dispatch.py::test_unsent_rejects_receipts_without_financial_effect",
+  "file": "tests/test_pool_dispatch.py",
+  "line": 214,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires disposable PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_pool_dispatch.py::test_overage_duplicate_and_refund_keep_run_retryable",
+  "file": "tests/test_pool_dispatch.py",
+  "line": 226,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires disposable PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_pool_dispatch.py::test_concurrent_receipts_and_dispatch_share_one_balance",
+  "file": "tests/test_pool_dispatch.py",
+  "line": 240,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires disposable PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_pool_dispatch.py::test_receipt_after_revocation_only_changes_finances",
+  "file": "tests/test_pool_dispatch.py",
+  "line": 264,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires disposable PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_pool_dispatch.py::test_two_late_invoices_for_one_run_commit_independent_deltas",
+  "file": "tests/test_pool_dispatch.py",
+  "line": 277,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires disposable PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_product_guide_authority.py::test_strategy_revocation_and_dispatcher_view",
+  "file": "tests/test_product_guide_authority.py",
+  "line": 47,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Real scoped PostgreSQL dispatcher required"
+ },
+ {
+  "nodeid": "tests/test_product_guide_fence.py::test_revocation_at_guide_lease_boundaries[queued-source]",
+  "file": "tests/test_product_guide_fence.py",
+  "line": 42,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Real pool lease and scope locks required"
+ },
+ {
+  "nodeid": "tests/test_product_guide_fence.py::test_revocation_at_guide_lease_boundaries[offered-recipient]",
+  "file": "tests/test_product_guide_fence.py",
+  "line": 42,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Real pool lease and scope locks required"
+ },
+ {
+  "nodeid": "tests/test_product_guide_fence.py::test_revocation_at_guide_lease_boundaries[sent-mandate]",
+  "file": "tests/test_product_guide_fence.py",
+  "line": 42,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Real pool lease and scope locks required"
+ },
+ {
+  "nodeid": "tests/test_product_guide_fence.py::test_revocation_at_guide_lease_boundaries[reported-revision]",
+  "file": "tests/test_product_guide_fence.py",
+  "line": 42,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Real pool lease and scope locks required"
+ },
+ {
+  "nodeid": "tests/test_product_guide_mailbox.py::test_content_report_and_withdrawal_overlap[report_commits_first-mandate]",
+  "file": "tests/test_product_guide_mailbox.py",
+  "line": 100,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Requires separate real worker and Knowledge transactions"
+ },
+ {
+  "nodeid": "tests/test_product_guide_mailbox.py::test_content_report_and_withdrawal_overlap[report_commits_first-source]",
+  "file": "tests/test_product_guide_mailbox.py",
+  "line": 100,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Requires separate real worker and Knowledge transactions"
+ },
+ {
+  "nodeid": "tests/test_product_guide_mailbox.py::test_content_report_and_withdrawal_overlap[withdraw_commits_first-mandate]",
+  "file": "tests/test_product_guide_mailbox.py",
+  "line": 100,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Requires separate real worker and Knowledge transactions"
+ },
+ {
+  "nodeid": "tests/test_product_guide_mailbox.py::test_content_report_and_withdrawal_overlap[withdraw_commits_first-source]",
+  "file": "tests/test_product_guide_mailbox.py",
+  "line": 100,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Requires separate real worker and Knowledge transactions"
+ },
+ {
+  "nodeid": "tests/test_product_guide_mailbox.py::test_content_report_and_withdrawal_overlap[withdraw_visible_before_report-mandate]",
+  "file": "tests/test_product_guide_mailbox.py",
+  "line": 100,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Requires separate real worker and Knowledge transactions"
+ },
+ {
+  "nodeid": "tests/test_product_guide_mailbox.py::test_content_report_and_withdrawal_overlap[withdraw_visible_before_report-source]",
+  "file": "tests/test_product_guide_mailbox.py",
+  "line": 100,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Requires separate real worker and Knowledge transactions"
+ },
+ {
+  "nodeid": "tests/test_product_guide_order_qa.py::test_order_review_preserves_obligations_and_gates_approval[GQ-VI-01]",
+  "file": "tests/test_product_guide_order_qa.py",
+  "line": 31,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_product_guide_order_qa.py::test_order_review_preserves_obligations_and_gates_approval[GQ-EN-01]",
+  "file": "tests/test_product_guide_order_qa.py",
+  "line": 31,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_product_guide_order_qa.py::test_historical_qa_receipt_remains_identifiable_and_readable",
+  "file": "tests/test_product_guide_order_qa.py",
+  "line": 125,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_product_guide_production.py::test_description_without_instructions_holds_before_queue",
+  "file": "tests/test_product_guide_production.py",
+  "line": 55,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_product_guide_production.py::test_recipient_commissions_exactly_one_guide_and_edits_for_independent_qa",
+  "file": "tests/test_product_guide_production.py",
+  "line": 65,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_product_guide_rollback.py::test_previous_reader_sees_strategy_but_cannot_load_guide",
+  "file": "tests/test_product_guide_rollback.py",
+  "line": 26,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Real reader edition and row policies required"
+ },
+ {
+  "nodeid": "tests/test_product_guide_rollback.py::test_report_waits_for_human_transaction_then_keeps_zero_metering",
+  "file": "tests/test_product_guide_rollback.py",
+  "line": 77,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Real reader edition and row policies required"
+ },
+ {
+  "nodeid": "tests/test_product_guide_runtime.py::test_disabling_guide_preserves_existing_release_and_campaign_grants",
+  "file": "tests/test_product_guide_runtime.py",
+  "line": 79,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Real campaign registry and PostgreSQL grants required"
+ },
+ {
+  "nodeid": "tests/test_product_guide_runtime.py::test_agency_admin_cannot_activate_internal_guide",
+  "file": "tests/test_product_guide_runtime.py",
+  "line": 107,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Real agency registry and PostgreSQL grants required"
+ },
+ {
+  "nodeid": "tests/test_product_guide_studio.py::test_guide_editions_qa_and_all_general_reads",
+  "file": "tests/test_product_guide_studio.py",
+  "line": 15,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_production_studios.py::test_restricted_production[False]",
+  "file": "tests/test_production_studios.py",
+  "line": 282,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_production_studios.py::test_restricted_production[True]",
+  "file": "tests/test_production_studios.py",
+  "line": 282,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_production_studios.py::test_predecessor_can_still_serve_approved_v1",
+  "file": "tests/test_production_studios.py",
+  "line": 322,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_projection_approval.py::test_whole_projection_approval[postgres]",
+  "file": "tests/test_projection_approval.py",
+  "line": 7,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_recipient_lifecycle.py::test_recipient_commands_have_one_serial_order[accept-resend-404-postgres]",
+  "file": "tests/test_recipient_lifecycle.py",
+  "line": 21,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_recipient_lifecycle.py::test_recipient_commands_have_one_serial_order[resend-accept-404-postgres]",
+  "file": "tests/test_recipient_lifecycle.py",
+  "line": 21,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_recipient_lifecycle.py::test_recipient_commands_have_one_serial_order[resend-resend-404-postgres]",
+  "file": "tests/test_recipient_lifecycle.py",
+  "line": 21,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_recipient_lifecycle.py::test_recipient_commands_have_one_serial_order[accept-issue-409-postgres]",
+  "file": "tests/test_recipient_lifecycle.py",
+  "line": 21,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_recipient_lifecycle.py::test_signed_runtime_and_historical_pending_cleanup[postgres]",
+  "file": "tests/test_recipient_lifecycle.py",
+  "line": 62,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_recipient_lifecycle.py::test_delivery_failure_keeps_original_offer[postgres]",
+  "file": "tests/test_recipient_lifecycle.py",
+  "line": 96,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_recipient_lifecycle.py::test_repeated_offboarding_takes_one_lock_order[postgres]",
+  "file": "tests/test_recipient_lifecycle.py",
+  "line": 139,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_recipients.py::test_recipient_invitations_and_revocation[postgres]",
+  "file": "tests/test_recipients.py",
+  "line": 3,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_recipients.py::test_expired_invitation_and_recipient_sql_boundary[postgres]",
+  "file": "tests/test_recipients.py",
+  "line": 58,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_registry.py::test_publication_and_version_immutability",
+  "file": "tests/test_registry.py",
+  "line": 26,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_registry.py::test_activation_scope_disable_revoke_and_legacy_trace",
+  "file": "tests/test_registry.py",
+  "line": 76,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_registry.py::test_node_budget_receipt_refund_and_trace",
+  "file": "tests/test_registry.py",
+  "line": 122,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_registry.py::test_revoke_checkpoint_commit_order[False-True]",
+  "file": "tests/test_registry.py",
+  "line": 146,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_registry.py::test_revoke_checkpoint_commit_order[False-False]",
+  "file": "tests/test_registry.py",
+  "line": 146,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_registry.py::test_revoke_checkpoint_commit_order[True-True]",
+  "file": "tests/test_registry.py",
+  "line": 146,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_registry.py::test_revoke_checkpoint_commit_order[True-False]",
+  "file": "tests/test_registry.py",
+  "line": 146,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_registry.py::test_publishing_second_release_preserves_running_version",
+  "file": "tests/test_registry.py",
+  "line": 240,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_research_instruction.py::test_scoped_classification[en-US-At the last handover, what did you try to find immediately before using or putting aside the tray?-Show the step or document you used.-source]",
+  "file": "tests/test_research_instruction.py",
+  "line": 68,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Requires authorized synthetic PostgreSQL roles"
+ },
+ {
+  "nodeid": "tests/test_research_instruction.py::test_scoped_classification[vi-VN-Ngay tr\\u01b0\\u1edbc l\\u1ea7n mua g\\u1ea7n nh\\u1ea5t, b\\u1ea1n \\u0111\\xe3 l\\xe0m g\\xec?-H\\xe3y ch\\u1ec9 ra b\\u01b0\\u1edbc ho\\u1eb7c t\\xe0i li\\u1ec7u b\\u1ea1n \\u0111\\xe3 s\\u1eed d\\u1ee5ng.-mandate]",
+  "file": "tests/test_research_instruction.py",
+  "line": 68,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Requires authorized synthetic PostgreSQL roles"
+ },
+ {
+  "nodeid": "tests/test_research_instruction.py::test_final_qa_keeps_plan_decisions_separate_from_evidence",
+  "file": "tests/test_research_instruction.py",
+  "line": 121,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Requires authorized synthetic PostgreSQL roles"
+ },
+ {
+  "nodeid": "tests/test_research_instruction.py::test_mixed_field_does_not_waive_neighboring_claims[en-US-sentences0]",
+  "file": "tests/test_research_instruction.py",
+  "line": 143,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Requires authorized synthetic PostgreSQL roles"
+ },
+ {
+  "nodeid": "tests/test_research_instruction.py::test_mixed_field_does_not_waive_neighboring_claims[vi-VN-sentences1]",
+  "file": "tests/test_research_instruction.py",
+  "line": 143,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Requires authorized synthetic PostgreSQL roles"
+ },
+ {
+  "nodeid": "tests/test_research_instruction.py::test_mixed_revision_and_foreign_document",
+  "file": "tests/test_research_instruction.py",
+  "line": 165,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Requires authorized synthetic PostgreSQL roles"
+ },
+ {
+  "nodeid": "tests/test_research_instruction.py::test_delivery_worker_promise_stops_before_signature[delivery-The modular rack ensures quick delivery to the requested site window.]",
+  "file": "tests/test_research_instruction.py",
+  "line": 195,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Requires authorized synthetic PostgreSQL roles"
+ },
+ {
+  "nodeid": "tests/test_research_instruction.py::test_delivery_worker_promise_stops_before_signature[delivery-speed-The modular rack guarantees rapid arrival.]",
+  "file": "tests/test_research_instruction.py",
+  "line": 195,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Requires authorized synthetic PostgreSQL roles"
+ },
+ {
+  "nodeid": "tests/test_research_strategy.py::test_research_scope_provenance_and_strategy_snapshot",
+  "file": "tests/test_research_strategy.py",
+  "line": 44,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_research_strategy.py::test_revocation_between_research_and_strategy",
+  "file": "tests/test_research_strategy.py",
+  "line": 102,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_review_lifecycle.py::test_exact_version_and_independent_rights[postgres]",
+  "file": "tests/test_review_lifecycle.py",
+  "line": 56,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_review_lifecycle.py::test_rescope_cancel_and_supersede[postgres]",
+  "file": "tests/test_review_lifecycle.py",
+  "line": 92,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_review_lifecycle.py::test_competing_decisions_and_direct_sql[postgres]",
+  "file": "tests/test_review_lifecycle.py",
+  "line": 110,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_review_lifecycle.py::test_expiry_and_reject_forged_scope[postgres]",
+  "file": "tests/test_review_lifecycle.py",
+  "line": 135,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_review_lifecycle.py::test_edit_requires_new_independent_qa_and_rejection_is_final[postgres]",
+  "file": "tests/test_review_lifecycle.py",
+  "line": 146,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_review_lifecycle.py::test_reasons_and_edit_cancel_before_reshare[postgres]",
+  "file": "tests/test_review_lifecycle.py",
+  "line": 165,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_review_lifecycle.py::test_cursor_large_shared_history[postgres]",
+  "file": "tests/test_review_lifecycle.py",
+  "line": 181,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_review_lifecycle.py::test_edit_and_client_decision_share_one_lock[postgres]",
+  "file": "tests/test_review_lifecycle.py",
+  "line": 234,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_revision_evidence.py::test_manual_report_is_internal_and_metadata_cannot_supply_evidence[postgres]",
+  "file": "tests/test_revision_evidence.py",
+  "line": 12,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_revision_evidence.py::test_title_only_revision_rejects_old_approval_and_rejection[postgres]",
+  "file": "tests/test_revision_evidence.py",
+  "line": 48,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_revision_evidence.py::test_concurrent_staff_decisions_and_sharing[postgres]",
+  "file": "tests/test_revision_evidence.py",
+  "line": 94,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_revision_evidence.py::test_legacy_approval_requires_a_fresh_report_and_human_decision[postgres]",
+  "file": "tests/test_revision_evidence.py",
+  "line": 161,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_revision_evidence.py::test_restored_copy_requires_a_new_qa_decision[postgres]",
+  "file": "tests/test_revision_evidence.py",
+  "line": 232,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_rfq_desk_authority.py::test_new_synthetic_rfq_lineage_and_current_desk_authority",
+  "file": "tests/test_rfq_desk_authority.py",
+  "line": 194,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_rfq_material_units.py::test_approved_materials_rfq_creation_and_completion[postgres-m\\xb2-12.375]",
+  "file": "tests/test_rfq_material_units.py",
+  "line": 19,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_rfq_material_units.py::test_approved_materials_rfq_creation_and_completion[postgres-piece-12]",
+  "file": "tests/test_rfq_material_units.py",
+  "line": 19,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_rfq_material_units.py::test_approved_materials_rfq_creation_and_completion[postgres-box-12]",
+  "file": "tests/test_rfq_material_units.py",
+  "line": 19,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_rfq_material_units.py::test_approved_materials_rfq_creation_and_completion[postgres-tonne-12.375]",
+  "file": "tests/test_rfq_material_units.py",
+  "line": 19,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_rfq_material_units.py::test_approved_materials_rfq_creation_and_completion[postgres-kg-12.375]",
+  "file": "tests/test_rfq_material_units.py",
+  "line": 19,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_role_qa_rollout.py::test_rollout_parent_binding_fencing_and_review_history",
+  "file": "tests/test_role_qa_rollout.py",
+  "line": 43,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_role_qa_rollout.py::test_publisher_refuses_mismatched_policy_or_limits[change0]",
+  "file": "tests/test_role_qa_rollout.py",
+  "line": 141,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_role_qa_rollout.py::test_publisher_refuses_mismatched_policy_or_limits[change1]",
+  "file": "tests/test_role_qa_rollout.py",
+  "line": 141,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_role_qa_rollout.py::test_publisher_refuses_mismatched_policy_or_limits[change2]",
+  "file": "tests/test_role_qa_rollout.py",
+  "line": 141,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: requires PostgreSQL"
+ },
+ {
+  "nodeid": "tests/test_rs02_contract_alignment.py::test_scoped_measurement_and_editorial_sources[postgres-bench-gauge]",
+  "file": "tests/test_rs02_contract_alignment.py",
+  "line": 29,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_rs02_contract_alignment.py::test_scoped_measurement_and_editorial_sources[postgres-bin-divider]",
+  "file": "tests/test_rs02_contract_alignment.py",
+  "line": 29,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_rs02_contract_alignment.py::test_rfq_cannot_bind_appointment_definition[postgres]",
+  "file": "tests/test_rs02_contract_alignment.py",
+  "line": 66,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_rs02_contract_alignment.py::test_edited_interview_question_documents_evidence_hold",
+  "file": "tests/test_rs02_contract_alignment.py",
+  "line": 77,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Requires disposable PostgreSQL roles"
+ },
+ {
+  "nodeid": "tests/test_rs02_contract_alignment.py::test_decision_example_qualified_internal_handoff",
+  "file": "tests/test_rs02_contract_alignment.py",
+  "line": 105,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Requires disposable PostgreSQL roles"
+ },
+ {
+  "nodeid": "tests/test_sales_journey_reliability.py::test_scoped_rfq_from_marketing_to_sales_acceptance",
+  "file": "tests/test_sales_journey_reliability.py",
+  "line": 427,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_storyboard_brief.py::test_corrupt_handoff_stops_after_one_verified_attempt",
+  "file": "tests/test_storyboard_brief.py",
+  "line": 27,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_storyboard_brief.py::test_content_checkpoint_handoff_and_current_qa[product-proof]",
+  "file": "tests/test_storyboard_brief.py",
+  "line": 110,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_storyboard_brief.py::test_content_checkpoint_handoff_and_current_qa[new-print-quote]",
+  "file": "tests/test_storyboard_brief.py",
+  "line": 110,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_storyboard_brief.py::test_content_checkpoint_handoff_and_current_qa[clarify-and-unsupported]",
+  "file": "tests/test_storyboard_brief.py",
+  "line": 110,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_storyboard_distribution.py::test_connected_distribution[legacy]",
+  "file": "tests/test_storyboard_distribution.py",
+  "line": 84,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_storyboard_distribution.py::test_connected_distribution[content-handoff]",
+  "file": "tests/test_storyboard_distribution.py",
+  "line": 84,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_storyboard_editions.py::test_offline_hook_experiment_and_editor_handoff",
+  "file": "tests/test_storyboard_editions.py",
+  "line": 25,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_storyboard_runtime_compatibility.py::test_reviewed_runtime_resolves_both_published_manifests",
+  "file": "tests/test_storyboard_runtime_compatibility.py",
+  "line": 45,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_storyboard_semantics.py::test_signed_hook_semantics_through_independent_qa[formal-choose_session]",
+  "file": "tests/test_storyboard_semantics.py",
+  "line": 50,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_storyboard_semantics.py::test_signed_hook_semantics_through_independent_qa[formal-appointment]",
+  "file": "tests/test_storyboard_semantics.py",
+  "line": 50,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_storyboard_semantics.py::test_signed_hook_semantics_through_independent_qa[formal-rfq]",
+  "file": "tests/test_storyboard_semantics.py",
+  "line": 50,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_storyboard_semantics.py::test_signed_hook_semantics_through_independent_qa[concise-choose_session]",
+  "file": "tests/test_storyboard_semantics.py",
+  "line": 50,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_storyboard_semantics.py::test_signed_hook_semantics_through_independent_qa[concise-appointment]",
+  "file": "tests/test_storyboard_semantics.py",
+  "line": 50,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_storyboard_semantics.py::test_signed_hook_semantics_through_independent_qa[concise-rfq]",
+  "file": "tests/test_storyboard_semantics.py",
+  "line": 50,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_storyboard_semantics.py::test_signed_hook_semantics_through_independent_qa[friendly-choose_session]",
+  "file": "tests/test_storyboard_semantics.py",
+  "line": 50,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_storyboard_semantics.py::test_signed_hook_semantics_through_independent_qa[friendly-appointment]",
+  "file": "tests/test_storyboard_semantics.py",
+  "line": 50,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_storyboard_semantics.py::test_signed_hook_semantics_through_independent_qa[friendly-rfq]",
+  "file": "tests/test_storyboard_semantics.py",
+  "line": 50,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_storyboard_semantics.py::test_signed_hook_semantics_through_independent_qa[plain-choose_session]",
+  "file": "tests/test_storyboard_semantics.py",
+  "line": 50,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_storyboard_semantics.py::test_signed_hook_semantics_through_independent_qa[plain-appointment]",
+  "file": "tests/test_storyboard_semantics.py",
+  "line": 50,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_storyboard_semantics.py::test_signed_hook_semantics_through_independent_qa[plain-rfq]",
+  "file": "tests/test_storyboard_semantics.py",
+  "line": 50,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_storyboard_semantics.py::test_commercial_instruction_cannot_authorize_an_rfq[appointment-True]",
+  "file": "tests/test_storyboard_semantics.py",
+  "line": 114,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_storyboard_semantics.py::test_commercial_instruction_cannot_authorize_an_rfq[choose_session-False]",
+  "file": "tests/test_storyboard_semantics.py",
+  "line": 114,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_strategy_runtime_handoff.py::test_runtime_edits_qualified_decisions_and_recipient",
+  "file": "tests/test_strategy_runtime_handoff.py",
+  "line": 86,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Requires disposable authentic PostgreSQL roles"
+ },
+ {
+  "nodeid": "tests/test_strategy_runtime_handoff.py::test_signed_holds_and_withdrawn_source",
+  "file": "tests/test_strategy_runtime_handoff.py",
+  "line": 201,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Requires disposable authentic PostgreSQL roles"
+ },
+ {
+  "nodeid": "tests/test_strategy_runtime_handoff.py::test_restricted_locator_inside_signed_brief_is_withheld",
+  "file": "tests/test_strategy_runtime_handoff.py",
+  "line": 254,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Requires disposable authentic PostgreSQL roles"
+ },
+ {
+  "nodeid": "tests/test_strategy_runtime_handoff.py::test_counter_channel_and_changed_buyer_withdrawn_qualification",
+  "file": "tests/test_strategy_runtime_handoff.py",
+  "line": 271,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Requires disposable authentic PostgreSQL roles"
+ },
+ {
+  "nodeid": "tests/test_strategy_runtime_handoff.py::test_two_similarly_named_agency_campaigns_are_not_authority",
+  "file": "tests/test_strategy_runtime_handoff.py",
+  "line": 308,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Requires disposable authentic PostgreSQL roles"
+ },
+ {
+  "nodeid": "tests/test_strategy_runtime_handoff.py::test_legacy_decision_requires_a_fresh_review",
+  "file": "tests/test_strategy_runtime_handoff.py",
+  "line": 334,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Requires disposable authentic PostgreSQL roles"
+ },
+ {
+  "nodeid": "tests/test_studio_postgres.py::test_agency_studio_signoff_and_revocation_order",
+  "file": "tests/test_studio_postgres.py",
+  "line": 92,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_verified_identity.py::test_runtime_proof_required_to_accept[missing-postgres]",
+  "file": "tests/test_verified_identity.py",
+  "line": 54,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_verified_identity.py::test_runtime_proof_required_to_accept[incorrect-postgres]",
+  "file": "tests/test_verified_identity.py",
+  "line": 54,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_verified_identity.py::test_runtime_proof_required_to_accept[prior_transaction-postgres]",
+  "file": "tests/test_verified_identity.py",
+  "line": 54,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_verified_identity.py::test_issuer_demotion_serializes_with_accept[demote-postgres]",
+  "file": "tests/test_verified_identity.py",
+  "line": 85,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_verified_identity.py::test_issuer_demotion_serializes_with_accept[accept-postgres]",
+  "file": "tests/test_verified_identity.py",
+  "line": 85,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_verified_identity.py::test_new_owner_requires_private_single_use_proof[postgres]",
+  "file": "tests/test_verified_identity.py",
+  "line": 124,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_verified_identity.py::test_retired_direct_grant[postgres]",
+  "file": "tests/test_verified_identity.py",
+  "line": 145,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_verified_identity.py::test_invitation_requires_verified_recipient_and_frozen_scope[postgres]",
+  "file": "tests/test_verified_identity.py",
+  "line": 153,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_verified_identity.py::test_runtime_has_no_direct_membership_or_bootstrap_grant[postgres]",
+  "file": "tests/test_verified_identity.py",
+  "line": 167,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_verified_identity.py::test_accept_race_single_audit_and_issuer_authority[postgres]",
+  "file": "tests/test_verified_identity.py",
+  "line": 180,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_verified_identity.py::test_accept_and_revoke_lock_order[accept-postgres]",
+  "file": "tests/test_verified_identity.py",
+  "line": 207,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_verified_identity.py::test_accept_and_revoke_lock_order[revoke-postgres]",
+  "file": "tests/test_verified_identity.py",
+  "line": 207,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_verified_identity.py::test_expired_and_replaced_email_proof[postgres]",
+  "file": "tests/test_verified_identity.py",
+  "line": 255,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_verified_identity.py::test_legacy_inhouse_owner_verifies_without_another_workspace[postgres]",
+  "file": "tests/test_verified_identity.py",
+  "line": 273,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_video_storyboard.py::test_queued_storyboard_and_revised_qa[index-tray]",
+  "file": "tests/test_video_storyboard.py",
+  "line": 130,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_video_storyboard.py::test_queued_storyboard_and_revised_qa[receipt-map]",
+  "file": "tests/test_video_storyboard.py",
+  "line": 130,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_video_storyboard.py::test_queued_storyboard_and_revised_qa[rhythm-class]",
+  "file": "tests/test_video_storyboard.py",
+  "line": 130,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_video_storyboard.py::test_worker_refusal_cannot_terminate_valid_storyboard",
+  "file": "tests/test_video_storyboard.py",
+  "line": 253,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_video_storyboard.py::test_conflicting_brand_policy_fails_with_receipt",
+  "file": "tests/test_video_storyboard.py",
+  "line": 271,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_wait_diagnostics.py::test_waits_are_scoped_read_only_and_coverage_is_explicit",
+  "file": "tests/test_wait_diagnostics.py",
+  "line": 9,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_wait_diagnostics.py::test_budget_busy_capacity_and_report_match_admission",
+  "file": "tests/test_wait_diagnostics.py",
+  "line": 46,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_wait_diagnostics.py::test_readonly_sql_and_partial_roster",
+  "file": "tests/test_wait_diagnostics.py",
+  "line": 107,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_wait_diagnostics.py::test_busy_worker_despite_stale_poll_and_concurrent_capacity_and_budget",
+  "file": "tests/test_wait_diagnostics.py",
+  "line": 143,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_wf03_budget.py::test_wf03_director_budget_boundary_matches_ledger[exact]",
+  "file": "tests/test_wf03_budget.py",
+  "line": 21,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_wf03_budget.py::test_wf03_director_budget_boundary_matches_ledger[one-above]",
+  "file": "tests/test_wf03_budget.py",
+  "line": 21,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: PostgreSQL registry"
+ },
+ {
+  "nodeid": "tests/test_workforce.py::test_brief_worker_and_approved_asset[postgres]",
+  "file": "tests/test_workforce.py",
+  "line": 66,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_workforce.py::test_checkpoint_fencing_retries_and_failure[postgres]",
+  "file": "tests/test_workforce.py",
+  "line": 168,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_workforce.py::test_budget_prevents_provider_call[postgres]",
+  "file": "tests/test_workforce.py",
+  "line": 193,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_workforce.py::test_worker_pg_rls_and_competing_claims[postgres]",
+  "file": "tests/test_workforce.py",
+  "line": 202,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_workforce.py::test_withdraw_during_provider_call_fences_result_and_retries[postgres-remove]",
+  "file": "tests/test_workforce.py",
+  "line": 229,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_workforce.py::test_withdraw_during_provider_call_fences_result_and_retries[postgres-rescope]",
+  "file": "tests/test_workforce.py",
+  "line": 229,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_workforce.py::test_queued_withdrawal_and_unrelated_grant_edit[postgres]",
+  "file": "tests/test_workforce.py",
+  "line": 260,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ },
+ {
+  "nodeid": "tests/test_workforce.py::test_missing_budget_rejects_even_when_worker_secret_is_configured[postgres]",
+  "file": "tests/test_workforce.py",
+  "line": 286,
+  "when": "setup",
+  "outcome": "skipped",
+  "xfail": false,
+  "reason": "Skipped: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests"
+ }
+]

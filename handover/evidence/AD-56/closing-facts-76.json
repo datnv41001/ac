@@ -1,0 +1,96 @@
+{
+ "run": 76,
+ "at": "22:33",
+ "day": "13/12/2026",
+ "item": "AD-56",
+ "code": null,
+ "prev": "e7d32d0",
+ "head_full": "e7d32d0ecc95563ea2de14f7aef50e0bf4cde36d",
+ "lock": "22:14:19",
+ "calls": {
+  "calls": {
+   "before": 0,
+   "after": 0,
+   "used": 0
+  }
+ },
+ "app": {
+  "enabled": 0,
+  "status": "paused",
+  "checked": "22:14"
+ },
+ "counters_before": [
+  75,
+  74,
+  1,
+  12,
+  1,
+  9
+ ],
+ "counters_after": [
+  76,
+  75,
+  1,
+  12,
+  2,
+  10
+ ],
+ "review": {
+  "run": 76,
+  "prev": 75,
+  "next_run": 77,
+  "review_no": 9,
+  "next_review_no": 10,
+  "next_review_run": 82,
+  "next_r32": 97,
+  "r32_at": "08:27",
+  "r32_day": "13/12/2026",
+  "since8": 1,
+  "counters": [
+   75,
+   74,
+   1,
+   12,
+   1,
+   9
+  ]
+ },
+ "inventory": {
+  "webhook_files": {
+   "app": 0,
+   "migrations": 0,
+   "tests": 0,
+   "scripts": 0,
+   "docs": 10
+  },
+  "v1_routes": 0
+ },
+ "spec_lines": [
+  143,
+  207,
+  265,
+  299,
+  335
+ ],
+ "mi_lines": [
+  95,
+  99
+ ],
+ "items": {
+  "total": 62,
+  "done": 20,
+  "tally": {
+   "DONE": 20,
+   "OPEN": 38,
+   "BLOCKED-OWNER": 3,
+   "IN_PROGRESS": 1
+  }
+ },
+ "gap": 4,
+ "prev_release": "22:09:57",
+ "floor_code": "c483d65",
+ "sheet_lines": 23,
+ "decisions": 6,
+ "sources": 3,
+ "wrapped_lines": 474
+}

@@ -1,0 +1,9 @@
+hash flow of run 110 (evidence/AD-60 is shared by the runs of the item; each pass = r110_hash_flow.py <evidence dir> <tmp dir>, output kept in tmp)
+
+===== r110-hash-pass1.out =====
+before: 770 listed | changed: ['close-receipt.txt'] | absent: [] | verify file already listed: False
+listed now: 40 names | {'added': 39, 'updated': 1, 'kept': 0}
+final: 810 listed | changed: [] | absent: []
+RESULT: listing holds 810 files, none changed, none absent; 40 names written this run
+
+This file was written after the passes shown above and is listed by the pass that follows it; the final verification is r41_hashes.py without arguments (its output is kept in tmp as r110-hash-final.out).

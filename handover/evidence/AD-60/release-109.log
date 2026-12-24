@@ -1,0 +1,16 @@
+
+=== AD-60 withdrawal path code at aa8953a (run 109: migration v7, route PUT .../outcomes/<id>/withdraw, two tests red then green on SQLite and the PostgreSQL lab; the lab caught a migration defect, fixed before the commit; 8/8 mutations); new floor 1238/761/477/43; fingerprint 216; «Lịch» label of run 98 repaired; page button «Rút lại» and module document update moved to run 110
+xác nhận lúc 2026-12-15 09:16:56
+git rev-parse HEAD: 4c389db7332247c8bd3fd731e9ac9a35c630b9ad
+backup/HEAD.txt:    4c389db7332247c8bd3fd731e9ac9a35c630b9ad
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 4c389db7332247c8bd3fd731e9ac9a35c630b9ad
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-60 started=2026-12-15T07:58:15 age=78 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-15, 07:58 đến 09:16: `AD-60` (IN_PROGRESS), không gọi mô hình. Mã lối rút lại của một kết quả đã khai (`aa8953a`): migration v7 của dòng influence, route `PUT …/outcomes/<id>/withdraw`, hai phép thử mới đỏ trên mã cũ rồi xanh trên SQLite và PostgreSQL lab (54 đạt), 8/8 đột biến bị bắt; fingerprint runtime `eb3b1a83c3c1` (216 trong tệp khóa). Bộ mặc định trên cây `aa8953a`: 1238 thu thập (761 đạt, 477 bỏ qua, 0 lỗi), sàn mới; ruff đạt. Sửa nhãn giờ của lượt 98 ở dòng «Lịch» (18:51 thành 21:27: giờ ghi, không phải giờ mở khóa; bản đọc trọn sổ chỉ ra). Sổ đọc trọn bởi một tác tử chỉ đọc (510 dòng bọc), tác tử trả lời khi khóa mới 11 phút. Ứng dụng báo lịch `enabled` 1, `active` ở đầu lượt, lượt thứ hai mươi mốt liên tiếp
+nhả khóa lúc 09:17:03 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

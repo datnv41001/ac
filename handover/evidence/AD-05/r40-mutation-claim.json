@@ -1,0 +1,1 @@
+{"file": "app/c3_clarification.py", "after": "def propose(", "old": "if not s.approver or body.claim not in selection.claims:", "new": "if not s.approver:"}

@@ -1,0 +1,2875 @@
+{
+ "gate": {
+  "default": {
+   "passed": false,
+   "briefs": {
+    "seller-01": {
+     "one_input_version": false,
+     "identical_returns": false,
+     "facts_numbered_as_listed": true
+    },
+    "materials-01": {
+     "one_input_version": true,
+     "identical_returns": true,
+     "facts_numbered_as_listed": true
+    },
+    "agency-01": {
+     "one_input_version": false,
+     "identical_returns": false,
+     "facts_numbered_as_listed": true
+    }
+   }
+  },
+  "cold": {
+   "passed": true,
+   "briefs": {
+    "seller-01": {
+     "one_input_version": true,
+     "identical_returns": true,
+     "facts_numbered_as_listed": true
+    },
+    "materials-01": {
+     "one_input_version": true,
+     "identical_returns": true,
+     "facts_numbered_as_listed": true
+    },
+    "agency-01": {
+     "one_input_version": true,
+     "identical_returns": true,
+     "facts_numbered_as_listed": true
+    }
+   }
+  }
+ },
+ "briefs": {
+  "seller-01": {
+   "default": {
+    "runs": 3,
+    "completed": 3,
+    "input_versions": [
+     1,
+     1,
+     2
+    ],
+    "one_input_version": false,
+    "identical_returns": false,
+    "returns_per_role": {
+     "director": 1,
+     "research": 2,
+     "strategy": 3
+    },
+    "needs_edit": 3
+   },
+   "cold": {
+    "runs": 3,
+    "completed": 3,
+    "input_versions": [
+     1,
+     1,
+     1
+    ],
+    "one_input_version": true,
+    "identical_returns": true,
+    "returns_per_role": {
+     "director": 1,
+     "research": 1,
+     "strategy": 1
+    },
+    "needs_edit": 3,
+    "returns": {
+     "c3_skills_director": [
+      "79425d94fc56"
+     ],
+     "c3_skills_research": [
+      "177950fa56ec"
+     ],
+     "c3_skills_strategy": [
+      "683cf91f8cc5"
+     ]
+    }
+   },
+   "facts_numbered_as_listed": {
+    "default": true,
+    "cold": true
+   },
+   "cold_calls_with_server_account": 9,
+   "cold_calls_total": 9,
+   "cold_cached_tokens": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cold_prompt_n": [
+    598,
+    888,
+    1050,
+    598,
+    888,
+    1050,
+    598,
+    888,
+    1050
+   ],
+   "cold_prompt_tokens": [
+    598,
+    888,
+    1050,
+    598,
+    888,
+    1050,
+    598,
+    888,
+    1050
+   ],
+   "cold_seconds_per_call": [
+    4.062,
+    4.938,
+    9.39,
+    3.984,
+    4.921,
+    9.125,
+    4.094,
+    4.969,
+    9.141
+   ],
+   "default_seconds_per_call": [
+    4.157,
+    4.734,
+    8.844,
+    2.61,
+    2.844,
+    5.219,
+    2.562,
+    2.922,
+    6.094
+   ],
+   "calls": [
+    {
+     "run": 1,
+     "skill": "director",
+     "seconds": 4.062,
+     "prompt_n": 598,
+     "cached_tokens": 0,
+     "prompt_ms": 1479.603,
+     "predicted_ms": 2519.006,
+     "prompt_tokens": 598,
+     "output_tokens": 69
+    },
+    {
+     "run": 1,
+     "skill": "research",
+     "seconds": 4.938,
+     "prompt_n": 888,
+     "cached_tokens": 0,
+     "prompt_ms": 2168.547,
+     "predicted_ms": 2722.519,
+     "prompt_tokens": 888,
+     "output_tokens": 92
+    },
+    {
+     "run": 1,
+     "skill": "strategy",
+     "seconds": 9.39,
+     "prompt_n": 1050,
+     "cached_tokens": 0,
+     "prompt_ms": 2606.707,
+     "predicted_ms": 6710.434,
+     "prompt_tokens": 1050,
+     "output_tokens": 201
+    },
+    {
+     "run": 2,
+     "skill": "director",
+     "seconds": 3.984,
+     "prompt_n": 598,
+     "cached_tokens": 0,
+     "prompt_ms": 1450.475,
+     "predicted_ms": 2472.174,
+     "prompt_tokens": 598,
+     "output_tokens": 69
+    },
+    {
+     "run": 2,
+     "skill": "research",
+     "seconds": 4.921,
+     "prompt_n": 888,
+     "cached_tokens": 0,
+     "prompt_ms": 2168.249,
+     "predicted_ms": 2694.697,
+     "prompt_tokens": 888,
+     "output_tokens": 92
+    },
+    {
+     "run": 2,
+     "skill": "strategy",
+     "seconds": 9.125,
+     "prompt_n": 1050,
+     "cached_tokens": 0,
+     "prompt_ms": 2581.509,
+     "predicted_ms": 6522.521,
+     "prompt_tokens": 1050,
+     "output_tokens": 201
+    },
+    {
+     "run": 3,
+     "skill": "director",
+     "seconds": 4.094,
+     "prompt_n": 598,
+     "cached_tokens": 0,
+     "prompt_ms": 1463.171,
+     "predicted_ms": 2589.024,
+     "prompt_tokens": 598,
+     "output_tokens": 69
+    },
+    {
+     "run": 3,
+     "skill": "research",
+     "seconds": 4.969,
+     "prompt_n": 888,
+     "cached_tokens": 0,
+     "prompt_ms": 2152.851,
+     "predicted_ms": 2777.742,
+     "prompt_tokens": 888,
+     "output_tokens": 92
+    },
+    {
+     "run": 3,
+     "skill": "strategy",
+     "seconds": 9.141,
+     "prompt_n": 1050,
+     "cached_tokens": 0,
+     "prompt_ms": 2589.818,
+     "predicted_ms": 6510.016,
+     "prompt_tokens": 1050,
+     "output_tokens": 201
+    }
+   ]
+  },
+  "materials-01": {
+   "default": {
+    "runs": 3,
+    "completed": 3,
+    "input_versions": [
+     1,
+     1,
+     1
+    ],
+    "one_input_version": true,
+    "identical_returns": true,
+    "returns_per_role": {
+     "director": 1,
+     "research": 1,
+     "strategy": 1
+    },
+    "needs_edit": 3
+   },
+   "cold": {
+    "runs": 3,
+    "completed": 3,
+    "input_versions": [
+     1,
+     1,
+     1
+    ],
+    "one_input_version": true,
+    "identical_returns": true,
+    "returns_per_role": {
+     "director": 1,
+     "research": 1,
+     "strategy": 1
+    },
+    "needs_edit": 3,
+    "returns": {
+     "c3_skills_director": [
+      "79425d94fc56"
+     ],
+     "c3_skills_research": [
+      "9ada0d30d39e"
+     ],
+     "c3_skills_strategy": [
+      "df548f4edeea"
+     ]
+    }
+   },
+   "facts_numbered_as_listed": {
+    "default": true,
+    "cold": true
+   },
+   "cold_calls_with_server_account": 9,
+   "cold_calls_total": 9,
+   "cold_cached_tokens": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cold_prompt_n": [
+    600,
+    883,
+    1048,
+    600,
+    883,
+    1048,
+    600,
+    883,
+    1048
+   ],
+   "cold_prompt_tokens": [
+    600,
+    883,
+    1048,
+    600,
+    883,
+    1048,
+    600,
+    883,
+    1048
+   ],
+   "cold_seconds_per_call": [
+    3.656,
+    4.969,
+    8.062,
+    3.609,
+    5.078,
+    8.0,
+    3.578,
+    5.0,
+    8.297
+   ],
+   "default_seconds_per_call": [
+    3.609,
+    4.89,
+    6.984,
+    2.234,
+    2.765,
+    4.859,
+    2.407,
+    2.75,
+    4.641
+   ],
+   "calls": [
+    {
+     "run": 1,
+     "skill": "director",
+     "seconds": 3.656,
+     "prompt_n": 600,
+     "cached_tokens": 0,
+     "prompt_ms": 1473.161,
+     "predicted_ms": 2134.31,
+     "prompt_tokens": 600,
+     "output_tokens": 58
+    },
+    {
+     "run": 1,
+     "skill": "research",
+     "seconds": 4.969,
+     "prompt_n": 883,
+     "cached_tokens": 0,
+     "prompt_ms": 2154.077,
+     "predicted_ms": 2733.018,
+     "prompt_tokens": 883,
+     "output_tokens": 93
+    },
+    {
+     "run": 1,
+     "skill": "strategy",
+     "seconds": 8.062,
+     "prompt_n": 1048,
+     "cached_tokens": 0,
+     "prompt_ms": 2572.298,
+     "predicted_ms": 5414.249,
+     "prompt_tokens": 1048,
+     "output_tokens": 183
+    },
+    {
+     "run": 2,
+     "skill": "director",
+     "seconds": 3.609,
+     "prompt_n": 600,
+     "cached_tokens": 0,
+     "prompt_ms": 1450.83,
+     "predicted_ms": 2090.031,
+     "prompt_tokens": 600,
+     "output_tokens": 58
+    },
+    {
+     "run": 2,
+     "skill": "research",
+     "seconds": 5.078,
+     "prompt_n": 883,
+     "cached_tokens": 0,
+     "prompt_ms": 2178.522,
+     "predicted_ms": 2865.347,
+     "prompt_tokens": 883,
+     "output_tokens": 93
+    },
+    {
+     "run": 2,
+     "skill": "strategy",
+     "seconds": 8.0,
+     "prompt_n": 1048,
+     "cached_tokens": 0,
+     "prompt_ms": 2607.593,
+     "predicted_ms": 5346.197,
+     "prompt_tokens": 1048,
+     "output_tokens": 183
+    },
+    {
+     "run": 3,
+     "skill": "director",
+     "seconds": 3.578,
+     "prompt_n": 600,
+     "cached_tokens": 0,
+     "prompt_ms": 1454.865,
+     "predicted_ms": 2062.7,
+     "prompt_tokens": 600,
+     "output_tokens": 58
+    },
+    {
+     "run": 3,
+     "skill": "research",
+     "seconds": 5.0,
+     "prompt_n": 883,
+     "cached_tokens": 0,
+     "prompt_ms": 2180.336,
+     "predicted_ms": 2764.262,
+     "prompt_tokens": 883,
+     "output_tokens": 93
+    },
+    {
+     "run": 3,
+     "skill": "strategy",
+     "seconds": 8.297,
+     "prompt_n": 1048,
+     "cached_tokens": 0,
+     "prompt_ms": 2573.803,
+     "predicted_ms": 5655.975,
+     "prompt_tokens": 1048,
+     "output_tokens": 183
+    }
+   ]
+  },
+  "agency-01": {
+   "default": {
+    "runs": 3,
+    "completed": 3,
+    "input_versions": [
+     1,
+     1,
+     2
+    ],
+    "one_input_version": false,
+    "identical_returns": false,
+    "returns_per_role": {
+     "director": 1,
+     "research": 2,
+     "strategy": 2
+    },
+    "needs_edit": 3
+   },
+   "cold": {
+    "runs": 3,
+    "completed": 3,
+    "input_versions": [
+     1,
+     1,
+     1
+    ],
+    "one_input_version": true,
+    "identical_returns": true,
+    "returns_per_role": {
+     "director": 1,
+     "research": 1,
+     "strategy": 1
+    },
+    "needs_edit": 3,
+    "returns": {
+     "c3_skills_director": [
+      "79425d94fc56"
+     ],
+     "c3_skills_research": [
+      "6e787f8889e7"
+     ],
+     "c3_skills_strategy": [
+      "dd76c6c9fe59"
+     ]
+    }
+   },
+   "facts_numbered_as_listed": {
+    "default": true,
+    "cold": true
+   },
+   "cold_calls_with_server_account": 9,
+   "cold_calls_total": 9,
+   "cold_cached_tokens": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cold_prompt_n": [
+    616,
+    900,
+    1071,
+    616,
+    900,
+    1071,
+    616,
+    900,
+    1071
+   ],
+   "cold_prompt_tokens": [
+    616,
+    900,
+    1071,
+    616,
+    900,
+    1071,
+    616,
+    900,
+    1071
+   ],
+   "cold_seconds_per_call": [
+    3.828,
+    5.031,
+    7.75,
+    3.938,
+    5.063,
+    7.719,
+    3.734,
+    5.047,
+    7.813
+   ],
+   "default_seconds_per_call": [
+    3.828,
+    4.828,
+    7.422,
+    2.484,
+    2.859,
+    7.296,
+    2.454,
+    2.843,
+    6.812
+   ],
+   "calls": [
+    {
+     "run": 1,
+     "skill": "director",
+     "seconds": 3.828,
+     "prompt_n": 616,
+     "cached_tokens": 0,
+     "prompt_ms": 1501.846,
+     "predicted_ms": 2270.278,
+     "prompt_tokens": 616,
+     "output_tokens": 62
+    },
+    {
+     "run": 1,
+     "skill": "research",
+     "seconds": 5.031,
+     "prompt_n": 900,
+     "cached_tokens": 0,
+     "prompt_ms": 2207.462,
+     "predicted_ms": 2787.126,
+     "prompt_tokens": 900,
+     "output_tokens": 96
+    },
+    {
+     "run": 1,
+     "skill": "strategy",
+     "seconds": 7.75,
+     "prompt_n": 1071,
+     "cached_tokens": 0,
+     "prompt_ms": 2638.411,
+     "predicted_ms": 5038.267,
+     "prompt_tokens": 1071,
+     "output_tokens": 169
+    },
+    {
+     "run": 2,
+     "skill": "director",
+     "seconds": 3.938,
+     "prompt_n": 616,
+     "cached_tokens": 0,
+     "prompt_ms": 1520.162,
+     "predicted_ms": 2342.471,
+     "prompt_tokens": 616,
+     "output_tokens": 62
+    },
+    {
+     "run": 2,
+     "skill": "research",
+     "seconds": 5.063,
+     "prompt_n": 900,
+     "cached_tokens": 0,
+     "prompt_ms": 2220.315,
+     "predicted_ms": 2783.456,
+     "prompt_tokens": 900,
+     "output_tokens": 96
+    },
+    {
+     "run": 2,
+     "skill": "strategy",
+     "seconds": 7.719,
+     "prompt_n": 1071,
+     "cached_tokens": 0,
+     "prompt_ms": 2657.3,
+     "predicted_ms": 5009.788,
+     "prompt_tokens": 1071,
+     "output_tokens": 169
+    },
+    {
+     "run": 3,
+     "skill": "director",
+     "seconds": 3.734,
+     "prompt_n": 616,
+     "cached_tokens": 0,
+     "prompt_ms": 1486.201,
+     "predicted_ms": 2199.262,
+     "prompt_tokens": 616,
+     "output_tokens": 62
+    },
+    {
+     "run": 3,
+     "skill": "research",
+     "seconds": 5.047,
+     "prompt_n": 900,
+     "cached_tokens": 0,
+     "prompt_ms": 2191.811,
+     "predicted_ms": 2799.82,
+     "prompt_tokens": 900,
+     "output_tokens": 96
+    },
+    {
+     "run": 3,
+     "skill": "strategy",
+     "seconds": 7.813,
+     "prompt_n": 1071,
+     "cached_tokens": 0,
+     "prompt_ms": 2659.149,
+     "predicted_ms": 5114.612,
+     "prompt_tokens": 1071,
+     "output_tokens": 169
+    }
+   ]
+  }
+ },
+ "frozen_briefs": {
+  "v2-01": {
+   "default": {
+    "runs": 3,
+    "completed": 3,
+    "input_versions": [
+     1,
+     1,
+     1
+    ],
+    "one_input_version": true,
+    "identical_returns": false,
+    "returns_per_role": {
+     "director": 1,
+     "research": 1,
+     "strategy": 2
+    },
+    "needs_edit": 3
+   },
+   "cold": {
+    "runs": 3,
+    "completed": 3,
+    "input_versions": [
+     1,
+     1,
+     1
+    ],
+    "one_input_version": true,
+    "identical_returns": true,
+    "returns_per_role": {
+     "director": 1,
+     "research": 1,
+     "strategy": 1
+    },
+    "needs_edit": 3,
+    "returns": {
+     "c3_skills_director": [
+      "79425d94fc56"
+     ],
+     "c3_skills_research": [
+      "52845750add7"
+     ],
+     "c3_skills_strategy": [
+      "ec0f75f75d88"
+     ]
+    }
+   },
+   "facts_numbered_as_listed": {
+    "default": null,
+    "cold": null
+   },
+   "cold_calls_with_server_account": 9,
+   "cold_calls_total": 9,
+   "cold_cached_tokens": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cold_prompt_n": [
+    583,
+    862,
+    1020,
+    583,
+    862,
+    1020,
+    583,
+    862,
+    1020
+   ],
+   "cold_prompt_tokens": [
+    583,
+    862,
+    1020,
+    583,
+    862,
+    1020,
+    583,
+    862,
+    1020
+   ],
+   "cold_seconds_per_call": [
+    3.859,
+    4.937,
+    8.813,
+    3.687,
+    4.922,
+    8.453,
+    3.765,
+    5.031,
+    8.656
+   ],
+   "default_seconds_per_call": [
+    3.64,
+    5.062,
+    8.344,
+    2.265,
+    2.89,
+    5.828,
+    2.172,
+    2.891,
+    5.328
+   ],
+   "calls": [
+    {
+     "run": 1,
+     "skill": "director",
+     "seconds": 3.859,
+     "prompt_n": 583,
+     "cached_tokens": 0,
+     "prompt_ms": 1471.771,
+     "predicted_ms": 2287.974,
+     "prompt_tokens": 583,
+     "output_tokens": 62
+    },
+    {
+     "run": 1,
+     "skill": "research",
+     "seconds": 4.937,
+     "prompt_n": 862,
+     "cached_tokens": 0,
+     "prompt_ms": 2102.993,
+     "predicted_ms": 2714.929,
+     "prompt_tokens": 862,
+     "output_tokens": 94
+    },
+    {
+     "run": 1,
+     "skill": "strategy",
+     "seconds": 8.813,
+     "prompt_n": 1020,
+     "cached_tokens": 0,
+     "prompt_ms": 2510.692,
+     "predicted_ms": 6212.416,
+     "prompt_tokens": 1020,
+     "output_tokens": 189
+    },
+    {
+     "run": 2,
+     "skill": "director",
+     "seconds": 3.687,
+     "prompt_n": 583,
+     "cached_tokens": 0,
+     "prompt_ms": 1420.434,
+     "predicted_ms": 2206.099,
+     "prompt_tokens": 583,
+     "output_tokens": 62
+    },
+    {
+     "run": 2,
+     "skill": "research",
+     "seconds": 4.922,
+     "prompt_n": 862,
+     "cached_tokens": 0,
+     "prompt_ms": 2104.901,
+     "predicted_ms": 2783.843,
+     "prompt_tokens": 862,
+     "output_tokens": 94
+    },
+    {
+     "run": 2,
+     "skill": "strategy",
+     "seconds": 8.453,
+     "prompt_n": 1020,
+     "cached_tokens": 0,
+     "prompt_ms": 2504.998,
+     "predicted_ms": 5902.928,
+     "prompt_tokens": 1020,
+     "output_tokens": 189
+    },
+    {
+     "run": 3,
+     "skill": "director",
+     "seconds": 3.765,
+     "prompt_n": 583,
+     "cached_tokens": 0,
+     "prompt_ms": 1429.413,
+     "predicted_ms": 2290.637,
+     "prompt_tokens": 583,
+     "output_tokens": 62
+    },
+    {
+     "run": 3,
+     "skill": "research",
+     "seconds": 5.031,
+     "prompt_n": 862,
+     "cached_tokens": 0,
+     "prompt_ms": 2155.734,
+     "predicted_ms": 2820.223,
+     "prompt_tokens": 862,
+     "output_tokens": 94
+    },
+    {
+     "run": 3,
+     "skill": "strategy",
+     "seconds": 8.656,
+     "prompt_n": 1020,
+     "cached_tokens": 0,
+     "prompt_ms": 2521.175,
+     "predicted_ms": 6094.339,
+     "prompt_tokens": 1020,
+     "output_tokens": 189
+    }
+   ]
+  },
+  "v2-03": {
+   "default": {
+    "runs": 3,
+    "completed": 3,
+    "input_versions": [
+     1,
+     1,
+     1
+    ],
+    "one_input_version": true,
+    "identical_returns": false,
+    "returns_per_role": {
+     "director": 1,
+     "research": 1,
+     "strategy": 2
+    },
+    "needs_edit": 3
+   },
+   "cold": {
+    "runs": 3,
+    "completed": 3,
+    "input_versions": [
+     1,
+     1,
+     1
+    ],
+    "one_input_version": true,
+    "identical_returns": true,
+    "returns_per_role": {
+     "director": 1,
+     "research": 1,
+     "strategy": 1
+    },
+    "needs_edit": 3,
+    "returns": {
+     "c3_skills_director": [
+      "79425d94fc56"
+     ],
+     "c3_skills_research": [
+      "a15ea12dc71d"
+     ],
+     "c3_skills_strategy": [
+      "b58cc8978dc4"
+     ]
+    }
+   },
+   "facts_numbered_as_listed": {
+    "default": null,
+    "cold": null
+   },
+   "cold_calls_with_server_account": 9,
+   "cold_calls_total": 9,
+   "cold_cached_tokens": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cold_prompt_n": [
+    578,
+    870,
+    1031,
+    578,
+    870,
+    1031,
+    578,
+    870,
+    1031
+   ],
+   "cold_prompt_tokens": [
+    578,
+    870,
+    1031,
+    578,
+    870,
+    1031,
+    578,
+    870,
+    1031
+   ],
+   "cold_seconds_per_call": [
+    3.61,
+    5.219,
+    7.578,
+    3.438,
+    5.188,
+    7.046,
+    3.516,
+    5.109,
+    7.265
+   ],
+   "default_seconds_per_call": [
+    3.406,
+    4.906,
+    7.109,
+    2.25,
+    3.015,
+    5.969,
+    2.203,
+    3.11,
+    6.188
+   ],
+   "calls": [
+    {
+     "run": 1,
+     "skill": "director",
+     "seconds": 3.61,
+     "prompt_n": 578,
+     "cached_tokens": 0,
+     "prompt_ms": 1427.708,
+     "predicted_ms": 2093.894,
+     "prompt_tokens": 578,
+     "output_tokens": 58
+    },
+    {
+     "run": 1,
+     "skill": "research",
+     "seconds": 5.219,
+     "prompt_n": 870,
+     "cached_tokens": 0,
+     "prompt_ms": 2199.65,
+     "predicted_ms": 2929.551,
+     "prompt_tokens": 870,
+     "output_tokens": 98
+    },
+    {
+     "run": 1,
+     "skill": "strategy",
+     "seconds": 7.578,
+     "prompt_n": 1031,
+     "cached_tokens": 0,
+     "prompt_ms": 2574.935,
+     "predicted_ms": 4899.33,
+     "prompt_tokens": 1031,
+     "output_tokens": 145
+    },
+    {
+     "run": 2,
+     "skill": "director",
+     "seconds": 3.438,
+     "prompt_n": 578,
+     "cached_tokens": 0,
+     "prompt_ms": 1415.133,
+     "predicted_ms": 1971.209,
+     "prompt_tokens": 578,
+     "output_tokens": 58
+    },
+    {
+     "run": 2,
+     "skill": "research",
+     "seconds": 5.188,
+     "prompt_n": 870,
+     "cached_tokens": 0,
+     "prompt_ms": 2110.109,
+     "predicted_ms": 2966.762,
+     "prompt_tokens": 870,
+     "output_tokens": 98
+    },
+    {
+     "run": 2,
+     "skill": "strategy",
+     "seconds": 7.046,
+     "prompt_n": 1031,
+     "cached_tokens": 0,
+     "prompt_ms": 2507.929,
+     "predicted_ms": 4464.737,
+     "prompt_tokens": 1031,
+     "output_tokens": 145
+    },
+    {
+     "run": 3,
+     "skill": "director",
+     "seconds": 3.516,
+     "prompt_n": 578,
+     "cached_tokens": 0,
+     "prompt_ms": 1450.528,
+     "predicted_ms": 2037.986,
+     "prompt_tokens": 578,
+     "output_tokens": 58
+    },
+    {
+     "run": 3,
+     "skill": "research",
+     "seconds": 5.109,
+     "prompt_n": 870,
+     "cached_tokens": 0,
+     "prompt_ms": 2136.646,
+     "predicted_ms": 2916.929,
+     "prompt_tokens": 870,
+     "output_tokens": 98
+    },
+    {
+     "run": 3,
+     "skill": "strategy",
+     "seconds": 7.265,
+     "prompt_n": 1031,
+     "cached_tokens": 0,
+     "prompt_ms": 2542.348,
+     "predicted_ms": 4676.794,
+     "prompt_tokens": 1031,
+     "output_tokens": 145
+    }
+   ]
+  },
+  "v2-05": {
+   "default": {
+    "runs": 3,
+    "completed": 3,
+    "input_versions": [
+     1,
+     1,
+     1
+    ],
+    "one_input_version": true,
+    "identical_returns": false,
+    "returns_per_role": {
+     "director": 1,
+     "research": 1,
+     "strategy": 2
+    },
+    "needs_edit": 3
+   },
+   "cold": {
+    "runs": 3,
+    "completed": 3,
+    "input_versions": [
+     1,
+     1,
+     1
+    ],
+    "one_input_version": true,
+    "identical_returns": true,
+    "returns_per_role": {
+     "director": 1,
+     "research": 1,
+     "strategy": 1
+    },
+    "needs_edit": 3,
+    "returns": {
+     "c3_skills_director": [
+      "79425d94fc56"
+     ],
+     "c3_skills_research": [
+      "dd7ac6b80ea8"
+     ],
+     "c3_skills_strategy": [
+      "07382b8e6082"
+     ]
+    }
+   },
+   "facts_numbered_as_listed": {
+    "default": null,
+    "cold": null
+   },
+   "cold_calls_with_server_account": 9,
+   "cold_calls_total": 9,
+   "cold_cached_tokens": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cold_prompt_n": [
+    579,
+    873,
+    1036,
+    579,
+    873,
+    1036,
+    579,
+    873,
+    1036
+   ],
+   "cold_prompt_tokens": [
+    579,
+    873,
+    1036,
+    579,
+    873,
+    1036,
+    579,
+    873,
+    1036
+   ],
+   "cold_seconds_per_call": [
+    3.938,
+    5.438,
+    7.0,
+    3.719,
+    5.031,
+    7.375,
+    3.703,
+    5.156,
+    7.063
+   ],
+   "default_seconds_per_call": [
+    3.578,
+    4.938,
+    6.922,
+    2.391,
+    2.922,
+    4.797,
+    2.313,
+    2.922,
+    4.891
+   ],
+   "calls": [
+    {
+     "run": 1,
+     "skill": "director",
+     "seconds": 3.938,
+     "prompt_n": 579,
+     "cached_tokens": 0,
+     "prompt_ms": 1436.45,
+     "predicted_ms": 2413.54,
+     "prompt_tokens": 579,
+     "output_tokens": 63
+    },
+    {
+     "run": 1,
+     "skill": "research",
+     "seconds": 5.438,
+     "prompt_n": 873,
+     "cached_tokens": 0,
+     "prompt_ms": 2146.278,
+     "predicted_ms": 3172.749,
+     "prompt_tokens": 873,
+     "output_tokens": 99
+    },
+    {
+     "run": 1,
+     "skill": "strategy",
+     "seconds": 7.0,
+     "prompt_n": 1036,
+     "cached_tokens": 0,
+     "prompt_ms": 2573.316,
+     "predicted_ms": 4387.844,
+     "prompt_tokens": 1036,
+     "output_tokens": 150
+    },
+    {
+     "run": 2,
+     "skill": "director",
+     "seconds": 3.719,
+     "prompt_n": 579,
+     "cached_tokens": 0,
+     "prompt_ms": 1439.201,
+     "predicted_ms": 2225.848,
+     "prompt_tokens": 579,
+     "output_tokens": 63
+    },
+    {
+     "run": 2,
+     "skill": "research",
+     "seconds": 5.031,
+     "prompt_n": 873,
+     "cached_tokens": 0,
+     "prompt_ms": 2149.415,
+     "predicted_ms": 2841.514,
+     "prompt_tokens": 873,
+     "output_tokens": 99
+    },
+    {
+     "run": 2,
+     "skill": "strategy",
+     "seconds": 7.375,
+     "prompt_n": 1036,
+     "cached_tokens": 0,
+     "prompt_ms": 2533.93,
+     "predicted_ms": 4796.902,
+     "prompt_tokens": 1036,
+     "output_tokens": 150
+    },
+    {
+     "run": 3,
+     "skill": "director",
+     "seconds": 3.703,
+     "prompt_n": 579,
+     "cached_tokens": 0,
+     "prompt_ms": 1423.242,
+     "predicted_ms": 2251.906,
+     "prompt_tokens": 579,
+     "output_tokens": 63
+    },
+    {
+     "run": 3,
+     "skill": "research",
+     "seconds": 5.156,
+     "prompt_n": 873,
+     "cached_tokens": 0,
+     "prompt_ms": 2144.628,
+     "predicted_ms": 2969.652,
+     "prompt_tokens": 873,
+     "output_tokens": 99
+    },
+    {
+     "run": 3,
+     "skill": "strategy",
+     "seconds": 7.063,
+     "prompt_n": 1036,
+     "cached_tokens": 0,
+     "prompt_ms": 2560.814,
+     "predicted_ms": 4440.824,
+     "prompt_tokens": 1036,
+     "output_tokens": 150
+    }
+   ]
+  },
+  "v2-07": {
+   "default": {
+    "runs": 3,
+    "completed": 3,
+    "input_versions": [
+     1,
+     1,
+     2
+    ],
+    "one_input_version": false,
+    "identical_returns": false,
+    "returns_per_role": {
+     "director": 1,
+     "research": 2,
+     "strategy": 3
+    },
+    "needs_edit": 3
+   },
+   "cold": {
+    "runs": 3,
+    "completed": 3,
+    "input_versions": [
+     1,
+     1,
+     1
+    ],
+    "one_input_version": true,
+    "identical_returns": true,
+    "returns_per_role": {
+     "director": 1,
+     "research": 1,
+     "strategy": 1
+    },
+    "needs_edit": 3,
+    "returns": {
+     "c3_skills_director": [
+      "79425d94fc56"
+     ],
+     "c3_skills_research": [
+      "9630147fb7ed"
+     ],
+     "c3_skills_strategy": [
+      "9544eb4948b5"
+     ]
+    }
+   },
+   "facts_numbered_as_listed": {
+    "default": null,
+    "cold": null
+   },
+   "cold_calls_with_server_account": 9,
+   "cold_calls_total": 9,
+   "cold_cached_tokens": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cold_prompt_n": [
+    576,
+    870,
+    1031,
+    576,
+    870,
+    1031,
+    576,
+    870,
+    1031
+   ],
+   "cold_prompt_tokens": [
+    576,
+    870,
+    1031,
+    576,
+    870,
+    1031,
+    576,
+    870,
+    1031
+   ],
+   "cold_seconds_per_call": [
+    3.812,
+    5.453,
+    8.938,
+    3.859,
+    5.266,
+    8.86,
+    3.766,
+    5.125,
+    8.89
+   ],
+   "default_seconds_per_call": [
+    3.704,
+    5.281,
+    9.344,
+    2.5,
+    3.125,
+    5.218,
+    2.36,
+    3.203,
+    4.796
+   ],
+   "calls": [
+    {
+     "run": 1,
+     "skill": "director",
+     "seconds": 3.812,
+     "prompt_n": 576,
+     "cached_tokens": 0,
+     "prompt_ms": 1399.131,
+     "predicted_ms": 2309.495,
+     "prompt_tokens": 576,
+     "output_tokens": 64
+    },
+    {
+     "run": 1,
+     "skill": "research",
+     "seconds": 5.453,
+     "prompt_n": 870,
+     "cached_tokens": 0,
+     "prompt_ms": 2116.429,
+     "predicted_ms": 3228.453,
+     "prompt_tokens": 870,
+     "output_tokens": 105
+    },
+    {
+     "run": 1,
+     "skill": "strategy",
+     "seconds": 8.938,
+     "prompt_n": 1031,
+     "cached_tokens": 0,
+     "prompt_ms": 2519.914,
+     "predicted_ms": 6311.157,
+     "prompt_tokens": 1031,
+     "output_tokens": 213
+    },
+    {
+     "run": 2,
+     "skill": "director",
+     "seconds": 3.859,
+     "prompt_n": 576,
+     "cached_tokens": 0,
+     "prompt_ms": 1383.156,
+     "predicted_ms": 2400.131,
+     "prompt_tokens": 576,
+     "output_tokens": 64
+    },
+    {
+     "run": 2,
+     "skill": "research",
+     "seconds": 5.266,
+     "prompt_n": 870,
+     "cached_tokens": 0,
+     "prompt_ms": 2108.984,
+     "predicted_ms": 3117.646,
+     "prompt_tokens": 870,
+     "output_tokens": 105
+    },
+    {
+     "run": 2,
+     "skill": "strategy",
+     "seconds": 8.86,
+     "prompt_n": 1031,
+     "cached_tokens": 0,
+     "prompt_ms": 2529.909,
+     "predicted_ms": 6279.566,
+     "prompt_tokens": 1031,
+     "output_tokens": 213
+    },
+    {
+     "run": 3,
+     "skill": "director",
+     "seconds": 3.766,
+     "prompt_n": 576,
+     "cached_tokens": 0,
+     "prompt_ms": 1386.634,
+     "predicted_ms": 2298.518,
+     "prompt_tokens": 576,
+     "output_tokens": 64
+    },
+    {
+     "run": 3,
+     "skill": "research",
+     "seconds": 5.125,
+     "prompt_n": 870,
+     "cached_tokens": 0,
+     "prompt_ms": 2120.254,
+     "predicted_ms": 2969.537,
+     "prompt_tokens": 870,
+     "output_tokens": 105
+    },
+    {
+     "run": 3,
+     "skill": "strategy",
+     "seconds": 8.89,
+     "prompt_n": 1031,
+     "cached_tokens": 0,
+     "prompt_ms": 2533.697,
+     "predicted_ms": 6317.75,
+     "prompt_tokens": 1031,
+     "output_tokens": 213
+    }
+   ]
+  },
+  "v2-09": {
+   "default": {
+    "runs": 3,
+    "completed": 3,
+    "input_versions": [
+     1,
+     1,
+     1
+    ],
+    "one_input_version": true,
+    "identical_returns": true,
+    "returns_per_role": {
+     "director": 1,
+     "research": 1,
+     "strategy": 1
+    },
+    "needs_edit": 3
+   },
+   "cold": {
+    "runs": 3,
+    "completed": 3,
+    "input_versions": [
+     1,
+     1,
+     1
+    ],
+    "one_input_version": true,
+    "identical_returns": true,
+    "returns_per_role": {
+     "director": 1,
+     "research": 1,
+     "strategy": 1
+    },
+    "needs_edit": 3,
+    "returns": {
+     "c3_skills_director": [
+      "79425d94fc56"
+     ],
+     "c3_skills_research": [
+      "d80e40212224"
+     ],
+     "c3_skills_strategy": [
+      "3b19c3fb2d6b"
+     ]
+    }
+   },
+   "facts_numbered_as_listed": {
+    "default": null,
+    "cold": null
+   },
+   "cold_calls_with_server_account": 9,
+   "cold_calls_total": 9,
+   "cold_cached_tokens": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cold_prompt_n": [
+    579,
+    866,
+    1033,
+    579,
+    866,
+    1033,
+    579,
+    866,
+    1033
+   ],
+   "cold_prompt_tokens": [
+    579,
+    866,
+    1033,
+    579,
+    866,
+    1033,
+    579,
+    866,
+    1033
+   ],
+   "cold_seconds_per_call": [
+    3.641,
+    5.266,
+    7.125,
+    3.735,
+    5.234,
+    7.062,
+    3.703,
+    5.109,
+    7.109
+   ],
+   "default_seconds_per_call": [
+    3.516,
+    5.125,
+    7.75,
+    2.25,
+    3.282,
+    5.735,
+    2.297,
+    3.078,
+    5.422
+   ],
+   "calls": [
+    {
+     "run": 1,
+     "skill": "director",
+     "seconds": 3.641,
+     "prompt_n": 579,
+     "cached_tokens": 0,
+     "prompt_ms": 1412.572,
+     "predicted_ms": 2135.373,
+     "prompt_tokens": 579,
+     "output_tokens": 61
+    },
+    {
+     "run": 1,
+     "skill": "research",
+     "seconds": 5.266,
+     "prompt_n": 866,
+     "cached_tokens": 0,
+     "prompt_ms": 2177.267,
+     "predicted_ms": 3012.013,
+     "prompt_tokens": 866,
+     "output_tokens": 105
+    },
+    {
+     "run": 1,
+     "skill": "strategy",
+     "seconds": 7.125,
+     "prompt_n": 1033,
+     "cached_tokens": 0,
+     "prompt_ms": 2574.483,
+     "predicted_ms": 4477.155,
+     "prompt_tokens": 1033,
+     "output_tokens": 150
+    },
+    {
+     "run": 2,
+     "skill": "director",
+     "seconds": 3.735,
+     "prompt_n": 579,
+     "cached_tokens": 0,
+     "prompt_ms": 1414.501,
+     "predicted_ms": 2272.784,
+     "prompt_tokens": 579,
+     "output_tokens": 61
+    },
+    {
+     "run": 2,
+     "skill": "research",
+     "seconds": 5.234,
+     "prompt_n": 866,
+     "cached_tokens": 0,
+     "prompt_ms": 2119.838,
+     "predicted_ms": 3050.791,
+     "prompt_tokens": 866,
+     "output_tokens": 105
+    },
+    {
+     "run": 2,
+     "skill": "strategy",
+     "seconds": 7.062,
+     "prompt_n": 1033,
+     "cached_tokens": 0,
+     "prompt_ms": 2542.993,
+     "predicted_ms": 4488.065,
+     "prompt_tokens": 1033,
+     "output_tokens": 150
+    },
+    {
+     "run": 3,
+     "skill": "director",
+     "seconds": 3.703,
+     "prompt_n": 579,
+     "cached_tokens": 0,
+     "prompt_ms": 1430.837,
+     "predicted_ms": 2216.655,
+     "prompt_tokens": 579,
+     "output_tokens": 61
+    },
+    {
+     "run": 3,
+     "skill": "research",
+     "seconds": 5.109,
+     "prompt_n": 866,
+     "cached_tokens": 0,
+     "prompt_ms": 2131.703,
+     "predicted_ms": 2944.206,
+     "prompt_tokens": 866,
+     "output_tokens": 105
+    },
+    {
+     "run": 3,
+     "skill": "strategy",
+     "seconds": 7.109,
+     "prompt_n": 1033,
+     "cached_tokens": 0,
+     "prompt_ms": 2528.707,
+     "predicted_ms": 4551.623,
+     "prompt_tokens": 1033,
+     "output_tokens": 150
+    }
+   ]
+  }
+ },
+ "cross_session_cold_returns": {
+  "director": {
+   "replay_returns": [
+    "79425d94fc56"
+   ],
+   "journey_returns": [
+    "79425d94fc56"
+   ],
+   "same": true,
+   "same_request_as_default_state": true
+  },
+  "research": {
+   "replay_returns": [
+    "c7a6b64f6837"
+   ],
+   "journey_returns": [
+    "177950fa56ec"
+   ],
+   "same": false,
+   "same_request_as_default_state": true
+  }
+ },
+ "totals": {
+  "default": {
+   "runs": 9,
+   "completed": 9,
+   "attempts": 27,
+   "failed_attempts": 0,
+   "needs_edit": 9,
+   "tokens_in": 22966,
+   "tokens_out": 3059,
+   "repeated_issues": 15,
+   "fields_equal_to_studio": 45,
+   "seconds_per_call": {
+    "n": 27,
+    "min": 2.234,
+    "mean": 4.294,
+    "max": 8.844
+   },
+   "seconds_per_run": {
+    "n": 9,
+    "min": 9.798,
+    "mean": 12.883,
+    "max": 17.735
+   },
+   "briefs_with_one_input_version": 1,
+   "briefs_with_identical_returns": 1,
+   "issues_by_field": {
+    "measurement.test_hypothesis": 7,
+    "strategy.positioning": 1,
+    "strategy.rationale": 7
+   },
+   "findings_by_outcome": {
+    "contradiction": 7,
+    "editorial": 36,
+    "needs_correction": 8,
+    "unresolved": 41,
+    "verified": 63
+   }
+  },
+  "cold": {
+   "runs": 9,
+   "completed": 9,
+   "attempts": 27,
+   "failed_attempts": 0,
+   "needs_edit": 9,
+   "tokens_in": 22962,
+   "tokens_out": 3069,
+   "repeated_issues": 21,
+   "fields_equal_to_studio": 45,
+   "seconds_per_call": {
+    "n": 27,
+    "min": 3.578,
+    "mean": 5.733,
+    "max": 9.39
+   },
+   "seconds_per_run": {
+    "n": 9,
+    "min": 16.594,
+    "mean": 17.2,
+    "max": 18.39
+   },
+   "briefs_with_one_input_version": 3,
+   "briefs_with_identical_returns": 3,
+   "issues_by_field": {
+    "measurement.test_hypothesis": 9,
+    "strategy.positioning": 3,
+    "strategy.rationale": 9
+   },
+   "findings_by_outcome": {
+    "contradiction": 3,
+    "editorial": 36,
+    "needs_correction": 6,
+    "unresolved": 45,
+    "verified": 63
+   }
+  }
+ },
+ "frozen_totals": {
+  "default": {
+   "runs": 15,
+   "completed": 15,
+   "attempts": 45,
+   "failed_attempts": 0,
+   "needs_edit": 15,
+   "tokens_in": 37165,
+   "tokens_out": 5016,
+   "repeated_issues": 23,
+   "fields_equal_to_studio": 78,
+   "seconds_per_call": {
+    "n": 45,
+    "min": 2.172,
+    "mean": 4.227,
+    "max": 9.344
+   },
+   "seconds_per_run": {
+    "n": 15,
+    "min": 10.11,
+    "mean": 12.682,
+    "max": 18.329
+   },
+   "briefs_with_one_input_version": 4,
+   "briefs_with_identical_returns": 1,
+   "issues_by_field": {
+    "measurement.test_hypothesis": 13,
+    "strategy.rationale": 10
+   },
+   "findings_by_outcome": {
+    "contradiction": 2,
+    "editorial": 63,
+    "needs_correction": 8,
+    "unresolved": 77,
+    "verified": 105
+   }
+  },
+  "cold": {
+   "runs": 15,
+   "completed": 15,
+   "attempts": 45,
+   "failed_attempts": 0,
+   "needs_edit": 15,
+   "tokens_in": 37161,
+   "tokens_out": 4968,
+   "repeated_issues": 24,
+   "fields_equal_to_studio": 78,
+   "seconds_per_call": {
+    "n": 45,
+    "min": 3.438,
+    "mean": 5.566,
+    "max": 8.938
+   },
+   "seconds_per_run": {
+    "n": 15,
+    "min": 15.672,
+    "mean": 16.698,
+    "max": 18.203
+   },
+   "briefs_with_one_input_version": 5,
+   "briefs_with_identical_returns": 5,
+   "issues_by_field": {
+    "measurement.test_hypothesis": 12,
+    "strategy.positioning": 3,
+    "strategy.rationale": 9
+   },
+   "findings_by_outcome": {
+    "editorial": 63,
+    "needs_correction": 9,
+    "unresolved": 84,
+    "verified": 108
+   }
+  }
+ },
+ "all_totals": {
+  "default": {
+   "runs": 24,
+   "completed": 24,
+   "attempts": 72,
+   "failed_attempts": 0,
+   "needs_edit": 24,
+   "tokens_in": 60131,
+   "tokens_out": 8075,
+   "repeated_issues": 38,
+   "fields_equal_to_studio": 123,
+   "seconds_per_call": {
+    "n": 72,
+    "min": 2.172,
+    "mean": 4.253,
+    "max": 9.344
+   },
+   "seconds_per_run": {
+    "n": 24,
+    "min": 9.798,
+    "mean": 12.758,
+    "max": 18.329
+   },
+   "briefs_with_one_input_version": 5,
+   "briefs_with_identical_returns": 2,
+   "issues_by_field": {
+    "measurement.test_hypothesis": 20,
+    "strategy.positioning": 1,
+    "strategy.rationale": 17
+   },
+   "findings_by_outcome": {
+    "contradiction": 9,
+    "editorial": 99,
+    "needs_correction": 16,
+    "unresolved": 118,
+    "verified": 168
+   }
+  },
+  "cold": {
+   "runs": 24,
+   "completed": 24,
+   "attempts": 72,
+   "failed_attempts": 0,
+   "needs_edit": 24,
+   "tokens_in": 60123,
+   "tokens_out": 8037,
+   "repeated_issues": 45,
+   "fields_equal_to_studio": 123,
+   "seconds_per_call": {
+    "n": 72,
+    "min": 3.438,
+    "mean": 5.629,
+    "max": 9.39
+   },
+   "seconds_per_run": {
+    "n": 24,
+    "min": 15.672,
+    "mean": 16.886,
+    "max": 18.39
+   },
+   "briefs_with_one_input_version": 8,
+   "briefs_with_identical_returns": 8,
+   "issues_by_field": {
+    "measurement.test_hypothesis": 21,
+    "strategy.positioning": 6,
+    "strategy.rationale": 18
+   },
+   "findings_by_outcome": {
+    "contradiction": 3,
+    "editorial": 99,
+    "needs_correction": 15,
+    "unresolved": 129,
+    "verified": 171
+   }
+  }
+ },
+ "cold_against_first_default_run": {
+  "seller-01:director": {
+   "same_request": true,
+   "same_return": true
+  },
+  "seller-01:research": {
+   "same_request": true,
+   "same_return": true
+  },
+  "seller-01:strategy": {
+   "same_request": true,
+   "same_return": true
+  },
+  "materials-01:director": {
+   "same_request": true,
+   "same_return": true
+  },
+  "materials-01:research": {
+   "same_request": true,
+   "same_return": true
+  },
+  "materials-01:strategy": {
+   "same_request": true,
+   "same_return": false
+  },
+  "agency-01:director": {
+   "same_request": true,
+   "same_return": true
+  },
+  "agency-01:research": {
+   "same_request": true,
+   "same_return": true
+  },
+  "agency-01:strategy": {
+   "same_request": true,
+   "same_return": false
+  },
+  "v2-01:director": {
+   "same_request": true,
+   "same_return": true
+  },
+  "v2-01:research": {
+   "same_request": true,
+   "same_return": true
+  },
+  "v2-01:strategy": {
+   "same_request": true,
+   "same_return": true
+  },
+  "v2-03:director": {
+   "same_request": true,
+   "same_return": true
+  },
+  "v2-03:research": {
+   "same_request": true,
+   "same_return": true
+  },
+  "v2-03:strategy": {
+   "same_request": true,
+   "same_return": false
+  },
+  "v2-05:director": {
+   "same_request": true,
+   "same_return": true
+  },
+  "v2-05:research": {
+   "same_request": true,
+   "same_return": true
+  },
+  "v2-05:strategy": {
+   "same_request": true,
+   "same_return": true
+  },
+  "v2-07:director": {
+   "same_request": true,
+   "same_return": true
+  },
+  "v2-07:research": {
+   "same_request": true,
+   "same_return": true
+  },
+  "v2-07:strategy": {
+   "same_request": true,
+   "same_return": false
+  },
+  "v2-09:director": {
+   "same_request": true,
+   "same_return": true
+  },
+  "v2-09:research": {
+   "same_request": true,
+   "same_return": true
+  },
+  "v2-09:strategy": {
+   "same_request": true,
+   "same_return": true
+  }
+ },
+ "field_order": {
+  "journey_returns_checked": 144,
+  "equal_to_the_application_property_order": 144,
+  "rebuilt_bodies_with_another_property_order": 48,
+  "rebuilt_bodies": 72,
+  "key_order_test": {
+   "same_request_by_canonical_digest": true,
+   "property_order_as_the_application_sends_it": {
+    "director": [
+     "primary_assignment",
+     "secondary_assignment"
+    ],
+    "research": [
+     "segment",
+     "source_ids",
+     "buyer_problem",
+     "evidence_needed",
+     "research_question"
+    ],
+    "strategy": [
+     "rationale",
+     "source_ids",
+     "positioning",
+     "channel_choice",
+     "test_hypothesis",
+     "measurable_action",
+     "measurement_method"
+    ]
+   },
+   "property_order_in_the_rebuilt_bodies": {
+    "director": [
+     "primary_assignment",
+     "secondary_assignment"
+    ],
+    "research": [
+     "research_question",
+     "evidence_needed",
+     "segment",
+     "buyer_problem",
+     "source_ids"
+    ],
+    "strategy": [
+     "positioning",
+     "rationale",
+     "channel_choice",
+     "test_hypothesis",
+     "measurable_action",
+     "measurement_method",
+     "source_ids"
+    ]
+   },
+   "rebuilt_bodies_with_another_property_order_than_the_application": "48 of 72",
+   "field_order_equals_request_order_in_every_known_return": true,
+   "known_returns": [
+    {
+     "role": "c3_skills_director",
+     "key": "seller-01-director-1",
+     "state": "default",
+     "return": "79425d94fc56",
+     "field_order": [
+      "primary_assignment",
+      "secondary_assignment"
+     ],
+     "request_property_order": [
+      "primary_assignment",
+      "secondary_assignment"
+     ],
+     "where": [
+      "journey default run 1"
+     ],
+     "times": 1
+    },
+    {
+     "role": "c3_skills_research",
+     "key": "seller-01-research-1",
+     "state": "default",
+     "return": "177950fa56ec",
+     "field_order": [
+      "segment",
+      "source_ids",
+      "buyer_problem",
+      "evidence_needed",
+      "research_question"
+     ],
+     "request_property_order": [
+      "segment",
+      "source_ids",
+      "buyer_problem",
+      "evidence_needed",
+      "research_question"
+     ],
+     "where": [
+      "journey default run 1"
+     ],
+     "times": 1
+    },
+    {
+     "role": "c3_skills_strategy",
+     "key": "seller-01-strategy-1",
+     "state": "default",
+     "return": "683cf91f8cc5",
+     "field_order": [
+      "rationale",
+      "source_ids",
+      "positioning",
+      "channel_choice",
+      "test_hypothesis",
+      "measurable_action",
+      "measurement_method"
+     ],
+     "request_property_order": [
+      "rationale",
+      "source_ids",
+      "positioning",
+      "channel_choice",
+      "test_hypothesis",
+      "measurable_action",
+      "measurement_method"
+     ],
+     "where": [
+      "journey default run 1"
+     ],
+     "times": 1
+    },
+    {
+     "role": "c3_skills_director",
+     "key": "seller-01-director-2",
+     "state": "default",
+     "return": "79425d94fc56",
+     "field_order": [
+      "primary_assignment",
+      "secondary_assignment"
+     ],
+     "request_property_order": [
+      "primary_assignment",
+      "secondary_assignment"
+     ],
+     "where": [
+      "journey default run 2"
+     ],
+     "times": 1
+    },
+    {
+     "role": "c3_skills_research",
+     "key": "seller-01-research-2",
+     "state": "default",
+     "return": "a48a33bb7df1",
+     "field_order": [
+      "segment",
+      "source_ids",
+      "buyer_problem",
+      "evidence_needed",
+      "research_question"
+     ],
+     "request_property_order": [
+      "segment",
+      "source_ids",
+      "buyer_problem",
+      "evidence_needed",
+      "research_question"
+     ],
+     "where": [
+      "journey default run 2"
+     ],
+     "times": 1
+    },
+    {
+     "role": "c3_skills_strategy",
+     "key": "seller-01-strategy-2",
+     "state": "default",
+     "return": "aa9f8af84d19",
+     "field_order": [
+      "rationale",
+      "source_ids",
+      "positioning",
+      "channel_choice",
+      "test_hypothesis",
+      "measurable_action",
+      "measurement_method"
+     ],
+     "request_property_order": [
+      "rationale",
+      "source_ids",
+      "positioning",
+      "channel_choice",
+      "test_hypothesis",
+      "measurable_action",
+      "measurement_method"
+     ],
+     "where": [
+      "journey default run 2"
+     ],
+     "times": 1
+    },
+    {
+     "role": "c3_skills_director",
+     "key": "seller-01-director-3",
+     "state": "default",
+     "return": "79425d94fc56",
+     "field_order": [
+      "primary_assignment",
+      "secondary_assignment"
+     ],
+     "request_property_order": [
+      "primary_assignment",
+      "secondary_assignment"
+     ],
+     "where": [
+      "journey default run 3"
+     ],
+     "times": 1
+    },
+    {
+     "role": "c3_skills_research",
+     "key": "seller-01-research-3",
+     "state": "default",
+     "return": "a48a33bb7df1",
+     "field_order": [
+      "segment",
+      "source_ids",
+      "buyer_problem",
+      "evidence_needed",
+      "research_question"
+     ],
+     "request_property_order": [
+      "segment",
+      "source_ids",
+      "buyer_problem",
+      "evidence_needed",
+      "research_question"
+     ],
+     "where": [
+      "journey default run 3"
+     ],
+     "times": 1
+    },
+    {
+     "role": "c3_skills_strategy",
+     "key": "seller-01-strategy-3",
+     "state": "default",
+     "return": "5cfd2433e157",
+     "field_order": [
+      "rationale",
+      "source_ids",
+      "positioning",
+      "channel_choice",
+      "test_hypothesis",
+      "measurable_action",
+      "measurement_method"
+     ],
+     "request_property_order": [
+      "rationale",
+      "source_ids",
+      "positioning",
+      "channel_choice",
+      "test_hypothesis",
+      "measurable_action",
+      "measurement_method"
+     ],
+     "where": [
+      "journey default run 3"
+     ],
+     "times": 1
+    },
+    {
+     "role": "c3_skills_director",
+     "key": "seller-01-director-1",
+     "state": "cold",
+     "return": "79425d94fc56",
+     "field_order": [
+      "primary_assignment",
+      "secondary_assignment"
+     ],
+     "request_property_order": [
+      "primary_assignment",
+      "secondary_assignment"
+     ],
+     "where": [
+      "journey cold run 1"
+     ],
+     "times": 1
+    },
+    {
+     "role": "c3_skills_research",
+     "key": "seller-01-research-1",
+     "state": "cold",
+     "return": "177950fa56ec",
+     "field_order": [
+      "segment",
+      "source_ids",
+      "buyer_problem",
+      "evidence_needed",
+      "research_question"
+     ],
+     "request_property_order": [
+      "segment",
+      "source_ids",
+      "buyer_problem",
+      "evidence_needed",
+      "research_question"
+     ],
+     "where": [
+      "journey cold run 1"
+     ],
+     "times": 1
+    },
+    {
+     "role": "c3_skills_strategy",
+     "key": "seller-01-strategy-1",
+     "state": "cold",
+     "return": "683cf91f8cc5",
+     "field_order": [
+      "rationale",
+      "source_ids",
+      "positioning",
+      "channel_choice",
+      "test_hypothesis",
+      "measurable_action",
+      "measurement_method"
+     ],
+     "request_property_order": [
+      "rationale",
+      "source_ids",
+      "positioning",
+      "channel_choice",
+      "test_hypothesis",
+      "measurable_action",
+      "measurement_method"
+     ],
+     "where": [
+      "journey cold run 1"
+     ],
+     "times": 1
+    },
+    {
+     "role": "c3_skills_director",
+     "key": "seller-01-director-2",
+     "state": "cold",
+     "return": "79425d94fc56",
+     "field_order": [
+      "primary_assignment",
+      "secondary_assignment"
+     ],
+     "request_property_order": [
+      "primary_assignment",
+      "secondary_assignment"
+     ],
+     "where": [
+      "journey cold run 2"
+     ],
+     "times": 1
+    },
+    {
+     "role": "c3_skills_research",
+     "key": "seller-01-research-2",
+     "state": "cold",
+     "return": "177950fa56ec",
+     "field_order": [
+      "segment",
+      "source_ids",
+      "buyer_problem",
+      "evidence_needed",
+      "research_question"
+     ],
+     "request_property_order": [
+      "segment",
+      "source_ids",
+      "buyer_problem",
+      "evidence_needed",
+      "research_question"
+     ],
+     "where": [
+      "journey cold run 2"
+     ],
+     "times": 1
+    },
+    {
+     "role": "c3_skills_strategy",
+     "key": "seller-01-strategy-2",
+     "state": "cold",
+     "return": "683cf91f8cc5",
+     "field_order": [
+      "rationale",
+      "source_ids",
+      "positioning",
+      "channel_choice",
+      "test_hypothesis",
+      "measurable_action",
+      "measurement_method"
+     ],
+     "request_property_order": [
+      "rationale",
+      "source_ids",
+      "positioning",
+      "channel_choice",
+      "test_hypothesis",
+      "measurable_action",
+      "measurement_method"
+     ],
+     "where": [
+      "journey cold run 2"
+     ],
+     "times": 1
+    },
+    {
+     "role": "c3_skills_director",
+     "key": "seller-01-director-3",
+     "state": "cold",
+     "return": "79425d94fc56",
+     "field_order": [
+      "primary_assignment",
+      "secondary_assignment"
+     ],
+     "request_property_order": [
+      "primary_assignment",
+      "secondary_assignment"
+     ],
+     "where": [
+      "journey cold run 3"
+     ],
+     "times": 1
+    },
+    {
+     "role": "c3_skills_research",
+     "key": "seller-01-research-3",
+     "state": "cold",
+     "return": "177950fa56ec",
+     "field_order": [
+      "segment",
+      "source_ids",
+      "buyer_problem",
+      "evidence_needed",
+      "research_question"
+     ],
+     "request_property_order": [
+      "segment",
+      "source_ids",
+      "buyer_problem",
+      "evidence_needed",
+      "research_question"
+     ],
+     "where": [
+      "journey cold run 3"
+     ],
+     "times": 1
+    },
+    {
+     "role": "c3_skills_strategy",
+     "key": "seller-01-strategy-3",
+     "state": "cold",
+     "return": "683cf91f8cc5",
+     "field_order": [
+      "rationale",
+      "source_ids",
+      "positioning",
+      "channel_choice",
+      "test_hypothesis",
+      "measurable_action",
+      "measurement_method"
+     ],
+     "request_property_order": [
+      "rationale",
+      "source_ids",
+      "positioning",
+      "channel_choice",
+      "test_hypothesis",
+      "measurable_action",
+      "measurement_method"
+     ],
+     "where": [
+      "journey cold run 3"
+     ],
+     "times": 1
+    },
+    {
+     "role": "c3_skills_research",
+     "key": "seller-01-research-1",
+     "state": "cache on",
+     "return": "ea76da7e2e23",
+     "field_order": [
+      "research_question",
+      "evidence_needed",
+      "segment",
+      "buyer_problem",
+      "source_ids"
+     ],
+     "request_property_order": [
+      "research_question",
+      "evidence_needed",
+      "segment",
+      "buyer_problem",
+      "source_ids"
+     ],
+     "where": [
+      "replay A-verbatim #1",
+      "replay A-verbatim #2",
+      "replay A-verbatim #3",
+      "replay A-verbatim #4",
+      "replay A-verbatim #5",
+      "replay A-verbatim #6",
+      "replay C-interleaved #1"
+     ],
+     "times": 9
+    },
+    {
+     "role": "c3_skills_research",
+     "key": "seller-01-research-1",
+     "state": "cache off",
+     "return": "c7a6b64f6837",
+     "field_order": [
+      "research_question",
+      "evidence_needed",
+      "segment",
+      "buyer_problem",
+      "source_ids"
+     ],
+     "request_property_order": [
+      "research_question",
+      "evidence_needed",
+      "segment",
+      "buyer_problem",
+      "source_ids"
+     ],
+     "where": [
+      "replay B-no-cache #1",
+      "replay B-no-cache #2",
+      "replay B-no-cache #3",
+      "replay B-no-cache #4",
+      "replay B-no-cache #5",
+      "replay B-no-cache #6",
+      "replay F-cold-again #1",
+      "replay F-cold-again #2",
+      "replay F-cold-again #3",
+      "replay F-cold-again #4"
+     ],
+     "times": 10
+    },
+    {
+     "role": "c3_skills_director",
+     "key": "seller-01-director-1",
+     "state": "cache on",
+     "return": "79425d94fc56",
+     "field_order": [
+      "primary_assignment",
+      "secondary_assignment"
+     ],
+     "request_property_order": [
+      "primary_assignment",
+      "secondary_assignment"
+     ],
+     "where": [
+      "replay C-interleaved #1"
+     ],
+     "times": 3
+    },
+    {
+     "role": "c3_skills_strategy",
+     "key": "seller-01-strategy-1",
+     "state": "cache on",
+     "return": "9776fcbceeee",
+     "field_order": [
+      "positioning",
+      "rationale",
+      "channel_choice",
+      "test_hypothesis",
+      "measurable_action",
+      "measurement_method",
+      "source_ids"
+     ],
+     "request_property_order": [
+      "positioning",
+      "rationale",
+      "channel_choice",
+      "test_hypothesis",
+      "measurable_action",
+      "measurement_method",
+      "source_ids"
+     ],
+     "where": [
+      "replay D-strategy-verbatim #1",
+      "replay D-strategy-verbatim #2"
+     ],
+     "times": 2
+    },
+    {
+     "role": "c3_skills_strategy",
+     "key": "seller-01-strategy-1",
+     "state": "cache off",
+     "return": "5537ca25c660",
+     "field_order": [
+      "positioning",
+      "rationale",
+      "channel_choice",
+      "test_hypothesis",
+      "measurable_action",
+      "measurement_method",
+      "source_ids"
+     ],
+     "request_property_order": [
+      "positioning",
+      "rationale",
+      "channel_choice",
+      "test_hypothesis",
+      "measurable_action",
+      "measurement_method",
+      "source_ids"
+     ],
+     "where": [
+      "replay D-strategy-no-cache #1",
+      "replay D-strategy-no-cache #2"
+     ],
+     "times": 2
+    },
+    {
+     "role": "c3_skills_research",
+     "key": "seller-01-research-2",
+     "state": "cache on",
+     "return": "e947f26fd27d",
+     "field_order": [
+      "research_question",
+      "evidence_needed",
+      "segment",
+      "buyer_problem",
+      "source_ids"
+     ],
+     "request_property_order": [
+      "research_question",
+      "evidence_needed",
+      "segment",
+      "buyer_problem",
+      "source_ids"
+     ],
+     "where": [
+      "replay E-research2-verbatim #1",
+      "replay E-research2-verbatim #2"
+     ],
+     "times": 2
+    },
+    {
+     "role": "c3_skills_research",
+     "key": "seller-01-research-2",
+     "state": "cache off",
+     "return": "e947f26fd27d",
+     "field_order": [
+      "research_question",
+      "evidence_needed",
+      "segment",
+      "buyer_problem",
+      "source_ids"
+     ],
+     "request_property_order": [
+      "research_question",
+      "evidence_needed",
+      "segment",
+      "buyer_problem",
+      "source_ids"
+     ],
+     "where": [
+      "replay E-research2-no-cache #1",
+      "replay E-research2-no-cache #2"
+     ],
+     "times": 2
+    }
+   ],
+   "calls": [
+    {
+     "name": "research request, application key order",
+     "key": "seller-01-research-1",
+     "no_cache": true,
+     "request_property_order": [
+      "segment",
+      "source_ids",
+      "buyer_problem",
+      "evidence_needed",
+      "research_question"
+     ],
+     "return": "177950fa56ec",
+     "field_order": [
+      "segment",
+      "source_ids",
+      "buyer_problem",
+      "evidence_needed",
+      "research_question"
+     ],
+     "content": "{\"segment\": \"Huế\", \"source_ids\": [\"F1\", \"F2\"], \"buyer_problem\": \"Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định.\", \"evidence_needed\": \"Khách cần xác nhận mẫu vải nâu trước khi quyết định.\", \"research_question\": \"Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định?\"}",
+     "finish_reason": "stop",
+     "usage": {
+      "completion_tokens": 92,
+      "prompt_tokens": 888,
+      "total_tokens": 980,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      }
+     },
+     "timings": {
+      "cache_n": 0,
+      "prompt_n": 888,
+      "prompt_ms": 2203.695,
+      "prompt_per_token_ms": 2.4816385135135137,
+      "prompt_per_second": 402.95957471428665,
+      "predicted_n": 92,
+      "predicted_ms": 2646.964,
+      "predicted_per_token_ms": 29.087516483516485,
+      "predicted_per_second": 34.37900931028907
+     },
+     "prompt_n": 888,
+     "cached_tokens": 0,
+     "prompt_ms": 2203.695,
+     "predicted_ms": 2646.964,
+     "prompt_tokens": 888,
+     "output_tokens": 92,
+     "seconds": 4.875,
+     "known_places_of_this_return": [
+      "journey cold run 1",
+      "journey cold run 2",
+      "journey cold run 3",
+      "journey default run 1"
+     ]
+    },
+    {
+     "name": "strategy request, application key order",
+     "key": "seller-01-strategy-1",
+     "no_cache": true,
+     "request_property_order": [
+      "rationale",
+      "source_ids",
+      "positioning",
+      "channel_choice",
+      "test_hypothesis",
+      "measurable_action",
+      "measurement_method"
+     ],
+     "return": "683cf91f8cc5",
+     "field_order": [
+      "rationale",
+      "source_ids",
+      "positioning",
+      "channel_choice",
+      "test_hypothesis",
+      "measurable_action",
+      "measurement_method"
+     ],
+     "content": "{\"rationale\": \"Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định.\", \"source_ids\": [\"F1\", \"F2\"], \"positioning\": \"Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định.\", \"channel_choice\": \"trang sản phẩm\", \"test_hypothesis\": \"Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định.\", \"measurable_action\": \"Yêu cầu đã xác nhận cho SEH-101\", \"measurement_method\": \"moq, tax, unit, currency, tier_max, tier_min, conditions, amount_minor, basis_quantity, conditions, acceptance_criteria, buyer_action, editorial_style, channel, region, brand, locale, sku, task_intent\"}",
+     "finish_reason": "stop",
+     "usage": {
+      "completion_tokens": 201,
+      "prompt_tokens": 1050,
+      "total_tokens": 1251,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      }
+     },
+     "timings": {
+      "cache_n": 0,
+      "prompt_n": 1050,
+      "prompt_ms": 2656.276,
+      "prompt_per_token_ms": 2.5297866666666664,
+      "prompt_per_second": 395.2902484530975,
+      "predicted_n": 201,
+      "predicted_ms": 6329.107,
+      "predicted_per_token_ms": 31.645535,
+      "predicted_per_second": 31.600034570437817
+     },
+     "prompt_n": 1050,
+     "cached_tokens": 0,
+     "prompt_ms": 2656.276,
+     "predicted_ms": 6329.107,
+     "prompt_tokens": 1050,
+     "output_tokens": 201,
+     "seconds": 9.047,
+     "known_places_of_this_return": [
+      "journey cold run 1",
+      "journey cold run 2",
+      "journey cold run 3",
+      "journey default run 1"
+     ]
+    }
+   ],
+   "call_without_a_kept_answer": {
+    "name": "research request, rebuilt key order, a control for the replay",
+    "server_log": "call-28-server-log.txt",
+    "prompt_tokens_evaluated": [
+     888
+    ],
+    "tokens_generated": [
+     101
+    ],
+    "answer_kept": false,
+    "reason": "script error after the call and before the write; the budget counts the call"
+   }
+  }
+ },
+ "cold_calls": 27,
+ "cold_calls_all": 72,
+ "tokens_cold": {
+  "in": 22962,
+  "out": 3069
+ },
+ "cold_seconds_per_run": [
+  18.39,
+  18.03,
+  18.204,
+  16.687,
+  16.687,
+  16.875,
+  16.609,
+  16.72,
+  16.594
+ ]
+}

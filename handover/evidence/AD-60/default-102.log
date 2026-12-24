@@ -1,0 +1,57 @@
+tree 68762f4 uncommitted=0 | default suite (SQLite), AMC_TEST_PG unset, started 23:56:39 on the clean tree of the item commit
+.........ssssssssssssss............................................s.s.s [  5%]
+s.s.s.s.s..s.s.s....ssss..ss.s.......s.s.s.s.ss.ssss.................... [ 11%]
+ssssssssssssssssssss..ss..............s.s.....s...s.s..ssssssssssssssss. [ 17%]
+...............s..............s.s.s..s......s..s.s.s.ss...s.s.ss.s.s.s.s [ 23%]
+.ssss.s..s.s.s.ss.s.s.ss....s.....sss...ss..s.s.s.s.ss.....s.s...ss.s..s [ 29%]
+.................s.s.sss.s.s.sssssssssssssss..................ssssss.s.. [ 35%]
+ss....ssss.s..s.ss....s...s....s.s.s..s..s...s.s.s.ss.s.s.s.s.s.s.s.s.s. [ 40%]
+s.s.s.s.s.s.s.s.s.s.s.ssssss.s.s.s.s.s.s.s.s.s.s.s...sss.s.s.s.s.sss.s.. [ 46%]
+.sss...sss.ss.s......s.s.s.s.s.........ss............................s.. [ 52%]
+.....sssssssss....s.sss.s...s.ssssssssssssssssssssssssssss.ssss..ss..... [ 58%]
+..s...................sss.s..............s.s.s.s.s.ssssssss..s.s.s.sssss [ 64%]
+ss....ssss............ssssssss.s.sssFs.ss.s.s.s.ss.sss.ss.s.ss.......... [ 70%]
+s..s..s........................sssss................ssss..ss.ssss.s..... [ 75%]
+..............s...sssssssss.............sssssssssssssss................. [ 81%]
+...................ssssss............................................... [ 87%]
+...........s..s.s.ss.s.s.ss.s.s.s.s.ss..sssss.s.s.ssssssssss.ss.sssss.s. [ 93%]
+s.s.ssssssss...........................................s.s.ss..ss.s..s.s.s.s.s.s                      [100%]
+================================== FAILURES ===================================
+______________ test_exact_version_and_independent_rights[sqlite] ______________
+
+api = <starlette.testclient.TestClient object at 0x0000017FAA8C5B80>
+delivery = ({'id': '27e32444-7f59-4747-aefd-e61d534dbafd', 'tenant': '0840cc63-6248-4a82-9707-a41319dc9c76', 'email': 'Agency-cb1...l': 'ReadOnly-0bb1a9da4b8a43f3b41533a68b8d4e99@example.com', 'credential': '<synthetic fixture value withheld>', ...}, ...)
+
+    def test_exact_version_and_independent_rights(api, delivery):
+        owner, base, ((alice, _), (bob, _)), editor, reviewer, viewer, path, share, grant = delivery
+        assert api.get(base + "/reviews", headers=alice["headers"]).json() == []
+        assert api.post(path + "/share", headers=owner["headers"], json={"expires_at": (utcnow() + timedelta(days=2)).isoformat()}).status_code == 409
+        v1 = share()
+        url = base + "/reviews/" + v1["id"]
+        assert api.get(url, headers=bob["headers"]).status_code == 404
+        assert api.get(base + "/reviews", headers=bob["headers"]).json() == []
+        r = api.get(url, headers=viewer["headers"])
+        assert r.json()["preview"] == "Public copy" and "private-" not in r.text and r.json()["version"] == 1
+        canonical = json.dumps({"title": "Handout", "preview": "Public copy"}, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
+        assert sha256(canonical).hexdigest() == v1["digest"]
+        for who in (owner, viewer, bob):
+            assert event(api, base, who, v1, "approved").status_code == 404
+        assert event(api, base, reviewer, v1, "approved", digest="0" * 64).status_code == 409
+        assert grant(viewer, can_decide=False).status_code == 200
+        assert event(api, base, viewer, v1, "comment", note="Please confirm").status_code == 200
+        key = uuid4().hex
+        for _ in range(2):
+            result = event(api, base, alice, v1, "approved", request_key=key)
+            assert result.status_code == 200
+>           assert [e["kind"] for e in result.json()["history"]] == ["comment", "approved"]
+E           AssertionError: assert ['approved', 'comment'] == ['comment', 'approved']
+E             
+E             At index 0 diff: 'approved' != 'comment'
+E             Use -v to get more diff
+
+tests\test_review_lifecycle.py:90: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_review_lifecycle.py::test_exact_version_and_independent_rights[sqlite]
+1 failed, 757 passed, 474 skipped, 43 subtests passed in 782.49s (0:13:02)
+pytest exit=1
+suite end 00:10:06

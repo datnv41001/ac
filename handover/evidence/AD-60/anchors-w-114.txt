@@ -1,0 +1,144 @@
+##### sheet structure of AD-60 in section 8
+heading line 232; end line 256; lines 24; before: ''; at end: '## 9. Milestone hiện tại và tiêu chí'
+  [0] '### AD-60 · MKT-14 ngoài tín hiệu nghiệm thu trong sandbox: nghiên cứu và danh sách chọn KOL/phương tiện, bản '  (len 189)
+  [1] ''  (len 0)
+  [2] 'Phiếu mở lúc 11:12 ngày 14/12/2026, trước khi viết mã. Khóa lượt lấy với mã `AD-60`.'  (len 84)
+  [3] ''  (len 0)
+  [4] 'Ưu tiên bậc 3, phần ngoài tín hiệu nghiệm thu của MKT-14; thứ tự của review 8 lần thứ 12 (AD-60, rồi AD-59). P'  (len 696)
+  [5] ''  (len 0)
+  [6] '| Trường | Nội dung |'  (len 21)
+  [7] '|---|---|'  (len 9)
+  [8] '| 1. Task ID | AD-60. Mỗi lượt của hạng mục lấy khóa với mã `AD-60`; nhãn `AD-60a`, `AD-60b` chỉ dùng trong tê'  (len 256)
+  [9] '| 2. Background | Module MKT-14 (PR & Influence) ở `docs/PRODUCT_SPEC_V1.md` dòng 121 liệt kê 7 phần: media li'  (len 1741)
+  [10] '| 3. Business objective | Sau khi thương hiệu duyệt brief, điều phối viên PR/KOL/sự kiện của agency chạy phần '  (len 1081)
+  [11] '| 4. Canonical references | `docs/PRODUCT_SPEC_V1.md`: dòng 121 (MKT-14), dòng 168 (WF-15); `docs/AMC-WORK-BRE'  (len 1169)
+  [12] '| 5. Current baseline commit | `main` tại `b7aa6ab1ebfa89a746468a75ff35da73c60cb33c` (đầu lượt 10:47 ngày 14/1'  (len 264)
+  [13] '| 6. Scope | Phần một (làm trước), nghiên cứu và danh sách chọn (`influence_prospects`, `influence_prospect_de'  (len 3143)
+  [14] '| 7. Non-scope | Gửi thư liên hệ, thông cáo hay tin nhắn nào ra ngoài; liên hệ KOL, báo chí, đối tác thật; ký '  (len 773)
+  [15] '| 8. Functional requirements | Tiền tố tuyến phần thực thi: `/api/tenants/<tenant_id>/influence/briefs/<brief_'  (len 2460)
+  [16] '| 9. Technical constraints | Dùng tiếp dòng migration riêng của module (`migrations/influence/002_execution.sq'  (len 3900)
+  [17] '| 10. Acceptance criteria | Phần một: chuỗi đóng trên SQLite và PostgreSQL lab (brief đã bàn giao → thêm ứng v'  (len 9494)
+  [18] '| 11. Test requirements | `tests/test_influence_execution.py` (tên chốt ở lượt viết mã): fixture `api` hai nhá'  (len 6311)
+  [19] '| 12. Security requirements | Cô lập tenant và khách ở cả API và RLS (ENABLE + FORCE ROW LEVEL SECURITY): bản '  (len 853)
+  [20] '| 13. Documentation requirements | Mục 0, 7, 8, 11, 12 của sổ khi áp dụng; lưu trữ phần A, B, C, D; khi đóng h'  (len 427)
+  [21] '| 14. Required evidence | `$W/evidence/AD-60/`; `$W/logs/AD-60a-*` (không kể tệp chứa token); `$W/tmp/r92_inve'  (len 5436)
+  [22] '| 15. Stop, rollback, handoff | Dừng khi sắp quá hai giờ giữ khóa: commit phần xanh, ghi phần dở ở trường này,'  (len 9681)
+  [23] ''  (len 0)
+##### item rows AD-60 and AD-59
+[28/1] | AD-60 | 3 · MKT-14, phần ngoài tín hiệu nghiệm thu: nghiên cứu và chọn KOL, media list, thông cáo báo chí, thư liên hệ, mẫu phát ngôn và kiểm «giữ đúng phạm vi», hợp đồng, giá và thù lao KOL, hậu cần sự kiện, đo lường; nối lượt «bàn giao» của brief vào đường bàn giao hay đường điều phối thật | Mỗi phần có phép thử và trang cho đúng người nhận khi bắt đầu; mở ở lượt 15:21 ngày 13/12/2026 khi kết thúc giai đoạn bốn module, theo quy tắc ở mục 9. Mở bằng phiếu 15 trường ở mục 8 ở lượt 92 (11:12 ngày 14/12/2026), trước khi viết mã; năm phần: nghiên cứu và danh sách chọn; bản thảo với kiểm «giữ đúng phạm vi»; hồ sơ quyền, hợp đồng, giá và thù lao; hậu cần sự kiện; đo lường; lượt bàn giao của brief mở pha thực thi; quyết định thiết kế ở lưu trữ phần B; lượt 93: mã phần một (nghiên cứu và danh sách chọn `influence_prospects`, `influence_prospect_decisions`, migration v2, 6 hàm phép thử, 5/5 đột biến, `7f27941`); lượt 94: mã phần hai (bản thảo `influence_drafts`, `influence_draft_revisions`, `influence_scope_checks`, kiểm «giữ đúng phạm vi» bằng quy tắc, dấu «đã kiểm», migration v3, 4 hàm phép thử, 4/6 đột biến ở lượt 94 rồi 6/6 ở lượt 95, `08940d2`); lượt 95: mã phần ba (hồ sơ thỏa thuận `influence_agreements`, `influence_agreement_revisions`, `influence_agreement_approvals`, hợp đồng `drafted` → `sent_outside` → `signed`, migration v4, 4 hàm phép thử, 4/4 đột biến riêng của phần ba (lần chạy của lượt 95 gồm sáu: bốn của phần ba, hai của phần hai chạy lại), `2d4fb97`); lượt 96: mã phần bốn (việc của sự kiện `influence_event_tasks`, hạn mang múi giờ, người phụ trách, `todo` → `done`, «quá hạn» tính lúc đọc, migration v5, 4 hàm phép thử, 5/5 đột biến, `ecc2f15`); lượt 97: mã phần năm (đo lường `influence_outcomes`, `declared` → `reconciled` với digest biên lai, tổng hợp tính lú
+[28/2] c đọc, migration v6, 4 hàm phép thử, 4/4 đột biến, `26253da`); giao diện phần một ở `152d649`, phần hai ở `1843293`, phần ba ở `68762f4` (lượt 02:43 ngày 15/12/2026: khối hồ sơ thỏa thuận trong panel thực thi, ba hành trình Chromium 3 đạt), phần bốn ở `e7c2ee0` (lượt 04:54 ngày 15/12/2026: khối việc của sự kiện trong panel thực thi, bốn hành trình Chromium 4 đạt), phần năm ở `0a26104` (lượt 05:56 ngày 15/12/2026: khối đo lường kết quả trong panel thực thi, năm hành trình Chromium 5 đạt); tài liệu module `docs/INFLUENCE-OPERATIONS.md` ở `6af8fca` (lượt 07:29 ngày 15/12/2026: 228/228 tên đối chiếu với mã bằng script, ghi cho cả `AD-09` và `AD-60`); mã lối rút lại ở `aa8953a` (lượt 09:16 ngày 15/12/2026: SQLite 26 đạt 28 bỏ qua, PostgreSQL lab 54 đạt, 8/8 đột biến, migration v7); nút «Rút lại» của trang ở `4161326` (lượt 10:31 ngày 15/12/2026: hành trình đo lường đạt, năm hành trình đạt); tài liệu module `docs/INFLUENCE-OPERATIONS.md` cho lối rút lại ở `2932153` (lượt 11:43 ngày 15/12/2026: 247/247 tên đối chiếu với mã bằng script, 26 khẳng định đạt); dòng MKT-14 ở `docs/IMPLEMENTATION_STATUS.md` và `docs/PR9-TRACEABILITY.md` ở `e781faa` (lượt 13:41 ngày 15/12/2026: 28/28 tên đối chiếu với mã bằng script, 17 khẳng định đạt); lượt 15:15 ngày 15/12/2026: bộ PostgreSQL đầy đủ 1229 đạt, 3 lỗi đã biết, 6 bỏ qua; hành trình trên nhánh lab 49 đạt, 4 bỏ qua, 3 lỗi (cả 3 là kiểm độ tương phản trong audit tiếp cận; tên ở dòng «Sàn test» và ở mục 11); còn đóng L3 | IN_PROGRESS |
+| AD-59 | 3 · SAA-05, phần ngoài tín hiệu nghiệm thu: nhà cung cấp thanh toán, hóa đơn, thuế, hoàn tiền, tính tiền theo tỷ lệ, nhắc nợ, dùng thử và tín dụng, bảng điều khiển gói của người vận hành; nối cổng cấp việc vào đường điều phối thật | Mỗi phần có phép thử và trang cho đúng người nhận khi bắt đầu; mở ở lượt 15:21 ngày 13/12/2026 khi kết thúc giai đoạn bốn module, theo quy tắc ở mục 9 | OPEN |
+##### row of the item count
+| Hạng mục của vòng tự động | 62 hạng mục (AD-00 đến AD-61): DONE 24, OPEN 34, IN_PROGRESS 1 (AD-60), BLOCKED 3 (AD-35, AD-49, AD-50; chờ chủ dự án) |
+##### M3 row: places naming AD-60 or AD-59
+      …D-56 đóng ở mức L3 trong lab ở lượt 00:36 ngày 14/12/2026; AD-58 đóng ở mức L3 trong lab ở lượt 04:25 ngày 14/12/2026; `AD-57` (trung tâm trợ giúp, phiếu hỗ trợ và cờ tính năng của SAA-09) đóng ở mức L3 trong lab ở lượt 10:37 ngày 14/12/2026; việc hiện tại là AD-60 (phần ngoài tín hiệu nghiệm thu của MKT-14), rồi AD-59.…
+##### «Giai đoạn» row: places naming AD-60 or AD-59
+      …D-58 (biểu giá, báo giá, đơn hàng, hợp đồng và phụ lục trong sandbox của AGY-03) đóng ở mức L3 trong lab ở lượt 04:25 ngày 14/12/2026; `AD-57` (trung tâm trợ giúp, phiếu hỗ trợ nối sự cố và cờ tính năng trong sandbox của SAA-09) đóng ở mức L3 trong lab ở lượt 10:37 ngày 14/12/2026; việc hiện tại là AD-60, rồi AD-59; phần còn lại của M2 chờ chủ dự án) |…
+##### section 9: lines naming AD-60 (first 200 characters around)
+  line 15 [| Hạng mục đang làm | `AD-60` (IN_] …
+  line 16 [| Việc kế | Theo thứ tự bảng mục 7] …
+  line 17 [| Lượt trước | Lượt định kỳ 2026-1] …
+  line 19 [| Chờ chủ dự án | Hai gói quyết đị] …
+  line 21 [| Sàn test | Mặc định (SQLite): ch] …
+  line 22 [| Bộ đầy đủ có PostgreSQL | Mặc đị] …
+  line 23 [| Fingerprint runtime | Đang `APPR] …
+  line 24 [| Lab | Đo ở lượt 13:58 ngày 15/12] …
+  line 39 [**Checkpoint cho lượt kế (ghi lúc ] …
+  line 232 [### AD-60 · MKT-14 ngoài tín hiệu ] …
+  line 234 [Phiếu mở lúc 11:12 ngày 14/12/2026] …
+  line 236 [Ưu tiên bậc 3, phần ngoài tín hiệu] …
+  line 280 [**Rà 32 (lần thứ ba; ghi ở lượt 22] …
+  line 286 [**M3 chốt lúc 01:00 ngày 13/12/202] …
+  line 288 [**Tiêu chí của giai đoạn bốn modul] …
+  line 350 [| Hành trình `tests/browser_billin] …
+  line 375 [| MKT-14 ở sandbox (AD-09, lượt 12] …
+  line 376 [| Quy tắc hai giờ của khóa (ghi ở ] …
+  line 377 [| Lượt 96 (AD-60, ghi lúc 17:17 ng] …
+  line 401 [| Giai đoạn | 3 · Sản phẩm marketi] …
+  line 402 [| Hạng mục của vòng tự động | 62 h] …
+  line 403 [| Kiểm thử | Mặc định 1238 phép th] …
+  line 420 [| Kế tiếp | Sau M3, chốt lúc 01:00] …
+##### archive: end of part E and start of part F
+F at line 1619; lines above: ['', '**Thách thức dành cho người phản biện.** (1) Một mô hình, mộ', '']
+headings E: [909]
+##### archive: journal row of run 113
+rows 1; separators 4
+  …| không có commit của hạng mục; `$W/logs/AD-60t-pg-full-1.log`, `AD-60t-journeys-lab-1.log`, `AD-60t-journeys-shard-1` đến `-4` (không kể tệp chứa token) | Lượt 114: đóng `AD-60` ở mức L3 trong lab bằng hai số đo của lượt này |…
+##### archive: journal table head
+| Lượt | Hạng mục | Kết quả | Commit | Test | Việc kế | | |---|---|---|---|---|---|
+##### docs/INFLUENCE-OPERATIONS.md
+      … năm ở `0a26104`, nút «Rút lại» ở `4161326`.
+
+Một mô hình, một phiên viết mã, phép thử và tài liệu này; chưa có đánh giá độc lập hay nghiệm thu nghiệp vụ từ người dùng thật. **Mức đạt:** `AD-09` đóng ở mức L3 trong lab. `AD-60` chưa đóng: mỗi phần đã được xác minh trên SQLite, trên nhánh PostgreSQL lab của tệp phép thử và bằng hành trình Chromium cục bộ; lượt đóng sẽ chạy lại toàn bộ hành trình và bộ PostgreSQL đầy đủ rồi mới tuyên bố L3. Chưa có nghiệm thu L4, chưa bật production.
+
+## Hành trình và trạng thái
+
+Nhân viên viết brief và các mục của brief, mỗi mục có các bản đánh số. Người liên hệ của khách duyệt một mục theo số bản và digest của nội d…
+      …8/18, 26/26, 34/34, 42/42, 50/50 và 54/54 đạt (lần cuối là lối rút lại; ở lần chạy đầu của phần đó lab bắt một lỗi của migration — hàm trigger đọc ba cột mới thiếu `NEW.`, trả 500 thay vì 409 — đã sửa trước khi commit). Chạy lại bộ đầy đủ xếp ở lượt đóng `AD-60`.
+
+## API, giao diện và ma trận quyền
+
+Cả hai tệp dùng tiền tố `/api/tenants/{tenant_id}/influence/briefs`. Phần brief: `GET`, `POST` (gốc); `GET /{brief_id}`; `POST /{brief_id}/items`; `POST /{brief_id}/items/{item_id}/revisions`; `POST /{brief_id}/items/{item_id}/approvals`; `POST /{brief_id}/handover`. Pha thực thi (30 route, đều dưới `/{brief_id}` của cùng tiền tố): `GET`, `POST /{brief_id}/prospects`; `G…
+##### docs/IMPLEMENTATION_STATUS.md
+      …a có thuê bao hiểu thế nào; hạn mức và giá của các gói thật. [API](../app/billing.py) · [Phép thử API](../tests/test_billing.py) · [Hành trình Chromium](../tests/browser_billing.py)
+
+**Brief truyền thông và quyền duyệt (MKT-14) · sandbox, vòng tự động nội bộ ngày 13/12/2026; mục `AD-09` đóng ở mức L3 trong lab; pha thực thi của brief đang làm ở mục `AD-60` (đã có mã của năm phần và lối rút lại, chưa đóng).** Một brief truyền thông (PR, KOL, sự kiện) của agency cho một khách gắn ba loại mục: quyền hình ảnh, claim về sản phẩm và phát ngôn KOL; mỗi mục có các bản đánh số. Nhân viên lập brief, thêm mục và sửa mục (mỗi lần sửa lập một bản mới)…
+      …Studio][studio] · [Commission][commission] |
+| MKT-13 | Thành phần | Ghi consent, RFQ đến Sales và lịch hẹn tới hoàn thành/hủy/vắng. CRM bên ngoài, nurture và retention còn mở. [Giao Sales][engine] · [Lịch hẹn][ops] |
+| MKT-14 | Đặc tả; phần brief truyền thông trong sandbox ở mức L3 trong lab; pha thực thi của brief đã có mã của năm phần và lối rút lại, đang đóng ở mức L3 (mục `AD-60`) | Chưa có run đủ điều kiện cho PR/Influencer/Events; đã có phần trong sandbox: brief truyền thông với quyền hình ảnh, claim và phát ngôn KOL được người liên hệ của khách duyệt trước khi bàn giao (mục `AD-09`, đóng ở mức L3 trong lab ngày 13/12/2026), và pha…
+      …_billing.py) · [Hành trình Chromium](../tests/browser_billing.py)
+
+**Brief truyền thông và quyền duyệt (MKT-14) · sandbox, vòng tự động nội bộ ngày 13/12/2026; mục `AD-09` đóng ở mức L3 trong lab; pha thực thi của brief đang làm ở mục `AD-60` (đã có mã của năm phần và lối rút lại, chưa đóng).** Một brief truyền thông (PR, KOL, sự kiện) của agency cho một khách gắn ba loại mục: quyền hình ảnh, claim về sản phẩm và phát ngôn KOL; mỗi mục có các bản đánh số. Nhân viên lập brief, thêm mục và sửa mục (mỗi lần sửa lập một bản mới); người liên hệ của khách đọc từng bản và duyệt bản hiện tại bằng số bản và digest của bản đó, nên một lần sửa làm lần…
+      …ệ của khách không duyệt được bản cũ sau khi agency sửa mục, duyệt các bản hiện tại, chủ agency bàn giao; người liên hệ của khách khác không thấy brief. Chưa chạy trên CI. Pha thực thi của brief đã bàn giao (mục `AD-60`, đang làm, vòng tự động nội bộ ngày 15/12/2026; mô tả đầy đủ ở [tài liệu module](INFLUENCE-OPERATIONS.md)): nhân viên ghi ứng viên (KOL, KOC, hãng truyền thông) vào danh sách nghiên cứu rồi danh sách chọn, người liên hệ của khách chấp thuận hoặc từ chối một ứng viên theo phiên bản và digest; nhân viên soạn bản thảo (thư liên hệ, thông cáo báo chí, mẫu phát ngôn) với một lần kiểm bằng quy tắc «giữ đúng phạm vi» đối chiếu trích…
+      … L3 trong lab ngày 13/12/2026), và pha thực thi của brief đã bàn giao: ứng viên và danh sách chọn, bản thảo với kiểm «giữ đúng phạm vi», dòng thỏa thuận và hợp đồng, việc của sự kiện, kết quả đo và rút lại (mục `AD-60`, đang làm: phép thử API đạt trên SQLite và trên nhánh PostgreSQL lab của tệp phép thử ở từng phần, chưa chạy lại bộ PostgreSQL đầy đủ); chưa nghiệm thu. [Đối chiếu từng module][mkt] |
+| MKT-15, MKT-16 | Thành phần | Có SKU, giá/đơn vị/điều kiện, manifest nguồn và lineage theo scope. Feed hàng hóa và đầu nối dữ liệu doanh nghiệp thực còn mở. [Tri thức thương mại](business-profile/C1-RUNBOOK.md) · [Đối chiếu MKT][mkt] |
+| MKT-1…
+##### docs/PR9-TRACEABILITY.md
+      …uất và cập nhật CMS được duyệt | mở |
+| MKT-12 | Website & CRO | not_started | — | Thử nghiệm chuyển đổi và rollback trang thật | mở |
+| MKT-13 | CRM & Lifecycle | not_started | — | Consent, phân khúc và dừng gửi | mở |
+| MKT-14 | PR & Influence | in_progress | [API](../app/influence.py) · [phép thử API](../tests/test_influence.py) · [hành trình Chromium](../tests/browser_influence.py); pha thực thi (mục `AD-60`, đang làm): [API](../app/influence_execution.py) · [phép thử API](../tests/test_influence_execution.py) · [hành trình Chromium](../tests/browser_influence_execution.py) · [tài liệu module](INFLUENCE-OPERATIONS.md); chạy cục bộ trên `main` nội bộ ngày …
+      …** ở cột bằng chứng nghĩa là ma trận chưa liên kết bằng chứng thực thi cho hàng đó. Ở cột duyệt, **mở** nghĩa là đang thiếu quyết định nghiệm thu toàn bộ yêu cầu. `specification_only` là giá trị trong catalog hiện tại. `in_progress` ở một module ghi nhận bằng chứng thành phần. `not_started` trong cột nghiệm thu module nghĩa là chưa mở hồ sơ nghiệm thu module trong ma trận này.
+
+Khi đưa hàng vào `in_review`, thay mã tham chiếu hoặc bổ sung một bộ bằng chứng gồm **ID yêu cầu + phiên bản, SHA/file hoặc API/UI, ID test và fixture, đầu ra mong đợi/thực tế, URL job CI và artifact, ngày, danh tính người duyệt và quyết định**. Chỉ chuyển thành `verifi…
+      …/ai-company/actions/runs/45308565924/job/138158292624) |
+
+## 49 module
+
+| Yêu cầu | Module | Nghiệm thu | Bằng chứng | Ví dụ điều kiện còn mở | Duyệt |
+|---|---|---|---|---|---|
+| SAA-01 | Website thương mại & đăng ký | in_progress | I | [Onboarding nội bộ](PR16-ONBOARDING.md), hành trình thương mại còn mở | mở |
+| SAA-02 | Identity/Access | in_progress | I · [PR #15, xác minh địa chỉ và chấp nhận lời mời](PR15-IDENTITY.md) · [test PostgreSQL](../tests/test_verified_identity.py) | PR #15 đã merge. [PR #16, tài khoản độc lập và lời mời qua email tổng hợp](PR16-ONBOARDING.md) chờ review. MFA/SSO và quản lý phiên còn mở | mở |
+| SAA-03 | Tenant L…
+      … điều kiện còn mở | Duyệt |
+|---|---|---|---|---|---|
+| SAA-01 | Website thương mại & đăng ký | in_progress | I | [Onboarding nội bộ](PR16-ONBOARDING.md), hành trình thương mại còn mở | mở |
+| SAA-02 | Identity/Access | in_progress | I · [PR #15, xác minh địa chỉ và chấp nhận lời mời](PR15-IDENTITY.md) · [test PostgreSQL](../tests/test_verified_identity.py) | PR #15 đã merge. [PR #16, tài khoản độc lập và lời mời qua email tổng hợp](PR16-ONBOARDING.md) chờ review. MFA/SSO và quản lý phiên còn mở | mở |
+| SAA-03 | Tenant Lifecycle | in_progress | I | [Tạo workspace chủ động](PR16-ONBOARDING.md). Suspend, phục hồi và xóa/export tenant | mở |
+| S…
+      …eSQL](../tests/test_verified_identity.py) | PR #15 đã merge. [PR #16, tài khoản độc lập và lời mời qua email tổng hợp](PR16-ONBOARDING.md) chờ review. MFA/SSO và quản lý phiên còn mở | mở |
+| SAA-03 | Tenant Lifecycle | in_progress | I | [Tạo workspace chủ động](PR16-ONBOARDING.md). Suspend, phục hồi và xóa/export tenant | mở |
+| SAA-04 | Company Builder | in_progress | C | Cấu hình vai trò, version và kích hoạt đúng workspace | mở |
+| SAA-05 | Subscription & Billing | in_progress | [API](../app/billing.py) · [phép thử API](../tests/test_billing.py) · [hành trình Chromium](../tests/browser_billing.py); chạy cục bộ trên `main` nội bộ ngày 13/12…
+      …../tests/test_review_lifecycle.py) | [Chromium v13](https://github.com/datnv41001/ai-company/actions/runs/45308565924/job/138158292624) |
+
+## 49 module
+
+| Yêu cầu | Module | Nghiệm thu | Bằng chứng | Ví dụ điều kiện còn mở | Duyệt |
+|---|---|---|---|---|---|
+| SAA-01 | Website thương mại & đăng ký | in_progress | I | [Onboarding nội bộ](PR16-ONBOARDING.md), hành trình thương mại còn mở | mở |
+| SAA-02 | Identity/Access | in_progress | I · [PR #15, xác minh địa chỉ và chấp nhận lời mời](PR15-IDENTITY.md) · [test PostgreSQL](../tests/test_verified_identity.py) | PR #15 đã merge. [PR #16, tài khoản độc lập và lời mời qua email tổng hợp](PR…
+      …odule | Nghiệm thu | Bằng chứng | Ví dụ điều kiện còn mở | Duyệt |
+|---|---|---|---|---|---|
+| SAA-01 | Website thương mại & đăng ký | in_progress | I | [Onboarding nội bộ](PR16-ONBOARDING.md), hành trình thương mại còn mở | mở |
+| SAA-02 | Identity/Access | in_progress | I · [PR #15, xác minh địa chỉ và chấp nhận lời mời](PR15-IDENTITY.md) · [test PostgreSQL](../tests/test_verified_identity.py) | PR #15 đã merge. [PR #16, tài khoản độc lập và lời mời qua email tổng hợp](PR16-ONBOARDING.md) chờ review. MFA/SSO và quản lý phiên còn mở | mở |
+| SAA-03 | Tenant Lifecycle | in_progress | I | [Tạo workspace chủ động](PR16-ONBOARDING.md). Sus…
+      … | Nghiệm thu | Bằng chứng | Ví dụ điều kiện còn mở | Duyệt |
+|---|---|---|---|---|---|
+| SAA-01 | Website thương mại & đăng ký | in_progress | I | [Onboarding nội bộ](PR16-ONBOARDING.md), hành trình thương mại còn mở | mở |
+| SAA-02 | Identity/Access | in_progress | I · [PR #15, xác minh địa chỉ và chấp nhận lời mời](PR15-IDENTITY.md) · [test PostgreSQL](../tests/test_verified_identity.py) | PR #15 đã merge. [PR #16, tài khoản độc lập và lời mời qua email tổng hợp](PR16-ONBOARDING.md) chờ review. MFA/SSO và quản lý phiên còn mở | mở |
+| SAA-03 | Tenant Lifecycle | in_progress | I | [Tạo workspace chủ động](PR16-ONBOARDING.md). Suspend,…
+      …ời mời](PR15-IDENTITY.md) · [test PostgreSQL](../tests/test_verified_identity.py) | PR #15 đã merge. [PR #16, tài khoản độc lập và lời mời qua email tổng hợp](PR16-ONBOARDING.md) chờ review. MFA/SSO và quản lý phiên còn mở | mở |
+| SAA-03 | Tenant Lifecycle | in_progress | I | [Tạo workspace chủ động](PR16-ONBOARDING.md). Suspend, phục hồi và xóa/export tenant | mở |
+| SAA-04 | Company Builder | in_progress | C | Cấu hình vai trò, version và kích hoạt đúng workspace | mở |
+| SAA-05 | Subscription & Billing | in_progress | [API](../app/billing.py) · [phép thử API](../tests/test_billing.py) · [hành trình Chromium](../tests/browser_billing…

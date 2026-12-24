@@ -1,0 +1,100 @@
+PRE-LOCK CHECKS (read-only), THEN THE LOCK
+AD-19c-prelock.log:
+=== pre-lock read-only checks of the run after 74 (2026-12-13 21:52:47)
+repo /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01/main
+branch main head e306809 dirty=0 ahead=189
+backup e306809
+envfile present: yes
+lock file present: no
+title: AMC — Chủ dự án sản phẩm tự động trên main cục bộ 15 phút 1 lần | enabled: 0 | status: paused
+IDENTICAL
+line 5 | RUNNING | heading: Trạng thái lịch: ĐANG CHẠY.
+model calls after: 0 (the model container amc-auto-model is not running in this 
+amc-auto-pg Up 36 hours
+e306809 Record run 74: management review 9 and the first part of AD-19 (threat model docum
+e001641 Add the threat model of the four sandbox modules of stage 3 and the test that keep
+ac52a63 Record run 73: the four-module sandbox stage is ended with the full PostgreSQL sui
+AD-19c-lock.txt:
+run lock: item=AD-19 started=2026-12-13T21:53:00 age=0 minutes
+python process: 27956 C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-MAIN-RUNTIME-QUAL\python\python.exe scripts/auto_lab.py run-status --env-file C:/Users/PC/Documents/Codex/2026-11-23/o/output
+
+THE READING TEST OF THE MATRIX SECTION: RED BEFORE THE SECTION EXISTED, GREEN ON SQLITE AND WITH THE POSTGRESQL BRANCH
+AD-19c-red.log: 1 failed, 1 passed in 0.21s
+AD-19c-green.log: 2 passed in 0.13s
+AD-19c-green-pg.log: 2 passed in 0.09s
+
+THE FOUR MODULES' TEST FILES ON SQLITE AND ON THE LAB (verbose, so that every test is named; measured for the ten rows of the matrix)
+AD-19c-four-sqlite.log:
+tree e306809 started 21:56:43
+======================= 16 passed, 17 skipped in 27.61s =======================
+pytest exit=0
+ended 21:57:16
+AD-19c-four-pg.log:
+tree e306809 started 21:57:16
+======================== 33 passed in 96.82s (0:01:36) ========================
+pytest exit=0
+ended 21:58:57
+AD-19c-four-pg.log: the ten cited tests
+tests/test_support_desk.py::test_only_this_tenant_and_this_client_see_or_change_an_incident[postgres] PASSED
+tests/test_commercial.py::test_a_price_or_scope_change_forces_a_new_signoff_of_the_current_revision[postgres] PASSED
+tests/test_commercial.py::test_only_this_tenant_and_this_client_see_change_or_sign_a_statement_of_work[postgres] PASSED
+tests/test_commercial.py::test_a_client_of_another_tenant_named_in_the_body_cannot_receive_a_statement_of_work[postgres] PASSED
+tests/test_billing.py::test_a_plan_change_and_a_cancellation_reconcile_the_entitlement_before_work_is_granted[postgres] PASSED
+tests/test_billing.py::test_only_staff_of_this_tenant_read_change_cancel_or_grant_work[postgres] PASSED
+tests/test_billing.py::test_every_staff_write_leaves_one_audit_event_and_a_replay_leaves_none[postgres] PASSED
+tests/test_influence.py::test_the_client_approves_rights_claims_and_statements_before_the_brief_is_handed_over[postgres] PASSED
+tests/test_influence.py::test_only_staff_write_and_only_the_contact_of_this_client_reads_and_approves[postgres] PASSED
+tests/test_influence.py::test_every_staff_write_leaves_one_audit_event_and_a_client_approval_leaves_none[postgres] PASSED
+
+RUFF ON THE FOUR FOLDERS OF CI, THEN THE DEFAULT SUITE ON THE COMMITTED TREE
+AD-19c-ruff.log: tree e306809 uncommitted=3 | All checks passed! | ruff exit=0
+AD-19c-default.log:
+tree c483d65 uncommitted=0
+started 2026-12-13 22:00:07
+712 passed, 420 skipped, 43 subtests passed in 512.15s (0:08:32)
+pytest exit=0
+ended 2026-12-13 22:08:54
+
+THE AUTOMATION COPY (the schedule reported paused while this run was activated) AND THE MODEL
+AD-19c-automation-check.log: title: AMC — Chủ dự án sản phẩm tự động trên main cục bộ 15 phút 1 lần | enabled: 0 | status: paused | IDENTICAL
+AD-19c-model-before.txt: model calls after: 0 (the model container amc-auto-model is not running in this run: 0 found and 0 running among the amc
+AD-19c-model-after.txt: model calls after: 0 (the model container amc-auto-model is not running in this run: 0 found and 0 running among the amc
+
+CLOSING: TWO DRY RUNS, THEN THE REAL WRITE, THE DOCUMENT SHAPE CHECK AND THE GUARD
+AD-19c-close-dry1.log: r75: ledger lines 18, archive lines 25, lesson lines 0, problems 0 | dry run complete
+AD-19c-close-dry2.log: r75: ledger lines 18, archive lines 25, lesson lines 0, problems 0 | dry run complete
+AD-19c-close.log: r75: ledger lines 18, archive lines 25, lesson lines 0, problems 0 | written | closing-facts written
+The first complete dry run was read as an old/new diff of every edited row; two sentences were corrected before the write: the count of the tests the document cites (it had counted the two reading functions, which did not exist in the full run of the stage end) and field 5 of the sheet, which still named the earlier commit.
+AD-19c-shape.log:
+docs/AMC-AUTO-DEV-LEDGER.md HEAD {'rows': 220, 'unterminated': 0, 'cr': 0, 'placeholders': 2} now {'rows': 206, 'unterminated': 0, 'cr': 394, 'placeholders': 2}
+docs/AMC-AUTO-DEV-ARCHIVE.md HEAD {'rows': 685, 'unterminated': 0, 'cr': 0, 'placeholders': 6} now {'rows': 706, 'unterminated': 0, 'cr': 1428, 'placeholders': 6}
+  new A row cells: 6
+docs/AMC-AUTO-DEV-LESSONS.md HEAD {'rows': 0, 'unterminated': 0, 'cr': 0, 'placeholders': 0} now {'rows': 0, 'unterminated': 0, 'cr': 128, 'placeholders': 0}
+AD-19c-guard.log:
+protected ledger sections identical to HEAD: 6
+sections changed: ['## 0. Trạng thái hiện tại', '## 7. Hạng mục', '## 8. Phiếu hạng mục đang làm', '## 9. Milestone hiện tại và tiêu c', '## 11. Rủi ro và blocker', '## 12. Bảng điều khiển và chi phí'
+archive numstat: 0 removed, 33 added
+token and secret scan of the diff: clean
+counters [75, 74, 1, 12, 1, 9] | items 62 | DONE 20
+
+RELEASE WITH THE RUN'S OWN TOKEN, TOKEN SCAN, TIME LABELS
+AD-19c-release.log:
+backup holds e7d32d0ecc95563ea2de14f7aef50e0bf4cde36d
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-19 started=2026-12-13T21:53:00 age=16 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+nhả khóa lúc 22:09:57 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+AD-19c-token-scan.log:
+files scanned 5468 | files holding the token 1 ['logs/<the log that holds the token>']
+SCAN clean
+AD-19c-labels.txt:
+DAY=2026-12-13
+STARTED=21:53
+AT=22:09
+RELEASE=22:09:57
+
+READ-BACK SPOT CHECK FROM THE COMMITTED FILES
+AD-19c-spotcheck-1.log: ok | facts file: run 75, counters after [75, 74, 1, 12, 1, 9], default 712 / 420 / 43, 10 matrix rows, items 62 / DONE 20 | ok | HEAD is the records commit, branch main, tree clean | ok | backup/HEAD.txt equals HEAD | ok | three newest commits: records, the item's files, the records of run 74 | ok | the records commit touches the ledger and the archive only | ok | the item's commit touches the matrix, the threat model and the reading test only | ok | «Lượt trước»: day, start, end, the item closed, no model call | ok | counter «Lượt đã lấy khóa, tính dồn» = 75 | ok | counter «Trong đó có tiến triển» = 74 | ok | counter «Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng» = 1 | ok | counter «Lượt BUSY hoặc BLOCKED: không có khóa» = 12 | ok | counter «Lượt có tiến triển từ review 8 gần nhất» = 1 | ok | counter «Lượt có tiến triển từ lần rà 32 gần nhất» = 9 | ok | items row: 62 items, DONE 20, OPEN 39, IN_PROGRESS 0, BLOCKED 3 | ok | no item row is IN_PROGRESS any more | ok | section 7: AD-19 DONE, AD-61 OPEN | ok | the sheet of AD-19 left section 8 | ok | risk row T-03: one row, level «mức trung bình», item AD-61 | ok | risk row T-06: one row, level «mức thấp», item AD-61 | ok | «Hạng mục đang làm»: no item in progress, next is AD-56 with a 15-field sheet | ok | checkpoint: written in this run, run 76 takes the lock with AD-56, names r75.py once | ok | the M3 line names AD-14 to AD-18 as what remained | ok | «Lịch»: the schedule still reported paused in runs 74 and 75; the tenth review at the head of run 82 | ok | «Sàn test»: new head with the tree, the time and the floor | ok | matrix: CRLF only; every line of the previous version is still in front; the new section sits right before «## Kiểm lại» | ok | threat model: the two gaps point at AD-61, no gap points at AD-19 any more | ok | archive part E: one sheet of AD-19, closed in this run, with «Kết quả» and «Thách thức» right before part F | ok | journal row: one, six cells, the first data row of the run table | ok | one decision about closing AD-19; two measurement rows, the default suite on top | ok | default suite log: tree c483d65 clean, the verdict, exit 0 | ok | red first, then green twice; the four files on SQLite and on the lab | ok | token scan clean; the token lives in one log only | ok | release log: HEAD equals the backup, released with run-end | ok | automation check: prompt identical to its copy, schedule reported paused | ok | no model call in this run | ok | guard and shape check passed | RESULT: 36 ok, 0 failed
+AD-19c-spotcheck.log: ok | facts file: run 75, counters after [75, 74, 1, 12, 1, 9], default 712 / 420 / 43, 10 matrix rows, items 62 / DONE 20 | ok | HEAD is the records commit, branch main, tree clean | ok | backup/HEAD.txt equals HEAD | ok | three newest commits: records, the item's files, the records of run 74 | ok | the records commit touches the ledger and the archive only | ok | the item's commit touches the matrix, the threat model and the reading test only | ok | «Lượt trước»: day, start, end, the item closed, no model call | ok | counter «Lượt đã lấy khóa, tính dồn» = 75 | ok | counter «Trong đó có tiến triển» = 74 | ok | counter «Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng» = 1 | ok | counter «Lượt BUSY hoặc BLOCKED: không có khóa» = 12 | ok | counter «Lượt có tiến triển từ review 8 gần nhất» = 1 | ok | counter «Lượt có tiến triển từ lần rà 32 gần nhất» = 9 | ok | items row: 62 items, DONE 20, OPEN 39, IN_PROGRESS 0, BLOCKED 3 | ok | no item row is IN_PROGRESS any more | ok | section 7: AD-19 DONE, AD-61 OPEN | ok | the sheet of AD-19 left section 8 | ok | risk row T-03: one row, level «mức trung bình», item AD-61 | ok | risk row T-06: one row, level «mức thấp», item AD-61 | ok | «Hạng mục đang làm»: no item in progress, next is AD-56 with a 15-field sheet | ok | checkpoint: written in this run, run 76 takes the lock with AD-56, names r75.py once | ok | the M3 line names AD-14 to AD-18 as what remained | ok | «Lịch»: the schedule still reported paused in runs 74 and 75; the tenth review at the head of run 82 | ok | «Sàn test»: new head with the tree, the time and the floor | ok | matrix: CRLF only; every line of the previous version is still in front; the new section sits right before «## Kiểm lại» | ok | threat model: the two gaps point at AD-61, no gap points at AD-19 any more | ok | archive part E: one sheet of AD-19, closed in this run, with «Kết quả» and «Thách thức» right before part F | ok | journal row: one, six cells, the first data row of the run table | ok | one decision about closing AD-19; two measurement rows, the default suite on top | ok | default suite log: tree c483d65 clean, the verdict, exit 0 | ok | red first, then green twice; the four files on SQLite and on the lab | ok | token scan clean; the token lives in one log only | ok | release log: HEAD equals the backup, released with run-end | ok | automation check: prompt identical to its copy, schedule reported paused | ok | no model call in this run | ok | guard and shape check passed | RESULT: 36 ok, 0 failed

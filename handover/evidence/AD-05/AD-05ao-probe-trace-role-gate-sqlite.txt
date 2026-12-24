@@ -1,0 +1,6 @@
+stayed green
+swapped: type Workspace.__init__
+HTTP errors raised: 3
+409: conflict:30 <- check_capacity:61 <- materialize:170 <- build:230 <- readiness:252 <- _run_sync_endpoint:244
+409: conflict:30 <- check_capacity:61 <- materialize:170 <- build:230 <- check_selection:272 <- command:168
+404: require_tenant:98 <- __init__:64 <- store:184 <- approve_unit:284 <- _run_sync_endpoint:244 <- run:1124

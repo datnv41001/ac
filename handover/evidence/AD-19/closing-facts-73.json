@@ -1,0 +1,151 @@
+{
+ "head": "0647d0e",
+ "backup": "3f627c5",
+ "at": "15:21",
+ "day": "13/12/2026",
+ "read_at": "2026-12-13 15:21:47",
+ "run": 73,
+ "full_run": {
+  "tree": "3f627c5",
+  "uncommitted": 0,
+  "started": "14:29:54",
+  "ended": "15:20:36",
+  "wall_seconds": 3042,
+  "summary": "3 failed, 1123 passed, 4 skipped, 43 subtests passed in 3028.87s (0:50:28)",
+  "counts": {
+   "failed": 3,
+   "passed": 1123,
+   "skipped": 4,
+   "subtests": 43
+  },
+  "seconds": 3028.87,
+  "exit": 1,
+  "failed": [
+   "tests/test_business_authority_paths.py::test_compatible_business_writers_share_authority_and_revision[postgres]",
+   "tests/test_production_studios.py::test_restricted_production[False]",
+   "tests/test_production_studios.py::test_predecessor_can_still_serve_approved_v1"
+  ],
+  "slow": [],
+  "log_lines": 1133,
+  "wall_minutes": 51,
+  "new_failures": [],
+  "gone": [],
+  "known": [
+   "tests/test_business_authority_paths.py::test_compatible_business_writers_share_authority_and_revision[postgres]",
+   "tests/test_production_studios.py::test_restricted_production[False]",
+   "tests/test_production_studios.py::test_predecessor_can_still_serve_approved_v1"
+  ],
+  "skipped_at": [
+   [
+    "tests/test_device_sessions.py",
+    "104",
+    1
+   ],
+   [
+    "tests/test_device_sessions.py",
+    "226",
+    1
+   ],
+   [
+    "tests/test_evidence_statement_scope.py",
+    "24",
+    1
+   ],
+   [
+    "tests/test_reviewer_qualification_scope.py",
+    "22",
+    1
+   ]
+  ]
+ },
+ "stage": {
+  "stage_commits": 28,
+  "stage_app": 8,
+  "stage_tests": 10,
+  "stage_other": 18,
+  "fields": 15,
+  "widths": [
+   1440,
+   820,
+   390
+  ]
+ },
+ "modules": {
+  "tables": 14,
+  "policies": 33,
+  "triggers": 15,
+  "routes": 26,
+  "events": 16,
+  "tests": 20,
+  "matrix_lines": 0
+ },
+ "tally": {
+  "DONE": 19,
+  "OPEN": 38,
+  "IN_PROGRESS": 1,
+  "BLOCKED-OWNER": 3
+ },
+ "items": {
+  "total": 61,
+  "done": 19,
+  "added": [
+   "AD-58",
+   "AD-59",
+   "AD-60"
+  ]
+ },
+ "counters": [
+  73,
+  72,
+  1,
+  12,
+  6,
+  7
+ ],
+ "counters_before": [
+  72,
+  71,
+  1,
+  12,
+  5,
+  6
+ ],
+ "report_lines": 23,
+ "floor": {
+  "line": "710 passed, 420 skipped, 43 subtests passed in 523.87s (0:08:43)",
+  "seconds": "523.87",
+  "exit": 0,
+  "passed": 710,
+  "skipped": 420,
+  "subtests": 43
+ },
+ "journeys": {
+  "line": "4 passed in 49.32s",
+  "seconds": "49.32",
+  "exit": 0,
+  "passed": 4,
+  "skipped": 0,
+  "subtests": 0
+ },
+ "calls": {
+  "calls": {
+   "before": 0,
+   "after": 0,
+   "used": 0
+  }
+ },
+ "app": {
+  "enabled": 1,
+  "status": "active",
+  "checked": "15:21"
+ },
+ "started": "14:25",
+ "code": "3f627c5",
+ "prev_code": "652e8fa",
+ "brief_commit": "0647d0e",
+ "wrapped": 462,
+ "review8_head_run": 66,
+ "next_review_run": 74,
+ "next_r32_run": 97,
+ "triage": []
+}

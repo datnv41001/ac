@@ -1,0 +1,278 @@
+{
+ "head": "060b128",
+ "backup": "09ab1a4",
+ "at": "09:19",
+ "day": "13/12/2026",
+ "read_at": "2026-12-13 09:19:22",
+ "run": 66,
+ "default": {
+  "line": "703 passed, 412 skipped, 43 subtests passed in 363.37s (0:06:03)",
+  "seconds": "363.37",
+  "exit": 0,
+  "passed": 703,
+  "skipped": 412,
+  "subtests": 43,
+  "failed": 0,
+  "xfail": 0
+ },
+ "default_first": {
+  "seconds": 354.0,
+  "passed": 701,
+  "failed": 1,
+  "skipped": 411
+ },
+ "lab": {
+  "line": "18 passed in 32.34s",
+  "seconds": "32.34",
+  "exit": 0,
+  "passed": 18,
+  "skipped": 0,
+  "subtests": 0
+ },
+ "first_lab": {
+  "seconds": 12.36,
+  "passed": 5,
+  "failed": 3,
+  "skipped": 0
+ },
+ "mutation": {
+  "mutation": {
+   "tree": "434c5b9",
+   "uncommitted": 8,
+   "failed": 1,
+   "skipped": 1,
+   "deselected": 6
+  }
+ },
+ "module": {
+  "tests": 6,
+  "api_tests": 4,
+  "events": 2,
+  "event_names": [
+   "commercial.sow_created",
+   "commercial.sow_revised"
+  ],
+  "operations": 5,
+  "tables": 3,
+  "policies": 7,
+  "pinned": 42,
+  "audit_test": "test_every_staff_write_leaves_one_audit_event_and_a_client_signoff_leaves_none",
+  "sweep_test": "test_a_client_of_another_tenant_named_in_the_body_cannot_receive_a_statement_of_work",
+  "stage": 3,
+  "fields": 15,
+  "codes": [
+   "AGY-03",
+   "WF-01",
+   "WF-21"
+  ],
+  "route": "POST /api/tenants/{tenant_id}/commercial/sows",
+  "limit": 1500,
+  "long_fields": [
+   6,
+   10,
+   11,
+   14,
+   15
+  ],
+  "minutes": [
+   20,
+   30,
+   60
+  ],
+  "schema": 27
+ },
+ "catalog": {
+  "roles": 37,
+  "workflows": 24,
+  "roles_spec": 37,
+  "workflows_spec": 24,
+  "modules": 49
+ },
+ "lab_facts": {
+  "support_versions": [
+   1
+  ],
+  "commercial_versions": [
+   1
+  ],
+  "commercial_tables": 3,
+  "commercial_policies": 7,
+  "commercial_triggers": 5,
+  "commercial_functions": 2,
+  "sow_rows": [
+   25,
+   43,
+   15
+  ],
+  "containers": {
+   "amc-auto-pg": "running"
+  }
+ },
+ "migrate": {
+  "migrate_failed": 4,
+  "migrate_from": "08:48",
+  "migrate_to": "08:55"
+ },
+ "review": {
+  "run_rows_window": 8,
+  "hours": 4.4,
+  "minutes_mean": 33,
+  "minutes_longest": 53,
+  "minutes_shortest": 9,
+  "over_20": 7,
+  "over_30": 4,
+  "over_60": 0,
+  "items": {
+   "AD-06": 3,
+   "AD-05": 3,
+   "AD-55": 1,
+   "M3": 1
+  },
+  "commits_since": 20,
+  "commit_kinds": {
+   "tests only": 5,
+   "records and docs": 12,
+   "product code": 3
+  },
+  "code_commits": [
+   "a6c6d2d",
+   "3740781",
+   "08f04f6"
+  ],
+  "first": "2026-12-13 08:02",
+  "last": "2026-12-12 23:07",
+  "base": "3a87ae9"
+ },
+ "review2": {
+  "records": [
+   "09ab1a4",
+   "fba91e6",
+   "a0e589b",
+   "7cbfb24",
+   "8de27a6",
+   "e0f0b61",
+   "7601d2a",
+   "3a87ae9"
+  ],
+  "ledger_chars_then": 211831,
+  "ledger_chars_now": 149466,
+  "archive_chars_then": 327936,
+  "archive_chars_now": 476040,
+  "review7_minutes": 183.5,
+  "growth_over_1500": [],
+  "growth_measured": 5,
+  "dry_logs_total": 76,
+  "new_tool_scripts_total": 120,
+  "probe_or_debug_total": 5
+ },
+ "run_numbers": {
+  "AD-05": [
+   58,
+   59,
+   60
+  ],
+  "M3": [
+   61
+  ],
+  "AD-55": [
+   62
+  ],
+  "AD-06": [
+   63,
+   64,
+   65
+  ]
+ },
+ "floor": {
+  "then": {
+   "collected": 1091,
+   "passed": 692,
+   "skipped": 399,
+   "subtests": 43,
+   "cost_calls": [
+    "9",
+    "72",
+    "30",
+    "30",
+    "45"
+   ],
+   "cost_row_chars": 2171
+  },
+  "now": {
+   "collected": 1105,
+   "passed": 698,
+   "skipped": 407,
+   "subtests": 43,
+   "cost_calls": [
+    "9",
+    "72",
+    "30",
+    "30",
+    "45"
+   ],
+   "cost_row_chars": 2171
+  },
+  "old": [
+   "08:27",
+   "13/12/2026",
+   "33915f9",
+   "1105",
+   "698",
+   "407",
+   "43",
+   "361,78"
+  ]
+ },
+ "fingerprint": {
+  "fingerprints": 189,
+  "fp": "2dccd09d4328e17cbb4ddfdb0daa5a2ed6f2718704b6645064944a7b97d752fa",
+  "fp_short": "2dccd09d4328"
+ },
+ "tally": {
+  "DONE": 16,
+  "IN_PROGRESS": 1,
+  "OPEN": 38,
+  "BLOCKED-OWNER": 3
+ },
+ "items": {
+  "total": 58,
+  "done": 16
+ },
+ "counters": [
+  66,
+  66,
+  0,
+  12,
+  0,
+  1
+ ],
+ "counters_before": [
+  65,
+  65,
+  0,
+  12,
+  7,
+  0
+ ],
+ "review_lines": 23,
+ "sheet_growth": {
+  "6. Scope": 149,
+  "10. Acceptance criteria": 391,
+  "11. Test requirements": 288,
+  "14. Required evidence": 194,
+  "15. Stop, rollback, handoff": 316
+ },
+ "calls": {
+  "calls": {
+   "before": 0,
+   "after": 0,
+   "used": 0
+  }
+ },
+ "app": {
+  "enabled": 1,
+  "status": "active",
+  "checked": "08:34"
+ },
+ "started": "08:35"
+}

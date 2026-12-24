@@ -1,0 +1,49 @@
+{
+  "http": 201,
+  "response": {
+    "id": "dd8d64e9-a39a-411f-ac68-47f67d1a7323",
+    "deliverable_id": "185d7af2-0549-40bc-b9bf-4a0917791aa1",
+    "client_id": "391e88a9-ec3b-42fd-9770-b1429b936d5e",
+    "brand_id": "ac880d1e-3cc7-4e22-83a3-9e1f86dbf924",
+    "campaign_id": "493b259f-7ef2-470f-a5b7-1689638d32e9",
+    "version": 1,
+    "title": "Tấm gỗ tiêu âm Mộc",
+    "digest": "daf92d387ed10ea420ff5034a6f55b0a451c5b63fd44bd748cf032ea6afa53dc",
+    "status": "pending",
+    "expires_at": "2026-12-18T06:00:55.449334+00:00",
+    "preview": "Chiến lược Marketing\n\nĐối tượng\nNhà thầu phòng thu\n\nLựa chọn chiến lược\nĐề xuất giúp Nhà thầu phòng thu đối chiếu quy cách của Tấm gỗ tiêu âm Mộc trước khi gửi yêu cầu báo giá.\n\nTriển khai trên kênh\nTrên web, đặt điều kiện áp dụng cạnh lời mời báo giá. Chuyển yêu cầu đủ thông tin cho Sales.\n\nQuyết định tiếp theo\nNếu nhiều người gửi nhưng Sales còn phải hỏi lại, ưu tiên sửa trường thông tin thiếu trước khi mở rộng kênh.\n\nKế hoạch đo lường\n\nGiả thuyết cần thử\nThử đặt quy cách trước biểu mẫu để người mua có thể gửi yêu cầu đủ thông tin hơn.\n\nHành động của người mua\nYêu cầu báo giá\n\nPhương pháp đo\nĐối soát mã yêu cầu duy nhất với yêu cầu Sales đủ thông tin để báo giá. So sánh trên lượt vào trang cùng nhóm khách.",
+    "can_comment": true,
+    "can_decide": false,
+    "can_cancel": true,
+    "history": []
+  },
+  "approvals": {
+    "client_measurement": {
+      "receipt": "12b7bc38-1518-45ba-a521-899035389f19",
+      "actor": "d2484e01-d0dd-44b7-8171-2f3fa4daa98d",
+      "note": "Đối chiếu từng trường với đề xuất của Studio cho dữ kiện đã duyệt."
+    },
+    "client_strategy": {
+      "receipt": "ca10c7c6-25e7-4b3c-9683-a97343615a9f",
+      "actor": "d2484e01-d0dd-44b7-8171-2f3fa4daa98d",
+      "note": "Đối chiếu từng trường với đề xuất của Studio cho dữ kiện đã duyệt."
+    },
+    "measurement": {
+      "receipt": "7f77d37f-c955-4ec3-8613-3b3e8dfd1ea9",
+      "actor": "d2484e01-d0dd-44b7-8171-2f3fa4daa98d",
+      "note": "Đối chiếu từng trường với đề xuất của Studio cho dữ kiện đã duyệt."
+    },
+    "research": {
+      "receipt": "12f10d45-be9f-4d8a-a100-2a3a70ae09b5",
+      "actor": "d2484e01-d0dd-44b7-8171-2f3fa4daa98d",
+      "note": "Đối chiếu từng trường với đề xuất của Studio cho dữ kiện đã duyệt."
+    },
+    "strategy": {
+      "receipt": "85e433f6-020d-4793-a181-ec202fb9cdd3",
+      "actor": "d2484e01-d0dd-44b7-8171-2f3fa4daa98d",
+      "note": "Đối chiếu từng trường với đề xuất của Studio cho dữ kiện đã duyệt."
+    }
+  },
+  "expected_qa_revision": 3,
+  "expected_content_digest": "daf92d387ed10ea420ff5034a6f55b0a451c5b63fd44bd748cf032ea6afa53dc"
+}

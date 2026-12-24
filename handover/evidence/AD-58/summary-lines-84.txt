@@ -1,0 +1,11 @@
+RUN 84 (AD-58e, item AD-58): finish AD-58 part one (b6b84ef): sent_at visibility fix (app/quotes.py + migration v2 RLS 002_withdrawn_draft_hidden.sql) and docs/COMMERCIAL-QUOTES.md.
+pre-lock: title: AMC — Chủ dự án sản phẩm tự động trên main cục bộ 15 phút 1 lần | enabled: 0 | status: paused | IDENTICAL | RESULT: APPROVED
+lock (masked copy): run lock: item=AD-58 started=2026-12-14T03:13:10 age=0 minutes
+model calls: model calls after: 0 (the model container amc-auto-model is not running in this run: 0 found and 0 running among the amc-auto containers besides amc-auto-pg, so no call was made or possible; measured at 03:26:24 at the end of the run) — before file mtime 03:10:20.
+item commit: b6b84ef 2026-12-14 03:19:07 Fix AD-58 client visibility for withdrawn-before-sent drafts (API + quotes migration v2 RLS + tests) and add part-one module documentation docs/COMMERCIAL-QUOTES.md: drafts withdrawn with sent_at IS NULL stay hidden from client contacts (404 / 0 RLS rows) while sent-then-withdrawn quotes remain visible and refuse orders (409) | 8 files changed, 150 insertions(+), 10 deletions(-)
+quotes tests: red before fix (SQLite 1 failed, lab 2 failed); after fix SQLite 7 passed/7 skipped, PostgreSQL lab 14 passed; journeys 3 passed; visual check client-sent-390-dark-r84.png confirmed withdrawn draft gone.
+default suite on tree `b6b84ef`: tree b6b84ef uncommitted=0 | uncommitted files:  | started 2026-12-14 03:19:30 | 723 passed, 436 skipped, 43 subtests passed in 371.09s (0:06:11) | pytest exit=0 | ended 2026-12-14 03:25:50
+fingerprint: 0716ec16012b (200 keys), recorded before lab migrate (quote_versions=[1, 2]).
+records commit: c212f7c 2026-12-14 03:26:49 Record run 84 (AD-58 part one complete): sent_at visibility fix + quotes migration v2 RLS + docs/COMMERCIAL-QUOTES.md at b6b84ef, floor 1159/723/436/43 (+1/+1), Lab quotes line level 2, fingerprint 0716ec16012b (200 keys), lesson 135 | numstat: docs/AMC-AUTO-DEV-ARCHIVE.md	0	4; docs/AMC-AUTO-DEV-LEDGER.md	19	19; docs/AMC-AUTO-DEV-LESSONS.md	0	1
+clock: lock 2026-12-14 03:13 (03:13:10), records 03:26, released 03:26:53 — held 14 minutes.
+counters [84, 83, 1, 12, 2, 18] (before [83, 82, 1, 12, 1, 17]); items 62, DONE 21.

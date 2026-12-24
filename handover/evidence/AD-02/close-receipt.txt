@@ -1,0 +1,44 @@
+AD-02 · biên nhận kết thúc lượt định kỳ 2026-12-11, khóa lấy lúc 12:19:32
+ghi lúc 2026-12-11 12:32:15
+git rev-parse HEAD: 2e15bf06db15aa029b46845ff3e91d4a37a26a96
+backup/HEAD.txt:    2e15bf06db15aa029b46845ff3e91d4a37a26a96
+trùng khít: yes
+--- scripts/auto_backup.py --folder $W/backup
+backup holds 2e15bf06db15aa029b46845ff3e91d4a37a26a96
+--- khóa trước khi nhả: số dòng khớp (item, started, token của lượt này)
+1 1 1
+nhả khóa lúc 12:32:15: không còn khóa
+
+=== AD-02 · lượt định kỳ thứ ba, khóa lấy lúc 12:35:24
+ghi lúc 2026-12-11 12:50:27
+git rev-parse HEAD: 6bd6d757db43b48b5c4c73cd6d7db42a73923e4e
+backup/HEAD.txt:    6bd6d757db43b48b5c4c73cd6d7db42a73923e4e
+trùng khít: yes
+--- scripts/auto_backup.py --folder $W/backup
+backup holds 6bd6d757db43b48b5c4c73cd6d7db42a73923e4e
+--- khóa trước khi nhả: số dòng khớp (item, started, token của lượt này)
+1 1 1
+nhả khóa lúc 12:50:28: không còn khóa
+--- run 4 (lock 12:57:46), closed 13:11:34 on 2026-12-11
+code commit: 2b3f54b5108ee3d4e31c0c57e222e0b1bbcc9411 (journey with the customer's browser part, 1 passed in 25.13s; log AD-02-run5-pytest.log)
+RED run (not committed, test saved outside the repo): 1 failed in 20.31s; log AD-02-red-plan-pytest.log; evidence JSON of that run is the live set in this folder incl. plan-context.json
+default suite at 2b3f54b5: 601 passed, 333 skipped, 43 subtests passed in 312.04s; log AD-02c-default-pytest.log
+docs commit: a742be7961bd744d6aeba90a48759d5ce39c46f4
+backup HEAD.txt: a742be7961bd744d6aeba90a48759d5ce39c46f4
+lock ownership before release: item=AD-02, started=2026-12-11T12:57:46, token matches: yes (value not recorded)
+nhả khóa lúc 13:11:44: không còn khóa
+
+=== AD-02 · lượt định kỳ thứ năm, khóa lấy lúc 13:13:20 (khóa nhầm mã AD-IO lấy 13:12:49, nhả 13:13:08; lượt định kỳ 14:03 gặp khóa: BUSY)
+ghi lúc 2026-12-11 14:06:10
+code commit: 5956cab408ecfc22f5f1d3e81658c2c8845418a8 | docs commit: 38787e8ca2358d191056b5b50cfb16140b5c09fe
+journey: 1 passed in 29.13s (log AD-02-run6d-pytest.log; evidence run6d-2026-12-11T1344, 12 screenshots); before it: 1 failed in 307.97s, 1 failed in 27.59s, 1 failed in 28.88s
+default suite at 5956cab: 602 passed, 334 skipped, 43 subtests passed in 394.90s (log AD-02d-default-pytest.log)
+new default-suite test: PostgreSQL lab 2 passed in 10.91s; SQLite 1 passed, 1 skipped in 3.15s
+model: three runs, nine calls, 6917 tokens in, 787 out
+fingerprints recorded this run: 4 (final 28c05fa38a965897f6454bf55c8a9d1aa1c52a4dce5152846e82f201168d712e)
+lab schema version: 27; auto_lab.py migrate exit 0 after the final fingerprint (log AD-02-lab-migrate-4.log)
+backup HEAD.txt: 38787e8ca2358d191056b5b50cfb16140b5c09fe
+trùng khít: yes
+--- khóa trước khi nhả: số dòng khớp (item, started, token của lượt này)
+1 1 1
+nhả khóa lúc 14:06:11: không còn khóa

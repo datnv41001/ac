@@ -1,0 +1,272 @@
+{
+ "run": 79,
+ "at": "00:36",
+ "day": "14/12/2026",
+ "item": "AD-56",
+ "code": "00baf8e",
+ "prev": "b2528be",
+ "lock": "23:58:51",
+ "default": {
+  "line": "716 passed, 429 skipped, 43 subtests passed in 369.15s (0:06:09)",
+  "seconds": "369.15",
+  "exit": 0,
+  "passed": 716,
+  "skipped": 429,
+  "subtests": 43
+ },
+ "collected": 1145,
+ "calls": {
+  "calls": {
+   "before": 0,
+   "after": 0,
+   "used": 0
+  }
+ },
+ "app": {
+  "enabled": 0,
+  "status": "paused",
+  "checked": "23:58"
+ },
+ "counters_before": [
+  78,
+  77,
+  1,
+  12,
+  4,
+  12
+ ],
+ "counters_after": [
+  79,
+  78,
+  1,
+  12,
+  5,
+  13
+ ],
+ "review": {
+  "run": 79,
+  "prev_run": 78,
+  "prev_progressed": 77,
+  "next_run": 80,
+  "review_no": 9,
+  "paused_runs": [
+   74,
+   75,
+   76,
+   77,
+   78,
+   79
+  ],
+  "functions": 7,
+  "journey_functions": 2,
+  "trips": 3,
+  "cites": 6,
+  "doc_cites": 9,
+  "six": 6,
+  "fields": 15,
+  "calls": 834429,
+  "distinct": 57,
+  "window": 0.2,
+  "fp": [
+   "0c931a4d9456",
+   "d7e34236fe71"
+  ],
+  "count": 197,
+  "collected": 1145,
+  "default": [
+   716,
+   429,
+   43
+  ],
+  "more": [
+   1,
+   3
+  ],
+  "red": {
+   "order": [
+    1,
+    2
+   ],
+   "race": 1
+  },
+  "enabled": 0
+ },
+ "doc": {
+  "cites": [
+   [
+    "tests/browser_webhooks.py",
+    "test_staff_read_both_lists_without_any_action_and_a_client_contact_or_another_tenant_reads_nothing"
+   ],
+   [
+    "tests/browser_webhooks.py",
+    "test_the_owner_reads_the_secret_once_reads_the_events_and_revokes_from_the_keyboard"
+   ],
+   [
+    "tests/test_webhooks.py",
+    "test_a_delivery_that_loses_the_race_to_its_own_twin_gets_the_twin_s_answer_and_records_nothing_more"
+   ],
+   [
+    "tests/test_webhooks.py",
+    "test_a_signed_webhook_is_recorded_once_and_a_replay_or_a_failure_duplicates_nothing"
+   ],
+   [
+    "tests/test_webhooks.py",
+    "test_every_staff_write_leaves_one_audit_event_without_the_secret"
+   ],
+   [
+    "tests/test_webhooks.py",
+    "test_only_the_owner_of_the_tenant_manages_endpoints_and_only_staff_read_them"
+   ],
+   [
+    "tests/test_webhooks.py",
+    "test_raw_sql_records_an_event_only_as_the_signed_receiver_and_one_effect_per_event"
+   ],
+   [
+    "tests/test_webhooks.py",
+    "test_startup_refuses_a_partial_webhook_line"
+   ],
+   [
+    "tests/test_webhooks.py",
+    "test_two_deliveries_with_the_same_clock_value_keep_their_order_of_arrival"
+   ]
+  ],
+  "functions": 7
+ },
+ "matrix_cites": [
+  [
+   "tests/test_webhooks.py",
+   "test_a_signed_webhook_is_recorded_once_and_a_replay_or_a_failure_duplicates_nothing"
+  ],
+  [
+   "tests/test_webhooks.py",
+   "test_raw_sql_records_an_event_only_as_the_signed_receiver_and_one_effect_per_event"
+  ],
+  [
+   "tests/test_webhooks.py",
+   "test_a_delivery_that_loses_the_race_to_its_own_twin_gets_the_twin_s_answer_and_records_nothing_more"
+  ],
+  [
+   "tests/test_webhooks.py",
+   "test_two_deliveries_with_the_same_clock_value_keep_their_order_of_arrival"
+  ],
+  [
+   "tests/browser_webhooks.py",
+   "test_the_owner_reads_the_secret_once_reads_the_events_and_revokes_from_the_keyboard"
+  ],
+  [
+   "tests/browser_webhooks.py",
+   "test_staff_read_both_lists_without_any_action_and_a_client_contact_or_another_tenant_reads_nothing"
+  ]
+ ],
+ "first": {
+  "sqlite": {
+   "line": "3 passed, 6 skipped in 5.56s",
+   "seconds": 5.56,
+   "passed": 3,
+   "skipped": 6
+  },
+  "lab": {
+   "line": "8 passed, 1 skipped in 16.87s",
+   "seconds": 16.87,
+   "passed": 8,
+   "skipped": 1
+  }
+ },
+ "last": {
+  "sqlite": {
+   "line": "4 passed, 9 skipped in 7.66s",
+   "seconds": 7.66,
+   "passed": 4,
+   "skipped": 9
+  },
+  "lab": {
+   "line": "11 passed, 2 skipped in 23.43s",
+   "seconds": 23.43,
+   "passed": 11,
+   "skipped": 2
+  }
+ },
+ "journey_red": {
+  "line": "1 failed, 1 passed in 8.97s",
+  "seconds": 8.97,
+  "failed": 1,
+  "passed": 1
+ },
+ "trips": [
+  {
+   "line": "2 passed in 11.01s",
+   "seconds": 11.01,
+   "passed": 2
+  },
+  {
+   "line": "2 passed in 10.44s",
+   "seconds": 10.44,
+   "passed": 2
+  },
+  {
+   "line": "2 passed in 9.48s",
+   "seconds": 9.48,
+   "passed": 2
+  }
+ ],
+ "reading": [
+  {
+   "line": "2 passed in 0.13s",
+   "seconds": 0.13,
+   "passed": 2
+  },
+  {
+   "line": "2 passed in 0.06s",
+   "seconds": 0.06,
+   "passed": 2
+  }
+ ],
+ "order_red": {
+  "sqlite": {
+   "line": "1 failed, 1 skipped in 1.39s",
+   "seconds": 1.39,
+   "failed": 1,
+   "skipped": 1
+  },
+  "lab": {
+   "line": "2 failed in 3.95s",
+   "seconds": 3.95,
+   "failed": 2
+  }
+ },
+ "race_red": {
+  "line": "1 failed, 1 skipped in 3.75s",
+  "seconds": 3.75,
+  "failed": 1,
+  "skipped": 1
+ },
+ "fingerprints": {
+  "first": "0c931a4d9456",
+  "last": "d7e34236fe71",
+  "count": 197,
+  "at": [
+   "00:15",
+   "00:21"
+  ]
+ },
+ "items": {
+  "total": 62,
+  "done": 21,
+  "tally": {
+   "DONE": 21,
+   "OPEN": 38,
+   "BLOCKED-OWNER": 3
+  }
+ },
+ "grown": {
+  "5. Current baseline commit": 108,
+  "6. Scope": 234,
+  "10. Acceptance criteria": 629,
+  "11. Test requirements": 955,
+  "14. Required evidence": 210,
+  "15. Stop, rollback, handoff": 219
+ },
+ "gap": 6,
+ "prev_release": "23:51:53",
+ "opened": "c0a29bb"
+}

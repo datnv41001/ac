@@ -1,0 +1,8 @@
+seed exit=1 | BAD count=7
+   BAD Việc kế carries once 'Review quản trị lần thứ 10 viết ở đầu lượt 82 (sau tám lượt có tiến tr': 0
+   BAD measure lab carries once '6 (5 nhánh bắt lỗi của một đường ghi bị vô hiệu, 1 guard SQLite bị tắt': 0
+   BAD lesson 133 spaces guillemets cleanly
+   BAD gone: 'lần thứ 10 mở ở đầu lượt 82' (1)
+   BAD gone: 'giữ«báo giá' (1)
+   BAD gone: '6 nhánh bắt lỗi' (1)
+   BAD checks: 6

@@ -1,0 +1,6 @@
+{
+  "file": "app/c3_projection.py",
+  "after": "def resolve_brief(workspace, key):",
+  "old": "    row = workspace.db.scalar(workspace.owned_briefs().where(ws.Record.id == key))",
+  "new": "    row = workspace.db.scalar(select(ws.Record).where(ws.Record.id == key))  # mutation: the workspace brief named in the body is read by id, outside the caller's scope"
+}

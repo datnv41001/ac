@@ -1,0 +1,179 @@
+{
+ "run": 74,
+ "at": "21:42",
+ "day": "13/12/2026",
+ "item": "AD-19",
+ "code": "e001641",
+ "prev": "ac52a63",
+ "lock": "21:05:46",
+ "default": {
+  "line": "711 passed, 420 skipped, 43 subtests passed in 489.54s (0:08:09)",
+  "seconds": "489.54",
+  "exit": 0,
+  "passed": 711,
+  "skipped": 420,
+  "subtests": 43
+ },
+ "collected": 1131,
+ "calls": {
+  "calls": {
+   "before": 0,
+   "after": 0,
+   "used": 0
+  }
+ },
+ "app": {
+  "enabled": 0,
+  "status": "paused",
+  "checked": "21:33"
+ },
+ "counters_before": [
+  73,
+  72,
+  1,
+  12,
+  6,
+  7
+ ],
+ "counters_after": [
+  74,
+  73,
+  1,
+  12,
+  0,
+  8
+ ],
+ "review": {
+  "run": 74,
+  "prev": 73,
+  "next_run": 75,
+  "review_no": 9,
+  "prev_review_no": 8,
+  "next_review_no": 10,
+  "next_review_run": 82,
+  "next_r32": 97,
+  "r32_at": "08:27",
+  "r32_day": "13/12/2026",
+  "since8": 6,
+  "first_window_run": 67,
+  "script_runs": [
+   66,
+   73
+  ],
+  "prev_end": "15:21",
+  "gap": 344,
+  "gap_hours": 5,
+  "gap_minutes": 44,
+  "counters": [
+   73,
+   72,
+   1,
+   12,
+   6,
+   7
+  ],
+  "window_rows": 7,
+  "window_productive": 6,
+  "spotcheck_total": 2,
+  "g10": 10
+ },
+ "review_facts": {
+  "total": 278,
+  "prod": 214,
+  "avg": 36,
+  "longest_prod": 56,
+  "failed_minutes": 64,
+  "shortest": 14,
+  "over20": 6,
+  "over30": 4,
+  "over60": 1,
+  "hours": 4.6,
+  "prev_window": 265,
+  "commits": 18,
+  "code": 5,
+  "docs": 13,
+  "ledger": [
+   193036,
+   209442
+  ],
+  "archive": [
+   602099,
+   718364
+  ],
+  "floor0": [
+   1115,
+   703,
+   412,
+   43
+  ],
+  "floor1": [
+   1130,
+   710,
+   420,
+   43
+  ],
+  "dry": 64,
+  "scripts": 110,
+  "first": "09:31",
+  "last": "14:25",
+  "measure": 1500,
+  "target_lines": 200,
+  "journey_attempts": 9,
+  "spotcheck_failed": {
+   "AD-09c": 5,
+   "AD-19a": 1
+  }
+ },
+ "doc": {
+  "operations": 26,
+  "gaps": 9,
+  "threats": 8,
+  "citations": 25,
+  "codes": [
+   "T-01",
+   "T-03",
+   "T-06",
+   "T-07",
+   "T-09"
+  ]
+ },
+ "catalog": {
+  "tables": 14,
+  "forced": 13,
+  "policies": 33,
+  "triggers": 15
+ },
+ "pg_full": {
+  "pg_passed": 1123,
+  "pg_failed": 3,
+  "pg_skipped": 4
+ },
+ "ai": {
+  "first_drafts": 24,
+  "deterministic": 5,
+  "fields": 11,
+  "charter": [
+   49,
+   37,
+   24
+  ],
+  "last_call": "23:01",
+  "last_call_day": "11/12/2026",
+  "group": 4,
+  "widths": [
+   1440,
+   820,
+   390
+  ],
+  "thresholds": [
+   20,
+   30,
+   60
+  ],
+  "rule": [
+   1471,
+   1500
+  ]
+ },
+ "attempts_red": 3
+}

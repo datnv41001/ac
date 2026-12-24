@@ -1,0 +1,58 @@
+ok   records commit subject starts 'AD-60 run 110 records'
+ok   records commit changes exactly the three documents
+ok   three commits since the records of run 109: sheet, item, records
+ok   item commit holds the two files of the facts
+ok   sheet commit holds the ledger only, subject 'AD-60 run 110 sheet'
+ok   numstat of the records commit: ledger 18/18, archive 3/0, lessons 1/0
+ok   guard of run 110: six protected sections identical, token scan of the diff clean
+ok   page: one call to withdraw with the version it shows
+ok   page: one withdraw part, one withdrawn label, the withdrawn line with reason, time and author
+ok   page: the withdraw part stands after the declared condition (the journey proves the reconciled card has none)
+ok   page: the card head names three statuses (reconciled, withdrawn, declared)
+ok   journey: two timing keys, the keyboard helper, the audit event once each; the reason constant
+ok   journey: the final API states of the three outcomes
+ok   red run of the journey: 1 failed, in the withdraw part
+ok   journey-1.log: 1 passed, exit 0, seconds as in the facts
+ok   journeys-all-1.log: 5 passed, exit 0, seconds as in the facts
+ok   journey-brief.log: 1 passed, exit 0, seconds as in the facts
+ok   ruff: all checks passed
+ok   default suite: started on the clean tree of the item commit, summary as in the facts, exit 0, ended 10:22
+ok   default suite: floor numbers 1238 / 761 / 477 / 43, unchanged
+ok   model calls: none before, none after
+ok   automation check IDENTICAL at 09:43
+ok   pictures: 90 png, 18 of the three outcome cards at three widths in both themes
+ok   observation file: five timings as in the facts
+ok   release: own token, 10:34:53, lock none, backup equal to HEAD
+ok   token scan clean: one holder, the run-begin record
+ok   counters 110 / 108 / 2 / 27 / 3 / 11
+ok   counter since review 13 read from Git: 7 after 106, 0 after 107, 1 after 108, 2 after 109
+ok   62 item rows, 24 DONE
+ok   item row ends with the page button at 4161326, IN_PROGRESS
+ok   «Lượt trước»: 09:42 to 10:31, the page button, the suite, the two repairs, the reader, the active chain
+ok   «Lịch»: check at 09:43, active at runs 109 and 110, opened 25 minutes after run 109 released
+ok   floor row: the suite of this run in front of the one of run 109, once
+ok   floor row: the rest of the row is the row of run 109 (the new head replaced the three words «chạy lại ở»)
+ok   «Kiểm thử»: new latest pass, numbers unchanged
+ok   «Lab» row: the migration measurement of run 109 in front of the one of run 97, the rest unchanged
+ok   «Lab» row names files that exist
+ok   «Kế tiếp» ends with run 110
+ok   checkpoint: one row, written 10:31, level 7, the button at 4161326, active at 109 and 110, automation check at 111
+ok   the five fields read belong to the sheet of AD-60
+ok   field 8 is the requirement committed before the code
+ok   field 10 ends with the progress of run 110, once
+ok   field 10 is the field of run 109 with the progress of run 110 appended
+ok   field 11 ends with the result line of run 110
+ok   field 15 ends with the handoff of run 110 (run 111 takes the lock)
+ok   field 14 ends with the evidence of run 110
+ok   caps: field 10 grew 619 (<= 700), field 11 grew 407 (<= 500), as in the facts
+ok   handoff numbers: withdraw_outcome is in the code and not yet in the module document; migration 7 exists and is not named there
+ok   handoff numbers: the document still says 29 routes
+ok   journal: one row of run 110 with the journey numbers
+ok   journal: reader numbers and the six remarks with the counter history
+ok   journal: ends with the next run; six cells
+ok   archive: two measure rows as in the logs and the observation file, once each
+ok   archive without the three new rows is the archive of run 109
+ok   lessons: one new lesson 158, no 159, the rest as before
+ok   reader metadata as in the facts
+ok   reader report starts with the 513 wrapped lines
+RESULT: spotcheck-110: 57 ok, 0 failed

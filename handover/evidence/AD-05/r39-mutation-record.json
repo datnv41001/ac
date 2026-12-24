@@ -1,0 +1,1 @@
+{"file": "app/campaign_role_desk.py", "after": "def decide(", "old": "if x[\"entity\"]==entity and x[\"value\"][\"id\"]==ident", "new": "if x[\"entity\"]==entity"}

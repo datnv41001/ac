@@ -1,0 +1,8 @@
+holders swapped: 2
+404 raised: 35
+2 x require_tenant:98 <- queue:163 <- start:150 <- _run_sync_endpoint:244 <- run:1124 <- _bootstrap_inner:1075 <- _bootstrap:1032
+24 x not_found:53 <- working_copy:70 <- scoped:46 <- review_asset:2 <- _run_sync_endpoint:244 <- run:1124 <- _bootstrap_inner:1075
+4 x require_tenant:98 <- scoped:45 <- scope:76 <- approve:299 <- _run_sync_endpoint:244 <- run:1124 <- _bootstrap_inner:1075
+2 x require_tenant:98 <- scope:41 <- create:113 <- _run_sync_endpoint:244 <- run:1124 <- _bootstrap_inner:1075 <- _bootstrap:1032
+1 x missing:34 <- scope:48 <- create:113 <- _run_sync_endpoint:244 <- run:1124 <- _bootstrap_inner:1075 <- _bootstrap:1032
+2 x require_tenant:98 <- current:140 <- approve:186 <- _run_sync_endpoint:244 <- run:1124 <- _bootstrap_inner:1075 <- _bootstrap:1032

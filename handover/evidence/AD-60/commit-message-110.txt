@@ -1,0 +1,8 @@
+AD-60 run 110 records: page button «Rút lại» at 4161326 after its sheet 3831068, journey step red then green, default suite 761 passed on the clean tree
+
+Sheet of AD-60 (fields 10, 11, 14, 15) and its section 7 row name the page button of commit 4161326 (sheet 3831068
+written before the code) and what is left (module document for the withdrawal path, MKT-14 line, closing at L3);
+the floor row, «Kiểm thử» and «Kế tiếp» take the default suite of the clean tree (1238 collected, 761 passed, 477
+skipped; the floor keeps its numbers); the «Lab» row takes the migration measurement of run 109 and the checkpoint
+names PR & Influence at level 7, as the full read of this run found; the journal row, two measure rows and one lesson
+are added; the counters move to 110 / 108 / 2 / 27 / 3 / 11. Numbers come from the closing facts read from the logs by script.

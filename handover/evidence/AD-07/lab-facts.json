@@ -1,0 +1,20 @@
+{
+ "support_versions": [
+  1
+ ],
+ "commercial_versions": [
+  1
+ ],
+ "commercial_tables": 3,
+ "commercial_policies": 7,
+ "commercial_triggers": 5,
+ "commercial_functions": 2,
+ "sow_rows": [
+  25,
+  43,
+  15
+ ],
+ "containers": {
+  "amc-auto-pg": "running"
+ }
+}

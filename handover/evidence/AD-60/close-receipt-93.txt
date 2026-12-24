@@ -1,0 +1,15 @@
+=== AD-60 mã phần một (nghiên cứu và danh sách chọn, migration v2, 7f27941)
+xác nhận lúc 2026-12-14 13:43:53
+git rev-parse HEAD: 2270d7a2be16735587e4b3ff7d7a1f3e82e10119
+backup/HEAD.txt:    2270d7a2be16735587e4b3ff7d7a1f3e82e10119
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 2270d7a2be16735587e4b3ff7d7a1f3e82e10119
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-60 started=2026-12-14T11:31:07 age=132 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-14, 11:31 đến 13:42: `AD-60` (IN_PROGRESS), không gọi mô hình. Mã phần một (`7f27941`): danh sách nghiên cứu và danh sách chọn trên brief đã bàn giao (`influence_prospects`, `influence_prospect_decisions`, quyết định của khách gắn với digest của nội dung, kết quả theo bước), `002_execution.sql` mức 2, `app/influence_execution.py`, `app/influence_execution_models.py`. 27 cột varchar khớp, kiểm kê 1 đạt, `test_influence_execution.py` + `test_influence.py`: SQLite 8 đạt / 10 bỏ qua, PostgreSQL lab 18 đạt; 5/5 đột biến bị bắt (`r93_mutate.py`). Bộ mặc định trên cây sạch `7f27941`: 1200 thu thập, 742 đạt, 458 bỏ qua, 0 lỗi (722,56 s), sàn tăng 5 đạt và 6 bỏ qua. Ruff đạt; fingerprint `a6e3d0530902` ghi trước migrate. Gộp 3 lượt BUSY (tổng 20). Ứng dụng báo lịch `enabled` 1, `active` ở đầu lượt
+nhả khóa lúc 13:43:55 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

@@ -1,0 +1,8 @@
+seeded copies in r114-seeded: four errors planted (the item row set back to IN_PROGRESS, the counter of runs with progress, the duration of a risk row, the end of the journal row)
+RESULT: seeded copies: 33 ok, 5 red = 5 checks, exactly those fed by the four seeds (the first seed feeds two checks): True
+red checks:
+  - counter Trong đó có tiến triển
+  - items: 62 rows, 25 DONE, none IN_PROGRESS, 3 BLOCKED-OWNER
+  - item row is DONE with the closing
+  - risk row of the full-suite duration
+  - journal row of this run: first row, six cells, both ends

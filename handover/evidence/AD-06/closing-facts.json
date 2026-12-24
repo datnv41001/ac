@@ -1,0 +1,73 @@
+{
+ "head": "3740781",
+ "at": "02:47",
+ "day": "13/12/2026",
+ "run": 63,
+ "default": {
+  "line": "697 passed, 405 skipped, 43 subtests passed in 478.79s (0:07:58)",
+  "seconds": "478.79",
+  "exit": 0,
+  "passed": 697,
+  "skipped": 405,
+  "subtests": 43,
+  "failed": 0,
+  "xfail": 0
+ },
+ "sqlite": {
+  "seconds": 17.38,
+  "passed": 49,
+  "failed": 0,
+  "skipped": 18
+ },
+ "lab": {
+  "seconds": 53.5,
+  "passed": 65,
+  "failed": 0,
+  "skipped": 2
+ },
+ "code": {
+  "tables": 3,
+  "policies": 7,
+  "pg_triggers": 3,
+  "guards": 8,
+  "operations": 8,
+  "tests": 3,
+  "api_tests": 2,
+  "pins": 2,
+  "sql_refused": "42501",
+  "width": 24,
+  "files": 7,
+  "folders": 4,
+  "schema": 27,
+  "schema_next": 28,
+  "next_marker": "028",
+  "sla": [
+   30,
+   240,
+   240,
+   1440,
+   1440,
+   4320
+  ],
+  "severities": [
+   1,
+   2,
+   3
+  ],
+  "widths": [
+   1440,
+   820,
+   390
+  ],
+  "version": 1
+ },
+ "fingerprint": "3a2fb4e63ecb",
+ "first_fingerprint": "6faaf60f4108",
+ "fingerprints": 187,
+ "removed": [
+  10,
+  1,
+  9
+ ],
+ "growth": 1078
+}

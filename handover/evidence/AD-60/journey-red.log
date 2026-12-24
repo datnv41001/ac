@@ -1,0 +1,75 @@
+F
+================================== FAILURES ===================================
+_ test_staff_research_prospects_and_the_client_decides_on_what_they_read_through_the_page[sqlite] _
+tests\browser_influence_execution.py:143: in test_staff_research_prospects_and_the_client_decides_on_what_they_read_through_the_page
+    expect(card.locator(".influence-run > summary")).to_have_text("Pha thực thi · Ứng viên")
+E   AssertionError: Locator expected to have text 'Pha thực thi · Ứng viên'
+E   Actual value: None
+E   Error: element(s) not found 
+E   Call log:
+E     - Expect "to_have_text" locator("#influence-list article").filter(has_text="Autumn serum launch with three creators").locator(".influence-run > summary") with timeout 5000ms
+E     - waiting for locator("#influence-list article").filter(has_text="Autumn serum launch with three creators").locator(".influence-run > summary")
+E   
+E   Aria snapshot:
+E   - link "Đến nội dung chính":
+E     - /url: "#main-content"
+E   - complementary "Thanh điều hướng":
+E     - strong: AMC
+E     - text: AI Marketing Company
+E     - navigation "Điều hướng chính":
+E       - link "Tổng quan":
+E         - /url: "#/overview?campaign=959f7ed1-7eef-46b3-aead-c354e81e886b"
+E       - link "Hồ sơ doanh nghiệp":
+E         - /url: "#/knowledge?campaign=959f7ed1-7eef-46b3-aead-c354e81e886b"
+E       - link "Chiến dịch":
+E         - /url: "#/campaigns?campaign=959f7ed1-7eef-46b3-aead-c354e81e886b"
+E       - link "Đội ngũ AI":
+E         - /url: "#/workforce?campaign=959f7ed1-7eef-46b3-aead-c354e81e886b"
+E       - link "Phê duyệt":
+E         - /url: "#/reviews?campaign=959f7ed1-7eef-46b3-aead-c354e81e886b"
+E       - link "Hỗ trợ và sự cố":
+E         - /url: "#/support?campaign=959f7ed1-7eef-46b3-aead-c354e81e886b"
+E       - link "Trung tâm trợ giúp và phiếu hỗ trợ":
+E         - /url: "#/support-ops?campaign=959f7ed1-7eef-46b3-aead-c354e81e886b"
+E         - text: Trung tâm trợ giúp
+E       - link "Hợp đồng phạm vi công việc":
+E         - /url: "#/commercial?campaign=959f7ed1-7eef-46b3-aead-c354e81e886b"
+E       - link "Biểu giá và báo giá":
+E         - /url: "#/quotes?campaign=959f7ed1-7eef-46b3-aead-c354e81e886b"
+E       - link "Hợp đồng và phụ lục":
+E         - /url: "#/contracts?campaign=959f7ed1-7eef-46b3-aead-c354e81e886b"
+E       - link "Thuê bao và mức dùng":
+E         - /url: "#/billing?campaign=959f7ed1-7eef-46b3-aead-c354e81e886b"
+E       - link "Brief truyền thông và quyền duyệt":
+E         - /url: "#/influence?campaign=959f7ed1-7eef-46b3-aead-c354e81e886b"
+E       - link "Điểm nhận webhook và sự kiện":
+E         - /url: "#/webhooks?campaign=959f7ed1-7eef-46b3-aead-c354e81e886b"
+E       - link "Bản giao":
+E         - /url: "#/deliverables?campaign=959f7ed1-7eef-46b3-aead-c354e81e886b"
+E       - link "Thiết lập nghiệp vụ":
+E         - /url: "#/settings?campaign=959f7ed1-7eef-46b3-aead-c354e81e886b"
+E       - link "Tài khoản":
+E         - /url: "#/account?campaign=959f7ed1-7eef-46b3-aead-c354e81e886b"
+E     - button "Thu gọn thanh điều hướng" [expanded]: Thu gọn
+E   - main:
+E     - button "Agency"
+E     - text: /Brief truyền thông và quyền duyệt
+E     - button "Làm mới workspace"
+E     - button "Tài khoản và giao diện"
+E     - region "Brief truyền thông và quyền duyệt":
+E       - heading "Brief truyền thông và quyền duyệt" [level=2]
+E       - paragraph: "Mỗi brief có các mục: claim, quyền hình ảnh và phát ngôn, mỗi mục có các bản đánh số. Sửa một mục thì lập bản mới; khách duyệt đúng bản đã đọc. Bàn giao khi mọi mục đều được duyệt ở bản hiện tại."
+E       - group: Lập brief mới
+E       - status
+E       - article:
+E         - heading "Autumn serum launch with three creators" [level=3]
+E         - paragraph: "Khách: Client A · Trạng thái: Đã bàn giao lúc 22:26 14/12/26 bởi 99070c2a"
+E         - 'heading "Claim · Bản hiện tại: 1 · Đã duyệt bởi 8eabaa45 lúc 22:26 14/12/26" [level=4]'
+E         - paragraph: The creators may show the serum bottle in three frames
+E         - paragraph: "Mã bản (digest): 1b2d01f8d387d9f57198061a108d72397ba3851fa50de9595565aeaf05f6e758"
+E         - group: Lịch sử các bản (1)
+E     - text: AI Marketing Company · Phiên bản phát triển nội bộ.
+=========================== short test summary info ===========================
+FAILED tests/browser_influence_execution.py::test_staff_research_prospects_and_the_client_decides_on_what_they_read_through_the_page[sqlite]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 11.50s

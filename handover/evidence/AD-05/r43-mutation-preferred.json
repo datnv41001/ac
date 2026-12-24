@@ -1,0 +1,1 @@
+{"file": "app/knowledge_authority.py", "after": "def change_state(", "old": "preferred = store.get(m.KnowledgeRevision, command.preferred_revision)", "new": "preferred = store.db.get(m.KnowledgeRevision, command.preferred_revision)"}

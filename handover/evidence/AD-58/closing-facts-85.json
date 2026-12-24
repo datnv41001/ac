@@ -1,0 +1,137 @@
+{
+ "run": 85,
+ "at": "03:56",
+ "day": "14/12/2026",
+ "item": "AD-58",
+ "code": "2882088",
+ "prev": "c212f7c",
+ "lock": "03:33:50",
+ "calls": {
+  "calls": {
+   "before": 0,
+   "after": 0,
+   "used": 0
+  }
+ },
+ "app": {
+  "enabled": 0,
+  "status": "paused",
+  "checked": "03:29"
+ },
+ "counters_before": [
+  84,
+  83,
+  1,
+  12,
+  2,
+  18
+ ],
+ "counters_after": [
+  85,
+  84,
+  1,
+  12,
+  3,
+  19
+ ],
+ "review": {
+  "run": 85,
+  "prev": 84,
+  "next_run": 86,
+  "review_no": 10,
+  "next_review_no": 11,
+  "next_review_run": 90,
+  "next_r32": 97,
+  "since8": 2,
+  "counters": [
+   84,
+   83,
+   1,
+   12,
+   2,
+   18
+  ]
+ },
+ "default": {
+  "line": "729 passed, 442 skipped, 43 subtests passed in 380.64s (0:06:20)",
+  "seconds": "380.64",
+  "exit": 0,
+  "passed": 729,
+  "skipped": 442,
+  "subtests": 43
+ },
+ "collected": 1171,
+ "contracts_sqlite": [
+  null,
+  "6",
+  "6",
+  null,
+  "8.08"
+ ],
+ "contracts_lab": [
+  null,
+  "12",
+  null,
+  null,
+  "23.81"
+ ],
+ "quotes_commercial_lab": [
+  null,
+  "24",
+  null,
+  null,
+  "45.71"
+ ],
+ "mutations": 4,
+ "fingerprint": "e988ca1723de",
+ "fingerprints_before": "0716ec16012b",
+ "fingerprint_count": 203,
+ "appends": [
+  "03:40",
+  "03:41",
+  "03:46"
+ ],
+ "items": {
+  "total": 62,
+  "done": 21,
+  "tally": {
+   "DONE": 21,
+   "OPEN": 37,
+   "BLOCKED-OWNER": 3,
+   "IN_PROGRESS": 1
+  }
+ },
+ "gap": 6,
+ "prev_release": "03:26:53",
+ "grown": {
+  "1": 0,
+  "2": 0,
+  "3": 0,
+  "4": 0,
+  "5": 0,
+  "6": 394,
+  "7": 0,
+  "8": 579,
+  "9": 344,
+  "10": 619,
+  "11": 333,
+  "12": 0,
+  "13": 0,
+  "14": 357,
+  "15": 435
+ },
+ "files": [
+  "app/contract_models.py",
+  "app/contracts.py",
+  "app/main.py",
+  "migrations/apply.py",
+  "migrations/quotes/003_contracts.sql",
+  "migrations/quotes_contract.py",
+  "migrations/registry-runtime.lock.json",
+  "tests/test_body_identifier_inventory.py",
+  "tests/test_contracts.py",
+  "tests/test_quotes.py"
+ ],
+ "insertions": 1223,
+ "lines_read": 419
+}

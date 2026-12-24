@@ -1,0 +1,184 @@
+COMMERCIAL TESTS ON SQLITE, EVERY ATTEMPT (the PostgreSQL variants are skipped without AMC_TEST_PG)
+AD-07a-sqlite-1.log:
+tree 434c5b9 uncommitted=8
+1 failed, 4 skipped, 3 errors in 0.68s
+pytest exit=1
+AD-07a-sqlite-2.log:
+tree 434c5b9 uncommitted=8
+2 failed, 2 passed, 4 skipped in 4.38s
+pytest exit=1
+AD-07a-sqlite-3.log:
+tree 434c5b9 uncommitted=8
+1 failed, 3 passed, 4 skipped in 4.44s
+pytest exit=1
+AD-07a-sqlite-4.log:
+tree 434c5b9 uncommitted=8
+4 passed, 4 skipped in 4.39s
+pytest exit=0
+AD-07a-sqlite-5.log:
+4 passed, 4 skipped in 4.73s
+AD-07a-sqlite-6.log:
+4 passed, 4 skipped in 4.67s
+AD-07a-pin-sqlite.log:
+tree d75599b uncommitted=2
+started 2026-12-13 09:05:14
+6 passed, 5 skipped in 6.88s
+pytest exit=0
+ended 2026-12-13 09:05:23
+
+MUTATION: app.commercial.audit replaced by a no-op IN MEMORY; the audit test must fail (nothing is changed on disk)
+AD-07a-mutation.log:
+tree 434c5b9 uncommitted=8
+MUTATION: app.commercial.audit replaced by a no-op in memory
+E   AssertionError: assert [] == [('commercial...e9e880217c3')]
+FAILED tests/test_commercial.py::test_every_staff_write_leaves_one_audit_event_and_a_client_signoff_leaves_none[sqlite]
+1 failed, 1 skipped, 6 deselected, 1 warning in 1.50s
+
+POSTGRESQL LAB (AMC_TEST_PG=1), EVERY ATTEMPT
+AD-07a-lab-1.log:
+tree 434c5b9 uncommitted=8
+started 2026-12-13 08:48:54
+3 failed, 5 passed in 12.36s
+pytest exit=1
+ended 2026-12-13 08:49:09
+AD-07a-lab-2.log:
+1 failed, 7 deselected in 2.19s
+3 failed, 5 passed in 12.76s
+AD-07a-lab-3.log:
+tree 434c5b9 uncommitted=8
+started 2026-12-13 08:52:34
+8 passed in 13.49s
+pytest exit=0
+ended 2026-12-13 08:52:50
+AD-07a-lab-4.log:
+tree 434c5b9 uncommitted=8
+started 2026-12-13 08:53:35
+8 passed in 14.43s
+pytest exit=0
+ended 2026-12-13 08:53:51
+AD-07a-lab.log:
+tree 060b128 uncommitted=0
+started 2026-12-13 09:05:45
+18 passed in 32.34s
+pytest exit=0
+ended 2026-12-13 09:06:20
+
+LAB MIGRATE: FOUR ATTEMPTS BEFORE THE RUNTIME FINGERPRINT WAS RECORDED, ONE AFTER
+AD-07a-lab-migrate-1.log:
+AMC schema version 27 ready
+ValueError: Unsupported adapter, role or skill version for director
+AD-07a-lab-migrate-2.log:
+AMC schema version 27 ready
+ValueError: Unsupported adapter, role or skill version for director
+AD-07a-lab-migrate-3.log:
+AMC schema version 27 ready
+ValueError: Unsupported adapter, role or skill version for director
+AD-07a-lab-migrate-4.log:
+AMC schema version 27 ready
+ValueError: Unsupported adapter, role or skill version for director
+AD-07a-lab-migrate-5.log:
+tree 060b128 uncommitted=0 fingerprint-recorded=1
+started 2026-12-13 09:12:19
+AMC schema version 27 ready
+migrate exit=0
+ended 2026-12-13 09:12:34
+
+DEFAULT SUITE, FIRST RUN ON THE MODULE COMMIT (RED ON THE PINNED INVENTORY), THEN RUFF
+AD-07a-default-red.log:
+tree d75599b uncommitted=0
+started 2026-12-13 08:56:56
+1 failed, 701 passed, 411 skipped, 43 subtests passed in 354.00s (0:05:53)
+pytest exit=1
+ended 2026-12-13 09:02:58
+E   AssertionError: {'new routes with identifier fields in the body: sweep them for matrix row 3 or record why not': ['POST /api/tenants/{...r present: update this table': [], 'routes whose identifier fields changed: sweep the new field or record why not': {}}
+E   assert (not ['POST /api/tenants/{tenant_id}/commercial/sows'])
+FAILED tests/test_body_identifier_inventory.py::test_every_identifier_field_of_every_mutating_route_is_on_the_pinned_list
+AD-07a-ruff.log:
+All checks passed!
+
+
+DEFAULT SUITE, SECOND RUN ON THE COMMIT WITH THE PIN AND THE SWEEP
+AD-07a-default.log:
+tree 060b128 uncommitted=0
+started 2026-12-13 09:06:30
+703 passed, 412 skipped, 43 subtests passed in 363.37s (0:06:03)
+pytest exit=0
+ended 2026-12-13 09:12:42
+
+RUNTIME LOCK (before the work; after the module; after the append)
+AD-07a-lock-check-before.log:
+fingerprint                : 99b81f5d8492754576ea3ea2b221fd52a875036d14a48126e385e41b4a67274f
+already recorded           : True
+RESULT: APPROVED
+AD-07a-lock-check-fence.log:
+fingerprint                : 2dccd09d4328e17cbb4ddfdb0daa5a2ed6f2718704b6645064944a7b97d752fa
+already recorded           : False
+RESULT: APPROVABLE
+AD-07a-lock-append.log:
+fingerprint                : 2dccd09d4328e17cbb4ddfdb0daa5a2ed6f2718704b6645064944a7b97d752fa
+already recorded           : False
+RESULT: APPROVABLE
+fingerprint                : 2dccd09d4328e17cbb4ddfdb0daa5a2ed6f2718704b6645064944a7b97d752fa
+already recorded           : True
+RESULT: APPROVED
+
+AUTOMATION COPY AND SCHEDULE
+title: AMC — Chủ dự án sản phẩm tự động trên main cục bộ 15 phút 1 lần | enabled: 1 | status: active
+IDENTICAL
+
+CLOSING SCRIPT: DRY RUNS, THEN THE REAL WRITE
+AD-07a-close-dry1.log: KeyError: 'passed'
+AD-07a-close-dry2.log: KeyError: 'failed'
+AD-07a-close-dry3.log: AssertionError: {'AD-05': [1, 2, 3], 'M3': [4], 'AD-55': [5], 'AD-06': [6, 7, 8]}
+AD-07a-close-dry4.log: AssertionError: mercial (sandbox) | Đổi giá/phạm vi SOW buộc signoff đúng revision; mở ở lượt 08:41 ngày 13/12/2026 (phiếu ở mục 8, khóa lượt lấy bằng mã `AD-07`) | IN_PROGRESS
+AD-07a-close-dry5.log: AssertionError: | Fingerprint runtime |
+AD-07a-close-dry6.log: AssertionError: [('mở ở lượt 66 sau review 8', 16)]
+AD-07a-close-dry7.log: r66: ledger lines 25, archive lines 18, lesson lines 3, problems 2
+AD-07a-close-dry8.log: r66: ledger lines 25, archive lines 18, lesson lines 3, problems 0
+AD-07a-close-dry9.log: r66: ledger lines 25, archive lines 18, lesson lines 3, problems 0
+AD-07a-close.log: r66: ledger lines 25, archive lines 18, lesson lines 3, problems 0 | written
+
+SPOT CHECK OF THE WRITTEN RECORDS (read back from the committed files)
+AD-07a-spotcheck.log:
+LEDGER: lines 406, bare LF 0, ends with CRLF True
+ARCHIVE: lines 1225, bare LF 0, ends with CRLF True
+LESSONS: lines 151, bare LF 0, ends with CRLF True
+ok   schedule line intact
+ok   counter «Lượt đã lấy khóa, tính dồn»
+ok   counter «Trong đó có tiến triển»
+ok   counter «Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng»
+ok   counter «Lượt BUSY hoặc BLOCKED: không có khóa»
+ok   counter «Lượt có tiến triển từ review 8 gần nhất»
+ok   counter «Lượt có tiến triển từ lần rà 32 gần nhất»
+ok   AD-07 row IN_PROGRESS with the progress of this run
+ok   item totals row
+ok   status of every item row
+ok   Lịch
+ok   floor row
+ok   PG full row
+ok   fingerprint row
+ok   lab row
+ok   checkpoint
+ok   việc kế
+ok   milestone
+ok   sheet still in section 8 with five grown fields
+ok   sheet field 11 counts
+ok   two risk rows after the SAA-09 row, four cells each
+ok   Giai đoạn
+ok   Kiểm thử
+ok   Kế tiếp
+ok   no stale phrase left in the ledger
+ok   one review-8 block, above the review-7 block
+ok   review block: ten numbered questions
+ok   one journal row, six cells, first in the table
+ok   four decision rows of today with six cells
+ok   one measurement row, two cells
+ok   lessons 102 to 104
+closing facts file: True
+checks failed: 0
+
+DOCUMENT SHAPE CHECK
+AD-07a-shape.log:
+docs/AMC-AUTO-DEV-LEDGER.md HEAD {'rows': 209, 'unterminated': 0, 'cr': 0, 'placeholders': 2} now {'rows': 211, 'unterminated': 0, 'cr': 406, 'placeholders': 2}
+docs/AMC-AUTO-DEV-ARCHIVE.md HEAD {'rows': 593, 'unterminated': 0, 'cr': 0, 'placeholders': 6} now {'rows': 599, 'unterminated': 0, 'cr': 1225, 'placeholders': 6}
+docs/AMC-AUTO-DEV-LESSONS.md HEAD {'rows': 0, 'unterminated': 0, 'cr': 0, 'placeholders': 0} now {'rows': 0, 'unterminated': 0, 'cr': 151, 'placeholders': 0}

@@ -1,0 +1,11 @@
+publisher migrations/apply.py of the clone, exit 0 | AMC schema version 27 ready
+versions after: [1, 2, 3, 4, 5]
+  column: ('character varying', 160, 'NO', "''::character varying")
+  note in step function: 828
+  note=p_note in decide function: 2212
+  decide security definer / config: (True, ['search_path=pg_catalog'])
+  runtime: exec decide, exec step, select, insert, update: (True, False, True, False, False)
+  policies: 4
+  triggers: ['billing_refund_first', 'billing_refund_fixed', 'billing_refund_step']
+  rls on / forced: (True, True)
+publish exit=0

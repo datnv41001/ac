@@ -1,0 +1,219 @@
+{
+  "model": {
+    "provider": "llama.cpp loopback",
+    "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "build": "b12648-44d50873b"
+  },
+  "run": {
+    "id": "f5e671e3-cf42-44e9-a05d-89dbaf233161",
+    "state": "awaiting_qa",
+    "deliverable_id": "29af037c-f818-46c6-8c87-47f7a628e700",
+    "checkpoint_count": 3,
+    "last_error": null
+  },
+  "plan": {
+    "id": "12dbf013-f02c-4737-b631-501b2932e229",
+    "revision": 1,
+    "digest": "7439061f8bb68e07ff651457797494d80f5720e94f17a34cfe377e933e64416f",
+    "status": "approved",
+    "objective": "Tăng yêu cầu báo giá tấm gỗ cho dự án phòng thu",
+    "target_outcome": "Yêu cầu đủ số lượng và địa bàn để báo giá",
+    "duration_days": 14
+  },
+  "pending_plan": {
+    "id": "8467a288-0e1d-4930-b489-269b025c3a59",
+    "revision": 2,
+    "status": "proposed",
+    "duration_days": 21
+  },
+  "document": {
+    "id": "29af037c-f818-46c6-8c87-47f7a628e700",
+    "title": "Tấm gỗ tiêu âm Mộc",
+    "status": "submitted",
+    "qa_revision": 1,
+    "content_digest": "4d80ed4c946c35acf4e79cbf7ee600bbf10a12f0aa896954f51812f4109709e4",
+    "content_keys": [
+      "client_preview",
+      "studio",
+      "workforce_run_id"
+    ],
+    "body": "Tấm gỗ tiêu âm Mộc\n\nPhạm vi: HN\n\nGiá tham khảo: 430.000 VND / 1 hộp, đã gồm thuế. Đơn tối thiểu: 1 hộp. Áp dụng từ 1 hộp. Số lượng đối chiếu: 1 hộp. Xác nhận số lượng trước khi đặt.\n\nLớp mặt phủ veneer. Dùng trong nhà."
+  },
+  "studio": {
+    "mode": "saved",
+    "status": "submitted",
+    "revision": 1,
+    "workflow": "WF-03/research-strategy-draft@3",
+    "delivery_version": null,
+    "groups": {
+      "research": {
+        "buyer_problem": "Kiểm chứng nhu cầu với khách hàng trong thị trường đã chọn.",
+        "research_question": "Compare the approved facts with the buyer hypothesis.",
+        "evidence": "Giá tham khảo: 430.000 VND / 1 hộp, đã gồm thuế. Đơn tối thiểu: 1 hộp. Áp dụng từ 1 hộp. Số lượng đối chiếu: 1 hộp. Xác nhận số lượng trước khi đặt.\nLớp mặt phủ veneer. Dùng trong nhà.",
+        "hypothesis": "Giả thuyết cần thử: làm rõ điều kiện của Tấm gỗ tiêu âm Mộc giúp Nhà thầu phòng thu chọn bước tiếp theo."
+      },
+      "strategy": {
+        "positioning": "Tăng yêu cầu báo giá tấm gỗ cho dự án phòng thu",
+        "channel_choice": "web",
+        "rationale": "The buyer needs require interviews",
+        "execution": "Soạn hai phiên bản giới thiệu Tấm gỗ tiêu âm Mộc trên web, giữ nguyên điều kiện và đo cùng một hành động."
+      },
+      "measurement": {
+        "test_hypothesis": "Tăng yêu cầu báo giá tấm gỗ cho dự án phòng thu",
+        "measurable_action": "Yêu cầu báo giá",
+        "measurement_method": "Count completed request forms"
+      }
+    },
+    "asset_digests": {
+      "research": "662d5cdca92447707c6f25b7542715675d79b9c5ef2473fede558ac5b1b5e213",
+      "strategy": "0b0c3bc0cbbc5bfcf52c5559d6a1b672ba31c372674c66789c283d79f5106f78",
+      "measurement": "5ababbf8632441e3187b832e0c8b86cd606f2cfa5a2c0c21d0a559bac8909e69"
+    },
+    "approvals": {},
+    "quality_issues": [
+      {
+        "group": "measurement",
+        "field": "test_hypothesis",
+        "reason": "repetition"
+      }
+    ],
+    "strategy_handoff_available": false
+  },
+  "findings": [
+    {
+      "id": "bb8f394bb4ea1653be25d239909e1410aeb4ad7362ccd1c07ea3bf14499f00d4",
+      "field": "title",
+      "outcome": "verified"
+    },
+    {
+      "id": "9b16d223c271ad6561b9d3dc0c153ca3d09c4d7bc5013c363813a5307cfaaaeb",
+      "field": "client_preview",
+      "outcome": "verified"
+    },
+    {
+      "id": "be451fe1c2be76a95bf6d298b10dabbcdf8900041a9c04f6ee9be8660fa493c1",
+      "field": "client_preview",
+      "outcome": "verified"
+    },
+    {
+      "id": "1ab4a784e6385cb80b2f945ee7d8c1fd4cfe1e0cec4318b47b8f061de7eb0715",
+      "field": "client_preview",
+      "outcome": "verified"
+    },
+    {
+      "id": "a35cd074f492cf7f2cb39d96b59e745b0ad69441fce8a10f396103da0f08dcab",
+      "field": "client_preview",
+      "outcome": "verified"
+    },
+    {
+      "id": "cd3442687f2da026542602f3be94dc3613de1928f7746b5552e7debc1347982d",
+      "field": "studio.research.buyer_problem",
+      "outcome": "unresolved"
+    },
+    {
+      "id": "ad9309c2dafabe14802ac974175c111d8e3abcc82f897a58845cde13b972cbd4",
+      "field": "studio.research.research_question",
+      "outcome": "unresolved"
+    },
+    {
+      "id": "bbeac4af4a331dbcd7be0189425e3bbcaff394b1cc08c717e7eb7b8ebd982006",
+      "field": "studio.research.evidence",
+      "outcome": "verified"
+    },
+    {
+      "id": "88f55bf43448a844fbd94f93fdca9d3e05555e52b48f48c263c8036bc1f1d7f9",
+      "field": "studio.research.evidence",
+      "outcome": "verified"
+    },
+    {
+      "id": "cea70fb25c9672e0ab0c9e9fe68a0f8c44d69e0541c6437414eb2c968523b919",
+      "field": "studio.research.hypothesis",
+      "outcome": "editorial"
+    },
+    {
+      "id": "38e42435f48cf83a2766f05638813cb48b056c303e296f44ae592dbd6b1a9c33",
+      "field": "studio.strategy.positioning",
+      "outcome": "unresolved"
+    },
+    {
+      "id": "9d2ca95ffe6b9e5d38441ed1ce5858db1cf949b4c27a49cb6f4e13fa18d8a6a9",
+      "field": "studio.strategy.channel_choice",
+      "outcome": "editorial"
+    },
+    {
+      "id": "d6bceefb6f63101aa26ceca8727d9eed2ce680b7659f6419bd734a719eda6cab",
+      "field": "studio.strategy.rationale",
+      "outcome": "unresolved"
+    },
+    {
+      "id": "3903b5b9014d8fd91c5f091b5eab8b694ba235a4c993f7627945dc7179bb044b",
+      "field": "studio.strategy.execution",
+      "outcome": "editorial"
+    },
+    {
+      "id": "98dbde962f00949ea62e1db03d2531d7d6338bce93d3ef4955a601676337e8af",
+      "field": "studio.measurement.test_hypothesis",
+      "outcome": "unresolved"
+    },
+    {
+      "id": "e1329714a3cc54a1084ebfd8e1680366da1b63985ca5465d32b80309bdee10a0",
+      "field": "studio.measurement.measurable_action",
+      "outcome": "editorial"
+    },
+    {
+      "id": "12eefea6e0d72181914b8519132a6f41f8183aa0b656b2e3b858217582aadff8",
+      "field": "studio.measurement.measurement_method",
+      "outcome": "unresolved"
+    }
+  ],
+  "model_values_in_preview": [],
+  "attempts": [
+    {
+      "attempt_id": "9897a671-aed5-493f-8dd0-5170afc97770",
+      "skill": "c3_skills_director",
+      "input_tokens": 546,
+      "output_tokens": 60,
+      "raw_output": {
+        "primary_assignment": "Compare the approved facts with the buyer hypothesis.",
+        "secondary_assignment": "Design a bounded test of the positioning and define its metric."
+      },
+      "reported": true
+    },
+    {
+      "attempt_id": "006ff6db-f2e0-4b4f-b024-f35f9f253531",
+      "skill": "c3_skills_research",
+      "input_tokens": 819,
+      "output_tokens": 86,
+      "raw_output": {
+        "segment": "Nhà thầu phòng thu",
+        "source_ids": [
+          "F1",
+          "F2"
+        ],
+        "buyer_problem": "Kiểm chứng nhu cầu với khách hàng trong thị trường đã chọn.",
+        "evidence_needed": "Xác minh số liệu nền và kết quả bằng dữ liệu đo thực tế.",
+        "research_question": "Compare the approved facts with the buyer hypothesis."
+      },
+      "reported": true
+    },
+    {
+      "attempt_id": "8fa27a58-9078-4c98-ab29-ac46f1314c59",
+      "skill": "c3_skills_strategy",
+      "input_tokens": 943,
+      "output_tokens": 111,
+      "raw_output": {
+        "rationale": "The buyer needs require interviews",
+        "source_ids": [
+          "F1",
+          "F2"
+        ],
+        "positioning": "Tăng yêu cầu báo giá tấm gỗ cho dự án phòng thu",
+        "channel_choice": "web",
+        "test_hypothesis": "Tăng yêu cầu báo giá tấm gỗ cho dự án phòng thu",
+        "measurable_action": "Count completed request forms",
+        "measurement_method": "Count completed request forms"
+      },
+      "reported": true
+    }
+  ]
+}

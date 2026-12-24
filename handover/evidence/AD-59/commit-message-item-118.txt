@@ -1,0 +1,24 @@
+AD-59 part one tests: a lost race and a failure of another kind on the three writing routes (lab only)
+
+One file: tests/test_billing_invoicing.py, +130 lines, four new test functions through the new
+fixture `lab` (the PostgreSQL arm alone; skipped without AMC_TEST_PG, like the lab variants of `api`):
+
+- test_a_write_that_lost_the_race_is_refused_and_the_loser_records_nothing: a rival's write reaches
+  the database between the API's read and its write. The hook sits where the driver sends the API's
+  statement (psycopg.Cursor.execute: Session.scalar does not pass through Session.execute, and the
+  tax-rate route reads its function through scalar) and lets the rival's call of the same database
+  function commit first; the function raises SQLSTATE 55000, the API answers 409 (issue and void),
+  the invoice keeps what the rival wrote and the loser leaves no audit event. Without a rival the
+  same writes are done and leave their events.
+- test_a_database_failure_of_another_kind_is_not_a_refusal_on_a_rate / _on_an_issue / _on_a_void:
+  a psycopg.OperationalError carrying SQLSTATE 08006 is raised at the same hook; the route sees a
+  DBAPIError, the request fails with 500 (never dressed up as a 409 refusal), the invoices, the rates
+  and the audit trail are exactly as before, and the same request succeeds when it is sent again.
+  The failing request keeps no connection: the server closes it after the failure.
+
+Nothing under app/ or migrations/ changes, so the runtime fingerprint stays (no. 219,
+e63a9293b3a9); targeted tests on SQLite 12 passed 15 skipped (the four new functions skip there),
+27 passed on the lab branch; ruff clean. The ten mutations of the except branches
+(4 in add_tax_rate, 3 in issue_invoice, 3 in void_invoice) were all killed on the lab,
+with three null-mutation controls green. The default suite follows on the clean tree of this commit;
+run 118 records its numbers (a new floor: skips higher by these four lab-only functions).

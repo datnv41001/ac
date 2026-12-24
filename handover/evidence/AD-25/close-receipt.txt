@@ -1,0 +1,16 @@
+
+=== AD-25 · lượt định kỳ thứ chín, khóa lấy lúc 18:57:21
+xác nhận lúc 2026-12-11 19:38:11
+git rev-parse HEAD: ba98a5c65be86867112f6bbe23e94623db8ecd5a
+backup/HEAD.txt:    ba98a5c65be86867112f6bbe23e94623db8ecd5a
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds ba98a5c65be86867112f6bbe23e94623db8ecd5a
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-25 started=2026-12-11T18:57:21 age=40 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+ghi chú: 18 lần gọi mô hình trong lượt này, bằng trần ghi trong phiếu; ứng dụng báo lịch tạm dừng từ lúc kiểm tra 19:25; lỗi run-status dưới -X utf8 ghi ở AD-47
+nhả khóa lúc 19:38:12 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

@@ -1,0 +1,9 @@
+--- AD-60h-r99-dry1.log (last line): AttributeError: 'NoneType' object has no attribute 'group'
+--- AD-60h-r99-dry2.log (last line): AssertionError: ['ecc2f15', 1224, 754, 470, 43]
+--- AD-60h-r99-dry3.log (last line): AssertionError: ({'AD-60': 6, 'AD-57': 1}, {'AD-58': 7, 'AD-60': 6, 'AD-57': 5, 'AD-56': 4, 'AD-19': 3, 'AD-09': 3, 'AD-08': 2, 'AD-07': 2})
+--- AD-60h-r99-dry4.log (last line): AssertionError: (True, 5, 39)
+--- AD-60h-r99-dry5.log (last line): AssertionError: (26, 62, 3, 156)
+--- AD-60h-r99-dry6.log (last line): AssertionError
+--- AD-60h-r99-dry7.log (last line): dry run complete
+--- AD-60h-r99-dry8.log (last line): dry run complete
+--- AD-60h-r99-dry9.log (last line): dry run complete

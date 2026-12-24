@@ -1,0 +1,18 @@
+FAIL HEAD equals the backup and the tree is clean
+FAIL the records commit touches the three record documents only
+FAIL ledger 13 lines changed, archive 15 added, lessons 1 added
+ok   no lock file is left
+ok   the token of the run is in none of the committed documents
+ok   sections 1, 3, 4, 5, 6, 10 identical to the previous commit
+FAIL only sections 0, 8 and 12 changed
+ok   the floor row and «Kiểm thử» are unchanged
+ok   62 items: DONE 24, OPEN 34, IN_PROGRESS 1, BLOCKED-OWNER 3; the AD-60 row unchanged
+FAIL counters 107 / 105 / 2 / 27 / 0 / 8: lock, progress and ra-32 counters +1, the review counter reset to 0, failed and lockless unchanged
+ok   «Lịch» names review 13 at the write time of the run and review 14 at the head of run 115; ra 32 unchanged
+ok   counter note: «Sau review quản trị lần thứ 13» with the write time of «Lịch»
+FAIL «Lịch»: nineteenth consecutive active arrival at runs 106 and 107, one hundred and seven runs with a lock, one hundred and five with progress (OPEN ERROR of run 107 at HEAD 76d8a81: the row names run 105 where 106 is meant; to repair in the records of run 108)
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r107_spotcheck.py", line 90, in <module>
+    assert INNER and INNER.group(1).startswith(FIRST) and INNER.group(1).count(" và ") == 1, INNER and INNER.group(1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: lần thứ 13 viết ở lượt 06:26 ngày 15/12/2026, lần thứ 12 ở lượt 22:04 ngày 14/12/2026, lần thứ 11 ở lượt 09:50 ngày 14/12/2026, lần thứ 10 ở lượt 02:40 ngày 14/12/2026

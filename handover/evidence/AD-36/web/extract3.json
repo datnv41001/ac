@@ -1,0 +1,31 @@
+{
+ "openai": [],
+ "gemini_rows": [],
+ "runpod": [
+  {
+   "price_per_hour": "9.29",
+   "gpu": "RTX A5000",
+   "spec": "288 GB HBM3e 251 GB RAM 32 vCPUs Deploy B300 H200 141 GB VRAM 276 GB R"
+  }
+ ],
+ "qwen14b_q4_k_m": [
+  {
+   "path": "qwen2.5-14b-instruct-q4_k_m-00003-of-00003.gguf",
+   "bytes": 1006737120
+  },
+  {
+   "path": "qwen2.5-14b-instruct-q4_k_m-00002-of-00003.gguf",
+   "bytes": 3989373504
+  },
+  {
+   "path": "qwen2.5-14b-instruct-q4_k_m-00001-of-00003.gguf",
+   "bytes": 3991999872
+  }
+ ],
+ "hf_qwen14b_tree": {
+  "url": "https://huggingface.co/api/models/Qwen/Qwen2.5-14B-Instruct-GGUF/tree/main",
+  "sha256": "b68b4594d80394915b62b77ffb9f32d9f8cf5212b5bdcdab2d611ceb2561bea4",
+  "bytes": 10929,
+  "mtime_utc": "2026-12-11T16:52:15Z"
+ }
+}

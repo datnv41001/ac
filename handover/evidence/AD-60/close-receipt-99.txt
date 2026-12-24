@@ -1,0 +1,15 @@
+=== AD-60 lượt 99: review 8 lần thứ 12 và lần rà 32 lần thứ ba viết ở đầu lượt, hai bộ đếm đặt lại, tám dòng lỗi thời của sổ sửa lại
+xác nhận lúc 2026-12-14 22:06:10
+git rev-parse HEAD: dea3af626ebd40d523cc2732f46f45ccf499426a
+backup/HEAD.txt:    dea3af626ebd40d523cc2732f46f45ccf499426a
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds dea3af626ebd40d523cc2732f46f45ccf499426a
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-60 started=2026-12-14T21:37:42 age=28 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-14, 21:37 đến 22:04: `AD-60` (IN_PROGRESS), không gọi mô hình. Review quản trị lần thứ 12 và lần rà 32 lần thứ ba viết ở đầu lượt (sau tám lượt có tiến triển kể từ review lần thứ 11, một lượt thất bại là lượt 98 ở giữa): thời gian trung bình của một lượt gấp ba cửa sổ trước (62 phút so với 20); 29 route của AD-60 chưa có trang; lộ trình giữ thứ tự; hai bộ đếm đặt lại. Tám dòng lỗi thời của sổ sửa lại bằng phép thay có đối chiếu (dòng «Milestone», AGY-03, SAA-05, «Sàn test», khối M3, AD-05 ở mục 7 và ở mục 9, «Việc kế»). Không đổi mã, không chạy lại bộ mặc định (cây mã bằng cây của sàn `26253da`). Sổ đọc trọn bởi một tác tử chỉ đọc (413 dòng bọc), tác tử trả lời khi khóa mới 5 phút. Ứng dụng báo lịch `enabled` 1, `active` ở đầu lượt, lượt thứ mười một liên tiếp
+nhả khóa lúc 22:06:12 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

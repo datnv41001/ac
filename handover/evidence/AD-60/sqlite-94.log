@@ -1,0 +1,4 @@
+tree 2270d7a uncommitted=7 | third SQLite run: both test files
+.s.s.s.s.s.s.s.s.ss.s.s.ss                                               [100%]
+12 passed, 14 skipped in 106.03s (0:01:46)
+pytest exit=0

@@ -1,0 +1,12 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 1 item
+
+tests\_probe_window_r90.py 
+PROBE future stamp stale+301, receiver clock at stale+offset -> status: {0.0: 401, 0.25: 401, 0.75: 401, 0.999: 401, 1.0: 201, 1.001: 201, 1.25: 201, 2.0: 201}
+.
+
+============================== 1 passed in 2.27s ==============================

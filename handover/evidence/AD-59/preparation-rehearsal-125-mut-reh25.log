@@ -1,0 +1,31 @@
+tree 3ac49c4 uncommitted=2 | mutations of part three on the lab (probe_mutate.py, in memory; clone rehearsal), driver arguments: --only=25 --label=AD-59k-reh25 | started 21:56:10 on 2026-12-17
+----- app.billing_payments.write_refund -----
+def write_refund(db, tenant_id, payment, body, user, now, digest):
+    """The checks the database function makes, made in Python: a refund is asked only for a succeeded payment, and never for
+    more than what is still recorded as success of it, the refunds approved or recorded of the payment counted together.
+    Returns True when a row was written."""
+    if payment.status != "succeeded":
+        raise HTTPException(409, REFUSALS["refund_payment"])
+    asked = db.scalar(select(func.sum(BillingRefund.amount_minor)).where(BillingRefund.tenant_id == tenant_id,
+                                                                        BillingRefund.payment_id == payment.id,
+                                                                        BillingRefund.status.in_(("approved", "recorded")))) or 0
+    if body.amount_minor > payment.amount_minor - asked:
+        raise HTTPException(409, REFUSALS["refund_amount"])
+    db.add(BillingRefund(id=new_id(), tenant_id=tenant_id, payment_id=payment.id, amount_minor=body.amount_minor, status="requested",
+                         reason=body.reason, version=1, request_key=body.request_key, request_digest=digest, record_reference="",
+                         created_by=user.id, created_at=now, decided_by=None, decided_at=None, recorded_at=None))
+    try:
+        db.flush()
+    except IntegrityError:
+        # The same key arrived twice at once; the first request is the refund.
+        db.rollback()
+        raise HTTPException(409, "Khoá yêu cầu đã được dùng, hãy gửi yêu cầu lần nữa") from None
+    return True
+
+mutation 25 (write_refund, the refusal of a refund on a failed payment carries the text of another refusal): KILLED | pytest exit 1 | test_probe[sqlite] red; test_probe[postgres] stayed green
+   E   AssertionError: Số hoàn tiền không vượt số đã ghi là thành công của lần thanh toán
+   E   assert 'chỉ hoàn tiền cho' in 'số hoàn tiền không vượt số đã ghi là thành công của lần thanh toán'
+   E    +  where 'số hoàn tiền không vượt số đã ghi là thành công của lần thanh toán' = <built-in method lower of str object at 0x0000020E643BBDB0>()
+tree before the mutations: [' M app/billing_payments.py', ' M tests/test_billing_payments.py'] | after: [' M app/billing_payments.py', ' M tests/test_billing_payments.py']
+RESULT: 1 of 1 mutations killed
+exit=0

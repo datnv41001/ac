@@ -1,0 +1,5 @@
+tree 2d4fb97 uncommitted=0 | PostgreSQL lab, AMC_TEST_PG=1, whole pair on the committed tree, started 16:11:21
+..................................                                       [100%]
+34 passed in 121.41s (0:02:01)
+pytest exit=0
+ended 16:13:28

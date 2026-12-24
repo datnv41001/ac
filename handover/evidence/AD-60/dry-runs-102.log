@@ -1,0 +1,7 @@
+--- AD-60k-r102-dry1.log (written 00:03:19; stopped before a preview:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^; last line): FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\PC\\Documents\\Codex\\2026-11-23\\o\\outputs\\AMC-ST
+--- AD-60k-r102-dry2.log (written 00:04:17; stopped before a preview:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^; last line): AssertionError: (('2026', '12', '14', '23', '44'), {'enabled': 1, 'status': 'active', 'checked': '23:44'})
+--- AD-60k-r102-dry3.log (written 00:04:41; provisional: read a placeholder of the default-suite log while the suite was still running; last line): dry run complete
+--- AD-60k-r102-dry4.log (written 00:07:59; provisional: read a placeholder of the default-suite log while the suite was still running; last line): dry run complete
+--- AD-60k-r102-dry5.log (written 00:09:47; provisional: read a placeholder of the default-suite log while the suite was still running; last line): dry run complete
+--- AD-60k-r102-dry6.log (written 02:41:59; stopped before a preview:   line 21: NUMBER NOT A FACT: 3,09 in … 3 đạt (3,19 s, 2,95 s, 3,09 s) |…; last line): dry run complete
+--- AD-60k-r102-dry7.log (written 02:42:23; against the real default-suite log (below the floor by one); last line): dry run complete

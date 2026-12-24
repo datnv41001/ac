@@ -1,0 +1,2 @@
+{"file": "app/campaign_operations.py", "after": "def action_command(cmd, state, plan, store, user, cid, *, dispatched=False):",
+ "old": "if not old or old[\"plan_id\"] != cmd.plan_id:", "new": "if False:  # mutation: an action id of no action of this campaign is accepted"}

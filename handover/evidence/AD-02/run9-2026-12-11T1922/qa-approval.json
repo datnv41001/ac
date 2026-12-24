@@ -1,0 +1,278 @@
+{
+  "http": 200,
+  "response": {
+    "qa_revision": 2,
+    "qa_approved_revision": 2,
+    "qa_evidence": {
+      "qa_revision": 2,
+      "content_digest": "4d80ed4c946c35acf4e79cbf7ee600bbf10a12f0aa896954f51812f4109709e4",
+      "ruleset_version": "marketing-evidence-2",
+      "evaluated_at": "2026-12-11T12:23:15.595218+00:00",
+      "state": "current",
+      "findings": [],
+      "workflow": {
+        "template": "dynamic-v1",
+        "revision": 1,
+        "plan_digest": "c355e9ae6bc92d146b2c7c29df43d69eb810ca0dcf74b43dfe48bed29a2c964a"
+      },
+      "content_evidence": {
+        "version": "amc.content-evidence/1",
+        "studio_version": "amc.marketing-studio/1",
+        "qa_revision": 2,
+        "content_digest": "4d80ed4c946c35acf4e79cbf7ee600bbf10a12f0aa896954f51812f4109709e4",
+        "manifest_digest": "a6574f6caf22571f6ebd417854ff0a1ac22839c6a327daf41f5b0e8c1d64fe3b",
+        "scope": {
+          "product": "Tấm gỗ tiêu âm Mộc",
+          "sku": "MOC-12",
+          "market": "Vietnam",
+          "locale": "vi-VN",
+          "region": "HN",
+          "channel": "web"
+        },
+        "statements": [
+          {
+            "id": "10f80e2d3c740d44b95c9e916f276de690b245f2a7940971efe727f62e15c9b5",
+            "field": "title",
+            "start": 0,
+            "end": 18,
+            "text": "Tấm gỗ tiêu âm Mộc",
+            "claim_type": "product",
+            "outcome": "verified",
+            "reason": "exact_scope",
+            "handles": [
+              "PRODUCT"
+            ]
+          },
+          {
+            "id": "d5221f8c7c83e7c80e77ba7fc3610faf1a0d24af7b7d06c13d166cf591178c79",
+            "field": "client_preview",
+            "start": 0,
+            "end": 18,
+            "text": "Tấm gỗ tiêu âm Mộc",
+            "claim_type": "product",
+            "outcome": "verified",
+            "reason": "exact_scope",
+            "handles": [
+              "PRODUCT"
+            ]
+          },
+          {
+            "id": "f2028b3ef11266e39677146ddf83b1194b12caf42857a2a859d995d471cb3e07",
+            "field": "client_preview",
+            "start": 20,
+            "end": 31,
+            "text": "Phạm vi: HN",
+            "claim_type": "region",
+            "outcome": "verified",
+            "reason": "exact_scope",
+            "handles": [
+              "MARKET"
+            ]
+          },
+          {
+            "id": "478713b4398f7edd099221d546114599aab77e236317a58c1e218365f6118a78",
+            "field": "client_preview",
+            "start": 33,
+            "end": 181,
+            "text": "Giá tham khảo: 430.000 VND / 1 hộp, đã gồm thuế. Đơn tối thiểu: 1 hộp. Áp dụng từ 1 hộp. Số lượng đối chiếu: 1 hộp. Xác nhận số lượng trước khi đặt.",
+            "claim_type": "price",
+            "outcome": "verified",
+            "reason": "exact_declaration",
+            "handles": [
+              "F1"
+            ]
+          },
+          {
+            "id": "3388cb691434444cfd4578ceab7e0f5416d39accfad550205f91bf9bb510224a",
+            "field": "client_preview",
+            "start": 183,
+            "end": 218,
+            "text": "Lớp mặt phủ veneer. Dùng trong nhà.",
+            "claim_type": "description",
+            "outcome": "verified",
+            "reason": "exact_declaration",
+            "handles": [
+              "F2"
+            ]
+          },
+          {
+            "id": "5d310ccc7a71918348844e759238c4e729c78840dbe42785c442d47b09d20702",
+            "field": "studio.research.buyer_problem",
+            "start": 0,
+            "end": 84,
+            "text": "Cần tìm hiểu điều gì khiến Nhà thầu phòng thu còn do dự khi chọn Tấm gỗ tiêu âm Mộc?",
+            "claim_type": "editorial",
+            "outcome": "editorial",
+            "reason": "layout_or_pinned_context",
+            "handles": []
+          },
+          {
+            "id": "ab2eba2df551ca337a9207600a95345e860ddfc8b7da7bf982bdd0292e2d3964",
+            "field": "studio.research.research_question",
+            "start": 0,
+            "end": 91,
+            "text": "Trong lần mua gần nhất, Nhà thầu phòng thu đã so sánh Tấm gỗ tiêu âm Mộc với phương án nào?",
+            "claim_type": "editorial",
+            "outcome": "editorial",
+            "reason": "layout_or_pinned_context",
+            "handles": []
+          },
+          {
+            "id": "41e04a8340ba1b1ccc96c5415dbbc4ec72ad8e2cf4458f33d6c7f4fed1c01e81",
+            "field": "studio.research.evidence",
+            "start": 0,
+            "end": 148,
+            "text": "Giá tham khảo: 430.000 VND / 1 hộp, đã gồm thuế. Đơn tối thiểu: 1 hộp. Áp dụng từ 1 hộp. Số lượng đối chiếu: 1 hộp. Xác nhận số lượng trước khi đặt.",
+            "claim_type": "price",
+            "outcome": "verified",
+            "reason": "exact_declaration",
+            "handles": [
+              "F1"
+            ]
+          },
+          {
+            "id": "9b863ed4e42690a841b335c7a1e09f6cb6ece9d97b8cde779fd763e13f917f24",
+            "field": "studio.research.evidence",
+            "start": 149,
+            "end": 184,
+            "text": "Lớp mặt phủ veneer. Dùng trong nhà.",
+            "claim_type": "description",
+            "outcome": "verified",
+            "reason": "exact_declaration",
+            "handles": [
+              "F2"
+            ]
+          },
+          {
+            "id": "8404537a51fb15b3454f541ba2f5069828f6a0075bd544573813bffa6077f9aa",
+            "field": "studio.research.hypothesis",
+            "start": 0,
+            "end": 104,
+            "text": "Giả thuyết cần thử: làm rõ điều kiện của Tấm gỗ tiêu âm Mộc giúp Nhà thầu phòng thu chọn bước tiếp theo.",
+            "claim_type": "editorial",
+            "outcome": "editorial",
+            "reason": "layout_or_pinned_context",
+            "handles": []
+          },
+          {
+            "id": "2f27430f3d149dc2dc12675d63ab7d5677421878bf973dd26cd9bdfdfeb441db",
+            "field": "studio.strategy.positioning",
+            "start": 0,
+            "end": 65,
+            "text": "Đề xuất định vị Tấm gỗ tiêu âm Mộc qua quy cách có thể đối chiếu.",
+            "claim_type": "editorial",
+            "outcome": "editorial",
+            "reason": "layout_or_pinned_context",
+            "handles": []
+          },
+          {
+            "id": "d4cf2b7cb5393fafc51591049f6e1c88eb4b20fab8a3ee6059557fdbe3fdb65a",
+            "field": "studio.strategy.channel_choice",
+            "start": 0,
+            "end": 3,
+            "text": "web",
+            "claim_type": "editorial",
+            "outcome": "editorial",
+            "reason": "layout_or_pinned_context",
+            "handles": []
+          },
+          {
+            "id": "3f7a28b2374136815b71064edb59f6be89e8f18b8f012d24dfe5b1fee83b291b",
+            "field": "studio.strategy.rationale",
+            "start": 0,
+            "end": 57,
+            "text": "Thử trên web vì đây là kênh nằm trong phạm vi được duyệt.",
+            "claim_type": "editorial",
+            "outcome": "editorial",
+            "reason": "layout_or_pinned_context",
+            "handles": []
+          },
+          {
+            "id": "f0d44636604a5f31e97fc9024e3bc285a6def38c3f9a2fd54a0c5ae66e11d9af",
+            "field": "studio.strategy.execution",
+            "start": 0,
+            "end": 105,
+            "text": "Soạn hai phiên bản giới thiệu Tấm gỗ tiêu âm Mộc trên web, giữ nguyên điều kiện và đo cùng một hành động.",
+            "claim_type": "editorial",
+            "outcome": "editorial",
+            "reason": "layout_or_pinned_context",
+            "handles": []
+          },
+          {
+            "id": "7a2804f4cf12e87f0eca803e7fff191f213978c4bf30de704d99d91b44e22d74",
+            "field": "studio.measurement.test_hypothesis",
+            "start": 0,
+            "end": 82,
+            "text": "So sánh bản trình bày dữ kiện trước và sau lời mời hành động trên cùng nhóm khách.",
+            "claim_type": "editorial",
+            "outcome": "editorial",
+            "reason": "layout_or_pinned_context",
+            "handles": []
+          },
+          {
+            "id": "7a72a78e472a1ff6e34d7ba4a1f94b995b8e7af73c0f8c42ee91fcfde9b32297",
+            "field": "studio.measurement.measurable_action",
+            "start": 0,
+            "end": 15,
+            "text": "Yêu cầu báo giá",
+            "claim_type": "editorial",
+            "outcome": "editorial",
+            "reason": "layout_or_pinned_context",
+            "handles": []
+          },
+          {
+            "id": "c1120600eaeb36ae2dcb1020ed0c825f0147f912dd73ea4e3010ad855e8f0aca",
+            "field": "studio.measurement.measurement_method",
+            "start": 0,
+            "end": 103,
+            "text": "Theo dõi số yêu cầu hoàn tất trên lượt vào trang. Đối chiếu mã yêu cầu khi bộ phận phụ trách tiếp nhận.",
+            "claim_type": "editorial",
+            "outcome": "editorial",
+            "reason": "layout_or_pinned_context",
+            "handles": []
+          }
+        ]
+      },
+      "marketing_studio_available": true
+    },
+    "qa_approved_digest": "4d80ed4c946c35acf4e79cbf7ee600bbf10a12f0aa896954f51812f4109709e4",
+    "last_editor_id": "0493063f-2736-4840-99fd-e951ddf2dcc8",
+    "id": "098cf4c5-bde2-4a21-a365-c419976449eb",
+    "tenant_id": "75839a4c-8fcd-4f56-81f4-e8422de173f3",
+    "campaign_id": "3827c7e1-662f-418f-b3cf-4018ad700206",
+    "title": "Tấm gỗ tiêu âm Mộc",
+    "content": {
+      "client_preview": "Tấm gỗ tiêu âm Mộc\n\nPhạm vi: HN\n\nGiá tham khảo: 430.000 VND / 1 hộp, đã gồm thuế. Đơn tối thiểu: 1 hộp. Áp dụng từ 1 hộp. Số lượng đối chiếu: 1 hộp. Xác nhận số lượng trước khi đặt.\n\nLớp mặt phủ veneer. Dùng trong nhà.",
+      "workforce_run_id": "dcfa926f-dd6f-4896-b04f-4a252fed33f4",
+      "studio": {
+        "version": "amc.marketing-studio/1",
+        "origin": "worker",
+        "groups": {
+          "measurement": {
+            "test_hypothesis": "So sánh bản trình bày dữ kiện trước và sau lời mời hành động trên cùng nhóm khách.",
+            "measurable_action": "Yêu cầu báo giá",
+            "measurement_method": "Theo dõi số yêu cầu hoàn tất trên lượt vào trang. Đối chiếu mã yêu cầu khi bộ phận phụ trách tiếp nhận."
+          },
+          "strategy": {
+            "positioning": "Đề xuất định vị Tấm gỗ tiêu âm Mộc qua quy cách có thể đối chiếu.",
+            "channel_choice": "web",
+            "rationale": "Thử trên web vì đây là kênh nằm trong phạm vi được duyệt.",
+            "execution": "Soạn hai phiên bản giới thiệu Tấm gỗ tiêu âm Mộc trên web, giữ nguyên điều kiện và đo cùng một hành động."
+          },
+          "research": {
+            "buyer_problem": "Cần tìm hiểu điều gì khiến Nhà thầu phòng thu còn do dự khi chọn Tấm gỗ tiêu âm Mộc?",
+            "research_question": "Trong lần mua gần nhất, Nhà thầu phòng thu đã so sánh Tấm gỗ tiêu âm Mộc với phương án nào?",
+            "evidence": "Giá tham khảo: 430.000 VND / 1 hộp, đã gồm thuế. Đơn tối thiểu: 1 hộp. Áp dụng từ 1 hộp. Số lượng đối chiếu: 1 hộp. Xác nhận số lượng trước khi đặt.\nLớp mặt phủ veneer. Dùng trong nhà.",
+            "hypothesis": "Giả thuyết cần thử: làm rõ điều kiện của Tấm gỗ tiêu âm Mộc giúp Nhà thầu phòng thu chọn bước tiếp theo."
+          }
+        }
+      }
+    },
+    "status": "approved",
+    "created_by": "0493063f-2736-4840-99fd-e951ddf2dcc8",
+    "reviewed_by": "a6da4c4e-4e2e-47b8-9067-dcc7e9e7c495",
+    "review_note": "Đã đối chiếu bản sửa với dữ kiện đã duyệt."
+  },
+  "expected_qa_revision": 2,
+  "expected_content_digest": "4d80ed4c946c35acf4e79cbf7ee600bbf10a12f0aa896954f51812f4109709e4"
+}

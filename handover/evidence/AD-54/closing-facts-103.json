@@ -1,0 +1,168 @@
+{
+  "run": 103,
+  "at": "03:32",
+  "day": "15/12/2026",
+  "item": "AD-54",
+  "kind": "root fix of the coarse-clock ordering (sheet opened in the same run, after the code commit)",
+  "code": "6dac3ab",
+  "prev": "3697ec6",
+  "lock": "03:04:49",
+  "lock_day": "2026-12-15",
+  "calls": {
+    "calls": {
+      "before": 0,
+      "after": 0,
+      "used": 0
+    }
+  },
+  "app": {
+    "enabled": 1,
+    "status": "active",
+    "checked": "03:04"
+  },
+  "counters_before": [
+    102,
+    100,
+    2,
+    27,
+    3,
+    3
+  ],
+  "counters_after": [
+    103,
+    101,
+    2,
+    27,
+    4,
+    4
+  ],
+  "review": {
+    "run": 103,
+    "prev": 102,
+    "next_run": 104,
+    "after_next": 105,
+    "review_no": 12,
+    "next_review_run": 107,
+    "next_r32": 131,
+    "since8": 3,
+    "since32": 3,
+    "counters": [
+      102,
+      100,
+      2,
+      27,
+      3,
+      3
+    ],
+    "lines": 501,
+    "agent": {
+      "agent_tokens": 1412834,
+      "agent_tool_uses": 15,
+      "agent_seconds": 415
+    },
+    "open_after": 34,
+    "in_progress_after": 2
+  },
+  "default_before": {
+    "line": "758 passed, 474 skipped, 43 subtests passed in 666.94s (0:11:06)",
+    "seconds": "666.94",
+    "exit": 0,
+    "passed": 758,
+    "skipped": 474,
+    "subtests": 43
+  },
+  "before_failed": "0",
+  "default": {
+    "line": "759 passed, 475 skipped, 43 subtests passed in 637.70s (0:10:37)",
+    "seconds": "637.70",
+    "exit": 0,
+    "passed": 759,
+    "skipped": 475,
+    "subtests": 43
+  },
+  "floor": [
+    1234,
+    759,
+    475,
+    43
+  ],
+  "old_floor": [
+    1232,
+    758,
+    474,
+    43
+  ],
+  "growth": [
+    1,
+    1
+  ],
+  "tests": {
+    "red0": [
+      "1",
+      null,
+      "1",
+      null,
+      "5.17"
+    ],
+    "red": [
+      "1",
+      null,
+      "1",
+      null,
+      "4.16"
+    ],
+    "green": [
+      null,
+      "1",
+      "1",
+      null,
+      "4.93"
+    ],
+    "lab": [
+      null,
+      "17",
+      null,
+      null,
+      "95.90"
+    ],
+    "mutation1": [
+      null,
+      "1",
+      "1",
+      null,
+      "3.96"
+    ],
+    "mutation2": [
+      "1",
+      null,
+      "1",
+      null,
+      "3.49"
+    ]
+  },
+  "fingerprint": "259476d9cfb0",
+  "fingerprint_old": "f10c9a788240",
+  "fingerprint_count": 214,
+  "fingerprint_full": "259476d9cfb0d4bb54cef850397bc5394e781e20c15c61ba76aabd087123bcf5",
+  "appended": "03:10",
+  "items": {
+    "total": 62,
+    "done": 23,
+    "tally": {
+      "DONE": 23,
+      "OPEN": 35,
+      "BLOCKED-OWNER": 3,
+      "IN_PROGRESS": 1
+    }
+  },
+  "gap": 20,
+  "prev_release": "02:44:27",
+  "files": [
+    "app/delivery.py",
+    "migrations/registry-runtime.lock.json",
+    "tests/test_review_lifecycle.py"
+  ],
+  "suite_at": "03:31",
+  "before_at": "03:19",
+  "sheet_before": null
+}

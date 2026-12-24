@@ -1,0 +1,124 @@
+# LEDGER READ REPORT — r121-ledger-w.txt (docs/AMC-AUTO-DEV-LEDGER.md at e10d011, after run 120)
+
+File: `C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r121-ledger-w.txt`
+Read in 9 chunks (1-60, 61-120, 121-180, 181-240, 241-300, 301-360, 361-420, 421-480, 481-end) through the final line (the "## 13. Lưu trữ" section). `wc -l` reports 516; the Read tool numbers the final content line 517 because the last line carries no trailing newline. All content was read; nothing skipped. The optional archive file was not needed and was not read.
+
+---
+
+## 1. STALE STATEMENTS (each marked REPAIR-CANDIDATE; full list at bottom)
+
+RC-1. «Hạng mục đang làm» (section 0, wrapped lines [15/1]-[15/2]) omits run 119's sheet amendment from its list of pre-code/pre-page amendments.
+Old phrase (line 19): "Phiếu bổ sung trước mã và trước trang: trường 8 ở lượt 00:13 ngày 16/12/2026 (hai đường tỷ lệ thuế; commit phiếu `c42ed19`), trường 8, trường 11 ở lượt 01:30 ngày 16/12/2026 (trang phần một; commit phiếu `5f73371`) và trường 8, trường 11 ở lượt 06:30 ngày 16/12/2026 (trang phần hai; commit phiếu `e6ab58f`)."
+Contradicting evidence:
+- AD-59 sheet field 8 (line 312): "Bổ sung ở lượt 119 (04:55 ngày 16/12/2026), trước khi viết mã, cho phần hai:"
+- Checkpoint (line 78): "Lượt 119 bổ sung trường 8, trường 9, trường 11 của phiếu trước khi viết mã, và viết mã phần hai ở `39e913e`"
+- «Việc kế» row (line 21): "bổ sung phần hai ở lượt 04:55 ngày 16/12/2026"
+- Field 5 (line 307) names the missing amendment commit: "cha là commit bổ sung phiếu `4a01c99`"
+
+RC-2. «Việc kế» row (line 22) still states the full PostgreSQL suite is re-run only at stage ends, but the same ledger records a full-PG re-run at a single item closing (run 113, AD-60) and an amended closing practice from run 114.
+Old phrase (line 22): "bộ PostgreSQL đầy đủ chỉ chạy lại khi kết thúc giai đoạn (số đo mới nhất ở dòng «Bộ đầy đủ có PostgreSQL»)"
+Contradicting evidence:
+- Risk row «Bộ test đầy đủ trên PostgreSQL...» (line 446): "chạy lại ở lượt 113 ngày 15/12/2026 cho lần đóng `AD-60` (cây `ec7f755`: 1229 đạt, 3 lỗi đã biết của AD-44, 0 lỗi mới)"
+- Row «Bộ đầy đủ có PostgreSQL» (line 50): "chạy ở lượt 13:58 đến 15:02 ngày 15/12/2026 trên cây sạch `ec7f755` (lượt đo của lần đóng `AD-60`, dòng PR & Influence ở mức 7 theo `$W/logs/AD-60t-lab-versions.log`)"
+- Two-hour-lock risk row (line 454): "từ lượt 114 một lần đóng có bộ test dài tách thành lượt đo rồi lượt ghi."
+Confidence: the sentence is the standing rule wording; the later rows document practice that contradicts "chỉ ... khi kết thúc giai đoạn".
+
+No other stale statement found: all "next run" statements point consistently to run 121 (see section 4); all hashes quoted in several rows were cross-checked and agree (`0bef152`, `39e913e`, `84c635d`, `802bb3b`, `b9b207c`, `e6ab58f`, `4a01c99`, `abed244c30bd`, `e63a9293b3a9`, `ca75c9b93a41`, `ec7f755`); closing times of AD-56/57/58/60/19 agree across section 0, section 7, section 9 and section 12.
+
+---
+
+## 2. INCONSISTENCIES
+
+- Section 0 counters (lines 67-72) vs «Lịch» (line 30): CONSISTENT. Counter "Lượt đã lấy khóa, tính dồn | 120" matches "Một trăm hai mươi lượt định kỳ có khóa tính đến lượt này"; 118 progress + 2 no-result (lượt 13:13 ngày 13/12/2026 = run 71; lượt 21:27 ngày 14/12/2026 = run 98, which line 454 dates consistently: "Lượt 98 (AD-60, khóa từ 18:51 ngày 14/12/2026, 156 phút khi chốt)") ; 27 no-lock matches "hai mươi bảy lượt không có khóa"; review-8 counter 5 = runs 116-120 after review 14 at run 115 (next at run 123 = 115+8); rà-32 counter 21 = runs 100-120 after rà 3 at run 99 (next at run 131 = 99+32). "lượt thứ ba mươi hai liên tiếp báo hoạt động trở lại" = runs 89..120 (checkpoint line 83: "sau chuỗi 15 lượt 74..88 báo tạm dừng"); 120-89+1 = 32. «Lịch» timing arithmetic holds: "lượt 120 mở lúc 06:30, 84 phút sau khi lượt 119 nhả khóa lúc 05:05:58".
+- Item tally: section 12 (line 481) "62 hạng mục (AD-00 đến AD-61): DONE 25, OPEN 33, IN_PROGRESS 1, BLOCKED 3 (AD-35, AD-49, AD-50; chờ chủ dự án)" — counted row by row in section 7: DONE 25 (AD-00..09, 19, 25, 33, 34, 36, 43, 46, 47, 48, 54, 55, 56, 57, 58, 60), OPEN 33, IN_PROGRESS 1 (AD-59), BLOCKED-OWNER 3. CONSISTENT.
+- Sheet amendment times of AD-59 (fields 8) across rows: 00:13 (run 116), 01:30 (run 117), 04:55 (run 119), 06:30 (run 120) agree in field 8, «Việc kế», checkpoint and «Lượt trước» — EXCEPT the omission in «Hạng mục đang làm» (RC-1 above).
+- Times 03:11/03:13 and 01:40/01:42: «Sàn test» (line 36) stamps the suite runs "lượt 03:11 ... trên cây sạch `84c635d`" and "lượt 01:40 ... trên cây sạch `802bb3b`" while section 0/7 label the commits "từ lượt 03:13" and "từ lượt 01:42". The ledger's convention (suite time vs commit label, suite runs before the ledger commit) explains both; run 116 shows the same pattern (00:29 suite / 00:30 commit). Not counted as a contradiction; noted in REPORT-ONLY.
+- Field 5 of AD-59 (line 306) still carries the run-115-era sentence "fingerprint runtime ghi ở lượt 109 (`eb3b1a83c3c1`), lab đang chạy dòng thanh toán ở mức 1" — historical baseline text, explicitly superseded by the appended "Cập nhật ở lượt 116/117/118/119/120" paragraphs; not a live contradiction.
+- Parent-commit chains in field 5 for runs 116-120 are internally consistent (each commit's parent/grandparent matches the previous row's commits).
+- Nothing else: no disagreeing hash or date for the same event was found between rows.
+
+---
+
+## 3. DUPLICATED PASSAGES
+
+All inside the single «Việc kế» cell (lines 21-27) unless noted.
+
+(a) Flagged by run 120 itself (line 29), verified still present:
+- AD-07: first (line 21) "`AD-07` đóng ở mức L3 trong lab ở lượt 09:45 ngày 13/12/2026 (phiếu ở lưu trữ phần E; phần ngoài tín hiệu nghiệm thu của AGY-03 là AD-58)" — second (line 25) "AD-07 đóng ở mức L3 trong lab ở lượt 09:45 ngày 13/12/2026 (phiếu ở lưu trữ phần E)."
+- AD-08: first (line 21) "`AD-08` đóng ở mức L3 trong lab ở lượt 11:07 ngày 13/12/2026 (phiếu ở lưu trữ phần E; phần ngoài tín hiệu nghiệm thu của SAA-05 là AD-59)" — second (line 26) "AD-08 đóng ở mức L3 trong lab ở lượt 11:07 ngày 13/12/2026 (phiếu ở lưu trữ phần E)."
+- AD-09: first (line 21) "`AD-09` đóng ở mức L3 trong lab ở lượt 14:04 ngày 13/12/2026 (phiếu ở lưu trữ phần E; phần ngoài tín hiệu nghiệm thu của MKT-14 là AD-60)" — second (line 26) "AD-09 đóng ở mức L3 trong lab ở lượt 14:04 ngày 13/12/2026 (phiếu ở lưu trữ phần E)."
+- Stage end: first (line 21) "kết thúc giai đoạn bốn module trong sandbox đã làm ở lượt 15:21 ngày 13/12/2026: bộ đầy đủ chạy lại ở lượt 14:29 đến 15:20 trên cây `3f627c5` (1123 đạt, 3 lỗi, 4 bỏ qua) và báo cáo giai đoạn ở lưu trữ phần A" — second (line 26) "Giai đoạn bốn module đã kết thúc ở lượt 15:21 ngày 13/12/2026."
+- Template sentence (line 24): "`$W/tmp/r116.py` cho lượt viết mã của một phần đã mở kèm migration và phiên bản mới (sàn mới, fingerprint mới, không có dòng quyết định), `$W/tmp/r109.py` cho lượt viết mã của một phần đã mở kèm migration và phiên bản mới (sàn mới, fingerprint mới, không có dòng quyết định)" — identical sentence twice in one row.
+
+(b) NOT covered by the run-120 flag — new duplications found:
+- AD-60 closing stands twice in the same cell: first (line 21) "`AD-60` đóng ở mức L3 trong lab ở lượt 114 (22:21 ngày 15/12/2026);" and again (line 27) "`AD-60` đóng ở mức L3 trong lab ở lượt 114 (22:21 ngày 15/12/2026; phiếu, kết quả và thách thức phản biện ở lưu trữ phần E);" — plus a third occurrence in the checkpoint (line 76): "`AD-60` đóng ở mức L3 trong lab ở lượt 114 (22:21 ngày 15/12/2026; phiếu, kết quả và thách thức phản biện ở lưu trữ phần E)."
+- AD-57 closing twice: line 21 "`AD-57` đóng ở mức L3 trong lab ở lượt 10:37 ngày 14/12/2026;" vs line 26 "`AD-57` hoàn tất ở `8e5b88c` và `0bf2a1c` (tài liệu `docs/SUPPORT-OPERATIONS.md`, dòng SAA-09) và đóng ở mức L3 trong lab ở lượt 10:37 ngày 14/12/2026 (phiếu ở lưu trữ phần E)".
+- AD-58 closing twice: line 21 "`AD-58` đóng ở mức L3 trong lab ở lượt 04:25 ngày 14/12/2026;" vs line 26 "`AD-58` hoàn tất ở `424b4f4` (trang `#/contracts`, vá `quote_step()` v4, tài liệu đầy đủ `docs/COMMERCIAL-QUOTES.md`, cập nhật AGY-03) và đóng ở mức L3 trong lab ở lượt 04:25 ngày 14/12/2026 (phiếu ở lưu trữ phần E)".
+(c) By-design recaps (not faults): the checkpoint's per-run recap sentences ("Lượt 119 bổ sung trường 8, trường 9, trường 11..." line 78) closely duplicate field 15's handoff sentences (line 325); noted, both current, neither stale.
+
+---
+
+## 4. THE PLAN FOR RUN 121 AS THE LEDGER STATES IT
+
+- Checkpoint «Việc ưu tiên» (line 76): "Việc ưu tiên: lượt 121 lấy khóa bằng mã `AD-59` (đang IN_PROGRESS; phần một đủ: mã ở `b9b207c`, trang `802bb3b`, phép thử và đột biến ở `84c635d`; phần hai có mã ở `39e913e`, trang phần hai ở `0bef152` từ lượt 06:41 ngày 16/12/2026: mẫu đăng ký với ô dùng thử, thẻ «Dùng thử: đến …», mục «Xem trước khi đổi gói», mục «Tín dụng», ba hành trình Chromium; không fingerprint mới vì tệp tĩnh và phép thử nằm ngoài fingerprint) và đo đột biến nhánh `except` của các đường của phần hai (xem trước, tín dụng) rồi chốt hành trình nghiệm thu cố định của phần hai vào trường 10 và lưu trữ phần B, rồi phần ba (`004_payments.sql`);"
+- «Hạng mục đang làm» «Việc kế:» (line 19): "Việc kế: lượt 121 đo đột biến nhánh `except` của các đường của phần hai (xem trước, tín dụng) rồi chốt hành trình nghiệm thu cố định của phần hai vào trường 10 và lưu trữ phần B, rồi phần ba."
+- «Việc kế» row «Việc kế: lượt 121 …» (line 27): "Việc kế: lượt 121 lấy khóa bằng mã `AD-59` rồi đo đột biến nhánh `except` của các đường của phần hai (xem trước, tín dụng) và chốt hành trình nghiệm thu cố định của phần hai vào trường 10 và lưu trữ phần B, rồi phần ba theo phiếu (trang phần hai ở `0bef152` từ lượt 06:41 ngày 16/12/2026: mẫu dùng thử, thẻ «Dùng thử: đến …», mục «Xem trước khi đổi gói», mục «Tín dụng»; phần hai có mã ở `39e913e`, phần một đủ: mã ở `b9b207c`, trang ở `802bb3b`, phép thử và đột biến ở `84c635d`; mẫu `$W/tmp/r118.py` cho lượt phép thử và đột biến của một phần đã mở và `$W/tmp/r119.py` cho lượt viết mã của một phần đã mở kèm bổ sung phiếu trước mã, migration và phiên bản mới; các mẫu khác của dòng này đứng ở danh sách mẫu chung, mỗi mẫu một câu); `AD-60` đóng ở mức L3 trong lab ở lượt 114 (22:21 ngày 15/12/2026; phiếu, kết quả và thách thức phản biện ở lưu trữ phần E); đề xuất G-10 chờ chủ dự án; `AD-61` xếp sau nhóm đó trừ khi chủ dự án đổi."
+- AD-59 sheet field 10, run-120 entry and open list (line 318): "Tiến độ lượt 120 (06:41 ngày 16/12/2026, trang phần hai ở `0bef152`): mẫu đăng ký có ô «Số ngày dùng thử (0 đến 30)» gửi `trial_days`; thẻ thuê bao ghi «Dùng thử: đến …» và nói rõ kỳ dùng thử không có hóa đơn; mục «Xem trước khi đổi gói» chỉ với `admin`, `owner` khi thuê bao đang dùng, tính mà không ghi gì, từ chối 409 thì đọc lại trang; mục «Tín dụng»: `viewer` đọc, `admin` và `owner` ghi, `editor` không có mục, sổ mới nhất trước, hóa đơn đã dùng tín dụng không có lệnh «Vô hiệu»; ba hành trình Chromium đạt ở ba bề rộng, sáng và tối, bằng bàn phím. Chưa làm: đột biến nhánh `except` của phần hai, hành trình nghiệm thu cố định của phần hai, phần ba."
+- AD-59 sheet field 15, closing sentence (line 326): "Lượt 121 đo đột biến nhánh `except` của các đường của phần hai (xem trước, tín dụng) rồi chốt hành trình nghiệm thu cố định của phần hai vào trường 10 và lưu trữ phần B, rồi phần ba (`004_payments.sql`)."
+- Field 11's last three «Lượt …:» notes (lines 319-320):
+  - "Lượt 118: thêm bốn hàm phép thử chỉ chạy trên lab (fixture `lab`: một cuộc đua, ba lỗi khác loại): SQLite 12 đạt 15 bỏ qua, PostgreSQL lab 27 đạt; mười đột biến nhánh `except` đo trên lab bằng `probe_mutate.py` (đổi trong bộ nhớ): 10 bị bắt, 3 phép đối chứng không đổi gì thì xanh; bộ mặc định 1257 thu thập (769 đạt, 488 bỏ qua): số bỏ qua tăng bốn vì bốn phép thử mới chỉ chạy trên lab."
+  - "Lượt 119: `tests/test_billing_balance.py` mới: SQLite 20 đạt 21 bỏ qua, lab 41 đạt; sàn mới 1270 (776 đạt, 494 bỏ qua) vì tệp mới +13."
+  - "Lượt 120: ba hành trình Chromium đạt (34,15 s), ba bề rộng, sáng và tối, bằng bàn phím; SQLite 20 đạt 21 bỏ qua, lab 41 đạt; bộ mặc định sàn không đổi số; ảnh ở `$W/evidence/AD-59/screens-120/`."
+- What a "fixed acceptance journey" must contain and where it is recorded:
+  - Rule (field 6, line 309): "Phần làm của từng lượt ghi ở trường 10 và trường 15; hành trình nghiệm thu của từng phần ghi ở lưu trữ phần B khi làm phần đó."
+  - Run 118's part-one journey, summarized in field 10 with pointer to archive part B (line 317): "Hành trình nghiệm thu cố định của phần một (đầy đủ ở lưu trữ phần B): mỗi kỳ một hóa đơn nháp ở giá giả định → thêm tỷ lệ thuế rồi phát hành theo `expected_version` (tên, tỷ lệ và ba tổng ghi vào hóa đơn, số tăng dần; tỷ lệ đổi sau không sửa nó) → vô hiệu có lý do; nháp và bản đã vô hiệu không phát được; phiên bản cũ và đối thủ ghi trước đều trả 409, không ghi gì; chéo tenant và người liên hệ của khách nhận 404; trang `#/billing` ở ba bề rộng, sáng và tối, bằng bàn phím."
+  - Field 15 shows the same recording pattern (line 324-325): "lượt 118 đo đột biến nhánh `except` của ba đường ghi của phần một (sửa ở lượt 118: đếm bằng lệnh 3 route `POST`, bản cũ ghi «bốn») trên lab rồi ghi hành trình nghiệm thu cố định của phần một vào trường 10 và lưu trữ phần B" and "Bàn giao từ lượt 118: phần một đủ (mã `b9b207c`, trang `802bb3b`, phép thử về cuộc đua và lỗi khác loại ở `84c635d`, 10 trên 10 đột biến, hành trình nghiệm thu ở lưu trữ phần B)."
+  - So run 121's part-two journey must: walk the part-two happy paths (preview computes nothing written; trial grants work grants with no invoice; credits applied in order of open invoices, never negative), the negative branches (409 on version/constraints, 409 on credit rules), cross-tenant and client-contact 404 at API and raw SQL, and the page at three widths, light and dark, by keyboard — summarized into field 10 and written in full into archive part B. The full part-B text itself: not verified (archive not read; only the ledger's pointers quoted above).
+
+---
+
+## 5. CONSTRAINTS APPLYING TO A RUN THAT ADDS TESTS AND MEASURES MUTATIONS WITHOUT CHANGING THE APP
+
+- Fingerprint: tests and static files are outside the fingerprint. Line 28: "không fingerprint mới — tệp dưới `app/static` và phép thử nằm ngoài fingerprint, fingerprint runtime giữ `abed244c30bd` (220 trong tệp khóa)". Field 5 precedent for a tests-only run (line 307): "không fingerprint mới vì không có tệp nào dưới `app/` hay `migrations/` đổi — fingerprint runtime giữ `e63a9293b3a9`, 219 trong tệp khóa". Standing rule (line 82): "sau khi đổi `app/` hay `migrations/`: `auto_runtime_lock.py check`, và nếu `APPROVABLE` thì `append --reason` (tệp dưới `app/static` không nằm trong fingerprint: lượt 78 đổi giao diện mà không ghi fingerprint mới)".
+- Floor rules (line 154): "Toàn bộ bộ mặc định khi có thay đổi mã, với `AMC_TEST_PG` không được đặt: `env -u AMC_TEST_PG "$PY" -m pytest -q -p no:cacheprovider`. Không thất bại, số đạt không ít hơn sàn ở mục 0. Số bỏ qua và xfail không cao hơn mức ở mục 0 trừ khi phiếu nêu lý do. Trước khi sửa mã, nếu HEAD hoặc cây sạch khác với commit của sàn thì chạy bộ mặc định trước." A tests-only run may raise the floor or the skip count only with the reason written in field 11 (run 118 precedent, line 36: "bỏ qua tăng bốn vì bốn phép thử mới chỉ chạy trên lab (một cuộc đua, ba lỗi khác loại); lý do ghi ở trường 11 của phiếu AD-59 ở mục 8; sàn mới 1257, 769, 488, 43.").
+- What may grow: new tests may be added (floor rises as "sàn mới"); removing or weakening tests is forbidden (line 120): "Không xóa hay nới phép thử âm để bộ test xanh"; (line 125): "Không vô hiệu hóa, xóa hay chuyển test quan trọng thành skip hoặc xfail chỉ để đạt kết quả xanh."
+- Mutation rules (line 77): "mỗi route ghi một nhánh `except DBAPIError`; đột biến trên lab trước bộ mặc định, một đột biến sống sót thì tìm phép thử thật sự assert luật đó"; tooling (line 24-25): "đột biến trong bộ nhớ bằng `$W/tmp/probe_mutate.py` (khóa `arguments` cho fixture `api` tham số hóa), còn xanh thì đọc tệp vết rồi ghi «lớp khác giữ»".
+- Field-9 constraints for this item (line 315): "Ghim mọi tuyến `POST` có trường `_id` vào `tests/test_body_identifier_inventory.py` và chạy riêng; trước `auto_lab.py migrate`: `auto_runtime_lock.py check` rồi `append --reason`, ghi fingerprint runtime trước khi migrate; đột biến trên lab trước bộ mặc định; `tests/browser_billing.py` chạy riêng khi đỏ dưới tải."
+- Caps on sheet fields 10 and 11 (review-12 rule, line 77): "Giữ quy định review lần thứ 12: tối đa 700 ký tự ở trường 10 và 500 ký tự ở trường 11 mỗi lượt; đối chiếu trường 10 và trường 11 với tệp phép thử bằng lệnh trước khi viết «Chưa làm»; chỉ ghi «có lỗi» sau khi phép thử đỏ trên mã cũ."
+- Time and lock (lines 76-77): "Một lượt giữ khóa tới sáu mươi phút mà còn việc thì dừng ở trạng thái nhất quán và để phần còn lại sang lượt sau." ; "đọc `date` sau khi lấy khóa, trước mỗi lần ghi và trước mỗi việc nhiều tệp; đồng hồ nhảy hơn ba mươi phút thì chốt sớm".
+- Bookkeeping (line 82): "sáu bộ đếm của mục 0 lấy bằng script từ dòng của lượt trước rồi cộng một; nhãn giờ và ngày lấy từ giờ ghi thật"; default suite on clean tree in background with foreground wait: "chạy bộ mặc định trên cây sạch ở tiến trình nền nhưng chờ bằng vòng lặp foreground (không kết thúc phiên khi còn giữ khóa)"; dry-run before writing: "chạy `--dry`, in mọi chỗ đổi của mọi dòng bị đổi (kể cả dòng «Sàn test») rồi đọc hết bản xem trước rồi mới ghi".
+- Lab note for run 121 (no migration planned, but applies if migrate is ever called): "ghi fingerprint runtime của cây trước khi chạy `migrate`, nếu không bước phát hành lại registry dừng" (line 82).
+
+---
+
+## 6. WORDING FAULTS IN ROWS CHANGED BY RUN 120
+
+No certain fault of the requested kinds was found. Specifically checked: no doubled consecutive words; no two colons in a row (the "Lượt N (time): <desc> (`hash`): <details>" double-colon pattern is the established convention used identically for lượt 116-119, line 511-512); no parentheses inside parentheses; no untranslated English sentence inside Vietnamese (all English is backticked identifiers, status labels like `IN_PROGRESS`, or product names); no sentence missing a full stop before the next sentence inside the changed cells (some cells end without a final period before the closing "|", which matches the file-wide cell convention).
+
+Two uncertain wording observations (REPORT-ONLY, not verified as errors):
+- «Hạng mục đang làm» (line 19) and «Lượt trước» (line 28) write "mục tiêu SQLite 20 đạt 21 bỏ qua, PostgreSQL lab 41 đạt" where field 11 (line 320) writes the same numbers plainly ("SQLite 20 đạt 21 bỏ qua, lab 41 đạt"); the word "mục tiêu" ("target") reads oddly before a measurement.
+- Run 120's credits section is described three different ways for the same event: "mục «Tín dụng» chỉ thêm có thứ tự" («Hạng mục đang làm» line 19; field 15 line 325-326), "mục «Tín dụng»: `viewer` đọc, `admin` và `owner` ghi, `editor` không có mục, sổ mới nhất trước, hóa đơn đã dùng tín dụng không có lệnh «Vô hiệu»" («Lượt trước» line 28; field 10 line 318), and "mục «Tín dụng» có thứ tự" («Kế tiếp» line 512). The "chỉ thêm có thứ tự" phrasing is a data-model property, odd as a page description.
+
+---
+
+## LINES READ
+
+All lines to the end: 516 by `wc -l` (final content line displayed as 517; last line has no trailing newline). Chunks: 1-60, 61-120, 121-180, 181-240, 241-300, 301-360, 361-420, 421-480, 481-end.
+
+## REPAIR-CANDIDATES
+
+1. Old phrase: "Phiếu bổ sung trước mã và trước trang: trường 8 ở lượt 00:13 ngày 16/12/2026 (hai đường tỷ lệ thuế; commit phiếu `c42ed19`), trường 8, trường 11 ở lượt 01:30 ngày 16/12/2026 (trang phần một; commit phiếu `5f73371`) và trường 8, trường 11 ở lượt 06:30 ngày 16/12/2026 (trang phần hai; commit phiếu `e6ab58f`)." Where: section 0, row «Hạng mục đang làm» (wrapped line [15/1]). Evidence: field 8 (line 312) "Bổ sung ở lượt 119 (04:55 ngày 16/12/2026), trước khi viết mã, cho phần hai:"; checkpoint (line 78) "Lượt 119 bổ sung trường 8, trường 9, trường 11 của phiếu trước khi viết mã"; «Việc kế» (line 21) "bổ sung phần hai ở lượt 04:55 ngày 16/12/2026"; field 5 (line 307) "cha là commit bổ sung phiếu `4a01c99`".
+2. Old phrase: "bộ PostgreSQL đầy đủ chỉ chạy lại khi kết thúc giai đoạn (số đo mới nhất ở dòng «Bộ đầy đủ có PostgreSQL»)" Where: section 0, row «Việc kế» (line 22). Evidence: line 446 "chạy lại ở lượt 113 ngày 15/12/2026 cho lần đóng `AD-60` (cây `ec7f755`: 1229 đạt, 3 lỗi đã biết của AD-44, 0 lỗi mới)"; line 50 "chạy ở lượt 13:58 đến 15:02 ngày 15/12/2026 trên cây sạch `ec7f755` (lượt đo của lần đóng `AD-60` ...)" ; line 454 "từ lượt 114 một lần đóng có bộ test dài tách thành lượt đo rồi lượt ghi."
+3. Old phrases (duplicated, one occurrence redundant, unflagged): "`AD-60` đóng ở mức L3 trong lab ở lượt 114 (22:21 ngày 15/12/2026);" (line 21) vs "`AD-60` đóng ở mức L3 trong lab ở lượt 114 (22:21 ngày 15/12/2026; phiếu, kết quả và thách thức phản biện ở lưu trữ phần E);" (line 27) — plus a third copy in the checkpoint (line 76). Where: section 0, row «Việc kế» (both ends of the same cell). Evidence that it is unflagged: line 29 flags only "câu đóng của AD-07, AD-08 và AD-09 (2 chỗ) và việc kết thúc giai đoạn bốn module (1 chỗ ở đầu dòng, 1 chỗ ở cuối dòng)".
+4. Old phrases (duplicated, unflagged): "`AD-57` đóng ở mức L3 trong lab ở lượt 10:37 ngày 14/12/2026;" (line 21) vs "`AD-57` hoàn tất ở `8e5b88c` và `0bf2a1c` (tài liệu `docs/SUPPORT-OPERATIONS.md`, dòng SAA-09) và đóng ở mức L3 trong lab ở lượt 10:37 ngày 14/12/2026 (phiếu ở lưu trữ phần E)" (line 26). Where: section 0, row «Việc kế».
+5. Old phrases (duplicated, unflagged): "`AD-58` đóng ở mức L3 trong lab ở lượt 04:25 ngày 14/12/2026;" (line 21) vs "`AD-58` hoàn tất ở `424b4f4` (trang `#/contracts`, vá `quote_step()` v4, tài liệu đầy đủ `docs/COMMERCIAL-QUOTES.md`, cập nhật AGY-03) và đóng ở mức L3 trong lab ở lượt 04:25 ngày 14/12/2026 (phiếu ở lưu trữ phần E)" (line 26). Where: section 0, row «Việc kế».
+
+## REPORT-ONLY
+
+- Known, self-flagged issues verified still present (line 29): the AD-07/AD-08/AD-09 double closings and the double stage-end sentence in «Việc kế»; the identical template sentence "`$W/tmp/r116.py` ... không có dòng quyết định), `$W/tmp/r109.py` cho lượt viết mã của một phần đã mở kèm migration và phiên bản mới (sàn mới, fingerprint mới, không có dòng quyết định)" (line 24); the checkpoint claim "(lượt 113 cùng giữ khóa 78 phút với lượt 109; xem đầu bảng nhật ký)" flagged "không kiểm được từ sổ" (run 109's lock duration is not recorded anywhere in this file); field 6 of the AD-59 sheet lacks a page sentence for part two (field 6 line 308 has "Trang `#/billing` thêm mục «Hóa đơn» cho chủ tenant." for part one and "Trang `#/billing` thêm mục «Thanh toán giả định», «Hoàn tiền» và «Nhắc nợ»." for part three only).
+- Blocker-table shape defect verified by counting: the second data row of the mục 11 blocker table (lines 462-463) has 4 cells for the 5-column header "| Hạng mục | Blocker | Quyết định cần có | Ai quyết | Điều kiện mở lại |" — matching the checkpoint note "dòng thứ hai của bảng blocker ở mục 11 có 4 ô cho 5 cột (không rõ ô nào thiếu; bản đọc trọn sổ của lượt 108)".
+- Other still-open flagged items verified: "AD-52 ghi `OPEN` trong khi cả hạng mục chờ chủ dự án quyết" (section 7 line 241 shows OPEN); "AD-29 đòi «Xác minh ở GitHub main trước»" (line 217).
+- Suite-time vs commit-label offsets (03:11/03:13 for `84c635d`, 01:40/01:42 for `802bb3b`, 00:29/00:30 for `b9b207c`): consistent internal convention, not an error.
+- «Lab» row (line 60) mixes timestamps after run 120's repair: head "Đo ở lượt 13:58 ngày 15/12/2026" with the inserted clause "dòng thanh toán ở mức 3 theo lần đọc lúc 05:48 ngày 16/12/2026" placed mid-list; awkward placement, factually consistent with «Lượt trước»'s repair record.
+- Run 120's credits-section description differs across rows ("chỉ thêm có thứ tự" / "có thứ tự" / "sổ mới nhất trước..."), and "mục tiêu" precedes the SQLite numbers in «Hạng mục đang làm» and «Lượt trước»; uncertain whether intended, not verified as errors.
+- No sections 1, 3, 4, 5, 6 or 10 content is proposed for change; everything above is report only.

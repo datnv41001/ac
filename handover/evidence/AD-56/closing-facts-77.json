@@ -1,0 +1,170 @@
+{
+ "run": 77,
+ "at": "23:08",
+ "day": "13/12/2026",
+ "item": "AD-56",
+ "code": "6818319",
+ "prev": "c0a29bb",
+ "lock": "22:43:06",
+ "calls": {
+  "calls": {
+   "before": 0,
+   "after": 0,
+   "used": 0
+  }
+ },
+ "app": {
+  "enabled": 0,
+  "status": "paused",
+  "checked": "22:42"
+ },
+ "counters_before": [
+  76,
+  75,
+  1,
+  12,
+  2,
+  10
+ ],
+ "counters_after": [
+  77,
+  76,
+  1,
+  12,
+  3,
+  11
+ ],
+ "review": {
+  "run": 77,
+  "prev": 76,
+  "next_run": 78,
+  "review_no": 9,
+  "next_review_no": 10,
+  "next_review_run": 82,
+  "next_r32": 97,
+  "since8": 2,
+  "counters": [
+   76,
+   75,
+   1,
+   12,
+   2,
+   10
+  ]
+ },
+ "default": {
+  "line": "715 passed, 426 skipped, 43 subtests passed in 367.36s (0:06:07)",
+  "seconds": "367.36",
+  "exit": 0,
+  "passed": 715,
+  "skipped": 426,
+  "subtests": 43
+ },
+ "green": {
+  "1": [
+   "4",
+   null,
+   "5",
+   null,
+   "5.50"
+  ],
+  "2": [
+   "4",
+   null,
+   "5",
+   null,
+   "7.06"
+  ],
+  "3": [
+   null,
+   "3",
+   "6",
+   null,
+   "5.36"
+  ],
+  "4": [
+   null,
+   "3",
+   "6",
+   null,
+   "5.68"
+  ],
+  "5": [
+   null,
+   "3",
+   "6",
+   null,
+   "5.55"
+  ]
+ },
+ "lab": {
+  "1": [
+   "2",
+   "6",
+   "1",
+   null,
+   "17.51"
+  ],
+  "2": [
+   "1",
+   "7",
+   "1",
+   null,
+   "17.41"
+  ],
+  "3": [
+   null,
+   "8",
+   "1",
+   null,
+   "17.18"
+  ]
+ },
+ "fingerprint": "93486ec4bc28",
+ "fingerprints_before": "e620d81979d2",
+ "fingerprint_count": 195,
+ "items": {
+  "total": 62,
+  "done": 20,
+  "tally": {
+   "DONE": 20,
+   "OPEN": 38,
+   "BLOCKED-OWNER": 3,
+   "IN_PROGRESS": 1
+  }
+ },
+ "gap": 8,
+ "prev_release": "22:34:46",
+ "grown": {
+  "1": 0,
+  "2": 0,
+  "3": 0,
+  "4": 0,
+  "5": 0,
+  "6": 0,
+  "7": 0,
+  "8": 0,
+  "9": 460,
+  "10": 721,
+  "11": 465,
+  "12": 0,
+  "13": 0,
+  "14": 357,
+  "15": 463
+ },
+ "appends": [
+  "22:57",
+  "23:00"
+ ],
+ "files": [
+  "app/database.py",
+  "app/main.py",
+  "app/webhook_models.py",
+  "app/webhooks.py",
+  "migrations/apply.py",
+  "migrations/registry-runtime.lock.json",
+  "migrations/webhooks/001_receiver.sql",
+  "migrations/webhooks_contract.py",
+  "tests/test_webhooks.py"
+ ]
+}

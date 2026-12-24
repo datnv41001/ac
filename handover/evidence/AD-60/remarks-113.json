@@ -1,0 +1,10 @@
+{
+ "total": 6,
+ "true": 1,
+ "not_errors": 3,
+ "known": 2,
+ "lab_stamp": "18:37",
+ "text": "Sáu nhận xét của bản đọc kiểm bằng lệnh trước khi dùng: một đúng và đã sửa ở lượt này (câu đầu của dòng «Lab» còn ghi dòng PR & Influence ở mức 6 với mốc đo 18:37 ngày 14/12/2026, trong khi lượt 109 đã cài mức 7: nay ghi số đo của lượt này); ba không phải lỗi (chỗ «Toàn bộ bộ mặc định» là ranh giới giữa hai từ; bộ đếm 13 từ lần rà 32 bằng đúng theo ghi chú của chính dòng đó là «Chỉ sau một lần rà 32; review 8 không đổi số này», lượt 107 là lượt review và vẫn tính; khoảng cách «115 phút» của lượt 112 tính từ 13:39:55, không phải 13:39:00, bằng 115 phút 10 giây); hai đã biết và để nguyên (ba nhãn giờ «lượt 10:22», «lượt 09:14», «lượt 00:10» của dòng «Sàn test»: theo quy ước ghi ở checkpoint đó là giờ ghi trong lượt 110, 109 và 102 (khóa của ba lượt đó mở lúc 09:42, 07:58 và 23:44 ngày 14/12), không phải nhãn của một lượt, lớp câu chữ đã báo từ lượt 106; «trung bình 38 phút» của lần rà 32 thứ ba là trung bình trên 32 lượt có khóa kể cả lượt 71, 1212 chia 32 bằng 37,9, chưa đo lại bằng lệnh).",
+ "short": "Sáu nhận xét của bản đọc kiểm bằng lệnh: một đúng và đã sửa (câu đầu của dòng «Lab» ghi mức 6, nay mức 7 theo số đo của lượt này), ba không phải lỗi, hai đã biết (nhãn giờ của dòng «Sàn test» theo quy ước là giờ ghi trong lượt; trung bình 38 phút của lần rà 32 thứ ba).",
+ "memory": "Six remarks of the reader checked by command before use: one true and fixed in this run (the first sentence of the «Lab» row said influence level 6; it now carries level 7 from this run's measurement); three not errors (a word boundary «Toàn bộ bộ»; the counter 13 since ra 32 per the note of its own row, run 107 being a review run; the «115 minutes» of run 112 counted from 13:39:55); two known and left (the three time labels of «Sàn test» lie inside runs 110, 109 and 102 by the convention written in the checkpoint; the mean of the third ra 32 is over 32 locked runs: 1212/32 = 37.9)."
+}

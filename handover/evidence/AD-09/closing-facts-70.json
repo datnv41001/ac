@@ -1,0 +1,419 @@
+{
+ "run": 70,
+ "prefix": "AD-09a",
+ "day": "13/12/2026",
+ "at": "12:04",
+ "started": "11:14",
+ "lock_day": "2026-12-13",
+ "item": "AD-09",
+ "brief_at": "11:22",
+ "commits": {
+  "sheet": "a00b0f6",
+  "module": "73eebe9",
+  "prev": "06fe340",
+  "records": "after this script"
+ },
+ "default": {
+  "collected": 1130,
+  "passed": 710,
+  "skipped": 420,
+  "failed": 0,
+  "subtests": 43,
+  "seconds": "550.31"
+ },
+ "floor_before": {
+  "collected": 1123,
+  "passed": 707,
+  "skipped": 416,
+  "subtests": 43
+ },
+ "lab": {
+  "passed": 33,
+  "seconds": "110.17",
+  "files": 4
+ },
+ "browser": {
+  "passed": 3,
+  "seconds": "39.01"
+ },
+ "mutation": {
+  "audit": {
+   "sqlite": {
+    "tree": "a00b0f6",
+    "uncommitted": 10,
+    "failed": 1,
+    "skipped": 1,
+    "first": "RED"
+   },
+   "lab": {
+    "tree": "a00b0f6",
+    "uncommitted": 10,
+    "failed": 2,
+    "skipped": 0,
+    "first": "RED"
+   }
+  },
+  "scope": {
+   "sqlite": {
+    "tree": "a00b0f6",
+    "uncommitted": 10,
+    "failed": 1,
+    "skipped": 1,
+    "first": "RED"
+   },
+   "lab": {
+    "tree": "a00b0f6",
+    "uncommitted": 10,
+    "failed": 2,
+    "skipped": 0,
+    "first": "stayed green"
+   }
+  }
+ },
+ "held": {
+  "held_http": 48,
+  "held_codes": [
+   "403",
+   "404"
+  ],
+  "held_sites": [
+   1,
+   11
+  ]
+ },
+ "sqlite_runs": [
+  {
+   "failed": 0,
+   "passed": 0,
+   "skipped": 0
+  },
+  {
+   "failed": 1,
+   "passed": 3,
+   "skipped": 4
+  },
+  {
+   "failed": 1,
+   "passed": 3,
+   "skipped": 4
+  },
+  {
+   "failed": 1,
+   "passed": 3,
+   "skipped": 4
+  },
+  {
+   "failed": 1,
+   "passed": 3,
+   "skipped": 4
+  },
+  {
+   "failed": 0,
+   "passed": 4,
+   "skipped": 4
+  },
+  {
+   "failed": 0,
+   "passed": 4,
+   "skipped": 4
+  },
+  {
+   "failed": 0,
+   "passed": 4,
+   "skipped": 4
+  }
+ ],
+ "lab_runs": [
+  {
+   "failed": 2,
+   "passed": 31
+  },
+  {
+   "failed": 1,
+   "passed": 32
+  }
+ ],
+ "fixes": {
+  "code_fixes": 1,
+  "width_files": 2,
+  "test_fixes": 6,
+  "test_fixes_sqlite": 4,
+  "test_fixes_lab": 2,
+  "sqlite_runs": 6,
+  "lab_runs": 3
+ },
+ "exit_codes": [
+  "2",
+  "1",
+  "1",
+  "1",
+  "1",
+  "0",
+  "0",
+  "0",
+  "1",
+  "1",
+  "0",
+  "0"
+ ],
+ "code": {
+  "tests": 4,
+  "api_tests": 3,
+  "events": 4,
+  "event_names": [
+   "influence.brief_created",
+   "influence.item_added",
+   "influence.item_revised",
+   "influence.handed_over"
+  ],
+  "operations": 7,
+  "tables": 4,
+  "policies": 10,
+  "triggers": 4,
+  "guards": 14,
+  "pinned": 43,
+  "kinds": [
+   "image",
+   "claim",
+   "statement"
+  ],
+  "kind_width": 16,
+  "kind_width_before": 8,
+  "kind_longest": 9
+ },
+ "fingerprint": {
+  "short": "17de091a4f70",
+  "count": 193,
+  "at": "11:44",
+  "first_at": "11:40"
+ },
+ "migrate": {
+  "migrate_runs": 2,
+  "migrate_ok": 2,
+  "migrate_logs": [
+   "AD-09a-lab-migrate-1.log",
+   "AD-09a-lab-migrate-2.log",
+   "AD-09a-lab-reinstall.log"
+  ],
+  "reinstall_rows": [
+   1,
+   4,
+   7,
+   6
+  ]
+ },
+ "lab_facts": {
+  "database_kind": "amc_test",
+  "role": "postgres",
+  "support_versions": [
+   1
+  ],
+  "commercial_versions": [
+   1
+  ],
+  "billing_versions": [
+   1
+  ],
+  "influence_versions": [
+   1
+  ],
+  "tables": [
+   [
+    "influence_approvals",
+    true,
+    true
+   ],
+   [
+    "influence_briefs",
+    true,
+    true
+   ],
+   [
+    "influence_item_revisions",
+    true,
+    true
+   ],
+   [
+    "influence_items",
+    true,
+    true
+   ]
+  ],
+  "policies": [
+   [
+    "influence_approvals",
+    "influence_approval_add",
+    "INSERT"
+   ],
+   [
+    "influence_approvals",
+    "influence_approval_read",
+    "SELECT"
+   ],
+   [
+    "influence_briefs",
+    "influence_brief_add",
+    "INSERT"
+   ],
+   [
+    "influence_briefs",
+    "influence_brief_change",
+    "UPDATE"
+   ],
+   [
+    "influence_briefs",
+    "influence_brief_read",
+    "SELECT"
+   ],
+   [
+    "influence_item_revisions",
+    "influence_revision_add",
+    "INSERT"
+   ],
+   [
+    "influence_item_revisions",
+    "influence_revision_read",
+    "SELECT"
+   ],
+   [
+    "influence_items",
+    "influence_item_add",
+    "INSERT"
+   ],
+   [
+    "influence_items",
+    "influence_item_change",
+    "UPDATE"
+   ],
+   [
+    "influence_items",
+    "influence_item_read",
+    "SELECT"
+   ]
+  ],
+  "triggers": [
+   [
+    "influence_approvals",
+    "influence_approval_fixed"
+   ],
+   [
+    "influence_briefs",
+    "influence_brief_step"
+   ],
+   [
+    "influence_item_revisions",
+    "influence_revision_fixed"
+   ],
+   [
+    "influence_items",
+    "influence_item_step"
+   ]
+  ],
+  "functions": [
+   "influence_brief_step",
+   "influence_history_fixed",
+   "influence_item_step"
+  ],
+  "grants": [
+   [
+    "influence_approvals",
+    "INSERT,SELECT"
+   ],
+   [
+    "influence_briefs",
+    "INSERT,SELECT"
+   ],
+   [
+    "influence_item_revisions",
+    "INSERT,SELECT"
+   ],
+   [
+    "influence_items",
+    "INSERT,SELECT"
+   ]
+  ],
+  "columns": [
+   [
+    "influence_approvals",
+    "approver_id,created_at,digest,id,item_id,revision,tenant_id",
+    "INSERT"
+   ],
+   [
+    "influence_approvals",
+    "approver_id,created_at,digest,id,item_id,revision,tenant_id",
+    "SELECT"
+   ],
+   [
+    "influence_briefs",
+    "author_id,brand_id,client_id,created_at,handed_over_at,handed_over_by,id,request_digest,request_key,status,tenant_id,title",
+    "INSERT"
+   ],
+   [
+    "influence_briefs",
+    "author_id,brand_id,client_id,created_at,handed_over_at,handed_over_by,id,request_digest,request_key,status,tenant_id,title",
+    "SELECT"
+   ],
+   [
+    "influence_briefs",
+    "handed_over_at,handed_over_by,status",
+    "UPDATE"
+   ],
+   [
+    "influence_item_revisions",
+    "author_id,content,created_at,digest,id,item_id,revision,tenant_id",
+    "INSERT"
+   ],
+   [
+    "influence_item_revisions",
+    "author_id,content,created_at,digest,id,item_id,revision,tenant_id",
+    "SELECT"
+   ],
+   [
+    "influence_items",
+    "author_id,brief_id,created_at,current_revision,id,kind,tenant_id",
+    "INSERT"
+   ],
+   [
+    "influence_items",
+    "author_id,brief_id,created_at,current_revision,id,kind,tenant_id",
+    "SELECT"
+   ],
+   [
+    "influence_items",
+    "current_revision",
+    "UPDATE"
+   ]
+  ],
+  "kind_width": 16
+ },
+ "counters": [
+  70,
+  70,
+  0,
+  12,
+  4,
+  5
+ ],
+ "items": [
+  58,
+  18,
+  36,
+  1,
+  3
+ ],
+ "growth": {
+  "6. Scope": 51,
+  "10. Acceptance criteria": 25,
+  "11. Test requirements": 706,
+  "14. Required evidence": 145,
+  "15. Stop, rollback, handoff": 350
+ },
+ "lengths": {
+  "6. Scope": 879,
+  "10. Acceptance criteria": 1487,
+  "11. Test requirements": 1144,
+  "14. Required evidence": 376,
+  "15. Stop, rollback, handoff": 1003
+ },
+ "sheet_growth_max": 706
+}

@@ -1,0 +1,10 @@
+lock item: AD-60 | started: 2026-12-15T13:39:55 | token lines: 1 | copy lines: 3
+masked copy holds the same item and start: True | lock token line is in the run-begin record: True
+lock mtime: 13:39:55 | now: 13:41:22
+HEAD: e781faa == expected: True | branch: main
+backup HEAD.txt starts with the HEAD of the tree before this run: True
+dirty files: 0 | tally lines: 27 == 27 | folded: 27 == 27
+commits since the previous records: 1 | first: e781faa | files of the item commit: ['docs/IMPLEMENTATION_STATUS.md', 'docs/PR9-TRACEABILITY.md']
+item commit holds the two status documents only: True | document check 28/28 names, 17 checks, same output before and after the commit: True | shape check on the committed documents: True | differences equal the ones read on the rehearsal copy: True
+reader's report names the wrapped lines of the ledger (516): True
+PRE-WRITE OK: True

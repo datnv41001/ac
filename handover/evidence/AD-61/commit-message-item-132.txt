@@ -1,0 +1,16 @@
+AD-61 part two tests: the audit events of one tenant stay out of the listing and out of the database read of another tenant's owner
+
+Phần hai của AD-61 (T-06): một commit chỉ đổi tệp phép thử `tests/test_support_desk.py` (thêm 2 hàm phép thử vào tệp có sẵn
+của module hỗ trợ sự cố, +87/-0 dòng; tệp hiện có 8 hàm phép thử), không tệp nào dưới
+`app/`, `migrations/` hay `catalog/` đổi, nên fingerprint runtime giữ `8102935b98cf` số 223 (kiểm APPROVED trước ở đầu lượt
+và sau commit), KHÔNG append, KHÔNG migrate. Tệp được chép byte cho byte từ bản sao mã ở commit `86e4a90c39d6` và
+đối chiếu sha256 với tệp đóng băng `r132-doc-ready.txt`.
+
+Hai phép thử đứng trong tệp của module đầu, không mở tệp riêng, vì phép thử đọc ma trận âm
+(`tests/test_threat_model_stage3.py`) chỉ nhận phép thử trong bốn tệp module.
+
+Các phép thử cháy trước đỏ trên các bản sao nháp của lab (`q132_mutate.py`: chính sách dòng `audit_read` nhận mọi dòng,
+chính sách dòng bị bỏ) và với route bỏ bộ lọc theo tenant đổi trong bộ nhớ (`r132mut.py`); phép đo đột biến và nhánh lab
+chạy trên cây sạch của commit này, theo sau trong lượt. Mục tiêu SQLite: 2 đạt, 2 bỏ qua
+(3,57 s), ruff đạt. Sàn mới được ghi bởi phần chốt của lượt vì các phép thử mới làm đổi số
+của bộ mặc định.

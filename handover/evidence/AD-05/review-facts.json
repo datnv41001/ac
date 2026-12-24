@@ -1,0 +1,56 @@
+{
+ "runs": 8,
+ "minutes": [
+  23,
+  13,
+  7,
+  10,
+  21,
+  11,
+  19,
+  8
+ ],
+ "total": 112,
+ "longest": 23,
+ "over20": 2,
+ "items": [
+  "AD-36",
+  "AD-36",
+  "AD-36",
+  "AD-04",
+  "AD-05",
+  "AD-05",
+  "AD-05",
+  "AD-05"
+ ],
+ "commits": 13,
+ "kinds": {
+  "documents only": 8,
+  "tests and documents": 5
+ },
+ "by": {
+  "docs": [
+   228,
+   42
+  ],
+  "tests": [
+   323,
+   0
+  ]
+ },
+ "test_functions": {
+  "test_error_response_hygiene.py": 3,
+  "test_body_identifier_scope.py": 2,
+  "test_body_identifier_grants.py": 4,
+  "test_body_identifier_misc.py": 3
+ },
+ "test_total": 12,
+ "new_items": [
+  "AD-50",
+  "AD-51",
+  "AD-52",
+  "AD-53",
+  "AD-54"
+ ],
+ "lessons": 42
+}

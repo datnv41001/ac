@@ -1,0 +1,13 @@
+AD-60 run 108 records: module document at 6af8fca, schedule row of run 107 repaired (105 -> 106), handoff to run 109
+
+The module document docs/INFLUENCE-OPERATIONS.md (for AD-09 and AD-60) was committed on its own at 6af8fca
+and is recorded here in the sheet of AD-60 (fields 10, 11, 14, 15), the item row of section 7 and the
+handoff rows. The schedule row written by run 107 named run 105 where 106 is meant (found by the spot
+check of that run): repaired, with the whole clause compared after the swap. Two findings of the full
+read of this run are checked by command and recorded: the minute of the last fingerprint is the time of
+the registry file inside run 103 (kept; the wording "ghi ở lượt" with a time is listed in the
+checkpoint as easy to misread), and the second row of the blocker table of section 11 has four cells
+for five columns (left as it is; for the owner or the next 32-run review). No code and no test
+changed: the code tree equals the tree of the floor 0a26104, the default suite was not rerun and the
+floor row keeps its head. Counters 108 / 106 / 2 / 27 / 1 / 9; next review 8 at the head of run 115;
+next 32-run review at the head of run 131.

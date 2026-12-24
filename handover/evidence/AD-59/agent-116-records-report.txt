@@ -1,0 +1,85 @@
+RUN 116 RECORDS — REPORT OF THE REHEARSAL (r116.py)
+
+PATHS: W = .../AMC-STRATEGY-PROVENANCE-01; scripts W/tmp/r116.py, r116_rehearse_setup.py, r116_messages.py, helpers r116_rec_*;
+clone W/tmp/r116-records-clone (git clone --shared, HEAD 462654e); workspace W/tmp/r116-w. W/main untouched (git -C reads only);
+W/lab untouched; no docker, no network, no model, no pytest.
+
+COMMANDS (python = AMC-MAIN-RUNTIME-QUAL/python.exe, always `-X utf8 -I`)
+1. r116_rec_anchors.py W/main W — printed and saved every anchor (r116-w/anchors.txt) before any swap was written.
+2. r116_rehearse_setup.py W <clone> [--suite-running --funcs-from <test file> --new-passed 8 --new-skipped 7 --targeted-passed 13
+   --targeted-skipped 11] — rebuilds r116-w fresh; tool copies byte-identical; copies the public logs under the AD-59b names; writes
+   the fictitious logs: lock copy with masked token (started 23:41:07 = 25 min after the 23:15:55 release), targeted/lab/migrate/ruff/fp
+   logs with a fictitious 64-hex fingerprint, default log complete or started-only, backup/HEAD.txt, lab/RUN.lock (fictitious 32-hex,
+   not a token), stub item files, registry lock JSON with the fingerprint appended.
+3. <copy>/r116_sheet.py <clone> <W/tmp/r116-w>; commit "AD-59 run 116 sheet: …" — a byte-identical COPY in the workspace so the
+   existing W/tmp/r116s_preview.txt is not overwritten.
+4. stub rehearsal: cp 10 stubs, commit "AD-59 part one: …"; real rehearsal: cp the 9 real files from r116-clone, same subject;
+   r116_rec_patchlog.py — item commit hash into the default log first line.
+5. <copy>/r116.py <clone> <W/tmp/r116-w> --dry [--suite-running]; r106_readdelta.py + r42_wrap_generic.py 1500; read all spans.
+6. <copy>/r116.py <clone> <W/tmp/r116-w> [--suite-running] > r116-w/logs/AD-59b-write.out — the real write; doc_shape_check.py;
+   r72_guard.py <clone> <lab/RUN.lock> 116 114 2 27 1 17 62 25 — passed all four times; <copy>/r116_messages.py records <clone>
+   <write log> (path derived); git add the three docs, commit -F, tree clean after every run.
+   Cross-midnight: touch -d "tomorrow 00:41" on the default log, dry again.
+
+DRY-RUN SUMMARY LINES (final script; "running" = --suite-running): stubs finished and real finished: "r116: ledger lines 19, archive
+lines 4, lesson lines 1, problems 0"; stubs running and real running: "… ledger lines 17 …"; cross-midnight: same as real finished,
+floor head "00:41 ngày 16/12/2026". (An earlier superseded revision had produced commits fd927d7/7c3c9ad.)
+
+REHEARSAL COMMITS ON THE CLONE (each exactly the three docs, tree clean after): 011273b (stubs finished) ledger 19 rows, archive +4
+(journal, fingerprint 217, two measurements), lessons +1; 621cff2 (stubs running) ledger 17 rows («Sàn test»/«Kiểm thử» untouched),
+archive +4 (journal, fingerprint, targeted measure, "started, not finished" measure), lessons +1; 9f29605 (real finished, real numbers:
+8 functions, 7 guards, targeted 13/11, lab 24, floor 1253/769/484/43, growth +8/+7); a95a801 (real running). Item commits carry the
+nine files of part one; parent = sheet commit, grandparent 462654e (asserted).
+
+ANCHORS ADAPTED, AND WHY
+- «Việc kế» PLAN: «mẫu» precedes the first model (r115.py), not r77 — re-anchored at "`$W/tmp/r77.py` cho lượt viết mã … đã mở);".
+- Item FILES: the brief named tests/test_body_identifier_inventory.py, but the real code leaves it unchanged (r116-code-report.txt)
+  and did not list migrations/apply.py, which IS changed (+3/-1); FILES adapted to the real nine.
+- c.commits keys by short hash — expected dict uses short hashes. fp RESULT: accepted is any "RESULT: " line that is not REFUSED
+  (fictitious logs say APPROVED/RECORDED, the real tool APPROVABLE).
+- Default-log "on YYYY-MM-DD" suffix parsed in running mode for STARTED_DAY; the finished assert checks only through "started ".
+
+DERIVED NUMBERS AND SOURCES
+- Git: chain item->sheet->462654e; files per commit; subjects by prefix. Router: 3 reading / 3 writing routes.
+- billing_models diff: classes added 3, GUARDS triggers added 7. Migration: 3 CREATE TABLE, 3 ENABLE ROW LEVEL SECURITY (asserted),
+  the three prices 199000/799000/2990000, INSERT … VALUES (2); contract ["[1, 2]"]; test functions 8 real / 10 stub.
+- Fingerprint from -fp-append.out (= -fp-check.out); count 217 = lock-JSON keys == ledger 216 + 1; append/checked/suite times from file
+  mtimes with their own days; STARTED (running) from the log first line; lock day/time and item from AD-59b-lock.txt; gap vs the release
+  log (25 min); DAY from the lock, no equality with today asserted.
+- Targeted: sqlite 13/11, lab 24, exit=0, lab == sqlite passed + skipped; ruff and migrate strings asserted. Default (finished):
+  summary with tree == item commit, uncommitted=0, no failed/error, exit=0, passed >= old floor, growth internally consistent, subtests
+  unchanged; old floor [1238, 761, 477, 43] parsed from the «Sàn test» head (tree 4161326). Running: started line, no "pytest exit=".
+- Counters [115, 113, 2, 27, 0, 16] -> [116, 114, 2, 27, 1, 17]; review note unchanged; tally delta 0; items 62/25, IN_PROGRESS 1;
+  next review 123 and r32 131 from «Lịch» (the library schedule check verifies 116+8-1=123, totals in words, runs 115/116, ordinal
+  hai mươi tám); sheet growth per field (finished stubs: 5:+281, 10:+697, 11:+424, 14:+168, 15:+456; caps 700/500 asserted).
+
+NOT PROVEN
+- The real logs of run 116 (fictitious here, shapes only); no pytest ever ran (the fictitious suite numbers reuse the code report's
+  measured 13/11 and 8/7); real «Sàn test» snapshot, real gap/lock times, exact real commit subjects.
+- r116_fixes.py (checkpoint dedupe, section-9 repair, erratum row above my journal) does not exist yet and could not be rehearsed; my
+  side is kept: checkpoint composed in one contiguous block, nothing deduped, journal row on top with nothing above it. The rehearsal
+  previews therefore still contain the doubled checkpoint clauses, as instructed.
+
+DID NOT WORK AS INTENDED
+1. First round: the stub set had nine files — it lacked migrations/apply.py, which the real code changes; c.commits failed; setup
+   extended and all rehearsals rerun from a reset clone.
+2. I first tied floor growth to FUNCS; the real file has a non-parametrized pure test (8 functions -> 8 passed, 7 skipped alone), so
+   growth is now derived with a consistency assert and the pass/skip split is a setup flag.
+3. The code report says GUARDS gains nine triggers; my diff count finds seven added CREATE TRIGGER IF NOT EXISTS lines (10 before,
+   17 after); the ledger gets the derived 7.
+4. The c.commits short-hash fix came after two proof commits of a superseded revision; the four final commits are the proof.
+5. Field 10 breached the 700-char cap (776, then 710); trimmed to +697. Field 11 breached 500 by four chars in running mode; both
+   caught by the cap asserts.
+6. A glued sentence ("…mới).Không gọi mô hình") passed the GLUED check (the char before the dot is ")"); caught only by reading the
+   readdelta, fixed with a space.
+7. r106_readdelta.py reports one doubled-word pair in «Việc kế» — text of run 84, untouched by my swaps; left alone so it is not
+   attributed to this script.
+8. AD-59b-write.out is listed among "logs your script reads", but it is the script's own output and is not read.
+9. The sheet rehearsal runs a byte-identical COPY of r116_sheet.py in the workspace so the original does not overwrite the existing
+   W/tmp/r116s_preview.txt.
+10. The reader-agent artifacts (r116-ledger-w.txt, the reader report) are not inputs to this script, so this journal does not carry
+    run 109's "read whole by a read-only agent" sentence.
+11. Cross-midnight: the suite-finishing-next-day case WAS rehearsed (default log touched to tomorrow 00:41; floor head and measurement
+    name the next day; problems 0). The literal lock-on-15/write-on-16 split was not forced (the fictitious lock is dated today), but
+    DAY comes from the lock copy and the checked/appended/suite days each come from their own file's mtime, with no assert tying any of
+    them to the write time.

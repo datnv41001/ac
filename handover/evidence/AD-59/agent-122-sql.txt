@@ -1,0 +1,228 @@
+AD-59 run 122 — database layer of part three (agent 122, SQL)
+=============================================================
+
+STATEMENT: the SQL of migrations/billing/004_payments.sql was written and reviewed below, but NOT executed on
+PostgreSQL (no server, no Docker in this environment). The lab rehearsal by the main session is the first execution.
+
+Files changed (my four only; app/*.py and app/billing_payments.py in the same diff/stat belong to the other agent
+working the same clone, untouched by me):
+
+  $ git diff --stat
+   app/billing.py                 |  44 ++++++---     <- other agent
+   app/billing_balance.py         |   5 +-           <- other agent
+   app/billing_invoicing.py       |  24 ++++-         <- other agent
+   app/billing_models.py          | 219 +++++++++...   <- other agent
+   app/main.py                    |   2 +            <- other agent
+   migrations/apply.py            |   4 +-           <- mine (registration of 004, exact section D shape)
+   migrations/billing_contract.py |   6 +-           <- mine (docstring + [1, 2, 3, 4])
+   tests/test_billing.py          |   4 +-           <- mine (the two gate-test statements only)
+  new untracked file: migrations/billing/004_payments.sql — 860 lines (wc -l)
+
+Self-review, all numbers from commands run at the end (clone root):
+
+(a) Object list — grep -n "^CREATE \|^ALTER \|^GRANT \|^REVOKE \|^INSERT \|^DROP " migrations/billing/004_payments.sql
+    108 lines; 3 of them CREATE OR REPLACE (amc_acl.subscription_step(), amc_acl.billing_invoice_step(),
+    amc_acl.invoice_void(varchar,varchar,integer,varchar,varchar)) — never DROPped, as the 001/002 triggers require.
+    No DROP FUNCTION / DROP TRIGGER anywhere; the only DROPs are ALTER ... DROP CONSTRAINT (subscriptions_status,
+    billing_invoices_status, both re-added in the next statement). The verbatim output is appended below the prose.
+    Composition: 4 CREATE TABLE, 3 CREATE INDEX, 18 CREATE POLICY, 22 CREATE FUNCTION (19 new + 3 replaced),
+    11 CREATE TRIGGER, 13 ALTER (5 constraint/column + 8 ENABLE/FORCE ROW LEVEL SECURITY), 12 GRANT, 24 REVOKE,
+    1 INSERT INTO amc_acl.billing_versions VALUES (4) as the last statement.
+(b) grep -c "SECURITY DEFINER" -> 14 (9 function definitions: billing_reconcile, payment_add, refund_add,
+    refund_decide, refund_record, dunning_policy_set, dunning_run, billing_invoice_step, invoice_void; 5 mentions
+    in comments).
+(c) Every ACL signature was checked mechanically against its function's parameter list (python -c over the file):
+    22 functions declared, 27 ACL lines (20 REVOKE + 7 GRANT EXECUTE), mismatches: 0. subscription_step() and
+    billing_invoice_step() carry no ACL lines, exactly as 001-003 left them.
+(d) grep -c '^\$\$' -> 0 (no line starts with $$; house style is `AS $$` / `END $$;`); grep -o '\$\$' | wc -l -> 44
+    tokens = 22 pairs, even, one pair per function.
+(e) grep -c 'END \$\$;' -> 22 = one per function; every function ends with END $$;.
+(f) grep -c " $" -> 0 (no trailing whitespace).
+(g) grep -n "22505\|23505" -> exactly two lines, both `RAISE EXCEPTION 'The request key was already used for other
+    content' USING ERRCODE='23505';` (payment_add line 462, refund_add line 537); no 22505. The unique constraints
+    behind the race carry "request" in their names: uq_billing_payments_request, uq_billing_refunds_request.
+    All brief markers appear verbatim, nothing before the marker: payment_state (158), refund_state (244, 587, 629),
+    dunning_state (324), payment_paid (471), payment_invoice_open (474), payment_amount (477), refund_payment (546),
+    refund_amount (551, 594), refund_version (584, 626), policy_version (664, 672), invoice_void_covered (787, 849),
+    invoice_uncovered (797), invoice_covered (810).
+
+Python checks:
+  $ "$PY" -X utf8 -m py_compile migrations/billing_contract.py migrations/apply.py tests/test_billing.py  -> OK
+  $ "$PY" -m ruff check migrations tests/test_billing.py  -> All checks passed!
+  $ env -u AMC_TEST_PG "$PY" -X utf8 -m pytest -q -p no:cacheprovider --tb=short -rs tests/test_billing.py
+    -> 4 passed, 4 skipped in 7.82s (the skips are the PostgreSQL-only tests incl. the gate test at line 440;
+    the lab-only gate test skips on SQLite as required).
+
+Deviations and interpretations (smallest possible, each recorded):
+1. The replaced amc_acl.billing_invoice_step() is SECURITY DEFINER (002's original was a plain INVOKER). Reason: the
+   brief keeps amc_acl.billing_covered a plain non-DEFINER helper revoked from PUBLIC and amc_runtime, and the trigger
+   must compute covered() for open->paid / paid->open even when a raw amc_runtime UPDATE fires it (lab test 14 expects
+   55000 'invoice_uncovered', not a privilege error). A DEFINER trigger reaches the revoked helper as the owner; this
+   is the smallest change that keeps both brief statements true. All session settings (amc.user_id etc.) survive the
+   DEFINER switch, so the kept draft branch behaves exactly as before.
+2. NOT NULL added on columns where the brief's compression omitted it: billing_refunds amount_minor/status/version/
+   request_digest, billing_dunning_attempts attempt_no/state, billing_dunning_policies day_1/day_2/day_3. The brief
+   spells NOT NULL on the sibling columns of billing_payments and on every column it singles out; rows are always
+   written complete by the SECURITY DEFINER functions and RLS blocks every direct runtime write, so this is the
+   conservative reading of the elision and changes no reachable behavior.
+3. New trigger functions get `REVOKE ALL ON FUNCTION ... FROM PUBLIC,amc_runtime;` and no GRANT (the 001-003
+   append-only precedent); trigger firing never checks EXECUTE, so nothing changes for the runtime role. The six
+   runtime-callable functions get REVOKE ... FROM PUBLIC + GRANT EXECUTE ... TO amc_runtime; billing_covered gets
+   REVOKE ... FROM PUBLIC,amc_runtime; billing_reconcile gets REVOKE ... FROM PUBLIC and no grant ("Not granted to
+   amc_runtime"); the replaced invoice_void restates 002's REVOKE+GRANT pair.
+4. billing_reconcile has no role guard: it takes no p_actor, so the brief's guard text cannot apply to it; it is an
+   internal helper called only by functions that have already run the full guard for the same tenant, and it is not
+   granted to amc_runtime. Same reading for billing_covered.
+5. Guard order everywhere is guard -> PERFORM pg_catalog.pg_advisory_xact_lock(hashtextextended(p_tenant,42)) ->
+   checks in the brief's order, even where 003's credit_add did the shape check before the lock (the brief's section C
+   fixes the order for 004).
+6. NULL-safety: p_outcome/p_amount/p_decision IS NULL guards make the brief's "in set" / "> 0" shape checks total
+   (a bare `NOT IN` or `<= 0` would let NULL slip through three-valued logic into a 23514 instead of the 42501 shape
+   refusal). This implements the brief's shape, not a change to it.
+7. dunning_run: after a success, the loop's FOR UPDATE cursor can re-fetch attempts the same run just stopped; the
+   body skips them (`CONTINUE WHEN held.state <> 'scheduled'`) and does not count them, so "ran" counts only attempts
+   actually run.
+8. Known corner inherited from the brief (followed exactly, recorded honestly): a FAILED payment_add on an invoice
+   whose earlier schedule has run out (all attempts done, invoice still open) re-inserts attempts 1, 2, 3 and hits
+   uq_billing_dunning_attempts_attempt (23505, constraint name without "request" -> the API maps it to the same-key
+   409). No test of section F reaches it; the UNIQUE (tenant_id, invoice_id, attempt_no) forbids a second schedule
+   per invoice by design. The main session may want to note it as a limit like section H.
+9. Refusal messages the brief leaves unmarked (shape refusals, the two new subscription_step branches, the _first
+   trigger messages, the paid-branch shape refusals of billing_invoice_step) are house-style English, 42501/55000 as
+   in the sibling branches. Every marker the brief names is byte-exact.
+10. tests/test_billing.py: kept the "DROP TABLE amc_acl.billing_versions" and "DELETE FROM ... WHERE version = 2"
+    statements; changed only the two the task names, because "SET version = 4" would now collide with the real
+    version-4 primary key.
+
+Search for other pinned billing lines
+    $ grep -rn "003_balance\|(3,)\|\[1, 2, 3\]" --include=*.py --include=*.md --include=*.json . excluding .git and tmp
+Billing code pins found and CHANGED (mine): migrations/apply.py 227-230 (003 registration kept, 004 applied at
+[(1,),(2,),(3,)], refusal now [(1,),(2,),(3,),(4,)]), migrations/billing_contract.py (was [1, 2, 3]; after the edit
+it no longer matches the grep), tests/test_billing.py 450-451 (gate statements).
+Everything else that matched is NOT a billing pin and was left untouched:
+- app/database.py:150 — the amc_business line.
+- migrations/support_contract.py:10; migrations/apply.py 178, 180, 214, 239, 241, 243, 245, 247, 261, 263, 296, 301 —
+  support desk / c3 / influence / quote / business workspace version lines.
+- tests/check_workspace_upgrade.py:85, tests/check_combined_upgrade.py:121,123, tests/check_postgres_upgrade.py:119,
+  tests/check_studio_cutover.py:78 — amc_business / amc_c3 lines (check_postgres_upgrade.py contains no billing
+  reference at all).
+- tests/test_support_flags.py:125, tests/test_support_ops.py:219, tests/test_model_replay.py:65,
+  tests/test_storyboard_editions.py:82 — unrelated [1, 2, 3] lists.
+- docs/AMC-AUTO-DEV-LEDGER.md (lines 15, 21, 23, 24, 39, 193, 245, 248, 250, 254, 420), docs/AMC-AUTO-DEV-ARCHIVE.md
+  (426, 427, 453, 598, 766, 792, 838, 845, 1639, 1645, 1697, 1703), docs/SUPPORT-OPERATIONS.md:23 — committed
+  historical records of past runs; the ledger and archive only gain lines, written under the lock by the main
+  session, so editing them would falsify history.
+No test or list outside my four files needed to follow the registration.
+
+Left undone (not mine to do here): the lab rehearsal of 004, the runtime fingerprint and registry lock, the ledger
+and archive rows of the run, and everything under app/ and tests/test_billing_payments.py (other agent).
+
+=== (a) verbatim grep output ===
+20:ALTER TABLE public.subscriptions DROP CONSTRAINT subscriptions_status;
+21:ALTER TABLE public.subscriptions
+23:CREATE POLICY subscription_owner_read ON public.subscriptions FOR SELECT TO CURRENT_USER USING (true);
+24:CREATE POLICY subscription_owner_change ON public.subscriptions FOR UPDATE TO CURRENT_USER USING (true) WITH CHECK (true);
+30:CREATE OR REPLACE FUNCTION amc_acl.subscription_step() RETURNS trigger
+78:ALTER TABLE public.billing_invoices
+81:ALTER TABLE public.billing_invoices DROP CONSTRAINT billing_invoices_status;
+82:ALTER TABLE public.billing_invoices
+84:GRANT UPDATE (paid_at) ON public.billing_invoices TO amc_runtime;
+90:CREATE TABLE public.billing_payments (
+115:CREATE INDEX ix_billing_payments_tenant ON public.billing_payments (tenant_id, created_at);
+117:ALTER TABLE public.billing_payments ENABLE ROW LEVEL SECURITY;
+118:ALTER TABLE public.billing_payments FORCE ROW LEVEL SECURITY;
+119:REVOKE ALL ON public.billing_payments FROM PUBLIC,amc_runtime;
+120:GRANT SELECT ON public.billing_payments TO amc_runtime;
+122:CREATE POLICY billing_payment_read ON public.billing_payments FOR SELECT TO amc_runtime USING (
+127:CREATE POLICY billing_payment_owner_read ON public.billing_payments FOR SELECT TO CURRENT_USER USING (true);
+128:CREATE POLICY billing_payment_owner_add ON public.billing_payments FOR INSERT TO CURRENT_USER WITH CHECK (
+130:CREATE POLICY billing_payment_owner_change ON public.billing_payments FOR UPDATE TO CURRENT_USER USING (true) WITH CHECK (true);
+133:CREATE FUNCTION amc_acl.billing_payment_first() RETURNS trigger
+141:REVOKE ALL ON FUNCTION amc_acl.billing_payment_first() FROM PUBLIC,amc_runtime;
+142:CREATE TRIGGER billing_payment_first BEFORE INSERT ON public.billing_payments
+147:CREATE FUNCTION amc_acl.billing_payment_step() RETURNS trigger
+162:REVOKE ALL ON FUNCTION amc_acl.billing_payment_step() FROM PUBLIC,amc_runtime;
+163:CREATE TRIGGER billing_payment_step BEFORE UPDATE ON public.billing_payments
+167:CREATE FUNCTION amc_acl.billing_payment_fixed() RETURNS trigger
+170:REVOKE ALL ON FUNCTION amc_acl.billing_payment_fixed() FROM PUBLIC,amc_runtime;
+171:CREATE TRIGGER billing_payment_fixed BEFORE DELETE ON public.billing_payments
+177:CREATE TABLE public.billing_refunds (
+203:CREATE INDEX ix_billing_refunds_tenant ON public.billing_refunds (tenant_id, created_at);
+205:ALTER TABLE public.billing_refunds ENABLE ROW LEVEL SECURITY;
+206:ALTER TABLE public.billing_refunds FORCE ROW LEVEL SECURITY;
+207:REVOKE ALL ON public.billing_refunds FROM PUBLIC,amc_runtime;
+208:GRANT SELECT ON public.billing_refunds TO amc_runtime;
+210:CREATE POLICY billing_refund_read ON public.billing_refunds FOR SELECT TO amc_runtime USING (
+215:CREATE POLICY billing_refund_owner_read ON public.billing_refunds FOR SELECT TO CURRENT_USER USING (true);
+216:CREATE POLICY billing_refund_owner_add ON public.billing_refunds FOR INSERT TO CURRENT_USER WITH CHECK (
+218:CREATE POLICY billing_refund_owner_change ON public.billing_refunds FOR UPDATE TO CURRENT_USER USING (true) WITH CHECK (true);
+221:CREATE FUNCTION amc_acl.billing_refund_first() RETURNS trigger
+229:REVOKE ALL ON FUNCTION amc_acl.billing_refund_first() FROM PUBLIC,amc_runtime;
+230:CREATE TRIGGER billing_refund_first BEFORE INSERT ON public.billing_refunds
+235:CREATE FUNCTION amc_acl.billing_refund_step() RETURNS trigger
+248:REVOKE ALL ON FUNCTION amc_acl.billing_refund_step() FROM PUBLIC,amc_runtime;
+249:CREATE TRIGGER billing_refund_step BEFORE UPDATE ON public.billing_refunds
+253:CREATE FUNCTION amc_acl.billing_refund_fixed() RETURNS trigger
+256:REVOKE ALL ON FUNCTION amc_acl.billing_refund_fixed() FROM PUBLIC,amc_runtime;
+257:CREATE TRIGGER billing_refund_fixed BEFORE DELETE ON public.billing_refunds
+263:CREATE TABLE public.billing_dunning_attempts (
+282:CREATE INDEX ix_billing_dunning_attempts_tenant ON public.billing_dunning_attempts (tenant_id, created_at);
+284:ALTER TABLE public.billing_dunning_attempts ENABLE ROW LEVEL SECURITY;
+285:ALTER TABLE public.billing_dunning_attempts FORCE ROW LEVEL SECURITY;
+286:REVOKE ALL ON public.billing_dunning_attempts FROM PUBLIC,amc_runtime;
+287:GRANT SELECT ON public.billing_dunning_attempts TO amc_runtime;
+289:CREATE POLICY billing_dunning_attempt_read ON public.billing_dunning_attempts FOR SELECT TO amc_runtime USING (
+294:CREATE POLICY billing_dunning_attempt_owner_read ON public.billing_dunning_attempts FOR SELECT TO CURRENT_USER USING (true);
+295:CREATE POLICY billing_dunning_attempt_owner_add ON public.billing_dunning_attempts FOR INSERT TO CURRENT_USER WITH CHECK (
+297:CREATE POLICY billing_dunning_attempt_owner_change ON public.billing_dunning_attempts FOR UPDATE TO CURRENT_USER USING (true) WITH CHECK (true);
+300:CREATE FUNCTION amc_acl.billing_dunning_attempt_first() RETURNS trigger
+309:REVOKE ALL ON FUNCTION amc_acl.billing_dunning_attempt_first() FROM PUBLIC,amc_runtime;
+310:CREATE TRIGGER billing_dunning_attempt_first BEFORE INSERT ON public.billing_dunning_attempts
+315:CREATE FUNCTION amc_acl.billing_dunning_attempt_step() RETURNS trigger
+328:REVOKE ALL ON FUNCTION amc_acl.billing_dunning_attempt_step() FROM PUBLIC,amc_runtime;
+329:CREATE TRIGGER billing_dunning_attempt_step BEFORE UPDATE ON public.billing_dunning_attempts
+333:CREATE FUNCTION amc_acl.billing_dunning_attempt_fixed() RETURNS trigger
+336:REVOKE ALL ON FUNCTION amc_acl.billing_dunning_attempt_fixed() FROM PUBLIC,amc_runtime;
+337:CREATE TRIGGER billing_dunning_attempt_fixed BEFORE DELETE ON public.billing_dunning_attempts
+342:CREATE TABLE public.billing_dunning_policies (
+357:ALTER TABLE public.billing_dunning_policies ENABLE ROW LEVEL SECURITY;
+358:ALTER TABLE public.billing_dunning_policies FORCE ROW LEVEL SECURITY;
+359:REVOKE ALL ON public.billing_dunning_policies FROM PUBLIC,amc_runtime;
+360:GRANT SELECT ON public.billing_dunning_policies TO amc_runtime;
+362:CREATE POLICY billing_dunning_policy_read ON public.billing_dunning_policies FOR SELECT TO amc_runtime USING (
+367:CREATE POLICY billing_dunning_policy_owner_read ON public.billing_dunning_policies FOR SELECT TO CURRENT_USER USING (true);
+368:CREATE POLICY billing_dunning_policy_owner_add ON public.billing_dunning_policies FOR INSERT TO CURRENT_USER WITH CHECK (
+370:CREATE POLICY billing_dunning_policy_owner_change ON public.billing_dunning_policies FOR UPDATE TO CURRENT_USER USING (true) WITH CHECK (true);
+373:CREATE FUNCTION amc_acl.billing_dunning_policy_step() RETURNS trigger
+381:REVOKE ALL ON FUNCTION amc_acl.billing_dunning_policy_step() FROM PUBLIC,amc_runtime;
+382:CREATE TRIGGER billing_dunning_policy_step BEFORE UPDATE ON public.billing_dunning_policies
+386:CREATE FUNCTION amc_acl.billing_dunning_policy_fixed() RETURNS trigger
+389:REVOKE ALL ON FUNCTION amc_acl.billing_dunning_policy_fixed() FROM PUBLIC,amc_runtime;
+390:CREATE TRIGGER billing_dunning_policy_fixed BEFORE DELETE ON public.billing_dunning_policies
+396:CREATE FUNCTION amc_acl.billing_covered(p_tenant varchar, p_invoice varchar) RETURNS integer
+407:REVOKE ALL ON FUNCTION amc_acl.billing_covered(varchar,varchar) FROM PUBLIC,amc_runtime;
+413:CREATE FUNCTION amc_acl.billing_reconcile(p_tenant varchar) RETURNS void
+431:REVOKE ALL ON FUNCTION amc_acl.billing_reconcile(varchar) FROM PUBLIC;
+439:CREATE FUNCTION amc_acl.payment_add(p_tenant varchar, p_invoice varchar, p_amount integer, p_outcome varchar,
+512:REVOKE ALL ON FUNCTION amc_acl.payment_add(varchar,varchar,integer,varchar,varchar,varchar,varchar,varchar,timestamptz,varchar) FROM PUBLIC;
+513:GRANT EXECUTE ON FUNCTION amc_acl.payment_add(varchar,varchar,integer,varchar,varchar,varchar,varchar,varchar,timestamptz,varchar) TO amc_runtime;
+519:CREATE FUNCTION amc_acl.refund_add(p_tenant varchar, p_payment varchar, p_amount integer, p_reason varchar, p_key varchar,
+559:REVOKE ALL ON FUNCTION amc_acl.refund_add(varchar,varchar,integer,varchar,varchar,timestamptz,varchar) FROM PUBLIC;
+560:GRANT EXECUTE ON FUNCTION amc_acl.refund_add(varchar,varchar,integer,varchar,varchar,timestamptz,varchar) TO amc_runtime;
+565:CREATE FUNCTION amc_acl.refund_decide(p_tenant varchar, p_refund varchar, p_decision varchar, p_note varchar,
+601:REVOKE ALL ON FUNCTION amc_acl.refund_decide(varchar,varchar,varchar,varchar,integer,timestamptz,varchar) FROM PUBLIC;
+602:GRANT EXECUTE ON FUNCTION amc_acl.refund_decide(varchar,varchar,varchar,varchar,integer,timestamptz,varchar) TO amc_runtime;
+607:CREATE FUNCTION amc_acl.refund_record(p_tenant varchar, p_refund varchar, p_reference varchar, p_version integer,
+641:REVOKE ALL ON FUNCTION amc_acl.refund_record(varchar,varchar,varchar,integer,timestamptz,varchar) FROM PUBLIC;
+642:GRANT EXECUTE ON FUNCTION amc_acl.refund_record(varchar,varchar,varchar,integer,timestamptz,varchar) TO amc_runtime;
+646:CREATE FUNCTION amc_acl.dunning_policy_set(p_tenant varchar, p_day1 integer, p_day2 integer, p_day3 integer,
+678:REVOKE ALL ON FUNCTION amc_acl.dunning_policy_set(varchar,integer,integer,integer,integer,timestamptz,varchar) FROM PUBLIC;
+679:GRANT EXECUTE ON FUNCTION amc_acl.dunning_policy_set(varchar,integer,integer,integer,integer,timestamptz,varchar) TO amc_runtime;
+686:CREATE FUNCTION amc_acl.dunning_run(p_tenant varchar, p_now timestamptz, p_outcome varchar, p_reference varchar,
+740:REVOKE ALL ON FUNCTION amc_acl.dunning_run(varchar,timestamptz,varchar,varchar,varchar,varchar) FROM PUBLIC;
+741:GRANT EXECUTE ON FUNCTION amc_acl.dunning_run(varchar,timestamptz,varchar,varchar,varchar,varchar) TO amc_runtime;
+748:CREATE OR REPLACE FUNCTION amc_acl.billing_invoice_step() RETURNS trigger
+822:CREATE OR REPLACE FUNCTION amc_acl.invoice_void(p_tenant varchar, p_invoice varchar, p_version integer, p_reason varchar,
+857:REVOKE ALL ON FUNCTION amc_acl.invoice_void(varchar,varchar,integer,varchar,varchar) FROM PUBLIC;
+858:GRANT EXECUTE ON FUNCTION amc_acl.invoice_void(varchar,varchar,integer,varchar,varchar) TO amc_runtime;
+860:INSERT INTO amc_acl.billing_versions VALUES (4);

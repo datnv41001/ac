@@ -1,0 +1,11 @@
+Lượt 104 (AD-54b), hạng mục AD-54 — đóng ở mức L3 trong lab bằng kiểm chứng. Ghi bằng script từ log và Git; không gõ số tay.
+Commit ghi sổ: 37be710 2026-12-15 04:19:16 +0700 (ba tệp: sổ, lưu trữ, bài học); không có commit mã, mã giữ ở 6dac3ab (`6dac3ab 2026-12-15 03:14:45 +0700`).
+Chạy lại tests/test_review_lifecycle.py trên cây sạch 2b99a1a: SQLite «7 passed, 10 skipped in 20.15s»; PostgreSQL lab «17 passed in 68.17s (0:01:08)» (cả hai thu thập 17 biến thể: ba hàm chỉ có nhánh postgres).
+Đối chiếu trường 10 của phiếu bằng lệnh: 15/15 kiểm đạt (crosscheck-104.txt).
+Bộ mặc định KHÔNG chạy lại ở lượt này: mã không đổi kể từ 6dac3ab; sàn giữ 1234 thu thập, 759 đạt, 475 bỏ qua, 43 subtest (đo ở lượt 103, AD-54a-default.log).
+Nhả khóa: nhả khóa lúc 04:19:32 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+Nhãn: DAY=2026-12-15 | STARTED=04:02 | AT=04:19 | WRITTEN=15/12/2026 | RELEASE=04:19:32
+Fingerprint runtime 259476d9cfb0 (214 trong tệp khóa) không đổi; auto_runtime_lock.py check = APPROVED.
+Giới hạn: đóng bằng kiểm chứng trong lab (L3), không phải nghiệm thu nghiệp vụ; nhánh khóa tư vấn trên PostgreSQL chưa có phép thử ghi đồng thời; thứ tự của danh sách bản duyệt (client_reviews) ngoài phạm vi; phiếu của hạng mục viết sau commit mã ở lượt 103 (sai trình tự, đã ghi); cục bộ trên main, chưa đẩy lên GitHub; sổ đọc trọn bởi một tác tử chỉ đọc.
+Quan sát giữ nguyên từ lượt 103: CronList của phiên cho thấy cronExpr */30 trong khi lời gọi ghi 15 phút; không đổi, chỉ báo chủ dự án.
+Bằng chứng chép vào evidence/AD-54 với nhãn lượt 104: 21 tệp (tệp chứa token không chép; quét token trước mỗi lần chép).

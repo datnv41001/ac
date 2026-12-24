@@ -1,0 +1,272 @@
+{
+  "level": "L3 (integration verified in the lab; not business acceptance)",
+  "evidence_folder": "C:\\Users\\PC\\Documents\\Codex\\2026-11-23\\o\\outputs\\AMC-STRATEGY-PROVENANCE-01\\evidence\\AD-02\\run9-2026-12-11T1922",
+  "counts": {
+    "verified": 13,
+    "missing": 3,
+    "mismatch": 0
+  },
+  "links": [
+    {
+      "id": "review_names_document",
+      "status": "verified",
+      "left": [
+        "098cf4c5-bde2-4a21-a365-c419976449eb",
+        "098cf4c5-bde2-4a21-a365-c419976449eb",
+        "098cf4c5-bde2-4a21-a365-c419976449eb"
+      ],
+      "right": [
+        "098cf4c5-bde2-4a21-a365-c419976449eb",
+        "098cf4c5-bde2-4a21-a365-c419976449eb",
+        "098cf4c5-bde2-4a21-a365-c419976449eb"
+      ],
+      "note": ""
+    },
+    {
+      "id": "review_digest_is_qa_digest",
+      "status": "verified",
+      "left": [
+        "daf92d387ed10ea420ff5034a6f55b0a451c5b63fd44bd748cf032ea6afa53dc",
+        "daf92d387ed10ea420ff5034a6f55b0a451c5b63fd44bd748cf032ea6afa53dc",
+        "daf92d387ed10ea420ff5034a6f55b0a451c5b63fd44bd748cf032ea6afa53dc"
+      ],
+      "right": [
+        "daf92d387ed10ea420ff5034a6f55b0a451c5b63fd44bd748cf032ea6afa53dc",
+        "daf92d387ed10ea420ff5034a6f55b0a451c5b63fd44bd748cf032ea6afa53dc",
+        "daf92d387ed10ea420ff5034a6f55b0a451c5b63fd44bd748cf032ea6afa53dc"
+      ],
+      "note": ""
+    },
+    {
+      "id": "qa_decision_names_revision",
+      "status": "verified",
+      "left": [
+        "098cf4c5-bde2-4a21-a365-c419976449eb",
+        "dcfa926f-dd6f-4896-b04f-4a252fed33f4",
+        3,
+        "daf92d387ed10ea420ff5034a6f55b0a451c5b63fd44bd748cf032ea6afa53dc"
+      ],
+      "right": [
+        "098cf4c5-bde2-4a21-a365-c419976449eb",
+        "dcfa926f-dd6f-4896-b04f-4a252fed33f4",
+        3,
+        "daf92d387ed10ea420ff5034a6f55b0a451c5b63fd44bd748cf032ea6afa53dc"
+      ],
+      "note": ""
+    },
+    {
+      "id": "independent_signoffs_in_qa_decision",
+      "status": "verified",
+      "left": [
+        "client_measurement",
+        "client_strategy",
+        "measurement",
+        "research",
+        "strategy"
+      ],
+      "right": [
+        "client_measurement",
+        "client_strategy",
+        "measurement",
+        "research",
+        "strategy"
+      ],
+      "note": "groups signed before the final QA decision"
+    },
+    {
+      "id": "document_names_run",
+      "status": "verified",
+      "left": [
+        "dcfa926f-dd6f-4896-b04f-4a252fed33f4",
+        "dcfa926f-dd6f-4896-b04f-4a252fed33f4"
+      ],
+      "right": [
+        "dcfa926f-dd6f-4896-b04f-4a252fed33f4",
+        "dcfa926f-dd6f-4896-b04f-4a252fed33f4"
+      ],
+      "note": ""
+    },
+    {
+      "id": "run_names_document",
+      "status": "verified",
+      "left": [
+        "098cf4c5-bde2-4a21-a365-c419976449eb"
+      ],
+      "right": [
+        "098cf4c5-bde2-4a21-a365-c419976449eb"
+      ],
+      "note": ""
+    },
+    {
+      "id": "queue_receipt_names_run_and_plan",
+      "status": "verified",
+      "left": [
+        "dcfa926f-dd6f-4896-b04f-4a252fed33f4",
+        "a6574f6caf22571f6ebd417854ff0a1ac22839c6a327daf41f5b0e8c1d64fe3b",
+        "cf9078f2aa283cc7a9e9c273abd3077338c94ebe0f51a65e0a30c33254d94969",
+        "c359edfcee72e4ec9031e7054dcb7bd13c347e66a311937ff402221463ec437b"
+      ],
+      "right": [
+        "dcfa926f-dd6f-4896-b04f-4a252fed33f4",
+        "a6574f6caf22571f6ebd417854ff0a1ac22839c6a327daf41f5b0e8c1d64fe3b",
+        "cf9078f2aa283cc7a9e9c273abd3077338c94ebe0f51a65e0a30c33254d94969",
+        "c359edfcee72e4ec9031e7054dcb7bd13c347e66a311937ff402221463ec437b"
+      ],
+      "note": ""
+    },
+    {
+      "id": "run_commission_names_plan_revision",
+      "status": "verified",
+      "left": [
+        "ecace256-34ba-4dd1-b59a-bb58ab276e57",
+        1,
+        "c359edfcee72e4ec9031e7054dcb7bd13c347e66a311937ff402221463ec437b"
+      ],
+      "right": [
+        "ecace256-34ba-4dd1-b59a-bb58ab276e57",
+        1,
+        "c359edfcee72e4ec9031e7054dcb7bd13c347e66a311937ff402221463ec437b"
+      ],
+      "note": ""
+    },
+    {
+      "id": "run_commission_names_plan_manifest",
+      "status": "verified",
+      "left": [
+        "f2fabf6f-6bbc-42c1-bc9b-ca9de747bd48",
+        "a6574f6caf22571f6ebd417854ff0a1ac22839c6a327daf41f5b0e8c1d64fe3b",
+        1
+      ],
+      "right": [
+        "f2fabf6f-6bbc-42c1-bc9b-ca9de747bd48",
+        "a6574f6caf22571f6ebd417854ff0a1ac22839c6a327daf41f5b0e8c1d64fe3b",
+        1
+      ],
+      "note": ""
+    },
+    {
+      "id": "plan_revision_approved",
+      "status": "verified",
+      "left": [
+        "ecace256-34ba-4dd1-b59a-bb58ab276e57",
+        "c359edfcee72e4ec9031e7054dcb7bd13c347e66a311937ff402221463ec437b",
+        1,
+        "approved"
+      ],
+      "right": [
+        "ecace256-34ba-4dd1-b59a-bb58ab276e57",
+        "c359edfcee72e4ec9031e7054dcb7bd13c347e66a311937ff402221463ec437b",
+        1,
+        "approved"
+      ],
+      "note": ""
+    },
+    {
+      "id": "review_names_approved_plan",
+      "status": "verified",
+      "left": [
+        {
+          "id": "ecace256-34ba-4dd1-b59a-bb58ab276e57",
+          "digest": "c359edfcee72e4ec9031e7054dcb7bd13c347e66a311937ff402221463ec437b",
+          "revision": 1,
+          "objective": "Tăng yêu cầu báo giá tấm gỗ cho dự án phòng thu",
+          "duration_days": 14,
+          "target_outcome": "Yêu cầu đủ số lượng và địa bàn để báo giá"
+        },
+        {
+          "id": "ecace256-34ba-4dd1-b59a-bb58ab276e57",
+          "digest": "c359edfcee72e4ec9031e7054dcb7bd13c347e66a311937ff402221463ec437b",
+          "revision": 1,
+          "objective": "Tăng yêu cầu báo giá tấm gỗ cho dự án phòng thu",
+          "duration_days": 14,
+          "target_outcome": "Yêu cầu đủ số lượng và địa bàn để báo giá"
+        }
+      ],
+      "right": [
+        {
+          "id": "ecace256-34ba-4dd1-b59a-bb58ab276e57",
+          "revision": 1,
+          "digest": "c359edfcee72e4ec9031e7054dcb7bd13c347e66a311937ff402221463ec437b",
+          "objective": "Tăng yêu cầu báo giá tấm gỗ cho dự án phòng thu",
+          "target_outcome": "Yêu cầu đủ số lượng và địa bàn để báo giá",
+          "duration_days": 14
+        },
+        {
+          "id": "ecace256-34ba-4dd1-b59a-bb58ab276e57",
+          "revision": 1,
+          "digest": "c359edfcee72e4ec9031e7054dcb7bd13c347e66a311937ff402221463ec437b",
+          "objective": "Tăng yêu cầu báo giá tấm gỗ cho dự án phòng thu",
+          "target_outcome": "Yêu cầu đủ số lượng và địa bàn để báo giá",
+          "duration_days": 14
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "share_receipt_names_review",
+      "status": "verified",
+      "left": [
+        "ef4ed673-5396-4f49-9254-2af377ce9657",
+        "dcfa926f-dd6f-4896-b04f-4a252fed33f4",
+        "098cf4c5-bde2-4a21-a365-c419976449eb",
+        3,
+        "daf92d387ed10ea420ff5034a6f55b0a451c5b63fd44bd748cf032ea6afa53dc"
+      ],
+      "right": [
+        "ef4ed673-5396-4f49-9254-2af377ce9657",
+        "dcfa926f-dd6f-4896-b04f-4a252fed33f4",
+        "098cf4c5-bde2-4a21-a365-c419976449eb",
+        3,
+        "daf92d387ed10ea420ff5034a6f55b0a451c5b63fd44bd748cf032ea6afa53dc"
+      ],
+      "note": ""
+    },
+    {
+      "id": "run_called_pinned_model",
+      "status": "verified",
+      "left": [
+        3,
+        3,
+        3,
+        "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"
+      ],
+      "right": [
+        3,
+        3,
+        3,
+        "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"
+      ],
+      "note": "checkpoints on the run, in the evidence, attempts kept, weights digest"
+    },
+    {
+      "id": "delivered_text_traced_to_model",
+      "status": "missing",
+      "left": {
+        "model_fields_replaced_by_editor": 6
+      },
+      "right": null,
+      "note": "no delivered sentence can be traced to the model when the editor replaced the model's fields"
+    },
+    {
+      "id": "run_state_reflects_result",
+      "status": "missing",
+      "left": "awaiting_qa",
+      "right": "shared",
+      "note": "the run keeps awaiting_qa after its document was approved and shared"
+    },
+    {
+      "id": "customer_can_open_plan",
+      "status": "missing",
+      "left": [
+        "digest",
+        "duration_days",
+        "id",
+        "objective",
+        "revision",
+        "target_outcome"
+      ],
+      "right": null,
+      "note": "the record names the plan revision; plans are approved by the agency and are not readable by the customer"
+    }
+  ]
+}

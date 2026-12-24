@@ -1,0 +1,6 @@
+mutation 1 (create_contract race catch): pytest exit 1 | reverted: True | tree: [' M docs/AMC-AUTO-DEV-LEDGER.md'] | KILLED
+mutation 2 (sign_contract race catch): pytest exit 1 | reverted: True | tree: [' M docs/AMC-AUTO-DEV-LEDGER.md'] | KILLED
+mutation 3 (create_annex race catch): pytest exit 1 | reverted: True | tree: [' M docs/AMC-AUTO-DEV-LEDGER.md'] | KILLED
+mutation 4 (sign_annex race catch): pytest exit 1 | reverted: True | tree: [' M docs/AMC-AUTO-DEV-LEDGER.md'] | KILLED
+tree after mutations: [' M docs/AMC-AUTO-DEV-LEDGER.md'] | only ledger open: True
+RESULT: 4 of 4 mutations killed

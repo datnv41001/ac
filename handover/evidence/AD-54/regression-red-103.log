@@ -1,0 +1,13 @@
+Fs                                                                       [100%]
+================================== FAILURES ===================================
+__ test_history_keeps_the_order_of_events_that_share_one_clock_tick[sqlite] ___
+tests\test_review_lifecycle.py:283: in test_history_keeps_the_order_of_events_that_share_one_clock_tick
+    assert [(e["kind"], e["note"]) for e in history] == [("comment", "first"), ("comment", "second"), ("approved", "")], history
+E   AssertionError: [{'id': '00000000-0000-0000-0000-000000999998', 'actor_id': '15febef9-839b-424c-89ec-8c0e2e72c338', 'kind': 'approved'...-0000-0000-000001000000', 'actor_id': '956e85d4-6e78-4a5f-8b10-8a29dd960cfa', 'kind': 'comment', 'note': 'first', ...}]
+E   assert [('approved',...nt', 'first')] == [('comment', ...pproved', '')]
+E     
+E     At index 0 diff: ('approved', '') != ('comment', 'first')
+E     Use -v to get more diff
+=========================== short test summary info ===========================
+FAILED tests/test_review_lifecycle.py::test_history_keeps_the_order_of_events_that_share_one_clock_tick[sqlite]
+1 failed, 1 skipped in 4.16s

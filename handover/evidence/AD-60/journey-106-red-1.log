@@ -1,0 +1,169 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_staff_declare_outcomes_and_reconcile_one_with_a_receipt_from_the_page[sqlite] _
+tests\browser_influence_execution.py:918: in test_staff_declare_outcomes_and_reconcile_one_with_a_receipt_from_the_page
+    expect(journey.card_of(worker).locator(".influence-outcomes")).to_contain_text("Chưa có kết quả đo nào.")
+E   AssertionError: Locator expected to contain text 'Chưa có kết quả đo nào.'
+E   Actual value: None
+E   Error: element(s) not found 
+E   Call log:
+E     - Expect "to_contain_text" locator("#influence-list article").filter(has_text="Autumn serum launch, measured outcomes").locator(".influence-outcomes") with timeout 5000ms
+E     - waiting for locator("#influence-list article").filter(has_text="Autumn serum launch, measured outcomes").locator(".influence-outcomes")
+E   
+E   Aria snapshot:
+E   - link "Đến nội dung chính":
+E     - /url: "#main-content"
+E   - complementary "Thanh điều hướng":
+E     - strong: AMC
+E     - text: AI Marketing Company
+E     - navigation "Điều hướng chính":
+E       - link "Tổng quan":
+E         - /url: "#/overview?campaign=4c9bf5c7-7079-41b5-a317-449ff26b2533"
+E       - link "Hồ sơ doanh nghiệp":
+E         - /url: "#/knowledge?campaign=4c9bf5c7-7079-41b5-a317-449ff26b2533"
+E       - link "Chiến dịch":
+E         - /url: "#/campaigns?campaign=4c9bf5c7-7079-41b5-a317-449ff26b2533"
+E       - link "Đội ngũ AI":
+E         - /url: "#/workforce?campaign=4c9bf5c7-7079-41b5-a317-449ff26b2533"
+E       - link "Phê duyệt":
+E         - /url: "#/reviews?campaign=4c9bf5c7-7079-41b5-a317-449ff26b2533"
+E       - link "Hỗ trợ và sự cố":
+E         - /url: "#/support?campaign=4c9bf5c7-7079-41b5-a317-449ff26b2533"
+E       - link "Trung tâm trợ giúp và phiếu hỗ trợ":
+E         - /url: "#/support-ops?campaign=4c9bf5c7-7079-41b5-a317-449ff26b2533"
+E         - text: Trung tâm trợ giúp
+E       - link "Hợp đồng phạm vi công việc":
+E         - /url: "#/commercial?campaign=4c9bf5c7-7079-41b5-a317-449ff26b2533"
+E       - link "Biểu giá và báo giá":
+E         - /url: "#/quotes?campaign=4c9bf5c7-7079-41b5-a317-449ff26b2533"
+E       - link "Hợp đồng và phụ lục":
+E         - /url: "#/contracts?campaign=4c9bf5c7-7079-41b5-a317-449ff26b2533"
+E       - link "Thuê bao và mức dùng":
+E         - /url: "#/billing?campaign=4c9bf5c7-7079-41b5-a317-449ff26b2533"
+E       - link "Brief truyền thông và quyền duyệt":
+E         - /url: "#/influence?campaign=4c9bf5c7-7079-41b5-a317-449ff26b2533"
+E       - link "Điểm nhận webhook và sự kiện":
+E         - /url: "#/webhooks?campaign=4c9bf5c7-7079-41b5-a317-449ff26b2533"
+E       - link "Bản giao":
+E         - /url: "#/deliverables?campaign=4c9bf5c7-7079-41b5-a317-449ff26b2533"
+E       - link "Thiết lập nghiệp vụ":
+E         - /url: "#/settings?campaign=4c9bf5c7-7079-41b5-a317-449ff26b2533"
+E       - link "Tài khoản":
+E         - /url: "#/account?campaign=4c9bf5c7-7079-41b5-a317-449ff26b2533"
+E     - button "Thu gọn thanh điều hướng" [expanded]: Thu gọn
+E   - main:
+E     - button "Agency"
+E     - text: /Brief truyền thông và quyền duyệt
+E     - button "Làm mới workspace"
+E     - button "Tài khoản và giao diện"
+E     - region "Brief truyền thông và quyền duyệt":
+E       - heading "Brief truyền thông và quyền duyệt" [level=2]
+E       - paragraph: "Mỗi brief có các mục: claim, quyền hình ảnh và phát ngôn, mỗi mục có các bản đánh số. Sửa một mục thì lập bản mới; khách duyệt đúng bản đã đọc. Bàn giao khi mọi mục đều được duyệt ở bản hiện tại."
+E       - group: Lập brief mới
+E       - status
+E       - article:
+E         - heading "Autumn serum launch, measured outcomes" [level=3]
+E         - paragraph: "Khách: Client A · Trạng thái: Đã bàn giao lúc 05:41 15/12/26 bởi d5446ec7"
+E         - 'heading "Claim · Bản hiện tại: 1 · Đã duyệt bởi 37fe9494 lúc 05:41 15/12/26" [level=4]'
+E         - paragraph: The creators may show the serum bottle in three frames
+E         - paragraph: "Mã bản (digest): a5bec7662c519d2ba91b4df99ef2b7d658924251aa8a8922eaa9b1a634875ed0"
+E         - group: Lịch sử các bản (1)
+E         - group:
+E           - text: Pha thực thi
+E           - heading "Ứng viên" [level=3]
+E           - text: Loại ứng viên
+E           - combobox "Loại ứng viên":
+E             - option "KOL" [selected]
+E             - option "KOC"
+E             - option "Báo đài"
+E           - text: Tên ứng viên
+E           - textbox "Tên ứng viên"
+E           - text: Kênh hoặc báo
+E           - textbox "Kênh hoặc báo"
+E           - text: Chủ đề
+E           - textbox "Chủ đề"
+E           - text: Khu vực
+E           - textbox "Khu vực"
+E           - text: Ngôn ngữ
+E           - textbox "Ngôn ngữ"
+E           - text: Khách quan tâm
+E           - textbox "Khách quan tâm"
+E           - text: Phí như đã biết
+E           - textbox "Phí như đã biết"
+E           - text: Ghi chú nguồn
+E           - textbox "Ghi chú nguồn"
+E           - text: Lý do phù hợp
+E           - textbox "Lý do phù hợp"
+E           - button "Thêm ứng viên"
+E           - article:
+E             - heading "Lan Anh · KOL · Danh sách nghiên cứu" [level=5]
+E             - paragraph: "Kênh hoặc báo: TikTok @lananh · Chủ đề: Quy trình chăm sóc da · Khu vực: Hồ Chí Minh · Ngôn ngữ: Tiếng Việt"
+E             - paragraph: "Khách quan tâm: Nữ từ 18 đến 30 tuổi · Phí như đã biết: 20 triệu"
+E             - paragraph: "Ghi chú nguồn: Danh sách KOL của phòng mua truyền thông"
+E             - paragraph: "Lý do phù hợp: Đã làm việc với ngành mỹ phẩm hai lần"
+E             - paragraph: "Phiên bản: 1 · Mã nội dung (digest): 7c9d05f94b67b90695f2a969aa4d2541c17d1b47a1f4226e8e4ec5f6481eb8d6"
+E             - paragraph: "Quyết định của khách: chưa có quyết định nào tính cho nội dung hiện tại"
+E             - paragraph: "Kết quả ngoài hệ thống: chưa ghi"
+E             - paragraph: Ghi nhận lúc 05:41 15/12/26 bởi 1d86f141 · sửa lần cuối 05:41 15/12/26
+E             - group: Sửa nội dung
+E             - button "Thêm vào danh sách chọn"
+E           - article:
+E             - heading "Minh Quân · Báo đài · Danh sách nghiên cứu" [level=5]
+E             - paragraph: "Kênh hoặc báo: Beauty Weekly · Chủ đề: Bộ sưu tập mùa thu · Khu vực: Toàn quốc · Ngôn ngữ: Tiếng Việt"
+E             - paragraph: "Khách quan tâm: Độc giả làm đẹp · Phí như đã biết: 15 triệu"
+E             - paragraph: "Ghi chú nguồn: Báo gửi báo giá qua thư"
+E             - paragraph: "Lý do phù hợp: Phù hợp với nhóm đọc mục mỹ phẩm"
+E             - paragraph: "Phiên bản: 1 · Mã nội dung (digest): 63e1832935498f735d3fc2bb1e9641b63ed2fe07ec29174e1afc40bc14333e6c"
+E             - paragraph: "Quyết định của khách: chưa có quyết định nào tính cho nội dung hiện tại"
+E             - paragraph: "Kết quả ngoài hệ thống: chưa ghi"
+E             - paragraph: Ghi nhận lúc 05:41 15/12/26 bởi 1d86f141 · sửa lần cuối 05:41 15/12/26
+E             - group: Sửa nội dung
+E             - button "Thêm vào danh sách chọn"
+E           - heading "Bản thảo" [level=3]
+E           - text: Loại bản thảo
+E           - combobox "Loại bản thảo":
+E             - option "Thư ngỏ" [selected]
+E             - option "Thông cáo báo chí"
+E             - option "Tuyên bố"
+E           - text: Tiêu đề
+E           - textbox "Tiêu đề"
+E           - text: Nội dung
+E           - textbox "Nội dung"
+E           - button "Thêm bản thảo"
+E           - paragraph: Chưa có bản thảo nào.
+E           - heading "Hồ sơ thỏa thuận" [level=3]
+E           - text: Ứng viên
+E           - combobox "Ứng viên":
+E             - option "Lan Anh · KOL" [selected]
+E             - option "Minh Quân · Báo đài"
+E           - text: Mẫu đơn đồng ý
+E           - textbox "Mẫu đơn đồng ý"
+E           - text: Mã bản đơn đồng ý
+E           - textbox "Mã bản đơn đồng ý"
+E           - text: Phí
+E           - textbox "Phí"
+E           - text: Đơn vị tiền
+E           - textbox "Đơn vị tiền"
+E           - text: Đơn vị tính
+E           - textbox "Đơn vị tính"
+E           - button "Thêm dòng thỏa thuận"
+E           - paragraph: Chưa có dòng thỏa thuận nào.
+E           - heading "Việc của sự kiện" [level=3]
+E           - text: Tên việc
+E           - textbox "Tên việc"
+E           - text: Hạn
+E           - textbox "Hạn"
+E           - text: Người phụ trách
+E           - combobox "Người phụ trách":
+E             - option "Tôi" [selected]
+E             - option "Nhân viên khác (nhập mã)"
+E           - text: Mã nhân viên
+E           - textbox "Mã nhân viên"
+E           - button "Thêm việc"
+E           - paragraph: Ô «Mã nhân viên» chỉ cần điền khi chọn «Nhân viên khác».
+E           - paragraph: Chưa có việc nào.
+E     - text: AI Marketing Company · Phiên bản phát triển nội bộ.
+=========================== short test summary info ===========================
+FAILED tests/browser_influence_execution.py::test_staff_declare_outcomes_and_reconcile_one_with_a_receipt_from_the_page[sqlite]
+1 failed in 12.69s
+pytest exit=1

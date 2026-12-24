@@ -1,0 +1,547 @@
+tree 3ac49c4 uncommitted=2 | mutations of part three on the lab (probe_mutate.py, in memory; clone rehearsal), driver arguments: --control --label=AD-59k-reh2 | started 21:56:28 on 2026-12-17
+----- app.billing_payments.conflict_of -----
+def conflict_of(exc):
+    """The refusal the database asked for: a key that arrived twice at once, or a marker at the start of the message of a
+    function of the migration. None when the failure is of another kind and must surface as it is."""
+    sqlstate = getattr(exc.orig, "sqlstate", None)
+    if sqlstate == "23505":
+        constraint = getattr(getattr(exc.orig, "diag", None), "constraint_name", "") or ""
+        if "request" in constraint:
+            return "Khoá yêu cầu đã được dùng, hãy gửi yêu cầu lần nữa"
+        return "Khoá yêu cầu đã được dùng cho nội dung khác"
+    if sqlstate == "55000":
+        marker = getattr(getattr(exc.orig, "diag", None), "message_primary", "") or ""
+        for name, detail in REFUSALS.items():
+            if marker.startswith(name):
+                return detail
+    return None
+
+----- app.billing_payments.add_payment -----
+@router.post("/invoices/{invoice_id}/payments", status_code=201)
+def add_payment(tenant_id: str, invoice_id: str, body: Payment, response: Response, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    """One assumed payment of an open invoice: the gateway answers from the request alone, a row is written pending and
+    decided in the same transaction, and the answer carries what the payment made of the invoice and of the subscription.
+    The same request sent again returns the same payment and writes nothing; the same key with other content is a conflict."""
+    admin(db, user, tenant_id)
+    now = clock(db)
+    invoice = fetch_invoice(db, tenant_id, invoice_id)
+    answer = GATEWAY.charge(Charge(tenant_id=tenant_id, invoice_id=invoice.id, amount_minor=body.amount_minor,
+                                   request_key=body.request_key, simulated_outcome=body.simulated_outcome))
+    digest = digest_of(invoice.id, body.amount_minor, body.simulated_outcome, body.note)
+    created = False
+    if db.get_bind().dialect.name == "postgresql":
+        try:
+            created = db.scalar(text("SELECT amc_acl.payment_add(:tenant, :invoice, :amount, :outcome, :reference, :failure, :key, :note, :now, :actor)"),
+                                {"tenant": tenant_id, "invoice": invoice.id, "amount": body.amount_minor, "outcome": body.simulated_outcome,
+                                 "reference": answer.reference, "failure": answer.failure, "key": body.request_key, "note": body.note,
+                                 "now": now, "actor": user.id})
+        except DBAPIError as exc:
+            db.rollback()
+            detail = conflict_of(exc)
+            if detail is None:
+                raise
+            raise HTTPException(409, detail) from None
+        db.refresh(invoice)
+    else:
+        prior = db.scalar(select(BillingPayment).where(BillingPayment.tenant_id == tenant_id, BillingPayment.request_key == body.request_key))
+        if prior:
+            if prior.request_digest != digest:
+                raise HTTPException(409, "Khoá yêu cầu đã được dùng cho nội dung khác")
+        else:
+            created = write_payment(db, tenant_id, invoice, body, answer, user, now, digest)
+    held = db.scalar(select(BillingPayment).where(BillingPayment.tenant_id == tenant_id, BillingPayment.request_key == body.request_key))
+    subscription = fetch(db, tenant_id)
+    if created:
+        audit(db, user, "billing.payment_recorded", held, payment_id=held.id, invoice_id=invoice.id, amount_minor=held.amount_minor,
+              outcome=held.status, subscription_status=subscription.status)
+    # The view is read in the transaction that holds the actor's proof and the row; a fresh transaction would read without them.
+    result = {"payment": payment_view(db, held), "invoice_status": invoice.status, "due_minor": due_of(db, invoice),
+              "subscription_status": subscription.status}
+    db.commit()
+    response.status_code = 201 if created else 200
+    return result
+
+----- app.billing_payments.add_refund -----
+@router.post("/payments/{payment_id}/refunds", status_code=201)
+def add_refund(tenant_id: str, payment_id: str, body: Refund, response: Response, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    """One refund of a succeeded payment, asked for here and decided and recorded later; the amount never passes what is
+    still recorded as success of the payment. The same request sent again returns the same request and writes nothing; the
+    same key with other content is a conflict."""
+    admin(db, user, tenant_id)
+    now = clock(db)
+    payment = fetch_payment(db, tenant_id, payment_id)
+    digest = refund_digest_of(payment.id, body.amount_minor, body.reason)
+    created = False
+    if db.get_bind().dialect.name == "postgresql":
+        try:
+            created = db.scalar(text("SELECT amc_acl.refund_add(:tenant, :payment, :amount, :reason, :key, :now, :actor)"),
+                                {"tenant": tenant_id, "payment": payment.id, "amount": body.amount_minor, "reason": body.reason,
+                                 "key": body.request_key, "now": now, "actor": user.id})
+        except DBAPIError as exc:
+            db.rollback()
+            detail = conflict_of(exc)
+            if detail is None:
+                raise
+            raise HTTPException(409, detail) from None
+    else:
+        prior = db.scalar(select(BillingRefund).where(BillingRefund.tenant_id == tenant_id, BillingRefund.request_key == body.request_key))
+        if prior:
+            if prior.request_digest != digest:
+                raise HTTPException(409, "Khoá yêu cầu đã được dùng cho nội dung khác")
+        else:
+            created = write_refund(db, tenant_id, payment, body, user, now, digest)
+    held = db.scalar(select(BillingRefund).where(BillingRefund.tenant_id == tenant_id, BillingRefund.request_key == body.request_key))
+    if created:
+        audit(db, user, "billing.refund_requested", held, payment_id=payment.id, amount_minor=held.amount_minor, reason=held.reason)
+    # The view is read in the transaction that holds the actor's proof and the row; a fresh transaction would read without them.
+    result, code = refund_view(held), (201 if created else 200)
+    db.commit()
+    response.status_code = code
+    return result
+
+----- app.billing_payments.decide_refund -----
+@router.post("/refunds/{refund_id}/decide")
+def decide_refund(tenant_id: str, refund_id: str, body: Decision, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    """A decision on a request for a refund that still waits for one: approve keeps it within what the payment still carries,
+    reject closes it. The version is the one the caller read; the note of the decision is kept with the refund, and the
+    decision leaves one audit event."""
+    admin(db, user, tenant_id)
+    now = clock(db)
+    refund = fetch_refund(db, tenant_id, refund_id)
+    if db.get_bind().dialect.name == "postgresql":
+        try:
+            db.scalar(text("SELECT amc_acl.refund_decide(:tenant, :refund, :decision, :note, :version, :now, :actor)"),
+                      {"tenant": tenant_id, "refund": refund.id, "decision": body.decision, "note": body.note,
+                       "version": body.expected_version, "now": now, "actor": user.id})
+        except DBAPIError as exc:
+            db.rollback()
+            detail = conflict_of(exc)
+            if detail is None:
+                raise
+            raise HTTPException(409, detail) from None
+        db.refresh(refund)
+    else:
+        write_decision(db, tenant_id, refund, body, user, now)
+    audit(db, user, "billing.refund_decided", refund, decision=body.decision, note=refund.decision_note,
+          amount_minor=refund.amount_minor, payment_id=refund.payment_id)
+    # The view is read in the transaction that holds the actor's proof and the row; a fresh transaction would read without them.
+    result = refund_view(refund)
+    db.commit()
+    return result
+
+----- app.billing_payments.record_refund -----
+@router.post("/refunds/{refund_id}/record")
+def record_refund(tenant_id: str, refund_id: str, body: Record, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    """The reference of the money returned, written on an approved request for a refund; a recording that leaves the invoice
+    short opens it again, without a schedule. The version is the one the caller read; the answer names what the recording
+    made of the invoice."""
+    admin(db, user, tenant_id)
+    now = clock(db)
+    refund = fetch_refund(db, tenant_id, refund_id)
+    if db.get_bind().dialect.name == "postgresql":
+        try:
+            db.scalar(text("SELECT amc_acl.refund_record(:tenant, :refund, :reference, :version, :now, :actor)"),
+                      {"tenant": tenant_id, "refund": refund.id, "reference": body.reference, "version": body.expected_version,
+                       "now": now, "actor": user.id})
+        except DBAPIError as exc:
+            db.rollback()
+            detail = conflict_of(exc)
+            if detail is None:
+                raise
+            raise HTTPException(409, detail) from None
+        db.refresh(refund)
+    else:
+        write_record(db, tenant_id, refund, body, user, now)
+    payment = db.scalar(select(BillingPayment).where(BillingPayment.tenant_id == tenant_id, BillingPayment.id == refund.payment_id))
+    invoice = fetch_invoice(db, tenant_id, payment.invoice_id)
+    audit(db, user, "billing.refund_recorded", refund, reference=refund.record_reference, amount_minor=refund.amount_minor,
+          payment_id=refund.payment_id, invoice_id=invoice.id, invoice_status=invoice.status)
+    # The view is read in the transaction that holds the actor's proof and the row; a fresh transaction would read without them.
+    result = refund_view(refund) | {"invoice_status": invoice.status}
+    db.commit()
+    return result
+
+----- app.billing_payments.run_schedule -----
+@router.post("/dunning/run")
+def run_schedule(tenant_id: str, body: Run, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    """The attempts of the tenant that have come due, run now in the order of their schedule with one answer of the gateway
+    for all of them: a success records one payment of what the invoice still owes and pays it, a failure is written on the
+    attempt. A run that ran nothing writes nothing and leaves no audit event; a run that ran something leaves exactly one."""
+    admin(db, user, tenant_id)
+    now = clock(db)
+    answer = GATEWAY.charge(Charge(tenant_id=tenant_id, invoice_id="", amount_minor=0, request_key="dunning",
+                                   simulated_outcome=body.simulated_outcome))
+    if db.get_bind().dialect.name == "postgresql":
+        try:
+            ran = db.scalar(text("SELECT amc_acl.dunning_run(:tenant, :now, :outcome, :reference, :failure, :actor)"),
+                            {"tenant": tenant_id, "now": now, "outcome": answer.outcome, "reference": answer.reference,
+                             "failure": answer.failure, "actor": user.id})
+        except DBAPIError as exc:
+            db.rollback()
+            detail = conflict_of(exc)
+            if detail is None:
+                raise
+            raise HTTPException(409, detail) from None
+    else:
+        ran = write_run(db, tenant_id, answer, user, now)
+    subscription = fetch(db, tenant_id)
+    if ran >= 1:
+        audit(db, user, "billing.dunning_run", subscription, ran=ran)
+    attempts = db.scalars(select(BillingDunningAttempt).where(BillingDunningAttempt.tenant_id == tenant_id)
+                          .order_by(BillingDunningAttempt.scheduled_for, BillingDunningAttempt.invoice_id,
+                                    BillingDunningAttempt.attempt_no)).all()
+    # The view is read in the transaction that holds the actor's proof and the row; a fresh transaction would read without them.
+    result = {"ran": ran, "attempts": [attempt_view(attempt) for attempt in attempts], "subscription_status": subscription.status}
+    db.commit()
+    return result
+
+----- app.billing_payments.set_policy -----
+@router.post("/dunning/policy", status_code=201)
+def set_policy(tenant_id: str, body: Policy, response: Response, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    """The three spaces of days the tenant keeps between the tries of a failing invoice: created the first time, changed by
+    its next version after that. A triple that does not grow from 1 to 60 is not a request."""
+    admin(db, user, tenant_id)
+    now = clock(db)
+    day_1, day_2, day_3 = body.retry_days
+    if not (1 <= day_1 < day_2 < day_3 <= 60):
+        raise HTTPException(422, "Ba khoảng ngày từ 1 đến 60, tăng dần")
+    created = False
+    if db.get_bind().dialect.name == "postgresql":
+        try:
+            created = db.scalar(text("SELECT amc_acl.dunning_policy_set(:tenant, :day1, :day2, :day3, :version, :now, :actor)"),
+                                {"tenant": tenant_id, "day1": day_1, "day2": day_2, "day3": day_3, "version": body.expected_version,
+                                 "now": now, "actor": user.id})
+        except DBAPIError as exc:
+            db.rollback()
+            detail = conflict_of(exc)
+            if detail is None:
+                raise
+            raise HTTPException(409, detail) from None
+    else:
+        held = db.scalar(select(BillingDunningPolicy).where(BillingDunningPolicy.tenant_id == tenant_id))
+        if held:
+            if body.expected_version != held.version:
+                raise HTTPException(409, REFUSALS["policy_version"])
+            held.day_1, held.day_2, held.day_3 = day_1, day_2, day_3
+            held.updated_by, held.updated_at, held.version = user.id, now, held.version + 1
+            db.flush()
+        else:
+            if body.expected_version != 0:
+                raise HTTPException(409, REFUSALS["policy_version"])
+            db.add(BillingDunningPolicy(tenant_id=tenant_id, day_1=day_1, day_2=day_2, day_3=day_3, version=1,
+                                        updated_by=user.id, updated_at=now))
+            db.flush()
+            created = True
+    held = db.scalar(select(BillingDunningPolicy).where(BillingDunningPolicy.tenant_id == tenant_id))
+    subscription = fetch(db, tenant_id)
+    audit(db, user, "billing.dunning_policy_set", subscription, retry_days=[held.day_1, held.day_2, held.day_3],
+          version=held.version)
+    # The view is read in the transaction that holds the actor's proof and the row; a fresh transaction would read without them.
+    result, code = {"retry_days": [held.day_1, held.day_2, held.day_3], "version": held.version}, (201 if created else 200)
+    db.commit()
+    response.status_code = code
+    return result
+
+----- app.billing_payments.write_payment -----
+def write_payment(db, tenant_id, invoice, body, answer, user, now, digest):
+    """The checks the database function makes, made in Python: SQLite has no row policies and one writer at a time, so the
+    same refusals come from the route. The row is written pending and decided in the same transaction: a success pays the
+    invoice it covers in full and stops its waiting attempts, a failure opens the schedule of the invoice and moves an active
+    subscription to past_due at once; either way the subscription is reconciled with its open invoices. Returns True when a
+    row was written."""
+    if invoice.status == "paid":
+        raise HTTPException(409, REFUSALS["payment_paid"])
+    if invoice.status != "open":
+        raise HTTPException(409, REFUSALS["payment_invoice_open"])
+    if body.amount_minor > due_of(db, invoice):
+        raise HTTPException(409, REFUSALS["payment_amount"])
+    held = BillingPayment(id=new_id(), tenant_id=tenant_id, invoice_id=invoice.id, amount_minor=body.amount_minor, status="pending",
+                          simulated_outcome=body.simulated_outcome, gateway="assumed", reference=answer.reference,
+                          failure=answer.failure, note=body.note, request_key=body.request_key, request_digest=digest,
+                          created_by=user.id, created_at=now, decided_at=None)
+    db.add(held)
+    try:
+        db.flush()
+    except IntegrityError:
+        # The same key arrived twice at once; the first request is the payment.
+        db.rollback()
+        raise HTTPException(409, "Khoá yêu cầu đã được dùng, hãy gửi yêu cầu lần nữa") from None
+    held.status, held.decided_at = answer.outcome, now
+    db.flush()
+    if answer.outcome == "succeeded":
+        if covered_of(db, tenant_id, invoice.id) >= invoice.total_minor:
+            invoice.status, invoice.version, invoice.paid_at = "paid", invoice.version + 1, now
+            db.flush()
+            stop_attempts(db, tenant_id, invoice.id, now)
+    else:
+        open_the_schedule(db, tenant_id, invoice, held, now)
+        subscription = fetch(db, tenant_id)
+        if subscription.status == "active":
+            subscription.status, subscription.version = "past_due", subscription.version + 1
+            db.flush()
+    reconcile(db, tenant_id, now)
+    return True
+
+----- app.billing_payments.write_refund -----
+def write_refund(db, tenant_id, payment, body, user, now, digest):
+    """The checks the database function makes, made in Python: a refund is asked only for a succeeded payment, and never for
+    more than what is still recorded as success of it, the refunds approved or recorded of the payment counted together.
+    Returns True when a row was written."""
+    if payment.status != "succeeded":
+        raise HTTPException(409, REFUSALS["refund_payment"])
+    asked = db.scalar(select(func.sum(BillingRefund.amount_minor)).where(BillingRefund.tenant_id == tenant_id,
+                                                                        BillingRefund.payment_id == payment.id,
+                                                                        BillingRefund.status.in_(("approved", "recorded")))) or 0
+    if body.amount_minor > payment.amount_minor - asked:
+        raise HTTPException(409, REFUSALS["refund_amount"])
+    db.add(BillingRefund(id=new_id(), tenant_id=tenant_id, payment_id=payment.id, amount_minor=body.amount_minor, status="requested",
+                         reason=body.reason, version=1, request_key=body.request_key, request_digest=digest, record_reference="",
+                         created_by=user.id, created_at=now, decided_by=None, decided_at=None, recorded_at=None))
+    try:
+        db.flush()
+    except IntegrityError:
+        # The same key arrived twice at once; the first request is the refund.
+        db.rollback()
+        raise HTTPException(409, "Khoá yêu cầu đã được dùng, hãy gửi yêu cầu lần nữa") from None
+    return True
+
+----- app.billing_payments.write_decision -----
+def write_decision(db, tenant_id, refund, body, user, now):
+    """The checks the database function makes, made in Python: the version is the one the caller read, the request still
+    waits for a decision, and an approval never lets the refunds of the payment pass what was recorded as success of it.
+    Returns True when the decision was written, the note of it kept on the row as the database function keeps it."""
+    if body.expected_version != refund.version:
+        raise HTTPException(409, REFUSALS["refund_version"])
+    if refund.status != "requested":
+        raise HTTPException(409, REFUSALS["refund_state"])
+    if body.decision == "approve":
+        payment = db.scalar(select(BillingPayment).where(BillingPayment.tenant_id == tenant_id, BillingPayment.id == refund.payment_id))
+        others = db.scalar(select(func.sum(BillingRefund.amount_minor)).where(BillingRefund.tenant_id == tenant_id,
+                             BillingRefund.payment_id == refund.payment_id, BillingRefund.status.in_(("approved", "recorded")),
+                             BillingRefund.id != refund.id)) or 0
+        if others + refund.amount_minor > payment.amount_minor:
+            raise HTTPException(409, REFUSALS["refund_amount"])
+    refund.status = "approved" if body.decision == "approve" else "rejected"
+    refund.decided_by, refund.decided_at, refund.version = user.id, now, refund.version + 1
+    refund.decision_note = body.note
+    db.flush()
+    return True
+
+----- app.billing_payments.write_record -----
+def write_record(db, tenant_id, refund, body, user, now):
+    """The checks the database function makes, made in Python: the version is the one the caller read, and only an approved
+    request is recorded. A recorded refund that leaves the invoice short opens it again — no schedule, no reconcile.
+    Returns the invoice, so the answer names what the recording made of it."""
+    if body.expected_version != refund.version:
+        raise HTTPException(409, REFUSALS["refund_version"])
+    if refund.status != "approved":
+        raise HTTPException(409, REFUSALS["refund_state"])
+    refund.status, refund.record_reference, refund.recorded_at, refund.version = "recorded", body.reference, now, refund.version + 1
+    db.flush()
+    payment = db.scalar(select(BillingPayment).where(BillingPayment.tenant_id == tenant_id, BillingPayment.id == refund.payment_id))
+    invoice = fetch_invoice(db, tenant_id, payment.invoice_id)
+    if invoice.status == "paid" and covered_of(db, tenant_id, invoice.id) < invoice.total_minor:
+        invoice.status, invoice.version, invoice.paid_at = "open", invoice.version + 1, None
+        db.flush()
+    return invoice
+
+----- app.billing_payments.write_run -----
+def write_run(db, tenant_id, answer, user, now):
+    """The checks the database function makes, made in Python: every attempt of the tenant that waits and has come due is
+    run in the order of its schedule. An invoice no longer open stops its attempt; a success records one payment of what the
+    invoice still owes, pays it, stops the attempts that wait and reconciles; a failure is written on the attempt. After the
+    run the subscription is reconciled: a schedule left spent makes it unpaid. Returns the number of attempts that ran."""
+    ran = 0
+    due = db.scalars(select(BillingDunningAttempt).where(BillingDunningAttempt.tenant_id == tenant_id,
+                                                         BillingDunningAttempt.state == "scheduled",
+                                                         BillingDunningAttempt.scheduled_for <= now)
+                     .order_by(BillingDunningAttempt.scheduled_for, BillingDunningAttempt.invoice_id,
+                               BillingDunningAttempt.attempt_no)).all()
+    for attempt in due:
+        if attempt.state != "scheduled":
+            # An attempt this run stopped already (its invoice was paid by an earlier attempt) is not run again.
+            continue
+        invoice = db.scalar(select(BillingInvoice).where(BillingInvoice.tenant_id == tenant_id, BillingInvoice.id == attempt.invoice_id))
+        if invoice.status != "open":
+            attempt.state, attempt.decided_at = "stopped", now
+            db.flush()
+        elif answer.outcome == "succeeded":
+            covered = covered_of(db, tenant_id, invoice.id)
+            held = BillingPayment(id=new_id(), tenant_id=tenant_id, invoice_id=invoice.id, amount_minor=invoice.total_minor - covered,
+                                  status="succeeded", simulated_outcome="succeeded", gateway="assumed",
+                                  reference=f"{answer.reference}:{attempt.attempt_no}", failure="", note="dunning",
+                                  request_key=f"dunning:{attempt.id}", request_digest="0" * 64, created_by=user.id,
+                                  created_at=now, decided_at=now)
+            db.add(held)
+            attempt.state, attempt.outcome, attempt.decided_at = "done", "paid", now
+            db.flush()
+            if covered_of(db, tenant_id, invoice.id) >= invoice.total_minor:
+                invoice.status, invoice.version, invoice.paid_at = "paid", invoice.version + 1, now
+                db.flush()
+                stop_attempts(db, tenant_id, invoice.id, now)
+        else:
+            attempt.state, attempt.outcome, attempt.decided_at = "done", "failed", now
+            db.flush()
+        ran += 1
+    reconcile(db, tenant_id, now)
+    return ran
+
+mutation 1 (conflict_of, the refusal of the database function (55000) is no longer a 409): KILLED | pytest exit 1 | test_probe[sqlite] stayed green; test_probe[postgres] red
+       raise AssertionError("the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)")
+   E   AssertionError: the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)
+   E   AssertionError: (500, 'Internal Server Error')
+mutation 2 (conflict_of, the two refusals of a unique violation are swapped): KILLED | pytest exit 1 | test_probe red
+   E   AssertionError: Khoá yêu cầu đã được dùng cho nội dung khác
+   E   assert 'lần nữa' in 'khoá yêu cầu đã được dùng cho nội dung khác'
+   E    +  where 'khoá yêu cầu đã được dùng cho nội dung khác' = <built-in method lower of str object at 0x00000163B698B2D0>()
+mutation 3 (conflict_of, the refusal of a key that arrived twice at once carries another text): KILLED | pytest exit 1 | test_probe red
+   E   AssertionError: Khoá yêu cầu đã được dùng cho nội dung khác
+   E   assert 'lần nữa' in 'khoá yêu cầu đã được dùng cho nội dung khác'
+   E    +  where 'khoá yêu cầu đã được dùng cho nội dung khác' = <built-in method lower of str object at 0x0000020EF28A7120>()
+mutation 4 (conflict_of, the conflict of a key used for other content carries another text (PostgreSQL arm)): KILLED | pytest exit 1 | test_probe[sqlite] stayed green; test_probe[postgres] red
+       raise AssertionError("the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)")
+   E   AssertionError: the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)
+   E   AssertionError: Khoá yêu cầu đã được dùng, hãy gửi yêu cầu lần nữa
+mutation 5 (conflict_of, the refusal payment_paid is no longer a 409): KILLED | pytest exit 1 | test_probe[sqlite] stayed green; test_probe[postgres] red
+       raise AssertionError("the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)")
+   E   AssertionError: the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)
+   E   AssertionError: (500, 'Internal Server Error')
+mutation 6 (conflict_of, the refusal refund_amount is no longer a 409): KILLED | pytest exit 1 | test_probe[sqlite] stayed green; test_probe[postgres] red
+       raise AssertionError("the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)")
+   E   AssertionError: the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)
+   E   AssertionError: (500, 'Internal Server Error')
+mutation 7 (conflict_of, the refusal policy_version is no longer a 409): KILLED | pytest exit 1 | test_probe[sqlite] stayed green; test_probe[postgres] red
+       raise AssertionError("the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)")
+   E   AssertionError: the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)
+   E   AssertionError: (500, 'Internal Server Error')
+mutation 8 (add_payment, a failure of another kind becomes a refusal on the payment route): KILLED | pytest exit 1 | test_probe red
+       assert failed.status_code == 500, (failed.status_code, failed.text)
+   E   AssertionError: (409, '{"detail":"Khoá yêu cầu đã được dùng cho nội dung khác"}')
+   E   assert 409 == 500
+mutation 9 (add_refund, a failure of another kind becomes a refusal on the refund route): KILLED | pytest exit 1 | test_probe red
+       assert failed.status_code == 500, (call, failed.status_code, failed.text)
+   E   AssertionError: ('SELECT amc_acl.refund_add(', 409, '{"detail":"Khoá yêu cầu đã được dùng cho nội dung khác"}')
+   E   assert 409 == 500
+mutation 10 (decide_refund, a failure of another kind becomes a refusal on the decision route): KILLED | pytest exit 1 | test_probe red
+       assert failed.status_code == 500, (call, failed.status_code, failed.text)
+   E   AssertionError: ('SELECT amc_acl.refund_decide(', 409, '{"detail":"Khoá yêu cầu đã được dùng cho nội dung khác"}')
+   E   assert 409 == 500
+mutation 11 (record_refund, a failure of another kind becomes a refusal on the record route): KILLED | pytest exit 1 | test_probe red
+       assert failed.status_code == 500, (call, failed.status_code, failed.text)
+   E   AssertionError: ('SELECT amc_acl.refund_record(', 409, '{"detail":"Khoá yêu cầu đã được dùng cho nội dung khác"}')
+   E   assert 409 == 500
+mutation 12 (run_schedule, a failure of another kind becomes a refusal on the dunning run): KILLED | pytest exit 1 | test_probe red
+       assert failed.status_code == 500, (call, failed.status_code, failed.text)
+   E   AssertionError: ('SELECT amc_acl.dunning_run(', 409, '{"detail":"Khoá yêu cầu đã được dùng cho nội dung khác"}')
+   E   assert 409 == 500
+mutation 13 (set_policy, a failure of another kind becomes a refusal on the policy route): KILLED | pytest exit 1 | test_probe red
+       assert failed.status_code == 500, (call, failed.status_code, failed.text)
+   E   AssertionError: ('SELECT amc_acl.dunning_policy_set(', 409, '{"detail":"Khoá yêu cầu đã được dùng cho nội dung khác"}')
+   E   assert 409 == 500
+mutation 14 (add_payment, a refusal of the database function becomes a 500 on the payment route): KILLED | pytest exit 1 | test_probe[sqlite] stayed green; test_probe[postgres] red
+       raise AssertionError("the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)")
+   E   AssertionError: the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)
+   E   AssertionError: (500, 'Internal Server Error')
+mutation 15 (add_refund, a refusal of the database function becomes a 500 on the refund route): KILLED | pytest exit 1 | test_probe[sqlite] stayed green; test_probe[postgres] red
+       raise AssertionError("the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)")
+   E   AssertionError: the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)
+   E   AssertionError: (500, 'Internal Server Error')
+mutation 16 (decide_refund, a refusal of the database function becomes a 500 on the decision route): KILLED | pytest exit 1 | test_probe[sqlite] stayed green; test_probe[postgres] red
+       raise AssertionError("the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)")
+   E   AssertionError: the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)
+   E   AssertionError: (500, 'Internal Server Error')
+mutation 17 (record_refund, a refusal of the database function becomes a 500 on the record route): KILLED | pytest exit 1 | test_probe[sqlite] stayed green; test_probe[postgres] red
+       raise AssertionError("the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)")
+   E   AssertionError: the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)
+   E   AssertionError: (500, 'Internal Server Error')
+mutation 18 (set_policy, a refusal of the database function becomes a 500 on the policy route): KILLED | pytest exit 1 | test_probe[sqlite] stayed green; test_probe[postgres] red
+       raise AssertionError("the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)")
+   E   AssertionError: the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)
+   E   AssertionError: (500, 'Internal Server Error')
+mutation 19 (add_payment, the conflict of a used key carries another text on SQLite (payment)): KILLED | pytest exit 1 | test_probe[sqlite] red; test_probe[postgres] stayed green
+   E   AssertionError: Khoá yêu cầu đã được dùng, hãy gửi yêu cầu lần nữa
+   E   assert 'nội dung khác' in 'khoá yêu cầu đã được dùng, hãy gửi yêu cầu lần nữa'
+   E    +  where 'khoá yêu cầu đã được dùng, hãy gửi yêu cầu lần nữa' = <built-in method lower of str object at 0x000001F58270C350>()
+mutation 20 (add_refund, the conflict of a used key carries another text on SQLite (refund)): KILLED | pytest exit 1 | test_probe[sqlite] red; test_probe[postgres] stayed green
+   E   AssertionError: Khoá yêu cầu đã được dùng, hãy gửi yêu cầu lần nữa
+   E   assert 'nội dung khác' in 'khoá yêu cầu đã được dùng, hãy gửi yêu cầu lần nữa'
+   E    +  where 'khoá yêu cầu đã được dùng, hãy gửi yêu cầu lần nữa' = <built-in method lower of str object at 0x000002072BC68210>()
+mutation 21 (write_payment, the refusal of a paid invoice carries the text of another refusal): KILLED | pytest exit 1 | test_probe[sqlite] red; test_probe[postgres] stayed green
+   E   AssertionError: Số tiền không vượt số còn phải trả của hóa đơn
+   E   assert 'trả đủ' in 'số tiền không vượt số còn phải trả của hóa đơn'
+   E    +  where 'số tiền không vượt số còn phải trả của hóa đơn' = <built-in method lower of str object at 0x0000020656FC2790>()
+mutation 22 (write_payment, the refusal above what the invoice owes carries the text of another refusal): KILLED | pytest exit 1 | test_probe[sqlite] red; test_probe[postgres] stayed green
+   E   AssertionError: Hóa đơn đã được trả đủ
+   E   assert 'không vượt' in 'hóa đơn đã được trả đủ'
+   E    +  where 'hóa đơn đã được trả đủ' = <built-in method lower of str object at 0x00000244E78E34B0>()
+mutation 23 (write_payment, the refusal of an invoice that is not open carries the text of another refusal): KILLED | pytest exit 1 | test_probe[sqlite] red; test_probe[postgres] stayed green
+   E   AssertionError: Hóa đơn đã được trả đủ
+   E   assert 'đã phát hành' in 'hóa đơn đã được trả đủ'
+   E    +  where 'hóa đơn đã được trả đủ' = <built-in method lower of str object at 0x000001880BA11760>()
+mutation 24 (write_payment, the replay refusal of a payment that collided carries another text): KILLED | pytest exit 1 | test_probe red
+   E   AssertionError: Khoá yêu cầu đã được dùng cho nội dung khác
+   E   assert (409 == 409 and 'lần nữa' in 'Khoá yêu cầu đã được dùng cho nội dung khác')
+   E    +  where 409 = HTTPException(status_code=409, detail='Khoá yêu cầu đã được dùng cho nội dung khác').status_code
+mutation 25 (write_refund, the refusal of a refund on a failed payment carries the text of another refusal): KILLED | pytest exit 1 | test_probe[sqlite] red; test_probe[postgres] stayed green
+   E   AssertionError: Số hoàn tiền không vượt số đã ghi là thành công của lần thanh toán
+   E   assert 'chỉ hoàn tiền cho' in 'số hoàn tiền không vượt số đã ghi là thành công của lần thanh toán'
+   E    +  where 'số hoàn tiền không vượt số đã ghi là thành công của lần thanh toán' = <built-in method lower of str object at 0x0000017FE3C9B870>()
+mutation 26 (write_refund, the refusal above what was recorded as success carries the text of another refusal): KILLED | pytest exit 1 | test_probe[sqlite] red; test_probe[postgres] stayed green
+   E   AssertionError: Chỉ hoàn tiền cho lần thanh toán thành công
+   E   assert 'không vượt' in 'chỉ hoàn tiền cho lần thanh toán thành công'
+   E    +  where 'chỉ hoàn tiền cho lần thanh toán thành công' = <built-in method lower of str object at 0x0000012B57D0DC50>()
+mutation 27 (write_refund, the replay refusal of a refund that collided carries another text): KILLED | pytest exit 1 | test_probe red
+   E   AssertionError: Khoá yêu cầu đã được dùng cho nội dung khác
+   E   assert (409 == 409 and 'lần nữa' in 'Khoá yêu cầu đã được dùng cho nội dung khác')
+   E    +  where 409 = HTTPException(status_code=409, detail='Khoá yêu cầu đã được dùng cho nội dung khác').status_code
+mutation 28 (write_decision, the refusal of a stale version carries the text of another refusal at the decision): KILLED | pytest exit 1 | test_probe[sqlite] red; test_probe[postgres] stayed green
+   E   AssertionError: Yêu cầu hoàn tiền không còn ở trạng thái này
+   E   assert 'từ lúc được đọc' in 'yêu cầu hoàn tiền không còn ở trạng thái này'
+   E    +  where 'yêu cầu hoàn tiền không còn ở trạng thái này' = <built-in method lower of str object at 0x000001DC8299FD70>()
+mutation 29 (write_decision, the refusal of a request no longer waiting carries the text of another refusal at the decision): KILLED | pytest exit 1 | test_probe[sqlite] red; test_probe[postgres] stayed green
+   E   AssertionError: Yêu cầu hoàn tiền đã thay đổi từ lúc được đọc
+   E   assert 'không còn ở trạng thái này' in 'yêu cầu hoàn tiền đã thay đổi từ lúc được đọc'
+   E    +  where 'yêu cầu hoàn tiền đã thay đổi từ lúc được đọc' = <built-in method lower of str object at 0x000002820C030710>()
+mutation 30 (write_decision, the refusal of an approval above what was recorded carries the text of another refusal): KILLED | pytest exit 1 | test_probe[sqlite] red; test_probe[postgres] stayed green
+   E   AssertionError: Yêu cầu hoàn tiền không còn ở trạng thái này
+   E   assert 'không vượt' in 'yêu cầu hoàn tiền không còn ở trạng thái này'
+   E    +  where 'yêu cầu hoàn tiền không còn ở trạng thái này' = <built-in method lower of str object at 0x000001D5434660B0>()
+mutation 31 (write_record, the refusal of a stale version carries the text of another refusal at the record): KILLED | pytest exit 1 | test_probe[sqlite] red; test_probe[postgres] stayed green
+   E   AssertionError: Yêu cầu hoàn tiền không còn ở trạng thái này
+   E   assert 'từ lúc được đọc' in 'yêu cầu hoàn tiền không còn ở trạng thái này'
+   E    +  where 'yêu cầu hoàn tiền không còn ở trạng thái này' = <built-in method lower of str object at 0x000001FB8299E8D0>()
+mutation 32 (write_record, the refusal of a request not approved carries the text of another refusal at the record): KILLED | pytest exit 1 | test_probe[sqlite] red; test_probe[postgres] stayed green
+   E   AssertionError: Yêu cầu hoàn tiền đã thay đổi từ lúc được đọc
+   E   assert 'trạng thái này' in 'yêu cầu hoàn tiền đã thay đổi từ lúc được đọc'
+   E    +  where 'yêu cầu hoàn tiền đã thay đổi từ lúc được đọc' = <built-in method lower of str object at 0x000001FE9DAD5ED0>()
+mutation 33 (set_policy, a triple of days that does not grow is accepted): KILLED | pytest exit 1 | test_probe[sqlite] red; test_probe[postgres] red
+   E   sqlite3.IntegrityError: CHECK constraint failed: billing_dunning_policies_order
+   ..\..\..\..\work\review-venv\Lib\site-packages\starlette\middleware\errors.py:186: in __call__
+   ..\..\..\..\work\review-venv\Lib\site-packages\starlette\middleware\errors.py:164: in __call__
+mutation 34 (set_policy, the refusal of a stale policy version carries the text of another refusal): KILLED | pytest exit 1 | test_probe[sqlite] red; test_probe[postgres] stayed green
+   E   AssertionError: Yêu cầu hoàn tiền không còn ở trạng thái này
+   E   assert 'từ lúc được đọc' in 'yêu cầu hoàn tiền không còn ở trạng thái này'
+   E    +  where 'yêu cầu hoàn tiền không còn ở trạng thái này' = <built-in method lower of str object at 0x000001CA02008530>()
+mutation 35 (set_policy, a first policy is accepted with a version other than 0): KILLED | pytest exit 1 | test_probe[sqlite] red; test_probe[postgres] stayed green
+   E   AssertionError: ('/api/tenants/b6de2859-13f4-47c8-9768-949d237d7251/billing/dunning/policy', 409, '{"detail":"Chính sách nhắc nợ đã thay đổi từ lúc được đọc"}')
+       raise AssertionError("the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)")
+   E   AssertionError: the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)
+mutation 36 (write_run, an attempt stopped already is run and counted again): KILLED | pytest exit 1 | test_probe[sqlite] red; test_probe[postgres] stayed green
+   E   AssertionError: {"ran":3,"attempts":[{"id":"fd91d40d-8fcb-4404-9fb8-ce9d61cd7ebf","invoice_id":"e5a6efd3-4a9e-4dd2-b664-044c2a8d9756","payment_id":"4ac83eaf-11de-4f44-bcdc-f450134a2628","attempt_n
+   E   assert (200, 3, 'active') == (200, 1, 'active')
+   E     
+control payment (test_two_payments_reach_the_total_and_a_third_is_refused, no change at all): SURVIVED | pytest exit 1 | test_probe[sqlite] stayed green; test_probe[postgres] stayed green
+       raise AssertionError("the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)")
+   E   AssertionError: the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)
+       raise AssertionError("the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)")
+control collide (test_two_arrivals_with_one_request_key_collide_in_the_write_of_a_payment_and_of_a_refund, no change at all): SURVIVED | pytest exit 1 | test_probe stayed green
+       raise AssertionError("the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)")
+   E   AssertionError: the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)
+   FAILED ::test_probe - AssertionError: the test stayed green with the mutation...
+control late (test_a_late_run_that_succeeds_pays_once_and_stops_the_rest, no change at all): SURVIVED | pytest exit 1 | test_probe[sqlite] stayed green; test_probe[postgres] stayed green
+       raise AssertionError("the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)")
+   E   AssertionError: the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)
+       raise AssertionError("the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)")
+tree before the mutations: [' M app/billing_payments.py', ' M tests/test_billing_payments.py'] | after: [' M app/billing_payments.py', ' M tests/test_billing_payments.py']
+RESULT: 36 of 36 mutations killed; controls that stayed green: 3 of 3
+exit=0

@@ -1,0 +1,14 @@
+seed 1: 2 of 40 checks RED: counters [129, 126, 2, 45, 5, 29] (no lockless run happened between the runs: the tally fold stays)
+seed 1 exit 0
+seed 2: 2 of 40 checks RED: journal: the row of run 128 on top (6 cells), then the row of run 127, then run 126
+seed 2 exit 0
+seed 3: 1 of 40 checks RED: «Lượt trước» names this run with its times and the two measurements on the clean tree, no default-suite run
+seed 3 exit 0
+seed 4: 1 of 40 checks RED: «Hạng mục đang làm»: the plan now names run 129 as the WRITING run, the carried wording item stands once
+seed 4 exit 0
+seed 5: 1 of 40 checks RED: the new head of «Bộ đầy đủ có PostgreSQL» names this run on the tree b17a914 with the lab-versions log and the demoted run-113 head right behind it, no doubled lead
+seed 5 exit 0
+seed 6: 1 of 40 checks RED: sheet: field 10 carries the progress note of this run ending «Chưa làm: đóng L3 (lượt 129).», field 14 the tools, field 15 the handoff to the writing run 129
+seed 6 exit 0
+seed 7: 1 of 40 checks RED: checkpoint: written at 06:01 on 18/12/2026, priority of run 129 (the WRITING run), the run-128 sentence before the run-127 sentence, the pointers of «Bắt đầu bằng» swapped, r128.py in the template list once
+seed 7 exit 0

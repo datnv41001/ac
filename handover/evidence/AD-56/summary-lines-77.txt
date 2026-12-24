@@ -1,0 +1,86 @@
+PRE-LOCK CHECKS (read-only), THEN THE LOCK
+AD-56b-prelock.log:
+checked 2026-12-13 22:42:56
+branch main head c0a29bb dirty=0 ahead=192
+Python 3.12.16
+ENVFILE present
+no RUN.lock
+run lock: none
+fingerprint: RESULT: APPROVED
+title: AMC — Chủ dự án sản phẩm tự động trên main cục bộ 15 phút 1 lần | enabled: 0 | status: paused
+IDENTICAL
+line 5 | RUNNING | heading: Trạng thái lịch: ĐANG CHẠY.
+AD-56b-lock.txt: run lock: item=AD-56 started=2026-12-13T22:43:06 age=0 minutes
+AD-56b-model-before.txt: model calls after: 0 (the model container amc-auto-model is not running in this run: 0 found and 0 running among the amc
+AD-56b-model-after.txt: model calls after: 0 (the model container amc-auto-model is not running in this run: 0 found and 0 running among the amc
+
+THE NEW TEST FILE tests/test_webhooks.py: RED BEFORE ANY CODE, THEN SQLITE
+AD-56b-red.log: 1 error in 0.50s
+AD-56b-red.log: E   ImportError: cannot import name 'webhooks' from 'app' (C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\main\app\__init__.py)
+AD-56b-green-1.log: 4 failed, 5 skipped in 5.50s
+AD-56b-green-2.log: 4 failed, 5 skipped in 7.06s
+AD-56b-green-3.log: 3 passed, 6 skipped in 5.36s
+AD-56b-green-4.log: 3 passed, 6 skipped in 5.68s
+AD-56b-green-5.log: 3 passed, 6 skipped in 5.55s
+what the SQLite runs showed: 1 and 2 red on four tests (the effect row was flushed before its event because the two tables are not linked in the ORM, so the foreign key failed; the SQLite guard refused the revocation itself; two bugs of the test: an administrator was expected to be refused a read where the sheet lets staff read, and the database helper was copied wrong); 3 to 5 green: 3 passed, 6 skipped
+
+THE SAME FILE ON THE POSTGRESQL LAB (AMC_TEST_PG=1)
+AD-56b-lab-1.log: =================== 2 failed, 6 passed, 1 skipped in 17.51s ===================
+AD-56b-lab-2.log: =================== 1 failed, 7 passed, 1 skipped in 17.41s ===================
+AD-56b-lab-3.log: ======================== 8 passed, 1 skipped in 17.18s ========================
+what the lab runs showed: 1 red on two tests (the answer of a replay was read after the commit, so the server answered 500 where SQLite has no row policy; the positive control of the raw SQL test named an event the API had already given an effect, so the key of the ledger refused it as it should); 2 red on one (the test); 3 green: 8 passed, 1 skipped
+
+BEFORE AND AROUND THE LAB MIGRATE
+AD-56b-widths-2.log: RESULT: all character columns hold their longest value
+AD-56b-inventory.log: 1 passed in 0.13s
+AD-56b-ruff.log, AD-56b-ruff-2.log, AD-56b-ruff-3.log: All checks passed! | All checks passed! | All checks passed!
+AD-56b-lock-check-before.log: RESULT: APPROVABLE
+AD-56b-lock-append.log: frozen paths moved         : [] | RESULT: APPROVABLE | frozen paths moved         : [] | RESULT: APPROVED
+AD-56b-lock-check-after-append.log: RESULT: APPROVED
+AD-56b-migrate-1.log: AMC schema version 27 ready | AMC schema version 27 ready | AMC schema version 27 ready | AMC schema version 27 ready | AMC schema version 27 ready | AMC schema version 27 ready | AMC schema version 27 ready | Migrations and releases are current.
+AD-56b-lock-append-2.log: RESULT: APPROVABLE | RESULT: APPROVED
+AD-56b-lock-check-final.log: RESULT: APPROVED
+
+THE DEFAULT SUITE ON THE COMMITTED ITEM TREE (the item commit 6818319 was made before the suite started)
+AD-56b-default.log:
+tree 6818319 uncommitted=0
+started 23:00:55
+715 passed, 426 skipped, 43 subtests passed in 367.36s (0:06:07)
+pytest exit=0
+ended 23:07:12
+
+CLOSING (the dry runs and the real write printed to the console of the session; this file says what happened)
+What happened, in order: the closing script stopped twice on its own anchors before its first complete run (the tail sentence of the next work still carried the wording of run 75 because run 76 had not replaced it; the schedule note of the checkpoint lists its runs with the word «và», which the pattern lacked), then one complete dry run with ten lint findings (the comma form of the seconds and the collected count were not facts; five texts appended to the sheet began with a space). After the fixes the dry run had 0 problems. The whole preview was read as an old/new diff of every edited row and showed two faults the lint cannot see: the schedule row said «three runs» while listing four; the lab sentence of the checkpoint kept a space in front of its comma. After the fixes the real write, the shape check and the guard passed.
+AD-56b-guard.log: protected ledger sections identical to HEAD: 6 | sections changed: ['## 0. Trạng thái hiện tại', '## 7. Hạng mục', '## 8. Phiếu hạng mục đang làm', '## 12. Bảng điều khiển và chi phí'] | archive numstat: 0 removed, 4 added | token and secret scan of the diff: clean | counters [77, 76, 1, 12, 3, 11] | items 62 | DONE 20
+AD-56b-shape.log: docs/AMC-AUTO-DEV-LEDGER.md HEAD {'rows': 224, 'unterminated': 0, 'cr': 0, 'placeholders': 2} now {'rows': 224, 'unterminated': 0, 'cr': 419, 'placeholders': 2} | docs/AMC-AUTO-DEV-ARCHIVE.md HEAD {'rows': 716, 'unterminated': 0, 'cr': 0, 'placeholders': 6} now {'rows': 720, 'unterminated': 0, 'cr': 1442, 'placeholders': 6} | new A row cells: 6 | docs/AMC-AUTO-DEV-LESSONS.md HEAD {'rows': 0, 'unterminated': 0, 'cr': 0, 'placeholders': 0} now {'rows': 0, 'unterminated': 0, 'cr': 130, 'placeholders': 0}
+
+RELEASE WITH THE RUN'S OWN TOKEN, TOKEN SCAN, TIME LABELS
+AD-56b-release.log:
+xác nhận lúc 2026-12-13 23:09:18
+git rev-parse HEAD: be31773c707d7911ee70ea8caa60e4cf6fc24cd4
+backup/HEAD.txt:    be31773c707d7911ee70ea8caa60e4cf6fc24cd4
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+backup holds be31773c707d7911ee70ea8caa60e4cf6fc24cd4
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-56 started=2026-12-13T22:43:06 age=26 minutes
+--- tiến trình pytest còn chạy: 0
+nhả khóa lúc 23:09:19 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+AD-56b-token-scan.log:
+files scanned 5686 | files holding the token 1 ['logs/<the log that holds the token>']
+SCAN clean
+AD-56b-labels.txt:
+DAY=2026-12-13
+STARTED=22:43
+AT=23:08
+RELEASE=23:09:19
+
+READ-BACK SPOT CHECK FROM THE COMMITTED FILES (the first five runs failed on bugs of the check itself: a nested key of the facts file, the same nested key again; a key the facts file never held; two search strings that lacked the last letter of a name)
+AD-56b-spotcheck-1.log: KeyError: 'used'
+AD-56b-spotcheck-2.log: KeyError: 'tests_file'
+AD-56b-spotcheck-3.log: KeyError: 'tests_file'
+AD-56b-spotcheck-4.log: FAILED | app/database.py registers the webhook line | FAILED | red before the code, then green on SQLite and on the lab | RESULT: 42 ok, 2 failed
+AD-56b-spotcheck-5.log: FAILED | red before the code, then green on SQLite and on the lab | RESULT: 43 ok, 1 failed
+AD-56b-spotcheck.log: RESULT: 44 ok, 0 failed
+AD-56b-spotcheck.log ok lines: 44

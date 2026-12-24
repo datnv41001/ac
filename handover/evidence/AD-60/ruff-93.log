@@ -1,0 +1,3 @@
+tree 7f27941 uncommitted=0 | ruff check app tests migrations scripts
+All checks passed!
+ruff exit=0

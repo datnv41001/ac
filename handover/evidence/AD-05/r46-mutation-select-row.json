@@ -1,0 +1,6 @@
+{
+ "file": "app/c3_projection.py",
+ "after": "def materialize(",
+ "old": "row = s.get(m.KnowledgeRevision, id_)",
+ "new": "row = s.db.get(m.KnowledgeRevision, id_)"
+}

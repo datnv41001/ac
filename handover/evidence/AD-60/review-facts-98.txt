@@ -1,0 +1,127 @@
+journal rows parsed: 89 of 104 (top row = run 97)
+== REVENUE-8 WINDOW: review 8 #11 opened run 90; the 7 productive runs after it are 91..97: 7 journal rows
+   minutes with the lock: total 435 (7.2 h) | mean 62 | min 25 | max 131 | over 60: [97, 94, 93]
+   items: AD-60 x6, AD-57 x1
+   run 91: 12-14 10:03-10:37  34 min | AD-57 | `8e5b88c`, `0bf2a1c` (tài liệu) và commit sổ của lượt này | Đóng `AD-57` ở mức L3 trong lab bằng lượt chỉ có tài liệu (`8e5b88c`, `0bf2a1c`): viết `docs/SUPPORT-OPERATIONS.md` theo 5 mục của `docs/PR16-ONBOARDI
+   run 92: 12-14 10:47-11:12  25 min | AD-60 | commit sổ và lưu trữ của lượt này (không đổi mã) | Mở hạng mục `AD-60` (phần ngoài tín hiệu nghiệm thu của MKT-14 trong sandbox) bằng phiếu 15 trường ở mục 8 trước khi viết mã, sáu quyết định thiết kế 
+   run 93: 12-14 11:31-13:42 131 min | AD-60 | `7f27941` (mã phần một, migration v2, phép thử, khóa runtime) và commi | Mã phần một của AD-60 (danh sách nghiên cứu và danh sách chọn trên brief đã bàn giao: `influence_prospects`, `influence_prospect_decisions`, `7f27941`
+   run 94: 12-14 14:03-15:16  73 min | AD-60 | `08940d2` (mã phần hai, migration v3, phép thử, khóa runtime) và commi | Mã phần hai của AD-60 (bản thảo có bản đánh số và kiểm «giữ đúng phạm vi» bằng quy tắc trên brief đã bàn giao: `influence_drafts`, `influence_draft_re
+   run 95: 12-14 15:23-16:14  51 min | AD-60 | `2d4fb97` (mã phần ba, migration v4, phép thử, khóa runtime) và commit | Mã phần ba của AD-60 (hồ sơ quyền, hợp đồng, giá và thù lao: `influence_agreements`, `influence_agreement_revisions`, `influence_agreement_approvals`,
+   run 96: 12-14 16:22-17:17  55 min | AD-60 | `ecc2f15` (mã phần bốn, migration v5, phép thử, khóa runtime) và commi | Mã phần bốn của AD-60 (hậu cần sự kiện: `influence_event_tasks`, `ecc2f15`, 759 dòng thêm trong 9 tệp). Phép thử cháy trước `tests/test_influence_exec
+   run 97: 12-14 17:31-18:37  66 min | AD-60 | `26253da` (mã phần năm, migration v6, phép thử, khóa runtime) và commi | Mã phần năm của AD-60 (đo lường: `influence_outcomes`, `26253da`, 783 dòng thêm trong 9 tệp). Phép thử cháy trước `tests/test_influence_execution.py` 
+   phrase [product defect (lỗi sản phẩm / do sản phẩm / mã còn thiếu)]: 2 runs [96, 97]
+   phrase [red because of the test (vì phép thử / lỗi phép thử)]: 4 runs [94, 95, 96, 97]
+   phrase [second fingerprint / second migrate]: 1 runs [96]
+   phrase [mutation survived first / rerun]: 1 runs [96]
+   phrase [stale ledger rows fixed in the run (sửa lại / lỗi thời / đặt lại)]: 1 runs [97]
+   phrase [closing script dry runs repeated]: 0 runs []
+   phrase [raw SQL test]: 3 runs [93, 96, 97]
+   phrase [alias/name clash]: 0 runs []
+== REVIEW-32 WINDOW: rà 32 #2 opened run 65; the 31 productive runs after it are 66..97: 32 journal rows
+   minutes with the lock: total 1212 (20.2 h) | mean 38 | min 6 | max 131 | over 60: [97, 94, 93, 90, 71]
+   items: AD-58 x7, AD-60 x6, AD-57 x5, AD-56 x4, AD-19 x3, AD-09 x3, AD-08 x2, AD-07 x2
+   run 66: 12-13 08:35-09:19  44 min | AD-07 | `434c5b9` (phiếu), `d75599b` (mã, phép thử, tài liệu của module), `060 | Review 8 lần thứ 8 ở đầu lượt: tám lượt 58 đến 65 giữ khóa 265 phút, 20 commit trong đó 3 commit chạm mã sản phẩm; nhận xét chính: lỗi chỉ hiện trên P
+   run 67: 12-13 09:31-09:45  14 min | AD-07 | `5e66d86` (giao diện, hành trình, tài liệu của module), commit tài liệ | Giao diện của module thương mại (`5e66d86`): mục điều hướng «Hợp đồng phạm vi công việc» cho nhân viên và người liên hệ của khách; màn `commercial` tr
+   run 68: 12-13 09:53-10:32  39 min | AD-08 | `80cb8ce` (phiếu), `752e3d6` (mã, phép thử, fingerprint); phần ghi sổ  | Mở `AD-08` bằng phiếu 15 trường ở mục 8, commit trước khi viết mã (`80cb8ce`). Thêm module thanh toán SAA-05 trong sandbox, không PSP (`752e3d6`): một
+   run 69: 12-13 10:42-11:07  25 min | AD-08 | `10f6481` (giao diện, hành trình, tài liệu của module), commit tài liệ | Giao diện của module thanh toán (`10f6481`): mục điều hướng «Thuê bao và mức dùng» chỉ cho nhân viên, không có trong danh mục của người liên hệ của kh
+   run 70: 12-13 11:14-12:04  50 min | AD-09 | `a00b0f6` (phiếu), `73eebe9` (mã, phép thử, fingerprint); phần ghi sổ  | Mở `AD-09` bằng phiếu 15 trường ở mục 8, commit trước khi viết mã (`a00b0f6`). Thêm module PR & Influence của MKT-14 trong sandbox (`73eebe9`): một dò
+   run 71: 12-13 12:09-13:13  64 min | AD-09 | Không có commit mã; phần ghi sổ của lượt này | Lượt có khóa mà không ra kết quả kiểm chứng, không đổi mã. Kiểm tra trước khóa sạch; lời gọi trùng khít với bản sao; đọc trọn sổ (487 dòng bọc) bằng m
+   run 72: 12-13 13:34-14:04  30 min | AD-09 | `652e8fa` (giao diện, hành trình), `4983d31` (hai tài liệu của module  | Giao diện của module PR & Influence (`652e8fa`): mục điều hướng «Brief truyền thông và quyền duyệt» cho nhân viên và cho người liên hệ của khách; màn 
+   run 73: 12-13 14:25-15:21  56 min | AD-19 | `0647d0e` (phiếu AD-19), commit sổ, lưu trữ, bài học của lượt này | Kết thúc giai đoạn bốn module trong sandbox và mở AD-19. Lấy khóa với mã `AD-19`; đọc trọn sổ rồi khởi động ngay ở nền bộ mặc định có nhánh PostgreSQL
+   run 74: 12-13 21:05-21:42  37 min | AD-19 | `e001641` (tài liệu và phép thử), commit sổ, lưu trữ, bài học của lượt | Review quản trị lần thứ 9 ở đầu lượt (viết sau sáu lượt có tiến triển kể từ review lần thứ 8 và một lượt không ra kết quả; bảy lượt giữ khóa 278 phút;
+   run 75: 12-13 21:53-22:09  16 min | AD-19 | `c483d65` (ma trận, phép thử, tài liệu), commit sổ, lưu trữ của lượt n | Thêm mục «Dòng thêm bởi AD-19» vào `docs/AMC-SECURITY-NEGATIVE-TEST-MATRIX.md` trước «## Kiểm lại» bằng script giữ CRLF: 10 dòng, mỗi dòng một phép th
+   run 76: 12-13 22:14-22:33  19 min | AD-56 | commit sổ, lưu trữ của lượt này | Mở hạng mục bằng phiếu 15 trường ở mục 8 trước khi viết mã (trước commit này không tệp nào dưới `app/`, `migrations/`, `tests/` nhắc webhook: 0, 0, 0 
+   run 77: 12-13 22:43-23:08  25 min | AD-56 | `6818319` (mã, migration, phép thử) và commit sổ của lượt này | Mã của bộ nhận webhook đầu tiên trong sandbox (phép thử cháy trước khi có mã: 1 lỗi thu thập). Module: điểm nhận thuộc một tenant và một nhà cung cấp,
+   run 78: 12-13 23:22-23:51  29 min | AD-56 | `9fa285f` (giao diện và phép thử hành trình) và commit sổ của lượt này | Giao diện cho đúng người nhận của bộ nhận webhook (phép thử cháy trước khi có trang: 1 lỗi, trang chưa tồn tại). Trang `app/static/webhook-desk.js` cù
+   run 79: 12-13 23:58-00:36  38 min | AD-56 | `00baf8e` (bộ nhận, phép thử, tài liệu, ma trận, mô hình đe dọa, tệp k | Tài liệu module `docs/WEBHOOK-RECEIVER.md` (năm phần theo mẫu của `docs/PR16-ONBOARDING.md`, mức L3 trong lab và phần chưa làm); ma trận `docs/AMC-SEC
+   run 80: 12-14 00:47-01:12  25 min | AD-58 | commit sổ, lưu trữ của lượt này | Mở hạng mục bằng phiếu 15 trường ở mục 8 trước khi viết mã: phần ngoài tín hiệu nghiệm thu của AGY-03. Phạm vi phần một: biểu giá dịch vụ, báo giá (là
+   run 81: 12-14 01:26-01:58  32 min | AD-58 | `4b4d231` (mã, migration, phép thử, hai mục ghim của bảng kiểm kê) và  | Mã phần một của AGY-03 ngoài tín hiệu nghiệm thu (phép thử cháy trước khi có mã: 1 lỗi thu thập, chưa có `app/quotes.py`). Trước khi viết mã, phiếu đư
+   run 82: 12-14 02:11-02:40  29 min | AD-58 | `32daaa7` (phép thử, hai sửa đổi, tệp khóa runtime) và commit sổ của l | Review quản trị lần thứ 10 ở đầu lượt (viết sau tám lượt có tiến triển kể từ review lần thứ 9, không lượt nào thất bại hay không có khóa ở giữa; tám l
+   run 83: 12-14 02:49-03:06  17 min | AD-58 | `46a3240` (giao diện phần một và hành trình Chromium) và commit sổ của | Trang phần một của AD-58 (`#/quotes`, `46a3240`, 845 dòng thêm trong 8 tệp; phép thử cháy trước khi có trang: 1 lỗi). `app/static/quote-desk.js` và `q
+   run 84: 12-14 03:13-03:26  13 min | AD-58 | `b6b84ef` (sửa lọc `sent_at`, migration v2, phép thử, tài liệu phần mộ | Hoàn tất phần một của AD-58 (`b6b84ef`, 150 dòng thêm trong 8 tệp): (1) sửa lỗi phát hiện khi xem ảnh 390 px ở lượt 83 — báo giá nháp bị rút trước khi
+   run 85: 12-14 03:33-03:56  23 min | AD-58 | `2882088` (mã phần hai, migration v3, phép thử, ghim kiểm kê, khóa run | Mã phần hai của AD-58 (hợp đồng từ SOW đã ký và phụ lục đánh số trong sandbox, `2882088`, 1223 dòng thêm trong 10 tệp). Mở rộng phiếu (trường 6, 8, 10
+   run 86: 12-14 04:05-04:25  20 min | AD-58 | `424b4f4` (vá trigger v4, trang `#/contracts`, hành trình Chromium, tà | Hoàn tất và đóng `AD-58` ở mức L3 trong lab (`424b4f4`, 862 dòng thêm trong 17 tệp). (1) Vá lỗ hổng SQL thô `wanted = 'nobody'` trong `amc_acl.quote_s
+   run 87: 12-14 04:29-04:35   6 min | AD-57 | commit sổ và lưu trữ của lượt này (không đổi mã) | Mở hạng mục `AD-57` (phần ngoài tín hiệu nghiệm thu của SAA-09 trong sandbox) bằng phiếu 15 trường ở mục 8 trước khi viết mã, 5 quyết định thiết kế ở 
+   run 88: 12-14 04:40-05:04  24 min | AD-57 | `7ec5e98` (mã phần một, migration v2, phép thử, kiểm kê, khóa runtime) | Mã phần một của AD-57 (trung tâm trợ giúp `support_articles`, phiếu hỗ trợ `support_tickets` / `support_ticket_replies` và nâng cấp idempotent sang sự
+   run 89: 12-14 08:05-08:29  24 min | AD-57 | `5058d5b` (mã phần hai, migration v3, phép thử, khóa runtime) và commi | Mã phần hai của AD-57 (cờ tính năng theo tenant trong sandbox `support_feature_flags` và lịch sử chỉ nhận thêm `support_feature_flag_events`, `5058d5b
+   run 90: 12-14 08:32-09:50  78 min | AD-57 | `e13a8cf` (giao diện và hành trình Chromium), `9f537d1` (phép thử cửa  | Review quản trị lần thứ 11 ở đầu lượt (viết sau tám lượt có tiến triển kể từ review lần thứ 10, không lượt nào thất bại hay không có khóa ở giữa; tám 
+   run 91: 12-14 10:03-10:37  34 min | AD-57 | `8e5b88c`, `0bf2a1c` (tài liệu) và commit sổ của lượt này | Đóng `AD-57` ở mức L3 trong lab bằng lượt chỉ có tài liệu (`8e5b88c`, `0bf2a1c`): viết `docs/SUPPORT-OPERATIONS.md` theo 5 mục của `docs/PR16-ONBOARDI
+   run 92: 12-14 10:47-11:12  25 min | AD-60 | commit sổ và lưu trữ của lượt này (không đổi mã) | Mở hạng mục `AD-60` (phần ngoài tín hiệu nghiệm thu của MKT-14 trong sandbox) bằng phiếu 15 trường ở mục 8 trước khi viết mã, sáu quyết định thiết kế 
+   run 93: 12-14 11:31-13:42 131 min | AD-60 | `7f27941` (mã phần một, migration v2, phép thử, khóa runtime) và commi | Mã phần một của AD-60 (danh sách nghiên cứu và danh sách chọn trên brief đã bàn giao: `influence_prospects`, `influence_prospect_decisions`, `7f27941`
+   run 94: 12-14 14:03-15:16  73 min | AD-60 | `08940d2` (mã phần hai, migration v3, phép thử, khóa runtime) và commi | Mã phần hai của AD-60 (bản thảo có bản đánh số và kiểm «giữ đúng phạm vi» bằng quy tắc trên brief đã bàn giao: `influence_drafts`, `influence_draft_re
+   run 95: 12-14 15:23-16:14  51 min | AD-60 | `2d4fb97` (mã phần ba, migration v4, phép thử, khóa runtime) và commit | Mã phần ba của AD-60 (hồ sơ quyền, hợp đồng, giá và thù lao: `influence_agreements`, `influence_agreement_revisions`, `influence_agreement_approvals`,
+   run 96: 12-14 16:22-17:17  55 min | AD-60 | `ecc2f15` (mã phần bốn, migration v5, phép thử, khóa runtime) và commi | Mã phần bốn của AD-60 (hậu cần sự kiện: `influence_event_tasks`, `ecc2f15`, 759 dòng thêm trong 9 tệp). Phép thử cháy trước `tests/test_influence_exec
+   run 97: 12-14 17:31-18:37  66 min | AD-60 | `26253da` (mã phần năm, migration v6, phép thử, khóa runtime) và commi | Mã phần năm của AD-60 (đo lường: `influence_outcomes`, `26253da`, 783 dòng thêm trong 9 tệp). Phép thử cháy trước `tests/test_influence_execution.py` 
+   phrase [product defect (lỗi sản phẩm / do sản phẩm / mã còn thiếu)]: 2 runs [96, 97]
+   phrase [red because of the test (vì phép thử / lỗi phép thử)]: 5 runs [90, 94, 95, 96, 97]
+   phrase [second fingerprint / second migrate]: 1 runs [96]
+   phrase [mutation survived first / rerun]: 1 runs [96]
+   phrase [stale ledger rows fixed in the run (sửa lại / lỗi thời / đặt lại)]: 4 runs [69, 80, 82, 97]
+   phrase [closing script dry runs repeated]: 3 runs [67, 69, 72]
+   phrase [raw SQL test]: 10 runs [66, 68, 70, 77, 81, 85, 86, 93, 96, 97]
+   phrase [alias/name clash]: 0 runs []
+== MODEL CALLS recorded by the model-after files (newest first)
+   AD-60f: 0 | AD-60e: 0 | AD-60d: 0 | AD-60c: 0 | AD-60b: 0 | AD-60a: 0 | AD-57e: 0 | AD-57d: 0 | AD-57c: 0 | AD-57b: 0 | AD-57a: 0 | AD-58g: 0 | AD-58f: 0 | AD-58e: 0 | AD-58d: 0 | AD-58c: 0 | AD-58b: 0 | AD-58a: 0 | AD-56d: 0 | AD-56c: 0 | AD-56b: 0 | AD-56a: 0 | AD-19c: 0 | AD-19b: 0 | AD-19a: 0 | AD-09c: 0 | AD-09b: 0 | AD-09a: 0 | AD-08b: 0 | AD-08a: 0 | AD-07b: 0 | AD-07a: 0 | AD-06c: 0 | AD-06b: 0 | AD-06a: 0 | AD-55a: 0 | AD-05ap: 0 | AD-05ao: 0 | AD-05an: 0 | AD-05am: 0
+   files with a non-zero count: []
+== GIT: commits of the two windows (newest first)
+   commits since 2026-12-13 08:00 (after rà 32 #2): 68 | since 2026-12-14 09:50 (after review 8 #11): 14
+   lines added since 2026-12-13 08:30 by area: tests 7918, app code 5459, migrations 3206, static 2260, ledger docs 1322, other docs 476
+   lines added since 2026-12-14 09:51 by area: tests 2173, app code 1794, migrations 1077, ledger docs 230, other 94
+== LEDGER SIZE
+   ledger chars 226488 | archive chars 824426 | lessons chars 44813
+== TEST FILES: functions per file of the two windows' modules (tests/ changed since 2026-12-13 08:30)
+   tests/test_billing.py: 5 test functions, 1 skip markers, 462 lines
+   tests/test_body_identifier_inventory.py: 1 test functions, 0 skip markers, 344 lines
+   tests/test_commercial.py: 6 test functions, 1 skip markers, 349 lines
+   tests/test_contracts.py: 7 test functions, 1 skip markers, 384 lines
+   tests/test_influence.py: 4 test functions, 1 skip markers, 444 lines
+   tests/test_influence_execution.py: 22 test functions, 1 skip markers, 2091 lines
+   tests/test_quotes.py: 8 test functions, 1 skip markers, 533 lines
+   tests/test_support_desk.py: 5 test functions, 1 skip markers, 316 lines
+   tests/test_support_flags.py: 4 test functions, 1 skip markers, 324 lines
+   tests/test_support_ops.py: 6 test functions, 1 skip markers, 602 lines
+   tests/test_threat_model_stage3.py: 2 test functions, 0 skip markers, 115 lines
+   tests/test_webhooks.py: 7 test functions, 3 skip markers, 375 lines
+   tests/browser_billing.py: 1 journey functions (not in the default suite)
+   tests/browser_commercial.py: 1 journey functions (not in the default suite)
+   tests/browser_contracts.py: 2 journey functions (not in the default suite)
+   tests/browser_influence.py: 1 journey functions (not in the default suite)
+   tests/browser_quotes.py: 2 journey functions (not in the default suite)
+   tests/browser_support_ops.py: 2 journey functions (not in the default suite)
+   tests/browser_webhooks.py: 2 journey functions (not in the default suite)
+== ROUTES added since 2026-12-13 08:30 (lines starting with @router. in app files changed)
+   app/billing.py: 6 routes, 4 body models, 311 lines
+   app/billing_models.py: 0 routes, 0 body models, 162 lines
+   app/commercial.py: 5 routes, 3 body models, 230 lines
+   app/commercial_models.py: 0 routes, 0 body models, 116 lines
+   app/contract_models.py: 0 routes, 0 body models, 142 lines
+   app/contracts.py: 11 routes, 3 body models, 383 lines
+   app/database.py: 0 routes, 0 body models, 214 lines
+   app/influence.py: 7 routes, 4 body models, 294 lines
+   app/influence_execution.py: 29 routes, 14 body models, 1147 lines
+   app/influence_execution_models.py: 0 routes, 0 body models, 616 lines
+   app/influence_models.py: 0 routes, 0 body models, 173 lines
+   app/main.py: 0 routes, 0 body models, 555 lines
+   app/quote_models.py: 0 routes, 0 body models, 164 lines
+   app/quotes.py: 12 routes, 4 body models, 456 lines
+   app/support_flags.py: 4 routes, 2 body models, 126 lines
+   app/support_flags_models.py: 0 routes, 0 body models, 76 lines
+   app/support_ops.py: 16 routes, 6 body models, 461 lines
+   app/support_ops_models.py: 0 routes, 0 body models, 148 lines
+   app/webhook_models.py: 0 routes, 0 body models, 106 lines
+   app/webhooks.py: 0 routes, 2 body models, 268 lines
+   migrations/billing/001_subscription.sql: 5 tables, 9 policies, 5 functions
+   migrations/commercial/001_sow.sql: 4 tables, 7 policies, 2 functions
+   migrations/influence/001_briefs.sql: 5 tables, 10 policies, 3 functions
+   migrations/influence/002_execution.sql: 2 tables, 5 policies, 2 functions
+   migrations/influence/003_drafts.sql: 3 tables, 7 policies, 4 functions
+   migrations/influence/004_agreements.sql: 3 tables, 7 policies, 4 functions
+   migrations/influence/005_event_tasks.sql: 1 tables, 3 policies, 5 functions
+   migrations/influence/006_outcomes.sql: 1 tables, 3 policies, 3 functions
+   migrations/quotes/001_catalog.sql: 5 tables, 11 policies, 3 functions
+   migrations/quotes/002_withdrawn_draft_hidden.sql: 0 tables, 1 policies, 0 functions
+   migrations/quotes/003_contracts.sql: 2 tables, 8 policies, 2 functions
+   migrations/quotes/004_quote_step_nobody.sql: 0 tables, 0 policies, 1 functions
+   migrations/support_desk/002_help_tickets.sql: 3 tables, 9 policies, 3 functions
+   migrations/support_desk/003_feature_flags.sql: 2 tables, 5 policies, 2 functions
+   migrations/webhooks/001_receiver.sql: 4 tables, 9 policies, 2 functions

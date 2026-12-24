@@ -1,0 +1,23 @@
+tokens dry/real: 8672 8632 | differing spans: 40
+   ('delete', '', '')
+   ('replace', 'giữa ),', 'giữa),')
+   ('replace', 'ph iếu', 'phiếu')
+   ('replace', 'g iữ', 'giữ')
+   ('replace', 'bri ef,', 'brief,')
+   ('delete', '', '')
+   ('delete', '', '')
+   ('delete', '', '')
+   ('replace', 'qua ,', 'qua,')
+   ('replace', '( 367,36', '(367,36')
+   ('delete', '', '')
+   ('replace', '(APPROV ED);', '(APPROVED);')
+   ('replace', 'ph át', 'phát')
+   ('replace', 'lab ,', 'lab,')
+   ('delete', '', '')
+   ('delete', '', '')
+   ('replace', 'c ho', 'cho')
+   ('delete', '', '')
+   ('delete', '', '')
+   ('replace', 'ki ện', 'kiện')
+clock stamps in the real preview: ['00:15', '00:18', '00:21', '00:36', '01:00', '01:08', '01:12', '01:13:26', '01:26', '01:40', '01:43', '01:58', '01:59', '02:47', '03:39', '03:41', '05:58', '08:27', '09:19', '09:45', '10:24', '10:32', '11:07', '11:40', '11:44', '12:04', '13:13', '14:04', '14:29', '15:20', '15:21', '15:27', '15:53', '20:06', '20:37', '20:59', '21:25', '21:42', '21:54', '22:09', '22:15', '22:18', '22:33', '22:53', '22:57', '23:00', '23:01', '23:07', '23:08', '23:51']
+WITHOUT WHITESPACE: the real preview equals the dry-run preview once the clock stamps are masked

@@ -1,0 +1,6 @@
+{
+ "file": "app/brief_knowledge.py",
+ "after": "def pin(",
+ "old": "store.db.scalar(selectable(store).where(KnowledgeRevision.id == key",
+ "new": "store.db.scalar(store.db.query(KnowledgeRevision).where(KnowledgeRevision.id == key"
+}

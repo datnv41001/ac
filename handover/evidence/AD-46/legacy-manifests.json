@@ -1,0 +1,9 @@
+{
+ "manifests": 512,
+ "current": 4,
+ "legacy": 508,
+ "legacy_numbered_by_revision_id": 508,
+ "current_numbered_as_listed": 4,
+ "chain_pairs_fact_with_claim_of_same_wording": 512,
+ "problems": []
+}

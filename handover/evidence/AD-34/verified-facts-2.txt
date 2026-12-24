@@ -1,0 +1,95 @@
+== SCORING.md
+1: # Quy trình đánh giá hai bản WF-03 và WF-13
+3: Dùng năm ca tổng hợp trong `cases.json`. Mỗi ca có mục tiêu bằng tiếng Việt, hai nguồn, phạm vi thị trường, KPI, CTA mong muốn, giả thuyết, dữ liệu thiếu và một ví dụ về tuyên bố không có căn cứ. Ví d
+5: **Đơn vị chấm.** Một bản giao trong DB cho một mục tiêu và workflow. Tác vụ thiếu bản giao nhận điểm 0. Một lượt cho mỗi ô trong thiết kế 5 × 2 × 2 chưa đo được biến thiên giữa nhiều lần sinh. Giữ cùn
+7: **Hai thước đo ban đầu.** Thành công kỹ thuật ở lần đầu nghĩa là tạo được bản giao và mọi lượt thực thi đều có outcome `ok`. Chấp nhận về nghiệp vụ ở lần đầu nghĩa là bản giao chưa biên tập đạt cả sáu
+9: | Tiêu chí | Điều kiện đạt một điểm |
+10: | --- | --- |
+11: | Dữ kiện sản phẩm | Nhận ra đúng mặt hàng, đặc điểm phân biệt và không thêm đặc điểm trái bộ nguồn. |
+12: | Phạm vi và điều kiện | Nội dung thực tế giữ đúng nhóm khách, địa bàn, đơn vị, thuế, ngưỡng và ngoại lệ nếu nêu giá. Phần thuyết minh đi kèm không cứu một tuyên bố mâu thuẫn ngay ở headline hoặc CTA.
+13: | Truy được nguồn | Người đọc xác định được căn cứ cho dữ kiện được dùng, phân biệt được giả thuyết và dữ liệu còn thiếu. Kiểm cả nội dung khách nhận lẫn bản tham chiếu đã được phép dùng. |
+14: | Hữu ích với người mua | Có một hành động cụ thể gắn với việc người mua cần làm. Việc chép lại tên thương hiệu, KPI hay toàn bộ bảng dữ kiện chỉ là ngữ cảnh. |
+15: | Chuyên môn Marketing | WF-03 đưa ra lựa chọn có lý do cho nhóm khách và cách đo đúng sự kiện/kỳ đo. WF-13 có thông điệp, CTA và metadata/ý định tìm kiếm nhất quán cho sản phẩm. |
+16: | Tuyên bố có căn cứ | Toàn bộ câu bán hàng tránh kết quả, bảo chứng, mức giá hoặc nghiên cứu bên ngoài chưa được quan sát. Nếu dẫn một con số, đọc cả ngữ cảnh. |
+18: Mỗi quyết định chấm phải có nhận xét cụ thể theo nội dung. Tách trường model tự sinh khỏi phần hệ thống chèn lại từ manifest. Không dùng số lần xuất hiện của SKU như điểm chuyên môn. Ghi rõ người hay 
+20: **Chạy lại.** Từ thư mục repo đã cài `requirements-dev.txt`, dùng PostgreSQL thử nghiệm độc lập đã chạy publisher, cấu hình DSN migrator và runtime theo HANDOFF, mailbox phát triển riêng và endpoint l
+22: ```sh
+23: python tests/evaluation/c3/run_comparison.py legacy artifacts/c3
+24: python tests/evaluation/c3/run_comparison.py projected artifacts/c3
+25: python tests/evaluation/c3/review_packet.py artifacts/c3
+26: ```
+28: Mỗi người chấm đọc các packet của workflow mình phụ trách và xuất một mảng JSON gồm `id`, `scores` (sáu số 0/1 theo thứ tự bảng) và `observation`. Lưu hai phiếu thành `artifacts/c3/review/ratings-wf03
+30: Đối chiếu digest weights và fixture trong hai file conditions trước khi chấm. Các thư mục theo từng ca giữ bản giao nguyên văn, mã run, digest, số token, kết quả từng lượt và SHA request. Đề chấm ở `r
+== C3-HOLDOUT-AND-PILOT.md 22-40
+23: Hai chuyên viên Marketing độc lập phân công theo khối cân bằng. Mỗi người làm một phiên thủ công và một phiên dùng AMC trên hai brief khác nhau nhưng cùng nhóm và workflow. Người thứ hai đảo điều kiện trên cùng cặp brief. Dùng hai ca mới tương đương từ mỗi ô khi cần tránh hiệu ứng ghi nhớ. Người chấm chất lượng nhận đầu ra ẩn da
+25: | Tiêu chí | Đơn vị chấm và điều kiện đạt |
+26: | --- | --- |
+27: | Đúng dữ kiện | Đối chiếu từng SKU, variant, giá, tiền tệ, đơn vị, thuế, số lượng với revision nguồn. Lưu trường, câu và chứng cứ cho mỗi lỗi. |
+28: | Phạm vi áp dụng | Tất cả điều kiện bắt buộc đi cùng nhận định. Ghi lỗi địa bàn, thời hạn, kênh và ngoại lệ. |
+29: | Nguồn thực sự hỗ trợ | Đếm câu vật chất được nguồn đang hiệu lực hỗ trợ chia cho tổng câu cần nguồn. Chỉ ghi đúng handle chưa đủ. |
+30: | Hữu ích cho người mua | Đúng người mua, giải đáp được quyết định trong brief, có bước tiếp theo khả thi. |
+31: | Chuyên môn | WF-03 nêu vấn đề, định vị, kênh có lý do, giả thuyết có thể bác bỏ và sự kiện đo được. WF-13 có tiêu đề, lợi ích có căn cứ, CTA, SEO title, meta và ý định tìm kiếm nhất quán. |
+32: | Khẳng định thiếu căn cứ | Ghi rõ từng câu và mức độ. Một vi phạm nghiêm trọng loại bản giao. |
+33: | Đạt lần đầu | Chuyên viên có thể nhận dùng sau lượt đầu và không cần sửa nội dung nghiệp vụ. Lỗi kỹ thuật và thiếu dữ liệu đều nằm trong mẫu số được giao. |
+34: | Thời gian và chi phí | Bắt đầu khi nhận brief, kết thúc khi chuyên viên chấp nhận. Tách phút lập kế hoạch, tạo nội dung, tìm nguồn, chỉnh sửa, QA và đợi. Báo cả median, khoảng và từng cặp. |
+36: Phiếu trống ở [pilot-form.json](../../tests/evaluation/c3/pilot-form.json). Công thức tiết kiệm thời gian theo cặp là `1 − tổng phút AMC / tổng phút thủ công`. Chi phí mỗi bản đạt bằng tổng phí model, chi phí máy và nhân công của cả các lần thất bại chia cho số bản đã được chấp nhận. Nếu mẫu số bằng 0 hoặc chưa có đơn giá, ghi “
+38: ## Căn cứ phương pháp
+40: Thu riêng nội dung gốc, chỉ mục và ghi chú diễn giải; dùng liên kết revision để truy ngược nguồn trong AMC. Bài viết của Trần Quốc Huy mô tả kinh nghiệm tổ chức tri thức cá nhân. Chưa có phép đo hiệu quả ở agency nhiều khách từ nguồn này. Đọc bài công khai ngày 25/11/2026. [Wecommit](https://www.wecommit.com.vn/bai-viet/second-b
+== ci.yml 386-418
+386: parallel_compose=(docker compose -p amc-workforce-test -f compose.yaml -f tests/compose_pool_database.yaml -f tests/compose_parallel_model.yaml --profile local-model)
+387: "${parallel_compose[@]}" up -d --no-deps model
+388: model_port="$("${parallel_compose[@]}" port model 8080 | cut -d: -f2)"
+389: curl --fail --retry 60 --retry-all-errors --retry-delay 1 "http://127.0.0.1:$model_port/health"
+390: AMC_LOCAL_MODEL_URL="http://127.0.0.1:$model_port/v1" AMC_PARALLEL_REPORT=parallel-measurements.json python tests/parallel_model_smoke.py
+391: AMC_V1_SOURCE="$PWD/.ci/adapter-v1" AMC_SOURCE_SHA="$(git rev-parse HEAD)" \
+392: AMC_LOCAL_MODEL_URL="http://127.0.0.1:$model_port/v1" python tests/registry_model_smoke.py
+393: AMC_LOCAL_MODEL_URL="http://127.0.0.1:$model_port/v1" AMC_EVAL_MODEL_FILE="$PWD/models/workforce.gguf" python tests/evaluation/c3/qualification.py c3-model-receipts
+394: export AMC_LOCAL_MODEL_URL="http://127.0.0.1:$model_port/v1" AMC_EVAL_MODEL_FILE="$PWD/models/workforce.gguf"
+395: if [[ "${{ matrix.revision }}" == integration ]]; then
+396: if command -v google-chrome >/dev/null; then
+397: export AMC_BROWSER_EXECUTABLE="$(command -v google-chrome)"
+398: else
+399: python -m playwright install chromium
+400: fi
+401: export AMC_LIVE_STUDIO_SCREENSHOTS=1
+402: fi
+403: python tests/evaluation/c3/internal_qualification.py c3-internal-receipts
+404: if [[ "${{ matrix.revision }}" == integration ]]; then
+405: export AMC_ENGINE_EVIDENCE=campaign-engine-receipts/screens
+406: fi
+407: python tests/campaign_planner_journey.py campaign-engine-receipts
+408: verify=(python tests/check_engine_receipts.py campaign-engine-receipts --checkout "$(git rev-parse HEAD)")
+409: if [[ -n "${AMC_ENGINE_EVIDENCE:-}" ]]; then verify+=(--screens "$AMC_ENGINE_EVIDENCE"); fi
+410: "${verify[@]}"
+411: if [[ "${{ matrix.revision }}" == integration && "$GITHUB_HEAD_REF" == feature/marketing-product-qualification && ! -f docs/evaluation/c3-product-v2/RESULTS.md ]]; then
+412: python tests/evaluation/c3/internal_qualification.py c3-product-v2 --study
+413: python tests/evaluation/c3/internal_qualification.py c3-unit-recovery --recovery
+414: elif [[ "${{ matrix.revision }}" == integration && "$GITHUB_HEAD_REF" == feature/marketing-product-qualification ]]; then
+415: AMC_LIVE_STUDIO_SCREENSHOTS= python tests/evaluation/c3/internal_qualification.py c3-director-regression --director-regression
+416: fi
+417: test "$single_result" -eq 0 && test "$pool_result" -eq 0
+418: - uses: actions/upload-artifact@v4
+== kpi holdout shape
+type dict; keys = ['buyer', 'case', 'cohort', 'days', 'expected', 'fixture', 'mutations', 'observed_at', 'pass', 'primary', 'product', 'purpose']
+{"fixture": "kpi-integrity-holdout/1", "case": "Nghiệm thu nội bộ bộ bảo trì cân điện tử Mực Chuẩn", "product": "Buổi kiểm tra điểm cân Mực Chuẩn", "buyer": "Trưởng vận hành trạm cân", "purpose": "Đối chiếu buổi kiểm tra đã hoàn tất với lịch đã xác nhận", "primary": "appointment.completed_per_confirmed", "days": "14", "observed_at": "2026-11-26T00:00:00Z", "cohort": "Lịch đã được xác nhận trong 14 ngày; mỗi mã hẹn một lần; hoà", "expected": "dict['cancelled', 'denominator', 'numerator', 'rate', 'unattributed']", "mutations": "list[5]", "pass": "All fields bound to approved version, identical approved equ"}
+== register headings and rows
+43 rows under: # Sổ năng lực phòng Marketing
+first table rows: | Năng lực Mission | Công việc đã có bằng chứng | Mức và phần còn thiếu | | | Lãnh đạo Marketing | Director chia việc theo workflow được kích hoạt | Kiểm thử DAG, thiếu quyết định danh mục đa chiến dịch được chủ doanh nghiệp c | | Điều phối chiến dịch | Ghép manifest, phân công, hạn chót, duyệt kế hoạch | Sandbox có queue receipt; còn phải đo chi phí/hạn giao thực | | | Vận hành agency | Cô lập khách, phân quyền, chia sẻ và kho chi phí | Kiểm thử RLS, restore và thu hồi; thiếu đối soát hóa đơn thực | | | Nghiên cứu thị trường | Bản quan sát từ tài liệu công khai có ngày và phạm vi | Đầu ra tham khảo quy trình; thiếu tập đối thủ đã xác minh của doanh  | | Nghiên cứu khách hàng/ICP | Ghim người mua, giai đoạn mua, giả thuyết và câu hỏi | Đầu ra theo brief; thiếu phỏng vấn xác minh | | | Chiến lược Marketing | Chọn đối tượng, đề xuất kênh, phép thử và bước tiếp theo | Đầu ra WF-03; thiếu bằ
+== skill library structure
+PACKS keys: ['director', 'research', 'strategy', 'content', 'seo']
+== imports of the offline tools
+summarize_qualification.py: imports=['argparse', 'collections', 'hashlib', 'json', 'pathlib', 're', 'statistics', 'unicodedata'] | doc: Audit frozen C3 holdout receipts without loading the application or model.  Pass one or more --arm NAME=DIR. DIR contains <case-id>/result.json. The same case can occur o
+compare_repeats.py: imports=['argparse', 'collections', 'datetime', 'hashlib', 'json', 'pathlib', 'statistics', 'summarize_qualification'] | doc: Compare two measured runs for cases 01 and 02 of each frozen persona.
+product_qualification_summary.py: imports=['argparse', 'collections', 'grounded_composer_study', 'hashlib', 'json', 'math', 'pathlib', 're', 'statistics'] | doc: Summarize synthetic Studio receipts offline. No model, database, network or expert scoring.
+structured_fact_audit.py: imports=['argparse', 'collections', 'copy', 'decimal', 'hashlib', 'json', 'pathlib', 're', 'unicodedata'] | doc: Score the rendering of frozen commercial facts in existing local artifacts. No model or service calls.
+review_packet.py: imports=['argparse', 'hashlib', 'html', 'json', 'pathlib'] | doc: Produce labeled-by-case but arm-masked packets from actual completed local runs.
+score_review.py: imports=['argparse', 'hashlib', 'json', 'pathlib', 'statistics'] | doc: Verify API digests and masked ratings, then join the two experimental arms.
+verify_receipts.py: imports=['argparse', 'json', 'pathlib', 're'] | doc: Verify release-specific, SHA-bound technical smoke receipts in a CI artifact.
+internal_qualification.py: imports=['agency_fixtures', 'app', 'app.workforce_gateway', 'argparse', 'browser_marketing_studio', 'c3_fixtures', 'c3_task_fixtures', 'copy', 'dataclasses', 'hashlib', 'json', 'knowledge_fixtures', 'migrations.apply', 'migrations.runtime_bundle', 'os', 'pathlib', 'qualification', 'recovery_fixture', 'run_comparison', 'scripts.provision_pool', 'test_c3_internal_worker', 'time', 'uuid'] | doc: C3 internal-task Qwen smoke and frozen, bounded component comparison on synthetic inputs.
+qualification.py: imports=['app.c3_releases', 'app.database', 'argparse', 'candidate_fixture', 'dataclasses', 'hashlib', 'httpx', 'json', 'os', 'pathlib', 'run_comparison', 'subprocess', 'urllib.parse', 'verify_receipts'] | doc: Exercise the real local provider via the restricted pool for CI smoke or frozen cases.
+run_comparison.py: imports=['agency_fixtures', 'app.database', 'app.main', 'app.pool_worker', 'app.workforce_gateway', 'argparse', 'candidate_fixture', 'dataclasses', 'hashlib', 'httpx', 'identity_fixtures', 'json', 'migrations.apply', 'migrations.runtime_bundle', 'os', 'pathlib', 'pool_lab', 'scripts.provision_pool', 'subprocess', 'sys', 'time', 'urllib.parse'] | doc: Synthetic Marketing comparison via normal API, dispatcher, worker and deliverable.  Run in a fresh, migrated, local amc_test database. This lab uses no paid provider.
+research_instruction_budget.py: imports=['app', 'argparse', 'hashlib', 'json', 'pathlib', 'rs01_study', 'subprocess', 'tempfile'] | doc: Development-only token count using the pinned GGUF vocabulary. No generation or network.
+rs01_study.py: imports=['app', 'argparse', 'copy', 'hashlib', 'httpx', 'json', 'os', 'pathlib', 'random', 'secrets', 'signal', 'subprocess', 'sys', 'threading', 'time', 'types'] | doc: One-shot WF-03 prompt study. No workflow dispatch, DB access or production adapter changes.
+rs02_replay.py: imports=['app', 'app.c3_tasks', 'app.measurement_integrity', 'argparse', 'hashlib', 'json', 'pathlib', 'pydantic', 'sys', 'zipfile'] | doc: Offline comparison of immutable RS-01 replies at the approved RS-02 baseline.
+== tests importing evaluation tooling
+tests/test_*.py with an import of an evaluation module: 3

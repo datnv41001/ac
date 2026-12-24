@@ -1,0 +1,43 @@
+RUN 81 (AD-58b, item AD-58): a code run — part one of AD-58 (service catalog, quotes with versioned lines, the client's order by digest, the statement of work a staff member writes from the order); the sheet was amended in three fields BEFORE any code (`r81_sheet.py`, tag r81s: r81s: ledger lines 3, archive lines 0, lesson lines 0, problems 0).
+pre-lock: title: AMC — Chủ dự án sản phẩm tự động trên main cục bộ 15 phút 1 lần | enabled: 0 | status: paused | IDENTICAL | RESULT: APPROVED
+lock (masked copy): run lock: item=AD-58 started=2026-12-14T01:26:13 age=0 minutes
+model calls: model calls after: 0 (the model container amc-auto-model is not running in this run: 0 found and 0 running among the amc-auto containers besides amc-auto-pg, so no call was made or possible; measured at 01:51:24 at the end of the run) — the before file of this run was overwritten by a slip of the session: `r70_model_after.py <out>` writes to the path given to it, and the before file was given to it at 01:51:24; it now holds this same later measurement instead of the one taken before the lock. The count before the lock (0: the model container is not running, so no call was possible) is known from the session record and from the after file, not from a file of its own.
+reading: the ledger read in full by a read-only agent (408 non-empty lines of the wrapped copy); the rows the closing script edits were printed from the real file before the first dry run (`anchors-81.txt`, `anchors2-81.txt`); the measured facts of the run printed by `r81_facts.py` (`facts-81.txt`).
+logs of the run (mtime, verdict, marks), read by `r81_facts.py`:
+    LOG quotes-red-sqlite: mtime 01:33:46; verdict '1 error in 0.70s'; marks ['No module named']
+    LOG quotes1-sqlite: mtime 01:38:15; verdict None; marks []
+    LOG quotes2-sqlite: mtime 01:38:41; verdict '2 failed, 2 passed, 4 skipped in 4.52s'; marks []
+    LOG quotes3-sqlite: mtime 01:39:06; verdict '1 failed, 3 passed, 4 skipped in 5.42s'; marks []
+    LOG quotes4-sqlite: mtime 01:39:26; verdict '4 passed, 4 skipped in 5.16s'; marks []
+    LOG quotes5-sqlite: mtime 01:42:08; verdict '2 failed, 2 passed, 4 skipped in 5.68s'; marks ['near "%"', 'OperationalError']
+    LOG quotes6-sqlite: mtime 01:42:39; verdict '4 passed, 4 skipped in 4.88s'; marks []
+    LOG quotes1-lab: mtime 01:41:20; verdict '2 failed, 6 passed in 15.66s'; marks []
+    LOG quotes2-lab: mtime 01:42:00; verdict '2 failed, 6 passed in 16.92s'; marks ['near "%"', 'OperationalError']
+    LOG quotes3-lab: mtime 01:42:58; verdict '8 passed in 16.23s'; marks []
+    LOG commercial-sqlite: mtime 01:43:30; verdict '5 passed, 5 skipped in 6.04s'; marks []
+    LOG commercial-lab: mtime 01:43:50; verdict '10 passed in 18.16s'; marks []
+    LOG inventory: mtime 01:40:05; verdict '1 passed in 0.18s'; marks []
+    LOG ruff1: mtime 01:38:13; verdict None; marks ['F821']
+    LOG ruff2: mtime 01:38:34; verdict None; marks ['All checks passed']
+    LOG ruff-final: mtime 01:45:41; verdict None; marks ['All checks passed']
+    LOG lock-check-1: mtime 01:40:21; verdict None; marks ['APPROVABLE']
+    LOG lock-check-2: mtime 01:40:25; verdict None; marks ['APPROVED']
+    LOG lab-up: mtime 01:40:37; verdict None; marks []
+    LOG lab-migrate-1: mtime 01:40:45; verdict None; marks ['Migrations and releases are current', 'schema version 27 ready']
+    LOG widths: mtime 01:45:41; verdict None; marks ['columns too narrow']
+fingerprint: RESULT: APPROVABLE | append at 01:40 | RESULT: APPROVED | AMC schema version 27 ready
+default suite on tree `4b4d231`: tree 4b4d231 uncommitted=1 | uncommitted files:  M docs/AMC-AUTO-DEV-LEDGER.md; | started 2026-12-14 01:44:25 | 720 passed, 433 skipped, 43 subtests passed in 374.54s (0:06:14) | pytest exit=0 | ended 2026-12-14 01:50:49
+item commit: 4b4d231 2026-12-14 01:44:06 Add the quote module of AD-58: a service catalog, quotes with priced lines that snapshot it, the order of a client contact by digest, and the statement of work a staff member writes from that order; an independent migration line with row policies and state transitions kept by a trigger; tests on SQLite and PostgreSQL | 10 files changed, 1298 insertions(+) — committed before the guard; the tree then held only the ledger (the sheet amendment of this run).
+attempts of the session that left no log of their own: (1) five dry runs before «problems 0» — four stopped on errors of the closing script itself (the name of the append log, the line of the default log that names the uncommitted file, a fact registered under another name, two regex groups joined without their separator); (2) before the first dry run the script was read again and four slips were corrected (a stray character in field 10, a space before a comma in field 15, braces in a route path, a count of triggers that was not measured); (3) the phrase check needed three runs — the first two failed on the check script itself (the third cell missing from an expected counter row, the archive lines counted together with the lessons, a phrase listed as gone that is the new counter row of progressed runs, the notes of the two review counters); (4) the spot check needed three runs (the SQLite passed count compared with the default suite's, the tail of the floor row taken from a sentence that exists only in the new row, then a count of the old head phrase that the new row turns into «Trước đó»); (5) one probe printed nothing useful because backticks inside a shell string were run as commands — the same two facts are checked inside the script files; (6) the model-before file was overwritten at the end of the run (the tool that writes the after count takes the output path as its first argument, and the before file was given to it): the pre-lock measurement lost its own file, the count did not change.
+the preview of the real write reads «r81: ledger lines 19, archive lines 4, lesson lines 1, problems 0»; it was read in full as the dry run (WITHOUT WHITESPACE: the real preview equals the dry-run preview once the clock stamps are masked).
+phrase check (`r81_check.py`) on the real preview: BAD checks: 0 — proven on a copy with three seeded errors (`r81_seed.py`): BAD checks: 4.
+guard before the records commit (exit 0, kept whole): protected ledger sections identical to HEAD: 6 | sections changed: ['## 0. Trạng thái hiện tại', '## 7. Hạng mục', '## 8. Phiếu hạng mục đang làm', '## 12. Bảng điều khiển và chi phí'] | archive numstat: 0 removed, 4 added | token and secret scan of the diff: clean | counters [81, 80, 1, 12, 7, 15] | items 62 | DONE 21
+shape check at HEAD: 3 files, 3 without an unterminated row; before the commit the tool reported the new archive row with six cells.
+spot check (`r81_spotcheck.py`): RESULT: 46 ok, 0 failed
+records commit: 082a2e1 2026-12-14 02:00:04 Record run 81: part one of AD-58 has its code (service catalog, quotes with versioned lines, the client's order by digest, the statement of work a staff member writes from the order); five fields of the sheet grow, one design decision and two measurements, a new test floor and a new runtime fingerprint; lesson 131 | numstat: docs/AMC-AUTO-DEV-ARCHIVE.md	0	4; docs/AMC-AUTO-DEV-LEDGER.md	21	21; docs/AMC-AUTO-DEV-LESSONS.md	0	1
+backup: backup holds 082a2e100eb48b58f5e69f312bcb0d6fc48d8751
+release: khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-58 started=2026-12-14T01:26:13 age=34 minutes | token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi) | --- tiến trình pytest còn chạy: 0 | nhả khóa lúc 02:00:25 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released | run-status sau đó: run lock: none | tệp lab/RUN.lock: không còn
+token scan: SCAN clean
+clock: lock 2026-12-14 01:26 (01:26:13), records written 01:58, released 02:00:25 on 14/12/2026 — the lock held 34 minutes.
+counters [81, 80, 1, 12, 7, 15] (before [80, 79, 1, 12, 6, 14]); items 62, DONE 21, OPEN 37, IN_PROGRESS 1, BLOCKED 3.
+cost: no model call, no provider call, nothing outside the lab; the app still reports the schedule paused (`enabled` 0) while the run was activated — the eighth run in a row; reported to the owner, no schedule created.

@@ -1,0 +1,4 @@
+tree bcc207a+page uncommitted=4 | browser journey tests/browser_billing.py (four journeys), AMC_TEST_PG unset, started 17:32:09 on 2026-12-17
+....                                                                     [100%]
+4 passed in 68.50s (0:01:08)
+pytest exit=0

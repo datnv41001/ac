@@ -1,0 +1,7 @@
+seed exit=1 | BAD count=6
+   BAD Lịch carries once 'ở đầu mười một lượt 74, 75, 76, 77, 78, 79, 80, 81, 82, 83 và 84 liên ': 0
+   BAD Fingerprint runtime carries once '200 fingerprint trong tệp khóa; trước đó fingerprint `2c5a2fe24b9a`': 0
+   BAD one lesson line 135: ['134. Khi siế']
+   BAD gone: 'ở đầu mười lượt 74' (1)
+   BAD gone: '199 fingerprint trong tệp khóa;' (1)
+   BAD checks: 5

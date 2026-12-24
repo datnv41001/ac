@@ -1,0 +1,85 @@
+PRE-LOCK CHECKS (read-only), THEN THE LOCK
+AD-19a-prelock.log:
+time 2026-12-13 14:25:13
+branch main HEAD 3f627c5 uncommitted=0 staged=0 ahead=185
+3f627c5 Record run 72: the communication-brief page of MKT-14 with its Chromium journey, then AD-09 closed at 
+4983d31 State MKT-14 in the two module docs: the part in the sandbox is at L3 in the lab (AD-09 closed), with 
+652e8fa Add the communication-brief page of MKT-14 for staff and for the client contact: items of three kinds 
+3164b91 Record run 71: the lock was held and the ledger read in full, no code changed (the run stood still whi
+efb1f74 Record run 70: AD-09 opened with its sheet, then the data and API of the influence module (MKT-14) wit
+ENVFILE present
+Python 3.12.16
+lock file: none
+amc-auto-pg Up 29 hours
+backup HEAD == HEAD
+title: AMC — Chủ dự án sản phẩm tự động trên main cục bộ 15 phút 1 lần | enabled: 1 | status: active
+IDENTICAL
+line 5 | RUNNING | heading: Trạng thái lịch: ĐANG CHẠY.
+python processes: 0
+AD-19a-lock.txt:
+item=AD-19
+started=2026-12-13T14:25:32
+<redacted> not printed>
+
+THE INVENTORY AND THE SHEET OF AD-19 (written and committed while the full suite ran in the background)
+AD-19a-inventory.log: 
+AD-19a-brief-dry.log: 
+AD-19a-brief-write.log: 
+AD-19a-shape-brief.log: 
+
+THE DEFAULT SUITE WITH THE POSTGRESQL BRANCH ON THE LAB (run with -rs so that every skipped test is named)
+AD-19a-pg-full.log:
+tree 3f627c5 uncommitted=0
+started 2026-12-13 14:29:54
+SKIPPED [1] tests\test_device_sessions.py:104: PostgreSQL storage assertions
+SKIPPED [1] tests\test_device_sessions.py:226: real HTTP and PostgreSQL case
+SKIPPED [1] tests\test_evidence_statement_scope.py:24: The content gate lab is SQLite-only: it pins the registry in place of a publisher
+SKIPPED [1] tests\test_reviewer_qualification_scope.py:22: The content gate lab is SQLite-only: it pins the registry in place of a publisher
+3 failed, 1123 passed, 4 skipped, 43 subtests passed in 3028.87s (0:50:28)
+pytest exit=1
+ended 2026-12-13 15:20:36
+
+THE RUNTIME LOCK CHECK AND THE AUTOMATION COPY
+AD-19a-lock-check-before.log: already recorded           : True | RESULT: APPROVED
+AD-19a-automation-check.log: title: AMC — Chủ dự án sản phẩm tự động trên main cục bộ 15 phút 1 lần | enabled: 1 | status: active | IDENTICAL
+AD-19a-model-after.txt: model calls after: 0 (the model container amc-auto-model is not running in this run: 0 found and 0 running among the amc
+
+CLOSING SCRIPT: DRY RUNS, THEN THE REAL WRITE (the first dry runs used placeholder facts to test the anchors before the suite ended)
+AD-19a-close-dry0.log: r73: ledger lines 26, archive lines 16, lesson lines 1, problems 0 | dry run complete
+AD-19a-close-dry1.log: r73: ledger lines 26, archive lines 16, lesson lines 1, problems 0 | dry run complete
+AD-19a-close.log: r73: ledger lines 26, archive lines 16, lesson lines 1, problems 0 | written | closing-facts written
+
+DOCUMENT SHAPE CHECK, THEN THE GUARD BEFORE THE RECORDS COMMIT
+AD-19a-shape.log:
+docs/AMC-AUTO-DEV-LEDGER.md HEAD {'rows': 214, 'unterminated': 0, 'cr': 0, 'placeholders': 2} now {'rows': 217, 'unterminated': 0, 'cr': 412, 'placeholders': 2}
+docs/AMC-AUTO-DEV-ARCHIVE.md HEAD {'rows': 676, 'unterminated': 0, 'cr': 0, 'placeholders': 6} now {'rows': 680, 'unterminated': 0, 'cr': 1366, 'placeholders': 6}
+  new A row cells: 6
+docs/AMC-AUTO-DEV-LESSONS.md HEAD {'rows': 0, 'unterminated': 0, 'cr': 0, 'placeholders': 0} now {'rows': 0, 'unterminated': 0, 'cr': 125, 'placeholders': 0}
+AD-19a-guard.log:
+protected ledger sections identical to HEAD: 6
+sections changed: ['## 0. Trạng thái hiện tại', '## 7. Hạng mục', '## 8. Phiếu hạng mục đang làm', '## 9. Milestone hiện tại và tiêu c', '## 11. Rủi ro và blocker', '## 12. Bảng điều khiển và chi phí'
+archive numstat: 0 removed, 28 added
+token and secret scan of the diff: clean
+counters [73, 72, 1, 12, 6, 7] | items 61 | DONE 19
+
+RELEASE WITH THE RUN'S OWN TOKEN, TOKEN SCAN, TIME LABELS
+AD-19a-release.log:
+backup holds <redacted>
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-19 started=2026-12-13T14:25:32 age=56 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+nhả khóa lúc 15:22:25 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+AD-19a-token-scan.log:
+files scanned 5267 | files holding the token 1 ['logs/<the log that holds the token>']
+SCAN clean
+AD-19a-labels.txt:
+DAY=2026-12-13
+STARTED=14:25
+AT=15:21
+RELEASE=15:22:25
+
+READ-BACK SPOT CHECK FROM THE COMMITTED FILES (the first run of the check failed on two bugs of the check itself: the «Lượt trước» row was compared with «3 lỗi,» where the row has «3 lỗi («, and the report block was counted without its closing blank line; r73_debug.py printed the facts and the records were right)
+AD-19a-spotcheck-1.log: RESULT: 37 ok, 2 failed | the previous-run row; the report's suite numbers and the count of its lines
+AD-19a-spotcheck.log: RESULT: 39 ok, 0 failed

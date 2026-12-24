@@ -1,0 +1,59 @@
+{
+  "briefs": 8,
+  "runs": 24,
+  "completed": 24,
+  "completion_rate": 1.0,
+  "attempts": 72,
+  "failed_attempts": 0,
+  "briefs_with_one_input_version": 8,
+  "briefs_with_identical_returns": 8,
+  "needs_edit": 24,
+  "needs_edit_rate": 1.0,
+  "quality_issue_reasons": {
+    "entity_only": 3,
+    "repetition": 42
+  },
+  "findings_by_outcome": {
+    "contradiction": 3,
+    "editorial": 99,
+    "needs_correction": 15,
+    "unresolved": 129,
+    "verified": 171
+  },
+  "fields_equal_to_studio_suggestion": 123,
+  "model_values_in_preview": 21,
+  "tokens": {
+    "in": 60123,
+    "out": 8037,
+    "per_run": {
+      "in": {
+        "n": 24,
+        "min": 2465,
+        "mean": 2505.125,
+        "max": 2587
+      },
+      "out": {
+        "n": 24,
+        "min": 301,
+        "mean": 334.875,
+        "max": 382
+      }
+    }
+  },
+  "latency_s": {
+    "per_call": {
+      "n": 72,
+      "min": 3.438,
+      "mean": 5.629,
+      "max": 9.39
+    },
+    "per_run": {
+      "n": 24,
+      "min": 22.515,
+      "mean": 24.096,
+      "max": 26.11
+    }
+  },
+  "not_admitted": [],
+  "refused_this_time": []
+}

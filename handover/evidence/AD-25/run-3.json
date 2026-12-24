@@ -1,0 +1,263 @@
+{
+  "number": 3,
+  "model": {
+    "provider": "llama.cpp loopback",
+    "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "build": "b12648-44d50873b"
+  },
+  "attempts": [
+    {
+      "attempt_id": "74aca5ec-ab81-4bcf-b6ef-4250c91a4c23",
+      "skill": "c3_skills_director",
+      "input_digest": "4f367d04365e126d9bf0c4b55faa76f4089d9068e05d0a3feeacb3356200d15c",
+      "request_digest": "ba0926e045b1d25f6c0344b0046a2fac48a800a90bfac1a52da7afdd67bc2712",
+      "input_tokens": 546,
+      "output_tokens": 60,
+      "raw_output": {
+        "primary_assignment": "Compare the approved facts with the buyer hypothesis.",
+        "secondary_assignment": "Design a bounded test of the positioning and define its metric."
+      },
+      "reported": true,
+      "seconds": 2.343
+    },
+    {
+      "attempt_id": "7d7860fa-0ff8-46cb-8a96-61e4e2f2008a",
+      "skill": "c3_skills_research",
+      "input_digest": "6293ebe9dce8c778d7603ba6ce6c49f9e0d4aa6ea9217f9466e549f3966304c4",
+      "request_digest": "2c2fa7161f1084b253509bae137b50c94dedc33e099833c6c64c49a62dbf4020",
+      "input_tokens": 819,
+      "output_tokens": 81,
+      "raw_output": {
+        "segment": "Nhà thầu phòng thu",
+        "source_ids": [
+          "F1",
+          "F2"
+        ],
+        "buyer_problem": "Nhân viên cần thực hiện báo giá",
+        "evidence_needed": "Xác minh số liệu nền và kết quả bằng dữ liệu đo thực tế",
+        "research_question": "Compare the approved facts with the buyer hypothesis."
+      },
+      "reported": true,
+      "seconds": 2.594
+    },
+    {
+      "attempt_id": "ea69a2aa-9fa7-438f-9320-12044f23a8e2",
+      "skill": "c3_skills_strategy",
+      "input_digest": "9921d0aa3819f37bae7d5edd469a639bd2062990e98b62db93244b123e16fed1",
+      "request_digest": "870b031372db7c30b15fea5ffcab566e55fbcb72e7df70e4d70e6adb3f75577e",
+      "input_tokens": 936,
+      "output_tokens": 132,
+      "raw_output": {
+        "rationale": "The buyer needs to ensure that the number of buyers and the location are sufficient to initiate the pricing process.",
+        "source_ids": [
+          "F1",
+          "F2"
+        ],
+        "positioning": "Tăng yêu cầu báo giá tấm gỗ cho dự án phòng thu",
+        "channel_choice": "web",
+        "test_hypothesis": "Tăng yêu cầu báo giá tấm gỗ cho dự án phòng thu",
+        "measurable_action": "tăng yêu cầu báo giá",
+        "measurement_method": "tính toán số lượng và địa bàn của người nhận báo giá"
+      },
+      "reported": true,
+      "seconds": 4.203
+    }
+  ],
+  "brief": {
+    "id": "c5edecf1-d1b8-42d3-8a79-1cbd70f23974",
+    "revision": 1,
+    "digest": "70fe0b30b50e927a778ad31e04a27f20bab527ffb328ab849b52432bb02cb522",
+    "objective": "Tăng yêu cầu báo giá tấm gỗ cho dự án phòng thu",
+    "target_outcome": "Yêu cầu đủ số lượng và địa bàn để báo giá",
+    "duration_days": 14,
+    "brief_id": "f3cacc62-1aa8-4677-a852-a3cf211b53df",
+    "manifest_digest": "a771adf051984879d839d33bcb5c426e034b9e983a847cd990b92eeee145c6ef"
+  },
+  "queue_http": 200,
+  "run": {
+    "id": "bb5bb0ad-9468-41e2-9885-e89a7dc37ccc",
+    "state": "awaiting_qa",
+    "deliverable_id": "cae166c7-1385-482e-903b-02489051bbe9",
+    "checkpoint_count": 3,
+    "budget_microusd": 10000,
+    "reserved_microusd": 0,
+    "last_error": null,
+    "journal": [
+      {
+        "node_id": "director",
+        "plan_revision": 1,
+        "skill": "director",
+        "attempt": 1,
+        "provider": "local",
+        "model": "amc-local",
+        "prompt": "marketing-workforce-2",
+        "started_at": "2026-12-11T12:11:28.994003+00:00",
+        "outcome": "ok",
+        "reserved_microusd": 0,
+        "input_tokens": 546,
+        "output_tokens": 60,
+        "estimated_microusd": 0,
+        "finished_at": "2026-12-11T12:11:31.618138+00:00"
+      },
+      {
+        "node_id": "n01",
+        "plan_revision": 1,
+        "skill": "research",
+        "attempt": 1,
+        "provider": "local",
+        "model": "amc-local",
+        "prompt": "marketing-workforce-2",
+        "started_at": "2026-12-11T12:11:31.866141+00:00",
+        "outcome": "ok",
+        "reserved_microusd": 0,
+        "input_tokens": 819,
+        "output_tokens": 81,
+        "estimated_microusd": 0,
+        "finished_at": "2026-12-11T12:11:34.752514+00:00"
+      },
+      {
+        "node_id": "n02",
+        "plan_revision": 1,
+        "skill": "strategy",
+        "attempt": 1,
+        "provider": "local",
+        "model": "amc-local",
+        "prompt": "marketing-workforce-2",
+        "started_at": "2026-12-11T12:11:34.982137+00:00",
+        "outcome": "ok",
+        "reserved_microusd": 0,
+        "input_tokens": 936,
+        "output_tokens": 132,
+        "estimated_microusd": 0,
+        "finished_at": "2026-12-11T12:11:39.460354+00:00"
+      }
+    ],
+    "commission": {
+      "plan_id": "c5edecf1-d1b8-42d3-8a79-1cbd70f23974",
+      "revision": 1,
+      "plan_digest": "70fe0b30b50e927a778ad31e04a27f20bab527ffb328ab849b52432bb02cb522",
+      "manifest_id": "db68215b-ec4a-4d72-820a-0f6a1a668247",
+      "manifest_digest": "a771adf051984879d839d33bcb5c426e034b9e983a847cd990b92eeee145c6ef",
+      "target_outcome": "Yêu cầu đủ số lượng và địa bàn để báo giá",
+      "channel": "web",
+      "duration_days": 14,
+      "simulated_media_budget_vnd": 50000,
+      "ai_budget_microusd_per_run": 10000
+    }
+  },
+  "document": {
+    "id": "cae166c7-1385-482e-903b-02489051bbe9",
+    "title": "Tấm gỗ tiêu âm Mộc",
+    "status": "submitted",
+    "qa_revision": 1,
+    "digest": "c6a3c5500f429cb5177fca7232dd65e36338775df7f4ace77c9c65f9a68ca461"
+  },
+  "studio": {
+    "quality_issues": [
+      {
+        "group": "measurement",
+        "field": "test_hypothesis",
+        "reason": "repetition"
+      }
+    ],
+    "groups": {
+      "research": {
+        "buyer_problem": "Nhân viên cần thực hiện báo giá",
+        "research_question": "Compare the approved facts with the buyer hypothesis.",
+        "evidence": "Lớp mặt phủ veneer. Dùng trong nhà.\nGiá tham khảo: 430.000 VND / 1 hộp, đã gồm thuế. Đơn tối thiểu: 1 hộp. Áp dụng từ 1 hộp. Số lượng đối chiếu: 1 hộp. Xác nhận số lượng trước khi đặt.",
+        "hypothesis": "Giả thuyết cần thử: làm rõ điều kiện của Tấm gỗ tiêu âm Mộc giúp Nhà thầu phòng thu chọn bước tiếp theo."
+      },
+      "strategy": {
+        "positioning": "Tăng yêu cầu báo giá tấm gỗ cho dự án phòng thu",
+        "channel_choice": "web",
+        "rationale": "The buyer needs to ensure that the number of buyers and the location are sufficient to initiate the pricing process.",
+        "execution": "Soạn hai phiên bản giới thiệu Tấm gỗ tiêu âm Mộc trên web, giữ nguyên điều kiện và đo cùng một hành động."
+      },
+      "measurement": {
+        "test_hypothesis": "Tăng yêu cầu báo giá tấm gỗ cho dự án phòng thu",
+        "measurable_action": "Yêu cầu báo giá",
+        "measurement_method": "tính toán số lượng và địa bàn của người nhận báo giá"
+      }
+    }
+  },
+  "findings": [
+    {
+      "field": "title",
+      "outcome": "verified"
+    },
+    {
+      "field": "client_preview",
+      "outcome": "verified"
+    },
+    {
+      "field": "client_preview",
+      "outcome": "verified"
+    },
+    {
+      "field": "client_preview",
+      "outcome": "verified"
+    },
+    {
+      "field": "client_preview",
+      "outcome": "verified"
+    },
+    {
+      "field": "studio.research.buyer_problem",
+      "outcome": "unresolved"
+    },
+    {
+      "field": "studio.research.research_question",
+      "outcome": "unresolved"
+    },
+    {
+      "field": "studio.research.evidence",
+      "outcome": "verified"
+    },
+    {
+      "field": "studio.research.evidence",
+      "outcome": "verified"
+    },
+    {
+      "field": "studio.research.hypothesis",
+      "outcome": "editorial"
+    },
+    {
+      "field": "studio.strategy.positioning",
+      "outcome": "unresolved"
+    },
+    {
+      "field": "studio.strategy.channel_choice",
+      "outcome": "editorial"
+    },
+    {
+      "field": "studio.strategy.rationale",
+      "outcome": "unresolved"
+    },
+    {
+      "field": "studio.strategy.execution",
+      "outcome": "editorial"
+    },
+    {
+      "field": "studio.measurement.test_hypothesis",
+      "outcome": "unresolved"
+    },
+    {
+      "field": "studio.measurement.measurable_action",
+      "outcome": "editorial"
+    },
+    {
+      "field": "studio.measurement.measurement_method",
+      "outcome": "unresolved"
+    }
+  ],
+  "editorial_fields": [
+    "measurement.measurable_action",
+    "research.evidence",
+    "research.hypothesis",
+    "strategy.channel_choice",
+    "strategy.execution"
+  ],
+  "staff_fields": 11,
+  "model_values_in_preview": [],
+  "runtime_s": 16.438
+}

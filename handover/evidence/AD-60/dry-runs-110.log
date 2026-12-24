@@ -1,0 +1,53 @@
+===== AD-60q-dry-1.out (stopped on a check of the script) =====
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r110.py", line 95, in <module>
+    assert PAGEF["page_withdraw"] == 1 and PAGEF["page_part"] == 1 and PAGEF["page_withdrawn"] == 1 and PAGEF["test_steps"] == 1 and PAGEF["test_timing_keys"] == 1, PAGEF
+           ~~~~~^^^^^^^^^^^^^^^^^
+TypeError: 'int' object is not subscriptable
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r110.py", line 95, in <module>
+    assert PAGEF["page_withdraw"] == 1 and PAGEF["page_part"] == 1 and PAGEF["page_withdrawn"] == 1 and PAGEF["test_steps"] == 1 and PAGEF["test_timing_keys"] == 1, PAGEF
+           ~~~~~^^^^^^^^^^^^^^^^^
+TypeError: 'int' object is not subscriptable
+===== AD-60q-dry-2.out (stopped on a check of the script) =====
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r110.py", line 95, in <module>
+    assert PAGEF["page_withdraw"] == 1 and PAGEF["page_part"] == 1 and PAGEF["page_withdrawn"] == 1 and PAGEF["test_steps"] == 1 and PAGEF["test_timing_keys"] == 1, PAGEF
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'page_withdraw': 1, 'page_part': 2, 'page_withdrawn': 1, 'test_steps': 1, 'test_timing_keys': 1}
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r110.py", line 95, in <module>
+    assert PAGEF["page_withdraw"] == 1 and PAGEF["page_part"] == 1 and PAGEF["page_withdrawn"] == 1 and PAGEF["test_steps"] == 1 and PAGEF["test_timing_keys"] == 1, PAGEF
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'page_withdraw': 1, 'page_part': 2, 'page_withdrawn': 1, 'test_steps': 1, 'test_timing_keys': 1}
+===== AD-60q-dry-3.out (stopped on a check of the script) =====
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r110.py", line 104, in <module>
+    assert PICS == 18 and set(OBS) == {"add_outcome_to_card_ms", "reconcile_to_card_ms", "stale_reconcile_to_card_ms", "withdraw_to_card_ms", "stale_withdraw_to_card_ms"}, (PICS, sorted(OBS))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (90, ['add_outcome_to_card_ms', 'reconcile_to_card_ms', 'stale_reconcile_to_card_ms', 'stale_withdraw_to_card_ms', 'withdraw_to_card_ms'])
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r110.py", line 104, in <module>
+    assert PICS == 18 and set(OBS) == {"add_outcome_to_card_ms", "reconcile_to_card_ms", "stale_reconcile_to_card_ms", "withdraw_to_card_ms", "stale_withdraw_to_card_ms"}, (PICS, sorted(OBS))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (90, ['add_outcome_to_card_ms', 'reconcile_to_card_ms', 'stale_reconcile_to_card_ms', 'stale_withdraw_to_card_ms', 'withdraw_to_card_ms'])
+===== AD-60q-dry-4.out (ran through) =====
+r110: ledger lines 18, archive lines 3, lesson lines 1, problems 0
+dry run complete
+r110: ledger lines 18, archive lines 3, lesson lines 1, problems 0
+dry run complete
+===== AD-60q-dry-5.out (stopped on a check of the script) =====
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r110.py", line 157, in <module>
+    assert MIGRUN == 109 and REVIEW_RUN == 107, (MIGRUN, REVIEW_RUN)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (108, 107)
+===== AD-60q-dry-6.out (ran through) =====
+r110: ledger lines 18, archive lines 3, lesson lines 1, problems 0
+dry run complete
+===== AD-60q-dry-7.out (ran through) =====
+r110: ledger lines 18, archive lines 3, lesson lines 1, problems 0
+dry run complete
+===== AD-60q-dry-8.out (ran through) =====
+r110: ledger lines 18, archive lines 3, lesson lines 1, problems 0
+dry run complete

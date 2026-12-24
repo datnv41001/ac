@@ -1,0 +1,31 @@
+ok | facts file: run 90, item AD-57, code e13a8cf, fix 9f537d1, 0 model calls, review 11
+ok | counters: total/progressed +1, failed kept, without lock +2 folded BUSY, since-8 reset, since-32 +1
+ok | first default run red by one webhook test, third run green with the same floor
+ok | HEAD is records commit above fix 9f537d1 above item e13a8cf above a9edac8 on clean main
+ok | backup/HEAD.txt equals HEAD
+ok | records commit touches ledger, archive and lessons only
+ok | item commit touches exact 7 files
+ok | fix commit touches tests/test_webhooks.py only
+ok | «Lượt trước» names run 90, AD-57, review 11, e13a8cf, 9f537d1, the red first run, 1189/737/452/43, enabled 1 active
+ok | counter «Lượt đã lấy khóa, tính dồn» = 90
+ok | counter «Trong đó có tiến triển» = 89
+ok | counter «Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng» = 1
+ok | counter «Lượt BUSY hoặc BLOCKED: không có khóa» = 17
+ok | counter «Lượt có tiến triển từ review 8 gần nhất» = 0
+ok | counter «Lượt có tiến triển từ lần rà 32 gần nhất» = 24
+ok | counter note names review 11
+ok | «Lab» and «Fingerprint runtime» rows unchanged by this run
+ok | «Sàn test» reports 1189/737/452/43 on 9f537d1, the red first run on e13a8cf, and keeps its «Trước đó» chain
+ok | «Kiểm thử» reports 1189/737/452/43 on 9f537d1
+ok | «Lịch» reports enabled 1 active at run 90, review 11 now and #12 at run 98, rà 32 at 97
+ok | «Milestone» lists review 11 first
+ok | section 10 byte-identical to HEAD~1
+ok | journal row sits on top of run 89
+ok | review 11 sits above review 10 with its ten numbered points
+ok | 2 new measurement rows in part D, part E onward unchanged, archive +16 lines
+ok | lessons end with 138 and 139 of run 90
+ok | token scan clean
+ok | release log clean and no lock left
+ok | guard clean
+ok | shape check: 3 files, 0 unterminated rows
+RESULT: 30 ok, 0 failed

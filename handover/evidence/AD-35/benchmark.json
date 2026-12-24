@@ -1,0 +1,66 @@
+{
+  "briefs": 8,
+  "runs": 24,
+  "completed": 24,
+  "completion_rate": 1.0,
+  "attempts": 72,
+  "failed_attempts": 0,
+  "briefs_with_one_input_version": 5,
+  "briefs_with_identical_returns": 2,
+  "needs_edit": 24,
+  "needs_edit_rate": 1.0,
+  "quality_issue_reasons": {
+    "repetition": 38
+  },
+  "findings_by_outcome": {
+    "contradiction": 9,
+    "editorial": 99,
+    "needs_correction": 16,
+    "unresolved": 118,
+    "verified": 168
+  },
+  "fields_equal_to_studio_suggestion": 123,
+  "model_values_in_preview": 16,
+  "tokens": {
+    "in": 60131,
+    "out": 8075,
+    "per_run": {
+      "in": {
+        "n": 24,
+        "min": 2465,
+        "mean": 2505.458,
+        "max": 2587
+      },
+      "out": {
+        "n": 24,
+        "min": 303,
+        "mean": 336.458,
+        "max": 395
+      }
+    }
+  },
+  "latency_s": {
+    "per_call": {
+      "n": 72,
+      "min": 2.172,
+      "mean": 4.253,
+      "max": 9.344
+    },
+    "per_run": {
+      "n": 24,
+      "min": 16.812,
+      "mean": 19.93,
+      "max": 25.516
+    }
+  },
+  "not_admitted": [
+    {
+      "id": "inhouse-01",
+      "error": "AssertionError: {\"detail\":\"Approve a price or applicability revision with an exact selling unit, such as machine or participant\"}"
+    },
+    {
+      "id": "service-01",
+      "error": "AssertionError: {\"detail\":\"Approve a price or applicability revision with an exact selling unit, such as machine or participant\"}"
+    }
+  ]
+}

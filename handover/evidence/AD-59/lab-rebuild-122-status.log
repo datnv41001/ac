@@ -1,0 +1,2 @@
+amc-auto-pg: running | 127.0.0.1:51500 | image postgres:16-alpine
+amc-auto-model: absent

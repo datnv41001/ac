@@ -1,0 +1,8 @@
+row at line 382; table starts at line 379
+  L379 cells=5 | | Hạng mục | Blocker | Quyết định cần có | Ai quyết | Điều kiện mở lại |
+  L380 cells=1 | |---|---|---|---|---|
+  L381 cells=5 | | — | Chưa có | — | — | — |
+  L382 cells=4 | | Một dòng của ma trận còn phần chưa có phép thử, đóng bằng lý do khi đóng AD-05 (lượt 01:00 ngày 13/12/2026; `docs/AMC-SECURITY-NEGATIVE-TEST-MATRIX.
+  row cells: 4 | last 160: …một tenant cần dừng hoạt động thì không có công cụ để dừng | Chủ dự án quyết AD-52; phần dòng 5 đã có phép thử (AD-56 đóng) | Mở từ lượt 00:22 ngày 12/12/2026 |
+  NEXT L383 starts with a pipe: | Server thật của lab đóng một số kết nối thay vì trả 500 khi một yêu cầu có thân gặp lỗi bất ngờ (6 trên 24 lần gửi, Wi
+registry-runtime.lock.json modified: 2026-12-15 03:10:25

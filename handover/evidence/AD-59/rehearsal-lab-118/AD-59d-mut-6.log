@@ -1,0 +1,26 @@
+tree 3e48298 | probe_mutate.py test_a_write_that_lost_the_race_is_refused_and_the_loser_records_nothing {"name": "issue_invoice", "old": "\"Hóa đơn đã thay đổi khi ghi vào cơ sở dữ liệu\"", "new": "\"Đã đổi\""} | started 02:21:02
+F                                                                        [100%]
+================================== FAILURES ===================================
+_________________________________ test_probe __________________________________
+<string>:2: in test_probe
+    ???
+..\probe_mutate.py:93: in _probe
+    _test(**values)
+tests\test_billing_invoicing.py:528: in test_a_write_that_lost_the_race_is_refused_and_the_loser_records_nothing
+    refused(lab.post(path + f"/invoices/{first['id']}/issue", headers=owner["headers"], json={"expected_version": 1}), 409, "cơ sở dữ liệu")
+tests\test_billing_invoicing.py:132: in refused
+    assert word in response.json()["detail"].lower(), response.json()["detail"]
+E   AssertionError: Đã đổi
+E   assert 'cơ sở dữ liệu' in 'đã đổi'
+E    +  where 'đã đổi' = <built-in method lower of str object at 0x000001F1E05D6330>()
+E    +    where <built-in method lower of str object at 0x000001F1E05D6330> = 'Đã đổi'.lower
+============================== warnings summary ===============================
+..\..\..\..\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:915
+  C:\Users\PC\Documents\Codex\2026-11-23\o\work\review-venv\Lib\site-packages\_pytest\config\__init__.py:915: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; agency_fixtures
+    self.import_plugin(import_spec, consider_entry_points=True)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED ::test_probe - AssertionError: Đã đổi
+1 failed, 1 warning in 3.18s
+pytest exit=1

@@ -1,0 +1,96 @@
+===== AD-60o-dry-1.out =====
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r108.py", line 99, in <module>
+    assert REPORT.startswith(f"LINES READ: {len(WRAPPED)}") and "## H. NOTES FOR THE NEXT WRITER" in REPORT, (REPORT[:60], len(WRAPPED))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('LINES READ: 509\n(The file has 509 lines; all were read in fu', 509)
+
+===== AD-60o-dry-2.out =====
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r108.py", line 170, in <module>
+    f"Mức ghi đúng: AD-09 đóng ở mức L3 trong lab, `{ITEM}` chưa đóng (lượt đóng chạy lại toàn bộ hành trình và bộ PostgreSQL đầy đủ). Mọi tên lấy từ mã bằng script rồi đối chiếu lại trước khi commit: {DN['names_ok']}/{DN['names_total']} tên, {DN['statements_ok']} khẳng định kiểm bằng lệnh đạt; hai lỗi của bản nháp bị bắt (đường dẫn phần thực thi khai báo dưới `/{brief_id}` của tiền tố; khoảng thời gian các bước phải lấy của đúng lần chạy được trích). "
+                                                                                                                                                                                                                                                                                                                                                                              ^^^^^^^^
+NameError: name 'brief_id' is not defined
+
+===== AD-60o-dry-3.out =====
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r108.py", line 170, in <module>
+    f"Mức ghi đúng: AD-09 đóng ở mức L3 trong lab, `{ITEM}` chưa đóng (lượt đóng chạy lại toàn bộ hành trình và bộ PostgreSQL đầy đủ). Mọi tên lấy từ mã bằng script rồi đối chiếu lại trước khi commit: {DN['names_ok']}/{DN['names_total']} tên, {DN['statements_ok']} khẳng định kiểm bằng lệnh đạt; hai lỗi của bản nháp bị bắt (đường dẫn phần thực thi khai báo dưới `/{brief_id}` của tiền tố; khoảng thời gian các bước phải lấy của đúng lần chạy được trích). "
+                                                                                                                                                                                                                                                                                                                                                                              ^^^^^^^^
+NameError: name 'brief_id' is not defined
+
+===== AD-60o-dry-4.out =====
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r108.py", line 210, in <module>
+    c.swap(HD, f"còn mã lối rút lại, nút «Rút lại» của trang, tài liệu `{DOC}` và đóng ở mức L3 trong lab. Quyết định thiết kế",
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\run_close.py", line 151, in swap
+    assert self.rows[i].count(old) == 1, (prefix, self.rows[i].count(old))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('| Hạng mục đang làm |', 0)
+
+===== AD-60o-dry-5.out =====
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r108.py", line 210, in <module>
+    c.swap(HD, f"còn mã lối rút lại, nút «Rút lại» của trang, tài liệu `{DOC}` và đóng ở mức L3 trong lab. Quyết định thiết kế",
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\run_close.py", line 151, in swap
+    assert self.rows[i].count(old) == 1, (prefix, self.rows[i].count(old))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('| Hạng mục đang làm |', 0)
+
+===== AD-60o-dry-6.out =====
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r108.py", line 210, in <module>
+    c.swap(HD, f"còn mã lối rút lại, nút «Rút lại» của trang, tài liệu `{DOC}` và đóng ở mức L3 trong lab. Quyết định thiết kế",
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\run_close.py", line 151, in swap
+    assert self.rows[i].count(old) == 1, (prefix, self.rows[i].count(old))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('| Hạng mục đang làm |', 0)
+
+===== AD-60o-dry-7.out =====
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r108.py", line 249, in <module>
+    assert cp.count(old) == 1, old[:70]
+           ^^^^^^^^^^^^^^^^^^
+AssertionError: (3) sau tài liệu: mã của lối rút lại một kết quả đã khai (migration v7
+
+===== AD-60o-dry-8.out =====
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r108.py", line 249, in <module>
+    assert cp.count(old) == 1, old[:70]
+           ^^^^^^^^^^^^^^^^^^
+AssertionError: (3) sau tài liệu: mã của lối rút lại một kết quả đã khai (migration v7
+
+===== AD-60o-dry-9.out =====
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r108.py", line 249, in <module>
+    assert cp.count(old) == 1, old[:70]
+           ^^^^^^^^^^^^^^^^^^
+AssertionError: (3) sau tài liệu: mã của lối rút lại một kết quả đã khai (migration v7
+
+===== AD-60o-dry-10.out =====
+{'run': 108, 'at': '07:16', 'day': '15/12/2026', 'item': 'AD-60', 'kind': 'module document only (no code, no test)', 'head': {'head': '6af8fca', 'backup': '76d8a81'}, 'calls': {'calls': {'before': 0, 'after': 0, 'used': 0}}, 'app': {'app': {'enabled': 1, 'status': 'active', 'checked': '07:02'}}, 'lock': 'started=2026-12-15T07:03:01', 'gap': 36, 'prev_release': '06:26:49', 'counters_before': [107, 105, 2, 27, 0, 8], 'counters_after': [108, 106, 2, 27, 1, 9], 'tally_delta': 0, 'agent_age': 5, 'lines': 509, 'items': {'total': 62, 'done': 24, 'tally': {'DONE': 24, 'OPEN': 34, 'BLOCKED-OWNER': 3, 'IN_PROGRESS': 1}}, 'grown': {'1': 0, '2': 0, '3': 0, '4': 0, '5': 0, '6': 0, '7': 0, '8': 0, '9': 0, '10': 489, '11': 365, '12': 0, '13': 0, '14': 349, '15': 472}, 'facts': {'run': 108, 'prev': 107, 'next_run': 109, 'next_review_run': 115, 'next_r32': 131, 'counters': [107, 105, 2, 27, 0, 8], 'lines': 509, 'ordinal': 'hai mươi', 'lich_wrong': 105, 'lich_right': 106, 'blocker_cells': 4, 'blocker_cols': 5, 'blocker_section': 11, 'floor_run': 106, 'template_sections': 5}, 'doc': {'names_ok': 228, 'names_total': 228, 'statements_ok': 17, 'statements_failed': 0, 'lines': 104, 'headings': ['Hành trình và trạng thái', 'Lưu trữ và nâng cấp', 'API, giao diện và ma trận quyền', 'Mô hình đe dọa và ranh giới vận hành', 'Nghiệm thu và bằng chứng'], 'code': '6af8fca'}, 'counts': {'routes_brief': 7, 'routes_execution': 29, 'policies': 35, 'triggers': 23, 'rls': 14, 'tests': 26, 'journeys': 6}, 'fingerprint': {'fingerprints': ['259476d9cfb0'], 'fingerprint_count': 214}, 'draft_checks': {'draft1': [196, 226, 1], 'draft2': [220, 228, 0]}, 'next_run': 109, 'next_review_run': 115, 'next_r32': 131}
+r108: ledger lines 15, archive lines 2, lesson lines 1, problems 0
+dry run complete
+
+===== AD-60o-dry-11.out =====
+{'run': 108, 'at': '07:24', 'day': '15/12/2026', 'item': 'AD-60', 'kind': 'module document only (no code, no test)', 'head': {'head': '6af8fca', 'backup': '76d8a81'}, 'calls': {'calls': {'before': 0, 'after': 0, 'used': 0}}, 'app': {'app': {'enabled': 1, 'status': 'active', 'checked': '07:02'}}, 'lock': 'started=2026-12-15T07:03:01', 'gap': 36, 'prev_release': '06:26:49', 'counters_before': [107, 105, 2, 27, 0, 8], 'counters_after': [108, 106, 2, 27, 1, 9], 'tally_delta': 0, 'agent_age': 5, 'lines': 509, 'items': {'total': 62, 'done': 24, 'tally': {'DONE': 24, 'OPEN': 34, 'BLOCKED-OWNER': 3, 'IN_PROGRESS': 1}}, 'grown': {'1': 0, '2': 0, '3': 0, '4': 0, '5': 0, '6': 0, '7': 0, '8': 0, '9': 0, '10': 493, '11': 365, '12': 0, '13': 0, '14': 349, '15': 472}, 'facts': {'run': 108, 'prev': 107, 'next_run': 109, 'next_review_run': 115, 'next_r32': 131, 'counters': [107, 105, 2, 27, 0, 8], 'lines': 509, 'ordinal': 'hai mươi', 'lich_wrong': 105, 'lich_right': 106, 'blocker_cells': 4, 'blocker_cols': 5, 'blocker_section': 11, 'floor_run': 106, 'template_sections': 5}, 'doc': {'names_ok': 228, 'names_total': 228, 'statements_ok': 17, 'statements_failed': 0, 'lines': 104, 'headings': ['Hành trình và trạng thái', 'Lưu trữ và nâng cấp', 'API, giao diện và ma trận quyền', 'Mô hình đe dọa và ranh giới vận hành', 'Nghiệm thu và bằng chứng'], 'code': '6af8fca'}, 'counts': {'routes_brief': 7, 'routes_execution': 29, 'policies': 35, 'triggers': 23, 'rls': 14, 'tests': 26, 'journeys': 6}, 'fingerprint': {'fingerprints': ['259476d9cfb0'], 'fingerprint_count': 214}, 'draft_checks': {'draft1': [196, 226, 1], 'draft2': [220, 228, 0]}, 'next_run': 109, 'next_review_run': 115, 'next_r32': 131, 'registry': {'registry_written': '03:10:25', 'fp_run': 103, 'fp_run_start': '03:04', 'fp_run_end': '03:32', 'fp_day': '15/12/2026'}, 'files_since_floor': ['docs/AMC-AUTO-DEV-ARCHIVE.md', 'docs/AMC-AUTO-DEV-LEDGER.md', 'docs/AMC-AUTO-DEV-LESSONS.md', 'docs/INFLUENCE-OPERATIONS.md']}
+r108: ledger lines 16, archive lines 2, lesson lines 1, problems 0
+dry run complete
+
+===== AD-60o-dry-12.out =====
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r108.py", line 192, in <module>
+    f"Sổ đọc trọn bởi một tác tử chỉ đọc ({N['lines']} dòng bọc), tác tử trả lời khi khóa mới {AGENT_AGE} phút; phiên đối chiếu bằng khác biệt với commit ghi sổ của lượt {N['prev']} và đọc từng dòng mình sửa; ba nhận xét của bản đọc kiểm bằng lệnh: một đúng (dòng «Lịch»), một không giữ (bản đọc cho rằng phút ghi fingerprint sai: giờ sửa của tệp registry của khóa runtime là {RG['registry_written']}, trong lượt {RG['fp_run']} giữ khóa {RG['fp_run_start']} đến {RG['fp_run_end']}; «ghi ở lượt» kèm giờ ở dòng «Fingerprint runtime» và {FP_CONV['rows_with_convention'] - 1} dòng sổ khác nghĩa là giờ ghi trong lượt, không phải nhãn lượt: cách ghi chưa đổi, ghi ở checkpoint để chủ dự án hoặc lần rà 32 quyết), một ghi lại chưa sửa (dòng thứ hai của bảng blocker ở mục {N['blocker_section']} có {N['blocker_cells']} ô cho {N['blocker_cols']} cột: không rõ ô nào thiếu, để chủ dự án hoặc lần rà 32 quyết). "
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        ^^^^^^^
+NameError: name 'FP_CONV' is not defined
+
+===== AD-60o-dry-13.out =====
+{'run': 108, 'at': '07:27', 'day': '15/12/2026', 'item': 'AD-60', 'kind': 'module document only (no code, no test)', 'head': {'head': '6af8fca', 'backup': '76d8a81'}, 'calls': {'calls': {'before': 0, 'after': 0, 'used': 0}}, 'app': {'app': {'enabled': 1, 'status': 'active', 'checked': '07:02'}}, 'lock': 'started=2026-12-15T07:03:01', 'gap': 36, 'prev_release': '06:26:49', 'counters_before': [107, 105, 2, 27, 0, 8], 'counters_after': [108, 106, 2, 27, 1, 9], 'tally_delta': 0, 'agent_age': 5, 'lines': 509, 'items': {'total': 62, 'done': 24, 'tally': {'DONE': 24, 'OPEN': 34, 'BLOCKED-OWNER': 3, 'IN_PROGRESS': 1}}, 'grown': {'1': 0, '2': 0, '3': 0, '4': 0, '5': 0, '6': 0, '7': 0, '8': 0, '9': 0, '10': 493, '11': 365, '12': 0, '13': 0, '14': 349, '15': 472}, 'facts': {'run': 108, 'prev': 107, 'next_run': 109, 'next_review_run': 115, 'next_r32': 131, 'counters': [107, 105, 2, 27, 0, 8], 'lines': 509, 'ordinal': 'hai mươi', 'lich_wrong': 105, 'lich_right': 106, 'blocker_cells': 4, 'blocker_cols': 5, 'blocker_section': 11, 'floor_run': 106, 'template_sections': 5}, 'doc': {'names_ok': 228, 'names_total': 228, 'statements_ok': 17, 'statements_failed': 0, 'lines': 104, 'headings': ['Hành trình và trạng thái', 'Lưu trữ và nâng cấp', 'API, giao diện và ma trận quyền', 'Mô hình đe dọa và ranh giới vận hành', 'Nghiệm thu và bằng chứng'], 'code': '6af8fca'}, 'counts': {'routes_brief': 7, 'routes_execution': 29, 'policies': 35, 'triggers': 23, 'rls': 14, 'tests': 26, 'journeys': 6}, 'fingerprint': {'fingerprints': ['259476d9cfb0'], 'fingerprint_count': 214}, 'draft_checks': {'draft1': [196, 226, 1], 'draft2': [220, 228, 0]}, 'next_run': 109, 'next_review_run': 115, 'next_r32': 131, 'registry': {'registry_written': '03:10:25', 'fp_run': 103, 'fp_run_start': '03:04', 'fp_run_end': '03:32', 'fp_day': '15/12/2026'}, 'files_since_floor': ['docs/AMC-AUTO-DEV-ARCHIVE.md', 'docs/AMC-AUTO-DEV-LEDGER.md', 'docs/AMC-AUTO-DEV-LESSONS.md', 'docs/INFLUENCE-OPERATIONS.md']}
+r108: ledger lines 15, archive lines 2, lesson lines 1, problems 0
+dry run complete
+
+===== AD-60o-dry-14.out =====
+{'run': 108, 'at': '07:29', 'day': '15/12/2026', 'item': 'AD-60', 'kind': 'module document only (no code, no test)', 'head': {'head': '6af8fca', 'backup': '76d8a81'}, 'calls': {'calls': {'before': 0, 'after': 0, 'used': 0}}, 'app': {'app': {'enabled': 1, 'status': 'active', 'checked': '07:02'}}, 'lock': 'started=2026-12-15T07:03:01', 'gap': 36, 'prev_release': '06:26:49', 'counters_before': [107, 105, 2, 27, 0, 8], 'counters_after': [108, 106, 2, 27, 1, 9], 'tally_delta': 0, 'agent_age': 5, 'lines': 509, 'items': {'total': 62, 'done': 24, 'tally': {'DONE': 24, 'OPEN': 34, 'BLOCKED-OWNER': 3, 'IN_PROGRESS': 1}}, 'grown': {'1': 0, '2': 0, '3': 0, '4': 0, '5': 0, '6': 0, '7': 0, '8': 0, '9': 0, '10': 493, '11': 365, '12': 0, '13': 0, '14': 349, '15': 472}, 'facts': {'run': 108, 'prev': 107, 'next_run': 109, 'next_review_run': 115, 'next_r32': 131, 'counters': [107, 105, 2, 27, 0, 8], 'lines': 509, 'ordinal': 'hai mươi', 'lich_wrong': 105, 'lich_right': 106, 'blocker_cells': 4, 'blocker_cols': 5, 'blocker_section': 11, 'floor_run': 106, 'template_sections': 5}, 'doc': {'names_ok': 228, 'names_total': 228, 'statements_ok': 17, 'statements_failed': 0, 'lines': 104, 'headings': ['Hành trình và trạng thái', 'Lưu trữ và nâng cấp', 'API, giao diện và ma trận quyền', 'Mô hình đe dọa và ranh giới vận hành', 'Nghiệm thu và bằng chứng'], 'code': '6af8fca'}, 'counts': {'routes_brief': 7, 'routes_execution': 29, 'policies': 35, 'triggers': 23, 'rls': 14, 'tests': 26, 'journeys': 6}, 'fingerprint': {'fingerprints': ['259476d9cfb0'], 'fingerprint_count': 214}, 'draft_checks': {'draft1': [196, 226, 1], 'draft2': [220, 228, 0]}, 'next_run': 109, 'next_review_run': 115, 'next_r32': 131, 'registry': {'registry_written': '03:10:25', 'fp_run': 103, 'fp_run_start': '03:04', 'fp_run_end': '03:32', 'fp_day': '15/12/2026'}, 'files_since_floor': ['docs/AMC-AUTO-DEV-ARCHIVE.md', 'docs/AMC-AUTO-DEV-LEDGER.md', 'docs/AMC-AUTO-DEV-LESSONS.md', 'docs/INFLUENCE-OPERATIONS.md'], 'wording': {'rows_with_convention': 8, 'uses_in_ledger': 25, 'uses_timed': 24}}
+r108: ledger lines 15, archive lines 2, lesson lines 1, problems 0
+dry run complete
+

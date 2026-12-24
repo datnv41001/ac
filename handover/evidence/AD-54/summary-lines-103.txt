@@ -1,0 +1,17 @@
+Lượt 103 (AD-54a), hạng mục AD-54 — thứ tự lịch sử duyệt khi đồng hồ thô. Ghi bằng script từ log và Git; không gõ số tay.
+Commit tệp hạng mục: 6dac3ab 2026-12-15 03:14:45 +0700 | 3 files changed, 58 insertions(+), 2 deletions(-)
+Commit ghi sổ: 2b99a1a 2026-12-15 03:33:35 +0700
+Phép thử hồi quy (đồng hồ đứng yên, `id` giảm dần): lần chạy đầu dừng ở lỗi của chính phép thử (default của cột nhận ngữ cảnh thực thi); trên mã cũ: 1 failed, 1 skipped in 4.16s («E     At index 0 diff: ('approved', '') != ('comment', 'first')»); sau khi sửa: 1 passed, 1 skipped in 4.93s.
+Cả tệp trên PostgreSQL lab (AMC_TEST_PG=1, 10 hàm, 17 biến thể vì ba hàm chỉ có nhánh postgres): 17 passed in 95.90s (0:01:35)
+Đột biến trong bộ nhớ: lần thứ nhất sống sót vì đọc nhầm tên giờ của chính nó (không phải bằng chứng); lần thứ hai: F | A | I | L | E | D |   | t | e | s | t | s | / | t | e | s | t | _ | r | e | v | i | e | w | _ | l | i | f | e | c | y | c | l | e | . | p | y | : | : | t | e | s | t | _ | h | i | s | t | o | r | y | _ | k | e | e | p | s | _ | t | h | e | _ | o | r | d | e | r | _ | o | f | _ | e | v | e | n | t | s | _ | t | h | a | t | _ | s | h | a | r | e | _ | o | n | e | _ | c | l | o | c | k | _ | t | i | c | k | [ | s | q | l | i | t | e | ] |   | — |   | 1 |   | f | a | i | l | e | d | , |   | 1 |   | s | k | i | p | p | e | d | , |   | 1 |   | w | a | r | n | i | n | g |   | i | n |   | 3 | . | 4 | 9 | s
+ruff: All checks passed!
+Bộ mặc định trước khi sửa, cây sạch 3697ec6: 758 passed, 474 skipped, 43 subtests passed in 666.94s (0:11:06) | pytest exit=0 | suite end 03:19:42
+Bộ mặc định sau khi sửa, tree 6dac3ab uncommitted=0 | default suite (SQLite), AMC_TEST_PG unset, started 03:20:20 on the clean tree of the item commit (after the fix) | 759 passed, 475 skipped, 43 subtests passed in 637.70s (0:10:37) | pytest exit=0 | suite end 03:31:14
+Sàn mới: 1234 thu thập, 759 đạt, 475 bỏ qua, 43 subtest (trước đó 1232, 758, 474, 43). Phép thử đỏ của lượt 102 đạt trong lần chạy này.
+Nhả khóa: nhả khóa lúc 03:33:58 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+Nhãn: DAY=2026-12-15 | STARTED=03:04 | AT=03:32 | WRITTEN=15/12/2026 | RELEASE=03:33:58
+Fingerprint runtime 259476d9cfb0 (214 trong tệp khóa), ghi trước khi migrate của lab; đã kiểm bằng bộ mặc định tại 6dac3ab.
+Sai lệch quy trình của lượt này: phiếu 15 trường của AD-54 viết SAU khi mã đã commit (đúng ra phiếu trước mã); ghi ở dòng mở phiếu, trường 15 và bài học 151.
+Hạn chế: AD-54 còn IN_PROGRESS (đóng ở mức L3 ở lượt 104); nhánh khóa tư vấn chỉ trên PostgreSQL không có đột biến riêng; danh sách bản duyệt (`client_reviews`) cũng sắp theo `created_at` rồi `id`, không sửa ở đây (ghi ở trường 7); cục bộ trên main, chưa đẩy lên GitHub; phiên chính không tự đọc trọn sổ mà nhờ một tác tử chỉ đọc (501 dòng bọc).
+Quan sát: lịch tự động của ứng dụng báo `enabled` 1, `active`; CronList của phiên cho thấy cronExpr */30 (30 phút một lượt), khác với 15 phút ghi trong lời gọi — không đổi, chỉ báo chủ dự án.
+Bằng chứng chép vào thư mục mới evidence/AD-54 với nhãn lượt: 30 tệp (tệp chứa token không chép; quét token trước mỗi lần chép).

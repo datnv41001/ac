@@ -1,0 +1,72 @@
+BROWSER JOURNEY ATTEMPTS (27 runs before the final file of the test; server exceptions are lines «Exception in ASGI»)
+attempt 1: 1 failed in 8.65s | exit 1 | server exceptions 0
+attempt 2: no summary line | exit ? | server exceptions 1
+attempt 3: 1 failed in 10.43s | exit ? | server exceptions 1
+attempt 4: 1 failed in 11.89s | exit 1 | server exceptions 3
+attempt 5: 1 failed, 1 warning in 11.56s | exit ? | server exceptions 0
+attempt 6: 1 failed, 1 warning in 6.75s | exit 1 | server exceptions 2
+attempt 7: 1 failed, 1 warning in 6.44s | exit 1 | server exceptions 2
+attempt 8: 1 failed, 1 warning in 6.53s | exit 1 | server exceptions 1
+attempt 9: 1 failed, 1 warning in 6.86s | exit ? | server exceptions 1
+attempt 10: 1 failed, 1 warning in 6.70s | exit ? | server exceptions 6
+attempt 11: 1 failed, 1 warning in 6.50s | exit ? | server exceptions 2
+attempt 12: 1 failed, 1 warning in 6.55s | exit ? | server exceptions 4
+attempt 13: 1 passed in 11.33s | exit 0 | server exceptions 0
+attempt 14: 1 passed in 14.38s | exit 0 | server exceptions 0
+attempt 15: 1 failed in 38.50s | exit 1 | server exceptions 0
+attempt 16: 1 failed in 16.31s | exit ? | server exceptions 0
+attempt 17: 1 failed in 16.16s | exit ? | server exceptions 0
+attempt 18: 1 passed in 11.41s | exit ? | server exceptions 0
+attempt 19: 1 failed in 14.07s | exit ? | server exceptions 0
+attempt 20: 1 failed in 13.38s | exit ? | server exceptions 0
+attempt 21: 1 failed in 15.28s | exit ? | server exceptions 0
+attempt 22: 1 passed in 11.42s | exit ? | server exceptions 0
+attempt 23: 1 failed in 13.35s | exit ? | server exceptions 0
+attempt 24: 1 passed in 11.53s | exit 0 | server exceptions 0
+attempt 25: 1 passed in 10.71s | exit 0 | server exceptions 0
+attempt 26: 1 passed in 11.63s | exit 0 | server exceptions 0
+attempt 27: 1 passed in 11.56s | exit 0 | server exceptions 0
+
+FINAL RUNS ON THE COMMITTED TREE
+AD-06b-lab.log:
+tree 08f04f6 uncommitted=0
+started 2026-12-13 03:27:01
+pytest exit=0
+ended 2026-12-13 03:27:18
+AD-06b-browser.log:
+tree 08f04f6 uncommitted=0
+started 2026-12-13 03:27:18
+pytest exit=0
+ended 2026-12-13 03:27:32
+AD-06b-default.log:
+tree 08f04f6 uncommitted=0
+started 2026-12-13 03:27:42
+697 passed, 406 skipped, 43 subtests passed in 528.64s (0:08:48)
+pytest exit=0
+ended 2026-12-13 03:36:43
+
+LAB TRIES OF THE STARTUP FENCE TEST (the first called begin() on a connection that had already begun)
+AD-06b-lab-fence-1.log: 1 failed, 5 passed in 12.91s
+AD-06b-lab-fence-2.log: 6 passed in 13.21s
+
+RUNTIME LOCK
+AD-06b-lock-check-before.log:
+fingerprint                : 3a2fb4e63ecb523576d908437fb55e9e51f440759e4f8f550e4eacc56fcccbd7
+already recorded           : True
+RESULT: APPROVED
+AD-06b-lock-check-fence.log:
+fingerprint                : 99b81f5d8492754576ea3ea2b221fd52a875036d14a48126e385e41b4a67274f
+already recorded           : False
+RESULT: APPROVABLE
+AD-06b-lock-append.log:
+fingerprint                : 99b81f5d8492754576ea3ea2b221fd52a875036d14a48126e385e41b4a67274f
+already recorded           : False
+RESULT: APPROVABLE
+fingerprint                : 99b81f5d8492754576ea3ea2b221fd52a875036d14a48126e385e41b4a67274f
+already recorded           : True
+RESULT: APPROVED
+
+RUFF
+tree 08f04f6 uncommitted=0
+All checks passed!
+ruff exit=0

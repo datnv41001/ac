@@ -1,0 +1,9 @@
+{
+ "agentId": "agent_f61d434b-512e-4702-a928-08c5a5779364",
+ "status": "completed",
+ "createdAt": "2026-12-15T06:55:48.724Z",
+ "completedAt": "2026-12-15T07:05:27.307Z",
+ "totalDurationMs": 577430,
+ "totalTokens": 932817,
+ "totalToolUseCount": 12
+}

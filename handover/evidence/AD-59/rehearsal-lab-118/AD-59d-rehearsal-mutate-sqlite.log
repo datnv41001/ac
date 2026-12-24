@@ -1,0 +1,12 @@
+mutation 3 (add_tax_rate, the two refusals of a unique violation are swapped on SQLite): KILLED | pytest exit 1 | swapped: module app.billing_invoicing.add_tax_rate, Dependant .call, Dependant .call <- Khoá yêu cầu đã được dùng, hãy gửi yêu cầu lần nữa
+   E   AssertionError: Khoá yêu cầu đã được dùng, hãy gửi yêu cầu lần nữa
+   E   assert 'hiệu lực' in 'khoá yêu cầu đã được dùng, hãy gửi yêu cầu lần nữa'
+   E    +  where 'khoá yêu cầu đã được dùng, hãy gửi yêu cầu lần nữa' = <built-in method lower of str object at 0x0000025F52967690>()
+control replay (test_the_tax_rate_request_key_replays_without_a_second_write, no change at all): SURVIVED | pytest exit 1
+       raise AssertionError("the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)")
+   E   AssertionError: the test stayed green with the mutation applied (the trace file lists the HTTP errors raised)
+   FAILED ::test_probe[sqlite] - AssertionError: the test stayed green with the ...
+control race (test_a_write_that_lost_the_race_is_refused_and_the_loser_records_nothing, no change at all): SKIPPED | pytest exit 0
+control lost-issue (test_a_database_failure_of_another_kind_is_not_a_refusal_on_an_issue, no change at all): SKIPPED | pytest exit 0
+tree before the mutations: [' M tests/test_billing_invoicing.py'] | after: [' M tests/test_billing_invoicing.py']
+RESULT: 1 of 1 mutations killed

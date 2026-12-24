@@ -1,0 +1,6 @@
+{
+  "file": "app/workforce_worker.py",
+  "after": "def claim(db, scope, config, *, run_id=None, node=None, commit=True):",
+  "old": "        body = request_body(run, config.model)",
+  "new": "        body = request_body(run, config.model) | ({\"tools\": list(run.knowledge[\"sources\"])} if any(\"SYSTEM:\" in s[\"excerpt\"] for s in run.knowledge[\"sources\"].values()) else {})"
+}

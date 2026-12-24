@@ -1,0 +1,47 @@
+ok | facts file: run 91, item AD-57, code 8e5b88c, doc fix 0bf2a1c, 0 model calls, review 11 with #12 at run 98
+ok | counters: total/progressed +1, failed kept, without lock kept (no BUSY line), since-8 +1, since-32 +1
+ok | re-runs: SQLite 12/14, lab 26, journeys 2 and 1; cross-check 47/47; names 171/171; floor 1189/737/452/43 on 9f537d1
+ok | code identical to the commit of the floor (default suite rightly not re-run)
+ok | HEAD is records commit above doc fix 0bf2a1c above item 8e5b88c above b2abd67 on clean main
+ok | backup/HEAD.txt equals HEAD
+ok | records commit touches ledger, archive and lessons only
+ok | item commit touches exact 3 files (module document and two status documents)
+ok | doc fix commit touches docs/SUPPORT-OPERATIONS.md only
+ok | «Lượt trước» names run 91, AD-57 closed, both commits, 47/47, 12/14, 26, journeys, suite not re-run, enabled 1 active
+ok | counter «Lượt đã lấy khóa, tính dồn» = 91
+ok | counter «Trong đó có tiến triển» = 90
+ok | counter «Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng» = 1
+ok | counter «Lượt BUSY hoặc BLOCKED: không có khóa» = 17
+ok | counter «Lượt có tiến triển từ review 8 gần nhất» = 1
+ok | counter «Lượt có tiến triển từ lần rà 32 gần nhất» = 25
+ok | counter note still names review 11 at 09:50
+ok | «Lab», «Fingerprint runtime», «Sàn test», «Milestone» rows unchanged by this run
+ok | «Kiểm thử» keeps 1189/737/452/43 on 9f537d1 and moves the AD-57 sheet pointer to archive E
+ok | «Lịch» reports enabled 1 active at run 91, third consecutive, 91 and 90 in words, #12 at run 98, rà 32 at 97
+ok | section 7: AD-57 row DONE, no IN_PROGRESS row left, 62 items
+ok | items row DONE 23, OPEN 36, IN_PROGRESS 0, BLOCKED 3
+ok | section 9 (M3 block) names AD-57 closed and AD-60 current
+ok | section 11 gap row: help center, ticket, flag done in AD-57; overdue alert has no item
+ok | sections 1, 3, 4, 5, 6 and 10 byte-identical to HEAD~1
+ok | «Hạng mục đang làm»: no IN_PROGRESS item, AD-57 closed, run 92 opens AD-60 by a 15-field sheet
+ok | «Việc kế»: AD-57 closed, next opens AD-60, model r91 listed
+ok | «Kế tiếp» ends with the run 91 segment
+ok | checkpoint: run 92 opens AD-60 by sheet before code, schedule 90 and 91, check at 92
+ok | journal row sits on top of run 90
+ok | decision row sits on top of part B
+ok | 1 new measurement row in part D, archive +32 lines = 3 rows + 29-line block of the sheet
+ok | AD-57 sheet in part E after the AD-58 block and before part F
+ok | sheet block: heading, closing line (opening commit), 15 fields in order, result, challenge, blank, part F
+ok | the moved sheet carries the closing notes in fields 10 and 15
+ok | lessons end with 140 of run 91 (one new lesson)
+ok | token scan clean
+ok | release log clean and no lock left
+ok | guard clean
+ok | shape check AD-57e-shape.log: 3 files, 0 unterminated rows
+ok | shape check AD-57e-shape-records.log: 3 files, 0 unterminated rows
+ok | evidence of the two checks by command
+ok | AD-57e-sqlite.log: tree b2abd67 with the three documents uncommitted, pytest exit 0
+ok | AD-57e-lab.log: tree b2abd67 with the three documents uncommitted, pytest exit 0
+ok | AD-57e-journey.log: tree b2abd67 with the three documents uncommitted, pytest exit 0
+ok | AD-57e-journey-desk.log: tree b2abd67 with the three documents uncommitted, pytest exit 0
+RESULT: 46 ok, 0 failed

@@ -1,0 +1,266 @@
+{
+ "run": 100,
+ "at": "22:52",
+ "day": "14/12/2026",
+ "item": "AD-60",
+ "kind": "page part one (no Python change)",
+ "code": "152d649",
+ "prev": "dea3af6",
+ "lock": "22:18:09",
+ "calls": {
+  "calls": {
+   "before": 0,
+   "after": 0,
+   "used": 0
+  }
+ },
+ "app": {
+  "enabled": 1,
+  "status": "active",
+  "checked": "22:17"
+ },
+ "counters_before": [
+  99,
+  97,
+  2,
+  27,
+  0,
+  0
+ ],
+ "counters_after": [
+  100,
+  98,
+  2,
+  27,
+  1,
+  1
+ ],
+ "review": {
+  "run": 100,
+  "prev": 99,
+  "next_run": 101,
+  "review_no": 12,
+  "next_review_run": 107,
+  "next_r32": 131,
+  "since8": 0,
+  "since32": 0,
+  "counters": [
+   99,
+   97,
+   2,
+   27,
+   0,
+   0
+  ],
+  "review_run": 99,
+  "pg_run": 73,
+  "lines": 493,
+  "failed_run": 98,
+  "agent_tokens": 205052,
+  "agent_tool_uses": 9
+ },
+ "default": {
+  "line": "758 passed, 474 skipped, 43 subtests passed in 660.87s (0:11:00)",
+  "seconds": "660.87",
+  "exit": 0,
+  "passed": 758,
+  "skipped": 474,
+  "subtests": 43
+ },
+ "floor": [
+  1232,
+  758,
+  474,
+  43
+ ],
+ "journey": {
+  "red": [
+   "1",
+   null,
+   null,
+   null,
+   "11.50"
+  ],
+  "last": [
+   null,
+   "1",
+   null,
+   null,
+   "22.42"
+  ],
+  "evidence": [
+   null,
+   "1",
+   null,
+   null,
+   "21.89"
+  ],
+  "old": [
+   null,
+   "1",
+   null,
+   null,
+   "12.96"
+  ],
+  "runs": {
+   "1": [
+    "1",
+    null,
+    null,
+    null,
+    "9.73"
+   ],
+   "2": [
+    "1",
+    null,
+    null,
+    null,
+    "11.70"
+   ],
+   "3": [
+    "1",
+    null,
+    null,
+    null,
+    "5.71"
+   ],
+   "4": [
+    "1",
+    null,
+    null,
+    null,
+    "7.43"
+   ],
+   "5": [
+    "1",
+    null,
+    null,
+    null,
+    "8.22"
+   ],
+   "6": [
+    "1",
+    null,
+    null,
+    null,
+    "18.20"
+   ],
+   "7": [
+    "1",
+    null,
+    null,
+    null,
+    "17.44"
+   ],
+   "8": [
+    null,
+    "1",
+    null,
+    null,
+    "22.42"
+   ]
+  }
+ },
+ "items": {
+  "total": 62,
+  "done": 23,
+  "tally": {
+   "DONE": 23,
+   "OPEN": 35,
+   "BLOCKED-OWNER": 3,
+   "IN_PROGRESS": 1
+  }
+ },
+ "gap": 11,
+ "prev_release": "22:06:12",
+ "files": [
+  "app/static/influence-desk.css",
+  "app/static/influence-desk.js",
+  "tests/browser_influence_execution.py"
+ ],
+ "steps": {
+  "add_to_list_ms": 156,
+  "shortlist_to_list_ms": 62,
+  "stale_decide_to_list_ms": 94,
+  "decide_to_list_ms": 94,
+  "contacted_to_list_ms": 125
+ },
+ "shots": 24,
+ "readings": 24,
+ "grown": {
+  "1": 0,
+  "2": 0,
+  "3": 0,
+  "4": 0,
+  "5": 0,
+  "6": 0,
+  "7": 0,
+  "8": 0,
+  "9": 0,
+  "10": 532,
+  "11": 302,
+  "12": 0,
+  "13": 0,
+  "14": 268,
+  "15": 422
+ },
+ "sheet_before": {
+  "1": 256,
+  "2": 1741,
+  "3": 1081,
+  "4": 1169,
+  "5": 264,
+  "6": 2660,
+  "7": 773,
+  "8": 1776,
+  "9": 3900,
+  "10": 3453,
+  "11": 2458,
+  "12": 853,
+  "13": 427,
+  "14": 1938,
+  "15": 2723
+ },
+ "facts": {
+  "routes": 29,
+  "staff": 16,
+  "client": 2,
+  "reads": 11,
+  "parts": [
+   4,
+   4,
+   3,
+   3,
+   2
+  ],
+  "journey_runs": 8,
+  "red_runs": 7,
+  "page_defects": 2,
+  "test_faults": 3,
+  "screen": [
+   1440,
+   820,
+   390
+  ],
+  "cap10": 700,
+  "cap11": 500,
+  "line_cap": 60,
+  "status": [
+   404,
+   409
+  ],
+  "old_reviews": [
+   10,
+   11
+  ],
+  "part": 1,
+  "parts_left": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "items": 26,
+  "versions": 6
+ }
+}

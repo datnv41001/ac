@@ -1,0 +1,16 @@
+
+=== Lượt 20 · AD-04 đóng ở mức L2: ma trận tám phép thử âm bắt buộc (commit 078a5fd)
+xác nhận lúc 2026-12-12 00:23:34
+git rev-parse HEAD: 078a5fdf458e7a9d2db6f340e5513822d95011b9
+backup/HEAD.txt:    078a5fdf458e7a9d2db6f340e5513822d95011b9
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 078a5fdf458e7a9d2db6f340e5513822d95011b9
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-04 started=2026-12-12T00:12:36 age=10 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-12, 00:12 đến 00:22: mở M3 «bảo mật bắt buộc» bằng `AD-04`, không gọi mô hình (237 trước, 237 sau), không đổi mã, không chạy lại bộ test. Ghi tiêu chí M3 vào mục 9. Đối chiếu tám phép thử âm bắt buộc (`docs/SECURITY_AND_GA_BLOCKERS.md`) với 555 hàm phép thử trong 167 tệp: «có» 2 dòng, «một phần» 4 dòng, «chưa có» 2 dòng (dòng 5 về webhook và dòng 8 về bí mật trong phản hồi lỗi, vết, nhật ký); dòng 6 thiếu trường hợp tenant bị tạm ngưng. 23 phép thử được dẫn đến trong `docs/AMC-SECURITY-NEGATIVE-TEST-MATRIX.md`, tất cả do script kiểm là có thật; 9 dòng thiếu xếp cho AD-05. `AD-04` đóng ở mức L2. Đã đọc các câu khẳng định của năm phép thử then chốt; các phép thử ghi «xếp theo tên hàm» chưa đọc thân hàm
+nhả khóa lúc 00:23:35 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

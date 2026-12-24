@@ -1,0 +1,33 @@
+{
+  "bundle": "amc-main.bundle",
+  "recorded_head": "c8a066833b5e87b2cd11348056e380580bb8350c",
+  "clone_exit": 0,
+  "restored_head": "c8a066833b5e87b2cd11348056e380580bb8350c",
+  "restored_branches": [
+    "main"
+  ],
+  "restored_commits": 709,
+  "source_commits": 709,
+  "fsck_exit": 0,
+  "fsck_findings": [],
+  "restored_tree_clean": true,
+  "documents_equal": {
+    "docs/AMC-AUTO-DEV-LEDGER.md": true,
+    "docs/AMC-AUTO-DEV-ARCHIVE.md": true,
+    "docs/AMC-AUTO-DEV-INSTRUCTIONS.md": true,
+    "docs/AMC-MASTER-INSTRUCTIONS.md": true,
+    "HANDOFF.md": true,
+    "AGENTS.md": true
+  },
+  "restored_prompt_copy_matches_schedule": true,
+  "restored_links": [
+    "AMC-AUTO-DEV-LEDGER.md: 0 broken links, 2 missing paths",
+    "   path -> research/AMC-APPLIED-SOURCES.md",
+    "   path -> research/PRODUCT_OPPORTUNITIES.md",
+    "AMC-AUTO-DEV-ARCHIVE.md: 0 broken links, 0 missing paths",
+    "AMC-AUTO-DEV-INSTRUCTIONS.md: 0 broken links, 0 missing paths",
+    "AMC-MASTER-INSTRUCTIONS.md: 0 broken links, 0 missing paths"
+  ],
+  "scratch_removed": true,
+  "result": "RESTORED"
+}

@@ -1,0 +1,6 @@
+{
+ "file": "app/knowledge_target.py",
+ "after": "def describe(",
+ "old": "member = db.get(Membership, (t, brief.recipient_id))",
+ "new": "member = db.get(Membership, (brief.tenant_id, brief.recipient_id))"
+}

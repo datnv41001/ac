@@ -1,0 +1,2 @@
+head 37be710; write time of the records 04:19; nolock 27
+RESULT: spotcheck-104: 58 ok, 0 failed

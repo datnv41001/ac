@@ -1,0 +1,5 @@
+tree d2ec7d8 uncommitted=8
+identifier inventory alone, SQLite, AMC_TEST_PG unset
+.                                                                        [100%]
+1 passed in 0.56s
+pytest exit=0

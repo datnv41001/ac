@@ -1,0 +1,16 @@
+
+=== Lượt 88: mã phần một của AD-57 (trung tâm trợ giúp, phiếu hỗ trợ nối sự cố AD-06, migration v2, 6/7 đột biến bị bắt và 1 lớp khác giữ)
+xác nhận lúc 2026-12-14 05:05:10
+git rev-parse HEAD: 38f7ff757ea5d728dde7e7196c5d6636678a0d6e
+backup/HEAD.txt:    38f7ff757ea5d728dde7e7196c5d6636678a0d6e
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds 38f7ff757ea5d728dde7e7196c5d6636678a0d6e
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-57 started=2026-12-14T04:40:57 age=24 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-14, 04:40 đến 05:04: `AD-57` (IN_PROGRESS), không gọi mô hình. Mã phần một (`7ec5e98`): trung tâm trợ giúp (`support_articles`), phiếu hỗ trợ (`support_tickets`, `support_ticket_replies`) và nâng cấp idempotent sang sự cố AD-06 (`002_help_tickets.sql` mức 2, `app/support_ops.py`, `app/support_ops_models.py`, ghim 2 route kiểm kê). 27 cột varchar khớp, kiểm kê 1 đạt, `test_support_ops.py` + `test_support_desk.py`: SQLite 9 đạt / 10 bỏ qua, PostgreSQL lab 19 đạt; 6/7 đột biến bị bắt và 1/7 lớp khác giữ (`r88_mutate.py`). Bộ mặc định trên cây sạch `7ec5e98`: 1182 thu thập, 734 đạt, 448 bỏ qua, 0 lỗi (392,38 s), sàn tăng 5 đạt và 6 bỏ qua. Ruff đạt; fingerprint `96f3d6353682` ghi trước migrate. Gộp 3 lượt BUSY (tổng 15). Ứng dụng báo lịch `enabled` 0, `paused` ở đầu lượt, lượt thứ mười lăm liên tiếp, trong khi lượt vẫn tới
+nhả khóa lúc 05:05:11 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

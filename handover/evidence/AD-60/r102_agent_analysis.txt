@@ -1,0 +1,44 @@
+=== SAN TEST ROW, FIRST 900 CHARS ===
+| Sàn test | Mặc định (SQLite): chạy lại ở lượt 23:31 ngày 14/12/2026 trên cây sạch `1843293` (giao diện phần hai của AD-60: `app/static/influence-desk.js`, `app/static/influence-desk.css` và tệp hành trình `tests/browser_influence_execution.py` mà bộ mặc định không thu thập (AD-38); lượt này không đổi tệp mã Python dưới `app/` hay `migrations/`): 1232 phép thử thu thập, 758 đạt, 474 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (518,98 s). So với sàn trước đó (758 đạt, 474 bỏ qua): không đổi số. Trước đó, lượt giao diện phần một của AD-60: `app/static/influence-desk.js`, `app/static/influence-desk.css` và tệp hành trình `tests/browser_influence_execution.py` mà bộ mặc định không thu thập (AD-38); lượt này không đổi tệp mã Python dưới `app/` hay `migrations/`): 1232 phép thử thu thập, 758 đạt, 474 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (660,87 s). So với sàn trước đó (758 đạt, 474 bỏ qua): khôn
+
+=== OCCURRENCES OF [Truoc do, luot] WITH 60 FOLLOWING CHARS ===
+--- occ 1 at char 495 ---
+Trước đó, lượt giao diện phần một của AD-60: `app/static/influence-desk.js
+--- occ 2 at char 910 ---
+Trước đó, lượt 18:37 ngày 14/12/2026 trên cây sạch `26253da` (mã phần năm 
+--- occ 3 at char 1439 ---
+Trước đó, lượt 17:17 ngày 14/12/2026 trên cây `ecc2f15` (mã phần bốn của A
+--- occ 4 at char 1963 ---
+Trước đó, lượt 16:14 ngày 14/12/2026 trên cây `2d4fb97` (mã phần ba của AD
+--- occ 5 at char 2486 ---
+Trước đó, lượt 15:16 ngày 14/12/2026 trên cây `08940d2` (mã phần hai của A
+--- occ 6 at char 3011 ---
+Trước đó, lượt 13:42 ngày 14/12/2026 trên cây `7f27941` (mã phần một của A
+--- occ 7 at char 3575 ---
+Trước đó, lượt 09:50 ngày 14/12/2026 trên cây `9f537d1` (theo đúng lệnh ở 
+--- occ 8 at char 4645 ---
+Trước đó, lượt 08:29 ngày 14/12/2026 trên cây `5058d5b` (mã phần hai của A
+--- occ 9 at char 5216 ---
+Trước đó, lượt 05:04 ngày 14/12/2026 trên cây sạch `7ec5e98` (mã phần một 
+--- occ 10 at char 5709 ---
+Trước đó, lượt 04:25 ngày 14/12/2026 trên cây sạch `424b4f4` (hoàn tất và 
+--- occ 11 at char 6164 ---
+Trước đó, lượt 03:56 ngày 14/12/2026 trên cây `2882088` (mã phần hai của A
+--- occ 12 at char 6755 ---
+Trước đó, lượt 03:26 ngày 14/12/2026 trên cây `b6b84ef` (sửa lọc `sent_at`
+--- occ 13 at char 7341 ---
+Trước đó, lượt 03:06 ngày 14/12/2026 trên cây `46a3240` (trang phần một củ
+--- occ 14 at char 7744 ---
+Trước đó, lượt 02:40 ngày 14/12/2026 trên cây `32daaa7` (thêm hai hàm phép
+--- occ 15 at char 8316 ---
+Trước đó, lượt 01:58 ngày 14/12/2026 trên cây `4b4d231` (thêm tệp phép thử
+--- occ 16 at char 8946 ---
+Trước đó, lượt 00:36 ngày 14/12/2026 trên cây `00baf8e` (đóng AD-56: hai s
+--- occ 17 at char 9584 ---
+Trước đó, lượt 23:51 ngày 13/12/2026 trên cây `9fa285f` (giao diện của AD-
+--- occ 18 at char 9862 ---
+Trước đó, lượt 23:08 ngày 13/12/2026 trên cây `6818319` (thêm tệp phép thử
+--- occ 19 at char 10384 ---
+Trước đó, lượt 22:09 ngày 13/12/2026 trên cây `c483d65` (thêm một phép thử
+--- occ 20 at char 10898 ---
+Trước đó, lượt 21:42 ngày 13/12/2026 trên cây `e001641`: 1131 thu thập, 71

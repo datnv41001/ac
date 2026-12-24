@@ -1,0 +1,46 @@
+{
+ "roles": 37,
+ "roles_by_status": {
+  "specification_only": 37
+ },
+ "workflows": 24,
+ "workflows_by_status": {
+  "specification_only": 24
+ },
+ "role_ids_with_tools": [],
+ "documents": {
+  "AMC-MASTER-INSTRUCTIONS.md": {
+   "distinct_codes": 64,
+   "module_codes": 37,
+   "module_prefixes": {
+    "MKT": 20,
+    "AIO": 4,
+    "AGY": 7,
+    "SAA": 6
+   },
+   "specification_only": 1
+  },
+  "AMC-WORK-BREAKDOWN.md": {
+   "distinct_codes": 73,
+   "module_codes": 49,
+   "module_prefixes": {
+    "MKT": 20,
+    "AIO": 12,
+    "AGY": 8,
+    "SAA": 9
+   },
+   "specification_only": 1
+  },
+  "PRODUCT_SPEC_V1.md": {
+   "distinct_codes": 73,
+   "module_codes": 49,
+   "module_prefixes": {
+    "MKT": 20,
+    "AIO": 12,
+    "AGY": 8,
+    "SAA": 9
+   },
+   "specification_only": 0
+  }
+ }
+}

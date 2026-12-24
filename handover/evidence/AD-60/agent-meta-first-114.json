@@ -1,0 +1,9 @@
+{
+ "agentId": "agent_d02f485c-06d5-4da8-932b-fb4effa133b2",
+ "source": "copied from the harness task notification of the FIRST completion of the reader; the agent's own metadata.json was overwritten when the agent was resumed to send its report a second time (that second reply is r114-agent-meta.json: 131251 tokens, 0 tool uses, 27817 ms)",
+ "first_completion": {
+  "subagent_tokens": 211072,
+  "tool_uses": 12,
+  "duration_ms": 492806
+ }
+}

@@ -1,0 +1,64 @@
+
+=== Mở AD-56 bằng phiếu 15 trường ở mục 8 trước khi viết mã: bộ nhận webhook đầu tiên trong sandbox và phép thử âm của dòng 5; sáu quyết định thiết kế ở lưu trữ phần B, chưa viết mã
+xác nhận lúc 2026-12-13 22:34:45
+git rev-parse HEAD: c0a29bb67a1a48b345c1d0346c6aff42c30b68eb
+backup/HEAD.txt:    c0a29bb67a1a48b345c1d0346c6aff42c30b68eb
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds c0a29bb67a1a48b345c1d0346c6aff42c30b68eb
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-56 started=2026-12-13T22:14:19 age=20 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-13, 22:14 đến 22:33: `AD-56` (IN_PROGRESS), không gọi mô hình. Mở hạng mục bằng phiếu 15 trường ở mục 8 trước khi viết mã: bộ nhận webhook đầu tiên trong sandbox theo điều lệ (tuyến `POST /v1/webhooks/<provider>` có xác minh chữ ký; dòng 5 của ma trận). Kiểm kê trên cây `e7d32d0`: 0 tệp mã, 0 tệp phép thử nhắc webhook, 0 route dưới `/v1/`. Sáu quyết định thiết kế ở lưu trữ phần B (route `POST /api/webhooks/<provider>`; chữ ký HMAC-SHA256 trên «dấu giờ.chân JSON thô» với cửa sổ năm phút; idempotency bằng khóa duy nhất và sổ ghi hiệu ứng có khóa duy nhất theo sự kiện; quyền ghi qua một cài đặt giao dịch riêng; bí mật ký trong bảng của lab, kho bí mật cho production chờ chủ dự án; bốn loại hiệu ứng). Một dòng rủi ro mới ở mục 11 (kho bí mật cho production là việc của chủ dự án ở mục 10). Không viết mã, không chạy test trong lượt này (sàn vẫn là số đo trên cây `c483d65`). Ứng dụng báo lịch `enabled` 0, `paused` ở đầu lượt, lượt thứ ba liên tiếp, trong khi lượt vẫn tới
+nhả khóa lúc 22:34:46 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+
+=== Mã của bộ nhận webhook AD-56 (6818319): điểm nhận có bí mật ký hiện một lần, bộ nhận xác minh chữ ký và ghi mỗi sự kiện đúng một lần với một hiệu ứng, sổ ghi có khóa duy nhất theo sự kiện; 5 hàm phép thử đạt trên SQLite và PostgreSQL lab, bộ mặc định 715 đạt, 426 bỏ qua
+xác nhận lúc 2026-12-13 23:09:18
+git rev-parse HEAD: be31773c707d7911ee70ea8caa60e4cf6fc24cd4
+backup/HEAD.txt:    be31773c707d7911ee70ea8caa60e4cf6fc24cd4
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds be31773c707d7911ee70ea8caa60e4cf6fc24cd4
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-56 started=2026-12-13T22:43:06 age=26 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-13, 22:43 đến 23:08: `AD-56` (IN_PROGRESS), không gọi mô hình. Mã của bộ nhận webhook đầu tiên trong sandbox (commit `6818319`): module, dòng migration riêng, cổng khởi động, bộ nhận `POST /api/webhooks/<provider>` và API quản lý; bộ nhận là tên hệ thống `webhook-receiver` có chứng minh giao dịch (một quyết định mới ở lưu trữ phần B). `tests/test_webhooks.py` với 5 hàm: SQLite 3 đạt, 6 bỏ qua; PostgreSQL lab 8 đạt, 1 bỏ qua ở lần chạy thứ ba (lần đầu đỏ vì một lỗi của mã ở nhánh gửi lại); phép thử âm của dòng 5 đạt trên cả hai nhánh. Bộ mặc định trên cây `6818319`: 1141 thu thập, 715 đạt, 426 bỏ qua, 0 lỗi, 43 subtest đạt (367,36 s); sàn tăng 3 đạt và 6 bỏ qua (lý do ở dòng «Sàn test»). Ruff đạt; fingerprint `93486ec4bc28` ghi. Ứng dụng báo lịch `enabled` 0, `paused` ở đầu lượt, lượt thứ tư liên tiếp, trong khi lượt vẫn tới
+nhả khóa lúc 23:09:19 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+
+=== Giao diện của bộ nhận webhook AD-56 (9fa285f): trang điểm nhận và sự kiện cho nhân viên, bí mật ký hiện đúng một lần, thu hồi có xác nhận; hành trình Chromium đạt ở 1440, 820 và 390 px, sáng và tối, bằng bàn phím (18 ảnh); bộ mặc định 715 đạt, 426 bỏ qua, không đổi số; còn tài liệu module, dòng 5 của ma trận và phần đóng
+xác nhận lúc 2026-12-13 23:51:52
+git rev-parse HEAD: b2528bef47b3a6bca253d0d8a0942f20817021b6
+backup/HEAD.txt:    b2528bef47b3a6bca253d0d8a0942f20817021b6
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds b2528bef47b3a6bca253d0d8a0942f20817021b6
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-56 started=2026-12-13T23:22:56 age=28 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-13, 23:22 đến 23:51: `AD-56` (IN_PROGRESS), không gọi mô hình. Giao diện của bộ nhận webhook (commit `9fa285f`): trang điểm nhận và sự kiện cho nhân viên ở `app/static/webhook-desk.js`, đăng ký ở `index.html`, `app.js` và `interface-icons.svg`; chủ agency lập điểm nhận và đọc bí mật ký trong một bảng chỉ giữ tới khi đóng, thu hồi sau khi đánh dấu xác nhận trên thẻ; nhân viên đọc hai danh sách; người liên hệ của khách không có liên kết và trang không gọi API. `tests/browser_webhooks.py` với 2 hàm, đi hết bằng bàn phím ở 1440 px, 820 px và 390 px, sáng và tối: đỏ ở hai lần chạy đầu vì lỗi của phép thử, 2 đạt ở lần thứ ba; trên cây đã commit chạy cùng `tests/browser_influence.py`: 3 đạt. Bộ mặc định trên cây `9fa285f`: 1141 thu thập, 715 đạt, 426 bỏ qua, 0 lỗi, 43 subtest đạt (364,44 s), không đổi số. Ruff đạt; khóa runtime APPROVED, không có fingerprint mới. Ứng dụng báo lịch `enabled` 0, `paused` ở đầu lượt, lượt thứ năm liên tiếp, trong khi lượt vẫn tới
+nhả khóa lúc 23:51:53 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+
+=== Run 79 (AD-56d): AD-56 closes at L3 in the lab after two fixes of the webhook receiver found on re-run; the module document and the matrix row for mandatory row 5 are in the repository
+xác nhận lúc 2026-12-14 00:37:13
+git rev-parse HEAD: dee49853bcbc97e4f0836f81c2823704e0735d34
+backup/HEAD.txt:    dee49853bcbc97e4f0836f81c2823704e0735d34
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds dee49853bcbc97e4f0836f81c2823704e0735d34
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-56 started=2026-12-13T23:58:51 age=38 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+Lượt định kỳ 2026-12-13, 23:58 đến 00:36: `AD-56` (đóng), không gọi mô hình. Tài liệu module `docs/WEBHOOK-RECEIVER.md`, dòng bổ sung của ma trận cho dòng 5 và dòng 5 của `docs/AMC-THREAT-MODEL-STAGE3.md`; chạy lại hành trình Chromium thì đỏ một hàm: hai lỗi của bộ nhận tìm thấy và sửa, mỗi lỗi một phép thử hồi quy, hai fingerprint mới (`0c931a4d9456`, `d7e34236fe71`); commit `00baf8e`. `tests/test_webhooks.py` với 7 hàm: SQLite 4 đạt, 9 bỏ qua; PostgreSQL lab (`AMC_TEST_PG=1`) 11 đạt, 2 bỏ qua; hai hàm của `tests/browser_webhooks.py` đạt ở 3 lần chạy liên tiếp trên Chromium với SQLite; bộ mặc định trên SQLite trên cây `00baf8e`: 1145 thu thập, 716 đạt, 429 bỏ qua, 0 lỗi, 43 subtest đạt (369,15 s). Ứng dụng báo lịch `enabled` 0, `paused` ở đầu lượt, lượt thứ sáu liên tiếp, trong khi lượt vẫn tới
+nhả khóa lúc 00:37:14 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

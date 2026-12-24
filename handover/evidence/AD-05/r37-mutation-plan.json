@@ -1,0 +1,2 @@
+{"file": "app/campaign_operations.py", "after": "def apply_command(tenant_id, campaign_id, body, user, db, *, dispatched=False):",
+ "old": "if body.plan_id != plan[\"id\"]:", "new": "if False:  # mutation: any plan id is accepted, whatever its campaign"}

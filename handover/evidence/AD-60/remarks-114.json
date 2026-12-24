@@ -1,0 +1,26 @@
+{
+ "total": 7,
+ "edited": [
+  "R1",
+  "R3"
+ ],
+ "kept": [
+  "N1",
+  "N2",
+  "N3",
+  "R2",
+  "R4"
+ ],
+ "verdicts": {
+  "R1": "R1  ledger line 369, section 11 (not protected), risk row \"| Bộ test đầy đủ trên PostgreSQL mất khoảng 51 phút ... |\" - HOLDS: run 113 measured 3843,49 s pytest / 3857 s wall (about 64 minutes). EDIT in run 114: 51 -> 64 minutes, 3042 -> 3857 s with the earlier 3042 s kept, and the rerun of run 113 added to the mitigation cell.",
+  "R2": "R2  ledger line 17, section 0, «Lượt trước» row, \"Sổ đọc trọn bởi một tác tử chỉ đọc (520 dòng bọc)\" - true as a record of run 113 (the ledger had 520 wrapped lines at ec7f755); the row is replaced by the text of run 114 in this run. NO EDIT.",
+  "R3": "R3  ledger line 376, section 11 (not protected), risk row \"| Quy tắc hai giờ của khóa ... |\" - \"tác tử chỉ đọc đọc sổ ở nền\" is grammatical (the read-only agent + reads the ledger) but reads as a doubled word. EDIT in run 114: \"lúc chờ tác tử chỉ đọc đang đọc sổ ở nền\"; the 78-minute hold of run 113 added (no stall).",
+  "R4": "R4  ledger line 384, section 11, blocker row with 4 cells for 5 columns - known since the full read of run 108 (acknowledged in the checkpoint); which cell is missing is not known, so the row stays; owner item. NO EDIT.",
+  "N1": "N1  counters, ledger lines 30, 31, 35: locked 113 = progress 111 + failed 2 counts the review-only run 107 as progress; the ra-32 counter (14) does not count it - by the rule written in the third cell of its own row (\"review 8 không đổi số này\"). The «Việc kế» sentence \"sau tám lượt có khóa kể từ review lần thứ 12\" counts inclusive (runs 99 to 106). Two counters with the same words on two rules: reported to the owner as a wording observation. NO EDIT.",
+  "N2": "N2  ledger line 280, section 9, ra 32 #3 record \"1212 phút ... trung bình 38\" (1212 / 31 = 39,1) - a locked review record, listed as known since then. NO EDIT.",
+  "N3": "N3  «Kiểm thử» (line 403) and «Sàn test» (line 21) name runs 102, 109 and 110 by a time that differs from the «Kế tiếp» labels (02:43, 09:16, 10:31) - the wording class reported since run 106 (one run carrying several time labels). NO EDIT in this run; run 114 writes its own labels as \"lượt 114\" together with the lock time and the write time."
+ },
+ "source": "C:\\Users\\PC\\Documents\\Codex\\2026-11-23\\o\\outputs\\AMC-STRATEGY-PROVENANCE-01\\tmp\\r114-remarks.txt",
+ "report": "C:\\Users\\PC\\Documents\\Codex\\2026-11-23\\o\\outputs\\AMC-STRATEGY-PROVENANCE-01\\tmp\\r114-ledger-read.txt",
+ "memory": "Seven remarks of the reader, each located by command (r114_remarks.py -> r114-remarks.json, contexts r114-ctx-w.txt): two held and are edited in run 114 (risk row of section 11 with 51 minutes / 3042 s; the phrase reading as a doubled word in the risk row of the two-hour rule); five are history true when written, a known blocker row (4 cells for 5 columns) or a definition written in the counter's own cell."
+}

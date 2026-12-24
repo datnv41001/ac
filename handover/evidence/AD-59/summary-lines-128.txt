@@ -1,0 +1,12 @@
+Lượt 128 (AD-59n), hạng mục AD-59: LƯỢT ĐO của lần đóng — không đổi mã, không đổi tài liệu ngoài sổ và lưu trữ, không gọi mô hình, không có commit của hạng mục; cây sạch `b17a914` (bằng cây của sàn `b850d68`); 
+bộ PostgreSQL đầy đủ trên lab: 1319 thu thập, 1310 đạt, 3 lỗi (3 đã biết của AD-44, 0 mới), 6 bỏ qua, 43 subtest đạt (3006,11 s theo pytest, 3022 s theo đồng hồ, mã thoát 1); 
+hành trình trên nhánh lab: 37 tệp, 60 thu thập, 54 đạt, 4 bỏ qua, 2 lỗi (694,26 s); thư mục knowledge-browser-evidence chuyển ra khỏi gốc repo. 
+Bộ mặc định KHÔNG chạy lại (cây mã bằng cây của sàn); sàn giữ 1319/798/521/43; không fingerprint mới (kiểm đầu APPROVED, giữ `8102935b98cf` số 223); không migrate. 
+Mọi số lấy từ tệp số đo của lượt (closing-facts-128.json), Git hoặc log; không gõ tay.
+Commit ghi sổ: 253e07b 2026-12-18 06:01:53 +0700 — đứng trực tiếp trên ghi sổ của lượt 127 (`b17a914`), không có commit của hạng mục trong lượt này.
+Tác vụ 1 (ĐỎ) và tác vụ 2 (ĐỎ): log đỏ KHÔNG chép vào evidence (có thể giữ dòng xác thực của fixture của lab); bản tóm tắt đã che thay thế: AD-59n-redacted-pg-full-1.log-128.txt, redacted instead of pg-full-128.log (AD-59n-pg-full-1.log is red), AD-59n-redacted-journeys-lab-1.log-128.txt, redacted instead of journeys-lab-128.log (AD-59n-journeys-lab-1.log is red).
+Bản đọc trọn sổ của lượt 128 chạy trước khi lấy khóa (agent-128-read.txt: 426 dòng, 311,153 ký tự đối chiếu bằng wc/grep; dùng 8039997 token, 57 lần gọi mô hình, 78 lần dùng công cụ — đọc từ bản ghi ứng dụng); không tìm ra chỗ đếm sai mới.
+Một dòng mới ở lưu trữ phần A (nhật ký, sáu ô) và một dòng số đo ở phần D; không dòng quyết định, không dòng fingerprint, không dòng đính chính, không bài học.
+Nhả khóa: nhả khóa lúc 06:02:01 (giữ 3902 giây)
+Nhãn: LOCK_STARTED=2026-12-18T04:56:59 | WRITTEN=06:01 | RECORDS_COMMIT=253e07b | PREV=b17a914 | PG=1310/3/6/43 | JOURNEYS=54/2/4 | NEXT_RUN=129 | RUN=128 | LABEL=AD-59n | RELEASE=06:02:01 | HOLD_SECONDS=3902 | FLOOR=1319/798/521/43 | FLOOR_DELTA=0
+Bằng chứng chép vào evidence/AD-59 với số lượt 128: 24 tệp kể cả tệp này (tệp chứa token không chép; quét token trước mỗi lần chép); kiểm chéo 128: chạy bằng r128_spotcheck.py (kết quả ở spotcheck-128.txt).

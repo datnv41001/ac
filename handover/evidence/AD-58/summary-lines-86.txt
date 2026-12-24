@@ -1,0 +1,11 @@
+RUN 86 (AD-58g, item AD-58 CLOSED at L3 in lab): 424b4f4: #/contracts UI + browser_contracts.py (5/5 journeys, 18 screenshots 1440/820/390 light/dark), forward migration 004_quote_step_nobody.sql v4, docs/COMMERCIAL-QUOTES.md + AGY-03 rows.
+pre-lock: title: AMC — Chủ dự án sản phẩm tự động trên main cục bộ 15 phút 1 lần | enabled: 0 | status: paused | IDENTICAL | RESULT: APPROVED
+lock (masked copy): run lock: item=AD-58 started=2026-12-14T04:05:48 age=0 minutes
+model calls: model calls after: 0 (the model container amc-auto-model is not running in this run: 0 found and 0 running among the amc-auto containers besides amc-auto-pg, so no call was made or possible; measured at 04:24:20 at the end of the run) — before file mtime 04:01:18.
+item commit: 424b4f4 2026-12-14 04:16:31 Complete AD-58 (part-two contracts & annexes UI #/contracts, Chromium journeys, quote_step v4 trigger fix, and AGY-03 documentation): add app/static/contract-desk.{js,css} and #/contracts routing, tests/browser_contracts.py (1440/820/390 light/dark keyboard), forward migration 004_quote_step_nobody.sql rejecting wanted='nobody' in quote_step (amc_acl.quote_versions v4), update docs/COMMERCIAL-QUOTES.md and AGY-03 rows in IMPLEMENTATION_STATUS.md & PR9-TRACEABILITY.md | 17 files changed, 862 insertions(+), 42 deletions(-)
+tests: red before fix (quote_step lab 1 failed, browser_contracts 1 failed); after fix test_quotes+test_contracts SQLite 13/13 (15.93 s), lab 26/26 (51.39 s); Chromium journeys 5/5 (34.35 s, min contrast 6.923/8.849).
+default suite on tree `424b4f4`: tree 424b4f4 uncommitted=0 | started 2026-12-14 04:16:48 | 729 passed, 442 skipped, 43 subtests passed in 375.09s (0:06:15) | pytest exit=0 | ended 2026-12-14 04:23:12
+fingerprint: 1855f6266233 (204 keys), recorded before lab migrate (quote_versions=[1, 2, 3, 4]).
+records commit: b54fc51 2026-12-14 04:25:33 Record run 86: close AD-58 at L3 in lab on 424b4f4 (move sheet to archive E, DONE 22, quote_versions v4, fingerprint 1855f6266233, lesson 137) | numstat: docs/AMC-AUTO-DEV-ARCHIVE.md	0	33; docs/AMC-AUTO-DEV-LEDGER.md	42	18; docs/AMC-AUTO-DEV-LESSONS.md	0	1
+clock: lock 2026-12-14 04:05 (04:05:48), records 04:25, released 04:25:37 — held 20 minutes.
+counters [86, 85, 1, 12, 4, 20] (before [85, 84, 1, 12, 3, 19]); items 62, DONE 22 (AD-58 moved to archive E).

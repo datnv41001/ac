@@ -1,0 +1,21 @@
+tree aa8953a uncommitted=0 | eight mutations of the withdrawal path on the PostgreSQL lab, started 08:31:27
+mutation 1 (def withdraw_outcome(): the rival withdrawal before withdraw_outcome is no longer caught: pytest exit 1 | reverted: True | tree: [] | KILLED
+   E   sqlalchemy.exc.DBAPIError: (builtins.Exception) withdraw | E   AssertionError: (500, 'Internal Server Error') | E   assert 500 == 409 | E    +  where 500 = <Response [500 Internal Server Error]>.status_code
+mutation 2 (def withdraw_outcome(): a second withdrawal is no longer told from the first: pytest exit 1 | reverted: True | tree: [] | KILLED
+   E   AssertionError: The outcome takes no change | E   assert 'already withdrawn' in 'the outcome takes no change' | E   AssertionError: The outcome takes no change | E   assert 'already withdrawn' in 'the outcome takes no change'
+mutation 3 (def withdraw_outcome(): a reconciled outcome is no longer refused before the write (the database still refuses it, with another text): pytest exit 1 | reverted: True | tree: [] | KILLED
+   E   AssertionError: The outcome changed between the read and this write; read it again | E   assert 'reconciled' in 'the outcome changed between the read and this write; read it again' | E   AssertionError: The outcome changed between the read and this write; read it again | E   assert 'reconciled' in 'the outcome changed between the read and this write; read it again'
+mutation 4 (def withdraw_outcome(): the version read is no longer checked: pytest exit 1 | reverted: True | tree: [] | KILLED
+   E   AssertionError: (200, '{"id":"67d9f531-570d-44f8-9fbb-4fcb5a29263d","tenant_id":"e444b1df-73b9-4afc-a0d5-a1ed284f26f1","brief_id":"aac...d98-8dc7- | E   assert 200 == 409 | E   AssertionError: (200, '{"id":"cde6e668-eb67-44d8-8a96-a747cb7efe7c","tenant_id":"fbb13783-4f1c-4a36-8a9d-02a13de400c9","brief_id":"caa...f68-b4c4- | E   assert 200 == 409
+mutation 5 (def withdraw_outcome(): the withdrawal leaves an audit event of another name: pytest exit 1 | reverted: True | tree: [] | KILLED
+   E   AssertionError: assert [('influence....e3a024df6c5')] == [('influence....e3a024df6c5')] | E   AssertionError: assert [('influence....8ac647b1f0a')] == [('influence....8ac647b1f0a')]
+mutation 6 (def reconcile_outcome(): a receipt on a withdrawn outcome is no longer refused before the write (the database still refuses it, with another text): pytest exit 1 | reverted: True | tree: [] | KILLED
+   E   AssertionError: The outcome changed between the read and this write; read it again | E   assert 'withdrawn' in 'the outcome changed between the read and this write; read it again' | E   AssertionError: The outcome changed between the read and this write; read it again | E   assert 'withdrawn' in 'the outcome changed between the read and this write; read it again'
+mutation 7 (def outcome_view(): the view no longer shows the reason of the withdrawal: pytest exit 1 | reverted: True | tree: [] | KILLED
+   E   AssertionError: {"id":"1cc9dbd6-ccd9-4c08-9514-db5311b7e362","tenant_id":"6fe6585c-4d66-4e0e-ac96-c41a0aabbd2b","brief_id":"5c49bebf-af6e-4a38-b2f | E   assert (200, 'withdr...63dd', 2, ...) == (200, 'withdr...63dd', 2, ...) | E   AssertionError: {"id":"8a5a7045-6e10-41e7-b5da-5cfcdb053f87","tenant_id":"f76d99f4-fddb-4b33-afae-a7c31d5f9dd1","brief_id":"84fd6ce4-bcef-4e81-918 | E   assert (200, 'withdr...302c', 2, ...) == (200, 'withdr...302c', 2, ...)
+mutation 8 (def totals(): the summary no longer tells the two statuses apart: pytest exit 1 | reverted: True | tree: [] | KILLED
+   E   AssertionError: assert ({'count': 1,...s': 310, ...}) == ({'count': 0,...ons': 0, ...}) | E   AssertionError: assert ({'count': 1,...s': 310, ...}) == ({'count': 0,...ons': 0, ...})
+tree after the mutations: []
+RESULT: 8 of 8 mutations killed
+mutations exit=0
+ended 08:33:51

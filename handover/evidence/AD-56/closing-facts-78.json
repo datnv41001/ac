@@ -1,0 +1,159 @@
+{
+ "run": 78,
+ "at": "23:51",
+ "day": "13/12/2026",
+ "item": "AD-56",
+ "code": "9fa285f",
+ "first": "6818319",
+ "prev": "be31773",
+ "lock": "23:22:56",
+ "calls": {
+  "calls": {
+   "before": 0,
+   "after": 0,
+   "used": 0
+  }
+ },
+ "app": {
+  "enabled": 0,
+  "status": "paused",
+  "checked": "23:22"
+ },
+ "counters_before": [
+  77,
+  76,
+  1,
+  12,
+  3,
+  11
+ ],
+ "counters_after": [
+  78,
+  77,
+  1,
+  12,
+  4,
+  12
+ ],
+ "review": {
+  "run": 78,
+  "prev": 77,
+  "next_run": 79,
+  "review_no": 9,
+  "next_review_no": 10,
+  "next_review_run": 82,
+  "next_r32": 97,
+  "since8": 3,
+  "counters": [
+   77,
+   76,
+   1,
+   12,
+   3,
+   11
+  ]
+ },
+ "default": {
+  "line": "715 passed, 426 skipped, 43 subtests passed in 364.44s (0:06:04)",
+  "seconds": "364.44",
+  "exit": 0,
+  "passed": 715,
+  "skipped": 426,
+  "subtests": 43
+ },
+ "collected": 1141,
+ "journeys": {
+  "journey-attempt1": [
+   "2",
+   null,
+   null,
+   null,
+   "17.44"
+  ],
+  "journey-attempt2": [
+   "1",
+   "1",
+   null,
+   null,
+   "13.46"
+  ],
+  "journey-attempt3": [
+   null,
+   "2",
+   null,
+   null,
+   "9.41"
+  ],
+  "journey-worktree": [
+   null,
+   "2",
+   null,
+   null,
+   "9.65"
+  ],
+  "journey-worktree-2": [
+   null,
+   "2",
+   null,
+   null,
+   "10.11"
+  ],
+  "journeys-committed": [
+   null,
+   "3",
+   null,
+   null,
+   "20.26"
+  ]
+ },
+ "pictures": 18,
+ "browser": "159.0.8154.6",
+ "steps": {
+  "create_to_secret_ms": 31,
+  "reload_to_events_ms": 47,
+  "revoke_to_list_ms": 109
+ },
+ "ratio": 6.125,
+ "samples": 240,
+ "readings": 18,
+ "fingerprint": "93486ec4bc28",
+ "fingerprint_count": 195,
+ "items": {
+  "total": 62,
+  "done": 20,
+  "tally": {
+   "DONE": 20,
+   "OPEN": 38,
+   "BLOCKED-OWNER": 3,
+   "IN_PROGRESS": 1
+  }
+ },
+ "gap": 13,
+ "prev_release": "23:09:19",
+ "grown": {
+  "1": 0,
+  "2": 0,
+  "3": 0,
+  "4": 0,
+  "5": 0,
+  "6": 0,
+  "7": 0,
+  "8": 0,
+  "9": 0,
+  "10": 753,
+  "11": 704,
+  "12": 0,
+  "13": 0,
+  "14": 587,
+  "15": 577
+ },
+ "files": [
+  "app/static/app.js",
+  "app/static/index.html",
+  "app/static/interface-icons.svg",
+  "app/static/webhook-desk.css",
+  "app/static/webhook-desk.js",
+  "tests/browser_webhooks.py"
+ ],
+ "insertions": 513
+}

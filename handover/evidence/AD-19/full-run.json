@@ -1,0 +1,23 @@
+{
+ "tree": "3f627c5",
+ "uncommitted": 0,
+ "started": "14:29:54",
+ "ended": "15:20:36",
+ "wall_seconds": 3042,
+ "summary": "3 failed, 1123 passed, 4 skipped, 43 subtests passed in 3028.87s (0:50:28)",
+ "counts": {
+  "failed": 3,
+  "passed": 1123,
+  "skipped": 4,
+  "subtests": 43
+ },
+ "seconds": 3028.87,
+ "exit": 1,
+ "failed": [
+  "tests/test_business_authority_paths.py::test_compatible_business_writers_share_authority_and_revision[postgres]",
+  "tests/test_production_studios.py::test_restricted_production[False]",
+  "tests/test_production_studios.py::test_predecessor_can_still_serve_approved_v1"
+ ],
+ "slow": [],
+ "log_lines": 1133
+}

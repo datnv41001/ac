@@ -1,0 +1,70 @@
+{
+ "database_kind": "amc_test",
+ "role": "postgres",
+ "support_versions": [
+  1
+ ],
+ "commercial_versions": [
+  1
+ ],
+ "billing_versions": [
+  1
+ ],
+ "tables": [
+  [
+   "billing_plans",
+   true,
+   false
+  ],
+  [
+   "subscription_periods",
+   true,
+   true
+  ],
+  [
+   "subscriptions",
+   true,
+   true
+  ],
+  [
+   "work_grants",
+   true,
+   true
+  ]
+ ],
+ "policies": [
+  "billing_plan_read",
+  "subscription_add",
+  "subscription_change",
+  "subscription_period_add",
+  "subscription_period_change",
+  "subscription_period_read",
+  "subscription_read",
+  "work_grant_add",
+  "work_grant_read"
+ ],
+ "plans": [
+  [
+   "sandbox-starter",
+   30,
+   20
+  ],
+  [
+   "sandbox-team",
+   30,
+   100
+  ],
+  [
+   "sandbox-scale",
+   30,
+   500
+  ]
+ ],
+ "triggers": [
+  "subscription_period_first",
+  "subscription_period_step",
+  "subscription_step",
+  "work_grant_fixed",
+  "work_grant_open"
+ ]
+}

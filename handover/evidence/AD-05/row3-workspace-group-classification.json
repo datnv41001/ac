@@ -1,0 +1,68 @@
+{
+ "read_at_commit": "b911835",
+ "group": "workspace",
+ "fields": [
+  {
+   "route": "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/business-workspace/briefs",
+   "field": "selections",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/brief_knowledge.py pin: selectable(store) is Store.query(KnowledgeRevision), filtered by tenant, client and brand (and by visibility public or internal for non-approvers), with the id and the kinds of the slot; a revision of another scope or a hidden one gets 422 «Choose a visible item from this brand for the correct field». Tests: tests/test_workspace_identifier_scope.py (another tenant, sent twice with one key, no brief and no command record) and tests/test_brief_knowledge.py (another client of the same tenant, a restricted revision, a revision in the wrong slot)"
+  },
+  {
+   "route": "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/clarifications/approve",
+   "field": "proposal",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/c3_clarification.py approve: s.get(m.KnowledgeCommand, body.proposal), a Store.get scoped by tenant, client and brand (404); the claim, the offer and the four staged rows the receipt names are read with scoped gets as well. Test: tests/test_workspace_identifier_scope.py (a staged proposal of another tenant, sent twice with one key, the staged rows stay drafts)"
+  },
+  {
+   "route": "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/clarifications/approve",
+   "field": "qualification_revision",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/knowledge_authority.py change_state: store.get(m.KnowledgeRevision, command.qualification_revision), reached when an approver who is not the author approves a claim of a sensitive category; here the replacement claim of the unit correction. Test: tests/test_workspace_identifier_scope.py (a mandate of another tenant gets 404 on this route and on the knowledge event route; the mandate of the own scope passes the lookup). Closes the field left open at knowledge/revisions/<revision_id>/events after run 43"
+  },
+  {
+   "route": "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/business-desk/grants",
+   "field": "key",
+   "kind": "the caller's own command key",
+   "status": "reason",
+   "lookup": "app/knowledge_store.py Store.command looks the key up among the knowledge commands of this scope AND this actor (filter_by(actor=self.actor, key=payload.key)), so a key cannot select the record of another actor or scope; a replay returns the actor's own stored result or is refused with 409"
+  },
+  {
+   "route": "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/business-desk/grants",
+   "field": "subject",
+   "kind": "selects a record",
+   "status": "tested",
+   "lookup": "app/campaign_role_desk.py set_grant: db.get(Membership, {tenant_id, user_id}); to be enabled the subject must be a member of this tenant with an internal role (viewer, editor, admin, owner), 404 otherwise; on PostgreSQL the membership epoch comes from amc_acl.campaign_desk. Tests: tests/test_workspace_identifier_scope.py (a user of another tenant and a client viewer of this tenant, each sent twice with one key, the grant list unchanged) and tests/test_campaign_role_desk.py (a user of another customer gets 404). Disabling a grant for a former member stays accepted by design and grants nothing"
+  }
+ ],
+ "counts": {
+  "routes": 3,
+  "fields": 5,
+  "tested": 4,
+  "reason": 1,
+  "open": 0,
+  "routes_tested": 3,
+  "routes_reasoned": 0
+ },
+ "not_inventoried": [
+  {
+   "route": "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/business-workspace/briefs",
+   "field": "key",
+   "kind": "the caller's own command key",
+   "status": "reason",
+   "lookup": "not in the inventory: the Key type is 1 to 96 characters, not a 36-character Ref; the lookup is the same as for the grants key (the command record is looked up by tenant, client, brand or company scope, actor and key in app/business_workspace.py Workspace.command_record, and by scope and actor in app/knowledge_store.py Store.command)"
+  },
+  {
+   "route": "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/business-workspace/marketing/clarifications/approve",
+   "field": "key",
+   "kind": "the caller's own command key",
+   "status": "reason",
+   "lookup": "not in the inventory: the Key type is 1 to 96 characters, not a 36-character Ref; the lookup is the same as for the grants key (the command record is looked up by tenant, client, brand or company scope, actor and key in app/business_workspace.py Workspace.command_record, and by scope and actor in app/knowledge_store.py Store.command)"
+  }
+ ],
+ "tests": "tests/test_workspace_identifier_scope.py",
+ "closes_open_field": "knowledge/revisions/{revision_id}/events qualification_revision"
+}

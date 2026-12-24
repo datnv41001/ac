@@ -1,0 +1,217 @@
+##### (a) per-run facts of AD-60
+--- run 93
+run = 93
+item = 'AD-60'
+code = '7f27941'
+code_counts = {tables: 2, policies: 5, functions: 2, triggers: 2, routes: 7, excepts: 5, guards: 12, test_funcs: 6}
+sqlite = [5: None, '8', '10', …]
+lab = [5: None, '18', None, …]
+mutations = 5
+mutations_killed = 5
+fingerprint = 'a6e3d0530902'
+collected = 1200
+default = {passed: 742, skipped: 458, seconds: '722.56', exit: 0, subtests: 43, line: '742 passed, 458 skipped, 43 subtests passed in 722.56s', ended: '12:16'}
+lock = '11:31:07'
+at = '13:42'
+day = '14/12/2026'
+--- run 94
+run = 94
+item = 'AD-60'
+code = '08940d2'
+code_counts = {tables: 3, policies: 7, functions: 4, triggers: 5, guards: 14, routes: 6, excepts: 6, test_funcs: 10}
+sqlite = [5: None, '12', '14', …]
+lab = [5: None, '26', None, …]
+mutations = 6
+mutations_killed = 4
+new_test_funcs = 4
+fingerprint = '549535bc7415'
+collected = 1208
+default = {passed: 746, skipped: 462, seconds: '1296.41', exit: 0, subtests: 43, line: '746 passed, 462 skipped, 43 subtests passed in 1296.41s', ended: '15:10'}
+lock = '14:03:44'
+at = '15:16'
+day = '14/12/2026'
+--- run 95
+run = 95
+item = 'AD-60'
+code = '2d4fb97'
+code_counts = {tables: 3, policies: 7, functions: 4, triggers: 5, guards: 14, routes: 6, excepts: 4, test_funcs: 14}
+sqlite = [5: None, '16', '18', …]
+lab = [5: None, '34', None, …]
+mutations = 6
+mutations_killed = 6
+new_test_funcs = 4
+fingerprint = '84cea00c2f91'
+collected = 1216
+default = {passed: 750, skipped: 466, seconds: '730.63', exit: 0, subtests: 43, line: '750 passed, 466 skipped, 43 subtests passed in 730.63s', ended: '16:11'}
+lock = '15:23:58'
+at = '16:14'
+day = '14/12/2026'
+--- run 96
+run = 96
+item = 'AD-60'
+code = 'ecc2f15'
+code_counts = {tables: 1, policies: 3, functions: 5, triggers: 4, guards: 9, routes: 5, excepts: 3, test_funcs: 18}
+sqlite = [5: None, '21', '22', …]
+lab = [5: None, '42', None, …]
+mutations = 5
+mutations_killed = 5
+new_test_funcs = 4
+fingerprint = '5d17b08a3020'
+collected = 1224
+default = {passed: 754, skipped: 470, seconds: '745.82', exit: 0, subtests: 43, line: '754 passed, 470 skipped, 43 subtests passed in 745.82s', ended: '17:12'}
+lock = '16:22:46'
+at = '17:17'
+day = '14/12/2026'
+--- run 97
+run = 97
+item = 'AD-60'
+code = '26253da'
+code_counts = {tables: 1, policies: 3, functions: 3, triggers: 3, guards: 9, routes: 5, excepts: 2, test_funcs: 22}
+sqlite = [5: None, '25', '26', …]
+lab = [5: None, '50', None, …]
+mutations = 4
+mutations_killed = 4
+new_test_funcs = 4
+fingerprint = 'f10c9a788240'
+collected = 1232
+default = {passed: 758, skipped: 474, seconds: '632.42', exit: 0, subtests: 43, line: '758 passed, 474 skipped, 43 subtests passed in 632.42s', ended: '18:10'}
+lock = '17:31:59'
+at = '18:37'
+day = '14/12/2026'
+--- run 100
+run = 100
+item = 'AD-60'
+kind = 'page part one (no Python change)'
+code = '152d649'
+default = {line: '758 passed, 474 skipped, 43 subtests passed in 660.87s (0:11:00)', seconds: '660.87', exit: 0, passed: 758, skipped: 474, subtests: 43}
+journey = {red: [5: '1', None, None, …], last: [5: None, '1', None, …], evidence: [5: None, '1', None, …], old: [5: None, '1', None, …], runs: {1: [5: '1', None, None, …], 2: [5: '1', None, None, …], 3: [5: '1', None, None, …], 4: [5: '1', None, None, …], 5: [5: '1', None, None, …], 6: [5: '1', None, None, …], 7: [5: '1', None, None, …], 8: [5: None, '1', None, …]}}
+shots = 24
+readings = 24
+steps = {add_to_list_ms: 156, shortlist_to_list_ms: 62, stale_decide_to_list_ms: 94, decide_to_list_ms: 94, contacted_to_list_ms: 125}
+floor = [4: 1232, 758, 474, …]
+lock = '22:18:09'
+at = '22:52'
+day = '14/12/2026'
+--- run 101
+run = 101
+item = 'AD-60'
+kind = 'page part two (no Python change)'
+code = '1843293'
+default = {line: '758 passed, 474 skipped, 43 subtests passed in 518.98s (0:08:38)', seconds: '518.98', exit: 0, passed: 758, skipped: 474, subtests: 43}
+journey = {red: [5: '1', None, None, …], first: [5: None, '1', None, …], both: [5: None, '2', None, …], old: [5: None, '1', None, …], runs: {1: [5: '1', None, None, …], 2: [5: None, '1', None, …], 3: [5: '1', '1', None, …], 4: [5: None, '2', None, …]}}
+shots = 42
+readings = 18
+steps = {add_draft_to_card_ms: 94, scope_check_to_card_ms: 32, stale_revise_to_card_ms: 110}
+floor = [4: 1232, 758, 474, …]
+lock = '23:10:13'
+at = '23:31'
+day = '14/12/2026'
+page1 = '152d649'
+--- run 102
+run = 102
+item = 'AD-60'
+kind = 'page part three (no Python change), one repaired link, default suite below the floor by one (kno…
+code = '68762f4'
+default = {line: '1 failed, 757 passed, 474 skipped, 43 subtests passed in 782.49s (0:13:02)', seconds: '782.49', exit: 1, passed: 757, skipped: 474, subtests: 43}
+journey = {red: [5: '1', None, None, …], first: [5: None, '1', None, …], all: [5: None, '3', None, …], old: [5: None, '1', None, …], runs: {1: [5: None, '1', None, …], 2: [5: '1', '2', None, …], 2b-unpatched: [5: '1', '2', None, …], 3: [5: None, '3', None, …]}}
+shots = 60
+readings = 60
+steps = {add_line_to_card_ms: 141, stale_approval_to_card_ms: 141, approve_to_card_ms: 171}
+floor = [4: 1232, 758, 474, …]
+lock = '23:44:55'
+at = '02:43'
+day = '15/12/2026'
+page1 = '152d649'
+page2 = '1843293'
+--- run 105
+run = 105
+code = 'e7c2ee0'
+journeys = {red: {exit: 1, line: '1 failed in 15.18s', seconds: '15,18', passed: 0, failed: 1, skipped: 0}, first: {exit: 1, line: '1 failed in 7.16s', seconds: '7,16', passed: 0, failed: 1, skipped: 0}, solo: {exit: 0, line: '1 passed in 13.08s', seconds: '13,08', passed: 1, failed: 0, skipped: 0}, all: {exit: 0, line: '4 passed in 52.62s', seconds: '52,62', passed: 4, failed: 0, skipped: 0}, brief: {exit: 0, line: '1 passed in 17.02s', seconds: '17,02', passed: 1, failed: 0, skipped: 0}}
+steps = {add_task_to_card_ms: 109, stale_finish_to_card_ms: 141, finish_to_card_ms: 94}
+floor = [4: 1234, 759, 475, …]
+lock = 'started=2026-12-15T04:32:47'
+screens = {count: 12, pictures: 72, files: 4, browser: '159.0.8154.6', widths: [3: 1440, 820, 390], ratios: {light: 6.92, dark: 8.85}}
+suite = {line: '759 passed, 475 skipped, 43 subtests passed in 633.17s (0:10:33)', seconds: '633.17', exit: 0, passed: 759, skipped: 475, subtests: 43}
+--- run 106
+run = 106
+code = '0a26104'
+journeys = {red: {exit: 1, line: '1 failed in 12.69s', seconds: '12,69', passed: 0, failed: 1, skipped: 0}, green: {exit: 0, line: '1 passed in 14.23s', seconds: '14,23', passed: 1, failed: 0, skipped: 0}, all: {exit: 0, line: '5 passed in 64.88s (0:01:04)', seconds: '64,88', passed: 5, failed: 0, skipped: 0}, brief: {exit: 0, line: '1 passed in 16.90s', seconds: '16,90', passed: 1, failed: 0, skipped: 0}}
+steps = {add_outcome_to_card_ms: 109, reconcile_to_card_ms: 125, stale_reconcile_to_card_ms: 109}
+floor = [4: 1234, 759, 475, …]
+lock = 'started=2026-12-15T05:32:59'
+screens = {count: 12, pictures: 84, files: 5, browser: '159.0.8154.6', widths: [3: 1440, 820, 390], ratios: {light: 6.92, dark: 8.85}}
+suite = {line: '759 passed, 475 skipped, 43 subtests passed in 635.35s (0:10:35)', seconds: '635.35', exit: 0, passed: 759, skipped: 475, subtests: 43}
+--- run 108
+run = 108
+item = 'AD-60'
+kind = 'module document only (no code, no test)'
+fingerprint = {fingerprints: [1: '259476d9cfb0'], fingerprint_count: 214}
+counts = {routes_brief: 7, routes_execution: 29, policies: 35, triggers: 23, rls: 14, tests: 26, journeys: 6}
+doc = {names_ok: 228, names_total: 228, statements_ok: 17, statements_failed: 0, lines: 104, headings: [5: 'Hành trình và trạng thái', 'Lưu trữ và nâng cấp', 'API, giao diện và ma trận quyền', …], code: '6af8fca'}
+lock = 'started=2026-12-15T07:03:01'
+at = '07:29'
+day = '15/12/2026'
+--- run 109
+run = 109
+item = 'AD-60'
+kind = 'code of the withdrawal path (migration v7, route, tests)'
+code = 'aa8953a'
+fingerprint = 'eb3b1a83c3c1'
+default = {line: '761 passed, 477 skipped, 43 subtests passed in 2298.86s (0:38:18)', seconds: '2298.86', exit: 0, passed: 761, skipped: 477, subtests: 43}
+tests = {red: [5: '2', None, '2', …], sqlite_first: [5: '1', '25', '28', …], sqlite: [5: None, '26', '28', …], lab_first: [5: '2', '52', None, …], lab: [5: None, '54', None, …], mutations: [2: 8, 8], functions: 24, routes: 30, varchar: 15}
+floor = [4: 1238, 761, 477, …]
+lock = 'started=2026-12-15T07:58:15'
+at = '09:16'
+day = '15/12/2026'
+--- run 110
+run = 110
+item = 'AD-60'
+kind = 'page button and journey step (no migration, no fingerprint)'
+code = '4161326'
+default = {line: '761 passed, 477 skipped, 43 subtests passed in 1045.40s (0:17:25)', seconds: '1045.40', exit: 0, passed: 761, skipped: 477, subtests: 43}
+tests = {red: [5: '1', None, None, …], journey: [5: None, '1', None, …], all: [5: None, '5', None, …], brief: [5: None, '1', None, …], pictures: 90, timing: {add_outcome_to_card_ms: 218, reconcile_to_card_ms: 250, stale_reconcile_to_card_ms: 172, withdraw_to_card_ms: 235, stale_withdraw_to_card_ms: 157}, page: {page_withdraw: 1, page_part: 1, page_withdrawn: 1, test_steps: 1, test_timing_keys: 1}}
+floor = [4: 1238, 761, 477, …]
+lock = 'started=2026-12-15T09:42:08'
+at = '10:31'
+day = '15/12/2026'
+--- run 111
+run = 111
+item = 'AD-60'
+kind = 'module document updated for the withdrawal path (no code, no test)'
+code = '2932153'
+fingerprint = {fingerprints: [1: 'eb3b1a83c3c1'], fingerprint_count: 216}
+counts = {routes_brief: 7, routes_execution: 30, policies: 35, triggers: 23, rls: 14, tests_brief: 4, tests_execution: 24, tests: 28, journeys: 6, replaced: [2: 'influence_outcome_fixed', 'influence_outcome_reconcile'], shape_rows: 39, shape_open: 0}
+doc = {names_ok: 247, names_total: 247, statements_ok: 26, statements_failed: 0, lines: 106, headings: [5: 'Hành trình và trạng thái', 'Lưu trữ và nâng cấp', 'API, giao diện và ma trận quyền', …], code: '2932153'}
+floor = [4: 1238, 761, 477, …]
+lock = 'started=2026-12-15T11:01:07'
+at = '11:43'
+day = '15/12/2026'
+--- run 112
+run = 112
+item = 'AD-60'
+kind = 'status line of two status documents at its true level (no code, no test)'
+code = 'e781faa'
+lab = [6: 18, 26, 34, …]
+counts = {shape_impl: 77, shape_pr9: 124, shape_open: 0, names: 28, statements: 17, code_counts: [7: 7, 30, 14, …]}
+doc = {names_ok: 28, names_total: 28, statements_ok: 17, statements_failed: 0, code: 'e781faa'}
+floor = [4: 1238, 761, 477, …]
+lock = 'started=2026-12-15T13:39:55'
+at = '13:41'
+day = '15/12/2026'
+##### (b) ledger line 375 (risk row MKT-14)
+[202/1] | MKT-14 ở sandbox (AD-09, lượt 12:04): «bàn giao» của brief chỉ là một lượt chuyển trạng thái của module, chưa nối vào đường bàn giao bản giao hay đường điều phối thật; người duyệt là người liên hệ của khách trong tenant, tenant không có người liên hệ của khách thì chưa có ai duyệt; chưa có bước duyệt nội bộ của agency; giao diện có từ lượt 14:04; hạng mục AD-09 đóng ở mức L3 trong lab, phần ngoài tín hiệu nghiệm thu của module cần hạng mục riêng, nay là `AD-60` (đang làm: mã phần một, danh sách nghiên cứu và danh sách chọn với kết quả `contacted` rồi `agreed`/`declined` ghi trên brief đã bàn giao, ở `7f27941` từ lượt 13:42 ngày 14/12/2026; mã phần hai, bản thảo với kiểm «giữ đúng phạm vi» bằng quy tắc và dấu «đã kiểm», ở `08940d2` từ lượt 15:16 ngày 14/12/2026; mã phần ba, hồ sơ thỏa thuận với lần duyệt của khách theo số bản và digest, ở `2d4fb97` từ lượt 16:14 ngày 14/12/2026; mã phần bốn, việc của sự kiện với hạn mang múi giờ và «quá hạn» tính lúc đọc, ở `ecc2f15` từ lượt 17:17 ngày 14/12/2026; mã phần năm, đo lường với nguồn và ngày, đối soát bằng digest biên lai, tổng hợp tính lúc đọc, ở `26253da` từ lượt 18:37 ngày 14/12/2026; giao diện phần một đến phần năm của trang `#/influence` ở `152d649`, `1843293`, `68762f4`, `e7c2ee0` và `0a26104` (trang đọc cả năm phần đã có mã và lối rút lại: mã lối rút lại ở `aa8953a`, nút «Rút lại» ở `4161326`, tài liệu module ở `2932153`); quyết định của khách gắn với digest của nội dung, gửi lại một quyết định không ghi gì, quyết định ở l
+[202/2] ưu trữ phần B) | Người đọc «đã bàn giao» của brief thành bản giao thật đã đi; tenant in-house đọc module là dùng được ngay | Vòng tự động; chủ dự án quyết ai duyệt ở tenant in-house, có cần bước duyệt nội bộ không | Mở từ lượt 11:22 ngày 13/12/2026 |
+##### (c) «Milestone» row: places naming AD-60 or AD-59
+Milestone row len 6696
+##### (d) «Lịch» row
+| Lịch | Lời gọi vẫn trùng khít với bản sao (lần kiểm gần nhất 15/12/2026 lúc 13:58). Ứng dụng báo `enabled` 1, trạng thái `active` ở đầu lượt 112 và lượt 113 (lượt 113 mở lúc 13:58, 16 phút sau khi lượt 112 nhả khóa lúc 13:41:33), lượt thứ hai mươi lăm liên tiếp báo hoạt động trở lại. Một trăm mười ba lượt định kỳ có khóa tính đến lượt này; trong đó một trăm mười một lượt có tiến triển và hai lượt có khóa mà không ra kết quả kiểm chứng (lượt 13:13 ngày 13/12/2026 và lượt 21:27 ngày 14/12/2026); hai mươi bảy lượt không có khóa; review 8 gần nhất ở đầu lượt 06:26 ngày 15/12/2026 (lần thứ 13), lần thứ 14 mở ở đầu lượt 115 (mỗi lượt thất bại hoặc không có khóa dời thêm một lượt); lần rà 32 gần nhất ở đầu lượt 22:04 ngày 14/12/2026 (lần thứ ba), lần kế ở đầu lượt 131 (mỗi lượt thất bại hoặc không có khóa dời thêm một lượt) |
+##### (e) «Ké tiếp» row: len 13376; last 700 chars
+nh đạt, bộ mặc định đạt, sàn không đổi số; Lượt 111 (11:43): tài liệu module `docs/INFLUENCE-OPERATIONS.md` cho lối rút lại (`2932153`; 247/247 tên đối chiếu với mã bằng script, 26 khẳng định đạt), không đổi mã, không chạy test; Lượt 112 (13:41): dòng MKT-14 của `docs/IMPLEMENTATION_STATUS.md` và `docs/PR9-TRACEABILITY.md` (`e781faa`; 28/28 tên đối chiếu với mã bằng script, 17 khẳng định đạt), không đổi mã, không chạy test; Lượt 113 (15:15): đo hai nhánh của lần đóng `AD-60` (bộ PostgreSQL đầy đủ 1229 đạt, 3 lỗi, 6 bỏ qua; hành trình trên nhánh lab 49 đạt, 4 bỏ qua, 3 lỗi (cả 3 là kiểm độ tương phản trong audit tiếp cận; tên ở dòng «Sàn test» và ở mục 11)), không đổi mã, không đổi tài liệu |
+##### (f) item row AD-60
+[210/1] | AD-60 | 3 · MKT-14, phần ngoài tín hiệu nghiệm thu: nghiên cứu và chọn KOL, media list, thông cáo báo chí, thư liên hệ, mẫu phát ngôn và kiểm «giữ đúng phạm vi», hợp đồng, giá và thù lao KOL, hậu cần sự kiện, đo lường; nối lượt «bàn giao» của brief vào đường bàn giao hay đường điều phối thật | Mỗi phần có phép thử và trang cho đúng người nhận khi bắt đầu; mở ở lượt 15:21 ngày 13/12/2026 khi kết thúc giai đoạn bốn module, theo quy tắc ở mục 9. Mở bằng phiếu 15 trường ở mục 8 ở lượt 92 (11:12 ngày 14/12/2026), trước khi viết mã; năm phần: nghiên cứu và danh sách chọn; bản thảo với kiểm «giữ đúng phạm vi»; hồ sơ quyền, hợp đồng, giá và thù lao; hậu cần sự kiện; đo lường; lượt bàn giao của brief mở pha thực thi; quyết định thiết kế ở lưu trữ phần B; lượt 93: mã phần một (nghiên cứu và danh sách chọn `influence_prospects`, `influence_prospect_decisions`, migration v2, 6 hàm phép thử, 5/5 đột biến, `7f27941`); lượt 94: mã phần hai (bản thảo `influence_drafts`, `influence_draft_revisions`, `influence_scope_checks`, kiểm «giữ đúng phạm vi» bằng quy tắc, dấu «đã kiểm», migration v3, 4 hàm phép thử, 4/6 đột biến ở lượt 94 rồi 6/6 ở lượt 95, `08940d2`); lượt 95: mã phần ba (hồ sơ thỏa thuận `influence_agreements`, `influence_agreement_revisions`, `influence_agreement_approvals`, hợp đồng `drafted` → `sent_outside` → `signed`, migration v4, 4 hàm phép thử, 4/4 đột biến riêng của phần ba (lần chạy của lượt 95 gồm sáu: bốn của phần ba, hai của phần hai chạy lại), `2d4fb97`); lượt 96: mã 
+[210/2] phần bốn (việc của sự kiện `influence_event_tasks`, hạn mang múi giờ, người phụ trách, `todo` → `done`, «quá hạn» tính lúc đọc, migration v5, 4 hàm phép thử, 5/5 đột biến, `ecc2f15`); lượt 97: mã phần năm (đo lường `influence_outcomes`, `declared` → `reconciled` với digest biên lai, tổng hợp tính lúc đọc, migration v6, 4 hàm phép thử, 4/4 đột biến, `26253da`); giao diện phần một ở `152d649`, phần hai ở `1843293`, phần ba ở `68762f4` (lượt 02:43 ngày 15/12/2026: khối hồ sơ thỏa thuận trong panel thực thi, ba hành trình Chromium 3 đạt), phần bốn ở `e7c2ee0` (lượt 04:54 ngày 15/12/2026: khối việc của sự kiện trong panel thực thi, bốn hành trình Chromium 4 đạt), phần năm ở `0a26104` (lượt 05:56 ngày 15/12/2026: khối đo lường kết quả trong panel thực thi, năm hành trình Chromium 5 đạt); tài liệu module `docs/INFLUENCE-OPERATIONS.md` ở `6af8fca` (lượt 07:29 ngày 15/12/2026: 228/228 tên đối chiếu với mã bằng script, ghi cho cả `AD-09` và `AD-60`); mã lối rút lại ở `aa8953a` (lượt 09:16 ngày 15/12/2026: SQLite 26 đạt 28 bỏ qua, PostgreSQL lab 54 đạt, 8/8 đột biến, migration v7); nút «Rút lại» của trang ở `4161326` (lượt 10:31 ngày 15/12/2026: hành trình đo lường đạt, năm hành trình đạt); tài liệu module `docs/INFLUENCE-OPERATIONS.md` cho lối rút lại ở `2932153` (lượt 11:43 ngày 15/12/2026: 247/247 tên đối chiếu với mã bằng script, 26 khẳng định đạt); dòng MKT-14 ở `docs/IMPLEMENTATION_STATUS.md` và `docs/PR9-TRACEABILITY.md` ở `e781faa` (lượt 13:41 ngày 15/12/2026: 28/28 tên đối chiế
+[210/3] u với mã bằng script, 17 khẳng định đạt); lượt 15:15 ngày 15/12/2026: bộ PostgreSQL đầy đủ 1229 đạt, 3 lỗi đã biết, 6 bỏ qua; hành trình trên nhánh lab 49 đạt, 4 bỏ qua, 3 lỗi (cả 3 là kiểm độ tương phản trong audit tiếp cận; tên ở dòng «Sàn test» và ở mục 11); còn đóng L3 | IN_PROGRESS |
+##### (g) M3 paragraph: len 1616; last 118 chars from «việc hiện tại là AD-60» minus 40
+trong lab ở lượt 10:37 ngày 14/12/2026; việc hiện tại là AD-60 (phần ngoài tín hiệu nghiệm thu của MKT-14), rồi AD-59.
+##### (h) «Giai đoạn» row: len 1130
+ 1123 đạt, 3 lỗi, 4 bỏ qua; báo cáo ở lưu trữ phần A); AD-19 đóng ở mức L3 trong lab ở lượt 22:09 ngày 13/12/2026; AD-56 (bộ nhận webhook đầu tiên trong sandbox) đóng ở mức L3 trong lab ở lượt 00:36 ngày 14/12/2026; AD-58 (biểu giá, báo giá, đơn hàng, hợp đồng và phụ lục trong sandbox của AGY-03) đóng ở mức L3 trong lab ở lượt 04:25 ngày 14/12/2026; `AD-57` (trung tâm trợ giúp, phiếu hỗ trợ nối sự cố và cờ tính năng trong sandbox của SAA-09) đóng ở mức L3 trong lab ở lượt 10:37 ngày 14/12/2026; việc hiện tại là AD-60, rồi AD-59; phần còn lại của M2 chờ chủ dự án) |

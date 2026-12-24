@@ -1,0 +1,17 @@
+E                                                                        [100%]
+=================================== ERRORS ====================================
+_ ERROR at setup of test_staff_declare_outcomes_and_reconcile_one_with_a_receipt_from_the_page[sqlite] _
+tests\agency_fixtures.py:104: in agency
+    owner, alice, bob = [account(api, name) for name in ("Agency", "ReaderA", "ReaderB")]
+                         ^^^^^^^^^^^^^^^^^^
+tests\agency_fixtures.py:62: in account
+    info = start_registration(api, **body)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\identity_fixtures.py:43: in start_registration
+    registered = api.post("/api/auth/register", json={**body, **workspace})
+                 ^^^^^^^^
+E   AttributeError: 'str' object has no attribute 'post'
+=========================== short test summary info ===========================
+ERROR tests/browser_influence_execution.py::test_staff_declare_outcomes_and_reconcile_one_with_a_receipt_from_the_page[sqlite]
+1 error in 0.90s
+pytest exit=1

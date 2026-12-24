@@ -1,0 +1,96 @@
+TURN_STARTED_UTC=2026-12-18T00:02:37.745Z
+MAIN_TURNS=3
+MAIN_TOKENS=54968331
+MAIN_AS_OF_UTC=2026-12-18T02:24:48.652Z
+MAIN_REQUESTS=216
+MAIN_TOOL_CALLS=323
+MAIN_COMPACTIONS=2
+MAIN_SUBAGENTS_STARTED=4
+MAIN_TURN_1_STARTED_UTC=2026-12-18T00:02:37.745Z
+MAIN_TURN_1_LAST_UTC=2026-12-18T01:12:06.951Z
+MAIN_TURN_1_TOKENS=35537931
+MAIN_TURN_2_STARTED_UTC=2026-12-18T01:12:14.881Z
+MAIN_TURN_2_LAST_UTC=2026-12-18T01:31:22.799Z
+MAIN_TURN_2_TOKENS=14045680
+MAIN_TURN_3_STARTED_UTC=2026-12-18T01:31:35.504Z
+MAIN_TURN_3_LAST_UTC=2026-12-18T02:24:48.652Z
+MAIN_TURN_3_TOKENS=5384720
+READER_TOKENS=8980788
+READER_TOOL_USES=94
+READER_MS=778387
+READER_FIRST_UTC=2026-12-18T00:07:48.341Z
+READER_LAST_UTC=2026-12-18T00:20:47.511Z
+READER_INPUT=8898899
+READER_CACHE_READ=8639296
+READER_OUTPUT=81889
+READER_REQUESTS=63
+FACTS_TOKENS=7742074
+FACTS_TOOL_USES=87
+FACTS_MS=631936
+FACTS_FIRST_UTC=2026-12-18T00:07:48.342Z
+FACTS_LAST_UTC=2026-12-18T00:18:21.164Z
+PARTIAL_FACTS_TOKENS=272803
+PARTIAL_FACTS_REQUESTS=1
+PARTIAL_FACTS_INPUT=248655
+PARTIAL_FACTS_OUTPUT=24148
+PARTIAL_FACTS_CACHE_READ=244672
+DOCS_TOKENS=11497052
+DOCS_S1_TOOL_USES=64
+DOCS_S1_MS=1037636
+DOCS_S1_FIRST_UTC=2026-12-18T00:21:24.025Z
+DOCS_S1_LAST_UTC=2026-12-18T00:33:59.875Z
+PARTIAL_DOCS_S1_TOKENS=6593653
+PARTIAL_DOCS_S1_REQUESTS=53
+PARTIAL_DOCS_S1_INPUT=6501805
+PARTIAL_DOCS_S1_OUTPUT=91848
+PARTIAL_DOCS_S1_CACHE_READ=6392256
+DOCS_S2_TOOL_USES=25
+DOCS_S2_MS=285202
+DOCS_S2_FIRST_UTC=2026-12-18T00:38:07.679Z
+DOCS_S2_LAST_UTC=2026-12-18T00:42:23.755Z
+DOCS_S2_INPUT=4617609
+DOCS_S2_CACHE_READ=4589696
+DOCS_S2_OUTPUT=17118
+DOCS_S2_REQUESTS=26
+RECORDS_TOKENS=40960839
+RECORDS_TOOL_USES=211
+RECORDS_MS=3220462
+RECORDS_FIRST_UTC=2026-12-18T00:23:32.997Z
+RECORDS_LAST_UTC=2026-12-18T01:17:09.152Z
+RECORDS_INPUT=40802881
+RECORDS_CACHE_READ=40409344
+RECORDS_OUTPUT=157958
+RECORDS_REQUESTS=140
+SUBAGENT_TOKENS=69180753
+SUBAGENT_REQUESTS=229
+SUBAGENT_TOOL_USES=481
+
+Usage of the agents of AMC run 129, measured after the release from the application's own records (tool tmp/r129m_usage_evidence.py).
+No id is written here. «tokens» is the application's totalTokens of a model request (input + output; the input counts the cached
+input tokens too). The sums per request of the model-io rollout files equal the numbers of the application's completion events
+and of the agent folders' metadata (asserted by the tool): cross-checked, not copied from a notification.
+
+Main session (the application log: the cumulative token counter of its model requests; the counter RESTARTS AT EVERY TURN, so the
+run is the sum of the last counter value of each of its 3 turn(s); the first turn is the arrival of the prompt at
+The turns of a run are counted from the first turn.started after the release of the run before; when the post-release work of the
+run before spilled into a turn of its own, that turn is counted HERE (the rule is stated, never corrected per run):
+2026-12-18 00:02:37.745 Z, the later turns were opened by later prompts and notifications delivered to the session while the run went on):
+  54968331 tokens as of 2026-12-18 02:24:48.652 Z (the last turn goes on while this file is written and reported),
+  turn 1: 35537931 tokens (started 2026-12-18 00:02:37.745 Z, last request 2026-12-18 01:12:06.951 Z)
+  turn 2: 14045680 tokens (started 2026-12-18 01:12:14.881 Z, last request 2026-12-18 01:31:22.799 Z)
+  turn 3: 5384720 tokens (started 2026-12-18 01:31:35.504 Z, last request 2026-12-18 02:24:48.652 Z)
+  216 model requests, 323 tool calls (4 of them launched the subagents),
+  2 automatic context compactions.
+
+reader agent, one session (2026-12-18 00:07:48.341 Z to 2026-12-18 00:20:47.511 Z): 8980788 tokens = input 8898899 (cache read 8639296) + output 81889; 63 model requests; 94 tool uses; 778387 ms.
+
+facts agent, one session (2026-12-18 00:07:48.342 Z to 2026-12-18 00:18:21.164 Z): 7742074 tokens (a PARTIAL per-request record of this agent — the file held only its last request when it was measured — is kept apart; this is the completion event of the application log, cross-checked with the folder's metadata); 87 tool uses; 631936 ms.
+
+docs agent, session 1 of 2 (2026-12-18 00:21:24.025 Z to 2026-12-18 00:33:59.875 Z): 6862325 tokens (a PARTIAL per-request record of this agent — the file held only its last request when it was measured — is kept apart; this is the completion event of the application log, cross-checked with the folder's metadata); 64 tool uses; 1037636 ms.
+docs agent, session 2 of 2 (2026-12-18 00:38:07.679 Z to 2026-12-18 00:42:23.755 Z): 4634727 tokens = input 4617609 (cache read 4589696) + output 17118; 26 model requests; 25 tool uses; 285202 ms.
+  The sessions of the docs agent are separate sums (the agent folder keeps the LAST session only).
+
+records agent, one session (2026-12-18 00:23:32.997 Z to 2026-12-18 01:17:09.152 Z): 40960839 tokens = input 40802881 (cache read 40409344) + output 157958; 140 model requests; 211 tool uses; 3220462 ms.
+
+Subagents together: 69180753 tokens, 229 model requests, 481 tool uses.
+Model calls of the PRODUCT (amc-auto-model): none in this run (closing-facts-129.json).

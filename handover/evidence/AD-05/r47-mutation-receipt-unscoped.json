@@ -1,0 +1,6 @@
+{
+ "file": "app/business_knowledge.py",
+ "after": "def authorize(",
+ "old": "receipt = s.get(m.KnowledgeCommand, body.previous_receipt)",
+ "new": "receipt = s.db.query(m.KnowledgeCommand).filter(m.KnowledgeCommand.id == body.previous_receipt).scalar() or missing()"
+}

@@ -1,0 +1,24 @@
+hash flow of run 109 (evidence/AD-60 is shared by the runs of the item; each pass = r109_hash_flow.py <evidence dir> <tmp dir>, output kept in tmp)
+pass 2 stopped on its own assertion (no new name to list at that moment: `assert names and …`); its output is kept below as it came.
+
+===== r109-hash-flow-1.out =====
+before: 719 listed | changed: ['close-receipt.txt'] | absent: [] | verify file already listed: False
+listed now: 50 names | {'added': 49, 'updated': 1, 'kept': 0}
+final: 769 listed | changed: [] | absent: []
+RESULT: listing holds 769 files, none changed, none absent; 50 names written this run
+
+===== r109-hash-flow-2.out =====
+before: 769 listed | changed: [] | absent: [] | verify file already listed: True
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r109_hash_flow.py", line 37, in <module>
+    assert names and len(set(names)) == len(names) and all(" " not in n and "\r" not in n for n in names), names[:5]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: []
+
+===== r109-hash-flow-3.out =====
+before: 769 listed | changed: [] | absent: [] | verify file already listed: True
+listed now: 1 names | {'added': 1, 'updated': 0, 'kept': 0}
+final: 770 listed | changed: [] | absent: []
+RESULT: listing holds 770 files, none changed, none absent; 1 names written this run
+
+This file was written after pass 3 and is listed by the pass that follows it; the final verification is r41_hashes.py without arguments.

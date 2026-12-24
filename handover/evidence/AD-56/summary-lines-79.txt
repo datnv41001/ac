@@ -1,0 +1,91 @@
+PRE-LOCK CHECKS (read-only), THEN THE LOCK
+AD-56d-prelock.log: 2026-12-13 23:58:40 | branch main HEAD b2528be | ## main...origin/main [ahead 196] | b2528be Record run 78: the webhook page of AD-56 with its Chromium journey | 9fa285f Add the webhook page for staff: endpoints with the secret shown once, the events received, r | be31773 Record run 77: the webhook receiver of AD-56 has its code, its ledger and its tests | 6818319 Add the first webhook receiver of the sandbox with its ledger and tests | c0a29bb Record run 76: open AD-56 with its fifteen-field sheet before any code | porcelain lines: 0 | ENVFILE present (816 bytes) | Python 3.12.16 | title: AMC — Chủ dự án sản phẩm tự động trên main cục bộ 15 phút 1 lần | enabled: 0 | status: paused | IDENTICAL | check exit=0 | status exit=0 lines=1 | run lock: none | python process: 27948 C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-MAIN-RUNTIME-QUAL\python\python.exe scripts/auto_lab.py run-status --env-file C:/Users/PC/Documents/Codex/2026-11-23/o/output | 23:58:41
+AD-56d-lock.txt: run lock: item=AD-56 started=2026-12-13T23:58:51 age=0 minutes
+AD-56d-model-before.txt: model calls after: 0 (the model container amc-auto-model is not running in this run: 0 found and 0 running among the amc-auto containers bes
+AD-56d-model-after.txt: model calls after: 0 (the model container amc-auto-model is not running in this run: 0 found and 0 running among the amc-auto containers bes
+
+THE TESTS OF THE RECEIVER AT THE HEAD OF THE RUN (the same code as run 78)
+AD-56d-webhooks-sqlite.log: 3 passed, 6 skipped in 5.56s
+AD-56d-webhooks-lab.log: 8 passed, 1 skipped in 16.87s
+skip reasons on SQLite (AD-56d-webhooks-sqlite-rs.log): SKIPPED [1] tests\test_webhooks.py:86: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests | SKIPPED [1] tests\test_webhooks.py:153: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests | SKIPPED [1] tests\test_webhooks.py:178: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests | SKIPPED [1] tests\test_webhooks.py:222: Row policies and the receiver's proof exist on PostgreSQL only | SKIPPED [1] tests\test_webhooks.py:211: Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests | SKIPPED [1] tests\test_webhooks.py:280: Real version table and startup check required
+
+THE JOURNEY tests/browser_webhooks.py ON THE TREE b2528be (1 failed), THEN THREE RUNS AFTER THE TWO FIXES
+AD-56d-browser.log: tree b2528be uncommitted=1 | 1 failed, 1 passed in 8.97s | pytest exit=1
+AD-56d-browser2.log: tree b2528be uncommitted=5 | 2 passed in 11.01s | pytest exit=0
+AD-56d-browser3.log: tree b2528be uncommitted=5 | 2 passed in 10.44s | pytest exit=0
+AD-56d-browser4.log: tree b2528be uncommitted=5 | 2 passed in 9.48s | pytest exit=0
+AD-56d-browser.log, the assertion: E     At index 1 diff: 'Đăng bài · sandbox-ad' != 'Thư · sandbox-ad'
+what the first run showed: at index 1 of the list of events the page held the posting where the journey expects the mail; the list is ordered by the stamp and then by the random id, and two deliveries in a row can carry the same stamp
+
+THE CLOCK THE RECEIVER READS ON THIS MACHINE (AD-56d-clock.log)
+calls 834429 distinct 57 in 0.2 s | steps between distinct values (s): smallest 0.000503000 median 0.002002000 largest 0.010134000 | python 3.12.16 | platform win32
+
+FIX 1: THE STAMP OF EACH EVENT MOVES PAST THE NEWEST ONE OF ITS ENDPOINT. RED FIRST, THEN THE RUNTIME LOCK, THEN GREEN
+AD-56d-order-red-sqlite.log: 1 failed, 1 skipped in 1.39s | pytest exit=1
+AD-56d-order-red-lab.log: 2 failed in 3.95s | pytest exit=1
+AD-56d-order-red-sqlite.log, the assertion: E   assert ['aaaaaaaaaaa...bbbbbbbbbbbb'] == ['bbbbbbbbbbb...aaaaaaaaaaaa']
+AD-56d-lock-check-1.log: already recorded           : False | RESULT: APPROVABLE
+AD-56d-lock-append.log: already recorded           : False | RESULT: APPROVABLE | already recorded           : True | RESULT: APPROVED
+AD-56d-lock-check-2.log: already recorded           : True | RESULT: APPROVED
+FIX 2: THE RACE BRANCH NAMES THE ENDPOINT BY VALUES READ BEFORE ITS WRITE AND READS THE ANSWER BEFORE THE COMMIT. RED FIRST (PostgreSQL only), THEN THE RUNTIME LOCK, THEN GREEN
+AD-56d-race-red-lab.log: 1 failed, 1 skipped in 3.75s | pytest exit=1 | ObjectDeletedError in the server tracebacks: 4 lines
+AD-56d-lock-check-3.log: already recorded           : False | RESULT: APPROVABLE
+AD-56d-lock-append-2.log: already recorded           : False | RESULT: APPROVABLE | already recorded           : True | RESULT: APPROVED
+AD-56d-lock-check-4.log: already recorded           : True | RESULT: APPROVED
+
+THE WHOLE FILE AFTER EACH CHANGE (each red of the test itself keeps its own line)
+AD-56d-webhooks2-sqlite.log: 4 passed, 7 skipped in 6.49s
+AD-56d-webhooks2-lab.log: 1 failed, 9 passed, 1 skipped in 19.94s | the test pinned constant ids and met the rows its own red run had left in the lab database: psycopg.errors.UniqueViolation: duplicate key value violates unique constraint "webhook_events_pkey" | sqlalchemy.exc.IntegrityError: (psycopg.errors.UniqueViol
+AD-56d-webhooks3-sqlite.log: 1 failed, 3 passed, 9 skipped in 7.60s | AD-56d-webhooks3-lab.log: 2 failed, 9 passed, 2 skipped in 24.33s | the test read ids from a list it had emptied (IndexError), a red of the test itself
+AD-56d-webhooks4-sqlite.log: 4 passed, 9 skipped in 7.66s | AD-56d-webhooks4-lab.log: 11 passed, 2 skipped in 23.43s
+AD-56d-reading-sqlite.log: 2 passed in 0.13s | AD-56d-reading-lab.log: 2 passed in 0.06s
+AD-56d-ruff.log: All checks passed!
+
+THE DEFAULT SUITE ON THE COMMITTED TREE (the item commit 00baf8e was made before the suite started; the ledger alone was uncommitted, holding two notes of the sheet written before each code change)
+AD-56d-default.log:
+tree 00baf8e uncommitted=1
+uncommitted files:  M docs/AMC-AUTO-DEV-LEDGER.md;
+started 2026-12-14 00:26:06
+716 passed, 429 skipped, 43 subtests passed in 369.15s (0:06:09)
+pytest exit=0
+ended 2026-12-14 00:32:24
+
+CLOSING
+AD-56d-closing-dry1.log: AssertionError: ('AD-56d-webhooks-sqlite.log', '3 passed, 6 skipped in 5.56s', '0')
+AD-56d-closing-dry2.log: ValueError: Unknown format code 'f' for object of type 'str'
+AD-56d-closing-dry3.log: r79: ledger lines 20, archive lines 26, lesson lines 0, problems 0
+AD-56d-closing-dry4.log: r79: ledger lines 20, archive lines 26, lesson lines 0, problems 0
+what happened, in order: dry run 1 stopped in the helper that reads a verdict (an exit code of a log read against no expectation); dry run 2 stopped on a seconds value that is a string; dry run 3 had 0 problems and the whole preview was read as an old/new diff of every edited row; a count of phrases then caught that the schedule row still said seventy-seven runs with progress (the count before this run instead of after); dry run 4 had 0 problems and the count was clean; then the real write, the shape check and the guard passed
+AD-56d-closing-write.log: r79: ledger lines 20, archive lines 26, lesson lines 0, problems 0 | written | closing-facts written
+AD-56d-guard.log: protected ledger sections identical to HEAD: 6 | sections changed: ['## 0. Trạng thái hiện tại', '## 7. Hạng mục', '## 8. Phiếu hạng mục đang làm', '## 9. Milestone hiện tại và tiêu c', '## 11. Rủi ro và blocker', '## 12. Bảng điều khiển và chi phí' | archive numstat: 0 removed, 34 added | token and secret scan of the diff: clean | counters [79, 78, 1, 12, 5, 13] | items 62 | DONE 21
+AD-56d-shape.log: docs/AMC-AUTO-DEV-LEDGER.md HEAD {'rows': 224, 'unterminated': 0, 'cr': 0, 'placeholders': 2} now {'rows': 207, 'unterminated': 0, 'cr': 395, 'placeholders': 2} | docs/AMC-AUTO-DEV-ARCHIVE.md HEAD {'rows': 724, 'unterminated': 0, 'cr': 0, 'placeholders': 6} now {'rows': 746, 'unterminated': 0, 'cr': 1480, 'placeholders': 6} | new A row cells: 6 | docs/AMC-AUTO-DEV-LESSONS.md HEAD {'rows': 0, 'unterminated': 0, 'cr': 0, 'placeholders': 0} now {'rows': 0, 'unterminated': 0, 'cr': 131, 'placeholders': 0}
+AD-56d-guard-2.log (two lessons for the lessons file, drafted in r79_lessons.py): the guard refused because the ledger and the archive were not part of the change; the lessons file was restored to HEAD and the two lessons are left for the next records write
+
+RELEASE WITH THE RUN'S OWN TOKEN, TOKEN SCAN, TIME LABELS
+AD-56d-release.log:
+xác nhận lúc 2026-12-14 00:37:13
+git rev-parse HEAD: dee49853bcbc97e4f0836f81c2823704e0735d34
+backup/HEAD.txt:    dee49853bcbc97e4f0836f81c2823704e0735d34
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+backup holds dee49853bcbc97e4f0836f81c2823704e0735d34
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-56 started=2026-12-13T23:58:51 age=38 minutes
+--- tiến trình pytest còn chạy: 0
+nhả khóa lúc 00:37:14 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn
+AD-56d-token-scan.log:
+files scanned 6059 | files holding the token 1 ['logs/<the log that holds the token>']
+SCAN clean
+labels-79.txt:
+DAY=2026-12-13
+STARTED=23:58
+AT=00:36
+RELEASE=00:37:14
+
+READ-BACK SPOT CHECK FROM THE COMMITTED FILES (the first three runs failed on needles of the check itself: a key that a zero count leaves out, a comparison with a list, the case of a letter, a line index used on a string; one finding was real: the chain of «Sàn test» no longer names the floor of run 78)
+AD-56d-spotcheck-1.log: KeyError: 'IN_PROGRESS'
+AD-56d-spotcheck-2.log: FAILED | «Sàn test»: new head with the tree, the time, the numbers and the reason of the floor | | Sàn test | Mặc định (SQLite): chạy lại ở lượt 00:36 ngày 14/12/2026 trên cây `00baf8e` (đóng AD-56: hai sửa đổi nhỏ của `app/webhoo | FAILED | the module document: five parts, nine citations that exist, the level and what is not done | ValueError: '## E.' is not in list
+AD-56d-spotcheck-3.log: NOTE | the chain of «Sàn test» names the floor of run 78 (tree 9fa285f): it does not; the closing of run 79 replaced that sentence; the number is in archive part D (row of run 78) and in field 11 of the sheet of AD-56; restore the | FAILED | the module document: five parts, nine citations that exist, the level and what is not done | FAILED | the archive after part F (schedule proofs, proposals) is not changed | RESULT: 50 ok, 2 failed
+AD-56d-spotcheck.log: NOTE | the chain of «Sàn test» names the floor of run 78 (tree 9fa285f): it does not; the closing of run 79 replaced that sentence; the number is in archive part D (row of run 78) and in field 11 of the sheet of AD-56; restore the | RESULT: 52 ok, 0 failed
+AD-56d-spotcheck.log ok lines: 52

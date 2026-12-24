@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r114.py", line 285, in <module>
+    assert OPENED == records_run(92), (OPENED, records_run(92))  # the sheet was opened by the records commit of run 92, before any code
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('d2ec7d8', '')

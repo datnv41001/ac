@@ -1,0 +1,14 @@
+seed 1: 2 of 40 checks RED: counters [128, 125, 2, 45, 4, 28] (no lockless run happened between the runs: the tally fold stays)
+seed 1 exit 0
+seed 2: 2 of 40 checks RED: journal: the row of run 127 on top (6 cells), then the row of run 126, then run 125
+seed 2 exit 0
+seed 3: 1 of 40 checks RED: «Lượt trước» names this run with its times, the sheet and item commits, the page sentence, the document check, the floor that keeps and no fingerprint
+seed 3 exit 0
+seed 4: 1 of 40 checks RED: «Hạng mục đang làm»: the page sentence inserted after the handbook sentence, the plan now names the closing run 128, the carried wording item stands once
+seed 4 exit 0
+seed 5: 1 of 40 checks RED: «Sàn test»: the new head names this run (02:49 ngày 18/12/2026, cây b850d68) with the same numbers as the demoted head 1319/798/521/43
+seed 5 exit 0
+seed 6: 1 of 40 checks RED: sheet: field 5 names the item commit over the sheet commit and the records of run 126 with the fingerprint kept and the floor kept, field 10 the page progress ending «Chưa làm: lượt đóng hạng mục.», field 13 the three documents repaired, field 14 the tools, field 15 the handoff to the closing run
+seed 6 exit 0
+seed 7: 1 of 40 checks RED: checkpoint: written at 03:01 on 18/12/2026, priority of run 128 (the closing run), the run-127 sentence before the run-126 sentence, review 16 and ra 32 at 131, the pointers of «Bắt đầu bằng» swapped
+seed 7 exit 0

@@ -1,0 +1,80 @@
+{
+ "run": 87,
+ "at": "04:35",
+ "day": "14/12/2026",
+ "item": "AD-57",
+ "prev": "b54fc51",
+ "head_full": "b54fc515becf7a47fe5611a06e4439a35ba185dd",
+ "lock": "04:29:40",
+ "calls": {
+  "calls": {
+   "before": 0,
+   "after": 0,
+   "used": 0
+  }
+ },
+ "app": {
+  "enabled": 0,
+  "status": "paused",
+  "checked": "04:27"
+ },
+ "counters_before": [
+  86,
+  85,
+  1,
+  12,
+  4,
+  20
+ ],
+ "counters_after": [
+  87,
+  86,
+  1,
+  12,
+  5,
+  21
+ ],
+ "review": {
+  "run": 87,
+  "prev": 86,
+  "next_run": 88,
+  "review_no": 10,
+  "next_review_no": 11,
+  "next_review_run": 90,
+  "next_r32": 97,
+  "since8": 4,
+  "counters": [
+   86,
+   85,
+   1,
+   12,
+   4,
+   20
+  ]
+ },
+ "old_support": {
+  "old_routes": 8,
+  "old_tables": 3,
+  "old_policies": 7
+ },
+ "inventory": {
+  "new_routes": 0,
+  "new_tables": 0
+ },
+ "decisions": 5,
+ "sources": 3,
+ "items": {
+  "total": 62,
+  "done": 22,
+  "tally": {
+   "DONE": 22,
+   "OPEN": 36,
+   "BLOCKED-OWNER": 3,
+   "IN_PROGRESS": 1
+  }
+ },
+ "gap": 4,
+ "prev_release": "04:25:37",
+ "lines_read": 370,
+ "floor_code": "424b4f4"
+}

@@ -1,0 +1,273 @@
+{
+  "run": 123,
+  "label": "AD-59i",
+  "at": "17:46",
+  "day": "17/12/2026",
+  "write_day": "17/12/2026",
+  "item": "AD-59",
+  "kind": "management review 15 at the head of the run + page of part three (three sections, fourth Chromium journey; NO fingerprint record; the sheet amended before the page) + erratum row for the journal row of run 122",
+  "mode": "finished",
+  "head": "c4b02db",
+  "head_full": "c4b02db681b6c048ea33ef8e41fcac24c988b148",
+  "sheet_commit": "bcc207a",
+  "prev": "5e78f8f",
+  "files": [
+    "app/static/billing-desk.css",
+    "app/static/billing-desk.js",
+    "app/static/index.html",
+    "tests/browser_billing.py"
+  ],
+  "files_count": 4,
+  "sheet": {
+    "at": "17:31",
+    "day": "17/12/2026",
+    "amend11": 284,
+    "note_budget": 215,
+    "amend8": 2711
+  },
+  "lock": "item=AD-59\nstarted=2026-12-17T17:31:40",
+  "lock_day": "2026-12-17",
+  "gap": 126,
+  "prev_release": "15:25:19",
+  "calls": {
+    "before": 0,
+    "after": 0,
+    "used": 0
+  },
+  "app": {
+    "enabled": 1,
+    "status": "active",
+    "checked": "17:31"
+  },
+  "counters_before": [
+    122,
+    120,
+    2,
+    45,
+    7,
+    23
+  ],
+  "counters_after": [
+    123,
+    121,
+    2,
+    45,
+    0,
+    24
+  ],
+  "tally_delta": 0,
+  "items": {
+    "total": 62,
+    "done": 25,
+    "tally": {
+      "DONE": 25,
+      "OPEN": 33,
+      "BLOCKED-OWNER": 3,
+      "IN_PROGRESS": 1
+    }
+  },
+  "review": {
+    "no": 15,
+    "run": 123,
+    "prev_no": 14,
+    "prev_run": 115,
+    "next_no": 16,
+    "next_run": 131,
+    "header_library_shape": true,
+    "lines": 12,
+    "chars": [
+      310,
+      520,
+      1316,
+      701,
+      1372,
+      547,
+      630,
+      857,
+      661,
+      599,
+      308,
+      574
+    ],
+    "numbers": 113,
+    "evidence": "review15-facts.json",
+    "at": "17:46",
+    "day": "17/12/2026"
+  },
+  "erratum": {
+    "of_run": 122,
+    "commit": "c054c7b",
+    "total": 12,
+    "added": 3,
+    "modified": 9,
+    "mod_tests": [
+      "tests/test_billing.py"
+    ]
+  },
+  "tests": {
+    "journey_red": [
+      "1",
+      null,
+      null,
+      null,
+      "19.14"
+    ],
+    "journey_green": [
+      4,
+      "68.50"
+    ],
+    "steps": {
+      "failed_pay_to_card_ms": 94,
+      "run_to_card_ms": 110,
+      "ask_to_list_ms": 218,
+      "decide_to_list_ms": 93,
+      "record_to_invoice_ms": 94
+    },
+    "readings": [
+      "payments-due",
+      "payments-empty",
+      "payments-read"
+    ],
+    "read_n": 18,
+    "pictures_part": 18,
+    "pictures_all": 108,
+    "browser": "159.0.8154.6"
+  },
+  "fingerprint": {
+    "recorded": false,
+    "fp": "e7000ae9da77",
+    "full": "e7000ae9da77b0bbb9b1b9d0fe8515797105782ac5a8d20bc7857c11efd9cdff",
+    "count": 221,
+    "python": "cpython-3.12.16",
+    "checks": [
+      "head",
+      "copied",
+      "committed"
+    ],
+    "append": false
+  },
+  "next_run": 124,
+  "next_review_run": 131,
+  "next_r32": 131,
+  "ordinal_after": 2,
+  "grown": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 530,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 443,
+    "11": 157,
+    "12": 0,
+    "13": 0,
+    "14": 301,
+    "15": 778
+  },
+  "total_growth": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 530,
+    "6": 0,
+    "7": 0,
+    "8": 2711,
+    "9": 0,
+    "10": 443,
+    "11": 441,
+    "12": 0,
+    "13": 0,
+    "14": 301,
+    "15": 778
+  },
+  "field10_len": 442,
+  "default": {
+    "collected": 1310,
+    "passed": 794,
+    "skipped": 516,
+    "subtests": 43,
+    "seconds": "618.41",
+    "exit": 0,
+    "suite_at": "17:44",
+    "suite_day": "17/12/2026",
+    "old_floor": [
+      1310,
+      794,
+      516,
+      43
+    ],
+    "old_head": "c054c7b",
+    "floor_unchanged": true
+  },
+  "lesson": "Đếm về tệp lấy bằng lệnh (`git show --name-status`), không bằng trí nhớ: dòng nhật ký của lượt 122 ghi «hai tệp phép thử đã có» trong khi commit thật sửa MỘT tệp phép thử đã có và thêm tệp phép thử mới của phần ba — sai một từ, thấy được chỉ khi đối chiếu commit; lượt 123 ghi dòng đính chính theo mẫu của lượt 116 và dòng đã commit không sửa (lưu trữ chỉ thêm dòng). Lượt 123.",
+  "agents": {
+    "reader": {
+      "tokens": 1274916,
+      "tool_uses": 31
+    },
+    "page": {
+      "tokens": 6553246,
+      "tool_uses": 61
+    },
+    "records": {
+      "tokens": 25472356,
+      "tool_uses": 147
+    }
+  },
+  "agent_totals": {
+    "ag_tokens": 33300518,
+    "ag_tools": 239
+  },
+  "repairs": {
+    "places": 5,
+    "repaired": {
+      "lab": true,
+      "sant": true,
+      "blocker": true,
+      "english": true,
+      "plan": true
+    },
+    "sant_files": [
+      11,
+      12
+    ],
+    "blocker": {
+      "blocker_bad": 10,
+      "blocker_good": 1,
+      "blocker_head_pos": 2,
+      "blocker_cells": 4
+    }
+  },
+  "carried_reports": {
+    "dup_ad070809": [
+      2,
+      2,
+      2
+    ],
+    "dup_ad575860": [
+      2,
+      2,
+      2
+    ],
+    "dup_stage": 2,
+    "dup_sqlite": 1,
+    "pg_sentence": 1,
+    "pg_rerun_run": "113",
+    "f6_pages": 2,
+    "cp_code_mentions": 3,
+    "ledger_lines_prev": 426,
+    "reader_lines": 427
+  },
+  "tool_compare_runs": [
+    116,
+    109
+  ],
+  "findings_not_fixed": [
+    "refund decision note accepted then dropped (no column, not in the audit event, not in the view) — field 15",
+    "one intermediate red log of the fourth journey overwritten by the passing re-run (page agent workspace)"
+  ]
+}

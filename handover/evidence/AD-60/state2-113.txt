@@ -1,0 +1,19 @@
+RUN 113 (AD-60t) - state file 2, written 14:40 on 2026-12-15 (read with r113-state.txt; this one is newer)
+Lock taken 13:58:00 (logs/AD-60t-run-begin.out holds the token: NEVER print it). HARD LIMIT 15:58:00.
+DECISION: run 113 = measurement run. AD-60 stays IN_PROGRESS; run 114 does the short closing on the two measurements.
+Arm 1: full default suite on the PostgreSQL lab branch, background, log logs/AD-60t-pg-full-1.log, exit file .exit (726 of 1238 at 14:38;
+  the only F so far is the known AD-44 failure at position 100; two more known F are expected in tests/test_production_studios.py).
+Arm 2: tmp/r113_labjourneys.sh (background) starts when the PG exit file appears: 37 journey files, one sequential process, lab env +
+  AMC_TEST_PG=1, log logs/AD-60t-journeys-lab-1.log, last line "journeys end HH:MM:SS".
+FINAL SEQUENCE (all tools ready; provisional dry run: ledger lines 23, archive lines 2, lesson lines 1, problems 0):
+  1. "$PY" -X utf8 tmp/r113_model.py "$WM" after > logs/AD-60t-model-after.txt
+  2. "$PY" -X utf8 tmp/r113.py "$RM" "$WM" --agent-meta tmp/r113-agent-meta.json --helper-meta tmp/r113-helper-meta.json --dry > tmp/r113-dry-final.out
+     (must end with: problems 0 / dry run complete / exit 0; its first line is the FACTS dict)
+  3. r106_readdelta.py "$RM" tmp/r113_preview.txt tmp/r113-read-full.txt > r113_cutread.py > r42_wrap_generic.py (1500) > tmp/r113-read-w.txt > Read it
+  4. bash tmp/r113_b.sh   (prewrite checks, real write, shape of 3 record documents, guard 113 111 2 27 6 14 62 24, messages, commit, backup, release)
+FALLBACK: if the PG suite has not ended by 15:30: TaskStop it and the chained journeys, record it as stopped and not usable, release by 15:40.
+Rule while the lock is held: never wait idle; poll with bounded foreground loops; read `date` before every write.
+POST-RELEASE: token scan (r52_token_scan.py <W> <full path run-begin.out>), r113_labels.py, r113_receipt.py, spot check + seeded clone,
+  memory state bullet + feedback notes, final scan, evidence (scan the PG log for secrets before copying: it has long tracebacks), hashes, report.
+Facts files: tmp/r113-remarks.json (6 remarks: 1 true and fixed in the Lab row, 3 not errors, 2 known), tmp/r113-agent-meta.json (reader),
+  tmp/r113-helper-meta.json (second Explore agent), tmp/r113-full-collected.txt (1238 ids), tmp/r113_progress.py (chars -> test ids).

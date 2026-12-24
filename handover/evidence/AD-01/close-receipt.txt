@@ -1,0 +1,14 @@
+AD-01 · biên nhận kết thúc lượt định kỳ 2026-12-11, khóa lấy lúc 11:43:40
+ghi lúc 2026-12-11 12:06:44
+git rev-parse HEAD: b88c5b347e24433055f8381f122b7836a8000943
+backup/HEAD.txt:    b88c5b347e24433055f8381f122b7836a8000943
+--- scripts/auto_backup.py --folder $W/backup
+backup holds b88c5b347e24433055f8381f122b7836a8000943
+--- khóa trước khi nhả: số dòng khớp (item, started, token của lượt này) = 1 1 1
+nhả khóa lúc 12:06:45: không còn khóa
+--- bổ sung 12:07: lấy lại khóa (started=2026-12-11T12:07:13) để ghi checkpoint cho lượt kế
+git rev-parse HEAD: 3475617d7bca3e8918cd1465b0b0ec5ae78a4e65
+backup/HEAD.txt:    3475617d7bca3e8918cd1465b0b0ec5ae78a4e65
+backup holds 3475617d7bca3e8918cd1465b0b0ec5ae78a4e65
+khóa trước khi nhả: số dòng khớp = 1 1 1
+nhả khóa lúc 12:07:38: không còn khóa

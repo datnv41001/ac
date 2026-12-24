@@ -1,0 +1,221 @@
+{
+ "head": "33915f9",
+ "backup": "fba91e6",
+ "at": "08:27",
+ "day": "13/12/2026",
+ "read_at": "2026-12-13 08:27:58",
+ "run": 65,
+ "default": {
+  "line": "698 passed, 407 skipped, 43 subtests passed in 361.78s (0:06:01)",
+  "seconds": "361.78",
+  "exit": 0,
+  "passed": 698,
+  "skipped": 407,
+  "subtests": 43,
+  "failed": 0,
+  "xfail": 0
+ },
+ "lab": {
+  "lab": {
+   "seconds": 17.64,
+   "passed": 8,
+   "failed": 0,
+   "skipped": 0
+  },
+  "first": {
+   "seconds": 14.95,
+   "passed": 8,
+   "failed": 0,
+   "skipped": 0
+  }
+ },
+ "mutation": {
+  "mutation": {
+   "tree": "fba91e6",
+   "uncommitted": 1,
+   "failed": 1,
+   "skipped": 1,
+   "deselected": 6,
+   "missing": 4
+  }
+ },
+ "module": {
+  "tests": 5,
+  "api_tests": 3,
+  "events": 6,
+  "event_names": [
+   "support.incident_reported",
+   "support.incident_owner_assigned",
+   "support.incident_acknowledged",
+   "support.incident_condition_added",
+   "support.incident_condition_confirmed",
+   "support.incident_resolved"
+  ],
+  "operations": 8,
+  "tables": 4,
+  "policies": 7,
+  "table_names": [
+   "amc_acl.support_versions",
+   "public.support_incidents",
+   "public.support_recovery_conditions",
+   "public.support_incident_events"
+  ],
+  "migration": "001_incidents.sql",
+  "audit_test": "test_every_staff_write_leaves_one_audit_event_and_a_client_write_leaves_none",
+  "stage": 3,
+  "fields": 15,
+  "proposals": [
+   "G-7",
+   "G-8",
+   "G-9"
+  ],
+  "codes": [
+   "SAA-09",
+   "AGY-03",
+   "WF-03",
+   "XD-02"
+  ]
+ },
+ "catalog": {
+  "roles": 37,
+  "workflows": 24,
+  "roles_spec": 37,
+  "workflows_spec": 24,
+  "modules": 49
+ },
+ "ui": {
+  "readings": 18,
+  "min_ratio": 6.923,
+  "max_samples": 7,
+  "shots": 18,
+  "widths": [
+   1440,
+   820,
+   390
+  ],
+  "themes": 2,
+  "browser": "159.0.8154.6"
+ },
+ "review": {
+  "run_rows_window": 31,
+  "hours": 14.2,
+  "minutes_mean": 27,
+  "minutes_longest": 90,
+  "minutes_shortest": 9,
+  "over_60": 1,
+  "items": {
+   "AD-05": 27,
+   "AD-06": 2,
+   "AD-55": 1,
+   "M3": 1
+  },
+  "commits_since": 66,
+  "commit_kinds": {
+   "tests only": 27,
+   "records and docs": 36,
+   "product code": 3
+  },
+  "code_commits": [
+   "a6c6d2d",
+   "3740781",
+   "08f04f6"
+  ],
+  "first": "2026-12-13 02:51",
+  "last": "2026-12-12 10:49"
+ },
+ "floor": {
+  "then": {
+   "collected": 1028,
+   "passed": 663,
+   "skipped": 365,
+   "subtests": 43,
+   "cost_calls": [
+    "9",
+    "72",
+    "30",
+    "30",
+    "45"
+   ],
+   "cost_row_chars": 2171
+  },
+  "now": {
+   "collected": 1103,
+   "passed": 697,
+   "skipped": 406,
+   "subtests": 43,
+   "cost_calls": [
+    "9",
+    "72",
+    "30",
+    "30",
+    "45"
+   ],
+   "cost_row_chars": 2171
+  },
+  "old": [
+   "03:39",
+   "13/12/2026",
+   "08f04f6",
+   "1103",
+   "697",
+   "406",
+   "43",
+   "528,64"
+  ]
+ },
+ "fingerprint": {
+  "fingerprints": 188,
+  "fp": "99b81f5d8492754576ea3ea2b221fd52a875036d14a48126e385e41b4a67274f",
+  "fp_short": "99b81f5d8492"
+ },
+ "tally": {
+  "DONE": 16,
+  "OPEN": 39,
+  "BLOCKED-OWNER": 3
+ },
+ "items": {
+  "total": 58,
+  "done": 16
+ },
+ "counters": [
+  65,
+  65,
+  0,
+  12,
+  7,
+  0
+ ],
+ "counters_before": [
+  64,
+  64,
+  0,
+  12,
+  6,
+  31
+ ],
+ "part_e_block": 29,
+ "review_lines": 23,
+ "docs_bytes": {
+  "status": [
+   34021,
+   34021
+  ],
+  "trace": [
+   20836,
+   20836
+  ]
+ },
+ "calls": {
+  "calls": {
+   "before": 0,
+   "after": 0,
+   "used": 0
+  }
+ },
+ "app": {
+  "enabled": 1,
+  "status": "active",
+  "checked": "08:01"
+ },
+ "started": "08:02"
+}

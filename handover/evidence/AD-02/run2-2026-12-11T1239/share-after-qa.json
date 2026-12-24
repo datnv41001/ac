@@ -1,0 +1,9 @@
+{
+  "stale_http": 412,
+  "http": 409,
+  "response": {
+    "detail": "Prepare the customer asset edition in Marketing Studio and review it before sharing"
+  },
+  "expected_qa_revision": 2,
+  "expected_content_digest": "4d80ed4c946c35acf4e79cbf7ee600bbf10a12f0aa896954f51812f4109709e4"
+}

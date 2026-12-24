@@ -1,0 +1,31 @@
+LINES READ: 510
+
+STALE OR CONTRADICTORY STATEMENTS
+
+1. Line 19: "mã phần hai (bản thảo, kiểm bằng quy tắc, dấu «đã kiểm», migration v3, 4 hàm phép thử, 6/6 đột biến; phép thử chèn đối thủ assert câu chữ từ lượt 95) ở `08940d2` từ lượt 15:16 ngày 14/12/2026" — contradicts lines 242-243: "lượt 94: mã phần hai (bản thảo `influence_drafts`, `influence_draft_revisions`, `influence_scope_checks`, kiểm «giữ đúng phạm vi» bằng quy tắc, dấu «đã kiểm», migration v3, 4 hàm phép thử, 4/6 đột biến, `08940d2`)" and line 313: "4/6 đột biến bị bắt (`r94_mutate.py`, 6 nhánh `except`; hai nhánh `except IntegrityError` của sửa bản và kiểm do nhánh `except DBAPIError` kề cạnh giữ, cùng mã 409, khác câu chữ; còn nợ assert câu chữ)" — the same commit is credited 6/6 in one row and 4/6 in two others; the two missing asserts were only fixed at lượt 95.
+
+2. Line 391: "Bật lại lịch tự động trên trang Automations" with "lần kiểm tra 11/12/2026 lúc 10:33 cho thấy đang tạm dừng" — describes a state no longer true; line 393 supersedes it: "Dòng "Bật lại lịch tự động" đã xong: lịch đang bật từ trước lần kiểm tra 11/12/2026 lúc 10:48." Same pattern: line 404 "Duyệt sáu đề xuất G-1 đến G-6" vs line 406 "Dòng "Duyệt sáu đề xuất G-1 đến G-6" đã xong: chủ dự án duyệt cả sáu lúc 11:37 ngày 11/12/2026; các đề xuất đã được áp dụng." (rows stay because section 10 rows must not be edited, only annotated — line 120).
+
+Doubled words or phrases: none found.
+
+NUMBERS THAT LOOK WRONG
+
+Checked and consistent: lines 59-62 (108 = 106 + 2; 27 no-lock) match line 28; review window 107+8=115 and rà window 99+32=131 match; the 4 ô/5 cột blocker-row claim (line 71) matches the actual table.
+
+1. Line 28: "hai lượt có khóa mà không ra kết quả kiểm chứng (lượt 13:13 ngày 13/12/2026 và lượt 18:51 ngày 14/12/2026)" — by the ledger convention a "lượt HH:MM" label is the write time: "lượt 13:13" is lượt 71's write time (it held the lock 62 minutes, and lượt 72 wrote at 14:04, so its lock started ≈12:11). But "lượt 18:51" is the lock start of lượt 98 — line 451: "Lặp lại ở lượt 98 (AD-60, khóa từ 18:51 ngày 14/12/2026, 156 phút khi chốt)" puts its write at ≈21:27. Two naming conventions in one sentence.
+
+2. Line 33: "Trước đó, lượt 04:52 ngày 15/12/2026 trên cây sạch `e7c2ee0`" does not match "lượt 04:54 ngày 15/12/2026" for the same run/tree (lines 20, 243, 505); line 33: "Trước đó, lượt 03:31 ngày 15/12/2026 trên cây sạch `6dac3ab`" vs "Lượt 103 (03:32)" (line 505); line 34 (repeated line 479): "lượt 00:10 ngày 15/12/2026 trên cây sạch `68762f4`" vs lượt 102's label "Lượt 102 (02:43)" (lines 20, 504) — line 71 shows 00:10 is the stuck start ("lượt 102: treo từ 00:10 tới 02:32"), not a write-time label.
+
+3. Line 352: "31 lượt có tiến triển (lượt 66 đến 97) giữ khóa 1212 phút (20,2 giờ), trung bình 38" — 1212/31 = 39,1; "trung bình 38" matches 32 runs (1212/32 = 37,9), not the stated 31.
+
+4. Line 27: "Sổ đọc trọn bởi một tác tử chỉ đọc (509 dòng bọc)" — the file now has 510 lines; explainable because run 108 edited the «Lịch» row after the read (its own checkpoint, line 71, cites "bản đọc trọn sổ của lượt 108"), but the count no longer matches the artifact.
+
+NOTES FOR THE NEXT WRITER
+
+- "| Hạng mục đang làm |" (line 20): "Việc kế: lượt 109 lấy khóa bằng mã `AD-60` và viết mã của lối rút lại (migration v7 của dòng influence, yêu cầu ở trường 8 của phiếu) rồi nút «Rút lại» của trang, thêm bước vào hành trình đo lường; câu hỏi số khai sai đã quyết ở lượt 106 (lưu trữ phần B: rút lại rồi khai lại); lượt kế nữa: cập nhật dòng MKT-14 ở hai tệp trạng thái rồi đóng AD-60 ở mức L3 trong lab (quyết định của lượt 100; thứ tự của review 8 lần thứ 12)."
+
+- "| Việc kế |" (line 26): "Việc kế: lượt 109 lấy khóa bằng mã `AD-60` và viết mã của lối rút lại (migration v7 của dòng influence, yêu cầu ở trường 8 của phiếu) cùng nút «Rút lại» của trang … ; sau đó cập nhật dòng MKT-14 và đóng `AD-60` ở mức L3 trong lab (chạy lại toàn bộ hành trình và bộ PostgreSQL đầy đủ), rồi AD-59 theo review 8 lần thứ 12".
+
+- "**Checkpoint cho lượt kế" (line 68): "Việc ưu tiên: lượt 109 lấy khóa bằng mã `AD-60` … và viết mã của lối rút lại một kết quả đã khai (migration v7 của dòng influence) rồi nút «Rút lại» của trang `#/influence` và bước mới trong hành trình đo lường"; step 3 (line 70): "(3) sau mã của lối rút lại (chi tiết ở trường 8 của phiếu: `withdrawn` trong hai CHECK, một chuyển trạng thái declared → withdrawn của nhân viên có lý do, route `PUT …/outcomes/<id>/withdraw`, phép thử SQLite và lab, đột biến trên lab, fingerprint mới): cập nhật dòng MKT-14 và đóng `AD-60` ở mức L3 trong lab".
+
+- Field 8 of the AD-60 sheet, the "Thêm ở lượt 106" sentence (line 303), verbatim: "Thêm ở lượt 106, trước khi viết mã: nhân viên rút lại một kết quả đang `declared` theo phiên bản đã đọc, kèm lý do dài 1 đến 240 ký tự; trạng thái thành `withdrawn`; kết quả đã rút lại không vào tổng «đã đối soát» lẫn «đã khai» nhưng vẫn đọc được; rút lại lần hai, rút lại kết quả đã đối soát hoặc rút lại với phiên bản cũ trả 409; mỗi lần rút lại để lại đúng một sự kiện audit."

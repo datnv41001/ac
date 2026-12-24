@@ -1,0 +1,158 @@
+REPORT — agent 125, records tooling (label AD-59k, item AD-59) — final version; every clock value below comes from a command output or a verbatim log line, the writing time is stamped by `date` at the end of the file
+===================================================================================================================
+Workspace: clone $W/tmp/r125-records-clone (+ per-attempt clones -2 … -12, all reset on 3ac49c4), temp W $W/tmp/r125-agent-w.
+The real repository $W/main was never written to (`git -C $W/main status --porcelain | wc -l` -> 0, checked again after every
+dry run); $W/tmp/r125-clone untouched (0 lines); no lock taken; no lab use, no Docker, no network, no model calls, no
+migrate anywhere; $W/lab/auto.env never opened; only r125_* / r125rec_* tools were written (Write tool); no r125m_* /
+q125_* or main-session file edited. An earlier report version wrongly said «written 23:10» (the real clock was ~22:33) —
+work resumed on the main session's correction; this file replaces it.
+
+TOOLS (all in $W/tmp; py_compile / bash -n clean after the last edit)
+- r125_a.sh — part A: masked lock copy + model «before» + automation check (real mode); fingerprint check APPROVED at
+  3ac49c4 with 2d202fae656d at the head; no append; REHEARSAL=1 skips lock-dependent steps.
+- r125_fp.sh — part FP: copies the TWO item files from tmp/r125-clone, check APPROVABLE, append --reason (no. 223), check
+  APPROVED, targeted tests on SQLite (tree SHEET+code uncommitted=3); lab arm with the env sourced in a subshell; NO
+  auto_lab.py up, NO migrate, NO version read in any mode (refuses if a migrate log exists).
+- r125_commit.sh — part COMMIT: ruff, committed-tree fingerprint APPROVED, item commit of the two files + the lock record
+  with the message from r125_item_message.py; writes r125-item-commit.txt (rehearsal: -rehearsal.txt).
+- r125_mutate.sh — part MUTATE (real mode only): q125_mutate.py on the lab, log logs/AD-59k-mut-lab-N.log (never
+  overwritten); stops unless RESULT says all killed, 3 of 3 controls, tree [] | [], exit=0, git clean; refuses if a
+  migrate log exists or under REHEARSAL=1.
+- r125_c.sh — part C: model «after», TRUE dry run (stops for the preview reading, checks git status), dupecheck, write,
+  doc shape check, guard from the closing's GUARD line, records message, records commit, backup + HEAD.txt compare,
+  release with the run token (never printed); rehearsal ends before backup/release.
+- r125.py — the closing tool (<repo> <W> [--dry] [--suite-running]): every number read by command with asserts, c.fact for
+  every printed number, «problems 0» + «dry run complete» on a clean dry run; GUARD line «GUARD 125 123 2 45 2 26 62 25»
+  (printed by both green WRITE runs, accepted by r72_guard.py). Carries: the mutation block of run 121 (RESULT 36/36 + 3/3,
+  tree [] | [], exit=0), TWO decision rows of part B (the journey with {ITEM}/{KILLED}/{CONTROLS} replaced, no brace left;
+  the de-duplication row «AD-59, lượt 125: bỏ hai bản sao …» from the patched texts.json), the erratum row of part A
+  (corrected 18:11; DEAD_UTC = the RAW completedAt clock times «11:11:27 và 11:11:47 UTC», DEAD_HHMM = the converted local
+  «18:11»), the fingerprint table row no. 223 in the part D table (fi index, run-124's row asserted above it), four
+  measurement rows (the rehearsal row ends with the parsed numbers «bộ mặc định trên bản sao: 798 đạt, 521 bỏ qua, 43
+  subtest (635,40 s); sau khi sửa lời từ chối: SQLite 42 đạt 48 bỏ qua (35,92 s), lab 90 đạt (115,85 s)» and says «`--check`
+  cho `old` của mỗi đột biến»), the counted repairs (including the «Việc kế» insertion INSIDE the parenthetical before
+  «…chốt ở lượt 09:36 ngày 16/12/2026)» and the demoted floor entry now naming «`migrations/registry-runtime.lock.json`»),
+  the carried «Chỉ báo, chưa sửa» list as ONE patchable block (CARRIED_LIST), the lesson, closing-facts-125.json.
+- r125_item_message.py / r125_messages.py / r125_title.py / r125_labels.py — commit/release/label texts; numbers from
+  logs, Git and the facts file only (labels green in both modes; title not exercised — the rehearsal stops before it).
+- r125_evidence.py — evidence copies (token scan before each copy), summary-lines-125.txt, labels-125.txt (run 124's
+  missing labels file, format of labels-123.txt), tools-125-sha256.txt, hashes-125.txt; the run-124 dead agents at the
+  corrected 18:11 from agent-124-metadata.json (+07:00 conversion by code), totalTokens null, never «completed».
+- r125_spotcheck.py — 44 checks over the committed records + six seeds (counter, item commit in «Hạng mục đang làm»,
+  doubled not-made list, floor number, lost fingerprint-table row, lost journal row of run 125); mode-safe; the floor
+  demotion is checked as the exact demoted run-124 entry (the «Trước đó, lượt …» form of the run-124 head with
+  `migrations/registry-runtime.lock.json` inserted in its seven-file list) and the whole run-123 demoted tail preserved.
+- r125_previewdiff.py — token diff of a preview against the previous records commit (tag r125:).
+- r125_rehearse_setup.py — builds $W/tmp/r125-agent-w: byte-identical tool copies, inputs (item lists, fp reason,
+  agent-125-read.txt, r125-reader1-agent-meta.json — six public fields only —, texts.json, r125_sheet.*, r125_default.sh,
+  the code clone's lock record), 178 prep logs from $W/tmp/r125-w0/logs, the release log of run 124, the tally,
+  agent-124-metadata.json; fictitious lock/run-begin/model/automation logs; placeholder lab log (--lab-recheck from the
+  real SQLite run), placeholder mutation log (REAL reh2 body, tree line replaced, labeled a placeholder), default-suite
+  log (REAL AD-59k-reh-default-1.log, 798/521/43); --restamp; NO migrate placeholder.
+- r125rec_rehrun.sh <finished|running> <n> — the full rehearsal on a fresh shared clone.
+
+REHEARSAL ATTEMPTS (all with the REAL item files from tmp/r125-clone, fresh shared clones; no lab, no Docker)
+- finished 1 (log r125rec-reh-finished-1-real.log; sheet 6fd213c, item c34bbb4; FP end 22:26:35): green A/FP (append no.
+  223 = 8102935b98cf291594f87c1b2c8437bcc67313bcdefd05031749ab8f764d6287, equal to the code clone's record)/SQLite
+  42+48/COMMIT; FAILED at the dry run — no placeholder mutation log. FIX: setup writes it from the REAL reh2 body.
+- finished 2 (sheet da713e1; field 11 +296, note budget 204): FAILED at the dry run — ORD_BEFORE asserted 2 but the row
+  says «lượt thứ ba». FIX: 3 / words "bốn"; the main session's review fixes A-H applied in the same pass.
+- finished 3 (sheet e2830b2, item 5e4f8a9): FAILED at the dry run — the archive-gap search phrase. FIX: search «1756 phút».
+- finished 4 (sheet 03a2015): FAILED at the dry run — the gap regex caught the first «N phút» of the row. FIX: parse
+  «và (\d+) phút».
+- finished 5: FAILED at the dry run — FIELD10 708 > 700. FIX: the not-made tail trimmed; the spotcheck NOTMADE anchor updated.
+- finished 6: green DRY RUN + green WRITE/guard/messages/records commit/release; FAILED at r125_messages.py KeyError
+  'clone_fp'. FIX: r125.py reads the code clone's lock record (setup adds the copy), asserts CLONEFP == FPFULL, registers it.
+- finished 7 (clone -8; sheet bb46826, item 0a73f22, records commit 5a853cb): GREEN end-to-end through WRITE (GUARD
+  «GUARD 125 123 2 45 2 26 62 25», docshape 3, release simulated hold 184 s) at 22:42-22:43; spot check 41 ok 3 red — all
+  three were my own stale check strings. FIXES applied; the post-release stage re-run GREEN on the same state (44 ok 0 red,
+  six seeds fired, labels OK, evidence OK 121 files).
+- running 1 (--suite-running, clone -9, records commit 6847e91, at 22:46-22:48): green DRY RUN (preview 39 lines, problems
+  0) and green WRITE/release; the spotcheck crashed on a finished-only key — made mode-safe; re-run green (44 ok 0 red,
+  seeds 1,2,3,5,6 fired, seed 4 correctly skipped, labels+evidence OK). NOTE: this state was written BEFORE review 2, so
+  its committed rows carry the pre-review-2 texts (the old erratum wording and the old «Việc kế» sentence).
+- finished 8 (launched 22:53): FAILED at the dry run — the decision-count assert: DBEFORE (name-based count of AD-59 rows
+  in part B) = 11 vs the row's «12». FIX per the coordinator's rule: the count is data-driven (DECADDED = how many of this
+  run's two rows name AD-59; DBAFTER == DBEFORE + DECADDED asserted), the row's number is rewritten ONLY when the command
+  count equals the carried number, otherwise the row keeps its number and the mismatch is carried as a counted item.
+- finished 9 (launched 22:56, texts.json still old): FAILED at the dry run — the same +2 assert (only the journey row
+  named AD-59 then). My hot-fix of the workspace copy landed 20 s after the dry run had loaded the file.
+- finished 10 — FINAL (launched 22:59:37 with the patched texts.json «AD-59, lượt 125: …»; clone -12; sheet 156ed01, item
+  b28963a, records commit written; dry run exit 0 «problems 0»; WRITE GUARD «GUARD 125 123 2 45 2 26 62 25»; docshape 3;
+  release simulated): spot check first 42 ok 2 red — two more of my own check strings (the part-B row now starts
+  «AD-59, lượt 125: …»; my floor check compared the wrong segment — the demoted entry begins «Trước đó, lượt 20:45 …»,
+  not «Mặc định (SQLite): …»). FIXES applied; re-run GREEN on the same written state: «RESULT: spot check 44 ok, 0 red»
+  (23:03:33), seeds 1-6 all fired with the final tool (exit 0 each), labels OK, evidence OK (121 files).
+- No attempt was started after 23:00 (attempt 10 started 22:59:37). The running mode with the review-2 texts was NOT
+  re-rehearsed (no attempt allowed after 23:00); its last green dry run is the pre-review-2 running 1.
+
+PREVIEW AND TOKEN DIFF (final)
+- tmp/r125_preview-finished.txt — the finished attempt-10 preview: first line «r125: ledger lines 19, archive lines 9,
+  lesson lines 1, problems 0»; contains the corrected texts (verified by command: «11:11:27 và 11:11:47 UTC» present; the
+  «Việc kế» parenthetical now reads «…chốt ở lượt 09:36 ngày 16/12/2026; bổ sung phép thử và đột biến của phần ba ở lượt
+  22:59 ngày 17/12/2026; phép thử và đột biến ở `b28963a` từ lượt 23:00 ngày 17/12/2026: 36 trên 36 đột biến bị bắt trên
+  lab, 3 phép đối chứng xanh; hành trình nghiệm thu cố định của phần ba chốt ở lượt 23:00 ngày 17/12/2026)», «), 12 quyết
+  định ở lưu trữ phần B;» kept unchanged; «danh sách thêm tệp `migrations/registry-runtime.lock.json`» present).
+- Token diff: tmp/r125-previewdiff-finished-3ac49c4.txt («160 lines (170 wrapped), 51806 chars ->
+  r125-previewdiff-3ac49c4.txt»).
+- THE DEMOTED «TRƯỚC ĐÓ» ENTRY OF 2fb45c4, printed from the finished preview (verbatim span): «Trước đó, lượt 20:45 ngày
+  17/12/2026 trên cây sạch `2fb45c4` (ghi chú quyết định hoàn tiền của AD-59: `app/billing_models.py`,
+  `app/billing_payments.py`, `migrations/apply.py`, `migrations/billing/005_refund_note.sql`, `migrations/billing_contract.py`,
+  `tests/test_billing_payments.py`, `tests/test_billing.py`, `migrations/registry-runtime.lock.json`, fingerprint runtime
+  `2d202fae656d`): 1313 phép thử thu thập, 795 đạt, 518 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt …» — i.e. the seven-file
+  list gained `migrations/registry-runtime.lock.json` as the eighth name, exactly what the closing does (asserted against
+  `git show --name-only --format= 2fb45c4` = 8 files).
+
+EXPECTED COUNTERS (derived by command; command and output in the transcript)
+  prev guard-124 counters [124, 122, 2, 45, 1, 25], tally lines 45, folded 45, delta 0
+  -> expected eight counters of run 125: 125 123 2 45 2 26 62 25 (both green WRITE runs printed exactly this GUARD line).
+
+CAPS MEASURED (closing-facts-125.json of the finished green writes, read by command)
+- field 10 whole-run growth 690 (cap 700); the progress note alone 689.
+- field 11 whole-run growth 474 (cap 500): amendment 296 + note 177 + 1 space; NOTE_BUDGET = 500-296-1 = 203.
+- floor 1319/798/521/43, delta +6/+3/+3; fingerprint no. 223, NO migrate; clone_fp equality asserted.
+
+CARRIED MISMATCH (per the coordinator's 22:58 rule, stated here and in the carried list)
+- The «Việc kế» row carries «12 quyết định ở lưu trữ phần B»; the name-based count of AD-59 rows in the part-B decision
+  table gives DBEFORE = 11 before this run's two rows (the table holds 158 decision rows of all items; membership by name
+  is ambiguous — six part-three design decisions of 15-16/12 do not name AD-59 in their item cell). The number «12» was
+  NOT changed; the carried list now contains the counted item: «số «12 quyết định ở lưu trữ phần B» ở «Việc kế»: đếm bằng
+  lệnh các dòng có tên AD-59 ở bảng quyết định của phần B cho ra 11 dòng trước hai dòng của lượt này — số ở dòng giữ
+  nguyên, cách đếm theo tên chưa chặt (câu chữ, số đếm)».
+
+LIMITS STATED AS LIMITS (also carried in the written records): the page does not show the note of a decision yet; the
+full PostgreSQL suite was not re-run; the journey of part three is fixed from the code and the tests (the page shows the
+three sections but not the decision note); the clone rehearsals are rehearsals (never lock-phase numbers); the run-124
+dead agents at the corrected 18:11 with totalTokens null, never «completed».
+
+WHAT IS STILL NOT DONE
+- The running mode was not re-rehearsed with the review-2 texts (no attempt may start after 23:00); its last green dry run
+  (running 1, 22:47:52) predates review 2, so its written rehearsal rows carry the pre-review-2 texts.
+- r125_title.py and the real backup/release steps were never exercised (the rehearsal ends before them by design).
+- The real lock phase has not run; everything above is rehearsal-only on clones.
+- The spotcheck's last two string fixes were proven on the finished state (main run green after the fix) and the seeds
+  were re-fired with the final tool; the running-mode spotcheck with the final tool was not re-run (its earlier green run
+  predates the two string fixes, which only touch finished-mode checks and one running-invariant row compare that did not
+  change logic).
+
+INTERPRETATIONS (cumulative)
+1. «Grandparent of the sheet commit = 3ac49c4» implemented as parent of the sheet commit = 3ac49c4 (run-124 structure).
+2. Erratum row placed directly above the run-124 journal row (the archive-line-439 model), one below this run's journal row.
+3. {KILLED} appears twice in texts.json "journey": first = killed, second = total; {CONTROLS} = green controls.
+4. No SQLite-arm section in the mutation block (the brief's expected order names only the lab driver).
+5. Prep facts: hard asserts only on the logs the brief lists as facts; the later logs read leniently with asserts once present.
+6. Reader coverage «all 426 lines» matched against wc -l semantics of the PREV ledger.
+7. Counted repairs implemented as asserted swaps with the old text read from the real rows at run time; the run-113
+   «phần F»→«phần A» swap asserts the full sentence once.
+8. The rehearsal placeholder mutation log is the REAL reh2 body with the dirty-tree line replaced, labeled a placeholder.
+9. r125_evidence.py: no migrate/lab-version copies, the mutation log added, labels-125.txt written; dead-agent times
+   converted from UTC by code (+07:00), asserted 18:11, never typed.
+10. Review-1 fixes A-H: all applied. Review-2 fixes 1-4: all applied (1 DEAD_UTC raw UTC times; 2 the «Việc kế» insertion
+    inside the parenthetical with the counted decision number handled per the mismatch rule; 3 the rehearsal row's parsed
+    numbers and «mỗi đột biến»; 4 «danh sách thêm tệp `migrations/registry-runtime.lock.json`» and the demoted entry
+    printed above). The 22:58 addition (texts.json decision.thing + the mismatch rule) applied and rehearsed in attempt 10.
+
+CLOCK FACTS (commands and log lines quoted in the transcript): resumed 22:35:00; attempt 10 sheet commit 22:59:37; its dry
+run exit 0 before 23:01; WRITE GUARD green; spot check green «44 ok, 0 red» at 23:03:33; seeds re-fired 23:02-23:03;
+labels OK; evidence OK 121 files; previewdiff finished 23:04:20 (160 lines, 51806 chars). No attempt started after 23:00.
+REPORT WRITTEN AT 23:06:40 ON 2026-12-17

@@ -1,0 +1,60 @@
+All 499 wrapped lines were read and all measurements are done. Report follows.
+
+LINES: 499 of 499 wrapped lines read (wc -l reports 498 only because the last line has no trailing newline); no range skipped. Sections seen: ## 0. Trạng thái hiện tại; ## 1. Ủy quyền, phạm vi và cách điều hành; ## 2. Nơi làm việc và môi trường; ## 3. Giới hạn cứng; ## 4. Cách diễn đạt mức bằng chứng; ## 5. Quy trình mỗi lượt chạy; ## 6. Nguồn đóng băng; ## 7. Hạng mục; ## 8. Phiếu hạng mục đang làm; ## 9. Milestone hiện tại và tiêu chí; ## 10. Việc thuộc chủ dự án; ## 11. Rủi ro và blocker; ## 12. Bảng điều khiển và chi phí; ## 13. Lưu trữ.
+
+(b) Status line, verbatim:
+**Trạng thái lịch: ĐANG CHẠY.** Khi cần dừng mà không có công cụ tạm dừng lịch, dòng này được đổi thành `YÊU CẦU DỪNG` kèm lý do và thời điểm. Lượt nào đọc thấy thì không phát triển nữa, chỉ báo "CẦN CHỦ DỰ ÁN TẠM DỪNG LỊCH".
+It says ĐANG CHẠY (running); not a stop request.
+
+(c) Six counter rows of section 0, verbatim:
+| Lượt đã lấy khóa, tính dồn | 101 | Không |
+| Trong đó có tiến triển | 99 | Không |
+| Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng | 2 | Không |
+| Lượt BUSY hoặc BLOCKED: không có khóa | 27 | Không |
+| Lượt có tiến triển từ review 8 gần nhất | 2 | Sau review quản trị lần thứ 12; review gần nhất ở đầu lượt 22:04 ngày 14/12/2026 |
+| Lượt có tiến triển từ lần rà 32 gần nhất | 2 | Chỉ sau một lần rà 32; review 8 không đổi số này |
+All six match the expected 101 / 99 / 2 / 27 / 2 / 2; nothing differs.
+
+(d) The "| Sàn test |" row (the only one in the ledger; 12,701 characters). First 900 characters verbatim:
+| Sàn test | Mặc định (SQLite): chạy lại ở lượt 23:31 ngày 14/12/2026 trên cây sạch `1843293` (giao diện phần hai của AD-60: `app/static/influence-desk.js`, `app/static/influence-desk.css` và tệp hành trình `tests/browser_influence_execution.py` mà bộ mặc định không thu thập (AD-38); lượt này không đổi tệp mã Python dưới `app/` hay `migrations/`): 1232 phép thử thu thập, 758 đạt, 474 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (518,98 s). So với sàn trước đó (758 đạt, 474 bỏ qua): không đổi số. Trước đó, lượt giao diện phần một của AD-60: `app/static/influence-desk.js`, `app/static/influence-desk.css` và tệp hành trình `tests/browser_influence_execution.py` mà bộ mặc định không thu thập (AD-38); lượt này không đổi tệp mã Python dưới `app/` hay `migrations/`): 1232 phép thử thu thập, 758 đạt, 474 bỏ qua, 0 lỗi, 0 xfail, 43 subtest đạt (660,87 s). So với sàn trước đó (758 đạt, 474 bỏ qua): khôn
+The expected defect is confirmed at the first occurrence (char offset 495): the text there reads «Trước đó, lượt giao diện phần một của AD-60: `app/static/influence-desk.js» — after "Trước đó, lượt " it jumps straight to the item description; the time and tree «22:52 ngày 14/12/2026 trên cây sạch `152d649` («» are absent, which also leaves the dangling closing parenthesis «`migrations/`): 1232 phép thử thu thập» (no opening paren survives). "Trước đó, lượt" occurs 20 times in the row; each line below shows the string plus the 60 characters that follow it:
+occ 1: Trước đó, lượt giao diện phần một của AD-60: `app/static/influence-desk.js
+occ 2: Trước đó, lượt 18:37 ngày 14/12/2026 trên cây sạch `26253da` (mã phần năm 
+occ 3: Trước đó, lượt 17:17 ngày 14/12/2026 trên cây `ecc2f15` (mã phần bốn của A
+occ 4: Trước đó, lượt 16:14 ngày 14/12/2026 trên cây `2d4fb97` (mã phần ba của AD
+occ 5: Trước đó, lượt 15:16 ngày 14/12/2026 trên cây `08940d2` (mã phần hai của A
+occ 6: Trước đó, lượt 13:42 ngày 14/12/2026 trên cây `7f27941` (mã phần một của A
+occ 7: Trước đó, lượt 09:50 ngày 14/12/2026 trên cây `9f537d1` (theo đúng lệnh ở 
+occ 8: Trước đó, lượt 08:29 ngày 14/12/2026 trên cây `5058d5b` (mã phần hai của A
+occ 9: Trước đó, lượt 05:04 ngày 14/12/2026 trên cây sạch `7ec5e98` (mã phần một 
+occ 10: Trước đó, lượt 04:25 ngày 14/12/2026 trên cây sạch `424b4f4` (hoàn tất và 
+occ 11: Trước đó, lượt 03:56 ngày 14/12/2026 trên cây `2882088` (mã phần hai của A
+occ 12: Trước đó, lượt 03:26 ngày 14/12/2026 trên cây `b6b84ef` (sửa lọc `sent_at`
+occ 13: Trước đó, lượt 03:06 ngày 14/12/2026 trên cây `46a3240` (trang phần một củ
+occ 14: Trước đó, lượt 02:40 ngày 14/12/2026 trên cây `32daaa7` (thêm hai hàm phép
+occ 15: Trước đó, lượt 01:58 ngày 14/12/2026 trên cây `4b4d231` (thêm tệp phép thử
+occ 16: Trước đó, lượt 00:36 ngày 14/12/2026 trên cây `00baf8e` (đóng AD-56: hai s
+occ 17: Trước đó, lượt 23:51 ngày 13/12/2026 trên cây `9fa285f` (giao diện của AD-
+occ 18: Trước đó, lượt 23:08 ngày 13/12/2026 trên cây `6818319` (thêm tệp phép thử
+occ 19: Trước đó, lượt 22:09 ngày 13/12/2026 trên cây `c483d65` (thêm một phép thử
+occ 20: Trước đó, lượt 21:42 ngày 13/12/2026 trên cây `e001641`: 1131 thu thập, 71
+
+(e) Rows contradicting the current state (run 101 records commit `3439891`; run 102 builds part three / hồ sơ thỏa thuận of `#/influence`; review 8 no. 13 at head of run 107; rà 32 no. 4 at head of run 131; items 62 / DONE 23; floor 1232/758/474/43): none found. Verification done by Python counts: `3439891` occurs 0 times (expected — the ledger is written by that commit itself); all 5 hits of "lượt 102" (section 0 rows "Hạng mục đang làm" and "Việc kế", the checkpoint, sheet field 15 handoff) say part three agreements; "lần thứ 13" / "lượt 107" (3 hits each) and "lượt 131" (3 hits) all agree with the schedule; section 12 row "| Hạng mục của vòng tự động | 62 hạng mục (AD-00 đến AD-61): DONE 23, OPEN 35, IN_PROGRESS 1, BLOCKED 3 (AD-35, AD-49, AD-50; chờ chủ dự án) |" matches 62 / DONE 23; section 12 "Kiểm thử" row and the Sàn test row both carry 1232 thu thập / 758 đạt / 474 bỏ qua / 43 subtest.
+Known, already reported: (1) AD-52 row (section 7) ends "| OPEN |" while it waits for the owner; (2) AD-29 row (section 7) demands «Xác minh ở GitHub main trước» while section 2 states «Chưa đẩy lên GitHub cho đến khi chủ dự án yêu cầu»; (3) the section 0 «Chờ chủ dự án» row still reads «G-10 (một hạng mục về chất lượng đầu ra của các vai AI trước AD-58, AD-57, AD-60, AD-59; đề xuất ở lượt 74, ghi vào dòng này ở lượt 82)»; (4) the run-101 decision row in the archive carries an ISO date — archive not read, per instructions.
+
+(f) AD-60 sheet (### AD-60, section 8). Field 10 (Acceptance criteria), parts on part three, verbatim:
+Criterion: «Phần hai đến năm: bản thảo có số ngoài phát ngôn đã duyệt → kiểm trả `outside_scope`, không đánh dấu được «đã kiểm»; dòng thỏa thuận `signed` chỉ nhận sau lần duyệt của khách; việc quá hạn hiện đúng ở lần đọc; có digest biên lai thì `reconciled».»
+Progress record: «Tiến độ lượt 16:14 ngày 14/12/2026 (`2d4fb97`): phần ba đạt trọn trên SQLite và PostgreSQL lab (ghi dòng thỏa thuận có mức phí; `signed` khi chưa có lần duyệt trả 409, không ghi gì; khách duyệt theo số bản và digest; `sent_outside`, rồi `signed` được nhận; bản mới làm lần duyệt cũ hết đếm; dòng đã `signed` cố định; chéo tenant và chéo khách trả 404 hai lần; SQL thô có đối chứng dương; audit nhân viên một, khách không; chèn đối thủ 6 kịch bản và 6/6 đột biến bị bắt, gồm hai nhánh còn nợ của phần hai; cổng mức 4). Chưa làm: giao diện phần một đến ba, các phần bốn và năm, tài liệu module và đóng L3.»
+Design decisions on agreements held by the ledger itself, verbatim:
+Field 6 (Scope): «Phần ba, hồ sơ quyền, hợp đồng, giá và thù lao (`influence_agreements`, chỉ thêm, theo ứng viên): tham chiếu biểu mẫu đồng ý quyền hình ảnh và digest của nó, trạng thái hợp đồng `drafted` → `sent_outside` → `signed`, mức phí khai theo tiền tệ và đơn vị; mỗi dòng do người liên hệ của khách duyệt theo số bản và digest trước khi được ghi `signed».»
+Field 8: «Hồ sơ thỏa thuận: nhân viên ghi dòng hồ sơ; khách duyệt theo số bản và digest; `signed` chỉ nhận khi có lần duyệt của khách cho đúng dòng đó.»
+Field 9 (lượt 95): «Lượt 95 (`2d4fb97`): cài `migrations/influence/004_agreements.sql` (`amc_acl.influence_versions=[1, 2, 3, 4]`; 3 bảng: dòng `influence_agreements` giữ con trỏ bản hiện hành và trạng thái hợp đồng, còn bản `influence_agreement_revisions` và lần duyệt `influence_agreement_approvals` chỉ thêm; 7 chính sách dòng, 4 hàm trigger), thêm vào `app/influence_execution_models.py` (14 guard SQLite) và `app/influence_execution.py` (6 route; mỗi route một nhánh `except DBAPIError` phân biệt bằng `isinstance`, để mọi nhánh phân biệt được khi đột biến; không `FOR UPDATE` hàng cha).»
+Field 12: «bản của bản thảo, kết quả kiểm và dòng hồ sơ thỏa thuận chỉ nhận thêm, chuyển trạng thái do trigger giữ (42501 khi vi phạm ở PostgreSQL)»
+Field lengths in characters (whole row line, counted with Python): "| 10. Acceptance criteria |" = 4463; "| 11. Test requirements |" = 3117; "| 14. Required evidence |" = 2437; "| 15. Stop, rollback, handoff |" = 3743.
+
+(g) Checkpoint row of section 0, verbatim:
+Việc ưu tiên sentence: «Việc ưu tiên: lượt 102 lấy khóa bằng mã `AD-60` (đang IN_PROGRESS; mã phần một ở `7f27941`, phần hai ở `08940d2`, phần ba ở `2d4fb97`, phần bốn ở `ecc2f15`, phần năm ở `26253da`, `influence_versions=[1, 2, 3, 4, 5, 6]`; giao diện phần một ở `152d649`, phần hai ở `1843293`) và dựng giao diện phần ba (hồ sơ thỏa thuận) của trang `#/influence` theo bảng màn hình ↔ route ↔ vai ở lưu trữ phần B (quyết định của lượt 100; mẫu: `$W/tmp/r101.py` cho lượt thêm một phần trang của một hạng mục đã mở, `$W/tmp/r100.py` cho phần đầu của trang).»
+Point (1): «(1) TRƯỚC khi vẽ mỗi phần: đọc route của phần đó ở `app/influence_execution.py` (bảng đủ ở lưu trữ phần B), thêm hành trình vào `tests/browser_influence_execution.py` bằng hàm `tools` của tệp ấy (mẫu của phần hai: `reveal`, `history`; biến của `with` như `origin` truyền vào hàm), viết bước mới, chạy đỏ trên trang cũ rồi vẽ; khẳng định về khối trong panel đặt sau khi panel mở và sau phép thử chờ nạp; chữ trong `<details>` đóng đọc bằng `text_content` (lỗi của lượt 101); nút nằm trong `<details>` đóng không được tính là đang hiện khi trả tiêu điểm (lỗi của lượt 100).»
+Point (2): «(2) mỗi phần: hành trình Chromium ở 1440 px, 820 px và 390 px, sáng và tối, bằng bàn phím; import fixture `client` của `tests/browser_c3_content_gate.py`; đợi hết animation ở chế độ giảm chuyển động; nhân viên từ vai editor mới thấy form ghi, người liên hệ của khách chỉ thấy form quyết định.»
+
+Files: wrapped copy at C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r102-ledger-w.txt (written by the provided r42_wrap_generic.py; no custom wrapper needed); verbatim extraction scratch at C:\Users\PC\Documents\Codex\2026-11-23\o\outputs\AMC-STRATEGY-PROVENANCE-01\tmp\r102_agent_analysis.txt (read-only aid written by Python per the sanctioned file+Read mechanism). Nothing else was written, modified or run; no tests, no git state changes, no lock access.

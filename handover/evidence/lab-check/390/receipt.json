@@ -1,0 +1,102 @@
+{
+  "width": 390,
+  "input": "touch",
+  "case": "acoustic-panel",
+  "scope": {
+    "tenant_id": "60b6cebd-9f52-4d2c-ae31-7b2bd3bafa62",
+    "campaign_id": "798b2bd4-66d5-4aaf-93d5-ed6d13164cc3",
+    "campaign_name": "Phòng thu Hà Nội"
+  },
+  "approved_plan": {
+    "id": "fd58d85e-6f9b-4c4b-934b-a10da41a5d46",
+    "campaign_id": "798b2bd4-66d5-4aaf-93d5-ed6d13164cc3",
+    "revision": 1,
+    "digest": "14b3b1653c68cc681eeebbf637abd95c5132414bf7777afb6c426b9f223d7a92",
+    "status": "approved"
+  },
+  "objective": "Tăng yêu cầu báo giá tấm gỗ cho dự án phòng thu",
+  "target_outcome": "Yêu cầu đủ số lượng và địa bàn để báo giá",
+  "duration_days": 14,
+  "brief_id": "b30cf433-cfe4-4e8f-b851-1e5bd4a55c51",
+  "manifest": {
+    "id": "bce21ef9-35df-4ce5-b19f-8750eec1f3a2",
+    "digest": "8e46180f35dee07fbd7d7eab9553fa7ca3aecdbe216ae029760643894730b335",
+    "brief_id": "b30cf433-cfe4-4e8f-b851-1e5bd4a55c51",
+    "workflow": "WF-03/research-strategy-draft@3"
+  },
+  "queue_http": 200,
+  "queue_response": {
+    "id": "8fe08c5c-0349-4e66-913a-72dfd6219b61",
+    "state": "queued"
+  },
+  "run": {
+    "id": "8fe08c5c-0349-4e66-913a-72dfd6219b61",
+    "state": "queued",
+    "deliverable_id": null,
+    "checkpoint_count": 0,
+    "budget_microusd": 10000,
+    "reserved_microusd": 0,
+    "last_error": null,
+    "journal": []
+  },
+  "queue_receipt": "676b4389-8140-4e2c-88d9-159a2022c445",
+  "commission": {
+    "plan_id": "fd58d85e-6f9b-4c4b-934b-a10da41a5d46",
+    "revision": 1,
+    "plan_digest": "14b3b1653c68cc681eeebbf637abd95c5132414bf7777afb6c426b9f223d7a92",
+    "manifest_id": "bce21ef9-35df-4ce5-b19f-8750eec1f3a2",
+    "manifest_digest": "8e46180f35dee07fbd7d7eab9553fa7ca3aecdbe216ae029760643894730b335",
+    "target_outcome": "Yêu cầu đủ số lượng và địa bàn để báo giá",
+    "channel": "web",
+    "duration_days": 14,
+    "simulated_media_budget_vnd": 50000,
+    "ai_budget_microusd_per_run": 10000
+  },
+  "registry": {
+    "workflow": "WF-03/research-strategy-draft@3",
+    "manifest_digest": "cf9078f2aa283cc7a9e9c273abd3077338c94ebe0f51a65e0a30c33254d94969",
+    "skills": [
+      "director",
+      "research",
+      "strategy"
+    ]
+  },
+  "assets_without_document": [
+    "ad",
+    "calendar",
+    "creative_brief",
+    "social"
+  ],
+  "repeat_request": {
+    "id": "8fe08c5c-0349-4e66-913a-72dfd6219b61",
+    "state": "queued"
+  },
+  "pending_revision_refused_http": 409,
+  "waiting_documents": {
+    "hand_made_same_campaign": "submitted",
+    "same_title_other_campaign": "submitted"
+  },
+  "plan_reads": {
+    "opened": {
+      "revision": "v1",
+      "objective": "Tăng yêu cầu báo giá tấm gỗ cho dự án phòng thu",
+      "target_outcome": "Yêu cầu đủ số lượng và địa bàn để báo giá",
+      "duration": "14 ngày",
+      "campaign_id": "798b2bd4-66d5-4aaf-93d5-ed6d13164cc3"
+    },
+    "reloaded": {
+      "revision": "v1",
+      "objective": "Tăng yêu cầu báo giá tấm gỗ cho dự án phòng thu",
+      "target_outcome": "Yêu cầu đủ số lượng và địa bàn để báo giá",
+      "duration": "14 ngày",
+      "campaign_id": "798b2bd4-66d5-4aaf-93d5-ed6d13164cc3"
+    }
+  },
+  "page_errors": [],
+  "stop": {
+    "stage": "run queued",
+    "worker_started": false,
+    "model_calls": 0,
+    "missing_link": "deliverable_id stays empty until a pool worker executes director@4, research@4 and strategy@4 against the local model"
+  }
+}

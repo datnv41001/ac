@@ -1,0 +1,12 @@
+{
+ "service": {
+  "answered_500": 10,
+  "closed": 2,
+  "other": 0
+ },
+ "database": {
+  "answered_500": 8,
+  "closed": 4,
+  "other": 0
+ }
+}

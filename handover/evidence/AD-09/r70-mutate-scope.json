@@ -1,0 +1,12 @@
+{
+  "test": "tests/test_influence.py::test_only_staff_write_and_only_the_contact_of_this_client_reads_and_approves",
+  "fixtures": {"test_influence": []},
+  "plugins": ["agency_fixtures", "conftest"],
+  "arguments": ["api"],
+  "target": {
+    "module": "app.influence",
+    "name": "visible",
+    "old": "    return stmt if membership.role != \"client_viewer\" else stmt.where(Brief.client_id == membership.client_id)",
+    "new": "    return stmt"
+  }
+}

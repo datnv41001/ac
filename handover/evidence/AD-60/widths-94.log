@@ -1,0 +1,23 @@
+varchar columns: 21 in 3 tables
+ok  | influence_drafts.id               | width  36 | longest written 36   | uuid
+ok  | influence_drafts.tenant_id        | width  36 | longest written 36   | uuid
+ok  | influence_drafts.brief_id         | width  36 | longest written 36   | uuid
+ok  | influence_drafts.kind             | width  16 | longest written 13   | DraftBody literal
+ok  | influence_drafts.title            | width 160 | longest written 160  | AddDraft
+ok  | influence_drafts.author_id        | width  36 | longest written 36   | uuid
+ok  | influence_drafts.request_key      | width  96 | longest written 96   | AddDraft
+ok  | influence_drafts.request_digest   | width  64 | longest written 64   | sha256 hex
+ok  | influence_drafts.checked_digest   | width  64 | longest written 64   | sha256 hex
+ok  | influence_drafts.checked_by       | width  36 | longest written 36   | uuid
+ok  | influence_draft_revisions.id               | width  36 | longest written 36   | uuid
+ok  | influence_draft_revisions.tenant_id        | width  36 | longest written 36   | uuid
+ok  | influence_draft_revisions.draft_id         | width  36 | longest written 36   | uuid
+ok  | influence_draft_revisions.digest           | width  64 | longest written 64   | sha256 hex
+ok  | influence_draft_revisions.author_id        | width  36 | longest written 36   | uuid
+ok  | influence_scope_checks.id               | width  36 | longest written 36   | uuid
+ok  | influence_scope_checks.tenant_id        | width  36 | longest written 36   | uuid
+ok  | influence_scope_checks.draft_id         | width  36 | longest written 36   | uuid
+ok  | influence_scope_checks.digest           | width  64 | longest written 64   | sha256 hex
+ok  | influence_scope_checks.result           | width  16 | longest written 13   | result vocabulary
+ok  | influence_scope_checks.checked_by       | width  36 | longest written 36   | uuid
+BAD widths: 0

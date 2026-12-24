@@ -1,0 +1,786 @@
+{
+ "same_request_by_canonical_digest": true,
+ "property_order_as_the_application_sends_it": {
+  "director": [
+   "primary_assignment",
+   "secondary_assignment"
+  ],
+  "research": [
+   "segment",
+   "source_ids",
+   "buyer_problem",
+   "evidence_needed",
+   "research_question"
+  ],
+  "strategy": [
+   "rationale",
+   "source_ids",
+   "positioning",
+   "channel_choice",
+   "test_hypothesis",
+   "measurable_action",
+   "measurement_method"
+  ]
+ },
+ "property_order_in_the_rebuilt_bodies": {
+  "director": [
+   "primary_assignment",
+   "secondary_assignment"
+  ],
+  "research": [
+   "research_question",
+   "evidence_needed",
+   "segment",
+   "buyer_problem",
+   "source_ids"
+  ],
+  "strategy": [
+   "positioning",
+   "rationale",
+   "channel_choice",
+   "test_hypothesis",
+   "measurable_action",
+   "measurement_method",
+   "source_ids"
+  ]
+ },
+ "rebuilt_bodies_with_another_property_order_than_the_application": "48 of 72",
+ "field_order_equals_request_order_in_every_known_return": true,
+ "known_returns": [
+  {
+   "role": "c3_skills_director",
+   "key": "seller-01-director-1",
+   "state": "default",
+   "return": "79425d94fc56",
+   "field_order": [
+    "primary_assignment",
+    "secondary_assignment"
+   ],
+   "request_property_order": [
+    "primary_assignment",
+    "secondary_assignment"
+   ],
+   "where": [
+    "journey default run 1"
+   ],
+   "times": 1
+  },
+  {
+   "role": "c3_skills_research",
+   "key": "seller-01-research-1",
+   "state": "default",
+   "return": "177950fa56ec",
+   "field_order": [
+    "segment",
+    "source_ids",
+    "buyer_problem",
+    "evidence_needed",
+    "research_question"
+   ],
+   "request_property_order": [
+    "segment",
+    "source_ids",
+    "buyer_problem",
+    "evidence_needed",
+    "research_question"
+   ],
+   "where": [
+    "journey default run 1"
+   ],
+   "times": 1
+  },
+  {
+   "role": "c3_skills_strategy",
+   "key": "seller-01-strategy-1",
+   "state": "default",
+   "return": "683cf91f8cc5",
+   "field_order": [
+    "rationale",
+    "source_ids",
+    "positioning",
+    "channel_choice",
+    "test_hypothesis",
+    "measurable_action",
+    "measurement_method"
+   ],
+   "request_property_order": [
+    "rationale",
+    "source_ids",
+    "positioning",
+    "channel_choice",
+    "test_hypothesis",
+    "measurable_action",
+    "measurement_method"
+   ],
+   "where": [
+    "journey default run 1"
+   ],
+   "times": 1
+  },
+  {
+   "role": "c3_skills_director",
+   "key": "seller-01-director-2",
+   "state": "default",
+   "return": "79425d94fc56",
+   "field_order": [
+    "primary_assignment",
+    "secondary_assignment"
+   ],
+   "request_property_order": [
+    "primary_assignment",
+    "secondary_assignment"
+   ],
+   "where": [
+    "journey default run 2"
+   ],
+   "times": 1
+  },
+  {
+   "role": "c3_skills_research",
+   "key": "seller-01-research-2",
+   "state": "default",
+   "return": "a48a33bb7df1",
+   "field_order": [
+    "segment",
+    "source_ids",
+    "buyer_problem",
+    "evidence_needed",
+    "research_question"
+   ],
+   "request_property_order": [
+    "segment",
+    "source_ids",
+    "buyer_problem",
+    "evidence_needed",
+    "research_question"
+   ],
+   "where": [
+    "journey default run 2"
+   ],
+   "times": 1
+  },
+  {
+   "role": "c3_skills_strategy",
+   "key": "seller-01-strategy-2",
+   "state": "default",
+   "return": "aa9f8af84d19",
+   "field_order": [
+    "rationale",
+    "source_ids",
+    "positioning",
+    "channel_choice",
+    "test_hypothesis",
+    "measurable_action",
+    "measurement_method"
+   ],
+   "request_property_order": [
+    "rationale",
+    "source_ids",
+    "positioning",
+    "channel_choice",
+    "test_hypothesis",
+    "measurable_action",
+    "measurement_method"
+   ],
+   "where": [
+    "journey default run 2"
+   ],
+   "times": 1
+  },
+  {
+   "role": "c3_skills_director",
+   "key": "seller-01-director-3",
+   "state": "default",
+   "return": "79425d94fc56",
+   "field_order": [
+    "primary_assignment",
+    "secondary_assignment"
+   ],
+   "request_property_order": [
+    "primary_assignment",
+    "secondary_assignment"
+   ],
+   "where": [
+    "journey default run 3"
+   ],
+   "times": 1
+  },
+  {
+   "role": "c3_skills_research",
+   "key": "seller-01-research-3",
+   "state": "default",
+   "return": "a48a33bb7df1",
+   "field_order": [
+    "segment",
+    "source_ids",
+    "buyer_problem",
+    "evidence_needed",
+    "research_question"
+   ],
+   "request_property_order": [
+    "segment",
+    "source_ids",
+    "buyer_problem",
+    "evidence_needed",
+    "research_question"
+   ],
+   "where": [
+    "journey default run 3"
+   ],
+   "times": 1
+  },
+  {
+   "role": "c3_skills_strategy",
+   "key": "seller-01-strategy-3",
+   "state": "default",
+   "return": "5cfd2433e157",
+   "field_order": [
+    "rationale",
+    "source_ids",
+    "positioning",
+    "channel_choice",
+    "test_hypothesis",
+    "measurable_action",
+    "measurement_method"
+   ],
+   "request_property_order": [
+    "rationale",
+    "source_ids",
+    "positioning",
+    "channel_choice",
+    "test_hypothesis",
+    "measurable_action",
+    "measurement_method"
+   ],
+   "where": [
+    "journey default run 3"
+   ],
+   "times": 1
+  },
+  {
+   "role": "c3_skills_director",
+   "key": "seller-01-director-1",
+   "state": "cold",
+   "return": "79425d94fc56",
+   "field_order": [
+    "primary_assignment",
+    "secondary_assignment"
+   ],
+   "request_property_order": [
+    "primary_assignment",
+    "secondary_assignment"
+   ],
+   "where": [
+    "journey cold run 1"
+   ],
+   "times": 1
+  },
+  {
+   "role": "c3_skills_research",
+   "key": "seller-01-research-1",
+   "state": "cold",
+   "return": "177950fa56ec",
+   "field_order": [
+    "segment",
+    "source_ids",
+    "buyer_problem",
+    "evidence_needed",
+    "research_question"
+   ],
+   "request_property_order": [
+    "segment",
+    "source_ids",
+    "buyer_problem",
+    "evidence_needed",
+    "research_question"
+   ],
+   "where": [
+    "journey cold run 1"
+   ],
+   "times": 1
+  },
+  {
+   "role": "c3_skills_strategy",
+   "key": "seller-01-strategy-1",
+   "state": "cold",
+   "return": "683cf91f8cc5",
+   "field_order": [
+    "rationale",
+    "source_ids",
+    "positioning",
+    "channel_choice",
+    "test_hypothesis",
+    "measurable_action",
+    "measurement_method"
+   ],
+   "request_property_order": [
+    "rationale",
+    "source_ids",
+    "positioning",
+    "channel_choice",
+    "test_hypothesis",
+    "measurable_action",
+    "measurement_method"
+   ],
+   "where": [
+    "journey cold run 1"
+   ],
+   "times": 1
+  },
+  {
+   "role": "c3_skills_director",
+   "key": "seller-01-director-2",
+   "state": "cold",
+   "return": "79425d94fc56",
+   "field_order": [
+    "primary_assignment",
+    "secondary_assignment"
+   ],
+   "request_property_order": [
+    "primary_assignment",
+    "secondary_assignment"
+   ],
+   "where": [
+    "journey cold run 2"
+   ],
+   "times": 1
+  },
+  {
+   "role": "c3_skills_research",
+   "key": "seller-01-research-2",
+   "state": "cold",
+   "return": "177950fa56ec",
+   "field_order": [
+    "segment",
+    "source_ids",
+    "buyer_problem",
+    "evidence_needed",
+    "research_question"
+   ],
+   "request_property_order": [
+    "segment",
+    "source_ids",
+    "buyer_problem",
+    "evidence_needed",
+    "research_question"
+   ],
+   "where": [
+    "journey cold run 2"
+   ],
+   "times": 1
+  },
+  {
+   "role": "c3_skills_strategy",
+   "key": "seller-01-strategy-2",
+   "state": "cold",
+   "return": "683cf91f8cc5",
+   "field_order": [
+    "rationale",
+    "source_ids",
+    "positioning",
+    "channel_choice",
+    "test_hypothesis",
+    "measurable_action",
+    "measurement_method"
+   ],
+   "request_property_order": [
+    "rationale",
+    "source_ids",
+    "positioning",
+    "channel_choice",
+    "test_hypothesis",
+    "measurable_action",
+    "measurement_method"
+   ],
+   "where": [
+    "journey cold run 2"
+   ],
+   "times": 1
+  },
+  {
+   "role": "c3_skills_director",
+   "key": "seller-01-director-3",
+   "state": "cold",
+   "return": "79425d94fc56",
+   "field_order": [
+    "primary_assignment",
+    "secondary_assignment"
+   ],
+   "request_property_order": [
+    "primary_assignment",
+    "secondary_assignment"
+   ],
+   "where": [
+    "journey cold run 3"
+   ],
+   "times": 1
+  },
+  {
+   "role": "c3_skills_research",
+   "key": "seller-01-research-3",
+   "state": "cold",
+   "return": "177950fa56ec",
+   "field_order": [
+    "segment",
+    "source_ids",
+    "buyer_problem",
+    "evidence_needed",
+    "research_question"
+   ],
+   "request_property_order": [
+    "segment",
+    "source_ids",
+    "buyer_problem",
+    "evidence_needed",
+    "research_question"
+   ],
+   "where": [
+    "journey cold run 3"
+   ],
+   "times": 1
+  },
+  {
+   "role": "c3_skills_strategy",
+   "key": "seller-01-strategy-3",
+   "state": "cold",
+   "return": "683cf91f8cc5",
+   "field_order": [
+    "rationale",
+    "source_ids",
+    "positioning",
+    "channel_choice",
+    "test_hypothesis",
+    "measurable_action",
+    "measurement_method"
+   ],
+   "request_property_order": [
+    "rationale",
+    "source_ids",
+    "positioning",
+    "channel_choice",
+    "test_hypothesis",
+    "measurable_action",
+    "measurement_method"
+   ],
+   "where": [
+    "journey cold run 3"
+   ],
+   "times": 1
+  },
+  {
+   "role": "c3_skills_research",
+   "key": "seller-01-research-1",
+   "state": "cache on",
+   "return": "ea76da7e2e23",
+   "field_order": [
+    "research_question",
+    "evidence_needed",
+    "segment",
+    "buyer_problem",
+    "source_ids"
+   ],
+   "request_property_order": [
+    "research_question",
+    "evidence_needed",
+    "segment",
+    "buyer_problem",
+    "source_ids"
+   ],
+   "where": [
+    "replay A-verbatim #1",
+    "replay A-verbatim #2",
+    "replay A-verbatim #3",
+    "replay A-verbatim #4",
+    "replay A-verbatim #5",
+    "replay A-verbatim #6",
+    "replay C-interleaved #1"
+   ],
+   "times": 9
+  },
+  {
+   "role": "c3_skills_research",
+   "key": "seller-01-research-1",
+   "state": "cache off",
+   "return": "c7a6b64f6837",
+   "field_order": [
+    "research_question",
+    "evidence_needed",
+    "segment",
+    "buyer_problem",
+    "source_ids"
+   ],
+   "request_property_order": [
+    "research_question",
+    "evidence_needed",
+    "segment",
+    "buyer_problem",
+    "source_ids"
+   ],
+   "where": [
+    "replay B-no-cache #1",
+    "replay B-no-cache #2",
+    "replay B-no-cache #3",
+    "replay B-no-cache #4",
+    "replay B-no-cache #5",
+    "replay B-no-cache #6",
+    "replay F-cold-again #1",
+    "replay F-cold-again #2",
+    "replay F-cold-again #3",
+    "replay F-cold-again #4"
+   ],
+   "times": 10
+  },
+  {
+   "role": "c3_skills_director",
+   "key": "seller-01-director-1",
+   "state": "cache on",
+   "return": "79425d94fc56",
+   "field_order": [
+    "primary_assignment",
+    "secondary_assignment"
+   ],
+   "request_property_order": [
+    "primary_assignment",
+    "secondary_assignment"
+   ],
+   "where": [
+    "replay C-interleaved #1"
+   ],
+   "times": 3
+  },
+  {
+   "role": "c3_skills_strategy",
+   "key": "seller-01-strategy-1",
+   "state": "cache on",
+   "return": "9776fcbceeee",
+   "field_order": [
+    "positioning",
+    "rationale",
+    "channel_choice",
+    "test_hypothesis",
+    "measurable_action",
+    "measurement_method",
+    "source_ids"
+   ],
+   "request_property_order": [
+    "positioning",
+    "rationale",
+    "channel_choice",
+    "test_hypothesis",
+    "measurable_action",
+    "measurement_method",
+    "source_ids"
+   ],
+   "where": [
+    "replay D-strategy-verbatim #1",
+    "replay D-strategy-verbatim #2"
+   ],
+   "times": 2
+  },
+  {
+   "role": "c3_skills_strategy",
+   "key": "seller-01-strategy-1",
+   "state": "cache off",
+   "return": "5537ca25c660",
+   "field_order": [
+    "positioning",
+    "rationale",
+    "channel_choice",
+    "test_hypothesis",
+    "measurable_action",
+    "measurement_method",
+    "source_ids"
+   ],
+   "request_property_order": [
+    "positioning",
+    "rationale",
+    "channel_choice",
+    "test_hypothesis",
+    "measurable_action",
+    "measurement_method",
+    "source_ids"
+   ],
+   "where": [
+    "replay D-strategy-no-cache #1",
+    "replay D-strategy-no-cache #2"
+   ],
+   "times": 2
+  },
+  {
+   "role": "c3_skills_research",
+   "key": "seller-01-research-2",
+   "state": "cache on",
+   "return": "e947f26fd27d",
+   "field_order": [
+    "research_question",
+    "evidence_needed",
+    "segment",
+    "buyer_problem",
+    "source_ids"
+   ],
+   "request_property_order": [
+    "research_question",
+    "evidence_needed",
+    "segment",
+    "buyer_problem",
+    "source_ids"
+   ],
+   "where": [
+    "replay E-research2-verbatim #1",
+    "replay E-research2-verbatim #2"
+   ],
+   "times": 2
+  },
+  {
+   "role": "c3_skills_research",
+   "key": "seller-01-research-2",
+   "state": "cache off",
+   "return": "e947f26fd27d",
+   "field_order": [
+    "research_question",
+    "evidence_needed",
+    "segment",
+    "buyer_problem",
+    "source_ids"
+   ],
+   "request_property_order": [
+    "research_question",
+    "evidence_needed",
+    "segment",
+    "buyer_problem",
+    "source_ids"
+   ],
+   "where": [
+    "replay E-research2-no-cache #1",
+    "replay E-research2-no-cache #2"
+   ],
+   "times": 2
+  }
+ ],
+ "calls": [
+  {
+   "name": "research request, application key order",
+   "key": "seller-01-research-1",
+   "no_cache": true,
+   "request_property_order": [
+    "segment",
+    "source_ids",
+    "buyer_problem",
+    "evidence_needed",
+    "research_question"
+   ],
+   "return": "177950fa56ec",
+   "field_order": [
+    "segment",
+    "source_ids",
+    "buyer_problem",
+    "evidence_needed",
+    "research_question"
+   ],
+   "content": "{\"segment\": \"Huế\", \"source_ids\": [\"F1\", \"F2\"], \"buyer_problem\": \"Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định.\", \"evidence_needed\": \"Khách cần xác nhận mẫu vải nâu trước khi quyết định.\", \"research_question\": \"Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định?\"}",
+   "finish_reason": "stop",
+   "usage": {
+    "completion_tokens": 92,
+    "prompt_tokens": 888,
+    "total_tokens": 980,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 888,
+    "prompt_ms": 2203.695,
+    "prompt_per_token_ms": 2.4816385135135137,
+    "prompt_per_second": 402.95957471428665,
+    "predicted_n": 92,
+    "predicted_ms": 2646.964,
+    "predicted_per_token_ms": 29.087516483516485,
+    "predicted_per_second": 34.37900931028907
+   },
+   "prompt_n": 888,
+   "cached_tokens": 0,
+   "prompt_ms": 2203.695,
+   "predicted_ms": 2646.964,
+   "prompt_tokens": 888,
+   "output_tokens": 92,
+   "seconds": 4.875,
+   "known_places_of_this_return": [
+    "journey cold run 1",
+    "journey cold run 2",
+    "journey cold run 3",
+    "journey default run 1"
+   ]
+  },
+  {
+   "name": "strategy request, application key order",
+   "key": "seller-01-strategy-1",
+   "no_cache": true,
+   "request_property_order": [
+    "rationale",
+    "source_ids",
+    "positioning",
+    "channel_choice",
+    "test_hypothesis",
+    "measurable_action",
+    "measurement_method"
+   ],
+   "return": "683cf91f8cc5",
+   "field_order": [
+    "rationale",
+    "source_ids",
+    "positioning",
+    "channel_choice",
+    "test_hypothesis",
+    "measurable_action",
+    "measurement_method"
+   ],
+   "content": "{\"rationale\": \"Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định.\", \"source_ids\": [\"F1\", \"F2\"], \"positioning\": \"Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định.\", \"channel_choice\": \"trang sản phẩm\", \"test_hypothesis\": \"Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định.\", \"measurable_action\": \"Yêu cầu đã xác nhận cho SEH-101\", \"measurement_method\": \"moq, tax, unit, currency, tier_max, tier_min, conditions, amount_minor, basis_quantity, conditions, acceptance_criteria, buyer_action, editorial_style, channel, region, brand, locale, sku, task_intent\"}",
+   "finish_reason": "stop",
+   "usage": {
+    "completion_tokens": 201,
+    "prompt_tokens": 1050,
+    "total_tokens": 1251,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 1050,
+    "prompt_ms": 2656.276,
+    "prompt_per_token_ms": 2.5297866666666664,
+    "prompt_per_second": 395.2902484530975,
+    "predicted_n": 201,
+    "predicted_ms": 6329.107,
+    "predicted_per_token_ms": 31.645535,
+    "predicted_per_second": 31.600034570437817
+   },
+   "prompt_n": 1050,
+   "cached_tokens": 0,
+   "prompt_ms": 2656.276,
+   "predicted_ms": 6329.107,
+   "prompt_tokens": 1050,
+   "output_tokens": 201,
+   "seconds": 9.047,
+   "known_places_of_this_return": [
+    "journey cold run 1",
+    "journey cold run 2",
+    "journey cold run 3",
+    "journey default run 1"
+   ]
+  }
+ ],
+ "call_without_a_kept_answer": {
+  "name": "research request, rebuilt key order, a control for the replay",
+  "server_log": "call-28-server-log.txt",
+  "prompt_tokens_evaluated": [
+   888
+  ],
+  "tokens_generated": [
+   101
+  ],
+  "answer_kept": false,
+  "reason": "script error after the call and before the write; the budget counts the call"
+ }
+}

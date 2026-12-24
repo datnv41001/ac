@@ -1,0 +1,51 @@
+ok   HEAD equals the backup and the tree is clean
+ok   the records commit touches the three record documents only and its subject names run 108
+ok   the commit before the records is the document commit of this run (one file, subject of the module documentation)
+ok   numstat of the records commit equals the summary line of the real write: ledger 15 changed, archive 2 added, lessons 1 added
+ok   no lock file is left
+ok   the token of the run is in none of the committed documents
+ok   code tree equals the tree of the floor 0a26104: 4 files changed since it, all under docs/, the same list as the fact file
+ok   the module document at HEAD has the line count and the five headings of the fact file
+ok   the document check on disk states the numbers of the fact file
+ok   sections 1, 3, 4, 5, 6, 10 identical to the commit before the records
+ok   only sections 0, 7, 8 and 12 changed
+ok   the floor row, «Kiểm thử», «Milestone» and «Fingerprint runtime» are unchanged
+ok   62 items: DONE 24, OPEN 34, IN_PROGRESS 1, BLOCKED-OWNER 3; the AD-60 row gained the document and stays IN_PROGRESS
+ok   counters 108 / 106 / 2 / 27 / 1 / 9: lock, progress, review and ra-32 counters +1, failed and lockless unchanged
+ok   «Lịch»: the review and ra 32 sentences are those of the commit before the records
+ok   «Lịch»: the repaired clause names runs 107 and 108 with the lock start, the gap, the release of run 107 and the twentieth consecutive arrival; the wrong clause is gone
+ok   positive control of the repair: the wrong clause (105 and 107) IS in the commit before the records
+ok   «Lịch»: totals one hundred and eight with a lock, one hundred and six with progress, twenty-seven without a lock
+ok   counter note row unchanged (review 13, its write time)
+ok   the archive gained exactly 2 lines
+ok   the journal row of run 108 is the first row of the run table with six cells, the lock start and the write time of the labels
+ok   the journal row states the repair, the registry time of the reader's second finding and the blocker row
+ok   the next row of the table is the journal row of run 107 (first row of the table before this commit)
+ok   one measurement row with two cells: document, write time, names, and the counts recomputed from the code
+ok   the heading of review 13 is still there once and nothing above the run table was removed
+ok   lessons grow by one and the new one is about names taken by script and a reader's claim checked by command
+ok   «Lượt trước» describes run 108
+ok   «Hạng mục đang làm» and «Việc kế» hand over to run 109 (withdrawal code) and no longer open run 108
+ok   «Việc kế»: its review sentence (its own wording, not the one of «Lịch») is unchanged, the model list names r108.py
+ok   «Kế tiếp» ends with the segment of run 108
+ok   checkpoint: written at the run's time with the priority of run 109 and the document
+ok   checkpoint: next review at 115 and the next ra 32 at 131
+ok   checkpoint: schedule clause names runs 107 and 108
+ok   checkpoint: schedule checked at 109
+ok   checkpoint: step (3) follows the withdrawal code
+ok   checkpoint: the carried list for the owner or the next ra 32 holds the short blocker row and the wording «ghi ở lượt»
+ok   the blocker row itself is left as recorded (4 cells in a 5-column table, second data row, section 11)
+ok   the registry file still carries the minute the ledger names for the last fingerprint (the reader's second finding)
+ok   AD-60 sheet: only fields 10, 11, 14 and 15 changed, each by the growth of the fact file; field 8 (withdrawal requirement) untouched
+ok   field 15 ends with the carried limits and holds the handoff of run 108; field 11 states that no test ran
+ok   every evidence file that field 14 names for run 108 exists (6 names)
+ok   the sheet of AD-35 is untouched
+ok   release log: own token matched, released by run-end, no lock after
+ok   labels agree with the release log, the ledger and the lock start of the fact file
+ok   close receipt of run 108 equals the release log
+ok   guard log: the four sections changed, archive additions, token scan clean, counters of the run
+ok   token scan of the folder is clean: only the run-begin record holds the token
+ok   the reader's report and usage are on disk (the wrapped line count equals the fact file; the reader answered while the lock was under half an hour old)
+ok   model calls of the run: 0 before and after
+ok   memory note: one state bullet, for run 108, without the stale repair instruction
+RESULT: spotcheck-108: 50 ok, 0 failed

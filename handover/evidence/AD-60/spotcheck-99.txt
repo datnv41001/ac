@@ -1,0 +1,41 @@
+ok | facts file: run 99, item AD-60, above the records commit of run 98, the two reviews, 0 model calls, 413 lines read, agent back at 5 minutes, 8 stale rows, 12 review lines
+ok | counters: total and progressed +1, both review counters reset to 0, the others kept
+ok | counter «Lượt đã lấy khóa, tính dồn» = 99
+ok | counter «Trong đó có tiến triển» = 97
+ok | counter «Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng» = 2
+ok | counter «Lượt BUSY hoặc BLOCKED: không có khóa» = 27
+ok | counter «Lượt có tiến triển từ review 8 gần nhất» = 0
+ok | counter «Lượt có tiến triển từ lần rà 32 gần nhất» = 0
+ok | folded tally equals the unfolded line count (27) and no scheduled activation arrived while this run held the lock
+ok | HEAD is the records commit on main directly above the records commit of run 98; tree clean
+ok | backup/HEAD.txt equals HEAD
+ok | records commit touches ledger, archive and lessons only (no code, no test)
+ok | «Lượt trước»: review 12 and rà 32 #3 at the head of the run, no model call, no code, the floor tree, the agent back at 5 minutes
+ok | «Lịch»: active at runs 98 and 99, eleventh consecutive, 99/97 in words, review 12 at run 99 and #13 at 107, rà 32 #3 at run 99 and next at 131
+ok | ledger: two lines inserted (a blank line and the third ra-32 block after the second one), exactly 17 lines changed, each under a prefix the closing script names
+ok | section 9: the third ra-32 block carries the roadmap order, the gaps, the window numbers measured from Git and the pace remark
+ok | sections 1, 3, 4, 5, 6, 8 and 10 byte-identical to HEAD~1 (sheets and protected sections untouched)
+ok | Milestone: only the close time of AD-36 (00:11 to 00:10 with its reason) and the list of reviews changed
+ok | «Sàn test»: only the six old sheet references moved to archive part E (two of AD-57, four of AD-58); the five AD-60 references stay
+ok | section 11, row AGY-03: the risk cell names the item, the status cell got one sentence, everything else identical
+ok | section 11, row SAA-05: the risk cell names the item, the status cell got one sentence, everything else identical
+ok | M3 block: only «Việc còn lại» became «Việc còn lại lúc chốt» with the closing time of AD-55
+ok | AD-05 row: only the bracket about the two lines closed by reason grew
+ok | AD-05 bullet: only the bracket about the two lines closed by reason grew
+ok | «Kế tiếp»: exactly two swaps (the third ra-32 in the review log; the run-99 entry at the end), everything else identical
+ok | «Việc kế»: exactly five swaps (the review clause, the order of review 9 completed, the third ra-32, the model of this run, the next work at run 100), everything else identical
+ok | «Hạng mục đang làm»: exactly one swap (the next work at run 100), everything else identical
+ok | checkpoint: written at the write, run 100 takes the lock for the page, the lesson of run 98 kept, the screen-route-role table before drawing, next review at 107 and next ra-32 at 131, check at 100
+ok | archive: 16 new lines at three places (the review above review 11, two decisions, one journal row); the file without them equals HEAD~1
+ok | journal row: this run with its time range, 6 cells, both reviews, no code, no test, the eleventh active run, next run 100
+ok | review 12: 12 lines, the header, the scope with 413 lines and the agent back at 5 minutes, ten numbered points, the corrected sentence about run 97
+ok | two decision rows: the page by a screen-route-role table with the reruns at the closing; the roadmap order kept after ra-32 #3
+ok | lessons: 147 numbered, the new one is number 147 about writing a due review in the same run and printing a stale row before swapping it, every other line identical
+ok | token scan clean (the token lives only in the run-begin record)
+ok | release log clean, own token matched, no lock left, released 22:06:12 after 28 minutes
+ok | close receipt of run 99 equals the release log and carries the run 99 heading
+ok | guard clean: counters, 62 items, DONE 23, 6 protected sections identical, sections 0, 7, 9, 11 and 12 changed, archive +16, diff scan clean
+ok | shape check: 3 files, 0 unterminated rows, the placeholders unchanged (2 and 6), the new archive row has 6 cells
+ok | model counts before and after: 0 (the before file carries the note about the overwritten first measurement); fingerprint check APPROVED
+ok | the facts file collected in run 98 exists (127 lines), is byte-identical to its evidence copy, and holds the two time totals and the zero model calls
+RESULT: 40 ok, 0 failed

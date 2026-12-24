@@ -1,0 +1,16 @@
+
+=== AD-46 · lượt định kỳ thứ mười hai, khóa lấy lúc 20:25:56
+xác nhận lúc 2026-12-11 20:51:24
+git rev-parse HEAD: b2c3d6e80d7ef55cd7fc412f6a0c178c2c44a605
+backup/HEAD.txt:    b2c3d6e80d7ef55cd7fc412f6a0c178c2c44a605
+trùng khít: yes
+cây sạch sau commit ghi sổ: yes
+scripts/auto_backup.py --folder $W/backup
+backup holds b2c3d6e80d7ef55cd7fc412f6a0c178c2c44a605
+khóa trước khi nhả (dòng đầu của run-status): run lock: item=AD-46 started=2026-12-11T20:25:56 age=25 minutes
+token của lượt này khớp token trong tệp khóa: yes (giá trị không ghi)
+--- tiến trình pytest còn chạy: 0
+chín lượt gọi mô hình (đúng ngân sách trong phiếu; số khối prompt eval time trước và sau lượt là 51 và 60); ba commit trong lượt: phiếu b984555, mã 256a424, ghi sổ b2c3d6e; AD-46 còn IN_PROGRESS vì còn nợ đo lại trên bộ holdout; lịch: ứng dụng vẫn báo tạm dừng nhưng lượt này vẫn được kích hoạt
+nhả khóa lúc 20:51:25 bằng run-end với token của chính lượt này (không gọi run-revoke); mã thoát 0; công cụ trả: run lock released
+run-status sau đó: run lock: none
+tệp lab/RUN.lock: không còn

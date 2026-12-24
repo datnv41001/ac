@@ -1,0 +1,234 @@
+RUN 122 RECORD TOOLS (closing scripts) — report of the records agent
+W = /c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01  (T = $W/tmp)
+Models: run 119 (r119.py, r119_sheet.py, r119_item_message.py, r119_messages.py, r119_title.py, r119_evidence.py,
+r119_labels.py, r119_spotcheck.py, r119_rehearse.sh, r119_rehearse_setup.py, r119m_post.py) + the run 121 portables named
+in the task. All files are NEW, under T, written with the Write tool, compiled (python -X utf8 -m py_compile) or
+bash -n checked BEFORE the first run. The real repository was never touched: `git -C main status` clean at 52416d8,
+no file under logs/ named AD-59h-* exists (checked after the rehearsals), no commit outside the clones.
+
+=======================================================================
+1. FILES AND WHAT CHANGED AGAINST THEIR MODELS (semantic changes, with line numbers of the NEW file)
+=======================================================================
+
+r122_sheet.py (model r119_sheet.py)
+- PREV 52416d8 (records of run 121); subject names part three (payments gateway, refunds, dunning, 004_payments.sql,
+  tests) — lines 23-26.
+- The design's bound of 330 for field 9 is a WARNING, not an assert (the design's own field 9 text measures 441; the
+  review-12 caps of fields 10/11 still assert, as run 119 did with its field 11 text over its own 330 bound) — lines 40-44;
+  the 290 bound of field 11 warns the same way (the real text measures 245) — lines 43-45.
+- Pre-amendment asserts now match the run-121 sheet: field 8 carries the run-120 page amendment and «mục «Tín dụng»»,
+  field 9 names `003_balance.sql` and no «Bổ sung ở lượt 122», field 10 ends «Chưa làm: phần ba.», field 11 carries
+  «Lượt 121:» and «17 trong 17 đột biến» — lines 55-59.
+r122_item_message.py (model r119_item_message.py)
+- Label AD-59h; files from tmp/r122-item-files.txt; contract gate asserts "[1, 2, 3, 4]" — lines 15, 36.
+- ROUTES counted in app/billing_payments.py (8), FUNCS in tests/test_billing_payments.py — lines 38-40.
+- Message body rewritten for part three: 004_payments.sql (four tables RLS FORCE, no write grant, SECURITY DEFINER,
+  past_due/unpaid/paid, the void rule at the database level), the gateway module with the routes, the test file, the
+  inventory keeps its entries; the lab already at version 4 from the pre-lock rehearsal — lines 41-67.
+r122_messages.py (model r119_messages.py)
+- Facts file closing-facts-122.json; counters assert [122, 120, 2, 27, 7, 23]; fingerprint count 221 — lines 15, 30, 33.
+- Item-commit subject prefix "AD-59 part three code:" — line 27.
+- Agents body gains the code-facts reader slot (line 38); subject/body rewritten for part three, "lab already at level 4"
+  and the «Lab» row mention — lines 64-83.
+r122_title.py (model r119_title.py)
+- Run 122 asserts and part-three wording (assumed gateway, pending-then-decided, refunds ceiling, dunning past_due/unpaid,
+  004 to [1, 2, 3, 4], lab at level 4 from the pre-lock rehearsal) — whole file, asserts at lines 10-11.
+r122_labels.py (model r119_labels.py)
+- Verbatim port (path-argument tool, item AD-59 in the regex); only the docstring names run 122. No semantic change.
+r122_evidence.py (model r119_evidence.py)
+- RUN=122; label AD-59h everywhere; facts closing-facts-122.json; asserts counters [122, 120, 2, 27, 7, 23] and
+  fingerprint count 221 — lines 15-17, 55-56.
+- Chain asserts: records / "AD-59 part three code:" / "AD-59 run 122 sheet:" / PREV 52416d8; 12 files — lines 58-64.
+- COPIES carry the AD-59h log names; dry logs AD-59h-dry-*.out; usage keys reader/codefacts/code/records
+  (r122-agent-meta.json, r122-codefacts-agent-meta.json, r122-code-agent-meta.json, r122-records-agent-meta.json);
+  TOOLS set with the sixteen r122 tools; labels BILLING_VERSION=4 — lines 65-131.
+- Summary lines rewritten for part three (gateway, four tables, the lab before the lock, TWO new rows of part B: the
+  design decision AND the erratum) — lines 155-173.
+r122.py (model r119.py; ports from r121.py as named in the task)
+- PREFIX AD-59h, PREV 52416d8, RELEASE "AD-59g-release.log"; the 11 item files read from tmp/r122-item-files.txt
+  (assert len == 11); FILES = 11 + the lock record; UNCOMMITTED = 12 — lines 29-37.
+- FIXES block (before ANY row is rewritten), everything counted by command — lines 79-137:
+  * the wrong «9 quyết định ở lưu trữ phần B» asserted exactly once (lines 89-90);
+  * the six doubled closing sentences and the stage-four ending re-measured (2+2+2 / 2+2+2 / 1+1), the shared
+    r116/r109 description measured 2, the PostgreSQL sentence measured 1, «mục tiêu SQLite» in «Hạng mục đang làm»
+    measured 1, field 6 measured to have no part-two page sentence, the blocker table's second row measured 4 cells
+    for 5 columns — lines 91-103;
+  * the 78-minute verification reads $W/evidence/AD-60/review14-facts.json hold_minutes for AD-60p and AD-60t
+    (both 78); the 77 counted once in review 14's text; the run-116 correction row counted once — lines 104-107;
+  * the 116/117 drop measured from logs/AD-59b-sqlite-1.log (13 passed, 11 skipped) and AD-59c (12/11) and from Git
+    (tests/test_billing_invoicing.py keeps 8 test functions at b9b207c and 802bb3b) — lines 108-117;
+  * FIXES/READNOTE composed with the measured numbers; the old flag name stays once, in quotes, before the
+    «Chỉ báo, chưa sửa» list; READNOTE ends with a space — lines 118-137.
+- Fingerprint: FPCOUNT == OLDFPCOUNT + 1 == 221; the old head asserted abed244c30bd — lines 216-247.
+- Code facts for part three: contract [1, 2, 3, 4]; 004 ends with the version row; four tables; needles in
+  billing_payments.py (AssumedGateway, Gateway, invoice_void_covered), billing.py (past_due, unpaid), models
+  (BillingPayment, BillingDunningPolicy, paid_at), invoicing (paid_at, invoice_void_covered), balance (covered),
+  main (billing_payments), apply.py (004 + [(1,), (2,), (3,), (4,)]); the gateway module imports nothing that opens a
+  connection; 8 routes; 4 added classes in billing_models.py; the gate test speaks version 5/VALUES (6); the inventory
+  keeps its entries and has NO payments entry — lines 250-283.
+- Targeted logs: tree SHEET+part3 uncommitted=12 on both arms; lab = sqlite passed + skipped; migrate «current»;
+  MIGRATED sentence from the newest $W/tmp/r122-w0/logs/AD-59h-rehearsal-*-lab-migrate.out when it exists, else the
+  no-time shape; LABVER asserted to end [1, 2, 3, 4] when the under-lock read exists — lines 285-306.
+- The «Lab» row swap: «dòng thanh toán ở mức 3 theo lần đọc lúc 05:48 ngày 16/12/2026» -> level 4 with the MIGRATED
+  sentence (the records owe this, as run 119 did for 003) — lines 307-310.
+- Default suite finished/running exactly as the model; OLDFLOOR asserted [1275, 778, 497, 43], old head 9e40027 —
+  lines 312-344.
+- Counters [121, 119, 2, 27, 6, 22] -> [122, 120, 2, 27, 7, 23]; NEXT 123; items (62, 25, 33, 1, 3) — lines 346-356.
+- THE RUN-121 SCHEDULE PORT, both shapes of the row «Lịch» (lines 358-406): shape A (the state stood at the previous
+  run: r121's ACTIVE/ENOLD parsing, ported) and shape B (the state changed there: the run-121 output shape, parsed
+  group by group; the OLD-old state clause is parsed for the facts only); SAME compares the state's OWN enabled flag
+  (shape B group 1, shape A the prefix flag); ORD_AFTER = RUN - STATE_FIRST + 1 (two in the real state: "hai");
+  the swap writes the SAME shape-A sentence or the CHANGED shape-B sentence; totals and «lần kiểm gần nhất» as the
+  model — the checkpoint's Lịch sentence has the same two shapes (CP_B/CP_A) at lines 656-668.
+- Sheet section 8: fields 5, 10, 11, 14, 15; caps 700/500 whole-run asserted from the measured growth; FIELD10 is the
+  part-three progress sentence (~619 chars) ending with «Chưa làm: trang phần ba, đột biến nhánh `except` của phần ba,
+  hành trình nghiệm thu cố định của phần ba.» — lines 409-466.
+- Section 7 swap: part three has its code, the three remaining pieces named — lines 468-473.
+- Archive: journal row (6 cells); the ERRATUM row of part B inserted FIRST (line 492), then the number of AD-59
+  decisions MEASURED from the first row of part B down to and including the 15/12/2026 «Mỗi phần…» journey row,
+  asserted 12 (lines 493-497); the design decision row built from section I of the design with {SHEET} -> the sheet
+  commit and {ITEM} -> the ITEM COMMIT (read from Git, line 485) inserted on top (line 500); the fingerprint table row
+  221; the two measure rows — lines 502-522.
+- Ledger: counters; the floor head swap with the «Trước đó» chain; the «Kiểm thử» head swap (the old reason reused
+  verbatim from the captured regex); the fingerprint row swap — lines 524-548.
+- Agents: four slots (reader, codefacts, code, records), each named from its real usage file when it exists, in words
+  when it does not — lines 550-583. «Lượt trước» written whole with READNOTE inside — lines 585-601.
+- «Hạng mục đang làm»: parts one and two complete, part three has its code, five sheet amendments named, the plan of
+  run 123 — lines 602-613. «Việc kế»: the opening sentence gains «bổ sung phần ba» + the measured «12 quyết định ở
+  lưu trữ phần B» in ONE swap (asserted once before, lines 623-635); the plan of run 123 (page of part three, models
+  r120/r119/r121+r118 once each) — lines 618-640. «Kế tiếp» tail gains the run-122 segment — lines 641-648.
+- Checkpoint: header, PRIO of run 123, the run-122 sentence before the run-121 sentence, Lịch sentence (both shapes),
+  automation check at 123, «của thanh toán ở mức 4», BEGIN of run 123 — lines 650-690; asserts r78.py once, r120 once,
+  r117 nowhere, review 15 at 123 — lines 691-695.
+- Lesson 170: two fields of one sheet must agree on a database-level rule (field 6 vs field 10 of AD-59) — lines
+  697-699. FACTS carry app_before, fixes_numbers (all the counted numbers), lab, code facts — lines 701-727.
+r122_spotcheck.py (models r119/r121_spotcheck.py)
+- 42 checks (41 in the running mode) over Git, the ledger, the archive, the lessons and the logs; the schedule check
+  accepts both shapes via facts app_before.state_same; the verifications check (line 128-133) asserts the resolved
+  flag name stands ONCE, inside the resolved part and BEFORE the flags list; the sheet check matches the trimmed
+  field-10 phrase (line 175); the part-B check asserts decision row on top, erratum second, journey row third; the
+  erratum-run checks assert the 78/77 counts from the facts; lesson 170 — whole file.
+- EIGHT seeds, every fault planted on WHOLE lines with plantability asserted first (lines 63-92): 1 counter, 2 item
+  hash in «Hạng mục đang làm», 3 doubled not-made list, 4 floor collected +1 (finished only), 5 decision row removed,
+  6 «Trước đó» marker lost (finished only), 7 fingerprint count 221->222, 8 erratum row removed.
+r122_rehearse_setup.py (models r119/r121_rehearse_setup.py)
+- Four modes (build default, --lab-recheck <SHEET7>, --default-tree <CODE7>, --restamp) — lines 20-22, 59-110: the
+  r119m_restamp logic and the r119_rehearse.sh inline rewrites moved INTO this file because r122m_restamp.py is not in
+  this agent's file list.
+- The workspace copies the tools, the design, the lists, the fp reason, the wrapped read; the public logs (release of
+  run 121, run tally, and AD-59b/AD-59c sqlite logs for the repairs); the fictitious lock/run-begin/lock token/model
+  measures; the automation log is the REAL W/logs/AD-59h-automation.log when it exists, else a placeholder with
+  `enabled: 0 | status: paused` (the state the schedule stands in) — lines 152-168; the review-14 facts file copied
+  into the workspace evidence (lines 113-116); the reader usage file falls back to run 121's real file.
+- The PLACEHOLDER ITEM FILES are built here, one per path of r122-item-files.txt, under the workspace
+  (<WS>/tmp/r122-placehold, line 235): three clearly marked new files (the migration shape ending with the version row,
+  the gateway module with the Protocol, AssumedGateway, REFUSALS and exactly 8 routes, a pure 10-function test file)
+  and eight files pinned to `git show 52416d8:<path>` with the item's patches applied (contract gate [1, 2, 3, 4],
+  the publisher's 004 registration and the new refuse list, main.py's router include, billing.py/billing_models.py/
+  billing_invoicing.py/billing_balance.py marker additions, the gate test version 5/VALUES (6)) — lines 234-380.
+r122_rehearse.sh (models r119/r121_rehearse.sh)
+- A FRESH `git clone --shared` of $W/main at 52416d8 for every attempt (r122-records-clone, then -2, -3, ... with a
+  note when an earlier folder exists); the attempt log tmp/r122-reh-<mode>-<n>.log written by the script itself
+  (exec + tee); parts A/SHEET/FP/COMMIT with SRC=$WS/tmp/r122-placehold; the lab placeholder rewritten via the setup's
+  --lab-recheck with the real sheet commit and the real SQLite numbers; --default-tree after COMMIT; --restamp; tool
+  identity checks; the dry run (stops for the preview reading); WRITE=1; the simulated release; the spot check; the
+  eight seeds (4 and 6 finished-only); labels; evidence — whole file.
+r122m_post.py (model r119m_post.py)
+- Verbatim port with AD-59h names, eight seeds, evidence spotcheck-122-seeded.txt — whole file.
+
+=======================================================================
+2. THE REHEARSAL ATTEMPTS (every attempt has its own log, T/r122-reh-<mode>-<n>.log)
+=======================================================================
+Attempt 1  finished  r122-reh-finished-1.log  FAILED in the setup: the patch-verification assert of the placeholder
+           builder did not cover billing_contract.py's marker ("[1, 2, 3, 4]"). Fixed: the marker added to that assert.
+Attempt 2  finished  r122-reh-finished-2.log  FAILED in the setup: the "exactly the item files" assert compared
+           ABSOLUTE rglob paths with the relative list. Fixed: relative_to(PH).
+Attempt 3  finished  r122-reh-finished-3.log  part A green; SHEET FAILED: AMEND9 measured 441 characters over the hard
+           assert of the design's own 330 bound. Fixed: warning instead of assert (the review-12 caps still assert),
+           exactly the model's treatment of the same situation in run 119.
+Attempt 4  finished  r122-reh-finished-4.log  sheet, FP (REAL check APPROVABLE + REAL append no. 221 in the clone +
+           REAL targeted tests on SQLite: 32 passed, 24 skipped) and COMMIT green; the dry run FAILED: the field-10
+           sentence measured 811 over the cap of 700. Fixed: trimmed to ~619 characters, keeping the required
+           «Chưa làm» ending.
+Attempt 5  finished  r122-reh-finished-5.log  FAILED in the setup: wrong relative path to the real
+           evidence/AD-60/review14-facts.json. Fixed: SRC.parent.
+Attempt 6  finished  r122-reh-finished-6.log  sheet, FP, COMMIT green; the dry run failed once on a NameError (the
+           funcs_116 fact registered before F116 was computed) — fixed; then problems 0. I READ THE WHOLE PREVIEW
+           (wrapped, r42_wrap_generic.py, 1500) and found three real faults, all fixed in the closing script:
+           (a) {ITEM} of the design row was replaced by the item CODE «AD-59» instead of the item commit hash —
+           line 485; (b) a MISSING SPACE in «Lượt trước» between the readnote and the suite sentence — line 137;
+           (c) the schedule SAME branch compared the PREVIOUS state's enabled flag, so «Lịch» and the checkpoint got a
+           wrong «trước đó … paused ở đầu lượt 119 và lượt 120» clause — lines 350-369 (the state's own flag is used
+           now, and the changed-branch fallback computes its pair and streak from the state that just ended). The flow
+           was then RESUMED on the same workspace (no new clone, no new attempt): WRITE=1 green (guard eight counters,
+           doc shape 3/3 with 0 unterminated rows, dupecheck, records commit 4a27565), release simulated, spot check
+           found two faults IN THE SPOTCHECK ITSELF (the resolved flag's name legitimately stands once inside the
+           resolved part; the trimmed field-10 phrase) — fixed the checks; final: spot check 42 ok / 0 red, seeds
+           1-8 all RED, labels green, evidence green (31 files).
+Attempt 7  finished  r122-reh-finished-7.log  FULL CLEAN RUN GREEN end to end (fresh clone -7): sheet commit, real
+           append 221 in the clone, 32 passed 24 skipped on SQLite, item commit, restamp, dry run problems 0, real
+           write, guard, messages, records commit, simulated release, spot check 42 ok / 0 red, seeds 1-8 RED,
+           labels, evidence. I read the CHANGED passages again via difflib of the committed rows against 52416d8
+           (wrapped): exactly the expected rows changed — ledger 15-18 (Hạng mục đang làm, Việc kế, Lượt trước,
+           Lịch), 21 (Sàn test), 23-24 (Fingerprint runtime, Lab), 30-31 and 34-35 (counters), 39 (Checkpoint), 193
+           (section 7 AD-59), 244 and 247-250 (sheet fields 5, 8, 9, 10, 11), 253-254 (fields 14, 15), 403 (Kiểm thử),
+           420 (Kế tiếp); archive +journal row, +decision row, +erratum row, +fingerprint row 221, +two measure rows;
+           lessons +170.
+Attempt 8  running   r122-reh-running-8.log   FULL CLEAN RUN GREEN in the «suite still running» mode (fresh clone -8):
+           the floor rows and «Kiểm thử» stay byte-identical to run 121's rows (spot check ok), field 11 and the
+           journal say the suite started and run 123 records its result, the checkpoint carries the RUNNING_NOTE,
+           the «Kế tiếp» tail carries the running variant; spot check 41 ok / 0 red; seeds 1, 2, 3, 5, 7, 8 RED and
+           4, 6 correctly skipped (they exercise the floor rows); labels, evidence green.
+CUTOFF: eight attempts used; both modes green; previews read. Stopped here.
+After attempt 8 one build-only consistency fix (no lock phase, not a rehearsal attempt): the placeholder item files
+moved from T/r122-placehold INTO the workspace (<WS>/tmp/r122-placehold) so every rehearsal write stays inside the
+allowed places; the stray folder was removed and the build re-run once (ok). This rebuilt tmp/r122-w, so the
+attempt-8 workspace scratch is fresh; the attempt-8 run itself is preserved in r122-reh-running-8.log and in clone -8.
+
+=======================================================================
+3. WHAT I COULD NOT PROVE, AND WHAT IS OPEN
+=======================================================================
+- Everything real-mode-only was never executed (no lab, no Docker, no token, no release in the rehearsal):
+  auto_lab.py up/migrate and the lab test arm; r122m_labver.py and the version read under the lock; the model
+  before/after measures (r116_model.py lists Docker containers); the automation check against the real task index
+  (the rehearsal used the placeholder `enabled: 0 | status: paused`, mirroring the state the state notes report);
+  auto_backup.py; release_text.py/run_release.py with the token; r52_token_scan.py; r72_guard.py against the REAL
+  lock (rehearsed against the fictitious lock with the same eight counters 122 120 2 27 7 23 62 25).
+- The schedule's CHANGED branch is implemented and lint-clean but was only exercised through parsing in this
+  rehearsal (the workspace's automation log says enabled 0 / paused, so SAME ran). If the real automation check at
+  the head of the run reports enabled 1 / active, the closing writes the shape-B sentence — the code path is the
+  ported r121 logic, but its OUTPUT is not rehearsed end to end.
+- The MIGRATED sentence names the pre-lock rehearsal time only when the main session's pre-lock lab rehearsal logs
+  sit at $W/tmp/r122-w0/logs/AD-59h-rehearsal-*-lab-migrate.out; with any other location the closing falls back to
+  the no-time shape («đã áp lên lab ở lượt tập dượt trước khóa trên bản sao») and the spot check accepts both.
+- The lab-version assert expects the under-lock read to end «billing_versions [1, 2, 3, 4]». NOT MINE TO FIX, REPORT
+  TO THE MAIN SESSION: r122_fp.sh line 70 greps the same log for `billing_versions [1, 2, 3]` (no 4) although its own
+  comment expects [1, 2, 3, 4] — as written, that grep stops the real run after a successful migrate. The script is
+  a main-session script and I must not edit it. (r122m_labver.py exists under T and is the main session's.)
+- The real item files come from the code clone (tmp/r122-clone, still in progress when I finished); my rehearsal used
+  the placeholders described above. The closing's code-fact asserts follow the design (8 routes in
+  app/billing_payments.py, 4 added model classes, the gate test version 5/VALUES (6), 004 ends with the version row,
+  no payments entry in the identifier inventory); if the real code deviates from these shapes the run stops with a
+  clear assert message, which is the intended behaviour.
+- `problems 0` of the lint is not proof: I read the full wrapped preview of attempt 6 and the committed difflib of
+  attempt 7 passage by passage; three content faults and two spot-check faults were found that way (fixed, listed
+  above). What remains unprovable here is only the real-write stage itself.
+
+=======================================================================
+4. COMMAND LINES FOR THE MAIN SESSION (verbatim)
+=======================================================================
+Let W=/c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-STRATEGY-PROVENANCE-01 and
+PY=/c/Users/PC/Documents/Codex/2026-11-23/o/outputs/AMC-MAIN-RUNTIME-QUAL/python/python.exe.
+
+(1) A finished rehearsal (each call clones a FRESH scratch clone automatically; use the next attempt number):
+    bash "$W/tmp/r122_rehearse.sh" finished 9
+    (the running mode: bash "$W/tmp/r122_rehearse.sh" running 9 — the attempt log is written to
+     "$W/tmp/r122-reh-finished-9.log" / "-running-9.log" by the script itself)
+
+(2) The spot check against the real workspace after the write:
+    "$PY" -X utf8 "$W/tmp/r122_spotcheck.py" "$(cygpath -m "$W/main")" "$(cygpath -m "$W")"
+    (exit 0 and «RESULT: … 0 red» expected; with a deliberate fault: append --seed=N, N in 1..8, and require RED)
+
+(3) The post-release driver (ONLY after the release: it asserts the lock is gone, then runs the token scan, the spot
+    check, all eight seeds, the labels tool and the evidence tool):
+    "$PY" -X utf8 "$W/tmp/r122m_post.py" "$(cygpath -m "$W/main")" "$(cygpath -m "$W")"

@@ -1,0 +1,148 @@
+{
+ "run": 91,
+ "at": "10:37",
+ "day": "14/12/2026",
+ "item": "AD-57",
+ "next": "AD-60",
+ "code": "8e5b88c",
+ "docfix": "0bf2a1c",
+ "prev": "b2abd67",
+ "opened": "d7cc59b",
+ "lock": "10:03:41",
+ "calls": {
+  "calls": {
+   "before": 0,
+   "after": 0,
+   "used": 0
+  }
+ },
+ "app": {
+  "enabled": 1,
+  "status": "active",
+  "checked": "10:03"
+ },
+ "counters_before": [
+  90,
+  89,
+  1,
+  17,
+  0,
+  24
+ ],
+ "counters_after": [
+  91,
+  90,
+  1,
+  17,
+  1,
+  25
+ ],
+ "review": {
+  "run": 91,
+  "prev": 90,
+  "next_run": 92,
+  "review_no": 11,
+  "next_review_no": 12,
+  "next_review_run": 98,
+  "next_r32": 97,
+  "since8": 0,
+  "counters": [
+   90,
+   89,
+   1,
+   17,
+   0,
+   24
+  ]
+ },
+ "sqlite": [
+  null,
+  "12",
+  "14",
+  null,
+  "29.50"
+ ],
+ "lab": [
+  null,
+  "26",
+  null,
+  null,
+  "102.61"
+ ],
+ "journey": [
+  null,
+  "2",
+  null,
+  null,
+  "31.68"
+ ],
+ "journey_desk": [
+  null,
+  "1",
+  null,
+  null,
+  "17.83"
+ ],
+ "cross": [
+  47,
+  47
+ ],
+ "names": [
+  171,
+  171
+ ],
+ "funcs": {
+  "tests/test_support_flags.py": 4,
+  "tests/test_support_ops.py": 6,
+  "tests/test_support_desk.py": 5,
+  "tests/browser_support_ops.py": 2
+ },
+ "doc_sections": 5,
+ "floor_commit": "9f537d1",
+ "floor": [
+  1189,
+  737,
+  452,
+  43
+ ],
+ "fingerprint": "9e5565ce9e6b",
+ "fingerprint_count": 206,
+ "items": {
+  "total": 62,
+  "done": 23,
+  "tally": {
+   "DONE": 23,
+   "OPEN": 36,
+   "BLOCKED-OWNER": 3
+  }
+ },
+ "gap": 12,
+ "prev_release": "09:51:07",
+ "grown": {
+  "1": 0,
+  "2": 0,
+  "3": 0,
+  "4": 0,
+  "5": 137,
+  "6": 196,
+  "7": 0,
+  "8": 0,
+  "9": 0,
+  "10": 312,
+  "11": 363,
+  "12": 0,
+  "13": 0,
+  "14": 352,
+  "15": 218
+ },
+ "files": [
+  "docs/IMPLEMENTATION_STATUS.md",
+  "docs/PR9-TRACEABILITY.md",
+  "docs/SUPPORT-OPERATIONS.md"
+ ],
+ "insertions": 92,
+ "lines_read": 474,
+ "archive_block": 29,
+ "tally_delta": 0,
+ "tally_after": 17
+}

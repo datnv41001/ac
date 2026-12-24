@@ -1,0 +1,6 @@
+{
+ "file": "app/c3_strategy_handoff.py",
+ "after": "def _decide(tenant, did, user, db, body):",
+ "old": "or not active_approver(db, tenant, body.recipient_id, lock=True)):",
+ "new": "or False):  # mutation: any recipient id is accepted, whatever its tenant"
+}

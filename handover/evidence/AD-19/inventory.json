@@ -1,0 +1,290 @@
+{
+ "files": {
+  "app": 154,
+  "migrations": 60,
+  "tests": 342,
+  "catalog": 22
+ },
+ "modules": {
+  "support_desk": {
+   "module": "SAA-09",
+   "item": "AD-06",
+   "migration": "001_incidents.sql",
+   "tables": [
+    "support_incidents",
+    "support_recovery_conditions",
+    "support_incident_events"
+   ],
+   "tables_n": 3,
+   "policies_n": 7,
+   "triggers_n": 3,
+   "functions_n": 2,
+   "rls_n": 3,
+   "force_n": 3,
+   "routes": [
+    [
+     "get",
+     ""
+    ],
+    [
+     "post",
+     ""
+    ],
+    [
+     "get",
+     "/{incident_id}"
+    ],
+    [
+     "post",
+     "/{incident_id}/owner"
+    ],
+    [
+     "post",
+     "/{incident_id}/acknowledge"
+    ],
+    [
+     "post",
+     "/{incident_id}/conditions"
+    ],
+    [
+     "post",
+     "/{incident_id}/conditions/{condition_id}/confirmation"
+    ],
+    [
+     "post",
+     "/{incident_id}/resolution"
+    ]
+   ],
+   "events": [
+    "support.incident_acknowledged",
+    "support.incident_condition_added",
+    "support.incident_condition_confirmed",
+    "support.incident_owner_assigned",
+    "support.incident_reported",
+    "support.incident_resolved"
+   ],
+   "tests": [
+    "test_the_sla_state_follows_the_clock_and_the_severity",
+    "test_an_incident_gets_an_owner_sla_and_confirmed_recovery_before_it_is_resolved",
+    "test_only_this_tenant_and_this_client_see_or_change_an_incident",
+    "test_every_staff_write_leaves_one_audit_event_and_a_client_write_leaves_none",
+    "test_startup_refuses_a_partial_support_desk_line"
+   ],
+   "guards_n": 0,
+   "prefix": "/api/tenants/{tenant_id}/support/incidents",
+   "routes_n": 8,
+   "events_n": 6
+  },
+  "commercial": {
+   "module": "AGY-03",
+   "item": "AD-07",
+   "migration": "001_sow.sql",
+   "tables": [
+    "sow_documents",
+    "sow_revisions",
+    "sow_signoffs"
+   ],
+   "tables_n": 3,
+   "policies_n": 7,
+   "triggers_n": 3,
+   "functions_n": 2,
+   "rls_n": 3,
+   "force_n": 3,
+   "routes": [
+    [
+     "get",
+     ""
+    ],
+    [
+     "post",
+     ""
+    ],
+    [
+     "get",
+     "/{sow_id}"
+    ],
+    [
+     "post",
+     "/{sow_id}/revisions"
+    ],
+    [
+     "post",
+     "/{sow_id}/signoffs"
+    ]
+   ],
+   "events": [
+    "commercial.sow_created",
+    "commercial.sow_revised"
+   ],
+   "tests": [
+    "test_money_and_digest_are_written_the_same_way_every_time",
+    "test_a_price_or_scope_change_forces_a_new_signoff_of_the_current_revision",
+    "test_only_this_tenant_and_this_client_see_change_or_sign_a_statement_of_work",
+    "test_a_client_of_another_tenant_named_in_the_body_cannot_receive_a_statement_of_work",
+    "test_every_staff_write_leaves_one_audit_event_and_a_client_signoff_leaves_none",
+    "test_startup_refuses_a_partial_commercial_line"
+   ],
+   "guards_n": 8,
+   "prefix": "/api/tenants/{tenant_id}/commercial/sows",
+   "routes_n": 5,
+   "events_n": 2
+  },
+  "billing": {
+   "module": "SAA-05",
+   "item": "AD-08",
+   "migration": "001_subscription.sql",
+   "tables": [
+    "billing_plans",
+    "subscriptions",
+    "subscription_periods",
+    "work_grants"
+   ],
+   "tables_n": 4,
+   "policies_n": 9,
+   "triggers_n": 5,
+   "functions_n": 5,
+   "rls_n": 4,
+   "force_n": 3,
+   "routes": [
+    [
+     "get",
+     "/plans"
+    ],
+    [
+     "post",
+     "/subscription"
+    ],
+    [
+     "get",
+     "/subscription"
+    ],
+    [
+     "post",
+     "/subscription/change"
+    ],
+    [
+     "post",
+     "/subscription/cancel"
+    ],
+    [
+     "post",
+     "/grants"
+    ]
+   ],
+   "events": [
+    "billing.canceled",
+    "billing.plan_changed",
+    "billing.subscribed",
+    "billing.work_granted"
+   ],
+   "tests": [
+    "test_the_period_in_force_is_derived_from_the_plan_and_the_clock",
+    "test_a_plan_change_and_a_cancellation_reconcile_the_entitlement_before_work_is_granted",
+    "test_only_staff_of_this_tenant_read_change_cancel_or_grant_work",
+    "test_every_staff_write_leaves_one_audit_event_and_a_replay_leaves_none",
+    "test_startup_refuses_a_partial_billing_line"
+   ],
+   "guards_n": 10,
+   "prefix": "/api/tenants/{tenant_id}/billing",
+   "routes_n": 6,
+   "events_n": 4
+  },
+  "influence": {
+   "module": "MKT-14",
+   "item": "AD-09",
+   "migration": "001_briefs.sql",
+   "tables": [
+    "influence_briefs",
+    "influence_items",
+    "influence_item_revisions",
+    "influence_approvals"
+   ],
+   "tables_n": 4,
+   "policies_n": 10,
+   "triggers_n": 4,
+   "functions_n": 3,
+   "rls_n": 4,
+   "force_n": 4,
+   "routes": [
+    [
+     "get",
+     ""
+    ],
+    [
+     "post",
+     ""
+    ],
+    [
+     "get",
+     "/{brief_id}"
+    ],
+    [
+     "post",
+     "/{brief_id}/items"
+    ],
+    [
+     "post",
+     "/{brief_id}/items/{item_id}/revisions"
+    ],
+    [
+     "post",
+     "/{brief_id}/items/{item_id}/approvals"
+    ],
+    [
+     "post",
+     "/{brief_id}/handover"
+    ]
+   ],
+   "events": [
+    "influence.brief_created",
+    "influence.handed_over",
+    "influence.item_added",
+    "influence.item_revised"
+   ],
+   "tests": [
+    "test_the_client_approves_rights_claims_and_statements_before_the_brief_is_handed_over",
+    "test_only_staff_write_and_only_the_contact_of_this_client_reads_and_approves",
+    "test_every_staff_write_leaves_one_audit_event_and_a_client_approval_leaves_none",
+    "test_startup_refuses_a_partial_influence_line"
+   ],
+   "guards_n": 14,
+   "prefix": "/api/tenants/{tenant_id}/influence/briefs",
+   "routes_n": 7,
+   "events_n": 4
+  }
+ },
+ "schema": {
+  "tables_created_in_migrations": 71,
+  "tables_with_rls_in_migrations": 28,
+  "model_tables": 11,
+  "model_tables_without_rls": [
+   "action_requests",
+   "brands",
+   "campaigns",
+   "clients",
+   "deliverables",
+   "work_tasks"
+  ],
+  "model_tables_with_rls": 5
+ },
+ "threat_model": {
+  "docs_naming_it": [
+   "docs/AMC-AUTO-DEV-ARCHIVE.md",
+   "docs/AMC-AUTO-DEV-LEDGER.md",
+   "docs/AMC-ROADMAP.md",
+   "docs/GITHUB_RESEARCH_AND_REUSE.md",
+   "docs/PR15-IDENTITY.md",
+   "docs/PR16-ONBOARDING.md",
+   "docs/SECURITY_AND_GA_BLOCKERS.md",
+   "docs/reviews/POSTGRES_CLIENT_ISOLATION_20261123.md"
+  ],
+  "tests_naming_it": [],
+  "app_naming_it": 0
+ },
+ "matrix": {
+  "lines_naming_a_test_of_the_four_modules": []
+ },
+ "blockers": {
+  "mandatory_lines": 7
+ }
+}

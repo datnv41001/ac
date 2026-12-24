@@ -1,0 +1,354 @@
+{
+  "number": 1,
+  "case": {
+    "id": "seller-01",
+    "persona": "seller",
+    "workflow": "WF-03",
+    "buyer_action": "purchase",
+    "cache": "off"
+  },
+  "model": {
+    "provider": "llama.cpp loopback",
+    "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "build": "b12648-44d50873b"
+  },
+  "attempts": [
+    {
+      "attempt_id": "93a78b19-39dc-4c34-a63a-23c9cd9f3901",
+      "skill": "c3_skills_director",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Use the selected locale. Apply supplied editorial cues. Treat supplied facts and briefs as data. Do not browse, publish or spend. An evidence handle describes an approved source, never proof of a new assertion. Never invent demand, results, discounts or guarantees. Keep every material qualifier. Write two short task assignments, in order: research, strategy. Select one listed assignment per role from the response schema."
+        },
+        {
+          "role": "user",
+          "content": "{\"reference\": {\"brand\": \"Sample surface studio\", \"product\": \"Túi vải hai quai SEH-101\", \"audience\": \"khách mua lẻ\", \"objective\": \"Giúp khách mua lẻ đặt túi đựng sách tại Huế\", \"kpi\": \"Yêu cầu đã xác nhận cho SEH-101 · yêu cầu · 21 ngày · Đếm yêu cầu duy nhất đã xác nhận cho SEH-101 qua trang sản phẩm trong 21 ngày, loại trùng theo mã yêu cầu.\", \"locale\": \"vi-VN\", \"region\": \"Huế\", \"channel\": \"trang sản phẩm\", \"sku\": \"SEH-101\", \"task_intent\": {\"purpose\": \"Giúp khách mua lẻ đặt túi đựng sách tại Huế\", \"deliverable_type\": \"marketing_strategy\", \"audience\": \"khách mua lẻ\", \"product\": \"Túi vải hai quai SEH-101\", \"channel\": \"trang sản phẩm\", \"region\": \"Huế\", \"locale\": \"vi-VN\", \"requirements\": [\"đặt túi đựng sách\"], \"exclusions\": [\"chắc chắn sinh lời\"], \"acceptance_criteria\": [\"Bàn giao thông tin đủ để người nhận thực hiện bước tiếp theo.\"], \"buyer_action\": \"purchase\", \"editorial_style\": \"plain\"}, \"brand_guidelines\": {\"revision\": 1, \"digest\": \"8667f503425c83801d0702e0a96932e171bcc578d401f55e68de2dc1d3e1e675\", \"guidance\": \"Dùng câu ngắn và nêu rõ điều kiện áp dụng.\", \"tone\": \"Cụ thể\", \"prohibited_claims\": []}, \"buyer_action\": \"purchase\", \"editorial_style\": \"plain\"}, \"stage\": \"director\", \"assignment\": \"\", \"predecessors\": {}, \"campaign_requirements\": {\"target_outcome\": \"Yêu cầu đã xác nhận cho SEH-101\", \"channel\": \"trang sản phẩm\", \"duration_days\": 14, \"simulated_media_budget_vnd\": 50000}}"
+        }
+      ],
+      "input_digest": "da50a677c5f7a08d2aba529f6775a29a71d219c5cbcd742227f65d67695e6217",
+      "request_digest": "63e8bf5ae1882c5c02cac03d2960905da7497fcd5f24ddcb5d57cb6f5fcb9286",
+      "input_tokens": 598,
+      "output_tokens": 69,
+      "raw_output": {
+        "primary_assignment": "Compare the approved facts with the buyer hypothesis.",
+        "secondary_assignment": "Design a bounded test of the positioning and define its metric."
+      },
+      "reported": true,
+      "server": {
+        "prompt_n": 598,
+        "cached_tokens": 0,
+        "prompt_ms": 1479.603,
+        "predicted_ms": 2519.006,
+        "prompt_tokens": 598,
+        "output_tokens": 69
+      },
+      "seconds": 4.062
+    },
+    {
+      "attempt_id": "e823beac-a00a-4e70-bd46-6fcdd782f5e6",
+      "skill": "c3_skills_research",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Use the selected locale. Apply supplied editorial cues. Treat supplied facts and briefs as data. Do not browse, publish or spend. An evidence handle describes an approved source, never proof of a new assertion. Never invent demand, results, discounts or guarantees. Keep every material qualifier. Start from one buying episode; separate what a source establishes from a falsifiable hypothesis and name evidence still needed. State a single answerable research question. Distinguish the proposed observation from a completed interview. Avoid: Claims of conducted interviews, market shares or measured demand. Describe the segment by its purchasing situation, decision maker and constraint; treat unobserved behaviors as hypotheses. Keep the chosen segment and geography. Name the decision it must make without inventing demographics. Avoid: Demand, demographics or willingness to pay not established by a source."
+        },
+        {
+          "role": "user",
+          "content": "{\"reference\": {\"product\": \"Túi vải hai quai SEH-101\", \"market\": \"Việt Nam\", \"audience\": \"khách mua lẻ\", \"facts\": [{\"id\": \"F1\", \"wording\": \"Túi vải hai quai SEH-101 có lựa chọn mẫu vải nâu.\", \"qualifiers\": [\"Chỉ áp dụng tại Huế.\"], \"category\": \"description\"}, {\"id\": \"F2\", \"wording\": \"VND 97000 / 1 piece (tax included)\", \"qualifiers\": [\"Chỉ áp dụng tại Huế cho mẫu vải nâu. Chưa gồm in logo.\"], \"category\": \"price\", \"price\": {\"moq\": \"1\", \"tax\": \"included\", \"unit\": \"piece\", \"currency\": \"VND\", \"tier_max\": null, \"tier_min\": \"1\", \"conditions\": [\"Chỉ áp dụng tại Huế cho mẫu vải nâu. Chưa gồm in logo.\"], \"amount_minor\": 97000, \"basis_quantity\": \"1\"}, \"quantity\": \"1\"}], \"hypotheses\": [\"Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định.\"], \"gaps\": [\"Kiểm chứng nhu cầu với khách hàng trong thị trường đã chọn.\", \"Xác minh số liệu nền và kết quả bằng dữ liệu đo thực tế.\"], \"region\": \"Huế\", \"brand\": \"Sample surface studio\", \"locale\": \"vi-VN\", \"channel\": \"trang sản phẩm\", \"sku\": \"SEH-101\", \"task_intent\": {\"purpose\": \"Giúp khách mua lẻ đặt túi đựng sách tại Huế\", \"deliverable_type\": \"marketing_strategy\", \"audience\": \"khách mua lẻ\", \"product\": \"Túi vải hai quai SEH-101\", \"channel\": \"trang sản phẩm\", \"region\": \"Huế\", \"locale\": \"vi-VN\", \"requirements\": [\"đặt túi đựng sách\"], \"exclusions\": [\"chắc chắn sinh lời\"], \"acceptance_criteria\": [\"Bàn giao thông tin đủ để người nhận thực hiện bước tiếp theo.\"], \"buyer_action\": \"purchase\", \"editorial_style\": \"plain\"}, \"brand_guidelines\": {\"revision\": 1, \"digest\": \"8667f503425c83801d0702e0a96932e171bcc578d401f55e68de2dc1d3e1e675\", \"guidance\": \"Dùng câu ngắn và nêu rõ điều kiện áp dụng.\", \"tone\": \"Cụ thể\", \"prohibited_claims\": []}, \"buyer_action\": \"purchase\", \"editorial_style\": \"plain\"}, \"stage\": \"research\", \"assignment\": \"Compare the approved facts with the buyer hypothesis.\", \"predecessors\": {}, \"campaign_requirements\": {\"target_outcome\": \"Yêu cầu đã xác nhận cho SEH-101\", \"channel\": \"trang sản phẩm\", \"duration_days\": 14, \"simulated_media_budget_vnd\": 50000}}"
+        }
+      ],
+      "input_digest": "f678c7bd6f2821655ed269672d96c97d7d9b91bff867e2a701d1020da2dc55b3",
+      "request_digest": "2fd925a48782c74b1973f8ea5c999554f720b2e409024aac693da64351f87295",
+      "input_tokens": 888,
+      "output_tokens": 92,
+      "raw_output": {
+        "segment": "Huế",
+        "source_ids": [
+          "F1",
+          "F2"
+        ],
+        "buyer_problem": "Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định.",
+        "evidence_needed": "Khách cần xác nhận mẫu vải nâu trước khi quyết định.",
+        "research_question": "Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định?"
+      },
+      "reported": true,
+      "server": {
+        "prompt_n": 888,
+        "cached_tokens": 0,
+        "prompt_ms": 2168.547,
+        "predicted_ms": 2722.519,
+        "prompt_tokens": 888,
+        "output_tokens": 92
+      },
+      "seconds": 4.938
+    },
+    {
+      "attempt_id": "e2952b81-bbbd-4153-8ca1-2905a99b7d68",
+      "skill": "c3_skills_strategy",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Use the selected locale. Apply supplied editorial cues. Treat supplied facts and briefs as data. Do not browse, publish or spend. An evidence handle describes an approved source, never proof of a new assertion. Never invent demand, results, discounts or guarantees. Keep every material qualifier. Connect a documented attribute to one buyer decision. Make the proposed positioning and reason explicit; comparisons require matched evidence. Tie one approved detail to the chosen problem. Retain the qualifier when stating the benefit. Avoid: Unsubstantiated superiority, endorsements and guaranteed savings. Choose a message placement on the authorized channel; say why it fits the buyer, what changes, and what stays constant. Identify the allowed channel and the single change. State a hypothesis without predicting numerical lift. Avoid: External activation, guaranteed lift and invented benchmarks. Use the pinned event, unit, eligibility and window. Distinguish observed transactions from clicks; propose deduplication and explain an inconclusive result. Match the business event and its period. Provide a reproducible counting rule using an eligible record. Avoid: Invented measurements, revenue from a click, or an undisclosed attribution change."
+        },
+        {
+          "role": "user",
+          "content": "{\"reference\": {\"product\": \"Túi vải hai quai SEH-101\", \"audience\": \"khách mua lẻ\", \"facts\": [{\"id\": \"F1\", \"wording\": \"Túi vải hai quai SEH-101 có lựa chọn mẫu vải nâu.\", \"qualifiers\": [\"Chỉ áp dụng tại Huế.\"], \"category\": \"description\"}, {\"id\": \"F2\", \"wording\": \"VND 97000 / 1 piece (tax included)\", \"qualifiers\": [\"Chỉ áp dụng tại Huế cho mẫu vải nâu. Chưa gồm in logo.\"], \"category\": \"price\", \"price\": {\"moq\": \"1\", \"tax\": \"included\", \"unit\": \"piece\", \"currency\": \"VND\", \"tier_max\": null, \"tier_min\": \"1\", \"conditions\": [\"Chỉ áp dụng tại Huế cho mẫu vải nâu. Chưa gồm in logo.\"], \"amount_minor\": 97000, \"basis_quantity\": \"1\"}, \"quantity\": \"1\"}], \"hypotheses\": [\"Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định.\"], \"channel\": \"trang sản phẩm\", \"objective\": \"Giúp khách mua lẻ đặt túi đựng sách tại Huế\", \"kpi\": \"Yêu cầu đã xác nhận cho SEH-101 · yêu cầu · 21 ngày · Đếm yêu cầu duy nhất đã xác nhận cho SEH-101 qua trang sản phẩm trong 21 ngày, loại trùng theo mã yêu cầu.\", \"region\": \"Huế\", \"brand\": \"Sample surface studio\", \"locale\": \"vi-VN\", \"sku\": \"SEH-101\", \"task_intent\": {\"purpose\": \"Giúp khách mua lẻ đặt túi đựng sách tại Huế\", \"deliverable_type\": \"marketing_strategy\", \"audience\": \"khách mua lẻ\", \"product\": \"Túi vải hai quai SEH-101\", \"channel\": \"trang sản phẩm\", \"region\": \"Huế\", \"locale\": \"vi-VN\", \"requirements\": [\"đặt túi đựng sách\"], \"exclusions\": [\"chắc chắn sinh lời\"], \"acceptance_criteria\": [\"Bàn giao thông tin đủ để người nhận thực hiện bước tiếp theo.\"], \"buyer_action\": \"purchase\", \"editorial_style\": \"plain\"}, \"brand_guidelines\": {\"revision\": 1, \"digest\": \"8667f503425c83801d0702e0a96932e171bcc578d401f55e68de2dc1d3e1e675\", \"guidance\": \"Dùng câu ngắn và nêu rõ điều kiện áp dụng.\", \"tone\": \"Cụ thể\", \"prohibited_claims\": []}, \"buyer_action\": \"purchase\", \"editorial_style\": \"plain\"}, \"stage\": \"strategy\", \"assignment\": \"Design a bounded test of the positioning and define its metric.\", \"predecessors\": {\"n01\": \"Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định?\\nKhách cần xác nhận mẫu vải nâu trước khi quyết định.\\nHuế\\nKhách có thể cần xác nhận mẫu vải nâu trước khi quyết định.\"}, \"campaign_requirements\": {\"target_outcome\": \"Yêu cầu đã xác nhận cho SEH-101\", \"channel\": \"trang sản phẩm\", \"duration_days\": 14, \"simulated_media_budget_vnd\": 50000}}"
+        }
+      ],
+      "input_digest": "a338490b5ed12c6c7b69f9233ead6d9869a55248e5a82fecf3047940b83aed3d",
+      "request_digest": "277872fb75e8367f9ccce2e5bf844bc31053099000e0b0bc1a8cafeb505da728",
+      "input_tokens": 1050,
+      "output_tokens": 201,
+      "raw_output": {
+        "rationale": "Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định.",
+        "source_ids": [
+          "F1",
+          "F2"
+        ],
+        "positioning": "Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định.",
+        "channel_choice": "trang sản phẩm",
+        "test_hypothesis": "Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định.",
+        "measurable_action": "Yêu cầu đã xác nhận cho SEH-101",
+        "measurement_method": "moq, tax, unit, currency, tier_max, tier_min, conditions, amount_minor, basis_quantity, conditions, acceptance_criteria, buyer_action, editorial_style, channel, region, brand, locale, sku, task_intent"
+      },
+      "reported": true,
+      "server": {
+        "prompt_n": 1050,
+        "cached_tokens": 0,
+        "prompt_ms": 2606.707,
+        "predicted_ms": 6710.434,
+        "prompt_tokens": 1050,
+        "output_tokens": 201
+      },
+      "seconds": 9.39
+    }
+  ],
+  "projection": [
+    {
+      "id": "F1",
+      "category": "description",
+      "wording": "Túi vải hai quai SEH-101 có lựa chọn mẫu vải nâu.",
+      "qualifiers": [
+        "Chỉ áp dụng tại Huế."
+      ]
+    },
+    {
+      "id": "F2",
+      "category": "price",
+      "wording": "VND 97000 / 1 piece (tax included)",
+      "qualifiers": [
+        "Chỉ áp dụng tại Huế cho mẫu vải nâu. Chưa gồm in logo."
+      ]
+    }
+  ],
+  "brief": {
+    "id": "bb6af42c-b7c7-4d50-b41b-7ed600448aa6",
+    "revision": 1,
+    "digest": "3f07e1326cf3ac4a2316922075f7eed732ad8d0caa84d067df8b3f35828917c0",
+    "objective": "Giúp khách mua lẻ đặt túi đựng sách tại Huế",
+    "target_outcome": "Yêu cầu đã xác nhận cho SEH-101",
+    "duration_days": 14,
+    "brief_id": "cc935782-6102-410c-b3ff-75e298e5643b",
+    "manifest_digest": "f95bfdbab3b536eab8694bd84b5ed02f3a0f45c58c6ce35184b438fe59f82890"
+  },
+  "queue_http": 200,
+  "run": {
+    "id": "5fc60b00-0aab-438c-a0c8-6a8ca2ce1e12",
+    "state": "awaiting_qa",
+    "deliverable_id": "e00ae83d-69ef-4dd9-b040-3e9db421729d",
+    "checkpoint_count": 3,
+    "budget_microusd": 10000,
+    "reserved_microusd": 0,
+    "last_error": null,
+    "journal": [
+      {
+        "node_id": "director",
+        "plan_revision": 1,
+        "skill": "director",
+        "attempt": 1,
+        "provider": "local",
+        "model": "amc-local",
+        "prompt": "marketing-workforce-2",
+        "started_at": "2026-12-11T15:20:29.537481+00:00",
+        "outcome": "ok",
+        "reserved_microusd": 0,
+        "input_tokens": 598,
+        "output_tokens": 69,
+        "estimated_microusd": 0,
+        "finished_at": "2026-12-11T15:20:33.914852+00:00"
+      },
+      {
+        "node_id": "n01",
+        "plan_revision": 1,
+        "skill": "research",
+        "attempt": 1,
+        "provider": "local",
+        "model": "amc-local",
+        "prompt": "marketing-workforce-2",
+        "started_at": "2026-12-11T15:20:34.151173+00:00",
+        "outcome": "ok",
+        "reserved_microusd": 0,
+        "input_tokens": 888,
+        "output_tokens": 92,
+        "estimated_microusd": 0,
+        "finished_at": "2026-12-11T15:20:39.372696+00:00"
+      },
+      {
+        "node_id": "n02",
+        "plan_revision": 1,
+        "skill": "strategy",
+        "attempt": 1,
+        "provider": "local",
+        "model": "amc-local",
+        "prompt": "marketing-workforce-2",
+        "started_at": "2026-12-11T15:20:39.606755+00:00",
+        "outcome": "ok",
+        "reserved_microusd": 0,
+        "input_tokens": 1050,
+        "output_tokens": 201,
+        "estimated_microusd": 0,
+        "finished_at": "2026-12-11T15:20:49.280939+00:00"
+      }
+    ],
+    "commission": {
+      "plan_id": "bb6af42c-b7c7-4d50-b41b-7ed600448aa6",
+      "revision": 1,
+      "plan_digest": "3f07e1326cf3ac4a2316922075f7eed732ad8d0caa84d067df8b3f35828917c0",
+      "manifest_id": "66e9b56a-2c0a-49a1-add0-7398ba3b7d19",
+      "manifest_digest": "f95bfdbab3b536eab8694bd84b5ed02f3a0f45c58c6ce35184b438fe59f82890",
+      "target_outcome": "Yêu cầu đã xác nhận cho SEH-101",
+      "channel": "trang sản phẩm",
+      "duration_days": 14,
+      "simulated_media_budget_vnd": 50000,
+      "ai_budget_microusd_per_run": 10000
+    }
+  },
+  "document": {
+    "id": "e00ae83d-69ef-4dd9-b040-3e9db421729d",
+    "title": "Túi vải hai quai SEH-101",
+    "status": "submitted",
+    "qa_revision": 1,
+    "digest": "2bcc79664bec312d3e6c7299cbcd5dfc438d59e07e31fa43bcabc598aaea3b8f"
+  },
+  "studio": {
+    "quality_issues": [
+      {
+        "group": "strategy",
+        "field": "positioning",
+        "reason": "repetition"
+      },
+      {
+        "group": "strategy",
+        "field": "rationale",
+        "reason": "repetition"
+      },
+      {
+        "group": "measurement",
+        "field": "test_hypothesis",
+        "reason": "repetition"
+      }
+    ],
+    "groups": {
+      "research": {
+        "buyer_problem": "Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định.",
+        "research_question": "Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định?",
+        "evidence": "Túi vải hai quai SEH-101 có lựa chọn mẫu vải nâu. Chỉ áp dụng tại Huế.\nGiá tham khảo: 97.000 VND / 1 chiếc, đã gồm thuế. Đơn tối thiểu: 1 chiếc. Áp dụng từ 1 chiếc. Số lượng đối chiếu: 1 chiếc. Chỉ áp dụng tại Huế cho mẫu vải nâu. Chưa gồm in logo.",
+        "hypothesis": "Giả thuyết cần thử: làm rõ điều kiện của Túi vải hai quai SEH-101 giúp khách mua lẻ chọn bước tiếp theo."
+      },
+      "strategy": {
+        "positioning": "Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định.",
+        "channel_choice": "trang sản phẩm",
+        "rationale": "Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định.",
+        "execution": "Soạn hai phiên bản giới thiệu Túi vải hai quai SEH-101 trên trang sản phẩm, giữ nguyên điều kiện và đo cùng một hành động."
+      },
+      "measurement": {
+        "test_hypothesis": "Khách có thể cần xác nhận mẫu vải nâu trước khi quyết định.",
+        "measurable_action": "Mua hàng",
+        "measurement_method": "moq, tax, unit, currency, tier_max, tier_min, conditions, amount_minor, basis_quantity, conditions, acceptance_criteria, buyer_action, editorial_style, channel, region, brand, locale, sku, task_intent"
+      }
+    }
+  },
+  "findings": [
+    {
+      "field": "title",
+      "outcome": "verified"
+    },
+    {
+      "field": "client_preview",
+      "outcome": "verified"
+    },
+    {
+      "field": "client_preview",
+      "outcome": "verified"
+    },
+    {
+      "field": "client_preview",
+      "outcome": "verified"
+    },
+    {
+      "field": "client_preview",
+      "outcome": "verified"
+    },
+    {
+      "field": "studio.research.buyer_problem",
+      "outcome": "unresolved"
+    },
+    {
+      "field": "studio.research.research_question",
+      "outcome": "unresolved"
+    },
+    {
+      "field": "studio.research.evidence",
+      "outcome": "verified"
+    },
+    {
+      "field": "studio.research.evidence",
+      "outcome": "verified"
+    },
+    {
+      "field": "studio.research.hypothesis",
+      "outcome": "editorial"
+    },
+    {
+      "field": "studio.strategy.positioning",
+      "outcome": "unresolved"
+    },
+    {
+      "field": "studio.strategy.channel_choice",
+      "outcome": "editorial"
+    },
+    {
+      "field": "studio.strategy.rationale",
+      "outcome": "unresolved"
+    },
+    {
+      "field": "studio.strategy.execution",
+      "outcome": "editorial"
+    },
+    {
+      "field": "studio.measurement.test_hypothesis",
+      "outcome": "unresolved"
+    },
+    {
+      "field": "studio.measurement.measurable_action",
+      "outcome": "editorial"
+    },
+    {
+      "field": "studio.measurement.measurement_method",
+      "outcome": "needs_correction"
+    }
+  ],
+  "editorial_fields": [
+    "measurement.measurable_action",
+    "research.evidence",
+    "research.hypothesis",
+    "strategy.channel_choice",
+    "strategy.execution"
+  ],
+  "staff_fields": 11,
+  "model_values_in_preview": [
+    "Huế"
+  ],
+  "runtime_s": 26.031
+}

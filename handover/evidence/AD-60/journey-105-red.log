@@ -1,0 +1,119 @@
+tree 37be710 uncommitted=1 | journey of part four on the OLD page (no page change yet), 04:36:48
+F                                                                        [100%]
+================================== FAILURES ===================================
+______ test_staff_plan_event_tasks_and_finish_them_from_the_page[sqlite] ______
+tests\browser_influence_execution.py:751: in test_staff_plan_event_tasks_and_finish_them_from_the_page
+    expect(journey.card_of(worker).locator(".influence-tasks")).to_contain_text("Chưa có việc nào.")
+E   AssertionError: Locator expected to contain text 'Chưa có việc nào.'
+E   Actual value: None
+E   Error: element(s) not found 
+E   Call log:
+E     - Expect "to_contain_text" locator("#influence-list article").filter(has_text="Autumn serum launch, event tasks").locator(".influence-tasks") with timeout 5000ms
+E     - waiting for locator("#influence-list article").filter(has_text="Autumn serum launch, event tasks").locator(".influence-tasks")
+E   
+E   Aria snapshot:
+E   - link "Đến nội dung chính":
+E     - /url: "#main-content"
+E   - complementary "Thanh điều hướng":
+E     - strong: AMC
+E     - text: AI Marketing Company
+E     - navigation "Điều hướng chính":
+E       - link "Tổng quan":
+E         - /url: "#/overview?campaign=e5d3fb64-dd09-4659-a014-e090c03894ce"
+E       - link "Hồ sơ doanh nghiệp":
+E         - /url: "#/knowledge?campaign=e5d3fb64-dd09-4659-a014-e090c03894ce"
+E       - link "Chiến dịch":
+E         - /url: "#/campaigns?campaign=e5d3fb64-dd09-4659-a014-e090c03894ce"
+E       - link "Đội ngũ AI":
+E         - /url: "#/workforce?campaign=e5d3fb64-dd09-4659-a014-e090c03894ce"
+E       - link "Phê duyệt":
+E         - /url: "#/reviews?campaign=e5d3fb64-dd09-4659-a014-e090c03894ce"
+E       - link "Hỗ trợ và sự cố":
+E         - /url: "#/support?campaign=e5d3fb64-dd09-4659-a014-e090c03894ce"
+E       - link "Trung tâm trợ giúp và phiếu hỗ trợ":
+E         - /url: "#/support-ops?campaign=e5d3fb64-dd09-4659-a014-e090c03894ce"
+E         - text: Trung tâm trợ giúp
+E       - link "Hợp đồng phạm vi công việc":
+E         - /url: "#/commercial?campaign=e5d3fb64-dd09-4659-a014-e090c03894ce"
+E       - link "Biểu giá và báo giá":
+E         - /url: "#/quotes?campaign=e5d3fb64-dd09-4659-a014-e090c03894ce"
+E       - link "Hợp đồng và phụ lục":
+E         - /url: "#/contracts?campaign=e5d3fb64-dd09-4659-a014-e090c03894ce"
+E       - link "Thuê bao và mức dùng":
+E         - /url: "#/billing?campaign=e5d3fb64-dd09-4659-a014-e090c03894ce"
+E       - link "Brief truyền thông và quyền duyệt":
+E         - /url: "#/influence?campaign=e5d3fb64-dd09-4659-a014-e090c03894ce"
+E       - link "Điểm nhận webhook và sự kiện":
+E         - /url: "#/webhooks?campaign=e5d3fb64-dd09-4659-a014-e090c03894ce"
+E       - link "Bản giao":
+E         - /url: "#/deliverables?campaign=e5d3fb64-dd09-4659-a014-e090c03894ce"
+E       - link "Thiết lập nghiệp vụ":
+E         - /url: "#/settings?campaign=e5d3fb64-dd09-4659-a014-e090c03894ce"
+E       - link "Tài khoản":
+E         - /url: "#/account?campaign=e5d3fb64-dd09-4659-a014-e090c03894ce"
+E     - button "Thu gọn thanh điều hướng" [expanded]: Thu gọn
+E   - main:
+E     - button "Agency"
+E     - text: /Brief truyền thông và quyền duyệt
+E     - button "Làm mới workspace"
+E     - button "Tài khoản và giao diện"
+E     - region "Brief truyền thông và quyền duyệt":
+E       - heading "Brief truyền thông và quyền duyệt" [level=2]
+E       - paragraph: "Mỗi brief có các mục: claim, quyền hình ảnh và phát ngôn, mỗi mục có các bản đánh số. Sửa một mục thì lập bản mới; khách duyệt đúng bản đã đọc. Bàn giao khi mọi mục đều được duyệt ở bản hiện tại."
+E       - group: Lập brief mới
+E       - status
+E       - article:
+E         - heading "Autumn serum launch, event tasks" [level=3]
+E         - paragraph: "Khách: Client A · Trạng thái: Đã bàn giao lúc 04:36 15/12/26 bởi 002180f2"
+E         - 'heading "Claim · Bản hiện tại: 1 · Đã duyệt bởi 8f59c948 lúc 04:36 15/12/26" [level=4]'
+E         - paragraph: The creators may show the serum bottle in three frames
+E         - paragraph: "Mã bản (digest): d3239cd62ec50ec2b968b1e5e2e7fe1e936396ea7fc79b6946846c41587525af"
+E         - group: Lịch sử các bản (1)
+E         - group:
+E           - text: Pha thực thi
+E           - heading "Ứng viên" [level=3]
+E           - text: Loại ứng viên
+E           - combobox "Loại ứng viên":
+E             - option "KOL" [selected]
+E             - option "KOC"
+E             - option "Báo đài"
+E           - text: Tên ứng viên
+E           - textbox "Tên ứng viên"
+E           - text: Kênh hoặc báo
+E           - textbox "Kênh hoặc báo"
+E           - text: Chủ đề
+E           - textbox "Chủ đề"
+E           - text: Khu vực
+E           - textbox "Khu vực"
+E           - text: Ngôn ngữ
+E           - textbox "Ngôn ngữ"
+E           - text: Khách quan tâm
+E           - textbox "Khách quan tâm"
+E           - text: Phí như đã biết
+E           - textbox "Phí như đã biết"
+E           - text: Ghi chú nguồn
+E           - textbox "Ghi chú nguồn"
+E           - text: Lý do phù hợp
+E           - textbox "Lý do phù hợp"
+E           - button "Thêm ứng viên"
+E           - paragraph: Chưa có ứng viên nào.
+E           - heading "Bản thảo" [level=3]
+E           - text: Loại bản thảo
+E           - combobox "Loại bản thảo":
+E             - option "Thư ngỏ" [selected]
+E             - option "Thông cáo báo chí"
+E             - option "Tuyên bố"
+E           - text: Tiêu đề
+E           - textbox "Tiêu đề"
+E           - text: Nội dung
+E           - textbox "Nội dung"
+E           - button "Thêm bản thảo"
+E           - paragraph: Chưa có bản thảo nào.
+E           - heading "Hồ sơ thỏa thuận" [level=3]
+E           - paragraph: Chưa có ứng viên nào để lập dòng thỏa thuận.
+E           - paragraph: Chưa có dòng thỏa thuận nào.
+E     - text: AI Marketing Company · Phiên bản phát triển nội bộ.
+=========================== short test summary info ===========================
+FAILED tests/browser_influence_execution.py::test_staff_plan_event_tasks_and_finish_them_from_the_page[sqlite]
+1 failed in 15.18s
+pytest exit=1

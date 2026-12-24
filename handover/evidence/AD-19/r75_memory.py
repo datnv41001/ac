@@ -1,0 +1,146 @@
+"""Run 75, the memory note. (1) One new compact state bullet replaces the bullet of run 74; its part about owner decisions, open
+items, housekeeping, known inconsistencies and standing hazards is carried over verbatim (one sentence changed). (2) The history
+line and the order line of the run before are written again. (3) The index pointer moves to run 75; its standing part is carried
+over verbatim. Numbers come from the closing facts, the ledger rows, the labels file and Git.
+Usage: r75_memory.py <memory dir> <W> <closing facts json> <ledger> <labels file> <records commit> <item commit> <previous records commit> [--write]"""
+import json
+import re
+import subprocess
+import sys
+from datetime import datetime
+from pathlib import Path
+
+MEM, W = Path(sys.argv[1]), Path(sys.argv[2])
+FACTS = json.loads(Path(sys.argv[3]).read_text(encoding="utf-8"))
+LEDGER = Path(sys.argv[4]).read_text(encoding="utf-8")
+LABELS = dict(line.split("=", 1) for line in Path(sys.argv[5]).read_text(encoding="utf-8").split("\n") if "=" in line)
+HEAD, ITEM, PREV = sys.argv[6:9]
+WRITE = "--write" in sys.argv
+NOTE, INDEX = MEM / "amc-project-location-and-env-caveats.md", MEM / "MEMORY.md"
+note, index = NOTE.read_bytes(), INDEX.read_bytes()
+assert b"\r" not in note and b"\r" not in index, "a memory file holds CR"
+lines = note.decode("utf-8").split("\n")
+current = [n for n, line in enumerate(lines) if line.startswith("- Current state after run ")]
+assert len(current) == 1 and lines[current[0]].startswith("- Current state after run 74 ("), current
+OLD_STATE = lines[current[0]]
+
+
+def git(*args):
+    return subprocess.run(["git", "-C", str(W / "main"), *args], capture_output=True, text=True, encoding="utf-8", check=True).stdout.strip()
+
+
+last = git("log", "-3", "--format=%h").split()
+backup = (W / "backup" / "HEAD.txt").read_text(encoding="utf-8").strip()[:7]
+assert last == [HEAD, ITEM, PREV] and HEAD == backup and len({HEAD, ITEM, PREV}) == 3, (last, HEAD, backup)
+AHEAD = int(git("rev-list", "--count", "origin/main..HEAD"))
+
+
+def counter(label):
+    return int(re.search(r"^\| " + re.escape(label) + r" \| (\d+) \|", LEDGER, re.M).group(1))
+
+
+COUNTS = (counter("Lượt đã lấy khóa, tính dồn"), counter("Lượt BUSY hoặc BLOCKED: không có khóa"), counter("Lượt có tiến triển từ review 8 gần nhất"),
+          counter("Lượt có tiến triển từ lần rà 32 gần nhất"))
+assert COUNTS == (75, 12, 1, 9) == tuple(FACTS["counters_after"][i] for i in (0, 3, 4, 5)), COUNTS
+FAILED = counter("Trong đó thất bại: có khóa mà không ra kết quả kiểm chứng")
+assert FAILED == 1 == FACTS["counters_after"][2] and FACTS["counters_before"] == [74, 73, 1, 12, 0, 8], (FAILED, FACTS["counters_before"])
+items = re.search(r"\| Hạng mục của vòng tự động \| (\d+) hạng mục \(AD-00 đến (AD-\d+)\): DONE (\d+), OPEN (\d+), IN_PROGRESS (\d+), BLOCKED (\d+) ", LEDGER)
+assert items and (items.group(1), items.group(2), items.group(6)) == ("62", "AD-61", "3"), items.group(0)
+ITEMS = (62, int(items.group(3)), int(items.group(4)), int(items.group(5)), 3)
+assert ITEMS == (62, 20, 39, 0, 3) and not re.findall(r"^\| ((?:AD|XD)-\d+) \|.*\| IN_PROGRESS \|$", LEDGER, re.M), ITEMS
+assert re.search(r"^\| AD-19 \|.*\| DONE \|$", LEDGER, re.M) and re.search(r"^\| AD-61 \|.*\| OPEN \|$", LEDGER, re.M)
+schedule = next(line for line in LEDGER.split("\n") if line.startswith("| Lịch |"))
+review_no, review_run = (int(value) for value in re.search(r"lần thứ (\d+) mở ở đầu lượt (\d+) \(mỗi lượt thất bại", schedule).groups())
+last_review = int(re.search(r"\(lần thứ (\d+)\), lần thứ \d+ mở ở đầu lượt", schedule).group(1))
+next_r32 = int(re.search(r"lần kế ở đầu lượt (\d+)", schedule).groups()[0])
+assert (last_review, review_no, review_run, next_r32) == (9, 10, 82, 97), (last_review, review_no, review_run, next_r32)
+D, N, F = FACTS["default"], FACTS["review"], FACTS["four"]
+assert (D["passed"], D["skipped"], D["subtests"], D["exit"], FACTS["collected"], FACTS["matrix_rows"]) == (712, 420, 43, 0, 1132, 10) and F == {"sqlite": [16, 17], "lab": [33, 0]}, (D, F)
+assert "`enabled` 0, trạng thái `paused`" in schedule and "1123 đạt, 3 lỗi" in LEDGER and FACTS["gap"] == 10, "the ledger must still carry these facts"
+assert (LABELS["DAY"], LABELS["STARTED"], LABELS["AT"], LABELS["RELEASE"]) and FACTS["run"] == 75, (LABELS, FACTS["run"])
+STARTED_FULL = re.search(r"started=\S+T(\d\d:\d\d:\d\d)", (W / "logs" / "AD-19c-lock.txt").read_text(encoding="utf-8")).group(1)
+assert STARTED_FULL[:5] == LABELS["STARTED"] and LABELS["AT"] == FACTS["at"] and f"{FACTS['day'][6:]}-{FACTS['day'][3:5]}-{FACTS['day'][:2]}" == LABELS["DAY"]
+held = (datetime.strptime(LABELS["RELEASE"], "%H:%M:%S") - datetime.strptime(STARTED_FULL, "%H:%M:%S")).total_seconds() / 60
+assert 10 <= held <= 30, held
+lesson_rows = (W / "main" / "docs" / "AMC-AUTO-DEV-LESSONS.md").read_text(encoding="utf-8").replace("\r\n", "\n").split("\n")
+assert [int(line.split(".")[0]) for line in lesson_rows if re.match(r"^\d+\. ", line)][-1] == 124, "run 75 added no lesson"
+NEXT = FACTS["run"] + 1
+assert NEXT == 76 and (W / "logs" / "memory-before-r75").is_dir(), "back the memory directory up before writing"
+
+
+def swap_once(text, old, new):
+    assert text.count(old) == 1, (old[:60], text.count(old))
+    return text.replace(old, new)
+
+
+CARRIED_ANCHOR = "Owner decisions still open:"
+assert OLD_STATE.count(CARRIED_ANCHOR) == 1 and OLD_STATE.rstrip().endswith("no model calls unless a budget is written first"), OLD_STATE[-120:]
+CARRIED = OLD_STATE[OLD_STATE.index(CARRIED_ANCHOR):].rstrip()
+CARRIED = swap_once(CARRIED, "Run 74 printed its dry runs, the real write, the shape check and the guard to the console only (no log file holds them; its summary lines say so).",
+                    "Run 74 printed its dry runs, the real write, the shape check and the guard to the console only (no log file holds them; its summary lines say so); from run 75 on every closing step has its own log again.")
+SECS = D["seconds"].replace(".", ",")
+STATE = (
+    f"- Current state after run 75 ({LABELS['DAY']} {LABELS['AT']}, HEAD `{HEAD}`; compact line; read with `grep -m1 \"^- Current state after run\" <note> > <tmp>` then "
+    "`$W/tmp/r42_wrap_generic.py <tmp> <out> 1500`): "
+    f"RUN 75 (`AD-19c`, item `AD-19`) took the lock {LABELS['DAY']} {STARTED_FULL} and released {LABELS['RELEASE']} ({held:.0f} minutes, no stall), {FACTS['gap']} minutes after run 74 released its lock; the app STILL reported the schedule `enabled: 0 | status: paused` while the run was activated, so runs do arrive: "
+    "reported to the owner again (the ledger's section 10 already holds the owner's row «Bật lại lịch tự động trên trang Automations»); never create a schedule; keep recording it on the «Lịch» row and reporting it each run. "
+    "AD-19 IS CLOSED at L3 in the lab (sheet in archive part E with «Kết quả» and «Thách thức dành cho người phản biện»; a documentation item closed by one model and one session, no independent review): `docs/AMC-THREAT-MODEL-STAGE3.md` (26 operations, 8 module threats, 9 gaps with levels), "
+    "`tests/test_threat_model_stage3.py` (two functions: the document, and the section of the negative-test matrix), and the section «Dòng thêm bởi AD-19» of `docs/AMC-SECURITY-NEGATIVE-TEST-MATRIX.md` (10 rows, one real negative test each, for mandatory rows 1 and 2, row 3, the «resend» part of row 5 and row 6; the commit of each test read from Git; "
+    f"results measured in run 75 — the four modules' test files on SQLite {F['sqlite'][0]} passed / {F['sqlite'][1]} skipped, on the lab {F['lab'][0]} passed). Commits: `{ITEM}` (matrix, threat-model pointers, reading test), `{HEAD}` (records); local `main` only, nothing pushed ({AHEAD} ahead of origin/main). "
+    "ITEM OPENED: AD-61 (OPEN) — the negative tests still missing for the four modules: raw SQL for the revision pointer and for database-set times, error bodies, text that carries commands or markup, audit events that must not cross tenants, a row-3 sweep for every route (its breadth waits for G-9). "
+    "Gaps T-03 (medium) and T-06 (low) are rows of ledger section 11 that point at AD-61; T-01 (medium), T-07 and T-09 (low) are rows of section 11 without an item. "
+    f"Default floor: {FACTS['collected']} collected, {D['passed']} passed, {D['skipped']} skipped, {D['subtests']} subtests (tree `{ITEM}`, {SECS} s; +1 for the function that reads the matrix section); the full PostgreSQL suite was last measured in run 73 on tree `3f627c5` (1123 passed, 3 known AD-44 failures, 4 skipped); runtime fingerprint `17de091a4f70`. "
+    f"Counters: {COUNTS[0]} runs with the lock, {COUNTS[0] - FAILED} with progress, {FAILED} with the lock and no verified result, {COUNTS[1]} without the lock, {COUNTS[2]} since review 9, {COUNTS[3]} since review 32. "
+    f"Items {ITEMS[0]}, DONE {ITEMS[1]}, OPEN {ITEMS[2]}, IN_PROGRESS {ITEMS[3]}, BLOCKED {ITEMS[4]}. "
+    f"NEXT: run {NEXT} (lock item `AD-56`; no item is IN_PROGRESS): open AD-56 with a 15-field sheet in ledger section 8 BEFORE writing code (field 4's model is `docs/PR16-ONBOARDING.md`; models for the sheet: `$W/tmp/r70_brief.py` for a module with code, `$W/tmp/r73_brief.py` for a documentation item): "
+    "the first webhook receiver in the sandbox per the charter (`docs/PRODUCT_SPEC_V1.md`: route `POST /v1/webhooks/` with signature verification and strict idempotency) together with the negative test of mandatory row 5 (a failed or replayed webhook duplicates no ad spend, posting, mail or invoice); one receiver for a test provider, no real platform; "
+    "design decisions (signature, idempotency, test provider, test secret, event table) go to archive part B; read first what `webhook` already names under `app/`, `migrations/` and `docs/`; failing test first; before the first lab migrate of a new table OPEN the feedback memory on new tables and record the runtime fingerprint. "
+    f"After AD-56: AD-58, AD-57, AD-60, AD-59 (review 9; proposal G-10 awaits the owner); AD-61 comes after that group unless the owner changes it; review 10 opens at the head of run {review_run} (each failed or lock-less run shifts it by one); the next 32-run review at the head of run {next_r32}. "
+    "LESSONS: none new in run 75 (lessons 122 to 124 of `docs/AMC-AUTO-DEV-LESSONS.md` are unchanged; the lesson «write the reading test first» was applied to the matrix section). "
+    "TOOLS OF RUN 75: `$W/tmp/r75_matrix.py` (a CRLF-keeping section for the matrix, rows built from Git and two result logs), `r75_doc.py` (three exact replacements in the threat model), `r75.py` (closing a documentation item: five fields grow by one sentence, the sheet moves to archive part E with «Kết quả» and «Thách thức», a new item row and risk rows; `--dry --provisional` tests the anchors with placeholder suite numbers), "
+    "`r75_preview_diff.py` (the dry-run preview as an old/new diff of every edited row), `r75_labels.py`, `r75_spotcheck.py`, `r75_lines.py`, `r75_memory.py`; the closing library is `$W/tmp/run_close.py`. "
+    + CARRIED
+)
+old_history = next(line for line in lines if line.startswith("- History kept below: "))
+assert "removed after run 74 (" in old_history and "memory-before-r74/" in old_history, old_history[:200]
+HISTORY = old_history.replace("removed after run 74 (", "removed after run 75 (").replace("memory-before-r74/", "memory-before-r75/")
+ORDER = (f"- Next run order written in the ledger after run 75: run {NEXT} takes the lock with `AD-56` (no item is IN_PROGRESS) and opens it with a 15-field sheet before code — the first webhook receiver in the sandbox with the negative test of mandatory row 5; "
+         f"after AD-56: AD-58, AD-57, AD-60, AD-59 (review 9; G-10 awaits the owner), then AD-61; review 10 opens at the head of run {review_run}, the next 32-run review at the head of run {next_r32}; "
+         "if the app still reports the schedule paused at the head of the run, record it and report, never create a schedule")
+DROP = ("- Superseded detail kept from the state after run ", "- SUPERSEDED after run ", "- Next run order written in the ledger after run ", "- DONE in run ", "- History kept below: ")
+removed = [line for line in lines if line.startswith(DROP)]
+kept = [line for line in lines if not line.startswith(DROP)]
+at = [n for n, line in enumerate(kept) if line.startswith("- Current state after run 74 (")]
+assert len(at) == 1, at
+new_lines = kept[:at[0]] + [STATE, HISTORY, ORDER] + kept[at[0] + 1:]
+text = "\n".join(new_lines)
+assert text.count("\n- Current state after run ") == 1 and text.count("\n- Next run order written in the ledger ") == 1 and text.count("\n- History kept below: ") == 1
+assert f"took the lock {LABELS['DAY']} {STARTED_FULL} and released {LABELS['RELEASE']}" in STATE and "{'" not in STATE and "} '" not in STATE
+itext = index.decode("utf-8")
+iline = [n for n, line in enumerate(itext.split("\n")) if line.startswith("- [AMC project location & env caveats](")]
+assert len(iline) == 1, iline
+line = itext.split("\n")[iline[0]]
+start, end = line.index("«state»") + len("«state»"), line.index("«/state»")
+old_pointer = line[start:end]
+assert re.match(r" state after run 74 \(2026-12-13 \d\d:\d\d, HEAD `" + re.escape(PREV) + r"`\): ", old_pointer), old_pointer[:120]
+STAND = "READ `date` RIGHT AFTER TAKING THE LOCK"
+assert old_pointer.count(STAND) == 1
+kept_pointer = old_pointer[old_pointer.index(STAND):]
+assert "ledger section 10 is protected as a whole" in kept_pointer and "`r74.py` is the model of a review run with item work" in kept_pointer
+kept_pointer = swap_once(kept_pointer, "`r74.py` is the model of a review run with item work)", "`r74.py` is the model of a review run with item work; `r75.py` of a run that closes a documentation item)")
+POINTER = (
+    f" state after run 75 ({LABELS['DAY']} {LABELS['AT']}, HEAD `{HEAD}`): AD-19 is CLOSED at L3 in the lab (threat-model document, a two-function reading test, and the section «Dòng thêm bởi AD-19» of the negative-test matrix with 10 rows to real tests; sheet in archive part E); item AD-61 OPENED for the negative tests still missing of the four modules (T-03 medium and T-06 low in ledger section 11; T-01, T-07, T-09 are rows without an item); "
+    f"the app still reports the schedule PAUSED (`enabled: 0`) while runs arrive ({FACTS['gap']} minutes after the previous release) — report it every run, never create a schedule;  default suite {FACTS['collected']} collected / {D['passed']} passed / {D['skipped']} skipped / {D['subtests']} subtests on tree `{ITEM}`; review 10 at the head of run {review_run}, 32-run review at run {next_r32}; proposal G-10 awaits the owner. "
+    f"Run {NEXT} (lock item `AD-56`; nothing IN_PROGRESS): open AD-56 with a 15-field sheet BEFORE code — the first webhook receiver in the sandbox (`POST /v1/webhooks/`, signature verification, strict idempotency) with the negative test of mandatory row 5, one test provider, design in archive part B; then AD-58, AD-57, AD-60, AD-59, then AD-61; "
+    f"counters {COUNTS[0]} with lock ({FAILED} failed), {COUNTS[1]} without lock, {COUNTS[2]} since review 9, {COUNTS[3]} since review 32; " + kept_pointer
+)
+new_line = line[:start] + POINTER + line[end:]
+itext = itext.replace(line, new_line, 1)
+assert itext.count("«state»") == itext.count("«/state»") == 1 and f"state after run 75 ({LABELS['DAY']} {LABELS['AT']}, HEAD `{HEAD}`)" in itext and "state after run 74 (" not in itext
+if WRITE:
+    NOTE.write_bytes(text.encode("utf-8"))
+    INDEX.write_bytes(itext.encode("utf-8"))
+else:
+    (W / "tmp" / "r75-memory-dry.txt").write_text(text + "\n\n===== INDEX =====\n" + itext, encoding="utf-8")
+print(f"{'written' if WRITE else 'dry'} | removed {len(removed)} lines ({sum(len(l) for l in removed)} chars) of {len(lines)}; note {len(note)} -> {len(text.encode('utf-8'))} bytes, "
+      f"{len(new_lines)} lines | state {len(STATE)} chars (carried part {len(CARRIED)}) at line {at[0] + 1} | order {len(ORDER)} chars | pointer {len(POINTER)} chars | index {len(index)} -> {len(itext.encode('utf-8'))} bytes")

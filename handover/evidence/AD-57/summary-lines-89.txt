@@ -1,0 +1,9 @@
+RUN 89 (AD-57c, item AD-57 PART TWO CODE): 5058d5b 2026-12-14 08:13:05 Add AD-57 part two (tenant-scoped sandbox feature flags with mandatory reason, optimistic versioning and append-only history): forward migration 003_feature_flags.sql (amc_acl.support_versions v3, RLS hiding client_viewer, triggers), app/support_flags_models.py with SQLite guards, app/support_flags.py API, runtime fingerprint 9e5565ce9e6b, and SQLite/PostgreSQL lab tests including rival-write races
+pre-lock: RESULT: APPROVED | title: AMC — Chủ dự án sản phẩm tự động trên main cục bộ 15 phút 1 lần | enabled: 1 | status: active | IDENTICAL
+lock (masked copy): run lock: item=AD-57 started=2026-12-14T08:05:12 age=0 minutes
+model calls: model calls after: 0 (the model container amc-auto-model is not running in this run: 0 found and 0 running among the amc-auto containers besides amc-auto-pg, so no call was made or possible; measured at 08:28:48 at the end of the run)
+tests: red 3/4 -> SQLite 12 passed / 14 skipped -> PG lab 26 passed (0 failed); 4/4 mutations killed; 11 varchar widths ok; inventory 1 passed; default suite 1189 collected / 737 passed / 452 skipped / 43 subtests (679.69s).
+fingerprint: 9e5565ce9e6b (206 keys, after 96f3d6353682); support_versions=[1, 2, 3].
+records commit: a9edac8 2026-12-14 08:29:33 Record run 89 (AD-57 part-two feature flags on 5058d5b: migration v3, 26/26 PG lab, 4/4 mutations killed, floor 1189/737/452/43, schedule back active)
+clock: lock 2026-12-14 08:05 (08:05:12), records 08:29, released 08:29:41 — held 24 minutes.
+counters [89, 88, 1, 15, 7, 23] (before [88, 87, 1, 15, 6, 22]); items 62, DONE 22, IN_PROGRESS 1.
