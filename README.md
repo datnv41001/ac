@@ -100,5 +100,6 @@ Open http://127.0.0.1:8000 for development. Local email verification uses a synt
 - Original complete Product Spec: `docs/PRODUCT_SPEC_V1.md`
 - All 37 logical roles: `catalog/agent_roles.json` (`specification_only`)
 - All 24 workflow contracts: `catalog/workflows.json` (`specification_only`)
+- Handover package of 24 December 2026: `handover/README.md` — development evidence, run logs, per-run tools, the lab environment file and the agent's memory notes, published on the Product Owner's decision; the folder holds secrets of a local development lab, so read its README before reusing anything
 
 **Commercial reuse note:** No third-party source files are copied into this starter. Dependencies are installed by package managers. Before selectively importing MIT skill assets or OSS code, review attribution, upstream version, license constraints and test each artifact. See `docs/GITHUB_RESEARCH_AND_REUSE.md`.
