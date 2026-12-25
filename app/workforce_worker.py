@@ -170,7 +170,8 @@ def bounded_call(config, body):
 
 def save_checkpoint(db, scope, run, stage, output, node):
     from . import model_routing, research_strategy
-    output = model_routing.labelled(run, output)
+    if node is None:  # a run of the pool only waits, so it has no template draft to label
+        output = model_routing.labelled(run, output)
     record = {"skill": stage, "output": output, "quality": quality(output, run.knowledge["sources"])}
     if binding := run.knowledge.get("registry"):
         from .registry_qa import assess_role
