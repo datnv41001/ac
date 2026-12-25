@@ -195,6 +195,10 @@ def prepare_database(bind, *, verify_identity=True):
         from migrations.quotes_contract import quotes_installed
         if not quotes_installed(conn):
             raise RuntimeError("Run the migration publisher to install the quote module")
+        # The customer account line keeps its own version table; a partial install must not start.
+        from migrations.accounts_contract import accounts_installed
+        if not accounts_installed(conn):
+            raise RuntimeError("Run the migration publisher to install the customer accounts")
         if not verify_identity:
             return
         from .access import set_context

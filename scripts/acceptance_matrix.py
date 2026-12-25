@@ -174,12 +174,16 @@ READ_LINKS = {
         "reason": "Đọc lại ở lượt 141: chia việc theo dependency được đi qua ở đồ thị chờ của kế hoạch động (nháp work order) và ở bản đồ phụ thuộc giữa các gói việc của một kế hoạch đã duyệt (app/work_order_delay.py; bản đồ tĩnh đọc từ tiêu chí của các gói, không ghi vào kế hoạch nên digest của kế hoạch không đổi). Một đầu vào trễ được ghi bằng lệnh sandbox delay_work_order trên kế hoạch đang hiệu lực kèm số ngày và lý do; việc phụ thuộc đọc lại với hạn mới ở work_schedule của sandbox: trang landing trễ thì gói SEO và lịch dời theo, các tài sản khác giữ hạn; kế hoạch lập ngược từ thời điểm dùng báo không còn kịp; bản duyệt mới của cùng phạm vi quay về hạn kế hoạch. Tenant khác và người đọc của khách nhận 404; cùng khóa yêu cầu trả về cùng biên nhận; arm PostgreSQL chạy xanh trên lab ở lượt này (các phép thử nhắm tới đạt trên nhánh đó); mức «có».",
     },
     "AGY-06": {
-        "level": "một phần",
+        "level": "có",
         "tests": [
             "tests/test_campaign_role_desk.py::test_scoped_role_cannot_read_another_customers_business_case",
             "tests/test_rfq_desk_authority.py::test_new_synthetic_rfq_lineage_and_current_desk_authority",
+            "tests/test_account_owner.py::test_the_new_account_owner_reads_the_latest_appointment_and_the_open_work",
+            "tests/test_account_owner.py::test_an_open_lead_reaches_the_owner_and_a_closed_one_leaves_the_open_work",
+            "tests/test_account_owner.py::test_only_an_approver_changes_the_owner_and_an_ownership_ends_with_the_membership",
+            "tests/test_account_owner.py::test_the_history_of_owners_is_append_only_and_the_database_repeats_the_rules",
         ],
-        "reason": "Chuyển hẹn và lead đang mở kèm chuyển quyền được khẳng định (hộp thư và mã trạng thái), nhưng không có thực thể chủ tài khoản khách và không phép thử nào cho chủ mới đọc lần hẹn gần nhất cùng việc còn mở trong một bảng nhìn.",
+        "reason": "Đọc lại ở lượt 142: chủ tài khoản khách là một bảng lịch sử chỉ ghi thêm (client_account_owners), chỉ người duyệt của tenant đổi chủ, kèm lý do. Chủ mới đọc trong một bảng nhìn (GET …/clients/{client_id}/account) lần hẹn có sự kiện mới nhất cùng các lần hẹn và yêu cầu báo giá còn mở của mọi campaign của khách; chủ cũ nhận 404 ngay sau khi đổi, và quyền đọc dừng khi tư cách thành viên của chủ đổi. Người đọc của khách, nhân viên không phải chủ, tenant khác và khách khác nhận 404; trên PostgreSQL cơ sở dữ liệu lặp lại các luật đó với người ghi SQL thô. Bảng nhìn chưa gồm các gói sản xuất nội dung và chưa có giao diện.",
     },
     "AGY-07": {
         "level": "có",

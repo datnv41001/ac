@@ -264,6 +264,11 @@ def migrate(dsn: str, runtime_password: str | None = None):
             conn.execute((HERE / "quotes" / "004_quote_step_nobody.sql").read_text(encoding="utf-8"))
         if conn.execute("SELECT version FROM amc_acl.quote_versions ORDER BY version").fetchall() != [(1,), (2,), (3,), (4,)]:
             raise ValueError("Unsupported quote schema version")
+        # The customer account line is an independent line with its own version table, like the quote module.
+        if not conn.execute("SELECT to_regclass('amc_acl.account_versions')").fetchone()[0]:
+            conn.execute((HERE / "accounts" / "001_owner.sql").read_text(encoding="utf-8"))
+        if conn.execute("SELECT version FROM amc_acl.account_versions ORDER BY version").fetchall() != [(1,)]:
+            raise ValueError("Unsupported customer account schema version")
 
 
 def install_device_sessions(conn, material):

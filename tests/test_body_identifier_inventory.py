@@ -77,6 +77,9 @@ PINNED = {
         "plan_id",
         "request_id",
     ),
+    "POST /api/tenants/{tenant_id}/clients/{client_id}/account-owner": (
+        "owner_id",
+    ),
     "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/business-workspace/briefs": (
         "selections",
     ),

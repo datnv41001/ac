@@ -62,6 +62,14 @@ Khi một đầu vào trễ, người duyệt của chiến dịch gửi `delay_
 
 `GET /api/tenants/{tenant_id}/clients/{client_id}/service-finance` (chỉ người duyệt của tenant) trả bảng đối soát của một khách: theo từng campaign của khách và tổng, chi lao động đã định giá tách thành sản xuất và làm lại (`rework`), số đã xác minh bằng đồng hồ chi phí có chữ ký, và phần chưa đo (đầu việc còn thiếu, số lần thử token chưa đo). Không tính doanh số. Một lần ghi lao động mới — kể cả làm lại — mở lại kết toán của đầu việc đó, nên đầu việc quay về phần chưa đo cho đến khi đóng và xác minh lại.
 
+## Chủ tài khoản của khách
+
+Người duyệt của tenant ghi chủ tài khoản của một khách bằng `POST /api/tenants/{tenant_id}/clients/{client_id}/account-owner`: nhân viên nhận khách, lý do, khóa yêu cầu và số revision đang thấy. Mỗi lần đổi thêm một dòng vào bảng `client_account_owners`; dòng cũ không sửa và không xóa được. `GET` trên cùng đường dẫn trả lịch sử cho người duyệt.
+
+Chủ hiện tại đọc `GET /api/tenants/{tenant_id}/clients/{client_id}/account`: lần hẹn có sự kiện mới nhất (kể cả đã hủy hoặc đã xong), các lần hẹn còn mở và các yêu cầu báo giá còn mở của mọi campaign của khách đó. Người nhận không cần vai trò nào trong campaign. Đổi chủ thì người cũ nhận 404 ngay. Khi tư cách thành viên của chủ đổi, quyền đọc dừng cho đến khi người duyệt ghi lại. Quyền này chỉ để đọc: xác nhận hẹn, giao việc và chốt đơn vẫn đi qua các vai trò ở bàn bàn giao của campaign. Bảng nhìn chưa có giao diện và chưa gồm các gói sản xuất nội dung.
+
+Trên PostgreSQL, chủ tài khoản đọc nhật ký qua hàm `amc_acl.account_desk`; bảng và hàm do `migrations/accounts/001_owner.sql` cài, có bảng phiên bản riêng.
+
 ## Chạy lại trên máy khác
 
 Dùng môi trường Python và PostgreSQL thử đã mô tả trong README của repository. SQLite chạy `python -m pytest -q tests/test_campaign_operations.py`. Với PostgreSQL cục bộ đã migrate, đặt các biến môi trường test của dự án và `AMC_TEST_PG=1`, sau đó chạy lại cùng lệnh. Fixture chỉ mở kết nối runtime đến DB thử trên loopback có tên bắt đầu bằng `amc_test`. Ca khởi động lại tạo hai tiến trình API liên tiếp và tái gửi cùng một lệnh sau khi tiến trình đầu đã dừng.
