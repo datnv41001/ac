@@ -161,14 +161,17 @@ READ_LINKS = {
         "reason": "Cả hai vế được đi qua: bàn giao snapshot ghim đúng digest cho đúng client, và mở lại sau thu hồi, đổi phạm vi hoặc hết hạn bị từ chối với mã trạng thái được khẳng định.",
     },
     "AGY-05": {
-        "level": "một phần",
+        "level": "có",
         "tests": [
             "tests/test_work_order_context.py::test_every_workflow_can_prepare_a_draft",
             "tests/test_dynamic_execution.py::test_freeze_crash_replay_and_distinct_copy_tasks",
             "tests/test_wait_diagnostics.py::test_waits_are_scoped_read_only_and_coverage_is_explicit",
             "tests/test_node_leases.py::test_join_failure_rolls_back_only_last_checkpoint",
+            "tests/test_work_order_delay.py::test_a_late_input_moves_the_work_that_depends_on_it_in_a_plan_scheduled_from_its_time_of_use",
+            "tests/test_work_order_delay.py::test_a_forward_plan_moves_too_and_a_new_approved_revision_starts_from_the_planned_days",
+            "tests/test_work_order_delay.py::test_the_dependency_map_is_acyclic_and_ends_at_the_calendar",
         ],
-        "reason": "Chia việc theo dependency được đi qua (đồ thị chờ cha, chờ dependency_pending, nháp work order), nhưng không phép thử nào đi một đầu vào trễ cập nhật sang việc phụ thuộc (không khẳng định lịch lại hoặc lập lại kế hoạch).",
+        "reason": "Đọc lại ở lượt 141: chia việc theo dependency được đi qua ở đồ thị chờ của kế hoạch động (nháp work order) và ở bản đồ phụ thuộc giữa các gói việc của một kế hoạch đã duyệt (app/work_order_delay.py; bản đồ tĩnh đọc từ tiêu chí của các gói, không ghi vào kế hoạch nên digest của kế hoạch không đổi). Một đầu vào trễ được ghi bằng lệnh sandbox delay_work_order trên kế hoạch đang hiệu lực kèm số ngày và lý do; việc phụ thuộc đọc lại với hạn mới ở work_schedule của sandbox: trang landing trễ thì gói SEO và lịch dời theo, các tài sản khác giữ hạn; kế hoạch lập ngược từ thời điểm dùng báo không còn kịp; bản duyệt mới của cùng phạm vi quay về hạn kế hoạch. Tenant khác và người đọc của khách nhận 404; cùng khóa yêu cầu trả về cùng biên nhận; arm PostgreSQL chạy xanh trên lab ở lượt này (các phép thử nhắm tới đạt trên nhánh đó); mức «có».",
     },
     "AGY-06": {
         "level": "một phần",
@@ -179,13 +182,14 @@ READ_LINKS = {
         "reason": "Chuyển hẹn và lead đang mở kèm chuyển quyền được khẳng định (hộp thư và mã trạng thái), nhưng không có thực thể chủ tài khoản khách và không phép thử nào cho chủ mới đọc lần hẹn gần nhất cùng việc còn mở trong một bảng nhìn.",
     },
     "AGY-07": {
-        "level": "một phần",
+        "level": "có",
         "tests": [
             "tests/test_campaign_appointments.py::test_service_results_do_not_count_as_quotes_or_revenue",
             "tests/test_campaign_operations.py::test_scoped_rfq_pipeline_idempotency_and_commission_identity",
             "tests/test_measurement_integrity.py::test_secondary_quotes_count_only_the_explicit_plan_and_settlements",
+            "tests/test_service_finance.py::test_service_cost_rework_and_the_unmeasured_amount_are_reconciled_per_customer",
         ],
-        "reason": "Phí dịch vụ, hoàn tiền và khoản chưa đo được đối soát với xác minh có chữ ký, nhưng rework không có mã và không có phép thử, và đối soát theo chiến dịch hoặc kế hoạch chứ không theo khách.",
+        "reason": "Đọc lại ở lượt 141: đối soát theo khách qua một route của khách (GET …/clients/{client_id}/service-finance, chỉ người duyệt của tenant đọc): chi lao động đã định giá tách thành sản xuất và rework (pha rework của lệnh labor), số đã xác minh bằng đồng hồ chi phí có chữ ký và phần chưa đo (unit còn thiếu đọc, số lần thử token chưa đo), theo từng campaign của khách và tổng; một lần ghi lao động làm unit mất bảng chi đã đóng và mất số đã xác minh, nên rework đưa unit về phần chưa đo đến khi đóng và xác minh lại; không tính doanh số. Người đọc của khách, nhân viên không duyệt, tenant khác và client lạ nhận 404; arm PostgreSQL chạy xanh trên lab ở lượt này (các phép thử nhắm tới đạt trên nhánh đó); mức «có».",
     },
     "AGY-08": {
         "level": "có",

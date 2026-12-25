@@ -27,6 +27,7 @@ from .campaign_lab import replay as replay_campaign_lab
 from .campaign_planner import router as campaign_planner_router
 from .campaign_operations import router as campaign_operations_router
 from .campaign_gtm import router as campaign_gtm_router
+from .service_finance import router as service_finance_router
 from .campaign_role_desk import router as campaign_role_router
 from .commercial import router as commercial_router
 from .quotes import router as quotes_router
@@ -98,6 +99,7 @@ app.include_router(catalog_router)
 app.include_router(objective_router)
 app.include_router(campaign_planner_router)
 app.include_router(campaign_operations_router)
+app.include_router(service_finance_router)
 app.include_router(campaign_gtm_router)
 app.include_router(campaign_role_router)
 app.include_router(production_studios_router)

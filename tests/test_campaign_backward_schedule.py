@@ -14,6 +14,7 @@ from fastapi import HTTPException
 from app import c3_assets
 from c3_fixtures import withdraw
 from campaign_planner_fixtures import CASES, prepare_inputs
+from app.knowledge_store import aware, parse_time
 from knowledge_fixtures import accepted
 
 SHORT = "Không đủ thời gian trước thời điểm dùng"
@@ -64,7 +65,8 @@ def test_a_plan_is_scheduled_backward_from_its_time_of_use_and_stops_when_time_i
     assert max(due.values()) == due["calendar"] == lead and len({due[k] for k in FORWARD_28 if k != "calendar"}) == 1
     accepted(api.post(path + "/plans/" + plan["id"] + "/approve", headers=owner["headers"], json={"key": uuid4().hex, "expected_digest": plan["digest"]}))
     active = accepted(api.get(path + "/planner", headers=owner["headers"]))["active"]
-    approved_on = datetime.fromisoformat(active["approval"]["at"]).astimezone(timezone.utc).date()
+    # the stored time is a UTC wall-clock time; on the SQLite arm it comes back without an offset
+    approved_on = aware(parse_time(active["approval"]["at"])).date()
     pack = accepted(api.get(path + "/plans/" + plan["id"] + "/content-pack", headers=owner["headers"]))
     dates = {row["kind"]: date.fromisoformat(row["date"]) for row in pack["calendar"]}
     assert dates["calendar"] == approved_on + timedelta(days=due["calendar"] - 1)
@@ -106,6 +108,12 @@ def test_a_package_without_an_owner_or_a_withdrawn_source_stops_the_plan(api, ag
     accepted(withdraw(api, owner, setup))
     stopped = propose({"expected_revision": 1})
     assert stopped.status_code in (404, 409) and len(revisions()) == 1
+
+
+def test_an_approval_time_is_read_as_utc_with_and_without_an_offset():
+    # read as local time (+07:00) the first one would land on the previous day, which made the schedule test hour-dependent
+    assert aware(parse_time("2026-12-25T01:10:00")).date() == date(2026, 12, 25)
+    assert aware(parse_time("2026-12-25T01:10:00+00:00")).date() == date(2026, 12, 25)
 
 
 def test_the_backward_schedule_is_checked_again_at_approval():

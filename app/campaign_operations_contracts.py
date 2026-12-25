@@ -171,10 +171,19 @@ class Consultation(Observation):
 class Labor(Command):
     kind: Literal["labor"]
     package_id: Id
-    phase: Literal["clarification", "editing", "qa", "production"]
+    phase: Literal["clarification", "editing", "qa", "production", "rework"]
     seconds: Seconds
     allocated_cost_vnd: Money | None = None
     observation: Note
+
+
+class DelayWorkOrder(Command):
+    """A late input of the active plan: the days its package slips and why."""
+
+    kind: Literal["delay_work_order"]
+    package_id: Id
+    slip_days: Annotated[int, Field(strict=True, ge=1, le=365)]
+    reason: Note
 
 
 class UnitReceipt(Command):
@@ -211,6 +220,6 @@ class Optimization(Command):
 
 
 SandboxCommand = Annotated[
-    Schedule | DecideAction | Execute | SessionEvent | RFQ | CompleteRFQ | Sales | Labor | UnitReceipt | CostClose | ReconcileCost | Optimization | Appointment | AppointmentDecision,
+    Schedule | DecideAction | Execute | SessionEvent | RFQ | CompleteRFQ | Sales | Labor | DelayWorkOrder | UnitReceipt | CostClose | ReconcileCost | Optimization | Appointment | AppointmentDecision,
     Field(discriminator="kind"),
 ]

@@ -7,10 +7,10 @@ from fastapi import APIRouter, Depends, Query, Request
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from . import c3_boundaries, campaign_channels, measurement_integrity
+from . import c3_boundaries, campaign_channels, measurement_integrity, work_order_delay
 from .c3_reviewer import active_approver
 from .campaign_burn import summarize_burn
-from .campaign_operations_contracts import Appointment, AppointmentDecision, ActionTarget, CompleteRFQ, CostClose, DecideAction, Execute, Labor, Optimization, ReconcileCost, RFQ, Sales, SandboxCommand, Schedule, SessionEvent
+from .campaign_operations_contracts import Appointment, AppointmentDecision, ActionTarget, CompleteRFQ, CostClose, DecideAction, Execute, Labor, DelayWorkOrder, Optimization, ReconcileCost, RFQ, Sales, SandboxCommand, Schedule, SessionEvent
 from . import campaign_operations_appointments as appointments, campaign_operations_capabilities as capabilities, campaign_operations_cost as costs
 from .campaign_operations_crm import observation, reconcile, secondary_rfq_funnel
 from .campaign_planner import active_plan, campaign_store, history
@@ -407,11 +407,13 @@ def view(tenant_id: str, campaign_id: str, user: User = Depends(current_user), d
     coverage = costs.summarize(units)
     from .business_intake import funnel
     intake_funnel = funnel(selected, state)
+    work_schedule, fits = work_order_delay.schedule(state, selected) if selected else (None, None)
     return {"synthetic": True, "campaign_id": campaign_id, **{k: list(v.values()) for k, v in state.items()}, "report": report,
             "burn": summarize_burn(selected, list(state["actions"].values()), units),
             "optimization": {**optimization(evidence), "evidence": evidence}, "requested_units": len(units), "business_accepted_units": accepted,
             "recorded_allocated_cost_vnd": sum(v for v in allocated if v is not None) if any(v is not None for v in allocated) else None,
             **coverage,"appointment_summary":appointments.summary(state),
+            "work_schedule":work_schedule,"schedule_fits":fits,
             **({"intake_measurement": intake_funnel} if intake_funnel else {}),
             "receipts": [{"id": r.id, "kind": r.result["kind"], "actor": r.actor, "at": stamp(r.effective_at),
                           "sequence": r.result["sequence"], "entity_id": r.result["entity_id"]} for r in sorted(rows, key=lambda x: x.result["sequence"])]}
@@ -468,6 +470,8 @@ def apply_command(tenant_id, campaign_id, body, user, db, *, dispatched=False):
         kind, ident, value = observation(body, state, plan, store)
     elif isinstance(body, Optimization):
         kind, ident, value = optimize_command(body, state, store, plan)
+    elif isinstance(body, DelayWorkOrder):
+        kind, ident, value = work_order_delay.delay(body, state, plan, store)
     else:
         kind, ident, value = work_receipt(body, state, plan, store, campaign_id, rows)
     event = append(store, campaign_id, body.plan_id, body.kind, kind, ident, value, len(rows) + 1, key, fingerprint)
