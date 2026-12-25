@@ -101,3 +101,6 @@ def test_queue_owner_and_unique_share_group_survive_later_commissions(pool,monke
     assert copy["queue_receipt"] == run["queue_receipt"] and copy["run_id"] == run["run_id"]
     assert copy["share_receipt"] == seo["share_receipt"] and {copy["group"],seo["group"]} == {"copy","seo"}
     assert unit(1,"landing")["acceptance"] is None and state()["business_accepted_units"] == 0
+    # the two tasks the client accepted have met their stop condition; the replaced plan started no other (AIO-01)
+    tasks = accepted(api.get(root + "/engine/plans/" + plans[2]["id"] + "/tasks", headers=headers))["tasks"]
+    assert {t["id"] for t in tasks if t["status"] == "done"} == {"landing","seo"}

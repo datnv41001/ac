@@ -113,6 +113,8 @@ def new_revision(store, body, at):
         conflict("Objective level and campaign are pinned. Create a separate objective for a different scope")
     check_master(store, body.kind, body.subject, data, prior)
     refs = check_business_data(store, body.kind, body.subject, data)
+    if data.get("composition") and body.visibility != "restricted" and any(target.visibility == "restricted" for target in refs.values()):
+        invalid("A case with a restricted SKU inside must be restricted itself")
     if body.kind == "qualification":
         if not store.approver or body.visibility != "restricted" or data["approver_id"] == store.actor:
             conflict("An independent administrator must document a restricted qualification")

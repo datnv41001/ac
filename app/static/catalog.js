@@ -384,6 +384,15 @@ function createCatalogPane(root, api) {
       lines.append(el('dt', titles[key]), el('dd', friendly[v] || v));
     }
     details.append(el('p', (states[record.state] || record.state) + ' · Phiên bản ' + record.revision), lines);
+    const box = record.data.composition;
+    if (box)
+      details.append(
+        el(
+          'p',
+          'Quy cách thùng: ' + box.total_units + ' cái, ' + box.lines.length + ' mã hàng bên trong' +
+            (box.lines.length ? ' (' + box.lines.map((line) => line.units ?? 'chưa rõ số').join(' + ') + ')' : '') + '.',
+        ),
+      );
     if (record.identity === 'unmapped') details.append(el('p', 'Bản ghi cũ chưa có mã danh mục đã xác nhận.'));
     if (record.evidence_state === 'missing') details.append(el('p', 'Chưa liên kết chứng cứ.'));
     if (
@@ -703,6 +712,8 @@ function createCatalogPane(root, api) {
           return note('Chọn chiến dịch và mục tiêu cha cấp thương hiệu.');
         const metric = selectedMeasurement();
         if (metric) raw.measurement = metric;
+        // This form has no fields for the composition of a case; an edit of the name must not drop it.
+        if (record?.data.composition) raw.composition = record.data.composition;
         if (kind === 'kpi' && Boolean(raw.objective) === Boolean(raw.company_objective))
           return note('Chọn đúng một mục tiêu để đo KPI.');
         const body = {

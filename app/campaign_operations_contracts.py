@@ -2,7 +2,7 @@
 from datetime import date, datetime
 from typing import Annotated, Literal
 
-from pydantic import AwareDatetime, Field, field_validator
+from pydantic import AwareDatetime, Field, field_validator, model_validator
 
 from .knowledge_contracts import Amount, Input, Unit
 
@@ -42,12 +42,23 @@ class Schedule(Command):
 class DecideAction(Command):
     kind: Literal["authorize", "cancel"]
     action_id: Id
+    target_digest: Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")] | None = None  # the capability digest of the target that was read
+
+
+class PreviewAction(DecideAction):
+    kind: Literal["preview_action"]
+
+
+class RetargetAction(DecideAction):
+    kind: Literal["retarget_action"]
+    target: ActionTarget
 
 
 class Execute(Command):
     kind: Literal["execute"]
     action_id: Id
     outcome: Literal["success", "temporary_failure"] = "success"
+    preview_id: Id | None = None
 
 
 class Observation(Command):
@@ -219,7 +230,38 @@ class Optimization(Command):
     proposal_id: Id
 
 
+class SpendForecast(Input):
+    """What the spend is expected to cost and to bring: an estimate as two ranges, with its assumptions and its source."""
+
+    spend_low_vnd: Money
+    spend_high_vnd: Money
+    result_name: Note
+    result_low: Money
+    result_high: Money
+    assumptions: Annotated[list[Note], Field(min_length=1, max_length=8)]
+    source: Note
+
+    @model_validator(mode="after")
+    def ordered(self):
+        if self.spend_low_vnd > self.spend_high_vnd or self.result_low > self.result_high:
+            raise ValueError("A forecast range runs from low to high")
+        return self
+
+
+class ProposeSpendLock(Command):
+    kind: Literal["propose_spend_lock"]
+    expected_revision: Annotated[int, Field(strict=True, ge=0)]
+    forecast: SpendForecast
+    cap_vnd: Money
+    owner_id: Id
+
+
+class ApproveSpendLock(Command):
+    kind: Literal["approve_spend_lock"]
+    expected_digest: Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
+
+
 SandboxCommand = Annotated[
-    Schedule | DecideAction | Execute | SessionEvent | RFQ | CompleteRFQ | Sales | Labor | DelayWorkOrder | UnitReceipt | CostClose | ReconcileCost | Optimization | Appointment | AppointmentDecision,
+    Schedule | DecideAction | PreviewAction | RetargetAction | Execute | SessionEvent | RFQ | CompleteRFQ | Sales | Labor | DelayWorkOrder | UnitReceipt | CostClose | ReconcileCost | Optimization | ProposeSpendLock | ApproveSpendLock | Appointment | AppointmentDecision,
     Field(discriminator="kind"),
 ]

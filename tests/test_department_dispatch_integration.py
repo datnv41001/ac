@@ -47,6 +47,8 @@ def test_dispatch_reviewed_channel_editions(pool,monkeypatch):
                         json={"kind": kind, "request_id": uuid4().hex, "plan_id": plan["id"], **payload})
 
     def inspect(_owner, _buyer, did, _shared, approved):
+        from test_spend_lock import lock_spend
+        lock_spend(api, root, plan, owner, approver, cap=0)  # a paid placement needs it even without a cost
         rows = accepted(api.get(root + "/engine/plans/" + approved["id"] + "/production", headers=owner["headers"]))
         for group, channel, destination, action_type in (
             ("ad", "paid_media", "sandbox_ad_slot", "rehearse_placement"),

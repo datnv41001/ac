@@ -44,6 +44,9 @@ PINNED = {
         "request_id",
         "rfq_id",
     ),
+    "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/claim-sheets": (
+        "deliverable_id",
+    ),
     "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/engine/gtm/battlecards": (
         "left",
         "right",
@@ -63,8 +66,10 @@ PINNED = {
         "deliverable_id",
         "details.schema_id",
         "lines.allocation_id",
+        "owner_id",
         "package_id",
         "plan_id",
+        "preview_id",
         "product_id",
         "proposal_id",
         "request_id",
@@ -75,7 +80,18 @@ PINNED = {
     "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/sandbox/dispatch": (
         "action_id",
         "plan_id",
+        "preview_id",
         "request_id",
+    ),
+    "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/skill-packages/{package}/approvals": (
+        "key",
+        "proposal_id",
+    ),
+    "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/skill-packages/{package}/proposals": (
+        "key",
+    ),
+    "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/skill-packages/{package}/rollbacks": (
+        "key",
     ),
     "POST /api/tenants/{tenant_id}/clients/{client_id}/account-owner": (
         "owner_id",
@@ -115,8 +131,26 @@ PINNED = {
         "target.campaign_id",
         "workspace_brief_id",
     ),
+    "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/case-splits": (
+        "lines.case",
+    ),
     "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/catalog/items": (
         "subject",
+    ),
+    "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/community/comments": (
+        "permission_id",
+    ),
+    "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/community/complaints/{comment_id}/owner": (
+        "owner_id",
+    ),
+    "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/evaluations": (
+        "campaign_id",
+        "red_cases.breaks",
+        "rubric.id",
+    ),
+    "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/evaluations/{evaluation_id}/returns": (
+        "case",
+        "marks.criterion",
     ),
     "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/knowledge/authorize": (
         "previous_receipt",
@@ -146,6 +180,12 @@ PINNED = {
         "preferred_revision",
         "qualification_revision",
     ),
+    "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/market/conclusions": (
+        "observations",
+    ),
+    "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/market/observations": (
+        "source_revision",
+    ),
     "POST /api/tenants/{tenant_id}/clients/{client_id}/company-objectives": (
         "subject",
     ),
@@ -159,9 +199,6 @@ PINNED = {
     "POST /api/tenants/{tenant_id}/commercial/sows": (
         "client_id",
     ),
-    "PUT /api/tenants/{tenant_id}/commercial/quotes/{quote_id}": (
-        "lines.service_item_id",
-    ),
     "POST /api/tenants/{tenant_id}/deliverables": (
         "campaign_id",
     ),
@@ -172,6 +209,9 @@ PINNED = {
     "POST /api/tenants/{tenant_id}/deliverables/{did}/content-evidence/resolutions": (
         "qualification_revision",
         "statement_id",
+    ),
+    "POST /api/tenants/{tenant_id}/deliverables/{did}/localizations": (
+        "manifest_id",
     ),
     "POST /api/tenants/{tenant_id}/deliverables/{did}/studio/content-handoff": (
         "qualification_revision",
@@ -206,14 +246,11 @@ PINNED = {
     "POST /api/tenants/{tenant_id}/influence/briefs/{brief_id}/agreements": (
         "prospect_id",
     ),
-    "POST /api/tenants/{tenant_id}/influence/briefs/{brief_id}/tasks": (
-        "assignee_id",
-    ),
     "POST /api/tenants/{tenant_id}/influence/briefs/{brief_id}/outcomes": (
         "draft_id",
         "prospect_id",
     ),
-    "PUT /api/tenants/{tenant_id}/influence/briefs/{brief_id}/tasks/{task_id}/assignee": (
+    "POST /api/tenants/{tenant_id}/influence/briefs/{brief_id}/tasks": (
         "assignee_id",
     ),
     "POST /api/tenants/{tenant_id}/invitations": (
@@ -251,6 +288,12 @@ PINNED = {
         "distribution.distribution_id",
         "distribution.landing_did",
         "distribution.landing_pid",
+    ),
+    "PUT /api/tenants/{tenant_id}/commercial/quotes/{quote_id}": (
+        "lines.service_item_id",
+    ),
+    "PUT /api/tenants/{tenant_id}/influence/briefs/{brief_id}/tasks/{task_id}/assignee": (
+        "assignee_id",
     ),
     "PUT /api/tenants/{tenant_id}/members/{member_id}/client-scope": (
         "client_id",

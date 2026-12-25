@@ -67,20 +67,33 @@ function createCampaignEngine(api,readArea,writeArea) {
   function command(parent,title,build,{form=false}={}) {
     const source=route(), epoch=generation; let key, signature;
     const button=add(parent,'button',title);button.type=form?'submit':'button';
+    let refusal;
     const run=async e=>{
       e.preventDefault(); if(epoch!==generation || button.disabled)return;
+      refusal?.remove();
       try {
         const {path, payload, idField} = build();
         const next=JSON.stringify([path,payload]);if(next!==signature){key=crypto.randomUUID();signature=next;}
         if(idField)payload[idField]=key;
         button.disabled=true; status.textContent='Đang ghi nhận…';
         await api(source+path,'POST',payload);
-        if(epoch===generation)await load();
-      }catch(err){if(epoch===generation)status.textContent=err.message;}
-      finally{button.disabled=false;}
+        if(epoch===generation){await load();returnTo(payload?.action_id||(payload?.kind?.endsWith('_spend_lock')?'spend_lock':null));}
+      }catch(err){
+        if(epoch!==generation)return;
+        // The status line announces the refusal; the copy beside the button is for the eye, far below that line.
+        status.textContent=campaignOperationMessage(err.message);
+        refusal=document.createElement('small');refusal.className='engine-error';refusal.textContent=status.textContent;
+        button.after(refusal);refusal.scrollIntoView({block:'nearest'});
+      }
+      finally{button.disabled=false;if(epoch===generation && document.activeElement===document.body)button.focus({preventScroll:true});}
     };
     if(form)parent.addEventListener('submit',run);else button.addEventListener('click',run);
     return button;
+  }
+  // The board was drawn again: put the keyboard back on what the command changed.
+  function returnTo(entity) {
+    const target=entity && Array.from(board.querySelectorAll('[data-entity]')).find(node=>node.dataset.entity===entity);
+    if(target)target.focus();
   }
   function planEditor(section, planner) {
     if(!planner.choices.length){add(section,'p','Chưa có hồ sơ C3 có hành động người mua để lập kế hoạch.');return;}
@@ -388,19 +401,37 @@ function createCampaignEngine(api,readArea,writeArea) {
   }
   function controls(grid,plan,production,ops) {
     const actions=card(grid,'Thực thi trong sandbox');
+    const place=name=>({sandbox_page:'Trang web',sandbox_search:'Kết quả tìm kiếm',sandbox_social:'Bài mạng xã hội',sandbox_ad_slot:'Vị trí quảng cáo',
+      sandbox_review:'Duyệt nội bộ'}[name]||name)+' (mô phỏng)';
     for(const action of ops.actions){
-      const row=line(actions,action.id,money(action.cost_vnd)+' · '+(action.due_at || ''),label(action.state));
-      if(action.target)add(row,'small',action.target.channel+' · '+action.target.group+' · '+action.target.destination+' · '+(action.execution_mode==='scheduled'?'Bộ điều phối CLI cục bộ':'Thực thi nhóm bằng tay'));
+      const row=line(actions,action.id,money(action.cost_vnd)+(action.due_at?' · '+new Date(action.due_at).toLocaleString('vi-VN'):''),label(action.state));
+      row.parentElement.dataset.entity=action.id;row.parentElement.tabIndex=-1;
+      if(action.target)add(row,'small','Đích đến: '+place(action.target.destination)+' · '+(action.execution_mode==='scheduled'?'Bộ điều phối CLI cục bộ':'Thực thi nhóm bằng tay'));
       else add(row,'small','Tài liệu đã qua QA · thao tác sandbox thủ công');
       if(action.sandbox_output)add(row,'small','Biên nhận '+action.execution_receipt+' · '+action.sandbox_output.content_sha256.slice(0,12));
+      const seen=action.preview, current=seen && action.state!=='scheduled' && seen.right.authorization===(action.authorization||null);
+      // The server refuses to run a moved action, or one whose preview is old, until it is previewed again.
+      const unseen=seen?!current:!!action.retargeted_by;
+      if(seen){
+        const shown=add(row,'div',null,'engine-preview');
+        add(shown,'strong',(current?'Bản xem trước · ':'Bản xem trước cũ, không còn dùng được · ')+place(seen.effect.destination));
+        for(const value of Object.values(seen.effect.fields))add(shown,'p',[].concat(value).join(' · '));
+        add(shown,'small',(seen.effect.external_writes===0?'Không gửi ra ngoài AMC · ':'')+'mã đối chiếu '+seen.effect.content_sha256.slice(0,12));
+      }
       const next=({scheduled:[['authorize','Cho phép chạy'],['cancel','Hủy lịch']],authorized:[['execute','Chạy mô phỏng'],['cancel','Hủy']],
         failed:[['execute','Thử lại'],['cancel','Hủy']]})[action.state]||[];
       for(const [kind,name] of next){
         if(action.plan_id!==plan.id && kind!=='cancel')continue;
+        if(kind==='execute' && unseen){add(row,'small',(seen?'Xem trước lại':'Xem trước đầu ra')+' rồi mới chạy được.');continue;}
         if(kind==='execute' && action.execution_mode==='scheduled')continue;
-        if(kind==='authorize' && action.scheduled_by===actor)continue;
-        command(row,name,()=>sandbox({id:action.plan_id},{kind,action_id:action.id}));
+        if(kind==='authorize' && [action.scheduled_by,action.retargeted_by].includes(actor)){
+          add(row,'small','Bạn đã lên lịch hoặc đổi đích, nên cần một người duyệt khác cho phép chạy.');continue;
+        }
+        command(row,name,()=>sandbox({id:action.plan_id},{kind,action_id:action.id,...(kind==='execute' && action.preview?{preview_id:action.preview.id}:{}),
+          ...(kind==='authorize' && action.target?{target_digest:action.target.capability_digest}:{})}));
       }
+      if(action.target && action.plan_id===plan.id && ['authorized','failed'].includes(action.state))
+        command(row,action.preview?'Xem trước lại':'Xem trước đầu ra',()=>sandbox(plan,{kind:'preview_action',action_id:action.id}));
     }
     if(!ops.actions.length)add(actions,'p','Chưa có lịch thực thi.');
     // Schedule the complete signed customer document once even when it projects several asset groups.

@@ -55,6 +55,9 @@ def versions(tenant_id: str, campaign: str, db: Session = Depends(get_db), user:
 @router.put("/{campaign}")
 def activate(tenant_id: str, campaign: str, body: Activation, db: Session = Depends(get_db), user: User = Depends(current_user)):
     campaign_access(db, user, tenant_id, campaign, "admin")
+    if body.action == "activate":
+        from .skill_packages import require_pinned
+        require_pinned(db, user, tenant_id, campaign, body.workflow)
     if db.get_bind().dialect.name != "postgresql":
         raise HTTPException(409, "Registry requires PostgreSQL")
     from .product_guide_runtime import RELEASE as PRODUCT_GUIDE

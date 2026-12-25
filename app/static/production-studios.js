@@ -72,6 +72,19 @@ function mountProductionStudio(host,api,path,view,kind,isDirty){
         }catch(e){f.contentWindow.postMessage({type:'amc-landing-result/1',ok:false,message:e.message},'*');}
       });
       wire(frame);
+      const phone=add(result,'details'),phoneTitle=add(phone,'summary','Nút hành động trên điện thoại: đang kiểm tra');
+      // The approval below waits for the finding: opening it late would push the button away under the pointer.
+      await api(base+'/'+item.id+'/mobile-check').then(report=>{
+        const words={pass:'đạt',review:'cần người xem lại',fail:'không đạt'},names={viewport:'Trang tự co theo màn hình điện thoại',present:'Có nút đúng lời kêu gọi',shown:'Không bị ẩn hoặc che',
+          first:'Nút đứng trước các phần nội dung',target:'Vùng chạm tối thiểu 44 px',label:'Chữ trên nút đủ lớn và rõ',destination:'Dẫn tới biểu mẫu gửi được'};
+        phoneTitle.textContent='Nút hành động trên điện thoại ('+report.width_px+' px): '+words[report.result];
+        for(const row of report.checks)add(phone,'p',names[row.id]+': '+words[row.status]+(row.id==='first'&&row.status==='review'
+          ?' · Có '+report.before_action.sections+' phần nội dung đứng trước nút':row.evidence.length?' · Chi tiết kỹ thuật: '+row.evidence.join('; '):''));
+        const advice={pass:'',review:'Chọn kích thước “Điện thoại”, cuộn thử và tự xem các mục cần xem lại trước khi duyệt. ',
+          fail:'Không nên duyệt bản này: người dùng điện thoại có thể không bấm hoặc không gửi được. Hãy dựng lại trang hoặc báo người phụ trách kỹ thuật. '};
+        add(phone,'p',advice[report.result]+'Phép kiểm này không đo độ tương phản màu và không biết nút có nằm trong màn hình đầu tiên hay không.');
+        phone.open=report.result!=='pass';
+      }).catch(()=>{phoneTitle.textContent='Nút hành động trên điện thoại: chưa kiểm được. Hãy mở lại bản này, hoặc chọn kích thước “Điện thoại” và tự xem trước khi duyệt.';});
       const full=button(result,'Xem trang toàn màn hình',()=>{
         const dialog=add(result,'dialog');dialog.className='prod-page-dialog';dialog.setAttribute('aria-label','Xem trang đích toàn màn hình');
         const close=button(dialog,'Đóng bản xem',()=>dialog.close());dialog.showModal();

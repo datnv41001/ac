@@ -27,8 +27,19 @@ from .campaign_lab import replay as replay_campaign_lab
 from .campaign_planner import router as campaign_planner_router
 from .campaign_operations import router as campaign_operations_router
 from .campaign_gtm import router as campaign_gtm_router
+from .claim_sheets import router as claim_sheets_router
+from .community_desk import router as community_desk_router
+from .localization import router as localization_router
 from .service_finance import router as service_finance_router
+from .review_changes import router as review_changes_router
+from .market_observations import router as market_observations_router
+from .period_report import router as period_report_router
 from .account_owner import router as account_owner_router
+from .discovery_brief import router as discovery_router
+from .task_stop import router as task_stop_router
+from .evaluation_desk import router as evaluation_desk_router
+from .case_split import router as case_split_router
+from .skill_packages import router as skill_packages_router
 from .campaign_role_desk import router as campaign_role_router
 from .commercial import router as commercial_router
 from .quotes import router as quotes_router
@@ -39,10 +50,12 @@ from .billing_balance import router as billing_balance_router
 from .billing_payments import router as billing_payments_router
 from .influence import router as influence_router
 from .influence_execution import router as influence_execution_router
+from .landing_mobile import router as landing_mobile_router
 from .production_studios import router as production_studios_router
 from .storyboard_distribution import router as storyboard_distribution_router
 from .business_workspace import router as workspace_router
 from .marketing_catalog import router as catalog_router
+from .page_structured_data import router as page_structured_data_router
 from .company_objectives import router as objective_router
 from .support_desk import router as support_router
 from .support_flags import router as support_flags_router
@@ -53,6 +66,7 @@ from .identity import MailboxConfigurationError, issue, router as identity_route
 from .revision_qa import content_digest, evaluate
 from .workforce_evidence import RULESET
 from .delivery import router as delivery_router, working_copy
+from .system_guards import audit_entry
 from .operations import router as operations_router
 from .registry import router as registry_router
 from .workforce import router as workforce_router
@@ -97,14 +111,27 @@ app.include_router(product_guide_studio.router)
 app.include_router(claim_desk_router)
 app.include_router(workspace_router)
 app.include_router(catalog_router)
+app.include_router(page_structured_data_router)
 app.include_router(objective_router)
 app.include_router(campaign_planner_router)
 app.include_router(campaign_operations_router)
 app.include_router(service_finance_router)
+app.include_router(review_changes_router)
+app.include_router(period_report_router)
 app.include_router(account_owner_router)
+app.include_router(discovery_router)
+app.include_router(task_stop_router)
+app.include_router(evaluation_desk_router)
+app.include_router(market_observations_router)
+app.include_router(case_split_router)
+app.include_router(skill_packages_router)
 app.include_router(campaign_gtm_router)
+app.include_router(claim_sheets_router)
+app.include_router(community_desk_router)
+app.include_router(localization_router)
 app.include_router(campaign_role_router)
 app.include_router(production_studios_router)
+app.include_router(landing_mobile_router)
 app.include_router(storyboard_distribution_router)
 app.include_router(support_router)
 app.include_router(support_ops_router)
@@ -539,14 +566,14 @@ def execute_action_disabled(tenant_id: str, action_id: str, user: User = Depends
 
 
 @app.get("/api/tenants/{tenant_id}/audit")
-def audit_events(tenant_id: str, subject_id: str | None = None, offset: int = Query(0, ge=0),
+def audit_events(tenant_id: str, subject_id: str | None = None, offset: int = Query(0, ge=0, le=2**63 - 1),
                  user: User = Depends(current_user), db: Session = Depends(get_db)):
     member(db, user, tenant_id, "admin")
     query = select(AuditEvent).where(AuditEvent.tenant_id == tenant_id)
     if subject_id:
         query = query.where(AuditEvent.subject_id == subject_id)
     rows = db.scalars(query.order_by(AuditEvent.occurred_at.desc(), AuditEvent.id.desc()).offset(offset).limit(100))
-    return [data(i) for i in product_guide_studio.readable(db, user, tenant_id, rows, key="subject_id")]
+    return [audit_entry(i) for i in product_guide_studio.readable(db, user, tenant_id, rows, key="subject_id")]
 
 
 @app.get("/api/catalog/roles")

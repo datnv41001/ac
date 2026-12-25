@@ -17,8 +17,9 @@ from .delivery import as_utc
 from .revision_qa import evaluate
 from .registry_adapters import node_request, validate_output
 from .models import AuditEvent, Deliverable, Membership, utcnow
-from .workforce_gateway import Gateway, GatewayError, PROMPT_VERSION, infer, measured_cost, quality, request_body, reserve_tokens
+from .workforce_gateway import Gateway, GatewayError, PROMPT_VERSION, measured_cost, quality, request_body, reserve_tokens
 from .workforce_models import WorkforceRun
+from .system_guards import receive
 from . import dynamic_plan, landing_qa, product_guide_runtime as guide, workflow_dag, storyboard_runtime
 
 MAX_TRIES = 3
@@ -133,7 +134,7 @@ def claim(db, scope, config, *, run_id=None, node=None, commit=True):
 
 def _child(pipe, config, body):
     try:
-        pipe.send(("ok", infer(config, body)))
+        pipe.send(("ok", receive(config, body)))
     except GatewayError as exc:
         pipe.send(("error", (str(exc), exc.usage)))
     finally:

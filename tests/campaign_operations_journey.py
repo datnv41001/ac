@@ -31,6 +31,9 @@ def exercise(api, base, owner, plan, landing_doc, terms, customer, *, approver, 
                     expected_digest=terms["expected_content_digest"], due_at=(datetime.now(timezone.utc)-timedelta(minutes=1)).isoformat(), cost_vnd=amount)
     post("schedule", owner, status=409, **{**schedule, "expected_revision": schedule["expected_revision"] + 1})
     post("schedule", owner, **schedule)
+    from test_spend_lock import lock_spend
+    post("authorize", approver, status=409, action_id=action)
+    lock_spend(api, base + "/campaigns/" + plan["campaign_id"], plan, owner, approver, cap=amount)
     post("authorize", owner, status=409, action_id=action)
     post("authorize", approver, action_id=action)
     # A different campaign request cannot steal the authorized budget; simulate a lost acknowledgement on successful retry.

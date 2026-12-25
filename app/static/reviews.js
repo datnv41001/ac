@@ -150,6 +150,34 @@ function createReviewPanel(root, api, notify) {
     panel.addEventListener('toggle',show);
     return ()=>{request++;panel.open=false;area.replaceChildren();};
   }
+  // The person who decides reads what differs from the version last decided on, next to the full text.
+  async function changesSince(ctx, item, box) {
+    let report;
+    const wait=el('p','Đang tải phần thay đổi so với bản trước…',box);
+    try { report = await api(url(ctx,'reviews/'+encodeURIComponent(item.id)+'/changes')); }
+    catch (error) { wait.remove(); if (box.isConnected) el('p','Không tải được phần thay đổi so với bản trước. Hãy đọc toàn bộ nội dung.',box); return; }
+    wait.remove();
+    if (context !== ctx || !box.isConnected) return;
+    if (!report.decided) { el('p','Chưa có bản nào trước đó được quyết định.',box); return; }
+    const names={title:'Tiêu đề',preview:'Nội dung','plan.revision':'Bản kế hoạch','plan.digest':'Dấu của kế hoạch',
+      'plan.objective':'Mục tiêu','plan.target_outcome':'Kết quả cần đạt','plan.duration_days':'Số ngày'};
+    el('h4','Thay đổi so với phiên bản '+report.decided.version+' ('+labels[report.decided.decision]+')',box);
+    if (report.decided.note) el('p','Ý kiến lần đó: '+report.decided.note,box);
+    if (!report.fields.length) el('p','Không có thay đổi. Phiên bản này vẫn cần quyết định riêng.',box);
+    // The seal of the plan says nothing to a reader; its revision number is shown with it.
+    const shown=report.fields.filter(field=>field.field!=='plan.digest' || report.fields.length===1);
+    for (const field of shown) for (const change of field.changes) {
+      const row=el('div',null,box); row.className='claim-comparison';
+      for (const [label,line,text] of [['Trước',change.before_line,change.before],['Sau',change.after_line,change.after]]) {
+        const side=el('div',null,row);
+        el('h5',names[field.field]+' · '+label+(field.field==='preview' && text.length?' · dòng '+line:''),side);
+        el('pre',text.length?(text.some(part=>part.trim())?text.join('\n'):'(dòng trống)'):'(không có)',side).className='review-preview';
+      }
+    }
+    const marks=el('details',null,box); el('summary','Dấu SHA-256 của hai phiên bản',marks);
+    el('p','Phiên bản '+report.decided.version+': '+report.decided.digest,marks);
+    el('p','Phiên bản '+report.version+': '+report.digest,marks);
+  }
   async function detail(ctx, id, parent) {
     const current = ++generation;
     parent.replaceChildren();
@@ -174,6 +202,11 @@ function createReviewPanel(root, api, notify) {
       el('p','Kết quả cần đạt: '+item.plan.target_outcome,plan);
     }
     el('pre',item.preview,parent).className='review-preview';
+    if (item.version > 1 && (item.can_decide || item.can_cancel)) {
+      // The decision comes after the changes: late changes would push its buttons away under the pointer.
+      await changesSince(ctx,item,el('section',null,parent));
+      if (context !== ctx || generation !== current) return;
+    }
     const proof = el('details',null,parent);
     el('summary','Dấu xác nhận nội dung SHA-256',proof);
     el('code',item.digest,proof);

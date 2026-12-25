@@ -79,9 +79,42 @@ class Master(Input):
     catalog_code: Code | None = Field(default=None, exclude_if=lambda v: v is None)
 
 
+class CasePart(Input):
+    """One SKU inside a case. None is a figure nobody has stated; it is never derived from the total."""
+
+    product: Ref | None = None
+    variant: Ref | None = None
+    units: Annotated[StrictInt, Field(ge=1, le=1_000_000)] | None = None
+
+    @model_validator(mode="after")
+    def one_sku(self):
+        if bool(self.product) == bool(self.variant):
+            raise ValueError("Name one product or one variant revision")
+        return self
+
+
+class Composition(Input):
+    """What one case holds: the total of pieces and the pieces of each SKU are stated apart."""
+
+    total_units: Annotated[StrictInt, Field(ge=1, le=1_000_000)]
+    lines: Annotated[list[CasePart], Field(max_length=48)]
+
+    @model_validator(mode="after")
+    def adds_up(self):
+        known = [part.units for part in self.lines if part.units is not None]
+        unstated = len(self.lines) - len(known)
+        if len({part.product or part.variant for part in self.lines}) != len(self.lines):
+            raise ValueError("State each SKU once")
+        # Every unstated SKU holds at least one piece; a fully stated case adds up exactly.
+        if sum(known) + unstated > self.total_units or (known and not unstated and sum(known) != self.total_units):
+            raise ValueError("The SKU quantities do not add up to the total of the case")
+        return self
+
+
 class Product(Master):
     name: Name
     sku: Name | None = None
+    composition: Composition | None = Field(default=None, exclude_if=lambda v: v is None)
 
 
 class Variant(Product):
