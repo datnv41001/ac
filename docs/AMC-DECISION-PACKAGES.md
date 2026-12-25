@@ -11,6 +11,8 @@ Mỗi gói có 11 trường: vấn đề; vì sao quyền hiện tại không đ
 | XD-03 | Pilot nghiệp vụ | Chưa lập; chờ kiểm kê bộ pilot ở AD-32 |
 | XD-04 | Tích hợp marketing (đầu nối thật) | Chưa lập; chờ thiết kế và phép thử sandbox ở AD-06 đến AD-09 |
 | XD-05 | Production | Chưa lập; chờ AD-16 đến AD-18 và đánh giá bảo mật độc lập |
+| XD-06 | Nâng bản ghim có bản vá bảo mật; khóa gói bằng mã băm | Đủ dữ liệu; chờ quyết |
+| XD-07 | Kho GitHub đang công khai, có khóa của lab | Đủ dữ liệu; chờ quyết, nên làm sớm |
 
 ## XD-01 · Sao lưu ngoài ổ đĩa
 
@@ -54,6 +56,38 @@ Mỗi gói có 11 trường: vấn đề; vì sao quyền hiện tại không đ
 | [Danh mục tệp Qwen2.5-7B-Instruct-GGUF ở revision đã ghim](https://huggingface.co/api/models/Qwen/Qwen2.5-7B-Instruct-GGUF/tree/main?revision=bb5d59e06d9551d752d08b292a50eb208b07ab1f) | Kích thước tệp Q4_K_M | 4 683 073 632 byte | Giấy phép Apache-2.0 theo thẻ model |
 | [Danh mục tệp Qwen2.5-14B-Instruct-GGUF](https://huggingface.co/api/models/Qwen/Qwen2.5-14B-Instruct-GGUF/tree/main) | Kích thước tệp Q4_K_M | 8 988 110 496 byte | Đọc ở nhánh chính lúc 23:52, chưa ghim revision; chưa có trong `C3_STRONGER_ROLE.md` |
 | [ai.google.dev/gemini-api/docs/pricing](https://ai.google.dev/gemini-api/docs/pricing) | Gemini API, bậc trả tiền của tab Standard, USD mỗi 1M token | Gemini 4 Carbon: vào $4.00, ra $20.00, bậc miễn phí not available; Gemini 3.8 Flash: vào $0.75 through December 31, 2026. $1.50 starting January 1, 2027, ra $3.75 through December 31, 2026. $7.50 starting January 1, 2027, bậc miễn phí free of charge; Gemini 3.6 Flash: vào $0.75 through December 31, 2026. $1.50 starting January 1, 2027, ra $3.75 through December 31, 2026. $7.50 starting January 1, 2027, bậc miễn phí free of charge; Gemini 3.5 Flash-Lite: vào $0.30 (text / image / video / audio), ra $2.50, bậc miễn phí free of charge | Bảng nằm trong khối văn bản `noscript` của trang; trang ghi giá của một số model đổi từ 01/01/2027 |
+
+## XD-06 · Nâng bản ghim có bản vá bảo mật và khóa gói bằng mã băm
+
+| Trường | Nội dung |
+|---|---|
+| Vấn đề | PostgreSQL ghim 16.6 ở `compose.yaml` và `engineering/identity-lab`, còn CI và lab dùng thẻ trôi `16-alpine`; 16.16 vá CVE-2026-120154 và CVE-2026-14666, hai lỗi chạm lớp tách khách hàng ([trang bảo mật](https://www.postgresql.org/support/security/16/)). Starlette 1.10.0 có thông báo ngày 18 và 19/12/2026 ([danh sách](https://github.com/Kludex/starlette/security/advisories)), vá ở 1.11.2. SQLAlchemy 2.0.58 có một thông báo mức cao, vá ở 2.0.59. Pillow 13.0.0 có một thông báo mức vừa. Dockerfile cài gói theo phiên bản, không kiểm mã băm. |
+| Vì sao quyền hiện tại không đủ | Lời gọi chuẩn không cho vòng tự động tải gói, image hay phần mềm. |
+| Phương án | A. Giữ nguyên. B. Chỉ nâng PostgreSQL. C. Nâng PostgreSQL, Starlette, SQLAlchemy, Pillow trong một lần phát hành, cùng lúc thêm tệp khóa có mã băm và ghim GitHub Actions theo commit. |
+| Phương án đề xuất | C. PostgreSQL trước, dùng lại digest 16.16 đã có ở `engineering/ops-cloud/launch.py`. |
+| Chi phí | Không tốn tiền. Một lượt làm việc: sao lưu, khởi động lại cơ sở dữ liệu lab, chạy lại hai bộ phép thử, ghi fingerprint mới. |
+| Rủi ro | Một số chỉ mục có thể cần REINDEX theo ghi chú phát hành; bản Starlette mới chưa đầy một tuần tuổi ở ngày lập gói; phê duyệt gắn với fingerprint cũ phải làm lại. |
+| Phạm vi quyền cần bổ sung | Tải đúng các gói và image có tên và phiên bản ở trên từ PyPI và Docker Hub; tạo lại container `amc-auto-pg` từ image mới sau khi sao lưu. |
+| Tiêu chí nghiệm thu | Bộ mặc định và lab đạt với 0 lỗi; `scripts/sbom.py` không còn cảnh báo cho các gói đã nâng; phục hồi bản sao lưu vào PostgreSQL 16.16 thành công. |
+| Điều kiện dừng | Dừng nếu mã băm không khớp, nếu phục hồi không đủ dòng, hoặc nếu một phép thử âm đổi kết quả. |
+| Rollback | Quay về bản ghim cũ và bản sao lưu cơ sở dữ liệu; hoàn nguyên commit. |
+| Việc tiếp tục được khi chưa duyệt | `scripts/sbom.py` tiếp tục báo các cảnh báo đã biết; mọi mã mới chạy với bản ghim hiện tại. |
+
+## XD-07 · Kho GitHub đang công khai, có khóa của lab
+
+| Trường | Nội dung |
+|---|---|
+| Vấn đề | Gói bàn giao được đưa lên kho theo quyết định của chủ dự án và có khóa của lab, như README đã ghi. Ngày 25/12/2026 kho mở được mà không cần đăng nhập, nên người ngoài cũng đọc được. |
+| Vì sao quyền hiện tại không đủ | Quyền hiển thị của kho và việc đổi khóa thuộc chủ dự án. |
+| Phương án | A. Giữ nguyên. B. Chuyển kho sang riêng tư. C. Chuyển sang riêng tư và đổi toàn bộ khóa của lab. D. Như C, thêm viết lại lịch sử Git để bỏ tệp. |
+| Phương án đề xuất | C. Đổi khóa làm bản đã lộ hết tác dụng, nên không cần viết lại lịch sử. |
+| Chi phí | Không tốn tiền. Chuyển kho là một thao tác trên trang cài đặt của GitHub; đổi khóa là một lượt ngắn. |
+| Rủi ro | Không làm: ai đã tải tệp vẫn dùng được khóa khi chạm tới lab. Có làm: phiên đăng nhập và mã đã ký bằng khóa cũ trong lab hết hiệu lực; người đang xem kho công khai mất quyền xem. |
+| Phạm vi quyền cần bổ sung | Chủ dự án tự chuyển kho sang riêng tư; cho phép vòng tự động đổi mật khẩu và khóa của lab trên máy phát triển. |
+| Tiêu chí nghiệm thu | Mở kho không đăng nhập nhận 404; khóa cũ bị cơ sở dữ liệu lab từ chối; bộ lab đạt với khóa mới. |
+| Điều kiện dừng | Dừng nếu lab không khởi động được với khóa mới. |
+| Rollback | Khóa mới hỏng thì đặt lại một khóa mới khác; không quay về khóa đã lộ. |
+| Việc tiếp tục được khi chưa duyệt | Mỗi lần đẩy đều quét bí mật; không tệp khóa nào khác được thêm vào kho. |
 
 ## Số đo máy phát triển
 
