@@ -14,9 +14,11 @@ from sqlalchemy.inspection import inspect
 from sqlalchemy.orm import Session
 
 from .identity_quota import admit
+from . import edge_guard
 from .input_rules import gate, refusal
 from .business_knowledge import router as knowledge_router
 from . import c3_boundaries, http_limits, redaction
+from .knowledge_watch import router as knowledge_watch_router
 from .c3_evidence_review import router as content_evidence_router
 from .c3_studio_routes import router as studio_router
 from . import product_guide_studio
@@ -29,12 +31,15 @@ from .campaign_gtm import router as campaign_gtm_router
 from .claim_sheets import router as claim_sheets_router
 from .community_desk import router as community_desk_router
 from .brand_memory import router as brand_memory_router
+from .reply_drafts import router as reply_drafts_router
+from .contact_sequences import router as contact_sequences_router
 from .localization import router as localization_router
 from .service_finance import router as service_finance_router
 from .review_changes import router as review_changes_router
 from .market_observations import router as market_observations_router
 from .owner_overview import router as owner_overview_router
 from .period_report import router as period_report_router
+from .weekly_handover import router as weekly_handover_router
 from .account_owner import router as account_owner_router
 from .discovery_brief import router as discovery_router
 from .task_stop import router as task_stop_router
@@ -106,28 +111,30 @@ app.include_router(identity_router)
 app.include_router(devices_router)
 app.include_router(delivery_router)
 app.include_router(recipients_router)
-app.include_router(workforce_router)
+app.include_router(workforce_router, dependencies=[Depends(edge_guard.start_limit)])
 app.include_router(model_routing_router)
 app.include_router(marketing_task_router)
 app.include_router(registry_router)
 app.include_router(operations_router)
 app.include_router(knowledge_router)
+app.include_router(knowledge_watch_router)
 app.include_router(marketing_projection_router)
 app.include_router(content_evidence_router)
-app.include_router(studio_router)
+app.include_router(studio_router, dependencies=[Depends(edge_guard.start_limit)])
 app.include_router(product_guide_studio.router)
 app.include_router(claim_desk_router)
 app.include_router(workspace_router)
 app.include_router(catalog_router)
 app.include_router(page_structured_data_router)
 app.include_router(objective_router)
-app.include_router(campaign_planner_router)
+app.include_router(campaign_planner_router, dependencies=[Depends(edge_guard.start_limit)])
 app.include_router(campaign_operations_router)
 app.include_router(service_finance_router)
 app.include_router(review_changes_router)
 app.include_router(handoff_outcome_router)
 app.include_router(period_report_router)
 app.include_router(owner_overview_router)
+app.include_router(weekly_handover_router)
 app.include_router(account_owner_router)
 app.include_router(discovery_router)
 app.include_router(task_stop_router)
@@ -140,6 +147,8 @@ app.include_router(campaign_gtm_router)
 app.include_router(claim_sheets_router)
 app.include_router(community_desk_router)
 app.include_router(brand_memory_router)
+app.include_router(reply_drafts_router)
+app.include_router(contact_sequences_router)
 app.include_router(localization_router)
 app.include_router(campaign_role_router)
 app.include_router(production_studios_router)
@@ -159,7 +168,8 @@ app.include_router(influence_router)
 app.include_router(influence_execution_router)
 app.include_router(webhook_manage_router)
 app.include_router(audit_seals_router)
-app.include_router(webhook_receive_router, max_body_size=http_limits.MAX_WEBHOOK)
+app.include_router(webhook_receive_router, max_body_size=http_limits.MAX_WEBHOOK, dependencies=[Depends(edge_guard.delivery_limit)])
+edge_guard.install(app)
 screen_files = http_limits.FreshFiles(directory=ROOT / "static")
 app.mount("/static", screen_files, name="static")
 

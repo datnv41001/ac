@@ -287,7 +287,7 @@ def task_network(page, f):
     start = page.evaluate("performance.now()")
     control.select_option(cold["id"])
     expect(page.locator("#command-center")).to_have_attribute("aria-busy", "true")
-    page.wait_for_function("window.__amcRouteHeld === true")
+    page.wait_for_function("() => window.__amcRouteHeld === true")
     running = no_motion(page)
     assert not running, running
     expect(page.locator("#command-status")).to_contain_text("Đang tải")
@@ -744,7 +744,7 @@ def foreground_membership(browser, api, f):
         page.goto(BASE + "/?workspace=" + f["tenant"])
         page.route("**" + f["base"] + "/actions", collection)
         authenticate(page, viewer)
-        page.wait_for_function("window.__amcCollectionHeld === true")
+        page.wait_for_function("() => window.__amcCollectionHeld === true")
         expect(page.locator("#workspace-loading")).to_be_visible()
         expect(page.locator("#command-center")).to_be_hidden()
         expect(page.locator("#campaigns-list")).to_be_hidden()
@@ -759,7 +759,7 @@ def foreground_membership(browser, api, f):
         page.locator("#knowledge-client").select_option(f["clients"][1]["id"])
         expect(page.locator("#knowledge-brand")).to_have_value(f["brands"][1]["id"])
         page.locator("#refresh").click()
-        page.wait_for_function("window.__amcCollectionHeld === true")
+        page.wait_for_function("() => window.__amcCollectionHeld === true")
         # Dispatch both lifecycle states deterministically. Both HTTP responses are real.
         page.evaluate(
             """()=>{Object.defineProperty(document,'hidden',{configurable:true,get:()=>true}); document.dispatchEvent(new Event('visibilitychange'))}"""
@@ -768,7 +768,7 @@ def foreground_membership(browser, api, f):
         page.evaluate(
             """()=>{Object.defineProperty(document,'hidden',{configurable:true,get:()=>false}); document.dispatchEvent(new Event('visibilitychange'))}"""
         )
-        page.wait_for_function("window.__amcIdentityHeld === true")
+        page.wait_for_function("() => window.__amcIdentityHeld === true")
         request_json(api, "PUT", scope, f["owner"], {"client_id": f["clients"][0]["id"]})
         old_route, authorized_before_change = held["collection"]
         with page.expect_response(lambda response: response.url.endswith(f["base"] + "/actions")) as finished:

@@ -47,7 +47,7 @@ function createCampaignRoleDesk(api) {
       const current=grants.find(g=>g.subject===subject.value.trim() && g.role===role.value);
       post(form,root()+'/grants',{key,subject:subject.value.trim(),role:role.value,enabled:mode.value==='grant',expected_revision:current?.revision||0});
     });
-    for(const g of grants.filter(x=>x.effective))node(group,'p',roles[g.role]+' · '+g.subject);
+    for(const g of grants.filter(x=>x.effective))node(group,'p',roles[g.role]+' · '+campaignPerson(g.member,g.subject,actor));
   }
   function actions(entity,value) {
     const state=value.state;

@@ -84,3 +84,10 @@
 .catalog-kpi-definition legend { padding-inline: 0.35rem; font-weight: 650; }
 .catalog-kpi-definition p { margin: 0.65rem 0 0; }
 .catalog-kpi-definition [hidden] { display: none; }
+.catalog-case-line { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) auto; gap: 0.75rem; margin-top: 0.75rem; align-items: end; }
+.catalog-case-line > label:first-child:nth-last-child(2) { grid-column: span 2; }
+.catalog-case-line span { overflow-wrap: anywhere; }
+.catalog-case button { min-height: 44px; }
+@media (max-width: 480px) {
+  .catalog-case-line, .catalog-case-line > label:first-child:nth-last-child(2) { grid-template-columns: minmax(0, 1fr); grid-column: auto; }
+}

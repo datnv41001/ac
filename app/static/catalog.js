@@ -692,6 +692,13 @@ function createCatalogPane(root, api) {
       adjust();
     }
     const selectedMeasurement = kind === 'kpi' ? measurementEditor(form, controls, record?.data.measurement) : () => null;
+    const box = ['product', 'variant'].includes(kind) ? createCaseComposition(form, record, {
+      el, button, states,
+      read: (id) => get(path + '/items/' + encodeURIComponent(id)).catch((err) => { if (err.status === 404) return null; throw err; }),
+      search: async (q) => (await Promise.all(['product', 'variant'].map((k) =>
+        get(path + '/items?' + new URLSearchParams({ kind: k, q, limit: '40' }))))).flatMap((set) => set.items),
+    }) : null;
+    if (box) loads.push(box.ready);
     const submit = el('button', 'Lưu bản nháp');
     submit.type = 'submit';
     form.append(submit);
@@ -712,8 +719,10 @@ function createCatalogPane(root, api) {
           return note('Chọn chiến dịch và mục tiêu cha cấp thương hiệu.');
         const metric = selectedMeasurement();
         if (metric) raw.measurement = metric;
-        // This form has no fields for the composition of a case; an edit of the name must not drop it.
-        if (record?.data.composition) raw.composition = record.data.composition;
+        // A form without fields for the composition of a case must not drop it.
+        const held = box ? box.value() : record?.data.composition;
+        if (box && held === undefined) return note('Quy cách thùng chưa khớp. Xem ô “Tổng số cái trong thùng”.');
+        if (held) raw.composition = held;
         if (kind === 'kpi' && Boolean(raw.objective) === Boolean(raw.company_objective))
           return note('Chọn đúng một mục tiêu để đo KPI.');
         const body = {

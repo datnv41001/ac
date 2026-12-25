@@ -2,6 +2,7 @@
 
 from base64 import b64decode
 from hashlib import sha256
+from html import escape
 import json
 from pathlib import Path
 from uuid import uuid4
@@ -54,10 +55,16 @@ def walk(api, base, doc, owner, buyer, other, stranger, plan, action, monkeypatc
     data = b64decode(accepted(api.get(broken_path + "/files/landing.html", headers=owner["headers"]))["base64"])
     repaired = landing_mobile.inspect(data.replace(HIDE.encode(), b""), broken["master"]["sections"]["call_to_action"])
     assert repaired["result"] == "pass" and repaired["action"]["element"] == "a"
-    # The other landing layouts put the page text before the only button: the reviewer is told, the page is not called broken.
+    # A long landing layout puts the page text before its form, so its header leads there.
     long, long_path = prepare(1, landing_layout="project")
     seen = accepted(check(long_path))
-    assert seen["result"] == "review" and statuses(seen)["first"] == "review" and seen["before_action"]["sections"] == 2
+    assert (seen["result"], statuses(seen)["first"], seen["action"]["target"], seen["before_action"]["sections"]) == ("pass", "pass", "#request", 0)
+    # The same page without that link, as it was stored before: the reviewer is told, the page is not called broken.
+    label = long["master"]["sections"]["call_to_action"]
+    data = b64decode(accepted(api.get(long_path + "/files/landing.html", headers=owner["headers"]))["base64"]).decode()
+    earlier = data.replace(f'<a href="#request">{escape(label)}</a>', "")
+    seen = landing_mobile.inspect(earlier.encode(), label)
+    assert earlier != data and seen["result"] == "review" and statuses(seen)["first"] == "review" and seen["before_action"]["sections"] == 2
 
     item, path = prepare(2, landing_layout="quick")
     seen = accepted(check(path))
@@ -165,12 +172,18 @@ def page(layout=None):
 
 
 @pytest.mark.parametrize("layout,result,element,sections", [
-    (None, "pass", "a", 0), ("quick", "pass", "button", 0), ("project", "review", "button", 2), ("specification", "review", "button", 2)])
+    (None, "pass", "a", 0), ("quick", "pass", "button", 0), ("project", "pass", "a", 0), ("specification", "pass", "a", 0)])
 def test_every_page_of_the_renderer_is_read_as_it_is(layout, result, element, sections):
     report = landing_mobile.inspect(page(layout).encode(), CTA)
     assert (report["result"], report["action"]["element"], report["before_action"]["sections"]) == (result, element, sections), report
     assert report["action"]["height_px"] == 44 and report["action"]["width_px"] >= 44
     assert not [row for row in report["checks"] if row["status"] == "fail"]
+
+
+@pytest.mark.parametrize("layout", ["project", "specification"])
+def test_a_long_page_stored_without_a_link_to_its_form_is_still_shown_to_the_reviewer(layout):
+    report = landing_mobile.inspect(page(layout).replace(LINK, "").encode(), CTA)
+    assert (report["result"], report["action"]["element"], report["before_action"]["sections"]) == ("review", "button", 2), report
 
 
 def css(rule):

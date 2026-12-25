@@ -21,6 +21,7 @@ from .landing_layouts import Layout
 from .campaign_operations_contracts import Appointment, IntakeAppointment, RFQ, SessionEvent
 from .campaign_planner import active_plan, campaign_store
 from .database import get_db
+from .edge_guard import work_limit
 from .knowledge_contracts import Input
 from .knowledge_models import KnowledgeCommand
 from .knowledge_store import canonical, conflict, digest, missing
@@ -226,7 +227,7 @@ def history(tenant_id: str, did: str, user: Actor, db: DB):
     ]
 
 
-@router.post("")
+@router.post("", dependencies=[Depends(work_limit)])
 def prepare(tenant_id: str, did: str, body: Prepare, user: Actor, db: DB):
     doc, run, store = scope(db, user, tenant_id, did, True)
     plan, groups, hashes, receipts = group_gate(store, user, doc, run, body.kind)

@@ -62,7 +62,7 @@ def could_spend(action):
     return action["cost_vnd"] > 0 or (action.get("target") or {}).get("channel") == "paid_media"
 
 
-def require(cmd, state, plan, store):
+def require(cmd, state, plan, store, *, inspect=None):
     """Refuse to authorize or execute an action that could spend outside the lock in force; else what its receipt records."""
     action = state["actions"].get(cmd.action_id)
     if cmd.kind not in ("authorize", "execute") or not action or action["plan_id"] != plan["id"] or not could_spend(action):
@@ -72,7 +72,7 @@ def require(cmd, state, plan, store):
         conflict("Approve a spend lock (forecast, cap and owner) before an action that could spend")
     if cmd.kind == "execute" and action.get("spend_lock_digest") != lock["digest"]:
         conflict("The spend lock changed after this action was authorized; cancel it and schedule it again")
-    if not _in_force(lock, store, hold=True):
+    if not _in_force(lock, store, hold=not inspect):
         conflict("The owner or the approver of the spend lock is no longer an approver; approve a new spend lock")
     committed = sum(a["cost_vnd"] for a in state["actions"].values() if a["id"] != action["id"] and (
         a["state"] == "executed" or (a["plan_id"] == plan["id"] and a["state"] in ("authorized", "failed"))))

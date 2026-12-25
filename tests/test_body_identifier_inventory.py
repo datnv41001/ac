@@ -103,6 +103,10 @@ PINNED = {
     "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/skill-packages/{package}/rollbacks": (
         "key",
     ),
+    "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/weekly-handovers": (
+        "lines.package_id",
+        "lines.receiver_id",
+    ),
     "POST /api/tenants/{tenant_id}/clients/{client_id}/account-owner": (
         "owner_id",
     ),
@@ -152,6 +156,9 @@ PINNED = {
     ),
     "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/community/complaints/{comment_id}/owner": (
         "owner_id",
+    ),
+    "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/community/replies/{comment_id}": (
+        "claims",
     ),
     "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/evaluations": (
         "campaign_id",

@@ -403,11 +403,14 @@ function createCampaignEngine(api,readArea,writeArea) {
     const actions=card(grid,'Thực thi trong sandbox');
     const place=name=>({sandbox_page:'Trang web',sandbox_search:'Kết quả tìm kiếm',sandbox_social:'Bài mạng xã hội',sandbox_ad_slot:'Vị trí quảng cáo',
       sandbox_review:'Duyệt nội bộ'}[name]||name)+' (mô phỏng)';
+    const who=id=>campaignPerson(ops.people?.[id],id,actor), targets=campaignTargets(production);
     for(const action of ops.actions){
       const row=line(actions,action.id,money(action.cost_vnd)+(action.due_at?' · '+new Date(action.due_at).toLocaleString('vi-VN'):''),label(action.state));
       row.parentElement.dataset.entity=action.id;row.parentElement.tabIndex=-1;
       if(action.target)add(row,'small','Đích đến: '+place(action.target.destination)+' · '+(action.execution_mode==='scheduled'?'Bộ điều phối CLI cục bộ':'Thực thi nhóm bằng tay'));
       else add(row,'small','Tài liệu đã qua QA · thao tác sandbox thủ công');
+      add(row,'small',[['Lên lịch',action.scheduled_by],['Đổi đích',action.retargeted_by],['Cho phép chạy',action.authorized_by]]
+        .filter(([,id])=>id).map(([part,id])=>part+': '+who(id)).join(' · '));
       if(action.sandbox_output)add(row,'small','Biên nhận '+action.execution_receipt+' · '+action.sandbox_output.content_sha256.slice(0,12));
       const seen=action.preview, current=seen && action.state!=='scheduled' && seen.right.authorization===(action.authorization||null);
       // The server refuses to run a moved action, or one whose preview is old, until it is previewed again.
@@ -420,18 +423,24 @@ function createCampaignEngine(api,readArea,writeArea) {
       }
       const next=({scheduled:[['authorize','Cho phép chạy'],['cancel','Hủy lịch']],authorized:[['execute','Chạy mô phỏng'],['cancel','Hủy']],
         failed:[['execute','Thử lại'],['cancel','Hủy']]})[action.state]||[];
+      // The server says which step it would refuse now; such a step is explained, never offered.
+      const refused=ops.action_refusals?.[action.id]||{};
       for(const [kind,name] of next){
         if(action.plan_id!==plan.id && kind!=='cancel')continue;
-        if(kind==='execute' && unseen){add(row,'small',(seen?'Xem trước lại':'Xem trước đầu ra')+' rồi mới chạy được.');continue;}
-        if(kind==='execute' && action.execution_mode==='scheduled')continue;
-        if(kind==='authorize' && [action.scheduled_by,action.retargeted_by].includes(actor)){
+        const why=kind==='execute' && unseen?refused.preview_action:refused[kind];
+        if(kind==='execute' && unseen && !why){add(row,'small',(seen?'Xem trước lại':'Xem trước đầu ra')+' rồi mới chạy được.');continue;}
+        if(kind==='execute' && action.execution_mode==='scheduled' && !why)continue;
+        if(kind==='authorize' && !refused.retarget_action && [action.scheduled_by,action.retargeted_by].includes(actor)){
           add(row,'small','Bạn đã lên lịch hoặc đổi đích, nên cần một người duyệt khác cho phép chạy.');continue;
         }
+        if(why){add(row,'small',campaignRefusal(action,kind,why));continue;}
         command(row,name,()=>sandbox({id:action.plan_id},{kind,action_id:action.id,...(kind==='execute' && action.preview?{preview_id:action.preview.id}:{}),
           ...(kind==='authorize' && action.target?{target_digest:action.target.capability_digest}:{})}));
       }
-      if(action.target && action.plan_id===plan.id && ['authorized','failed'].includes(action.state))
+      if(action.target && action.plan_id===plan.id && ['authorized','failed'].includes(action.state) && !refused.preview_action)
         command(row,action.preview?'Xem trước lại':'Xem trước đầu ra',()=>sandbox(plan,{kind:'preview_action',action_id:action.id}));
+      if(action.plan_id===plan.id && ['scheduled','authorized','failed'].includes(action.state) && !refused.retarget_action)
+        campaignRetarget({row,action,plan,targets,add,details,pick,command,sandbox});
     }
     if(!ops.actions.length)add(actions,'p','Chưa có lịch thực thi.');
     // Schedule the complete signed customer document once even when it projects several asset groups.
@@ -448,7 +457,7 @@ function createCampaignEngine(api,readArea,writeArea) {
       },{form:true});
     }
     const sales=card(grid,'Tiếp nhận và bàn giao Sales');
-    campaignOperationForms({plan,production,ops,actions,sales,add,details,field,pick,command,sandbox,actor});
+    campaignOperationForms({plan,production,ops,actions,sales,add,details,field,pick,command,sandbox,actor,targets});
     const visit=add(details(sales,'Ghi nhận phiên truy cập sandbox'),'form');
     const visitId=field(visit,'Mã phiên','text'), visitor=field(visit,'Mã khách tổng hợp','text');
     const origin=pick(visit,'Nguồn tác vụ',[['','Chưa rõ nguồn'],...ops.actions.filter(a=>a.plan_id===plan.id && a.state==='executed').map(a=>[a.id,a.id])]);

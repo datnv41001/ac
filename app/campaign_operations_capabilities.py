@@ -13,7 +13,7 @@ CAPABILITIES = {
 }
 
 
-def projection(store,doc):
+def projection(store,doc,*,inspect=None):
     studio = doc.content.get("studio") or {}
     run = c3_boundaries.run_for(store.db,doc)
     workflow = run.knowledge["registry"]["workflow"]
@@ -21,28 +21,31 @@ def projection(store,doc):
         return run, c3_customer_assets.project(workflow,studio["groups"])
     channels = getattr(c3_customer_assets,"campaign_channels",None)
     if channels and studio.get("delivery_version")==channels.VERSION:
-        channels.require_current(store,doc,run)
+        if inspect:
+            inspect.once(("channels",doc.id),lambda: channels.require_current(store,doc,run,lock_targets=False))
+        else:
+            channels.require_current(store,doc,run)
         return run, c3_customer_assets.project(workflow,studio["groups"],studio["channel_context"])
     conflict("This customer delivery contract does not provide authorized sandbox asset groups")
 
 
-def bind(store, doc, target):
+def bind(store, doc, target, *, inspect=None):
     if target.group not in CAPABILITIES.get((target.action_type,target.channel,target.destination),set()):
         conflict("This action, channel and group do not have the requested local capability")
-    run, visible = projection(store,doc)
+    run, visible = projection(store,doc,inspect=inspect)
     if target.group not in visible:
         conflict("This customer edition does not contain the requested public asset group")
     fields = visible[target.group]
     sig = asset_digest(doc,run,target.group,fields)
-    approvals = signoffs(store.db,doc,run,lock_reviewers=True)
+    approvals = signoffs(store.db,doc,run,lock_reviewers=not inspect)
     if sig != target.group_digest or target.group not in approvals:
         conflict("The exact asset group needs a current independent approval")
     contract = target.model_dump() | {"approval_receipt":approvals[target.group]["receipt"], "run_id":run.id}
     return contract | {"capability_digest":digest(canonical(contract))}
 
 
-def perform(store,doc,target):
-    _, visible = projection(store,doc)
+def perform(store,doc,target,*,inspect=None):
+    _, visible = projection(store,doc,inspect=inspect)
     fields = visible[target["group"]]
     return {"type":target["action_type"],"destination":target["destination"],"group":target["group"],"fields":fields,
             "group_digest":target["group_digest"],"content_sha256":digest(canonical(fields)),"external_writes":0}

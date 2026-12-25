@@ -11,6 +11,7 @@ from sqlalchemy import func, select, text, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from .edge_guard import redeem_limit
 from .identity_quota import admit
 from .identity import deliver_invitation
 from .access import set_context
@@ -282,12 +283,12 @@ def addressed_link(body, user, db):
     return row
 
 
-@router.post("/me/invitation-link")
+@router.post("/me/invitation-link", dependencies=[Depends(redeem_limit)])
 def preview_link(body: InvitationLink, user: User = Depends(current_user), db: Session = Depends(get_db)):
     return summary(addressed_link(body, user, db))
 
 
-@router.post("/me/invitation-link/accept", status_code=204)
+@router.post("/me/invitation-link/accept", status_code=204, dependencies=[Depends(redeem_limit)])
 def accept_link(body: InvitationLink, user: User = Depends(current_user), db: Session = Depends(get_db)):
     # Resend issues a different ID. The locked acceptance path rechecks state and expiry.
     return accept(addressed_link(body, user, db).id, None, user, db)

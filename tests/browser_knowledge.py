@@ -285,7 +285,7 @@ def extra_cases(browser, api, owner, reader, rows, size):
         "/brands/" + second + "/business-workspace",
     )
     p.locator("#knowledge-brand").select_option(second)
-    p.wait_for_function("typeof window.releaseKnowledgeRead === 'function'")
+    p.wait_for_function("() => typeof window.releaseKnowledgeRead === 'function'")
     select_scope(p, *rows["service"][:2])
     p.evaluate("() => window.releaseKnowledgeRead()")
     expect(p.locator("#knowledge-name")).to_have_value(PERSONAS["service"][0])
@@ -352,7 +352,7 @@ def extra_cases(browser, api, owner, reader, rows, size):
         "/brands/" + rows["materials"][1] + "/business-workspace",
     )
     switching.locator("#knowledge-client").select_option(rows["materials"][0])
-    switching.wait_for_function("window.previousUserReadArrived === true")
+    switching.wait_for_function("() => window.previousUserReadArrived === true")
     switch_account(switching)
     authenticate(switching, reader)
     expect(switching.locator("#knowledge-panel")).to_be_hidden()

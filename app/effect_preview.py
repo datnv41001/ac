@@ -12,10 +12,10 @@ from .models import new_id
 AGAIN = "; preview the outgoing effect again"
 
 
-def _right(store, campaign_id, row):
+def _right(store, campaign_id, row, inspect=None):
     from .campaign_role_desk import member_epoch
 
-    if not active_approver(store.db, store.scope["tenant_id"], row["authorized_by"], lock=True):
+    if not active_approver(store.db, store.scope["tenant_id"], row["authorized_by"], lock=not inspect):
         conflict("Execution authority was withdrawn" + AGAIN)
     # The epoch moves with every change of the membership; the role only names the signed read and grants nothing.
     epoch = member_epoch(store, campaign_id, row["authorized_by"], "marketing_operator")
@@ -23,13 +23,14 @@ def _right(store, campaign_id, row):
             "approval_receipt": row["target"]["approval_receipt"]}
 
 
-def preview(store, campaign_id, doc, row):
+def preview(store, campaign_id, doc, row, *, inspect=None):
     if row["state"] not in {"authorized", "failed"}:
         conflict("Only an authorized action that did not run yet has an outgoing effect to preview")
     if not row.get("target"):
         conflict("This action names no target; retarget it first")
     return {**row, "preview": {"id": new_id(), "by": store.actor, "at": stamp(store.now()),
-                               "effect": capabilities.perform(store, doc, row["target"]), "right": _right(store, campaign_id, row)}}
+                               "effect": capabilities.perform(store, doc, row["target"], inspect=inspect),
+                               "right": _right(store, campaign_id, row, inspect)}}
 
 
 def retarget(store, doc, row, target):
@@ -49,7 +50,7 @@ def require_read(cmd, row):
         conflict("The target is not the one you read; reload the action and name its target digest")
 
 
-def require_current(store, campaign_id, doc, row, preview_id, *, dispatched):
+def require_current(store, campaign_id, doc, row, preview_id, *, dispatched, inspect=None):
     """Refuse an execution whose preview no longer tells the truth. An action that was never previewed nor moved has none to check."""
     seen = row.get("preview")
     if not seen:
@@ -58,9 +59,9 @@ def require_current(store, campaign_id, doc, row, preview_id, *, dispatched):
         if preview_id:
             conflict("This action has no current preview with that ID")
         return
-    if seen["effect"] != capabilities.perform(store, doc, row["target"]):
+    if seen["effect"] != capabilities.perform(store, doc, row["target"], inspect=inspect):
         conflict("The target changed after the preview" + AGAIN)
-    if seen["right"] != _right(store, campaign_id, row):
+    if seen["right"] != _right(store, campaign_id, row, inspect):
         conflict("The right changed after the preview" + AGAIN)
     # The local dispatcher saw no preview and names none; whoever executes by hand names the one that was read.
     if preview_id != seen["id"] and not (dispatched and preview_id is None):

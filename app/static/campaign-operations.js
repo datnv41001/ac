@@ -21,12 +21,74 @@ function campaignOperationMessage(text) {
     ['Execution is not due or is no longer retryable','Chưa đến giờ chạy, hoặc việc này đã chạy xong hay hết lượt thử.'],
     ['A different campaign approver must authorize','Cần một người duyệt khác cho phép chạy.'],
     ['Approval would exceed the simulated campaign budget','Việc này làm tổng chi vượt ngân sách của kế hoạch đã duyệt.'],
+    ['Only pending sandbox work can change its target','Việc này đã chạy hoặc đã hủy nên không đổi đích được. Tải lại trạng thái.'],
+    ['Scheduled capability or its group approval changed','Nội dung hoặc lượt duyệt của nhóm nội dung này đã đổi. Hủy việc này rồi lên lịch lại.'],
+    ['Simulated action needs current independent QA','Tài liệu đã đổi hoặc chưa qua QA độc lập. Duyệt bản hiện tại, hủy việc này rồi lên lịch lại.'],
+    ['The exact asset group needs a current independent approval','Nhóm nội dung này cần lượt duyệt của một người khác còn quyền duyệt.'],
+    ['Independent Marketing Studio signoff is required','Nội dung cần được một người khác còn quyền duyệt ký lại trong Marketing Studio.'],
+    ['The final Studio reviewer no longer has approval authority','Người duyệt nội dung không còn quyền duyệt. Cần một người duyệt khác duyệt lại nội dung.'],
+    ['Knowledge dependencies changed','Dữ liệu nguồn của kế hoạch đã đổi. Cần lập và duyệt kế hoạch mới.'],
+    ['Revision lacks current approved authority','Dữ liệu nguồn của kế hoạch không còn được duyệt. Cần duyệt lại nguồn, hoặc lập và duyệt kế hoạch mới.'],
+    ['Campaign revision is no longer active','Kế hoạch đã được thay bằng bản mới. Hủy việc này rồi lên lịch lại.'],
+    ['Campaign has no approved plan','Chiến dịch chưa có kế hoạch đang được duyệt.'],
   ];
   return known.find(([start])=>String(text).startsWith(start))?.[1]||text;
 }
-function campaignOperationForms({plan,production,ops,actions,sales,add,details,field,pick,command,sandbox,actor}) {
+// An address when the server may tell it, else the role; the founder of a workspace is its only owner.
+function campaignPerson(person,id,actor) {
+  if(id===actor)return 'bạn';
+  if(person?.email)return person.email;
+  const role={owner:'Chủ workspace',admin:'Quản trị viên',editor:'Biên tập viên',viewer:'Người xem'}[person?.role];
+  return role==='Chủ workspace'?role:(role||'Người không còn trong workspace')+' (mã '+String(id).slice(0,8)+')';
+}
+// Why the server would refuse this step now, in the words of the person who would press the button.
+function campaignRefusal(action,kind,reason) {
+  const timed=action.execution_mode==='scheduled';
+  if(reason.startsWith('Execution is not due')){
+    if(action.attempts>=3)return 'Đã hết lượt thử. Hủy việc này rồi lên lịch lại.';
+    return timed?'Bộ điều phối sẽ chạy việc này khi đến giờ.':'Chưa đến giờ chạy. Khi đến giờ, tải lại trạng thái để chạy.';
+  }
+  const said=campaignOperationMessage(reason);
+  return (kind==='authorize'?'Chưa cho phép chạy được. ':timed?'Bộ điều phối sẽ không chạy việc này. ':'Chưa chạy được. ')
+    +(said===reason?'Tài liệu, kế hoạch hoặc dữ liệu nguồn không còn đủ điều kiện. Nhờ người phụ trách nội dung kiểm tra. Hệ thống trả lời: '+reason:said);
+}
+// Every approved content group with the local destinations that carry it.
+function campaignTargets(production) {
   const groupFor = {landing:'copy',seo:'seo',strategy:'client_strategy',measurement:'client_measurement',
     ad:'ad',social:'social',calendar:'calendar',creative_brief:'creative_brief'};
+  const options = [];
+  for (const asset of production.assets) {
+    const group=groupFor[asset.kind];
+    if (!group || !asset.approval_receipt || !['approved','shared'].includes(asset.status)) continue;
+    const placement=['paid_media','sandbox_ad_slot','rehearse_placement','Vị trí quảng cáo'];
+    const routes=({copy:[['website','sandbox_page','render_preview','Trang web'],placement],ad:[placement],
+      seo:[['organic_search','sandbox_search','render_preview','Kết quả tìm kiếm']],
+      social:[['organic_social','sandbox_social','render_preview','Mạng xã hội']]})[group]||[['internal','sandbox_review','render_preview','Duyệt nội bộ']];
+    for (const [channel,destination,action_type,name] of routes) options.push({asset,group,channel,destination,action_type,name});
+  }
+  return options;
+}
+const campaignModes=[['scheduled','Bộ điều phối cục bộ'],['manual','Chạy bằng tay']];
+function campaignTarget(option,mode) {
+  return {contract:'sandbox-capability/1',action_type:option.action_type,channel:option.channel,destination:option.destination,
+    group:option.group,group_digest:option.asset.digest,mode};
+}
+// The same approved document goes elsewhere. The command names the target that was read, if there was one, so a move by someone else is noticed.
+function campaignRetarget({row,action,plan,targets,add,details,pick,command,sandbox}) {
+  const same=(o,mode)=>action.target?.destination===o.destination && action.target.group===o.group && action.target.mode===mode;
+  const choices=targets.filter(o=>o.asset.deliverable_id===action.deliverable_id && o.asset.revision===action.asset_revision
+    && o.asset.document_digest===action.asset_digest).flatMap(o=>campaignModes.filter(([mode])=>!same(o,mode)).map(([mode,name])=>({o,mode,name})));
+  if(!choices.length)return;
+  const form=add(details(row,'Đổi đích đến'),'form');
+  add(form,'small','Đổi đích sẽ hủy lượt cho phép chạy và bản xem trước hiện có. Một người duyệt khác cần cho phép lại.');
+  const choice=pick(form,'Đích đến mới',choices.map(({o,name},i)=>[String(i),o.name+' · '+name+' · '+o.asset.title]));
+  command(form,'Lưu đích đến mới',()=>{
+    const {o,mode}=choices[Number(choice.value)];
+    return sandbox(plan,{kind:'retarget_action',action_id:action.id,...(action.target?{target_digest:action.target.capability_digest}:{}),target:campaignTarget(o,mode)});
+  },{form:true});
+}
+function campaignOperationForms({plan,production,ops,actions,sales,add,details,field,pick,command,sandbox,actor,targets:options}) {
+  const who=id=>campaignPerson(ops.people?.[id],id,actor);
   // A cost or a paid placement runs only under an approved spend lock of this plan.
   const lock=ops.spend_lock, locks=ops.spend_locks||[], newest=locks[locks.length-1];
   const vnd=value=>value.toLocaleString('vi-VN')+' VND';
@@ -34,7 +96,7 @@ function campaignOperationForms({plan,production,ops,actions,sales,add,details,f
     add(box,'p','Trần chi '+vnd(row.cap_vnd)+' · Chi dự báo '+vnd(row.forecast.spend_low_vnd)+' đến '+vnd(row.forecast.spend_high_vnd));
     add(box,'p',row.forecast.result_name+' (ước tính): '+row.forecast.result_low+' đến '+row.forecast.result_high);
     add(box,'p','Giả định: '+row.forecast.assumptions.join(' · ')+' · Nguồn: '+row.forecast.source);
-    add(box,'small','Người chịu trách nhiệm '+(row.owner_id===actor?'là bạn':(row.owner_id===row.proposed_by?'là người đề xuất, mã ':'có mã ')+row.owner_id)+' · mã đối chiếu '+row.digest.slice(0,12));
+    add(box,'small','Người chịu trách nhiệm '+(row.owner_id!==actor && row.owner_id===row.proposed_by?'là người đề xuất: ':'là ')+who(row.owner_id)+' · mã đối chiếu '+row.digest.slice(0,12));
   };
   const spend=details(actions,'Khóa dự báo, trần chi và người chịu trách nhiệm · '+(!lock?'chưa khóa':lock.in_force?'đang hiệu lực':'hết hiệu lực'));
   spend.querySelector('summary').dataset.entity='spend_lock';
@@ -61,26 +123,16 @@ function campaignOperationForms({plan,production,ops,actions,sales,add,details,f
         result_low:least.valueAsNumber,result_high:most.valueAsNumber,assumptions:[basis.value],source:source.value}});
     },{form:true});
   }
-  const options = [];
-  for (const asset of production.assets) {
-    const group=groupFor[asset.kind];
-    if (!group || !asset.approval_receipt || !['approved','shared'].includes(asset.status)) continue;
-    const placement=['paid_media','sandbox_ad_slot','rehearse_placement','Vị trí quảng cáo'];
-    const routes=({copy:[['website','sandbox_page','render_preview','Trang web'],placement],ad:[placement],
-      seo:[['organic_search','sandbox_search','render_preview','Kết quả tìm kiếm']],
-      social:[['organic_social','sandbox_social','render_preview','Mạng xã hội']]})[group]||[['internal','sandbox_review','render_preview','Duyệt nội bộ']];
-    for (const [channel,destination,action_type,name] of routes) options.push({asset,group,channel,destination,action_type,name});
-  }
   if (options.length) {
     const f=add(details(actions,'Lên lịch cho một nhóm nội dung đã duyệt'),'form');
     const target=pick(f,'Tài sản và đích mô phỏng',options.map((o,i)=>[String(i),o.asset.title+' · '+o.name]));
-    const mode=pick(f,'Cách thực hiện',[['scheduled','Bộ điều phối cục bộ'],['manual','Chạy bằng tay']]);
+    const mode=pick(f,'Cách thực hiện',campaignModes);
     const id=field(f,'Mã lịch nhóm','text'), due=field(f,'Thời gian đến hạn','datetime-local'), fee=field(f,'Dự toán (VND)','number','0');
     command(f,'Giao tác vụ sandbox',()=>{
       const o=options[Number(target.value)];
       return sandbox(plan,{kind:'schedule',action_id:id.value,due_at:new Date(due.value).toISOString(),cost_vnd:fee.valueAsNumber,
         deliverable_id:o.asset.deliverable_id,expected_revision:o.asset.revision,expected_digest:o.asset.document_digest,
-        target:{contract:'sandbox-capability/1',action_type:o.action_type,channel:o.channel,destination:o.destination,group:o.group,group_digest:o.asset.digest,mode:mode.value}});
+        target:campaignTarget(o,mode.value)});
     },{form:true});
   }
   if(production.assets.some(asset=>!asset.approval_receipt))add(actions,'small','Chỉ nhóm nội dung trên bản giao đã qua QA và có biên nhận duyệt riêng mới xuất hiện trong danh sách điều phối.');
@@ -99,6 +151,7 @@ function campaignOperationForms({plan,production,ops,actions,sales,add,details,f
     const box=details(sales,row.id+' · '+names[row.state]);
     const slot=row.confirmed_for||row.requested_for;
     add(box,'p',[row.service_scope,row.location,slot?new Date(slot).toLocaleString('vi-VN'):'Chờ chọn giờ'].filter(Boolean).join(' · '));
+    if(row.assignee_id)add(box,'p','Người phụ trách: '+who(row.assignee_id));
     for(const h of row.history) if(h.feedback)add(box,'p',h.feedback);
     const next={requested:['confirm','cancel'],confirmed:['assign','cancel','no_show'],assigned:['complete','cancel','no_show']}[row.state]||[];
     for(const step of next){

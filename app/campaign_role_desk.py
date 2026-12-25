@@ -148,7 +148,9 @@ def grants(tenant_id:str,campaign_id:str,user:User=Depends(current_user),db:Sess
     for grant in current.values():
         epoch=member_epoch(store,campaign_id,grant["subject"],grant["role"]) if grant["enabled"] else None
         result.append({**grant,"effective":type(epoch) is int and epoch==grant["membership_epoch"]})
-    return result
+    from .action_outlook import people
+    names=people(store,[grant["subject"] for grant in result])
+    return [{**grant,"member":names[grant["subject"]]} for grant in result]
 
 
 class Desk:

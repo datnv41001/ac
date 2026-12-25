@@ -6,6 +6,7 @@
   <meta name="color-scheme" content="light dark">
   <title>AMC | AI Marketing Company</title>
   <script src="/static/theme.js"></script>
+  <script src="/static/trusted-html.js"></script>
   <link rel="stylesheet" href="/static/style.css">
   <link rel="stylesheet" href="/static/knowledge.css">
   <script src="/static/claim-desk.js" defer></script>
@@ -37,9 +38,12 @@
   <script src="/static/influence-desk.js" defer></script>
   <link rel="stylesheet" href="/static/webhook-desk.css">
   <script src="/static/webhook-desk.js" defer></script>
+  <script src="/static/case-composition.js" defer></script>
   <script src="/static/catalog.js" defer></script>
   <script src="/static/marketing-brief.js" defer></script>
   <script src="/static/knowledge.js" defer></script>
+  <link rel="stylesheet" href="/static/knowledge-watch.css">
+  <script src="/static/knowledge-watch.js" defer></script>
   <link rel="stylesheet" href="/static/marketing-studio.css">
   <link rel="stylesheet" href="/static/product-guide.css">
   <script src="/static/production-studios.js" defer></script>
@@ -57,6 +61,8 @@
   <script src="/static/owner-overview.js" defer></script>
   <link rel="stylesheet" href="/static/handoff-desk.css">
   <script src="/static/handoff-desk.js" defer></script>
+  <link rel="stylesheet" href="/static/unsaved-guard.css">
+  <script src="/static/unsaved-guard.js" defer></script>
   <script src="/static/app.js" defer></script>
 </head>
 <body>
@@ -175,6 +181,13 @@
           <details id="catalog-drawer"><summary>Danh mục, điều khoản và mục tiêu</summary><section id="catalog-pane" aria-label="Danh mục Marketing"></section></details>
         </section>
         <section id="owner-overview" data-screen="owner" aria-label="Doanh nghiệp của bạn" hidden></section>
+        <section id="knowledge-watch" data-screen="knowledge" class="knowledge" aria-labelledby="knowledge-watch-title" hidden>
+          <header class="knowledge-heading"><h2 id="knowledge-watch-title">Nguồn cần xem lại</h2><button id="knowledge-watch-reload" type="button" class="secondary">Tải lại</button></header>
+          <p>Giá, nguồn và quy định đã duyệt của thương hiệu đang chọn. Mở một mục để xem việc nào đang dựa vào. Màn hình này không sửa hay thu hồi gì, bạn quyết định việc cần làm.</p>
+          <p>Chỉ tính việc có ghi liên kết tới nguồn. Tài liệu viết tay không gắn nguồn không nằm trong danh sách, hãy tự kiểm tra.</p>
+          <p id="knowledge-watch-status" role="status" aria-live="polite"></p>
+          <div id="knowledge-watch-board"></div>
+        </section>
         <section id="operations-panel" data-screen="operations" class="panel hidden" aria-labelledby="operations-title">
           <header class="management-head"><h2 id="operations-title">Điều hành agency</h2><button type="button" id="operations-refresh" class="secondary">Cập nhật số liệu</button></header>
           <p id="operations-month" role="status"></p><dl id="operations-values"></dl>

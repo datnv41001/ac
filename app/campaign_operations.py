@@ -1,13 +1,14 @@
 """Durable sandbox operations. A campaign uses the existing brand lock and signed append journal."""
 import os
 import hmac
+from itertools import islice
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query, Request
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from . import c3_boundaries, campaign_channels, effect_preview, measurement_integrity, spend_lock, work_order_delay
+from . import action_outlook, c3_boundaries, campaign_channels, effect_preview, measurement_integrity, spend_lock, work_order_delay
 from .c3_reviewer import active_approver
 from .campaign_burn import summarize_burn
 from .campaign_operations_contracts import Appointment, AppointmentDecision, ActionTarget, CompleteRFQ, CostClose, DecideAction, Execute, Labor, DelayWorkOrder, Optimization, PreviewAction, ProposeSpendLock, ApproveSpendLock, ReconcileCost, RetargetAction, RFQ, Sales, SandboxCommand, Schedule, SessionEvent
@@ -136,7 +137,7 @@ def commission_plan_units(store, campaign_id, plan):
     return assets
 
 
-def current_asset(store, user, cid, plan, did, revision, signature, *, gate):
+def current_asset(store, user, cid, plan, did, revision, signature, *, gate, inspect=None):
     doc = store.db.get(Deliverable, did)
     if not doc or (doc.tenant_id, doc.campaign_id) != (store.scope["tenant_id"], cid):
         missing()
@@ -147,12 +148,15 @@ def current_asset(store, user, cid, plan, did, revision, signature, *, gate):
     if (doc.status not in ("approved", "shared") or doc.qa_revision != doc.qa_approved_revision or doc.qa_revision != revision
             or not doc.reviewed_by or doc.qa_approved_digest != signature or content_digest(doc.title, doc.content.get("client_preview", "")) != signature):
         conflict("Simulated action needs current independent QA on the exact document revision")
-    if gate:
+    if gate and inspect:
+        inspect.once(("qa", did), lambda: c3_boundaries.boundary(store.db, user, doc, signature, "replay_qa", inspect_only=True))
+    elif gate:
         c3_boundaries.boundary(store.db, user, doc, signature, "replay_qa")
     return doc
 
 
-def action_command(cmd, state, plan, store, user, cid, *, dispatched=False):
+def action_command(cmd, state, plan, store, user, cid, *, dispatched=False, inspect=None):
+    """The next row of one action. `inspect` (action_outlook.Inspection) asks without locks what this would answer; nothing is stored then."""
     actions = state["actions"]
     if isinstance(cmd, Schedule):
         if cmd.action_id in actions:
@@ -174,28 +178,30 @@ def action_command(cmd, state, plan, store, user, cid, *, dispatched=False):
             conflict("Only pending sandbox work can be cancelled")
         row["state"] = "cancelled"
         return "actions", row["id"], row
-    doc = current_asset(store, user, cid, plan, row["deliverable_id"], row["asset_revision"], row["asset_digest"], gate=True)
+    doc = current_asset(store, user, cid, plan, row["deliverable_id"], row["asset_revision"], row["asset_digest"], gate=True, inspect=inspect)
     if isinstance(cmd, RetargetAction):
         return "actions", row["id"], effect_preview.retarget(store, doc, row, cmd.target)
     target = row.get("target")
     if target:
         typed = ActionTarget.model_validate({k:target[k] for k in ActionTarget.model_fields})
-        if capabilities.bind(store,doc,typed) != target:
+        if capabilities.bind(store,doc,typed,inspect=inspect) != target:
             conflict("Scheduled capability or its group approval changed")
     if isinstance(cmd, PreviewAction):
-        return "actions", row["id"], effect_preview.preview(store, cid, doc, row)
+        return "actions", row["id"], effect_preview.preview(store, cid, doc, row, inspect=inspect)
     if cmd.kind == "authorize":
         if row["state"] != "scheduled" or not store.approver or user.id in (row["scheduled_by"], row.get("retargeted_by")):
             conflict("A different campaign approver must authorize the scheduled action")
         row.update(state="authorized", authorized_by=user.id, authorization=new_id())
     else:
-        effect_preview.require_current(store, cid, doc, row, cmd.preview_id, dispatched=dispatched)
+        effect_preview.require_current(store, cid, doc, row, cmd.preview_id, dispatched=dispatched, inspect=inspect)
         if (row.get("execution_mode") == "scheduled") != dispatched:
             conflict("Use the execution path authorized for this sandbox action")
-        if row["state"] not in {"authorized", "failed"} or row["attempts"] >= 3 or aware(store.now()) < parse_time(row["due_at"]):
-            conflict("Execution is not due or is no longer retryable")
-        if not active_approver(store.db, store.scope["tenant_id"], row["authorized_by"], lock=True):
+        pending = row["state"] in {"authorized", "failed"} and row["attempts"] < 3
+        # Asked before the hour: a screen must not promise a later run that nobody authorizes any more.
+        if pending and not active_approver(store.db, store.scope["tenant_id"], row["authorized_by"], lock=not inspect):
             conflict("Execution authority was withdrawn")
+        if not pending or aware(store.now()) < parse_time(row["due_at"]):
+            conflict("Execution is not due or is no longer retryable")
         row["attempts"] += 1
         if cmd.outcome == "temporary_failure":
             row["state"] = "failed"
@@ -203,7 +209,7 @@ def action_command(cmd, state, plan, store, user, cid, *, dispatched=False):
             row.update(state="executed", execution_receipt=new_id(), executed_at=stamp(store.now()),
                        executed_via="local_dispatcher" if dispatched else "manual_sandbox")
             if target:
-                row["sandbox_output"] = capabilities.perform(store,doc,target)
+                row["sandbox_output"] = capabilities.perform(store,doc,target,inspect=inspect)
     # The scope lock serializes budget reservations. Old revisions cannot run, but completed spend survives every replan.
     committed = sum(a["cost_vnd"] for a in actions.values() if a["id"] != row["id"] and
                     (a["state"] == "executed" or (a["plan_id"] == cmd.plan_id and a["state"] in {"authorized", "failed"})))
@@ -422,6 +428,8 @@ def view(tenant_id: str, campaign_id: str, user: User = Depends(current_user), d
             "recorded_allocated_cost_vnd": sum(v for v in allocated if v is not None) if any(v is not None for v in allocated) else None,
             **coverage,"appointment_summary":appointments.summary(state),
             "work_schedule":work_schedule,"schedule_fits":fits,
+            "action_refusals": action_outlook.refusals(store, user, campaign_id, state),
+            "people": action_outlook.people(store, action_outlook.named(state)),
             "spend_lock": spend_lock.view(state, next((p for p in plans if p["status"] == "approved"), None), store),
             **({"intake_measurement": intake_funnel} if intake_funnel else {}),
             "receipts": [{"id": r.id, "kind": r.result["kind"], "actor": r.actor, "at": stamp(r.effective_at),
@@ -499,7 +507,9 @@ def apply_command(tenant_id, campaign_id, body, user, db, *, dispatched=False):
 def dispatch_service(request):
     secret = os.getenv("AMC_SANDBOX_DISPATCH_KEY","")
     supplied = request.headers.get("X-AMC-Sandbox-Dispatch","")
+    # A proxy on this computer connects from loopback as well: a request that was passed on is never the local dispatcher.
     if (not request.client or request.client.host not in {"127.0.0.1","::1"} or len(secret) < 32
+            or any(name in request.headers for name in ("forwarded","x-forwarded-for","x-forwarded-proto","x-real-ip"))
             or not hmac.compare_digest(secret.encode(),supplied.encode())):
         missing()
 
@@ -515,11 +525,13 @@ def dispatch_ready(tenant_id: str,campaign_id: str,request: Request,after: str="
     if not active:
         return []
     now = aware(store.now())
-    rows = state_of(entries(store,campaign_id))["actions"].values()
-    due = [a for a in rows if a["plan_id"]==active["id"] and a.get("execution_mode")=="scheduled"
+    state = state_of(entries(store,campaign_id))
+    due = [a for a in state["actions"].values() if a["plan_id"]==active["id"] and a.get("execution_mode")=="scheduled"
            and a["state"] in ("authorized","failed") and a["attempts"]<3 and parse_time(a["due_at"])<=now]
     ordered = sorted(due,key=lambda a:(a["id"] <= after,a["id"]))
-    return [{"action_id":a["id"],"plan_id":a["plan_id"],"attempts":a["attempts"]} for a in ordered[:limit]]
+    refusal = action_outlook.outlook(store,user,campaign_id,state) if due else None
+    ready = (a for a in ordered if not refusal("execute",a))  # a refused action takes no place of the batch; the screen tells why
+    return [{"action_id":a["id"],"plan_id":a["plan_id"],"attempts":a["attempts"]} for a in islice(ready,limit)]
 
 
 @router.post("/dispatch")

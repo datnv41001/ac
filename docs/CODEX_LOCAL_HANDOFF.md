@@ -15,7 +15,7 @@ python -m pip install -r requirements-dev.txt
 Copy-Item .env.example .env
 # Edit JWT_SECRET to a long random value; do not paste secrets into Codex/chat
 python -m pytest -q
-python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+python -m uvicorn app.main:app --no-proxy-headers --reload --host 127.0.0.1 --port 8000
 ```
 
 Inspect http://127.0.0.1:8000 and `/docs` with synthetic user data. Keep real LLM keys and third-party connector secrets out of logs and Git.

@@ -1,0 +1,6 @@
+#knowledge-watch ul{list-style:none;margin:0;padding:0}
+#knowledge-watch li{border-top:1px solid var(--border);padding:8px 0}
+#knowledge-watch summary{padding-block:.7rem}
+#knowledge-watch summary span,#knowledge-watch summary small{display:block;font-weight:400;color:var(--muted)}
+#knowledge-watch a{display:inline-flex;align-items:center;min-height:var(--touch);margin-right:18px;color:var(--accent)}
+#knowledge-watch .state-chip{width:fit-content}

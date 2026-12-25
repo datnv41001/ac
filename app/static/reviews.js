@@ -218,6 +218,7 @@ function createReviewPanel(root, api, notify) {
     const address = new URL(location.pathname,location.origin);
     address.search = new URLSearchParams({workspace:ctx.tenant,review:item.id});
     link.href=address.href;
+    link.className='review-link';
     el('h4','Lịch sử phản hồi',parent);
     if (!item.history.length) el('p','Chưa có phản hồi.',parent);
     for (const e of item.history) {

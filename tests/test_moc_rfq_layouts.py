@@ -26,7 +26,9 @@ def test_three_layouts_one_claim_set_and_one_action():
         assert sum(tag == "button" for tag, _ in page.elements) == 1
         assert sum(tag == "h1" for tag, _ in page.elements) == 1
         visible_html = html.split("</head>", 1)[1]
-        assert visible_html.count("Yêu cầu báo giá") == 1
+        # A long layout names the one action twice: the link at the top and the button of the form it leads to.
+        links = [attrs["href"] for tag, attrs in page.elements if tag == "a"]
+        assert links == ([] if layout == "quick" else ["#request"]) and visible_html.count("Yêu cầu báo giá") == 1 + len(links)
         assert "số hộp dự kiến, khu vực giao hàng và thời điểm cần hàng" in visible_html
         assert "liên hệ với chúng tôi" not in html
         assert "430.000 VND / 1 hộp, đã gồm thuế" in html

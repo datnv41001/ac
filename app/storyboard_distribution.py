@@ -5,12 +5,13 @@ import json
 from typing import Annotated, Literal
 from uuid import UUID
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import Field
 from sqlalchemy import select
 
 from . import c3_boundaries, c3_projection, c3_reviewer, production_studios as studio
 from .delivery import working_copy
+from .edge_guard import work_limit
 from .knowledge_contracts import Input, Ref
 from .knowledge_models import KnowledgeCommand
 from .knowledge_store import canonical, conflict, digest, missing
@@ -108,7 +109,7 @@ def view(row):
     return {"id": row.id, **{k: v for k, v in row.result.items() if k not in ("payloads", "request")}}
 
 
-@router.post("")
+@router.post("", dependencies=[Depends(work_limit)])
 def create(tenant_id: str, did: str, pid: str, body: Commission, user: studio.Actor, db: studio.DB):
     context = scope(db, user, tenant_id, did, pid, body.storyboard_document_id, write=True)
     board_doc, run, _, _, pkg, store = context

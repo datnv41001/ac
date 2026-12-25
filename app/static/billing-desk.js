@@ -76,8 +76,8 @@ function createBillingDesk(api) {
 
   async function load() {
     const generation=epoch;
-    /* No subscription yet reads as an empty page; any other refusal is shown. */
-    const [found, held] = await Promise.all([api(root()+'/plans'), api(root()+'/subscription').catch(e=>{if(e.status===404)return null;throw e;})]);
+    /* No subscription yet reads as an empty page: the server answers null, so the browser logs no error. Any refusal is shown. */
+    const [found, held] = await Promise.all([api(root()+'/plans'), api(root()+'/subscription?optional=true')]);
     if(generation!==epoch)return;
     plans=found;
     /* The invoices and the tax rates are read for the roles that have the invoice section, once the tenant has a subscription. A

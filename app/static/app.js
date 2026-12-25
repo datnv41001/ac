@@ -42,6 +42,10 @@
     if (!navigator.locks) throw Error('Trình duyệt cần hỗ trợ khóa phiên. Vui lòng đăng nhập lại trên HTTPS.');
     return navigator.locks.request('amc-device-'+sid, task);
   }
+  const later = response => {
+    const delay = Number(response.headers.get('Retry-After'));
+    return Object.assign(new Error(Number.isInteger(delay) && delay > 0 ? `Vui lòng thử lại sau ${delay} giây.` : 'Vui lòng thử lại sau.'),{status:429});
+  };
   let refreshing = null;
   async function renew(generation) {
     if (refreshing?.generation === generation) return refreshing.promise;
@@ -51,6 +55,7 @@
       const csrf = cookie('__Host-amc-csrf-'+sid);
       if (!csrf) throw changed();
       const response = await fetch('/api/auth/refresh', {method:'POST', headers:{'X-AMC-CSRF':csrf,'X-AMC-Session':sid}});
+      if (response.status === 429) throw later(response);
       if (!response.ok) throw Error('Vui lòng đăng nhập lại để tiếp tục.');
       const token = (await response.json()).access_token;
       checkAccount(generation);
@@ -69,10 +74,7 @@
     const result = await response.json().catch(() => ({}));
     checkAccount(generation);
     if (response.status === 413) throw Object.assign(new Error('Nội dung gửi lên quá lớn nên hệ thống không nhận. Hãy rút ngắn hoặc chia nhỏ rồi gửi lại.'),{status:413});
-    if (response.status === 429) {
-      const delay = Number(response.headers.get('Retry-After'));
-      throw new Error(Number.isInteger(delay) && delay > 0 ? `Vui lòng thử lại sau ${delay} giây.` : 'Vui lòng thử lại sau.');
-    }
+    if (response.status === 429) throw later(response);
     const reference = response.headers.get('X-Error-Reference');
     if (reference) {
       const text = `Hệ thống gặp lỗi ngoài dự kiến. Hãy gửi mã ${reference} cho bộ phận hỗ trợ.`;
@@ -84,6 +86,7 @@
     return withCursor ? {items:result, next:response.headers.get("X-Next-Cursor")} : result;
   };
   const knowledge = createKnowledgePanel($('knowledge-panel'), api, refreshWorkforce);
+  createKnowledgeWatch(api, () => ({tenant:state.tenantId, role:state.role}));
   const campaignLab = createCampaignLab(api);
   const campaignEngine = createCampaignEngine(api, id=>{
     const params=screens.params();
@@ -112,10 +115,14 @@
   const screens = createWorkspaceScreens(id => {
     const membership=state.memberships.find(m=>m.tenant_id===id);
     if(!membership) return false;
-    enter(state.token,membership,state.email).catch(e=>msg(e.message,true));
+    unsaved.mayLeave().then(ok=>ok ? enter(state.token,membership,state.email) :
+      state.tenantId && screens.switching(state.tenantId)).catch(e=>msg(e.message,true));
     return true;
   },params=>restoreCampaignPlan(params,true));
   const command = createCommandCenter(api,screens);
+  const unsaved = createUnsavedGuard({open:view=>screens.navigate(view)});
+  // refresh() draws the other panels again and leaves these forms as they are.
+  const refreshKeeps = '#workspace-forms,#onboarding,#knowledge-edit,#knowledge-new-brief';
   $('engine-select').addEventListener('change',()=>{
     const campaign=state.campaigns.find(c=>c.id===$('engine-select').value);
     screens.context(campaign?.brand_id || '',campaign?.id || '');
@@ -227,6 +234,7 @@
     state.role = membership.role;
     state.readOnly = ['viewer', 'client_viewer'].includes(membership.role);
     $('workspace-select').value = tenantId;
+    unsaved.forget();
     $('workspace-forms').classList.toggle('hidden', state.readOnly);
     $('client-scope').classList.toggle('hidden', !state.readOnly);
     state.clients = []; state.brands = []; state.campaigns = [];
@@ -311,6 +319,7 @@
     catch (error) { msg(error.message, true); }
   };
   function leaveTab() {
+    unsaved.forget();
     ++accountGeneration;
     switching = true;
     workspaceGeneration++;
@@ -320,9 +329,9 @@
     if (invitation !== null) history.replaceState(null, '', location.pathname + '#invite=' + encodeURIComponent(invitation));
     location.reload();
   }
-  $('leave-tab').onclick = leaveTab;
+  $('leave-tab').onclick = async () => { if (await unsaved.mayLeave()) leaveTab(); };
   $('switch-account').onclick = async () => {
-    if (switching) return;
+    if (switching || !await unsaved.mayLeave()) return;
     ++accountGeneration;
     switching = true;
     try {
@@ -367,6 +376,7 @@
   });
   $('workspace-form').addEventListener('input', () => { workspaceRequest = null; });
   process($('workspace-form'), async data => {
+    if (!await unsaved.mayLeave({keeps:'#workspace-form'})) return;
     workspaceRequest ||= crypto.randomUUID();
     const button = $('workspace-form').querySelector('button');
     button.disabled = true;
@@ -399,27 +409,33 @@
     try { await api('/api/auth/request-verification', 'POST'); msg('Đã gửi mã mới vào hộp thư phát triển.'); }
     catch (error) { msg(error.message, true); }
   };
-  $('workspace-select').addEventListener('change', event => {
+  $('workspace-select').addEventListener('change', async event => {
     const membership = state.memberships.find(m => m.tenant_id === event.target.value);
     if (membership) {
+      if (!await unsaved.mayLeave()) { if (state.tenantId) $('workspace-select').value = state.tenantId; return; }
       screens.switching(membership.tenant_id);
       enter(state.token, membership, state.email).catch(e => msg(e.message, true));
     }
   });
   process($('client-form'), async data => {
+    if (!await unsaved.mayLeave({keeps:refreshKeeps})) return;
     await api(tenantPath('clients'), 'POST', data);
     $('client-form').reset(); msg('Đã tạo khách hàng.'); await refresh();
   });
   process($('brand-form'), async data => {
+    if (!await unsaved.mayLeave({keeps:refreshKeeps})) return;
     await api(tenantPath('brands'), 'POST', data);
     $('brand-form').reset(); msg('Đã tạo thương hiệu và ghi nhận Brand Kit.'); await refresh();
   });
   process($('campaign-form'), async data => {
+    if (!await unsaved.mayLeave({keeps:refreshKeeps})) return;
     await api(tenantPath('campaigns'), 'POST', data);
     $('campaign-form').reset(); msg('Đã tạo chiến dịch.'); await refresh();
   });
   const option = (items, id, empty) => {
+    const chosen = $(id).value;
     $(id).innerHTML = `<option value="">${esc(empty)}</option>` + items.map(i=>`<option value="${esc(i.id)}">${esc(i.name)}</option>`).join('');
+    if (items.some(i=>i.id===chosen)) $(id).value = chosen;
   };
   const render = (actions, deliverables) => {
     $('settings-client-count').textContent=state.clients.length;
@@ -471,6 +487,8 @@
     $('operations-panel').classList.add('hidden');
     clearOperations();
     $('workspace').classList.add('hidden');
+    for (const form of document.querySelectorAll('#workspace-forms form,#workspace-form')) form.reset();
+    unsaved.forget();
     delete $('workspace').dataset.loading;
     $('workspace-choice').classList.add('hidden');
   }
@@ -496,7 +514,8 @@
     // Keep the chosen tenant on a role change. A fresh login or explicit workspace switch resets this notice.
     await enter(state.token,membership,state.email,lostProfile);
   }
-  const refresh = async (selected=null) => {
+  // `pressed`: the person asked for it, so what they typed while it was loading is asked about before the panels are drawn again.
+  const refresh = async (selected=null, pressed=false) => {
     workforce.pause();
     portal.select(selected);
     const tenantId = state.tenantId;
@@ -514,7 +533,9 @@
       const [clients,brands,campaigns,actions,deliverables] = await Promise.all(
         ['clients','brands','campaigns','actions','deliverables'].map(n=>api(tenantPath(n)))
       );
+      const go = !pressed || await unsaved.mayLeave({keeps:refreshKeeps});
       if (generation !== workspaceGeneration || sequence !== refreshSequence) return;
+      if (!go) { await refreshWorkforce(tenantId); return; }
       state.clients=clients;state.brands=brands;state.campaigns=campaigns;render(actions,deliverables);
       await Promise.all([dashboardTicket===overviewRequest ? showCommand({clients,brands,campaigns,deliverables}) : null, profileRemoved ? knowledge.permissionChanged() : knowledge.show({
         tenant: tenantId, actor: state.userId, role: state.role, mode: state.mode, campaigns,
@@ -526,6 +547,8 @@
     } catch (error) {
       if (generation !== workspaceGeneration || sequence !== refreshSequence) return;
       if ([401,403].includes(error.status)) { authLost(); return; }
+      // A network or server fault or a rate limit says nothing about rights: text nobody agreed to drop stays.
+      if ((error instanceof TypeError || error.status === 429 || error.status >= 500) && unsaved.unsaved().length) { workforce.reset(); throw error; }
       state.clients = []; state.brands = []; state.campaigns = [];
       render([], []);
       command.clear();
@@ -591,10 +614,13 @@
       command.clear();
     } else if (!document.hidden) void refreshCommand();
   });
-  $('refresh').addEventListener('click', () => refresh().catch(e=>msg(e.message, true)));
+  $('refresh').addEventListener('click', async () => {
+    if (await unsaved.mayLeave({keeps:refreshKeeps})) refresh(null,true).catch(e=>msg(e.message, true));
+  });
   $('campaigns-list').addEventListener('click', async event => {
     const button=event.target.closest('button[data-action]');if(!button)return;
     const id=button.dataset.id;
+    if (!await unsaved.mayLeave({keeps:refreshKeeps})) return;
     button.disabled=true;
     try {
       if(button.dataset.action==='plan') {

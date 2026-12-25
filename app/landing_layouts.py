@@ -32,6 +32,8 @@ def render(layout: Layout, copy, seo, plan, projection, form, bridge):
     facts = f'<section class="terms"><h2>{terms}</h2>{region_line}<p>{txt(distinct or commercial)}</p></section>'
     order = {"project": (benefit, facts, form), "specification": (facts, benefit, form),
              "quick": (form, facts, benefit)}
+    # The long layouts put the page text before the form, so their header leads to it.
+    jump = "" if layout == "quick" else f'<a href="#request">{txt(copy["call_to_action"])}</a>'
     tokens = (STATIC / "vendor/open-props/sizes.css").read_text(encoding="utf-8")
     license_text = (STATIC / "vendor/open-props/LICENSE").read_text(encoding="utf-8")
     css = (STATIC / "landing-layouts.css").read_text(encoding="utf-8")
@@ -41,5 +43,5 @@ def render(layout: Layout, copy, seo, plan, projection, form, bridge):
 <title>{txt(seo["page_title"])}</title><meta name="description" content="{txt(seo["meta_description"])}">
 <style>/* Open Props sizes · {license_text} */{tokens}{css}</style></head><body class="{layout}">
 <main><div class="mast"><span>{mast}</span><small>{t("Bản thử nội bộ", "Internal preview")}</small></div>
-<header><h1>{txt(copy["headline"])}</h1><p>{txt(copy["value_proposition"])}</p></header>
+<header><h1>{txt(copy["headline"])}</h1><p>{txt(copy["value_proposition"])}</p>{jump}</header>
 <div class="panels">{''.join(order[layout])}</div></main><script>{bridge}</script></body></html>'''

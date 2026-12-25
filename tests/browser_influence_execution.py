@@ -698,7 +698,7 @@ def test_staff_record_an_agreement_line_and_the_client_approves_the_revision_the
 # --- Part four of the page: event tasks ------------------------------------------------------------------------------------------------
 WORK_BRIEF = "Autumn serum launch, event tasks"
 WORK_TITLE, WORK_LATE = "Đặt lịch chụp hình sản phẩm", "Xác nhận địa điểm sự kiện"
-WORK_DUE, WORK_PAST = "2026-12-20T09:30", "2020-01-01T09:30"  # written in the datetime-local control of the page
+WORK_DUE, WORK_PAST = "2098-12-20T09:30", "2020-01-01T09:30"  # written in the datetime-local control of the page
 
 
 @pytest.mark.parametrize("api", ["sqlite"], indirect=True)
@@ -761,7 +761,7 @@ def test_staff_plan_event_tasks_and_finish_them_from_the_page(api, agency, tmp_p
             expect(first.locator("h5")).to_have_text(WORK_TITLE + " · Cần làm")
             expect(first).to_contain_text("Người phụ trách: Tôi · Hạn: ")
             # The deadline reads in the time zone of the browser, in the date format of every block of the page.
-            expect(first).to_contain_text("Người phụ trách: Tôi · Hạn: 09:30 20/12/26")
+            expect(first).to_contain_text("Người phụ trách: Tôi · Hạn: 09:30 20/12/98")
             expect(first).to_contain_text("Phiên bản: 1 ·")
             expect(first.get_by_role("button", name="Ghi đã hoàn thành")).to_be_enabled()
             expect(worker.locator("#influence-notice")).to_have_text("Đã thêm việc: " + WORK_TITLE)

@@ -235,8 +235,11 @@ def subscribe(tenant_id: str, body: Subscribe, user: User = Depends(current_user
 
 
 @router.get("/subscription")
-def read_subscription(tenant_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+def read_subscription(tenant_id: str, optional: bool = False, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    """`optional` answers null for a tenant without a subscription: a page that asks before there is one is not at fault."""
     staff(db, user, tenant_id)
+    if optional and not db.scalar(select(Subscription.id).where(Subscription.tenant_id == tenant_id)):
+        return None
     subscription = fetch(db, tenant_id)
     return view(db, subscription, clock(db), catalog(db))
 

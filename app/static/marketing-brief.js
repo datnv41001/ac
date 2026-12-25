@@ -94,7 +94,7 @@ function taskIntentForm(parent, seed, onSubmit, options={}) {
       }else intent[k]=v;
     }
     save.disabled=true;
-    try{await onSubmit(intent,controls.campaign?.value,key);note.textContent='Đã ghi nhận yêu cầu. Hãy kiểm tra mức sẵn sàng trước khi giao việc.';}
+    try{await onSubmit(intent,controls.campaign?.value,key);box.dispatchEvent(new CustomEvent('amc-saved',{bubbles:true}));note.textContent='Đã ghi nhận yêu cầu. Hãy kiểm tra mức sẵn sàng trước khi giao việc.';}
     catch(e){note.textContent=e.message;save.disabled=false;}
   };
   return box;

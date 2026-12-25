@@ -13,6 +13,7 @@ from sqlalchemy.orm import Session
 
 from .access import set_context
 from .database import get_db
+from .edge_guard import session_limit
 from .identity_quota import admit
 from .models import User
 from .security import check_password, current_user, make_token, sign_actor
@@ -117,7 +118,7 @@ def cookie_proof(request, db):
     return uid, sid, token, csrf, context
 
 
-@router.post("/auth/refresh")
+@router.post("/auth/refresh", dependencies=[Depends(session_limit)])
 def refresh(request: Request, response: Response, db: Session = Depends(get_db)):
     uid, sid, token, csrf, context = cookie_proof(request, db)
     device = db.get(DeviceSession, sid)
@@ -189,7 +190,7 @@ def logout(request: Request, response: Response, user: User = Depends(current_us
     clear_matching_device(request, response, sid)
 
 
-@router.post("/auth/logout-cookie", status_code=204)
+@router.post("/auth/logout-cookie", status_code=204, dependencies=[Depends(session_limit)])
 def logout_cookie(request: Request, response: Response, db: Session = Depends(get_db)):
     uid, sid, token, csrf, _ = cookie_proof(request, db)
     device = db.get(DeviceSession, sid)
