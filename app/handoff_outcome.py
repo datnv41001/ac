@@ -1,0 +1,166 @@
+"""What became of a document after it was shared (AD-39, AD-42): the state its run reached and the customer's decision, with who, when and which
+revision. Everything is derived on read. The stored run state stays `awaiting_qa`: the worker, the database checks and the storyboards rely on it."""
+from fastapi import APIRouter, Depends
+from sqlalchemy import and_, case, func, select, text
+from sqlalchemy.orm import Session
+
+from . import campaign_planner, product_guide_studio
+from .database import get_db
+from .delivery import PLAN_FIELDS, as_utc, not_found, status
+from .delivery_models import ClientReview, PortalGrant, ReviewEntry
+from .knowledge_models import KnowledgeCommand
+from .knowledge_store import Store, stamp
+from .models import AuditEvent, Client, Deliverable, User
+from .review_changes import DECIDED
+from .revision_qa import content_digest
+from .security import current_user, require_tenant
+from .workforce_models import WorkforceRun
+
+router = APIRouter(prefix="/api/tenants/{tenant_id}", tags=["Client delivery"])
+AFTER_SHARE = {"pending": "with_customer", "expired": "customer_deadline_passed", "approved": "customer_approved", "changes_requested": "returned_by_customer",
+               "rejected": "returned_by_customer", "cancelled": "share_cancelled", "superseded": "share_cancelled"}
+BEFORE_SHARE = {"draft": "editing", "rejected": "returned_by_qa"}
+PAGE = 100
+
+
+def state(doc, digest, review_digest, review_status):
+    """A document counts as shared, or as approved by QA, only while its present text is the text that was shared or approved."""
+    if doc.status == "shared" and review_digest == digest:
+        return AFTER_SHARE[review_status]
+    if doc.status == "approved" and (doc.qa_approved_revision, doc.qa_approved_digest) == (doc.qa_revision, digest):
+        return "qa_approved"
+    return BEFORE_SHARE.get(doc.status, "awaiting_qa")
+
+
+def emails(db, member):
+    """The addresses of the customers' readers: for approvers only, as on the screen that manages their rights."""
+    if member.role not in ("admin", "owner"):
+        return {}
+    if db.get_bind().dialect.name == "postgresql":
+        return dict(db.execute(text("SELECT uid,email FROM amc_acl.recipient_emails(:t)"), {"t": member.tenant_id}).all())
+    return dict(db.execute(select(User.id, User.email).join(PortalGrant, PortalGrant.user_id == User.id).where(PortalGrant.tenant_id == member.tenant_id)).all())
+
+
+def views(db, member, documents):
+    """One row for each document, in the given order. A customer's decision on an earlier version stays readable, marked as not current."""
+    ids = [doc.id for doc in documents]
+    r, e = ClientReview, ReviewEntry
+    # Only one entry of a version can close it. The stored previews stay out of the query.
+    rows = db.execute(select(r.id, r.deliverable_id, r.version, r.digest, r.created_at, r.expires_at, Client.name.label("client"),
+                             e.kind, e.actor_id, e.note, e.created_at.label("decided_at"))
+                      .join(Client, and_(Client.id == r.client_id, Client.tenant_id == r.tenant_id))
+                      .outerjoin(e, and_(e.review_id == r.id, e.kind != "comment"))
+                      .where(r.tenant_id == member.tenant_id, r.deliverable_id.in_(ids)).order_by(r.version)).all()
+    runs = {run.deliverable_id: run for run in db.execute(select(WorkforceRun.id, WorkforceRun.state, WorkforceRun.deliverable_id).where(
+        WorkforceRun.tenant_id == member.tenant_id, WorkforceRun.deliverable_id.in_(ids)))}
+    revisions = {}
+    if member.role in ("admin", "owner"):  # row security shows the audit log to approvers only
+        events = db.execute(select(AuditEvent.subject_id, AuditEvent.details).where(
+            AuditEvent.tenant_id == member.tenant_id, AuditEvent.event == "review.shared", AuditEvent.subject_id.in_([row.id for row in rows])))
+        revisions = {subject: details.get("qa_revision") for subject, details in events}
+    known = emails(db, member)
+    result = []
+    for doc in documents:
+        digest = content_digest(doc.title, doc.content.get("client_preview", ""))
+        versions = [row for row in rows if row.deliverable_id == doc.id]
+        last = versions[-1] if versions else None
+        reached = state(doc, digest, last and last.digest, last and status(last, [last] if last.kind else []))
+        shared = reached in AFTER_SHARE.values()
+
+        def revision(row):
+            # While a document is shared its revision is the shared one; an edit always opens a new revision.
+            return doc.qa_revision if shared and row is last else revisions.get(row.id)
+
+        sent = last and {"review_id": last.id, "version": last.version, "revision": revision(last), "digest": last.digest,
+                         "at": stamp(last.created_at), "expires_at": stamp(as_utc(last.expires_at))}
+        answer = next((row for row in reversed(versions) if row.kind in DECIDED), None)
+        decision = answer and {
+            "kind": answer.kind, "note": answer.note, "at": stamp(answer.decided_at),
+            "by": {"id": answer.actor_id, "email": known.get(answer.actor_id), "client": answer.client},
+            "review_id": answer.id, "version": answer.version, "revision": revision(answer), "digest": answer.digest,
+            "current": shared and answer is last}
+        run = runs.get(doc.id)
+        result.append({
+            "state": reached, "document": {"id": doc.id, "title": doc.title, "campaign_id": doc.campaign_id, "status": doc.status,
+                                           "revision": doc.qa_revision, "digest": digest},
+            "run": run and {"id": run.id, "state": run.state}, "sent": sent, "decision": decision,
+            "returned": {"reason": decision["note"], "last_editor_id": doc.last_editor_id or doc.created_by} if reached == "returned_by_customer" else None})
+    return result
+
+
+def links(db, user, run):
+    """The approved plan and the dispatch receipt of a run. What this reader's role may not read has no approval, or is null."""
+    if run is None or not run.knowledge.get("c3_manifest"):
+        return {"plan": None, "dispatch": None}
+    store = Store(db, user, run.tenant_id, run.client_id, run.brand_id, write=False)
+    plan = None
+    if terms := run.knowledge.get("campaign_commission"):
+        plan = {"id": terms["plan_id"], "revision": terms["revision"], "digest": terms["plan_digest"], "approval": None}
+        for row in campaign_planner.history(store, run.campaign_id):
+            if row["approval"] and all(row[key] == plan[key] for key in ("id", "revision", "digest")):
+                plan = {**{field: row[field] for field in PLAN_FIELDS}, "approval": row["approval"]}
+    receipt = db.scalar(store.query(KnowledgeCommand).filter_by(operation="c3_queue", key="queue:" + run.id))
+    dispatch = receipt and {"receipt_id": receipt.id, "actor": receipt.actor, "at": stamp(receipt.effective_at),
+                            **{key: receipt.result.get(key) for key in ("manifest_digest", "release_digest", "campaign_plan_digest")}}
+    return {"plan": plan, "dispatch": dispatch}
+
+
+def content_links(db, user, view):
+    """The same links for the internal handoff to Content: its recipient got the revision named in the signed commission."""
+    run = db.scalar(select(WorkforceRun).filter_by(tenant_id=view["scope"]["tenant_id"], id=view["provenance"]["run_id"]))
+    signed = view["decision"] if view["work_order"] else None
+    return {**links(db, user, run), "recipient_version": signed and {
+        "kind": "content_commission", "receipt_id": signed["receipt_id"], "at": signed["at"], "recipient_id": signed["recipient_id"],
+        "revision": signed["expected_revision"], "digest": signed["expected_content_digest"]}}
+
+
+def staff(db, user, tenant_id):
+    member = require_tenant(db, user, tenant_id)
+    if member.role == "client_viewer":
+        raise not_found()
+    return member
+
+
+def detail(db, user, member, doc, run):
+    row, = views(db, member, [doc])
+    return {**row, "provenance": {**links(db, user, run), "recipient_version": row["sent"] and {"kind": "customer", **row["sent"]}}}
+
+
+@router.get("/handoffs")
+def handoffs(tenant_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    """Every document that was shared: first those the customer returned, then the last shared. `more` says that the list was cut."""
+    member = staff(db, user, tenant_id)
+    r, e = ClientReview, ReviewEntry
+    newest = select(r.deliverable_id, func.max(r.version).label("version")).where(r.tenant_id == tenant_id).group_by(r.deliverable_id).subquery()
+    returned = and_(Deliverable.status == "shared", e.kind.in_(("rejected", "changes_requested")))
+    rows = db.scalars(select(Deliverable).join(newest, newest.c.deliverable_id == Deliverable.id)
+                      .join(r, and_(r.deliverable_id == newest.c.deliverable_id, r.version == newest.c.version))
+                      .outerjoin(e, and_(e.review_id == r.id, e.kind != "comment")).where(Deliverable.tenant_id == tenant_id)
+                      .order_by(case((returned, 0), else_=1), r.created_at.desc(), r.id).limit(PAGE + 1)).all()
+    return {"items": views(db, member, rows[:PAGE]), "more": len(rows) > PAGE}
+
+
+@router.get("/deliverables/{did}/handoff")
+def document_handoff(tenant_id: str, did: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    member = staff(db, user, tenant_id)
+    doc = db.scalar(select(Deliverable).filter_by(id=did, tenant_id=tenant_id))
+    if doc is None:
+        raise not_found()
+    product_guide_studio.check_document(db, user, doc)
+    return detail(db, user, member, doc, db.scalar(select(WorkforceRun).filter_by(tenant_id=tenant_id, deliverable_id=did)))
+
+
+@router.get("/workforce/runs/{rid}/handoff")
+def run_handoff(tenant_id: str, rid: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    member = staff(db, user, tenant_id)
+    run = db.scalar(select(WorkforceRun).filter_by(tenant_id=tenant_id, id=rid))
+    if run is None:
+        raise not_found()
+    if product_guide_studio.guide.is_run(run):
+        product_guide_studio.check_guide_access(db, user, run)
+    doc = run.deliverable_id and db.scalar(select(Deliverable).filter_by(id=run.deliverable_id, tenant_id=tenant_id))
+    if doc:
+        return detail(db, user, member, doc, run)
+    # Nothing was written yet: the run is where its worker left it.
+    return {"state": run.state, "document": None, "run": {"id": run.id, "state": run.state}, "sent": None, "decision": None, "returned": None,
+            "provenance": {**links(db, user, run), "recipient_version": None}}

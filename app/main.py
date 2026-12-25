@@ -6,18 +6,17 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
-from fastapi.exception_handlers import request_validation_exception_handler
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import FileResponse, JSONResponse
-from fastapi.staticfiles import StaticFiles
+from fastapi.responses import JSONResponse
 from sqlalchemy import select, text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.inspection import inspect
 from sqlalchemy.orm import Session
 
 from .identity_quota import admit
+from .input_rules import gate, refusal
 from .business_knowledge import router as knowledge_router
-from . import c3_boundaries, redaction
+from . import c3_boundaries, http_limits, redaction
 from .c3_evidence_review import router as content_evidence_router
 from .c3_studio_routes import router as studio_router
 from . import product_guide_studio
@@ -34,6 +33,7 @@ from .localization import router as localization_router
 from .service_finance import router as service_finance_router
 from .review_changes import router as review_changes_router
 from .market_observations import router as market_observations_router
+from .owner_overview import router as owner_overview_router
 from .period_report import router as period_report_router
 from .account_owner import router as account_owner_router
 from .discovery_brief import router as discovery_router
@@ -52,6 +52,7 @@ from .billing_balance import router as billing_balance_router
 from .billing_payments import router as billing_payments_router
 from .influence import router as influence_router
 from .influence_execution import router as influence_execution_router
+from .handoff_outcome import router as handoff_outcome_router
 from .landing_mobile import router as landing_mobile_router
 from .production_studios import router as production_studios_router
 from .storyboard_distribution import router as storyboard_distribution_router
@@ -69,9 +70,11 @@ from .revision_qa import content_digest, evaluate
 from .workforce_evidence import RULESET
 from .delivery import router as delivery_router, working_copy
 from .system_guards import audit_entry
+from .audit_seals import listed, router as audit_seals_router
 from .operations import router as operations_router
 from .registry import router as registry_router
 from .workforce import router as workforce_router
+from .model_routing import router as model_routing_router
 from .c3_tasks import router as marketing_task_router
 from .recipients import router as recipients_router, lock_recipient, revoke_pending, preview_link, accept_link
 from .delivery_models import PortalGrant
@@ -96,13 +99,15 @@ async def lifespan(_app: FastAPI):
     yield
 
 
-app = FastAPI(title="AI Marketing Company - Engineering Bootstrap", version="0.1.0", lifespan=lifespan)
+app = FastAPI(title="AI Marketing Company - Engineering Bootstrap", version="0.1.0", lifespan=lifespan,
+              max_body_size=http_limits.MAX_BODY, dependencies=[Depends(http_limits.declared_size), Depends(gate)])
 redaction.install(app)
 app.include_router(identity_router)
 app.include_router(devices_router)
 app.include_router(delivery_router)
 app.include_router(recipients_router)
 app.include_router(workforce_router)
+app.include_router(model_routing_router)
 app.include_router(marketing_task_router)
 app.include_router(registry_router)
 app.include_router(operations_router)
@@ -120,7 +125,9 @@ app.include_router(campaign_planner_router)
 app.include_router(campaign_operations_router)
 app.include_router(service_finance_router)
 app.include_router(review_changes_router)
+app.include_router(handoff_outcome_router)
 app.include_router(period_report_router)
+app.include_router(owner_overview_router)
 app.include_router(account_owner_router)
 app.include_router(discovery_router)
 app.include_router(task_stop_router)
@@ -151,8 +158,10 @@ app.include_router(billing_payments_router)
 app.include_router(influence_router)
 app.include_router(influence_execution_router)
 app.include_router(webhook_manage_router)
-app.include_router(webhook_receive_router)
-app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
+app.include_router(audit_seals_router)
+app.include_router(webhook_receive_router, max_body_size=http_limits.MAX_WEBHOOK)
+screen_files = http_limits.FreshFiles(directory=ROOT / "static")
+app.mount("/static", screen_files, name="static")
 
 
 def data(record: Any) -> dict:
@@ -200,8 +209,8 @@ def workspaces(db: Session, user: User):
 
 
 @app.get("/")
-def homepage():
-    return FileResponse(ROOT / "static" / "index.html")
+async def homepage(request: Request):
+    return await screen_files.get_response("index.html", request.scope)
 
 
 @app.get("/api/health")
@@ -431,7 +440,7 @@ def get_working_deliverable(tenant_id: str, deliverable_id: str, user: User = De
 def create_deliverable(tenant_id: str, body: DeliverableIn, user: User = Depends(current_user), db: Session = Depends(get_db)):
     member(db, user, tenant_id, "editor")
     campaign_of(db, tenant_id, body.campaign_id)
-    reserved = {'studio', 'product_guide', 'qa_claims', 'qa_evidence', 'workforce_run_id', 'source_ids', 'qa_approved_digest', 'qa_revision', 'qa_approved_revision'}
+    reserved = {'studio', 'model_route', 'product_guide', 'qa_claims', 'qa_evidence', 'workforce_run_id', 'source_ids', 'qa_approved_digest', 'qa_revision', 'qa_approved_revision'}
     content = {key: value for key, value in body.content.items() if key not in reserved}
     item = Deliverable(tenant_id=tenant_id, campaign_id=body.campaign_id, title=body.title, content=content, created_by=user.id)
     db.add(item)
@@ -468,7 +477,7 @@ def assess_working_copy(tenant_id: str, deliverable_id: str, user: User = Depend
     product_guide_studio.check_document(db, user, item)
     previous = item.qa_evidence or {}
     report = evaluate(db, item, user.id)
-    if any(previous.get(k) != report.get(k) for k in ("qa_revision", "content_digest", "ruleset_version", "state", "findings", "content_evidence")):
+    if any(previous.get(k) != report.get(k) for k in ("qa_revision", "content_digest", "ruleset_version", "state", "findings", "content_evidence", "hidden_characters")):
         item.qa_approved_revision = None
         item.qa_approved_digest = None
     return done(db, item)
@@ -578,7 +587,7 @@ def audit_events(tenant_id: str, subject_id: str | None = None, offset: int = Qu
     if subject_id:
         query = query.where(AuditEvent.subject_id == subject_id)
     rows = db.scalars(query.order_by(AuditEvent.occurred_at.desc(), AuditEvent.id.desc()).offset(offset).limit(100))
-    return [audit_entry(i) for i in product_guide_studio.readable(db, user, tenant_id, rows, key="subject_id")]
+    return [listed(audit_entry(i)) for i in product_guide_studio.readable(db, user, tenant_id, rows, key="subject_id")]
 
 
 @app.get("/api/catalog/roles")
@@ -590,7 +599,7 @@ def role_catalog(user: User = Depends(current_user)):
 @app.exception_handler(RequestValidationError)
 async def validation_error(request: Request, exc: RequestValidationError):
     if request.scope.get("endpoint") not in (register, login, verify_email, preview_link, accept_link, reauthenticate):
-        return await request_validation_exception_handler(request, exc)
+        return refusal(exc)
     # Validation inputs can contain a password or the entire submitted body.
     errors = [
         {"loc": ["body"], "type": error["type"], "msg": "Invalid authentication input"}

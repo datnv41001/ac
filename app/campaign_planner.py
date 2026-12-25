@@ -80,8 +80,13 @@ def history(store, campaign_id):
     records = store.query(KnowledgeCommand).where(
         KnowledgeCommand.operation.in_(("campaign_plan", "campaign_plan_approve")), KnowledgeCommand.result["campaign_id"].as_string() == campaign_id
     )
+    return revisions(store.db.scalars(records))
+
+
+def revisions(records):
+    """The plan revisions of one campaign from its proposal and approval records, newest first."""
     proposals, approvals, assets = {}, {}, {}
-    for command in store.db.scalars(records):
+    for command in records:
         value = command.result
         if command.operation == "campaign_plan":
             proposals[value["id"]] = value

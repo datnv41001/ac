@@ -233,6 +233,10 @@ function mountStrategyHandoff(parent, api, path, dirty) {
       field(record, 'Brief', view.provenance?.brief_id); field(record, 'Lượt Workforce', view.provenance?.run_id);
       field(record, 'Bản đã duyệt', view.provenance?.final_qa_digest);
       field(record, 'Receipt QA', view.provenance?.qa_receipt); field(record, 'Người QA', view.provenance?.final_reviewer);
+      const from = view.provenance;
+      if (from.plan) field(record, 'Kế hoạch', 'Bản ' + from.plan.revision + (from.plan.approval ? ' · đã duyệt · ' + from.plan.objective : ''));
+      field(record, 'Biên nhận giao việc', from.dispatch?.receipt_id);
+      if (from.recipient_version) field(record, 'Bản người nhận', 'Lần lưu ' + from.recipient_version.revision + ' · ' + from.recipient_version.digest.slice(0, 12));
       field(record, 'Đề xuất vấn đề người mua của Research', view.provenance?.worker_proposals?.research?.buyer_problem);
       field(record, 'Đề xuất định vị của Strategy', view.provenance?.worker_proposals?.strategy?.positioning);
     }

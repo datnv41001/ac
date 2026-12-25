@@ -167,6 +167,9 @@ def test_unreviewed_strategy_document_stays_with_staff(api):
     save(folder, "shared.json", {"http": shared.status_code, "response": shared.json(), "approvals": approvals, **final})
     assert shared.status_code == 201, shared.text()
     review = shared.json()
+    handoff = accepted(api.get(base + "/workforce/runs/" + run["id"] + "/handoff", headers=owner["headers"]))
+    save(folder, "handoff.json", {"response": handoff})
+    assert (handoff["state"], handoff["sent"]["review_id"], handoff["sent"]["revision"]) == ("with_customer", review["id"], final["expected_qa_revision"])
     assert (review["deliverable_id"], review["digest"], review["title"], review["preview"]) == (
         document["id"], final["expected_content_digest"], customer["preview"]["title"], customer["preview"]["body"])
     # The customer now holds exactly one pending review, carrying the digest QA approved; the hand-made and same-title

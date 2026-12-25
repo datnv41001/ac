@@ -24,6 +24,7 @@ from .billing import audit, clock, fetch, staff, stamp
 from .billing_models import BillingCredit, BillingDunningAttempt, BillingDunningPolicy
 from .billing_models import BillingInvoice, BillingPayment, BillingRefund, Subscription
 from .database import get_db
+from .input_rules import INTEGER
 from .models import User, new_id
 from .security import current_user
 
@@ -89,7 +90,7 @@ GATEWAY = AssumedGateway()
 class Payment(BaseModel):
     """One assumed payment of the invoice; the request key makes a request sent again return the same payment."""
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
-    amount_minor: int = Field(gt=0)
+    amount_minor: int = Field(gt=0, le=INTEGER)
     simulated_outcome: Literal["succeeded", "failed"]
     request_key: str = Field(min_length=1, max_length=96)
     note: str = Field(default="", max_length=160)
@@ -98,7 +99,7 @@ class Payment(BaseModel):
 class Refund(BaseModel):
     """One refund of a succeeded payment; the request key makes a request sent again return the same request for a refund."""
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
-    amount_minor: int = Field(gt=0)
+    amount_minor: int = Field(gt=0, le=INTEGER)
     reason: str = Field(min_length=1, max_length=200)
     request_key: str = Field(min_length=1, max_length=96)
 
@@ -108,14 +109,14 @@ class Decision(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     decision: Literal["approve", "reject"]
     note: str = Field(default="", max_length=160)
-    expected_version: int = Field(ge=1)
+    expected_version: int = Field(ge=1, le=INTEGER)
 
 
 class Record(BaseModel):
     """The reference of the money returned, and the version of the request for a refund the caller read."""
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     reference: str = Field(min_length=1, max_length=80)
-    expected_version: int = Field(ge=1)
+    expected_version: int = Field(ge=1, le=INTEGER)
 
 
 class Run(BaseModel):
@@ -129,7 +130,7 @@ class Policy(BaseModel):
     when the tenant has none yet."""
     model_config = ConfigDict(extra="forbid")
     retry_days: list[int] = Field(min_length=3, max_length=3)
-    expected_version: int = Field(ge=0)
+    expected_version: int = Field(ge=0, le=INTEGER)
 
 
 def digest_of(invoice_id, amount_minor, outcome, note):

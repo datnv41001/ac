@@ -1,20 +1,21 @@
 """Bounded C1 command payloads. All foreign IDs in a payload name exact immutable revisions."""
 
-from datetime import datetime, timezone
+from datetime import timezone
 from decimal import Decimal
 import re
 from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, PlainSerializer, StrictInt, field_validator, model_validator
 
+from .input_rules import Stored, Time
 from .measurement_integrity import MeasurementDefinition, statement as measurement_statement, terms as measurement_terms
 from .commercial_scope import CommercialOption, TERRITORY_BY_LABEL, OrderChannel, PaymentOption, ServiceLevel, ORDER_AXES, CONDITION_BY_LABEL
 
-Key = Annotated[str, Field(min_length=1, max_length=96)]
-Name = Annotated[str, Field(min_length=1, max_length=160)]
-Note = Annotated[str, Field(min_length=1, max_length=1800)]
+Key = Annotated[str, Field(min_length=1, max_length=96), Stored]
+Name = Annotated[str, Field(min_length=1, max_length=160), Stored]
+Note = Annotated[str, Field(min_length=1, max_length=1800), Stored]
 Subject = Annotated[str, Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$")]
-Ref = Annotated[str, Field(min_length=36, max_length=36)]
+Ref = Annotated[str, Field(min_length=36, max_length=36), Stored]
 ListNotes = Annotated[list[Name], Field(max_length=12)]
 Amount = Annotated[Decimal, Field(gt=0, max_digits=12, decimal_places=3), PlainSerializer(lambda v: format(v.normalize(), "f"), when_used="json")]
 Money = Annotated[StrictInt, Field(ge=0, le=9_000_000_000_000_000)]
@@ -47,8 +48,8 @@ class Input(BaseModel):
 
 
 class Window(Input):
-    valid_from: datetime | None = None
-    valid_until: datetime | None = None
+    valid_from: Time | None = None
+    valid_until: Time | None = None
 
     @field_validator("valid_from", "valid_until")
     @classmethod
@@ -285,8 +286,8 @@ class Policy(ScopedDeclaration):
 class Availability(ScopedDeclaration):
     placement: Placement
     status: Literal["available", "unavailable", "unknown"]
-    observed_at: datetime
-    valid_until: datetime
+    observed_at: Time
+    valid_until: Time
 
     @model_validator(mode="after")
     def fresh(self):
@@ -351,7 +352,7 @@ class Entry(Input):
 class Source(Window):
     publisher: Name
     document: Name
-    valid_until: datetime
+    valid_until: Time
     entries: Annotated[list[Entry], Field(max_length=12)]
     legacy_text: Note | None = None
 
@@ -377,7 +378,7 @@ class Qualification(Window):
     approver_id: Ref
     category: Literal["comparison", "regulated", "performance", "unclassified"]
     basis: Note
-    valid_until: datetime
+    valid_until: Time
 
 
 TYPES = {

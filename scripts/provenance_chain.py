@@ -17,6 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from app.handoff_outcome import AFTER_SHARE  # noqa: E402
 from app.revision_qa import content_digest  # noqa: E402
 from scripts.fetch_workforce_model import DIGEST  # noqa: E402
 
@@ -104,9 +105,15 @@ def evaluate(facts):
     replaced = ev.get("fields_replaced_by_editor")
     links.append({"id": "delivered_text_traced_to_model", "status": "missing", "left": {"model_fields_replaced_by_editor": replaced},
                   "right": None, "note": "no delivered sentence can be traced to the model when the editor replaced the model's fields"})
-    links.append({"id": "run_state_reflects_result", "status": _same(run["state"], "awaiting_qa"), "left": run["state"], "right": document["status"],
-                  "note": "the run keeps awaiting_qa after its document was approved and shared"})
-    links[-1]["status"] = "missing" if links[-1]["status"] == "verified" else "mismatch"
+    if answer := ev.get("handoff"):
+        # The stored run state stays awaiting_qa by design. What the product answers for the run is compared with the stored decision.
+        sent = answer.get("sent") or {}
+        _link(links, "run_state_reflects_result", [answer.get("state"), (answer.get("document") or {}).get("id"), sent.get("review_id"), sent.get("digest")],
+              [AFTER_SHARE[db.get("entry") or "pending"], document["id"], review["id"], review["digest"]], "GET .../workforce/runs/{rid}/handoff")
+    else:
+        links.append({"id": "run_state_reflects_result", "status": _same(run["state"], "awaiting_qa"), "left": run["state"], "right": document["status"],
+                      "note": "the evidence holds no handoff answer for the run, whose stored state keeps awaiting_qa"})
+        links[-1]["status"] = "missing" if links[-1]["status"] == "verified" else "mismatch"
     links.append({"id": "customer_can_open_plan", "status": "missing", "left": sorted(review.get("plan") or {}), "right": None,
                   "note": "the record names the plan revision; plans are approved by the agency and are not readable by the customer"})
     return links
@@ -121,7 +128,9 @@ def from_evidence(folder):
         edited = json.loads(edited_path.read_text(encoding="utf-8"))["edited"]["groups"]
         produced = after["studio"]["groups"]
         replaced = sum(1 for group, fields in produced.items() for field, value in fields.items() if edited.get(group, {}).get(field) != value)
-    return {"review": {key: shared.get(key) for key in ("id", "deliverable_id", "digest", "version", "plan")}, "run": dict(after["run"]),
+    handoff = folder / "handoff.json"
+    return {"handoff": json.loads(handoff.read_text(encoding="utf-8"))["response"] if handoff.exists() else None,
+            "review": {key: shared.get(key) for key in ("id", "deliverable_id", "digest", "version", "plan")}, "run": dict(after["run"]),
             "plan": dict(after["plan"]), "attempts": after["attempts"], "model": after["model"], "fields_replaced_by_editor": replaced}
 
 
@@ -136,6 +145,7 @@ def from_database(dsn, evidence):
         names = [d.name for d in cur.description]
         row = cur.fetchone()
         review = dict(zip(names, row)) if row else None
+        entry = conn.execute("SELECT kind FROM public.review_entries WHERE review_id=%s AND kind <> 'comment'", (review_id,)).fetchone()
         cur = conn.execute(
             "SELECT d.id, d.status, d.qa_revision, d.qa_approved_revision, d.qa_approved_digest, d.title, d.content->>'client_preview' AS preview,"
             " d.content->>'workforce_run_id' AS run_id, d.qa_evidence FROM public.deliverables d WHERE d.id=%s", (evidence["review"]["deliverable_id"],))
@@ -164,7 +174,7 @@ def from_database(dsn, evidence):
             share = rows[-1][0] if rows else None
         plan = conn.execute("SELECT result FROM public.knowledge_commands WHERE operation='campaign_plan' AND result->>'id'=%s", (plan_id,)).fetchone()
         approval = conn.execute("SELECT result FROM public.knowledge_commands WHERE operation='campaign_plan_approve' AND result->>'id'=%s", (plan_id,)).fetchone()
-    return {"review": review, "document": document, "run": run, "queue": queue, "qa": qa, "share": share,
+    return {"review": review, "entry": entry[0] if entry else None, "document": document, "run": run, "queue": queue, "qa": qa, "share": share,
             "plan": plan[0] if plan else None, "plan_approval": approval[0] if approval else None, "commission": commission[1] if commission else None}
 
 

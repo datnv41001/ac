@@ -1,0 +1,6 @@
+.handoff-row { padding: .75rem 0; border-block-start: 1px solid var(--border, currentColor); overflow-wrap: anywhere; }
+.handoff-row h4 { margin: 0 0 .5rem; }
+.handoff-row p { margin: .35rem 0; }
+.handoff-row .handoff-reason { color: var(--ink); font-weight: 600; white-space: pre-line; }
+.handoff-row details { margin-block-start: .75rem; }
+.handoff-row summary { min-height: 44px; align-content: center; cursor: pointer; }

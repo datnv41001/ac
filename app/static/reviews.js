@@ -311,6 +311,14 @@ function createReviewPanel(root, api, notify) {
           const status=f.status==='needs_evidence'?'Cần bổ sung bằng chứng':'Trùng câu trong nguồn '+f.matching_ids.join(', ');
           el('p',status+' · '+(f.field==='title'?'Tiêu đề':'Nội dung')+' · '+f.claim,evidence);
         }
+        for(const [field,found] of Object.entries(report.hidden_characters || {})){
+          const text=Array.from(field==='title'?doc.title:doc.content.client_preview), shown=found.items.slice(0,3), more=found.total-shown.length;
+          const places=shown.map(i=>{
+            const before=text.slice(Math.max(0,i.position-13),i.position-1).join('').replace(/[\p{Cf}\s]+/gu,' ').trim();
+            return 'vị trí '+i.position+(before?' sau «'+before+'»':'')+' ('+i.name+')';
+          }).join('; ');
+          el('p','Có '+found.total+' ký tự ẩn trong '+(field==='title'?'Tiêu đề':'Nội dung')+', '+places+(more?' và '+more+' chỗ khác':'')+'. Hãy xóa hoặc gõ lại chỗ này.',evidence);
+        }
         el('p','Người QA chịu trách nhiệm kiểm tra nguồn và ngữ cảnh.',evidence);
       }
       const originalTitle=title.value, originalPreview=preview.value;

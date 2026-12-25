@@ -68,6 +68,7 @@
     const response = await fetch(path, {method, signal, headers: {'Content-Type':'application/json', ...(state.token ? {'Authorization':`Bearer ${state.token}`} : {})}, ...(body ? {body: JSON.stringify(body)} : {})});
     const result = await response.json().catch(() => ({}));
     checkAccount(generation);
+    if (response.status === 413) throw Object.assign(new Error('Nội dung gửi lên quá lớn nên hệ thống không nhận. Hãy rút ngắn hoặc chia nhỏ rồi gửi lại.'),{status:413});
     if (response.status === 429) {
       const delay = Number(response.headers.get('Retry-After'));
       throw new Error(Number.isInteger(delay) && delay > 0 ? `Vui lòng thử lại sau ${delay} giây.` : 'Vui lòng thử lại sau.');
@@ -101,6 +102,7 @@
   const billingDesk = createBillingDesk(api);
   const influenceDesk = createInfluenceDesk(api);
   const webhookDesk = createWebhookDesk(api);
+  const ownerOverview = createOwnerOverview(api);
   function restoreCampaignPlan(params,focus=false) {
     const campaign=state.campaigns.find(c=>c.id===params.get('campaign') &&
       (!params.get('brand') || c.brand_id===params.get('brand')));
@@ -130,6 +132,14 @@
   });
   const workforce = createWorkforce($('workforce-panel'),api,msg,(tenant,briefs,runs)=>command.activity(tenant,briefs,runs));
   const portal = createReviewPanel($('review-panel'),api,msg);
+  const handoffDesk = createHandoffDesk($('handoff-desk'),$('handoff-runs'),api,row=>{
+    screens.navigate('reviews');
+    const pick=$('review-panel').querySelector('select[aria-label="Bản làm việc"]');
+    if(!pick || ![...pick.options].some(o=>o.value===row.document.id)){msg('Hãy làm mới workspace rồi mở lại bản cần sửa.',true);return;}
+    pick.closest('details').open=true;
+    pick.value=row.document.id;pick.dispatchEvent(new Event('change'));pick.focus();
+    msg('Khách trả lại phiên bản '+row.decision.version+'. Lý do: '+row.returned.reason);
+  });
   const accessPanel = createRecipientPanel($('recipient-panel'), api, msg, async tenantId => {
     invitation = null;
     document.body.classList.remove('invitation-entry');
@@ -213,7 +223,7 @@
     state.token = token; state.tenantId = tenantId; state.mode = membership.mode; state.email = email;
     portal.setContext({tenant:tenantId,role:membership.role});
     $('operations-panel').classList.add('hidden'); clearOperations();
-    accessPanel.reset(); workforce.reset();
+    accessPanel.reset(); workforce.reset(); handoffDesk.reset();
     state.role = membership.role;
     state.readOnly = ['viewer', 'client_viewer'].includes(membership.role);
     $('workspace-select').value = tenantId;
@@ -432,6 +442,7 @@
     billingDesk.scope(state.tenantId,state.role,state.userId);
     influenceDesk.scope(state.tenantId,state.role,state.readOnly ? [] : state.clients,state.userId,state.readOnly ? [] : state.brands);
     webhookDesk.scope(state.tenantId,state.role,state.userId);
+    ownerOverview.scope(state.tenantId,state.role,state.userId,state.readOnly ? [] : state.clients);
     const campaignStatus = {draft:'Nháp', planned:'Đã lập kế hoạch', active:'Đang triển khai', completed:'Hoàn tất'};
     $('campaigns-list').innerHTML = state.campaigns.length ? state.campaigns.map(c=>{
       const query=new URLSearchParams({brand:c.brand_id,campaign:c.id});
@@ -454,7 +465,7 @@
     overviewRequest++;
     profileRemoved=false;
     screens.reset();
-    command.clear(); knowledge.reset(); workforce.reset(); accessPanel.reset(); portal.setContext(null);
+    command.clear(); knowledge.reset(); workforce.reset(); accessPanel.reset(); portal.setContext(null); handoffDesk.reset();
     state.clients=[]; state.brands=[]; state.campaigns=[];
     render([],[]);
     $('operations-panel').classList.add('hidden');
@@ -510,7 +521,7 @@
         requestedBrand: document.body.dataset.screen==='knowledge' ? screens.params().get('brand') : null,
         organization: state.memberships.find(m => m.tenant_id === tenantId)?.organization_name || '',
         clients, brands
-      }), operations(), refreshWorkforce(tenantId),portal.show(deliverables,campaigns,refresh),
+      }), operations(), refreshWorkforce(tenantId),portal.show(deliverables,campaigns,refresh),handoffDesk.show(tenantId,state.role),
         accessPanel.show(tenantId, state.role, clients, brands, campaigns,membership.organization_name)]);
     } catch (error) {
       if (generation !== workspaceGeneration || sequence !== refreshSequence) return;
@@ -519,7 +530,7 @@
       render([], []);
       command.clear();
       $('operations-panel').classList.add('hidden'); clearOperations();
-      knowledge.reset(); accessPanel.reset(); workforce.reset();
+      knowledge.reset(); accessPanel.reset(); workforce.reset(); handoffDesk.reset();
       $('review-panel').replaceChildren();
       throw error;
     }

@@ -4,7 +4,7 @@ import json
 from datetime import timedelta
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import Field
 from sqlalchemy import select
 
@@ -13,6 +13,7 @@ from . import measurement_integrity, storyboard_runtime, video_storyboard as vid
 from .business_knowledge import resolved
 from .commercial_scope import same_placement
 from .company_objectives import check_company_reference
+from .input_rules import Offset
 from .knowledge_authority import eligible
 from .knowledge_contracts import Amount, Command, Currency, Name, Ref, Target
 from .knowledge_store import Store, aware, canonical, conflict, digest, missing, restrictive, stamp
@@ -185,7 +186,7 @@ def store(workspace, write):
 
 
 @router.get("/choices")
-def choices(kind: Literal["brief", "market", "kpi", "claim", "guidelines"], offset: int = Query(0, ge=0), workspace=Depends(ws.reader)):
+def choices(kind: Literal["brief", "market", "kpi", "claim", "guidelines"], offset: Offset = 0, workspace=Depends(ws.reader)):
     from .claim_desk import display
     s = store(workspace, False)
     size = 30
@@ -286,7 +287,7 @@ def approve_unit(decision: c3_clarification.Decision, workspace=Depends(ws.write
 
 
 @router.get("/clarifications")
-def corrections(workspace_brief_id: Ref | None = None, offset: int = Query(0,ge=0), workspace=Depends(ws.reader)):
+def corrections(workspace_brief_id: Ref | None = None, offset: Offset = 0, workspace=Depends(ws.reader)):
     if workspace_brief_id:
         resolve_brief(workspace, workspace_brief_id)
     return c3_clarification.inbox(store(workspace,False),offset,workspace_brief_id)

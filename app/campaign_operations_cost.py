@@ -21,7 +21,7 @@ def token_totals(attempts):
 
 def inventory(unit):
     attempts = [{k:j.get(k) for k in ("skill","node_id","attempt","model","provider","started_at","finished_at","outcome",
-                                      "input_tokens","output_tokens","estimated_microusd")} for j in unit.get("worker_journal", [])]
+                                      "input_tokens","output_tokens","estimated_microusd")} for j in unit.get("worker_journal", []) if j.get("attempt")]
     missing = []
     if unit["status"] == "requested" or unit.get("run_state") in ("running","queued"):
         missing.append("unfinished_work")

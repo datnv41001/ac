@@ -14,6 +14,7 @@ from fastapi import APIRouter, Depends, Query
 from pydantic import AwareDatetime, BeforeValidator, Field
 
 from .business_knowledge import reader, writer
+from .input_rules import Offset
 from .knowledge_authority import invalid, scoped_references
 from .knowledge_contracts import Input, Key, Name, Note, Ref
 from .knowledge_models import KnowledgeCommand as Record
@@ -24,7 +25,6 @@ from .models import new_id
 router = APIRouter(prefix="/api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/market", tags=["Market intelligence"])
 OBSERVATION, CONCLUSION = "market_observation", "market_conclusion"
 Limit = Annotated[int, Query(ge=1, le=100)]
-Offset = Annotated[int, Query(ge=0, le=100_000)]
 
 
 def _written(value):

@@ -1,0 +1,170 @@
+"""The owner of the business reads one screen and follows a figure to its source (AD-27): three widths, light and dark, by keyboard."""
+import os
+from uuid import uuid4
+
+from playwright.sync_api import expect, sync_playwright
+import pytest
+
+from agency_fixtures import agency, api, create  # noqa: F401
+from browser_c3_content_gate import client, local_api  # noqa: F401 -- file-backed browser database
+from campaign_planner_fixtures import CASES
+from knowledge_fixtures import accepted
+from test_billing_payments import issued_invoice
+from test_claim_desk import reader
+from test_owner_overview import Walk, ago
+
+MARKUP = "<img src=x onerror=document.title='x'> Đợt Tết"
+MEASURE = """() => {const shown=e=>e.getClientRects().length>0, root=document.querySelector('#owner-overview');
+  const bg=e=>{for(;e;e=e.parentElement){const c=getComputedStyle(e).backgroundColor;if(!c.endsWith(', 0)'))return c;}return 'rgb(255,255,255)';};
+  const light=c=>{const [r,g,b]=c.match(/[\\d.]+/g).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4;});return .2126*r+.7152*g+.0722*b;};
+  const ratio=e=>{const a=light(getComputedStyle(e).color),b=light(bg(e));return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);};
+  return {wide:document.documentElement.scrollWidth-document.documentElement.clientWidth,
+    low:[...root.querySelectorAll('a,button,select,summary')].filter(shown).filter(e=>e.getBoundingClientRect().height<43.5).map(e=>e.textContent),
+    pale:[...root.querySelectorAll('h2,h3,p,small,strong,span,b,a,li,summary')].filter(e=>shown(e)&&e.textContent.trim()).filter(e=>ratio(e)<4.5).map(e=>e.textContent)};}"""
+
+
+@pytest.mark.parametrize("api", ["sqlite"], indirect=True)
+def test_the_owner_reads_the_month_and_follows_a_figure_to_its_source(api, agency, monkeypatch):  # noqa: F811
+    walk = Walk(api, agency, CASES[0], monkeypatch)
+    walk.plan()
+    walk.send("approve_spend_lock", walk.approver, expected_digest=walk.lock(10000)["digest"])
+    walk.schedule("search", 8500)
+    walk.run("search")
+    walk.schedule("display", 1000)
+    walk.request("first", ago(seconds=2))
+    walk.serve("first", ago(seconds=1), 500_000)
+    walk.send("delay_work_order", walk.owner, package_id="landing", slip_days=2, reason="Ảnh đến muộn")
+    create(api, walk.base + "/campaigns", walk.owner, {"brand_id": walk.brand, "name": MARKUP, "brief": "Tóm tắt giả lập", "objective": "Mục tiêu giả lập"})
+    editor = reader(api, walk.owner, "editor")
+    walk.request("second", ago(seconds=1))
+    text = create(api, walk.base + "/deliverables", editor, {"campaign_id": walk.cid, "title": "Bài giới thiệu xưởng", "content": {}})
+    accepted(api.post(walk.base + "/deliverables/" + text["id"] + "/submit", headers=editor["headers"]))
+    invoice = issued_invoice(api, walk.base, walk.owner)
+    paid = accepted(api.post(walk.base + "/billing/invoices/" + invoice["id"] + "/payments", headers=walk.owner["headers"],
+                             json={"amount_minor": 1000, "simulated_outcome": "succeeded", "request_key": uuid4().hex}))["payment"]
+    accepted(api.post(walk.base + "/billing/payments/" + paid["id"] + "/refunds", headers=walk.owner["headers"],
+                      json={"amount_minor": 500, "reason": "Trả nhầm", "request_key": uuid4().hex}))
+    with local_api() as origin, sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=os.getenv("AMC_BROWSER_EXECUTABLE") or None)
+        try:
+            def enter(person, route="#/overview", width=1440, theme="light"):
+                page = browser.new_context(viewport={"width": width, "height": 900}, color_scheme=theme).new_page()
+                page.errors = []
+                page.on("pageerror", lambda e: page.errors.append(str(e)))
+                page.goto(origin + "/?workspace=" + walk.owner["tenant"] + route)
+                login = page.locator("#login-form")
+                login.get_by_label("Email").fill(person["email"])
+                login.get_by_label("Mật khẩu").fill(person["password"])
+                login.get_by_role("button").click()
+                expect(page.locator("#workspace")).to_be_visible()
+                expect(page.locator("#workspace")).not_to_have_attribute("data-loading", "true")
+                return page
+
+            def tile(page, name):
+                return page.locator(f"[data-figure={name}]")
+
+            page = enter(walk.owner)
+            page.locator(".sidebar [data-route=owner]").click()
+            expect(page.get_by_role("heading", name="Doanh nghiệp của bạn")).to_be_visible()
+            expect(tile(page, "money").locator("strong")).to_have_text("8.500 đ")
+            expect(tile(page, "money")).to_contain_text("Trần 10.000 đ, đã dùng 8.500 đ, còn 1.500 đ")
+            expect(tile(page, "money")).to_contain_text("4 trên 5 chiến dịch chưa có số liệu")
+            expect(tile(page, "work")).to_contain_text("đang làm")
+            expect(tile(page, "customers").locator("strong")).to_have_text("2 yêu cầu")
+            expect(tile(page, "revenue").locator("strong")).to_have_text("500.000 đ")
+            expect(page.locator("#owner-overview")).to_contain_text("tiền mô phỏng")
+            expect(page.locator("#owner-risks")).to_contain_text("Sắp hết trần chi: đã dùng 85% của 10.000 đ")
+            expect(page.locator("#owner-risks")).to_contain_text("lâu nhất 2 ngày")
+            expect(page.locator("#owner-decisions")).to_contain_text("chưa gồm việc duyệt hồ sơ doanh nghiệp")  # what the list leaves out is said
+            action = page.locator("#owner-decisions li").filter(has_text="«display»")
+            expect(action).to_contain_text("Chờ người khác")  # the owner scheduled it
+
+            # A name with markup stays text; each campaign without a record says so.
+            tile(page, "revenue").locator("summary").focus()
+            page.keyboard.press("Enter")
+            row = tile(page, "revenue").locator("li").filter(has_text="Đợt Tết")
+            expect(row).to_contain_text(MARKUP)
+            expect(row).to_contain_text("Chưa có số liệu")
+            assert page.locator("#owner-overview img").count() == 0
+
+            # An earlier month has no record: no zero is shown. While it loads, what stands below the figures does not move.
+            held = []
+            page.route("**/owner-overview*", lambda route: held.append(route))
+            tile(page, "revenue").locator("summary").click()
+            top = page.locator("#owner-decisions").bounding_box()["y"]
+            page.get_by_label("Tháng", exact=True).select_option(index=5)
+            expect(tile(page, "money").locator("strong")).to_have_text("Đang tải…")
+            assert abs(page.locator("#owner-decisions").bounding_box()["y"] - top) < 1
+            held.pop().continue_()
+            for name in ("money", "work", "customers", "revenue"):
+                expect(tile(page, name).locator("strong")).to_have_text("Chưa có số liệu")
+            assert abs(page.locator("#owner-decisions").bounding_box()["y"] - top) < 1
+            page.unroute("**/owner-overview*")
+            page.get_by_label("Tháng", exact=True).select_option(index=0)
+            expect(tile(page, "money").locator("strong")).to_have_text("8.500 đ")
+            other = next(c["name"] for c in walk.get("/clients") if c["id"] != walk.client)
+            page.get_by_label("Xem số của", exact=True).select_option(label=other)
+            expect(tile(page, "money").locator("strong")).to_have_text("Chưa có số liệu")
+            expect(page.locator("#owner-decisions")).not_to_contain_text("«display»")
+
+            # A failed read says so, shows no figure and can be tried again.
+            page.route("**/owner-overview*", lambda route: route.abort())
+            page.get_by_label("Xem số của", exact=True).select_option(label="Tất cả khách hàng")
+            expect(page.locator("#owner-overview")).to_contain_text("Chưa tải được số liệu")
+            expect(tile(page, "money").locator("strong")).to_have_text("Chưa tải được")
+            page.unroute("**/owner-overview*")
+            page.get_by_role("button", name="Tải lại").click()
+
+            # The approver may decide the action: by keyboard to the place where it is decided.
+            assert page.errors == []
+            theirs = enter(walk.approver, "#/owner")
+            action = theirs.locator("#owner-decisions li").filter(has_text="«display»")
+            expect(action).to_contain_text("Chờ bạn")
+            action.get_by_role("link").focus()
+            theirs.keyboard.press("Enter")
+            expect(theirs.locator("#engine-area-execution")).to_be_focused()
+            expect(theirs.locator("#engine-select")).to_have_value(walk.cid)
+            expect(theirs.locator("#engine-area-execution")).to_contain_text("display")
+            theirs.go_back()
+            expect(tile(theirs, "money").locator("strong")).to_have_text("8.500 đ")
+            # Every kind of link opens the place that shows what it was about.
+            sales, work = "#engine-area-sales", "#engine-area-production"
+            for box, name, place, shown in (
+                    ("[data-figure=money]", "Tiền đã chi", "#engine-area-execution", "search"), ("[data-figure=work]", "Công việc", work, "Tiến độ theo bộ phận"),
+                    ("[data-figure=customers]", "Khách và yêu cầu", sales, "second"), ("[data-figure=revenue]", "Doanh thu", sales, "first"),
+                    ("#owner-risks", "Sắp hết trần chi", "#engine-area-execution", "search"), ("#owner-risks", "việc trễ", work, "Trang đích"),
+                    ("#owner-risks", "hóa đơn thuê bao", "#billing-desk", "Hóa đơn theo kỳ (1)"),
+                    ("#owner-decisions", "Giao người phụ trách cho 1 yêu cầu", sales, "second"),
+                    ("#owner-decisions", "Bài giới thiệu xưởng", "#review-panel", "Bài giới thiệu xưởng"),
+                    ("#owner-decisions", "yêu cầu hoàn tiền", "#billing-desk", "Trả nhầm"),
+                    ("#owner-decisions", "ra bên ngoài", "#actions-list", "proposed")):
+                if box.startswith("["):
+                    theirs.locator(box + " summary").click()
+                row = theirs.locator(box + " li").filter(has=theirs.locator(f"a[aria-label*='{name}'][href*='{walk.cid}'], a[aria-label*='{name}'][href='#/billing']"))
+                row.first.get_by_role("link").click()
+                expect(theirs.locator(place)).to_be_visible()
+                expect(theirs.locator(place)).to_contain_text(shown)
+                theirs.go_back()
+                expect(tile(theirs, "money").locator("strong")).to_have_text("8.500 đ")
+                theirs.locator("#owner-decisions li").first.wait_for()
+            expect(theirs.locator("#owner-decisions li").filter(has_text="ra bên ngoài").first).to_contain_text("Chỉ xem")
+            assert theirs.errors == []
+
+            for width in (1440, 820, 390):
+                for theme in ("light", "dark"):
+                    view = enter(walk.owner, "#/owner", width, theme)
+                    expect(tile(view, "money").locator("strong")).to_have_text("8.500 đ")
+                    tile(view, "money").locator("summary").click()
+                    found = view.evaluate(MEASURE)
+                    assert found == {"wide": 0, "low": [], "pale": []}, (width, theme, found)
+                    if folder := os.getenv("OWNER_SHOTS"):
+                        view.screenshot(path=f"{folder}/owner-{width}-{theme}.png", full_page=True)
+                    view.context.close()
+
+            # An editor has no link to the screen, and the address alone shows nothing.
+            worker = enter(editor, "#/owner")
+            expect(worker.locator(".sidebar [data-route=owner]")).to_be_hidden()
+            expect(worker.locator("#owner-overview")).to_contain_text("Chỉ chủ doanh nghiệp và quản trị viên")
+            assert worker.locator("[data-figure]").count() == 0 and worker.errors == []
+        finally:
+            browser.close()

@@ -11,6 +11,7 @@ database login records nothing, and no member is ever named as the author of a d
 import hashlib
 import hmac
 import json
+import re
 import secrets
 from datetime import datetime, timedelta, timezone
 from typing import Literal
@@ -24,6 +25,7 @@ from starlette.concurrency import run_in_threadpool
 
 from .access import set_context
 from .database import get_db
+from .input_rules import problem
 from .models import AuditEvent, User, new_id, utcnow
 from .security import current_user, require_tenant, sign_actor
 from .webhook_models import WebhookEffect as Effect
@@ -194,7 +196,7 @@ def accept(db, provider, headers, raw):
     """One delivery: (status, answer). Everything that can refuse a delivery runs before the first write, so a refused
     delivery records nothing; the event and its one effect are written in the same transaction."""
     named, timestamp, given = (headers.get(name, "") for name in (ENDPOINT_HEADER, TIMESTAMP_HEADER, SIGNATURE_HEADER))
-    if not named or not timestamp.isdigit() or not given.startswith("sha256="):
+    if not named or not re.fullmatch("[0-9]{1,12}", timestamp) or not given.startswith("sha256="):
         refused()
     # The receiver has no tenant before this read: on PostgreSQL the row policy lets the signed receiver read the one row
     # with that id, and every other reader needs the tenant and a membership.
@@ -213,6 +215,8 @@ def accept(db, provider, headers, raw):
     try:
         delivery = Delivery.model_validate_json(raw)
     except ValueError:
+        not_acceptable()
+    if problem(delivery.model_dump()):
         not_acceptable()
     kind, subject, amount, currency, detail = effect_of(delivery)
     digest = hashlib.sha256(raw).hexdigest()

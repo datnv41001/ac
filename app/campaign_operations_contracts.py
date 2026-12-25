@@ -1,15 +1,16 @@
 """Closed command vocabulary for the local campaign sandbox. Times carry explicit offsets."""
-from datetime import date, datetime
+from datetime import datetime
 from typing import Annotated, Literal
 
-from pydantic import AwareDatetime, Field, field_validator, model_validator
+from pydantic import Field, field_validator, model_validator
 
+from .input_rules import Day, Moment, Stored
 from .knowledge_contracts import Amount, Input, Unit
 
 Id = Annotated[str, Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$")]
 Money = Annotated[int, Field(strict=True, ge=0, le=9_000_000_000_000)]
 Positive = Annotated[int, Field(strict=True, ge=1, le=2_147_483_647)]
-Note = Annotated[str, Field(min_length=1, max_length=480)]
+Note = Annotated[str, Field(min_length=1, max_length=480), Stored]
 Seconds = Annotated[int, Field(strict=True, ge=0, le=604800)]
 
 
@@ -35,7 +36,7 @@ class Schedule(Command):
     expected_revision: Positive
     expected_digest: Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
     cost_vnd: Money
-    due_at: AwareDatetime
+    due_at: Moment
     target: ActionTarget | None = None
 
 
@@ -62,7 +63,7 @@ class Execute(Command):
 
 
 class Observation(Command):
-    occurred_at: AwareDatetime
+    occurred_at: Moment
 
     @field_validator("occurred_at", mode="before")
     @classmethod
@@ -86,7 +87,7 @@ class Appointment(Observation):
     product_id: Id
     unit: Unit
     quantity: Amount
-    requested_for: AwareDatetime
+    requested_for: Moment
     service_scope: Note
     location: Note
     contact_purpose: Literal["appointment_request"]
@@ -98,7 +99,7 @@ class IntakeAppointment(Appointment):
 
     contract: Literal["service-intake/2"]
     quantity: Amount | None
-    requested_for: AwareDatetime | None
+    requested_for: Moment | None
     location: Note | None
 
 
@@ -108,7 +109,7 @@ class AppointmentDecision(Observation):
     expected_revision: Positive
     step: Literal["confirm","assign","reassign","reschedule","complete","cancel","no_show"]
     assignee_id: Id | None = None
-    confirmed_for: AwareDatetime | None = None
+    confirmed_for: Moment | None = None
     feedback: Note | None = None
 
 
@@ -140,7 +141,7 @@ class RFQ(Observation):
     unit: Unit
     quantity: Amount | None = None
     location: Note | None = None
-    required_date: date | None = None
+    required_date: Day | None = None
     contact_purpose: Literal["quote_request", "none"]
     session_id: Id | None = None
     details: CommercialDetails | None = None
@@ -152,7 +153,7 @@ class CompleteRFQ(Command):
     expected_revision: Positive
     quantity: Amount
     location: Note
-    required_date: date
+    required_date: Day
     contact_purpose: Literal["quote_request"]
     details: CommercialDetails | None = None
 
@@ -176,7 +177,7 @@ class Consultation(Observation):
     note: Note
     quantity: Amount | None = None
     location: Note | None = None
-    required_date: date | None = None
+    required_date: Day | None = None
 
 
 class Labor(Command):

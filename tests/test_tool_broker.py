@@ -245,7 +245,7 @@ def test_who_may_decide_and_what_a_decision_is_bound_to(api, agency):
     view = accepted(api.get(desk.root + "/ai-tools", headers=viewer["headers"]))
     assert [(r["role"], sorted(r["tools"]), r["proposed_by"], r["approved_by"]) for r in view["lists"]] == [
         (WRITER, ["campaign_brief"], admin["id"], owner["id"])]
-    assert view["open_proposals"] == [] and set(view["tools"]) == {"approved_facts", "campaign_brief", "campaign_plan", "period_report"}
+    assert view["open_proposals"] == [] and set(view["tools"]) == {"approved_facts", "brand_memory", "campaign_brief", "campaign_plan", "period_report"}
     assert accepted(api.get(other.root + "/ai-tools", headers=owner["headers"]))["lists"] == []
 
 

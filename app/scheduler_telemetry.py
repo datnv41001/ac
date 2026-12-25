@@ -25,8 +25,9 @@ def dispatcher_heartbeat(db, config):
     db.execute(text("select amc_ops.heartbeat('dispatcher',cast(:caps as jsonb))"), {"caps": json.dumps(capabilities(config))})
 
 
-def worker_heartbeat(conn, config):
-    conn.execute("select amc_ops.heartbeat('worker',%s::jsonb)", (json.dumps(capabilities(config)),))
+def worker_heartbeat(conn, config, model_refusal=None):
+    caps = capabilities(config) | ({"model_refusal": model_refusal} if model_refusal else {})
+    conn.execute("select amc_ops.heartbeat('worker',%s::jsonb)", (json.dumps(caps),))
 
 
 def estimate(run, node, parents, caps):

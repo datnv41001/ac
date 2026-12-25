@@ -17,7 +17,7 @@ from .delivery import as_utc
 from .revision_qa import evaluate
 from .registry_adapters import node_request, validate_output
 from .models import AuditEvent, Deliverable, Membership, utcnow
-from .workforce_gateway import Gateway, GatewayError, PROMPT_VERSION, measured_cost, quality, request_body, reserve_tokens
+from .workforce_gateway import GatewayError, PROMPT_VERSION, measured_cost, quality, request_body, reserve_tokens
 from .workforce_models import WorkforceRun
 from .system_guards import receive
 from . import dynamic_plan, landing_qa, product_guide_runtime as guide, workflow_dag, storyboard_runtime
@@ -60,7 +60,7 @@ def close_attempt(run, **updates):
     run.journal = [*run.journal[:-1], {**run.journal[-1], **updates, "finished_at": utcnow().isoformat()}]
 
 
-def claim(db, scope, config, *, run_id=None, node=None, commit=True):
+def claim(db, scope, config, *, run_id=None, node=None, commit=True, route=None):
     now = utcnow()
     q = authorized_queue(db, scope)
     if run_id is not None:
@@ -122,6 +122,7 @@ def claim(db, scope, config, *, run_id=None, node=None, commit=True):
             "started_at": now.isoformat(),
             "outcome": "running",
             "reserved_microusd": reserved,
+            **({"route": route} if route else {}),
         },
     ]
     ident = run.id
@@ -168,7 +169,8 @@ def bounded_call(config, body):
 
 
 def save_checkpoint(db, scope, run, stage, output, node):
-    from . import research_strategy
+    from . import model_routing, research_strategy
+    output = model_routing.labelled(run, output)
     record = {"skill": stage, "output": output, "quality": quality(output, run.knowledge["sources"])}
     if binding := run.knowledge.get("registry"):
         from .registry_qa import assess_role
@@ -223,12 +225,14 @@ def save_checkpoint(db, scope, run, stage, output, node):
             title, preview = draft["title"], draft["body"]
             if len(title) > 160:
                 title = run.knowledge["c3_projection"]["product"]
+        drafted = model_routing.template_skills(run)
         doc = Deliverable(
             tenant_id=run.tenant_id,
             campaign_id=run.campaign_id,
             title=title,
             content={"client_preview": preview, "workforce_run_id": run.id, **({"studio":studio} if studio else {}),
-                     **({"product_guide": edition} if edition else {})},
+                     **({"product_guide": edition} if edition else {}),
+                     **({"model_route": {"template_skills": drafted}} if drafted else {})},
             created_by=scope.operator,
             status="draft" if edition else "submitted",
         )
@@ -263,7 +267,7 @@ def finish(db, scope, config, task, result, error, *, node=None, commit=True):
     if result is not None:
         raw, inputs, outputs = result
         try:
-            if storyboard_runtime.is_run(run) or (guide.is_run(run) and stage == "director"):
+            if config.provider == "deterministic" or storyboard_runtime.is_run(run) or (guide.is_run(run) and stage == "director"):
                 if type(inputs) is not int or type(outputs) is not int or (inputs, outputs) != (0, 0):
                     raise GatewayError("invalid_usage")
                 cost = 0
@@ -340,9 +344,9 @@ def finish(db, scope, config, task, result, error, *, node=None, commit=True):
     return True
 
 
-def process_one(bind, scope, config, call=bounded_call):
+def process_one(bind, scope, config, call=bounded_call, *, run_id=None, route=None):
     with Session(bind) as db:
-        task = claim(db, scope, config)
+        task = claim(db, scope, config, run_id=run_id, route=route)
     if not task:
         return False
     with Session(bind) as db:
@@ -375,13 +379,14 @@ def main():
             or name in {"AMC_MODEL_TIMEOUT", "AMC_LOCAL_MODEL_URL", "AMC_INPUT_RATE_MICROUSD", "AMC_OUTPUT_RATE_MICROUSD"}
         ):
             os.environ.setdefault(name, value)
-    scope, config = Scope.configured(), Gateway.configured()
+    from . import model_routing
+    scope, config, circuit = Scope.configured(), model_routing.configured(), model_routing.Circuit()
     # Load the full model inventory before checking migration readiness.
     from . import delivery_models, knowledge_models, session_state  # noqa: F401
 
     prepare_database(engine, verify_identity=False)
     while True:
-        worked = process_one(engine, scope, config)
+        worked = model_routing.turn(engine, scope, config, circuit)
         if args.once:
             break
         if not worked:

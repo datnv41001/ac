@@ -9,8 +9,9 @@ from datetime import datetime, timedelta, timezone
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends
-from pydantic import AfterValidator, AwareDatetime, Field
+from pydantic import AfterValidator, Field
 
+from . import input_rules
 from .business_knowledge import reader, writer
 from .campaign_operations_contracts import Id
 from .knowledge_contracts import Input, Key, Ref
@@ -84,7 +85,7 @@ def classify(text):
 
 Line = Annotated[str, Field(min_length=1, max_length=160, pattern=r"^[^\x00-\x1f\x7f]+$")]
 Page = Annotated[Line, AfterValidator(lambda name: unicodedata.normalize("NFC", name))]
-Moment = Annotated[AwareDatetime, Field(ge=datetime(2000, 1, 1, tzinfo=timezone.utc), lt=datetime(2100, 1, 1, tzinfo=timezone.utc))]
+Moment = Annotated[input_rules.Moment, Field(ge=datetime(2000, 1, 1, tzinfo=timezone.utc), lt=datetime(2100, 1, 1, tzinfo=timezone.utc))]
 Revision = Annotated[int, Field(strict=True, ge=0)]
 Channel = Literal["facebook", "instagram", "tiktok", "youtube", "zalo", "linkedin", "forum"]
 

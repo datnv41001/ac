@@ -3,13 +3,14 @@
 from datetime import datetime, timezone
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from fastapi import APIRouter, Depends, HTTPException, Path, Query, Request
 from pydantic import Field, model_validator
 from sqlalchemy import or_, select, text
 from sqlalchemy.exc import DBAPIError
 
 from . import brief_knowledge
 from .database import get_db
+from .input_rules import INTEGER
 from .knowledge_contracts import Input, Key, Name, Ref
 from .knowledge_store import canonical, conflict, digest, missing, signed_document, stamp
 from .models import Brand, Client, new_id
@@ -231,7 +232,7 @@ def update_company(body: SharedPatch, s=Depends(writer)):
 
 @router.get("/business-profile/revisions/{revision}")
 @router.get(BRAND + "/overrides/revisions/{revision}")
-def profile_revision(revision: int, s=Depends(reader)):
+def profile_revision(revision: Annotated[int, Path(le=INTEGER)], s=Depends(reader)):
     kind = "brand" if s.brand else "company"
     row = s.db.scalar(s.rows.filter_by(scope=s.brand or "company", kind=kind, revision=revision))
     if not row:

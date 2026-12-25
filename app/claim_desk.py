@@ -10,10 +10,12 @@ from sqlalchemy import select, text
 from migrations.claim_display import rule
 from . import knowledge_models as m
 from .business_knowledge import history, impact, reader, writer
+from .input_rules import Offset
 from .knowledge_authority import check_assertion, new_revision, scoped_references, sqlite_instant
 from .knowledge_contracts import Assertion, Command, Name, Ref, RevisionIn, Subject, Window, approval_category
 from .knowledge_store import conflict, missing, stamp
 from .models import Membership
+from .text_search import matches
 
 
 router = APIRouter(prefix="/api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/knowledge/claim-desk", tags=["source and claim review"])
@@ -99,7 +101,7 @@ def page(s, kind, offset, count):
 
 
 @router.get("", dependencies=[Depends(no_cache)])
-def board(claim_offset: int = Query(0, ge=0), source_offset: int = Query(0, ge=0), s=Depends(reader)):
+def board(claim_offset: Offset = 0, source_offset: Offset = 0, s=Depends(reader)):
     claims, more_claims = page(s, "claim", claim_offset, 20)
     sources, more_sources = page(s, "source", source_offset, 20)
     return {
@@ -137,7 +139,7 @@ def source(source_id: str, s=Depends(reader)):
 
 
 @router.get("/qualifications", dependencies=[Depends(no_cache)])
-def qualifications(offset: int = Query(0, ge=0), s=Depends(reader)):
+def qualifications(offset: Offset = 0, s=Depends(reader)):
     if not s.approver:
         missing()
     items, more = page(s, "qualification", offset, 30)
@@ -159,7 +161,7 @@ def placements(term: str = Query("", max_length=100), s=Depends(reader)):
     for name, kinds in (("products", ("product", "service")), ("variants", ("variant",)), ("markets", ("market",))):
         query = s.query(m.KnowledgeRevision).where(m.KnowledgeRevision.kind.in_(kinds))
         if term:
-            query = query.where(m.KnowledgeRevision.data["name"].as_string().icontains(term, autoescape=True))
+            query = query.where(matches(s.db, query, [m.KnowledgeRevision.data["name"].as_string()], term))
         rows = s.db.scalars(query.order_by(m.KnowledgeRevision.created_at.desc(), m.KnowledgeRevision.id).limit(51)).all()
         result[name] = [
             dict(id=row.id, label=f"{row.data['name']} · bản {row.revision}", product=row.data.get("product"), locales=row.data.get("locales", []))

@@ -4,7 +4,7 @@ double a spend, a posting, a mail or an invoice even for a writer that bypasses 
 
 from datetime import datetime
 
-from sqlalchemy import (CheckConstraint, DateTime, ForeignKeyConstraint, Index, Integer, JSON, String, UniqueConstraint, event)
+from sqlalchemy import (BigInteger, CheckConstraint, DateTime, ForeignKeyConstraint, Index, JSON, String, UniqueConstraint, event)
 from sqlalchemy.orm import Mapped, mapped_column
 
 from .database import Base
@@ -71,7 +71,7 @@ class WebhookEffect(Base):
     event_id: Mapped[str] = mapped_column(String(36))
     kind: Mapped[str] = mapped_column(String(16))
     subject: Mapped[str] = mapped_column(String(200))
-    amount: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    amount: Mapped[int | None] = mapped_column(BigInteger, nullable=True)
     currency: Mapped[str | None] = mapped_column(String(3), nullable=True)
     detail: Mapped[dict] = mapped_column(JSON)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))

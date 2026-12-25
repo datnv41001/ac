@@ -11,8 +11,8 @@ from sqlalchemy.orm import Session
 
 from .registry_adapters import resolve
 
-from . import node_attempts, scheduler_telemetry
-from .workforce_gateway import Gateway, GatewayError, measured_cost
+from . import model_routing, node_attempts, scheduler_telemetry
+from .workforce_gateway import GatewayError, measured_cost
 from .workforce_models import WorkforceRun
 from .workflow_dag import node_for_slot
 from .workforce_worker import Scope, authorized_queue, claim, finish
@@ -30,6 +30,7 @@ def dispatch(bind, config):
     with Session(bind) as db, db.begin():
         lock_scheduler(db)
         candidates = query(db, "select * from amc_ops.candidates()").mappings().all()
+        waiting = {}
         for route in candidates:
             scope = Scope(*(route[k] for k in ("tenant", "client", "brand", "campaign", "operator")))
             with db.begin_nested() as change:
@@ -59,6 +60,11 @@ def dispatch(bind, config):
                 if not offer:
                     continue
                 token, body, hold = offer.token, offer.body, offer.hold
+                if "local_adapter" not in body and (why := model_routing.pool_refusal(db, route["worker"])):
+                    change.rollback()  # no attempt is used; another worker may still take the run
+                    db.expire_all()  # the claim lives on in the loaded run otherwise
+                    waiting[route["run"]] = scope, why, route["step"]
+                    continue
                 if contract:
                     # Receipt, revoke and checkpoint take this same scheduler lock.
                     exposure = query(db, """select coalesce(sum(l.held+l.spent),0)
@@ -109,6 +115,9 @@ def dispatch(bind, config):
                 )
                 query(db, "update amc_ops.agencies set served=nextval('amc_ops.turn') where tenant=:t", t=scope.tenant)
                 return True
+        for rid, (scope, why, step) in waiting.items():
+            with db.begin_nested():  # the rollback above took the actor back; a new savepoint sets it again
+                model_routing.pool_wait(db, scope, rid, why, step)
     return False
 
 
@@ -227,7 +236,7 @@ def main():
     from . import delivery_models, knowledge_models, session_state  # noqa: F401 - load ORM relationships without user signing keys
 
     bind = create_engine(os.environ["AMC_DISPATCH_URL"], pool_pre_ping=True)
-    config = Gateway.configured()
+    config = model_routing.configured()
     if config.provider != "local":
         raise ValueError("Pool supports local inference only")
     next_heartbeat = 0.0

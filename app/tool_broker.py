@@ -23,7 +23,7 @@ from pydantic import Field, ValidationError, model_validator
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from . import discovery_brief
+from . import brand_memory, discovery_brief
 from .business_knowledge import resolved
 from .c3_tasks import Line
 from .campaign_operations_contracts import Id
@@ -47,6 +47,7 @@ SERVER = {WIRE + "serverInfo": {"name": "amc-tools", "version": "1"}}
 HINTS = {"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False}
 PLAN = ("id", "revision", "digest", "objective", "target_outcome", "audience", "product", "buyer_action", "locale", "channels", "duration_days",
         "budget_vnd", "budget_scope", "work_packages", "commercial_facts", "measurement_plan", "research_gaps")
+LESSON = ("item_id", "revision", "digest", "kind", "text", "why", "source", "valid_until", "offered_because")
 Digest = Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")]
 Month = Annotated[str, Field(pattern=r"^20[0-9]{2}-(0[1-9]|1[0-2])$")]
 
@@ -85,6 +86,11 @@ def _facts(store, user, args):
     return {"facts": facts, "left_out": left_out, "next_offset": args.offset + args.limit if len(rows) > args.limit else None}
 
 
+def _memory(store, user, args):
+    found = brand_memory.for_work(store.scope["tenant_id"], args.campaign_id, user, store.db)
+    return {"lessons": [{key: item[key] for key in LESSON} for item in found["items"]], "more": found["more"]}
+
+
 def _plan(store, user, args):
     if not store.approver:  # plans are restricted rows: without this an editor would read that no plan exists
         missing()
@@ -101,6 +107,8 @@ TOOLS = {
     "approved_facts": ("Approved facts", "Public claims of the brand that are approved and in force now, with their qualifiers. "
                        "Use the wording and its qualifiers together. left_out counts claims that are not in force, or whose evidence the person "
                        "behind this invocation may not read.", FactsIn, _facts),
+    "brand_memory": ("Brand memory", "What earlier work of the brand taught and a second person approved: decisions, corrections and preferences, each "
+                     "with its reason, source and end date. A lesson never replaces an approved fact.", OfCampaign, _memory),
     "campaign_brief": ("Campaign brief", "Name, objective and brief of the campaign, and the answers of its discovery.", OfCampaign, _brief),
     "campaign_plan": ("Approved campaign plan", "The approved plan: outcome, audience, channels, budget in VND, tasks and measurement.", OfCampaign, _plan),
     "period_report": ("Period report", "Money receipts of the campaign by calendar month in VND, from from_month to to_month (YYYY-MM).", MonthsIn, _report),

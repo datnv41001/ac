@@ -9,7 +9,7 @@ exists nowhere."""
 
 import hashlib
 import json
-from datetime import datetime, timezone
+from datetime import timezone
 
 from fastapi import APIRouter, Depends, HTTPException, Response
 from pydantic import BaseModel, ConfigDict, Field, field_validator
@@ -27,6 +27,7 @@ from .billing_models import BillingTaxRate as Rate
 from .billing_models import SubscriptionPeriod as Period
 from .billing_payments import REFUSALS, reconcile, stop_attempts
 from .database import get_db
+from .input_rules import Time
 from .models import User, new_id
 from .security import current_user
 
@@ -42,7 +43,7 @@ class TaxRate(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     name: str = Field(min_length=1, max_length=80)
     rate_per_mille: int = Field(ge=0, le=1000)
-    effective_from: datetime
+    effective_from: Time
     request_key: str = Field(min_length=8, max_length=96)
 
     @field_validator("effective_from")

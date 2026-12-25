@@ -432,7 +432,11 @@ def _present_decision(view, receipt):
 
 @router.get("/content-handoff")
 def inspect(tenant_id: str, did: str, user: User = Depends(current_user), db=Depends(get_db)):
-    return _decide(tenant_id, did, user, db, None)
+    from .handoff_outcome import content_links
+    view = _decide(tenant_id, did, user, db, None)
+    if view["provenance"]:  # empty for everybody who may not read where the work came from
+        view["provenance"] = {**view["provenance"], **content_links(db, user, view)}
+    return view
 
 
 @router.post("/content-handoff")

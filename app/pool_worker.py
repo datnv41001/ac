@@ -7,7 +7,8 @@ import psycopg
 from psycopg.types.json import Jsonb
 
 from migrations.runtime_bundle import reviewed_runtime
-from .workforce_gateway import Gateway, GatewayError
+from . import model_routing
+from .workforce_gateway import GatewayError
 from .workforce_worker import bounded_call
 from .scheduler_telemetry import worker_heartbeat
 
@@ -42,23 +43,27 @@ def main():
     # code before advertising readiness or collecting the first lease.
     if not reviewed_runtime():
         raise RuntimeError("Unrecognized registry runtime; worker has not registered for offers")
-    config = Gateway.configured()
+    config, circuit = model_routing.configured(), model_routing.Circuit()
     if config.provider != "local":
         raise ValueError("Pool supports local inference only")
     with psycopg.connect(os.environ["AMC_POOL_DSN"], autocommit=True) as conn:
         next_heartbeat = 0.0
         while True:
             if time.monotonic() >= next_heartbeat:
-                worker_heartbeat(conn,config)
+                # The dispatcher offers no model work while the model is refused.
+                worker_heartbeat(conn,config,circuit.refuse(config))
                 next_heartbeat = time.monotonic()+3
             job = take(conn)
             if job is None:
                 time.sleep(0.5)
                 continue
             try:
-                result = run_job(config, job["body"])
+                result = (run_job if "local_adapter" in job["body"] else circuit.watch(run_job))(config, job["body"])
             except GatewayError as exc:
-                report(conn, job, result=exc.usage, error=str(exc))
+                # The mailbox knows a finite list of errors. The refusal itself is in the next heartbeat.
+                error = "provider_process" if str(exc) == model_routing.ADDRESS else str(exc)
+                report(conn, job, result=exc.usage, error=error)
+                next_heartbeat = 0.0
             else:
                 report(conn, job, result=result)
 

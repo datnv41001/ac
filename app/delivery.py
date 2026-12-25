@@ -5,7 +5,7 @@ from typing import Literal
 from uuid import uuid4
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import and_, select, text, tuple_
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
@@ -13,6 +13,7 @@ from sqlalchemy.orm import Session
 from .revision_qa import content_digest, evaluate
 from .workforce_evidence import RULESET
 from .database import get_db
+from .input_rules import Moment
 from .delivery_models import ClientReview, PortalGrant, ReviewEntry
 from .models import AuditEvent, Brand, Campaign, Deliverable, Membership, User, utcnow
 from .security import current_user, require_tenant
@@ -30,7 +31,7 @@ class Edit(Input):
 
 
 class Share(Input):
-    expires_at: AwareDatetime
+    expires_at: Moment
     expected_qa_revision: int | None = Field(default=None, ge=1, strict=True)
     expected_content_digest: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
 

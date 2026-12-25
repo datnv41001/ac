@@ -8,6 +8,7 @@ x-pool-worker: &pool-worker
       condition: service_completed_successfully
   environment: &model-settings
     AMC_LOCAL_MODEL_URL: http://model:8080/v1
+    AMC_WORKFORCE_CONTAINER_HOST: model
     AMC_WORKFORCE_PROVIDER: local
     AMC_WORKFORCE_MODEL: amc-local
     AMC_MODEL_TIMEOUT: "180"

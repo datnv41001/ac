@@ -53,6 +53,10 @@
   <script src="/static/reviews.js" defer></script>
   <link rel="stylesheet" href="/static/review-evidence.css">
   <link rel="stylesheet" href="/static/workspace-focus.css">
+  <link rel="stylesheet" href="/static/owner-overview.css">
+  <script src="/static/owner-overview.js" defer></script>
+  <link rel="stylesheet" href="/static/handoff-desk.css">
+  <script src="/static/handoff-desk.js" defer></script>
   <script src="/static/app.js" defer></script>
 </head>
 <body>
@@ -64,6 +68,7 @@
       <nav aria-label="Điều hướng chính">
         <a class="nav guest-nav" href="#auth"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#profile"/></svg><span>Tài khoản AMC</span></a>
         <a href="#/overview" data-route="overview" class="nav staff-nav" aria-label="Tổng quan" title="Tổng quan"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#grid"/></svg><span>Tổng quan</span></a>
+        <a href="#/owner" data-route="owner" class="nav owner-nav" aria-label="Cho chủ doanh nghiệp" title="Cho chủ doanh nghiệp"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#home"/></svg><span>Cho chủ doanh nghiệp</span></a>
         <a id="knowledge-nav" href="#/knowledge" data-route="knowledge" class="nav hidden staff-nav" aria-label="Hồ sơ doanh nghiệp" title="Hồ sơ doanh nghiệp"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#book"/></svg><span>Hồ sơ doanh nghiệp</span></a>
         <a href="#/campaigns" data-route="campaigns" class="nav staff-nav" aria-label="Chiến dịch" title="Chiến dịch"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#campaign"/></svg><span>Chiến dịch</span></a>
         <a href="#/workforce" data-route="workforce" class="nav workforce-nav" aria-label="Đội ngũ AI" title="Đội ngũ AI"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#team"/></svg><span>Đội ngũ AI</span></a>
@@ -169,12 +174,14 @@
           <div id="knowledge-content"></div>
           <details id="catalog-drawer"><summary>Danh mục, điều khoản và mục tiêu</summary><section id="catalog-pane" aria-label="Danh mục Marketing"></section></details>
         </section>
+        <section id="owner-overview" data-screen="owner" aria-label="Doanh nghiệp của bạn" hidden></section>
         <section id="operations-panel" data-screen="operations" class="panel hidden" aria-labelledby="operations-title">
           <header class="management-head"><h2 id="operations-title">Điều hành agency</h2><button type="button" id="operations-refresh" class="secondary">Cập nhật số liệu</button></header>
           <p id="operations-month" role="status"></p><dl id="operations-values"></dl>
           <details id="operations-detail" hidden><summary>Chi tiết xử lý của AI</summary><dl id="operations-diagnostics"></dl></details>
         </section>
         <section id="workforce-panel" data-screen="workforce" aria-label="Brief Marketing và tiến độ"></section>
+        <section id="handoff-runs" data-screen="workforce" class="panel" aria-labelledby="handoff-runs-title" hidden></section>
         <section data-screen="account" id="recipient-panel" aria-label="Quyền khách hàng"></section>
         <section id="review-panel" data-screen="reviews" class="panel"></section>
         <section id="support-desk" data-screen="support" class="panel" aria-labelledby="support-title" hidden>
@@ -361,6 +368,7 @@
         </section>
         <div data-screen="deliverables" class="section-head"><div><h2>Bản giao</h2></div></div>
         <div data-screen="deliverables" class="delivery-layout"><section class="panel"><h3>Tài liệu bàn giao</h3><div id="deliverables-list" class="empty">Chưa có tài liệu.</div></section><section class="panel"><h3>Yêu cầu thực thi bên ngoài</h3><div id="actions-list" class="empty">Chưa có yêu cầu hành động.</div><details><summary>Phạm vi thực thi</summary><p>Đăng bài, gửi email và thay đổi ngân sách cần được duyệt. Gọi API thực tế chưa được bật.</p></details></section></div>
+        <section id="handoff-desk" data-screen="deliverables" class="panel" aria-labelledby="handoff-desk-title" hidden></section>
       </section>
       <section id="onboarding" data-screen="account" class="section-panel hidden">
         <h3 id="entry-title">Tài khoản của bạn</h3>

@@ -5,6 +5,8 @@ the digest of a draft cannot take: half a surrogate pair, a NUL character, NaN o
 stops the worker instead of using up one attempt. HTML inside a text field is text and stays as written: the API answers JSON, the
 screens set textContent, and the landing page escapes every value.
 
+Before that it refuses an address that is not loopback, see `model_routing`: every reply of the product comes through here.
+
 Audit log: PostgreSQL gives the runtime login SELECT and INSERT on audit_events and nothing else. The triggers give a SQLite file the
 same rule. They need no migration: SQLite creates them at every start."""
 
@@ -23,6 +25,9 @@ NUL = re.compile(r"(?<!\\)(?:\\\\)*\\u0000")  # the escape itself, not a written
 
 def receive(config, body):
     """One reply of the model with its usage, or a GatewayError; the usage of a refused reply is kept."""
+    from .model_routing import address_refusal
+    if refused := address_refusal(config):
+        raise GatewayError(refused)
     usage = None
     try:
         raw, inputs, outputs = infer(config, body)

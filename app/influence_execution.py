@@ -14,16 +14,17 @@ they are read. The product sends nothing, signs nothing and pays nothing."""
 import hashlib
 import json
 import re
-from datetime import date, timezone
+from datetime import timezone
 from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 from sqlalchemy import func, select, text
 from sqlalchemy.exc import DBAPIError, IntegrityError
 from sqlalchemy.orm import Session
 
 from .database import get_db
+from .input_rules import Day, Moment
 from .influence import HEX, audit, clock, fetch, stamp
 from .influence_execution_models import FINAL, STEPS
 from .influence_execution_models import InfluenceDecision as Decision
@@ -827,7 +828,7 @@ class AddTask(BaseModel):
     charge is a staff member of the tenant. The request key makes a request sent twice one task."""
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     title: str = Field(min_length=1, max_length=160)
-    deadline: AwareDatetime
+    deadline: Moment
     assignee_id: str = Field(min_length=36, max_length=36)
     request_key: str = Field(min_length=8, max_length=96)
 
@@ -994,13 +995,13 @@ class OutcomeBody(BaseModel):
     prospect_id: str | None = Field(default=None, min_length=36, max_length=36)
     draft_id: str | None = Field(default=None, min_length=36, max_length=36)
     post_address: str = Field(min_length=1, max_length=240)
-    posted_on: date
+    posted_on: Day
     reach: int = Field(ge=0, le=1_000_000_000_000)
     views: int = Field(ge=0, le=1_000_000_000_000)
     interactions: int = Field(ge=0, le=1_000_000_000_000)
     reposts: int = Field(ge=0, le=1_000_000_000_000)
     source: str = Field(min_length=1, max_length=160)
-    source_date: date
+    source_date: Day
     request_key: str = Field(min_length=8, max_length=96)
 
     @model_validator(mode="after")

@@ -119,6 +119,31 @@ function createWorkforce(root, api, notify, onActivity=()=>{}) {
       if(item.retry_at)node(row,'p','Có thể thử lại từ '+new Date(item.retry_at).toLocaleString());
     }
   }
+  const routeReasons={model_unreachable:'mô hình AI không trả lời',model_not_served:'máy chủ không chạy đúng mô hình đã duyệt',
+    model_failing:'mô hình AI đang lỗi',address_not_loopback:'địa chỉ mô hình không nằm trên máy này'};
+  function showRoute(info, tenant, base, run, role, reload) {
+    const route=run.model_route;
+    if(!route)return;
+    if(route.template_skills.length)
+      node(info,'p','Soạn theo mẫu từ brief, không dùng mô hình AI: '+route.template_skills.map(s=>labels[s]||s).join(', ')
+        +'. Lý do: '+route.template_why.map(why=>routeReasons[why]||why).join('; ')+'. Hãy đọc và bổ sung trước khi duyệt.');
+    if(route.waiting)
+      node(info,'p','Đang chờ: '+(routeReasons[route.waiting]||route.waiting)+'. Việc tự chạy tiếp khi mô hình sẵn sàng và không mất lượt xử lý nào.');
+    if(!route.template_path || !['queued','running'].includes(run.state))return;
+    const allowed=route.policy.when_unavailable==='deterministic', known={expected_revision:route.policy.revision,expected_digest:route.policy.digest};
+    const applied=(route.pinned?.digest||null)===(route.policy.revision?route.policy.digest:null);
+    node(info,'p','Khi mô hình không sẵn sàng, thương hiệu này '+(allowed?'cho phép soạn theo mẫu.':'chờ mô hình.')
+      +(applied?'':' Việc này vẫn theo quyết định cũ cho đến khi một biên tập viên áp dụng quyết định mới.'));
+    if(['owner','admin'].includes(role)) {
+      const key=crypto.randomUUID();
+      action(info,allowed?'Chuyển sang chờ mô hình':'Cho phép soạn theo mẫu khi mô hình không sẵn sàng',async()=>{
+        await api('/api/tenants/'+encodeURIComponent(tenant)+'/clients/'+encodeURIComponent(route.client_id)+'/brands/'+encodeURIComponent(route.brand_id)+'/model-routing',
+          'POST',{key,when_unavailable:allowed?'wait':'deterministic',...known});
+        await reload();
+      });
+    } else if(role==='editor' && !applied && run.state==='queued')
+      action(info,'Áp dụng quyết định mới cho việc này',async()=>{await api(base+'/runs/'+encodeURIComponent(run.id)+'/model-routing','POST',known);await reload();});
+  }
   const states={queued:'Đang chờ worker',running:'Đang xử lý',failed:'Đã dừng',awaiting_qa:'Đã chuyển sang QA'};
   const assetNames={research_notes:'Ghi chú nghiên cứu',strategy_decisions:'Quyết định chiến lược',buyer_copy:'Nội dung trang dành cho người mua',
     seo_fields:'Nội dung SEO',evidence_report:'Nguồn cho từng dữ kiện',measurement_plan:'Kế hoạch đo lường',customer_preview:'Bản xem trước cho khách'};
@@ -306,7 +331,7 @@ function createWorkforce(root, api, notify, onActivity=()=>{}) {
         node(row,'p',r.done+'/'+r.skills.length+' bước · '+(r.workflow==='diamond-v1'?'Director → Research → Strategy → (Content + SEO) → Join':r.skills.map(s=>labels[s]).join(' → ')));
         const info=node(row,'div');action(row,'Xem kết quả và chi phí',async()=>{
           const v=await api(base+'/runs/'+r.id);if(ticket!==revision)return;
-          info.replaceChildren();node(info,'p',v.journal.length+' lượt xử lý · Chi phí đã tính hoặc giữ chỗ: '+(v.reserved_microusd/1000000).toFixed(6)+' USD');
+          info.replaceChildren();node(info,'p',v.journal.filter(j=>!['waiting','routing_policy'].includes(j.outcome)).length+' lượt xử lý · Chi phí đã tính hoặc giữ chỗ: '+(v.reserved_microusd/1000000).toFixed(6)+' USD');
           if(v.registry?.status==='legacy_v13')node(info,'p','Lịch sử thực thi · legacy_v13');
           if(v.graph)showGraph(info,v.graph);
           if(v.graph && ['owner','admin'].includes(role)){
@@ -317,6 +342,7 @@ function createWorkforce(root, api, notify, onActivity=()=>{}) {
             });
           }
           if(v.last_error)node(info,'p',v.last_error==='recipient_revoked'?'Đã hủy do thu hồi quyền của người giao brief.':'Lỗi: '+v.last_error);
+          showRoute(info,tenant,base,v,role,reload);
           if(v.product_guide_studio)mountProductGuide(info,api,'/api/tenants/'+encodeURIComponent(tenant)+'/deliverables/'+encodeURIComponent(v.deliverable_id));
             if(v.marketing_provenance)attachMarketingProvenance(info,v.marketing_provenance,api,()=>ticket===revision);
             let checkpointHost=info;

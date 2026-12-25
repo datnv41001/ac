@@ -8,7 +8,7 @@ keep the invariants for raw SQL too; SQLite repeats those checks here, where one
 Refusals are in Vietnamese; a client contact and a user of another tenant are refused as for an id that exists nowhere."""
 
 import hashlib
-from datetime import datetime, timedelta, timezone
+from datetime import timedelta, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, Response
 from pydantic import BaseModel, ConfigDict, Field, field_validator
@@ -23,6 +23,7 @@ from .billing_models import BillingInvoice as Invoice
 from .billing_models import BillingPlan
 from .billing_payments import covered_of
 from .database import get_db
+from .input_rules import INTEGER, Time
 from .models import User, new_id
 from .security import current_user
 
@@ -42,10 +43,10 @@ class Credit(BaseModel):
     """One row of the ledger of the tenant; the request key makes a request sent again return the same row."""
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     kind: str = Field(pattern="^(grant|use|expire)$")
-    amount_minor: int = Field(gt=0)
+    amount_minor: int = Field(gt=0, le=INTEGER)
     invoice_id: str | None = None
     credit_id: str | None = None
-    expires_at: datetime | None = None
+    expires_at: Time | None = None
     note: str = Field(default="", max_length=160)
     request_key: str = Field(min_length=8, max_length=96)
 

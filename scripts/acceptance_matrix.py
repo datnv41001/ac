@@ -637,10 +637,14 @@ ITEM_LINKS = {
         "reason": "Vế kiểm có ba phép thử: worker từ chối scope sai ở tầng xử lý và RLS ẩn run/brief với scope khác; vế từ chối có ba phép thử trả 404 cho manifest, brief của tenant/workspace khác và khẳng định không để lại dòng hay kế hoạch nào.",
     },
     ("invocation", "công cụ được phép"): {
-        "level": "chưa có",
+        "level": "có",
         "tests": [
+            "tests/test_tool_broker.py::test_an_invocation_calls_only_the_approved_tools_of_its_role_and_every_call_is_recorded",
+            "tests/test_tool_broker.py::test_the_address_of_another_tenant_or_invocation_is_refused_and_recorded_at_home",
+            "tests/test_tool_broker.py::test_a_changed_withdrawn_or_expired_list_closes_its_invocations",
+            "tests/test_tool_broker.py::test_a_workflow_contract_still_takes_no_tool",
         ],
-        "reason": "Mã sản phẩm ghim danh mục công cụ rỗng cho mọi lần gọi: mọi hợp đồng kỹ năng và mọi vai trò trong catalog ghi `tools: []`, và bộ kiểm tương thích của registry từ chối một hợp đồng có công cụ. Đọc lại ở lượt 137: không phép thử nào khẳng định việc từ chối đó, cũng không phép thử nào đi vế «công cụ được phép được gọi và lần gọi được ghi nhận» (sản phẩm chưa có công cụ nào cho lần gọi); ba phép thử tác tử đọc liên kết tới chỉ nói về ủy quyền lệnh của người dùng (lệnh sandbox, kích hoạt kỹ năng), không phải công cụ của lần gọi, nên mức hạ còn «chưa có».",
+        "reason": "Đọc lại ở lượt 144. Vế «chỉ công cụ trong danh mục được phép của vai trò được gọi và lần gọi được ghi nhận»: phép thử mở một lần gọi của một vai trò, gọi các công cụ chỉ đọc do người thứ hai duyệt, rồi đọc nhật ký có vai trò, mã băm tham số và mã băm kết quả. Vế «công cụ ngoài danh mục bị từ chối»: công cụ lạ, công cụ chưa duyệt, chiến dịch khác, tenant khác, danh sách đã đổi hoặc hết hạn đều bị từ chối và được ghi. Lần gọi có công cụ là phiên của trợ lý bên ngoài do người mở; hợp đồng của worker trong sản phẩm vẫn giữ `tools: []` và một phép thử khẳng định registry từ chối hợp đồng có công cụ.",
     },
     ("invocation", "dữ liệu được phép truy cập"): {
         "level": "có",
@@ -782,15 +786,20 @@ ITEM_LINKS = {
         "reason": "Vế tiếp nhận đúng được đi bởi hợp đồng đơn vị (không cần lab) và bởi phép thử runtime trên PostgreSQL với người nhận đọc lại đúng gói đã ký; vế từ chối được test_handoff_recipient_scope (409/404, không ghi dòng) và hai phép thử hold khẳng định bằng mã trạng thái và đếm dòng. Cả hai vế đủ.",
     },
     ("hệ thống", "trí nhớ bền"): {
-        "level": "một phần",
+        "level": "có",
         "tests": [
             "tests/test_brief_knowledge.py::test_internal_brief_pins_selected_revisions_without_importing_source_data",
             "tests/test_strategy_runtime_handoff.py::test_runtime_edits_qualified_decisions_and_recipient",
             "tests/test_workforce.py::test_brief_worker_and_approved_asset",
             "tests/test_business_knowledge.py::test_scope_and_idempotent_revision",
             "tests/test_knowledge_authorize_scope.py::test_snapshot_of_another_scope_cannot_be_authorized_here",
+            "tests/test_run144_together.py::test_a_later_invocation_gets_what_an_earlier_campaign_taught",
+            "tests/test_brand_memory.py::test_a_lesson_crosses_campaigns_and_leaves_use_when_corrected",
+            "tests/test_brand_memory.py::test_a_lesson_falls_with_its_source",
+            "tests/test_brand_memory.py::test_time_alone_ends_a_lesson",
+            "tests/test_brand_memory.py::test_no_other_customer_brand_or_tenant_reads_or_uses_it",
         ],
-        "reason": "Có phép thử về trạng thái lưu trong cơ sở dữ liệu đọc lại được ở yêu cầu sau (brief ghim lựa chọn kèm digest, quyết định ký một lần, checkpoint và nhật ký của run) và về cô lập theo phạm vi (404 chéo tenant, RLS không trả dòng). Đọc lại ở lượt 137: mã sản phẩm không có thành phần trí nhớ nào (chữ «memory» không xuất hiện dưới `app/` ngoài `:memory:` của SQLite); không phép thử nào đi vế «lần gọi sau nhận lại điều đã ghi từ một lần gọi hoặc phiên khác» ngoài snapshot và checkpoint của chính run, nên mức hạ còn «một phần».",
+        "reason": "Đọc lại ở lượt 144. Vế «lần gọi sau nhận lại điều đã ghi từ một lần gọi hoặc phiên khác»: điều học ở chiến dịch trước, sau khi người thứ hai duyệt, được đưa lại cho người mở chiến dịch sau của cùng thương hiệu và cho lần gọi AI sau qua công cụ `brand_memory`, kèm nguồn, lý do và hạn dùng. Vế cô lập và mất hiệu lực: khách, thương hiệu và tenant khác không đọc được; điều bị sửa, bị thôi dùng, hết hạn hoặc mất nguồn thì không còn được đưa ra. Worker trong sản phẩm chưa tự đọc trí nhớ này.",
     },
     ("hệ thống", "truy xuất tri thức"): {
         "level": "có",
@@ -918,7 +927,7 @@ ITEM_LINKS = {
         "reason": "Chi phí được ghi theo lần gọi và run (journal token/microusd, ledger «hold» khớp reserved_microusd) và quyền đọc được đi trọn: chủ tenant và nhân viên đọc được, khách liên hệ với tenant khác 404 ở cả tầng route lẫn dòng.",
     },
     ("hệ thống", "fallback và định tuyến mô hình"): {
-        "level": "một phần",
+        "level": "có",
         "tests": [
             "tests/test_adapter_fingerprint.py::test_changed_runtime_with_same_legacy_digest_yields",
             "tests/test_adapter_rollout.py::test_mid_run_adapter_rollout",
@@ -926,8 +935,13 @@ ITEM_LINKS = {
             "tests/test_adapter_fingerprint.py::test_missing_runtime_approval_stops_worker_before_readiness",
             "tests/test_adapter_fingerprint.py::test_fingerprint_is_approved_per_adapter",
             "tests/test_adapter_fingerprint.py::test_token_limit_change_cannot_claim_partly_completed_run",
+            "tests/test_model_routing.py::test_the_transport_opens_no_connection_to_an_address_that_is_not_loopback",
+            "tests/test_model_routing.py::test_neither_a_redirect_nor_a_proxy_moves_a_request_to_another_address",
+            "tests/test_model_routing.py::test_an_outage_makes_the_run_wait_without_using_an_attempt_and_it_goes_on_when_the_model_is_back",
+            "tests/test_model_routing.py::test_the_approved_template_path_finishes_the_draft_and_every_reader_sees_the_label",
+            "tests/test_model_routing.py::test_only_an_approver_of_the_brand_decides_and_only_on_what_was_read",
         ],
-        "reason": "Vế «mô hình hoặc trọng số không được ghim bị từ chối» được đi trọn qua các phép thử fingerprint, khóa duyệt runtime và dispatcher không tương thích, nhưng «qua loopback» chưa có phép thử đường truyền nào và nhánh «dự phòng khi mô hình chính không có» không có mã lẫn phép thử, nên mức «một phần».",
+        "reason": "Đọc lại ở lượt 144. Vế «mô hình không ghim, trọng số khác hoặc địa chỉ không phải loopback bị từ chối»: các phép thử fingerprint có từ trước, cộng phép thử đường truyền (địa chỉ khác, chuyển hướng, proxy và nhà cung cấp trả phí đều không được mở kết nối). Vế «dự phòng khi mô hình không có»: việc chờ mà không mất lượt, hoặc đi đường soạn theo mẫu khi người duyệt của thương hiệu đã cho phép, và người đọc thấy nhãn cùng lý do. Tên container của Compose là ngoại lệ do người vận hành khai báo; việc chạy trong pool chỉ chờ, chưa có đường theo mẫu.",
     },
     ("hệ thống", "quyền theo workspace"): {
         "level": "có",

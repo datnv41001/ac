@@ -151,7 +151,7 @@ def start(tenant_id: str, bid: str, body: Start, user: User = Depends(current_us
 
 
 def queue(db, user, tenant_id, bid, body, *, guide=None):
-    from . import c3_boundaries, c3_marketing, product_guide_admission, storyboard_runtime
+    from . import c3_boundaries, c3_marketing, model_routing, product_guide_admission, storyboard_runtime
     if body.registry_workflow == product_guide_admission.RELEASE and guide is None:
         raise HTTPException(409, "Start a product guide from its signed Strategy handoff")
     if body.registry_workflow in storyboard_runtime.RELEASES and (body.max_parallel_nodes != 1 or body.budget_microusd != 0):
@@ -268,6 +268,7 @@ def queue(db, user, tenant_id, bid, body, *, guide=None):
         plan=plan,
         knowledge=knowledge,
         budget_microusd=body.budget_microusd,
+        journal=[] if body.workflow != "linear" else model_routing.pin(db, dict(tenant_id=tenant_id, client_id=b.client_id, brand_id=b.brand_id)),
     )
     db.add(run)
     try:
@@ -472,6 +473,7 @@ def marketing_artifacts(run, doc):
 
 @router.get("/runs/{rid}")
 def report(tenant_id: str, rid: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    from . import model_routing
     from .c3_assets import ROLES as separated_releases
     m = require_tenant(db, user, tenant_id)
     if m.role == "client_viewer":
@@ -521,6 +523,7 @@ def report(tenant_id: str, rid: str, user: User = Depends(current_user), db: Ses
         "plan": display_plan(run, graph),
         "state": display_state(run, graph),
         "source_registry": run.knowledge["sources"],
+        "model_route": model_routing.shown(db, run),
         **extra,
         **({"marketing_provenance": f"/api/tenants/{tenant_id}/clients/{run.client_id}/brands/{run.brand_id}"
               f"/business-workspace/marketing/manifests/{run.knowledge['c3_manifest']['id']}/provenance"}
