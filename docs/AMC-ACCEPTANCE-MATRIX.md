@@ -28,7 +28,7 @@ Dòng «Nguồn» ở đầu khối ghi hàm băm của văn bản hai tài li�
 - Lượt 137 (đọc ngày 24/12/2026): đọc 31 mục kiểm của phần H theo bảng vế của phiên chính (62 vế cho 31 mục; bảng vế ghi ở lưu trữ phần B của sổ điều hành). Bốn tác tử chỉ đọc (cùng một mô hình, không phải một lần đọc độc lập) tìm phép thử cho từng vế và lập 144 liên kết «đã đọc» tới tên hàm phép thử trong 51 tệp; mỗi liên kết được kiểm bằng lệnh ở mỗi lần sinh (tệp thuộc danh sách thu thập, hàm có thật trong tệp). Phiên chính đọc lại mọi dòng «có» theo từng vế so với lời khai của tác tử, đọc lại mã nguồn của 8 phép thử và hạ 2 dòng (công cụ được phép (invocation), trí nhớ bền (hệ thống)). Kết quả: có 26, một phần 4, chưa có 1, chưa đọc 0. 116 trong 144 liên kết trỏ tới phép thử chỉ chạy trên PostgreSQL (bị bỏ qua ở bộ SQLite). Không mục nào còn «chưa đọc».
 
 <!-- BEGIN AMC GENERATED ACCEPTANCE MATRIX -->
-Nguồn: `docs/AMC-WORK-BREAKDOWN.md` (hàm băm của văn bản c236373ef6b9), `docs/AMC-MASTER-INSTRUCTIONS.md` (hàm băm của văn bản 946500b9fc25), 208 tệp phép thử thu thập theo mẫu `test_*.py`. Mức của 49 module: có 49, một phần 0, chưa có 0, chưa đọc 0.
+Nguồn: `docs/AMC-WORK-BREAKDOWN.md` (hàm băm của văn bản c236373ef6b9), `docs/AMC-MASTER-INSTRUCTIONS.md` (hàm băm của văn bản 946500b9fc25), 213 tệp phép thử thu thập theo mẫu `test_*.py`. Mức của 49 module: có 49, một phần 0, chưa có 0, chưa đọc 0.
 
 ### 1. 49 module × tín hiệu nghiệm thu × phép thử
 
