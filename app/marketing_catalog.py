@@ -6,7 +6,7 @@ from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, Query
 from pydantic import Field
-from sqlalchemy import func, or_
+from sqlalchemy import func
 
 from .business_knowledge import reader, writer
 from .catalog_identity import MASTERS, master_subject
@@ -17,6 +17,7 @@ from .knowledge_contracts import Code, Command, RevisionIn, Subject, Visibility
 from .knowledge_models import KnowledgeCommand, KnowledgeRevision as Row
 from .knowledge_store import missing
 from .models import Campaign, new_id
+from .text_search import matches
 
 CatalogKind = Literal["product", "service", "variant", "market", "policy", "availability", "offer", "guidelines", "segment", "icp", "objective", "kpi"]
 LookupKind = Literal["product", "service", "variant", "market", "policy", "availability", "source", "objective", "kpi", "offer", "guidelines", "segment", "icp"]
@@ -117,17 +118,11 @@ def card(s, row):
 def items(kind: LookupKind, q: str = Query("", max_length=100), after: str = Query("", max_length=64), limit: int = Query(20, ge=1, le=50), s=Depends(reader)):
     # Select the current revision before searching its name or SKU. A renamed product must leave the old search.
     heads = s.query(Row).with_only_columns(Row.subject, func.max(Row.revision).label("latest")).filter_by(kind=kind).group_by(Row.subject).subquery()
-    query = s.query(Row).join(heads, (heads.c.subject == Row.subject) & (heads.c.latest == Row.revision)).where(Row.subject > after)
+    query = s.query(Row).join(heads, (heads.c.subject == Row.subject) & (heads.c.latest == Row.revision))
     if q.strip():
-        value = q.strip().replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
-        match = "%" + value + "%"
-        query = query.where(
-            or_(
-                Row.subject.ilike(match, escape="\\"),
-                *[Row.data[k].as_string().ilike(match, escape="\\") for k in ("name", "sku", "catalog_code", "document", "guidance")],
-            )
-        )
-    rows = list(s.db.scalars(query.order_by(Row.subject).limit(limit + 1)))
+        columns = [Row.subject, *[Row.data[k].as_string() for k in ("name", "sku", "catalog_code", "document", "guidance")]]
+        query = query.where(matches(s.db, query, columns, q))
+    rows = list(s.db.scalars(query.where(Row.subject > after).order_by(Row.subject).limit(limit + 1)))
     visible = rows[:limit]
     names = ("product", "variant", "market")
     refs = {p[k] for row in visible if (p := row.data.get("placement")) for k in names if p.get(k)}

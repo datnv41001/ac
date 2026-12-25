@@ -83,6 +83,16 @@ PINNED = {
         "preview_id",
         "request_id",
     ),
+    "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/ai-tools/{role}/decisions": (
+        "key",
+        "proposal_id",
+    ),
+    "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/ai-tools/{role}/invocations": (
+        "key",
+    ),
+    "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/ai-tools/{role}/proposals": (
+        "key",
+    ),
     "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/skill-packages/{package}/approvals": (
         "key",
         "proposal_id",
@@ -185,6 +195,14 @@ PINNED = {
     ),
     "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/market/observations": (
         "source_revision",
+    ),
+    "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/memory": (
+        "learned_in",
+        "source.revision_id",
+    ),
+    "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/memory/{item_id}/corrections": (
+        "learned_in",
+        "source.revision_id",
     ),
     "POST /api/tenants/{tenant_id}/clients/{client_id}/company-objectives": (
         "subject",

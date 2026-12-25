@@ -17,7 +17,7 @@ from sqlalchemy.orm import Session
 
 from .identity_quota import admit
 from .business_knowledge import router as knowledge_router
-from . import c3_boundaries
+from . import c3_boundaries, redaction
 from .c3_evidence_review import router as content_evidence_router
 from .c3_studio_routes import router as studio_router
 from . import product_guide_studio
@@ -29,6 +29,7 @@ from .campaign_operations import router as campaign_operations_router
 from .campaign_gtm import router as campaign_gtm_router
 from .claim_sheets import router as claim_sheets_router
 from .community_desk import router as community_desk_router
+from .brand_memory import router as brand_memory_router
 from .localization import router as localization_router
 from .service_finance import router as service_finance_router
 from .review_changes import router as review_changes_router
@@ -40,6 +41,7 @@ from .task_stop import router as task_stop_router
 from .evaluation_desk import router as evaluation_desk_router
 from .case_split import router as case_split_router
 from .skill_packages import router as skill_packages_router
+from .tool_broker import router as tool_broker_router
 from .campaign_role_desk import router as campaign_role_router
 from .commercial import router as commercial_router
 from .quotes import router as quotes_router
@@ -95,6 +97,7 @@ async def lifespan(_app: FastAPI):
 
 
 app = FastAPI(title="AI Marketing Company - Engineering Bootstrap", version="0.1.0", lifespan=lifespan)
+redaction.install(app)
 app.include_router(identity_router)
 app.include_router(devices_router)
 app.include_router(delivery_router)
@@ -125,9 +128,11 @@ app.include_router(evaluation_desk_router)
 app.include_router(market_observations_router)
 app.include_router(case_split_router)
 app.include_router(skill_packages_router)
+app.include_router(tool_broker_router)
 app.include_router(campaign_gtm_router)
 app.include_router(claim_sheets_router)
 app.include_router(community_desk_router)
+app.include_router(brand_memory_router)
 app.include_router(localization_router)
 app.include_router(campaign_role_router)
 app.include_router(production_studios_router)

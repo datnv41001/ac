@@ -20,6 +20,7 @@
   <script src="/static/campaign-operations.js" defer></script>
   <script src="/static/campaign-engine.js" defer></script>
   <script src="/static/campaign-role-desk.js" defer></script>
+  <script src="/static/brand-memory.js" defer></script>
   <link rel="stylesheet" href="/static/support-desk.css">
   <script src="/static/support-desk.js" defer></script>
   <link rel="stylesheet" href="/static/support-ops.css">
@@ -337,6 +338,13 @@
           </header>
           <p id="engine-status" role="status" aria-live="polite"></p>
           <div id="engine-dashboard"></div>
+        </section>
+        <section id="brand-memory" data-screen="campaigns" class="engine-card" aria-labelledby="memory-title" hidden>
+          <h3 id="memory-title">Điều đã học về thương hiệu</h3>
+          <p>Những quyết định, điều cần sửa và sở thích rút ra từ các lần làm trước. Đây là ghi chú để bạn tham khảo, hệ thống không tự làm theo.</p>
+          <label>Chiến dịch sắp làm<select id="memory-campaign"></select></label>
+          <p id="memory-notice" role="status" aria-live="polite" tabindex="-1"></p>
+          <div id="memory-board"></div>
         </section>
         <section id="campaign-role-desk" data-screen="campaigns" class="panel" aria-labelledby="desk-title" hidden>
           <h3 id="desk-title">Bàn giao nghiệp vụ</h3>

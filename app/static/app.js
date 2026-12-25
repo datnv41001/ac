@@ -72,6 +72,12 @@
       const delay = Number(response.headers.get('Retry-After'));
       throw new Error(Number.isInteger(delay) && delay > 0 ? `Vui lòng thử lại sau ${delay} giây.` : 'Vui lòng thử lại sau.');
     }
+    const reference = response.headers.get('X-Error-Reference');
+    if (reference) {
+      const text = `Hệ thống gặp lỗi ngoài dự kiến. Hãy gửi mã ${reference} cho bộ phận hỗ trợ.`;
+      msg(text,true); // some screens answer a failed load with words of their own
+      throw Object.assign(new Error(text),{status:response.status,reference});
+    }
     if(!response.ok) throw Object.assign(new Error(response.status === 422 ? validationMessage(result.detail) :
       typeof result.detail === 'string' ? result.detail : `HTTP ${response.status}`),{status:response.status});
     return withCursor ? {items:result, next:response.headers.get("X-Next-Cursor")} : result;
@@ -83,6 +89,7 @@
     return document.body.dataset.screen==='campaigns' && params.get('campaign')===id ? params.get('area') : null;
   },(campaign,area)=>screens.context(campaign.brand_id,campaign.id,true,area));
   const campaignDesk = createCampaignRoleDesk(api);
+  const brandMemory = createBrandMemory(api);
   const supportDesk = createSupportDesk(api);
   const supportOps = createSupportOps(api);
   const commercialDesk = createCommercialDesk(api);
@@ -98,6 +105,7 @@
     const campaign=state.campaigns.find(c=>c.id===params.get('campaign') &&
       (!params.get('brand') || c.brand_id===params.get('brand')));
     if(campaign)campaignEngine.openPlan(campaign.id,focus ? params.get('area') : null);
+    if(campaign)brandMemory.follow(campaign.id);
   }
   const screens = createWorkspaceScreens(id => {
     const membership=state.memberships.find(m=>m.tenant_id===id);
@@ -413,6 +421,7 @@
     option(state.clients, 'brand-client', 'Chọn khách hàng'); option(state.brands, 'campaign-brand', 'Chọn thương hiệu');
     campaignLab.scope(state.tenantId, state.readOnly ? [] : state.campaigns);
     campaignEngine.scope(state.tenantId, state.role, state.readOnly ? [] : state.campaigns, state.userId);
+    brandMemory.scope(state.tenantId,state.role,state.campaigns,state.brands,state.userId);
     if(document.body.dataset.screen==='campaigns')restoreCampaignPlan(screens.params());
     campaignDesk.scope(state.tenantId,state.role,state.campaigns,state.userId);
     supportDesk.scope(state.tenantId,state.role,state.readOnly ? [] : state.clients,state.userId);
@@ -558,7 +567,7 @@
       if (!current()) return;
       if ([401,403].includes(error.status)) { authLost(); return; }
       command.clear();
-      msg('Chưa tải được dữ liệu điều hành. Hãy làm mới workspace.',true);
+      if (!error.reference) msg('Chưa tải được dữ liệu điều hành. Hãy làm mới workspace.',true);
     } finally {
       if (current()) button.disabled=false;
     }

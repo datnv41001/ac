@@ -7,6 +7,7 @@ from sqlalchemy import func
 
 from .knowledge_models import KnowledgeRevision
 from .knowledge_store import Store
+from .text_search import matches
 
 Slot = Literal["product", "audience", "objective", "kpi"]
 KINDS = {"product": ("product", "service", "variant"), "audience": ("icp", "segment"), "objective": ("objective",), "kpi": ("kpi",)}
@@ -34,7 +35,7 @@ def options(workspace, slot, query):
     )
     stmt = selectable(store).join(heads, (row.subject == heads.c.subject) & (row.revision == heads.c.latest)).where(row.kind.in_(KINDS[slot]))
     if query:
-        stmt = stmt.where(row.data["name"].as_string().icontains(query, autoescape=True))
+        stmt = stmt.where(matches(store.db, stmt, [row.data["name"].as_string()], query))
     rows = list(store.db.scalars(stmt.order_by(row.subject).limit(51)))
     return {"items": [dict(id=r.id, name=r.data["name"], revision=r.revision, state=store.summary(r)["state"]) for r in rows[:50]], "more": len(rows) > 50}
 

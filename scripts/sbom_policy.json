@@ -1,0 +1,62 @@
+{
+ "allowed": [
+  "MIT",
+  "MIT-0",
+  "MIT-CMU",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "ISC",
+  "Apache-2.0",
+  "PSF-2.0",
+  "Unlicense",
+  "MPL-2.0",
+  "LGPL-3.0-only",
+  "OFL-1.1"
+ ],
+ "names": {
+  "MIT License": "MIT",
+  "BSD License": "BSD License",
+  "Apache Software License": "Apache-2.0",
+  "Apache License, Version 2.0": "Apache-2.0",
+  "Mozilla Public License 2.0 (MPL 2.0)": "MPL-2.0",
+  "The Unlicense (Unlicense)": "Unlicense",
+  "ISC License (ISCL)": "ISC"
+ },
+ "forbidden": [
+  "(?<![A-Za-z])A?GPL",
+  "Affero",
+  "(?<!Lesser )(?<!Library )General Public License",
+  "SSPL",
+  "Server Side Public",
+  "Elastic",
+  "ELv2",
+  "BUSL",
+  "Business Source",
+  "Commons.Clause",
+  "Sustainable.Use",
+  "fair.code",
+  "CC-BY(-[A-Z]+)*-NC"
+ ],
+ "vendored": [
+  {
+   "name": "open-props",
+   "version": "git-blob-f41ec61d8964",
+   "licence": "MIT",
+   "origin": "https://github.com/argyleink/open-props",
+   "files": {
+    "app/static/vendor/open-props/LICENSE": "fed3aa342094f6bb33701d09133c159a4c124e509ede255a889dd2c28ec3ab6e",
+    "app/static/vendor/open-props/sizes.css": "9df4d9369105ef74288efcf9c0261d2ef9893e09669f25637e46a87f8109d583"
+   }
+  },
+  {
+   "name": "be-vietnam-pro",
+   "version": "1cfe4cb468a703a247ca2d02410f80841b496218",
+   "licence": "OFL-1.1",
+   "origin": "https://github.com/google/fonts/tree/1cfe4cb468a703a247ca2d02410f80841b496218/ofl/bevietnampro",
+   "files": {
+    "app/production_media/BeVietnamPro-SemiBold.ttf": "bd8e27eb02720b9d91e59e4f10a90878643219f25ce6a8d9a4f06a8a88d3bb71",
+    "app/production_media/OFL.txt": "6b7f8f73609a25ea78c891e34cf37b06f8a676b7ea986e941e43b009110f2a85"
+   }
+  }
+ ]
+}

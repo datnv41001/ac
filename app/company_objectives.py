@@ -13,6 +13,7 @@ from .knowledge_contracts import Input, Key, Name, Ref
 from .knowledge_store import canonical, conflict, digest, missing, signed_document, stamp
 from .models import new_id
 from .objective_models import CompanyObjective as Row
+from .text_search import matches
 
 
 router = APIRouter(prefix=BASE + "/company-objectives", tags=["shared company objectives"])
@@ -151,14 +152,14 @@ def list_objectives(
     candidates = base.with_only_columns(Row.subject, func.max(Row.revision).label("latest"))
     candidates = candidates.where(Row.state == "approved") if approved_only else candidates.where(Row.sequence == 0)
     heads = candidates.group_by(Row.subject).subquery()
-    query = base.join(heads, (heads.c.subject == Row.subject) & (heads.c.latest == Row.revision)).where(Row.sequence == 0, Row.subject > after)
+    query = base.join(heads, (heads.c.subject == Row.subject) & (heads.c.latest == Row.revision)).where(Row.sequence == 0)
     if approved_only:
         log = aliased(Row)
         state = select(log.state).where(log.revision_id == Row.id).order_by(log.sequence.desc()).limit(1).scalar_subquery()
         query = query.where(state == "approved")
     if q.strip():
-        query = query.where(Row.name.icontains(q.strip(), autoescape=True))
-    found = list(s.db.scalars(query.order_by(Row.subject).limit(limit + 1)))
+        query = query.where(matches(s.db, query, [Row.name], q))
+    found = list(s.db.scalars(query.where(Row.subject > after).order_by(Row.subject).limit(limit + 1)))
     result = []
     for root in found[:limit]:
         event = latest_decision(s.db, root)

@@ -6,6 +6,8 @@ from sqlalchemy import create_engine, event, inspect, text
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import DeclarativeBase, Session
 
+from .text_search import register_sqlite
+
 # Only shared application settings cross the native API startup boundary.
 for name, value in dotenv_values().items():
     if value is not None and name in ("DATABASE_URL", "APP_ENV", "JWT_SECRET", "JWT_ISSUER", "AMC_IDENTITY_TRUSTED_PROXIES",
@@ -37,6 +39,7 @@ def identify_sqlite_edition_writer(dbapi_conn, _record):
         dbapi_conn.create_function("amc_edition_writer_v4", 0, lambda: 4)
         dbapi_conn.create_function("amc_channel_writer_v5", 0, lambda: 5)
         dbapi_conn.create_function("amc_sandbox_writer_v2", 0, lambda: 2)
+        register_sqlite(dbapi_conn)
 
 
 class Base(DeclarativeBase):

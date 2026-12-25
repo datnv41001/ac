@@ -8,7 +8,7 @@ from typing import Literal
 from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
-from sqlalchemy import func, or_, select
+from sqlalchemy import func, select
 from sqlalchemy.exc import DBAPIError, IntegrityError
 from sqlalchemy.orm import Session
 
@@ -20,6 +20,7 @@ from .support_models import SupportIncident as Incident
 from .support_ops_models import SupportArticle as Article
 from .support_ops_models import SupportTicket as Ticket
 from .support_ops_models import SupportTicketReply as Reply
+from .text_search import matches
 
 router = APIRouter(prefix="/api/tenants/{tenant_id}/support", tags=["Support operations"])
 NOT_FOUND = "Resource not found"
@@ -163,8 +164,7 @@ def list_articles(
     if state and membership.role != "client_viewer":
         stmt = stmt.where(Article.state == state)
     if q and q.strip():
-        needle = f"%{q.strip()}%"
-        stmt = stmt.where(or_(Article.title.ilike(needle), Article.body.ilike(needle), Article.slug.ilike(needle)))
+        stmt = stmt.where(matches(db, stmt, [Article.title, Article.body, Article.slug], q))
     rows = db.scalars(stmt.order_by(Article.updated_at.desc(), Article.id)).all()
     return [article_view(a) for a in rows]
 
