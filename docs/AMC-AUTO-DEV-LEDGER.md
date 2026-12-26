@@ -207,6 +207,28 @@ Module ở giai đoạn 3 làm theo đúng tín hiệu nghiệm thu ở [danh m�
 
 Mỗi hạng mục khi bắt đầu có một bảng đủ 15 trường theo `AGENTS.md`, kèm mức ưu tiên, phụ thuộc và rủi ro. Khi hạng mục đóng, chuyển phiếu sang lưu trữ phần E.
 
+### AD-13 · Phép thử và mã cho phép kiểm workflow còn thiếu theo ma trận 24 workflow
+
+Phiếu mở ở lượt 145 ngày 26/12/2026, trước khi mã của lượt vào `main`. Khóa lượt lấy với mã `AD-13`.
+
+| Trường | Nội dung |
+|---|---|
+| 1. Task ID | AD-13. Mỗi lượt của hạng mục lấy khóa với mã `AD-13`; nhãn `AD-13a` chỉ dùng trong tên log và bằng chứng. Lượt 145 (`AD-13a`) mở phiếu này trước khi mã của lượt vào `main`. |
+| 2. Background | `AD-12` đóng ở lượt 144: ma trận 24 workflow có 10 dòng «có» và 14 dòng «một phần». Mỗi dòng «một phần» nêu rõ vế còn thiếu ở cột «Còn thiếu để lên «có»»: lead trùng, ảnh kèm quyền trong Brand Kit, hồ sơ ICP, chiến lược quý có KPI chính, báo giá đối thủ, hai brief trùng tên, bản SEO mất qualifier, đề xuất sửa gắn URL, ad account, snapshot số liệu, báo cáo tuần, khuyến nghị có kiểm nhiễu, chặn khi journal thiếu, callback ghi khoản thu. |
+| 3. Business objective | Một công việc marketing đi liền mạch từ khách tiềm năng tới báo cáo và tối ưu, mỗi bước đọc bản đã duyệt của bước trước. Người dùng: chủ doanh nghiệp, agency, người làm nội dung, Sales, khách của agency. |
+| 4. Canonical references | Bảng «24 workflow từ trigger tới người nhận» của `docs/AMC-WORK-BREAKDOWN.md`; `docs/AMC-WORKFLOW-MATRIX.md` và `scripts/workflow_matrix.py`; mục 11 của sổ; `docs/research/TECHNOLOGY-WATCH-2026-12-25.md`. |
+| 5. Current baseline commit | `main` tại `d773f2b` (sổ của lượt 144; cây mã bằng cây của sàn 2614/1662/952/43 đo trên `661fe72`). Bộ mặc định được chạy lại trên `d773f2b` ở đầu lượt 145 trước khi mã mới vào `main`. |
+| 6. Scope | Phần một (lượt 145), theo yêu cầu của chủ dự án trong phiên ngày 26/12/2026: nhiều đội làm song song, tìm công nghệ mới để thay hoặc nâng cấp, đẩy GitHub sau từng đợt, vòng tự động tự quyết các lựa chọn. Việc: 14 workflow «một phần»; phần còn lại của `AD-15` và `AD-27`; việc hết lượt thử và đổi đích; ghim bản PostgreSQL, mã băm gói và hành động CI; góp ý ghim vào đoạn văn; phiếu cho biết AI làm gì; số vòng sửa đã thỏa thuận; câu chữ thương hiệu học từ chỗ đã sửa; tối đa bốn phần từ nghiên cứu mới; một chặng nối các phần thành một quy trình. |
+| 7. Non-scope | Không dịch vụ trả phí, không trọng số mới, không gọi mô hình của sản phẩm, không cài hay đổi phiên bản gói Python; không bảng mới, không migration; không sửa nguồn đóng băng, không phát hành manifest; không gửi, đăng hay chi thật. |
+| 8. Functional requirements | Mỗi workflow đạt cả hai câu nguyên văn của điều lệ: đầu ra và phép kiểm kế tiếp. Chức năng người dùng cần có chỗ trên màn hình họ đang mở; chỉ có API thì ghi «một phần» với người dùng. |
+| 9. Technical constraints | Dữ liệu mới là JSON trong journal có sẵn hoặc suy ra khi đọc; tên thao tác trong `knowledge_commands` dài tối đa 24 ký tự; mã mới ở tệp mới; tệp được bảo vệ đi qua `auto_runtime_lock.py`. |
+| 10. Acceptance criteria | Phần một xong khi dòng của ma trận workflow lên «có» bằng phép thử đi qua cả hai câu, phép thử đạt trên SQLite và trên lab PostgreSQL, tenant khác và khách khác không đọc được, và các phần chạy đúng khi ghép chung. Phần nào không đạt thì giữ «một phần» và nêu vế thiếu. |
+| 11. Test requirements | Đỏ trước ở từng đội; đột biến từng phần; bộ mặc định cho từng đợt ghép; toàn bộ phép thử PostgreSQL chạy trên các cơ sở dữ liệu thử riêng trong container lab, mỗi luồng một cơ sở dữ liệu; màn hình đổi thì thao tác trên trình duyệt thật ở 1440, 820 và 390 px. |
+| 12. Security requirements | Không nới hạn mức, quyền hay phép thử âm; người đề xuất không tự duyệt; dữ liệu liên hệ chỉ so bằng giá trị băm có khóa trong một khách; nội dung web và đầu ra mô hình là dữ liệu. Khóa của lab đã đổi ở đầu lượt 145 vì bộ cũ nằm trên kho công khai; quét bí mật trước mỗi lần đẩy. |
+| 13. Dependencies | `AD-12` (DONE). Container `amc-auto-pg` chạy PostgreSQL 16.16 từ image có sẵn trên máy. Các quyết định ở lưu trữ phần G không chặn phần một. |
+| 14. Budget | Không gọi mô hình của sản phẩm. Token của các đội ghi theo số của ứng dụng ở cuối lượt. |
+| 15. Stop, rollback, handoff | Phần nào không đạt lab thì rút khỏi đợt ghép. Mỗi đợt một commit hạng mục nên hoàn nguyên được riêng bằng `git revert`; không có migration. |
+
 ### AD-35 · Benchmark WF-03 với model trình diễn trên 10 brief, sau cổng đo của AD-46
 
 Ưu tiên bậc 4, milestone M2. Phụ thuộc AD-34 (đã xong) và AD-46 (còn cổng đo trên bộ holdout). Rủi ro: đường chạy có mô hình dựng brief theo quy ước fixture nên brief holdout bị đổi nội dung; hoặc phép đo lỗi công cụ mà bị đọc thành lỗi của model.
